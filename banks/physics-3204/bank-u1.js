@@ -10,6 +10,36 @@
 // CRMARKS: u1-54-hit-or-miss-cr=4
 // CRMARKS: u1-55-stick-2d-cr=5
 // CRMARKS: u1-55-third-piece-cr=4
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u1-51-components=2
+// CRMARKS: u1-51-direction-from-components=2
+// CRMARKS: u1-51-avg-vel-vs-speed=3
+// CRMARKS: u1-51-claims=4
+// CRMARKS: u1-52-largest-speed=2
+// CRMARKS: u1-52-invariants=2
+// CRMARKS: u1-52-two-frames=3
+// CRMARKS: u1-52-who-is-right=4
+// CRMARKS: u1-53-river-resultant=3
+// CRMARKS: u1-53-aircraft-ground=3
+// CRMARKS: u1-54-angled-components=2
+// CRMARKS: u1-54-launch-speed=3
+// CRMARKS: u1-55-perp-direction=3
+// CRMARKS: u1-55-rebound=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u1-51-components=a
+// BIMODAL: u1-51-direction-from-components=a
+// BIMODAL: u1-51-avg-vel-vs-speed=a
+// BIMODAL: u1-51-claims=b
+// BIMODAL: u1-52-largest-speed=a
+// BIMODAL: u1-52-invariants=a
+// BIMODAL: u1-52-two-frames=a
+// BIMODAL: u1-52-who-is-right=b
+// BIMODAL: u1-53-river-resultant=a
+// BIMODAL: u1-53-aircraft-ground=a
+// BIMODAL: u1-54-angled-components=a
+// BIMODAL: u1-54-launch-speed=a
+// BIMODAL: u1-55-perp-direction=a
+// BIMODAL: u1-55-rebound=a
 
 /* Units and significant figures discipline: givens are fixed at 3 sf and
    printed with gF(); intermediates are chained at 4 sf with iF() so every
@@ -84,7 +114,9 @@ E("u1-51-resultant-cr",1,["PH12.5.1"],2,"gen",function(){
     {a:a,b:b,c:c}); qq3204.figure = p32figResultant3(a,b,c); return qq3204;
 });
 
-E("u1-51-claims",1,["PH12.5.1"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The flaw is the same on every deal, adding perpendicular legs as if they were in a straight line, the vectors section's standard cautionary tale; evaluating the claim is one Pythagoras.
+// LEVELBASIS: u1-51-claims=recognition of the taught scalar-addition error; one Pythagoras to evaluate the claim
+E("u1-51-claims",1,["PH12.5.1"],2,"gen",function(){
   var a=ri(18,95), b=ri(18,95), tr=0;
   while(a===b&&tr<50){b=ri(18,95);tr++;}
   var R=Math.sqrt(a*a+b*b);
@@ -144,7 +176,9 @@ E("u1-52-two-frames",1,["PH12.5.2"],2,"gen",function(){
     {s1:s1,s2:s2});
 });
 
-E("u1-52-who-is-right",1,["PH12.5.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 1. One recalled fact decides every deal: motion is always described relative to a chosen frame of reference. No computation and no procedure is involved.
+// LEVELBASIS: u1-52-who-is-right=one recalled fact: motion is relative to the chosen frame of reference
+E("u1-52-who-is-right",1,["PH12.5.2"],1,"gen",function(){
   var veh=pick(["train","ferry","bus"]);
   var V=ri(10,30);
   return mcq("A passenger sits in a "+veh+" that moves at a steady "+gF(V)+" m/s. The passenger says, \"I am at rest.\" A person standing outside says, \"You are moving at "+gF(V)+" m/s.\" Who is correct?",
@@ -187,7 +221,9 @@ E("u1-53-drift-cr",1,["PH12.5.3"],2,"gen",function(){
     {w:w,vb:vb,vc:vc}); qq3204.figure = p32figRiver(vb,vc,w,"drift"); return qq3204;
 });
 
-E("u1-53-heading-cr",1,["PH12.5.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The heading that lands a boat directly across is the taught relative-velocity routine: the upstream component must cancel the current, one arcsin of current over boat speed.
+// LEVELBASIS: u1-53-heading-cr=the taught heading routine, sin of the angle = current over boat speed
+E("u1-53-heading-cr",1,["PH12.5.3"],2,"gen",function(){
   var vb=pick([5.0,5.5,6.0,6.5,7.0,7.5,8.0]), vc=ri(2,9)/2;
   var ratio4=sfR(vc/vb,4), th=Math.asin(vc/vb)*180/Math.PI, ans=sfR(th,3);
   var cos4=sfR(Math.cos(th*Math.PI/180),4), cross4=sfR(vb*cos4,4);
@@ -207,7 +243,9 @@ E("u1-53-aircraft-ground",1,["PH12.5.3"],2,"gen",function(){
     {va:va,vw:vw}); qq3204.figure = p32figAircraft(va,vw,"ground"); return qq3204;
 });
 
-E("u1-53-aircraft-heading-cr",1,["PH12.5.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The heading that holds a due-north track is the same taught relative-velocity routine: one arcsin of wind over airspeed.
+// LEVELBASIS: u1-53-aircraft-heading-cr=the taught heading routine, sin of the angle = wind over airspeed
+E("u1-53-aircraft-heading-cr",1,["PH12.5.3"],2,"gen",function(){
   var va=ri(160,280), vw=ri(25,85);
   var ratio4=sfR(vw/va,4), th=Math.asin(vw/va)*180/Math.PI, ans=sfR(th,3);
   var diff=va*va-vw*vw, vg=Math.sqrt(diff);
@@ -301,7 +339,9 @@ E("u1-54-angled-range",1,["PH12.5.4"],2,"gen",function(){
     {v:v,th:th}); qq3204.figure = p32figLaunch(v,th,"range"); return qq3204;
 });
 
-E("u1-54-hit-or-miss-cr",1,["PH12.5.4"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Components, time from the horizontal motion, height from the vertical motion, then a comparison with the fence: the standard projectile routine, with the yes or no verdict the comparison at its end.
+// LEVELBASIS: u1-54-hit-or-miss-cr=the standard projectile routine ending in a height comparison
+E("u1-54-hit-or-miss-cr",1,["PH12.5.4"],2,"gen",function(){
   var v=ri(19,30), th=pick([35,40,45,50,55]);
   var rad=th*Math.PI/180, s4=sfR(Math.sin(rad),4), c4=sfR(Math.cos(rad),4);
   var vy4=sfR(v*s4,4), vx4=sfR(v*c4,4);
@@ -382,7 +422,9 @@ E("u1-55-rebound",1,["PH12.5.5"],2,"gen",function(){
     {m:m,vi:vi,vf:vf});
 });
 
-E("u1-55-stick-2d-cr",1,["PH12.5.5"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Momentum conserved separately in each direction, the components combined by Pythagoras, divided by the total mass: the taught routine for a two-dimensional sticking collision.
+// LEVELBASIS: u1-55-stick-2d-cr=the taught component-wise momentum routine for a 2D sticking collision
+E("u1-55-stick-2d-cr",1,["PH12.5.5"],2,"gen",function(){
   var m1=ri(2,12)/2, v1=ri(4,16)/2, m2=ri(2,12)/2, v2=ri(4,16)/2;
   var p1=sfR(m1*v1,4), p2=sfR(m2*v2,4);
   var sq1=sfR(p1*p1,4), sq2=sfR(p2*p2,4), sum=sfR(sq1+sq2,4), P4=sfR(Math.sqrt(sum),4);
@@ -394,7 +436,9 @@ E("u1-55-stick-2d-cr",1,["PH12.5.5"],3,"gen",function(){
     {m1:m1,v1:v1,m2:m2,v2:v2}); qq3204.figure = p32figMom2D(gF(m1)+" kg at "+gF(v1)+" m/s east",gF(m2)+" kg at "+gF(v2)+" m/s north",null); return qq3204;
 });
 
-E("u1-55-third-piece-cr",1,["PH12.5.5"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The total momentum stays zero, so the third piece balances the other two component by component: the taught explosion routine.
+// LEVELBASIS: u1-55-third-piece-cr=the taught zero-total-momentum explosion routine, component by component
+E("u1-55-third-piece-cr",1,["PH12.5.5"],2,"gen",function(){
   var a=ri(1,5), v1=ri(4,12), b=ri(1,5), v2=ri(4,12), c=ri(1,6);
   var p1=sfR(a*v1,4), p2=sfR(b*v2,4);
   var sq1=sfR(p1*p1,4), sq2=sfR(p2*p2,4), sum=sfR(sq1+sq2,4), P4=sfR(Math.sqrt(sum),4);

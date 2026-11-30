@@ -14,12 +14,81 @@
 // CRMARKS: u3-75-combination-circuit=4
 // CRMARKS: u3-75-circuit-table=4
 // CRMARKS: u3-75-parallel-branches=3
+// CRMARKS: u3-75-series-voltage=3
 // CRMARKS: u3-77-current-from-field=3
 // CRMARKS: u3-78-force-angle=3
 // CRMARKS: u3-78-circular-speed=4
 // CRMARKS: u3-78-field-from-orbit=3
 // CRMARKS: u3-79-transformer=3
 // CRMARKS: u3-710-lift-motor=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u3-71-field-equation=2
+// CRMARKS: u3-71-field-altitude=3
+// CRMARKS: u3-71-weight-moon=3
+// CRMARKS: u3-72-scaling-mass=2
+// CRMARKS: u3-72-force-ratio-distance=3
+// CRMARKS: u3-72-force-altitude-ratio=3
+// CRMARKS: u3-72-compare-fields=4
+// CRMARKS: u3-73-net-field-midway=3
+// CRMARKS: u3-73-field-triangle=3
+// CRMARKS: u3-74-scaling=2
+// CRMARKS: u3-74-net-force-triangle=3
+// CRMARKS: u3-74-attract-repel=2
+// CRMARKS: u3-74-force-ratio-distance=3
+// CRMARKS: u3-75-kirchhoff-junction=2
+// CRMARKS: u3-75-kirchhoff-loop=3
+// CRMARKS: u3-76-field-lines-magnet=2
+// CRMARKS: u3-76-field-wire-lines=2
+// CRMARKS: u3-76-compass-wire=3
+// CRMARKS: u3-76-domains=2
+// CRMARKS: u3-76-field-direction=3
+// CRMARKS: u3-77-field-scaling=3
+// CRMARKS: u3-77-compass-solenoid=2
+// CRMARKS: u3-77-hand-rule=2
+// CRMARKS: u3-78-force-direction=3
+// CRMARKS: u3-78-particle-id=4
+// CRMARKS: u3-78-parallel-wires=3
+// CRMARKS: u3-79-lenz-direction=3
+// CRMARKS: u3-79-coil-polarity=3
+// CRMARKS: u3-79-eddy-braking=3
+// CRMARKS: u3-79-transmission=4
+// CRMARKS: u3-710-device-job=3
+// CRMARKS: u3-710-armature=3
+// CRMARKS: u3-710-commutator=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u3-71-field-equation=b
+// BIMODAL: u3-71-field-altitude=a
+// BIMODAL: u3-71-weight-moon=a
+// BIMODAL: u3-72-scaling-mass=a
+// BIMODAL: u3-72-force-ratio-distance=a
+// BIMODAL: u3-72-force-altitude-ratio=a
+// BIMODAL: u3-72-compare-fields=a
+// BIMODAL: u3-73-net-field-midway=a
+// BIMODAL: u3-73-field-triangle=a
+// BIMODAL: u3-74-scaling=a
+// BIMODAL: u3-74-net-force-triangle=a
+// BIMODAL: u3-74-attract-repel=b
+// BIMODAL: u3-74-force-ratio-distance=a
+// BIMODAL: u3-75-kirchhoff-junction=a
+// BIMODAL: u3-75-kirchhoff-loop=a
+// BIMODAL: u3-76-field-lines-magnet=b
+// BIMODAL: u3-76-field-wire-lines=b
+// BIMODAL: u3-76-compass-wire=b
+// BIMODAL: u3-76-domains=b
+// BIMODAL: u3-76-field-direction=b
+// BIMODAL: u3-77-field-scaling=a
+// BIMODAL: u3-77-compass-solenoid=a
+// BIMODAL: u3-77-hand-rule=a
+// BIMODAL: u3-78-force-direction=a
+// BIMODAL: u3-78-particle-id=a
+// BIMODAL: u3-78-parallel-wires=a
+// BIMODAL: u3-79-lenz-direction=b
+// BIMODAL: u3-79-coil-polarity=b
+// BIMODAL: u3-79-eddy-braking=b
+// BIMODAL: u3-79-transmission=b
+// BIMODAL: u3-710-device-job=b
+// BIMODAL: u3-710-armature=b
+// BIMODAL: u3-710-commutator=b
 
 var MU0 = 4 * Math.PI * 1e-7;   // T m/A, permeability of free space
 
@@ -87,7 +156,9 @@ E("u3-71-field-altitude", 3, ["PH12.7.1"], 2, "gen", function(){
     {hKm: hKm}); qq3204.figure = p32figOrbit("altitude "+hKm+" km","Earth"); return qq3204;
 });
 
-E("u3-71-field-radii", 3, ["PH12.7.1"], 3, "gen", function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. g = G M over r squared rearranged once for r, then the answer expressed in Earth radii: one inversion of the taught field formula.
+// LEVELBASIS: u3-71-field-radii=one rearrangement of g = GM/r^2, answered in Earth radii
+E("u3-71-field-radii", 3, ["PH12.7.1"], 2, "gen", function(){
   var Me = 5.97e24, Re = 6.38e6;
   var g = Math.round(rf(1.00, 4.50) * 100) / 100;
   var r = Math.sqrt(PHYS_GRAV * Me / g);
@@ -186,7 +257,9 @@ E("u3-72-scaling-mass", 3, ["PH12.7.2"], 1, "var", varset([
   }
 ]));
 
-E("u3-72-separation-from-force", 3, ["PH12.7.2"], 3, "gen", function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Newton's gravitation law rearranged once for the separation.
+// LEVELBASIS: u3-72-separation-from-force=one rearrangement of F = G m1 m2 / r^2 for the separation
+E("u3-72-separation-from-force", 3, ["PH12.7.2"], 2, "gen", function(){
   var m1 = sfR(rf(3.0, 8.0) * 1e11, 3);
   var m2 = sfR(rf(3.0, 8.0) * 1e11, 3);
   var rTrue = sfR(rf(2.0, 9.0) * 1e3, 3);
@@ -223,7 +296,9 @@ E("u3-72-orbit-period", 3, ["PH12.7.2"], 2, "gen", function(){
     {altKm: altKm}); qq3204.figure = p32figOrbit("altitude "+altKm+" km","Earth"); return qq3204;
 });
 
-E("u3-72-planet-mass-moon", 3, ["PH12.7.2"], 3, "gen", function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Gravity supplying the centripetal force, rearranged to M = 4 pi squared r cubed over G T squared: the taught orbit routine.
+// LEVELBASIS: u3-72-planet-mass-moon=the taught orbit routine, M = 4 pi^2 r^3 / (G T^2)
+E("u3-72-planet-mass-moon", 3, ["PH12.7.2"], 2, "gen", function(){
   var r = sfR(rf(1.5, 6.0) * 1e8, 3);
   var Tdays = sfR(rf(4.0, 28.0), 3);
   var T = Tdays * 86400;
@@ -258,7 +333,9 @@ E("u3-72-force-altitude-ratio", 3, ["PH12.7.2"], 2, "gen", function(){
     {w: w, altKm: altKm});
 });
 
-E("u3-72-compare-fields", 3, ["PH12.7.2"], 3, "var", varset([function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. One proportional relationship, field strength going with mass over radius squared, evaluated as a single ratio.
+// LEVELBASIS: u3-72-compare-fields=one ratio from g proportional to M/R^2
+E("u3-72-compare-fields", 3, ["PH12.7.2"], 2, "var", varset([function(){
   var combos = [[2, 1], [4, 2], [3, 1], [2, 2], [5, 2], [3, 2]];
   var c = pick(combos);
   var mR = c[0], rR = c[1];
@@ -316,7 +393,9 @@ E("u3-73-net-field-midway", 3, ["PH12.7.3"], 2, "gen", function(){
     {q1: q1, q2: q2, d: d, opp: opp}); qq3204.figure = p32figMidway(q1,q2,d,opp); return qq3204;
 });
 
-E("u3-73-field-two-charges-point", 3, ["PH12.7.3"], 3, "gen", function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Each charge's field computed and the two subtracted on a line: the taught superposition routine.
+// LEVELBASIS: u3-73-field-two-charges-point=the taught superposition routine for two charges on a line
+E("u3-73-field-two-charges-point", 3, ["PH12.7.3"], 2, "gen", function(){
   var q1 = sfR(rf(2.0, 8.0), 3);
   var q2 = sfR(rf(2.0, 8.0), 3);
   var d1 = sfR(rf(0.15, 0.45), 3);
@@ -387,7 +466,9 @@ E("u3-73-field-lines-concept", 3, ["PH12.7.3"], 1, "var", varset([
   }
 ]));
 
-E("u3-73-zero-field-point", 3, ["PH12.7.3"], 3, "gen", function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Field magnitudes set equal and solved; the charge ratios are perfect squares on every deal, so the taught zero-point setup collapses to one ratio of distances.
+// LEVELBASIS: u3-73-zero-field-point=the taught zero-field-point setup; charge ratios are perfect squares
+E("u3-73-zero-field-point", 3, ["PH12.7.3"], 2, "gen", function(){
   var base = pick([1.5, 2.0, 2.5, 3.0]);
   var mult = pick([4, 9]);
   var q1 = base, q2 = base * mult;
@@ -443,7 +524,9 @@ E("u3-74-scaling", 3, ["PH12.7.4"], 1, "var", varset([
   }
 ]));
 
-E("u3-74-separation-from-force", 3, ["PH12.7.4"], 3, "gen", function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Coulomb's law rearranged once for the separation.
+// LEVELBASIS: u3-74-separation-from-force=one rearrangement of Coulomb's law for the separation
+E("u3-74-separation-from-force", 3, ["PH12.7.4"], 2, "gen", function(){
   var q1 = sfR(rf(1.0, 8.0), 3);
   var q2 = sfR(rf(1.0, 8.0), 3);
   var rTrue = sfR(rf(0.100, 0.600), 3);
@@ -456,7 +539,9 @@ E("u3-74-separation-from-force", 3, ["PH12.7.4"], 3, "gen", function(){
     {q1: q1, q2: q2, F: F}); qq3204.figure = p32figTwoSpheres("+"+gF(q1)+" \u03BCC","+"+gF(q2)+" \u03BCC","?"); return qq3204;
 });
 
-E("u3-74-charge-from-force", 3, ["PH12.7.4"], 3, "gen", function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. With equal charges Coulomb's law reads F = k q squared over r squared, so q is one square root: one rearrangement.
+// LEVELBASIS: u3-74-charge-from-force=one rearrangement of Coulomb's law for equal charges
+E("u3-74-charge-from-force", 3, ["PH12.7.4"], 2, "gen", function(){
   var qTrue = sfR(rf(1.0, 9.0), 3);
   var r = sfR(rf(0.100, 0.500), 3);
   var F = sfR(PHYS_K * qTrue * 1e-6 * qTrue * 1e-6 / (r * r), 3);
@@ -468,7 +553,9 @@ E("u3-74-charge-from-force", 3, ["PH12.7.4"], 3, "gen", function(){
     {r: r, F: F}); qq3204.figure = p32figTwoSpheres("? \u03BCC","? \u03BCC",gF(r)+" m"); return qq3204;
 });
 
-E("u3-74-net-force-collinear", 3, ["PH12.7.4"], 3, "gen", function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Two Coulomb forces on the middle charge, subtracted: the taught collinear superposition routine.
+// LEVELBASIS: u3-74-net-force-collinear=two Coulomb forces subtracted on a line
+E("u3-74-net-force-collinear", 3, ["PH12.7.4"], 2, "gen", function(){
   var qA = sfR(rf(2.0, 6.0), 3);
   var qB = sfR(rf(2.0, 6.0), 3);
   var qC = sfR(rf(2.0, 6.0), 3);
@@ -678,7 +765,9 @@ E("u3-75-parallel-resistance", 3, ["PH12.7.5"], 2, "gen", function(){
     {r1: r1, r2: r2}); qq3204.figure = p32figCircuitParallel(null,r1,r2); return qq3204;
 });
 
-E("u3-75-combination-circuit", 3, ["PH12.7.5"], 3, "gen", function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Reduce the parallel pair, add the series resistor, then I = V over R: the taught circuit-reduction routine.
+// LEVELBASIS: u3-75-combination-circuit=the taught series-parallel reduction routine
+E("u3-75-combination-circuit", 3, ["PH12.7.5"], 2, "gen", function(){
   var V = pick([12, 24, 36, 48]);
   var r1 = ri(2, 20);
   var r2 = ri(4, 40);
@@ -719,7 +808,20 @@ E("u3-75-parallel-branches", 3, ["PH12.7.5"], 2, "gen", function(){
     {V: V, r1: r1, r2: r2}); qq3204.figure = p32figCircuitParallel(V,r1,r2); return qq3204;
 });
 
-E("u3-75-fuse-rating", 3, ["PH12.7.5"], 3, "gen", function(){
+E("u3-75-series-voltage", 3, ["PH12.7.5"], 2, "gen", function(){
+  var c = pick([[12, 2, 4], [12, 4, 8], [18, 3, 6], [18, 4, 8], [24, 4, 8], [24, 6, 10], [24, 8, 16], [30, 5, 10], [30, 8, 12], [36, 6, 12], [36, 12, 24], [42, 7, 14], [48, 8, 16], [48, 16, 32], [60, 10, 20]]);
+  var V = c[0], R1 = c[1], R2 = c[2];
+  var Rt = R1 + R2;
+  var I = V / Rt;
+  var ans = sfR(I * R2, 3);
+  return numq("A " + V + " V battery is connected to two resistors in series, " + R1 + " \u03A9 and " + R2 + " \u03A9. Calculate the voltage across the " + R2 + " \u03A9 resistor. Give your answer in V.",
+    ans, Math.max(0.02 * Math.abs(ans), 1e-9),
+    "Resistors in series add: total resistance = " + R1 + " \u03A9 + " + R2 + " \u03A9 = " + Rt + " \u03A9. The current is the same everywhere in a series circuit: I = V/R = " + V + " V \u00F7 " + Rt + " \u03A9 = " + gF(sfR(I, 3)) + " A. Voltage across the " + R2 + " \u03A9 resistor: V = IR = " + gF(sfR(I, 3)) + " A \u00D7 " + R2 + " \u03A9 = " + F3(ans) + " V. The voltage across the " + R2 + " \u03A9 resistor is " + F3(ans) + " V.",
+    {V: V, R1: R1, R2: R2});
+});
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Powers added, current from P over V, compared with the breaker rating: one taught chain ending in a comparison the options restate.
+// LEVELBASIS: u3-75-fuse-rating=total power over voltage, compared with the breaker rating
+E("u3-75-fuse-rating", 3, ["PH12.7.5"], 2, "gen", function(){
   var over = Math.random() < 0.5;
   var apps = over ? [ri(1300, 1600), ri(800, 1100), ri(500, 800)] : [ri(600, 900), ri(300, 500), ri(100, 300)];
   var P = apps[0] + apps[1] + apps[2];
@@ -936,7 +1038,9 @@ E("u3-77-current-from-field", 3, ["PH12.7.7"], 2, "gen", function(){
     {B: B, r: r}); qq3204.figure = p32figWireCircles(); return qq3204;
 });
 
-E("u3-77-net-field-two-wires", 3, ["PH12.7.7"], 3, "gen", function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Each wire's field from B = mu0 I over 2 pi r, added or subtracted by the right-hand rule: the taught two-wire superposition routine.
+// LEVELBASIS: u3-77-net-field-two-wires=the taught two-wire field superposition routine
+E("u3-77-net-field-two-wires", 3, ["PH12.7.7"], 2, "gen", function(){
   var I1 = sfR(rf(4.0, 20.0), 3);
   var I2 = sfR(rf(4.0, 20.0), 3);
   var d = sfR(rf(0.040, 0.200), 3);
@@ -1140,7 +1244,9 @@ E("u3-78-circular-radius", 3, ["PH12.7.8"], 2, "gen", function(){
     {v: v, B: B}); qq3204.figure = p32figChargeCircle(gF(v)+" m/s",gF(B)+" T","?","proton"); return qq3204;
 });
 
-E("u3-78-circular-speed", 3, ["PH12.7.8"], 3, "gen", function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. q v B = m v squared over r rearranged once to v = q B r over m.
+// LEVELBASIS: u3-78-circular-speed=one rearrangement of qvB = mv^2/r
+E("u3-78-circular-speed", 3, ["PH12.7.8"], 2, "gen", function(){
   var B = sfR(rf(0.200, 1.50), 3);
   var r = sfR(rf(0.050, 0.600), 3);
   var v = PHYS_E * B * r / PHYS_MP;
@@ -1163,7 +1269,9 @@ E("u3-78-field-from-orbit", 3, ["PH12.7.8"], 2, "gen", function(){
     {v: v, r: r}); qq3204.figure = p32figChargeCircle(gF(v)+" m/s","?",gF(r)+" m","alpha particle"); return qq3204;
 });
 
-E("u3-78-particle-id", 3, ["PH12.7.8"], 3, "gen", function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. One proportional relationship, radius going with m over q, applied to the alpha particle whose ratio is double the proton's.
+// LEVELBASIS: u3-78-particle-id=one ratio from r proportional to m/q
+E("u3-78-particle-id", 3, ["PH12.7.8"], 2, "gen", function(){
   var rp = sfR(rf(0.100, 0.800), 3);
   var key = F3(2 * rp) + " m";
   return mcq("A proton enters a uniform magnetic field at a certain speed, perpendicular to the field, and follows a circular path of radius " + gF(rp) + " m. An alpha particle (4 times the proton's mass, 2 times its charge) enters the same field at the same speed. What is the radius of the alpha particle's path?",
@@ -1317,7 +1425,9 @@ E("u3-79-transformer", 3, ["PH12.7.9"], 2, "gen", function(){
     {Np: Np, Ns: Ns, Vp: Vp}); qq3204.figure = p32figTransformer(Np,Ns,Vp); return qq3204;
 });
 
-E("u3-79-transmission", 3, ["PH12.7.9"], 3, "gen", function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Current from P over V at both voltages and losses scaling with current squared: the taught account of high-voltage transmission, with a tenfold step-up on every deal.
+// LEVELBASIS: u3-79-transmission=the taught transmission scaling: current down tenfold, losses down a hundredfold
+E("u3-79-transmission", 3, ["PH12.7.9"], 2, "gen", function(){
   var Pmw = ri(15, 120);
   var VkV = ri(8, 30);
   var Ilo = Pmw * 1e6 / (VkV * 1e3);
@@ -1472,7 +1582,9 @@ E("u3-710-commutator", 3, ["PH12.7.10"], 2, "var", varset([
   }
 ]));
 
-E("u3-710-lift-motor", 3, ["PH12.7.10"], 3, "gen", function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Mechanical power m g v equated to electrical power V I: two taught power formulas chained.
+// LEVELBASIS: u3-710-lift-motor=mechanical power mgv equated to electrical power VI
+E("u3-710-lift-motor", 3, ["PH12.7.10"], 2, "gen", function(){
   var V = pick([24, 36, 48]);
   var m = sfR(rf(20, 120), 3);
   var v = sfR(rf(0.200, 0.900), 3);

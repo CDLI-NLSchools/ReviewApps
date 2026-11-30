@@ -893,7 +893,9 @@ E("u1-51-resultant-cr",1,["PH12.5.1"],2,"gen",function(){
     {a:a,b:b,c:c}); qq3204.figure = p32figResultant3(a,b,c); return qq3204;
 });
 
-E("u1-51-claims",1,["PH12.5.1"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The flaw is the same on every deal, adding perpendicular legs as if they were in a straight line, the vectors section's standard cautionary tale; evaluating the claim is one Pythagoras.
+// LEVELBASIS: u1-51-claims=recognition of the taught scalar-addition error; one Pythagoras to evaluate the claim
+E("u1-51-claims",1,["PH12.5.1"],2,"gen",function(){
   var a=ri(18,95), b=ri(18,95), tr=0;
   while(a===b&&tr<50){b=ri(18,95);tr++;}
   var R=Math.sqrt(a*a+b*b);
@@ -953,7 +955,9 @@ E("u1-52-two-frames",1,["PH12.5.2"],2,"gen",function(){
     {s1:s1,s2:s2});
 });
 
-E("u1-52-who-is-right",1,["PH12.5.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 1. One recalled fact decides every deal: motion is always described relative to a chosen frame of reference. No computation and no procedure is involved.
+// LEVELBASIS: u1-52-who-is-right=one recalled fact: motion is relative to the chosen frame of reference
+E("u1-52-who-is-right",1,["PH12.5.2"],1,"gen",function(){
   var veh=pick(["train","ferry","bus"]);
   var V=ri(10,30);
   return mcq("A passenger sits in a "+veh+" that moves at a steady "+gF(V)+" m/s. The passenger says, \"I am at rest.\" A person standing outside says, \"You are moving at "+gF(V)+" m/s.\" Who is correct?",
@@ -996,7 +1000,9 @@ E("u1-53-drift-cr",1,["PH12.5.3"],2,"gen",function(){
     {w:w,vb:vb,vc:vc}); qq3204.figure = p32figRiver(vb,vc,w,"drift"); return qq3204;
 });
 
-E("u1-53-heading-cr",1,["PH12.5.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The heading that lands a boat directly across is the taught relative-velocity routine: the upstream component must cancel the current, one arcsin of current over boat speed.
+// LEVELBASIS: u1-53-heading-cr=the taught heading routine, sin of the angle = current over boat speed
+E("u1-53-heading-cr",1,["PH12.5.3"],2,"gen",function(){
   var vb=pick([5.0,5.5,6.0,6.5,7.0,7.5,8.0]), vc=ri(2,9)/2;
   var ratio4=sfR(vc/vb,4), th=Math.asin(vc/vb)*180/Math.PI, ans=sfR(th,3);
   var cos4=sfR(Math.cos(th*Math.PI/180),4), cross4=sfR(vb*cos4,4);
@@ -1016,7 +1022,9 @@ E("u1-53-aircraft-ground",1,["PH12.5.3"],2,"gen",function(){
     {va:va,vw:vw}); qq3204.figure = p32figAircraft(va,vw,"ground"); return qq3204;
 });
 
-E("u1-53-aircraft-heading-cr",1,["PH12.5.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The heading that holds a due-north track is the same taught relative-velocity routine: one arcsin of wind over airspeed.
+// LEVELBASIS: u1-53-aircraft-heading-cr=the taught heading routine, sin of the angle = wind over airspeed
+E("u1-53-aircraft-heading-cr",1,["PH12.5.3"],2,"gen",function(){
   var va=ri(160,280), vw=ri(25,85);
   var ratio4=sfR(vw/va,4), th=Math.asin(vw/va)*180/Math.PI, ans=sfR(th,3);
   var diff=va*va-vw*vw, vg=Math.sqrt(diff);
@@ -1110,7 +1118,9 @@ E("u1-54-angled-range",1,["PH12.5.4"],2,"gen",function(){
     {v:v,th:th}); qq3204.figure = p32figLaunch(v,th,"range"); return qq3204;
 });
 
-E("u1-54-hit-or-miss-cr",1,["PH12.5.4"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Components, time from the horizontal motion, height from the vertical motion, then a comparison with the fence: the standard projectile routine, with the yes or no verdict the comparison at its end.
+// LEVELBASIS: u1-54-hit-or-miss-cr=the standard projectile routine ending in a height comparison
+E("u1-54-hit-or-miss-cr",1,["PH12.5.4"],2,"gen",function(){
   var v=ri(19,30), th=pick([35,40,45,50,55]);
   var rad=th*Math.PI/180, s4=sfR(Math.sin(rad),4), c4=sfR(Math.cos(rad),4);
   var vy4=sfR(v*s4,4), vx4=sfR(v*c4,4);
@@ -1191,7 +1201,9 @@ E("u1-55-rebound",1,["PH12.5.5"],2,"gen",function(){
     {m:m,vi:vi,vf:vf});
 });
 
-E("u1-55-stick-2d-cr",1,["PH12.5.5"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Momentum conserved separately in each direction, the components combined by Pythagoras, divided by the total mass: the taught routine for a two-dimensional sticking collision.
+// LEVELBASIS: u1-55-stick-2d-cr=the taught component-wise momentum routine for a 2D sticking collision
+E("u1-55-stick-2d-cr",1,["PH12.5.5"],2,"gen",function(){
   var m1=ri(2,12)/2, v1=ri(4,16)/2, m2=ri(2,12)/2, v2=ri(4,16)/2;
   var p1=sfR(m1*v1,4), p2=sfR(m2*v2,4);
   var sq1=sfR(p1*p1,4), sq2=sfR(p2*p2,4), sum=sfR(sq1+sq2,4), P4=sfR(Math.sqrt(sum),4);
@@ -1203,7 +1215,9 @@ E("u1-55-stick-2d-cr",1,["PH12.5.5"],3,"gen",function(){
     {m1:m1,v1:v1,m2:m2,v2:v2}); qq3204.figure = p32figMom2D(gF(m1)+" kg at "+gF(v1)+" m/s east",gF(m2)+" kg at "+gF(v2)+" m/s north",null); return qq3204;
 });
 
-E("u1-55-third-piece-cr",1,["PH12.5.5"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The total momentum stays zero, so the third piece balances the other two component by component: the taught explosion routine.
+// LEVELBASIS: u1-55-third-piece-cr=the taught zero-total-momentum explosion routine, component by component
+E("u1-55-third-piece-cr",1,["PH12.5.5"],2,"gen",function(){
   var a=ri(1,5), v1=ri(4,12), b=ri(1,5), v2=ri(4,12), c=ri(1,6);
   var p1=sfR(a*v1,4), p2=sfR(b*v2,4);
   var sq1=sfR(p1*p1,4), sq2=sfR(p2*p2,4), sum=sfR(sq1+sq2,4), P4=sfR(Math.sqrt(sum),4);
@@ -1401,7 +1415,9 @@ E("u2-61-scaling-cr",2,["PH12.6.1"],2,"gen",function(){
     {k:k,F1:F1});
 });
 
-E("u2-61-claim-judge",2,["PH12.6.1"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Each claim is decided by one taught relationship (frequency is the reciprocal of period, acceleration goes with speed squared over radius, force with speed squared, mass cancels on a banked curve); the claims are the unit's standard misconceptions.
+// LEVELBASIS: u2-61-claim-judge=claim judgements each decided by one taught circular-motion relationship
+E("u2-61-claim-judge",2,["PH12.6.1"],2,"var",varset([
   function(){
     var m=1.50, r=2.00;
     var v1=4.00, v2=8.00;
@@ -1498,7 +1514,9 @@ E("u2-62-loop-bottom",2,["PH12.6.2"],2,"gen",function(){
     {m:m,v:v,r:r}); qq3204.figure = p32figLoop(r,v,m,"bottom"); return qq3204;
 });
 
-E("u2-62-minspeed-cr",2,["PH12.6.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Minimum speed at the top of a loop is a named situation whose taught condition, the normal force just reaching zero, gives v = square root of g r directly.
+// LEVELBASIS: u2-62-minspeed-cr=the taught minimum-speed condition at the top of a loop, v = sqrt(g r)
+E("u2-62-minspeed-cr",2,["PH12.6.2"],2,"gen",function(){
   var r=sfR(rf(4.0,14.0),3);
   var v2_4=sfR(9.8*r,4), ans=sfR(Math.sqrt(v2_4),3);
   var qq3204 = numq("A roller coaster car goes around a vertical loop of radius "+gF(r)+" m. What is the minimum speed the car can have at the top of the loop and still stay on the track? Give your answer in m/s.",
@@ -1520,7 +1538,9 @@ E("u2-62-dip-cr",2,["PH12.6.2"],2,"gen",function(){
     {m:m,v:v,r:r}); qq3204.figure = p32figDip(r,v,m); return qq3204;
 });
 
-E("u2-62-banked-cr",2,["PH12.6.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. tan of the banking angle = v squared over r g, applied once: the taught frictionless banked-curve routine.
+// LEVELBASIS: u2-62-banked-cr=the taught banked-curve routine, tan of the angle = v^2/(r g)
+E("u2-62-banked-cr",2,["PH12.6.2"],2,"gen",function(){
   var v,r,v24,rg4,ratio4,ans;
   do {
     v=sfR(rf(12.0,26.0),3); r=sfR(rf(45.0,95.0),3);
@@ -1568,7 +1588,9 @@ E("u2-62-effective-weight",2,["PH12.6.2"],1,"var",varset([
   }
 ]));
 
-E("u2-62-claim-judge",2,["PH12.6.2"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Each claim is decided by one taught loop or curve relationship (normal force equals centripetal force plus or minus the weight, weightless only at the minimum speed, no friction means no centripetal force).
+// LEVELBASIS: u2-62-claim-judge=claim judgements each decided by one taught loop or curve relationship
+E("u2-62-claim-judge",2,["PH12.6.2"],2,"var",varset([
   function(){
     var m=0.500, v=6.00, r=0.800;
     var s=sfR(v*v,4), p=sfR(m*s,4), Fc=sfR(p/r,4), W=sfR(m*9.8,4), N=sfR(Fc-W,4);
@@ -1704,7 +1726,9 @@ E("u2-63-pulley-tension-mc",2,["PH12.6.3"],2,"gen",function(){
     {mt:mt,mh:mh}); qq3204.figure = p32figPulleyH(mt,mh); return qq3204;
 });
 
-E("u2-63-pulley-cr",2,["PH12.6.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The two masses treated as one system, with the slope component and kinetic friction opposing: the taught connected-masses routine.
+// LEVELBASIS: u2-63-pulley-cr=the taught system method for connected masses with friction on a slope
+E("u2-63-pulley-cr",2,["PH12.6.3"],2,"gen",function(){
   var mi,mh,ang,mu,rad,sinR,cosR,Wh4,Wi4,par4,nor4,fr4,net1,net4,tot4,a4,ans;
   do {
     mi=sfR(rf(3.0,9.0),3); mh=sfR(rf(6.0,14.0),3); ang=pick([20,25,30]); mu=pick([0.100,0.160,0.220]); rad=ang*Math.PI/180;
@@ -1720,7 +1744,9 @@ E("u2-63-pulley-cr",2,["PH12.6.3"],3,"gen",function(){
     {mi:mi,mh:mh,ang:ang,mu:mu}); qq3204.figure = p32figPulleyIncline(mi,mh,ang,mu); return qq3204;
 });
 
-E("u2-63-judge",2,["PH12.6.3"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Each claim is decided by one taught relationship (acceleration from net force over total mass, tension below the hanging weight while the system accelerates, a = g sin of the slope angle, static friction adjusting up to its maximum).
+// LEVELBASIS: u2-63-judge=claim judgements each decided by one taught dynamics relationship
+E("u2-63-judge",2,["PH12.6.3"],2,"var",varset([
   function(){
     var mt=4.00, mh=2.00;
     var Wh=sfR(mh*9.8,4), tot=sfR(mt+mh,4), a=sfR(Wh/tot,4), T=sfR(mt*a,4);
@@ -1882,7 +1908,9 @@ E("u2-64-bridge-mc",2,["PH12.6.4"],2,"gen",function(){
     {mb:mb,mw:mw}); qq3204.figure = p32figBridge(mb,mw); return qq3204;
 });
 
-E("u2-64-ladder-cr",2,["PH12.6.4"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Torques about the foot of a ladder against a smooth wall: the canonical equilibrium problem of the unit, giving friction = W over 2 tan of the angle.
+// LEVELBASIS: u2-64-ladder-cr=the taught ladder equilibrium routine, torques about the foot
+E("u2-64-ladder-cr",2,["PH12.6.4"],2,"gen",function(){
   var m=sfR(rf(11.0,17.0),3), ang=pick([55,60,65,70]), L=pick([4.0,5.0,6.0]), rad=ang*Math.PI/180;
   var tanR=sfR(Math.tan(rad),3);
   var W4=sfR(m*9.8,4), half4=sfR(W4/2,4), Nw4=sfR(half4/tanR,4), ans=sfR(Nw4,3);
@@ -2051,7 +2079,9 @@ E("u3-71-field-altitude", 3, ["PH12.7.1"], 2, "gen", function(){
     {hKm: hKm}); qq3204.figure = p32figOrbit("altitude "+hKm+" km","Earth"); return qq3204;
 });
 
-E("u3-71-field-radii", 3, ["PH12.7.1"], 3, "gen", function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. g = G M over r squared rearranged once for r, then the answer expressed in Earth radii: one inversion of the taught field formula.
+// LEVELBASIS: u3-71-field-radii=one rearrangement of g = GM/r^2, answered in Earth radii
+E("u3-71-field-radii", 3, ["PH12.7.1"], 2, "gen", function(){
   var Me = 5.97e24, Re = 6.38e6;
   var g = Math.round(rf(1.00, 4.50) * 100) / 100;
   var r = Math.sqrt(PHYS_GRAV * Me / g);
@@ -2150,7 +2180,9 @@ E("u3-72-scaling-mass", 3, ["PH12.7.2"], 1, "var", varset([
   }
 ]));
 
-E("u3-72-separation-from-force", 3, ["PH12.7.2"], 3, "gen", function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Newton's gravitation law rearranged once for the separation.
+// LEVELBASIS: u3-72-separation-from-force=one rearrangement of F = G m1 m2 / r^2 for the separation
+E("u3-72-separation-from-force", 3, ["PH12.7.2"], 2, "gen", function(){
   var m1 = sfR(rf(3.0, 8.0) * 1e11, 3);
   var m2 = sfR(rf(3.0, 8.0) * 1e11, 3);
   var rTrue = sfR(rf(2.0, 9.0) * 1e3, 3);
@@ -2187,7 +2219,9 @@ E("u3-72-orbit-period", 3, ["PH12.7.2"], 2, "gen", function(){
     {altKm: altKm}); qq3204.figure = p32figOrbit("altitude "+altKm+" km","Earth"); return qq3204;
 });
 
-E("u3-72-planet-mass-moon", 3, ["PH12.7.2"], 3, "gen", function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Gravity supplying the centripetal force, rearranged to M = 4 pi squared r cubed over G T squared: the taught orbit routine.
+// LEVELBASIS: u3-72-planet-mass-moon=the taught orbit routine, M = 4 pi^2 r^3 / (G T^2)
+E("u3-72-planet-mass-moon", 3, ["PH12.7.2"], 2, "gen", function(){
   var r = sfR(rf(1.5, 6.0) * 1e8, 3);
   var Tdays = sfR(rf(4.0, 28.0), 3);
   var T = Tdays * 86400;
@@ -2222,7 +2256,9 @@ E("u3-72-force-altitude-ratio", 3, ["PH12.7.2"], 2, "gen", function(){
     {w: w, altKm: altKm});
 });
 
-E("u3-72-compare-fields", 3, ["PH12.7.2"], 3, "var", varset([function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. One proportional relationship, field strength going with mass over radius squared, evaluated as a single ratio.
+// LEVELBASIS: u3-72-compare-fields=one ratio from g proportional to M/R^2
+E("u3-72-compare-fields", 3, ["PH12.7.2"], 2, "var", varset([function(){
   var combos = [[2, 1], [4, 2], [3, 1], [2, 2], [5, 2], [3, 2]];
   var c = pick(combos);
   var mR = c[0], rR = c[1];
@@ -2280,7 +2316,9 @@ E("u3-73-net-field-midway", 3, ["PH12.7.3"], 2, "gen", function(){
     {q1: q1, q2: q2, d: d, opp: opp}); qq3204.figure = p32figMidway(q1,q2,d,opp); return qq3204;
 });
 
-E("u3-73-field-two-charges-point", 3, ["PH12.7.3"], 3, "gen", function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Each charge's field computed and the two subtracted on a line: the taught superposition routine.
+// LEVELBASIS: u3-73-field-two-charges-point=the taught superposition routine for two charges on a line
+E("u3-73-field-two-charges-point", 3, ["PH12.7.3"], 2, "gen", function(){
   var q1 = sfR(rf(2.0, 8.0), 3);
   var q2 = sfR(rf(2.0, 8.0), 3);
   var d1 = sfR(rf(0.15, 0.45), 3);
@@ -2351,7 +2389,9 @@ E("u3-73-field-lines-concept", 3, ["PH12.7.3"], 1, "var", varset([
   }
 ]));
 
-E("u3-73-zero-field-point", 3, ["PH12.7.3"], 3, "gen", function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Field magnitudes set equal and solved; the charge ratios are perfect squares on every deal, so the taught zero-point setup collapses to one ratio of distances.
+// LEVELBASIS: u3-73-zero-field-point=the taught zero-field-point setup; charge ratios are perfect squares
+E("u3-73-zero-field-point", 3, ["PH12.7.3"], 2, "gen", function(){
   var base = pick([1.5, 2.0, 2.5, 3.0]);
   var mult = pick([4, 9]);
   var q1 = base, q2 = base * mult;
@@ -2407,7 +2447,9 @@ E("u3-74-scaling", 3, ["PH12.7.4"], 1, "var", varset([
   }
 ]));
 
-E("u3-74-separation-from-force", 3, ["PH12.7.4"], 3, "gen", function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Coulomb's law rearranged once for the separation.
+// LEVELBASIS: u3-74-separation-from-force=one rearrangement of Coulomb's law for the separation
+E("u3-74-separation-from-force", 3, ["PH12.7.4"], 2, "gen", function(){
   var q1 = sfR(rf(1.0, 8.0), 3);
   var q2 = sfR(rf(1.0, 8.0), 3);
   var rTrue = sfR(rf(0.100, 0.600), 3);
@@ -2420,7 +2462,9 @@ E("u3-74-separation-from-force", 3, ["PH12.7.4"], 3, "gen", function(){
     {q1: q1, q2: q2, F: F}); qq3204.figure = p32figTwoSpheres("+"+gF(q1)+" \u03BCC","+"+gF(q2)+" \u03BCC","?"); return qq3204;
 });
 
-E("u3-74-charge-from-force", 3, ["PH12.7.4"], 3, "gen", function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. With equal charges Coulomb's law reads F = k q squared over r squared, so q is one square root: one rearrangement.
+// LEVELBASIS: u3-74-charge-from-force=one rearrangement of Coulomb's law for equal charges
+E("u3-74-charge-from-force", 3, ["PH12.7.4"], 2, "gen", function(){
   var qTrue = sfR(rf(1.0, 9.0), 3);
   var r = sfR(rf(0.100, 0.500), 3);
   var F = sfR(PHYS_K * qTrue * 1e-6 * qTrue * 1e-6 / (r * r), 3);
@@ -2432,7 +2476,9 @@ E("u3-74-charge-from-force", 3, ["PH12.7.4"], 3, "gen", function(){
     {r: r, F: F}); qq3204.figure = p32figTwoSpheres("? \u03BCC","? \u03BCC",gF(r)+" m"); return qq3204;
 });
 
-E("u3-74-net-force-collinear", 3, ["PH12.7.4"], 3, "gen", function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Two Coulomb forces on the middle charge, subtracted: the taught collinear superposition routine.
+// LEVELBASIS: u3-74-net-force-collinear=two Coulomb forces subtracted on a line
+E("u3-74-net-force-collinear", 3, ["PH12.7.4"], 2, "gen", function(){
   var qA = sfR(rf(2.0, 6.0), 3);
   var qB = sfR(rf(2.0, 6.0), 3);
   var qC = sfR(rf(2.0, 6.0), 3);
@@ -2642,7 +2688,9 @@ E("u3-75-parallel-resistance", 3, ["PH12.7.5"], 2, "gen", function(){
     {r1: r1, r2: r2}); qq3204.figure = p32figCircuitParallel(null,r1,r2); return qq3204;
 });
 
-E("u3-75-combination-circuit", 3, ["PH12.7.5"], 3, "gen", function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Reduce the parallel pair, add the series resistor, then I = V over R: the taught circuit-reduction routine.
+// LEVELBASIS: u3-75-combination-circuit=the taught series-parallel reduction routine
+E("u3-75-combination-circuit", 3, ["PH12.7.5"], 2, "gen", function(){
   var V = pick([12, 24, 36, 48]);
   var r1 = ri(2, 20);
   var r2 = ri(4, 40);
@@ -2694,7 +2742,9 @@ E("u3-75-series-voltage", 3, ["PH12.7.5"], 2, "gen", function(){
     "Resistors in series add: total resistance = " + R1 + " \u03A9 + " + R2 + " \u03A9 = " + Rt + " \u03A9. The current is the same everywhere in a series circuit: I = V/R = " + V + " V \u00F7 " + Rt + " \u03A9 = " + gF(sfR(I, 3)) + " A. Voltage across the " + R2 + " \u03A9 resistor: V = IR = " + gF(sfR(I, 3)) + " A \u00D7 " + R2 + " \u03A9 = " + F3(ans) + " V. The voltage across the " + R2 + " \u03A9 resistor is " + F3(ans) + " V.",
     {V: V, R1: R1, R2: R2});
 });
-E("u3-75-fuse-rating", 3, ["PH12.7.5"], 3, "gen", function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Powers added, current from P over V, compared with the breaker rating: one taught chain ending in a comparison the options restate.
+// LEVELBASIS: u3-75-fuse-rating=total power over voltage, compared with the breaker rating
+E("u3-75-fuse-rating", 3, ["PH12.7.5"], 2, "gen", function(){
   var over = Math.random() < 0.5;
   var apps = over ? [ri(1300, 1600), ri(800, 1100), ri(500, 800)] : [ri(600, 900), ri(300, 500), ri(100, 300)];
   var P = apps[0] + apps[1] + apps[2];
@@ -2911,7 +2961,9 @@ E("u3-77-current-from-field", 3, ["PH12.7.7"], 2, "gen", function(){
     {B: B, r: r}); qq3204.figure = p32figWireCircles(); return qq3204;
 });
 
-E("u3-77-net-field-two-wires", 3, ["PH12.7.7"], 3, "gen", function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Each wire's field from B = mu0 I over 2 pi r, added or subtracted by the right-hand rule: the taught two-wire superposition routine.
+// LEVELBASIS: u3-77-net-field-two-wires=the taught two-wire field superposition routine
+E("u3-77-net-field-two-wires", 3, ["PH12.7.7"], 2, "gen", function(){
   var I1 = sfR(rf(4.0, 20.0), 3);
   var I2 = sfR(rf(4.0, 20.0), 3);
   var d = sfR(rf(0.040, 0.200), 3);
@@ -3115,7 +3167,9 @@ E("u3-78-circular-radius", 3, ["PH12.7.8"], 2, "gen", function(){
     {v: v, B: B}); qq3204.figure = p32figChargeCircle(gF(v)+" m/s",gF(B)+" T","?","proton"); return qq3204;
 });
 
-E("u3-78-circular-speed", 3, ["PH12.7.8"], 3, "gen", function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. q v B = m v squared over r rearranged once to v = q B r over m.
+// LEVELBASIS: u3-78-circular-speed=one rearrangement of qvB = mv^2/r
+E("u3-78-circular-speed", 3, ["PH12.7.8"], 2, "gen", function(){
   var B = sfR(rf(0.200, 1.50), 3);
   var r = sfR(rf(0.050, 0.600), 3);
   var v = PHYS_E * B * r / PHYS_MP;
@@ -3138,7 +3192,9 @@ E("u3-78-field-from-orbit", 3, ["PH12.7.8"], 2, "gen", function(){
     {v: v, r: r}); qq3204.figure = p32figChargeCircle(gF(v)+" m/s","?",gF(r)+" m","alpha particle"); return qq3204;
 });
 
-E("u3-78-particle-id", 3, ["PH12.7.8"], 3, "gen", function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. One proportional relationship, radius going with m over q, applied to the alpha particle whose ratio is double the proton's.
+// LEVELBASIS: u3-78-particle-id=one ratio from r proportional to m/q
+E("u3-78-particle-id", 3, ["PH12.7.8"], 2, "gen", function(){
   var rp = sfR(rf(0.100, 0.800), 3);
   var key = F3(2 * rp) + " m";
   return mcq("A proton enters a uniform magnetic field at a certain speed, perpendicular to the field, and follows a circular path of radius " + gF(rp) + " m. An alpha particle (4 times the proton's mass, 2 times its charge) enters the same field at the same speed. What is the radius of the alpha particle's path?",
@@ -3292,7 +3348,9 @@ E("u3-79-transformer", 3, ["PH12.7.9"], 2, "gen", function(){
     {Np: Np, Ns: Ns, Vp: Vp}); qq3204.figure = p32figTransformer(Np,Ns,Vp); return qq3204;
 });
 
-E("u3-79-transmission", 3, ["PH12.7.9"], 3, "gen", function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Current from P over V at both voltages and losses scaling with current squared: the taught account of high-voltage transmission, with a tenfold step-up on every deal.
+// LEVELBASIS: u3-79-transmission=the taught transmission scaling: current down tenfold, losses down a hundredfold
+E("u3-79-transmission", 3, ["PH12.7.9"], 2, "gen", function(){
   var Pmw = ri(15, 120);
   var VkV = ri(8, 30);
   var Ilo = Pmw * 1e6 / (VkV * 1e3);
@@ -3447,7 +3505,9 @@ E("u3-710-commutator", 3, ["PH12.7.10"], 2, "var", varset([
   }
 ]));
 
-E("u3-710-lift-motor", 3, ["PH12.7.10"], 3, "gen", function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Mechanical power m g v equated to electrical power V I: two taught power formulas chained.
+// LEVELBASIS: u3-710-lift-motor=mechanical power mgv equated to electrical power VI
+E("u3-710-lift-motor", 3, ["PH12.7.10"], 2, "gen", function(){
   var V = pick([24, 36, 48]);
   var m = sfR(rf(20, 120), 3);
   var v = sfR(rf(0.200, 0.900), 3);
@@ -3698,7 +3758,9 @@ E("u4-82-photoelectric-cr",4,["PH12.8.2"],2,"gen",function(){
     {lam:lam,phi:phi}); qq3204.figure = p32figPhoto(gF(lam)+" nm","work function "+gF(phi)+" eV",true); return qq3204;
 });
 
-E("u4-82-threshold-cr",4,["PH12.8.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Threshold wavelength from h c over the work function, converted to joules first: one taught formula; the two-lamp story in the stem is never asked about.
+// LEVELBASIS: u4-82-threshold-cr=one application of threshold wavelength = hc/work function; the lamp comparison is decoration
+E("u4-82-threshold-cr",4,["PH12.8.2"],2,"gen",function(){
   var phi=sfR(rf(2.00,3.40),3);
   var lam0=PHYS_H*PHYS_C/(phi*PHYS_E)/1e-9;
   var lamA=sfR(lam0*rf(0.75,0.90),3);
@@ -3952,7 +4014,9 @@ E("u4-85-photon-wavelength",4,["PH12.8.5"],2,"gen",function(){
     {ni:ni,nf:nf}); qq3204.figure = p32figBohr(6,ni,nf,"down"); return qq3204;
 });
 
-E("u4-85-greatest-transitions",4,["PH12.8.5"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Level gaps from E = -13.6 eV over n squared, compared across four transitions; one variant is the recalled Balmer band fact. The taught transition-comparison exercise.
+// LEVELBASIS: u4-85-greatest-transitions=level gaps from E_n = -13.6 eV/n^2 compared; the series variant is a recalled band fact
+E("u4-85-greatest-transitions",4,["PH12.8.5"],2,"var",varset([
   function(){
     var qq3204 = mcq("Which of these electron transitions in hydrogen releases the most energy?",
       "n = 5 to n = 1",
@@ -3981,7 +4045,9 @@ E("u4-85-greatest-transitions",4,["PH12.8.5"],3,"var",varset([
   }
 ]));
 
-E("u4-85-transition-cr",4,["PH12.8.5"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Level energies differenced, converted to joules, then wavelength from h c over E: the taught transition chain.
+// LEVELBASIS: u4-85-transition-cr=the taught transition chain: level difference into wavelength = hc/E
+E("u4-85-transition-cr",4,["PH12.8.5"],2,"gen",function(){
   var pr=pick([[4,2],[5,2],[6,2],[3,1],[4,1],[5,1],[6,1],[5,3],[6,3]]);
   var ni=pr[0], nf=pr[1];
   var ctx=pick(PH4CTX);
@@ -4109,7 +4175,9 @@ E("u4-86-identify-phenomenon",4,["PH12.8.6"],1,"var",varset([
   }
 ]));
 
-E("u4-86-energy-account",4,["PH12.8.6"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Photon energy is inverse in wavelength, so the fraction of energy re-emitted is one division of the two wavelengths.
+// LEVELBASIS: u4-86-energy-account=one division from photon energy inverse in wavelength
+E("u4-86-energy-account",4,["PH12.8.6"],2,"gen",function(){
   var la=sfR(rf(240,300),3);
   var le=sfR(la*rf(2.05,2.75),3);
   var ratio=sfR(la/le,4);
@@ -4185,7 +4253,9 @@ E("u4-87-match-model",4,["PH12.8.7"],1,"var",varset([
   }
 ]));
 
-E("u4-87-single-photon-doubleslit",4,["PH12.8.7"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Recognition of the taught account of the one-at-a-time double-slit experiment (dots accumulate into fringes; one slit covered removes them), applied to four described stages.
+// LEVELBASIS: u4-87-single-photon-doubleslit=the taught single-photon double-slit account, recognized across four stages
+E("u4-87-single-photon-doubleslit",4,["PH12.8.7"],2,"var",varset([
   function(){
     return mcq("Photons are sent through a double slit one at a time, so that only one photon is ever in the apparatus at once. After thousands of photons have arrived at the screen, the recorded pattern is",
       "An interference pattern built up from individual arrival dots",
@@ -4218,7 +4288,9 @@ E("u4-87-single-photon-doubleslit",4,["PH12.8.7"],3,"var",varset([
   }
 ]));
 
-E("u4-87-duality-judgement",4,["PH12.8.7"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Each variant is settled by the taught classification of evidence: interference and diffraction on the wave side, the photoelectric effect and Compton scattering on the particle side.
+// LEVELBASIS: u4-87-duality-judgement=the taught classification of wave and particle evidence
+E("u4-87-duality-judgement",4,["PH12.8.7"],2,"var",varset([
   function(){
     return mcq("A classmate claims: light is a wave, full stop, because it diffracts. Which observation most directly shows the claim is incomplete?",
       "Light ejects electrons from a metal instantly, with electron energies set by frequency rather than brightness",
@@ -4275,7 +4347,9 @@ E("u4-88-proton-wavelength",4,["PH12.8.8"],2,"gen",function(){
     {vk:vk});
 });
 
-E("u4-88-accelerating-cr",4,["PH12.8.8"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Kinetic energy from e V, speed from the kinetic energy, wavelength from h over m v: the taught three-step de Broglie chain.
+// LEVELBASIS: u4-88-accelerating-cr=the taught chain from accelerating voltage to de Broglie wavelength
+E("u4-88-accelerating-cr",4,["PH12.8.8"],2,"gen",function(){
   var V=sfR(rf(40.0,400),3);
   var KE=PHYS_E*V;
   var vP=sfR(Math.sqrt(2*KE/PHYS_ME),4);
@@ -4287,7 +4361,9 @@ E("u4-88-accelerating-cr",4,["PH12.8.8"],3,"gen",function(){
     {V:V});
 });
 
-E("u4-88-compare-particles",4,["PH12.8.8"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Wavelength from h over p, with the momentum scaling for each stated condition (same kinetic energy, same speed, same momentum): one relationship in its four standard comparisons.
+// LEVELBASIS: u4-88-compare-particles=de Broglie wavelength from h/p under the standard momentum conditions
+E("u4-88-compare-particles",4,["PH12.8.8"],2,"var",varset([
   function(){
     return mcq("An electron and a proton are given exactly the same kinetic energy. The proton's de Broglie wavelength is",
       "About 0.0233 times the electron's wavelength",
@@ -4343,4 +4419,4 @@ window.__BANK_BIMODAL={"u1-51-avg-vel-vs-speed":"a","u1-51-claims":"b","u1-51-co
    the entry's level under the adopted criteria card, shown in
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
-window.__BANK_LEVELBASIS={};
+window.__BANK_LEVELBASIS={"u1-51-claims":"recognition of the taught scalar-addition error; one Pythagoras to evaluate the claim","u1-52-who-is-right":"one recalled fact: motion is relative to the chosen frame of reference","u1-53-aircraft-heading-cr":"the taught heading routine, sin of the angle = wind over airspeed","u1-53-heading-cr":"the taught heading routine, sin of the angle = current over boat speed","u1-54-hit-or-miss-cr":"the standard projectile routine ending in a height comparison","u1-55-stick-2d-cr":"the taught component-wise momentum routine for a 2D sticking collision","u1-55-third-piece-cr":"the taught zero-total-momentum explosion routine, component by component","u2-61-claim-judge":"claim judgements each decided by one taught circular-motion relationship","u2-62-banked-cr":"the taught banked-curve routine, tan of the angle = v^2/(r g)","u2-62-claim-judge":"claim judgements each decided by one taught loop or curve relationship","u2-62-minspeed-cr":"the taught minimum-speed condition at the top of a loop, v = sqrt(g r)","u2-63-judge":"claim judgements each decided by one taught dynamics relationship","u2-63-pulley-cr":"the taught system method for connected masses with friction on a slope","u2-64-ladder-cr":"the taught ladder equilibrium routine, torques about the foot","u3-71-field-radii":"one rearrangement of g = GM/r^2, answered in Earth radii","u3-710-lift-motor":"mechanical power mgv equated to electrical power VI","u3-72-compare-fields":"one ratio from g proportional to M/R^2","u3-72-planet-mass-moon":"the taught orbit routine, M = 4 pi^2 r^3 / (G T^2)","u3-72-separation-from-force":"one rearrangement of F = G m1 m2 / r^2 for the separation","u3-73-field-two-charges-point":"the taught superposition routine for two charges on a line","u3-73-zero-field-point":"the taught zero-field-point setup; charge ratios are perfect squares","u3-74-charge-from-force":"one rearrangement of Coulomb's law for equal charges","u3-74-net-force-collinear":"two Coulomb forces subtracted on a line","u3-74-separation-from-force":"one rearrangement of Coulomb's law for the separation","u3-75-combination-circuit":"the taught series-parallel reduction routine","u3-75-fuse-rating":"total power over voltage, compared with the breaker rating","u3-77-net-field-two-wires":"the taught two-wire field superposition routine","u3-78-circular-speed":"one rearrangement of qvB = mv^2/r","u3-78-particle-id":"one ratio from r proportional to m/q","u3-79-transmission":"the taught transmission scaling: current down tenfold, losses down a hundredfold","u4-82-threshold-cr":"one application of threshold wavelength = hc/work function; the lamp comparison is decoration","u4-85-greatest-transitions":"level gaps from E_n = -13.6 eV/n^2 compared; the series variant is a recalled band fact","u4-85-transition-cr":"the taught transition chain: level difference into wavelength = hc/E","u4-86-energy-account":"one division from photon energy inverse in wavelength","u4-87-duality-judgement":"the taught classification of wave and particle evidence","u4-87-single-photon-doubleslit":"the taught single-photon double-slit account, recognized across four stages","u4-88-accelerating-cr":"the taught chain from accelerating voltage to de Broglie wavelength","u4-88-compare-particles":"de Broglie wavelength from h/p under the standard momentum conditions"};

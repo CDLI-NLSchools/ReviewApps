@@ -1,6 +1,10 @@
 // Diagram figures (Phase C, Nov 2026): entries whose source question type
 // carried a diagram now set qq3204.figure from the draw's own values via the
 // p32fig* helpers in bank-helpers.js. Asked unknowns are labelled "?".
+// Tranche 6 (Nov 2026): u4-82-threshold-frequency gains the photoelectric
+// graph (p32figPhotoGraph). The Unit 4 energy level diagrams were already
+// complete on the 8.5 entries; u4-85-absorption-cr keeps levels with no
+// arrow, because the arrow would name the level the question asks for.
 // Physics 3204 Unit 4 Introduction to Quantum Physics question bank
 // CRMARKS: u4-82-photoelectric-cr=4
 // CRMARKS: u4-82-threshold-cr=3
@@ -8,6 +12,48 @@
 // CRMARKS: u4-85-absorption-cr=2
 // CRMARKS: u4-88-accelerating-cr=3
 // CRMARKS: u4-83-compton-cr=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u4-81-energy-from-wavelength=3
+// CRMARKS: u4-81-order-photons=2
+// CRMARKS: u4-81-joules-to-ev=2
+// CRMARKS: u4-82-max-ke=3
+// CRMARKS: u4-82-intensity-frequency=3
+// CRMARKS: u4-83-what-it-showed=2
+// CRMARKS: u4-84-model-descriptions=2
+// CRMARKS: u4-84-shell-capacity=2
+// CRMARKS: u4-84-bohr-accounts=3
+// CRMARKS: u4-84-debroglie-orbits=3
+// CRMARKS: u4-86-fluor-phos=3
+// CRMARKS: u4-86-glow-applications=3
+// CRMARKS: u4-86-identify-phenomenon=2
+// CRMARKS: u4-86-energy-account=4
+// CRMARKS: u4-87-wave-model-fails=3
+// CRMARKS: u4-87-match-model=2
+// CRMARKS: u4-87-single-photon-doubleslit=4
+// CRMARKS: u4-87-duality-judgement=4
+// CRMARKS: u4-88-proton-wavelength=3
+// CRMARKS: u4-88-compare-particles=4
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u4-81-energy-from-wavelength=a
+// BIMODAL: u4-81-order-photons=a
+// BIMODAL: u4-81-joules-to-ev=a
+// BIMODAL: u4-82-max-ke=a
+// BIMODAL: u4-82-intensity-frequency=b
+// BIMODAL: u4-83-what-it-showed=b
+// BIMODAL: u4-84-model-descriptions=a
+// BIMODAL: u4-84-shell-capacity=a
+// BIMODAL: u4-84-bohr-accounts=b
+// BIMODAL: u4-84-debroglie-orbits=b
+// BIMODAL: u4-86-fluor-phos=b
+// BIMODAL: u4-86-glow-applications=b
+// BIMODAL: u4-86-identify-phenomenon=a
+// BIMODAL: u4-86-energy-account=a
+// BIMODAL: u4-87-wave-model-fails=b
+// BIMODAL: u4-87-match-model=a
+// BIMODAL: u4-87-single-photon-doubleslit=b
+// BIMODAL: u4-87-duality-judgement=b
+// BIMODAL: u4-88-proton-wavelength=a
+// BIMODAL: u4-88-compare-particles=b
 
 /* ============ Units and significant figures discipline (Nov 2026) ============
    Givens are fixed at 3 significant figures and printed with gF(). Answers
@@ -135,10 +181,10 @@ E("u4-82-threshold-frequency",4,["PH12.8.2"],2,"gen",function(){
   var phi=sfR(rf(1.90,4.60),3);
   var f0=phi*PHYS_E/PHYS_H;
   var ans=sfR(f0,3);
-  return numq("A metal has a work function of "+gF(phi)+" eV. Calculate the threshold frequency of the metal. Give your answer in hertz (Hz).",
+  var qq3204 = numq("A metal has a work function of "+gF(phi)+" eV. Calculate the threshold frequency of the metal. Give your answer in hertz (Hz).",
     ans,Math.max(0.02*Math.abs(ans),1e12),
     "At the threshold frequency the photon energy exactly equals the work function, so f\u2080 = \u03C6 / h. First convert the work function to joules by multiplying by 1.60 \u00D7 10\u207B\u00B9\u2079 J per eV, then divide by the Planck constant. f\u2080 = "+F3(f0)+" Hz. Light below this frequency cannot eject electrons from this metal, however bright it is.",
-    {phi:phi});
+    {phi:phi}); qq3204.figure = p32figPhotoGraph(phi); return qq3204;
 });
 
 E("u4-82-intensity-frequency",4,["PH12.8.2"],2,"var",varset([
@@ -189,7 +235,9 @@ E("u4-82-photoelectric-cr",4,["PH12.8.2"],2,"gen",function(){
     {lam:lam,phi:phi}); qq3204.figure = p32figPhoto(gF(lam)+" nm","work function "+gF(phi)+" eV",true); return qq3204;
 });
 
-E("u4-82-threshold-cr",4,["PH12.8.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Threshold wavelength from h c over the work function, converted to joules first: one taught formula; the two-lamp story in the stem is never asked about.
+// LEVELBASIS: u4-82-threshold-cr=one application of threshold wavelength = hc/work function; the lamp comparison is decoration
+E("u4-82-threshold-cr",4,["PH12.8.2"],2,"gen",function(){
   var phi=sfR(rf(2.00,3.40),3);
   var lam0=PHYS_H*PHYS_C/(phi*PHYS_E)/1e-9;
   var lamA=sfR(lam0*rf(0.75,0.90),3);
@@ -443,7 +491,9 @@ E("u4-85-photon-wavelength",4,["PH12.8.5"],2,"gen",function(){
     {ni:ni,nf:nf}); qq3204.figure = p32figBohr(6,ni,nf,"down"); return qq3204;
 });
 
-E("u4-85-greatest-transitions",4,["PH12.8.5"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Level gaps from E = -13.6 eV over n squared, compared across four transitions; one variant is the recalled Balmer band fact. The taught transition-comparison exercise.
+// LEVELBASIS: u4-85-greatest-transitions=level gaps from E_n = -13.6 eV/n^2 compared; the series variant is a recalled band fact
+E("u4-85-greatest-transitions",4,["PH12.8.5"],2,"var",varset([
   function(){
     var qq3204 = mcq("Which of these electron transitions in hydrogen releases the most energy?",
       "n = 5 to n = 1",
@@ -472,7 +522,9 @@ E("u4-85-greatest-transitions",4,["PH12.8.5"],3,"var",varset([
   }
 ]));
 
-E("u4-85-transition-cr",4,["PH12.8.5"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Level energies differenced, converted to joules, then wavelength from h c over E: the taught transition chain.
+// LEVELBASIS: u4-85-transition-cr=the taught transition chain: level difference into wavelength = hc/E
+E("u4-85-transition-cr",4,["PH12.8.5"],2,"gen",function(){
   var pr=pick([[4,2],[5,2],[6,2],[3,1],[4,1],[5,1],[6,1],[5,3],[6,3]]);
   var ni=pr[0], nf=pr[1];
   var ctx=pick(PH4CTX);
@@ -600,7 +652,9 @@ E("u4-86-identify-phenomenon",4,["PH12.8.6"],1,"var",varset([
   }
 ]));
 
-E("u4-86-energy-account",4,["PH12.8.6"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Photon energy is inverse in wavelength, so the fraction of energy re-emitted is one division of the two wavelengths.
+// LEVELBASIS: u4-86-energy-account=one division from photon energy inverse in wavelength
+E("u4-86-energy-account",4,["PH12.8.6"],2,"gen",function(){
   var la=sfR(rf(240,300),3);
   var le=sfR(la*rf(2.05,2.75),3);
   var ratio=sfR(la/le,4);
@@ -676,7 +730,9 @@ E("u4-87-match-model",4,["PH12.8.7"],1,"var",varset([
   }
 ]));
 
-E("u4-87-single-photon-doubleslit",4,["PH12.8.7"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Recognition of the taught account of the one-at-a-time double-slit experiment (dots accumulate into fringes; one slit covered removes them), applied to four described stages.
+// LEVELBASIS: u4-87-single-photon-doubleslit=the taught single-photon double-slit account, recognized across four stages
+E("u4-87-single-photon-doubleslit",4,["PH12.8.7"],2,"var",varset([
   function(){
     return mcq("Photons are sent through a double slit one at a time, so that only one photon is ever in the apparatus at once. After thousands of photons have arrived at the screen, the recorded pattern is",
       "An interference pattern built up from individual arrival dots",
@@ -709,7 +765,9 @@ E("u4-87-single-photon-doubleslit",4,["PH12.8.7"],3,"var",varset([
   }
 ]));
 
-E("u4-87-duality-judgement",4,["PH12.8.7"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Each variant is settled by the taught classification of evidence: interference and diffraction on the wave side, the photoelectric effect and Compton scattering on the particle side.
+// LEVELBASIS: u4-87-duality-judgement=the taught classification of wave and particle evidence
+E("u4-87-duality-judgement",4,["PH12.8.7"],2,"var",varset([
   function(){
     return mcq("A classmate claims: light is a wave, full stop, because it diffracts. Which observation most directly shows the claim is incomplete?",
       "Light ejects electrons from a metal instantly, with electron energies set by frequency rather than brightness",
@@ -766,7 +824,9 @@ E("u4-88-proton-wavelength",4,["PH12.8.8"],2,"gen",function(){
     {vk:vk});
 });
 
-E("u4-88-accelerating-cr",4,["PH12.8.8"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Kinetic energy from e V, speed from the kinetic energy, wavelength from h over m v: the taught three-step de Broglie chain.
+// LEVELBASIS: u4-88-accelerating-cr=the taught chain from accelerating voltage to de Broglie wavelength
+E("u4-88-accelerating-cr",4,["PH12.8.8"],2,"gen",function(){
   var V=sfR(rf(40.0,400),3);
   var KE=PHYS_E*V;
   var vP=sfR(Math.sqrt(2*KE/PHYS_ME),4);
@@ -778,7 +838,9 @@ E("u4-88-accelerating-cr",4,["PH12.8.8"],3,"gen",function(){
     {V:V});
 });
 
-E("u4-88-compare-particles",4,["PH12.8.8"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Wavelength from h over p, with the momentum scaling for each stated condition (same kinetic energy, same speed, same momentum): one relationship in its four standard comparisons.
+// LEVELBASIS: u4-88-compare-particles=de Broglie wavelength from h/p under the standard momentum conditions
+E("u4-88-compare-particles",4,["PH12.8.8"],2,"var",varset([
   function(){
     return mcq("An electron and a proton are given exactly the same kinetic energy. The proton's de Broglie wavelength is",
       "About 0.0233 times the electron's wavelength",

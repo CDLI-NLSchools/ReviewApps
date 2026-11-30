@@ -13,6 +13,38 @@
 // CRMARKS: u2-64-beam-cr=4
 // CRMARKS: u2-64-ladder-cr=4
 // CRMARKS: u2-64-wires-cr=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u2-61-period-frequency=2
+// CRMARKS: u2-61-direction=2
+// CRMARKS: u2-61-scaling-concept=2
+// CRMARKS: u2-61-centripetal-accel-mc=3
+// CRMARKS: u2-61-claim-judge=4
+// CRMARKS: u2-62-tension-horizontal=3
+// CRMARKS: u2-62-loop-bottom=3
+// CRMARKS: u2-62-effective-weight=2
+// CRMARKS: u2-62-claim-judge=4
+// CRMARKS: u2-63-components-mc=2
+// CRMARKS: u2-63-slip-angle=3
+// CRMARKS: u2-63-pulley-tension-mc=3
+// CRMARKS: u2-63-judge=4
+// CRMARKS: u2-64-metre-stick=3
+// CRMARKS: u2-64-bridge-mc=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u2-61-period-frequency=a
+// BIMODAL: u2-61-direction=a
+// BIMODAL: u2-61-scaling-concept=a
+// BIMODAL: u2-61-centripetal-accel-mc=a
+// BIMODAL: u2-61-claim-judge=b
+// BIMODAL: u2-62-tension-horizontal=a
+// BIMODAL: u2-62-loop-bottom=a
+// BIMODAL: u2-62-effective-weight=b
+// BIMODAL: u2-62-claim-judge=b
+// BIMODAL: u2-63-components-mc=a
+// BIMODAL: u2-63-slip-angle=a
+// BIMODAL: u2-63-pulley-tension-mc=a
+// BIMODAL: u2-63-judge=b
+// BIMODAL: u2-64-metre-stick=a
+// BIMODAL: u2-64-bridge-mc=a
 
 /* ============ Units and significant figures discipline (Nov 2026) ============
    Givens are fixed at 3 significant figures and printed with gF().
@@ -151,7 +183,9 @@ E("u2-61-scaling-cr",2,["PH12.6.1"],2,"gen",function(){
     {k:k,F1:F1});
 });
 
-E("u2-61-claim-judge",2,["PH12.6.1"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Each claim is decided by one taught relationship (frequency is the reciprocal of period, acceleration goes with speed squared over radius, force with speed squared, mass cancels on a banked curve); the claims are the unit's standard misconceptions.
+// LEVELBASIS: u2-61-claim-judge=claim judgements each decided by one taught circular-motion relationship
+E("u2-61-claim-judge",2,["PH12.6.1"],2,"var",varset([
   function(){
     var m=1.50, r=2.00;
     var v1=4.00, v2=8.00;
@@ -248,7 +282,9 @@ E("u2-62-loop-bottom",2,["PH12.6.2"],2,"gen",function(){
     {m:m,v:v,r:r}); qq3204.figure = p32figLoop(r,v,m,"bottom"); return qq3204;
 });
 
-E("u2-62-minspeed-cr",2,["PH12.6.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Minimum speed at the top of a loop is a named situation whose taught condition, the normal force just reaching zero, gives v = square root of g r directly.
+// LEVELBASIS: u2-62-minspeed-cr=the taught minimum-speed condition at the top of a loop, v = sqrt(g r)
+E("u2-62-minspeed-cr",2,["PH12.6.2"],2,"gen",function(){
   var r=sfR(rf(4.0,14.0),3);
   var v2_4=sfR(9.8*r,4), ans=sfR(Math.sqrt(v2_4),3);
   var qq3204 = numq("A roller coaster car goes around a vertical loop of radius "+gF(r)+" m. What is the minimum speed the car can have at the top of the loop and still stay on the track? Give your answer in m/s.",
@@ -270,7 +306,9 @@ E("u2-62-dip-cr",2,["PH12.6.2"],2,"gen",function(){
     {m:m,v:v,r:r}); qq3204.figure = p32figDip(r,v,m); return qq3204;
 });
 
-E("u2-62-banked-cr",2,["PH12.6.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. tan of the banking angle = v squared over r g, applied once: the taught frictionless banked-curve routine.
+// LEVELBASIS: u2-62-banked-cr=the taught banked-curve routine, tan of the angle = v^2/(r g)
+E("u2-62-banked-cr",2,["PH12.6.2"],2,"gen",function(){
   var v,r,v24,rg4,ratio4,ans;
   do {
     v=sfR(rf(12.0,26.0),3); r=sfR(rf(45.0,95.0),3);
@@ -318,7 +356,9 @@ E("u2-62-effective-weight",2,["PH12.6.2"],1,"var",varset([
   }
 ]));
 
-E("u2-62-claim-judge",2,["PH12.6.2"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Each claim is decided by one taught loop or curve relationship (normal force equals centripetal force plus or minus the weight, weightless only at the minimum speed, no friction means no centripetal force).
+// LEVELBASIS: u2-62-claim-judge=claim judgements each decided by one taught loop or curve relationship
+E("u2-62-claim-judge",2,["PH12.6.2"],2,"var",varset([
   function(){
     var m=0.500, v=6.00, r=0.800;
     var s=sfR(v*v,4), p=sfR(m*s,4), Fc=sfR(p/r,4), W=sfR(m*9.8,4), N=sfR(Fc-W,4);
@@ -454,7 +494,9 @@ E("u2-63-pulley-tension-mc",2,["PH12.6.3"],2,"gen",function(){
     {mt:mt,mh:mh}); qq3204.figure = p32figPulleyH(mt,mh); return qq3204;
 });
 
-E("u2-63-pulley-cr",2,["PH12.6.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The two masses treated as one system, with the slope component and kinetic friction opposing: the taught connected-masses routine.
+// LEVELBASIS: u2-63-pulley-cr=the taught system method for connected masses with friction on a slope
+E("u2-63-pulley-cr",2,["PH12.6.3"],2,"gen",function(){
   var mi,mh,ang,mu,rad,sinR,cosR,Wh4,Wi4,par4,nor4,fr4,net1,net4,tot4,a4,ans;
   do {
     mi=sfR(rf(3.0,9.0),3); mh=sfR(rf(6.0,14.0),3); ang=pick([20,25,30]); mu=pick([0.100,0.160,0.220]); rad=ang*Math.PI/180;
@@ -470,7 +512,9 @@ E("u2-63-pulley-cr",2,["PH12.6.3"],3,"gen",function(){
     {mi:mi,mh:mh,ang:ang,mu:mu}); qq3204.figure = p32figPulleyIncline(mi,mh,ang,mu); return qq3204;
 });
 
-E("u2-63-judge",2,["PH12.6.3"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Each claim is decided by one taught relationship (acceleration from net force over total mass, tension below the hanging weight while the system accelerates, a = g sin of the slope angle, static friction adjusting up to its maximum).
+// LEVELBASIS: u2-63-judge=claim judgements each decided by one taught dynamics relationship
+E("u2-63-judge",2,["PH12.6.3"],2,"var",varset([
   function(){
     var mt=4.00, mh=2.00;
     var Wh=sfR(mh*9.8,4), tot=sfR(mt+mh,4), a=sfR(Wh/tot,4), T=sfR(mt*a,4);
@@ -632,7 +676,9 @@ E("u2-64-bridge-mc",2,["PH12.6.4"],2,"gen",function(){
     {mb:mb,mw:mw}); qq3204.figure = p32figBridge(mb,mw); return qq3204;
 });
 
-E("u2-64-ladder-cr",2,["PH12.6.4"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Torques about the foot of a ladder against a smooth wall: the canonical equilibrium problem of the unit, giving friction = W over 2 tan of the angle.
+// LEVELBASIS: u2-64-ladder-cr=the taught ladder equilibrium routine, torques about the foot
+E("u2-64-ladder-cr",2,["PH12.6.4"],2,"gen",function(){
   var m=sfR(rf(11.0,17.0),3), ang=pick([55,60,65,70]), L=pick([4.0,5.0,6.0]), rad=ang*Math.PI/180;
   var tanR=sfR(Math.tan(rad),3);
   var W4=sfR(m*9.8,4), half4=sfR(W4/2,4), Nw4=sfR(half4/tanR,4), ans=sfR(Nw4,3);
