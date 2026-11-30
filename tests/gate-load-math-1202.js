@@ -76,7 +76,18 @@ const wantPerUnit = { 1: 36, 2: 37, 3: 33, 4: 30, 5: 36, 6: 30, 7: 36 }; /* PK t
 Object.keys(wantPerUnit).forEach(u =>
   ok(perUnit[u] === wantPerUnit[u], "Unit " + u + " has " + wantPerUnit[u] + " entries, saw " + perUnit[u]));
 
-ok(Object.keys(CR).length === 56, "CR_MARKS manifest has 56 keys, saw " + Object.keys(CR).length);
+/* Pin update, November 20, 2026 (reverse bimodal registration, Level 1): census pins updated to the bank after the registration of the 158 strippable entries (115 class a, 43 class b, 358 marks) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathematics 1202: CR manifest 214 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+/* The per-unit CR pattern below was an exact eight per unit before the registration (six Level 2 entries at 2/2/2/3/3/3 and two Level 3 at 2/3); it is now pinned per unit to the verified post-registration census (total CR entries, sorted Level 2 marks, sorted Level 3 marks). The assertion remains exact; the at-least-three at each denomination check below it is unchanged. The named repair for this tranche found no bogus manifest lines to remove: every manifest line in the bank sources names a Mathematics 1202 entry, and the assembled BIMODAL map, empty before this registration, now names exactly the 158 registered entries, verified against the assembled bank. */
+const CR_PATTERN_1202 = {
+  1: [29, [2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3], []],
+  2: [35, [2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3], []],
+  3: [30, [2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3], []],
+  4: [27, [2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3], []],
+  5: [35, [2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,3,3], []],
+  6: [27, [2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,3], []],
+  7: [31, [2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3], []]
+};
+ok(Object.keys(CR).length === 214, "CR_MARKS manifest has 214 keys, saw " + Object.keys(CR).length);
 const ids = new Set(BANK.map(e => e.id));
 ok(Object.keys(CR).every(k => ids.has(k)), "every CR key is a bank entry id");
 ok(Object.values(CR).every(v => v === 2 || v === 3), "every CR mark is 2 or 3");
@@ -89,8 +100,8 @@ for (let u = 1; u <= 7; u++) {
   const crs = BANK.filter(e => e.unit === u && CR[e.id] !== undefined);
   const l2 = crs.filter(e => e.level === 2).map(e => CR[e.id]).sort((a, b) => a - b);
   const l3 = crs.filter(e => e.level === 3).map(e => CR[e.id]).sort((a, b) => a - b);
-  ok(crs.length === 8 && JSON.stringify(l2) === "[2,2,2,3,3,3]" && JSON.stringify(l3) === "[2,3]",
-     "Unit " + u + " CR pattern: 8 entries, L2 marks [2,2,2,3,3,3], L3 marks [2,3], saw " + crs.length + " / " + JSON.stringify(l2) + " / " + JSON.stringify(l3));
+  ok(crs.length === CR_PATTERN_1202[u][0] && JSON.stringify(l2) === JSON.stringify(CR_PATTERN_1202[u][1]) && JSON.stringify(l3) === JSON.stringify(CR_PATTERN_1202[u][2]),
+     "Unit " + u + " CR pattern (total, Level 2 marks, Level 3 marks) matches the post-registration census, saw " + crs.length + " / " + JSON.stringify(l2) + " / " + JSON.stringify(l3));
   const elig = crs.filter(e => e.level >= 2);
   ok(elig.filter(e => CR[e.id] === 2).length >= 3 && elig.filter(e => CR[e.id] === 3).length >= 3,
      "Unit " + u + ": at least three 2-mark and three 3-mark CR entries at Level 2 or 3");

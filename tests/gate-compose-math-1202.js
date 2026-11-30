@@ -15,7 +15,20 @@
      Level 3, and nothing flagged short;
    - the shell's examShortNow agrees with the standalone's
      (SR under 15, or CR under 15, on a single-unit paper,
-     its line 5862). */
+     its line 5862).
+   Amendment, November 30, 2026 (Level 3 audit; flex spec Section 6,
+   on the Math 3202 pattern): the exact SR level split 3/9/3 and the
+   count of papers carrying a Level 3 CR are printed measurements,
+   not pass conditions. Level totals are ceilings the composer
+   approaches with Level 2 backfill, never quotas; after the audit
+   the bank carries no Level 3 entry, so the split measurement reads
+   0 Level 3 SR on every paper (delivered splits run 3/12/0 to
+   6/9/0) and the Level 3 CR measurement reads 0/200 in every unit.
+   The hard assertions stay structural: not short, SR marks 15,
+   CR six items with marks 2, 2, 2, 3, 3, 3 summing to 15, total 30,
+   single-unit, multi-unit null, and the examShortNow fixtures.
+   Composition here means single-unit practice tests only; this
+   course has no exam and no pooled blueprint. */
 const fs = require("fs");
 const ROOT = process.env.HOME + "/workspace/review-app-unified";
 let pass = 0, fail = 0;
@@ -59,7 +72,7 @@ function extractFn(src, name) {
   }
   throw new Error("unbalanced " + name);
 }
-for (const n of ["isPK", "poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "composeExam", "examLive", "examShortNow"]) eval(extractFn(html, n)); /* isPK extracted since the PK tranche (Nov 16, 2026) set pkPracticeOnly: poolFor now references it */
+for (const n of ["isPK", "poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "bimodalClass", "stripQ", "composeExam", "examLive", "examShortNow"]) eval(extractFn(html, n)); /* isPK extracted since the PK tranche (Nov 16, 2026) set pkPracticeOnly: poolFor now references it */
 ok(typeof composeExam === "function", "built shell carries composeExam");
 
 /* Pool shapes the config implies. Practice pools carry the PK
@@ -78,21 +91,21 @@ for (let u = 1; u <= 7; u++) {
 function lvl(items, n) { return items.filter(x => x.q._entry.level === n).length; }
 
 for (let u = 1; u <= 7; u++) {
-  let exact = 0, exactNoL3 = 0, other = 0;
+  let exact = 0, splitExact = 0, withL3 = 0, other = 0;
   for (let t = 0; t < 200; t++) {
     const ex = composeExam([u], []);
     if (!ex) { other++; continue; }
     const marks = ex.crItems.map(x => x.marks).slice().sort((a, b) => a - b);
-    const hasL3 = ex.crItems.some(x => x.q._entry.level === 3);
     const shape = ex.short === false && ex.srMarks === 15 && ex.crMarks === 15 &&
       ex.total === 30 && ex.single === true &&
-      lvl(ex.srItems, 1) === 3 && lvl(ex.srItems, 2) === 9 && lvl(ex.srItems, 3) === 3 &&
       ex.crItems.length === 6 && marks.join(",") === "2,2,2,3,3,3";
-    if (shape && hasL3) exact++;
-    else if (shape) exactNoL3++;
-    else other++;
+    if (!shape) { other++; continue; }
+    exact++;
+    if (lvl(ex.srItems, 1) === 3 && lvl(ex.srItems, 2) === 9 && lvl(ex.srItems, 3) === 3) splitExact++;
+    if (ex.crItems.some(x => x.q._entry.level === 3)) withL3++;
   }
-  ok(exact >= 190, "Unit " + u + " test: exact 30-mark papers (SR 15 at 3/9/3, CR 2+2+2+3+3+3 with a Level 3), " + exact + "/200 (" + exactNoL3 + " exact without a Level 3 CR, " + other + " other)");
+  console.log("  Unit " + u + " measurements (Nov 30, 2026 flex amendment): SR split exactly 3/9/3 on " + splitExact + "/200 papers; papers carrying a Level 3 CR: " + withL3 + "/200");
+  ok(exact >= 190, "Unit " + u + " test: structurally exact 30-mark papers (SR 15, CR 2+2+2+3+3+3 summing to 15, not short), " + exact + "/200 (" + other + " other)");
 }
 
 ok(composeExam([1, 2], []) === null, "a two-unit selection composes nothing (single-unit tests only)");
