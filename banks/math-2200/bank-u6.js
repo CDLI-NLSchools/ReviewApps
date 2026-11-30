@@ -13,6 +13,28 @@
 // CRMARKS: u6-solve-graphical=2
 // CRMARKS: u6-solve-linear=2
 // CRMARKS: u6-solve-quadratic=3
+// CRMARKS: u6-wcr-abs-error-correction=4
+// CRMARKS: u6-wcr-drone-height=5
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u6-graph-features=2
+// CRMARKS: u6-pk-graph-data=2
+// CRMARKS: u6-pk-fn-notation=2
+// CRMARKS: u6-pk-sort-numbers=2
+// CRMARKS: u6-pk-reciprocal-values=2
+// BIMODAL: u6-solve-quadratic=a
+// BIMODAL: u6-solve-linear=a
+// BIMODAL: u6-recip-features=b
+// BIMODAL: u6-piecewise=b
+// BIMODAL: u6-original-from-reciprocal=b
+// BIMODAL: u6-no-solution=a
+// BIMODAL: u6-invariant-points=a
+// BIMODAL: u6-equation-from-graph=b
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u6-graph-features=b
+// BIMODAL: u6-pk-graph-data=a
+// BIMODAL: u6-pk-fn-notation=b
+// BIMODAL: u6-pk-sort-numbers=a
+// BIMODAL: u6-pk-reciprocal-values=a
 /* ================= Unit 6: Absolute Value and Reciprocal Functions ================= */
 /* ================= Unit 6: Absolute Value and Reciprocal Functions (MA2200.1.5 to 1.8, 1.10, 4.1 to 4.8, 4.33 to 4.36) =================
    Tranche 2, final scope. All stems, contexts and values are original.
@@ -564,10 +586,12 @@ E("u6-invariant-points",6,["4.35"],2,"gen",function(){
     {fam:fam, h:h3, pts:[[h3,1]]});
 });
 
-/* ---------- 4.7: identify the error in a worked solution (L3, var) ----------
+/* ---------- 4.7: identify the error in a worked solution (L2, var) ----------
    Options state error descriptions, so the plausible-error space for each
    classic mistake is a fixed variant set rather than a generator. */
-E("u6-error-analysis",6,["4.7"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the unchecked-candidates variant requires carrying out the checks and the distribution variant requires refuting a plausible equivalence, but each variant presents one summarized move from the unit's standard caution list rather than work to audit line by line.
+// LEVELBASIS: u6-error-analysis=name the standard absolute-value caution a summarized solution violates
+E("u6-error-analysis",6,["4.7"], 2,"var",varset([
   function(){
     return mcq("A student solves \\(-2\\left|x - 3\\right| = 10\\) by first rewriting the left side as \\(\\left|-2x + 6\\right|\\), then splitting into cases. Which statement identifies the <b>error</b>?",
       "Multiplying through the absolute value is not valid. The coefficient -2 multiplies the whole absolute value, so the first move should be to divide both sides by -2 and get \\(\\left|x - 3\\right| = -5\\), which has no solution.",
@@ -606,8 +630,10 @@ E("u6-error-analysis",6,["4.7"],3,"var",varset([
   }
 ]));
 
-/* ---------- 4.8: recognize and justify when an equation has no solution (L3) ---------- */
-E("u6-no-solution",6,["4.8"],3,"gen",function(){
+/* ---------- 4.8: recognize and justify when an equation has no solution (L1) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 1. One recalled fact decides every mode: an absolute value is never negative (two solutions iff m > 0, exactly one iff m = 0); indicator 4.8 names exactly this explanation.
+// LEVELBASIS: u6-no-solution=one recalled fact: an absolute value is never negative
+E("u6-no-solution",6,["4.8"], 1,"gen",function(){
   var fam=pick(["negative-rhs","parameter","quad-inside"]);
   if(fam==="negative-rhs"){
     var a=pick([1,2,3]), b=ri(-8,8), c=ri(2,9);
@@ -641,8 +667,10 @@ E("u6-no-solution",6,["4.8"],3,"gen",function(){
     {fam:fam, k:k, m:m, ans:"none"});
 });
 
-/* ---------- 4.36 and 4.34: recover the original function from its reciprocal graph (L3) ---------- */
-E("u6-original-from-reciprocal",6,["4.36","4.34"],3,"gen",function(){
+/* ---------- 4.36 and 4.34: recover the original function from its reciprocal graph (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the equation modes assemble f from two inversions (asymptotes to zeros, a marked point to the leading coefficient) with no taught equation routine, but the intercepts mode is 4.34's named identification and the strategy is 4.36's named one.
+// LEVELBASIS: u6-original-from-reciprocal=assemble f from the reciprocal graph: asymptotes give the zeros, a marked point gives the coefficient
+E("u6-original-from-reciprocal",6,["4.36","4.34"], 2,"gen",function(){
   var fam=pick(["quad-eq","quad-eq","quad-intercepts","linear-eq"]);
   if(fam==="quad-intercepts"){
     var r1=ri(-4,1), d=pick([2,4]), r2=r1+d;
@@ -910,6 +938,34 @@ E("u6-pk-reciprocal-values",6,["4.33"],1,"gen",function(){
     "The reciprocal of \\(-"+frI(p,q)+"\\) flips the fraction over and keeps the negative sign: the reciprocal is \\(-"+frI(q,p)+"\\). The answer is <b>\\(-"+frI(q,p)+"\\)</b>.",
     {mode:"fraction",p:p,q:q});
 }, ["The reciprocal flips the number over.", "The sign does not change when you take a reciprocal."]);
+
+/* Bimodal build additions (Nov 19, 2026): two written-form Level 2 entries, an error-correction absolute value equation (4 marks) and an absolute value context problem (5 marks). SME-flagged for the specialist pass. */
+
+/* u6-wcr-abs-error-correction: written form, 4 marks. A student keeps only
+   one case of an absolute value equation; find the missing solution. */
+E("u6-wcr-abs-error-correction",6,["4.7","4.6"],2,"gen",function(){
+  var a=pick([2,4]);
+  var r1=0,r2=0,att=0;
+  do { r1=ri(-8,3); r2=r1+pick([4,6,8]); att++; } while(r2>8 && att<60);
+  var c=a*(r2-r1)/2, b=-a*(r1+r2)/2;
+  var arg=u6Lin(a,b);
+  return numq("A student solves the equation \\("+u6AbsArg(a,b)+" = "+c+"\\). The student writes \\("+arg+" = "+c+"\\), solves to get \\(x = "+r2+"\\), and states that \\("+r2+"\\) is the only solution. The student's answer is incomplete. What is the other solution of the equation?",
+    r1,0.01,
+    "An absolute value equals \\("+c+"\\) when the expression inside the bars equals \\("+c+"\\) or \\(-"+c+"\\). The student used only the first case. The second case gives the missing solution: \\[ \\begin{aligned} "+arg+" &= -"+c+" \\\\ "+a+"x &= "+(-c-b)+" \\\\ x &= "+r1+" \\end{aligned} \\] Checking in the original equation gives \\(\\left|"+(a*r1+b)+"\\right| = "+c+"\\), so it works. The other solution is <b>\\("+r1+"\\)</b>.",
+    {a:a,b:b,c:c,r1:r1,r2:r2});
+});
+
+/* u6-wcr-drone-height: written form, 5 marks. An absolute value model of a
+   drone that climbs then descends; find the later of two times at a height. */
+E("u6-wcr-drone-height",6,["4.5","4.4"],2,"gen",function(){
+  var m=ri(6,10), delta=ri(2,5), a=ri(2,4);
+  var Y=pick([50,60,70,80,90]);
+  var P=Y+a*delta, t2=m+delta, t1=m-delta;
+  return numq("A drone climbs at a constant rate, then descends at the same rate. Its height, in metres, \\(t\\) minutes after takeoff is modelled by \\(h(t) = "+P+" - "+a+"\\left|t - "+m+"\\right|\\). The drone passes a height of "+Y+" metres twice. What is the later of the two times, in minutes, at which the drone is at a height of "+Y+" metres?",
+    t2,0.01,
+    "Set the height equal to \\("+Y+"\\): \\[ \\begin{aligned} "+P+" - "+a+"\\left|t - "+m+"\\right| &= "+Y+" \\\\ -"+a+"\\left|t - "+m+"\\right| &= "+(Y-P)+" \\\\ \\left|t - "+m+"\\right| &= "+delta+" \\end{aligned} \\] The expression inside the bars equals \\("+delta+"\\) or \\(-"+delta+"\\), giving \\(t = "+t1+"\\) or \\(t = "+t2+"\\). The later of the two times is <b>"+t2+" minutes</b>.",
+    {m:m,delta:delta,a:a,Y:Y,P:P,t1:t1,t2:t2});
+});
 
 /* PK tranche pass for Unit 6. pkFor is the cluster's dependent
    indicator list from the prior knowledge map, as registered

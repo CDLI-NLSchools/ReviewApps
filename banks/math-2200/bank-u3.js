@@ -8,21 +8,13 @@
 // and that context is in centimetres.
 // CRMARKS: u3-derive-apply=3
 // CRMARKS: u3-derive-cts-number=1
-// CRMARKS: u3-derive-discriminant-origin=3
 // CRMARKS: u3-derive-first-step=2
-// CRMARKS: u3-derive-formula=4
 // CRMARKS: u3-derive-late-steps=3
 // CRMARKS: u3-discriminant-compute=1
 // CRMARKS: u3-discriminant-k=3
 // CRMARKS: u3-discriminant-param=3
 // CRMARKS: u3-discriminant-range=2
-// CRMARKS: u3-discriminant-statements=2
-// CRMARKS: u3-error-analysis=3
-// CRMARKS: u3-error-cts-nonmonic=3
-// CRMARKS: u3-error-discriminant=3
 // CRMARKS: u3-error-expand=2
-// CRMARKS: u3-error-graph-read=3
-// CRMARKS: u3-error-reduce=3
 // CRMARKS: u3-factor-common=1
 // CRMARKS: u3-factor-completely=2
 // CRMARKS: u3-factor-func-diff=2
@@ -30,10 +22,8 @@
 // CRMARKS: u3-factor-pst=2
 // CRMARKS: u3-factor-test=2
 // CRMARKS: u3-factor-test-evaluate=1
-// CRMARKS: u3-factor-test-explain=3
 // CRMARKS: u3-factor-test-find-k=2
 // CRMARKS: u3-factor-test-remainder=2
-// CRMARKS: u3-factor-test-which=2
 // CRMARKS: u3-factor-trinomial=2
 // CRMARKS: u3-factor-trinomial-nonmonic=2
 // CRMARKS: u3-factor-trinomial-two-var=2
@@ -45,9 +35,6 @@
 // CRMARKS: u3-func-diff-simple=2
 // CRMARKS: u3-intercepts-find-a=3
 // CRMARKS: u3-method-choice=3
-// CRMARKS: u3-method-compare=3
-// CRMARKS: u3-method-flawed-why=3
-// CRMARKS: u3-method-graph-approx=2
 // CRMARKS: u3-method-verify-check=2
 // CRMARKS: u3-problem-model=3
 // CRMARKS: u3-problem-path=3
@@ -61,8 +48,45 @@
 // CRMARKS: u3-solve-fraction-roots=2
 // CRMARKS: u3-solve-nature-roots=2
 // CRMARKS: u3-solve-strategies=2
-// CRMARKS: u3-verify-methods=3
 // CRMARKS: u3-zeros-count=1
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u3-pk-gcf=2
+// CRMARKS: u3-pk-diff-squares=2
+// CRMARKS: u3-pk-monomial-expand=2
+// CRMARKS: u3-pk-graph-strategy=2
+// CRMARKS: u3-pk-graph-form=2
+// CRMARKS: u3-pk-sqrt-eval=2
+// BIMODAL: u3-solve-strategies=b
+// BIMODAL: u3-solve-nature-roots=a
+// BIMODAL: u3-solve-fraction-roots=a
+// BIMODAL: u3-solve-formula-radical=b
+// BIMODAL: u3-roots-from-graph=a
+// BIMODAL: u3-method-choice=b
+// BIMODAL: u3-func-diff-quad-inner=b
+// BIMODAL: u3-func-diff-functions=b
+// BIMODAL: u3-func-diff-completely=b
+// BIMODAL: u3-factor-two-var=b
+// BIMODAL: u3-factor-trinomial-two-var=b
+// BIMODAL: u3-factor-trinomial-nonmonic=b
+// BIMODAL: u3-factor-pst=b
+// BIMODAL: u3-factor-negative=b
+// BIMODAL: u3-factor-func-diff=b
+// BIMODAL: u3-factor-completely=b
+// BIMODAL: u3-discriminant-range=b
+// BIMODAL: u3-derive-late-steps=b
+// u3-derive-formula is deliberately NOT bimodal and carries no CRMARKS
+// (Nov 25, 2026, Jason's flag from the drop-in session): two of its four
+// variants ask what the next step is, or which condition a step requires,
+// which a student cannot answer without seeing the choices. It stays a
+// selected-response question only.
+// BIMODAL: u3-derive-apply=b
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u3-pk-gcf=a
+// BIMODAL: u3-pk-diff-squares=b
+// BIMODAL: u3-pk-monomial-expand=b
+// BIMODAL: u3-pk-graph-strategy=b
+// BIMODAL: u3-pk-graph-form=a
+// BIMODAL: u3-pk-sqrt-eval=a
 /* ================= Unit 3: Quadratic Equations ================= */
 /* ================= Unit 3: Quadratic Equations (MA2200.3.14 to 3.17, 4.9 to 4.15) =================
    Tranche 1, mid scope. All stems, contexts and values are original.
@@ -616,8 +640,10 @@ E("u3-problem-model",3,["4.15"],2,"gen",function(){
     {ctx:"frame", W:W, H:H, x:x});
 });
 
-/* ---------- 4.11: derive the quadratic formula (L3, var) ---------- */
-E("u3-derive-formula",3,["4.11"],3,"var",varset([
+/* ---------- 4.11: derive the quadratic formula (L2, var) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Indicator 4.11 names deriving the quadratic formula; the variants ask for the steps and standard reasons of that taught derivation.
+// LEVELBASIS: u3-derive-formula=the steps and reasons of the taught derivation of the quadratic formula (4.11)
+E("u3-derive-formula",3,["4.11"], 2,"var",varset([
   function(){
     return mcq("The quadratic formula is derived from \\(ax^2 + bx + c = 0\\), where \\(a \\ne 0\\), by completing the square. After every term is divided by \\(a\\) and the constant term is moved to the right side, the equation reads \\(x^2 + \\frac{b}{a}x = -\\frac{c}{a}\\). What is the next step?",
       "Add \\(\\left(\\frac{b}{2a}\\right)^2\\) to both sides",
@@ -787,8 +813,10 @@ E("u3-error-analysis",3,["4.12"],3,"gen",function(){
     {fam:fam, mut:mut4});
 });
 
-/* ---------- 4.13: choose a method, justify it, and verify (L3) ---------- */
-E("u3-method-choice",3,["4.13"],3,"gen",function(){
+/* ---------- 4.13: choose a method, justify it, and verify (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Indicator 4.13 names selecting a method and justifying the choice; each option falls to the taught form check (already a squared expression, a perfect square trinomial, a clean completing of the square).
+// LEVELBASIS: u3-method-choice=select the method 4.13 names, by the equation's form
+E("u3-method-choice",3,["4.13"], 2,"gen",function(){
   function formulaRootStr(base,coef,rad,den,sign){
     var g=u3Gcd(u3Gcd(base,coef),den); base/=g; coef/=g; den/=g;
     var radTerm=(coef===1?"\\sqrt{"+rad+"}":coef+"\\sqrt{"+rad+"}");
@@ -933,7 +961,7 @@ E("u3-pk-gcf",3,["3.14"], 2, "gen", function () {
   var prompt = "Determine the greatest common factor of the terms of \\(" + polyRaw + "\\), and express the polynomial in factored form.";
   var sol = "Every term contains the factor \\(" + gRaw + "\\). Dividing each term by \\(" + gRaw + "\\) leaves \\(" + u3PC(quo, "x") + "\\), whose terms share no further common factor." +
     u3Alg([polyRaw + " &= " + keyRaw]) +
-    "In factored form, the polynomial is **" + u3M(keyRaw) + "**.";
+    "In factored form, the polynomial is <b>" + u3M(keyRaw) + "</b>.";
   return mcq(prompt, u3M(keyRaw), shuffle(cands).slice(0, 3), sol,
     { t: "fac", g: gRaw, parts: [quo], v: "x" });
 });
@@ -950,7 +978,7 @@ E("u3-pk-factor-monic",3,["3.15"], 2, "gen", function () {
   var prompt = "When the trinomial \\(" + poly + "\\) is factored as a product of two binomials, the two constant terms are two numbers. What is the larger of those two numbers?";
   var sol = "Find two numbers that multiply to \\(" + C + "\\) and add to \\(" + B + "\\): the numbers are \\(" + Math.min(r, s) + "\\) and \\(" + Math.max(r, s) + "\\)." +
     u3Alg([poly + " &= " + u3FacRaw("", facs, v)]) +
-    "The larger of the two constant terms is **" + ans + "**.";
+    "The larger of the two constant terms is <b>" + ans + "</b>.";
   return numq(prompt, ans, 0.01, sol, { t: "pair", r: r, s: s, B: B, C: C });
 });
 
@@ -974,7 +1002,7 @@ E("u3-pk-diff-squares",3,["3.15"], 1, "gen", function () {
     addT("(" + u3Str([[a + 1, 1, 0], [b, 0, 1]]) + ")(" + u3Str([[a + 1, 1, 0], [-b, 0, 1]]) + ")");
     var solT = "Each term is a perfect square: \\(" + poly + " = (" + a + "x)^2 - (" + b + "y)^2\\). A difference of squares factors into a sum and a difference of the two square roots. As a trinomial the middle term is \\(0\\): a pair of numbers multiplying to the negative constant term and adding to \\(0\\) must be opposites, which is why the two factors differ only in sign." +
       u3Alg([poly + " &= " + keyRaw]) +
-      "The factored form is **" + u3M(keyRaw) + "**.";
+      "The factored form is <b>" + u3M(keyRaw) + "</b>.";
     return mcq("Factor the polynomial \\(" + poly + "\\).",
       u3M(keyRaw), shuffle(cands).slice(0, 3), solT, { t: "facT", P: P, Q: Q, poly: poly });
   }
@@ -987,7 +1015,7 @@ E("u3-pk-diff-squares",3,["3.15"], 1, "gen", function () {
   var sqTerm = a2 === 1 ? v + "^2" : (a2 * a2) + v + "^2";
   var sol = "Each term is a perfect square: \\(" + poly2 + " = (" + a2 + v + ")^2 - " + b2 + "^2\\). Written as a trinomial, this is \\(" + sqTerm + " + 0" + v + " - " + (b2 * b2) + "\\), the case where the middle coefficient is \\(0\\). A factor pair of \\(-" + (b2 * b2) + "\\) that adds to \\(0\\) must consist of opposites, \\(" + b2 + "\\) and \\(-" + b2 + "\\), so the factors differ only in sign." +
     u3Alg([poly2 + " &= " + keyRaw2]) +
-    "The factored form is **" + u3M(keyRaw2) + "**.";
+    "The factored form is <b>" + u3M(keyRaw2) + "</b>.";
   return mcq("Factor the polynomial \\(" + poly2 + "\\).",
     u3M(keyRaw2), u3FacDistr("", facs, v, prod, 3), sol,
     { t: "fac", g: "", parts: facs, v: v });
@@ -1020,7 +1048,7 @@ E("u3-pk-monomial-expand",3,["3.14"], 1, "gen", function () {
   var prompt = "Expand and simplify \\(" + pdesc + "\\).";
   var sol = "Multiply the monomial by every term inside the brackets." +
     u3Alg([pdesc + " &= " + u3StrSeq(partials), "&= " + keyRaw]) +
-    "The expanded form is **" + u3M(keyRaw) + "**.";
+    "The expanded form is <b>" + u3M(keyRaw) + "</b>.";
   return mcq(prompt, u3M(keyRaw), distr.slice(0, 3), sol, { t: "expand", P: P, Q: Q });
 });
 
@@ -1253,8 +1281,10 @@ E("u3-factor-negative",3,["3.14"],2,"gen",function(){
     {d:d, p:p, q:q});
 });
 
-/* ---------- 3.14: common factor in two variables (L3) ---------- */
-E("u3-factor-two-var",3,["3.14"],3,"gen",function(){
+/* ---------- 3.14: common factor in two variables (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Indicator 3.14 names factoring by identifying common factors; as delivered the work is the monomial GCF extraction, with signs and two variables adding care, not demand.
+// LEVELBASIS: u3-factor-two-var=extract the monomial common factor from a two-variable polynomial (3.14)
+E("u3-factor-two-var",3,["3.14"], 2,"gen",function(){
   var n = ri(2,9), gx = ri(0,2), gy = ri(0,2), att = 0, a1, a2, a3;
   while(att < 300){ att++;
     a1 = ri(-6,6); a2 = ri(-6,6); a3 = ri(-6,6);
@@ -1309,8 +1339,10 @@ E("u3-factor-trinomial-two-var",3,["3.15"],2,"gen",function(){
     {p:p, q:q, r:r, s:s, A:A, B:B, C:C});
 });
 
-/* ---------- 3.15: factor a perfect square trinomial (L3) ---------- */
-E("u3-factor-pst",3,["3.15"],3,"gen",function(){
+/* ---------- 3.15: factor a perfect square trinomial (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Factoring a perfect square trinomial is 3.15's named form; one recognition and one taught procedure.
+// LEVELBASIS: u3-factor-pst=recognize and factor a perfect square trinomial (3.15)
+E("u3-factor-pst",3,["3.15"], 2,"gen",function(){
   var a = ri(2,5), b = ri(2,9), s = pick([1,-1]);
   var A = a*a, B = 2*a*b*s, C = b*b;
   var Q = u3QuadS(A, B, C);
@@ -1411,9 +1443,11 @@ E("u3-factor-test-which",3,["3.16"],2,"gen",function(){
     {a:a, b:b, c:c, k:k, others:others});
 });
 
-/* ---------- 3.16: explain why a binomial is or is not a factor (L3, var) ---------- */
+/* ---------- 3.16: explain why a binomial is or is not a factor (L2, var) ---------- */
 // VARIANTS: 4 (factor with zero remainder; non-factor with nonzero remainder; the sign trap in P(k); what a remainder tells you)
-E("u3-factor-test-explain",3,["3.16"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Indicator 3.16 names determining whether a binomial is a factor and explaining why; each variant falls to the single taught factor or remainder theorem check.
+// LEVELBASIS: u3-factor-test-explain=apply the factor and remainder theorems to a claimed factor (3.16)
+E("u3-factor-test-explain",3,["3.16"], 2,"var",varset([
   function(){
     var key = "P(5) = 0, so the remainder on division by (x - 5) is 0, which is exactly what it means for (x - 5) to be a factor";
     return mcq("Let \\(P(x) = x^2 - 4x - 5\\). A student claims that \\(x - 5\\) is a factor of \\(P(x)\\). Which statement explains why the claim is correct?",
@@ -1544,8 +1578,10 @@ E("u3-func-diff-functions",3,["3.17"],2,"gen",function(){
     {A:A, B:B, p:p, q:q});
 });
 
-/* ---------- 3.17: factor completely, a difference of squares twice over (L3) ---------- */
-E("u3-func-diff-completely",3,["3.17"],3,"gen",function(){
+/* ---------- 3.17: factor completely, a difference of squares twice over (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Indicator 3.17 names this exact form, a^2(f(x))^2 - b^2(g(y))^2; the difference of squares applied twice with a GCF extraction is a fixed taught chain.
+// LEVELBASIS: u3-func-diff-completely=factor a^2(f(x))^2 - b^2(g(y))^2 completely: difference of squares twice, with the GCF (3.17)
+E("u3-func-diff-completely",3,["3.17"], 2,"gen",function(){
   var fam = pick(["std","std","scaled","const"]);
   function cStr(c){ return c === 1 ? "" : "" + c; }
   if(fam === "const"){
@@ -1676,8 +1712,10 @@ E("u3-zeros-count",3,["4.9"],2,"var",varset([
   }
 ]));
 
-/* ---------- 4.9: determine the leading coefficient from the intercepts and a point (L3) ---------- */
-E("u3-intercepts-find-a",3,["4.9"],3,"gen",function(){
+/* ---------- 4.9: determine the leading coefficient from the intercepts and a point (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The factored form is given in the stem; substitute the known point and solve one linear equation for a (the Math 2201 u2-a-from-intercepts-point position).
+// LEVELBASIS: u3-intercepts-find-a=substitute a known point into the given factored form and solve for a
+E("u3-intercepts-find-a",3,["4.9"], 2,"gen",function(){
   var r1 = 0, r2 = 0, att = 0;
   while(att < 200){ att++; r1 = ri(-6,6); r2 = ri(-6,6);
     if(r1 !== 0 && r2 !== 0 && r1 !== r2) break; }
@@ -1770,8 +1808,10 @@ E("u3-solve-nature-roots",3,["4.10"],2,"var",varset([
   }
 ]));
 
-/* ---------- 4.10: solve a non-monic equation with fraction roots (L3) ---------- */
-E("u3-solve-fraction-roots",3,["4.10"],3,"gen",function(){
+/* ---------- 4.10: solve a non-monic equation with fraction roots (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Solving by factoring is 4.10's named performance; fractional roots are difficulty, not demand.
+// LEVELBASIS: u3-solve-fraction-roots=solve a nonmonic quadratic by factoring (4.10)
+E("u3-solve-fraction-roots",3,["4.10"], 2,"gen",function(){
   var q1 = 2, q2 = 2, p1 = 1, p2 = 1, att = 0;
   while(att < 400){ att++;
     q1 = ri(2,4); q2 = ri(2,4); p1 = ri(-7,7); p2 = ri(-7,7);
@@ -1925,9 +1965,11 @@ E("u3-derive-apply",3,["4.11"],2,"gen",function(){
     {a:a, b:b, c:c, m:m, K:K});
 });
 
-/* ---------- 4.11: what the derivation itself shows (L3, var) ---------- */
+/* ---------- 4.11: what the derivation itself shows (L2, var) ---------- */
 // VARIANTS: 4 (where the discriminant first appears; the formula's range of validity; where real roots are decided; the a = 0 claim)
-E("u3-derive-discriminant-origin",3,["4.11"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Indicator 4.11 names the derivation; the variants check recall of its scope and conditions (a not 0; the reality of the roots decided at the square root).
+// LEVELBASIS: u3-derive-discriminant-origin=recall the scope and conditions of the quadratic formula's derivation (4.11)
+E("u3-derive-discriminant-origin",3,["4.11"], 2,"var",varset([
   function(){
     var key = "When \\(-\\frac{c}{a}\\) and \\(\\left(\\frac{b}{2a}\\right)^2\\) are combined over the common denominator \\(4a^2\\)";
     return mcq("In the derivation of the quadratic formula, the expression \\(b^2 - 4ac\\) appears for the first time at one particular step. At which step?",
@@ -2057,8 +2099,10 @@ E("u3-error-reduce",3,["4.12"],2,"gen",function(){
     {A:A, B:B, C:C, r1:r1, r2:r2, mut:mut, keyText:key});
 });
 
-/* ---------- 4.12: find the error in completing the square with a not 1 (L3) ---------- */
-E("u3-error-cts-nonmonic",3,["4.12"],3,"gen",function(){
+/* ---------- 4.12: find the error in completing the square with a not 1 (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the division and completion-number flaws require redoing the step to detect, but the add-to-one-side flaw is visible from Line 2's two sides at a glance, and the menu is the procedure's standard three errors.
+// LEVELBASIS: u3-error-cts-nonmonic=audit three lines of nonmonic completing the square against its standard error menu
+E("u3-error-cts-nonmonic",3,["4.12"], 2,"gen",function(){
   var a = pick([2,3]), t1 = 0, t2 = 0, att = 0;
   while(att < 300){ att++; t1 = ri(-7,7); t2 = ri(-7,7);
     if(t1 !== t2 && ((t1 + t2) % 2 === 0)) break; }
@@ -2096,9 +2140,11 @@ E("u3-error-cts-nonmonic",3,["4.12"],3,"gen",function(){
     {a:a, t1:t1, t2:t2, mut:mut, keyText:key});
 });
 
-/* ---------- 4.12: find the error in a solution read from a graph (L3, var) ---------- */
+/* ---------- 4.12: find the error in a solution read from a graph (L2, var) ---------- */
 // VARIANTS: 4 (vertex read as the only root; no crossing read as two roots; zeros stated as points; tangent read as no solution)
-E("u3-error-graph-read",3,["4.12"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Each variant turns on one taught distinction (no intercepts means no real roots; the vertex is not a root; zeros are values, not points); the near-identical options demand care, not analysis.
+// LEVELBASIS: u3-error-graph-read=one taught graph distinction per variant (intercepts, vertex, zeros as values)
+E("u3-error-graph-read",3,["4.12"], 2,"var",varset([
   function(){
     var key = "The student read the vertex as a root: the vertex is the turning point, and the roots are where the graph crosses the x-axis, at x = -3 and x = 2";
     var q = mcq("A student solves \\(f(x) = 0\\) from the graph of \\(f\\), shown below. The student states: \"The equation has one solution, \\(x = -0.5\\), because the lowest point of the graph is \\((-0.5, -6.25)\\).\" Which statement identifies the error?",
@@ -2243,9 +2289,11 @@ E("u3-method-graph-approx",3,["4.13"],2,"gen",function(){
   return q;
 });
 
-/* ---------- 4.13: a chosen method with a flawed justification (L3, var) ---------- */
+/* ---------- 4.13: a chosen method with a flawed justification (L2, var) ---------- */
 // VARIANTS: 4 (positive discriminant does not justify factoring; even a does not justify completing the square; square roots do work for non-square constants; small coefficients do not justify factoring)
-E("u3-method-flawed-why",3,["4.13"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Each variant is settled by the one taught criterion it is about (the factor-pair test, fractions under completing the square with a not 1, square roots for any constant, a perfect-square discriminant); the assessments state 4.13's standard doctrine with one clause changed.
+// LEVELBASIS: u3-method-flawed-why=assess a method claim against the one taught criterion it turns on (4.13)
+E("u3-method-flawed-why",3,["4.13"], 2,"var",varset([
   function(){
     var key = "Factoring is appropriate because the discriminant, 1, is a perfect square, so the roots are rational; a positive discriminant alone guarantees only that the roots are real";
     return mcq("A student chooses to factor \\(x^2 - 5x + 6 = 0\\), saying: \"Factoring works here because the discriminant is positive.\" Which statement gives the correct assessment?",
@@ -2288,9 +2336,11 @@ E("u3-method-flawed-why",3,["4.13"],3,"var",varset([
   }
 ]));
 
-/* ---------- 4.13: statements about verifying solutions (L3, var) ---------- */
+/* ---------- 4.13: statements about verifying solutions (L2, var) ---------- */
 // VARIANTS: 4 (substitution verifies one root at a time; the sum and product check; graph checks are approximate; each claimed root is substituted separately)
-E("u3-verify-methods",3,["4.13"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Statement recognition of the verification doctrine (both the sum and the product must match; substitution verifies one root only; a graph check is approximate); no problem is solved and no work is audited.
+// LEVELBASIS: u3-verify-methods=recognize the correct statement of the verification doctrine (4.13)
+E("u3-verify-methods",3,["4.13"], 2,"var",varset([
   function(){
     var key = "Substituting a claimed root into the original equation and getting 0 verifies that root, but it says nothing about any other claimed root";
     return mcq("Which statement about verifying the solutions of a quadratic equation is correct?",
@@ -2426,7 +2476,7 @@ E("u3-discriminant-param",3,["4.14"],3,"gen",function(){
     {fam:fam, b:bB, c:cB, kAns:kB});
 });
 
-/* ---------- 4.14: what a discriminant value tells you (L3, var) ---------- */
+/* ---------- 4.14: what a discriminant value tells you (L2, var) ---------- */
 // VARIANTS: 4 (perfect square discriminant; positive non-square; zero; negative)
 E("u3-discriminant-statements",3,["4.14"],2,"var",varset([
   function(){
@@ -2517,8 +2567,10 @@ E("u3-problem-triangle",3,["4.15"],2,"gen",function(){
     {L1:L1, L2:L2, d:d, hyp:hyp, askLong:askLong, ans:ans});
 });
 
-/* ---------- 4.15: two positive numbers from the sum of their squares (L3) ---------- */
-E("u3-problem-sum-squares",3,["4.15"],3,"gen",function(){
+/* ---------- 4.15: two positive numbers from the sum of their squares (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The simplest number-problem template for 4.15: let the numbers be x and x + d, model, solve, reject the negative root; assembled the identical way every deal.
+// LEVELBASIS: u3-problem-sum-squares=model two numbers differing by d with a sum of squares; reject the negative root
+E("u3-problem-sum-squares",3,["4.15"], 2,"gen",function(){
   var n = ri(3,15), m = ri(1,9);
   var S = n*n + (n + m)*(n + m);
   return numq("Two positive numbers differ by " + m + ". The sum of their squares is " + S + ". What is the smaller of the two numbers?",
@@ -2529,8 +2581,10 @@ E("u3-problem-sum-squares",3,["4.15"],3,"gen",function(){
     {n:n, m:m, S:S});
 });
 
-/* ---------- 4.15: the width of a path from the area of the path itself (L3) ---------- */
-E("u3-problem-path",3,["4.15"],3,"gen",function(){
+/* ---------- 4.15: the width of a path from the area of the path itself (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the path model must be assembled (outer dimensions, area difference), but it is the canonical path template, assembled the identical way every deal (the Math 2201 u3-border position).
+// LEVELBASIS: u3-problem-path=assemble the path-area model (outer dimensions minus the garden) and solve; the canonical template
+E("u3-problem-path",3,["4.15"], 2,"gen",function(){
   var W = pick([8,10,12,15,20]), H = pick([6,8,10,12]), x = ri(1,4);
   var PA = (W + 2*x)*(H + 2*x) - W*H;
   var S = W + H;

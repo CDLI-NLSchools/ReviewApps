@@ -882,7 +882,7 @@ function clipCurveSVG(fn,X,Y,x0,x1,y0,y1){
 /* ================= Unit 1: Trigonometry ================= */
 /* ================= Unit 1: Trigonometry =================
    Helpers are prefixed u1; the only other top-level statements are E(...) calls.
-   18 entries: L1 4, L2 11, L3 3. Codes: MA2200.7.1 to 7.22 (all degrees; this
+   18 entries: L1 5, L2 13, L3 0. Codes: MA2200.7.1 to 7.22 (all degrees; this
    course has no radians). Cluster A: the sine and cosine laws (7.1 to 7.6).
    Cluster B: angles in standard position (7.7 to 7.22). */
 
@@ -1330,7 +1330,9 @@ E("u1-sign-statements", 1, ["7.16"], 1, "gen", function () {
 });
 
 /* ---- 7.5: the ambiguous case, how many triangles ---- */
-E("u1-ambiguous-case", 1, ["7.5"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The taught height comparison decides every variant (compute b sin A, then compare a with that height and with b); 7.5 names the determination, and the Math 2201 twins took the same verdict.
+// LEVELBASIS: u1-ambiguous-case=the taught height comparison: b sin A against a and b
+E("u1-ambiguous-case", 1, ["7.5"], 2, "gen", function () {
   var opts = ["No triangle can be drawn", "One triangle can be drawn", "Two triangles can be drawn", "It cannot be determined"];
   var mode = pick(["two", "zero", "oneRight", "oneLong", "obtOne", "obtZero"]);
   var A, b, a, key, expl;
@@ -1361,7 +1363,9 @@ E("u1-ambiguous-case", 1, ["7.5"], 3, "gen", function () {
 });
 
 /* ---- 7.3: steps in the proofs of the sine law and cosine law ---- */
-E("u1-law-proof-steps", 1, ["7.3"], 3, "var", varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Indicator 7.3 names explaining the steps in a given proof of the sine law and cosine law; the variants ask for those steps and facts of the taught derivation.
+// LEVELBASIS: u1-law-proof-steps=explain the steps of the given proof of the sine or cosine law (7.3)
+E("u1-law-proof-steps", 1, ["7.3"], 2, "var", varset([
   function () {
     return mcq("A proof of the sine law starts by drawing the altitude from vertex C of triangle ABC to side AB. The altitude has length h, with \\(h = b\\sin A\\) from one right triangle and \\(h = a\\sin B\\) from the other. Which step completes the proof of the sine law?",
       "Set the two expressions for h equal, then divide both sides by \\(\\sin A \\sin B\\)",
@@ -1399,7 +1403,9 @@ E("u1-law-proof-steps", 1, ["7.3"], 3, "var", varset([
 ]));
 
 /* ---- 7.13, 7.21: reflected terminal-arm points; patterns among ratio values ---- */
-E("u1-reflection-points", 1, ["7.13", "7.21"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: retagged 3 to 1. One recalled fact per deal: a sign flip for the point on the terminal arm of the angle with the same reference angle, or the sine pattern over a quadrant; the Math 3208 twin (u6-pk-reflection-points) took the same verdict.
+// LEVELBASIS: u1-reflection-points=one recalled fact per deal: the quadrant sign pattern for the same reference angle
+E("u1-reflection-points", 1, ["7.13", "7.21"], 1, "gen", function () {
   if (Math.random() < 0.5) {
     var x = ri(2, 9), y = ri(2, 9);
     var target = pick([2, 3, 4]);
@@ -2459,8 +2465,10 @@ E("u2-analyze-problem",2,["4.47"],2,"gen",function(){
   return qa;
 });
 
-/* ---------- 4.44: diagnose and correct an error in completing the square (L3, error analysis) ---------- */
-E("u2-error-complete-square",2,["4.44"],3,"gen",function(){
+/* ---------- 4.44: diagnose and correct an error in completing the square (L2, error analysis) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The student is asked for the correct vertex form, never to identify or explain the error (the Nov 26, 2026 error-framing principle); as delivered the item is completing the square, 4.43's performance.
+// LEVELBASIS: u2-error-complete-square=complete the square to vertex form; the error framing does not have to be identified
+E("u2-error-complete-square",2,["4.44"], 2,"gen",function(){
   var att=0, b=0, c=0, h=0, h2=0, q=0, type="";
   while(att<200){
     att++;
@@ -2496,8 +2504,10 @@ E("u2-error-complete-square",2,["4.44"],3,"gen",function(){
     {b:b, c:c, type:type});
 });
 
-/* ---------- 4.39: generalize the vertex rule from examples (L3) ---------- */
-E("u2-vertex-rule",2,["4.39"],3,"gen",function(){
+/* ---------- 4.39: generalize the vertex rule from examples (L1) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 1. The stem's own examples state the rule and one application of it finishes the item: read the vertex from the vertex form.
+// LEVELBASIS: u2-vertex-rule=read the vertex from vertex form; the rule is stated by the stem's examples and applied once
+E("u2-vertex-rule",2,["4.39"], 1,"gen",function(){
   var exs=[], att=0;
   while(exs.length<3 && att<400){
     att++;
@@ -2521,8 +2531,10 @@ E("u2-vertex-rule",2,["4.39"],3,"gen",function(){
     {P:P, Q:Q});
 });
 
-/* ---------- 4.47: evaluate a claim about a maximum (L3) ---------- */
-E("u2-evaluate-claim",2,["4.47"],3,"gen",function(){
+/* ---------- 4.47: evaluate a claim about a maximum (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The vertex computation is the whole work; the claim's flaw is the same on every deal (the claimed number of increases is always twice the vertex), so nothing is diagnosed fresh.
+// LEVELBASIS: u2-evaluate-claim=compute the vertex of a revenue quadratic and compare it with the claim
+E("u2-evaluate-claim",2,["4.47"], 2,"gen",function(){
   var ctx=pick([
     {n:"A theatre", item:"ticket prices"},
     {n:"A concert hall", item:"ticket prices"},
@@ -3344,8 +3356,10 @@ E("u3-problem-model",3,["4.15"],2,"gen",function(){
     {ctx:"frame", W:W, H:H, x:x});
 });
 
-/* ---------- 4.11: derive the quadratic formula (L3, var) ---------- */
-E("u3-derive-formula",3,["4.11"],3,"var",varset([
+/* ---------- 4.11: derive the quadratic formula (L2, var) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Indicator 4.11 names deriving the quadratic formula; the variants ask for the steps and standard reasons of that taught derivation.
+// LEVELBASIS: u3-derive-formula=the steps and reasons of the taught derivation of the quadratic formula (4.11)
+E("u3-derive-formula",3,["4.11"], 2,"var",varset([
   function(){
     return mcq("The quadratic formula is derived from \\(ax^2 + bx + c = 0\\), where \\(a \\ne 0\\), by completing the square. After every term is divided by \\(a\\) and the constant term is moved to the right side, the equation reads \\(x^2 + \\frac{b}{a}x = -\\frac{c}{a}\\). What is the next step?",
       "Add \\(\\left(\\frac{b}{2a}\\right)^2\\) to both sides",
@@ -3515,8 +3529,10 @@ E("u3-error-analysis",3,["4.12"],3,"gen",function(){
     {fam:fam, mut:mut4});
 });
 
-/* ---------- 4.13: choose a method, justify it, and verify (L3) ---------- */
-E("u3-method-choice",3,["4.13"],3,"gen",function(){
+/* ---------- 4.13: choose a method, justify it, and verify (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Indicator 4.13 names selecting a method and justifying the choice; each option falls to the taught form check (already a squared expression, a perfect square trinomial, a clean completing of the square).
+// LEVELBASIS: u3-method-choice=select the method 4.13 names, by the equation's form
+E("u3-method-choice",3,["4.13"], 2,"gen",function(){
   function formulaRootStr(base,coef,rad,den,sign){
     var g=u3Gcd(u3Gcd(base,coef),den); base/=g; coef/=g; den/=g;
     var radTerm=(coef===1?"\\sqrt{"+rad+"}":coef+"\\sqrt{"+rad+"}");
@@ -3981,8 +3997,10 @@ E("u3-factor-negative",3,["3.14"],2,"gen",function(){
     {d:d, p:p, q:q});
 });
 
-/* ---------- 3.14: common factor in two variables (L3) ---------- */
-E("u3-factor-two-var",3,["3.14"],3,"gen",function(){
+/* ---------- 3.14: common factor in two variables (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Indicator 3.14 names factoring by identifying common factors; as delivered the work is the monomial GCF extraction, with signs and two variables adding care, not demand.
+// LEVELBASIS: u3-factor-two-var=extract the monomial common factor from a two-variable polynomial (3.14)
+E("u3-factor-two-var",3,["3.14"], 2,"gen",function(){
   var n = ri(2,9), gx = ri(0,2), gy = ri(0,2), att = 0, a1, a2, a3;
   while(att < 300){ att++;
     a1 = ri(-6,6); a2 = ri(-6,6); a3 = ri(-6,6);
@@ -4037,8 +4055,10 @@ E("u3-factor-trinomial-two-var",3,["3.15"],2,"gen",function(){
     {p:p, q:q, r:r, s:s, A:A, B:B, C:C});
 });
 
-/* ---------- 3.15: factor a perfect square trinomial (L3) ---------- */
-E("u3-factor-pst",3,["3.15"],3,"gen",function(){
+/* ---------- 3.15: factor a perfect square trinomial (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Factoring a perfect square trinomial is 3.15's named form; one recognition and one taught procedure.
+// LEVELBASIS: u3-factor-pst=recognize and factor a perfect square trinomial (3.15)
+E("u3-factor-pst",3,["3.15"], 2,"gen",function(){
   var a = ri(2,5), b = ri(2,9), s = pick([1,-1]);
   var A = a*a, B = 2*a*b*s, C = b*b;
   var Q = u3QuadS(A, B, C);
@@ -4139,9 +4159,11 @@ E("u3-factor-test-which",3,["3.16"],2,"gen",function(){
     {a:a, b:b, c:c, k:k, others:others});
 });
 
-/* ---------- 3.16: explain why a binomial is or is not a factor (L3, var) ---------- */
+/* ---------- 3.16: explain why a binomial is or is not a factor (L2, var) ---------- */
 // VARIANTS: 4 (factor with zero remainder; non-factor with nonzero remainder; the sign trap in P(k); what a remainder tells you)
-E("u3-factor-test-explain",3,["3.16"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Indicator 3.16 names determining whether a binomial is a factor and explaining why; each variant falls to the single taught factor or remainder theorem check.
+// LEVELBASIS: u3-factor-test-explain=apply the factor and remainder theorems to a claimed factor (3.16)
+E("u3-factor-test-explain",3,["3.16"], 2,"var",varset([
   function(){
     var key = "P(5) = 0, so the remainder on division by (x - 5) is 0, which is exactly what it means for (x - 5) to be a factor";
     return mcq("Let \\(P(x) = x^2 - 4x - 5\\). A student claims that \\(x - 5\\) is a factor of \\(P(x)\\). Which statement explains why the claim is correct?",
@@ -4272,8 +4294,10 @@ E("u3-func-diff-functions",3,["3.17"],2,"gen",function(){
     {A:A, B:B, p:p, q:q});
 });
 
-/* ---------- 3.17: factor completely, a difference of squares twice over (L3) ---------- */
-E("u3-func-diff-completely",3,["3.17"],3,"gen",function(){
+/* ---------- 3.17: factor completely, a difference of squares twice over (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Indicator 3.17 names this exact form, a^2(f(x))^2 - b^2(g(y))^2; the difference of squares applied twice with a GCF extraction is a fixed taught chain.
+// LEVELBASIS: u3-func-diff-completely=factor a^2(f(x))^2 - b^2(g(y))^2 completely: difference of squares twice, with the GCF (3.17)
+E("u3-func-diff-completely",3,["3.17"], 2,"gen",function(){
   var fam = pick(["std","std","scaled","const"]);
   function cStr(c){ return c === 1 ? "" : "" + c; }
   if(fam === "const"){
@@ -4404,8 +4428,10 @@ E("u3-zeros-count",3,["4.9"],2,"var",varset([
   }
 ]));
 
-/* ---------- 4.9: determine the leading coefficient from the intercepts and a point (L3) ---------- */
-E("u3-intercepts-find-a",3,["4.9"],3,"gen",function(){
+/* ---------- 4.9: determine the leading coefficient from the intercepts and a point (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The factored form is given in the stem; substitute the known point and solve one linear equation for a (the Math 2201 u2-a-from-intercepts-point position).
+// LEVELBASIS: u3-intercepts-find-a=substitute a known point into the given factored form and solve for a
+E("u3-intercepts-find-a",3,["4.9"], 2,"gen",function(){
   var r1 = 0, r2 = 0, att = 0;
   while(att < 200){ att++; r1 = ri(-6,6); r2 = ri(-6,6);
     if(r1 !== 0 && r2 !== 0 && r1 !== r2) break; }
@@ -4498,8 +4524,10 @@ E("u3-solve-nature-roots",3,["4.10"],2,"var",varset([
   }
 ]));
 
-/* ---------- 4.10: solve a non-monic equation with fraction roots (L3) ---------- */
-E("u3-solve-fraction-roots",3,["4.10"],3,"gen",function(){
+/* ---------- 4.10: solve a non-monic equation with fraction roots (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Solving by factoring is 4.10's named performance; fractional roots are difficulty, not demand.
+// LEVELBASIS: u3-solve-fraction-roots=solve a nonmonic quadratic by factoring (4.10)
+E("u3-solve-fraction-roots",3,["4.10"], 2,"gen",function(){
   var q1 = 2, q2 = 2, p1 = 1, p2 = 1, att = 0;
   while(att < 400){ att++;
     q1 = ri(2,4); q2 = ri(2,4); p1 = ri(-7,7); p2 = ri(-7,7);
@@ -4653,9 +4681,11 @@ E("u3-derive-apply",3,["4.11"],2,"gen",function(){
     {a:a, b:b, c:c, m:m, K:K});
 });
 
-/* ---------- 4.11: what the derivation itself shows (L3, var) ---------- */
+/* ---------- 4.11: what the derivation itself shows (L2, var) ---------- */
 // VARIANTS: 4 (where the discriminant first appears; the formula's range of validity; where real roots are decided; the a = 0 claim)
-E("u3-derive-discriminant-origin",3,["4.11"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Indicator 4.11 names the derivation; the variants check recall of its scope and conditions (a not 0; the reality of the roots decided at the square root).
+// LEVELBASIS: u3-derive-discriminant-origin=recall the scope and conditions of the quadratic formula's derivation (4.11)
+E("u3-derive-discriminant-origin",3,["4.11"], 2,"var",varset([
   function(){
     var key = "When \\(-\\frac{c}{a}\\) and \\(\\left(\\frac{b}{2a}\\right)^2\\) are combined over the common denominator \\(4a^2\\)";
     return mcq("In the derivation of the quadratic formula, the expression \\(b^2 - 4ac\\) appears for the first time at one particular step. At which step?",
@@ -4785,8 +4815,10 @@ E("u3-error-reduce",3,["4.12"],2,"gen",function(){
     {A:A, B:B, C:C, r1:r1, r2:r2, mut:mut, keyText:key});
 });
 
-/* ---------- 4.12: find the error in completing the square with a not 1 (L3) ---------- */
-E("u3-error-cts-nonmonic",3,["4.12"],3,"gen",function(){
+/* ---------- 4.12: find the error in completing the square with a not 1 (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the division and completion-number flaws require redoing the step to detect, but the add-to-one-side flaw is visible from Line 2's two sides at a glance, and the menu is the procedure's standard three errors.
+// LEVELBASIS: u3-error-cts-nonmonic=audit three lines of nonmonic completing the square against its standard error menu
+E("u3-error-cts-nonmonic",3,["4.12"], 2,"gen",function(){
   var a = pick([2,3]), t1 = 0, t2 = 0, att = 0;
   while(att < 300){ att++; t1 = ri(-7,7); t2 = ri(-7,7);
     if(t1 !== t2 && ((t1 + t2) % 2 === 0)) break; }
@@ -4824,9 +4856,11 @@ E("u3-error-cts-nonmonic",3,["4.12"],3,"gen",function(){
     {a:a, t1:t1, t2:t2, mut:mut, keyText:key});
 });
 
-/* ---------- 4.12: find the error in a solution read from a graph (L3, var) ---------- */
+/* ---------- 4.12: find the error in a solution read from a graph (L2, var) ---------- */
 // VARIANTS: 4 (vertex read as the only root; no crossing read as two roots; zeros stated as points; tangent read as no solution)
-E("u3-error-graph-read",3,["4.12"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Each variant turns on one taught distinction (no intercepts means no real roots; the vertex is not a root; zeros are values, not points); the near-identical options demand care, not analysis.
+// LEVELBASIS: u3-error-graph-read=one taught graph distinction per variant (intercepts, vertex, zeros as values)
+E("u3-error-graph-read",3,["4.12"], 2,"var",varset([
   function(){
     var key = "The student read the vertex as a root: the vertex is the turning point, and the roots are where the graph crosses the x-axis, at x = -3 and x = 2";
     var q = mcq("A student solves \\(f(x) = 0\\) from the graph of \\(f\\), shown below. The student states: \"The equation has one solution, \\(x = -0.5\\), because the lowest point of the graph is \\((-0.5, -6.25)\\).\" Which statement identifies the error?",
@@ -4971,9 +5005,11 @@ E("u3-method-graph-approx",3,["4.13"],2,"gen",function(){
   return q;
 });
 
-/* ---------- 4.13: a chosen method with a flawed justification (L3, var) ---------- */
+/* ---------- 4.13: a chosen method with a flawed justification (L2, var) ---------- */
 // VARIANTS: 4 (positive discriminant does not justify factoring; even a does not justify completing the square; square roots do work for non-square constants; small coefficients do not justify factoring)
-E("u3-method-flawed-why",3,["4.13"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Each variant is settled by the one taught criterion it is about (the factor-pair test, fractions under completing the square with a not 1, square roots for any constant, a perfect-square discriminant); the assessments state 4.13's standard doctrine with one clause changed.
+// LEVELBASIS: u3-method-flawed-why=assess a method claim against the one taught criterion it turns on (4.13)
+E("u3-method-flawed-why",3,["4.13"], 2,"var",varset([
   function(){
     var key = "Factoring is appropriate because the discriminant, 1, is a perfect square, so the roots are rational; a positive discriminant alone guarantees only that the roots are real";
     return mcq("A student chooses to factor \\(x^2 - 5x + 6 = 0\\), saying: \"Factoring works here because the discriminant is positive.\" Which statement gives the correct assessment?",
@@ -5016,9 +5052,11 @@ E("u3-method-flawed-why",3,["4.13"],3,"var",varset([
   }
 ]));
 
-/* ---------- 4.13: statements about verifying solutions (L3, var) ---------- */
+/* ---------- 4.13: statements about verifying solutions (L2, var) ---------- */
 // VARIANTS: 4 (substitution verifies one root at a time; the sum and product check; graph checks are approximate; each claimed root is substituted separately)
-E("u3-verify-methods",3,["4.13"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Statement recognition of the verification doctrine (both the sum and the product must match; substitution verifies one root only; a graph check is approximate); no problem is solved and no work is audited.
+// LEVELBASIS: u3-verify-methods=recognize the correct statement of the verification doctrine (4.13)
+E("u3-verify-methods",3,["4.13"], 2,"var",varset([
   function(){
     var key = "Substituting a claimed root into the original equation and getting 0 verifies that root, but it says nothing about any other claimed root";
     return mcq("Which statement about verifying the solutions of a quadratic equation is correct?",
@@ -5154,7 +5192,7 @@ E("u3-discriminant-param",3,["4.14"],3,"gen",function(){
     {fam:fam, b:bB, c:cB, kAns:kB});
 });
 
-/* ---------- 4.14: what a discriminant value tells you (L3, var) ---------- */
+/* ---------- 4.14: what a discriminant value tells you (L2, var) ---------- */
 // VARIANTS: 4 (perfect square discriminant; positive non-square; zero; negative)
 E("u3-discriminant-statements",3,["4.14"],2,"var",varset([
   function(){
@@ -5245,8 +5283,10 @@ E("u3-problem-triangle",3,["4.15"],2,"gen",function(){
     {L1:L1, L2:L2, d:d, hyp:hyp, askLong:askLong, ans:ans});
 });
 
-/* ---------- 4.15: two positive numbers from the sum of their squares (L3) ---------- */
-E("u3-problem-sum-squares",3,["4.15"],3,"gen",function(){
+/* ---------- 4.15: two positive numbers from the sum of their squares (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The simplest number-problem template for 4.15: let the numbers be x and x + d, model, solve, reject the negative root; assembled the identical way every deal.
+// LEVELBASIS: u3-problem-sum-squares=model two numbers differing by d with a sum of squares; reject the negative root
+E("u3-problem-sum-squares",3,["4.15"], 2,"gen",function(){
   var n = ri(3,15), m = ri(1,9);
   var S = n*n + (n + m)*(n + m);
   return numq("Two positive numbers differ by " + m + ". The sum of their squares is " + S + ". What is the smaller of the two numbers?",
@@ -5257,8 +5297,10 @@ E("u3-problem-sum-squares",3,["4.15"],3,"gen",function(){
     {n:n, m:m, S:S});
 });
 
-/* ---------- 4.15: the width of a path from the area of the path itself (L3) ---------- */
-E("u3-problem-path",3,["4.15"],3,"gen",function(){
+/* ---------- 4.15: the width of a path from the area of the path itself (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the path model must be assembled (outer dimensions, area difference), but it is the canonical path template, assembled the identical way every deal (the Math 2201 u3-border position).
+// LEVELBASIS: u3-problem-path=assemble the path-area model (outer dimensions minus the garden) and solve; the canonical template
+E("u3-problem-path",3,["4.15"], 2,"gen",function(){
   var W = pick([8,10,12,15,20]), H = pick([6,8,10,12]), x = ri(1,4);
   var PA = (W + 2*x)*(H + 2*x) - W*H;
   var S = W + H;
@@ -5755,8 +5797,10 @@ E("u4-verify-roots",4,["1.18"],1,"gen",function(){
     {c:cc,s:s,r:r2,shape:shape});
 });
 
-/* ---------- 1.15: why the conjugate rationalizes (difference of squares) (L3) ---------- */
-E("u4-conjugate-why",4,["1.15"],3,"gen",function(){
+/* ---------- 1.15: why the conjugate rationalizes (difference of squares) (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Indicator 1.15 names the difference-of-squares relationship the why mode asks for, stated in the key; the other mode is a binomial-square expansion that exposes the wrong multiplier.
+// LEVELBASIS: u4-conjugate-why=the difference-of-squares relationship behind rationalizing with the conjugate (1.15)
+E("u4-conjugate-why",4,["1.15"], 2,"gen",function(){
   var shape=pick(["whyConj","whyConj","claim"]);
   if(shape==="whyConj"){
     var b=pick([2,3,5,6,7,10,11,13]);
@@ -5780,8 +5824,10 @@ E("u4-conjugate-why",4,["1.15"],3,"gen",function(){
     {A:A2,B:B2,n:n2,shape:shape});
 });
 
-/* ---------- 1.19: why a root from squaring can be extraneous (L3) ---------- */
-E("u4-extraneous-why",4,["1.19"],3,"gen",function(){
+/* ---------- 1.19: why a root from squaring can be extraneous (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the specific-candidate mode requires checking the value in the original equation, but the why is the unit's standard explanation, which 1.19 names, and the step mode is recall of it (the Math 2201 u4-extraneous position).
+// LEVELBASIS: u4-extraneous-why=the standard extraneous-root explanation, checked against the specific candidate
+E("u4-extraneous-why",4,["1.19"], 2,"gen",function(){
   var c=ri(2,8),k=ri(1,4),s=c-k,r=2*c+1-s,b=c*c-r*s;
   var eq="\\sqrt{x"+u4sgn(b)+"} = x - "+c;
   var shape=pick(["why","why","step","which"]);
@@ -5811,8 +5857,10 @@ E("u4-extraneous-why",4,["1.19"],3,"gen",function(){
     {c:c,k:k,s:s,r:r,shape:shape});
 });
 
-/* ---------- 1.20: model a situation with a radical equation (L3) ---------- */
-E("u4-model-radical",4,["1.20"],3,"gen",function(){
+/* ---------- 1.20: model a situation with a radical equation (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The model is supplied in the stem on every deal; the work is substitution and evaluation, with one mode solving the given radical equation for the other variable (1.17's routine).
+// LEVELBASIS: u4-model-radical=substitute into the given radical model and evaluate, or solve it for the other variable
+E("u4-model-radical",4,["1.20"], 2,"gen",function(){
   var shape=pick(["pendulum","pendulum","fallTime","fallHeight","horizon","tank"]);
   if(shape==="pendulum"){
     var penCtx=[
@@ -6243,7 +6291,7 @@ BANK.forEach(function(e){var t=PKT_U4[e.id];if(t){e.pkFlag=true;e.pkSrc=t.src;e.
    items, and the four word-problem scenarios: work rates, distance and
    speed, upstream/downstream, shared cost) and the MHR Pre-Calculus 11
    Chapter 6 bank, rewritten with original stems and values.
-   19 entries: L1 4, L2 11, L3 4. Helpers are prefixed u5. */
+   19 entries: L1 4, L2 15, L3 0. Helpers are prefixed u5. */
 
 function u5gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a||1;}
 function u5sgn(n){return n>0?" + "+n:(n<0?" - "+(-n):"");}
@@ -6481,8 +6529,10 @@ E("u5-simplify-evaluate",5,["3.6"],2,"gen",function(){
     {mode:mode,a:a,p:p,k0:k1});
 });
 
-/* ---------- 3.7: a shown simplification cancels terms, not factors (L3) ---------- */
-E("u5-error-cancel",5,["3.7"],3,"gen",function(){
+/* ---------- 3.7: a shown simplification cancels terms, not factors (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The student is never asked to identify the error (the Nov 26, 2026 error-framing principle); as delivered the item is the taught simplify check (terms are not factors), with most deals already in lowest terms.
+// LEVELBASIS: u5-error-cancel=simplify by the factors-not-terms check; the error does not have to be identified
+E("u5-error-cancel",5,["3.7"], 2,"gen",function(){
   var mode=pick(["linTerms","splitNum","noFactor"]);
   if(mode==="linTerms"){
     var p=pick(U5NZ),q=pick(U5NZ),t=0;while(q===p&&t<60){q=pick(U5NZ);t++;}
@@ -6821,8 +6871,10 @@ E("u5-solve-extraneous",5,["3.19","3.18"],2,"gen",function(){
     {mode:mode,a:av,c:cv,r:r});
 });
 
-/* ---------- 3.20 (+3.19): find the first error in shown solving work (L3) ---------- */
-E("u5-solve-first-error",5,["3.20","3.19"],3,"gen",function(){
+/* ---------- 3.20 (+3.19): find the first error in shown solving work (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the first error must be located by auditing the four lines in order, and the non-permissible-root variant turns on the 3.20 check, but over 60 deals the key is confined to Lines 2 and 4 and the no-error option is never correct, so the search collapses once the generator's habits are known.
+// LEVELBASIS: u5-solve-first-error=audit four lines of a rational-equation solution in order for the first error
+E("u5-solve-first-error",5,["3.20","3.19"], 2,"gen",function(){
   var tpl=pick(["distribute","extraneousKept","crossPair"]);
   if(tpl==="distribute"){
     var q=pick([2,3,4]),w=ri(1,3),av=q*w,j=ri(1,4),p=ri(2,9),r=p+q*j;
@@ -6872,8 +6924,10 @@ E("u5-solve-first-error",5,["3.20","3.19"],3,"gen",function(){
     {tpl:tpl,line:2,stuX:xs,trueX:xt,a:av3,b:bv3,c:cv3,d:dv3});
 });
 
-/* ---------- 3.21: write and solve a rational equation for a problem (L3, numeric) ---------- */
-E("u5-word-problem",5,["3.21"],3,"gen",function(){
+/* ---------- 3.21: write and solve a rational equation for a problem (L2, numeric) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The unit's standard modelling templates for 3.21 (cost-share, work rate, number and reciprocal), each assembled the same way every deal; the inadmissible-root rejection is the standard closing step.
+// LEVELBASIS: u5-word-problem=model with a rational equation from the standard templates (cost-share, work rate, reciprocal)
+E("u5-word-problem",5,["3.21"], 2,"gen",function(){
   var ctx=pick(["work","work","boat","cost","reciprocal"]);
   if(ctx==="work"){
     var jobs=[
@@ -6914,8 +6968,10 @@ E("u5-word-problem",5,["3.21"],3,"gen",function(){
     {ctx:"reciprocal",n:nv});
 });
 
-/* ---------- 3.21: two travellers toward each other, or apart from one point (L3, numeric) ---------- */
-E("u5-meeting-problem",5,["3.21"],3,"gen",function(){
+/* ---------- 3.21: two travellers toward each other, or apart from one point (L2, numeric) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The combined-speed template: add the speeds, divide, multiply; no rational equation is ever built despite the 3.21 tag.
+// LEVELBASIS: u5-meeting-problem=the combined-speed meeting and separation template
+E("u5-meeting-problem",5,["3.21"], 2,"gen",function(){
   var ctxs=[
     {key:"cars",noun:"car",
      toward:"Two cars start at the same time from two towns that are D km apart and drive toward each other on the same road. One car travels at V1 km/h and the other at V2 km/h.",
@@ -7003,7 +7059,9 @@ E("u5-pk-frac-div-add",5,["3.8"], 2, "gen", function () {
 }, ["Division is the first job: flip the divisor and multiply, then do the addition.", "Rewrite the division as a multiplication by the reciprocal of the second fraction."]);
 
 /* u5-pk-multistep-rational: borrowed verbatim from math-9 entry u1-multistep-rational (math-9:6.1). */
-E("u5-pk-multistep-rational",5,["3.8"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Prior-knowledge arithmetic in several steps (decimal and fraction addition and subtraction in context); no decision or analysis is required on any deal.
+// LEVELBASIS: u5-pk-multistep-rational=prior knowledge: multi-step addition and subtraction of rationals and decimals in context
+E("u5-pk-multistep-rational",5,["3.8"], 2, "gen", function () {
   var mode = ri(0, 2);
   if (mode === 0) {
     var start = ri(-160, 80) / 4, r1 = ri(2, 20) / 4, f1 = ri(2, 16) / 4, r2 = ri(2, 12) / 4;
@@ -7774,10 +7832,12 @@ E("u6-invariant-points",6,["4.35"],2,"gen",function(){
     {fam:fam, h:h3, pts:[[h3,1]]});
 });
 
-/* ---------- 4.7: identify the error in a worked solution (L3, var) ----------
+/* ---------- 4.7: identify the error in a worked solution (L2, var) ----------
    Options state error descriptions, so the plausible-error space for each
    classic mistake is a fixed variant set rather than a generator. */
-E("u6-error-analysis",6,["4.7"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the unchecked-candidates variant requires carrying out the checks and the distribution variant requires refuting a plausible equivalence, but each variant presents one summarized move from the unit's standard caution list rather than work to audit line by line.
+// LEVELBASIS: u6-error-analysis=name the standard absolute-value caution a summarized solution violates
+E("u6-error-analysis",6,["4.7"], 2,"var",varset([
   function(){
     return mcq("A student solves \\(-2\\left|x - 3\\right| = 10\\) by first rewriting the left side as \\(\\left|-2x + 6\\right|\\), then splitting into cases. Which statement identifies the <b>error</b>?",
       "Multiplying through the absolute value is not valid. The coefficient -2 multiplies the whole absolute value, so the first move should be to divide both sides by -2 and get \\(\\left|x - 3\\right| = -5\\), which has no solution.",
@@ -7816,8 +7876,10 @@ E("u6-error-analysis",6,["4.7"],3,"var",varset([
   }
 ]));
 
-/* ---------- 4.8: recognize and justify when an equation has no solution (L3) ---------- */
-E("u6-no-solution",6,["4.8"],3,"gen",function(){
+/* ---------- 4.8: recognize and justify when an equation has no solution (L1) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 1. One recalled fact decides every mode: an absolute value is never negative (two solutions iff m > 0, exactly one iff m = 0); indicator 4.8 names exactly this explanation.
+// LEVELBASIS: u6-no-solution=one recalled fact: an absolute value is never negative
+E("u6-no-solution",6,["4.8"], 1,"gen",function(){
   var fam=pick(["negative-rhs","parameter","quad-inside"]);
   if(fam==="negative-rhs"){
     var a=pick([1,2,3]), b=ri(-8,8), c=ri(2,9);
@@ -7851,8 +7913,10 @@ E("u6-no-solution",6,["4.8"],3,"gen",function(){
     {fam:fam, k:k, m:m, ans:"none"});
 });
 
-/* ---------- 4.36 and 4.34: recover the original function from its reciprocal graph (L3) ---------- */
-E("u6-original-from-reciprocal",6,["4.36","4.34"],3,"gen",function(){
+/* ---------- 4.36 and 4.34: recover the original function from its reciprocal graph (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the equation modes assemble f from two inversions (asymptotes to zeros, a marked point to the leading coefficient) with no taught equation routine, but the intercepts mode is 4.34's named identification and the strategy is 4.36's named one.
+// LEVELBASIS: u6-original-from-reciprocal=assemble f from the reciprocal graph: asymptotes give the zeros, a marked point gives the coefficient
+E("u6-original-from-reciprocal",6,["4.36","4.34"], 2,"gen",function(){
   var fam=pick(["quad-eq","quad-eq","quad-intercepts","linear-eq"]);
   if(fam==="quad-intercepts"){
     var r1=ri(-4,1), d=pick([2,4]), r2=r1+d;
@@ -8204,7 +8268,7 @@ BANK.forEach(function(e){var t=PKT_U6[e.id];if(t){e.pkFlag=true;e.pkSrc=t.src;e.
 /* ================= Unit 7: Systems of Equations (MA2200.4.48 to 4.54) =================
    Tranche 2, final scope. All stems, contexts and values are original.
    Helpers are prefixed u7; entries register through E(...).
-   11 entries: L1 2, L2 7, L3 2. Every system is built from chosen integer
+   11 entries: L1 2, L2 8, L3 1. Every system is built from chosen integer
    intersection points, so every solution is exact and hand-solvable.
    Codes: 4.48 meaning of intersection points; 4.49 number of solutions;
    4.50 solve graphically; 4.51 solve algebraically; 4.52 model a situation;
@@ -8566,8 +8630,10 @@ E("u7-context-area", 7, ["4.52", "4.53"], 2, "gen", function () {
     { ctx: ctx.name, l: l, w: w, P: P, A: A });
 });
 
-/* ---------- 4.53, 4.54: one algebraic solution must be rejected in context (L3) ---------- */
-E("u7-inadmissible-root", 7, ["4.53", "4.54"], 3, "gen", function () {
+/* ---------- 4.53, 4.54: one algebraic solution must be rejected in context (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The rejected root is negative on its face (a negative width, a time before the launch): the standard closing check of the context template, which 4.53 and 4.54 name; the algebra is routine and the options hand the rejection to the student as a statement to recognize.
+// LEVELBASIS: u7-inadmissible-root=solve the context system and reject the root that is negative on its face
+E("u7-inadmissible-root", 7, ["4.53", "4.54"], 2, "gen", function () {
   if (Math.random() < 0.5) {
     var k = ri(1, 6), w = ri(3, 12), l = w + k, A = l * w;
     var key = "Length " + l + " m and width " + w + " m; the pair with negative measures is impossible";
@@ -8964,7 +9030,7 @@ BANK.forEach(function(e){var t=PKT_U7[e.id];if(t){e.pkFlag=true;e.pkSrc=t.src;e.
 /* ================= Unit 8: Linear and Quadratic Inequalities =================
    Tranche 2, final scope. All stems, contexts and values are original.
    Helpers are prefixed u8; entries register through E(...).
-   13 entries: L1 3, L2 8, L3 2.
+   13 entries: L1 3, L2 10, L3 0.
    Codes: 4.16 determine the solution region of a linear inequality
    using test points; 4.17 solid or broken boundary lines (both
    two-variable outcomes per the curriculum guide, corrected
@@ -9358,8 +9424,10 @@ E("u8-quad-graph-id", 8, ["4.20", "4.21"], 1, "gen", function () {
   return q;
 });
 
-/* ---------- 4.23: analyse a student's incorrect solution (L3) ---------- */
-E("u8-error-analysis", 8, ["4.23"], 3, "gen", function () {
+/* ---------- 4.23: analyse a student's incorrect solution (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Each variant's flaw is its subtopic's standard cautionary tale (the middle interval, the unflipped sign, the solid boundary), identifiable without auditing any work; the diagnoses restate 4.20, 4.21 and 4.24 in statement form.
+// LEVELBASIS: u8-error-analysis=name the standard caution a one-line inequality solution violates
+E("u8-error-analysis", 8, ["4.23"], 2, "gen", function () {
   var shape = pick(["region", "flip", "boundary"]);
   if (shape === "region") {
     var r1 = ri(-6, 3), r2 = r1 + ri(2, 6);
@@ -9407,8 +9475,10 @@ E("u8-error-analysis", 8, ["4.23"], 3, "gen", function () {
     { kind: "err", shape: shape, keyText: keyText3 });
 });
 
-/* ---------- 4.25, 4.26: values that satisfy two quadratic inequalities (L3) ---------- */
-E("u8-both-hold", 8, ["4.25", "4.26"], 3, "gen", function () {
+/* ---------- 4.25, 4.26: values that satisfy two quadratic inequalities (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Two sign-analysis routines (4.24 names the strategy) and an interval overlap; a chain of taught procedures, and length is not demand.
+// LEVELBASIS: u8-both-hold=solve two quadratic inequalities by sign analysis and intersect the intervals
+E("u8-both-hold", 8, ["4.25", "4.26"], 2, "gen", function () {
   var pattern = pick(["overlap", "cross", "contain"]);
   var r1, r2, s1, s2, sym1 = "le", sym2, keyBody, solTail, spanDis;
   if (pattern === "overlap") {
@@ -9704,7 +9774,7 @@ BANK.forEach(function(e){var t=PKT_U8_META[e.id];if(t){e.pkSrc=t.src;e.pkFor=PKT
 /* ================= Unit 9: Sequences and Series ================= */
 /* ================= Unit 9: Sequences and Series =================
    Helpers are prefixed u9; the only other top-level statements are E(...) calls.
-   16 entries: L1 3, L2 10, L3 3. Codes: MA2200.4.55 to 4.71 (stored in the
+   16 entries: L1 3, L2 13, L3 0. Codes: MA2200.4.55 to 4.71 (stored in the
    short form "4.55" etc., as elsewhere in this bank). All angles-free exact
    arithmetic: sums and terms are kept as reduced fractions wherever the
    parameters produce them, and infinite series use only |r| < 1. */
@@ -10136,7 +10206,9 @@ E("u9-arith-graph-link", 9, ["4.60"], 2, "gen", function () {
 });
 
 /* ---- 4.58, 4.61, 4.67: derivation steps and sequence combinations (variant set) ---- */
-E("u9-derive-formulas", 9, ["4.58", "4.61", "4.67"], 3, "var", varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The derivation variant asks for the result of the standard taught S - rS step (4.67's rule in its rehearsed form); the sequence-sum variant adds two general terms and reads the common difference.
+// LEVELBASIS: u9-derive-formulas=the taught derivation steps, and the sum of two arithmetic general terms
+E("u9-derive-formulas", 9, ["4.58", "4.61", "4.67"], 2, "var", varset([
   function () {
     var key = "\\(2S_n = n\\left(t_1 + t_n\\right)\\)";
     var dis = ["\\(2S_n = t_1 + t_n\\)", "\\(2S_n = 2n\\left(t_1 + t_n\\right)\\)", "\\(2S_n = n\\left(t_n - t_1\\right)\\)"];
@@ -10176,7 +10248,9 @@ E("u9-derive-formulas", 9, ["4.58", "4.61", "4.67"], 3, "var", varset([
 ]));
 
 /* ---- 4.62: evaluate two pay offers over several years ---- */
-E("u9-evaluate-offers", 9, ["4.62"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The arithmetic series formula applied to each offer and the totals subtracted; the evaluate framing asks for a computed difference, not a judgement.
+// LEVELBASIS: u9-evaluate-offers=apply the arithmetic series sum to two offers and subtract
+E("u9-evaluate-offers", 9, ["4.62"], 2, "gen", function () {
   var SA, dA, SB, dB, Y, diff, tries = 0;
   do {
     SA = pick([42000, 45000, 48000, 50000, 52000]);
@@ -10198,7 +10272,9 @@ E("u9-evaluate-offers", 9, ["4.62"], 3, "gen", function () {
 });
 
 /* ---- 4.59, 4.60: when does the faster-growing sequence catch up? ---- */
-E("u9-crossover", 9, ["4.59", "4.60"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the strict-crossing boundary changes the answer on the rigged deals and the equate-and-round answer is wrong there, but the crossover is the unit's standard problem type and the boundary handling is taught with it.
+// LEVELBASIS: u9-crossover=first strict crossing of two arithmetic sequences, with the boundary month checked
+E("u9-crossover", 9, ["4.59", "4.60"], 2, "gen", function () {
   var CTX = [
     { key: "clubs", unit: "month",
       text: "Two curling clubs record their memberships at the start of each month. Club A starts with {A0} members and gains {dA} members each month. Club B starts with {B0} members and gains {dB} members each month. In which month does Club B first have more members than Club A?",
@@ -10477,7 +10553,9 @@ E("u9-add-geo-identify",9,["4.64"],2,"gen",function(){
 
 /* u9-add-bounce-total: total distance travelled by a ball that rebounds to
    a fixed fraction of its previous height, as two infinite geometric series. */
-E("u9-add-bounce-total",9,["4.69","4.71"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The canonical bouncing-ball template: two infinite geometric series, the first drop counted once; the assembly is the taught move for this exact problem type, identical every deal.
+// LEVELBASIS: u9-add-bounce-total=total distance of a bouncing ball: two infinite geometric series, the first drop counted once
+E("u9-add-bounce-total",9,["4.69","4.71"], 2,"gen",function(){
   var fams=[{n:1,d:2},{n:1,d:3},{n:2,d:3},{n:1,d:4}];
   var f=pick(fams), rn=f.n, rd=f.d;
   var H=6*ri(2,15);
@@ -10526,7 +10604,9 @@ BANK.forEach(function(e){var t=PKT_U9[e.id];if(t){e.pkFlag=true;e.pkSrc=t.src;e.
    Unit 7 (fragile): one Level 3 CR entry at 2 marks. */
 
 /* U8a. Build and solve a quadratic inequality from a situation (4.23, 4.25, L3, CR 3) */
-E("u8-inequality-design",8,["4.23","4.25"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. As delivered it is the canonical 4.23 problem (for how long is the projectile above a height): build the inequality, solve the boundary equation, take the span between the roots, the identical assembly every deal.
+// LEVELBASIS: u8-inequality-design=solve the projectile-above-a-height problem: inequality, boundary roots, span
+E("u8-inequality-design",8,["4.23","4.25"], 2,"gen",function(){
   var mode=ri(1,3);
   if(mode===1){
     var t1=pick([1,2,3]),t2=t1+pick([2,3,4,5,6]);
@@ -10554,7 +10634,9 @@ E("u8-inequality-design",8,["4.23","4.25"],3,"gen",function(){
 });
 
 /* U8b. Count the integers satisfying a quadratic inequality (4.24, L3, CR 2) */
-E("u8-sign-analysis-cr",8,["4.24"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Indicator 4.24 names sign analysis; factor, read the roots, and count the integers between or including them by the fixed closing step.
+// LEVELBASIS: u8-sign-analysis-cr=sign analysis of a quadratic inequality, then count the integers in the interval (4.24)
+E("u8-sign-analysis-cr",8,["4.24"], 2,"gen",function(){
   var mode=ri(1,3);
   var r1=ri(-4,2),gap=pick([3,4,5,6]),r2=r1+gap;
   var B=-(r1+r2),C=r1*r2;
@@ -10603,7 +10685,9 @@ E("u1-terminal-point-cr",1,["7.13"],2,"gen",function(){
 });
 
 /* U7. Solve a system in context and select the root the context allows (4.53, 4.54, L3, CR 2) */
-E("u7-context-roots-cr",7,["4.53","4.54"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Every mode is solving its context template and applying the standard closing interpretation (reject the negative root, take the longer side, take the later time on the way down).
+// LEVELBASIS: u7-context-roots-cr=solve the context quadratic and apply the standard closing interpretation of the roots
+E("u7-context-roots-cr",7,["4.53","4.54"], 2,"gen",function(){
   var mode=ri(1,3);
   if(mode===1){
     var t1=pick([1,2,3]),t2=t1+pick([2,3,4]);
@@ -10638,3 +10722,10 @@ window.__BANK_CRMARKS={"u1-ambiguous-case":3,"u1-axis-ratios":2,"u1-context-dist
    multiple-choice questions may be stripped to constructed
    response, class a (online-checkable) or b (print/self-check). */
 window.__BANK_BIMODAL={"u1-ambiguous-case":"a","u1-diagram-choice":"a","u1-exact-values":"a","u1-pk-label-sides":"a","u1-pk-pythagoras":"a","u1-pk-ratio-def":"a","u1-pk-ratio-similar":"b","u1-point-ratios":"a","u1-solve-equation":"a","u2-complete-square":"b","u2-effect-of-a":"b","u2-error-complete-square":"b","u2-graph-features":"b","u2-model-situation":"b","u2-pk-binom-expand":"b","u2-pk-dr-linear":"a","u2-pk-graph-data":"a","u2-vertex-rule":"a","u2-vertex-standard":"a","u2-write-from-characteristics":"b","u3-derive-apply":"b","u3-derive-late-steps":"b","u3-discriminant-range":"b","u3-factor-completely":"b","u3-factor-func-diff":"b","u3-factor-negative":"b","u3-factor-pst":"b","u3-factor-trinomial-nonmonic":"b","u3-factor-trinomial-two-var":"b","u3-factor-two-var":"b","u3-func-diff-completely":"b","u3-func-diff-functions":"b","u3-func-diff-quad-inner":"b","u3-method-choice":"b","u3-pk-diff-squares":"b","u3-pk-gcf":"a","u3-pk-graph-form":"a","u3-pk-graph-strategy":"b","u3-pk-monomial-expand":"b","u3-pk-sqrt-eval":"a","u3-roots-from-graph":"a","u3-solve-formula-radical":"b","u3-solve-fraction-roots":"a","u3-solve-nature-roots":"a","u3-solve-strategies":"b","u4-conjugate-why":"b","u4-extraneous-why":"b","u4-order-radicals":"a","u4-pk-laws-integral":"b","u4-pk-laws-rational":"b","u4-pk-radical-entire":"a","u4-pk-radical-mixed":"a","u4-pk-sort-numbers":"a","u4-pk-which-is-solution":"a","u4-rationalize-binomial":"b","u4-simplify-ops":"b","u4-var-to-mixed":"b","u5-add-subtract":"b","u5-divide":"b","u5-equivalent-restrictions":"b","u5-error-cancel":"b","u5-multiply":"b","u5-npv-quadratic":"a","u5-pk-equiv-fractions":"a","u5-pk-factor-product":"b","u5-pk-gcf":"b","u5-pk-npv-numerical":"a","u5-simplify-trinomial":"b","u6-equation-from-graph":"b","u6-graph-features":"b","u6-invariant-points":"a","u6-no-solution":"a","u6-original-from-reciprocal":"b","u6-piecewise":"b","u6-pk-fn-notation":"b","u6-pk-graph-data":"a","u6-pk-reciprocal-values":"a","u6-pk-sort-numbers":"a","u6-recip-features":"b","u6-solve-linear":"a","u6-solve-quadratic":"a","u7-add-model-tickets":"b","u7-add-solution-count":"a","u7-classify-algebraic":"a","u7-context-area":"b","u7-context-projectile":"a","u7-inadmissible-root":"b","u7-model-two-numbers":"a","u7-pk-intersection":"b","u7-pk-relate":"b","u7-pk-strategy":"b","u7-pk-verify":"b","u7-solve-linquad":"a","u7-solve-quadquad":"a","u7-tangent-param":"a","u8-add-boundary-shading":"b","u8-both-hold":"a","u8-graph-linear-desc":"b","u8-numberline-quad":"b","u8-pk-context-graph":"a","u8-pk-graph-to-ineq":"a","u8-pk-solve-ineq-pos-div":"a","u8-pk-solve-ineq-two-step":"a","u8-point-test":"a","u8-quad-solve-inside":"a","u8-solve-linear-flip":"a","u9-add-bounce-total":"a","u9-arith-general-term":"b","u9-arith-graph-link":"b","u9-converge-check":"a","u9-infinite-sum":"a","u9-pk-context-equation":"a","u9-pk-fn-notation":"b","u9-pk-laws-integral":"b","u9-pk-pattern-figure":"a","u9-pk-table-equation":"a"};
+/* ============ Level basis labels (generated) ============ */
+/* Built by assemble-bank.py from the LEVELBASIS comments at each
+   audited entry (November 25, 2026): the criterion that decided
+   the entry's level under the adopted criteria card, shown in
+   teacher mode beside the level on the question card. Entries
+   no audit has covered have no label. */
+window.__BANK_LEVELBASIS={"u1-ambiguous-case":"the taught height comparison: b sin A against a and b","u1-law-proof-steps":"explain the steps of the given proof of the sine or cosine law (7.3)","u1-reflection-points":"one recalled fact per deal: the quadrant sign pattern for the same reference angle","u2-error-complete-square":"complete the square to vertex form; the error framing does not have to be identified","u2-evaluate-claim":"compute the vertex of a revenue quadratic and compare it with the claim","u2-vertex-rule":"read the vertex from vertex form; the rule is stated by the stem's examples and applied once","u3-derive-discriminant-origin":"recall the scope and conditions of the quadratic formula's derivation (4.11)","u3-derive-formula":"the steps and reasons of the taught derivation of the quadratic formula (4.11)","u3-error-cts-nonmonic":"audit three lines of nonmonic completing the square against its standard error menu","u3-error-graph-read":"one taught graph distinction per variant (intercepts, vertex, zeros as values)","u3-factor-pst":"recognize and factor a perfect square trinomial (3.15)","u3-factor-test-explain":"apply the factor and remainder theorems to a claimed factor (3.16)","u3-factor-two-var":"extract the monomial common factor from a two-variable polynomial (3.14)","u3-func-diff-completely":"factor a^2(f(x))^2 - b^2(g(y))^2 completely: difference of squares twice, with the GCF (3.17)","u3-intercepts-find-a":"substitute a known point into the given factored form and solve for a","u3-method-choice":"select the method 4.13 names, by the equation's form","u3-method-flawed-why":"assess a method claim against the one taught criterion it turns on (4.13)","u3-problem-path":"assemble the path-area model (outer dimensions minus the garden) and solve; the canonical template","u3-problem-sum-squares":"model two numbers differing by d with a sum of squares; reject the negative root","u3-solve-fraction-roots":"solve a nonmonic quadratic by factoring (4.10)","u3-verify-methods":"recognize the correct statement of the verification doctrine (4.13)","u4-conjugate-why":"the difference-of-squares relationship behind rationalizing with the conjugate (1.15)","u4-extraneous-why":"the standard extraneous-root explanation, checked against the specific candidate","u4-model-radical":"substitute into the given radical model and evaluate, or solve it for the other variable","u5-error-cancel":"simplify by the factors-not-terms check; the error does not have to be identified","u5-meeting-problem":"the combined-speed meeting and separation template","u5-pk-multistep-rational":"prior knowledge: multi-step addition and subtraction of rationals and decimals in context","u5-solve-first-error":"audit four lines of a rational-equation solution in order for the first error","u5-word-problem":"model with a rational equation from the standard templates (cost-share, work rate, reciprocal)","u6-error-analysis":"name the standard absolute-value caution a summarized solution violates","u6-no-solution":"one recalled fact: an absolute value is never negative","u6-original-from-reciprocal":"assemble f from the reciprocal graph: asymptotes give the zeros, a marked point gives the coefficient","u7-context-roots-cr":"solve the context quadratic and apply the standard closing interpretation of the roots","u7-inadmissible-root":"solve the context system and reject the root that is negative on its face","u8-both-hold":"solve two quadratic inequalities by sign analysis and intersect the intervals","u8-error-analysis":"name the standard caution a one-line inequality solution violates","u8-inequality-design":"solve the projectile-above-a-height problem: inequality, boundary roots, span","u8-sign-analysis-cr":"sign analysis of a quadratic inequality, then count the integers in the interval (4.24)","u9-add-bounce-total":"total distance of a bouncing ball: two infinite geometric series, the first drop counted once","u9-crossover":"first strict crossing of two arithmetic sequences, with the boundary month checked","u9-derive-formulas":"the taught derivation steps, and the sum of two arithmetic general terms","u9-evaluate-offers":"apply the arithmetic series sum to two offers and subtract"};

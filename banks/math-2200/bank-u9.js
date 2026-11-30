@@ -7,17 +7,37 @@
 // CRMARKS: u9-arith-series-context=2
 // CRMARKS: u9-arith-sum-formula=2
 // CRMARKS: u9-crossover=3
-// CRMARKS: u9-derive-formulas=4
 // CRMARKS: u9-evaluate-offers=3
 // CRMARKS: u9-geo-find-index=2
 // CRMARKS: u9-geo-nth-term=2
 // CRMARKS: u9-geo-ratio=1
 // CRMARKS: u9-geo-sum-finite=2
 // CRMARKS: u9-infinite-sum=2
+// CRMARKS: u9-wcr-geo-two-terms=4
+// CRMARKS: u9-wcr-geo-series-views=5
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u9-converge-check=2
+// CRMARKS: u9-pk-pattern-figure=2
+// CRMARKS: u9-pk-table-equation=2
+// CRMARKS: u9-pk-context-equation=2
+// CRMARKS: u9-pk-fn-notation=2
+// CRMARKS: u9-pk-laws-integral=3
+// CRMARKS: u9-add-bounce-total=3
+// BIMODAL: u9-infinite-sum=a
+// BIMODAL: u9-arith-graph-link=b
+// BIMODAL: u9-arith-general-term=b
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u9-converge-check=a
+// BIMODAL: u9-pk-pattern-figure=a
+// BIMODAL: u9-pk-table-equation=a
+// BIMODAL: u9-pk-context-equation=a
+// BIMODAL: u9-pk-fn-notation=b
+// BIMODAL: u9-pk-laws-integral=b
+// BIMODAL: u9-add-bounce-total=a
 /* ================= Unit 9: Sequences and Series ================= */
 /* ================= Unit 9: Sequences and Series =================
    Helpers are prefixed u9; the only other top-level statements are E(...) calls.
-   16 entries: L1 3, L2 10, L3 3. Codes: MA2200.4.55 to 4.71 (stored in the
+   16 entries: L1 3, L2 13, L3 0. Codes: MA2200.4.55 to 4.71 (stored in the
    short form "4.55" etc., as elsewhere in this bank). All angles-free exact
    arithmetic: sums and terms are kept as reduced fractions wherever the
    parameters produce them, and infinite series use only |r| < 1. */
@@ -449,7 +469,9 @@ E("u9-arith-graph-link", 9, ["4.60"], 2, "gen", function () {
 });
 
 /* ---- 4.58, 4.61, 4.67: derivation steps and sequence combinations (variant set) ---- */
-E("u9-derive-formulas", 9, ["4.58", "4.61", "4.67"], 3, "var", varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The derivation variant asks for the result of the standard taught S - rS step (4.67's rule in its rehearsed form); the sequence-sum variant adds two general terms and reads the common difference.
+// LEVELBASIS: u9-derive-formulas=the taught derivation steps, and the sum of two arithmetic general terms
+E("u9-derive-formulas", 9, ["4.58", "4.61", "4.67"], 2, "var", varset([
   function () {
     var key = "\\(2S_n = n\\left(t_1 + t_n\\right)\\)";
     var dis = ["\\(2S_n = t_1 + t_n\\)", "\\(2S_n = 2n\\left(t_1 + t_n\\right)\\)", "\\(2S_n = n\\left(t_n - t_1\\right)\\)"];
@@ -489,7 +511,9 @@ E("u9-derive-formulas", 9, ["4.58", "4.61", "4.67"], 3, "var", varset([
 ]));
 
 /* ---- 4.62: evaluate two pay offers over several years ---- */
-E("u9-evaluate-offers", 9, ["4.62"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The arithmetic series formula applied to each offer and the totals subtracted; the evaluate framing asks for a computed difference, not a judgement.
+// LEVELBASIS: u9-evaluate-offers=apply the arithmetic series sum to two offers and subtract
+E("u9-evaluate-offers", 9, ["4.62"], 2, "gen", function () {
   var SA, dA, SB, dB, Y, diff, tries = 0;
   do {
     SA = pick([42000, 45000, 48000, 50000, 52000]);
@@ -511,7 +535,9 @@ E("u9-evaluate-offers", 9, ["4.62"], 3, "gen", function () {
 });
 
 /* ---- 4.59, 4.60: when does the faster-growing sequence catch up? ---- */
-E("u9-crossover", 9, ["4.59", "4.60"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the strict-crossing boundary changes the answer on the rigged deals and the equate-and-round answer is wrong there, but the crossover is the unit's standard problem type and the boundary handling is taught with it.
+// LEVELBASIS: u9-crossover=first strict crossing of two arithmetic sequences, with the boundary month checked
+E("u9-crossover", 9, ["4.59", "4.60"], 2, "gen", function () {
   var CTX = [
     { key: "clubs", unit: "month",
       text: "Two curling clubs record their memberships at the start of each month. Club A starts with {A0} members and gains {dA} members each month. Club B starts with {B0} members and gains {dB} members each month. In which month does Club B first have more members than Club A?",
@@ -740,6 +766,72 @@ E("u9-pk-growth",9,["4.65"],2,"gen",function(){
     "Multiply by "+f+" once for each day: \\("+s+" \\times "+f+" = "+(s*f)+"\\), then \\("+(s*f)+" \\times "+f+" = "+(s*f*f)+"\\), then \\("+(s*f*f)+" \\times "+f+" = "+ans+"\\). After 3 days, <b>"+ans+" people</b> have heard it.",
     {mode:"repeated",s:s,f:f,ans:ans});
 }, ["Growth by a percent is repeated multiplication, not repeated addition.", "Work one year (or one day) at a time."]);
+
+/* Bimodal build additions (Nov 19, 2026): two written-form Level 2 entries (a geometric term from two consecutive terms, 4 marks; a finite geometric series context, 5 marks) and two selected-response entries (identifying a geometric sequence; a bouncing ball total distance, Level 3). SME-flagged for the specialist pass. */
+
+/* u9-wcr-geo-two-terms: written form, 4 marks. Two consecutive terms give
+   the common ratio; the general term rule then gives a later term. */
+E("u9-wcr-geo-two-terms",9,["4.65","4.66"],2,"gen",function(){
+  var t1=ri(2,9), r=pick([2,3,-2,-3]);
+  var A=t1*r*r*r, B=A*r;
+  var n=pick([8,9,10]);
+  var ans=B*Math.pow(r,n-5);
+  return numq("The fourth term of a geometric sequence is "+A+" and the fifth term is "+B+". What is the "+u9ord(n)+" term of the sequence?",
+    ans,0.01,
+    "Consecutive terms give the common ratio, and the general term rule then extends the sequence: \\[ \\begin{aligned} r &= \\frac{"+B+"}{"+A+"} = "+r+" \\\\ t_{"+n+"} &= t_5 \\times r^{"+(n-5)+"} \\\\ &= "+B+" \\times ("+r+")^{"+(n-5)+"} \\\\ &= "+B+" \\times "+Math.pow(r,n-5)+" \\\\ &= "+ans+" \\end{aligned} \\] The "+u9ord(n)+" term is <b>"+ans+"</b>.",
+    {t1:t1,r:r,A:A,B:B,n:n,ans:ans});
+});
+
+/* u9-wcr-geo-series-views: written form, 5 marks. Daily view counts form a
+   finite geometric series; find the total over the first n days. */
+E("u9-wcr-geo-series-views",9,["4.68","4.69"],2,"gen",function(){
+  var r=pick([2,3]);
+  var a= r===2 ? ri(3,30) : 2*ri(2,15);
+  var n=ri(4,7);
+  var Sn= r===2 ? a*(Math.pow(2,n)-1) : a*(Math.pow(3,n)-1)/2;
+  return numq("A video is posted online. On the first day, it gets "+a+" views. Each day after that, the number of views is "+r+" times the number of views on the previous day. What is the total number of views over the first "+n+" days?",
+    Sn,0.01,
+    "The daily view counts form a geometric series with first term \\("+a+"\\), common ratio \\("+r+"\\), and \\("+n+"\\) terms: \\[ \\begin{aligned} S_{"+n+"} &= \\frac{"+a+"\\left("+r+"^{"+n+"} - 1\\right)}{"+(r-1)+"} \\\\ &= \\frac{"+a+" \\times "+(Math.pow(r,n)-1)+"}{"+(r-1)+"} \\\\ &= "+Sn+" \\end{aligned} \\] The total number of views is <b>"+Sn+"</b>.",
+    {a:a,r:r,n:n,Sn:Sn});
+});
+
+/* u9-add-geo-identify: which of four sequences is geometric. The three
+   distractors are built from the same starting value with multiplier
+   patterns whose ratios change, so all four options stay similar in length. */
+E("u9-add-geo-identify",9,["4.64"],2,"gen",function(){
+  var r=pick([2,2,3,-2]);
+  var t= r===3 ? ri(2,6) : ri(2,14);
+  var five=ri(0,1)===1;
+  var keyM,aM,bM,cM;
+  if(r===2){ keyM=[1,2,4,8]; aM=[1,2,3,4]; bM=[1,2,4,7]; cM=[1,3,5,7]; if(five){ keyM.push(16); aM.push(5); bM.push(11); cM.push(9); } }
+  else if(r===3){ keyM=[1,3,9,27]; aM=[1,2,3,4]; bM=[1,3,9,20]; cM=[1,3,5,7]; if(five){ keyM.push(81); aM.push(5); bM.push(41); cM.push(9); } }
+  else { keyM=[1,-2,4,-8]; aM=[1,-2,3,-4]; bM=[1,-2,4,-7]; cM=[1,-3,5,-7]; if(five){ keyM.push(16); aM.push(-5); bM.push(11); cM.push(9); } }
+  function seq(ms){ return "\\("+ms.map(function(mm){ return t*mm; }).join(", ")+"\\)"; }
+  var key=seq(keyM);
+  return mcq("Which of the following sequences is geometric?",
+    key, [seq(aM), seq(bM), seq(cM)],
+    "A geometric sequence has the same ratio between every pair of consecutive terms. In the sequence "+key+", each term is "+r+" times the term before it, so the ratio is constantly "+r+". In each of the other sequences, the ratio changes from one pair of terms to the next. The geometric sequence is <b>"+key+"</b>.",
+    {r:r,t:t,five:five});
+});
+
+/* u9-add-bounce-total: total distance travelled by a ball that rebounds to
+   a fixed fraction of its previous height, as two infinite geometric series. */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The canonical bouncing-ball template: two infinite geometric series, the first drop counted once; the assembly is the taught move for this exact problem type, identical every deal.
+// LEVELBASIS: u9-add-bounce-total=total distance of a bouncing ball: two infinite geometric series, the first drop counted once
+E("u9-add-bounce-total",9,["4.69","4.71"], 2,"gen",function(){
+  var fams=[{n:1,d:2},{n:1,d:3},{n:2,d:3},{n:1,d:4}];
+  var f=pick(fams), rn=f.n, rd=f.d;
+  var H=6*ri(2,15);
+  var key=H*(rd+rn)/(rd-rn);
+  var cands=[H*rd/(rd-rn), 2*H*rd/(rd-rn), 2*H*rn/(rd-rn), H*(rd+rn)/rd, key+H];
+  var dis=[];
+  cands.forEach(function(v){ if(Number.isInteger(v) && v!==key && dis.indexOf(v)<0 && dis.length<3) dis.push(v); });
+  var down=H*rd/(rd-rn), up=down-H;
+  return mcq("A ball is dropped from a height of "+H+" m. Each time the ball hits the ground, it rebounds to \\("+u9fr(rn,rd)+"\\) of its previous height. The ball keeps bouncing in this way. What is the total distance, in metres, that the ball travels?",
+    "\\("+key+"\\)", dis.map(function(v){ return "\\("+v+"\\)"; }),
+    "The falling distances form an infinite geometric series with first term \\("+H+"\\) and ratio \\("+u9fr(rn,rd)+"\\), so they add to \\("+down+"\\). The rising distances are the same series without the first drop, so they add to \\("+down+" - "+H+" = "+up+"\\). \\[ \\begin{aligned} \\text{Total distance} &= "+down+" + "+up+" \\\\ &= "+key+" \\end{aligned} \\] The total distance travelled is <b>\\("+key+"\\) m</b>.",
+    {H:H,rn:rn,rd:rd,key:key});
+});
 
 /* PK tranche pass for Unit 9. pkFor is the cluster's dependent
    indicator list from the prior knowledge map, as registered

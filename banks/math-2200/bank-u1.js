@@ -4,7 +4,6 @@
 // CRMARKS: u1-context-distance=3
 // CRMARKS: u1-cosine-law=2
 // CRMARKS: u1-exact-values=2
-// CRMARKS: u1-law-proof-steps=3
 // CRMARKS: u1-point-angle=2
 // CRMARKS: u1-point-distance=2
 // CRMARKS: u1-point-ratios=2
@@ -14,10 +13,26 @@
 // CRMARKS: u1-same-reference=2
 // CRMARKS: u1-sine-law=2
 // CRMARKS: u1-solve-equation=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u1-diagram-choice=2
+// CRMARKS: u1-pk-label-sides=2
+// CRMARKS: u1-pk-ratio-def=2
+// CRMARKS: u1-pk-ratio-similar=2
+// CRMARKS: u1-pk-pythagoras=2
+// BIMODAL: u1-solve-equation=a
+// BIMODAL: u1-point-ratios=a
+// BIMODAL: u1-exact-values=a
+// BIMODAL: u1-ambiguous-case=a
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u1-diagram-choice=a
+// BIMODAL: u1-pk-label-sides=a
+// BIMODAL: u1-pk-ratio-def=a
+// BIMODAL: u1-pk-ratio-similar=b
+// BIMODAL: u1-pk-pythagoras=a
 /* ================= Unit 1: Trigonometry ================= */
 /* ================= Unit 1: Trigonometry =================
    Helpers are prefixed u1; the only other top-level statements are E(...) calls.
-   18 entries: L1 4, L2 11, L3 3. Codes: MA2200.7.1 to 7.22 (all degrees; this
+   18 entries: L1 5, L2 13, L3 0. Codes: MA2200.7.1 to 7.22 (all degrees; this
    course has no radians). Cluster A: the sine and cosine laws (7.1 to 7.6).
    Cluster B: angles in standard position (7.7 to 7.22). */
 
@@ -465,7 +480,9 @@ E("u1-sign-statements", 1, ["7.16"], 1, "gen", function () {
 });
 
 /* ---- 7.5: the ambiguous case, how many triangles ---- */
-E("u1-ambiguous-case", 1, ["7.5"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The taught height comparison decides every variant (compute b sin A, then compare a with that height and with b); 7.5 names the determination, and the Math 2201 twins took the same verdict.
+// LEVELBASIS: u1-ambiguous-case=the taught height comparison: b sin A against a and b
+E("u1-ambiguous-case", 1, ["7.5"], 2, "gen", function () {
   var opts = ["No triangle can be drawn", "One triangle can be drawn", "Two triangles can be drawn", "It cannot be determined"];
   var mode = pick(["two", "zero", "oneRight", "oneLong", "obtOne", "obtZero"]);
   var A, b, a, key, expl;
@@ -496,7 +513,9 @@ E("u1-ambiguous-case", 1, ["7.5"], 3, "gen", function () {
 });
 
 /* ---- 7.3: steps in the proofs of the sine law and cosine law ---- */
-E("u1-law-proof-steps", 1, ["7.3"], 3, "var", varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Indicator 7.3 names explaining the steps in a given proof of the sine law and cosine law; the variants ask for those steps and facts of the taught derivation.
+// LEVELBASIS: u1-law-proof-steps=explain the steps of the given proof of the sine or cosine law (7.3)
+E("u1-law-proof-steps", 1, ["7.3"], 2, "var", varset([
   function () {
     return mcq("A proof of the sine law starts by drawing the altitude from vertex C of triangle ABC to side AB. The altitude has length h, with \\(h = b\\sin A\\) from one right triangle and \\(h = a\\sin B\\) from the other. Which step completes the proof of the sine law?",
       "Set the two expressions for h equal, then divide both sides by \\(\\sin A \\sin B\\)",
@@ -534,7 +553,9 @@ E("u1-law-proof-steps", 1, ["7.3"], 3, "var", varset([
 ]));
 
 /* ---- 7.13, 7.21: reflected terminal-arm points; patterns among ratio values ---- */
-E("u1-reflection-points", 1, ["7.13", "7.21"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: retagged 3 to 1. One recalled fact per deal: a sign flip for the point on the terminal arm of the angle with the same reference angle, or the sine pattern over a quadrant; the Math 3208 twin (u6-pk-reflection-points) took the same verdict.
+// LEVELBASIS: u1-reflection-points=one recalled fact per deal: the quadrant sign pattern for the same reference angle
+E("u1-reflection-points", 1, ["7.13", "7.21"], 1, "gen", function () {
   if (Math.random() < 0.5) {
     var x = ri(2, 9), y = ri(2, 9);
     var target = pick([2, 3, 4]);

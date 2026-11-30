@@ -8,7 +8,6 @@
 // CRMARKS: u2-complete-square=2
 // CRMARKS: u2-cts-reasoning=2
 // CRMARKS: u2-error-complete-square=3
-// CRMARKS: u2-evaluate-claim=4
 // CRMARKS: u2-intercepts-count=2
 // CRMARKS: u2-model-situation=3
 // CRMARKS: u2-model-situation-evaluate=3
@@ -16,8 +15,25 @@
 // CRMARKS: u2-vertex-read=1
 // CRMARKS: u2-vertex-rule=3
 // CRMARKS: u2-vertex-standard=2
-// CRMARKS: u2-why-quadratic=2
 // CRMARKS: u2-write-from-characteristics=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u2-effect-of-a=2
+// CRMARKS: u2-graph-features=2
+// CRMARKS: u2-pk-graph-data=2
+// CRMARKS: u2-pk-dr-linear=2
+// CRMARKS: u2-pk-binom-expand=3
+// BIMODAL: u2-write-from-characteristics=b
+// BIMODAL: u2-vertex-standard=a
+// BIMODAL: u2-vertex-rule=a
+// BIMODAL: u2-model-situation=b
+// BIMODAL: u2-error-complete-square=b
+// BIMODAL: u2-complete-square=b
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u2-effect-of-a=b
+// BIMODAL: u2-graph-features=b
+// BIMODAL: u2-pk-graph-data=a
+// BIMODAL: u2-pk-dr-linear=a
+// BIMODAL: u2-pk-binom-expand=b
 /* ================= Unit 2: Quadratic Functions ================= */
 /* ================= Unit 2: Quadratic Functions (MA2200.4.27 to 4.32, 4.37 to 4.47) =================
    Tranche 1, mid scope. All stems, contexts and values are original.
@@ -59,9 +75,7 @@ function u2Plot(fn,x0,x1,o){ /* axes-and-curve SVG, y-range fitted from samples 
   if(x0<0&&x1>0) out+='<line x1="'+fmt(X(0),1)+'" y1="'+pad+'" x2="'+fmt(X(0),1)+'" y2="'+(H-pad)+'" stroke="#17352a" stroke-width="1.3"/>';
   out+='<text x="'+(W-pad-2)+'" y="'+fmt(Y(0)-6,1)+'" font-size="12" fill="#17352a" text-anchor="end">x</text>';
   out+='<text x="'+fmt(X(0)+6,1)+'" y="'+(pad-8)+'" font-size="12" fill="#17352a">y</text>';
-  var pts=[], N=160;
-  for(i=0;i<=N;i++){ x=x0+(x1-x0)*i/N; y=fn(x); if(y<y0)y=y0; if(y>y1)y=y1; pts.push(fmt(X(x),1)+","+fmt(Y(y),1)); }
-  out+='<polyline points="'+pts.join(" ")+'" fill="none" stroke="#0f766e" stroke-width="2.2"/>';
+  out+=clipCurveSVG(fn,X,Y,x0,x1,y0,y1);
   (o.points||[]).forEach(function(p){ out+='<circle cx="'+fmt(X(p[0]),1)+'" cy="'+fmt(Y(p[1]),1)+'" r="3.6" fill="#b3541e"/>'; });
   return out+'</svg>';
 }
@@ -580,8 +594,10 @@ E("u2-analyze-problem",2,["4.47"],2,"gen",function(){
   return qa;
 });
 
-/* ---------- 4.44: diagnose and correct an error in completing the square (L3, error analysis) ---------- */
-E("u2-error-complete-square",2,["4.44"],3,"gen",function(){
+/* ---------- 4.44: diagnose and correct an error in completing the square (L2, error analysis) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The student is asked for the correct vertex form, never to identify or explain the error (the Nov 26, 2026 error-framing principle); as delivered the item is completing the square, 4.43's performance.
+// LEVELBASIS: u2-error-complete-square=complete the square to vertex form; the error framing does not have to be identified
+E("u2-error-complete-square",2,["4.44"], 2,"gen",function(){
   var att=0, b=0, c=0, h=0, h2=0, q=0, type="";
   while(att<200){
     att++;
@@ -617,8 +633,10 @@ E("u2-error-complete-square",2,["4.44"],3,"gen",function(){
     {b:b, c:c, type:type});
 });
 
-/* ---------- 4.39: generalize the vertex rule from examples (L3) ---------- */
-E("u2-vertex-rule",2,["4.39"],3,"gen",function(){
+/* ---------- 4.39: generalize the vertex rule from examples (L1) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 1. The stem's own examples state the rule and one application of it finishes the item: read the vertex from the vertex form.
+// LEVELBASIS: u2-vertex-rule=read the vertex from vertex form; the rule is stated by the stem's examples and applied once
+E("u2-vertex-rule",2,["4.39"], 1,"gen",function(){
   var exs=[], att=0;
   while(exs.length<3 && att<400){
     att++;
@@ -642,8 +660,10 @@ E("u2-vertex-rule",2,["4.39"],3,"gen",function(){
     {P:P, Q:Q});
 });
 
-/* ---------- 4.47: evaluate a claim about a maximum (L3) ---------- */
-E("u2-evaluate-claim",2,["4.47"],3,"gen",function(){
+/* ---------- 4.47: evaluate a claim about a maximum (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The vertex computation is the whole work; the claim's flaw is the same on every deal (the claimed number of increases is always twice the vertex), so nothing is diagnosed fresh.
+// LEVELBASIS: u2-evaluate-claim=compute the vertex of a revenue quadratic and compare it with the claim
+E("u2-evaluate-claim",2,["4.47"], 2,"gen",function(){
   var ctx=pick([
     {n:"A theatre", item:"ticket prices"},
     {n:"A concert hall", item:"ticket prices"},
@@ -788,7 +808,7 @@ E("u2-pk-factor-monic",2,["4.41"], 2, "gen", function () {
   var prompt = "When the trinomial \\(" + poly + "\\) is factored as a product of two binomials, the two constant terms are two numbers. What is the larger of those two numbers?";
   var sol = "Find two numbers that multiply to \\(" + C + "\\) and add to \\(" + B + "\\): the numbers are \\(" + Math.min(r, s) + "\\) and \\(" + Math.max(r, s) + "\\)." +
     u3Alg([poly + " &= " + u3FacRaw("", facs, v)]) +
-    "The larger of the two constant terms is **" + ans + "**.";
+    "The larger of the two constant terms is <b>" + ans + "</b>.";
   return numq(prompt, ans, 0.01, sol, { t: "pair", r: r, s: s, B: B, C: C });
 });
 
@@ -801,7 +821,7 @@ E("u2-pk-binom-expand",2,["4.43"], 2, "gen", function () {
   var prompt = "Expand and simplify \\(" + u3Par(A, "x") + u3Par(B, "x") + "\\).";
   var sol = "Multiply each term of the binomial by each of the three terms of the trinomial, giving six partial products, then combine like terms." +
     u3Alg([u3Par(A, "x") + u3Par(B, "x") + " &= " + u3StrSeq(partials), "&= " + keyRaw]) +
-    "The expanded form is **" + u3M(keyRaw) + "**.";
+    "The expanded form is <b>" + u3M(keyRaw) + "</b>.";
   return mcq(prompt, u3M(keyRaw), u3DistrCoeffs(prod, "x", 3), sol,
     { t: "expand", P: u3TermsOf(A, "x"), Q: u3TermsOf(B, "x") });
 });

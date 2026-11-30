@@ -14,9 +14,25 @@
 // CRMARKS: u5-simplify-basic=1
 // CRMARKS: u5-simplify-evaluate=2
 // CRMARKS: u5-simplify-trinomial=2
-// CRMARKS: u5-solve-extraneous=3
 // CRMARKS: u5-solve-linear=2
 // CRMARKS: u5-word-problem=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u5-pk-equiv-fractions=2
+// CRMARKS: u5-pk-gcf=3
+// CRMARKS: u5-pk-factor-product=3
+// CRMARKS: u5-pk-npv-numerical=2
+// BIMODAL: u5-simplify-trinomial=b
+// BIMODAL: u5-npv-quadratic=a
+// BIMODAL: u5-multiply=b
+// BIMODAL: u5-error-cancel=b
+// BIMODAL: u5-equivalent-restrictions=b
+// BIMODAL: u5-divide=b
+// BIMODAL: u5-add-subtract=b
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u5-pk-equiv-fractions=a
+// BIMODAL: u5-pk-gcf=b
+// BIMODAL: u5-pk-factor-product=b
+// BIMODAL: u5-pk-npv-numerical=a
 /* ================= Unit 5: Rational Expressions and Equations ================= */
 /* ================= Unit 5: Rational Expressions and Equations ================= */
 /* Indicators: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 3.10, 3.11, 3.12,
@@ -27,7 +43,7 @@
    items, and the four word-problem scenarios: work rates, distance and
    speed, upstream/downstream, shared cost) and the MHR Pre-Calculus 11
    Chapter 6 bank, rewritten with original stems and values.
-   19 entries: L1 4, L2 11, L3 4. Helpers are prefixed u5. */
+   19 entries: L1 4, L2 15, L3 0. Helpers are prefixed u5. */
 
 function u5gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a||1;}
 function u5sgn(n){return n>0?" + "+n:(n<0?" - "+(-n):"");}
@@ -265,8 +281,10 @@ E("u5-simplify-evaluate",5,["3.6"],2,"gen",function(){
     {mode:mode,a:a,p:p,k0:k1});
 });
 
-/* ---------- 3.7: a shown simplification cancels terms, not factors (L3) ---------- */
-E("u5-error-cancel",5,["3.7"],3,"gen",function(){
+/* ---------- 3.7: a shown simplification cancels terms, not factors (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The student is never asked to identify the error (the Nov 26, 2026 error-framing principle); as delivered the item is the taught simplify check (terms are not factors), with most deals already in lowest terms.
+// LEVELBASIS: u5-error-cancel=simplify by the factors-not-terms check; the error does not have to be identified
+E("u5-error-cancel",5,["3.7"], 2,"gen",function(){
   var mode=pick(["linTerms","splitNum","noFactor"]);
   if(mode==="linTerms"){
     var p=pick(U5NZ),q=pick(U5NZ),t=0;while(q===p&&t<60){q=pick(U5NZ);t++;}
@@ -605,8 +623,10 @@ E("u5-solve-extraneous",5,["3.19","3.18"],2,"gen",function(){
     {mode:mode,a:av,c:cv,r:r});
 });
 
-/* ---------- 3.20 (+3.19): find the first error in shown solving work (L3) ---------- */
-E("u5-solve-first-error",5,["3.20","3.19"],3,"gen",function(){
+/* ---------- 3.20 (+3.19): find the first error in shown solving work (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the first error must be located by auditing the four lines in order, and the non-permissible-root variant turns on the 3.20 check, but over 60 deals the key is confined to Lines 2 and 4 and the no-error option is never correct, so the search collapses once the generator's habits are known.
+// LEVELBASIS: u5-solve-first-error=audit four lines of a rational-equation solution in order for the first error
+E("u5-solve-first-error",5,["3.20","3.19"], 2,"gen",function(){
   var tpl=pick(["distribute","extraneousKept","crossPair"]);
   if(tpl==="distribute"){
     var q=pick([2,3,4]),w=ri(1,3),av=q*w,j=ri(1,4),p=ri(2,9),r=p+q*j;
@@ -656,8 +676,10 @@ E("u5-solve-first-error",5,["3.20","3.19"],3,"gen",function(){
     {tpl:tpl,line:2,stuX:xs,trueX:xt,a:av3,b:bv3,c:cv3,d:dv3});
 });
 
-/* ---------- 3.21: write and solve a rational equation for a problem (L3, numeric) ---------- */
-E("u5-word-problem",5,["3.21"],3,"gen",function(){
+/* ---------- 3.21: write and solve a rational equation for a problem (L2, numeric) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The unit's standard modelling templates for 3.21 (cost-share, work rate, number and reciprocal), each assembled the same way every deal; the inadmissible-root rejection is the standard closing step.
+// LEVELBASIS: u5-word-problem=model with a rational equation from the standard templates (cost-share, work rate, reciprocal)
+E("u5-word-problem",5,["3.21"], 2,"gen",function(){
   var ctx=pick(["work","work","boat","cost","reciprocal"]);
   if(ctx==="work"){
     var jobs=[
@@ -698,8 +720,10 @@ E("u5-word-problem",5,["3.21"],3,"gen",function(){
     {ctx:"reciprocal",n:nv});
 });
 
-/* ---------- 3.21: two travellers toward each other, or apart from one point (L3, numeric) ---------- */
-E("u5-meeting-problem",5,["3.21"],3,"gen",function(){
+/* ---------- 3.21: two travellers toward each other, or apart from one point (L2, numeric) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The combined-speed template: add the speeds, divide, multiply; no rational equation is ever built despite the 3.21 tag.
+// LEVELBASIS: u5-meeting-problem=the combined-speed meeting and separation template
+E("u5-meeting-problem",5,["3.21"], 2,"gen",function(){
   var ctxs=[
     {key:"cars",noun:"car",
      toward:"Two cars start at the same time from two towns that are D km apart and drive toward each other on the same road. One car travels at V1 km/h and the other at V2 km/h.",
@@ -787,7 +811,9 @@ E("u5-pk-frac-div-add",5,["3.8"], 2, "gen", function () {
 }, ["Division is the first job: flip the divisor and multiply, then do the addition.", "Rewrite the division as a multiplication by the reciprocal of the second fraction."]);
 
 /* u5-pk-multistep-rational: borrowed verbatim from math-9 entry u1-multistep-rational (math-9:6.1). */
-E("u5-pk-multistep-rational",5,["3.8"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Prior-knowledge arithmetic in several steps (decimal and fraction addition and subtraction in context); no decision or analysis is required on any deal.
+// LEVELBASIS: u5-pk-multistep-rational=prior knowledge: multi-step addition and subtraction of rationals and decimals in context
+E("u5-pk-multistep-rational",5,["3.8"], 2, "gen", function () {
   var mode = ri(0, 2);
   if (mode === 0) {
     var start = ri(-160, 80) / 4, r1 = ri(2, 20) / 4, f1 = ri(2, 16) / 4, r2 = ri(2, 12) / 4;
@@ -865,7 +891,7 @@ E("u5-pk-gcf",5,["3.5"], 2, "gen", function () {
   var prompt = "Determine the greatest common factor of the terms of \\(" + polyRaw + "\\), and express the polynomial in factored form.";
   var sol = "Every term contains the factor \\(" + gRaw + "\\). Dividing each term by \\(" + gRaw + "\\) leaves \\(" + u3PC(quo, "x") + "\\), whose terms share no further common factor." +
     u3Alg([polyRaw + " &= " + keyRaw]) +
-    "In factored form, the polynomial is **" + u3M(keyRaw) + "**.";
+    "In factored form, the polynomial is <b>" + u3M(keyRaw) + "</b>.";
   return mcq(prompt, u3M(keyRaw), shuffle(cands).slice(0, 3), sol,
     { t: "fac", g: gRaw, parts: [quo], v: "x" });
 });
@@ -884,7 +910,7 @@ E("u5-pk-factor-product",5,["3.5"], 2, "gen", function () {
       u3Alg([poly + " &= " + keyRaw,
              keyRaw + " &= " + u3StrSeq(u3Mul(u3TermsOf(facs[0], "x"), u3TermsOf(facs[1], "x"))),
              "&= " + poly]) +
-      "As a product of its factors, the polynomial is **" + u3M(keyRaw) + "**.";
+      "As a product of its factors, the polynomial is <b>" + u3M(keyRaw) + "</b>.";
     return mcq("Express the polynomial \\(" + poly + "\\) as a product of its factors.",
       u3M(keyRaw), u3FacDistr("", facs, "x", prod, 3), sol,
       { t: "fac", g: "", parts: facs, v: "x" });
@@ -906,7 +932,7 @@ E("u5-pk-factor-product",5,["3.5"], 2, "gen", function () {
   addC(gRaw + u3Par([A + 1, B, C], "x"));
   var sol2 = "The terms share the factor \\(" + gRaw + "\\). Removing it leaves \\(" + u3PC(quo, "x") + "\\). Verify by multiplying the factors back out." +
     u3Alg([keyRaw2 + " &= " + u3StrSeq(prodTerms), "&= " + polyRaw]) +
-    "As a product of its factors, the polynomial is **" + u3M(keyRaw2) + "**.";
+    "As a product of its factors, the polynomial is <b>" + u3M(keyRaw2) + "</b>.";
   return mcq("Express the polynomial \\(" + polyRaw + "\\) as a product of its factors.",
     u3M(keyRaw2), shuffle(cands).slice(0, 3), sol2,
     { t: "fac", g: gRaw, parts: [quo], v: "x" });

@@ -482,8 +482,10 @@ E("u4-verify-roots",4,["1.18"],1,"gen",function(){
     {c:cc,s:s,r:r2,shape:shape});
 });
 
-/* ---------- 1.15: why the conjugate rationalizes (difference of squares) (L3) ---------- */
-E("u4-conjugate-why",4,["1.15"],3,"gen",function(){
+/* ---------- 1.15: why the conjugate rationalizes (difference of squares) (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Indicator 1.15 names the difference-of-squares relationship the why mode asks for, stated in the key; the other mode is a binomial-square expansion that exposes the wrong multiplier.
+// LEVELBASIS: u4-conjugate-why=the difference-of-squares relationship behind rationalizing with the conjugate (1.15)
+E("u4-conjugate-why",4,["1.15"], 2,"gen",function(){
   var shape=pick(["whyConj","whyConj","claim"]);
   if(shape==="whyConj"){
     var b=pick([2,3,5,6,7,10,11,13]);
@@ -507,8 +509,10 @@ E("u4-conjugate-why",4,["1.15"],3,"gen",function(){
     {A:A2,B:B2,n:n2,shape:shape});
 });
 
-/* ---------- 1.19: why a root from squaring can be extraneous (L3) ---------- */
-E("u4-extraneous-why",4,["1.19"],3,"gen",function(){
+/* ---------- 1.19: why a root from squaring can be extraneous (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the specific-candidate mode requires checking the value in the original equation, but the why is the unit's standard explanation, which 1.19 names, and the step mode is recall of it (the Math 2201 u4-extraneous position).
+// LEVELBASIS: u4-extraneous-why=the standard extraneous-root explanation, checked against the specific candidate
+E("u4-extraneous-why",4,["1.19"], 2,"gen",function(){
   var c=ri(2,8),k=ri(1,4),s=c-k,r=2*c+1-s,b=c*c-r*s;
   var eq="\\sqrt{x"+u4sgn(b)+"} = x - "+c;
   var shape=pick(["why","why","step","which"]);
@@ -538,8 +542,10 @@ E("u4-extraneous-why",4,["1.19"],3,"gen",function(){
     {c:c,k:k,s:s,r:r,shape:shape});
 });
 
-/* ---------- 1.20: model a situation with a radical equation (L3) ---------- */
-E("u4-model-radical",4,["1.20"],3,"gen",function(){
+/* ---------- 1.20: model a situation with a radical equation (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The model is supplied in the stem on every deal; the work is substitution and evaluation, with one mode solving the given radical equation for the other variable (1.17's routine).
+// LEVELBASIS: u4-model-radical=substitute into the given radical model and evaluate, or solve it for the other variable
+E("u4-model-radical",4,["1.20"], 2,"gen",function(){
   var shape=pick(["pendulum","pendulum","fallTime","fallHeight","horizon","tank"]);
   if(shape==="pendulum"){
     var penCtx=[

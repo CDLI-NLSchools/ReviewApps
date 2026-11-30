@@ -9,11 +9,32 @@
 // CRMARKS: u8-solve-linear-basic=1
 // CRMARKS: u8-solve-linear-flip=2
 // CRMARKS: u8-scenario-solve=2
+// CRMARKS: u8-wcr-ticket-fundraiser=5
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u8-point-test=2
+// CRMARKS: u8-graph-linear-desc=3
+// CRMARKS: u8-pk-graph-to-ineq=2
+// CRMARKS: u8-pk-solve-ineq-pos-div=2
+// CRMARKS: u8-pk-solve-ineq-two-step=2
+// CRMARKS: u8-pk-context-graph=2
+// CRMARKS: u8-add-boundary-shading=3
+// BIMODAL: u8-solve-linear-flip=a
+// BIMODAL: u8-quad-solve-inside=a
+// BIMODAL: u8-numberline-quad=b
+// BIMODAL: u8-both-hold=a
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u8-point-test=a
+// BIMODAL: u8-graph-linear-desc=b
+// BIMODAL: u8-pk-graph-to-ineq=a
+// BIMODAL: u8-pk-solve-ineq-pos-div=a
+// BIMODAL: u8-pk-solve-ineq-two-step=a
+// BIMODAL: u8-pk-context-graph=a
+// BIMODAL: u8-add-boundary-shading=b
 /* ================= Unit 8: Linear and Quadratic Inequalities ================= */
 /* ================= Unit 8: Linear and Quadratic Inequalities =================
    Tranche 2, final scope. All stems, contexts and values are original.
    Helpers are prefixed u8; entries register through E(...).
-   13 entries: L1 3, L2 8, L3 2.
+   13 entries: L1 3, L2 10, L3 0.
    Codes: 4.16 determine the solution region of a linear inequality
    using test points; 4.17 solid or broken boundary lines (both
    two-variable outcomes per the curriculum guide, corrected
@@ -407,8 +428,10 @@ E("u8-quad-graph-id", 8, ["4.20", "4.21"], 1, "gen", function () {
   return q;
 });
 
-/* ---------- 4.23: analyse a student's incorrect solution (L3) ---------- */
-E("u8-error-analysis", 8, ["4.23"], 3, "gen", function () {
+/* ---------- 4.23: analyse a student's incorrect solution (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Each variant's flaw is its subtopic's standard cautionary tale (the middle interval, the unflipped sign, the solid boundary), identifiable without auditing any work; the diagnoses restate 4.20, 4.21 and 4.24 in statement form.
+// LEVELBASIS: u8-error-analysis=name the standard caution a one-line inequality solution violates
+E("u8-error-analysis", 8, ["4.23"], 2, "gen", function () {
   var shape = pick(["region", "flip", "boundary"]);
   if (shape === "region") {
     var r1 = ri(-6, 3), r2 = r1 + ri(2, 6);
@@ -456,8 +479,10 @@ E("u8-error-analysis", 8, ["4.23"], 3, "gen", function () {
     { kind: "err", shape: shape, keyText: keyText3 });
 });
 
-/* ---------- 4.25, 4.26: values that satisfy two quadratic inequalities (L3) ---------- */
-E("u8-both-hold", 8, ["4.25", "4.26"], 3, "gen", function () {
+/* ---------- 4.25, 4.26: values that satisfy two quadratic inequalities (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Two sign-analysis routines (4.24 names the strategy) and an interval overlap; a chain of taught procedures, and length is not demand.
+// LEVELBASIS: u8-both-hold=solve two quadratic inequalities by sign analysis and intersect the intervals
+E("u8-both-hold", 8, ["4.25", "4.26"], 2, "gen", function () {
   var pattern = pick(["overlap", "cross", "contain"]);
   var r1, r2, s1, s2, sym1 = "le", sym2, keyBody, solTail, spanDis;
   if (pattern === "overlap") {
@@ -657,6 +682,38 @@ E("u8-pk-context-graph",8,["4.19"], 1, "gen", function () {
   q.figure = n5line(k, closed, dir);
   return q;
 }, ["Translate the story into an inequality, then check it against the circle and shading in the graph.", "First find the boundary number in the story; the graph circle sits on that same number."]);
+
+/* Bimodal build additions (Nov 19, 2026): one written-form Level 2 entry (5 marks) solving a two-variable inequality in a fundraising context, and one selected-response Level 2 entry on boundary type and shading for a quadratic inequality. SME-flagged for the specialist pass. */
+
+/* u8-wcr-ticket-fundraiser: written form, 5 marks. Model the amount raised
+   with an inequality, solve for the number of adult tickets, and round up
+   because tickets are sold whole. */
+E("u8-wcr-ticket-fundraiser",8,["4.19"],2,"gen",function(){
+  var A=ri(8,15), S=ri(3,7), y0=ri(20,60), x0=ri(30,80), extra=ri(1,A-1);
+  var T=A*x0+S*y0+extra;
+  var need=T-S*y0, ans=Math.ceil(need/A);
+  return numq("A school council sells adult tickets for $"+A+" each and student tickets for $"+S+" each to raise money for a trip. The council must raise at least $"+T+". The council has already sold "+y0+" student tickets. What is the minimum number of adult tickets the council must sell to reach its goal?",
+    ans,0.01,
+    "Let \\(x\\) be the number of adult tickets sold. The amount raised is \\("+A+"x + "+S+"("+y0+")\\) dollars, and it must be at least \\("+T+"\\): \\[ \\begin{aligned} "+A+"x + "+(S*y0)+" &\\ge "+T+" \\\\ "+A+"x &\\ge "+need+" \\\\ x &\\ge "+fmt(need/A,2)+" \\end{aligned} \\] Tickets are sold whole, so the number of adult tickets must be rounded up to the next whole number. The minimum number of adult tickets is <b>"+ans+"</b>.",
+    {A:A,S:S,y0:y0,T:T,need:need,ans:ans});
+});
+
+/* u8-add-boundary-shading: boundary type (solid or dashed) and shaded side
+   for the graph of a quadratic inequality in two variables. */
+E("u8-add-boundary-shading",8,["4.21","4.22"],2,"gen",function(){
+  var h=ri(-3,3), k=ri(-4,4);
+  if(h===0&&k===0) k=2;
+  var a=pick([1,-1]), sym=pick(["lt","le","gt","ge"]);
+  var dashed=(sym==="lt"||sym==="gt"), above=(sym==="gt"||sym==="ge");
+  var fbody=(a===1?"":"-")+u8sqT(h)+u8sgn(k);
+  function desc(d,ab){ return "A "+(d?"dashed":"solid")+" curve, with the region "+(ab?"above":"below")+" the curve shaded"; }
+  var key=desc(dashed,above);
+  var dis=[desc(!dashed,above), desc(dashed,!above), desc(!dashed,!above)];
+  return mcq("A student is about to sketch the graph of \\(y "+U8SYM[sym]+" "+fbody+"\\). Which description matches the correct graph?",
+    key, dis,
+    "The symbol \\("+U8SYM[sym]+"\\) "+(dashed?"is strict, so points on the parabola itself are not included and the boundary is dashed":"includes equality, so points on the parabola itself are included and the boundary is solid")+". The inequality asks for \\(y\\) values "+(above?"greater than":"less than")+" the values on the parabola, which lie "+(above?"above":"below")+" the curve, so that region is shaded. The correct description is <b>"+key+"</b>.",
+    {h:h,k:k,a:a,sym:sym});
+});
 
 /* PK tranche pass for Unit 8. pkFor is the cluster's dependent
    indicator list from the prior knowledge map, as registered

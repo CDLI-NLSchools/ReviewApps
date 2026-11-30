@@ -9,11 +9,34 @@
 // CRMARKS: u7-solve-linquad=2
 // CRMARKS: u7-solve-quadquad=2
 // CRMARKS: u7-tangent-param=4
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u7-inadmissible-root=3
+// CRMARKS: u7-pk-relate=2
+// CRMARKS: u7-pk-intersection=2
+// CRMARKS: u7-pk-verify=2
+// CRMARKS: u7-pk-strategy=2
+// CRMARKS: u7-add-solution-count=2
+// CRMARKS: u7-add-model-tickets=3
+// BIMODAL: u7-tangent-param=a
+// BIMODAL: u7-solve-quadquad=a
+// BIMODAL: u7-solve-linquad=a
+// BIMODAL: u7-model-two-numbers=a
+// BIMODAL: u7-context-projectile=a
+// BIMODAL: u7-context-area=b
+// BIMODAL: u7-classify-algebraic=a
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u7-inadmissible-root=b
+// BIMODAL: u7-pk-relate=b
+// BIMODAL: u7-pk-intersection=b
+// BIMODAL: u7-pk-verify=b
+// BIMODAL: u7-pk-strategy=b
+// BIMODAL: u7-add-solution-count=a
+// BIMODAL: u7-add-model-tickets=b
 /* ================= Unit 7: Systems of Equations ================= */
 /* ================= Unit 7: Systems of Equations (MA2200.4.48 to 4.54) =================
    Tranche 2, final scope. All stems, contexts and values are original.
    Helpers are prefixed u7; entries register through E(...).
-   11 entries: L1 2, L2 7, L3 2. Every system is built from chosen integer
+   11 entries: L1 2, L2 8, L3 1. Every system is built from chosen integer
    intersection points, so every solution is exact and hand-solvable.
    Codes: 4.48 meaning of intersection points; 4.49 number of solutions;
    4.50 solve graphically; 4.51 solve algebraically; 4.52 model a situation;
@@ -375,8 +398,10 @@ E("u7-context-area", 7, ["4.52", "4.53"], 2, "gen", function () {
     { ctx: ctx.name, l: l, w: w, P: P, A: A });
 });
 
-/* ---------- 4.53, 4.54: one algebraic solution must be rejected in context (L3) ---------- */
-E("u7-inadmissible-root", 7, ["4.53", "4.54"], 3, "gen", function () {
+/* ---------- 4.53, 4.54: one algebraic solution must be rejected in context (L2) ---------- */
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The rejected root is negative on its face (a negative width, a time before the launch): the standard closing check of the context template, which 4.53 and 4.54 name; the algebra is routine and the options hand the rejection to the student as a statement to recognize.
+// LEVELBASIS: u7-inadmissible-root=solve the context system and reject the root that is negative on its face
+E("u7-inadmissible-root", 7, ["4.53", "4.54"], 2, "gen", function () {
   if (Math.random() < 0.5) {
     var k = ri(1, 6), w = ri(3, 12), l = w + k, A = l * w;
     var key = "Length " + l + " m and width " + w + " m; the pair with negative measures is impossible";
@@ -675,6 +700,50 @@ E("u7-pk-solve-by-factoring",7,["4.51"],2,"gen",function(){
     "The quadratic factors as \\("+eq+" = "+fac(lo)+fac(hi)+"\\). A product is 0 when one of its factors is 0, so \\(x = "+lo+"\\) or \\(x = "+hi+"\\). The "+(askLarger?"larger":"smaller")+" root is <b>"+ans+"</b>.",
     {lo:lo,hi:hi,ans:ans});
 }, ["Find two numbers that multiply to the constant term and add to the middle coefficient.", "Set each factor equal to 0."]);
+
+/* Bimodal build additions (Nov 19, 2026): two selected-response Level 2 entries, on the number of solutions of a linear-quadratic system and on modelling a ticket situation with a system of equations. SME-flagged for the specialist pass. */
+
+/* u7-add-solution-count: how many real solutions a line-parabola system has,
+   decided by the discriminant of the equation formed by setting them equal. */
+E("u7-add-solution-count",7,["4.49"],2,"gen",function(){
+  var mode=pick(["two","one","none"]);
+  var B=0,C=0;
+  if(mode==="two"){ var r1=ri(-6,4), r2=r1+ri(2,5); B=-(r1+r2); C=r1*r2; }
+  else if(mode==="one"){ var r=ri(-5,6); B=-2*r; C=r*r; }
+  else { var h=ri(-4,4), k=pick([1,2,3,5]); B=-2*h; C=h*h+k; }
+  var D=B*B-4*C;
+  var m=ri(-4,5), p=B+m, d0=ri(-6,6), q=C+d0;
+  var key= mode==="two" ? "Two real solutions" : mode==="one" ? "One real solution" : "No real solutions";
+  var dis=["Two real solutions","One real solution","No real solutions","Four real solutions"].filter(function(s){ return s!==key; });
+  var discText= mode==="two" ? "The discriminant is positive, so the equation has two distinct real roots, and the line meets the parabola at two points."
+    : mode==="one" ? "The discriminant is zero, so the equation has one repeated real root, and the line touches the parabola at one point."
+    : "The discriminant is negative, so the equation has no real roots, and the line does not meet the parabola.";
+  return mcq("Consider the system \\(y = "+u7Std(1,p,q)+"\\) and \\(y = "+u7Lin(m,d0)+"\\). How many real solutions does the system have?",
+    key, dis,
+    "Setting the two expressions for \\(y\\) equal gives \\[ \\begin{aligned} "+u7Std(1,p,q)+" &= "+u7Lin(m,d0)+" \\\\ "+u7Std(1,B,C)+" &= 0 \\end{aligned} \\] The discriminant of this quadratic is \\[ \\begin{aligned} b^2 - 4ac &= ("+B+")^2 - 4(1)("+C+") \\\\ &= "+D+" \\end{aligned} \\] "+discText+" The answer is <b>"+key+"</b>.",
+    {mode:mode,B:B,C:C,D:D});
+});
+
+/* u7-add-model-tickets: choose the system that models two ticket orders,
+   where x and y are the adult and child ticket prices. */
+E("u7-add-model-tickets",7,["4.52"],2,"gen",function(){
+  function tm(cf,v){ return cf===1 ? v : cf+v; }
+  var px=ri(8,15), py=ri(4,7);
+  var a1=0,c1=0,a2=0,c2=0,T1=0,T2=0,att=0;
+  do { a1=ri(2,6); c1=ri(1,5); a2=ri(2,6); c2=ri(1,5); T1=a1*px+c1*py; T2=a2*px+c2*py; att++; }
+  while((a1===c1||a2===c2||a1*c2===a2*c1||T1===T2) && att<100);
+  var eq1=tm(a1,"x")+" + "+tm(c1,"y")+" = "+T1, eq2=tm(a2,"x")+" + "+tm(c2,"y")+" = "+T2;
+  var key="\\("+eq1+"\\) and \\("+eq2+"\\)";
+  var dis=[
+    "\\("+tm(a1,"x")+" + "+tm(c1,"y")+" = "+T2+"\\) and \\("+tm(a2,"x")+" + "+tm(c2,"y")+" = "+T1+"\\)",
+    "\\("+tm(c1,"x")+" + "+tm(a1,"y")+" = "+T1+"\\) and \\("+tm(c2,"x")+" + "+tm(a2,"y")+" = "+T2+"\\)",
+    "\\("+eq1+"\\) and \\("+tm(c2,"x")+" + "+tm(a2,"y")+" = "+T2+"\\)"
+  ];
+  return mcq("Adult tickets and child tickets for a school play sell at fixed prices. One family buys "+a1+" adult tickets and "+(c1===1?"1 child ticket":c1+" child tickets")+" and pays $"+T1+". Another family buys "+a2+" adult tickets and "+(c2===1?"1 child ticket":c2+" child tickets")+" and pays $"+T2+". Let \\(x\\) represent the price, in dollars, of one adult ticket and \\(y\\) represent the price, in dollars, of one child ticket. Which system of equations models this situation?",
+    key, dis,
+    "Each adult ticket adds \\(x\\) dollars to a family's total and each child ticket adds \\(y\\) dollars. The first family's total is \\("+eq1.split(" = ")[0]+"\\), which equals \\("+T1+"\\), and the second family's total is \\("+eq2.split(" = ")[0]+"\\), which equals \\("+T2+"\\). The system that models the situation is <b>"+key+"</b>.",
+    {a1:a1,c1:c1,a2:a2,c2:c2,T1:T1,T2:T2});
+});
 
 /* PK tranche pass for Unit 7. pkFor is the cluster's dependent
    indicator list from the prior knowledge map, as registered
