@@ -5,9 +5,14 @@
 // CRMARKS: u9-collection-problem=3
 // CRMARKS: u9-collection-biggest-threat=3
 // CRMARKS: u9-match-influence=3
-// CRMARKS: u9-generalization-critique=2
-// CRMARKS: u9-rubric-missing-part=2
-// CRMARKS: u9-plan-element=2
+// CRMARKS: u9-generalization-written-cr=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u9-same-number-two-sides=3
+// CRMARKS: u9-population-limitation=2
+// BIMODAL: u9-collection-biggest-threat=b
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u9-same-number-two-sides=b
+// BIMODAL: u9-population-limitation=b
 E("u9-prob-in-media", 9, ["12.1"], 1, "var", varset([
   function(){
     return mcq("Four short items appear in a school newsletter. Which item uses probability?",
@@ -332,7 +337,9 @@ E("u9-collection-problem", 9, ["11.1"], 1, "var", varset([
   }
 ]), ["Name the influence at work: who was asked, how it was worded, when it ran, or how people were treated.", "Check who was asked first; a one sided group points to bias before any other factor."]);
 
-E("u9-collection-biggest-threat", 9, ["11.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 11.1 names analyzing a case study of data collection and identifying potential problems; each scenario spotlights one canonical flaw of its category, and the ranking follows from that flaw's taught severity.
+// LEVELBASIS: u9-collection-biggest-threat=identify the data collection problem that most threatens validity (11.1)
+E("u9-collection-biggest-threat", 9, ["11.1"], 2, "var", varset([
   function(){
     return mcq("A town website poll about a new pool lets anyone vote as often as they like, and it stays open for one week. Supporters share the link widely on the first day. Which problem most threatens the validity of the results?",
       {t:"Bias, because repeat voting and shared links let one keen group flood the results", fb:"Right: unlimited repeat votes destroy any link between the results and the town as a whole."},
@@ -590,7 +597,9 @@ E("u9-population-limitation", 9, ["11.5"], 1, "var", varset([
   }
 ]), ["A sample replaces a population when something blocks full coverage: money, time, resources, destruction, or sheer size.", "Find the blocking detail in the story first, then match it to the limitation it names."]);
 
-E("u9-generalization-critique", 9, ["11.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 11.6 names identifying and critiquing a generalization from a sample; the scenarios are the canonical sampling flaws, and the key is the taught critique recognized among unsound options.
+// LEVELBASIS: u9-generalization-critique=recognize the sound critique of a generalization from a sample (11.6)
+E("u9-generalization-critique", 9, ["11.6"], 2, "var", varset([
   function(){
     return mcq("Jordan asks 5 close friends at lunch and then claims that all teenagers in town love a new skate shop. Which option gives the soundest critique of this generalization from a sample?",
       {t:"The sample is too small and made only of friends, so it cannot speak for all teenagers in town", fb:"Right: five friends share tastes and miss most teenagers, so the claim reaches far beyond the sample."},
@@ -638,159 +647,49 @@ E("u9-generalization-critique", 9, ["11.6"], 3, "var", varset([
   }
 ]), ["Test the claim against its sample: check the size, then check whether the sample matches the whole group claimed.", "Picture who is missing from the sample; missing groups are where a generalization usually breaks."]);
 
-E("u9-rubric-missing-part", 9, ["11.7"], 1, "var", varset([
-  function(){
-    return mcq("A rubric for a data project assesses the choice of a data collection method with social considerations, the selection of a population or a sample with justification, and the communication of findings. Which required part is missing from this rubric?",
-      {t:"A question for investigation that the project sets out to answer with collected data", fb:"Right: the rubric never assesses whether the project has a clear question guiding the study."},
-      [{t:"A choice of data collection method that includes social considerations for participants", fb:"That part is listed in the rubric already, in its method criterion, so it is present."},
-       {t:"A selection of a population or a sample with a justification for that selection", fb:"That part is listed in the rubric already, in its selection criterion, so it is present."},
-       {t:"A communication of findings that shares the project conclusions with an audience", fb:"That part is listed in the rubric already, in its final criterion, so it is present."}],
-      "A complete project rubric assesses the question for investigation, the collection method with social considerations, the population or sample choice with justification, and the communication of findings. The missing part is <b>a question for investigation</b>.",
-      {mode:"rubric-question"});
-  },
-  function(){
-    return mcq("A rubric for a data project assesses the question for investigation, the selection of a population or a sample with justification, and the communication of findings. Which required part is missing from this rubric?",
-      {t:"A choice of data collection method that includes social considerations for participants", fb:"Right: the rubric never assesses how data will be gathered or how people will be treated."},
-      [{t:"A question for investigation that the project sets out to answer with collected data", fb:"That part is listed in the rubric already, in its first criterion, so it is present."},
-       {t:"A selection of a population or a sample with a justification for that selection", fb:"That part is listed in the rubric already, in its selection criterion, so it is present."},
-       {t:"A communication of findings that shares the project conclusions with an audience", fb:"That part is listed in the rubric already, in its final criterion, so it is present."}],
-      "A complete project rubric assesses the question for investigation, the collection method with social considerations, the population or sample choice with justification, and the communication of findings. The missing part is <b>the choice of a data collection method with social considerations</b>.",
-      {mode:"rubric-method"});
-  },
-  function(){
-    return mcq("A rubric for a data project assesses the question for investigation, the choice of a data collection method with social considerations, and the communication of findings. Which required part is missing from this rubric?",
-      {t:"A selection of a population or a sample with a justification for that selection", fb:"Right: the rubric never assesses who will be studied or why that group was chosen."},
-      [{t:"A question for investigation that the project sets out to answer with collected data", fb:"That part is listed in the rubric already, in its first criterion, so it is present."},
-       {t:"A choice of data collection method that includes social considerations for participants", fb:"That part is listed in the rubric already, in its method criterion, so it is present."},
-       {t:"A communication of findings that shares the project conclusions with an audience", fb:"That part is listed in the rubric already, in its final criterion, so it is present."}],
-      "A complete project rubric assesses the question for investigation, the collection method with social considerations, the population or sample choice with justification, and the communication of findings. The missing part is <b>the selection of a population or a sample with justification</b>.",
-      {mode:"rubric-selection"});
-  },
-  function(){
-    return mcq("A rubric for a data project assesses the question for investigation, the choice of a data collection method with social considerations, and the selection of a population or a sample with justification. Which required part is missing from this rubric?",
-      {t:"A communication of findings that shares the project conclusions with an audience", fb:"Right: the rubric never assesses how the project results will be shared at the end."},
-      [{t:"A question for investigation that the project sets out to answer with collected data", fb:"That part is listed in the rubric already, in its first criterion, so it is present."},
-       {t:"A choice of data collection method that includes social considerations for participants", fb:"That part is listed in the rubric already, in its method criterion, so it is present."},
-       {t:"A selection of a population or a sample with a justification for that selection", fb:"That part is listed in the rubric already, in its selection criterion, so it is present."}],
-      "A complete project rubric assesses the question for investigation, the collection method with social considerations, the population or sample choice with justification, and the communication of findings. The missing part is <b>the communication of findings</b>.",
-      {mode:"rubric-communication"});
-  }
-]), ["Hold the full rubric list in mind, then tick off each part the described rubric already covers.", "List the four required parts first; the missing one is the part never named in the stem."]);
+/* Removal, November 26, 2026 (Jason's ruling 5 on the Math 9 guide audit):
+   indicators 11.7 to 11.10 are project outcomes, assessed through the
+   data project itself and not on any test, so they are out of the
+   Review Apps scope, the same call as Math 2201 Unit 9. The four
+   entries that served them in recognition form (u9-rubric-missing-part,
+   u9-plan-element, u9-supported-conclusion, u9-self-assessment) are
+   removed, with their CRMARKS and BIMODAL registrations. */
 
-E("u9-plan-element", 9, ["11.8"], 1, "var", varset([
-  function(){
-    return mcq("A project plan states that interviewers will ask each person for permission before starting and will keep names off all answer forms. Which element of the project plan does this detail belong to?",
-      {t:"The method of data collection, in the social considerations that protect participants", fb:"Right: permission and nameless forms are social considerations built into how data is collected."},
-      [{t:"The question for investigation, in the wording that the project sets out to answer", fb:"No research question is stated in this detail; it describes how people are treated during collection."},
-       {t:"The method for selecting a population or a sample from the group being studied", fb:"No selection of people is described in this detail; it describes treatment during the interviews."},
-       {t:"The method to be used for collection of the data during the project field work", fb:"Collection steps are close, but permission and privacy belong to the social considerations part."}],
-      "A project plan describes a question for investigation, a collection method with social considerations, a selection method, and a collection procedure. This detail belongs to <b>the method of data collection, in its social considerations</b>.",
-      {mode:"plan-social"});
-  },
-  function(){
-    return mcq("A project plan states that 30 students will be chosen by drawing names from the class lists of every grade in the school. Which element of the project plan does this detail belong to?",
-      {t:"The method for selecting a population or a sample from the group being studied", fb:"Right: drawing names from class lists is exactly how the sample is selected for the study."},
-      [{t:"The question for investigation, in the wording that the project sets out to answer", fb:"No research question is stated in this detail; it describes how the students are chosen."},
-       {t:"The method of data collection, in the social considerations that protect participants", fb:"No treatment of participants is described in this detail; it describes how names are drawn."},
-       {t:"The method to be used for collection of the data during the project field work", fb:"Field work steps come later; this detail settles who takes part before any data is gathered."}],
-      "A project plan describes a question for investigation, a collection method with social considerations, a selection method, and a collection procedure. This detail belongs to <b>the method for selecting a population or a sample</b>.",
-      {mode:"plan-selection"});
-  },
-  function(){
-    return mcq("A project plan states its question for investigation, describes a survey method with permission and privacy protections, and explains how its sample will be drawn from class lists. The plan says nothing about how, when or where the survey answers will actually be gathered and recorded. What does the plan still need?",
-      {t:"The method to be used for collection of the data during the project field work", fb:"Right: the plan never says how answers will be gathered and recorded, which is its missing element."},
-      [{t:"The question for investigation, in the wording that the project sets out to answer", fb:"The question is stated at the start of the plan, so that element is already covered in full."},
-       {t:"The method of data collection, in the social considerations that protect participants", fb:"Permission and privacy protections are described in the plan, so that element is covered already."},
-       {t:"The method for selecting a population or a sample from the group being studied", fb:"Drawing the sample from class lists is explained in the plan, so that element is covered already."}],
-      "A project plan describes a question for investigation, a collection method with social considerations, a selection method, and a collection procedure. The plan still needs <b>the method to be used for collection of the data</b>.",
-      {mode:"plan-collection"});
-  },
-  function(){
-    return mcq("A project plan opens with this sentence: the project will investigate whether students who walk to school arrive more alert in first period than students who ride the bus. Which element of the project plan does this sentence belong to?",
-      {t:"The question for investigation, in the wording that the project sets out to answer", fb:"Right: the sentence states what the project will investigate, which is its guiding question."},
-      [{t:"The method for selecting a population or a sample from the group being studied", fb:"No people are selected in this sentence; it states what the project will investigate overall."},
-       {t:"The method of data collection, in the social considerations that protect participants", fb:"No collection method or treatment of people appears in this sentence; it frames the study question."},
-       {t:"The method to be used for collection of the data during the project field work", fb:"No gathering or recording steps appear in this sentence; it states the question the data must answer."}],
-      "A project plan describes a question for investigation, a collection method with social considerations, a selection method, and a collection procedure. This sentence belongs to <b>the question for investigation</b>.",
-      {mode:"plan-question"});
-  }
-]), ["A plan has four elements: its question, its collection method with social considerations, its selection method, and its collection procedure.", "Decide what the detail does in the plan: states the question, protects people, picks people, or gathers data."]);
 
-E("u9-supported-conclusion", 9, ["11.9"], 3, "var", varset([
-  function(){
-    return mcq("For a project, a student surveys 40 students at school about getting to school. Of the 40 students, 30 say they walk, 6 ride a bus and 4 get a ride. Which conclusion does this data actually support?",
-      {t:"Most of the 40 students surveyed said they walk to school on a regular school day", fb:"Right: 30 of 40 is most of the group surveyed, so the conclusion stays inside the data."},
-      [{t:"Most students in the whole province walk to school on a regular school day each year", fb:"Forty students at one school cannot support a claim about a whole province of students."},
-       {t:"Walking to school causes students to arrive at school feeling more alert each day", fb:"The survey counted travel methods only; it measured nothing about alertness or its causes."},
-       {t:"Most of the 40 students surveyed said they ride a bus to school on a regular day", fb:"Only 6 of 40 named the bus, so this conclusion contradicts the numbers in the survey."}],
-      "A conclusion must stay inside the data collected: 30 of the 40 students surveyed walk, and nothing wider was measured. The supported conclusion is <b>most of the 40 students surveyed said they walk to school</b>.",
-      {mode:"conclusion-walk"});
-  },
-  function(){
-    return mcq("For a project, a student grows 10 bean plants with extra light and 10 without it. After three weeks, 7 of the extra light plants are taller than the tallest plant grown without extra light. Which conclusion does this data actually support?",
-      {t:"In this trial, most plants with extra light grew taller than the plants without it", fb:"Right: 7 of 10 beating every untreated plant supports a conclusion about this trial only."},
-      [{t:"Extra light will make every bean plant grow taller in any garden or classroom trial", fb:"One small trial cannot promise results for every plant in any place it might be grown."},
-       {t:"Extra light is the only reason any of the plants in the trial grew taller at all", fb:"Other factors also affect growth, and this trial never tested light as the only cause."},
-       {t:"In this trial, most plants without extra light grew taller than the plants with it", fb:"The tallest plants were in the extra light group, so this conclusion contradicts the results."}],
-      "A conclusion must stay inside the data collected: in this trial the extra light plants grew taller, and nothing wider was tested. The supported conclusion is <b>in this trial, most plants with extra light grew taller</b>.",
-      {mode:"conclusion-plants"});
-  },
-  function(){
-    return mcq("For a project, a student counts library loans over two school weeks. Fiction books were borrowed 120 times and non fiction books were borrowed 45 times during those two weeks. Which conclusion does this data actually support?",
-      {t:"During those two weeks, fiction books were borrowed more often than non fiction books", fb:"Right: 120 loans against 45 loans supports a comparison limited to the two weeks counted."},
-      [{t:"Fiction books are better written than non fiction books for student readers at school", fb:"Loan counts say nothing about writing quality; the project counted borrowing, not quality."},
-       {t:"Every student in the school prefers fiction books over non fiction books this year", fb:"Loan counts over two weeks cannot show what every student prefers across a whole year."},
-       {t:"During those two weeks, non fiction books were borrowed more often than fiction books", fb:"Non fiction had 45 loans against 120 for fiction, so this conclusion contradicts the counts."}],
-      "A conclusion must stay inside the data collected: fiction loans outnumbered non fiction loans in the two weeks counted. The supported conclusion is <b>during those two weeks, fiction books were borrowed more often</b>.",
-      {mode:"conclusion-library"});
-  },
-  function(){
-    return mcq("For a project, a student records the recess temperature on 10 school days in May. On 6 of the 10 days the temperature was above 10 degrees, and on 4 days it was at or below 10 degrees. Which conclusion does this data actually support?",
-      {t:"On most of the 10 days recorded, the recess temperature was above 10 degrees in May", fb:"Right: 6 of 10 days is most of the recorded days, so the conclusion matches the records."},
-      [{t:"May is always the warmest month of the school year in this part of the province", fb:"Ten days in one month cannot rank all months, and no other month was recorded at all."},
-       {t:"Warm recess weather causes students to play outside for longer at recess time", fb:"The project recorded temperatures only; it measured nothing about play time or its causes."},
-       {t:"On most of the 10 days recorded, the recess temperature was at or below 10 degrees", fb:"Only 4 of 10 days were at or below 10 degrees, so this conclusion contradicts the records."}],
-      "A conclusion must stay inside the data collected: 6 of the 10 recorded days were above 10 degrees, and nothing wider was measured. The supported conclusion is <b>on most of the 10 days recorded, the temperature was above 10 degrees</b>.",
-      {mode:"conclusion-temp"});
-  }
-]), ["A supported conclusion says only what the numbers show, for the group and the time actually studied.", "Check each option against the numbers in the stem, and drop any option that reaches past them."]);
+/* Tranche (November 20, 2026): one new Level 3 written entry for
+   Unit 9 on indicator 11.6. This written entry backfills the Math 9
+   Unit 9 constructed response pool for the compose gate's unit test:
+   the earlier multiple choice entry u9-generalization-critique stays
+   in the bank, but it no longer counts toward the written pool, and
+   this 2 mark textq entry closes the gap that left the unit test
+   composing at 23 of 25 marks. All four scenarios are new. This
+   tranche is SME-flagged for the specialist pass. */
 
-E("u9-self-assessment", 9, ["11.10"], 1, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 11.6 names the critique performance; every deal runs the taught frame (judgement, name the sample flaw, say who is missing) on a canonical convenience sample or a large random sample, so the verdict and the explanation are the rehearsed routine produced in writing.
+// LEVELBASIS: u9-generalization-written-cr=critique a generalization in writing: judgement, the sample flaw, who is missing (11.6)
+E("u9-generalization-written-cr", 9, ["11.6"], 2, "var", varset([
   function(){
-    return mcq("A rubric criterion says a project must select a population or a sample and justify the choice. For the project, a student asked only close friends and gave no reason for choosing them. Which self assessment statement is accurate for this criterion?",
-      {t:"My project falls short on this criterion, because I asked only friends and gave no reason for the choice", fb:"Right: the statement honestly matches the criterion to what the project actually did."},
-      [{t:"My project was excellent in every way, and the whole study went very well from start to finish overall", fb:"General praise names no criterion and no evidence, so it cannot judge this part of the project."},
-       {t:"My project fully meets this criterion, because my friends enjoyed answering all of my questions in the survey", fb:"Enjoyment does not justify a sample choice; the criterion asks for a reasoned selection."},
-       {t:"My project had a clear title page and neat charts, so this part of the project is strong and well organized", fb:"Titles and charts belong to other criteria; this criterion is about justifying who was asked."}],
-      "Self assessment applies the rubric honestly to the work done: the project asked only friends with no justification, so it falls short on this criterion. The accurate statement is <b>my project falls short, because I asked only friends and gave no reason</b>.",
-      {mode:"selfassess-sample"});
+    return textq("A researcher interviews 36 shoppers as they leave a store between 8 and 10 in the morning on a weekday. Most of them say they prefer to shop in the morning. The researcher then claims that most people in town prefer to shop in the morning. Is this generalization justified? Write your judgement and explain why.",
+      ["No, the generalization is not justified, because only people who were already shopping in the morning were interviewed"],
+      "<b>Model answer:</b> No, the generalization is not justified. The flaw is that the sample includes only shoppers interviewed in the morning, and people who are already out shopping at that time are the people most likely to prefer morning shopping. People who work or attend school during the day and shop in the afternoon, in the evening or on weekends are missing from the sample, and they may prefer a different time. A sample drawn at one time of day cannot carry a claim about the shopping habits of the whole town.<br><br><b>Marking points (2 marks):</b> 1 mark for the correct judgement (not justified) with the flaw named (only morning shoppers were interviewed). 1 mark for explaining who is missing from the sample (people who shop in the afternoon, evening or on weekends) and why the sample cannot carry the claim about the whole town.",
+      {mode:"generalization-morning-shoppers"});
   },
   function(){
-    return mcq("A rubric criterion says a data collection method must include social considerations, such as permission and privacy. For the project, a student asked permission before each interview and kept names off every form. Which self assessment statement is accurate for this criterion?",
-      {t:"My project meets this criterion, because I asked permission first and kept names off every form I used", fb:"Right: the statement ties the criterion to two social considerations the project actually used."},
-      [{t:"My project was really good overall, and I feel proud of how the whole study turned out in the end", fb:"General pride names no criterion and no evidence, so it cannot judge this part of the project."},
-       {t:"My project falls short on this criterion, because my sample came from only one grade in the school", fb:"Sample grade range belongs to a different criterion; on social considerations this project delivered."},
-       {t:"My project fully meets this criterion, because my interview questions were short and easy to read", fb:"Short questions aid clarity, but the criterion asks about permission and privacy protections."}],
-      "Self assessment applies the rubric honestly to the work done: permission was asked and names were kept off forms, so the project meets this criterion. The accurate statement is <b>my project meets this criterion, because I asked permission and kept names off forms</b>.",
-      {mode:"selfassess-social"});
+    return textq("A student surveys 28 players on school sports teams, and most of them say the school should spend more money on school sports. The student then claims that most students in the school support more funding for school sports. Is this generalization justified? Write your judgement and explain why.",
+      ["No, the generalization is not justified, because only players on sports teams, who benefit directly from sports funding, were surveyed"],
+      "<b>Model answer:</b> No, the generalization is not justified. The flaw is that the sample includes only players on school sports teams, and those players benefit directly from sports funding, so they are likely to support it more than other students do. Students who do not play on a school team are missing from the sample, and they may prefer the money to go to other activities. A sample made only of team players cannot carry a claim about all students in the school.<br><br><b>Marking points (2 marks):</b> 1 mark for the correct judgement (not justified) with the flaw named (only players on school sports teams were surveyed). 1 mark for explaining who is missing from the sample (students who do not play on school teams) and why the sample cannot carry the claim about the whole school.",
+      {mode:"generalization-sports-funding"});
   },
   function(){
-    return mcq("A rubric criterion says findings must be communicated clearly, with labelled charts that an audience can read. For the project, a student presented one chart with no title and no labels on its axes. Which self assessment statement is accurate for this criterion?",
-      {t:"My project partly meets this criterion, because my chart shows the data but has no title or axis labels", fb:"Right: the statement honestly credits the chart while naming exactly what the criterion still needs."},
-      [{t:"My project was fantastic from beginning to end, and the presentation was the best part of my work", fb:"General praise names no criterion and no evidence, so it cannot judge this part of the project."},
-       {t:"My project fully meets this criterion, because my audience clapped at the end of my presentation", fb:"Applause does not show clear communication; the criterion asks for labelled, readable charts."},
-       {t:"My project falls short on this criterion, because my sample was drawn from a single classroom only", fb:"Sample source belongs to a different criterion; this criterion is about communicating the findings."}],
-      "Self assessment applies the rubric honestly to the work done: the chart shows data but lacks a title and labels, so the project partly meets this criterion. The accurate statement is <b>my project partly meets this criterion, because the chart has no title or axis labels</b>.",
-      {mode:"selfassess-charts"});
+    return textq("A survey is posted on a band's social media account, and 120 of its followers answer. Most of them name that band as their favourite act. The survey then claims that the band is the favourite act of most people in town. Is this generalization justified? Write your judgement and explain why.",
+      ["No, the generalization is not justified, because only followers of the band's own account, who already like the band, were surveyed"],
+      "<b>Model answer:</b> No, the generalization is not justified. The flaw is that the sample includes only followers of the band's own social media account, and people follow an account because they already like that band, so they are not typical of the town. People in town who do not follow the account, including people who prefer other music and people who do not use social media, are missing from the sample. A sample made only of the band's own followers cannot carry a claim about the music taste of the whole town.<br><br><b>Marking points (2 marks):</b> 1 mark for the correct judgement (not justified) with the flaw named (only followers of the band's own account were surveyed). 1 mark for explaining who is missing from the sample (residents who do not follow the account or who prefer other music) and why the sample cannot carry the claim about the whole town.",
+      {mode:"generalization-band-followers"});
   },
   function(){
-    return mcq("A rubric criterion says a project must state a clear question for investigation that data can answer. For the project, a student investigated one focused question: how many students walk to school each day. Which self assessment statement is accurate for this criterion?",
-      {t:"My project meets this criterion, because my question was focused and my data answered it directly", fb:"Right: the statement ties the criterion to the focused question and the data that answered it."},
-      [{t:"My project was strong in every area, and I would give the whole study full marks without changes", fb:"Full marks with no evidence names no criterion detail, so it cannot judge this part fairly."},
-       {t:"My project falls short on this criterion, because my charts used colours that were hard to read", fb:"Chart colours belong to the communication criterion; the investigation question here was clear."},
-       {t:"My project fully meets this criterion, because I finished the whole study before the deadline date", fb:"Finishing on time is not the criterion; it asks whether the question was clear and answerable."}],
-      "Self assessment applies the rubric honestly to the work done: the question was focused and the data answered it, so the project meets this criterion. The accurate statement is <b>my project meets this criterion, because my question was focused and my data answered it</b>.",
-      {mode:"selfassess-question"});
+    return textq("A town council draws 400 names at random from its list of all residents in town and surveys those residents about a proposed weekend bus service. Most of them say they would use the service. The council then claims that most residents in town would use a weekend bus service. Is this generalization justified? Write your judgement and explain why.",
+      ["Yes, the generalization is justified, because a large sample was drawn at random from all residents in town, the whole group the claim covers"],
+      "<b>Model answer:</b> Yes, the generalization is justified. The supporting feature is that the sample is large, with 400 residents, and it was drawn at random from the list of all residents in town, which is the whole group the claim covers. Every resident had an equal chance of being chosen, so no age group, neighbourhood or part of town is systematically missing from the sample. Because the sample matches the population in this way, it can carry a claim about residents in the whole town.<br><br><b>Marking points (2 marks):</b> 1 mark for the correct judgement (justified) with the supporting feature named (a large sample drawn at random from all residents). 1 mark for explaining why the sample can carry the claim (it was drawn from the whole group the claim covers, so no group is systematically missing).",
+      {mode:"generalization-random-residents"});
   }
-]), ["Self assessment means applying the rubric criterion to what the project actually did, with evidence.", "Match the criterion to the project detail first; vague praise and unrelated strengths do not count."]);
-
+]), ["Check the sample against the group named in the claim: who was actually surveyed, and who does the claim speak for?", "Name who is missing from the sample, or, if no group is missing, explain what makes the sample match the whole group. Then judge whether a sample like that can carry the claim."]);

@@ -217,8 +217,10 @@ E("u8-same-arc-angles", 8, ["9.9"], 1, "gen", function () {
   return q;
 }, ["Use the same-arc property: compare the two inscribed angles that stand on arc AB.", "Both angles have their vertices on the circle and their sides through A and B."]);
 
-// 9. 9.5 L3 num, CR 3: two-step chord problem through the sagitta MD.
-E("u8-chord-two-step", 8, ["9.5"], 3, "gen", function () {
+// 9. 9.5 L2 num, CR 3: two-step chord problem through the sagitta MD.
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 9.5 names solving a problem involving application of one or more of the circle properties; the chain (radius minus the sagitta, the perpendicular bisector property, Pythagoras, double) is the unit's standard chord problem.
+// LEVELBASIS: u8-chord-two-step=chord length from the radius and sagitta by Pythagoras (9.5)
+E("u8-chord-two-step", 8, ["9.5"], 2, "gen", function () {
   var tr = pick(U8_TRIPLES), k = pick([1, 2]);
   var d = tr[0] * k, half = tr[1] * k, r = tr[2] * k;
   if (Math.random() < 0.5) { var tmp = d; d = half; half = tmp; }
@@ -235,8 +237,10 @@ E("u8-chord-two-step", 8, ["9.5"], 3, "gen", function () {
   return q;
 }, ["Work in two steps: a length first, then the chord property with the perpendicular from the centre.", "OD is a radius, so subtract MD from it to get OM, then use triangle OMA."]);
 
-// 10. 9.5 L3 MC, CR 2: tangent right angle, then central to inscribed.
-E("u8-tangent-central-inscribed", 8, ["9.5"], 3, "gen", function () {
+// 10. 9.5 L2 MC, CR 2: tangent right angle, then central to inscribed.
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 9.5 names applying one or more of the circle properties; the deal chains the tangent right angle, the triangle angle sum, and the inscribed angle as half the central angle.
+// LEVELBASIS: u8-tangent-central-inscribed=inscribed angle from a tangent configuration: right angle, central angle, halve (9.5)
+E("u8-tangent-central-inscribed", 8, ["9.5"], 2, "gen", function () {
   var delta = pick([40, 50, 55, 65, 70, 75]);
   var tAng = pick([200, 230, 260, 290, 320]);
   var sgn = Math.random() < 0.5 ? 1 : -1;

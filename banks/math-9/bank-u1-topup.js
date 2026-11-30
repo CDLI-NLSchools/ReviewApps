@@ -1,3 +1,11 @@
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u1-ooo-brackets-mc=2
+// CRMARKS: u1-ooo-calc-display=2
+// CRMARKS: u1-ooo-error-value=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u1-ooo-brackets-mc=a
+// BIMODAL: u1-ooo-calc-display=a
+// BIMODAL: u1-ooo-error-value=a
 // Math 9 Unit 1 top-up tranche (November 7, 2026) question bank
 // Cut verbatim from the standalone bank source
 // (math-9-review/bank-src.js, lines 1505 to 1696).
@@ -99,7 +107,9 @@ E("u1-ooo-calc-display", 1, ["6.3"], 1, "gen", function () {
 }, ["A calculator follows the order of operations when the whole expression is keyed in as one entry.", "Work out the bracketed sum first, and keep full precision until the final rounding."]);
 
 // T3. L2, 6.4: worked solution with one error, ask for the correct final value, MC.
-E("u1-ooo-error-value", 1, ["6.4"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Error-framing principle (November 26, 2026): the flawed work is shown, but the student is asked only for the correct value, never to identify the error; as delivered the item is the taught order of operations routine under 6.4.
+// LEVELBASIS: u1-ooo-error-value=evaluate the expression by the taught order of operations; the shown error is not the question (6.4)
+E("u1-ooo-error-value", 1, ["6.4"], 2, "gen", function () {
   var scen = ri(0, 3);
   var R = null;
   for (var tries = 0; tries < 500 && !R; tries++) {

@@ -1,7 +1,11 @@
+/* REMOVED Nov 26, 2026 (Jason's ruling 2 on the Math 9 guide audit): u2-sa-single.
+   Jason ruled the single-solid surface area entries prior knowledge, on the condition
+   that no duplicates be created. This entry duplicated u2-pk-sa-rect-prism and
+   u2-pk-sa-tri-prism (the same solids, the same work), so it was removed rather than
+   flagged; the PK entries remain the single-solid coverage. */
 // Math 9 Unit 2 Square Roots and Surface Area question bank
 // Cut verbatim from the standalone bank source
 // (math-9-review/bank-src.js, lines 324 to 673).
-// CRMARKS: u2-sa-single=3
 // CRMARKS: u2-sa-tri-context=3
 // CRMARKS: u2-overlap=2
 // CRMARKS: u2-overlap-hidden=2
@@ -9,6 +13,19 @@
 // CRMARKS: u2-sa-problem=2
 // CRMARKS: u2-sa-cyl-on-prism=3
 // CRMARKS: u2-best-estimate-side=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u2-sqrt-perfect=2
+// CRMARKS: u2-square-from-root=2
+// CRMARKS: u2-estimate-between=2
+// CRMARKS: u2-spot-error=3
+// CRMARKS: u2-why-approx=2
+// BIMODAL: u2-best-estimate-side=a
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u2-sqrt-perfect=a
+// BIMODAL: u2-square-from-root=a
+// BIMODAL: u2-estimate-between=a
+// BIMODAL: u2-spot-error=b
+// BIMODAL: u2-why-approx=b
 /* Unit 2: Square Roots and Surface Area */
 function u2gcd(a,b){while(b){var t=a%b;a=b;b=t;}return a;}
 function u2r1(x){return Math.round(x*10)/10;}
@@ -196,35 +213,6 @@ E("u2-spot-error", 2, ["6.10"], 2, "gen", function(){
     {mode:"split-root", a:a, b:b});
 }, ["Test the claim by squaring the answer the student gave.", "Square the claimed root: if it does not give the starting number, name the step that went wrong."]);
 
-E("u2-sa-single", 2, ["9.2"], 2, "gen", function(){
-  var mode=pick(["rect","tri","cyl"]);
-  if(mode==="rect"){
-    var l=ri(2,12), w=ri(2,12), h=ri(2,12);
-    var sa=2*(l*w+l*h+w*h);
-    var q = numq("Find the surface area of a right rectangular prism with length "+l+" cm, width "+w+" cm and height "+h+" cm. Give your answer in square centimetres.", sa, 0.01,
-      "Unfold the prism into its net: three pairs of matching faces. One pair is "+l+" by "+w+", area "+fmt(l*w)+" each; one pair is "+l+" by "+h+", area "+fmt(l*h)+" each; and one pair is "+w+" by "+h+", area "+fmt(w*h)+" each. Double each face area for its matching pair and add: \\[ \\begin{aligned} SA &= 2("+fmt(l*w)+") + 2("+fmt(l*h)+") + 2("+fmt(w*h)+") \\\\ &= "+fmt(sa)+" \\end{aligned} \\] The surface area is <b>"+fmt(sa)+" cm\\(^{2}\\)</b>.",
-      {mode:"rect-prism", l:l, w:w, h:h});
-    q.figure = solRectPrism(l, w, h, fmt(l) + " cm", fmt(w) + " cm", fmt(h) + " cm", "Rectangular prism with labelled dimensions");
-    return q;
-  }
-  if(mode==="tri"){
-    var tr=pick([[3,4,5],[5,12,13],[6,8,10],[8,15,17],[9,12,15],[12,16,20]]);
-    var a=tr[0], b=tr[1], c=tr[2]; var L=ri(4,18);
-    var sa2=a*b+(a+b+c)*L;
-    var q = numq("Find the surface area of a right triangular prism. The triangular end is a right triangle with legs "+a+" cm and "+b+" cm and hypotenuse "+c+" cm, and the prism is "+L+" cm long. Give your answer in square centimetres.", sa2, 0.01,
-      "Two triangular ends plus three rectangles along the length. Each triangular end has area "+fmt(a*b/2)+", and the three rectangles have areas "+fmt(a*L)+", "+fmt(b*L)+" and "+fmt(c*L)+": \\[ \\begin{aligned} SA &= 2("+fmt(a*b/2)+") + "+fmt(a*L)+" + "+fmt(b*L)+" + "+fmt(c*L)+" \\\\ &= "+fmt(sa2)+" \\end{aligned} \\] The surface area is <b>"+fmt(sa2)+" cm\\(^{2}\\)</b>.",
-      {mode:"tri-prism", a:a, b:b, c:c, L:L});
-    q.figure = solTriPrism(a, b, c, L, fmt(a) + " cm", fmt(b) + " cm", fmt(c) + " cm", fmt(L) + " cm", "Triangular prism with labelled dimensions");
-    return q;
-  }
-  var r=ri(2,10), hh=ri(3,15);
-  var sac=u2r1(2*3.14*r*(r+hh));
-  var q = numq("Find the surface area of a right cylinder with radius "+r+" cm and height "+hh+" cm. Use \\(\\pi = 3.14\\) and give your answer in square centimetres, to one decimal place.", sac, 0.6,
-    "Two circles plus the curved side, using \\(\\pi = 3.14\\). Each circle has area \\(3.14 \\times "+r+" \\times "+r+" = "+fmt(u2r2(3.14*r*r))+"\\). The curved side unrolls into a rectangle whose length is the circumference, \\(2 \\times 3.14 \\times "+r+" = "+fmt(u2r2(2*3.14*r))+"\\), and whose width is "+hh+", so its area is \\("+fmt(u2r2(2*3.14*r))+" \\times "+hh+" = "+fmt(u2r2(2*3.14*r*hh))+"\\). Add the parts: \\[ \\begin{aligned} SA &= 2("+fmt(u2r2(3.14*r*r))+") + "+fmt(u2r2(2*3.14*r*hh))+" \\\\ &= "+fmt(u2r2(2*3.14*r*r+2*3.14*r*hh))+" \\\\ &\\approx "+fmt(sac)+" \\end{aligned} \\] The surface area is <b>"+fmt(sac)+" cm\\(^{2}\\)</b>.",
-    {mode:"cylinder", r:r, h:hh});
-    q.figure = solCylinder(r, hh, fmt(r) + " cm", fmt(hh) + " cm", "Cylinder with labelled dimensions");
-    return q;
-}, ["Picture the net of the solid: every outside face must be counted once.", "Work out one face area at a time, then add the matching faces together."]);
 
 E("u2-sa-tri-context", 2, ["9.2"], 2, "gen", function(){
   var tr=pick([[3,4,5],[5,12,13],[6,8,10],[8,15,17],[9,12,15]]);
@@ -338,20 +326,24 @@ E("u2-why-approx", 2, ["6.7"], 1, "var", varset([
   }
 ]), ["Ask whether squaring the shown value gives back the starting number exactly.", "Check the shown value by squaring it, and think about whether more digits exist."]);
 
-E("u2-sa-cyl-on-prism", 2, ["9.3"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 9.3 names solving a problem involving surface area; the deal runs the taught composite method, each solid's surface area in full, then the overlap subtracted twice.
+// LEVELBASIS: u2-sa-cyl-on-prism=composite surface area: each solid in full, overlap subtracted twice (9.3)
+E("u2-sa-cyl-on-prism", 2, ["9.3"], 2, "gen", function(){
   var r=ri(2,5), hc=ri(4,12), l=ri(10,16), w=ri(10,16), h=ri(3,8);
   var prism=2*(l*w+l*h+w*h);
   var side=u2r1(2*3.14*r*hc), top=u2r2(3.14*r*r);
   var tot=u2r1(prism+side);
   var ctx=pick(["A cylindrical water tank stands on top of a rectangular concrete base","A thick round candle stands on top of a rectangular wooden stand"]);
   var q = numq(ctx+". The cylinder has radius "+r+" cm and height "+hc+" cm, and its base sits fully on the top face of the prism. The prism measures "+l+" cm long, "+w+" cm wide and "+h+" cm high. Find the total exposed surface area, in square centimetres. Use \\(\\pi = 3.14\\) and give your answer to one decimal place.", tot, 0.6,
-    "The circle where the cylinder meets the prism is hidden, and the cylinder bottom is not exposed, so those two equal circles cancel out of the total. The prism's face areas are "+fmt(l*w)+", "+fmt(l*h)+" and "+fmt(w*h)+", each appearing twice, and the cylinder contributes only its curved side, which unrolls into a rectangle with length the circumference and width "+hc+": \\[ \\begin{aligned} SA &= 2("+fmt(l*w)+") + 2("+fmt(l*h)+") + 2("+fmt(w*h)+") + 2(3.14)("+r+")("+hc+") \\\\ &= "+prism+" + "+fmt(side)+" \\\\ &= "+fmt(tot)+" \\end{aligned} \\] The total exposed surface area is <b>"+fmt(tot)+" cm\\(^{2}\\)</b>.",
+    "Find the surface area of each solid on its own first, then take off the overlap. The prism's face areas are "+fmt(l*w)+", "+fmt(l*h)+" and "+fmt(w*h)+", each appearing twice, so its surface area is "+prism+". The cylinder's two circular faces each have area "+fmt(top)+", and its curved side unrolls into a rectangle with length the circumference and width "+hc+", area "+fmt(side)+", so its surface area is "+fmt(u2r2(2*top+side))+". The circle where the cylinder sits is hidden on both solids, so it comes off twice: \\[ \\begin{aligned} SA &= "+prism+" + "+fmt(u2r2(2*top+side))+" - 2("+fmt(top)+") \\\\ &= "+fmt(tot)+" \\end{aligned} \\] The total exposed surface area is <b>"+fmt(tot)+" cm\\(^{2}\\)</b>.",
     {mode:"cyl-on-prism", r:r, hc:hc, l:l, w:w, h:h});
     q.figure = solCylOnPrism(r, hc, l, w, h, fmt(r) + " cm", fmt(hc) + " cm", fmt(l) + " cm", fmt(w) + " cm", fmt(h) + " cm", "Cylinder on a rectangular prism with labelled dimensions");
     return q;
-}, ["Split the solid into the prism and the cylinder, then think about the join.", "Find the prism surface area, then add only the exposed parts of the cylinder."]);
+}, ["Split the solid into the prism and the cylinder, and find each surface area on its own.", "Add the two surface areas, then subtract the circle where they join twice, because it is hidden on both solids."]);
 
-E("u2-best-estimate-side", 2, ["6.5","6.8"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 6.5 names estimating a square root using the roots of perfect squares as benchmarks; the options are spaced so the taught benchmark check (square the candidates) decides.
+// LEVELBASIS: u2-best-estimate-side=estimate a square root from perfect square benchmarks (6.5, 6.8)
+E("u2-best-estimate-side", 2, ["6.5","6.8"], 2, "gen", function(){
   var best=u2r1(ri(24,98)/10);
   var A=u2r1(best*best+pick([-0.6,-0.3,0.3,0.6]));
   var ctx=pick(["A square patio","A square photo print","A square floor mat","A square rug"]);
@@ -367,7 +359,9 @@ E("u2-best-estimate-side", 2, ["6.5","6.8"], 3, "gen", function(){
   return q;
 }, ["The side length is the square root of the area, so estimate that root.", "Square each nearby one-decimal value and find which square lands closest to the area."]);
 
-E("u2-reasoning-var", 2, ["3.3","6.10"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 3.3 names determining whether a rational number is a square number; each claim variant is settled by the one taught check for it (both parts of the fraction squares; benchmark squares for the root), and the estimate variant is 6.10's named error identification on the unit's standard halving flaw.
+// LEVELBASIS: u2-reasoning-var=judge a square number or square root claim by the taught check (3.3, 6.10)
+E("u2-reasoning-var", 2, ["3.3","6.10"], 2, "var", varset([
   function(){
     return mcq("Rina claims that 0.81 is a perfect square because 81 is a perfect square and the digits are the same. Which option judges her claim correctly?",
       {t:"The claim is correct, because 0.9 times 0.9 equals 0.81", fb:"Right: a decimal is a perfect square when a number squares to it."},

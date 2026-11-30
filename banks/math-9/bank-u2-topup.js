@@ -1,3 +1,13 @@
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u2-sqrt-fraction=2
+// CRMARKS: u2-number-from-root=2
+// CRMARKS: u2-calc-root-round=2
+// CRMARKS: u2-approx-explain-gen=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u2-sqrt-fraction=a
+// BIMODAL: u2-number-from-root=a
+// BIMODAL: u2-calc-root-round=a
+// BIMODAL: u2-approx-explain-gen=b
 // Math 9 Unit 2 top-up tranche (November 7, 2026) question bank
 // Cut verbatim from the standalone bank source
 // (math-9-review/bank-src.js, lines 1697 to 1846).
@@ -132,7 +142,9 @@ E("u2-approx-explain-gen", 2, ["6.7"], 1, "gen", function(){
     {mode:frame, N:N, places:places});
 }, ["Ask whether squaring the shown value gives back the starting number exactly.", "Square the shown value and compare it with the number under the root sign."]);
 
-E("u2-overlap-pair", 2, ["9.1"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 9.1 names determining the overlap and explaining its effect; the stem states the join face is hidden inside the model, and the work is the net-method face sums with the overlap subtracted twice.
+// LEVELBASIS: u2-overlap-pair=composite surface area from the faces, overlap subtracted twice (9.1)
+E("u2-overlap-pair", 2, ["9.1"], 2, "gen", function(){
   if(pick(["tri-on-rect","cyl-on-tri"])==="tri-on-rect"){
     var tr=pick([[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15]]);
     var a=tr[0], b=tr[1], c=tr[2];

@@ -8,6 +8,20 @@
 // CRMARKS: u6-two-plans-graph=3
 // CRMARKS: u6-pattern-solve-n=3
 // CRMARKS: u6-pattern-large=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u6-pattern-figure-expr=3
+// CRMARKS: u6-context-equation=2
+// CRMARKS: u6-table-equation=3
+// CRMARKS: u6-graph-describe=3
+// CRMARKS: u6-graph-equation=3
+// CRMARKS: u6-extrapolate-graph=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u6-pattern-figure-expr=b
+// BIMODAL: u6-context-equation=b
+// BIMODAL: u6-table-equation=b
+// BIMODAL: u6-graph-describe=b
+// BIMODAL: u6-graph-equation=b
+// BIMODAL: u6-extrapolate-graph=a
 E("u6-pattern-figure-expr", 6, ["7.1"], 2, "gen", function () {
   var item = pick(["tiles", "dots", "blocks", "counters"]);
   var m = ri(2, 6), b = ri(1, 8), att = 0;
@@ -211,6 +225,7 @@ E("u6-graph-describe", 6, ["7.5"], 2, "gen", function () {
 }, ["The start value is where the line crosses the y-axis.", "Pick two neighbouring plotted points and find how much y rises from one to the next."]);
 
 // 8. L2, 7.6: one graph drawn, choose its equation.
+/* Solution reworked Nov 26, 2026 (Jason's ruling 3 on the Math 9 guide audit): the guide prescribes matching a graph to an equation by testing ordered pairs from the graph, and defers the slope y-intercept matching method to Grade 10. Prompt, options and key unchanged. */
 E("u6-graph-equation", 6, ["7.6"], 2, "gen", function () {
   var ctxs = [
     { x: "hours", y: "km", xl: "hours", yl: "km" },
@@ -225,7 +240,7 @@ E("u6-graph-equation", 6, ["7.6"], 2, "gen", function () {
   var xmax = pick([4, 5, 6]), ymax = b + m * xmax;
   var pts = []; for (var k = 0; k <= xmax; k++) pts.push({ x: k, y: b + m * k });
   var corr = "\\(y = " + u6lin(m, b, "x") + "\\)";
-  var sol = "Read the start from the y-intercept and the step from two points on the line: \\[ \\begin{aligned} \\text{start} &= " + fmt(b) + " \\\\ \\text{step} &= " + fmt(b + 2 * m) + " - " + fmt(b + m) + " = " + fmt(m) + " \\end{aligned} \\] So the equation of the line is <b>" + corr + "</b>.";
+  var sol = "Test points from the graph in the equation. The line passes through (0, " + fmt(b) + ") and (1, " + fmt(b + m) + "). For \\(y = " + u6lin(m, b, "x") + "\\): at \\(x = 0\\), \\(y = " + fmt(m) + " \\times 0 + " + fmt(b) + " = " + fmt(b) + "\\), which matches the graph; at \\(x = 1\\), \\(y = " + fmt(m) + " + " + fmt(b) + " = " + fmt(b + m) + "\\), which also matches. The other equations fail at one of these two points. So the equation of the line is <b>" + corr + "</b>.";
   var q = mcq("The graph shows a linear relation. The x-axis is measured in " + ctx.x + " and the y-axis in " + ctx.y + ". Which equation matches the graphed line?",
     { t: corr, fb: "Correct. The line starts at " + fmt(b) + " and rises by " + fmt(m) + " for each step in x." },
     [
@@ -235,7 +250,7 @@ E("u6-graph-equation", 6, ["7.6"], 2, "gen", function () {
     ], sol, { mode: "graph-equation", b: b, m: m, ctx: ctx.x, xmax: xmax });
   q.figure = u6graph({ xmax: xmax, ymax: ymax, xlab: ctx.xl, ylab: ctx.yl, lines: [{ pts: pts.map(function (p) { return [p.x, p.y]; }) }], points: pts });
   return q;
-}, ["Start with the y-intercept: it is the constant in the equation.", "Then find the step: how much y changes when x grows by 1."]);
+}, ["Pick two points that the line passes through and test them in each equation.", "Start with the point where the line crosses the y-axis, then test a second point the same way."]);
 
 // 9. L2, 7.7, CR 2: sloped, horizontal or vertical graph; choose a point on it.
 E("u6-point-on-graph", 6, ["7.7"], 1, "gen", function () {
@@ -324,8 +339,10 @@ E("u6-interpolate-graph", 6, ["7.8"], 1, "gen", function () {
   return q;
 }, ["Go across from the given x value to the line, then straight down to read the y value.", "You can also use the pattern: start value plus step times x."]);
 
-// 11. L3, 7.9: extrapolate beyond the drawn range.
-E("u6-extrapolate-graph", 6, ["7.9"], 3, "gen", function () {
+// 11. L2, 7.9: extrapolate beyond the drawn range.
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 7.9 names extrapolating the approximate value of one variable from a graph; the deal reads the start and step off the drawn line and evaluates beyond the drawn range.
+// LEVELBASIS: u6-extrapolate-graph=extrapolate a linear graph beyond its drawn range (7.9)
+E("u6-extrapolate-graph", 6, ["7.9"], 2, "gen", function () {
   var ctxs = [
     { xl: "hours", yl: "km", prompt: "The graph shows the distance a delivery van has travelled on a highway trip. The x-axis is time in hours and the y-axis is distance in kilometres.", ask: "If the van keeps travelling in the same way, how many kilometres will it have travelled after XQ hours?" },
     { xl: "weeks", yl: "cm", prompt: "The graph shows the height of a sunflower over its first weeks. The x-axis is time in weeks and the y-axis is height in centimetres.", ask: "If the sunflower keeps growing in the same way, how tall will it be at week XQ, in centimetres?" },
@@ -351,8 +368,10 @@ E("u6-extrapolate-graph", 6, ["7.9"], 3, "gen", function () {
   return q;
 }, ["The asked x value is past the end of the drawn graph, so work out the pattern and extend it.", "First get the start value and the step from the drawn part of the graph."]);
 
-// 12. L3, 7.10, CR 3: solve a problem by graphing two plans.
-E("u6-two-plans-graph", 6, ["7.10"], 3, "gen", function () {
+// 12. L2, 7.10, CR 3: solve a problem by graphing two plans.
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 7.10 names solving a problem by graphing a linear relation and analyzing the graph; each mode (difference at a point, break-even value) is the canonical two-line analysis.
+// LEVELBASIS: u6-two-plans-graph=analyze two graphed plans: difference at a point or the break-even value (7.10)
+E("u6-two-plans-graph", 6, ["7.10"], 2, "gen", function () {
   var ctxs = [
     { xl: "GB", yl: "$", thing: "phone plans", xu: "GB of data", prompt: "The graph shows the monthly cost of two phone plans for different amounts of data. The x-axis is data used in GB and the y-axis is cost in dollars. Plan A is the solid line and Plan B is the dashed line." },
     { xl: "days", yl: "$", thing: "car rentals", xu: "days rented", prompt: "The graph shows the cost of two car rental deals for different rental lengths. The x-axis is days rented and the y-axis is cost in dollars. Plan A is the solid line and Plan B is the dashed line." },
@@ -403,8 +422,10 @@ E("u6-pattern-solve-n", 6, ["8.23"], 2, "gen", function () {
   return numq(ctx.prompt, nT, 0.01, sol, { mode: "pattern-solve-n", F: F, m: m, nT: nT, item: ctx.item });
 }, ["Write an equation first: the first figure's count plus the step times the number of added figures.", "The step is the difference between the counts of two neighbouring figures."]);
 
-// 14. L3, 8.23, CR 2: fractional step size, solve for n or total at a large stage.
-E("u6-pattern-large", 6, ["8.23"], 3, "gen", function () {
+// 14. L2, 8.23, CR 2: fractional step size, solve for n or total at a large stage.
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 8.23 names solving pattern problems using a linear equation; the taught first term plus step times (n - 1) model, and its inversion for the stage that reaches a value, are the unit's standard pattern routine.
+// LEVELBASIS: u6-pattern-large=solve a linear pattern at a large stage, or for the stage reaching a value (8.23)
+E("u6-pattern-large", 6, ["8.23"], 2, "gen", function () {
   var Fh = ri(8, 24), sh = pick([3, 5, 7]);
   var F = Fh / 2, step = sh / 2;
   var c2 = (Fh + sh) / 2, c3 = (Fh + 2 * sh) / 2;

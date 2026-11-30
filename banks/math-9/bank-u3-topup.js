@@ -1,3 +1,15 @@
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u3-evaluate-power-neg=2
+// CRMARKS: u3-power-model-var=2
+// CRMARKS: u3-zero-pattern=2
+// CRMARKS: u3-paren-powers-set=2
+// CRMARKS: u3-error-two-laws=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u3-evaluate-power-neg=a
+// BIMODAL: u3-power-model-var=b
+// BIMODAL: u3-zero-pattern=a
+// BIMODAL: u3-paren-powers-set=a
+// BIMODAL: u3-error-two-laws=a
 // Math 9 Unit 3 top-up tranche (November 7, 2026) question bank
 // Cut verbatim from the standalone bank source
 // (math-9-review/bank-src.js, lines 1847 to 2327).
@@ -22,7 +34,7 @@ var u3tFracs = [[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], 
 var u3tFracsSmall = [[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [2, 5], [1, 5], [3, 5]];
 
 E("u3-repeated-product-form", 3, ["3.6"], 1, "gen", function () {
-  var mode = pick(["neg", "neg", "frac", "frac", "negfrac"]);
+  var mode = "neg"; /* Nov 26, 2026 (Jason's ruling, Math 9 guide audit 1b): fraction base modes removed. The guide's Unit 3 work uses integral bases; rational bases are a Mathematics 1201 extension. */
   var factor, powerInner, altFactor, altFb;
   var e = ri(2, 4);
   if (mode === "neg") {
@@ -66,7 +78,7 @@ E("u3-repeated-product-form", 3, ["3.6"], 1, "gen", function () {
 }, ["The exponent tells you how many times the whole base appears as a factor.", "Write the base down exactly as it appears, brackets and sign included, then repeat it."]);
 
 E("u3-power-from-product", 3, ["3.7"], 1, "gen", function () {
-  var mode = pick(["neg", "neg", "frac", "frac", "negfrac"]);
+  var mode = "neg"; /* Nov 26, 2026 (Jason's ruling, Math 9 guide audit 1b): fraction base modes removed. The guide's Unit 3 work uses integral bases; rational bases are a Mathematics 1201 extension. */
   var factor, correctInner, ds;
   if (mode === "neg") {
     var b = ri(2, 9), c = ri(2, 5);
@@ -113,7 +125,7 @@ E("u3-power-from-product", 3, ["3.7"], 1, "gen", function () {
 }, ["Count the factors first. That count becomes the exponent.", "Write the repeated factor exactly as the base, sign included, then use your count as the exponent."]);
 
 E("u3-evaluate-power-neg", 3, ["3.10"], 1, "gen", function () {
-  var mode = pick(["neg", "neg", "one", "negone", "frac"]);
+  var mode = pick(["neg", "neg", "one", "negone"]); /* Nov 26, 2026 (Jason's ruling, Math 9 guide audit 1b): fraction base modes removed. The guide's Unit 3 work uses integral bases; rational bases are a Mathematics 1201 extension. */
   var stemVerb = pick(["Evaluate", "What is the value of", "Find the value of"]);
   if (mode === "frac") {
     var f = pick([[1, 2], [1, 3], [2, 3], [3, 4], [1, 4], [2, 5], [3, 5], [1, 5], [5, 6], [3, 8]]);
@@ -290,7 +302,7 @@ E("u3-power-model-var", 3, ["3.4"], 1, "var", varset([
 ]), ["Read the base from the dots along one side or one layer first.", "Count the dimensions next: a flat grid has two, a layered build has three."]);
 
 E("u3-zero-pattern", 3, ["3.9"], 1, "gen", function () {
-  var mode = pick(["int", "int", "frac", "neg"]);
+  var mode = pick(["int", "int", "neg"]); /* Nov 26, 2026 (Jason's ruling, Math 9 guide audit 1b): fraction base modes removed. The guide's Unit 3 work uses integral bases; rational bases are a Mathematics 1201 extension. */
   var lines = [], baseTxt, lastStep, baseOpt, recipOpt;
   if (mode === "int") {
     var a = ri(2, 9), s = pick([3, 4, 5]);
@@ -401,7 +413,9 @@ E("u3-two-laws-context", 3, ["3.12"], 2, "gen", function () {
     { mode: "topup-context-powprod", a: a2, m: m2, p: p2 });
 }, ["Turn the context into powers of one base first, then choose the laws.", "Write the total as a product or quotient of powers before you evaluate anything."]);
 
-E("u3-laws-mixed-eval", 3, ["3.12"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 3.12 names evaluating by applying the exponent laws; each deal chains the taught product, quotient and power of a power laws.
+// LEVELBASIS: u3-laws-mixed-eval=evaluate by chaining the product, quotient and power laws (3.12)
+E("u3-laws-mixed-eval", 3, ["3.12"], 2, "gen", function () {
   var tuples = [];
   var A, B, N, P, Q, val;
   for (A = 2; A <= 4; A++) for (B = 2; B <= 4; B++) for (N = 2; N <= 3; N++) for (P = 1; P <= N; P++) for (Q = 1; Q <= N; Q++) {
@@ -436,7 +450,12 @@ E("u3-laws-mixed-eval", 3, ["3.12"], 3, "gen", function () {
     { mode: "topup-mixed-powpow", a: t.a, b: t.b, p: t.p });
 }, ["Sort the expression into steps: one law at a time, starting inside the brackets.", "Apply the power of a product or power of a quotient law first, then combine what is left."]);
 
-E("u3-error-two-laws", 3, ["3.15"], 3, "gen", function () {
+/* Level retagged 3 to 2, Nov 26, 2026 (Jason's ruling on a dealt
+   instance): the question never asks the student to identify or
+   explain the error, so the error framing can be ignored and the
+   student simply applies the two exponent laws in sequence, a
+   taught procedure; with a calculator allowed, just barely 2. */
+E("u3-error-two-laws", 3, ["3.15"], 2, "gen", function () {
   var fam = pick(["prod", "quot"]);
   var a = ri(2, 6), m = ri(2, 4), n = ri(2, 3), p = ri(2, 4);
   if (m === 2 && n === 2) n = 3;

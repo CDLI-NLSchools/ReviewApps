@@ -1,3 +1,7 @@
+/* REMOVED Nov 26, 2026 (Jason's ruling 2 on the Math 9 guide audit): u2-gap-cylinder-sa-mc.
+   Jason ruled the single-solid surface area entries prior knowledge, on the condition
+   that no duplicates be created. This entry duplicated u2-pk-sa-cylinder (same solid,
+   same answer form), so it was removed rather than flagged. */
 // Math 9 pool-gap fill additions (November 9, 2026) question bank
 // Cut verbatim from the standalone bank source
 // (math-9-review/bank-src.js, lines 5767 to 6408).
@@ -48,6 +52,28 @@
 // CRMARKS: u9-gap-win-points-cr=3
 // CRMARKS: u9-gap-fix-the-survey-cr=3
 // CRMARKS: u9-gap-decision-evidence-cr=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u2-gap-composite-sa-mc=2
+// CRMARKS: u2-gap-estimate-best-mc=2
+// CRMARKS: u2-gap-why-approx-mc=3
+// CRMARKS: u2-gap-number-from-root-mc=2
+// CRMARKS: u2-gap-hidden-area-mc=2
+// CRMARKS: u2-gap-sa-cans-mc=2
+// CRMARKS: u2-gap-pyramid-roof-mc=3
+// CRMARKS: u3-gap-laws-mc=3
+// CRMARKS: u8-gap-two-theorems-mc=2
+// CRMARKS: u9-gap-freq-mean-mc=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u2-gap-composite-sa-mc=a
+// BIMODAL: u2-gap-estimate-best-mc=a
+// BIMODAL: u2-gap-why-approx-mc=b
+// BIMODAL: u2-gap-number-from-root-mc=a
+// BIMODAL: u2-gap-hidden-area-mc=a
+// BIMODAL: u2-gap-sa-cans-mc=a
+// BIMODAL: u2-gap-pyramid-roof-mc=a
+// BIMODAL: u3-gap-laws-mc=b
+// BIMODAL: u8-gap-two-theorems-mc=a
+// BIMODAL: u9-gap-freq-mean-mc=a
 /* Pool-gap fill, November 9, 2026: new Level 2 entries closing the unit-test
    and exam composition gaps found after the level calibration. CR entries
    always return numq; SR entries always return mcq and stay out of CR_MARKS. */
@@ -333,27 +359,6 @@ E("u2-gap-hidden-area-mc", 2, ["9.1"], 2, "gen", function () {
 // PG. L2, 9.2, SR: cylinder surface area as a choice among the named
 // omissions (u2-sa-single's cylinder mode is a written entry; this is
 // the multiple-choice form, distractors built by leaving parts out).
-E("u2-gap-cylinder-sa-mc", 2, ["9.2"], 2, "gen", function () {
-  var r = 0, hh = 0, T = 0, e1 = 0, e2 = 0, e3 = 0, tries = 0;
-  do {
-    r = ri(2, 9); hh = ri(3, 14);
-    T = u2r1(2 * 3.14 * r * (r + hh));
-    e1 = u2r1(3.14 * r * r + 2 * 3.14 * r * hh);
-    e2 = u2r1(2 * 3.14 * r * hh);
-    e3 = u2r1(2 * 3.14 * r * r);
-    tries++;
-  } while (new Set([T, e1, e2, e3]).size < 4 && tries < 80);
-  var prompt = "Find the surface area of a right cylinder with radius " + r + " cm and height " + hh + " cm. Use \\(\\pi = 3.14\\) and give your answer in square centimetres, to one decimal place.";
-  var sol = "Two circles plus the curved side, using \\(\\pi = 3.14\\). Each circle has area \\(3.14 \\times " + r + " \\times " + r + " = " + fmt(u2r2(3.14 * r * r)) + "\\). The curved side unrolls into a rectangle whose length is the circumference, \\(2 \\times 3.14 \\times " + r + " = " + fmt(u2r2(2 * 3.14 * r)) + "\\), and whose width is " + hh + ", so its area is \\(" + fmt(u2r2(2 * 3.14 * r)) + " \\times " + hh + " = " + fmt(u2r2(2 * 3.14 * r * hh)) + "\\). Add the parts: \\[ \\begin{aligned} SA &= 2(" + fmt(u2r2(3.14 * r * r)) + ") + " + fmt(u2r2(2 * 3.14 * r * hh)) + " \\\\ &= " + fmt(T) + " \\end{aligned} \\] The surface area is <b>" + fmt(T) + " cm\\(^{2}\\)</b>.";
-  var qq = mcq(prompt, { t: fmt(T), fb: "Correct: both circular ends and the curved side are counted." },
-    fmtPairDs(fmt(T), [
-      { v: e1, fb: "That counts only one circular end: a closed cylinder has two ends." },
-      { v: e2, fb: "That is only the curved side: the two circular ends are missing." },
-      { v: e3, fb: "That is only the two circular ends: the curved side is missing." }]),
-    sol, { mode: "gap-cylinder-sa", r: r, h: hh });
-  qq.figure = solCylinder(r, hh, fmt(r) + " cm", fmt(hh) + " cm", "Cylinder with labelled dimensions");
-  return qq;
-}, ["Picture the net of the cylinder: two circles and one rectangle.", "The rectangle's length is the circumference of the circle, and its width is the height."]);
 
 // PG. L2, 9.3, SR: a surface-area problem carried through to a count
 // of cans (u2-sa-problem's cans mode is a written entry; here the
@@ -389,13 +394,15 @@ E("u2-gap-sa-cans-mc", 2, ["9.3"], 2, "gen", function () {
 // entry the constructed-response section claims. See the addendum in
 // Math-9-Unit-2-Repeat-Fix-Report-2026-11-19.md.
 
-// PG. L3, 9.2, SR: surface area of a box with a square pyramid roof,
+// PG. L2, 9.2, SR: surface area of a box with a square pyramid roof,
 // where the roof's slant height must be derived by the Pythagorean
 // theorem before any face can be counted (the Level 2 composite entry
 // u2-gap-composite-sa-mc is given every dimension it needs; here the
-// slant height is found first, then the exposed faces are counted by
-// the net method with the join hidden on both solids).
-E("u2-gap-pyramid-roof-mc", 2, ["9.2"], 3, "gen", function () {
+// slant height is found first, then the two solids' surface areas
+// are added and the join is taken off twice).
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 9.2 names the surface area of a composite 3-D object; the slant height is one taught Pythagoras step inside the taught composite routine (each solid in full, the overlap subtracted twice).
+// LEVELBASIS: u2-gap-pyramid-roof-mc=composite surface area with a slant height found by Pythagoras (9.2)
+E("u2-gap-pyramid-roof-mc", 2, ["9.2"], 2, "gen", function () {
   var s = 0, hb = 0, hp = 0, slant = 0, key = 0, d1 = 0, d2 = 0, d3 = 0, tries = 0;
   do {
     var tr = pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17]]);
@@ -414,13 +421,13 @@ E("u2-gap-pyramid-roof-mc", 2, ["9.2"], 3, "gen", function () {
   } while ((new Set([key, d1, d2, d3]).size < 4 || new Set([String(key).length, String(d1).length, String(d2).length, String(d3).length]).size > 1) && tries < 80);
   var thing = pick(["model building", "garden shed", "lookout tower"]);
   var prompt = "A " + thing + " is built from a square box with a square pyramid roof on top. The box measures " + s + " cm long, " + s + " cm wide and " + hb + " cm high. The base of the pyramid exactly covers the top of the box, and the pyramid's vertical height is " + hp + " cm. What is the total surface area of the " + thing + ", in square centimetres?";
-  var sol = "The triangular faces of the roof need the slant height, which is not given. It is the hypotenuse of a right triangle whose legs are half the base side, " + half + ", and the pyramid's height, " + hp + ": \\[ \\begin{aligned} \\text{slant}^{2} &= " + half + "^{2} + " + hp + "^{2} = " + (half * half + hp * hp) + " \\\\ \\text{slant} &= " + slant + " \\end{aligned} \\] Now count the exposed faces. The box shows its bottom, area " + (s * s) + ", and its four sides, each " + s + " by " + hb + "; its top is covered by the roof. The roof shows four triangular faces, each with base " + s + " and height " + slant + ". The square where the roof sits is hidden on both solids, so it is counted on neither: \\[ \\begin{aligned} SA &= " + (s * s) + " + 4(" + (s * hb) + ") + 4(" + (s * slant / 2) + ") \\\\ &= " + key + " \\end{aligned} \\] The total surface area is <b>" + key + " cm\\(^{2}\\)</b>.";
-  return mcq(prompt, { t: String(key), fb: "Correct: the slant height comes from the Pythagorean theorem, and only the exposed faces are counted." },
+  var sol = "The triangular faces of the roof need the slant height, which is not given. It is the hypotenuse of a right triangle whose legs are half the base side, " + half + ", and the pyramid's height, " + hp + ": \\[ \\begin{aligned} \\text{slant}^{2} &= " + half + "^{2} + " + hp + "^{2} = " + (half * half + hp * hp) + " \\\\ \\text{slant} &= " + slant + " \\end{aligned} \\] Now find each solid's surface area on its own. The box has two square faces of area " + (s * s) + " and four side faces, each " + s + " by " + hb + ", so its surface area is " + (2 * s * s + 4 * s * hb) + ". The roof has a square base of area " + (s * s) + " and four triangular faces, each with base " + s + " and height " + slant + ", so its surface area is " + (s * s + 2 * s * slant) + ". The square where the roof sits is hidden on both solids, so it comes off twice: \\[ \\begin{aligned} SA &= " + (2 * s * s + 4 * s * hb) + " + " + (s * s + 2 * s * slant) + " - 2(" + (s * s) + ") \\\\ &= " + key + " \\end{aligned} \\] The total surface area is <b>" + key + " cm\\(^{2}\\)</b>.";
+  return mcq(prompt, { t: String(key), fb: "Correct: the slant height comes from the Pythagorean theorem, and the square hidden at the join comes off both solids." },
     [{ t: String(d1), fb: "That adds the two solids whole: the square where the roof meets the box is hidden on both solids, so it must come off both." },
      { t: String(d2), fb: "That takes the hidden square off only once: it is a face of each solid, so it comes off twice." },
      { t: String(d3), fb: "That uses the pyramid's vertical height as the slant height: the triangular faces need the slant height, found with the Pythagorean theorem." }],
     sol, { mode: "gap-pyramid-roof", s: s, hb: hb, hp: hp, slant: slant });
-}, ["The roof's triangular faces need the slant height, which the problem does not state directly.", "Halve the base side and use the Pythagorean theorem with the pyramid's height to get the slant height, then count only the exposed faces."]);
+}, ["The roof's triangular faces need the slant height, which the problem does not state directly.", "Halve the base side and use the Pythagorean theorem with the pyramid's height to get the slant height, then add both surface areas and take the hidden square off twice."]);
 
 
 /* Unit 3: Powers and Exponent Laws */
@@ -499,17 +506,22 @@ E("u3-gap-power-diff-cr", 3, ["3.12", "3.14"], 2, "gen", function () {
 }, ["The power of a power must be simplified before either power is evaluated.", "Multiply the two exponents in the first power as the first step."]);
 
 // PG. L2, 3.12, SR: multi-law simplification with one-law-at-a-time error distractors.
+// FIX Nov 26, 2026 (Report a Problem, student, Nov 25): the key combined the numerator only and
+// never applied the quotient law, and the denominator duplicated the numerator's second factor,
+// so the keyed answer was wrong on every deal. Denominator now has its own exponents (d1, d2)
+// and the key applies both laws: e1 = m + n - d1, e2 = p + q - d2.
 E("u3-gap-laws-mc", 3, ["3.12"], 2, "gen", function () {
   var m = ri(2, 4), n = ri(1, 3), p = ri(2, 4), q = ri(1, 2);
-  var e1 = m + n, e2 = p + q;
+  var d1 = ri(1, n), d2 = ri(1, q);
+  var e1 = m + n - d1, e2 = p + q - d2;
   function expr(u, v) { return "\\(x^{" + u + "} \\times y^{" + v + "}\\)"; }
-  var prompt = "Simplify \\(\\frac{(x^{" + m + "} \\times y^{" + p + "})(x^{" + n + "} \\times y^{" + q + "})}{x^{" + n + "} \\times y^{" + q + "}}\\) by applying the exponent laws. Which expression is the simplified form?";
-  var sol = "Apply the product law to each base, then the quotient law to each base: \\[ \\begin{aligned} x^{" + m + "} \\times x^{" + n + "} \\div x^{" + n + "} &= x^{" + e1 + "} \\\\ y^{" + p + "} \\times y^{" + q + "} \\div y^{" + q + "} &= y^{" + e2 + "} \\end{aligned} \\] The answer is <b>" + expr(e1, e2) + "</b>.";
+  var prompt = "Simplify \\(\\frac{(x^{" + m + "} \\times y^{" + p + "})(x^{" + n + "} \\times y^{" + q + "})}{x^{" + d1 + "} \\times y^{" + d2 + "}}\\) by applying the exponent laws. Which expression is the simplified form?";
+  var sol = "Apply the product law to each base, then the quotient law to each base: \\[ \\begin{aligned} x^{" + m + "} \\times x^{" + n + "} \\div x^{" + d1 + "} &= x^{" + e1 + "} \\\\ y^{" + p + "} \\times y^{" + q + "} \\div y^{" + d2 + "} &= y^{" + e2 + "} \\end{aligned} \\] The answer is <b>" + expr(e1, e2) + "</b>.";
   return mcq(prompt,
     { t: expr(e1, e2), fb: "Correct: each base is combined with the product law and then reduced with the quotient law." },
-    [{ t: expr(e1, p), fb: "That keeps the first y exponent only; the y powers must also be combined with the product law before dividing." },
-     { t: expr(m, e2), fb: "That keeps the first x exponent only; the x powers must also be combined with the product law before dividing." },
-     { t: expr(m, p), fb: "That is the numerator's first factor on its own; neither base has been combined or divided yet." }],
+    [{ t: expr(m + n, p + q), fb: "That combines the numerator but never divides; the quotient law still has to be applied to each base." },
+     { t: expr(e1, p + q), fb: "That divides the x powers but not the y powers; the quotient law applies to each base." },
+     { t: expr(m + n, e2), fb: "That divides the y powers but not the x powers; the quotient law applies to each base." }],
     sol, { mode: "gap-laws-mc", e1: e1, e2: e2 });
 }, ["Work one base at a time, and each base needs both the product law and the quotient law.", "Combine the two x powers in the numerator as the first step."]);
 
@@ -562,9 +574,17 @@ E("u4-gap-sub-eval-neg-cr", 4, ["8.7", "8.11"], 2, "gen", function () {
 
 // PG. L2, 8.5/8.6, CR 3: simplify a polynomial perimeter, then evaluate.
 E("u4-gap-perimeter-eval-cr", 4, ["8.5", "8.6"], 2, "gen", function () {
-  var a1 = u4nz(-4, 4), b1 = ri(-5, 5), a2 = u4nz(-4, 4), b2 = ri(-5, 5), a3 = u4nz(-4, 4), b3 = ri(-5, 5);
+  /* Constraint, November 26, 2026 (Jason's ruling 8 on the Math 9 guide audit):
+     the draw is rejection-sampled until every side length at the given x is
+     positive. Unconstrained, about half the draws dealt a negative or zero
+     side or perimeter (dealt keys of -32, -25, -9, -1 and 0 cm). */
+  var a1, b1, a2, b2, a3, b3, v;
+  for (var att = 0; att < 500; att++) {
+    a1 = u4nz(-4, 4); b1 = ri(-5, 5); a2 = u4nz(-4, 4); b2 = ri(-5, 5); a3 = u4nz(-4, 4); b3 = ri(-5, 5);
+    v = ri(2, 5);
+    if (a1 * v + b1 > 0 && a2 * v + b2 > 0 && a3 * v + b3 > 0) break;
+  }
   var sx = a1 + a2 + a3, sk = b1 + b2 + b3;
-  var v = ri(2, 5);
   var ans = sx * v + sk;
   function side(a, b) { return u4expr([[a, "x"], [b, ""]]); }
   var prompt = "A triangle has side lengths \\((" + side(a1, b1) + ")\\), \\((" + side(a2, b2) + ")\\) and \\((" + side(a3, b3) + ")\\), in centimetres. Find the perimeter of the triangle, in centimetres, when \\(x = " + v + "\\).";
@@ -643,14 +663,15 @@ E("u6-gap-slope-table-cr", 6, ["7.4", "7.2"], 2, "gen", function () {
 }, ["The step size is hidden in the differences between neighbouring y values.", "Subtract two neighbouring y values to find the step as the first step."]);
 
 // PG. L2, 7.7/7.8, CR 2: missing coordinate of a point on the line through two given points.
+/* Solution reworked Nov 26, 2026 (Jason's ruling 3 on the Math 9 guide audit): the guide does not introduce the term "slope" or the slope formula until Grade 10, so the solution now works in the unit's own pattern language (the change in y split evenly across the steps in x). Prompt and key unchanged. */
 E("u6-gap-missing-coord-cr", 6, ["7.7", "7.8"], 2, "gen", function () {
   var m = ri(2, 5), b = ri(1, 12);
   var x1 = ri(0, 3), x2 = x1 + ri(2, 4), x3 = x2 + ri(2, 5);
   var y1 = b + m * x1, y2 = b + m * x2, ans = b + m * x3;
   var prompt = "The points (" + x1 + ", " + y1 + ") and (" + x2 + ", " + y2 + ") lie on a straight line. The point (" + x3 + ", y) is also on the same line. What is the value of y?";
-  var sol = "Find the slope from the two given points first, then extend the pattern to the new x: \\[ \\begin{aligned} \\text{slope} &= \\frac{" + y2 + " - " + y1 + "}{" + x2 + " - " + x1 + "} = " + m + " \\\\ y &= " + y2 + " + " + m + "(" + x3 + " - " + x2 + ") = " + ans + " \\end{aligned} \\] The answer is <b>" + ans + "</b>.";
+  var sol = "Between the two given points, x increases by " + (x2 - x1) + " while y increases by " + (y2 - y1) + ", so the change splits evenly: each step of 1 in x adds " + m + " to y. From x = " + x2 + " to x = " + x3 + " is " + (x3 - x2) + " more steps, adding " + m + " \\times " + (x3 - x2) + " = " + (m * (x3 - x2)) + ": \\[ \\begin{aligned} y &= " + y2 + " + " + (m * (x3 - x2)) + " \\\\ &= " + ans + " \\end{aligned} \\] The answer is <b>" + ans + "</b>.";
   return numq(prompt, ans, 0.01, sol, { mode: "gap-missing-coord", m: m, x3: x3 });
-}, ["The rate of the line must be worked out from the two complete points before the incomplete point can be used.", "Divide the change in y by the change in x for the two given points as the first step."]);
+}, ["Work out how much y grows between the two given points, and over how many steps in x that growth is split.", "Split the growth in y evenly across the steps in x to find what each single step adds, then keep stepping to the new x."]);
 
 // PG. L2, 7.2/7.10, CR 3: break-even point of two cost plans (set equal, then solve).
 E("u6-gap-break-even-cr", 6, ["7.2", "7.10"], 2, "gen", function () {
@@ -869,8 +890,8 @@ E("u8-gap-two-theorems-mc", 8, ["9.7"], 2, "gen", function () {
 
 /* Unit 9: Probability and Statistics */
 
-// PG. L2, 11.9, CR 2: mean from a frequency table (sum of fx, then divide).
-E("u9-gap-freq-mean-cr", 9, ["11.9"], 2, "gen", function () {
+// PG. L2, PK centre measures, CR 2: mean from a frequency table (sum of fx, then divide).
+E("u9-gap-freq-mean-cr", 9, [], 2, "gen", function () {
   var f1 = ri(2, 9), f2 = ri(2, 9), f3 = ri(2, 9), f4 = ri(2, 9);
   var S = 1 * f1 + 2 * f2 + 3 * f3 + 4 * f4, N = f1 + f2 + f3 + f4;
   var ans = Math.round(S / N * 100) / 100;
@@ -911,8 +932,8 @@ E("u9-gap-complement-pct-cr", 9, ["12.2"], 2, "gen", function () {
   return numq(prompt, ans, 0.01, sol, { mode: "gap-complement-pct", p: p, trials: trials });
 }, ["At least once is everything except the single case where it never happens.", "Find the probability of one failure as the first step."]);
 
-// PG. L2, 11.9, CR 3: difference of the means of two small data sets.
-E("u9-gap-mean-diff-cr", 9, ["11.9"], 2, "gen", function () {
+// PG. L2, PK centre measures, CR 3: difference of the means of two small data sets.
+E("u9-gap-mean-diff-cr", 9, [], 2, "gen", function () {
   function makeSet() {
     var v = [ri(2, 20), ri(2, 20), ri(2, 20), ri(2, 20)];
     return { v: v, s: v[0] + v[1] + v[2] + v[3] };
@@ -952,8 +973,8 @@ E("u9-gap-win-points-cr", 9, ["12.4"], 2, "gen", function () {
   return numq(prompt, ans, 0.01, sol, { mode: "gap-win-points", wins: wins, w: w });
 }, ["Points come from wins, so the expected win count must be found before points can be totalled.", "Multiply the probability by the number of plays as the first step."]);
 
-// PG. L2, 11.9, SR: frequency-table mean with forgot-to-divide and wrong-divisor distractors.
-E("u9-gap-freq-mean-mc", 9, ["11.9"], 2, "gen", function () {
+// PG. L2, PK centre measures, SR: frequency-table mean with forgot-to-divide and wrong-divisor distractors.
+E("u9-gap-freq-mean-mc", 9, [], 2, "gen", function () {
   var k = ri(1, 12);
   var v1 = k, v2 = k + 2, v3 = k + 4;
   var f1 = ri(2, 5), f2 = ri(2, 6), f3 = ri(2, 5);
@@ -1033,3 +1054,12 @@ E("u9-gap-decision-evidence-cr", 9, ["12.4"], 2, "var", varset([
    (Math-8-PK-Tranche-Spec-2026-11-15.md, Section 3) records the
    item-by-item test for both courses' expected-count families. */
 BANK.forEach(function(e){if(["u9-gap-freq-mean-cr","u9-gap-mean-diff-cr","u9-gap-freq-mean-mc","u9-gap-expected-freq-cr","u9-gap-win-points-cr"].indexOf(e.id)>=0)e.pkFlag=true;});
+/* Ruling 2 follow-on (November 26, 2026, Math 9 guide audit): two more entries flagged on
+   the same assessed-target standard. u1-gap-mean-target-cr assesses the mean of a data set
+   (Math 7 indicators 11.6 and 11.9) under a Unit 1 rational operations tag; no Unit 1
+   indicator names the mean, and its Unit 9 siblings above are flagged on this reasoning.
+   u9-gap-complement-pct-cr computes probabilities for independent events (prior learning
+   per the guide's 12.4 Focus) under the 12.2 assumptions tag, whose content it never
+   addresses. Neither duplicates an existing PK entry (checked by dealing both against
+   the PK mean and probability entries), so both are flagged rather than removed. */
+BANK.forEach(function(e){if(["u1-gap-mean-target-cr","u9-gap-complement-pct-cr"].indexOf(e.id)>=0)e.pkFlag=true;});

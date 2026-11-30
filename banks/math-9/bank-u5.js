@@ -9,6 +9,37 @@
 // CRMARKS: u5-word-brackets=2
 // CRMARKS: u5-list-satisfies=2
 // CRMARKS: u5-solve-ineq-addsub=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u5-balance-model=2
+// CRMARKS: u5-inspection-basic=2
+// CRMARKS: u5-trial-table=2
+// CRMARKS: u5-which-is-solution=2
+// CRMARKS: u5-meaning-of-solution=2
+// CRMARKS: u5-translate-inequality=2
+// CRMARKS: u5-graph-to-ineq=2
+// CRMARKS: u5-solve-ineq-pos-div=2
+// CRMARKS: u5-solve-ineq-neg-flip=3
+// CRMARKS: u5-solve-ineq-two-step-choose=2
+// CRMARKS: u5-context-graph=2
+// CRMARKS: u5-ineq-to-words=2
+// CRMARKS: u5-ineq-substitution-check=3
+// CRMARKS: u5-solve-ineq-addsub-choose=2
+// BIMODAL: u5-verify-error=b
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u5-balance-model=b
+// BIMODAL: u5-inspection-basic=a
+// BIMODAL: u5-trial-table=a
+// BIMODAL: u5-which-is-solution=a
+// BIMODAL: u5-meaning-of-solution=b
+// BIMODAL: u5-translate-inequality=a
+// BIMODAL: u5-graph-to-ineq=a
+// BIMODAL: u5-solve-ineq-pos-div=a
+// BIMODAL: u5-solve-ineq-neg-flip=a
+// BIMODAL: u5-solve-ineq-two-step-choose=a
+// BIMODAL: u5-context-graph=a
+// BIMODAL: u5-ineq-to-words=a
+// BIMODAL: u5-ineq-substitution-check=b
+// BIMODAL: u5-solve-ineq-addsub-choose=a
 /* Final-scope tranche (Units 5 to 9), November 7, 2026: appended from
    tranche2/unit5.js to unit9.js. CR_MARKS extended to 63 entries. */
 // Unit 5: Linear Equations and Inequalities (Math 9, NL). Entries only; helpers prefixed u5.
@@ -101,8 +132,10 @@ E("u5-solve-two-step", 5, ["8.18"], 2, "gen", function () {
   return numq("Solve the equation \\(" + fmt(a3) + "x = " + u5lin(c3, b3) + "\\). What is the value of \\(x\\)?", x2, 0.01, sol3, { mode: "ax=cx+b", a: a3, b: b3, c: c3 });
 }, ["Undo the operations in reverse order: deal with the constant term before the term attached to x.", "First isolate the x term on one side, using the same operation on both sides."]);
 
-// 3. L3, 8.18, CR 3: brackets and variables on both sides.
-E("u5-solve-brackets-both", 5, ["8.18"], 3, "gen", function () {
+// 3. L2, 8.18, CR 3: brackets and variables on both sides.
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Both equation forms are named in 8.18's own form list; each deal is the taught expand, collect and solve routine.
+// LEVELBASIS: u5-solve-brackets-both=solve a bracket equation with variables on both sides (8.18)
+E("u5-solve-brackets-both", 5, ["8.18"], 2, "gen", function () {
   for (var att = 0; att < 300; att++) {
     if (Math.random() < 0.5) {
       var a = ri(2, 4), b = ri(2, 5), c = ri(-6, 6), d = ri(2, 4), e = ri(1, 4), f = ri(-6, 6);
@@ -280,8 +313,10 @@ E("u5-word-two-step", 5, ["8.22"], 2, "gen", function () {
   return numq("Sara buys notebooks that cost $" + fmt(a3) + " each, plus one pen for $" + fmt(b3) + ". She spends $" + fmt(c3) + " in total. How many notebooks did she buy?", n3, 0.01, sol3, { mode: "word-notebooks", a: a3, b: b3, c: c3 });
 }, ["Write an equation for the story first: a rate times the unknown, plus a fixed amount, equals the total.", "First decide what the variable counts, then build the equation from the story."]);
 
-// 10. L3, 8.22, CR 2: word problem, brackets or both sides.
-E("u5-word-brackets", 5, ["8.22"], 3, "gen", function () {
+// 10. L2, 8.22, CR 2: word problem, brackets or both sides.
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 8.22 names modelling a given problem using a linear equation and solving it; both templates are canonical, and the rows stem states the row's seat count as s + 8 outright.
+// LEVELBASIS: u5-word-brackets=model a two-plan or grouped-rows problem with a linear equation and solve (8.22)
+E("u5-word-brackets", 5, ["8.22"], 2, "gen", function () {
   if (Math.random() < 0.5) {
     var x0 = ri(3, 12), a = ri(3, 8), c = ri(1, a - 1), b = ri(5, 30), d = b + (a - c) * x0;
     var sol = "Let g be the gigabytes used. Setting the two plan costs equal gives: \\[ \\begin{aligned} " + fmt(a) + "g+" + fmt(b) + " &= " + fmt(c) + "g+" + fmt(d) + " \\\\ " + fmt(a - c) + "g &= " + fmt(d - b) + " \\\\ g &= " + fmt(x0) + " \\end{aligned} \\] So the plans cost the same at <b>" + fmt(x0) + " GB</b>.";
@@ -410,8 +445,10 @@ E("u5-solve-ineq-pos-div", 5, ["8.26"], 2, "gen", function () {
   return mcq("Solve the inequality \\(" + u5lin(a, b) + " " + u5sym(r) + " " + fmt(c) + "\\). Which inequality is the solution?", { t: corr, fb: "Correct: the constant was undone, then both sides were divided by the positive coefficient." }, ds, sol, { mode: "pos-div", a: a, b: b, c: c, r: r });
 }, ["Solve it like the matching equation, and remember dividing by a positive number never flips the sign.", "First undo the constant term, then divide both sides by the coefficient of x."]);
 
-// 18. L3, 8.26: negative coefficient, sign must flip.
-E("u5-solve-ineq-neg-flip", 5, ["8.26"], 3, "gen", function () {
+// 18. L2, 8.26: negative coefficient, sign must flip.
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 8.26 names generalizing and applying the rule for multiplying or dividing by a negative number; each deal is the two-step solve with the flip at the division step.
+// LEVELBASIS: u5-solve-ineq-neg-flip=solve a two-step inequality with a negative coefficient, flipping the sign (8.26)
+E("u5-solve-ineq-neg-flip", 5, ["8.26"], 2, "gen", function () {
   var a = ri(2, 6), k = ri(-6, 6); if (k === 0) k = 3;
   var b = ri(-9, 9); if (b === 0) b = 5;
   var c = -a * k + b, r = pick(["lt", "gt", "le", "ge"]), fr = u5flip(r);
@@ -426,8 +463,10 @@ E("u5-solve-ineq-neg-flip", 5, ["8.26"], 3, "gen", function () {
   return mcq("Solve the inequality \\(" + u5lin(-a, b) + " " + u5sym(r) + " " + fmt(c) + "\\). Which inequality is the solution?", { t: corr, fb: "Correct: the boundary is right and the sign was reversed for the negative divisor." }, ds, sol, { mode: "neg-flip", a: a, b: b, c: c, r: r });
 }, ["Watch the step where you divide by the coefficient: a negative divisor reverses the inequality sign.", "First move the constant term, then note the sign of the coefficient before you divide."]);
 
-// 19. L3, 8.27: multi-step inequality with a negative coefficient, boundary value.
-E("u5-solve-ineq-multistep-neg", 5, ["8.27"], 3, "gen", function () {
+// 19. L2, 8.27: multi-step inequality with a negative coefficient, boundary value.
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 8.27 names solving a given linear inequality algebraically; the stem hands over the solution's form and the work is the taught expand and flip routine.
+// LEVELBASIS: u5-solve-ineq-multistep-neg=solve a multistep inequality with a negative coefficient and give the boundary value (8.27)
+E("u5-solve-ineq-multistep-neg", 5, ["8.27"], 2, "gen", function () {
   var r = pick(["lt", "gt", "le", "ge"]), fr = u5flip(r);
   var fsym = (fr === "lt" || fr === "le") ? "<" : ">";
   if (Math.random() < 0.5) {
@@ -454,8 +493,10 @@ E("u5-solve-ineq-two-step-choose", 5, ["8.27"], 2, "gen", function () {
   return mcq("Which inequality is the fully correct solution of \\(" + fmt(a) + "x - " + fmt(b) + " " + u5sym(r) + " " + fmt(c) + "\\)?", { t: corr, fb: "Correct: both steps are right and the sign direction is unchanged." }, ds, sol, { mode: "two-step-choose", a: a, b: b, c: c, r: r });
 }, ["Work the solution yourself, one step at a time, then match it against the choices.", "First undo the constant term by adding it to both sides, then divide."]);
 
-// 21. L3, 8.28, var: equation process vs inequality process.
-E("u5-compare-eq-ineq-process", 5, ["8.28"], 3, "var", varset([
+// 21. L2, 8.28, var: equation process vs inequality process.
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 8.28 names comparing the process for an equation with the process for an inequality; the key is the taught comparison (same steps, the sign reverses only for the inequality on division by a negative) recognized among false variants.
+// LEVELBASIS: u5-compare-eq-ineq-process=recognize the taught comparison of the equation and inequality processes (8.28)
+E("u5-compare-eq-ineq-process", 5, ["8.28"], 2, "var", varset([
   function () {
     var sol = "Both problems divide by \\(-2\\), but only the inequality changes direction: \\[ \\begin{aligned} -2x &= 6 \\\\ x &= -3 \\end{aligned} \\] \\[ \\begin{aligned} -2x &> 6 \\\\ x &< -3 \\end{aligned} \\] So the true statement is that <b>the steps match, but the inequality sign reverses when dividing by a negative</b>.";
     return mcq("Compare solving \\(-2x = 6\\) with solving \\(-2x > 6\\). Which statement about the two processes is true?", { t: "The steps are the same, but the inequality sign reverses when both sides are divided by -2.", fb: "Correct: dividing by a negative reverses an inequality sign, and an equation has no sign to reverse." }, [

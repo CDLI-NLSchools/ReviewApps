@@ -247,8 +247,10 @@ E("u1-ooo-first-error", 1, ["6.4"], 2, "gen", function () {
   return mcq(prompt, correctOpt, distractors, solution, { mode: "first-error-" + scen, err: errIdx + 1 });
 }, ["Check each step against the order of operations, starting at Step 1.", "A later step can look wrong only because it uses an earlier wrong value."]);
 
-// 8. L3, 3.1 and 3.2, CR 2: varset of three MC statics.
-E("u1-ordering-reasoning-var", 1, ["3.1", "3.2"], 3, "var", varset([
+// 8. L2, 3.1 and 3.2, CR 2: varset of three MC statics.
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Each variant runs two taught Unit 1 moves in sequence (order or compare the rationals, then add them, average them or step the equal spacing); 3.1 and 3.2 name the ordering and between-number performances.
+// LEVELBASIS: u1-ordering-reasoning-var=order or compare rationals, then add, average or step the equal spacing (3.1, 3.2)
+E("u1-ordering-reasoning-var", 1, ["3.1", "3.2"], 2, "var", varset([
   function () {
     var prompt = "What number is exactly halfway between " + u1frac(-3, 4) + " and " + u1frac(1, 2) + "?";
     var solution = "Add the two numbers, then divide by 2: \\[ \\begin{aligned} -" + FR(3, 4) + " + " + FR(1, 2) + " &= -" + FR(1, 4) + " \\\\ -" + FR(1, 4) + " \\div 2 &= -" + FR(1, 8) + " \\end{aligned} \\] So the halfway number is <b>\\(-" + FR(1, 8) + "\\)</b>.";
@@ -287,9 +289,11 @@ E("u1-ordering-reasoning-var", 1, ["3.1", "3.2"], 3, "var", varset([
   }
 ]), ["For a halfway value, average the two endpoints.", "Compare every value in a set, watching signs and repeating decimals, before choosing."]);
 
-// 9. L3, 6.1, CR 3: multi-step problem, numq.
+// 9. L2, 6.1, CR 3: multi-step problem, numq.
 // Solution display fix Nov 29, 2026: the distance mode's worked solution formatted each term and the total with fmt's default 2 decimals, so exact values printed rounded (27/8 as 3.38, total 13.38 against the key 13.375). Terms and total now print at 3 decimals; every denominator dealt (2, 4, 5, 8, 10) terminates within 3 decimals, so the displayed arithmetic is exact on every deal. Key unchanged. (Same fix as math-2200 u5-pk-multistep-rational, which was borrowed from this entry.)
-E("u1-multistep-rational", 1, ["6.1"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 6.1 names solving a problem involving operations on rational numbers; each deal applies a short sequence of signed additions and subtractions in the order the stem gives them.
+// LEVELBASIS: u1-multistep-rational=apply a sequence of signed rational additions and subtractions in order (6.1)
+E("u1-multistep-rational", 1, ["6.1"], 2, "gen", function () {
   var mode = ri(0, 2);
   if (mode === 0) {
     var start = ri(-160, 80) / 4, r1 = ri(2, 20) / 4, f1 = ri(2, 16) / 4, r2 = ri(2, 12) / 4;

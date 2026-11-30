@@ -1,3 +1,13 @@
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u4-tiles-figure-expr=2
+// CRMARKS: u4-tiles-figure-build=2
+// CRMARKS: u4-mult-monomial-area=3
+// CRMARKS: u4-divide-missing-term=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u4-tiles-figure-expr=b
+// BIMODAL: u4-tiles-figure-build=a
+// BIMODAL: u4-mult-monomial-area=a
+// BIMODAL: u4-divide-missing-term=b
 // Math 9 Unit 4 top-up tranche (November 7, 2026) question bank
 // Cut verbatim from the standalone bank source
 // (math-9-review/bank-src.js, lines 2328 to 2521).
@@ -149,7 +159,9 @@ E("u4-match-equivalent", 4, ["8.4"], 2, "gen", function(){
   return mcq("Which expression is equivalent to \\(5+3x^{2}-2x\\)? Equivalent expressions have the same value for every value of \\(x\\).",{t:"\\(x^{2}+2x^{2}-2x+5\\)",fb:"Correct: its split terms combine back to exactly the target coefficients."},[{t:u4m(3,2,5),fb:"The x coefficient has the wrong sign."},{t:u4m(4,-2,5),fb:"The x squared coefficient is off by one."},{t:u4m(3,-2,-5),fb:"The constant has the wrong sign."}],"Combining the split x squared part, 1 plus 2, gives the target, so the match is <b>\\(x^{2}+2x^{2}-2x+5\\)</b>.",{mode:"match-equiv",a:3,b:-2,c:5,sk:0});
 }, ["Compare coefficients kind by kind: equivalent forms have the same x squared coefficient, the same x coefficient and the same constant.", "First rewrite the target with the x squared term first, then check which option combines to those same three numbers."]);
 
-E("u4-mult-monomial-area", 4, ["8.8"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 8.8 names modelling multiplication of a polynomial expression by a monomial pictorially and recording the process symbolically; the area model deal is that named performance.
+// LEVELBASIS: u4-mult-monomial-area=area model for a monomial times a binomial, recorded symbolically (8.8)
+E("u4-mult-monomial-area", 4, ["8.8"], 2, "gen", function(){
   for(var att=0;att<300;att++){
     var m=ri(2,4),p=ri(1,5),c=u4nz(-6,6);
     var mp=m*p,mc=m*c;
@@ -173,7 +185,9 @@ E("u4-mult-monomial-area", 4, ["8.8"], 3, "gen", function(){
   return qf;
 }, ["Multiply the monomial by each part of the split side, then add the two region areas.", "First find the area of the left region: multiply the height by the first part of the top side."]);
 
-E("u4-divide-missing-term", 4, ["8.9"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 8.9 names division of a polynomial expression by a monomial; the missing term is the standard missing-term form for this indicator, settled by one inverse multiplication (the paired quotient term times the divisor) with the check the item itself models.
+// LEVELBASIS: u4-divide-missing-term=find a missing dividend term by multiplying the paired quotient term by the divisor (8.9)
+E("u4-divide-missing-term", 4, ["8.9"], 2, "gen", function(){
   for(var att=0;att<300;att++){
     var m=pick([-4,-3,-2,2,3,4]),p=u4nz(-5,5),qq=u4nz(-5,5);
     var B=m*qq,mp=m*p;

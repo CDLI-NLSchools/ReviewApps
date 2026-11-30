@@ -8,6 +8,25 @@
 // CRMARKS: u4-mult-div-mixed=2
 // CRMARKS: u4-missing=3
 // CRMARKS: u4-area-monomial=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u4-degree=2
+// CRMARKS: u4-parts=2
+// CRMARKS: u4-tiles-to-expr=2
+// CRMARKS: u4-expr-to-tiles=2
+// CRMARKS: u4-equivalent=2
+// CRMARKS: u4-addsub-xy=2
+// CRMARKS: u4-tiles-addsub=2
+// BIMODAL: u4-subtract=b
+// BIMODAL: u4-missing=b
+// BIMODAL: u4-area-monomial=b
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u4-degree=a
+// BIMODAL: u4-parts=a
+// BIMODAL: u4-tiles-to-expr=b
+// BIMODAL: u4-expr-to-tiles=a
+// BIMODAL: u4-equivalent=b
+// BIMODAL: u4-addsub-xy=a
+// BIMODAL: u4-tiles-addsub=b
 /* Unit 4: Polynomials */
 function u4expr(terms){var s="",first=true;for(var i=0;i<terms.length;i++){var cf=terms[i][0],v=terms[i][1];if(cf===0)continue;var mag;if(v===""){mag=fmt(Math.abs(cf));}else if(Math.abs(cf)===1){mag=v;}else{mag=fmt(Math.abs(cf))+v;}if(first){s+=(cf<0?"-":"")+mag;first=false;}else{s+=(cf<0?"-":"+")+mag;}}return s===""?"0":s;}
 function u4p(a,b,c){return u4expr([[a,"x^{2}"],[b,"x"],[c,""]]);}
@@ -314,7 +333,9 @@ E("u4-equiv-var", 4, ["8.5"], 2, "var", varset([
   }
 ]), ["Equivalent expressions have the same terms and the same value for every x.", "First work out what the given expression simplifies to, then compare each option with it."]);
 
-E("u4-missing", 4, ["8.11"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 8.11 names addition and subtraction of polynomial expressions; the missing addend is found by the standard total minus known move and one trinomial subtraction.
+// LEVELBASIS: u4-missing=find a missing addend polynomial by subtracting the known part from the total (8.11)
+E("u4-missing", 4, ["8.11"], 2, "gen", function(){
   for(var att=0;att<200;att++){
     var three=ri(0,1)===1;
     var a1=u4nz(-6,6),b1=u4nz(-8,8),c1=ri(-8,8);
@@ -335,7 +356,13 @@ E("u4-missing", 4, ["8.11"], 3, "gen", function(){
   return mcq("Find the missing polynomial: "+u4m(0,3,2)+" + missing = "+u4m(0,7,-5)+". What polynomial is missing?",{t:u4m(0,4,-7),fb:"Correct: the total minus the known part leaves this polynomial."},[{t:u4m(0,4,7),fb:"The constant has the wrong sign."},{t:u4m(0,-4,-7),fb:"The x term has the wrong sign."},{t:u4m(0,10,-3),fb:"That adds the known part to the total instead of subtracting."}],"Subtracting gives <b>"+u4m(0,4,-7)+"</b>.",{mode:"missing-two",cr:3});
 }, ["The missing part is the total minus the parts you already know.", "First subtract the known polynomial from the total, term by term."]);
 
-E("u4-area-monomial", 4, ["8.12"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. Each deal is one application of the named move: distribute a constant over a binomial, or divide a binomial term by term by a constant (8.12). No second step and no choice of approach is required.
+// LEVELBASIS: u4-area-monomial=multiply or divide a binomial by a constant in one step (8.12)
+E("u4-area-monomial", 4, ["8.12"], 1, "gen", function(){
+  /* Constraint, November 26, 2026 (Jason's ruling 8 on the Math 9 guide audit):
+     the numeric lengths below (k and d) are drawn positive only; the entry
+     dealt rectangles with a negative length or a negative known side. The
+     width expressions stay symbolic, as the unit's polynomial work requires. */
   for(var att=0;att<200;att++){
     if(ri(0,1)===0){
       var usex=ri(0,1)===1;
@@ -347,7 +374,7 @@ E("u4-area-monomial", 4, ["8.12"], 3, "gen", function(){
         var sol="Area is length times width: \\[ \\begin{aligned} A &= x("+u4p(0,b,c)+") \\\\ &= "+u4p(b,c,0)+" \\end{aligned} \\] So the area is <b>"+corr+"</b>.";
         return mcq("A rectangle has length \\(x\\) and width "+u4m(0,b,c)+". Which expression gives its area?",{t:corr,fb:"Correct: the length multiplies every term of the width."},ds,sol,{mode:"area-mult-x",cr:2});
       }
-      var k=pick([-4,-3,-2,2,3,4]);
+      var k=pick([2,3,4]);
       var b2=u4nz(-6,6),c2=u4nz(-7,7);
       var corr2=u4m(0,k*b2,k*c2);
       var ds2=[{t:u4m(0,k*b2,c2),fb:"The second width term was left unmultiplied; the length multiplies every term."},{t:u4m(0,b2+k,c2+k),fb:"That adds the length to each term; area multiplies."},{t:u4m(0,k*b2,-k*c2),fb:"The second product has the wrong sign."}];
@@ -355,7 +382,7 @@ E("u4-area-monomial", 4, ["8.12"], 3, "gen", function(){
       var sol2="Area is length times width: \\[ \\begin{aligned} A &= "+fmt(k)+"("+u4p(0,b2,c2)+") \\\\ &= "+u4p(0,k*b2,k*c2)+" \\end{aligned} \\] So the area is <b>"+corr2+"</b>.";
       return mcq("A rectangle has length \\("+fmt(k)+"\\) and width "+u4m(0,b2,c2)+". Which expression gives its area?",{t:corr2,fb:"Correct: the length multiplies every term of the width."},ds2,sol2,{mode:"area-mult-const",k:k,cr:2});
     }else{
-      var d=pick([-4,-3,-2,2,3,4,5]);
+      var d=pick([2,3,4,5]);
       var q2=u4nz(-6,6),q3=u4nz(-6,6);
       var corr3=u4m(0,q2,q3);
       var ds3=[{t:u4m(0,q2,d*q3),fb:"The second term was left undivided; every term of the area is divided."},{t:u4m(0,d*q2-d,q3),fb:"One part subtracts the side length; finding a side divides."},{t:u4m(0,-q2,q3),fb:"The first term of the side has the wrong sign."}];
@@ -367,7 +394,9 @@ E("u4-area-monomial", 4, ["8.12"], 3, "gen", function(){
   return mcq("A rectangle has length \\(3\\) and width "+u4m(0,2,5)+". Which expression gives its area?",{t:u4m(0,6,15),fb:"Correct: the length multiplies every term of the width."},[{t:u4m(0,6,5),fb:"The second width term was left unmultiplied."},{t:u4m(0,5,8),fb:"That adds the length to each term; area multiplies."},{t:u4m(0,6,-15),fb:"The second product has the wrong sign."}],"Length times width gives <b>"+u4m(0,6,15)+"</b>.",{mode:"area-mult-const",cr:2});
 }, ["Area of a rectangle is length times width; a missing side is the area divided by the known side.", "First multiply or divide the first term, then do the same to every remaining term."]);
 
-E("u4-error-var", 4, ["8.13","8.10"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The equivalence variant is 8.10's named performance; the two error variants ask only for the correct simplified expression, never for the error to be identified (error-framing principle, November 26, 2026), so as delivered each variant is one taught simplification.
+// LEVELBASIS: u4-error-var=recognize an equivalent expression, or carry out the correct simplification (8.13, 8.10)
+E("u4-error-var", 4, ["8.13","8.10"], 2, "var", varset([
   function(){
     var corr=u4m(0,3,7);
     var sol="Subtracting changes the sign of \\(-4\\) to \\(+4\\): \\[ \\begin{aligned} (5x+3)-(2x-4) &= 5x+3-2x+4 \\\\ &= 3x+7 \\end{aligned} \\] So the correct expression is <b>"+corr+"</b>.";
