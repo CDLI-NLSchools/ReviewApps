@@ -104,6 +104,14 @@ const U4 = BANK.filter(e => e.unit === 4);
    [134,151,75], Unit 2 generators 11. Values verified from the
    assembled bank the same day. No bank content was changed to
    fit this gate. */
+/* Pin update, November 30, 2026 (Level 3 audit): the audit
+   retagged 72 of the bank's 75 Level 3 entries (63 to Level 2,
+   9 to Level 1) and held 3, each with a dated comment and a
+   LEVELBASIS line at the entry. Level census pins updated
+   accordingly: levels [31,48,2] / [40,51,1] / [43,69,0] /
+   [29,46,0], course levels [143,214,3]. All other census pins
+   are unchanged. Values verified from the assembled bank the
+   same day. No bank content was changed to fit this gate. */
 ok(BANK.length === 360, "bank registers 360 entries, saw " + BANK.length);
 ok(U1.length === 81, "81 entries are Unit 1, saw " + U1.length);
 ok(U2.length === 92, "92 entries are Unit 2, saw " + U2.length);
@@ -177,7 +185,7 @@ ok(markSum(crU1) === 191, "U1 CR marks sum to 191, saw " + markSum(crU1));
 ok(crU1.filter(e => CR[e.id] === 3).length === 31, "thirty-one U1 CR entries at exactly 3 marks, saw " + crU1.filter(e => CR[e.id] === 3).length);
 ok(CR["s9-u1-cr-space-decision"] === 4 && CR["s9-u1-cr-design-mission"] === 4, "the space decision CR and the design CR carry 4 marks");
 ok(U1.filter(e => CR[e.id] === undefined).length === 15, "15 SR entries in Unit 1, saw " + U1.filter(e => CR[e.id] === undefined).length);
-ok(levels(U1) === "[30,33,18]", "U1 levels 30/33/18, saw " + levels(U1));
+ok(levels(U1) === "[31,48,2]", "U1 levels 31/48/2, saw " + levels(U1));
 ok(U1.filter(e => e.kind === "gen").length === 10, "10 U1 generator entries, saw " + U1.filter(e => e.kind === "gen").length);
 
 const crU2 = U2.filter(e => CR[e.id] !== undefined);
@@ -186,7 +194,7 @@ ok(markSum(crU2) === 187, "U2 CR marks sum to 187, saw " + markSum(crU2));
 ok(crU2.filter(e => CR[e.id] === 3).length === 35, "thirty-five U2 CR entries at exactly 3 marks, saw " + crU2.filter(e => CR[e.id] === 3).length);
 ok(CR["s9-u2-cr-materials-decision"] === 4 && CR["s9-u2-cr-design-change"] === 4, "the materials decision CR and the design CR carry 4 marks");
 ok(U2.filter(e => CR[e.id] === undefined).length === 25, "25 SR entries in Unit 2, saw " + U2.filter(e => CR[e.id] === undefined).length);
-ok(levels(U2) === "[36,38,18]", "U2 levels 36/38/18, saw " + levels(U2));
+ok(levels(U2) === "[40,51,1]", "U2 levels 40/51/1, saw " + levels(U2));
 ok(U2.filter(e => e.kind === "gen").length === 11, "11 U2 generator entries, saw " + U2.filter(e => e.kind === "gen").length);
 
 const crU3 = U3.filter(e => CR[e.id] !== undefined);
@@ -195,7 +203,7 @@ ok(markSum(crU3) === 276, "U3 CR marks sum to 276, saw " + markSum(crU3));
 ok(crU3.filter(e => CR[e.id] === 3).length === 54, "fifty-four U3 CR entries at exactly 3 marks, saw " + crU3.filter(e => CR[e.id] === 3).length);
 ok(CR["s9-u3-cr-energy-decision"] === 4 && CR["s9-u3-cr-design-circuit"] === 4, "the energy decision CR and the design CR carry 4 marks");
 ok(U3.filter(e => CR[e.id] === undefined).length === 14, "14 SR entries in Unit 3, saw " + U3.filter(e => CR[e.id] === undefined).length);
-ok(levels(U3) === "[42,47,23]", "U3 levels 42/47/23, saw " + levels(U3));
+ok(levels(U3) === "[43,69,0]", "U3 levels 43/69/0, saw " + levels(U3));
 ok(U3.filter(e => e.kind === "gen").length === 16, "16 U3 generator entries, saw " + U3.filter(e => e.kind === "gen").length);
 
 const crU4 = U4.filter(e => CR[e.id] !== undefined);
@@ -204,11 +212,11 @@ ok(markSum(crU4) === 179, "U4 CR marks sum to 179, saw " + markSum(crU4));
 ok(crU4.filter(e => CR[e.id] === 3).length === 35, "thirty-five U4 CR entries at exactly 3 marks, saw " + crU4.filter(e => CR[e.id] === 3).length);
 ok(CR["s9-u4-cr-reproduction-choice"] === 4 && CR["s9-u4-cr-design-yeast"] === 4, "the reproduction choice CR and the design CR carry 4 marks");
 ok(U4.filter(e => CR[e.id] === undefined).length === 10, "10 SR entries in Unit 4, saw " + U4.filter(e => CR[e.id] === undefined).length);
-ok(levels(U4) === "[26,33,16]", "U4 levels 26/33/16, saw " + levels(U4));
+ok(levels(U4) === "[29,46,0]", "U4 levels 29/46/0, saw " + levels(U4));
 ok(U4.filter(e => e.kind === "gen").length === 6, "6 U4 generator entries, saw " + U4.filter(e => e.kind === "gen").length);
 
 ok(crU1.length + crU2.length + crU3.length + crU4.length === 296 && markSum(crU1) + markSum(crU2) + markSum(crU3) + markSum(crU4) === 833, "course-wide CR manifest is 296 entries and 833 marks");
-ok(levels(BANK) === "[134,151,75]", "course levels 134/151/75, saw " + levels(BANK));
+ok(levels(BANK) === "[143,214,3]", "course levels 143/214/3, saw " + levels(BANK));
 const noComp = BANK.filter(e => e.noCompose === true).map(e => e.id).sort();
 ok(JSON.stringify(noComp) === JSON.stringify(["s9-u1-cr-design-mission", "s9-u2-cr-design-change", "s9-u3-cr-design-circuit", "s9-u4-cr-design-yeast"]),
   "exactly the four design CRs carry noCompose, saw " + noComp.join(","));
