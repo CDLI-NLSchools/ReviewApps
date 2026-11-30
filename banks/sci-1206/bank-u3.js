@@ -1,6 +1,71 @@
+// CRMARKS: sci-u3-cr-delivery-trip=3
 // CRMARKS: sci-u3-cr-trip=4
 // CRMARKS: sci-u3-cr-dtgraph=3
 // CRMARKS: sci-u3-cr-vtgraph=3
+// CRMARKS: sci-u3-cr-two-leg-journey=4
+// CRMARKS: sci-u3-cr-vt-deceleration=4
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: sci-u3-sigfigs-count=2
+// CRMARKS: sci-u3-sigfigs-round=3
+// CRMARKS: sci-u3-sigfigs-calc=3
+// CRMARKS: sci-u3-accuracy=2
+// CRMARKS: sci-u3-units=2
+// CRMARKS: sci-u3-avgspeed=3
+// CRMARKS: sci-u3-speed-solve=3
+// CRMARKS: sci-u3-convert=3
+// CRMARKS: sci-u3-scalar-vector=2
+// CRMARKS: sci-u3-dist-disp=3
+// CRMARKS: sci-u3-avgvelocity=4
+// CRMARKS: sci-u3-disp-scenarios=3
+// CRMARKS: sci-u3-dt-read=3
+// CRMARKS: sci-u3-dt-match=3
+// CRMARKS: sci-u3-dt-slope=4
+// CRMARKS: sci-u3-dt-story=3
+// CRMARKS: sci-u3-dt-instant=4
+// CRMARKS: sci-u3-vt-read=3
+// CRMARKS: sci-u3-vt-area=4
+// CRMARKS: sci-u3-vt-accel=4
+// CRMARKS: sci-u3-scale=3
+// CRMARKS: sci-u3-accel-calc=3
+// CRMARKS: sci-u3-accel-solve=3
+// CRMARKS: sci-u3-motion-vocab=2
+// CRMARKS: sci-u3-speed-simple=2
+// CRMARKS: sci-u3-dt-shapes=2
+// CRMARKS: sci-u3-accel-plain=2
+// CRMARKS: sci-u3-round-trip=4
+// CRMARKS: sci-u3-avg-velocity-table=3
+// CRMARKS: sci-u3-vt-segments-calc=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: sci-u3-sigfigs-count=a
+// BIMODAL: sci-u3-sigfigs-round=a
+// BIMODAL: sci-u3-sigfigs-calc=a
+// BIMODAL: sci-u3-accuracy=b
+// BIMODAL: sci-u3-units=b
+// BIMODAL: sci-u3-avgspeed=a
+// BIMODAL: sci-u3-speed-solve=a
+// BIMODAL: sci-u3-convert=a
+// BIMODAL: sci-u3-scalar-vector=b
+// BIMODAL: sci-u3-dist-disp=a
+// BIMODAL: sci-u3-avgvelocity=a
+// BIMODAL: sci-u3-disp-scenarios=b
+// BIMODAL: sci-u3-dt-read=b
+// BIMODAL: sci-u3-dt-match=b
+// BIMODAL: sci-u3-dt-slope=a
+// BIMODAL: sci-u3-dt-story=a
+// BIMODAL: sci-u3-dt-instant=a
+// BIMODAL: sci-u3-vt-read=b
+// BIMODAL: sci-u3-vt-area=a
+// BIMODAL: sci-u3-vt-accel=a
+// BIMODAL: sci-u3-scale=a
+// BIMODAL: sci-u3-accel-calc=a
+// BIMODAL: sci-u3-accel-solve=a
+// BIMODAL: sci-u3-motion-vocab=b
+// BIMODAL: sci-u3-speed-simple=a
+// BIMODAL: sci-u3-dt-shapes=a
+// BIMODAL: sci-u3-accel-plain=a
+// BIMODAL: sci-u3-round-trip=a
+// BIMODAL: sci-u3-avg-velocity-table=a
+// BIMODAL: sci-u3-vt-segments-calc=a
 /* Science 1206 Unit 3: Motion (SC10.8.7 to 8.12). */
 /* Appendix A significant figures are enforced: calculation answers carry the fewest sig figs of the measurements used. */
 
@@ -217,7 +282,9 @@ E("sci-u3-dist-disp", 3, ["SC10.8.8"], 2, "gen", function () {
   return q3;
 }, ["Distance counts the path; displacement measures the gap between start and finish, direction included."]);
 
-E("sci-u3-avgvelocity", 3, ["SC10.8.8"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Total displacement over total time for two legs, with the standard traps (average speed, averaging the leg velocities) as distractors; the taught two-step routine for SC10.8.8.
+// LEVELBASIS: sci-u3-avgvelocity=two-leg average velocity from total displacement and time (SC10.8.8)
+E("sci-u3-avgvelocity", 3, ["SC10.8.8"], 2, "gen", function () {
   var legs = [
     { d: 300, t: 60, dir: 1 }, { d: 100, t: 50, dir: -1 }
   ];
@@ -318,7 +385,9 @@ E("sci-u3-dt-match", 3, ["SC10.8.9"], 2, "gen", function () {
   return q;
 }, ["Read three things separately: intercept is the start, slope is the velocity, flat means stopped."]);
 
-E("sci-u3-dt-slope", 3, ["SC10.8.9"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. The stem names the move (velocity from the slope) and prints both marked points' coordinates; one application of rise over run finishes the item, and the figure carries nothing the stem has not already given.
+// LEVELBASIS: sci-u3-dt-slope=one slope computation from two coordinates printed in the stem (SC10.8.9)
+E("sci-u3-dt-slope", 3, ["SC10.8.9"], 1, "gen", function () {
   var v = s6pick([1.5, 2.0, 2.5, 4.0, 5.0]);
   var t1 = s6pick([4, 5, 6]);
   var t2 = t1 + s6pick([8, 10, 12]);
@@ -443,7 +512,9 @@ E("sci-u3-inst-avg", 3, ["SC10.8.10"], 2, "var", varset([
    keys, and both could be dealt onto one paper. Every (a, t0) pair
    gives a different position, so stating it makes each draw's prompt
    distinct. */
-E("sci-u3-dt-instant", 3, ["SC10.8.10"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The tangent is drawn and its slope must be read from the graph; the distractors are the taught wrong turns (whole-graph average, d over t at the point). A genuine simple-graph read, Webb DOK 2.
+// LEVELBASIS: sci-u3-dt-instant=read instantaneous velocity as the tangent's slope (SC10.8.10)
+E("sci-u3-dt-instant", 3, ["SC10.8.10"], 2, "gen", function () {
   var a = s6pick([0.40, 0.50, 0.60, 0.80]);
   var t0 = s6pick([4, 6]);
   var T = 10;
@@ -510,7 +581,9 @@ E("sci-u3-vt-read", 3, ["SC10.8.11"], 2, "gen", function () {
   return q;
 }, ["On a velocity-time graph, the height is the velocity itself: read it before you compute anything."]);
 
-E("sci-u3-vt-area", 3, ["SC10.8.11"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem describes the graph's three sections in words; splitting the area into triangle, rectangle, triangle and adding is the taught area routine, at three steps.
+// LEVELBASIS: sci-u3-vt-area=displacement as the area under a velocity-time graph, in three shapes (SC10.8.11)
+E("sci-u3-vt-area", 3, ["SC10.8.11"], 2, "gen", function () {
   var fig = s6vtGraph(s6vtBase());
   var q = mcq("Using the velocity-time graph of the scooter trip (velocity rises 0 to 6 m/s over 5 s, stays 6 m/s for 5 s, then falls to 0 over 3 s), the total displacement is",
     "54 m", ["78 m", "39 m", "93 m"],
@@ -520,7 +593,9 @@ E("sci-u3-vt-area", 3, ["SC10.8.11"], 3, "gen", function () {
   return q;
 }, ["Area under a velocity-time graph is displacement: cut it into triangles and rectangles."]);
 
-E("sci-u3-vt-accel", 3, ["SC10.8.11", "SC10.8.12"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. One slope read from the graph for one section, sign included; the options announce their own methods, so the student recognizes the sound one rather than assembling a path.
+// LEVELBASIS: sci-u3-vt-accel=acceleration as one section's slope on a velocity-time graph (SC10.8.11, SC10.8.12)
+E("sci-u3-vt-accel", 3, ["SC10.8.11", "SC10.8.12"], 2, "gen", function () {
   var fig = s6vtGraph(s6vtBase());
   var mode = s6pick(["up", "down"]);
   var q;
@@ -658,7 +733,9 @@ E("sci-u3-cr-trip", 3, ["SC10.8.8"], 2, "var", varset([
   }
 ]), ["Show the formula, the substitution and the unit in every part; direction is part of any displacement or velocity answer."]);
 
-E("sci-u3-cr-dtgraph", 3, ["SC10.8.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Describe the sections, compute two slopes, take total displacement over total time: the taught position-time routine in written form.
+// LEVELBASIS: sci-u3-cr-dtgraph=position-time graph routine: sections, slopes, average velocity (SC10.8.9)
+E("sci-u3-cr-dtgraph", 3, ["SC10.8.9"], 2, "var", varset([
   function () {
     var segs = [
       { from: 0, to: 20, dur: 10 },
@@ -685,7 +762,9 @@ E("sci-u3-cr-dtgraph", 3, ["SC10.8.9"], 3, "var", varset([
   }
 ]), ["Slope calculations earn the marks: show the two points you used and keep the direction sign."]);
 
-E("sci-u3-cr-vtgraph", 3, ["SC10.8.11", "SC10.8.12"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Area for displacement, slope for acceleration, and the taught reason the area is needed: the velocity-time routine in written form.
+// LEVELBASIS: sci-u3-cr-vtgraph=velocity-time graph routine: area, slope, why area (SC10.8.11, SC10.8.12)
+E("sci-u3-cr-vtgraph", 3, ["SC10.8.11", "SC10.8.12"], 2, "var", varset([
   function () {
     var segs = [
       { from: 0, to: 8, dur: 4 },
@@ -768,7 +847,9 @@ E("sci-u3-accel-plain", 3, ["SC10.8.12"], 1, "var", varset([
   }
 ]), ["Big acceleration means velocity changing fast, not velocity being big."]);
 
-E("sci-u3-round-trip", 3, ["SC10.8.8"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Total distance over total time with the two leg times computed first; the naive average of the speeds is the standard taught trap.
+// LEVELBASIS: sci-u3-round-trip=round-trip average speed from the two leg times (SC10.8.8)
+E("sci-u3-round-trip", 3, ["SC10.8.8"], 2, "gen", function () {
   var combos = [[10, 6], [12, 8], [8, 4], [15, 10], [9, 6]];
   var c = s6pick(combos);
   var vOut = c[0], vBack = c[1];
@@ -784,3 +865,112 @@ E("sci-u3-round-trip", 3, ["SC10.8.8"], 3, "gen", function () {
   q.figure = s6PathLineSVG([{ len: d, dir: 1, label: d + " m at " + vOut + " m/s" }, { len: d, dir: -1, label: d + " m at " + vBack + " m/s" }]);
   return q;
 }, ["Round trips punish the naive average: you spend longer at the slow speed, so it counts for more."]);
+
+
+
+
+/* Lengthening tranche additions (Nov 20, 2026): depth priced in
+   Science-Test-Lengthening-Feasibility-2026-11-20.md, Section 6 and
+   Section 7: one SR entry on SC10.8.10, one SR entry on SC10.8.11,
+   and one 3-mark Level 2 CR entry closing Unit 3 Test 2's CR gap.
+   SME-flagged for the specialist pass. */
+
+E("sci-u3-avg-velocity-table", 3, ["SC10.8.10"], 2, "gen", function () {
+  var a = s6pick([0.40, 0.50, 0.80, 1.00, 1.20, 1.50, 2.00]);
+  var b = s6pick([2.00, 3.00, 4.00, 5.00, 6.00]);
+  var who = s6pick(["A go-kart", "A sprinter", "A delivery robot", "A cyclist"]);
+  var t1 = s6pick([1, 2]), t2 = s6pick([3, 4, 5]);
+  if (t2 <= t1) t2 = t1 + 2;
+  function pos(t) { return a * t * t + b * t; }
+  var rows = [0, 1, 2, 3, 4, 5].map(function (t) { return "t = " + t + " s: " + s6sf(pos(t), 3) + " m"; }).join("; ");
+  var v = (pos(t2) - pos(t1)) / (t2 - t1);
+  var wrongs = [s6sf(pos(t2) / t2, 3) + " m/s", s6sf((pos(t2) - pos(t1)), 3) + " m/s", s6sf(v * 2, 3) + " m/s"].filter(function (w, i, arr) { return w !== s6sf(v, 3) + " m/s" && arr.indexOf(w) === i; });
+  while (wrongs.length < 3) wrongs.push(s6sf(v + wrongs.length + 1, 3) + " m/s");
+  return mcq(who + " moves along a straight track. Its positions are recorded each second: " + rows + ". What is its average velocity between t = " + t1 + " s and t = " + t2 + " s?",
+    s6sf(v, 3) + " m/s", wrongs.slice(0, 3),
+    "Average velocity is displacement divided by the time interval: v = (d\u2082 \u2212 d\u2081) / (t\u2082 \u2212 t\u2081) = (" + s6sf(pos(t2), 3) + " \u2212 " + s6sf(pos(t1), 3) + ") m / (" + t2 + " \u2212 " + t1 + ") s = <b>" + s6sf(v, 3) + " m/s</b>. It is not the final position divided by the total time, and it is not the displacement alone.", { a: a, b: b, t1: t1, t2: t2 });
+}, ["Average velocity is total displacement divided by total time, start to finish.", "Ignore the stop in the middle: use the first and last rows of the table."]);
+
+E("sci-u3-vt-segments-calc", 3, ["SC10.8.11"], 2, "gen", function () {
+  var mode = s6ri(0, 1);
+  var v1 = s6pick([0, 2, 4]), v2 = s6pick([8, 10, 12, 14, 16, 20]);
+  var dur = s6pick([3, 4, 5, 6, 8, 10]);
+  var who = s6pick(["a bus pulling away from a stop", "a snowmobile starting across a lake", "a train leaving a station", "a boat leaving a wharf"]);
+  if (mode === 0) {
+    var acc = (v2 - v1) / dur;
+    var wrongs = [s6sf(v2 / dur, 3) + " m/s\u00B2", s6sf((v2 - v1) * dur, 3) + " m/s\u00B2", s6sf(acc * 2, 3) + " m/s\u00B2"].filter(function (w, i, arr) { return w !== s6sf(acc, 3) + " m/s\u00B2" && arr.indexOf(w) === i; });
+    var pad0 = 1; while (wrongs.length < 3) { var cand = s6sf(acc + pad0, 3) + " m/s\u00B2"; pad0++; if (cand !== s6sf(acc, 3) + " m/s\u00B2" && wrongs.indexOf(cand) < 0) wrongs.push(cand); }
+    return mcq("On a velocity-time graph, the velocity of " + who + " rises in a straight line from " + v1 + " m/s to " + v2 + " m/s over " + dur + " s. What is its acceleration?",
+      s6sf(acc, 3) + " m/s\u00B2", wrongs.slice(0, 3),
+      "Acceleration is the slope of a velocity-time graph: a = (v\u2082 \u2212 v\u2081) / t = (" + v2 + " \u2212 " + v1 + ") m/s / " + dur + " s = <b>" + s6sf(acc, 3) + " m/s\u00B2</b>.", { v1: v1, v2: v2, dur: dur });
+  }
+  var disp = (v1 + v2) / 2 * dur;
+  var wrongs2 = [s6sf(v2 * dur, 3) + " m", s6sf((v2 - v1) * dur, 3) + " m", s6sf(disp * 2, 3) + " m"].filter(function (w, i, arr) { return w !== s6sf(disp, 3) + " m" && arr.indexOf(w) === i; });
+  var pad1 = 1; while (wrongs2.length < 3) { var cand2 = s6sf(disp + pad1 * 5, 3) + " m"; pad1++; if (cand2 !== s6sf(disp, 3) + " m" && wrongs2.indexOf(cand2) < 0) wrongs2.push(cand2); }
+  return mcq("On a velocity-time graph, the velocity of " + who + " rises in a straight line from " + v1 + " m/s to " + v2 + " m/s over " + dur + " s. What is its displacement during those " + dur + " s?",
+    s6sf(disp, 3) + " m", wrongs2.slice(0, 3),
+    "Displacement is the area under a velocity-time graph. The shape is a trapezoid with average height (v\u2081 + v\u2082) / 2 = (" + v1 + " + " + v2 + ") / 2 = " + s6sf((v1 + v2) / 2, 3) + " m/s, over " + dur + " s: displacement = " + s6sf((v1 + v2) / 2, 3) + " \u00D7 " + dur + " = <b>" + s6sf(disp, 3) + " m</b>. Using the final velocity alone overcounts, because the object spent the interval below " + v2 + " m/s.", { v1: v1, v2: v2, dur: dur });
+}, ["On a velocity-time graph, the slope of a segment is the acceleration on that segment.", "Pick the segment asked about and divide its velocity change by its time change."]);
+
+E("sci-u3-cr-delivery-trip", 3, ["SC10.8.11", "SC10.8.12"], 2, "var", varset([
+  function () {
+    return textq("Analysing a delivery trip (3 marks)\nA delivery van's velocity-time graph is a straight line rising from 0 m/s to 12 m/s over the first 6 s, then a horizontal line at 12 m/s until 16 s.\n(a) Calculate the van's acceleration in the first 6 s. (1)\n(b) Calculate the total displacement of the van over the 16 s. (1)\n(c) A second van covers the same displacement in the same 16 s at a constant velocity. State that velocity, and explain why the two vans can have the same average velocity but different motion. (1)",
+      ["(a) Slope = (12 - 0) m/s / 6 s = 2.0 m/s\u00B2."],
+      "Marking points (3): (a) 1 mark for a = (12 \u2212 0) / 6 = 2.0 m/s\u00B2 from the slope. (b) 1 mark for the area: triangle 0.5 \u00D7 6 \u00D7 12 = 36 m plus rectangle 10 \u00D7 12 = 120 m, total 156 m. (c) 1 mark for the constant velocity 156 m / 16 s = 9.75 m/s and the explanation that average velocity depends only on total displacement and total time, not on how the velocity varied during the trip. Model answer: (a) 2.0 m/s\u00B2. (b) 156 m. (c) 9.75 m/s; <b>the same average velocity, because average velocity is total displacement divided by total time</b>.", {});
+  },
+  function () {
+    return textq("Analysing a ferry crossing (3 marks)\nA ferry's velocity-time graph rises in a straight line from 0 m/s to 8.0 m/s over 10 s, stays at 8.0 m/s until 30 s, then falls in a straight line to 0 m/s at 50 s.\n(a) Calculate the ferry's displacement while it is speeding up. (1)\n(b) Calculate the total displacement of the crossing. (1)\n(c) Explain how the graph shows that the ferry's acceleration while slowing down is smaller in size than while speeding up. (1)",
+      ["(a) Area of the triangle = 0.5 x 10 s x 8.0 m/s = 40 m."],
+      "Marking points (3): (a) 1 mark for the triangle area 0.5 \u00D7 10 \u00D7 8.0 = 40 m. (b) 1 mark for the total area: 40 + rectangle 20 \u00D7 8.0 = 160 + triangle 0.5 \u00D7 20 \u00D7 8.0 = 80, total 280 m. (c) 1 mark for comparing slopes: speeding up, the slope is 8.0 / 10 = 0.80 m/s\u00B2; slowing down, the same 8.0 m/s change is spread over 20 s, so the slope is 8.0 / 20 = 0.40 m/s\u00B2, half as steep. Model answer: (a) 40 m. (b) 280 m. (c) <b>Acceleration is the slope of the graph, and the slowing-down section has the shallower slope</b>.", {});
+  },
+  function () {
+    return textq("Analysing a sprinter's race (3 marks)\nA sprinter's velocity-time graph rises in a straight line from 0 m/s to 10 m/s in the first 4.0 s and then stays at 10 m/s until the finish at 10 s.\n(a) Calculate the sprinter's acceleration in the first 4.0 s. (1)\n(b) Calculate the race distance from the graph. (1)\n(c) Another runner finishes the same distance in the same 10 s with a velocity that rises the whole way. Explain why that runner's top speed must be higher than 10 m/s. (1)",
+      ["(a) Slope = (10 - 0) m/s / 4.0 s = 2.5 m/s\u00B2."],
+      "Marking points (3): (a) 1 mark for a = 10 / 4.0 = 2.5 m/s\u00B2. (b) 1 mark for the area: triangle 0.5 \u00D7 4.0 \u00D7 10 = 20 m plus rectangle 6.0 \u00D7 10 = 60 m, total 80 m. (c) 1 mark for the area argument: the second runner's graph is a triangle with the same area (80 m) and the same base (10 s), so its height must be 2 \u00D7 80 / 10 = 16 m/s, higher than 10 m/s. Model answer: (a) 2.5 m/s\u00B2. (b) 80 m. (c) <b>The triangle under the second graph needs twice the height to hold the same area, so the top speed is higher</b>.", {});
+  }
+]), ["Work segment by segment: each straight piece of the graph is one steady motion.", "Area under a velocity-time segment gives that segment's displacement; add the areas."]);
+
+/* CR denomination tranche additions (Nov 20, 2026): written
+   entries closing the exact CR denomination gaps named in
+   CR-Denomination-Gap-2026-11-20.md: sci-u3-cr-two-leg-journey closes Unit 3 Test
+   1 (4 marks, Level 3) and sci-u3-cr-vt-deceleration closes Unit 3 Test
+   2 (4 marks, Level 2). SME-flagged for the
+   specialist pass. */
+
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Four chained taught computations (add the legs, Pythagoras, average speed, average velocity with direction); length is not demand, and the hardest step is itself a taught procedure.
+// LEVELBASIS: sci-u3-cr-two-leg-journey=chained distance, displacement and average quantities for two legs (SC10.8.8, SC10.8.10)
+E("sci-u3-cr-two-leg-journey", 3, ["SC10.8.8", "SC10.8.10"], 2, "var", varset([
+  function () {
+    return textq("A two-leg cycling trip (4 marks)\nA cyclist rides 300 m east in 60 s, turns, and then rides 400 m north in 90 s.\n(a) Calculate the total distance travelled. (1)\n(b) Calculate the magnitude of the cyclist's displacement for the whole trip. (1)\n(c) Calculate the cyclist's average speed for the whole trip. (1)\n(d) Calculate the magnitude of the cyclist's average velocity, and state how its direction is set. (1)",
+      ["(a) 700 m. (b) 500 m. (c) 4.67 m/s. (d) 3.33 m/s."],
+      "Marking points (4): (a) 1 mark for the total distance 300 + 400 = 700 m. (b) 1 mark for the displacement by Pythagoras: the square root of (300 squared + 400 squared) = the square root of 250 000 = 500 m. (c) 1 mark for the average speed: total time 60 + 90 = 150 s, so 700 m / 150 s = 4.67 m/s. (d) 1 mark for the average velocity magnitude 500 m / 150 s = 3.33 m/s, with the direction stated as the direction of the displacement, northeast from the start, not east or north alone. Model answer: (a) 700 m. (b) 500 m. (c) 4.67 m/s. (d) <b>3.33 m/s in the direction of the displacement, northeast from the start</b>.", {});
+  },
+  function () {
+    return textq("A two-leg drone flight (4 marks)\nA delivery drone flies 600 m north in 120 s, turns, and then flies 800 m east in 100 s.\n(a) Calculate the total distance travelled. (1)\n(b) Calculate the magnitude of the drone's displacement for the whole flight. (1)\n(c) Calculate the drone's average speed for the whole flight. (1)\n(d) Calculate the magnitude of the drone's average velocity, and state how its direction is set. (1)",
+      ["(a) 1400 m. (b) 1000 m. (c) 6.36 m/s. (d) 4.55 m/s."],
+      "Marking points (4): (a) 1 mark for the total distance 600 + 800 = 1400 m. (b) 1 mark for the displacement by Pythagoras: the square root of (600 squared + 800 squared) = the square root of 1 000 000 = 1000 m. (c) 1 mark for the average speed: total time 120 + 100 = 220 s, so 1400 m / 220 s = 6.36 m/s. (d) 1 mark for the average velocity magnitude 1000 m / 220 s = 4.55 m/s, with the direction stated as the direction of the displacement, northeast from the launch point, not north or east alone. Model answer: (a) 1400 m. (b) 1000 m. (c) 6.36 m/s. (d) <b>4.55 m/s in the direction of the displacement, northeast from the launch point</b>.", {});
+  },
+  function () {
+    return textq("A two-leg swim (4 marks)\nA swimmer swims 120 m south along a lake shore in 60 s, turns, and then swims 160 m west in 80 s.\n(a) Calculate the total distance travelled. (1)\n(b) Calculate the magnitude of the swimmer's displacement for the whole swim. (1)\n(c) Calculate the swimmer's average speed for the whole swim. (1)\n(d) Calculate the magnitude of the swimmer's average velocity, and state how its direction is set. (1)",
+      ["(a) 280 m. (b) 200 m. (c) 2.00 m/s. (d) 1.43 m/s."],
+      "Marking points (4): (a) 1 mark for the total distance 120 + 160 = 280 m. (b) 1 mark for the displacement by Pythagoras: the square root of (120 squared + 160 squared) = the square root of 40 000 = 200 m. (c) 1 mark for the average speed: total time 60 + 80 = 140 s, so 280 m / 140 s = 2.00 m/s. (d) 1 mark for the average velocity magnitude 200 m / 140 s = 1.43 m/s, with the direction stated as the direction of the displacement, southwest from the start, not south or west alone. Model answer: (a) 280 m. (b) 200 m. (c) 2.00 m/s. (d) <b>1.43 m/s in the direction of the displacement, southwest from the start</b>.", {});
+  }
+]), ["Distance adds the legs; displacement joins the start to the finish with one straight line.", "Average speed divides total distance by total time; average velocity divides displacement by the same total time."]);
+
+E("sci-u3-cr-vt-deceleration", 3, ["SC10.8.11", "SC10.8.12"], 2, "var", varset([
+  function () {
+    return textq("A snowmobile velocity-time graph (4 marks)\nA snowmobile's velocity-time graph rises in a straight line from 0 m/s to 20 m/s over the first 10 s, stays at 20 m/s until 30 s, then falls in a straight line to 0 m/s at 40 s.\n(a) Calculate the acceleration on the speeding-up segment. (1)\n(b) Calculate the acceleration on the slowing-down segment, and state what its sign means. (1)\n(c) Calculate the total displacement of the snowmobile over the 40 s. (2)",
+      ["(a) 2.0 m/s\u00B2. (b) \u22122.0 m/s\u00B2. (c) 600 m."],
+      "Marking points (4): (a) 1 mark for the slope (20 \u2212 0) / 10 = 2.0 m/s\u00B2. (b) 1 mark for the slope (0 \u2212 20) / 10 = \u22122.0 m/s\u00B2 and the meaning: the negative sign shows the acceleration points opposite to the motion, so the snowmobile slows down (it decelerates). (c) 1 mark for the area method and 1 mark for the value: triangle 0.5 \u00D7 10 \u00D7 20 = 100 m, plus rectangle 20 \u00D7 20 = 400 m, plus triangle 0.5 \u00D7 10 \u00D7 20 = 100 m, total 600 m. Model answer: (a) 2.0 m/s\u00B2. (b) \u22122.0 m/s\u00B2, opposite to the motion. (c) <b>600 m, from the total area under the graph</b>.", {});
+  },
+  function () {
+    return textq("A subway train velocity-time graph (4 marks)\nA subway train's velocity-time graph rises in a straight line from 0 m/s to 15 m/s over the first 10 s, stays at 15 m/s until 40 s, then falls in a straight line to 0 m/s at 55 s as it enters the next station.\n(a) Calculate the acceleration on the speeding-up segment. (1)\n(b) Calculate the acceleration on the slowing-down segment, and state what its sign means. (1)\n(c) Calculate the total displacement of the train over the 55 s. (2)",
+      ["(a) 1.5 m/s\u00B2. (b) \u22121.0 m/s\u00B2. (c) 638 m."],
+      "Marking points (4): (a) 1 mark for the slope (15 \u2212 0) / 10 = 1.5 m/s\u00B2. (b) 1 mark for the slope (0 \u2212 15) / 15 = \u22121.0 m/s\u00B2 and the meaning: the negative sign shows the acceleration points opposite to the motion, so the train slows down (it decelerates) even though it is still moving forward. (c) 1 mark for the area method and 1 mark for the value: triangle 0.5 \u00D7 10 \u00D7 15 = 75 m, plus rectangle 30 \u00D7 15 = 450 m, plus triangle 0.5 \u00D7 15 \u00D7 15 = 112.5 m, total 637.5 m, about 638 m. Model answer: (a) 1.5 m/s\u00B2. (b) \u22121.0 m/s\u00B2, opposite to the motion. (c) <b>About 638 m, from the total area under the graph</b>.", {});
+  },
+  function () {
+    return textq("A cyclist velocity-time graph (4 marks)\nA cyclist's velocity-time graph rises in a straight line from 4 m/s to 16 m/s over the first 6 s, stays at 16 m/s until 16 s, then falls in a straight line to 0 m/s at 24 s as the cyclist approaches a stop sign.\n(a) Calculate the acceleration on the speeding-up segment. (1)\n(b) Calculate the acceleration on the slowing-down segment, and state what its sign means. (1)\n(c) Calculate the total displacement of the cyclist over the 24 s. (2)",
+      ["(a) 2.0 m/s\u00B2. (b) \u22122.0 m/s\u00B2. (c) 284 m."],
+      "Marking points (4): (a) 1 mark for the slope (16 \u2212 4) / 6 = 2.0 m/s\u00B2. (b) 1 mark for the slope (0 \u2212 16) / 8 = \u22122.0 m/s\u00B2 and the meaning: the negative sign shows the acceleration points opposite to the motion, so the cyclist slows down (decelerates) toward the stop. (c) 1 mark for the area method and 1 mark for the value: trapezoid (4 + 16) / 2 \u00D7 6 = 60 m, plus rectangle 10 \u00D7 16 = 160 m, plus triangle 0.5 \u00D7 8 \u00D7 16 = 64 m, total 284 m. Model answer: (a) 2.0 m/s\u00B2. (b) \u22122.0 m/s\u00B2, opposite to the motion. (c) <b>284 m, from the total area under the graph</b>.", {});
+  }
+]), ["Slope for acceleration, area for displacement: state which reading you are using before you compute.", "A falling segment has a negative slope: the sign tells you the acceleration opposes the motion."]);

@@ -1,8 +1,65 @@
+// CRMARKS: sci-u4-cr-pesticide-chain=2
 // CRMARKS: sci-u4-cr-cycle=4
 // CRMARKS: sci-u4-cr-bioaccum=3
 // CRMARKS: sci-u4-cr-scene=3
 // CRMARKS: sci-u4-cr-soil=2
 // CRMARKS: sci-u4-cr-biodiv=2
+// CRMARKS: sci-u4-cr-energy-transfer=2
+// CRMARKS: sci-u4-cr-fragmentation=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: sci-u4-organization=2
+// CRMARKS: sci-u4-niche-habitat=3
+// CRMARKS: sci-u4-growth-curves=3
+// CRMARKS: sci-u4-pop-change=3
+// CRMARKS: sci-u4-limiting=3
+// CRMARKS: sci-u4-carbon-cycle=3
+// CRMARKS: sci-u4-nitrogen=3
+// CRMARKS: sci-u4-cycle-reason=4
+// CRMARKS: sci-u4-soil=2
+// CRMARKS: sci-u4-soil-ph=3
+// CRMARKS: sci-u4-bioaccum-table=4
+// CRMARKS: sci-u4-bioaccum-concepts=3
+// CRMARKS: sci-u4-foodweb=3
+// CRMARKS: sci-u4-symbiosis=2
+// CRMARKS: sci-u4-adaptations=3
+// CRMARKS: sci-u4-biodiversity=3
+// CRMARKS: sci-u4-external=4
+// CRMARKS: sci-u4-sustainability=3
+// CRMARKS: sci-u4-biomes=2
+// CRMARKS: sci-u4-foodchain=2
+// CRMARKS: sci-u4-invasive=2
+// CRMARKS: sci-u4-species-risk=3
+// CRMARKS: sci-u4-soil-texture-judge=3
+// CRMARKS: sci-u4-bioaccum-calc=3
+// CRMARKS: sci-u4-external-effects=3
+// CRMARKS: sci-u4-biodiversity-judge=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: sci-u4-organization=b
+// BIMODAL: sci-u4-niche-habitat=b
+// BIMODAL: sci-u4-growth-curves=b
+// BIMODAL: sci-u4-pop-change=a
+// BIMODAL: sci-u4-limiting=b
+// BIMODAL: sci-u4-carbon-cycle=a
+// BIMODAL: sci-u4-nitrogen=b
+// BIMODAL: sci-u4-cycle-reason=b
+// BIMODAL: sci-u4-soil=b
+// BIMODAL: sci-u4-soil-ph=b
+// BIMODAL: sci-u4-bioaccum-table=b
+// BIMODAL: sci-u4-bioaccum-concepts=b
+// BIMODAL: sci-u4-foodweb=b
+// BIMODAL: sci-u4-symbiosis=b
+// BIMODAL: sci-u4-adaptations=b
+// BIMODAL: sci-u4-biodiversity=b
+// BIMODAL: sci-u4-external=b
+// BIMODAL: sci-u4-sustainability=b
+// BIMODAL: sci-u4-biomes=b
+// BIMODAL: sci-u4-foodchain=b
+// BIMODAL: sci-u4-invasive=b
+// BIMODAL: sci-u4-species-risk=b
+// BIMODAL: sci-u4-soil-texture-judge=b
+// BIMODAL: sci-u4-bioaccum-calc=a
+// BIMODAL: sci-u4-external-effects=b
+// BIMODAL: sci-u4-biodiversity-judge=b
 /* Science 1206 Unit 4: Sustainability of Ecosystems (SC10.10.1 to 10.8). */
 
 /* ---------- SC10.10.1 Ecological organization, biotic and abiotic ---------- */
@@ -148,7 +205,9 @@ E("sci-u4-nitrogen", 4, ["SC10.10.3"], 2, "var", varset([
   }
 ]), ["Nitrogen's problem is access: fixation opens the door, denitrification closes the loop."]);
 
-E("sci-u4-cycle-reason", 4, ["SC10.10.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Each variant is the section's taught carbon-cycle account (store and pump; peat as slowed decay) recognized; the distractors are false on their face.
+// LEVELBASIS: sci-u4-cycle-reason=recognize the taught carbon store and flux accounts (SC10.10.3)
+E("sci-u4-cycle-reason", 4, ["SC10.10.3"], 2, "var", varset([
   function () {
     return mcq("Cutting down a forest and burning the wood affects the carbon cycle in two ways that both raise atmospheric carbon dioxide. The two ways are",
       "combustion releases the trees' stored carbon at once, and removing the trees ends their photosynthesis, so less carbon dioxide is drawn back out",
@@ -209,7 +268,9 @@ E("sci-u4-soil-ph", 4, ["SC10.10.4"], 2, "var", varset([
 
 /* ---------- SC10.10.5 Bioaccumulation ---------- */
 
-E("sci-u4-bioaccum-table", 4, ["SC10.10.5"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The typical deals run the taught biomagnification account or compound the printed table's times-ten pattern; one minority variant asks for a concentration the stem's own table prints, which is read off, not analysed.
+// LEVELBASIS: sci-u4-bioaccum-table=biomagnification account and the times-ten pattern in a printed chain (SC10.10.5)
+E("sci-u4-bioaccum-table", 4, ["SC10.10.5"], 2, "gen", function () {
   var base = s6pick([0.002, 0.005, 0.01, 0.02]);
   var factor = 10;
   var levels = ["Water fleas (zooplankton)", "Capelin (small fish)", "Cod (larger fish)", "Harbour seal"];
@@ -270,11 +331,15 @@ function s6WebSVG() {
   s += '<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="' + S6_ALT + '"/></marker></defs>';
   s += box(30, 210, "Shrubs & grasses", "#e6f0e6"); s += box(165, 210, "Berries & seeds", "#e6f0e6"); s += box(300, 210, "Aquatic plants", "#e6f0e6");
   s += box(30, 140, "Snowshoe hare"); s += box(165, 140, "Field mouse"); s += box(300, 140, "Tadpole");
-  s += box(95, 70, "Red fox"); s += box(240, 70, "Great horned owl"); s += box(310, 70, "Frog");
+  /* Middle row spaced November 27, 2026 (student Report a Problem): the frog box at
+     x=310 overlapped the great horned owl box (240 to 338) by 28 px at the same y, so
+     the frog sat on top of the owl. Fox, owl and frog now sit at x=30, 175 and 318
+     with clear gaps, and the arrows were re-aimed at the moved boxes. */
+  s += box(30, 70, "Red fox"); s += box(175, 70, "Great horned owl"); s += box(318, 70, "Frog");
   s += box(165, 8, "Lynx");
   s += arrow(79, 210, 79, 166); s += arrow(214, 210, 214, 166); s += arrow(349, 210, 349, 166);
-  s += arrow(100, 140, 130, 96); s += arrow(230, 140, 262, 96); s += arrow(349, 140, 349, 96);
-  s += arrow(90, 70, 190, 34); s += arrow(215, 140, 150, 96); s += arrow(290, 70, 240, 34);
+  s += arrow(79, 140, 79, 96); s += arrow(230, 140, 255, 96); s += arrow(349, 140, 362, 96);
+  s += arrow(60, 70, 190, 34); s += arrow(190, 140, 120, 96); s += arrow(224, 70, 240, 34);
   s += s6txt(8, 18, "Arrows point from food to eater", 10, false, "start", "#666");
   s += "</svg>";
   return s;
@@ -380,7 +445,9 @@ E("sci-u4-biodiversity", 4, ["SC10.10.8"], 2, "var", varset([
   }
 ]), ["Diversity is insurance; succession is rebuilding, and it is secondary whenever the soil survives."]);
 
-E("sci-u4-external", 4, ["SC10.10.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Each variant is the taught population-balance account (removals beyond replacement; an invader released from its checks) recognized; the distractors are single-cause absurdities.
+// LEVELBASIS: sci-u4-external=recognize the taught population-balance accounts (SC10.10.6)
+E("sci-u4-external", 4, ["SC10.10.6"], 2, "var", varset([
   function () {
     return mcq("The European green crab, an invasive species, has spread into Placentia Bay and other local waters, where it digs up eelgrass beds and eats juvenile shellfish. Its success as an invader is best explained by",
       "arriving without its natural predators and diseases, in an environment with food and habitat it can exploit, so its population grows unchecked",
@@ -443,7 +510,9 @@ E("sci-u4-cr-cycle", 4, ["SC10.10.3"], 2, "var", varset([
   }
 ]), ["For cycle questions, name the store, the process on each arrow, and what speeds it up or slows it down."]);
 
-E("sci-u4-cr-bioaccum", 4, ["SC10.10.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Compute the factor from stated concentrations and restate the taught persistence mechanism and its lesson; the written form of the section's canonical account.
+// LEVELBASIS: sci-u4-cr-bioaccum=magnification factor plus the taught persistence mechanism (SC10.10.5)
+E("sci-u4-cr-bioaccum", 4, ["SC10.10.5"], 2, "var", varset([
   function () {
     return textq("Mercury in a northern food chain (3 marks)\nMercury entering a lake is converted by bacteria into methylmercury, which is stored in body fat and not excreted. Measurements in one lake: phytoplankton 0.004 ppm; zooplankton 0.04 ppm; small fish 0.4 ppm; lake trout (a top predator) 4 ppm.\n(a) By what factor does the concentration increase from phytoplankton to lake trout? Show your reasoning. (1)\n(b) Explain why the trout, and not the phytoplankton, ends up with a dangerous concentration even though the water itself tests at a barely measurable level. (1)\n(c) A public health advisory recommends limiting meals of large lake trout for pregnant people and young children, but sets no limit on small fish from the same lake. Use the data to justify the different advice. (1)", ["(a) 4 / 0.004 = 1000: a thousandfold increase, built from three trophic transfers of about x10 each."], 
       "(a) 4 / 0.004 = 1000: a thousandfold increase, built from three trophic transfers of about x10 each. (b) The chemical persists: each organism keeps what it eats, and a trout eats many small fish over years of life, each carrying the burden of the zooplankton and phytoplankton beneath them. Concentration compounds up the chain, so the top consumer collects the whole lake's worth in its own tissues. (c) The small fish sit at 0.4 ppm, one tenth of the trout's 4 ppm and far below it in total dose per meal; risk follows concentration, and the most vulnerable (developing nervous systems) get the strictest advice where the concentration is highest.", 
@@ -456,7 +525,9 @@ E("sci-u4-cr-bioaccum", 4, ["SC10.10.5"], 3, "var", varset([
   }
 ]), ["Risk lives at the top of the chain: concentration, persistence and position together decide it."]);
 
-E("sci-u4-cr-scene", 4, ["SC10.10.1", "SC10.10.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Classify scene elements biotic or abiotic, name a competition and its type, recognize the growth pattern: the unit's classification routines applied to a described scene.
+// LEVELBASIS: sci-u4-cr-scene=classify scene elements and interactions by the taught categories (SC10.10.1, SC10.10.2)
+E("sci-u4-cr-scene", 4, ["SC10.10.1", "SC10.10.2"], 2, "var", varset([
   function () {
     var q = textq("Reading an ecosystem scene (3 marks)\nThe illustration shows a forest clearing in late spring: snowshoe hares graze on new grass and low shrubs while a lynx watches from the treeline. Rain has pooled in a shallow hollow; spruce and birch ring the clearing, and fallen leaves cover the ground under the trees.\n(a) From the scene, identify one biotic factor and one abiotic factor. (1)\n(b) Give one example of competition that could occur in this scene, and state whether it is interspecific or intraspecific competition. (1)\n(c) The hare population in the clearing has grown at the same level for several years, with births balanced by deaths and predation. Is this population in equilibrium or in exponential growth? Explain your answer in one or two sentences. (1)", ["(a) Biotic (any one): hares, lynx, grass, shrubs, spruce, birch."],
       "(a) Biotic (any one): hares, lynx, grass, shrubs, spruce, birch. Abiotic (any one): the rainwater pooled in the hollow, sunlight, the soil beneath the fallen leaves. (b) Any one, correctly classified: hares competing with each other for grass or shrubs (intraspecific, same species); grass and shrubs competing for sunlight, water and space (interspecific, different species). (c) Equilibrium: the population size is steady because gains (births) are balanced by losses (deaths, including predation), the pattern of a population at or near carrying capacity. Exponential growth would show the population climbing at an ever-increasing rate with no balancing losses.",
@@ -578,3 +649,181 @@ E("sci-u4-species-risk", 4, ["SC10.10.8"], 2, "var", varset([
       "Individuals are the population only when the environment can carry them: protect the animals but lose the calving grounds or the winter range, and the births column collapses anyway. Habitat is the carrying capacity made visible.", {});
   }
 ]), ["Conservation works on the whole ledger: births, deaths and the habitat that sets both."]);
+
+
+
+
+/* Lengthening tranche additions (Nov 20, 2026): depth priced in
+   Science-Test-Lengthening-Feasibility-2026-11-20.md, Section 6 and
+   Section 7: one SR entry each on SC10.10.4, SC10.10.5, SC10.10.6 and
+   SC10.10.7, and one 2-mark Level 2 CR entry closing Unit 4 Test 2's
+   CR gap. SME-flagged for the specialist pass. */
+
+E("sci-u4-soil-texture-judge", 4, ["SC10.10.4"], 2, "gen", function () {
+  var soils = [
+    { t: "70% sand, 20% silt, 10% clay", hold: "poorly, because the large sand particles leave big spaces that water drains through quickly", drain: "very fast, because the large spaces between sand particles let water pass through", improve: "adding compost and organic matter to help it hold water and nutrients" },
+    { t: "20% sand, 30% silt, 50% clay", hold: "very well, because the tiny clay particles leave small spaces that hold water tightly", drain: "very slowly, because the tiny spaces between clay particles barely let water pass", improve: "adding sand and organic matter to open up its structure and improve drainage" },
+    { t: "40% sand, 40% silt, 20% clay", hold: "moderately well, because its mix of particle sizes leaves a balance of large and small spaces", drain: "moderately, because its mix of particle sizes lets some water through while holding some back", improve: "adding a little organic matter each year to maintain its balanced structure" },
+    { t: "85% sand, 10% silt, 5% clay", hold: "very poorly, because it is nearly all large sand particles with wide spaces between them", drain: "fastest of all, because almost every space between its particles is large", improve: "adding compost and organic matter to help it hold water and nutrients" },
+    { t: "10% sand, 40% silt, 50% clay", hold: "very well, because half of it is tiny clay particles whose small spaces hold water tightly", drain: "slowest of all, because its clay particles pack into spaces too small for water to move through", improve: "adding sand and organic matter to open up its structure and improve drainage" },
+    { t: "33% sand, 33% silt, 34% clay", hold: "moderately well, because its even mix of particle sizes holds a fair amount of water", drain: "moderately, because its even mix of particle sizes gives a balance of drainage and holding", improve: "adding a little organic matter each year to maintain its balanced structure" }
+  ];
+  var s = s6pick(soils), mode = s6ri(0, 2);
+  var ctx = s6pick(["A gardener in Newfoundland and Labrador is checking soil before planting.", "A farmer sends a soil sample for analysis.", "A student examines soil from a school garden plot.", "A landscaper tests soil before laying a new lawn.", "A market gardener checks a new field in spring."]);
+  if (mode === 0) {
+    return mcq(ctx + " The soil is " + s.t + ". Compared with other soils, this soil will hold water",
+      s.hold,
+      ["very well in all weathers, because its large sand particles soak up water and hold it tightly like the filling of a sponge", "poorly in every case without exception, because soil texture has absolutely no effect at all on how water is held in a soil", "exactly as well as any other soil anywhere, because every soil holds precisely the same amount of water after a rainfall"],
+      "Water holding follows particle size: sand has the largest particles and the largest spaces, so water drains through and little is held; clay has the tiniest particles and holds water tightly; silt is in between. A soil that is " + s.t + " holds water <b>" + s.hold + "</b>.", { soil: s.t });
+  }
+  if (mode === 1) {
+    return mcq(ctx + " The soil is " + s.t + ". A soil scientist would describe its drainage as",
+      s.drain,
+      ["fastest of all when the clay content is at its highest, because the channels between clay particles carry water straight downward", "completely unaffected by its texture, because drainage is decided only by the slope of the land the soil happens to sit on", "always moderate in every field, because all soils drain at very nearly the same rate when measured over a full day"],
+      "Drainage is the other side of water holding: large sand particles leave large spaces, so water passes through quickly, while clay's tiny spaces slow drainage down. For a soil that is " + s.t + ", drainage is <b>" + s.drain + "</b>.", { soil: s.t });
+  }
+  return mcq(ctx + " The soil is " + s.t + ". Which change would most improve this soil for growing vegetables?",
+    s.improve,
+    ["removing all of its organic matter so that only mineral particles remain in the soil", "compacting it firmly with heavy machinery so that its particles pack tightly together", "replacing the whole topsoil with pure beach sand from the nearest shoreline"],
+    "Soil improvement works on the soil's weakness: a sandy soil's weakness is holding water and nutrients, a clay soil's weakness is drainage and workability, and a balanced loam mainly needs its organic matter maintained. For this soil the best change is <b>" + s.improve + "</b>.", { soil: s.t });
+}, ["Use the percentages: sand drains fast and holds little, clay holds water but compacts.", "The claim fails when the texture's real behaviour contradicts it."]);
+
+E("sci-u4-bioaccum-calc", 4, ["SC10.10.5"], 2, "gen", function () {
+  var base = s6pick([0.002, 0.005, 0.010, 0.020, 0.050]);
+  var factor = s6pick([5, 10, 20]);
+  var lvl = s6pick([2, 3, 4]);
+  var chain = s6pick([
+    ["phytoplankton", "zooplankton", "small fish", "large fish", "osprey"],
+    ["algae", "snails", "sunfish", "bass", "heron"],
+    ["pondweed", "insect larvae", "minnows", "trout", "eagle"]
+  ]);
+  var conc = base * Math.pow(factor, lvl - 1);
+  var wrongs = [s6sf(base * factor * (lvl - 1), 2) + " ppm", s6sf(base * Math.pow(factor, lvl), 2) + " ppm", s6sf(base * lvl, 2) + " ppm"].filter(function (w) { return w !== s6sf(conc, 2) + " ppm"; });
+  while (wrongs.length < 3) wrongs.push(s6sf(conc * (wrongs.length + 2), 2) + " ppm");
+  return mcq("A pesticide enters a pond food chain: " + chain.join(" \u2192 ") + ". The " + chain[0] + " contain " + base + " ppm of the pesticide, and the concentration is multiplied by " + factor + " at each step up the chain because the pesticide is stored in fat and not broken down. What is the concentration in the " + chain[lvl - 1] + ", at trophic level " + lvl + "?",
+    s6sf(conc, 2) + " ppm", wrongs.slice(0, 3),
+    "Each step up multiplies the concentration by " + factor + ". From trophic level 1 to level " + lvl + " there are " + (lvl - 1) + " multiplications: " + base + " \u00D7 " + factor + "^" + (lvl - 1) + " = <b>" + s6sf(conc, 2) + " ppm</b>. This is bioaccumulation (biomagnification): the concentration grows at each trophic level, it does not add the factor each time.", { base: base, factor: factor, lvl: lvl });
+}, ["Bioaccumulation multiplies at each trophic step; count the steps from the water.", "Apply the factor once per step, in order, and keep track of the units."]);
+
+E("sci-u4-external-effects", 4, ["SC10.10.6"], 2, "var", varset([
+  function () {
+    return mcq("A three-year drought lowers the water level of a marsh. Which is the most likely long-term effect on the marsh ecosystem?",
+      "Water plants decrease, and the animals that feed and shelter in them decline as well",
+      ["Every species in the marsh increases, because competition for the remaining water disappears completely", "Nothing else changes, because the ecosystem replaces the lost water entirely on its own within a season", "Only the water level itself changes, because populations are never affected by changes in their habitat"],
+      "An external factor such as drought changes the habitat itself: less water means fewer water plants, and the insects, fish and birds that depend on those plants for food and shelter decline with them. The most likely long-term effect is <b>water plants decrease, and the animals that feed and shelter in them decline as well</b>.", {});
+  },
+  function () {
+    return mcq("A forest fire burns a large area of spruce forest, leaving ash-covered soil. Which sequence best describes what follows?",
+      "Fast-growing plants colonize the ash-rich soil first, and shrubs and young trees follow as the soil deepens",
+      ["The spruce forest returns at its full original height within a single growing season after the fire", "No plants can ever grow there again, because the fire has permanently sterilized the soil beneath the ash", "The animals return first, and the plants come back only after the animals have fully recolonized the area"],
+      "Fire is an external factor that resets the community without removing the soil; ash adds minerals, and succession restarts with fast-growing colonizers before shrubs and trees return. The sequence is <b>fast-growing plants colonize the ash-rich soil first, and shrubs and young trees follow as the soil deepens</b>.", {});
+  },
+  function () {
+    return mcq("A town drains a wetland to build a parking lot. Which effect on the local ecosystem is most direct?",
+      "Species that depended on the wetland lose their habitat, and local biodiversity falls",
+      ["Flooding in the town decreases afterwards, and not a single wetland species is affected by the change", "The wetland species simply move into the parking lot and continue their lives in that habitat instead", "Biodiversity rises across the town, because an entirely new human land use has been added to the area"],
+      "Draining removes the habitat itself, an external change imposed on the ecosystem: wetland species lose the conditions they need, so populations fall or disappear locally. The most direct effect is <b>species that depended on the wetland lose their habitat, and local biodiversity falls</b>.", {});
+  },
+  function () {
+    return mcq("Volcanic ash from an eruption covers farmland in a thick layer, blocking sunlight for a season. Which is the most likely effect on the farm ecosystem that year?",
+      "Crop growth collapses because photosynthesis is blocked, and organisms that feed on the crops decline",
+      ["Crops grow faster than before, because the ash layer blocks every harmful insect from reaching them", "Only the appearance of the fields changes that year, while the crop yields stay exactly the same as usual", "Soil organisms multiply so much in the ash that the crop losses are fully replaced within the same season"],
+      "Ash is an external factor acting through sunlight: with light blocked, photosynthesis and crop growth collapse, and the organisms fed by those crops decline in turn. The most likely effect is <b>crop growth collapses because photosynthesis is blocked, and organisms that feed on the crops decline</b>.", {});
+  },
+  function () {
+    return mcq("An introduced disease kills most of the rabbits in an area within two years. Which is the most likely effect on the rest of the ecosystem?",
+      "Predators that hunted rabbits switch prey or decline, and plants the rabbits grazed grow denser",
+      ["Nothing else in the ecosystem changes, because every species in it lives completely independently of the others", "The grasses decrease across the area, because the rabbits are no longer there to trample and spread them", "The predators increase in number, because there is far less competition for hunting territory without rabbits"],
+      "Disease is an external factor acting on one population, and the effects travel through the food web: rabbit predators lose a food source, and the plants rabbits ate are released from grazing. The most likely effect is <b>predators that hunted rabbits switch prey or decline, and plants the rabbits grazed grow denser</b>.", {});
+  }
+]), ["Sort the options: which ones happen outside the organism's body?", "An effect on one species that lands on another species is external."]);
+
+E("sci-u4-biodiversity-judge", 4, ["SC10.10.7"], 2, "gen", function () {
+  var plots = [
+    { a: ["12 species", "a mix of grasses, shrubs and wildflowers"], b: ["3 species", "almost all one grass species"], richer: "A" },
+    { a: ["4 species", "one wheat variety across the whole field"], b: ["15 species", "many crop and wild plant species"], richer: "B" },
+    { a: ["20 species", "trees, shrubs, mosses and fungi in layers"], b: ["18 species", "a plantation of two tree species with little undergrowth"], richer: "A" },
+    { a: ["6 species", "a garden of a single potato variety"], b: ["9 species", "several vegetable varieties plus flowering borders"], richer: "B" },
+    { a: ["8 species", "a hay meadow with several grasses and legumes"], b: ["5 species", "a lawn of two grass species mowed weekly"], richer: "A" },
+    { a: ["2 species", "a greenhouse holding one tomato variety"], b: ["11 species", "a community garden with many kinds of plants"], richer: "B" },
+    { a: ["25 species", "a mature forest with plants of many ages and sizes"], b: ["7 species", "a replanted stand of one spruce species"], richer: "A" },
+    { a: ["5 species", "a barley field of a single variety"], b: ["14 species", "a mixed farm with crops, hedgerows and a pond"], richer: "B" }
+  ];
+  var p = s6pick(plots), mode = s6ri(0, 1);
+  var ctx = s6pick(["Two plots are surveyed for a science project.", "A conservation group compares two sites.", "Two farms are compared in a study of resilience."]);
+  var eq = s6pick(["They are equal, because both plots cover the same area of land", "They are equal, because biodiversity depends only on the number of individual plants", "They are equal, because any two living communities have the same biodiversity"]);
+  var desc = ctx + " Plot A has " + p.a[0] + ": " + p.a[1] + ". Plot B has " + p.b[0] + ": " + p.b[1] + ".";
+  if (mode === 0) {
+    return mcq(desc + " Which plot has the greater biodiversity?",
+      "Plot " + p.richer,
+      ["Plot " + (p.richer === "A" ? "B" : "A"), eq, "Biodiversity cannot be compared at all without counting every individual organism"],
+      "Biodiversity is the variety of species in a community, not the plot size or the raw count of individuals. Comparing the two descriptions, <b>Plot " + p.richer + "</b> has the greater biodiversity.", {});
+  }
+  return mcq(desc + " A disease arrives that attacks one plant species in each plot. Which plot's plant community is more likely to keep functioning, and why?",
+    "Plot " + p.richer + ", because its other species can take over the roles of the species that is lost",
+    ["Plot " + (p.richer === "A" ? "B" : "A") + ", because a community with fewer species gives the disease fewer hosts to infect", "Both plots equally, because a plant disease affects every community in exactly the same way", "Neither plot, because losing even one species always causes a whole community to collapse"],
+    "A more diverse community has more species able to take over the roles of one that is lost, so it is more resistant to a disturbance such as disease. <b>Plot " + p.richer + ", because its other species can take over the roles of the species that is lost</b>.", {});
+}, ["Biodiversity is about the variety and number of species, not the size of one population.", "A monoculture can be huge and still be low in biodiversity."]);
+
+E("sci-u4-cr-pesticide-chain", 4, ["SC10.10.5"], 2, "var", varset([
+  function () {
+    return textq("Explaining a pesticide's effect (2 marks)\nA farmer sprays a pesticide on a wheat field. Small amounts enter a nearby stream. Explain why fish-eating birds near the stream can be harmed by the pesticide even though they never touch the sprayed field. (2)",
+      ["The pesticide is taken up by organisms at the bottom of the food chain and is stored in fat rather than broken down or excreted."],
+      "Marking points (2): 1 mark for bioaccumulation: each consumer eats many prey over its life, so the stored pesticide concentrates at each trophic level. 1 mark for the conclusion that top consumers such as fish-eating birds end up with the highest concentrations, high enough to cause harm (for example, thin eggshells or poisoning). Model answer: The pesticide passes from the water into algae and small organisms and is stored in their fat. Small fish eat many of them, larger fish eat many small fish, and birds eat many fish, so the concentration grows at every step. <b>The birds receive the highest dose because the pesticide concentrates up the food chain</b>.", {});
+  },
+  function () {
+    return textq("Explaining a pesticide's effect (2 marks)\nMercury from a distant industrial source is found in a lake at extremely low concentrations, yet the lake's largest fish are unsafe to eat often. Explain how the mercury can be so dilute in the water but so concentrated in the large fish. (2)",
+      ["Plankton absorb the mercury from the water and retain it in their tissues."],
+      "Marking points (2): 1 mark for uptake and retention: organisms at the first trophic level take in the mercury and store it rather than excreting it. 1 mark for magnification over the chain: each predator consumes many prey in its lifetime, accumulating their mercury, so the oldest, largest top predators carry the highest concentration. Model answer: The mercury enters plankton from the water and stays in their tissues. Small fish eat huge numbers of plankton, and large fish eat many small fish, adding the stored mercury at every step. <b>The large fish concentrate the mercury from everything below them in the food chain</b>.", {});
+  },
+  function () {
+    return textq("Explaining a pesticide's effect (2 marks)\nA mosquito-control spray is applied to a pond at a dose tested to be harmless to fish. Two summers later, the pond's herons are declining. Give an explanation, based on food chains, for how the spray could be responsible. (2)",
+      ["Insects and other small organisms in the pond take up the spray chemical and keep it in their bodies."],
+      "Marking points (2): 1 mark for the transfer up the chain: fish eat many contaminated insects and store the chemical, reaching concentrations well above the pond water. 1 mark for the herons' exposure: herons eat many fish, accumulating the highest concentration, enough to affect their health or reproduction. Model answer: The chemical is stored in the pond's insects, the fish that eat them build up a much higher concentration, and the herons, eating fish all summer, build up the highest of all. <b>A dose harmless at the bottom of the chain can become harmful at the top</b>.", {});
+  }
+]), ["Follow the chemical: it concentrates as it moves up the food chain.", "The top predator gets the largest dose per meal because it eats many contaminated prey."]);
+
+/* CR denomination tranche additions (Nov 20, 2026): written
+   entries closing the exact CR denomination gaps named in
+   CR-Denomination-Gap-2026-11-20.md: sci-u4-cr-energy-transfer closes Unit 4 Test
+   1 (2 marks, Level 3) and sci-u4-cr-fragmentation closes Unit 4 Test
+   2 (3 marks, Level 2). SME-flagged for the
+   specialist pass. */
+
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two applications of the ten percent law and the taught account of where the rest goes; the canonical computation for SC10.10.2.
+// LEVELBASIS: sci-u4-cr-energy-transfer=two steps of the ten percent law plus the taught loss account (SC10.10.2)
+E("sci-u4-cr-energy-transfer", 4, ["SC10.10.2"], 2, "var", varset([
+  function () {
+    return textq("Energy reaching the third trophic level (2 marks)\nIn a grassland food chain, the producers capture 50 000 kJ of energy. Grasshoppers (first trophic level consumers, the second trophic level) feed on the producers, and shrews (the third trophic level) feed on the grasshoppers.\n(a) Using the ten percent law, calculate the energy that reaches the third trophic level. Show your steps. (1)\n(b) Explain where the rest of the energy goes, and why this limits the size of top-consumer populations. (1)",
+      ["(a) 500 kJ reaches the third trophic level."],
+      "Marking points (2): (a) 1 mark for two ten percent steps: 10 percent of 50 000 kJ = 5 000 kJ reaches the second trophic level, and 10 percent of 5 000 kJ = 500 kJ reaches the third trophic level. (b) 1 mark for explaining that most of the energy at each level is used in life processes (movement, body heat and other respiration losses) and lost as heat, with more passed to decomposers in waste and uneaten parts, so only a small share remains to support the next level; with so little energy left at the top, the habitat can feed only a small top-consumer population. Model answer: (a) 500 kJ. (b) The rest is spent on living and lost as heat, or passed to decomposers in waste and uneaten remains, so <b>only 500 kJ reaches the third trophic level, and top consumers stay few because so little energy is left to support them</b>.", {});
+  },
+  function () {
+    return textq("Energy reaching the third trophic level (2 marks)\nIn a pond food chain, the algae (producers) capture 8 000 kJ of energy. Zooplankton (the second trophic level) feed on the algae, and small fish (the third trophic level) feed on the zooplankton.\n(a) Using the ten percent law, calculate the energy that reaches the third trophic level. Show your steps. (1)\n(b) Explain where the rest of the energy goes, and why this limits the size of top-consumer populations. (1)",
+      ["(a) 80 kJ reaches the third trophic level."],
+      "Marking points (2): (a) 1 mark for two ten percent steps: 10 percent of 8 000 kJ = 800 kJ reaches the second trophic level, and 10 percent of 800 kJ = 80 kJ reaches the third trophic level. (b) 1 mark for explaining that most of the energy at each level is used in life processes (movement, body heat and other respiration losses) and lost as heat, with more passed to decomposers in waste and uneaten parts, so only a small share remains to support the next level; a heron or large fish at the top is fed by what little remains, so top-consumer populations stay small. Model answer: (a) 80 kJ. (b) The rest is spent on living and lost as heat, or passed to decomposers in waste and uneaten remains, so <b>only 80 kJ reaches the third trophic level, and top consumers stay few because so little energy is left to support them</b>.", {});
+  },
+  function () {
+    return textq("Energy reaching the third trophic level (2 marks)\nIn a forest food chain, the trees and shrubs (producers) capture 60 000 kJ of energy. Deer mice (the second trophic level) feed on seeds and leaves, and weasels (the third trophic level) feed on the deer mice.\n(a) Using the ten percent law, calculate the energy that reaches the third trophic level. Show your steps. (1)\n(b) Explain where the rest of the energy goes, and why this limits the size of top-consumer populations. (1)",
+      ["(a) 600 kJ reaches the third trophic level."],
+      "Marking points (2): (a) 1 mark for two ten percent steps: 10 percent of 60 000 kJ = 6 000 kJ reaches the second trophic level, and 10 percent of 6 000 kJ = 600 kJ reaches the third trophic level. (b) 1 mark for explaining that most of the energy at each level is used in life processes (movement, body heat and other respiration losses) and lost as heat, with more passed to decomposers in waste and uneaten parts, so only a small share remains to support the next level; top consumers higher in the chain live on the small remainder, so their populations stay small. Model answer: (a) 600 kJ. (b) The rest is spent on living and lost as heat, or passed to decomposers in waste and uneaten remains, so <b>only 600 kJ reaches the third trophic level, and top consumers stay few because so little energy is left to support them</b>.", {});
+  }
+]), ["Apply the ten percent law once for each step up the chain: producers to level two is one step, level two to level three is the second.", "Energy is spent, not destroyed: name the life processes and the heat loss before drawing the population conclusion."]);
+
+E("sci-u4-cr-fragmentation", 4, ["SC10.10.6"], 2, "var", varset([
+  function () {
+    return textq("A highway through a forest (3 marks)\nA new highway and subdivision split a large forest into two smaller patches. Ground-nesting birds that once nested throughout the forest decline sharply in the smaller patch within a few years.\n(a) Explain two distinct effects of the development on the species of the forest ecosystem. (2)\n(b) Propose one mitigation that addresses one effect you named, and say how it works. (1)",
+      ["(a) Any two distinct effects, for example smaller patches and greater edge exposure."],
+      "Marking points (3): 1 mark for each of two distinct effects, to a maximum of 2: the habitat is cut into smaller patches, so each patch supports fewer individuals and a population can fall below a viable size; edge effects grow, because nests near the new edges are exposed to predators, wind and disturbance, so ground-nesting birds lose young; the highway blocks movement, so birds cannot reach mates, food or nesting areas in the other patch and the two groups are isolated; traffic kills animals that try to cross. (b) 1 mark for a mitigation tied to a named effect with its mechanism, for example a wide, forested wildlife overpass or corridor joining the patches, which restores movement between them so the two groups function as one population again; or fenced crossing points that keep birds and other animals off the roadway. Model answer: The development shrinks and isolates the habitat: the small patch holds too few birds to stay viable and its nests suffer heavy edge predation, while the highway cuts the population in two. A forested corridor or overpass addresses the isolation, because <b>reconnecting the patches lets the separated groups mix, mate and use the whole forest again</b>.", {});
+  },
+  function () {
+    return textq("A canal through a marsh (3 marks)\nA straight canal is dug through a marsh to drain land for development. The marsh is divided into two sections, the water level in one section drops, and frogs and other wetland amphibians decline.\n(a) Explain two distinct effects of the development on the species of the marsh ecosystem. (2)\n(b) Propose one mitigation that addresses one effect you named, and say how it works. (1)",
+      ["(a) Any two distinct effects, for example habitat division and lowered water levels."],
+      "Marking points (3): 1 mark for each of two distinct effects, to a maximum of 2: the canal fragments the marsh, so amphibians are cut off from breeding pools or feeding areas in the other section; draining lowers the water level, so shallow breeding pools dry up before tadpoles can mature; the canal edges and drained ground expose amphibians to predators and drying out; isolated small groups cannot find enough mates and lose genetic variety. (b) 1 mark for a mitigation tied to a named effect with its mechanism, for example wide, gently sloped culverts or a vegetated crossing kept wet under the canal works, which lets amphibians move between the sections so the population stays connected; or water control structures that hold the marsh at its natural level so breeding pools last the season. Model answer: The canal divides the marsh and drains part of it: frogs lose access to breeding pools and some pools dry before tadpoles finish developing. Keeping a wet, vegetated crossing between the sections addresses the division, because <b>amphibians can still move between breeding and feeding areas, so the marsh works as one habitat</b>.", {});
+  },
+  function () {
+    return textq("A ski hill through old growth forest (3 marks)\nA ski hill development clears wide runs and a road through an old growth forest. Woodland caribou that fed on lichens in the mature forest and moved seasonally through the area decline after the clearing.\n(a) Explain two distinct effects of the development on the species of the forest ecosystem. (2)\n(b) Propose one mitigation that addresses one effect you named, and say how it works. (1)",
+      ["(a) Any two distinct effects, for example loss of lichen feeding areas and blocked seasonal movement."],
+      "Marking points (3): 1 mark for each of two distinct effects, to a maximum of 2: clearing removes mature trees and the lichens caribou depend on in winter, so feeding habitat is lost; the runs and road fragment the forest, blocking or discouraging the seasonal movement caribou use to reach food and calving areas; cleared corridors and packed trails give predators such as wolves easier access to caribou; smaller, isolated groups find fewer mates and become more vulnerable to a single bad year or disease. (b) 1 mark for a mitigation tied to a named effect with its mechanism, for example leaving a wide corridor of uncut mature forest linking the two sides, which keeps a lichen-bearing route open so caribou can still move and feed across the whole area; or closing the access road outside the ski season to limit predator and human access. Model answer: The clearing removes lichen-rich feeding grounds and cuts the forest into pieces that block caribou movement and let predators in along the corridors. An uncut mature forest corridor addresses the fragmentation, because <b>caribou keep a connected route with winter food, so the herd can still use the full habitat</b>.", {});
+  }
+]), ["Name the effect on the species, not just the change to the land: smaller patches, more edge, blocked movement.", "A mitigation earns its mark only when it is tied to one named effect and its working is explained."]);

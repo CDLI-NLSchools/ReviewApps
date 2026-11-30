@@ -1,6 +1,140 @@
 // CRMARKS: sci-u1-cr-climate=4
 // CRMARKS: sci-u1-cr-frontpass=3
 // CRMARKS: sci-u1-cr-forecast=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: sci-u1-heatsink-def=2
+// CRMARKS: sci-u1-heatsink-app=3
+// CRMARKS: sci-u1-albedo=2
+// CRMARKS: sci-u1-albedo-effect=3
+// CRMARKS: sci-u1-transfer-id=2
+// CRMARKS: sci-u1-transfer-explain=3
+// CRMARKS: sci-u1-watercycle=3
+// CRMARKS: sci-u1-transfer-homes=2
+// CRMARKS: sci-u1-conduction-materials=3
+// CRMARKS: sci-u1-sea-breeze=4
+// CRMARKS: sci-u1-currents-cause=2
+// CRMARKS: sci-u1-coriolis=3
+// CRMARKS: sci-u1-labrador-current=3
+// CRMARKS: sci-u1-windbelts-id=2
+// CRMARKS: sci-u1-windbelts-calm=3
+// CRMARKS: sci-u1-current-effects=4
+// CRMARKS: sci-u1-airmass-id=2
+// CRMARKS: sci-u1-airmass-source=3
+// CRMARKS: sci-u1-front-symbols=2
+// CRMARKS: sci-u1-front-passage=4
+// CRMARKS: sci-u1-pressure-systems=2
+// CRMARKS: sci-u1-isobars=3
+// CRMARKS: sci-u1-low-formation=3
+// CRMARKS: sci-u1-extreme=2
+// CRMARKS: sci-u1-climate-factors=3
+// CRMARKS: sci-u1-greenhouse=3
+// CRMARKS: sci-u1-wxdata-read=2
+// CRMARKS: sci-u1-wxdata-predict=3
+// CRMARKS: sci-u1-wxdata-front=4
+// CRMARKS: sci-u1-pressure-tendency=3
+// CRMARKS: sci-u1-station-model=3
+// CRMARKS: sci-u1-forecast-reason=4
+// CRMARKS: sci-u1-spheres=2
+// CRMARKS: sci-u1-jetstream=2
+// CRMARKS: sci-u1-clouds=2
+// CRMARKS: sci-u1-precipitation=3
+// CRMARKS: sci-u1-mountain-winds=3
+// CRMARKS: sci-u1-weather-lore=2
+// CRMARKS: sci-u1-stse-explanation=2
+// CRMARKS: sci-u1-stse-models=2
+// CRMARKS: sci-u1-stse-hurricane=3
+// CRMARKS: sci-u1-stse-evidence-test=3
+// CRMARKS: sci-u1-stse-explain-judge=4
+// CRMARKS: sci-u1-stse-instruments=2
+// CRMARKS: sci-u1-stse-radar=2
+// CRMARKS: sci-u1-stse-satellites=3
+// CRMARKS: sci-u1-stse-computers=3
+// CRMARKS: sci-u1-stse-tech-revises=3
+// CRMARKS: sci-u1-stse-tech-judge=4
+// CRMARKS: sci-u1-stse-canada-anemometer=2
+// CRMARKS: sci-u1-stse-canada-humidex=2
+// CRMARKS: sci-u1-stse-canada-uv=2
+// CRMARKS: sci-u1-stse-canada-mars=3
+// CRMARKS: sci-u1-stse-canada-models=3
+// CRMARKS: sci-u1-stse-tentative=2
+// CRMARKS: sci-u1-stse-past-climate=3
+// CRMARKS: sci-u1-stse-co2-evidence=3
+// CRMARKS: sci-u1-stse-revision-examples=3
+// CRMARKS: sci-u1-stse-greenhouse-evidence=3
+// CRMARKS: sci-u1-stse-new-evidence=4
+// CRMARKS: sci-u1-stse-disciplines=2
+// CRMARKS: sci-u1-stse-disciplines-more=2
+// CRMARKS: sci-u1-stse-personal-activities=3
+// CRMARKS: sci-u1-stse-interdisciplinary=3
+// CRMARKS: sci-u1-stse-discipline-apply=3
+// CRMARKS: sci-u1-stse-interdisciplinary-why=4
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: sci-u1-heatsink-def=b
+// BIMODAL: sci-u1-heatsink-app=b
+// BIMODAL: sci-u1-albedo=a
+// BIMODAL: sci-u1-albedo-effect=b
+// BIMODAL: sci-u1-transfer-id=a
+// BIMODAL: sci-u1-transfer-explain=b
+// BIMODAL: sci-u1-watercycle=b
+// BIMODAL: sci-u1-transfer-homes=b
+// BIMODAL: sci-u1-conduction-materials=b
+// BIMODAL: sci-u1-sea-breeze=b
+// BIMODAL: sci-u1-currents-cause=b
+// BIMODAL: sci-u1-coriolis=b
+// BIMODAL: sci-u1-labrador-current=b
+// BIMODAL: sci-u1-windbelts-id=a
+// BIMODAL: sci-u1-windbelts-calm=a
+// BIMODAL: sci-u1-current-effects=b
+// BIMODAL: sci-u1-airmass-id=a
+// BIMODAL: sci-u1-airmass-source=b
+// BIMODAL: sci-u1-front-symbols=a
+// BIMODAL: sci-u1-front-passage=b
+// BIMODAL: sci-u1-pressure-systems=b
+// BIMODAL: sci-u1-isobars=b
+// BIMODAL: sci-u1-low-formation=b
+// BIMODAL: sci-u1-extreme=b
+// BIMODAL: sci-u1-climate-factors=b
+// BIMODAL: sci-u1-greenhouse=b
+// BIMODAL: sci-u1-wxdata-read=a
+// BIMODAL: sci-u1-wxdata-predict=b
+// BIMODAL: sci-u1-wxdata-front=a
+// BIMODAL: sci-u1-pressure-tendency=b
+// BIMODAL: sci-u1-station-model=b
+// BIMODAL: sci-u1-forecast-reason=b
+// BIMODAL: sci-u1-spheres=b
+// BIMODAL: sci-u1-jetstream=b
+// BIMODAL: sci-u1-clouds=b
+// BIMODAL: sci-u1-precipitation=b
+// BIMODAL: sci-u1-mountain-winds=b
+// BIMODAL: sci-u1-weather-lore=b
+// BIMODAL: sci-u1-stse-explanation=b
+// BIMODAL: sci-u1-stse-models=b
+// BIMODAL: sci-u1-stse-hurricane=b
+// BIMODAL: sci-u1-stse-evidence-test=b
+// BIMODAL: sci-u1-stse-explain-judge=b
+// BIMODAL: sci-u1-stse-instruments=b
+// BIMODAL: sci-u1-stse-radar=b
+// BIMODAL: sci-u1-stse-satellites=b
+// BIMODAL: sci-u1-stse-computers=b
+// BIMODAL: sci-u1-stse-tech-revises=b
+// BIMODAL: sci-u1-stse-tech-judge=b
+// BIMODAL: sci-u1-stse-canada-anemometer=b
+// BIMODAL: sci-u1-stse-canada-humidex=b
+// BIMODAL: sci-u1-stse-canada-uv=b
+// BIMODAL: sci-u1-stse-canada-mars=b
+// BIMODAL: sci-u1-stse-canada-models=b
+// BIMODAL: sci-u1-stse-tentative=b
+// BIMODAL: sci-u1-stse-past-climate=b
+// BIMODAL: sci-u1-stse-co2-evidence=b
+// BIMODAL: sci-u1-stse-revision-examples=b
+// BIMODAL: sci-u1-stse-greenhouse-evidence=b
+// BIMODAL: sci-u1-stse-new-evidence=b
+// BIMODAL: sci-u1-stse-disciplines=a
+// BIMODAL: sci-u1-stse-disciplines-more=a
+// BIMODAL: sci-u1-stse-personal-activities=a
+// BIMODAL: sci-u1-stse-interdisciplinary=b
+// BIMODAL: sci-u1-stse-discipline-apply=a
+// BIMODAL: sci-u1-stse-interdisciplinary-why=b
 // Science 1206 Unit 1 bank: Weather Dynamics (SC10.6.1 to 6.5, plus
 // the SC10.5 STSE tranche added Nov 19, 2026 at the end of this file).
 // Original entries written for this app from the question types in
@@ -266,7 +400,9 @@ E("sci-u1-radiation", 1, ["SC10.6.2"], 1, "var", varset([
 
 /* ---------- SC10.6.3 Heat transfer and currents ---------- */
 
-E("sci-u1-sea-breeze", 1, ["SC10.6.3", "SC10.6.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Each variant runs the unit's canonical sea and land breeze account once (convection driven by specific heat capacity; the chain in order; the night reversal), and the distractors fail on their face (the Moon's gravity, the ocean stops storing heat).
+// LEVELBASIS: sci-u1-sea-breeze=run the taught sea and land breeze mechanism once (SC10.6.3, SC10.6.2)
+E("sci-u1-sea-breeze", 1, ["SC10.6.3", "SC10.6.2"], 2, "var", varset([
   function () {
     return mcq("On a sunny afternoon, a breeze blows from the ocean toward a beach. Put the chain of causes in the correct order: (1) air over the land rises; (2) the land heats faster than the water; (3) cooler ocean air moves in to replace the rising air; (4) the Sun heats land and water equally.",
       "4, then 2, then 1, then 3",
@@ -398,7 +534,9 @@ E("sci-u1-windbelts-calm", 1, ["SC10.6.3"], 2, "gen", function () {
   return q;
 }, ["Calm zones sit where air rises (equator) or sinks (about 30 degrees). Match the letter to its latitude first."]);
 
-E("sci-u1-current-effects", 1, ["SC10.6.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Each variant applies the section's one taught mechanism (air takes on the character of the water it crosses) once, and the distractors carry absolutes (under any conditions, always, at any latitude) that eliminate themselves.
+// LEVELBASIS: sci-u1-current-effects=apply the taught current-to-air mechanism to a stated case (SC10.6.3)
+E("sci-u1-current-effects", 1, ["SC10.6.3"], 2, "var", varset([
   function () {
     return mcq("Suppose the warm Gulf Stream shifted so that it flowed closer to the Nova Scotia and Newfoundland coasts. The most likely change to coastal winters would be",
       "milder temperatures and more moisture available for snow and rain, because the warm current heats and moistens the air above it",
@@ -510,7 +648,9 @@ E("sci-u1-front-weather", 1, ["SC10.6.4"], 2, "var", varset([
   }
 ]), ["Picture the boundary's slope: steep (cold front) means narrow and intense; gentle (warm front) means wide and steady."]);
 
-E("sci-u1-front-passage", 1, ["SC10.6.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The instrument sequence is the textbook cold-front passage signature, as the solution itself names it; the student recognizes the canonical pattern rather than diagnosing a fresh one.
+// LEVELBASIS: sci-u1-front-passage=recognize the textbook frontal-passage signature in an instrument sequence (SC10.6.4)
+E("sci-u1-front-passage", 1, ["SC10.6.4"], 2, "var", varset([
   function () {
     return mcq("A station records this sequence over six hours: temperature 16 °C and falling pressure; a brief period of heavy showers; then temperature 8 °C, pressure rising, and winds from the northwest. The best interpretation is that",
       "a cold front passed the station during the showers",
@@ -764,7 +904,9 @@ E("sci-u1-wxdata-predict", 1, ["SC10.6.5"], 2, "gen", function () {
     why, { arc: S.arc });
 }, ["Forecast from tendency: what has the pressure been doing, and what story do the wind shifts tell?"]);
 
-E("sci-u1-wxdata-front", 1, ["SC10.6.5"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The five-day table is read for the one taught signature (rain day, wind shift, temperature drop, pressure rise); integrating the columns is the unit's data routine for SC10.6.5, run in its canonical form.
+// LEVELBASIS: sci-u1-wxdata-front=read a data table for the taught frontal-passage signature (SC10.6.5)
+E("sci-u1-wxdata-front", 1, ["SC10.6.5"], 2, "gen", function () {
   var S = null;
   for (var t = 0; t < 30 && !S; t++) { var cand = s6WxSeries(); if (cand.arc === "front") S = cand; }
   if (!S) S = s6WxSeries();
@@ -838,7 +980,9 @@ E("sci-u1-humidity", 1, ["SC10.6.5"], 2, "var", varset([
   }
 ]), ["Watch the gap between temperature and dewpoint: small gap, saturated air; shrinking gap, condensation coming."]);
 
-E("sci-u1-forecast-reason", 1, ["SC10.6.5", "SC10.6.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key restates the taught forecasting principle (read the approach signals, not persistence); the distractors fail on absolutes (always, automatically, in every case).
+// LEVELBASIS: sci-u1-forecast-reason=recognize the taught approach-signals principle of forecasting (SC10.6.5, SC10.6.4)
+E("sci-u1-forecast-reason", 1, ["SC10.6.5", "SC10.6.4"], 2, "var", varset([
   function () {
     return mcq("A forecaster in St. John's sees: a low southwest of Nova Scotia tracking northeast, pressure at St. John's falling steadily, and winds backing to the southeast and strengthening. The best forecast for the Avalon over the next 24 hours is",
       "increasing cloud and wind with rain arriving, heaviest as the low passes, because the region is entering the low's warm sector and frontal zones",
@@ -859,7 +1003,9 @@ E("sci-u1-forecast-reason", 1, ["SC10.6.5", "SC10.6.4"], 3, "var", varset([
   }
 ]), ["Combine independent clues: pressure tendency, cloud sequence, system track, and what the air behind a front does."]);
 
-E("sci-u1-heatsink-data", 1, ["SC10.6.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Compute the two January-to-July ranges and apply the taught ocean-moderation fingerprint; the mirror option is settled by that one computation.
+// LEVELBASIS: sci-u1-heatsink-data=compute two temperature ranges and apply the taught heat-sink signature (SC10.6.1)
+E("sci-u1-heatsink-data", 1, ["SC10.6.1"], 2, "var", varset([
   function () {
     return mcq("Monthly average temperatures: Town X: January -9 °C, July 21 °C. Town Y: January -1 °C, July 16 °C. Both are at the same latitude. Which conclusion is best supported?",
       "Town Y is coastal and Town X is inland: the ocean narrows Town Y's yearly temperature range (milder winter, cooler summer)",
@@ -894,7 +1040,9 @@ E("sci-u1-cr-climate", 1, ["SC10.6.1", "SC10.6.3"], 2, "var", varset([
   }
 ]));
 
-E("sci-u1-cr-frontpass", 1, ["SC10.6.4", "SC10.6.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written form of the textbook passage signatures: the record given is the canonical cold-front (or warm-front) day, and the explanation restates the taught frontal model; no unfamiliar surface has to be diagnosed.
+// LEVELBASIS: sci-u1-cr-frontpass=identify a front from its canonical passage record and restate the taught model (SC10.6.4, SC10.6.5)
+E("sci-u1-cr-frontpass", 1, ["SC10.6.4", "SC10.6.5"], 2, "var", varset([
   function () {
     return textq("A weather station in Gander records the following over one day. Morning: temperature 15 °C, dewpoint 14 °C, pressure falling steadily, wind from the south at 20 km/h, overcast. Midday: a band of heavy showers with gusts to 60 km/h lasting about an hour. Afternoon: temperature 7 °C, dewpoint 4 °C, pressure rising, wind from the northwest at 30 km/h, skies clearing. (a) What weather feature passed Gander at midday? (b) Give three pieces of recorded evidence that support your answer, and state what each one shows.",
       ["A cold front passed; evidence: the narrow heavy shower band, the sharp temperature drop with dewpoint drop, and the wind shift to the northwest with pressure changing from falling to rising"],
@@ -907,7 +1055,9 @@ E("sci-u1-cr-frontpass", 1, ["SC10.6.4", "SC10.6.5"], 3, "var", varset([
   }
 ]));
 
-E("sci-u1-cr-forecast", 1, ["SC10.6.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The varset splits between a psychrometer chart routine (depression, chart read, humidity on cooling) and a forecast written from the taught trend reading (rising pressure, fair); both are the unit's routines in canonical form.
+// LEVELBASIS: sci-u1-cr-forecast=chart routine and taught trend forecast from station data (SC10.6.5)
+E("sci-u1-cr-forecast", 1, ["SC10.6.5"], 2, "var", varset([
   function () {
     return textq("A station in Corner Brook records four days of data. Day 1: Temp 13 °C, Pressure 1018.2 hPa, Wind 12 km/h SE, Precip 0.0 mm. Day 2: Temp 15 °C, Pressure 1012.6 hPa, Wind 20 km/h S, Precip 0.0 mm. Day 3: Temp 16 °C, Pressure 1005.9 hPa, Wind 30 km/h S, Precip 3.4 mm. Day 4: Temp 14 °C, Pressure 1001.8 hPa, Wind 38 km/h SW, Precip 9.6 mm. Write a forecast for Day 5 and Day 6, and support it with at least three observations from the data.",
       ["A cold front is approaching and should pass on Day 5 with heavy showers and a wind shift to the northwest, followed by colder, clearing weather on Day 6"],
@@ -1151,7 +1301,9 @@ E("sci-u1-stse-explain-build", 1, ["SC10.5.1"], 2, "var", varset([
   }
 ]), ["Descriptions say what happened; explanations say why, in terms of a mechanism."]);
 
-E("sci-u1-stse-explain-judge", 1, ["SC10.5.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught criterion for a scientific explanation (a checkable mechanism, consistency with measurements) recognized in an option list; the distractors are the standard fallacies (authority, popularity, length) and eliminate themselves.
+// LEVELBASIS: sci-u1-stse-explain-judge=recognize the taught testability criterion for explanations (SC10.5.1)
+E("sci-u1-stse-explain-judge", 1, ["SC10.5.1"], 2, "var", varset([
   function () {
     return mcq("Two explanations are offered for a town's increasing number of floods. Explanation A blames the town's growth: pavement and roofs now cover fields that used to absorb rain. Explanation B says the river has 'always flooded and always will.' A scientist would judge A the better explanation mainly because A",
       "names a mechanism that can be checked, for example by comparing runoff before and after the town grew",
@@ -1279,7 +1431,9 @@ E("sci-u1-stse-tech-revises", 1, ["SC10.5.3"], 2, "var", varset([
   }
 ]), ["New instruments often do not just add detail; they show that the old picture was incomplete."]);
 
-E("sci-u1-stse-tech-judge", 1, ["SC10.5.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Each variant is the indicator's own taught point (new measurement technology revises earlier estimates) recognized in a fresh wrapper; the distractors are absolutist or false.
+// LEVELBASIS: sci-u1-stse-tech-judge=recognize that new instruments revise earlier estimates (SC10.5.3)
+E("sci-u1-stse-tech-judge", 1, ["SC10.5.3"], 2, "var", varset([
   function () {
     return mcq("A town's flood records go back 80 years, but a new river gauge with radar rainfall estimates suggests the worst historical flood was probably larger than the records say. The best scientific response is to",
       "revise the estimate of the old flood using the new evidence, and note that older records carry more uncertainty",
@@ -1535,7 +1689,9 @@ E("sci-u1-stse-greenhouse-evidence", 1, ["SC10.5.5"], 2, "var", varset([
   }
 ]), ["The gases trap outgoing heat; the evidence trend is long-term, with weather noise on top."]);
 
-E("sci-u1-stse-new-evidence", 1, ["SC10.5.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Each variant is the taught account of how knowledge evolves (revise on new evidence) recognized; the distractors forbid revision, forbid judgement, or average measurements away.
+// LEVELBASIS: sci-u1-stse-new-evidence=recognize revision on new evidence as the taught norm (SC10.5.5)
+E("sci-u1-stse-new-evidence", 1, ["SC10.5.5"], 2, "var", varset([
   function () {
     return mcq("A coastal community's tide gauge, installed in 1960, showed sea level rising 2 mm per year. Satellite measurements since 1993 show the local rate is now 4 mm per year. The most scientific conclusion is that",
       "the rate of sea level rise has increased, and the earlier figure should be updated using the fuller record",
@@ -1663,7 +1819,9 @@ E("sci-u1-stse-discipline-apply", 1, ["SC10.5.6"], 2, "var", varset([
   }
 ]), ["Follow the water, the air, or the material: the thing studied names the field."]);
 
-E("sci-u1-stse-interdisciplinary-why", 1, ["SC10.5.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Each variant is the taught reason combined fields exist (different methods put to work on a boundary-crossing problem) recognized; the distractors are absurd or false on their face.
+// LEVELBASIS: sci-u1-stse-interdisciplinary-why=recognize the taught rationale for interdisciplinary work (SC10.5.6)
+E("sci-u1-stse-interdisciplinary-why", 1, ["SC10.5.6"], 2, "var", varset([
   function () {
     return mcq("Emerging problems such as ocean acidification increasingly require interdisciplinary teams mainly because",
       "the problems cross the boundaries of single disciplines, so no one field holds all the needed methods and knowledge",

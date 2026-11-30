@@ -814,7 +814,9 @@ E("sci-u1-radiation", 1, ["SC10.6.2"], 1, "var", varset([
 
 /* ---------- SC10.6.3 Heat transfer and currents ---------- */
 
-E("sci-u1-sea-breeze", 1, ["SC10.6.3", "SC10.6.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Each variant runs the unit's canonical sea and land breeze account once (convection driven by specific heat capacity; the chain in order; the night reversal), and the distractors fail on their face (the Moon's gravity, the ocean stops storing heat).
+// LEVELBASIS: sci-u1-sea-breeze=run the taught sea and land breeze mechanism once (SC10.6.3, SC10.6.2)
+E("sci-u1-sea-breeze", 1, ["SC10.6.3", "SC10.6.2"], 2, "var", varset([
   function () {
     return mcq("On a sunny afternoon, a breeze blows from the ocean toward a beach. Put the chain of causes in the correct order: (1) air over the land rises; (2) the land heats faster than the water; (3) cooler ocean air moves in to replace the rising air; (4) the Sun heats land and water equally.",
       "4, then 2, then 1, then 3",
@@ -946,7 +948,9 @@ E("sci-u1-windbelts-calm", 1, ["SC10.6.3"], 2, "gen", function () {
   return q;
 }, ["Calm zones sit where air rises (equator) or sinks (about 30 degrees). Match the letter to its latitude first."]);
 
-E("sci-u1-current-effects", 1, ["SC10.6.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Each variant applies the section's one taught mechanism (air takes on the character of the water it crosses) once, and the distractors carry absolutes (under any conditions, always, at any latitude) that eliminate themselves.
+// LEVELBASIS: sci-u1-current-effects=apply the taught current-to-air mechanism to a stated case (SC10.6.3)
+E("sci-u1-current-effects", 1, ["SC10.6.3"], 2, "var", varset([
   function () {
     return mcq("Suppose the warm Gulf Stream shifted so that it flowed closer to the Nova Scotia and Newfoundland coasts. The most likely change to coastal winters would be",
       "milder temperatures and more moisture available for snow and rain, because the warm current heats and moistens the air above it",
@@ -1058,7 +1062,9 @@ E("sci-u1-front-weather", 1, ["SC10.6.4"], 2, "var", varset([
   }
 ]), ["Picture the boundary's slope: steep (cold front) means narrow and intense; gentle (warm front) means wide and steady."]);
 
-E("sci-u1-front-passage", 1, ["SC10.6.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The instrument sequence is the textbook cold-front passage signature, as the solution itself names it; the student recognizes the canonical pattern rather than diagnosing a fresh one.
+// LEVELBASIS: sci-u1-front-passage=recognize the textbook frontal-passage signature in an instrument sequence (SC10.6.4)
+E("sci-u1-front-passage", 1, ["SC10.6.4"], 2, "var", varset([
   function () {
     return mcq("A station records this sequence over six hours: temperature 16 °C and falling pressure; a brief period of heavy showers; then temperature 8 °C, pressure rising, and winds from the northwest. The best interpretation is that",
       "a cold front passed the station during the showers",
@@ -1312,7 +1318,9 @@ E("sci-u1-wxdata-predict", 1, ["SC10.6.5"], 2, "gen", function () {
     why, { arc: S.arc });
 }, ["Forecast from tendency: what has the pressure been doing, and what story do the wind shifts tell?"]);
 
-E("sci-u1-wxdata-front", 1, ["SC10.6.5"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The five-day table is read for the one taught signature (rain day, wind shift, temperature drop, pressure rise); integrating the columns is the unit's data routine for SC10.6.5, run in its canonical form.
+// LEVELBASIS: sci-u1-wxdata-front=read a data table for the taught frontal-passage signature (SC10.6.5)
+E("sci-u1-wxdata-front", 1, ["SC10.6.5"], 2, "gen", function () {
   var S = null;
   for (var t = 0; t < 30 && !S; t++) { var cand = s6WxSeries(); if (cand.arc === "front") S = cand; }
   if (!S) S = s6WxSeries();
@@ -1386,7 +1394,9 @@ E("sci-u1-humidity", 1, ["SC10.6.5"], 2, "var", varset([
   }
 ]), ["Watch the gap between temperature and dewpoint: small gap, saturated air; shrinking gap, condensation coming."]);
 
-E("sci-u1-forecast-reason", 1, ["SC10.6.5", "SC10.6.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key restates the taught forecasting principle (read the approach signals, not persistence); the distractors fail on absolutes (always, automatically, in every case).
+// LEVELBASIS: sci-u1-forecast-reason=recognize the taught approach-signals principle of forecasting (SC10.6.5, SC10.6.4)
+E("sci-u1-forecast-reason", 1, ["SC10.6.5", "SC10.6.4"], 2, "var", varset([
   function () {
     return mcq("A forecaster in St. John's sees: a low southwest of Nova Scotia tracking northeast, pressure at St. John's falling steadily, and winds backing to the southeast and strengthening. The best forecast for the Avalon over the next 24 hours is",
       "increasing cloud and wind with rain arriving, heaviest as the low passes, because the region is entering the low's warm sector and frontal zones",
@@ -1407,7 +1417,9 @@ E("sci-u1-forecast-reason", 1, ["SC10.6.5", "SC10.6.4"], 3, "var", varset([
   }
 ]), ["Combine independent clues: pressure tendency, cloud sequence, system track, and what the air behind a front does."]);
 
-E("sci-u1-heatsink-data", 1, ["SC10.6.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Compute the two January-to-July ranges and apply the taught ocean-moderation fingerprint; the mirror option is settled by that one computation.
+// LEVELBASIS: sci-u1-heatsink-data=compute two temperature ranges and apply the taught heat-sink signature (SC10.6.1)
+E("sci-u1-heatsink-data", 1, ["SC10.6.1"], 2, "var", varset([
   function () {
     return mcq("Monthly average temperatures: Town X: January -9 °C, July 21 °C. Town Y: January -1 °C, July 16 °C. Both are at the same latitude. Which conclusion is best supported?",
       "Town Y is coastal and Town X is inland: the ocean narrows Town Y's yearly temperature range (milder winter, cooler summer)",
@@ -1442,7 +1454,9 @@ E("sci-u1-cr-climate", 1, ["SC10.6.1", "SC10.6.3"], 2, "var", varset([
   }
 ]));
 
-E("sci-u1-cr-frontpass", 1, ["SC10.6.4", "SC10.6.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written form of the textbook passage signatures: the record given is the canonical cold-front (or warm-front) day, and the explanation restates the taught frontal model; no unfamiliar surface has to be diagnosed.
+// LEVELBASIS: sci-u1-cr-frontpass=identify a front from its canonical passage record and restate the taught model (SC10.6.4, SC10.6.5)
+E("sci-u1-cr-frontpass", 1, ["SC10.6.4", "SC10.6.5"], 2, "var", varset([
   function () {
     return textq("A weather station in Gander records the following over one day. Morning: temperature 15 °C, dewpoint 14 °C, pressure falling steadily, wind from the south at 20 km/h, overcast. Midday: a band of heavy showers with gusts to 60 km/h lasting about an hour. Afternoon: temperature 7 °C, dewpoint 4 °C, pressure rising, wind from the northwest at 30 km/h, skies clearing. (a) What weather feature passed Gander at midday? (b) Give three pieces of recorded evidence that support your answer, and state what each one shows.",
       ["A cold front passed; evidence: the narrow heavy shower band, the sharp temperature drop with dewpoint drop, and the wind shift to the northwest with pressure changing from falling to rising"],
@@ -1455,7 +1469,9 @@ E("sci-u1-cr-frontpass", 1, ["SC10.6.4", "SC10.6.5"], 3, "var", varset([
   }
 ]));
 
-E("sci-u1-cr-forecast", 1, ["SC10.6.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The varset splits between a psychrometer chart routine (depression, chart read, humidity on cooling) and a forecast written from the taught trend reading (rising pressure, fair); both are the unit's routines in canonical form.
+// LEVELBASIS: sci-u1-cr-forecast=chart routine and taught trend forecast from station data (SC10.6.5)
+E("sci-u1-cr-forecast", 1, ["SC10.6.5"], 2, "var", varset([
   function () {
     return textq("A station in Corner Brook records four days of data. Day 1: Temp 13 °C, Pressure 1018.2 hPa, Wind 12 km/h SE, Precip 0.0 mm. Day 2: Temp 15 °C, Pressure 1012.6 hPa, Wind 20 km/h S, Precip 0.0 mm. Day 3: Temp 16 °C, Pressure 1005.9 hPa, Wind 30 km/h S, Precip 3.4 mm. Day 4: Temp 14 °C, Pressure 1001.8 hPa, Wind 38 km/h SW, Precip 9.6 mm. Write a forecast for Day 5 and Day 6, and support it with at least three observations from the data.",
       ["A cold front is approaching and should pass on Day 5 with heavy showers and a wind shift to the northwest, followed by colder, clearing weather on Day 6"],
@@ -1699,7 +1715,9 @@ E("sci-u1-stse-explain-build", 1, ["SC10.5.1"], 2, "var", varset([
   }
 ]), ["Descriptions say what happened; explanations say why, in terms of a mechanism."]);
 
-E("sci-u1-stse-explain-judge", 1, ["SC10.5.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught criterion for a scientific explanation (a checkable mechanism, consistency with measurements) recognized in an option list; the distractors are the standard fallacies (authority, popularity, length) and eliminate themselves.
+// LEVELBASIS: sci-u1-stse-explain-judge=recognize the taught testability criterion for explanations (SC10.5.1)
+E("sci-u1-stse-explain-judge", 1, ["SC10.5.1"], 2, "var", varset([
   function () {
     return mcq("Two explanations are offered for a town's increasing number of floods. Explanation A blames the town's growth: pavement and roofs now cover fields that used to absorb rain. Explanation B says the river has 'always flooded and always will.' A scientist would judge A the better explanation mainly because A",
       "names a mechanism that can be checked, for example by comparing runoff before and after the town grew",
@@ -1827,7 +1845,9 @@ E("sci-u1-stse-tech-revises", 1, ["SC10.5.3"], 2, "var", varset([
   }
 ]), ["New instruments often do not just add detail; they show that the old picture was incomplete."]);
 
-E("sci-u1-stse-tech-judge", 1, ["SC10.5.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Each variant is the indicator's own taught point (new measurement technology revises earlier estimates) recognized in a fresh wrapper; the distractors are absolutist or false.
+// LEVELBASIS: sci-u1-stse-tech-judge=recognize that new instruments revise earlier estimates (SC10.5.3)
+E("sci-u1-stse-tech-judge", 1, ["SC10.5.3"], 2, "var", varset([
   function () {
     return mcq("A town's flood records go back 80 years, but a new river gauge with radar rainfall estimates suggests the worst historical flood was probably larger than the records say. The best scientific response is to",
       "revise the estimate of the old flood using the new evidence, and note that older records carry more uncertainty",
@@ -2083,7 +2103,9 @@ E("sci-u1-stse-greenhouse-evidence", 1, ["SC10.5.5"], 2, "var", varset([
   }
 ]), ["The gases trap outgoing heat; the evidence trend is long-term, with weather noise on top."]);
 
-E("sci-u1-stse-new-evidence", 1, ["SC10.5.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Each variant is the taught account of how knowledge evolves (revise on new evidence) recognized; the distractors forbid revision, forbid judgement, or average measurements away.
+// LEVELBASIS: sci-u1-stse-new-evidence=recognize revision on new evidence as the taught norm (SC10.5.5)
+E("sci-u1-stse-new-evidence", 1, ["SC10.5.5"], 2, "var", varset([
   function () {
     return mcq("A coastal community's tide gauge, installed in 1960, showed sea level rising 2 mm per year. Satellite measurements since 1993 show the local rate is now 4 mm per year. The most scientific conclusion is that",
       "the rate of sea level rise has increased, and the earlier figure should be updated using the fuller record",
@@ -2211,7 +2233,9 @@ E("sci-u1-stse-discipline-apply", 1, ["SC10.5.6"], 2, "var", varset([
   }
 ]), ["Follow the water, the air, or the material: the thing studied names the field."]);
 
-E("sci-u1-stse-interdisciplinary-why", 1, ["SC10.5.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Each variant is the taught reason combined fields exist (different methods put to work on a boundary-crossing problem) recognized; the distractors are absurd or false on their face.
+// LEVELBASIS: sci-u1-stse-interdisciplinary-why=recognize the taught rationale for interdisciplinary work (SC10.5.6)
+E("sci-u1-stse-interdisciplinary-why", 1, ["SC10.5.6"], 2, "var", varset([
   function () {
     return mcq("Emerging problems such as ocean acidification increasingly require interdisciplinary teams mainly because",
       "the problems cross the boundaries of single disciplines, so no one field holds all the needed methods and knowledge",
@@ -2676,7 +2700,9 @@ E("sci-u1-map-conditions", 1, ["SC10.6.5"], 2, "gen", function () {
   return s6mDraw(["cyclone", "coldonly", "high"], ["precip", "wind", "first"]);
 }, ["Compare the station plots. Precipitation goes with a filled-in circle and a temperature almost equal to the dewpoint; wind strength is read from the barbs, and the tightest isobars sit near the low centre."]);
 
-E("sci-u1-map-predict", 1, ["SC10.6.4", "SC10.6.5"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem states the community's position relative to the front and its plotted temperature and wind, so the map's deciding facts are handed over in words; the answer is the taught frontal-passage (or high-pressure) pattern recognized for that position.
+// LEVELBASIS: sci-u1-map-predict=read the taught frontal-passage pattern for a stated map position (SC10.6.4, SC10.6.5)
+E("sci-u1-map-predict", 1, ["SC10.6.4", "SC10.6.5"], 2, "gen", function () {
   return s6mDraw(["cyclone", "coldonly", "high"], ["predict"]);
 }, ["First work out which side of the front the community is on now. Then picture the air mass that replaces its air as the front passes, and what that does to its temperature, wind and sky."]);
 
@@ -2723,7 +2749,9 @@ function s6mAirmassDraw(view) {
   return q;
 }
 
-E("sci-u1-cr-airmass", 1, ["SC10.6.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The student applies the taught air-mass criteria (temperature, dewpoint spread, wind origin) to two station plots and cites them; the evidence required is the criteria themselves, run in their standard direction.
+// LEVELBASIS: sci-u1-cr-airmass=classify air masses from station-plot evidence against the taught criteria (SC10.6.4)
+E("sci-u1-cr-airmass", 1, ["SC10.6.4"], 2, "var", varset([
   function () { return s6mAirmassDraw("island"); },
   function () { return s6mAirmassDraw("labrador"); },
   function () { return s6mAirmassDraw("full"); }
@@ -3128,7 +3156,9 @@ E("sci-u2-balance-cr", 2, ["SC10.8.2"], 2, "gen", function () {
     { eq: full, idx: idx, key: key });
 }, ["Balance metals first, then nonmetals, then hydrogen and oxygen. Check by counting every atom on both sides."]);
 
-E("sci-u2-eq-atoms", 2, ["SC10.8.2"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. One cued counting step: the stem names the element and the side, and multiplying subscripts by coefficients and adding finishes the item. Difficulty is not demand.
+// LEVELBASIS: sci-u2-eq-atoms=count one element's atoms on one side of a balanced equation (SC10.8.2)
+E("sci-u2-eq-atoms", 2, ["SC10.8.2"], 1, "gen", function () {
   var d = s6balDraw(S6_REACTIONS_SD.concat(S6_REACTIONS_CR));
   var species = d.rx.r.concat(d.rx.p);
   var els = {};
@@ -3511,7 +3541,9 @@ E("sci-u2-neut-apps", 2, ["SC10.8.5"], 2, "var", varset([
   }
 ]), ["Every application is the same reaction in different clothes: acid plus base, chosen to oppose the problem's character."]);
 
-E("sci-u2-neut-reason", 2, ["SC10.8.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Each variant runs the taught neutralization account once (carbonate spends the acid; salt plus water; the hundredfold pH step), and the distractors are false on their face.
+// LEVELBASIS: sci-u2-neut-reason=run the taught neutralization mechanism on a stated case (SC10.8.5)
+E("sci-u2-neut-reason", 2, ["SC10.8.5"], 2, "var", varset([
   function () {
     return mcq("Acid rain (pH about 4.5) falls on a limestone lake bed and the lake's pH stays near 6.5, while a nearby granite-bed lake falls to pH 5.0. The limestone lake is protected because",
       "the carbonate in the limestone neutralizes incoming acid, consuming hydrogen ions before they can lower the lake's pH much",
@@ -3603,7 +3635,9 @@ E("sci-u2-rate-scenarios", 2, ["SC10.8.6"], 2, "gen", function () {
   return mcq(it.setup + " " + it.ask, it.key, it.dis, it.why, { setup: it.setup.slice(0, 40) });
 }, ["Name the factor first (temperature, surface area, concentration, catalyst, light, nature), then tell the collision story."]);
 
-E("sci-u2-rates-curve", 2, ["SC10.8.6"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught readings of the canonical gas-volume curves: slope is rate, the shared plateau is the same reactant exhausted; the conditions variant combines the three taught factors against the slope.
+// LEVELBASIS: sci-u2-rates-curve=read rate curves by slope and plateau (SC10.8.6)
+E("sci-u2-rates-curve", 2, ["SC10.8.6"], 2, "gen", function () {
   var specs = [
     { name: "crushed solid, concentrated acid, warm", k: 3.4 },
     { name: "crushed solid, dilute acid, warm", k: 2.2 },
@@ -3638,7 +3672,9 @@ E("sci-u2-rates-curve", 2, ["SC10.8.6"], 3, "gen", function () {
   return q;
 }, ["Steepness is speed on a product-versus-time graph. The plateau height is the total amount, set by how much reactant you started with."]);
 
-E("sci-u2-catalyst-curve", 2, ["SC10.8.6"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught reading of the canonical catalyst energy diagram: lower hump, endpoints unchanged; both variants restate that one reading.
+// LEVELBASIS: sci-u2-catalyst-curve=read the catalyst energy diagram's taught features (SC10.8.6)
+E("sci-u2-catalyst-curve", 2, ["SC10.8.6"], 2, "gen", function () {
   var w = 380, h = 240, x0 = 50, y0 = 200, x1 = 350, y1 = 30;
   function X(f) { return x0 + (x1 - x0) * f; }
   function Y(v) { return y0 - (y0 - y1) * (v / 100); }
@@ -3671,7 +3707,9 @@ E("sci-u2-catalyst-curve", 2, ["SC10.8.6"], 3, "gen", function () {
   return q;
 }, ["On an energy diagram, compare the hump (activation energy) and the endpoints (overall change). A catalyst moves only the hump."]);
 
-E("sci-u2-rates-experiment", 2, ["SC10.8.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The enzyme variant is the taught denaturation account; the comparison variant is the taught fair-test routine (one variable at a time) applied to three stated trials.
+// LEVELBASIS: sci-u2-rates-experiment=taught denaturation account and fair-test comparison (SC10.8.6)
+E("sci-u2-rates-experiment", 2, ["SC10.8.6"], 2, "var", varset([
   function () {
     return mcq("A student times how long magnesium ribbon takes to disappear in acid. In Trial 1 the acid is at 20 °C; in Trial 2 at 40 °C; in Trial 3 at 40 °C but the ribbon is cut into small pieces. Which comparison isolates the effect of surface area alone?",
       "Trial 2 versus Trial 3: same temperature and acid, only the ribbon's form changes",
@@ -3751,7 +3789,9 @@ E("sci-u2-cr-naming", 2, ["SC10.8.1"], 2, "var", varset([
   }
 ]), ["Formulas are written with the cross-over of charges, in lowest terms, with brackets around repeated polyatomic groups."]);
 
-E("sci-u2-cr-balance", 2, ["SC10.8.2", "SC10.8.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Balance, classify, and state conservation: the unit's taught routine chain for SC10.8.2 and SC10.8.3, each step the named performance.
+// LEVELBASIS: sci-u2-cr-balance=balance, classify and verify conservation (SC10.8.2, SC10.8.3)
+E("sci-u2-cr-balance", 2, ["SC10.8.2", "SC10.8.3"], 2, "var", varset([
   function () {
     return textq("Balancing and classifying (3 marks)\nConsider the unbalanced equation: ___ C3H8 + ___ O2 → ___ CO2 + ___ H2O (propane burning in a barbecue).\n(a) Balance the equation. (1)\n(b) Classify the reaction type and state the evidence. (1)\n(c) Explain, in terms of atoms, why the balanced equation obeys the law of conservation of mass. (1)", ["(a) C3H8 + 5 O2 → 3 CO2 + 4 H2O."], 
       "(a) C3H8 + 5 O2 → 3 CO2 + 4 H2O. (b) Combustion: a fuel reacts with oxygen to produce carbon dioxide and water (it is also an exothermic reaction releasing heat and light). (c) Counting atoms: left side C 3, H 8, O 10; right side C 3, H 8, O 6 + 4 = 10. Identical atom counts on both sides mean nothing is created or destroyed, only rearranged, so the total mass is unchanged.", 
@@ -3764,7 +3804,9 @@ E("sci-u2-cr-balance", 2, ["SC10.8.2", "SC10.8.3"], 3, "var", varset([
   }
 ]), ["Balance by changing coefficients only, never subscripts. Classification evidence comes from the pattern of reactants and products."]);
 
-E("sci-u2-cr-rates", 2, ["SC10.8.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Name the taught rate factors and explain them with the taught collision story, or run the taught fair-test investigation routine; both variants are canonical.
+// LEVELBASIS: sci-u2-cr-rates=apply the taught rate factors and collision story in context (SC10.8.6)
+E("sci-u2-cr-rates", 2, ["SC10.8.6"], 2, "var", varset([
   function () {
     return textq("Reaction rates investigation (3 marks)\nA group investigates how temperature affects the reaction of marble chips (calcium carbonate) with hydrochloric acid, which produces carbon dioxide gas.\n(a) State the factor being changed, and two variables that must be kept the same for a fair test. (1)\n(b) Describe one way to measure the rate of this reaction. (1)\n(c) Using collision theory, explain why the warm acid reacts faster than the cold acid. (1)", ["(a) Changed: temperature of the acid."], 
       "(a) Changed: temperature of the acid. Kept the same (any two): mass and size of marble chips, volume and concentration of acid, same apparatus and timing method. (b) Measure the volume of CO2 collected in a gas syringe over time (or the mass lost on a balance as gas escapes), and compare how much forms in the first minute. (c) In warm acid the particles move faster: they collide with the marble surface more often, and a greater fraction of collisions carry at least the activation energy, so more collisions per second succeed in reacting.", 
@@ -3797,7 +3839,9 @@ E("sci-u2-cr-nomenclature", 2, ["SC10.7.2"], 2, "var", varset([
   }
 ]), ["A systematic name is an address: one substance, one name, findable everywhere."]);
 
-E("sci-u2-cr-neutral", 2, ["SC10.8.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Write the word equation and run the taught neutralization mechanism (ions removed, fizzing as evidence, indicator check) in a household wrapper; every part is the section's routine.
+// LEVELBASIS: sci-u2-cr-neutral=word equation plus the taught neutralization mechanism in context (SC10.8.5)
+E("sci-u2-cr-neutral", 2, ["SC10.8.5"], 2, "var", varset([
   function () {
     return textq("Neutralizing an acid spill (4 marks)\nA technician spills dilute hydrochloric acid on a bench and adds sodium bicarbonate (baking soda) a little at a time. The mixture fizzes until the fizzing stops.\n(a) Write the word equation for the reaction. (1)\n(b) Explain, in terms of ions, what happens to the hydrogen ions during the reaction. (1)\n(c) Explain why the fizzing is a useful sign, and what its stopping tells the technician. (1)\n(d) The cleaned area is tested with universal indicator and reads pH 7. State what the indicator would show if too much acid remained, and what should be done. (1)", ["(a) Hydrochloric acid + sodium bicarbonate → sodium chloride + water + carbon dioxide."],
       "(a) Hydrochloric acid + sodium bicarbonate → sodium chloride + water + carbon dioxide. (b) The hydrogen ions from the acid react with the bicarbonate ions to form water and carbon dioxide: the H+ ions are removed from the solution, so the acidity falls toward neutral. (c) The fizzing is carbon dioxide forming, visible evidence that neutralization is still happening; when it stops, added bicarbonate finds no acid left to react with, so enough has been added. (d) It would show an acid colour (red to orange, pH below 7); add more bicarbonate a little at a time and retest until the reading is neutral.",
@@ -3939,7 +3983,9 @@ E("sci-u2-states", 2, ["SC10.8.2"], 1, "var", varset([
   }
 ]), ["State symbols: (s) solid, (l) liquid, (g) gas, (aq) dissolved in water."]);
 
-E("sci-u2-acid-rain", 2, ["SC10.8.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The same buffering account as sci-u2-neut-reason, recognized in the provincial setting; the distractors are false on their face.
+// LEVELBASIS: sci-u2-acid-rain=recognize the taught buffering account for acid rain (SC10.8.5)
+E("sci-u2-acid-rain", 2, ["SC10.8.5"], 2, "var", varset([
   function () {
     return mcq("Acid rain forms when sulfur dioxide and nitrogen oxides from burning fossil fuels react with water in the atmosphere to make sulfuric and nitric acids. In Newfoundland and Labrador the damage is worse than the emissions alone would suggest because",
       "much of the province's bedrock is granite with little carbonate, so soils and lakes have almost no natural base to neutralize the incoming acid",
@@ -4085,7 +4131,9 @@ E("sci-u2-stse-hazard-symbols", 2, ["SC10.7.1"], 2, "var", varset([
   }
 ]), ["The symbols are a safety language: they warn before a substance is used, not after."]);
 
-E("sci-u2-stse-integral-judge", 2, ["SC10.7.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the one science-based statement; the distractors rest on absolutes (always unsafe in every town, always wrong) or on non-science grounds the stem itself excludes.
+// LEVELBASIS: sci-u2-stse-integral-judge=recognize the science-based argument among non-science distractors (SC10.7.1)
+E("sci-u2-stse-integral-judge", 2, ["SC10.7.1"], 2, "var", varset([
   function () {
     return mcq("A town debates closing its water treatment plant and pumping untreated lake water instead. The strongest science-based argument against the proposal is that",
       "treatment uses chemical processes to remove or kill what makes water unsafe, and untreated water carries disease and contaminants",
@@ -4213,7 +4261,9 @@ E("sci-u2-stse-one-name", 2, ["SC10.7.2"], 2, "var", varset([
   }
 ]), ["One substance, one name, everywhere: that is what makes records, trade, and treatment safe."]);
 
-E("sci-u2-stse-nomenclature-case", 2, ["SC10.7.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Each variant turns on the one taught point (systematic names carry composition; muriatic acid is hydrochloric acid) recognized in a wrapper; the distractors fail on absolutes or absurdity.
+// LEVELBASIS: sci-u2-stse-nomenclature-case=recognize the taught point of systematic nomenclature (SC10.7.2)
+E("sci-u2-stse-nomenclature-case", 2, ["SC10.7.2"], 2, "var", varset([
   function () {
     return mcq("A lab technician finds two old bottles labelled 'muriatic acid' and 'hydrochloric acid' and treats them as different chemicals, doubling an order. The error happened because",
       "one substance carried both a trivial and a systematic name, and the technician did not recognize them as the same",
@@ -4320,7 +4370,9 @@ E("sci-u2-stse-ph-control", 2, ["SC10.7.3"], 2, "var", varset([
   }
 ]), ["Holding a pH is neutralization in small doses: counter the drift, in the right direction."]);
 
-E("sci-u2-stse-oven-cleaner", 2, ["SC10.7.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The guide's own household neutralization example: a weak acid tames a basic residue; one distractor inverts acid and base and the rest are false.
+// LEVELBASIS: sci-u2-stse-oven-cleaner=the taught weak-acid neutralization of a basic residue (SC10.7.3)
+E("sci-u2-stse-oven-cleaner", 2, ["SC10.7.3"], 2, "var", varset([
   function () {
     return mcq("An oven cleaner has a pH of 13. After cleaning, the oven's inside is wiped with vinegar (acetic acid). The vinegar improves the result because it",
       "neutralizes the strongly basic cleaner left on the surface, bringing residues toward a safer pH",
@@ -4341,7 +4393,9 @@ E("sci-u2-stse-oven-cleaner", 2, ["SC10.7.3"], 3, "var", varset([
   }
 ]), ["Start from the pH: 13 is strongly basic, so the wipe-down must supply the opposite, gently."]);
 
-E("sci-u2-stse-antacid-equation", 2, ["SC10.7.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. Each variant is finished by one recalled fact read off the delivered equation: carbon dioxide sits on the product side, or calcium's 2+ charge needs two chloride ions. No procedure is carried out.
+// LEVELBASIS: sci-u2-stse-antacid-equation=read one fact off a given equation: product gas, or charge balance (SC10.7.3)
+E("sci-u2-stse-antacid-equation", 2, ["SC10.7.3"], 1, "var", varset([
   function () {
     return mcq("An antacid's active ingredient reacts as CaCO3(s) + 2HCl(aq) → CaCl2(aq) + H2O(l) + CO2(g). In the stomach, this reaction relieves heartburn because",
       "the carbonate consumes hydrogen ions from the stomach acid, producing water and carbon dioxide",
@@ -4671,7 +4725,9 @@ E("sci-u3-dist-disp", 3, ["SC10.8.8"], 2, "gen", function () {
   return q3;
 }, ["Distance counts the path; displacement measures the gap between start and finish, direction included."]);
 
-E("sci-u3-avgvelocity", 3, ["SC10.8.8"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Total displacement over total time for two legs, with the standard traps (average speed, averaging the leg velocities) as distractors; the taught two-step routine for SC10.8.8.
+// LEVELBASIS: sci-u3-avgvelocity=two-leg average velocity from total displacement and time (SC10.8.8)
+E("sci-u3-avgvelocity", 3, ["SC10.8.8"], 2, "gen", function () {
   var legs = [
     { d: 300, t: 60, dir: 1 }, { d: 100, t: 50, dir: -1 }
   ];
@@ -4772,7 +4828,9 @@ E("sci-u3-dt-match", 3, ["SC10.8.9"], 2, "gen", function () {
   return q;
 }, ["Read three things separately: intercept is the start, slope is the velocity, flat means stopped."]);
 
-E("sci-u3-dt-slope", 3, ["SC10.8.9"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. The stem names the move (velocity from the slope) and prints both marked points' coordinates; one application of rise over run finishes the item, and the figure carries nothing the stem has not already given.
+// LEVELBASIS: sci-u3-dt-slope=one slope computation from two coordinates printed in the stem (SC10.8.9)
+E("sci-u3-dt-slope", 3, ["SC10.8.9"], 1, "gen", function () {
   var v = s6pick([1.5, 2.0, 2.5, 4.0, 5.0]);
   var t1 = s6pick([4, 5, 6]);
   var t2 = t1 + s6pick([8, 10, 12]);
@@ -4897,7 +4955,9 @@ E("sci-u3-inst-avg", 3, ["SC10.8.10"], 2, "var", varset([
    keys, and both could be dealt onto one paper. Every (a, t0) pair
    gives a different position, so stating it makes each draw's prompt
    distinct. */
-E("sci-u3-dt-instant", 3, ["SC10.8.10"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The tangent is drawn and its slope must be read from the graph; the distractors are the taught wrong turns (whole-graph average, d over t at the point). A genuine simple-graph read, Webb DOK 2.
+// LEVELBASIS: sci-u3-dt-instant=read instantaneous velocity as the tangent's slope (SC10.8.10)
+E("sci-u3-dt-instant", 3, ["SC10.8.10"], 2, "gen", function () {
   var a = s6pick([0.40, 0.50, 0.60, 0.80]);
   var t0 = s6pick([4, 6]);
   var T = 10;
@@ -4964,7 +5024,9 @@ E("sci-u3-vt-read", 3, ["SC10.8.11"], 2, "gen", function () {
   return q;
 }, ["On a velocity-time graph, the height is the velocity itself: read it before you compute anything."]);
 
-E("sci-u3-vt-area", 3, ["SC10.8.11"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem describes the graph's three sections in words; splitting the area into triangle, rectangle, triangle and adding is the taught area routine, at three steps.
+// LEVELBASIS: sci-u3-vt-area=displacement as the area under a velocity-time graph, in three shapes (SC10.8.11)
+E("sci-u3-vt-area", 3, ["SC10.8.11"], 2, "gen", function () {
   var fig = s6vtGraph(s6vtBase());
   var q = mcq("Using the velocity-time graph of the scooter trip (velocity rises 0 to 6 m/s over 5 s, stays 6 m/s for 5 s, then falls to 0 over 3 s), the total displacement is",
     "54 m", ["78 m", "39 m", "93 m"],
@@ -4974,7 +5036,9 @@ E("sci-u3-vt-area", 3, ["SC10.8.11"], 3, "gen", function () {
   return q;
 }, ["Area under a velocity-time graph is displacement: cut it into triangles and rectangles."]);
 
-E("sci-u3-vt-accel", 3, ["SC10.8.11", "SC10.8.12"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. One slope read from the graph for one section, sign included; the options announce their own methods, so the student recognizes the sound one rather than assembling a path.
+// LEVELBASIS: sci-u3-vt-accel=acceleration as one section's slope on a velocity-time graph (SC10.8.11, SC10.8.12)
+E("sci-u3-vt-accel", 3, ["SC10.8.11", "SC10.8.12"], 2, "gen", function () {
   var fig = s6vtGraph(s6vtBase());
   var mode = s6pick(["up", "down"]);
   var q;
@@ -5112,7 +5176,9 @@ E("sci-u3-cr-trip", 3, ["SC10.8.8"], 2, "var", varset([
   }
 ]), ["Show the formula, the substitution and the unit in every part; direction is part of any displacement or velocity answer."]);
 
-E("sci-u3-cr-dtgraph", 3, ["SC10.8.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Describe the sections, compute two slopes, take total displacement over total time: the taught position-time routine in written form.
+// LEVELBASIS: sci-u3-cr-dtgraph=position-time graph routine: sections, slopes, average velocity (SC10.8.9)
+E("sci-u3-cr-dtgraph", 3, ["SC10.8.9"], 2, "var", varset([
   function () {
     var segs = [
       { from: 0, to: 20, dur: 10 },
@@ -5139,7 +5205,9 @@ E("sci-u3-cr-dtgraph", 3, ["SC10.8.9"], 3, "var", varset([
   }
 ]), ["Slope calculations earn the marks: show the two points you used and keep the direction sign."]);
 
-E("sci-u3-cr-vtgraph", 3, ["SC10.8.11", "SC10.8.12"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Area for displacement, slope for acceleration, and the taught reason the area is needed: the velocity-time routine in written form.
+// LEVELBASIS: sci-u3-cr-vtgraph=velocity-time graph routine: area, slope, why area (SC10.8.11, SC10.8.12)
+E("sci-u3-cr-vtgraph", 3, ["SC10.8.11", "SC10.8.12"], 2, "var", varset([
   function () {
     var segs = [
       { from: 0, to: 8, dur: 4 },
@@ -5222,7 +5290,9 @@ E("sci-u3-accel-plain", 3, ["SC10.8.12"], 1, "var", varset([
   }
 ]), ["Big acceleration means velocity changing fast, not velocity being big."]);
 
-E("sci-u3-round-trip", 3, ["SC10.8.8"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Total distance over total time with the two leg times computed first; the naive average of the speeds is the standard taught trap.
+// LEVELBASIS: sci-u3-round-trip=round-trip average speed from the two leg times (SC10.8.8)
+E("sci-u3-round-trip", 3, ["SC10.8.8"], 2, "gen", function () {
   var combos = [[10, 6], [12, 8], [8, 4], [15, 10], [9, 6]];
   var c = s6pick(combos);
   var vOut = c[0], vBack = c[1];
@@ -5310,7 +5380,9 @@ E("sci-u3-cr-delivery-trip", 3, ["SC10.8.11", "SC10.8.12"], 2, "var", varset([
    2 (4 marks, Level 2). SME-flagged for the
    specialist pass. */
 
-E("sci-u3-cr-two-leg-journey", 3, ["SC10.8.8", "SC10.8.10"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Four chained taught computations (add the legs, Pythagoras, average speed, average velocity with direction); length is not demand, and the hardest step is itself a taught procedure.
+// LEVELBASIS: sci-u3-cr-two-leg-journey=chained distance, displacement and average quantities for two legs (SC10.8.8, SC10.8.10)
+E("sci-u3-cr-two-leg-journey", 3, ["SC10.8.8", "SC10.8.10"], 2, "var", varset([
   function () {
     return textq("A two-leg cycling trip (4 marks)\nA cyclist rides 300 m east in 60 s, turns, and then rides 400 m north in 90 s.\n(a) Calculate the total distance travelled. (1)\n(b) Calculate the magnitude of the cyclist's displacement for the whole trip. (1)\n(c) Calculate the cyclist's average speed for the whole trip. (1)\n(d) Calculate the magnitude of the cyclist's average velocity, and state how its direction is set. (1)",
       ["(a) 700 m. (b) 500 m. (c) 4.67 m/s. (d) 3.33 m/s."],
@@ -5554,7 +5626,9 @@ E("sci-u4-nitrogen", 4, ["SC10.10.3"], 2, "var", varset([
   }
 ]), ["Nitrogen's problem is access: fixation opens the door, denitrification closes the loop."]);
 
-E("sci-u4-cycle-reason", 4, ["SC10.10.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Each variant is the section's taught carbon-cycle account (store and pump; peat as slowed decay) recognized; the distractors are false on their face.
+// LEVELBASIS: sci-u4-cycle-reason=recognize the taught carbon store and flux accounts (SC10.10.3)
+E("sci-u4-cycle-reason", 4, ["SC10.10.3"], 2, "var", varset([
   function () {
     return mcq("Cutting down a forest and burning the wood affects the carbon cycle in two ways that both raise atmospheric carbon dioxide. The two ways are",
       "combustion releases the trees' stored carbon at once, and removing the trees ends their photosynthesis, so less carbon dioxide is drawn back out",
@@ -5615,7 +5689,9 @@ E("sci-u4-soil-ph", 4, ["SC10.10.4"], 2, "var", varset([
 
 /* ---------- SC10.10.5 Bioaccumulation ---------- */
 
-E("sci-u4-bioaccum-table", 4, ["SC10.10.5"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The typical deals run the taught biomagnification account or compound the printed table's times-ten pattern; one minority variant asks for a concentration the stem's own table prints, which is read off, not analysed.
+// LEVELBASIS: sci-u4-bioaccum-table=biomagnification account and the times-ten pattern in a printed chain (SC10.10.5)
+E("sci-u4-bioaccum-table", 4, ["SC10.10.5"], 2, "gen", function () {
   var base = s6pick([0.002, 0.005, 0.01, 0.02]);
   var factor = 10;
   var levels = ["Water fleas (zooplankton)", "Capelin (small fish)", "Cod (larger fish)", "Harbour seal"];
@@ -5790,7 +5866,9 @@ E("sci-u4-biodiversity", 4, ["SC10.10.8"], 2, "var", varset([
   }
 ]), ["Diversity is insurance; succession is rebuilding, and it is secondary whenever the soil survives."]);
 
-E("sci-u4-external", 4, ["SC10.10.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Each variant is the taught population-balance account (removals beyond replacement; an invader released from its checks) recognized; the distractors are single-cause absurdities.
+// LEVELBASIS: sci-u4-external=recognize the taught population-balance accounts (SC10.10.6)
+E("sci-u4-external", 4, ["SC10.10.6"], 2, "var", varset([
   function () {
     return mcq("The European green crab, an invasive species, has spread into Placentia Bay and other local waters, where it digs up eelgrass beds and eats juvenile shellfish. Its success as an invader is best explained by",
       "arriving without its natural predators and diseases, in an environment with food and habitat it can exploit, so its population grows unchecked",
@@ -5853,7 +5931,9 @@ E("sci-u4-cr-cycle", 4, ["SC10.10.3"], 2, "var", varset([
   }
 ]), ["For cycle questions, name the store, the process on each arrow, and what speeds it up or slows it down."]);
 
-E("sci-u4-cr-bioaccum", 4, ["SC10.10.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Compute the factor from stated concentrations and restate the taught persistence mechanism and its lesson; the written form of the section's canonical account.
+// LEVELBASIS: sci-u4-cr-bioaccum=magnification factor plus the taught persistence mechanism (SC10.10.5)
+E("sci-u4-cr-bioaccum", 4, ["SC10.10.5"], 2, "var", varset([
   function () {
     return textq("Mercury in a northern food chain (3 marks)\nMercury entering a lake is converted by bacteria into methylmercury, which is stored in body fat and not excreted. Measurements in one lake: phytoplankton 0.004 ppm; zooplankton 0.04 ppm; small fish 0.4 ppm; lake trout (a top predator) 4 ppm.\n(a) By what factor does the concentration increase from phytoplankton to lake trout? Show your reasoning. (1)\n(b) Explain why the trout, and not the phytoplankton, ends up with a dangerous concentration even though the water itself tests at a barely measurable level. (1)\n(c) A public health advisory recommends limiting meals of large lake trout for pregnant people and young children, but sets no limit on small fish from the same lake. Use the data to justify the different advice. (1)", ["(a) 4 / 0.004 = 1000: a thousandfold increase, built from three trophic transfers of about x10 each."], 
       "(a) 4 / 0.004 = 1000: a thousandfold increase, built from three trophic transfers of about x10 each. (b) The chemical persists: each organism keeps what it eats, and a trout eats many small fish over years of life, each carrying the burden of the zooplankton and phytoplankton beneath them. Concentration compounds up the chain, so the top consumer collects the whole lake's worth in its own tissues. (c) The small fish sit at 0.4 ppm, one tenth of the trout's 4 ppm and far below it in total dose per meal; risk follows concentration, and the most vulnerable (developing nervous systems) get the strictest advice where the concentration is highest.", 
@@ -5866,7 +5946,9 @@ E("sci-u4-cr-bioaccum", 4, ["SC10.10.5"], 3, "var", varset([
   }
 ]), ["Risk lives at the top of the chain: concentration, persistence and position together decide it."]);
 
-E("sci-u4-cr-scene", 4, ["SC10.10.1", "SC10.10.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Classify scene elements biotic or abiotic, name a competition and its type, recognize the growth pattern: the unit's classification routines applied to a described scene.
+// LEVELBASIS: sci-u4-cr-scene=classify scene elements and interactions by the taught categories (SC10.10.1, SC10.10.2)
+E("sci-u4-cr-scene", 4, ["SC10.10.1", "SC10.10.2"], 2, "var", varset([
   function () {
     var q = textq("Reading an ecosystem scene (3 marks)\nThe illustration shows a forest clearing in late spring: snowshoe hares graze on new grass and low shrubs while a lynx watches from the treeline. Rain has pooled in a shallow hollow; spruce and birch ring the clearing, and fallen leaves cover the ground under the trees.\n(a) From the scene, identify one biotic factor and one abiotic factor. (1)\n(b) Give one example of competition that could occur in this scene, and state whether it is interspecific or intraspecific competition. (1)\n(c) The hare population in the clearing has grown at the same level for several years, with births balanced by deaths and predation. Is this population in equilibrium or in exponential growth? Explain your answer in one or two sentences. (1)", ["(a) Biotic (any one): hares, lynx, grass, shrubs, spruce, birch."],
       "(a) Biotic (any one): hares, lynx, grass, shrubs, spruce, birch. Abiotic (any one): the rainwater pooled in the hollow, sunlight, the soil beneath the fallen leaves. (b) Any one, correctly classified: hares competing with each other for grass or shrubs (intraspecific, same species); grass and shrubs competing for sunlight, water and space (interspecific, different species). (c) Equilibrium: the population size is steady because gains (births) are balanced by losses (deaths, including predation), the pattern of a population at or near carrying capacity. Exponential growth would show the population climbing at an ever-increasing rate with no balancing losses.",
@@ -6129,7 +6211,9 @@ E("sci-u4-cr-pesticide-chain", 4, ["SC10.10.5"], 2, "var", varset([
    2 (3 marks, Level 2). SME-flagged for the
    specialist pass. */
 
-E("sci-u4-cr-energy-transfer", 4, ["SC10.10.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two applications of the ten percent law and the taught account of where the rest goes; the canonical computation for SC10.10.2.
+// LEVELBASIS: sci-u4-cr-energy-transfer=two steps of the ten percent law plus the taught loss account (SC10.10.2)
+E("sci-u4-cr-energy-transfer", 4, ["SC10.10.2"], 2, "var", varset([
   function () {
     return textq("Energy reaching the third trophic level (2 marks)\nIn a grassland food chain, the producers capture 50 000 kJ of energy. Grasshoppers (first trophic level consumers, the second trophic level) feed on the producers, and shrews (the third trophic level) feed on the grasshoppers.\n(a) Using the ten percent law, calculate the energy that reaches the third trophic level. Show your steps. (1)\n(b) Explain where the rest of the energy goes, and why this limits the size of top-consumer populations. (1)",
       ["(a) 500 kJ reaches the third trophic level."],
@@ -6181,4 +6265,4 @@ window.__BANK_BIMODAL={"sci-u1-airmass-id":"a","sci-u1-airmass-source":"b","sci-
    the entry's level under the adopted criteria card, shown in
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
-window.__BANK_LEVELBASIS={};
+window.__BANK_LEVELBASIS={"sci-u1-cr-airmass":"classify air masses from station-plot evidence against the taught criteria (SC10.6.4)","sci-u1-cr-forecast":"chart routine and taught trend forecast from station data (SC10.6.5)","sci-u1-cr-frontpass":"identify a front from its canonical passage record and restate the taught model (SC10.6.4, SC10.6.5)","sci-u1-current-effects":"apply the taught current-to-air mechanism to a stated case (SC10.6.3)","sci-u1-forecast-reason":"recognize the taught approach-signals principle of forecasting (SC10.6.5, SC10.6.4)","sci-u1-front-passage":"recognize the textbook frontal-passage signature in an instrument sequence (SC10.6.4)","sci-u1-heatsink-data":"compute two temperature ranges and apply the taught heat-sink signature (SC10.6.1)","sci-u1-map-predict":"read the taught frontal-passage pattern for a stated map position (SC10.6.4, SC10.6.5)","sci-u1-sea-breeze":"run the taught sea and land breeze mechanism once (SC10.6.3, SC10.6.2)","sci-u1-stse-explain-judge":"recognize the taught testability criterion for explanations (SC10.5.1)","sci-u1-stse-interdisciplinary-why":"recognize the taught rationale for interdisciplinary work (SC10.5.6)","sci-u1-stse-new-evidence":"recognize revision on new evidence as the taught norm (SC10.5.5)","sci-u1-stse-tech-judge":"recognize that new instruments revise earlier estimates (SC10.5.3)","sci-u1-wxdata-front":"read a data table for the taught frontal-passage signature (SC10.6.5)","sci-u2-acid-rain":"recognize the taught buffering account for acid rain (SC10.8.5)","sci-u2-catalyst-curve":"read the catalyst energy diagram's taught features (SC10.8.6)","sci-u2-cr-balance":"balance, classify and verify conservation (SC10.8.2, SC10.8.3)","sci-u2-cr-neutral":"word equation plus the taught neutralization mechanism in context (SC10.8.5)","sci-u2-cr-rates":"apply the taught rate factors and collision story in context (SC10.8.6)","sci-u2-eq-atoms":"count one element's atoms on one side of a balanced equation (SC10.8.2)","sci-u2-neut-reason":"run the taught neutralization mechanism on a stated case (SC10.8.5)","sci-u2-rates-curve":"read rate curves by slope and plateau (SC10.8.6)","sci-u2-rates-experiment":"taught denaturation account and fair-test comparison (SC10.8.6)","sci-u2-stse-antacid-equation":"read one fact off a given equation: product gas, or charge balance (SC10.7.3)","sci-u2-stse-integral-judge":"recognize the science-based argument among non-science distractors (SC10.7.1)","sci-u2-stse-nomenclature-case":"recognize the taught point of systematic nomenclature (SC10.7.2)","sci-u2-stse-oven-cleaner":"the taught weak-acid neutralization of a basic residue (SC10.7.3)","sci-u3-avgvelocity":"two-leg average velocity from total displacement and time (SC10.8.8)","sci-u3-cr-dtgraph":"position-time graph routine: sections, slopes, average velocity (SC10.8.9)","sci-u3-cr-two-leg-journey":"chained distance, displacement and average quantities for two legs (SC10.8.8, SC10.8.10)","sci-u3-cr-vtgraph":"velocity-time graph routine: area, slope, why area (SC10.8.11, SC10.8.12)","sci-u3-dt-instant":"read instantaneous velocity as the tangent's slope (SC10.8.10)","sci-u3-dt-slope":"one slope computation from two coordinates printed in the stem (SC10.8.9)","sci-u3-round-trip":"round-trip average speed from the two leg times (SC10.8.8)","sci-u3-vt-accel":"acceleration as one section's slope on a velocity-time graph (SC10.8.11, SC10.8.12)","sci-u3-vt-area":"displacement as the area under a velocity-time graph, in three shapes (SC10.8.11)","sci-u4-bioaccum-table":"biomagnification account and the times-ten pattern in a printed chain (SC10.10.5)","sci-u4-cr-bioaccum":"magnification factor plus the taught persistence mechanism (SC10.10.5)","sci-u4-cr-energy-transfer":"two steps of the ten percent law plus the taught loss account (SC10.10.2)","sci-u4-cr-scene":"classify scene elements and interactions by the taught categories (SC10.10.1, SC10.10.2)","sci-u4-cycle-reason":"recognize the taught carbon store and flux accounts (SC10.10.3)","sci-u4-external":"recognize the taught population-balance accounts (SC10.10.6)"};
