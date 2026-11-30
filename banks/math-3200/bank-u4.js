@@ -8,12 +8,16 @@
 // CRMARKS: u4-circle-point-reasoning=3
 // CRMARKS: u4-coterminal=1
 // CRMARKS: u4-deg-to-rad=1
+// CRMARKS: u4-domain-check-solution=4
+// CRMARKS: u4-equation-from-solutions=4
 // CRMARKS: u4-exact-special=1
+// CRMARKS: u4-exactly-one-solution=4
 // CRMARKS: u4-one-radian=1
 // CRMARKS: u4-other-ratios=2
 // CRMARKS: u4-point-ratios-angle=2
 // CRMARKS: u4-rad-to-deg=1
 // CRMARKS: u4-repair-solution-cr=3
+// CRMARKS: u4-sector-all-pairs=3
 // CRMARKS: u4-sketch-standard-position=1
 // CRMARKS: u4-solve-equation-approx=2
 // CRMARKS: u4-solve-equation-exact=2
@@ -30,7 +34,10 @@
 /* ================= Unit 4: Trigonometry and the Unit Circle ================= */
 /* ================= Unit 4: Trigonometry and the Unit Circle =================
    Helpers are prefixed u4; the only other top-level statements are E(...) calls.
-   21 entries: L1 10, L2 7, L3 4. Codes: MA3200.7.1 to 7.19, 7.34 to 7.37. */
+   25 entries: L1 10, L2 10, L3 5. Codes: MA3200.7.1 to 7.19, 7.34 to 7.37.
+   The November 25, 2026 audit left one Level 3 entry (u4-error-analysis,
+   selected response); the Route 2 pilot of November 29, 2026 added the
+   four written Level 3 entries at the end of this file. */
 
 function u4gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
 
@@ -170,6 +177,7 @@ function u4twoStr(kind, v) { /* exact string for twice a special ratio value */
 }
 
 /* ---- 7.1, 7.4: read a standard-position sketch (degrees, then radians as k pi) ---- */
+// LEVELBASIS: u4-sketch-standard-position=direct recall
 E("u4-sketch-standard-position", 4, ["7.1", "7.4"], 1, "gen", function () {
   var fig, q;
   if (Math.random() < 0.5) {
@@ -195,6 +203,7 @@ E("u4-sketch-standard-position", 4, ["7.1", "7.4"], 1, "gen", function () {
 });
 
 /* ---- 7.2, 7.3: one radian and the degree-radian relationship ---- */
+// LEVELBASIS: u4-one-radian=direct recall
 E("u4-one-radian", 4, ["7.2", "7.3"], 1, "var", varset([
   function () {
     return mcq("An angle measures exactly 1 radian. To the nearest tenth of a degree, its measure is",
@@ -224,6 +233,7 @@ E("u4-one-radian", 4, ["7.2", "7.3"], 1, "var", varset([
 ]));
 
 /* ---- 7.5: degrees to radians (exact for special angles, decimal otherwise) ---- */
+// LEVELBASIS: u4-deg-to-rad=one cued step
 E("u4-deg-to-rad", 4, ["7.5"], 1, "gen", function () {
   if (Math.random() < 0.55) {
     var d = pick([15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, 195, 210, 225, 240, 255, 270, 285, 300, 315, 330, 345]);
@@ -244,6 +254,7 @@ E("u4-deg-to-rad", 4, ["7.5"], 1, "gen", function () {
 });
 
 /* ---- 7.6: radians to degrees (exact for special angles, decimal otherwise) ---- */
+// LEVELBASIS: u4-rad-to-deg=one cued step
 E("u4-rad-to-deg", 4, ["7.6"], 1, "gen", function () {
   if (Math.random() < 0.55) {
     var d = pick([15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, 195, 210, 225, 240, 255, 270, 285, 300, 315, 330, 345]);
@@ -263,6 +274,7 @@ E("u4-rad-to-deg", 4, ["7.6"], 1, "gen", function () {
 });
 
 /* ---- 7.7, 7.8: coterminal angles and their general form ---- */
+// LEVELBASIS: u4-coterminal=one cued step
 E("u4-coterminal", 4, ["7.7", "7.8"], 1, "gen", function () {
   var mode = pick(["find", "find", "form"]);
   if (mode === "find") {
@@ -306,6 +318,7 @@ E("u4-coterminal", 4, ["7.7", "7.8"], 1, "gen", function () {
 });
 
 /* ---- 7.9: arc length a = r(theta), solved for each of the three quantities ---- */
+// LEVELBASIS: u4-arc-length=one cued step
 E("u4-arc-length", 4, ["7.9"], 1, "gen", function () {
   var mode = pick(["a", "a", "r", "t", "deg"]);
   if (mode === "a") {
@@ -338,6 +351,7 @@ E("u4-arc-length", 4, ["7.9"], 1, "gen", function () {
 });
 
 /* ---- 7.10, 7.11: the equation of a circle centred at the origin ---- */
+// LEVELBASIS: u4-circle-equation=direct recall
 E("u4-circle-equation", 4, ["7.10", "7.11"], 1, "gen", function () {
   var mode = pick(["r", "diam", "fromEq", "point", "sqrt"]);
   if (mode === "r") {
@@ -377,6 +391,7 @@ E("u4-circle-equation", 4, ["7.10", "7.11"], 1, "gen", function () {
 });
 
 /* ---- 7.12, 7.17: a point on the terminal arm (find a ratio, or find the angle) ---- */
+// LEVELBASIS: u4-point-ratios-angle=taught procedure, multi-step
 E("u4-point-ratios-angle", 4, ["7.12", "7.17"], 2, "gen", function () {
   var trip = pick([[3, 4, 5], [4, 3, 5], [5, 12, 13], [12, 5, 13], [8, 15, 17], [15, 8, 17], [7, 24, 25], [24, 7, 25], [20, 21, 29], [9, 40, 41]]);
   var sc = pick([1, 1, 2]), quad = ri(1, 4);
@@ -408,6 +423,7 @@ E("u4-point-ratios-angle", 4, ["7.12", "7.17"], 2, "gen", function () {
 });
 
 /* ---- 7.13: approximate value of a ratio (calculator work, 3 decimal places) ---- */
+// LEVELBASIS: u4-approx-ratio=one cued step
 E("u4-approx-ratio", 4, ["7.13"], 1, "gen", function () {
   var kind = pick(["sin", "cos", "tan"]);
   if (Math.random() < 0.5) {
@@ -430,6 +446,7 @@ E("u4-approx-ratio", 4, ["7.13"], 1, "gen", function () {
 });
 
 /* ---- 7.14: exact value of a ratio at a special angle ---- */
+// LEVELBASIS: u4-exact-special=direct recall
 E("u4-exact-special", 4, ["7.14"], 1, "gen", function () {
   var kind = pick(u4KINDS), d = pick(u4DEGS), ex = u4exact(kind, d);
   while (!ex) { d = pick(u4DEGS); ex = u4exact(kind, d); }
@@ -452,6 +469,7 @@ E("u4-exact-special", 4, ["7.14"], 1, "gen", function () {
 });
 
 /* ---- 7.16: angles in a domain from a given ratio value, quadrant specified ---- */
+// LEVELBASIS: u4-angle-from-ratio=recognition test
 E("u4-angle-from-ratio", 4, ["7.16"], 1, "gen", function () {
   var kind = pick(["sin", "cos", "tan"]);
   var signs = { sin: [1, 1, -1, -1], cos: [1, -1, -1, 1], tan: [1, -1, 1, -1] };
@@ -479,6 +497,7 @@ E("u4-angle-from-ratio", 4, ["7.16"], 1, "gen", function () {
 });
 
 /* ---- 7.18: the other ratios from one given ratio in a specified domain ---- */
+// LEVELBASIS: u4-other-ratios=taught procedure, multi-step
 E("u4-other-ratios", 4, ["7.18"], 2, "gen", function () {
   var trip = pick([[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [20, 21, 29], [9, 40, 41]]);
   var quad = ri(1, 4);
@@ -502,6 +521,7 @@ E("u4-other-ratios", 4, ["7.18"], 2, "gen", function () {
 });
 
 /* ---- 7.19, 7.15: problems in the standard-position and unit-circle setting, each with its diagram ---- */
+// LEVELBASIS: u4-ratio-problem=taught procedure, multi-step
 E("u4-ratio-problem", 4, ["7.19", "7.15"], 2, "gen", function () {
   var QN = ["I", "II", "III", "IV"];
   var DEFS = { sin: "\\frac{y}{r}", cos: "\\frac{x}{r}", tan: "\\frac{y}{x}", csc: "\\frac{r}{y}", sec: "\\frac{r}{x}", cot: "\\frac{x}{y}" };
@@ -627,6 +647,7 @@ E("u4-ratio-problem", 4, ["7.19", "7.15"], 2, "gen", function () {
 });
 
 /* ---- 7.34, 7.36: solve a trigonometric equation exactly; verify a solution ---- */
+// LEVELBASIS: u4-solve-equation-exact=taught procedure, multi-step
 E("u4-solve-equation-exact", 4, ["7.34", "7.36"], 2, "gen", function () {
   var kind = pick(["sin", "cos", "tan"]);
   var refPool = kind === "cos" ? [30, 45, 60, 90] : [0, 30, 45, 60];
@@ -662,6 +683,7 @@ E("u4-solve-equation-exact", 4, ["7.34", "7.36"], 2, "gen", function () {
 });
 
 /* ---- 7.35: approximate solutions of a trigonometric equation ---- */
+// LEVELBASIS: u4-solve-equation-approx=taught procedure, multi-step
 E("u4-solve-equation-approx", 4, ["7.35"], 2, "gen", function () {
   var kind = pick(["sin", "cos", "tan"]);
   var v = ri(12, 96) / 100 * pick([1, -1]);
@@ -685,6 +707,7 @@ E("u4-solve-equation-approx", 4, ["7.35"], 2, "gen", function () {
 });
 
 /* ---- 7.37: identify and correct errors in a worked solution ---- */
+// LEVELBASIS: u4-error-analysis=judgement test
 E("u4-error-analysis", 4, ["7.37"], 3, "var", varset([
   function () {
     return mcq("A student solves the equation \\(\\sin\\theta = \\frac{1}{2}\\) for \\(0 \\le \\theta < 2\\pi\\) and writes only \\(\\theta = \\frac{\\pi}{6}\\). What is the error in this solution?",
@@ -725,7 +748,8 @@ E("u4-error-analysis", 4, ["7.37"], 3, "var", varset([
 ]));
 
 /* ---- 7.10, 7.12: combine a circle equation with a quadrant and one coordinate ---- */
-E("u4-circle-point-reasoning", 4, ["7.10", "7.12"], 3, "gen", function () {
+// LEVELBASIS: u4-circle-point-reasoning=taught procedure, multi-step
+E("u4-circle-point-reasoning", 4, ["7.10", "7.12"], 2, "gen", function () {
   var trip = pick([[5, 3, 4], [13, 5, 12], [17, 8, 15], [25, 7, 24], [29, 20, 21], [41, 9, 40], [15, 9, 12], [10, 6, 8], [20, 12, 16]]);
   var R = trip[0], a = trip[1], b = trip[2];
   var quad = ri(1, 4);
@@ -746,7 +770,8 @@ E("u4-circle-point-reasoning", 4, ["7.10", "7.12"], 3, "gen", function () {
 });
 
 /* ---- 7.9, 7.3: compare arcs, transferring between degrees and radians ---- */
-E("u4-arc-compare", 4, ["7.9", "7.3"], 3, "gen", function () {
+// LEVELBASIS: u4-arc-compare=taught procedure, multi-step
+E("u4-arc-compare", 4, ["7.9", "7.3"], 2, "gen", function () {
   if (Math.random() < 0.5) {
     var thA = ri(7, 26) / 10, degB = ri(35, 160), radB = degB * Math.PI / 180;
     while (Math.abs(thA - radB) < 0.12) { degB = ri(35, 160); radB = degB * Math.PI / 180; }
@@ -768,7 +793,8 @@ E("u4-arc-compare", 4, ["7.9", "7.3"], 3, "gen", function () {
 });
 
 /* ---------- Unit-test pool fix, Nov 9, 2026: one Level 3 CR entry (3 marks, opens the 6 pick with the existing 3-mark entry) and one Level 2 CR entry (3 marks, makes the 9-mark remainder reachable). ---------- */
-E("u4-repair-solution-cr",4,["7.37"],3,"var",varset([
+// LEVELBASIS: u4-repair-solution-cr=recognition test
+E("u4-repair-solution-cr",4,["7.37"],2,"var",varset([
   function(){
     return mcq("A student solves \\(\\sin x = \\frac{1}{2}\\) for \\(0 \\leq x < 2\\pi\\) and stops after writing \\(x = \\frac{\\pi}{6}\\), the value returned by the inverse sine key. What is the <b>complete</b> solution?",
       "\\(\\{\\frac{\\pi}{6}, \\frac{5\\pi}{6}\\}\\)",
@@ -807,6 +833,7 @@ E("u4-repair-solution-cr",4,["7.37"],3,"var",varset([
   }
 ]));
 /* Math span fix (Nov 21, 2026): bold answer restatements in this file's solutions moved outside the TeX spans (a tag inside a span defeats KaTeX auto-render and shows raw TeX); guarded by tests/gate-mathspan.js. */
+// LEVELBASIS: u4-angle-measures-cr=taught procedure, multi-step
 E("u4-angle-measures-cr",4,["7.16"],2,"var",varset([
   function(){
     var ref=Math.asin(3/5), ans=Math.PI+ref;
@@ -884,6 +911,7 @@ function u4nrSurd(n, d, b) { /* (n / d) * sqrt(b) as a KaTeX body, n and d posit
 }
 
 /* ---- 7.14: Numerical Response code from the parts of an exact value ---- */
+// LEVELBASIS: u4-nr-exact-code=taught procedure, multi-step
 E("u4-nr-exact-code", 4, ["7.14"], 2, "gen", function () {
   var rad = Math.random() < 0.5;
   function angS(d) { return rad ? u4radS(d) : d + "^\\circ"; }
@@ -923,4 +951,238 @@ E("u4-nr-exact-code", 4, ["7.14"], 2, "gen", function () {
     code, 0.4,
     "Work out each ratio exactly: \\(" + termStr(T1) + " = " + termVal(T1) + "\\) and \\(" + termStr(T2) + " = " + termVal(T2) + "\\). Combine them: \\[ " + expr + " = " + valStr + " \\] So in the form \\(\\frac{a\\sqrt{b}}{c}\\), \\(a = " + A + "\\), \\(b = " + b + "\\) and \\(c = " + C + "\\). Recorded in that order, \\(a\\), then \\(b\\), then \\(c\\), the code is <b>" + code + "</b>.",
     { form: "abc", terms: [{ k: T1.k, d: T1.d, c: T1.c }, { k: T2.k, d: T2.d, c: T2.c }], sgn: sgn, rad: rad, a: A, b: b, c: C });
+});
+
+/* ================= Route 2 pilot, November 29, 2026 =================
+   Four written Level 3 entries built under the criteria card from
+   Route-2-Pilot-Sketches-Math-3200-Unit-4-2026-11-29.md. The
+   November 25, 2026 level audit left Unit 4 with one Level 3 entry
+   (u4-error-analysis, selected response) and no written Level 3
+   stock; these four are written only and carry no BIMODAL
+   registration, so none of them can be stripped into Section A. */
+
+function u4radEnd(deg) { /* endpoint radian string: 0 stays 0 and 360 is written 2 pi */
+  if (deg === 0) return "0";
+  if (deg === 360) return "2\\pi";
+  return u4radS(deg);
+}
+
+function u4plainRad(deg) { /* radian measure of a special degree in plain text, e.g. 5pi/6 */
+  return u4radS(deg).replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, "$1/$2").replace(/\\pi/g, "pi");
+}
+
+function u4plainVal(v) { /* plain-text form of a special ratio value, e.g. sqrt(3)/2 */
+  var tab = [[0, "0"], [0.5, "1/2"], [0.7071, "sqrt(2)/2"], [0.866, "sqrt(3)/2"], [1, "1"], [0.5774, "sqrt(3)/3"], [1.4142, "sqrt(2)"], [1.7321, "sqrt(3)"]];
+  for (var i = 0; i < tab.length; i++) if (Math.abs(Math.abs(v) - tab[i][0]) < 0.01) return (v < 0 ? "-" : "") + tab[i][1];
+  return String(Math.round(v * 1000) / 1000);
+}
+
+function u4solsOf(kind, v) { /* every special degree in [0, 360) whose ratio value is v */
+  var out = [];
+  for (var i = 0; i < u4DEGS.length; i++) if (Math.abs(u4ratioVal(kind, u4DEGS[i]) - v) < 1e-9) out.push(u4DEGS[i]);
+  return out;
+}
+
+/* Route 2 pilot, November 29, 2026: reverse construction. The student
+   is handed the solution set and must recover the equation, or show
+   that no equation of the given form has exactly that solution set.
+   The pair is classified by brute force over the special angles at
+   deal time, so a dealt pair is a sine, cosine or tangent pair
+   uniquely, or genuinely impossible; the ambiguous pair {0, pi},
+   which is both a sine and a tangent solution set, can never deal. */
+// LEVELBASIS: u4-equation-from-solutions=path test
+E("u4-equation-from-solutions", 4, ["7.34", "7.16"], 3, "gen", function () {
+  function partner(kind, a) { if (kind === "sin") return (180 - a + 360) % 360; if (kind === "cos") return (360 - a) % 360; return (a + 180) % 360; }
+  var cls = pick(["sin", "sin", "cos", "cos", "tan", "tan", "none"]);
+  var a = 0, b = 0, fam = null, tries = 0;
+  while (tries++ < 500) {
+    if (cls === "sin") { a = pick([30, 45, 60, 120, 135, 150, 210, 225, 240, 300, 315, 330]); b = partner("sin", a); }
+    else if (cls === "cos") { a = pick([30, 45, 60, 90, 120, 135, 150, 210, 225, 240, 270, 300, 315, 330]); b = partner("cos", a); }
+    else if (cls === "tan") { a = pick([30, 45, 60, 120, 135, 150, 210, 225, 240, 300, 315, 330]); b = partner("tan", a); }
+    else { a = pick(u4DEGS); b = pick(u4DEGS); }
+    if (a === b) continue;
+    if (a > b) { var t = a; a = b; b = t; }
+    var match = [];
+    ["sin", "cos", "tan"].forEach(function (r) { var s = u4solsOf(r, u4ratioVal(r, a)); if (s.length === 2 && s[0] === a && s[1] === b) match.push(r); });
+    if (cls === "none") { if (match.length === 0) { fam = null; break; } }
+    else if (match.length === 1 && match[0] === cls) { fam = cls; break; }
+  }
+  var A = u4radS(a), B = u4radS(b);
+  function pairLine(r) {
+    var p = partner(r, a);
+    if (r === "tan" && (a === 90 || a === 270)) return "tangent is undefined at \\(\\theta = " + A + "\\) itself, so no tangent equation has \\(" + A + "\\) as a solution";
+    var s = "\\(" + r + "\\) pairs \\(" + A + "\\) with \\(" + u4radS(p) + "\\)";
+    if (p === a) s += ", so \\(" + A + "\\) would be the only solution";
+    else if (p === b) s += ", which is the second given solution";
+    else s += ", not with \\(" + B + "\\)";
+    return s;
+  }
+  var lines = "By symmetry, the second solution is forced once the first is fixed: " + pairLine("sin") + "; " + pairLine("cos") + "; " + pairLine("tan") + ".";
+  var prompt = "An equation of the form \\(\\sin\\theta = k\\), \\(\\cos\\theta = k\\) or \\(\\tan\\theta = k\\) has, for \\(0 \\le \\theta < 2\\pi\\), exactly the solutions \\(\\theta = " + A + "\\) and \\(\\theta = " + B + "\\), and no others. (a) Determine which ratio and which value of \\(k\\) produce exactly these solutions, and write the equation. If no equation of this form has exactly these solutions, state this instead. (b) Explain how you know that every ratio you did not choose in part (a) is ruled out. Record your answer to part (a) in the answer box in plain text, in the form ratio = value (for example, tan = 1 or sin = sqrt(3)/2), or record: no such equation. Your explanation is marked from your written work.";
+  if (fam) {
+    var kv = u4exact(fam, a), kStr = kv.s;
+    var sol = lines + " Only \\(" + fam + "\\) pairs the two given solutions, so the ratio is \\(" + fam + "\\) and \\(k = \\" + fam + " " + A + " = " + kStr + "\\) (the same value at \\(" + B + "\\)). The equation is <b>\\(\\" + fam + "\\theta = " + kStr + "\\)</b>. <b>Marking points (4 marks):</b> 2 marks for part (a), the correct ratio and value of \\(k\\); 2 marks for part (b), ruling out each of the other two ratios with its symmetry partner for \\(" + A + "\\).";
+    return textq(prompt, [fam + " = " + u4plainVal(kv.v), fam + "θ = " + u4plainVal(kv.v)], sol, { cls: fam, a: a, b: b, k: kv.v });
+  }
+  var sol2 = lines + " None of the three partners is \\(" + B + "\\), so no equation of the given form has exactly these two solutions: any such equation with \\(" + A + "\\) as a solution is forced to take the matching partner as its second solution. <b>There is no such equation</b>. <b>Marking points (4 marks):</b> 2 marks for part (a), the correct statement that no such equation exists; 2 marks for part (b), the partner value for each of the three ratios, none of which is \\(" + B + "\\).";
+  return textq(prompt, ["no such equation", "no equation", "none exists"], sol2, { cls: "none", a: a, b: b, k: null });
+});
+
+/* Route 2 pilot, November 29, 2026: family analysis. Twelve
+   hand-authored (ratio, domain, count) cases, each verified against
+   an analytic solution counter at build time; the rotation changes
+   the structure of the answer (isolated endpoint values, every k,
+   no k, or the exterior of the ratio's range), never just the
+   numbers. Endpoint inclusion is load-bearing in several cases. */
+// LEVELBASIS: u4-exactly-one-solution=judgement test
+E("u4-exactly-one-solution", 4, ["7.34", "7.16"], 3, "gen", function () {
+  var CASES = [
+    { ratio: "cos", lo: 0, hi: 360, loC: true, hiC: false, count: 1, kLo: -1, kHi: 1, ans: "endpoints", exc: [[1, [0]], [-1, [180]]],
+      bText: "The equation \\(\\cos\\theta = k\\) picks out the points on the unit circle with x-coordinate \\(k\\). For \\(-1 < k < 1\\) the vertical line \\(x = k\\) cuts the circle at two points, one above and one below the x-axis, giving two solutions. At \\(k = 1\\) the line is tangent to the circle at \\((1, 0)\\): the only solution in the domain is \\(\\theta = 0\\), since \\(2\\pi\\) is excluded. At \\(k = -1\\) the line is tangent at \\((-1, 0)\\): the only solution is \\(\\theta = \\pi\\)." },
+    { ratio: "sin", lo: 0, hi: 360, loC: true, hiC: false, count: 1, kLo: -1, kHi: 1, ans: "endpoints", exc: [[1, [90]], [-1, [270]]],
+      bText: "The equation \\(\\sin\\theta = k\\) picks out the points on the unit circle with y-coordinate \\(k\\). For \\(-1 < k < 1\\) the horizontal line \\(y = k\\) cuts the circle at two points, giving two solutions. At \\(k = 1\\) the line is tangent to the circle at \\((0, 1)\\): the only solution is \\(\\theta = \\frac{\\pi}{2}\\). At \\(k = -1\\) the line is tangent at \\((0, -1)\\): the only solution is \\(\\theta = \\frac{3\\pi}{2}\\)." },
+    { ratio: "tan", lo: 0, hi: 360, loC: true, hiC: false, count: 1, anyK: true, ans: "none", exc: [],
+      bText: "Tangent has period \\(\\pi\\), so on an interval of length \\(2\\pi\\) every value of the tangent is taken exactly twice, once in \\([0, \\pi)\\) and once in \\([\\pi, 2\\pi)\\). Every \\(k\\) therefore gives exactly two solutions, and no \\(k\\) gives exactly one." },
+    { ratio: "cos", lo: 0, hi: 180, loC: true, hiC: true, count: 1, kLo: -1, kHi: 1, ans: "all", exc: [],
+      bText: "On \\([0, \\pi]\\) the terminal arm sweeps the upper half of the unit circle exactly once, so each x-coordinate in \\([-1, 1]\\) is taken at exactly one angle. Every \\(k\\) in \\([-1, 1]\\) gives exactly one solution." },
+    { ratio: "sin", lo: 0, hi: 180, loC: true, hiC: true, count: 1, kLo: -1, kHi: 1, ans: "top", exc: [[1, [90]]],
+      bText: "On \\([0, \\pi]\\), \\(\\sin\\theta \\ge 0\\). For \\(0 \\le k < 1\\) the horizontal line \\(y = k\\) cuts the upper half of the circle at two points (at \\(k = 0\\) these are the two endpoints, \\(\\theta = 0\\) and \\(\\theta = \\pi\\)), giving two solutions, and negative \\(k\\) gives no solution. Only at \\(k = 1\\) is the line tangent, at \\((0, 1)\\), giving the single solution \\(\\theta = \\frac{\\pi}{2}\\)." },
+    { ratio: "tan", lo: 0, hi: 180, loC: true, hiC: false, count: 1, anyK: true, ans: "all", exc: [],
+      bText: "On \\([0, \\pi)\\), tangent increases from \\(0\\) through every positive value on \\([0, \\frac{\\pi}{2})\\) and rises from every negative value up to \\(0\\) on \\((\\frac{\\pi}{2}, \\pi)\\), so each real value is taken exactly once. Every real \\(k\\) gives exactly one solution." },
+    { ratio: "cos", lo: 180, hi: 360, loC: true, hiC: true, count: 1, kLo: -1, kHi: 1, ans: "all", exc: [[-1, [180]], [1, [360]]],
+      bText: "On \\([\\pi, 2\\pi]\\) the terminal arm sweeps the lower half of the unit circle exactly once, with cosine rising from \\(-1\\) to \\(1\\), so each x-coordinate in \\([-1, 1]\\) is taken at exactly one angle: the second point where the line \\(x = k\\) meets the full circle lies in the upper half, outside the domain. Every \\(k\\) in \\([-1, 1]\\) gives exactly one solution, and the endpoint values occur because the domain is closed, in particular \\(k = 1\\) is reached at \\(\\theta = 2\\pi\\)." },
+    { ratio: "sin", lo: 0, hi: 360, loC: true, hiC: false, count: 0, kLo: -2, kHi: 2, ans: "outside", exc: [],
+      bText: "Sine takes only the values in \\([-1, 1]\\). For \\(|k| \\le 1\\) there is always at least one angle in the domain with \\(\\sin\\theta = k\\), while for \\(|k| > 1\\) the horizontal line \\(y = k\\) misses the unit circle entirely, so the equation has no solution." },
+    { ratio: "cos", lo: 0, hi: 360, loC: true, hiC: false, count: 0, kLo: -2, kHi: 2, ans: "outside", exc: [],
+      bText: "Cosine takes only the values in \\([-1, 1]\\). For \\(|k| \\le 1\\) there is always at least one angle in the domain with \\(\\cos\\theta = k\\), while for \\(|k| > 1\\) the vertical line \\(x = k\\) misses the unit circle entirely, so the equation has no solution." },
+    { ratio: "tan", lo: 0, hi: 360, loC: true, hiC: false, count: 0, anyK: true, ans: "none", exc: [],
+      bText: "Tangent takes every real value; on this domain it takes each value twice. There is no value of \\(k\\) for which the equation has no solution." },
+    { ratio: "sin", lo: 180, hi: 360, loC: true, hiC: true, count: 1, kLo: -1, kHi: 1, ans: "bottom", exc: [[-1, [270]]],
+      bText: "On \\([\\pi, 2\\pi]\\), \\(\\sin\\theta \\le 0\\). For \\(-1 < k < 0\\) the horizontal line \\(y = k\\) cuts the lower half of the circle at two points; at \\(k = 0\\) it meets the circle at both endpoints, \\(\\theta = \\pi\\) and \\(\\theta = 2\\pi\\); positive \\(k\\) gives no solution. Only at \\(k = -1\\) is the line tangent, at \\((0, -1)\\), giving the single solution \\(\\theta = \\frac{3\\pi}{2}\\)." },
+    { ratio: "cos", lo: 0, hi: 360, loC: true, hiC: true, count: 1, kLo: -1, kHi: 1, ans: "bottom", exc: [[-1, [180]]],
+      bText: "For \\(-1 < k < 1\\) the vertical line \\(x = k\\) cuts the circle at two points, giving two solutions. At \\(k = -1\\) the line is tangent at \\((-1, 0)\\): the only solution is \\(\\theta = \\pi\\). At \\(k = 1\\) the point is \\((1, 0)\\), reached at both \\(\\theta = 0\\) and \\(\\theta = 2\\pi\\), and the closed domain includes both endpoints, so \\(k = 1\\) gives two solutions, not one." }
+  ];
+  var C = pick(CASES);
+  function ansText() {
+    if (C.ans === "endpoints") return "\\(k = 1\\) and \\(k = -1\\)";
+    if (C.ans === "top") return "\\(k = 1\\)";
+    if (C.ans === "bottom") return "\\(k = -1\\)";
+    if (C.ans === "all") return C.anyK ? "every real \\(k\\)" : "every \\(k\\) in \\([-1, 1]\\)";
+    if (C.ans === "none") return "no value of \\(k\\)";
+    return "\\(k < -1\\) or \\(k > 1\\)";
+  }
+  var ANSWERS = { endpoints: ["k = 1 and k = -1", "k=1, k=-1", "1 and -1", "k = ±1"], top: ["k = 1", "1"], bottom: ["k = -1", "-1"], all: ["all k", "every k", "all values of k"], none: ["no k", "none", "no values of k"], outside: ["k < -1 or k > 1", "|k| > 1", "k>1 or k<-1"] };
+  var dom = "\\(" + u4radEnd(C.lo) + (C.loC ? " \\le " : " < ") + "\\theta" + (C.hiC ? " \\le " : " < ") + u4radEnd(C.hi) + "\\)";
+  var kRange = C.anyK ? "\\(k\\) is any real number" : "\\(" + C.kLo + " \\le k \\le " + C.kHi + "\\)";
+  var excSentence = C.exc.map(function (e) { return "At \\(k = " + e[0] + "\\) the solution is \\(\\theta = " + e[1].map(function (d) { return u4radEnd(d); }).join(", ") + "\\)."; }).join(" ");
+  var prompt = "Consider the equation \\(\\" + C.ratio + "\\theta = k\\) for " + dom + ", where " + kRange + ". (a) For which values of \\(k\\) does the equation have exactly " + (C.count === 1 ? "one solution" : "no solution") + "? (b) Using the unit circle, explain why your answer to part (a) is complete: account for every value of \\(k\\) in the stated range" + (C.count === 1 ? ", and where a single value of \\(k\\) produces the one solution, name that solution" : "") + ". Record your answer to part (a) in the answer box in a compact form (for example, k = 1 and k = -1, or all k, or no k). Your explanation is marked from your written work.";
+  var sol = "Part (a): the values are " + ansText() + "." + (excSentence ? " " + excSentence : "") + " Part (b): " + C.bText + " So the values of \\(k\\) are <b>" + ansText() + "</b>. <b>Marking points (4 marks):</b> 2 marks for part (a), the correct set of values of \\(k\\)" + (C.exc.length ? ", including the solution at each isolated value" : "") + "; 2 marks for part (b), a unit-circle explanation that accounts for every value of \\(k\\) in the stated range, including the endpoint behaviour.";
+  return textq(prompt, ANSWERS[C.ans], sol, { ratio: C.ratio, lo: C.lo, hi: C.hi, loC: C.loC, hiC: C.hiC, count: C.count, kLo: C.anyK ? -8 : C.kLo, kHi: C.anyK ? 8 : C.kHi, anyK: !!C.anyK, ans: C.ans, exc: C.exc });
+});
+
+/* Route 2 pilot, November 29, 2026: error diagnosis on a restricted
+   domain, the written successor to u4-error-analysis. Survival
+   conditions from the sketch, both load-bearing: the flaw is always
+   a domain flaw (the shown work solves the equation correctly on the
+   default domain, or stops early inside the stated one), and the
+   rotation includes control deals whose shown work is fully correct,
+   so no "there is always a flaw" routine can form. The flaw family
+   does not overlap u4-error-analysis (missed solution on the full
+   domain, inverted conversion, wrong quadrant value, dividing by x
+   instead of r): here every error is created by the restricted
+   domain stated in the question. */
+// LEVELBASIS: u4-domain-check-solution=constraint test
+E("u4-domain-check-solution", 4, ["7.37", "7.34"], 3, "gen", function () {
+  var cls = pick(["both-out", "both-out", "one-out", "one-out", "missed", "control", "control"]);
+  var ratio = "sin", kval = 0, S = [], lo = 0, hi = 360, T = [], R = [], coef = false, tries = 0;
+  while (tries++ < 800) {
+    ratio = pick(["sin", "cos", "tan"]);
+    var ref = pick([30, 45, 60]);
+    kval = pick([1, -1]) * Math.abs(u4ratioVal(ratio, ref));
+    S = u4solsOf(ratio, kval);
+    if (S.length !== 2) continue;
+    lo = pick([0, 30, 45, 60, 90, 120, 135, 150, 180, 210, 225, 240]);
+    hi = pick([120, 135, 150, 180, 210, 225, 240, 270, 300, 315, 330, 360]);
+    if (hi - lo < 90 || hi - lo > 300) continue;
+    T = S.filter(function (d) { return d >= lo && d <= hi; });
+    if (cls === "both-out" && T.length === 0) { R = S.slice(); break; }
+    if (cls === "one-out" && T.length === 1) { R = S.slice(); break; }
+    if (cls === "missed" && T.length === 2) { R = [pick(T)]; break; }
+    if (cls === "control" && T.length >= 1) { R = T.slice(); break; }
+  }
+  coef = u4twoStr(ratio, kval) !== null && Math.random() < 0.45;
+  var kStr = u4exact(ratio, S[0]).s;
+  var eqn = coef ? "2\\" + ratio + "\\theta = " + u4twoStr(ratio, kval) : "\\" + ratio + "\\theta = " + kStr;
+  var dom = "\\(" + u4radEnd(lo) + " \\le \\theta \\le " + u4radEnd(hi) + "\\)";
+  function setT(list) { return "\\(\\{" + list.map(function (d) { return u4radS(d); }).join(", ") + "\\}\\)"; }
+  var work = "";
+  if (coef) work += "Dividing both sides by \\(2\\): \\(\\" + ratio + "\\theta = " + kStr + "\\). ";
+  if (cls === "missed") {
+    work += "The angle with this \\(" + ratio + "\\) value is \\(\\theta = " + u4radS(R[0]) + "\\). The solution is " + setT(R) + ".";
+  } else if (cls === "control" && T.length === 1) {
+    work += "The angles in \\([0, 2\\pi)\\) with this \\(" + ratio + "\\) value are \\(\\theta = " + u4radS(S[0]) + "\\) and \\(\\theta = " + u4radS(S[1]) + "\\). Only \\(" + u4radS(T[0]) + "\\) lies in the given domain. The solution is " + setT(R) + ".";
+  } else {
+    work += "The angles in \\([0, 2\\pi)\\) with this \\(" + ratio + "\\) value are \\(\\theta = " + u4radS(S[0]) + "\\) and \\(\\theta = " + u4radS(S[1]) + "\\). The solution is " + setT(R) + ".";
+  }
+  var prompt = "A student was asked to solve the equation \\(" + eqn + "\\) for " + dom + ". The student's solution is shown below. " + work + " (a) State whether the student's solution set is correct for the domain given. (b) Explain your verdict. If the solution set is not correct, state the correct solution set for " + dom + "; if it is correct, state the checks that confirm it. Record your verdict and the correct solution set in the answer box in plain text, in the form verdict; {set} (for example, incorrect; {pi/3} or correct; {pi/3, 2pi/3} or incorrect; no solutions).";
+  var rt = "\\" + ratio;
+  function rel(d) { return d < lo ? "less than \\(" + u4radEnd(lo) + "\\)" : "greater than \\(" + u4radEnd(hi) + "\\)"; }
+  var sol, verdict;
+  if (cls === "both-out") {
+    verdict = "incorrect";
+    sol = "The student's two values do satisfy the equation: \\(" + rt + " " + u4radS(S[0]) + " = " + rt + " " + u4radS(S[1]) + " = " + kStr + "\\). But the question fixes the domain " + dom + ": \\(" + u4radS(S[0]) + "\\) is " + rel(S[0]) + " and \\(" + u4radS(S[1]) + "\\) is " + rel(S[1]) + ", so neither reported value is a solution on the given domain. These are the equation's only solutions in \\([0, 2\\pi)\\), so on the given domain the equation has no solution at all. The error was to solve on the default domain \\([0, 2\\pi)\\) and never test the answers against the domain stated in the question. The correct solution set is <b>empty: no solutions for " + dom + "</b>. <b>Marking points (4 marks):</b> 1 mark for the verdict (incorrect); 1 mark for locating the error: the values solve the equation but fall outside the stated domain; 2 marks for the correct solution set (empty), justified by these being the equation's only solutions.";
+  } else if (cls === "one-out") {
+    var inD = T[0], outD = S[0] === T[0] ? S[1] : S[0];
+    verdict = "incorrect";
+    sol = "\\(" + u4radS(inD) + "\\) satisfies the equation and lies in the given domain. \\(" + u4radS(outD) + "\\) also satisfies the equation, since \\(" + rt + " " + u4radS(outD) + " = " + kStr + "\\), but it is " + rel(outD) + ", so it is not a solution on the given domain. The student's error was to accept a value found on the default domain \\([0, 2\\pi)\\) without testing it against the stated domain. The correct solution set is <b>" + setT(T) + "</b>. <b>Marking points (4 marks):</b> 1 mark for the verdict (incorrect); 1 mark for locating the error: one reported value falls outside the stated domain; 2 marks for the correct solution set.";
+  } else if (cls === "missed") {
+    var M = T[0] === R[0] ? T[1] : T[0];
+    verdict = "incorrect";
+    sol = "The reported value is itself correct: \\(" + rt + " " + u4radS(R[0]) + " = " + kStr + "\\) and \\(" + u4radS(R[0]) + "\\) lies in the given domain. But the work stopped after one angle. \\(" + u4radS(M) + "\\) also has this \\(" + ratio + "\\) value, since \\(" + rt + " " + u4radS(M) + " = " + kStr + "\\), and it lies in the given domain, so it is a solution the student missed. The correct solution set is <b>" + setT(T) + "</b>. <b>Marking points (4 marks):</b> 1 mark for the verdict (incorrect); 1 mark for locating the error: a second solution inside the stated domain was missed; 2 marks for the correct solution set.";
+  } else {
+    verdict = "correct";
+    var checks = T.map(function (d) { return "\\(" + rt + " " + u4radS(d) + " = " + kStr + "\\)"; }).join(" and ");
+    var comp = T.length === 2 ? "the equation's only solutions in \\([0, 2\\pi)\\) are \\(" + u4radS(S[0]) + "\\) and \\(" + u4radS(S[1]) + "\\), and both lie in the given domain" : "the equation's other solution in \\([0, 2\\pi)\\), \\(" + u4radS(S[0] === T[0] ? S[1] : S[0]) + "\\), lies outside the given domain";
+    sol = "The student's solution set is correct. Checks: " + checks + ", and each reported value lies in the given domain " + dom + "; and the set is complete, because " + comp + ". <b>The solution set " + setT(T) + " is correct</b>. <b>Marking points (4 marks):</b> 1 mark for the verdict (correct); 1 mark for verifying each reported value against the equation and the domain; 2 marks for the completeness check, accounting for the equation's remaining solution in \\([0, 2\\pi)\\).";
+  }
+  var setPlain = T.length === 0 ? "no solutions" : "{" + T.map(function (d) { return u4plainRad(d); }).join(", ") + "}";
+  return textq(prompt, [verdict + "; " + setPlain, verdict + ", " + setPlain, verdict + " " + setPlain], sol, { cls: cls, ratio: ratio, k: kval, lo: lo, hi: hi, S: S, T: T, R: R });
+});
+
+/* Route 2 pilot, November 29, 2026: constrained design with a
+   completeness proof. The arc length and the permitted angle set
+   force the radius through a = r theta; the deal filter guarantees
+   at least two surviving pairs and at least one permitted angle
+   eliminated only by the radius condition (whole number, or a
+   multiple of the dealt step) on every deal. */
+// LEVELBASIS: u4-sector-all-pairs=constraint test
+E("u4-sector-all-pairs", 4, ["7.9"], 3, "gen", function () {
+  var m = 6, anum = 14, aden = 1, step = 1, jmax = 6, pairs = [], elim = [], tries = 0;
+  while (tries++ < 900) {
+    m = pick([6, 6, 4]);
+    aden = pick([1, 1, 2]);
+    anum = aden === 1 ? pick([5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 20, 21, 22, 24, 26, 28]) : pick([9, 11, 13, 15, 17, 19, 21, 23, 25, 27]);
+    step = pick([1, 1, 1, 2, 3]);
+    jmax = pick([m, m, m / 2]);
+    pairs = []; elim = [];
+    for (var j = 1; j <= jmax; j++) {
+      var rn = anum * m, rd = aden * j, g = u4gcd(rn, rd); rn /= g; rd /= g;
+      if (rd === 1 && rn % step === 0) pairs.push([rn, j]); else elim.push([rn, rd, j]);
+    }
+    if (pairs.length >= 2 && elim.length >= 1) break;
+  }
+  var arc = aden === 1 ? anum + "\\pi" : "\\frac{" + anum + "\\pi}{" + aden + "}";
+  var bound = jmax === m ? "\\pi" : "\\frac{\\pi}{2}";
+  var cond = step === 1 ? "a whole number of centimetres" : "a multiple of " + step + " cm";
+  var lineParts = [];
+  for (var j2 = 1; j2 <= jmax; j2++) {
+    var rn2 = anum * m, rd2 = aden * j2, g2 = u4gcd(rn2, rd2); rn2 /= g2; rd2 /= g2;
+    var keep = rd2 === 1 && rn2 % step === 0;
+    lineParts.push("\\(\\theta = " + u4radS(j2 * 180 / m) + "\\): \\(r = " + u4fr(rn2, rd2) + "\\)" + (keep ? " fits" : " does not fit"));
+  }
+  var pairsTex = pairs.map(function (p) { return "\\((" + p[0] + ", " + u4radS(p[1] * 180 / m) + ")\\)"; }).join(", ");
+  var pairsPlain = pairs.map(function (p) { return "(" + p[0] + ", " + u4plainRad(p[1] * 180 / m) + ")"; }).join(", ");
+  var prompt = "A sector of a circle has arc length \\(" + arc + "\\) cm. The angle of the sector is a multiple of \\(\\frac{\\pi}{" + m + "}\\), with \\(0 < \\theta \\le " + bound + "\\), and the radius is " + cond + ". (a) Find every pair \\((r, \\theta)\\) that is possible. (b) Explain how you know there are no others. Record the pairs from part (a) in the answer box in plain text, as (r, theta) with theta in radians using pi (for example, (84, pi/6), (42, pi/3)).";
+  var sol = "From \\(a = r\\theta\\), \\(r = \\frac{a}{\\theta}\\), so each permitted angle forces the radius. The permitted angles are the multiples of \\(\\frac{\\pi}{" + m + "}\\) with \\(0 < \\theta \\le " + bound + "\\). Testing each one against the radius condition (the radius must be " + cond + "): " + lineParts.join("; ") + ". The possible pairs are <b>" + pairsTex + "</b>. There are no others: \\(\\theta\\) must be one of those multiples, each multiple forces \\(r\\) through \\(a = r\\theta\\), and every multiple was tested; for example \\(\\theta = " + u4radS(elim[0][2] * 180 / m) + "\\) gives \\(r = " + u4fr(elim[0][0], elim[0][1]) + "\\), excluded only because that radius is not " + cond + ". <b>Marking points (3 marks):</b> 2 marks for the complete list of pairs (1 mark if exactly one pair is missing or one extra pair is included); 1 mark for the completeness argument.";
+  return textq(prompt, [pairsPlain, pairsPlain.replace(/\), \(/g, "); (")], sol, { m: m, anum: anum, aden: aden, step: step, jmax: jmax, pairs: pairs });
 });

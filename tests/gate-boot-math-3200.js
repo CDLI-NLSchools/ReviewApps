@@ -3,16 +3,17 @@
      node tests/gate-boot-math-3200.js   (NODE_PATH set to the 2204 node_modules)
    - ?course=math-3200: Math 3200 title and header, nine unit
      checkboxes with the right names, both preset labels, the All
-     preset sweeping all nine units (pool 219), the course default
+     preset sweeping all nine units (pool 176, Nov 20, 2026), the course default
      mix 20/62/18 in force on a plain boot, the mid preset keeping
-     20/62/18 over Units 1 to 5 (pool 93), the final preset switching
-     the mix to 20/60/20 over Units 6 to 9 (pool 77), and reference
+     20/62/18 over Units 1 to 5 (pool 95, Nov 20, 2026), the final preset switching
+     the mix to 20/60/20 over Units 6 to 9 (pool 81, Nov 20, 2026), and reference
      panels: the Quadratic Formula panel always present, per-unit
      panels for Units 6 to 9 only.
    - bare URL: the canonical picker (Nov 12, 2026):
      Mathematics first, Science second, filter chips;
      this course is listed.
    - ?course=math-3200&teacher=1: teacher mode on. */
+/* Pin update, November 20, 2026 (Phase B written backfill): census pins updated for the two written entries added to Unit 3 (bank 227, CR manifest 136 keys, Unit 3 count 23); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
 const FILE = process.env.HOME + "/workspace/review-app-unified/index.html";
@@ -44,8 +45,17 @@ const ev = (dom, code) => dom.window.eval(code);
   ok(r.dom.window.document.title === "Math 3200 Review: Practice Question Bank", "course: page title, saw " + r.dom.window.document.title);
   ok(d.querySelector("#app h1").textContent === "Math 3200 Review", "course: header, saw " + d.querySelector("#app h1").textContent);
   ok(ev(r.dom, "window.__NOCOURSE === true") === false, "course: picker flag off (an unlisted course still boots by direct link)");
-  ok(ev(r.dom, "BANK.length") === 219, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
-  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 142, "course: CR_MARKS wired from the bank module");
+/* Pin update, November 29, 2026 (Route 2 pilot): census pins updated for the four written Level 3 entries added to Unit 4 (bank 234, CR manifest 208, LEVELBASIS 234, All pool 185, Mid pool 101); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+  ok(ev(r.dom, "BANK.length") === 234, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length") + " (230 since Nov 27, 2026: the u9-comb-basic and u9-comb-symmetry-solve splits; 234 since Nov 29, 2026: the Route 2 pilot entries)");
+/* Pin update, November 20, 2026 (reverse bimodal registration, Level 3): census pins updated to the bank after the registration of the 66 strippable entries (24 class a, 42 class b, 141 marks) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathematics 3200: CR manifest 202 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 208, "course: CR_MARKS wired from the bank module (208 since Nov 29, 2026: the four Route 2 pilot entries registered)");
+  /* Level basis labels (November 25, 2026): the bank module carries a
+     LEVELBASIS phrase for every audited entry (all 228 here); the
+     manifest loads for everyone, but tags() renders the basis only in
+     teacher mode (asserted in the teacher boot below). */
+  ok(ev(r.dom, "Object.keys(LEVELBASIS).length") === 234, "course: LEVELBASIS wired from the bank module, all 234 entries audited (the 230 of November 27, 2026 plus the four Route 2 pilot entries of November 29, 2026, each with its deciding test recorded), saw " + ev(r.dom, "Object.keys(LEVELBASIS).length"));
+  ok(ev(r.dom, "tags({_entry:BANK.filter(function(e){return e.id==='u6-proof-strategy';})[0]})").indexOf("path test") === -1, "course (student): no basis label on an audited entry's card");
+  ok(ev(r.dom, "tags({_entry:BANK.filter(function(e){return e.id==='u9-comb-basic';})[0]})").indexOf("ruling pending") === -1, "course (student): no basis label on the split evaluation entry either");
   const labels = Array.prototype.slice.call(d.querySelectorAll("#unitGrid label")).map(l => l.textContent);
   ok(labels.length === 9, "course: nine unit checkboxes, saw " + labels.length);
   ["Polynomial Functions", "Function Transformations", "Radical Functions", "Trigonometry and the Unit Circle",
@@ -57,12 +67,12 @@ const ev = (dom, code) => dom.window.eval(code);
   ok(d.getElementById("presetFinal").style.display !== "none", "course: Final preset button visible (this course has a final preset)");
   ok(ev(r.dom, "settings().mix.join()") === "20,62,18", "course: default level mix is the course default 20/62/18, saw " + ev(r.dom, "settings().mix.join()"));
   ev(r.dom, "document.getElementById('presetAll').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("219 question templates"), "course: pool after All preset is the whole bank, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("185 question templates"), "course: pool after All preset is the whole bank (181 before the Route 2 pilot of November 29, 2026), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ev(r.dom, "document.getElementById('presetMid').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("120 question templates"), "course: pool after Mid preset is Units 1 to 5, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("101 question templates"), "course: pool after Mid preset is Units 1 to 5 (97 before the Route 2 pilot of November 29, 2026), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ok(ev(r.dom, "settings().mix.join()") === "20,62,18", "course: mid preset mix 20/62/18, saw " + ev(r.dom, "settings().mix.join()"));
   ev(r.dom, "document.getElementById('presetFinal').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("99 question templates"), "course: pool after Final preset is Units 6 to 9, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("84 question templates"), "course: pool after Final preset is Units 6 to 9 (82 before the two Unit 9 splits of November 27, 2026), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ok(ev(r.dom, "settings().mix.join()") === "20,60,20", "course: final preset mix switches to 20/60/20, saw " + ev(r.dom, "settings().mix.join()"));
   ok(ev(r.dom, "Object.keys(REF_HTML).length") === 4, "course: per-unit reference panels for Units 6 to 9 only, saw " + ev(r.dom, "Object.keys(REF_HTML).length"));
   ok(ev(r.dom, "refPanelsHtml([1])").includes("Quadratic Formula") && !ev(r.dom, "refPanelsHtml([1])").includes("Formulas and facts"),
@@ -71,7 +81,7 @@ const ev = (dom, code) => dom.window.eval(code);
      "course: a Unit 6 selection shows the Quadratic Formula panel plus the Unit 6 panel");
   ok(d.getElementById("advToolsBtn") && !d.getElementById("advToolsBtn").hidden, "course (student): Advanced tools button visible beside Copy link at the builder's foot");
   ok(!d.getElementById("advBox") && !d.getElementById("lv1") && !d.getElementById("timerChk"), "course (student): no Advanced options section or level/timer inputs in the builder");
-  ok(d.getElementById("mcCountIn") === null, "course (student): teacher-gated controls removed by tGateStudentUI");
+  ok(d.getElementById("mcCountIn") !== null && d.getElementById("ncCountIn") !== null && d.getElementById("lv1") === null, "course (student): sheet count boxes stay for everyone (Nov 25, 2026) while the level mix stays teacher-gated by tGateStudentUI");
   ok(r.errors.length === 0, "course: no page errors" + (r.errors.length ? " | " + r.errors.slice(0, 3).join(" ;; ") : ""));
   r.dom.window.close();
 
@@ -84,6 +94,11 @@ const ev = (dom, code) => dom.window.eval(code);
   ok(!d.getElementById("advBox"), "teacher: no Advanced options section in the builder (it lives in the set's teacher bar)");
   ok(!!d.getElementById("advToolsOff"), "teacher: Turn off advanced tools link present");
   ok(d.getElementById("presetFinal").style.display !== "none", "teacher: Final preset button visible");
+  ok(ev(r.dom, "tags({_entry:BANK.filter(function(e){return e.id==='u6-proof-strategy';})[0]})").includes("Level 3 \u00B7 path test"), "teacher: basis label beside the level on an audited Level 3 card (u6-proof-strategy, path test)");
+  ok(ev(r.dom, "tags({_entry:BANK.filter(function(e){return e.id==='u9-comb-basic';})[0]})").includes("Level 1 \u00B7 one cued step"), "teacher: the split evaluation entry carries its one cued step basis (u9-comb-basic)");
+  ok(ev(r.dom, "tags({_entry:BANK.filter(function(e){return e.id==='u9-comb-two-group';})[0]})").includes("Level 2 \u00B7 taught procedure, multi-step"), "teacher: the split two-group entry carries its basis (u9-comb-two-group)");
+  ok(ev(r.dom, "tags({_entry:BANK.filter(function(e){return e.id==='u9-comb-symmetry-solve';})[0]})").includes("Level 1 \u00B7 one cued step"), "teacher: the split symmetry entry carries its one cued step basis (u9-comb-symmetry-solve)");
+  ok(ev(r.dom, "tags({_entry:BANK.filter(function(e){return e.id==='u9-comb-solve';})[0]})").includes("Level 2 \u00B7 formula inversion"), "teacher: the split equation entry carries its formula inversion basis (u9-comb-solve)");
   ok(r.errors.length === 0, "teacher: no page errors" + (r.errors.length ? " | " + r.errors.slice(0, 3).join(" ;; ") : ""));
   r.dom.window.close();
 
@@ -119,7 +134,8 @@ const ev = (dom, code) => dom.window.eval(code);
   const logo = d.querySelector("#coursePicker img.pklogo");
   ok(!!logo && logo.getAttribute("src") === "cdli-logo.svg" && logo.getAttribute("alt") === "CDLI", "picker: the CDLI logo sits at the head of the page");
   const faqHeads = Array.prototype.slice.call(d.querySelectorAll(".pkfaq summary")).map(x => x.textContent);
-  ok(faqHeads.join() === ["What are the Review Apps?", "Who are they for?", "When should I use them?", "Where can I use them?", "Why does practice work?", "How should I practise?"].join(), "picker: the About card carries the five Ws plus How, saw " + faqHeads.join(" | "));
+  /* Pin update, November 25, 2026 (level basis labels): the About card gained a seventh entry, "How are questions levelled?", carrying the three level definitions and the four boundary tests from the adopted criteria card; the expected list below follows. */
+  ok(faqHeads.join() === ["What are the Review Apps?", "Who are they for?", "When should I use them?", "Where can I use them?", "Why does practice work?", "How should I practise?", "How are questions levelled?"].join(), "picker: the About card carries the five Ws plus How and the levelling entry, saw " + faqHeads.join(" | "));
   ok((d.querySelector("#coursePicker .card h2") || { textContent: "" }).textContent === "Choose your course", "picker: the courses card heads Choose your course");
   ok(r.errors.length === 0, "picker: no page errors" + (r.errors.length ? " | " + r.errors.slice(0, 3).join(" ;; ") : ""));
   r.dom.window.close();
