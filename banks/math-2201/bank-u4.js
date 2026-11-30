@@ -18,6 +18,45 @@
 // CRMARKS: u4-cube-equation-shifted=2
 // CRMARKS: u4-extraneous-valid-root=2
 // CRMARKS: u4-model-solve-variable=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u4-pk-radical-mixed=2
+// CRMARKS: u4-pk-radical-entire=2
+// CRMARKS: u4-pk-laws-integral=2
+// CRMARKS: u4-pk-laws-rational=2
+// CRMARKS: u4-pk-which-is-solution=2
+// CRMARKS: u4-mixed-to-entire-fraction=2
+// CRMARKS: u4-simplify-fraction-radicand=2
+// CRMARKS: u4-variable-entire=2
+// CRMARKS: u4-variable-cube=2
+// CRMARKS: u4-order-mixed-index=2
+// CRMARKS: u4-closest-integer=2
+// CRMARKS: u4-defined-two-radicals=2
+// CRMARKS: u4-rationalize-binomial=2
+// CRMARKS: u4-rationalize-cube-root=2
+// CRMARKS: u4-equation-both-sides=2
+// CRMARKS: u4-no-solution-equation=3
+// CRMARKS: u4-model-equation-two-step=2
+// BIMODAL: u4-simplify-add=a
+// BIMODAL: u4-order=a
+// BIMODAL: u4-extraneous=b
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u4-pk-radical-mixed=a
+// BIMODAL: u4-pk-radical-entire=a
+// BIMODAL: u4-pk-laws-integral=b
+// BIMODAL: u4-pk-laws-rational=b
+// BIMODAL: u4-pk-which-is-solution=a
+// BIMODAL: u4-mixed-to-entire-fraction=a
+// BIMODAL: u4-simplify-fraction-radicand=a
+// BIMODAL: u4-variable-entire=a
+// BIMODAL: u4-variable-cube=b
+// BIMODAL: u4-order-mixed-index=b
+// BIMODAL: u4-closest-integer=a
+// BIMODAL: u4-defined-two-radicals=a
+// BIMODAL: u4-rationalize-binomial=b
+// BIMODAL: u4-rationalize-cube-root=a
+// BIMODAL: u4-equation-both-sides=a
+// BIMODAL: u4-no-solution-equation=a
+// BIMODAL: u4-model-equation-two-step=b
 /* ============ Unit 4: Radicals ============ */
 function radStr(a,b){return (a===1?"":a)+"\u221A"+b;}
 function radT(a,b){return "\\("+(a===1?"":a)+"\\sqrt{"+b+"}\\)";}
@@ -67,7 +106,9 @@ E("u4-radical-equation",4,["1.9"],2,"gen",function(){
   return numq("Solve \\(\\sqrt{x + "+a+"} = "+b+"\\). Give the value of x.",
     x,0.011,"Square both sides: \\[\\begin{aligned} x + "+a+" &= "+(b*b)+" \\\\ x &= "+(b*b)+" - "+a+" \\\\ &= "+x+" \\end{aligned}\\] Check: \\(\\sqrt{"+x+" + "+a+"} = \\sqrt{"+(b*b)+"} = "+b+"\\) \u2713.",{a:a,b:b});
 });
-E("u4-extraneous",4,["1.11"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the question asks why, but the why is the unit's standard phrase verbatim in every deal and the diagnosis is one sign check.
+// LEVELBASIS: u4-extraneous=name why a root is extraneous; the standard reason, found by one sign check
+E("u4-extraneous",4,["1.11"],2,"gen",function(){
   var b=pick([1,2,3,4]);var r=2*b+ri(1,6);var e=2*b+1-r;var a=b*b-r*e;
   var radicand="x + "+a;
   var frame=pick([
@@ -79,7 +120,9 @@ E("u4-extraneous",4,["1.11"],3,"gen",function(){
     ["\\(x = "+r+"\\) is extraneous - it is the larger answer, and the larger answer from squaring is always false","Neither is extraneous - squaring both sides never creates false roots, so both candidates work in the original equation","Both are extraneous, so the equation has no solution - each candidate fails when substituted back into the equation"],
     "Check \\(x = "+e+"\\): \\(\\sqrt{"+e+" + "+a+"} = \\sqrt{"+(e+a)+"} = "+Math.sqrt(e+a)+"\\), but \\(x - "+b+" = "+(e-b)+" < 0\\). A principal square root cannot equal a negative number, so \\(x = "+e+"\\) crept in when we squared. \\(x = "+r+"\\) checks: \\(\\sqrt{"+(r+a)+"} = "+Math.sqrt(r+a)+" = "+(r-b)+"\\) \u2713.",{b:b,r:r,e:e,a:a});
 });
-E("u4-defined-count",4,["1.5"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The taught domain procedure over several steps; the count is read off the intersected interval.
+// LEVELBASIS: u4-defined-count=intersect the radicand conditions and count the integers
+E("u4-defined-count",4,["1.5"],2,"gen",function(){
   function sub(v){return v>=0?"x - "+v:"x + "+(-v);}
   var mode=ri(0,2),prompt="",sol="",ans=0;
   if(mode===0){
@@ -97,7 +140,9 @@ E("u4-defined-count",4,["1.5"],3,"gen",function(){
   }
   return numq(prompt,ans,0.011,sol,{mode:mode});
 });
-E("u4-repair-simplify",4,["1.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Error framing does not raise the level: the student never has to identify the error; as delivered the item is simplify the radical.
+// LEVELBASIS: u4-repair-simplify=simplify a radical; the error framing needs no diagnosis
+E("u4-repair-simplify",4,["1.2"],2,"gen",function(){
   var sqf=[2,3,5,6,7,10,11,13,14,15];
   var mode=ri(0,1);
   if(mode===0){
@@ -858,7 +903,9 @@ E("u4-extraneous-valid-root",4,["1.11"],2,"gen",function(){
     {a:a,c:c,r1:r1,r2:r2});
 });
 
-E("u4-no-solution-equation",4,["1.11"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 1. One recalled fact decides it: the principal root is non-negative, so the equation cannot hold; no procedure is run.
+// LEVELBASIS: u4-no-solution-equation=recall that a principal square root is never negative
+E("u4-no-solution-equation",4,["1.11"],1,"gen",function(){
   var a=ri(1,5);
   var k=ri(2,6);
   var r=k*k-a;

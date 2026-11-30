@@ -1567,7 +1567,9 @@ E("u5-dispersion-compare",5,["8.6"],2,"gen",function(){
     "Both have the same centre, so compare the spread. The smaller range (\\("+Math.min(A,B)+"\\)) means results cluster closer to the "+ctx.avg+" \u2014 that is the more consistent performance. Equal means say nothing about consistency.",
     {A:A,B:B,winner:winner});
 });
-E("u5-ad-claim",5,["8.6"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the misleading-mean explanation is the unit's set piece, stated verbatim in the correct option with the median supplied; the residual work is confirming the claim is the mean.
+// LEVELBASIS: u5-ad-claim=recognize the misleading mean in an advertising claim
+E("u5-ad-claim",5,["8.6"],2,"gen",function(){
   var base=[ri(4,8),ri(6,10),ri(5,9),ri(8,12),ri(6,9),ri(9,13),ri(7,11)];
   var big=ri(220,360);var data=base.concat([big]);var m=mean(data),md=median(data);
   var claim=Math.round(m);
@@ -1732,7 +1734,9 @@ E("u5-sd-interpret",5,["8.10"],2,"gen",function(){
     "Consistency is about spread, not centre. A standard deviation of \\("+small+"\\) means results typically land within about \\("+small+"\\) "+ctx.unit+" of the mean \u2014 much steadier than \\("+big+"\\).",
     {small:small,big:big});
 });
-E("u5-sd-decisions",5,["8.16"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Compute each model's distance to the threshold in SD units and compare; the unit's taught decision routine in three fixed scenarios.
+// LEVELBASIS: u5-sd-decisions=compare distances to a threshold in standard-deviation units
+E("u5-sd-decisions",5,["8.16"],2,"var",varset([
   function(){return mcq("A phone maker is choosing which model to sell with a guarantee that the battery will still be going after \\(20\\) hours of use, or the phone is replaced. Model P has a mean battery life of \\(26\\) hours with a standard deviation of \\(3\\) hours. Model Q has a mean battery life of \\(30\\) hours with a standard deviation of \\(6\\) hours. Which model should produce fewer guarantee replacements?",
     "Model P, because \\(20\\) hours is \\(2\\) standard deviations below its mean, but only about \\(1.7\\) standard deviations below Model Q's mean, so far fewer Model P batteries die early despite the lower mean",
     ["Model Q, because its mean battery life is higher than Model P's by four hours, and the model with the higher mean will always give fewer early failures, no matter how widely its battery lives are spread out","Model Q, because its larger standard deviation means more batteries last far longer than \\(20\\) hours, and those long-lasting batteries are what keep the total number of guarantee replacements down","Both will produce the same number of replacements, because both means are above \\(20\\) hours, and once the mean clears the guarantee mark the spread around that mean makes no difference to early failures"],
@@ -1927,7 +1931,9 @@ function(){return mcq("Intervals are computed from the SAME survey data at \\(90
     ["Still centred on \\(84\\) mm, but narrower \u2014 about \\(80\\) mm to \\(88\\) mm","Centred on \\(99\\) mm instead of \\(84\\) mm, with the same width","Exactly the same: \\(78\\) mm to \\(90\\) mm, because nothing changes"],
     "Raising the confidence level never moves the centre and never narrows the interval \u2014 it widens it, so the method captures the true value more often.",{});}
 ]));
-E("u5-ci-majority",5,["8.19","8.21"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. One taught check: the interval against the 50 percent threshold.
+// LEVELBASIS: u5-ci-majority=test a majority claim against a confidence interval
+E("u5-ci-majority",5,["8.19","8.21"],2,"gen",function(){
   var supported=Math.random()<0.5;var p,moe;
   if(supported){moe=pick([2,3,4]);p=ri(50+moe+2,68);}else{moe=pick([4,5,6]);p=ri(51,49+moe);}
   var lo=p-moe,hi=p+moe;
@@ -2043,7 +2049,9 @@ E("u5-pk-sample-or-population", 5, ["8.19"], 1, "var", varset([
       {mode:"sampop-swim"});
   }
 ]), ["First name the group being studied, then ask whether all of it or only part of it took part.", "Compare the group named in the question with the group that actually took part."]);
-E("u5-pk-generalization-critique", 5, ["8.22"], 3, "var", varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 1. As delivered the sound critique is the only viable option; one recognition move and no procedure.
+// LEVELBASIS: u5-pk-generalization-critique=recognize the sound critique of a generalization
+E("u5-pk-generalization-critique", 5, ["8.22"], 1, "var", varset([
   function(){
     return mcq("Jordan asks 5 close friends at lunch and then claims that all teenagers in town love a new skate shop. Which option gives the soundest critique of this generalization from a sample?",
       {t:"The sample is too small and made only of friends, so it cannot speak for all teenagers in town", fb:"Right: five friends share tastes and miss most teenagers, so the claim reaches far beyond the sample."},
@@ -2119,7 +2127,9 @@ E("u5-pk-sample-scale", 5, ["8.19"], 2, "gen", function () {
   var sol = "Scale the sample count up to the population first: \\[ \\begin{aligned} \\text{scale} &= " + fmt(pop) + " \\div " + ns + " = " + k + " \\\\ \\text{prediction} &= " + c + " \\times " + k + " = " + pred + " \\\\ \\text{excess} &= " + pred + " - " + fmt(T) + " = " + ans + " \\end{aligned} \\] The answer is <b>" + ans + "</b>.";
   return numq(prompt, ans, 0.01, sol, { mode: "gap-sample-scale", pred: pred, T: T });
 }, ["The sample result must be scaled to the full population before any comparison is made.", "Divide the population by the sample size to get the scale as the first step."]);
-E("u5-pk-supported-conclusion", 5, ["8.22"], 3, "var", varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 1. The supported conclusion is identifiable by its scope words against the stem counts; a one-glance check.
+// LEVELBASIS: u5-pk-supported-conclusion=match a conclusion's scope to the sample described
+E("u5-pk-supported-conclusion", 5, ["8.22"], 1, "var", varset([
   function(){
     return mcq("For a project, a student surveys 40 students at school about getting to school. Of the 40 students, 30 say they walk, 6 ride a bus and 4 get a ride. Which conclusion does this data actually support?",
       {t:"Most of the 40 students surveyed said they walk to school on a regular school day", fb:"Right: 30 of 40 is most of the group surveyed, so the conclusion stays inside the data."},
@@ -2677,7 +2687,9 @@ E("u5-ci-significance",5,["8.17"],2,"var",varset([
     { variant: 4, conf: 95, lo: 62, hi: 68, key: "The sampling method used produces intervals that capture the true population percent 95% of the time." });}
 ]));
 
-E("u5-media-ratio-claim",5,["8.20"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Interpret the ratio wording, compute the benchmark, compare; a fixed routine.
+// LEVELBASIS: u5-media-ratio-claim=check a ratio claim against the computed benchmark
+E("u5-media-ratio-claim",5,["8.20"],2,"gen",function(){
   var mult = Math.random() < 0.5 ? 2 : 3;
   var word = mult === 2 ? "doubled" : "tripled";
   var supported = Math.random() < 0.5;
@@ -2724,7 +2736,9 @@ E("u5-media-ratio-claim",5,["8.20"],3,"gen",function(){
   );
 });
 
-E("u5-position-argument",5,["8.22"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The same interval-against-threshold check as u5-ci-majority, with argument-shaped options.
+// LEVELBASIS: u5-position-argument=test a position against a confidence interval
+E("u5-position-argument",5,["8.22"],2,"gen",function(){
   var isSupport = Math.random() < 0.5;
   var justified = Math.random() < 0.5;
   var ctx = ri(0, 2);
@@ -2863,7 +2877,9 @@ E("u5-ci-significance-gen",5,["8.17"],2,"gen",function(){
   );
 });
 
-E("u5-media-position",5,["8.22"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the income variant is the taught mean-versus-median verdict with both measures given; the poll-overlap and small-count variants need interval or count analysis.
+// LEVELBASIS: u5-media-position=judge a media position from the statistics supplied
+E("u5-media-position",5,["8.22"],2,"var",varset([
   function(){return mcq(
     "A campus poster warns: \"Bike thefts jumped by 50% last month!\" A check of security logs shows there were 2 bike thefts two months ago and 3 bike thefts last month. Which position is best supported by the data?",
     "The 50% figure exaggerates a change of a single incident because the starting count of 2 is tiny.",
@@ -2980,7 +2996,9 @@ E("u1-cosine-angle",1,["7.2"],1,"gen",function(){
   q.figure = triSVG(a, b, c, {L:["A","B","C"], ang:["?",null,null], side:[fmt(a,1),""+b,""+c]});
   return q;
 });
-E("u1-two-triangles",1,["7.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The two-triangle chain is the unit's taught routine: cosine law for the shared diagonal, then the sine law in the second triangle.
+// LEVELBASIS: u1-two-triangles=cosine law then sine law across a shared side; the taught two-triangle chain
+E("u1-two-triangles",1,["7.3"],2,"gen",function(){
   var AB=pick([11,12,13]),BC=pick([8,9,10]),angB=pick([60,70,80]);
   var AC=Math.sqrt(AB*AB+BC*BC-2*AB*BC*Math.cos(angB*Math.PI/180));
   var angDAC=pick([50,55]),angD=pick([60,65]);var angACD=180-angDAC-angD;
@@ -3840,7 +3858,9 @@ E("u1-diagram-supplement",1,["7.1","7.2"],2,"var",varset([
     "The \\(67^\\circ\\) angle is outside the triangle on the straight road, so the interior angle at N is \\(180^\\circ - 67^\\circ = 113^\\circ\\). The third angle is \\(180^\\circ - 38^\\circ - 113^\\circ = 29^\\circ\\), and the sine law gives \\(NT = \\frac{95 \\sin 38^\\circ}{\\sin 29^\\circ} \\approx \\)<b>\\(120.6\\text{ m}\\)</b>. Only one side is known, so the cosine law cannot start.",
     {});}
 ]));
-E("u1-diagram-chain-setup",1,["7.1","7.2"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Each plan option falls to a taught check: a triangle with no known side cannot be started, and SAS takes the cosine law.
+// LEVELBASIS: u1-diagram-chain-setup=law and start-point selection by the taught applicability checks
+E("u1-diagram-chain-setup",1,["7.1","7.2"],2,"var",varset([
   function(){return mcq("Two triangular fields share a fence line AC. In the first field, \\(\\triangle ABC\\), the outside fences are \\(AB = 90\\text{ m}\\) and \\(BC = 70\\text{ m}\\) with the angle at B equal to \\(80^\\circ\\). In the second field, \\(\\triangle ACD\\), the angles at A and D are \\(55^\\circ\\) and \\(65^\\circ\\). The task is to find CD. Which representation plan is correct?",
     "Draw AC as the unknown in the first triangle, find it with the cosine law from the \\(90\\text{ m}\\) and \\(70\\text{ m}\\) sides and their included angle, then work in the second triangle",
     ["Start in the second triangle and find AC from its two given angles first, then carry AC back into the first triangle to finish the problem",
@@ -3870,7 +3890,9 @@ E("u1-diagram-chain-setup",1,["7.1","7.2"],3,"var",varset([
     "The second bed has no known side, so it cannot be started. In the first bed, side a and angle A are a complete opposite pair, and AC sits opposite the \\(71^\\circ\\) angle, so the sine law finds AC in one proportion. The correct plan is <b>find the shared side AC with the sine law in the first bed, then work in the second bed</b>.",
     {});}
 ]));
-E("u1-diagram-flaw-hunt",1,["7.1","7.2"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the setup must be audited piece by piece and the no-flaw variant needs full verification, but the flaw menu is the unit's standard three and each variant plants one coarse flaw.
+// LEVELBASIS: u1-diagram-flaw-hunt=audit a worked setup against the standard three-flaw menu
+E("u1-diagram-flaw-hunt",1,["7.1","7.2"],2,"var",varset([
   function(){return mcq("A problem states: in \\(\\triangle ABC\\), \\(\\angle A = 62^\\circ\\), side \\(a = 15\\text{ cm}\\) opposite \\(\\angle A\\), and side \\(b = 11\\text{ cm}\\); find \\(\\angle B\\), then side c. A student's setup reads: Diagram: angle A is marked \\(62^\\circ\\); the side opposite angle A is labelled \\(11\\text{ cm}\\) and the side opposite angle B is labelled \\(15\\text{ cm}\\); angle B is marked ?. Equation 1: \\(\\frac{\\sin B}{11} = \\frac{\\sin 62^\\circ}{15}\\). Equation 2: \\(C = 180^\\circ - 62^\\circ - B\\), then \\(\\frac{c}{\\sin C} = \\frac{15}{\\sin 62^\\circ}\\). Where is the flaw in this setup?",
     "The diagram: a side is paired with the wrong angle",
     ["Equation 1: the wrong law is chosen for the information given",
@@ -3900,7 +3922,9 @@ E("u1-diagram-flaw-hunt",1,["7.1","7.2"],3,"var",varset([
     "Every part checks out: the diagram pairs \\(16\\text{ cm}\\) with the \\(60^\\circ\\) angle and \\(12\\text{ cm}\\) with angle Y, Equation 1 uses the sine law on that pair (\\(\\sin Y = \\frac{12 \\sin 60^\\circ}{16} \\approx 0.650\\), so \\(Y \\approx 40.5^\\circ\\)), and Equation 2 finds \\(Z \\approx 79.5^\\circ\\) and reuses the same known pair for side z. <b>The setup is correct: there is no flaw</b>.",
     {});}
 ]));
-E("u1-diagram-complete-plan",1,["7.1","7.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Sequencing taught procedures; every distractor falls to the law-applicability check.
+// LEVELBASIS: u1-diagram-complete-plan=sequence the cosine law, sine law and angle sum in a workable order
+E("u1-diagram-complete-plan",1,["7.1","7.2"],2,"gen",function(){
   var mode=pick(["ASA","SAS"]),tries=0,ok=false;
   var A=0,B=0,C=0,c=0,b=0,key="",d1="",d2="",d3="",prompt="",sol="";
   while(!ok&&tries<400){tries++;
@@ -3928,7 +3952,9 @@ E("u1-diagram-complete-plan",1,["7.1","7.2"],3,"gen",function(){
   return mcq(prompt,key,[d1,d2,d3],sol,
     mode==="ASA"?{mode:mode,A:A,B:B,C:C,c:c}:{mode:mode,b:b,c:c,A:A});
 });
-E("u1-diagram-both-laws",1,["7.1","7.2"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the SSA variant turns on the ambiguous-case caveat, but the SSS, SAS and ASA variants are one-fact law selection.
+// LEVELBASIS: u1-diagram-both-laws=which law can start, judged from the givens
+E("u1-diagram-both-laws",1,["7.1","7.2"],2,"var",varset([
   function(){return mcq("A triangle is drawn from two angles, \\(54^\\circ\\) and \\(71^\\circ\\), and the side between them, \\(22\\text{ m}\\). Which statement about starting this problem is correct?",
     "The sine law can start, but only after the third angle is found from the angle sum, because the \\(22\\text{ m}\\) side then sits opposite a known angle; the cosine law cannot start, since it needs two known sides and only one side is known",
     ["The cosine law can start right away, because two known angles and one known side give it everything it needs; the sine law cannot start at all, since the known side sits between the angles and is opposite no angle in the triangle",
@@ -4278,7 +4304,9 @@ E("u1-meadow-angle",1,["7.2"],2,"gen",function(){
   q.figure=triRotSVG(a,b,c,{L:["A","B","C"],ang:[A+"°","?",null],side:[fmt(a,1)+" m",b+" m",null],rot:rot});
   return q;
 });
-E("u1-regatta-choice",1,["7.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The stem announces the two positions and names which one to take; what remains is the taught sine-law chain.
+// LEVELBASIS: u1-regatta-choice=sine-law chain with the ambiguous-case choice stated in the stem
+E("u1-regatta-choice",1,["7.2"],2,"gen",function(){
   function rd(d){return d*Math.PI/180;}
   var A=0,b=0,a=0,B1=0,B2=0,selB=0,Csel=0,csel=0,larger=false,tries=0,ok=false;
   while(!ok&&tries<600){tries++;
@@ -4325,7 +4353,9 @@ E("u1-perimeter-angles",1,["7.2"],3,"gen",function(){
   q.figure=triRotSVG(a,b,c,{L:["A","B","C"],ang:[A+"°",B+"°",C+"°"],side:["?",null,null],rot:rot});
   return q;
 });
-E("u1-isosceles-span",1,["7.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. One cosine-law application; the base-angle variant adds the angle sum first.
+// LEVELBASIS: u1-isosceles-span=cosine law for the base of an isosceles triangle
+E("u1-isosceles-span",1,["7.2"],2,"gen",function(){
   function rd(d){return d*Math.PI/180;}
   var L=ri(5,15),mode=ri(0,1),apex=0,beta=0;
   if(mode===0){beta=ri(35,65);apex=180-2*beta;}
@@ -4345,7 +4375,9 @@ E("u1-isosceles-span",1,["7.2"],3,"gen",function(){
   q.figure=triRotSVG(base,L,L,{L:["A","B","C"],ang:[apex+"°",beta+"°",beta+"°"],side:["?",L+" m",L+" m"],rot:rot});
   return q;
 });
-E("u1-ambiguous-design",1,["7.2"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The taught height comparison decides both variants: compute b sin A, then compare a with that height and with b.
+// LEVELBASIS: u1-ambiguous-design=ambiguous-case count by the taught height comparison
+E("u1-ambiguous-design",1,["7.2"],2,"var",varset([
   function(){return mcq("A triangular sign is specified by \\(\\angle A = 35^\\circ\\), side \\(b = 12\\text{ cm}\\) and side \\(a = 5\\text{ cm}\\) (side \\(a\\) is opposite \\(\\angle A\\)). How many different signs fit this specification?",
     "No sign fits the spec, because side a cannot reach the base line",
     ["Exactly one sign fits, and it is a right triangle","Exactly one sign fits, but it is not a right triangle","Two different signs fit the spec"],
@@ -4367,7 +4399,9 @@ E("u1-ambiguous-design",1,["7.2"],3,"var",varset([
     "At present \\(h = 14 \\times \\sin 45^\\circ \\approx 9.9\\text{ cm}\\) and \\(a = 9\\text{ cm}\\) is shorter than \\(h\\), so no piece fits. Lengthening \\(a\\) to \\(14\\text{ cm}\\) makes \\(a = b\\), and whenever \\(a \\ge b\\) the side can land in only one position: exactly one piece. Shortening \\(a\\) or lengthening \\(b\\) leaves \\(a < h\\) (still none), and reducing \\(\\angle A\\) to \\(30^\\circ\\) gives \\(h = 7\\text{ cm}\\) with \\(h < a < b\\), which is the two-piece case.",
     {});}
 ]));
-E("u1-two-lamps",1,["7.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Cosine law then sine law; the unit's standard two-step.
+// LEVELBASIS: u1-two-lamps=cosine law for the third side, then sine law for the angle
+E("u1-two-lamps",1,["7.2"],2,"gen",function(){
   function rd(d){return d*Math.PI/180;}
   var Aang=0,b=0,c=0,a=0,Bang=0,tries=0,ok=false;
   while(!ok&&tries<400){tries++;
@@ -4389,7 +4423,9 @@ E("u1-two-lamps",1,["7.2"],3,"gen",function(){
   q.figure=triRotSVG(a,b,c,{L:["P","L1","L2"],ang:[Aang+"°","?",null],side:["?",b+" m",c+" m"],rot:rot});
   return q;
 });
-E("u1-scaffold-bay",1,["7.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. A fixed three-step chain: sine law for the angle, angle sum, sine law for the side.
+// LEVELBASIS: u1-scaffold-bay=sine law, angle sum, sine law in a fixed chain
+E("u1-scaffold-bay",1,["7.2"],2,"gen",function(){
   function rd(d){return d*Math.PI/180;}
   var A=0,Btar=0,b=0,a=0,Brev=0,C=0,c=0,tries=0;
   while(tries<400){tries++;
@@ -4666,7 +4702,9 @@ E("u1-race-course",1,["7.3"],2,"gen",function(){
   q.figure=chainTriSVG(AB,BC,angB,AC,CD,AD,angDAC,angD,{rot:rot,hideSides:["BC","CD","AD"]});
   return q;
 });
-E("u1-survey-network",1,["7.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the target angle must be split into parts found in separate triangles, but every step after the split is a taught law application.
+// LEVELBASIS: u1-survey-network=quadrilateral angle as a sum of two triangle angles, each found by the laws
+E("u1-survey-network",1,["7.3"],2,"gen",function(){
   function rd(d){return d*Math.PI/180;}
   var AB,BC,angB,AC,BAC,CD,AD,CAD,angD,BAD,rot,tries=0;
   do{
@@ -4687,7 +4725,9 @@ E("u1-survey-network",1,["7.3"],3,"gen",function(){
   q.figure=chainTriSVG(AB,BC,angB,AC,CD,AD,Math.round(CAD),Math.round(angD),{rot:rot});
   return q;
 });
-E("u1-two-stage-height",1,["7.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The taught two-stage height template: sine law for the distance, then the tangent ratio.
+// LEVELBASIS: u1-two-stage-height=sine law for the distance, then the tangent ratio for the height
+E("u1-two-stage-height",1,["7.3"],2,"gen",function(){
   function rd(d){return d*Math.PI/180;}
   var PQ,angP,angQ,angT,QT,PT,elev,h,rot,tries=0;
   do{
@@ -4706,7 +4746,9 @@ E("u1-two-stage-height",1,["7.3"],3,"gen",function(){
   q.figure=triRotSVG(QT,PT,PQ,{L:["P","Q","T"],ang:[angP+"\u00B0",angQ+"\u00B0",null],side:["?",null,PQ+" m"],rot:rot});
   return q;
 });
-E("u1-regatta-chain",1,["7.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The stem resolves the ambiguity; the rest is a linear two-triangle chain of taught moves.
+// LEVELBASIS: u1-regatta-chain=two-triangle chain with the ambiguous case resolved in the stem
+E("u1-regatta-chain",1,["7.3"],2,"gen",function(){
   function rd(d){return d*Math.PI/180;}
   var angA,AB,BC,h,sinC,C1,C2,B1,B2,AC1,AC2,AD,angDAC,CD,angD,tries=0;
   do{
@@ -4729,7 +4771,9 @@ E("u1-regatta-chain",1,["7.3"],3,"gen",function(){
   q.figure=twoTriSVG(AB,BC,Math.round(B1),AC1,CD,AD,angDAC,Math.round(angD));
   return q;
 });
-E("u1-quad-perimeter",1,["7.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The two-triangles chain with a perimeter total at the end.
+// LEVELBASIS: u1-quad-perimeter=cosine law then sine law, then sum the outside sides
+E("u1-quad-perimeter",1,["7.3"],2,"gen",function(){
   function rd(d){return d*Math.PI/180;}
   var AB,BC,angB,AC,angDAC,angD,angACD,CD,AD,per,rot,tries=0;
   do{
@@ -4749,7 +4793,9 @@ E("u1-quad-perimeter",1,["7.3"],3,"gen",function(){
   q.figure=chainTriSVG(AB,BC,angB,AC,CD,AD,angDAC,angD,{rot:rot,hideSides:["CD","AD"]});
   return q;
 });
-E("u1-offset-angle",1,["7.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Cosine law, sine law, then the straight-line supplement; a fixed chain once the diagram is read.
+// LEVELBASIS: u1-offset-angle=two law applications plus the supplementary angle on a straight line
+E("u1-offset-angle",1,["7.3"],2,"gen",function(){
   function rd(d){return d*Math.PI/180;}
   var AB,BD,angB,DC,BC,AC,AD,ADB,ADC,sinADB,acute,rot,tries=0;
   do{
@@ -4770,7 +4816,9 @@ E("u1-offset-angle",1,["7.3"],3,"gen",function(){
   q.figure=splitTriSVG(BC,AC,AB,BD/BC,{L:["A","B","C"],DL:"D",angB:angB+"\u00B0",sideC:AB+" m",sideA1:BD+" m",rot:rot});
   return q;
 });
-E("u1-harbour-chain",1,["7.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The numeric options require the full computation, and the computation is the taught two-triangle chain.
+// LEVELBASIS: u1-harbour-chain=two-triangle chain, sine law then cosine law
+E("u1-harbour-chain",1,["7.3"],2,"gen",function(){
   function rd(d){return d*Math.PI/180;}
   var AB,angA,angB,angC,AC,BC,AD,angDAC,CD,angD,dSine,dSwap,opts,rot,tries=0;
   do{
@@ -6137,7 +6185,9 @@ E("u2-profit-max",2,["4.2"],2,"gen",function(){
     "The profit parabola opens downward, so its greatest value is at the vertex: \\(x = \\frac{-b}{2a} = \\frac{-"+b+"}{"+(-2*a)+"} = "+xv+"\\)"+". Substituting: \\(P("+xv+") = -"+(a===1?"":a)+"("+xv+")^2 + "+b+" \\times "+xv+" - "+c0+" = \\)<b>\\($"+pmax+"\\)</b>"+(mode===1?", reached when <b>\\("+xv+"\\)</b> are sold":"")+".",
     {a:a,xv:xv,b:b,c0:c0,pmax:pmax,mode:mode});
 });
-E("u2-revenue-max-price",2,["4.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Build the revenue product and read the vertex; the unit's drilled optimization template.
+// LEVELBASIS: u2-revenue-max-price=revenue as price times quantity, maximized at the vertex
+E("u2-revenue-max-price",2,["4.2"],2,"gen",function(){
   var s=pick([5,10,20]),P=pick([4,5,6,8,10]),xs=pick([3,4,5,6,7,8,9,10,12,15]);
   var N=s*(2*xs+P),price=P+xs;
   var ctx=pick([["candle","candles"],["concert ticket","concert tickets"],["smoothie","smoothies"],["bus pass","bus passes"]]);
@@ -6384,7 +6434,9 @@ E("u2-vertex-graph-mc",2,["4.11"],1,"gen",function(){
   q.figure=parSVG(a,b,c,{labels:"values",marks:[{x:h,y:k}]});
   return q;
 });
-E("u2-vertex-fraction-y",2,["4.11"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Difficulty is not demand: the extra load is fractional arithmetic inside the taught vertex routine.
+// LEVELBASIS: u2-vertex-fraction-y=vertex routine with fractional coefficients
+E("u2-vertex-fraction-y",2,["4.11"],2,"gen",function(){
   var b=pick([-9,-7,-5,-3,-1,1,3,5,7,9]),c=ri(-9,12);
   var yv=(4*c-b*b)/4;
   return numq("What is the y-coordinate of the vertex of \\(y = "+quadB(1,b,c)+"\\)? Give the exact value.",
@@ -6605,7 +6657,9 @@ E("u2-expand-vertex-form",2,["4.15"],2,"gen",function(){
     {a:a,h:h,k:k,b:b,c:c});
 });
 /* --- 4.16: equation from characteristics --- */
-E("u2-a-from-intercepts-point",2,["4.16"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The factored form is given in the stem; substitute the point and solve for a.
+// LEVELBASIS: u2-a-from-intercepts-point=substitute a point into the given factored form and solve
+E("u2-a-from-intercepts-point",2,["4.16"],2,"gen",function(){
   var p=ri(-6,-1),q=ri(1,6),a=pick([1,2,3,-1,-2]),xp=pick([0,1,-1]),tries=0;
   while(((xp===p||xp===q)||(xp===0&&a*p*q===0))&&tries<40){xp=pick([0,1,-1,2,-2]);tries++;}
   var yp=a*(xp-p)*(xp-q);
@@ -6633,7 +6687,9 @@ E("u2-eq-from-characteristics",2,["4.16"],2,"gen",function(){
     "The vertex \\(("+h+", "+k+")\\) goes into vertex form as \\(h = "+h+"\\) and \\(k = "+k+"\\)"+", and opening "+(a>0?"upward means \\(a > 0\\)":"downward means \\(a < 0\\)")+". Of the choices, only <b>"+vertT(a,h,k)+"</b> has that vertex and that opening.",
     {a:a,h:h,k:k});
 });
-E("u2-eq-from-table",2,["4.16"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Three features read off by the taught routine; the options eliminate feature by feature.
+// LEVELBASIS: u2-eq-from-table=read vertex, direction and stretch from a table and match
+E("u2-eq-from-table",2,["4.16"],2,"gen",function(){
   var a=pick([1,-1]),h=ri(-3,3),k=ri(-6,9),tries=0;
   while((k===0||h===0)&&tries<40){h=ri(-3,3);k=ri(-6,9);tries++;}
   var xs=[h-2,h-1,h,h+1,h+2],ys=xs.map(function(x){return a*(x-h)*(x-h)+k;});
@@ -7496,7 +7552,9 @@ E("u4-radical-equation",4,["1.9"],2,"gen",function(){
   return numq("Solve \\(\\sqrt{x + "+a+"} = "+b+"\\). Give the value of x.",
     x,0.011,"Square both sides: \\[\\begin{aligned} x + "+a+" &= "+(b*b)+" \\\\ x &= "+(b*b)+" - "+a+" \\\\ &= "+x+" \\end{aligned}\\] Check: \\(\\sqrt{"+x+" + "+a+"} = \\sqrt{"+(b*b)+"} = "+b+"\\) \u2713.",{a:a,b:b});
 });
-E("u4-extraneous",4,["1.11"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the question asks why, but the why is the unit's standard phrase verbatim in every deal and the diagnosis is one sign check.
+// LEVELBASIS: u4-extraneous=name why a root is extraneous; the standard reason, found by one sign check
+E("u4-extraneous",4,["1.11"],2,"gen",function(){
   var b=pick([1,2,3,4]);var r=2*b+ri(1,6);var e=2*b+1-r;var a=b*b-r*e;
   var radicand="x + "+a;
   var frame=pick([
@@ -7508,7 +7566,9 @@ E("u4-extraneous",4,["1.11"],3,"gen",function(){
     ["\\(x = "+r+"\\) is extraneous - it is the larger answer, and the larger answer from squaring is always false","Neither is extraneous - squaring both sides never creates false roots, so both candidates work in the original equation","Both are extraneous, so the equation has no solution - each candidate fails when substituted back into the equation"],
     "Check \\(x = "+e+"\\): \\(\\sqrt{"+e+" + "+a+"} = \\sqrt{"+(e+a)+"} = "+Math.sqrt(e+a)+"\\), but \\(x - "+b+" = "+(e-b)+" < 0\\). A principal square root cannot equal a negative number, so \\(x = "+e+"\\) crept in when we squared. \\(x = "+r+"\\) checks: \\(\\sqrt{"+(r+a)+"} = "+Math.sqrt(r+a)+" = "+(r-b)+"\\) \u2713.",{b:b,r:r,e:e,a:a});
 });
-E("u4-defined-count",4,["1.5"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The taught domain procedure over several steps; the count is read off the intersected interval.
+// LEVELBASIS: u4-defined-count=intersect the radicand conditions and count the integers
+E("u4-defined-count",4,["1.5"],2,"gen",function(){
   function sub(v){return v>=0?"x - "+v:"x + "+(-v);}
   var mode=ri(0,2),prompt="",sol="",ans=0;
   if(mode===0){
@@ -7526,7 +7586,9 @@ E("u4-defined-count",4,["1.5"],3,"gen",function(){
   }
   return numq(prompt,ans,0.011,sol,{mode:mode});
 });
-E("u4-repair-simplify",4,["1.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Error framing does not raise the level: the student never has to identify the error; as delivered the item is simplify the radical.
+// LEVELBASIS: u4-repair-simplify=simplify a radical; the error framing needs no diagnosis
+E("u4-repair-simplify",4,["1.2"],2,"gen",function(){
   var sqf=[2,3,5,6,7,10,11,13,14,15];
   var mode=ri(0,1);
   if(mode===0){
@@ -8287,7 +8349,9 @@ E("u4-extraneous-valid-root",4,["1.11"],2,"gen",function(){
     {a:a,c:c,r1:r1,r2:r2});
 });
 
-E("u4-no-solution-equation",4,["1.11"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 1. One recalled fact decides it: the principal root is non-negative, so the equation cannot hold; no procedure is run.
+// LEVELBASIS: u4-no-solution-equation=recall that a principal square root is never negative
+E("u4-no-solution-equation",4,["1.11"],1,"gen",function(){
   var a=ri(1,5);
   var k=ri(2,6);
   var r=k*k-a;
@@ -8541,7 +8605,9 @@ E("u6-poster-cost",6,["6.14","6.17"],2,"gen",function(){
     "A print shop enlarges a 10 cm by 15 cm photo to a width of "+fmt(W)+" cm, keeping the proportions. Printing costs $"+fmt(rate)+" per \\(\\text{cm}^2\\). What is the cost of the enlarged print, in dollars? (Just the number.)"]);
   return numq(frame,Math.round(cost*100)/100,0.02,"Scale factor \\(= "+fmt(W)+" \\div 10 = "+fmt(kw)+"\\), so the height becomes \\(15 \\times "+fmt(kw)+" = "+fmt(H)+"\\text{ cm}\\). Area \\(= "+fmt(W)+" \\times "+fmt(H)+" = "+fmt(area)+"\\text{ cm}^2\\) (that is the original \\(150\\text{ cm}^2\\) times \\("+fmt(kw)+"^2\\), as areas scale by \\(k^2\\)). Cost \\(= "+fmt(area)+" \\times \\$"+fmt(rate)+" = \\)<b>\\(\\$"+fmt(cost)+"\\)</b>.",{kw:kw,area:area,rate:rate});
 });
-E("u6-work-rate-solo",6,["6.16","6.23"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the backward direction and the ratio relation must be assembled, but the rate-addition model is the unit's taught work-rate template and every deal has the same structure.
+// LEVELBASIS: u6-work-rate-solo=work backwards from a combined time and a rate ratio to a solo time
+E("u6-work-rate-solo",6,["6.16","6.23"],2,"gen",function(){
   var ctx=pick([
     {b:"hoses",one:"hose",job:"fill a water tank"},
     {b:"snow blowers",one:"snow blower",job:"clear a parking lot"},
@@ -8556,7 +8622,9 @@ E("u6-work-rate-solo",6,["6.16","6.23"],3,"gen",function(){
     "Rates add when the "+ctx.b+" work together. The combined rate is \\(\\frac{1}{"+T+"}\\) of the job per hour. If the slower "+ctx.one+" works at rate \\(r\\), the faster works at rate \\("+k+"r\\), so \\("+k+"r + r = \\frac{1}{"+T+"}\\), which gives \\(r = \\frac{1}{"+slow+"}\\) of the job per hour. The slower "+ctx.one+" alone takes \\("+slow+"\\) hours, and the faster one takes \\("+slow+" \\div "+k+" = "+fast+"\\) hours. The question asks for the "+(mode===0?"slower":"faster")+" one: <b>\\("+ans+"\\text{ hours}\\)</b>.",
     {T:T,k:k,mode:mode});
 });
-E("u6-justify-consistency",6,["6.16","6.17"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. As delivered only a name is required; the deciding work is comparing two ranges, a routine two-step discrimination.
+// LEVELBASIS: u6-justify-consistency=compare two sets' ranges to judge consistency
+E("u6-justify-consistency",6,["6.16","6.17"],2,"gen",function(){
   var ctx=pick([
     {who:"bus drivers",names:["Mina","Theo"],act:"Trip times for the same route, in minutes"},
     {who:"ferry captains",names:["June","Omar"],act:"Crossing times for the same crossing, in minutes"},
@@ -8576,7 +8644,9 @@ E("u6-justify-consistency",6,["6.16","6.17"],3,"gen",function(){
     "Consistency is about spread, not speed. "+cName+"\u2019s times run from "+Math.min.apply(null,tight)+" to "+Math.max.apply(null,tight)+", a range of "+rng(tight)+", while "+oName+"\u2019s run from "+Math.min.apply(null,wide)+" to "+Math.max.apply(null,wide)+", a range of "+rng(wide)+". Their averages are close ("+fmt(sum(tight)/5,1)+" min and "+fmt(sum(wide)/5,1)+" min), so the averages do not decide it. The tighter spread makes <b>"+cName+"</b> the more consistent one.",
     {base:base,cIdx:cIdx});
 });
-E("u6-breakeven-plans",6,["6.17","6.19"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Equate two cost expressions and solve the linear equation; the drilled breakeven template.
+// LEVELBASIS: u6-breakeven-plans=break-even point of two cost plans
+E("u6-breakeven-plans",6,["6.17","6.19"],2,"gen",function(){
   var fr=pick([
     "A moving company rents trucks under two plans.",
     "A car rental agency offers two plans."]);
@@ -8587,7 +8657,9 @@ E("u6-breakeven-plans",6,["6.17","6.19"],3,"gen",function(){
     "Write each cost as a per-km rate times the distance, plus the fixed fee; the per-km charge is the slope of the cost graph. Plan A: \\(C = "+f1+" + "+fmt(r1)+"d\\). Plan B: \\(C = "+f2+" + "+fmt(r2)+"d\\). Setting the costs equal: \\("+f1+" + "+fmt(r1)+"d = "+f2+" + "+fmt(r2)+"d\\), so \\("+fmt(dr)+"d = "+df+"\\), and \\(d = \\)<b>\\("+d+"\\text{ km}\\)</b>. Below that distance the lower fee wins; above it, the lower per-km rate wins.",
     {f1:f1,f2:f2,r1:r1,r2:r2});
 });
-E("u6-sail-scale-mc",6,["6.10","6.14"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Apply the area scale factor and convert units; both are taught moves, identical every deal.
+// LEVELBASIS: u6-sail-scale-mc=area scale factor k squared, then square centimetres to square metres
+E("u6-sail-scale-mc",6,["6.10","6.14"],2,"gen",function(){
   var Am=0,k=0,tries=0,ok=false,key=0,d1=0,d2=0,d3=0;
   while(!ok&&tries<400){tries++;
     Am=pick([24,30,36,40,45,48,50,60]);k=pick([20,24,25,30,36,40,50]);
@@ -9113,7 +9185,9 @@ E("u6-sf3d-rep",6,["6.8"],2,"gen",function(){
 /* --- 6.11: surface area and volume of a 3-D object from the scale
    diagram. Each numeric entry works both quantities; the typed
    answer is the second part. --- */
-E("u6-model-vol",6,["6.11"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. A fixed chain of taught moves: scale, volume formula, unit conversion; length is not demand.
+// LEVELBASIS: u6-model-vol=scale the dimensions, apply the volume formula, convert units
+E("u6-model-vol",6,["6.11"],2,"gen",function(){
   var mode=ri(0,1);
   if(mode===0){
     var combos=[[10,8,6,50],[12,10,8,25],[10,10,5,40],[8,6,5,50],[20,10,10,20],[12,8,6,50],[15,10,6,20],[10,6,4,100],[14,10,8,25],[16,12,6,25],[9,6,6,50],[18,10,5,20],[12,12,12,25],[7,5,5,100],[24,15,10,20],[13,9,6,100]];
@@ -9148,7 +9222,9 @@ E("u6-model-sa-mc",6,["6.11"],2,"gen",function(){
     [fmtF(d1,2)+" square metres",fmtF(d2,2)+" square metres",fmtF(d3,2)+" square metres"],
     sol,{k:k,SAm:SAm,key:key});
 });
-E("u6-model-sa",6,["6.11"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. A fixed chain of taught moves: scale, surface area formulas, unit conversion; length is not demand.
+// LEVELBASIS: u6-model-sa=scale the dimensions, apply the surface area formulas, convert units
+E("u6-model-sa",6,["6.11"],2,"gen",function(){
   var mode=ri(0,1);
   if(mode===0){
     var combos=[[5,12,20],[4,10,25],[6,15,20],[5,10,40],[8,10,25],[4,12,50],[6,12,20],[8,15,20],[3,9,50],[7,14,20],[9,18,20],[10,20,10]];
@@ -9213,7 +9289,9 @@ E("u6-plan-room-mc",6,["6.12"],2,"gen",function(){
     [fmtF(p*k/10,1)+" metres",fmtF(p*k/1000,1)+" metres",fmtF(key+p,1)+" metres"],
     sol,{k:k,p:p,key:key});
 });
-E("u6-diagram-cost",6,["6.12"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Scale, measure, price: three taught moves in a fixed chain.
+// LEVELBASIS: u6-diagram-cost=scale diagram measurements, then cost from perimeter or area
+E("u6-diagram-cost",6,["6.12"],2,"gen",function(){
   var mode=ri(0,2);
   if(mode===0){
     var k=pick([20,25,40,50]);
@@ -9267,7 +9345,9 @@ E("u6-formula-vol",6,["6.13"],2,"gen",function(){
     "Rearrange the formula to isolate the height, then substitute: \\[ \\begin{aligned} V &= \\pi r^2 h \\\\ h &= \\frac{V}{\\pi r^2} \\\\ &= \\frac{"+fmt(V2,2)+"}{3.14 \\times "+r+"^2} \\\\ &= \\frac{"+fmt(V2,2)+"}{"+fmt(3.14*r*r,2)+"} \\\\ &= "+h2+"\\text{ cm} \\end{aligned} \\] The height is <b>"+h2+" centimetres</b>.",
     {mode:mode,r:r,h:h2,V:V2});
 });
-E("u6-formula-sa",6,["6.13"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The stem supplies the formula; substituting and solving for one unknown is the taught routine.
+// LEVELBASIS: u6-formula-sa=solve a given surface area formula for the missing dimension
+E("u6-formula-sa",6,["6.13"],2,"gen",function(){
   var mode=ri(0,1);
   if(mode===0){
     var l=ri(2,12),w=ri(2,12),h=ri(2,12);
@@ -9424,7 +9504,9 @@ E("u6-rate-context-mc",6,["6.22"],2,"gen",function(){
     ["$"+fmtF(r*(h+2),2),"$"+fmtF(r*(h-1),2),"$"+fmtF(K2+h,2)],
     sol,{mode:mode,r:r,h:h,K:K2});
 });
-E("u6-rate-travel",6,["6.22"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Each variant is one taught rate routine; no variant requires assembling a path.
+// LEVELBASIS: u6-rate-travel=travel time, average speed or fuel cost by the rate routines
+E("u6-rate-travel",6,["6.22"],2,"gen",function(){
   var mode=ri(0,2);
   if(mode===0){
     var v1=pick([50,60,70,80,90,100]),t1=pick([0.5,1,1.5,2,2.5,3]);
@@ -9998,7 +10080,9 @@ E("u7-valid-argument",7,["2.3"],2,"var",varset([
     ["Yes - the conclusion sounds reasonable, Ms. Lee is at the school daily, and nothing in the premises rules out her being a teacher there","Yes - every statement in the argument is about the school, its keys, and an argument stays valid when all of its statements stay on the one topic","No - an argument is only valid if it contains numbers, measurements or a calculation, and this argument contains nothing but words about keys"],
     "The premise puts teachers inside the bigger group of key-holders. Membership in the bigger group cannot prove membership in the smaller one \u2014 the same backwards step as the rectangle argument.",{});}
 ]));
-E("u7-proof-error",7,["2.8"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the algebraic variants present the whole argument and their flaws are the unit's standard cautionary tales; the diagram variant carries genuine diagnosis.
+// LEVELBASIS: u7-proof-error=spot the flaw in a short proof
+E("u7-proof-error",7,["2.8"],2,"var",varset([
   function(){return mcq("A famous fake proof starts with \\(a = b\\), multiplies out to reach \\((a - b)(a + b) = b(a - b)\\), then cancels \\((a - b)\\) from both sides — and ends with \\(2 = 1\\). Where is the error?",
     "Cancelling \\((a - b)\\) divides both sides by \\(a - b\\), which is \\(0\\) — division by zero is not allowed",
     ["The error is in the first line: \\(a\\) can never equal \\(b\\), because two letters cannot name one number","The error is that \\((a + b)\\) should be \\((a - b)\\), because each term there should come from a subtraction","There is no error; the proof shows \\(2 = 1\\), which means arithmetic breaks down when letters replace numbers"],
@@ -10858,7 +10942,9 @@ E("u5-ci-shrink",5,["8.18"],2,"gen",function(){
     ans,0.011,
     "Margin of error changes like \\(\\frac{1}{\\sqrt{n}}\\). Going from \\("+n0+"\\) to \\("+n1+"\\) people multiplies the sample by \\("+(grow?(d*d):"\\frac{1}{"+(d*d)+"}")+"\\), so the margin of error "+(grow?"divides":"multiplies")+" by \\("+d+"\\): <b>\\("+fmt(moe0)+" "+(grow?"\\div ":"\\times ")+d+" = "+fmt(ans)+"\\)</b> percentage points.",{n0:n0,n1:n1,moe0:moe0,d:d,ans:ans});
 });
-E("u5-poll-position",5,["8.20","8.22"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. An interval-to-counts routine over several steps; the claim's number supplies the only decision.
+// LEVELBASIS: u5-poll-position=convert a poll interval to counts and test the claim
+E("u5-poll-position",5,["8.20","8.22"],2,"var",varset([
   function(){return mcq("An advertisement announces: \u2018In a survey, \\(80\\%\\) of users said our toothpaste gave them a cleaner feeling!\u2019 The fine print says the survey is accurate within \\(\\pm 4\\) percentage points, \\(9\\) times out of \\(10\\). Which statement is the honest summary of the survey?",
     "The survey supports a range of about \\(76\\% \\text{ to } 84\\%\\) \u2014 the ad quotes the single middle number as if it were exact",
     ["At least \\(80\\%\\) for sure \u2014 that is the number the survey found, and the true figure cannot fall below a found figure","The range is \\(72\\% \\text{ to } 88\\%\\), because the margin counts twice on each side, once below the figure and once above it","The ad is fair \u2014 being right \\(9\\) times out of \\(10\\) makes the \\(80\\%\\) nearly exact, so the single figure is fair"],
@@ -11946,7 +12032,9 @@ E("u2-count-intercepts",2,["4.15"],1,"gen",function(){
   q.figure=parSVG(a,-2*a*h,a*h*h+k,{});
   return q;
 });
-E("u2-max-area",2,["4.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Fixed dimensions, product, vertex: the drilled area template.
+// LEVELBASIS: u2-max-area=area product maximized at the vertex
+E("u2-max-area",2,["4.2"],2,"gen",function(){
   var F=4*ri(6,40);
   var w=F/4,maxA=F*F/8,mode=ri(0,2);
   var c=pick([
@@ -12039,7 +12127,9 @@ E("u3-setup-equation",3,["4.3"],2,"var",varset([
     ["\\(0 = -5t^2 + 20t + 3\\)","\\(t = -5(18)^2 + 20(18) + 3\\)","\\(18 = -5t^2 + 20t\\)"],
     "Set the height function equal to the target height: \\(h(t) = 18\\). Substituting \\(18\\) for \\(t\\) (the second option) would evaluate the height at \\(t = 18\\) s instead.");},figSetupEq3)
 ]));
-E("u3-border",3,["4.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the canonical border-area modelling template; the equation is assembled the identical way every deal.
+// LEVELBASIS: u3-border=border area model from outer minus inner dimensions
+E("u3-border",3,["4.3"],2,"gen",function(){
   var L=pick([12,16,18,20,24,30]),W=pick([8,10,12,14]),w=pick([1,1.5,2,2.5,3]),tries=0;
   while(W>=L&&tries<30){W=pick([8,10,12,14]);tries++;}
   var T=(L+2*w)*(W+2*w);
@@ -12707,7 +12797,9 @@ E("u2-vertex-time",2,["4.2"],2,"gen",function(){
   q.figure=trajSVG(-5,B,C);
   return q;
 });
-E("u2-fence-max",2,["4.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The same drilled template as u2-max-area with a fence constraint.
+// LEVELBASIS: u2-fence-max=fenced area product maximized at the vertex
+E("u2-fence-max",2,["4.2"],2,"gen",function(){
   var k=ri(6,20),P=4*k,mode=ri(0,1),area=2*k*k;
   var ctx=pick([["rectangular garden","a house wall"],["rectangular dog pen","a barn wall"],["rectangular patio","an existing fence"],["rectangular chicken run","a shed wall"]]);
   var prompt="A "+ctx[0]+" is built against "+ctx[1]+", so fencing is needed on only three sides. A total of "+P+" m of fencing is available. ";
@@ -12861,7 +12953,9 @@ E("u8-corresponding-algebra",8,["5.8"],2,"gen",function(){
   q.figure=transversalSVG("TR","("+expr(a,b)+")°","BR","?");
   return q;
 });
-E("u8-correspondence",8,["5.6"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. A taught matching routine over three givens; care, not path-finding.
+// LEVELBASIS: u8-correspondence=match corresponding parts from three givens
+E("u8-correspondence",8,["5.6"],2,"gen",function(){
   var tris=pick([["ABC","DEF"],["PQR","STU"],["XYZ","UVW"],["JKL","MNO"],["FGH","BCD"],["RST","UVW"],["GHJ","KLM"]]);
   var T1=tris[0],T2=tris[1];
   var perm=shuffle([0,1,2]);
@@ -12881,7 +12975,9 @@ E("u8-correspondence",8,["5.6"],3,"gen",function(){
     "Match the vertices through the equal parts: "+T1.charAt(0)+" pairs with "+L2(0)+", "+T1.charAt(1)+" pairs with "+L2(1)+", and "+T1.charAt(2)+" pairs with "+L2(2)+". Writing the second triangle in that corresponding order gives <b>"+keyStmt+"</b>. In a congruence statement, the order of the letters is part of the claim.",
     {perm:perm,mode:mode});
 });
-E("u8-parallel-x-value",8,["5.9"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Two taught theorems chained in a fixed order, then a linear solve.
+// LEVELBASIS: u8-parallel-x-value=parallel-line angle theorems in fixed order, then solve
+E("u8-parallel-x-value",8,["5.9"],2,"gen",function(){
   var p=0,q=0,E=0,a=2,x=0,b=0,tries=0,ok=false;
   while(!ok&&tries<400){tries++;
     p=ri(35,70);q=ri(35,70);E=p+q;a=pick([2,3,4]);x=ri(8,30);
@@ -12893,7 +12989,9 @@ E("u8-parallel-x-value",8,["5.9"],3,"gen",function(){
     "Start with the triangle: an exterior angle equals the sum of the two remote interior angles, so the first co-interior angle measures \\("+p+"^\\circ + "+q+"^\\circ = "+E+"^\\circ\\). Two lines are parallel exactly when co-interior angles are supplementary, so \\("+a+"x + "+b+" = 180 - "+E+" = "+(180-E)+"\\). Then \\("+a+"x = "+(180-E-b)+"\\), giving \\(x = \\)<b>\\("+x+"\\)</b>.",
     {p:p,q:q,a:a,b:b});
 });
-E("u8-isosceles-exterior",8,["5.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Two taught results in sequence, identical every deal.
+// LEVELBASIS: u8-isosceles-exterior=isosceles base angles, then the exterior angle
+E("u8-isosceles-exterior",8,["5.3"],2,"gen",function(){
   if(Math.random()<0.5){
     var E=2*ri(50,80);var ans=E/2;
     return numq("In \\(\\triangle ABC\\), \\(AB = AC\\). The exterior angle at \\(A\\) measures \\("+E+"^\\circ\\). What is the measure of \\(\\angle B\\), in degrees?",
@@ -12948,7 +13046,9 @@ E("u8-exterior-algebra",8,["5.11"],3,"gen",function(){
    Adds a second Level 3 for Unit 8 and another for Unit 2. */
 
 /* --- Unit 2: Quadratic Functions --- */
-E("u2-revenue-build",2,["4.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the model is the deliverable and the discriminating option needs the full expansion, but it is the unit's drilled template with testable options.
+// LEVELBASIS: u2-revenue-build=build the revenue model from a price-change scenario
+E("u2-revenue-build",2,["4.2"],2,"gen",function(){
   var fr=null,P=0,N=0,s=0,d=0,tries=0,ok=false,keyS="",d1S="",d2S="",d3S="";
   function R(t){return "\\(R(x) = "+quadB(t[0],t[1],t[2])+"\\)";}
   while(!ok&&tries<400){tries++;
@@ -12974,7 +13074,9 @@ E("u2-revenue-build",2,["4.2"],3,"gen",function(){
   q.figure=parSVG(A,B,C,{xrange:[0,N/d],xLab:"x",yLab:"R(x)",aria:"Revenue parabola"});
   return q;
 });
-E("u2-function-from-vertex-point",2,["4.15","4.16"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Reverse-construction qualification: the construction is named by indicators 4.15 and 4.16, and the options are testable by substitution.
+// LEVELBASIS: u2-function-from-vertex-point=vertex form from a vertex and a point
+E("u2-function-from-vertex-point",2,["4.15","4.16"],2,"gen",function(){
   var a=0,h=0,k=0,side=0,tries=0,ok=false,keyS="",d1S="",d2S="",d3S="",px=0,py=0;
   while(!ok&&tries<400){tries++;
     a=pick([-3,-2,-1,1,2,3]);h=ri(-5,5);k=ri(-8,8);side=pick([-2,2]);
@@ -13228,7 +13330,9 @@ E("u8-angle-chase",8,["5.8"],2,"var",varset([
    each other: U1 16, U2 28, U3 28, U4 31, U6 17, U7 17, U8 22. */
 
 /* --- Unit 1: Acute Triangle Trigonometry --- */
-E("u1-ambiguous-count",1,["7.2"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The taught height comparison decides all three variants.
+// LEVELBASIS: u1-ambiguous-count=ambiguous-case count by the taught height comparison
+E("u1-ambiguous-count",1,["7.2"],2,"var",varset([
   function(){return mcq("In \\(\\triangle ABC\\), \\(\\angle A = 40^\\circ\\), side \\(b = 10\\text{ cm}\\) and side \\(a = 5\\text{ cm}\\) (\\(a\\) is opposite \\(\\angle A\\)). How many different triangles fit this information?",
     "No triangle is possible",
     ["Exactly one triangle (a right triangle)","Exactly one triangle","Two different triangles are possible"],
@@ -13250,7 +13354,9 @@ E("u1-ambiguous-count",1,["7.2"],3,"var",varset([
     "Side \\(a = 11\\text{ cm}\\) is longer than side \\(b = 9\\text{ cm}\\), so it can only land in one position past the foot of the height — exactly one triangle. (Two triangles need \\(h < a < b\\).)",
     {});}
 ]));
-E("u1-median-length",1,["7.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the median decomposition must be assembled, but every step after it is a taught law application.
+// LEVELBASIS: u1-median-length=median length by decomposing into sub-triangles and applying the laws
+E("u1-median-length",1,["7.3"],2,"gen",function(){
   function rd(d){return d*Math.PI/180;}
   var p=ri(6,20),q=ri(6,20),A=ri(35,130);
   var a2=p*p+q*q-2*p*q*Math.cos(rd(A)),a=Math.sqrt(a2);
@@ -13413,7 +13519,9 @@ E("u6-map-distance",6,["6.9"],2,"gen",function(){
 });
 
 /* --- Unit 7: Reasoning --- */
-E("u7-proof-repair",7,["2.8"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 1. The stem names the mechanism; the lost root is read off the cancelled factor in one inference, and no explanation of the error is required.
+// LEVELBASIS: u7-proof-repair=read the lost root off the cancelled factor
+E("u7-proof-repair",7,["2.8"],1,"gen",function(){
   var f=pick([1,-1]);var a=ri(2,9);var rootA=f*a;var b=ri(2,9);if(b===rootA)b=b+1;
   var term=rootA>=0?"(x - "+rootA+")":"(x + "+(-rootA)+")";
   return numq("A student solves \\(x"+term+" = "+b+term+"\\) by cancelling the factor \\("+term+"\\) from both sides, and reports the single solution \\(x = "+b+"\\). Cancelling that factor lost one solution. What is the missing solution?",
@@ -13421,7 +13529,9 @@ E("u7-proof-repair",7,["2.8"],3,"gen",function(){
     "Cancelling \\("+term+"\\) amounts to dividing both sides by it, which throws away the case where the factor itself is zero. Move everything to one side instead: \\(x"+term+" - "+b+term+" = "+term+"(x - "+b+") = 0\\), so the solutions are \\(x = "+rootA+"\\) and \\(x = "+b+"\\). The missing solution is <b>\\(x = "+rootA+"\\)</b>, exactly the value that makes the cancelled factor zero.",
     {rootA:rootA,b:b});
 });
-E("u7-smallest-counterexample",7,["2.4"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 1. The generator makes the first candidate in the family the counterexample on every deal; one check.
+// LEVELBASIS: u7-smallest-counterexample=the first candidate in the family disproves the claim
+E("u7-smallest-counterexample",7,["2.4"],1,"var",varset([
   function(){return numq("Conjecture: \u2018Every multiple of \\(4\\) is a multiple of \\(8\\).\u2019 What is the smallest positive multiple of \\(4\\) that disproves it?",
     4,0.011,"The multiples of \\(4\\) are \\(4, 8, 12, 16, \\ldots\\) The very first one, \\(4\\), is not a multiple of \\(8\\), so it is a counterexample, and no smaller positive multiple of \\(4\\) exists.",{});},
   function(){return numq("Conjecture: \u2018Every multiple of \\(6\\) is a multiple of \\(9\\).\u2019 What is the smallest positive multiple of \\(6\\) that disproves it?",
@@ -13433,7 +13543,9 @@ E("u7-smallest-counterexample",7,["2.4"],3,"var",varset([
   function(){return numq("For whole numbers \\(n\\), the expression \\(n^2 + n + 11\\) gives a prime for \\(n = 0, 1, 2, \\ldots, 9\\). A student conjectures it is prime for every whole number. For what value of \\(n\\) does it first fail?",
     10,0.011,"Keep testing past the cases given: at \\(n = 10\\), \\(10^2 + 10 + 11 = 121 = 11 \\times 11\\), which is not prime. The pattern survived ten cases and still failed, which is why checking cases can support a conjecture but never prove it.",{});}
 ]));
-E("u7-counterexample-name",7,["2.4"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 1. Recall of standard shape names; no analysis is run.
+// LEVELBASIS: u7-counterexample-name=name a standard counterexample shape
+E("u7-counterexample-name",7,["2.4"],1,"var",varset([
   function(){return textq("Conjecture: \u2018A quadrilateral with all four sides equal is a square.\u2019 Name a quadrilateral with all sides equal that is not a square. (Type the name of the shape.)",
     ["rhombus"],
     "A <b>rhombus</b> has all four sides equal, but its angles need not be right angles, so it need not be a square. A single counterexample disproves the conjecture.",{});},
@@ -13560,4 +13672,4 @@ window.__BANK_BIMODAL={"u1-ambiguous-count":"a","u1-ambiguous-design":"b","u1-an
    the entry's level under the adopted criteria card, shown in
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
-window.__BANK_LEVELBASIS={};
+window.__BANK_LEVELBASIS={"u1-ambiguous-count":"ambiguous-case count by the taught height comparison","u1-ambiguous-design":"ambiguous-case count by the taught height comparison","u1-diagram-both-laws":"which law can start, judged from the givens","u1-diagram-chain-setup":"law and start-point selection by the taught applicability checks","u1-diagram-complete-plan":"sequence the cosine law, sine law and angle sum in a workable order","u1-diagram-flaw-hunt":"audit a worked setup against the standard three-flaw menu","u1-harbour-chain":"two-triangle chain, sine law then cosine law","u1-isosceles-span":"cosine law for the base of an isosceles triangle","u1-median-length":"median length by decomposing into sub-triangles and applying the laws","u1-offset-angle":"two law applications plus the supplementary angle on a straight line","u1-quad-perimeter":"cosine law then sine law, then sum the outside sides","u1-regatta-chain":"two-triangle chain with the ambiguous case resolved in the stem","u1-regatta-choice":"sine-law chain with the ambiguous-case choice stated in the stem","u1-scaffold-bay":"sine law, angle sum, sine law in a fixed chain","u1-survey-network":"quadrilateral angle as a sum of two triangle angles, each found by the laws","u1-two-lamps":"cosine law for the third side, then sine law for the angle","u1-two-stage-height":"sine law for the distance, then the tangent ratio for the height","u1-two-triangles":"cosine law then sine law across a shared side; the taught two-triangle chain","u2-a-from-intercepts-point":"substitute a point into the given factored form and solve","u2-eq-from-table":"read vertex, direction and stretch from a table and match","u2-fence-max":"fenced area product maximized at the vertex","u2-function-from-vertex-point":"vertex form from a vertex and a point","u2-max-area":"area product maximized at the vertex","u2-revenue-build":"build the revenue model from a price-change scenario","u2-revenue-max-price":"revenue as price times quantity, maximized at the vertex","u2-vertex-fraction-y":"vertex routine with fractional coefficients","u3-border":"border area model from outer minus inner dimensions","u4-defined-count":"intersect the radicand conditions and count the integers","u4-extraneous":"name why a root is extraneous; the standard reason, found by one sign check","u4-no-solution-equation":"recall that a principal square root is never negative","u4-repair-simplify":"simplify a radical; the error framing needs no diagnosis","u5-ad-claim":"recognize the misleading mean in an advertising claim","u5-ci-majority":"test a majority claim against a confidence interval","u5-media-position":"judge a media position from the statistics supplied","u5-media-ratio-claim":"check a ratio claim against the computed benchmark","u5-pk-generalization-critique":"recognize the sound critique of a generalization","u5-pk-supported-conclusion":"match a conclusion's scope to the sample described","u5-poll-position":"convert a poll interval to counts and test the claim","u5-position-argument":"test a position against a confidence interval","u5-sd-decisions":"compare distances to a threshold in standard-deviation units","u6-breakeven-plans":"break-even point of two cost plans","u6-diagram-cost":"scale diagram measurements, then cost from perimeter or area","u6-formula-sa":"solve a given surface area formula for the missing dimension","u6-justify-consistency":"compare two sets' ranges to judge consistency","u6-model-sa":"scale the dimensions, apply the surface area formulas, convert units","u6-model-vol":"scale the dimensions, apply the volume formula, convert units","u6-rate-travel":"travel time, average speed or fuel cost by the rate routines","u6-sail-scale-mc":"area scale factor k squared, then square centimetres to square metres","u6-work-rate-solo":"work backwards from a combined time and a rate ratio to a solo time","u7-counterexample-name":"name a standard counterexample shape","u7-proof-error":"spot the flaw in a short proof","u7-proof-repair":"read the lost root off the cancelled factor","u7-smallest-counterexample":"the first candidate in the family disproves the claim","u8-correspondence":"match corresponding parts from three givens","u8-isosceles-exterior":"isosceles base angles, then the exterior angle","u8-parallel-x-value":"parallel-line angle theorems in fixed order, then solve"};

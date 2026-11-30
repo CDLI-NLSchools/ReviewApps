@@ -89,7 +89,6 @@
 // CRMARKS: u2-evaluate-f=1
 // CRMARKS: u2-vertex-shift=1
 // CRMARKS: u2-factored-max-height=2
-// CRMARKS: u3-formula-exact-roots=2
 // CRMARKS: u3-squares-area=3
 // CRMARKS: u3-number-pair=2
 // CRMARKS: u4-compare-radicals=1
@@ -103,6 +102,66 @@
 // CRMARKS: u7-chain-conclusion=3
 // CRMARKS: u7-false-pattern=2
 // CRMARKS: u7-figure-pattern=1
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u1-sine-side-mc=2
+// CRMARKS: u1-cosine-angle-mc=2
+// CRMARKS: u1-crossing-distance=2
+// CRMARKS: u1-law-choice-context=2
+// CRMARKS: u2-which-quadratic=2
+// CRMARKS: u3-formula-repair=3
+// CRMARKS: u3-discriminant-parameter=3
+// CRMARKS: u8-proof-reason=2
+// CRMARKS: u1-law-formula=2
+// CRMARKS: u8-correspondence=3
+// CRMARKS: u2-revenue-build=3
+// CRMARKS: u2-function-from-vertex-point=3
+// CRMARKS: u2-concavity=2
+// CRMARKS: u3-discriminant-nature=2
+// CRMARKS: u7-deductive-chain=2
+// BIMODAL: u3-factor-nonmonic=b
+// BIMODAL: u8-multi-angle=a
+// BIMODAL: u8-angle-chase=a
+// BIMODAL: u7-race-order=a
+// BIMODAL: u7-pattern-equation=a
+// BIMODAL: u6-rate-difference=b
+// BIMODAL: u6-poster-dimensions=b
+// BIMODAL: u4-width-radical=a
+// BIMODAL: u4-variable-mixed=b
+// BIMODAL: u4-triangle-perimeter=a
+// BIMODAL: u4-reciprocal-sum=a
+// BIMODAL: u4-product-simplify=a
+// BIMODAL: u4-multiply-mixed=a
+// BIMODAL: u4-divide-radicals=a
+// BIMODAL: u4-difference-simplify=a
+// BIMODAL: u4-diagonal-radical=a
+// BIMODAL: u4-combine-multi=a
+// BIMODAL: u4-binomial-square=b
+// BIMODAL: u4-add-unlike=a
+// BIMODAL: u3-model-number=b
+// BIMODAL: u3-exact-roots=b
+// BIMODAL: u3-equation-fraction-roots=b
+// BIMODAL: u2-revenue-model=b
+// BIMODAL: u1-ambiguous-count=a
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u1-sine-side-mc=a
+// BIMODAL: u1-cosine-angle-mc=a
+// BIMODAL: u1-crossing-distance=a
+// BIMODAL: u1-law-choice-context=a
+// BIMODAL: u2-which-quadratic=a
+// BIMODAL: u3-formula-repair=a
+// BIMODAL: u3-discriminant-parameter=b
+// BIMODAL: u8-proof-reason=b
+// BIMODAL: u1-law-formula=b
+// BIMODAL: u8-correspondence=a
+// BIMODAL: u2-revenue-build=b
+// BIMODAL: u2-function-from-vertex-point=a
+// BIMODAL: u2-concavity=a
+// u3-formula-substitution is deliberately NOT bimodal and carries no
+// CRMARKS (Nov 25, 2026, Jason's flag from the drop-in session): every
+// variant asks which substitution is correct, which a student cannot
+// answer without seeing the choices. Selected-response only.
+// BIMODAL: u3-discriminant-nature=b
+// BIMODAL: u7-deductive-chain=a
 /* ============ Tranche 3 (Oct 26): Units 1-4 depth ============
    Existing tests and question banks, including the Holy Spirit sample
    tests and reviews and the NL Schools topic lists (see
@@ -287,7 +346,9 @@ E("u2-count-intercepts",2,["4.15"],1,"gen",function(){
   q.figure=parSVG(a,-2*a*h,a*h*h+k,{});
   return q;
 });
-E("u2-max-area",2,["4.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Fixed dimensions, product, vertex: the drilled area template.
+// LEVELBASIS: u2-max-area=area product maximized at the vertex
+E("u2-max-area",2,["4.2"],2,"gen",function(){
   var F=4*ri(6,40);
   var w=F/4,maxA=F*F/8,mode=ri(0,2);
   var c=pick([
@@ -380,7 +441,9 @@ E("u3-setup-equation",3,["4.3"],2,"var",varset([
     ["\\(0 = -5t^2 + 20t + 3\\)","\\(t = -5(18)^2 + 20(18) + 3\\)","\\(18 = -5t^2 + 20t\\)"],
     "Set the height function equal to the target height: \\(h(t) = 18\\). Substituting \\(18\\) for \\(t\\) (the second option) would evaluate the height at \\(t = 18\\) s instead.");},figSetupEq3)
 ]));
-E("u3-border",3,["4.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the canonical border-area modelling template; the equation is assembled the identical way every deal.
+// LEVELBASIS: u3-border=border area model from outer minus inner dimensions
+E("u3-border",3,["4.3"],2,"gen",function(){
   var L=pick([12,16,18,20,24,30]),W=pick([8,10,12,14]),w=pick([1,1.5,2,2.5,3]),tries=0;
   while(W>=L&&tries<30){W=pick([8,10,12,14]);tries++;}
   var T=(L+2*w)*(W+2*w);
@@ -390,12 +453,17 @@ E("u3-border",3,["4.3"],3,"gen",function(){
   ]);
   var q=numq(c.s+" Find the width of the "+c.n+", in m.",
     w,0.011,
-    "Let the width be \\(w\\). The border adds \\(w\\) to every side, so the outside dimensions are \\(("+L+" + 2w)\\) by \\(("+W+" + 2w)\\), and \\[\\begin{aligned} ("+L+" + 2w)("+W+" + 2w) &= "+T+" \\\\ 4w^2 + "+(2*(L+W))+"w + "+(L*W)+" &= "+T+" \\\\ 4w^2 + "+(2*(L+W))+"w - "+(T-L*W)+" &= 0 \\end{aligned}\\] The quadratic formula gives \\(w = "+w+"\\) or a negative value; a width cannot be negative, so the width is <b>\\("+w+"\\) m</b>.",
+    "Let the width be \\(w\\). The border adds \\(w\\) to every side, so the outside dimensions are \\(("+L+" + 2w)\\) by \\(("+W+" + 2w)\\), and \\[\\begin{aligned} ("+L+" + 2w)("+W+" + 2w) &= "+T+" \\\\ 4w^2 + "+(2*(L+W))+"w + "+(L*W)+" &= "+T+" \\\\ 4w^2 + "+(2*(L+W))+"w - "+(T-L*W)+" &= 0 \\end{aligned}\\] Apply the quadratic formula with \\(a = 4\\), \\(b = "+(2*(L+W))+"\\) and \\(c = -"+(T-L*W)+"\\): \\[\\begin{aligned} w &= \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} \\\\ &= \\frac{-("+(2*(L+W))+") \\pm \\sqrt{("+(2*(L+W))+")^2 - 4(4)(-"+(T-L*W)+")}}{2(4)} \\\\ &= \\frac{"+(-(2*(L+W)))+" \\pm \\sqrt{"+((2*(L+W))*(2*(L+W))+16*(T-L*W))+"}}{8} \\end{aligned}\\] giving \\(w = "+w+"\\) or \\(w = "+((-(2*(L+W))-Math.sqrt((2*(L+W))*(2*(L+W))+16*(T-L*W)))/8)+"\\). A width cannot be negative, so the width is <b>\\("+w+"\\) m</b>.",
     {L:L,W:W,w:w});
   q.figure=borderSVG(L,W);
   return q;
 });
-E("u3-formula-repair",3,["4.9"],3,"gen",function(){
+/* Level retagged 3 to 2, Nov 26, 2026 (Jason's ruling, from his
+   Report a Problem report): the student spots that the shown
+   first line departs from the quadratic formula, then runs the
+   taught procedure; a set method applied, Level 2 under the
+   criteria card. */
+E("u3-formula-repair",3,["4.9"],2,"gen",function(){
   function pair(r1,r2){var lo=Math.min(r1,r2),hi=Math.max(r1,r2);return "\\(x = "+lo+"\\) and \\(x = "+hi+"\\)";}
   var m=0,n=0,a=1,b=0,c=0,D=0,sq=0,tmpl=0,tries=0,ok=false,keyS="",stuS="",othS="",flipS="";
   while(!ok&&tries<400){tries++;
@@ -419,6 +487,12 @@ E("u3-formula-repair",3,["4.9"],3,"gen",function(){
     "The quadratic formula needs \\(-b\\) in the numerator and \\(2a\\) in the denominator: \\(x = \\frac{"+(-b)+" \\pm \\sqrt{"+D+"}}{"+(2*a)+"} = \\frac{"+(-b)+" \\pm "+sq+"}{"+(2*a)+"}\\), which gives <b>"+keyS+"</b>. The student\u2019s first line already departs from the formula, so their roots are wrong even though the arithmetic after it was consistent.",
     {m:m,n:n,a:a,tmpl:tmpl});
 });
+/* Solution rewritten Nov 26, 2026 (Jason's Report a Problem
+   report): the repeated-root solution now opens with why, in
+   the guide's language (the roots coincide when the square
+   root component of the quadratic formula is zero), and takes
+   k directly from k^2 (k = \pm 12 for the 144 deal) instead of
+   routing through 2\sqrt{ac}. Key and options unchanged. */
 E("u3-discriminant-parameter",3,["4.7"],3,"gen",function(){
   if(Math.random()<0.5){
     var pairs=[[1,9],[1,16],[1,25],[1,36],[2,8],[2,18],[4,9]];
@@ -429,14 +503,14 @@ E("u3-discriminant-parameter",3,["4.7"],3,"gen",function(){
       "For what values of \\(k\\) does \\("+(a===1?"":a)+"x^2 + kx + "+c+" = 0\\) have two equal real roots?",
       "For what values of \\(k\\) does \\("+(a===1?"":a)+"x^2 + kx + "+c+" = 0\\) have a repeated root?"];
     return mcq(pick(stems),os4(2*rt),[os4(rt),os4(2*ac),os4(ac)],
-      "A single repeated solution means the discriminant is zero: \\(k^2 - 4("+a+")("+c+") = 0\\), so \\(k^2 = "+(4*ac)+"\\) and \\(k = \\pm 2\\sqrt{"+ac+"}\\), giving <b>"+os4(2*rt)+"</b>. Both signs work, because only \\(k^2\\) appears in the discriminant.",
+      "The two roots coincide when the square root component of the quadratic formula, \\(b^2 - 4ac\\), is zero. With \\(a = "+a+"\\), \\(b = k\\) and \\(c = "+c+"\\): \\(k^2 - 4("+a+")("+c+") = 0\\), so \\(k^2 = "+(4*ac)+"\\) and \\(k = \\pm "+(2*rt)+"\\), giving <b>"+os4(2*rt)+"</b>. Both signs work, because only \\(k^2\\) appears in the component.",
       {a:a,c:c});
   }
   var bs=[6,8,10,12,14];var b=pick(bs);var th=b*b/4;var off=ri(1,8);
   var e1=ri(2,4),e2=e1+ri(2,4);
   return mcq("The equation \\(x^2 + "+b+"x + k = 0\\) has no real solutions. Which value could \\(k\\) be?",
     ""+(th+off),[""+th,""+(th-e1),""+(th-e2)],
-    "No real solutions means the discriminant is negative: \\("+b+"^2 - 4k < 0\\), which gives \\(k > \\frac{"+(b*b)+"}{4} = "+th+"\\). Only \\("+(th+off)+"\\) is greater than \\("+th+"\\): at \\(k = "+th+"\\) there would be exactly one solution, and smaller values give two.",
+    "No real solutions means \\(b^2 - 4ac\\) is negative: \\("+b+"^2 - 4k < 0\\), which gives \\(k > \\frac{"+(b*b)+"}{4} = "+th+"\\). Only \\("+(th+off)+"\\) is greater than \\("+th+"\\): at \\(k = "+th+"\\) there would be exactly one solution, and smaller values give two.",
     {b:b,th:th});
 });
 E("u3-exact-roots",3,["4.9"],2,"gen",function(){
@@ -460,7 +534,7 @@ E("u3-exact-roots",3,["4.9"],2,"gen",function(){
   var g=g2(g2(Math.abs(b),sq),2*a);
   return mcq("What are the exact roots of "+"\\("+quadB(a,b,c)+" = 0\\)"+"?",
     key,[d1,d2,d3],
-    "Quadratic formula: \\[\\begin{aligned} x &= \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} \\\\ &= \\frac{"+(-b)+" \\pm \\sqrt{"+D+"}}{"+(2*a)+"} \\end{aligned}\\] Since \\("+D+" = "+(sq*sq)+" \\times "+d0+"\\), \\(\\sqrt{"+D+"} = "+sq+"\\sqrt{"+d0+"}\\)"+(g>1?", and dividing numerator and denominator by \\("+g+"\\)":"")+", giving <b>"+key+"</b>.",
+    "Quadratic formula: \\[\\begin{aligned} x &= \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} \\\\ &= \\frac{-("+b+") \\pm \\sqrt{("+b+")^2 - 4("+a+")("+c+")}}{2("+a+")} \\\\ &= \\frac{"+(-b)+" \\pm \\sqrt{"+D+"}}{"+(2*a)+"} \\end{aligned}\\] Since \\("+D+" = "+(sq*sq)+" \\times "+d0+"\\), \\(\\sqrt{"+D+"} = "+sq+"\\sqrt{"+d0+"}\\)"+(g>1?", and dividing numerator and denominator by \\("+g+"\\)":"")+", giving <b>"+key+"</b>.",
     {a:a,b:b,c:c});
 });
 
@@ -489,8 +563,8 @@ E("u4-multiply-mixed",4,["1.6"],2,"gen",function(){
     {a:a,b:b,c:c,d:d});
 });
 E("u4-equation-restriction",4,["1.8"],1,"gen",function(){
-  var p=pick([1,2,3,4]),m=ri(-6,8),r=ri(2,9),tries=0;
-  while(m===0&&tries<20){m=ri(-6,8);tries++;}
+  var p=pick([1,2,3,4]),m=ri(-6,8),r=ri(2,9);
+  while(m===0){m=ri(-6,8);}
   var q=-p*m;
   var inside=(p===1?"x":(""+p+"x"))+(q>0?" + "+q:" - "+(-q));
   return mcq("State the restriction on x in the radical equation \\(\\sqrt{"+inside+"} = "+r+"\\).",
@@ -1037,7 +1111,9 @@ E("u2-vertex-time",2,["4.2"],2,"gen",function(){
   q.figure=trajSVG(-5,B,C);
   return q;
 });
-E("u2-fence-max",2,["4.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The same drilled template as u2-max-area with a fence constraint.
+// LEVELBASIS: u2-fence-max=fenced area product maximized at the vertex
+E("u2-fence-max",2,["4.2"],2,"gen",function(){
   var k=ri(6,20),P=4*k,mode=ri(0,1),area=2*k*k;
   var ctx=pick([["rectangular garden","a house wall"],["rectangular dog pen","a barn wall"],["rectangular patio","an existing fence"],["rectangular chicken run","a shed wall"]]);
   var prompt="A "+ctx[0]+" is built against "+ctx[1]+", so fencing is needed on only three sides. A total of "+P+" m of fencing is available. ";
@@ -1191,7 +1267,9 @@ E("u8-corresponding-algebra",8,["5.8"],2,"gen",function(){
   q.figure=transversalSVG("TR","("+expr(a,b)+")°","BR","?");
   return q;
 });
-E("u8-correspondence",8,["5.6"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. A taught matching routine over three givens; care, not path-finding.
+// LEVELBASIS: u8-correspondence=match corresponding parts from three givens
+E("u8-correspondence",8,["5.6"],2,"gen",function(){
   var tris=pick([["ABC","DEF"],["PQR","STU"],["XYZ","UVW"],["JKL","MNO"],["FGH","BCD"],["RST","UVW"],["GHJ","KLM"]]);
   var T1=tris[0],T2=tris[1];
   var perm=shuffle([0,1,2]);
@@ -1211,7 +1289,9 @@ E("u8-correspondence",8,["5.6"],3,"gen",function(){
     "Match the vertices through the equal parts: "+T1.charAt(0)+" pairs with "+L2(0)+", "+T1.charAt(1)+" pairs with "+L2(1)+", and "+T1.charAt(2)+" pairs with "+L2(2)+". Writing the second triangle in that corresponding order gives <b>"+keyStmt+"</b>. In a congruence statement, the order of the letters is part of the claim.",
     {perm:perm,mode:mode});
 });
-E("u8-parallel-x-value",8,["5.9"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Two taught theorems chained in a fixed order, then a linear solve.
+// LEVELBASIS: u8-parallel-x-value=parallel-line angle theorems in fixed order, then solve
+E("u8-parallel-x-value",8,["5.9"],2,"gen",function(){
   var p=0,q=0,E=0,a=2,x=0,b=0,tries=0,ok=false;
   while(!ok&&tries<400){tries++;
     p=ri(35,70);q=ri(35,70);E=p+q;a=pick([2,3,4]);x=ri(8,30);
@@ -1223,7 +1303,9 @@ E("u8-parallel-x-value",8,["5.9"],3,"gen",function(){
     "Start with the triangle: an exterior angle equals the sum of the two remote interior angles, so the first co-interior angle measures \\("+p+"^\\circ + "+q+"^\\circ = "+E+"^\\circ\\). Two lines are parallel exactly when co-interior angles are supplementary, so \\("+a+"x + "+b+" = 180 - "+E+" = "+(180-E)+"\\). Then \\("+a+"x = "+(180-E-b)+"\\), giving \\(x = \\)<b>\\("+x+"\\)</b>.",
     {p:p,q:q,a:a,b:b});
 });
-E("u8-isosceles-exterior",8,["5.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Two taught results in sequence, identical every deal.
+// LEVELBASIS: u8-isosceles-exterior=isosceles base angles, then the exterior angle
+E("u8-isosceles-exterior",8,["5.3"],2,"gen",function(){
   if(Math.random()<0.5){
     var E=2*ri(50,80);var ans=E/2;
     return numq("In \\(\\triangle ABC\\), \\(AB = AC\\). The exterior angle at \\(A\\) measures \\("+E+"^\\circ\\). What is the measure of \\(\\angle B\\), in degrees?",
@@ -1278,7 +1360,9 @@ E("u8-exterior-algebra",8,["5.11"],3,"gen",function(){
    Adds a second Level 3 for Unit 8 and another for Unit 2. */
 
 /* --- Unit 2: Quadratic Functions --- */
-E("u2-revenue-build",2,["4.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the model is the deliverable and the discriminating option needs the full expansion, but it is the unit's drilled template with testable options.
+// LEVELBASIS: u2-revenue-build=build the revenue model from a price-change scenario
+E("u2-revenue-build",2,["4.2"],2,"gen",function(){
   var fr=null,P=0,N=0,s=0,d=0,tries=0,ok=false,keyS="",d1S="",d2S="",d3S="";
   function R(t){return "\\(R(x) = "+quadB(t[0],t[1],t[2])+"\\)";}
   while(!ok&&tries<400){tries++;
@@ -1304,7 +1388,9 @@ E("u2-revenue-build",2,["4.2"],3,"gen",function(){
   q.figure=parSVG(A,B,C,{xrange:[0,N/d],xLab:"x",yLab:"R(x)",aria:"Revenue parabola"});
   return q;
 });
-E("u2-function-from-vertex-point",2,["4.15","4.16"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Reverse-construction qualification: the construction is named by indicators 4.15 and 4.16, and the options are testable by substitution.
+// LEVELBASIS: u2-function-from-vertex-point=vertex form from a vertex and a point
+E("u2-function-from-vertex-point",2,["4.15","4.16"],2,"gen",function(){
   var a=0,h=0,k=0,side=0,tries=0,ok=false,keyS="",d1S="",d2S="",d3S="",px=0,py=0;
   while(!ok&&tries<400){tries++;
     a=pick([-3,-2,-1,1,2,3]);h=ri(-5,5);k=ri(-8,8);side=pick([-2,2]);
@@ -1374,22 +1460,22 @@ E("u3-formula-substitution",3,["4.9"],1,"var",varset([
   function(){return mcq("To solve \\(x^2 - 5x + 3 = 0\\) with the quadratic formula, which substitution is correct?",
     "\\(x = \\frac{5 \\pm \\sqrt{25 - 12}}{2}\\)",
     ["\\(x = \\frac{-5 \\pm \\sqrt{25 - 12}}{2}\\)","\\(x = \\frac{5 \\pm \\sqrt{25 + 12}}{2}\\)","\\(x = \\frac{5 \\pm \\sqrt{5 - 12}}{2}\\)"],
-    "Here \\(a = 1\\), \\(b = -5\\), \\(c = 3\\). The formula starts with \\(-b = 5\\), and the discriminant is \\(b^2 - 4ac = 25 - 12\\). The denominator is \\(2a = 2\\).",
+    "Here \\(a = 1\\), \\(b = -5\\), \\(c = 3\\). The formula starts with \\(-b = 5\\), and the value under the square root is \\(b^2 - 4ac = 25 - 12\\). The denominator is \\(2a = 2\\).",
     {});},
   function(){return mcq("To solve \\(2x^2 + 3x - 4 = 0\\) with the quadratic formula, which substitution is correct?",
     "\\(x = \\frac{-3 \\pm \\sqrt{9 + 32}}{4}\\)",
     ["\\(x = \\frac{3 \\pm \\sqrt{9 + 32}}{4}\\)","\\(x = \\frac{-3 \\pm \\sqrt{9 - 32}}{4}\\)","\\(x = \\frac{-3 \\pm \\sqrt{9 + 32}}{2}\\)"],
-    "Here \\(a = 2\\), \\(b = 3\\), \\(c = -4\\). The formula starts with \\(-b = -3\\), the discriminant is \\(9 - 4(2)(-4) = 9 + 32\\), and the denominator is \\(2a = 4\\).",
+    "Here \\(a = 2\\), \\(b = 3\\), \\(c = -4\\). The formula starts with \\(-b = -3\\), the value under the square root is \\(9 - 4(2)(-4) = 9 + 32\\), and the denominator is \\(2a = 4\\).",
     {});},
   function(){return mcq("To solve \\(x^2 + 7x + 2 = 0\\) with the quadratic formula, which substitution is correct?",
     "\\(x = \\frac{-7 \\pm \\sqrt{49 - 8}}{2}\\)",
     ["\\(x = \\frac{7 \\pm \\sqrt{49 - 8}}{2}\\)","\\(x = \\frac{-7 \\pm \\sqrt{49 + 8}}{2}\\)","\\(x = \\frac{-7 \\pm \\sqrt{7 - 8}}{2}\\)"],
-    "Here \\(a = 1\\), \\(b = 7\\), \\(c = 2\\). The formula starts with \\(-b = -7\\), and the discriminant is \\(b^2 - 4ac = 49 - 8\\). The denominator is \\(2a = 2\\).",
+    "Here \\(a = 1\\), \\(b = 7\\), \\(c = 2\\). The formula starts with \\(-b = -7\\), and the value under the square root is \\(b^2 - 4ac = 49 - 8\\). The denominator is \\(2a = 2\\).",
     {});},
   function(){return mcq("To solve \\(3x^2 - 4x - 6 = 0\\) with the quadratic formula, which substitution is correct?",
     "\\(x = \\frac{4 \\pm \\sqrt{16 + 72}}{6}\\)",
     ["\\(x = \\frac{-4 \\pm \\sqrt{16 + 72}}{6}\\)","\\(x = \\frac{4 \\pm \\sqrt{16 - 72}}{6}\\)","\\(x = \\frac{4 \\pm \\sqrt{16 + 72}}{3}\\)"],
-    "Here \\(a = 3\\), \\(b = -4\\), \\(c = -6\\). The formula starts with \\(-b = 4\\), the discriminant is \\(16 - 4(3)(-6) = 16 + 72\\), and the denominator is \\(2a = 6\\).",
+    "Here \\(a = 3\\), \\(b = -4\\), \\(c = -6\\). The formula starts with \\(-b = 4\\), the value under the square root is \\(16 - 4(3)(-6) = 16 + 72\\), and the denominator is \\(2a = 6\\).",
     {});}
 ]));
 E("u3-factor-difference",3,["PK.2"],1,"gen",function(){
@@ -1413,14 +1499,16 @@ E("u3-discriminant-nature",3,["4.7"],2,"gen",function(){
     a=1;b=ri(-4,4);c=Math.floor(b*b/4)+ri(1,6);
   }
   D=b*b-4*a*c;
-  var nature=mode===0?"two different real roots":(mode===1?"one repeated real root":"no real roots");
-  var key="\\(D = "+D+"\\); "+nature;
-  var others=["two different real roots","one repeated real root","no real roots"].filter(function(x){return x!==nature;});
-  var wrongD=D===0?4:-D;
-  return mcq("For the equation "+"\\("+quadB(a,b,c)+" = 0\\)"+", what is the discriminant, and what does it say about the roots?",
-    key,
-    ["\\(D = "+D+"\\); "+others[0],"\\(D = "+D+"\\); "+others[1],"\\(D = "+wrongD+"\\); "+nature],
-    "\\(D = b^2 - 4ac = ("+b+")^2 - 4 \\times "+a+" \\times "+c+" = "+(b*b)+" - "+(4*a*c)+" = "+D+"\\). "+(mode===0?"Since \\(D > 0\\), the equation has two different real roots.":(mode===1?"Since \\(D = 0\\), the equation has one repeated real root.":"Since \\(D < 0\\), the equation has no real roots (its graph never crosses the x-axis).")),
+  // Reworded Nov 25, 2026 on Jason's ruling: the stem no longer asks for "the discriminant"
+  // (not Math 2201 terminology); it asks how the roots can be described, and the fourth
+  // option is the impossible one-real-one-non-real pairing.
+  var nature=mode===0?"Two different real roots":(mode===1?"One equal real root":"No real roots");
+  var others=["Two different real roots","One equal real root","No real roots","One real root and one non-real root"].filter(function(x){return x!==nature;});
+  var prod=4*a*c, cs=c<0?"("+c+")":c;
+  return mcq("For the equation "+"\\("+quadB(a,b,c)+" = 0\\)"+", how can we describe the roots of the equation?",
+    nature,
+    others,
+    "The value under the square root in the quadratic formula is \\(b^2 - 4ac = ("+b+")^2 - 4 \\times "+a+" \\times "+cs+" = "+(b*b)+(prod<0?" + "+(-prod):" - "+prod)+" = "+D+"\\). "+(mode===0?"Since this value is positive, its square root is a real number, and the formula gives two different values. The equation has <b>two different real roots</b>.":(mode===1?"Since this value is zero, its square root is 0, and the formula gives the same value twice. The equation has <b>one equal real root</b>.":"Since this value is negative, its square root is not a real number, so the formula gives no real values. The equation has <b>no real roots</b>.")),
     {a:a,b:b,c:c,D:D,mode:mode});
 });
 E("u3-root-difference",3,["4.6"],3,"gen",function(){
@@ -1556,7 +1644,9 @@ E("u8-angle-chase",8,["5.8"],2,"var",varset([
    each other: U1 16, U2 28, U3 28, U4 31, U6 17, U7 17, U8 22. */
 
 /* --- Unit 1: Acute Triangle Trigonometry --- */
-E("u1-ambiguous-count",1,["7.2"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The taught height comparison decides all three variants.
+// LEVELBASIS: u1-ambiguous-count=ambiguous-case count by the taught height comparison
+E("u1-ambiguous-count",1,["7.2"],2,"var",varset([
   function(){return mcq("In \\(\\triangle ABC\\), \\(\\angle A = 40^\\circ\\), side \\(b = 10\\text{ cm}\\) and side \\(a = 5\\text{ cm}\\) (\\(a\\) is opposite \\(\\angle A\\)). How many different triangles fit this information?",
     "No triangle is possible",
     ["Exactly one triangle (a right triangle)","Exactly one triangle","Two different triangles are possible"],
@@ -1578,7 +1668,9 @@ E("u1-ambiguous-count",1,["7.2"],3,"var",varset([
     "Side \\(a = 11\\text{ cm}\\) is longer than side \\(b = 9\\text{ cm}\\), so it can only land in one position past the foot of the height — exactly one triangle. (Two triangles need \\(h < a < b\\).)",
     {});}
 ]));
-E("u1-median-length",1,["7.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the median decomposition must be assembled, but every step after it is a taught law application.
+// LEVELBASIS: u1-median-length=median length by decomposing into sub-triangles and applying the laws
+E("u1-median-length",1,["7.3"],2,"gen",function(){
   function rd(d){return d*Math.PI/180;}
   var p=ri(6,20),q=ri(6,20),A=ri(35,130);
   var a2=p*p+q*q-2*p*q*Math.cos(rd(A)),a=Math.sqrt(a2);
@@ -1661,7 +1753,7 @@ E("u3-formula-exact-roots",3,["4.9"],2,"gen",function(){
   for(var i=0;i<cand.length&&ds.length<3;i++){if(cand[i]!==key&&ds.indexOf(cand[i])<0)ds.push(cand[i]);}
   return mcq("Solve "+"\\("+quadB(a,b,c)+" = 0\\)"+". Which option gives the roots in simplest exact form?",
     key,ds,
-    "\\[\\begin{aligned} x &= \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} \\\\ &= \\frac{"+(-b)+" \\pm \\sqrt{"+D+"}}{"+(2*a)+"} \\end{aligned}\\] "+(t>1?"Since \\(\\sqrt{"+D+"} = "+t+"\\sqrt{"+Dp+"}\\), ":"Since \\(\\sqrt{"+D+"}\\) does not simplify, ")+(g>1?"and the whole fraction divides by \\("+g+"\\), ":"")+"the simplest exact form is <b>"+key+"</b>.",
+    "\\[\\begin{aligned} x &= \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} \\\\ &= \\frac{-("+b+") \\pm \\sqrt{("+b+")^2 - 4("+a+")("+c+")}}{2("+a+")} \\\\ &= \\frac{"+(-b)+" \\pm \\sqrt{"+D+"}}{"+(2*a)+"} \\end{aligned}\\] "+(t>1?"Since \\(\\sqrt{"+D+"} = "+t+"\\sqrt{"+Dp+"}\\), ":"Since \\(\\sqrt{"+D+"}\\) does not simplify, ")+(g>1?"and the whole fraction divides by \\("+g+"\\), ":"")+"the simplest exact form is <b>"+key+"</b>.",
     {a:a,b:b,c:c,D:D,t:t,Dp:Dp,num:num,coef:coef,den:den});
 });
 E("u3-squares-area",3,["4.3"],2,"gen",function(){
@@ -1669,7 +1761,7 @@ E("u3-squares-area",3,["4.3"],2,"gen",function(){
   var ctx=pick([["two square garden plots","plot"],["two square patios","patio"],["two square quilts","quilt"]]);
   var q=numq("A gardener has "+ctx[0]+". The side of the larger "+ctx[1]+" is "+m+" m longer than the side of the smaller one, and their areas add to \\("+T+"\\text{ m}^2\\). What is the side length of the smaller "+ctx[1]+", in metres?",
     s,0.011,
-    "Let the smaller side be \\(s\\); the larger is \\(s + "+m+"\\). Then \\(s^2 + (s + "+m+")^2 = "+T+"\\). A shortcut: \\((2s + "+m+")^2 = 2 \\times "+T+" - "+(m*m)+" = "+(2*T-m*m)+"\\), so \\(2s + "+m+" = "+(2*s+m)+"\\) and \\(s = "+s+"\\) m. (Check: \\("+s+"^2 + "+(s+m)+"^2 = "+(s*s)+" + "+((s+m)*(s+m))+" = "+T+"\\).)",
+    "Let the smaller side be \\(s\\); the larger is \\(s + "+m+"\\). Expanding, then dividing by 2 and collecting: \\[\\begin{aligned} s^2 + (s + "+m+")^2 &= "+T+" \\\\ 2s^2 + "+(2*m)+"s + "+(m*m)+" &= "+T+" \\\\ s^2 + "+m+"s - "+(s*(s+m))+" &= 0 \\\\ (s - "+s+")(s + "+(s+m)+") &= 0 \\end{aligned}\\] The roots are \\(s = "+s+"\\) and \\(s = -"+(s+m)+"\\); a side length cannot be negative, so the smaller side is <b>\\("+s+"\\text{ m}\\)</b>. (Check: \\("+s+"^2 + "+(s+m)+"^2 = "+(s*s)+" + "+((s+m)*(s+m))+" = "+T+"\\).)",
     {s:s,m:m,T:T});
   q.figure=twoSquaresSVG(m);
   return q;
@@ -1741,7 +1833,9 @@ E("u6-map-distance",6,["6.9"],2,"gen",function(){
 });
 
 /* --- Unit 7: Reasoning --- */
-E("u7-proof-repair",7,["2.8"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 1. The stem names the mechanism; the lost root is read off the cancelled factor in one inference, and no explanation of the error is required.
+// LEVELBASIS: u7-proof-repair=read the lost root off the cancelled factor
+E("u7-proof-repair",7,["2.8"],1,"gen",function(){
   var f=pick([1,-1]);var a=ri(2,9);var rootA=f*a;var b=ri(2,9);if(b===rootA)b=b+1;
   var term=rootA>=0?"(x - "+rootA+")":"(x + "+(-rootA)+")";
   return numq("A student solves \\(x"+term+" = "+b+term+"\\) by cancelling the factor \\("+term+"\\) from both sides, and reports the single solution \\(x = "+b+"\\). Cancelling that factor lost one solution. What is the missing solution?",
@@ -1749,7 +1843,9 @@ E("u7-proof-repair",7,["2.8"],3,"gen",function(){
     "Cancelling \\("+term+"\\) amounts to dividing both sides by it, which throws away the case where the factor itself is zero. Move everything to one side instead: \\(x"+term+" - "+b+term+" = "+term+"(x - "+b+") = 0\\), so the solutions are \\(x = "+rootA+"\\) and \\(x = "+b+"\\). The missing solution is <b>\\(x = "+rootA+"\\)</b>, exactly the value that makes the cancelled factor zero.",
     {rootA:rootA,b:b});
 });
-E("u7-smallest-counterexample",7,["2.4"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 1. The generator makes the first candidate in the family the counterexample on every deal; one check.
+// LEVELBASIS: u7-smallest-counterexample=the first candidate in the family disproves the claim
+E("u7-smallest-counterexample",7,["2.4"],1,"var",varset([
   function(){return numq("Conjecture: \u2018Every multiple of \\(4\\) is a multiple of \\(8\\).\u2019 What is the smallest positive multiple of \\(4\\) that disproves it?",
     4,0.011,"The multiples of \\(4\\) are \\(4, 8, 12, 16, \\ldots\\) The very first one, \\(4\\), is not a multiple of \\(8\\), so it is a counterexample, and no smaller positive multiple of \\(4\\) exists.",{});},
   function(){return numq("Conjecture: \u2018Every multiple of \\(6\\) is a multiple of \\(9\\).\u2019 What is the smallest positive multiple of \\(6\\) that disproves it?",
@@ -1761,7 +1857,9 @@ E("u7-smallest-counterexample",7,["2.4"],3,"var",varset([
   function(){return numq("For whole numbers \\(n\\), the expression \\(n^2 + n + 11\\) gives a prime for \\(n = 0, 1, 2, \\ldots, 9\\). A student conjectures it is prime for every whole number. For what value of \\(n\\) does it first fail?",
     10,0.011,"Keep testing past the cases given: at \\(n = 10\\), \\(10^2 + 10 + 11 = 121 = 11 \\times 11\\), which is not prime. The pattern survived ten cases and still failed, which is why checking cases can support a conjecture but never prove it.",{});}
 ]));
-E("u7-counterexample-name",7,["2.4"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 1. Recall of standard shape names; no analysis is run.
+// LEVELBASIS: u7-counterexample-name=name a standard counterexample shape
+E("u7-counterexample-name",7,["2.4"],1,"var",varset([
   function(){return textq("Conjecture: \u2018A quadrilateral with all four sides equal is a square.\u2019 Name a quadrilateral with all sides equal that is not a square. (Type the name of the shape.)",
     ["rhombus"],
     "A <b>rhombus</b> has all four sides equal, but its angles need not be right angles, so it need not be a square. A single counterexample disproves the conjecture.",{});},

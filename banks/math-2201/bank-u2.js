@@ -29,6 +29,90 @@
 // CRMARKS: u2-standard-to-vertex-k=2
 // CRMARKS: u2-vertex-to-standard-c=1
 // CRMARKS: u2-a-from-intercepts-point=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u2-domain-range=2
+// CRMARKS: u2-vertex-form-params=2
+// CRMARKS: u2-dr-from-graph=2
+// CRMARKS: u2-dr-vertex-form=2
+// CRMARKS: u2-dr-standard-form=2
+// CRMARKS: u2-domain-context=2
+// CRMARKS: u2-range-context-mc=2
+// CRMARKS: u2-intercepts-read-graph=2
+// CRMARKS: u2-y-intercept-point=2
+// CRMARKS: u2-intercepts-set=2
+// CRMARKS: u2-factored-with-a=2
+// CRMARKS: u2-factored-from-graph=2
+// CRMARKS: u2-factored-double-root=2
+// CRMARKS: u2-standard-to-factored=2
+// CRMARKS: u2-zeros-from-factored=2
+// CRMARKS: u2-effect-of-c=2
+// CRMARKS: u2-effect-of-a=2
+// CRMARKS: u2-signs-from-graph=2
+// CRMARKS: u2-widest-graph=2
+// CRMARKS: u2-vertex-from-table=2
+// CRMARKS: u2-vertex-interpret=2
+// CRMARKS: u2-vertex-graph-mc=2
+// CRMARKS: u2-axis-standard-mc=2
+// CRMARKS: u2-axis-from-vertex-form=2
+// CRMARKS: u2-axis-from-graph=2
+// CRMARKS: u2-match-graph-standard=2
+// CRMARKS: u2-graph-features=2
+// CRMARKS: u2-sketch-points=2
+// CRMARKS: u2-match-graph-vertex-form=2
+// CRMARKS: u2-point-on-graph=2
+// CRMARKS: u2-vertex-form-from-graph=2
+// CRMARKS: u2-expand-vertex-form=2
+// CRMARKS: u2-equation-from-graph=2
+// CRMARKS: u2-eq-from-characteristics=2
+// CRMARKS: u2-eq-from-table=3
+// CRMARKS: u2-eq-intercepts-standard=2
+// CRMARKS: u2-pk-line-equation-from-graph=2
+// CRMARKS: u2-pk-dr-segment-graph=2
+// CRMARKS: u2-pk-graph-data=2
+// CRMARKS: u2-pk-dr-linear=2
+// CRMARKS: u2-pk-graph-form=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u2-domain-range=b
+// BIMODAL: u2-vertex-form-params=b
+// BIMODAL: u2-dr-from-graph=b
+// BIMODAL: u2-dr-vertex-form=b
+// BIMODAL: u2-dr-standard-form=b
+// BIMODAL: u2-domain-context=a
+// BIMODAL: u2-range-context-mc=a
+// BIMODAL: u2-intercepts-read-graph=a
+// BIMODAL: u2-y-intercept-point=a
+// BIMODAL: u2-intercepts-set=b
+// BIMODAL: u2-factored-with-a=a
+// BIMODAL: u2-factored-from-graph=a
+// BIMODAL: u2-factored-double-root=a
+// BIMODAL: u2-standard-to-factored=a
+// BIMODAL: u2-zeros-from-factored=a
+// BIMODAL: u2-effect-of-c=b
+// BIMODAL: u2-effect-of-a=a
+// BIMODAL: u2-signs-from-graph=a
+// BIMODAL: u2-widest-graph=a
+// BIMODAL: u2-vertex-from-table=a
+// BIMODAL: u2-vertex-interpret=b
+// BIMODAL: u2-vertex-graph-mc=a
+// BIMODAL: u2-axis-standard-mc=a
+// BIMODAL: u2-axis-from-vertex-form=a
+// BIMODAL: u2-axis-from-graph=a
+// BIMODAL: u2-match-graph-standard=b
+// BIMODAL: u2-graph-features=a
+// BIMODAL: u2-sketch-points=b
+// BIMODAL: u2-match-graph-vertex-form=b
+// BIMODAL: u2-point-on-graph=a
+// BIMODAL: u2-vertex-form-from-graph=a
+// BIMODAL: u2-expand-vertex-form=a
+// BIMODAL: u2-equation-from-graph=a
+// BIMODAL: u2-eq-from-characteristics=a
+// BIMODAL: u2-eq-from-table=a
+// BIMODAL: u2-eq-intercepts-standard=a
+// BIMODAL: u2-pk-line-equation-from-graph=a
+// BIMODAL: u2-pk-dr-segment-graph=b
+// BIMODAL: u2-pk-graph-data=a
+// BIMODAL: u2-pk-dr-linear=a
+// BIMODAL: u2-pk-graph-form=a
 /* ============ Unit 2: Quadratic Functions ============ */
 function quadStr(a,b,c){var s=(a===1?"":a===-1?"\u2212":""+a)+"x\u00B2";if(b!==0)s+=" "+(b>0?"+":"\u2212")+" "+(Math.abs(b)===1?"":Math.abs(b))+"x";if(c!==0)s+=" "+(c>0?"+":"\u2212")+" "+Math.abs(c);return s;}
 function quadB(a,b,c){var s=(a===1?"":a===-1?"-":""+a)+"x^2";if(b!==0)s+=(b>0?" + ":" - ")+(Math.abs(b)===1?"":Math.abs(b))+"x";if(c!==0)s+=(c>0?" + ":" - ")+Math.abs(c);return s;}
@@ -293,7 +377,9 @@ E("u2-profit-max",2,["4.2"],2,"gen",function(){
     "The profit parabola opens downward, so its greatest value is at the vertex: \\(x = \\frac{-b}{2a} = \\frac{-"+b+"}{"+(-2*a)+"} = "+xv+"\\)"+". Substituting: \\(P("+xv+") = -"+(a===1?"":a)+"("+xv+")^2 + "+b+" \\times "+xv+" - "+c0+" = \\)<b>\\($"+pmax+"\\)</b>"+(mode===1?", reached when <b>\\("+xv+"\\)</b> are sold":"")+".",
     {a:a,xv:xv,b:b,c0:c0,pmax:pmax,mode:mode});
 });
-E("u2-revenue-max-price",2,["4.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Build the revenue product and read the vertex; the unit's drilled optimization template.
+// LEVELBASIS: u2-revenue-max-price=revenue as price times quantity, maximized at the vertex
+E("u2-revenue-max-price",2,["4.2"],2,"gen",function(){
   var s=pick([5,10,20]),P=pick([4,5,6,8,10]),xs=pick([3,4,5,6,7,8,9,10,12,15]);
   var N=s*(2*xs+P),price=P+xs;
   var ctx=pick([["candle","candles"],["concert ticket","concert tickets"],["smoothie","smoothies"],["bus pass","bus passes"]]);
@@ -540,7 +626,9 @@ E("u2-vertex-graph-mc",2,["4.11"],1,"gen",function(){
   q.figure=parSVG(a,b,c,{labels:"values",marks:[{x:h,y:k}]});
   return q;
 });
-E("u2-vertex-fraction-y",2,["4.11"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Difficulty is not demand: the extra load is fractional arithmetic inside the taught vertex routine.
+// LEVELBASIS: u2-vertex-fraction-y=vertex routine with fractional coefficients
+E("u2-vertex-fraction-y",2,["4.11"],2,"gen",function(){
   var b=pick([-9,-7,-5,-3,-1,1,3,5,7,9]),c=ri(-9,12);
   var yv=(4*c-b*b)/4;
   return numq("What is the y-coordinate of the vertex of \\(y = "+quadB(1,b,c)+"\\)? Give the exact value.",
@@ -761,7 +849,9 @@ E("u2-expand-vertex-form",2,["4.15"],2,"gen",function(){
     {a:a,h:h,k:k,b:b,c:c});
 });
 /* --- 4.16: equation from characteristics --- */
-E("u2-a-from-intercepts-point",2,["4.16"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The factored form is given in the stem; substitute the point and solve for a.
+// LEVELBASIS: u2-a-from-intercepts-point=substitute a point into the given factored form and solve
+E("u2-a-from-intercepts-point",2,["4.16"],2,"gen",function(){
   var p=ri(-6,-1),q=ri(1,6),a=pick([1,2,3,-1,-2]),xp=pick([0,1,-1]),tries=0;
   while(((xp===p||xp===q)||(xp===0&&a*p*q===0))&&tries<40){xp=pick([0,1,-1,2,-2]);tries++;}
   var yp=a*(xp-p)*(xp-q);
@@ -789,7 +879,9 @@ E("u2-eq-from-characteristics",2,["4.16"],2,"gen",function(){
     "The vertex \\(("+h+", "+k+")\\) goes into vertex form as \\(h = "+h+"\\) and \\(k = "+k+"\\)"+", and opening "+(a>0?"upward means \\(a > 0\\)":"downward means \\(a < 0\\)")+". Of the choices, only <b>"+vertT(a,h,k)+"</b> has that vertex and that opening.",
     {a:a,h:h,k:k});
 });
-E("u2-eq-from-table",2,["4.16"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Three features read off by the taught routine; the options eliminate feature by feature.
+// LEVELBASIS: u2-eq-from-table=read vertex, direction and stretch from a table and match
+E("u2-eq-from-table",2,["4.16"],2,"gen",function(){
   var a=pick([1,-1]),h=ri(-3,3),k=ri(-6,9),tries=0;
   while((k===0||h===0)&&tries<40){h=ri(-3,3);k=ri(-6,9);tries++;}
   var xs=[h-2,h-1,h,h+1,h+2],ys=xs.map(function(x){return a*(x-h)*(x-h)+k;});

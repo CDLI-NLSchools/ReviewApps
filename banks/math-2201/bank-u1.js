@@ -71,7 +71,9 @@ E("u1-cosine-angle",1,["7.2"],1,"gen",function(){
   q.figure = triSVG(a, b, c, {L:["A","B","C"], ang:["?",null,null], side:[fmt(a,1),""+b,""+c]});
   return q;
 });
-E("u1-two-triangles",1,["7.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The two-triangle chain is the unit's taught routine: cosine law for the shared diagonal, then the sine law in the second triangle.
+// LEVELBASIS: u1-two-triangles=cosine law then sine law across a shared side; the taught two-triangle chain
+E("u1-two-triangles",1,["7.3"],2,"gen",function(){
   var AB=pick([11,12,13]),BC=pick([8,9,10]),angB=pick([60,70,80]);
   var AC=Math.sqrt(AB*AB+BC*BC-2*AB*BC*Math.cos(angB*Math.PI/180));
   var angDAC=pick([50,55]),angD=pick([60,65]);var angACD=180-angDAC-angD;
@@ -931,7 +933,9 @@ E("u1-diagram-supplement",1,["7.1","7.2"],2,"var",varset([
     "The \\(67^\\circ\\) angle is outside the triangle on the straight road, so the interior angle at N is \\(180^\\circ - 67^\\circ = 113^\\circ\\). The third angle is \\(180^\\circ - 38^\\circ - 113^\\circ = 29^\\circ\\), and the sine law gives \\(NT = \\frac{95 \\sin 38^\\circ}{\\sin 29^\\circ} \\approx \\)<b>\\(120.6\\text{ m}\\)</b>. Only one side is known, so the cosine law cannot start.",
     {});}
 ]));
-E("u1-diagram-chain-setup",1,["7.1","7.2"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Each plan option falls to a taught check: a triangle with no known side cannot be started, and SAS takes the cosine law.
+// LEVELBASIS: u1-diagram-chain-setup=law and start-point selection by the taught applicability checks
+E("u1-diagram-chain-setup",1,["7.1","7.2"],2,"var",varset([
   function(){return mcq("Two triangular fields share a fence line AC. In the first field, \\(\\triangle ABC\\), the outside fences are \\(AB = 90\\text{ m}\\) and \\(BC = 70\\text{ m}\\) with the angle at B equal to \\(80^\\circ\\). In the second field, \\(\\triangle ACD\\), the angles at A and D are \\(55^\\circ\\) and \\(65^\\circ\\). The task is to find CD. Which representation plan is correct?",
     "Draw AC as the unknown in the first triangle, find it with the cosine law from the \\(90\\text{ m}\\) and \\(70\\text{ m}\\) sides and their included angle, then work in the second triangle",
     ["Start in the second triangle and find AC from its two given angles first, then carry AC back into the first triangle to finish the problem",
@@ -961,7 +965,9 @@ E("u1-diagram-chain-setup",1,["7.1","7.2"],3,"var",varset([
     "The second bed has no known side, so it cannot be started. In the first bed, side a and angle A are a complete opposite pair, and AC sits opposite the \\(71^\\circ\\) angle, so the sine law finds AC in one proportion. The correct plan is <b>find the shared side AC with the sine law in the first bed, then work in the second bed</b>.",
     {});}
 ]));
-E("u1-diagram-flaw-hunt",1,["7.1","7.2"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the setup must be audited piece by piece and the no-flaw variant needs full verification, but the flaw menu is the unit's standard three and each variant plants one coarse flaw.
+// LEVELBASIS: u1-diagram-flaw-hunt=audit a worked setup against the standard three-flaw menu
+E("u1-diagram-flaw-hunt",1,["7.1","7.2"],2,"var",varset([
   function(){return mcq("A problem states: in \\(\\triangle ABC\\), \\(\\angle A = 62^\\circ\\), side \\(a = 15\\text{ cm}\\) opposite \\(\\angle A\\), and side \\(b = 11\\text{ cm}\\); find \\(\\angle B\\), then side c. A student's setup reads: Diagram: angle A is marked \\(62^\\circ\\); the side opposite angle A is labelled \\(11\\text{ cm}\\) and the side opposite angle B is labelled \\(15\\text{ cm}\\); angle B is marked ?. Equation 1: \\(\\frac{\\sin B}{11} = \\frac{\\sin 62^\\circ}{15}\\). Equation 2: \\(C = 180^\\circ - 62^\\circ - B\\), then \\(\\frac{c}{\\sin C} = \\frac{15}{\\sin 62^\\circ}\\). Where is the flaw in this setup?",
     "The diagram: a side is paired with the wrong angle",
     ["Equation 1: the wrong law is chosen for the information given",
@@ -991,7 +997,9 @@ E("u1-diagram-flaw-hunt",1,["7.1","7.2"],3,"var",varset([
     "Every part checks out: the diagram pairs \\(16\\text{ cm}\\) with the \\(60^\\circ\\) angle and \\(12\\text{ cm}\\) with angle Y, Equation 1 uses the sine law on that pair (\\(\\sin Y = \\frac{12 \\sin 60^\\circ}{16} \\approx 0.650\\), so \\(Y \\approx 40.5^\\circ\\)), and Equation 2 finds \\(Z \\approx 79.5^\\circ\\) and reuses the same known pair for side z. <b>The setup is correct: there is no flaw</b>.",
     {});}
 ]));
-E("u1-diagram-complete-plan",1,["7.1","7.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Sequencing taught procedures; every distractor falls to the law-applicability check.
+// LEVELBASIS: u1-diagram-complete-plan=sequence the cosine law, sine law and angle sum in a workable order
+E("u1-diagram-complete-plan",1,["7.1","7.2"],2,"gen",function(){
   var mode=pick(["ASA","SAS"]),tries=0,ok=false;
   var A=0,B=0,C=0,c=0,b=0,key="",d1="",d2="",d3="",prompt="",sol="";
   while(!ok&&tries<400){tries++;
@@ -1019,7 +1027,9 @@ E("u1-diagram-complete-plan",1,["7.1","7.2"],3,"gen",function(){
   return mcq(prompt,key,[d1,d2,d3],sol,
     mode==="ASA"?{mode:mode,A:A,B:B,C:C,c:c}:{mode:mode,b:b,c:c,A:A});
 });
-E("u1-diagram-both-laws",1,["7.1","7.2"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the SSA variant turns on the ambiguous-case caveat, but the SSS, SAS and ASA variants are one-fact law selection.
+// LEVELBASIS: u1-diagram-both-laws=which law can start, judged from the givens
+E("u1-diagram-both-laws",1,["7.1","7.2"],2,"var",varset([
   function(){return mcq("A triangle is drawn from two angles, \\(54^\\circ\\) and \\(71^\\circ\\), and the side between them, \\(22\\text{ m}\\). Which statement about starting this problem is correct?",
     "The sine law can start, but only after the third angle is found from the angle sum, because the \\(22\\text{ m}\\) side then sits opposite a known angle; the cosine law cannot start, since it needs two known sides and only one side is known",
     ["The cosine law can start right away, because two known angles and one known side give it everything it needs; the sine law cannot start at all, since the known side sits between the angles and is opposite no angle in the triangle",
@@ -1369,7 +1379,9 @@ E("u1-meadow-angle",1,["7.2"],2,"gen",function(){
   q.figure=triRotSVG(a,b,c,{L:["A","B","C"],ang:[A+"°","?",null],side:[fmt(a,1)+" m",b+" m",null],rot:rot});
   return q;
 });
-E("u1-regatta-choice",1,["7.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The stem announces the two positions and names which one to take; what remains is the taught sine-law chain.
+// LEVELBASIS: u1-regatta-choice=sine-law chain with the ambiguous-case choice stated in the stem
+E("u1-regatta-choice",1,["7.2"],2,"gen",function(){
   function rd(d){return d*Math.PI/180;}
   var A=0,b=0,a=0,B1=0,B2=0,selB=0,Csel=0,csel=0,larger=false,tries=0,ok=false;
   while(!ok&&tries<600){tries++;
@@ -1416,7 +1428,9 @@ E("u1-perimeter-angles",1,["7.2"],3,"gen",function(){
   q.figure=triRotSVG(a,b,c,{L:["A","B","C"],ang:[A+"°",B+"°",C+"°"],side:["?",null,null],rot:rot});
   return q;
 });
-E("u1-isosceles-span",1,["7.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. One cosine-law application; the base-angle variant adds the angle sum first.
+// LEVELBASIS: u1-isosceles-span=cosine law for the base of an isosceles triangle
+E("u1-isosceles-span",1,["7.2"],2,"gen",function(){
   function rd(d){return d*Math.PI/180;}
   var L=ri(5,15),mode=ri(0,1),apex=0,beta=0;
   if(mode===0){beta=ri(35,65);apex=180-2*beta;}
@@ -1436,7 +1450,9 @@ E("u1-isosceles-span",1,["7.2"],3,"gen",function(){
   q.figure=triRotSVG(base,L,L,{L:["A","B","C"],ang:[apex+"°",beta+"°",beta+"°"],side:["?",L+" m",L+" m"],rot:rot});
   return q;
 });
-E("u1-ambiguous-design",1,["7.2"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The taught height comparison decides both variants: compute b sin A, then compare a with that height and with b.
+// LEVELBASIS: u1-ambiguous-design=ambiguous-case count by the taught height comparison
+E("u1-ambiguous-design",1,["7.2"],2,"var",varset([
   function(){return mcq("A triangular sign is specified by \\(\\angle A = 35^\\circ\\), side \\(b = 12\\text{ cm}\\) and side \\(a = 5\\text{ cm}\\) (side \\(a\\) is opposite \\(\\angle A\\)). How many different signs fit this specification?",
     "No sign fits the spec, because side a cannot reach the base line",
     ["Exactly one sign fits, and it is a right triangle","Exactly one sign fits, but it is not a right triangle","Two different signs fit the spec"],
@@ -1458,7 +1474,9 @@ E("u1-ambiguous-design",1,["7.2"],3,"var",varset([
     "At present \\(h = 14 \\times \\sin 45^\\circ \\approx 9.9\\text{ cm}\\) and \\(a = 9\\text{ cm}\\) is shorter than \\(h\\), so no piece fits. Lengthening \\(a\\) to \\(14\\text{ cm}\\) makes \\(a = b\\), and whenever \\(a \\ge b\\) the side can land in only one position: exactly one piece. Shortening \\(a\\) or lengthening \\(b\\) leaves \\(a < h\\) (still none), and reducing \\(\\angle A\\) to \\(30^\\circ\\) gives \\(h = 7\\text{ cm}\\) with \\(h < a < b\\), which is the two-piece case.",
     {});}
 ]));
-E("u1-two-lamps",1,["7.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Cosine law then sine law; the unit's standard two-step.
+// LEVELBASIS: u1-two-lamps=cosine law for the third side, then sine law for the angle
+E("u1-two-lamps",1,["7.2"],2,"gen",function(){
   function rd(d){return d*Math.PI/180;}
   var Aang=0,b=0,c=0,a=0,Bang=0,tries=0,ok=false;
   while(!ok&&tries<400){tries++;
@@ -1480,7 +1498,9 @@ E("u1-two-lamps",1,["7.2"],3,"gen",function(){
   q.figure=triRotSVG(a,b,c,{L:["P","L1","L2"],ang:[Aang+"°","?",null],side:["?",b+" m",c+" m"],rot:rot});
   return q;
 });
-E("u1-scaffold-bay",1,["7.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. A fixed three-step chain: sine law for the angle, angle sum, sine law for the side.
+// LEVELBASIS: u1-scaffold-bay=sine law, angle sum, sine law in a fixed chain
+E("u1-scaffold-bay",1,["7.2"],2,"gen",function(){
   function rd(d){return d*Math.PI/180;}
   var A=0,Btar=0,b=0,a=0,Brev=0,C=0,c=0,tries=0;
   while(tries<400){tries++;
@@ -1757,7 +1777,9 @@ E("u1-race-course",1,["7.3"],2,"gen",function(){
   q.figure=chainTriSVG(AB,BC,angB,AC,CD,AD,angDAC,angD,{rot:rot,hideSides:["BC","CD","AD"]});
   return q;
 });
-E("u1-survey-network",1,["7.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the target angle must be split into parts found in separate triangles, but every step after the split is a taught law application.
+// LEVELBASIS: u1-survey-network=quadrilateral angle as a sum of two triangle angles, each found by the laws
+E("u1-survey-network",1,["7.3"],2,"gen",function(){
   function rd(d){return d*Math.PI/180;}
   var AB,BC,angB,AC,BAC,CD,AD,CAD,angD,BAD,rot,tries=0;
   do{
@@ -1778,7 +1800,9 @@ E("u1-survey-network",1,["7.3"],3,"gen",function(){
   q.figure=chainTriSVG(AB,BC,angB,AC,CD,AD,Math.round(CAD),Math.round(angD),{rot:rot});
   return q;
 });
-E("u1-two-stage-height",1,["7.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The taught two-stage height template: sine law for the distance, then the tangent ratio.
+// LEVELBASIS: u1-two-stage-height=sine law for the distance, then the tangent ratio for the height
+E("u1-two-stage-height",1,["7.3"],2,"gen",function(){
   function rd(d){return d*Math.PI/180;}
   var PQ,angP,angQ,angT,QT,PT,elev,h,rot,tries=0;
   do{
@@ -1797,7 +1821,9 @@ E("u1-two-stage-height",1,["7.3"],3,"gen",function(){
   q.figure=triRotSVG(QT,PT,PQ,{L:["P","Q","T"],ang:[angP+"\u00B0",angQ+"\u00B0",null],side:["?",null,PQ+" m"],rot:rot});
   return q;
 });
-E("u1-regatta-chain",1,["7.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The stem resolves the ambiguity; the rest is a linear two-triangle chain of taught moves.
+// LEVELBASIS: u1-regatta-chain=two-triangle chain with the ambiguous case resolved in the stem
+E("u1-regatta-chain",1,["7.3"],2,"gen",function(){
   function rd(d){return d*Math.PI/180;}
   var angA,AB,BC,h,sinC,C1,C2,B1,B2,AC1,AC2,AD,angDAC,CD,angD,tries=0;
   do{
@@ -1820,7 +1846,9 @@ E("u1-regatta-chain",1,["7.3"],3,"gen",function(){
   q.figure=twoTriSVG(AB,BC,Math.round(B1),AC1,CD,AD,angDAC,Math.round(angD));
   return q;
 });
-E("u1-quad-perimeter",1,["7.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The two-triangles chain with a perimeter total at the end.
+// LEVELBASIS: u1-quad-perimeter=cosine law then sine law, then sum the outside sides
+E("u1-quad-perimeter",1,["7.3"],2,"gen",function(){
   function rd(d){return d*Math.PI/180;}
   var AB,BC,angB,AC,angDAC,angD,angACD,CD,AD,per,rot,tries=0;
   do{
@@ -1840,7 +1868,9 @@ E("u1-quad-perimeter",1,["7.3"],3,"gen",function(){
   q.figure=chainTriSVG(AB,BC,angB,AC,CD,AD,angDAC,angD,{rot:rot,hideSides:["CD","AD"]});
   return q;
 });
-E("u1-offset-angle",1,["7.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Cosine law, sine law, then the straight-line supplement; a fixed chain once the diagram is read.
+// LEVELBASIS: u1-offset-angle=two law applications plus the supplementary angle on a straight line
+E("u1-offset-angle",1,["7.3"],2,"gen",function(){
   function rd(d){return d*Math.PI/180;}
   var AB,BD,angB,DC,BC,AC,AD,ADB,ADC,sinADB,acute,rot,tries=0;
   do{
@@ -1861,7 +1891,9 @@ E("u1-offset-angle",1,["7.3"],3,"gen",function(){
   q.figure=splitTriSVG(BC,AC,AB,BD/BC,{L:["A","B","C"],DL:"D",angB:angB+"\u00B0",sideC:AB+" m",sideA1:BD+" m",rot:rot});
   return q;
 });
-E("u1-harbour-chain",1,["7.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The numeric options require the full computation, and the computation is the taught two-triangle chain.
+// LEVELBASIS: u1-harbour-chain=two-triangle chain, sine law then cosine law
+E("u1-harbour-chain",1,["7.3"],2,"gen",function(){
   function rd(d){return d*Math.PI/180;}
   var AB,angA,angB,angC,AC,BC,AD,angDAC,CD,angD,dSine,dSwap,opts,rot,tries=0;
   do{
@@ -2526,6 +2558,102 @@ E("u1-pk-slide-angle", 1, ["7.2"], 2, "gen", function(){
 // CRMARKS: u1-cosine-angle-diagram=2
 // CRMARKS: u1-cosine-largest-angle=2
 // CRMARKS: u1-cosine-bridge-span=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u1-law-choice=2
+// CRMARKS: u1-pk-label-sides=2
+// CRMARKS: u1-pk-ratio-def=2
+// CRMARKS: u1-pk-pythagoras=2
+// CRMARKS: u1-diagram-match=2
+// CRMARKS: u1-diagram-unknown=2
+// CRMARKS: u1-law-diagram-choice=2
+// CRMARKS: u1-pairing-diagram=2
+// CRMARKS: u1-diagram-givens=2
+// CRMARKS: u1-angle-placement=2
+// CRMARKS: u1-diagram-first-step=2
+// CRMARKS: u1-diagram-two-unknowns=2
+// CRMARKS: u1-mislabeled-diagram=2
+// CRMARKS: u1-diagram-ambiguous-fit=2
+// CRMARKS: u1-diagram-read-value=2
+// CRMARKS: u1-sketch-values=2
+// CRMARKS: u1-diagram-supplement=2
+// CRMARKS: u1-diagram-chain-setup=3
+// CRMARKS: u1-diagram-flaw-hunt=3
+// CRMARKS: u1-diagram-complete-plan=3
+// CRMARKS: u1-diagram-both-laws=3
+// CRMARKS: u1-crane-spread=2
+// CRMARKS: u1-gate-diagonal=2
+// CRMARKS: u1-kite-spar=2
+// CRMARKS: u1-corner-check=2
+// CRMARKS: u1-ambiguous-design=3
+// CRMARKS: u1-double-plot=2
+// CRMARKS: u1-farm-lanes=2
+// CRMARKS: u1-harbour-chain=3
+// CRMARKS: u1-pk-role-from-diagram=2
+// CRMARKS: u1-pk-hypotenuse-pick=2
+// CRMARKS: u1-pk-opposite-read=2
+// CRMARKS: u1-pk-two-angles-roles=2
+// CRMARKS: u1-pk-role-value=2
+// CRMARKS: u1-pk-role-words=2
+// CRMARKS: u1-pk-ratio-from-figure=2
+// CRMARKS: u1-pk-ratio-equation=2
+// CRMARKS: u1-pk-ratio-letters=2
+// CRMARKS: u1-pk-other-angle-ratio=2
+// CRMARKS: u1-pk-ratio-decimal=2
+// CRMARKS: u1-pk-ratio-unreduced=2
+// CRMARKS: u1-pk-right-check=2
+// CRMARKS: u1-pk-solve-scene=2
+// CRMARKS: u1-sine-angle-mc=2
+// CRMARKS: u1-cosine-side-mc=2
+// CRMARKS: u1-diagram-law-pair=2
+// CRMARKS: u1-diagram-missing-mark=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u1-law-choice=b
+// BIMODAL: u1-pk-label-sides=a
+// BIMODAL: u1-pk-ratio-def=a
+// BIMODAL: u1-pk-pythagoras=a
+// BIMODAL: u1-diagram-match=b
+// BIMODAL: u1-diagram-unknown=b
+// BIMODAL: u1-law-diagram-choice=b
+// BIMODAL: u1-pairing-diagram=b
+// BIMODAL: u1-diagram-givens=b
+// BIMODAL: u1-angle-placement=b
+// BIMODAL: u1-diagram-first-step=b
+// BIMODAL: u1-diagram-two-unknowns=b
+// BIMODAL: u1-mislabeled-diagram=b
+// BIMODAL: u1-diagram-ambiguous-fit=a
+// BIMODAL: u1-diagram-read-value=a
+// BIMODAL: u1-sketch-values=b
+// BIMODAL: u1-diagram-supplement=b
+// BIMODAL: u1-diagram-chain-setup=b
+// BIMODAL: u1-diagram-flaw-hunt=b
+// BIMODAL: u1-diagram-complete-plan=b
+// BIMODAL: u1-diagram-both-laws=b
+// BIMODAL: u1-crane-spread=a
+// BIMODAL: u1-gate-diagonal=a
+// BIMODAL: u1-kite-spar=a
+// BIMODAL: u1-corner-check=a
+// BIMODAL: u1-ambiguous-design=b
+// BIMODAL: u1-double-plot=a
+// BIMODAL: u1-farm-lanes=a
+// BIMODAL: u1-harbour-chain=a
+// BIMODAL: u1-pk-role-from-diagram=a
+// BIMODAL: u1-pk-hypotenuse-pick=a
+// BIMODAL: u1-pk-opposite-read=a
+// BIMODAL: u1-pk-two-angles-roles=a
+// BIMODAL: u1-pk-role-value=b
+// BIMODAL: u1-pk-role-words=a
+// BIMODAL: u1-pk-ratio-from-figure=a
+// BIMODAL: u1-pk-ratio-equation=a
+// BIMODAL: u1-pk-ratio-letters=b
+// BIMODAL: u1-pk-other-angle-ratio=a
+// BIMODAL: u1-pk-ratio-decimal=a
+// BIMODAL: u1-pk-ratio-unreduced=a
+// BIMODAL: u1-pk-right-check=a
+// BIMODAL: u1-pk-solve-scene=a
+// BIMODAL: u1-sine-angle-mc=a
+// BIMODAL: u1-cosine-side-mc=a
+// BIMODAL: u1-diagram-law-pair=b
+// BIMODAL: u1-diagram-missing-mark=b
 E("u1-sine-side-diagram",1,["7.2"],1,"gen",function(){
   var A=pick([45,50,55,60]),B=pick([48,55,62,70]);var C=180-A-B;var c=ri(15,32);
   var a=c*Math.sin(A*Math.PI/180)/Math.sin(C*Math.PI/180);

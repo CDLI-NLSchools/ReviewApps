@@ -9,7 +9,6 @@
 // CRMARKS: u5-centre-median=1
 // CRMARKS: u5-centre-mode=1
 // CRMARKS: u5-range=1
-// CRMARKS: u5-outlier-range=2
 // CRMARKS: u5-ad-claim=3
 // CRMARKS: u5-freq-total=1
 // CRMARKS: u5-freq-missing=1
@@ -21,7 +20,6 @@
 // CRMARKS: u5-polygon-point=1
 // CRMARKS: u5-sd-calc=2
 // CRMARKS: u5-sd-from-variance=1
-// CRMARKS: u5-sd-compare=2
 // CRMARKS: u5-sd-decisions=4
 // CRMARKS: u5-empirical=2
 // CRMARKS: u5-normal-count=2
@@ -41,6 +39,45 @@
 // CRMARKS: u5-sd-calc-small=2
 // CRMARKS: u5-empirical-tail=2
 // CRMARKS: u5-normal-count-between=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u5-sd-meaning=2
+// CRMARKS: u5-sd-interpret=2
+// CRMARKS: u5-isnormal=2
+// CRMARKS: u5-ci-samplesize=2
+// CRMARKS: u5-pk-freq-mean=2
+// CRMARKS: u5-sd-interpret-context=2
+// CRMARKS: u5-sd-match-set=2
+// CRMARKS: u5-normal-centre-facts=2
+// CRMARKS: u5-isnormal-data=2
+// CRMARKS: u5-compare-normal-shift=2
+// CRMARKS: u5-ci-infer-mean=2
+// CRMARKS: u5-ci-significance=2
+// CRMARKS: u5-media-ratio-claim=3
+// CRMARKS: u5-position-argument=3
+// CRMARKS: u5-sd-transform=2
+// CRMARKS: u5-media-position=3
+// BIMODAL: u5-z-compare=b
+// BIMODAL: u5-sd-decisions=b
+// BIMODAL: u5-media=b
+// BIMODAL: u5-ci-majority=b
+// BIMODAL: u5-ad-claim=b
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u5-sd-meaning=b
+// BIMODAL: u5-sd-interpret=b
+// BIMODAL: u5-isnormal=b
+// BIMODAL: u5-ci-samplesize=b
+// BIMODAL: u5-pk-freq-mean=a
+// BIMODAL: u5-sd-interpret-context=b
+// BIMODAL: u5-sd-match-set=a
+// BIMODAL: u5-normal-centre-facts=a
+// BIMODAL: u5-isnormal-data=b
+// BIMODAL: u5-compare-normal-shift=b
+// BIMODAL: u5-ci-infer-mean=b
+// BIMODAL: u5-ci-significance=b
+// BIMODAL: u5-media-ratio-claim=b
+// BIMODAL: u5-position-argument=b
+// BIMODAL: u5-sd-transform=b
+// BIMODAL: u5-media-position=b
 /* ============ THE BANK — Unit 5: Statistical Reasoning ============ */
 /* ============ BANK ADMISSION RULE (adopted Oct 26, 2026, from the bank duplication audit) ============
    A "gen" entry must produce at least 50 unique canonical questions (normalized prompt
@@ -139,7 +176,9 @@ E("u5-dispersion-compare",5,["8.6"],2,"gen",function(){
     "Both have the same centre, so compare the spread. The smaller range (\\("+Math.min(A,B)+"\\)) means results cluster closer to the "+ctx.avg+" \u2014 that is the more consistent performance. Equal means say nothing about consistency.",
     {A:A,B:B,winner:winner});
 });
-E("u5-ad-claim",5,["8.6"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the misleading-mean explanation is the unit's set piece, stated verbatim in the correct option with the median supplied; the residual work is confirming the claim is the mean.
+// LEVELBASIS: u5-ad-claim=recognize the misleading mean in an advertising claim
+E("u5-ad-claim",5,["8.6"],2,"gen",function(){
   var base=[ri(4,8),ri(6,10),ri(5,9),ri(8,12),ri(6,9),ri(9,13),ri(7,11)];
   var big=ri(220,360);var data=base.concat([big]);var m=mean(data),md=median(data);
   var claim=Math.round(m);
@@ -304,7 +343,9 @@ E("u5-sd-interpret",5,["8.10"],2,"gen",function(){
     "Consistency is about spread, not centre. A standard deviation of \\("+small+"\\) means results typically land within about \\("+small+"\\) "+ctx.unit+" of the mean \u2014 much steadier than \\("+big+"\\).",
     {small:small,big:big});
 });
-E("u5-sd-decisions",5,["8.16"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Compute each model's distance to the threshold in SD units and compare; the unit's taught decision routine in three fixed scenarios.
+// LEVELBASIS: u5-sd-decisions=compare distances to a threshold in standard-deviation units
+E("u5-sd-decisions",5,["8.16"],2,"var",varset([
   function(){return mcq("A phone maker is choosing which model to sell with a guarantee that the battery will still be going after \\(20\\) hours of use, or the phone is replaced. Model P has a mean battery life of \\(26\\) hours with a standard deviation of \\(3\\) hours. Model Q has a mean battery life of \\(30\\) hours with a standard deviation of \\(6\\) hours. Which model should produce fewer guarantee replacements?",
     "Model P, because \\(20\\) hours is \\(2\\) standard deviations below its mean, but only about \\(1.7\\) standard deviations below Model Q's mean, so far fewer Model P batteries die early despite the lower mean",
     ["Model Q, because its mean battery life is higher than Model P's by four hours, and the model with the higher mean will always give fewer early failures, no matter how widely its battery lives are spread out","Model Q, because its larger standard deviation means more batteries last far longer than \\(20\\) hours, and those long-lasting batteries are what keep the total number of guarantee replacements down","Both will produce the same number of replacements, because both means are above \\(20\\) hours, and once the mean clears the guarantee mark the spread around that mean makes no difference to early failures"],
@@ -499,7 +540,9 @@ function(){return mcq("Intervals are computed from the SAME survey data at \\(90
     ["Still centred on \\(84\\) mm, but narrower \u2014 about \\(80\\) mm to \\(88\\) mm","Centred on \\(99\\) mm instead of \\(84\\) mm, with the same width","Exactly the same: \\(78\\) mm to \\(90\\) mm, because nothing changes"],
     "Raising the confidence level never moves the centre and never narrows the interval \u2014 it widens it, so the method captures the true value more often.",{});}
 ]));
-E("u5-ci-majority",5,["8.19","8.21"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. One taught check: the interval against the 50 percent threshold.
+// LEVELBASIS: u5-ci-majority=test a majority claim against a confidence interval
+E("u5-ci-majority",5,["8.19","8.21"],2,"gen",function(){
   var supported=Math.random()<0.5;var p,moe;
   if(supported){moe=pick([2,3,4]);p=ri(50+moe+2,68);}else{moe=pick([4,5,6]);p=ri(51,49+moe);}
   var lo=p-moe,hi=p+moe;
@@ -615,7 +658,9 @@ E("u5-pk-sample-or-population", 5, ["8.19"], 1, "var", varset([
       {mode:"sampop-swim"});
   }
 ]), ["First name the group being studied, then ask whether all of it or only part of it took part.", "Compare the group named in the question with the group that actually took part."]);
-E("u5-pk-generalization-critique", 5, ["8.22"], 3, "var", varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 1. As delivered the sound critique is the only viable option; one recognition move and no procedure.
+// LEVELBASIS: u5-pk-generalization-critique=recognize the sound critique of a generalization
+E("u5-pk-generalization-critique", 5, ["8.22"], 1, "var", varset([
   function(){
     return mcq("Jordan asks 5 close friends at lunch and then claims that all teenagers in town love a new skate shop. Which option gives the soundest critique of this generalization from a sample?",
       {t:"The sample is too small and made only of friends, so it cannot speak for all teenagers in town", fb:"Right: five friends share tastes and miss most teenagers, so the claim reaches far beyond the sample."},
@@ -691,7 +736,9 @@ E("u5-pk-sample-scale", 5, ["8.19"], 2, "gen", function () {
   var sol = "Scale the sample count up to the population first: \\[ \\begin{aligned} \\text{scale} &= " + fmt(pop) + " \\div " + ns + " = " + k + " \\\\ \\text{prediction} &= " + c + " \\times " + k + " = " + pred + " \\\\ \\text{excess} &= " + pred + " - " + fmt(T) + " = " + ans + " \\end{aligned} \\] The answer is <b>" + ans + "</b>.";
   return numq(prompt, ans, 0.01, sol, { mode: "gap-sample-scale", pred: pred, T: T });
 }, ["The sample result must be scaled to the full population before any comparison is made.", "Divide the population by the sample size to get the scale as the first step."]);
-E("u5-pk-supported-conclusion", 5, ["8.22"], 3, "var", varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 1. The supported conclusion is identifiable by its scope words against the stem counts; a one-glance check.
+// LEVELBASIS: u5-pk-supported-conclusion=match a conclusion's scope to the sample described
+E("u5-pk-supported-conclusion", 5, ["8.22"], 1, "var", varset([
   function(){
     return mcq("For a project, a student surveys 40 students at school about getting to school. Of the 40 students, 30 say they walk, 6 ride a bus and 4 get a ride. Which conclusion does this data actually support?",
       {t:"Most of the 40 students surveyed said they walk to school on a regular school day", fb:"Right: 30 of 40 is most of the group surveyed, so the conclusion stays inside the data."},
@@ -1249,7 +1296,9 @@ E("u5-ci-significance",5,["8.17"],2,"var",varset([
     { variant: 4, conf: 95, lo: 62, hi: 68, key: "The sampling method used produces intervals that capture the true population percent 95% of the time." });}
 ]));
 
-E("u5-media-ratio-claim",5,["8.20"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Interpret the ratio wording, compute the benchmark, compare; a fixed routine.
+// LEVELBASIS: u5-media-ratio-claim=check a ratio claim against the computed benchmark
+E("u5-media-ratio-claim",5,["8.20"],2,"gen",function(){
   var mult = Math.random() < 0.5 ? 2 : 3;
   var word = mult === 2 ? "doubled" : "tripled";
   var supported = Math.random() < 0.5;
@@ -1296,7 +1345,9 @@ E("u5-media-ratio-claim",5,["8.20"],3,"gen",function(){
   );
 });
 
-E("u5-position-argument",5,["8.22"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The same interval-against-threshold check as u5-ci-majority, with argument-shaped options.
+// LEVELBASIS: u5-position-argument=test a position against a confidence interval
+E("u5-position-argument",5,["8.22"],2,"gen",function(){
   var isSupport = Math.random() < 0.5;
   var justified = Math.random() < 0.5;
   var ctx = ri(0, 2);
@@ -1435,7 +1486,9 @@ E("u5-ci-significance-gen",5,["8.17"],2,"gen",function(){
   );
 });
 
-E("u5-media-position",5,["8.22"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the income variant is the taught mean-versus-median verdict with both measures given; the poll-overlap and small-count variants need interval or count analysis.
+// LEVELBASIS: u5-media-position=judge a media position from the statistics supplied
+E("u5-media-position",5,["8.22"],2,"var",varset([
   function(){return mcq(
     "A campus poster warns: \"Bike thefts jumped by 50% last month!\" A check of security logs shows there were 2 bike thefts two months ago and 3 bike thefts last month. Which position is best supported by the data?",
     "The 50% figure exaggerates a change of a single incident because the starting count of 2 is tiny.",
