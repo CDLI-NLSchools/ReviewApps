@@ -356,6 +356,7 @@ E("u2-why-approx", 2, ["6.7"], 1, "var", varset([
 ]), ["Demande-toi si mettre la valeur montrée au carré redonne exactement le nombre de départ.", "Vérifie la valeur montrée en la mettant au carré, et pense à savoir si d'autres chiffres existent."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. 9.3 names solving a problem involving surface area; the deal runs the taught composite routine with the overlap handled once the two solids are combined.
+// Fix Nov 30, 2026: solution and hints rewritten to the taught method (each solid's surface area in full, added, then the overlap subtracted twice), replacing the cancelling shortcut the audit flagged; key, figure and level unchanged.
 // LEVELBASIS: u2-sa-cyl-on-prism=composite surface area: each solid in full, overlap subtracted twice (9.3)
 E("u2-sa-cyl-on-prism", 2, ["9.3"], 2, "gen", function(){
   var r=ri(2,5), hc=ri(4,12), l=ri(10,16), w=ri(10,16), h=ri(3,8);
@@ -364,11 +365,11 @@ E("u2-sa-cyl-on-prism", 2, ["9.3"], 2, "gen", function(){
   var tot=u2r1(prism+side);
   var ctx=pick(["Un réservoir d'eau cylindrique est posé sur une base rectangulaire en béton","Une grosse bougie ronde est posée sur un support rectangulaire en bois"]);
   var q = numq(ctx+". Le cylindre a un rayon de "+r+" cm et une hauteur de "+hc+" cm, et sa base repose entièrement sur la face du haut du prisme. Le prisme mesure "+l+" cm de long, "+w+" cm de large et "+h+" cm de haut. Trouve l'aire de la surface exposée, en centimètres carrés. Utilise \\(\\pi = 3,14\\) et donne ta réponse avec une décimale.", tot, 0.6,
-    "Le cercle où le cylindre rencontre le prisme est caché, et le bas du cylindre n'est pas exposé, donc ces deux cercles égaux s'annulent dans le total. Les faces du prisme ont des aires de "+fmtD(l*w)+", "+fmtD(l*h)+" et "+fmtD(w*h)+", chacune deux fois, et le cylindre ne contribue que par sa face courbe, qui se déroule en un rectangle dont la longueur est la circonférence et la largeur est "+hc+" : \\[ \\begin{aligned} SA &= 2("+fmtD(l*w)+") + 2("+fmtD(l*h)+") + 2("+fmtD(w*h)+") + 2(3,14)("+r+")("+hc+") \\\\ &= "+prism+" + "+fmtD(side)+" \\\\ &= "+fmtD(tot)+" \\end{aligned} \\] L'aire de la surface exposée est <b>"+fmtD(tot)+" cm\\(^{2}\\)</b>.",
+    "Trouve d'abord l'aire de la surface de chaque solide séparément, puis enlève le chevauchement. Les faces du prisme ont des aires de "+fmtD(l*w)+", "+fmtD(l*h)+" et "+fmtD(w*h)+", chacune deux fois, donc l'aire de sa surface est "+prism+". Les deux faces circulaires du cylindre ont chacune une aire de "+fmtD(top)+", et sa face courbe se déroule en un rectangle dont la longueur est la circonférence et la largeur est "+hc+", d'aire "+fmtD(side)+", donc l'aire de sa surface est "+fmtD(u2r2(2*top+side))+". Le cercle où le cylindre est posé est caché sur les deux solides, donc il s'enlève deux fois : \\[ \\begin{aligned} SA &= "+prism+" + "+fmtD(u2r2(2*top+side))+" - 2("+fmtD(top)+") \\\\ &= "+fmtD(tot)+" \\end{aligned} \\] L'aire de la surface exposée est <b>"+fmtD(tot)+" cm\\(^{2}\\)</b>.",
     {mode:"cyl-on-prism", r:r, hc:hc, l:l, w:w, h:h});
     q.figure = solCylOnPrism(r, hc, l, w, h, fmtD(r) + " cm", fmtD(hc) + " cm", fmtD(l) + " cm", fmtD(w) + " cm", fmtD(h) + " cm", "Cylindre sur un prisme rectangulaire avec des dimensions étiquetées");
     return q;
-}, ["Divise le solide en prisme et en cylindre, puis pense au joint.", "Trouve l'aire de la surface du prisme, puis additionne seulement les parties exposées du cylindre."]);
+}, ["Divise le solide en prisme et en cylindre, et trouve l'aire de la surface de chacun séparément.", "Additionne les deux aires de surface, puis soustrais le cercle où ils se joignent deux fois, car il est caché sur les deux solides."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. 6.5 names estimating the square root of a non-square rational using the roots of perfect squares as benchmarks; the taught benchmark check (square the candidates) decides among the options.
 // LEVELBASIS: u2-best-estimate-side=estimate a square root from perfect square benchmarks (6.5, 6.8)
