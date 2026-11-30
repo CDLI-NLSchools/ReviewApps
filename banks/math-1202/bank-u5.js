@@ -16,6 +16,50 @@
 // CRMARKS: u5-cr-protractor=3
 // CRMARKS: u5-cr-angle-chase=2
 // CRMARKS: u5-cr-trans-algebra=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u5-sort-lines=2
+// CRMARKS: u5-comp-supp-basic=2
+// CRMARKS: u5-angle-types=2
+// CRMARKS: u5-referents-sketches=2
+// CRMARKS: u5-pair-names=2
+// CRMARKS: u5-protractor-read=2
+// CRMARKS: u5-adjacent-not=3
+// CRMARKS: u5-trans-relationships=2
+// CRMARKS: u5-trans-find=2
+// CRMARKS: u5-nonparallel-why=3
+// CRMARKS: u5-real-settings=3
+// CRMARKS: u5-context-transversal=2
+// CRMARKS: u5-estimate-angle=2
+// CRMARKS: u5-sketch-match=3
+// CRMARKS: u5-replicate-methods=3
+// CRMARKS: u5-bisect-steps=3
+// CRMARKS: u5-context-angles=2
+// CRMARKS: u5-adjacent-describe=2
+// CRMARKS: u5-trans-algebra=3
+// CRMARKS: u5-replicate-bisect-apply=3
+// CRMARKS: u5-multi-step-context=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u5-sort-lines=b
+// BIMODAL: u5-comp-supp-basic=a
+// BIMODAL: u5-angle-types=a
+// BIMODAL: u5-referents-sketches=a
+// BIMODAL: u5-pair-names=b
+// BIMODAL: u5-protractor-read=a
+// BIMODAL: u5-adjacent-not=b
+// BIMODAL: u5-trans-relationships=a
+// BIMODAL: u5-trans-find=a
+// BIMODAL: u5-nonparallel-why=b
+// BIMODAL: u5-real-settings=b
+// BIMODAL: u5-context-transversal=a
+// BIMODAL: u5-estimate-angle=a
+// BIMODAL: u5-sketch-match=b
+// BIMODAL: u5-replicate-methods=b
+// BIMODAL: u5-bisect-steps=b
+// BIMODAL: u5-context-angles=a
+// BIMODAL: u5-adjacent-describe=a
+// BIMODAL: u5-trans-algebra=a
+// BIMODAL: u5-replicate-bisect-apply=a
+// BIMODAL: u5-multi-step-context=a
 /* ===== Unit 5 ===== */
 /* Math 1202 Unit 5: All About Angles. Helpers prefixed u5. Codes from ind-unit5.json. */
 function u5Pt(cx,cy,r,deg){var t=deg*Math.PI/180;return [cx+r*Math.cos(t),cy-r*Math.sin(t)];}
@@ -587,7 +631,9 @@ E("u5-adjacent-describe", 5, ["3.37","3.36"], 2, "gen", function(){
 }, ["Add the two measures and compare the sum with 90 and 180.", "Sharing a side at one vertex is what makes the pair adjacent."]);
 
 /* ---------- Level 3 MC ---------- */
-E("u5-trans-algebra", 5, ["3.40","3.38"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught angle relation, a two-step equation, and substitution back; the Math 3202 u7-pk-trans-algebra shape.
+// LEVELBASIS: u5-trans-algebra=an angle measure from a transversal relation solved algebraically (3.40, 3.38)
+E("u5-trans-algebra", 5, ["3.40","3.38"], 2, "gen", function(){
   var supp=ri(0,1)===0;
   var x0=pick([9,11,12,14,15,16,18,20]), aC=pick([3,4,5]);
   var A=aC*x0; if(A<30||A>150){A=60;x0=15;aC=4;}
@@ -605,7 +651,9 @@ E("u5-trans-algebra", 5, ["3.40","3.38"], 3, "gen", function(){
   q.figure=transversalSVG(gPos,givenExpr,kPos,askedExpr); return q;
 }, ["Name the pair from the diagram: the name tells you whether to set the expressions equal or add them to 180.", "Solve for x first, then substitute back into the asked expression."]);
 
-E("u5-replicate-bisect-apply", 5, ["3.50","3.51","3.52"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Modes split across the Level 1/Level 2 boundary: the replicate-only deals are pure recall (a copy keeps the measure), and the varset is carried at Level 2 by the bisection modes, halving once or twice.
+// LEVELBASIS: u5-replicate-bisect-apply=measures after replicating and bisecting an angle (3.50, 3.51, 3.52)
+E("u5-replicate-bisect-apply", 5, ["3.50","3.51","3.52"], 2, "gen", function(){
   var A=pick([48,56,64,72,84,96,108,120,132,144]);
   var method=pick(["a compass and straightedge","a Mira","a protractor","dynamic geometry software"]);
   var mode=pick(["bisect-copy","double-bisect","copy-only"]);
@@ -626,7 +674,9 @@ E("u5-replicate-bisect-apply", 5, ["3.50","3.51","3.52"], 3, "gen", function(){
   return q;
 }, ["Track the measure in stages: a copy keeps the measure, a bisection halves it.", "Apply one stage at a time and write the measure after each stage."]);
 
-E("u5-multi-step-context", 5, ["3.49","3.43"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Supplement first, then halve; two taught steps in the stem's stated order.
+// LEVELBASIS: u5-multi-step-context=half of the supplement of a given angle (3.49, 3.43)
+E("u5-multi-step-context", 5, ["3.49","3.43"], 2, "gen", function(){
   var a=pick([34,42,46,52,58,64,70,76,82,88,94,100,106,112,118,124,128,132,136,142]);
   var ans=(180-a)/2;
   var ctx=pick(["A cross street crosses two parallel roads. A triangular traffic island is painted in one corner: its base angle is the supplement of the \\("+a+"^\\circ\\) street angle, and a centre stripe splits that base angle into two equal parts.","Two parallel hiking trails are crossed by one straight path. A wedge shaped sign sits in the angle supplementary to the \\("+a+"^\\circ\\) path angle, and a post splits that wedge angle into two equal parts.","Two parallel dock edges are crossed by a straight ramp. A triangular brace fills the angle supplementary to the \\("+a+"^\\circ\\) ramp angle, and a bolt line splits that brace angle into two equal parts."]);
@@ -694,7 +744,9 @@ E("u5-cr-protractor", 5, ["3.44"], 2, "gen", function(){
   q.figure=u5AngleSVG(a,"",base); return q;
 }, ["Put the centre of the protractor on the vertex and one ray on the zero line.", "Read the scale that starts at zero on that ray, where the second ray crosses."]);
 
-E("u5-cr-angle-chase", 5, ["3.43","3.49"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Alternate interior angles are equal, then angles on a straight line; two taught steps.
+// LEVELBASIS: u5-cr-angle-chase=a chained angle from parallel lines and a straight line (3.43, 3.49)
+E("u5-cr-angle-chase", 5, ["3.43","3.49"], 2, "gen", function(){
   var a=pick([33,39,44,52,57,63,68,74,79,83,88,92,97,103,108,111,117,124,129,135,141,147]);
   var ans=180-a;
   var scene=pick(["Two parallel harbour ropes are cut by a straight walkway line","Two parallel hiking trails are cut by a straight connecting path","Two parallel dock edges are cut by a straight ramp line","Two parallel garden paths are cut by a straight hose line"]);
@@ -704,7 +756,9 @@ E("u5-cr-angle-chase", 5, ["3.43","3.49"], 3, "gen", function(){
   q.figure=transversalSVG("TR",a+"°","BL","B"); return q;
 }, ["Find angle B first using the parallel line relationship.", "Then use the straight line total for angles B and C."]);
 
-E("u5-cr-trans-algebra", 5, ["3.40","3.39"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written form of u5-trans-algebra: same-side interior relation, solve, substitute back.
+// LEVELBASIS: u5-cr-trans-algebra=an angle measure from a transversal relation solved algebraically (3.40, 3.39)
+E("u5-cr-trans-algebra", 5, ["3.40","3.39"], 2, "gen", function(){
   var x0=pick([8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,24]);
   var aC=pick([3,4,5]), bC=pick([1,2]);
   var A=aC*x0, B=180-A, c=B-bC*x0, guard=0;

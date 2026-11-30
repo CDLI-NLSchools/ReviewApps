@@ -16,6 +16,50 @@
 // CRMARKS: u7-cr-shadow-problem=3
 // CRMARKS: u7-cr-building-eye-level=2
 // CRMARKS: u7-cr-depression-distance=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u7-similar-check=2
+// CRMARKS: u7-shared-angle-similar=2
+// CRMARKS: u7-tangent-ratio-constant=2
+// CRMARKS: u7-sine-ratio-constant=2
+// CRMARKS: u7-cosine-ratio-constant=2
+// CRMARKS: u7-choose-ratio=2
+// CRMARKS: u7-why-not-similar=3
+// CRMARKS: u7-corresponding-sides=2
+// CRMARKS: u7-similar-missing-side-mc=2
+// CRMARKS: u7-draw-similar-image=2
+// CRMARKS: u7-indirect-measurement=3
+// CRMARKS: u7-reasonable-or-not=3
+// CRMARKS: u7-trig-error-spot=2
+// CRMARKS: u7-equivalent-forms=2
+// CRMARKS: u7-trig-in-trades=3
+// CRMARKS: u7-tangent-context=2
+// CRMARKS: u7-sine-cosine-derive=2
+// CRMARKS: u7-unknown-angle-mc=2
+// CRMARKS: u7-elevation-observer=3
+// CRMARKS: u7-similar-perimeter=3
+// CRMARKS: u7-reasonable-advanced=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u7-similar-check=b
+// BIMODAL: u7-shared-angle-similar=b
+// BIMODAL: u7-tangent-ratio-constant=a
+// BIMODAL: u7-sine-ratio-constant=a
+// BIMODAL: u7-cosine-ratio-constant=a
+// BIMODAL: u7-choose-ratio=a
+// BIMODAL: u7-why-not-similar=b
+// BIMODAL: u7-corresponding-sides=a
+// BIMODAL: u7-similar-missing-side-mc=a
+// BIMODAL: u7-draw-similar-image=a
+// BIMODAL: u7-indirect-measurement=b
+// BIMODAL: u7-reasonable-or-not=b
+// BIMODAL: u7-trig-error-spot=a
+// BIMODAL: u7-equivalent-forms=a
+// BIMODAL: u7-trig-in-trades=b
+// BIMODAL: u7-tangent-context=a
+// BIMODAL: u7-sine-cosine-derive=a
+// BIMODAL: u7-unknown-angle-mc=a
+// BIMODAL: u7-elevation-observer=a
+// BIMODAL: u7-similar-perimeter=a
+// BIMODAL: u7-reasonable-advanced=b
 /* ===== Unit 7 ===== */
 // Unit 7: Trigonometry (Mathematics 1202)
 // Similarity first, then tangent, sine and cosine, then unknown angles.
@@ -438,7 +482,9 @@ E("u7-unknown-angle-mc", 7, ["5.5"], 2, "gen", function(){
 
 /* ---------------- Level 3: multiple choice ---------------- */
 
-E("u7-elevation-observer", 7, ["5.5","2.4"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Tangent for the rise above eye level, then add the eye level; the canonical two-step, as in its written twin.
+// LEVELBASIS: u7-elevation-observer=building height from an angle of elevation and eye level (5.5, 2.4)
+E("u7-elevation-observer", 7, ["5.5","2.4"], 2, "gen", function(){
   var d=ri(15,60), ang=u7Ang(), eye=pick([1.5,1.6,1.7,1.8]), rise=d*Math.tan(u7Rad(ang)), ans=rise+eye;
   var prompt="An observer with eye level "+fmt(eye)+" m above the ground stands "+d+" m from a building. The angle of elevation from eye level to the top of the building is \\("+ang+"^\\circ\\). What is the height of the building, to the nearest tenth of a metre?";
   var sol="First find the rise above eye level with tangent, which requires rearranging the ratio so the opposite side is the subject: \\[ \\text{rise} = "+d+" \\times \\tan("+ang+"^\\circ) = "+fmtF(rise,1)+" \\] Then add the eye level height: \\[ "+fmtF(rise,1)+" + "+fmt(eye)+" = "+fmtF(ans,1)+" \\] The building is <b>"+fmtF(ans,1)+" m</b> high.";
@@ -450,7 +496,9 @@ E("u7-elevation-observer", 7, ["5.5","2.4"], 3, "gen", function(){
   return q;
 }, ["Split the height into two parts: the rise above eye level and the eye level itself.", "Use tangent to find the rise, then add the eye level height."]);
 
-E("u7-similar-perimeter", 7, ["3.64"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Scale factor from the corresponding sides, then scale the perimeter; the canonical proportion routine (Math 3202 u8-cr-similar-sides).
+// LEVELBASIS: u7-similar-perimeter=perimeter of a similar polygon from a scale factor (3.64)
+E("u7-similar-perimeter", 7, ["3.64"], 2, "gen", function(){
   var k=pick([2,3]), a=ri(3,12), b=a*k, P=ri(20,60), ans=P*k;
   var prompt="Polygons A and B are similar. A side of polygon A measures "+a+" cm, and the corresponding side of polygon B measures "+b+" cm. The perimeter of polygon A is "+P+" cm. What is the perimeter of polygon B, in centimetres?";
   var sol="The scale factor is \\("+b+" \\div "+a+" = "+k+"\\). Every length in B, including the whole perimeter, is scaled by the same factor: \\[ "+P+" \\times "+k+" = "+ans+" \\] The perimeter of B is <b>"+ans+" cm</b>.";
@@ -459,7 +507,9 @@ E("u7-similar-perimeter", 7, ["3.64"], 3, "gen", function(){
       {t:fmt(P+(b-a)), fb:"That adds the difference of one pair of sides. Every side scales by multiplication, so the perimeter does too."} ]); var q=mcq(prompt, _bo0[0], _bo0[1], sol, {k:k, P:P}); q.figure=u7FigPair(a,a*0.7,"A: side "+a+" cm", b,b*0.7,"B: side "+b+" cm"); return q;
 }, ["A perimeter is a length, so it scales the same way the sides do.", "Find the scale factor from the known pair of sides, then multiply the whole perimeter by it."]);
 
-E("u7-reasonable-advanced", 7, ["5.6","2.5"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Judgement-shaped, but both flaws are the unit's canonical errors (dividing by the sine instead of multiplying; sine used with the two legs) and the key is decided by carrying out the one taught computation; the wrong-value distractor forces the computation, not a fresh diagnosis.
+// LEVELBASIS: u7-reasonable-advanced=judging a trigonometric answer's reasonableness and correcting it (5.6, 2.5)
+E("u7-reasonable-advanced", 7, ["5.6","2.5"], 2, "gen", function(){
   var mode=Math.random()<0.5;
   if(mode){
     var H=ri(10,30), ang=pick([28,32,35,38,42,48,55,58,62]), sv=Math.sin(u7Rad(ang));
@@ -533,7 +583,9 @@ E("u7-cr-shadow-problem", 7, ["2.1","3.64"], 2, "gen", function(){
   var q=numq(prompt, Math.round(ans*10)/10, 0.15, sol, {ph:ph, psh:psh, tsh:tsh}); q.figure=m12ShadowSVG(ph,psh,tsh,ans, fmt(ph)+" m", fmt(psh)+" m", tsh+" m"); return q;
 }, ["Objects and their shadows at the same time of day form similar triangles.", "Match height to shadow for the person, then set the same ratio for the flagpole."]);
 
-E("u7-cr-building-eye-level", 7, ["5.5"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written form of u7-elevation-observer: tangent, then add the eye level.
+// LEVELBASIS: u7-cr-building-eye-level=building height from an angle of elevation and eye level (5.5)
+E("u7-cr-building-eye-level", 7, ["5.5"], 2, "gen", function(){
   var d=ri(12,50), ang=u7Ang(), eye=pick([1.5,1.6,1.7]), rise=d*Math.tan(u7Rad(ang)), ans=rise+eye;
   var prompt="An observer whose eyes are "+fmt(eye)+" m above the ground stands "+d+" m from a building and measures an angle of elevation of \\("+ang+"^\\circ\\) to the top of the building. Find the height of the building, to the nearest tenth of a metre. Show your work.";
   var sol="Use tangent for the part of the height above eye level, then add the eye level: \\[ \\begin{aligned} \\text{rise above eye level} &= "+d+" \\times \\tan("+ang+"^\\circ) = "+fmtF(rise,1)+" \\\\ \\text{building height} &= "+fmtF(rise,1)+" + "+fmt(eye)+" = "+fmtF(ans,1)+" \\end{aligned} \\] The building is <b>"+fmtF(ans,1)+" m</b> high.";
@@ -542,7 +594,9 @@ E("u7-cr-building-eye-level", 7, ["5.5"], 3, "gen", function(){
   return q;
 }, ["The measured angle starts at eye level, not at the ground.", "Find the rise above eye level with tangent, then add the eye level height."]);
 
-E("u7-cr-depression-distance", 7, ["2.1","5.5"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The canonical cliff-and-boat template: the depression angle becomes the triangle's angle and the tangent ratio is rearranged; the Math 2202 two-depression disposition.
+// LEVELBASIS: u7-cr-depression-distance=distance from an angle of depression (2.1, 5.5)
+E("u7-cr-depression-distance", 7, ["2.1","5.5"], 2, "gen", function(){
   var H=ri(20,70), ang=pick([20,24,28,32,36,40,44]), dist=H/Math.tan(u7Rad(ang));
   var prompt="From the top of a cliff "+H+" m above the water, the angle of depression to a boat is \\("+ang+"^\\circ\\). Create a right triangle model for this situation and solve it to find how far the boat is from the base of the cliff, to the nearest tenth of a metre. Show your work.";
   var sol="The angle of depression from the top equals the angle of elevation from the boat, and the cliff height is opposite that angle while the distance is adjacent. Rearranging the tangent ratio: \\[ \\begin{aligned} \\tan("+ang+"^\\circ) &= "+FR(H, "distance") +" \\\\ \\text{distance} &= "+H+" \\div \\tan("+ang+"^\\circ) \\\\ &= "+fmtF(dist,1)+" \\end{aligned} \\] The boat is <b>"+fmtF(dist,1)+" m</b> from the base of the cliff.";

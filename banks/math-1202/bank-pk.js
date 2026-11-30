@@ -1,3 +1,75 @@
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u1-pk-express-rate=2
+// CRMARKS: u1-pk-identify-rate=2
+// CRMARKS: u1-pk-better-buy=3
+// CRMARKS: u1-pk-percent-convert=2
+// CRMARKS: u1-pk-fraction-convert=2
+// CRMARKS: u2-pk-divide-fractions=2
+// CRMARKS: u2-pk-circ-approx=2
+// CRMARKS: u2-pk-pi-ratio=2
+// CRMARKS: u2-pk-circumference=2
+// CRMARKS: u2-pk-between-two=2
+// CRMARKS: u2-pk-ooo-evaluate=2
+// CRMARKS: u3-pk-para-from-rect=2
+// CRMARKS: u3-pk-area-triangle=2
+// CRMARKS: u3-pk-area-parallelogram=2
+// CRMARKS: u3-pk-area-circle=2
+// CRMARKS: u3-pk-sa-from-net=2
+// CRMARKS: u4-pk-mult-decimals=2
+// CRMARKS: u4-pk-ooo-brackets=2
+// CRMARKS: u4-pk-find-whole=2
+// CRMARKS: u4-pk-percent-of-percent=2
+// CRMARKS: u5-pk-protractor-read=2
+// CRMARKS: u5-pk-bisector-env=2
+// CRMARKS: u5-pk-bisector-reason=2
+// CRMARKS: u5-pk-parallel-perp=2
+// CRMARKS: u5-pk-env-examples=2
+// CRMARKS: u6-pk-pythag-model=2
+// CRMARKS: u6-pk-is-right=2
+// CRMARKS: u6-pk-sqrt-perfect=2
+// CRMARKS: u6-pk-estimate-between=2
+// CRMARKS: u7-pk-two-term-ratio=2
+// CRMARKS: u7-pk-meaning-of-ratio=2
+// CRMARKS: u2-pk-referent=2
+// CRMARKS: u5-pk-angle-classify=2
+// CRMARKS: u2-bridge-ruler-mm=2
+// CRMARKS: u2-bridge-ruler-inch=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u1-pk-express-rate=a
+// BIMODAL: u1-pk-identify-rate=a
+// BIMODAL: u1-pk-better-buy=a
+// BIMODAL: u1-pk-percent-convert=a
+// BIMODAL: u1-pk-fraction-convert=a
+// BIMODAL: u2-pk-divide-fractions=a
+// BIMODAL: u2-pk-circ-approx=a
+// BIMODAL: u2-pk-pi-ratio=a
+// BIMODAL: u2-pk-circumference=a
+// BIMODAL: u2-pk-between-two=a
+// BIMODAL: u2-pk-ooo-evaluate=a
+// BIMODAL: u3-pk-para-from-rect=b
+// BIMODAL: u3-pk-area-triangle=a
+// BIMODAL: u3-pk-area-parallelogram=a
+// BIMODAL: u3-pk-area-circle=a
+// BIMODAL: u3-pk-sa-from-net=a
+// BIMODAL: u4-pk-mult-decimals=a
+// BIMODAL: u4-pk-ooo-brackets=a
+// BIMODAL: u4-pk-find-whole=a
+// BIMODAL: u4-pk-percent-of-percent=a
+// BIMODAL: u5-pk-protractor-read=a
+// BIMODAL: u5-pk-bisector-env=b
+// BIMODAL: u5-pk-bisector-reason=a
+// BIMODAL: u5-pk-parallel-perp=a
+// BIMODAL: u5-pk-env-examples=a
+// BIMODAL: u6-pk-pythag-model=b
+// BIMODAL: u6-pk-is-right=a
+// BIMODAL: u6-pk-sqrt-perfect=a
+// BIMODAL: u6-pk-estimate-between=a
+// BIMODAL: u7-pk-two-term-ratio=a
+// BIMODAL: u7-pk-meaning-of-ratio=b
+// BIMODAL: u2-pk-referent=a
+// BIMODAL: u5-pk-angle-classify=a
+// BIMODAL: u2-bridge-ruler-mm=a
+// BIMODAL: u2-bridge-ruler-inch=a
 /* Math 1202 PK tranche (November 16, 2026). Prior knowledge check entries
    for all seven units, per Math-1202-PK-Tranche-Spec-2026-11-16.md. Borrowed
    generators are verbatim copies from the Mathematics 7, 8 and 9 banks (only
@@ -391,7 +463,9 @@ E("u1-pk-rate-problem",1,["1.2"], 2, "gen", function () {
   var sol3 = "Find the flow per minute first, then multiply by the new time: \\[ \\begin{aligned} \\text{unit rate} &= " + vol + " \\div " + m1 + " = " + u3 + " \\text{ L per min} \\\\ \\text{new volume} &= " + u3 + " \\times " + m2 + " = " + ans3 + " \\end{aligned} \\] So the volume is <b>" + ans3 + " L</b>.";
   return numq("A hose delivers " + vol + " L of water in " + m1 + " min at a steady rate. At the same rate, how many litres will it deliver in " + m2 + " min?", ans3, 0.01, sol3, { mode: "rate-flow", u: u3 });
 }, ["Every rate problem starts from the unit rate: the amount for one unit of the second quantity.", "First divide to get the amount per single hour, kilometre or minute in the problem."]);
-E("u1-pk-better-buy",1,["1.2"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The canonical better-buy routine: unit price of each pack, the lower wins; the same disposition as the Math 2202 and 3202 twins. PK flag untouched.
+// LEVELBASIS: u1-pk-better-buy=better buy by unit price (1.2)
+E("u1-pk-better-buy",1,["1.2"], 2, "gen", function () {
   var items = [
     { thing: "granola bars", unit: "bar" }, { thing: "juice boxes", unit: "box" }, { thing: "pencils", unit: "pencil" },
     { thing: "muffins", unit: "muffin" }, { thing: "stickers", unit: "sticker" }, { thing: "tennis balls", unit: "ball" }
@@ -1583,7 +1657,9 @@ E("u7-pk-meaning-of-ratio",7,["5.1"], 1, "var", varset([
     ], sol, { mode: "meaning-75" });
   }
 ]), ["In a ratio, a fraction compares two amounts with each other, not a part with a whole.", "First name which amount the top number belongs to and which amount the bottom number belongs to."]);
-E("u7-pk-indirect-measure",7,["5.1"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Modes split across the boundary: the scale-diagram deals are one multiplication, and the shadow deals (compare the shadows, then scale the height) carry the varset at Level 2. PK flag untouched.
+// LEVELBASIS: u7-pk-indirect-measure=indirect measurement by scale and by similar triangles (5.1)
+E("u7-pk-indirect-measure",7,["5.1"], 2, "gen", function () {
   var mode = ri(0, 2);
   if (mode === 0) {
     var hs = pick([1, 1.2, 1.5]), ss = pick([0.8, 1, 1.2, 1.5]);

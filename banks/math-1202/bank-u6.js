@@ -16,6 +16,38 @@
 // CRMARKS: u6-cr-guywire-form=3
 // CRMARKS: u6-cr-shortcut-saving=2
 // CRMARKS: u6-cr-frame-diff=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u6-apps-history=2
+// CRMARKS: u6-trades-formula=2
+// CRMARKS: u6-why-right-only=2
+// CRMARKS: u6-345-recognize=2
+// CRMARKS: u6-identify-hypotenuse=2
+// CRMARKS: u6-verify-squares=3
+// CRMARKS: u6-is-right=3
+// CRMARKS: u6-hypotenuse-direct=2
+// CRMARKS: u6-corner-square=3
+// CRMARKS: u6-why-345-works=3
+// CRMARKS: u6-counterexample=3
+// CRMARKS: u6-apps-contemporary=2
+// CRMARKS: u6-leg-solve-mc=3
+// CRMARKS: u6-create-problem=3
+// CRMARKS: u6-equivalent-forms=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u6-apps-history=b
+// BIMODAL: u6-trades-formula=b
+// BIMODAL: u6-why-right-only=b
+// BIMODAL: u6-345-recognize=a
+// BIMODAL: u6-identify-hypotenuse=a
+// BIMODAL: u6-verify-squares=b
+// BIMODAL: u6-is-right=b
+// BIMODAL: u6-hypotenuse-direct=a
+// BIMODAL: u6-corner-square=b
+// BIMODAL: u6-why-345-works=b
+// BIMODAL: u6-counterexample=b
+// BIMODAL: u6-apps-contemporary=a
+// BIMODAL: u6-leg-solve-mc=a
+// BIMODAL: u6-create-problem=b
+// BIMODAL: u6-equivalent-forms=b
 /* ===== Unit 6 ===== */
 /* Math 1202 Unit 6: Pythagorean Relation (home 3.53-3.59, 2.6; cross 2.1-2.4).
    Helpers prefixed u6. Built deliberately fuller than the shell practice layer. */
@@ -506,7 +538,9 @@ E("u6-cr-guywire-form", 6, ["3.59","2.6"], 2, "gen", function(){
   return q;
 }, ["The given form already isolates the height: substitute the wire length and ground distance into it.", "Start by squaring the wire length, then subtract the square of the ground distance."]);
 
-E("u6-leg-solve-mc", 6, ["3.59","2.4"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Find a leg from the hypotenuse and a leg: squares, subtract, root; the unit's taught leg-finding routine.
+// LEVELBASIS: u6-leg-solve-mc=a leg of a right triangle from the hypotenuse and the other leg (3.59, 2.4)
+E("u6-leg-solve-mc", 6, ["3.59","2.4"], 2, "gen", function(){
   var hyp=ri(12,42), leg=ri(4,hyp-4);
   var ans=u6R1(Math.sqrt(hyp*hyp-leg*leg));
   var unit=pick(["m","ft","cm"]);
@@ -530,7 +564,9 @@ E("u6-leg-solve-mc", 6, ["3.59","2.4"], 3, "gen", function(){
   return q;
 }, ["When the hypotenuse and one leg are known, the formula must be rearranged before substituting.", "Start by squaring the hypotenuse, since the known leg squared comes off that total."]);
 
-E("u6-create-problem", 6, ["2.1","3.59"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Reverse in form, but the match is recognition: read the equation's structure (two legs squared and added) against situations that fail on their face; the bank's create strand (2.1) is the taught performance.
+// LEVELBASIS: u6-create-problem=matching a Pythagorean solution to the problem it solves (2.1, 3.59)
+E("u6-create-problem", 6, ["2.1","3.59"], 2, "gen", function(){
   var sc=u6Scaled(), a=sc[0], b=sc[1], c=sc[2];
   var unit=pick(["m","ft","cm"]);
   var frames=[
@@ -558,7 +594,9 @@ E("u6-create-problem", 6, ["2.1","3.59"], 3, "gen", function(){
     {a:a,b:b,c:c});
 }, ["Match each created problem to the operation its question really needs.", "Start by reading the given equation: it builds a hypotenuse from two legs."]);
 
-E("u6-equivalent-forms", 6, ["2.6","2.4"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two options state the same value with different derivations, so the value alone cannot decide; the student must run the taught rearrangement and check the derivation's soundness. Taught manipulation, not a fresh path.
+// LEVELBASIS: u6-equivalent-forms=equivalent forms of the Pythagorean relation, verified (2.6, 2.4)
+E("u6-equivalent-forms", 6, ["2.6","2.4"], 2, "gen", function(){
   var sc=u6Scaled(), a=sc[0], b=sc[1], c=sc[2];
   var unit=pick(["m","cm","ft"]);
   if(ri(0,1)===0){
@@ -589,7 +627,9 @@ E("u6-equivalent-forms", 6, ["2.6","2.4"], 3, "gen", function(){
     {a:a,b:b,c:c,mode:"numeric"});
 }, ["Equivalent forms come from moving a squared term across the equals sign and changing its sign.", "Start from the standard form and move one leg squared to the hypotenuse side."]);
 
-E("u6-cr-shortcut-saving", 6, ["2.1","3.59"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Diagonal by the theorem, then the edge sum less the diagonal; two taught steps.
+// LEVELBASIS: u6-cr-shortcut-saving=distance saved by a diagonal route (2.1, 3.59)
+E("u6-cr-shortcut-saving", 6, ["2.1","3.59"], 2, "gen", function(){
   var w=ri(9,32), l=ri(9,32);
   var diag=Math.sqrt(w*w+l*l), ans=u6R1(w+l-diag);
   var unit=pick(["m","ft"]);
@@ -605,7 +645,9 @@ E("u6-cr-shortcut-saving", 6, ["2.1","3.59"], 3, "gen", function(){
   return q;
 }, ["This is a two step problem: find the diagonal first, then compare it with the route along the edges.", "Start by treating the diagonal as the hypotenuse of the rectangle triangle."]);
 
-E("u6-cr-frame-diff", 6, ["3.58","3.56"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The diagonal a true rectangle would have, less the measured diagonal; two taught steps.
+// LEVELBASIS: u6-cr-frame-diff=measured diagonal against the true rectangle's diagonal (3.58, 3.56)
+E("u6-cr-frame-diff", 6, ["3.58","3.56"], 2, "gen", function(){
   var p=ri(35,85), q=ri(35,85);
   var exact=Math.sqrt(p*p+q*q), rounded=u6R1(exact);
   var delta=pick([-6,-5,-4,4,5,6]);

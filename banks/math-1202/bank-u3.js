@@ -14,6 +14,42 @@
 // CRMARKS: u3-cr-paint=3
 // CRMARKS: u3-cr-design-width=2
 // CRMARKS: u3-cr-house-composite=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u3-referents=2
+// CRMARKS: u3-estimate-referent=2
+// CRMARKS: u3-choose-unit=2
+// CRMARKS: u3-si-convert=2
+// CRMARKS: u3-imperial-convert=2
+// CRMARKS: u3-estimate-object=2
+// CRMARKS: u3-grid-estimate=2
+// CRMARKS: u3-reasonable-error=3
+// CRMARKS: u3-composite-area=2
+// CRMARKS: u3-circle-area=2
+// CRMARKS: u3-error-analysis=2
+// CRMARKS: u3-dimension-effect=2
+// CRMARKS: u3-surface-prism=2
+// CRMARKS: u3-convert-advanced=2
+// CRMARKS: u3-dimension-scale=3
+// CRMARKS: u3-create-solve=3
+// CRMARKS: u3-missing-dimension=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u3-referents=a
+// BIMODAL: u3-estimate-referent=a
+// BIMODAL: u3-choose-unit=a
+// BIMODAL: u3-si-convert=a
+// BIMODAL: u3-imperial-convert=a
+// BIMODAL: u3-estimate-object=a
+// BIMODAL: u3-grid-estimate=a
+// BIMODAL: u3-reasonable-error=b
+// BIMODAL: u3-composite-area=a
+// BIMODAL: u3-circle-area=a
+// BIMODAL: u3-error-analysis=a
+// BIMODAL: u3-dimension-effect=a
+// BIMODAL: u3-surface-prism=a
+// BIMODAL: u3-convert-advanced=a
+// BIMODAL: u3-dimension-scale=a
+// BIMODAL: u3-create-solve=b
+// BIMODAL: u3-missing-dimension=a
 /* ===== Unit 3 ===== */
 // Unit 3 Measuring Area - Math 1202 Review bank
 // Helpers prefixed u3.
@@ -386,7 +422,7 @@ E("u3-error-analysis", 3, ["2.5","3.32"], 2, "var", varset([
     [{t:"150.8 \\(\\text{cm}^2\\)", fb:"That is the student's value, the curved side only."},
      {t:"179.1 \\(\\text{cm}^2\\)", fb:"That adds only one circular end. A closed cylinder has two ends."},
      {t:"226.2 \\(\\text{cm}^2\\)", fb:"That uses the diameter in the side area, which inflates the total."}],
-    "Add the curved side and both ends. \\[ \\begin{aligned} S &= 2\\pi (3)(8) + 2\\pi (3)^2 \\\\ &= 150.8 + 56.5 \\\\ &\\approx 207.3\\ \\text{cm}^2 \\end{aligned} \\] The answer is <b>207.3 square centimetres</b>.", {}); }
+    "Unfold the closed cylinder: the curved side unrolls into a rectangle with area \\(2\\pi (3)(8) = 150.8\\ \\text{cm}^2\\), and the two circular ends together have area \\(2\\pi (3)^2 = 56.5\\ \\text{cm}^2\\). Add the parts of the net: \\[ \\begin{aligned} S &= 150.8 + 56.5 \\\\ &\\approx 207.3\\ \\text{cm}^2 \\end{aligned} \\] The answer is <b>207.3 square centimetres</b>.", {}); }
 ]), ["Read the student's working and find the step that went wrong.", "Name the error first, then redo the calculation with the fix in place."]);
 
 E("u3-dimension-effect", 3, ["3.33"], 2, "gen", function(){
@@ -419,11 +455,11 @@ E("u3-surface-prism", 3, ["3.34","2.3"], 2, "gen", function(){
     [{t:fmt(vol)+" \\(\\text{cm}^2\\)", fb:"That multiplies all three dimensions, which gives volume, not surface area."},
      {t:fmt(half)+" \\(\\text{cm}^2\\)", fb:"That adds only one face from each pair. Each face has a matching opposite face."},
      {t:fmt(sumEdges)+" \\(\\text{cm}^2\\)", fb:"That adds edge lengths. Surface area adds the areas of the faces."}],
-    "Add the three face areas, then double for the matching opposite faces. \\[ \\begin{aligned} S &= 2(lw + lh + wh) \\\\ &= 2("+fmt(l*w)+" + "+fmt(l*h)+" + "+fmt(w*h)+") \\\\ &= "+fmt(SA)+"\\ \\text{cm}^2 \\end{aligned} \\] The answer is <b>"+fmt(SA)+" square centimetres</b>.",
+    "Unfold the box into its net. The faces come in three matching pairs: "+l+" cm by "+w+" cm, area "+fmt(l*w)+"; "+l+" cm by "+h+" cm, area "+fmt(l*h)+"; and "+w+" cm by "+h+" cm, area "+fmt(w*h)+". Double each face area for its matching opposite face and add: \\[ \\begin{aligned} S &= 2("+fmt(l*w)+") + 2("+fmt(l*h)+") + 2("+fmt(w*h)+") \\\\ &= "+fmt(SA)+"\\ \\text{cm}^2 \\end{aligned} \\] The answer is <b>"+fmt(SA)+" square centimetres</b>.",
     {l:l,w:w,h:h});
   q.figure=u3BoxFig(l,w,h,"cm");
   return q;
-}, ["Surface area is the total area of all the faces.", "Find the three different face areas first, then double their sum."]);
+}, ["Surface area is the total area of all the faces.", "Find the three different face areas first, double each one for its matching opposite face, then add."]);
 
 E("u3-convert-advanced", 3, ["3.29","3.30"], 2, "gen", function(){
   var mode=pick(["m2cmD","cm2mD","yd2in","in2ft"]);
@@ -490,7 +526,7 @@ E("u3-cr-cylinder-sa", 3, ["3.34"], 2, "gen", function(){
   var ctx=pick(ctxs), r=ri(2,6), h=ri(4,12), sa=2*Math.PI*r*h+2*Math.PI*r*r, ans=Math.round(sa*10)/10;
   var q=numq("Find the surface area, in square centimetres, of "+ctx+" shaped like a closed right cylinder with radius "+r+" cm and height "+h+" cm, as shown in the figure. Give your answer to the nearest tenth. Show your work on paper, then enter the surface area.",
     ans, 0.4,
-    "Add the curved side and the two circular ends. \\[ \\begin{aligned} S &= 2\\pi r h + 2\\pi r^2 \\\\ &= 2\\pi ("+r+")("+h+") + 2\\pi ("+r+")^2 \\\\ &\\approx "+fmtF(sa,1)+"\\ \\text{cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(ans,1)+" square centimetres</b>.",
+    "Unfold the closed cylinder into its net: the curved side unrolls into a rectangle, and the two ends are circles. The rectangle has length the circumference, \\(2\\pi ("+r+")\\), and width "+h+", so its area is \\(2\\pi ("+r+")("+h+") \\approx "+fmtF(2*Math.PI*r*h,1)+"\\). The two circular ends together have area \\(2\\pi ("+r+")^2 \\approx "+fmtF(2*Math.PI*r*r,1)+"\\). Add the parts of the net: \\[ \\begin{aligned} S &\\approx "+fmtF(2*Math.PI*r*h,1)+" + "+fmtF(2*Math.PI*r*r,1)+" \\\\ &\\approx "+fmtF(sa,1)+"\\ \\text{cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(ans,1)+" square centimetres</b>.",
     {r:r,h:h});
   q.figure=u3CylFig(r,h,"cm");
   return q;
@@ -501,7 +537,7 @@ E("u3-cr-cone-sa", 3, ["3.34"], 2, "gen", function(){
   var ctx=pick(ctxs), r=ri(2,7), sl=r+ri(2,6), sa=Math.PI*r*sl+Math.PI*r*r, ans=Math.round(sa*10)/10;
   var q=numq("Find the surface area, in square centimetres, of "+ctx+" shaped like a right cone with radius "+r+" cm and slant height "+sl+" cm, as shown in the figure. The slant height is the distance from the tip down the sloped side to the rim. Give your answer to the nearest tenth. Show your work on paper, then enter the surface area.",
     ans, 0.4,
-    "Add the sloped side and the circular base. \\[ \\begin{aligned} S &= \\pi r s + \\pi r^2 \\\\ &= \\pi ("+r+")("+sl+") + \\pi ("+r+")^2 \\\\ &\\approx "+fmtF(sa,1)+"\\ \\text{cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(ans,1)+" square centimetres</b>.",
+    "Unfold the cone: the sloped side opens flat and the base is a circle. The sloped side has area \\(\\pi ("+r+")("+sl+") \\approx "+fmtF(Math.PI*r*sl,1)+"\\), and the circular base has area \\(\\pi ("+r+")^2 \\approx "+fmtF(Math.PI*r*r,1)+"\\). Add the two parts of the net: \\[ \\begin{aligned} S &\\approx "+fmtF(Math.PI*r*sl,1)+" + "+fmtF(Math.PI*r*r,1)+" \\\\ &\\approx "+fmtF(sa,1)+"\\ \\text{cm}^2 \\end{aligned} \\] The answer is <b>"+fmtF(ans,1)+" square centimetres</b>.",
     {r:r,sl:sl});
   q.figure=u3ConeFig(r,sl,"cm");
   return q;
@@ -517,7 +553,9 @@ E("u3-cr-paint", 3, ["3.31"], 2, "gen", function(){
 }, ["Find the area that actually gets painted before you apply the rate.", "Find the whole wall area first, then subtract the window."]);
 
 /* ---------- Level 3 ---------- */
-E("u3-dimension-scale", 3, ["3.33"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Scale both dimensions first, then area and perimeter; a fixed taught chain, per its own solution.
+// LEVELBASIS: u3-dimension-scale=area and perimeter after dimensions are scaled (3.33)
+E("u3-dimension-scale", 3, ["3.33"], 2, "gen", function(){
   var l=ri(3,9), w=ri(3,8), pair=pick([[2,2],[3,3],[2,3],[3,2],[4,2],[2,4]]);
   var a=pair[0], b=pair[1], nl=l*a, nw=w*b;
   var newA=nl*nw, newP=2*(nl+nw), oldA=l*w, oldP=2*(l+w);
@@ -535,7 +573,9 @@ E("u3-dimension-scale", 3, ["3.33"], 3, "gen", function(){
     {l:l,w:w,a:a,b:b}); q.figure=u3RectPairFig(l,w,nl,nw); return q;
 }, ["Scale each dimension first, then compute area and perimeter from the new size.", "Write the new length and the new width before you calculate anything else."]);
 
-E("u3-create-solve", 3, ["2.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Choose the taught area setup for the shape among four written setups; recognition of the standard model, the whole-minus-part mode included.
+// LEVELBASIS: u3-create-solve=selecting the correct area setup for a described shape (2.1)
+E("u3-create-solve", 3, ["2.1"], 2, "var", varset([
   function(){ return mcq("A painter creates this problem from a job: a wall 9 m by 3 m has a door 1 m by 2 m that will not be painted. Which setup creates and solves the problem correctly?",
     {t:"\\(A = (9 \\times 3) - (1 \\times 2) = 25\\ \\text{m}^2\\)", fb:"Yes: whole wall minus the door gives the area to paint."},
     [{t:"\\(A = (9 \\times 3) + (1 \\times 2) = 29\\ \\text{m}^2\\)", fb:"That adds the door. An unpainted part is subtracted, not added."},
@@ -568,7 +608,9 @@ E("u3-create-solve", 3, ["2.1"], 3, "var", varset([
     "Split the shape and add the parts. \\[ A = (10 \\times 5) + (4 \\times 5) = 70\\ \\text{m}^2 \\] The answer is <b>the setup that gives 70 square metres</b>.", {}); }
 ]), ["Build the setup from the story first: which areas are added, subtracted or halved?", "Check each setup against the story before you look at its final number."]);
 
-E("u3-missing-dimension", 3, ["2.4","3.32"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Rearranging an area formula for the missing dimension is the taught routine; the triangle mode (h = 2A / b) carries the varset at Level 2 while the parallelogram and rectangle modes are one division.
+// LEVELBASIS: u3-missing-dimension=a missing dimension from a known area (2.4, 3.32)
+E("u3-missing-dimension", 3, ["2.4","3.32"], 2, "gen", function(){
   var mode=pick(["rect","tri","para"]);
   if(mode==="rect"){ var wv=0, lv=0, A=0, g5=0;
     do { wv=ri(3,12); lv=ri(3,12); A=wv*lv; g5++; } while(g5<80 && !u3UniqText([fmt(wv),fmt(A-lv),fmt(A+lv),fmt(wv*2)]));
@@ -590,7 +632,9 @@ E("u3-missing-dimension", 3, ["2.4","3.32"], 3, "gen", function(){
     "Rearrange \\(A = bh\\) to solve for the height. \\[ \\begin{aligned} h &= A \\div b \\\\ &= "+fmt(A3)+" \\div "+bp+" \\\\ &= "+fmt(hp)+"\\ \\text{cm} \\end{aligned} \\] The answer is <b>"+fmt(hp)+" centimetres</b>.", {mode:mode}); q.figure=m12ParaAreaSVG(bp,hp,bp+" cm","?",null); return q;
 }, ["Work the area formula backwards from the area you are given.", "Write the formula, put in the known values, then solve for the missing one."]);
 
-E("u3-cr-design-width", 3, ["2.1","2.4","3.31"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. Design in name only: the fixed side and the target area determine the other side by one division.
+// LEVELBASIS: u3-cr-design-width=the other side of a rectangle from its area and one side (2.1, 2.4, 3.31)
+E("u3-cr-design-width", 3, ["2.1","2.4","3.31"], 1, "gen", function(){
   var W=ri(3,11), L=ri(4,12), A=W*L;
   var ctxs=["a rectangular garden plot","a rectangular storage pad","a rectangular patio","a rectangular dog run"];
   var ctx=pick(ctxs);
@@ -600,7 +644,9 @@ E("u3-cr-design-width", 3, ["2.1","2.4","3.31"], 3, "gen", function(){
     {W:W,L:L}); q.figure=m12RectAreaSVG(L,W,L+" m","?","A = "+fmt(A)+" m\u00B2"); return q;
 }, ["Set the area formula equal to the target area, then solve for the unknown side.", "Divide the target area by the side that is already fixed."]);
 
-E("u3-cr-house-composite", 3, ["3.26","3.31"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Composite area by the taught split: rectangle plus triangle, added; the Math 2202 composite disposition.
+// LEVELBASIS: u3-cr-house-composite=area of a rectangle-with-triangular-top wall (3.26, 3.31)
+E("u3-cr-house-composite", 3, ["3.26","3.31"], 2, "gen", function(){
   var w=2*ri(3,5), h=ri(3,6), th=ri(2,4), unit=pick(["m","ft"]);
   var rect=w*h, tri=w*th/2, ans=rect+tri;
   var q=numq("The end wall of a shed has the house shape shown in the figure: a rectangle with a triangular top. The width is "+w+" "+unit+", the wall height up to the roof is "+h+" "+unit+", and the triangular top is "+th+" "+unit+" high. Find its area, in square "+(unit==="m"?"metres":"feet")+". Show your work on paper, then enter the area.",

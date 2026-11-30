@@ -14,6 +14,44 @@
 // CRMARKS: u2-cr-convert=3
 // CRMARKS: u2-cr-estimate=2
 // CRMARKS: u2-cr-error=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u2-si-convert=2
+// CRMARKS: u2-imp-convert=2
+// CRMARKS: u2-referent=2
+// CRMARKS: u2-approx-si=2
+// CRMARKS: u2-approx-imp=2
+// CRMARKS: u2-frac-divide=3
+// CRMARKS: u2-measure-read=2
+// CRMARKS: u2-estimate-ref=2
+// CRMARKS: u2-perimeter=2
+// CRMARKS: u2-operation=2
+// CRMARKS: u2-trade-formula=3
+// CRMARKS: u2-midpoint=2
+// CRMARKS: u2-si-imp-convert=2
+// CRMARKS: u2-imp-si-convert=2
+// CRMARKS: u2-reasonable=3
+// CRMARKS: u2-error-formula=3
+// CRMARKS: u2-create-formula=3
+// CRMARKS: u2-diameter-fig=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u2-si-convert=a
+// BIMODAL: u2-imp-convert=a
+// BIMODAL: u2-referent=b
+// BIMODAL: u2-approx-si=a
+// BIMODAL: u2-approx-imp=a
+// BIMODAL: u2-frac-divide=b
+// BIMODAL: u2-measure-read=a
+// BIMODAL: u2-estimate-ref=a
+// BIMODAL: u2-perimeter=a
+// BIMODAL: u2-operation=a
+// BIMODAL: u2-trade-formula=b
+// BIMODAL: u2-midpoint=a
+// BIMODAL: u2-si-imp-convert=a
+// BIMODAL: u2-imp-si-convert=a
+// BIMODAL: u2-reasonable=b
+// BIMODAL: u2-error-formula=b
+// BIMODAL: u2-create-formula=a
+// BIMODAL: u2-diameter-fig=a
 /* ===== Unit 2 ===== */
 // Unit 2 Measuring Length, Mathematics 1202 Review. Helpers prefixed u2.
 function u2Dist(correct, wrongs, unit, fbC, fbW){
@@ -420,7 +458,9 @@ E("u2-cr-convert", 2, ["3.7"], 2, "gen", function(){
     {cms:cms});
 }, ["Add the lengths in the same unit first.", "Divide the centimetre total by 100 to get metres."]);
 
-E("u2-error-formula", 2, ["2.5","3.23"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The student is asked to name the error, but the two errors are the unit's standard cautionary tales and the options hand over each candidate diagnosis with its corrected value; as delivered the work is recognition plus one formula application.
+// LEVELBASIS: u2-error-formula=the standard circumference and shipping-size errors, corrected (2.5, 3.23)
+E("u2-error-formula", 2, ["2.5","3.23"], 2, "gen", function(){
   var mode=pick(["perim","circ","ship"]);
   if(mode==="perim"){
     var L=ri(4,12), W=ri(3,9); var wrong=L*W, right=2*(L+W);
@@ -446,7 +486,9 @@ E("u2-error-formula", 2, ["2.5","3.23"], 3, "gen", function(){
     {mode:mode, L:L, W:W, H:H});
 }, ["Compare the student method with the correct formula for that measure.", "Name the wrong operation first, then redo the calculation with the right formula."]);
 
-E("u2-create-formula", 2, ["2.1","2.4"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Perimeter with the gate opening removed: 2L + 2W less the gate; the taught two-step, despite the create name.
+// LEVELBASIS: u2-create-formula=fencing from a perimeter formula with an opening removed (2.1, 2.4)
+E("u2-create-formula", 2, ["2.1","2.4"], 2, "gen", function(){
   var gate=pick([0.8,1,1.2,1.5,2]); var W=ri(4,10); var L=W+ri(3,9); var fence=2*(L+W)-gate;
   var gateTxt=fmt(gate);
   var ds=[
@@ -460,7 +502,9 @@ E("u2-create-formula", 2, ["2.1","2.4"], 3, "gen", function(){
     {L:L, W:W, gate:gate});
 }, ["Start from the full boundary, then adjust for the part that is left open.", "Find the perimeter first, then subtract the gate width."]);
 
-E("u2-diameter-fig", 2, ["3.16","3.20"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. One recalled fact (across a diameter the wall is crossed twice) and one subtraction; the Math 3202 u1-pk-diameter-fig disposition.
+// LEVELBASIS: u2-diameter-fig=inside diameter from outside diameter and wall thickness (3.16, 3.20)
+E("u2-diameter-fig", 2, ["3.16","3.20"], 1, "gen", function(){
   var wall=pick([0.5,1,1.5,2,2.5,3]); var od=ri(10,32); var idd=od-2*wall;
   var ds=[
     {t:fmt(od-wall), fb:"That subtracts the wall only once: the wall appears on both sides of the opening."},
@@ -476,7 +520,9 @@ E("u2-diameter-fig", 2, ["3.16","3.20"], 3, "gen", function(){
   return q;
 }, ["Picture a line straight across the opening: it crosses the wall twice.", "Subtract twice the wall thickness from the outside diameter."]);
 
-E("u2-cr-estimate", 2, ["3.18","3.19"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. One multiplication by the referent; the Math 2202 u3-estimate-hard disposition.
+// LEVELBASIS: u2-cr-estimate=estimating a measure from a referent count (3.18, 3.19)
+E("u2-cr-estimate", 2, ["3.18","3.19"], 1, "gen", function(){
   var scenes=[
     {obj:"length of a school gym", ref:"metre stick", per:1, unit:"m"},
     {obj:"height of a flagpole, counted in storeys of about 3 m each", ref:"storey", per:3, unit:"m"},
@@ -488,7 +534,9 @@ E("u2-cr-estimate", 2, ["3.18","3.19"], 3, "gen", function(){
     {n:n, per:s.per});
 }, ["An estimate is a count of referents times the size of one referent.", "Multiply how many referents fit by the length of one."]);
 
-E("u2-cr-error", 2, ["2.5","2.4"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. The stem announces the method is wrong, so no error has to be identified or explained; one application of C = pi d finishes every deal.
+// LEVELBASIS: u2-cr-error=correct circumference where a wrong method is given (2.5, 2.4)
+E("u2-cr-error", 2, ["2.5","2.4"], 1, "gen", function(){
   var d=pick([4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,36,40]); var ctxD=pick(["circular mat","round rug","circular table top","round garden bed"]); var wrong=Math.round(Math.PI*d*d*10)/10; var right=Math.round(Math.PI*d*10)/10;
   return numq("A student was asked for the circumference of a "+ctxD+" with diameter "+d+" m. The student calculated \\(\\pi \\times "+d+"^2\\) and got about "+fmt(wrong,1)+" m. That method is wrong. Give the correct circumference, to one decimal place, in metres.", right, 0.15,
     "Squaring the diameter belongs to an area style calculation. Circumference uses the diameter once. \\[ \\begin{aligned} C &= \\pi d \\\\ &= \\pi("+d+") \\\\ &\\approx "+fmt(right,1)+"\\ \\text{m} \\end{aligned} \\] The answer is <b>"+fmt(right,1)+" m</b>.",

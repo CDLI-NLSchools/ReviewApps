@@ -1061,7 +1061,9 @@ E("u1-cr-approx-imperial", 1, ["3.12"], 2, "gen", function(){
     {mode:2,cm:cm});
 }, ["An approximate equivalent is enough here: use the approximation stated in the question.", "Start by deciding whether the count grows or shrinks, then apply the approximation."]);
 
-E("u1-systems-travel", 1, ["3.2","3.10"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. Both modes are one recalled classification: name the family a unit belongs to, or pick the SI unit for a task; the judgement dress is the taught classification recognized among options that fail on their face.
+// LEVELBASIS: u1-systems-travel=which measurement system a unit belongs to (3.2, 3.10)
+E("u1-systems-travel", 1, ["3.2","3.10"], 1, "gen", function(){
   var mode=ri(1,2);
   var people=["A paramedic","A truck driver","A pharmacist","A carpenter","A weather observer","A ferry worker","A baker","A surveyor","A nurse","A mechanic"];
   var places=["in St. John's","in Corner Brook","in Texas","in Florida","in a Toronto hospital","on a US highway","in a London bakery","in Gander","in Maine","in a school science lab"];
@@ -1093,7 +1095,9 @@ E("u1-systems-travel", 1, ["3.2","3.10"], 3, "gen", function(){
     {mode:2,task:tk.task});
 }, ["Judge the unit itself, then check it against the context it is used in.", "Start by naming the family each unit in the question belongs to."]);
 
-E("u1-imperial-us-british", 1, ["3.8","3.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The comparison mode runs two taught multiplications and a subtraction; the history modes recognize the taught account of the 1824 redefinition.
+// LEVELBASIS: u1-imperial-us-british=US and imperial gallons compared, and their shared history (3.8, 3.9)
+E("u1-imperial-us-british", 1, ["3.8","3.9"], 2, "var", varset([
   function(){ return mcq("Two containers each hold 5 gallons of water, one measured in US gallons and one in imperial gallons. Using 1 US gallon is about 3.79 L and 1 imperial gallon is about 4.55 L, which container holds more, and by about how much?",
     {t:"The imperial gallon container, by about 3.8 litres.", fb:"Yes: 5 times 4.55 is 22.75 L and 5 times 3.79 is 18.95 L, a gap of about 3.8 L."},
     [{t:"The US gallon container, by about 3.8 litres.", fb:"That swaps the sizes: the imperial gallon is the larger unit, so its container holds more."},
@@ -1132,7 +1136,9 @@ E("u1-imperial-us-british", 1, ["3.8","3.9"], 3, "var", varset([
     "Older British practice had several gallons. The US kept an older one; Britain's 1824 standard set a larger single gallon. The answer is <b>the US kept an older British gallon while Britain defined a larger standard</b>.", {}); }
 ]), ["Compare the actual sizes, and use the history of the two systems to explain them.", "Start by writing the size of each unit in the same measure before judging."]);
 
-E("u1-decimal-fraction-judge", 1, ["3.4","3.11"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. One recalled pattern per deal: decimal parts mark the SI form, fraction marks mark the imperial form, and the tool mode recognizes the taught repeated-halving explanation.
+// LEVELBASIS: u1-decimal-fraction-judge=decimal and fraction forms of a measurement (3.4, 3.11)
+E("u1-decimal-fraction-judge", 1, ["3.4","3.11"], 1, "gen", function(){
   var mode=ri(1,2);
   if(mode===1){
     var siVals=["1.25 m","0.75 L","2.5 cm","12.75 kg","0.5 m","3.125 L","7.5 mm","1.75 m"];
@@ -1167,7 +1173,9 @@ E("u1-decimal-fraction-judge", 1, ["3.4","3.11"], 3, "gen", function(){
     {mode:2,tool:tl});
 }, ["Look at how the unit divides: by tens, or by repeated halving.", "Start by asking what smaller parts the unit is split into."]);
 
-E("u1-cr-travel-proportion", 1, ["1.7"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught proportional reasoning routine: unit rate then multiply, or the fee taken off then divide; two steps in the stem's own shape.
+// LEVELBASIS: u1-cr-travel-proportion=currency exchange by proportional reasoning (1.7)
+E("u1-cr-travel-proportion", 1, ["1.7"], 2, "gen", function(){
   var mode=ri(1,2);
   if(mode===1){
     var curs=[{code:"EUR", name:"euros"},{code:"USD", name:"US dollars"},{code:"GBP", name:"British pounds"}];
@@ -1190,7 +1198,9 @@ E("u1-cr-travel-proportion", 1, ["1.7"], 3, "gen", function(){
     {mode:2,cu:cu2.code,rate:rate2,fee:fee});
 }, ["Break the problem into steps: handle any fee or given pair first, then use the proportion.", "Start by finding the rate or the amount that actually gets converted."]);
 
-E("u1-cr-best-buy-total", 1, ["1.3","1.1"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Total each way of reaching the needed amount (packs rounded up, times the price) and compare; the taught best-buy chain.
+// LEVELBASIS: u1-cr-best-buy-total=total cost of the cheaper way to buy a needed amount (1.3, 1.1)
+E("u1-cr-best-buy-total", 1, ["1.3","1.1"], 2, "gen", function(){
   var scenes=[
     {need:2000, needTxt:"2 kg", item:"rice for a community supper", smallSize:500, smallUnit:"g bag", bigSize:2500, bigUnit:"g bag"},
     {need:1500, needTxt:"1500 mL", item:"shampoo for a salon", smallSize:500, smallUnit:"mL bottle", bigSize:2000, bigUnit:"mL bottle"},
@@ -1671,7 +1681,9 @@ E("u2-cr-convert", 2, ["3.7"], 2, "gen", function(){
     {cms:cms});
 }, ["Add the lengths in the same unit first.", "Divide the centimetre total by 100 to get metres."]);
 
-E("u2-error-formula", 2, ["2.5","3.23"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The student is asked to name the error, but the two errors are the unit's standard cautionary tales and the options hand over each candidate diagnosis with its corrected value; as delivered the work is recognition plus one formula application.
+// LEVELBASIS: u2-error-formula=the standard circumference and shipping-size errors, corrected (2.5, 3.23)
+E("u2-error-formula", 2, ["2.5","3.23"], 2, "gen", function(){
   var mode=pick(["perim","circ","ship"]);
   if(mode==="perim"){
     var L=ri(4,12), W=ri(3,9); var wrong=L*W, right=2*(L+W);
@@ -1697,7 +1709,9 @@ E("u2-error-formula", 2, ["2.5","3.23"], 3, "gen", function(){
     {mode:mode, L:L, W:W, H:H});
 }, ["Compare the student method with the correct formula for that measure.", "Name the wrong operation first, then redo the calculation with the right formula."]);
 
-E("u2-create-formula", 2, ["2.1","2.4"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Perimeter with the gate opening removed: 2L + 2W less the gate; the taught two-step, despite the create name.
+// LEVELBASIS: u2-create-formula=fencing from a perimeter formula with an opening removed (2.1, 2.4)
+E("u2-create-formula", 2, ["2.1","2.4"], 2, "gen", function(){
   var gate=pick([0.8,1,1.2,1.5,2]); var W=ri(4,10); var L=W+ri(3,9); var fence=2*(L+W)-gate;
   var gateTxt=fmt(gate);
   var ds=[
@@ -1711,7 +1725,9 @@ E("u2-create-formula", 2, ["2.1","2.4"], 3, "gen", function(){
     {L:L, W:W, gate:gate});
 }, ["Start from the full boundary, then adjust for the part that is left open.", "Find the perimeter first, then subtract the gate width."]);
 
-E("u2-diameter-fig", 2, ["3.16","3.20"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. One recalled fact (across a diameter the wall is crossed twice) and one subtraction; the Math 3202 u1-pk-diameter-fig disposition.
+// LEVELBASIS: u2-diameter-fig=inside diameter from outside diameter and wall thickness (3.16, 3.20)
+E("u2-diameter-fig", 2, ["3.16","3.20"], 1, "gen", function(){
   var wall=pick([0.5,1,1.5,2,2.5,3]); var od=ri(10,32); var idd=od-2*wall;
   var ds=[
     {t:fmt(od-wall), fb:"That subtracts the wall only once: the wall appears on both sides of the opening."},
@@ -1727,7 +1743,9 @@ E("u2-diameter-fig", 2, ["3.16","3.20"], 3, "gen", function(){
   return q;
 }, ["Picture a line straight across the opening: it crosses the wall twice.", "Subtract twice the wall thickness from the outside diameter."]);
 
-E("u2-cr-estimate", 2, ["3.18","3.19"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. One multiplication by the referent; the Math 2202 u3-estimate-hard disposition.
+// LEVELBASIS: u2-cr-estimate=estimating a measure from a referent count (3.18, 3.19)
+E("u2-cr-estimate", 2, ["3.18","3.19"], 1, "gen", function(){
   var scenes=[
     {obj:"length of a school gym", ref:"metre stick", per:1, unit:"m"},
     {obj:"height of a flagpole, counted in storeys of about 3 m each", ref:"storey", per:3, unit:"m"},
@@ -1739,7 +1757,9 @@ E("u2-cr-estimate", 2, ["3.18","3.19"], 3, "gen", function(){
     {n:n, per:s.per});
 }, ["An estimate is a count of referents times the size of one referent.", "Multiply how many referents fit by the length of one."]);
 
-E("u2-cr-error", 2, ["2.5","2.4"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. The stem announces the method is wrong, so no error has to be identified or explained; one application of C = pi d finishes every deal.
+// LEVELBASIS: u2-cr-error=correct circumference where a wrong method is given (2.5, 2.4)
+E("u2-cr-error", 2, ["2.5","2.4"], 1, "gen", function(){
   var d=pick([4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,36,40]); var ctxD=pick(["circular mat","round rug","circular table top","round garden bed"]); var wrong=Math.round(Math.PI*d*d*10)/10; var right=Math.round(Math.PI*d*10)/10;
   return numq("A student was asked for the circumference of a "+ctxD+" with diameter "+d+" m. The student calculated \\(\\pi \\times "+d+"^2\\) and got about "+fmt(wrong,1)+" m. That method is wrong. Give the correct circumference, to one decimal place, in metres.", right, 0.15,
     "Squaring the diameter belongs to an area style calculation. Circumference uses the diameter once. \\[ \\begin{aligned} C &= \\pi d \\\\ &= \\pi("+d+") \\\\ &\\approx "+fmt(right,1)+"\\ \\text{m} \\end{aligned} \\] The answer is <b>"+fmt(right,1)+" m</b>.",
@@ -2302,7 +2322,9 @@ E("u3-cr-paint", 3, ["3.31"], 2, "gen", function(){
 }, ["Find the area that actually gets painted before you apply the rate.", "Find the whole wall area first, then subtract the window."]);
 
 /* ---------- Level 3 ---------- */
-E("u3-dimension-scale", 3, ["3.33"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Scale both dimensions first, then area and perimeter; a fixed taught chain, per its own solution.
+// LEVELBASIS: u3-dimension-scale=area and perimeter after dimensions are scaled (3.33)
+E("u3-dimension-scale", 3, ["3.33"], 2, "gen", function(){
   var l=ri(3,9), w=ri(3,8), pair=pick([[2,2],[3,3],[2,3],[3,2],[4,2],[2,4]]);
   var a=pair[0], b=pair[1], nl=l*a, nw=w*b;
   var newA=nl*nw, newP=2*(nl+nw), oldA=l*w, oldP=2*(l+w);
@@ -2320,7 +2342,9 @@ E("u3-dimension-scale", 3, ["3.33"], 3, "gen", function(){
     {l:l,w:w,a:a,b:b}); q.figure=u3RectPairFig(l,w,nl,nw); return q;
 }, ["Scale each dimension first, then compute area and perimeter from the new size.", "Write the new length and the new width before you calculate anything else."]);
 
-E("u3-create-solve", 3, ["2.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Choose the taught area setup for the shape among four written setups; recognition of the standard model, the whole-minus-part mode included.
+// LEVELBASIS: u3-create-solve=selecting the correct area setup for a described shape (2.1)
+E("u3-create-solve", 3, ["2.1"], 2, "var", varset([
   function(){ return mcq("A painter creates this problem from a job: a wall 9 m by 3 m has a door 1 m by 2 m that will not be painted. Which setup creates and solves the problem correctly?",
     {t:"\\(A = (9 \\times 3) - (1 \\times 2) = 25\\ \\text{m}^2\\)", fb:"Yes: whole wall minus the door gives the area to paint."},
     [{t:"\\(A = (9 \\times 3) + (1 \\times 2) = 29\\ \\text{m}^2\\)", fb:"That adds the door. An unpainted part is subtracted, not added."},
@@ -2353,7 +2377,9 @@ E("u3-create-solve", 3, ["2.1"], 3, "var", varset([
     "Split the shape and add the parts. \\[ A = (10 \\times 5) + (4 \\times 5) = 70\\ \\text{m}^2 \\] The answer is <b>the setup that gives 70 square metres</b>.", {}); }
 ]), ["Build the setup from the story first: which areas are added, subtracted or halved?", "Check each setup against the story before you look at its final number."]);
 
-E("u3-missing-dimension", 3, ["2.4","3.32"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Rearranging an area formula for the missing dimension is the taught routine; the triangle mode (h = 2A / b) carries the varset at Level 2 while the parallelogram and rectangle modes are one division.
+// LEVELBASIS: u3-missing-dimension=a missing dimension from a known area (2.4, 3.32)
+E("u3-missing-dimension", 3, ["2.4","3.32"], 2, "gen", function(){
   var mode=pick(["rect","tri","para"]);
   if(mode==="rect"){ var wv=0, lv=0, A=0, g5=0;
     do { wv=ri(3,12); lv=ri(3,12); A=wv*lv; g5++; } while(g5<80 && !u3UniqText([fmt(wv),fmt(A-lv),fmt(A+lv),fmt(wv*2)]));
@@ -2375,7 +2401,9 @@ E("u3-missing-dimension", 3, ["2.4","3.32"], 3, "gen", function(){
     "Rearrange \\(A = bh\\) to solve for the height. \\[ \\begin{aligned} h &= A \\div b \\\\ &= "+fmt(A3)+" \\div "+bp+" \\\\ &= "+fmt(hp)+"\\ \\text{cm} \\end{aligned} \\] The answer is <b>"+fmt(hp)+" centimetres</b>.", {mode:mode}); q.figure=m12ParaAreaSVG(bp,hp,bp+" cm","?",null); return q;
 }, ["Work the area formula backwards from the area you are given.", "Write the formula, put in the known values, then solve for the missing one."]);
 
-E("u3-cr-design-width", 3, ["2.1","2.4","3.31"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. Design in name only: the fixed side and the target area determine the other side by one division.
+// LEVELBASIS: u3-cr-design-width=the other side of a rectangle from its area and one side (2.1, 2.4, 3.31)
+E("u3-cr-design-width", 3, ["2.1","2.4","3.31"], 1, "gen", function(){
   var W=ri(3,11), L=ri(4,12), A=W*L;
   var ctxs=["a rectangular garden plot","a rectangular storage pad","a rectangular patio","a rectangular dog run"];
   var ctx=pick(ctxs);
@@ -2385,7 +2413,9 @@ E("u3-cr-design-width", 3, ["2.1","2.4","3.31"], 3, "gen", function(){
     {W:W,L:L}); q.figure=m12RectAreaSVG(L,W,L+" m","?","A = "+fmt(A)+" m\u00B2"); return q;
 }, ["Set the area formula equal to the target area, then solve for the unknown side.", "Divide the target area by the side that is already fixed."]);
 
-E("u3-cr-house-composite", 3, ["3.26","3.31"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Composite area by the taught split: rectangle plus triangle, added; the Math 2202 composite disposition.
+// LEVELBASIS: u3-cr-house-composite=area of a rectangle-with-triangular-top wall (3.26, 3.31)
+E("u3-cr-house-composite", 3, ["3.26","3.31"], 2, "gen", function(){
   var w=2*ri(3,5), h=ri(3,6), th=ri(2,4), unit=pick(["m","ft"]);
   var rect=w*h, tri=w*th/2, ans=rect+tri;
   var q=numq("The end wall of a shed has the house shape shown in the figure: a rectangle with a triangular top. The width is "+w+" "+unit+", the wall height up to the roof is "+h+" "+unit+", and the triangular top is "+th+" "+unit+" high. Find its area, in square "+(unit==="m"?"metres":"feet")+". Show your work on paper, then enter the area.",
@@ -2672,7 +2702,9 @@ E("u4-what-if-pay-rate",4,["1.13"],2,"gen",function(){
   {mode:mode,w1:w1,w2:w2,h:h});
 },["A what-if question needs both versions: before the change and after it.","Work out the weekly pay at the old rate and at the new rate, then use the one the question asks for."]);
 
-E("u4-what-if-two-offers",4,["1.13","1.9"],3,"gen",function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Total each offer for one week and subtract; a fixed taught chain, as with the plan totals in Math 2202 and 3202.
+// LEVELBASIS: u4-what-if-two-offers=comparing two weekly job offers (1.13, 1.9)
+E("u4-what-if-two-offers",4,["1.13","1.9"],2,"gen",function(){
  var name=pick(u4NAMES), mode=ri(1,2), guard=0, aTot=0, bTot=0, bDesc="", bCalc="";
  var wA=ri(1600,2200)/100, hA=ri(30,40); aTot=u4R(wA*hA);
  do{ if(mode===1){var sal=ri(560,940); bTot=sal; bDesc="a salary of "+u4M(sal)+" per week"; bCalc="\\text{Job B} &= "+fmtF(sal,2);}
@@ -2721,7 +2753,9 @@ E("u4-find-pay-error",4,["1.14"],2,"gen",function(){
   {mode:mode});
 },["Compare the student's steps with what the pay should include, and find the step that went wrong.","Rebuild the pay from the stem: hours, rate, overtime or tips, whichever apply."]);
 
-E("u4-find-net-error",4,["1.14"],3,"gen",function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem states the student's error outright, so nothing has to be diagnosed; the graded work is total the deductions and subtract once.
+// LEVELBASIS: u4-find-net-error=correct net pay where a stated error was made (1.14)
+E("u4-find-net-error",4,["1.14"],2,"gen",function(){
  var G=ri(1700,2900), d1=ri(80,160), d2=ri(25,60), d3=ri(15,45);
  var tot=d1+d2+d3, good=G-tot, mode=ri(1,3), student=0, errText="";
  if(mode===1){student=G-tot+d3; errText="added the union dues of "+u4M(d3)+" instead of subtracting them";}
@@ -2780,7 +2814,9 @@ E("u4-commission-plus-base",4,["1.18","2.3"],2,"gen",function(){
   {base:base,sales:sales,rate:rate});
 },["Gross pay here has two parts: a fixed base and a percent of sales.","Start with the commission: the rate times the sales."]);
 
-E("u4-method-advantage-match",4,["1.19"],3,"gen",function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. Each deal is settled by one recalled taught fact, a method's defining feature or its named disadvantage; no procedure runs.
+// LEVELBASIS: u4-method-advantage-match=matching income methods to their features and disadvantages (1.19)
+E("u4-method-advantage-match",4,["1.19"],1,"gen",function(){
  var name=pick(u4NAMES);
  var temps=[
   function(){var w=ri(1500,2100)/100; return mcq(name+" wants work where extra hours always mean extra pay, and weeks with no shifts mean no pay is expected. Which method of earning income fits this description best?",
@@ -2950,7 +2986,9 @@ E("u4-what-if-cr",4,["1.13"],2,"gen",function(){
   {mode:mode});
 },["A what-if question compares two versions of the pay. The change is what matters here.","Find how much one thing changed: the hourly rate, or the weekly hours, then scale it up."]);
 
-E("u4-full-pay-stub-cr",4,["1.16","1.17"],3,"gen",function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Every deduction rule is stated in the stem, the CPP cap included; a fixed chain of percent computations, a total and a subtraction.
+// LEVELBASIS: u4-full-pay-stub-cr=net pay from stated deduction rules with a capped CPP (1.16, 1.17)
+E("u4-full-pay-stub-cr",4,["1.16","1.17"],2,"gen",function(){
  var G=ri(280,420)*10, cppR=pick([5.5,6,6.5]), cap=ri(160,240), eiR=pick([1.5,2]), taxR=pick([12,15,18]), dues=ri(25,60);
  var cppRaw=u4R(G*cppR/100), cpp=Math.min(cppRaw,cap), ei=u4R(G*eiR/100), tax=u4R(G*taxR/100);
  var tot=u4R(cpp+ei+tax+dues), net=u4R(G-tot);
@@ -2961,7 +2999,9 @@ E("u4-full-pay-stub-cr",4,["1.16","1.17"],3,"gen",function(){
   {G:G,cppR:cppR,cap:cap});
 },["Handle one deduction at a time, using the rule stated for it. One of them has a maximum.","Start with CPP: apply the percent, then compare the result with the stated maximum."]);
 
-E("u4-gross-mixed-cr",4,["1.18","1.12"],3,"gen",function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Regular pay, overtime at time and a half, and commission, added; the taught gross pay chain.
+// LEVELBASIS: u4-gross-mixed-cr=gross pay combining hours, overtime and commission (1.18, 1.12)
+E("u4-gross-mixed-cr",4,["1.18","1.12"],2,"gen",function(){
  var w=ri(1500,2200)/100, R=ri(30,38), O=ri(2,8), sales=ri(20,120)*100, rate=pick([3,5,6,8]);
  var reg=u4R(R*w), ot=u4R(O*1.5*w), comm=u4R(sales*rate/100), gross=u4R(reg+ot+comm);
  return numq("A worker at an electronics store earns "+u4M(w)+" per hour. In one week the worker puts in "+R+" regular hours and "+O+" overtime hours paid at time and a half. The worker also earns commission at "+rate+"% on "+u4M(sales)+" of sales that week. Find the total gross pay for the week. Give your answer in dollars.",
@@ -3604,7 +3644,9 @@ E("u5-adjacent-describe", 5, ["3.37","3.36"], 2, "gen", function(){
 }, ["Add the two measures and compare the sum with 90 and 180.", "Sharing a side at one vertex is what makes the pair adjacent."]);
 
 /* ---------- Level 3 MC ---------- */
-E("u5-trans-algebra", 5, ["3.40","3.38"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught angle relation, a two-step equation, and substitution back; the Math 3202 u7-pk-trans-algebra shape.
+// LEVELBASIS: u5-trans-algebra=an angle measure from a transversal relation solved algebraically (3.40, 3.38)
+E("u5-trans-algebra", 5, ["3.40","3.38"], 2, "gen", function(){
   var supp=ri(0,1)===0;
   var x0=pick([9,11,12,14,15,16,18,20]), aC=pick([3,4,5]);
   var A=aC*x0; if(A<30||A>150){A=60;x0=15;aC=4;}
@@ -3622,7 +3664,9 @@ E("u5-trans-algebra", 5, ["3.40","3.38"], 3, "gen", function(){
   q.figure=transversalSVG(gPos,givenExpr,kPos,askedExpr); return q;
 }, ["Name the pair from the diagram: the name tells you whether to set the expressions equal or add them to 180.", "Solve for x first, then substitute back into the asked expression."]);
 
-E("u5-replicate-bisect-apply", 5, ["3.50","3.51","3.52"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Modes split across the Level 1/Level 2 boundary: the replicate-only deals are pure recall (a copy keeps the measure), and the varset is carried at Level 2 by the bisection modes, halving once or twice.
+// LEVELBASIS: u5-replicate-bisect-apply=measures after replicating and bisecting an angle (3.50, 3.51, 3.52)
+E("u5-replicate-bisect-apply", 5, ["3.50","3.51","3.52"], 2, "gen", function(){
   var A=pick([48,56,64,72,84,96,108,120,132,144]);
   var method=pick(["a compass and straightedge","a Mira","a protractor","dynamic geometry software"]);
   var mode=pick(["bisect-copy","double-bisect","copy-only"]);
@@ -3643,7 +3687,9 @@ E("u5-replicate-bisect-apply", 5, ["3.50","3.51","3.52"], 3, "gen", function(){
   return q;
 }, ["Track the measure in stages: a copy keeps the measure, a bisection halves it.", "Apply one stage at a time and write the measure after each stage."]);
 
-E("u5-multi-step-context", 5, ["3.49","3.43"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Supplement first, then halve; two taught steps in the stem's stated order.
+// LEVELBASIS: u5-multi-step-context=half of the supplement of a given angle (3.49, 3.43)
+E("u5-multi-step-context", 5, ["3.49","3.43"], 2, "gen", function(){
   var a=pick([34,42,46,52,58,64,70,76,82,88,94,100,106,112,118,124,128,132,136,142]);
   var ans=(180-a)/2;
   var ctx=pick(["A cross street crosses two parallel roads. A triangular traffic island is painted in one corner: its base angle is the supplement of the \\("+a+"^\\circ\\) street angle, and a centre stripe splits that base angle into two equal parts.","Two parallel hiking trails are crossed by one straight path. A wedge shaped sign sits in the angle supplementary to the \\("+a+"^\\circ\\) path angle, and a post splits that wedge angle into two equal parts.","Two parallel dock edges are crossed by a straight ramp. A triangular brace fills the angle supplementary to the \\("+a+"^\\circ\\) ramp angle, and a bolt line splits that brace angle into two equal parts."]);
@@ -3711,7 +3757,9 @@ E("u5-cr-protractor", 5, ["3.44"], 2, "gen", function(){
   q.figure=u5AngleSVG(a,"",base); return q;
 }, ["Put the centre of the protractor on the vertex and one ray on the zero line.", "Read the scale that starts at zero on that ray, where the second ray crosses."]);
 
-E("u5-cr-angle-chase", 5, ["3.43","3.49"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Alternate interior angles are equal, then angles on a straight line; two taught steps.
+// LEVELBASIS: u5-cr-angle-chase=a chained angle from parallel lines and a straight line (3.43, 3.49)
+E("u5-cr-angle-chase", 5, ["3.43","3.49"], 2, "gen", function(){
   var a=pick([33,39,44,52,57,63,68,74,79,83,88,92,97,103,108,111,117,124,129,135,141,147]);
   var ans=180-a;
   var scene=pick(["Two parallel harbour ropes are cut by a straight walkway line","Two parallel hiking trails are cut by a straight connecting path","Two parallel dock edges are cut by a straight ramp line","Two parallel garden paths are cut by a straight hose line"]);
@@ -3721,7 +3769,9 @@ E("u5-cr-angle-chase", 5, ["3.43","3.49"], 3, "gen", function(){
   q.figure=transversalSVG("TR",a+"°","BL","B"); return q;
 }, ["Find angle B first using the parallel line relationship.", "Then use the straight line total for angles B and C."]);
 
-E("u5-cr-trans-algebra", 5, ["3.40","3.39"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written form of u5-trans-algebra: same-side interior relation, solve, substitute back.
+// LEVELBASIS: u5-cr-trans-algebra=an angle measure from a transversal relation solved algebraically (3.40, 3.39)
+E("u5-cr-trans-algebra", 5, ["3.40","3.39"], 2, "gen", function(){
   var x0=pick([8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,24]);
   var aC=pick([3,4,5]), bC=pick([1,2]);
   var A=aC*x0, B=180-A, c=B-bC*x0, guard=0;
@@ -4275,7 +4325,9 @@ E("u6-cr-guywire-form", 6, ["3.59","2.6"], 2, "gen", function(){
   return q;
 }, ["The given form already isolates the height: substitute the wire length and ground distance into it.", "Start by squaring the wire length, then subtract the square of the ground distance."]);
 
-E("u6-leg-solve-mc", 6, ["3.59","2.4"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Find a leg from the hypotenuse and a leg: squares, subtract, root; the unit's taught leg-finding routine.
+// LEVELBASIS: u6-leg-solve-mc=a leg of a right triangle from the hypotenuse and the other leg (3.59, 2.4)
+E("u6-leg-solve-mc", 6, ["3.59","2.4"], 2, "gen", function(){
   var hyp=ri(12,42), leg=ri(4,hyp-4);
   var ans=u6R1(Math.sqrt(hyp*hyp-leg*leg));
   var unit=pick(["m","ft","cm"]);
@@ -4299,7 +4351,9 @@ E("u6-leg-solve-mc", 6, ["3.59","2.4"], 3, "gen", function(){
   return q;
 }, ["When the hypotenuse and one leg are known, the formula must be rearranged before substituting.", "Start by squaring the hypotenuse, since the known leg squared comes off that total."]);
 
-E("u6-create-problem", 6, ["2.1","3.59"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Reverse in form, but the match is recognition: read the equation's structure (two legs squared and added) against situations that fail on their face; the bank's create strand (2.1) is the taught performance.
+// LEVELBASIS: u6-create-problem=matching a Pythagorean solution to the problem it solves (2.1, 3.59)
+E("u6-create-problem", 6, ["2.1","3.59"], 2, "gen", function(){
   var sc=u6Scaled(), a=sc[0], b=sc[1], c=sc[2];
   var unit=pick(["m","ft","cm"]);
   var frames=[
@@ -4327,7 +4381,9 @@ E("u6-create-problem", 6, ["2.1","3.59"], 3, "gen", function(){
     {a:a,b:b,c:c});
 }, ["Match each created problem to the operation its question really needs.", "Start by reading the given equation: it builds a hypotenuse from two legs."]);
 
-E("u6-equivalent-forms", 6, ["2.6","2.4"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two options state the same value with different derivations, so the value alone cannot decide; the student must run the taught rearrangement and check the derivation's soundness. Taught manipulation, not a fresh path.
+// LEVELBASIS: u6-equivalent-forms=equivalent forms of the Pythagorean relation, verified (2.6, 2.4)
+E("u6-equivalent-forms", 6, ["2.6","2.4"], 2, "gen", function(){
   var sc=u6Scaled(), a=sc[0], b=sc[1], c=sc[2];
   var unit=pick(["m","cm","ft"]);
   if(ri(0,1)===0){
@@ -4358,7 +4414,9 @@ E("u6-equivalent-forms", 6, ["2.6","2.4"], 3, "gen", function(){
     {a:a,b:b,c:c,mode:"numeric"});
 }, ["Equivalent forms come from moving a squared term across the equals sign and changing its sign.", "Start from the standard form and move one leg squared to the hypotenuse side."]);
 
-E("u6-cr-shortcut-saving", 6, ["2.1","3.59"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Diagonal by the theorem, then the edge sum less the diagonal; two taught steps.
+// LEVELBASIS: u6-cr-shortcut-saving=distance saved by a diagonal route (2.1, 3.59)
+E("u6-cr-shortcut-saving", 6, ["2.1","3.59"], 2, "gen", function(){
   var w=ri(9,32), l=ri(9,32);
   var diag=Math.sqrt(w*w+l*l), ans=u6R1(w+l-diag);
   var unit=pick(["m","ft"]);
@@ -4374,7 +4432,9 @@ E("u6-cr-shortcut-saving", 6, ["2.1","3.59"], 3, "gen", function(){
   return q;
 }, ["This is a two step problem: find the diagonal first, then compare it with the route along the edges.", "Start by treating the diagonal as the hypotenuse of the rectangle triangle."]);
 
-E("u6-cr-frame-diff", 6, ["3.58","3.56"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The diagonal a true rectangle would have, less the measured diagonal; two taught steps.
+// LEVELBASIS: u6-cr-frame-diff=measured diagonal against the true rectangle's diagonal (3.58, 3.56)
+E("u6-cr-frame-diff", 6, ["3.58","3.56"], 2, "gen", function(){
   var p=ri(35,85), q=ri(35,85);
   var exact=Math.sqrt(p*p+q*q), rounded=u6R1(exact);
   var delta=pick([-6,-5,-4,4,5,6]);
@@ -4877,7 +4937,9 @@ E("u7-unknown-angle-mc", 7, ["5.5"], 2, "gen", function(){
 
 /* ---------------- Level 3: multiple choice ---------------- */
 
-E("u7-elevation-observer", 7, ["5.5","2.4"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Tangent for the rise above eye level, then add the eye level; the canonical two-step, as in its written twin.
+// LEVELBASIS: u7-elevation-observer=building height from an angle of elevation and eye level (5.5, 2.4)
+E("u7-elevation-observer", 7, ["5.5","2.4"], 2, "gen", function(){
   var d=ri(15,60), ang=u7Ang(), eye=pick([1.5,1.6,1.7,1.8]), rise=d*Math.tan(u7Rad(ang)), ans=rise+eye;
   var prompt="An observer with eye level "+fmt(eye)+" m above the ground stands "+d+" m from a building. The angle of elevation from eye level to the top of the building is \\("+ang+"^\\circ\\). What is the height of the building, to the nearest tenth of a metre?";
   var sol="First find the rise above eye level with tangent, which requires rearranging the ratio so the opposite side is the subject: \\[ \\text{rise} = "+d+" \\times \\tan("+ang+"^\\circ) = "+fmtF(rise,1)+" \\] Then add the eye level height: \\[ "+fmtF(rise,1)+" + "+fmt(eye)+" = "+fmtF(ans,1)+" \\] The building is <b>"+fmtF(ans,1)+" m</b> high.";
@@ -4889,7 +4951,9 @@ E("u7-elevation-observer", 7, ["5.5","2.4"], 3, "gen", function(){
   return q;
 }, ["Split the height into two parts: the rise above eye level and the eye level itself.", "Use tangent to find the rise, then add the eye level height."]);
 
-E("u7-similar-perimeter", 7, ["3.64"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Scale factor from the corresponding sides, then scale the perimeter; the canonical proportion routine (Math 3202 u8-cr-similar-sides).
+// LEVELBASIS: u7-similar-perimeter=perimeter of a similar polygon from a scale factor (3.64)
+E("u7-similar-perimeter", 7, ["3.64"], 2, "gen", function(){
   var k=pick([2,3]), a=ri(3,12), b=a*k, P=ri(20,60), ans=P*k;
   var prompt="Polygons A and B are similar. A side of polygon A measures "+a+" cm, and the corresponding side of polygon B measures "+b+" cm. The perimeter of polygon A is "+P+" cm. What is the perimeter of polygon B, in centimetres?";
   var sol="The scale factor is \\("+b+" \\div "+a+" = "+k+"\\). Every length in B, including the whole perimeter, is scaled by the same factor: \\[ "+P+" \\times "+k+" = "+ans+" \\] The perimeter of B is <b>"+ans+" cm</b>.";
@@ -4898,7 +4962,9 @@ E("u7-similar-perimeter", 7, ["3.64"], 3, "gen", function(){
       {t:fmt(P+(b-a)), fb:"That adds the difference of one pair of sides. Every side scales by multiplication, so the perimeter does too."} ]); var q=mcq(prompt, _bo0[0], _bo0[1], sol, {k:k, P:P}); q.figure=u7FigPair(a,a*0.7,"A: side "+a+" cm", b,b*0.7,"B: side "+b+" cm"); return q;
 }, ["A perimeter is a length, so it scales the same way the sides do.", "Find the scale factor from the known pair of sides, then multiply the whole perimeter by it."]);
 
-E("u7-reasonable-advanced", 7, ["5.6","2.5"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Judgement-shaped, but both flaws are the unit's canonical errors (dividing by the sine instead of multiplying; sine used with the two legs) and the key is decided by carrying out the one taught computation; the wrong-value distractor forces the computation, not a fresh diagnosis.
+// LEVELBASIS: u7-reasonable-advanced=judging a trigonometric answer's reasonableness and correcting it (5.6, 2.5)
+E("u7-reasonable-advanced", 7, ["5.6","2.5"], 2, "gen", function(){
   var mode=Math.random()<0.5;
   if(mode){
     var H=ri(10,30), ang=pick([28,32,35,38,42,48,55,58,62]), sv=Math.sin(u7Rad(ang));
@@ -4972,7 +5038,9 @@ E("u7-cr-shadow-problem", 7, ["2.1","3.64"], 2, "gen", function(){
   var q=numq(prompt, Math.round(ans*10)/10, 0.15, sol, {ph:ph, psh:psh, tsh:tsh}); q.figure=m12ShadowSVG(ph,psh,tsh,ans, fmt(ph)+" m", fmt(psh)+" m", tsh+" m"); return q;
 }, ["Objects and their shadows at the same time of day form similar triangles.", "Match height to shadow for the person, then set the same ratio for the flagpole."]);
 
-E("u7-cr-building-eye-level", 7, ["5.5"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written form of u7-elevation-observer: tangent, then add the eye level.
+// LEVELBASIS: u7-cr-building-eye-level=building height from an angle of elevation and eye level (5.5)
+E("u7-cr-building-eye-level", 7, ["5.5"], 2, "gen", function(){
   var d=ri(12,50), ang=u7Ang(), eye=pick([1.5,1.6,1.7]), rise=d*Math.tan(u7Rad(ang)), ans=rise+eye;
   var prompt="An observer whose eyes are "+fmt(eye)+" m above the ground stands "+d+" m from a building and measures an angle of elevation of \\("+ang+"^\\circ\\) to the top of the building. Find the height of the building, to the nearest tenth of a metre. Show your work.";
   var sol="Use tangent for the part of the height above eye level, then add the eye level: \\[ \\begin{aligned} \\text{rise above eye level} &= "+d+" \\times \\tan("+ang+"^\\circ) = "+fmtF(rise,1)+" \\\\ \\text{building height} &= "+fmtF(rise,1)+" + "+fmt(eye)+" = "+fmtF(ans,1)+" \\end{aligned} \\] The building is <b>"+fmtF(ans,1)+" m</b> high.";
@@ -4981,7 +5049,9 @@ E("u7-cr-building-eye-level", 7, ["5.5"], 3, "gen", function(){
   return q;
 }, ["The measured angle starts at eye level, not at the ground.", "Find the rise above eye level with tangent, then add the eye level height."]);
 
-E("u7-cr-depression-distance", 7, ["2.1","5.5"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The canonical cliff-and-boat template: the depression angle becomes the triangle's angle and the tangent ratio is rearranged; the Math 2202 two-depression disposition.
+// LEVELBASIS: u7-cr-depression-distance=distance from an angle of depression (2.1, 5.5)
+E("u7-cr-depression-distance", 7, ["2.1","5.5"], 2, "gen", function(){
   var H=ri(20,70), ang=pick([20,24,28,32,36,40,44]), dist=H/Math.tan(u7Rad(ang));
   var prompt="From the top of a cliff "+H+" m above the water, the angle of depression to a boat is \\("+ang+"^\\circ\\). Create a right triangle model for this situation and solve it to find how far the boat is from the base of the cliff, to the nearest tenth of a metre. Show your work.";
   var sol="The angle of depression from the top equals the angle of elevation from the boat, and the cliff height is opposite that angle while the distance is adjacent. Rearranging the tangent ratio: \\[ \\begin{aligned} \\tan("+ang+"^\\circ) &= "+FR(H, "distance") +" \\\\ \\text{distance} &= "+H+" \\div \\tan("+ang+"^\\circ) \\\\ &= "+fmtF(dist,1)+" \\end{aligned} \\] The boat is <b>"+fmtF(dist,1)+" m</b> from the base of the cliff.";
@@ -5466,7 +5536,9 @@ E("u1-pk-rate-problem",1,["1.2"], 2, "gen", function () {
   var sol3 = "Find the flow per minute first, then multiply by the new time: \\[ \\begin{aligned} \\text{unit rate} &= " + vol + " \\div " + m1 + " = " + u3 + " \\text{ L per min} \\\\ \\text{new volume} &= " + u3 + " \\times " + m2 + " = " + ans3 + " \\end{aligned} \\] So the volume is <b>" + ans3 + " L</b>.";
   return numq("A hose delivers " + vol + " L of water in " + m1 + " min at a steady rate. At the same rate, how many litres will it deliver in " + m2 + " min?", ans3, 0.01, sol3, { mode: "rate-flow", u: u3 });
 }, ["Every rate problem starts from the unit rate: the amount for one unit of the second quantity.", "First divide to get the amount per single hour, kilometre or minute in the problem."]);
-E("u1-pk-better-buy",1,["1.2"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The canonical better-buy routine: unit price of each pack, the lower wins; the same disposition as the Math 2202 and 3202 twins. PK flag untouched.
+// LEVELBASIS: u1-pk-better-buy=better buy by unit price (1.2)
+E("u1-pk-better-buy",1,["1.2"], 2, "gen", function () {
   var items = [
     { thing: "granola bars", unit: "bar" }, { thing: "juice boxes", unit: "box" }, { thing: "pencils", unit: "pencil" },
     { thing: "muffins", unit: "muffin" }, { thing: "stickers", unit: "sticker" }, { thing: "tennis balls", unit: "ball" }
@@ -6658,7 +6730,9 @@ E("u7-pk-meaning-of-ratio",7,["5.1"], 1, "var", varset([
     ], sol, { mode: "meaning-75" });
   }
 ]), ["In a ratio, a fraction compares two amounts with each other, not a part with a whole.", "First name which amount the top number belongs to and which amount the bottom number belongs to."]);
-E("u7-pk-indirect-measure",7,["5.1"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Modes split across the boundary: the scale-diagram deals are one multiplication, and the shadow deals (compare the shadows, then scale the height) carry the varset at Level 2. PK flag untouched.
+// LEVELBASIS: u7-pk-indirect-measure=indirect measurement by scale and by similar triangles (5.1)
+E("u7-pk-indirect-measure",7,["5.1"], 2, "gen", function () {
   var mode = ri(0, 2);
   if (mode === 0) {
     var hs = pick([1, 1.2, 1.5]), ss = pick([0.8, 1, 1.2, 1.5]);
@@ -6925,3 +6999,10 @@ window.__BANK_CRMARKS={"u1-approx-quick":2,"u1-best-buy-judgement":3,"u1-best-bu
    multiple-choice questions may be stripped to constructed
    response, class a (online-checkable) or b (print/self-check). */
 window.__BANK_BIMODAL={"u1-approx-quick":"a","u1-best-buy-judgement":"b","u1-best-buy-unit":"a","u1-context-systems":"b","u1-convert-rate":"a","u1-decimal-fraction-judge":"b","u1-estimate-abroad":"a","u1-imperial-us-british":"b","u1-length-convert":"a","u1-percent-change":"a","u1-pk-better-buy":"a","u1-pk-express-rate":"a","u1-pk-fraction-convert":"a","u1-pk-identify-rate":"a","u1-pk-percent-convert":"a","u1-prefix-power":"a","u1-promo-compare":"a","u1-rate-difference":"b","u1-systems-travel":"a","u1-temp-convert":"a","u1-unit-price-find":"a","u2-approx-imp":"a","u2-approx-si":"a","u2-bridge-ruler-inch":"a","u2-bridge-ruler-mm":"a","u2-create-formula":"a","u2-diameter-fig":"a","u2-error-formula":"b","u2-estimate-ref":"a","u2-frac-divide":"b","u2-imp-convert":"a","u2-imp-si-convert":"a","u2-measure-read":"a","u2-midpoint":"a","u2-operation":"a","u2-perimeter":"a","u2-pk-between-two":"a","u2-pk-circ-approx":"a","u2-pk-circumference":"a","u2-pk-divide-fractions":"a","u2-pk-ooo-evaluate":"a","u2-pk-pi-ratio":"a","u2-pk-referent":"a","u2-reasonable":"b","u2-referent":"b","u2-si-convert":"a","u2-si-imp-convert":"a","u2-trade-formula":"b","u3-choose-unit":"a","u3-circle-area":"a","u3-composite-area":"a","u3-convert-advanced":"a","u3-create-solve":"b","u3-dimension-effect":"a","u3-dimension-scale":"a","u3-error-analysis":"a","u3-estimate-object":"a","u3-estimate-referent":"a","u3-grid-estimate":"a","u3-imperial-convert":"a","u3-missing-dimension":"a","u3-pk-area-circle":"a","u3-pk-area-parallelogram":"a","u3-pk-area-triangle":"a","u3-pk-para-from-rect":"b","u3-pk-sa-from-net":"a","u3-reasonable-error":"b","u3-referents":"a","u3-si-convert":"a","u3-surface-prism":"a","u4-commission-plus-base":"a","u4-decimal-hours-total":"a","u4-deduction-calc":"a","u4-earning-methods":"a","u4-find-net-error":"a","u4-find-pay-error":"a","u4-gross-overtime":"a","u4-gross-with-tips":"a","u4-job-method-match":"a","u4-jobs-and-methods":"a","u4-method-tradeoffs":"b","u4-net-from-deductions":"a","u4-pk-find-whole":"a","u4-pk-mult-decimals":"a","u4-pk-ooo-brackets":"a","u4-pk-percent-of-percent":"a","u4-what-if-pay-rate":"a","u4-what-if-two-offers":"a","u4-why-net-less":"b","u5-adjacent-describe":"a","u5-adjacent-not":"b","u5-angle-types":"a","u5-bisect-steps":"b","u5-comp-supp-basic":"a","u5-context-angles":"a","u5-context-transversal":"a","u5-estimate-angle":"a","u5-multi-step-context":"a","u5-nonparallel-why":"b","u5-pair-names":"b","u5-pk-angle-classify":"a","u5-pk-bisector-env":"b","u5-pk-bisector-reason":"a","u5-pk-env-examples":"a","u5-pk-parallel-perp":"a","u5-pk-protractor-read":"a","u5-protractor-read":"a","u5-real-settings":"b","u5-referents-sketches":"a","u5-replicate-bisect-apply":"a","u5-replicate-methods":"b","u5-sketch-match":"b","u5-sort-lines":"b","u5-trans-algebra":"a","u5-trans-find":"a","u5-trans-relationships":"a","u6-345-recognize":"a","u6-apps-contemporary":"a","u6-apps-history":"b","u6-corner-square":"b","u6-counterexample":"b","u6-create-problem":"b","u6-equivalent-forms":"b","u6-hypotenuse-direct":"a","u6-identify-hypotenuse":"a","u6-is-right":"b","u6-leg-solve-mc":"a","u6-pk-estimate-between":"a","u6-pk-is-right":"a","u6-pk-pythag-model":"b","u6-pk-sqrt-perfect":"a","u6-trades-formula":"b","u6-verify-squares":"b","u6-why-345-works":"b","u6-why-right-only":"b","u7-choose-ratio":"a","u7-corresponding-sides":"a","u7-cosine-ratio-constant":"a","u7-draw-similar-image":"a","u7-elevation-observer":"a","u7-equivalent-forms":"a","u7-indirect-measurement":"b","u7-pk-meaning-of-ratio":"b","u7-pk-two-term-ratio":"a","u7-reasonable-advanced":"b","u7-reasonable-or-not":"b","u7-shared-angle-similar":"b","u7-similar-check":"b","u7-similar-missing-side-mc":"a","u7-similar-perimeter":"a","u7-sine-cosine-derive":"a","u7-sine-ratio-constant":"a","u7-tangent-context":"a","u7-tangent-ratio-constant":"a","u7-trig-error-spot":"a","u7-trig-in-trades":"b","u7-unknown-angle-mc":"a","u7-why-not-similar":"b"};
+/* ============ Level basis labels (generated) ============ */
+/* Built by assemble-bank.py from the LEVELBASIS comments at each
+   audited entry (November 25, 2026): the criterion that decided
+   the entry's level under the adopted criteria card, shown in
+   teacher mode beside the level on the question card. Entries
+   no audit has covered have no label. */
+window.__BANK_LEVELBASIS={"u1-cr-best-buy-total":"total cost of the cheaper way to buy a needed amount (1.3, 1.1)","u1-cr-travel-proportion":"currency exchange by proportional reasoning (1.7)","u1-decimal-fraction-judge":"decimal and fraction forms of a measurement (3.4, 3.11)","u1-imperial-us-british":"US and imperial gallons compared, and their shared history (3.8, 3.9)","u1-pk-better-buy":"better buy by unit price (1.2)","u1-systems-travel":"which measurement system a unit belongs to (3.2, 3.10)","u2-cr-error":"correct circumference where a wrong method is given (2.5, 2.4)","u2-cr-estimate":"estimating a measure from a referent count (3.18, 3.19)","u2-create-formula":"fencing from a perimeter formula with an opening removed (2.1, 2.4)","u2-diameter-fig":"inside diameter from outside diameter and wall thickness (3.16, 3.20)","u2-error-formula":"the standard circumference and shipping-size errors, corrected (2.5, 3.23)","u3-cr-design-width":"the other side of a rectangle from its area and one side (2.1, 2.4, 3.31)","u3-cr-house-composite":"area of a rectangle-with-triangular-top wall (3.26, 3.31)","u3-create-solve":"selecting the correct area setup for a described shape (2.1)","u3-dimension-scale":"area and perimeter after dimensions are scaled (3.33)","u3-missing-dimension":"a missing dimension from a known area (2.4, 3.32)","u4-find-net-error":"correct net pay where a stated error was made (1.14)","u4-full-pay-stub-cr":"net pay from stated deduction rules with a capped CPP (1.16, 1.17)","u4-gross-mixed-cr":"gross pay combining hours, overtime and commission (1.18, 1.12)","u4-method-advantage-match":"matching income methods to their features and disadvantages (1.19)","u4-what-if-two-offers":"comparing two weekly job offers (1.13, 1.9)","u5-cr-angle-chase":"a chained angle from parallel lines and a straight line (3.43, 3.49)","u5-cr-trans-algebra":"an angle measure from a transversal relation solved algebraically (3.40, 3.39)","u5-multi-step-context":"half of the supplement of a given angle (3.49, 3.43)","u5-replicate-bisect-apply":"measures after replicating and bisecting an angle (3.50, 3.51, 3.52)","u5-trans-algebra":"an angle measure from a transversal relation solved algebraically (3.40, 3.38)","u6-cr-frame-diff":"measured diagonal against the true rectangle's diagonal (3.58, 3.56)","u6-cr-shortcut-saving":"distance saved by a diagonal route (2.1, 3.59)","u6-create-problem":"matching a Pythagorean solution to the problem it solves (2.1, 3.59)","u6-equivalent-forms":"equivalent forms of the Pythagorean relation, verified (2.6, 2.4)","u6-leg-solve-mc":"a leg of a right triangle from the hypotenuse and the other leg (3.59, 2.4)","u7-cr-building-eye-level":"building height from an angle of elevation and eye level (5.5)","u7-cr-depression-distance":"distance from an angle of depression (2.1, 5.5)","u7-elevation-observer":"building height from an angle of elevation and eye level (5.5, 2.4)","u7-pk-indirect-measure":"indirect measurement by scale and by similar triangles (5.1)","u7-reasonable-advanced":"judging a trigonometric answer's reasonableness and correcting it (5.6, 2.5)","u7-similar-perimeter":"perimeter of a similar polygon from a scale factor (3.64)"};
