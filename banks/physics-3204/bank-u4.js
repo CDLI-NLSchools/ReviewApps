@@ -524,19 +524,20 @@ E("u4-85-greatest-transitions",4,["PH12.8.5"],2,"var",varset([
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. Level energies differenced, converted to joules, then wavelength from h c over E: the taught transition chain.
 // LEVELBASIS: u4-85-transition-cr=the taught transition chain: level difference into wavelength = hc/E
+// Correctness fix Nov 29, 2026: the photon energy was differenced as |Ei| - |Ef|, which is negative for every emission deal, so the entry dealt negative wavelengths, and the wavelength-band region test on the signed value then mislabelled Balmer and Paschen lines as ultraviolet. The difference is now Ei - Ef, and the region is taken from the series the transition ends in (Lyman ultraviolet, Balmer visible, Paschen infrared).
 E("u4-85-transition-cr",4,["PH12.8.5"],2,"gen",function(){
   var pr=pick([[4,2],[5,2],[6,2],[3,1],[4,1],[5,1],[6,1],[5,3],[6,3]]);
   var ni=pr[0], nf=pr[1];
   var ctx=pick(PH4CTX);
   var Ei=bohrE(ni), Ef=bohrE(nf);
-  var dE=Math.abs(Ei)-Math.abs(Ef);
+  var dE=Ei-Ef;
   var EJ=dE*PHYS_E;
   var lam=PHYS_H*PHYS_C/EJ/1e-9;
   var ans=sfR(lam,3);
-  var region=lam<380?"This wavelength is in the ultraviolet region.":(lam<=750?"This wavelength is in the visible region.":"This wavelength is in the infrared region.");
+  var region=nf===1?"This wavelength is in the ultraviolet region (falls to n = 1 form the Lyman series).":(nf===2?"This wavelength is in the visible region (falls to n = 2 form the Balmer series).":"This wavelength is in the infrared region (falls to n = 3 form the Paschen series).");
   var qq3204 = numq("An electron in a hydrogen atom "+ctx+" falls from the n = "+ni+" level to the n = "+nf+" level. Calculate the wavelength of the photon emitted. Give your answer in nanometres (nm).",
     ans,Math.max(0.02*Math.abs(ans),0.01),
-    "Step 1: level energies from E_n = -13.6 eV / n\u00B2. For n = "+ni+": 13.6 / "+(ni*ni)+" = "+gF(Math.abs(Ei))+", so E = "+gF(Ei)+" eV. For n = "+nf+": 13.6 / "+(nf*nf)+" = "+gF(Math.abs(Ef))+", so E = "+gF(Ef)+" eV. Step 2: the photon takes the difference: "+gF(Math.abs(Ei))+" - "+gF(Math.abs(Ef))+" = "+gF(dE)+" eV. Step 3: in joules, multiplying by 1.60 \u00D7 10\u207B\u00B9\u2079 J per eV, the photon energy is "+F3(EJ)+" J. Step 4: \u03BB = hc / E then gives the wavelength in metres, converted here to nanometres: \u03BB = "+F3(lam)+" nm. "+region,
+    "Step 1: level energies from E_n = -13.6 eV / n\u00B2. For n = "+ni+": 13.6 / "+(ni*ni)+" = "+gF(Math.abs(Ei))+", so E = "+gF(Ei)+" eV. For n = "+nf+": 13.6 / "+(nf*nf)+" = "+gF(Math.abs(Ef))+", so E = "+gF(Ef)+" eV. Step 2: the photon takes the difference between the two levels: "+gF(Ei)+" - ("+gF(Ef)+") = "+gF(dE)+" eV. Step 3: in joules, multiplying by 1.60 \u00D7 10\u207B\u00B9\u2079 J per eV, the photon energy is "+F3(EJ)+" J. Step 4: \u03BB = hc / E then gives the wavelength in metres, converted here to nanometres: \u03BB = "+F3(lam)+" nm. "+region,
     {ni:ni,nf:nf}); qq3204.figure = p32figBohr(6,ni,nf,"down"); return qq3204;
 });
 
