@@ -4,7 +4,7 @@
    - courses.js carries a math-1201 entry (Mathematics, grade 10,
      listed); the same-numbered math-2202 and chem-2202 entries
      are separate and untouched.
-   - The bank module registers 227 entries: the standalone's 149
+   - The bank module registers 237 entries: the standalone's 149
      in their per-unit counts, kind and level censuses, plus three
      Level 2 CR entries authored Nov 13, 2026 for Unit 7
      (u7-rope-angle, u7-ramp-run, u7-brace-leftover), one
@@ -15,11 +15,16 @@
      harvest of build order step 9), which also extend the CR_MARKS
      manifest past the standalone bank source's own CR_MARKS
      literal (bank-src.js line 4940):
-     79 keys, denominations 1x1, 2x48, 3x29, 4x1, marks sum 188;
+     76 keys, denominations 1x1, 2x45, 3x28, 4x1, 5x1, marks sum 184;
      plus the 72 prior knowledge entries of the Nov 15, 2026 PK
      tranche (70 borrowed placements and 2 authored, all flagged
      with pkSrc, pkFor and pkGroup; the ordinary per-unit counts
-     reproduce the pre-tranche bank exactly).
+     reproduce the pre-tranche bank exactly). The November 19,
+     2026 bimodal build added nine entries (Unit 4 one, Unit 6
+     three, Unit 7 five, among them the written
+     u4-wcr-context-domain and u7-wcr-two-observation-height) and
+     moved five entries out of the CR manifest, taking the
+     ordinary counts of Units 4, 6 and 7 to 36, 17 and 20.
    - Every indicator code is covered, every UNIT_IND placement
      (118 over the 118 codes) has an entry in its unit, and no
      entry uses an unregistered code.
@@ -80,19 +85,19 @@ ok(C.units[7] === "Trigonometry", "Unit 7 is Trigonometry, saw " + C.units[7]);
 const placements = Object.values(C.unitInd).reduce((n, a) => n + a.length, 0);
 ok(placements === 118, "UNIT_IND has 118 placements, saw " + placements);
 
-ok(BANK.length === 227, "bank registers 227 entries, saw " + BANK.length);
+ok(BANK.length === 237, "bank registers 237 entries, saw " + BANK.length);
 const perUnit = {};
 BANK.forEach(e => { perUnit[e.unit] = (perUnit[e.unit] || 0) + 1; });
-const wantPerUnit = { 1: 41, 2: 40, 3: 26, 4: 43, 5: 35, 6: 20, 7: 22 };
+const wantPerUnit = { 1: 41, 2: 41, 3: 26, 4: 44, 5: 35, 6: 23, 7: 27 };
 Object.keys(wantPerUnit).forEach(u =>
   ok(perUnit[u] === wantPerUnit[u], "Unit " + u + " has " + wantPerUnit[u] + " entries, saw " + perUnit[u]));
 const kinds = {};
 BANK.forEach(e => { kinds[e.kind] = (kinds[e.kind] || 0) + 1; });
-ok(kinds.gen === 188 && kinds.var === 39, "kind census gen 188 / var 39, saw " + JSON.stringify(kinds));
+ok(kinds.gen === 196 && kinds.var === 41, "kind census gen 196 / var 41, saw " + JSON.stringify(kinds));
 const levels = {};
 BANK.forEach(e => { levels[e.level] = (levels[e.level] || 0) + 1; });
-ok(levels[1] === 122 && levels[2] === 75 && levels[3] === 30,
-   "level census 122/75/30, saw " + JSON.stringify(levels));
+ok(levels[1] === 126 && levels[2] === 111 && !levels[3],
+   "level census 126/111/0, saw " + JSON.stringify(levels));
 
 /* The Nov 15, 2026 prior knowledge tranche: exactly the pinned
    72 IDs are flagged, each with provenance metadata, and the
@@ -107,21 +112,24 @@ ok(flagged.every(e => typeof e.pkSrc === "string" && e.pkSrc.length > 0 &&
    "every flagged entry carries pkSrc, pkFor and pkGroup");
 ok(flagged.every(e => e.pkFor.every(c => !!C.indicators[c])),
    "every pkFor code is a registered indicator of this course");
-const wantOrdinary = { 1: 22, 2: 23, 3: 19, 4: 35, 5: 27, 6: 14, 7: 15 };
+const wantOrdinary = { 1: 22, 2: 24, 3: 19, 4: 36, 5: 27, 6: 17, 7: 20 };
 Object.keys(wantOrdinary).forEach(u => {
   const n = BANK.filter(e => e.unit === +u && !e.pkFlag).length;
   ok(n === wantOrdinary[u], "Unit " + u + " ordinary count reproduces the pre-tranche bank (" + wantOrdinary[u] + "), saw " + n);
 });
 
-ok(Object.keys(CR).length === 79, "CR_MARKS manifest has 79 keys, saw " + Object.keys(CR).length);
+/* Pin update, November 20, 2026 (reverse bimodal registration, Level 1): census pins updated to the bank after the registration of the 113 strippable entries (66 class a, 47 class b, 242 marks; the disputed u2-error excluded, pending the owner's ruling) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathematics 1201: CR manifest 189 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+/* Pin update, November 24, 2026 (u2-square-diagonal split): the entry's two prescribed-path modes moved to the new Level 2 entry u2-root-context (CR 2) on Jason's ruling that they are not Level 3; bank 237 entries, Unit 2 41 (24 ordinary), gen 196, levels 123/82/32, CR manifest 190 keys, denominations 2x143, marks sum 428. Values verified from the assembled bank the same day. */
+/* Pin update, November 30, 2026 (Level 3 audit): all 32 Level 3 entries retagged as delivered against the criteria card (29 to Level 2, 3 to Level 1: u1-reasonable, u1-justify-unit, u3-strategy); bank 237 entries, levels 126/111/0. Values verified from the assembled bank the same day. No bank content was changed to fit this gate. Audit table: Level-3-Review-Math-1201-2026-11-30.md. */
+ok(Object.keys(CR).length === 190, "CR_MARKS manifest has 190 keys, saw " + Object.keys(CR).length);
 const ids = new Set(BANK.map(e => e.id));
 ok(ids.size === BANK.length, "entry ids are unique");
 ok(Object.keys(CR).every(k => ids.has(k)), "every CR key is a bank entry id");
 const den = {};
 Object.values(CR).forEach(v => { den[v] = (den[v] || 0) + 1; });
-ok(den[1] === 1 && den[2] === 48 && den[3] === 29 && den[4] === 1,
-   "CR denominations 1x1, 2x48, 3x29, 4x1, saw " + JSON.stringify(den));
-ok(Object.values(CR).reduce((a, b) => a + b, 0) === 188, "CR marks sum to 188");
+ok(den[1] === 1 && den[2] === 143 && den[3] === 44 && den[4] === 1 && den[5] === 1,
+   "CR denominations 1x1, 2x143, 3x44, 4x1, 5x1, saw " + JSON.stringify(den));
+ok(Object.values(CR).reduce((a, b) => a + b, 0) === 428, "CR marks sum to 428");
 /* Per unit, the exam-eligible CR pool (marks 2+, Level 2+) must
    be able to carry the 14-mark unit-test Section B. */
 for (let u = 1; u <= 7; u++) {

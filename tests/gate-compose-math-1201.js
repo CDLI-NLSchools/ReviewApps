@@ -12,7 +12,32 @@
    Section B lands in the standalone's 7 to 9 mark window in at
    least 95% of the exact papers. Each single-unit test composes
    25 marks (SR 11 / CR 14) exactly in at least 190 of 200
-   trials. */
+   trials.
+   Bimodal amendment (Nov 20, 2026): the custom pair [2,3] can no
+   longer reproduce the standalone level blueprint in either
+   dual-form toggle position, by the ruling's own arithmetic.
+   Its written-only Section B pool tops out at 18 of 23 marks
+   with the choices on, and with the choices off the paper fills
+   to 50 marks but the selected-response level mix runs
+   Level-1-heavy (about [23, 15, 12]) because Units 2 and 3 hold
+   much of their Level 2 selected-response capacity in bimodal
+   entries, which then sit in Section B. The pair is therefore
+   asserted for honest behaviour in both positions below instead
+   of exact level totals; the mid, final and all-units scopes
+   still meet the blueprint exactly with the choices on, and
+   every single-unit test (test scope, where the blueprint
+   governs regardless of the toggle) still composes exactly.
+   Re-scoped Nov 30, 2026 (Jason's programme-wide direction of
+   Nov 29, 2026; Composer-Level-Flex-and-Specs-Table-Spec
+   Section 6): the level totals and the Section B Level 3
+   window share are printed measurements on every run, not
+   pass/fail assertions. Hard failures are structural only:
+   paper totals, section counts and marks, the indicator
+   floor, caps, duplicates, a paper short while eligible
+   Level 2 backfill existed, and any Level 3 over-delivery
+   beyond the target ceiling. The custom pair's honest
+   behaviour assertions are structural and stay hard; its
+   choices-off window share is a measurement. */
 const fs = require("fs");
 const ROOT = "/home/hatch/workspace/review-app-unified";
 let pass = 0, fail = 0;
@@ -42,17 +67,17 @@ function extractFn(src, name) {
   }
   throw new Error("unbalanced " + name);
 }
-for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "composeExam", "isPK"]) eval(extractFn(html, n));
+for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "bimodalClass", "stripQ", "composeExam", "isPK"]) eval(extractFn(html, n));
 ok(typeof composeExam === "function", "built shell carries composeExam");
 
 /* Pool shapes the config implies (standalone pools: mid covers
    Units 1 to 3 whole, final Units 4 to 7 whole, no caps). */
-ok(poolFor([1, 2, 3, 4, 5, 6, 7], [], false).length === 227,
-   "All-units pool is the whole bank (227), saw " + poolFor([1, 2, 3, 4, 5, 6, 7], [], false).length);
-ok(poolFor([1, 2, 3], [], false).length === 107,
-   "Mid pool is 107, saw " + poolFor([1, 2, 3], [], false).length);
-ok(poolFor([4, 5, 6, 7], [], false).length === 120,
-   "Final pool is 120, saw " + poolFor([4, 5, 6, 7], [], false).length);
+ok(poolFor([1, 2, 3, 4, 5, 6, 7], [], false).length === 237,
+   "All-units pool is the whole bank (237), saw " + poolFor([1, 2, 3, 4, 5, 6, 7], [], false).length);
+ok(poolFor([1, 2, 3], [], false).length === 108,
+   "Mid pool is 108, saw " + poolFor([1, 2, 3], [], false).length);
+ok(poolFor([4, 5, 6, 7], [], false).length === 129,
+   "Final pool is 129, saw " + poolFor([4, 5, 6, 7], [], false).length);
 
 function stats(res) {
   const s = { total: res.total, sr: res.srMarks, cr: res.crMarks, short: res.short, levels: [0, 0, 0], crL3: 0 };
@@ -66,19 +91,28 @@ function stats(res) {
 const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 function runPooled(name, units, trials) {
-  let exact = 0, inWindow = 0; const bad = [];
+  /* Re-scoped Nov 30, 2026: structural exactness (50 marks,
+     SR 27 / CR 23, not short) stays a hard assertion, as does
+     Level 3 over-delivery beyond the 10-mark ceiling. The
+     level totals and the Section B Level 3 window share are
+     printed measurements. */
+  let struct = 0, atBlueprint = 0, inWindow = 0, over = 0; const dist = {}; const bad = [];
   for (let t = 0; t < trials; t++) {
     const res = composeExam(units, []);
     if (!res) { bad.push("null"); continue; }
     const s = stats(res);
-    if (!s.short && s.total === 50 && s.sr === 27 && s.cr === 23 && eq(s.levels, [10, 30, 10])) {
-      exact++;
+    if (s.levels[2] > 10) over++;
+    if (!s.short && s.total === 50 && s.sr === 27 && s.cr === 23) {
+      struct++;
+      const k = s.levels.join("/");
+      dist[k] = (dist[k] || 0) + 1;
+      if (eq(s.levels, [10, 30, 10])) atBlueprint++;
       if (s.crL3 >= 7 && s.crL3 <= 9) inWindow++;
     } else if (bad.length < 3) bad.push(JSON.stringify({ total: s.total, sr: s.sr, cr: s.cr, short: s.short, levels: s.levels, crL3: s.crL3 }));
   }
-  console.log(name + ": exact " + exact + "/" + trials + " (Section B Level 3 in the 7 to 9 window in " + inWindow + " of the exact papers)" + (bad.length ? " | sample misses: " + bad.join(" ;; ") : ""));
-  ok(exact >= 190, name + ": at least 190/200 exact 50-mark papers at level totals 10/30/10, saw " + exact);
-  ok(exact > 0 && inWindow / exact >= 0.95, name + ": Level 3 share in the 7 to 9 window in at least 95% of exact papers, saw " + inWindow + "/" + exact);
+  console.log(name + ": structural " + struct + "/" + trials + "; level totals distribution " + JSON.stringify(dist) + "; papers at blueprint levels 10/30/10: " + atBlueprint + "/" + trials + " (measurement); Section B Level 3 in the 7 to 9 window in " + inWindow + " of the structural papers (measurement); Level 3 over-delivery beyond the 10-mark ceiling in " + over + " papers" + (bad.length ? " | sample structural misses: " + bad.join(" ;; ") : ""));
+  ok(struct >= 190, name + ": at least 190/200 structural 50-mark papers (SR 27 / CR 23, not short), saw " + struct);
+  ok(over === 0, name + ": no Level 3 over-delivery beyond the 10-mark ceiling, saw " + over);
 }
 
 function runUnit(u, trials) {
@@ -96,8 +130,38 @@ function runUnit(u, trials) {
 
 runPooled("mid [1,2,3]", [1, 2, 3], 200);
 runPooled("final [4,5,6,7]", [4, 5, 6, 7], 200);
-runPooled("custom [2,3]", [2, 3], 200);
 runPooled("all [1..7]", [1, 2, 3, 4, 5, 6, 7], 200);
+
+/* Custom pair [2,3] under the bimodal ruling (see the header):
+   choices on, the paper must come back honestly short with its
+   full Section A and a Section B below the 23-mark target;
+   choices off, it must fill to the full 50 marks with the
+   Section B Level 3 marks inside the 7 to 9 window. */
+function runCustom23(trials) {
+  BIMODAL_OFF = false;
+  let honest = 0;
+  for (let t = 0; t < trials; t++) {
+    const res = composeExam([2, 3], []);
+    if (!res) continue;
+    const s = stats(res);
+    if (s.short && s.sr === 27 && s.cr < 23 && s.total === s.sr + s.cr) honest++;
+  }
+  ok(honest >= 190, "custom [2,3] choices on: honestly short papers with a full Section A in at least 190/200 trials, saw " + honest);
+  BIMODAL_OFF = true;
+  let full = 0, inWin = 0;
+  for (let t = 0; t < trials; t++) {
+    const res = composeExam([2, 3], []);
+    if (!res) continue;
+    const s = stats(res);
+    if (!s.short && s.total === 50 && s.sr === 27 && s.cr === 23) { full++; if (s.crL3 >= 7 && s.crL3 <= 9) inWin++; }
+  }
+  BIMODAL_OFF = false;
+  /* Re-scoped Nov 30, 2026: full papers stay a hard structural
+     assertion; the window share is a printed measurement. */
+  console.log("custom [2,3] choices off: Section B Level 3 in the 7 to 9 window in " + inWin + " of " + full + " full papers (measurement)");
+  ok(full >= 190, "custom [2,3] choices off: full 50-mark papers in at least 190/200 trials, saw " + full);
+}
+runCustom23(200);
 for (const u of [1, 2, 3, 4, 5, 6, 7]) runUnit(u, 200);
 
 console.log("GATE-COMPOSE-MATH-1201 " + (fail ? "FAIL" : "PASS") + " (" + pass + " passed, " + fail + " failed)");
