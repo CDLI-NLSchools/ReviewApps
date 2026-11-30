@@ -1368,10 +1368,10 @@ E("u3-build-equation",3,["7.5"],2,"gen",function(){
 E("u3-graph-full-equation",3,["7.2","7.5"],2,"gen",function(){
   var a=pick([2,3,4]),c=pick([30,45,60,90,120]),d=pick([-3,-2,-1,1,2,3]);
   var fn=sinFn(a,"sin",1,c,d);
-  var q=mcq("Which equation, in degrees, matches the graphed sinusoidal function?",
+  var q=mcq("The graph of a sinusoidal function is shown. Determine an equation, in degrees, for this function.",
     "\\("+sinS(a,"sin",1,c,d)+"\\)",
     ["\\("+sinS(a,"sin",1,-c,d)+"\\)","\\("+sinS(a,"cos",1,c,d)+"\\)","\\("+sinS(a,"sin",1,c,-d)+"\\)"],
-    "Extract all four values from the graph: the maximum "+(a+d)+" and minimum "+(d-a)+" give amplitude "+a+" and midline \\(y = "+d+"\\); one cycle spans 360°, so \\(b = 1\\); and the rising midline crossing is shifted "+c+"° right of the origin, so the phase shift is \\(c = "+c+"^\\circ\\) in a sine model. Only the correct option gets all four right.",
+    "Extract all four values from the graph: the maximum "+(a+d)+" and minimum "+(d-a)+" give amplitude "+a+" and midline \\(y = "+d+"\\); one cycle spans 360°, so \\(b = 1\\); and the rising midline crossing is shifted "+c+"° right of the origin, so the phase shift is \\(c = "+c+"^\\circ\\) in a sine model, so the equation is \\("+sinS(a,"sin",1,c,d)+"\\).",
     {a:a,c:c,d:d});
   q.figure=plotSVG(fn,0,720,-(a+Math.abs(d)+2),a+Math.abs(d)+2,{gx:30,gy:1,labelX:true,labelY:true,labelEvery:3});
   return q;
