@@ -8,6 +8,38 @@
 // CRMARKS: u8-successive-cr=2
 // CRMARKS: u8-bisector-cr=3
 // CRMARKS: u8-transform-cr=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u8-parallel-perp-id=2
+// CRMARKS: u8-axes-origin=2
+// CRMARKS: u8-read-point=2
+// CRMARKS: u8-plot-point=2
+// CRMARKS: u8-bisector-env=2
+// CRMARKS: u8-bisector-reason=2
+// CRMARKS: u8-draw-reason=2
+// CRMARKS: u8-shape-vertices=2
+// CRMARKS: u8-move-describe=2
+// CRMARKS: u8-reflect-point=2
+// CRMARKS: u8-complete-shape=2
+// CRMARKS: u8-transform-describe=2
+// CRMARKS: u8-grid-scale=2
+// CRMARKS: u8-transform-image=3
+// CRMARKS: u8-construct-verify=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u8-parallel-perp-id=a
+// BIMODAL: u8-axes-origin=a
+// BIMODAL: u8-read-point=a
+// BIMODAL: u8-plot-point=a
+// BIMODAL: u8-bisector-env=b
+// BIMODAL: u8-bisector-reason=a
+// BIMODAL: u8-draw-reason=b
+// BIMODAL: u8-shape-vertices=a
+// BIMODAL: u8-move-describe=a
+// BIMODAL: u8-reflect-point=a
+// BIMODAL: u8-complete-shape=a
+// BIMODAL: u8-transform-describe=a
+// BIMODAL: u8-grid-scale=a
+// BIMODAL: u8-transform-image=a
+// BIMODAL: u8-construct-verify=b
 /* ===== Unit 8 ===== */
 /* Math 7 Unit 8: Geometry (target 10: constructions and Cartesian plane) */
 function u8gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a||1;}
@@ -404,7 +436,9 @@ E("u8-grid-scale",8,["10.6","10.9"],1,"gen",function(){
   return q;
 },["When axes use a scale, multiply the gridline steps by the value of each step.","Start by counting steps from the origin, then apply the scale."]);
 
-E("u8-bisector-cr",8,["10.15","10.16"],3,"gen",function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two taught property applications: the perpendicular bisector equidistance property (path mode, 41 of 60 deals in a mode census) and halve-then-supplement on a straight line (angle mode). Indicator-wording ceiling.
+// LEVELBASIS: u8-bisector-cr=apply bisector properties to find a length or angle (10.15, 10.16)
+E("u8-bisector-cr",8,["10.15","10.16"],2,"gen",function(){
   var mode=pick(["perimeter","supp","path"]);
   if(mode==="supp"){var T=ri(15,80)*2;var half=T/2;var ans=180-half;
     var q=numq("An angle of "+T+" degrees is bisected. One of the two equal angles sits on a straight line with an angle marked x. Find x, in degrees.",
@@ -422,7 +456,9 @@ E("u8-bisector-cr",8,["10.15","10.16"],3,"gen",function(){
     "P lies on the perpendicular bisector, so P is the same distance from B as from A: PB is "+d+" m. \\[ \\begin{aligned} \\text{path} &= "+d+" + "+d+" \\\\ &= "+(2*d)+" \\end{aligned} \\] The path is <b>"+(2*d)+" m</b>.",{mode:mode}); q.figure=figEqui(null,d+" m"); return q;
 },["Points on a perpendicular bisector are equidistant from the segment endpoints; a bisector halves an angle.","Start by writing down what the bisector guarantees before you calculate."]);
 
-E("u8-transform-cr",8,["10.20","10.12"],3,"gen",function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two named transformations applied in sequence to one point, with one coordinate reported: the taught coordinate rules of 10.12 and 10.20 chained. Indicator-wording ceiling.
+// LEVELBASIS: u8-transform-cr=apply a sequence of two transformations to a point (10.20, 10.12)
+E("u8-transform-cr",8,["10.20","10.12"],2,"gen",function(){
   var x=pick([-5,-4,-3,-2,-1,1,2,3,4,5]);var y=pick([-5,-4,-3,-2,-1,1,2,3,4,5]);
   var dx=pick([-4,-3,-2,-1,1,2,3,4]);var dy=pick([-4,-3,-2,-1,1,2,3,4]);
   var order=pick(["reflectFirst","translateFirst"]);var overX=Math.random()<0.5;var axis=overX?"x-axis":"y-axis";
@@ -438,7 +474,9 @@ E("u8-transform-cr",8,["10.20","10.12"],3,"gen",function(){
     "Apply the transformations in order. \\[ \\begin{aligned} \\text{start} &= "+u8pair(x,y)+" \\\\ \\text{after step 1} &= "+u8pair(step1[0],step1[1])+" \\\\ \\text{final image} &= "+u8pair(step2[0],step2[1])+" \\end{aligned} \\] The "+(askX?"x":"y")+"-coordinate is <b>"+ans+"</b>.",{mode:order}); q.figure=figWideGrid([{x:x,y:y,label:"P"}],null,null); return q;
 },["Do the transformations one at a time, in the order given, updating the point after each step.","Start by applying the first transformation to the original point."]);
 
-E("u8-transform-image",8,["10.11","10.12"],3,"gen",function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. Level 1 boundary. The stem names the single transformation, and one application of its coordinate rule to one vertex read from the figure finishes the question: the one-application disposition of Mathematics 9's u4-area-monomial.
+// LEVELBASIS: u8-transform-image=apply one named transformation to a vertex on the grid (10.11, 10.12)
+E("u8-transform-image",8,["10.11","10.12"],1,"gen",function(){
   var base=[[ri(-5,-3),ri(-3,0)],[ri(0,2),ri(-3,0)],[ri(-2,0),ri(2,4)]];
   var labels=["A","B","C"];var type=pick(["translate","reflectX","reflectY"]);
   var dx=pick([-3,-2,2,3]);var dy=pick([-3,-2,2,3]);
@@ -461,7 +499,9 @@ E("u8-transform-image",8,["10.11","10.12"],3,"gen",function(){
   return q;
 },["Apply the transformation to the named vertex exactly as stated.","Start by writing the coordinates of the named vertex from the diagram."]);
 
-E("u8-design-shape",8,["10.17","10.18"],3,"var",varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Coordinate completion and recognition modes (identify the plotted shape, 38 of 60 deals; mirror a point across the y-axis; complete a square's fourth corner from its side): each mode is a taught coordinate routine or a recognition, and none assembles an untaught path. Level 2 on the typical deal.
+// LEVELBASIS: u8-design-shape=complete or identify a shape or symmetric design on the grid (10.17, 10.18)
+E("u8-design-shape",8,["10.17","10.18"],2,"var",varset([
   function(){var q=mcq("A design uses the points (1, 1), (5, 1) and (5, 4) as three corners of a rectangle, in order. Which point completes the rectangle?",
     {t:"(1, 4)",fb:"Yes: it shares its x with the first point and its y with the third, closing the rectangle."},
     [{t:"(5, 5)",fb:"That point extends the right side past the top; the fourth corner must align with (1, 1) vertically."},{t:"(1, 0)",fb:"That point sits below the first corner; the fourth corner must match the top height of 4."},{t:"(4, 4)",fb:"The fourth corner must share the first point's x-coordinate of 1 to close the left side."}],
@@ -484,7 +524,9 @@ E("u8-design-shape",8,["10.17","10.18"],3,"var",varset([
     "The bottom side runs 3 units from (2, 1) to (5, 1), so the fourth corner sits 3 units above (2, 1). The answer is <b>(2, 4)</b>.",{mode:"square"}); q.figure=figWideGrid([{x:2,y:1},{x:5,y:1},{x:5,y:4}],null,[[2,1,5,1],[5,1,5,4]]); return q;}
 ]),["Use the coordinate patterns of the shape: shared x or y values for rectangles, equal side steps for squares.","Start by sketching the given points and looking for the missing corner pattern."]);
 
-E("u8-construct-verify",8,["10.13","10.14","10.15"],3,"var",varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Recognition in judgement dress: the key in each variant is the taught verification or the taught reason the construction works (equal radii place the crossings on the bisector; equal corresponding angles guarantee parallel lines), recognized among distractors that fail on their face. Recognition test.
+// LEVELBASIS: u8-construct-verify=verify a construction or explain why it works (10.13, 10.14, 10.15)
+E("u8-construct-verify",8,["10.13","10.14","10.15"],2,"var",varset([
   function(){var q=mcq("A student constructs the perpendicular bisector of a segment with compass arcs. Which check verifies the construction?",
     {t:"Measure from the crossing point to each endpoint; the distances are equal, and the crossing angle is 90 degrees",fb:"Yes: equal halves plus a right angle are the two defining properties."},
     [{t:"Measure the whole segment; it matches the compass setting used for the two arcs when the bisector was constructed",fb:"The compass setting is a construction tool, not a property of the bisector."},{t:"Check that the bisector is longer than the segment on both sides of the segment it crosses in the diagram",fb:"Length of the bisector line is not part of its definition."},{t:"Check that the bisector passes through one endpoint and then through the midpoint of the segment as well",fb:"A bisector passes through the midpoint, not through an endpoint."}],
