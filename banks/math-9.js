@@ -9824,6 +9824,24 @@ function u3barSVG(total, shaded, group) {
   cells += "<line x1='280' y1='2' x2='280' y2='44' stroke='" + FIG_INK + "' stroke-width='2.5'/>";
   return "<svg viewBox='0 0 280 50' width='280' height='50' xmlns='http://www.w3.org/2000/svg'>" + cells + "</svg>";
 }
+/* Diagram added November 30, 2026 (Jason's ruling, model audit): the stem of
+   u1-pkf-model-whole-div-frac says a diagram shows the wholes split into
+   parts, but no figure was dealt. The words alone would suffice, and that is
+   the point: the diagram is a support a student can use if they choose or
+   need it. w whole rectangles in a row, each split into d equal parts,
+   drawn from the deal's own numbers. */
+function u3wholesSVG(w, d) {
+  var bw = 84, bh = 40, gap = 10, pad = 2, cw = bw / d, cells = "";
+  var W = pad * 2 + w * bw + (w - 1) * gap, H = bh + pad * 2;
+  for (var i = 0; i < w; i++) {
+    var x0 = pad + i * (bw + gap);
+    for (var j = 0; j < d; j++) {
+      cells += "<rect x='" + (x0 + j * cw) + "' y='" + pad + "' width='" + cw + "' height='" + bh + "' fill='none' stroke='" + FIG_INK + "' stroke-width='1'/>";
+    }
+    cells += "<rect x='" + x0 + "' y='" + pad + "' width='" + bw + "' height='" + bh + "' fill='none' stroke='" + FIG_INK + "' stroke-width='2.5'/>";
+  }
+  return "<svg viewBox='0 0 " + W + " " + H + "' width='" + W + "' height='" + H + "' xmlns='http://www.w3.org/2000/svg'>" + cells + "</svg>";
+}
 
 E("u1-pkf-fact-recall", 1, ["3.1"], 1, "gen", function () {
   var a = ri(3, 9), b = ri(3, 9), ans = a * b;
@@ -10084,8 +10102,8 @@ E("u1-pkf-model-whole-div-frac", 1, ["3.1"], 1, "gen", function () {
   var ans = w * d;
   var thing = pick(["wholes", "pizzas", "ribbons", "litres of juice"]);
   var prompt = "A diagram shows \\(" + w + "\\) " + (thing === "wholes" ? "wholes" : "whole " + thing) + ". Each whole is split into \\(" + d + "\\) equal parts, modelling \\(" + w + " \\div " + FR(1, d) + "\\). How many parts are there in all?";
-  var solution = "Each whole contributes \\(" + d + "\\) parts: \\[ \\begin{aligned} " + w + " \\div " + FR(1, d) + " &= " + w + " \\times " + d + " \\\\ &= " + ans + " \\end{aligned} \\] So there are <b>" + ans + " parts</b> in all.";
-  return mcq(prompt,
+  var solution = "Read the diagram first: each of the \\(" + w + "\\) wholes is split into \\(" + d + "\\) equal parts, and counting the parts in all the wholes gives \\(" + w + " \\times " + d + " = " + ans + "\\) parts. The algebra agrees: dividing by " + FR(1, d) + " is multiplying by \\(" + d + "\\): \\[ \\begin{aligned} " + w + " \\div " + FR(1, d) + " &= " + w + " \\times " + d + " \\\\ &= " + ans + " \\end{aligned} \\] So there are <b>" + ans + " parts</b> in all.";
+  var q = mcq(prompt,
     { t: "" + ans, fb: "Correct. Multiply the number of wholes by the parts in each whole." },
     [
       { t: "" + (w + d), fb: "This adds the two numbers, but each whole holds several parts." },
@@ -10093,7 +10111,9 @@ E("u1-pkf-model-whole-div-frac", 1, ["3.1"], 1, "gen", function () {
       { t: "" + (w * (d + 1)), fb: "This counts one extra part in every whole." }
     ],
     solution, { mode: "model-whole-div", w: w, d: d });
-}, ["Count the parts inside one whole first, then scale up to all the wholes.","Division by a unit fraction asks how many of those parts fit."]);
+  q.figure = u3wholesSVG(w, d);
+  return q;
+}, ["On the diagram, count the parts inside one whole first, then scale up to all the wholes.","Division by a unit fraction asks how many of those parts fit."]);
 
 E("u1-pkf-model-division-bar", 1, ["3.1"], 1, "gen", function () {
   var P = null;

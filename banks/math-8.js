@@ -1228,6 +1228,45 @@ function u3barSVG(total, shaded, group) {
   cells += "<line x1='280' y1='2' x2='280' y2='44' stroke='" + FIG_INK + "' stroke-width='2.5'/>";
   return "<svg viewBox='0 0 280 50' width='280' height='50' xmlns='http://www.w3.org/2000/svg'>" + cells + "</svg>";
 }
+/* Diagram added November 30, 2026 (Jason's ruling, model audit): the stem of
+   u3-model-frac-times-whole says a model shows the groups, but no figure was
+   dealt. The words alone would suffice, and that is the point: the diagram is
+   a support a student can use if they choose or need it. w bars, one per
+   group, each split into d equal parts with the first n shaded, drawn from
+   the deal's own numbers. */
+function u3groupsSVG(w, d, n) {
+  var bw = 252, bh = 28, gap = 10, pad = 2, cw = bw / d, bars = "";
+  var H = pad * 2 + w * bh + (w - 1) * gap;
+  for (var g = 0; g < w; g++) {
+    var y0 = pad + g * (bh + gap);
+    for (var j = 0; j < d; j++) {
+      var fill = j < n ? FIG_SHADE : "none";
+      bars += "<rect x='" + (pad + j * cw) + "' y='" + y0 + "' width='" + cw + "' height='" + bh + "' fill='" + fill + "' stroke='" + FIG_INK + "' stroke-width='1'/>";
+    }
+    bars += "<rect x='" + pad + "' y='" + y0 + "' width='" + bw + "' height='" + bh + "' fill='none' stroke='" + FIG_INK + "' stroke-width='2.5'/>";
+  }
+  return "<svg viewBox='0 0 " + (bw + pad * 2) + " " + H + "' width='" + (bw + pad * 2) + "' height='" + H + "' xmlns='http://www.w3.org/2000/svg'>" + bars + "</svg>";
+}
+/* Diagram added November 30, 2026 (Jason's ruling, model audit): the stem of
+   u3-model-whole-div-frac says a diagram shows the wholes split into parts,
+   but no figure was dealt. w circles in a row, each cut into d equal sectors
+   by lines from the centre. The generator deals d from 3 to 10, so the
+   narrowest sector is 36 degrees and stays legible at every dealt value.
+   Drawn from the deal's own numbers. */
+function u3pizzaSVG(w, d) {
+  var r = 32, gap = 12, pad = 3, out = "";
+  var W = pad * 2 + w * 2 * r + (w - 1) * gap, H = 2 * r + pad * 2;
+  for (var i = 0; i < w; i++) {
+    var cx = pad + r + i * (2 * r + gap), cy = pad + r;
+    for (var j = 0; j < d; j++) {
+      var a = -Math.PI / 2 + j * 2 * Math.PI / d;
+      var x = Math.round((cx + r * Math.cos(a)) * 100) / 100, y = Math.round((cy + r * Math.sin(a)) * 100) / 100;
+      out += "<line x1='" + cx + "' y1='" + cy + "' x2='" + x + "' y2='" + y + "' stroke='" + FIG_INK + "' stroke-width='1'/>";
+    }
+    out += "<circle cx='" + cx + "' cy='" + cy + "' r='" + r + "' fill='none' stroke='" + FIG_INK + "' stroke-width='2'/>";
+  }
+  return "<svg viewBox='0 0 " + W + " " + H + "' width='" + W + "' height='" + H + "' xmlns='http://www.w3.org/2000/svg'>" + out + "</svg>";
+}
 
 // 1. L1, 6.4: model fraction times whole (equal groups).
 E("u3-model-frac-times-whole", 3, ["6.4"], 1, "gen", function () {
@@ -1241,8 +1280,9 @@ E("u3-model-frac-times-whole", 3, ["6.4"], 1, "gen", function () {
   if (!P) P = { d: 4, n: 3, w: 3, vals: [u3disp(9, 4), u3disp(6, 4), u3disp(3, 4), u3disp(3, 4)] };
   var prompt = "A model shows \\(" + P.w + "\\) equal groups. In each group, " + u3disp(P.n, P.d) + " is shaded. What is the total amount shaded?";
   var adds = []; for (var i = 0; i < P.w; i++) adds.push(FR(P.n, P.d));
-  var solution = "Add the same fraction once for each group, which is multiplication: \\[ \\begin{aligned} " + adds.join(" + ") + " &= " + P.w + " \\times " + FR(P.n, P.d) + " \\\\ &= " + FR(P.w * P.n, P.d) + " \\\\ &= " + u3plain(P.w * P.n, P.d) + " \\end{aligned} \\] So the total shaded is <b>" + u3disp(P.w * P.n, P.d) + "</b>.";
-  return mcq(prompt,
+  var red = u3red(P.n, P.d);
+  var solution = "Read the model first: each of the \\(" + P.w + "\\) bars is split into \\(" + red[1] + "\\) equal parts with \\(" + red[0] + "\\) shaded, which is " + u3disp(P.n, P.d) + " of a bar. Counting the shaded parts across all the groups gives \\(" + P.w + " \\times " + red[0] + " = " + (P.w * red[0]) + "\\) shaded parts, and each part is " + FR(1, red[1]) + " of a whole, for a total of " + u3disp(P.w * red[0], red[1]) + ". The algebra agrees: add the same fraction once for each group, which is multiplication: \\[ \\begin{aligned} " + adds.join(" + ") + " &= " + P.w + " \\times " + FR(P.n, P.d) + " \\\\ &= " + FR(P.w * P.n, P.d) + " \\\\ &= " + u3plain(P.w * P.n, P.d) + " \\end{aligned} \\] So the total shaded is <b>" + u3disp(P.w * P.n, P.d) + "</b>.";
+  var q = mcq(prompt,
     { t: P.vals[0], fb: "Correct. Each of the " + P.w + " groups contributes the same fraction." },
     [
       { t: P.vals[1], fb: "This adds the whole number to the numerator, but the model repeats the fraction instead." },
@@ -1250,7 +1290,12 @@ E("u3-model-frac-times-whole", 3, ["6.4"], 1, "gen", function () {
       { t: P.vals[3], fb: "This uses the whole number as a numerator over the same denominator, which is not repeated addition." }
     ],
     solution, { mode: "model-times-whole", n: P.n, d: P.d, w: P.w });
-}, ["Multiplication by a whole number means adding the fraction the same number of times.", "First write the total as a repeated addition of the fraction."]);
+  /* The stem displays the fraction in lowest terms (u3disp reduces), so the
+     bars are partitioned by the reduced denominator and numerator: the model
+     shows exactly the fraction the stem names. */
+  q.figure = u3groupsSVG(P.w, u3red(P.n, P.d)[1], u3red(P.n, P.d)[0]);
+  return q;
+}, ["Multiplication by a whole number means adding the fraction the same number of times.", "Use the model: first write the total as a repeated addition of the fraction."]);
 
 // 2. L1, 6.7: estimate a product against benchmarks 0, 1/2, 1.
 E("u3-estimate-product-benchmark", 3, ["6.7"], 2, "gen", function () {
@@ -1283,8 +1328,8 @@ E("u3-model-whole-div-frac", 3, ["6.9"], 1, "gen", function () {
   var ans = w * d;
   var thing = pick(["wholes", "pizzas", "ribbons", "litres of juice"]);
   var prompt = "A diagram shows \\(" + w + "\\) " + (thing === "wholes" ? "wholes" : "whole " + thing) + ". Each whole is split into \\(" + d + "\\) equal parts, modelling \\(" + w + " \\div " + FR(1, d) + "\\). How many parts are there in all?";
-  var solution = "Each whole contributes \\(" + d + "\\) parts: \\[ \\begin{aligned} " + w + " \\div " + FR(1, d) + " &= " + w + " \\times " + d + " \\\\ &= " + ans + " \\end{aligned} \\] So there are <b>" + ans + " parts</b> in all.";
-  return mcq(prompt,
+  var solution = "Read the diagram first: each of the \\(" + w + "\\) wholes is split into \\(" + d + "\\) equal parts, and counting the parts in all the wholes gives \\(" + w + " \\times " + d + " = " + ans + "\\) parts. The algebra agrees: dividing by " + FR(1, d) + " is multiplying by \\(" + d + "\\): \\[ \\begin{aligned} " + w + " \\div " + FR(1, d) + " &= " + w + " \\times " + d + " \\\\ &= " + ans + " \\end{aligned} \\] So there are <b>" + ans + " parts</b> in all.";
+  var q = mcq(prompt,
     { t: "" + ans, fb: "Correct. Multiply the number of wholes by the parts in each whole." },
     [
       { t: "" + (w + d), fb: "This adds the two numbers, but each whole holds several parts." },
@@ -1292,7 +1337,9 @@ E("u3-model-whole-div-frac", 3, ["6.9"], 1, "gen", function () {
       { t: "" + (w * (d + 1)), fb: "This counts one extra part in every whole." }
     ],
     solution, { mode: "model-whole-div", w: w, d: d });
-}, ["Count the parts inside one whole first, then scale up to all the wholes.", "Division by a unit fraction asks how many of those parts fit."]);
+  q.figure = u3pizzaSVG(w, d);
+  return q;
+}, ["On the diagram, count the parts inside one whole first, then scale up to all the wholes.", "Division by a unit fraction asks how many of those parts fit."]);
 
 // 4. L1, 6.8: multiply two proper fractions, small denominators.
 E("u3-multiply-two-fractions", 3, ["6.8"], 1, "gen", function () {

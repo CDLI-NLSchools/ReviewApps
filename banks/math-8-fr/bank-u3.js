@@ -110,6 +110,44 @@ function u3barSVG(total, shaded, group) {
   cells += "<line x1='280' y1='2' x2='280' y2='44' stroke='" + FIG_INK + "' stroke-width='2.5'/>";
   return "<svg viewBox='0 0 280 50' width='280' height='50' xmlns='http://www.w3.org/2000/svg'>" + cells + "</svg>";
 }
+/* Diagramme ajouté le 30 novembre 2026 (décision de Jason, audit des modèles) :
+   l'énoncé de u3-model-frac-times-whole dit qu'un modèle montre les groupes,
+   mais aucune figure n'était distribuée. w barres, une par groupe, chacune
+   divisée en d parties égales dont les n premières sont ombrées, dessinées à
+   partir des nombres mêmes de la distribution. */
+function u3groupsSVG(w, d, n) {
+  var bw = 252, bh = 28, gap = 10, pad = 2, cw = bw / d, bars = "";
+  var H = pad * 2 + w * bh + (w - 1) * gap;
+  for (var g = 0; g < w; g++) {
+    var y0 = pad + g * (bh + gap);
+    for (var j = 0; j < d; j++) {
+      var fill = j < n ? FIG_SHADE : "none";
+      bars += "<rect x='" + (pad + j * cw) + "' y='" + y0 + "' width='" + cw + "' height='" + bh + "' fill='" + fill + "' stroke='" + FIG_INK + "' stroke-width='1'/>";
+    }
+    bars += "<rect x='" + pad + "' y='" + y0 + "' width='" + bw + "' height='" + bh + "' fill='none' stroke='" + FIG_INK + "' stroke-width='2.5'/>";
+  }
+  return "<svg viewBox='0 0 " + (bw + pad * 2) + " " + H + "' width='" + (bw + pad * 2) + "' height='" + H + "' xmlns='http://www.w3.org/2000/svg'>" + bars + "</svg>";
+}
+/* Diagramme ajouté le 30 novembre 2026 (décision de Jason, audit des modèles) :
+   l'énoncé de u3-model-whole-div-frac dit qu'un diagramme montre les entiers
+   divisés en parties, mais aucune figure n'était distribuée. w cercles en
+   rangée, chacun coupé en d secteurs égaux par des lignes partant du centre.
+   Le générateur distribue d de 3 à 10, donc le secteur le plus étroit fait 36
+   degrés et reste lisible à chaque valeur distribuée. */
+function u3pizzaSVG(w, d) {
+  var r = 32, gap = 12, pad = 3, out = "";
+  var W = pad * 2 + w * 2 * r + (w - 1) * gap, H = 2 * r + pad * 2;
+  for (var i = 0; i < w; i++) {
+    var cx = pad + r + i * (2 * r + gap), cy = pad + r;
+    for (var j = 0; j < d; j++) {
+      var a = -Math.PI / 2 + j * 2 * Math.PI / d;
+      var x = Math.round((cx + r * Math.cos(a)) * 100) / 100, y = Math.round((cy + r * Math.sin(a)) * 100) / 100;
+      out += "<line x1='" + cx + "' y1='" + cy + "' x2='" + x + "' y2='" + y + "' stroke='" + FIG_INK + "' stroke-width='1'/>";
+    }
+    out += "<circle cx='" + cx + "' cy='" + cy + "' r='" + r + "' fill='none' stroke='" + FIG_INK + "' stroke-width='2'/>";
+  }
+  return "<svg viewBox='0 0 " + W + " " + H + "' width='" + W + "' height='" + H + "' xmlns='http://www.w3.org/2000/svg'>" + out + "</svg>";
+}
 
 // 1. L1, 6.4: model fraction times whole (equal groups).
 E("u3-model-frac-times-whole", 3, ["6.4"], 1, "gen", function () {
@@ -123,8 +161,9 @@ E("u3-model-frac-times-whole", 3, ["6.4"], 1, "gen", function () {
   if (!P) P = { d: 4, n: 3, w: 3, vals: [u3disp(9, 4), u3disp(6, 4), u3disp(3, 4), u3disp(3, 4)] };
   var prompt = "Un modèle montre \\(" + P.w + "\\) groupes égaux. Dans chaque groupe, " + u3disp(P.n, P.d) + " est ombré. Quelle est la quantité totale ombrée ?";
   var adds = []; for (var i = 0; i < P.w; i++) adds.push(FR(P.n, P.d));
-  var solution = "Additionne la même fraction une fois pour chaque groupe, ce qui est une multiplication : \\[ \\begin{aligned} " + adds.join(" + ") + " &= " + P.w + " \\times " + FR(P.n, P.d) + " \\\\ &= " + FR(P.w * P.n, P.d) + " \\\\ &= " + u3plain(P.w * P.n, P.d) + " \\end{aligned} \\] Donc la quantité totale ombrée est <b>" + u3disp(P.w * P.n, P.d) + "</b>.";
-  return mcq(prompt,
+  var red = u3red(P.n, P.d);
+  var solution = "Lis d'abord le modèle : chacune des \\(" + P.w + "\\) barres est divisée en \\(" + red[1] + "\\) parties égales dont \\(" + red[0] + "\\) sont ombrées, ce qui donne " + u3disp(P.n, P.d) + " d'une barre. Compter les parties ombrées dans tous les groupes donne \\(" + P.w + " \\times " + red[0] + " = " + (P.w * red[0]) + "\\) parties ombrées, et chaque partie vaut " + FR(1, red[1]) + " d'un tout, pour un total de " + u3disp(P.w * red[0], red[1]) + ". L'algèbre confirme : additionne la même fraction une fois pour chaque groupe, ce qui est une multiplication : \\[ \\begin{aligned} " + adds.join(" + ") + " &= " + P.w + " \\times " + FR(P.n, P.d) + " \\\\ &= " + FR(P.w * P.n, P.d) + " \\\\ &= " + u3plain(P.w * P.n, P.d) + " \\end{aligned} \\] Donc la quantité totale ombrée est <b>" + u3disp(P.w * P.n, P.d) + "</b>.";
+  var q = mcq(prompt,
     { t: P.vals[0], fb: "Exact. Chacun des " + P.w + " groupes donne la même fraction." },
     [
       { t: P.vals[1], fb: "Cela additionne le nombre entier au numérateur, mais le modèle répète la fraction." },
@@ -132,7 +171,13 @@ E("u3-model-frac-times-whole", 3, ["6.4"], 1, "gen", function () {
       { t: P.vals[3], fb: "Cela utilise le nombre entier comme numérateur sur le même dénominateur, ce qui n'est pas une addition répétée." }
     ],
     solution, { mode: "model-times-whole", n: P.n, d: P.d, w: P.w });
-}, ["Multiplier par un nombre entier veut dire additionner la fraction le même nombre de fois.", "Écris d'abord le total comme une addition répétée de la fraction."]);
+  /* L'énoncé affiche la fraction sous sa forme la plus simple (u3disp
+     simplifie), donc les barres sont divisées selon le dénominateur et le
+     numérateur simplifiés : le modèle montre exactement la fraction nommée
+     dans l'énoncé. */
+  q.figure = u3groupsSVG(P.w, u3red(P.n, P.d)[1], u3red(P.n, P.d)[0]);
+  return q;
+}, ["Multiplier par un nombre entier veut dire additionner la fraction le même nombre de fois.", "Utilise le modèle : écris d'abord le total comme une addition répétée de la fraction."]);
 
 // 2. L1, 6.7: estimate a product against benchmarks 0, 1/2, 1.
 E("u3-estimate-product-benchmark", 3, ["6.7"], 2, "gen", function () {
@@ -165,8 +210,8 @@ E("u3-model-whole-div-frac", 3, ["6.9"], 1, "gen", function () {
   var ans = w * d;
   var thing = pick(["entiers", "pizzas entières", "rubans entiers", "litres de jus entiers"]);
   var prompt = "Un diagramme montre \\(" + w + "\\) " + thing + ". Chaque entier est divisé en \\(" + d + "\\) parties égales, ce qui modélise \\(" + w + " \\div " + FR(1, d) + "\\). Combien y a-t-il de parties en tout ?";
-  var solution = "Chaque entier donne \\(" + d + "\\) parties : \\[ \\begin{aligned} " + w + " \\div " + FR(1, d) + " &= " + w + " \\times " + d + " \\\\ &= " + ans + " \\end{aligned} \\] Donc il y a <b>" + ans + " parties</b> en tout.";
-  return mcq(prompt,
+  var solution = "Lis d'abord le diagramme : chacun des \\(" + w + "\\) entiers est divisé en \\(" + d + "\\) parties égales, et compter les parties dans tous les entiers donne \\(" + w + " \\times " + d + " = " + ans + "\\) parties. L'algèbre confirme : diviser par " + FR(1, d) + ", c'est multiplier par \\(" + d + "\\) : \\[ \\begin{aligned} " + w + " \\div " + FR(1, d) + " &= " + w + " \\times " + d + " \\\\ &= " + ans + " \\end{aligned} \\] Donc il y a <b>" + ans + " parties</b> en tout.";
+  var q = mcq(prompt,
     { t: "" + ans, fb: "Exact. Multiplie le nombre d'entiers par le nombre de parties dans chaque entier." },
     [
       { t: "" + (w + d), fb: "Cela additionne les deux nombres, mais chaque entier contient plusieurs parties." },
@@ -174,7 +219,9 @@ E("u3-model-whole-div-frac", 3, ["6.9"], 1, "gen", function () {
       { t: "" + (w * (d + 1)), fb: "Cela compte une partie de plus dans chaque entier." }
     ],
     solution, { mode: "model-whole-div", w: w, d: d });
-}, ["Compte d'abord les parties dans un entier, puis passe à tous les entiers.", "Diviser par une fraction unitaire, c'est demander combien de ces parties entrent."]);
+  q.figure = u3pizzaSVG(w, d);
+  return q;
+}, ["Sur le diagramme, compte d'abord les parties dans un entier, puis passe à tous les entiers.", "Diviser par une fraction unitaire, c'est demander combien de ces parties entrent."]);
 
 // 4. L1, 6.8: multiply two proper fractions, small denominators.
 E("u3-multiply-two-fractions", 3, ["6.8"], 1, "gen", function () {
