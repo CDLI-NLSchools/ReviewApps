@@ -66,7 +66,7 @@ function makeSandbox(bankFile) {
   vm.runInContext('var BANK=[]; function E(id,unit,indicators,level,kind,gen,hints){var e={id:id,unit:unit,indicators:indicators,level:level,kind:kind,gen:gen}; if(hints){e.hint1=hints[0]||"";e.hint2=hints[1]||"";} BANK.push(e);}', sb);
   vm.runInContext(fs.readFileSync(bankFile, "utf8"), sb);
   vm.runInContext('var CR_MARKS=window.__BANK_CRMARKS||{}; var _probeCache={};', sb);
-  for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "isPK", "pkGroupOf", "drawSet", "drawSheetSet", "composeExam"])
+  for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "isPK", "pkGroupOf", "drawSet", "drawSheetSet", "bimodalClass", "stripQ", "composeExam"])
     vm.runInContext(extractFn(html, n), sb);
   vm.runInContext('var PKONLY_DRAW=false,PKONLY_GROUPS=null; var __PK=true; function pkIncluded(){return __PK;} function enrichIncluded(){return false;}', sb);
   vm.runInContext('function __reseed(n){var s=n>>>0; Math.random=function(){s|=0;s=(s+0x6D2B79F5)|0;var t=Math.imul(s^(s>>>15),1|s);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};}', sb);
@@ -93,8 +93,15 @@ for (let u = 1; u <= 8; u++) {
   ok(JSON.stringify(ids) === JSON.stringify(POOL_IDS[u].slice().sort()),
      "unit " + u + ": the flagged pool is exactly the tranche set, saw " + JSON.stringify(ids));
 }
-ok(run("BANK.filter(function(e){return e.pkFlag&&e.level>=3;}).map(function(e){return e.id;}).join(',')") === "u2-pk-order-ops-dec",
-   "exactly one flagged entry is Level 3 (u2-pk-order-ops-dec, Unit 2), saw " + run("BANK.filter(function(e){return e.pkFlag&&e.level>=3;}).map(function(e){return e.id;}).join(',')"));
+/* Pin update, November 30, 2026 (Level 3 audit of Mathematics 8):
+   u2-pk-order-ops-dec was retagged 3 to 2 (a two-operation decimal
+   evaluation taking order of operations into consideration is
+   Level 2 work), so no flagged entry is Level 3 now. The
+   at-most-one bound on Level 3 dealt in the pkonly draws below is
+   unchanged and still holds. No bank content was changed to fit
+   this gate. */
+ok(run("BANK.filter(function(e){return e.pkFlag&&e.level>=3;}).map(function(e){return e.id;}).join(',')") === "",
+   "no flagged entry is Level 3 (u2-pk-order-ops-dec retagged Nov 30, 2026), saw " + run("BANK.filter(function(e){return e.pkFlag&&e.level>=3;}).map(function(e){return e.id;}).join(',')"));
 /* tranche metadata on every flagged entry */
 {
   const meta = run("(function(){var reg={};Object.keys(window.__COURSE.unitInd).forEach(function(u){window.__COURSE.unitInd[u].forEach(function(c){reg[c]=1;});});"

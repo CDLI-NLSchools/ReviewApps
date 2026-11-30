@@ -14,7 +14,18 @@
    extracts isPK, because composeExam's pkPracticeOnly branch
    (math-8 carries the flag from this tranche) calls it; the
    composed papers exclude the 59 flagged entries, and the
-   blueprint assertions are unchanged. */
+   blueprint assertions are unchanged.
+   Re-scoped Nov 30, 2026 (Jason's programme-wide direction of
+   Nov 29, 2026; Composer-Level-Flex-and-Specs-Table-Spec
+   Section 6): the level totals and the Section B Level 3
+   window share are printed measurements on every run, not
+   pass/fail assertions. Hard failures are structural only:
+   paper totals, section counts and marks, not flagged short,
+   and any Level 3 over-delivery beyond the 7-mark ceiling.
+   The Ruling 12 drift allowance for the custom pair [2,3]
+   (November 21, 2026) is preserved as a printed measurement:
+   the count of papers within total absolute level drift 6 of
+   the 7/21/7 blueprint is reported, not asserted. */
 const fs = require("fs");
 const ROOT = "/home/hatch/workspace/review-app-unified";
 
@@ -61,22 +72,32 @@ const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 let allOk = true;
 
 function runPooled(name, units, trials, driftMax) {
-  let exact = 0, within = 0, inWindow = 0; const bad = [];
+  /* Re-scoped Nov 30, 2026: structural exactness (35 marks,
+     SR 18 / CR 17, not short) stays a hard assertion, as does
+     Level 3 over-delivery beyond the 7-mark ceiling. The
+     level totals, the Section B Level 3 window share, and
+     (for the custom pair) the Ruling 12 drift count are
+     printed measurements. */
+  let struct = 0, atBlueprint = 0, inWindow = 0, over = 0, withinDrift = 0; const dist = {}; const bad = [];
   for (let t = 0; t < trials; t++) {
     const res = composeExam(units, []);
     if (!res) { bad.push("null"); continue; }
     const s = stats(res);
+    if (s.levels[2] > 7) over++;
     const drift = s.levels.reduce((a, v, i) => a + Math.abs(v - [7, 21, 7][i]), 0);
-    if (!s.short && s.total === 35 && s.sr === 18 && s.cr === 17 && (driftMax ? drift <= driftMax : drift === 0)) {
-      within++;
-      if (drift === 0) exact++;
+    if (driftMax && drift <= driftMax) withinDrift++;
+    if (!s.short && s.total === 35 && s.sr === 18 && s.cr === 17) {
+      struct++;
+      const k = s.levels.join("/");
+      dist[k] = (dist[k] || 0) + 1;
+      if (eq(s.levels, [7, 21, 7])) atBlueprint++;
       if (s.crL3 === 6 || s.crL3 === 5 || s.crL3 === 7) inWindow++;
     } else if (bad.length < 3) bad.push(JSON.stringify({ total: s.total, sr: s.sr, cr: s.cr, short: s.short, levels: s.levels, crL3: s.crL3 }));
   }
-  console.log(name + ": exact " + exact + "/" + trials + (driftMax ? " (within drift " + driftMax + ": " + within + "/" + trials + ")" : "") + " (Section B Level 3 in the {6, 5, 7} tried set in " + inWindow + " of the counted papers)" + (bad.length ? " | sample misses: " + bad.join(" ;; ") : ""));
-  if ((driftMax ? within : exact) < 190) allOk = false;
-  if (within > 0 && inWindow / within < 0.95) allOk = false;
-  return exact;
+  console.log(name + ": structural " + struct + "/" + trials + "; level totals distribution " + JSON.stringify(dist) + "; papers at blueprint levels 7/21/7: " + atBlueprint + "/" + trials + " (measurement); Section B Level 3 in the {6, 5, 7} tried set in " + inWindow + " of the structural papers (measurement)" + (driftMax ? "; papers within Ruling 12 drift " + driftMax + ": " + withinDrift + "/" + trials + " (measurement)" : "") + "; Level 3 over-delivery beyond the 7-mark ceiling in " + over + " papers" + (bad.length ? " | sample structural misses: " + bad.join(" ;; ") : ""));
+  if (struct < 190) allOk = false;
+  if (over !== 0) allOk = false;
+  return struct;
 }
 
 function runUnit(u, trials) {
@@ -99,9 +120,9 @@ runPooled("final [5,6,7,8]", [5, 6, 7, 8], 200);
    at Level 1, against a Level 1 selected-response plan room of
    at most 7; the written set carries some of them, and the
    rest force the covering paper off the exact level shape, as
-   the adopted floor requires (observed drift up to 6). The row
-   bars on totals with drift allowance 6; the strict exact
-   count is still printed. */
+   the adopted floor requires (observed drift up to 6).
+   Preserved Nov 30, 2026 as a printed measurement on the
+   custom pair's run above. */
 runPooled("custom [2,3]", [2, 3], 200, 6);
 runPooled("all [1..8]", [1, 2, 3, 4, 5, 6, 7, 8], 200);
 for (const u of [1, 2, 3, 4, 5, 6, 7, 8]) runUnit(u, 200);
