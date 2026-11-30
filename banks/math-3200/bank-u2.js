@@ -140,6 +140,7 @@ function u2setStr(pts){ /* a set of points as a math string, sorted by x then y 
 }
 
 /* ---------- inverses: 4.1 to 4.8 ---------- */
+// LEVELBASIS: u2-inv-which=direct recall
 E("u2-inv-which",2,["4.1"],1,"gen",function(){
   var form=pick(["lin","sqrt"]),correct,why;
   if(form==="lin"){
@@ -166,6 +167,7 @@ E("u2-inv-which",2,["4.1"],1,"gen",function(){
     "A function has an inverse that is also a function exactly when it passes the <b>horizontal line test</b>: every horizontal line meets the graph at most once. The correct choice qualifies because "+why+". Each of the other graphs is met twice by some horizontal line, so its inverse would pair one input with two different outputs.",
     {form:form});
 });
+// LEVELBASIS: u2-inv-figure=taught procedure, multi-step
 E("u2-inv-figure",2,["4.2","4.3","4.4"],2,"gen",function(){
   var pts,opts,tries=0;
   do{
@@ -185,6 +187,7 @@ E("u2-inv-figure",2,["4.2","4.3","4.4"],2,"gen",function(){
   q.figure=u2pointsSVG(pts);
   return q;
 });
+// LEVELBASIS: u2-inv-equation=taught procedure, multi-step
 E("u2-inv-equation",2,["4.5","4.6"],2,"gen",function(){
   if(ri(0,1)===0){
     var m=pick([2,3,4,-2,-3,-4]),b=ri(-9,9);
@@ -214,6 +217,7 @@ E("u2-inv-equation",2,["4.5","4.6"],2,"gen",function(){
     "Swap \\(x\\) and \\(y\\), then solve: \\[ \\begin{aligned} x &= ("+u2xarg(h).replace("x","y")+")^2"+u2pm0(k)+" \\\\ x"+u2pm0(-k)+" &= ("+u2xarg(h).replace("x","y")+")^2 \\\\ \\sqrt{x"+u2pm0(-k)+"} &= "+u2xarg(h).replace("x","y")+" \\\\ y &= "+h+" + \\sqrt{x"+u2pm0(-k)+"} \\end{aligned} \\] The positive root is used because the restricted domain of \\(f\\) keeps the inverse on the branch \\(y \\geq "+h+"\\).",
     {shape:"quad",h:h,k:k});
 });
+// LEVELBASIS: u2-inv-domran=direct recall
 E("u2-inv-domran",2,["4.7"],1,"gen",function(){
   var a,b,c,d,opts,tries=0;
   do{
@@ -228,7 +232,8 @@ E("u2-inv-domran",2,["4.7"],1,"gen",function(){
     "Forming the inverse swaps \\(x\\) and \\(y\\) in every point, so the domain and range trade places: the inverse has domain \\("+c+" \\leq x \\leq "+d+"\\) (the old range) and range \\("+a+" \\leq y \\leq "+b+"\\) (the old domain). The endpoints themselves do not change.",
     {a:a,b:b,c:c,d:d});
 });
-E("u2-inv-restrict",2,["4.8","4.1"],3,"var",varset([
+// LEVELBASIS: u2-inv-restrict=taught procedure, multi-step
+E("u2-inv-restrict",2,["4.8","4.1"],2,"var",varset([
   function(){var q=mcq("The function \\(f(x) = (x - 3)^2 + 2\\) has an inverse that is not a function. Which restriction on the domain of \\(f\\) makes its inverse a function?",
     "\\(x \\geq 3\\)",
     ["\\(x \\geq 2\\)","\\(x \\leq 4\\)","No restriction is needed"],
@@ -252,6 +257,7 @@ E("u2-inv-restrict",2,["4.8","4.1"],3,"var",varset([
 ]));
 
 /* ---------- translations: 4.13 to 4.17 ---------- */
+// LEVELBASIS: u2-trans-describe=direct recall
 E("u2-trans-describe",2,["4.13","4.14"],1,"gen",function(){
   var amt=ri(2,12),form=ri(1,3),eq,dir;
   if(form===1){
@@ -274,6 +280,7 @@ E("u2-trans-describe",2,["4.13","4.14"],1,"gen",function(){
     "In \\(y = f(x) + k\\) and \\(y - k = f(x)\\), a positive \\(k\\) moves the graph up; in \\(y = f(x - h)\\), a positive \\(h\\) moves the graph right, because each input must be \\(h\\) larger to produce the same output. For "+eq+", the change is a translation of "+amt+" units "+dir+".",
     {form:form,amt:amt,dir:dir});
 });
+// LEVELBASIS: u2-trans-point=one cued step
 E("u2-trans-point",2,["4.15","4.16"],1,"gen",function(){
   var h=pick([-7,-6,-5,-4,-3,-2,2,3,4,5,6,7]);
   var k=pick([-7,-6,-5,-4,-3,-2,2,3,4,5,6,7]);
@@ -290,6 +297,7 @@ E("u2-trans-point",2,["4.15","4.16"],1,"gen",function(){
     "The equation "+eq+" applies the mapping \\((x, y)\\) to \\((x"+u2pm(h)+", y"+u2pm(k)+")\\). So \\("+u2pt(x0,y0)+"\\) maps to \\("+u2pt(x0+h,y0+k)+"\\) . Watch the horizontal sign: in the form \\(y - k = f(x - h)\\) the graph shifts by \\(+h\\) horizontally, even though the equation shows a subtraction inside \\(f\\).",
     {h:h,k:k,x0:x0,y0:y0});
 });
+// LEVELBASIS: u2-trans-equation=one cued step
 E("u2-trans-equation",2,["4.17","4.15"],1,"gen",function(){
   var base=pick(["sq","cu","abs","sqrt","rec"]);
   var sx=pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]);
@@ -312,6 +320,7 @@ E("u2-trans-equation",2,["4.17","4.15"],1,"gen",function(){
 });
 
 /* ---------- stretches and the full transformation: 4.18 to 4.24 ---------- */
+// LEVELBASIS: u2-stretch-identify=direct recall
 E("u2-stretch-identify",2,["4.18","4.19"],1,"gen",function(){
   var base=pick(["sq","cu","abs","sqrt"]);
   var c=pick([-4,-3,-2,-1,1,2,3,4]);
@@ -359,6 +368,7 @@ E("u2-stretch-identify",2,["4.18","4.19"],1,"gen",function(){
   q.figure=fig;
   return q;
 });
+// LEVELBASIS: u2-stretch-point=one cued step
 E("u2-stretch-point",2,["4.20","4.21"],1,"gen",function(){
   var A=pick([[2,1],[3,1],[1,2],[1,3]]);
   var B=pick([[2,1],[3,1],[1,2],[1,3]]);
@@ -377,6 +387,7 @@ E("u2-stretch-point",2,["4.20","4.21"],1,"gen",function(){
     "The mapping for "+eq+" sends \\((x, y)\\) to \\((x \\div "+u2coefStr(B[0],B[1])+", "+u2coefStr(A[0],A[1])+"y)\\): the input factor divides the \\(x\\)-coordinate, and the outside coefficient multiplies the \\(y\\)-coordinate. So \\("+u2pt(x0,y0)+"\\) maps to "+correct+" .",
     {A:A,B:B,x0:x0,y0:y0});
 });
+// LEVELBASIS: u2-stretch-equation=one cued step
 E("u2-stretch-equation",2,["4.22"],1,"gen",function(){
   var base=pick(["sq","cu","sqrt"]);
   var c=pick([-4,-3,-2,-1,1,2,3,4]);
@@ -418,6 +429,7 @@ E("u2-stretch-equation",2,["4.22"],1,"gen",function(){
   qh.figure=u2origFig(base,c);
   return qh;
 });
+// LEVELBASIS: u2-full-equation=taught procedure, multi-step
 E("u2-full-equation",2,["4.23","4.24"],2,"gen",function(){
   var pattern=ri(0,3);
   var refl=pattern!==1;
@@ -470,7 +482,9 @@ E("u2-full-equation",2,["4.23","4.24"],2,"gen",function(){
     correct,dis,solText,
     {pattern:pattern,refl:refl,A:A,S:S,h:h,k:k});
 });
-E("u2-trans-zeros",2,["4.21","4.23"],3,"gen",function(){
+// LEVEL AUDIT 2026-11-30: retagged 3 to 2 (as delivered the item is the taught mapping rule applied to two intercepts; the guide Focus for 4.21 names the mapping rule as the method). See Level-3-Review-Math-3200-2026-11-30.md.
+// LEVELBASIS: u2-trans-zeros=taught procedure, multi-step (mapping rule)
+E("u2-trans-zeros",2,["4.21","4.23"],2,"gen",function(){
   var B=pick([[2,1],[3,1],[1,2],[1,3]]);
   var p=B[0],q=B[1];
   var u1=pick([-3,-2,-1,1,2,3]),u2=pick([-3,-2,-1,1,2,3]);
@@ -498,6 +512,7 @@ E("u2-trans-zeros",2,["4.21","4.23"],3,"gen",function(){
 });
 
 /* ---------- reflections: 4.40 to 4.47 ---------- */
+// LEVELBASIS: u2-refl-point=one cued step
 E("u2-refl-point",2,["4.40","4.45"],1,"gen",function(){
   var x=pick([-9,-8,-7,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,7,8,9]);
   var y=pick([-9,-8,-7,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,7,8,9]);
@@ -519,6 +534,7 @@ E("u2-refl-point",2,["4.40","4.45"],1,"gen",function(){
   q.figure=fnPlotSVG(null,-10,10,-10,10,{gx:2,gy:2,labelX:true,labelY:true,points:[[x,y]]});
   return q;
 });
+// LEVELBASIS: u2-refl-equation=one cued step
 E("u2-refl-equation",2,["4.41","4.42","4.43","4.44"],1,"gen",function(){
   var t=ri(1,3),axis=pick(["x","y"]);
   var f,negF,fNeg,negFNeg,fn;
@@ -559,7 +575,9 @@ E("u2-refl-equation",2,["4.41","4.42","4.43","4.44"],1,"gen",function(){
   q.figure=fnPlotSVG(fn,txr[0],txr[1],tw[0],tw[1],{gx:1,gy:tw[2],labelX:true,labelY:true});
   return q;
 });
-E("u2-refl-yx",2,["4.46","4.47"],3,"var",varset([
+// LEVEL AUDIT 2026-11-30: retagged 3 to 2 (as delivered the variants recognize or apply in one step the reflection generalization that 4.47 names; no variant clears a boundary test). See Level-3-Review-Math-3200-2026-11-30.md.
+// LEVELBASIS: u2-refl-yx=recognition of the taught reflection generalization (4.47)
+E("u2-refl-yx",2,["4.46","4.47"],2,"var",varset([
   function(){return mcq("The graph of a function \\(f\\) is reflected in the line \\(y = x\\). The image graph does <b>not</b> pass the vertical line test. What must be true of \\(f\\)?",
     "\\(f\\) is not one-to-one",
     ["\\(f\\) is not a function","The inverse of \\(f\\) is a function","\\(f\\) does not pass the vertical line test"],
@@ -584,7 +602,8 @@ E("u2-refl-yx",2,["4.46","4.47"],3,"var",varset([
 
 /* ---------- Unit-test pool fix, Nov 9, 2026: one Level 3 CR entry (3 marks, opens the 6 pick with the existing 3-mark entry) and two Level 2 CR entries (3 and 2 marks). ---------- */
 /* Math span fix (Nov 21, 2026): bold answer restatements in this file's solutions moved outside the TeX spans (a tag inside a span defeats KaTeX auto-render and shows raw TeX); guarded by tests/gate-mathspan.js. */
-E("u2-find-stretch-cr",2,["4.17","4.24"],3,"gen",function(){
+// LEVELBASIS: u2-find-stretch-cr=taught procedure, multi-step
+E("u2-find-stretch-cr",2,["4.17","4.24"],2,"gen",function(){
   var h=pick([-3,-2,-1,1,2,3]), u=ri(-4,4), v=pick([-6,-5,-4,-3,-2,2,3,4,5,6]), a=pick([-3,-2,2,3]), k=pick([-5,-4,-3,-2,-1,1,2,3,4,5]);
   var X=u+h, Y=a*v+k;
   var hs=h>0?"x - "+h:"x + "+(-h), ks=k>0?" + "+k:" - "+(-k);
@@ -593,6 +612,7 @@ E("u2-find-stretch-cr",2,["4.17","4.24"],3,"gen",function(){
     "At this point the input to \\(f\\) is \\(("+X+") - ("+h+") = "+u+"\\), and \\(f("+u+") = "+v+"\\). On the transformed graph, that output is multiplied by \\(a\\) and then shifted by \\(("+k+")\\): \\[ a("+v+") + ("+k+") = "+Y+" \\] So \\(a("+v+") = "+(Y-k)+"\\), and \\(a = "+(Y-k)+" \\div "+v+" = \\)<b>"+a+"</b>.",
     {h:h,u:u,v:v,k:k});
 });
+// LEVELBASIS: u2-inverse-points-cr=taught procedure, multi-step
 E("u2-inverse-points-cr",2,["4.2","4.4"],2,"gen",function(){
   var xs=shuffle([-4,-3,-2,-1,0,1,2,3,4]).slice(0,5);
   var ys=shuffle([-5,-4,-3,-2,-1,1,2,3,4,5]).slice(0,5);
@@ -607,6 +627,7 @@ E("u2-inverse-points-cr",2,["4.2","4.4"],2,"gen",function(){
   return q;
 });
 function u2reflPoly(A,B,C){ var s=(A===1?"x^2":A===-1?"-x^2":A+"x^2"); s+=(B>0?" + ":" - ")+(Math.abs(B)===1?"x":Math.abs(B)+"x"); s+=(C>0?" + "+C:" - "+(-C)); return s; }
+// LEVELBASIS: u2-reflection-equation-cr=taught procedure, multi-step
 E("u2-reflection-equation-cr",2,["4.43","4.44"],2,"var",varset([
   function(){
     var a=pick([1,2,3]), b=pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]), c=pick([-8,-7,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,7,8]);

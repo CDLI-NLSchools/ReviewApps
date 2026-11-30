@@ -1,3 +1,83 @@
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u1-pk-factor-common=2
+// CRMARKS: u1-pk-factor-trinomial=2
+// CRMARKS: u1-pk-factor-nonmonic=2
+// CRMARKS: u1-pk-factor-test=2
+// CRMARKS: u1-pk-solve-strategies=2
+// CRMARKS: u2-pk-vertex-read=2
+// CRMARKS: u2-pk-vertex-standard=2
+// CRMARKS: u2-pk-complete-square=2
+// CRMARKS: u2-pk-npv-basic=2
+// CRMARKS: u2-pk-npv-quadratic=2
+// CRMARKS: u3-pk-defined-values=2
+// CRMARKS: u3-pk-extraneous-why=3
+// CRMARKS: u3-pk-which-is-solution=2
+// CRMARKS: u4-pk-read-sketch=2
+// CRMARKS: u4-pk-same-reference=2
+// CRMARKS: u4-pk-point-ratios=2
+// CRMARKS: u4-pk-exact-values=2
+// CRMARKS: u4-pk-solve-equation=2
+// CRMARKS: u5-pk-effect-of-a=2
+// CRMARKS: u5-pk-translations=2
+// CRMARKS: u5-pk-simplify-basic=2
+// CRMARKS: u5-pk-lcd-choose=2
+// CRMARKS: u5-pk-complex-fraction=2
+// CRMARKS: u6-pk-simplify-trinomial=2
+// CRMARKS: u6-pk-multiply=2
+// CRMARKS: u6-pk-divide=2
+// CRMARKS: u6-pk-add-subtract=2
+// CRMARKS: u6-pk-sign-statements=2
+// CRMARKS: u7-pk-laws-integral=2
+// CRMARKS: u7-pk-laws-rational=2
+// CRMARKS: u7-pk-recip-features=2
+// CRMARKS: u7-pk-reciprocal-values=2
+// CRMARKS: u8-pk-rational-exp=2
+// CRMARKS: u8-pk-product-law=2
+// CRMARKS: u8-pk-sqrt-eval=2
+// CRMARKS: u9-pk-binom-expand=2
+// CRMARKS: u9-pk-monomial-expand=2
+// CRMARKS: u9-pk-binomial-expand=2
+// CRMARKS: u9-bridge-tree=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u1-pk-factor-common=b
+// BIMODAL: u1-pk-factor-trinomial=b
+// BIMODAL: u1-pk-factor-nonmonic=b
+// BIMODAL: u1-pk-factor-test=b
+// BIMODAL: u1-pk-solve-strategies=b
+// BIMODAL: u2-pk-vertex-read=a
+// BIMODAL: u2-pk-vertex-standard=a
+// BIMODAL: u2-pk-complete-square=a
+// BIMODAL: u2-pk-npv-basic=b
+// BIMODAL: u2-pk-npv-quadratic=a
+// BIMODAL: u3-pk-defined-values=b
+// BIMODAL: u3-pk-extraneous-why=b
+// BIMODAL: u3-pk-which-is-solution=a
+// BIMODAL: u4-pk-read-sketch=a
+// BIMODAL: u4-pk-same-reference=a
+// BIMODAL: u4-pk-point-ratios=a
+// BIMODAL: u4-pk-exact-values=a
+// BIMODAL: u4-pk-solve-equation=b
+// BIMODAL: u5-pk-effect-of-a=b
+// BIMODAL: u5-pk-translations=b
+// BIMODAL: u5-pk-simplify-basic=b
+// BIMODAL: u5-pk-lcd-choose=b
+// BIMODAL: u5-pk-complex-fraction=b
+// BIMODAL: u6-pk-simplify-trinomial=b
+// BIMODAL: u6-pk-multiply=b
+// BIMODAL: u6-pk-divide=b
+// BIMODAL: u6-pk-add-subtract=b
+// BIMODAL: u6-pk-sign-statements=a
+// BIMODAL: u7-pk-laws-integral=b
+// BIMODAL: u7-pk-laws-rational=b
+// BIMODAL: u7-pk-recip-features=b
+// BIMODAL: u7-pk-reciprocal-values=a
+// BIMODAL: u8-pk-rational-exp=a
+// BIMODAL: u8-pk-product-law=a
+// BIMODAL: u8-pk-sqrt-eval=a
+// BIMODAL: u9-pk-binom-expand=b
+// BIMODAL: u9-pk-monomial-expand=b
+// BIMODAL: u9-pk-binomial-expand=b
+// BIMODAL: u9-bridge-tree=a
 /* Math 3200 PK tranche (November 16, 2026). Prior knowledge check entries
    for all nine units, per Math-3200-PK-Tranche-Spec-2026-11-16.md. Borrowed
    generators are verbatim copies from the Mathematics 2200 and Mathematics
@@ -400,6 +480,7 @@ function u3PowDist(a, correctExp, pairs) {
   }
   return out;
 }
+// LEVELBASIS: u1-pk-factor-common=one cued step
 E("u1-pk-factor-common",1,["3.1"],1,"gen",function(){
   var att=0, d, k, A2, A1, A0, inside, origP;
   while(att<300){
@@ -442,6 +523,7 @@ E("u1-pk-factor-common",1,["3.1"],1,"gen",function(){
     "So the complete factorization is <b>\\("+key+"\\)</b>.",
     {d:d, k:k});
 });
+// LEVELBASIS: u1-pk-factor-trinomial=one cued step
 E("u1-pk-factor-trinomial",1,["3.1"],1,"gen",function(){
   var fam=pick(["monic","diffsq"]);
   if(fam==="monic"){
@@ -486,6 +568,7 @@ E("u1-pk-factor-trinomial",1,["3.1"],1,"gen",function(){
     "So the factorization is <b>\\("+key3+"\\)</b>.",
     {fam:fam});
 });
+// LEVELBASIS: u1-pk-factor-nonmonic=taught procedure, multi-step
 E("u1-pk-factor-nonmonic",1,["3.1"],2,"gen",function(){
   var fam="nonmonic";
     var att2=0, p,q,r,s,a2,b2,c2,key2;
@@ -514,6 +597,7 @@ E("u1-pk-factor-nonmonic",1,["3.1"],2,"gen",function(){
       "which matches the given trinomial, so the factorization is <b>\\("+key2+"\\)</b>.",
       {fam:fam});
 });
+// LEVELBASIS: u1-pk-factor-test=one cued step
 E("u1-pk-factor-test",1,["3.1"],1,"gen",function(){
   var isFac=Math.random()<0.5;
   var k=ri(-6,6); if(k===0) k=3;
@@ -545,6 +629,7 @@ E("u1-pk-factor-test",1,["3.1"],1,"gen",function(){
            : "Since \\(P("+k+") = "+val+" \\ne 0\\), division by \\("+u3BinS(k)+"\\) leaves a remainder of \\("+val+"\\), so <b>no</b>, \\("+u3BinS(k)+"\\) is not a factor."),
     {k:k, val:val});
 });
+// LEVELBASIS: u1-pk-solve-strategies=taught procedure, multi-step
 E("u1-pk-solve-strategies",1,["3.1"],2,"gen",function(){
   var fam=pick(["sqroot","sqroot","factor","formula","cts"]);
   if(fam==="sqroot"){
@@ -616,6 +701,7 @@ E("u1-pk-solve-strategies",1,["3.1"],2,"gen",function(){
     "So the solutions are <b>\\(x = "+t1+"\\)</b> and <b>\\(x = "+t2+"\\)</b>.",
     {fam:fam});
 });
+// LEVELBASIS: u1-pk-discriminant-k=taught procedure, multi-step
 E("u1-pk-discriminant-k",1,["3.1"],2,"gen",function(){
   var mode=pick(["constK","constK","linK","leadK","givenD"]);
   if(mode==="constK"){
@@ -666,6 +752,7 @@ E("u1-pk-discriminant-k",1,["3.1"],2,"gen",function(){
     "Taking the positive value, <b>\\(b = "+b0+"\\)</b>.",
     {mode:mode});
 });
+// LEVELBASIS: u2-pk-vertex-read=direct recall
 E("u2-pk-vertex-read",2,["4.1"],1,"gen",function(){
   var a=pick([1,2,3,-1,-2,-3]);
   var p=0, q=0;
@@ -678,6 +765,7 @@ E("u2-pk-vertex-read",2,["4.1"],1,"gen",function(){
   qv.figure=parSVG(a,-2*a*p,a*p*p+q,{marks:[{x:p,y:q}]});
   return qv;
 });
+// LEVELBASIS: u2-pk-vertex-standard=taught procedure, multi-step
 E("u2-pk-vertex-standard",2,["4.1"],2,"var",varset([
   function(){
   var a=pick([1,2,3,-1,-2]);
@@ -721,6 +809,7 @@ E("u2-pk-vertex-standard",2,["4.1"],2,"var",varset([
     return qfig;
   }
 ]));
+// LEVELBASIS: u2-pk-complete-square=taught procedure, multi-step
 E("u2-pk-complete-square",2,["4.1"],2,"gen",function(){
   var fam=pick(["convert","verify"]);
   var a=1, p=0, q=0, b=0, c=0, key="", att=0, dis=[];
@@ -760,6 +849,7 @@ E("u2-pk-complete-square",2,["4.1"],2,"gen",function(){
   return mcq("Which function represents the <b>same function</b> as \\(y = "+u2Std(a,b,c)+"\\)?",
     key, dis, sol, {fam:fam, a:a, p:p, q:q});
 });
+// LEVELBASIS: u2-pk-npv-basic=one cued step
 E("u2-pk-npv-basic",2,["4.1"],1,"gen",function(){
   var shape=pick(["mono","binom","factored","factored3"]);
   if(shape==="mono"){
@@ -794,6 +884,7 @@ E("u2-pk-npv-basic",2,["4.1"],1,"gen",function(){
     "The denominator is zero when any one of its factors is zero: \\(x = "+r1+"\\), \\(x = "+r2+"\\), or \\(x = "+r3+"\\). So the non-permissible values are <b>\\("+cor4+"\\)</b>.",
     {shape:shape,roots:[r1,r2,r3]});
 });
+// LEVELBASIS: u2-pk-npv-quadratic=taught procedure, multi-step
 E("u2-pk-npv-quadratic",2,["4.1"],2,"gen",function(){
   var shape=pick(["trinom","trinom","dos"]);
   if(shape==="dos"){
@@ -813,6 +904,7 @@ E("u2-pk-npv-quadratic",2,["4.1"],2,"gen",function(){
     "Factor the denominator, then set each factor equal to zero: \\[ \\begin{aligned} "+u5quad(1,b,cc)+" &= 0 \\\\ "+u5par(1,-r1)+u5par(1,-r2)+" &= 0 \\\\ x &= "+r1+" \\text{ or } x = "+r2+" \\end{aligned} \\] So the non-permissible values are <b>\\("+cor2+"\\)</b>.",
     {shape:shape,roots:[r1,r2]});
 });
+// LEVELBASIS: u3-pk-defined-values=one cued step
 E("u3-pk-defined-values",3,["4.25"],1,"gen",function(){
   var shape=pick(["pos","pos","neg","denom"]);
   var c0=pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]);
@@ -846,6 +938,7 @@ E("u3-pk-defined-values",3,["4.25"],1,"gen",function(){
     "The radicand sits in a denominator, so it must be strictly positive: zero would make the denominator zero, and a negative radicand has no real square root. \\[ \\begin{aligned} x"+u4sgn(-c0)+" &> 0 \\\\ x &> "+c0+" \\end{aligned} \\] So the expression is defined for <b>\\(x > "+c0+"\\)</b>.",
     {n:n,c0:c0,shape:shape});
 });
+// LEVELBASIS: u3-pk-solve-radical=taught procedure, multi-step
 E("u3-pk-solve-radical",3,["4.9"],2,"gen",function(){
   var shape=pick(["basic","linear","isolated","twoRad"]);
   if(shape==="basic"){
@@ -879,6 +972,7 @@ E("u3-pk-solve-radical",3,["4.9"],2,"gen",function(){
     "Restrictions: both radicands must be non-negative, so \\(x \\geq "+(-av)+"\\) and \\(x \\geq "+fmt(bv/2,1)+"\\). Square both sides and solve: \\[ \\begin{aligned} \\sqrt{x + "+av+"} &= \\sqrt{2x"+u4sgn(-bv)+"} \\\\ x + "+av+" &= 2x"+u4sgn(-bv)+" \\\\ x &= "+xv+" \\end{aligned} \\] Check: both radicands equal \\("+(xv+av)+"\\), which is non-negative, so the root is <b>\\(x = "+xv+"\\)</b>.",
     {a:av,b:bv,shape:shape});
 });
+// LEVELBASIS: u3-pk-verify-roots=one cued step
 E("u3-pk-verify-roots",3,["4.9"],1,"gen",function(){
   var shape=pick(["simple","simple","validStmt","extrValue"]);
   if(shape==="simple"){
@@ -906,7 +1000,9 @@ E("u3-pk-verify-roots",3,["4.9"],1,"gen",function(){
     "Substitute into the original equation: \\[ \\begin{aligned} \\sqrt{"+s+u4sgn(bb2)+"} &= \\sqrt{"+(kk*kk)+"} \\\\ &= "+kk+" \\end{aligned} \\] The left side gives <b>"+kk+"</b>. The right side at \\(x = "+s+"\\) is \\("+s+" - "+cc+" = "+(-kk)+"\\), which is different, so this substitution shows \\(x = "+s+"\\) is not a root.",
     {c:cc,s:s,r:r2,shape:shape});
 });
-E("u3-pk-extraneous-why",3,["4.9"],3,"gen",function(){
+// LEVEL AUDIT 2026-11-30: retagged 3 to 2, Mixed (the why variants hand over the unit's standard explanation as an option and the diagnosis is one sign check; the which-value variants are substitution checks). See Level-3-Review-Math-3200-2026-11-30.md.
+// LEVELBASIS: u3-pk-extraneous-why=recognition test; one sign check and substitution
+E("u3-pk-extraneous-why",3,["4.9"],2,"gen",function(){
   var c=ri(2,8),k=ri(1,4),s=c-k,r=2*c+1-s,b=c*c-r*s;
   var eq="\\sqrt{x"+u4sgn(b)+"} = x - "+c;
   var shape=pick(["why","why","step","which"]);
@@ -935,6 +1031,7 @@ E("u3-pk-extraneous-why",3,["4.9"],3,"gen",function(){
     "Substitute each value into the original equation. At \\(x = "+r+"\\): the left side is \\(\\sqrt{"+(r+b)+"} = \\sqrt{"+((r-c)*(r-c))+"} = "+(r-c)+"\\) and the right side is \\("+r+" - "+c+" = "+(r-c)+"\\), so it checks. At \\(x = "+s+"\\): the left side is \\(\\sqrt{"+(k*k)+"} = "+k+"\\) but the right side is \\("+s+" - "+c+" = "+(-k)+"\\), so it fails. The extraneous value is <b>\\(x = "+s+"\\)</b>.",
     {c:c,k:k,s:s,r:r,shape:shape});
 });
+// LEVELBASIS: u3-pk-which-is-solution=one cued step
 E("u3-pk-which-is-solution",3,["4.9"], 1, "gen", function () {
   var a = ri(2, 7), x0 = ri(-6, 9), b = ri(-9, 9);
   var c = a * x0 + b;
@@ -947,6 +1044,7 @@ E("u3-pk-which-is-solution",3,["4.9"], 1, "gen", function () {
   var sol = "Substitute the value and compare the two sides: \\[ \\begin{aligned} " + n5lin(a, b) + " &= " + fmt(a) + "(" + fmt(x0) + ")" + (b >= 0 ? "+" + fmt(b) : "-" + fmt(-b)) + " \\\\ &= " + fmt(c) + " \\end{aligned} \\] Both sides match, so the solution is <b>\\(x = " + fmt(x0) + "\\)</b>.";
   return mcq("Which value is the solution of \\(" + n5lin(a, b) + " = " + fmt(c) + "\\)?", { t: fmt(x0), fb: "Correct: substituting it makes both sides equal." }, cands, sol, { mode: "which-sol", a: a, b: b, c: c });
 }, ["A solution is a value that makes both sides equal when it is substituted.", "First substitute one value and work out the left side, then compare it with the right side."]);
+// LEVELBASIS: u4-pk-read-sketch=direct recall
 E("u4-pk-read-sketch",4,["7.1"], 1, "gen", function () {
   var pool = [];
   for (var d = 20; d <= 340; d += 5) if (d % 90 !== 0) pool.push(d);
@@ -960,6 +1058,7 @@ E("u4-pk-read-sketch",4,["7.1"], 1, "gen", function () {
   q.figure = u1armSVG(deg);
   return q;
 });
+// LEVELBASIS: u4-pk-same-reference=direct recall
 E("u4-pk-same-reference",4,["7.1"], 1, "gen", function () {
   if (Math.random() < 0.5) {
     var r = pick([15, 20, 25, 30, 35, 40, 50, 55, 60, 65, 70, 75, 80]);
@@ -989,6 +1088,7 @@ E("u4-pk-same-reference",4,["7.1"], 1, "gen", function () {
     "The angle " + deg + "° terminates in Quadrant " + ["I", "II", "III", "IV"][q - 1] + ". " + how + " The reflection is in <b>" + corr + "</b>.",
     { mode: "reflect", deg: deg });
 });
+// LEVELBASIS: u4-pk-point-distance=one cued step
 E("u4-pk-point-distance",4,["7.1"], 1, "gen", function () {
   var bases = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [20, 21, 29], [9, 40, 41]];
   var bs = pick(bases), s = ri(1, 3);
@@ -1000,6 +1100,7 @@ E("u4-pk-point-distance",4,["7.1"], 1, "gen", function () {
     "The distance from the origin to P is the hypotenuse of a right triangle with legs \\(|" + x + "|\\) and \\(|" + y + "|\\). The Pythagorean theorem gives: \\[ \\begin{aligned} r^2 &= (" + x + ")^2 + (" + y + ")^2 \\\\ &= " + (x * x) + " + " + (y * y) + " \\\\ &= " + (r * r) + " \\\\ r &= " + r + " \\end{aligned} \\] The distance is <b>" + r + "</b>.",
     { x: x, y: y });
 });
+// LEVELBASIS: u4-pk-point-ratios=taught procedure, multi-step
 E("u4-pk-point-ratios",4,["7.1"], 2, "gen", function () {
   var bases = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [20, 21, 29]];
   var bs = pick(bases);
@@ -1019,6 +1120,7 @@ E("u4-pk-point-ratios",4,["7.1"], 2, "gen", function () {
     "First find the distance from the origin: \\(r = \\sqrt{(" + x + ")^2 + (" + y + ")^2} = " + r + "\\). Using \\(" + defn + "\\): \\[ \\begin{aligned} \\" + kd + " \\theta &= " + corr.slice(2, -2) + " \\end{aligned} \\] The exact value is <b>" + corr + "</b>.",
     { x: x, y: y, kind: kind });
 });
+// LEVELBASIS: u4-pk-exact-values=taught procedure, multi-step
 E("u4-pk-exact-values",4,["7.1"], 2, "gen", function () {
   var degs = [120, 135, 150, 210, 225, 240, 300, 315, 330, 30, 45, 60];
   var deg = pick(degs), kind = pick(["sin", "cos", "tan"]);
@@ -1044,6 +1146,7 @@ E("u4-pk-exact-values",4,["7.1"], 2, "gen", function () {
     cotNote + "The reference angle for " + deg + "° is " + ref + "°, and the angle terminates in Quadrant " + ["I", "II", "III", "IV"][q - 1] + ", where \\(" + kd + "\\) is " + (ex.v < 0 ? "negative" : "positive") + ". Since \\(" + kd + " " + ref + "^\\circ = " + (u1exact(kind, ref) || {}).s + "\\), the value is \\[ \\begin{aligned} " + kd + " " + deg + "^\\circ &= " + ex.s + " \\end{aligned} \\] The exact value is <b>" + corr + "</b>.",
     { deg: deg, pres: pres, kind: kind });
 });
+// LEVELBASIS: u4-pk-solve-equation=taught procedure, multi-step
 E("u4-pk-solve-equation",4,["7.1"], 2, "gen", function () {
   function pairFmt(p) { return "\\(\\theta = " + p[0] + "^\\circ\\) or \\(\\theta = " + p[1] + "^\\circ\\)"; }
   function pairFor(ratio, ref, sign) {
@@ -1117,6 +1220,7 @@ E("u4-pk-solve-equation",4,["7.1"], 2, "gen", function () {
     "The reference angle is \\(" + rd2 + "^{-1}(" + fmt(av) + ") \\approx " + ref + "^\\circ\\). The ratio \\(" + rd2 + "\\) is " + (sign > 0 ? "positive" : "negative") + " in the quadrants that give the solutions \\(\\theta = " + corrP2[0] + "^\\circ\\) and \\(\\theta = " + corrP2[1] + "^\\circ\\). The solutions are <b>" + corr2 + "</b>.",
     { mode: "dec", ratio: ratio, a: aStr });
 });
+// LEVELBASIS: u5-pk-effect-of-a=direct recall
 E("u5-pk-effect-of-a",5,["7.20"],1,"gen",function(){
   var pool=[{d:"2",v:2},{d:"3",v:3},{d:"4",v:4},{d:"5",v:5},{d:"-2",v:-2},{d:"-3",v:-3},
             {d:"\\frac{1}{2}",v:0.5},{d:"\\frac{1}{3}",v:1/3},{d:"\\frac{1}{4}",v:0.25},
@@ -1154,6 +1258,7 @@ E("u5-pk-effect-of-a",5,["7.20"],1,"gen",function(){
   qe2.figure=u2EffectPanels([{d:"",v:1},it]);
   return qe2;
 });
+// LEVELBASIS: u5-pk-translations=direct recall
 E("u5-pk-translations",5,["7.20"],1,"var",varset([
   function(){
   var fam=pick(["p","q","both"]);
@@ -1207,6 +1312,7 @@ E("u5-pk-translations",5,["7.20"],1,"var",varset([
     return qfig;
   }
 ]));
+// LEVELBASIS: u5-pk-simplify-basic=one cued step
 E("u5-pk-simplify-basic",5,["7.20"],1,"gen",function(){
   var mode=pick(["mono","binom"]);
   if(mode==="mono"){
@@ -1236,6 +1342,7 @@ E("u5-pk-simplify-basic",5,["7.20"],1,"gen",function(){
     "The factor \\("+u5par(1,-r)+"\\) appears in both the numerator and the denominator, so it divides out: \\[ \\begin{aligned} "+expr2+" &= "+cor2+" \\end{aligned} \\] The simplified form is <b>\\("+cor2+"\\)</b>, for \\("+u5npvStr([r,s])+"\\).",
     {mode:mode,k:k,r:r,s:s});
 });
+// LEVELBASIS: u5-pk-lcd-choose=one cued step
 E("u5-pk-lcd-choose",5,["7.20"],1,"gen",function(){
   var mode=pick(["shared","shared","power","coeff","triple"]);
   function threeRoots(){var rs=u5twoRoots(),r=rs[0],s=rs[1],t=pick(U5NZ),g=0;while((t===r||t===s)&&g<60){t=pick(U5NZ);g++;}return [r,s,t];}
@@ -1289,6 +1396,7 @@ E("u5-pk-lcd-choose",5,["7.20"],1,"gen",function(){
     "Write out the factors of the three denominators: \\("+g1+"\\), \\("+g2+"\\) and \\("+g3+"\\). Across the three denominators, the different factors are \\("+u5fac(r4,1)+"\\), \\("+u5fac(s4,1)+"\\) and \\("+u5fac(t4,1)+"\\), and each one appears at most once in any single denominator, so the LCD takes each of them once: \\["+cor4+"\\] The lowest common denominator is <b>\\("+cor4+"\\)</b>. Multiplying all three denominators together would use every factor twice.",
     {mode:mode,dens:[{c:1,f:[[r4,1],[s4,1]]},{c:1,f:[[s4,1],[t4,1]]},{c:1,f:[[r4,1],[t4,1]]}],lcd:{c:1,f:[[r4,1],[s4,1],[t4,1]]}});
 });
+// LEVELBASIS: u5-pk-complex-fraction=one cued step
 E("u5-pk-complex-fraction",5,["7.20"],1,"gen",function(){
   var mode=pick(["numeric","singleVar","binomial"]);
   if(mode==="numeric"){
@@ -1321,6 +1429,7 @@ E("u5-pk-complex-fraction",5,["7.20"],1,"gen",function(){
     "Divide the numerator by the denominator: multiply by the reciprocal of \\("+u5frac("1",u5lin(1,a3))+"\\). \\[ \\begin{aligned} "+expr3+" &= "+u5frac("1",u5lin(1,-a3))+" \\div "+u5frac("1",u5lin(1,a3))+" \\\\ &= "+u5frac("1",u5lin(1,-a3))+" \\times "+u5frac(u5lin(1,a3),"1")+" \\\\ &= "+cor3+" \\end{aligned} \\] The simplified fraction is <b>\\("+cor3+"\\)</b>, for \\("+u5npvStr([-a3,a3])+"\\).",
     {mode:mode,a:a3});
 });
+// LEVELBASIS: u6-pk-simplify-trinomial=taught procedure, multi-step
 E("u6-pk-simplify-trinomial",6,["7.34"],2,"gen",function(){
   var mode=pick(["both","binomialDen"]);
   var r=pick(U5NZ),s=pick(U5NZ),tt=pick(U5NZ),t=0;
@@ -1349,6 +1458,7 @@ E("u6-pk-simplify-trinomial",6,["7.34"],2,"gen",function(){
     "Factor the numerator: \\("+numQ+" = "+u5par(1,-r)+u5par(1,-s)+"\\). The factor \\("+u5par(1,-r)+"\\) also appears in the denominator, so it divides out: \\[ \\begin{aligned} "+u5frac(numQ,""+k+u5par(1,-r))+" &= "+u5frac(u5par(1,-r)+u5par(1,-s),""+k+u5par(1,-r))+" \\\\ &= "+cor2+" \\end{aligned} \\] The simplified form is <b>\\("+cor2+"\\)</b>, for \\(x \\ne "+r+"\\).",
     {mode:mode,r:r,s:s,t:tt,k:k});
 });
+// LEVELBASIS: u6-pk-multiply=taught procedure, multi-step
 E("u6-pk-multiply",6,["7.34"],2,"gen",function(){
   var mode=pick(["poly","poly","mono"]);
   if(mode==="mono"){
@@ -1382,6 +1492,7 @@ E("u6-pk-multiply",6,["7.34"],2,"gen",function(){
     "Factor first, then divide out the common factors before multiplying. The trinomial factors as \\("+u5par(1,-r)+u5par(1,-u)+"\\), and the factor \\("+u5par(1,-s)+"\\) appears in a numerator and a denominator: \\[ \\begin{aligned} "+expr2+" &= "+u5frac(u5par(1,-r)+u5par(1,-u),u5lin(1,-tt))+" \\end{aligned} \\] The product is <b>\\("+cor2+"\\)</b>, for \\("+u5npvStr([s,tt])+"\\).",
     {mode:mode,r:r,u:u,s:s,t:tt});
 });
+// LEVELBASIS: u6-pk-divide=taught procedure, multi-step
 E("u6-pk-divide",6,["7.34"],2,"gen",function(){
   var mode=pick(["poly","poly2","mono"]);
   if(mode==="mono"){
@@ -1430,6 +1541,7 @@ E("u6-pk-divide",6,["7.34"],2,"gen",function(){
     "Factor the numerator of the first expression: \\("+numQ+" = "+u5par(1,-r2)+u5par(1,-u2)+"\\). Then multiply by the reciprocal of the divisor: \\[ \\begin{aligned} "+expr3+" &= "+u5frac(numQ,u5lin(1,-s2))+" \\times "+u5frac(u5lin(1,-s2),u5lin(1,-u2))+" \\\\ &= "+cor3+" \\end{aligned} \\] The factors \\("+u5par(1,-s2)+"\\) and \\("+u5par(1,-u2)+"\\) both divide out, leaving just \\("+cor3+"\\). The quotient is <b>\\("+cor3+"\\)</b>, for \\("+u5npvStr([s2,u2])+"\\).",
     {mode:mode,r:r2,u:u2,s:s2});
 });
+// LEVELBASIS: u6-pk-add-subtract=taught procedure, multi-step
 E("u6-pk-add-subtract",6,["7.34"],2,"gen",function(){
   var mode=pick(["mono","binom","binom"]);
   if(mode==="mono"){
@@ -1469,6 +1581,7 @@ E("u6-pk-add-subtract",6,["7.34"],2,"gen",function(){
     "The denominators share no factor, so the lowest common denominator is \\("+u5par(1,-r)+u5par(1,-s)+"\\). Give each fraction that denominator, then combine the numerators: \\[ \\begin{aligned} "+expr2+" &= "+u5frac(p+u5par(1,-s),u5par(1,-r)+u5par(1,-s))+" "+op2+" "+u5frac(q+u5par(1,-r),u5par(1,-r)+u5par(1,-s))+" \\\\ &= "+u5frac(numBody,u5par(1,-r)+u5par(1,-s))+" \\end{aligned} \\] The numerator is \\("+numBody+"\\); it shares no factor with the denominator, so nothing cancels. The result is <b>\\("+cor2+"\\)</b>, for \\("+u5npvStr([r,s])+"\\).",
     {mode:mode,op:op2,p:p,q:q,r:r,s:s});
 });
+// LEVELBASIS: u6-pk-sign-statements=direct recall
 E("u6-pk-sign-statements",6,["7.34"], 1, "gen", function () {
   var q = pick([1, 2, 3, 4]);
   var deg = q === 1 ? ri(8, 82) : q === 2 ? ri(98, 172) : q === 3 ? ri(188, 262) : ri(278, 352);
@@ -1489,6 +1602,7 @@ E("u6-pk-sign-statements",6,["7.34"], 1, "gen", function () {
     "The angle " + deg + "° terminates in Quadrant " + ["I", "II", "III", "IV"][q - 1] + ", where " + signs + ". The true statement is <b>" + corr + "</b>.",
     { deg: deg });
 });
+// LEVELBASIS: u7-pk-laws-integral=taught procedure, multi-step
 E("u7-pk-laws-integral",7,["4.27"],2,"gen",function(){
   var mode=ri(1,6);
   if(mode===1){
@@ -1559,6 +1673,7 @@ E("u7-pk-laws-integral",7,["4.27"],2,"gen",function(){
     " The simplified form is <b>\\("+c6+"y^{"+b6+"}\\)</b>.",
     {mode:mode,b:b6,c:c6,keyStr:key6});
 });
+// LEVELBASIS: u7-pk-laws-rational=taught procedure, multi-step
 E("u7-pk-laws-rational",7,["4.27"],2,"gen",function(){
   var base=pick(["x","y","z","t"]),mode=ri(1,3);
   var p=ri(1,7),q=pick([2,3,4,5,6]),r=ri(1,7),s=pick([2,3,4,5,6]),t=0;
@@ -1593,6 +1708,7 @@ E("u7-pk-laws-rational",7,["4.27"],2,"gen",function(){
     " The simplified form is <b>"+key+"</b>.",
     {mode:mode,base:base,p:p,q:q,r:r,s:s,eN:eN,eD:eD,keyStr:key});
 });
+// LEVELBASIS: u7-pk-negative-exp=one cued step
 E("u7-pk-negative-exp",7,["4.27"],1,"gen",function(){
   var mode=ri(1,4);
   var pattern="The pattern behind negative exponents comes from dividing by the base at each step: as the exponent drops by \\(1\\), the value is divided by the base. Continuing the pattern past zero gives reciprocals, so \\(a^{-n} = "+FR(1,"a^n")+"\\) for \\(a \\ne 0\\). ";
@@ -1629,6 +1745,7 @@ E("u7-pk-negative-exp",7,["4.27"],1,"gen",function(){
     pattern+"The reciprocal \\("+FR(1,a4+"^{"+n4+"}")+"\\) is the power with the exponent negated: \\("+a4+"^{-"+n4+"}\\). The exponent is <b>\\(-"+n4+"\\)</b>.",
     {mode:mode,a:a4,n:n4,ans:-n4});
 });
+// LEVELBASIS: u7-pk-recip-features=taught procedure, multi-step
 E("u7-pk-recip-features",7,["4.27"],2,"gen",function(){
   var fam=pick(["va-linear","va-linear","va-quad","domain-range","point"]);
   if(fam==="va-linear"){
@@ -1682,6 +1799,7 @@ E("u7-pk-recip-features",7,["4.27"],2,"gen",function(){
     "A point \\((a, b)\\) on \\(y = f(x)\\) gives the value \\(f(a) = "+y0+"\\). On the reciprocal function the same x-value appears with the reciprocal of the y-value: \\(\\frac{1}{"+y0+"} = "+recipDisp+"\\). So the corresponding point is \\("+ptRaw(x0,recipDisp)+"\\)",
     {fam:fam, x:x0, y:y0, rev:rev});
 });
+// LEVELBASIS: u7-pk-reciprocal-values=one cued step
 E("u7-pk-reciprocal-values",7,["4.27"],1,"gen",function(){
   var fr=function(p,q){return "\\(\\frac{"+p+"}{"+q+"}\\)";};
   var frI=function(p,q){return "\\frac{"+p+"}{"+q+"}";};
@@ -1712,6 +1830,7 @@ E("u7-pk-reciprocal-values",7,["4.27"],1,"gen",function(){
     "The reciprocal of \\(-"+frI(p,q)+"\\) flips the fraction over and keeps the negative sign: the reciprocal is \\(-"+frI(q,p)+"\\). The answer is <b>\\(-"+frI(q,p)+"\\)</b>.",
     {mode:"fraction",p:p,q:q});
 }, ["The reciprocal flips the number over.", "The sign does not change when you take a reciprocal."]);
+// LEVELBASIS: u8-pk-rational-exp=one cued step
 E("u8-pk-rational-exp",8,["1.1"],1,"gen",function(){
   var n=ri(2,6),m=ri(1,9),t=0;
   while((u2gcd(m,n)!==1||m===n)&&t<200){m=ri(1,9);n=ri(2,6);t++;}
@@ -1749,6 +1868,7 @@ E("u8-pk-rational-exp",8,["1.1"],1,"gen",function(){
     " As a power, the expression is <b>\\("+b+"^{"+FR(m,n)+"}\\)</b>.",
     {mode:mode,b:b,m:m,n:n,keyStr:key2});
 });
+// LEVELBASIS: u8-pk-rational-pattern=recognition test
 E("u8-pk-rational-pattern",8,["1.1"],1,"var",varset([
   function(){var key="The denominator \\(3\\) names the root and the numerator \\(2\\) names the power: \\(\\left(\\sqrt[3]{8}\\right)^2 = 2^2 = 4\\)";
     return mcq("Which explanation correctly shows why \\(8^{"+FR(2,3)+"}\\) equals \\(4\\)?",
@@ -1783,6 +1903,7 @@ E("u8-pk-rational-pattern",8,["1.1"],1,"var",varset([
     "The denominator \\(4\\) names a fourth root: \\(\\sqrt[4]{16} = 2\\) since \\(2^4 = 16\\). The numerator \\(3\\) then cubes it: \\(2^3 = 8\\). Numeric check: \\(\\left(\\sqrt[4]{16}\\right)^3 = 2^3 = 8 = 16^{"+FR(3,4)+"}\\). The value is <b>\\(8\\)</b>, from the root named by the denominator followed by the power named by the numerator.",
     {stmt:true,keyText:key});}
 ]));
+// LEVELBASIS: u8-pk-evaluate-exp=one cued step
 E("u8-pk-evaluate-exp",8,["1.1"],1,"gen",function(){
   var mode=ri(1,4);
   if(mode===1){
@@ -1833,6 +1954,7 @@ E("u8-pk-evaluate-exp",8,["1.1"],1,"gen",function(){
     " The value is <b>\\("+ans4+"\\)</b>.",
     {mode:mode,a:a4,p:p4,q:q4,ans:ans4});
 });
+// LEVELBASIS: u8-pk-product-law=one cued step
 E("u8-pk-product-law",8,["1.1"], 1, "gen", function () {
   var a = ri(2, 9), m = ri(2, 6), n = ri(1, 6);
   if (m === 2 && n === 2) n = 3;
@@ -1848,6 +1970,7 @@ E("u8-pk-product-law",8,["1.1"], 1, "gen", function () {
     "The bases match, so add the exponents: \\[ \\begin{aligned} " + a + "^{" + m + "}\\times " + a + "^{" + n + "} &= " + a + "^{" + m + "+" + n + "} \\\\ &= " + a + "^{" + (m + n) + "} \\end{aligned} \\] So the single power is <b>\\(" + a + "^{" + (m + n) + "}\\)</b>.",
     { mode: "product-law", a: a, m: m, n: n });
 }, ["Check whether the bases match. Matching bases use the product law.", "Add the two exponents and keep the same base."]);
+// LEVELBASIS: u8-pk-sqrt-eval=one cued step
 E("u8-pk-sqrt-eval",8,["1.1"],1,"gen",function(){
   var a=ri(3,15);
   if(ri(0,1)===0){
@@ -1863,6 +1986,7 @@ E("u8-pk-sqrt-eval",8,["1.1"],1,"gen",function(){
     "A negative number squared gives a positive result: \\((-"+a+")^2 = (-"+a+") \\times (-"+a+") = "+(a*a)+"\\). The answer is <b>\\("+(a*a)+"\\)</b>.",
     {mode:"square-of-negative",a:a,ans:a*a});
 }, ["Work out the square first, then the root.", "Squaring a negative number gives a positive result."]);
+// LEVELBASIS: u9-pk-binom-expand=taught procedure, multi-step
 E("u9-pk-binom-expand",9,["3.14"], 2, "gen", function () {
   var A = [ri(1, 3), u3Nz(-5, 5)];
   var B = [ri(1, 3), u3Nz(-5, 5), u3Nz(-6, 6)];
@@ -1871,10 +1995,11 @@ E("u9-pk-binom-expand",9,["3.14"], 2, "gen", function () {
   var prompt = "Expand and simplify \\(" + u3Par(A, "x") + u3Par(B, "x") + "\\).";
   var sol = "Multiply each term of the binomial by each of the three terms of the trinomial, giving six partial products, then combine like terms." +
     u3Alg([u3Par(A, "x") + u3Par(B, "x") + " &= " + u3StrSeq(partials), "&= " + keyRaw]) +
-    "The expanded form is **" + u3M(keyRaw) + "**.";
+    "The expanded form is <b>" + u3M(keyRaw) + "</b>.";
   return mcq(prompt, u3M(keyRaw), u3DistrCoeffs(prod, "x", 3), sol,
     { t: "expand", P: u3TermsOf(A, "x"), Q: u3TermsOf(B, "x") });
 });
+// LEVELBASIS: u9-pk-monomial-expand=direct recall
 E("u9-pk-monomial-expand",9,["3.14"], 1, "gen", function () {
   var mode = ri(0, 2), P, Q, pdesc;
   if (mode === 0) {
@@ -1901,9 +2026,10 @@ E("u9-pk-monomial-expand",9,["3.14"], 1, "gen", function () {
   var prompt = "Expand and simplify \\(" + pdesc + "\\).";
   var sol = "Multiply the monomial by every term inside the brackets." +
     u3Alg([pdesc + " &= " + u3StrSeq(partials), "&= " + keyRaw]) +
-    "The expanded form is **" + u3M(keyRaw) + "**.";
+    "The expanded form is <b>" + u3M(keyRaw) + "</b>.";
   return mcq(prompt, u3M(keyRaw), distr.slice(0, 3), sol, { t: "expand", P: P, Q: Q });
 });
+// LEVELBASIS: u9-pk-binomial-expand=taught procedure, multi-step
 E("u9-pk-binomial-expand",9,["3.14"], 2, "gen", function () {
   var v = pick(["x", "x", "y"]);
   var A = [ri(1, 3), u3Nz(-6, 6)], B = [ri(1, 3), u3Nz(-6, 6)];
@@ -1912,18 +2038,22 @@ E("u9-pk-binomial-expand",9,["3.14"], 2, "gen", function () {
   var prompt = "Expand and simplify \\(" + u3Par(A, v) + u3Par(B, v) + "\\).";
   var sol = "Multiply each term of the first binomial by each term of the second binomial, then combine like terms." +
     u3Alg([u3Par(A, v) + u3Par(B, v) + " &= " + u3StrSeq(partials), "&= " + keyRaw]) +
-    "The expanded form is **" + u3M(keyRaw) + "**.";
+    "The expanded form is <b>" + u3M(keyRaw) + "</b>.";
   return mcq(prompt, u3M(keyRaw), u3DistrCoeffs(prod, v, 3), sol,
     { t: "expand", P: u3TermsOf(A, v), Q: u3TermsOf(B, v) });
 });
-E("u9-bridge-codes", 9, ["9.1"], 2, "gen", function(){
+// LEVEL AUDIT 2026-11-25: retagged 2 to 1 (dealt item is one counting principle product, at par with u9-fcp-apply). See Level-Audit-Math-3200-2026-11-25.md.
+// LEVELBASIS: u9-bridge-codes=one cued step
+E("u9-bridge-codes", 9, ["9.1"], 1, "gen", function(){
   var A=ri(3,6), B=ri(4,9), C=ri(3,6), AB=A*B, N=AB*C;
   return numq("A code has three positions. The first position can be any of "+A+" letters, the second position can be any of "+B+" digits, and the third position can be any of "+A+" letters. How many different codes are there?",
     N, 0,
     "Work through the positions in order. For each of the "+A+" choices for the first letter, there are "+B+" choices for the digit, so the first two positions can be filled in "+A+" × "+B+" = "+AB+" ways. For each of those "+AB+" starts, there are "+C+" choices for the last letter, giving "+AB+" × "+C+" = <b>"+N+"</b> codes in all.",
     {A:A,B:B,C:C});
 }, ["Take one position at a time: how many choices are there for the first position, then for the second?", "Each choice for one position can be paired with every choice for the next position."]);
-E("u9-bridge-lineup", 9, ["9.1"], 2, "gen", function(){
+// LEVEL AUDIT 2026-11-25: retagged 2 to 1 (dealt item is a direct factorial count, at par with u9-perm-basic). See Level-Audit-Math-3200-2026-11-25.md.
+// LEVELBASIS: u9-bridge-lineup=one cued step
+E("u9-bridge-lineup", 9, ["9.1"], 1, "gen", function(){
   var n=ri(3,5), facts=[], p=1;
   for(var k=n;k>=1;k--){ facts.push(k); p*=k; }
   return numq(n+" different books are placed in a row on a shelf. How many different orders can the books be in?",
@@ -1931,7 +2061,9 @@ E("u9-bridge-lineup", 9, ["9.1"], 2, "gen", function(){
     "Fill the spots one at a time. There are "+n+" choices for the first spot. Once one book is placed, "+(n-1)+" books remain for the second spot, and the choices keep dropping by one as the row fills. Writing the counts in order gives "+facts.join(" × ")+" = <b>"+p+"</b> different orders.",
     {n:n});
 }, ["How many choices are there for the first spot? After one book is placed, how many remain for the second?", "Keep going spot by spot until the row is full, then combine the counts."]);
-E("u9-bridge-tree", 9, ["9.1"], 2, "gen", function(){
+// LEVEL AUDIT 2026-11-25: retagged 2 to 1 (dealt item is a two-stage tree count, at par with u9-counting-organizers). See Level-Audit-Math-3200-2026-11-25.md.
+// LEVELBASIS: u9-bridge-tree=one cued step
+E("u9-bridge-tree", 9, ["9.1"], 1, "gen", function(){
   var s=ri(3,5), N=s*2;
   var d3=(s*s===s*3)?(2*s+2):(s*s);
   var key={t:String(N), fb:"Yes. The tree has "+s+" branches for the spinner, and each one splits into 2 for the coin, giving "+s+" × 2 = "+N+" combined outcomes."};
@@ -1943,7 +2075,9 @@ E("u9-bridge-tree", 9, ["9.1"], 2, "gen", function(){
     "The tree begins with "+s+" branches, one for each section of the spinner. From the end of each spinner branch, the coin adds 2 branches, heads and tails, so each spinner outcome leads to 2 combined outcomes. In all there are "+s+" × 2 = <b>"+N+"</b> combined outcomes.",
     {s:s});
 }, ["How many branches does the tree start with, one for each spinner section?", "From each spinner branch, how many coin branches grow?"]);
-E("u9-bridge-places", 9, ["9.1"], 2, "gen", function(){
+// LEVEL AUDIT 2026-11-25: retagged 2 to 1 (dealt item is a direct permutation count, at par with u9-perm-basic). See Level-Audit-Math-3200-2026-11-25.md.
+// LEVELBASIS: u9-bridge-places=one cued step
+E("u9-bridge-places", 9, ["9.1"], 1, "gen", function(){
   var r=ri(5,8), N=r*(r-1)*(r-2);
   return numq("A race has "+r+" runners. In how many different ways can first place, second place and third place be filled?",
     N, 0,

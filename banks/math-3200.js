@@ -1359,8 +1359,9 @@ E("u2-full-equation",2,["4.23","4.24"],2,"gen",function(){
     correct,dis,solText,
     {pattern:pattern,refl:refl,A:A,S:S,h:h,k:k});
 });
-// LEVELBASIS: u2-trans-zeros=path test
-E("u2-trans-zeros",2,["4.21","4.23"],3,"gen",function(){
+// LEVEL AUDIT 2026-11-30: retagged 3 to 2 (as delivered the item is the taught mapping rule applied to two intercepts; the guide Focus for 4.21 names the mapping rule as the method). See Level-3-Review-Math-3200-2026-11-30.md.
+// LEVELBASIS: u2-trans-zeros=taught procedure, multi-step (mapping rule)
+E("u2-trans-zeros",2,["4.21","4.23"],2,"gen",function(){
   var B=pick([[2,1],[3,1],[1,2],[1,3]]);
   var p=B[0],q=B[1];
   var u1=pick([-3,-2,-1,1,2,3]),u2=pick([-3,-2,-1,1,2,3]);
@@ -1451,8 +1452,9 @@ E("u2-refl-equation",2,["4.41","4.42","4.43","4.44"],1,"gen",function(){
   q.figure=fnPlotSVG(fn,txr[0],txr[1],tw[0],tw[1],{gx:1,gy:tw[2],labelX:true,labelY:true});
   return q;
 });
-// LEVELBASIS: u2-refl-yx=judgement test
-E("u2-refl-yx",2,["4.46","4.47"],3,"var",varset([
+// LEVEL AUDIT 2026-11-30: retagged 3 to 2 (as delivered the variants recognize or apply in one step the reflection generalization that 4.47 names; no variant clears a boundary test). See Level-3-Review-Math-3200-2026-11-30.md.
+// LEVELBASIS: u2-refl-yx=recognition of the taught reflection generalization (4.47)
+E("u2-refl-yx",2,["4.46","4.47"],2,"var",varset([
   function(){return mcq("The graph of a function \\(f\\) is reflected in the line \\(y = x\\). The image graph does <b>not</b> pass the vertical line test. What must be true of \\(f\\)?",
     "\\(f\\) is not one-to-one",
     ["\\(f\\) is not a function","The inverse of \\(f\\) is a function","\\(f\\) does not pass the vertical line test"],
@@ -1829,6 +1831,7 @@ E("u3-domain-from-quadratic-cr",3,["4.9"],2,"gen",function(){
   qq.figure=fnPlotSVG(fn3,p-2,q+2,Math.floor(vy)-2,Math.ceil(fy)+2,{gx:1,gy:(fy-vy>24?2:1),labelX:true,labelY:true,points:[[p,0],[q,0]]});
   return qq;
 });
+// LEVEL AUDIT 2026-11-30: re-judged as delivered; holds at Level 3 (path test: the domain endpoints must be recognized as the zeros of f and f rebuilt before any evaluation; 4.12 names sketching and explaining strategies, not this construction). See Level-3-Review-Math-3200-2026-11-30.md.
 // LEVELBASIS: u3-recover-coefficient-cr=path test
 E("u3-recover-coefficient-cr",3,["4.12"],3,"gen",function(){
   var p=ri(-5,1), q=p+ri(3,7);
@@ -1944,6 +1947,7 @@ E("u3-sqrtf-multistep-cr",3,["4.12"],2,"var",varset([
   }
 ]));
 
+// LEVEL AUDIT 2026-11-30: re-judged as delivered; holds at Level 3 (judgement test, production form: the student states which candidate fails and explains why with reference to the two graphs; 4.26 names graphical approximate solution, not this explanation). See Level-3-Review-Math-3200-2026-11-30.md.
 // LEVELBASIS: u3-radical-equation-critique-cr=judgement test
 E("u3-radical-equation-critique-cr",3,["4.26"],3,"var",varset([
   function(){
@@ -2688,8 +2692,9 @@ E("u4-solve-equation-approx", 4, ["7.35"], 2, "gen", function () {
 });
 
 /* ---- 7.37: identify and correct errors in a worked solution ---- */
-// LEVELBASIS: u4-error-analysis=judgement test
-E("u4-error-analysis", 4, ["7.37"], 3, "var", varset([
+// LEVEL AUDIT 2026-11-30: retagged 3 to 2 (7.37 names this performance, identify errors in a solution for a trigonometric equation; as delivered each variant plants one canonical flaw and the diagnosis is selected, not produced). See Level-3-Review-Math-3200-2026-11-30.md.
+// LEVELBASIS: u4-error-analysis=indicator-named taught performance (7.37), recognition form
+E("u4-error-analysis", 4, ["7.37"], 2, "var", varset([
   function () {
     return mcq("A student solves the equation \\(\\sin\\theta = \\frac{1}{2}\\) for \\(0 \\le \\theta < 2\\pi\\) and writes only \\(\\theta = \\frac{\\pi}{6}\\). What is the error in this solution?",
       "The solution \\(\\theta = \\frac{5\\pi}{6}\\) in Quadrant II was missed",
@@ -2971,6 +2976,7 @@ function u4solsOf(kind, v) { /* every special degree in [0, 360) whose ratio val
    deal time, so a dealt pair is a sine, cosine or tangent pair
    uniquely, or genuinely impossible; the ambiguous pair {0, pi},
    which is both a sine and a tangent solution set, can never deal. */
+// LEVEL AUDIT 2026-11-30: re-judged as delivered; holds at Level 3 (path test: the equation must be reverse-constructed from its solution set and each unchosen ratio ruled out in writing; built under the card in the Route 2 pilot, November 29, 2026, and the dealt item confirms the build standard). See Level-3-Review-Math-3200-2026-11-30.md.
 // LEVELBASIS: u4-equation-from-solutions=path test
 E("u4-equation-from-solutions", 4, ["7.34", "7.16"], 3, "gen", function () {
   function partner(kind, a) { if (kind === "sin") return (180 - a + 360) % 360; if (kind === "cos") return (360 - a) % 360; return (a + 180) % 360; }
@@ -3015,6 +3021,7 @@ E("u4-equation-from-solutions", 4, ["7.34", "7.16"], 3, "gen", function () {
    the structure of the answer (isolated endpoint values, every k,
    no k, or the exterior of the ratio's range), never just the
    numbers. Endpoint inclusion is load-bearing in several cases. */
+// LEVEL AUDIT 2026-11-30: re-judged as delivered; holds at Level 3 (judgement test: the student characterizes every k giving the stated solution count over a dealt domain and must account for the whole range in writing; built under the card in the Route 2 pilot, November 29, 2026). See Level-3-Review-Math-3200-2026-11-30.md.
 // LEVELBASIS: u4-exactly-one-solution=judgement test
 E("u4-exactly-one-solution", 4, ["7.34", "7.16"], 3, "gen", function () {
   var CASES = [
@@ -3072,6 +3079,7 @@ E("u4-exactly-one-solution", 4, ["7.34", "7.16"], 3, "gen", function () {
    domain, inverted conversion, wrong quadrant value, dividing by x
    instead of r): here every error is created by the restricted
    domain stated in the question. */
+// LEVEL AUDIT 2026-11-30: re-judged as delivered; holds at Level 3 (constraint test: the stated domain, not the default one, decides the answer, and roughly 29 percent of deals are fully correct control work, so an error cannot be assumed; not the standard form of 7.37's named performance. Built under the card in the Route 2 pilot, November 29, 2026). See Level-3-Review-Math-3200-2026-11-30.md.
 // LEVELBASIS: u4-domain-check-solution=constraint test
 E("u4-domain-check-solution", 4, ["7.37", "7.34"], 3, "gen", function () {
   var cls = pick(["both-out", "both-out", "one-out", "one-out", "missed", "control", "control"]);
@@ -3136,6 +3144,7 @@ E("u4-domain-check-solution", 4, ["7.37", "7.34"], 3, "gen", function () {
    at least two surviving pairs and at least one permitted angle
    eliminated only by the radius condition (whole number, or a
    multiple of the dealt step) on every deal. */
+// LEVEL AUDIT 2026-11-30: re-judged as delivered; holds at Level 3 (constraint test: every admissible pair must be enumerated under the radius condition and completeness argued in writing; built under the card in the Route 2 pilot, November 29, 2026). See Level-3-Review-Math-3200-2026-11-30.md.
 // LEVELBASIS: u4-sector-all-pairs=constraint test
 E("u4-sector-all-pairs", 4, ["7.9"], 3, "gen", function () {
   var m = 6, anum = 14, aden = 1, step = 1, jmax = 6, pairs = [], elim = [], tries = 0;
@@ -4772,8 +4781,9 @@ E("u6-exact-values", 6, ["7.45"], 2, "gen", function () {
 });
 
 /* ---- 7.37: identify the error in a worked solution ---- */
-// LEVELBASIS: u6-error-analysis=judgement test
-E("u6-error-analysis", 6, ["7.37"], 3, "gen", function () {
+// LEVEL AUDIT 2026-11-30: retagged 3 to 2 (7.37 names this performance, identify errors in a solution for a trigonometric equation; as delivered the dominant deals repeat the one canonical flaw, dividing by a factor that can be zero, and the diagnosis is selected from a menu). See Level-3-Review-Math-3200-2026-11-30.md.
+// LEVELBASIS: u6-error-analysis=indicator-named taught performance (7.37), recognition form
+E("u6-error-analysis", 6, ["7.37"], 2, "gen", function () {
   var v = pick(["\\theta", "\\theta", "x"]);
   var rad = Math.random() < 0.5;
   var fam = pick(["divide", "divide", "cancelTan", "recip", "dblCancel", "tanPeriod"]);
@@ -4882,6 +4892,7 @@ function u6proofChainCR(idStr, forms, bad, expl, proofLead, proofForms) {
     "(a) The first invalid step is <b>Step " + bad + "</b>. (b) " + expl + " (c) A valid proof: " + proofLead + proof + "<b>Marking points (4 marks):</b> 1 mark for stating Step " + bad + ". 1 mark for the explanation in (b). 2 marks for a valid proof in (c): any correct sequence of steps that starts from one side of the identity and reaches the other side using only valid identities and algebra.",
     { bad: bad });
 }
+// LEVEL AUDIT 2026-11-30: re-judged as delivered; holds at Level 3 (judgement test under the delivered-item clause: the options are bare step numbers with no content to recognize, so each step of the unfamiliar proof must be verified to locate the first invalid one). See Level-3-Review-Math-3200-2026-11-30.md.
 // LEVELBASIS: u6-proof-invalid-step=judgement test
 E("u6-proof-invalid-step", 6, ["7.43"], 3, "var", varset([
   function () { return u6proofChain("\\frac{1 - \\cos 2\\theta}{\\sin 2\\theta} = \\tan\\theta",
@@ -4922,6 +4933,7 @@ E("u6-proof-invalid-step", 6, ["7.43"], 3, "var", varset([
     "Step 1 expands the square incorrectly: the expansion of \\((\\sin\\theta + \\cos\\theta)^2\\) includes the cross term \\(2\\sin\\theta\\cos\\theta\\), which was omitted."); }
 ]));
 
+// LEVEL AUDIT 2026-11-30: re-judged as delivered; holds at Level 3 (judgement test, production form: state the first invalid step, explain why it fails, and supply a valid proof). See Level-3-Review-Math-3200-2026-11-30.md.
 // LEVELBASIS: u6-proof-invalid-step-cr=judgement test
 E("u6-proof-invalid-step-cr", 6, ["7.43"], 3, "var", varset([
   function () { return u6proofChainCR("\\frac{1 - \\cos 2\\theta}{\\sin 2\\theta} = \\tan\\theta",
@@ -4987,8 +4999,9 @@ E("u6-proof-invalid-step-cr", 6, ["7.43"], 3, "var", varset([
 ]));
 
 /* ---- 7.46: why a numerical check cannot prove an identity ---- */
-// LEVELBASIS: u6-why-insufficient=judgement test
-E("u6-why-insufficient", 6, ["7.46"], 3, "gen", function () {
+// LEVEL AUDIT 2026-11-30: retagged 3 to 2 (7.46 names this explanation itself; as delivered in MC form the key is the taught explanation stated verbatim in every deal, selectable by eliminating three defective alternatives). See Level-3-Review-Math-3200-2026-11-30.md.
+// LEVELBASIS: u6-why-insufficient=indicator-named explanation (7.46)
+E("u6-why-insufficient", 6, ["7.46"], 2, "gen", function () {
   var v = pick(["\\theta", "\\theta", "x"]);
   var rad = Math.random() < 0.5;
   var REL = pick([
@@ -5048,8 +5061,9 @@ E("u6-lost-solutions-cr",6,["7.37"],2,"var",varset([
       {sc:"tansq"});
   }
 ]));
-// LEVELBASIS: u6-coincidence-check-cr=judgement test
-E("u6-coincidence-check-cr",6,["7.42","7.46"],3,"var",varset([
+// LEVEL AUDIT 2026-11-30: retagged 3 to 2, Mixed (the written form, producing a counterexample, holds; the MC form recognizes the principle named by 7.46, the key being the only non-fallacious option). See Level-3-Review-Math-3200-2026-11-30.md.
+// LEVELBASIS: u6-coincidence-check-cr=recognition test in MC form; counterexample production in written form
+E("u6-coincidence-check-cr",6,["7.42","7.46"],2,"var",varset([
   function(){
     return mcq("To check the claim \\(\\sin 2x = 2\\sin x\\), a student substitutes \\(x = 0\\) and finds that both sides equal 0. What is the correct conclusion?",
       "The claim is false: at \\(x = \\frac{\\pi}{2}\\) the left side is 0 and the right side is 2",
@@ -5318,6 +5332,7 @@ function u6pfSC() {
 }
 
 /* ---- 7.43: prove an identity with one strategic step (CR) ---- */
+// LEVEL AUDIT 2026-11-30: re-judged as delivered; holds at Level 3 (path test: the opening move, rewriting the constant through the Pythagorean identity or multiplying by the conjugate, is not cued and must be found; contrast u6-proof-direct at Level 2, whose routes are forced). See Level-3-Review-Math-3200-2026-11-30.md.
 // LEVELBASIS: u6-proof-strategy=path test
 E("u6-proof-strategy", 6, ["7.43"], 3, "var", varset([
   function () { return u6pfSA(); },
@@ -6822,8 +6837,9 @@ E("u8-model-log",8,["4.30"],2,"var",varset([
   }
 ]));
 
-// LEVELBASIS: u8-extraneous=judgement test
-E("u8-extraneous",8,["4.33"],3,"gen",function(){
+// LEVEL AUDIT 2026-11-30: retagged 3 to 2 (4.33 names this explanation itself, why a value obtained in solving a logarithmic equation may be extraneous; as delivered every variant turns on the one taught domain check, with the explanation recognized in the options). See Level-3-Review-Math-3200-2026-11-30.md.
+// LEVELBASIS: u8-extraneous=indicator-named explanation (4.33)
+E("u8-extraneous",8,["4.33"],2,"gen",function(){
   var T = pick(u8tuples());
   var arg2 = T.fam === "minus" ? "(x - " + T.a + ")" : "(x + " + T.a + ")";
   var eqStr = u8L(T.b, "x") + " + " + u8L(T.b, arg2) + " = " + T.k;
@@ -7406,9 +7422,10 @@ E("u9-fcp-apply",9,["9.3"],1,"gen",function(){
     {mode:mode});
 });
 
-/* ---------- 9.2: why choices multiply rather than add (L3, var) ---------- */
-// LEVELBASIS: u9-why-multiply=judgement test
-E("u9-why-multiply",9,["9.2"],3,"var",varset([
+/* ---------- 9.2: why choices multiply rather than add (L2, var; retagged November 30, 2026) ---------- */
+// LEVEL AUDIT 2026-11-30: retagged 3 to 2 (9.2 names this explanation itself, why the total number of choices is found by multiplying rather than adding; as delivered the key is that taught explanation recognized among slogans). See Level-3-Review-Math-3200-2026-11-30.md.
+// LEVELBASIS: u9-why-multiply=indicator-named explanation (9.2)
+E("u9-why-multiply",9,["9.2"],2,"var",varset([
   function(){
     return mcq("A diner offers 4 soups and 3 main dishes. Why is the number of soup-and-main pairs found by multiplying, \\(4 \\times 3\\), rather than by adding, \\(4 + 3\\)?",
       "Each of the 4 soups can be paired with each of the 3 mains, forming 4 equal groups of 3 pairs",
@@ -7847,9 +7864,10 @@ E("u9-comb-solve",9,["9.14","9.15"],2,"gen",function(){
     {n:n5,r:r5,mode:mode});
 });
 
-/* ---------- 9.7, 9.13: why n must be at least r (L3, var) ---------- */
-// LEVELBASIS: u9-why-n-ge-r=judgement test
-E("u9-why-n-ge-r",9,["9.7","9.13"],3,"var",varset([
+/* ---------- 9.7, 9.13: why n must be at least r (L2, var; retagged November 30, 2026) ---------- */
+// LEVEL AUDIT 2026-11-30: retagged 3 to 2 (9.7 and 9.13 name this explanation itself, why n must be greater than or equal to r; as delivered the two variants recognize the taught boundary facts). See Level-3-Review-Math-3200-2026-11-30.md.
+// LEVELBASIS: u9-why-n-ge-r=indicator-named explanation (9.7, 9.13)
+E("u9-why-n-ge-r",9,["9.7","9.13"],2,"var",varset([
   function(){
     return mcq("Why must \\(n \\ge r\\) in the notation \\("+u9permS("n","r")+"\\)?",
       "A permutation arranges \\(r\\) distinct elements drawn from a set of \\(n\\), and a set cannot supply more distinct elements than it has",
@@ -9042,8 +9060,9 @@ E("u3-pk-verify-roots",3,["4.9"],1,"gen",function(){
     "Substitute into the original equation: \\[ \\begin{aligned} \\sqrt{"+s+u4sgn(bb2)+"} &= \\sqrt{"+(kk*kk)+"} \\\\ &= "+kk+" \\end{aligned} \\] The left side gives <b>"+kk+"</b>. The right side at \\(x = "+s+"\\) is \\("+s+" - "+cc+" = "+(-kk)+"\\), which is different, so this substitution shows \\(x = "+s+"\\) is not a root.",
     {c:cc,s:s,r:r2,shape:shape});
 });
-// LEVELBASIS: u3-pk-extraneous-why=judgement test
-E("u3-pk-extraneous-why",3,["4.9"],3,"gen",function(){
+// LEVEL AUDIT 2026-11-30: retagged 3 to 2, Mixed (the why variants hand over the unit's standard explanation as an option and the diagnosis is one sign check; the which-value variants are substitution checks). See Level-3-Review-Math-3200-2026-11-30.md.
+// LEVELBASIS: u3-pk-extraneous-why=recognition test; one sign check and substitution
+E("u3-pk-extraneous-why",3,["4.9"],2,"gen",function(){
   var c=ri(2,8),k=ri(1,4),s=c-k,r=2*c+1-s,b=c*c-r*s;
   var eq="\\sqrt{x"+u4sgn(b)+"} = x - "+c;
   var shape=pick(["why","why","step","which"]);
@@ -10203,4 +10222,4 @@ window.__BANK_BIMODAL={"u1-constant-leading":"b","u1-divide-quotient":"b","u1-di
    the entry's level under the adopted criteria card, shown in
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
-window.__BANK_LEVELBASIS={"u1-constant-leading":"direct recall","u1-divide-quotient":"taught procedure, multi-step","u1-divide-result":"taught procedure, multi-step","u1-end-behaviour":"direct recall","u1-equation-from-graph":"indicator-named taught procedure","u1-error-synthetic":"taught procedure, multi-step","u1-find-coefficient":"taught procedure, multi-step","u1-identify-polynomial":"direct recall","u1-largest-zero-cr":"taught procedure, multi-step","u1-modelling":"taught procedure, multi-step","u1-multiplicity-graph":"one cued step","u1-multiplicity-statements":"taught procedure, multi-step","u1-pk-discriminant-k":"taught procedure, multi-step","u1-pk-factor-common":"one cued step","u1-pk-factor-nonmonic":"taught procedure, multi-step","u1-pk-factor-test":"one cued step","u1-pk-factor-trinomial":"one cued step","u1-pk-solve-strategies":"taught procedure, multi-step","u1-remainder-point":"one cued step","u1-remainder-value":"one cued step","u1-sketch-features":"taught procedure, multi-step","u1-synthetic-relation":"recognition test","u1-tableau-step-cr":"one cued step","u1-which-factor":"taught procedure, multi-step","u1-zeros-from-factors":"one cued step","u1-zeros-roots-intercepts":"direct recall","u2-find-stretch-cr":"taught procedure, multi-step","u2-full-equation":"taught procedure, multi-step","u2-inv-domran":"direct recall","u2-inv-equation":"taught procedure, multi-step","u2-inv-figure":"taught procedure, multi-step","u2-inv-restrict":"taught procedure, multi-step","u2-inv-which":"direct recall","u2-inverse-points-cr":"taught procedure, multi-step","u2-pk-complete-square":"taught procedure, multi-step","u2-pk-npv-basic":"one cued step","u2-pk-npv-quadratic":"taught procedure, multi-step","u2-pk-vertex-read":"direct recall","u2-pk-vertex-standard":"taught procedure, multi-step","u2-refl-equation":"one cued step","u2-refl-point":"one cued step","u2-refl-yx":"judgement test","u2-reflection-equation-cr":"taught procedure, multi-step","u2-stretch-equation":"one cued step","u2-stretch-identify":"direct recall","u2-stretch-point":"one cued step","u2-trans-describe":"direct recall","u2-trans-equation":"one cued step","u2-trans-point":"one cued step","u2-trans-zeros":"path test","u3-add-graphical-solve-mc":"taught procedure, multi-step","u3-add-sqrtx-point-sets":"taught procedure, multi-step","u3-compare-domains":"taught procedure, multi-step","u3-domain-from-quadratic-cr":"taught procedure, multi-step","u3-evaluate-transformed-cr":"taught procedure, multi-step","u3-graphical-solve":"taught procedure, multi-step","u3-intercept-solution":"taught procedure, multi-step","u3-intercept-statement":"direct recall","u3-pk-defined-values":"one cued step","u3-pk-extraneous-why":"judgement test","u3-pk-solve-radical":"taught procedure, multi-step","u3-pk-verify-roots":"one cued step","u3-pk-which-is-solution":"one cued step","u3-radical-equation-critique-cr":"judgement test","u3-recover-coefficient-cr":"path test","u3-recover-f-value":"one cued step","u3-shift-from-intercept-cr":"taught procedure, multi-step","u3-sqrtf-evaluate":"taught procedure, multi-step","u3-sqrtf-multistep-cr":"taught procedure, multi-step","u3-sqrtx-table":"one cued step","u3-start-point":"direct recall","u3-transform-domain-range":"direct recall","u3-two-methods":"recognition test","u4-angle-from-ratio":"recognition test","u4-angle-measures-cr":"taught procedure, multi-step","u4-approx-ratio":"one cued step","u4-arc-compare":"taught procedure, multi-step","u4-arc-length":"one cued step","u4-circle-equation":"direct recall","u4-circle-point-reasoning":"taught procedure, multi-step","u4-coterminal":"one cued step","u4-deg-to-rad":"one cued step","u4-domain-check-solution":"constraint test","u4-equation-from-solutions":"path test","u4-error-analysis":"judgement test","u4-exact-special":"direct recall","u4-exactly-one-solution":"judgement test","u4-nr-exact-code":"taught procedure, multi-step","u4-one-radian":"direct recall","u4-other-ratios":"taught procedure, multi-step","u4-pk-exact-values":"taught procedure, multi-step","u4-pk-point-distance":"one cued step","u4-pk-point-ratios":"taught procedure, multi-step","u4-pk-read-sketch":"direct recall","u4-pk-same-reference":"direct recall","u4-pk-solve-equation":"taught procedure, multi-step","u4-point-ratios-angle":"taught procedure, multi-step","u4-rad-to-deg":"one cued step","u4-ratio-problem":"taught procedure, multi-step","u4-repair-solution-cr":"recognition test","u4-sector-all-pairs":"constraint test","u4-sketch-standard-position":"direct recall","u4-solve-equation-approx":"taught procedure, multi-step","u4-solve-equation-exact":"taught procedure, multi-step","u5-amplitude-a":"direct recall","u5-base-graph":"direct recall","u5-characteristics":"direct recall","u5-eq-from-graph":"taught procedure, multi-step","u5-equation-evaluate-cr":"taught procedure, multi-step","u5-first-maximum-cr":"taught procedure, multi-step","u5-general-solution":"taught procedure, multi-step","u5-graph-problem":"taught procedure, multi-step","u5-key-points":"one cued step","u5-model-build":"taught procedure, multi-step","u5-model-conditions":"taught procedure, multi-step","u5-period-b":"one cued step","u5-phase-h":"direct recall","u5-pk-complex-fraction":"one cued step","u5-pk-effect-of-a":"direct recall","u5-pk-lcd-choose":"one cued step","u5-pk-simplify-basic":"one cued step","u5-pk-translations":"direct recall","u5-shift-k":"one cued step","u5-solve-set":"taught procedure, multi-step","u5-tan-asymptote-cr":"one cued step","u5-tan-features":"taught procedure, multi-step","u5-tan-graph":"direct recall","u5-which-solution":"shortcut test","u6-approx-solutions":"one cued step","u6-coincidence-check-cr":"judgement test","u6-error-analysis":"judgement test","u6-exact-values":"taught procedure, multi-step","u6-graphical-validity":"recognition test","u6-identity-or-equation":"recognition test","u6-lost-solutions-cr":"recognition test","u6-nonpermissible-basic":"direct recall","u6-nonpermissible-identity":"taught procedure, multi-step","u6-nr-exact-code":"taught procedure, multi-step","u6-nr-matching":"taught procedure, multi-step","u6-numeric-verify":"one cued step","u6-pk-add-subtract":"taught procedure, multi-step","u6-pk-divide":"taught procedure, multi-step","u6-pk-multiply":"taught procedure, multi-step","u6-pk-sign-statements":"direct recall","u6-pk-simplify-trinomial":"taught procedure, multi-step","u6-proof-direct":"taught procedure, multi-step","u6-proof-invalid-step":"judgement test","u6-proof-invalid-step-cr":"judgement test","u6-proof-next-step":"recognition test","u6-proof-strategy":"path test","u6-simplify-expression":"taught procedure, multi-step","u6-solve-double-angle":"taught procedure, multi-step","u6-solve-identity-sub":"taught procedure, multi-step","u6-solve-quadratic":"taught procedure, multi-step","u6-verify-solution":"shortcut test","u6-why-insufficient":"judgement test","u7-characteristics":"direct recall","u7-common-base-linear":"taught procedure, multi-step","u7-common-base-radical":"taught procedure, multi-step","u7-compare-models":"taught procedure, multi-step","u7-compound-amount":"one cued step","u7-compound-setup":"one cued step","u7-graph-point-value-cr":"taught procedure, multi-step","u7-growth-decay-amount":"one cued step","u7-growth-decay-time":"recognition test","u7-identify-growth-decay":"direct recall","u7-model-equation":"recognition test","u7-model-from-data":"taught procedure, multi-step","u7-pk-laws-integral":"taught procedure, multi-step","u7-pk-laws-rational":"taught procedure, multi-step","u7-pk-negative-exp":"one cued step","u7-pk-recip-features":"taught procedure, multi-step","u7-pk-reciprocal-values":"one cued step","u7-sketch-key-points":"direct recall","u7-solve-nocommon-base":"taught procedure, multi-step","u7-traits-match-cr":"taught procedure, multi-step","u7-transformed-graph":"direct recall","u7-wcr-log-time":"taught procedure, multi-step","u8-add-exact-log-value":"taught procedure, multi-step","u8-convert-form":"direct recall","u8-estimate-approx":"one cued step","u8-exact-value":"direct recall","u8-extraneous":"judgement test","u8-finance-periods":"taught procedure, multi-step","u8-growth-time":"recognition test","u8-inverse-graph":"direct recall","u8-laws-equivalent":"taught procedure, multi-step","u8-laws-error":"taught procedure, multi-step","u8-laws-illustrate":"direct recall","u8-log-scales":"one cued step","u8-model-log":"taught procedure, multi-step","u8-pk-evaluate-exp":"one cued step","u8-pk-product-law":"one cued step","u8-pk-rational-exp":"one cued step","u8-pk-rational-pattern":"recognition test","u8-pk-sqrt-eval":"one cued step","u8-sketch-log":"direct recall","u8-solve-exp-logs":"taught procedure, multi-step","u8-solve-log-eq":"taught procedure, multi-step","u8-transformed-log":"taught procedure, multi-step","u8-transformed-log-features":"direct recall","u8-wcr-laws-evaluate":"taught procedure, multi-step","u8-wcr-log-difference":"taught procedure, multi-step","u9-binomial-expand":"taught procedure, multi-step","u9-binomial-term":"taught procedure, multi-step","u9-bridge-codes":"one cued step","u9-bridge-lineup":"one cued step","u9-bridge-places":"one cued step","u9-bridge-tree":"one cued step","u9-comb-basic":"one cued step","u9-comb-solve":"formula inversion","u9-comb-symmetry-solve":"one cued step","u9-comb-two-group":"taught procedure, multi-step","u9-counting-organizers":"direct recall","u9-factorial-notation":"direct recall","u9-fcp-apply":"one cued step","u9-fcp-meal-mc":"one cued step","u9-identical-elements":"one cued step","u9-not-adjacent-cr":"taught procedure, multi-step","u9-pascal-next-row":"one cued step","u9-pathways":"taught procedure, multi-step","u9-pathways-context":"taught procedure, multi-step","u9-patterns-coefficients":"taught procedure, multi-step","u9-perm-basic":"one cued step","u9-perm-constraints":"taught procedure, multi-step","u9-perm-or-comb":"taught procedure, multi-step","u9-perm-solve":"taught procedure, multi-step","u9-pk-binom-expand":"taught procedure, multi-step","u9-pk-binomial-expand":"taught procedure, multi-step","u9-pk-monomial-expand":"direct recall","u9-two-group-cr":"taught procedure, multi-step","u9-why-multiply":"judgement test","u9-why-n-ge-r":"judgement test","u9-word-arrange-mc":"one cued step"};
+window.__BANK_LEVELBASIS={"u1-constant-leading":"direct recall","u1-divide-quotient":"taught procedure, multi-step","u1-divide-result":"taught procedure, multi-step","u1-end-behaviour":"direct recall","u1-equation-from-graph":"indicator-named taught procedure","u1-error-synthetic":"taught procedure, multi-step","u1-find-coefficient":"taught procedure, multi-step","u1-identify-polynomial":"direct recall","u1-largest-zero-cr":"taught procedure, multi-step","u1-modelling":"taught procedure, multi-step","u1-multiplicity-graph":"one cued step","u1-multiplicity-statements":"taught procedure, multi-step","u1-pk-discriminant-k":"taught procedure, multi-step","u1-pk-factor-common":"one cued step","u1-pk-factor-nonmonic":"taught procedure, multi-step","u1-pk-factor-test":"one cued step","u1-pk-factor-trinomial":"one cued step","u1-pk-solve-strategies":"taught procedure, multi-step","u1-remainder-point":"one cued step","u1-remainder-value":"one cued step","u1-sketch-features":"taught procedure, multi-step","u1-synthetic-relation":"recognition test","u1-tableau-step-cr":"one cued step","u1-which-factor":"taught procedure, multi-step","u1-zeros-from-factors":"one cued step","u1-zeros-roots-intercepts":"direct recall","u2-find-stretch-cr":"taught procedure, multi-step","u2-full-equation":"taught procedure, multi-step","u2-inv-domran":"direct recall","u2-inv-equation":"taught procedure, multi-step","u2-inv-figure":"taught procedure, multi-step","u2-inv-restrict":"taught procedure, multi-step","u2-inv-which":"direct recall","u2-inverse-points-cr":"taught procedure, multi-step","u2-pk-complete-square":"taught procedure, multi-step","u2-pk-npv-basic":"one cued step","u2-pk-npv-quadratic":"taught procedure, multi-step","u2-pk-vertex-read":"direct recall","u2-pk-vertex-standard":"taught procedure, multi-step","u2-refl-equation":"one cued step","u2-refl-point":"one cued step","u2-refl-yx":"recognition of the taught reflection generalization (4.47)","u2-reflection-equation-cr":"taught procedure, multi-step","u2-stretch-equation":"one cued step","u2-stretch-identify":"direct recall","u2-stretch-point":"one cued step","u2-trans-describe":"direct recall","u2-trans-equation":"one cued step","u2-trans-point":"one cued step","u2-trans-zeros":"taught procedure, multi-step (mapping rule)","u3-add-graphical-solve-mc":"taught procedure, multi-step","u3-add-sqrtx-point-sets":"taught procedure, multi-step","u3-compare-domains":"taught procedure, multi-step","u3-domain-from-quadratic-cr":"taught procedure, multi-step","u3-evaluate-transformed-cr":"taught procedure, multi-step","u3-graphical-solve":"taught procedure, multi-step","u3-intercept-solution":"taught procedure, multi-step","u3-intercept-statement":"direct recall","u3-pk-defined-values":"one cued step","u3-pk-extraneous-why":"recognition test; one sign check and substitution","u3-pk-solve-radical":"taught procedure, multi-step","u3-pk-verify-roots":"one cued step","u3-pk-which-is-solution":"one cued step","u3-radical-equation-critique-cr":"judgement test","u3-recover-coefficient-cr":"path test","u3-recover-f-value":"one cued step","u3-shift-from-intercept-cr":"taught procedure, multi-step","u3-sqrtf-evaluate":"taught procedure, multi-step","u3-sqrtf-multistep-cr":"taught procedure, multi-step","u3-sqrtx-table":"one cued step","u3-start-point":"direct recall","u3-transform-domain-range":"direct recall","u3-two-methods":"recognition test","u4-angle-from-ratio":"recognition test","u4-angle-measures-cr":"taught procedure, multi-step","u4-approx-ratio":"one cued step","u4-arc-compare":"taught procedure, multi-step","u4-arc-length":"one cued step","u4-circle-equation":"direct recall","u4-circle-point-reasoning":"taught procedure, multi-step","u4-coterminal":"one cued step","u4-deg-to-rad":"one cued step","u4-domain-check-solution":"constraint test","u4-equation-from-solutions":"path test","u4-error-analysis":"indicator-named taught performance (7.37), recognition form","u4-exact-special":"direct recall","u4-exactly-one-solution":"judgement test","u4-nr-exact-code":"taught procedure, multi-step","u4-one-radian":"direct recall","u4-other-ratios":"taught procedure, multi-step","u4-pk-exact-values":"taught procedure, multi-step","u4-pk-point-distance":"one cued step","u4-pk-point-ratios":"taught procedure, multi-step","u4-pk-read-sketch":"direct recall","u4-pk-same-reference":"direct recall","u4-pk-solve-equation":"taught procedure, multi-step","u4-point-ratios-angle":"taught procedure, multi-step","u4-rad-to-deg":"one cued step","u4-ratio-problem":"taught procedure, multi-step","u4-repair-solution-cr":"recognition test","u4-sector-all-pairs":"constraint test","u4-sketch-standard-position":"direct recall","u4-solve-equation-approx":"taught procedure, multi-step","u4-solve-equation-exact":"taught procedure, multi-step","u5-amplitude-a":"direct recall","u5-base-graph":"direct recall","u5-characteristics":"direct recall","u5-eq-from-graph":"taught procedure, multi-step","u5-equation-evaluate-cr":"taught procedure, multi-step","u5-first-maximum-cr":"taught procedure, multi-step","u5-general-solution":"taught procedure, multi-step","u5-graph-problem":"taught procedure, multi-step","u5-key-points":"one cued step","u5-model-build":"taught procedure, multi-step","u5-model-conditions":"taught procedure, multi-step","u5-period-b":"one cued step","u5-phase-h":"direct recall","u5-pk-complex-fraction":"one cued step","u5-pk-effect-of-a":"direct recall","u5-pk-lcd-choose":"one cued step","u5-pk-simplify-basic":"one cued step","u5-pk-translations":"direct recall","u5-shift-k":"one cued step","u5-solve-set":"taught procedure, multi-step","u5-tan-asymptote-cr":"one cued step","u5-tan-features":"taught procedure, multi-step","u5-tan-graph":"direct recall","u5-which-solution":"shortcut test","u6-approx-solutions":"one cued step","u6-coincidence-check-cr":"recognition test in MC form; counterexample production in written form","u6-error-analysis":"indicator-named taught performance (7.37), recognition form","u6-exact-values":"taught procedure, multi-step","u6-graphical-validity":"recognition test","u6-identity-or-equation":"recognition test","u6-lost-solutions-cr":"recognition test","u6-nonpermissible-basic":"direct recall","u6-nonpermissible-identity":"taught procedure, multi-step","u6-nr-exact-code":"taught procedure, multi-step","u6-nr-matching":"taught procedure, multi-step","u6-numeric-verify":"one cued step","u6-pk-add-subtract":"taught procedure, multi-step","u6-pk-divide":"taught procedure, multi-step","u6-pk-multiply":"taught procedure, multi-step","u6-pk-sign-statements":"direct recall","u6-pk-simplify-trinomial":"taught procedure, multi-step","u6-proof-direct":"taught procedure, multi-step","u6-proof-invalid-step":"judgement test","u6-proof-invalid-step-cr":"judgement test","u6-proof-next-step":"recognition test","u6-proof-strategy":"path test","u6-simplify-expression":"taught procedure, multi-step","u6-solve-double-angle":"taught procedure, multi-step","u6-solve-identity-sub":"taught procedure, multi-step","u6-solve-quadratic":"taught procedure, multi-step","u6-verify-solution":"shortcut test","u6-why-insufficient":"indicator-named explanation (7.46)","u7-characteristics":"direct recall","u7-common-base-linear":"taught procedure, multi-step","u7-common-base-radical":"taught procedure, multi-step","u7-compare-models":"taught procedure, multi-step","u7-compound-amount":"one cued step","u7-compound-setup":"one cued step","u7-graph-point-value-cr":"taught procedure, multi-step","u7-growth-decay-amount":"one cued step","u7-growth-decay-time":"recognition test","u7-identify-growth-decay":"direct recall","u7-model-equation":"recognition test","u7-model-from-data":"taught procedure, multi-step","u7-pk-laws-integral":"taught procedure, multi-step","u7-pk-laws-rational":"taught procedure, multi-step","u7-pk-negative-exp":"one cued step","u7-pk-recip-features":"taught procedure, multi-step","u7-pk-reciprocal-values":"one cued step","u7-sketch-key-points":"direct recall","u7-solve-nocommon-base":"taught procedure, multi-step","u7-traits-match-cr":"taught procedure, multi-step","u7-transformed-graph":"direct recall","u7-wcr-log-time":"taught procedure, multi-step","u8-add-exact-log-value":"taught procedure, multi-step","u8-convert-form":"direct recall","u8-estimate-approx":"one cued step","u8-exact-value":"direct recall","u8-extraneous":"indicator-named explanation (4.33)","u8-finance-periods":"taught procedure, multi-step","u8-growth-time":"recognition test","u8-inverse-graph":"direct recall","u8-laws-equivalent":"taught procedure, multi-step","u8-laws-error":"taught procedure, multi-step","u8-laws-illustrate":"direct recall","u8-log-scales":"one cued step","u8-model-log":"taught procedure, multi-step","u8-pk-evaluate-exp":"one cued step","u8-pk-product-law":"one cued step","u8-pk-rational-exp":"one cued step","u8-pk-rational-pattern":"recognition test","u8-pk-sqrt-eval":"one cued step","u8-sketch-log":"direct recall","u8-solve-exp-logs":"taught procedure, multi-step","u8-solve-log-eq":"taught procedure, multi-step","u8-transformed-log":"taught procedure, multi-step","u8-transformed-log-features":"direct recall","u8-wcr-laws-evaluate":"taught procedure, multi-step","u8-wcr-log-difference":"taught procedure, multi-step","u9-binomial-expand":"taught procedure, multi-step","u9-binomial-term":"taught procedure, multi-step","u9-bridge-codes":"one cued step","u9-bridge-lineup":"one cued step","u9-bridge-places":"one cued step","u9-bridge-tree":"one cued step","u9-comb-basic":"one cued step","u9-comb-solve":"formula inversion","u9-comb-symmetry-solve":"one cued step","u9-comb-two-group":"taught procedure, multi-step","u9-counting-organizers":"direct recall","u9-factorial-notation":"direct recall","u9-fcp-apply":"one cued step","u9-fcp-meal-mc":"one cued step","u9-identical-elements":"one cued step","u9-not-adjacent-cr":"taught procedure, multi-step","u9-pascal-next-row":"one cued step","u9-pathways":"taught procedure, multi-step","u9-pathways-context":"taught procedure, multi-step","u9-patterns-coefficients":"taught procedure, multi-step","u9-perm-basic":"one cued step","u9-perm-constraints":"taught procedure, multi-step","u9-perm-or-comb":"taught procedure, multi-step","u9-perm-solve":"taught procedure, multi-step","u9-pk-binom-expand":"taught procedure, multi-step","u9-pk-binomial-expand":"taught procedure, multi-step","u9-pk-monomial-expand":"direct recall","u9-two-group-cr":"taught procedure, multi-step","u9-why-multiply":"indicator-named explanation (9.2)","u9-why-n-ge-r":"indicator-named explanation (9.7, 9.13)","u9-word-arrange-mc":"one cued step"};

@@ -86,6 +86,7 @@ function u9pickSpec(allowMinus){
 }
 
 /* ---------- 3.15: the next row of Pascal's triangle (L1) ---------- */
+// LEVELBASIS: u9-pascal-next-row=one cued step
 E("u9-pascal-next-row",9,["3.15"],1,"gen",function(){
   var mode=pick(["miss","full","kth","miss","kth"]);
   var n=ri(3,8), row=u9row(n), next=u9row(n+1);
@@ -116,6 +117,7 @@ E("u9-pascal-next-row",9,["3.15"],1,"gen",function(){
 });
 
 /* ---------- 3.14, 3.16, 3.17: patterns in (x + y)^n, coefficients as combinations (L2) ---------- */
+// LEVELBASIS: u9-patterns-coefficients=taught procedure, multi-step
 E("u9-patterns-coefficients",9,["3.14","3.16","3.17"],2,"gen",function(){
   var mode=pick(["coef","coef","pos","count","expsum","xpat","why"]);
   if(mode==="coef"){
@@ -169,6 +171,7 @@ E("u9-patterns-coefficients",9,["3.14","3.16","3.17"],2,"gen",function(){
 });
 
 /* ---------- 3.18: full binomial expansions (L2) ---------- */
+// LEVELBASIS: u9-binomial-expand=taught procedure, multi-step
 E("u9-binomial-expand",9,["3.18"],2,"gen",function(){
   var att=0;
   while(att<80){
@@ -194,6 +197,7 @@ E("u9-binomial-expand",9,["3.18"],2,"gen",function(){
 });
 
 /* ---------- 3.19: a specific term of a binomial expansion (L2) ---------- */
+// LEVELBASIS: u9-binomial-term=taught procedure, multi-step
 E("u9-binomial-term",9,["3.19"],2,"gen",function(){
   var att=0;
   while(att<80){
@@ -240,6 +244,7 @@ E("u9-binomial-term",9,["3.19"],2,"gen",function(){
 });
 
 /* ---------- 9.1, 9.4: counting with lists and tree diagrams (L1) ---------- */
+// LEVELBASIS: u9-counting-organizers=direct recall
 E("u9-counting-organizers",9,["9.1","9.4"],1,"gen",function(){
   var mode=pick(["two","two","three","row","back"]);
   if(mode==="two"){
@@ -295,6 +300,7 @@ E("u9-counting-organizers",9,["9.1","9.4"],1,"gen",function(){
 });
 
 /* ---------- 9.3: the Fundamental Counting Principle (L2) ---------- */
+// LEVELBASIS: u9-fcp-apply=one cued step
 E("u9-fcp-apply",9,["9.3"],1,"gen",function(){
   var mode=pick(["meal","code","plate","stages","mealMC"]);
   if(mode==="mealMC"){
@@ -356,8 +362,10 @@ E("u9-fcp-apply",9,["9.3"],1,"gen",function(){
     {mode:mode});
 });
 
-/* ---------- 9.2: why choices multiply rather than add (L3, var) ---------- */
-E("u9-why-multiply",9,["9.2"],3,"var",varset([
+/* ---------- 9.2: why choices multiply rather than add (L2, var; retagged November 30, 2026) ---------- */
+// LEVEL AUDIT 2026-11-30: retagged 3 to 2 (9.2 names this explanation itself, why the total number of choices is found by multiplying rather than adding; as delivered the key is that taught explanation recognized among slogans). See Level-3-Review-Math-3200-2026-11-30.md.
+// LEVELBASIS: u9-why-multiply=indicator-named explanation (9.2)
+E("u9-why-multiply",9,["9.2"],2,"var",varset([
   function(){
     return mcq("A diner offers 4 soups and 3 main dishes. Why is the number of soup-and-main pairs found by multiplying, \\(4 \\times 3\\), rather than by adding, \\(4 + 3\\)?",
       "Each of the 4 soups can be paired with each of the 3 mains, forming 4 equal groups of 3 pairs",
@@ -397,6 +405,7 @@ E("u9-why-multiply",9,["9.2"],3,"var",varset([
 ]));
 
 /* ---------- 9.5: factorial notation and direct evaluation (L1) ---------- */
+// LEVELBASIS: u9-factorial-notation=direct recall
 E("u9-factorial-notation",9,["9.5"],1,"gen",function(){
   var mode=pick(["fact","quot","perm","which","whichexpr","quot","perm"]);
   if(mode==="fact"){
@@ -445,6 +454,7 @@ E("u9-factorial-notation",9,["9.5"],1,"gen",function(){
 });
 
 /* ---------- 9.5, 9.6: permutations in context (L2) ---------- */
+// LEVELBASIS: u9-perm-basic=one cued step
 E("u9-perm-basic",9,["9.5","9.6"],1,"gen",function(){
   var mode=pick(["all","all","taken","taken","takenMC"]);
   if(mode==="all"){
@@ -489,6 +499,7 @@ E("u9-perm-basic",9,["9.5","9.6"],1,"gen",function(){
 });
 
 /* ---------- 9.8: solving nP_r = k (L2) ---------- */
+// LEVELBASIS: u9-perm-solve=taught procedure, multi-step
 E("u9-perm-solve",9,["9.8"],2,"gen",function(){
   var mode=pick(["r2","r2","r3","r4","findr","npn"]);
   if(mode==="r2"||mode==="r3"||mode==="r4"){
@@ -523,6 +534,7 @@ E("u9-perm-solve",9,["9.8"],2,"gen",function(){
 });
 
 /* ---------- 9.9: permutations with identical elements (L2) ---------- */
+// LEVELBASIS: u9-identical-elements=one cued step
 E("u9-identical-elements",9,["9.9"],1,"gen",function(){
   var mode=pick(["tiles","tiles","compare","beads"]);
   if(mode==="compare"){
@@ -571,7 +583,8 @@ E("u9-identical-elements",9,["9.9"],1,"gen",function(){
 });
 
 /* ---------- 9.10: permutations with constraints (L3) ---------- */
-E("u9-perm-constraints",9,["9.10"],3,"gen",function(){
+// LEVELBASIS: u9-perm-constraints=taught procedure, multi-step
+E("u9-perm-constraints",9,["9.10"],2,"gen",function(){
   var names=shuffle(["Maya","Liam","Noah","Ava","Ethan","Zoe","Owen","Ruby","Eli","Nora","Sam","Ivy"]);
   var A=names[0], B=names[1], C=names[2];
   var mode=pick(["together","apart","first","ends","together3"]);
@@ -619,7 +632,8 @@ E("u9-perm-constraints",9,["9.10"],3,"gen",function(){
 });
 
 /* ---------- 9.11: permutation or combination (L3) ---------- */
-E("u9-perm-or-comb",9,["9.11"],3,"gen",function(){
+// LEVELBASIS: u9-perm-or-comb=taught procedure, multi-step
+E("u9-perm-or-comb",9,["9.11"],2,"gen",function(){
   var mode=pick(["values","values","expr","pair"]);
   var pScen=[
     {t:"Gold and silver medals are awarded to the top 2 finishers in a field of {n} skiers",r:2},
@@ -670,20 +684,11 @@ E("u9-perm-or-comb",9,["9.11"],3,"gen",function(){
     {n:n,r:r,isP:isP,mode:mode});
 });
 
-/* ---------- 9.12: combinations in context (L2) ---------- */
-E("u9-comb-basic",9,["9.12"],2,"gen",function(){
-  var mode=pick(["single","single","two","include","mc"]);
-  if(mode==="two"){
-    var c=pick([
-      {t:"A trail crew is formed with {x} of {a} guides and {y} of {b} drivers. How many different crews are possible?",x:2,y:2},
-      {t:"A display case is filled with {x} of {a} fossils and {y} of {b} minerals. How many different displays are possible?",x:3,y:2},
-      {t:"A delegation is made up of {x} of {a} teachers and {y} of {b} students. How many different delegations are possible?",x:2,y:3}
-    ]);
-    var a=ri(6,8), b=ri(5,7), key=u9comb(a,c.x)*u9comb(b,c.y);
-    return numq(c.t.replace("{a}",a).replace("{b}",b).replace("{x}",c.x).replace("{y}",c.y),key,0.001,
-      "Choose from each group separately, then multiply, since every choice from the first group can be paired with every choice from the second:\\[ \\begin{aligned} "+u9binS(a,c.x)+" \\times "+u9binS(b,c.y)+" &= "+u9comb(a,c.x)+" \\times "+u9comb(b,c.y)+" \\\\ &= "+u9big(key)+" \\end{aligned} \\]",
-      {a:a,b:b,mode:mode});
-  }
+/* ---------- 9.12: combinations in context (L1) ---------- */
+// Split on Jason's ruling, November 27, 2026: the deals divide by demand. The plain evaluation deals (a single combination, the include/exclude committee deals and the multiple choice form) stay here at Level 1. The two-group deals, which choose from two groups and multiply, moved to u9-comb-two-group at Level 2, the same demand as u9-two-group-cr. Before the split the whole entry sat at Level 1 under the level audit's interim rule (November 25, 2026).
+// LEVELBASIS: u9-comb-basic=one cued step
+E("u9-comb-basic",9,["9.12"],1,"gen",function(){
+  var mode=pick(["single","single","include","mc"]);
   if(mode==="include"){
     var ex=Math.random()<0.5;
     var n=ri(8,12), r=pick([3,4]);
@@ -714,9 +719,28 @@ E("u9-comb-basic",9,["9.12"],2,"gen",function(){
     {n:n2,r:r2,mode:mode});
 });
 
-/* ---------- 9.14, 9.15: symmetry and solving combination equations (L2) ---------- */
-E("u9-comb-symmetry-solve",9,["9.14","9.15"],2,"gen",function(){
-  var mode=pick(["sym","sym","missing","why","solven2","solven3","smallerr"]);
+/* ---------- 9.12: combinations from two groups (L2) ---------- */
+// LEVELBASIS: u9-comb-two-group=taught procedure, multi-step
+E("u9-comb-two-group",9,["9.12"],2,"gen",function(){
+  var mode="two";
+  if(mode==="two"){
+    var c=pick([
+      {t:"A trail crew is formed with {x} of {a} guides and {y} of {b} drivers. How many different crews are possible?",x:2,y:2},
+      {t:"A display case is filled with {x} of {a} fossils and {y} of {b} minerals. How many different displays are possible?",x:3,y:2},
+      {t:"A delegation is made up of {x} of {a} teachers and {y} of {b} students. How many different delegations are possible?",x:2,y:3}
+    ]);
+    var a=ri(6,8), b=ri(5,7), key=u9comb(a,c.x)*u9comb(b,c.y);
+    return numq(c.t.replace("{a}",a).replace("{b}",b).replace("{x}",c.x).replace("{y}",c.y),key,0.001,
+      "Choose from each group separately, then multiply, since every choice from the first group can be paired with every choice from the second:\\[ \\begin{aligned} "+u9binS(a,c.x)+" \\times "+u9binS(b,c.y)+" &= "+u9comb(a,c.x)+" \\times "+u9comb(b,c.y)+" \\\\ &= "+u9big(key)+" \\end{aligned} \\]",
+      {a:a,b:b,mode:mode});
+  }
+});
+
+/* ---------- 9.14, 9.15: symmetry of combinations (L1) ---------- */
+// Split on Jason's ruling, November 27, 2026: the deals divide by demand. The symmetry deals (read a value off the symmetry, find the missing k, recognize why the equality holds) stay here at Level 1. The equation deals, which invert the combination formula to solve for n or for the smaller r, moved to u9-comb-solve at Level 2. Before the split the whole entry sat at Level 1 under the level audit's interim rule (November 25, 2026).
+// LEVELBASIS: u9-comb-symmetry-solve=one cued step
+E("u9-comb-symmetry-solve",9,["9.14","9.15"],1,"gen",function(){
+  var mode=pick(["sym","sym","missing","why"]);
   if(mode==="sym"){
     var n=ri(9,14), r=pick([2,3,4]), v=u9comb(n,r);
     if(Math.random()<0.5){
@@ -749,6 +773,12 @@ E("u9-comb-symmetry-solve",9,["9.14","9.15"],2,"gen",function(){
       "A combination counts selections. Selecting the "+r3+" items to take is the very same act as selecting the "+(n3-r3)+" items to leave behind: each selection of one kind corresponds to exactly one selection of the other kind, so the counts agree.",
       {n:n3,r:r3,mode:mode});
   }
+});
+
+/* ---------- 9.14, 9.15: solving combination equations (L2) ---------- */
+// LEVELBASIS: u9-comb-solve=formula inversion
+E("u9-comb-solve",9,["9.14","9.15"],2,"gen",function(){
+  var mode=pick(["solven2","solven3","smallerr"]);
   if(mode==="solven2"||mode==="solven3"){
     var r4=(mode==="solven2"?2:3);
     var n4=ri(r4+3,r4+9), k4=u9comb(n4,r4);
@@ -774,8 +804,10 @@ E("u9-comb-symmetry-solve",9,["9.14","9.15"],2,"gen",function(){
     {n:n5,r:r5,mode:mode});
 });
 
-/* ---------- 9.7, 9.13: why n must be at least r (L3, var) ---------- */
-E("u9-why-n-ge-r",9,["9.7","9.13"],3,"var",varset([
+/* ---------- 9.7, 9.13: why n must be at least r (L2, var; retagged November 30, 2026) ---------- */
+// LEVEL AUDIT 2026-11-30: retagged 3 to 2 (9.7 and 9.13 name this explanation itself, why n must be greater than or equal to r; as delivered the two variants recognize the taught boundary facts). See Level-3-Review-Math-3200-2026-11-30.md.
+// LEVELBASIS: u9-why-n-ge-r=indicator-named explanation (9.7, 9.13)
+E("u9-why-n-ge-r",9,["9.7","9.13"],2,"var",varset([
   function(){
     return mcq("Why must \\(n \\ge r\\) in the notation \\("+u9permS("n","r")+"\\)?",
       "A permutation arranges \\(r\\) distinct elements drawn from a set of \\(n\\), and a set cannot supply more distinct elements than it has",
@@ -820,6 +852,7 @@ E("u9-why-n-ge-r",9,["9.7","9.13"],3,"var",varset([
    all numeric-answer entries. */
 /* ---------- Unit-test pool fix, Nov 9, 2026: two Level 1 MC generators (the unit's two mixed-mode generators could not reliably field four distinct Level 1 MC questions), one Level 2 CR entry (3 marks) and one Level 3 CR entry (3 marks, opens the 6 pick with the existing 3-mark entry). ---------- */
 /* Math span fix (Nov 21, 2026): bold answer restatements in this file's solutions moved outside the TeX spans (a tag inside a span defeats KaTeX auto-render and shows raw TeX); guarded by tests/gate-mathspan.js. */
+// LEVELBASIS: u9-fcp-meal-mc=one cued step
 E("u9-fcp-meal-mc",9,["9.3"],1,"gen",function(){
   var CTX=[
     "A cafeteria offers %a soups, %b main dishes and %c drinks. How many different meals, each consisting of one soup, one main dish and one drink, are possible?",
@@ -836,6 +869,7 @@ E("u9-fcp-meal-mc",9,["9.3"],1,"gen",function(){
     "Each stage is an independent choice, so the Fundamental Counting Principle says to multiply: \\("+a+" \\times "+b+" \\times "+c+" = \\)<b>"+key+"</b>.",
     {a:a,b:b,c:c});
 });
+// LEVELBASIS: u9-word-arrange-mc=one cued step
 E("u9-word-arrange-mc",9,["9.5"],1,"gen",function(){
   var w=pick(["MAPLE","TIGER","BRISK","PLANT","WOLF","FROG","BEAR","CAMP","JUMP","QUIZ"]);
   var n=w.length, key=u9fact(n);
@@ -845,6 +879,7 @@ E("u9-word-arrange-mc",9,["9.5"],1,"gen",function(){
     "The word "+w+" has "+n+" letters, all different, so the arrangements are the permutations of "+n+" objects: \\("+n+"! = \\)<b>"+u9big(key)+"</b>.",
     {w:w});
 });
+// LEVELBASIS: u9-two-group-cr=taught procedure, multi-step
 E("u9-two-group-cr",9,["9.12"],2,"gen",function(){
   var CTX=[
     function(n1,a,n2,b){ return "A library display will feature "+a+" novels chosen from "+n1+" available novels and "+b+" poetry collections chosen from "+n2+" available collections. How many different displays are possible?"; },
@@ -858,7 +893,8 @@ E("u9-two-group-cr",9,["9.12"],2,"gen",function(){
     "The two choices are independent, so multiply the two combination counts: \\[ \\binom{"+n1+"}{"+a+"} \\times \\binom{"+n2+"}{"+b+"} = "+c1+" \\times "+c2+" = "+u9big(ans)+" \\] So the count is <b>"+u9big(ans)+"</b>.",
     {n1:n1,a:a,n2:n2,b:b});
 });
-E("u9-not-adjacent-cr",9,["9.10"],3,"gen",function(){
+// LEVELBASIS: u9-not-adjacent-cr=taught procedure, multi-step
+E("u9-not-adjacent-cr",9,["9.10"],2,"gen",function(){
   var CTX=[
     function(n){ return n+" friends line up for a photo. In how many arrangements do two particular friends, Ava and Ben, <b>not</b> stand next to each other?"; },
     function(n){ return n+" different books are arranged in a row on a shelf. In how many arrangements are two particular books <b>not</b> placed side by side?"; },
@@ -902,6 +938,7 @@ function u9pathSVG(m,n,opt){
   out+='<text x="'+(X(m)+9)+'" y="'+(Y(n)+4)+'" font-size="12" fill="'+FIG_INK+'">B</text>';
   return out+'</svg>';
 }
+// LEVELBASIS: u9-pathways=taught procedure, multi-step
 E("u9-pathways",9,["9.12"],2,"gen",function(){
   var arm=pick(["plain","waypoint"]);
   if(arm==="plain"){
@@ -927,7 +964,8 @@ E("u9-pathways",9,["9.12"],2,"gen",function(){
 });
 
 /* ---------- 9.12: pathways in context, the blocked grid and the grid hidden in a story (L3) ---------- */
-E("u9-pathways-context",9,["9.12"],3,"gen",function(){
+// LEVELBASIS: u9-pathways-context=taught procedure, multi-step
+E("u9-pathways-context",9,["9.12"],2,"gen",function(){
   var arm=pick(["blocked","context","ctxwp"]);
   if(arm==="blocked"){
     var m3=ri(3,6),n3=ri(3,6),bx=ri(1,m3-1),by=ri(1,n3-1);

@@ -707,8 +707,9 @@ E("u4-solve-equation-approx", 4, ["7.35"], 2, "gen", function () {
 });
 
 /* ---- 7.37: identify and correct errors in a worked solution ---- */
-// LEVELBASIS: u4-error-analysis=judgement test
-E("u4-error-analysis", 4, ["7.37"], 3, "var", varset([
+// LEVEL AUDIT 2026-11-30: retagged 3 to 2 (7.37 names this performance, identify errors in a solution for a trigonometric equation; as delivered each variant plants one canonical flaw and the diagnosis is selected, not produced). See Level-3-Review-Math-3200-2026-11-30.md.
+// LEVELBASIS: u4-error-analysis=indicator-named taught performance (7.37), recognition form
+E("u4-error-analysis", 4, ["7.37"], 2, "var", varset([
   function () {
     return mcq("A student solves the equation \\(\\sin\\theta = \\frac{1}{2}\\) for \\(0 \\le \\theta < 2\\pi\\) and writes only \\(\\theta = \\frac{\\pi}{6}\\). What is the error in this solution?",
       "The solution \\(\\theta = \\frac{5\\pi}{6}\\) in Quadrant II was missed",
@@ -990,6 +991,7 @@ function u4solsOf(kind, v) { /* every special degree in [0, 360) whose ratio val
    deal time, so a dealt pair is a sine, cosine or tangent pair
    uniquely, or genuinely impossible; the ambiguous pair {0, pi},
    which is both a sine and a tangent solution set, can never deal. */
+// LEVEL AUDIT 2026-11-30: re-judged as delivered; holds at Level 3 (path test: the equation must be reverse-constructed from its solution set and each unchosen ratio ruled out in writing; built under the card in the Route 2 pilot, November 29, 2026, and the dealt item confirms the build standard). See Level-3-Review-Math-3200-2026-11-30.md.
 // LEVELBASIS: u4-equation-from-solutions=path test
 E("u4-equation-from-solutions", 4, ["7.34", "7.16"], 3, "gen", function () {
   function partner(kind, a) { if (kind === "sin") return (180 - a + 360) % 360; if (kind === "cos") return (360 - a) % 360; return (a + 180) % 360; }
@@ -1034,6 +1036,7 @@ E("u4-equation-from-solutions", 4, ["7.34", "7.16"], 3, "gen", function () {
    the structure of the answer (isolated endpoint values, every k,
    no k, or the exterior of the ratio's range), never just the
    numbers. Endpoint inclusion is load-bearing in several cases. */
+// LEVEL AUDIT 2026-11-30: re-judged as delivered; holds at Level 3 (judgement test: the student characterizes every k giving the stated solution count over a dealt domain and must account for the whole range in writing; built under the card in the Route 2 pilot, November 29, 2026). See Level-3-Review-Math-3200-2026-11-30.md.
 // LEVELBASIS: u4-exactly-one-solution=judgement test
 E("u4-exactly-one-solution", 4, ["7.34", "7.16"], 3, "gen", function () {
   var CASES = [
@@ -1091,6 +1094,7 @@ E("u4-exactly-one-solution", 4, ["7.34", "7.16"], 3, "gen", function () {
    domain, inverted conversion, wrong quadrant value, dividing by x
    instead of r): here every error is created by the restricted
    domain stated in the question. */
+// LEVEL AUDIT 2026-11-30: re-judged as delivered; holds at Level 3 (constraint test: the stated domain, not the default one, decides the answer, and roughly 29 percent of deals are fully correct control work, so an error cannot be assumed; not the standard form of 7.37's named performance. Built under the card in the Route 2 pilot, November 29, 2026). See Level-3-Review-Math-3200-2026-11-30.md.
 // LEVELBASIS: u4-domain-check-solution=constraint test
 E("u4-domain-check-solution", 4, ["7.37", "7.34"], 3, "gen", function () {
   var cls = pick(["both-out", "both-out", "one-out", "one-out", "missed", "control", "control"]);
@@ -1155,6 +1159,7 @@ E("u4-domain-check-solution", 4, ["7.37", "7.34"], 3, "gen", function () {
    at least two surviving pairs and at least one permitted angle
    eliminated only by the radius condition (whole number, or a
    multiple of the dealt step) on every deal. */
+// LEVEL AUDIT 2026-11-30: re-judged as delivered; holds at Level 3 (constraint test: every admissible pair must be enumerated under the radius condition and completeness argued in writing; built under the card in the Route 2 pilot, November 29, 2026). See Level-3-Review-Math-3200-2026-11-30.md.
 // LEVELBASIS: u4-sector-all-pairs=constraint test
 E("u4-sector-all-pairs", 4, ["7.9"], 3, "gen", function () {
   var m = 6, anum = 14, aden = 1, step = 1, jmax = 6, pairs = [], elim = [], tries = 0;

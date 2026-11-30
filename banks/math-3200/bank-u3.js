@@ -81,6 +81,7 @@ function u3svgSolve(form,a,c,sol){
   return out+'</svg>';
 }
 
+// LEVELBASIS: u3-sqrtx-table=one cued step
 E("u3-sqrtx-table",3,["4.10"],1,"gen",function(){
   var shape=ri(1,3);
   if(shape===3){
@@ -112,6 +113,7 @@ E("u3-sqrtx-table",3,["4.10"],1,"gen",function(){
     {v:v,shape:shape});
 });
 
+// LEVELBASIS: u3-start-point=direct recall
 E("u3-start-point",3,["4.11"],1,"gen",function(){
   var a=pick([-3,-2,-1,1,2,3]),b=pick([1,2,4]),h=0,k=0,t=0;
   while((h===0||k===0)&&t<60){h=ri(-6,6);k=ri(-6,6);t++;}
@@ -125,6 +127,7 @@ E("u3-start-point",3,["4.11"],1,"gen",function(){
   return q;
 });
 
+// LEVELBASIS: u3-transform-domain-range=direct recall
 E("u3-transform-domain-range",3,["4.11"],1,"gen",function(){
   var a=1,b=1,h=2,k=3,t=0;
   do{a=pick([-3,-2,-1,1,2,3]);b=pick([1,2,4]);h=ri(-6,6);k=ri(-6,6);t++;}
@@ -150,6 +153,7 @@ E("u3-transform-domain-range",3,["4.11"],1,"gen",function(){
 });
 
 /* Math span fix (Nov 21, 2026): bold answer restatements in this file's solutions moved outside the TeX spans (a tag inside a span defeats KaTeX auto-render and shows raw TeX); guarded by tests/gate-mathspan.js. */
+// LEVELBASIS: u3-sqrtf-evaluate=taught procedure, multi-step
 E("u3-sqrtf-evaluate",3,["4.12"],2,"gen",function(){
   var c=0,t=0;
   while(c===0&&t<40){c=ri(-9,9);t++;}
@@ -172,6 +176,7 @@ E("u3-sqrtf-evaluate",3,["4.12"],2,"gen",function(){
     {c:c,m:m,shape:shape});
 });
 
+// LEVELBASIS: u3-compare-domains=taught procedure, multi-step
 E("u3-compare-domains",3,["4.9"],2,"gen",function(){
   var r=pick([2,3,4,5,6,7]),n=r*r,shifted=pick([false,true]),h=shifted?pick([-3,-2,-1,1,2,3]):0;
   var base=shifted?"("+u3inside(-h)+")^2":"x^2",fstr=base+" - "+n;
@@ -194,6 +199,7 @@ E("u3-compare-domains",3,["4.9"],2,"gen",function(){
     {r:r,h:h,shape:shape});q.figure=u3figCompare(r,h,n,lo,hi);return q;
 });
 
+// LEVELBASIS: u3-intercept-solution=taught procedure, multi-step
 E("u3-intercept-solution",3,["4.25"],2,"gen",function(){
   var form=pick([1,2]),b=ri(2,6),a,sol,inn;
   if(form===1){a=ri(1,b*b-1);sol=b*b-a;inn=a;}
@@ -208,6 +214,7 @@ E("u3-intercept-solution",3,["4.25"],2,"gen",function(){
   return q;
 });
 
+// LEVELBASIS: u3-graphical-solve=taught procedure, multi-step
 E("u3-graphical-solve",3,["4.26"],2,"gen",function(){
   var form=pick([1,2]),c=pick([2,3,4,5]),a=0,sol=0,t=0;
   if(form===1){do{a=ri(0,12);t++;}while(a>=c*c&&t<60);sol=c*c-a;}
@@ -222,7 +229,8 @@ E("u3-graphical-solve",3,["4.26"],2,"gen",function(){
   return q;
 });
 
-E("u3-two-methods",3,["4.26"],3,"gen",function(){
+// LEVELBASIS: u3-two-methods=recognition test
+E("u3-two-methods",3,["4.26"],2,"gen",function(){
   var a=ri(2,12),c=pick([2,3,4,5,6]),t=0;
   while(c*c<=a&&t<60){c=pick([2,3,4,5,6]);t++;}
   var s=c*c-a,pair=pick([["Ava","Liam"],["Noah","Emma"],["Lucas","Mia"],["Ella","Owen"]]);
@@ -236,7 +244,9 @@ E("u3-two-methods",3,["4.26"],3,"gen",function(){
     {a:a,c:c});
 });
 
-E("u3-recover-f-value",3,["4.12"],3,"gen",function(){
+// LEVEL AUDIT 2026-11-25: retagged 2 to 1 (one cued inversion, squaring the given value). See Level-Audit-Math-3200-2026-11-25.md.
+// LEVELBASIS: u3-recover-f-value=one cued step
+E("u3-recover-f-value",3,["4.12"],1,"gen",function(){
   var p=ri(-6,2),q=ri(p+2,8),side=pick([0,1]),off=ri(1,6),m=pick([3,4,5,6,7,8]);
   var tv=(side===0)?p-off:q+off;
   return mcq("For a certain function \\(f\\), the graph of \\(g(x) = \\sqrt{f(x)}\\) is defined for \\(x \\leq "+p+"\\) or \\(x \\geq "+q+"\\), and \\(g("+tv+") = "+m+"\\). What is the value of \\(f("+tv+")\\)?",
@@ -246,6 +256,7 @@ E("u3-recover-f-value",3,["4.12"],3,"gen",function(){
     {p:p,q:q,tv:tv,m:m});
 });
 
+// LEVELBASIS: u3-intercept-statement=direct recall
 E("u3-intercept-statement",3,["4.25"],1,"gen",function(){
   var form=pick([1,2]),b=ri(2,6),a,tv,inn;
   if(form===1){a=ri(1,b*b-1);tv=b*b-a;inn=a;}
@@ -263,7 +274,8 @@ E("u3-intercept-statement",3,["4.25"],1,"gen",function(){
 
 /* ---------- Unit-test pool fix, Nov 9, 2026: two Level 3 CR entries (2 and 3 marks) and two Level 2 CR entries (3 and 2 marks). The unit had a single Level 3 CR entry and an all-2-mark Level 2 pool. ---------- */
 function u3facS(r){ return r===0?"x":(r>0?"(x - "+r+")":"(x + "+(-r)+")"); }
-E("u3-domain-from-quadratic-cr",3,["4.9"],3,"gen",function(){
+// LEVELBASIS: u3-domain-from-quadratic-cr=taught procedure, multi-step
+E("u3-domain-from-quadratic-cr",3,["4.9"],2,"gen",function(){
   var p=ri(-6,2), q=p+ri(2,6), B=-(p+q), C=p*q;
   var fs="x^2";
   if(B!==0) fs+=(B>0?" + ":" - ")+(Math.abs(B)===1?"x":Math.abs(B)+"x");
@@ -280,6 +292,8 @@ E("u3-domain-from-quadratic-cr",3,["4.9"],3,"gen",function(){
   qq.figure=fnPlotSVG(fn3,p-2,q+2,Math.floor(vy)-2,Math.ceil(fy)+2,{gx:1,gy:(fy-vy>24?2:1),labelX:true,labelY:true,points:[[p,0],[q,0]]});
   return qq;
 });
+// LEVEL AUDIT 2026-11-30: re-judged as delivered; holds at Level 3 (path test: the domain endpoints must be recognized as the zeros of f and f rebuilt before any evaluation; 4.12 names sketching and explaining strategies, not this construction). See Level-3-Review-Math-3200-2026-11-30.md.
+// LEVELBASIS: u3-recover-coefficient-cr=path test
 E("u3-recover-coefficient-cr",3,["4.12"],3,"gen",function(){
   var p=ri(-5,1), q=p+ri(3,7);
   var side=pick([0,1]), t=side===0? q+ri(1,5) : p-ri(1,5);
@@ -289,6 +303,7 @@ E("u3-recover-coefficient-cr",3,["4.12"],3,"gen",function(){
     "The endpoints of the domain are the zeros of \\(f\\), so \\(f(x) = "+u3facS(p)+u3facS(q)+"\\). Evaluating at \\(x = "+t+"\\): \\(f("+t+") = ("+t+" "+(p>=0?"- "+p:"+ "+(-p))+")("+t+" "+(q>=0?"- "+q:"+ "+(-q))+") = "+(t-p)+" \\times "+(t-q)+" = \\)<b>"+fv+"</b>.",
     {p:p,q:q,t:t});
 });
+// LEVELBASIS: u3-evaluate-transformed-cr=taught procedure, multi-step
 E("u3-evaluate-transformed-cr",3,["4.11"],2,"gen",function(){
   var b=pick([1,4]), s=b===1? ri(2,6) : pick([2,4,6]);
   var a=pick([2,3,-2,-3]), h=ri(-4,4), k=pick([-5,-4,-3,-2,-1,1,2,3,4,5]);
@@ -300,6 +315,7 @@ E("u3-evaluate-transformed-cr",3,["4.11"],2,"gen",function(){
     "At \\(x = "+t+"\\), the radicand is \\("+b+" \\times "+(t-h)+" = "+(s*s)+"\\), and \\(\\sqrt{"+(s*s)+"} = "+s+"\\). \\[ \\begin{aligned} g("+t+") &= "+a+"("+s+") "+ks+" \\\\ &= "+(a*s)+" "+ks+" \\\\ &= "+ans+" \\end{aligned} \\] So \\(g("+t+") = \\)<b>"+ans+"</b>.",
     {b:b,s:s,a:a,h:h,k:k});
 });
+// LEVELBASIS: u3-shift-from-intercept-cr=taught procedure, multi-step
 E("u3-shift-from-intercept-cr",3,["4.25"],2,"gen",function(){
   var b=ri(2,6), i=ri(-4,10); if(b*b-i===0) i=i-3;
   var c=b*b-i;
@@ -311,6 +327,7 @@ E("u3-shift-from-intercept-cr",3,["4.25"],2,"gen",function(){
 
 /* Bimodal build additions (Nov 19, 2026): two selected-response entries for Unit 3, placed on the thinnest indicators in the unit (4.10, with one existing entry, and 4.26, with two). SME-flagged for the specialist pass. */
 
+// LEVELBASIS: u3-add-sqrtx-point-sets=taught procedure, multi-step
 E("u3-add-sqrtx-point-sets",3,["4.10"],2,"gen",function(){
   var pools=[[4,5,6,7,8,9],[10,11,12,13,14,15],[16,17,18,19,20,21]];
   var pool=pick(pools);
@@ -331,6 +348,7 @@ E("u3-add-sqrtx-point-sets",3,["4.10"],2,"gen",function(){
     {roots:chosen});
 });
 
+// LEVELBASIS: u3-add-graphical-solve-mc=taught procedure, multi-step
 E("u3-add-graphical-solve-mc",3,["4.26"],2,"gen",function(){
   var c=pick([4,5,6,7]),form=pick([1,2]),sol;
   if(form===1)sol=ri(Math.max(11,c*c-9),c*c-1);
@@ -353,6 +371,7 @@ E("u3-add-graphical-solve-mc",3,["4.26"],2,"gen",function(){
 
 /* ---------- Backfill tranche, November 20, 2026: two written (constructed response) entries restoring the Unit 3 written pool for the Math 3200 compose gate. A recent build removed two entries from this unit's written pool, leaving the Unit 3 test at 24 of 25 marks and the pooled Units 2 and 3 paper at 44 of 50 marks; the 5-mark Level 2 entry on indicator 4.12 and the 2-mark Level 3 entry on indicator 4.26 below close that gap. SME-flagged for the specialist pass. ---------- */
 
+// LEVELBASIS: u3-sqrtf-multistep-cr=taught procedure, multi-step
 E("u3-sqrtf-multistep-cr",3,["4.12"],2,"var",varset([
   function(){
     var A=1,B=9,xa=16,m=7;
@@ -389,6 +408,8 @@ E("u3-sqrtf-multistep-cr",3,["4.12"],2,"var",varset([
   }
 ]));
 
+// LEVEL AUDIT 2026-11-30: re-judged as delivered; holds at Level 3 (judgement test, production form: the student states which candidate fails and explains why with reference to the two graphs; 4.26 names graphical approximate solution, not this explanation). See Level-3-Review-Math-3200-2026-11-30.md.
+// LEVELBASIS: u3-radical-equation-critique-cr=judgement test
 E("u3-radical-equation-critique-cr",3,["4.26"],3,"var",varset([
   function(){
     var a=4,b=2,gen=5,ext=0;
