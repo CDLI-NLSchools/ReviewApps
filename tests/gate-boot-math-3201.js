@@ -48,14 +48,14 @@ const ev = (dom, code) => dom.window.eval(code);
   ok(r.dom.window.document.title === "Math 3201 Review: Practice Question Bank", "course: page title, saw " + r.dom.window.document.title);
   ok(d.querySelector("#app h1").textContent === "Math 3201 Review", "course: header, saw " + d.querySelector("#app h1").textContent);
   ok(ev(r.dom, "window.__NOCOURSE === true") === false, "course: picker flag off (an unlisted course still boots by direct link)");
-  ok(ev(r.dom, "BANK.length") === 257, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
+  ok(ev(r.dom, "BANK.length") === 255, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
 /* Pin update, November 20, 2026 (reverse bimodal registration, Level 3): census pins updated to the bank after the registration of the 54 strippable entries (22 class a, 32 class b, 112 marks; the disputed u8-reverse-count excluded, pending the owner's ruling) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathematics 3201: CR manifest 227 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 227, "course: CR_MARKS wired from the bank module");
+  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 225, "course: CR_MARKS wired from the bank module");
   /* Level basis labels (November 25, 2026): the bank module carries a
-     LEVELBASIS phrase for every audited entry (all 257 here); the
+     LEVELBASIS phrase for every audited entry (all 255 here); the
      manifest loads for everyone, but tags() renders the basis only in
      teacher mode (asserted in the teacher boot below). */
-  ok(ev(r.dom, "Object.keys(LEVELBASIS).length") === 257, "course: LEVELBASIS wired from the bank module, all 257 entries audited (the 256 of the November 25, 2026 audit plus u9-complementary-check, created by the split of November 27, 2026), saw " + ev(r.dom, "Object.keys(LEVELBASIS).length"));
+  ok(ev(r.dom, "Object.keys(LEVELBASIS).length") === 255, "course: LEVELBASIS wired from the bank module, all 255 entries audited (257 before the November 30, 2026 removal of u2-fit-value and u2-model-decision on Jason's finite-differences ruling), saw " + ev(r.dom, "Object.keys(LEVELBASIS).length"));
   ok(ev(r.dom, "tags({_entry:BANK.filter(function(e){return e.id==='u1-reverse-restrictions';})[0]})").indexOf("path test") === -1, "course (student): no basis label on an audited entry's card");
   ok(ev(r.dom, "tags({_entry:BANK.filter(function(e){return e.id==='u9-complementary';})[0]})").indexOf("ruling pending") === -1, "course (student): no basis label on the split numeric entry either");
   const labels = Array.prototype.slice.call(d.querySelectorAll("#unitGrid label")).map(l => l.textContent);
@@ -75,9 +75,9 @@ const ev = (dom, code) => dom.window.eval(code);
   // knowledge entries (41 across the bank: 21 in Units 1 to 4, 20 in
   // Units 5 to 9). With the switch on the figures are the earlier
   // ones: 246, 109 and 137.
-  ok((d.getElementById("poolInfo").textContent || "").includes("209 question templates"), "course: pool after All preset is the whole default pool with the PK switch off (bank 257 minus the 3 enrichment entries and the 45 prior knowledge entries; the count stood at 207 through the November 18, 2026 Unit 3 additions, which raised the bank total and the PK count by the same four, the Phase B Unit 2 written entry of November 20, 2026 raises it to 208, and the u9-complementary split of November 27, 2026 raises it to 209), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("206 question templates"), "course: pool after All preset is the whole default pool with the PK switch off (bank 255 minus the 4 enrichment entries and the 45 prior knowledge entries; the count stood at 207 through the November 18, 2026 Unit 3 additions, which raised the bank total and the PK count by the same four, the Phase B Unit 2 written entry of November 20, 2026 raises it to 208, the u9-complementary split of November 27, 2026 raises it to 209, the removal of u2-fit-value and u2-model-decision on November 30, 2026 brings it back to 207, and the enrichment flag on u2-reverse-intercepts later the same day brings it to 206), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ev(r.dom, "document.getElementById('presetMid').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("89 question templates"), "course: pool after Mid preset is Units 1 to 4 with the PK switch off, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("86 question templates"), "course: pool after Mid preset is Units 1 to 4 with the PK switch off (89 before November 30, 2026; 87 after the removal of the two Unit 2 finite-differences entries that day, and 86 after u2-reverse-intercepts was flagged enrichment later the same day), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ok(ev(r.dom, "settings().mix.join()") === "20,62,18", "course: mid preset mix 20/62/18, saw " + ev(r.dom, "settings().mix.join()"));
   ev(r.dom, "document.getElementById('presetFinal').click()");
   ok((d.getElementById("poolInfo").textContent || "").includes("120 question templates"), "course: pool after Final preset is Units 5 to 9 with the PK switch off (119 before the u9-complementary split of November 27, 2026 added the Level 2 check entry to Unit 9), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
