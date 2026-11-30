@@ -776,27 +776,26 @@ E("u2-26", 2, ["6.5"], 2, "gen", function () {
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. One application of the taught force model: identify the deciding structural difference in the pair and name the attraction behind the higher boiling point.
+// Defect fix, Nov 29, 2026: the boiling points dealt are now each substance's real boiling point (standard reference values, rounded to whole degrees as in u2-25), carried per pair instead of drawn at random. Three pairs changed beyond the values: CH₃NH₂/CH₃SH was dropped (in reality CH₃SH, 6 °C, boils above CH₃NH₂, -6 °C, so the pair's premise and its hydrogen bonding key both fail on real data); NH₂OH was replaced by H₂O/H₂S (hydroxylamine has no clean boiling point at atmospheric pressure; the quoted 58 °C is at 22 mmHg and it decomposes on heating); the chloroform pair is dealt in its true order, CCl₄ (77 °C) above CHCl₃ (61 °C), keyed to the dispersion forces that actually account for it, and SO₂ is paired with CH₄ rather than CO₂, which sublimes rather than boils at atmospheric pressure.
 // LEVELBASIS: u2-27=name the attraction behind a boiling point difference from the structural difference
 E("u2-27", 2, ["6.5"], 2, "gen", function () {
   var pairs = [
-    { a: "CH₃NH₂", b: "CH₃SH", ans: ["hydrogen bonding", "hydrogen bonds"], why: "methylamine has hydrogen bonded to nitrogen, while CH₃SH does not hydrogen bond to itself" },
-    { a: "CH₃CH₂OH", b: "CH₃CH₂SH", ans: ["hydrogen bonding", "hydrogen bonds"], why: "ethanol has hydrogen bonded to oxygen, while the sulfur compound does not hydrogen bond to itself" },
-    { a: "HOCH₂CH₂OH", b: "CH₃OCH₂CH₃", ans: ["hydrogen bonding", "hydrogen bonds"], why: "the first substance has two O-H groups, while the ether has no hydrogen on oxygen" },
-    { a: "CH₃OH", b: "CH₃Cl", ans: ["hydrogen bonding", "hydrogen bonds"], why: "methanol has hydrogen bonded to oxygen, while CH₃Cl has no hydrogen bonding" },
-    { a: "I₂", b: "F₂", ans: ["london dispersion forces", "dispersion forces", "london dispersion"], why: "both are nonpolar, and iodine has far more electrons in a much larger cloud" },
-    { a: "C₆H₁₄", b: "C₂H₆", ans: ["london dispersion forces", "dispersion forces", "london dispersion"], why: "both are nonpolar alkanes, and the longer chain has more electrons and more contact between molecules" },
-    { a: "Xe", b: "He", ans: ["london dispersion forces", "dispersion forces", "london dispersion"], why: "both are single nonpolar atoms, and xenon has far more electrons" },
-    { a: "Br₂", b: "F₂", ans: ["london dispersion forces", "dispersion forces", "london dispersion"], why: "both are nonpolar, and bromine has far more electrons in a larger cloud" },
-    { a: "CH₃NH₂", b: "CH₄", ans: ["hydrogen bonding", "hydrogen bonds"], why: "methylamine has hydrogen bonded to nitrogen, while methane is nonpolar" },
-    { a: "NH₂OH", b: "CH₃F", ans: ["hydrogen bonding", "hydrogen bonds"], why: "hydroxylamine has hydrogen bonded to nitrogen and oxygen, while CH₃F has no hydrogen on fluorine" },
-    { a: "HBr", b: "Ar", ans: ["dipole dipole forces", "dipole dipole attractions", "dipole forces"], why: "HBr is polar, while argon atoms are nonpolar and have fewer electrons" },
-    { a: "CH₃CN", b: "C₃H₈", ans: ["dipole dipole forces", "dipole dipole attractions", "dipole forces"], why: "CH₃CN is strongly polar, while propane is nonpolar" },
-    { a: "SO₂", b: "CO₂", ans: ["dipole dipole forces", "dipole dipole attractions", "dipole forces"], why: "SO₂ is polar and bent, while CO₂ is nonpolar overall" },
-    { a: "CHCl₃", b: "CCl₄", ans: ["dipole dipole forces", "dipole dipole attractions", "dipole forces"], why: "CHCl₃ is polar overall, while CCl₄ is nonpolar overall" }
+    { a: "CH₃CH₂OH", bpA: 78, b: "CH₃CH₂SH", bpB: 35, ans: ["hydrogen bonding", "hydrogen bonds"], why: "ethanol has hydrogen bonded to oxygen, while the sulfur compound does not hydrogen bond to itself" },
+    { a: "HOCH₂CH₂OH", bpA: 197, b: "CH₃OCH₂CH₃", bpB: 7, ans: ["hydrogen bonding", "hydrogen bonds"], why: "the first substance has two O-H groups, while the ether has no hydrogen on oxygen" },
+    { a: "CH₃OH", bpA: 65, b: "CH₃Cl", bpB: -24, ans: ["hydrogen bonding", "hydrogen bonds"], why: "methanol has hydrogen bonded to oxygen, while CH₃Cl has no hydrogen bonding" },
+    { a: "I₂", bpA: 184, b: "F₂", bpB: -188, ans: ["london dispersion forces", "dispersion forces", "london dispersion"], why: "both are nonpolar, and iodine has far more electrons in a much larger cloud" },
+    { a: "C₆H₁₄", bpA: 69, b: "C₂H₆", bpB: -89, ans: ["london dispersion forces", "dispersion forces", "london dispersion"], why: "both are nonpolar alkanes, and the longer chain has more electrons and more contact between molecules" },
+    { a: "Xe", bpA: -108, b: "He", bpB: -269, ans: ["london dispersion forces", "dispersion forces", "london dispersion"], why: "both are single nonpolar atoms, and xenon has far more electrons" },
+    { a: "Br₂", bpA: 59, b: "F₂", bpB: -188, ans: ["london dispersion forces", "dispersion forces", "london dispersion"], why: "both are nonpolar, and bromine has far more electrons in a larger cloud" },
+    { a: "CH₃NH₂", bpA: -6, b: "CH₄", bpB: -161, ans: ["hydrogen bonding", "hydrogen bonds"], why: "methylamine has hydrogen bonded to nitrogen, while methane is nonpolar" },
+    { a: "H₂O", bpA: 100, b: "H₂S", bpB: -60, ans: ["hydrogen bonding", "hydrogen bonds"], why: "water has hydrogen bonded to oxygen, while H₂S does not hydrogen bond to itself" },
+    { a: "HBr", bpA: -66, b: "Ar", bpB: -186, ans: ["dipole dipole forces", "dipole dipole attractions", "dipole forces"], why: "HBr is polar, while argon atoms are nonpolar and have fewer electrons" },
+    { a: "CH₃CN", bpA: 82, b: "C₃H₈", bpB: -42, ans: ["dipole dipole forces", "dipole dipole attractions", "dipole forces"], why: "CH₃CN is strongly polar, while propane is nonpolar" },
+    { a: "SO₂", bpA: -10, b: "CH₄", bpB: -161, ans: ["dipole dipole forces", "dipole dipole attractions", "dipole forces"], why: "SO₂ is polar and bent, while CH₄ is nonpolar" },
+    { a: "CCl₄", bpA: 77, b: "CHCl₃", bpB: 61, ans: ["london dispersion forces", "dispersion forces", "london dispersion"], why: "CCl₄ is nonpolar overall, but each of its molecules has more electrons in a larger cloud than CHCl₃, so its dispersion forces are stronger, and they outweigh the dipole dipole attractions that CHCl₃ has and CCl₄ lacks" }
   ];
-  var p = pick(pairs), bpA = ri(50, 260), bpB = ri(-120, 30);
-  if (bpB >= bpA) bpB = bpA - ri(80, 160);
-  return textq("Two substances not covered in class are compared. " + p.a + " boils at " + bpA + " °C and " + p.b + " boils at " + bpB + " °C. Name the main attraction between molecules that accounts for the higher boiling point of " + p.a + ".", p.ans, "Apply the force model to the new pair. The deciding structural difference is that " + p.why + ". That makes the main attraction behind the higher boiling point of " + p.a + " " + p.ans[0] + ".", { a: p.a, b: p.b });
+  var p = pick(pairs);
+  return textq("Two substances not covered in class are compared. " + p.a + " boils at " + p.bpA + " °C and " + p.b + " boils at " + p.bpB + " °C. Name the main attraction between molecules that accounts for the higher boiling point of " + p.a + ".", p.ans, "Apply the force model to the new pair, using the boiling points as dealt: " + p.a + " boils at " + p.bpA + " °C and " + p.b + " boils at " + p.bpB + " °C. The deciding structural difference is that " + p.why + ". That makes the main attraction behind the higher boiling point of " + p.a + " " + p.ans[0] + ".", { a: p.a, b: p.b });
 });
 
 // 6.6 Formation of ionic bonds
@@ -1745,8 +1744,10 @@ E("u2-61", 2, ["6.13"], 2, "gen", function () {
     "Both samples are mixtures and cannot be classified from property evidence"
   ];
   var ds = shuffle(cand.filter(function (x) { return x !== correct; })).slice(0, 3);
+  // Defect fix, Nov 29, 2026: article agreement in the solution ("an ionic", not "a ionic"), both sample positions.
+  var art = function (t) { return (t === "ionic" ? "an " : "a ") + t; };
   var prompt = "Two samples are tested. Sample A: melting point " + pa.mp() + " °C, conductivity as a solid: " + pa.cs + ", conductivity when molten or in solution: " + pa.cm + ", solubility in water: " + pa.sol + ". Sample B: melting point " + pb.mp() + " °C, conductivity as a solid: " + pb.cs + ", conductivity when molten or in solution: " + pb.cm + ", solubility in water: " + pb.sol + ". Which combined classification is correct?";
-  return mcq(prompt, correct, ds, "Classify each sample separately using its conductivity pattern. Sample A shows the pattern of a " + A + " substance (solid conductivity: " + pa.cs + "; molten or solution conductivity: " + pa.cm + "). Sample B shows the pattern of a " + B + " substance (solid conductivity: " + pb.cs + "; molten or solution conductivity: " + pb.cm + "). Combining the two results gives the correct option.", { a: A, b: B });
+  return mcq(prompt, correct, ds, "Classify each sample separately using its conductivity pattern. Sample A shows the pattern of " + art(A) + " substance (solid conductivity: " + pa.cs + "; molten or solution conductivity: " + pa.cm + "). Sample B shows the pattern of " + art(B) + " substance (solid conductivity: " + pb.cs + "; molten or solution conductivity: " + pb.cm + "). Combining the two results gives the correct option.", { a: A, b: B });
 });
 
 /* ============ Bank Strengthening Programme pass 2 (November 19, 2026) ============
