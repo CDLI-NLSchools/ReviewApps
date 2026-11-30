@@ -2,15 +2,23 @@
 // Cut verbatim from the standalone bank source
 // (math-1201-review/bank-src.js, lines 4642 to 4889).
 // CRMARKS: u2-square-diagonal=3
+// CRMARKS: u2-root-context=2
 // CRMARKS: u2-entire-radical-cr=3
 // CRMARKS: u2-prime-factor-cr=2
-// CRMARKS: u4-function-repair=3
 // CRMARKS: u4-table-extend-cr=3
 // CRMARKS: u4-graph-read-cr=2
 // CRMARKS: u4-pair-intercept-cr=2
 // CRMARKS: u5-point-from-slope-cr=3
 // CRMARKS: u5-slope-from-form-cr=2
 // CRMARKS: u5-line-point-cr=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u1-convert-choice=2
+// CRMARKS: u1-sa-choice=2
+// CRMARKS: u1-vol-choice=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u1-convert-choice=a
+// BIMODAL: u1-sa-choice=a
+// BIMODAL: u1-vol-choice=a
 /* Unit test pool fix additions, November 9, 2026 (additions only).
    Unit 1: three Level 2 multiple choice generators (the unit's Level 2
    entries were all numeric, so Section A had no Level 2 pool).
@@ -56,7 +64,7 @@ E("u1-sa-choice",1,["5.2"],2,"gen",function(){
       ans=2*(l*w+l*h+w*h);
       ds=[fmt(l*w*h),fmt(2*(l*h+w*h)),fmt(l*w+l*h+w*h)];
       prompt="A closed rectangular box is "+l+" cm long, "+w+" cm wide and "+h+" cm high. What is the surface area of the box, in square centimetres?";
-      sol="The box has three pairs of matching faces: \\[ 2(lw + lh + wh) = 2("+l+" \\times "+w+" + "+l+" \\times "+h+" + "+w+" \\times "+h+") = 2("+ (l*w+l*h+w*h) +") = "+ans+" \\] The surface area is <b>"+ans+" square centimetres</b>.";
+      sol="The box has three pairs of matching faces. Find the area of one face from each pair, double it, and add the three results: \\[ 2("+l+" \\times "+w+") + 2("+l+" \\times "+h+") + 2("+w+" \\times "+h+") = "+(2*l*w)+" + "+(2*l*h)+" + "+(2*w*h)+" = "+ans+" \\] The surface area is <b>"+ans+" square centimetres</b>.";
     }else{
       var r=pick([2,3,4,5,6,7,8]),hh=ri(4,15);
       ans=u1r2(2*3.14*r*(r+hh));
@@ -65,7 +73,7 @@ E("u1-sa-choice",1,["5.2"],2,"gen",function(){
       sol="The surface area is the two circular ends plus the curved side: \\[ 2\\pi r^2 + 2\\pi r h = 2(3.14)("+r+")("+r+" + "+hh+") = "+fmt(ans)+" \\] The surface area is <b>"+fmt(ans)+" square centimetres</b>.";
     }
   }while(!u1setOk([fmt(ans)].concat(ds))&&tries<90);
-  var q=mcq(prompt,fmt(ans),balDp(fmt(ans),ds),sol,{mode:mode,ans:ans});
+  var q=mcq(prompt,fmt(ans),balDp(fmt(ans),ds),sol,{mode:mode,ans:ans,shape:(mode===1)?"prism":"cylinder"});
   if(mode===1)q.figure=u1figPrism(l,w,h,fmt(l)+" cm",fmt(w)+" cm",fmt(h)+" cm");
   else q.figure=u1figCyl(r,hh,fmt(r)+" cm",fmt(hh)+" cm");
   return q;
@@ -96,24 +104,36 @@ E("u1-vol-choice",1,["5.4"],2,"gen",function(){
       sol="A pyramid is a pointed solid, so \\(V = \\frac{1}{3} A_b \\times h\\) with \\(A_b = "+s+"^2\\): \\[ V = \\frac{1}{3} \\times "+(s*s)+" \\times "+h3+" = "+ans+" \\] The volume is <b>"+ans+" cubic centimetres</b>.";
     }
   }while(!u1setOk([fmt(ans)].concat(ds))&&tries<90);
-  var q=mcq(prompt,fmt(ans),balDp(fmt(ans),ds),sol,{mode:mode,ans:ans});
+  var q=mcq(prompt,fmt(ans),balDp(fmt(ans),ds),sol,{mode:mode,ans:ans,shape:(mode===1)?"cylinder":(mode===2)?"cone":"pyramid"});
   if(mode===1)q.figure=u1figCyl(r,h,fmt(r)+" cm",fmt(h)+" cm");
   else if(mode===2)q.figure=u1figCone(r2,h2,{rLab:fmt(r2)+" cm",hLab:fmt(h2)+" cm"});
   else q.figure=u1figPyr(s,h3,{sLab:fmt(s)+" cm",hLab:fmt(h3)+" cm"});
   return q;
 });
 
-/* U2a. Squares and cubes in context, path not named (1.9, 1.20, L3, CR 3) */
-E("u2-square-diagonal",2,["1.9","1.20"],3,"gen",function(){
-  var mode=ri(1,3);
+/* U2a. Square area from its diagonal, path not named (1.9, 1.20, L2, CR 3).
+   Split Nov 24, 2026 (Jason's call): the area-to-perimeter and
+   volume-to-edge modes that used to deal here are prescribed
+   two-step applications with a decimal approximation, which is
+   Level 2 work, not Level 3; they now live in u2-root-context
+   below. This entry keeps the one mode whose path is not named:
+   the student has to see that the diagonal determines the area. */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The area follows from the diagonal by the taught Pythagoras chain (or its derived half-square relation); 1.20 names approximating an irrational number, and the diagonal template is the unit's standard problem.
+// LEVELBASIS: u2-square-diagonal=area of a square from its diagonal, by Pythagoras (1.9, 1.20)
+E("u2-square-diagonal",2,["1.9","1.20"],2,"gen",function(){
+  var d=2*ri(3,15),ans=d*d/2;
+  return numq("A square window has a diagonal of \\("+d+"\\) cm. What is the area of the window, in square centimetres?",
+    ans,0.01,
+    "The diagonal splits the square into two right triangles, and the area of a square can be built from its diagonal: the two triangles each have area \\(\\frac{d \\times d}{2} \\div 2\\), so together \\[ A = \\frac{d^2}{2} = \\frac{"+d+"^2}{2} = \\frac{"+(d*d)+"}{2} = "+ans+" \\] The area is <b>\\("+ans+"\\) square centimetres</b>.",
+    {mode:1,d:d,ans:ans});
+});
+
+/* U2a2. Roots in context: square area to perimeter, cube volume
+   to edge (1.9, 1.20, L2, CR 2). Split from u2-square-diagonal
+   Nov 24, 2026; see the note there. */
+E("u2-root-context",2,["1.9","1.20"],2,"gen",function(){
+  var mode=ri(1,2);
   if(mode===1){
-    var d=2*ri(3,15),ans=d*d/2;
-    return numq("A square window has a diagonal of \\("+d+"\\) cm. What is the area of the window, in square centimetres?",
-      ans,0.01,
-      "The diagonal splits the square into two right triangles, and the area of a square can be built from its diagonal: the two triangles each have area \\(\\frac{d \\times d}{2} \\div 2\\), so together \\[ A = \\frac{d^2}{2} = \\frac{"+d+"^2}{2} = \\frac{"+(d*d)+"}{2} = "+ans+" \\] The area is <b>\\("+ans+"\\) square centimetres</b>.",
-      {mode:mode,d:d,ans:ans});
-  }
-  if(mode===2){
     var A=pick([30,32,38,40,42,45,48,50,52,55,58,60,62,65,68,70,72,75,78,80,82,85,88,90,92,95,98]);
     var side=Math.sqrt(A),per=Math.round(4*side*10)/10;
     return numq("A square garden plot has an area of \\("+A+"\\) square metres. What is the perimeter of the plot, to the nearest tenth of a metre?",
@@ -155,8 +175,10 @@ E("u2-prime-factor-cr",2,["1.12"],2,"gen",function(){
     {N:N,ans:P});
 });
 
-/* U4a. Repair a wrong claim about functions (4.6, 4.8, L3, CR 3) */
-E("u4-function-repair",4,["4.6","4.8"],3,"var",varset([
+/* U4a. Repair a wrong claim about functions (4.6, 4.8, L2, CR 3) */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The error must be named, but the misconceptions are the unit's canonical pair and one application of the definition decides each deal; the same scenarios repeat across deals (recognition test).
+// LEVELBASIS: u4-function-repair=correct the canonical wrong claims about functions (4.6, 4.8)
+E("u4-function-repair",4,["4.6","4.8"],2,"var",varset([
   function(){var key="The claim is wrong: an output may repeat; the relation is a function because each input has exactly one output";
     return mcq("A student says the relation \\(\\{(2, 4), (3, 4), (5, 6)\\}\\) is not a function, because the output 4 appears twice. Which statement identifies the error and gives the correct conclusion?",
     key,

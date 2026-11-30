@@ -13,6 +13,45 @@
 // CRMARKS: u5-eq-two-points=3
 // CRMARKS: u5-eq-parallel-perp=2
 // CRMARKS: u5-slope-error=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u5-slope-rise-run=2
+// CRMARKS: u5-slope-any-two=3
+// CRMARKS: u5-slope-sign=2
+// CRMARKS: u5-slope-hv=2
+// CRMARKS: u5-draw-line=2
+// CRMARKS: u5-another-point=2
+// CRMARKS: u5-match-graphs=2
+// CRMARKS: u5-graph-strategy=2
+// CRMARKS: u5-graph-form=2
+// CRMARKS: u5-compare-forms=3
+// CRMARKS: u5-equivalent=3
+// CRMARKS: u5-identify-form=2
+// CRMARKS: u5-pk-express-rate=2
+// CRMARKS: u5-pk-two-term-ratio=2
+// CRMARKS: u5-pk-which-is-solution=2
+// CRMARKS: u5-pk-graph-equation=2
+// CRMARKS: u5-pk-construct-graph=2
+// BIMODAL: u5-rewrite-form=b
+// BIMODAL: u5-eq-two-points=b
+// BIMODAL: u5-eq-parallel-perp=b
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u5-slope-rise-run=a
+// BIMODAL: u5-slope-any-two=b
+// BIMODAL: u5-slope-sign=b
+// BIMODAL: u5-slope-hv=b
+// BIMODAL: u5-draw-line=b
+// BIMODAL: u5-another-point=a
+// BIMODAL: u5-match-graphs=b
+// BIMODAL: u5-graph-strategy=b
+// BIMODAL: u5-graph-form=a
+// BIMODAL: u5-compare-forms=b
+// BIMODAL: u5-equivalent=b
+// BIMODAL: u5-identify-form=a
+// BIMODAL: u5-pk-express-rate=a
+// BIMODAL: u5-pk-two-term-ratio=a
+// BIMODAL: u5-pk-which-is-solution=a
+// BIMODAL: u5-pk-graph-equation=a
+// BIMODAL: u5-pk-construct-graph=a
 /* Math 1201 Review, Unit 5: Linear Functions (tranche 2).
    All scenarios and numbers are original to this bank; sources gave types only.
    Helper prefix: u5. Every entry returns the same question type on every draw.
@@ -148,8 +187,10 @@ E("u5-slope-rise-run",5,["4.18"],1,"gen",function(){
     prm);
 });
 
-/* ================= 3. why any two points give the same slope (4.20, L3, var, SR) ================= */
-E("u5-slope-any-two",5,["4.20"],3,"var",varset([
+/* ================= 3. why any two points give the same slope (4.20, L2, var, SR) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 4.20 names explaining why the slope of a line can be determined using any two points; the taught explanation (constant rate of change, similar triangles) recognized among near-identical variants.
+// LEVELBASIS: u5-slope-any-two=recognize why the slope is the same for any two points on a line (4.20)
+E("u5-slope-any-two",5,["4.20"],2,"var",varset([
   function(){var key="The rise and run between any two points form similar triangles, so the ratio of rise to run stays constant";
     return mcq("Why does using any two points on a straight line always give the same slope?",
     key,
@@ -346,8 +387,10 @@ E("u5-parallel-perp",5,["4.26"],1,"gen",function(){
     {m1N:m1N,m1D:m1D,b1:b1,m2N:m2N,m2D:m2D,b2:b2,rel:rel,keyText:key});
 });
 
-/* ================= 10. contextual slope problem with a decision (4.27, L3, num, CR 3) ================= */
-E("u5-slope-context",5,["4.27"],3,"gen",function(){
+/* ================= 10. contextual slope problem with a decision (4.27, L2, num, CR 3) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 4.27 names solving a contextual problem involving slope; the taught routines (compare slopes over a common run; apply the limiting slope, then adjust the length).
+// LEVELBASIS: u5-slope-context=compare or apply slopes in a measurement context (4.27)
+E("u5-slope-context",5,["4.27"],2,"gen",function(){
   var mode=ri(1,4);
   if(mode===1){
     var run=pick([120,144,168,192,216,240,264,288,312,360]),allowed=run/12,extra=pick([3,4,5,6,7,8,9,10,11,12,14,15,16,18,20,22,24]),actual=allowed+extra;
@@ -469,8 +512,10 @@ E("u5-graph-form",5,["4.35"],2,"gen",function(){
     {mode:mode,mN:mN3,mD:mD3,x1:x1,y1:y1,ansVal:b3});
 });
 
-/* ================= 14. equation from contextual data, then use it (4.36, L3, num, CR 2) ================= */
-E("u5-context-line",5,["4.36"],3,"gen",function(){
+/* ================= 14. equation from contextual data, then use it (4.36, L2, num, CR 2) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 4.36 names graphing linear data from a context and writing the equation of the resulting line; the canonical slope, intercept, evaluate chain.
+// LEVELBASIS: u5-context-line=build a line from two contextual data points and evaluate it (4.36)
+E("u5-context-line",5,["4.36"],2,"gen",function(){
   var mode=ri(1,4),m,b,x1,x2,x3,prompt;
   var step=ri(2,4),extra=ri(2,5);x1=ri(1,4);x2=x1+step;x3=x2+extra;
   if(mode===1){m=pick([6,8,10,12,15]);b=pick([5,10,15,20,25]);
@@ -597,8 +642,10 @@ E("u5-eq-two-points",5,["4.43"],2,"gen",function(){
     {mN:mN,mD:mD,b:b,x1:x1,y1:y1,x2:x2,y2:y2,keyStr:key});
 });
 
-/* ================= 21. equation parallel or perpendicular to a given line (4.44, L3, mcq, CR 2) ================= */
-E("u5-eq-parallel-perp",5,["4.44"],3,"gen",function(){
+/* ================= 21. equation parallel or perpendicular to a given line (4.44, L2, mcq, CR 2) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 4.44 names writing the equation of a linear relation given a point and a parallel or perpendicular line; the taught slope rule plus substitution.
+// LEVELBASIS: u5-eq-parallel-perp=equation of a line through a point, parallel or perpendicular to a given line (4.44)
+E("u5-eq-parallel-perp",5,["4.44"],2,"gen",function(){
   var mode=ri(1,2); /* 1 parallel, 2 perpendicular */
   var s=u5pickSlope(),m1N=s[0],m1D=s[1],b1=ri(-8,8);
   var m2N,m2D;
@@ -619,8 +666,10 @@ E("u5-eq-parallel-perp",5,["4.44"],3,"gen",function(){
     {mode:mode,m1N:m1N,m1D:m1D,b1:b1,m2N:m2N,m2D:m2D,x:x,y:y,b2:b2,keyStr:key});
 });
 
-/* ================= 22. error in a slope calculation (4.18, 4.43, L3, num, CR 2) ================= */
-E("u5-slope-error",5,["4.18","4.43"],3,"gen",function(){
+/* ================= 22. error in a slope calculation (4.18, 4.43, L2, num, CR 2) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The student is never asked to identify the error, only for the correct slope; as delivered the item is the two-point slope routine of 4.18 and 4.43 (error-framing principle, Nov 26, 2026).
+// LEVELBASIS: u5-slope-error=compute the slope a flawed attempt was attempting (4.18, 4.43)
+E("u5-slope-error",5,["4.18","4.43"],2,"gen",function(){
   var pairs=[[3,1],[2,1],[1,2],[3,2],[5,2],[-2,1],[-3,2],[-1,2],[4,5],[3,4],[5,4],[-4,5],[-3,4],[2,5],[-2,5],[5,1],[-5,2]];
   var pr=pick(pairs),mN=pr[0],mD=pr[1];
   var t=pick([1,2,3]),x1=ri(-6,6),y1=ri(-6,10),x2=x1+mD*t,y2=y1+mN*t;

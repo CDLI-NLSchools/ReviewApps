@@ -8,10 +8,30 @@
 // CRMARKS: u7-clinometer=3
 // CRMARKS: u7-solve-triangle=3
 // CRMARKS: u7-two-triangles=2
-// CRMARKS: u7-elevation-decision=2
 // CRMARKS: u7-rope-angle=2
 // CRMARKS: u7-ramp-run=3
 // CRMARKS: u7-brace-leftover=2
+// CRMARKS: u7-wcr-two-observation-height=5
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u7-label-sides=2
+// CRMARKS: u7-ratio-similar=2
+// CRMARKS: u7-ratio-def=2
+// CRMARKS: u7-choose-ratio=2
+// CRMARKS: u7-pk-is-right=2
+// CRMARKS: u7-add-identify-side=2
+// CRMARKS: u7-add-solve-hypotenuse=2
+// CRMARKS: u7-add-ramp-angle=2
+// CRMARKS: u7-add-ratio-345=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u7-label-sides=a
+// BIMODAL: u7-ratio-similar=b
+// BIMODAL: u7-ratio-def=a
+// BIMODAL: u7-choose-ratio=a
+// BIMODAL: u7-pk-is-right=a
+// BIMODAL: u7-add-identify-side=a
+// BIMODAL: u7-add-solve-hypotenuse=a
+// BIMODAL: u7-add-ramp-angle=a
+// BIMODAL: u7-add-ratio-345=a
 /* Math 1201 Review, Unit 7: Trigonometry (tranche 2).
    All scenarios and numbers are original to this bank; sources gave types only.
    Helper prefix: u7. Degrees only. Every entry returns the same question
@@ -484,8 +504,10 @@ E("u7-pythagoras",7,["7.5","7.7"],1,"gen",function(){
   return q;
 });
 
-/* ================= 8. clinometer indirect measurement (7.5, L3, gen num, CR 3) ================= */
-E("u7-clinometer",7,["7.5"],3,"gen",function(){
+/* ================= 8. clinometer indirect measurement (7.5, L2, gen num, CR 3) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 7.5 names solving a problem involving direct and indirect measurements using the trigonometric ratios and instruments such as a clinometer; the taught tangent ratio then add the instrument height template.
+// LEVELBASIS: u7-clinometer=height from a clinometer angle, tangent ratio plus instrument height (7.5)
+E("u7-clinometer",7,["7.5"],2,"gen",function(){
   var prof=pick([
     {obj:"tree in a park",dLo:12,dHi:30,thHi:50,add:pick([1.5,1.6,1.7]),addWhat:"the observer's eyes are",addUnit:"above the ground"},
     {obj:"office building",art:"an",dLo:25,dHi:60,thHi:62,add:pick([1.5,1.6,1.7]),addWhat:"the observer's eyes are",addUnit:"above the ground"},
@@ -596,8 +618,10 @@ E("u7-solve-triangle",7,["7.6"],2,"gen",function(){
   return q;
 });
 
-/* ================= 10. two right triangles (7.7, L3, gen num, CR 2) ================= */
-E("u7-two-triangles",7,["7.7"],3,"gen",function(){
+/* ================= 10. two right triangles (7.7, L2, gen num, CR 2) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 7.7 names solving a problem that involves one or more right triangles, and its Focus text expects problems involving two or more right triangles outright; both modes are taught chains.
+// LEVELBASIS: u7-two-triangles=solve the two-right-triangle measurement problem (7.7)
+E("u7-two-triangles",7,["7.7"],2,"gen",function(){
   var mode=ri(1,3);
   if(mode===1){
     var D=ri(40,120),a1=pick([28,30,32,35,38,40,42,45]),a2=pick([35,38,40,42,45,48,50,52,55]),tries=0;
@@ -635,8 +659,10 @@ E("u7-two-triangles",7,["7.7"],3,"gen",function(){
   return q;
 });
 
-/* ================= 11. elevation decision (7.5, 7.7, L3, gen mcq, CR 2) ================= */
-E("u7-elevation-decision",7,["7.5","7.7"],3,"gen",function(){
+/* ================= 11. elevation decision (7.5, 7.7, L2, gen mcq, CR 2) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Compute the reach or length by the taught ratio or the Pythagorean theorem, then the taught comparison (against the sill height; round up to a sold length).
+// LEVELBASIS: u7-elevation-decision=compute a reach or length and judge it against the stated requirement (7.5, 7.7)
+E("u7-elevation-decision",7,["7.5","7.7"],2,"gen",function(){
   var mode=pick(["cable","reach"]);
   if(mode==="cable"){
     var sub=pick(["angle","triple"]),raw,margin=pick([1,1.5,2,2.5]),step=pick([2,5]),facts,P;
@@ -1079,6 +1105,128 @@ E("u7-pk-draw-similar", 7, ["7.2"], 1, "gen", function () {
   if (figB2) q.figure = u7Svg(345, 170, figB2, "Polygon with labelled sides");
   return q;
 }, ["A similar drawing multiplies every side by the same scale factor.", "Take the named side and multiply it by the scale factor."]);
+
+/* Bimodal build additions (Nov 19, 2026): four selected-response entries on the thinnest Unit 7 indicators (7.1, 7.6, 7.3, 7.2). SME-flagged for the specialist pass. */
+/* ================= add: identify a named side (7.1, L1, gen mcq) ================= */
+E("u7-add-identify-side",7,["7.1"],1,"gen",function(){
+  var ns=u7names(),X=ns[0],Y=ns[1],R=ns[2];
+  var marked=pick([X,Y]),other=(marked===X?Y:X);
+  var hyp=u7side(X,Y),oppM=u7side(other,R),adjM=u7side(marked,R);
+  var ask=pick(["hyp","opp","adj"]);
+  var key=(ask==="hyp"?hyp:(ask==="opp"?oppM:adjM));
+  var sides=[hyp,oppM,adjM].filter(function(s){return s!==key;});
+  var ds=["\\("+sides[0]+"\\)","\\("+sides[1]+"\\)","Angle "+marked];
+  var askText=(ask==="hyp"?"the <b>hypotenuse</b>":(ask==="opp"?"the side <b>opposite</b> angle "+marked:"the side <b>adjacent</b> to angle "+marked));
+  var reason=(ask==="hyp"?
+    "The hypotenuse is the side opposite the right angle at "+R+", and it joins "+X+" and "+Y+".":
+    (ask==="opp"?
+    "The side opposite angle "+marked+" does not touch angle "+marked+"; it joins "+other+" and "+R+".":
+    "The side adjacent to angle "+marked+" forms that angle together with the hypotenuse; it joins "+marked+" and "+R+"."));
+  var tri=X+Y+R;
+  var q=mcq("Triangle "+tri+" is a right triangle with the right angle at "+R+". Angle "+marked+" is marked. Which side is "+askText+"?",
+    "\\("+key+"\\)",ds,
+    "In triangle "+tri+" the right angle is at "+R+". "+reason+" The side asked for is <b>\\("+key+"\\)</b>.",
+    {X:X,Y:Y,R:R,marked:marked,ask:ask,keyText:key});
+  var angLab=[null,null,null];angLab[marked===X?0:1]=marked;
+  q.figure=triSVG(4,3,5,{L:[X,Y,R],ang:angLab,side:[Y+R,X+R,X+Y]});
+  return q;
+});
+
+/* ================= add: hypotenuse from the two legs (7.6, L2, gen mcq) ================= */
+E("u7-add-solve-hypotenuse",7,["7.6"],2,"gen",function(){
+  var fams=[[[3,4,5],2,8],[[5,12,13],1,3],[[8,15,17],1,2],[[7,24,25],1,2]];
+  var fam=pick(fams),t=fam[0],k=ri(fam[1],fam[2]);
+  var legA=t[0]*k,legB=t[1]*k,hyp=t[2]*k;
+  if(Math.random()<0.5){var sw=legA;legA=legB;legB=sw;}
+  var unit=pick(["cm","m"]);
+  var key=""+hyp;
+  var ds=u7pickS3(key,[""+(legA+legB),""+(hyp+legA),""+Math.abs(legA-legB),""+(hyp+legB),""+(legA+legB+2)]);
+  var prompt=pick([
+    "A right triangle ABC has the right angle at C. Side AC is \\("+legA+"\\) "+unit+" and side BC is \\("+legB+"\\) "+unit+". What is the length of the hypotenuse AB, in "+(unit==="cm"?"centimetres":"metres")+"?",
+    "In right triangle ABC, the right angle is at C, side AC is \\("+legA+"\\) "+unit+", and side BC is \\("+legB+"\\) "+unit+". Find the length of the hypotenuse AB, in "+(unit==="cm"?"centimetres":"metres")+".",
+    "A right triangle ABC has the right angle at C, with legs AC of \\("+legA+"\\) "+unit+" and BC of \\("+legB+"\\) "+unit+". Give the length of the hypotenuse AB, in "+(unit==="cm"?"centimetres":"metres")+"."
+  ]);
+  return mcq(prompt,key,ds,
+    "Use the Pythagorean theorem with the two legs: \\[ \\begin{aligned} AB^2 &= "+legA+"^2 + "+legB+"^2 \\\\ AB^2 &= "+(legA*legA)+" + "+(legB*legB)+" \\\\ AB^2 &= "+(hyp*hyp)+" \\\\ AB &= "+hyp+" \\end{aligned} \\] The length of the hypotenuse AB is <b>\\("+hyp+"\\) "+unit+"</b>.",
+    {legA:legA,legB:legB,hyp:hyp,unit:unit,keyText:key});
+});
+
+/* ================= add: angle of a ramp from rise and run (7.3, L2, gen mcq) ================= */
+E("u7-add-ramp-angle",7,["7.3"],2,"gen",function(){
+  var ctxs=[
+    {what:"A loading ramp",riseWord:"rises",runWord:"horizontal run"},
+    {what:"A garden path on a slope",riseWord:"climbs",runWord:"horizontal distance"},
+    {what:"A roof section",riseWord:"rises",runWord:"horizontal run"}
+  ];
+  var ctx=pick(ctxs);
+  var R,D,raw,tries=0;
+  do{R=ri(2,9);D=ri(3,12);raw=u7atanD(R/D);tries++;}while((raw<14||raw>68)&&tries<100);
+  var ans=Math.round(raw);
+  var cands=shuffle([90-ans,ans+5,ans-5,ans+8,ans-8,ans+3,ans-3]).filter(function(v){return v>=10&&v<=80&&v!==ans;});
+  var seenD={},dsNums=[];
+  cands.forEach(function(v){if(dsNums.length<3&&!seenD[v]){seenD[v]=1;dsNums.push(v);}});
+  var key="\\("+ans+"^\\circ\\)";
+  var ds=dsNums.map(function(v){return "\\("+v+"^\\circ\\)";});
+  var q=mcq(ctx.what+" "+ctx.riseWord+" "+R+" m over a "+ctx.runWord+" of "+D+" m. What angle, in degrees, does it make with the horizontal, to the nearest degree?",
+    key,ds,
+    "The rise is the side opposite the angle and the run is the side adjacent to it, so use tangent and then the inverse: \\[ \\begin{aligned} \\tan \\theta &= "+FR(R,D)+" \\\\ \\theta &= \\tan^{-1}\\left("+FR(R,D)+"\\right) \\\\ &\\approx "+ans+"^\\circ \\end{aligned} \\] The angle with the horizontal is <b>\\("+ans+"^\\circ\\)</b>.",
+    {ctxWhat:ctx.what,R:R,D:D,ans:ans,keyText:key});
+  q.figure=u7triSceneSVG({vert:R,ground:D,slant:Math.sqrt(R*R+D*D),vertLabel:R+" m",groundLabel:D+" m",slantLabel:"",angle:"?"});
+  return q;
+});
+
+/* ================= add: ratio value in a 3-4-5 family triangle (7.2, L2, gen mcq) ================= */
+E("u7-add-ratio-345",7,["7.2"],2,"gen",function(){
+  var ns=u7names(),X=ns[0],Y=ns[1],R=ns[2];
+  var k=ri(1,6),swap=Math.random()<0.5;
+  var legXR=(swap?4:3)*k,legYR=(swap?3:4)*k,hyp=5*k;
+  var ang=pick([X,Y]);
+  var opp=(ang===X?legYR:legXR), adj=(ang===X?legXR:legYR);
+  var fn=pick(["sin","cos","tan"]);
+  var num,den;
+  if(fn==="sin"){num=opp;den=hyp;}else if(fn==="cos"){num=adj;den=hyp;}else{num=opp;den=adj;}
+  var key="\\("+u7fracS(num,den)+"\\)";
+  var all=[[opp,hyp],[adj,hyp],[opp,adj],[adj,opp],[hyp,opp],[hyp,adj]];
+  var cands=[];
+  all.forEach(function(pr){var s="\\("+u7fracS(pr[0],pr[1])+"\\)";if(s!==key)cands.push(s);});
+  cands=shuffle(cands);
+  var ds=u7pickS3(key,cands);
+  var fnName=(fn==="sin"?"sine":fn==="cos"?"cosine":"tangent");
+  var ratioWord=(fn==="tan"?"opposite over adjacent":fn==="sin"?"opposite over hypotenuse":"adjacent over hypotenuse");
+  var unit=pick(["cm","m"]);
+  var q=mcq("Triangle "+X+Y+R+" is a right triangle with the right angle at "+R+". Side "+X+R+" is \\("+legXR+"\\) "+unit+", side "+Y+R+" is \\("+legYR+"\\) "+unit+", and side "+X+Y+" is \\("+hyp+"\\) "+unit+". What is the value of \\(\\"+fn+" "+ang+"\\)?",
+    key,ds,
+    "The "+fnName+" ratio is "+ratioWord+". For angle "+ang+", the opposite side is \\("+opp+"\\) "+unit+", the adjacent side is \\("+adj+"\\) "+unit+", and the hypotenuse is \\("+hyp+"\\) "+unit+": \\[ \\begin{aligned} \\"+fn+" "+ang+" &= "+FR(num,den)+(u7red(num,den)[1]===1?"":" \\\\ &= "+u7fracS(num,den))+" \\end{aligned} \\] The value of \\(\\"+fn+" "+ang+"\\) is <b>"+key+"</b>.",
+    {ang:ang,fn:fn,opp:opp,adj:adj,hyp:hyp,k:k,keyText:key});
+  q.figure=triSVG(legYR,legXR,hyp,{L:[X,Y,R],side:[legYR+" "+unit,legXR+" "+unit,hyp+" "+unit]});
+  return q;
+});
+
+/* ============ Bimodal build denomination repair (Nov 20, 2026).
+   One written entry whose 5 marks restore an exact 14-mark
+   Section B for the Unit 7 test: once the non-strippable entries
+   left the constructed-response pool, the remaining pool
+   (3, 3, 3, 2, 2, 2) could not sum to 14; 5 + 3 + 3 + 3 can.
+   SME-flagged for the specialist pass. ============ */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 7.7's named two-triangle performance in its canonical written form; the difference of the two tangent relations is the taught assembly for this problem type.
+// LEVELBASIS: u7-wcr-two-observation-height=height from two angles of elevation at a known separation (7.7)
+E("u7-wcr-two-observation-height",7,["7.7"],2,"gen",function(){
+  var fam=pick([
+    {obj:"a tower",objD:"the tower",from:"a point on level ground",toward:"straight toward the tower"},
+    {obj:"a communications mast",objD:"the communications mast",from:"a point on level ground",toward:"straight toward the mast"},
+    {obj:"a water tank on a stand",objD:"the water tank",from:"a point on level ground",toward:"straight toward the stand"}
+  ]);
+  var th1=pick(U7_ANGLES.filter(function(a){return a>=25&&a<=40;}));
+  var th2=pick(U7_ANGLES.filter(function(a){return a>=th1+10&&a<=62;}));
+  var d=ri(8,40);
+  var c1=1/u7tanD(th1),c2=1/u7tanD(th2),ans=u7r1(d/(c1-c2));
+  function f4(n){return (Math.round(n*10000)/10000).toFixed(4);}
+  var q=numq("From "+fam.from+", the angle of elevation to the top of "+fam.obj+" is \\("+th1+"^\\circ\\). After walking \\("+d+"\\) m "+fam.toward+", the angle of elevation is \\("+th2+"^\\circ\\). Find the height of "+fam.objD+", in metres, to the nearest tenth. Show your work.",
+    ans,0.06,
+    "Let \\(h\\) be the height and \\(x\\) the distance from the closer point to the base. From the closer point, \\(\\tan "+th2+"^\\circ = \\frac{h}{x}\\), so \\(x = \\frac{h}{\\tan "+th2+"^\\circ}\\). From the farther point, \\(x + "+d+" = \\frac{h}{\\tan "+th1+"^\\circ}\\). Subtracting the two expressions for \\(x\\) removes it: \\[ \\begin{aligned} "+d+" &= h\\left(\\frac{1}{\\tan "+th1+"^\\circ} - \\frac{1}{\\tan "+th2+"^\\circ}\\right) \\\\ &= h\\left("+f4(c1)+" - "+f4(c2)+"\\right) \\\\ &= "+f4(c1-c2)+"h \\\\ h &= \\frac{"+d+"}{"+f4(c1-c2)+"} \\\\ &\\approx "+u7f1(ans)+" \\end{aligned} \\] The height is <b>\\("+u7f1(ans)+"\\) m</b>.",
+    {th1:th1,th2:th2,d:d,ans:ans});
+  return q;
+});
 
 /* PK tranche metadata pass for Unit 7. The tranche's own entries are flagged here.  */
 var PKT_U7_FOR=["7.1","7.2","7.3","7.4","7.5","7.6","7.7"];

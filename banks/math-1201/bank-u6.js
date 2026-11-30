@@ -10,6 +10,34 @@
 // CRMARKS: u6-word-problem=2
 // CRMARKS: u6-mixture=2
 // CRMARKS: u6-travel=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u6-model=3
+// CRMARKS: u6-relate=2
+// CRMARKS: u6-intersection=2
+// CRMARKS: u6-strategy=2
+// CRMARKS: u6-verify=2
+// CRMARKS: u6-pk-context-equation=2
+// CRMARKS: u6-pk-balance-model=2
+// CRMARKS: u6-pk-which-is-solution=2
+// CRMARKS: u6-pk-table-equation=2
+// CRMARKS: u6-add-term-meaning=3
+// CRMARKS: u6-add-strategy-choice=3
+// CRMARKS: u6-add-count-standard=2
+// BIMODAL: u6-word-problem=a
+// BIMODAL: u6-solution-count=a
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u6-model=b
+// BIMODAL: u6-relate=b
+// BIMODAL: u6-intersection=b
+// BIMODAL: u6-strategy=b
+// BIMODAL: u6-verify=b
+// BIMODAL: u6-pk-context-equation=a
+// BIMODAL: u6-pk-balance-model=a
+// BIMODAL: u6-pk-which-is-solution=a
+// BIMODAL: u6-pk-table-equation=a
+// BIMODAL: u6-add-term-meaning=b
+// BIMODAL: u6-add-strategy-choice=b
+// BIMODAL: u6-add-count-standard=a
 /* Math 1201 Review, Unit 6: Systems of Linear Equations (tranche 2).
    All scenarios and numbers are original to this bank; sources gave types only.
    Helper prefix: u6. Every entry returns the same question type on every draw.
@@ -168,8 +196,10 @@ E("u6-solve-graph",6,["4.53"],2,"gen",function(){
     {mode:mode,pts:pts,X:X,Y:Y,ask:ask,ans:ans});
 });
 
-/* ================= 5. problem solved by a system, setup not announced (4.54, L3, gen num, CR 3) ================= */
-E("u6-problem",6,["4.54"],3,"gen",function(){
+/* ================= 5. problem solved by a system, setup not announced (4.54, L2, gen num, CR 3) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 4.54 names solving a problem that involves a system of linear equations; the canonical two-purchase template, assembled the same way every deal.
+// LEVELBASIS: u6-problem=build and solve the two-purchase system (4.54)
+E("u6-problem",6,["4.54"],2,"gen",function(){
   var profs=[
     {intro:"A cafe sells baked goods to two customers on the same morning.",n1:"scones",n2:"muffins",buyer:"customer"},
     {intro:"A fruit stand sells bags of fruit to two shoppers on the same day.",n1:"bags of strawberries",n2:"bags of blueberries",buyer:"shopper"},
@@ -284,8 +314,10 @@ E("u6-strategy",6,["4.56"],1,"var",varset([
     {stmt:true,keyText:key});}
 ]));
 
-/* ================= 8. number of solutions (4.57, L3, gen mcq, CR 2) ================= */
-E("u6-solution-count",6,["4.57"],3,"gen",function(){
+/* ================= 8. number of solutions (4.57, L2, gen mcq, CR 2) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 4.57 names explaining, using examples, why a system may have no solution, one solution or an infinite number; as delivered the taught slope and intercept comparison decides.
+// LEVELBASIS: u6-solution-count=classify a system by comparing slopes and intercepts (4.57)
+E("u6-solution-count",6,["4.57"],2,"gen",function(){
   var m1=pick([-3,-2,-1,1,2,3]),b1=ri(-8,8);
   var cls=ri(1,3),m2,b2;
   if(cls===1){m2=pick([-3,-2,-1,1,2,3]);var t=0;while(m2===m1&&t<50){m2=pick([-3,-2,-1,1,2,3]);t++;}b2=ri(-8,8);}
@@ -338,8 +370,10 @@ E("u6-verify",6,["4.53","4.55"],1,"gen",function(){
     {m1:m1,b1:b1,m2:m2,b2:b2,px:px,py:py,cat:cat,stmt:true,keyText:key});
 });
 
-/* ================= 10. break-even and cheaper plan (4.54, L3, gen num, CR 2) ================= */
-E("u6-break-even",6,["4.54"],3,"gen",function(){
+/* ================= 10. break-even and cheaper plan (4.54, L2, gen num, CR 2) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 4.54 names solving a problem that involves a system of linear equations; the equate and solve template, and the evaluate both plans template.
+// LEVELBASIS: u6-break-even=break-even point of two cost plans (4.54)
+E("u6-break-even",6,["4.54"],2,"gen",function(){
   var profs=[
     {intro:"A community gym offers two class passes.",unit:"classes attended",per:"class attended"},
     {intro:"A print studio offers two pricing plans for posters.",unit:"posters printed",per:"poster printed"},
@@ -691,6 +725,102 @@ E("u6-pk-table-equation", 6, ["4.50"], 2, "gen", function () {
       { t: "\\(y = " + u6lin(P, S + P, "x") + "\\)", fb: "The step is right, but the start value is too big. Use the y value when x is 0." }
     ], sol, { mode: "table-equation", S: S, P: P, x0: x0 });
 }, ["Find the step first: how much does y change when x grows by 1?", "The start value is the y value when x is 0; extend the pattern back if the table starts later."]);
+
+/* Bimodal build additions (Nov 19, 2026): three selected-response entries on the thinnest Unit 6 indicators (4.51, 4.56, 4.57). SME-flagged for the specialist pass. */
+/* ================= add: meaning of one term in a system (4.51, L2, gen mcq) ================= */
+E("u6-add-term-meaning",6,["4.51"],2,"gen",function(){
+  var ctxs=[
+    {place:"A theatre sells tickets for a school play",n1:"adult",n2:"child"},
+    {place:"A concert hall sells tickets for an evening concert",n1:"senior",n2:"junior"},
+    {place:"An arena sells tickets for a hockey game",n1:"adult",n2:"child"},
+    {place:"A museum sells tickets for a special exhibit",n1:"senior",n2:"junior"}
+  ];
+  var ctx=pick(ctxs);
+  var p=ri(11,24),q=ri(5,10),X=ri(20,60),Y=ri(15,50);
+  var T=X+Y,S=p*X+q*Y;
+  var askFirst=Math.random()<0.5;
+  var price=askFirst?p:q,name=askFirst?ctx.n1:ctx.n2,other=askFirst?ctx.n2:ctx.n1,varName=askFirst?"x":"y";
+  var key="The total cost, in dollars, of all the "+name+" tickets sold";
+  var ds=["The total cost, in dollars, of all the "+other+" tickets sold",
+    "The total number of all the "+name+" tickets sold at the venue",
+    "The cost, in dollars, of one single "+name+" ticket that is sold"];
+  return mcq(ctx.place+". Let \\(x\\) be the number of "+ctx.n1+" tickets sold and \\(y\\) be the number of "+ctx.n2+" tickets sold. One "+ctx.n1+" ticket costs "+p+" dollars and one "+ctx.n2+" ticket costs "+q+" dollars. In total, "+T+" tickets are sold for "+S+" dollars, giving the system \\(x + y = "+T+"\\) and \\("+p+"x + "+q+"y = "+S+"\\). What does the term \\("+price+varName+"\\) represent?",
+    key,ds,
+    "The term \\("+price+varName+"\\) multiplies the price of one "+name+" ticket, \\("+price+"\\) dollars, by the number of "+name+" tickets, \\("+varName+"\\). A price times a count gives a total cost for that group. The term represents <b>"+key.toLowerCase()+"</b>.",
+    {ctxPlace:ctx.place,askFirst:askFirst,p:p,q:q,X:X,Y:Y,keyText:key});
+});
+
+/* ================= add: choose a solving strategy (4.56, L2, var mcq) ================= */
+E("u6-add-strategy-choice",6,["4.56"],2,"var",varset([
+  function(){var key="Use substitution, because the second equation already gives x directly in terms of y, so it drops right into the first equation";
+    return mcq("A system consists of \\(5x + 2y = 34\\) and \\(x = 3y - 4\\). Which strategy fits this system best, and why?",
+    key,
+    ["Use elimination, because the first equation has coefficients 5 and 2, and those numbers line up for adding right away here",
+     "Use graphing, because the second equation already gives x directly in terms of y, and a picture is the only way to use that fact",
+     "Use substitution, because the first equation has both variables in it, so the second equation cannot be used anywhere at all"],
+    "Substitution works when one variable is already isolated. Here \\(x\\) is given directly as \\(3y - 4\\), so replacing \\(x\\) in the first equation leaves one equation in \\(y\\) alone. The best fit is <b>substitution, because the second equation already gives x directly in terms of y</b>.",
+    {stmt:true,keyText:key});},
+  function(){var key="Use elimination here, because the y terms are opposites, so adding the two equations removes y in a single step right away";
+    return mcq("A system consists of \\(3x + 4y = 25\\) and \\(5x - 4y = 7\\). Which strategy fits this system best, and why?",
+    key,
+    ["Use substitution, because the y terms are opposites, so one variable must be isolated before anything can be combined here",
+     "Use elimination, because the x terms are opposites, so adding the two equations removes x in a single step right away here",
+     "Use graphing, because the y terms are opposites, so only a picture can show what happens when the equations are combined"],
+    "Elimination works when one pair of terms cancels on adding or subtracting. Here the \\(y\\) terms, \\(4y\\) and \\(-4y\\), are opposites, so adding the equations removes \\(y\\) at once and leaves a single equation in \\(x\\). The best fit is <b>elimination, because the y terms are opposites</b>.",
+    {stmt:true,keyText:key});},
+  function(){var key="Use graphing, because the question asks only for an estimate of where the lines meet, and the graph gives that estimate directly";
+    return mcq("A question gives two lines drawn on a grid and asks for an estimate of the point where the two lines cross. Which strategy fits this task best, and why?",
+    key,
+    ["Use substitution, because the question asks only for an estimate of where the lines meet, and algebra gives exact values only",
+     "Use elimination, because the question asks only for an estimate of where the lines meet, and the coefficients are already lined up",
+     "Use graphing, because the question asks only for an exact algebraic answer, and a graph is the tool that produces exact values"],
+    "When only an estimate is needed and the lines are already drawn, reading the crossing point off the graph is the direct route; algebra would give an exact answer the question did not ask for. The best fit is <b>graphing, because the question asks only for an estimate of where the lines meet</b>.",
+    {stmt:true,keyText:key});},
+  function(){var key="Use substitution, because the first equation already gives y directly in terms of x, so it drops right into the second equation";
+    return mcq("A system begins with the equation \\(y = 2x + 5\\), followed by \\(4x - 3y = -6\\). Which strategy fits this system best, and why?",
+    key,
+    ["Use elimination, because the second equation has coefficients 4 and 3, and those numbers line up for adding right away here",
+     "Use graphing, because the first equation already gives y directly in terms of x, and a picture is the only way to use that fact",
+     "Use substitution, because the second equation has both variables in it, so the first equation cannot be used anywhere at all"],
+    "Substitution works when one variable is already isolated. Here \\(y\\) is given directly as \\(2x + 5\\), so replacing \\(y\\) in the second equation leaves one equation in \\(x\\) alone. The best fit is <b>substitution, because the first equation already gives y directly in terms of x</b>.",
+    {stmt:true,keyText:key});},
+  function(){var key="Use elimination, because doubling the first equation lines the y terms up as opposites, so adding then removes y in one step";
+    return mcq("A system consists of \\(x + 3y = 11\\) and \\(4x - 6y = 10\\). Which strategy fits this system best, and why?",
+    key,
+    ["Use substitution, because doubling the first equation lines the y terms up as opposites, so a variable must be isolated first",
+     "Use elimination, because tripling the first equation lines the y terms up as opposites, so adding then removes y in one step",
+     "Use graphing, because doubling the first equation lines the y terms up as opposites, so only a picture can combine the equations"],
+    "Elimination also works after one equation is multiplied to line up a pair of terms. Doubling the first equation makes its \\(y\\) term \\(6y\\), opposite the \\(-6y\\) in the second equation, so adding removes \\(y\\). The best fit is <b>elimination, because doubling the first equation lines the y terms up as opposites</b>.",
+    {stmt:true,keyText:key});}
+]));
+
+/* ================= add: number of solutions, standard form (4.57, L2, gen mcq) ================= */
+E("u6-add-count-standard",6,["4.57"],2,"gen",function(){
+  var cls=ri(1,3);
+  var a1=ri(1,5),b1=pick([-4,-3,-2,-1,1,2,3,4]),X=ri(-4,6),Y=ri(-4,6);
+  var c1=a1*X+b1*Y,a2,b2,c2,k;
+  if(cls===1){
+    a2=ri(1,5);b2=pick([-4,-3,-2,-1,1,2,3,4]);var t=0;
+    while(a1*b2===a2*b1&&t<60){a2=ri(1,5);b2=pick([-4,-3,-2,-1,1,2,3,4]);t++;}
+    c2=a2*X+b2*Y;
+  }else{
+    k=pick([2,3]);a2=k*a1;b2=k*b1;
+    c2=(cls===3)?k*c1:(k*c1+pick([3,5,7,9]));
+  }
+  var key=(cls===1?"Exactly one solution":(cls===2?"No solution exists here":"Infinitely many solutions"));
+  var allOpts=["Exactly one solution","No solution exists here","Infinitely many solutions","Exactly two solutions"];
+  var ds=allOpts.filter(function(s){return s!==key;});
+  var m1s=FR(-a1,b1),m2s=FR(-a2,b2);
+  var cmp=(cls===1?
+    "The slopes are different, so the lines cross at exactly one point.":
+    (cls===2?
+    "The slopes are the same but the lines are different parallels, since the second equation is not a multiple of the first, so the lines never meet.":
+    "The second equation is exactly "+k+" times the first, so both equations describe the very same line, and every point on it works."));
+  return mcq("How many solutions does this system of equations have? \\[ \\begin{aligned} "+u6std(a1,b1,c1)+" \\\\ "+u6std(a2,b2,c2)+" \\end{aligned} \\]",
+    key,ds,
+    "Write each equation with \\(y\\) as the subject to compare slopes. The first gives slope \\("+m1s+"\\) and the second gives slope \\("+m2s+"\\): \\[ \\begin{aligned} "+u6coefVar(b1,"y")+" &= "+(-a1)+"x + "+c1+" \\\\ "+u6coefVar(b2,"y")+" &= "+(-a2)+"x + "+c2+" \\end{aligned} \\] "+cmp+" The system has <b>"+key.toLowerCase()+"</b>.",
+    {cls:cls,a1:a1,b1:b1,c1:c1,a2:a2,b2:b2,c2:c2,keyText:key});
+});
 
 /* PK tranche metadata pass for Unit 6. The tranche's own entries are flagged here.  */
 var PKT_U6_FOR=["4.50","4.51","4.52","4.53","4.54","4.55","4.56","4.57"];

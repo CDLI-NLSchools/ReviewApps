@@ -5,10 +5,49 @@
 // CRMARKS: u4-rate-of-change=3
 // CRMARKS: u4-intercepts=2
 // CRMARKS: u4-intercepts-solve=2
-// CRMARKS: u4-context-problem=3
 // CRMARKS: u4-eval-function=2
 // CRMARKS: u4-solve-input=2
-// CRMARKS: u4-domain-decision=2
+// CRMARKS: u4-wcr-context-domain=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u4-situation-graph=2
+// CRMARKS: u4-sketch-situation=2
+// CRMARKS: u4-connect-points=3
+// CRMARKS: u4-represent=2
+// CRMARKS: u4-sort-graphs=2
+// CRMARKS: u4-graph-data=2
+// CRMARKS: u4-indep-dep=2
+// CRMARKS: u4-dr-linear=2
+// CRMARKS: u4-intercept-count=2
+// CRMARKS: u4-match-slope-intercept=2
+// CRMARKS: u4-match-representations=3
+// CRMARKS: u4-fn-notation=2
+// CRMARKS: u4-fn-convert=2
+// CRMARKS: u4-sketch-fn=2
+// CRMARKS: u4-pk-pattern-figure=2
+// CRMARKS: u4-pk-table-equation=2
+// CRMARKS: u4-pk-point-on-graph=2
+// CRMARKS: u4-pk-graph-describe=3
+// CRMARKS: u4-pk-evaluate-expression=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u4-situation-graph=b
+// BIMODAL: u4-sketch-situation=b
+// BIMODAL: u4-connect-points=b
+// BIMODAL: u4-represent=b
+// BIMODAL: u4-sort-graphs=a
+// BIMODAL: u4-graph-data=a
+// BIMODAL: u4-indep-dep=a
+// BIMODAL: u4-dr-linear=a
+// BIMODAL: u4-intercept-count=b
+// BIMODAL: u4-match-slope-intercept=b
+// BIMODAL: u4-match-representations=b
+// BIMODAL: u4-fn-notation=b
+// BIMODAL: u4-fn-convert=b
+// BIMODAL: u4-sketch-fn=b
+// BIMODAL: u4-pk-pattern-figure=a
+// BIMODAL: u4-pk-table-equation=a
+// BIMODAL: u4-pk-point-on-graph=a
+// BIMODAL: u4-pk-graph-describe=b
+// BIMODAL: u4-pk-evaluate-expression=a
 /* Math 1201 Review, Unit 4: Relations and Functions (tranche 2).
    All scenarios and numbers are original to this bank; sources gave types only.
    Helper prefix: u4. Every entry returns the same question type on every draw. */
@@ -133,8 +172,10 @@ E("u4-sketch-situation",4,["4.2"],1,"var",varset([
     {stmt:true,keyText:key});}
 ]));
 
-/* ================= 3. connect the points or not (4.3, L3, var) ================= */
-E("u4-connect-points",4,["4.3"],3,"var",varset([
+/* ================= 3. connect the points or not (4.3, L2, var) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 4.3 names explaining why data points should or should not be connected; the taught discrete or continuous check applied to the scenario.
+// LEVELBASIS: u4-connect-points=decide from the scenario whether intermediate values are meaningful (4.3)
+E("u4-connect-points",4,["4.3"],2,"var",varset([
   function(){var key="No: tickets are sold in whole numbers only, so points between the plotted values would have no meaning at all";
     return mcq("A graph plots the number of raffle tickets a student buys against the total cost of the tickets. Should the plotted points be connected?",
     key,
@@ -259,8 +300,10 @@ E("u4-is-function",4,["4.5"],1,"gen",function(){
   return mcq(prompt,key,[yesKey,yesAlt,dNoAlt],sol,{isFunc:false,pairs:pairs,repX:repX,repY1:repY1,repY2:repY2,keyText:key,stmt:true});
 });
 
-/* ================= 6. relations that are not functions (4.6, L3, var) ================= */
-E("u4-relation-not-function",4,["4.6"],3,"var",varset([
+/* ================= 6. relations that are not functions (4.6, L2, var) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 4.6 names explaining, using examples, why some relations are not functions; as delivered the student discriminates near-identical statements of the taught definition and its canonical examples.
+// LEVELBASIS: u4-relation-not-function=apply the function definition to the canonical relation examples (4.6)
+E("u4-relation-not-function",4,["4.6"],2,"var",varset([
   function(){var key="Every function is a relation, but a relation such as pairing one student with every course she takes is not a function";
     return mcq("Which statement correctly explains the link between relations and functions, using an example?",
     key,
@@ -332,8 +375,10 @@ E("u4-sort-graphs",4,["4.7"],1,"var",varset([
     {keyText:key});}
 ]));
 
-/* ================= 8. the general function rule (4.8, L3, var) ================= */
-E("u4-function-rule",4,["4.8"],3,"var",varset([
+/* ================= 8. the general function rule (4.8, L2, var) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 4.8 names generalizing and explaining rules for determining whether graphs and sets of ordered pairs represent functions; the rule statements and one-application conclusions are the taught material, recognized among near-identical variants.
+// LEVELBASIS: u4-function-rule=state and apply the taught function tests (4.8)
+E("u4-function-rule",4,["4.8"],2,"var",varset([
   function(){var key="A relation is a function when each input has exactly one output; on a graph, this means every vertical line meets it at most once";
     return mcq("Which statement gives the general rule for deciding whether a relation is a function, in both of its common forms?",
     key,
@@ -688,8 +733,10 @@ E("u4-read-graph",4,["4.31"],2,"gen",function(){
     {x1:x1,y1:y1,x2:x2,y2:y2,m:m,b:b,keyStr:key});
 });
 
-/* ================= 22. contextual linear problem (4.32, L3, gen, CR 3) ================= */
-E("u4-context-problem",4,["4.32"],3,"gen",function(){
+/* ================= 22. contextual linear problem (4.32, L2, gen, CR 3) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 4.32 names solving a contextual problem that involves intercepts, rate of change, domain or range; each mode is the taught interpretation routine for one feature of the model.
+// LEVELBASIS: u4-context-problem=interpret the intercept, rate of change, or sensible domain and range of a stated linear model (4.32)
+E("u4-context-problem",4,["4.32"],2,"gen",function(){
   var profs=[
     {name:"A community hall rental",item:"rental",startLabel:"booking fee",startUnit:"dollars",rateLabel:"per hour",rateUnit:"dollars per hour",xlab:"hours of rental",ylab:"total cost in dollars"},
     {name:"A water tank on a farm",item:"tank",startLabel:"starting volume",startUnit:"litres",rateLabel:"per minute of draining",rateUnit:"litres per minute",xlab:"minutes of draining",ylab:"volume left in litres",drain:true},
@@ -841,8 +888,10 @@ E("u4-sketch-fn",4,["4.49"],1,"var",varset([
     {keyText:key});}
 ]));
 
-/* ================= 29. error analysis on a function claim (4.5, 4.8, L3, var) ================= */
-E("u4-function-error",4,["4.5","4.8"],3,"var",varset([
+/* ================= 29. error analysis on a function claim (4.5, 4.8, L2, var) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. As u4-function-repair: the canonical misconceptions, decided by one application of the definition (recognition test); 4.5 names determining whether a set of ordered pairs represents a function.
+// LEVELBASIS: u4-function-error=correct the canonical wrong claims about functions (4.5, 4.8)
+E("u4-function-error",4,["4.5","4.8"],2,"var",varset([
   function(){var key="The student used the outputs; a repeated output is allowed, and the error is that the input 3 has two outputs, 4 and 7";
     return mcq("A student looks at the relation \\(\\{(3, 4), (5, 4), (3, 7)\\}\\) and says it is a function because the output \\(4\\) repeats in a tidy pattern. Which statement identifies the error and gives the correction?",
     key,
@@ -885,8 +934,10 @@ E("u4-function-error",4,["4.5","4.8"],3,"var",varset([
     {stmt:true,keyText:key});}
 ]));
 
-/* ================= 30. sensible domain or range decision (4.10, 4.12, L3, gen, CR 2) ================= */
-E("u4-domain-decision",4,["4.10","4.12"],3,"gen",function(){
+/* ================= 30. sensible domain or range decision (4.10, 4.12, L2, gen, CR 2) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicators 4.10 and 4.12 name determining the domain and range; each deal is the two taught decisions, the number type and the span, with the endpoints stated in the stem.
+// LEVELBASIS: u4-domain-decision=state the domain and range of a graphed linear relation (4.10, 4.12)
+E("u4-domain-decision",4,["4.10","4.12"],2,"gen",function(){
   var profs=[
     {name:"A theatre sells tickets for one show",thing:"tickets sold",unit:"tickets",discrete:true,capMin:80,capMax:240,outUnit:"dollars",outPer:12,outBase:0},
     {name:"A bakery sells muffins from one batch",thing:"muffins sold",unit:"muffins",discrete:true,capMin:24,capMax:96,outUnit:"dollars",outPer:3,outBase:0},
@@ -1127,6 +1178,45 @@ E("u4-pk-solve-two-step", 4, ["4.48"], 2, "gen", function () {
   var sol3 = "Collect the x terms on one side first: \\[ \\begin{aligned} " + fmt(a3) + "x &= " + u5lin(c3, b3) + " \\\\ " + fmt(a3 - c3) + "x &= " + fmt(b3) + " \\\\ x &= " + fmt(x2) + " \\end{aligned} \\] So the solution is <b>\\(x = " + fmt(x2) + "\\)</b>.";
   return numq("Solve the equation \\(" + fmt(a3) + "x = " + u5lin(c3, b3) + "\\). What is the value of \\(x\\)?", x2, 0.01, sol3, { mode: "ax=cx+b", a: a3, b: b3, c: c3 });
 }, ["Undo the operations in reverse order: deal with the constant term before the term attached to x.", "First isolate the x term on one side, using the same operation on both sides."]);
+
+/* Bimodal build additions (Nov 19, 2026): one written-form context entry on sensible domain and range for Unit 4. SME-flagged for the specialist pass. */
+/* ================= written: context domain, range and evaluation (4.10, L2, var text) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem hands over the model and the constraint; the work is translating the constraint into the zero condition and solving a one-step linear equation.
+// LEVELBASIS: u4-wcr-context-domain=find where a stated linear model reaches a stated limit (4.10)
+E("u4-wcr-context-domain",4,["4.10"],2,"var",varset([
+  function(){
+    var r=pick([4,5,6,8,10]),tMax=ri(6,15),S=r*tMax;
+    var key=tMax+" minutes";
+    return textq("A water tank holds "+S+" litres of water. It is drained at a steady rate of "+r+" litres per minute, so the volume of water left after \\(t\\) minutes is modelled by \\(V(t) = "+S+" - "+r+"t\\). The model only makes sense while water remains in the tank. State the largest sensible value of \\(t\\), in minutes. Give your answer as a number of minutes, for example 12 minutes.",
+      [""+tMax,key,"t = "+tMax,"t="+tMax],
+      "The volume cannot drop below zero litres, so the model stops applying when the tank is empty. Set the volume equal to zero and solve: \\[ \\begin{aligned} "+S+" - "+r+"t &= 0 \\\\ "+r+"t &= "+S+" \\\\ t &= "+tMax+" \\end{aligned} \\] Values of \\(t\\) past this point would give a negative volume, which is not possible for a tank, so the sensible domain ends here. The largest sensible value is <b>"+key+"</b>.",
+      {variant:"tank",r:r,tMax:tMax,S:S,keyText:key});
+  },
+  function(){
+    var w=pick([12,15,18,20,24]),B=ri(40,120),H=ri(20,35),E=B+w*H;
+    var key=E+" dollars";
+    return textq("A recreation centre pays a worker a base amount of "+B+" dollars per week plus "+w+" dollars for each hour of evening programs the worker leads. The total weekly pay is modelled by \\(P(h) = "+B+" + "+w+"h\\), where \\(h\\) is the number of evening program hours in the week. The centre schedules at most "+H+" evening program hours in any week. State the greatest sensible value of \\(P(h)\\), in dollars. Give your answer as a number of dollars, for example 340 dollars.",
+      [""+E,key,"$"+E],
+      "Pay grows as hours grow, so the greatest sensible pay comes at the greatest sensible number of hours, which is the scheduling cap of \\("+H+"\\) hours. Evaluate the function there: \\[ \\begin{aligned} P("+H+") &= "+B+" + "+w+"("+H+") \\\\ &= "+B+" + "+(w*H)+" \\\\ &= "+E+" \\end{aligned} \\] Hours beyond the cap are never scheduled, so no larger pay value belongs to the range of this model. The greatest sensible value is <b>"+key+"</b>.",
+      {variant:"pay",w:w,B:B,H:H,E:E,keyText:key});
+  },
+  function(){
+    var a=ri(18,30),b=pick([6,7,8,9,11,12]),w0=ri(5,9),H=a+b*w0;
+    var key=H+" cm";
+    return textq("The height of a sunflower is modelled by \\(h(w) = "+a+" + "+b+"w\\) centimetres, where \\(w\\) is the number of weeks since the sunflower was measured first. Use the model to state the height of the sunflower after "+w0+" weeks, in centimetres. Give your answer as a number of centimetres, for example 74 cm.",
+      [""+H,key,H+" centimetres"],
+      "Substitute the given time into the model and evaluate: \\[ \\begin{aligned} h("+w0+") &= "+a+" + "+b+"("+w0+") \\\\ &= "+a+" + "+(b*w0)+" \\\\ &= "+H+" \\end{aligned} \\] This value is the height the model assigns to the sunflower at "+w0+" weeks, so it is read as a height in centimetres at that time. The height after "+w0+" weeks is <b>"+key+"</b>.",
+      {variant:"sunflower",a:a,b:b,w0:w0,H:H,keyText:key});
+  },
+  function(){
+    var d=pick([4,5,10,20,25]),tMax=100/d;
+    var key=tMax+" hours";
+    return textq("A tablet battery starts fully charged. While the tablet is used for schoolwork, its charge falls at a steady rate of "+d+" percent per hour, so the charge left after \\(t\\) hours is modelled by \\(C(t) = 100 - "+d+"t\\) percent. The model only makes sense while some charge remains. State the largest sensible value of \\(t\\), in hours. Give your answer as a number of hours, for example 8 hours.",
+      [""+tMax,key,"t = "+tMax,"t="+tMax],
+      "A battery charge cannot fall below zero percent, so the model stops applying when the charge reaches zero. Set the charge equal to zero and solve: \\[ \\begin{aligned} 100 - "+d+"t &= 0 \\\\ "+d+"t &= 100 \\\\ t &= "+tMax+" \\end{aligned} \\] Values of \\(t\\) past this point would give a negative charge, which a battery cannot have, so the sensible domain ends here. The largest sensible value is <b>"+key+"</b>.",
+      {variant:"battery",d:d,tMax:tMax,keyText:key});
+  }
+]));
 
 /* PK tranche metadata pass for Unit 4. The tranche's own entries are flagged here.  */
 var PKT_U4_FOR=["4.1","4.2","4.3","4.4","4.5","4.6","4.7","4.8","4.9","4.10","4.11","4.12","4.13","4.14","4.15","4.16","4.21","4.45","4.46","4.47","4.48","4.49"];

@@ -7,8 +7,57 @@
 // CRMARKS: u2-laws-integral=3
 // CRMARKS: u2-laws-rational=2
 // CRMARKS: u2-evaluate-exp=2
-// CRMARKS: u2-error=2
 // CRMARKS: u2-problem=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u2-prime-factor=2
+// CRMARKS: u2-zero-one=2
+// CRMARKS: u2-perfect=2
+// CRMARKS: u2-index=2
+// CRMARKS: u2-radical-entire=2
+// CRMARKS: u2-rational-exp=2
+// CRMARKS: u2-rational-pattern=2
+// CRMARKS: u2-sort-numbers=2
+// CRMARKS: u2-order-irrational=3
+// CRMARKS: u2-pk-sqrt-perfect=2
+// CRMARKS: u2-pk-factors-root=2
+// CRMARKS: u2-pk-square-of-number=2
+// CRMARKS: u2-pk-estimate-between=2
+// CRMARKS: u2-pk-root-between=2
+// CRMARKS: u2-pk-factor-list=2
+// CRMARKS: u2-pk-divisible-by=2
+// CRMARKS: u2-pk-repeated-mult=2
+// CRMARKS: u2-pk-parentheses-sign=2
+// CRMARKS: u2-pk-product-law=2
+// CRMARKS: u2-pk-order-four=2
+// CRMARKS: u2-pk-between-two=2
+// CRMARKS: u2-pk-frac-to-decimal=2
+// CRMARKS: u2-pk-decimal-to-fraction=2
+// BIMODAL: u2-laws-rational=b
+// BIMODAL: u2-laws-integral=b
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u2-prime-factor=a
+// BIMODAL: u2-zero-one=b
+// BIMODAL: u2-perfect=a
+// BIMODAL: u2-index=b
+// BIMODAL: u2-radical-entire=a
+// BIMODAL: u2-rational-exp=a
+// BIMODAL: u2-rational-pattern=b
+// BIMODAL: u2-sort-numbers=a
+// BIMODAL: u2-order-irrational=b
+// BIMODAL: u2-pk-sqrt-perfect=a
+// BIMODAL: u2-pk-factors-root=a
+// BIMODAL: u2-pk-square-of-number=a
+// BIMODAL: u2-pk-estimate-between=a
+// BIMODAL: u2-pk-root-between=a
+// BIMODAL: u2-pk-factor-list=b
+// BIMODAL: u2-pk-divisible-by=a
+// BIMODAL: u2-pk-repeated-mult=a
+// BIMODAL: u2-pk-parentheses-sign=a
+// BIMODAL: u2-pk-product-law=a
+// BIMODAL: u2-pk-order-four=a
+// BIMODAL: u2-pk-between-two=a
+// BIMODAL: u2-pk-frac-to-decimal=a
+// BIMODAL: u2-pk-decimal-to-fraction=a
 /* Math 1201 Review, Unit 2: Roots and Powers (tranche 1).
    All scenarios and numbers are original to this bank; sources gave types only.
    Helper prefix: u2. Every entry returns the same question type on every draw. */
@@ -576,8 +625,10 @@ E("u2-evaluate-exp",2,["1.6","1.3"],1,"gen",function(){
     {mode:mode,a:a4,p:p4,q:q4,ans:ans4});
 });
 
-/* ================= 15. error analysis (1.7, L3, var) ================= */
-E("u2-error",2,["1.7"],3,"var",varset([
+/* ================= 15. error analysis (1.7, L2, var) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 1.7 names identifying and correcting errors in the simplification of an expression that involves powers; performing the named performance is Level 2 work, and the correct simplification does the selecting.
+// LEVELBASIS: u2-error=identify the first wrong step in a power simplification and give the correct value (1.7)
+E("u2-error",2,["1.7"],2,"var",varset([
   function(){var key="The student added the exponents; a power raised to a power multiplies the exponents, so the correct simplification is \\(x^{12}\\)";
     return mcq("A student simplifies \\(\\left(x^3\\right)^4\\) and gets \\(x^7\\). Which statement identifies the error and gives the correct simplification?",
     key,
@@ -620,8 +671,10 @@ E("u2-error",2,["1.7"],3,"var",varset([
     {stmt:true,keyText:key});}
 ]));
 
-/* ================= 16. problems with powers and radicals (1.4, L3, num) ================= */
-E("u2-problem",2,["1.4"],3,"gen",function(){
+/* ================= 16. problems with powers and radicals (1.4, L2, num) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 1.4 names solving a problem that involves exponent laws or radicals; each variant is one taught model applied once (growth as a power, side from area, side from volume).
+// LEVELBASIS: u2-problem=apply one exponent or radical model in context (1.4)
+E("u2-problem",2,["1.4"],2,"gen",function(){
   var mode=ri(1,5);
   if(mode===1||mode===5){
     var prof=pick([
@@ -791,8 +844,10 @@ E("u2-approx",2,["1.20","1.21"],2,"gen",function(){
     {mode:1,k:k,ans:ansP});
 });
 
-/* ================= 20. ordering irrationals (1.22, L3) ================= */
-E("u2-order-irrational",2,["1.22"],3,"gen",function(){
+/* ================= 20. ordering irrationals (1.22, L2) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 1.22 names ordering a set of irrational numbers on a number line; the taught bracket and estimate routine run once per number.
+// LEVELBASIS: u2-order-irrational=estimate each irrational between integers and order the set (1.22)
+E("u2-order-irrational",2,["1.22"],2,"gen",function(){
   var pool=[];
   for(var n=2;n<=40;n++){if(!u2isSq(n))pool.push({frag:"\\sqrt{"+n+"}",val:Math.sqrt(n)});}
   for(var c=2;c<=80;c++){if(!u2isCu(c)&&Math.cbrt(c)<4.4)pool.push({frag:"\\sqrt[3]{"+c+"}",val:Math.cbrt(c)});}

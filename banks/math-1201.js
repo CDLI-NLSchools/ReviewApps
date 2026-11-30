@@ -1009,7 +1009,9 @@ E("u1-unit-analysis",1,["6.3"],1,"var",varset([
 ]));
 
 /* 5. Reasonableness of a conversion, mental mathematics */
-E("u1-reasonable",1,["6.4"],3,"var",varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. Indicator 6.4 names judging the reasonableness of a conversion using mental mathematics; one recalled conversion fact applied once decides every deal, and the verdict follows from the computed value. The minority referent-estimate variants are a single multiplication.
+// LEVELBASIS: u1-reasonable=judge a stated conversion against one recalled conversion fact, or estimate with one referent multiplication (6.4)
+E("u1-reasonable",1,["6.4"],1,"var",varset([
   function(){return mcq("A runner says a 5 kilometre run is 500 metres long. Judge this conversion.",
     "Not reasonable: 1 km is 1000 m, so 5 km should be 5000 m",
     ["Reasonable: 1 km is 100 m, so 5 km should be 500 m","Not reasonable: 1 km is 100 m, so 5 km should be 50000 m","Reasonable: 1 km is 1000 m, so 5 km should be 500 m"],
@@ -1107,7 +1109,9 @@ E("u1-estimate",1,["5.12"],1,"var",varset([
 ]));
 
 /* 8. Justify the choice of unit in a problem context */
-E("u1-justify-unit",1,["5.13"],3,"var",varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. Indicator 5.13 names justifying the choice of unit; as delivered the student recognizes the one pairing consistent with the single taught principle, unit matched to the size of the measure with a manageable count, and every distractor fails that principle on its face.
+// LEVELBASIS: u1-justify-unit=recognize the unit matched to the size of the measure (5.13)
+E("u1-justify-unit",1,["5.13"],1,"var",varset([
   function(){return mcq("A town crew must record the length of a marathon course for a race permit. Which choice of unit is best justified?",
     "Kilometres, because the course is long and the count stays manageable",
     ["Millimetres, because the course is long and the count stays small","Centimetres, because the course is short and the count stays manageable","Metres only, because the course is short and no other unit can be used"],
@@ -1182,7 +1186,9 @@ E("u1-linear-problem",1,["5.14"],1,"gen",function(){
 });
 
 /* 10. Personal strategy for a hard-to-measure length */
-E("u1-strategy",1,["5.15"],3,"var",varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 5.15 names describing a strategy for a linear measurement, and the guide's Focus text teaches the string and rope method outright; the student chooses the one complete procedure among defective variants, including the diameter variant that runs the taught method in reverse (C over pi).
+// LEVELBASIS: u1-strategy=select the taught measurement strategy for a hard-to-measure length (5.15)
+E("u1-strategy",1,["5.15"],2,"var",varset([
   function(){return mcq("Which strategy best determines the circumference of a water bottle?",
     "Wrap a string around the bottle, mark it, then measure the string flat out",
     ["Measure straight across the bottle top, then report that as the distance","Wrap a string around the bottle, mark it, then weigh the string on a scale","Estimate the distance by eye, then report that as the measured distance"],
@@ -1446,7 +1452,9 @@ E("u1-sphere",1,["5.7","5.8"],2,"gen",function(){
 });
 
 /* 17. Composite volume, the decomposition is the decision */
-E("u1-composite",1,["5.9"],3,"gen",function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 5.9 names solving a volume problem for a composite 3-D object; the taught decompose, compute and add or subtract routine, with the join decision the guide's Focus text teaches.
+// LEVELBASIS: u1-composite=decompose a composite solid and add or subtract the part volumes (5.9)
+E("u1-composite",1,["5.9"],2,"gen",function(){
   var mode=ri(1,4);
   if(mode===1){
     var r=ri(3,8),h=ri(6,14),ans=u1r1(Math.PI*r*r*h+2*Math.PI*r*r*r/3);
@@ -1512,7 +1520,9 @@ E("u1-read-instrument",1,["5.14"],1,"var",varset([
 ]));
 
 /* 19. Composite surface area, deciding which surfaces count */
-E("u1-composite-sa",1,["5.9"],3,"gen",function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 5.9 names solving a surface area problem for a composite 3-D object; deciding which faces are exposed is the taught core of the routine in this bank's own customs.
+// LEVELBASIS: u1-composite-sa=surface area of a composite solid over its exposed faces (5.9)
+E("u1-composite-sa",1,["5.9"],2,"gen",function(){
   var mode=ri(1,4);
   if(mode===1){
     var r=ri(3,8),h=ri(6,14),ans=u1r1(2*Math.PI*r*h+2*Math.PI*r*r);
@@ -2524,8 +2534,10 @@ E("u2-evaluate-exp",2,["1.6","1.3"],1,"gen",function(){
     {mode:mode,a:a4,p:p4,q:q4,ans:ans4});
 });
 
-/* ================= 15. error analysis (1.7, L3, var) ================= */
-E("u2-error",2,["1.7"],3,"var",varset([
+/* ================= 15. error analysis (1.7, L2, var) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 1.7 names identifying and correcting errors in the simplification of an expression that involves powers; performing the named performance is Level 2 work, and the correct simplification does the selecting.
+// LEVELBASIS: u2-error=identify the first wrong step in a power simplification and give the correct value (1.7)
+E("u2-error",2,["1.7"],2,"var",varset([
   function(){var key="The student added the exponents; a power raised to a power multiplies the exponents, so the correct simplification is \\(x^{12}\\)";
     return mcq("A student simplifies \\(\\left(x^3\\right)^4\\) and gets \\(x^7\\). Which statement identifies the error and gives the correct simplification?",
     key,
@@ -2568,8 +2580,10 @@ E("u2-error",2,["1.7"],3,"var",varset([
     {stmt:true,keyText:key});}
 ]));
 
-/* ================= 16. problems with powers and radicals (1.4, L3, num) ================= */
-E("u2-problem",2,["1.4"],3,"gen",function(){
+/* ================= 16. problems with powers and radicals (1.4, L2, num) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 1.4 names solving a problem that involves exponent laws or radicals; each variant is one taught model applied once (growth as a power, side from area, side from volume).
+// LEVELBASIS: u2-problem=apply one exponent or radical model in context (1.4)
+E("u2-problem",2,["1.4"],2,"gen",function(){
   var mode=ri(1,5);
   if(mode===1||mode===5){
     var prof=pick([
@@ -2739,8 +2753,10 @@ E("u2-approx",2,["1.20","1.21"],2,"gen",function(){
     {mode:1,k:k,ans:ansP});
 });
 
-/* ================= 20. ordering irrationals (1.22, L3) ================= */
-E("u2-order-irrational",2,["1.22"],3,"gen",function(){
+/* ================= 20. ordering irrationals (1.22, L2) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 1.22 names ordering a set of irrational numbers on a number line; the taught bracket and estimate routine run once per number.
+// LEVELBASIS: u2-order-irrational=estimate each irrational between integers and order the set (1.22)
+E("u2-order-irrational",2,["1.22"],2,"gen",function(){
   var pool=[];
   for(var n=2;n<=40;n++){if(!u2isSq(n))pool.push({frag:"\\sqrt{"+n+"}",val:Math.sqrt(n)});}
   for(var c=2;c<=80;c++){if(!u2isCu(c)&&Math.cbrt(c)<4.4)pool.push({frag:"\\sqrt[3]{"+c+"}",val:Math.cbrt(c)});}
@@ -3779,8 +3795,10 @@ E("u3-perfect-square", 3, ["3.12"], 1, "gen", function () {
   return numq(prompt, s * b, 0.01, sol, { t: "pst", a: a, b: b, s: s });
 });
 
-/* ============ 16. generalize a multiplication strategy (3.6, L3, var) ============ */
-E("u3-strategy", 3, ["3.6"], 3, "var", varset([
+/* ============ 16. generalize a multiplication strategy (3.6, L1, var) ============ */
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. No problem is solved and no claim is evaluated; each variant asks for recognition of the verbatim taught generalization of the multiplication strategy, and one recalled rule decides every deal.
+// LEVELBASIS: u3-strategy=recognize the taught generalization for multiplying polynomials (3.6)
+E("u3-strategy", 3, ["3.6"], 1, "var", varset([
   function () {
     var key = "Multiply each term of the first binomial by each term of the second binomial, then combine like terms.";
     return mcq("Which statement correctly generalizes how to multiply two binomials?",
@@ -3823,8 +3841,10 @@ E("u3-strategy", 3, ["3.6"], 3, "var", varset([
   }
 ]));
 
-/* ============ 17. error in a polynomial multiplication (3.7, L3, var) ============ */
-E("u3-mult-error", 3, ["3.7"], 3, "var", varset([
+/* ============ 17. error in a polynomial multiplication (3.7, L2, var) ============ */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The student is never asked to identify or explain the error, only for the correct product; as delivered the item is the taught expansion routine (error-framing principle, Nov 26, 2026).
+// LEVELBASIS: u3-mult-error=expand the product a flawed attempt was attempting (3.7)
+E("u3-mult-error", 3, ["3.7"], 2, "var", varset([
   function () {
     var key = "\\(x^2 + 8x + 15\\)";
     return mcq("A student expands \\((x + 3)(x + 5)\\) as shown. The work contains one error. \\[ (x + 3)(x + 5) = x^2 + 15 \\] What is the correct product?",
@@ -3877,8 +3897,10 @@ E("u3-mult-error", 3, ["3.7"], 3, "var", varset([
   }
 ]));
 
-/* ============ 18. error in a polynomial factorization (3.13, L3, var) ============ */
-E("u3-factor-error", 3, ["3.13"], 3, "var", varset([
+/* ============ 18. error in a polynomial factorization (3.13, L2, var) ============ */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The student is never asked to identify or explain the error, only for the correct factorization; as delivered the item is the taught factoring routine (error-framing principle, Nov 26, 2026).
+// LEVELBASIS: u3-factor-error=factor the polynomial a flawed attempt was attempting (3.13)
+E("u3-factor-error", 3, ["3.13"], 2, "var", varset([
   function () {
     var key = "\\((x + 3)(x + 4)\\)";
     return mcq("A student factors \\(x^2 + 7x + 12\\) as shown. The work contains one error. \\[ x^2 + 7x + 12 = (x + 6)(x + 2) \\] What is the correct factorization?",
@@ -4350,8 +4372,10 @@ E("u4-sketch-situation",4,["4.2"],1,"var",varset([
     {stmt:true,keyText:key});}
 ]));
 
-/* ================= 3. connect the points or not (4.3, L3, var) ================= */
-E("u4-connect-points",4,["4.3"],3,"var",varset([
+/* ================= 3. connect the points or not (4.3, L2, var) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 4.3 names explaining why data points should or should not be connected; the taught discrete or continuous check applied to the scenario.
+// LEVELBASIS: u4-connect-points=decide from the scenario whether intermediate values are meaningful (4.3)
+E("u4-connect-points",4,["4.3"],2,"var",varset([
   function(){var key="No: tickets are sold in whole numbers only, so points between the plotted values would have no meaning at all";
     return mcq("A graph plots the number of raffle tickets a student buys against the total cost of the tickets. Should the plotted points be connected?",
     key,
@@ -4476,8 +4500,10 @@ E("u4-is-function",4,["4.5"],1,"gen",function(){
   return mcq(prompt,key,[yesKey,yesAlt,dNoAlt],sol,{isFunc:false,pairs:pairs,repX:repX,repY1:repY1,repY2:repY2,keyText:key,stmt:true});
 });
 
-/* ================= 6. relations that are not functions (4.6, L3, var) ================= */
-E("u4-relation-not-function",4,["4.6"],3,"var",varset([
+/* ================= 6. relations that are not functions (4.6, L2, var) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 4.6 names explaining, using examples, why some relations are not functions; as delivered the student discriminates near-identical statements of the taught definition and its canonical examples.
+// LEVELBASIS: u4-relation-not-function=apply the function definition to the canonical relation examples (4.6)
+E("u4-relation-not-function",4,["4.6"],2,"var",varset([
   function(){var key="Every function is a relation, but a relation such as pairing one student with every course she takes is not a function";
     return mcq("Which statement correctly explains the link between relations and functions, using an example?",
     key,
@@ -4549,8 +4575,10 @@ E("u4-sort-graphs",4,["4.7"],1,"var",varset([
     {keyText:key});}
 ]));
 
-/* ================= 8. the general function rule (4.8, L3, var) ================= */
-E("u4-function-rule",4,["4.8"],3,"var",varset([
+/* ================= 8. the general function rule (4.8, L2, var) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 4.8 names generalizing and explaining rules for determining whether graphs and sets of ordered pairs represent functions; the rule statements and one-application conclusions are the taught material, recognized among near-identical variants.
+// LEVELBASIS: u4-function-rule=state and apply the taught function tests (4.8)
+E("u4-function-rule",4,["4.8"],2,"var",varset([
   function(){var key="A relation is a function when each input has exactly one output; on a graph, this means every vertical line meets it at most once";
     return mcq("Which statement gives the general rule for deciding whether a relation is a function, in both of its common forms?",
     key,
@@ -4905,8 +4933,10 @@ E("u4-read-graph",4,["4.31"],2,"gen",function(){
     {x1:x1,y1:y1,x2:x2,y2:y2,m:m,b:b,keyStr:key});
 });
 
-/* ================= 22. contextual linear problem (4.32, L3, gen, CR 3) ================= */
-E("u4-context-problem",4,["4.32"],3,"gen",function(){
+/* ================= 22. contextual linear problem (4.32, L2, gen, CR 3) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 4.32 names solving a contextual problem that involves intercepts, rate of change, domain or range; each mode is the taught interpretation routine for one feature of the model.
+// LEVELBASIS: u4-context-problem=interpret the intercept, rate of change, or sensible domain and range of a stated linear model (4.32)
+E("u4-context-problem",4,["4.32"],2,"gen",function(){
   var profs=[
     {name:"A community hall rental",item:"rental",startLabel:"booking fee",startUnit:"dollars",rateLabel:"per hour",rateUnit:"dollars per hour",xlab:"hours of rental",ylab:"total cost in dollars"},
     {name:"A water tank on a farm",item:"tank",startLabel:"starting volume",startUnit:"litres",rateLabel:"per minute of draining",rateUnit:"litres per minute",xlab:"minutes of draining",ylab:"volume left in litres",drain:true},
@@ -5058,8 +5088,10 @@ E("u4-sketch-fn",4,["4.49"],1,"var",varset([
     {keyText:key});}
 ]));
 
-/* ================= 29. error analysis on a function claim (4.5, 4.8, L3, var) ================= */
-E("u4-function-error",4,["4.5","4.8"],3,"var",varset([
+/* ================= 29. error analysis on a function claim (4.5, 4.8, L2, var) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. As u4-function-repair: the canonical misconceptions, decided by one application of the definition (recognition test); 4.5 names determining whether a set of ordered pairs represents a function.
+// LEVELBASIS: u4-function-error=correct the canonical wrong claims about functions (4.5, 4.8)
+E("u4-function-error",4,["4.5","4.8"],2,"var",varset([
   function(){var key="The student used the outputs; a repeated output is allowed, and the error is that the input 3 has two outputs, 4 and 7";
     return mcq("A student looks at the relation \\(\\{(3, 4), (5, 4), (3, 7)\\}\\) and says it is a function because the output \\(4\\) repeats in a tidy pattern. Which statement identifies the error and gives the correction?",
     key,
@@ -5102,8 +5134,10 @@ E("u4-function-error",4,["4.5","4.8"],3,"var",varset([
     {stmt:true,keyText:key});}
 ]));
 
-/* ================= 30. sensible domain or range decision (4.10, 4.12, L3, gen, CR 2) ================= */
-E("u4-domain-decision",4,["4.10","4.12"],3,"gen",function(){
+/* ================= 30. sensible domain or range decision (4.10, 4.12, L2, gen, CR 2) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicators 4.10 and 4.12 name determining the domain and range; each deal is the two taught decisions, the number type and the span, with the endpoints stated in the stem.
+// LEVELBASIS: u4-domain-decision=state the domain and range of a graphed linear relation (4.10, 4.12)
+E("u4-domain-decision",4,["4.10","4.12"],2,"gen",function(){
   var profs=[
     {name:"A theatre sells tickets for one show",thing:"tickets sold",unit:"tickets",discrete:true,capMin:80,capMax:240,outUnit:"dollars",outPer:12,outBase:0},
     {name:"A bakery sells muffins from one batch",thing:"muffins sold",unit:"muffins",discrete:true,capMin:24,capMax:96,outUnit:"dollars",outPer:3,outBase:0},
@@ -5346,8 +5380,10 @@ E("u4-pk-solve-two-step", 4, ["4.48"], 2, "gen", function () {
 }, ["Undo the operations in reverse order: deal with the constant term before the term attached to x.", "First isolate the x term on one side, using the same operation on both sides."]);
 
 /* Bimodal build additions (Nov 19, 2026): one written-form context entry on sensible domain and range for Unit 4. SME-flagged for the specialist pass. */
-/* ================= written: context domain, range and evaluation (4.10, L3, var text) ================= */
-E("u4-wcr-context-domain",4,["4.10"],3,"var",varset([
+/* ================= written: context domain, range and evaluation (4.10, L2, var text) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem hands over the model and the constraint; the work is translating the constraint into the zero condition and solving a one-step linear equation.
+// LEVELBASIS: u4-wcr-context-domain=find where a stated linear model reaches a stated limit (4.10)
+E("u4-wcr-context-domain",4,["4.10"],2,"var",varset([
   function(){
     var r=pick([4,5,6,8,10]),tMax=ri(6,15),S=r*tMax;
     var key=tMax+" minutes";
@@ -5586,8 +5622,10 @@ E("u5-slope-rise-run",5,["4.18"],1,"gen",function(){
     prm);
 });
 
-/* ================= 3. why any two points give the same slope (4.20, L3, var, SR) ================= */
-E("u5-slope-any-two",5,["4.20"],3,"var",varset([
+/* ================= 3. why any two points give the same slope (4.20, L2, var, SR) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 4.20 names explaining why the slope of a line can be determined using any two points; the taught explanation (constant rate of change, similar triangles) recognized among near-identical variants.
+// LEVELBASIS: u5-slope-any-two=recognize why the slope is the same for any two points on a line (4.20)
+E("u5-slope-any-two",5,["4.20"],2,"var",varset([
   function(){var key="The rise and run between any two points form similar triangles, so the ratio of rise to run stays constant";
     return mcq("Why does using any two points on a straight line always give the same slope?",
     key,
@@ -5784,8 +5822,10 @@ E("u5-parallel-perp",5,["4.26"],1,"gen",function(){
     {m1N:m1N,m1D:m1D,b1:b1,m2N:m2N,m2D:m2D,b2:b2,rel:rel,keyText:key});
 });
 
-/* ================= 10. contextual slope problem with a decision (4.27, L3, num, CR 3) ================= */
-E("u5-slope-context",5,["4.27"],3,"gen",function(){
+/* ================= 10. contextual slope problem with a decision (4.27, L2, num, CR 3) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 4.27 names solving a contextual problem involving slope; the taught routines (compare slopes over a common run; apply the limiting slope, then adjust the length).
+// LEVELBASIS: u5-slope-context=compare or apply slopes in a measurement context (4.27)
+E("u5-slope-context",5,["4.27"],2,"gen",function(){
   var mode=ri(1,4);
   if(mode===1){
     var run=pick([120,144,168,192,216,240,264,288,312,360]),allowed=run/12,extra=pick([3,4,5,6,7,8,9,10,11,12,14,15,16,18,20,22,24]),actual=allowed+extra;
@@ -5907,8 +5947,10 @@ E("u5-graph-form",5,["4.35"],2,"gen",function(){
     {mode:mode,mN:mN3,mD:mD3,x1:x1,y1:y1,ansVal:b3});
 });
 
-/* ================= 14. equation from contextual data, then use it (4.36, L3, num, CR 2) ================= */
-E("u5-context-line",5,["4.36"],3,"gen",function(){
+/* ================= 14. equation from contextual data, then use it (4.36, L2, num, CR 2) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 4.36 names graphing linear data from a context and writing the equation of the resulting line; the canonical slope, intercept, evaluate chain.
+// LEVELBASIS: u5-context-line=build a line from two contextual data points and evaluate it (4.36)
+E("u5-context-line",5,["4.36"],2,"gen",function(){
   var mode=ri(1,4),m,b,x1,x2,x3,prompt;
   var step=ri(2,4),extra=ri(2,5);x1=ri(1,4);x2=x1+step;x3=x2+extra;
   if(mode===1){m=pick([6,8,10,12,15]);b=pick([5,10,15,20,25]);
@@ -6035,8 +6077,10 @@ E("u5-eq-two-points",5,["4.43"],2,"gen",function(){
     {mN:mN,mD:mD,b:b,x1:x1,y1:y1,x2:x2,y2:y2,keyStr:key});
 });
 
-/* ================= 21. equation parallel or perpendicular to a given line (4.44, L3, mcq, CR 2) ================= */
-E("u5-eq-parallel-perp",5,["4.44"],3,"gen",function(){
+/* ================= 21. equation parallel or perpendicular to a given line (4.44, L2, mcq, CR 2) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 4.44 names writing the equation of a linear relation given a point and a parallel or perpendicular line; the taught slope rule plus substitution.
+// LEVELBASIS: u5-eq-parallel-perp=equation of a line through a point, parallel or perpendicular to a given line (4.44)
+E("u5-eq-parallel-perp",5,["4.44"],2,"gen",function(){
   var mode=ri(1,2); /* 1 parallel, 2 perpendicular */
   var s=u5pickSlope(),m1N=s[0],m1D=s[1],b1=ri(-8,8);
   var m2N,m2D;
@@ -6057,8 +6101,10 @@ E("u5-eq-parallel-perp",5,["4.44"],3,"gen",function(){
     {mode:mode,m1N:m1N,m1D:m1D,b1:b1,m2N:m2N,m2D:m2D,x:x,y:y,b2:b2,keyStr:key});
 });
 
-/* ================= 22. error in a slope calculation (4.18, 4.43, L3, num, CR 2) ================= */
-E("u5-slope-error",5,["4.18","4.43"],3,"gen",function(){
+/* ================= 22. error in a slope calculation (4.18, 4.43, L2, num, CR 2) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The student is never asked to identify the error, only for the correct slope; as delivered the item is the two-point slope routine of 4.18 and 4.43 (error-framing principle, Nov 26, 2026).
+// LEVELBASIS: u5-slope-error=compute the slope a flawed attempt was attempting (4.18, 4.43)
+E("u5-slope-error",5,["4.18","4.43"],2,"gen",function(){
   var pairs=[[3,1],[2,1],[1,2],[3,2],[5,2],[-2,1],[-3,2],[-1,2],[4,5],[3,4],[5,4],[-4,5],[-3,4],[2,5],[-2,5],[5,1],[-5,2]];
   var pr=pick(pairs),mN=pr[0],mD=pr[1];
   var t=pick([1,2,3]),x1=ri(-6,6),y1=ri(-6,10),x2=x1+mD*t,y2=y1+mN*t;
@@ -6473,8 +6519,10 @@ E("u6-solve-graph",6,["4.53"],2,"gen",function(){
     {mode:mode,pts:pts,X:X,Y:Y,ask:ask,ans:ans});
 });
 
-/* ================= 5. problem solved by a system, setup not announced (4.54, L3, gen num, CR 3) ================= */
-E("u6-problem",6,["4.54"],3,"gen",function(){
+/* ================= 5. problem solved by a system, setup not announced (4.54, L2, gen num, CR 3) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 4.54 names solving a problem that involves a system of linear equations; the canonical two-purchase template, assembled the same way every deal.
+// LEVELBASIS: u6-problem=build and solve the two-purchase system (4.54)
+E("u6-problem",6,["4.54"],2,"gen",function(){
   var profs=[
     {intro:"A cafe sells baked goods to two customers on the same morning.",n1:"scones",n2:"muffins",buyer:"customer"},
     {intro:"A fruit stand sells bags of fruit to two shoppers on the same day.",n1:"bags of strawberries",n2:"bags of blueberries",buyer:"shopper"},
@@ -6589,8 +6637,10 @@ E("u6-strategy",6,["4.56"],1,"var",varset([
     {stmt:true,keyText:key});}
 ]));
 
-/* ================= 8. number of solutions (4.57, L3, gen mcq, CR 2) ================= */
-E("u6-solution-count",6,["4.57"],3,"gen",function(){
+/* ================= 8. number of solutions (4.57, L2, gen mcq, CR 2) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 4.57 names explaining, using examples, why a system may have no solution, one solution or an infinite number; as delivered the taught slope and intercept comparison decides.
+// LEVELBASIS: u6-solution-count=classify a system by comparing slopes and intercepts (4.57)
+E("u6-solution-count",6,["4.57"],2,"gen",function(){
   var m1=pick([-3,-2,-1,1,2,3]),b1=ri(-8,8);
   var cls=ri(1,3),m2,b2;
   if(cls===1){m2=pick([-3,-2,-1,1,2,3]);var t=0;while(m2===m1&&t<50){m2=pick([-3,-2,-1,1,2,3]);t++;}b2=ri(-8,8);}
@@ -6643,8 +6693,10 @@ E("u6-verify",6,["4.53","4.55"],1,"gen",function(){
     {m1:m1,b1:b1,m2:m2,b2:b2,px:px,py:py,cat:cat,stmt:true,keyText:key});
 });
 
-/* ================= 10. break-even and cheaper plan (4.54, L3, gen num, CR 2) ================= */
-E("u6-break-even",6,["4.54"],3,"gen",function(){
+/* ================= 10. break-even and cheaper plan (4.54, L2, gen num, CR 2) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 4.54 names solving a problem that involves a system of linear equations; the equate and solve template, and the evaluate both plans template.
+// LEVELBASIS: u6-break-even=break-even point of two cost plans (4.54)
+E("u6-break-even",6,["4.54"],2,"gen",function(){
   var profs=[
     {intro:"A community gym offers two class passes.",unit:"classes attended",per:"class attended"},
     {intro:"A print studio offers two pricing plans for posters.",unit:"posters printed",per:"poster printed"},
@@ -7612,8 +7664,10 @@ E("u7-pythagoras",7,["7.5","7.7"],1,"gen",function(){
   return q;
 });
 
-/* ================= 8. clinometer indirect measurement (7.5, L3, gen num, CR 3) ================= */
-E("u7-clinometer",7,["7.5"],3,"gen",function(){
+/* ================= 8. clinometer indirect measurement (7.5, L2, gen num, CR 3) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 7.5 names solving a problem involving direct and indirect measurements using the trigonometric ratios and instruments such as a clinometer; the taught tangent ratio then add the instrument height template.
+// LEVELBASIS: u7-clinometer=height from a clinometer angle, tangent ratio plus instrument height (7.5)
+E("u7-clinometer",7,["7.5"],2,"gen",function(){
   var prof=pick([
     {obj:"tree in a park",dLo:12,dHi:30,thHi:50,add:pick([1.5,1.6,1.7]),addWhat:"the observer's eyes are",addUnit:"above the ground"},
     {obj:"office building",art:"an",dLo:25,dHi:60,thHi:62,add:pick([1.5,1.6,1.7]),addWhat:"the observer's eyes are",addUnit:"above the ground"},
@@ -7724,8 +7778,10 @@ E("u7-solve-triangle",7,["7.6"],2,"gen",function(){
   return q;
 });
 
-/* ================= 10. two right triangles (7.7, L3, gen num, CR 2) ================= */
-E("u7-two-triangles",7,["7.7"],3,"gen",function(){
+/* ================= 10. two right triangles (7.7, L2, gen num, CR 2) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 7.7 names solving a problem that involves one or more right triangles, and its Focus text expects problems involving two or more right triangles outright; both modes are taught chains.
+// LEVELBASIS: u7-two-triangles=solve the two-right-triangle measurement problem (7.7)
+E("u7-two-triangles",7,["7.7"],2,"gen",function(){
   var mode=ri(1,3);
   if(mode===1){
     var D=ri(40,120),a1=pick([28,30,32,35,38,40,42,45]),a2=pick([35,38,40,42,45,48,50,52,55]),tries=0;
@@ -7763,8 +7819,10 @@ E("u7-two-triangles",7,["7.7"],3,"gen",function(){
   return q;
 });
 
-/* ================= 11. elevation decision (7.5, 7.7, L3, gen mcq, CR 2) ================= */
-E("u7-elevation-decision",7,["7.5","7.7"],3,"gen",function(){
+/* ================= 11. elevation decision (7.5, 7.7, L2, gen mcq, CR 2) ================= */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Compute the reach or length by the taught ratio or the Pythagorean theorem, then the taught comparison (against the sill height; round up to a sold length).
+// LEVELBASIS: u7-elevation-decision=compute a reach or length and judge it against the stated requirement (7.5, 7.7)
+E("u7-elevation-decision",7,["7.5","7.7"],2,"gen",function(){
   var mode=pick(["cable","reach"]);
   if(mode==="cable"){
     var sub=pick(["angle","triple"]),raw,margin=pick([1,1.5,2,2.5]),step=pick([2,5]),facts,P;
@@ -8310,7 +8368,9 @@ E("u7-add-ratio-345",7,["7.2"],2,"gen",function(){
    left the constructed-response pool, the remaining pool
    (3, 3, 3, 2, 2, 2) could not sum to 14; 5 + 3 + 3 + 3 can.
    SME-flagged for the specialist pass. ============ */
-E("u7-wcr-two-observation-height",7,["7.7"],3,"gen",function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Indicator 7.7's named two-triangle performance in its canonical written form; the difference of the two tangent relations is the taught assembly for this problem type.
+// LEVELBASIS: u7-wcr-two-observation-height=height from two angles of elevation at a known separation (7.7)
+E("u7-wcr-two-observation-height",7,["7.7"],2,"gen",function(){
   var fam=pick([
     {obj:"a tower",objD:"the tower",from:"a point on level ground",toward:"straight toward the tower"},
     {obj:"a communications mast",objD:"the communications mast",from:"a point on level ground",toward:"straight toward the mast"},
@@ -8455,14 +8515,16 @@ E("u1-vol-choice",1,["5.4"],2,"gen",function(){
   return q;
 });
 
-/* U2a. Square area from its diagonal, path not named (1.9, 1.20, L3, CR 3).
+/* U2a. Square area from its diagonal, path not named (1.9, 1.20, L2, CR 3).
    Split Nov 24, 2026 (Jason's call): the area-to-perimeter and
    volume-to-edge modes that used to deal here are prescribed
    two-step applications with a decimal approximation, which is
    Level 2 work, not Level 3; they now live in u2-root-context
    below. This entry keeps the one mode whose path is not named:
    the student has to see that the diagonal determines the area. */
-E("u2-square-diagonal",2,["1.9","1.20"],3,"gen",function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The area follows from the diagonal by the taught Pythagoras chain (or its derived half-square relation); 1.20 names approximating an irrational number, and the diagonal template is the unit's standard problem.
+// LEVELBASIS: u2-square-diagonal=area of a square from its diagonal, by Pythagoras (1.9, 1.20)
+E("u2-square-diagonal",2,["1.9","1.20"],2,"gen",function(){
   var d=2*ri(3,15),ans=d*d/2;
   return numq("A square window has a diagonal of \\("+d+"\\) cm. What is the area of the window, in square centimetres?",
     ans,0.01,
@@ -8517,8 +8579,10 @@ E("u2-prime-factor-cr",2,["1.12"],2,"gen",function(){
     {N:N,ans:P});
 });
 
-/* U4a. Repair a wrong claim about functions (4.6, 4.8, L3, CR 3) */
-E("u4-function-repair",4,["4.6","4.8"],3,"var",varset([
+/* U4a. Repair a wrong claim about functions (4.6, 4.8, L2, CR 3) */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The error must be named, but the misconceptions are the unit's canonical pair and one application of the definition decides each deal; the same scenarios repeat across deals (recognition test).
+// LEVELBASIS: u4-function-repair=correct the canonical wrong claims about functions (4.6, 4.8)
+E("u4-function-repair",4,["4.6","4.8"],2,"var",varset([
   function(){var key="The claim is wrong: an output may repeat; the relation is a function because each input has exactly one output";
     return mcq("A student says the relation \\(\\{(2, 4), (3, 4), (5, 6)\\}\\) is not a function, because the output 4 appears twice. Which statement identifies the error and gives the correct conclusion?",
     key,
@@ -8647,4 +8711,4 @@ window.__BANK_BIMODAL={"u1-convert-between":"a","u1-convert-choice":"a","u1-conv
    the entry's level under the adopted criteria card, shown in
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
-window.__BANK_LEVELBASIS={};
+window.__BANK_LEVELBASIS={"u1-composite":"decompose a composite solid and add or subtract the part volumes (5.9)","u1-composite-sa":"surface area of a composite solid over its exposed faces (5.9)","u1-justify-unit":"recognize the unit matched to the size of the measure (5.13)","u1-reasonable":"judge a stated conversion against one recalled conversion fact, or estimate with one referent multiplication (6.4)","u1-strategy":"select the taught measurement strategy for a hard-to-measure length (5.15)","u2-error":"identify the first wrong step in a power simplification and give the correct value (1.7)","u2-order-irrational":"estimate each irrational between integers and order the set (1.22)","u2-problem":"apply one exponent or radical model in context (1.4)","u2-square-diagonal":"area of a square from its diagonal, by Pythagoras (1.9, 1.20)","u3-factor-error":"factor the polynomial a flawed attempt was attempting (3.13)","u3-mult-error":"expand the product a flawed attempt was attempting (3.7)","u3-strategy":"recognize the taught generalization for multiplying polynomials (3.6)","u4-connect-points":"decide from the scenario whether intermediate values are meaningful (4.3)","u4-context-problem":"interpret the intercept, rate of change, or sensible domain and range of a stated linear model (4.32)","u4-domain-decision":"state the domain and range of a graphed linear relation (4.10, 4.12)","u4-function-error":"correct the canonical wrong claims about functions (4.5, 4.8)","u4-function-repair":"correct the canonical wrong claims about functions (4.6, 4.8)","u4-function-rule":"state and apply the taught function tests (4.8)","u4-relation-not-function":"apply the function definition to the canonical relation examples (4.6)","u4-wcr-context-domain":"find where a stated linear model reaches a stated limit (4.10)","u5-context-line":"build a line from two contextual data points and evaluate it (4.36)","u5-eq-parallel-perp":"equation of a line through a point, parallel or perpendicular to a given line (4.44)","u5-slope-any-two":"recognize why the slope is the same for any two points on a line (4.20)","u5-slope-context":"compare or apply slopes in a measurement context (4.27)","u5-slope-error":"compute the slope a flawed attempt was attempting (4.18, 4.43)","u6-break-even":"break-even point of two cost plans (4.54)","u6-problem":"build and solve the two-purchase system (4.54)","u6-solution-count":"classify a system by comparing slopes and intercepts (4.57)","u7-clinometer":"height from a clinometer angle, tangent ratio plus instrument height (7.5)","u7-elevation-decision":"compute a reach or length and judge it against the stated requirement (7.5, 7.7)","u7-two-triangles":"solve the two-right-triangle measurement problem (7.7)","u7-wcr-two-observation-height":"height from two angles of elevation at a known separation (7.7)"};
