@@ -82,22 +82,34 @@ ok(BANK.every(e => e.hint1 && e.hint2), "every entry carries two hint stages");
 const SPEC_U1 = { "SC7.1.1": 5, "SC7.1.2": 5, "SC7.1.3": 3, "SC7.1.4": 3, "SC7.1.5": 3, "SC7.1.6": 3, "SC7.1.7": 4, "SC7.1.8": 4, "SC7.1.9": 4, "SC7.1.10": 12, "SC7.2.1": 2, "SC7.2.2": 3, "SC7.2.3": 3, "SC7.2.4": 3, "SC7.2.5": 3, "SC7.2.6": 2, "SC7.2.7": 3, "SC7.2.8": 2, "SC7.3.1": 3, "SC7.3.2": 2, "SC7.3.3": 3, "SC7.3.4": 2, "SC7.3.6": 2, "SC7.3.7": 3, "SC7.3.8": 3, "SC7.3.9": 3, "SC7.3.10": 2, "SC7.3.11": 2, "SC7.3.12": 2, "SC7.3.13": 2 };
 const p1 = {}; U1.forEach(e => { p1[e.indicators[0]] = (p1[e.indicators[0]] || 0) + 1; });
 for (const tag of Object.keys(SPEC_U1)) ok((p1[tag] || 0) === SPEC_U1[tag], "U1 primary count " + tag + " = " + SPEC_U1[tag] + ", saw " + (p1[tag] || 0));
-ok(U1.filter(e => e.level === 1).length === 34 && U1.filter(e => e.level === 2).length === 43 && U1.filter(e => e.level === 3).length === 19, "U1 levels 34/43/19");
+/* Pin update, November 30, 2026 (Science 7 French Level 3 audit):
+   the four per-unit level census pins below were amended to the
+   verified post-audit state. The audit judged all 68 Level 3
+   entries as delivered against the research-anchored criteria
+   card: 3 written decision items held at Level 3 (U1
+   cr-harvest-decision, U2 cr-heating-decision, U3
+   cr-salt-decision), 63 retagged to Level 2 and 2 to Level 1
+   (U3 separation-propriete, U4 ring-of-fire). The English bank's
+   fourth Hold, cr-habitat-defence, came down in French: its
+   rubric credits a one-sided defence, with no cost faced. Only
+   level tags moved; no bank content was changed to fit this
+   gate. */
+ok(U1.filter(e => e.level === 1).length === 34 && U1.filter(e => e.level === 2).length === 61 && U1.filter(e => e.level === 3).length === 1, "U1 levels 34/61/1");
 ok(U1.filter(e => CR[e.id]).length === 74 && U1.reduce((s, e) => s + (CR[e.id] || 0), 0) === 203, "U1 CR 74 entries, 203 marks");
 const SPEC_U2 = { "SC7.4.1": 15, "SC7.4.2": 5, "SC7.4.3": 5, "SC7.4.4": 4, "SC7.4.5": 5, "SC7.4.6": 5, "SC7.4.7": 4, "SC7.5.1": 2, "SC7.5.2": 3, "SC7.5.3": 2, "SC7.5.4": 2, "SC7.5.5": 3, "SC7.5.6": 2, "SC7.5.7": 3, "SC7.5.8": 3, "SC7.5.9": 2, "SC7.5.10": 2, "SC7.6.1": 3, "SC7.6.2": 2, "SC7.6.3": 4, "SC7.6.4": 2, "SC7.6.5": 3, "SC7.6.6": 3, "SC7.6.7": 4, "SC7.6.8": 2, "SC7.6.9": 3 };
 const p2 = {}; U2.forEach(e => { p2[e.indicators[0]] = (p2[e.indicators[0]] || 0) + 1; });
 for (const tag of Object.keys(SPEC_U2)) ok((p2[tag] || 0) === SPEC_U2[tag], "U2 primary count " + tag + " = " + SPEC_U2[tag] + ", saw " + (p2[tag] || 0));
-ok(U2.filter(e => e.level === 1).length === 33 && U2.filter(e => e.level === 2).length === 42 && U2.filter(e => e.level === 3).length === 18, "U2 levels 33/42/18");
+ok(U2.filter(e => e.level === 1).length === 33 && U2.filter(e => e.level === 2).length === 59 && U2.filter(e => e.level === 3).length === 1, "U2 levels 33/59/1");
 ok(U2.filter(e => CR[e.id]).length === 73 && U2.reduce((s, e) => s + (CR[e.id] || 0), 0) === 198, "U2 CR 73 entries, 198 marks");
 const SPEC_U3 = { "SC7.7.1": 6, "SC7.7.2": 6, "SC7.7.3": 5, "SC7.7.4": 6, "SC7.7.5": 4, "SC7.7.6": 6, "SC7.7.7": 5, "SC7.8.1": 3, "SC7.8.2": 2, "SC7.8.3": 2, "SC7.8.4": 3, "SC7.8.5": 3, "SC7.8.6": 2, "SC7.9.1": 3, "SC7.9.2": 2, "SC7.9.3": 4, "SC7.9.4": 2, "SC7.9.5": 3, "SC7.9.6": 2, "SC7.9.7": 2, "SC7.9.8": 2 };
 const p3 = {}; U3.forEach(e => { p3[e.indicators[0]] = (p3[e.indicators[0]] || 0) + 1; });
 for (const tag of Object.keys(SPEC_U3)) ok((p3[tag] || 0) === SPEC_U3[tag], "U3 primary count " + tag + " = " + SPEC_U3[tag] + ", saw " + (p3[tag] || 0));
-ok(U3.filter(e => e.level === 1).length === 25 && U3.filter(e => e.level === 2).length === 34 && U3.filter(e => e.level === 3).length === 14, "U3 levels 25/34/14");
+ok(U3.filter(e => e.level === 1).length === 26 && U3.filter(e => e.level === 2).length === 46 && U3.filter(e => e.level === 3).length === 1, "U3 levels 26/46/1");
 ok(U3.filter(e => CR[e.id]).length === 63 && U3.reduce((s, e) => s + (CR[e.id] || 0), 0) === 172, "U3 CR 63 entries, 172 marks");
 const SPEC_U4 = { "SC7.10.1": 6, "SC7.10.2": 6, "SC7.10.3": 3, "SC7.10.4": 5, "SC7.10.5": 4, "SC7.10.6": 4, "SC7.10.7": 4, "SC7.10.8": 6, "SC7.10.9": 6, "SC7.11.1": 5, "SC7.11.2": 2, "SC7.11.3": 3, "SC7.11.4": 3, "SC7.11.5": 3, "SC7.11.6": 2, "SC7.11.7": 3, "SC7.12.1": 3, "SC7.12.2": 3, "SC7.12.3": 4, "SC7.12.4": 3, "SC7.12.5": 3, "SC7.12.6": 2, "SC7.12.7": 3, "SC7.12.8": 3, "SC7.12.9": 3 };
 const p4 = {}; U4.forEach(e => { p4[e.indicators[0]] = (p4[e.indicators[0]] || 0) + 1; });
 for (const tag of Object.keys(SPEC_U4)) ok((p4[tag] || 0) === SPEC_U4[tag], "U4 primary count " + tag + " = " + SPEC_U4[tag] + ", saw " + (p4[tag] || 0));
-ok(U4.filter(e => e.level === 1).length === 34 && U4.filter(e => e.level === 2).length === 41 && U4.filter(e => e.level === 3).length === 17, "U4 levels 34/41/17");
+ok(U4.filter(e => e.level === 1).length === 35 && U4.filter(e => e.level === 2).length === 57 && U4.filter(e => e.level === 3).length === 0, "U4 levels 35/57/0");
 ok(U4.filter(e => CR[e.id]).length === 83 && U4.reduce((s, e) => s + (CR[e.id] || 0), 0) === 221, "U4 CR 83 entries, 221 marks");
 ok(Object.keys(CR).length === 293 && Object.values(CR).reduce((a, b) => a + b, 0) === 794, "course CR manifest 293 entries, 794 marks");
 ok((BANK.find(e => e.id === "s7f-u1-cr-design-experiment") || {}).noCompose === true, "design CR s7f-u1-cr-design-experiment carries noCompose");

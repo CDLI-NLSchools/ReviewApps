@@ -200,8 +200,24 @@ const EXPECTED_SHORT = {
      flagged short) in 12 of 12 trials, verified by a scoped replica
      of this gate restricted to sci-1206 (88 passed, 0 failed). */
   "sci-7-fr|3|1": { sr: [10, 11], cr: [12] },
-  "sci-7-fr|4|1": { sr: [10], cr: [12] },
-  "sci-7-fr|4|3": { sr: [10], cr: [12] },
+  /* Pin updates, November 30, 2026 (Science 7 French Level 3
+     audit): two sci-7-fr Unit 4 pins amended to the verified
+     post-audit state. The audit retagged 65 of the bank's 68
+     Level 3 entries (63 to Level 2, 2 to Level 1; Unit 4's 17
+     all moved, none held), which changed the level pools inside
+     these tests' indicator slices; pool membership did not
+     change, so the movements are level-driven, not pool-size-
+     driven, and no bank content was changed to fit this gate.
+     Verified by a scoped replica of this gate restricted to
+     sci-7-fr and by a 48-trial measurement per test, each
+     single-valued: U4 T1 (SC7.10.1, SC7.10.2) now deals SR 11
+     against the old pin of 10, CR 12, honestly flagged short in
+     48 of 48 trials; U4 T3 (SC7.10.8, SC7.10.9) now deals SR 9
+     against the old pin of 10, CR 12, honestly flagged short in
+     48 of 48 trials. The |3|1 pin is unchanged: its test still
+     deals its pinned profile. */
+  "sci-7-fr|4|1": { sr: [11], cr: [12] },
+  "sci-7-fr|4|3": { sr: [9], cr: [12] },
   /* Pin updates, November 30, 2026 (Science 8 Level 3 audit):
      three sci-8 pins amended or added to the verified post-audit
      state. The audit retagged 73 of the bank's 75 Level 3 entries
