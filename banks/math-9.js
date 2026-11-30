@@ -2486,131 +2486,141 @@ E("u3-evaluate-power-neg", 3, ["3.10"], 1, "gen", function () {
     { mode: "topup-eval-" + mode, base: base, e: e2 });
 }, ["Expand the power as repeated multiplication first, and watch the sign of each factor.", "Multiply the base by itself, using the exponent as the count, then settle the sign."]);
 
-function u3tGrid(rows, cols) {
-  var sp = 26, pad = 16;
-  var w = (cols - 1) * sp + 2 * pad, h = (rows - 1) * sp + 2 * pad;
-  var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img">';
-  for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
-    s += '<circle cx="' + (pad + c * sp) + '" cy="' + (pad + r * sp) + '" r="7" fill="#17352a"/>';
-  }
-  return s + '</svg>';
+/* Reworked Nov 30, 2026 (Jason's ruling): the dot model figures are gone.
+   u3-power-model-var now uses the Mathematics 9 guide's models for MA9.3.4
+   (guide pp. 90-91): a square region for a square power, a cube for a cube
+   power, and a length for an exponent of 1. u3tGrid and u3tLayers were used
+   only by that entry and were removed with it. */
+function u3tSquare(a, u) {
+  var s = 30 * a, x0 = 20, y0 = 16;
+  var w = x0 + s + 20, h = y0 + s + 34;
+  var out = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img">';
+  out += '<rect x="' + x0 + '" y="' + y0 + '" width="' + s + '" height="' + s + '" fill="#cfe4d6" stroke="#17352a" stroke-width="2"/>';
+  out += '<text x="' + (x0 + s / 2) + '" y="' + (y0 + s + 24) + '" text-anchor="middle" font-size="14" fill="#17352a">' + a + ' ' + u + '</text>';
+  return out + '</svg>';
 }
-function u3tLayers(a) {
-  var sp = 26, pad = 16, gap = 24;
-  var gw = (a - 1) * sp;
-  var w = 2 * pad + a * gw + (a - 1) * gap;
-  var h = 2 * pad + gw + 26;
-  var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img">';
-  for (var L = 0; L < a; L++) {
-    var x0 = pad + L * (gw + gap);
-    for (var r = 0; r < a; r++) for (var c = 0; c < a; c++) {
-      s += '<circle cx="' + (x0 + c * sp) + '" cy="' + (pad + r * sp) + '" r="7" fill="#17352a"/>';
-    }
-  }
-  s += '<text x="' + (w / 2) + '" y="' + (h - 6) + '" text-anchor="middle" font-size="13" fill="#17352a">' + a + ' layers, each ' + a + ' by ' + a + '</text>';
-  return s + '</svg>';
+function u3tCube(a, u) {
+  var s = 30 * a, dx = 34, dy = 26, fx = 20, fy = 42;
+  var bx = fx + dx, by = fy - dy;
+  var w = fx + s + dx + 20, h = fy + s + 34;
+  var out = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img">';
+  out += '<polygon points="' + fx + ',' + fy + ' ' + (fx + s) + ',' + fy + ' ' + (bx + s) + ',' + by + ' ' + bx + ',' + by + '" fill="#b3541e" stroke="#17352a" stroke-width="2" stroke-linejoin="round"/>';
+  out += '<polygon points="' + (fx + s) + ',' + fy + ' ' + (fx + s) + ',' + (fy + s) + ' ' + (bx + s) + ',' + (by + s) + ' ' + bx + ',' + by + '" fill="#2e7d4f" stroke="#17352a" stroke-width="2" stroke-linejoin="round"/>';
+  out += '<rect x="' + fx + '" y="' + fy + '" width="' + s + '" height="' + s + '" fill="#cfe4d6" stroke="#17352a" stroke-width="2"/>';
+  out += '<text x="' + (fx + s / 2) + '" y="' + (fy + s + 24) + '" text-anchor="middle" font-size="14" fill="#17352a">' + a + ' ' + u + '</text>';
+  return out + '</svg>';
+}
+function u3tSegment(a, u) {
+  var s = 40 * a, x0 = 30, y = 26;
+  var w = x0 + s + 30, h = 62;
+  var out = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img">';
+  out += '<line x1="' + x0 + '" y1="' + y + '" x2="' + (x0 + s) + '" y2="' + y + '" stroke="#17352a" stroke-width="3"/>';
+  out += '<line x1="' + x0 + '" y1="' + (y - 7) + '" x2="' + x0 + '" y2="' + (y + 7) + '" stroke="#17352a" stroke-width="3"/>';
+  out += '<line x1="' + (x0 + s) + '" y1="' + (y - 7) + '" x2="' + (x0 + s) + '" y2="' + (y + 7) + '" stroke="#17352a" stroke-width="3"/>';
+  out += '<text x="' + (x0 + s / 2) + '" y="' + (y + 26) + '" text-anchor="middle" font-size="14" fill="#17352a">' + a + ' ' + u + '</text>';
+  return out + '</svg>';
 }
 function u3tFig(q, fig) { q.figure = fig; return q; }
 function u3tPowOpt(a, e) { return "\\(" + a + "^{" + e + "}\\)"; }
 
 E("u3-power-model-var", 3, ["3.4"], 1, "var", varset([
   function () {
-    var q = mcq("Dot model convention: a square power is modelled as a grid, with the base as the number of dots along one side and the exponent 2 as the two grid dimensions, rows and columns. Which power does this model show?",
-      { t: u3tPowOpt(3, 2), fb: "Correct. The side has 3 dots and the grid has 2 dimensions." },
+    var q = mcq("A model of a power is shown. The model is a square region with side 3 units. Which power does this model show?",
+      { t: u3tPowOpt(3, 2), fb: "Correct. The side of the square region is 3, and a square region has 2 dimensions." },
       [
-        { t: u3tPowOpt(2, 3), fb: "That swaps the base and the exponent. The side count is the base." },
-        { t: u3tPowOpt(3, 3), fb: "That uses 3 as the exponent too. A flat grid has 2 dimensions." },
-        { t: u3tPowOpt(3, 1), fb: "That uses exponent 1. A grid is built from two equal dimensions." }
+        { t: u3tPowOpt(2, 3), fb: "That swaps the base and the exponent. The side of the region is the base." },
+        { t: u3tPowOpt(3, 3), fb: "That uses 3 as the exponent too. A square region is flat, with 2 dimensions, not 3." },
+        { t: u3tPowOpt(3, 1), fb: "That uses exponent 1. A square region is built from two equal dimensions." }
       ],
-      "Count the dots along one side and count the dimensions: \\[ \\begin{aligned} \\text{side} &= 3 \\text{ dots} \\\\ \\text{dimensions} &= 2 \\end{aligned} \\] The base is the side count, 3, and the exponent is the dimension count, 2. So the model shows <b>\\(3^{2}\\)</b>.",
-      { mode: "model-grid-3" });
-    return u3tFig(q, u3tGrid(3, 3));
+      "Read the base from the side and the exponent from the dimensions: \\[ \\begin{aligned} \\text{side} &= 3 \\text{ units} \\\\ \\text{dimensions} &= 2 \\end{aligned} \\] The base is the side of the square region, 3, and the exponent is the dimension count, 2. So the model shows <b>\\(3^{2}\\)</b>.",
+      { mode: "model-square-3" });
+    return u3tFig(q, u3tSquare(3, "units"));
   },
   function () {
-    var q = mcq("Dot model convention: a square power is modelled as a grid, with the base as the number of dots along one side and the exponent 2 as the two grid dimensions, rows and columns. Which power does this model show?",
-      { t: u3tPowOpt(4, 2), fb: "Correct. The side has 4 dots and the grid has 2 dimensions." },
+    var q = mcq("A model of a power is shown. The model is a length of 2 units, with no width or height. Which power does this model show?",
+      { t: u3tPowOpt(2, 1), fb: "Correct. The length is 2, and the model has only 1 dimension, length." },
       [
-        { t: u3tPowOpt(2, 4), fb: "That swaps the base and the exponent. The side count is the base." },
-        { t: u3tPowOpt(4, 3), fb: "That uses exponent 3, which would need layers. This model is one flat grid." },
-        { t: u3tPowOpt(4, 1), fb: "That uses exponent 1. A grid is built from two equal dimensions." }
+        { t: u3tPowOpt(2, 2), fb: "That uses exponent 2, which would be a square region with area. This model is a length only." },
+        { t: u3tPowOpt(2, 3), fb: "That uses exponent 3, which would be a cube with volume. This model has no width or height." },
+        { t: u3tPowOpt(1, 2), fb: "That swaps the base and the exponent. The length, 2, is the base." }
       ],
-      "Count the dots along one side and count the dimensions: \\[ \\begin{aligned} \\text{side} &= 4 \\text{ dots} \\\\ \\text{dimensions} &= 2 \\end{aligned} \\] The base is the side count, 4, and the exponent is the dimension count, 2. So the model shows <b>\\(4^{2}\\)</b>.",
-      { mode: "model-grid-4" });
-    return u3tFig(q, u3tGrid(4, 4));
+      "Read the base from the length and the exponent from the dimensions: \\[ \\begin{aligned} \\text{length} &= 2 \\text{ units} \\\\ \\text{dimensions} &= 1 \\end{aligned} \\] The base is the length, 2, and the exponent is the dimension count, 1. A power with exponent 1 has a value equal to its base. So the model shows <b>\\(2^{1}\\)</b>.",
+      { mode: "model-length-2" });
+    return u3tFig(q, u3tSegment(2, "units"));
   },
   function () {
-    var q = mcq("Dot model convention: a cube power is modelled as identical square layers drawn side by side, with the base as the side of each layer and the exponent 3 as the number of layers. Which power does this model show?",
-      { t: u3tPowOpt(2, 3), fb: "Correct. Each layer is 2 by 2 and there are 2 layers, giving base 2 with 3 dimensions in all." },
+    var q = mcq("A model of a power is shown. The model is a cube with edge 2 units. Which power does this model show?",
+      { t: u3tPowOpt(2, 3), fb: "Correct. The edge of the cube is 2, and a cube has 3 dimensions." },
       [
-        { t: u3tPowOpt(3, 2), fb: "That swaps the base and the exponent. The layer side is the base." },
-        { t: u3tPowOpt(2, 2), fb: "That counts only one flat layer. The layers side by side add the third dimension." },
-        { t: u3tPowOpt(3, 3), fb: "That uses 3 as the base. Each layer here is 2 by 2, not 3 by 3." }
+        { t: u3tPowOpt(3, 2), fb: "That swaps the base and the exponent. The edge of the cube is the base." },
+        { t: u3tPowOpt(2, 2), fb: "That uses exponent 2, which would be a flat square region. A cube has 3 dimensions." },
+        { t: u3tPowOpt(3, 3), fb: "That uses 3 as the base. Each edge of this cube is 2 units, not 3." }
       ],
-      "Read the base from one layer and the exponent from the full build: \\[ \\begin{aligned} \\text{layer side} &= 2 \\text{ dots} \\\\ \\text{layers} &= 2, \\text{ each } 2 \\text{ by } 2 \\end{aligned} \\] The base is the dots along one side of a layer, 2, and the exponent counts the dimensions, 3 in all. So the model shows <b>\\(2^{3}\\)</b>.",
+      "Read the base from the edge and the exponent from the dimensions: \\[ \\begin{aligned} \\text{edge} &= 2 \\text{ units} \\\\ \\text{dimensions} &= 3 \\end{aligned} \\] The base is the edge of the cube, 2, and the exponent is the dimension count, 3. So the model shows <b>\\(2^{3}\\)</b>.",
       { mode: "model-cube-2" });
-    return u3tFig(q, u3tLayers(2));
+    return u3tFig(q, u3tCube(2, "units"));
   },
   function () {
-    var q = mcq("Dot model convention: a cube power is modelled as identical square layers drawn side by side, with the base as the side of each layer and the exponent 3 as the number of layers. Which power does this model show?",
-      { t: u3tPowOpt(3, 3), fb: "Correct. Each layer is 3 by 3 and there are 3 layers." },
+    var q = mcq("A model of a power is shown. The model is a cube with edge 3 units. Which power does this model show?",
+      { t: u3tPowOpt(3, 3), fb: "Correct. The edge of the cube is 3, and a cube has 3 dimensions." },
       [
-        { t: u3tPowOpt(3, 2), fb: "That counts only one flat layer. The layers side by side add the third dimension." },
-        { t: u3tPowOpt(2, 3), fb: "That uses 2 as the base. Each layer here is 3 by 3, not 2 by 2." },
-        { t: u3tPowOpt(3, 1), fb: "That uses exponent 1. The build uses three dimensions in all." }
+        { t: u3tPowOpt(3, 2), fb: "That uses exponent 2, which would be a flat square region. A cube has 3 dimensions." },
+        { t: u3tPowOpt(2, 3), fb: "That uses 2 as the base. Each edge of this cube is 3 units, not 2." },
+        { t: u3tPowOpt(3, 1), fb: "That uses exponent 1. A cube is built from three dimensions." }
       ],
-      "Read the base from one layer and the exponent from the full build: \\[ \\begin{aligned} \\text{layer side} &= 3 \\text{ dots} \\\\ \\text{layers} &= 3, \\text{ each } 3 \\text{ by } 3 \\end{aligned} \\] The base is the dots along one side of a layer, 3, and the exponent counts the dimensions, 3 in all. So the model shows <b>\\(3^{3}\\)</b>.",
+      "Read the base from the edge and the exponent from the dimensions: \\[ \\begin{aligned} \\text{edge} &= 3 \\text{ units} \\\\ \\text{dimensions} &= 3 \\end{aligned} \\] The base is the edge of the cube, 3, and the exponent is the dimension count, 3. So the model shows <b>\\(3^{3}\\)</b>.",
       { mode: "model-cube-3" });
-    return u3tFig(q, u3tLayers(3));
+    return u3tFig(q, u3tCube(3, "units"));
   },
   function () {
-    var q = mcq("Dot model convention: a square power is modelled as a grid, with the base as the number of dots along one side and the exponent 2 as the two grid dimensions, rows and columns. How many dots are in this model in total?",
-      { t: "16", fb: "Correct. The grid is 4 by 4, and 4 times 4 is 16." },
+    var q = mcq("A model of a power is shown. The model is a square region with side 4 units. What is the area of this square region?",
+      { t: "16 square units", fb: "Correct. The area is the side multiplied by itself, 4 times 4." },
       [
-        { t: "8", fb: "That adds the side lengths, 4 plus 4. Multiply them to count the grid." },
-        { t: "4", fb: "That counts one side only. Count every row of the grid." },
-        { t: "12", fb: "That counts 3 rows of 4. The grid has 4 full rows." }
+        { t: "8 square units", fb: "That adds the side to itself, 4 plus 4. Area multiplies the side by itself." },
+        { t: "4 square units", fb: "That is the side length on its own. Multiply the side by itself to get the area." },
+        { t: "12 square units", fb: "That multiplies the side by 3. A square region has two equal dimensions, so multiply 4 by 4." }
       ],
-      "The grid has 4 rows with 4 dots in each row: \\[ \\begin{aligned} \\text{total} &= 4\\times 4 \\\\ &= 16 \\end{aligned} \\] The base, 4, is the side count, and the exponent, 2, is the number of dimensions multiplied. So the total is <b>16</b> dots.",
-      { mode: "model-total-grid-4" });
-    return u3tFig(q, u3tGrid(4, 4));
+      "The area of a square region is its side multiplied by itself: \\[ \\begin{aligned} \\text{area} &= 4\\times 4 \\\\ &= 16 \\end{aligned} \\] This is why the square power \\(4^{2}\\) is read as 4 squared. So the area is <b>16 square units</b>.",
+      { mode: "model-area-square-4" });
+    return u3tFig(q, u3tSquare(4, "units"));
   },
   function () {
-    var q = mcq("Dot model convention: a cube power is modelled as identical square layers drawn side by side, with the base as the side of each layer and the exponent 3 as the number of layers. How many dots are in this model in total?",
-      { t: "8", fb: "Correct. There are 2 layers with 4 dots each, and 2 times 4 is 8." },
+    var q = mcq("A model of a power is shown. The model is a cube with edge 2 units. What is the volume of this cube?",
+      { t: "8 cubic units", fb: "Correct. The volume is the edge multiplied by itself three times, 2 times 2 times 2." },
       [
-        { t: "6", fb: "That adds 2 and 4. Multiply the dots per layer by the number of layers." },
-        { t: "4", fb: "That counts one layer only. There are 2 layers in the model." },
-        { t: "12", fb: "That counts 3 layers of 4. The model has 2 layers." }
+        { t: "6 cubic units", fb: "That adds the three edges, 2 plus 2 plus 2. Volume multiplies the edge by itself three times." },
+        { t: "4 cubic units", fb: "That multiplies the edge by itself only twice, the area of one face. A cube has three dimensions to multiply." },
+        { t: "12 cubic units", fb: "That multiplies the edge by 6. The volume uses the edge three times, once for each dimension." }
       ],
-      "Each layer holds 2 by 2 dots and there are 2 layers: \\[ \\begin{aligned} \\text{total} &= 2\\times (2\\times 2) \\\\ &= 8 \\end{aligned} \\] The base, 2, is the side count of one layer, and the exponent, 3, counts the dimensions multiplied. So the total is <b>8</b> dots.",
-      { mode: "model-total-cube-2" });
-    return u3tFig(q, u3tLayers(2));
+      "The volume of a cube is its edge multiplied by itself three times, once for each dimension: \\[ \\begin{aligned} \\text{volume} &= 2\\times 2\\times 2 \\\\ &= 8 \\end{aligned} \\] This is why the cube power \\(2^{3}\\) is read as 2 cubed. So the volume is <b>8 cubic units</b>.",
+      { mode: "model-volume-cube-2" });
+    return u3tFig(q, u3tCube(2, "units"));
   },
   function () {
-    var q = mcq("A student tries to model \\(3^{2}\\) using the dot model conventions: a square power is a flat grid, and a cube power is identical square layers drawn side by side. The model the student built is shown. Which power does the model actually show?",
-      { t: u3tPowOpt(2, 3), fb: "Correct. The layers make it a cube power with base 2, not a square power with base 3." },
+    var q = mcq("A student tries to model \\(3^{2}\\) by building a model of a power. The model the student built is shown. It is a cube with edge 2 units. Which power does the model actually show?",
+      { t: u3tPowOpt(2, 3), fb: "Correct. The model is a cube, so it is a cube power, and its edge gives base 2, not a square power with base 3." },
       [
-        { t: u3tPowOpt(3, 2), fb: "That is the power the student wanted. Read the model itself: it has layers, not one flat grid." },
-        { t: u3tPowOpt(2, 2), fb: "That counts one layer only. The layers side by side add the third dimension." },
-        { t: u3tPowOpt(3, 3), fb: "That uses 3 as the base. Each layer here is 2 by 2, not 3 by 3." }
+        { t: u3tPowOpt(3, 2), fb: "That is the power the student wanted. Read the model itself: it is a cube, not a square region." },
+        { t: u3tPowOpt(2, 2), fb: "That reads the model as a flat square region. A cube has 3 dimensions, so the exponent is 3." },
+        { t: u3tPowOpt(3, 3), fb: "That uses 3 as the base. Each edge of this cube is 2 units, not 3." }
       ],
-      "Read the model on its own terms: \\[ \\begin{aligned} \\text{layer side} &= 2 \\text{ dots} \\\\ \\text{layers} &= 2, \\text{ each } 2 \\text{ by } 2 \\end{aligned} \\] The base is the side of one layer, 2, and the exponent is 3 because the build has three dimensions. So the model actually shows <b>\\(2^{3}\\)</b>.",
+      "Read the model on its own terms: \\[ \\begin{aligned} \\text{edge} &= 2 \\text{ units} \\\\ \\text{dimensions} &= 3 \\end{aligned} \\] The base is the edge of the cube, 2, and the exponent is 3 because the model has three dimensions. So the model actually shows <b>\\(2^{3}\\)</b>. The base and the exponent are not interchangeable: \\(3^{2}\\) needs a square region with side 3.",
       { mode: "model-interchanged-cube" });
-    return u3tFig(q, u3tLayers(2));
+    return u3tFig(q, u3tCube(2, "units"));
   },
   function () {
-    var q = mcq("A student tries to model \\(2^{3}\\) using the dot model conventions: a square power is a flat grid, and a cube power is identical square layers drawn side by side. The model the student built is shown. What did the student mix up?",
-      { t: "The base and exponent were swapped: the model shows \\(3^{2}\\), a flat 3 by 3 grid", fb: "Correct. A flat grid with side 3 is the square power 3 squared." },
+    var q = mcq("A student tries to model \\(2^{3}\\) by building a model of a power. The model the student built is shown. It is a square region with side 3 units. What did the student mix up?",
+      { t: "The base and exponent were swapped: the model shows \\(3^{2}\\), a square region with side 3", fb: "Correct. A square region with side 3 is the square power 3 squared." },
       [
-        { t: "The dots were counted wrongly: the model shows \\(2^{3}\\) with 9 dots in each layer", fb: "That keeps the wanted power. The model is one flat grid, and each side has 3 dots." },
-        { t: "One layer is missing: adding a layer to this grid would complete the model of \\(2^{3}\\)", fb: "That treats the grid as a layer of the cube. Its side is 3, so it cannot be a layer of a power with base 2." },
-        { t: "The model is correct as built: a flat 3 by 3 grid is the standard model of \\(2^{3}\\)", fb: "That accepts the swap. A cube power needs layers, and this grid has side 3, not 2." }
+        { t: "The side was measured wrongly: the model shows \\(2^{3}\\) with a side of 9 units", fb: "That keeps the wanted power. The model is a square region, and its side is 3 units." },
+        { t: "One dimension is missing: standing this square region up would complete the model of \\(2^{3}\\)", fb: "That treats the square region as part of a cube. Its side is 3, so it cannot belong to a power with base 2, and a cube power needs a cube." },
+        { t: "The model is correct as built: a square region with side 3 is the standard model of \\(2^{3}\\)", fb: "That accepts the swap. A cube power is modelled by a cube, and this model is a flat square region with side 3, not 2." }
       ],
-      "Read the model on its own terms: \\[ \\begin{aligned} \\text{grid side} &= 3 \\text{ dots} \\\\ \\text{layers} &= 1 \\text{ flat grid} \\end{aligned} \\] The base is the side count, 3, and a flat grid has exponent 2, so the model shows \\(3^{2}\\). The student swapped the base and the exponent. So the correct statement is <b>The base and exponent were swapped: the model shows \\(3^{2}\\), a flat 3 by 3 grid</b>.",
-      { mode: "model-interchanged-grid" });
-    return u3tFig(q, u3tGrid(3, 3));
+      "Read the model on its own terms: \\[ \\begin{aligned} \\text{side} &= 3 \\text{ units} \\\\ \\text{dimensions} &= 2 \\end{aligned} \\] The base is the side of the square region, 3, and a square region has exponent 2, so the model shows \\(3^{2}\\). The student swapped the base and the exponent. So the correct statement is <b>The base and exponent were swapped: the model shows \\(3^{2}\\), a square region with side 3</b>.",
+      { mode: "model-interchanged-square" });
+    return u3tFig(q, u3tSquare(3, "units"));
   }
-]), ["Read the base from the dots along one side or one layer first.", "Count the dimensions next: a flat grid has two, a layered build has three."]);
+]), ["Read the base from the side of the square region or the edge of the cube first.", "Count the dimensions next: a length has one, a square region has two, a cube has three."]);
 
 E("u3-zero-pattern", 3, ["3.9"], 1, "gen", function () {
   var mode = pick(["int", "int", "neg"]); /* Nov 26, 2026 (Jason's ruling, Math 9 guide audit 1b): fraction base modes removed. The guide's Unit 3 work uses integral bases; rational bases are a Mathematics 1201 extension. */

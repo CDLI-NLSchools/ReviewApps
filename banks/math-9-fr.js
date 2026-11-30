@@ -2745,131 +2745,142 @@ E("u3-evaluate-power-neg", 3, ["3.10"], 1, "gen", function () {
     { mode: "topup-eval-" + mode, base: base, e: e2 });
 }, ["Développe d'abord la puissance en multiplication répétée, et surveille le signe de chaque facteur.", "Multiplie la base par elle-même, en utilisant l'exposant comme nombre de fois, puis règle le signe."]);
 
-function u3tGrid(rows, cols) {
-  var sp = 26, pad = 16;
-  var w = (cols - 1) * sp + 2 * pad, h = (rows - 1) * sp + 2 * pad;
-  var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img">';
-  for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
-    s += '<circle cx="' + (pad + c * sp) + '" cy="' + (pad + r * sp) + '" r="7" fill="#17352a"/>';
-  }
-  return s + '</svg>';
+/* Refonte du 30 novembre 2026 (décision de Jason) : les figures du modèle de
+   points ont disparu. u3-power-model-var utilise maintenant les modèles du
+   guide de Mathématiques 9 pour MA9.3.4 (guide, pp. 90-91) : une région
+   carrée pour une puissance carrée, un cube pour une puissance cubique, et
+   une longueur pour un exposant de 1. u3tGrid et u3tLayers n'étaient
+   utilisés que par cette question et ont été retirés avec elle. */
+function u3tSquare(a, u) {
+  var s = 30 * a, x0 = 20, y0 = 16;
+  var w = x0 + s + 20, h = y0 + s + 34;
+  var out = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img">';
+  out += '<rect x="' + x0 + '" y="' + y0 + '" width="' + s + '" height="' + s + '" fill="#cfe4d6" stroke="#17352a" stroke-width="2"/>';
+  out += '<text x="' + (x0 + s / 2) + '" y="' + (y0 + s + 24) + '" text-anchor="middle" font-size="14" fill="#17352a">' + a + ' ' + u + '</text>';
+  return out + '</svg>';
 }
-function u3tLayers(a) {
-  var sp = 26, pad = 16, gap = 24;
-  var gw = (a - 1) * sp;
-  var w = 2 * pad + a * gw + (a - 1) * gap;
-  var h = 2 * pad + gw + 26;
-  var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img">';
-  for (var L = 0; L < a; L++) {
-    var x0 = pad + L * (gw + gap);
-    for (var r = 0; r < a; r++) for (var c = 0; c < a; c++) {
-      s += '<circle cx="' + (x0 + c * sp) + '" cy="' + (pad + r * sp) + '" r="7" fill="#17352a"/>';
-    }
-  }
-  s += '<text x="' + (w / 2) + '" y="' + (h - 6) + '" text-anchor="middle" font-size="13" fill="#17352a">' + a + ' couches, chacune de ' + a + ' par ' + a + '</text>';
-  return s + '</svg>';
+function u3tCube(a, u) {
+  var s = 30 * a, dx = 34, dy = 26, fx = 20, fy = 42;
+  var bx = fx + dx, by = fy - dy;
+  var w = fx + s + dx + 20, h = fy + s + 34;
+  var out = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img">';
+  out += '<polygon points="' + fx + ',' + fy + ' ' + (fx + s) + ',' + fy + ' ' + (bx + s) + ',' + by + ' ' + bx + ',' + by + '" fill="#b3541e" stroke="#17352a" stroke-width="2" stroke-linejoin="round"/>';
+  out += '<polygon points="' + (fx + s) + ',' + fy + ' ' + (fx + s) + ',' + (fy + s) + ' ' + (bx + s) + ',' + (by + s) + ' ' + bx + ',' + by + '" fill="#2e7d4f" stroke="#17352a" stroke-width="2" stroke-linejoin="round"/>';
+  out += '<rect x="' + fx + '" y="' + fy + '" width="' + s + '" height="' + s + '" fill="#cfe4d6" stroke="#17352a" stroke-width="2"/>';
+  out += '<text x="' + (fx + s / 2) + '" y="' + (fy + s + 24) + '" text-anchor="middle" font-size="14" fill="#17352a">' + a + ' ' + u + '</text>';
+  return out + '</svg>';
+}
+function u3tSegment(a, u) {
+  var s = 40 * a, x0 = 30, y = 26;
+  var w = x0 + s + 30, h = 62;
+  var out = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img">';
+  out += '<line x1="' + x0 + '" y1="' + y + '" x2="' + (x0 + s) + '" y2="' + y + '" stroke="#17352a" stroke-width="3"/>';
+  out += '<line x1="' + x0 + '" y1="' + (y - 7) + '" x2="' + x0 + '" y2="' + (y + 7) + '" stroke="#17352a" stroke-width="3"/>';
+  out += '<line x1="' + (x0 + s) + '" y1="' + (y - 7) + '" x2="' + (x0 + s) + '" y2="' + (y + 7) + '" stroke="#17352a" stroke-width="3"/>';
+  out += '<text x="' + (x0 + s / 2) + '" y="' + (y + 26) + '" text-anchor="middle" font-size="14" fill="#17352a">' + a + ' ' + u + '</text>';
+  return out + '</svg>';
 }
 function u3tFig(q, fig) { q.figure = fig; return q; }
 function u3tPowOpt(a, e) { return "\\(" + a + "^{" + e + "}\\)"; }
 
 E("u3-power-model-var", 3, ["3.4"], 1, "var", varset([
   function () {
-    var q = mcq("Convention du modèle de points : une puissance carrée est représentée par une grille, avec la base comme nombre de points le long d'un côté et l'exposant 2 comme les deux dimensions de la grille, les rangées et les colonnes. Quelle puissance ce modèle montre-t-il ?",
-      { t: u3tPowOpt(3, 2), fb: "Exact. Le côté a 3 points et la grille a 2 dimensions." },
+    var q = mcq("Un modèle d'une puissance est montré. Le modèle est une région carrée de côté 3 unités. Quelle puissance ce modèle montre-t-il ?",
+      { t: u3tPowOpt(3, 2), fb: "Exact. Le côté de la région carrée est 3, et une région carrée a 2 dimensions." },
       [
-        { t: u3tPowOpt(2, 3), fb: "Cela échange la base et l'exposant. Le nombre de points sur un côté est la base." },
-        { t: u3tPowOpt(3, 3), fb: "Cela utilise aussi 3 comme exposant. Une grille plate a 2 dimensions." },
-        { t: u3tPowOpt(3, 1), fb: "Cela utilise l'exposant 1. Une grille est faite de deux dimensions égales." }
+        { t: u3tPowOpt(2, 3), fb: "Cela échange la base et l'exposant. Le côté de la région est la base." },
+        { t: u3tPowOpt(3, 3), fb: "Cela utilise aussi 3 comme exposant. Une région carrée est plate, avec 2 dimensions, pas 3." },
+        { t: u3tPowOpt(3, 1), fb: "Cela utilise l'exposant 1. Une région carrée est faite de deux dimensions égales." }
       ],
-      "Compte les points le long d'un côté et compte les dimensions : \\[ \\begin{aligned} \\text{côté} &= 3 \\text{ points} \\\\ \\text{dimensions} &= 2 \\end{aligned} \\] La base est le nombre de points sur un côté, 3, et l'exposant est le nombre de dimensions, 2. Donc le modèle montre <b>\\(3^{2}\\)</b>.",
-      { mode: "model-grid-3" });
-    return u3tFig(q, u3tGrid(3, 3));
+      "Lis la base à partir du côté et l'exposant à partir des dimensions : \\[ \\begin{aligned} \\text{côté} &= 3 \\text{ unités} \\\\ \\text{dimensions} &= 2 \\end{aligned} \\] La base est le côté de la région carrée, 3, et l'exposant est le nombre de dimensions, 2. Donc le modèle montre <b>\\(3^{2}\\)</b>.",
+      { mode: "model-square-3" });
+    return u3tFig(q, u3tSquare(3, "unités"));
   },
   function () {
-    var q = mcq("Convention du modèle de points : une puissance carrée est représentée par une grille, avec la base comme nombre de points le long d'un côté et l'exposant 2 comme les deux dimensions de la grille, les rangées et les colonnes. Quelle puissance ce modèle montre-t-il ?",
-      { t: u3tPowOpt(4, 2), fb: "Exact. Le côté a 4 points et la grille a 2 dimensions." },
+    var q = mcq("Un modèle d'une puissance est montré. Le modèle est une longueur de 2 unités, sans largeur ni hauteur. Quelle puissance ce modèle montre-t-il ?",
+      { t: u3tPowOpt(2, 1), fb: "Exact. La longueur est 2, et le modèle a une seule dimension, la longueur." },
       [
-        { t: u3tPowOpt(2, 4), fb: "Cela échange la base et l'exposant. Le nombre de points sur un côté est la base." },
-        { t: u3tPowOpt(4, 3), fb: "Cela utilise l'exposant 3, ce qui demanderait des couches. Ce modèle est une seule grille plate." },
-        { t: u3tPowOpt(4, 1), fb: "Cela utilise l'exposant 1. Une grille est faite de deux dimensions égales." }
+        { t: u3tPowOpt(2, 2), fb: "Cela utilise l'exposant 2, ce qui donnerait une région carrée avec une aire. Ce modèle est seulement une longueur." },
+        { t: u3tPowOpt(2, 3), fb: "Cela utilise l'exposant 3, ce qui donnerait un cube avec un volume. Ce modèle n'a ni largeur ni hauteur." },
+        { t: u3tPowOpt(1, 2), fb: "Cela échange la base et l'exposant. La longueur, 2, est la base." }
       ],
-      "Compte les points le long d'un côté et compte les dimensions : \\[ \\begin{aligned} \\text{côté} &= 4 \\text{ points} \\\\ \\text{dimensions} &= 2 \\end{aligned} \\] La base est le nombre de points sur un côté, 4, et l'exposant est le nombre de dimensions, 2. Donc le modèle montre <b>\\(4^{2}\\)</b>.",
-      { mode: "model-grid-4" });
-    return u3tFig(q, u3tGrid(4, 4));
+      "Lis la base à partir de la longueur et l'exposant à partir des dimensions : \\[ \\begin{aligned} \\text{longueur} &= 2 \\text{ unités} \\\\ \\text{dimensions} &= 1 \\end{aligned} \\] La base est la longueur, 2, et l'exposant est le nombre de dimensions, 1. Une puissance d'exposant 1 a une valeur égale à sa base. Donc le modèle montre <b>\\(2^{1}\\)</b>.",
+      { mode: "model-length-2" });
+    return u3tFig(q, u3tSegment(2, "unités"));
   },
   function () {
-    var q = mcq("Convention du modèle de points : une puissance cubique est représentée par des couches carrées identiques dessinées côte à côte, avec la base comme côté de chaque couche et l'exposant 3 comme le nombre de couches. Quelle puissance ce modèle montre-t-il ?",
-      { t: u3tPowOpt(2, 3), fb: "Exact. Chaque couche est de 2 par 2 et il y a 2 couches, ce qui donne la base 2 avec 3 dimensions en tout." },
+    var q = mcq("Un modèle d'une puissance est montré. Le modèle est un cube d'arête 2 unités. Quelle puissance ce modèle montre-t-il ?",
+      { t: u3tPowOpt(2, 3), fb: "Exact. L'arête du cube est 2, et un cube a 3 dimensions." },
       [
-        { t: u3tPowOpt(3, 2), fb: "Cela échange la base et l'exposant. Le côté d'une couche est la base." },
-        { t: u3tPowOpt(2, 2), fb: "Cela compte une seule couche plate. Les couches côte à côte ajoutent la troisième dimension." },
-        { t: u3tPowOpt(3, 3), fb: "Cela utilise 3 comme base. Chaque couche ici est de 2 par 2, pas de 3 par 3." }
+        { t: u3tPowOpt(3, 2), fb: "Cela échange la base et l'exposant. L'arête du cube est la base." },
+        { t: u3tPowOpt(2, 2), fb: "Cela utilise l'exposant 2, ce qui donnerait une région carrée plate. Un cube a 3 dimensions." },
+        { t: u3tPowOpt(3, 3), fb: "Cela utilise 3 comme base. Chaque arête de ce cube mesure 2 unités, pas 3." }
       ],
-      "Lis la base à partir d'une couche et l'exposant à partir de la construction complète : \\[ \\begin{aligned} \\text{côté de la couche} &= 2 \\text{ points} \\\\ \\text{couches} &= 2, \\text{ chacune de } 2 \\text{ par } 2 \\end{aligned} \\] La base est le nombre de points le long d'un côté d'une couche, 2, et l'exposant compte les dimensions, 3 en tout. Donc le modèle montre <b>\\(2^{3}\\)</b>.",
+      "Lis la base à partir de l'arête et l'exposant à partir des dimensions : \\[ \\begin{aligned} \\text{arête} &= 2 \\text{ unités} \\\\ \\text{dimensions} &= 3 \\end{aligned} \\] La base est l'arête du cube, 2, et l'exposant est le nombre de dimensions, 3. Donc le modèle montre <b>\\(2^{3}\\)</b>.",
       { mode: "model-cube-2" });
-    return u3tFig(q, u3tLayers(2));
+    return u3tFig(q, u3tCube(2, "unités"));
   },
   function () {
-    var q = mcq("Convention du modèle de points : une puissance cubique est représentée par des couches carrées identiques dessinées côte à côte, avec la base comme côté de chaque couche et l'exposant 3 comme le nombre de couches. Quelle puissance ce modèle montre-t-il ?",
-      { t: u3tPowOpt(3, 3), fb: "Exact. Chaque couche est de 3 par 3 et il y a 3 couches." },
+    var q = mcq("Un modèle d'une puissance est montré. Le modèle est un cube d'arête 3 unités. Quelle puissance ce modèle montre-t-il ?",
+      { t: u3tPowOpt(3, 3), fb: "Exact. L'arête du cube est 3, et un cube a 3 dimensions." },
       [
-        { t: u3tPowOpt(3, 2), fb: "Cela compte une seule couche plate. Les couches côte à côte ajoutent la troisième dimension." },
-        { t: u3tPowOpt(2, 3), fb: "Cela utilise 2 comme base. Chaque couche ici est de 3 par 3, pas de 2 par 2." },
-        { t: u3tPowOpt(3, 1), fb: "Cela utilise l'exposant 1. La construction utilise trois dimensions en tout." }
+        { t: u3tPowOpt(3, 2), fb: "Cela utilise l'exposant 2, ce qui donnerait une région carrée plate. Un cube a 3 dimensions." },
+        { t: u3tPowOpt(2, 3), fb: "Cela utilise 2 comme base. Chaque arête de ce cube mesure 3 unités, pas 2." },
+        { t: u3tPowOpt(3, 1), fb: "Cela utilise l'exposant 1. Un cube est fait de trois dimensions." }
       ],
-      "Lis la base à partir d'une couche et l'exposant à partir de la construction complète : \\[ \\begin{aligned} \\text{côté de la couche} &= 3 \\text{ points} \\\\ \\text{couches} &= 3, \\text{ chacune de } 3 \\text{ par } 3 \\end{aligned} \\] La base est le nombre de points le long d'un côté d'une couche, 3, et l'exposant compte les dimensions, 3 en tout. Donc le modèle montre <b>\\(3^{3}\\)</b>.",
+      "Lis la base à partir de l'arête et l'exposant à partir des dimensions : \\[ \\begin{aligned} \\text{arête} &= 3 \\text{ unités} \\\\ \\text{dimensions} &= 3 \\end{aligned} \\] La base est l'arête du cube, 3, et l'exposant est le nombre de dimensions, 3. Donc le modèle montre <b>\\(3^{3}\\)</b>.",
       { mode: "model-cube-3" });
-    return u3tFig(q, u3tLayers(3));
+    return u3tFig(q, u3tCube(3, "unités"));
   },
   function () {
-    var q = mcq("Convention du modèle de points : une puissance carrée est représentée par une grille, avec la base comme nombre de points le long d'un côté et l'exposant 2 comme les deux dimensions de la grille, les rangées et les colonnes. Combien de points y a-t-il dans ce modèle en tout ?",
-      { t: "16", fb: "Exact. La grille est de 4 par 4, et 4 fois 4 donne 16." },
+    var q = mcq("Un modèle d'une puissance est montré. Le modèle est une région carrée de côté 4 unités. Quelle est l'aire de cette région carrée ?",
+      { t: "16 unités carrées", fb: "Exact. L'aire est le côté multiplié par lui-même, 4 fois 4." },
       [
-        { t: "8", fb: "Cela additionne les longueurs des côtés, 4 plus 4. Multiplie-les pour compter la grille." },
-        { t: "4", fb: "Cela compte un seul côté. Compte chaque rangée de la grille." },
-        { t: "12", fb: "Cela compte 3 rangées de 4. La grille a 4 rangées complètes." }
+        { t: "8 unités carrées", fb: "Cela additionne le côté à lui-même, 4 plus 4. L'aire multiplie le côté par lui-même." },
+        { t: "4 unités carrées", fb: "C'est la longueur du côté seule. Multiplie le côté par lui-même pour obtenir l'aire." },
+        { t: "12 unités carrées", fb: "Cela multiplie le côté par 3. Une région carrée a deux dimensions égales, donc multiplie 4 par 4." }
       ],
-      "La grille a 4 rangées avec 4 points dans chaque rangée : \\[ \\begin{aligned} \\text{total} &= 4\\times 4 \\\\ &= 16 \\end{aligned} \\] La base, 4, est le nombre de points sur un côté, et l'exposant, 2, est le nombre de dimensions multipliées. Donc le total est <b>16</b> points.",
-      { mode: "model-total-grid-4" });
-    return u3tFig(q, u3tGrid(4, 4));
+      "L'aire d'une région carrée est son côté multiplié par lui-même : \\[ \\begin{aligned} \\text{aire} &= 4\\times 4 \\\\ &= 16 \\end{aligned} \\] C'est pourquoi la puissance carrée \\(4^{2}\\) se lit 4 au carré. Donc l'aire est <b>16 unités carrées</b>.",
+      { mode: "model-area-square-4" });
+    return u3tFig(q, u3tSquare(4, "unités"));
   },
   function () {
-    var q = mcq("Convention du modèle de points : une puissance cubique est représentée par des couches carrées identiques dessinées côte à côte, avec la base comme côté de chaque couche et l'exposant 3 comme le nombre de couches. Combien de points y a-t-il dans ce modèle en tout ?",
-      { t: "8", fb: "Exact. Il y a 2 couches avec 4 points chacune, et 2 fois 4 donne 8." },
+    var q = mcq("Un modèle d'une puissance est montré. Le modèle est un cube d'arête 2 unités. Quel est le volume de ce cube ?",
+      { t: "8 unités cubes", fb: "Exact. Le volume est l'arête multipliée par elle-même trois fois, 2 fois 2 fois 2." },
       [
-        { t: "6", fb: "Cela additionne 2 et 4. Multiplie les points par couche par le nombre de couches." },
-        { t: "4", fb: "Cela compte une seule couche. Il y a 2 couches dans le modèle." },
-        { t: "12", fb: "Cela compte 3 couches de 4. Le modèle a 2 couches." }
+        { t: "6 unités cubes", fb: "Cela additionne les trois arêtes, 2 plus 2 plus 2. Le volume multiplie l'arête par elle-même trois fois." },
+        { t: "4 unités cubes", fb: "Cela multiplie l'arête par elle-même seulement deux fois, l'aire d'une face. Un cube a trois dimensions à multiplier." },
+        { t: "12 unités cubes", fb: "Cela multiplie l'arête par 6. Le volume utilise l'arête trois fois, une fois pour chaque dimension." }
       ],
-      "Chaque couche contient 2 par 2 points et il y a 2 couches : \\[ \\begin{aligned} \\text{total} &= 2\\times (2\\times 2) \\\\ &= 8 \\end{aligned} \\] La base, 2, est le nombre de points sur un côté d'une couche, et l'exposant, 3, compte les dimensions multipliées. Donc le total est <b>8</b> points.",
-      { mode: "model-total-cube-2" });
-    return u3tFig(q, u3tLayers(2));
+      "Le volume d'un cube est son arête multipliée par elle-même trois fois, une fois pour chaque dimension : \\[ \\begin{aligned} \\text{volume} &= 2\\times 2\\times 2 \\\\ &= 8 \\end{aligned} \\] C'est pourquoi la puissance cubique \\(2^{3}\\) se lit 2 au cube. Donc le volume est <b>8 unités cubes</b>.",
+      { mode: "model-volume-cube-2" });
+    return u3tFig(q, u3tCube(2, "unités"));
   },
   function () {
-    var q = mcq("Un élève essaie de représenter \\(3^{2}\\) avec les conventions du modèle de points : une puissance carrée est une grille plate, et une puissance cubique est des couches carrées identiques dessinées côte à côte. Le modèle construit par l'élève est montré. Quelle puissance le modèle montre-t-il en réalité ?",
-      { t: u3tPowOpt(2, 3), fb: "Exact. Les couches en font une puissance cubique de base 2, pas une puissance carrée de base 3." },
+    var q = mcq("Un élève essaie de représenter \\(3^{2}\\) en construisant un modèle d'une puissance. Le modèle construit par l'élève est montré. C'est un cube d'arête 2 unités. Quelle puissance le modèle montre-t-il en réalité ?",
+      { t: u3tPowOpt(2, 3), fb: "Exact. Le modèle est un cube, donc c'est une puissance cubique, et son arête donne la base 2, pas une puissance carrée de base 3." },
       [
-        { t: u3tPowOpt(3, 2), fb: "C'est la puissance que l'élève voulait. Lis le modèle lui-même : il a des couches, pas une seule grille plate." },
-        { t: u3tPowOpt(2, 2), fb: "Cela compte une seule couche. Les couches côte à côte ajoutent la troisième dimension." },
-        { t: u3tPowOpt(3, 3), fb: "Cela utilise 3 comme base. Chaque couche ici est de 2 par 2, pas de 3 par 3." }
+        { t: u3tPowOpt(3, 2), fb: "C'est la puissance que l'élève voulait. Lis le modèle lui-même : c'est un cube, pas une région carrée." },
+        { t: u3tPowOpt(2, 2), fb: "Cela lit le modèle comme une région carrée plate. Un cube a 3 dimensions, donc l'exposant est 3." },
+        { t: u3tPowOpt(3, 3), fb: "Cela utilise 3 comme base. Chaque arête de ce cube mesure 2 unités, pas 3." }
       ],
-      "Lis le modèle selon ses propres termes : \\[ \\begin{aligned} \\text{côté de la couche} &= 2 \\text{ points} \\\\ \\text{couches} &= 2, \\text{ chacune de } 2 \\text{ par } 2 \\end{aligned} \\] La base est le côté d'une couche, 2, et l'exposant est 3 parce que la construction a trois dimensions. Donc le modèle montre en réalité <b>\\(2^{3}\\)</b>.",
+      "Lis le modèle selon ses propres termes : \\[ \\begin{aligned} \\text{arête} &= 2 \\text{ unités} \\\\ \\text{dimensions} &= 3 \\end{aligned} \\] La base est l'arête du cube, 2, et l'exposant est 3 parce que le modèle a trois dimensions. Donc le modèle montre en réalité <b>\\(2^{3}\\)</b>. La base et l'exposant ne sont pas interchangeables : \\(3^{2}\\) demande une région carrée de côté 3.",
       { mode: "model-interchanged-cube" });
-    return u3tFig(q, u3tLayers(2));
+    return u3tFig(q, u3tCube(2, "unités"));
   },
   function () {
-    var q = mcq("Un élève essaie de représenter \\(2^{3}\\) avec les conventions du modèle de points : une puissance carrée est une grille plate, et une puissance cubique est des couches carrées identiques dessinées côte à côte. Le modèle construit par l'élève est montré. Qu'est-ce que l'élève a confondu ?",
-      { t: "La base et l'exposant ont été échangés : le modèle montre \\(3^{2}\\), une grille plate de 3 par 3", fb: "Exact. Une grille plate de côté 3 est la puissance carrée 3 au carré." },
+    var q = mcq("Un élève essaie de représenter \\(2^{3}\\) en construisant un modèle d'une puissance. Le modèle construit par l'élève est montré. C'est une région carrée de côté 3 unités. Qu'est-ce que l'élève a confondu ?",
+      { t: "La base et l'exposant ont été échangés : le modèle montre \\(3^{2}\\), une région carrée de côté 3", fb: "Exact. Une région carrée de côté 3 est la puissance carrée 3 au carré." },
       [
-        { t: "Les points ont été mal comptés : le modèle montre \\(2^{3}\\) avec 9 points dans chaque couche", fb: "Cela garde la puissance voulue. Le modèle est une seule grille plate, et chaque côté a 3 points." },
-        { t: "Il manque une couche : ajouter une couche à cette grille compléterait le modèle de \\(2^{3}\\)", fb: "Cela traite la grille comme une couche du cube. Son côté est 3, donc elle ne peut pas être une couche d'une puissance de base 2." },
-        { t: "Le modèle est correct tel quel : une grille plate de 3 par 3 est le modèle standard de \\(2^{3}\\)", fb: "Cela accepte l'échange. Une puissance cubique demande des couches, et cette grille a un côté de 3, pas de 2." }
+        { t: "Le côté a été mal mesuré : le modèle montre \\(2^{3}\\) avec un côté de 9 unités", fb: "Cela garde la puissance voulue. Le modèle est une région carrée, et son côté mesure 3 unités." },
+        { t: "Il manque une dimension : mettre cette région carrée debout compléterait le modèle de \\(2^{3}\\)", fb: "Cela traite la région carrée comme une partie d'un cube. Son côté est 3, donc elle ne peut pas appartenir à une puissance de base 2, et une puissance cubique demande un cube." },
+        { t: "Le modèle est correct tel quel : une région carrée de côté 3 est le modèle standard de \\(2^{3}\\)", fb: "Cela accepte l'échange. Une puissance cubique est représentée par un cube, et ce modèle est une région carrée plate de côté 3, pas de 2." }
       ],
-      "Lis le modèle selon ses propres termes : \\[ \\begin{aligned} \\text{côté de la grille} &= 3 \\text{ points} \\\\ \\text{couches} &= 1 \\text{ grille plate} \\end{aligned} \\] La base est le nombre de points sur un côté, 3, et une grille plate a l'exposant 2, donc le modèle montre \\(3^{2}\\). L'élève a échangé la base et l'exposant. Donc l'énoncé correct est <b>La base et l'exposant ont été échangés : le modèle montre \\(3^{2}\\), une grille plate de 3 par 3</b>.",
-      { mode: "model-interchanged-grid" });
-    return u3tFig(q, u3tGrid(3, 3));
+      "Lis le modèle selon ses propres termes : \\[ \\begin{aligned} \\text{côté} &= 3 \\text{ unités} \\\\ \\text{dimensions} &= 2 \\end{aligned} \\] La base est le côté de la région carrée, 3, et une région carrée a l'exposant 2, donc le modèle montre \\(3^{2}\\). L'élève a échangé la base et l'exposant. Donc l'énoncé correct est <b>La base et l'exposant ont été échangés : le modèle montre \\(3^{2}\\), une région carrée de côté 3</b>.",
+      { mode: "model-interchanged-square" });
+    return u3tFig(q, u3tSquare(3, "unités"));
   }
-]), ["Lis d'abord la base à partir des points le long d'un côté ou d'une couche.", "Compte ensuite les dimensions : une grille plate en a deux, une construction en couches en a trois."]);
+]), ["Lis d'abord la base à partir du côté de la région carrée ou de l'arête du cube.", "Compte ensuite les dimensions : une longueur en a une, une région carrée en a deux, un cube en a trois."]);
 
 E("u3-zero-pattern", 3, ["3.9"], 1, "gen", function () {
   var mode = pick(["int", "int", "neg"]); /* Nov 26, 2026 (Jason's ruling, Math 9 guide audit 1b): fraction base modes removed. The guide's Unit 3 work uses integral bases; rational bases are a Mathematics 1201 extension. */
