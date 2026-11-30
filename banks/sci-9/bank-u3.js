@@ -359,7 +359,9 @@ E("s9-u3-charge-states", 3, ["SC9.7.1"], 1, "var", varset([
   }
 ]), ["Track the electrons only. Gaining them gives which sign?", "Gain electrons, negative; lose electrons, positive. Protons stay home."]);
 
-E("s9-u3-electroscope-detect", 3, ["SC9.7.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key pairs the taught electroscope mechanism with the guide's own caution that the sign is not identified by this test alone; both halves are the taught account, recognized among overclaims. Recognition test.
+// LEVELBASIS: s9-u3-electroscope-detect=recognize the taught electroscope account and its sign caution (SC9.7.1)
+E("s9-u3-electroscope-detect", 3, ["SC9.7.1"], 2, "var", varset([
   function () {
     var q = mcq("A student touches a charged rod to the knob of an uncharged metal leaf electroscope and the two leaves spread apart, as shown in the diagram (A marks the rod, B the knob and C the leaves). What does the spreading show, and what can the student conclude about the sign of the rod's charge from this test alone?",
       "The spreading shows the rod carried a charge, because charge spread onto both leaves and like charges repel; the test alone does not identify the sign",
@@ -438,7 +440,9 @@ E("s9-u3-attract-repel-test", 3, ["SC9.7.2"], 2, "var", varset([
   }
 ]), ["One of the two interactions can only happen one way. Which one is unambiguous?", "Attraction has two possible causes; repulsion has only one."]);
 
-E("s9-u3-charge-interactions", 3, ["SC9.7.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The claim fails by omitting the third taught law (charged objects attract some neutral objects); naming that omission is recalling the third law, not diagnosing a fresh flaw. Recognition test.
+// LEVELBASIS: s9-u3-charge-interactions=apply the three taught laws of charge to three described pairs (SC9.7.2)
+E("s9-u3-charge-interactions", 3, ["SC9.7.2"], 2, "var", varset([
   function () {
     return mcq("Three pairs of objects are tested. Pair 1: two negatively charged rods repel. Pair 2: a positive rod and a negative rod attract. Pair 3: a charged rod attracts an uncharged metal leaf. A student claims pair 3 breaks the laws of charges because 'a neutral object has no charge to attract with.' Which evaluation is correct?",
       "The claim is wrong: the laws include charged objects attracting some neutral objects, so all three pairs follow the laws",
@@ -508,7 +512,9 @@ E("s9-u3-cell-how", 3, ["SC9.7.4"], 2, "var", varset([
   }
 ]), ["Name the cell's three ingredients first: two different electrodes and one more substance.", "Different electrodes plus an electrolyte, with chemistry doing the separating."]);
 
-E("s9-u3-coulomb", 3, ["SC9.7.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. The stem supplies the electrons per coulomb and defines current as charge passing per second, so one multiplication finishes the item; the scientific notation adds care, not demand. Level 1 boundary.
+// LEVELBASIS: s9-u3-coulomb=one cued multiplication from the given coulomb conversion (SC9.7.4)
+E("s9-u3-coulomb", 3, ["SC9.7.4"], 1, "var", varset([
   function () {
     return mcq("One coulomb of charge corresponds to about 6.25 x 10^18 electrons added to or removed from an object. A lamp draws a current of 0.50 A. Using current as charge passing per second, about how many electrons pass through the lamp each second?",
       "About 3.1 x 10^18 electrons per second",
@@ -595,7 +601,9 @@ E("s9-u3-total-resistance", 3, ["SC9.7.5"], 2, "var", varset([
   }
 ]), ["Series means a longer single path; parallel means an extra path. What does each do to opposition to flow?", "Longer path, more resistance; extra path, less resistance."]);
 
-E("s9-u3-parallel-voltage-rule", 3, ["SC9.7.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught parallel rule (every branch takes the full source voltage) applied where the bulbs' different currents tempt the series sharing rule; one rule, correctly chosen, decides. Level 2 boundary.
+// LEVELBASIS: s9-u3-parallel-voltage-rule=apply the taught parallel voltage rule where currents differ (SC9.7.5)
+E("s9-u3-parallel-voltage-rule", 3, ["SC9.7.5"], 2, "var", varset([
   function () {
     return mcq("A 9 V battery powers two different bulbs connected in parallel. Bulb P is rated to draw a larger current than bulb Q. Which statement about the voltages is correct?",
       "Both bulbs have 9 V across them; the different currents come from their different resistances, not from different voltages",
@@ -614,7 +622,9 @@ E("s9-u3-cr-series-parallel-data", 3, ["SC9.7.5"], 2, "var", varset([
   }
 ]), ["Work circuit by circuit: what is shared, what is the same, and what adds up in each?", "Brightness is the visible clue to the voltage each bulb receives."]);
 
-E("s9-u3-cr-bulb-removed", 3, ["SC9.7.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Identification from the taught behaviour signatures (one break kills a series string; parallel branches are independent) plus the taught total resistance consequence for parallel, in cued written form. Level 2 boundary.
+// LEVELBASIS: s9-u3-cr-bulb-removed=identify series and parallel strings from their removal behaviour and explain both (SC9.7.5)
+E("s9-u3-cr-bulb-removed", 3, ["SC9.7.5"], 2, "var", varset([
   function () {
     return textq("Two strings of identical bulbs are tested with the same source. In string 1, unscrewing any one bulb puts out every bulb on the string. In string 2, unscrewing one bulb leaves the rest lit at unchanged brightness. Identify each string's connection type and explain both results, including what happens to total resistance when the bulb is removed in each case. (3 marks)",
       ["string 1 is series: one path, so a break stops all current; removing a bulb opens the circuit entirely", "string 2 is parallel: each bulb has its own branch, so the others keep their full voltage and brightness", "in parallel, removing a branch removes a path, so total resistance rises; in series the open circuit passes no current at all"],
@@ -692,7 +702,9 @@ E("s9-u3-gen-cost", 3, ["SC9.7.7"], 2, "gen", function () {
     {});
 }, ["Multiply the energy used by the price of one kilowatt-hour, then convert cents to dollars.", "Watch the units: the multiplication gives cents, the answer is asked in dollars."]);
 
-E("s9-u3-energuide", 3, ["SC9.7.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught label comparison routine: the difference in yearly energy, then costed at the given rate with a cents to dollars conversion. Two steps of one rehearsed routine. Level 2 boundary.
+// LEVELBASIS: s9-u3-energuide=run the taught Energuide difference and costing routine (SC9.7.7)
+E("s9-u3-energuide", 3, ["SC9.7.7"], 2, "var", varset([
   function () {
     var q = mcq("The data table shows the Energuide figures for two models of the same appliance: model 1 uses 420 kW-h in a year of typical use and model 2 uses 310 kW-h per year. Electricity costs 12 cents per kW-h. About how much money does model 2 save in a year?",
       "About $13.20 per year",
@@ -734,7 +746,9 @@ E("s9-u3-efficiency-heat-loss", 3, ["SC9.7.8"], 2, "var", varset([
   }
 ]), ["Account for every part of the input. Where can the missing share have gone?", "Converted, not destroyed: look for the other forms around the kettle."]);
 
-E("s9-u3-cr-efficiency-compare", 3, ["SC9.7.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two runs of the taught efficiency calculation plus the taught accounting for the remaining energy as heat. Level 2 boundary.
+// LEVELBASIS: s9-u3-cr-efficiency-compare=run the taught efficiency calculation for two lamps and account for the rest (SC9.7.8)
+E("s9-u3-cr-efficiency-compare", 3, ["SC9.7.8"], 2, "var", varset([
   function () {
     return textq("Over the same week, an incandescent lamp uses 7.0 kW-h of electrical energy to supply 0.4 kW-h of light energy, and a compact fluorescent lamp uses 2.0 kW-h to supply the same 0.4 kW-h of light. (a) Calculate each lamp's efficiency. (b) Explain what happens to the rest of each lamp's input energy. (3 marks)",
       ["incandescent efficiency about 6 percent from 0.4 divided by 7.0 times 100", "compact fluorescent efficiency 20 percent from 0.4 divided by 2.0 times 100", "the remaining input energy is converted mainly to heat, which is why the fluorescent lamp does the same lighting job with far less input"],
@@ -775,7 +789,9 @@ E("s9-u3-transmission", 3, ["SC9.7.9"], 2, "var", varset([
   }
 ]), ["One device, two directions: up for the journey, down for the home.", "Transformer: step up or step down."]);
 
-E("s9-u3-cr-energy-path", 3, ["SC9.7.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The strand's taught generation to device chain (stored water, generator, transmission, lamp) reproduced in order with the energy form at each stage. Recognition test, written form.
+// LEVELBASIS: s9-u3-cr-energy-path=reproduce the taught hydroelectric energy chain stage by stage (SC9.7.9)
+E("s9-u3-cr-energy-path", 3, ["SC9.7.9"], 2, "var", varset([
   function () {
     return textq("Trace the energy conversions and transfers for electricity used by a porch light, starting at a hydroelectric generating station and ending at the light. Name each stage and the form of energy at that stage. (3 marks)",
       ["gravitational potential energy of stored water converts to kinetic energy of falling water, turning the generator", "the generator converts the motion to electrical energy, which is transmitted at high voltage and stepped down by transformers", "electrical energy reaches the home at domestic voltage and the lamp converts it to light energy (and heat)"],
@@ -824,7 +840,9 @@ E("s9-u3-careers-match", 3, ["SC9.8.2"], 1, "var", varset([
   }
 ]), ["Match each worker to the work they actually do with electricity.", "Generation, delivery, installation and repair are different careers."]);
 
-E("s9-u3-careers-range", 3, ["SC9.8.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The correcting response is the strand's taught career range, from generation to the photocopier technician named in the guide, recognized among claims that collapse or deny it. Recognition test.
+// LEVELBASIS: s9-u3-careers-range=recognize the strand's taught range of electricity careers (SC9.8.2)
+E("s9-u3-careers-range", 3, ["SC9.8.2"], 2, "var", varset([
   function () {
     return mcq("A student says the only electricity career is 'electrician.' Which response best corrects the claim using this strand's content?",
       "Electricity supports many careers: generation station operators, utility linespeople, electricians, electrical engineers and service technicians for devices such as photocopiers, among others",
@@ -962,7 +980,9 @@ E("s9-u3-efficiency-design", 3, ["SC9.8.7"], 2, "var", varset([
   }
 ]), ["The job defines the useful output. For a heater, where should the heat end up?", "Same watts in; judge by how much reaches the room."]);
 
-E("s9-u3-cr-efficiency-evaluate", 3, ["SC9.8.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Both efficiencies are calculated by the taught routine, the choice follows arithmetically from them (type Y doubles type X on the same output), and the further consideration is any of the taught buyer criteria. The verdict is determined by the computation, not weighed. Negative test.
+// LEVELBASIS: s9-u3-cr-efficiency-evaluate=calculate two efficiencies and let the comparison carry the choice (SC9.8.7)
+E("s9-u3-cr-efficiency-evaluate", 3, ["SC9.8.7"], 2, "var", varset([
   function () {
     return textq("A school can buy lamp type X (uses 5.0 kW-h per week to supply 0.5 kW-h of light) or lamp type Y (uses 2.5 kW-h per week to supply the same 0.5 kW-h of light). Evaluate the two designs in terms of efficiency: calculate each efficiency, state which lamp the school should choose for its lighting purpose, and give one reason beyond efficiency that a buyer might still consider. (3 marks)",
       ["type X efficiency is 10 percent and type Y efficiency is 20 percent, from output divided by input times 100", "type Y is the better lighting design because it does the same job on half the input energy", "a further consideration such as purchase cost, bulb life, or disposal and materials concerns"],
@@ -1020,7 +1040,9 @@ E("s9-u3-cr-conservation-plan", 3, ["SC9.8.9"], 2, "var", varset([
   }
 ]), ["Give each change its mechanism: which factor, power or time, does it cut, and how?", "Three changes, three explanations. Vague advice without a mechanism earns nothing."]);
 
-E("s9-u3-approaches", 3, ["SC9.8.10"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The situation illustrates the Core STSE's taught point (different approaches can address the same issue), recognized among options that deny it. Recognition test.
+// LEVELBASIS: s9-u3-approaches=recognize the taught multiple approaches point in a described situation (SC9.8.10)
+E("s9-u3-approaches", 3, ["SC9.8.10"], 2, "var", varset([
   function () {
     return mcq("A town must decide how to cut its electricity use. Group 1 surveys households and graphs their energy use. Group 2 builds a model home display showing insulation options. Group 3 interviews the utility about peak demand times. What does this situation illustrate?",
       "Different approaches can be taken to answer questions, solve problems and make decisions about the same issue",
@@ -1050,7 +1072,9 @@ E("s9-u3-criteria-analysis", 3, ["SC9.8.11"], 1, "var", varset([
   }
 ]), ["Criteria are the yardsticks named before judging: cost, daily life impact, community impact.", "A criterion must be something the technology can actually be measured against."]);
 
-E("s9-u3-criteria-apply", 3, ["SC9.8.11"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key restates the strand's taught criterion analysis principle (a technology scores differently against different criteria, which must be named first), recognized among process fallacies. Recognition test.
+// LEVELBASIS: s9-u3-criteria-apply=recognize the taught criterion based analysis principle (SC9.8.11)
+E("s9-u3-criteria-apply", 3, ["SC9.8.11"], 2, "var", varset([
   function () {
     return mcq("Judged against the criterion of running cost alone, a heat pump costs a homeowner less per winter than baseboard heaters. Judged against the criterion of purchase and installation cost, the baseboard heaters are cheaper. What does this show about analysing a technology?",
       "A technology can score differently against different criteria, so the criteria must be named and weighed before a conclusion is drawn",
@@ -1128,7 +1152,9 @@ E("s9-u3-constraints", 3, ["SC9.8.14"], 1, "var", varset([
   }
 ]), ["Three constraints, all practical: money, materials, and what the materials can do.", "Cost, availability of materials, properties of materials."]);
 
-E("s9-u3-constraint-case", 3, ["SC9.8.14"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The guide's taught constraint categories (cost, availability of materials, properties of materials) are applied to a described project; classification against a taught list. Level 2 boundary.
+// LEVELBASIS: s9-u3-constraint-case=classify a described project's constraints against the taught list (SC9.8.14)
+E("s9-u3-constraint-case", 3, ["SC9.8.14"], 2, "var", varset([
   function () {
     return mcq("A solar project in a northern community is delayed: the panel glass that survives the local winters is expensive, and the supplier can deliver only a few panels each season. Which constraints from the guide are at work?",
       "Cost and availability of materials, with the glass's required properties driving both",
@@ -1138,7 +1164,9 @@ E("s9-u3-constraint-case", 3, ["SC9.8.14"], 3, "var", varset([
   }
 ]), ["Free fuel, expensive plant. Which two named constraints are visible in the story?", "The glass's properties drive its cost and its scarcity."]);
 
-E("s9-u3-constraint-evaluate", 3, ["SC9.8.14"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The correct evaluation is the guide's constraint account recognized against a supplier's claim; the distractors reduce the account to one constraint or deny it outright. Recognition test.
+// LEVELBASIS: s9-u3-constraint-evaluate=recognize the guide's constraint account against an adoption claim (SC9.8.14)
+E("s9-u3-constraint-evaluate", 3, ["SC9.8.14"], 2, "var", varset([
   function () {
     return mcq("A fuel cell supplier argues: 'Our cells are proven and clean, so every community should adopt them immediately; cost is no objection because the technology works.' Which evaluation best applies the guide's account of how alternative sources develop?",
       "The argument ignores the guide's constraints: development is limited by cost, by availability of materials and by materials' properties, so a working technology can still spread slowly and unevenly",
@@ -1197,7 +1225,9 @@ E("s9-u3-gen-ohm-current", 3, ["SC9.9.3"], 2, "gen", function () {
     {});
 }, ["Cover the I in the Ohm's law triangle: what is left is V over R.", "Current equals voltage divided by resistance."]);
 
-E("s9-u3-gen-ohm-voltage", 3, ["SC9.9.3"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The unit's one formula selected and applied once (V = I x R); the distractors are the inverted and doubled arrangements. The arrangement must still be chosen, and performing the named calculation caps at Level 2. Level 2 boundary.
+// LEVELBASIS: s9-u3-gen-ohm-voltage=select and apply Ohm's law once for a single resistor (SC9.9.3)
+E("s9-u3-gen-ohm-voltage", 3, ["SC9.9.3"], 2, "gen", function () {
   var pairs = [[0.5, 12], [2, 6], [1.5, 8], [0.25, 20], [3, 4], [0.75, 16], [2.5, 10], [1.2, 15]];
   var pr = pick(pairs); var I = pr[0], R = pr[1], V = Math.round(I * R * 100) / 100;
   function dis3(key, cand) { var out = []; for (var i = 0; i < cand.length && out.length < 3; i++) { var cv = Math.round(cand[i] * 100) / 100; if (cv !== key && cv > 0 && out.indexOf(cv) < 0) out.push(cv); } return out.map(function (d) { return d + " V"; }); }
@@ -1249,7 +1279,9 @@ E("s9-u3-error-sources", 3, ["SC9.9.5"], 1, "var", varset([
   }
 ]), ["A hundredth of a volt apart, same setup. Error, or expected variation?", "Random reading error: repeat and average."]);
 
-E("s9-u3-error-meters-change", 3, ["SC9.9.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The effect named is the guide's own flagged caution (a meter's resistance changes the circuit it measures), recognized in the described observation; the guide notes the full treatment is beyond this course. Recognition test.
+// LEVELBASIS: s9-u3-error-meters-change=recognize the guide's meter resistance caution as a source of error (SC9.9.5)
+E("s9-u3-error-meters-change", 3, ["SC9.9.5"], 2, "var", varset([
   function () {
     return mcq("After a voltmeter is added across a bulb, a class notices the circuit's current drops very slightly. Which statement best identifies this as a source of error to be aware of?",
       "Adding a meter changes the circuit slightly, because the meter itself has resistance, so the measured circuit is not quite the original circuit",
@@ -1259,7 +1291,9 @@ E("s9-u3-error-meters-change", 3, ["SC9.9.5"], 3, "var", varset([
   }
 ]), ["The meter joins the circuit when it measures it. What property of the meter matters?", "Every added component brings resistance with it."]);
 
-E("s9-u3-discrepancy-cause", 3, ["SC9.9.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The sound response is the taught discrepancy practice (trust the agreeing trials, investigate the odd one) recognized among malpractice options: average it in, discard the good trials, trust the last trial. Recognition test.
+// LEVELBASIS: s9-u3-discrepancy-cause=recognize the taught investigate the outlier practice (SC9.9.6)
+E("s9-u3-discrepancy-cause", 3, ["SC9.9.6"], 2, "var", varset([
   function () {
     return mcq("A group's Ohm's law data gives resistances of 10.1, 9.8 and 10.3 ohms for the same resistor, but one trial gives 14.6 ohms. Which first response is scientifically sound?",
       "Treat the three close values as the pattern and investigate the one trial: check that trial's connections and readings for a loose contact, a misread meter or a changed setting before accepting it",
@@ -1269,7 +1303,9 @@ E("s9-u3-discrepancy-cause", 3, ["SC9.9.6"], 3, "var", varset([
   }
 ]), ["Three values agree and one does not. Which one needs explaining?", "Investigate the outlier's trial before touching the data."]);
 
-E("s9-u3-cr-discrepancy", 3, ["SC9.9.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The two explanations required are the unit's taught discrepancy cause families (added resistance in the circuit; error in the measurement, including the meter effect), each with its standard check; the confirmed 6.0 V supply rules out one further taught cause. The written form produces the taught pair rather than diagnosing fresh causes. Level 2 boundary.
+// LEVELBASIS: s9-u3-cr-discrepancy=produce the taught circuit and measurement explanations for a discrepancy, with checks (SC9.9.6)
+E("s9-u3-cr-discrepancy", 3, ["SC9.9.6"], 2, "var", varset([
   function () {
     return textq("In an Ohm's law investigation, a group expects a current of 0.50 A at 6.0 V for their resistor, but their ammeter reads 0.38 A. Their voltmeter, checked across the supply, reads 6.0 V. Suggest two explanations for the discrepancy that fit the evidence, and for each, state a check the group could make. (3 marks)",
       ["an explanation located in the circuit, such as added resistance from a loose or corroded connection, with a check such as remaking the connections and repeating", "an explanation located in the measurement, such as a misread scale, wrong range or meter resistance effect, with a check such as rereading at eye level, changing range or swapping meters", "the explanations must respect the confirmed 6.0 V supply reading, ruling out a flat supply as the whole story"],
@@ -1305,7 +1341,9 @@ E("s9-u3-best-fit", 3, ["SC9.9.7"], 1, "var", varset([
   }
 ]), ["The line represents all the points together. Should it chase each point or summarize them?", "Best fit summarizes; dot to dot just traces the scatter."]);
 
-E("s9-u3-cr-graph-interpret", 3, ["SC9.9.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Three cued parts run the taught graph routine: state the proportion, resistance from two points on the line, and the prediction by extending that same ratio. Negative test: removing any part leaves the same routine.
+// LEVELBASIS: s9-u3-cr-graph-interpret=run the taught voltage current graph routine and extend its ratio (SC9.9.7)
+E("s9-u3-cr-graph-interpret", 3, ["SC9.9.7"], 2, "var", varset([
   function () {
     return textq("A group graphs voltage (horizontal axis) against current (vertical axis) for a resistor and gets a straight line of best fit through the origin. At 6.0 V the line gives 0.60 A, and at 3.0 V it gives 0.30 A. (a) State the relationship between voltage and current that the graph shows. (b) Calculate the resistance from the graph. (c) Predict the current at 9.0 V and justify the prediction from the graph's pattern. (3 marks)",
       ["the graph shows current directly proportional to voltage for this resistor", "the resistance is 10 ohms from voltage divided by current using points on the line", "the predicted current at 9.0 V is 0.90 A, extending the same proportional pattern"],
@@ -1324,7 +1362,9 @@ E("s9-u3-variables", 3, ["SC9.9.8"], 1, "var", varset([
   }
 ]), ["What does she set by hand, what does she read, and what must not change between trials?", "Set, read, hold: one of each."]);
 
-E("s9-u3-cr-design-circuit", 3, ["SC9.9.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem scaffolds every element of the taught investigation frame (question, both circuits, meter placement, controls, decision rule), and the two arrangements compared are given in the question itself; the design assembled is the canonical one. Level 2 boundary.
+// LEVELBASIS: s9-u3-cr-design-circuit=assemble the taught investigation frame for the series against parallel comparison (SC9.9.8)
+E("s9-u3-cr-design-circuit", 3, ["SC9.9.8"], 2, "var", varset([
   function () {
     return textq("Design an investigation to determine whether connecting identical bulbs in series or in parallel gives the brighter bulbs, using one 6 V supply, identical bulbs, an ammeter, a voltmeter and connecting wires. Your design must state the question, the circuits to build, what you will measure and where each meter goes, the variables you will control, and how you will decide which connection gives brighter bulbs. (4 marks)",
       ["a clear question comparing bulb brightness in series and parallel circuits on the same supply", "both circuits described or diagrammed with the same bulbs and the same 6 V supply", "measurements stated with meter placement: ammeter in series in each arrangement and voltmeter across a bulb in each arrangement", "controls named (same supply, same bulbs, same wires) and a decision rule based on the voltage across each bulb and the current, since brightness follows the power each bulb receives"],
@@ -1375,7 +1415,9 @@ E("s9-u3-testable-judge", 3, ["SC9.9.12"], 2, "var", varset([
   }
 ]), ["Testable here means testable on this bench, with these circuits. Sort the three by evidence type.", "One is measured, one is looked up, one is surveyed."]);
 
-E("s9-u3-applications", 3, ["SC9.9.13"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The application named (homes wired in parallel) is the finding's canonical taught application, recognized among options that deny transfer or invert the finding. Recognition test; the transfer is the taught one.
+// LEVELBASIS: s9-u3-applications=recognize the taught home wiring application of the parallel finding (SC9.9.13)
+E("s9-u3-applications", 3, ["SC9.9.13"], 2, "var", varset([
   function () {
     return mcq("A class finds that in their model circuits, bulbs in parallel stay bright when one is removed, while series bulbs share voltage. Which statement correctly identifies an application of that finding?",
       "Homes are wired in parallel so each light and outlet works independently at full supply voltage, which is the finding applied at building scale",
@@ -1533,7 +1575,9 @@ E("s9-u3-cr-circuit-language", 3, ["SC9.7.4"], 2, "var", varset([
    2 (4 marks, Level 3). SME-flagged for the
    specialist pass. */
 
-E("s9-u3-cr-static-current", 3, ["SC9.7.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The two differences required are the unit's canonical contrast pair (charge at rest against charge flowing; a single uncontrolled discharge against a sustained, switchable flow), produced for a rotated claim in each variant. Recognition test, written form.
+// LEVELBASIS: s9-u3-cr-static-current=produce the canonical static against current contrast for a stated claim (SC9.7.3)
+E("s9-u3-cr-static-current", 3, ["SC9.7.3"], 2, "var", varset([
   function () {
     return textq("A student claims: 'Static electricity and electric current are the same thing. Both are just electric charge, so there is no real difference between them.' Evaluate this claim. Give two correct differences between static electricity and electric current, and tie each difference to an example. (2 marks)",
       ["static electricity is charge built up at rest in one place and released in one brief discharge, such as the shock from a doorknob, while electric current is charge flowing steadily through a circuit, such as the flow through a lamp for as long as its switch is closed", "the static discharge cannot be controlled or sustained, so it cannot power a device, while current from a source can be switched on and off and harnessed to run devices"],
@@ -1560,7 +1604,9 @@ E("s9-u3-cr-static-current", 3, ["SC9.7.3"], 3, "var", varset([
   }
 ]), ["Separate the two kinds by behaviour: resting and discharged, or flowing and sustained?", "Every difference needs its example attached to it."]);
 
-E("s9-u3-cr-series-current", 3, ["SC9.7.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two cued explanations of canonical content: the same current at every point because charge is not used up, and voltage as energy given to each unit of charge, spent across the lamps. Recognition test, written form.
+// LEVELBASIS: s9-u3-cr-series-current=produce the taught series current and voltage as energy accounts (SC9.7.4)
+E("s9-u3-cr-series-current", 3, ["SC9.7.4"], 2, "var", varset([
   function () {
     return textq("A series circuit has a 6 V battery and two lamps connected one after the other in a single loop. (a) State the current at a point just after the battery and at a point just after the second lamp, and explain why the two currents compare that way. (2) (b) Explain what the battery's 6 V means in terms of the energy given to each unit of charge, and state where that energy goes as the charge passes through the lamps. (2) (4 marks)",
       ["the current is the same at both points, because there is a single path and charge is not used up or stored anywhere in the loop, so the same charge per second passes every point", "6 V means each unit of charge (each coulomb) is given 6 joules of electrical potential energy by the battery, and that energy is transferred in the lamps, converted to light and heat, with the voltage drops across the two lamps adding to 6 V"],

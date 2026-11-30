@@ -229,7 +229,9 @@ E("s9-u1-orbit-meaning", 1, ["SC9.1.1"], 1, "var", varset([
   }
 ]), ["Look for the force the guide names as the cause of orbits.", "Orbits result from gravitational forces."]);
 
-E("s9-u1-moon-motion", 1, ["SC9.1.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught Moon motion account (revolution plus Earth's rotation) recognized among explanations that fail on their face; fitting the three observations to that account is the unit's standard explanation, not a fresh analysis. Recognition test.
+// LEVELBASIS: s9-u1-moon-motion=fit the month's observations to the taught Moon revolution and Earth rotation account (SC9.1.1)
+E("s9-u1-moon-motion", 1, ["SC9.1.1"], 2, "var", varset([
   function () {
     return mcq("Over one month, an observer records the Moon rising later each night and changing shape in a repeating cycle, while the background stars stay in the same patterns. Which explanation fits all of these observations together?",
       "The Moon revolves around Earth while Earth rotates, so its position and lit face change night by night",
@@ -307,7 +309,9 @@ E("s9-u1-kepler-galileo", 1, ["SC9.1.2"], 2, "var", varset([
   }
 ]), ["One name belongs to orbit shape, the other to the telescope.", "Ellipses go with Kepler; Jupiter's moons go with Galileo."]);
 
-E("s9-u1-models-judgement", 1, ["SC9.1.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The response judged best is the course's standard evidence account (Jupiter's moons, the phases of Venus) recognized among the standard fallacies (long acceptance, first in print, drawable therefore equal). Recognition test.
+// LEVELBASIS: s9-u1-models-judgement=recognize the taught evidence criterion for judging the two models (SC9.1.2)
+E("s9-u1-models-judgement", 1, ["SC9.1.2"], 2, "var", varset([
   function () {
     return mcq("A student argues that the geocentric description should still be taught as equally supported because it can be drawn to match where planets appear in the sky. Which response best applies how scientific descriptions are judged?",
       "A description earns support by matching new and precise observations; telescopic evidence such as Jupiter's moons and the phases of Venus fits the Sun-centred description and strains the Earth-centred one",
@@ -378,7 +382,9 @@ E("s9-u1-comet-tail", 1, ["SC9.1.3"], 2, "var", varset([
   }
 ]), ["The tail appears with closeness to the Sun. What does the Sun do to ice?", "Dirty snowball plus heat: material leaves the comet."]);
 
-E("s9-u1-small-bodies", 1, ["SC9.1.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two identifications, each made by matching described features to the taught location based definitions (meteor in the atmosphere, asteroid in orbit); the definitions are applied to described cases, not assembled into a path. Level 2 boundary.
+// LEVELBASIS: s9-u1-small-bodies=apply the taught location definitions to identify a meteor and an asteroid (SC9.1.3)
+E("s9-u1-small-bodies", 1, ["SC9.1.3"], 2, "var", varset([
   function () {
     return mcq("A bright streak flashes across the sky and burns out, while on the same night a telescope shows a rocky body orbiting between Mars and Jupiter. Which identification is correct?",
       "The streak is a meteor: a meteoroid burning in the atmosphere; the orbiting body is an asteroid",
@@ -388,7 +394,9 @@ E("s9-u1-small-bodies", 1, ["SC9.1.3"], 3, "var", varset([
   }
 ]), ["Sort by location: in space, in the atmosphere, on the ground, or in the belt.", "A streak in the sky is the atmosphere stage of the sequence."]);
 
-E("s9-u1-comet-period", 1, ["SC9.1.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught periodicity definition and the short and long split are applied to the two given intervals; the distractors are a wrong definition and the human lifetime misconception. Level 2 boundary.
+// LEVELBASIS: s9-u1-comet-period=apply the taught periodicity categories to two given return intervals (SC9.1.3)
+E("s9-u1-comet-period", 1, ["SC9.1.3"], 2, "var", varset([
   function () {
     return mcq("Halley's Comet returns about every 76 years and its return was the first to be predicted, while another comet is not expected back for thousands of years. Which statement correctly uses periodicity for these comets?",
       "Halley's is a short period comet and the other is a long period comet; periodicity is the regular interval between a comet's returns",
@@ -440,7 +448,9 @@ E("s9-u1-aurora", 1, ["SC9.1.4"], 2, "var", varset([
   }
 ]), ["The lights are high, polar and linked to solar activity.", "Charged particles plus upper atmosphere gases, near the poles."]);
 
-E("s9-u1-comms-effect", 1, ["SC9.1.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The correct evaluation is the taught solar activity account in full (radio, satellites, auroras); the distractors are partial or inverted versions of it. Recognition test.
+// LEVELBASIS: s9-u1-comms-effect=recognize the taught account of solar activity effects on Earth systems (SC9.1.4)
+E("s9-u1-comms-effect", 1, ["SC9.1.4"], 2, "var", varset([
   function () {
     return mcq("A period of intense sunspot and flare activity is followed by radio interference, satellite problems and a bright aurora. A student claims the events must be coincidence because the Sun is too far away to affect technology. Which evaluation is correct?",
       "The claim is wrong: solar activity affects Earth systems, disturbing radio communications and satellites and driving auroras, as the guide describes",
@@ -479,7 +489,9 @@ E("s9-u1-oscillating", 1, ["SC9.1.5"], 2, "var", varset([
   }
 ]), ["Both agree on the past. The difference is the future.", "Cycles of expansion and contraction are the oscillating idea."]);
 
-E("s9-u1-expansion-evidence", 1, ["SC9.1.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The balloon model's strengths and limits are the unit's canonical model critique, taught as a set piece and recognized here among versions that overstate or invert it. Recognition test.
+// LEVELBASIS: s9-u1-expansion-evidence=recognize the taught critique of the balloon expansion model (SC9.1.5)
+E("s9-u1-expansion-evidence", 1, ["SC9.1.5"], 2, "var", varset([
   function () {
     return mcq("A teacher inflates a balloon dotted with marker spots and asks what the model shows and where it misleads. Which answer is best?",
       "It shows galaxies (the spots) moving apart as the universe expands; it misleads if students think the universe expands into the room around the balloon, since the model only represents the surface",
@@ -528,7 +540,9 @@ E("s9-u1-nebular-evidence", 1, ["SC9.1.6"], 2, "var", varset([
   }
 ]), ["A flattened spinning disc leaves a fingerprint on the finished system. What is it?", "Same direction, same plane: the disc's signature."]);
 
-E("s9-u1-theories-change", 1, ["SC9.1.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key restates the taught principle that theories are reworked or abandoned against evidence, recognized among absolutist or cynical alternatives. Recognition test.
+// LEVELBASIS: s9-u1-theories-change=recognize the taught principle that theories change against evidence (SC9.1.6)
+E("s9-u1-theories-change", 1, ["SC9.1.6"], 2, "var", varset([
   function () {
     return mcq("The Stellar Collision Theory was once seriously considered and is now set aside in favour of the Nebular Hypothesis. Which statement best explains what that change shows about scientific theories?",
       "Theories are reworked or abandoned when new observations cannot be fitted into them, and kept while they explain the evidence well",
@@ -558,7 +572,9 @@ E("s9-u1-galaxy-types", 1, ["SC9.1.7"], 1, "var", varset([
   }
 ]), ["The Milky Way is the named example. Which type is it?", "Arms mean spiral; a smooth oval means elliptical."]);
 
-E("s9-u1-quasar", 1, ["SC9.1.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem itself states the quasar signature (tiny central region outshining its galaxy), so the table adds nothing to read; the student recognizes the taught signature and the distractors contradict it on their face. Recognition test.
+// LEVELBASIS: s9-u1-quasar=recognize the taught quasar signature in a stated table entry (SC9.1.7)
+E("s9-u1-quasar", 1, ["SC9.1.7"], 2, "var", varset([
   function () {
     var q = mcq("The table lists objects by relative size and energy output. One entry is galaxy sized in its surroundings yet outshines its whole galaxy from a tiny central region. Which component of the universe fits that entry, and why?",
       "A quasar: an extremely bright, distant object powered by a supermassive black hole at a galaxy's centre",
@@ -570,7 +586,9 @@ E("s9-u1-quasar", 1, ["SC9.1.7"], 3, "var", varset([
   }
 ]), ["Small region, galaxy beating output: no ordinary star does that.", "The energy source named for quasars is a supermassive black hole."]);
 
-E("s9-u1-star-life", 1, ["SC9.1.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught mass to fate mapping is applied once to each of two stars; the reversed option is the mapping misapplied, and the other two deny the mapping outright. Level 2 boundary.
+// LEVELBASIS: s9-u1-star-life=apply the taught mass to life and fate mapping to two stars (SC9.1.7)
+E("s9-u1-star-life", 1, ["SC9.1.7"], 2, "var", varset([
   function () {
     return mcq("Star A has many times the Sun's mass and burns through its fuel quickly. Star B has less mass than the Sun and burns its fuel very slowly. Which futures fit the two stars?",
       "A ends in a supernova and may leave a black hole; B lives for billions of years and ends quietly as a white dwarf",
@@ -632,7 +650,9 @@ E("s9-u1-telescope-science", 1, ["SC9.2.2"], 1, "var", varset([
   }
 ]), ["Name the science first: this instrument is about light.", "Mirrors and lenses both work on light."]);
 
-E("s9-u1-propulsion-science", 1, ["SC9.2.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the guide's own example of disciplines combining (chemistry supplies the reaction, physics the thrust), recognized among options that swap or invent the disciplines' roles. Recognition test.
+// LEVELBASIS: s9-u1-propulsion-science=recognize the guide's disciplines-combining account of rocket propulsion (SC9.2.2)
+E("s9-u1-propulsion-science", 1, ["SC9.2.2"], 2, "var", varset([
   function () {
     return mcq("A rocket rises because hot gases are expelled downward at high speed. Which statement best describes the science underlying rocket propulsion, drawing on the disciplines the guide names?",
       "Chemistry supplies the energetic reaction that produces the gas, and physics (forces) explains the thrust that pushes the rocket opposite to the exhaust",
@@ -723,7 +743,9 @@ E("s9-u1-cr-evidence", 1, ["SC9.2.5"], 2, "var", varset([
   }
 ]), ["Tell the episode in order, then state the general lesson it teaches.", "Old image, better image, changed conclusion: then generalise."]);
 
-E("s9-u1-distance-chart-figure", 1, ["SC9.2.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem states all three distances in words, so the chart carries nothing the stem has not given; the correct evaluation is the taught unit fits the scale account, and the distractors are false claims about the units or the star's distance. Recognition test.
+// LEVELBASIS: s9-u1-distance-chart-figure=recognize the taught unit fits the scale account against a stated conclusion (SC9.2.6)
+E("s9-u1-distance-chart-figure", 1, ["SC9.2.6"], 2, "var", varset([
   function () {
     var q = mcq("The chart places three distances on a common scale: Earth to the Moon (a small fraction of an AU), Earth to the Sun (1 AU), and Earth to the nearest star beyond the Sun (about 4.2 light years, roughly 270,000 AU). A student concludes that light years are only needed for science fiction, since AU worked for the first two distances. Which evaluation is correct?",
       "The conclusion fails at the third distance: expressing star distances in AU needs numbers in the hundreds of thousands, which is why the light year, the distance light travels in one year, is the practical unit beyond the solar system",
@@ -812,6 +834,8 @@ E("s9-u1-stakeholder", 1, ["SC9.2.8"], 2, "var", varset([
   }
 ]), ["A defended position needs the whole ledger, not one line of it.", "Benefits, consequences, risks and costs: count how many each speaker uses."]);
 
+// Level 3 audit Nov 30, 2026: Held at Level 3. The verdict is open: either decision earns full marks if the weighing is done, and the rubric requires at least two benefits, a risk and the cost to be weighed against each other before a position is stated. No option list and no taught conclusion to recognize; the student must assemble the considerations and commit. Judgement test.
+// LEVELBASIS: s9-u1-cr-space-decision=weigh benefits, risks and cost into a defended funding decision (SC9.2.8)
 E("s9-u1-cr-space-decision", 1, ["SC9.2.8"], 3, "var", varset([
   function () {
     return textq("Canada must decide whether to renew its partnership funding for an international space station programme. Defend a position on whether Canada should renew the funding. Your answer must weigh at least two benefits, at least one negative consequence or risk, and the cost, and must state a clear decision. (4 marks)",
@@ -875,7 +899,9 @@ E("s9-u1-data-format", 1, ["SC9.3.3"], 1, "var", varset([
   }
 ]), ["The task is comparison. Which format puts values side by side?", "Rows for planets, columns for measures: a table."]);
 
-E("s9-u1-planet-data-gen", 1, ["SC9.3.3"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. The stem names both moves (reorder by distance; state the largest), and each is finished by one direct comparison of the printed values; no procedure beyond reading the table is carried out.
+// LEVELBASIS: s9-u1-planet-data-gen=read off a sort order and a largest value from printed table values (SC9.3.3)
+E("s9-u1-planet-data-gen", 1, ["SC9.3.3"], 1, "gen", function () {
   var rows = [
     { p: "Planet R", dist: 0.7, diam: 12100 },
     { p: "Planet S", dist: 9.6, diam: 120500 },
@@ -912,7 +938,9 @@ E("s9-u1-prototype", 1, ["SC9.3.4"], 1, "var", varset([
   }
 ]), ["Sort the judgements into the three named criteria.", "Function, reliability, materials: find one of each."]);
 
-E("s9-u1-design-judge", 1, ["SC9.3.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem hands over the mission's priority (a failed landing is intolerable, a jammed arm is not), which settles the weighing; the delivered work is applying that stated criterion to the two test records. Level 2 boundary.
+// LEVELBASIS: s9-u1-design-judge=apply a stated mission priority to two designs' test records (SC9.3.4)
+E("s9-u1-design-judge", 1, ["SC9.3.4"], 2, "var", varset([
   function () {
     return mcq("Two probe lander designs are tested. Design A lands successfully in 9 of 10 drops but its sample arm jams in cold tests. Design B lands in 6 of 10 drops and its arm works in all conditions. A mission can tolerate a jammed arm (samples are a bonus) but not a failed landing. Which evaluation and choice is best supported?",
       "Choose A: landing is the mission critical function, A is far more reliable at it, and the arm weakness should be recorded and improved in the next prototype round",
@@ -965,6 +993,8 @@ E("s9-u1-plan-steps", 1, ["SC9.3.7"], 2, "var", varset([
   }
 ]), ["A developed plan answers how much, in what, maintained how, checked by whom.", "Look for quantity, containers, upkeep and responsibility together."]);
 
+// Level 3 audit Nov 30, 2026: Held at Level 3. The brief's constraints (a 14 Earth day night, no sunlight, deep cold) admit no rehearsed answer: the student must generate two genuinely different solutions, select one with a reason, and develop a workable plan for it. Path and constraint tests.
+// LEVELBASIS: s9-u1-cr-design-mission=generate and select between alternative designs under stated constraints, then plan (SC9.3.7)
 E("s9-u1-cr-design-mission", 1, ["SC9.3.7"], 3, "var", varset([
   function () {
     return textq("A design brief: a small uncrewed lander must survive one night on the Moon, where the night lasts about 14 Earth days, temperatures fall far below freezing, and no sunlight reaches solar panels during the night. Propose two alternative solutions for keeping the lander's instruments warm and powered through the night, select one, and develop a plan for the selected solution. (4 marks)",
@@ -1046,7 +1076,9 @@ E("s9-u1-theory-evidence-match", 1, ["SC9.1.5"], 2, "var", varset([
    3 (4 marks, Level 3). SME-flagged for the
    specialist pass. */
 
-E("s9-u1-cr-model-evidence", 1, ["SC9.1.1", "SC9.1.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Four cued one mark explanations, each producing the unit's canonical evidence account (Venus phases and size, Jupiter's moons or retrograde motion or parallax, apparent motion as Earth's rotation) for a named observation. Recognition test, written form.
+// LEVELBASIS: s9-u1-cr-model-evidence=produce the canonical evidence explanations for the two models (SC9.1.1, SC9.1.2)
+E("s9-u1-cr-model-evidence", 1, ["SC9.1.1", "SC9.1.2"], 2, "var", varset([
   function () {
     return textq("Two observations are used to judge the geocentric (Earth centred) and heliocentric (Sun centred) accounts of the solar system. Observation 1: through a telescope, Venus is seen to go through a full set of phases, from a thin crescent to a full disc, and it looks much larger when it is a crescent. Observation 2: over several months, Mars moves eastward against the stars, then appears to loop westward for a few weeks, then resumes its eastward motion. (a) Explain how observation 1 supports the heliocentric account. (1) (b) Explain how observation 2 supports the heliocentric account. (1) (c) Explain why the geocentric account struggles to explain observation 1 naturally. (1) (d) The westward loop of Mars is an apparent motion. State what is really happening to produce it. (1) (4 marks)",
       ["Venus shows a full set of phases and changes size because it orbits the Sun and is sometimes on the far side of the Sun and sometimes between Earth and the Sun", "Mars appears to loop because Earth, on its faster inner orbit, overtakes Mars, so the line of sight to Mars shifts backward against the stars", "in the geocentric account Venus stays between Earth and the Sun, so it could never show a full phase or the observed size change", "the loop is apparent motion: Mars keeps moving forward in its orbit the whole time, and only its direction as seen from the moving Earth changes"],
@@ -1073,7 +1105,9 @@ E("s9-u1-cr-model-evidence", 1, ["SC9.1.1", "SC9.1.2"], 3, "var", varset([
   }
 ]), ["Give each observation its own explanation before judging the older account.", "Full phases and extra centres of motion are the hard cases for an Earth centred account."]);
 
-E("s9-u1-cr-nebular", 1, ["SC9.1.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two cued one mark explanations of the canonical theory comparison: the disc inheritance account for the Nebular Hypothesis and the chance encounter's lack of one for the Stellar Collision Theory. Recognition test, written form.
+// LEVELBASIS: s9-u1-cr-nebular=produce the canonical Nebular against Collision explanations for an observation (SC9.1.6)
+E("s9-u1-cr-nebular", 1, ["SC9.1.6"], 2, "var", varset([
   function () {
     return textq("Observation: all eight planets revolve around the Sun in the same direction, and their orbits lie in nearly the same flat plane. (a) Explain how the Nebular Hypothesis accounts for this observation. (1) (b) Explain why the Stellar Collision Theory accounts for it poorly, or state what it would predict instead. (1) (2 marks)",
       ["the planets formed from one rotating cloud that flattened into a disc, so they inherited the disc's single direction of spin and its flat shape", "a chance near collision with a passing star would scatter material in no single ordered pattern, so planets in assorted directions and tilted planes would be expected instead"],
@@ -1100,7 +1134,9 @@ E("s9-u1-cr-nebular", 1, ["SC9.1.6"], 3, "var", varset([
   }
 ]), ["One cloud explains an orderly system; a chance encounter must explain the same order.", "Ask of the collision account: what pattern would it actually leave behind?"]);
 
-E("s9-u1-cr-expansion-evidence", 1, ["SC9.1.5", "SC9.1.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Four cued parts (state redshift, state what it shows, explain the Big Bang support, state a component's place) run the taught expansion account in order; two parts are recall and none requires a path to be assembled. Negative test.
+// LEVELBASIS: s9-u1-cr-expansion-evidence=run the taught redshift and expansion account in cued parts (SC9.1.5, SC9.1.7)
+E("s9-u1-cr-expansion-evidence", 1, ["SC9.1.5", "SC9.1.7"], 2, "var", varset([
   function () {
     return textq("Astronomers find that light from a very distant galaxy is redshifted, and a school text mentions the Orion Nebula as an example of a component of the universe. (a) State what redshift is. (1) (b) State what the redshift of the distant galaxy shows about that galaxy's motion relative to Earth. (1) (c) Explain how redshifted light from distant galaxies supports the Big Bang picture of a hot, dense beginning. (1) (d) State what a nebula is and its place in the scale of the universe. (1) (4 marks)",
       ["redshift is the stretching of light from an object moving away, shifting its light toward the red end of the spectrum", "the galaxy is moving away from Earth, and distant galaxies in general are receding from one another", "if galaxies are moving apart now, they were closer together in the past, which fits a universe that began as a hot, dense mass about 13.7 billion years ago and has expanded since", "a nebula is a cloud of dust, hydrogen gas and plasma from which stars form; it sits inside a galaxy and is far smaller than a galaxy, let alone the universe of billions of galaxies"],
@@ -1519,7 +1555,9 @@ E("s9-u2-counts-gen", 2, ["SC9.4.2"], 2, "gen", function () {
     "In a neutral atom the electrons balance the protons, and the atomic number gives the proton count, so there are " + e.z + " electrons. The mass number plays no part in the electron count of a neutral atom.", {});
 }, ["Atomic number is the proton count; mass number is protons plus neutrons.", "A neutral atom has equal protons and electrons."]);
 
-E("s9-u2-atom-figure", 2, ["SC9.4.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. One recalled fact (almost all mass sits in the nucleus) plus locating the central cluster in the canonical atom diagram finishes the item; the stem names the property and the figure is the standard drawing. Level 1 boundary.
+// LEVELBASIS: s9-u2-atom-figure=locate the nucleus in the standard atom diagram from the mass cue (SC9.4.2)
+E("s9-u2-atom-figure", 2, ["SC9.4.2"], 1, "var", varset([
   function () {
     var q = mcq("In the atom diagram, which letter marks the part of the atom where almost all of the atom's mass is concentrated?",
       "B",
@@ -1531,7 +1569,9 @@ E("s9-u2-atom-figure", 2, ["SC9.4.2"], 3, "var", varset([
   }
 ]), ["Mass lives with the protons and neutrons. Where are they drawn?", "The centre of the diagram is the key region."]);
 
-E("s9-u2-cr-atom-model", 2, ["SC9.4.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught Bohr-Rutherford construction run once: neutrons from mass number minus atomic number, electrons filled 2, 8, 1, charges and locations stated. Level 2 boundary.
+// LEVELBASIS: s9-u2-cr-atom-model=construct the taught Bohr-Rutherford model of a sodium atom (SC9.4.2)
+E("s9-u2-cr-atom-model", 2, ["SC9.4.2"], 2, "var", varset([
   function () {
     return textq("Draw or describe a Bohr-Rutherford style model of a sodium atom (atomic number 11, mass number 23), and label the number of protons, neutrons and electrons and where each is found. (3 marks)",
       ["nucleus contains 11 protons and 12 neutrons, found by 23 minus 11", "11 electrons arranged 2 in the first energy level, 8 in the second and 1 in the third", "electrons sit in energy levels around the nucleus, not inside it"],
@@ -1657,7 +1697,9 @@ E("s9-u2-metalloid", 2, ["SC9.4.4"], 2, "var", varset([
   }
 ]), ["One property points each way. Which group is defined by that mix?", "Shine alone does not settle the classification."]);
 
-E("s9-u2-family-props", 2, ["SC9.4.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Three signature properties (soft, violent with water, one valence electron) are matched to the taught family signatures; classification from stated properties is the unit's routine task. Level 2 boundary.
+// LEVELBASIS: s9-u2-family-props=classify an element into its family from its signature properties (SC9.4.4)
+E("s9-u2-family-props", 2, ["SC9.4.4"], 2, "var", varset([
   function () {
     return mcq("A newly tested element is soft enough to cut with a knife, reacts violently with water, and has one electron in its outer energy level. Which family does it most likely belong to?",
       "The alkali metals",
@@ -1706,7 +1748,9 @@ E("s9-u2-noble-full", 2, ["SC9.4.5"], 2, "var", varset([
   }
 ]), ["Stability is the key word: what arrangement is stable?", "Reactions are about electrons, not about neutrons."]);
 
-E("s9-u2-same-family-why", 2, ["SC9.4.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught valence account of family behaviour, recognized among a period claim, a mass claim and a false diagram claim. Recognition test.
+// LEVELBASIS: s9-u2-same-family-why=recognize the taught valence explanation of family behaviour (SC9.4.5)
+E("s9-u2-same-family-why", 2, ["SC9.4.5"], 2, "var", varset([
   function () {
     return mcq("Sodium and potassium behave very similarly in reactions, while sodium and magnesium behave quite differently. What explains this pattern?",
       "Sodium and potassium are in the same family and share the same number of valence electrons, while magnesium has a different number",
@@ -1716,7 +1760,9 @@ E("s9-u2-same-family-why", 2, ["SC9.4.5"], 3, "var", varset([
   }
 ]), ["Reactions are run by the outer level. Count valence electrons.", "Same column on the table means same outer arrangement."]);
 
-E("s9-u2-energy-level-def", 2, ["SC9.4.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. The item is finished by reproducing one taught definition (the valence level is the outermost level holding electrons) against corrupted versions; no case is applied and no procedure is carried out. Level 1 boundary.
+// LEVELBASIS: s9-u2-energy-level-def=reproduce the valence energy level definition (SC9.4.5)
+E("s9-u2-energy-level-def", 2, ["SC9.4.5"], 1, "var", varset([
   function () {
     return mcq("Which statement correctly uses the terms energy level and valence?",
       "The valence energy level is the outermost level holding electrons, and its electrons are the valence electrons",
@@ -1766,7 +1812,9 @@ E("s9-u2-compound-name-gen", 2, ["SC9.4.6"], 2, "gen", function () {
   return mcq(c.q, c.k, c.w, c.s, {});
 }, ["Ionic names take no prefixes; molecular names prefix the counts.", "The -ide ending belongs on the second element."]);
 
-E("s9-u2-recognize-names", 2, ["SC9.4.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. The stem asks which pairing belongs to the guide's named recognition set, and the solution confirms the set is named in the guide; set membership is recalled, nothing is applied. Level 1 boundary.
+// LEVELBASIS: s9-u2-recognize-names=recall membership of the guide's recognition set of names and formulas (SC9.4.6)
+E("s9-u2-recognize-names", 2, ["SC9.4.6"], 1, "var", varset([
   function () {
     return mcq("Which name and formula pairing is one of the set this course expects you to recognize on sight?",
       "Sodium hydroxide, NaOH",
@@ -1809,7 +1857,9 @@ E("s9-u2-evidence-change", 2, ["SC9.4.7"], 2, "var", varset([
   }
 ]), ["Count the signs from the evidence list the course uses.", "Cloudiness here is a new solid, not just mixing."]);
 
-E("s9-u2-new-substance", 2, ["SC9.4.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. The deciding difference (a new substance forms) is the verbatim taught definition, chosen against the standard wrong criteria (heat, reversibility, state change); one recalled criterion decides every deal. Level 1 boundary.
+// LEVELBASIS: s9-u2-new-substance=reproduce the new substance criterion for a chemical change (SC9.4.7)
+E("s9-u2-new-substance", 2, ["SC9.4.7"], 1, "var", varset([
   function () {
     return mcq("What is the deciding difference between a chemical change and a physical change?",
       "A chemical change produces one or more new substances; a physical change does not",
@@ -1853,7 +1903,9 @@ E("s9-u2-particle-view", 2, ["SC9.5.1"], 2, "var", varset([
   }
 ]), ["Look at spacing and order in each panel, not particle size.", "The particles are identical in all three panels by design."]);
 
-E("s9-u2-earlier-ideas", 2, ["SC9.5.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The contrast asked for is the unit's taught nature of science account (reasoning alone against experimental evidence), recognized among inverted or absurd versions. Recognition test.
+// LEVELBASIS: s9-u2-earlier-ideas=recognize the taught evidence contrast between Greek and modern views of matter (SC9.5.1)
+E("s9-u2-earlier-ideas", 2, ["SC9.5.1"], 2, "var", varset([
   function () {
     return mcq("How does the early Greek idea of matter differ most importantly from the modern view?",
       "The Greek four-element idea (earth, air, fire and water) rested on reasoning alone, while the modern view rests on experimental evidence",
@@ -1909,7 +1961,9 @@ E("s9-u2-scientist-match", 2, ["SC9.5.3"], 2, "var", varset([
   }
 ]), ["Match each name to the model the course attaches to it.", "The nucleus belongs to one scientist on this list."]);
 
-E("s9-u2-model-change-why", 2, ["SC9.5.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key restates the taught account that models change when evidence outruns them, applied to the named Dalton to Bohr sequence; the distractors deny it outright. Recognition test.
+// LEVELBASIS: s9-u2-model-change-why=recognize the taught evidence account of why atomic models changed (SC9.5.3)
+E("s9-u2-model-change-why", 2, ["SC9.5.3"], 2, "var", varset([
   function () {
     return mcq("Why did the atomic model keep changing between Dalton's time and Bohr's?",
       "Each new model was forced by new experimental evidence that the previous model could not explain",
@@ -1951,7 +2005,9 @@ E("s9-u2-foil-inference", 2, ["SC9.5.4"], 2, "var", varset([
   }
 ]), ["Compare the toolkits, not the curiosity, of the two scientists.", "New instruments are what opened the atom's interior to testing."]);
 
-E("s9-u2-cr-gold-foil", 2, ["SC9.5.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem scaffolds the three parts (prediction, observation, conclusion) of the canonical gold foil account, which the student reproduces in writing. Recognition test, written form.
+// LEVELBASIS: s9-u2-cr-gold-foil=produce the canonical gold foil prediction, observation and conclusion account (SC9.5.4)
+E("s9-u2-cr-gold-foil", 2, ["SC9.5.4"], 2, "var", varset([
   function () {
     return textq("Describe Rutherford's gold foil experiment and explain how its results tested Thomson's model. Your answer should state what Thomson's model predicted, what was actually observed, and what Rutherford concluded. (3 marks)",
       ["alpha particles were fired at thin gold foil and most passed straight through while a few deflected sharply or bounced back", "Thomson's spread-out positive charge predicted only slight deflections, so the bounce-backs contradicted his model", "Rutherford concluded the atom is mostly empty space with mass and positive charge concentrated in a tiny nucleus"],
@@ -2019,7 +2075,9 @@ E("s9-u2-mendeleev", 2, ["SC9.5.7"], 2, "var", varset([
   }
 ]), ["Two contributions: an ordering, and a bold use of empty spaces.", "The gaps were predictions, not mistakes."]);
 
-E("s9-u2-gaps", 2, ["SC9.5.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught prediction and confirmation account of Mendeleev's gaps, recognized among order, completeness and mass claims. Recognition test.
+// LEVELBASIS: s9-u2-gaps=recognize the taught prediction account of Mendeleev's gaps (SC9.5.7)
+E("s9-u2-gaps", 2, ["SC9.5.7"], 2, "var", varset([
   function () {
     return mcq("Why did the elements discovered after Mendeleev's death strengthen confidence in his table?",
       "They were found with properties close to the ones his gaps had predicted for them",
@@ -2061,7 +2119,9 @@ E("s9-u2-household-chem", 2, ["SC9.5.8"], 2, "var", varset([
   }
 ]), ["A new gas forming is a chemical change with a safety consequence.", "The hazard, not the cleaning power, is the point of the warning."]);
 
-E("s9-u2-cr-commercial-material", 2, ["SC9.5.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The student assembles the strand's taught STSE pattern (named material, the need it serves, the chemistry behind it, one managed risk) around a material of their own choosing; the pattern is rehearsed and only the example varies. Level 2 boundary.
+// LEVELBASIS: s9-u2-cr-commercial-material=apply the taught need, chemistry and risk pattern to a chosen commercial material (SC9.5.8)
+E("s9-u2-cr-commercial-material", 2, ["SC9.5.8"], 2, "var", varset([
   function () {
     return textq("Choose one commercial material that exists because of chemistry knowledge (for example a medicine, a fertilizer, a plastic or a cleaning product). Explain what need it serves, what chemical knowledge made it possible, and one disadvantage or risk that must be managed. (3 marks)",
       ["a named commercial material clearly developed through chemistry, such as a medicine, fertilizer, plastic or cleaning product", "the need it serves and the chemical knowledge behind it are both explained", "a genuine disadvantage or risk is identified, such as persistence in the environment, toxicity or a dangerous reaction"],
@@ -2083,7 +2143,9 @@ E("s9-u2-need-drives", 2, ["SC9.5.9"], 2, "var", varset([
   }
 ]), ["Trace the chain: need first, then research, then product.", "The plant supplied the chemical; the need supplied the reason."]);
 
-E("s9-u2-plastics-need", 2, ["SC9.5.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the strand's core STSE pattern (society's need met by chemistry) recognized among versions that deny the need or the chemistry. Recognition test.
+// LEVELBASIS: s9-u2-plastics-need=recognize the taught need meeting chemistry account of plastics (SC9.5.9)
+E("s9-u2-plastics-need", 2, ["SC9.5.9"], 2, "var", varset([
   function () {
     return mcq("Plastics were developed and spread rapidly during the twentieth century. Which explanation best fits the STSE pattern in this unit?",
       "Society needed cheap, light, mouldable materials for countless products, and chemistry supplied them from petroleum",
@@ -2116,7 +2178,9 @@ E("s9-u2-design-impact", 2, ["SC9.5.10"], 2, "var", varset([
   }
 ]), ["Find the single feature that produces both effects.", "Analysis connects design to impact, not just opinion to product."]);
 
-E("s9-u2-function-basis", 2, ["SC9.5.10"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the one option resting on an atomic property; the distractors rest on the case, the battery and the room, and eliminate themselves. Shortcut test.
+// LEVELBASIS: s9-u2-function-basis=identify the atomic property basis of a device's functioning (SC9.5.10)
+E("s9-u2-function-basis", 2, ["SC9.5.10"], 2, "var", varset([
   function () {
     return mcq("A smoke detector uses a tiny amount of a radioactive element whose particles ionize air inside a chamber. Which basis of its functioning is being described?",
       "Its operation rests on a property of an element's atoms, applied to a daily-life safety task",
@@ -2139,7 +2203,9 @@ E("s9-u2-decision-balance", 2, ["SC9.5.11"], 2, "var", varset([
   }
 ]), ["Informed means evidence weighed on several sides.", "One factor alone, whether price or novelty, is not a weighing."]);
 
-E("s9-u2-plastics-tradeoff", 2, ["SC9.5.11"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The balanced option restates the section's taught trade-off (benefits held against persistence and petroleum source) among absolutist versions that deny one side. Recognition test.
+// LEVELBASIS: s9-u2-plastics-tradeoff=recognize the taught balanced trade-off judgement on plastics (SC9.5.11)
+E("s9-u2-plastics-tradeoff", 2, ["SC9.5.11"], 2, "var", varset([
   function () {
     return mcq("Which statement about plastics best models a balanced STSE judgement?",
       "Plastics give light, durable, inexpensive products and medical and food-safety benefits, while their persistence as waste and their petroleum source are real costs that decisions must manage",
@@ -2149,6 +2215,8 @@ E("s9-u2-plastics-tradeoff", 2, ["SC9.5.11"], 3, "var", varset([
   }
 ]), ["Look for the option that keeps advantages and disadvantages together.", "Entirely good or entirely bad is a slogan, not a judgement."]);
 
+// Level 3 audit Nov 30, 2026: Held at Level 3. Both options' facts are given, neither dominates, and the rubric credits the weighing itself: environmental and social advantages of both, a defended recommendation, and a stated condition that could reverse it. The verdict is the student's own. Judgement test.
+// LEVELBASIS: s9-u2-cr-materials-decision=weigh two container options on environmental and social criteria into a defended recommendation (SC9.5.11)
 E("s9-u2-cr-materials-decision", 2, ["SC9.5.11"], 3, "var", varset([
   function () {
     return textq("A school canteen is replacing single-use drink containers. Option 1 is a plastic bottle: light, cheap and shatterproof, but made from petroleum and often thrown away. Option 2 is an aluminum can: heavier to ship and costlier, but widely recycled and often made partly from recycled metal. Make a recommendation for the canteen, weighing environmental and social advantages and disadvantages of both options, and state one condition that could change your recommendation. (4 marks)",
@@ -2320,7 +2388,9 @@ E("s9-u2-valence-trend", 2, ["SC9.6.7"], 2, "var", varset([
   }
 ]), ["Valence count is the variable; properties are what it drives.", "Repeating patterns are the heart of the word periodic."]);
 
-E("s9-u2-cr-trends", 2, ["SC9.6.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The relationship to state is the section's canonical valence account, read off its four standard exemplars (1, 2, 7 and 8 valence electrons), and the prediction is one application of it to potassium, sodium's family mate. Level 2 boundary.
+// LEVELBASIS: s9-u2-cr-trends=state the taught valence and reactivity relationship and apply it to potassium (SC9.6.7)
+E("s9-u2-cr-trends", 2, ["SC9.6.7"], 2, "var", varset([
   function () {
     return textq("Sodium (1 valence electron) reacts violently with water. Magnesium (2 valence electrons), in the same period, reacts slowly. Chlorine (7 valence electrons) is a very reactive non-metal, and argon (8 valence electrons, a full outer level) does not react at all. Explain the relationship between valence electrons and reactivity that these four elements illustrate, and use it to predict how potassium (1 valence electron, next period) will react with water. (3 marks)",
       ["reactivity is linked to the valence arrangement, with atoms having one or seven valence electrons being highly reactive", "a full outer level of eight valence electrons gives stability and no reactivity, as argon shows", "potassium is predicted to react violently with water like sodium because it shares the one valence electron arrangement in the same family"],
@@ -2560,7 +2630,9 @@ E("s9-u2-periodic-evidence", 2, ["SC9.5.7"], 2, "var", varset([
    3 (4 marks, Level 3). SME-flagged for the
    specialist pass. */
 
-E("s9-u2-cr-change-evidence", 2, ["SC9.4.6", "SC9.4.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Three cued classifications, each the taught new substance test applied once with its deciding evidence, plus one cued atom count from a printed formula. Negative test: every part is the taught test run once.
+// LEVELBASIS: s9-u2-cr-change-evidence=apply the taught new substance test to three described events (SC9.4.6, SC9.4.7)
+E("s9-u2-cr-change-evidence", 2, ["SC9.4.6", "SC9.4.7"], 2, "var", varset([
   function () {
     return textq("Three events are observed in a lab. Event 1: a magnesium ribbon is held in a flame. It burns with a bright white light and leaves a white ash, magnesium oxide, MgO. Event 2: a piece of dry ice left in a warm room gets smaller and smaller until it is gone, and no liquid is left behind. Event 3: iron nails left in a damp jar develop an orange brown coating that flakes off. (a) Classify event 1 as a physical or chemical change and give the evidence that decides it. (1) (b) Classify event 2 as a physical or chemical change and give the evidence that decides it. (1) (c) Classify event 3 as a physical or chemical change and give the evidence that decides it. (1) (d) State how many atoms of each element one unit of MgO contains. (1) (4 marks)",
       ["event 1 is a chemical change: a new substance, the white ash MgO, forms, and light and heat are given off", "event 2 is a physical change: solid carbon dioxide changes directly to carbon dioxide gas (sublimation), the same substance in a new state", "event 3 is a chemical change: rust is a new substance with different properties from iron, and the change cannot be undone by drying", "MgO contains 1 magnesium atom and 1 oxygen atom"],
@@ -3008,7 +3080,9 @@ E("s9-u3-charge-states", 3, ["SC9.7.1"], 1, "var", varset([
   }
 ]), ["Track the electrons only. Gaining them gives which sign?", "Gain electrons, negative; lose electrons, positive. Protons stay home."]);
 
-E("s9-u3-electroscope-detect", 3, ["SC9.7.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key pairs the taught electroscope mechanism with the guide's own caution that the sign is not identified by this test alone; both halves are the taught account, recognized among overclaims. Recognition test.
+// LEVELBASIS: s9-u3-electroscope-detect=recognize the taught electroscope account and its sign caution (SC9.7.1)
+E("s9-u3-electroscope-detect", 3, ["SC9.7.1"], 2, "var", varset([
   function () {
     var q = mcq("A student touches a charged rod to the knob of an uncharged metal leaf electroscope and the two leaves spread apart, as shown in the diagram (A marks the rod, B the knob and C the leaves). What does the spreading show, and what can the student conclude about the sign of the rod's charge from this test alone?",
       "The spreading shows the rod carried a charge, because charge spread onto both leaves and like charges repel; the test alone does not identify the sign",
@@ -3087,7 +3161,9 @@ E("s9-u3-attract-repel-test", 3, ["SC9.7.2"], 2, "var", varset([
   }
 ]), ["One of the two interactions can only happen one way. Which one is unambiguous?", "Attraction has two possible causes; repulsion has only one."]);
 
-E("s9-u3-charge-interactions", 3, ["SC9.7.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The claim fails by omitting the third taught law (charged objects attract some neutral objects); naming that omission is recalling the third law, not diagnosing a fresh flaw. Recognition test.
+// LEVELBASIS: s9-u3-charge-interactions=apply the three taught laws of charge to three described pairs (SC9.7.2)
+E("s9-u3-charge-interactions", 3, ["SC9.7.2"], 2, "var", varset([
   function () {
     return mcq("Three pairs of objects are tested. Pair 1: two negatively charged rods repel. Pair 2: a positive rod and a negative rod attract. Pair 3: a charged rod attracts an uncharged metal leaf. A student claims pair 3 breaks the laws of charges because 'a neutral object has no charge to attract with.' Which evaluation is correct?",
       "The claim is wrong: the laws include charged objects attracting some neutral objects, so all three pairs follow the laws",
@@ -3157,7 +3233,9 @@ E("s9-u3-cell-how", 3, ["SC9.7.4"], 2, "var", varset([
   }
 ]), ["Name the cell's three ingredients first: two different electrodes and one more substance.", "Different electrodes plus an electrolyte, with chemistry doing the separating."]);
 
-E("s9-u3-coulomb", 3, ["SC9.7.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. The stem supplies the electrons per coulomb and defines current as charge passing per second, so one multiplication finishes the item; the scientific notation adds care, not demand. Level 1 boundary.
+// LEVELBASIS: s9-u3-coulomb=one cued multiplication from the given coulomb conversion (SC9.7.4)
+E("s9-u3-coulomb", 3, ["SC9.7.4"], 1, "var", varset([
   function () {
     return mcq("One coulomb of charge corresponds to about 6.25 x 10^18 electrons added to or removed from an object. A lamp draws a current of 0.50 A. Using current as charge passing per second, about how many electrons pass through the lamp each second?",
       "About 3.1 x 10^18 electrons per second",
@@ -3244,7 +3322,9 @@ E("s9-u3-total-resistance", 3, ["SC9.7.5"], 2, "var", varset([
   }
 ]), ["Series means a longer single path; parallel means an extra path. What does each do to opposition to flow?", "Longer path, more resistance; extra path, less resistance."]);
 
-E("s9-u3-parallel-voltage-rule", 3, ["SC9.7.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught parallel rule (every branch takes the full source voltage) applied where the bulbs' different currents tempt the series sharing rule; one rule, correctly chosen, decides. Level 2 boundary.
+// LEVELBASIS: s9-u3-parallel-voltage-rule=apply the taught parallel voltage rule where currents differ (SC9.7.5)
+E("s9-u3-parallel-voltage-rule", 3, ["SC9.7.5"], 2, "var", varset([
   function () {
     return mcq("A 9 V battery powers two different bulbs connected in parallel. Bulb P is rated to draw a larger current than bulb Q. Which statement about the voltages is correct?",
       "Both bulbs have 9 V across them; the different currents come from their different resistances, not from different voltages",
@@ -3263,7 +3343,9 @@ E("s9-u3-cr-series-parallel-data", 3, ["SC9.7.5"], 2, "var", varset([
   }
 ]), ["Work circuit by circuit: what is shared, what is the same, and what adds up in each?", "Brightness is the visible clue to the voltage each bulb receives."]);
 
-E("s9-u3-cr-bulb-removed", 3, ["SC9.7.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Identification from the taught behaviour signatures (one break kills a series string; parallel branches are independent) plus the taught total resistance consequence for parallel, in cued written form. Level 2 boundary.
+// LEVELBASIS: s9-u3-cr-bulb-removed=identify series and parallel strings from their removal behaviour and explain both (SC9.7.5)
+E("s9-u3-cr-bulb-removed", 3, ["SC9.7.5"], 2, "var", varset([
   function () {
     return textq("Two strings of identical bulbs are tested with the same source. In string 1, unscrewing any one bulb puts out every bulb on the string. In string 2, unscrewing one bulb leaves the rest lit at unchanged brightness. Identify each string's connection type and explain both results, including what happens to total resistance when the bulb is removed in each case. (3 marks)",
       ["string 1 is series: one path, so a break stops all current; removing a bulb opens the circuit entirely", "string 2 is parallel: each bulb has its own branch, so the others keep their full voltage and brightness", "in parallel, removing a branch removes a path, so total resistance rises; in series the open circuit passes no current at all"],
@@ -3341,7 +3423,9 @@ E("s9-u3-gen-cost", 3, ["SC9.7.7"], 2, "gen", function () {
     {});
 }, ["Multiply the energy used by the price of one kilowatt-hour, then convert cents to dollars.", "Watch the units: the multiplication gives cents, the answer is asked in dollars."]);
 
-E("s9-u3-energuide", 3, ["SC9.7.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught label comparison routine: the difference in yearly energy, then costed at the given rate with a cents to dollars conversion. Two steps of one rehearsed routine. Level 2 boundary.
+// LEVELBASIS: s9-u3-energuide=run the taught Energuide difference and costing routine (SC9.7.7)
+E("s9-u3-energuide", 3, ["SC9.7.7"], 2, "var", varset([
   function () {
     var q = mcq("The data table shows the Energuide figures for two models of the same appliance: model 1 uses 420 kW-h in a year of typical use and model 2 uses 310 kW-h per year. Electricity costs 12 cents per kW-h. About how much money does model 2 save in a year?",
       "About $13.20 per year",
@@ -3383,7 +3467,9 @@ E("s9-u3-efficiency-heat-loss", 3, ["SC9.7.8"], 2, "var", varset([
   }
 ]), ["Account for every part of the input. Where can the missing share have gone?", "Converted, not destroyed: look for the other forms around the kettle."]);
 
-E("s9-u3-cr-efficiency-compare", 3, ["SC9.7.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two runs of the taught efficiency calculation plus the taught accounting for the remaining energy as heat. Level 2 boundary.
+// LEVELBASIS: s9-u3-cr-efficiency-compare=run the taught efficiency calculation for two lamps and account for the rest (SC9.7.8)
+E("s9-u3-cr-efficiency-compare", 3, ["SC9.7.8"], 2, "var", varset([
   function () {
     return textq("Over the same week, an incandescent lamp uses 7.0 kW-h of electrical energy to supply 0.4 kW-h of light energy, and a compact fluorescent lamp uses 2.0 kW-h to supply the same 0.4 kW-h of light. (a) Calculate each lamp's efficiency. (b) Explain what happens to the rest of each lamp's input energy. (3 marks)",
       ["incandescent efficiency about 6 percent from 0.4 divided by 7.0 times 100", "compact fluorescent efficiency 20 percent from 0.4 divided by 2.0 times 100", "the remaining input energy is converted mainly to heat, which is why the fluorescent lamp does the same lighting job with far less input"],
@@ -3424,7 +3510,9 @@ E("s9-u3-transmission", 3, ["SC9.7.9"], 2, "var", varset([
   }
 ]), ["One device, two directions: up for the journey, down for the home.", "Transformer: step up or step down."]);
 
-E("s9-u3-cr-energy-path", 3, ["SC9.7.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The strand's taught generation to device chain (stored water, generator, transmission, lamp) reproduced in order with the energy form at each stage. Recognition test, written form.
+// LEVELBASIS: s9-u3-cr-energy-path=reproduce the taught hydroelectric energy chain stage by stage (SC9.7.9)
+E("s9-u3-cr-energy-path", 3, ["SC9.7.9"], 2, "var", varset([
   function () {
     return textq("Trace the energy conversions and transfers for electricity used by a porch light, starting at a hydroelectric generating station and ending at the light. Name each stage and the form of energy at that stage. (3 marks)",
       ["gravitational potential energy of stored water converts to kinetic energy of falling water, turning the generator", "the generator converts the motion to electrical energy, which is transmitted at high voltage and stepped down by transformers", "electrical energy reaches the home at domestic voltage and the lamp converts it to light energy (and heat)"],
@@ -3473,7 +3561,9 @@ E("s9-u3-careers-match", 3, ["SC9.8.2"], 1, "var", varset([
   }
 ]), ["Match each worker to the work they actually do with electricity.", "Generation, delivery, installation and repair are different careers."]);
 
-E("s9-u3-careers-range", 3, ["SC9.8.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The correcting response is the strand's taught career range, from generation to the photocopier technician named in the guide, recognized among claims that collapse or deny it. Recognition test.
+// LEVELBASIS: s9-u3-careers-range=recognize the strand's taught range of electricity careers (SC9.8.2)
+E("s9-u3-careers-range", 3, ["SC9.8.2"], 2, "var", varset([
   function () {
     return mcq("A student says the only electricity career is 'electrician.' Which response best corrects the claim using this strand's content?",
       "Electricity supports many careers: generation station operators, utility linespeople, electricians, electrical engineers and service technicians for devices such as photocopiers, among others",
@@ -3611,7 +3701,9 @@ E("s9-u3-efficiency-design", 3, ["SC9.8.7"], 2, "var", varset([
   }
 ]), ["The job defines the useful output. For a heater, where should the heat end up?", "Same watts in; judge by how much reaches the room."]);
 
-E("s9-u3-cr-efficiency-evaluate", 3, ["SC9.8.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Both efficiencies are calculated by the taught routine, the choice follows arithmetically from them (type Y doubles type X on the same output), and the further consideration is any of the taught buyer criteria. The verdict is determined by the computation, not weighed. Negative test.
+// LEVELBASIS: s9-u3-cr-efficiency-evaluate=calculate two efficiencies and let the comparison carry the choice (SC9.8.7)
+E("s9-u3-cr-efficiency-evaluate", 3, ["SC9.8.7"], 2, "var", varset([
   function () {
     return textq("A school can buy lamp type X (uses 5.0 kW-h per week to supply 0.5 kW-h of light) or lamp type Y (uses 2.5 kW-h per week to supply the same 0.5 kW-h of light). Evaluate the two designs in terms of efficiency: calculate each efficiency, state which lamp the school should choose for its lighting purpose, and give one reason beyond efficiency that a buyer might still consider. (3 marks)",
       ["type X efficiency is 10 percent and type Y efficiency is 20 percent, from output divided by input times 100", "type Y is the better lighting design because it does the same job on half the input energy", "a further consideration such as purchase cost, bulb life, or disposal and materials concerns"],
@@ -3669,7 +3761,9 @@ E("s9-u3-cr-conservation-plan", 3, ["SC9.8.9"], 2, "var", varset([
   }
 ]), ["Give each change its mechanism: which factor, power or time, does it cut, and how?", "Three changes, three explanations. Vague advice without a mechanism earns nothing."]);
 
-E("s9-u3-approaches", 3, ["SC9.8.10"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The situation illustrates the Core STSE's taught point (different approaches can address the same issue), recognized among options that deny it. Recognition test.
+// LEVELBASIS: s9-u3-approaches=recognize the taught multiple approaches point in a described situation (SC9.8.10)
+E("s9-u3-approaches", 3, ["SC9.8.10"], 2, "var", varset([
   function () {
     return mcq("A town must decide how to cut its electricity use. Group 1 surveys households and graphs their energy use. Group 2 builds a model home display showing insulation options. Group 3 interviews the utility about peak demand times. What does this situation illustrate?",
       "Different approaches can be taken to answer questions, solve problems and make decisions about the same issue",
@@ -3699,7 +3793,9 @@ E("s9-u3-criteria-analysis", 3, ["SC9.8.11"], 1, "var", varset([
   }
 ]), ["Criteria are the yardsticks named before judging: cost, daily life impact, community impact.", "A criterion must be something the technology can actually be measured against."]);
 
-E("s9-u3-criteria-apply", 3, ["SC9.8.11"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key restates the strand's taught criterion analysis principle (a technology scores differently against different criteria, which must be named first), recognized among process fallacies. Recognition test.
+// LEVELBASIS: s9-u3-criteria-apply=recognize the taught criterion based analysis principle (SC9.8.11)
+E("s9-u3-criteria-apply", 3, ["SC9.8.11"], 2, "var", varset([
   function () {
     return mcq("Judged against the criterion of running cost alone, a heat pump costs a homeowner less per winter than baseboard heaters. Judged against the criterion of purchase and installation cost, the baseboard heaters are cheaper. What does this show about analysing a technology?",
       "A technology can score differently against different criteria, so the criteria must be named and weighed before a conclusion is drawn",
@@ -3777,7 +3873,9 @@ E("s9-u3-constraints", 3, ["SC9.8.14"], 1, "var", varset([
   }
 ]), ["Three constraints, all practical: money, materials, and what the materials can do.", "Cost, availability of materials, properties of materials."]);
 
-E("s9-u3-constraint-case", 3, ["SC9.8.14"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The guide's taught constraint categories (cost, availability of materials, properties of materials) are applied to a described project; classification against a taught list. Level 2 boundary.
+// LEVELBASIS: s9-u3-constraint-case=classify a described project's constraints against the taught list (SC9.8.14)
+E("s9-u3-constraint-case", 3, ["SC9.8.14"], 2, "var", varset([
   function () {
     return mcq("A solar project in a northern community is delayed: the panel glass that survives the local winters is expensive, and the supplier can deliver only a few panels each season. Which constraints from the guide are at work?",
       "Cost and availability of materials, with the glass's required properties driving both",
@@ -3787,7 +3885,9 @@ E("s9-u3-constraint-case", 3, ["SC9.8.14"], 3, "var", varset([
   }
 ]), ["Free fuel, expensive plant. Which two named constraints are visible in the story?", "The glass's properties drive its cost and its scarcity."]);
 
-E("s9-u3-constraint-evaluate", 3, ["SC9.8.14"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The correct evaluation is the guide's constraint account recognized against a supplier's claim; the distractors reduce the account to one constraint or deny it outright. Recognition test.
+// LEVELBASIS: s9-u3-constraint-evaluate=recognize the guide's constraint account against an adoption claim (SC9.8.14)
+E("s9-u3-constraint-evaluate", 3, ["SC9.8.14"], 2, "var", varset([
   function () {
     return mcq("A fuel cell supplier argues: 'Our cells are proven and clean, so every community should adopt them immediately; cost is no objection because the technology works.' Which evaluation best applies the guide's account of how alternative sources develop?",
       "The argument ignores the guide's constraints: development is limited by cost, by availability of materials and by materials' properties, so a working technology can still spread slowly and unevenly",
@@ -3846,7 +3946,9 @@ E("s9-u3-gen-ohm-current", 3, ["SC9.9.3"], 2, "gen", function () {
     {});
 }, ["Cover the I in the Ohm's law triangle: what is left is V over R.", "Current equals voltage divided by resistance."]);
 
-E("s9-u3-gen-ohm-voltage", 3, ["SC9.9.3"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The unit's one formula selected and applied once (V = I x R); the distractors are the inverted and doubled arrangements. The arrangement must still be chosen, and performing the named calculation caps at Level 2. Level 2 boundary.
+// LEVELBASIS: s9-u3-gen-ohm-voltage=select and apply Ohm's law once for a single resistor (SC9.9.3)
+E("s9-u3-gen-ohm-voltage", 3, ["SC9.9.3"], 2, "gen", function () {
   var pairs = [[0.5, 12], [2, 6], [1.5, 8], [0.25, 20], [3, 4], [0.75, 16], [2.5, 10], [1.2, 15]];
   var pr = pick(pairs); var I = pr[0], R = pr[1], V = Math.round(I * R * 100) / 100;
   function dis3(key, cand) { var out = []; for (var i = 0; i < cand.length && out.length < 3; i++) { var cv = Math.round(cand[i] * 100) / 100; if (cv !== key && cv > 0 && out.indexOf(cv) < 0) out.push(cv); } return out.map(function (d) { return d + " V"; }); }
@@ -3898,7 +4000,9 @@ E("s9-u3-error-sources", 3, ["SC9.9.5"], 1, "var", varset([
   }
 ]), ["A hundredth of a volt apart, same setup. Error, or expected variation?", "Random reading error: repeat and average."]);
 
-E("s9-u3-error-meters-change", 3, ["SC9.9.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The effect named is the guide's own flagged caution (a meter's resistance changes the circuit it measures), recognized in the described observation; the guide notes the full treatment is beyond this course. Recognition test.
+// LEVELBASIS: s9-u3-error-meters-change=recognize the guide's meter resistance caution as a source of error (SC9.9.5)
+E("s9-u3-error-meters-change", 3, ["SC9.9.5"], 2, "var", varset([
   function () {
     return mcq("After a voltmeter is added across a bulb, a class notices the circuit's current drops very slightly. Which statement best identifies this as a source of error to be aware of?",
       "Adding a meter changes the circuit slightly, because the meter itself has resistance, so the measured circuit is not quite the original circuit",
@@ -3908,7 +4012,9 @@ E("s9-u3-error-meters-change", 3, ["SC9.9.5"], 3, "var", varset([
   }
 ]), ["The meter joins the circuit when it measures it. What property of the meter matters?", "Every added component brings resistance with it."]);
 
-E("s9-u3-discrepancy-cause", 3, ["SC9.9.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The sound response is the taught discrepancy practice (trust the agreeing trials, investigate the odd one) recognized among malpractice options: average it in, discard the good trials, trust the last trial. Recognition test.
+// LEVELBASIS: s9-u3-discrepancy-cause=recognize the taught investigate the outlier practice (SC9.9.6)
+E("s9-u3-discrepancy-cause", 3, ["SC9.9.6"], 2, "var", varset([
   function () {
     return mcq("A group's Ohm's law data gives resistances of 10.1, 9.8 and 10.3 ohms for the same resistor, but one trial gives 14.6 ohms. Which first response is scientifically sound?",
       "Treat the three close values as the pattern and investigate the one trial: check that trial's connections and readings for a loose contact, a misread meter or a changed setting before accepting it",
@@ -3918,7 +4024,9 @@ E("s9-u3-discrepancy-cause", 3, ["SC9.9.6"], 3, "var", varset([
   }
 ]), ["Three values agree and one does not. Which one needs explaining?", "Investigate the outlier's trial before touching the data."]);
 
-E("s9-u3-cr-discrepancy", 3, ["SC9.9.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The two explanations required are the unit's taught discrepancy cause families (added resistance in the circuit; error in the measurement, including the meter effect), each with its standard check; the confirmed 6.0 V supply rules out one further taught cause. The written form produces the taught pair rather than diagnosing fresh causes. Level 2 boundary.
+// LEVELBASIS: s9-u3-cr-discrepancy=produce the taught circuit and measurement explanations for a discrepancy, with checks (SC9.9.6)
+E("s9-u3-cr-discrepancy", 3, ["SC9.9.6"], 2, "var", varset([
   function () {
     return textq("In an Ohm's law investigation, a group expects a current of 0.50 A at 6.0 V for their resistor, but their ammeter reads 0.38 A. Their voltmeter, checked across the supply, reads 6.0 V. Suggest two explanations for the discrepancy that fit the evidence, and for each, state a check the group could make. (3 marks)",
       ["an explanation located in the circuit, such as added resistance from a loose or corroded connection, with a check such as remaking the connections and repeating", "an explanation located in the measurement, such as a misread scale, wrong range or meter resistance effect, with a check such as rereading at eye level, changing range or swapping meters", "the explanations must respect the confirmed 6.0 V supply reading, ruling out a flat supply as the whole story"],
@@ -3954,7 +4062,9 @@ E("s9-u3-best-fit", 3, ["SC9.9.7"], 1, "var", varset([
   }
 ]), ["The line represents all the points together. Should it chase each point or summarize them?", "Best fit summarizes; dot to dot just traces the scatter."]);
 
-E("s9-u3-cr-graph-interpret", 3, ["SC9.9.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Three cued parts run the taught graph routine: state the proportion, resistance from two points on the line, and the prediction by extending that same ratio. Negative test: removing any part leaves the same routine.
+// LEVELBASIS: s9-u3-cr-graph-interpret=run the taught voltage current graph routine and extend its ratio (SC9.9.7)
+E("s9-u3-cr-graph-interpret", 3, ["SC9.9.7"], 2, "var", varset([
   function () {
     return textq("A group graphs voltage (horizontal axis) against current (vertical axis) for a resistor and gets a straight line of best fit through the origin. At 6.0 V the line gives 0.60 A, and at 3.0 V it gives 0.30 A. (a) State the relationship between voltage and current that the graph shows. (b) Calculate the resistance from the graph. (c) Predict the current at 9.0 V and justify the prediction from the graph's pattern. (3 marks)",
       ["the graph shows current directly proportional to voltage for this resistor", "the resistance is 10 ohms from voltage divided by current using points on the line", "the predicted current at 9.0 V is 0.90 A, extending the same proportional pattern"],
@@ -3973,7 +4083,9 @@ E("s9-u3-variables", 3, ["SC9.9.8"], 1, "var", varset([
   }
 ]), ["What does she set by hand, what does she read, and what must not change between trials?", "Set, read, hold: one of each."]);
 
-E("s9-u3-cr-design-circuit", 3, ["SC9.9.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem scaffolds every element of the taught investigation frame (question, both circuits, meter placement, controls, decision rule), and the two arrangements compared are given in the question itself; the design assembled is the canonical one. Level 2 boundary.
+// LEVELBASIS: s9-u3-cr-design-circuit=assemble the taught investigation frame for the series against parallel comparison (SC9.9.8)
+E("s9-u3-cr-design-circuit", 3, ["SC9.9.8"], 2, "var", varset([
   function () {
     return textq("Design an investigation to determine whether connecting identical bulbs in series or in parallel gives the brighter bulbs, using one 6 V supply, identical bulbs, an ammeter, a voltmeter and connecting wires. Your design must state the question, the circuits to build, what you will measure and where each meter goes, the variables you will control, and how you will decide which connection gives brighter bulbs. (4 marks)",
       ["a clear question comparing bulb brightness in series and parallel circuits on the same supply", "both circuits described or diagrammed with the same bulbs and the same 6 V supply", "measurements stated with meter placement: ammeter in series in each arrangement and voltmeter across a bulb in each arrangement", "controls named (same supply, same bulbs, same wires) and a decision rule based on the voltage across each bulb and the current, since brightness follows the power each bulb receives"],
@@ -4024,7 +4136,9 @@ E("s9-u3-testable-judge", 3, ["SC9.9.12"], 2, "var", varset([
   }
 ]), ["Testable here means testable on this bench, with these circuits. Sort the three by evidence type.", "One is measured, one is looked up, one is surveyed."]);
 
-E("s9-u3-applications", 3, ["SC9.9.13"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The application named (homes wired in parallel) is the finding's canonical taught application, recognized among options that deny transfer or invert the finding. Recognition test; the transfer is the taught one.
+// LEVELBASIS: s9-u3-applications=recognize the taught home wiring application of the parallel finding (SC9.9.13)
+E("s9-u3-applications", 3, ["SC9.9.13"], 2, "var", varset([
   function () {
     return mcq("A class finds that in their model circuits, bulbs in parallel stay bright when one is removed, while series bulbs share voltage. Which statement correctly identifies an application of that finding?",
       "Homes are wired in parallel so each light and outlet works independently at full supply voltage, which is the finding applied at building scale",
@@ -4182,7 +4296,9 @@ E("s9-u3-cr-circuit-language", 3, ["SC9.7.4"], 2, "var", varset([
    2 (4 marks, Level 3). SME-flagged for the
    specialist pass. */
 
-E("s9-u3-cr-static-current", 3, ["SC9.7.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The two differences required are the unit's canonical contrast pair (charge at rest against charge flowing; a single uncontrolled discharge against a sustained, switchable flow), produced for a rotated claim in each variant. Recognition test, written form.
+// LEVELBASIS: s9-u3-cr-static-current=produce the canonical static against current contrast for a stated claim (SC9.7.3)
+E("s9-u3-cr-static-current", 3, ["SC9.7.3"], 2, "var", varset([
   function () {
     return textq("A student claims: 'Static electricity and electric current are the same thing. Both are just electric charge, so there is no real difference between them.' Evaluate this claim. Give two correct differences between static electricity and electric current, and tie each difference to an example. (2 marks)",
       ["static electricity is charge built up at rest in one place and released in one brief discharge, such as the shock from a doorknob, while electric current is charge flowing steadily through a circuit, such as the flow through a lamp for as long as its switch is closed", "the static discharge cannot be controlled or sustained, so it cannot power a device, while current from a source can be switched on and off and harnessed to run devices"],
@@ -4209,7 +4325,9 @@ E("s9-u3-cr-static-current", 3, ["SC9.7.3"], 3, "var", varset([
   }
 ]), ["Separate the two kinds by behaviour: resting and discharged, or flowing and sustained?", "Every difference needs its example attached to it."]);
 
-E("s9-u3-cr-series-current", 3, ["SC9.7.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two cued explanations of canonical content: the same current at every point because charge is not used up, and voltage as energy given to each unit of charge, spent across the lamps. Recognition test, written form.
+// LEVELBASIS: s9-u3-cr-series-current=produce the taught series current and voltage as energy accounts (SC9.7.4)
+E("s9-u3-cr-series-current", 3, ["SC9.7.4"], 2, "var", varset([
   function () {
     return textq("A series circuit has a 6 V battery and two lamps connected one after the other in a single loop. (a) State the current at a point just after the battery and at a point just after the second lamp, and explain why the two currents compare that way. (2) (b) Explain what the battery's 6 V means in terms of the energy given to each unit of charge, and state where that energy goes as the charge passes through the lamps. (2) (4 marks)",
       ["the current is the same at both points, because there is a single path and charge is not used up or stored anywhere in the loop, so the same charge per second passes every point", "6 V means each unit of charge (each coulomb) is given 6 joules of electrical potential energy by the battery, and that energy is transferred in the lamps, converted to light and heat, with the voltage drops across the two lamps adding to 6 V"],
@@ -4598,27 +4716,39 @@ E("s9-u4-gene-protein", 4, ["SC9.11.1"], 1, "var", varset([
   function () { return mcq("What does a gene instruct the nucleus to do?", "Produce a specific protein, and the proteins produced determine traits", ["Divide the whole cell into four gametes ready for reproduction at once", "Build a complete new chromosome from scratch inside the nucleus of the cell", "Move the nucleus from the centre to the edge of the cell and hold it there"], "A gene instructs the nucleus to produce a specific protein. The types of proteins produced determine the traits that appear in the individual, whether structural traits such as eye colour or process traits such as growth rate.", {}); }
 ]), ["Gene to protein to trait.", "The instruction is for one protein."]);
 
-E("s9-u4-tech-example", 4, ["SC9.11.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. One recalled association (breeding and genetic work grows out of cell knowledge) decides the item; the three distractors are unrelated technologies that fail on their face. Level 1 boundary.
+// LEVELBASIS: s9-u4-tech-example=recall the strand's cell knowledge to technology example (SC9.11.2)
+E("s9-u4-tech-example", 4, ["SC9.11.2"], 1, "var", varset([
   function () { return mcq("Which is an example of knowledge of cellular functions leading to a technology?", "Developing new wheat and potato varieties through breeding and genetic work", ["Building a taller office tower in the centre of a large city downtown", "Designing a faster snowmobile for winter travel across the snow and ice", "Charting a new shipping route for cargo ships across the ocean to port"], "Work on heredity and cell function has produced new crop varieties, including wheat and potato varieties, along with livestock breeding programs. The other choices do not grow out of knowledge of cellular functions.", {}); }
 ]), ["Look for heredity applied.", "Crops and livestock are the guide contexts."]);
 
-E("s9-u4-tech-medicine", 4, ["SC9.11.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. The stem describes one process and the student supplies its taught name (genetic engineering) from the unit's term list; a term is recalled for a described process. Level 1 boundary.
+// LEVELBASIS: s9-u4-tech-medicine=name the described process as genetic engineering (SC9.11.2)
+E("s9-u4-tech-medicine", 4, ["SC9.11.2"], 1, "var", varset([
   function () { return mcq("A laboratory uses knowledge of genes to produce a medicine that a patient's own cells cannot make in sufficient quantity. This is an application of", "genetic engineering", ["metamorphosis", "vegetative reproduction", "cytokinesis"], "Using knowledge of genes and cellular functions to direct cells to produce a needed product is genetic engineering, the strand's core STSE topic. It applies cell knowledge as a technology.", {}); }
 ]), ["Genes used as a tool.", "Engineering, not a life cycle stage."]);
 
-E("s9-u4-condition-examples", 4, ["SC9.11.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. The stem asks for the guide's own named list of incurable genetic conditions; membership of that list is recalled and nothing is applied to a case. Level 1 boundary.
+// LEVELBASIS: s9-u4-condition-examples=recall the guide's named list of incurable genetic conditions (SC9.11.3)
+E("s9-u4-condition-examples", 4, ["SC9.11.3"], 1, "var", varset([
   function () { return mcq("Which list names genetic conditions the guide gives as not curable with present scientific and technological knowledge?", "Down syndrome, cystic fibrosis and Allderdice Syndrome", ["Influenza, the common cold and food poisoning", "A broken bone, a sprain and a sunburn", "Allergies, asthma and eczema"], "The guide names Down syndrome, cystic fibrosis and Allderdice Syndrome as genetic conditions that cannot be cured using scientific and technological knowledge at the present time. Allderdice Syndrome is the local example, first identified in the Sandy Point population.", {}); }
 ]), ["All three are genetic conditions.", "One is a Newfoundland and Labrador example."]);
 
-E("s9-u4-allderdice", 4, ["SC9.11.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught founder population account (shared ancestry makes conditions and their patterns stand out), recognized among versions that invert it. Recognition test.
+// LEVELBASIS: s9-u4-allderdice=recognize the taught shared ancestry account of isolated populations (SC9.11.3)
+E("s9-u4-allderdice", 4, ["SC9.11.3"], 2, "var", varset([
   function () { return mcq("Allderdice Syndrome was first identified in a geographically isolated community in Newfoundland and Labrador. Why do isolated populations help genetic researchers?", "A small, isolated population shares ancestry, so genetic conditions and their patterns stand out more clearly for study", ["Isolated populations have no genetic conditions at all, because isolation protects them from every inherited disorder", "Isolation removes all mutations from a population over time, leaving its genetic information completely unchanged for good", "Researchers can cure genetic conditions far more easily in such places than anywhere else in the province or country"], "Newfoundland and Labrador populations descended from small founding groups share ancestry, so a genetic condition appears in recognizable patterns across families. That clarity is why researchers consider the province a good population for studying genetic conditions. Allderdice Syndrome, caused by an inverted insertion of a chromosome, was identified this way.", {}); }
 ]), ["Shared ancestry makes patterns visible.", "Founder populations clarify inheritance."]);
 
-E("s9-u4-mendel-shift", 4, ["SC9.11.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is Mendel's taught shift (a scientific explanation of heredity through dominant and recessive factors), discriminated from the unit's other taught shifts misattributed to him. Recognition test.
+// LEVELBASIS: s9-u4-mendel-shift=recognize Mendel's taught shift among the unit's other shifts (SC9.11.4)
+E("s9-u4-mendel-shift", 4, ["SC9.11.4"], 2, "var", varset([
   function () { return mcq("What shift in understanding came from Mendel's experiments?", "They gave a scientific explanation for heredity, suggesting that dominant and recessive factors pass traits from one generation to the next", ["They showed the double helix structure of DNA and explained how its chemical order carries genetic information in every cell of the body", "They mapped every gene in the human genome and published the complete sequence for researchers everywhere, in full detail", "They proved that traits are never passed from one generation to the next, and that offspring resemble their parents by chance alone"], "Mendel's experiments provided a scientific explanation for heredity and suggested the involvement of dominant and recessive factors in transmitting traits. The double helix model came from Watson and Crick, and mapping the genome was the Human Genome Project, both much later.", {}); }
 ]), ["Earliest of the guide's shifts.", "Pea plants and factors."]);
 
-E("s9-u4-hgp-shift", 4, ["SC9.11.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the Human Genome Project's taught contribution (insight into how conditions occur and might be treated), recognized among a classroom method, a denial and an observation claim. Recognition test.
+// LEVELBASIS: s9-u4-hgp-shift=recognize the Human Genome Project's taught contribution (SC9.11.4)
+E("s9-u4-hgp-shift", 4, ["SC9.11.4"], 2, "var", varset([
   function () { return mcq("What did the Human Genome Project add to the understanding of genetics?", "Greater insight into how and why certain medical conditions occur and how they might be treated", ["Proof that genes do not affect medical conditions in any person, whatever their family history", "The first observation of a chromosome under a microscope in a dividing cell of any kind", "A method for cloning whole organisms quickly and safely in the school classroom lab for students"], "The Human Genome Project provided greater insights into how and why certain medical conditions occur and how to treat them. It also raised concerns about the potential of genetically engineering people.", {}); }
 ]), ["Genome mapped, conditions understood better.", "Insight, plus new concerns."]);
 
@@ -4800,43 +4930,57 @@ E("s9-u4-cr-condition", 4, ["SC9.11.3"], 2, "var", varset([
     "<b>Model answer:</b> Example: Allderdice Syndrome. It is caused by an inverted insertion of a chromosome, and in the population where it was identified, Sandy Point, resettled to St. George's, the female is the carrier, with about a 31 percent likelihood of occurrence per pregnancy. Its features include low birth weight, hand and facial abnormalities and psychomotor dysfunction. Present science can identify the condition, study its pattern in families and support those affected, but the changed chromosome structure is present in the cells of the body, and no present technology can correct it in every cell, so it cannot be cured at this time. Down syndrome and cystic fibrosis earn the marks on the same pattern, keyed to their own guide facts.<br><br><b>Marking points:</b> 1 mark for naming a valid condition; 1 mark for a correct guide fact about its genetic basis; 1 mark for explaining why a change carried in the body's cells cannot presently be corrected throughout the body.", {}); }
 ]), ["Guide facts only for your condition.", "Present in the cells: why that blocks a cure."]);
 
-E("s9-u4-cr-shifts", 4, ["SC9.11.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Any two of the unit's four taught shifts, each with its taught consequence; the accounts are reproduced, not constructed. Recognition test, written form.
+// LEVELBASIS: s9-u4-cr-shifts=produce two of the unit's taught shifts in genetics with their consequences (SC9.11.4)
+E("s9-u4-cr-shifts", 4, ["SC9.11.4"], 2, "var", varset([
   function () { return textq("Describe two major shifts in the scientific understanding of genetics from this unit, and for each one state what scientists could explain or do after the shift that they could not before. (3 marks)",
     ["Mendel's experiments explained heredity through dominant and recessive factors; Watson and Crick's double helix model of DNA helped explain how and why mutations occur; the Human Genome Project gave insight into how and why certain medical conditions occur and how to treat them."],
     "<b>Model answer:</b> Any two of the following, fully explained. Mendel's experiments: heredity gained a scientific explanation, with dominant and recessive factors transmitting traits between generations, where before there was no tested mechanism. Watson and Crick's double helix model of DNA: the model paved the way for explaining how and why mutations occur, because a structure for DNA made changes in it thinkable and testable. The Human Genome Project: mapping the genome gave greater insight into how and why certain medical conditions occur and how to treat them. Genetic engineering: applying gene knowledge to foods and medicine became possible, raising new concerns inside and outside science.<br><br><b>Marking points:</b> 1 mark for each shift correctly identified (maximum 2 marks); 1 mark for a correct new explanation or capability attached to one of the shifts, or half marks per shift at teacher discretion totalling the third mark.", {}); }
 ]), ["Two shifts, each with a new capability.", "What could science do afterwards?"]);
 
-E("s9-u4-cr-canadian", 4, ["SC9.11.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two contributions from the unit's taught Canadian list, each tied to the one heredity idea they all share (traits are determined by genetic information passed from parents to offspring). Recognition test, written form.
+// LEVELBASIS: s9-u4-cr-canadian=produce two taught Canadian contributions and the heredity idea behind them (SC9.11.5)
+E("s9-u4-cr-canadian", 4, ["SC9.11.5"], 2, "var", varset([
   function () { return textq("Give two Canadian contributions to science and technology related to heredity or genetic engineering from this unit, and explain the heredity idea each one depends on. (3 marks)",
     ["Canadian contributions include the development of wheat and potato varieties, livestock breeding programs, the McIntosh apple, and the work of Aqua Bounty Farms in Newfoundland and Labrador in genetic engineering; each depends on traits being determined by genetic information and passed from parents to offspring."],
     "<b>Model answer:</b> Any two of the following. Wheat and potato varieties: breeders selected plants carrying desired traits, depending on heredity, the passing of genetic information determining traits from parents to offspring. Livestock breeding programs: the same selection idea applied to animals. The McIntosh apple: a selected variety kept true by vegetative grafting, depending on asexual copies carrying identical genetic information. Aqua Bounty Farms in Newfoundland and Labrador: genetic engineering work that depends on genes determining traits and being open to deliberate change.<br><br><b>Marking points:</b> 1 mark for each valid Canadian contribution (maximum 2 marks); 1 mark for the heredity idea (traits determined by genetic information, passed on or copied) correctly tied to at least one contribution.", {}); }
 ]), ["Two contributions, one shared idea.", "Selection, copying or engineering of traits."]);
 
-E("s9-u4-cr-graph-reading", 4, ["SC9.12.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Continue the doubling pattern to two named generations and assign the taught interpolation and extrapolation labels to the inside and outside values. Level 2 boundary.
+// LEVELBASIS: s9-u4-cr-graph-reading=extend a doubling pattern and label interpolation against extrapolation (SC9.12.2)
+E("s9-u4-cr-graph-reading", 4, ["SC9.12.2"], 2, "var", varset([
   function () { return textq("A theoretical cell population starts at 5 cells and doubles every generation. A student graphs the population for generations 0 to 4. State the population at generation 3, the population the graph predicts at generation 6, and whether each value is found by interpolation or extrapolation. (3 marks)",
     ["Generation 3 is 40 cells, found on the graphed range; generation 6 is 320 cells, found by extending the doubling pattern beyond the graphed range, which is extrapolation."],
     "<b>Model answer:</b> Doubling from 5 gives 5, 10, 20, 40 and 80 cells at generations 0 to 4. At generation 3 the population is 40 cells; reading a value inside the graphed range is interpolation. Continuing the pattern, generation 5 is 160 and generation 6 is 320 cells; predicting beyond the graphed range is extrapolation.<br><br><b>Marking points:</b> 1 mark for 40 cells at generation 3; 1 mark for 320 cells at generation 6 by continued doubling; 1 mark for interpolation and extrapolation correctly assigned.", {}); }
 ]), ["Double step by step.", "Inside the range versus beyond it."]);
 
-E("s9-u4-cr-design-yeast", 4, ["SC9.12.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem scaffolds every element of the taught investigation frame (testable question, changed and measured variables, two controls, one safety or accuracy practice) for the unit's standard yeast context. Level 2 boundary.
+// LEVELBASIS: s9-u4-cr-design-yeast=assemble the taught investigation frame for yeast conditions (SC9.12.3)
+E("s9-u4-cr-design-yeast", 4, ["SC9.12.3"], 2, "var", varset([
   function () { return textq("Design an investigation to determine the best conditions for yeast reproduction. Your design must state the question in testable form, the variable you will change, the variable you will measure and how, at least two variables you will control, and one safety or accuracy practice. (4 marks)",
     ["Change one condition such as temperature or food supply while measuring yeast population growth the same way in every trial, control yeast amount, water and time, and follow safe, accurate apparatus practice."],
     "<b>Model answer:</b> Question: under which temperature does a yeast culture grow fastest? Changed variable: the temperature of the cultures (for example, cold room, room temperature and warm water bath). Measured variable: population growth, measured the same way in every trial, for example by counting cells in a fixed microscope field or by measuring the gas produced in a fixed time. Controlled variables: the same amount of yeast, the same food supply and water volume, the same container and the same growth time for every trial. Safety and accuracy: check glassware for cracks, measure volumes carefully and follow lab procedures for heating and handling cultures. A design changing food supply instead of temperature earns full marks on the same pattern.<br><br><b>Marking points:</b> 1 mark for a testable question naming the condition and growth; 1 mark for one changed variable and one measured variable with a consistent measurement method; 1 mark for at least two sensible controlled variables; 1 mark for a safety or accuracy practice.", {}); }
 ]), ["One change, one measurement, controls held.", "This is the design item: plan before bench work."]);
 
-E("s9-u4-cr-trends", 4, ["SC9.12.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The trend is stated from data the stem describes in words, and the inference is the unit's taught limiting conditions account of its own core investigation (food required at every temperature, an optimum near 30 degrees). Level 2 boundary.
+// LEVELBASIS: s9-u4-cr-trends=state the described yeast trend and its taught two condition inference (SC9.12.4)
+E("s9-u4-cr-trends", 4, ["SC9.12.4"], 2, "var", varset([
   function () { return textq("In a yeast investigation, cultures with a food supply grow steadily faster as temperature rises from 10 to 30 degrees, then growth falls sharply at 40 degrees. Cultures without food barely grow at any temperature. State the trend, and infer the relationship among food, temperature and growth that explains both parts of the data. (3 marks)",
     ["Growth increases with temperature up to an optimum near 30 degrees and falls beyond it, and food is required for growth at every temperature, so temperature and food both limit yeast reproduction."],
     "<b>Model answer:</b> Trend: with food, growth rises as temperature increases from 10 to 30 degrees, then falls sharply at 40 degrees. Without food, growth stays near zero at all temperatures. Inference: yeast reproduction needs food at every temperature, so food is a limiting condition; temperature helps up to an optimum around 30 degrees and harms growth beyond it, so the best conditions combine an adequate food supply with a warm but not excessive temperature. The two variables act together, not separately.<br><br><b>Marking points:</b> 1 mark for the rising then falling temperature trend with food; 1 mark for the near-zero growth without food at all temperatures; 1 mark for the inference that both food and a suitable temperature are required and act together.", {}); }
 ]), ["Describe first, infer second.", "Both variables, acting together."]);
 
-E("s9-u4-cr-communicate", 4, ["SC9.12.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The conclusion follows from comparing the four printed values, the evidence is quoting them in comparison, and the limitation is the canonical repeat the trials suggestion; the taught communication frame applied to given results. Level 2 boundary.
+// LEVELBASIS: s9-u4-cr-communicate=apply the taught conclusion, evidence and limitation frame to given results (SC9.12.5)
+E("s9-u4-cr-communicate", 4, ["SC9.12.5"], 2, "var", varset([
   function () { return textq("A group investigated yeast growth under four conditions and measured these final populations, in millions of cells per millilitre: warm with food 48, warm without food 3, cold with food 11, cold without food 2. Write the results communication for this investigation: a conclusion, the evidence for it, and one limitation or next step. (3 marks)",
     ["The best condition was warm with food at 48 million cells per millilitre, far above cold with food at 11 and the two no-food conditions at 3 and 2, showing both warmth and food were needed."],
     "<b>Model answer:</b> Conclusion: yeast grew best in the warm condition with food. Evidence: the warm, fed culture reached 48 million cells per millilitre, compared with 11 for cold with food, and 3 and 2 for the two cultures without food, so food made the larger difference and warmth added further growth when food was present. Limitation and next step: each condition was measured once, so the group should repeat each condition and average the results before treating the ranking as settled.<br><br><b>Marking points:</b> 1 mark for a conclusion naming warm with food as best; 1 mark for evidence quoting at least two values in comparison; 1 mark for a sensible limitation or next step, such as repeating trials.", {}); }
 ]), ["Conclusion, evidence with values, next step.", "Quote the numbers, do not just name the winner."]);
 
-E("s9-u4-cr-evaluate", 4, ["SC9.12.10"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The pamphlet's two claims are absolutist and fail on the strand's taught evaluation criteria (test the claim against checkable sources; positions among scientists vary), applied in written form. Recognition test, written form.
+// LEVELBASIS: s9-u4-cr-evaluate=apply the taught claim evaluation criteria to two absolute claims (SC9.12.10)
+E("s9-u4-cr-evaluate", 4, ["SC9.12.10"], 2, "var", varset([
   function () { return textq("A pamphlet opposing genetic engineering states that engineered foods have never been tested and that scientists all oppose them. Evaluate these two claims as evidence on the topic of genetic engineering. (3 marks)",
     ["Both claims fail evaluation: testing and research exist and can be checked by date, audience and author intent, and positions among scientists and organizations vary, which the guide's STSE treatment shows through its range of viewpoints."],
     "<b>Model answer:</b> Neither claim stands as evidence. The testing claim can be checked: genetic engineering is an active research field with published studies and reviews, so an absolute claim of no testing collapses once dated, identified sources are consulted. The agreement claim also fails: the strand's STSE material presents a range of positions held by scientists, researchers and organizations, not a single view. The pamphlet is useful evidence that this position exists and how it argues, judged by its date, its intended audience and its author's intent, but its two absolute claims should not be relied on.<br><br><b>Marking points:</b> 1 mark for testing the first claim against checkable sources; 1 mark for noting the range of scientific positions against the second claim; 1 mark for an evaluation move naming date, audience or author intent, or for the limited legitimate use of the pamphlet.", {}); }
@@ -4951,7 +5095,9 @@ E("s9-u4-cr-mutagen-explain", 4, ["SC9.10.2"], 2, "var", varset([
    3 (3 marks, Level 3). SME-flagged for the
    specialist pass. */
 
-E("s9-u4-cr-genetic-info", 4, ["SC9.10.1", "SC9.10.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Four cued parts run the unit's canonical body cell change account in order (nucleus and DNA, mutation defined, spread by mitosis without inheritance, the sex cell condition), applied to a rotated mutagen scenario. Negative test.
+// LEVELBASIS: s9-u4-cr-genetic-info=run the canonical body cell mutation account in cued parts (SC9.10.1, SC9.10.2)
+E("s9-u4-cr-genetic-info", 4, ["SC9.10.1", "SC9.10.2"], 2, "var", varset([
   function () {
     return textq("After many summers of sunbathing without protection, a person develops a growth on one patch of skin. A doctor explains that ultraviolet light has changed the genetic information in some skin cells there, and that the changed cells have multiplied into the growth. (a) State where a cell keeps its genetic information and in what molecule. (1) (b) Explain what a mutation is at that level. (1) (c) Explain how the change in one skin cell can be passed to many cells of the person's body, yet cannot be passed to the person's children. (1) (d) State what would have to be true of a change like this for it to be inherited by the person's children. (1) (4 marks)",
       ["the genetic information is kept in the nucleus of the cell, in the molecule DNA", "a mutation is a change in the genetic information itself: a change in the order of chemicals that make up a portion of a gene in the DNA", "when the changed skin cell divides by mitosis, it copies its changed information into both daughter cells, so every descendant of that cell carries the change, building the growth; but the change is in a body (skin) cell, not in the cells that form eggs or sperm, so children do not receive it", "the change would have to occur in a sex cell, an egg or a sperm, or in the cells that produce them, so that it is present in the fertilized egg the child develops from"],
@@ -4978,7 +5124,9 @@ E("s9-u4-cr-genetic-info", 4, ["SC9.10.1", "SC9.10.2"], 3, "var", varset([
   }
 ]), ["Store, change, spread, inheritance: four separate steps.", "Ask which cells actually form a child before answering part (d)."]);
 
-E("s9-u4-cr-cuttings", 4, ["SC9.10.3", "SC9.10.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The two explanations required are the canonical pair (identity through mitotic copying from one parent; variation through two parents joining at fertilization), produced for a rotated garden scenario in each variant. Recognition test, written form.
+// LEVELBASIS: s9-u4-cr-cuttings=produce the canonical mitosis identity and sexual variation explanations (SC9.10.3, SC9.10.4)
+E("s9-u4-cr-cuttings", 4, ["SC9.10.3", "SC9.10.4"], 2, "var", varset([
   function () {
     return textq("A strawberry grower plants runners from one prizewinning plant and also sows seeds from the same plant's fruit. The runner plants all match the parent exactly, while the seed grown plants differ from one another. (a) Explain, through mitosis, why the plants grown from runners are genetically identical to the parent plant. (2) (b) Explain why the seed grown plants vary, naming the kind of reproduction involved. (2) (4 marks)",
       ["a runner is part of the parent plant itself, and it grows into a new plant by mitosis, which copies the parent cell's full set of genetic information exactly into every daughter cell, so the new plant carries the parent's genetic information unchanged, from one parent only", "seeds are produced by sexual reproduction: genetic information from two parents is joined at fertilization, one set through the pollen and one set in the egg, so each seed carries a new combination and the plants vary"],
@@ -5005,7 +5153,9 @@ E("s9-u4-cr-cuttings", 4, ["SC9.10.3", "SC9.10.4"], 3, "var", varset([
   }
 ]), ["One parent plus copying gives identical plants; two parents plus joining gives variety.", "Name the division process in part (a) and the reproduction kind in part (b)."]);
 
-E("s9-u4-cr-mitosis-meiosis", 4, ["SC9.10.5", "SC9.10.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Cued parts state the taught outcomes (full set against halved set), the taught identity reasons for each process, and one taught role for each. Recognition test, written form.
+// LEVELBASIS: s9-u4-cr-mitosis-meiosis=state the taught mitosis and meiosis outcomes, reasons and roles (SC9.10.5, SC9.10.6)
+E("s9-u4-cr-mitosis-meiosis", 4, ["SC9.10.5", "SC9.10.6"], 2, "var", varset([
   function () {
     return textq("A body cell of a horse contains 64 chromosomes. (a) State the chromosome number in a new body cell produced by mitosis from this cell, and in a gamete produced by meiosis. (1) (b) State whether the products of each process are genetically identical to the parent cell, and give the reason in each case. (1) (c) State one place or role in the horse's life cycle where mitosis is required, and one where meiosis is required. (1) (3 marks)",
       ["mitosis produces a body cell with 64 chromosomes; meiosis produces a gamete with 32 chromosomes", "the mitosis product is genetically identical to the parent cell because mitosis copies the full set of chromosomes into each daughter cell; the gamete is not identical because it carries only half the set, one chromosome from each pair, so it holds a selection of the parent's information rather than a copy", "mitosis is required for growth and repair in the horse's body, such as producing new skin and muscle cells; meiosis is required in the ovaries or testes to produce the eggs or sperm used in reproduction"],
@@ -5112,3 +5262,10 @@ window.__BANK_CRMARKS={"s9-u1-act-on-idea":3,"s9-u1-alternatives":2,"s9-u1-astro
    multiple-choice questions may be stripped to constructed
    response, class a (online-checkable) or b (print/self-check). */
 window.__BANK_BIMODAL={"s9-u1-act-on-idea":"b","s9-u1-alternatives":"b","s9-u1-astronauts":"b","s9-u1-au-ly-gen":"a","s9-u1-aurora":"b","s9-u1-canadarm":"b","s9-u1-career-path":"b","s9-u1-classify-gen":"b","s9-u1-comet-period":"b","s9-u1-comet-tail":"b","s9-u1-comms-effect":"b","s9-u1-constellation-figure":"a","s9-u1-data-format":"b","s9-u1-design-judge":"b","s9-u1-distance-chart-figure":"b","s9-u1-dwarf-pluto":"b","s9-u1-endeavour-link":"b","s9-u1-expansion-evidence":"b","s9-u1-geo-helio":"b","s9-u1-instrument-use":"b","s9-u1-kepler-galileo":"b","s9-u1-materials-gen":"b","s9-u1-models-judgement":"b","s9-u1-moon-motion":"b","s9-u1-motion-cause":"b","s9-u1-nav-personal":"b","s9-u1-nebula":"b","s9-u1-orbit-meaning":"b","s9-u1-oscillating":"b","s9-u1-plan-steps":"b","s9-u1-planet-data-gen":"a","s9-u1-planet-table-figure":"b","s9-u1-process-eval":"b","s9-u1-propulsion-science":"b","s9-u1-prototype":"b","s9-u1-quasar":"a","s9-u1-remote-data":"b","s9-u1-rover-probe-gen":"a","s9-u1-scale-method":"b","s9-u1-scale-read-gen":"a","s9-u1-small-bodies":"b","s9-u1-solar-wind":"b","s9-u1-stakeholder":"b","s9-u1-star-life":"b","s9-u1-star-mass-gen":"b","s9-u1-suit":"b","s9-u1-sun-makeup":"b","s9-u1-unit-choice-gen":"b","s9-u1-wander":"b","s9-u2-atom-figure":"a","s9-u2-atoms-in-formula":"a","s9-u2-case-rule":"b","s9-u2-chem-property":"b","s9-u2-compound-name-gen":"a","s9-u2-conclusion-match":"b","s9-u2-confidence":"b","s9-u2-counts-gen":"a","s9-u2-data-table-fig":"b","s9-u2-decision-balance":"b","s9-u2-design-impact":"b","s9-u2-display-choice":"b","s9-u2-earlier-ideas":"b","s9-u2-element-def":"b","s9-u2-evidence-change":"b","s9-u2-family-props":"a","s9-u2-flame-safety":"b","s9-u2-flame-table":"a","s9-u2-foil-inference":"b","s9-u2-foil-result":"b","s9-u2-foil-scenario":"b","s9-u2-function-basis":"b","s9-u2-gaps":"b","s9-u2-glove-choice":"b","s9-u2-household-chem":"b","s9-u2-hypothesis-form":"b","s9-u2-latin-symbols":"b","s9-u2-locate-gen":"a","s9-u2-mendeleev":"b","s9-u2-metalloid":"b","s9-u2-model-change-why":"b","s9-u2-model-order":"b","s9-u2-msds-use":"b","s9-u2-name-gen":"a","s9-u2-need-drives":"b","s9-u2-new-substance":"b","s9-u2-noble-full":"b","s9-u2-organize-format":"b","s9-u2-particle-view":"b","s9-u2-period-family":"a","s9-u2-periodic-evidence":"b","s9-u2-precise-word":"b","s9-u2-property-cases":"a","s9-u2-same-family-why":"b","s9-u2-symbol-gen":"a","s9-u2-tech-analysis":"b","s9-u2-trend-graph":"b","s9-u2-units-heading":"b","s9-u2-valence-gen":"a","s9-u2-valence-trend":"b","s9-u2-whmis-action":"b","s9-u3-alternative-sources":"b","s9-u3-applications":"b","s9-u3-approach-fit":"b","s9-u3-approaches":"b","s9-u3-attract-repel-test":"b","s9-u3-balloon-wall":"a","s9-u3-best-fit":"b","s9-u3-bill-compare":"b","s9-u3-careers-range":"b","s9-u3-cell-how":"b","s9-u3-cells-flashlight":"b","s9-u3-cells-lighthouse":"b","s9-u3-cells-tradeoff":"b","s9-u3-charge-interactions":"b","s9-u3-charge-states":"b","s9-u3-circuit-parts":"b","s9-u3-circuits-behaviour":"a","s9-u3-constraint-case":"a","s9-u3-constraint-evaluate":"b","s9-u3-constraints":"b","s9-u3-cost-factors":"b","s9-u3-coulomb":"a","s9-u3-criteria-analysis":"b","s9-u3-criteria-apply":"b","s9-u3-decision-balance":"b","s9-u3-decision-evidence":"b","s9-u3-discharge":"b","s9-u3-discrepancy-cause":"b","s9-u3-efficiency-design":"b","s9-u3-efficiency-heat-loss":"b","s9-u3-efficiency-meaning":"b","s9-u3-electroscope-detect":"b","s9-u3-energuide":"a","s9-u3-energuide-purpose":"b","s9-u3-energy-def":"b","s9-u3-env-apply":"b","s9-u3-env-criteria":"b","s9-u3-error-meters-change":"b","s9-u3-error-sources":"b","s9-u3-friction-transfer":"b","s9-u3-fuse-breaker":"b","s9-u3-gen-cells-voltage":"a","s9-u3-gen-cost":"a","s9-u3-gen-efficiency":"a","s9-u3-gen-energy-kwh":"a","s9-u3-gen-graph-resistance":"a","s9-u3-gen-meter-read":"a","s9-u3-gen-ohm-current":"a","s9-u3-gen-ohm-resistance":"a","s9-u3-gen-ohm-voltage":"a","s9-u3-gen-parallel-current":"a","s9-u3-gen-power-vi":"a","s9-u3-gen-series-voltage":"a","s9-u3-grounding-prong":"b","s9-u3-instrument-use":"b","s9-u3-lighting-evaluate":"b","s9-u3-lightning-rod":"b","s9-u3-lights-uses":"b","s9-u3-meter-placement":"b","s9-u3-parallel-identify":"b","s9-u3-parallel-use-case":"b","s9-u3-parallel-voltage-rule":"b","s9-u3-photocopier":"b","s9-u3-pith-balls":"b","s9-u3-power-meaning":"b","s9-u3-resistance-factors":"a","s9-u3-series-current-rule":"b","s9-u3-series-identify":"b","s9-u3-source-region":"b","s9-u3-static-def":"b","s9-u3-static-not-harnessed":"b","s9-u3-symbols":"b","s9-u3-testable-judge":"b","s9-u3-total-resistance":"b","s9-u3-transmission":"a","s9-u3-variables":"b","s9-u4-allderdice":"b","s9-u4-asex-advantage":"b","s9-u4-asex-define":"b","s9-u4-canadian-apple":"a","s9-u4-cell-cycle":"b","s9-u4-chromosome-visible":"a","s9-u4-communicate-result":"b","s9-u4-cytokinesis":"b","s9-u4-diploid-haploid":"a","s9-u4-display-diagram":"a","s9-u4-display-line":"a","s9-u4-evaluate-claim":"b","s9-u4-evaluate-sources":"b","s9-u4-gamete-define":"b","s9-u4-gen-conditions-chart":"a","s9-u4-gen-division-count":"a","s9-u4-gen-gamete-number":"a","s9-u4-gen-population":"a","s9-u4-gen-population-graph":"a","s9-u4-gen-yeast-graph":"a","s9-u4-gene-chromosome":"b","s9-u4-gene-protein":"b","s9-u4-graph-purpose":"b","s9-u4-hgp-shift":"b","s9-u4-interkinesis":"b","s9-u4-levels-order":"b","s9-u4-meiosis-result":"b","s9-u4-mendel-shift":"b","s9-u4-metamorphosis":"b","s9-u4-metaphase":"a","s9-u4-mitosis-result":"b","s9-u4-moss-water":"b","s9-u4-mutagen-define":"b","s9-u4-mutation-define":"b","s9-u4-nucleus-division":"a","s9-u4-nucleus-role":"b","s9-u4-organize-choice":"b","s9-u4-reproduction-tradeoff":"b","s9-u4-source-select":"b","s9-u4-team-idea":"b","s9-u4-tech-medicine":"a","s9-u4-trend-reading":"b","s9-u4-variation-compare":"a","s9-u4-vegetative":"a","s9-u4-yeast-safety":"b"};
+/* ============ Level basis labels (generated) ============ */
+/* Built by assemble-bank.py from the LEVELBASIS comments at each
+   audited entry (November 25, 2026): the criterion that decided
+   the entry's level under the adopted criteria card, shown in
+   teacher mode beside the level on the question card. Entries
+   no audit has covered have no label. */
+window.__BANK_LEVELBASIS={"s9-u1-comet-period":"apply the taught periodicity categories to two given return intervals (SC9.1.3)","s9-u1-comms-effect":"recognize the taught account of solar activity effects on Earth systems (SC9.1.4)","s9-u1-cr-design-mission":"generate and select between alternative designs under stated constraints, then plan (SC9.3.7)","s9-u1-cr-expansion-evidence":"run the taught redshift and expansion account in cued parts (SC9.1.5, SC9.1.7)","s9-u1-cr-model-evidence":"produce the canonical evidence explanations for the two models (SC9.1.1, SC9.1.2)","s9-u1-cr-nebular":"produce the canonical Nebular against Collision explanations for an observation (SC9.1.6)","s9-u1-cr-space-decision":"weigh benefits, risks and cost into a defended funding decision (SC9.2.8)","s9-u1-design-judge":"apply a stated mission priority to two designs' test records (SC9.3.4)","s9-u1-distance-chart-figure":"recognize the taught unit fits the scale account against a stated conclusion (SC9.2.6)","s9-u1-expansion-evidence":"recognize the taught critique of the balloon expansion model (SC9.1.5)","s9-u1-models-judgement":"recognize the taught evidence criterion for judging the two models (SC9.1.2)","s9-u1-moon-motion":"fit the month's observations to the taught Moon revolution and Earth rotation account (SC9.1.1)","s9-u1-planet-data-gen":"read off a sort order and a largest value from printed table values (SC9.3.3)","s9-u1-propulsion-science":"recognize the guide's disciplines-combining account of rocket propulsion (SC9.2.2)","s9-u1-quasar":"recognize the taught quasar signature in a stated table entry (SC9.1.7)","s9-u1-small-bodies":"apply the taught location definitions to identify a meteor and an asteroid (SC9.1.3)","s9-u1-star-life":"apply the taught mass to life and fate mapping to two stars (SC9.1.7)","s9-u1-theories-change":"recognize the taught principle that theories change against evidence (SC9.1.6)","s9-u2-atom-figure":"locate the nucleus in the standard atom diagram from the mass cue (SC9.4.2)","s9-u2-cr-atom-model":"construct the taught Bohr-Rutherford model of a sodium atom (SC9.4.2)","s9-u2-cr-change-evidence":"apply the taught new substance test to three described events (SC9.4.6, SC9.4.7)","s9-u2-cr-commercial-material":"apply the taught need, chemistry and risk pattern to a chosen commercial material (SC9.5.8)","s9-u2-cr-gold-foil":"produce the canonical gold foil prediction, observation and conclusion account (SC9.5.4)","s9-u2-cr-materials-decision":"weigh two container options on environmental and social criteria into a defended recommendation (SC9.5.11)","s9-u2-cr-trends":"state the taught valence and reactivity relationship and apply it to potassium (SC9.6.7)","s9-u2-earlier-ideas":"recognize the taught evidence contrast between Greek and modern views of matter (SC9.5.1)","s9-u2-energy-level-def":"reproduce the valence energy level definition (SC9.4.5)","s9-u2-family-props":"classify an element into its family from its signature properties (SC9.4.4)","s9-u2-function-basis":"identify the atomic property basis of a device's functioning (SC9.5.10)","s9-u2-gaps":"recognize the taught prediction account of Mendeleev's gaps (SC9.5.7)","s9-u2-model-change-why":"recognize the taught evidence account of why atomic models changed (SC9.5.3)","s9-u2-new-substance":"reproduce the new substance criterion for a chemical change (SC9.4.7)","s9-u2-plastics-need":"recognize the taught need meeting chemistry account of plastics (SC9.5.9)","s9-u2-plastics-tradeoff":"recognize the taught balanced trade-off judgement on plastics (SC9.5.11)","s9-u2-recognize-names":"recall membership of the guide's recognition set of names and formulas (SC9.4.6)","s9-u2-same-family-why":"recognize the taught valence explanation of family behaviour (SC9.4.5)","s9-u3-applications":"recognize the taught home wiring application of the parallel finding (SC9.9.13)","s9-u3-approaches":"recognize the taught multiple approaches point in a described situation (SC9.8.10)","s9-u3-careers-range":"recognize the strand's taught range of electricity careers (SC9.8.2)","s9-u3-charge-interactions":"apply the three taught laws of charge to three described pairs (SC9.7.2)","s9-u3-constraint-case":"classify a described project's constraints against the taught list (SC9.8.14)","s9-u3-constraint-evaluate":"recognize the guide's constraint account against an adoption claim (SC9.8.14)","s9-u3-coulomb":"one cued multiplication from the given coulomb conversion (SC9.7.4)","s9-u3-cr-bulb-removed":"identify series and parallel strings from their removal behaviour and explain both (SC9.7.5)","s9-u3-cr-design-circuit":"assemble the taught investigation frame for the series against parallel comparison (SC9.9.8)","s9-u3-cr-discrepancy":"produce the taught circuit and measurement explanations for a discrepancy, with checks (SC9.9.6)","s9-u3-cr-efficiency-compare":"run the taught efficiency calculation for two lamps and account for the rest (SC9.7.8)","s9-u3-cr-efficiency-evaluate":"calculate two efficiencies and let the comparison carry the choice (SC9.8.7)","s9-u3-cr-energy-path":"reproduce the taught hydroelectric energy chain stage by stage (SC9.7.9)","s9-u3-cr-graph-interpret":"run the taught voltage current graph routine and extend its ratio (SC9.9.7)","s9-u3-cr-series-current":"produce the taught series current and voltage as energy accounts (SC9.7.4)","s9-u3-cr-static-current":"produce the canonical static against current contrast for a stated claim (SC9.7.3)","s9-u3-criteria-apply":"recognize the taught criterion based analysis principle (SC9.8.11)","s9-u3-discrepancy-cause":"recognize the taught investigate the outlier practice (SC9.9.6)","s9-u3-electroscope-detect":"recognize the taught electroscope account and its sign caution (SC9.7.1)","s9-u3-energuide":"run the taught Energuide difference and costing routine (SC9.7.7)","s9-u3-error-meters-change":"recognize the guide's meter resistance caution as a source of error (SC9.9.5)","s9-u3-gen-ohm-voltage":"select and apply Ohm's law once for a single resistor (SC9.9.3)","s9-u3-parallel-voltage-rule":"apply the taught parallel voltage rule where currents differ (SC9.7.5)","s9-u4-allderdice":"recognize the taught shared ancestry account of isolated populations (SC9.11.3)","s9-u4-condition-examples":"recall the guide's named list of incurable genetic conditions (SC9.11.3)","s9-u4-cr-canadian":"produce two taught Canadian contributions and the heredity idea behind them (SC9.11.5)","s9-u4-cr-communicate":"apply the taught conclusion, evidence and limitation frame to given results (SC9.12.5)","s9-u4-cr-cuttings":"produce the canonical mitosis identity and sexual variation explanations (SC9.10.3, SC9.10.4)","s9-u4-cr-design-yeast":"assemble the taught investigation frame for yeast conditions (SC9.12.3)","s9-u4-cr-evaluate":"apply the taught claim evaluation criteria to two absolute claims (SC9.12.10)","s9-u4-cr-genetic-info":"run the canonical body cell mutation account in cued parts (SC9.10.1, SC9.10.2)","s9-u4-cr-graph-reading":"extend a doubling pattern and label interpolation against extrapolation (SC9.12.2)","s9-u4-cr-mitosis-meiosis":"state the taught mitosis and meiosis outcomes, reasons and roles (SC9.10.5, SC9.10.6)","s9-u4-cr-shifts":"produce two of the unit's taught shifts in genetics with their consequences (SC9.11.4)","s9-u4-cr-trends":"state the described yeast trend and its taught two condition inference (SC9.12.4)","s9-u4-hgp-shift":"recognize the Human Genome Project's taught contribution (SC9.11.4)","s9-u4-mendel-shift":"recognize Mendel's taught shift among the unit's other shifts (SC9.11.4)","s9-u4-tech-example":"recall the strand's cell knowledge to technology example (SC9.11.2)","s9-u4-tech-medicine":"name the described process as genetic engineering (SC9.11.2)"};

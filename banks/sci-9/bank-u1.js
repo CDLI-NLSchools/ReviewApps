@@ -223,7 +223,9 @@ E("s9-u1-orbit-meaning", 1, ["SC9.1.1"], 1, "var", varset([
   }
 ]), ["Look for the force the guide names as the cause of orbits.", "Orbits result from gravitational forces."]);
 
-E("s9-u1-moon-motion", 1, ["SC9.1.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught Moon motion account (revolution plus Earth's rotation) recognized among explanations that fail on their face; fitting the three observations to that account is the unit's standard explanation, not a fresh analysis. Recognition test.
+// LEVELBASIS: s9-u1-moon-motion=fit the month's observations to the taught Moon revolution and Earth rotation account (SC9.1.1)
+E("s9-u1-moon-motion", 1, ["SC9.1.1"], 2, "var", varset([
   function () {
     return mcq("Over one month, an observer records the Moon rising later each night and changing shape in a repeating cycle, while the background stars stay in the same patterns. Which explanation fits all of these observations together?",
       "The Moon revolves around Earth while Earth rotates, so its position and lit face change night by night",
@@ -301,7 +303,9 @@ E("s9-u1-kepler-galileo", 1, ["SC9.1.2"], 2, "var", varset([
   }
 ]), ["One name belongs to orbit shape, the other to the telescope.", "Ellipses go with Kepler; Jupiter's moons go with Galileo."]);
 
-E("s9-u1-models-judgement", 1, ["SC9.1.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The response judged best is the course's standard evidence account (Jupiter's moons, the phases of Venus) recognized among the standard fallacies (long acceptance, first in print, drawable therefore equal). Recognition test.
+// LEVELBASIS: s9-u1-models-judgement=recognize the taught evidence criterion for judging the two models (SC9.1.2)
+E("s9-u1-models-judgement", 1, ["SC9.1.2"], 2, "var", varset([
   function () {
     return mcq("A student argues that the geocentric description should still be taught as equally supported because it can be drawn to match where planets appear in the sky. Which response best applies how scientific descriptions are judged?",
       "A description earns support by matching new and precise observations; telescopic evidence such as Jupiter's moons and the phases of Venus fits the Sun-centred description and strains the Earth-centred one",
@@ -372,7 +376,9 @@ E("s9-u1-comet-tail", 1, ["SC9.1.3"], 2, "var", varset([
   }
 ]), ["The tail appears with closeness to the Sun. What does the Sun do to ice?", "Dirty snowball plus heat: material leaves the comet."]);
 
-E("s9-u1-small-bodies", 1, ["SC9.1.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two identifications, each made by matching described features to the taught location based definitions (meteor in the atmosphere, asteroid in orbit); the definitions are applied to described cases, not assembled into a path. Level 2 boundary.
+// LEVELBASIS: s9-u1-small-bodies=apply the taught location definitions to identify a meteor and an asteroid (SC9.1.3)
+E("s9-u1-small-bodies", 1, ["SC9.1.3"], 2, "var", varset([
   function () {
     return mcq("A bright streak flashes across the sky and burns out, while on the same night a telescope shows a rocky body orbiting between Mars and Jupiter. Which identification is correct?",
       "The streak is a meteor: a meteoroid burning in the atmosphere; the orbiting body is an asteroid",
@@ -382,7 +388,9 @@ E("s9-u1-small-bodies", 1, ["SC9.1.3"], 3, "var", varset([
   }
 ]), ["Sort by location: in space, in the atmosphere, on the ground, or in the belt.", "A streak in the sky is the atmosphere stage of the sequence."]);
 
-E("s9-u1-comet-period", 1, ["SC9.1.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught periodicity definition and the short and long split are applied to the two given intervals; the distractors are a wrong definition and the human lifetime misconception. Level 2 boundary.
+// LEVELBASIS: s9-u1-comet-period=apply the taught periodicity categories to two given return intervals (SC9.1.3)
+E("s9-u1-comet-period", 1, ["SC9.1.3"], 2, "var", varset([
   function () {
     return mcq("Halley's Comet returns about every 76 years and its return was the first to be predicted, while another comet is not expected back for thousands of years. Which statement correctly uses periodicity for these comets?",
       "Halley's is a short period comet and the other is a long period comet; periodicity is the regular interval between a comet's returns",
@@ -434,7 +442,9 @@ E("s9-u1-aurora", 1, ["SC9.1.4"], 2, "var", varset([
   }
 ]), ["The lights are high, polar and linked to solar activity.", "Charged particles plus upper atmosphere gases, near the poles."]);
 
-E("s9-u1-comms-effect", 1, ["SC9.1.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The correct evaluation is the taught solar activity account in full (radio, satellites, auroras); the distractors are partial or inverted versions of it. Recognition test.
+// LEVELBASIS: s9-u1-comms-effect=recognize the taught account of solar activity effects on Earth systems (SC9.1.4)
+E("s9-u1-comms-effect", 1, ["SC9.1.4"], 2, "var", varset([
   function () {
     return mcq("A period of intense sunspot and flare activity is followed by radio interference, satellite problems and a bright aurora. A student claims the events must be coincidence because the Sun is too far away to affect technology. Which evaluation is correct?",
       "The claim is wrong: solar activity affects Earth systems, disturbing radio communications and satellites and driving auroras, as the guide describes",
@@ -473,7 +483,9 @@ E("s9-u1-oscillating", 1, ["SC9.1.5"], 2, "var", varset([
   }
 ]), ["Both agree on the past. The difference is the future.", "Cycles of expansion and contraction are the oscillating idea."]);
 
-E("s9-u1-expansion-evidence", 1, ["SC9.1.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The balloon model's strengths and limits are the unit's canonical model critique, taught as a set piece and recognized here among versions that overstate or invert it. Recognition test.
+// LEVELBASIS: s9-u1-expansion-evidence=recognize the taught critique of the balloon expansion model (SC9.1.5)
+E("s9-u1-expansion-evidence", 1, ["SC9.1.5"], 2, "var", varset([
   function () {
     return mcq("A teacher inflates a balloon dotted with marker spots and asks what the model shows and where it misleads. Which answer is best?",
       "It shows galaxies (the spots) moving apart as the universe expands; it misleads if students think the universe expands into the room around the balloon, since the model only represents the surface",
@@ -522,7 +534,9 @@ E("s9-u1-nebular-evidence", 1, ["SC9.1.6"], 2, "var", varset([
   }
 ]), ["A flattened spinning disc leaves a fingerprint on the finished system. What is it?", "Same direction, same plane: the disc's signature."]);
 
-E("s9-u1-theories-change", 1, ["SC9.1.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key restates the taught principle that theories are reworked or abandoned against evidence, recognized among absolutist or cynical alternatives. Recognition test.
+// LEVELBASIS: s9-u1-theories-change=recognize the taught principle that theories change against evidence (SC9.1.6)
+E("s9-u1-theories-change", 1, ["SC9.1.6"], 2, "var", varset([
   function () {
     return mcq("The Stellar Collision Theory was once seriously considered and is now set aside in favour of the Nebular Hypothesis. Which statement best explains what that change shows about scientific theories?",
       "Theories are reworked or abandoned when new observations cannot be fitted into them, and kept while they explain the evidence well",
@@ -552,7 +566,9 @@ E("s9-u1-galaxy-types", 1, ["SC9.1.7"], 1, "var", varset([
   }
 ]), ["The Milky Way is the named example. Which type is it?", "Arms mean spiral; a smooth oval means elliptical."]);
 
-E("s9-u1-quasar", 1, ["SC9.1.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem itself states the quasar signature (tiny central region outshining its galaxy), so the table adds nothing to read; the student recognizes the taught signature and the distractors contradict it on their face. Recognition test.
+// LEVELBASIS: s9-u1-quasar=recognize the taught quasar signature in a stated table entry (SC9.1.7)
+E("s9-u1-quasar", 1, ["SC9.1.7"], 2, "var", varset([
   function () {
     var q = mcq("The table lists objects by relative size and energy output. One entry is galaxy sized in its surroundings yet outshines its whole galaxy from a tiny central region. Which component of the universe fits that entry, and why?",
       "A quasar: an extremely bright, distant object powered by a supermassive black hole at a galaxy's centre",
@@ -564,7 +580,9 @@ E("s9-u1-quasar", 1, ["SC9.1.7"], 3, "var", varset([
   }
 ]), ["Small region, galaxy beating output: no ordinary star does that.", "The energy source named for quasars is a supermassive black hole."]);
 
-E("s9-u1-star-life", 1, ["SC9.1.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught mass to fate mapping is applied once to each of two stars; the reversed option is the mapping misapplied, and the other two deny the mapping outright. Level 2 boundary.
+// LEVELBASIS: s9-u1-star-life=apply the taught mass to life and fate mapping to two stars (SC9.1.7)
+E("s9-u1-star-life", 1, ["SC9.1.7"], 2, "var", varset([
   function () {
     return mcq("Star A has many times the Sun's mass and burns through its fuel quickly. Star B has less mass than the Sun and burns its fuel very slowly. Which futures fit the two stars?",
       "A ends in a supernova and may leave a black hole; B lives for billions of years and ends quietly as a white dwarf",
@@ -626,7 +644,9 @@ E("s9-u1-telescope-science", 1, ["SC9.2.2"], 1, "var", varset([
   }
 ]), ["Name the science first: this instrument is about light.", "Mirrors and lenses both work on light."]);
 
-E("s9-u1-propulsion-science", 1, ["SC9.2.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the guide's own example of disciplines combining (chemistry supplies the reaction, physics the thrust), recognized among options that swap or invent the disciplines' roles. Recognition test.
+// LEVELBASIS: s9-u1-propulsion-science=recognize the guide's disciplines-combining account of rocket propulsion (SC9.2.2)
+E("s9-u1-propulsion-science", 1, ["SC9.2.2"], 2, "var", varset([
   function () {
     return mcq("A rocket rises because hot gases are expelled downward at high speed. Which statement best describes the science underlying rocket propulsion, drawing on the disciplines the guide names?",
       "Chemistry supplies the energetic reaction that produces the gas, and physics (forces) explains the thrust that pushes the rocket opposite to the exhaust",
@@ -717,7 +737,9 @@ E("s9-u1-cr-evidence", 1, ["SC9.2.5"], 2, "var", varset([
   }
 ]), ["Tell the episode in order, then state the general lesson it teaches.", "Old image, better image, changed conclusion: then generalise."]);
 
-E("s9-u1-distance-chart-figure", 1, ["SC9.2.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem states all three distances in words, so the chart carries nothing the stem has not given; the correct evaluation is the taught unit fits the scale account, and the distractors are false claims about the units or the star's distance. Recognition test.
+// LEVELBASIS: s9-u1-distance-chart-figure=recognize the taught unit fits the scale account against a stated conclusion (SC9.2.6)
+E("s9-u1-distance-chart-figure", 1, ["SC9.2.6"], 2, "var", varset([
   function () {
     var q = mcq("The chart places three distances on a common scale: Earth to the Moon (a small fraction of an AU), Earth to the Sun (1 AU), and Earth to the nearest star beyond the Sun (about 4.2 light years, roughly 270,000 AU). A student concludes that light years are only needed for science fiction, since AU worked for the first two distances. Which evaluation is correct?",
       "The conclusion fails at the third distance: expressing star distances in AU needs numbers in the hundreds of thousands, which is why the light year, the distance light travels in one year, is the practical unit beyond the solar system",
@@ -806,6 +828,8 @@ E("s9-u1-stakeholder", 1, ["SC9.2.8"], 2, "var", varset([
   }
 ]), ["A defended position needs the whole ledger, not one line of it.", "Benefits, consequences, risks and costs: count how many each speaker uses."]);
 
+// Level 3 audit Nov 30, 2026: Held at Level 3. The verdict is open: either decision earns full marks if the weighing is done, and the rubric requires at least two benefits, a risk and the cost to be weighed against each other before a position is stated. No option list and no taught conclusion to recognize; the student must assemble the considerations and commit. Judgement test.
+// LEVELBASIS: s9-u1-cr-space-decision=weigh benefits, risks and cost into a defended funding decision (SC9.2.8)
 E("s9-u1-cr-space-decision", 1, ["SC9.2.8"], 3, "var", varset([
   function () {
     return textq("Canada must decide whether to renew its partnership funding for an international space station programme. Defend a position on whether Canada should renew the funding. Your answer must weigh at least two benefits, at least one negative consequence or risk, and the cost, and must state a clear decision. (4 marks)",
@@ -869,7 +893,9 @@ E("s9-u1-data-format", 1, ["SC9.3.3"], 1, "var", varset([
   }
 ]), ["The task is comparison. Which format puts values side by side?", "Rows for planets, columns for measures: a table."]);
 
-E("s9-u1-planet-data-gen", 1, ["SC9.3.3"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. The stem names both moves (reorder by distance; state the largest), and each is finished by one direct comparison of the printed values; no procedure beyond reading the table is carried out.
+// LEVELBASIS: s9-u1-planet-data-gen=read off a sort order and a largest value from printed table values (SC9.3.3)
+E("s9-u1-planet-data-gen", 1, ["SC9.3.3"], 1, "gen", function () {
   var rows = [
     { p: "Planet R", dist: 0.7, diam: 12100 },
     { p: "Planet S", dist: 9.6, diam: 120500 },
@@ -906,7 +932,9 @@ E("s9-u1-prototype", 1, ["SC9.3.4"], 1, "var", varset([
   }
 ]), ["Sort the judgements into the three named criteria.", "Function, reliability, materials: find one of each."]);
 
-E("s9-u1-design-judge", 1, ["SC9.3.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem hands over the mission's priority (a failed landing is intolerable, a jammed arm is not), which settles the weighing; the delivered work is applying that stated criterion to the two test records. Level 2 boundary.
+// LEVELBASIS: s9-u1-design-judge=apply a stated mission priority to two designs' test records (SC9.3.4)
+E("s9-u1-design-judge", 1, ["SC9.3.4"], 2, "var", varset([
   function () {
     return mcq("Two probe lander designs are tested. Design A lands successfully in 9 of 10 drops but its sample arm jams in cold tests. Design B lands in 6 of 10 drops and its arm works in all conditions. A mission can tolerate a jammed arm (samples are a bonus) but not a failed landing. Which evaluation and choice is best supported?",
       "Choose A: landing is the mission critical function, A is far more reliable at it, and the arm weakness should be recorded and improved in the next prototype round",
@@ -959,6 +987,8 @@ E("s9-u1-plan-steps", 1, ["SC9.3.7"], 2, "var", varset([
   }
 ]), ["A developed plan answers how much, in what, maintained how, checked by whom.", "Look for quantity, containers, upkeep and responsibility together."]);
 
+// Level 3 audit Nov 30, 2026: Held at Level 3. The brief's constraints (a 14 Earth day night, no sunlight, deep cold) admit no rehearsed answer: the student must generate two genuinely different solutions, select one with a reason, and develop a workable plan for it. Path and constraint tests.
+// LEVELBASIS: s9-u1-cr-design-mission=generate and select between alternative designs under stated constraints, then plan (SC9.3.7)
 E("s9-u1-cr-design-mission", 1, ["SC9.3.7"], 3, "var", varset([
   function () {
     return textq("A design brief: a small uncrewed lander must survive one night on the Moon, where the night lasts about 14 Earth days, temperatures fall far below freezing, and no sunlight reaches solar panels during the night. Propose two alternative solutions for keeping the lander's instruments warm and powered through the night, select one, and develop a plan for the selected solution. (4 marks)",
@@ -1040,7 +1070,9 @@ E("s9-u1-theory-evidence-match", 1, ["SC9.1.5"], 2, "var", varset([
    3 (4 marks, Level 3). SME-flagged for the
    specialist pass. */
 
-E("s9-u1-cr-model-evidence", 1, ["SC9.1.1", "SC9.1.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Four cued one mark explanations, each producing the unit's canonical evidence account (Venus phases and size, Jupiter's moons or retrograde motion or parallax, apparent motion as Earth's rotation) for a named observation. Recognition test, written form.
+// LEVELBASIS: s9-u1-cr-model-evidence=produce the canonical evidence explanations for the two models (SC9.1.1, SC9.1.2)
+E("s9-u1-cr-model-evidence", 1, ["SC9.1.1", "SC9.1.2"], 2, "var", varset([
   function () {
     return textq("Two observations are used to judge the geocentric (Earth centred) and heliocentric (Sun centred) accounts of the solar system. Observation 1: through a telescope, Venus is seen to go through a full set of phases, from a thin crescent to a full disc, and it looks much larger when it is a crescent. Observation 2: over several months, Mars moves eastward against the stars, then appears to loop westward for a few weeks, then resumes its eastward motion. (a) Explain how observation 1 supports the heliocentric account. (1) (b) Explain how observation 2 supports the heliocentric account. (1) (c) Explain why the geocentric account struggles to explain observation 1 naturally. (1) (d) The westward loop of Mars is an apparent motion. State what is really happening to produce it. (1) (4 marks)",
       ["Venus shows a full set of phases and changes size because it orbits the Sun and is sometimes on the far side of the Sun and sometimes between Earth and the Sun", "Mars appears to loop because Earth, on its faster inner orbit, overtakes Mars, so the line of sight to Mars shifts backward against the stars", "in the geocentric account Venus stays between Earth and the Sun, so it could never show a full phase or the observed size change", "the loop is apparent motion: Mars keeps moving forward in its orbit the whole time, and only its direction as seen from the moving Earth changes"],
@@ -1067,7 +1099,9 @@ E("s9-u1-cr-model-evidence", 1, ["SC9.1.1", "SC9.1.2"], 3, "var", varset([
   }
 ]), ["Give each observation its own explanation before judging the older account.", "Full phases and extra centres of motion are the hard cases for an Earth centred account."]);
 
-E("s9-u1-cr-nebular", 1, ["SC9.1.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two cued one mark explanations of the canonical theory comparison: the disc inheritance account for the Nebular Hypothesis and the chance encounter's lack of one for the Stellar Collision Theory. Recognition test, written form.
+// LEVELBASIS: s9-u1-cr-nebular=produce the canonical Nebular against Collision explanations for an observation (SC9.1.6)
+E("s9-u1-cr-nebular", 1, ["SC9.1.6"], 2, "var", varset([
   function () {
     return textq("Observation: all eight planets revolve around the Sun in the same direction, and their orbits lie in nearly the same flat plane. (a) Explain how the Nebular Hypothesis accounts for this observation. (1) (b) Explain why the Stellar Collision Theory accounts for it poorly, or state what it would predict instead. (1) (2 marks)",
       ["the planets formed from one rotating cloud that flattened into a disc, so they inherited the disc's single direction of spin and its flat shape", "a chance near collision with a passing star would scatter material in no single ordered pattern, so planets in assorted directions and tilted planes would be expected instead"],
@@ -1094,7 +1128,9 @@ E("s9-u1-cr-nebular", 1, ["SC9.1.6"], 3, "var", varset([
   }
 ]), ["One cloud explains an orderly system; a chance encounter must explain the same order.", "Ask of the collision account: what pattern would it actually leave behind?"]);
 
-E("s9-u1-cr-expansion-evidence", 1, ["SC9.1.5", "SC9.1.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Four cued parts (state redshift, state what it shows, explain the Big Bang support, state a component's place) run the taught expansion account in order; two parts are recall and none requires a path to be assembled. Negative test.
+// LEVELBASIS: s9-u1-cr-expansion-evidence=run the taught redshift and expansion account in cued parts (SC9.1.5, SC9.1.7)
+E("s9-u1-cr-expansion-evidence", 1, ["SC9.1.5", "SC9.1.7"], 2, "var", varset([
   function () {
     return textq("Astronomers find that light from a very distant galaxy is redshifted, and a school text mentions the Orion Nebula as an example of a component of the universe. (a) State what redshift is. (1) (b) State what the redshift of the distant galaxy shows about that galaxy's motion relative to Earth. (1) (c) Explain how redshifted light from distant galaxies supports the Big Bang picture of a hot, dense beginning. (1) (d) State what a nebula is and its place in the scale of the universe. (1) (4 marks)",
       ["redshift is the stretching of light from an object moving away, shifting its light toward the red end of the spectrum", "the galaxy is moving away from Earth, and distant galaxies in general are receding from one another", "if galaxies are moving apart now, they were closer together in the past, which fits a universe that began as a hot, dense mass about 13.7 billion years ago and has expanded since", "a nebula is a cloud of dust, hydrogen gas and plasma from which stars form; it sits inside a galaxy and is far smaller than a galaxy, let alone the universe of billions of galaxies"],

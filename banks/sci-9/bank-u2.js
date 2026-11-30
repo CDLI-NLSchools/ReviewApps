@@ -311,7 +311,9 @@ E("s9-u2-counts-gen", 2, ["SC9.4.2"], 2, "gen", function () {
     "In a neutral atom the electrons balance the protons, and the atomic number gives the proton count, so there are " + e.z + " electrons. The mass number plays no part in the electron count of a neutral atom.", {});
 }, ["Atomic number is the proton count; mass number is protons plus neutrons.", "A neutral atom has equal protons and electrons."]);
 
-E("s9-u2-atom-figure", 2, ["SC9.4.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. One recalled fact (almost all mass sits in the nucleus) plus locating the central cluster in the canonical atom diagram finishes the item; the stem names the property and the figure is the standard drawing. Level 1 boundary.
+// LEVELBASIS: s9-u2-atom-figure=locate the nucleus in the standard atom diagram from the mass cue (SC9.4.2)
+E("s9-u2-atom-figure", 2, ["SC9.4.2"], 1, "var", varset([
   function () {
     var q = mcq("In the atom diagram, which letter marks the part of the atom where almost all of the atom's mass is concentrated?",
       "B",
@@ -323,7 +325,9 @@ E("s9-u2-atom-figure", 2, ["SC9.4.2"], 3, "var", varset([
   }
 ]), ["Mass lives with the protons and neutrons. Where are they drawn?", "The centre of the diagram is the key region."]);
 
-E("s9-u2-cr-atom-model", 2, ["SC9.4.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught Bohr-Rutherford construction run once: neutrons from mass number minus atomic number, electrons filled 2, 8, 1, charges and locations stated. Level 2 boundary.
+// LEVELBASIS: s9-u2-cr-atom-model=construct the taught Bohr-Rutherford model of a sodium atom (SC9.4.2)
+E("s9-u2-cr-atom-model", 2, ["SC9.4.2"], 2, "var", varset([
   function () {
     return textq("Draw or describe a Bohr-Rutherford style model of a sodium atom (atomic number 11, mass number 23), and label the number of protons, neutrons and electrons and where each is found. (3 marks)",
       ["nucleus contains 11 protons and 12 neutrons, found by 23 minus 11", "11 electrons arranged 2 in the first energy level, 8 in the second and 1 in the third", "electrons sit in energy levels around the nucleus, not inside it"],
@@ -449,7 +453,9 @@ E("s9-u2-metalloid", 2, ["SC9.4.4"], 2, "var", varset([
   }
 ]), ["One property points each way. Which group is defined by that mix?", "Shine alone does not settle the classification."]);
 
-E("s9-u2-family-props", 2, ["SC9.4.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Three signature properties (soft, violent with water, one valence electron) are matched to the taught family signatures; classification from stated properties is the unit's routine task. Level 2 boundary.
+// LEVELBASIS: s9-u2-family-props=classify an element into its family from its signature properties (SC9.4.4)
+E("s9-u2-family-props", 2, ["SC9.4.4"], 2, "var", varset([
   function () {
     return mcq("A newly tested element is soft enough to cut with a knife, reacts violently with water, and has one electron in its outer energy level. Which family does it most likely belong to?",
       "The alkali metals",
@@ -498,7 +504,9 @@ E("s9-u2-noble-full", 2, ["SC9.4.5"], 2, "var", varset([
   }
 ]), ["Stability is the key word: what arrangement is stable?", "Reactions are about electrons, not about neutrons."]);
 
-E("s9-u2-same-family-why", 2, ["SC9.4.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught valence account of family behaviour, recognized among a period claim, a mass claim and a false diagram claim. Recognition test.
+// LEVELBASIS: s9-u2-same-family-why=recognize the taught valence explanation of family behaviour (SC9.4.5)
+E("s9-u2-same-family-why", 2, ["SC9.4.5"], 2, "var", varset([
   function () {
     return mcq("Sodium and potassium behave very similarly in reactions, while sodium and magnesium behave quite differently. What explains this pattern?",
       "Sodium and potassium are in the same family and share the same number of valence electrons, while magnesium has a different number",
@@ -508,7 +516,9 @@ E("s9-u2-same-family-why", 2, ["SC9.4.5"], 3, "var", varset([
   }
 ]), ["Reactions are run by the outer level. Count valence electrons.", "Same column on the table means same outer arrangement."]);
 
-E("s9-u2-energy-level-def", 2, ["SC9.4.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. The item is finished by reproducing one taught definition (the valence level is the outermost level holding electrons) against corrupted versions; no case is applied and no procedure is carried out. Level 1 boundary.
+// LEVELBASIS: s9-u2-energy-level-def=reproduce the valence energy level definition (SC9.4.5)
+E("s9-u2-energy-level-def", 2, ["SC9.4.5"], 1, "var", varset([
   function () {
     return mcq("Which statement correctly uses the terms energy level and valence?",
       "The valence energy level is the outermost level holding electrons, and its electrons are the valence electrons",
@@ -558,7 +568,9 @@ E("s9-u2-compound-name-gen", 2, ["SC9.4.6"], 2, "gen", function () {
   return mcq(c.q, c.k, c.w, c.s, {});
 }, ["Ionic names take no prefixes; molecular names prefix the counts.", "The -ide ending belongs on the second element."]);
 
-E("s9-u2-recognize-names", 2, ["SC9.4.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. The stem asks which pairing belongs to the guide's named recognition set, and the solution confirms the set is named in the guide; set membership is recalled, nothing is applied. Level 1 boundary.
+// LEVELBASIS: s9-u2-recognize-names=recall membership of the guide's recognition set of names and formulas (SC9.4.6)
+E("s9-u2-recognize-names", 2, ["SC9.4.6"], 1, "var", varset([
   function () {
     return mcq("Which name and formula pairing is one of the set this course expects you to recognize on sight?",
       "Sodium hydroxide, NaOH",
@@ -601,7 +613,9 @@ E("s9-u2-evidence-change", 2, ["SC9.4.7"], 2, "var", varset([
   }
 ]), ["Count the signs from the evidence list the course uses.", "Cloudiness here is a new solid, not just mixing."]);
 
-E("s9-u2-new-substance", 2, ["SC9.4.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. The deciding difference (a new substance forms) is the verbatim taught definition, chosen against the standard wrong criteria (heat, reversibility, state change); one recalled criterion decides every deal. Level 1 boundary.
+// LEVELBASIS: s9-u2-new-substance=reproduce the new substance criterion for a chemical change (SC9.4.7)
+E("s9-u2-new-substance", 2, ["SC9.4.7"], 1, "var", varset([
   function () {
     return mcq("What is the deciding difference between a chemical change and a physical change?",
       "A chemical change produces one or more new substances; a physical change does not",
@@ -645,7 +659,9 @@ E("s9-u2-particle-view", 2, ["SC9.5.1"], 2, "var", varset([
   }
 ]), ["Look at spacing and order in each panel, not particle size.", "The particles are identical in all three panels by design."]);
 
-E("s9-u2-earlier-ideas", 2, ["SC9.5.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The contrast asked for is the unit's taught nature of science account (reasoning alone against experimental evidence), recognized among inverted or absurd versions. Recognition test.
+// LEVELBASIS: s9-u2-earlier-ideas=recognize the taught evidence contrast between Greek and modern views of matter (SC9.5.1)
+E("s9-u2-earlier-ideas", 2, ["SC9.5.1"], 2, "var", varset([
   function () {
     return mcq("How does the early Greek idea of matter differ most importantly from the modern view?",
       "The Greek four-element idea (earth, air, fire and water) rested on reasoning alone, while the modern view rests on experimental evidence",
@@ -701,7 +717,9 @@ E("s9-u2-scientist-match", 2, ["SC9.5.3"], 2, "var", varset([
   }
 ]), ["Match each name to the model the course attaches to it.", "The nucleus belongs to one scientist on this list."]);
 
-E("s9-u2-model-change-why", 2, ["SC9.5.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key restates the taught account that models change when evidence outruns them, applied to the named Dalton to Bohr sequence; the distractors deny it outright. Recognition test.
+// LEVELBASIS: s9-u2-model-change-why=recognize the taught evidence account of why atomic models changed (SC9.5.3)
+E("s9-u2-model-change-why", 2, ["SC9.5.3"], 2, "var", varset([
   function () {
     return mcq("Why did the atomic model keep changing between Dalton's time and Bohr's?",
       "Each new model was forced by new experimental evidence that the previous model could not explain",
@@ -743,7 +761,9 @@ E("s9-u2-foil-inference", 2, ["SC9.5.4"], 2, "var", varset([
   }
 ]), ["Compare the toolkits, not the curiosity, of the two scientists.", "New instruments are what opened the atom's interior to testing."]);
 
-E("s9-u2-cr-gold-foil", 2, ["SC9.5.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem scaffolds the three parts (prediction, observation, conclusion) of the canonical gold foil account, which the student reproduces in writing. Recognition test, written form.
+// LEVELBASIS: s9-u2-cr-gold-foil=produce the canonical gold foil prediction, observation and conclusion account (SC9.5.4)
+E("s9-u2-cr-gold-foil", 2, ["SC9.5.4"], 2, "var", varset([
   function () {
     return textq("Describe Rutherford's gold foil experiment and explain how its results tested Thomson's model. Your answer should state what Thomson's model predicted, what was actually observed, and what Rutherford concluded. (3 marks)",
       ["alpha particles were fired at thin gold foil and most passed straight through while a few deflected sharply or bounced back", "Thomson's spread-out positive charge predicted only slight deflections, so the bounce-backs contradicted his model", "Rutherford concluded the atom is mostly empty space with mass and positive charge concentrated in a tiny nucleus"],
@@ -811,7 +831,9 @@ E("s9-u2-mendeleev", 2, ["SC9.5.7"], 2, "var", varset([
   }
 ]), ["Two contributions: an ordering, and a bold use of empty spaces.", "The gaps were predictions, not mistakes."]);
 
-E("s9-u2-gaps", 2, ["SC9.5.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught prediction and confirmation account of Mendeleev's gaps, recognized among order, completeness and mass claims. Recognition test.
+// LEVELBASIS: s9-u2-gaps=recognize the taught prediction account of Mendeleev's gaps (SC9.5.7)
+E("s9-u2-gaps", 2, ["SC9.5.7"], 2, "var", varset([
   function () {
     return mcq("Why did the elements discovered after Mendeleev's death strengthen confidence in his table?",
       "They were found with properties close to the ones his gaps had predicted for them",
@@ -853,7 +875,9 @@ E("s9-u2-household-chem", 2, ["SC9.5.8"], 2, "var", varset([
   }
 ]), ["A new gas forming is a chemical change with a safety consequence.", "The hazard, not the cleaning power, is the point of the warning."]);
 
-E("s9-u2-cr-commercial-material", 2, ["SC9.5.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The student assembles the strand's taught STSE pattern (named material, the need it serves, the chemistry behind it, one managed risk) around a material of their own choosing; the pattern is rehearsed and only the example varies. Level 2 boundary.
+// LEVELBASIS: s9-u2-cr-commercial-material=apply the taught need, chemistry and risk pattern to a chosen commercial material (SC9.5.8)
+E("s9-u2-cr-commercial-material", 2, ["SC9.5.8"], 2, "var", varset([
   function () {
     return textq("Choose one commercial material that exists because of chemistry knowledge (for example a medicine, a fertilizer, a plastic or a cleaning product). Explain what need it serves, what chemical knowledge made it possible, and one disadvantage or risk that must be managed. (3 marks)",
       ["a named commercial material clearly developed through chemistry, such as a medicine, fertilizer, plastic or cleaning product", "the need it serves and the chemical knowledge behind it are both explained", "a genuine disadvantage or risk is identified, such as persistence in the environment, toxicity or a dangerous reaction"],
@@ -875,7 +899,9 @@ E("s9-u2-need-drives", 2, ["SC9.5.9"], 2, "var", varset([
   }
 ]), ["Trace the chain: need first, then research, then product.", "The plant supplied the chemical; the need supplied the reason."]);
 
-E("s9-u2-plastics-need", 2, ["SC9.5.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the strand's core STSE pattern (society's need met by chemistry) recognized among versions that deny the need or the chemistry. Recognition test.
+// LEVELBASIS: s9-u2-plastics-need=recognize the taught need meeting chemistry account of plastics (SC9.5.9)
+E("s9-u2-plastics-need", 2, ["SC9.5.9"], 2, "var", varset([
   function () {
     return mcq("Plastics were developed and spread rapidly during the twentieth century. Which explanation best fits the STSE pattern in this unit?",
       "Society needed cheap, light, mouldable materials for countless products, and chemistry supplied them from petroleum",
@@ -908,7 +934,9 @@ E("s9-u2-design-impact", 2, ["SC9.5.10"], 2, "var", varset([
   }
 ]), ["Find the single feature that produces both effects.", "Analysis connects design to impact, not just opinion to product."]);
 
-E("s9-u2-function-basis", 2, ["SC9.5.10"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the one option resting on an atomic property; the distractors rest on the case, the battery and the room, and eliminate themselves. Shortcut test.
+// LEVELBASIS: s9-u2-function-basis=identify the atomic property basis of a device's functioning (SC9.5.10)
+E("s9-u2-function-basis", 2, ["SC9.5.10"], 2, "var", varset([
   function () {
     return mcq("A smoke detector uses a tiny amount of a radioactive element whose particles ionize air inside a chamber. Which basis of its functioning is being described?",
       "Its operation rests on a property of an element's atoms, applied to a daily-life safety task",
@@ -931,7 +959,9 @@ E("s9-u2-decision-balance", 2, ["SC9.5.11"], 2, "var", varset([
   }
 ]), ["Informed means evidence weighed on several sides.", "One factor alone, whether price or novelty, is not a weighing."]);
 
-E("s9-u2-plastics-tradeoff", 2, ["SC9.5.11"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The balanced option restates the section's taught trade-off (benefits held against persistence and petroleum source) among absolutist versions that deny one side. Recognition test.
+// LEVELBASIS: s9-u2-plastics-tradeoff=recognize the taught balanced trade-off judgement on plastics (SC9.5.11)
+E("s9-u2-plastics-tradeoff", 2, ["SC9.5.11"], 2, "var", varset([
   function () {
     return mcq("Which statement about plastics best models a balanced STSE judgement?",
       "Plastics give light, durable, inexpensive products and medical and food-safety benefits, while their persistence as waste and their petroleum source are real costs that decisions must manage",
@@ -941,6 +971,8 @@ E("s9-u2-plastics-tradeoff", 2, ["SC9.5.11"], 3, "var", varset([
   }
 ]), ["Look for the option that keeps advantages and disadvantages together.", "Entirely good or entirely bad is a slogan, not a judgement."]);
 
+// Level 3 audit Nov 30, 2026: Held at Level 3. Both options' facts are given, neither dominates, and the rubric credits the weighing itself: environmental and social advantages of both, a defended recommendation, and a stated condition that could reverse it. The verdict is the student's own. Judgement test.
+// LEVELBASIS: s9-u2-cr-materials-decision=weigh two container options on environmental and social criteria into a defended recommendation (SC9.5.11)
 E("s9-u2-cr-materials-decision", 2, ["SC9.5.11"], 3, "var", varset([
   function () {
     return textq("A school canteen is replacing single-use drink containers. Option 1 is a plastic bottle: light, cheap and shatterproof, but made from petroleum and often thrown away. Option 2 is an aluminum can: heavier to ship and costlier, but widely recycled and often made partly from recycled metal. Make a recommendation for the canteen, weighing environmental and social advantages and disadvantages of both options, and state one condition that could change your recommendation. (4 marks)",
@@ -1112,7 +1144,9 @@ E("s9-u2-valence-trend", 2, ["SC9.6.7"], 2, "var", varset([
   }
 ]), ["Valence count is the variable; properties are what it drives.", "Repeating patterns are the heart of the word periodic."]);
 
-E("s9-u2-cr-trends", 2, ["SC9.6.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The relationship to state is the section's canonical valence account, read off its four standard exemplars (1, 2, 7 and 8 valence electrons), and the prediction is one application of it to potassium, sodium's family mate. Level 2 boundary.
+// LEVELBASIS: s9-u2-cr-trends=state the taught valence and reactivity relationship and apply it to potassium (SC9.6.7)
+E("s9-u2-cr-trends", 2, ["SC9.6.7"], 2, "var", varset([
   function () {
     return textq("Sodium (1 valence electron) reacts violently with water. Magnesium (2 valence electrons), in the same period, reacts slowly. Chlorine (7 valence electrons) is a very reactive non-metal, and argon (8 valence electrons, a full outer level) does not react at all. Explain the relationship between valence electrons and reactivity that these four elements illustrate, and use it to predict how potassium (1 valence electron, next period) will react with water. (3 marks)",
       ["reactivity is linked to the valence arrangement, with atoms having one or seven valence electrons being highly reactive", "a full outer level of eight valence electrons gives stability and no reactivity, as argon shows", "potassium is predicted to react violently with water like sodium because it shares the one valence electron arrangement in the same family"],
@@ -1352,7 +1386,9 @@ E("s9-u2-periodic-evidence", 2, ["SC9.5.7"], 2, "var", varset([
    3 (4 marks, Level 3). SME-flagged for the
    specialist pass. */
 
-E("s9-u2-cr-change-evidence", 2, ["SC9.4.6", "SC9.4.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Three cued classifications, each the taught new substance test applied once with its deciding evidence, plus one cued atom count from a printed formula. Negative test: every part is the taught test run once.
+// LEVELBASIS: s9-u2-cr-change-evidence=apply the taught new substance test to three described events (SC9.4.6, SC9.4.7)
+E("s9-u2-cr-change-evidence", 2, ["SC9.4.6", "SC9.4.7"], 2, "var", varset([
   function () {
     return textq("Three events are observed in a lab. Event 1: a magnesium ribbon is held in a flame. It burns with a bright white light and leaves a white ash, magnesium oxide, MgO. Event 2: a piece of dry ice left in a warm room gets smaller and smaller until it is gone, and no liquid is left behind. Event 3: iron nails left in a damp jar develop an orange brown coating that flakes off. (a) Classify event 1 as a physical or chemical change and give the evidence that decides it. (1) (b) Classify event 2 as a physical or chemical change and give the evidence that decides it. (1) (c) Classify event 3 as a physical or chemical change and give the evidence that decides it. (1) (d) State how many atoms of each element one unit of MgO contains. (1) (4 marks)",
       ["event 1 is a chemical change: a new substance, the white ash MgO, forms, and light and heat are given off", "event 2 is a physical change: solid carbon dioxide changes directly to carbon dioxide gas (sublimation), the same substance in a new state", "event 3 is a chemical change: rust is a new substance with different properties from iron, and the change cannot be undone by drying", "MgO contains 1 magnesium atom and 1 oxygen atom"],
