@@ -19,6 +19,15 @@
 // CRMARKS: u3-rad-to-deg=1
 // CRMARKS: u3-temp-model=3
 // CRMARKS: u3-tide-predict=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u3-periodic-or-sinusoidal=2
+// BIMODAL: u3-match-eq-graph=b
+// BIMODAL: u3-graph-full-equation=b
+// BIMODAL: u3-data-equation=b
+// BIMODAL: u3-characteristics-combo-cr=a
+// BIMODAL: u3-build-equation=b
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u3-periodic-or-sinusoidal=a
 /* ================= Unit 3: Sinusoidal Functions ================= */
 function radFrac(deg){var g=gcd2(deg,180);return [deg/g,180/g];}
 function radStr(n,d){if(n===0)return "0";if(d===1)return n===1?"\\pi":(n+"\\pi");if(n===1)return "\\frac{\\pi}{"+d+"}";return "\\frac{"+n+"\\pi}{"+d+"}";}
@@ -42,6 +51,7 @@ function sinS(a,trig,b,c,d){
   return "y = "+s;
 }
 function sinFn(a,trig,b,c,d){return function(x){var ang=b*(x-c)*Math.PI/180;return a*(trig==="sin"?Math.sin(ang):Math.cos(ang))+d;};}
+// LEVELBASIS: u3-deg-to-rad=one cued step
 E("u3-deg-to-rad",3,["7.1"],1,"gen",function(){
   var pool=[];for(var v=15;v<=345;v+=5){if(v!==180)pool.push(v);}
   var d,opts,tries=0;
@@ -55,6 +65,7 @@ E("u3-deg-to-rad",3,["7.1"],1,"gen",function(){
     "Multiply by \\(\\frac{\\pi}{180^\\circ}\\): \\("+d+"^\\circ \\times \\frac{\\pi}{180^\\circ} = "+radStr(f[0],f[1])+"\\) (the fraction \\(\\frac{"+d+"}{180}\\) reduces by "+gcd2(d,180)+").",
     {d:d});
 });
+// LEVELBASIS: u3-rad-to-deg=one cued step
 E("u3-rad-to-deg",3,["7.1"],1,"gen",function(){
   var pool5=[];for(var v=15;v<=345;v+=5){if(v!==180)pool5.push(v);}
   var d=pick(pool5),f=radFrac(d),pool,tries=0;
@@ -66,6 +77,7 @@ E("u3-rad-to-deg",3,["7.1"],1,"gen",function(){
     "Multiply by \\(\\frac{180^\\circ}{\\pi}\\): \\("+radStr(f[0],f[1])+" \\times \\frac{180^\\circ}{\\pi} = "+d+"^\\circ\\).",
     {d:d});
 });
+// LEVELBASIS: u3-decimal-convert=one cued step
 E("u3-decimal-convert",3,["7.1"],1,"gen",function(){
   if(Math.random()<0.5){
     var r=pick([0.2,0.3,0.5,0.7,0.8,0.9,1.1,1.2,1.4,1.6,1.9,2.2,2.4,2.7,2.9,3.3,3.6,3.9,4.2,4.5,4.8,5.1,5.5,5.9,6.1]);
@@ -82,6 +94,7 @@ E("u3-decimal-convert",3,["7.1"],1,"gen",function(){
     "Multiply by \\(\\frac{\\pi}{180^\\circ}\\): \\("+dg+" \\times \\frac{\\pi}{180} \\approx "+fmt(rad,3)+"\\), which rounds to <b>"+fmt(Math.round(rad*100)/100,2)+"</b> radians.",
     {dg:dg});
 });
+// LEVELBASIS: u3-graph-amplitude=direct recall
 E("u3-graph-amplitude",3,["7.2"],1,"gen",function(){
   var a=pick([2,3,4,5]),d=pick([-3,-2,-1,1,2,3,4]),trig=pick(["sin","cos"]),b=pick([1,2]);
   while(d===a||d===2*a)d=pick([-3,-2,-1,1,2,3,4]);
@@ -94,6 +107,7 @@ E("u3-graph-amplitude",3,["7.2"],1,"gen",function(){
   q.figure=plotSVG(fn,0,720,-(a+Math.abs(d)+2),a+Math.abs(d)+2,{gx:90,gy:1,labelX:true,labelY:true});
   return q;
 });
+// LEVELBASIS: u3-graph-period-midline=direct recall
 E("u3-graph-period-midline",3,["7.2"],1,"gen",function(){
   var feat=pick(["period","midline"]);
   var b=pick([1,2]),a=pick([2,3,4]),d=pick([-3,-2,-1,0,1,2,3]),trig=pick(["sin","cos"]);
@@ -115,6 +129,7 @@ E("u3-graph-period-midline",3,["7.2"],1,"gen",function(){
   q2.figure=plotSVG(fn,0,720,-(a+Math.abs(d)+2),a+Math.abs(d)+2,{gx:90,gy:1,labelX:true,labelY:true});
   return q2;
 });
+// LEVELBASIS: u3-graph-range=direct recall
 E("u3-graph-range",3,["7.2"],1,"gen",function(){
   var a=pick([2,3,4,5]),d=pick([-4,-3,-1,2,3,5]),trig=pick(["sin","cos"]),bb=pick([1,2]);
   var fn=sinFn(a,trig,bb,0,d),lo=d-a,hi=d+a;
@@ -129,6 +144,7 @@ E("u3-graph-range",3,["7.2"],1,"gen",function(){
   q.figure=plotSVG(fn,0,720,lo-2,hi+2,{gx:90,gy:1,labelX:true,labelY:true});
   return q;
 });
+// LEVELBASIS: u3-periodic-or-sinusoidal=recognition test
 E("u3-periodic-or-sinusoidal",3,["7.3"],1,"gen",function(){
   var fam=pick(["sinusoidal","triangle","square","parabola"]),fn,x1=pick([9,10,12]);
   if(fam==="sinusoidal"){var A1=pick([1.5,2,2.5]),W1=pick([1.2,1.6,2.1]),D1=pick([-0.5,0,0.8]);fn=function(x){return A1*Math.sin(W1*x)+D1;};}
@@ -146,6 +162,7 @@ E("u3-periodic-or-sinusoidal",3,["7.3"],1,"gen",function(){
   q.figure=plotSVG(fn,0,x1,-3,4,{gx:1,gy:1});
   return q;
 });
+// LEVELBASIS: u3-ferris-interpret=direct recall
 E("u3-ferris-interpret",3,["7.3"],1,"var",varset([
   function(){var fn=function(t){return 9-7*Math.cos(30*t*Math.PI/180);};
     var q=mcq("The graph shows the height of a rider on a Ferris wheel at a St. John's fair, in metres, over time in minutes. Riders board at the lowest point of the ride. What is the <b>boarding height</b>?",
@@ -165,6 +182,7 @@ E("u3-ferris-interpret",3,["7.3"],1,"var",varset([
       "The height oscillates evenly between 2 m and 18 m around the midline y = 10. Halfway between the top and bottom of the ride is the centre of the wheel, so the midline gives the axle height, 10 m.",{});
     q.figure=plotSVG(fn,0,10,0,20,{gx:1,gy:2,labelX:true,labelY:true});return q;}
 ]));
+// LEVELBASIS: u3-eq-amplitude-period=direct recall
 E("u3-eq-amplitude-period",3,["7.4"],1,"gen",function(){
   var feat=pick(["amplitude","period"]);
   var a=pick([2,3,4,5])*pick([1,-1]),b=pick([0.5,1,2,3]),c=pick([0,20,40]),d=pick([-3,-1,0,2]),trig=pick(["sin","cos"]),tries=0;
@@ -201,6 +219,7 @@ E("u3-eq-amplitude-period",3,["7.4"],1,"gen",function(){
     "The period is \\(\\frac{360^\\circ}{b} = \\frac{360^\\circ}{"+b+"} = "+per+"^\\circ\\). The coefficient \\(b = "+b+"\\) compresses or stretches the basic cycle; it is not the period itself.",
     {feat:feat,b:b,per:per});
 });
+// LEVELBASIS: u3-eq-range-midline=direct recall
 E("u3-eq-range-midline",3,["7.4"],1,"gen",function(){
   var feat=pick(["range","midline"]);
   var a=pick([2,3,4,5])*pick([1,-1]),d=pick([-4,-2,-1,1,3]),trig=pick(["sin","cos"]),tg=0;
@@ -218,6 +237,7 @@ E("u3-eq-range-midline",3,["7.4"],1,"gen",function(){
     "The amplitude is \\(|a| = "+Math.abs(a)+"\\), so the graph runs from \\(d - |a| = "+lo+"\\) up to \\(d + |a| = "+hi+"\\) around the midline \\(y = "+d+"\\). The interval that stops at the midline, and the one that forgets the vertical shift, are the traps.",
     {feat:feat,a:a,d:d});
 });
+// LEVELBASIS: u3-eq-phase-shift=direct recall
 E("u3-eq-phase-shift",3,["7.4"],1,"var",varset([
   function(){
   var c=pick([15,30,45,60,90])*pick([1,-1]),a=pick([1,2,3]),d=pick([-2,0,1]),trig=pick(["sin","cos"]);
@@ -244,6 +264,7 @@ E("u3-eq-phase-shift",3,["7.4"],1,"var",varset([
     return q;
   }
 ]));
+// LEVELBASIS: u3-match-eq-graph=indicator-named taught procedure
 E("u3-match-eq-graph",3,["7.5"],2,"gen",function(){
   var a=pick([2,3,4]),b=pick([1,2,3]),d=pick([-3,-2,-1,1,2,3]),trig=pick(["sin","cos"]);
   var fn=sinFn(a,trig,b,0,d);
@@ -256,6 +277,7 @@ E("u3-match-eq-graph",3,["7.5"],2,"gen",function(){
   q.figure=plotSVG(fn,0,720,-(a+Math.abs(d)+2),a+Math.abs(d)+2,{gx:90,gy:1,labelX:true,labelY:true});
   return q;
 });
+// LEVELBASIS: u3-build-equation=taught procedure, multi-step
 E("u3-build-equation",3,["7.5"],2,"gen",function(){
   var M=pick([6,8,9,10,12]),m=pick([-4,-2,-1,1,2]),P=pick([120,180,360,720]);
   while(((M+m)%2!==0)||m===0||(M-m)/2<1){M=pick([6,8,9,10,12]);m=pick([-4,-2,-1,1,2]);}
@@ -267,17 +289,19 @@ E("u3-build-equation",3,["7.5"],2,"gen",function(){
     {M:M,m:m,P:P});
   return q;
 });
-E("u3-graph-full-equation",3,["7.2","7.5"],3,"gen",function(){
+// LEVELBASIS: u3-graph-full-equation=taught procedure, multi-step
+E("u3-graph-full-equation",3,["7.2","7.5"],2,"gen",function(){
   var a=pick([2,3,4]),c=pick([30,45,60,90,120]),d=pick([-3,-2,-1,1,2,3]);
   var fn=sinFn(a,"sin",1,c,d);
-  var q=mcq("Which equation, in degrees, matches the graphed sinusoidal function?",
+  var q=mcq("The graph of a sinusoidal function is shown. Determine an equation, in degrees, for this function.",
     "\\("+sinS(a,"sin",1,c,d)+"\\)",
     ["\\("+sinS(a,"sin",1,-c,d)+"\\)","\\("+sinS(a,"cos",1,c,d)+"\\)","\\("+sinS(a,"sin",1,c,-d)+"\\)"],
-    "Extract all four values from the graph: the maximum "+(a+d)+" and minimum "+(d-a)+" give amplitude "+a+" and midline \\(y = "+d+"\\); one cycle spans 360°, so \\(b = 1\\); and the rising midline crossing is shifted "+c+"° right of the origin, so the phase shift is \\(c = "+c+"^\\circ\\) in a sine model. Only the correct option gets all four right.",
+    "Extract all four values from the graph: the maximum "+(a+d)+" and minimum "+(d-a)+" give amplitude "+a+" and midline \\(y = "+d+"\\); one cycle spans 360°, so \\(b = 1\\); and the rising midline crossing is shifted "+c+"° right of the origin, so the phase shift is \\(c = "+c+"^\\circ\\) in a sine model, so the equation is \\("+sinS(a,"sin",1,c,d)+"\\).",
     {a:a,c:c,d:d});
   q.figure=plotSVG(fn,0,720,-(a+Math.abs(d)+2),a+Math.abs(d)+2,{gx:30,gy:1,labelX:true,labelY:true,labelEvery:3});
   return q;
 });
+// LEVELBASIS: u3-data-fit-params=direct recall
 E("u3-data-fit-params",3,["7.6"],1,"gen",function(){
   var a=pick([1.5,2,2.5,3,3.5,4]),d=pick([2,3,4,5,6,8,10]),feat=pick(["amplitude","period"]);
   while(d===a||2*a===d)d=pick([2,3,4,5,6,8,10]);
@@ -295,6 +319,7 @@ E("u3-data-fit-params",3,["7.6"],1,"gen",function(){
     "The pattern high, mid, low, mid returns to its starting height at 12 h (high at 3 h repeats at 15 h), so one full cycle takes <b>12 h</b>. The 6 h figure is only the high-to-low half cycle.",
     {feat:feat,a:a,d:d}); q.figure=fig; return q;
 });
+// LEVELBASIS: u3-data-equation=taught procedure, multi-step
 E("u3-data-equation",3,["7.6"],2,"gen",function(){
   var a=pick([2,3,4]),d=pick([3,4,5,6,8,10]),b=pick([15,30]),fam=pick(["sin","cos"]);
   while(d===a)d=pick([3,4,5,6,8,10]);
@@ -312,7 +337,8 @@ E("u3-data-equation",3,["7.6"],2,"gen",function(){
     (fam==="sin"?"The depth starts at the midline value "+d+" and rises to "+(d+a)+", the sine pattern starting at its midline.":"The depth starts at its maximum "+(d+a)+" and falls, the cosine pattern starting at a peak.")+" The midline is "+d+", the amplitude is "+a+", and the cycle takes "+per+" h, so \\(b = \\frac{360}{"+per+"} = "+b+"\\) with the cycle measured in degrees. The model is \\("+eqFor(a,fam,b,d)+"\\).",
     {a:a,d:d,b:b,fam:fam}); q.figure=fig; return q;
 });
-E("u3-tide-predict",3,["7.7"],3,"gen",function(){
+// LEVELBASIS: u3-tide-predict=taught procedure, multi-step
+E("u3-tide-predict",3,["7.7"],2,"gen",function(){
   var H=pick([3.6,4.2,4.8,5.4]),L=pick([0.4,0.6,0.8,1.2]);
   var h1=pick([1,2,3]),off=pick([0,3,6,9]),cycles=pick([1,2]);
   var t=h1+6+12*cycles+off,ans=(off===0?L:(off===6?H:(H+L)/2));
@@ -321,7 +347,8 @@ E("u3-tide-predict",3,["7.7"],3,"gen",function(){
     "Work out where "+t+":00 falls in the cycle. Low tide is at "+(h1+6)+":00 and the pattern repeats every 12 hours, so lows also occur at "+(h1+6+12)+":00 and "+(h1+6+24)+":00, and highs 6 hours after each low. "+(off===0?"The time "+t+":00 lands exactly on a low tide.":(off===6?"The time "+t+":00 lands exactly on a high tide.":"The time "+t+":00 lands halfway between a high and a low, on the midline, whose height is the average \\(\\frac{"+H+" + "+L+"}{2}\\)."))+" The height is <b>"+fmt(Math.round(ans*100)/100)+" m</b>.",
     {H:H,L:L,t:t,off:off});
 });
-E("u3-temp-model",3,["7.7"],3,"var",varset([
+// LEVELBASIS: u3-temp-model=taught procedure, multi-step
+E("u3-temp-model",3,["7.7"],2,"var",varset([
   function(){return numq("The temperature in Gander over a day is modelled by \\(T(t) = 6 \\sin 15^\\circ(t - 9) + 14\\), where \\(t\\) is the hour of the day. At what hour does the temperature first reach its daily maximum?",
     15,0.01,
     "The maximum occurs when the sine factor first equals 1, at an angle of 90°: \\(15(t - 9) = 90\\) gives \\(t - 9 = 6\\), so \\(t = 15\\). The temperature first peaks at <b>15:00</b> (3 PM), at 20°C.",{});},
@@ -334,6 +361,7 @@ E("u3-temp-model",3,["7.7"],3,"var",varset([
 ]));
 
 /* ---------- Unit-test pool fix, Nov 9, 2026: three Level 2 CR entries (3, 2 and 2 marks). The Level 2 CR pool held only three 2-mark entries, so the remainders behind the Level 3 picks could not form. ---------- */
+// LEVELBASIS: u3-evaluate-equation-cr=taught procedure, multi-step
 E("u3-evaluate-equation-cr",3,["7.4"],2,"gen",function(){
   var cb=pick([[15,30],[15,90],[15,150],[15,270],[30,30],[30,90],[30,150],[30,270],[45,90],[45,270],[60,90],[60,270],[90,90],[90,180],[90,270]]);
   var b=cb[0], phase=cb[1];
@@ -345,6 +373,7 @@ E("u3-evaluate-equation-cr",3,["7.4"],2,"gen",function(){
     "Substitute \\(x = "+t+"^\\circ\\): the angle inside the sine is \\("+b+"("+t+" - "+c+")^\\circ = "+phase+"^\\circ\\), and \\(\\sin "+phase+"^\\circ = "+sv+"\\). So \\(y = "+a+" \\times "+sv+(d===0?"":" + ("+d+")")+" = \\)<b>"+fmt(ans,2)+"</b>.",
     {b:b,phase:phase,c:c,t:t});
 });
+// LEVELBASIS: u3-first-max-time-cr=taught procedure, multi-step
 E("u3-first-max-time-cr",3,["7.3"],2,"gen",function(){
   var b=pick([15,30,45]), a=pick([2,3,4]), h=pick([0,1,2]), k=pick([6,8,10,12]);
   var t=h+90/b;
@@ -355,6 +384,7 @@ E("u3-first-max-time-cr",3,["7.3"],2,"gen",function(){
     "The depth is greatest when the sine factor first equals 1, which happens when its argument first reaches \\(90^\\circ\\). Set the argument equal to \\(90^\\circ\\) and solve: \\[ \\begin{aligned} "+steps+" \\end{aligned} \\] The depth first reaches its maximum at <b>"+fmt(t,2)+"</b> hours after midnight.",
     {b:b,h:h});
 });
+// LEVELBASIS: u3-characteristics-combo-cr=taught procedure, multi-step
 E("u3-characteristics-combo-cr",3,["7.2"],2,"gen",function(){
   var pr=pick([[11,-3],[9,-3],[9,1],[7,-1],[7,1],[11,1],[13,-1],[10,-2],[12,2]]);
   var M=pr[0], m=pr[1], P=pick([120,180,360,720]);
