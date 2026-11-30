@@ -12,11 +12,38 @@
 // CRMARKS: u9-me-prob=1
 // CRMARKS: u9-nonme-prob=2
 // CRMARKS: u9-prob-basics=1
+// CRMARKS: u9-prob-comb=2
 // CRMARKS: u9-prob-comb-context=3
+// CRMARKS: u9-prob-comb-hard=3
 // CRMARKS: u9-prob-odds-determine=1
 // CRMARKS: u9-prob-perm-context=3
 // CRMARKS: u9-represent-events=2
 // CRMARKS: u9-same-colour-cr=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u9-media-statements=2
+// CRMARKS: u9-odds-vs-prob=2
+// CRMARKS: u9-decisions=2
+// CRMARKS: u9-dep-vs-indep=2
+// CRMARKS: u9-odds-context=3
+// CRMARKS: u9-classify-events=2
+// CRMARKS: u9-binomial-expected=2
+// CRMARKS: u9-binomial-identify=2
+// BIMODAL: u9-represent-events=a
+// BIMODAL: u9-prob-perm-context=a
+// BIMODAL: u9-prob-comb-context=a
+// BIMODAL: u9-prob-comb=a
+// BIMODAL: u9-prob-comb-hard=a
+// BIMODAL: u9-create-solve-game=b
+// BIMODAL: u9-compare-games=a
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u9-media-statements=b
+// BIMODAL: u9-odds-vs-prob=b
+// BIMODAL: u9-decisions=b
+// BIMODAL: u9-dep-vs-indep=b
+// BIMODAL: u9-odds-context=a
+// BIMODAL: u9-classify-events=b
+// BIMODAL: u9-binomial-expected=b
+// BIMODAL: u9-binomial-identify=b
 /* ================= Unit 9: Probability ================= */
 function ratioStr(a,b){var g=gcd2(a,b);return (a/g)+" : "+(b/g);}
 function pick3Frac(corr,pool){
@@ -29,6 +56,7 @@ function pick3Frac(corr,pool){
 }
 
 /* --- probability and odds in the world (9.1, 9.2) --- */
+// LEVELBASIS: u9-media-statements=one cued step
 E("u9-media-statements",9,["9.1"],1,"var",varset([
   function(){return mcq("A weather page reports: \"Chance of rain tomorrow: 30%.\" In the language of this unit, that statement is",
     "a probability: in about 30 of 100 similar situations, it rains",
@@ -43,6 +71,7 @@ E("u9-media-statements",9,["9.1"],1,"var",varset([
     [MV(frN(1,100)),MV(frN(1000,1)),MV(frN(999,1000))],
     "\"1 in 1000\" is a part-to-whole statement: 1 patient out of every 1000, a probability of \\("+frN(1,1000)+" = 0.001\\). The last option is the probability of NOT getting the side effect.",{});}
 ]));
+// LEVELBASIS: u9-odds-vs-prob=one cued step
 E("u9-odds-vs-prob",9,["9.2"],1,"var",varset([
   function(){return mcq("The odds in favour of an event are 3 : 2. Which statement about the event is true?",
     "Its probability is 3/5, because the 3 favourable outcomes are part of 5 outcomes in total",
@@ -59,6 +88,7 @@ E("u9-odds-vs-prob",9,["9.2"],1,"var",varset([
 ]));
 /* --- determining probability and odds (9.3, 9.4) --- */
 /* --- determining probability and odds (9.3, 9.4) --- */
+// LEVELBASIS: u9-prob-basics=one cued step
 E("u9-prob-basics",9,["9.3"],1,"gen",function(){
   var ctx=pick([
     {thing:"sections of a spinner",g1:"red",g2:"blue",g3:"green",lead:"A spinner is divided into equal sections:"},
@@ -74,6 +104,7 @@ E("u9-prob-basics",9,["9.3"],1,"gen",function(){
     "Probability is favourable outcomes over total outcomes: there are "+tc+" "+tn+" out of "+T+" in total, giving \\("+frN(tc,T)+"\\) (part to whole). The distractor \\("+frN(tc,T-tc)+"\\) is the odds form (part to part), which answers a different question.",
     {ctx:ctx.thing,target:target});
 });
+// LEVELBASIS: u9-prob-odds-determine=one cued step
 E("u9-prob-odds-determine",9,["9.3"],1,"gen",function(){
   var a=pick([2,3,4,5,6,8]),b=pick([2,3,4,5,6,8]);if(a===b)b=b===8?6:b+1;
   var ctx=pick([
@@ -91,6 +122,7 @@ E("u9-prob-odds-determine",9,["9.3"],1,"gen",function(){
     [ratioStr(a,b),ratioStr(b,a+b),(2*b)+" : "+(2*a)],
     "Odds against compare unfavourable outcomes to favourable outcomes: "+b+" to "+a+", which reduces to "+ratioStr(b,a)+". Watch the order: against reverses the pair, and the answer must be in lowest terms.",{a:a,b:b,f:0});
 });
+// LEVELBASIS: u9-convert-odds-prob=one cued step
 E("u9-convert-odds-prob",9,["9.4"],1,"gen",function(){
   if(Math.random()<0.5){
     var a=pick([1,2,3,4,5]),b=pick([1,2,3,4,5,6]);
@@ -107,6 +139,7 @@ E("u9-convert-odds-prob",9,["9.4"],1,"gen",function(){
     [againstStr,ratioStr(p,q),(2*p)+" : "+(2*(q-p))],
     "The probability says p favourable outcomes out of q in total, so the unfavourable count is q − p = "+(q-p)+". Odds in favour compare the parts: "+ratioStr(p,q-p)+". The second option reads the probability itself as odds, the standard confusion.",{p:p,q:q,dir:"p2o"});
 });
+// LEVELBASIS: u9-context-prob=one cued step
 E("u9-context-prob",9,["9.5"],1,"gen",function(){
   var ctx=pick([
     {x:pick([6,8,9,10,12]),y:pick([4,5,7,8,11]),w:function(x,y){return "In a survey of "+(x+y)+" students, "+x+" said they prefer autumn and "+y+" said they prefer spring. One student is chosen at random.";},tx:"prefer autumn"},
@@ -120,6 +153,7 @@ E("u9-context-prob",9,["9.5"],1,"gen",function(){
     "There are "+ctx.x+" favourable outcomes out of "+N+" equally likely choices, so the probability is \\("+frN(ctx.x,N)+"\\) (part to whole). The odds form \\("+frN(ctx.x,N-ctx.x)+"\\) and the complement \\("+frN(N-ctx.x,N)+"\\) are the standard near misses.",{x:ctx.x,y:ctx.y});
 });
 /* --- decisions and judgement (9.6) --- */
+// LEVELBASIS: u9-decisions=taught procedure, multi-step
 E("u9-decisions",9,["9.6"],2,"var",varset([
   function(){return mcq("Which of these decisions is based on a <b>subjective judgement</b> rather than on probability?",
     "A goalie decides to dive left because the shooter 'looks nervous'",
@@ -135,9 +169,10 @@ E("u9-decisions",9,["9.6"],2,"var",varset([
     "The record gives an experimental probability of about 1/5 for rain. A sound decision uses that estimate together with the stakes (how bad is a washout, how costly is a tent) rather than treating the outcome as certain either way.",{});}
 ]));
 /* --- complementary events (9.8) --- */
-/* --- complementary events (9.8) --- */
-E("u9-complementary",9,["9.8"],2,"gen",function(){
-  var mode=pick(["frac","decimal","comp","menotcomp","notme"]);
+// Split on Jason's ruling, November 27, 2026: the deals divide by demand. The numeric deals (P(B) = 1 - P(A) from a fraction or a decimal) stay here at Level 1. The are-they-complementary deals, which test both conditions (mutually exclusive and exhaustive) against a scenario, moved to u9-complementary-check at Level 2. Before the split the whole entry sat at Level 1 under the level audit's interim rule (November 25, 2026).
+// LEVELBASIS: u9-complementary=one cued step
+E("u9-complementary",9,["9.8"],1,"gen",function(){
+  var mode=pick(["frac","decimal"]);
   if(mode==="frac"){
     var frac=pick([[1,4],[1,3],[2,5],[3,8],[5,6],[3,10],[7,10],[1,6],[5,12],[2,7],[4,9]]);
     var comp=1-frac[0]/frac[1];
@@ -151,6 +186,11 @@ E("u9-complementary",9,["9.8"],2,"gen",function(){
       Math.round((1-d)*1000)/1000,0.002,
       "Complementary probabilities add to 1, so \\(P(B) = 1 - "+fmt(d,2)+" = "+fmt(1-d,2)+"\\). \"Not A\" covers every outcome that A leaves out.",{mode:mode,d:d});
   }
+});
+/* --- complementary events, the two-condition check (9.8) --- */
+// LEVELBASIS: u9-complementary-check=two-condition check
+E("u9-complementary-check",9,["9.8"],2,"gen",function(){
+  var mode=pick(["comp","menotcomp","notme"]);
   if(mode==="comp"){
     var T=pick([6,8,10,12]),rc=pick([2,3,4,5]);if(rc>=T-1)rc=T-3;
     return mcq("On a spinner with "+T+" equal sections ("+rc+" red and "+(T-rc)+" blue), event A is \"lands on red\" and event B is \"lands on blue\". Are A and B complementary?",
@@ -174,6 +214,7 @@ E("u9-complementary",9,["9.8"],2,"gen",function(){
 /* --- representing events (9.9) and ME probability (9.10) --- */
 /* --- representing events (9.9) and ME probability (9.10) --- */
 /* --- representing events (9.9) and ME probability (9.10) --- */
+// LEVELBASIS: u9-represent-events=taught procedure, multi-step
 E("u9-represent-events",9,["9.9"],2,"gen",function(){
   if(Math.random()<0.5){
     var c=pick(U7SURVEY),r=u7regions(),total=r.aO+r.both+r.bO+r.none;
@@ -195,6 +236,7 @@ E("u9-represent-events",9,["9.9"],2,"gen",function(){
     MV(sym),[MV(nA+nB-inter),MV(inter),MV(U-(nA+nB-inter))],
     "\"A or B but not both\" is the union with the overlap removed twice over: \\(n(A) + n(B) - 2 \\times n(A \\cap B) = "+nA+" + "+nB+" - "+(2*inter)+" = "+sym+"\\). The first distractor is the full union (both included); the last is the complement of the union.",{nA:nA,nB:nB});
 });
+// LEVELBASIS: u9-me-prob=one cued step
 E("u9-me-prob",9,["9.10"],1,"gen",function(){
   var T=pick(["die2","die3","suits","suits3","ranks","colours"]);
   if(T==="die2"){var vals=shuffle([1,2,3,4,5,6]).slice(0,2).sort();
@@ -224,6 +266,7 @@ E("u9-me-prob",9,["9.10"],1,"gen",function(){
     "One spin lands on a single colour, so the events are mutually exclusive: \\(\\frac{"+cr+"}{"+TT+"} + \\frac{"+cb+"}{"+TT+"} = \\frac{"+(cr+cb)+"}{"+TT+"} \\approx "+fmt((cr+cb)/TT,3)+"\\) (to three decimal places).",{T:T});
 });
 
+// LEVELBASIS: u9-nonme-prob=taught procedure, multi-step
 E("u9-nonme-prob",9,["9.10"],2,"gen",function(){
   var T=pick(["die-even3","die-prime-even","card-king-heart","survey"]);
   if(T==="die-even3")return numq("A standard die is rolled. What is the probability of rolling an <b>even number or a multiple of 3</b>? Give your answer as a decimal (to three decimal places).",
@@ -241,7 +284,8 @@ E("u9-nonme-prob",9,["9.10"],2,"gen",function(){
     Math.round((union/tot)*1000)/1000,0.002,
     "The "+o+" students who do both sit inside both counts, so subtract the overlap once: \\[ \\begin{aligned} P(A \\cup B) &= \\frac{"+a+"}{"+tot+"} + \\frac{"+b+"}{"+tot+"} - \\frac{"+o+"}{"+tot+"} \\\\ &= \\frac{"+union+"}{"+tot+"} \\approx "+fmt(union/tot,3)+" \\end{aligned} \\]",{T:T});
 });
-E("u9-me-or-not",9,["9.10"],3,"gen",function(){
+// LEVELBASIS: u9-me-or-not=taught procedure, multi-step
+E("u9-me-or-not",9,["9.10"],2,"gen",function(){
   var T=pick(["ranksuit","redrank","evenmult4","tworanks","dieodd3","dieprime5","survey"]);
   var J=" Justification for Level 3: the formula cannot be chosen until the overlap between the events has been analyzed; adding blindly is the trap.";
   if(T==="ranksuit"){var rk2=pick(["king","queen","jack","ace"]),su=pick(["heart","diamond","club","spade"]);
@@ -275,6 +319,7 @@ E("u9-me-or-not",9,["9.10"],3,"gen",function(){
     "First classify: every multiple of 4 on a die (just 4) is already even, so the second event sits inside the first and the union is just the even outcomes: \\(\\frac{3}{6} = 0.5\\). Adding the two probabilities and subtracting a generic overlap without noticing the containment overcomplicates it."+J,{T:T});
 });
 /* --- creating probability problems (9.11) --- */
+// LEVELBASIS: u9-create-problem=one cued step
 E("u9-create-problem",9,["9.11"],1,"gen",function(){
   var device=pick([
     {w:"spinner with {T} equal sections, some coloured red",unit:"sections should be red"},
@@ -288,6 +333,7 @@ E("u9-create-problem",9,["9.11"],1,"gen",function(){
     "The probability is (number of red) ÷ (total). Set the fraction equal to the target: red = "+T+" × \\("+frN(frac[0],frac[1])+"\\) = "+need+". Designing the device to hit a stated probability is the reverse of the usual direction: start from the probability and build the sample space to match.",{T:T,frac:frac.join("/")});
 });
 /* --- dependent and independent events (9.12, 9.13, 9.14) --- */
+// LEVELBASIS: u9-dep-vs-indep=recognition test
 E("u9-dep-vs-indep",9,["9.12"],1,"var",varset([
   function(){return mcq("Two cards are drawn from a deck <b>without replacement</b>. The two draws are",
     "dependent events, because the first draw changes the deck, and so changes the probabilities for the second draw",
@@ -302,6 +348,7 @@ E("u9-dep-vs-indep",9,["9.12"],1,"var",varset([
     ["Rolling a die and flipping a coin, two separate experiments done at the same time","Spinning a spinner and then spinning it again, with the spinner left exactly as it was","Drawing a card, replacing it, shuffling, and drawing again from the restored full deck of cards"],
     "Only the marble pair has one event change the other's probabilities (the bag's contents change). The replacement draw is the instructive contrast: putting the card back restores the original deck and makes the draws independent.",{});}
 ]));
+// LEVELBASIS: u9-independent-prob=one cued step
 E("u9-independent-prob",9,["9.13"],1,"gen",function(){
   var T=pick(["coin-die","two-coins","die-die-six","spinner-coin","two-spinners"]);
   if(T==="coin-die"){var cond=pick([{d:"an even number",p:1/2},{d:"a number greater than 4",p:1/3},{d:"a prime number",p:1/2},{d:"a 6",p:1/6},{d:"an odd number",p:1/2},{d:"a number less than 3",p:1/3},{d:"a multiple of 3",p:1/3}]);
@@ -325,6 +372,7 @@ E("u9-independent-prob",9,["9.13"],1,"gen",function(){
     Math.round((1/(s1*s2))*1000)/1000,0.002,
     "Independent devices: multiply the separate probabilities: \\(\\frac{1}{"+s1+"} \\times \\frac{1}{"+s2+"} = "+frN(1,s1*s2)+" \\approx "+fmt(1/(s1*s2),3)+"\\) (to three decimal places).",{T:T});
 });
+// LEVELBASIS: u9-conditional=taught procedure, multi-step
 E("u9-conditional",9,["9.14"],2,"gen",function(){
   var a=pick([3,4,5,6,7]),b=pick([3,4,5,6,7]),t=a+b;
   var shape=pick(["given-red","given-then-other","both-red","both-same"]);
@@ -344,7 +392,9 @@ E("u9-conditional",9,["9.14"],2,"gen",function(){
     "Two paths lead to a match, and they are mutually exclusive, so add them: \\[ \\begin{aligned} P(\\text{same}) &= \\frac{"+a+" \\times "+(a-1)+" + "+b+" \\times "+(b-1)+"}{"+t+" \\times "+(t-1)+"} \\\\ &= "+frN(a*(a-1)+b*(b-1),t*(t-1))+" \\\\ &\\approx "+fmt(ans2,3)+" \\end{aligned} \\]",{shape:shape,a:a,b:b});
 });
 /* --- creating and solving with dependent events (9.15) --- */
-E("u9-create-solve-game",9,["9.15"],3,"gen",function(){
+// Level audit, November 30, 2026: the November 25, 2026 Hold was re-judged as delivered. In selected-response delivery the options are candidate contents, each decidable by checking it with the taught two-draw probability computation (the entry's own solution describes checking the choices one by one), so the design search is performed by the option set, not the student; the written form does ask the student to design contents. Mixed, down to Level 2 (delivered-item clause, shortcut test).
+// LEVELBASIS: u9-create-solve-game=taught procedure, multi-step
+E("u9-create-solve-game",9,["9.15"],2,"gen",function(){
   var withRep=Math.random()<0.4;
   var ctx=pick(["marbles in a bag","counters in a box","beads in a pouch"]);
   if(!withRep){
@@ -367,7 +417,8 @@ E("u9-create-solve-game",9,["9.15"],3,"gen",function(){
     "With replacement the draws are independent, so the probability is the square of the single-draw probability: \\(\\left(\\frac{"+correct2[0]+"}{"+correct2[1]+"}\\right)^2 = "+frN(correct2[0]*correct2[0],correct2[1]*correct2[1])+"\\), exactly the target. Justification for Level 3: the design runs backwards from a target probability, and spotting that the target must be a perfect square of the single-draw probability is the key insight.",{r:correct2[0],t:correct2[1],wr:1});
 });
 /* --- odds in context (9.5), permutations (9.28), combinations (9.32) --- */
-E("u9-odds-context",9,["9.5"],3,"gen",function(){
+// LEVELBASIS: u9-odds-context=taught procedure, multi-step
+E("u9-odds-context",9,["9.5"],2,"gen",function(){
   var sport=pick(["hockey team","baseball team","curling team","soccer team"]);
   var N=pick([20,25,30,40]),w=pick([6,7,8,9,10,11,12,13,14,15,16,17,18,22,24,26,28]);if(w>=N)w=N-6;
   var l=N-w;if(w===l)w+=2,l-=2;
@@ -377,7 +428,8 @@ E("u9-odds-context",9,["9.5"],3,"gen",function(){
     ["The odds in favour of a win are "+ratioStr(l,w)+", corresponding to a probability of "+MV(prob),"The odds in favour of a win are "+odds+", corresponding to a probability of "+MV(frN(w,l)),"The odds in favour of a win are "+odds+", corresponding to a probability of "+MV(frN(l,w+l))],
     "From the record: favourable outcomes "+w+", unfavourable "+l+", so the odds in favour are "+odds+" (part to part). The matching probability uses the whole: \\("+prob+"\\) (part to whole). The record is being used as an experimental estimate, which is how odds in sports reporting are usually produced. Justification for Level 3: both representations must be produced from the record and kept consistent with each other.",{w:w,l:l});
 });
-E("u9-prob-perm-context",9,["9.28"],3,"gen",function(){
+// LEVELBASIS: u9-prob-perm-context=taught procedure, multi-step
+E("u9-prob-perm-context",9,["9.28"],2,"gen",function(){
   var n=pick([4,5,6]),shape=pick(["first","adjacent","notadjacent","together3","exact"]);
   var people=pick(["friends","students","singers","teammates","dancers","cousins"]);
   var corr,sol,pool;
@@ -398,7 +450,36 @@ E("u9-prob-perm-context",9,["9.28"],3,"gen",function(){
     pick3Frac(corr,pool),
     sol+" Justification for Level 3: the favourable arrangements have to be built with permutation reasoning before the probability ratio can be formed.",{n:n,shape:shape});
 });
-E("u9-prob-comb-context",9,["9.32"],3,"gen",function(){
+/* --- probability with combinations (9.32). Moved from Unit 8 on November 24, 2026 under Jason’s ruling: probability questions belong in the Probability unit, not in Counting Methods. --- */
+// LEVELBASIS: u9-prob-comb=taught procedure, multi-step
+E("u9-prob-comb",9,["9.32","9.30"],2,"gen",function(){
+  var ctx=pick([
+    {lead:"A bag contains",tail:"marbles",g1:"red",g2:"blue"},
+    {lead:"A drawer contains",tail:"socks",g1:"black",g2:"white"},
+    {lead:"A small deck contains",tail:"cards",g1:"hearts",g2:"spades"}
+  ]);
+  var a=pick([3,4,5,6,7]),b=pick([3,4,5,6,7]);if(a===b)b=b===7?6:b+1;
+  var t=a+b;
+  return mcq(ctx.lead+" "+a+" "+ctx.g1+" and "+b+" "+ctx.g2+" "+ctx.tail+" ("+t+" in total). Two are drawn at random without replacement. What is the probability that <b>both</b> are "+ctx.g1+"?",
+    MV(frN(nCr(a,2),nCr(t,2))),
+    [MV(frN(a*(a-1),t*t)),MV(frN(a*a,t*t)),MV(frN(nCr(b,2),nCr(t,2)))],
+    "Count combinations: there are \\(\\binom{"+a+"}{2} = "+nCr(a,2)+"\\) ways to draw two "+ctx.g1+" and \\(\\binom{"+t+"}{2} = "+nCr(t,2)+"\\) ways to draw any two, so the probability is \\("+frN(nCr(a,2),nCr(t,2))+"\\). The first two distractors come from mishandling the second draw (keeping the full pool of "+t+" for it, or treating the draws as independent with replacement); the last counts the wrong colour.",
+    {a:a,b:b});
+});
+// LEVELBASIS: u9-prob-comb-hard=taught procedure, multi-step
+E("u9-prob-comb-hard",9,["9.32","9.30"],2,"gen",function(){
+  var n=pick([8,9,10,11,12]),r=pick([3,4]);while(n-2<r)n++;
+  var tot=nCr(n,r),favour=nCr(n-2,r);
+  var setting=pick([{g:"committee",p:"club members"},{g:"team",p:"players trying out"},{g:"project group",p:"students"}]);
+  var names=pick([["Morgan","Riley"],["Sam","Priya"],["Alex","Jordan"],["Emma","Liam"],["Noah","Ava"]]);
+  return mcq("A "+setting.g+" of "+r+" is chosen at random from "+n+" "+setting.p+". Two of the "+setting.p+" are "+names[0]+" and "+names[1]+". What is the probability that <b>neither</b> "+names[0]+" nor "+names[1]+" is on the "+setting.g+"?",
+    MV(frN(favour,tot)),
+    [MV(frN(tot-favour,tot)),MV(frN(nCr(n-1,r),tot)),MV(frN(2,n))],
+    "If neither of them is chosen, all "+r+" members come from the other "+(n-2)+" "+setting.p+": \\(\\binom{"+(n-2)+"}{"+r+"} = "+favour+"\\) favourable groups out of \\(\\binom{"+n+"}{"+r+"} = "+tot+"\\) equally likely groups, giving \\("+frN(favour,tot)+"\\). The first distractor is the opposite event (at least one of them is chosen). Justification for Level 3: the favourable set has to be rebuilt around the exclusion before the probability ratio can be formed.",
+    {n:n,r:r});
+});
+// LEVELBASIS: u9-prob-comb-context=taught procedure, multi-step
+E("u9-prob-comb-context",9,["9.32","9.30"],2,"gen",function(){
   var shape=pick(["exactly","atleast","all"]);
   var g=pick([4,5,6,7,8]),b=pick([4,5,6,7,8]),t=g+b;
   if(shape==="atleast"&&b<3)b=5;if(shape==="all"&&g<3)g=5;
@@ -414,7 +495,8 @@ E("u9-prob-comb-context",9,["9.32"],3,"gen",function(){
     pick3Frac(corr,pool),
     sol+" Justification for Level 3: the favourable set must be counted with combinations under a composition condition before the ratio can be formed.",{shape:shape,g:g,b:b});
 });
-E("u9-compare-games",9,["9.13"],3,"gen",function(){
+// LEVELBASIS: u9-compare-games=taught procedure, multi-step
+E("u9-compare-games",9,["9.13"],2,"gen",function(){
   var gamesA=[
     {aDesc:"flipping a coin and rolling a die, winning with a head and an even number",pa:0.25},
     {aDesc:"flipping a coin and rolling a die, winning with a head and a number greater than 4",pa:1/6},
@@ -434,6 +516,7 @@ E("u9-compare-games",9,["9.13"],3,"gen",function(){
     "Compute both. Game A uses independent stages: the win probability is "+fmt(c.pa,3)+". Game B is dependent (no replacement): \\(\\frac{"+c.bA+"}{"+c.bT+"} \\times \\frac{"+(c.bA-1)+"}{"+(c.bT-1)+"} \\approx "+fmt(pb,3)+"\\) (to three decimal places). Comparing the two computed values, "+winner+" is higher. Justification for Level 3: two different probability models (independent product versus dependent path) must both be built before any comparison is possible.",{pa:c.pa,bA:c.bA,bT:c.bT});
 });
 
+// LEVELBASIS: u9-classify-events=direct recall
 E("u9-classify-events",9,["9.7"],1,"var",varset([
   function(){return mcq("One card is drawn from a standard deck. Event A is \"the card is a heart\" and event B is \"the card is a spade\". The two events are",
     "mutually exclusive, because a single card cannot be both a heart and a spade",
@@ -458,6 +541,7 @@ E("u9-classify-events",9,["9.7"],1,"var",varset([
    entry is selected-response only in exam mode. Worksheet mode uses these plus
    all numeric-answer entries. */
 /* ---------- Unit-test pool fix, Nov 9, 2026: two Level 2 CR entries (3 and 2 marks). The Level 2 CR pool held only three 2-mark entries, so the 9-mark remainder behind the 5 Level 3 pick could not form. ---------- */
+// LEVELBASIS: u9-same-colour-cr=taught procedure, multi-step
 E("u9-same-colour-cr",9,["9.14","9.15"],2,"gen",function(){
   var CTX=[
     {item:"marbles", place:"bag", c1:"red", c2:"blue"},
@@ -471,6 +555,7 @@ E("u9-same-colour-cr",9,["9.14","9.15"],2,"gen",function(){
     "Add the two matching cases. Both "+cx.c1+": \\(\\frac{"+r+"}{"+(r+b)+"} \\times \\frac{"+(r-1)+"}{"+(r+b-1)+"} = \\frac{"+n1+"}{"+den+"}\\). Both "+cx.c2+": \\(\\frac{"+b+"}{"+(r+b)+"} \\times \\frac{"+(b-1)+"}{"+(r+b-1)+"} = \\frac{"+n2+"}{"+den+"}\\). Together: \\(\\frac{"+num+"}{"+den+"} \\approx \\)<b>"+fmt(p,3)+"</b>.",
     {r:r,b:b});
 });
+// LEVELBASIS: u9-independent-pair-cr=taught procedure, multi-step
 E("u9-independent-pair-cr",9,["9.13"],2,"var",varset([
   function(){
     var S=pick([6,8,10]), R=pick([2,3,4]); if(R>=S) R=2;
@@ -553,6 +638,7 @@ var BIN_CTX=[
 var BIN_CANDY={id:"candies",a:1,d:20,nMin:12,nMax:20,succ:"peppermint candies",
   setup:function(n){return "In a very large batch of mixed candies, \\("+frN(1,20)+"\\) of the candies are peppermint. A handful of "+n+" candies is drawn at random, so the draws are effectively independent.";},
   ev1:function(n){return "at least one of the "+n+" candies is peppermint";}};
+// LEVELBASIS: u9-binomial-prob=taught procedure, multi-step
 E("u9-binomial-prob",9,["9.13","9.32"],2,"gen",function(){
   var arm=pick(["exact","atmost","atleast1","top"]);
   function proposal(){
@@ -608,6 +694,7 @@ var BIN_EXP=[
   {id:"wells",n:24,a:2,d:3,item:"wells that strike water",fail:"dry wells",run:"set of 24 wells",
    setup:"In one region, each drilled well strikes water with probability \\(\\frac{2}{3}\\), independently of the others. A contractor drills 24 wells."}
 ];
+// LEVELBASIS: u9-binomial-expected=taught procedure, multi-step
 E("u9-binomial-expected",9,["9.5","9.6"],2,"gen",function(){
   var cx=pick(BIN_EXP),n=cx.n,a=cx.a,d=cx.d;
   var ev0=n*a/d,fv0=n*(d-a)/d;
@@ -644,6 +731,7 @@ var BIN_BAD={
     {id:"throws-tire",t:"A player takes 20 free throws in a row. As she tires, her probability of making each throw drops steadily. X is the number of free throws she makes.",why:"her probability of success changes from throw to throw instead of staying the same on every trial"}]
 };
 var BIN_CAT_NAME={fixed:"the fixed number of trials condition",binary:"the two outcomes per trial condition",indep:"the independent trials condition",prob:"the same probability of success on every trial condition"};
+// LEVELBASIS: u9-binomial-identify=taught procedure, multi-step
 E("u9-binomial-identify",9,["9.12","9.13"],2,"gen",function(){
   var good=pick(BIN_GOOD);
   var cats=shuffle(["fixed","binary","indep","prob"]).slice(0,3);

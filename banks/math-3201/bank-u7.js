@@ -18,6 +18,19 @@
 // CRMARKS: u7-venn-missing=2
 // CRMARKS: u7-venn-read=1
 // CRMARKS: u7-venn-three-read=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u7-set-concepts=2
+// CRMARKS: u7-subset-relation=2
+// CRMARKS: u7-disjoint-check=2
+// CRMARKS: u7-error-identify=2
+// CRMARKS: u7-applications=2
+// BIMODAL: u7-operations=a
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u7-set-concepts=b
+// BIMODAL: u7-subset-relation=a
+// BIMODAL: u7-disjoint-check=a
+// BIMODAL: u7-error-identify=b
+// BIMODAL: u7-applications=b
 /* ================= Unit 7: Set Theory ================= */
 function roster(arr){return arr.length?"{"+arr.join(", ")+"}":"∅";}
 var U7PROPS=[
@@ -42,6 +55,7 @@ function u7pair(filterFn,U){
 }
 
 /* --- concepts in context (2.1) --- */
+// LEVELBASIS: u7-set-concepts=recognition test
 E("u7-set-concepts",7,["2.1"],1,"var",varset([
   function(){return mcq("A teacher asks for the set of months of the year that have 32 days. What kind of set is this?",
     "The empty set, because no month has 32 days",
@@ -60,6 +74,7 @@ E("u7-set-concepts",7,["2.1"],1,"var",varset([
     ["all students in the school, in every grade level","all teenagers in the province, wherever they live","the students who have weekend jobs"],
     "The universal set is the set of everything under consideration for the problem at hand. Here every question is about the 28 surveyed students, so they form the universal set; the students with jobs are just a subset of it.",{});}
 ]));
+// LEVELBASIS: u7-subset-relation=taught procedure, multi-step
 E("u7-subset-relation",7,["2.1"],2,"gen",function(){
   var U=u7Universe();
   var got=u7pair(function(A,B){
@@ -76,6 +91,7 @@ E("u7-subset-relation",7,["2.1"],2,"gen",function(){
     "List the sets: A = "+roster(A)+" and B = "+roster(B)+". "+(subAB?"Every element of A appears in B, so A is a subset of B.":subBA?"Every element of B appears in A, so B is a subset of A.":"The two lists share no element at all, so the sets are disjoint.")+" The sets are not equal, since their lists differ.",
     {a:got.pa.n,b:got.pb.n});
 });
+// LEVELBASIS: u7-disjoint-check=taught procedure, multi-step
 E("u7-disjoint-check",7,["2.1"],2,"gen",function(){
   var U=u7Universe();
   var got=u7pair(function(A,B){
@@ -100,6 +116,7 @@ E("u7-disjoint-check",7,["2.1"],2,"gen",function(){
 });
 /* --- elements of operations (2.4) --- */
 /* --- elements of operations (2.4) --- */
+// LEVELBASIS: u7-complement-elements=one cued step
 E("u7-complement-elements",7,["2.4"],1,"gen",function(){
   var n=pick([8,9,10,11,12]),U=[];for(var i=1;i<=n;i++)U.push(i);
   var size=pick([3,4,5,6]),A=shuffle(U.slice()).slice(0,size).sort(function(a,b){return a-b;});
@@ -112,6 +129,7 @@ E("u7-complement-elements",7,["2.4"],1,"gen",function(){
     "The complement A' holds every element of the universal set that is not in A. Removing "+roster(A)+" from U leaves "+roster(comp)+". The second distractor swaps one element wrongly, and the third keeps an element of A in the complement.",
     {n:n,size:size});
 });
+// LEVELBASIS: u7-operations=taught procedure, multi-step
 E("u7-operations",7,["2.4"],2,"gen",function(){
   var ops=[
     {key:"union",label:"A \\cup B",calc:function(A,B,U){return U.filter(function(x){return A.indexOf(x)>=0||B.indexOf(x)>=0;});}},
@@ -158,6 +176,7 @@ var U7REGIONS=[
   {key:"either",phrase:function(c){return "students who "+c.aP+" or "+c.bP+" (or both)";},notn:"A \\cup B",mark:null},
   {key:"notA",phrase:function(c){return "students who do not "+c.aP;},notn:"A'",mark:null}
 ];
+// LEVELBASIS: u7-region-meaning=one cued step
 E("u7-region-meaning",7,["2.3"],1,"gen",function(){
   var c=pick(U7CTX),reg=pick(U7REGIONS),style=pick(["pos","phrase2not","not2phrase"]);
   if(style==="pos"&&!reg.mark)style="phrase2not";
@@ -190,6 +209,7 @@ var U7SURVEY=[
   {lA:"Basketball",lB:"Volleyball",aP:"play basketball",bP:"play volleyball"}
 ];
 function u7regions(){return {aO:ri(3,16),both:ri(2,11),bO:ri(3,16),none:ri(0,11)};}
+// LEVELBASIS: u7-venn-read=direct recall
 E("u7-venn-read",7,["2.2"],1,"gen",function(){
   var c=pick(U7SURVEY),r=u7regions(),fig=venn2(r.aO,r.both,r.bO,r.none,c.lA,c.lB,null);
   var total=r.aO+r.both+r.bO+r.none,union=r.aO+r.both+r.bO;
@@ -207,6 +227,7 @@ E("u7-venn-read",7,["2.2"],1,"gen",function(){
   var q=numq("A survey of students produced this Venn diagram (A: "+c.lA+", B: "+c.lB+"). "+Q[0],
     Q[1],0.001,Q[2],{ctx:c.lA,target:target}); q.figure=fig; return q;
 });
+// LEVELBASIS: u7-venn-fill=taught procedure, multi-step
 E("u7-venn-fill",7,["2.2"],2,"gen",function(){
   var c=pick(U7SURVEY),r=u7regions();
   var nA=r.aO+r.both,nB=r.bO+r.both,union=r.aO+r.both+r.bO,total=union+r.none;
@@ -221,6 +242,7 @@ E("u7-venn-fill",7,["2.2"],2,"gen",function(){
   var q=numq(head+"How many students do neither activity?",
     r.none,0.001,"First the union, then subtract from the total surveyed: \\[ \\begin{aligned} n(A \\cup B) &= "+nA+" + "+nB+" - "+r.both+" \\\\ &= "+union+" \\\\ n((A \\cup B)') &= "+total+" - "+union+" \\\\ &= "+r.none+" \\end{aligned} \\]",{ctx:c.lA,target:target}); q.figure=venn2(null,null,null,null,c.lA,c.lB,null); return q;
 });
+// LEVELBASIS: u7-venn-missing=taught procedure, multi-step
 E("u7-venn-missing",7,["2.2"],2,"gen",function(){
   var c=pick(U7SURVEY),r=u7regions(),total=r.aO+r.both+r.bO+r.none;
   if(Math.random()<0.5){var q=numq("A Venn diagram for a survey (A: "+c.lA+", B: "+c.lB+") shows "+r.aO+" students in A only, "+r.both+" in both, "+r.bO+" in B only, and "+r.none+" in neither. How many students were surveyed?",
@@ -228,6 +250,7 @@ E("u7-venn-missing",7,["2.2"],2,"gen",function(){
   var q=numq("A survey of "+total+" students (A: "+c.lA+", B: "+c.lB+") has a Venn diagram showing "+r.both+" students in both sets, "+r.bO+" in B only, and "+r.none+" in neither. How many students are in A only?",
     r.aO,0.001,"The four regions must add to the total surveyed, so the missing region is \\("+total+" - "+r.both+" - "+r.bO+" - "+r.none+" = "+r.aO+"\\) students.",{ctx:c.lA}); q.figure=venn2("?",r.both,r.bO,r.none,c.lA,c.lB,null); return q;
 });
+// LEVELBASIS: u7-venn-three-read=direct recall
 E("u7-venn-three-read",7,["2.2"],1,"gen",function(){
   var r={a:ri(1,9),b:ri(1,9),c:ri(1,9),ab:ri(0,7),ac:ri(0,7),bc:ri(0,7),abc:ri(1,5),none:ri(0,9)};
   var fig=venn3(r.a,r.b,r.c,r.ab,r.ac,r.bc,r.abc,r.none,"Skiing","Skating","Hockey");
@@ -243,6 +266,7 @@ E("u7-venn-three-read",7,["2.2"],1,"gen",function(){
     Q[1],0.001,Q[2],{target:target}); q.figure=fig; return q;
 });
 /* --- contextual problems with set notation (2.5) --- */
+// LEVELBASIS: u7-two-set-problem=taught procedure, multi-step
 E("u7-two-set-problem",7,["2.5"],2,"gen",function(){
   var c=pick(U7SURVEY),r=u7regions();
   var nA=r.aO+r.both,nB=r.bO+r.both,union=r.aO+r.both+r.bO,total=union+r.none;
@@ -257,6 +281,7 @@ E("u7-two-set-problem",7,["2.5"],2,"gen",function(){
   var q=numq(head+"How many students "+c.bP+" <b>only</b>?",
     r.bO,0.001,fill+"In set notation the question asks for \\(n(A' \\cap B)\\): \\[ \\begin{aligned} n(A' \\cap B) &= n(B) - n(A \\cap B) \\\\ &= "+nB+" - "+r.both+" \\\\ &= "+r.bO+" \\end{aligned} \\] The students who do both must be removed from the B total.",{ctx:c.lA,target:target}); q.figure=venn2(null,null,null,null,"A","B",null); return q;
 });
+// LEVELBASIS: u7-two-set-notation=taught procedure, multi-step
 E("u7-two-set-notation",7,["2.5"],2,"gen",function(){
   var c=pick(U7SURVEY),r=u7regions();
   var nA=r.aO+r.both,nB=r.bO+r.both,union=r.aO+r.both+r.bO,total=union+r.none;
@@ -272,6 +297,7 @@ E("u7-two-set-notation",7,["2.5"],2,"gen",function(){
   return numq("A survey of "+total+" students has \\(n(A) = "+nA+"\\), \\(n(B) = "+nB+"\\) and \\(n(A \\cap B) = "+r.both+"\\) (A: "+c.lA+", B: "+c.lB+"). Determine \\("+t.label+"\\).",
     t.val,0.001,"Translate the notation first: \\("+t.label+"\\) counts "+t.why+". Here that is \\("+t.val+"\\). Writing out what each symbol means before computing is the reliable route through notation questions.",{ctx:c.lA,target:t.label});
 });
+// LEVELBASIS: u7-three-set-problem=taught procedure, multi-step
 E("u7-three-set-problem",7,["2.5"],2,"gen",function(){
   var r={a:ri(2,12),b:ri(2,12),c:ri(2,12),ab:ri(1,8),ac:ri(1,8),bc:ri(1,8),abc:ri(1,5),none:ri(0,10)};
   var nA=r.a+r.ab+r.ac+r.abc,nB=r.b+r.ab+r.bc+r.abc,nC=r.c+r.ac+r.bc+r.abc;
@@ -291,6 +317,7 @@ E("u7-three-set-problem",7,["2.5"],2,"gen",function(){
     r.none,0.001,fill+"The regions inside the circles add to \\("+union+"\\), so the students outside all three circles are: \\[ \\begin{aligned} n((A \\cup B \\cup C)') &= "+total+" - "+union+" \\\\ &= "+r.none+" \\end{aligned} \\]",{target:target}); q.figure=venn3("","","","","","","","","A","B","C"); return q;
 });
 /* --- errors in set solutions (2.6) --- */
+// LEVELBASIS: u7-error-identify=taught procedure, multi-step
 E("u7-error-identify",7,["2.6"],2,"var",varset([
   function(){return mcq("In a class, 18 students take music and 14 take art, and 6 students take both. A student writes: <i>n(music ∪ art) = 18 + 14 = 32</i>. What is the error?",
     "The 6 students who take both were counted twice; the overlap must be subtracted once",
@@ -305,7 +332,8 @@ E("u7-error-identify",7,["2.6"],2,"var",varset([
     ["The student is right; subsets must have the same number of elements, so a smaller set can never be a subset","The error is that A is actually the empty set, because it contains no element that also belongs to B","The error is that 8 is not an element of A, because it appears only at the end of the list for B"],
     "Subset is about membership, not size: B is a subset of A whenever every element of B appears in A. Here 2, 4 and 8 all appear in A, so B is a (proper) subset of A, and its smaller size is exactly what makes it proper.",{});}
 ]));
-E("u7-error-correct",7,["2.6"],3,"gen",function(){
+// LEVELBASIS: u7-error-correct=taught procedure, multi-step
+E("u7-error-correct",7,["2.6"],2,"gen",function(){
   var c=pick(U7SURVEY),r=u7regions(),kind=pick(["union","none","aonly"]);
   if(kind==="none")r.none=r.both+ri(0,8);
   var nA=r.aO+r.both,nB=r.bO+r.both,union=r.aO+r.both+r.bO,total=union+r.none;
@@ -317,6 +345,7 @@ E("u7-error-correct",7,["2.6"],3,"gen",function(){
   return numq(head+"A student writes: \"The number who "+c.aP+" only is "+nA+".\" What is the <b>correct</b> number who "+c.aP+" only?",
     r.aO,0.001,"The student reported all of A, including the "+r.both+" students who also "+c.bP+". Removing the overlap: \\[ \\begin{aligned} n(A \\cap B') &= "+nA+" - "+r.both+" \\\\ &= "+r.aO+" \\end{aligned} \\] Justification for Level 3: spotting that the given answer answers a different question (all of A, not A only) is the key step.",{ctx:c.lA,kind:kind});
 });
+// LEVELBASIS: u7-error-venn=one cued step
 E("u7-error-venn",7,["2.6"],1,"gen",function(){
   var c=pick(U7SURVEY),r=u7regions(),total=r.aO+r.both+r.bO+r.none;
   var kind=pick(["forgotNone","doubleBoth","forgotBoth"]);
@@ -326,6 +355,7 @@ E("u7-error-venn",7,["2.6"],1,"gen",function(){
     total,0.001,"The student "+why+". Every student belongs to exactly one region, so the correct total is \\("+r.aO+" + "+r.both+" + "+r.bO+" + "+r.none+" = "+total+"\\) students.",{ctx:c.lA,kind:kind}); q.figure=venn2(r.aO,r.both,r.bO,r.none,c.lA,c.lB,null); return q;
 });
 /* --- applications of set theory (2.7) --- */
+// LEVELBASIS: u7-applications=recognition test
 E("u7-applications",7,["2.7"],1,"var",varset([
   function(){return mcq("A search engine query uses the terms <b>whales AND kayaking</b>. In set terms, the results page shows pages that are in",
     "the intersection of the two sets of pages, because each result must contain both terms",
@@ -340,6 +370,7 @@ E("u7-applications",7,["2.7"],1,"var",varset([
     ["the intersection of the control group with the treatment group in the study","the union of all the groups in the study, covering everyone who took part in it","the empty set, because every respondent belongs to some group in the study"],
     "Everyone who is not in the control group, within the universal set of all respondents, is exactly the complement of the control group. Data analysis queries lean on complements in precisely this way.",{});}
 ]));
+// LEVELBASIS: u7-search-logic=taught procedure, multi-step
 E("u7-search-logic",7,["2.7"],2,"gen",function(){
   var r=u7regions(),nA=r.aO+r.both,nB=r.bO+r.both,union=r.aO+r.both+r.bO,total=union+r.none;
   var board=pick(["job board","streaming service","library catalogue","classifieds site"]);
@@ -355,6 +386,8 @@ E("u7-search-logic",7,["2.7"],2,"gen",function(){
 });
 
 /* ---------- Unit-test pool fix, Nov 9, 2026: one Level 3 MC generator (the unit had no Level 3 selected-response entry), two Level 3 CR entries (3 and 2 marks) and three Level 2 CR entries (3, 3 and 2 marks). ---------- */
+// Level audit, November 30, 2026: the November 25, 2026 Hold was re-judged as delivered and is CONFIRMED at Level 3. The options are judgements evaluable only by carrying out the deduction (subset and disjoint chaining; the intersection bound; NOT scope over an OR group in a search string), so the delivered-item clause is satisfied and no shortcut or recognition route selects the key.
+// LEVELBASIS: u7-deduction-mc=judgement test
 E("u7-deduction-mc",7,["2.7","2.1"],3,"var",varset([
   function(){
     return mcq("Sets \\(A\\), \\(B\\) and \\(C\\) satisfy \\(A \\subseteq B\\) and \\(B \\cap C = \\varnothing\\). Which statement <b>must</b> be true?",
@@ -384,7 +417,8 @@ E("u7-deduction-mc",7,["2.7","2.1"],3,"var",varset([
       {sc:"impossible-data"});
   }
 ]));
-E("u7-exactly-two-cr",7,["2.5"],3,"gen",function(){
+// LEVELBASIS: u7-exactly-two-cr=taught procedure, multi-step
+E("u7-exactly-two-cr",7,["2.5"],2,"gen",function(){
   var CTX=[
     {A:"play soccer",B:"play hockey",C:"swim competitively"},
     {A:"take art",B:"take music",C:"study a second language"},
@@ -406,13 +440,15 @@ E("u7-exactly-two-cr",7,["2.5"],3,"gen",function(){
     "Work set by set, removing both pairwise overlaps and adding back the all-three group, which was removed twice: only \\(A\\): \\("+nA+" - "+pAB+" - "+pAC+" + "+abc+" = "+onlyA+"\\); only \\(B\\): \\("+nB+" - "+pAB+" - "+pBC+" + "+abc+" = "+onlyB+"\\); only \\(C\\): \\("+nC+" - "+pAC+" - "+pBC+" + "+abc+" = "+onlyC+"\\). The total in exactly one set is \\("+onlyA+" + "+onlyB+" + "+onlyC+" = \\)<b>"+(onlyA+onlyB+onlyC)+"</b>.",
     {target:target}); q.figure=venn3("","","","","","","","","A","B","C"); return q;
 });
-E("u7-relations-count-cr",7,["2.1","2.4"],3,"gen",function(){
+// LEVELBASIS: u7-relations-count-cr=taught procedure, multi-step
+E("u7-relations-count-cr",7,["2.1","2.4"],2,"gen",function(){
   var nB=ri(12,30), nA=ri(10,30), U=nA+nB, nC=ri(3,nB-4), ans=nB-nC;
   return numq("Sets \\(A\\) and \\(B\\) are disjoint, with \\(n(A \\cup B) = "+U+"\\) and \\(n(A) = "+nA+"\\). Set \\(C\\) is a subset of \\(B\\), and \\(n(C) = "+nC+"\\). How many elements are in \\(B\\) but not in \\(C\\)?",
     ans,0.001,
     "Since \\(A\\) and \\(B\\) are disjoint, \\(n(B) = n(A \\cup B) - n(A) = "+U+" - "+nA+" = "+nB+"\\). Since \\(C \\subseteq B\\), the elements of \\(B\\) outside \\(C\\) number \\("+nB+" - "+nC+" = \\)<b>"+ans+"</b>.",
     {nA:nA,nB:nB,nC:nC});
 });
+// LEVELBASIS: u7-two-set-totals-cr=taught procedure, multi-step
 E("u7-two-set-totals-cr",7,["2.2","2.4"],2,"gen",function(){
   var c=pick(U7SURVEY), r=u7regions();
   var nA=r.aO+r.both, total=r.aO+r.both+r.bO+r.none, union=r.aO+r.both+r.bO, nB=r.bO+r.both;
@@ -421,6 +457,7 @@ E("u7-two-set-totals-cr",7,["2.2","2.4"],2,"gen",function(){
     "The number doing at least one activity is \\("+total+" - "+r.none+" = "+union+"\\). Of the "+nA+" students in A, "+r.both+" are also in B, so A only is \\("+nA+" - "+r.both+" = "+r.aO+"\\). Then B only is \\("+union+" - "+r.aO+" - "+r.both+" = "+r.bO+"\\), and the total in B is \\("+r.bO+" + "+r.both+" = \\)<b>"+nB+"</b>.",
     {ctx:c.lA});
 });
+// LEVELBASIS: u7-symmetric-difference-cr=taught procedure, multi-step
 E("u7-symmetric-difference-cr",7,["2.3"],2,"gen",function(){
   var c=pick(U7SURVEY), r=u7regions();
   var nA=r.aO+r.both, nB=r.bO+r.both, ans=r.aO+r.bO;
@@ -429,7 +466,9 @@ E("u7-symmetric-difference-cr",7,["2.3"],2,"gen",function(){
     "Remove the overlap from each total: A only is \\("+nA+" - "+r.both+" = "+r.aO+"\\), and B only is \\("+nB+" - "+r.both+" = "+r.bO+"\\). Together, the students in exactly one set number \\("+r.aO+" + "+r.bO+" = \\)<b>"+ans+"</b>.",
     {ctx:c.lA});
 });
-E("u7-subset-difference-cr",7,["2.1"],2,"gen",function(){
+// Level audit Nov 25, 2026: retagged 2 to 1. Each deal applies the subset relation once: the union and intersection deals are read off (n(A) or n(B) directly) and the difference deals are one subtraction. Contrast u7-relations-count-cr, which chains two subtractions through a derived intermediate.
+// LEVELBASIS: u7-subset-difference-cr=one cued step
+E("u7-subset-difference-cr",7,["2.1"],1,"gen",function(){
   var nA=ri(25,60), nB=ri(5,nA-8), target=pick(["diff","inter","union"]);
   var head="Set \\(B\\) is a subset of set \\(A\\), with \\(n(A) = "+nA+"\\) and \\(n(B) = "+nB+"\\). ";
   if(target==="diff") return numq(head+"How many elements are in \\(A\\) but not in \\(B\\)?",
