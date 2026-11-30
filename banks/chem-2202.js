@@ -613,7 +613,9 @@ E("u1-52-particles-to-moles",1,["5.2"],2,"gen",function(){
   return numq("A sample contains \\("+fmtF(k,2)+" \\times 10^{"+e+"}\\) "+cp.p+" of "+cp.f+". How many moles is this? Give your answer in mol.",ans,Math.max(0.01,ans*0.02),"One mole contains \\(6.02 \\times 10^{23}\\) particles. Amount in moles = number of particles / \\(6.02 \\times 10^{23}\\) = \\("+fmtF(k,2)+" \\times 10^{"+e+"}\\) / \\(6.02 \\times 10^{23}\\) = <b>"+F3(ans)+" mol</b>.",{cp:cp.f,k:k,e:e});
 });
 
-E("u1-52-mass-to-particles",1,["5.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Mass to moles to particles is the two-step conversion chain taught under 5.2, with the molar mass supplied in the stem; the length of the chain is not demand.
+// LEVELBASIS: u1-52-mass-to-particles=mass-to-moles-to-particles conversion chain; molar mass given in the stem
+E("u1-52-mass-to-particles",1,["5.2"],2,"gen",function(){
   var cps=[{f:"H\u2082O",m:2*CHEM_AM.H+CHEM_AM.O,p:"molecules"},{f:"CO\u2082",m:CHEM_AM.C+2*CHEM_AM.O,p:"molecules"},{f:"NH\u2083",m:CHEM_AM.N+3*CHEM_AM.H,p:"molecules"},{f:"CH\u2084",m:CHEM_AM.C+4*CHEM_AM.H,p:"molecules"},{f:"NaCl",m:CHEM_AM.Na+CHEM_AM.Cl,p:"formula units"},{f:"CaCO\u2083",m:CHEM_AM.Ca+CHEM_AM.C+3*CHEM_AM.O,p:"formula units"},{f:"Fe",m:CHEM_AM.Fe,p:"atoms"},{f:"Cu",m:CHEM_AM.Cu,p:"atoms"}];
   var cp=pick(cps),nDrawn=ri(20,600)/100,mass=Math.round(nDrawn*cp.m*100)/100,n=mass/cp.m,ans=sfR(sfR(n,4)*CHEM_AV,3);
   return numq("How many "+cp.p+" are in "+gF(mass)+" g of "+cp.f+"? Give your answer as a number in scientific notation, for example 1.20e24 (the molar mass of "+cp.f+" is "+fmtF(cp.m,2)+" g/mol).",ans,ans*0.02,"First change mass to moles: "+gF(mass)+" g / "+fmtF(cp.m,2)+" g/mol = "+iF(n)+" mol. Then multiply by the Avogadro constant: "+iF(n)+" \u00D7 \\(6.02 \\times 10^{23}\\) = <b>"+ans.toExponential(2)+" "+cp.p+"</b>.",{cp:cp.f,n:nDrawn});
@@ -670,7 +672,9 @@ E("u1-53-identify-type",1,["5.3"],2,"gen",function(){
   return mcq("At 25 \u00B0C, at most "+s.max+" g of "+s.n+" can dissolve in 100 mL of water. A student dissolves "+(s.max+over)+" g of "+s.n+" in 100 mL of water at 80 \u00B0C, then cools the clear solution very slowly to 25 \u00B0C without disturbing it. No crystals form. How is the solution best classified?","Supersaturated solution",["Unsaturated solution","Saturated solution","A suspension"],"The cooled solution holds "+(s.max+over)+" g dissolved, which is more than the "+s.max+" g maximum at 25 \u00B0C. A solution holding more dissolved solute than its equilibrium maximum is a supersaturated solution.",{solute:s.n,over:over});
 });
 
-E("u1-53-predict-state",1,["5.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The resulting state is classified by tracking the described process against the taught saturated, unsaturated and supersaturated definitions of 5.3; the term is not cued, but one definitional check per deal decides it.
+// LEVELBASIS: u1-53-predict-state=classify the resulting solution state against the 5.3 equilibrium definitions
+E("u1-53-predict-state",1,["5.3"],2,"gen",function(){
   var hi=ri(55,95),lo=hi-ri(15,35),t1=ri(60,85),t2=ri(15,25),branch=pick(["undisturbed","seeded","diluted"]);
   if(branch==="undisturbed"){
     return textq("In an experiment, "+hi+" g of a salt was dissolved in 100 mL of water at "+t1+" \u00B0C to make a saturated solution. The clear solution was then cooled slowly to "+t2+" \u00B0C, where a saturated solution holds only "+lo+" g per 100 mL. The cooled solution was left completely undisturbed and no crystals formed. Give the one word term that describes the cooled solution.",["supersaturated","supersaturated solution"],"The cooled solution still holds "+hi+" g dissolved, more than the "+lo+" g that a saturated solution holds at "+t2+" \u00B0C. Because it holds more than the equilibrium maximum without crystallizing, it is <b>supersaturated</b>.",{branch:branch,hi:hi,lo:lo});
@@ -726,7 +730,9 @@ E("u1-54-add-solvent-or-solute",1,["5.4"],2,"gen",function(){
   return mcq("A saturated solution of "+s+" at "+t+" \u00B0C contains only "+m2+" g of undissolved solid. A student adds "+v2+" mL of pure water and stirs at the same temperature, and all of the solid dissolves. The final solution is","Unsaturated, with a lower concentration than the saturated solution",["Saturated, with the same concentration as before","Supersaturated, because extra water was added","Saturated, with a higher concentration than before"],"With a large volume of added water, all the solid dissolves and the solution could still hold more solute. It is therefore unsaturated, and spreading the same amount of solute through more solvent lowers the concentration.",{solute:s,branch:branch});
 });
 
-E("u1-54-rate-comparison",1,["5.4"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. One application of the dynamic equilibrium model of 5.4 to a described disturbance: which rate is temporarily faster, or that the two rates are equal.
+// LEVELBASIS: u1-54-rate-comparison=apply the dynamic equilibrium model to one disturbance
+E("u1-54-rate-comparison",1,["5.4"],2,"gen",function(){
   var s=pick(["sodium chloride","potassium nitrate","sucrose","ammonium chloride"]);
   var t=ri(18,30),branch=pick(["water","seed","undisturbed"]);
   if(branch==="water"){
@@ -769,7 +775,9 @@ E("u1-55-temperature-effects",1,["5.5"],2,"gen",function(){
   return mcq("Water holding dissolved "+g+" gas is warmed from "+t1+" \u00B0C to "+t2+" \u00B0C in an open container. What happens to the amount of dissolved gas?","It decreases, because the solubility of gases in water decreases as temperature rises",["It increases, because gases dissolve better in warm water","It stays exactly the same, because temperature does not affect gases","It increases until the water is fully saturated with gas at any pressure"],"Gas solubility in water falls as temperature rises, which is why warm soda goes flat and warm lake water holds less oxygen. Warming the water drives some dissolved "+g+" out, so the amount dissolved decreases.",{gas:g,t1:t1,t2:t2});
 });
 
-E("u1-55-temperature-prediction",1,["5.5"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 1. One recalled trend decides every deal (solids dissolve better warm, gases worse); the scenario numbers are decoration and the stem asks for the trend outright.
+// LEVELBASIS: u1-55-temperature-prediction=one recalled solubility-temperature trend
+E("u1-55-temperature-prediction",1,["5.5"],1,"gen",function(){
   var branch=pick(["soda","solidheat","lake","solidcool"]);
   if(branch==="soda"){
     var t1=ri(2,8),t2=ri(22,30);
@@ -865,7 +873,9 @@ E("u1-56-precipitate-or-soluble",1,["5.6"],2,"gen",function(){
   return mcq("Equal volumes of "+conc+" mol/L "+pr.a+" solution and "+conc+" mol/L "+pr.b+" solution are mixed at "+t+" \u00B0C. What is observed?",pr.c,pr.w,pr.e,{a:pr.a,b:pr.b,t:t});
 });
 
-E("u1-56-precipitate-formula-advanced",1,["5.6"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. 5.6 names using the solubility generalizations to predict precipitate formation; the work is the data sheet Solubility Rules table plus charge balancing to a formula, the taught routine.
+// LEVELBASIS: u1-56-precipitate-formula-advanced=Solubility Rules table plus charge balance, the routine 5.6 names
+E("u1-56-precipitate-formula-advanced",1,["5.6"],2,"gen",function(){
   var concs=["0.02","0.05","0.10","0.15","0.20","0.40"];
   var pairs=[
     {a:"mercury(I) nitrate",b:"sodium chloride",p:"Hg\u2082Cl\u2082",pp:"Hg2Cl2",e:"Mercury(I) exists as the Hg\u2082\u00B2\u207A ion. Chlorides are soluble except with silver, lead and mercury(I), so mercury(I) chloride precipitates. Two chloride ions balance the 2+ charge, giving Hg\u2082Cl\u2082."},
@@ -955,7 +965,9 @@ E("u1-57-moles-mcq",1,["5.7"],2,"gen",function(){
   return mcq("For the reaction "+r.eq+", how many moles of "+T.n+" are involved when "+gF(given)+" mol of "+G.n+" reacts? Give your answer in mol.",F3(ans),[F3(d1),F3(d2),F3(d3)],"Apply the mole ratio from the coefficients: "+gF(given)+" mol "+G.n+" \u00D7 ("+T.c+" / "+G.c+") = <b>"+F3(ans)+" mol</b> of "+T.n+". Using the ratio upside down, or skipping the ratio entirely, gives the other values.",{eq:r.eq,g:G.n,t:T.n,given:given});
 });
 
-E("u1-57-particles-ratio",1,["5.7"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Particles to moles, then the mole ratio 5.7 names: two taught conversions chained.
+// LEVELBASIS: u1-57-particles-ratio=particles-to-moles conversion, then the mole ratio
+E("u1-57-particles-ratio",1,["5.7"],2,"gen",function(){
   var rxns=[
     {eq:"2H\u2082 + O\u2082 \u2192 2H\u2082O",sp:[{n:"H\u2082",c:2},{n:"O\u2082",c:1},{n:"H\u2082O",c:2}]},
     {eq:"N\u2082 + 3H\u2082 \u2192 2NH\u2083",sp:[{n:"N\u2082",c:1},{n:"H\u2082",c:3},{n:"NH\u2083",c:2}]},
@@ -1017,7 +1029,9 @@ E("u1-58-dilution",1,["5.8"],2,"gen",function(){
   return numq("A student takes "+vv1+" mL of "+F3(cc1)+" mol/L "+stock+" and dilutes it to a final volume of "+vv2+" mL, using c\u2081V\u2081 = c\u2082V\u2082. What is the concentration of the diluted solution? Give your answer in mol/L.",ans2,Math.max(0.005,ans2*0.02),"The amount of solute does not change during dilution, so c\u2081V\u2081 = c\u2082V\u2082. Substitute: "+F3(cc1)+" mol/L \u00D7 "+vv1+" mL = c\u2082 \u00D7 "+vv2+" mL. Solving gives c\u2082 = "+iF(cc1*vv1)+" / "+vv2+" = <b>"+F3(ans2)+" mol/L</b>.",{c1:cc1,v1:vv1,v2:vv2});
 });
 
-E("u1-58-limiting-theoretical-yield",1,["5.8"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The limiting-reactant and theoretical-yield chain is the stoichiometric routine 5.8 names; testing both reactants is procedure length, not demand.
+// LEVELBASIS: u1-58-limiting-theoretical-yield=limiting-reactant test on both reactants, then the yield chain 5.8 names
+E("u1-58-limiting-theoretical-yield",1,["5.8"],2,"gen",function(){
   var rxns=[
     {eq:"2Mg + O\u2082 \u2192 2MgO",A:{f:"Mg",m:CHEM_AM.Mg,c:2},B:{f:"O\u2082",m:2*CHEM_AM.O,c:1},P:{f:"MgO",m:CHEM_AM.Mg+CHEM_AM.O,c:2}},
     {eq:"2H\u2082 + O\u2082 \u2192 2H\u2082O",A:{f:"H\u2082",m:2*CHEM_AM.H,c:2},B:{f:"O\u2082",m:2*CHEM_AM.O,c:1},P:{f:"H\u2082O",m:2*CHEM_AM.H+CHEM_AM.O,c:2}},
@@ -1033,7 +1047,9 @@ E("u1-58-limiting-theoretical-yield",1,["5.8"],3,"gen",function(){
   return numq("For the reaction "+r.eq+", a mixture of "+gF(massA)+" g of "+r.A.f+" and "+gF(massB)+" g of "+r.B.f+" reacts. Calculate the theoretical yield of "+r.P.f+". Give your answer in g.",ans,Math.max(0.05,ans*0.02),"Test each reactant. From "+r.A.f+": "+gF(massA)+" g / "+fmtF(r.A.m,2)+" g/mol = "+iF(nA)+" mol, which can make "+iF(nA)+" \u00D7 ("+r.P.c+" / "+r.A.c+") = "+iF(fromA)+" mol of "+r.P.f+". From "+r.B.f+": "+gF(massB)+" g / "+fmtF(r.B.m,2)+" g/mol = "+iF(nB)+" mol, which can make "+iF(nB)+" \u00D7 ("+r.P.c+" / "+r.B.c+") = "+iF(fromB)+" mol of "+r.P.f+". The smaller amount wins, so "+lim+" is the limiting reactant. Theoretical yield = "+iF(nP)+" mol \u00D7 "+fmtF(r.P.m,2)+" g/mol = <b>"+F3(ans)+" g</b>.",{eq:r.eq,massA:massA,massB:massB,lim:lim});
 });
 
-E("u1-58-excess-remaining",1,["5.8"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The same 5.8 chain carried one step further to the excess remaining; every step is taught and signposted.
+// LEVELBASIS: u1-58-excess-remaining=limiting-reactant chain extended to the excess remaining
+E("u1-58-excess-remaining",1,["5.8"],2,"gen",function(){
   var rxns=[
     {eq:"2Mg + O\u2082 \u2192 2MgO",A:{f:"Mg",m:CHEM_AM.Mg,c:2},B:{f:"O\u2082",m:2*CHEM_AM.O,c:1},P:{f:"MgO",m:CHEM_AM.Mg+CHEM_AM.O,c:2}},
     {eq:"2H\u2082 + O\u2082 \u2192 2H\u2082O",A:{f:"H\u2082",m:2*CHEM_AM.H,c:2},B:{f:"O\u2082",m:2*CHEM_AM.O,c:1},P:{f:"H\u2082O",m:2*CHEM_AM.H+CHEM_AM.O,c:2}},
@@ -1068,7 +1084,9 @@ E("u1-59-percent-yield-from-reaction",1,["5.9"],2,"gen",function(){
   return numq("For the reaction "+r.eq+", "+gF(massA)+" g of "+r.A.f+" reacts and "+gF(act)+" g of "+r.B.f+" is actually collected. Calculate the percent yield of "+r.B.f+". Give your answer in percent.",ans,Math.max(0.5,ans*0.02),"First calculate the theoretical yield: "+gF(massA)+" g / "+fmtF(r.A.m,2)+" g/mol = "+iF(nA)+" mol of "+r.A.f+", then \u00D7 ("+r.B.c+" / "+r.A.c+") \u00D7 "+fmtF(r.B.m,2)+" g/mol = "+iF(theo)+" g of "+r.B.f+". Then percent yield = (actual / theoretical) \u00D7 100 = ("+gF(act)+" g / "+iF(theo)+" g) \u00D7 100 = <b>"+F3(ans)+" %</b>.",{eq:r.eq,massA:massA,act:act});
 });
 
-E("u1-59-maximize-yield",1,["5.9"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. 5.9 names predicting how the yield of a process can be maximized; each scenario maps to one strategy from the taught yield catalogue, and the distractors largely eliminate themselves.
+// LEVELBASIS: u1-59-maximize-yield=match the scenario to the taught yield-improvement catalogue 5.9 names
+E("u1-59-maximize-yield",1,["5.9"],2,"var",varset([
   function(){
     var ctx=pick(["an industrial ammonia plant","a school preparation of magnesium oxide","a fertilizer production line"]),scale=ri(10,90);
     return mcq("In "+ctx+" running "+scale+" kg batches, one reactant is inexpensive and the other is costly. Which strategy most directly raises the amount of product formed from the costly reactant?","Use the inexpensive reactant in excess so more of the costly reactant can react",["Use equal masses of both reactants regardless of the mole ratio","Stop the reaction early so less reactant is wasted","Throw away the first batch of product and repeat the run"],"A limiting reactant caps the amount of product. Supplying the cheap reactant in excess makes the costly reactant the one that is used up as fully as possible, so more product forms from it.",{scale:scale});
@@ -1091,7 +1109,9 @@ E("u1-59-maximize-yield",1,["5.9"],3,"var",varset([
   }
 ]));
 
-E("u1-59-why-yield-is-low",1,["5.9"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Each scenario states its loss plainly and maps to one cause from the same taught catalogue (incomplete reaction, transfer loss, purification loss, escaping product); recognition, not diagnosis.
+// LEVELBASIS: u1-59-why-yield-is-low=match the stated loss to the taught yield-loss catalogue
+E("u1-59-why-yield-is-low",1,["5.9"],2,"var",varset([
   function(){
     var prod=pick(["aspirin","copper(II) sulfate crystals","calcium oxide"]),exp=ri(5,60);
     return mcq("A class prepares "+prod+", expecting about "+exp+" g per group, and every group gets a percent yield well below 100 percent. Which is a chemically valid reason for the shortfall?","Some reactant was consumed by a side reaction that made a different product",["The theoretical yield was calculated with a balanced equation","The products were weighed on a balance","The reaction was written with state symbols"],"A side reaction uses up reactant without making the wanted product, so less product forms than the theoretical maximum. Careful calculation and weighing do not destroy product.",{exp:exp});
@@ -1298,6 +1318,8 @@ E("u1-54-equilibrium-conditions", 1, ["5.4"], 2, "gen", function() {
 // LEVEL: 3 - Tracks sequential disturbances (reversible vs sustained) on a saturated solution at equilibrium.
 // VARIANTS: four two-step sequences: (a) add water then evaporate same water (25%), (b) heat then cool back (25%), (c) heat and keep hot (25%), (d) cool and keep cold (25%)
 // LENGTHS: key=102, distractors=103,102,104
+// Level 3 audit Nov 29, 2026: Held at 3. Judgement test: two changes are applied in sequence to a saturated solution at equilibrium and the verdict covers two state quantities at once; on about half the deals in a 300-deal census the second change exactly reverses the first (the same volume of water evaporated off, a return to the exact starting temperature), so the autopilot answer that something must have changed fails, and the key is reachable only by tracking the sequence through to its net state.
+// LEVELBASIS: u1-54-two-changes=track two sequential changes to their net state; the reversal frames defeat the change-implies-difference response
 E("u1-54-two-changes", 1, ["5.4"], 3, "gen", function() {
   var frame = ri(0, 3);
   var solutes = ["potassium nitrate", "sodium nitrate", "ammonium chloride"];
@@ -1506,7 +1528,9 @@ E("u1-56-precipitate-ions", 1, ["5.6"], 2, "gen", function() {
 
 // LEVEL: 3 - Balances an unbalanced chemical equation before extracting the required mole ratio between two named species.
 // LENGTHS: key=5, distractors=5,5,5
-E("u1-57-balance-then-ratio", 1, ["5.7"], 3, "gen", function() {
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Balance the equation, then read the ratio 5.7 names: two taught steps in sequence.
+// LEVELBASIS: u1-57-balance-then-ratio=balance, then read the mole ratio
+E("u1-57-balance-then-ratio", 1, ["5.7"], 2, "gen", function() {
   var rxns = [
     {
       unbal: "Mg + O₂ → MgO",
@@ -1615,7 +1639,9 @@ E("u1-59-actual-from-percent", 1, ["5.9"], 2, "gen", function() {
 // LENGTHS: key=121, distractors=120,122,115
 // LENGTHS: key=109, distractors=113,108,112
 // LENGTHS: key=121, distractors=115,123,115
-E("u1-59-over-100-diagnosis", 1, ["5.9"], 3, "var", varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The contaminant is stated in the stem on every deal (residual solvent, damp crystals, unreacted starting material, a co-precipitated second solid), so the key is the option that restates it; no fresh diagnosis is required.
+// LEVELBASIS: u1-59-over-100-diagnosis=the stem states the contaminant; match it to its restatement
+E("u1-59-over-100-diagnosis", 1, ["5.9"], 2, "var", varset([
   function() {
     var key = "The weighed solid still contains trapped liquid solvent, so the recorded mass includes solvent in addition to the product.";
     var distractors = [
@@ -1794,7 +1820,9 @@ E("u1-52-mc-moles-particles",1,["5.2"],2,"gen",function(){
     "Multiply the amount in moles by the Avogadro constant, 6.02 \u00D7 10\u00B2\u00B3 particles per mole: "+t2sf(n)+" mol \u00D7 6.02 \u00D7 10\u00B2\u00B3 = <b>"+o.c+"</b> "+k[1]+".",{kind:k[0],n:n});
 });
 
-E("u1-52-mc-mass-volume-stp",1,["5.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Mass to moles to volume at STP, with the molar mass and the 22.7 L molar volume both supplied in the stem; the taught 5.2 conversion chain.
+// LEVELBASIS: u1-52-mc-mass-volume-stp=mass-to-moles-to-volume chain with both constants given
+E("u1-52-mc-mass-volume-stp",1,["5.2"],2,"gen",function(){
   var gases=[["hydrogen","H\u2082",2.02],["oxygen","O\u2082",32.00],["nitrogen","N\u2082",28.02],["carbon dioxide","CO\u2082",44.01],["methane","CH\u2084",16.05],["ammonia","NH\u2083",17.04]];
   var g=pick(gases),mass=pick([1.00,2.00,4.00,5.00,8.00,10.0,16.0,20.0,32.0,44.0]);
   var vol=mass/g[2]*22.7;
@@ -1836,7 +1864,9 @@ E("u1-58-mc-mass-mass",1,["5.8"],2,"gen",function(){
     "Convert the given mass to moles: "+t2sf(mass)+" g / "+A[2].toFixed(2)+" g/mol = "+t2sf(mass/A[2])+" mol of "+A[0]+". Use the mole ratio "+A[1]+" : "+B[1]+" to get "+t2sf(mass/A[2]*B[1]/A[1])+" mol of "+B[0]+", then convert back to mass: \u00D7 "+B[2].toFixed(2)+" g/mol = <b>"+o.c+"</b>.",{eq:r.eq,mass:mass});
 });
 
-E("u1-58-mc-limiting",1,["5.8"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The ratio-units comparison is the taught limiting-reactant test under 5.8, with the amounts already given in moles.
+// LEVELBASIS: u1-58-mc-limiting=ratio-units comparison, the taught limiting test
+E("u1-58-mc-limiting",1,["5.8"],2,"gen",function(){
   var r=pick(T2_RXN.slice(0,4));
   var A=r.sp[0],B=r.sp[1];
   var exact=ri(0,9)===0;
@@ -2153,7 +2183,9 @@ E("u2-05", 2, ["6.1"], 2, "gen", function () {
   return mcq(prompt, String(ans), ds2, "A single bond contains 1 shared pair, a double bond contains 2 shared pairs and a triple bond contains 3 shared pairs. Each pair is 2 electrons. The " + e.t + " bond in " + e.m + " therefore contains " + e.p + " shared pair or pairs, which is " + (2 * e.p) + " shared electrons.", { mol: e.m, bond: e.t, ask: q });
 });
 
-E("u2-06", 2, ["6.1"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Count the electrons around the named atom in the usual Lewis structure and match the count to the taught octet-case catalogue of 6.1 (complete, incomplete, expanded, duet, odd electron).
+// LEVELBASIS: u2-06=count electrons in the Lewis structure; match the octet case
+E("u2-06", 2, ["6.1"], 2, "gen", function () {
   var sc = [
     { m: "BF₃", c: "boron", n: 6, k: "an incomplete octet" }, { m: "BCl₃", c: "boron", n: 6, k: "an incomplete octet" },
     { m: "BeCl₂", c: "beryllium", n: 4, k: "an incomplete octet" }, { m: "BeH₂", c: "beryllium", n: 4, k: "an incomplete octet" },
@@ -2282,7 +2314,9 @@ E("u2-10", 2, ["6.2"], 2, "gen", function () {
   return mcq(prompt, ans, ds2, "Count all electron regions on the central atom of " + m.f + ", including lone pairs, to get the electron pair geometry, which is " + m.g + ". Then describe only the positions of the atoms to get the molecular shape, which is " + m.s + ". The description asked for is " + ans + ".", { mol: m.f, ask: q });
 });
 
-E("u2-11", 2, ["6.2"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. 6.2 names the structural model in terms of the various electron pairs; counting bonding regions and lone pairs and reading the shape is that routine, and the unfamiliar molecule is the same central-atom pattern re-skinned.
+// LEVELBASIS: u2-11=count electron regions and read the VSEPR shape, the 6.2 routine
+E("u2-11", 2, ["6.2"], 2, "gen", function () {
   var ms = [
     { f: "SiH₄", br: 4, lp: 0, g: "tetrahedral", s: "tetrahedral" }, { f: "GeH₄", br: 4, lp: 0, g: "tetrahedral", s: "tetrahedral" },
     { f: "PH₃", br: 3, lp: 1, g: "tetrahedral", s: "trigonal pyramidal" }, { f: "AsH₃", br: 3, lp: 1, g: "tetrahedral", s: "trigonal pyramidal" },
@@ -2392,7 +2426,9 @@ E("u2-15", 2, ["6.3"], 2, "gen", function () {
   return mcq("A set of " + fam.name + " is shown with the number of electrons in each particle: " + label + ". Which member of the set has the " + ask + "?", target[0], ds, "London dispersion forces grow as the electron cloud gets larger and easier to distort, which happens as the number of electrons and the size of the particle increase. In this set the electron counts run from " + sortedBy[0][1] + " to " + sortedBy[sortedBy.length - 1][1] + ". The member asked for is " + target[0] + " with " + target[1] + " electrons.", { family: fam.name, target: target[0] });
 });
 
-E("u2-16", 2, ["6.3"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. One taught check per substance (hydrogen bonded directly to nitrogen, oxygen or fluorine) decides every option; 6.3 names illustrating and explaining hydrogen bonds.
+// LEVELBASIS: u2-16=the hydrogen-on-N/O/F check applied to each option
+E("u2-16", 2, ["6.3"], 2, "gen", function () {
   var yes = [
     { f: "CH₃CH₂OH (ethanol)", why: "its hydrogen atoms on oxygen" }, { f: "CH₃NH₂ (methylamine)", why: "its hydrogen atoms on nitrogen" },
     { f: "HOCH₂CH₂OH (ethylene glycol)", why: "its hydrogen atoms on oxygen" }, { f: "CH₃CH₂NH₂ (ethylamine)", why: "its hydrogen atoms on nitrogen" },
@@ -2636,7 +2672,9 @@ E("u2-24", 2, ["6.5"], 2, "gen", function () {
   return mcq("Melting points are listed for four molecular solids: " + table + ". Judged by the attractions between their molecules, which solid needs the " + (mode === 0 ? "most energy to melt, because its intermolecular attractions are strongest" : "least energy to melt, because its intermolecular attractions are weakest") + "?", target.f, ds, "Melting a molecular solid means overcoming the attractions between its molecules, not the covalent bonds inside them. A higher melting point signals stronger intermolecular attractions and a lower melting point signals weaker ones. In this set the melting points run from " + byMp[0].mp + " °C to " + byMp[byMp.length - 1].mp + " °C, and the solid asked for is " + target.f + ".", { substance: target.f, mode: mode });
 });
 
-E("u2-25", 2, ["6.5"], 3, "var", varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The comparisons are the canonical set pieces of 6.5 (chain length and dispersion, hydrogen bonding against mass, the two halogens, the isomer pair); the key is the taught explanation recognized in an option list.
+// LEVELBASIS: u2-25=recognize the taught intermolecular-force explanation for a canonical comparison
+E("u2-25", 2, ["6.5"], 2, "var", varset([
   function () {
     var correct = "Water forms hydrogen bonds between its molecules, which are far stronger than the dispersion forces in methane, so far more energy is needed to separate water molecules";
     var ds = ["Water molecules are held together by ionic attractions, while methane molecules are held by covalent bonds", "Methane has stronger covalent bonds inside its molecules, and bond strength inside the molecule sets the boiling point", "Water boils higher because its molecules are heavier and gravity holds them in the liquid"];
@@ -2684,7 +2722,9 @@ E("u2-26", 2, ["6.5"], 2, "gen", function () {
   return textq("Substance A is a polar molecule with a large dipole, about " + dA + " units on a relative scale, and no hydrogen bonded to nitrogen, oxygen or fluorine. It boils at " + bpA3 + " °C. Substance B is a nonpolar molecule of similar size and boils at " + bpB3 + " °C. Name the attraction between molecules of A, beyond dispersion, that raises its boiling point.", ["dipole dipole forces", "dipole dipole attractions", "dipole forces"], "Substance A is polar, so the positive end of one molecule attracts the negative end of the next. Those dipole dipole attractions add to the dispersion forces that both substances have. A has no hydrogen on nitrogen, oxygen or fluorine, so hydrogen bonding is not available. The extra attraction in A is dipole dipole forces.", { dipole: dA });
 });
 
-E("u2-27", 2, ["6.5"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. One application of the taught force model: identify the deciding structural difference in the pair and name the attraction behind the higher boiling point.
+// LEVELBASIS: u2-27=name the attraction behind a boiling point difference from the structural difference
+E("u2-27", 2, ["6.5"], 2, "gen", function () {
   var pairs = [
     { a: "CH₃NH₂", b: "CH₃SH", ans: ["hydrogen bonding", "hydrogen bonds"], why: "methylamine has hydrogen bonded to nitrogen, while CH₃SH does not hydrogen bond to itself" },
     { a: "CH₃CH₂OH", b: "CH₃CH₂SH", ans: ["hydrogen bonding", "hydrogen bonds"], why: "ethanol has hydrogen bonded to oxygen, while the sulfur compound does not hydrogen bond to itself" },
@@ -2837,7 +2877,9 @@ E("u2-31", 2, ["6.6"], 2, "gen", function () {
   return mcq("When " + p.m + " reacts with " + p.n + ", which pair of ions is formed?", correct1, ds1, "The metal " + p.m + " loses its outer electrons and becomes " + p.mi + ". The nonmetal " + p.n + " gains electrons until its outer shell is complete and becomes " + p.ni + ". Together they give the pair " + correct1 + ".", { metal: p.m, nonmetal: p.n });
 });
 
-E("u2-32", 2, ["6.6"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The criss-cross charge balance, reduced to smallest whole numbers, is the taught formula routine for ionic compounds under 6.6.
+// LEVELBASIS: u2-32=criss-cross charge balance, reduced
+E("u2-32", 2, ["6.6"], 2, "gen", function () {
   var sub = function (n) { return String(n).split("").map(function (d) { return "₀₁₂₃₄₅₆₇₈₉"[Number(d)]; }).join(""); };
   var gcd = function (a, b) { return b === 0 ? a : gcd(b, a % b); };
   var metals = [{ s: "Na", c: 1 }, { s: "K", c: 1 }, { s: "Mg", c: 2 }, { s: "Ca", c: 2 }, { s: "Al", c: 3 }, { s: "Zn", c: 2 }];
@@ -3080,7 +3122,9 @@ E("u2-40", 2, ["6.8"], 2, "gen", function () {
   return mcq("Which solvent is the best choice for dissolving " + c + ", and why?", correct1, ds1, "The negative ends of water molecules attract the cations of " + c + " and the positive ends attract its anions. These attractions compete with the lattice attractions and surround each ion, carrying it into solution. Nonpolar solvents cannot attract ions in this way.", { compound: c });
 });
 
-E("u2-41", 2, ["6.8"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. 6.8 names identifying the properties of ionic substances and relating them to their structure; each deal asks for one property, decided by one feature of the taught lattice model.
+// LEVELBASIS: u2-41=one lattice-model feature predicts the property asked, as 6.8 names
+E("u2-41", 2, ["6.8"], 2, "gen", function () {
   var comps = ["rubidium chloride", "strontium oxide", "caesium fluoride", "barium bromide", "strontium chloride", "rubidium iodide", "caesium chloride", "barium fluoride", "strontium sulfide", "rubidium bromide", "strontium nitrate", "barium iodide", "caesium bromide", "strontium bromide", "rubidium fluoride", "barium chloride"];
   var c = pick(comps), q = pick([0, 1, 2, 3]);
   var props = [
@@ -3300,7 +3344,9 @@ E("u2-49", 2, ["6.10"], 2, "gen", function () {
   return mcq("A student tests the nonpolar substance " + np + " with two solvents, oil and water, " + ctx + ". Which prediction is correct?", correct1, ds1, "Like dissolves like. " + np + " is nonpolar, so it mixes with the nonpolar oil, where dispersion attractions between the molecules can replace the attractions broken on each side. In water it would have to break strong hydrogen bonds and gain only weak attractions in return, so it stays undissolved.", { substance: np });
 });
 
-E("u2-50", 2, ["6.10"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The like-dissolves-like rule of 6.10 applied once per deal: match the polarity types, or read off the mismatch.
+// LEVELBASIS: u2-50=like-dissolves-like polarity match
+E("u2-50", 2, ["6.10"], 2, "gen", function () {
   var solutes = [
     { f: "sugar", pol: true }, { f: "ethanol", pol: true }, { f: "glucose", pol: true }, { f: "acetone", pol: true },
     { f: "urea", pol: true }, { f: "methanol", pol: true }, { f: "citric acid", pol: true }, { f: "glycerol", pol: true },
@@ -3459,7 +3505,9 @@ E("u2-52", 2, ["6.11"], 2, "gen", function () {
     { key: key, set: wrongs.join("|") });
 });
 // LEVEL: 3 - two solutions are mixed and one product precipitates; explain from the forces why that product precipitates and the other stays dissolved (6.11 forces rebuild, Nov 25, 2026)
-E("u2-53", 2, ["6.11"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The key is the taught attraction account (doubly charged ions attract too strongly for water to pull them apart) in an option set identical in structure on every deal, against three stock wrong ideas; the student recognizes the taught account rather than generating it. Judged on the recognition test: no molar solubility is determined, so 6.11's wording is not what decides this entry.
+// LEVELBASIS: u2-53=recognize the taught charge-attraction explanation in a fixed option set
+E("u2-53", 2, ["6.11"], 2, "gen", function () {
   var sc = [
     { aN: "calcium chloride", aF: "CaCl₂", bN: "sodium carbonate", bF: "Na₂CO₃", pN: "calcium carbonate", pF: "CaCO₃", oN: "sodium chloride", oF: "NaCl", pCat: "Ca²⁺", pAn: "CO₃²⁻" },
     { aN: "barium chloride", aF: "BaCl₂", bN: "sodium sulfate", bF: "Na₂SO₄", pN: "barium sulfate", pF: "BaSO₄", oN: "sodium chloride", oF: "NaCl", pCat: "Ba²⁺", pAn: "SO₄²⁻" },
@@ -3529,7 +3577,9 @@ E("u2-55", 2, ["6.12"], 2, "gen", function () {
   return mcq("Solution A is made with " + F3(ca) + " mol/L of " + a.f + ". Solution B is made with " + F3(cb) + " mol/L of " + b.f + ". Equal samples of ice are placed in each solution. Which solution gives the lower melting point for the ice?", correct, ds, "The size of the melting point lowering depends on the total concentration of dissolved particles, counting each ion separately when a solute splits in solution. Solution A has " + F3(ca) + " x " + a.p + " = " + F3(a.p * ca) + " mol/L of particles, and solution B has " + F3(cb) + " x " + b.p + " = " + F3(b.p * cb) + " mol/L of particles. The solution with more particles per litre, " + winner + ", lowers the melting point more.", { a: a.f, b: b.f });
 });
 
-E("u2-56", 2, ["6.12"], 3, "var", varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. 6.12 names explaining the effect of solutes on the melting point of solid water; each variant is that taught explanation carried into a context (road salt, the ice cream maker, pre-treatment brine, the saturation limit).
+// LEVELBASIS: u2-56=the taught melting point depression explanation applied to a context, as 6.12 names
+E("u2-56", 2, ["6.12"], 2, "var", varset([
   function () {
     var correct = "Calcium chloride gives three dissolved particles per formula unit and keeps working at temperatures where sodium chloride has largely stopped melting ice";
     var ds = ["Calcium chloride is a darker colour, so it absorbs more sunlight and warms the road", "Calcium chloride raises the melting point of ice more than sodium chloride does", "Sodium chloride cannot dissolve in water at all, so it never affects ice"];
@@ -3607,7 +3657,9 @@ E("u2-59", 2, ["6.13"], 2, "gen", function () {
   return mcq(prompt, ty, others, "Read the pattern, not the size of any one number alone. A reading of about zero in the solid state that rises when molten or dissolved means ions freed from a lattice: an ionic substance. Readings near zero in both states mean neutral molecules: a molecular substance. A strong reading in the solid state means delocalized electrons: a metallic substance. Batch " + batch + " shows the " + ty + " pattern.", { type: ty });
 });
 
-E("u2-60", 2, ["6.13"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. 6.13 names classifying ionic, molecular and metallic substances according to their properties; the conductivity pattern fixes the class, and the justification half of each option is the same taught model statement.
+// LEVELBASIS: u2-60=classify from the property table, the performance 6.13 names
+E("u2-60", 2, ["6.13"], 2, "gen", function () {
   var types = [
     { t: "ionic", mp: function () { return ri(700, 1600); }, cs: "does not conduct", cm: "conducts", sol: "dissolves in water", extra: "hard and brittle", just: "its ions are locked in a lattice as a solid but move when molten or dissolved" },
     { t: "molecular", mp: function () { return ri(-120, 95); }, cs: "does not conduct", cm: "does not conduct", sol: "varies with the solvent", extra: "soft and easily scratched", just: "it is made of neutral molecules held by weak forces, with no mobile charged particles in any state" },
@@ -3622,7 +3674,9 @@ E("u2-60", 2, ["6.13"], 3, "gen", function () {
   return mcq(prompt, correct, shuffle(others).slice(0, 3), "Check every row of the table against each structure model. The conductivity pattern fixes the particle type, and the melting point, solubility and handling evidence must agree with it. Sample " + label + " is " + ty.t + ", because " + ty.just + ". Options that pair the right class with the wrong justification, or the wrong class with any justification, fail at least one row of evidence.", { type: ty.t });
 });
 
-E("u2-61", 2, ["6.13"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The 6.13 classification routine run twice, once per sample, on each sample's conductivity pattern.
+// LEVELBASIS: u2-61=the 6.13 classification routine applied to two samples
+E("u2-61", 2, ["6.13"], 2, "gen", function () {
   var patterns = {
     ionic: { mp: function () { return ri(700, 1600); }, cs: "does not conduct", cm: "conducts", sol: "dissolves in water" },
     molecular: { mp: function () { return ri(-120, 90); }, cs: "does not conduct", cm: "does not conduct", sol: "varies with the solvent" },
@@ -3707,7 +3761,9 @@ E("u2-63", 2, ["6.3"], 2, "gen", function () {
 // LEVEL: 3 - two separate models (intermolecular forces for boiling point, like dissolves like for solubility) must be transferred to structurally described substances and combined into one prediction; neither leg is stated in the stem
 // VARIANTS: six structure pairs; the hydrogen bonding substance is labelled A in four pairs and B in two, and the key is always the matching combined prediction
 // LENGTHS: correct=92, others 92/92/92
-E("u2-64", 2, ["6.4"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Both halves of the combined prediction follow from the one structural feature the stem itself points out (hydrogen bonded to oxygen); that single observation decides the boiling point and the solubility together.
+// LEVELBASIS: u2-64=one pointed-out structural feature decides both predictions
+E("u2-64", 2, ["6.4"], 2, "gen", function () {
   var pairs = [
     { a: "HOCH₂CH₂OH, which has a hydrogen atom bonded to each of its two oxygen atoms", b: "CH₃CH₂CH₂CH₃, a chain of carbon and hydrogen atoms only", pol: "A" },
     { a: "CH₃CH₂CH₂CH₂CH₃, a chain of carbon and hydrogen atoms only", b: "CH₃CH₂OH, which has a hydrogen atom bonded to its oxygen atom", pol: "B" },
@@ -3812,7 +3868,9 @@ E("u2-66", 2, ["6.7"], 2, "gen", function () {
 // LEVEL: 3 - a stated structural model must be judged against the lattice model and its fault identified, a diagnosis rather than a recall of the model
 // LENGTHS: correct=183, others 161/184/173
 // SME fix, November 20, 2026: the student's drawing is now shown as a figure, four separate ion groups in the formula ratio with weak attractions between them, drawn from the same compound the stem names.
-E("u2-67", 2, ["6.7"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The presented flaw is the unit's standard misconception (an ionic solid drawn as separate molecules) and the key is the taught lattice account of 6.7 recognized among other wrong models; the salt changes from deal to deal, the judgement does not.
+// LEVELBASIS: u2-67=recognize the taught lattice account against the standard molecules misconception
+E("u2-67", 2, ["6.7"], 2, "gen", function () {
   var comps = [
     { f: "NaCl", cat: "Na⁺", an: "Cl⁻" }, { f: "MgO", cat: "Mg²⁺", an: "O²⁻" },
     { f: "CaCl₂", cat: "Ca²⁺", an: "Cl⁻" }, { f: "KBr", cat: "K⁺", an: "Br⁻" },
@@ -3921,7 +3979,9 @@ E("u2-69", 2, ["6.9"], 2, "gen", function () {
 
 // LEVEL: 3 - the electron sea model must be extended to compare the strength of metallic bonding between metals, using the electrons released per atom, a comparison the pool never rehearses
 // LENGTHS: correct=153, others 160/153/147
-E("u2-70", 2, ["6.9"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. 6.9 names explaining how the metallic structure accounts for the properties; each deal is the one taught relationship (more electrons released per atom, a stronger attraction to the electron sea) applied to a group 1 metal against a group 2 or 3 metal.
+// LEVELBASIS: u2-70=electrons released per atom compared through the electron sea model, as 6.9 names
+E("u2-70", 2, ["6.9"], 2, "gen", function () {
   var pairs = [
     { a: "sodium", aMp: 98, b: "magnesium", bMp: 650, e: 2, ch: "2+" },
     { a: "potassium", aMp: 63, b: "calcium", bMp: 842, e: 2, ch: "2+" },
@@ -4416,7 +4476,9 @@ E("u3-72-family-from-group",3,["7.2"],2,"gen",function(){
     "The defining feature described is the mark of the "+it[2]+" family. The example, "+ex+", is a member of that family.",
     {family:it[2],example:ex,form:form});
 });
-E("u3-72-classify-pair",3,["7.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. 7.2 names classifying organic compounds by determining to which families they belong; the item is that named performance run once per compound.
+// LEVELBASIS: u3-72-classify-pair=classify each compound by its functional group, the performance 7.2 names
+E("u3-72-classify-pair",3,["7.2"],2,"gen",function(){
   var P=[["propane","CH\u2083CH\u2082CH\u2083","alkane"],["but-2-ene","CH\u2083CH=CHCH\u2083","alkene"],["propyne","CH\u2083C\u2261CH","alkyne"],["cyclohexane","(CH\u2082)\u2086 ring","cycloalkane"],["methylbenzene","C\u2086H\u2085CH\u2083","aromatic"],["ethanol","CH\u2083CH\u2082OH","alcohol"],["propan-2-ol","CH\u2083CH(OH)CH\u2083","alcohol"],["ethanoic acid","CH\u2083COOH","carboxylic acid"],["propanoic acid","CH\u2083CH\u2082COOH","carboxylic acid"],["methyl ethanoate","CH\u2083COOCH\u2083","ester"],["ethyl ethanoate","CH\u2083COOCH\u2082CH\u2083","ester"],["propanal","CH\u2083CH\u2082CHO","aldehyde"],["propanone","CH\u2083COCH\u2083","ketone"],["butan-2-one","CH\u2083COCH\u2082CH\u2083","ketone"],["methoxyethane","CH\u2083OCH\u2082CH\u2083","ether"],["ethylamine","CH\u2083CH\u2082NH\u2082","amine"],["ethanamide","CH\u2083CONH\u2082","amide"],["bromoethane","CH\u2083CH\u2082Br","halogen compound"],["pentane","CH\u2083CH\u2082CH\u2082CH\u2082CH\u2083","alkane"],["pent-1-ene","CH\u2082=CHCH\u2082CH\u2082CH\u2083","alkene"]];
   var FAMS=["alkane","cycloalkane","alkene","alkyne","aromatic","alcohol","carboxylic acid","ester","aldehyde","ketone","ether","amine","amide","halogen compound"];
   var a=pick(P); var b=pick(P); var guard=0;
@@ -4568,7 +4630,9 @@ E("u3-73-chain-length",3,["7.3"],2,"gen",function(){
   var f=chemCondensedFigure(it[0]); if(f)q.figure=f;
   return q;
 });
-E("u3-73-name-hard",3,["7.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. 7.3 names providing the IUPAC name for aliphatic compounds; longest chain, lowest numbers, branches named in front is the taught naming routine however branched the chain.
+// LEVELBASIS: u3-73-name-hard=the IUPAC naming routine 7.3 names
+E("u3-73-name-hard",3,["7.3"],2,"gen",function(){
   var roots=["","","","prop","but","pent","hex","hept","oct"];
   function grp(h,brs){
     var core=(h===3)?"CH\u2083":((h===2)?"CH\u2082":((h===1)?"CH":"C"));
@@ -4610,7 +4674,9 @@ E("u3-73-name-hard",3,["7.3"],3,"gen",function(){
   var f=chemCondensedFigure(it.struct); if(f)q.figure=f;
   return q;
 });
-E("u3-73-formula-branch",3,["7.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Count the carbons from the name, branches included, then apply the family general formula; 7.3 names writing the formula.
+// LEVELBASIS: u3-73-formula-branch=carbon count from the name, then the general formula
+E("u3-73-formula-branch",3,["7.3"],2,"gen",function(){
   var T=[
     ["2-methylpropane",4,"alkane"],["2-methylbutane",5,"alkane"],["2,2-dimethylpropane",5,"alkane"],["3-methylpentane",6,"alkane"],["2-methylpentane",6,"alkane"],["2,2-dimethylbutane",6,"alkane"],["2,3-dimethylbutane",6,"alkane"],["3-ethylpentane",7,"alkane"],["3-methylhexane",7,"alkane"],["2-methylhexane",7,"alkane"],["2,4-dimethylpentane",7,"alkane"],["2,3-dimethylpentane",7,"alkane"],["3-ethylhexane",8,"alkane"],["2,2-dimethylpentane",7,"alkane"],["3,3-dimethylpentane",7,"alkane"],["2-methylheptane",8,"alkane"],["3-methylheptane",8,"alkane"],["2,2-dimethylhexane",8,"alkane"],
     ["3-methylbut-1-ene",5,"alkene"],["2-methylbut-2-ene",5,"alkene"],["2-methylbut-1-ene",5,"alkene"],["4-methylpent-1-ene",6,"alkene"],["3-methylpent-2-ene",6,"alkene"],["2-methylpent-2-ene",6,"alkene"],["3-methylhex-1-ene",7,"alkene"],
@@ -4662,7 +4728,9 @@ E("u3-74-isomer-count",3,["7.4"],2,"gen",function(){
     "Draw the chain in every possible arrangement, avoiding repeats: the straight chain, then shorter chains with branches. "+it[0]+" has "+it[3]+" structural isomers.",
     {alkane:it[0],form:form});
 });
-E("u3-74-shared-formula",3,["7.4"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Count the atoms in one of the shown structures, branches and parentheses included; the isomer framing adds no second task, since the formula is shared by definition.
+// LEVELBASIS: u3-74-shared-formula=atom count from a branched condensed structure
+E("u3-74-shared-formula",3,["7.4"],2,"gen",function(){
   var PAIRS=[["butane","CH\u2083CH\u2082CH\u2082CH\u2083","2-methylpropane","CH\u2083CH(CH\u2083)CH\u2083","C4H10","C\u2084H\u2081\u2080"],["pentane","CH\u2083CH\u2082CH\u2082CH\u2082CH\u2083","2-methylbutane","CH\u2083CH(CH\u2083)CH\u2082CH\u2083","C5H12","C\u2085H\u2081\u2082"],["pentane","CH\u2083CH\u2082CH\u2082CH\u2082CH\u2083","2,2-dimethylpropane","C(CH\u2083)\u2084","C5H12","C\u2085H\u2081\u2082"],["2-methylbutane","CH\u2083CH(CH\u2083)CH\u2082CH\u2083","2,2-dimethylpropane","C(CH\u2083)\u2084","C5H12","C\u2085H\u2081\u2082"],["hexane","CH\u2083CH\u2082CH\u2082CH\u2082CH\u2082CH\u2083","2-methylpentane","CH\u2083CH(CH\u2083)CH\u2082CH\u2082CH\u2083","C6H14","C\u2086H\u2081\u2084"],["hexane","CH\u2083CH\u2082CH\u2082CH\u2082CH\u2082CH\u2083","3-methylpentane","CH\u2083CH\u2082CH(CH\u2083)CH\u2082CH\u2083","C6H14","C\u2086H\u2081\u2084"],["2-methylpentane","CH\u2083CH(CH\u2083)CH\u2082CH\u2082CH\u2083","2,2-dimethylbutane","CH\u2083C(CH\u2083)\u2082CH\u2082CH\u2083","C6H14","C\u2086H\u2081\u2084"],["3-methylpentane","CH\u2083CH\u2082CH(CH\u2083)CH\u2082CH\u2083","2,3-dimethylbutane","CH\u2083CH(CH\u2083)CH(CH\u2083)CH\u2083","C6H14","C\u2086H\u2081\u2084"],["but-1-ene","CH\u2082=CHCH\u2082CH\u2083","but-2-ene","CH\u2083CH=CHCH\u2083","C4H8","C\u2084H\u2088"],["but-1-ene","CH\u2082=CHCH\u2082CH\u2083","2-methylpropene","CH\u2082=C(CH\u2083)CH\u2083","C4H8","C\u2084H\u2088"],["but-2-ene","CH\u2083CH=CHCH\u2083","cyclobutane","(CH\u2082)\u2084 ring","C4H8","C\u2084H\u2088"],["pent-1-ene","CH\u2082=CHCH\u2082CH\u2082CH\u2083","pent-2-ene","CH\u2083CH=CHCH\u2082CH\u2083","C5H10","C\u2085H\u2081\u2080"],["pent-1-ene","CH\u2082=CHCH\u2082CH\u2082CH\u2083","2-methylbut-2-ene","CH\u2083C(CH\u2083)=CHCH\u2083","C5H10","C\u2085H\u2081\u2080"],["pent-2-ene","CH\u2083CH=CHCH\u2082CH\u2083","cyclopentane","(CH\u2082)\u2085 ring","C5H10","C\u2085H\u2081\u2080"],["2-methylbut-1-ene","CH\u2082=C(CH\u2083)CH\u2082CH\u2083","3-methylbut-1-ene","CH\u2082=CHCH(CH\u2083)CH\u2083","C5H10","C\u2085H\u2081\u2080"],["propanal","CH\u2083CH\u2082CHO","propanone","CH\u2083COCH\u2083","C3H6O","C\u2083H\u2086O"],["ethanol","CH\u2083CH\u2082OH","methoxymethane","CH\u2083OCH\u2083","C2H6O","C\u2082H\u2086O"],["propan-1-ol","CH\u2083CH\u2082CH\u2082OH","propan-2-ol","CH\u2083CH(OH)CH\u2083","C3H8O","C\u2083H\u2088O"],["propan-1-ol","CH\u2083CH\u2082CH\u2082OH","methoxyethane","CH\u2083OCH\u2082CH\u2083","C3H8O","C\u2083H\u2088O"],["ethanoic acid","CH\u2083COOH","methyl methanoate","HCOOCH\u2083","C2H4O2","C\u2082H\u2084O\u2082"]];
   var TRIPLES=[["pentane","CH\u2083CH\u2082CH\u2082CH\u2082CH\u2083","2-methylbutane","CH\u2083CH(CH\u2083)CH\u2082CH\u2083","2,2-dimethylpropane","C(CH\u2083)\u2084","C5H12","C\u2085H\u2081\u2082"],["hexane","CH\u2083CH\u2082CH\u2082CH\u2082CH\u2082CH\u2083","2-methylpentane","CH\u2083CH(CH\u2083)CH\u2082CH\u2082CH\u2083","3-methylpentane","CH\u2083CH\u2082CH(CH\u2083)CH\u2082CH\u2083","C6H14","C\u2086H\u2081\u2084"],["propan-1-ol","CH\u2083CH\u2082CH\u2082OH","propan-2-ol","CH\u2083CH(OH)CH\u2083","methoxyethane","CH\u2083OCH\u2082CH\u2083","C3H8O","C\u2083H\u2088O"]];
   var useTriple=(ri(0,3)===0); var form=ri(0,2);
@@ -4715,7 +4783,9 @@ E("u3-74-evaluate-claim",3,["7.4"],2,"gen",function(){
     "Isomers must have the same molecular formula and different structures. Here the correct evaluation is: "+correct+".",
     {verdict:c.v,ctx:ctx});
 });
-E("u3-74-relationship",3,["7.4"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Compare the two molecular formulas and the two connectivities: the taught isomer check under 7.4, including the same-compound-drawn-twice case.
+// LEVELBASIS: u3-74-relationship=compare formulas and connectivity, the 7.4 isomer check
+E("u3-74-relationship",3,["7.4"],2,"gen",function(){
   var SAME=[["butane (CH\u2083CH\u2082CH\u2082CH\u2083)","butane (CH\u2083(CH\u2082)\u2082CH\u2083)"],["2-methylpentane (CH\u2083CH(CH\u2083)CH\u2082CH\u2082CH\u2083)","2-methylpentane (CH\u2083CH\u2082CH\u2082CH(CH\u2083)CH\u2083)"],["propan-1-ol (CH\u2083CH\u2082CH\u2082OH)","propan-1-ol (HOCH\u2082CH\u2082CH\u2083)"],["pentane (CH\u2083CH\u2082CH\u2082CH\u2082CH\u2083)","pentane (CH\u2083(CH\u2082)\u2083CH\u2083)"]];
   var ISO=[["butane (CH\u2083CH\u2082CH\u2082CH\u2083)","2-methylpropane (CH\u2083CH(CH\u2083)CH\u2083)"],["pentane (CH\u2083CH\u2082CH\u2082CH\u2082CH\u2083)","2-methylbutane (CH\u2083CH(CH\u2083)CH\u2082CH\u2083)"],["hexane (CH\u2083CH\u2082CH\u2082CH\u2082CH\u2082CH\u2083)","3-methylpentane (CH\u2083CH\u2082CH(CH\u2083)CH\u2082CH\u2083)"],["but-1-ene (CH\u2082=CHCH\u2082CH\u2083)","but-2-ene (CH\u2083CH=CHCH\u2083)"],["propanal (CH\u2083CH\u2082CHO)","propanone (CH\u2083COCH\u2083)"],["ethanol (CH\u2083CH\u2082OH)","methoxymethane (CH\u2083OCH\u2083)"],["propan-1-ol (CH\u2083CH\u2082CH\u2082OH)","methoxyethane (CH\u2083OCH\u2082CH\u2083)"],["pent-1-ene (CH\u2082=CHCH\u2082CH\u2082CH\u2083)","pent-2-ene (CH\u2083CH=CHCH\u2082CH\u2083)"]];
   var DIFF=[["butane (CH\u2083CH\u2082CH\u2082CH\u2083)","pentane (CH\u2083CH\u2082CH\u2082CH\u2082CH\u2083)"],["propene (CH\u2082=CHCH\u2083)","but-1-ene (CH\u2082=CHCH\u2082CH\u2083)"],["ethanol (CH\u2083CH\u2082OH)","propanal (CH\u2083CH\u2082CHO)"],["propane (CH\u2083CH\u2082CH\u2083)","propene (CH\u2082=CHCH\u2083)"],["methane (CH\u2084)","ethane (CH\u2083CH\u2083)"],["ethanoic acid (CH\u2083COOH)","methyl ethanoate (CH\u2083COOCH\u2083)"],["propanone (CH\u2083COCH\u2083)","butan-2-one (CH\u2083COCH\u2082CH\u2083)"],["cyclohexane ((CH\u2082)\u2086 ring)","benzene (C\u2086H\u2086 ring)"]];
@@ -4790,7 +4860,9 @@ E("u3-75-aromatic-or-aliphatic",3,["7.5"],2,"gen",function(){
   if(rep===1){var f=chemCondensedFigure(it[1]); if(f)q.figure=f;}
   return q;
 });
-E("u3-75-benzene-compare",3,["7.5"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 1. Every variant is decided by one recalled distinction (a benzene ring makes a compound aromatic) or by one subtraction from the two formulas given in the stem.
+// LEVELBASIS: u3-75-benzene-compare=one recalled aromatic distinction, or one subtraction from given formulas
+E("u3-75-benzene-compare",3,["7.5"],1,"gen",function(){
   var PAIRS=[
     ["benzene","C\u2086H\u2086","cyclohexane","C\u2086H\u2081\u2082",6],
     ["benzene","C\u2086H\u2086","hexane","C\u2086H\u2081\u2084",8],
@@ -4876,7 +4948,9 @@ E("u3-76-ester-naming",3,["7.6"],2,"gen",function(){
   if(mode===2){var q2=mcq("The ester "+struct+" ("+name+") was made by esterification. Which alcohol was one of the reactants?",al[2],shuffle(ALKYL.map(function(x){return x[2];}).filter(function(x){return x!==al[2];})).slice(0,3),sol,{mode:mode,ester:name}); var f2=chemCondensedFigure(struct); if(f2)q2.figure=f2; return q2;}
   var q3=mcq("The ester "+struct+" ("+name+") was made by esterification. Which carboxylic acid was one of the reactants?",a[2],shuffle(ACIDS.map(function(x){return x[2];}).filter(function(x){return x!==a[2];})).slice(0,3),sol,{mode:mode,ester:name}); var f3=chemCondensedFigure(struct); if(f3)q3.figure=f3; return q3;
 });
-E("u3-76-carbonyl-choice",3,["7.6"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. One taught check decides every deal: what else the carbonyl carbon is bonded to (a hydrogen, a hydroxyl group, an alkoxy group, or two carbons).
+// LEVELBASIS: u3-76-carbonyl-choice=identify the carbonyl family from the carbonyl carbon's other bonds
+E("u3-76-carbonyl-choice",3,["7.6"],2,"gen",function(){
   var ITEMS=[
     ["CH\u2083COOH","C\u2082H\u2084O\u2082","carboxylic acid","it has a -COOH group, with an -OH on the carbonyl carbon"],
     ["CH\u2083CH\u2082COOH","C\u2083H\u2086O\u2082","carboxylic acid","it has a -COOH group, with an -OH on the carbonyl carbon"],
@@ -5002,7 +5076,9 @@ E("u3-77-esterification",3,["7.7"],2,"gen",function(){
   var others=[]; ACIDS.forEach(function(x){ALCS.forEach(function(y){var pp=x[0]+" and "+y[0]; if(pp!==pair){others.push(pp);}});});
   return mcq("The ester "+ester+" is made by esterification. Which pair of reactants was used?",pair,shuffle(others).slice(0,3),sol,{mode:mode,ester:ester});
 });
-E("u3-77-cracking",3,["7.7"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. 7.7 names predicting the reactions of selected organic compounds; the check run on each option is the taught cracking routine, an alkane plus an alkene whose atom totals match the parent.
+// LEVELBASIS: u3-77-cracking=atom-balance check on the cracking products, the 7.7 routine
+E("u3-77-cracking",3,["7.7"],2,"gen",function(){
   var SB=["\u2080","\u2081","\u2082","\u2083","\u2084","\u2085","\u2086","\u2087","\u2088","\u2089"];
   function SN(k){return String(k).split("").map(function(d){return SB[+d];}).join("");}
   var roots=["","","eth","prop","but","pent","hex","hept","oct","non","dec","undec","dodec"];
@@ -5023,7 +5099,9 @@ E("u3-77-cracking",3,["7.7"],3,"gen",function(){
     "Cracking rearranges the atoms without adding or losing any. The parent has "+T+" carbons and "+(2*T+2)+" hydrogens. Only the correct pair adds up to the same totals: an alkane with "+a+" carbons and an alkene with "+b+" carbons.",
     {total:T,a:a,form:form});
 });
-E("u3-77-reaction-analysis",3,["7.7"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Classify the described reaction among the taught types and pair it with the product that follows; both halves are the standard 7.7 identifications.
+// LEVELBASIS: u3-77-reaction-analysis=classify the reaction type and pair its product
+E("u3-77-reaction-analysis",3,["7.7"],2,"gen",function(){
   var SC=[];
   [["methane","CH\u2084"],["propane","C\u2083H\u2088"],["pentane","C\u2085H\u2081\u2082"],["ethene","C\u2082H\u2084"],["propyne","C\u2083H\u2084"]].forEach(function(x){SC.push({desc:x[0]+" ("+x[1]+") burns in excess oxygen",type:"Complete combustion",prod:"carbon dioxide and water",wt:["Addition","Esterification","Cracking"],wp:["ethane","propan-2-ol","ethyl ethanoate"]});});
   [["ethene","hydrogen","ethane"],["propene","hydrogen","propane"],["propene","bromine","1,2-dibromopropane"],["but-1-ene","water","butan-2-ol"],["but-2-ene","bromine","2,3-dibromobutane"],["pent-1-ene","hydrogen","pentane"]].forEach(function(x){SC.push({desc:x[0]+" reacts with "+x[1]+" across its double bond",type:"Addition",prod:x[2],wt:["Complete combustion","Esterification","Cracking"],wp:["carbon dioxide and water","methyl ethanoate","a shorter alkane and an alkene"]});});
@@ -5213,7 +5291,9 @@ E("u3-73-mc-name-unsaturated-branch",3,["7.3"],2,"gen",function(){
    2 (2 marks, Level 3). SME-flagged for the
    specialist pass. */
 
-E("u3-76-cr-family-identify", 3, ["7.6"], 3, "var", varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Name the family and its functional group, and count the atoms group by group to a molecular formula: three taught identifications bundled in one item.
+// LEVELBASIS: u3-76-cr-family-identify=family, functional group and atom count, the 7.6 identifications
+E("u3-76-cr-family-identify", 3, ["7.6"], 2, "var", varset([
   function () {
     return textq("A compound has the condensed structure CH\u2083COOCH\u2083.\n(a) Name the derivative family this compound belongs to. (1)\n(b) Name the functional group that identifies the family, and give the compound's molecular formula, counting every atom. Write the formula without subscripts, in the order C, then H, then other elements, for example C3H6O2. (1)",
       ["ester; ester group (-COO-); C3H6O2"],
@@ -5535,3 +5615,10 @@ window.__BANK_CRMARKS={"br-b1-ion-electrons":2,"br-b1-isotopes-def":2,"br-b1-neu
    multiple-choice questions may be stripped to constructed
    response, class a (online-checkable) or b (print/self-check). */
 window.__BANK_BIMODAL={"br-b1-isotopes-def":"a","br-b2-why-not-whole":"b","br-b3-binary-name":"a","br-b3-molecular-poly":"a","u1-51-acids-hydrates":"a","u1-51-formula-to-name":"a","u1-51-mc-correct-formula":"a","u1-51-name-to-formula":"a","u1-510-application-idea":"b","u1-510-application-reasoning":"b","u1-510-mc-stoich-use":"b","u1-52-mc-mass-moles":"a","u1-52-mc-mass-volume-stp":"a","u1-52-mc-molar-mass":"a","u1-52-mc-moles-particles":"a","u1-53-evaporation":"b","u1-53-identify-type":"a","u1-53-observations":"b","u1-54-add-solvent-or-solute":"a","u1-54-two-changes":"b","u1-54-what-stays-constant":"b","u1-55-compare-solubility-data":"a","u1-55-explain-variation":"b","u1-55-like-dissolves-like":"a","u1-55-polarity-prediction":"a","u1-55-temperature-effects":"b","u1-56-precipitate-ions":"a","u1-56-precipitate-or-soluble":"a","u1-56-solubility-rule":"a","u1-56-which-mixture-precipitates":"a","u1-57-balance-then-ratio":"a","u1-57-identify-ratio":"a","u1-57-moles-mcq":"a","u1-58-mc-limiting":"a","u1-58-mc-mass-mass":"a","u1-58-mc-mole-ratio":"a","u1-59-maximize-yield":"b","u1-59-why-yield-is-low":"b","u2-01":"a","u2-04":"a","u2-06":"a","u2-09":"a","u2-10":"a","u2-11":"a","u2-13":"a","u2-14":"a","u2-15":"a","u2-17":"b","u2-19":"b","u2-20":"a","u2-21":"a","u2-22":"a","u2-24":"a","u2-30":"a","u2-31":"a","u2-32":"a","u2-34":"a","u2-35":"b","u2-36":"a","u2-37":"b","u2-39":"b","u2-40":"b","u2-41":"b","u2-42":"b","u2-43":"a","u2-47":"a","u2-48":"b","u2-49":"b","u2-50":"a","u2-51":"b","u2-52":"a","u2-53":"b","u2-54":"b","u2-55":"b","u2-57":"a","u2-58":"b","u2-59":"a","u2-60":"b","u2-61":"a","u2-611-mc-from-mass":"a","u2-611-mc-mass-dissolved":"a","u2-64":"a","u2-65":"a","u2-66":"a","u2-67":"b","u2-69":"b","u2-72":"b","u2-73":"b","u2-74":"b","u2-75":"b","u2-76":"a","u2-78":"a","u3-71-bond-types":"a","u3-71-carbon-bonds":"a","u3-71-catenation":"a","u3-71-why-many-var":"b","u3-72-classify-pair":"a","u3-72-family-from-group":"a","u3-72-family-from-name":"a","u3-72-family-from-structure":"a","u3-72-formula-family":"a","u3-72-saturation":"a","u3-73-mc-name-unsaturated-branch":"a","u3-73-name-alkane":"a","u3-73-name-unsaturated":"a","u3-74-def":"a","u3-74-evaluate-claim":"b","u3-74-which-pair":"a","u3-75-aromatic-or-aliphatic":"a","u3-75-benzene-basics":"a","u3-75-benzene-compare":"a","u3-75-name-derivative":"a","u3-76-ester-naming":"a","u3-76-group-id":"a","u3-76-name-derivative":"a","u3-77-addition-product":"a","u3-77-combustion-equation":"a","u3-77-cracking":"a","u3-77-esterification":"a","u3-77-reaction-analysis":"a","u3-78-add-or-cond":"a","u3-78-natural-or-synthetic":"a","u3-78-polymer-from-monomer":"a","u3-78-polymer-uses-var":"a"};
+/* ============ Level basis labels (generated) ============ */
+/* Built by assemble-bank.py from the LEVELBASIS comments at each
+   audited entry (November 25, 2026): the criterion that decided
+   the entry's level under the adopted criteria card, shown in
+   teacher mode beside the level on the question card. Entries
+   no audit has covered have no label. */
+window.__BANK_LEVELBASIS={"u1-52-mass-to-particles":"mass-to-moles-to-particles conversion chain; molar mass given in the stem","u1-52-mc-mass-volume-stp":"mass-to-moles-to-volume chain with both constants given","u1-53-predict-state":"classify the resulting solution state against the 5.3 equilibrium definitions","u1-54-rate-comparison":"apply the dynamic equilibrium model to one disturbance","u1-54-two-changes":"track two sequential changes to their net state; the reversal frames defeat the change-implies-difference response","u1-55-temperature-prediction":"one recalled solubility-temperature trend","u1-56-precipitate-formula-advanced":"Solubility Rules table plus charge balance, the routine 5.6 names","u1-57-balance-then-ratio":"balance, then read the mole ratio","u1-57-particles-ratio":"particles-to-moles conversion, then the mole ratio","u1-58-excess-remaining":"limiting-reactant chain extended to the excess remaining","u1-58-limiting-theoretical-yield":"limiting-reactant test on both reactants, then the yield chain 5.8 names","u1-58-mc-limiting":"ratio-units comparison, the taught limiting test","u1-59-maximize-yield":"match the scenario to the taught yield-improvement catalogue 5.9 names","u1-59-over-100-diagnosis":"the stem states the contaminant; match it to its restatement","u1-59-why-yield-is-low":"match the stated loss to the taught yield-loss catalogue","u2-06":"count electrons in the Lewis structure; match the octet case","u2-11":"count electron regions and read the VSEPR shape, the 6.2 routine","u2-16":"the hydrogen-on-N/O/F check applied to each option","u2-25":"recognize the taught intermolecular-force explanation for a canonical comparison","u2-27":"name the attraction behind a boiling point difference from the structural difference","u2-32":"criss-cross charge balance, reduced","u2-41":"one lattice-model feature predicts the property asked, as 6.8 names","u2-50":"like-dissolves-like polarity match","u2-53":"recognize the taught charge-attraction explanation in a fixed option set","u2-56":"the taught melting point depression explanation applied to a context, as 6.12 names","u2-60":"classify from the property table, the performance 6.13 names","u2-61":"the 6.13 classification routine applied to two samples","u2-64":"one pointed-out structural feature decides both predictions","u2-67":"recognize the taught lattice account against the standard molecules misconception","u2-70":"electrons released per atom compared through the electron sea model, as 6.9 names","u3-72-classify-pair":"classify each compound by its functional group, the performance 7.2 names","u3-73-formula-branch":"carbon count from the name, then the general formula","u3-73-name-hard":"the IUPAC naming routine 7.3 names","u3-74-relationship":"compare formulas and connectivity, the 7.4 isomer check","u3-74-shared-formula":"atom count from a branched condensed structure","u3-75-benzene-compare":"one recalled aromatic distinction, or one subtraction from given formulas","u3-76-carbonyl-choice":"identify the carbonyl family from the carbonyl carbon's other bonds","u3-76-cr-family-identify":"family, functional group and atom count, the 7.6 identifications","u3-77-cracking":"atom-balance check on the cracking products, the 7.7 routine","u3-77-reaction-analysis":"classify the reaction type and pair its product"};

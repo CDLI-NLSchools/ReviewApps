@@ -21,6 +21,113 @@
 // CRMARKS: u2-72=2
 // CRMARKS: u2-73=2
 // CRMARKS: u2-74=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u2-01=2
+// CRMARKS: u2-04=2
+// CRMARKS: u2-06=3
+// CRMARKS: u2-09=2
+// CRMARKS: u2-10=2
+// CRMARKS: u2-11=3
+// CRMARKS: u2-13=2
+// CRMARKS: u2-14=2
+// CRMARKS: u2-15=2
+// CRMARKS: u2-17=2
+// CRMARKS: u2-19=3
+// CRMARKS: u2-20=2
+// CRMARKS: u2-21=2
+// CRMARKS: u2-22=2
+// CRMARKS: u2-24=2
+// CRMARKS: u2-30=2
+// CRMARKS: u2-31=2
+// CRMARKS: u2-32=3
+// CRMARKS: u2-34=2
+// CRMARKS: u2-35=3
+// CRMARKS: u2-36=2
+// CRMARKS: u2-37=2
+// CRMARKS: u2-39=3
+// CRMARKS: u2-40=3
+// CRMARKS: u2-41=3
+// CRMARKS: u2-42=2
+// CRMARKS: u2-43=2
+// CRMARKS: u2-47=2
+// CRMARKS: u2-48=3
+// CRMARKS: u2-49=3
+// CRMARKS: u2-50=3
+// CRMARKS: u2-54=3
+// CRMARKS: u2-55=3
+// CRMARKS: u2-57=2
+// CRMARKS: u2-58=3
+// CRMARKS: u2-59=2
+// CRMARKS: u2-60=3
+// CRMARKS: u2-61=3
+// CRMARKS: u2-64=3
+// CRMARKS: u2-65=2
+// CRMARKS: u2-66=2
+// CRMARKS: u2-67=4
+// CRMARKS: u2-69=3
+// CRMARKS: u2-75=2
+// CRMARKS: u2-76=2
+// CRMARKS: u2-78=2
+// CRMARKS: u2-611-mc-from-mass=2
+// CRMARKS: u2-611-mc-mass-dissolved=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u2-01=a
+// BIMODAL: u2-04=a
+// BIMODAL: u2-06=a
+// BIMODAL: u2-09=a
+// BIMODAL: u2-10=a
+// BIMODAL: u2-11=a
+// BIMODAL: u2-13=a
+// BIMODAL: u2-14=a
+// BIMODAL: u2-15=a
+// BIMODAL: u2-17=b
+// BIMODAL: u2-19=b
+// BIMODAL: u2-20=a
+// BIMODAL: u2-21=a
+// BIMODAL: u2-22=a
+// BIMODAL: u2-24=a
+// BIMODAL: u2-30=a
+// BIMODAL: u2-31=a
+// BIMODAL: u2-32=a
+// BIMODAL: u2-34=a
+// BIMODAL: u2-35=b
+// BIMODAL: u2-36=a
+// BIMODAL: u2-37=b
+// BIMODAL: u2-39=b
+// BIMODAL: u2-40=b
+// BIMODAL: u2-41=b
+// BIMODAL: u2-42=b
+// BIMODAL: u2-43=a
+// BIMODAL: u2-47=a
+// BIMODAL: u2-48=b
+// BIMODAL: u2-49=b
+// BIMODAL: u2-50=a
+// 6.11 forces rebuild, November 25, 2026: the six rebuilt entries are registered
+// bimodal so they can serve Section B stripped; u2-52 is class a (subscript-free
+// formula key), the other five are class b (prose keys, self-check).
+// BIMODAL: u2-51=b
+// BIMODAL: u2-52=a
+// BIMODAL: u2-53=b
+// BIMODAL: u2-54=b
+// BIMODAL: u2-55=b
+// BIMODAL: u2-57=a
+// BIMODAL: u2-58=b
+// BIMODAL: u2-59=a
+// BIMODAL: u2-60=b
+// BIMODAL: u2-61=a
+// BIMODAL: u2-64=a
+// BIMODAL: u2-65=a
+// BIMODAL: u2-66=a
+// BIMODAL: u2-67=b
+// BIMODAL: u2-69=b
+// BIMODAL: u2-72=b
+// BIMODAL: u2-73=b
+// BIMODAL: u2-74=b
+// BIMODAL: u2-75=b
+// BIMODAL: u2-76=a
+// BIMODAL: u2-78=a
+// BIMODAL: u2-611-mc-from-mass=a
+// BIMODAL: u2-611-mc-mass-dissolved=a
 
 // 6.1 Formation of covalent bonds
 E("u2-01", 2, ["6.1"], 1, "gen", function () {
@@ -38,10 +145,10 @@ E("u2-01", 2, ["6.1"], 1, "gen", function () {
   var e = pick(ex), q = pick([0, 1, 2]), ans, prompt;
   if (q === 0) { ans = e.p; prompt = "In the " + e.b + " bond in " + e.m + ", how many pairs of electrons are shared between the two atoms?"; }
   else if (q === 1) { ans = 2 * e.p; prompt = "In the " + e.b + " bond in " + e.m + ", how many electrons are shared between the two atoms in total?"; }
-  else { ans = e.p; prompt = "The " + e.b + " bond in " + e.m + " is a " + e.t + " bond. What is its bond order?"; }
+  else { ans = e.p; prompt = "In the " + e.b + " bond in " + e.m + ", how many electrons does each of the two atoms contribute to the bond?"; }
   var ds = [], offs = [1, -1, 2, 3], oi = 0;
   while (ds.length < 3 && oi < offs.length) { var v = ans + offs[oi++]; if (v >= 0 && v !== ans && ds.indexOf(String(v)) < 0) ds.push(String(v)); }
-  return mcq(prompt, String(ans), ds, "A single bond shares 1 pair of electrons, a double bond shares 2 pairs and a triple bond shares 3 pairs. Each shared pair contains 2 electrons, and the bond order equals the number of shared pairs. The bond shown is a " + e.t + " bond, so the answer is " + ans + ".", { mol: e.m, bond: e.t, ask: q });
+  return mcq(prompt, String(ans), ds, "A single bond shares 1 pair of electrons, a double bond shares 2 pairs and a triple bond shares 3 pairs. Each shared pair contains 2 electrons, one contributed by each of the two atoms. The bond shown is a " + e.t + " bond, so the answer is " + ans + ".", { mol: e.m, bond: e.t, ask: q });
 });
 
 E("u2-02", 2, ["6.1"], 2, "gen", function () {
@@ -129,7 +236,9 @@ E("u2-05", 2, ["6.1"], 2, "gen", function () {
   return mcq(prompt, String(ans), ds2, "A single bond contains 1 shared pair, a double bond contains 2 shared pairs and a triple bond contains 3 shared pairs. Each pair is 2 electrons. The " + e.t + " bond in " + e.m + " therefore contains " + e.p + " shared pair or pairs, which is " + (2 * e.p) + " shared electrons.", { mol: e.m, bond: e.t, ask: q });
 });
 
-E("u2-06", 2, ["6.1"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Count the electrons around the named atom in the usual Lewis structure and match the count to the taught octet-case catalogue of 6.1 (complete, incomplete, expanded, duet, odd electron).
+// LEVELBASIS: u2-06=count electrons in the Lewis structure; match the octet case
+E("u2-06", 2, ["6.1"], 2, "gen", function () {
   var sc = [
     { m: "BF₃", c: "boron", n: 6, k: "an incomplete octet" }, { m: "BCl₃", c: "boron", n: 6, k: "an incomplete octet" },
     { m: "BeCl₂", c: "beryllium", n: 4, k: "an incomplete octet" }, { m: "BeH₂", c: "beryllium", n: 4, k: "an incomplete octet" },
@@ -258,7 +367,9 @@ E("u2-10", 2, ["6.2"], 2, "gen", function () {
   return mcq(prompt, ans, ds2, "Count all electron regions on the central atom of " + m.f + ", including lone pairs, to get the electron pair geometry, which is " + m.g + ". Then describe only the positions of the atoms to get the molecular shape, which is " + m.s + ". The description asked for is " + ans + ".", { mol: m.f, ask: q });
 });
 
-E("u2-11", 2, ["6.2"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. 6.2 names the structural model in terms of the various electron pairs; counting bonding regions and lone pairs and reading the shape is that routine, and the unfamiliar molecule is the same central-atom pattern re-skinned.
+// LEVELBASIS: u2-11=count electron regions and read the VSEPR shape, the 6.2 routine
+E("u2-11", 2, ["6.2"], 2, "gen", function () {
   var ms = [
     { f: "SiH₄", br: 4, lp: 0, g: "tetrahedral", s: "tetrahedral" }, { f: "GeH₄", br: 4, lp: 0, g: "tetrahedral", s: "tetrahedral" },
     { f: "PH₃", br: 3, lp: 1, g: "tetrahedral", s: "trigonal pyramidal" }, { f: "AsH₃", br: 3, lp: 1, g: "tetrahedral", s: "trigonal pyramidal" },
@@ -368,7 +479,9 @@ E("u2-15", 2, ["6.3"], 2, "gen", function () {
   return mcq("A set of " + fam.name + " is shown with the number of electrons in each particle: " + label + ". Which member of the set has the " + ask + "?", target[0], ds, "London dispersion forces grow as the electron cloud gets larger and easier to distort, which happens as the number of electrons and the size of the particle increase. In this set the electron counts run from " + sortedBy[0][1] + " to " + sortedBy[sortedBy.length - 1][1] + ". The member asked for is " + target[0] + " with " + target[1] + " electrons.", { family: fam.name, target: target[0] });
 });
 
-E("u2-16", 2, ["6.3"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. One taught check per substance (hydrogen bonded directly to nitrogen, oxygen or fluorine) decides every option; 6.3 names illustrating and explaining hydrogen bonds.
+// LEVELBASIS: u2-16=the hydrogen-on-N/O/F check applied to each option
+E("u2-16", 2, ["6.3"], 2, "gen", function () {
   var yes = [
     { f: "CH₃CH₂OH (ethanol)", why: "its hydrogen atoms on oxygen" }, { f: "CH₃NH₂ (methylamine)", why: "its hydrogen atoms on nitrogen" },
     { f: "HOCH₂CH₂OH (ethylene glycol)", why: "its hydrogen atoms on oxygen" }, { f: "CH₃CH₂NH₂ (ethylamine)", why: "its hydrogen atoms on nitrogen" },
@@ -612,7 +725,9 @@ E("u2-24", 2, ["6.5"], 2, "gen", function () {
   return mcq("Melting points are listed for four molecular solids: " + table + ". Judged by the attractions between their molecules, which solid needs the " + (mode === 0 ? "most energy to melt, because its intermolecular attractions are strongest" : "least energy to melt, because its intermolecular attractions are weakest") + "?", target.f, ds, "Melting a molecular solid means overcoming the attractions between its molecules, not the covalent bonds inside them. A higher melting point signals stronger intermolecular attractions and a lower melting point signals weaker ones. In this set the melting points run from " + byMp[0].mp + " °C to " + byMp[byMp.length - 1].mp + " °C, and the solid asked for is " + target.f + ".", { substance: target.f, mode: mode });
 });
 
-E("u2-25", 2, ["6.5"], 3, "var", varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The comparisons are the canonical set pieces of 6.5 (chain length and dispersion, hydrogen bonding against mass, the two halogens, the isomer pair); the key is the taught explanation recognized in an option list.
+// LEVELBASIS: u2-25=recognize the taught intermolecular-force explanation for a canonical comparison
+E("u2-25", 2, ["6.5"], 2, "var", varset([
   function () {
     var correct = "Water forms hydrogen bonds between its molecules, which are far stronger than the dispersion forces in methane, so far more energy is needed to separate water molecules";
     var ds = ["Water molecules are held together by ionic attractions, while methane molecules are held by covalent bonds", "Methane has stronger covalent bonds inside its molecules, and bond strength inside the molecule sets the boiling point", "Water boils higher because its molecules are heavier and gravity holds them in the liquid"];
@@ -660,7 +775,9 @@ E("u2-26", 2, ["6.5"], 2, "gen", function () {
   return textq("Substance A is a polar molecule with a large dipole, about " + dA + " units on a relative scale, and no hydrogen bonded to nitrogen, oxygen or fluorine. It boils at " + bpA3 + " °C. Substance B is a nonpolar molecule of similar size and boils at " + bpB3 + " °C. Name the attraction between molecules of A, beyond dispersion, that raises its boiling point.", ["dipole dipole forces", "dipole dipole attractions", "dipole forces"], "Substance A is polar, so the positive end of one molecule attracts the negative end of the next. Those dipole dipole attractions add to the dispersion forces that both substances have. A has no hydrogen on nitrogen, oxygen or fluorine, so hydrogen bonding is not available. The extra attraction in A is dipole dipole forces.", { dipole: dA });
 });
 
-E("u2-27", 2, ["6.5"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. One application of the taught force model: identify the deciding structural difference in the pair and name the attraction behind the higher boiling point.
+// LEVELBASIS: u2-27=name the attraction behind a boiling point difference from the structural difference
+E("u2-27", 2, ["6.5"], 2, "gen", function () {
   var pairs = [
     { a: "CH₃NH₂", b: "CH₃SH", ans: ["hydrogen bonding", "hydrogen bonds"], why: "methylamine has hydrogen bonded to nitrogen, while CH₃SH does not hydrogen bond to itself" },
     { a: "CH₃CH₂OH", b: "CH₃CH₂SH", ans: ["hydrogen bonding", "hydrogen bonds"], why: "ethanol has hydrogen bonded to oxygen, while the sulfur compound does not hydrogen bond to itself" },
@@ -813,7 +930,9 @@ E("u2-31", 2, ["6.6"], 2, "gen", function () {
   return mcq("When " + p.m + " reacts with " + p.n + ", which pair of ions is formed?", correct1, ds1, "The metal " + p.m + " loses its outer electrons and becomes " + p.mi + ". The nonmetal " + p.n + " gains electrons until its outer shell is complete and becomes " + p.ni + ". Together they give the pair " + correct1 + ".", { metal: p.m, nonmetal: p.n });
 });
 
-E("u2-32", 2, ["6.6"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The criss-cross charge balance, reduced to smallest whole numbers, is the taught formula routine for ionic compounds under 6.6.
+// LEVELBASIS: u2-32=criss-cross charge balance, reduced
+E("u2-32", 2, ["6.6"], 2, "gen", function () {
   var sub = function (n) { return String(n).split("").map(function (d) { return "₀₁₂₃₄₅₆₇₈₉"[Number(d)]; }).join(""); };
   var gcd = function (a, b) { return b === 0 ? a : gcd(b, a % b); };
   var metals = [{ s: "Na", c: 1 }, { s: "K", c: 1 }, { s: "Mg", c: 2 }, { s: "Ca", c: 2 }, { s: "Al", c: 3 }, { s: "Zn", c: 2 }];
@@ -1056,7 +1175,9 @@ E("u2-40", 2, ["6.8"], 2, "gen", function () {
   return mcq("Which solvent is the best choice for dissolving " + c + ", and why?", correct1, ds1, "The negative ends of water molecules attract the cations of " + c + " and the positive ends attract its anions. These attractions compete with the lattice attractions and surround each ion, carrying it into solution. Nonpolar solvents cannot attract ions in this way.", { compound: c });
 });
 
-E("u2-41", 2, ["6.8"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. 6.8 names identifying the properties of ionic substances and relating them to their structure; each deal asks for one property, decided by one feature of the taught lattice model.
+// LEVELBASIS: u2-41=one lattice-model feature predicts the property asked, as 6.8 names
+E("u2-41", 2, ["6.8"], 2, "gen", function () {
   var comps = ["rubidium chloride", "strontium oxide", "caesium fluoride", "barium bromide", "strontium chloride", "rubidium iodide", "caesium chloride", "barium fluoride", "strontium sulfide", "rubidium bromide", "strontium nitrate", "barium iodide", "caesium bromide", "strontium bromide", "rubidium fluoride", "barium chloride"];
   var c = pick(comps), q = pick([0, 1, 2, 3]);
   var props = [
@@ -1276,7 +1397,9 @@ E("u2-49", 2, ["6.10"], 2, "gen", function () {
   return mcq("A student tests the nonpolar substance " + np + " with two solvents, oil and water, " + ctx + ". Which prediction is correct?", correct1, ds1, "Like dissolves like. " + np + " is nonpolar, so it mixes with the nonpolar oil, where dispersion attractions between the molecules can replace the attractions broken on each side. In water it would have to break strong hydrogen bonds and gain only weak attractions in return, so it stays undissolved.", { substance: np });
 });
 
-E("u2-50", 2, ["6.10"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The like-dissolves-like rule of 6.10 applied once per deal: match the polarity types, or read off the mismatch.
+// LEVELBASIS: u2-50=like-dissolves-like polarity match
+E("u2-50", 2, ["6.10"], 2, "gen", function () {
   var solutes = [
     { f: "sugar", pol: true }, { f: "ethanol", pol: true }, { f: "glucose", pol: true }, { f: "acetone", pol: true },
     { f: "urea", pol: true }, { f: "methanol", pol: true }, { f: "citric acid", pol: true }, { f: "glycerol", pol: true },
@@ -1308,64 +1431,156 @@ E("u2-50", 2, ["6.10"], 3, "gen", function () {
   return mcq("Which solvent will dissolve " + su.f + ", a " + (su.pol ? "polar" : "nonpolar") + " substance, most readily?", correctSv, ds2, "Choose a solvent of the same type as the solute, so that solute to solvent attractions can replace the attractions broken during dissolving. " + su.f + " is " + (su.pol ? "polar" : "nonpolar") + ", and of the options only " + correctSv + " is of the matching type, following the rule that like dissolves like.", { solute: su.f, solvent: correctSv });
 });
 
-// 6.11 Molar solubility
+// 6.11 Solubility of ionic compounds: forces of attraction
+/* Reworked Nov 24, 2026 as data sheet rules questions, then rebuilt
+   Nov 25, 2026 (Jason's ruling, on the teacher's second round of
+   feedback): reading the Solubility Rules table to class a compound
+   is the Unit 1 skill (indicator 5.6, covered by the u1-56 family),
+   while 6.11 in Unit 2 is read through forces of attraction: an
+   ionic compound dissolves when the attractions between its ions
+   and water overcome the attractions between the ions themselves,
+   and doubly charged ions attract each other far more strongly
+   than singly charged ones. The eight entries below reason that
+   way. SOL611 is kept as the factual backbone: every compound's
+   class in it is the data sheet table's own call, including its
+   trap cases (sulfides of Group IIA ions and hydroxides of Sr2+
+   and Ba2+ are high; CaSO4 and Ag2SO4 are low), and every key
+   below agrees with it. Fluorides are absent because the table
+   has no fluoride column. The molar-solubility calculations that
+   originally filled these slots were ruled offside on Nov 24. */
+var SOL611 = [
+  ["NaCl", 1, "halide", "compounds of Group IA ions are all high solubility, and sodium is a Group IA ion"],
+  ["KCl", 1, "halide", "compounds of Group IA ions are all high solubility, and potassium is a Group IA ion"],
+  ["LiCl", 1, "halide", "compounds of Group IA ions are all high solubility, and lithium is a Group IA ion"],
+  ["KBr", 1, "halide", "compounds of Group IA ions are all high solubility, and potassium is a Group IA ion"],
+  ["NaBr", 1, "halide", "compounds of Group IA ions are all high solubility, and sodium is a Group IA ion"],
+  ["KI", 1, "halide", "compounds of Group IA ions are all high solubility, and potassium is a Group IA ion"],
+  ["NaI", 1, "halide", "compounds of Group IA ions are all high solubility, and sodium is a Group IA ion"],
+  ["MgCl₂", 1, "halide", "chlorides are high solubility for most cations, and magnesium is not one of the listed low-solubility cations"],
+  ["CaCl₂", 1, "halide", "chlorides are high solubility for most cations, and calcium is not one of the listed low-solubility cations"],
+  ["BaCl₂", 1, "halide", "chlorides are high solubility for most cations, and barium is not one of the listed low-solubility cations"],
+  ["ZnCl₂", 1, "halide", "chlorides are high solubility for most cations, and zinc is not one of the listed low-solubility cations"],
+  ["FeCl₂", 1, "halide", "chlorides are high solubility for most cations, and iron(II) is not one of the listed low-solubility cations"],
+  ["CaBr₂", 1, "halide", "bromides are high solubility for most cations, and calcium is not one of the listed low-solubility cations"],
+  ["NH₄Cl", 1, "halide", "ammonium compounds are all high solubility"],
+  ["NaNO₃", 1, "nitrate", "nitrates are all high solubility"],
+  ["KNO₃", 1, "nitrate", "nitrates are all high solubility"],
+  ["AgNO₃", 1, "nitrate", "nitrates are all high solubility, whichever cation they are paired with"],
+  ["Ca(NO₃)₂", 1, "nitrate", "nitrates are all high solubility"],
+  ["KClO₃", 1, "chlorate", "chlorates are all high solubility"],
+  ["NaClO₄", 1, "perchlorate", "perchlorates are all high solubility"],
+  ["Na₂SO₄", 1, "sulfate", "sulfates are high solubility for most cations, and sodium is not one of the listed low-solubility cations"],
+  ["K₂SO₄", 1, "sulfate", "sulfates are high solubility for most cations, and potassium is not one of the listed low-solubility cations"],
+  ["MgSO₄", 1, "sulfate", "sulfates are high solubility for most cations, and magnesium is not one of the listed low-solubility cations"],
+  ["CuSO₄", 1, "sulfate", "sulfates are high solubility for most cations, and copper(II) is not one of the listed low-solubility cations"],
+  ["(NH₄)₂SO₄", 1, "sulfate", "ammonium compounds are all high solubility"],
+  ["Na₂CO₃", 1, "carbonate", "carbonates are high solubility for Group IA ions, and sodium is a Group IA ion"],
+  ["(NH₄)₂CO₃", 1, "carbonate", "carbonates are high solubility for ammonium compounds"],
+  ["K₂S", 1, "sulfide", "sulfides are high solubility for Group IA ions, and potassium is a Group IA ion"],
+  ["CaS", 1, "sulfide", "sulfides are high solubility for Group IIA ions, and calcium is a Group IIA ion"],
+  ["MgS", 1, "sulfide", "sulfides are high solubility for Group IIA ions, and magnesium is a Group IIA ion"],
+  ["NaOH", 1, "hydroxide", "hydroxides are high solubility for Group IA ions, and sodium is a Group IA ion"],
+  ["KOH", 1, "hydroxide", "hydroxides are high solubility for Group IA ions, and potassium is a Group IA ion"],
+  ["Ba(OH)₂", 1, "hydroxide", "the table lists barium as one of the cations whose hydroxides are high solubility"],
+  ["Sr(OH)₂", 1, "hydroxide", "the table lists strontium as one of the cations whose hydroxides are high solubility"],
+  ["CH₃COONa", 1, "acetate", "acetates are high solubility for most cations, and sodium is not one of the listed low-solubility cations"],
+  ["AgCl", 0, "halide", "the table lists silver as a low-solubility cation for chlorides"],
+  ["AgBr", 0, "halide", "the table lists silver as a low-solubility cation for bromides"],
+  ["AgI", 0, "halide", "the table lists silver as a low-solubility cation for iodides"],
+  ["PbCl₂", 0, "halide", "the table lists lead as a low-solubility cation for chlorides"],
+  ["CuCl", 0, "halide", "the table lists copper(I) as a low-solubility cation for chlorides"],
+  ["BaSO₄", 0, "sulfate", "the table lists barium as a low-solubility cation for sulfates"],
+  ["CaSO₄", 0, "sulfate", "the table lists calcium as a low-solubility cation for sulfates"],
+  ["SrSO₄", 0, "sulfate", "the table lists strontium as a low-solubility cation for sulfates"],
+  ["PbSO₄", 0, "sulfate", "the table lists lead as a low-solubility cation for sulfates"],
+  ["Ag₂SO₄", 0, "sulfate", "the table lists silver as a low-solubility cation for sulfates"],
+  ["CaCO₃", 0, "carbonate", "carbonates are low solubility for most cations other than Group IA ions and ammonium"],
+  ["BaCO₃", 0, "carbonate", "carbonates are low solubility for most cations other than Group IA ions and ammonium"],
+  ["MgCO₃", 0, "carbonate", "carbonates are low solubility for most cations other than Group IA ions and ammonium"],
+  ["PbCO₃", 0, "carbonate", "carbonates are low solubility for most cations other than Group IA ions and ammonium"],
+  ["Ca₃(PO₄)₂", 0, "phosphate", "phosphates are low solubility for most cations other than Group IA ions and ammonium"],
+  ["CaSO₃", 0, "sulfite", "sulfites are low solubility for most cations other than Group IA ions and ammonium"],
+  ["Mg(OH)₂", 0, "hydroxide", "hydroxides are low solubility for most cations, and magnesium is not one of the listed high-solubility exceptions"],
+  ["Fe(OH)₃", 0, "hydroxide", "hydroxides are low solubility for most cations, and iron(III) is not one of the listed high-solubility exceptions"],
+  ["Cu(OH)₂", 0, "hydroxide", "hydroxides are low solubility for most cations, and copper(II) is not one of the listed high-solubility exceptions"],
+  ["Zn(OH)₂", 0, "hydroxide", "hydroxides are low solubility for most cations, and zinc is not one of the listed high-solubility exceptions"],
+  ["ZnS", 0, "sulfide", "sulfides are low solubility for most cations other than Group IA, Group IIA and ammonium"],
+  ["PbS", 0, "sulfide", "sulfides are low solubility for most cations other than Group IA, Group IIA and ammonium"],
+  ["CuS", 0, "sulfide", "sulfides are low solubility for most cations other than Group IA, Group IIA and ammonium"],
+  ["FeS", 0, "sulfide", "sulfides are low solubility for most cations other than Group IA, Group IIA and ammonium"],
+  ["CH₃COOAg", 0, "acetate", "the table lists silver as a low-solubility cation for acetates"]
+];
+function sol611pool(hi) { return SOL611.filter(function (c) { return (c[1] === 1) === hi; }); }
+function sol611take(arr, n) { return shuffle(arr.slice()).slice(0, n); }
+function sol611mix(n, nLow) { return shuffle(sol611take(sol611pool(false), nLow).concat(sol611take(sol611pool(true), n - nLow))); }
+function sol611names(set) { return set.map(function (c) { return c[0]; }).join(", "); }
+function sol611why(set) { return set.map(function (c) { return c[0] + " has " + (c[1] ? "high" : "low") + " solubility, because " + c[3] + "."; }).join(" "); }
+function sol611count(set, hi) { return set.filter(function (c) { return (c[1] === 1) === hi; }).length; }
+function sol611sig(set) { return set.map(function (c) { return c[0]; }).join("|"); }
+function sol611row(f) { for (var i = 0; i < SOL611.length; i++) { if (SOL611[i][0] === f) return SOL611[i]; } return null; }
+
+// LEVEL: 2 - a same-anion pair, one high and one low solubility; choose the statement that explains the difference from the ion charges (6.11 forces rebuild, Nov 25, 2026)
 E("u2-51", 2, ["6.11"], 2, "gen", function () {
-  var salts = [
-    { f: "NaCl", comp: [["Na", 1], ["Cl", 1]] }, { f: "KCl", comp: [["K", 1], ["Cl", 1]] },
-    { f: "KBr", comp: [["K", 1], ["Br", 1]] }, { f: "NaBr", comp: [["Na", 1], ["Br", 1]] },
-    { f: "NaNO₃", comp: [["Na", 1], ["N", 1], ["O", 3]] }, { f: "KNO₃", comp: [["K", 1], ["N", 1], ["O", 3]] },
-    { f: "AgNO₃", comp: [["Ag", 1], ["N", 1], ["O", 3]] }, { f: "CaCl₂", comp: [["Ca", 1], ["Cl", 2]] },
-    { f: "MgCl₂", comp: [["Mg", 1], ["Cl", 2]] }, { f: "Na₂SO₄", comp: [["Na", 2], ["S", 1], ["O", 4]] },
-    { f: "Ca(NO₃)₂", comp: [["Ca", 1], ["N", 2], ["O", 6]] }, { f: "NH₄Cl", comp: [["N", 1], ["H", 4], ["Cl", 1]] }
+  var pairs = [
+    { hi: "Na₂CO₃", hiN: "sodium carbonate", lo: "CaCO₃", loN: "calcium carbonate", anN: "carbonate", hiCat: "Na⁺", loCat: "Ca²⁺", anIon: "CO₃²⁻" },
+    { hi: "Na₂CO₃", hiN: "sodium carbonate", lo: "MgCO₃", loN: "magnesium carbonate", anN: "carbonate", hiCat: "Na⁺", loCat: "Mg²⁺", anIon: "CO₃²⁻" },
+    { hi: "(NH₄)₂CO₃", hiN: "ammonium carbonate", lo: "BaCO₃", loN: "barium carbonate", anN: "carbonate", hiCat: "NH₄⁺", loCat: "Ba²⁺", anIon: "CO₃²⁻" },
+    { hi: "Na₂SO₄", hiN: "sodium sulfate", lo: "CaSO₄", loN: "calcium sulfate", anN: "sulfate", hiCat: "Na⁺", loCat: "Ca²⁺", anIon: "SO₄²⁻" },
+    { hi: "K₂SO₄", hiN: "potassium sulfate", lo: "BaSO₄", loN: "barium sulfate", anN: "sulfate", hiCat: "K⁺", loCat: "Ba²⁺", anIon: "SO₄²⁻" },
+    { hi: "(NH₄)₂SO₄", hiN: "ammonium sulfate", lo: "SrSO₄", loN: "strontium sulfate", anN: "sulfate", hiCat: "NH₄⁺", loCat: "Sr²⁺", anIon: "SO₄²⁻" },
+    { hi: "NaOH", hiN: "sodium hydroxide", lo: "Mg(OH)₂", loN: "magnesium hydroxide", anN: "hydroxide", hiCat: "Na⁺", loCat: "Mg²⁺", anIon: "OH⁻" },
+    { hi: "KOH", hiN: "potassium hydroxide", lo: "Zn(OH)₂", loN: "zinc hydroxide", anN: "hydroxide", hiCat: "K⁺", loCat: "Zn²⁺", anIon: "OH⁻" },
+    { hi: "K₂S", hiN: "potassium sulfide", lo: "ZnS", loN: "zinc sulfide", anN: "sulfide", hiCat: "K⁺", loCat: "Zn²⁺", anIon: "S²⁻" },
+    { hi: "K₂S", hiN: "potassium sulfide", lo: "PbS", loN: "lead sulfide", anN: "sulfide", hiCat: "K⁺", loCat: "Pb²⁺", anIon: "S²⁻" }
   ];
-  var s = pick(salts);
-  var M = 0; s.comp.forEach(function (c) { M += CHEM_AM[c[0]] * c[1]; });
-  var target = pick([0.05, 0.10, 0.20, 0.25, 0.40, 0.50, 0.80, 1.20]);
-  var per100 = pick([true, false]);
-  var gL = target * M;
-  var given = per100 ? iF(gL / 10) + " g per 100 mL" : iF(gL) + " g per L";
-  var ans = target;
-  return numq("The solubility of " + s.f + " is " + given + " at the stated temperature. The molar mass of " + s.f + " is " + fmtF(M, 2) + " g/mol. Calculate its molar solubility in mol/L.", ans, Math.max(0.01, ans * 0.02), "Convert the mass solubility to a per litre basis first. " + (per100 ? "A solubility of " + iF(gL / 10) + " g per 100 mL is " + iF(gL) + " g in 1000 mL, that is, per litre." : "The solubility is already given per litre as " + iF(gL) + " g/L.") + " Divide the mass per litre by the molar mass: " + iF(gL) + " g / " + fmtF(M, 2) + " g/mol = <b>" + F3(ans) + " mol/L</b>. That is the molar solubility.", { salt: s.f, M: fmtF(M, 2) });
+  function cap1(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  var p = pick(pairs);
+  var correct = "The " + p.loCat + " ions attract the " + p.anIon + " ions much more strongly than the " + p.hiCat + " ions do, because " + p.loCat + " carries a 2+ charge while " + p.hiCat + " carries only a 1+ charge, so water cannot pull the " + p.loN + " lattice apart";
+  var ds = [
+    "The " + p.hiCat + " ions attract the " + p.anIon + " ions much more strongly than the " + p.loCat + " ions do, so " + p.hiN + " is the compound that should stay solid while " + p.loN + " is the one that dissolves",
+    cap1(p.loN) + " is held together by covalent bonds between its atoms rather than by attractions between ions, and water cannot break covalent bonds, so it stays as a solid",
+    "The two compounds have much the same attractions between their ions, and " + p.loN + " would dissolve to the same extent if the mixture were stirred harder and left standing for longer"
+  ];
+  return mcq(cap1(p.hiN) + ", " + p.hi + ", has high solubility in water, but " + p.loN + ", " + p.lo + ", has low solubility. Both compounds contain " + p.anN + " ions. Which statement best explains the difference?",
+    correct, ds,
+    "Compare the attractions inside each solid. In " + p.hiN + " the cation is " + p.hiCat + ", carrying a single charge, and the attractions between the ions and water are enough to pull its lattice apart. In " + p.loN + " the cation is " + p.loCat + ", carrying two charges, so it attracts the " + p.anIon + " ions far more strongly, and the attractions between the ions and water cannot overcome those attractions. The Solubility Rules table classes " + p.hi + " as high solubility and " + p.lo + " as low, matching this. The explanation is <b>" + correct + "</b>.",
+    { pair: p.hi + "|" + p.lo });
 });
-
+// LEVEL: 2 - judge from the ion charges which one compound of four has low solubility; the key pairs doubly charged ions, the others pair singly charged ions. The key pool is the subscript-free doubly charged lows, so the bimodal written form accepts what a student types plainly (6.11 forces rebuild, Nov 25, 2026)
 E("u2-52", 2, ["6.11"], 2, "gen", function () {
-  var salts = [
-    { f: "LiCl", comp: [["Li", 1], ["Cl", 1]] }, { f: "NaF", comp: [["Na", 1], ["F", 1]] },
-    { f: "KI", comp: [["K", 1], ["I", 1]] }, { f: "MgSO₄", comp: [["Mg", 1], ["S", 1], ["O", 4]] },
-    { f: "CaBr₂", comp: [["Ca", 1], ["Br", 2]] }, { f: "ZnCl₂", comp: [["Zn", 1], ["Cl", 2]] },
-    { f: "FeCl₂", comp: [["Fe", 1], ["Cl", 2]] }, { f: "CuSO₄", comp: [["Cu", 1], ["S", 1], ["O", 4]] },
-    { f: "BaCl₂", comp: [["Ba", 1], ["Cl", 2]] }, { f: "Na₂CO₃", comp: [["Na", 2], ["C", 1], ["O", 3]] }
-  ];
-  var s = pick(salts);
-  var M = 0; s.comp.forEach(function (c) { M += CHEM_AM[c[0]] * c[1]; });
-  var target = pick([0.10, 0.15, 0.20, 0.30, 0.40, 0.60, 0.75, 1.20]);
-  var temp = pick([20, 25, 30]);
-  var g100 = target * M / 10;
-  var ans = target;
-  return numq("At " + temp + " °C, a saturated solution of " + s.f + " contains " + iF(g100) + " g of the salt in every 100 mL of solution. The molar mass of " + s.f + " is " + fmtF(M, 2) + " g/mol. What is the molar solubility of " + s.f + " in mol/L at this temperature?", ans, Math.max(0.01, ans * 0.02), "Scale the mass up to one litre: " + iF(g100) + " g per 100 mL means 10 x " + iF(g100) + " = " + iF(g100 * 10) + " g per litre. Convert mass to amount by dividing by the molar mass: " + iF(g100 * 10) + " g / " + fmtF(M, 2) + " g/mol = <b>" + F3(ans) + " mol/L</b>. That amount per litre is the molar solubility.", { salt: s.f, M: fmtF(M, 2), temp: temp });
+  var hiPool = ["NaCl", "KCl", "LiCl", "KBr", "NaBr", "KI", "NaI", "NaNO₃", "KNO₃", "NH₄Cl", "NaOH", "KOH"];
+  var loPool = ["ZnS", "PbS", "CuS", "FeS"];
+  var key = pick(loPool);
+  var wrongs = shuffle(hiPool.slice()).slice(0, 3);
+  return mcq("Doubly charged ions attract each other much more strongly than singly charged ions do. Judging from the charges on their ions, which compound would you predict to have low solubility in water?",
+    key, wrongs,
+    "In " + key + " both ions carry more than a single charge, so the ions attract each other strongly and the attractions between the ions and water cannot pull the lattice apart. The other three compounds pair singly charged ions, whose lattice water can pull apart. The prediction agrees with the Solubility Rules table, which classes " + key + " as low solubility and the other three as high. The compound is <b>" + key + "</b>.",
+    { key: key, set: wrongs.join("|") });
 });
-
-E("u2-53", 2, ["6.11"], 3, "gen", function () {
-  var salts = [
-    { f: "NaCl", comp: [["Na", 1], ["Cl", 1]] }, { f: "KNO₃", comp: [["K", 1], ["N", 1], ["O", 3]] },
-    { f: "CuSO₄", comp: [["Cu", 1], ["S", 1], ["O", 4]] }, { f: "MgSO₄", comp: [["Mg", 1], ["S", 1], ["O", 4]] },
-    { f: "CaCl₂", comp: [["Ca", 1], ["Cl", 2]] }, { f: "KI", comp: [["K", 1], ["I", 1]] },
-    { f: "Na₂SO₄", comp: [["Na", 2], ["S", 1], ["O", 4]] }, { f: "BaCl₂", comp: [["Ba", 1], ["Cl", 2]] },
-    { f: "AgNO₃", comp: [["Ag", 1], ["N", 1], ["O", 3]] }, { f: "ZnCl₂", comp: [["Zn", 1], ["Cl", 2]] }
+// LEVEL: 3 - two solutions are mixed and one product precipitates; explain from the forces why that product precipitates and the other stays dissolved (6.11 forces rebuild, Nov 25, 2026)
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The key is the taught attraction account (doubly charged ions attract too strongly for water to pull them apart) in an option set identical in structure on every deal, against three stock wrong ideas; the student recognizes the taught account rather than generating it. Judged on the recognition test: no molar solubility is determined, so 6.11's wording is not what decides this entry.
+// LEVELBASIS: u2-53=recognize the taught charge-attraction explanation in a fixed option set
+E("u2-53", 2, ["6.11"], 2, "gen", function () {
+  var sc = [
+    { aN: "calcium chloride", aF: "CaCl₂", bN: "sodium carbonate", bF: "Na₂CO₃", pN: "calcium carbonate", pF: "CaCO₃", oN: "sodium chloride", oF: "NaCl", pCat: "Ca²⁺", pAn: "CO₃²⁻" },
+    { aN: "barium chloride", aF: "BaCl₂", bN: "sodium sulfate", bF: "Na₂SO₄", pN: "barium sulfate", pF: "BaSO₄", oN: "sodium chloride", oF: "NaCl", pCat: "Ba²⁺", pAn: "SO₄²⁻" },
+    { aN: "zinc chloride", aF: "ZnCl₂", bN: "potassium sulfide", bF: "K₂S", pN: "zinc sulfide", pF: "ZnS", oN: "potassium chloride", oF: "KCl", pCat: "Zn²⁺", pAn: "S²⁻" },
+    { aN: "lead nitrate", aF: "Pb(NO₃)₂", bN: "potassium sulfide", bF: "K₂S", pN: "lead sulfide", pF: "PbS", oN: "potassium nitrate", oF: "KNO₃", pCat: "Pb²⁺", pAn: "S²⁻" },
+    { aN: "magnesium chloride", aF: "MgCl₂", bN: "sodium carbonate", bF: "Na₂CO₃", pN: "magnesium carbonate", pF: "MgCO₃", oN: "sodium chloride", oF: "NaCl", pCat: "Mg²⁺", pAn: "CO₃²⁻" },
+    { aN: "calcium chloride", aF: "CaCl₂", bN: "sodium sulfate", bF: "Na₂SO₄", pN: "calcium sulfate", pF: "CaSO₄", oN: "sodium chloride", oF: "NaCl", pCat: "Ca²⁺", pAn: "SO₄²⁻" }
   ];
-  var s = pick(salts);
-  var M = 0; s.comp.forEach(function (c) { M += CHEM_AM[c[0]] * c[1]; });
-  var target = pick([0.20, 0.25, 0.40, 0.50, 0.80, 1.20]);
-  var vol = pick([200, 250, 400, 500, 1000]);
-  var mass = target * M * vol / 1000;
-  var askMoles = pick([true, false]);
-  if (askMoles) {
-    var ansM = target * vol / 1000;
-    return numq("A saturated solution of " + s.f + " is prepared with a volume of " + vol + " mL. It contains " + iF(mass) + " g of dissolved " + s.f + ". The molar mass of " + s.f + " is " + fmtF(M, 2) + " g/mol. How many moles of " + s.f + " are dissolved in the solution?", ansM, Math.max(0.01, ansM * 0.02), "Amount in moles is mass divided by molar mass. The amount dissolved is " + iF(mass) + " g / " + fmtF(M, 2) + " g/mol = <b>" + F3(ansM) + " mol</b>. The volume is not needed for this question, but it is consistent with a molar solubility of " + F3(target) + " mol/L.", { salt: s.f, vol: vol });
-  }
-  var ans = target;
-  var amt = sfR(sfR(mass, 4) / M, 4);
-  return numq("A saturated solution of " + s.f + " is prepared with a volume of " + vol + " mL. It contains " + iF(mass) + " g of dissolved " + s.f + ". The molar mass of " + s.f + " is " + fmtF(M, 2) + " g/mol. Calculate the molar solubility of " + s.f + " in mol/L.", ans, Math.max(0.01, ans * 0.02), "First find the amount dissolved: " + iF(mass) + " g / " + fmtF(M, 2) + " g/mol = " + iF(amt) + " mol. Molar solubility is amount per litre of solution, and the volume is " + vol + " mL, which is " + F3(vol / 1000) + " L. Dividing gives " + iF(amt) + " mol / " + F3(vol / 1000) + " L = <b>" + F3(ans) + " mol/L</b>.", { salt: s.f, vol: vol });
+  function cap1(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  var s = pick(sc);
+  var correct = "The " + s.pCat + " and " + s.pAn + " ions attract each other too strongly for the attractions with water to pull them apart, while the ions in " + s.oN + " are pulled apart and surrounded by water";
+  var ds = [
+    "The particles of " + s.pN + " are much heavier than the particles of " + s.oN + ", so they sink to the bottom of the beaker and collect there as a solid instead of staying spread through the water",
+    "The ions that come together as " + s.pN + " lose their charges when the two solutions mix, and particles without charges can no longer be held spread through the water",
+    "Both products form solids, but the particles of " + s.oN + " are far too small to be seen, so only the " + s.pN + " shows up as a precipitate in the beaker"
+  ];
+  return mcq("A solution of " + s.aN + ", " + s.aF + ", is mixed with a solution of " + s.bN + ", " + s.bF + ". A precipitate of " + s.pN + ", " + s.pF + ", forms, while the other product, " + s.oN + ", " + s.oF + ", stays dissolved. Which statement explains why " + s.pN + " precipitates but " + s.oN + " does not?",
+    correct, ds,
+    "Work from the attractions. In " + s.pN + " the cation is " + s.pCat + " and the anion is " + s.pAn + ": both carry two charges, so they attract each other strongly, the lattice holds together, and the compound has low solubility, as the Solubility Rules table classes " + s.pF + ". In " + s.oN + " the ions carry single charges, water pulls the lattice apart, and it stays dissolved. The explanation is <b>" + correct + "</b>.",
+    { pair: s.aF + "+" + s.bF });
 });
 
 // 6.12 Effect of solutes on the melting point of ice
@@ -1415,7 +1630,9 @@ E("u2-55", 2, ["6.12"], 2, "gen", function () {
   return mcq("Solution A is made with " + F3(ca) + " mol/L of " + a.f + ". Solution B is made with " + F3(cb) + " mol/L of " + b.f + ". Equal samples of ice are placed in each solution. Which solution gives the lower melting point for the ice?", correct, ds, "The size of the melting point lowering depends on the total concentration of dissolved particles, counting each ion separately when a solute splits in solution. Solution A has " + F3(ca) + " x " + a.p + " = " + F3(a.p * ca) + " mol/L of particles, and solution B has " + F3(cb) + " x " + b.p + " = " + F3(b.p * cb) + " mol/L of particles. The solution with more particles per litre, " + winner + ", lowers the melting point more.", { a: a.f, b: b.f });
 });
 
-E("u2-56", 2, ["6.12"], 3, "var", varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. 6.12 names explaining the effect of solutes on the melting point of solid water; each variant is that taught explanation carried into a context (road salt, the ice cream maker, pre-treatment brine, the saturation limit).
+// LEVELBASIS: u2-56=the taught melting point depression explanation applied to a context, as 6.12 names
+E("u2-56", 2, ["6.12"], 2, "var", varset([
   function () {
     var correct = "Calcium chloride gives three dissolved particles per formula unit and keeps working at temperatures where sodium chloride has largely stopped melting ice";
     var ds = ["Calcium chloride is a darker colour, so it absorbs more sunlight and warms the road", "Calcium chloride raises the melting point of ice more than sodium chloride does", "Sodium chloride cannot dissolve in water at all, so it never affects ice"];
@@ -1493,7 +1710,9 @@ E("u2-59", 2, ["6.13"], 2, "gen", function () {
   return mcq(prompt, ty, others, "Read the pattern, not the size of any one number alone. A reading of about zero in the solid state that rises when molten or dissolved means ions freed from a lattice: an ionic substance. Readings near zero in both states mean neutral molecules: a molecular substance. A strong reading in the solid state means delocalized electrons: a metallic substance. Batch " + batch + " shows the " + ty + " pattern.", { type: ty });
 });
 
-E("u2-60", 2, ["6.13"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. 6.13 names classifying ionic, molecular and metallic substances according to their properties; the conductivity pattern fixes the class, and the justification half of each option is the same taught model statement.
+// LEVELBASIS: u2-60=classify from the property table, the performance 6.13 names
+E("u2-60", 2, ["6.13"], 2, "gen", function () {
   var types = [
     { t: "ionic", mp: function () { return ri(700, 1600); }, cs: "does not conduct", cm: "conducts", sol: "dissolves in water", extra: "hard and brittle", just: "its ions are locked in a lattice as a solid but move when molten or dissolved" },
     { t: "molecular", mp: function () { return ri(-120, 95); }, cs: "does not conduct", cm: "does not conduct", sol: "varies with the solvent", extra: "soft and easily scratched", just: "it is made of neutral molecules held by weak forces, with no mobile charged particles in any state" },
@@ -1508,7 +1727,9 @@ E("u2-60", 2, ["6.13"], 3, "gen", function () {
   return mcq(prompt, correct, shuffle(others).slice(0, 3), "Check every row of the table against each structure model. The conductivity pattern fixes the particle type, and the melting point, solubility and handling evidence must agree with it. Sample " + label + " is " + ty.t + ", because " + ty.just + ". Options that pair the right class with the wrong justification, or the wrong class with any justification, fail at least one row of evidence.", { type: ty.t });
 });
 
-E("u2-61", 2, ["6.13"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The 6.13 classification routine run twice, once per sample, on each sample's conductivity pattern.
+// LEVELBASIS: u2-61=the 6.13 classification routine applied to two samples
+E("u2-61", 2, ["6.13"], 2, "gen", function () {
   var patterns = {
     ionic: { mp: function () { return ri(700, 1600); }, cs: "does not conduct", cm: "conducts", sol: "dissolves in water" },
     molecular: { mp: function () { return ri(-120, 90); }, cs: "does not conduct", cm: "does not conduct", sol: "varies with the solvent" },
@@ -1593,7 +1814,9 @@ E("u2-63", 2, ["6.3"], 2, "gen", function () {
 // LEVEL: 3 - two separate models (intermolecular forces for boiling point, like dissolves like for solubility) must be transferred to structurally described substances and combined into one prediction; neither leg is stated in the stem
 // VARIANTS: six structure pairs; the hydrogen bonding substance is labelled A in four pairs and B in two, and the key is always the matching combined prediction
 // LENGTHS: correct=92, others 92/92/92
-E("u2-64", 2, ["6.4"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Both halves of the combined prediction follow from the one structural feature the stem itself points out (hydrogen bonded to oxygen); that single observation decides the boiling point and the solubility together.
+// LEVELBASIS: u2-64=one pointed-out structural feature decides both predictions
+E("u2-64", 2, ["6.4"], 2, "gen", function () {
   var pairs = [
     { a: "HOCH₂CH₂OH, which has a hydrogen atom bonded to each of its two oxygen atoms", b: "CH₃CH₂CH₂CH₃, a chain of carbon and hydrogen atoms only", pol: "A" },
     { a: "CH₃CH₂CH₂CH₂CH₃, a chain of carbon and hydrogen atoms only", b: "CH₃CH₂OH, which has a hydrogen atom bonded to its oxygen atom", pol: "B" },
@@ -1698,7 +1921,9 @@ E("u2-66", 2, ["6.7"], 2, "gen", function () {
 // LEVEL: 3 - a stated structural model must be judged against the lattice model and its fault identified, a diagnosis rather than a recall of the model
 // LENGTHS: correct=183, others 161/184/173
 // SME fix, November 20, 2026: the student's drawing is now shown as a figure, four separate ion groups in the formula ratio with weak attractions between them, drawn from the same compound the stem names.
-E("u2-67", 2, ["6.7"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The presented flaw is the unit's standard misconception (an ionic solid drawn as separate molecules) and the key is the taught lattice account of 6.7 recognized among other wrong models; the salt changes from deal to deal, the judgement does not.
+// LEVELBASIS: u2-67=recognize the taught lattice account against the standard molecules misconception
+E("u2-67", 2, ["6.7"], 2, "gen", function () {
   var comps = [
     { f: "NaCl", cat: "Na⁺", an: "Cl⁻" }, { f: "MgO", cat: "Mg²⁺", an: "O²⁻" },
     { f: "CaCl₂", cat: "Ca²⁺", an: "Cl⁻" }, { f: "KBr", cat: "K⁺", an: "Br⁻" },
@@ -1807,7 +2032,9 @@ E("u2-69", 2, ["6.9"], 2, "gen", function () {
 
 // LEVEL: 3 - the electron sea model must be extended to compare the strength of metallic bonding between metals, using the electrons released per atom, a comparison the pool never rehearses
 // LENGTHS: correct=153, others 160/153/147
-E("u2-70", 2, ["6.9"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. 6.9 names explaining how the metallic structure accounts for the properties; each deal is the one taught relationship (more electrons released per atom, a stronger attraction to the electron sea) applied to a group 1 metal against a group 2 or 3 metal.
+// LEVELBASIS: u2-70=electrons released per atom compared through the electron sea model, as 6.9 names
+E("u2-70", 2, ["6.9"], 2, "gen", function () {
   var pairs = [
     { a: "sodium", aMp: 98, b: "magnesium", bMp: 650, e: 2, ch: "2+" },
     { a: "potassium", aMp: 63, b: "calcium", bMp: 842, e: 2, ch: "2+" },
@@ -1867,66 +2094,77 @@ E("u2-71", 2, ["6.10"], 2, "gen", function () {
     { solute: c.s, dir: c.dir });
 });
 
-// LEVEL: 1 - one division with both values given and no scaling step (contrast the per 100 mL mode of u2-51 and the two-step u2-52)
-// LENGTHS: key=11
+// LEVEL: 1 - one named ionic compound; two asks: which attractions dissolving must overcome, and which attractions form as it dissolves (6.11 forces rebuild, Nov 25, 2026)
 E("u2-72", 2, ["6.11"], 1, "gen", function () {
-  var salts = [
-    { f: "NaCl", c: [["Na", 1], ["Cl", 1]] }, { f: "KCl", c: [["K", 1], ["Cl", 1]] },
-    { f: "KBr", c: [["K", 1], ["Br", 1]] }, { f: "NaBr", c: [["Na", 1], ["Br", 1]] },
-    { f: "NaNO₃", c: [["Na", 1], ["N", 1], ["O", 3]] }, { f: "KNO₃", c: [["K", 1], ["N", 1], ["O", 3]] },
-    { f: "AgNO₃", c: [["Ag", 1], ["N", 1], ["O", 3]] }, { f: "CaCl₂", c: [["Ca", 1], ["Cl", 2]] },
-    { f: "MgCl₂", c: [["Mg", 1], ["Cl", 2]] }, { f: "Na₂SO₄", c: [["Na", 2], ["S", 1], ["O", 4]] },
-    { f: "Ca(NO₃)₂", c: [["Ca", 1], ["N", 2], ["O", 6]] }, { f: "NH₄Cl", c: [["N", 1], ["H", 4], ["Cl", 1]] }
+  var compounds = ["sodium chloride", "potassium chloride", "sodium nitrate", "potassium nitrate", "calcium chloride", "magnesium sulfate", "ammonium chloride", "sodium sulfate", "potassium sulfate", "lithium chloride", "sodium bromide", "magnesium chloride", "sodium hydroxide", "zinc chloride", "copper sulfate"];
+  var c = pick(compounds);
+  var q = ri(0, 1);
+  function cap1(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  if (q === 0) {
+    var correct = "The attractions between the ions in the solid";
+    var ds = [
+      "The covalent bonds inside each water molecule",
+      "The attractions between the water and the container",
+      "The attractions between the ions and the air above the water"
+    ];
+    return mcq(cap1(c) + " dissolves in water when the attractions between its ions and the water molecules are strong enough to overcome which attractions?",
+      correct, ds,
+      "Dissolving an ionic compound means pulling its ions out of the solid lattice and surrounding them with water. The attractions that have to be overcome are the ones holding the lattice together, the attractions between the ions in the solid. The covalent bonds inside the water molecules stay intact. The attractions are <b>" + correct + "</b>.",
+      { compound: c, ask: q });
+  }
+  var correct2 = "Attractions between the separated ions and the water molecules around them";
+  var ds2 = [
+    "Covalent bonds between the separated ions and the water molecules",
+    "Attractions between the separated ions and the glass of the beaker",
+    "Attractions between the water molecules and the air above the water"
   ];
-  var s = pick(salts);
-  var M = 0; s.c.forEach(function (p) { M += CHEM_AM[p[0]] * p[1]; });
-  var target = pick([0.05, 0.10, 0.20, 0.25, 0.40, 0.50, 0.80, 1.20]);
-  var gL = target * M, temp = pick([20, 25]);
-  return numq("A saturated solution of " + s.f + " at " + temp + " °C contains " + iF(gL) + " g of the salt in each litre of solution. The molar mass of " + s.f + " is " + fmtF(M, 2) + " g/mol. What is the molar solubility of " + s.f + ", in mol/L?",
-    target, Math.max(0.01, target * 0.02),
-    "Molar solubility is the concentration of a saturated solution. Divide the mass per litre by the molar mass: " + iF(gL) + " g/L / " + fmtF(M, 2) + " g/mol = <b>" + F3(target) + " mol/L</b>.",
-    { salt: s.f, M: fmtF(M, 2), temp: temp });
+  return mcq("As " + c + " dissolves in water, its ions are pulled out of the solid and surrounded by water molecules. Which attractions form as this happens?",
+    correct2, ds2,
+    "Water molecules cluster around each separated ion, with their charged ends pointing at it, and that clustering is held by attractions between the ions and the water molecules. No covalent bonds form between the ions and the water, and the beaker and the air play no part. The attractions are <b>" + correct2 + "</b>.",
+    { compound: c, ask: q });
 });
-
-// LEVEL: 2 - the 6.11 conversion run in reverse: multiply the molar solubility by the molar mass, then scale from a litre down to 100 mL
-// LENGTHS: key=17
+// LEVEL: 2 - four statements each pair a compound with a solubility class and a reason; only one statement is right in both halves (6.11 forces rebuild, Nov 25, 2026)
 E("u2-73", 2, ["6.11"], 2, "gen", function () {
-  var salts = [
-    { f: "LiCl", c: [["Li", 1], ["Cl", 1]] }, { f: "NaF", c: [["Na", 1], ["F", 1]] },
-    { f: "KI", c: [["K", 1], ["I", 1]] }, { f: "MgSO₄", c: [["Mg", 1], ["S", 1], ["O", 4]] },
-    { f: "CaBr₂", c: [["Ca", 1], ["Br", 2]] }, { f: "ZnCl₂", c: [["Zn", 1], ["Cl", 2]] },
-    { f: "FeCl₂", c: [["Fe", 1], ["Cl", 2]] }, { f: "CuSO₄", c: [["Cu", 1], ["S", 1], ["O", 4]] },
-    { f: "BaCl₂", c: [["Ba", 1], ["Cl", 2]] }, { f: "Na₂CO₃", c: [["Na", 2], ["C", 1], ["O", 3]] }
+  var lows = [
+    { f: "CaCO₃", n: "calcium carbonate", cat: "Ca²⁺" }, { f: "MgCO₃", n: "magnesium carbonate", cat: "Mg²⁺" },
+    { f: "BaSO₄", n: "barium sulfate", cat: "Ba²⁺" }, { f: "CaSO₄", n: "calcium sulfate", cat: "Ca²⁺" },
+    { f: "ZnS", n: "zinc sulfide", cat: "Zn²⁺" }, { f: "PbS", n: "lead sulfide", cat: "Pb²⁺" },
+    { f: "Mg(OH)₂", n: "magnesium hydroxide", cat: "Mg²⁺" }, { f: "Zn(OH)₂", n: "zinc hydroxide", cat: "Zn²⁺" }
   ];
-  var s = pick(salts);
-  var M = 0; s.c.forEach(function (p) { M += CHEM_AM[p[0]] * p[1]; });
-  var target = s.f === "NaF" ? pick([0.10, 0.15, 0.20, 0.30, 0.40, 0.60, 0.75]) : pick([0.10, 0.15, 0.20, 0.30, 0.40, 0.60, 0.75, 1.20]);
-  var gL = target * M, g100 = gL / 10, ans = sfR(g100, 3), temp = pick([20, 25, 30]);
-  return numq("The molar solubility of " + s.f + " at " + temp + " °C is " + F3(target) + " mol/L. The molar mass of " + s.f + " is " + fmtF(M, 2) + " g/mol. Calculate the solubility of " + s.f + " in grams per 100 mL of solution.",
-    ans, Math.max(0.05, ans * 0.02),
-    "First change the amount per litre into a mass per litre by multiplying by the molar mass: " + F3(target) + " mol/L x " + fmtF(M, 2) + " g/mol = " + iF(gL) + " g/L. One hundred millilitres is one tenth of a litre, so the mass dissolved in 100 mL is " + iF(gL) + " g / 10 = <b>" + F3(ans) + " g per 100 mL</b>.",
-    { salt: s.f, S: target, M: fmtF(M, 2), temp: temp });
+  var highs = [
+    { f: "NaCl", n: "sodium chloride" }, { f: "KNO₃", n: "potassium nitrate" }, { f: "NaOH", n: "sodium hydroxide" },
+    { f: "KCl", n: "potassium chloride" }, { f: "NaNO₃", n: "sodium nitrate" }, { f: "NH₄Cl", n: "ammonium chloride" }
+  ];
+  function cap1(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  var ls = shuffle(lows.slice());
+  var hs = shuffle(highs.slice());
+  var L = ls[0], L2 = ls[1], H1 = hs[0], H2 = hs[1];
+  var correct = cap1(L.n) + ", " + L.f + ", has low solubility, because its " + L.cat + " cations attract the anions strongly, and the attractions with water cannot pull its lattice apart";
+  var ds = [
+    cap1(H1.n) + ", " + H1.f + ", has low solubility, because its ions attract each other too strongly for the attractions with water to pull its lattice apart",
+    cap1(L2.n) + ", " + L2.f + ", has high solubility, because its " + L2.cat + " cations attract the anions only weakly, so water pulls its lattice apart easily",
+    cap1(H2.n) + ", " + H2.f + ", has high solubility, because its ions carry double charges that make them attract the water molecules especially strongly"
+  ];
+  return mcq("Which statement about solubility and attractions is correct?",
+    correct, ds,
+    "Check each statement against the charges and the Solubility Rules table. " + cap1(L.n) + " is classed low solubility: its cation is " + L.cat + ", doubly charged, so the attractions inside its lattice are strong. " + cap1(H1.n) + " is classed high solubility, not low. " + cap1(L2.n) + " is classed low, not high, and a doubly charged cation attracts anions strongly, not weakly. " + cap1(H2.n) + " is classed high, but its ions carry single charges, not double charges. The correct statement is <b>" + correct + "</b>.",
+    { lo: L.f, lo2: L2.f, hi: H1.f + "|" + H2.f });
 });
-
-// LEVEL: 2 - two chained steps: amount from the molar solubility and the volume in litres, then mass from the amount and the molar mass
-// LENGTHS: key=6
+// LEVEL: 2 - one low-solubility compound; choose why the attractions with water lose the contest against the attractions in the solid (6.11 forces rebuild, Nov 25, 2026)
 E("u2-74", 2, ["6.11"], 2, "gen", function () {
-  var salts = [
-    { f: "NaCl", c: [["Na", 1], ["Cl", 1]] }, { f: "KNO₃", c: [["K", 1], ["N", 1], ["O", 3]] },
-    { f: "CuSO₄", c: [["Cu", 1], ["S", 1], ["O", 4]] }, { f: "MgSO₄", c: [["Mg", 1], ["S", 1], ["O", 4]] },
-    { f: "CaCl₂", c: [["Ca", 1], ["Cl", 2]] }, { f: "KI", c: [["K", 1], ["I", 1]] },
-    { f: "Na₂SO₄", c: [["Na", 2], ["S", 1], ["O", 4]] }, { f: "BaCl₂", c: [["Ba", 1], ["Cl", 2]] },
-    { f: "AgNO₃", c: [["Ag", 1], ["N", 1], ["O", 3]] }, { f: "ZnCl₂", c: [["Zn", 1], ["Cl", 2]] }
+  var lows = ["AgCl", "PbCl₂", "BaSO₄", "CaCO₃", "ZnS", "Mg(OH)₂", "CuS", "Ag₂SO₄", "FeS", "CaSO₄"];
+  var f = pick(lows);
+  var row = sol611row(f);
+  var correct = "The attractions between the ions in the solid are stronger than the attractions between the ions and the water, so water pulls only a few ions away";
+  var ds = [
+    "The ions in the solid lose their charges as soon as they touch water, so there is nothing left for the water molecules to attract",
+    "The solid is held together by covalent bonds between the ions, and the attractions with water cannot break covalent bonds",
+    "The water molecules attract each other so strongly that none of them are free to attract the ions at the surface of the solid"
   ];
-  var s = pick(salts);
-  var M = 0; s.c.forEach(function (p) { M += CHEM_AM[p[0]] * p[1]; });
-  var target = pick([0.20, 0.25, 0.40, 0.50, 0.80, 1.20]);
-  var vol = pick([200, 250, 400, 500]);
-  var moles = target * vol / 1000, mass = moles * M, ans = sfR(mass, 3);
-  return numq("The molar solubility of " + s.f + " is " + F3(target) + " mol/L at the stated temperature, and its molar mass is " + fmtF(M, 2) + " g/mol. What mass of " + s.f + ", in grams, is dissolved in " + vol + " mL of a saturated solution?",
-    ans, Math.max(0.05, ans * 0.02),
-    "First find the amount dissolved: molar solubility times the volume in litres gives " + F3(target) + " mol/L x " + F3(vol / 1000) + " L = " + iF(moles) + " mol. Then change the amount into a mass with the molar mass: " + iF(moles) + " mol x " + fmtF(M, 2) + " g/mol = <b>" + F3(ans) + " g</b>.",
-    { salt: s.f, S: target, vol: vol, M: fmtF(M, 2) });
+  return mcq(f + " has low solubility in water, even though water molecules do attract its ions. Which statement explains why so little of it dissolves?",
+    correct, ds,
+    "Two sets of attractions compete for the ions. Water does attract them, but in " + f + " the attractions between the ions in the solid are stronger, so the lattice mostly holds together: " + f + " has low solubility, because " + row[3] + ". The explanation is <b>" + correct + "</b>.",
+    { f: f });
 });
 
 // LEVEL: 1 - one rehearsed idea (more dissolved particles means a lower melting point) read off two concentrations of the same solute
@@ -2034,28 +2272,33 @@ E("u2-78", 2, ["6.13"], 1, "gen", function () {
     { cue: cues.indexOf(c), cls: c.cls });
 });
 
-/* Lengthening tranche additions (Nov 20, 2026): multiple-choice depth
-   for indicator 6.11 (molar solubility), priced at 2 entries in
-   Science-Test-Lengthening-Feasibility-2026-11-20.md, Section 6.
-   SME-flagged for the specialist pass. */
-var T2_SALTS=[["AgCl",143.32],["BaSO\u2084",233.39],["CaCO\u2083",100.09],["PbCl\u2082",278.11],["CaF\u2082",78.08],["Mg(OH)\u2082",58.33]];
-
-E("u2-611-mc-from-mass",2,["6.11"],2,"gen",function(){
-  var s=pick(T2_SALTS),sol=pick([0.00200,0.00500,0.0100,0.0200,0.0500,0.100,0.200]);
-  var vol=pick([100,250,500]);
-  var mass=sol*(vol/1000)*s[1];
-  var o=t2opts(sol,[sol*10,sol/10,sol*(vol/1000)],"mol/L");
-  return mcq("A saturated solution of "+s[0]+" contains "+t2sf(mass)+" g of the salt in "+vol+" mL of solution. The molar mass of "+s[0]+" is "+s[1].toFixed(2)+" g/mol. What is the molar solubility of "+s[0]+"?",
-    o.c,o.w,
-    "Convert the dissolved mass to moles: "+t2sf(mass)+" g / "+s[1].toFixed(2)+" g/mol = "+t2sf(mass/s[1])+" mol. Molar solubility is that amount per litre of solution: "+t2sf(mass/s[1])+" mol / "+t2sf(vol/1000)+" L = <b>"+o.c+"</b>.",{salt:s[0],vol:vol});
+/* The two multiple-choice 6.11 entries (Nov 20, 2026 tranche,
+   reworked Nov 24, 2026 as data sheet rules questions, rebuilt
+   Nov 25, 2026 as forces-of-attraction questions with the rest
+   of 6.11): the key in each is a formula with no subscript
+   digits, so the bimodal written form accepts what a student
+   types plainly. */
+// LEVEL: 2 - one low-solubility compound whose ions both carry two charges, against three singly charged high-solubility compounds; the stem gives the forces reason (6.11 forces rebuild, Nov 25, 2026)
+E("u2-611-mc-from-mass", 2, ["6.11"], 2, "gen", function () {
+  var lowsf = ["ZnS", "PbS", "CuS", "FeS"];
+  var hisf = ["NaCl", "KCl", "LiCl", "KBr", "NaBr", "KI", "NaI"];
+  var key = sol611row(pick(lowsf));
+  var wrongs = sol611take(hisf, 3);
+  var wrows = wrongs.map(sol611row);
+  return mcq("Which compound has low solubility in water because the attractions between its ions are too strong for the attractions between the ions and the water molecules to overcome?",
+    key[0], wrongs,
+    "In " + key[0] + " the cation and the anion both carry two charges, so the ions attract each other strongly and the lattice holds together: " + key[0] + " has low solubility, because " + key[3] + ". The others pair singly charged ions and are all high solubility: " + sol611why(wrows) + " The compound is <b>" + key[0] + "</b>.",
+    { set: key[0] + "|" + wrongs.join("|") });
 });
-
-E("u2-611-mc-mass-dissolved",2,["6.11"],2,"gen",function(){
-  var s=pick(T2_SALTS),sol=pick([0.00200,0.00500,0.0100,0.0200,0.0500,0.100,0.200]);
-  var vol=pick([200,250,400,500,1000]);
-  var mass=sol*(vol/1000)*s[1];
-  var o=t2opts(mass,[sol*(vol/1000),sol*s[1],mass*10],"g");
-  return mcq("The molar solubility of "+s[0]+" is "+t2sf(sol)+" mol/L, and its molar mass is "+s[1].toFixed(2)+" g/mol. What mass of "+s[0]+" dissolves in "+vol+" mL of water to make a saturated solution?",
-    o.c,o.w,
-    "Amount dissolved = molar solubility \u00D7 volume in litres: "+t2sf(sol)+" mol/L \u00D7 "+t2sf(vol/1000)+" L = "+t2sf(sol*vol/1000)+" mol. Convert to mass: \u00D7 "+s[1].toFixed(2)+" g/mol = <b>"+o.c+"</b>.",{salt:s[0],vol:vol});
+// LEVEL: 2 - one high-solubility compound of singly charged ions, against three low-solubility compounds of doubly charged ions; the stem gives the forces reason (6.11 forces rebuild, Nov 25, 2026)
+E("u2-611-mc-mass-dissolved", 2, ["6.11"], 2, "gen", function () {
+  var hisf = ["NaCl", "KCl", "LiCl", "KBr", "NaBr", "KI", "NaI"];
+  var lowopts = ["ZnS", "PbS", "CuS", "FeS", "CaCO₃", "BaSO₄", "MgCO₃"];
+  var key = sol611row(pick(hisf));
+  var wrongs = sol611take(lowopts, 3);
+  var wrows = wrongs.map(sol611row);
+  return mcq("Which compound dissolves readily in water because the attractions between its ions are weak enough for the attractions between the ions and the water molecules to overcome them?",
+    key[0], wrongs,
+    "The ions in " + key[0] + " carry single charges, so their attractions for each other are weak enough for the attractions with water to pull the lattice apart: " + key[0] + " has high solubility, because " + key[3] + ". The others pair doubly charged ions and are all low solubility: " + sol611why(wrows) + " The compound is <b>" + key[0] + "</b>.",
+    { set: key[0] + "|" + wrongs.join("|") });
 });

@@ -29,6 +29,76 @@
 // CRMARKS: u1-59-actual-from-percent=2
 // CRMARKS: u1-510-limestone-lime=3
 // CRMARKS: u1-510-peroxide-oxygen=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u1-51-name-to-formula=2
+// CRMARKS: u1-51-formula-to-name=2
+// CRMARKS: u1-51-acids-hydrates=2
+// CRMARKS: u1-53-observations=3
+// CRMARKS: u1-53-identify-type=2
+// CRMARKS: u1-54-what-stays-constant=3
+// CRMARKS: u1-54-add-solvent-or-solute=2
+// CRMARKS: u1-55-like-dissolves-like=2
+// CRMARKS: u1-55-polarity-prediction=2
+// CRMARKS: u1-55-temperature-effects=3
+// CRMARKS: u1-56-solubility-rule=2
+// CRMARKS: u1-56-which-mixture-precipitates=2
+// CRMARKS: u1-56-precipitate-or-soluble=2
+// CRMARKS: u1-57-identify-ratio=2
+// CRMARKS: u1-57-moles-mcq=2
+// CRMARKS: u1-59-maximize-yield=3
+// CRMARKS: u1-59-why-yield-is-low=3
+// CRMARKS: u1-510-application-idea=2
+// CRMARKS: u1-510-application-reasoning=3
+// CRMARKS: u1-53-evaporation=3
+// CRMARKS: u1-54-two-changes=3
+// CRMARKS: u1-55-compare-solubility-data=2
+// CRMARKS: u1-55-explain-variation=3
+// CRMARKS: u1-56-precipitate-ions=2
+// CRMARKS: u1-57-balance-then-ratio=3
+// CRMARKS: u1-52-mc-molar-mass=2
+// CRMARKS: u1-52-mc-mass-moles=2
+// CRMARKS: u1-52-mc-moles-particles=2
+// CRMARKS: u1-52-mc-mass-volume-stp=3
+// CRMARKS: u1-58-mc-mole-ratio=2
+// CRMARKS: u1-58-mc-mass-mass=2
+// CRMARKS: u1-58-mc-limiting=3
+// CRMARKS: u1-51-mc-correct-formula=2
+// CRMARKS: u1-510-mc-stoich-use=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u1-51-name-to-formula=a
+// BIMODAL: u1-51-formula-to-name=a
+// BIMODAL: u1-51-acids-hydrates=a
+// BIMODAL: u1-53-observations=b
+// BIMODAL: u1-53-identify-type=a
+// BIMODAL: u1-54-what-stays-constant=b
+// BIMODAL: u1-54-add-solvent-or-solute=a
+// BIMODAL: u1-55-like-dissolves-like=a
+// BIMODAL: u1-55-polarity-prediction=a
+// BIMODAL: u1-55-temperature-effects=b
+// BIMODAL: u1-56-solubility-rule=a
+// BIMODAL: u1-56-which-mixture-precipitates=a
+// BIMODAL: u1-56-precipitate-or-soluble=a
+// BIMODAL: u1-57-identify-ratio=a
+// BIMODAL: u1-57-moles-mcq=a
+// BIMODAL: u1-59-maximize-yield=b
+// BIMODAL: u1-59-why-yield-is-low=b
+// BIMODAL: u1-510-application-idea=b
+// BIMODAL: u1-510-application-reasoning=b
+// BIMODAL: u1-53-evaporation=b
+// BIMODAL: u1-54-two-changes=b
+// BIMODAL: u1-55-compare-solubility-data=a
+// BIMODAL: u1-55-explain-variation=b
+// BIMODAL: u1-56-precipitate-ions=a
+// BIMODAL: u1-57-balance-then-ratio=a
+// BIMODAL: u1-52-mc-molar-mass=a
+// BIMODAL: u1-52-mc-mass-moles=a
+// BIMODAL: u1-52-mc-moles-particles=a
+// BIMODAL: u1-52-mc-mass-volume-stp=a
+// BIMODAL: u1-58-mc-mole-ratio=a
+// BIMODAL: u1-58-mc-mass-mass=a
+// BIMODAL: u1-58-mc-limiting=a
+// BIMODAL: u1-51-mc-correct-formula=a
+// BIMODAL: u1-510-mc-stoich-use=b
 
 /* ============ Units and significant figures discipline (Nov 2026 pass) ============
    Givens print at 3 significant figures minimum (data sheet constants such
@@ -175,20 +245,22 @@ E("u1-52-moles-to-mass",1,["5.2"],2,"gen",function(){
 E("u1-52-particles-to-moles",1,["5.2"],2,"gen",function(){
   var cps=[{f:"H\u2082O",p:"molecules"},{f:"CO\u2082",p:"molecules"},{f:"NH\u2083",p:"molecules"},{f:"CH\u2084",p:"molecules"},{f:"O\u2082",p:"molecules"},{f:"NaCl",p:"formula units"},{f:"CaCO\u2083",p:"formula units"},{f:"MgO",p:"formula units"},{f:"Fe",p:"atoms"},{f:"Cu",p:"atoms"},{f:"Zn",p:"atoms"},{f:"He",p:"atoms"}];
   var cp=pick(cps),e=pick([23,23,24]),k=ri(120,950)/100;
-  var moles=k*Math.pow(10,e-23)/6.022,ans=sfR(moles,3);
-  return numq("A sample contains \\("+fmtF(k,2)+" \\times 10^{"+e+"}\\) "+cp.p+" of "+cp.f+". How many moles is this? Give your answer in mol.",ans,Math.max(0.01,ans*0.02),"One mole contains \\(6.022 \\times 10^{23}\\) particles. Amount in moles = number of particles / \\(6.022 \\times 10^{23}\\) = \\("+fmtF(k,2)+" \\times 10^{"+e+"}\\) / \\(6.022 \\times 10^{23}\\) = <b>"+F3(ans)+" mol</b>.",{cp:cp.f,k:k,e:e});
+  var moles=k*Math.pow(10,e-23)/6.02,ans=sfR(moles,3);
+  return numq("A sample contains \\("+fmtF(k,2)+" \\times 10^{"+e+"}\\) "+cp.p+" of "+cp.f+". How many moles is this? Give your answer in mol.",ans,Math.max(0.01,ans*0.02),"One mole contains \\(6.02 \\times 10^{23}\\) particles. Amount in moles = number of particles / \\(6.02 \\times 10^{23}\\) = \\("+fmtF(k,2)+" \\times 10^{"+e+"}\\) / \\(6.02 \\times 10^{23}\\) = <b>"+F3(ans)+" mol</b>.",{cp:cp.f,k:k,e:e});
 });
 
-E("u1-52-mass-to-particles",1,["5.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Mass to moles to particles is the two-step conversion chain taught under 5.2, with the molar mass supplied in the stem; the length of the chain is not demand.
+// LEVELBASIS: u1-52-mass-to-particles=mass-to-moles-to-particles conversion chain; molar mass given in the stem
+E("u1-52-mass-to-particles",1,["5.2"],2,"gen",function(){
   var cps=[{f:"H\u2082O",m:2*CHEM_AM.H+CHEM_AM.O,p:"molecules"},{f:"CO\u2082",m:CHEM_AM.C+2*CHEM_AM.O,p:"molecules"},{f:"NH\u2083",m:CHEM_AM.N+3*CHEM_AM.H,p:"molecules"},{f:"CH\u2084",m:CHEM_AM.C+4*CHEM_AM.H,p:"molecules"},{f:"NaCl",m:CHEM_AM.Na+CHEM_AM.Cl,p:"formula units"},{f:"CaCO\u2083",m:CHEM_AM.Ca+CHEM_AM.C+3*CHEM_AM.O,p:"formula units"},{f:"Fe",m:CHEM_AM.Fe,p:"atoms"},{f:"Cu",m:CHEM_AM.Cu,p:"atoms"}];
   var cp=pick(cps),nDrawn=ri(20,600)/100,mass=Math.round(nDrawn*cp.m*100)/100,n=mass/cp.m,ans=sfR(sfR(n,4)*CHEM_AV,3);
-  return numq("How many "+cp.p+" are in "+gF(mass)+" g of "+cp.f+"? Give your answer as a number in scientific notation, for example 1.20e24 (the molar mass of "+cp.f+" is "+fmtF(cp.m,2)+" g/mol).",ans,ans*0.02,"First change mass to moles: "+gF(mass)+" g / "+fmtF(cp.m,2)+" g/mol = "+iF(n)+" mol. Then multiply by the Avogadro constant: "+iF(n)+" \u00D7 \\(6.022 \\times 10^{23}\\) = <b>"+ans.toExponential(2)+" "+cp.p+"</b>.",{cp:cp.f,n:nDrawn});
+  return numq("How many "+cp.p+" are in "+gF(mass)+" g of "+cp.f+"? Give your answer as a number in scientific notation, for example 1.20e24 (the molar mass of "+cp.f+" is "+fmtF(cp.m,2)+" g/mol).",ans,ans*0.02,"First change mass to moles: "+gF(mass)+" g / "+fmtF(cp.m,2)+" g/mol = "+iF(n)+" mol. Then multiply by the Avogadro constant: "+iF(n)+" \u00D7 \\(6.02 \\times 10^{23}\\) = <b>"+ans.toExponential(2)+" "+cp.p+"</b>.",{cp:cp.f,n:nDrawn});
 });
 
 E("u1-52-mass-to-volume-stp",1,["5.2"],2,"gen",function(){
   var gases=[{f:"O\u2082",m:2*CHEM_AM.O},{f:"N\u2082",m:2*CHEM_AM.N},{f:"CO\u2082",m:CHEM_AM.C+2*CHEM_AM.O},{f:"H\u2082",m:2*CHEM_AM.H},{f:"NH\u2083",m:CHEM_AM.N+3*CHEM_AM.H},{f:"CH\u2084",m:CHEM_AM.C+4*CHEM_AM.H},{f:"SO\u2082",m:CHEM_AM.S+2*CHEM_AM.O},{f:"CO",m:CHEM_AM.C+CHEM_AM.O}];
-  var g=pick(gases),nDrawn=ri(10,500)/100,mass=sfR(nDrawn*g.m,4),n=mass/g.m,vol=sfR(sfR(n,4)*22.4,3);
-  return numq("What volume does "+gF(mass)+" g of "+g.f+" gas occupy at STP? Give your answer in L (the molar mass of "+g.f+" is "+fmtF(g.m,2)+" g/mol, and the molar volume at STP is 22.4 L/mol).",vol,Math.max(0.05,vol*0.02),"First change mass to moles: "+gF(mass)+" g / "+fmtF(g.m,2)+" g/mol = "+iF(n)+" mol. Then multiply by the molar volume at STP: "+iF(n)+" \u00D7 22.4 L/mol = <b>"+F3(vol)+" L</b>.",{cp:g.f,n:nDrawn});
+  var g=pick(gases),nDrawn=ri(10,500)/100,mass=sfR(nDrawn*g.m,4),n=mass/g.m,vol=sfR(sfR(n,4)*22.7,3);
+  return numq("What volume does "+gF(mass)+" g of "+g.f+" gas occupy at STP? Give your answer in L (the molar mass of "+g.f+" is "+fmtF(g.m,2)+" g/mol, and the molar volume at STP is 22.7 L/mol).",vol,Math.max(0.05,vol*0.02),"First change mass to moles: "+gF(mass)+" g / "+fmtF(g.m,2)+" g/mol = "+iF(n)+" mol. Then multiply by the molar volume at STP: "+iF(n)+" \u00D7 22.7 L/mol = <b>"+F3(vol)+" L</b>.",{cp:g.f,n:nDrawn});
 });
 
 E("u1-53-dynamic-equilibrium",1,["5.3"],1,"gen",function(){
@@ -236,7 +308,9 @@ E("u1-53-identify-type",1,["5.3"],2,"gen",function(){
   return mcq("At 25 \u00B0C, at most "+s.max+" g of "+s.n+" can dissolve in 100 mL of water. A student dissolves "+(s.max+over)+" g of "+s.n+" in 100 mL of water at 80 \u00B0C, then cools the clear solution very slowly to 25 \u00B0C without disturbing it. No crystals form. How is the solution best classified?","Supersaturated solution",["Unsaturated solution","Saturated solution","A suspension"],"The cooled solution holds "+(s.max+over)+" g dissolved, which is more than the "+s.max+" g maximum at 25 \u00B0C. A solution holding more dissolved solute than its equilibrium maximum is a supersaturated solution.",{solute:s.n,over:over});
 });
 
-E("u1-53-predict-state",1,["5.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The resulting state is classified by tracking the described process against the taught saturated, unsaturated and supersaturated definitions of 5.3; the term is not cued, but one definitional check per deal decides it.
+// LEVELBASIS: u1-53-predict-state=classify the resulting solution state against the 5.3 equilibrium definitions
+E("u1-53-predict-state",1,["5.3"],2,"gen",function(){
   var hi=ri(55,95),lo=hi-ri(15,35),t1=ri(60,85),t2=ri(15,25),branch=pick(["undisturbed","seeded","diluted"]);
   if(branch==="undisturbed"){
     return textq("In an experiment, "+hi+" g of a salt was dissolved in 100 mL of water at "+t1+" \u00B0C to make a saturated solution. The clear solution was then cooled slowly to "+t2+" \u00B0C, where a saturated solution holds only "+lo+" g per 100 mL. The cooled solution was left completely undisturbed and no crystals formed. Give the one word term that describes the cooled solution.",["supersaturated","supersaturated solution"],"The cooled solution still holds "+hi+" g dissolved, more than the "+lo+" g that a saturated solution holds at "+t2+" \u00B0C. Because it holds more than the equilibrium maximum without crystallizing, it is <b>supersaturated</b>.",{branch:branch,hi:hi,lo:lo});
@@ -292,7 +366,9 @@ E("u1-54-add-solvent-or-solute",1,["5.4"],2,"gen",function(){
   return mcq("A saturated solution of "+s+" at "+t+" \u00B0C contains only "+m2+" g of undissolved solid. A student adds "+v2+" mL of pure water and stirs at the same temperature, and all of the solid dissolves. The final solution is","Unsaturated, with a lower concentration than the saturated solution",["Saturated, with the same concentration as before","Supersaturated, because extra water was added","Saturated, with a higher concentration than before"],"With a large volume of added water, all the solid dissolves and the solution could still hold more solute. It is therefore unsaturated, and spreading the same amount of solute through more solvent lowers the concentration.",{solute:s,branch:branch});
 });
 
-E("u1-54-rate-comparison",1,["5.4"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. One application of the dynamic equilibrium model of 5.4 to a described disturbance: which rate is temporarily faster, or that the two rates are equal.
+// LEVELBASIS: u1-54-rate-comparison=apply the dynamic equilibrium model to one disturbance
+E("u1-54-rate-comparison",1,["5.4"],2,"gen",function(){
   var s=pick(["sodium chloride","potassium nitrate","sucrose","ammonium chloride"]);
   var t=ri(18,30),branch=pick(["water","seed","undisturbed"]);
   if(branch==="water"){
@@ -335,7 +411,9 @@ E("u1-55-temperature-effects",1,["5.5"],2,"gen",function(){
   return mcq("Water holding dissolved "+g+" gas is warmed from "+t1+" \u00B0C to "+t2+" \u00B0C in an open container. What happens to the amount of dissolved gas?","It decreases, because the solubility of gases in water decreases as temperature rises",["It increases, because gases dissolve better in warm water","It stays exactly the same, because temperature does not affect gases","It increases until the water is fully saturated with gas at any pressure"],"Gas solubility in water falls as temperature rises, which is why warm soda goes flat and warm lake water holds less oxygen. Warming the water drives some dissolved "+g+" out, so the amount dissolved decreases.",{gas:g,t1:t1,t2:t2});
 });
 
-E("u1-55-temperature-prediction",1,["5.5"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 1. One recalled trend decides every deal (solids dissolve better warm, gases worse); the scenario numbers are decoration and the stem asks for the trend outright.
+// LEVELBASIS: u1-55-temperature-prediction=one recalled solubility-temperature trend
+E("u1-55-temperature-prediction",1,["5.5"],1,"gen",function(){
   var branch=pick(["soda","solidheat","lake","solidcool"]);
   if(branch==="soda"){
     var t1=ri(2,8),t2=ri(22,30);
@@ -431,7 +509,9 @@ E("u1-56-precipitate-or-soluble",1,["5.6"],2,"gen",function(){
   return mcq("Equal volumes of "+conc+" mol/L "+pr.a+" solution and "+conc+" mol/L "+pr.b+" solution are mixed at "+t+" \u00B0C. What is observed?",pr.c,pr.w,pr.e,{a:pr.a,b:pr.b,t:t});
 });
 
-E("u1-56-precipitate-formula-advanced",1,["5.6"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. 5.6 names using the solubility generalizations to predict precipitate formation; the work is the data sheet Solubility Rules table plus charge balancing to a formula, the taught routine.
+// LEVELBASIS: u1-56-precipitate-formula-advanced=Solubility Rules table plus charge balance, the routine 5.6 names
+E("u1-56-precipitate-formula-advanced",1,["5.6"],2,"gen",function(){
   var concs=["0.02","0.05","0.10","0.15","0.20","0.40"];
   var pairs=[
     {a:"mercury(I) nitrate",b:"sodium chloride",p:"Hg\u2082Cl\u2082",pp:"Hg2Cl2",e:"Mercury(I) exists as the Hg\u2082\u00B2\u207A ion. Chlorides are soluble except with silver, lead and mercury(I), so mercury(I) chloride precipitates. Two chloride ions balance the 2+ charge, giving Hg\u2082Cl\u2082."},
@@ -521,7 +601,9 @@ E("u1-57-moles-mcq",1,["5.7"],2,"gen",function(){
   return mcq("For the reaction "+r.eq+", how many moles of "+T.n+" are involved when "+gF(given)+" mol of "+G.n+" reacts? Give your answer in mol.",F3(ans),[F3(d1),F3(d2),F3(d3)],"Apply the mole ratio from the coefficients: "+gF(given)+" mol "+G.n+" \u00D7 ("+T.c+" / "+G.c+") = <b>"+F3(ans)+" mol</b> of "+T.n+". Using the ratio upside down, or skipping the ratio entirely, gives the other values.",{eq:r.eq,g:G.n,t:T.n,given:given});
 });
 
-E("u1-57-particles-ratio",1,["5.7"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Particles to moles, then the mole ratio 5.7 names: two taught conversions chained.
+// LEVELBASIS: u1-57-particles-ratio=particles-to-moles conversion, then the mole ratio
+E("u1-57-particles-ratio",1,["5.7"],2,"gen",function(){
   var rxns=[
     {eq:"2H\u2082 + O\u2082 \u2192 2H\u2082O",sp:[{n:"H\u2082",c:2},{n:"O\u2082",c:1},{n:"H\u2082O",c:2}]},
     {eq:"N\u2082 + 3H\u2082 \u2192 2NH\u2083",sp:[{n:"N\u2082",c:1},{n:"H\u2082",c:3},{n:"NH\u2083",c:2}]},
@@ -531,8 +613,8 @@ E("u1-57-particles-ratio",1,["5.7"],3,"gen",function(){
   ];
   var r=pick(rxns),i=ri(0,r.sp.length-1),j=ri(0,r.sp.length-1);
   while(j===i){j=ri(0,r.sp.length-1);}
-  var G=r.sp[i],T=r.sp[j],k=ri(150,900)/100,molesGiven=sfR(k/6.022,4),ans=sfR(molesGiven*T.c/G.c,3);
-  return numq("For the reaction "+r.eq+", a sample contains \\("+fmtF(k,2)+" \\times 10^{23}\\) particles of "+G.n+". How many moles of "+T.n+" will react with or form from this sample? Give your answer in mol.",ans,Math.max(0.01,ans*0.02),"First change particles to moles: \\("+fmtF(k,2)+" \\times 10^{23}\\) / \\(6.022 \\times 10^{23}\\) = "+iF(molesGiven)+" mol of "+G.n+". Then apply the mole ratio from the equation: "+iF(molesGiven)+" \u00D7 ("+T.c+" / "+G.c+") = <b>"+F3(ans)+" mol</b> of "+T.n+".",{eq:r.eq,g:G.n,t:T.n,k:k});
+  var G=r.sp[i],T=r.sp[j],k=ri(150,900)/100,molesGiven=sfR(k/6.02,4),ans=sfR(molesGiven*T.c/G.c,3);
+  return numq("For the reaction "+r.eq+", a sample contains \\("+fmtF(k,2)+" \\times 10^{23}\\) particles of "+G.n+". How many moles of "+T.n+" will react with or form from this sample? Give your answer in mol.",ans,Math.max(0.01,ans*0.02),"First change particles to moles: \\("+fmtF(k,2)+" \\times 10^{23}\\) / \\(6.02 \\times 10^{23}\\) = "+iF(molesGiven)+" mol of "+G.n+". Then apply the mole ratio from the equation: "+iF(molesGiven)+" \u00D7 ("+T.c+" / "+G.c+") = <b>"+F3(ans)+" mol</b> of "+T.n+".",{eq:r.eq,g:G.n,t:T.n,k:k});
 });
 
 E("u1-58-mass-to-mass",1,["5.8"],2,"gen",function(){
@@ -559,8 +641,8 @@ E("u1-58-mass-to-gas-volume",1,["5.8"],2,"gen",function(){
     {eq:"Na\u2082CO\u2083 + 2HCl \u2192 2NaCl + H\u2082O + CO\u2082",A:{f:"Na\u2082CO\u2083",m:2*CHEM_AM.Na+CHEM_AM.C+3*CHEM_AM.O,c:1},G:{f:"CO\u2082",c:1}},
     {eq:"2NaHCO\u2083 \u2192 Na\u2082CO\u2083 + H\u2082O + CO\u2082",A:{f:"NaHCO\u2083",m:CHEM_AM.Na+CHEM_AM.H+CHEM_AM.C+3*CHEM_AM.O,c:2},G:{f:"CO\u2082",c:1}}
   ];
-  var r=pick(rxns),massA=ri(10,1500)/10,nA=sfR(massA/r.A.m,4),nG=sfR(nA*r.G.c/r.A.c,4),ans=sfR(nG*22.4,3);
-  return numq("For the reaction "+r.eq+", what volume of "+r.G.f+" gas at STP is produced from "+gF(massA)+" g of "+r.A.f+"? Give your answer in L.",ans,Math.max(0.05,ans*0.02),"Change the given mass to moles: "+gF(massA)+" g / "+fmtF(r.A.m,2)+" g/mol = "+iF(nA)+" mol of "+r.A.f+". Apply the mole ratio: "+iF(nA)+" \u00D7 ("+r.G.c+" / "+r.A.c+") = "+iF(nG)+" mol of "+r.G.f+". Change moles of gas to volume at STP: "+iF(nG)+" \u00D7 22.4 L/mol = <b>"+F3(ans)+" L</b>.",{eq:r.eq,massA:massA});
+  var r=pick(rxns),massA=ri(10,1500)/10,nA=sfR(massA/r.A.m,4),nG=sfR(nA*r.G.c/r.A.c,4),ans=sfR(nG*22.7,3);
+  return numq("For the reaction "+r.eq+", what volume of "+r.G.f+" gas at STP is produced from "+gF(massA)+" g of "+r.A.f+"? Give your answer in L.",ans,Math.max(0.05,ans*0.02),"Change the given mass to moles: "+gF(massA)+" g / "+fmtF(r.A.m,2)+" g/mol = "+iF(nA)+" mol of "+r.A.f+". Apply the mole ratio: "+iF(nA)+" \u00D7 ("+r.G.c+" / "+r.A.c+") = "+iF(nG)+" mol of "+r.G.f+". Change moles of gas to volume at STP: "+iF(nG)+" \u00D7 22.7 L/mol = <b>"+F3(ans)+" L</b>.",{eq:r.eq,massA:massA});
 });
 
 E("u1-58-concentration",1,["5.8"],2,"gen",function(){
@@ -583,7 +665,9 @@ E("u1-58-dilution",1,["5.8"],2,"gen",function(){
   return numq("A student takes "+vv1+" mL of "+F3(cc1)+" mol/L "+stock+" and dilutes it to a final volume of "+vv2+" mL, using c\u2081V\u2081 = c\u2082V\u2082. What is the concentration of the diluted solution? Give your answer in mol/L.",ans2,Math.max(0.005,ans2*0.02),"The amount of solute does not change during dilution, so c\u2081V\u2081 = c\u2082V\u2082. Substitute: "+F3(cc1)+" mol/L \u00D7 "+vv1+" mL = c\u2082 \u00D7 "+vv2+" mL. Solving gives c\u2082 = "+iF(cc1*vv1)+" / "+vv2+" = <b>"+F3(ans2)+" mol/L</b>.",{c1:cc1,v1:vv1,v2:vv2});
 });
 
-E("u1-58-limiting-theoretical-yield",1,["5.8"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The limiting-reactant and theoretical-yield chain is the stoichiometric routine 5.8 names; testing both reactants is procedure length, not demand.
+// LEVELBASIS: u1-58-limiting-theoretical-yield=limiting-reactant test on both reactants, then the yield chain 5.8 names
+E("u1-58-limiting-theoretical-yield",1,["5.8"],2,"gen",function(){
   var rxns=[
     {eq:"2Mg + O\u2082 \u2192 2MgO",A:{f:"Mg",m:CHEM_AM.Mg,c:2},B:{f:"O\u2082",m:2*CHEM_AM.O,c:1},P:{f:"MgO",m:CHEM_AM.Mg+CHEM_AM.O,c:2}},
     {eq:"2H\u2082 + O\u2082 \u2192 2H\u2082O",A:{f:"H\u2082",m:2*CHEM_AM.H,c:2},B:{f:"O\u2082",m:2*CHEM_AM.O,c:1},P:{f:"H\u2082O",m:2*CHEM_AM.H+CHEM_AM.O,c:2}},
@@ -599,7 +683,9 @@ E("u1-58-limiting-theoretical-yield",1,["5.8"],3,"gen",function(){
   return numq("For the reaction "+r.eq+", a mixture of "+gF(massA)+" g of "+r.A.f+" and "+gF(massB)+" g of "+r.B.f+" reacts. Calculate the theoretical yield of "+r.P.f+". Give your answer in g.",ans,Math.max(0.05,ans*0.02),"Test each reactant. From "+r.A.f+": "+gF(massA)+" g / "+fmtF(r.A.m,2)+" g/mol = "+iF(nA)+" mol, which can make "+iF(nA)+" \u00D7 ("+r.P.c+" / "+r.A.c+") = "+iF(fromA)+" mol of "+r.P.f+". From "+r.B.f+": "+gF(massB)+" g / "+fmtF(r.B.m,2)+" g/mol = "+iF(nB)+" mol, which can make "+iF(nB)+" \u00D7 ("+r.P.c+" / "+r.B.c+") = "+iF(fromB)+" mol of "+r.P.f+". The smaller amount wins, so "+lim+" is the limiting reactant. Theoretical yield = "+iF(nP)+" mol \u00D7 "+fmtF(r.P.m,2)+" g/mol = <b>"+F3(ans)+" g</b>.",{eq:r.eq,massA:massA,massB:massB,lim:lim});
 });
 
-E("u1-58-excess-remaining",1,["5.8"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The same 5.8 chain carried one step further to the excess remaining; every step is taught and signposted.
+// LEVELBASIS: u1-58-excess-remaining=limiting-reactant chain extended to the excess remaining
+E("u1-58-excess-remaining",1,["5.8"],2,"gen",function(){
   var rxns=[
     {eq:"2Mg + O\u2082 \u2192 2MgO",A:{f:"Mg",m:CHEM_AM.Mg,c:2},B:{f:"O\u2082",m:2*CHEM_AM.O,c:1},P:{f:"MgO",m:CHEM_AM.Mg+CHEM_AM.O,c:2}},
     {eq:"2H\u2082 + O\u2082 \u2192 2H\u2082O",A:{f:"H\u2082",m:2*CHEM_AM.H,c:2},B:{f:"O\u2082",m:2*CHEM_AM.O,c:1},P:{f:"H\u2082O",m:2*CHEM_AM.H+CHEM_AM.O,c:2}},
@@ -634,7 +720,9 @@ E("u1-59-percent-yield-from-reaction",1,["5.9"],2,"gen",function(){
   return numq("For the reaction "+r.eq+", "+gF(massA)+" g of "+r.A.f+" reacts and "+gF(act)+" g of "+r.B.f+" is actually collected. Calculate the percent yield of "+r.B.f+". Give your answer in percent.",ans,Math.max(0.5,ans*0.02),"First calculate the theoretical yield: "+gF(massA)+" g / "+fmtF(r.A.m,2)+" g/mol = "+iF(nA)+" mol of "+r.A.f+", then \u00D7 ("+r.B.c+" / "+r.A.c+") \u00D7 "+fmtF(r.B.m,2)+" g/mol = "+iF(theo)+" g of "+r.B.f+". Then percent yield = (actual / theoretical) \u00D7 100 = ("+gF(act)+" g / "+iF(theo)+" g) \u00D7 100 = <b>"+F3(ans)+" %</b>.",{eq:r.eq,massA:massA,act:act});
 });
 
-E("u1-59-maximize-yield",1,["5.9"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. 5.9 names predicting how the yield of a process can be maximized; each scenario maps to one strategy from the taught yield catalogue, and the distractors largely eliminate themselves.
+// LEVELBASIS: u1-59-maximize-yield=match the scenario to the taught yield-improvement catalogue 5.9 names
+E("u1-59-maximize-yield",1,["5.9"],2,"var",varset([
   function(){
     var ctx=pick(["an industrial ammonia plant","a school preparation of magnesium oxide","a fertilizer production line"]),scale=ri(10,90);
     return mcq("In "+ctx+" running "+scale+" kg batches, one reactant is inexpensive and the other is costly. Which strategy most directly raises the amount of product formed from the costly reactant?","Use the inexpensive reactant in excess so more of the costly reactant can react",["Use equal masses of both reactants regardless of the mole ratio","Stop the reaction early so less reactant is wasted","Throw away the first batch of product and repeat the run"],"A limiting reactant caps the amount of product. Supplying the cheap reactant in excess makes the costly reactant the one that is used up as fully as possible, so more product forms from it.",{scale:scale});
@@ -657,7 +745,9 @@ E("u1-59-maximize-yield",1,["5.9"],3,"var",varset([
   }
 ]));
 
-E("u1-59-why-yield-is-low",1,["5.9"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Each scenario states its loss plainly and maps to one cause from the same taught catalogue (incomplete reaction, transfer loss, purification loss, escaping product); recognition, not diagnosis.
+// LEVELBASIS: u1-59-why-yield-is-low=match the stated loss to the taught yield-loss catalogue
+E("u1-59-why-yield-is-low",1,["5.9"],2,"var",varset([
   function(){
     var prod=pick(["aspirin","copper(II) sulfate crystals","calcium oxide"]),exp=ri(5,60);
     return mcq("A class prepares "+prod+", expecting about "+exp+" g per group, and every group gets a percent yield well below 100 percent. Which is a chemically valid reason for the shortfall?","Some reactant was consumed by a side reaction that made a different product",["The theoretical yield was calculated with a balanced equation","The products were weighed on a balance","The reaction was written with state symbols"],"A side reaction uses up reactant without making the wanted product, so less product forms than the theoretical maximum. Careful calculation and weighing do not destroy product.",{exp:exp});
@@ -716,8 +806,8 @@ E("u1-510-antacid-calculation",1,["5.10"],2,"gen",function(){
 
 E("u1-510-airbag-and-fertilizer",1,["5.10"],2,"gen",function(){
   if(pick(["airbag","fertilizer"])==="airbag"){
-    var mNaN3=CHEM_AM.Na+3*CHEM_AM.N,mass=ri(20,120),n=sfR(mass/mNaN3,4),nN2=sfR(n*3/2,4),ans=sfR(nN2*22.4,3);
-    return numq("A vehicle airbag contains "+mass+" g of sodium azide, NaN\u2083, which decomposes by the reaction 2NaN\u2083 \u2192 2Na + 3N\u2082. What volume of nitrogen gas at STP does the airbag produce? Give your answer in L (the molar mass of NaN\u2083 is "+fmtF(mNaN3,2)+" g/mol).",ans,Math.max(0.05,ans*0.02),"Change the mass to moles: "+mass+" g / "+fmtF(mNaN3,2)+" g/mol = "+iF(n)+" mol of NaN\u2083. Apply the mole ratio: "+iF(n)+" \u00D7 (3 / 2) = "+iF(nN2)+" mol of N\u2082. Change to volume at STP: "+iF(nN2)+" \u00D7 22.4 L/mol = <b>"+F3(ans)+" L</b>.",{mass:mass});
+    var mNaN3=CHEM_AM.Na+3*CHEM_AM.N,mass=ri(20,120),n=sfR(mass/mNaN3,4),nN2=sfR(n*3/2,4),ans=sfR(nN2*22.7,3);
+    return numq("A vehicle airbag contains "+mass+" g of sodium azide, NaN\u2083, which decomposes by the reaction 2NaN\u2083 \u2192 2Na + 3N\u2082. What volume of nitrogen gas at STP does the airbag produce? Give your answer in L (the molar mass of NaN\u2083 is "+fmtF(mNaN3,2)+" g/mol).",ans,Math.max(0.05,ans*0.02),"Change the mass to moles: "+mass+" g / "+fmtF(mNaN3,2)+" g/mol = "+iF(n)+" mol of NaN\u2083. Apply the mole ratio: "+iF(n)+" \u00D7 (3 / 2) = "+iF(nN2)+" mol of N\u2082. Change to volume at STP: "+iF(nN2)+" \u00D7 22.7 L/mol = <b>"+F3(ans)+" L</b>.",{mass:mass});
   }
   var ferts=[{f:"urea, CO(NH\u2082)\u2082",m:CHEM_AM.C+CHEM_AM.O+2*(CHEM_AM.N+2*CHEM_AM.H),nMass:2*CHEM_AM.N},{f:"ammonium nitrate, NH\u2084NO\u2083",m:2*CHEM_AM.N+4*CHEM_AM.H+3*CHEM_AM.O,nMass:2*CHEM_AM.N},{f:"ammonium sulfate, (NH\u2084)\u2082SO\u2084",m:2*CHEM_AM.N+8*CHEM_AM.H+CHEM_AM.S+4*CHEM_AM.O,nMass:2*CHEM_AM.N}];
   var f=pick(ferts),bag=pick([10,20,25,40]),frac=sfR(f.nMass/f.m,4),ans=sfR(bag*frac,3);
@@ -864,6 +954,8 @@ E("u1-54-equilibrium-conditions", 1, ["5.4"], 2, "gen", function() {
 // LEVEL: 3 - Tracks sequential disturbances (reversible vs sustained) on a saturated solution at equilibrium.
 // VARIANTS: four two-step sequences: (a) add water then evaporate same water (25%), (b) heat then cool back (25%), (c) heat and keep hot (25%), (d) cool and keep cold (25%)
 // LENGTHS: key=102, distractors=103,102,104
+// Level 3 audit Nov 29, 2026: Held at 3. Judgement test: two changes are applied in sequence to a saturated solution at equilibrium and the verdict covers two state quantities at once; on about half the deals in a 300-deal census the second change exactly reverses the first (the same volume of water evaporated off, a return to the exact starting temperature), so the autopilot answer that something must have changed fails, and the key is reachable only by tracking the sequence through to its net state.
+// LEVELBASIS: u1-54-two-changes=track two sequential changes to their net state; the reversal frames defeat the change-implies-difference response
 E("u1-54-two-changes", 1, ["5.4"], 3, "gen", function() {
   var frame = ri(0, 3);
   var solutes = ["potassium nitrate", "sodium nitrate", "ammonium chloride"];
@@ -1072,7 +1164,9 @@ E("u1-56-precipitate-ions", 1, ["5.6"], 2, "gen", function() {
 
 // LEVEL: 3 - Balances an unbalanced chemical equation before extracting the required mole ratio between two named species.
 // LENGTHS: key=5, distractors=5,5,5
-E("u1-57-balance-then-ratio", 1, ["5.7"], 3, "gen", function() {
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Balance the equation, then read the ratio 5.7 names: two taught steps in sequence.
+// LEVELBASIS: u1-57-balance-then-ratio=balance, then read the mole ratio
+E("u1-57-balance-then-ratio", 1, ["5.7"], 2, "gen", function() {
   var rxns = [
     {
       unbal: "Mg + O₂ → MgO",
@@ -1181,7 +1275,9 @@ E("u1-59-actual-from-percent", 1, ["5.9"], 2, "gen", function() {
 // LENGTHS: key=121, distractors=120,122,115
 // LENGTHS: key=109, distractors=113,108,112
 // LENGTHS: key=121, distractors=115,123,115
-E("u1-59-over-100-diagnosis", 1, ["5.9"], 3, "var", varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The contaminant is stated in the stem on every deal (residual solvent, damp crystals, unreacted starting material, a co-precipitated second solid), so the key is the option that restates it; no fresh diagnosis is required.
+// LEVELBASIS: u1-59-over-100-diagnosis=the stem states the contaminant; match it to its restatement
+E("u1-59-over-100-diagnosis", 1, ["5.9"], 2, "var", varset([
   function() {
     var key = "The weighed solid still contains trapped liquid solvent, so the recorded mass includes solvent in addition to the product.";
     var distractors = [
@@ -1281,14 +1377,14 @@ E("u1-510-peroxide-oxygen", 1, ["5.10"], 2, "gen", function() {
   var volL = volMl / 1000;
   var molH2O2 = conc * volL;
   var molO2 = molH2O2 / 2;
-  var rawVolO2 = molO2 * 22.4;
+  var rawVolO2 = molO2 * 22.7;
   var ans = sfR(rawVolO2, 3);
   var tol = Math.max(0.05, ans * 0.02);
   return numq(
     intro + " " + gF(volMl) + " mL of a " + F3(conc) + " mol/L aqueous hydrogen peroxide solution, which decomposes completely according to: 2H₂O₂ → 2H₂O + O₂. What volume of oxygen gas (O₂), in litres, is produced at STP?",
     ans,
     tol,
-    "Converting " + gF(volMl) + " mL to " + iF(volL) + " L gives n(H₂O₂) = " + F3(conc) + " mol/L × " + iF(volL) + " L = " + iF(molH2O2) + " mol. By the 2 : 1 mole ratio, n(O₂) = " + iF(molH2O2) + " mol / 2 = " + iF(molO2) + " mol, and multiplying by 22.4 L/mol at STP gives " + iF(rawVolO2) + " L, which rounds to <b>" + F3(ans) + " L</b>.",
+    "Converting " + gF(volMl) + " mL to " + iF(volL) + " L gives n(H₂O₂) = " + F3(conc) + " mol/L × " + iF(volL) + " L = " + iF(molH2O2) + " mol. By the 2 : 1 mole ratio, n(O₂) = " + iF(molH2O2) + " mol / 2 = " + iF(molO2) + " mol, and multiplying by 22.7 L/mol at STP gives " + iF(rawVolO2) + " L, which rounds to <b>" + F3(ans) + " L</b>.",
     { volMl: volMl, conc: conc, ans: ans }
   );
 });
@@ -1357,17 +1453,19 @@ E("u1-52-mc-moles-particles",1,["5.2"],2,"gen",function(){
   o.c=t2sf(ans);o.w=o.w.map(function(s){return s.trim();});
   return mcq("How many "+k[1]+" are in "+t2sf(n)+" mol of "+k[0]+"?",
     o.c,o.w,
-    "Multiply the amount in moles by the Avogadro constant, 6.022 \u00D7 10\u00B2\u00B3 particles per mole: "+t2sf(n)+" mol \u00D7 6.022 \u00D7 10\u00B2\u00B3 = <b>"+o.c+"</b> "+k[1]+".",{kind:k[0],n:n});
+    "Multiply the amount in moles by the Avogadro constant, 6.02 \u00D7 10\u00B2\u00B3 particles per mole: "+t2sf(n)+" mol \u00D7 6.02 \u00D7 10\u00B2\u00B3 = <b>"+o.c+"</b> "+k[1]+".",{kind:k[0],n:n});
 });
 
-E("u1-52-mc-mass-volume-stp",1,["5.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Mass to moles to volume at STP, with the molar mass and the 22.7 L molar volume both supplied in the stem; the taught 5.2 conversion chain.
+// LEVELBASIS: u1-52-mc-mass-volume-stp=mass-to-moles-to-volume chain with both constants given
+E("u1-52-mc-mass-volume-stp",1,["5.2"],2,"gen",function(){
   var gases=[["hydrogen","H\u2082",2.02],["oxygen","O\u2082",32.00],["nitrogen","N\u2082",28.02],["carbon dioxide","CO\u2082",44.01],["methane","CH\u2084",16.05],["ammonia","NH\u2083",17.04]];
   var g=pick(gases),mass=pick([1.00,2.00,4.00,5.00,8.00,10.0,16.0,20.0,32.0,44.0]);
-  var vol=mass/g[2]*22.4;
-  var o=t2opts(vol,[mass*22.4,g[2]/mass*22.4,vol/10],"L");
-  return mcq("What volume does "+t2sf(mass)+" g of "+g[0]+" gas, "+g[1]+", occupy at STP? The molar mass of "+g[1]+" is "+g[2].toFixed(2)+" g/mol, and one mole of any gas occupies 22.4 L at STP.",
+  var vol=mass/g[2]*22.7;
+  var o=t2opts(vol,[mass*22.7,g[2]/mass*22.7,vol/10],"L");
+  return mcq("What volume does "+t2sf(mass)+" g of "+g[0]+" gas, "+g[1]+", occupy at STP? The molar mass of "+g[1]+" is "+g[2].toFixed(2)+" g/mol, and one mole of any gas occupies 22.7 L at STP.",
     o.c,o.w,
-    "First convert mass to moles: n = "+t2sf(mass)+" g / "+g[2].toFixed(2)+" g/mol = "+t2sf(mass/g[2])+" mol. Then multiply by the molar volume at STP: "+t2sf(mass/g[2])+" mol \u00D7 22.4 L/mol = <b>"+o.c+"</b>.",{gas:g[0],mass:mass});
+    "First convert mass to moles: n = "+t2sf(mass)+" g / "+g[2].toFixed(2)+" g/mol = "+t2sf(mass/g[2])+" mol. Then multiply by the molar volume at STP: "+t2sf(mass/g[2])+" mol \u00D7 22.7 L/mol = <b>"+o.c+"</b>.",{gas:g[0],mass:mass});
 });
 
 var T2_RXN=[
@@ -1402,7 +1500,9 @@ E("u1-58-mc-mass-mass",1,["5.8"],2,"gen",function(){
     "Convert the given mass to moles: "+t2sf(mass)+" g / "+A[2].toFixed(2)+" g/mol = "+t2sf(mass/A[2])+" mol of "+A[0]+". Use the mole ratio "+A[1]+" : "+B[1]+" to get "+t2sf(mass/A[2]*B[1]/A[1])+" mol of "+B[0]+", then convert back to mass: \u00D7 "+B[2].toFixed(2)+" g/mol = <b>"+o.c+"</b>.",{eq:r.eq,mass:mass});
 });
 
-E("u1-58-mc-limiting",1,["5.8"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The ratio-units comparison is the taught limiting-reactant test under 5.8, with the amounts already given in moles.
+// LEVELBASIS: u1-58-mc-limiting=ratio-units comparison, the taught limiting test
+E("u1-58-mc-limiting",1,["5.8"],2,"gen",function(){
   var r=pick(T2_RXN.slice(0,4));
   var A=r.sp[0],B=r.sp[1];
   var exact=ri(0,9)===0;
