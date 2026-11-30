@@ -47,6 +47,18 @@
         re-measured, priced and either authored away or
         pinned here with its measured profile and the
         reason, never silently absorbed;
+        Re-baselined November 25, 2026 for the composer's
+        25-mark floor (Composer-Level-Flex-and-Specs-Table-
+        Spec-2026-11-25.md): the floor lifts the one- and
+        two-indicator plans to SR 13, CR 12, and 21 small
+        science tests whose pools hold only 10 to 12 selected-
+        response questions of capacity now deal their largest
+        honest paper under it (the written section in full,
+        honestly flagged short). Their measured profiles
+        (12 compositions each, November 25, 2026) are pinned
+        in EXPECTED_SHORT below; authoring the missing
+        capacity is a bank decision for the owner, not
+        absorbed here;
      5. level balance, REPORTED, not pass/fail, under the
         owner's test-scope rulings of November 19, 2026 as
         clarified later the same evening. Within a test paper
@@ -133,12 +145,16 @@ function expectedMaps() {
           let reg;
           if (cid === "chem-2202") reg = code.replace(/^CH2202\./, "");
           else if (cid === "chem-3202") reg = code.replace(/^CH3202\./, "");
+          else if (cid === "physics-2204" || cid === "physics-3204") reg = "PH" + code;
+          else if (cid === "bio-2201" || cid === "bio-3201") reg = code;
+          else if (cid === "earth-3209") reg = "EA12." + code;
           else reg = "SC" + code;
           if (qual !== null) topics[reg] = /ohm/i.test(qual) ? "ohm" : "circuits";
           return reg;
         });
         const e = { test: t.test, inds };
         if (Object.keys(topics).length) e.topics = topics;
+        if (t.label) e.label = t.label;
         return e;
       });
     }
@@ -150,6 +166,7 @@ function expectedMaps() {
       units[u.unit] = u.tests.map(t => {
         const e = { test: t.test, inds: t.indicators.slice() };
         if (t.topics) e.topics = t.topics;
+        if (t.label) e.label = t.label;
         return e;
       });
     }
@@ -169,7 +186,40 @@ const EXPECTED = expectedMaps();
    is pinned here again with its measured dealt SR and CR
    values, keyed course|unit|test, with the reason recorded in
    the build addendum that re-baselines this gate. */
-const EXPECTED_SHORT = {};
+const EXPECTED_SHORT = {
+  /* November 25, 2026 (25-mark floor re-baseline, see check 4 above):
+     measured dealt profiles, 12 compositions each. Every test deals
+     its written section in full (CR 12) and falls short only on
+     selected response, honestly flagged. */
+  /* November 30, 2026: the sci-1206|3|2 pin ({ sr: [11], cr: [12] })
+     is removed. Its shortfall was level-driven, not pool-size-driven:
+     the Unit 3 Test 2 selected-response pool reached only 11 under
+     the bank's old level mix. The Nov 30, 2026 Level 3 audit
+     retagged the Unit 3 Level 3 entries to Level 2, and the test now
+     composes to its mapped targets exactly (SR 13, CR 12, not
+     flagged short) in 12 of 12 trials, verified by a scoped replica
+     of this gate restricted to sci-1206 (88 passed, 0 failed). */
+  "sci-7-fr|3|1": { sr: [10, 11], cr: [12] },
+  "sci-7-fr|4|1": { sr: [10], cr: [12] },
+  "sci-7-fr|4|3": { sr: [10], cr: [12] },
+  "sci-8|2|1": { sr: [12], cr: [12] },
+  "sci-8|4|2": { sr: [11], cr: [12] },
+  "sci-8-fr|1|1": { sr: [11], cr: [12] },
+  "sci-8-fr|1|3": { sr: [12], cr: [12] },
+  "sci-8-fr|2|1": { sr: [12], cr: [12] },
+  "sci-8-fr|4|2": { sr: [12], cr: [12] },
+  "sci-9|1|1": { sr: [11], cr: [12] },
+  "sci-9|1|3": { sr: [11], cr: [12] },
+  "sci-9|2|3": { sr: [11], cr: [12] },
+  "sci-9|3|2": { sr: [11], cr: [12] },
+  "sci-9|4|1": { sr: [12], cr: [12] },
+  "sci-9-fr|1|1": { sr: [10], cr: [12] },
+  "sci-9-fr|1|3": { sr: [12], cr: [12] },
+  "sci-9-fr|2|3": { sr: [12], cr: [12] },
+  "sci-9-fr|3|2": { sr: [10, 11], cr: [12] },
+  "sci-9-fr|4|1": { sr: [12], cr: [12] },
+  "sci-9-fr|4|3": { sr: [11], cr: [12] },
+};
 
 /* ---------- registry and shell machinery ---------- */
 global.window = {};
@@ -209,6 +259,7 @@ function sameTest(a, b) {
   if (!a || !b) return false;
   if (a.test !== b.test) return false;
   if (a.inds.join() !== b.inds.join()) return false;
+  if ((a.label || "") !== (b.label || "")) return false;
   const ta = a.topics || {}, tb = b.topics || {};
   const ka = Object.keys(ta).sort(), kb = Object.keys(tb).sort();
   if (ka.join() !== kb.join()) return false;

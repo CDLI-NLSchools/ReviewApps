@@ -11,7 +11,19 @@
    (the corrected house-pattern scope). A single unit composes the
    25-mark unit test (15 SR + 10 CR). The all-units selection uses
    the pooled fallback (30 SR + 20 CR marks, 50 total). No paper may
-   repeat a question, and every item must come from a selected unit. */
+   repeat a question, and every item must come from a selected unit.
+   Re-scoped Nov 30, 2026 (Jason's programme-wide direction of
+   Nov 29, 2026; Composer-Level-Flex-and-Specs-Table-Spec
+   Section 6): the per-unit level totals are printed measurements
+   on every run, not pass/fail assertions. Hard failures are
+   structural only: paper totals, section counts and marks
+   (including the per-unit 10 selected-response items and 10
+   constructed-response marks), duplicates, items from unselected
+   units, a paper flagged short, and any Level 3 over-delivery
+   beyond the per-unit ceiling of 8 Level 3 marks. The Nov 30,
+   2026 Level 3 audit retagged all 42 of the bank's Level 3
+   entries, so the measured per-unit Level 3 share is expected to
+   read 0 until Level 3 stock is authored. */
 const fs = require("fs");
 const ROOT = "/home/hatch/workspace/review-app-unified";
 
@@ -39,7 +51,7 @@ function extractFn(src, name) {
   }
   throw new Error("unbalanced " + name);
 }
-for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "composeExam"]) eval(extractFn(html, n));
+for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "bimodalClass", "stripQ", "composeExam"]) eval(extractFn(html, n));
 
 const fails = [];
 const ok = (c, m) => { if (!c) fails.push(m); };
@@ -56,11 +68,13 @@ function checkPaper(res, units) {
   return null;
 }
 function trialPreset(units, label) {
-  let good = 0, firstBad = null;
+  let good = 0, firstBad = null, atBlueprint = 0, over = 0;
+  const dist = {};
   for (let t = 0; t < 200; t++) {
     const res = composeExam(units, []);
     if (!res) { if (!firstBad) firstBad = "composeExam returned null"; continue; }
     let clean = res.total === 40 && res.srMarks === 20 && res.crMarks === 20 && !res.short && !checkPaper(res, units);
+    let paperAtBlueprint = clean, paperOver = false;
     if (clean) {
       for (const u of units) {
         const srU = res.srItems.filter(it => it.q._entry.unit === u);
@@ -69,15 +83,21 @@ function trialPreset(units, label) {
         const lv = [0, 0, 0];
         srU.forEach(it => { lv[it.q._entry.level - 1] += 1; });
         crU.forEach(it => { lv[it.q._entry.level - 1] += (CR_MARKS[it.q._entry.id] || 0); });
-        if (srU.length !== 10 || crMarksU !== 10 || JSON.stringify(lv) !== "[3,9,8]") {
+        const key = "U" + u + " " + JSON.stringify(lv);
+        dist[key] = (dist[key] || 0) + 1;
+        if (JSON.stringify(lv) !== "[3,9,8]") paperAtBlueprint = false;
+        if (lv[2] > 8) paperOver = true;
+        if (srU.length !== 10 || crMarksU !== 10) {
           clean = false;
-          if (!firstBad) firstBad = "Unit " + u + " off-blueprint: SR " + srU.length + ", CR marks " + crMarksU + ", levels " + JSON.stringify(lv);
+          if (!firstBad) firstBad = "Unit " + u + " off-shape: SR " + srU.length + ", CR marks " + crMarksU;
         }
       }
     } else if (!firstBad) firstBad = "off-shape (total " + res.total + ", sr " + res.srMarks + ", cr " + res.crMarks + ", short " + res.short + ") " + (checkPaper(res, units) || "");
-    if (clean) good++;
+    if (paperOver) { over++; clean = false; if (!firstBad) firstBad = "Level 3 over-delivery beyond the per-unit ceiling of 8 marks"; }
+    if (clean) { good++; if (paperAtBlueprint) atBlueprint++; }
   }
-  ok(good >= 190, label + ": " + good + "/200 trials compose exactly on the blueprint" + (firstBad ? " (first bad: " + firstBad + ")" : ""));
+  ok(good >= 190, label + ": " + good + "/200 trials compose on the structural blueprint" + (firstBad ? " (first bad: " + firstBad + ")" : ""));
+  console.log(label + ": per-unit level totals distribution " + JSON.stringify(dist) + "; papers at blueprint levels [3,9,8] per unit: " + atBlueprint + "/200 (measurement); Level 3 over-delivery beyond the 8-mark per-unit ceiling in " + over + " papers");
   return good;
 }
 function trialUnit(u) {
