@@ -1,7 +1,14 @@
 // Math 3201 Unit 2 Polynomial Functions question bank
+// Removal, November 30, 2026 (Jason's ruling): u2-fit-value and u2-model-decision removed.
+// Both solutions worked by finite differences (first/second/third differences settling to a
+// constant identifies the polynomial and extends the pattern). That technique is not taught
+// in this course: the Mathematics 3201 guide presents no differences method for identifying
+// or extending a polynomial model. The remaining regression-tagged entries stay: u2-scatter-type
+// reads the type from the shown scatter plot's shape (Jason's ruling, same day), and the others
+// hand the student the model. u2-recover-and-predict-cr also stays, on the corrected record
+// that it recovers one coefficient from one given value and needs no technology.
 // CRMARKS: u2-degree-equation=1
 // CRMARKS: u2-end-behaviour=1
-// CRMARKS: u2-fit-value=2
 // CRMARKS: u2-graph-characteristics=1
 // CRMARKS: u2-match-equation-graph=2
 // CRMARKS: u2-model-change-cr=2
@@ -16,7 +23,6 @@
 // CRMARKS: u2-match-by-characteristics=2
 // CRMARKS: u2-scatter-type=2
 // CRMARKS: u2-sketch-match=2
-// CRMARKS: u2-model-decision=3
 // BIMODAL: u2-zeros-and-intercept-cr=b
 // BIMODAL: u2-match-equation-graph=b
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
@@ -24,7 +30,16 @@
 // BIMODAL: u2-match-by-characteristics=b
 // BIMODAL: u2-scatter-type=a
 // BIMODAL: u2-sketch-match=b
-// BIMODAL: u2-model-decision=b
+// Registration note, November 30, 2026: a CRMARKS/BIMODAL registration of
+// u2-correct-the-claim-cr was tried the same day as a composition repair
+// and reverted the same day, for two reasons. It could not repair the
+// pooled paper in any case: outside test scope, with the answer choices
+// on, bimodal entries stay out of the constructed-response pool entirely
+// (the composer's bimodal pool rule, November 19, 2026). And the entry is
+// on gate-bimodal's REMOVED list, the record of the November 20, 2026
+// classification pass, which asserts it carries no CR marks and no
+// bimodal registration; re-registering it would reverse that
+// classification, which is a ruling, not a repair.
 /* ================= Unit 2: Polynomial Functions ================= */
 // LEVELBASIS: u2-degree-equation=direct recall
 E("u2-degree-equation",2,["3.18"],1,"gen",function(){
@@ -168,17 +183,6 @@ E("u2-scatter-type",2,["3.20"],2,"gen",function(){
   q.figure=plotSVG(null,Math.min.apply(null,xs)-1,Math.max.apply(null,xs)+1,y0,y1,{nocurve:true,points:pts});
   return q;
 });
-// LEVELBASIS: u2-fit-value=taught procedure, multi-step
-E("u2-fit-value",2,["3.20"],2,"gen",function(){
-  var kind=pick(["quadratic","cubic"]),xs=[0,1,2,3,4],fn,ask=5;
-  if(kind==="quadratic"){var a=ri(1,3),b=ri(-3,4),c=ri(1,8);fn=function(x){return a*x*x+b*x+c;};}
-  else{var b2=ri(-2,2),c2=ri(0,5),d2=ri(1,7);fn=function(x){return x*x*x+b2*x*x+c2*x+d2;};}
-  var ys=xs.map(fn);
-  return numq("A data set is modelled by a polynomial function. "+tblHTML(xs,ys,"\\(x\\)","\\(y\\)")+" Following the pattern of the data, what is the value of \\(y\\) when \\(x = "+ask+"\\)?",
-    fn(ask),0.001,
-    "Look at the differences: "+ys.join(", ")+" has first differences "+(function(){var d=[];for(var i=1;i<ys.length;i++)d.push(ys[i]-ys[i-1]);return d.join(", ");})()+". "+(kind==="quadratic"?"The second differences are constant, confirming a quadratic pattern; extending the differences gives the next value.":"The third differences are constant, confirming a cubic pattern; extending the differences gives the next value.")+" When \\(x = "+ask+"\\), <b>\\(y = "+fn(ask)+"\\)</b>.",
-    {kind:kind,ans:fn(ask)});
-});
 // LEVELBASIS: u2-graph-characteristics=direct recall
 E("u2-graph-characteristics",2,["3.17"],1,"gen",function(){
   var feat=pick(["yint","xint","range"]);
@@ -253,22 +257,6 @@ E("u2-reverse-intercepts",2,["3.18"],3,"gen",function(){
     "The intercepts give \\(f(x) = a"+linF(r1)+linF(r2)+linF(r3)+"\\). Use the y-intercept to solve for \\(a\\): \\[ \\begin{aligned} f(0) &= a("+(-r1)+")("+(-r2)+")("+(-r3)+") \\\\ "+(a*(-r1)*(-r2)*(-r3)/a)+"a &= "+Y+" \\\\ a &= "+a+" \\end{aligned} \\] Then \\(f("+x0+") = "+a+"("+ (x0-r1) +")("+(x0-r2)+")("+(x0-r3)+") = "+fv+"\\). The value is <b>"+fv+"</b>.",
     {r1:r1,r2:r2,r3:r3,a:a,x0:x0});
 });
-// LEVELBASIS: u2-model-decision=taught procedure, multi-step
-E("u2-model-decision",2,["3.22"],2,"var",varset([
-  function(){return mcq("Weekly attendance at a new arena, in hundreds, was recorded over five weeks. "+tblHTML([0,1,2,3,4],[5,8,17,38,77],"Week","Attendance")+" Which statement best describes a polynomial model for the data, and the predicted attendance in week 5?",
-    "A cubic model fits; predicted attendance is 140 (hundreds)",
-    ["A quadratic model fits; predicted attendance is 80 (hundreds)","A linear model fits; predicted attendance is 95 (hundreds)","A cubic model fits; predicted attendance is 131 (hundreds)"],
-    "First differences: 3, 9, 21, 39. Second differences: 6, 12, 18. Third differences: 6, 6, constant, so a cubic fits. Extending the pattern (next third difference 6, next second difference 24, next first difference 63) gives 77 + 63 = 140.",{});},
-  function(){return mcq("A food truck records its weekly profit, in dollars, over five weeks. "+tblHTML([0,1,2,3,4],[5,15,21,23,21],"Week","Profit ($)")+" Which statement best describes a polynomial model for the data, and the predicted profit in week 5?",
-    "A quadratic model fits; predicted profit is $15",
-    ["A linear model fits; predicted profit is $25","A cubic model fits; predicted profit is $11","A quadratic model fits; predicted profit is $19"],
-    "First differences: 10, 6, 2, -2. Second differences: -4, -4, -4, constant, so a quadratic fits (the rise-then-fall shape agrees). Extending: next first difference -6, so week 5 profit is 21 - 6 = 15 dollars.",{});},
-  function(){return mcq("A rumour spreads through a school. The number of students who have heard it by each day is recorded. "+tblHTML([0,1,2,3,4],[3,5,9,17,33],"Day","Students")+" Which statement best describes modelling this data with a polynomial function?",
-    "No low-degree polynomial fits well: the first differences (2, 4, 8, 16) keep doubling, which is exponential behaviour, not polynomial",
-    ["A cubic model fits the data exactly, because the third differences settle to a constant value as the count keeps growing each day","A quadratic model fits the data exactly, because the second differences settle to a constant value as the count keeps growing each day","A linear model fits the data exactly, because the first differences settle to a constant value and the count grows evenly each day"],
-    "For a polynomial fit, some level of differences must settle to a constant. Here the differences double each step (2, 4, 8, 16), and the second and third differences grow too. That doubling pattern is the signature of exponential growth, so a polynomial is the wrong family.",{});}
-]));
-
 /* ---------- Unit-test pool fix, Nov 9, 2026: two Level 3 CR entries (3 and 2 marks) and two Level 2 CR entries (3 and 2 marks). The unit had a single Level 3 CR entry and an all-2-mark Level 2 pool. ---------- */
 function u2lead(a){ return a===1?"x^3":a===-1?"-x^3":a+"x^3"; }
 function u2tm(v,p){ if(v===0) return ""; var m=Math.abs(v); var core=p? (m===1? p : m+p) : ""+m; return (v>0?" + ":" - ")+core; }
@@ -368,3 +356,14 @@ E("u2-model-multistep-cr",2,["3.21"],2,"var",varset([
     "Marking points (5): (a) 1 mark for the value \\(N(3) = 36\\); 1 mark for interpreting it as 36 caribou in the herd three years after the reintroduction. (b) 1 mark for stating that 24 is the size of the herd at the reintroduction, when no time has passed. (c) 1 mark for solving \\(N(t) = 56\\) by factoring to get \\(t = 4\\); 1 mark for showing there is no other time because the remaining quadratic factor has no real roots.\n(a) Substitute \\(t = 3\\): \\[ \\begin{aligned} N(3) &= 3^3 - 3(3^2) + 4(3) + 24 \\\\ &= 27 - 27 + 12 + 24 \\\\ &= 36 \\end{aligned} \\] Three years after the reintroduction, the herd has grown to 36 caribou.\n(b) At \\(t = 0\\) the reintroduction has just taken place, so the value 24 is the number of caribou the herd started with.\n(c) Set the model equal to 56: \\[ \\begin{aligned} t^3 - 3t^2 + 4t + 24 &= 56 \\\\ t^3 - 3t^2 + 4t - 32 &= 0 \\\\ (t - 4)(t^2 + t + 8) &= 0 \\\\ t - 4 = 0 \\quad &\\text{or} \\quad t^2 + t + 8 = 0 \\\\ t = 4 \\end{aligned} \\] The factor \\((t - 4)\\) comes from the factor theorem, since substituting \\(t = 4\\) gives \\(64 - 48 + 16 - 32 = 0\\). The quadratic factor has discriminant \\(1^2 - 4(1)(8) = -31 < 0\\), so it has no real roots and there is no other time. In summary: <b>(a) \\(N(3) = 36\\) caribou after three years; (b) \\(N(0) = 24\\) is the starting herd of 24 caribou; (c) the population reaches 56 caribou after 4 years, the only possible time</b>.",
     {n3:36,n0:24,target:56,t:4});}
 ]));
+
+/* Enrichment, November 30, 2026 (Jason's ruling): u2-reverse-intercepts is
+   enrichment only. Building a cubic from its intercepts is a one-step
+   generalization of the Mathematics 2201 quadratic factored form that this
+   course's guide never presents for cubics; Jason judged it would have too
+   many students stumbling out of the gates and carries the curriculum-creep
+   risk he named the same day. The flag is a property on the entry, set the
+   way bank-u9.js sets it for the binomial entries: out of default pools and
+   exam composition, available when a teacher selects enrichment. Level and
+   basis unchanged. */
+BANK.forEach(function(e){if(e.id==="u2-reverse-intercepts")e.enrich=true;});
