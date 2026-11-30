@@ -9,6 +9,9 @@
    window in at least 95% of the exact papers. Each single-unit test
    composes 25 marks (SR 11 / CR 14) exactly in at least 190 of 200
    trials. */
+/* Amendment, November 25, 2026: the level totals and the window share
+   in the paragraph above are measurements now, not pass conditions.
+   See the re-scope note at runPooled. */
 const fs = require("fs");
 const ROOT = "/home/hatch/workspace/review-app-unified";
 
@@ -36,7 +39,7 @@ function extractFn(src, name) {
   }
   throw new Error("unbalanced " + name);
 }
-for (const n of ["isPK", "poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "composeExam"]) eval(extractFn(html, n)); /* isPK extracted since the PK tranche (Nov 16, 2026) set pkPracticeOnly: poolFor now references it */
+for (const n of ["isPK", "poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "bimodalClass", "stripQ", "composeExam"]) eval(extractFn(html, n)); /* isPK extracted since the PK tranche (Nov 16, 2026) set pkPracticeOnly: poolFor now references it */
 
 function stats(res) {
   const s = { total: res.total, sr: res.srMarks, cr: res.crMarks, short: res.short, levels: [0, 0, 0], crL3: 0 };
@@ -50,20 +53,41 @@ function stats(res) {
 const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 let allOk = true;
 
-function runPooled(name, units, trials) {
-  let exact = 0, inWindow = 0; const bad = [];
+/* Re-scoped November 25, 2026 (Composer-Level-Flex-and-Specs-Table-
+   Spec-2026-11-25.md): the level mix is a target approached, not a
+   quota. This gate fails on structure only: total, section marks, and
+   the short flag, plus any paper dealing Level 3 above the 9-mark
+   blueprint ceiling. The achieved level distribution and the Section B
+   Level 3 window count are printed as measurements, not gated. */
+/* Flex amendment, November 30, 2026 (Jason's ruling): a custom
+   multi-unit scope outside the designated presets (here [2,3]) is a
+   one-hour class test, not a two-hour exam, so it does not need the
+   exam blueprint's exactness. For a flexed scope the paper total and
+   section marks are printed measurements, not pass conditions, and
+   question design is not sized by denomination arithmetic to make a
+   blueprint total reachable. The structural assertions that stay
+   hard for every scope, flexed or not: no paper deals Level 3 above
+   the 9-mark blueprint ceiling. Preset scopes (mid, final, all
+   units) and the single-unit tests keep their exact assertions
+   unchanged. */
+function runPooled(name, units, trials, opts) {
+  const flex = !!(opts && opts.flex);
+  let exact = 0, inWindow = 0, overL3 = 0; const bad = []; const lvDist = {}; const shapeDist = {};
   for (let t = 0; t < trials; t++) {
     const res = composeExam(units, []);
     if (!res) { bad.push("null"); continue; }
     const s = stats(res);
-    if (!s.short && s.total === 50 && s.sr === 27 && s.cr === 23 && eq(s.levels, [10, 31, 9])) {
+    if (s.levels[2] > 9) overL3++;
+    const k = s.levels.join("/"); lvDist[k] = (lvDist[k] || 0) + 1;
+    const sk = "total " + s.total + " / SR " + s.sr + " / CR " + s.cr + (s.short ? " / short" : ""); shapeDist[sk] = (shapeDist[sk] || 0) + 1;
+    if (!s.short && s.total === 50 && s.sr === 27 && s.cr === 23) {
       exact++;
       if (s.crL3 >= 7 && s.crL3 <= 9) inWindow++;
     } else if (bad.length < 3) bad.push(JSON.stringify({ total: s.total, sr: s.sr, cr: s.cr, short: s.short, levels: s.levels, crL3: s.crL3 }));
   }
-  console.log(name + ": exact " + exact + "/" + trials + " (Section B Level 3 in the 7 to 9 window in " + inWindow + " of the exact papers)" + (bad.length ? " | sample misses: " + bad.join(" ;; ") : ""));
-  if (exact < 190) allOk = false;
-  if (exact > 0 && inWindow / exact < 0.95) allOk = false;
+  console.log(name + ": structurally exact " + exact + "/" + trials + " | measurement: Section B Level 3 in the 7 to 9 window in " + inWindow + " of the exact papers; Level 3 over the 9-mark ceiling in " + overL3 + "; level distributions " + JSON.stringify(lvDist) + (flex ? "; measurement: paper shapes " + JSON.stringify(shapeDist) : "") + (bad.length ? " | sample misses: " + bad.join(" ;; ") : ""));
+  if (!flex && exact < 190) allOk = false;
+  if (overL3 > 0) allOk = false;
   return exact;
 }
 
@@ -82,7 +106,7 @@ function runUnit(u, trials) {
 
 runPooled("mid [1,2,3,4]", [1, 2, 3, 4], 200);
 runPooled("final [5,6,7,8,9]", [5, 6, 7, 8, 9], 200);
-runPooled("custom [2,3]", [2, 3], 200);
+runPooled("custom [2,3]", [2, 3], 200, { flex: true }); /* flexed November 30, 2026: see the ruling note at runPooled */
 runPooled("all [1..9]", [1, 2, 3, 4, 5, 6, 7, 8, 9], 200);
 for (const u of [1, 2, 3, 4, 5, 6, 7, 8, 9]) runUnit(u, 200);
 
