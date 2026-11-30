@@ -162,10 +162,20 @@ ok(crU4.filter(e => CR[e.id] === 3).length === 38, "38 U4 CR entries at exactly 
 ok(CR["s7-u1-cr-design-experiment"] === 4 && CR["s7-u2-cr-design-test"] === 4 && CR["s7-u3-cr-design-solubility"] === 4 && CR["s7-u4-cr-design-investigation"] === 4, "all four design CRs carry 4 marks");
 ok(BANK.filter(e => CR[e.id] === undefined).length === 70, "70 entries outside the marks manifest (selected response only, not bimodal), saw " + BANK.filter(e => CR[e.id] === undefined).length);
 function levels(list) { const lv = [0, 0, 0]; list.forEach(e => { lv[e.level - 1]++; }); return JSON.stringify(lv); }
-ok(levels(U1) === "[33,42,19]", "U1 levels 33/42/19, saw " + levels(U1));
-ok(levels(U2) === "[32,41,18]", "U2 levels 32/41/18, saw " + levels(U2));
-ok(levels(U3) === "[25,33,14]", "U3 levels 25/33/14, saw " + levels(U3));
-ok(levels(U4) === "[34,40,17]", "U4 levels 34/40/17, saw " + levels(U4));
+/* Pin update, November 30, 2026 (Science 7 Level 3 audit): the
+   four per-unit level census pins below were amended to the
+   verified post-audit state. The audit judged all 68 Level 3
+   entries as delivered against the research-anchored criteria
+   card: 4 written decision items held at Level 3 (U1
+   cr-harvest-decision and cr-habitat-defence, U2
+   cr-heating-decision, U3 cr-salt-decision), 62 retagged to
+   Level 2 and 2 to Level 1 (U3 separation-property, U4
+   ring-of-fire). Only level tags moved; no bank content was
+   changed to fit this gate. */
+ok(levels(U1) === "[33,59,2]", "U1 levels 33/59/2, saw " + levels(U1));
+ok(levels(U2) === "[32,58,1]", "U2 levels 32/58/1, saw " + levels(U2));
+ok(levels(U3) === "[26,45,1]", "U3 levels 26/45/1, saw " + levels(U3));
+ok(levels(U4) === "[35,56,0]", "U4 levels 35/56/0, saw " + levels(U4));
 ok(U1.filter(e => e.kind === "gen").length === 10, "10 U1 generator entries, saw " + U1.filter(e => e.kind === "gen").length);
 ok(U2.filter(e => e.kind === "gen").length === 13, "13 U2 generator entries, saw " + U2.filter(e => e.kind === "gen").length);
 ok(U3.filter(e => e.kind === "gen").length === 9, "9 U3 generator entries, saw " + U3.filter(e => e.kind === "gen").length);
