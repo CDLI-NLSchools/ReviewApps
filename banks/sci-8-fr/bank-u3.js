@@ -184,7 +184,9 @@ E("s8f-u3-spectrum-order", 3, ["SC8.7.1"], 1, "var", varset([
   }
 ]), ["Rouge, orange, jaune, vert, bleu, indigo, violet, et le rouge se courbe le moins.", "La moins réfractée d'abord : commence par le rouge."]);
 
-E("s8f-u3-dispersion", 3, ["SC8.7.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught dispersion account recognized (white light separates because each colour bends differently; a single wavelength has nothing to separate). Recognition test.
+// LEVELBASIS: s8f-u3-dispersion=recognize the taught dispersion account (SC8.7.1)
+E("s8f-u3-dispersion", 3, ["SC8.7.1"], 2, "var", varset([
   function () {
     return mcq("Une enseignante envoie deux faisceaux à travers le même prisme : la lumière blanche d'une boîte à rayons et la lumière d'une seule couleur d'un laser rouge. La lumière blanche s'étale en un spectre, mais le faisceau laser se courbe seulement, en restant rouge. Quelle explication est correcte?",
       "La dispersion sépare un mélange de couleurs; la lumière du laser est une seule longueur d'onde, donc il n'y a rien à séparer, bien qu'elle se réfracte quand même",
@@ -269,7 +271,9 @@ E("s8f-u3-em-uses", 3, ["SC8.7.2"], 1, "gen", function () {
     {});
 }, ["Passe la liste du guide en revue, type par type.", "Cuisson égale micro-ondes; os égale rayons X; thérapie égale gamma."]);
 
-E("s8f-u3-em-compare", 3, ["SC8.7.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Radio waves are located on the spectrum figure and the one recalled pattern (longer wavelength, lower frequency, lower energy) is applied consistently across the three quantities. Level 2 boundary.
+// LEVELBASIS: s8f-u3-em-compare=apply the taught spectrum pattern to a comparison (SC8.7.2)
+E("s8f-u3-em-compare", 3, ["SC8.7.2"], 2, "var", varset([
   function () {
     var q = mcq("Comparées à la lumière visible, les ondes radio ont quelle combinaison de longueur d'onde, de fréquence et d'énergie?",
       "Une longueur d'onde plus grande, une fréquence plus basse et une énergie plus basse",
@@ -319,7 +323,9 @@ E("s8f-u3-em-detection", 3, ["SC8.7.2"], 2, "var", varset([
   }
 ]), ["Le rayonnement est là. Qu'est-ce qui limite notre détection?", "Nos yeux sont réglés sur une seule bande étroite."]);
 
-E("s8f-u3-cr-em", 3, ["SC8.7.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer is a recalled spectrum comparison plus the guide's named uses (the stem asks for them expressly), produced in the stem's cued frame. Recognition test.
+// LEVELBASIS: s8f-u3-cr-em=produce a taught electromagnetic spectrum comparison (SC8.7.2)
+E("s8f-u3-cr-em", 3, ["SC8.7.2"], 2, "var", varset([
   function () {
     return textq("Choisis deux types de rayonnement électromagnétique à des extrémités différentes du spectre (par exemple, les ondes radio et les rayons gamma). Compare-les quant à la longueur d'onde, à la fréquence et à l'énergie, et donne l'utilisation du guide pour chacun. (3 points)",
       ["une comparaison correcte de la longueur d'onde, de la fréquence et de l'énergie", "les deux types à des positions clairement différentes du spectre", "une utilisation correcte pour chaque type"],
@@ -411,7 +417,9 @@ E("s8f-u3-plane-spot", 3, ["SC8.7.3"], 2, "var", varset([
   }
 ]), ["Taille, position, orientation, type. Les miroirs plans sont le cas « tout est égal ».", "Même, même, droite, virtuelle."]);
 
-E("s8f-u3-lateral", 3, ["SC8.7.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. One recalled property (lateral inversion) and its stated behaviour decide the item; the AMBULANCE lettering is that property's canonical taught example, and no procedure is applied. Level 1 boundary.
+// LEVELBASIS: s8f-u3-lateral=recall lateral inversion and its behaviour (SC8.7.3)
+E("s8f-u3-lateral", 3, ["SC8.7.3"], 1, "var", varset([
   function () {
     return mcq("Le mot AMBULANCE est imprimé à l'envers à l'avant du véhicule pour que les conducteurs devant puissent le lire dans leurs rétroviseurs. Quelle propriété des images des miroirs plans fait que cela fonctionne, et qu'est-ce que le miroir fait exactement au lettrage?",
       "L'inversion latérale : le miroir renverse l'image de gauche à droite, donc l'impression à l'envers se lit correctement dans le miroir",
@@ -432,7 +440,9 @@ E("s8f-u3-cr-reflection", 3, ["SC8.7.3"], 2, "var", varset([
   }
 ]), ["Deux miroirs, deux applications de la même loi, et un casse-tête d'orientation à expliquer.", "Chaque miroir à 45 degrés tourne la lumière exactement de 90 degrés."]);
 
-E("s8f-u3-cr-diffuse", 3, ["SC8.7.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The objection is answered by producing the unit's canonical diffuse reflection account in full (the law holds ray by ray; the rough surface scatters the normals); the account, not a fresh analysis, carries the marks. Recognition test.
+// LEVELBASIS: s8f-u3-cr-diffuse=produce the taught diffuse reflection account (SC8.7.3)
+E("s8f-u3-cr-diffuse", 3, ["SC8.7.3"], 2, "var", varset([
   function () {
     return textq("Une élève objecte : « Si la loi de la réflexion est vraie, une feuille de papier devrait agir comme un miroir, puisque la lumière s'y réfléchit aussi. Mais je ne peux pas voir mon visage dans du papier. » Réponds à l'objection : explique pourquoi le papier ne donne aucune image même si chaque rayon qui le frappe obéit à la loi de la réflexion. (3 points)",
       ["la loi vaut pour chaque rayon individuel à son propre point sur la surface", "la surface du papier est rugueuse, donc les normales pointent dans plusieurs directions et les rayons se dispersent", "la surface lisse d'un miroir garde les rayons réfléchis en ordre, donc une image se forme"],
@@ -492,7 +502,9 @@ E("s8f-u3-vision", 3, ["SC8.7.4"], 2, "gen", function () {
     {});
 }, ["Trop de courbure demande un écarteur; trop peu demande un rassembleur.", "Myope : divergente. Hypermétrope : convergente."]);
 
-E("s8f-u3-cr-refraction", 3, ["SC8.7.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer is the canonical apparent depth explanation produced (bending away from the normal on leaving the denser medium, back-traced by the straight-line assumption to a shallower position). Recognition test.
+// LEVELBASIS: s8f-u3-cr-refraction=produce the taught apparent depth explanation (SC8.7.4)
+E("s8f-u3-cr-refraction", 3, ["SC8.7.4"], 2, "var", varset([
   function () {
     return textq("Un poisson sous l'eau semble être plus haut (plus près de la surface) qu'il ne l'est vraiment, ce qui explique pourquoi un héron doit viser sous le poisson qu'il voit. Explique la position apparente du poisson en utilisant la réfraction, et énonce la direction dans laquelle la lumière se courbe à la surface. (3 points)",
       ["la lumière du poisson se réfracte en quittant l'eau pour l'air", "en quittant le milieu plus dense, elle s'écarte de la normale", "le cerveau retrace les rayons tout droit, plaçant le poisson moins profond qu'il ne l'est"],
@@ -636,7 +648,9 @@ E("s8f-u3-cr-words", 3, ["SC8.8.3"], 2, "var", varset([
 
 /* ---------- SC8.8.4 Effets des technologies électromagnétiques ---------- */
 
-E("s8f-u3-effects", 3, ["SC8.8.4"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught radiation effects account recognized (higher energy radiation does more harm; protection is advised; a sound analysis names a benefit and a cost) among absolutist options, in both rotating variants. Recognition test.
+// LEVELBASIS: s8f-u3-effects=recognize the taught radiation effects account (SC8.8.4)
+E("s8f-u3-effects", 3, ["SC8.8.4"], 2, "gen", function () {
   var cases = [
     { q: "Quelle analyse des effets d'une technologie est la mieux appuyée?", k: "Les appareils à rayons X donnent aux médecins un moyen de détecter les blessures sans chirurgie (positif), mais chaque exposition ajoute une dose de rayonnement de plus haute énergie, donc les expositions sont limitées et protégées (négatif)", w: ["Les appareils à rayons X ont seulement des effets positifs sur les patients examinés avec eux dans les hôpitaux, parce que ce sont des appareils médicaux utilisés par des médecins", "Les fours à micro-ondes sont dangereux pour leurs utilisateurs de la même façon que les sources de rayons gamma sont dangereuses, parce que chaque sorte de rayonnement est également nuisible au corps humain à toute exposition", "Les téléphones cellulaires n'ont aucun effet du tout sur les gens qui les utilisent chaque jour qui vaille la peine d'être discuté dans ce chapitre, ni d'effets positifs ni d'effets négatifs d'aucune sorte"] },
     { q: "On écrit une brochure de sécurité au sujet du rayonnement ultraviolet. Quelle affirmation y appartient?", k: "L'ultraviolet est un rayonnement de plus haute énergie qui peut endommager la peau et les yeux en cas de surexposition, donc une protection comme l'écran solaire et les lunettes de soleil est conseillée, même si une exposition modérée a des usages comme le bronzage", w: ["L'ultraviolet est la forme de rayonnement de plus basse énergie trouvée dans la lumière du soleil à la plage, donc il n'exige aucune précaution d'aucune sorte de la part des gens qui y sont exposés pendant leurs journées", "L'exposition au rayonnement ultraviolet est bénéfique pour la peau et les yeux en quantités illimitées, à tout moment de la journée, donc aucune limite au temps passé au soleil n'est jamais nécessaire pour qui que ce soit", "Les lunettes de soleil se portent à la plage en été pour protéger les yeux du rayonnement gamma qui est présent dans la lumière du soleil atteignant le sable de la plage où les gens s'assoient et jouent"] }
@@ -659,7 +673,9 @@ E("s8f-u3-harm-energy", 3, ["SC8.8.4"], 1, "var", varset([
   }
 ]), ["Le danger suit l'énergie, et l'énergie suit la fréquence vers le haut.", "Extrémité gamma : dangereuse. Extrémité radio : comparativement sûre."]);
 
-E("s8f-u3-atmosphere", 3, ["SC8.8.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught shielding fact recognized: the atmosphere absorbs much of the dangerous higher-energy radiation. Recognition test.
+// LEVELBASIS: s8f-u3-atmosphere=recognize the taught atmosphere shielding account (SC8.8.4)
+E("s8f-u3-atmosphere", 3, ["SC8.8.4"], 2, "var", varset([
   function () {
     return mcq("Les astronautes à l'extérieur de l'atmosphère terrestre font face à un environnement de rayonnement plus dur que les gens à la surface, même à la même distance du Soleil. Quelle explication est correcte?",
       "L'atmosphère terrestre bloque ou absorbe une grande partie du rayonnement dangereux de plus haute énergie venant de l'espace, et cette protection manque à l'extérieur d'elle",
@@ -697,7 +713,9 @@ E("s8f-u3-materials-constraint", 3, ["SC8.8.5"], 1, "var", varset([
   }
 ]), ["L'idée était vieille. Qu'est-ce qui manquait jusqu'à l'arrivée du matériau?", "Pas de matériau convenable, pas de technologie : c'est la contrainte."]);
 
-E("s8f-u3-cr-fibre", 3, ["SC8.8.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer retells the taught fibre optics story as the trial and error chain the stem names (at least two steps, the problem each exposed, the material property that finished it). Recognition test.
+// LEVELBASIS: s8f-u3-cr-fibre=retell the taught fibre optics development story (SC8.8.5)
+E("s8f-u3-cr-fibre", 3, ["SC8.8.5"], 2, "var", varset([
   function () {
     return textq("En utilisant l'histoire de la fibre optique, explique comment une technologie optique se développe par essais et erreurs systématiques. Ta réponse devrait retracer au moins deux étapes de la chaîne des premiers signaux par la lumière au câble à fibre optique, nommer le problème que chaque étape a exposé, et identifier la propriété du matériau qui a finalement rendu la fibre optique pratique. (4 points)",
       ["une chaîne de tentatives, chacune répondant à un problème que la dernière a exposé", "des problèmes comme la météo, les interférences et la ligne de vue pour les signaux lumineux à l'air libre", "un verre très pur étiré mince comme un cheveu, guidant la lumière par réflexion répétée à l'intérieur du cœur", "le développement comme systématique et collaboratif plutôt qu'un seul bond"],
@@ -818,7 +836,9 @@ E("s8f-u3-definitions", 3, ["SC8.9.2"], 1, "gen", function () {
     {});
 }, ["Chaque angle en réflexion pend à la normale.", "Incident arrive; réfléchi repart; normale se tient à 90 degrés."]);
 
-E("s8f-u3-definitions-figure", 3, ["SC8.9.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. The four labelled parts of a reflection diagram are identified from their taught definitions; no procedure is applied to anything. Level 1 boundary.
+// LEVELBASIS: s8f-u3-definitions-figure=identify the parts of a reflection diagram (SC8.9.2)
+E("s8f-u3-definitions-figure", 3, ["SC8.9.2"], 1, "var", varset([
   function () {
     var q = mcq("Le diagramme montre une réflexion avec des parties étiquetées A, B, C et D. Quel étiquetage est correct?",
       "A est le rayon incident, B est le rayon réfléchi, C est la normale, et D est le miroir",
@@ -969,7 +989,9 @@ E("s8f-u3-conclusion", 3, ["SC8.9.5"], 2, "var", varset([
   }
 ]), ["Juge le patron contre la précision de l'instrument.", "Un degré est du bruit de rapporteur d'angles, pas une réfutation."]);
 
-E("s8f-u3-evidence", 3, ["SC8.9.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Judged fresh (no English Level 3 counterpart). The student's prediction is settled by the unit's taught bending rule (bending toward the normal accompanies slowing in the denser medium); once that rule is applied, the refutation follows, and the pairing is the core lab's standard one rather than a flaw the student must diagnose fresh. Recognition test.
+// LEVELBASIS: s8f-u3-evidence=compare a prediction with lab evidence using the taught bending rule (SC8.9.5)
+E("s8f-u3-evidence", 3, ["SC8.9.5"], 2, "var", varset([
   function () {
     return mcq("Une élève a commencé l'unité sur la réfraction en prédisant que la lumière se courbe vers la normale quand elle accélère. Après le laboratoire de base, ses diagrammes montrent des rayons qui se courbent vers la normale en entrant dans l'eau, où la lumière voyage plus lentement. Quelle affirmation relie correctement sa preuve à son idée initiale?",
       "La preuve réfute son idée initiale : la courbure vers la normale se produit quand la lumière ralentit en entrant dans un milieu plus dense, le contraire de sa prédiction",
@@ -981,7 +1003,9 @@ E("s8f-u3-evidence", 3, ["SC8.9.5"], 3, "var", varset([
   }
 ]), ["Compare l'affirmation entière, mécanisme inclus, avec ce que les données montrent.", "Bonne direction, mauvaise raison compte quand même comme réfuté."]);
 
-E("s8f-u3-cr-conclusion", 3, ["SC8.9.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Part (a) states the conclusion the three reliable values state directly, and part (b) checks the glycerol value against the unit's one bending rule (a refraction angle into a denser liquid cannot exceed the incidence angle); the stem isolates the value to evaluate. Level 2 boundary.
+// LEVELBASIS: s8f-u3-cr-conclusion=conclude from refraction data and check one value against the bending rule (SC8.9.5)
+E("s8f-u3-cr-conclusion", 3, ["SC8.9.5"], 2, "var", varset([
   function () {
     return textq("Une classe teste si l'angle de réfraction dépend du liquide, en envoyant un rayon à 40 degrés d'incidence de l'air dans trois liquides. Leurs angles de réfraction mesurés sont : eau 29 degrés, huile végétale 26 degrés, alcool à friction 28 degrés. Un groupe a aussi noté du glycérol à 41 degrés. (a) Énonce une conclusion que les données de la classe appuient au sujet des liquides et de la réfraction. (b) Évalue le résultat du glycérol. (3 points)",
       ["les liquides plus denses courbent le rayon davantage vers la normale, donnant de plus petits angles de réfraction", "l'huile et l'alcool à friction courbent plus que l'eau dans ces données", "la valeur du glycérol brise le patron et dépasse l'angle d'incidence, donc elle devrait être remesurée"],
@@ -1093,7 +1117,9 @@ E("s8f-u3-coin-question", 3, ["SC8.9.9"], 1, "var", varset([
   }
 ]), ["La pièce est restée en place. Qu'est-ce qui a voyagé différemment?", "Le trajet de la lumière est l'enquête."]);
 
-E("s8f-u3-cr-design-refraction", 3, ["SC8.9.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem lists every element of the taught design frame (question, method, changed and measured variables, controls, decision rule); the design is assembled from named parts. Design test.
+// LEVELBASIS: s8f-u3-cr-design-refraction=design a refraction comparison in the taught frame (SC8.9.9)
+E("s8f-u3-cr-design-refraction", 3, ["SC8.9.9"], 2, "var", varset([
   function () {
     return textq("Conçois une expérience pour déterminer si un rayon se courbe davantage quand il entre dans l'huile végétale ou dans l'alcool à friction depuis l'air. Ton plan doit énoncer la question testée, la méthode (y compris comment le trajet du rayon sera consigné), la variable que tu changeras, la variable que tu mesureras, au moins deux variables que tu garderas les mêmes, et comment tu décideras quel liquide courbe le rayon davantage. (4 points)",
       ["une question testable claire comparant les deux liquides", "une méthode de traçage de rayon avec des points, un contour et une règle, et la normale tracée", "le liquide changé, l'angle de réfraction mesuré", "l'angle d'incidence et l'équipement gardés les mêmes, avec la règle de décision énoncée"],
@@ -1117,7 +1143,9 @@ E("s8f-u3-estimate-bend", 3, ["SC8.9.10"], 2, "gen", function () {
   return q;
 }, ["La direction d'abord : vers la normale en entrant dans plus dense, loin d'elle en en sortant.", "La ligne pointillée est le trajet sans courbure; le vrai rayon se trouve du côté de la normale, ou du côté éloigné."]);
 
-E("s8f-u3-estimate-compare", 3, ["SC8.9.10"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The core lab's taught bending pattern is applied (toward the normal entering water, and more bending at the larger incidence angle). Level 2 boundary.
+// LEVELBASIS: s8f-u3-estimate-compare=apply the taught bending pattern to two rays (SC8.9.10)
+E("s8f-u3-estimate-compare", 3, ["SC8.9.10"], 2, "var", varset([
   function () {
     return mcq("Deux rayons frappent une surface d'eau depuis l'air, l'un à 20 degrés d'incidence et l'autre à 55 degrés. Une élève estime les deux angles de réfraction. Quel patron d'estimation est sain?",
       "Les deux angles de réfraction sont plus petits que leurs angles d'incidence, et le rayon à 55 degrés se courbe de plus de degrés que le rayon à 20 degrés",
@@ -1140,7 +1168,9 @@ E("s8f-u3-cr-estimate", 3, ["SC8.9.10"], 2, "var", varset([
 
 /* ---------- SC8.9.12 Prédire l'effet des milieux sur l'angle de réfraction ---------- */
 
-E("s8f-u3-predict-media", 3, ["SC8.9.12"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Judged fresh (no English Level 3 counterpart). The stem states the three liquids are the guide's own named set for this indicator, and the prediction is the taught index rule applied to them (the higher-index medium bends the ray more toward the normal); the indicator names the performance and the set. Indicator-wording ceiling.
+// LEVELBASIS: s8f-u3-predict-media=apply the taught refraction index rule to the guide's named liquids (SC8.9.12)
+E("s8f-u3-predict-media", 3, ["SC8.9.12"], 2, "gen", function () {
   var cases = [
     { q: "Un rayon entre dans trois liquides depuis l'air au même angle d'incidence : l'eau, l'huile végétale et l'alcool à friction, les trois liquides nommés dans le guide pour cet indicateur. Quelle prédiction est saine?", k: "Le rayon se courbe davantage vers la normale dans l'huile et l'alcool à friction que dans l'eau, donc leurs angles de réfraction sont plus petits", w: ["Le rayon se courbe le plus dans l'eau des trois liquides, parce que l'eau est la moins dense des trois liquides testés dans l'expérience de la classe", "Les trois liquides courbent le rayon d'exactement la même quantité, parce que l'angle d'incidence est le même pour les trois liquides de l'ensemble", "Le rayon s'écarte de la normale en entrant dans chacun des liquides plus denses depuis l'air au-dessus d'eux, à chaque traversée de la surface"] },
     { q: "Un élève prédit qu'un rayon entrant dans le glycérol (plus dense que l'eau) depuis l'air aura un plus grand angle de réfraction que le même rayon entrant dans l'eau. Évalue la prédiction.", k: "Elle est à l'envers : le milieu plus dense courbe le rayon davantage vers la normale, donnant un plus petit angle de réfraction", w: ["La prédiction est correcte : les milieux plus denses que l'eau donnent toujours de plus grands angles de réfraction à un rayon qui y entre depuis l'air", "La prédiction de l'élève ne peut pas être évaluée du tout sans d'abord connaître la température des deux liquides dans le laboratoire de la classe", "La prédiction est correcte telle qu'énoncée, parce que le glycérol est un liquide plus épais et pousse le rayon entrant plus largement de côté"] }
@@ -1160,7 +1190,9 @@ E("s8f-u3-cr-predict", 3, ["SC8.9.12"], 2, "var", varset([
   }
 ]), ["Compare à incidence égale : plus petit angle de réfraction veut dire plus de courbure veut dire plus dense.", "Puis applique la même règle à une incidence moins profonde."]);
 
-E("s8f-u3-cr-identify-medium", 3, ["SC8.9.12"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The fragment's bending is matched to the known samples at equal incidence, and the fairness point is the taught controlled variable requirement; the forensic framing does not change the taught match. Recognition test.
+// LEVELBASIS: s8f-u3-cr-identify-medium=identify a medium by matching its bending (SC8.9.12)
+E("s8f-u3-cr-identify-medium", 3, ["SC8.9.12"], 2, "var", varset([
   function () {
     return textq("Une technicienne en sciences judiciaires note que le degré de réfraction peut aider à identifier un matériau inconnu. Un rayon entrant dans un fragment clair depuis l'air à 60 degrés d'incidence se réfracte à 35 degrés; le même test sur du verre connu donne 35 degrés, et sur un plastique clair connu donne 39 degrés. Énonce la conclusion de la technicienne, explique le raisonnement à partir de la règle de courbure, et nomme une chose que la technicienne doit garder la même dans tous les tests pour que la conclusion soit juste. (3 points)",
       ["le fragment correspond au verre, pas au plastique, dans ce test", "une incidence égale avec un angle de réfraction égal signifie une courbure égale, la signature d'une correspondance de densité", "l'angle d'incidence (et le montage du rayon) gardé le même"],
@@ -1195,7 +1227,9 @@ E("s8f-u3-lens-key-apply", 3, ["SC8.9.13"], 2, "var", varset([
   }
 ]), ["Suis la clé, puis vérifie la classification contre ce que la lentille fait aux rayons.", "Centre épais et rayons rassemblés pointent dans la même direction."]);
 
-E("s8f-u3-lens-key-evidence", 3, ["SC8.9.13"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Judged fresh (no English Level 3 counterpart). The decisive step is the taught lens classification test applied (only a converging lens forms a real image on a screen); the near distractor is the taught distinction between that defining behaviour and an accompanying feature (inversion), so the evaluation runs on taught apparatus. Level 2 boundary.
+// LEVELBASIS: s8f-u3-lens-key-evidence=apply the taught lens classification test to described evidence (SC8.9.13)
+E("s8f-u3-lens-key-evidence", 3, ["SC8.9.13"], 2, "var", varset([
   function () {
     return mcq("Pour classer une lentille inconnue, une élève la tient entre une fenêtre lointaine et une feuille de papier. Une image nette et inversée de la fenêtre apparaît sur le papier. Elle conclut que la lentille est convergente. Évalue sa conclusion et l'étape décisive de la clé.",
       "La conclusion est saine : seule une lentille convergente peut former une image réelle sur un écran, donc le test de l'image tranche la classification même sans mesurer la forme",
@@ -1424,7 +1458,9 @@ E("s8f-u3-angle-mesure", 3, ["SC8.7.3"], 2, "gen", function () {
   return mcq(q, ans + " degrés", dis.map(function (d) { return d + " degrés"; }), sol, {});
 }, ["Repère d'abord à partir de quoi l'angle donné est mesuré : la normale ou la surface.", "Un angle pris à partir de la surface se convertit en soustrayant de 90 degrés."]);
 
-E("s8f-u3-reflexion-conception", 3, ["SC8.7.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The law of reflection (equal angles on the other side of the normal) is recognized at work in described mirror devices (dentist's mirror, garage mirror, hallway mirror), the French counterpart family of the English reflection-design entry. Recognition test.
+// LEVELBASIS: s8f-u3-reflexion-conception=recognize the law of reflection in mirror devices (SC8.7.3)
+E("s8f-u3-reflexion-conception", 3, ["SC8.7.3"], 2, "var", varset([
   function () {
     return mcq("Dans un périscope simple, chaque miroir plan est incliné à 45 degrés par rapport au tube vertical. Quelle justification de ce choix repose correctement sur la loi de la réflexion?",
       "À 45 degrés, le rayon horizontal arrive à 45 degrés de la normale, donc il se réfléchit à 45 degrés de la normale et tourne exactement à angle droit, vers le bas du tube",
@@ -1463,7 +1499,9 @@ E("s8f-u3-reflexion-conception", 3, ["SC8.7.3"], 3, "var", varset([
   }
 ]), ["Pour chaque montage, suis un rayon : d'où il vient, où il rebondit, où il doit arriver.", "Un miroir ne crée pas de lumière et ne voit pas à travers les murs : il redirige des rayons selon des angles égaux."]);
 
-E("s8f-u3-reflexion-usage", 3, ["SC8.7.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught diffuse and specular reflection accounts are recognized at work in described cases (matte projection screen, fogged bathroom mirror, wet road at night, glossy whiteboard); no account has to be generated. Recognition test.
+// LEVELBASIS: s8f-u3-reflexion-usage=recognize the taught diffuse and specular reflection accounts (SC8.7.3)
+E("s8f-u3-reflexion-usage", 3, ["SC8.7.3"], 2, "var", varset([
   function () {
     return mcq("Pour une salle de classe, on choisit un écran de projection mat plutôt qu'une surface brillante comme un miroir. Quelle justification de ce choix est correcte?",
       "La surface mate réfléchit la lumière du projecteur de façon diffuse, dans plusieurs directions, donc chaque élève reçoit une partie de l'image et la voit à peu près également bien de sa place",
@@ -1609,7 +1647,9 @@ E("s8f-u3-deviation-prevoir", 3, ["SC8.7.4"], 2, "gen", function () {
     key, autres, sol, {});
 }, ["Le changement de vitesse décide du sens : ralentir rapproche de la normale, accélérer en éloigne.", "Lis le trajet dans l'ordre : le premier milieu, le second milieu, puis la vitesse dans le second."]);
 
-E("s8f-u3-refraction-nouveau", 3, ["SC8.7.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Despite the entry name, the variants are taught refraction accounts (the mirage, the water drop lens, apparent depth) recognized among corruptions of them; the same naming observation the English audit recorded for its refraction-novel entry. Recognition test.
+// LEVELBASIS: s8f-u3-refraction-nouveau=recognize taught refraction explanations (SC8.7.4)
+E("s8f-u3-refraction-nouveau", 3, ["SC8.7.4"], 2, "var", varset([
   function () {
     return mcq("Un faisceau de lumière blanche traverse un prisme de verre dans une pièce sombre et frappe un écran. Quelle prédiction décrit correctement ce qu'on observera sur l'écran, et pourquoi?",
       "Le faisceau s'étale en une bande de couleurs, parce que le verre réfracte chaque couleur d'une quantité légèrement différente : la réfraction sépare les couleurs déjà présentes dans la lumière blanche",
@@ -1648,7 +1688,9 @@ E("s8f-u3-refraction-nouveau", 3, ["SC8.7.4"], 3, "var", varset([
   }
 ]), ["Ces montages sont nouveaux, mais la règle ne change pas : vitesse, déviation par rapport à la normale, oeil qui prolonge tout droit.", "Cherche ce qui est traversé, et dans quel sens la lumière peut y changer de vitesse."]);
 
-E("s8f-u3-refraction-affirmation", 3, ["SC8.7.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The evaluations picked are the taught accounts (the magnifier refracts, the pool bottom does not move, the beam bends at the speed change, the prism separates colours already present); the claims are answered by recognizing those accounts. Error framing.
+// LEVELBASIS: s8f-u3-refraction-affirmation=recognize the taught refraction accounts (SC8.7.4)
+E("s8f-u3-refraction-affirmation", 3, ["SC8.7.4"], 2, "var", varset([
   function () {
     return mcq("Un élève affirme : « Le prisme fabrique les couleurs, parce qu'il ajoute ses propres pigments à la lumière blanche qui le traverse. » Quelle évaluation de cette affirmation est correcte?",
       "Elle est fausse : les couleurs sont déjà présentes dans la lumière blanche, et le prisme les sépare seulement, parce que sa réfraction dévie chaque couleur d'une quantité légèrement différente des autres",
@@ -1702,7 +1744,9 @@ E("s8f-u3-cr-refraction-paille", 3, ["SC8.7.4"], 2, "var", varset([
   }
 ]), ["La paille est droite; tout se joue dans le trajet de sa lumière.", "Trois maillons : la surface, le changement de vitesse et de direction, puis l'oeil qui prolonge tout droit."]);
 
-E("s8f-u3-cr-refraction-lumiere", 3, ["SC8.7.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Judged fresh (no English Level 3 counterpart). The written answer produces the taught refraction chain in the stem's three cued parts (the slowing at the surface, the bending toward the normal, one observable consequence); length is not demand. Negative test.
+// LEVELBASIS: s8f-u3-cr-refraction-lumiere=produce the taught refraction account for a beam entering water (SC8.7.4)
+E("s8f-u3-cr-refraction-lumiere", 3, ["SC8.7.4"], 2, "var", varset([
   function () {
     return textq("Un faisceau étroit d'une boîte à rayons entre en oblique dans un bac d'eau claire, de l'air vers l'eau. Décris le trajet complet du faisceau : ce qui arrive à sa vitesse à la surface, dans quel sens il se dévie par rapport à la normale, et une conséquence que les élèves peuvent observer dans le bac. (3 points)",
       ["la lumière ralentit en passant de l'air à l'eau, un milieu plus dense", "elle se dévie vers la normale à la surface", "le faisceau change visiblement de direction à la surface et frappe le fond décalé par rapport à son prolongement droit"],

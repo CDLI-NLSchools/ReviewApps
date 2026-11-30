@@ -143,7 +143,7 @@ function s8fDensityTableFigure() {
   function rows(list) {
     return list.map(function (r) { return "<tr><td style=\"padding:2px 10px\">" + r[0] + "</td><td style=\"padding:2px 10px;text-align:right\">" + r[1] + "</td></tr>"; }).join("");
   }
-  var h = "<div style=\"border:1px solid #999;border-radius:6px;padding:10px 14px;background:#fdfdf5;max-width:560px\">";
+  var h = "<div style=\"border:1px solid #999;border-radius:6px;padding:10px 14px;background:#fdfdf5;max-width:560px;color:#1a1a1a\">";
   h += "<b>Masses volumiques approximatives de substances courantes</b>";
   h += "<table style=\"border-collapse:collapse;margin-top:6px\"><tr><th style=\"padding:2px 10px;text-align:left\">Fluide</th><th style=\"padding:2px 10px\">Masse volumique (g/mL)</th><th style=\"padding:2px 10px;text-align:left\">Solide</th><th style=\"padding:2px 10px\">Masse volumique (g/cm3)</th></tr>";
   for (var i = 0; i < fluids.length; i++) {

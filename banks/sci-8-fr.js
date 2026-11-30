@@ -804,7 +804,9 @@ E("s8f-u1-zones", 1, ["SC8.1.3"], 1, "var", varset([
   }
 ]), ["Pélagique veut dire l'eau libre; benthique veut dire le fond.", "Le domicile de la plie est le plancher lui-même."]);
 
-E("s8f-u1-productivity", 1, ["SC8.1.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught upwelling, nutrients and plankton account recognized among absolutist distractors; no analysis beyond recognizing that account is needed. Recognition test.
+// LEVELBASIS: s8f-u1-productivity=recognize the taught upwelling and productivity account (SC8.1.3)
+E("s8f-u1-productivity", 1, ["SC8.1.3"], 2, "var", varset([
   function () {
     return mcq("On étudie deux baies. La baie A reçoit une remontée régulière d'eaux froides profondes. La baie B n'a aucune remontée et peu d'éléments nutritifs atteignent ses eaux de surface. Les deux baies reçoivent un ensoleillement et des températures semblables. Quelle baie devrait abriter plus d'espèces, et pourquoi?",
       "La baie A, parce que l'eau remontée transporte des éléments nutritifs qui nourrissent le plancton, lequel soutient le reste du réseau alimentaire",
@@ -852,7 +854,9 @@ E("s8f-u1-cr-abiotic", 1, ["SC8.1.4"], 2, "var", varset([
   }
 ]), ["Traite les deux changements un à la fois : l'eau trouble, puis l'engrais.", "Chaque facteur agit par un mécanisme. Nomme le facteur, puis son mécanisme, puis l'effet sur les espèces."]);
 
-E("s8f-u1-temp-oxygen", 1, ["SC8.1.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the guide's own temperature and dissolved oxygen chain recognized among inverted and absolutist versions of it; the solution itself calls it the example chain. Recognition test.
+// LEVELBASIS: s8f-u1-temp-oxygen=recognize the guide's temperature and dissolved oxygen account (SC8.1.4)
+E("s8f-u1-temp-oxygen", 1, ["SC8.1.4"], 2, "var", varset([
   function () {
     return mcq("Les températures de l'océan dans une région de pêche augmentent sur plusieurs années. Selon la chaîne d'effets décrite, quelle suite est correcte?",
       "L'eau plus chaude contient moins d'oxygène dissous, donc les poissons se déplacent vers d'autres zones, et la pêche locale est touchée",
@@ -896,7 +900,9 @@ E("s8f-u1-profile-figure", 1, ["SC8.1.5"], 1, "var", varset([
   }
 ]), ["Pars du rivage vers le large : plateau, puis la descente abrupte, puis le plancher profond plat, puis la dorsale.", "Le talus est la partie abrupte du profil."]);
 
-E("s8f-u1-basin-process", 1, ["SC8.1.5"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught feature to process classification (glaciation and erosion, volcanism and plate tectonics, deposition) is applied to a described feature across the rotating variants; the classification itself is the unit's standard content. Level 2 boundary.
+// LEVELBASIS: s8f-u1-basin-process=apply the taught basin forming process classification (SC8.1.5)
+E("s8f-u1-basin-process", 1, ["SC8.1.5"], 2, "gen", function () {
   var cases = [
     { d: "une longue chaîne de montagnes sous-marine où la matière fondue s'élève, se refroidit et durcit en un nouveau plancher océanique", k: "L'action des volcans et la tectonique des plaques qui construisent un nouveau plancher à une dorsale médio-océanique", w: ["L'érosion qui use le bord extérieur du continent sur une longue période de temps", "La glaciation qui creuse un profond chenal de drainage dans les terres à mesure que la glace avance", "La formation de dépôts de sédiments qui se déposent lentement sur la plaine abyssale plate avec le temps"] },
     { d: "un profond réseau de vallées sur les terres qui transporte maintenant l'eau d'une rivière vers l'océan, creusé sur des milliers d'années par la glace en mouvement puis par l'eau qui s'écoule", k: "La glaciation et l'érosion qui façonnent un réseau de drainage continental", w: ["La tectonique des plaques qui soulève une dorsale médio-océanique au milieu du plancher océanique", "L'action des volcans qui forme un nouveau plancher océanique là où les plaques s'écartent", "La formation de dépôts qui construit le bord extérieur du plateau continental sur une longue période"] }
@@ -970,7 +976,9 @@ E("s8f-u1-nino-nina", 1, ["SC8.1.6"], 2, "gen", function () {
     {});
 }, ["Accroche-toi aux vents : des vents plus faibles vont avec le réchauffement, des vents plus forts avec le refroidissement.", "El Niño : les vents diminuent, l'océan se réchauffe. La Niña est l'inverse."]);
 
-E("s8f-u1-cr-coastal-climate", 1, ["SC8.1.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer is the canonical moderation explanation (water stores heat and releases it slowly, currents and winds carry the tempered air) produced in full; recognition in written form. Recognition test.
+// LEVELBASIS: s8f-u1-cr-coastal-climate=produce the taught coastal climate moderation explanation (SC8.1.6)
+E("s8f-u1-cr-coastal-climate", 1, ["SC8.1.6"], 2, "var", varset([
   function () {
     return textq("Une ville côtière et une ville de l'intérieur se trouvent à la même latitude. En janvier, la ville côtière affiche en moyenne moins 4 degrés Celsius tandis que la ville de l'intérieur affiche moins 14 degrés Celsius, et en juillet la ville côtière est la plus fraîche des deux. Explique le rôle de l'océan dans ce régime. (3 points)",
       ["l'océan emmagasine la chaleur parce que l'eau se réchauffe et se refroidit lentement", "la chaleur emmagasinée est libérée en hiver et l'océan reste frais en été", "les courants et les vents déplacent l'air tempéré au-dessus de la côte"],
@@ -979,7 +987,9 @@ E("s8f-u1-cr-coastal-climate", 1, ["SC8.1.6"], 3, "var", varset([
   }
 ]), ["Le régime fonctionne dans les deux sens : plus chaud en hiver, plus frais en été. Une seule propriété de l'eau explique les deux.", "Pense à l'océan comme un appareil de chauffage et de refroidissement très lent à côté de la ville."]);
 
-E("s8f-u1-iceberg", 1, ["SC8.1.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught Labrador Current correction recognized; the French variant adds why the correction matters for the viewing season, but the deciding content is still that one taught correction among distractors that fail on their face. Recognition test.
+// LEVELBASIS: s8f-u1-iceberg=recognize the taught iceberg and Labrador Current account (SC8.1.6)
+E("s8f-u1-iceberg", 1, ["SC8.1.6"], 2, "var", varset([
   function () {
     return mcq("Chaque printemps, les excursionnistes au large de St. John's annoncent l'observation des icebergs à mesure que les glaces dérivent vers le sud le long de la péninsule d'Avalon. Un élève affirme que le Gulf Stream amène les icebergs. Quelle correction est juste, et pourquoi compte-t-elle pour la saison des excursions?",
       "Le courant froid du Labrador transporte les icebergs vers le sud à partir du Groenland; cela compte parce que les icebergs arrivent à mesure que le courant les transporte le long de la côte au printemps",
@@ -1073,7 +1083,9 @@ E("s8f-u1-cr-tides", 1, ["SC8.1.7"], 2, "var", varset([
   }
 ]), ["Commence par ce qui cause les marées en général, puis compare les deux dispositions des trois corps.", "Même cause, deux géométries : alignés, ou à angle droit."]);
 
-E("s8f-u1-wave-size", 1, ["SC8.1.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The three taught wave factors (wind speed, duration, fetch) are applied to a three-storm comparison; the factor set itself is recalled whole. Level 2 boundary.
+// LEVELBASIS: s8f-u1-wave-size=apply the taught wave size factors to a comparison (SC8.1.7)
+E("s8f-u1-wave-size", 1, ["SC8.1.7"], 2, "var", varset([
   function () {
     return mcq("On compare trois tempêtes. Tempête 1 : un vent fort pendant deux heures sur une petite baie. Tempête 2 : le même vent pendant deux jours sur une petite baie. Tempête 3 : le même vent pendant deux jours sur un vaste océan. Quelle tempête produit les plus grandes vagues, et pourquoi?",
       "La tempête 3, parce que la taille des vagues augmente avec la vitesse du vent, avec la durée pendant laquelle le vent souffle, et avec la taille de la superficie d'eau qu'il traverse",
@@ -1202,7 +1214,9 @@ E("s8f-u1-climate-current-effect", 1, ["SC8.1.10"], 2, "var", varset([
   }
 ]), ["Un courant est de l'eau en mouvement qui transporte sa température avec elle. Que fait-il à l'air au-dessus?", "Les vents complètent le travail en transportant l'air tempéré vers les terres."]);
 
-E("s8f-u1-climate-claim-judge", 1, ["SC8.1.10"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Judged fresh (no English Level 3 counterpart). The student's absolutist claim is answered by recognizing the taught currents and winds account among partial and inverted versions of it; the error is the taught account's negation, so the framing does not raise the level. Recognition test.
+// LEVELBASIS: s8f-u1-climate-claim-judge=recognize the taught currents and winds climate account (SC8.1.10)
+E("s8f-u1-climate-claim-judge", 1, ["SC8.1.10"], 2, "var", varset([
   function () {
     return mcq("Un élève écrit : « Les climats régionaux sont déterminés seulement par la latitude. Les courants océaniques et les vents ne changent rien, parce que l'eau et l'air ne se mélangent jamais. » Quelle évaluation de cet énoncé est correcte?",
       "L'énoncé est faux : les courants transportent l'eau chaude et l'eau froide vers de nouvelles régions, les vents déplacent l'air tempéré par l'océan au-dessus des terres, et les deux ensemble modifient les climats régionaux",
@@ -1316,7 +1330,9 @@ E("s8f-u1-protection", 1, ["SC8.2.4"], 1, "gen", function () {
     {});
 }, ["Imagine où la structure se trouve : dans l'eau, le long du rivage, ou des racines vivantes dans le sol.", "Un brise-lames se tient au large et prend l'énergie de la vague en premier."]);
 
-E("s8f-u1-protection-choice", 1, ["SC8.2.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the conclusion of the guide's own comparison activity recognized: restoring the dune vegetation limits damage with the least ecosystem impact. Recognition test.
+// LEVELBASIS: s8f-u1-protection-choice=recognize the guide's shoreline protection comparison conclusion (SC8.2.4)
+E("s8f-u1-protection-choice", 1, ["SC8.2.4"], 2, "var", varset([
   function () {
     return mcq("Une ville doit protéger une plage qui est aussi une zone de nidification pour les oiseaux de rivage. Des ingénieurs comparent trois plans : un mur de protection en béton, un brise-lames en roche, et la restauration des herbes de dune qui couvraient autrefois la plage. Le conseil municipal demande quel plan semble le plus efficace pour limiter les dommages avec le moins d'impact sur l'écosystème présent. Quelle réponse est la mieux appuyée?",
       "Restaurer la végétation des dunes, parce que les racines vivantes retiennent le rivage et absorbent le lavage des vagues tout en laissant l'habitat en place",
@@ -1328,7 +1344,9 @@ E("s8f-u1-protection-choice", 1, ["SC8.2.4"], 3, "var", varset([
   }
 ]), ["La question a deux critères : limite-t-elle les dommages, et qu'est-ce qu'elle fait à l'écosystème qui est là?", "Un rivage vivant peut faire les deux travaux; un mur échange l'habitat contre la dureté."]);
 
-E("s8f-u1-cr-protect", 1, ["SC8.2.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The choice of technology is open, but the rubric credits the taught pattern (a named technology, how it limits damage, one drawback) and any technology justified in that pattern earns full marks; the mechanism for each choice is taught content. Recognition test.
+// LEVELBASIS: s8f-u1-cr-protect=justify a chosen protection technology in the taught pattern (SC8.2.4)
+E("s8f-u1-cr-protect", 1, ["SC8.2.4"], 2, "var", varset([
   function () {
     return textq("Une petite communauté côtière a un quai utilisé par les bateaux de pêche et un rivage bas en pente douce qui est inondé pendant les tempêtes d'hiver. Choisis une technologie de protection pour ce rivage et justifie ton choix : dis comment elle limite les dommages des vagues ou des marées, et nomme un inconvénient que la communauté devrait peser. (3 points)",
       ["une technologie nommée comme un brise-lames, un mur de protection, des rochers ou la végétation", "comment elle réduit l'énergie des vagues ou retient le rivage", "un inconvénient comme le coût, l'impact sur l'habitat ou l'entretien"],
@@ -1398,7 +1416,9 @@ E("s8f-u1-sustain-aspects", 1, ["SC8.2.6"], 1, "var", varset([
   }
 ]), ["Classe les deux conséquences : les emplois appartiennent à un aspect, les oiseaux de mer à un autre.", "Les trois aspects sont environnemental, économique, et social et culturel."]);
 
-E("s8f-u1-cr-decision", 1, ["SC8.2.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem hands over the decision frame expressly ('de la façon dont de telles décisions sont encadrées'), the effects weighed are the canonical aquaculture effects placed in their sustainability aspects, and the closing part is the taught point that science informs but values decide. Recognition test.
+// LEVELBASIS: s8f-u1-cr-decision=present an aquaculture decision in the guide's frame (SC8.2.6)
+E("s8f-u1-cr-decision", 1, ["SC8.2.6"], 2, "var", varset([
   function () {
     return textq("Une entreprise propose un nouveau développement d'aquaculture dans une baie qui soutient aussi une petite pêche côtière et une communauté qui valorise son mode de vie traditionnel. Présente la décision de la façon dont de telles décisions sont encadrées : donne un effet positif possible et un effet négatif possible, couvrant des aspects différents du développement durable, énonce ta recommandation, et explique pourquoi les connaissances scientifiques et technologiques à elles seules ne peuvent pas régler la question. (4 points)",
       ["un effet positif dans un aspect, comme les emplois économiques", "un effet négatif dans un autre aspect, comme l'environnemental ou le social et culturel", "une recommandation claire", "la science éclaire la décision, mais les valeurs et les compromis la décident"],
@@ -1433,7 +1453,9 @@ E("s8f-u1-lab-extension", 1, ["SC8.3.1"], 2, "var", varset([
   }
 ]), ["Transporte le résultat du laboratoire dehors : les mêmes deux eaux, maintenant une rivière qui rencontre l'océan.", "L'eau moins dense reste au-dessus, au laboratoire et dans l'estuaire."]);
 
-E("s8f-u1-cr-design-salinity", 1, ["SC8.3.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem lists every element of the taught investigation frame (question, changed variable, controls, what is observed, how the conclusion follows); the design is assembled from named parts. Design test.
+// LEVELBASIS: s8f-u1-cr-design-salinity=design a salinity investigation in the taught frame (SC8.3.1)
+E("s8f-u1-cr-design-salinity", 1, ["SC8.3.1"], 2, "var", varset([
   function () {
     return textq("Conçois une recherche pour vérifier comment la salinité influe sur la masse volumique de l'eau. Ton plan doit énoncer la question que tu vérifies, la variable que tu changeras, les variables que tu garderas les mêmes, ce que tu observeras ou mesureras, et comment tes observations te permettront de tirer une conclusion. (4 points)",
       ["une question vérifiable sur la salinité et la masse volumique", "la salinité changée pendant que le volume et la température restent les mêmes", "observer où chaque échantillon se dépose ou si un objet flotte plus haut", "une conclusion tirée de la comparaison des échantillons"],
@@ -1479,7 +1501,9 @@ E("s8f-u1-health-figure", 1, ["SC8.3.3"], 2, "var", varset([
   }
 ]), ["Compare chaque barre à la ligne de seuil en tirets, et non seulement les unes aux autres.", "La ligne en tirets est la norme : 5 mg/L."]);
 
-E("s8f-u1-data-relationship", 1, ["SC8.3.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Three data pairs are read and matched to the canonical inverse trend, which is the guide's own example chain; the reading is direct. Level 2 boundary.
+// LEVELBASIS: s8f-u1-data-relationship=read the taught temperature and oxygen trend from data (SC8.3.3)
+E("s8f-u1-data-relationship", 1, ["SC8.3.3"], 2, "var", varset([
   function () {
     return mcq("Une classe mesure un étang pendant l'été. En juin, l'eau est à 12 degrés Celsius et contient 9,5 mg/L d'oxygène dissous. En juillet, elle est à 18 degrés et contient 8,1 mg/L. En août, elle est à 24 degrés et contient 6,8 mg/L. Quel énoncé interprète correctement la tendance dans ces données?",
       "À mesure que la température de l'eau augmentait, l'oxygène dissous diminuait : l'eau plus chaude contient moins d'oxygène dissous",
@@ -1624,7 +1648,9 @@ E("s8f-u1-cr-pond-data", 1, ["SC8.3.8"], 2, "var", varset([
   }
 ]), ["Fais rapport facteur par facteur d'abord, puis combine-les dans l'image générale de l'étang.", "Deux facteurs échouent à leurs intervalles. La conclusion les relie."]);
 
-E("s8f-u1-process-evaluate", 1, ["SC8.3.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the unit's standard sampling caution recognized: one edge sample on one day cannot represent the whole pond, and a single low reading calls for repeats before concluding. Recognition test.
+// LEVELBASIS: s8f-u1-process-evaluate=recognize the taught representative sampling caution (SC8.3.8)
+E("s8f-u1-process-evaluate", 1, ["SC8.3.8"], 2, "var", varset([
   function () {
     return mcq("Un groupe a évalué sa recherche sur la santé de l'eau par la suite. Son plan avait été : un échantillon, prélevé au bord de l'étang un après-midi, testé une fois pour chaque facteur. Son rapport a conclu que l'étang entier était malsain parce que la lecture d'oxygène était basse. Quelle évaluation de son processus est la plus juste?",
       "Le processus était trop faible pour la conclusion : un seul échantillon du bord en un jour ne peut pas représenter l'étang entier, et une seule lecture basse aurait dû être vérifiée par des échantillons répétés avant de conclure",
@@ -1680,7 +1706,9 @@ E("s8f-u1-pop-extrapolate", 1, ["SC8.3.9"], 2, "var", varset([
   }
 ]), ["Trouve le pas annuel dans les données, puis fais un pas de plus de la même taille.", "L'extrapolation prolonge la tendance; elle ne répète pas la dernière valeur."]);
 
-E("s8f-u1-cr-population", 1, ["SC8.3.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Interpolate, extrapolate and state the assumption are the taught graph routine produced in three cued parts; nothing in the item requires a path the student must find. Negative test.
+// LEVELBASIS: s8f-u1-cr-population=apply the taught interpolation and extrapolation routine (SC8.3.9)
+E("s8f-u1-cr-population", 1, ["SC8.3.9"], 2, "var", varset([
   function () {
     var q = textq("Le graphique montre les décomptes d'une espèce marine dans une baie, pris tous les deux ans de 2018 à 2024. (a) Interpole : estime le décompte en 2021. (b) Extrapole : prévois le décompte en 2026 si la tendance continue. (c) Énonce l'hypothèse dont ta prévision dépend. (3 points)",
       ["2021 environ 130, entre 110 et 150", "2026 environ 230, en continuant l'augmentation d'environ 40 tous les deux ans", "la prévision suppose que les conditions et la tendance restent les mêmes"],
@@ -1691,7 +1719,9 @@ E("s8f-u1-cr-population", 1, ["SC8.3.9"], 3, "var", varset([
   }
 ]), ["La partie (a) lit entre les points; la partie (b) prolonge le motif; la partie (c) nomme ce qui pourrait le briser.", "Les pas de deux ans dans les décomptes sont ton guide pour les deux estimations."]);
 
-E("s8f-u1-temp-population", 1, ["SC8.3.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the guide's own graphs activity conclusion recognized (warming is a reasonable suggested cause through the oxygen mechanism; the graphs show a relation, not proof) among absolutist and reversed options. Recognition test.
+// LEVELBASIS: s8f-u1-temp-population=recognize the guide's temperature and population graph conclusion (SC8.3.9)
+E("s8f-u1-temp-population", 1, ["SC8.3.9"], 2, "var", varset([
   function () {
     return mcq("Une classe trace deux graphiques pour la même baie sur huit ans : la température moyenne de l'eau en été, qui augmente régulièrement, et la population d'une espèce de poisson d'eau froide, qui diminue régulièrement. Elle sait aussi que la pression de pêche est restée à peu près la même. Quelle suggestion convient le mieux à la démarche de mise en relation des graphiques?",
       "La hausse de température est une cause suggérée raisonnable du déclin, parce que l'eau plus chaude contient moins d'oxygène dissous, mais les graphiques à eux seuls montrent une relation, et non une preuve, et d'autres facteurs changeants devraient être vérifiés",
@@ -1743,7 +1773,9 @@ E("s8f-u1-research-landform", 1, ["SC8.3.11"], 1, "var", varset([
   }
 ]), ["Une crête faite de sable déposé ou de roche creusée? Le matériau donne la réponse.", "Le sable transporté le long du rivage doit aller quelque part quand l'eau ralentit."]);
 
-E("s8f-u1-research-judge", 1, ["SC8.3.11"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Judged fresh (no English Level 3 counterpart). The key is the taught source-weighing principle recognized: a twenty-year measured survey naming the depositing process outweighs a brochure's unmeasured assertion; the brochure fails on its face. Recognition test.
+// LEVELBASIS: s8f-u1-research-judge=weigh research sources by the taught evidence principle (SC8.3.11)
+E("s8f-u1-research-judge", 1, ["SC8.3.11"], 2, "var", varset([
   function () {
     return mcq("Deux sources décrivent la même plage. La source 1, un relevé côtier mesuré sur vingt ans, montre que la plage a gagné deux mètres de largeur et nomme les courants littoraux qui déposent le sable. La source 2, un dépliant touristique, dit que la plage « a toujours été exactement ainsi ». Un rapport doit expliquer pourquoi la plage grandit. Quelle utilisation des sources est la mieux justifiée?",
       "S'appuyer sur le relevé : ses mesures sur vingt ans montrent le changement et son explication par les dépôts nomme un processus qui correspond aux formes de relief de dépôts de la plage",
@@ -1866,7 +1898,9 @@ E("s8f-u1-cr-distribution-deplacement", 1, ["SC8.1.4"], 2, "var", varset([
    closes Unit 1 Test 3 (4 marks, Level 3). SME-flagged for the
    specialist pass. */
 
-E("s8f-u1-cr-bassin-versant", 1, ["SC8.1.1", "SC8.1.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Part (a) traces the canonical water cycle chain in the stem's named order, and part (b)'s prediction is the taught infiltration, runoff and stored-reserve account applied to the rotated scenario (glacier retreat, drought then intense storms, clear-cut slope); both accounts are the unit's standard content. The French part (b) asks for a justified prediction where the English watershed item asked for the runoff account, but the demand is the same. Negative test.
+// LEVELBASIS: s8f-u1-cr-bassin-versant=apply the taught water cycle and runoff account to a watershed scenario (SC8.1.1, SC8.1.2)
+E("s8f-u1-cr-bassin-versant", 1, ["SC8.1.1", "SC8.1.2"], 2, "var", varset([
   function () {
     return textq("Une ville tire son eau potable d'un réservoir alimenté par une rivière de montagne. (a) Décris le trajet de l'eau dans le cycle de l'eau jusqu'au réservoir, en nommant les processus dans l'ordre. (2 points) (b) Les hivers de la région deviennent plus chauds : la pluie remplace une partie de la neige et le manteau neigeux des montagnes diminue. Prédis l'effet de ce changement sur l'approvisionnement en eau de la ville et justifie ta prédiction à l'aide du cycle de l'eau. (2 points) (4 points)",
       ["évaporation, condensation, puis précipitations sur le bassin versant", "le ruissellement alimente la rivière et le réservoir", "le manteau neigeux est une réserve qui libère l'eau lentement à la fonte", "moins de neige veut dire un réservoir plus bas et moins fiable en été"],
@@ -1893,7 +1927,9 @@ E("s8f-u1-cr-bassin-versant", 1, ["SC8.1.1", "SC8.1.2"], 3, "var", varset([
   }
 ]), ["Pour la partie (a), pars de l'évaporation et suis l'eau jusqu'au réservoir ou aux puits, sans sauter d'étape.", "Pour la partie (b), demande-toi ce que le changement retire ou modifie dans le cycle, puis suis la conséquence jusqu'à l'approvisionnement."]);
 
-E("s8f-u1-cr-deplacement-aire", 1, ["SC8.1.3", "SC8.1.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught tolerance range frame is applied in three cued parts across rotated scenarios; part (c) accepts any plausible knock-on effect but carries 1 mark inside a taught-frame item. Level 2 boundary.
+// LEVELBASIS: s8f-u1-cr-deplacement-aire=apply the taught tolerance range frame to a range shift (SC8.1.3, SC8.1.4)
+E("s8f-u1-cr-deplacement-aire", 1, ["SC8.1.3", "SC8.1.4"], 2, "var", varset([
   function () {
     return textq("Des pêcheurs remarquent qu'une espèce de poisson qu'ils capturaient autrefois près de la surface se capture maintenant surtout dans les eaux profondes, à mesure que les étés réchauffent les eaux de surface de leur zone de pêche. (a) Nomme le facteur abiotique en cause et la limite qu'il impose à ce poisson. (1 point) (b) Explique le déplacement observé. (2 points) (c) Prédis un effet en cascade de ce déplacement sur une autre espèce ou sur la productivité de la zone. (1 point) (4 points)",
       ["le facteur abiotique est la température de l'eau de surface", "la limite est la plage de tolérance thermique du poisson, et l'eau chaude contient moins d'oxygène dissous", "le poisson se déplace vers l'eau profonde, plus froide et mieux oxygénée", "les oiseaux marins qui se nourrissaient de ce poisson près de la surface trouvent moins de nourriture"],
@@ -2178,7 +2214,9 @@ E("s8f-u2-heating-honey", 2, ["SC8.4.2"], 2, "var", varset([
   }
 ]), ["Travaille à travers les particules : énergie, espacement, friction, puis viscosité.", "Plus vite, plus loin, moins de friction : la viscosité baisse."]);
 
-E("s8f-u2-concentration", 2, ["SC8.4.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught particle account of concentration and viscosity recognized among reversed versions of it. Recognition test.
+// LEVELBASIS: s8f-u2-concentration=recognize the taught concentration and viscosity particle account (SC8.4.2)
+E("s8f-u2-concentration", 2, ["SC8.4.2"], 2, "var", varset([
   function () {
     return mcq("Une laiterie liste le lait écrémé, le lait à 1 pour cent, le lait à 2 pour cent, le lait entier et la crème en ordre de concentration croissante en matières grasses. Un élève prédit que leurs viscosités suivront le même ordre. La prédiction est-elle solide, et pourquoi?",
       "Oui : une concentration plus élevée veut dire plus de particules dans un volume donné, ce qui augmente la friction entre les particules et donc augmente la viscosité",
@@ -2284,7 +2322,9 @@ E("s8f-u2-calc-volume", 2, ["SC8.4.4"], 2, "gen", function () {
     {});
 }, ["Volume égale masse divisée par masse volumique.", "Vérifie la taille : un matériau plus dense tasse la même masse dans moins de volume."]);
 
-E("s8f-u2-identify-substance", 2, ["SC8.4.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Compute density from mass and volume, then match the taught density table: two taught steps in sequence, each cued by the stem. Level 2 boundary.
+// LEVELBASIS: s8f-u2-identify-substance=compute density and match the density table (SC8.4.4)
+E("s8f-u2-identify-substance", 2, ["SC8.4.4"], 2, "var", varset([
   function () {
     var q = mcq("Un élève mesure un échantillon liquide : masse 63 g, volume 50 mL. Au moyen du tableau des masses volumiques, quelle substance est l'échantillon?",
       "Le glycérol",
@@ -2374,7 +2414,9 @@ E("s8f-u2-hot-air", 2, ["SC8.4.5"], 1, "var", varset([
   }
 ]), ["La même histoire que chaque cas de température : l'espacement décide de la masse volumique.", "Des particules écartées veulent dire moins de masse dans chaque unité de volume."]);
 
-E("s8f-u2-cr-temp-situations", 2, ["SC8.4.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem names the temperature, volume and density relationship, and both situations (vinyl siding's expansion gaps, summer tire pressure) are its taught applications. Recognition test.
+// LEVELBASIS: s8f-u2-cr-temp-situations=apply the taught temperature and density relationship (SC8.4.5)
+E("s8f-u2-cr-temp-situations", 2, ["SC8.4.5"], 2, "var", varset([
   function () {
     return textq("Utilise la relation entre la température, le volume et la masse volumique pour expliquer ces deux situations : (a) le revêtement de vinyle installé par temps froid doit être posé avec de petits espaces entre les morceaux; (b) on avertit les conducteurs de ne pas trop gonfler les pneus de voiture pendant les mois chauds d'été. (3 points)",
       ["le revêtement se dilate en se réchauffant, donc les espaces lui laissent de la place", "l'air chauffé dans les pneus se dilate et la pression augmente", "les deux découlent des particules qui s'écartent à mesure que la température augmente"],
@@ -2409,7 +2451,9 @@ E("s8f-u2-density-life", 2, ["SC8.4.6"], 1, "gen", function () {
     {});
 }, ["Demande de qui la masse volumique change, et dans quelle direction.", "Couler exige une masse volumique plus grande que le fluide; monter en exige une plus petite."]);
 
-E("s8f-u2-cr-raise-ship", 2, ["SC8.4.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer is the taught average density and buoyancy explanation produced (sealed barrels of air add volume with little mass until the combination's average density falls below water's). Recognition test.
+// LEVELBASIS: s8f-u2-cr-raise-ship=produce the taught buoyancy and average density explanation (SC8.4.6)
+E("s8f-u2-cr-raise-ship", 2, ["SC8.4.6"], 2, "var", varset([
   function () {
     return textq("Un bateau de pêche a coulé dans un port et repose sur le fond. Des équipes de sauvetage attachent de gros barils scellés à la coque et les pompent pleins d'air, et le bateau monte lentement. Explique comment cela fonctionne, au moyen de la masse volumique moyenne et de la flottabilité. (3 points)",
       ["les barils ajoutent un grand volume avec peu de masse", "le bateau et les barils ensemble ont une masse volumique moyenne sous celle de l'eau", "donc la force de flottabilité l'emporte sur le poids total"],
@@ -2494,7 +2538,9 @@ E("s8f-u2-mass-weight", 2, ["SC8.4.8"], 1, "gen", function () {
     {});
 }, ["Quantité de matière : masse et balance. Attraction de la gravité : poids et dynamomètre.", "Submerger change l'attraction que tu mesures, jamais la matière dans la brique."]);
 
-E("s8f-u2-moon-suitcase", 2, ["SC8.4.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the guide's exact mass versus weight scenario recognized: mass unchanged, weight falls with gravity; the solution itself notes this precise scenario separates the two ideas. Recognition test.
+// LEVELBASIS: s8f-u2-moon-suitcase=recognize the guide's mass versus weight account (SC8.4.8)
+E("s8f-u2-moon-suitcase", 2, ["SC8.4.8"], 2, "var", varset([
   function () {
     return mcq("La valise d'une astronaute est remplie jusqu'à la limite de mission de 20 kg sur la Terre. À la station spatiale de la Lune, l'astronaute trouve que la valise pèse sensiblement moins, et s'inquiète que quelque chose a été retiré. Une collègue dit que rien ne manque. Qui a raison, et pourquoi?",
       "La collègue : la masse de la valise est toujours de 20 kg parce que sa matière est inchangée; son poids a baissé parce que la gravité de la Lune est plus faible que celle de la Terre",
@@ -2552,7 +2598,9 @@ E("s8f-u2-balls", 2, ["SC8.4.9"], 1, "gen", function () {
     {});
 }, ["Même taille, même eau déplacée. Qu'est-ce qui diffère d'une balle à l'autre?", "Le poids est la variable; la flottabilité est presque fixe selon la taille."]);
 
-E("s8f-u2-cr-piggyback", 2, ["SC8.4.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer is the taught buoyant force explanation produced (the submerged brother's weight is partly carried by the water). Recognition test.
+// LEVELBASIS: s8f-u2-cr-piggyback=produce the taught buoyant force explanation (SC8.4.9)
+E("s8f-u2-cr-piggyback", 2, ["SC8.4.9"], 2, "var", varset([
   function () {
     return textq("Un élève trouve beaucoup plus facile de porter un petit frère sur son dos dans une piscine que dans le salon, même si la masse du frère est la même aux deux endroits. Explique la différence au moyen des forces de flottabilité. (3 points)",
       ["dans la piscine, l'eau exerce une force de flottabilité sur le frère", "la force de flottabilité agit à l'opposé de son poids, donc l'élève ne soutient que la différence", "sa masse et son vrai poids sont inchangés; la charge apparente est réduite"],
@@ -2587,7 +2635,9 @@ E("s8f-u2-calc-force", 2, ["SC8.4.10"], 2, "gen", function () {
     {});
 }, ["La pression est partagée; la force augmente en proportion de la surface. Trouve d'abord la pression, puis applique-la au grand piston.", "Le rapport des surfaces et le rapport des forces sont le même nombre."]);
 
-E("s8f-u2-calc-area", 2, ["SC8.4.10"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Recall and rearrange A = F/P, then one division; more than one cued step, so it sits above the Level 1 line, but the path is the taught one throughout. Level 2 boundary.
+// LEVELBASIS: s8f-u2-calc-area=rearrange and apply the pressure relation (SC8.4.10)
+E("s8f-u2-calc-area", 2, ["SC8.4.10"], 2, "gen", function () {
   var pairs = [[200, 50], [1000, 200], [500, 25], [2400, 400], [800, 80], [360, 60], [1500, 300], [720, 90]];
   var pr = pick(pairs);
   var F = pr[0], P = pr[1], A = F / P;
@@ -2672,7 +2722,9 @@ E("s8f-u2-personal", 2, ["SC8.5.1"], 1, "gen", function () {
     {});
 }, ["Nomme le fluide, puis la propriété dont l'activité dépend.", "La pâte et l'huile sont des histoires de viscosité; le pneu est une histoire de compressibilité."]);
 
-E("s8f-u2-winter-oil", 2, ["SC8.5.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught temperature and viscosity account recognized among distractors that fail on their face. Recognition test.
+// LEVELBASIS: s8f-u2-winter-oil=recognize the taught temperature and viscosity account (SC8.5.1)
+E("s8f-u2-winter-oil", 2, ["SC8.5.1"], 2, "var", varset([
   function () {
     return mcq("Deux moteurs identiques sont remplis de la même huile. L'un roule dans un garage chaud; l'autre est stationné dehors pendant une vague de froid de janvier à St. John's. À un démarrage à froid, l'huile du moteur extérieur circule mal et le moteur s'use plus vite. Quelle explication relie l'observation à la science des fluides?",
       "Le froid a augmenté la viscosité de l'huile, donc elle a résisté à l'écoulement vers les pièces mobiles; les particules de l'huile, bougeant lentement et restant près, ont produit plus de friction interne",
@@ -2710,7 +2762,9 @@ E("s8f-u2-cleaning", 2, ["SC8.5.2"], 2, "var", varset([
   }
 ]), ["L'eau ordinaire échoue sur la graisse. Que font les particules de nettoyage que l'eau ne peut pas faire?", "Entourer, soulever, suspendre, rincer : les quatre étapes."]);
 
-E("s8f-u2-cr-cleaning-claim", 2, ["SC8.5.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The claim's flaw is the unit's standard confusion (viscosity is not cleaning strength), and the fair test the item asks for is the taught fair test frame applied to it. Recognition test.
+// LEVELBASIS: s8f-u2-cr-cleaning-claim=evaluate a viscosity claim and apply the fair test frame (SC8.5.2)
+E("s8f-u2-cr-cleaning-claim", 2, ["SC8.5.2"], 2, "var", varset([
   function () {
     return textq("Une publicité affirme : « Les fluides de nettoyage plus épais nettoient mieux, parce qu'une viscosité élevée veut dire un nettoyage plus fort. » Évalue cette affirmation : énonce ce que l'affirmation comprend bien ou mal au sujet de la viscosité, et décris un test équitable qui réglerait si un nettoyant de viscosité plus élevée nettoie réellement mieux. (4 points)",
       ["la viscosité est la résistance à l'écoulement, et non la force de nettoyage", "le nettoyage dépend de l'action du détergent sur la saleté et la graisse", "un test équitable garde la quantité de nettoyant, la surface, la saleté et le frottage les mêmes en variant le nettoyant", "un résultat mesurable comme la propreté jugée de la même façon pour chacun"],
@@ -2783,7 +2837,9 @@ E("s8f-u2-disciplines", 2, ["SC8.5.5"], 1, "var", varset([
 
 /* ---------- SC8.5.6 Les technologies de la masse volumique et de la flottabilité ---------- */
 
-E("s8f-u2-pfd", 2, ["SC8.5.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the guide's own aging explanation recognized: the foam compresses and grows denser, so the jacket adds less low-density volume and lifts less. Recognition test.
+// LEVELBASIS: s8f-u2-pfd=recognize the guide's life jacket aging account (SC8.5.6)
+E("s8f-u2-pfd", 2, ["SC8.5.6"], 2, "var", varset([
   function () {
     return mcq("Un gilet de sauvetage qui a servi pendant de nombreuses années est retiré parce qu'il ne garde plus un nageur à flot aussi bien qu'il le devrait. Quel énoncé donne l'explication correcte, et le principe sur lequel le gilet a été construit?",
       "Le gilet fonctionne en abaissant la masse volumique moyenne du nageur sous celle de l'eau; au fil des années, sa mousse se comprime et devient plus dense, donc il ajoute moins de volume de faible masse volumique et soulève moins",
@@ -2807,7 +2863,9 @@ E("s8f-u2-submarine", 2, ["SC8.5.6"], 2, "var", varset([
   }
 ]), ["Inonder ajoute de la masse sans ajouter de volume. Suis la masse volumique moyenne.", "Plus dense que la mer veut dire vers le bas."]);
 
-E("s8f-u2-average-density", 2, ["SC8.5.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the one taught concept, average density, recognized as the single idea explaining both pairs (waterlogged stick and steel ship) among single-cause slogans. Recognition test.
+// LEVELBASIS: s8f-u2-average-density=recognize the taught average density account (SC8.5.6)
+E("s8f-u2-average-density", 2, ["SC8.5.6"], 2, "var", varset([
   function () {
     return mcq("Un bateau de bois flotte pendant des décennies, mais un bâton gorgé d'eau du même bois coule. Un bloc d'acier solide coule instantanément, mais un navire d'acier flotte. Quelle idée unique explique les deux paires?",
       "La masse volumique moyenne : ce qui compte est la masse totale divisée par le volume total de l'objet entier, y compris les espaces d'air et l'eau absorbée qu'il transporte",
@@ -2920,7 +2978,9 @@ E("s8f-u2-discrepancy-flow", 2, ["SC8.6.3"], 2, "var", varset([
   }
 ]), ["Trois groupes s'accordent et un est loin. Où un scientifique regarde-t-il en premier?", "Un essai bizarre a habituellement une cause bizarre dans sa façon d'être mené."]);
 
-E("s8f-u2-discrepancy-density", 2, ["SC8.6.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Both explanations are given in the stem and are settled by taught checks: the stated shared-source fact (all bars cut from one sheet) excludes the alloy, and under-reading the volume inflates the computed density in exactly the observed direction; no explanation has to be generated. (The French guide numbers this indicator SC8.6.3 against the English SC8.6.9.) Level 2 boundary.
+// LEVELBASIS: s8f-u2-discrepancy-density=judge two given density explanations by taught checks (SC8.6.3)
+E("s8f-u2-discrepancy-density", 2, ["SC8.6.3"], 2, "var", varset([
   function () {
     return mcq("Quatre groupes mesurent la masse volumique de la même barre d'aluminium. Trois rapportent 2,7 g/cm3. Le quatrième rapporte 3,4 g/cm3 et offre deux explications : (1) sa barre était un alliage différent; (2) il a lu le niveau du cylindre gradué d'en haut au lieu d'au niveau des yeux, sous-consignant le volume. Les barres ont toutes été coupées d'une seule feuille. Quelle évaluation est la plus forte?",
       "L'explication (2) est celle à appliquer : la source partagée exclut un alliage différent, et sous-consigner le volume gonfle la masse volumique calculée exactement dans la direction observée, donc le groupe devrait remesurer au niveau des yeux",
@@ -2934,7 +2994,9 @@ E("s8f-u2-discrepancy-density", 2, ["SC8.6.3"], 3, "var", varset([
 
 /* ---------- SC8.6.4 Compiler et afficher les données en histogramme ---------- */
 
-E("s8f-u2-bargraph", 2, ["SC8.6.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The bar graph is the taught display for separate categories, and the partner's misreading is corrected by the taught reading rule (the longest flow time is the most viscous liquid). Recognition test.
+// LEVELBASIS: s8f-u2-bargraph=read viscosity data and apply the taught display rule (SC8.6.4)
+E("s8f-u2-bargraph", 2, ["SC8.6.4"], 2, "var", varset([
   function () {
     var q = mcq("Un groupe a mesuré les temps d'écoulement de quatre liquides et les a affichés dans le diagramme à bandes montré. Son partenaire de laboratoire affirme que le graphique prouve que le liquide B est le plus visqueux parce que sa bande est « au milieu ». Quelle évaluation de l'affichage et de l'affirmation est correcte?",
       "Le diagramme à bandes est un affichage approprié pour comparer des liquides séparés, mais l'affirmation le lit mal : le liquide le plus visqueux est celui avec le temps d'écoulement le plus long, le liquide D",
@@ -2962,7 +3024,9 @@ E("s8f-u2-graph-choice", 2, ["SC8.6.4"], 1, "var", varset([
 
 /* ---------- SC8.6.5 Réaliser des procédures qui contrôlent les variables (CORE) ---------- */
 
-E("s8f-u2-variables", 2, ["SC8.6.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught variable role frame is applied to a described experiment; the roles are identified, not designed. Recognition test.
+// LEVELBASIS: s8f-u2-variables=identify variable roles in a described experiment (SC8.6.5)
+E("s8f-u2-variables", 2, ["SC8.6.5"], 2, "var", varset([
   function () {
     return mcq("Un groupe vérifie si la température influe sur le débit de l'huile de cuisson. Il réchauffe ou refroidit l'huile à trois températures, verse 100 mL dans le même entonnoir chaque fois, et chronomètre chaque versement. Quelle identification des variables est correcte?",
       "Variable changée : la température de l'huile. Variable mesurée : le temps d'écoulement. Gardés les mêmes : l'huile, son volume, et l'entonnoir",
@@ -2974,7 +3038,9 @@ E("s8f-u2-variables", 2, ["SC8.6.5"], 3, "var", varset([
   }
 ]), ["Trie par rôle : ce qu'ils ont réglé, ce qu'ils ont mesuré, ce qu'ils ont gelé en place.", "La variable changée est celle de la question vérifiée."]);
 
-E("s8f-u2-cr-design-viscosity", 2, ["SC8.6.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem lists every element of the taught design frame (method, changed and measured variables, controls, fairness and repetition); the design is assembled from named parts. Design test.
+// LEVELBASIS: s8f-u2-cr-design-viscosity=design a viscosity test in the taught frame (SC8.6.5)
+E("s8f-u2-cr-design-viscosity", 2, ["SC8.6.5"], 2, "var", varset([
   function () {
     return textq("Conçois une recherche contrôlée pour comparer les viscosités de trois liquides : l'eau, l'huile de cuisson et le miel. Ton plan doit énoncer la méthode que tu utiliseras pour les comparer, la variable que tu changeras, la variable que tu mesureras, au moins deux variables que tu garderas les mêmes, et comment tu rendras la comparaison équitable et répétable. (4 points)",
       ["une méthode qui fonctionne comme chronométrer l'écoulement dans le même entonnoir ou sur la même rampe", "le liquide comme variable changée", "le temps d'écoulement ou la distance comme variable mesurée", "la quantité de liquide, l'appareil, la température et les répétitions gardés les mêmes"],
@@ -3036,7 +3102,9 @@ E("s8f-u2-displacement", 2, ["SC8.6.8"], 1, "var", varset([
   }
 ]), ["Le volume est la montée. Quel choix mesure réellement une montée?", "Entièrement submergée, descendue doucement, soustrais les niveaux."]);
 
-E("s8f-u2-displacement-error", 2, ["SC8.6.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The group's own notes state the flaw (the cube stuck out of the water and wedged in a narrow cylinder); what the item tests is the taught validity requirement recognized, and the student is not asked to explain an error the stem has not already named. Error framing.
+// LEVELBASIS: s8f-u2-displacement-error=recognize the taught displacement validity requirement (SC8.6.8)
+E("s8f-u2-displacement-error", 2, ["SC8.6.8"], 2, "var", varset([
   function () {
     return mcq("Un groupe détermine le volume d'un cube de métal par déplacement et obtient 14 mL, mais calculer à partir des côtés mesurés du cube donne 27 cm3. Ses notes disent que le cube « dépassait un peu de l'eau » dans le cylindre, qui était aussi trop étroit, donc le cube s'est coincé contre les côtés. Quel jugement évalue le mieux son résultat de déplacement?",
       "La valeur de déplacement est invalide : le cube n'était pas entièrement submergé, donc il a déplacé moins que son volume entier, et le coincement a empiré les choses; il a besoin d'un récipient plus large et d'une submersion complète",
@@ -3223,7 +3291,9 @@ E("s8f-u2-cr-viscosite-test", 2, ["SC8.4.2"], 2, "var", varset([
    closes Unit 2 Test 2 (2 marks, Level 2). SME-flagged for the
    specialist pass. */
 
-E("s8f-u2-cr-viscosite-experience", 2, ["SC8.4.1", "SC8.4.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. All four parts are named in the stem; the ranking is read off the given times, the particle explanation and the temperature prediction are the taught particle account, and the design is the unit's standard falling-ball or funnel comparison. Design test.
+// LEVELBASIS: s8f-u2-cr-viscosite-experience=carry out the taught viscosity comparison and particle explanation (SC8.4.1, SC8.4.2)
+E("s8f-u2-cr-viscosite-experience", 2, ["SC8.4.1", "SC8.4.2"], 2, "var", varset([
   function () {
     return textq("Dans une expérience, on laisse tomber une bille identique dans des cylindres remplis à la même hauteur de trois liquides, et on chronomètre la chute de la bille sur la même distance. À 20 degrés Celsius, les temps de chute sont : eau 1 s, huile à moteur 6 s, sirop de maïs 18 s. À 5 degrés Celsius, les temps sont : eau 1 s, huile à moteur 15 s, sirop de maïs 44 s. (a) Classe les trois liquides par viscosité à chaque température, d'après les données. (1 point) (b) Explique ce classement à l'aide de la théorie particulaire. (1 point) (c) Explique pourquoi les temps de chute changent quand la température baisse. (1 point) (d) Prédis, avec une raison, ce qui arriverait aux temps de chute à une température encore plus froide, à moins 10 degrés Celsius. (1 point) (4 points)",
       ["le sirop de maïs est le plus visqueux, puis l'huile à moteur, puis l'eau, aux deux températures", "un temps de chute plus long veut dire une plus grande résistance à l'écoulement", "la friction et l'attraction entre les particules du sirop sont les plus fortes", "au froid, les particules bougent plus lentement et restent plus près, donc la viscosité augmente"],
@@ -3452,7 +3522,9 @@ E("s8f-u3-spectrum-order", 3, ["SC8.7.1"], 1, "var", varset([
   }
 ]), ["Rouge, orange, jaune, vert, bleu, indigo, violet, et le rouge se courbe le moins.", "La moins réfractée d'abord : commence par le rouge."]);
 
-E("s8f-u3-dispersion", 3, ["SC8.7.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught dispersion account recognized (white light separates because each colour bends differently; a single wavelength has nothing to separate). Recognition test.
+// LEVELBASIS: s8f-u3-dispersion=recognize the taught dispersion account (SC8.7.1)
+E("s8f-u3-dispersion", 3, ["SC8.7.1"], 2, "var", varset([
   function () {
     return mcq("Une enseignante envoie deux faisceaux à travers le même prisme : la lumière blanche d'une boîte à rayons et la lumière d'une seule couleur d'un laser rouge. La lumière blanche s'étale en un spectre, mais le faisceau laser se courbe seulement, en restant rouge. Quelle explication est correcte?",
       "La dispersion sépare un mélange de couleurs; la lumière du laser est une seule longueur d'onde, donc il n'y a rien à séparer, bien qu'elle se réfracte quand même",
@@ -3537,7 +3609,9 @@ E("s8f-u3-em-uses", 3, ["SC8.7.2"], 1, "gen", function () {
     {});
 }, ["Passe la liste du guide en revue, type par type.", "Cuisson égale micro-ondes; os égale rayons X; thérapie égale gamma."]);
 
-E("s8f-u3-em-compare", 3, ["SC8.7.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Radio waves are located on the spectrum figure and the one recalled pattern (longer wavelength, lower frequency, lower energy) is applied consistently across the three quantities. Level 2 boundary.
+// LEVELBASIS: s8f-u3-em-compare=apply the taught spectrum pattern to a comparison (SC8.7.2)
+E("s8f-u3-em-compare", 3, ["SC8.7.2"], 2, "var", varset([
   function () {
     var q = mcq("Comparées à la lumière visible, les ondes radio ont quelle combinaison de longueur d'onde, de fréquence et d'énergie?",
       "Une longueur d'onde plus grande, une fréquence plus basse et une énergie plus basse",
@@ -3587,7 +3661,9 @@ E("s8f-u3-em-detection", 3, ["SC8.7.2"], 2, "var", varset([
   }
 ]), ["Le rayonnement est là. Qu'est-ce qui limite notre détection?", "Nos yeux sont réglés sur une seule bande étroite."]);
 
-E("s8f-u3-cr-em", 3, ["SC8.7.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer is a recalled spectrum comparison plus the guide's named uses (the stem asks for them expressly), produced in the stem's cued frame. Recognition test.
+// LEVELBASIS: s8f-u3-cr-em=produce a taught electromagnetic spectrum comparison (SC8.7.2)
+E("s8f-u3-cr-em", 3, ["SC8.7.2"], 2, "var", varset([
   function () {
     return textq("Choisis deux types de rayonnement électromagnétique à des extrémités différentes du spectre (par exemple, les ondes radio et les rayons gamma). Compare-les quant à la longueur d'onde, à la fréquence et à l'énergie, et donne l'utilisation du guide pour chacun. (3 points)",
       ["une comparaison correcte de la longueur d'onde, de la fréquence et de l'énergie", "les deux types à des positions clairement différentes du spectre", "une utilisation correcte pour chaque type"],
@@ -3679,7 +3755,9 @@ E("s8f-u3-plane-spot", 3, ["SC8.7.3"], 2, "var", varset([
   }
 ]), ["Taille, position, orientation, type. Les miroirs plans sont le cas « tout est égal ».", "Même, même, droite, virtuelle."]);
 
-E("s8f-u3-lateral", 3, ["SC8.7.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. One recalled property (lateral inversion) and its stated behaviour decide the item; the AMBULANCE lettering is that property's canonical taught example, and no procedure is applied. Level 1 boundary.
+// LEVELBASIS: s8f-u3-lateral=recall lateral inversion and its behaviour (SC8.7.3)
+E("s8f-u3-lateral", 3, ["SC8.7.3"], 1, "var", varset([
   function () {
     return mcq("Le mot AMBULANCE est imprimé à l'envers à l'avant du véhicule pour que les conducteurs devant puissent le lire dans leurs rétroviseurs. Quelle propriété des images des miroirs plans fait que cela fonctionne, et qu'est-ce que le miroir fait exactement au lettrage?",
       "L'inversion latérale : le miroir renverse l'image de gauche à droite, donc l'impression à l'envers se lit correctement dans le miroir",
@@ -3700,7 +3778,9 @@ E("s8f-u3-cr-reflection", 3, ["SC8.7.3"], 2, "var", varset([
   }
 ]), ["Deux miroirs, deux applications de la même loi, et un casse-tête d'orientation à expliquer.", "Chaque miroir à 45 degrés tourne la lumière exactement de 90 degrés."]);
 
-E("s8f-u3-cr-diffuse", 3, ["SC8.7.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The objection is answered by producing the unit's canonical diffuse reflection account in full (the law holds ray by ray; the rough surface scatters the normals); the account, not a fresh analysis, carries the marks. Recognition test.
+// LEVELBASIS: s8f-u3-cr-diffuse=produce the taught diffuse reflection account (SC8.7.3)
+E("s8f-u3-cr-diffuse", 3, ["SC8.7.3"], 2, "var", varset([
   function () {
     return textq("Une élève objecte : « Si la loi de la réflexion est vraie, une feuille de papier devrait agir comme un miroir, puisque la lumière s'y réfléchit aussi. Mais je ne peux pas voir mon visage dans du papier. » Réponds à l'objection : explique pourquoi le papier ne donne aucune image même si chaque rayon qui le frappe obéit à la loi de la réflexion. (3 points)",
       ["la loi vaut pour chaque rayon individuel à son propre point sur la surface", "la surface du papier est rugueuse, donc les normales pointent dans plusieurs directions et les rayons se dispersent", "la surface lisse d'un miroir garde les rayons réfléchis en ordre, donc une image se forme"],
@@ -3760,7 +3840,9 @@ E("s8f-u3-vision", 3, ["SC8.7.4"], 2, "gen", function () {
     {});
 }, ["Trop de courbure demande un écarteur; trop peu demande un rassembleur.", "Myope : divergente. Hypermétrope : convergente."]);
 
-E("s8f-u3-cr-refraction", 3, ["SC8.7.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer is the canonical apparent depth explanation produced (bending away from the normal on leaving the denser medium, back-traced by the straight-line assumption to a shallower position). Recognition test.
+// LEVELBASIS: s8f-u3-cr-refraction=produce the taught apparent depth explanation (SC8.7.4)
+E("s8f-u3-cr-refraction", 3, ["SC8.7.4"], 2, "var", varset([
   function () {
     return textq("Un poisson sous l'eau semble être plus haut (plus près de la surface) qu'il ne l'est vraiment, ce qui explique pourquoi un héron doit viser sous le poisson qu'il voit. Explique la position apparente du poisson en utilisant la réfraction, et énonce la direction dans laquelle la lumière se courbe à la surface. (3 points)",
       ["la lumière du poisson se réfracte en quittant l'eau pour l'air", "en quittant le milieu plus dense, elle s'écarte de la normale", "le cerveau retrace les rayons tout droit, plaçant le poisson moins profond qu'il ne l'est"],
@@ -3904,7 +3986,9 @@ E("s8f-u3-cr-words", 3, ["SC8.8.3"], 2, "var", varset([
 
 /* ---------- SC8.8.4 Effets des technologies électromagnétiques ---------- */
 
-E("s8f-u3-effects", 3, ["SC8.8.4"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught radiation effects account recognized (higher energy radiation does more harm; protection is advised; a sound analysis names a benefit and a cost) among absolutist options, in both rotating variants. Recognition test.
+// LEVELBASIS: s8f-u3-effects=recognize the taught radiation effects account (SC8.8.4)
+E("s8f-u3-effects", 3, ["SC8.8.4"], 2, "gen", function () {
   var cases = [
     { q: "Quelle analyse des effets d'une technologie est la mieux appuyée?", k: "Les appareils à rayons X donnent aux médecins un moyen de détecter les blessures sans chirurgie (positif), mais chaque exposition ajoute une dose de rayonnement de plus haute énergie, donc les expositions sont limitées et protégées (négatif)", w: ["Les appareils à rayons X ont seulement des effets positifs sur les patients examinés avec eux dans les hôpitaux, parce que ce sont des appareils médicaux utilisés par des médecins", "Les fours à micro-ondes sont dangereux pour leurs utilisateurs de la même façon que les sources de rayons gamma sont dangereuses, parce que chaque sorte de rayonnement est également nuisible au corps humain à toute exposition", "Les téléphones cellulaires n'ont aucun effet du tout sur les gens qui les utilisent chaque jour qui vaille la peine d'être discuté dans ce chapitre, ni d'effets positifs ni d'effets négatifs d'aucune sorte"] },
     { q: "On écrit une brochure de sécurité au sujet du rayonnement ultraviolet. Quelle affirmation y appartient?", k: "L'ultraviolet est un rayonnement de plus haute énergie qui peut endommager la peau et les yeux en cas de surexposition, donc une protection comme l'écran solaire et les lunettes de soleil est conseillée, même si une exposition modérée a des usages comme le bronzage", w: ["L'ultraviolet est la forme de rayonnement de plus basse énergie trouvée dans la lumière du soleil à la plage, donc il n'exige aucune précaution d'aucune sorte de la part des gens qui y sont exposés pendant leurs journées", "L'exposition au rayonnement ultraviolet est bénéfique pour la peau et les yeux en quantités illimitées, à tout moment de la journée, donc aucune limite au temps passé au soleil n'est jamais nécessaire pour qui que ce soit", "Les lunettes de soleil se portent à la plage en été pour protéger les yeux du rayonnement gamma qui est présent dans la lumière du soleil atteignant le sable de la plage où les gens s'assoient et jouent"] }
@@ -3927,7 +4011,9 @@ E("s8f-u3-harm-energy", 3, ["SC8.8.4"], 1, "var", varset([
   }
 ]), ["Le danger suit l'énergie, et l'énergie suit la fréquence vers le haut.", "Extrémité gamma : dangereuse. Extrémité radio : comparativement sûre."]);
 
-E("s8f-u3-atmosphere", 3, ["SC8.8.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught shielding fact recognized: the atmosphere absorbs much of the dangerous higher-energy radiation. Recognition test.
+// LEVELBASIS: s8f-u3-atmosphere=recognize the taught atmosphere shielding account (SC8.8.4)
+E("s8f-u3-atmosphere", 3, ["SC8.8.4"], 2, "var", varset([
   function () {
     return mcq("Les astronautes à l'extérieur de l'atmosphère terrestre font face à un environnement de rayonnement plus dur que les gens à la surface, même à la même distance du Soleil. Quelle explication est correcte?",
       "L'atmosphère terrestre bloque ou absorbe une grande partie du rayonnement dangereux de plus haute énergie venant de l'espace, et cette protection manque à l'extérieur d'elle",
@@ -3965,7 +4051,9 @@ E("s8f-u3-materials-constraint", 3, ["SC8.8.5"], 1, "var", varset([
   }
 ]), ["L'idée était vieille. Qu'est-ce qui manquait jusqu'à l'arrivée du matériau?", "Pas de matériau convenable, pas de technologie : c'est la contrainte."]);
 
-E("s8f-u3-cr-fibre", 3, ["SC8.8.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer retells the taught fibre optics story as the trial and error chain the stem names (at least two steps, the problem each exposed, the material property that finished it). Recognition test.
+// LEVELBASIS: s8f-u3-cr-fibre=retell the taught fibre optics development story (SC8.8.5)
+E("s8f-u3-cr-fibre", 3, ["SC8.8.5"], 2, "var", varset([
   function () {
     return textq("En utilisant l'histoire de la fibre optique, explique comment une technologie optique se développe par essais et erreurs systématiques. Ta réponse devrait retracer au moins deux étapes de la chaîne des premiers signaux par la lumière au câble à fibre optique, nommer le problème que chaque étape a exposé, et identifier la propriété du matériau qui a finalement rendu la fibre optique pratique. (4 points)",
       ["une chaîne de tentatives, chacune répondant à un problème que la dernière a exposé", "des problèmes comme la météo, les interférences et la ligne de vue pour les signaux lumineux à l'air libre", "un verre très pur étiré mince comme un cheveu, guidant la lumière par réflexion répétée à l'intérieur du cœur", "le développement comme systématique et collaboratif plutôt qu'un seul bond"],
@@ -4086,7 +4174,9 @@ E("s8f-u3-definitions", 3, ["SC8.9.2"], 1, "gen", function () {
     {});
 }, ["Chaque angle en réflexion pend à la normale.", "Incident arrive; réfléchi repart; normale se tient à 90 degrés."]);
 
-E("s8f-u3-definitions-figure", 3, ["SC8.9.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. The four labelled parts of a reflection diagram are identified from their taught definitions; no procedure is applied to anything. Level 1 boundary.
+// LEVELBASIS: s8f-u3-definitions-figure=identify the parts of a reflection diagram (SC8.9.2)
+E("s8f-u3-definitions-figure", 3, ["SC8.9.2"], 1, "var", varset([
   function () {
     var q = mcq("Le diagramme montre une réflexion avec des parties étiquetées A, B, C et D. Quel étiquetage est correct?",
       "A est le rayon incident, B est le rayon réfléchi, C est la normale, et D est le miroir",
@@ -4237,7 +4327,9 @@ E("s8f-u3-conclusion", 3, ["SC8.9.5"], 2, "var", varset([
   }
 ]), ["Juge le patron contre la précision de l'instrument.", "Un degré est du bruit de rapporteur d'angles, pas une réfutation."]);
 
-E("s8f-u3-evidence", 3, ["SC8.9.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Judged fresh (no English Level 3 counterpart). The student's prediction is settled by the unit's taught bending rule (bending toward the normal accompanies slowing in the denser medium); once that rule is applied, the refutation follows, and the pairing is the core lab's standard one rather than a flaw the student must diagnose fresh. Recognition test.
+// LEVELBASIS: s8f-u3-evidence=compare a prediction with lab evidence using the taught bending rule (SC8.9.5)
+E("s8f-u3-evidence", 3, ["SC8.9.5"], 2, "var", varset([
   function () {
     return mcq("Une élève a commencé l'unité sur la réfraction en prédisant que la lumière se courbe vers la normale quand elle accélère. Après le laboratoire de base, ses diagrammes montrent des rayons qui se courbent vers la normale en entrant dans l'eau, où la lumière voyage plus lentement. Quelle affirmation relie correctement sa preuve à son idée initiale?",
       "La preuve réfute son idée initiale : la courbure vers la normale se produit quand la lumière ralentit en entrant dans un milieu plus dense, le contraire de sa prédiction",
@@ -4249,7 +4341,9 @@ E("s8f-u3-evidence", 3, ["SC8.9.5"], 3, "var", varset([
   }
 ]), ["Compare l'affirmation entière, mécanisme inclus, avec ce que les données montrent.", "Bonne direction, mauvaise raison compte quand même comme réfuté."]);
 
-E("s8f-u3-cr-conclusion", 3, ["SC8.9.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Part (a) states the conclusion the three reliable values state directly, and part (b) checks the glycerol value against the unit's one bending rule (a refraction angle into a denser liquid cannot exceed the incidence angle); the stem isolates the value to evaluate. Level 2 boundary.
+// LEVELBASIS: s8f-u3-cr-conclusion=conclude from refraction data and check one value against the bending rule (SC8.9.5)
+E("s8f-u3-cr-conclusion", 3, ["SC8.9.5"], 2, "var", varset([
   function () {
     return textq("Une classe teste si l'angle de réfraction dépend du liquide, en envoyant un rayon à 40 degrés d'incidence de l'air dans trois liquides. Leurs angles de réfraction mesurés sont : eau 29 degrés, huile végétale 26 degrés, alcool à friction 28 degrés. Un groupe a aussi noté du glycérol à 41 degrés. (a) Énonce une conclusion que les données de la classe appuient au sujet des liquides et de la réfraction. (b) Évalue le résultat du glycérol. (3 points)",
       ["les liquides plus denses courbent le rayon davantage vers la normale, donnant de plus petits angles de réfraction", "l'huile et l'alcool à friction courbent plus que l'eau dans ces données", "la valeur du glycérol brise le patron et dépasse l'angle d'incidence, donc elle devrait être remesurée"],
@@ -4361,7 +4455,9 @@ E("s8f-u3-coin-question", 3, ["SC8.9.9"], 1, "var", varset([
   }
 ]), ["La pièce est restée en place. Qu'est-ce qui a voyagé différemment?", "Le trajet de la lumière est l'enquête."]);
 
-E("s8f-u3-cr-design-refraction", 3, ["SC8.9.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem lists every element of the taught design frame (question, method, changed and measured variables, controls, decision rule); the design is assembled from named parts. Design test.
+// LEVELBASIS: s8f-u3-cr-design-refraction=design a refraction comparison in the taught frame (SC8.9.9)
+E("s8f-u3-cr-design-refraction", 3, ["SC8.9.9"], 2, "var", varset([
   function () {
     return textq("Conçois une expérience pour déterminer si un rayon se courbe davantage quand il entre dans l'huile végétale ou dans l'alcool à friction depuis l'air. Ton plan doit énoncer la question testée, la méthode (y compris comment le trajet du rayon sera consigné), la variable que tu changeras, la variable que tu mesureras, au moins deux variables que tu garderas les mêmes, et comment tu décideras quel liquide courbe le rayon davantage. (4 points)",
       ["une question testable claire comparant les deux liquides", "une méthode de traçage de rayon avec des points, un contour et une règle, et la normale tracée", "le liquide changé, l'angle de réfraction mesuré", "l'angle d'incidence et l'équipement gardés les mêmes, avec la règle de décision énoncée"],
@@ -4385,7 +4481,9 @@ E("s8f-u3-estimate-bend", 3, ["SC8.9.10"], 2, "gen", function () {
   return q;
 }, ["La direction d'abord : vers la normale en entrant dans plus dense, loin d'elle en en sortant.", "La ligne pointillée est le trajet sans courbure; le vrai rayon se trouve du côté de la normale, ou du côté éloigné."]);
 
-E("s8f-u3-estimate-compare", 3, ["SC8.9.10"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The core lab's taught bending pattern is applied (toward the normal entering water, and more bending at the larger incidence angle). Level 2 boundary.
+// LEVELBASIS: s8f-u3-estimate-compare=apply the taught bending pattern to two rays (SC8.9.10)
+E("s8f-u3-estimate-compare", 3, ["SC8.9.10"], 2, "var", varset([
   function () {
     return mcq("Deux rayons frappent une surface d'eau depuis l'air, l'un à 20 degrés d'incidence et l'autre à 55 degrés. Une élève estime les deux angles de réfraction. Quel patron d'estimation est sain?",
       "Les deux angles de réfraction sont plus petits que leurs angles d'incidence, et le rayon à 55 degrés se courbe de plus de degrés que le rayon à 20 degrés",
@@ -4408,7 +4506,9 @@ E("s8f-u3-cr-estimate", 3, ["SC8.9.10"], 2, "var", varset([
 
 /* ---------- SC8.9.12 Prédire l'effet des milieux sur l'angle de réfraction ---------- */
 
-E("s8f-u3-predict-media", 3, ["SC8.9.12"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Judged fresh (no English Level 3 counterpart). The stem states the three liquids are the guide's own named set for this indicator, and the prediction is the taught index rule applied to them (the higher-index medium bends the ray more toward the normal); the indicator names the performance and the set. Indicator-wording ceiling.
+// LEVELBASIS: s8f-u3-predict-media=apply the taught refraction index rule to the guide's named liquids (SC8.9.12)
+E("s8f-u3-predict-media", 3, ["SC8.9.12"], 2, "gen", function () {
   var cases = [
     { q: "Un rayon entre dans trois liquides depuis l'air au même angle d'incidence : l'eau, l'huile végétale et l'alcool à friction, les trois liquides nommés dans le guide pour cet indicateur. Quelle prédiction est saine?", k: "Le rayon se courbe davantage vers la normale dans l'huile et l'alcool à friction que dans l'eau, donc leurs angles de réfraction sont plus petits", w: ["Le rayon se courbe le plus dans l'eau des trois liquides, parce que l'eau est la moins dense des trois liquides testés dans l'expérience de la classe", "Les trois liquides courbent le rayon d'exactement la même quantité, parce que l'angle d'incidence est le même pour les trois liquides de l'ensemble", "Le rayon s'écarte de la normale en entrant dans chacun des liquides plus denses depuis l'air au-dessus d'eux, à chaque traversée de la surface"] },
     { q: "Un élève prédit qu'un rayon entrant dans le glycérol (plus dense que l'eau) depuis l'air aura un plus grand angle de réfraction que le même rayon entrant dans l'eau. Évalue la prédiction.", k: "Elle est à l'envers : le milieu plus dense courbe le rayon davantage vers la normale, donnant un plus petit angle de réfraction", w: ["La prédiction est correcte : les milieux plus denses que l'eau donnent toujours de plus grands angles de réfraction à un rayon qui y entre depuis l'air", "La prédiction de l'élève ne peut pas être évaluée du tout sans d'abord connaître la température des deux liquides dans le laboratoire de la classe", "La prédiction est correcte telle qu'énoncée, parce que le glycérol est un liquide plus épais et pousse le rayon entrant plus largement de côté"] }
@@ -4428,7 +4528,9 @@ E("s8f-u3-cr-predict", 3, ["SC8.9.12"], 2, "var", varset([
   }
 ]), ["Compare à incidence égale : plus petit angle de réfraction veut dire plus de courbure veut dire plus dense.", "Puis applique la même règle à une incidence moins profonde."]);
 
-E("s8f-u3-cr-identify-medium", 3, ["SC8.9.12"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The fragment's bending is matched to the known samples at equal incidence, and the fairness point is the taught controlled variable requirement; the forensic framing does not change the taught match. Recognition test.
+// LEVELBASIS: s8f-u3-cr-identify-medium=identify a medium by matching its bending (SC8.9.12)
+E("s8f-u3-cr-identify-medium", 3, ["SC8.9.12"], 2, "var", varset([
   function () {
     return textq("Une technicienne en sciences judiciaires note que le degré de réfraction peut aider à identifier un matériau inconnu. Un rayon entrant dans un fragment clair depuis l'air à 60 degrés d'incidence se réfracte à 35 degrés; le même test sur du verre connu donne 35 degrés, et sur un plastique clair connu donne 39 degrés. Énonce la conclusion de la technicienne, explique le raisonnement à partir de la règle de courbure, et nomme une chose que la technicienne doit garder la même dans tous les tests pour que la conclusion soit juste. (3 points)",
       ["le fragment correspond au verre, pas au plastique, dans ce test", "une incidence égale avec un angle de réfraction égal signifie une courbure égale, la signature d'une correspondance de densité", "l'angle d'incidence (et le montage du rayon) gardé le même"],
@@ -4463,7 +4565,9 @@ E("s8f-u3-lens-key-apply", 3, ["SC8.9.13"], 2, "var", varset([
   }
 ]), ["Suis la clé, puis vérifie la classification contre ce que la lentille fait aux rayons.", "Centre épais et rayons rassemblés pointent dans la même direction."]);
 
-E("s8f-u3-lens-key-evidence", 3, ["SC8.9.13"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Judged fresh (no English Level 3 counterpart). The decisive step is the taught lens classification test applied (only a converging lens forms a real image on a screen); the near distractor is the taught distinction between that defining behaviour and an accompanying feature (inversion), so the evaluation runs on taught apparatus. Level 2 boundary.
+// LEVELBASIS: s8f-u3-lens-key-evidence=apply the taught lens classification test to described evidence (SC8.9.13)
+E("s8f-u3-lens-key-evidence", 3, ["SC8.9.13"], 2, "var", varset([
   function () {
     return mcq("Pour classer une lentille inconnue, une élève la tient entre une fenêtre lointaine et une feuille de papier. Une image nette et inversée de la fenêtre apparaît sur le papier. Elle conclut que la lentille est convergente. Évalue sa conclusion et l'étape décisive de la clé.",
       "La conclusion est saine : seule une lentille convergente peut former une image réelle sur un écran, donc le test de l'image tranche la classification même sans mesurer la forme",
@@ -4692,7 +4796,9 @@ E("s8f-u3-angle-mesure", 3, ["SC8.7.3"], 2, "gen", function () {
   return mcq(q, ans + " degrés", dis.map(function (d) { return d + " degrés"; }), sol, {});
 }, ["Repère d'abord à partir de quoi l'angle donné est mesuré : la normale ou la surface.", "Un angle pris à partir de la surface se convertit en soustrayant de 90 degrés."]);
 
-E("s8f-u3-reflexion-conception", 3, ["SC8.7.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The law of reflection (equal angles on the other side of the normal) is recognized at work in described mirror devices (dentist's mirror, garage mirror, hallway mirror), the French counterpart family of the English reflection-design entry. Recognition test.
+// LEVELBASIS: s8f-u3-reflexion-conception=recognize the law of reflection in mirror devices (SC8.7.3)
+E("s8f-u3-reflexion-conception", 3, ["SC8.7.3"], 2, "var", varset([
   function () {
     return mcq("Dans un périscope simple, chaque miroir plan est incliné à 45 degrés par rapport au tube vertical. Quelle justification de ce choix repose correctement sur la loi de la réflexion?",
       "À 45 degrés, le rayon horizontal arrive à 45 degrés de la normale, donc il se réfléchit à 45 degrés de la normale et tourne exactement à angle droit, vers le bas du tube",
@@ -4731,7 +4837,9 @@ E("s8f-u3-reflexion-conception", 3, ["SC8.7.3"], 3, "var", varset([
   }
 ]), ["Pour chaque montage, suis un rayon : d'où il vient, où il rebondit, où il doit arriver.", "Un miroir ne crée pas de lumière et ne voit pas à travers les murs : il redirige des rayons selon des angles égaux."]);
 
-E("s8f-u3-reflexion-usage", 3, ["SC8.7.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught diffuse and specular reflection accounts are recognized at work in described cases (matte projection screen, fogged bathroom mirror, wet road at night, glossy whiteboard); no account has to be generated. Recognition test.
+// LEVELBASIS: s8f-u3-reflexion-usage=recognize the taught diffuse and specular reflection accounts (SC8.7.3)
+E("s8f-u3-reflexion-usage", 3, ["SC8.7.3"], 2, "var", varset([
   function () {
     return mcq("Pour une salle de classe, on choisit un écran de projection mat plutôt qu'une surface brillante comme un miroir. Quelle justification de ce choix est correcte?",
       "La surface mate réfléchit la lumière du projecteur de façon diffuse, dans plusieurs directions, donc chaque élève reçoit une partie de l'image et la voit à peu près également bien de sa place",
@@ -4877,7 +4985,9 @@ E("s8f-u3-deviation-prevoir", 3, ["SC8.7.4"], 2, "gen", function () {
     key, autres, sol, {});
 }, ["Le changement de vitesse décide du sens : ralentir rapproche de la normale, accélérer en éloigne.", "Lis le trajet dans l'ordre : le premier milieu, le second milieu, puis la vitesse dans le second."]);
 
-E("s8f-u3-refraction-nouveau", 3, ["SC8.7.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Despite the entry name, the variants are taught refraction accounts (the mirage, the water drop lens, apparent depth) recognized among corruptions of them; the same naming observation the English audit recorded for its refraction-novel entry. Recognition test.
+// LEVELBASIS: s8f-u3-refraction-nouveau=recognize taught refraction explanations (SC8.7.4)
+E("s8f-u3-refraction-nouveau", 3, ["SC8.7.4"], 2, "var", varset([
   function () {
     return mcq("Un faisceau de lumière blanche traverse un prisme de verre dans une pièce sombre et frappe un écran. Quelle prédiction décrit correctement ce qu'on observera sur l'écran, et pourquoi?",
       "Le faisceau s'étale en une bande de couleurs, parce que le verre réfracte chaque couleur d'une quantité légèrement différente : la réfraction sépare les couleurs déjà présentes dans la lumière blanche",
@@ -4916,7 +5026,9 @@ E("s8f-u3-refraction-nouveau", 3, ["SC8.7.4"], 3, "var", varset([
   }
 ]), ["Ces montages sont nouveaux, mais la règle ne change pas : vitesse, déviation par rapport à la normale, oeil qui prolonge tout droit.", "Cherche ce qui est traversé, et dans quel sens la lumière peut y changer de vitesse."]);
 
-E("s8f-u3-refraction-affirmation", 3, ["SC8.7.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The evaluations picked are the taught accounts (the magnifier refracts, the pool bottom does not move, the beam bends at the speed change, the prism separates colours already present); the claims are answered by recognizing those accounts. Error framing.
+// LEVELBASIS: s8f-u3-refraction-affirmation=recognize the taught refraction accounts (SC8.7.4)
+E("s8f-u3-refraction-affirmation", 3, ["SC8.7.4"], 2, "var", varset([
   function () {
     return mcq("Un élève affirme : « Le prisme fabrique les couleurs, parce qu'il ajoute ses propres pigments à la lumière blanche qui le traverse. » Quelle évaluation de cette affirmation est correcte?",
       "Elle est fausse : les couleurs sont déjà présentes dans la lumière blanche, et le prisme les sépare seulement, parce que sa réfraction dévie chaque couleur d'une quantité légèrement différente des autres",
@@ -4970,7 +5082,9 @@ E("s8f-u3-cr-refraction-paille", 3, ["SC8.7.4"], 2, "var", varset([
   }
 ]), ["La paille est droite; tout se joue dans le trajet de sa lumière.", "Trois maillons : la surface, le changement de vitesse et de direction, puis l'oeil qui prolonge tout droit."]);
 
-E("s8f-u3-cr-refraction-lumiere", 3, ["SC8.7.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Judged fresh (no English Level 3 counterpart). The written answer produces the taught refraction chain in the stem's three cued parts (the slowing at the surface, the bending toward the normal, one observable consequence); length is not demand. Negative test.
+// LEVELBASIS: s8f-u3-cr-refraction-lumiere=produce the taught refraction account for a beam entering water (SC8.7.4)
+E("s8f-u3-cr-refraction-lumiere", 3, ["SC8.7.4"], 2, "var", varset([
   function () {
     return textq("Un faisceau étroit d'une boîte à rayons entre en oblique dans un bac d'eau claire, de l'air vers l'eau. Décris le trajet complet du faisceau : ce qui arrive à sa vitesse à la surface, dans quel sens il se dévie par rapport à la normale, et une conséquence que les élèves peuvent observer dans le bac. (3 points)",
       ["la lumière ralentit en passant de l'air à l'eau, un milieu plus dense", "elle se dévie vers la normale à la surface", "le faisceau change visiblement de direction à la surface et frappe le fond décalé par rapport à son prolongement droit"],
@@ -5348,7 +5462,9 @@ E("s8f-u4-needs-apply", 4, ["SC8.10.5"], 2, "var", varset([
     "Une seule cellule a besoin d'oxygène, de nutriments et d'élimination des déchets tout comme l'organisme entier. Coupe l'oxygène et la cellule ne peut pas continuer ses processus vitaux.", {}); }
 ]), ["Applique l'idée des nécessités partagées à une seule cellule.", "De quoi chaque cellule a-t-elle besoin?"]);
 
-E("s8f-u4-needs-system", 4, ["SC8.10.5", "SC8.10.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught digestive and circulatory pairing recognized: digestion absorbs the nutrients and the blood carries them to the cell. Recognition test.
+// LEVELBASIS: s8f-u4-needs-system=recognize the taught nutrient delivery system pairing (SC8.10.5, SC8.10.7)
+E("s8f-u4-needs-system", 4, ["SC8.10.5", "SC8.10.7"], 2, "var", varset([
   function () { return mcq("Une cellule au fond du muscle de ta jambe a besoin de nutriments qui sont entrés dans ton corps par un repas. Quelle paire de systèmes amène les nutriments du repas à cette cellule?",
     "Le système digestif décompose la nourriture et absorbe les nutriments, et le système circulatoire les transporte dans le sang jusqu'à la cellule",
     ["Le système respiratoire absorbe les nutriments du repas et le système nerveux les transporte en signaux jusqu'à la cellule dans la jambe", "Le système excréteur absorbe les nutriments du repas et le système musculaire les presse à travers le corps jusqu'à la cellule", "Le système digestif transporte lui-même les nutriments absorbés, par ses propres tubes, directement à chaque cellule de la jambe"],
@@ -5375,14 +5491,18 @@ E("s8f-u4-factor-effect", 4, ["SC8.10.6"], 2, "var", varset([
     "Les dépôts de gras rétrécissent les vaisseaux, augmentant le travail du cœur et réduisant l'efficacité du système circulatoire avec le temps.", {}); }
 ]), ["Nomme le système sur lequel le facteur agit.", "Puis dis comment son efficacité change."]);
 
-E("s8f-u4-sedentary", 4, ["SC8.10.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught activity and efficiency account recognized among absolutist distractors. Recognition test.
+// LEVELBASIS: s8f-u4-sedentary=recognize the taught activity and system efficiency account (SC8.10.6)
+E("s8f-u4-sedentary", 4, ["SC8.10.6"], 2, "var", varset([
   function () { return mcq("Deux élèves ont des alimentations semblables. L'un est actif chaque jour; l'autre est sédentaire. Après un an, l'élève sédentaire se fatigue beaucoup plus vite en montant les escaliers. La meilleure explication est que",
     "sans activité régulière, le cœur et les muscles de la respiration restent moins efficaces, donc l'oxygène atteint les muscles plus lentement pendant l'effort",
     ["les poumons de l'élève sédentaire ont cessé d'échanger des gaz avec l'air même pendant que l'élève est au repos complet à la maison", "Être actif agrandit de façon permanente le cœur de l'élève actif, et seulement de cet élève-là, au cours de l'année écoulée", "le sang de l'élève sédentaire a perdu sa capacité de transporter l'oxygène des poumons aux muscles du corps tout entier"],
     "L'exercice garde les systèmes circulatoire et respiratoire efficaces. Sans lui, le cœur pompe moins efficacement et la capacité respiratoire est plus basse, donc pendant l'effort les muscles reçoivent l'oxygène plus lentement et se fatiguent plus tôt.", {}); }
 ]), ["Compare l'efficacité des deux systèmes.", "La livraison d'oxygène pendant l'effort est la clé."]);
 
-E("s8f-u4-cr-factors", 4, ["SC8.10.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two factors from the guide's own list are produced with their taught system effects, in the pattern the stem names. Recognition test.
+// LEVELBASIS: s8f-u4-cr-factors=produce taught lifestyle factor effects on body systems (SC8.10.6)
+E("s8f-u4-cr-factors", 4, ["SC8.10.6"], 2, "var", varset([
   function () { return textq("Choisis deux facteurs de mode de vie de la liste du guide (alimentation, nutrition, exercice, stress, tabagisme, alcool, mode de vie sédentaire). Pour chacun, explique son effet sur la fonction ou l'efficacité d'un système du corps nommé. (3 points)",
     ["deux facteurs de la liste du guide, chacun lié à un système nommé", "un effet correct sur la fonction ou l'efficacité pour chacun", "au moins un effet expliqué comme un changement d'efficacité"],
     "<b>Réponse modèle:</b> Exercice : l'exercice régulier renforce le muscle du cœur, donc le système circulatoire pompe le sang et livre l'oxygène aux cellules plus efficacement. Tabagisme : la fumée endommage les poumons et les voies respiratoires, donc le système respiratoire échange l'oxygène et le dioxyde de carbone moins efficacement, et le sang transporte moins d'oxygène au corps.<br><br><b>Points d'attribution:</b> 1 point pour chaque facteur lié correctement à un système nommé avec un effet correct sur sa fonction ou son efficacité (2 points), et 1 point pour un effet expliqué comme un changement d'efficacité (une livraison, un échange ou une élimination plus ou moins efficace).", {}); }
@@ -5415,14 +5535,18 @@ E("s8f-u4-pair-nerv-musc", 4, ["SC8.10.7"], 2, "var", varset([
     "Le système nerveux coordonne la réponse : les muscles dans les parois des vaisseaux se détendent sous ses signaux, le débit sanguin près de la peau augmente, et la chaleur s'échappe. Les systèmes nerveux, musculaire et circulatoire interagissent.", {}); }
 ]), ["Un système sent et signale; un autre agit.", "Le frissonnement est un travail musculaire ordonné par les nerfs."]);
 
-E("s8f-u4-interdependence-why", 4, ["SC8.10.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught interdependence account recognized: neither system can meet the sprint's need alone. Recognition test.
+// LEVELBASIS: s8f-u4-interdependence-why=recognize the taught system interdependence account (SC8.10.7)
+E("s8f-u4-interdependence-why", 4, ["SC8.10.7"], 2, "var", varset([
   function () { return mcq("Pendant un sprint, la fréquence respiratoire et la fréquence cardiaque d'un coureur augmentent toutes les deux brusquement. Pourquoi doivent-elles augmenter ensemble?",
     "Les muscles qui travaillent ont besoin de beaucoup plus d'oxygène et produisent plus de dioxyde de carbone; les poumons doivent échanger les gaz plus vite pendant que le cœur les transporte plus vite, donc aucun système ne peut répondre au besoin seul",
     ["La fréquence cardiaque augmente d'abord au début du sprint, et la pression qu'elle construit dans la poitrine force les poumons à suivre derrière elle au même taux exactement, battement pour battement", "La fréquence respiratoire augmente pendant un sprint surtout pour refroidir le sang du coureur, et la fréquence cardiaque augmente seulement pour déplacer ce sang refroidi dans le corps jusqu'à la peau", "Les deux fréquences sont contrôlées par le corps du coureur pour augmenter exactement de la même quantité fixe, battement pour battement, dans chaque situation qu'un coureur rencontre sur la piste"],
     "Les systèmes sont interdépendants : le système respiratoire peut seulement charger l'oxygène aussi vite que le sang l'emporte, et le cœur peut seulement livrer ce que les poumons chargent. Le sprint augmente la demande des cellules, donc les deux doivent augmenter ensemble.", {}); }
 ]), ["Aucun système ne peut faire tout le travail seul.", "La demande aux cellules pousse les deux."]);
 
-E("s8f-u4-cr-interdependence", 4, ["SC8.10.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer is the taught interdependence account produced for a chosen pair, following the guide's example pattern. Recognition test.
+// LEVELBASIS: s8f-u4-cr-interdependence=produce the taught system interdependence account (SC8.10.7)
+E("s8f-u4-cr-interdependence", 4, ["SC8.10.7"], 2, "var", varset([
   function () { return textq("Choisis une paire de systèmes du corps de cette unité (circulatoire et respiratoire, digestif et circulatoire, ou nerveux et musculaire). Explique comment les deux systèmes dépendent l'un de l'autre, en utilisant un exemple précis du corps. (3 points)",
     ["une paire valide de l'unité nommée", "ce que chaque système contribue expliqué", "un exemple précis du corps montrant la dépendance"],
     "<b>Réponse modèle:</b> Le système respiratoire amène l'air dans les poumons, où l'oxygène passe dans le sang et le dioxyde de carbone en sort. À lui seul, cet oxygène resterait dans les poumons. Le système circulatoire achève le travail : le cœur pompe le sang riche en oxygène à chaque cellule et retourne le dioxyde de carbone aux poumons pour être expiré. Chaque système dépend de l'autre; si la respiration s'arrêtait, le sang n'aurait pas d'oxygène à transporter, et si le cœur s'arrêtait, l'oxygène dans les poumons n'atteindrait jamais les cellules.<br><br><b>Points d'attribution:</b> 1 point pour nommer une paire valide de l'unité. 1 point pour expliquer ce que chaque système contribue. 1 point pour un exemple précis du corps montrant la dépendance.", {}); }
@@ -5437,7 +5561,9 @@ E("s8f-u4-early-modern", 4, ["SC8.11.1"], 2, "var", varset([
     "Les premières explications étaient des suppositions sur le monde sans moyens d'observer le très petit. La théorie cellulaire est venue d'observations systématiques une fois que les microscopes ont laissé les scientifiques voir que chaque être vivant est fait de cellules.", {}); }
 ]), ["Quel outil a changé ce qu'on pouvait observer?", "Le microscope est le point tournant."]);
 
-E("s8f-u4-dynamic", 4, ["SC8.11.1", "SC8.11.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught dynamic science account recognized: better tools gave clearer observations and the disagreement settled. Recognition test.
+// LEVELBASIS: s8f-u4-dynamic=recognize the taught dynamic nature of science account (SC8.11.1, SC8.11.2)
+E("s8f-u4-dynamic", 4, ["SC8.11.1", "SC8.11.2"], 2, "var", varset([
   function () { return mcq("Les premiers scientifiques ne pouvaient pas s'entendre sur la question de savoir si les minuscules organismes vus à travers les premiers microscopes étaient vraiment vivants. Le désaccord a été réglé surtout parce que",
     "des microscopes améliorés ont donné des observations plus claires, montrant que les organismes étaient faits de cellules avec les caractéristiques de la vie",
     ["les scientifiques de l'époque ont réglé le désaccord en votant sur la question lors d'une réunion entre eux", "les minuscules organismes eux-mêmes ont grandi avec le temps jusqu'à ce que tout le monde puisse convenir qu'ils étaient vivants", "les premiers scientifiques ont simplement cessé d'étudier la question et sont passés à d'autres problèmes à la place"],
@@ -5543,7 +5669,9 @@ E("s8f-u4-tech-match", 4, ["SC8.11.4"], 1, "var", varset([
     "Les implants cochléaires captent le son et le transforment en impulsions électriques pour le nerf auditif, aidant une oreille interne endommagée.", {}); }
 ]), ["Associe l'appareil à l'organe qu'il aide.", "Stimulateur cardiaque : rythme du cœur. Cochléaire : l'ouïe."]);
 
-E("s8f-u4-cr-artificial", 4, ["SC8.11.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer is the taught organ and technology account produced in the stem's named pattern (the organ's job, what goes wrong, how the technology does the job). Recognition test.
+// LEVELBASIS: s8f-u4-cr-artificial=produce the taught organ assisting technology account (SC8.11.4)
+E("s8f-u4-cr-artificial", 4, ["SC8.11.4"], 2, "var", varset([
   function () { return textq("Choisis une technologie qui aide ou remplace un organe ou un système malade (par exemple un appareil de dialyse, une pompe à insuline, une valvule cardiaque artificielle ou un stimulateur cardiaque). Explique la science de l'organe qu'elle aide : ce que l'organe fait, ce qui va mal, et comment la technologie applique les connaissances scientifiques pour faire ou soutenir ce travail. (4 points)",
     ["une technologie nommée et l'organe qu'elle aide", "ce que l'organe sain fait", "ce qui va mal quand il fait défaut", "comment la technologie applique les connaissances scientifiques pour faire ou soutenir le travail"],
     "<b>Réponse modèle:</b> Les reins nettoient le sang : leurs néphrons enlèvent les déchets comme l'urée, gardent le bon équilibre d'eau et de sels, et aident à tenir le pH du sang stable. Quand les deux reins font défaut, les déchets s'accumulent et la personne devient gravement malade. Un appareil de dialyse applique ce que la science connaît de la filtration : le sang passe le long d'une membrane à côté d'un fluide spécial, les déchets diffusent hors du sang dans le fluide, et le sang nettoyé retourne au corps. Il fait le travail de filtrage du rein depuis l'extérieur du corps, habituellement pendant plusieurs heures à la fois, plusieurs fois par semaine.<br><br><b>Points d'attribution:</b> 1 point pour nommer la technologie et l'organe. 1 point pour ce que l'organe sain fait. 1 point pour ce qui va mal quand il fait défaut. 1 point pour la façon dont la technologie applique les connaissances scientifiques pour faire ou soutenir le travail.", {}); }
@@ -5556,7 +5684,9 @@ E("s8f-u4-knowledge-tech", 4, ["SC8.11.5"], 2, "var", varset([
     "La connaissance est venue en premier : une fois que les scientifiques ont compris le contrôle électrique du cœur, les ingénieurs ont pu construire un appareil qui fournit le signal. Dans les autres options, la direction de l'affirmation est renversée ou fausse.", {}); }
 ]), ["Qu'est-ce qui est venu en premier, la connaissance ou l'appareil?", "Comprendre les signaux, puis le stimulateur cardiaque."]);
 
-E("s8f-u4-knowledge-tech2", 4, ["SC8.11.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught knowledge to technology chain recognized among options that fail on their face. Recognition test.
+// LEVELBASIS: s8f-u4-knowledge-tech2=recognize the taught knowledge to technology account (SC8.11.5)
+E("s8f-u4-knowledge-tech2", 4, ["SC8.11.5"], 2, "var", varset([
   function () { return mcq("Les valvules cardiaques artificielles sont faites de matériaux que le corps tolère et façonnées pour s'ouvrir et se fermer avec le débit sanguin. Quelle chaîne explique le mieux comment cette technologie est venue à exister?",
     "La connaissance du fonctionnement des valvules cardiaques et des matériaux convenables a été appliquée pour concevoir une pièce de remplacement",
     ["Les valvules fonctionnelles ont été découvertes poussant naturellement à l'intérieur du corps et ont été copiées exactement telles que trouvées", "Les chirurgiens avaient besoin de la pièce de remplacement, donc la pièce est simplement apparue pour eux sans aucune recherche derrière elle", "La connaissance des globules rouges seule, et rien d'autre, a suffi pour que les ingénieurs produisent la valvule de remplacement"],
@@ -5587,6 +5717,8 @@ E("s8f-u4-decision-sr", 4, ["SC8.11.7"], 2, "var", varset([
     "L'élimination des déchets médicaux affecte l'environnement. Le temps de voyage, les emplois et les visites sont des considérations sociales. Une décision éclairée pèse les deux genres.", {}); }
 ]), ["Environnemental veut dire des effets sur les environs.", "Déchets, eau, énergie : environnemental."]);
 
+// Level 3 audit Nov 30, 2026: Held at Level 3. Either funding choice earns full marks when defended with a genuine social advantage, a social disadvantage and an environmental consideration of the chosen option, and none of those considerations is taught content to recall: the student weighs access against throughput for this allocation and commits. The French item and rubric were verified as delivered: the points go to a clear decision and to genuine considerations for whichever option is chosen. The verdict is the student's own. Judgement test.
+// LEVELBASIS: s8f-u4-cr-decision=weigh a funding choice on social and environmental considerations into a defended decision (SC8.11.7)
 E("s8f-u4-cr-decision", 4, ["SC8.11.7"], 3, "var", varset([
   function () { return textq("Une autorité de santé peut financer soit plus d'appareils de dialyse dans un hôpital d'une ville, soit une plus petite unité de dialyse dans une communauté rurale dont les patients voyagent maintenant trois heures dans chaque direction. Prends une décision éclairée : énonce ton choix, donne un avantage social et un désavantage social de ce choix, et une considération environnementale. (3 points)",
     ["un choix clair énoncé", "un vrai avantage social et un vrai désavantage social du choix", "une vraie considération environnementale"],
@@ -5600,6 +5732,8 @@ E("s8f-u4-propose-sr", 4, ["SC8.11.8"], 2, "var", varset([
     "Une proposition solide agit sur la preuve de santé (les besoins humains) d'une façon proportionnée et s'explique. Les interdictions générales de tout et ne rien faire échouent tous les deux le test.", {}); }
 ]), ["Proportionnée, fondée sur la preuve, expliquée.", "Les besoins humains comprennent la santé des élèves."]);
 
+// Level 3 audit Nov 30, 2026: Held at Level 3. The action proposed and the objection answered are the student's own: the rubric credits any workable action that protects the stated human need and fairly answers an objection, and no canonical action is keyed. Verified on the French item as delivered. The nearer of this bank's two Holds, recorded as such. Judgement test.
+// LEVELBASIS: s8f-u4-cr-propose=propose and defend a course of action on a body systems issue (SC8.11.8)
 E("s8f-u4-cr-propose", 4, ["SC8.11.8"], 3, "var", varset([
   function () { return textq("Des adultes qui fument dans des voitures avec des enfants présents forment une question sociale liée au système respiratoire. Propose un plan d'action sur cette question. Ta proposition doit énoncer l'action, le besoin humain qu'elle protège, et une objection que les gens pourraient soulever avec ta réponse à cette objection. (3 points)",
     ["une action claire et praticable proposée", "le besoin humain qu'elle protège, lié aux systèmes du corps", "une objection juste avec une réponse raisonnée"],
@@ -5613,7 +5747,9 @@ E("s8f-u4-personal-decision", 4, ["SC8.11.10"], 2, "var", varset([
     "Une décision éclairée pèse la science : les stéroïdes affectent plusieurs systèmes (circulatoire, des organes excréteurs comme le foie, et le contrôle hormonal), donc l'avantage personnel est dépassé par de vrais désavantages.", {}); }
 ]), ["Pèse l'avantage contre le dommage aux systèmes.", "Gain à court terme, coût à long terme."]);
 
-E("s8f-u4-cr-decision-personal", 4, ["SC8.11.10"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Either decision is acceptable, but the stem hands over the advantage side in the marketing claim itself ('un avantage personnel revendiqué ou réel'), and the deciding content (the body-systems science) is the unit's taught interdependence account produced on cue. Recognition test.
+// LEVELBASIS: s8f-u4-cr-decision-personal=decide on a device using the taught interdependence account (SC8.11.10)
+E("s8f-u4-cr-decision-personal", 4, ["SC8.11.10"], 2, "var", varset([
   function () { return textq("Prends une décision éclairée sur cette application de la science et de la technologie : une entreprise de conditionnement physique vend une machine qui promet des muscles forts sans exercice, utilisant la stimulation électrique pendant que l'utilisateur est assis. Énonce ta décision au sujet de son utilisation, un avantage personnel revendiqué ou réel, un désavantage personnel ou social, et la science des systèmes du corps derrière ta décision. (3 points)",
     ["une décision claire énoncée", "un vrai avantage personnel et un désavantage personnel ou social", "une science correcte des systèmes du corps appuyant la décision"],
     "<b>Réponse modèle:</b> Je n'utiliserais pas la machine comme substitut à l'exercice. Son vrai avantage est la commodité, et la stimulation peut contracter les muscles. Mais la forme physique n'est pas un seul système : le vrai exercice entraîne le système musculaire avec les systèmes circulatoire et respiratoire, renforçant le cœur et améliorant les échanges gazeux. Un appareil assis laisse ces systèmes sans entraînement, donc les gains de santé globaux sont petits, et socialement un tel marketing peut tromper les gens pour qu'ils sautent l'activité qui fonctionne.<br><br><b>Points d'attribution:</b> 1 point pour une décision claire. 1 point pour un vrai avantage personnel et un désavantage personnel ou social. 1 point pour une science correcte des systèmes du corps appuyant la décision.", {}); }
@@ -5713,7 +5849,9 @@ E("s8f-u4-model-accuracy", 4, ["SC8.12.4"], 2, "var", varset([
     "Les cellules sont tridimensionnelles, ce qui explique pourquoi le guide utilise des modèles en trois dimensions, et les cellules animales n'ont pas de chloroplastes. Une paroi cellulaire serait aussi fausse pour une cellule animale.", {}); }
 ]), ["Les cellules ne sont pas plates.", "Les cellules animales manquent de chloroplastes et de parois."]);
 
-E("s8f-u4-eval-process", 4, ["SC8.12.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught evaluation principle recognized: criteria agreed in advance, with evidence noted against each point. Recognition test.
+// LEVELBASIS: s8f-u4-eval-process=recognize the taught process evaluation principle (SC8.12.5)
+E("s8f-u4-eval-process", 4, ["SC8.12.5"], 2, "var", varset([
   function () { return mcq("Une classe construit des modèles de cellules, puis évalue le processus de chaque groupe. Quelle évaluation est la plus juste et la plus utile?",
     "Juger contre une liste de vérification dont la classe a convenu avant de construire (exactitude des parties, travail d'équipe, utilisation du temps), avec des preuves notées pour chaque point",
     ["Donner la plus haute note de la classe au modèle qui a la plus belle apparence finie, sans égard au processus que son groupe a utilisé pour le construire", "Laisser chaque groupe de la classe noter son propre travail par lui-même, sans critères donnés à qui que ce soit d'avance pour guider la notation", "Classer tous les groupes de la classe de la première place à la dernière place, sans aucune explication donnée pour l'ordre du classement final"],
@@ -5742,7 +5880,9 @@ E("s8f-u4-protocol", 4, ["SC8.12.6"], 1, "var", varset([
     "Les comptages uniques varient avec de petites erreurs de minutage et de comptage. Répéter et moyenner réduit l'effet de tout comptage fautif unique, donnant une fréquence au repos plus digne de confiance.", {}); }
 ]), ["Un comptage peut être faux.", "Répétitions plus une moyenne : la fiabilité."]);
 
-E("s8f-u4-cr-design-rates", 4, ["SC8.12.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem lists every element of the taught design frame (question, changed variable, two controls, how both rates are measured, a reliability step); the design is assembled from named parts. Design test.
+// LEVELBASIS: s8f-u4-cr-design-rates=design a rates experiment in the taught frame (SC8.12.6)
+E("s8f-u4-cr-design-rates", 4, ["SC8.12.6"], 2, "var", varset([
   function () { return textq("Conçois une expérience pour comparer la fréquence cardiaque et la fréquence respiratoire au repos et après deux niveaux d'activité. Énonce la question, la variable que tu changeras, deux variables que tu contrôleras, comment tu mesureras les deux fréquences, et comment tu rendras les résultats fiables. (4 points)",
     ["une question claire et la variable manipulée (le niveau d'activité)", "deux variables contrôlées sensées", "une méthode de mesure praticable pour les deux fréquences (comptage de 15 secondes multiplié par 4)", "une étape de fiabilité (répétitions ou moyenne)"],
     "<b>Réponse modèle:</b> Question : comment la fréquence cardiaque et la fréquence respiratoire changent-elles à mesure que le niveau d'activité monte? Variable manipulée : le niveau d'activité (assis au repos, marcher pendant 1 minute, monter et descendre des marches en courant pendant 1 minute). Variables contrôlées : la même personne partout, le même temps d'activité de 1 minute chacun, et le même délai avant de mesurer. Mesures : la fréquence cardiaque à partir du pouls au poignet compté pendant 15 secondes et multiplié par 4; la fréquence respiratoire à partir des respirations comptées pendant 15 secondes et multipliées par 4. Fiabilité : prendre chaque mesure au repos trois fois et moyenner, et répéter l'ensemble complet un autre jour pour comparer.<br><br><b>Points d'attribution:</b> 1 point pour une question claire et la variable manipulée. 1 point pour deux variables contrôlées sensées. 1 point pour une méthode de mesure praticable pour les deux fréquences. 1 point pour une étape de fiabilité (répétitions ou moyenne).", {}); }
@@ -5783,7 +5923,9 @@ E("s8f-u4-control", 4, ["SC8.12.9"], 2, "var", varset([
     "Contrôler les variables principales comprend utiliser la même méthode de mesure pour chaque essai et chaque personne. Des points de pouls et des techniques différents introduisent des différences qui ne sont pas causées par l'activité.", {}); }
 ]), ["Les tests justes gardent les méthodes identiques.", "Même méthode pour tout le monde."]);
 
-E("s8f-u4-control-error", 4, ["SC8.12.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The flaw to spot is the unit's canonical confound (a different person at each activity level), taught with this very lab family; delivered as options, the key is that taught validity point recognized. Recognition test.
+// LEVELBASIS: s8f-u4-control-error=recognize the taught confounding variable flaw (SC8.12.9)
+E("s8f-u4-control-error", 4, ["SC8.12.9"], 2, "var", varset([
   function () { return mcq("Un groupe teste les niveaux d'activité ainsi : la personne A se repose, la personne B marche, la personne C court, et ils comparent les trois fréquences cardiaques pour décider de l'effet de l'activité. Pourquoi ne peuvent-ils rien conclure sur l'activité à partir de ces résultats?",
     "Des personnes différentes ont des fréquences au repos différentes, donc la personne est une variable non contrôlée entremêlée avec le niveau d'activité",
     ["Utiliser seulement trois personnes au total est beaucoup trop peu pour qu'une expérience de ce genre signifie quoi que ce soit", "La fréquence cardiaque d'une personne ne peut pas du tout se mesurer dans les minutes après qu'elle finit de courir", "Les trois activités auraient simplement dû être faites par le groupe dans l'ordre opposé au leur pour conclure"],
@@ -5806,7 +5948,9 @@ E("s8f-u4-rates-figure", 4, ["SC8.12.10"], 1, "var", varset([
     q.figure = s8fBarSVG(["Souris", "Hamster", "Chat", "Chien", "Baleine"], [450, 300, 120, 70, 8], "Fréquence cardiaque au repos (battements par minute)"); return q; }
 ]), ["Trouve la bande la plus courte.", "Lis la valeur au-dessus d'elle."]);
 
-E("s8f-u4-recovery-figure", 4, ["SC8.12.10", "SC8.12.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. The plotted points are read and the first one below 90 beats per minute is picked: one read-off from the figure, with no procedure applied. Level 1 boundary.
+// LEVELBASIS: s8f-u4-recovery-figure=read a recovery value from a graph (SC8.12.10, SC8.12.6)
+E("s8f-u4-recovery-figure", 4, ["SC8.12.10", "SC8.12.6"], 1, "var", varset([
   function () { var q = mcq("Le graphique montre la fréquence cardiaque d'une élève pendant la récupération après un exercice intense. Sa fréquence au repos est d'environ 72 battements par minute. Après combien de minutes sa fréquence cardiaque tombe-t-elle sous 90 battements par minute pour la première fois?",
     "4 minutes", ["2 minutes", "3 minutes", "5 minutes"],
     "En lisant les points tracés : 138, 120, 106 et 94 battements par minute aux minutes 0 à 3 sont tous au-dessus de 90; à la minute 4, la fréquence est 84, la première lecture sous 90, à mesure qu'elle se stabilise vers la fréquence au repos d'environ 72.", {});
@@ -5820,7 +5964,9 @@ E("s8f-u4-variation-explain", 4, ["SC8.12.11"], 2, "var", varset([
     "Les mesures au repos varient avec l'activité récente, le stress, les erreurs de comptage et le moment de la journée. Une fréquence prise juste après avoir monté les escaliers en courant n'est pas une vraie fréquence au repos, ce qui est exactement pourquoi les répétitions et le temps de stabilisation comptent.", {}); }
 ]), ["Qu'est-ce qui différait entre les deux jours?", "Le vrai repos doit être stabilisé."]);
 
-E("s8f-u4-animal-pattern", 4, ["SC8.12.11", "SC8.10.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The size pattern is read off the bars and matched to the taught explanation (smaller animals circulate faster for their size). Level 2 boundary.
+// LEVELBASIS: s8f-u4-animal-pattern=explain the taught animal heart rate pattern from a graph (SC8.12.11, SC8.10.6)
+E("s8f-u4-animal-pattern", 4, ["SC8.12.11", "SC8.10.6"], 2, "var", varset([
   function () { var q = mcq("Le diagramme à bandes montre les fréquences cardiaques au repos de cinq animaux. Quelle affirmation explique le mieux le patron?",
     "Les animaux plus petits ont des fréquences cardiaques au repos beaucoup plus hautes; leurs corps doivent faire circuler le sang et livrer l'oxygène à un taux plus rapide pour leur taille",
     ["Les animaux plus grands ont des fréquences cardiaques au repos plus hautes que les animaux plus petits, parce que leurs corps beaucoup plus grands contiennent une bien plus grande quantité de sang", "La fréquence cardiaque au repos d'un animal est complètement sans lien avec la taille du corps de l'animal ou avec le genre de vie qu'il mène dans son environnement naturel chaque jour", "La fréquence au repos de la baleine est la plus basse des cinq animaux seulement parce que la baleine vit toute sa vie dans l'eau froide de l'océan, loin des prédateurs et de l'activité"],
@@ -5965,7 +6111,9 @@ E("s8f-u4-cr-besoins-experience", 4, ["SC8.10.5"], 2, "var", varset([
    closes Unit 4 Test 3 (4 marks, Level 2). SME-flagged for the
    specialist pass. */
 
-E("s8f-u4-cr-cellule-comparer", 4, ["SC8.10.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two taught structural differences and their jobs are named in two cued parts; the evaluate-the-claim framing adds nothing beyond the taught plant and animal cell comparison. Error framing.
+// LEVELBASIS: s8f-u4-cr-cellule-comparer=produce the taught plant and animal cell comparison (SC8.10.2)
+E("s8f-u4-cr-cellule-comparer", 4, ["SC8.10.2"], 2, "var", varset([
   function () {
     return textq("Un élève affirme qu'une cellule de feuille et une cellule de joue sont pareilles parce que ce sont toutes deux des cellules. Évalue cette affirmation : nomme deux différences structurales entre la cellule de feuille (végétale) et la cellule de joue (animale) (1 point), et relie chacune des deux différences au travail que la cellule accomplit (1 point). (2 points)",
       ["la cellule de feuille a des chloroplastes, la cellule de joue n'en a pas", "la cellule de feuille a une paroi cellulaire, la cellule de joue n'en a pas", "les chloroplastes font la photosynthèse, le travail de fabrication de nourriture de la feuille", "la paroi donne à la cellule végétale soutien et forme régulière"],
@@ -5986,7 +6134,9 @@ E("s8f-u4-cr-cellule-comparer", 4, ["SC8.10.2"], 3, "var", varset([
   }
 ]), ["Les deux cellules partagent les structures de base; cherche ce qu'une seule des deux possède.", "Une différence ne suffit pas : il faut la relier au travail de la cellule."]);
 
-E("s8f-u4-cr-niveaux-appliquer", 4, ["SC8.10.4", "SC8.10.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Five structures are arranged into the taught levels sequence and a cell's need is explained through the taught cooperation account; both parts are cued, across the rotating structure sets. Recognition test.
+// LEVELBASIS: s8f-u4-cr-niveaux-appliquer=apply the taught levels of organization account (SC8.10.4, SC8.10.5)
+E("s8f-u4-cr-niveaux-appliquer", 4, ["SC8.10.4", "SC8.10.5"], 2, "var", varset([
   function () {
     return textq("Voici cinq structures dans le désordre : système circulatoire, cellule du muscle cardiaque, humain, cœur, tissu cardiaque. (a) Range ces cinq structures selon les niveaux d'organisation, du plus petit au plus grand, en nommant le niveau de chacune. (2 points) (b) Une cellule du muscle cardiaque a besoin d'oxygène pour vivre. Explique comment ce besoin est satisfait grâce à la coopération de deux niveaux d'organisation au-dessus de la cellule, en utilisant les structures de la liste. (2 points) (4 points)",
       ["cellule du muscle cardiaque, tissu cardiaque, cœur, système circulatoire, humain", "les niveaux sont cellule, tissu, organe, système et organisme", "le cœur, un organe, pompe le sang", "le système circulatoire transporte l'oxygène jusqu'à la cellule"],
@@ -6152,7 +6302,9 @@ E("s8f-u4-systemes-facteurs", 4, ["SC8.10.6"], 2, "var", varset([
   }
 ]), ["Nomme le système sur lequel le facteur agit d'abord, avant de juger les autres.", "Efficacité veut dire : le système accomplit son travail mieux, moins bien, ou au prix d'un effort accru."]);
 
-E("s8f-u4-systemes-efficacite", 4, ["SC8.10.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The unit's taught interdependence chain is followed from a described system failure (intestine, heart, kidneys) to its whole-body effect; the options are that chain with one link flipped. Level 2 boundary.
+// LEVELBASIS: s8f-u4-systemes-efficacite=apply the taught whole body effects chain (SC8.10.6)
+E("s8f-u4-systemes-efficacite", 4, ["SC8.10.6"], 2, "var", varset([
   function () {
     return mcq("Après une maladie, le coeur d'une personne pompe le sang moins efficacement qu'avant : à chaque battement, il en envoie moins dans le corps. Quelle évaluation de l'effet sur l'ensemble du corps est la plus juste?",
       "Tout le corps en souffre : les muscles et le cerveau reçoivent moins d'oxygène et de nutriments par minute, donc la fatigue et l'essoufflement arrivent vite à l'effort, même si les poumons et les muscles eux-mêmes sont sains",
@@ -6207,4 +6359,4 @@ window.__BANK_BIMODAL={"s8f-u1-abiotic":"a","s8f-u1-abiotic-identify":"a","s8f-u
    the entry's level under the adopted criteria card, shown in
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
-window.__BANK_LEVELBASIS={};
+window.__BANK_LEVELBASIS={"s8f-u1-basin-process":"apply the taught basin forming process classification (SC8.1.5)","s8f-u1-climate-claim-judge":"recognize the taught currents and winds climate account (SC8.1.10)","s8f-u1-cr-bassin-versant":"apply the taught water cycle and runoff account to a watershed scenario (SC8.1.1, SC8.1.2)","s8f-u1-cr-coastal-climate":"produce the taught coastal climate moderation explanation (SC8.1.6)","s8f-u1-cr-decision":"present an aquaculture decision in the guide's frame (SC8.2.6)","s8f-u1-cr-deplacement-aire":"apply the taught tolerance range frame to a range shift (SC8.1.3, SC8.1.4)","s8f-u1-cr-design-salinity":"design a salinity investigation in the taught frame (SC8.3.1)","s8f-u1-cr-population":"apply the taught interpolation and extrapolation routine (SC8.3.9)","s8f-u1-cr-protect":"justify a chosen protection technology in the taught pattern (SC8.2.4)","s8f-u1-data-relationship":"read the taught temperature and oxygen trend from data (SC8.3.3)","s8f-u1-iceberg":"recognize the taught iceberg and Labrador Current account (SC8.1.6)","s8f-u1-process-evaluate":"recognize the taught representative sampling caution (SC8.3.8)","s8f-u1-productivity":"recognize the taught upwelling and productivity account (SC8.1.3)","s8f-u1-protection-choice":"recognize the guide's shoreline protection comparison conclusion (SC8.2.4)","s8f-u1-research-judge":"weigh research sources by the taught evidence principle (SC8.3.11)","s8f-u1-temp-oxygen":"recognize the guide's temperature and dissolved oxygen account (SC8.1.4)","s8f-u1-temp-population":"recognize the guide's temperature and population graph conclusion (SC8.3.9)","s8f-u1-wave-size":"apply the taught wave size factors to a comparison (SC8.1.7)","s8f-u2-average-density":"recognize the taught average density account (SC8.5.6)","s8f-u2-bargraph":"read viscosity data and apply the taught display rule (SC8.6.4)","s8f-u2-calc-area":"rearrange and apply the pressure relation (SC8.4.10)","s8f-u2-concentration":"recognize the taught concentration and viscosity particle account (SC8.4.2)","s8f-u2-cr-cleaning-claim":"evaluate a viscosity claim and apply the fair test frame (SC8.5.2)","s8f-u2-cr-design-viscosity":"design a viscosity test in the taught frame (SC8.6.5)","s8f-u2-cr-piggyback":"produce the taught buoyant force explanation (SC8.4.9)","s8f-u2-cr-raise-ship":"produce the taught buoyancy and average density explanation (SC8.4.6)","s8f-u2-cr-temp-situations":"apply the taught temperature and density relationship (SC8.4.5)","s8f-u2-cr-viscosite-experience":"carry out the taught viscosity comparison and particle explanation (SC8.4.1, SC8.4.2)","s8f-u2-discrepancy-density":"judge two given density explanations by taught checks (SC8.6.3)","s8f-u2-displacement-error":"recognize the taught displacement validity requirement (SC8.6.8)","s8f-u2-identify-substance":"compute density and match the density table (SC8.4.4)","s8f-u2-moon-suitcase":"recognize the guide's mass versus weight account (SC8.4.8)","s8f-u2-pfd":"recognize the guide's life jacket aging account (SC8.5.6)","s8f-u2-variables":"identify variable roles in a described experiment (SC8.6.5)","s8f-u2-winter-oil":"recognize the taught temperature and viscosity account (SC8.5.1)","s8f-u3-atmosphere":"recognize the taught atmosphere shielding account (SC8.8.4)","s8f-u3-cr-conclusion":"conclude from refraction data and check one value against the bending rule (SC8.9.5)","s8f-u3-cr-design-refraction":"design a refraction comparison in the taught frame (SC8.9.9)","s8f-u3-cr-diffuse":"produce the taught diffuse reflection account (SC8.7.3)","s8f-u3-cr-em":"produce a taught electromagnetic spectrum comparison (SC8.7.2)","s8f-u3-cr-fibre":"retell the taught fibre optics development story (SC8.8.5)","s8f-u3-cr-identify-medium":"identify a medium by matching its bending (SC8.9.12)","s8f-u3-cr-refraction":"produce the taught apparent depth explanation (SC8.7.4)","s8f-u3-cr-refraction-lumiere":"produce the taught refraction account for a beam entering water (SC8.7.4)","s8f-u3-definitions-figure":"identify the parts of a reflection diagram (SC8.9.2)","s8f-u3-dispersion":"recognize the taught dispersion account (SC8.7.1)","s8f-u3-effects":"recognize the taught radiation effects account (SC8.8.4)","s8f-u3-em-compare":"apply the taught spectrum pattern to a comparison (SC8.7.2)","s8f-u3-estimate-compare":"apply the taught bending pattern to two rays (SC8.9.10)","s8f-u3-evidence":"compare a prediction with lab evidence using the taught bending rule (SC8.9.5)","s8f-u3-lateral":"recall lateral inversion and its behaviour (SC8.7.3)","s8f-u3-lens-key-evidence":"apply the taught lens classification test to described evidence (SC8.9.13)","s8f-u3-predict-media":"apply the taught refraction index rule to the guide's named liquids (SC8.9.12)","s8f-u3-reflexion-conception":"recognize the law of reflection in mirror devices (SC8.7.3)","s8f-u3-reflexion-usage":"recognize the taught diffuse and specular reflection accounts (SC8.7.3)","s8f-u3-refraction-affirmation":"recognize the taught refraction accounts (SC8.7.4)","s8f-u3-refraction-nouveau":"recognize taught refraction explanations (SC8.7.4)","s8f-u4-animal-pattern":"explain the taught animal heart rate pattern from a graph (SC8.12.11, SC8.10.6)","s8f-u4-control-error":"recognize the taught confounding variable flaw (SC8.12.9)","s8f-u4-cr-artificial":"produce the taught organ assisting technology account (SC8.11.4)","s8f-u4-cr-cellule-comparer":"produce the taught plant and animal cell comparison (SC8.10.2)","s8f-u4-cr-decision":"weigh a funding choice on social and environmental considerations into a defended decision (SC8.11.7)","s8f-u4-cr-decision-personal":"decide on a device using the taught interdependence account (SC8.11.10)","s8f-u4-cr-design-rates":"design a rates experiment in the taught frame (SC8.12.6)","s8f-u4-cr-factors":"produce taught lifestyle factor effects on body systems (SC8.10.6)","s8f-u4-cr-interdependence":"produce the taught system interdependence account (SC8.10.7)","s8f-u4-cr-niveaux-appliquer":"apply the taught levels of organization account (SC8.10.4, SC8.10.5)","s8f-u4-cr-propose":"propose and defend a course of action on a body systems issue (SC8.11.8)","s8f-u4-dynamic":"recognize the taught dynamic nature of science account (SC8.11.1, SC8.11.2)","s8f-u4-eval-process":"recognize the taught process evaluation principle (SC8.12.5)","s8f-u4-interdependence-why":"recognize the taught system interdependence account (SC8.10.7)","s8f-u4-knowledge-tech2":"recognize the taught knowledge to technology account (SC8.11.5)","s8f-u4-needs-system":"recognize the taught nutrient delivery system pairing (SC8.10.5, SC8.10.7)","s8f-u4-recovery-figure":"read a recovery value from a graph (SC8.12.10, SC8.12.6)","s8f-u4-sedentary":"recognize the taught activity and system efficiency account (SC8.10.6)","s8f-u4-systemes-efficacite":"apply the taught whole body effects chain (SC8.10.6)"};

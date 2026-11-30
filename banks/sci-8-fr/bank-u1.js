@@ -1,3 +1,4 @@
+// CRMARKS: s8f-u1-cr-distribution-deplacement=3
 // CRMARKS: s8f-u1-cr-cycle-role=3
 // CRMARKS: s8f-u1-cr-glacier=3
 // CRMARKS: s8f-u1-cr-abiotic=3
@@ -12,6 +13,124 @@
 // CRMARKS: s8f-u1-cr-results-summary=3
 // CRMARKS: s8f-u1-cr-pond-data=3
 // CRMARKS: s8f-u1-cr-population=3
+// CRMARKS: s8f-u1-cr-bassin-versant=4
+// CRMARKS: s8f-u1-cr-deplacement-aire=4
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: s8f-u1-cycle-process=2
+// CRMARKS: s8f-u1-distribution=2
+// CRMARKS: s8f-u1-fresh-sources=2
+// CRMARKS: s8f-u1-ice-age=2
+// CRMARKS: s8f-u1-glacier-retreat=3
+// CRMARKS: s8f-u1-fresh-env=2
+// CRMARKS: s8f-u1-species-category=2
+// CRMARKS: s8f-u1-zones=2
+// CRMARKS: s8f-u1-productivity=3
+// CRMARKS: s8f-u1-upwelling=2
+// CRMARKS: s8f-u1-abiotic=2
+// CRMARKS: s8f-u1-temp-oxygen=3
+// CRMARKS: s8f-u1-profile-figure=2
+// CRMARKS: s8f-u1-basin-process=3
+// CRMARKS: s8f-u1-glaciation-role=3
+// CRMARKS: s8f-u1-profile-order=2
+// CRMARKS: s8f-u1-fog=3
+// CRMARKS: s8f-u1-nino-nina=2
+// CRMARKS: s8f-u1-iceberg=4
+// CRMARKS: s8f-u1-wave-energy=2
+// CRMARKS: s8f-u1-tides=2
+// CRMARKS: s8f-u1-tidal-range=2
+// CRMARKS: s8f-u1-wave-size=4
+// CRMARKS: s8f-u1-headland-energy=3
+// CRMARKS: s8f-u1-rock-resistance=2
+// CRMARKS: s8f-u1-landform-figure=2
+// CRMARKS: s8f-u1-landform-formation=3
+// CRMARKS: s8f-u1-erosion-deposition=2
+// CRMARKS: s8f-u1-climate-current-effect=3
+// CRMARKS: s8f-u1-climate-claim-judge=4
+// CRMARKS: s8f-u1-institutions=2
+// CRMARKS: s8f-u1-tech=2
+// CRMARKS: s8f-u1-sonar=2
+// CRMARKS: s8f-u1-tech-change=3
+// CRMARKS: s8f-u1-tech-improve=2
+// CRMARKS: s8f-u1-protection=2
+// CRMARKS: s8f-u1-protection-choice=3
+// CRMARKS: s8f-u1-invasive=3
+// CRMARKS: s8f-u1-aquaculture=3
+// CRMARKS: s8f-u1-sustain-aspects=2
+// CRMARKS: s8f-u1-lab-procedure=2
+// CRMARKS: s8f-u1-lab-extension=3
+// CRMARKS: s8f-u1-health-figure=2
+// CRMARKS: s8f-u1-abiotic-identify=2
+// CRMARKS: s8f-u1-abiotic-measure-choice=3
+// CRMARKS: s8f-u1-method-choice=3
+// CRMARKS: s8f-u1-threshold-judge=3
+// CRMARKS: s8f-u1-process-evaluate=4
+// CRMARKS: s8f-u1-pop-interpolate=2
+// CRMARKS: s8f-u1-pop-extrapolate=2
+// CRMARKS: s8f-u1-temp-population=4
+// CRMARKS: s8f-u1-tech-strength=3
+// CRMARKS: s8f-u1-research-landform=2
+// CRMARKS: s8f-u1-research-judge=4
+// CRMARKS: s8f-u1-climat-effets-glaciers=3
+// CRMARKS: s8f-u1-formation-glaciers=2
+// CRMARKS: s8f-u1-distribution-abiotique=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: s8f-u1-cycle-process=a
+// BIMODAL: s8f-u1-distribution=a
+// BIMODAL: s8f-u1-fresh-sources=a
+// BIMODAL: s8f-u1-ice-age=b
+// BIMODAL: s8f-u1-glacier-retreat=b
+// BIMODAL: s8f-u1-fresh-env=a
+// BIMODAL: s8f-u1-species-category=b
+// BIMODAL: s8f-u1-zones=a
+// BIMODAL: s8f-u1-productivity=b
+// BIMODAL: s8f-u1-upwelling=b
+// BIMODAL: s8f-u1-abiotic=a
+// BIMODAL: s8f-u1-temp-oxygen=b
+// BIMODAL: s8f-u1-profile-figure=a
+// BIMODAL: s8f-u1-basin-process=b
+// BIMODAL: s8f-u1-glaciation-role=b
+// BIMODAL: s8f-u1-profile-order=b
+// BIMODAL: s8f-u1-fog=b
+// BIMODAL: s8f-u1-nino-nina=a
+// BIMODAL: s8f-u1-iceberg=b
+// BIMODAL: s8f-u1-wave-energy=a
+// BIMODAL: s8f-u1-tides=a
+// BIMODAL: s8f-u1-tidal-range=a
+// BIMODAL: s8f-u1-wave-size=b
+// BIMODAL: s8f-u1-headland-energy=b
+// BIMODAL: s8f-u1-rock-resistance=b
+// BIMODAL: s8f-u1-landform-figure=a
+// BIMODAL: s8f-u1-landform-formation=b
+// BIMODAL: s8f-u1-erosion-deposition=a
+// BIMODAL: s8f-u1-climate-current-effect=b
+// BIMODAL: s8f-u1-climate-claim-judge=b
+// BIMODAL: s8f-u1-institutions=a
+// BIMODAL: s8f-u1-tech=a
+// BIMODAL: s8f-u1-sonar=b
+// BIMODAL: s8f-u1-tech-change=b
+// BIMODAL: s8f-u1-tech-improve=b
+// BIMODAL: s8f-u1-protection=a
+// BIMODAL: s8f-u1-protection-choice=b
+// BIMODAL: s8f-u1-invasive=b
+// BIMODAL: s8f-u1-aquaculture=b
+// BIMODAL: s8f-u1-sustain-aspects=b
+// BIMODAL: s8f-u1-lab-procedure=b
+// BIMODAL: s8f-u1-lab-extension=b
+// BIMODAL: s8f-u1-health-figure=a
+// BIMODAL: s8f-u1-abiotic-identify=a
+// BIMODAL: s8f-u1-abiotic-measure-choice=b
+// BIMODAL: s8f-u1-method-choice=b
+// BIMODAL: s8f-u1-threshold-judge=b
+// BIMODAL: s8f-u1-process-evaluate=b
+// BIMODAL: s8f-u1-pop-interpolate=a
+// BIMODAL: s8f-u1-pop-extrapolate=a
+// BIMODAL: s8f-u1-temp-population=b
+// BIMODAL: s8f-u1-tech-strength=b
+// BIMODAL: s8f-u1-research-landform=b
+// BIMODAL: s8f-u1-research-judge=b
+// BIMODAL: s8f-u1-climat-effets-glaciers=b
+// BIMODAL: s8f-u1-formation-glaciers=b
+// BIMODAL: s8f-u1-distribution-abiotique=a
 // Sciences 8, Unité 1 : Les réseaux hydrographiques sur la Terre
 // (SC8.1.1 à SC8.3.11), banque construite le Nov 16, 2026.
 // Existing tests and question banks were reviewed only to gauge the expected depth and range of treatment. All items in this bank were written new for this app.
@@ -182,7 +301,9 @@ E("s8f-u1-zones", 1, ["SC8.1.3"], 1, "var", varset([
   }
 ]), ["Pélagique veut dire l'eau libre; benthique veut dire le fond.", "Le domicile de la plie est le plancher lui-même."]);
 
-E("s8f-u1-productivity", 1, ["SC8.1.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught upwelling, nutrients and plankton account recognized among absolutist distractors; no analysis beyond recognizing that account is needed. Recognition test.
+// LEVELBASIS: s8f-u1-productivity=recognize the taught upwelling and productivity account (SC8.1.3)
+E("s8f-u1-productivity", 1, ["SC8.1.3"], 2, "var", varset([
   function () {
     return mcq("On étudie deux baies. La baie A reçoit une remontée régulière d'eaux froides profondes. La baie B n'a aucune remontée et peu d'éléments nutritifs atteignent ses eaux de surface. Les deux baies reçoivent un ensoleillement et des températures semblables. Quelle baie devrait abriter plus d'espèces, et pourquoi?",
       "La baie A, parce que l'eau remontée transporte des éléments nutritifs qui nourrissent le plancton, lequel soutient le reste du réseau alimentaire",
@@ -230,7 +351,9 @@ E("s8f-u1-cr-abiotic", 1, ["SC8.1.4"], 2, "var", varset([
   }
 ]), ["Traite les deux changements un à la fois : l'eau trouble, puis l'engrais.", "Chaque facteur agit par un mécanisme. Nomme le facteur, puis son mécanisme, puis l'effet sur les espèces."]);
 
-E("s8f-u1-temp-oxygen", 1, ["SC8.1.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the guide's own temperature and dissolved oxygen chain recognized among inverted and absolutist versions of it; the solution itself calls it the example chain. Recognition test.
+// LEVELBASIS: s8f-u1-temp-oxygen=recognize the guide's temperature and dissolved oxygen account (SC8.1.4)
+E("s8f-u1-temp-oxygen", 1, ["SC8.1.4"], 2, "var", varset([
   function () {
     return mcq("Les températures de l'océan dans une région de pêche augmentent sur plusieurs années. Selon la chaîne d'effets décrite, quelle suite est correcte?",
       "L'eau plus chaude contient moins d'oxygène dissous, donc les poissons se déplacent vers d'autres zones, et la pêche locale est touchée",
@@ -274,7 +397,9 @@ E("s8f-u1-profile-figure", 1, ["SC8.1.5"], 1, "var", varset([
   }
 ]), ["Pars du rivage vers le large : plateau, puis la descente abrupte, puis le plancher profond plat, puis la dorsale.", "Le talus est la partie abrupte du profil."]);
 
-E("s8f-u1-basin-process", 1, ["SC8.1.5"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught feature to process classification (glaciation and erosion, volcanism and plate tectonics, deposition) is applied to a described feature across the rotating variants; the classification itself is the unit's standard content. Level 2 boundary.
+// LEVELBASIS: s8f-u1-basin-process=apply the taught basin forming process classification (SC8.1.5)
+E("s8f-u1-basin-process", 1, ["SC8.1.5"], 2, "gen", function () {
   var cases = [
     { d: "une longue chaîne de montagnes sous-marine où la matière fondue s'élève, se refroidit et durcit en un nouveau plancher océanique", k: "L'action des volcans et la tectonique des plaques qui construisent un nouveau plancher à une dorsale médio-océanique", w: ["L'érosion qui use le bord extérieur du continent sur une longue période de temps", "La glaciation qui creuse un profond chenal de drainage dans les terres à mesure que la glace avance", "La formation de dépôts de sédiments qui se déposent lentement sur la plaine abyssale plate avec le temps"] },
     { d: "un profond réseau de vallées sur les terres qui transporte maintenant l'eau d'une rivière vers l'océan, creusé sur des milliers d'années par la glace en mouvement puis par l'eau qui s'écoule", k: "La glaciation et l'érosion qui façonnent un réseau de drainage continental", w: ["La tectonique des plaques qui soulève une dorsale médio-océanique au milieu du plancher océanique", "L'action des volcans qui forme un nouveau plancher océanique là où les plaques s'écartent", "La formation de dépôts qui construit le bord extérieur du plateau continental sur une longue période"] }
@@ -348,7 +473,9 @@ E("s8f-u1-nino-nina", 1, ["SC8.1.6"], 2, "gen", function () {
     {});
 }, ["Accroche-toi aux vents : des vents plus faibles vont avec le réchauffement, des vents plus forts avec le refroidissement.", "El Niño : les vents diminuent, l'océan se réchauffe. La Niña est l'inverse."]);
 
-E("s8f-u1-cr-coastal-climate", 1, ["SC8.1.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer is the canonical moderation explanation (water stores heat and releases it slowly, currents and winds carry the tempered air) produced in full; recognition in written form. Recognition test.
+// LEVELBASIS: s8f-u1-cr-coastal-climate=produce the taught coastal climate moderation explanation (SC8.1.6)
+E("s8f-u1-cr-coastal-climate", 1, ["SC8.1.6"], 2, "var", varset([
   function () {
     return textq("Une ville côtière et une ville de l'intérieur se trouvent à la même latitude. En janvier, la ville côtière affiche en moyenne moins 4 degrés Celsius tandis que la ville de l'intérieur affiche moins 14 degrés Celsius, et en juillet la ville côtière est la plus fraîche des deux. Explique le rôle de l'océan dans ce régime. (3 points)",
       ["l'océan emmagasine la chaleur parce que l'eau se réchauffe et se refroidit lentement", "la chaleur emmagasinée est libérée en hiver et l'océan reste frais en été", "les courants et les vents déplacent l'air tempéré au-dessus de la côte"],
@@ -357,7 +484,9 @@ E("s8f-u1-cr-coastal-climate", 1, ["SC8.1.6"], 3, "var", varset([
   }
 ]), ["Le régime fonctionne dans les deux sens : plus chaud en hiver, plus frais en été. Une seule propriété de l'eau explique les deux.", "Pense à l'océan comme un appareil de chauffage et de refroidissement très lent à côté de la ville."]);
 
-E("s8f-u1-iceberg", 1, ["SC8.1.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught Labrador Current correction recognized; the French variant adds why the correction matters for the viewing season, but the deciding content is still that one taught correction among distractors that fail on their face. Recognition test.
+// LEVELBASIS: s8f-u1-iceberg=recognize the taught iceberg and Labrador Current account (SC8.1.6)
+E("s8f-u1-iceberg", 1, ["SC8.1.6"], 2, "var", varset([
   function () {
     return mcq("Chaque printemps, les excursionnistes au large de St. John's annoncent l'observation des icebergs à mesure que les glaces dérivent vers le sud le long de la péninsule d'Avalon. Un élève affirme que le Gulf Stream amène les icebergs. Quelle correction est juste, et pourquoi compte-t-elle pour la saison des excursions?",
       "Le courant froid du Labrador transporte les icebergs vers le sud à partir du Groenland; cela compte parce que les icebergs arrivent à mesure que le courant les transporte le long de la côte au printemps",
@@ -451,7 +580,9 @@ E("s8f-u1-cr-tides", 1, ["SC8.1.7"], 2, "var", varset([
   }
 ]), ["Commence par ce qui cause les marées en général, puis compare les deux dispositions des trois corps.", "Même cause, deux géométries : alignés, ou à angle droit."]);
 
-E("s8f-u1-wave-size", 1, ["SC8.1.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The three taught wave factors (wind speed, duration, fetch) are applied to a three-storm comparison; the factor set itself is recalled whole. Level 2 boundary.
+// LEVELBASIS: s8f-u1-wave-size=apply the taught wave size factors to a comparison (SC8.1.7)
+E("s8f-u1-wave-size", 1, ["SC8.1.7"], 2, "var", varset([
   function () {
     return mcq("On compare trois tempêtes. Tempête 1 : un vent fort pendant deux heures sur une petite baie. Tempête 2 : le même vent pendant deux jours sur une petite baie. Tempête 3 : le même vent pendant deux jours sur un vaste océan. Quelle tempête produit les plus grandes vagues, et pourquoi?",
       "La tempête 3, parce que la taille des vagues augmente avec la vitesse du vent, avec la durée pendant laquelle le vent souffle, et avec la taille de la superficie d'eau qu'il traverse",
@@ -580,7 +711,9 @@ E("s8f-u1-climate-current-effect", 1, ["SC8.1.10"], 2, "var", varset([
   }
 ]), ["Un courant est de l'eau en mouvement qui transporte sa température avec elle. Que fait-il à l'air au-dessus?", "Les vents complètent le travail en transportant l'air tempéré vers les terres."]);
 
-E("s8f-u1-climate-claim-judge", 1, ["SC8.1.10"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Judged fresh (no English Level 3 counterpart). The student's absolutist claim is answered by recognizing the taught currents and winds account among partial and inverted versions of it; the error is the taught account's negation, so the framing does not raise the level. Recognition test.
+// LEVELBASIS: s8f-u1-climate-claim-judge=recognize the taught currents and winds climate account (SC8.1.10)
+E("s8f-u1-climate-claim-judge", 1, ["SC8.1.10"], 2, "var", varset([
   function () {
     return mcq("Un élève écrit : « Les climats régionaux sont déterminés seulement par la latitude. Les courants océaniques et les vents ne changent rien, parce que l'eau et l'air ne se mélangent jamais. » Quelle évaluation de cet énoncé est correcte?",
       "L'énoncé est faux : les courants transportent l'eau chaude et l'eau froide vers de nouvelles régions, les vents déplacent l'air tempéré par l'océan au-dessus des terres, et les deux ensemble modifient les climats régionaux",
@@ -694,7 +827,9 @@ E("s8f-u1-protection", 1, ["SC8.2.4"], 1, "gen", function () {
     {});
 }, ["Imagine où la structure se trouve : dans l'eau, le long du rivage, ou des racines vivantes dans le sol.", "Un brise-lames se tient au large et prend l'énergie de la vague en premier."]);
 
-E("s8f-u1-protection-choice", 1, ["SC8.2.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the conclusion of the guide's own comparison activity recognized: restoring the dune vegetation limits damage with the least ecosystem impact. Recognition test.
+// LEVELBASIS: s8f-u1-protection-choice=recognize the guide's shoreline protection comparison conclusion (SC8.2.4)
+E("s8f-u1-protection-choice", 1, ["SC8.2.4"], 2, "var", varset([
   function () {
     return mcq("Une ville doit protéger une plage qui est aussi une zone de nidification pour les oiseaux de rivage. Des ingénieurs comparent trois plans : un mur de protection en béton, un brise-lames en roche, et la restauration des herbes de dune qui couvraient autrefois la plage. Le conseil municipal demande quel plan semble le plus efficace pour limiter les dommages avec le moins d'impact sur l'écosystème présent. Quelle réponse est la mieux appuyée?",
       "Restaurer la végétation des dunes, parce que les racines vivantes retiennent le rivage et absorbent le lavage des vagues tout en laissant l'habitat en place",
@@ -706,7 +841,9 @@ E("s8f-u1-protection-choice", 1, ["SC8.2.4"], 3, "var", varset([
   }
 ]), ["La question a deux critères : limite-t-elle les dommages, et qu'est-ce qu'elle fait à l'écosystème qui est là?", "Un rivage vivant peut faire les deux travaux; un mur échange l'habitat contre la dureté."]);
 
-E("s8f-u1-cr-protect", 1, ["SC8.2.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The choice of technology is open, but the rubric credits the taught pattern (a named technology, how it limits damage, one drawback) and any technology justified in that pattern earns full marks; the mechanism for each choice is taught content. Recognition test.
+// LEVELBASIS: s8f-u1-cr-protect=justify a chosen protection technology in the taught pattern (SC8.2.4)
+E("s8f-u1-cr-protect", 1, ["SC8.2.4"], 2, "var", varset([
   function () {
     return textq("Une petite communauté côtière a un quai utilisé par les bateaux de pêche et un rivage bas en pente douce qui est inondé pendant les tempêtes d'hiver. Choisis une technologie de protection pour ce rivage et justifie ton choix : dis comment elle limite les dommages des vagues ou des marées, et nomme un inconvénient que la communauté devrait peser. (3 points)",
       ["une technologie nommée comme un brise-lames, un mur de protection, des rochers ou la végétation", "comment elle réduit l'énergie des vagues ou retient le rivage", "un inconvénient comme le coût, l'impact sur l'habitat ou l'entretien"],
@@ -776,7 +913,9 @@ E("s8f-u1-sustain-aspects", 1, ["SC8.2.6"], 1, "var", varset([
   }
 ]), ["Classe les deux conséquences : les emplois appartiennent à un aspect, les oiseaux de mer à un autre.", "Les trois aspects sont environnemental, économique, et social et culturel."]);
 
-E("s8f-u1-cr-decision", 1, ["SC8.2.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem hands over the decision frame expressly ('de la façon dont de telles décisions sont encadrées'), the effects weighed are the canonical aquaculture effects placed in their sustainability aspects, and the closing part is the taught point that science informs but values decide. Recognition test.
+// LEVELBASIS: s8f-u1-cr-decision=present an aquaculture decision in the guide's frame (SC8.2.6)
+E("s8f-u1-cr-decision", 1, ["SC8.2.6"], 2, "var", varset([
   function () {
     return textq("Une entreprise propose un nouveau développement d'aquaculture dans une baie qui soutient aussi une petite pêche côtière et une communauté qui valorise son mode de vie traditionnel. Présente la décision de la façon dont de telles décisions sont encadrées : donne un effet positif possible et un effet négatif possible, couvrant des aspects différents du développement durable, énonce ta recommandation, et explique pourquoi les connaissances scientifiques et technologiques à elles seules ne peuvent pas régler la question. (4 points)",
       ["un effet positif dans un aspect, comme les emplois économiques", "un effet négatif dans un autre aspect, comme l'environnemental ou le social et culturel", "une recommandation claire", "la science éclaire la décision, mais les valeurs et les compromis la décident"],
@@ -811,7 +950,9 @@ E("s8f-u1-lab-extension", 1, ["SC8.3.1"], 2, "var", varset([
   }
 ]), ["Transporte le résultat du laboratoire dehors : les mêmes deux eaux, maintenant une rivière qui rencontre l'océan.", "L'eau moins dense reste au-dessus, au laboratoire et dans l'estuaire."]);
 
-E("s8f-u1-cr-design-salinity", 1, ["SC8.3.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem lists every element of the taught investigation frame (question, changed variable, controls, what is observed, how the conclusion follows); the design is assembled from named parts. Design test.
+// LEVELBASIS: s8f-u1-cr-design-salinity=design a salinity investigation in the taught frame (SC8.3.1)
+E("s8f-u1-cr-design-salinity", 1, ["SC8.3.1"], 2, "var", varset([
   function () {
     return textq("Conçois une recherche pour vérifier comment la salinité influe sur la masse volumique de l'eau. Ton plan doit énoncer la question que tu vérifies, la variable que tu changeras, les variables que tu garderas les mêmes, ce que tu observeras ou mesureras, et comment tes observations te permettront de tirer une conclusion. (4 points)",
       ["une question vérifiable sur la salinité et la masse volumique", "la salinité changée pendant que le volume et la température restent les mêmes", "observer où chaque échantillon se dépose ou si un objet flotte plus haut", "une conclusion tirée de la comparaison des échantillons"],
@@ -857,7 +998,9 @@ E("s8f-u1-health-figure", 1, ["SC8.3.3"], 2, "var", varset([
   }
 ]), ["Compare chaque barre à la ligne de seuil en tirets, et non seulement les unes aux autres.", "La ligne en tirets est la norme : 5 mg/L."]);
 
-E("s8f-u1-data-relationship", 1, ["SC8.3.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Three data pairs are read and matched to the canonical inverse trend, which is the guide's own example chain; the reading is direct. Level 2 boundary.
+// LEVELBASIS: s8f-u1-data-relationship=read the taught temperature and oxygen trend from data (SC8.3.3)
+E("s8f-u1-data-relationship", 1, ["SC8.3.3"], 2, "var", varset([
   function () {
     return mcq("Une classe mesure un étang pendant l'été. En juin, l'eau est à 12 degrés Celsius et contient 9,5 mg/L d'oxygène dissous. En juillet, elle est à 18 degrés et contient 8,1 mg/L. En août, elle est à 24 degrés et contient 6,8 mg/L. Quel énoncé interprète correctement la tendance dans ces données?",
       "À mesure que la température de l'eau augmentait, l'oxygène dissous diminuait : l'eau plus chaude contient moins d'oxygène dissous",
@@ -1002,7 +1145,9 @@ E("s8f-u1-cr-pond-data", 1, ["SC8.3.8"], 2, "var", varset([
   }
 ]), ["Fais rapport facteur par facteur d'abord, puis combine-les dans l'image générale de l'étang.", "Deux facteurs échouent à leurs intervalles. La conclusion les relie."]);
 
-E("s8f-u1-process-evaluate", 1, ["SC8.3.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the unit's standard sampling caution recognized: one edge sample on one day cannot represent the whole pond, and a single low reading calls for repeats before concluding. Recognition test.
+// LEVELBASIS: s8f-u1-process-evaluate=recognize the taught representative sampling caution (SC8.3.8)
+E("s8f-u1-process-evaluate", 1, ["SC8.3.8"], 2, "var", varset([
   function () {
     return mcq("Un groupe a évalué sa recherche sur la santé de l'eau par la suite. Son plan avait été : un échantillon, prélevé au bord de l'étang un après-midi, testé une fois pour chaque facteur. Son rapport a conclu que l'étang entier était malsain parce que la lecture d'oxygène était basse. Quelle évaluation de son processus est la plus juste?",
       "Le processus était trop faible pour la conclusion : un seul échantillon du bord en un jour ne peut pas représenter l'étang entier, et une seule lecture basse aurait dû être vérifiée par des échantillons répétés avant de conclure",
@@ -1058,7 +1203,9 @@ E("s8f-u1-pop-extrapolate", 1, ["SC8.3.9"], 2, "var", varset([
   }
 ]), ["Trouve le pas annuel dans les données, puis fais un pas de plus de la même taille.", "L'extrapolation prolonge la tendance; elle ne répète pas la dernière valeur."]);
 
-E("s8f-u1-cr-population", 1, ["SC8.3.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Interpolate, extrapolate and state the assumption are the taught graph routine produced in three cued parts; nothing in the item requires a path the student must find. Negative test.
+// LEVELBASIS: s8f-u1-cr-population=apply the taught interpolation and extrapolation routine (SC8.3.9)
+E("s8f-u1-cr-population", 1, ["SC8.3.9"], 2, "var", varset([
   function () {
     var q = textq("Le graphique montre les décomptes d'une espèce marine dans une baie, pris tous les deux ans de 2018 à 2024. (a) Interpole : estime le décompte en 2021. (b) Extrapole : prévois le décompte en 2026 si la tendance continue. (c) Énonce l'hypothèse dont ta prévision dépend. (3 points)",
       ["2021 environ 130, entre 110 et 150", "2026 environ 230, en continuant l'augmentation d'environ 40 tous les deux ans", "la prévision suppose que les conditions et la tendance restent les mêmes"],
@@ -1069,7 +1216,9 @@ E("s8f-u1-cr-population", 1, ["SC8.3.9"], 3, "var", varset([
   }
 ]), ["La partie (a) lit entre les points; la partie (b) prolonge le motif; la partie (c) nomme ce qui pourrait le briser.", "Les pas de deux ans dans les décomptes sont ton guide pour les deux estimations."]);
 
-E("s8f-u1-temp-population", 1, ["SC8.3.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the guide's own graphs activity conclusion recognized (warming is a reasonable suggested cause through the oxygen mechanism; the graphs show a relation, not proof) among absolutist and reversed options. Recognition test.
+// LEVELBASIS: s8f-u1-temp-population=recognize the guide's temperature and population graph conclusion (SC8.3.9)
+E("s8f-u1-temp-population", 1, ["SC8.3.9"], 2, "var", varset([
   function () {
     return mcq("Une classe trace deux graphiques pour la même baie sur huit ans : la température moyenne de l'eau en été, qui augmente régulièrement, et la population d'une espèce de poisson d'eau froide, qui diminue régulièrement. Elle sait aussi que la pression de pêche est restée à peu près la même. Quelle suggestion convient le mieux à la démarche de mise en relation des graphiques?",
       "La hausse de température est une cause suggérée raisonnable du déclin, parce que l'eau plus chaude contient moins d'oxygène dissous, mais les graphiques à eux seuls montrent une relation, et non une preuve, et d'autres facteurs changeants devraient être vérifiés",
@@ -1121,7 +1270,9 @@ E("s8f-u1-research-landform", 1, ["SC8.3.11"], 1, "var", varset([
   }
 ]), ["Une crête faite de sable déposé ou de roche creusée? Le matériau donne la réponse.", "Le sable transporté le long du rivage doit aller quelque part quand l'eau ralentit."]);
 
-E("s8f-u1-research-judge", 1, ["SC8.3.11"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Judged fresh (no English Level 3 counterpart). The key is the taught source-weighing principle recognized: a twenty-year measured survey naming the depositing process outweighs a brochure's unmeasured assertion; the brochure fails on its face. Recognition test.
+// LEVELBASIS: s8f-u1-research-judge=weigh research sources by the taught evidence principle (SC8.3.11)
+E("s8f-u1-research-judge", 1, ["SC8.3.11"], 2, "var", varset([
   function () {
     return mcq("Deux sources décrivent la même plage. La source 1, un relevé côtier mesuré sur vingt ans, montre que la plage a gagné deux mètres de largeur et nomme les courants littoraux qui déposent le sable. La source 2, un dépliant touristique, dit que la plage « a toujours été exactement ainsi ». Un rapport doit expliquer pourquoi la plage grandit. Quelle utilisation des sources est la mieux justifiée?",
       "S'appuyer sur le relevé : ses mesures sur vingt ans montrent le changement et son explication par les dépôts nomme un processus qui correspond aux formes de relief de dépôts de la plage",
@@ -1139,3 +1290,165 @@ E("s8f-u1-research-judge", 1, ["SC8.3.11"], 3, "var", varset([
    des examens composés. */
 var NO_COMPOSE_U1 = { "s8f-u1-cr-design-salinity": true };
 BANK.forEach(function (e) { if (NO_COMPOSE_U1[e.id]) { e.noCompose = true; } });
+
+/* Ajouts de l'allongement (20 nov. 2026). */
+E("s8f-u1-climat-effets-glaciers", 1, ["SC8.1.2"], 2, "var", varset([
+  function () {
+    return mcq("Le climat d'une région côtière se refroidit pendant des milliers d'années et la neige d'hiver cesse de fondre entièrement l'été. Quel effet à long terme sur les glaciers s'ensuit?",
+      "Les glaciers avancent et s'épaississent, car il s'accumule plus de neige qu'il ne s'en perd par la fonte",
+      ["Les glaciers reculent très rapidement vers les sommets, car le froid intense empêche la neige fraîche de se transformer en glace compacte", "Les glaciers restent exactement les mêmes, car le climat n'a aucun effet sur leur bilan de masse", "Les glaciers de la région disparaissent complètement en une seule saison chaude, car la neige fraîche accumulée fait fondre toute la vieille glace sous elle"],
+      "Quand l'accumulation dépasse la fonte pendant des millénaires, le bilan est positif et le glacier avance. <b>Les glaciers avancent et s'épaississent</b>.", {});
+  },
+  function () {
+    return mcq("Des étés plus chauds font fondre les glaciers d'une chaîne de montagnes plus vite que les hivers ne les reconstruisent. Quel effet à long terme s'ensuit?",
+      "Les glaciers reculent et s'amincissent, et leurs eaux de fonte alimentent davantage les rivières en été",
+      ["Les glaciers avancent vers les vallées, car la fonte les rend plus légers et plus rapides", "Les glaciers deviennent nettement plus épais et avancent, car toute l'eau de fonte produite en été regèle toujours entièrement à leur surface pendant l'hiver", "Rien ne change du tout dans la vallée, car le niveau et le débit des rivières ne dépendent jamais, en aucune saison, de la fonte des glaciers de montagne"],
+      "Fonte supérieure à l'accumulation : le bilan est négatif, le glacier recule et les rivières reçoivent plus d'eau de fonte. <b>Les glaciers reculent et s'amincissent</b>.", {});
+  },
+  function () {
+    return mcq("À la fin de la dernière période glaciaire, le niveau de la mer était beaucoup plus bas qu'aujourd'hui. Quel lien unit ce fait aux glaciers?",
+      "Une énorme quantité d'eau était emprisonnée dans les glaciers continentaux au lieu d'être dans les océans",
+      ["Les glaciers continentaux flottaient directement sur les océans du monde et les empêchaient physiquement, par leur poids énorme, de monter plus haut qu'aujourd'hui", "L'eau des océans était beaucoup plus froide à cette époque, et l'eau froide occupe toujours un plus grand volume que la même quantité d'eau chaude", "Les glaciers buvaient l'eau de mer par leurs fissures et la gardaient quelques années seulement"],
+      "L'eau des glaciers continentaux vient des océans par le cycle de l'eau; quand elle est stockée en glace sur les continents, le niveau marin baisse. <b>Une énorme quantité d'eau était emprisonnée dans les glaciers continentaux</b>.", {});
+  },
+  function () {
+    return mcq("Un glacier de vallée laisse derrière lui, en reculant, une crête de roches et de gravier appelée moraine. Que révèle cette moraine aux scientifiques?",
+      "La position la plus avancée que le glacier a atteinte avant de commencer à reculer",
+      ["L'âge exact, calculé à l'année près par les scientifiques, auquel le glacier a commencé à se former dans le fond de cette vallée de montagne", "La température moyenne exacte de l'air au-dessus de la vallée pendant chacun des hivers de toute la période glaciaire ancienne", "La profondeur maximale de l'océan qui recouvrait autrefois toute la vallée"],
+      "Un glacier dépose ses débris à son front; la moraine marque donc son avancée maximale. <b>La position la plus avancée que le glacier a atteinte</b>.", {});
+  }
+]), ["Le bilan du glacier : neige ajoutée contre glace fondue. Quel côté gagne?", "Accumulation gagnante = avancée; fonte gagnante = recul."]);
+
+
+E("s8f-u1-formation-glaciers", 1, ["SC8.1.2"], 1, "var", varset([
+  function () {
+    return mcq("Comment un glacier commence-t-il à se former dans une vallée de montagne?",
+      "La neige s'accumule année après année sans fondre complètement, se compacte et se transforme graduellement en glace",
+      ["Un lac de montagne entier gèle d'un seul coup pendant un hiver exceptionnellement froid et devient immédiatement un glacier permanent de la vallée", "La pluie verglaçante des tempêtes forme chaque hiver une couche de glace très épaisse qui ne fond plus jamais par la suite, même pendant les étés chauds", "Le vent pousse la glace de mer dans la vallée, où elle s'empile saison après saison"],
+      "Il faut une accumulation nette de neige sur de nombreuses années, compactée en glace sous son propre poids. <b>La neige s'accumule année après année et se transforme graduellement en glace</b>.", {});
+  },
+  function () {
+    return mcq("Qu'est-ce qui fait avancer lentement un glacier de vallée vers le bas de la pente?",
+      "Son propre poids : la gravité fait s'écouler la masse de glace très lentement, comme un fluide épais",
+      ["Le vent froid qui souffle constamment du sommet de la montagne vers le bas de la vallée et pousse lentement toute la masse de glace devant lui", "Les rivières souterraines cachées sous la montagne qui soulèvent le glacier entier et le font glisser rapidement sur une couche d'eau chaque printemps", "La dilatation de la glace en été, qui pousse le front du glacier un peu plus loin chaque année"],
+      "Un glacier s'écoule sous son propre poids, par déformation interne et glissement à la base. <b>Son propre poids : la gravité fait s'écouler la masse de glace très lentement</b>.", {});
+  },
+  function () {
+    return mcq("Pourquoi trouve-t-on des glaciers seulement dans certaines régions du monde?",
+      "Parce qu'il faut un climat où la neige accumulée en hiver dépasse la fonte de l'été, année après année",
+      ["Parce que les glaciers ne peuvent se former que sur les continents et dans les régions qui ont déjà porté des glaciers pendant les périodes glaciaires anciennes", "Parce que les glaciers exigent absolument un océan voisin immédiat pour fournir, par ses vagues gelées, toute la glace épaisse dont ils sont entièrement faits", "Parce que la glace ne peut exister que dans les régions où il ne fait jamais au-dessus de zéro"],
+      "La condition est un bilan positif durable : plus de neige accumulée que de fonte. <b>Parce qu'il faut un climat où la neige accumulée dépasse la fonte, année après année</b>.", {});
+  }
+]), ["Un glacier se construit sur de nombreuses années, pas en un hiver.", "La neige qui survit à l'été est enfouie et comprimée en glace."]);
+
+
+E("s8f-u1-distribution-abiotique", 1, ["SC8.1.4"], 2, "var", varset([
+  function () {
+    return mcq("Les caribous d'une région se trouvent presque uniquement dans les plaines ouvertes où poussent les lichens, et presque jamais dans la forêt dense voisine. Quel facteur explique le mieux cette distribution?",
+      "Un facteur abiotique indirect : la lumière et le vent des plaines ouvertes permettent aux lichens, leur nourriture, de pousser là",
+      ["Le hasard seul et rien d'autre : les caribous de la région choisissent entièrement au hasard l'endroit où ils vivent, et ce choix change à chaque saison de l'année", "La température de l'air, pourtant exactement identique dans les plaines ouvertes et dans la forêt dense voisine, qui attirerait les caribous vers les plaines par préférence", "La présence de prédateurs dans les plaines, qui y attirent les caribous en grand nombre"],
+      "La distribution suit celle de la ressource, elle-même fixée par les conditions abiotiques du milieu ouvert. <b>Un facteur abiotique indirect : la lumière et le vent des plaines permettent aux lichens de pousser là</b>.", {});
+  },
+  function () {
+    return mcq("Les grenouilles d'un secteur vivent près des étangs peu profonds et sont absentes des collines sèches à quelques kilomètres. Quel facteur explique le mieux cette distribution?",
+      "Un facteur abiotique : l'eau stagnante des étangs, nécessaire à la reproduction et à la survie des grenouilles",
+      ["Un facteur biotique seulement : les autres grenouilles de la population ont collectivement décidé, cette année, de rester près des étangs peu profonds du secteur", "Le hasard pur : les grenouilles du secteur pourraient vivre exactement aussi bien sur les collines sèches et rocheuses, sans qu'aucun changement soit nécessaire pour elles", "La couleur du sol des collines, qui empêche les grenouilles de s'y camoufler contre les prédateurs"],
+      "Sans eau pour pondre et garder la peau humide, les grenouilles ne peuvent pas vivre sur les collines sèches. <b>Un facteur abiotique : l'eau stagnante des étangs</b>.", {});
+  },
+  function () {
+    return mcq("Sur une montagne, les épinettes poussent jusqu'à une certaine altitude, au-delà de laquelle on ne trouve que des plantes basses et rabougries. Quel facteur explique le mieux cette limite?",
+      "Des facteurs abiotiques liés à l'altitude : le froid, le vent et une saison de croissance de plus en plus courte",
+      ["Un facteur biotique direct : les petites plantes basses du sommet empêchent activement et délibérément les jeunes épinettes de pousser plus haut que la limite actuelle", "Le simple hasard de la dispersion naturelle des graines d'épinette, qui ne sont tout simplement jamais parvenues jusqu'au sommet de la montagne depuis des siècles", "La composition du sol du sommet, identique à celle du bas, qui rebute les racines des épinettes"],
+      "En altitude, le froid et le vent raccourcissent la saison de croissance au point où les arbres ne peuvent plus s'établir. <b>Des facteurs abiotiques liés à l'altitude : le froid, le vent et une courte saison de croissance</b>.", {});
+  },
+  function () {
+    return mcq("Les huîtres vivent dans les parties d'un estuaire où l'eau est saumâtre, mais pas dans la rivière d'eau douce en amont ni en pleine mer. Quel facteur explique le mieux cette distribution?",
+      "Un facteur abiotique : la concentration de sel, que les huîtres ne tolèrent que dans une certaine plage",
+      ["Un facteur biotique direct : les poissons prédateurs de l'estuaire gardent activement les huîtres regroupées dans la zone d'eau saumâtre du milieu de l'estuaire", "Le simple hasard des courants de marée, qui dépose les jeunes huîtres complètement au hasard le long de tout l'estuaire, d'une extrémité à l'autre, chaque année", "La profondeur de l'eau, identique partout dans l'estuaire, qui convient aux huîtres à cet endroit"],
+      "Chaque espèce tolère une plage de salinité; les huîtres ne vivent que là où la concentration de sel convient. <b>Un facteur abiotique : la concentration de sel</b>.", {});
+  }
+]), ["Cherche le facteur non vivant qui diffère entre les deux milieux.", "La distribution de l'organisme suit le facteur dont il a besoin."]);
+
+
+E("s8f-u1-cr-distribution-deplacement", 1, ["SC8.1.4"], 2, "var", varset([
+  function () {
+    return textq("Après dix étés plus chauds que la moyenne, les truites d'un lac ont presque disparu des baies peu profondes et se trouvent maintenant surtout près des arrivées d'eau froide au fond du lac. Explique ce déplacement de distribution : nomme le facteur abiotique en cause, explique pourquoi les truites ont quitté les baies, et prédis ce qui arrivera si le réchauffement continue. (3 points)",
+      ["Le facteur abiotique est la température de l'eau des baies peu profondes."],
+      "Points de notation (3) : 1 point pour nommer le facteur abiotique (la température de l'eau, qui monte dans les baies peu profondes). 1 point pour expliquer le départ (l'eau plus chaude dépasse la plage de tolérance des truites et contient moins d'oxygène dissous; elles se déplacent vers l'eau froide qui leur convient). 1 point pour une prédiction raisonnée (si le réchauffement continue, l'habitat convenable rétrécit encore; la population diminue ou disparaît du lac si l'eau froide vient à manquer). Réponse modèle : Les baies peu profondes se réchauffent au-delà de ce que les truites tolèrent, donc elles se réfugient près des arrivées d'eau froide. <b>Si le réchauffement continue, il restera de moins en moins d'habitat froid et la population de truites du lac déclinera</b>.", {});
+  },
+  function () {
+    return textq("Un marais côtier reçoit de moins en moins d'eau douce parce qu'une rivière a été détournée, et son eau devient chaque année plus salée. Les quenouilles, plantes d'eau douce, meurent le long des bords et des herbes tolérant le sel les remplacent. Explique ce changement de distribution : nomme le facteur abiotique en cause, explique pourquoi les quenouilles disparaissent, et prédis la suite si le détournement continue. (3 points)",
+      ["Le facteur abiotique est la concentration de sel (la salinité) de l'eau du marais."],
+      "Points de notation (3) : 1 point pour nommer le facteur abiotique (la salinité croissante de l'eau). 1 point pour expliquer la disparition (les quenouilles sont adaptées à l'eau douce; l'eau plus salée dépasse leur tolérance et elles meurent, tandis que les plantes tolérant le sel prennent la place). 1 point pour une prédiction raisonnée (le marais deviendra un marais salé; les espèces d'eau douce continueront de reculer et la communauté changera entièrement si le détournement persiste). Réponse modèle : Privé d'eau douce, le marais devient trop salé pour les quenouilles, qui meurent; les herbes tolérant le sel, déjà adaptées, les remplacent. <b>Si le détournement continue, tout le marais deviendra un milieu salé et sa communauté d'eau douce disparaîtra</b>.", {});
+  },
+  function () {
+    return textq("Les hivers d'une région deviennent plus doux et presque sans neige pendant plusieurs années. Des insectes ravageurs qui mouraient autrefois chaque hiver survivent maintenant et apparaissent chaque printemps en plus grand nombre dans les forêts. Explique ce changement de distribution et d'abondance : nomme le facteur abiotique en cause, explique pourquoi les insectes survivent maintenant, et prédis un effet sur la forêt. (3 points)",
+      ["Le facteur abiotique est la température hivernale, devenue plus douce."],
+      "Points de notation (3) : 1 point pour nommer le facteur abiotique (la température hivernale plus douce, avec moins de gelées mortelles). 1 point pour expliquer la survie (le froid hivernal tuait la plupart des insectes; sans ce facteur limitant, beaucoup plus survivent jusqu'au printemps et se reproduisent). 1 point pour un effet prédit raisonnable (défoliation accrue, arbres affaiblis ou tués, effets sur les oiseaux et les autres espèces qui dépendent de la forêt). Réponse modèle : Le froid de l'hiver était le facteur qui limitait ces insectes; des hivers doux les laissent survivre en grand nombre. <b>La forêt subira des attaques plus fortes chaque année, et des arbres affaiblis ou tués changeront l'habitat d'autres espèces</b>.", {});
+  }
+]), ["Nomme d'abord le facteur abiotique, puis suis la chaîne de cause à effet.", "Termine par une prédiction qui prolonge le même changement."]);
+
+/* CR denomination tranche additions (Nov 20, 2026): written
+   entries closing the exact CR denomination gaps named in
+   CR-Denomination-Gap-2026-11-20.md: s8f-u1-cr-bassin-versant
+   closes Unit 1 Test 1 (4 marks, Level 3); s8f-u1-cr-deplacement-aire
+   closes Unit 1 Test 3 (4 marks, Level 3). SME-flagged for the
+   specialist pass. */
+
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Part (a) traces the canonical water cycle chain in the stem's named order, and part (b)'s prediction is the taught infiltration, runoff and stored-reserve account applied to the rotated scenario (glacier retreat, drought then intense storms, clear-cut slope); both accounts are the unit's standard content. The French part (b) asks for a justified prediction where the English watershed item asked for the runoff account, but the demand is the same. Negative test.
+// LEVELBASIS: s8f-u1-cr-bassin-versant=apply the taught water cycle and runoff account to a watershed scenario (SC8.1.1, SC8.1.2)
+E("s8f-u1-cr-bassin-versant", 1, ["SC8.1.1", "SC8.1.2"], 2, "var", varset([
+  function () {
+    return textq("Une ville tire son eau potable d'un réservoir alimenté par une rivière de montagne. (a) Décris le trajet de l'eau dans le cycle de l'eau jusqu'au réservoir, en nommant les processus dans l'ordre. (2 points) (b) Les hivers de la région deviennent plus chauds : la pluie remplace une partie de la neige et le manteau neigeux des montagnes diminue. Prédis l'effet de ce changement sur l'approvisionnement en eau de la ville et justifie ta prédiction à l'aide du cycle de l'eau. (2 points) (4 points)",
+      ["évaporation, condensation, puis précipitations sur le bassin versant", "le ruissellement alimente la rivière et le réservoir", "le manteau neigeux est une réserve qui libère l'eau lentement à la fonte", "moins de neige veut dire un réservoir plus bas et moins fiable en été"],
+      "<b>Réponse modèle :</b> (a) L'énergie du Soleil fait évaporer l'eau des océans, des lacs et des sols. La vapeur d'eau se refroidit et se condense en nuages, puis retombe en précipitations sur le bassin versant de la rivière. Une partie de cette eau ruisselle dans la rivière et remplit le réservoir, et une partie s'infiltre dans le sol vers les eaux souterraines. (b) Le manteau neigeux est une réserve d'eau : il emmagasine les précipitations de l'hiver et les libère lentement pendant la fonte du printemps. Avec des hivers plus chauds, plus d'eau arrive en pluie, qui ruisselle rapidement, souvent sur un sol gelé, au lieu d'être emmagasinée, et la fonte printanière qui alimentait le réservoir diminue. Le réservoir atteint donc des niveaux plus bas à la fin de l'été et l'approvisionnement de la ville devient moins fiable.<br><br><b>Points d'attribution :</b> 1 point pour les processus nommés dans l'ordre (évaporation, condensation, précipitations). 1 point pour l'arrivée de l'eau au réservoir par le ruissellement du bassin versant (l'infiltration vers les eaux souterraines est aussi acceptée). 1 point pour la prédiction (un réservoir plus bas ou un approvisionnement moins fiable en été). 1 point pour la justification (le manteau neigeux emmagasinait l'eau et la libérait lentement, tandis que la pluie ruisselle rapidement).",
+      {});
+  },
+  function () {
+    return textq("Une ville de montagne tire son eau potable d'un réservoir rempli par une rivière qu'alimente un glacier. (a) Décris le trajet de l'eau dans le cycle de l'eau jusqu'au réservoir, en nommant les processus dans l'ordre. (2 points) (b) Le glacier qui alimente la rivière recule régulièrement depuis des années et devient de plus en plus petit. Prédis l'effet de ce recul sur l'approvisionnement en eau de la ville et justifie ta prédiction à l'aide du cycle de l'eau. (2 points) (4 points)",
+      ["évaporation, condensation, puis précipitations, dont la neige qui nourrit le glacier", "l'eau de fonte du glacier alimente la rivière et le réservoir", "un glacier est une réserve d'eau douce emmagasinée sous forme de glace", "un glacier plus petit donne moins d'eau de fonte en fin d'été"],
+      "<b>Réponse modèle :</b> (a) L'énergie du Soleil fait évaporer l'eau des océans, des lacs et des sols. La vapeur d'eau se refroidit et se condense en nuages, puis retombe en précipitations sur le bassin versant. Une partie tombe en neige et s'accumule dans le glacier; quand la glace fond, l'eau de fonte ruisselle dans la rivière et remplit le réservoir. (b) Un glacier est une réserve d'eau douce emmagasinée sous forme de glace, et sa fonte alimente la rivière pendant tout l'été. Pendant que le glacier recule, la fonte peut rester forte un certain temps, mais à mesure que le glacier rapetisse, il reste de moins en moins de glace à fondre. Le débit de la rivière en fin d'été baisse donc, le réservoir se remplit moins bien pendant la saison sèche et l'approvisionnement de la ville devient moins fiable.<br><br><b>Points d'attribution :</b> 1 point pour les processus nommés dans l'ordre (évaporation, condensation, précipitations). 1 point pour l'arrivée de l'eau au réservoir par l'eau de fonte et le ruissellement dans la rivière. 1 point pour la prédiction (moins d'eau de fonte en fin d'été et un approvisionnement moins fiable). 1 point pour la justification (le glacier est une réserve emmagasinée dont la taille diminue).",
+      {});
+  },
+  function () {
+    return textq("Une petite ville tire son eau potable de puits forés dans les eaux souterraines. (a) Décris le trajet de l'eau dans le cycle de l'eau jusqu'aux puits, en nommant les processus dans l'ordre. (2 points) (b) La région connaît une longue sécheresse, suivie de quelques tempêtes très intenses qui déversent beaucoup de pluie en peu de temps. Prédis l'effet de cette suite d'événements sur l'approvisionnement en eau de la ville et justifie ta prédiction à l'aide du cycle de l'eau. (2 points) (4 points)",
+      ["évaporation, condensation, puis précipitations", "les précipitations s'infiltrent dans le sol et rechargent les eaux souterraines que les puits puisent", "la sécheresse abaisse la nappe d'eau souterraine", "pendant les tempêtes intenses, l'eau ruisselle au lieu de s'infiltrer, donc la recharge reste faible"],
+      "<b>Réponse modèle :</b> (a) L'énergie du Soleil fait évaporer l'eau des océans, des lacs et des sols. La vapeur d'eau se refroidit et se condense en nuages, puis retombe en précipitations sur la région. Une partie de cette eau s'infiltre lentement dans le sol et recharge les eaux souterraines, que les puits de la ville puisent. (b) Pendant la longue sécheresse, presque aucune précipitation ne recharge les eaux souterraines pendant que les puits continuent de pomper, donc la nappe baisse et les puits donnent de moins en moins d'eau. Les tempêtes intenses ne réparent pas le manque : la pluie arrive si vite, sur un sol sec et dur, que la plus grande partie ruisselle vers les ruisseaux au lieu de s'infiltrer. La recharge reste donc faible malgré de grosses pluies, et la ville risque de manquer d'eau.<br><br><b>Points d'attribution :</b> 1 point pour les processus nommés dans l'ordre (évaporation, condensation, précipitations). 1 point pour l'infiltration des précipitations qui recharge les eaux souterraines puisées par les puits. 1 point pour la prédiction (la nappe baisse et les puits donnent moins d'eau, même après les tempêtes). 1 point pour la justification (pendant une tempête intense, l'eau ruisselle sur le sol sec au lieu de s'infiltrer, donc la recharge est faible).",
+      {});
+  },
+  function () {
+    return textq("Une ville tire son eau potable d'un réservoir situé sous une colline boisée qui fait partie de son bassin versant. (a) Décris le trajet de l'eau dans le cycle de l'eau jusqu'au réservoir, en nommant les processus dans l'ordre. (2 points) (b) Une entreprise coupe presque tous les arbres de la colline au-dessus du réservoir. Prédis l'effet de cette coupe sur l'approvisionnement en eau de la ville et justifie ta prédiction à l'aide du cycle de l'eau. (2 points) (4 points)",
+      ["évaporation, condensation, puis précipitations sur le bassin versant", "le ruissellement et les cours d'eau alimentent le réservoir", "la forêt ralentissait le ruissellement et le sol forestier absorbait et filtrait l'eau", "sans forêt, ruissellement rapide, érosion et eau trouble dans le réservoir"],
+      "<b>Réponse modèle :</b> (a) L'énergie du Soleil fait évaporer l'eau des océans, des lacs et des sols. La vapeur d'eau se refroidit et se condense en nuages, puis retombe en précipitations sur le bassin versant. Une partie ruisselle dans les cours d'eau qui remplissent le réservoir, et une partie s'infiltre dans le sol vers les eaux souterraines. (b) La forêt ralentissait le trajet de l'eau : les arbres interceptaient la pluie, et les racines et le sol forestier absorbaient l'eau, la filtraient et la libéraient lentement. Après la coupe, la pluie frappe un sol nu et ruisselle rapidement, ce qui produit des crues soudaines suivies de débits faibles, entraîne de la terre par érosion et rend l'eau du réservoir trouble et chargée de sédiments. Le réservoir s'envase peu à peu, et l'approvisionnement de la ville devient moins fiable en quantité comme en qualité.<br><br><b>Points d'attribution :</b> 1 point pour les processus nommés dans l'ordre (évaporation, condensation, précipitations). 1 point pour l'arrivée de l'eau au réservoir par le ruissellement du bassin versant (l'infiltration vers les eaux souterraines est aussi acceptée). 1 point pour la prédiction (des débits moins réguliers et une eau de moins bonne qualité, ou un réservoir qui s'envase). 1 point pour la justification (la forêt ralentissait le ruissellement et le sol absorbait et filtrait l'eau; sans elle, l'eau ruisselle vite et entraîne des sédiments).",
+      {});
+  }
+]), ["Pour la partie (a), pars de l'évaporation et suis l'eau jusqu'au réservoir ou aux puits, sans sauter d'étape.", "Pour la partie (b), demande-toi ce que le changement retire ou modifie dans le cycle, puis suis la conséquence jusqu'à l'approvisionnement."]);
+
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught tolerance range frame is applied in three cued parts across rotated scenarios; part (c) accepts any plausible knock-on effect but carries 1 mark inside a taught-frame item. Level 2 boundary.
+// LEVELBASIS: s8f-u1-cr-deplacement-aire=apply the taught tolerance range frame to a range shift (SC8.1.3, SC8.1.4)
+E("s8f-u1-cr-deplacement-aire", 1, ["SC8.1.3", "SC8.1.4"], 2, "var", varset([
+  function () {
+    return textq("Des pêcheurs remarquent qu'une espèce de poisson qu'ils capturaient autrefois près de la surface se capture maintenant surtout dans les eaux profondes, à mesure que les étés réchauffent les eaux de surface de leur zone de pêche. (a) Nomme le facteur abiotique en cause et la limite qu'il impose à ce poisson. (1 point) (b) Explique le déplacement observé. (2 points) (c) Prédis un effet en cascade de ce déplacement sur une autre espèce ou sur la productivité de la zone. (1 point) (4 points)",
+      ["le facteur abiotique est la température de l'eau de surface", "la limite est la plage de tolérance thermique du poisson, et l'eau chaude contient moins d'oxygène dissous", "le poisson se déplace vers l'eau profonde, plus froide et mieux oxygénée", "les oiseaux marins qui se nourrissaient de ce poisson près de la surface trouvent moins de nourriture"],
+      "<b>Réponse modèle :</b> (a) Le facteur abiotique est la température de l'eau. La limite qu'elle impose est la plage de tolérance thermique du poisson : chaque espèce ne peut vivre que dans une certaine gamme de températures. (b) À mesure que les étés réchauffent les eaux de surface, celles-ci dépassent la température que ce poisson tolère, et l'eau chaude contient en plus moins d'oxygène dissous. Le poisson se déplace donc vers les eaux profondes, qui restent plus froides et mieux oxygénées, et sa distribution se déplace avec lui. (c) Les oiseaux marins et les autres prédateurs qui se nourrissaient de ce poisson près de la surface trouvent maintenant beaucoup moins de proies à leur portée, ce qui peut réduire leur alimentation et leur reproduction dans la zone.<br><br><b>Points d'attribution :</b> 1 point pour le facteur abiotique nommé (la température de l'eau) avec la limite qu'il impose (la plage de tolérance du poisson). 1 point pour l'explication du départ (l'eau de surface réchauffée dépasse ce que le poisson tolère). 1 point pour l'explication complétée (l'eau profonde est plus froide et contient plus d'oxygène dissous, donc le poisson s'y réfugie). 1 point pour un effet en cascade raisonnable sur une autre espèce ou sur la productivité.",
+      {});
+  },
+  function () {
+    return textq("Des arbustes bas, autrefois absents d'une plaine de toundra, s'y établissent maintenant et s'étendent un peu plus chaque année, à mesure que les étés de la région deviennent plus longs et plus chauds. (a) Nomme le facteur abiotique en cause et la limite qu'il imposait aux arbustes. (1 point) (b) Explique l'expansion observée. (2 points) (c) Prédis un effet en cascade de cette expansion sur une autre espèce ou sur la productivité de la plaine. (1 point) (4 points)",
+      ["le facteur abiotique est la température, par la durée de la saison de croissance", "la limite était un été trop court et trop froid pour que les arbustes croissent et produisent des graines", "des étés plus longs laissent les arbustes compléter leur croissance et se reproduire chaque année", "les arbustes ombragent les lichens, nourriture hivernale du caribou, qui déclinent"],
+      "<b>Réponse modèle :</b> (a) Le facteur abiotique est la température, qui agit ici par la durée de la saison de croissance. La limite qu'elle imposait était un été trop court et trop froid : les arbustes ne pouvaient ni croître assez ni produire des graines avant le retour du froid. (b) Avec des étés plus longs et plus chauds, les arbustes ont maintenant le temps de compléter leur croissance, de produire des graines et de survivre d'une année à l'autre. Chaque année, de nouveaux arbustes s'établissent un peu plus loin, et leur distribution s'étend sur la plaine. (c) Les arbustes ombragent le sol et concurrencent les lichens de la toundra. Si les lichens déclinent, les caribous perdent une partie de leur nourriture d'hiver, ce qui peut réduire leur état et leur nombre dans la région.<br><br><b>Points d'attribution :</b> 1 point pour le facteur abiotique nommé (la température ou la durée de la saison de croissance) avec la limite qu'il imposait (un été trop court et trop froid). 1 point pour l'explication de l'expansion (les arbustes peuvent maintenant compléter leur croissance pendant l'été). 1 point pour l'explication complétée (ils produisent des graines et survivent, donc la distribution s'étend année après année). 1 point pour un effet en cascade raisonnable sur une autre espèce ou sur la productivité.",
+      {});
+  },
+  function () {
+    return textq("À la suite de pluies abondantes répétées, le débit de la rivière qui se jette dans un estuaire augmente, et l'eau de l'estuaire reste moins salée que d'habitude pendant de longues périodes. Un banc de mollusques autrefois abondant près de l'embouchure recule peu à peu vers la mer, où l'eau reste plus salée. (a) Nomme le facteur abiotique en cause et la limite qu'il impose à ces mollusques. (1 point) (b) Explique le déplacement observé. (2 points) (c) Prédis un effet en cascade de ce déplacement sur une autre espèce ou sur la productivité de l'estuaire. (1 point) (4 points)",
+      ["le facteur abiotique est la salinité de l'eau", "la limite est la salinité minimale que ces mollusques tolèrent", "l'eau devenue moins salée près de l'embouchure dépasse leur tolérance et ils n'y survivent plus", "les oiseaux qui se nourrissaient de ces mollusques perdent une source de nourriture"],
+      "<b>Réponse modèle :</b> (a) Le facteur abiotique est la salinité de l'eau. La limite qu'elle impose est la gamme de salinité que ces mollusques tolèrent : ils sont adaptés à une eau assez salée. (b) Le débit accru de la rivière dilue l'eau de l'estuaire près de l'embouchure, qui devient moins salée que la limite que les mollusques tolèrent. Ils y meurent ou cessent de s'y établir, tandis qu'ils survivent là où l'eau reste assez salée, plus près de la mer. Le banc semble donc reculer vers la mer. (c) Les oiseaux limicoles et les canards qui se nourrissaient de ces mollusques près de l'embouchure perdent une source de nourriture importante et doivent chercher leur nourriture ailleurs, ce qui peut réduire le nombre d'oiseaux que l'estuaire nourrit.<br><br><b>Points d'attribution :</b> 1 point pour le facteur abiotique nommé (la salinité) avec la limite qu'il impose (la gamme de salinité tolérée). 1 point pour l'explication du départ (l'eau moins salée près de l'embouchure dépasse la tolérance des mollusques). 1 point pour l'explication complétée (les mollusques ne persistent que là où l'eau reste assez salée, donc le banc recule vers la mer). 1 point pour un effet en cascade raisonnable sur une autre espèce ou sur la productivité.",
+      {});
+  },
+  function () {
+    return textq("Un insecte ravageur des forêts, autrefois limité aux régions plus au sud, apparaît maintenant dans des forêts plus au nord. Les étés de ces régions sont devenus plus longs et plus chauds, et l'insecte peut maintenant y compléter deux générations par année au lieu d'une seule. (a) Nomme le facteur abiotique en cause et la limite qu'il imposait à cet insecte. (1 point) (b) Explique l'expansion observée. (2 points) (c) Prédis un effet en cascade de cette expansion sur une autre espèce ou sur la productivité de la forêt. (1 point) (4 points)",
+      ["le facteur abiotique est la température, par la chaleur et la longueur de l'été", "la limite était un été trop court et trop frais pour compléter plus d'une génération", "deux générations par année font augmenter la population beaucoup plus vite et laissent l'insecte s'établir au nord", "la défoliation répétée affaiblit les arbres et touche les espèces qui en dépendent"],
+      "<b>Réponse modèle :</b> (a) Le facteur abiotique est la température, qui agit ici par la chaleur accumulée pendant l'été. La limite qu'elle imposait était un été trop court et trop frais : l'insecte n'avait le temps de compléter qu'une seule génération, et ses populations restaient trop petites pour s'établir au nord. (b) Avec des étés plus longs et plus chauds, l'insecte complète maintenant deux générations par année dans ces forêts. Sa population augmente donc beaucoup plus vite chaque saison, et assez d'individus survivent pour que l'espèce s'établisse durablement plus au nord. (c) Deux générations de ravageurs défolient les arbres plus souvent et plus longtemps. Des arbres affaiblis ou tués à répétition réduisent la productivité de la forêt et l'habitat et la nourriture des oiseaux et des autres espèces qui dépendent de ces arbres.<br><br><b>Points d'attribution :</b> 1 point pour le facteur abiotique nommé (la température ou la longueur de l'été) avec la limite qu'il imposait (un été trop court pour plus d'une génération). 1 point pour l'explication de l'expansion (la chaleur permet deux générations complètes par année). 1 point pour l'explication complétée (la population augmente beaucoup plus vite et l'espèce s'établit plus au nord). 1 point pour un effet en cascade raisonnable sur une autre espèce ou sur la productivité.",
+      {});
+  }
+]), ["Nomme d'abord le facteur abiotique, puis suis la chaîne : la limite, le déplacement, puis l'effet sur le reste du milieu.", "Pour la partie (c), choisis une espèce liée à la première par la nourriture ou par l'habitat."]);

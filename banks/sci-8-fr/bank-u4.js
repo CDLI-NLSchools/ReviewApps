@@ -354,7 +354,9 @@ E("s8f-u4-needs-apply", 4, ["SC8.10.5"], 2, "var", varset([
     "Une seule cellule a besoin d'oxygène, de nutriments et d'élimination des déchets tout comme l'organisme entier. Coupe l'oxygène et la cellule ne peut pas continuer ses processus vitaux.", {}); }
 ]), ["Applique l'idée des nécessités partagées à une seule cellule.", "De quoi chaque cellule a-t-elle besoin?"]);
 
-E("s8f-u4-needs-system", 4, ["SC8.10.5", "SC8.10.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught digestive and circulatory pairing recognized: digestion absorbs the nutrients and the blood carries them to the cell. Recognition test.
+// LEVELBASIS: s8f-u4-needs-system=recognize the taught nutrient delivery system pairing (SC8.10.5, SC8.10.7)
+E("s8f-u4-needs-system", 4, ["SC8.10.5", "SC8.10.7"], 2, "var", varset([
   function () { return mcq("Une cellule au fond du muscle de ta jambe a besoin de nutriments qui sont entrés dans ton corps par un repas. Quelle paire de systèmes amène les nutriments du repas à cette cellule?",
     "Le système digestif décompose la nourriture et absorbe les nutriments, et le système circulatoire les transporte dans le sang jusqu'à la cellule",
     ["Le système respiratoire absorbe les nutriments du repas et le système nerveux les transporte en signaux jusqu'à la cellule dans la jambe", "Le système excréteur absorbe les nutriments du repas et le système musculaire les presse à travers le corps jusqu'à la cellule", "Le système digestif transporte lui-même les nutriments absorbés, par ses propres tubes, directement à chaque cellule de la jambe"],
@@ -381,14 +383,18 @@ E("s8f-u4-factor-effect", 4, ["SC8.10.6"], 2, "var", varset([
     "Les dépôts de gras rétrécissent les vaisseaux, augmentant le travail du cœur et réduisant l'efficacité du système circulatoire avec le temps.", {}); }
 ]), ["Nomme le système sur lequel le facteur agit.", "Puis dis comment son efficacité change."]);
 
-E("s8f-u4-sedentary", 4, ["SC8.10.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught activity and efficiency account recognized among absolutist distractors. Recognition test.
+// LEVELBASIS: s8f-u4-sedentary=recognize the taught activity and system efficiency account (SC8.10.6)
+E("s8f-u4-sedentary", 4, ["SC8.10.6"], 2, "var", varset([
   function () { return mcq("Deux élèves ont des alimentations semblables. L'un est actif chaque jour; l'autre est sédentaire. Après un an, l'élève sédentaire se fatigue beaucoup plus vite en montant les escaliers. La meilleure explication est que",
     "sans activité régulière, le cœur et les muscles de la respiration restent moins efficaces, donc l'oxygène atteint les muscles plus lentement pendant l'effort",
     ["les poumons de l'élève sédentaire ont cessé d'échanger des gaz avec l'air même pendant que l'élève est au repos complet à la maison", "Être actif agrandit de façon permanente le cœur de l'élève actif, et seulement de cet élève-là, au cours de l'année écoulée", "le sang de l'élève sédentaire a perdu sa capacité de transporter l'oxygène des poumons aux muscles du corps tout entier"],
     "L'exercice garde les systèmes circulatoire et respiratoire efficaces. Sans lui, le cœur pompe moins efficacement et la capacité respiratoire est plus basse, donc pendant l'effort les muscles reçoivent l'oxygène plus lentement et se fatiguent plus tôt.", {}); }
 ]), ["Compare l'efficacité des deux systèmes.", "La livraison d'oxygène pendant l'effort est la clé."]);
 
-E("s8f-u4-cr-factors", 4, ["SC8.10.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two factors from the guide's own list are produced with their taught system effects, in the pattern the stem names. Recognition test.
+// LEVELBASIS: s8f-u4-cr-factors=produce taught lifestyle factor effects on body systems (SC8.10.6)
+E("s8f-u4-cr-factors", 4, ["SC8.10.6"], 2, "var", varset([
   function () { return textq("Choisis deux facteurs de mode de vie de la liste du guide (alimentation, nutrition, exercice, stress, tabagisme, alcool, mode de vie sédentaire). Pour chacun, explique son effet sur la fonction ou l'efficacité d'un système du corps nommé. (3 points)",
     ["deux facteurs de la liste du guide, chacun lié à un système nommé", "un effet correct sur la fonction ou l'efficacité pour chacun", "au moins un effet expliqué comme un changement d'efficacité"],
     "<b>Réponse modèle:</b> Exercice : l'exercice régulier renforce le muscle du cœur, donc le système circulatoire pompe le sang et livre l'oxygène aux cellules plus efficacement. Tabagisme : la fumée endommage les poumons et les voies respiratoires, donc le système respiratoire échange l'oxygène et le dioxyde de carbone moins efficacement, et le sang transporte moins d'oxygène au corps.<br><br><b>Points d'attribution:</b> 1 point pour chaque facteur lié correctement à un système nommé avec un effet correct sur sa fonction ou son efficacité (2 points), et 1 point pour un effet expliqué comme un changement d'efficacité (une livraison, un échange ou une élimination plus ou moins efficace).", {}); }
@@ -421,14 +427,18 @@ E("s8f-u4-pair-nerv-musc", 4, ["SC8.10.7"], 2, "var", varset([
     "Le système nerveux coordonne la réponse : les muscles dans les parois des vaisseaux se détendent sous ses signaux, le débit sanguin près de la peau augmente, et la chaleur s'échappe. Les systèmes nerveux, musculaire et circulatoire interagissent.", {}); }
 ]), ["Un système sent et signale; un autre agit.", "Le frissonnement est un travail musculaire ordonné par les nerfs."]);
 
-E("s8f-u4-interdependence-why", 4, ["SC8.10.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught interdependence account recognized: neither system can meet the sprint's need alone. Recognition test.
+// LEVELBASIS: s8f-u4-interdependence-why=recognize the taught system interdependence account (SC8.10.7)
+E("s8f-u4-interdependence-why", 4, ["SC8.10.7"], 2, "var", varset([
   function () { return mcq("Pendant un sprint, la fréquence respiratoire et la fréquence cardiaque d'un coureur augmentent toutes les deux brusquement. Pourquoi doivent-elles augmenter ensemble?",
     "Les muscles qui travaillent ont besoin de beaucoup plus d'oxygène et produisent plus de dioxyde de carbone; les poumons doivent échanger les gaz plus vite pendant que le cœur les transporte plus vite, donc aucun système ne peut répondre au besoin seul",
     ["La fréquence cardiaque augmente d'abord au début du sprint, et la pression qu'elle construit dans la poitrine force les poumons à suivre derrière elle au même taux exactement, battement pour battement", "La fréquence respiratoire augmente pendant un sprint surtout pour refroidir le sang du coureur, et la fréquence cardiaque augmente seulement pour déplacer ce sang refroidi dans le corps jusqu'à la peau", "Les deux fréquences sont contrôlées par le corps du coureur pour augmenter exactement de la même quantité fixe, battement pour battement, dans chaque situation qu'un coureur rencontre sur la piste"],
     "Les systèmes sont interdépendants : le système respiratoire peut seulement charger l'oxygène aussi vite que le sang l'emporte, et le cœur peut seulement livrer ce que les poumons chargent. Le sprint augmente la demande des cellules, donc les deux doivent augmenter ensemble.", {}); }
 ]), ["Aucun système ne peut faire tout le travail seul.", "La demande aux cellules pousse les deux."]);
 
-E("s8f-u4-cr-interdependence", 4, ["SC8.10.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer is the taught interdependence account produced for a chosen pair, following the guide's example pattern. Recognition test.
+// LEVELBASIS: s8f-u4-cr-interdependence=produce the taught system interdependence account (SC8.10.7)
+E("s8f-u4-cr-interdependence", 4, ["SC8.10.7"], 2, "var", varset([
   function () { return textq("Choisis une paire de systèmes du corps de cette unité (circulatoire et respiratoire, digestif et circulatoire, ou nerveux et musculaire). Explique comment les deux systèmes dépendent l'un de l'autre, en utilisant un exemple précis du corps. (3 points)",
     ["une paire valide de l'unité nommée", "ce que chaque système contribue expliqué", "un exemple précis du corps montrant la dépendance"],
     "<b>Réponse modèle:</b> Le système respiratoire amène l'air dans les poumons, où l'oxygène passe dans le sang et le dioxyde de carbone en sort. À lui seul, cet oxygène resterait dans les poumons. Le système circulatoire achève le travail : le cœur pompe le sang riche en oxygène à chaque cellule et retourne le dioxyde de carbone aux poumons pour être expiré. Chaque système dépend de l'autre; si la respiration s'arrêtait, le sang n'aurait pas d'oxygène à transporter, et si le cœur s'arrêtait, l'oxygène dans les poumons n'atteindrait jamais les cellules.<br><br><b>Points d'attribution:</b> 1 point pour nommer une paire valide de l'unité. 1 point pour expliquer ce que chaque système contribue. 1 point pour un exemple précis du corps montrant la dépendance.", {}); }
@@ -443,7 +453,9 @@ E("s8f-u4-early-modern", 4, ["SC8.11.1"], 2, "var", varset([
     "Les premières explications étaient des suppositions sur le monde sans moyens d'observer le très petit. La théorie cellulaire est venue d'observations systématiques une fois que les microscopes ont laissé les scientifiques voir que chaque être vivant est fait de cellules.", {}); }
 ]), ["Quel outil a changé ce qu'on pouvait observer?", "Le microscope est le point tournant."]);
 
-E("s8f-u4-dynamic", 4, ["SC8.11.1", "SC8.11.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught dynamic science account recognized: better tools gave clearer observations and the disagreement settled. Recognition test.
+// LEVELBASIS: s8f-u4-dynamic=recognize the taught dynamic nature of science account (SC8.11.1, SC8.11.2)
+E("s8f-u4-dynamic", 4, ["SC8.11.1", "SC8.11.2"], 2, "var", varset([
   function () { return mcq("Les premiers scientifiques ne pouvaient pas s'entendre sur la question de savoir si les minuscules organismes vus à travers les premiers microscopes étaient vraiment vivants. Le désaccord a été réglé surtout parce que",
     "des microscopes améliorés ont donné des observations plus claires, montrant que les organismes étaient faits de cellules avec les caractéristiques de la vie",
     ["les scientifiques de l'époque ont réglé le désaccord en votant sur la question lors d'une réunion entre eux", "les minuscules organismes eux-mêmes ont grandi avec le temps jusqu'à ce que tout le monde puisse convenir qu'ils étaient vivants", "les premiers scientifiques ont simplement cessé d'étudier la question et sont passés à d'autres problèmes à la place"],
@@ -549,7 +561,9 @@ E("s8f-u4-tech-match", 4, ["SC8.11.4"], 1, "var", varset([
     "Les implants cochléaires captent le son et le transforment en impulsions électriques pour le nerf auditif, aidant une oreille interne endommagée.", {}); }
 ]), ["Associe l'appareil à l'organe qu'il aide.", "Stimulateur cardiaque : rythme du cœur. Cochléaire : l'ouïe."]);
 
-E("s8f-u4-cr-artificial", 4, ["SC8.11.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer is the taught organ and technology account produced in the stem's named pattern (the organ's job, what goes wrong, how the technology does the job). Recognition test.
+// LEVELBASIS: s8f-u4-cr-artificial=produce the taught organ assisting technology account (SC8.11.4)
+E("s8f-u4-cr-artificial", 4, ["SC8.11.4"], 2, "var", varset([
   function () { return textq("Choisis une technologie qui aide ou remplace un organe ou un système malade (par exemple un appareil de dialyse, une pompe à insuline, une valvule cardiaque artificielle ou un stimulateur cardiaque). Explique la science de l'organe qu'elle aide : ce que l'organe fait, ce qui va mal, et comment la technologie applique les connaissances scientifiques pour faire ou soutenir ce travail. (4 points)",
     ["une technologie nommée et l'organe qu'elle aide", "ce que l'organe sain fait", "ce qui va mal quand il fait défaut", "comment la technologie applique les connaissances scientifiques pour faire ou soutenir le travail"],
     "<b>Réponse modèle:</b> Les reins nettoient le sang : leurs néphrons enlèvent les déchets comme l'urée, gardent le bon équilibre d'eau et de sels, et aident à tenir le pH du sang stable. Quand les deux reins font défaut, les déchets s'accumulent et la personne devient gravement malade. Un appareil de dialyse applique ce que la science connaît de la filtration : le sang passe le long d'une membrane à côté d'un fluide spécial, les déchets diffusent hors du sang dans le fluide, et le sang nettoyé retourne au corps. Il fait le travail de filtrage du rein depuis l'extérieur du corps, habituellement pendant plusieurs heures à la fois, plusieurs fois par semaine.<br><br><b>Points d'attribution:</b> 1 point pour nommer la technologie et l'organe. 1 point pour ce que l'organe sain fait. 1 point pour ce qui va mal quand il fait défaut. 1 point pour la façon dont la technologie applique les connaissances scientifiques pour faire ou soutenir le travail.", {}); }
@@ -562,7 +576,9 @@ E("s8f-u4-knowledge-tech", 4, ["SC8.11.5"], 2, "var", varset([
     "La connaissance est venue en premier : une fois que les scientifiques ont compris le contrôle électrique du cœur, les ingénieurs ont pu construire un appareil qui fournit le signal. Dans les autres options, la direction de l'affirmation est renversée ou fausse.", {}); }
 ]), ["Qu'est-ce qui est venu en premier, la connaissance ou l'appareil?", "Comprendre les signaux, puis le stimulateur cardiaque."]);
 
-E("s8f-u4-knowledge-tech2", 4, ["SC8.11.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught knowledge to technology chain recognized among options that fail on their face. Recognition test.
+// LEVELBASIS: s8f-u4-knowledge-tech2=recognize the taught knowledge to technology account (SC8.11.5)
+E("s8f-u4-knowledge-tech2", 4, ["SC8.11.5"], 2, "var", varset([
   function () { return mcq("Les valvules cardiaques artificielles sont faites de matériaux que le corps tolère et façonnées pour s'ouvrir et se fermer avec le débit sanguin. Quelle chaîne explique le mieux comment cette technologie est venue à exister?",
     "La connaissance du fonctionnement des valvules cardiaques et des matériaux convenables a été appliquée pour concevoir une pièce de remplacement",
     ["Les valvules fonctionnelles ont été découvertes poussant naturellement à l'intérieur du corps et ont été copiées exactement telles que trouvées", "Les chirurgiens avaient besoin de la pièce de remplacement, donc la pièce est simplement apparue pour eux sans aucune recherche derrière elle", "La connaissance des globules rouges seule, et rien d'autre, a suffi pour que les ingénieurs produisent la valvule de remplacement"],
@@ -593,6 +609,8 @@ E("s8f-u4-decision-sr", 4, ["SC8.11.7"], 2, "var", varset([
     "L'élimination des déchets médicaux affecte l'environnement. Le temps de voyage, les emplois et les visites sont des considérations sociales. Une décision éclairée pèse les deux genres.", {}); }
 ]), ["Environnemental veut dire des effets sur les environs.", "Déchets, eau, énergie : environnemental."]);
 
+// Level 3 audit Nov 30, 2026: Held at Level 3. Either funding choice earns full marks when defended with a genuine social advantage, a social disadvantage and an environmental consideration of the chosen option, and none of those considerations is taught content to recall: the student weighs access against throughput for this allocation and commits. The French item and rubric were verified as delivered: the points go to a clear decision and to genuine considerations for whichever option is chosen. The verdict is the student's own. Judgement test.
+// LEVELBASIS: s8f-u4-cr-decision=weigh a funding choice on social and environmental considerations into a defended decision (SC8.11.7)
 E("s8f-u4-cr-decision", 4, ["SC8.11.7"], 3, "var", varset([
   function () { return textq("Une autorité de santé peut financer soit plus d'appareils de dialyse dans un hôpital d'une ville, soit une plus petite unité de dialyse dans une communauté rurale dont les patients voyagent maintenant trois heures dans chaque direction. Prends une décision éclairée : énonce ton choix, donne un avantage social et un désavantage social de ce choix, et une considération environnementale. (3 points)",
     ["un choix clair énoncé", "un vrai avantage social et un vrai désavantage social du choix", "une vraie considération environnementale"],
@@ -606,6 +624,8 @@ E("s8f-u4-propose-sr", 4, ["SC8.11.8"], 2, "var", varset([
     "Une proposition solide agit sur la preuve de santé (les besoins humains) d'une façon proportionnée et s'explique. Les interdictions générales de tout et ne rien faire échouent tous les deux le test.", {}); }
 ]), ["Proportionnée, fondée sur la preuve, expliquée.", "Les besoins humains comprennent la santé des élèves."]);
 
+// Level 3 audit Nov 30, 2026: Held at Level 3. The action proposed and the objection answered are the student's own: the rubric credits any workable action that protects the stated human need and fairly answers an objection, and no canonical action is keyed. Verified on the French item as delivered. The nearer of this bank's two Holds, recorded as such. Judgement test.
+// LEVELBASIS: s8f-u4-cr-propose=propose and defend a course of action on a body systems issue (SC8.11.8)
 E("s8f-u4-cr-propose", 4, ["SC8.11.8"], 3, "var", varset([
   function () { return textq("Des adultes qui fument dans des voitures avec des enfants présents forment une question sociale liée au système respiratoire. Propose un plan d'action sur cette question. Ta proposition doit énoncer l'action, le besoin humain qu'elle protège, et une objection que les gens pourraient soulever avec ta réponse à cette objection. (3 points)",
     ["une action claire et praticable proposée", "le besoin humain qu'elle protège, lié aux systèmes du corps", "une objection juste avec une réponse raisonnée"],
@@ -619,7 +639,9 @@ E("s8f-u4-personal-decision", 4, ["SC8.11.10"], 2, "var", varset([
     "Une décision éclairée pèse la science : les stéroïdes affectent plusieurs systèmes (circulatoire, des organes excréteurs comme le foie, et le contrôle hormonal), donc l'avantage personnel est dépassé par de vrais désavantages.", {}); }
 ]), ["Pèse l'avantage contre le dommage aux systèmes.", "Gain à court terme, coût à long terme."]);
 
-E("s8f-u4-cr-decision-personal", 4, ["SC8.11.10"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Either decision is acceptable, but the stem hands over the advantage side in the marketing claim itself ('un avantage personnel revendiqué ou réel'), and the deciding content (the body-systems science) is the unit's taught interdependence account produced on cue. Recognition test.
+// LEVELBASIS: s8f-u4-cr-decision-personal=decide on a device using the taught interdependence account (SC8.11.10)
+E("s8f-u4-cr-decision-personal", 4, ["SC8.11.10"], 2, "var", varset([
   function () { return textq("Prends une décision éclairée sur cette application de la science et de la technologie : une entreprise de conditionnement physique vend une machine qui promet des muscles forts sans exercice, utilisant la stimulation électrique pendant que l'utilisateur est assis. Énonce ta décision au sujet de son utilisation, un avantage personnel revendiqué ou réel, un désavantage personnel ou social, et la science des systèmes du corps derrière ta décision. (3 points)",
     ["une décision claire énoncée", "un vrai avantage personnel et un désavantage personnel ou social", "une science correcte des systèmes du corps appuyant la décision"],
     "<b>Réponse modèle:</b> Je n'utiliserais pas la machine comme substitut à l'exercice. Son vrai avantage est la commodité, et la stimulation peut contracter les muscles. Mais la forme physique n'est pas un seul système : le vrai exercice entraîne le système musculaire avec les systèmes circulatoire et respiratoire, renforçant le cœur et améliorant les échanges gazeux. Un appareil assis laisse ces systèmes sans entraînement, donc les gains de santé globaux sont petits, et socialement un tel marketing peut tromper les gens pour qu'ils sautent l'activité qui fonctionne.<br><br><b>Points d'attribution:</b> 1 point pour une décision claire. 1 point pour un vrai avantage personnel et un désavantage personnel ou social. 1 point pour une science correcte des systèmes du corps appuyant la décision.", {}); }
@@ -719,7 +741,9 @@ E("s8f-u4-model-accuracy", 4, ["SC8.12.4"], 2, "var", varset([
     "Les cellules sont tridimensionnelles, ce qui explique pourquoi le guide utilise des modèles en trois dimensions, et les cellules animales n'ont pas de chloroplastes. Une paroi cellulaire serait aussi fausse pour une cellule animale.", {}); }
 ]), ["Les cellules ne sont pas plates.", "Les cellules animales manquent de chloroplastes et de parois."]);
 
-E("s8f-u4-eval-process", 4, ["SC8.12.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught evaluation principle recognized: criteria agreed in advance, with evidence noted against each point. Recognition test.
+// LEVELBASIS: s8f-u4-eval-process=recognize the taught process evaluation principle (SC8.12.5)
+E("s8f-u4-eval-process", 4, ["SC8.12.5"], 2, "var", varset([
   function () { return mcq("Une classe construit des modèles de cellules, puis évalue le processus de chaque groupe. Quelle évaluation est la plus juste et la plus utile?",
     "Juger contre une liste de vérification dont la classe a convenu avant de construire (exactitude des parties, travail d'équipe, utilisation du temps), avec des preuves notées pour chaque point",
     ["Donner la plus haute note de la classe au modèle qui a la plus belle apparence finie, sans égard au processus que son groupe a utilisé pour le construire", "Laisser chaque groupe de la classe noter son propre travail par lui-même, sans critères donnés à qui que ce soit d'avance pour guider la notation", "Classer tous les groupes de la classe de la première place à la dernière place, sans aucune explication donnée pour l'ordre du classement final"],
@@ -748,7 +772,9 @@ E("s8f-u4-protocol", 4, ["SC8.12.6"], 1, "var", varset([
     "Les comptages uniques varient avec de petites erreurs de minutage et de comptage. Répéter et moyenner réduit l'effet de tout comptage fautif unique, donnant une fréquence au repos plus digne de confiance.", {}); }
 ]), ["Un comptage peut être faux.", "Répétitions plus une moyenne : la fiabilité."]);
 
-E("s8f-u4-cr-design-rates", 4, ["SC8.12.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem lists every element of the taught design frame (question, changed variable, two controls, how both rates are measured, a reliability step); the design is assembled from named parts. Design test.
+// LEVELBASIS: s8f-u4-cr-design-rates=design a rates experiment in the taught frame (SC8.12.6)
+E("s8f-u4-cr-design-rates", 4, ["SC8.12.6"], 2, "var", varset([
   function () { return textq("Conçois une expérience pour comparer la fréquence cardiaque et la fréquence respiratoire au repos et après deux niveaux d'activité. Énonce la question, la variable que tu changeras, deux variables que tu contrôleras, comment tu mesureras les deux fréquences, et comment tu rendras les résultats fiables. (4 points)",
     ["une question claire et la variable manipulée (le niveau d'activité)", "deux variables contrôlées sensées", "une méthode de mesure praticable pour les deux fréquences (comptage de 15 secondes multiplié par 4)", "une étape de fiabilité (répétitions ou moyenne)"],
     "<b>Réponse modèle:</b> Question : comment la fréquence cardiaque et la fréquence respiratoire changent-elles à mesure que le niveau d'activité monte? Variable manipulée : le niveau d'activité (assis au repos, marcher pendant 1 minute, monter et descendre des marches en courant pendant 1 minute). Variables contrôlées : la même personne partout, le même temps d'activité de 1 minute chacun, et le même délai avant de mesurer. Mesures : la fréquence cardiaque à partir du pouls au poignet compté pendant 15 secondes et multiplié par 4; la fréquence respiratoire à partir des respirations comptées pendant 15 secondes et multipliées par 4. Fiabilité : prendre chaque mesure au repos trois fois et moyenner, et répéter l'ensemble complet un autre jour pour comparer.<br><br><b>Points d'attribution:</b> 1 point pour une question claire et la variable manipulée. 1 point pour deux variables contrôlées sensées. 1 point pour une méthode de mesure praticable pour les deux fréquences. 1 point pour une étape de fiabilité (répétitions ou moyenne).", {}); }
@@ -789,7 +815,9 @@ E("s8f-u4-control", 4, ["SC8.12.9"], 2, "var", varset([
     "Contrôler les variables principales comprend utiliser la même méthode de mesure pour chaque essai et chaque personne. Des points de pouls et des techniques différents introduisent des différences qui ne sont pas causées par l'activité.", {}); }
 ]), ["Les tests justes gardent les méthodes identiques.", "Même méthode pour tout le monde."]);
 
-E("s8f-u4-control-error", 4, ["SC8.12.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The flaw to spot is the unit's canonical confound (a different person at each activity level), taught with this very lab family; delivered as options, the key is that taught validity point recognized. Recognition test.
+// LEVELBASIS: s8f-u4-control-error=recognize the taught confounding variable flaw (SC8.12.9)
+E("s8f-u4-control-error", 4, ["SC8.12.9"], 2, "var", varset([
   function () { return mcq("Un groupe teste les niveaux d'activité ainsi : la personne A se repose, la personne B marche, la personne C court, et ils comparent les trois fréquences cardiaques pour décider de l'effet de l'activité. Pourquoi ne peuvent-ils rien conclure sur l'activité à partir de ces résultats?",
     "Des personnes différentes ont des fréquences au repos différentes, donc la personne est une variable non contrôlée entremêlée avec le niveau d'activité",
     ["Utiliser seulement trois personnes au total est beaucoup trop peu pour qu'une expérience de ce genre signifie quoi que ce soit", "La fréquence cardiaque d'une personne ne peut pas du tout se mesurer dans les minutes après qu'elle finit de courir", "Les trois activités auraient simplement dû être faites par le groupe dans l'ordre opposé au leur pour conclure"],
@@ -812,7 +840,9 @@ E("s8f-u4-rates-figure", 4, ["SC8.12.10"], 1, "var", varset([
     q.figure = s8fBarSVG(["Souris", "Hamster", "Chat", "Chien", "Baleine"], [450, 300, 120, 70, 8], "Fréquence cardiaque au repos (battements par minute)"); return q; }
 ]), ["Trouve la bande la plus courte.", "Lis la valeur au-dessus d'elle."]);
 
-E("s8f-u4-recovery-figure", 4, ["SC8.12.10", "SC8.12.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. The plotted points are read and the first one below 90 beats per minute is picked: one read-off from the figure, with no procedure applied. Level 1 boundary.
+// LEVELBASIS: s8f-u4-recovery-figure=read a recovery value from a graph (SC8.12.10, SC8.12.6)
+E("s8f-u4-recovery-figure", 4, ["SC8.12.10", "SC8.12.6"], 1, "var", varset([
   function () { var q = mcq("Le graphique montre la fréquence cardiaque d'une élève pendant la récupération après un exercice intense. Sa fréquence au repos est d'environ 72 battements par minute. Après combien de minutes sa fréquence cardiaque tombe-t-elle sous 90 battements par minute pour la première fois?",
     "4 minutes", ["2 minutes", "3 minutes", "5 minutes"],
     "En lisant les points tracés : 138, 120, 106 et 94 battements par minute aux minutes 0 à 3 sont tous au-dessus de 90; à la minute 4, la fréquence est 84, la première lecture sous 90, à mesure qu'elle se stabilise vers la fréquence au repos d'environ 72.", {});
@@ -826,7 +856,9 @@ E("s8f-u4-variation-explain", 4, ["SC8.12.11"], 2, "var", varset([
     "Les mesures au repos varient avec l'activité récente, le stress, les erreurs de comptage et le moment de la journée. Une fréquence prise juste après avoir monté les escaliers en courant n'est pas une vraie fréquence au repos, ce qui est exactement pourquoi les répétitions et le temps de stabilisation comptent.", {}); }
 ]), ["Qu'est-ce qui différait entre les deux jours?", "Le vrai repos doit être stabilisé."]);
 
-E("s8f-u4-animal-pattern", 4, ["SC8.12.11", "SC8.10.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The size pattern is read off the bars and matched to the taught explanation (smaller animals circulate faster for their size). Level 2 boundary.
+// LEVELBASIS: s8f-u4-animal-pattern=explain the taught animal heart rate pattern from a graph (SC8.12.11, SC8.10.6)
+E("s8f-u4-animal-pattern", 4, ["SC8.12.11", "SC8.10.6"], 2, "var", varset([
   function () { var q = mcq("Le diagramme à bandes montre les fréquences cardiaques au repos de cinq animaux. Quelle affirmation explique le mieux le patron?",
     "Les animaux plus petits ont des fréquences cardiaques au repos beaucoup plus hautes; leurs corps doivent faire circuler le sang et livrer l'oxygène à un taux plus rapide pour leur taille",
     ["Les animaux plus grands ont des fréquences cardiaques au repos plus hautes que les animaux plus petits, parce que leurs corps beaucoup plus grands contiennent une bien plus grande quantité de sang", "La fréquence cardiaque au repos d'un animal est complètement sans lien avec la taille du corps de l'animal ou avec le genre de vie qu'il mène dans son environnement naturel chaque jour", "La fréquence au repos de la baleine est la plus basse des cinq animaux seulement parce que la baleine vit toute sa vie dans l'eau froide de l'océan, loin des prédateurs et de l'activité"],
@@ -971,7 +1003,9 @@ E("s8f-u4-cr-besoins-experience", 4, ["SC8.10.5"], 2, "var", varset([
    closes Unit 4 Test 3 (4 marks, Level 2). SME-flagged for the
    specialist pass. */
 
-E("s8f-u4-cr-cellule-comparer", 4, ["SC8.10.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two taught structural differences and their jobs are named in two cued parts; the evaluate-the-claim framing adds nothing beyond the taught plant and animal cell comparison. Error framing.
+// LEVELBASIS: s8f-u4-cr-cellule-comparer=produce the taught plant and animal cell comparison (SC8.10.2)
+E("s8f-u4-cr-cellule-comparer", 4, ["SC8.10.2"], 2, "var", varset([
   function () {
     return textq("Un élève affirme qu'une cellule de feuille et une cellule de joue sont pareilles parce que ce sont toutes deux des cellules. Évalue cette affirmation : nomme deux différences structurales entre la cellule de feuille (végétale) et la cellule de joue (animale) (1 point), et relie chacune des deux différences au travail que la cellule accomplit (1 point). (2 points)",
       ["la cellule de feuille a des chloroplastes, la cellule de joue n'en a pas", "la cellule de feuille a une paroi cellulaire, la cellule de joue n'en a pas", "les chloroplastes font la photosynthèse, le travail de fabrication de nourriture de la feuille", "la paroi donne à la cellule végétale soutien et forme régulière"],
@@ -992,7 +1026,9 @@ E("s8f-u4-cr-cellule-comparer", 4, ["SC8.10.2"], 3, "var", varset([
   }
 ]), ["Les deux cellules partagent les structures de base; cherche ce qu'une seule des deux possède.", "Une différence ne suffit pas : il faut la relier au travail de la cellule."]);
 
-E("s8f-u4-cr-niveaux-appliquer", 4, ["SC8.10.4", "SC8.10.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Five structures are arranged into the taught levels sequence and a cell's need is explained through the taught cooperation account; both parts are cued, across the rotating structure sets. Recognition test.
+// LEVELBASIS: s8f-u4-cr-niveaux-appliquer=apply the taught levels of organization account (SC8.10.4, SC8.10.5)
+E("s8f-u4-cr-niveaux-appliquer", 4, ["SC8.10.4", "SC8.10.5"], 2, "var", varset([
   function () {
     return textq("Voici cinq structures dans le désordre : système circulatoire, cellule du muscle cardiaque, humain, cœur, tissu cardiaque. (a) Range ces cinq structures selon les niveaux d'organisation, du plus petit au plus grand, en nommant le niveau de chacune. (2 points) (b) Une cellule du muscle cardiaque a besoin d'oxygène pour vivre. Explique comment ce besoin est satisfait grâce à la coopération de deux niveaux d'organisation au-dessus de la cellule, en utilisant les structures de la liste. (2 points) (4 points)",
       ["cellule du muscle cardiaque, tissu cardiaque, cœur, système circulatoire, humain", "les niveaux sont cellule, tissu, organe, système et organisme", "le cœur, un organe, pompe le sang", "le système circulatoire transporte l'oxygène jusqu'à la cellule"],
@@ -1158,7 +1194,9 @@ E("s8f-u4-systemes-facteurs", 4, ["SC8.10.6"], 2, "var", varset([
   }
 ]), ["Nomme le système sur lequel le facteur agit d'abord, avant de juger les autres.", "Efficacité veut dire : le système accomplit son travail mieux, moins bien, ou au prix d'un effort accru."]);
 
-E("s8f-u4-systemes-efficacite", 4, ["SC8.10.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The unit's taught interdependence chain is followed from a described system failure (intestine, heart, kidneys) to its whole-body effect; the options are that chain with one link flipped. Level 2 boundary.
+// LEVELBASIS: s8f-u4-systemes-efficacite=apply the taught whole body effects chain (SC8.10.6)
+E("s8f-u4-systemes-efficacite", 4, ["SC8.10.6"], 2, "var", varset([
   function () {
     return mcq("Après une maladie, le coeur d'une personne pompe le sang moins efficacement qu'avant : à chaque battement, il en envoie moins dans le corps. Quelle évaluation de l'effet sur l'ensemble du corps est la plus juste?",
       "Tout le corps en souffre : les muscles et le cerveau reçoivent moins d'oxygène et de nutriments par minute, donc la fatigue et l'essoufflement arrivent vite à l'effort, même si les poumons et les muscles eux-mêmes sont sains",

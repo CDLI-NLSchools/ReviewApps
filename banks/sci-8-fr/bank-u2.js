@@ -1,3 +1,4 @@
+// CRMARKS: s8f-u2-cr-viscosite-test=3
 // CRMARKS: s8f-u2-cr-molasses=3
 // CRMARKS: s8f-u2-cr-layers=3
 // CRMARKS: s8f-u2-cr-density-block=3
@@ -12,6 +13,124 @@
 // CRMARKS: s8f-u2-cr-design-viscosity=4
 // CRMARKS: s8f-u2-cr-data-infer=3
 // CRMARKS: s8f-u2-cr-displacement-calc=3
+// CRMARKS: s8f-u2-cr-viscosite-experience=4
+// CRMARKS: s8f-u2-cr-ballon=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: s8f-u2-viscosity-def=2
+// CRMARKS: s8f-u2-flow-ranking=2
+// CRMARKS: s8f-u2-viscosity-use=2
+// CRMARKS: s8f-u2-flow-lab=2
+// CRMARKS: s8f-u2-viscosity-compare=3
+// CRMARKS: s8f-u2-factors=2
+// CRMARKS: s8f-u2-heating-honey=3
+// CRMARKS: s8f-u2-concentration=3
+// CRMARKS: s8f-u2-ratio-constant=2
+// CRMARKS: s8f-u2-calc-density=2
+// CRMARKS: s8f-u2-calc-mass=2
+// CRMARKS: s8f-u2-calc-volume=2
+// CRMARKS: s8f-u2-identify-substance=3
+// CRMARKS: s8f-u2-displacement-calc=2
+// CRMARKS: s8f-u2-hot-air=2
+// CRMARKS: s8f-u2-seasoning=3
+// CRMARKS: s8f-u2-density-life=2
+// CRMARKS: s8f-u2-forces=2
+// CRMARKS: s8f-u2-force-figure=3
+// CRMARKS: s8f-u2-mass-weight=2
+// CRMARKS: s8f-u2-moon-suitcase=4
+// CRMARKS: s8f-u2-buoyancy-rule=2
+// CRMARKS: s8f-u2-archimedes=3
+// CRMARKS: s8f-u2-calc-pressure=2
+// CRMARKS: s8f-u2-calc-force=2
+// CRMARKS: s8f-u2-calc-area=3
+// CRMARKS: s8f-u2-snowshoes=2
+// CRMARKS: s8f-u2-gas-laws=2
+// CRMARKS: s8f-u2-compressible=2
+// CRMARKS: s8f-u2-depth-pressure=3
+// CRMARKS: s8f-u2-personal=2
+// CRMARKS: s8f-u2-winter-oil=4
+// CRMARKS: s8f-u2-products=2
+// CRMARKS: s8f-u2-cleaning=3
+// CRMARKS: s8f-u2-lives=2
+// CRMARKS: s8f-u2-underlying=2
+// CRMARKS: s8f-u2-disciplines=2
+// CRMARKS: s8f-u2-submarine=3
+// CRMARKS: s8f-u2-average-density=4
+// CRMARKS: s8f-u2-pascal=2
+// CRMARKS: s8f-u2-questions=2
+// CRMARKS: s8f-u2-question-problem=3
+// CRMARKS: s8f-u2-rephrase=2
+// CRMARKS: s8f-u2-discrepancy-flow=3
+// CRMARKS: s8f-u2-discrepancy-density=4
+// CRMARKS: s8f-u2-bargraph=4
+// CRMARKS: s8f-u2-graph-choice=2
+// CRMARKS: s8f-u2-variables=3
+// CRMARKS: s8f-u2-instruments=2
+// CRMARKS: s8f-u2-displacement=2
+// CRMARKS: s8f-u2-displacement-error=4
+// CRMARKS: s8f-u2-sk-calc-density=2
+// CRMARKS: s8f-u2-sk-calc-mass=2
+// CRMARKS: s8f-u2-sk-calc-volume=2
+// CRMARKS: s8f-u2-viscosite-facteur=3
+// CRMARKS: s8f-u2-densite-quotidien=3
+// CRMARKS: s8f-u2-masse-poids-lieux=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: s8f-u2-viscosity-def=b
+// BIMODAL: s8f-u2-flow-ranking=a
+// BIMODAL: s8f-u2-viscosity-use=b
+// BIMODAL: s8f-u2-flow-lab=a
+// BIMODAL: s8f-u2-viscosity-compare=b
+// BIMODAL: s8f-u2-factors=a
+// BIMODAL: s8f-u2-heating-honey=b
+// BIMODAL: s8f-u2-concentration=b
+// BIMODAL: s8f-u2-ratio-constant=a
+// BIMODAL: s8f-u2-calc-density=a
+// BIMODAL: s8f-u2-calc-mass=a
+// BIMODAL: s8f-u2-calc-volume=a
+// BIMODAL: s8f-u2-identify-substance=a
+// BIMODAL: s8f-u2-displacement-calc=a
+// BIMODAL: s8f-u2-hot-air=b
+// BIMODAL: s8f-u2-seasoning=b
+// BIMODAL: s8f-u2-density-life=b
+// BIMODAL: s8f-u2-forces=b
+// BIMODAL: s8f-u2-force-figure=b
+// BIMODAL: s8f-u2-mass-weight=b
+// BIMODAL: s8f-u2-moon-suitcase=b
+// BIMODAL: s8f-u2-buoyancy-rule=b
+// BIMODAL: s8f-u2-archimedes=b
+// BIMODAL: s8f-u2-calc-pressure=a
+// BIMODAL: s8f-u2-calc-force=a
+// BIMODAL: s8f-u2-calc-area=a
+// BIMODAL: s8f-u2-snowshoes=b
+// BIMODAL: s8f-u2-gas-laws=b
+// BIMODAL: s8f-u2-compressible=b
+// BIMODAL: s8f-u2-depth-pressure=b
+// BIMODAL: s8f-u2-personal=b
+// BIMODAL: s8f-u2-winter-oil=b
+// BIMODAL: s8f-u2-products=b
+// BIMODAL: s8f-u2-cleaning=b
+// BIMODAL: s8f-u2-lives=b
+// BIMODAL: s8f-u2-underlying=b
+// BIMODAL: s8f-u2-disciplines=b
+// BIMODAL: s8f-u2-submarine=b
+// BIMODAL: s8f-u2-average-density=b
+// BIMODAL: s8f-u2-pascal=b
+// BIMODAL: s8f-u2-questions=b
+// BIMODAL: s8f-u2-question-problem=b
+// BIMODAL: s8f-u2-rephrase=b
+// BIMODAL: s8f-u2-discrepancy-flow=b
+// BIMODAL: s8f-u2-discrepancy-density=b
+// BIMODAL: s8f-u2-bargraph=b
+// BIMODAL: s8f-u2-graph-choice=b
+// BIMODAL: s8f-u2-variables=b
+// BIMODAL: s8f-u2-instruments=b
+// BIMODAL: s8f-u2-displacement=b
+// BIMODAL: s8f-u2-displacement-error=b
+// BIMODAL: s8f-u2-sk-calc-density=a
+// BIMODAL: s8f-u2-sk-calc-mass=a
+// BIMODAL: s8f-u2-sk-calc-volume=a
+// BIMODAL: s8f-u2-viscosite-facteur=b
+// BIMODAL: s8f-u2-densite-quotidien=b
+// BIMODAL: s8f-u2-masse-poids-lieux=a
 // Sciences 8, Unité 2 : Les fluides (SC8.4.1 à SC8.6.9),
 // banque construite le Nov 16, 2026.
 // Existing tests and question banks were reviewed only to gauge the expected depth and range of treatment. All items in this bank were written new for this app.
@@ -136,7 +255,9 @@ E("s8f-u2-heating-honey", 2, ["SC8.4.2"], 2, "var", varset([
   }
 ]), ["Travaille à travers les particules : énergie, espacement, friction, puis viscosité.", "Plus vite, plus loin, moins de friction : la viscosité baisse."]);
 
-E("s8f-u2-concentration", 2, ["SC8.4.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught particle account of concentration and viscosity recognized among reversed versions of it. Recognition test.
+// LEVELBASIS: s8f-u2-concentration=recognize the taught concentration and viscosity particle account (SC8.4.2)
+E("s8f-u2-concentration", 2, ["SC8.4.2"], 2, "var", varset([
   function () {
     return mcq("Une laiterie liste le lait écrémé, le lait à 1 pour cent, le lait à 2 pour cent, le lait entier et la crème en ordre de concentration croissante en matières grasses. Un élève prédit que leurs viscosités suivront le même ordre. La prédiction est-elle solide, et pourquoi?",
       "Oui : une concentration plus élevée veut dire plus de particules dans un volume donné, ce qui augmente la friction entre les particules et donc augmente la viscosité",
@@ -242,7 +363,9 @@ E("s8f-u2-calc-volume", 2, ["SC8.4.4"], 2, "gen", function () {
     {});
 }, ["Volume égale masse divisée par masse volumique.", "Vérifie la taille : un matériau plus dense tasse la même masse dans moins de volume."]);
 
-E("s8f-u2-identify-substance", 2, ["SC8.4.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Compute density from mass and volume, then match the taught density table: two taught steps in sequence, each cued by the stem. Level 2 boundary.
+// LEVELBASIS: s8f-u2-identify-substance=compute density and match the density table (SC8.4.4)
+E("s8f-u2-identify-substance", 2, ["SC8.4.4"], 2, "var", varset([
   function () {
     var q = mcq("Un élève mesure un échantillon liquide : masse 63 g, volume 50 mL. Au moyen du tableau des masses volumiques, quelle substance est l'échantillon?",
       "Le glycérol",
@@ -332,7 +455,9 @@ E("s8f-u2-hot-air", 2, ["SC8.4.5"], 1, "var", varset([
   }
 ]), ["La même histoire que chaque cas de température : l'espacement décide de la masse volumique.", "Des particules écartées veulent dire moins de masse dans chaque unité de volume."]);
 
-E("s8f-u2-cr-temp-situations", 2, ["SC8.4.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem names the temperature, volume and density relationship, and both situations (vinyl siding's expansion gaps, summer tire pressure) are its taught applications. Recognition test.
+// LEVELBASIS: s8f-u2-cr-temp-situations=apply the taught temperature and density relationship (SC8.4.5)
+E("s8f-u2-cr-temp-situations", 2, ["SC8.4.5"], 2, "var", varset([
   function () {
     return textq("Utilise la relation entre la température, le volume et la masse volumique pour expliquer ces deux situations : (a) le revêtement de vinyle installé par temps froid doit être posé avec de petits espaces entre les morceaux; (b) on avertit les conducteurs de ne pas trop gonfler les pneus de voiture pendant les mois chauds d'été. (3 points)",
       ["le revêtement se dilate en se réchauffant, donc les espaces lui laissent de la place", "l'air chauffé dans les pneus se dilate et la pression augmente", "les deux découlent des particules qui s'écartent à mesure que la température augmente"],
@@ -367,7 +492,9 @@ E("s8f-u2-density-life", 2, ["SC8.4.6"], 1, "gen", function () {
     {});
 }, ["Demande de qui la masse volumique change, et dans quelle direction.", "Couler exige une masse volumique plus grande que le fluide; monter en exige une plus petite."]);
 
-E("s8f-u2-cr-raise-ship", 2, ["SC8.4.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer is the taught average density and buoyancy explanation produced (sealed barrels of air add volume with little mass until the combination's average density falls below water's). Recognition test.
+// LEVELBASIS: s8f-u2-cr-raise-ship=produce the taught buoyancy and average density explanation (SC8.4.6)
+E("s8f-u2-cr-raise-ship", 2, ["SC8.4.6"], 2, "var", varset([
   function () {
     return textq("Un bateau de pêche a coulé dans un port et repose sur le fond. Des équipes de sauvetage attachent de gros barils scellés à la coque et les pompent pleins d'air, et le bateau monte lentement. Explique comment cela fonctionne, au moyen de la masse volumique moyenne et de la flottabilité. (3 points)",
       ["les barils ajoutent un grand volume avec peu de masse", "le bateau et les barils ensemble ont une masse volumique moyenne sous celle de l'eau", "donc la force de flottabilité l'emporte sur le poids total"],
@@ -452,7 +579,9 @@ E("s8f-u2-mass-weight", 2, ["SC8.4.8"], 1, "gen", function () {
     {});
 }, ["Quantité de matière : masse et balance. Attraction de la gravité : poids et dynamomètre.", "Submerger change l'attraction que tu mesures, jamais la matière dans la brique."]);
 
-E("s8f-u2-moon-suitcase", 2, ["SC8.4.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the guide's exact mass versus weight scenario recognized: mass unchanged, weight falls with gravity; the solution itself notes this precise scenario separates the two ideas. Recognition test.
+// LEVELBASIS: s8f-u2-moon-suitcase=recognize the guide's mass versus weight account (SC8.4.8)
+E("s8f-u2-moon-suitcase", 2, ["SC8.4.8"], 2, "var", varset([
   function () {
     return mcq("La valise d'une astronaute est remplie jusqu'à la limite de mission de 20 kg sur la Terre. À la station spatiale de la Lune, l'astronaute trouve que la valise pèse sensiblement moins, et s'inquiète que quelque chose a été retiré. Une collègue dit que rien ne manque. Qui a raison, et pourquoi?",
       "La collègue : la masse de la valise est toujours de 20 kg parce que sa matière est inchangée; son poids a baissé parce que la gravité de la Lune est plus faible que celle de la Terre",
@@ -510,7 +639,9 @@ E("s8f-u2-balls", 2, ["SC8.4.9"], 1, "gen", function () {
     {});
 }, ["Même taille, même eau déplacée. Qu'est-ce qui diffère d'une balle à l'autre?", "Le poids est la variable; la flottabilité est presque fixe selon la taille."]);
 
-E("s8f-u2-cr-piggyback", 2, ["SC8.4.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer is the taught buoyant force explanation produced (the submerged brother's weight is partly carried by the water). Recognition test.
+// LEVELBASIS: s8f-u2-cr-piggyback=produce the taught buoyant force explanation (SC8.4.9)
+E("s8f-u2-cr-piggyback", 2, ["SC8.4.9"], 2, "var", varset([
   function () {
     return textq("Un élève trouve beaucoup plus facile de porter un petit frère sur son dos dans une piscine que dans le salon, même si la masse du frère est la même aux deux endroits. Explique la différence au moyen des forces de flottabilité. (3 points)",
       ["dans la piscine, l'eau exerce une force de flottabilité sur le frère", "la force de flottabilité agit à l'opposé de son poids, donc l'élève ne soutient que la différence", "sa masse et son vrai poids sont inchangés; la charge apparente est réduite"],
@@ -545,7 +676,9 @@ E("s8f-u2-calc-force", 2, ["SC8.4.10"], 2, "gen", function () {
     {});
 }, ["La pression est partagée; la force augmente en proportion de la surface. Trouve d'abord la pression, puis applique-la au grand piston.", "Le rapport des surfaces et le rapport des forces sont le même nombre."]);
 
-E("s8f-u2-calc-area", 2, ["SC8.4.10"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Recall and rearrange A = F/P, then one division; more than one cued step, so it sits above the Level 1 line, but the path is the taught one throughout. Level 2 boundary.
+// LEVELBASIS: s8f-u2-calc-area=rearrange and apply the pressure relation (SC8.4.10)
+E("s8f-u2-calc-area", 2, ["SC8.4.10"], 2, "gen", function () {
   var pairs = [[200, 50], [1000, 200], [500, 25], [2400, 400], [800, 80], [360, 60], [1500, 300], [720, 90]];
   var pr = pick(pairs);
   var F = pr[0], P = pr[1], A = F / P;
@@ -630,7 +763,9 @@ E("s8f-u2-personal", 2, ["SC8.5.1"], 1, "gen", function () {
     {});
 }, ["Nomme le fluide, puis la propriété dont l'activité dépend.", "La pâte et l'huile sont des histoires de viscosité; le pneu est une histoire de compressibilité."]);
 
-E("s8f-u2-winter-oil", 2, ["SC8.5.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught temperature and viscosity account recognized among distractors that fail on their face. Recognition test.
+// LEVELBASIS: s8f-u2-winter-oil=recognize the taught temperature and viscosity account (SC8.5.1)
+E("s8f-u2-winter-oil", 2, ["SC8.5.1"], 2, "var", varset([
   function () {
     return mcq("Deux moteurs identiques sont remplis de la même huile. L'un roule dans un garage chaud; l'autre est stationné dehors pendant une vague de froid de janvier à St. John's. À un démarrage à froid, l'huile du moteur extérieur circule mal et le moteur s'use plus vite. Quelle explication relie l'observation à la science des fluides?",
       "Le froid a augmenté la viscosité de l'huile, donc elle a résisté à l'écoulement vers les pièces mobiles; les particules de l'huile, bougeant lentement et restant près, ont produit plus de friction interne",
@@ -668,7 +803,9 @@ E("s8f-u2-cleaning", 2, ["SC8.5.2"], 2, "var", varset([
   }
 ]), ["L'eau ordinaire échoue sur la graisse. Que font les particules de nettoyage que l'eau ne peut pas faire?", "Entourer, soulever, suspendre, rincer : les quatre étapes."]);
 
-E("s8f-u2-cr-cleaning-claim", 2, ["SC8.5.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The claim's flaw is the unit's standard confusion (viscosity is not cleaning strength), and the fair test the item asks for is the taught fair test frame applied to it. Recognition test.
+// LEVELBASIS: s8f-u2-cr-cleaning-claim=evaluate a viscosity claim and apply the fair test frame (SC8.5.2)
+E("s8f-u2-cr-cleaning-claim", 2, ["SC8.5.2"], 2, "var", varset([
   function () {
     return textq("Une publicité affirme : « Les fluides de nettoyage plus épais nettoient mieux, parce qu'une viscosité élevée veut dire un nettoyage plus fort. » Évalue cette affirmation : énonce ce que l'affirmation comprend bien ou mal au sujet de la viscosité, et décris un test équitable qui réglerait si un nettoyant de viscosité plus élevée nettoie réellement mieux. (4 points)",
       ["la viscosité est la résistance à l'écoulement, et non la force de nettoyage", "le nettoyage dépend de l'action du détergent sur la saleté et la graisse", "un test équitable garde la quantité de nettoyant, la surface, la saleté et le frottage les mêmes en variant le nettoyant", "un résultat mesurable comme la propreté jugée de la même façon pour chacun"],
@@ -741,7 +878,9 @@ E("s8f-u2-disciplines", 2, ["SC8.5.5"], 1, "var", varset([
 
 /* ---------- SC8.5.6 Les technologies de la masse volumique et de la flottabilité ---------- */
 
-E("s8f-u2-pfd", 2, ["SC8.5.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the guide's own aging explanation recognized: the foam compresses and grows denser, so the jacket adds less low-density volume and lifts less. Recognition test.
+// LEVELBASIS: s8f-u2-pfd=recognize the guide's life jacket aging account (SC8.5.6)
+E("s8f-u2-pfd", 2, ["SC8.5.6"], 2, "var", varset([
   function () {
     return mcq("Un gilet de sauvetage qui a servi pendant de nombreuses années est retiré parce qu'il ne garde plus un nageur à flot aussi bien qu'il le devrait. Quel énoncé donne l'explication correcte, et le principe sur lequel le gilet a été construit?",
       "Le gilet fonctionne en abaissant la masse volumique moyenne du nageur sous celle de l'eau; au fil des années, sa mousse se comprime et devient plus dense, donc il ajoute moins de volume de faible masse volumique et soulève moins",
@@ -765,7 +904,9 @@ E("s8f-u2-submarine", 2, ["SC8.5.6"], 2, "var", varset([
   }
 ]), ["Inonder ajoute de la masse sans ajouter de volume. Suis la masse volumique moyenne.", "Plus dense que la mer veut dire vers le bas."]);
 
-E("s8f-u2-average-density", 2, ["SC8.5.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the one taught concept, average density, recognized as the single idea explaining both pairs (waterlogged stick and steel ship) among single-cause slogans. Recognition test.
+// LEVELBASIS: s8f-u2-average-density=recognize the taught average density account (SC8.5.6)
+E("s8f-u2-average-density", 2, ["SC8.5.6"], 2, "var", varset([
   function () {
     return mcq("Un bateau de bois flotte pendant des décennies, mais un bâton gorgé d'eau du même bois coule. Un bloc d'acier solide coule instantanément, mais un navire d'acier flotte. Quelle idée unique explique les deux paires?",
       "La masse volumique moyenne : ce qui compte est la masse totale divisée par le volume total de l'objet entier, y compris les espaces d'air et l'eau absorbée qu'il transporte",
@@ -878,7 +1019,9 @@ E("s8f-u2-discrepancy-flow", 2, ["SC8.6.3"], 2, "var", varset([
   }
 ]), ["Trois groupes s'accordent et un est loin. Où un scientifique regarde-t-il en premier?", "Un essai bizarre a habituellement une cause bizarre dans sa façon d'être mené."]);
 
-E("s8f-u2-discrepancy-density", 2, ["SC8.6.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Both explanations are given in the stem and are settled by taught checks: the stated shared-source fact (all bars cut from one sheet) excludes the alloy, and under-reading the volume inflates the computed density in exactly the observed direction; no explanation has to be generated. (The French guide numbers this indicator SC8.6.3 against the English SC8.6.9.) Level 2 boundary.
+// LEVELBASIS: s8f-u2-discrepancy-density=judge two given density explanations by taught checks (SC8.6.3)
+E("s8f-u2-discrepancy-density", 2, ["SC8.6.3"], 2, "var", varset([
   function () {
     return mcq("Quatre groupes mesurent la masse volumique de la même barre d'aluminium. Trois rapportent 2,7 g/cm3. Le quatrième rapporte 3,4 g/cm3 et offre deux explications : (1) sa barre était un alliage différent; (2) il a lu le niveau du cylindre gradué d'en haut au lieu d'au niveau des yeux, sous-consignant le volume. Les barres ont toutes été coupées d'une seule feuille. Quelle évaluation est la plus forte?",
       "L'explication (2) est celle à appliquer : la source partagée exclut un alliage différent, et sous-consigner le volume gonfle la masse volumique calculée exactement dans la direction observée, donc le groupe devrait remesurer au niveau des yeux",
@@ -892,7 +1035,9 @@ E("s8f-u2-discrepancy-density", 2, ["SC8.6.3"], 3, "var", varset([
 
 /* ---------- SC8.6.4 Compiler et afficher les données en histogramme ---------- */
 
-E("s8f-u2-bargraph", 2, ["SC8.6.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The bar graph is the taught display for separate categories, and the partner's misreading is corrected by the taught reading rule (the longest flow time is the most viscous liquid). Recognition test.
+// LEVELBASIS: s8f-u2-bargraph=read viscosity data and apply the taught display rule (SC8.6.4)
+E("s8f-u2-bargraph", 2, ["SC8.6.4"], 2, "var", varset([
   function () {
     var q = mcq("Un groupe a mesuré les temps d'écoulement de quatre liquides et les a affichés dans le diagramme à bandes montré. Son partenaire de laboratoire affirme que le graphique prouve que le liquide B est le plus visqueux parce que sa bande est « au milieu ». Quelle évaluation de l'affichage et de l'affirmation est correcte?",
       "Le diagramme à bandes est un affichage approprié pour comparer des liquides séparés, mais l'affirmation le lit mal : le liquide le plus visqueux est celui avec le temps d'écoulement le plus long, le liquide D",
@@ -920,7 +1065,9 @@ E("s8f-u2-graph-choice", 2, ["SC8.6.4"], 1, "var", varset([
 
 /* ---------- SC8.6.5 Réaliser des procédures qui contrôlent les variables (CORE) ---------- */
 
-E("s8f-u2-variables", 2, ["SC8.6.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught variable role frame is applied to a described experiment; the roles are identified, not designed. Recognition test.
+// LEVELBASIS: s8f-u2-variables=identify variable roles in a described experiment (SC8.6.5)
+E("s8f-u2-variables", 2, ["SC8.6.5"], 2, "var", varset([
   function () {
     return mcq("Un groupe vérifie si la température influe sur le débit de l'huile de cuisson. Il réchauffe ou refroidit l'huile à trois températures, verse 100 mL dans le même entonnoir chaque fois, et chronomètre chaque versement. Quelle identification des variables est correcte?",
       "Variable changée : la température de l'huile. Variable mesurée : le temps d'écoulement. Gardés les mêmes : l'huile, son volume, et l'entonnoir",
@@ -932,7 +1079,9 @@ E("s8f-u2-variables", 2, ["SC8.6.5"], 3, "var", varset([
   }
 ]), ["Trie par rôle : ce qu'ils ont réglé, ce qu'ils ont mesuré, ce qu'ils ont gelé en place.", "La variable changée est celle de la question vérifiée."]);
 
-E("s8f-u2-cr-design-viscosity", 2, ["SC8.6.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem lists every element of the taught design frame (method, changed and measured variables, controls, fairness and repetition); the design is assembled from named parts. Design test.
+// LEVELBASIS: s8f-u2-cr-design-viscosity=design a viscosity test in the taught frame (SC8.6.5)
+E("s8f-u2-cr-design-viscosity", 2, ["SC8.6.5"], 2, "var", varset([
   function () {
     return textq("Conçois une recherche contrôlée pour comparer les viscosités de trois liquides : l'eau, l'huile de cuisson et le miel. Ton plan doit énoncer la méthode que tu utiliseras pour les comparer, la variable que tu changeras, la variable que tu mesureras, au moins deux variables que tu garderas les mêmes, et comment tu rendras la comparaison équitable et répétable. (4 points)",
       ["une méthode qui fonctionne comme chronométrer l'écoulement dans le même entonnoir ou sur la même rampe", "le liquide comme variable changée", "le temps d'écoulement ou la distance comme variable mesurée", "la quantité de liquide, l'appareil, la température et les répétitions gardés les mêmes"],
@@ -994,7 +1143,9 @@ E("s8f-u2-displacement", 2, ["SC8.6.8"], 1, "var", varset([
   }
 ]), ["Le volume est la montée. Quel choix mesure réellement une montée?", "Entièrement submergée, descendue doucement, soustrais les niveaux."]);
 
-E("s8f-u2-displacement-error", 2, ["SC8.6.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The group's own notes state the flaw (the cube stuck out of the water and wedged in a narrow cylinder); what the item tests is the taught validity requirement recognized, and the student is not asked to explain an error the stem has not already named. Error framing.
+// LEVELBASIS: s8f-u2-displacement-error=recognize the taught displacement validity requirement (SC8.6.8)
+E("s8f-u2-displacement-error", 2, ["SC8.6.8"], 2, "var", varset([
   function () {
     return mcq("Un groupe détermine le volume d'un cube de métal par déplacement et obtient 14 mL, mais calculer à partir des côtés mesurés du cube donne 27 cm3. Ses notes disent que le cube « dépassait un peu de l'eau » dans le cylindre, qui était aussi trop étroit, donc le cube s'est coincé contre les côtés. Quel jugement évalue le mieux son résultat de déplacement?",
       "La valeur de déplacement est invalide : le cube n'était pas entièrement submergé, donc il a déplacé moins que son volume entier, et le coincement a empiré les choses; il a besoin d'un récipient plus large et d'une submersion complète",
@@ -1071,3 +1222,156 @@ E("s8f-u2-units", 2, ["SC8.6.9"], 1, "var", varset([
    des examens composés. */
 var NO_COMPOSE_U2 = { "s8f-u2-cr-design-viscosity": true };
 BANK.forEach(function (e) { if (NO_COMPOSE_U2[e.id]) { e.noCompose = true; } });
+
+/* Ajouts de l'allongement (20 nov. 2026). */
+E("s8f-u2-viscosite-facteur", 2, ["SC8.4.2"], 2, "var", varset([
+  function () {
+    return mcq("Une élève fait couler du miel froid du réfrigérateur et du miel tiède dans deux entonnoirs identiques : le miel tiède s'écoule beaucoup plus vite. Quel facteur de la viscosité est mis en évidence?",
+      "La température : réchauffer un liquide diminue sa viscosité et le fait couler plus facilement",
+      ["La pression exercée par le poids : le miel tiède pèserait plus lourd que le miel froid et pousserait donc plus fort dans le col étroit de l'entonnoir pendant l'écoulement", "La grosseur des particules du liquide : le froid du réfrigérateur fait grossir de façon permanente les particules du miel, qui peinent ensuite à traverser l'entonnoir", "La forme du contenant : l'entonnoir du miel tiède était forcément plus large que l'autre"],
+      "Même miel, même entonnoir : seule la température change, et le liquide chaud coule plus vite. <b>La température : réchauffer un liquide diminue sa viscosité</b>.", {});
+  },
+  function () {
+    return mcq("Un mécanicien choisit une huile à moteur plus fluide pour l'hiver et une huile plus épaisse pour l'été. Sur quel principe repose ce choix?",
+      "La viscosité de l'huile diminue quand elle se réchauffe : une huile fluide à froid devient trop mince à chaud si elle n'est pas choisie en conséquence",
+      ["La viscosité d'une huile à moteur augmente toujours quand elle se réchauffe dans le moteur, donc la saison chaude exige l'huile la plus mince et la plus fluide possible", "La température de fonctionnement ne change jamais, en aucune circonstance, la viscosité d'une huile à moteur : le choix entre les grades est une simple question de prix d'achat", "L'huile d'hiver est plus épaisse parce que le froid épaissit toutes les huiles de la même façon"],
+      "Le froid épaissit l'huile et la chaleur l'amincit; le grade est choisi pour garder une viscosité utile à la température de service. <b>La viscosité de l'huile diminue quand elle se réchauffe</b>.", {});
+  },
+  function () {
+    return mcq("On compare le temps d'écoulement d'une bille dans trois liquides à la même température : l'eau (rapide), l'huile végétale (moyen) et le sirop de maïs (très lent). Que compare-t-on?",
+      "La viscosité propre à chaque liquide : le sirop, le plus visqueux, résiste le plus à l'écoulement de la bille",
+      ["La densité des liquides seulement : une bille métallique tombe toujours et nécessairement plus vite dans le liquide le plus dense des trois cylindres, quel qu'il soit", "La température des trois liquides : la vitesse de chute de la bille révèle directement lequel des trois liquides est le plus chaud au moment de l'essai en laboratoire", "La masse de la bille, qui change selon le liquide dans lequel on la laisse tomber"],
+      "À température égale, la résistance à l'écoulement diffère selon le liquide : c'est sa viscosité. <b>La viscosité propre à chaque liquide : le sirop est le plus visqueux</b>.", {});
+  },
+  function () {
+    return mcq("Une sauce tomate trop liquide est mise à mijoter à découvert pour l'épaissir. Pourquoi cette méthode fonctionne-t-elle?",
+      "L'eau s'évapore pendant le mijotage : la sauce devient plus concentrée et sa viscosité augmente",
+      ["La chaleur du mijotage détruit progressivement les particules de tomate de la sauce, qui devient alors épaisse et presque solide, comme une gelée ferme de fruits", "Le mijotage à découvert ajoute de grandes quantités d'air brassé à la sauce tomate, et les sauces fortement aérées sont toujours beaucoup plus épaisses que les autres", "Le sel des tomates se transforme en amidon pendant la cuisson à feu doux prolongée"],
+      "Enlever de l'eau concentre la sauce et augmente sa viscosité. <b>L'eau s'évapore : la sauce devient plus concentrée et plus visqueuse</b>.", {});
+  }
+]), ["La viscosité est la résistance à l'écoulement; repère ce qui a changé.", "Chauffer un liquide diminue sa viscosité; le concentrer l'augmente."]);
+
+
+E("s8f-u2-densite-quotidien", 2, ["SC8.4.6"], 2, "var", varset([
+  function () {
+    return mcq("Une canette de boisson gazeuse ordinaire coule dans un seau d'eau, tandis qu'une canette de la version diète flotte. Les deux canettes ont le même volume. Qu'est-ce qui explique la différence?",
+      "La canette ordinaire a une masse plus grande pour le même volume : sa densité moyenne dépasse celle de l'eau",
+      ["La canette de boisson diète contient un gaz spécial très léger qui la rend plus légère que l'air ambiant autour du seau et la fait flotter à la surface", "La canette de boisson ordinaire est fabriquée d'un métal beaucoup plus épais et plus lourd que le métal mince utilisé pour la canette de boisson diète", "L'eau du seau pousse moins fort sur la canette ordinaire que sur la canette diète"],
+      "À volume égal, flotter ou couler dépend de la densité moyenne : la canette ordinaire, plus massive (sucre dissous), dépasse la densité de l'eau. <b>Sa densité moyenne dépasse celle de l'eau</b>.", {});
+  },
+  function () {
+    return mcq("Un œuf frais coule dans l'eau du robinet, mais flotte quand on dissout beaucoup de sel dans l'eau. Qu'est-ce qui explique ce changement?",
+      "Le sel dissous augmente la densité de l'eau jusqu'à dépasser celle de l'œuf, qui flotte alors",
+      ["Le sel de table dissous rend l'œuf frais plus léger en dissolvant lentement une bonne partie de sa coquille calcaire pendant toute la durée de l'expérience", "Le sel dissous fait lentement grossir l'œuf frais dans le verre, et les objets plus gros et plus volumineux flottent toujours beaucoup mieux que les objets petits", "L'eau salée pousse vers le haut parce qu'elle est plus chaude que l'eau du robinet"],
+      "L'œuf ne change pas; c'est la densité du liquide qui augmente avec le sel dissous, jusqu'à dépasser celle de l'œuf. <b>Le sel dissous augmente la densité de l'eau</b>.", {});
+  },
+  function () {
+    return mcq("Une montgolfière s'élève quand on chauffe l'air de son enveloppe. Qu'est-ce qui explique la montée?",
+      "L'air chauffé se dilate et devient moins dense que l'air extérieur plus froid, donc le ballon monte",
+      ["L'air chauffé par le brûleur devient beaucoup plus dense que l'air extérieur froid qui entoure le ballon, et cette densité plus grande pousse l'enveloppe vers le haut", "Le brûleur de la montgolfière produit un gaz de combustion spécial, plus lourd que l'air, qui s'accumule sous l'enveloppe et la soulève par en dessous", "La chaleur rend l'enveloppe du ballon plus légère en faisant fondre une partie du tissu"],
+      "Chauffer l'air le rend moins dense que l'air ambiant; l'ensemble, moins dense, s'élève. <b>L'air chauffé devient moins dense que l'air extérieur</b>.", {});
+  },
+  function () {
+    return mcq("Dans une vinaigrette non brassée, l'huile se retrouve toujours au-dessus du vinaigre. Qu'est-ce qui explique cet ordre?",
+      "L'huile est moins dense que le vinaigre (une solution aqueuse), donc elle flotte au-dessus",
+      ["L'huile d'olive est beaucoup plus dense que le vinaigre aqueux, et en cuisine les liquides les plus denses montent toujours d'eux-mêmes jusqu'à la surface du mélange", "Le vinaigre acide attire lentement l'huile vers le haut du contenant par une force magnétique faible mais constante qui agit entre les deux liquides non mélangés", "L'huile a été versée en dernier, et le dernier liquide versé reste toujours sur le dessus"],
+      "Les liquides non miscibles se rangent par densité : le moins dense, l'huile, reste au-dessus. <b>L'huile est moins dense que le vinaigre</b>.", {});
+  }
+]), ["Flotter ou couler compare la densité moyenne de l'objet à celle du liquide.", "Si la densité du liquide dépasse celle de l'objet, l'objet flotte."]);
+
+
+E("s8f-u2-masse-poids-lieux", 2, ["SC8.4.8"], 2, "gen", function () {
+  var m = pick([2, 4, 5, 8, 10, 15, 20, 25, 30, 40, 50, 60, 80, 100]);
+  var lieu = pick([
+    { n: "la Lune", g: 1.6, f: "environ le sixième de la gravité terrestre" },
+    { n: "Mars", g: 3.7, f: "un peu plus du tiers de la gravité terrestre" },
+    { n: "Jupiter", g: 24.8, f: "environ deux fois et demie la gravité terrestre" },
+    { n: "la Station spatiale internationale (en orbite)", g: 0, f: "la chute libre continue" }
+  ]);
+  var wT = Math.round(m * 9.8);
+  var wL = Math.round(m * lieu.g);
+  if (lieu.g === 0) {
+    return mcq("Une trousse d'outils de " + m + " kg est apportée dans " + lieu.n + ". Qu'arrive-t-il à sa masse et à son poids?",
+      "Sa masse reste " + m + " kg, mais son poids devient pratiquement nul : en chute libre, elle flotte comme si elle ne pesait rien",
+      ["Sa masse devient nulle elle aussi, en même temps que son poids, parce qu'il n'y a plus aucune gravité pour retenir la matière de la trousse en orbite",
+       "Son poids mesuré reste exactement le même que celui qu'elle avait sur la Terre, parce que le poids d'un objet ne dépend que de sa masse et de rien d'autre",
+       "Sa masse augmente légèrement pendant le voyage, parce que tous les objets gonflent toujours un peu quand ils se trouvent dans le vide de l'espace"],
+      "La masse (la quantité de matière) ne change pas de lieu; le poids dépend de la gravité, et en chute libre orbitale le poids apparent est nul. <b>Sa masse reste " + m + " kg, mais son poids devient pratiquement nul</b>.", { m: m, lieu: lieu.n });
+  }
+  return mcq("Une trousse d'outils de " + m + " kg pèse environ " + wT + " N sur la Terre. On l'apporte sur " + lieu.n + ", où la gravité vaut " + String(lieu.g).replace(".", ",") + " N/kg (" + lieu.f + "). Quels sont sa masse et son poids là-bas?",
+    "Sa masse reste " + m + " kg et son poids devient environ " + wL + " N",
+    ["Sa masse devient environ " + Math.round(m * lieu.g / 9.8) + " kg et son poids reste " + wT + " N",
+     "Sa masse et son poids deviennent tous les deux environ " + wL + " dans leurs unités respectives",
+     "Sa masse reste " + m + " kg et son poids reste exactement " + wT + " N, comme sur la Terre"],
+    "La masse ne change pas de lieu : " + m + " kg partout. Le poids se calcule par masse × gravité du lieu : " + m + " × " + String(lieu.g).replace(".", ",") + " \u2248 <b>" + wL + " N</b>.", { m: m, lieu: lieu.n });
+}, ["La masse est la quantité de matière : elle ne change pas de lieu.", "Le poids vaut masse × gravité du lieu; recalcule-le sur place."]);
+
+
+E("s8f-u2-cr-viscosite-test", 2, ["SC8.4.2"], 2, "var", varset([
+  function () {
+    return textq("Une élève veut vérifier si la température change la viscosité de l'huile végétale. Elle verse la même quantité d'huile, une fois froide du réfrigérateur et une fois tiède, dans deux entonnoirs identiques et chronomètre l'écoulement. Décris ce qu'elle doit garder identique dans les deux essais, ce qu'elle mesure, et le résultat auquel la théorie permet de s'attendre. (3 points)",
+      ["Elle doit utiliser la même quantité d'huile et des entonnoirs identiques dans les deux essais."],
+      "Points de notation (3) : 1 point pour les variables gardées identiques (même huile, même quantité, entonnoirs identiques, même façon de chronométrer; seule la température change). 1 point pour la mesure (le temps d'écoulement complet, répété pour fiabilité). 1 point pour le résultat attendu et son explication (l'huile tiède s'écoule plus vite, car réchauffer un liquide diminue sa viscosité). Réponse modèle : Même huile, même volume, entonnoirs identiques : seule la température diffère. <b>L'huile tiède s'écoulera plus vite, parce que sa viscosité est plus faible que celle de l'huile froide</b>.", {});
+  },
+  function () {
+    return textq("Un élève veut comparer la viscosité de trois liquides (eau, huile végétale, sirop de maïs) en laissant tomber une bille identique dans trois cylindres remplis à la même hauteur, tous à la température ambiante. Décris ce qu'il doit garder identique, ce qu'il mesure, et comment il classera les liquides du moins visqueux au plus visqueux. (3 points)",
+      ["Il doit utiliser des cylindres identiques remplis à la même hauteur et la même bille."],
+      "Points de notation (3) : 1 point pour les variables gardées identiques (même bille, cylindres identiques, même hauteur de liquide, même température, lâcher de la bille de la même façon au centre). 1 point pour la mesure (le temps que la bille met à atteindre le fond, répété pour fiabilité). 1 point pour le classement attendu (eau la moins visqueuse, chute la plus rapide; puis l'huile; le sirop le plus visqueux, chute la plus lente, car un liquide visqueux résiste davantage au mouvement). Réponse modèle : La bille tombe le plus vite dans l'eau et le plus lentement dans le sirop. <b>Le classement est donc : eau (moins visqueuse), huile, sirop de maïs (plus visqueux)</b>.", {});
+  },
+  function () {
+    return textq("Une entreprise veut choisir, pour une machine extérieure utilisée toute l'année, entre une huile A qui coule bien à froid mais devient très mince à chaud, et une huile B qui coule un peu plus lentement à froid mais garde presque la même viscosité à chaud. Explique, à l'aide de la viscosité et de la température, quel choix protège le mieux la machine, et un inconvénient du choix retenu. (3 points)",
+      ["La viscosité d'une huile diminue quand la température augmente."],
+      "Points de notation (3) : 1 point pour rappeler le principe (la viscosité diminue quand la température augmente; une huile trop mince à chaud ne protège plus les pièces, une huile trop épaisse à froid circule mal au démarrage). 1 point pour un choix justifié (l'huile B, dont la viscosité reste assez stable, protège la machine dans les deux saisons; l'huile A deviendrait trop mince en été). 1 point pour un inconvénient du choix retenu (l'huile B coule plus lentement à froid : démarrages un peu moins bien lubrifiés par grand froid, ou coût plus élevé). Réponse modèle : L'huile B garde une viscosité utile été comme hiver, ce qui protège les pièces toute l'année. <b>Son inconvénient : par grand froid, elle circule plus lentement au démarrage que l'huile A</b>.", {});
+  }
+]), ["Un test juste change une seule variable et garde les autres identiques.", "Annonce le résultat attendu et relie-le au comportement de la viscosité."]);
+
+/* CR denomination tranche additions (Nov 20, 2026): written
+   entries closing the exact CR denomination gaps named in
+   CR-Denomination-Gap-2026-11-20.md: s8f-u2-cr-viscosite-experience
+   closes Unit 2 Test 1 (4 marks, Level 3); s8f-u2-cr-ballon
+   closes Unit 2 Test 2 (2 marks, Level 2). SME-flagged for the
+   specialist pass. */
+
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. All four parts are named in the stem; the ranking is read off the given times, the particle explanation and the temperature prediction are the taught particle account, and the design is the unit's standard falling-ball or funnel comparison. Design test.
+// LEVELBASIS: s8f-u2-cr-viscosite-experience=carry out the taught viscosity comparison and particle explanation (SC8.4.1, SC8.4.2)
+E("s8f-u2-cr-viscosite-experience", 2, ["SC8.4.1", "SC8.4.2"], 2, "var", varset([
+  function () {
+    return textq("Dans une expérience, on laisse tomber une bille identique dans des cylindres remplis à la même hauteur de trois liquides, et on chronomètre la chute de la bille sur la même distance. À 20 degrés Celsius, les temps de chute sont : eau 1 s, huile à moteur 6 s, sirop de maïs 18 s. À 5 degrés Celsius, les temps sont : eau 1 s, huile à moteur 15 s, sirop de maïs 44 s. (a) Classe les trois liquides par viscosité à chaque température, d'après les données. (1 point) (b) Explique ce classement à l'aide de la théorie particulaire. (1 point) (c) Explique pourquoi les temps de chute changent quand la température baisse. (1 point) (d) Prédis, avec une raison, ce qui arriverait aux temps de chute à une température encore plus froide, à moins 10 degrés Celsius. (1 point) (4 points)",
+      ["le sirop de maïs est le plus visqueux, puis l'huile à moteur, puis l'eau, aux deux températures", "un temps de chute plus long veut dire une plus grande résistance à l'écoulement", "la friction et l'attraction entre les particules du sirop sont les plus fortes", "au froid, les particules bougent plus lentement et restent plus près, donc la viscosité augmente"],
+      "<b>Réponse modèle :</b> (a) Aux deux températures, le classement est le même : le sirop de maïs est le plus visqueux, puis l'huile à moteur, puis l'eau, la moins visqueuse. Un liquide plus visqueux résiste davantage au mouvement, donc la bille y tombe le plus lentement. (b) Selon la théorie particulaire, la viscosité vient de la friction et de l'attraction entre les particules du liquide. Les particules du sirop de maïs se déplacent difficilement les unes par rapport aux autres, donc elles freinent fortement la bille; celles de l'eau glissent facilement les unes sur les autres, donc la bille y tombe presque librement, et l'huile se situe entre les deux. (c) Quand la température baisse, les particules perdent de l'énergie, bougent plus lentement et restent plus près les unes des autres. La friction entre elles augmente, la viscosité de chaque liquide augmente, et la bille tombe plus lentement, surtout dans les liquides déjà visqueux. (d) À moins 10 degrés Celsius, les temps de chute seraient encore plus longs qu'à 5 degrés, et le sirop de maïs serait presque immobile, parce que le refroidissement supplémentaire ralentirait encore ses particules et augmenterait encore sa viscosité. L'ordre des trois liquides resterait le même.<br><br><b>Points d'attribution :</b> 1 point pour le classement correct aux deux températures (sirop de maïs, huile à moteur, eau), lu à partir des temps. 1 point pour l'explication du classement par la friction ou l'attraction entre les particules, différente d'un liquide à l'autre. 1 point pour l'explication du changement avec la température (des particules plus lentes et plus rapprochées donnent plus de friction et une viscosité plus élevée). 1 point pour la prédiction à la température plus froide (des temps encore plus longs, avec la même raison de particules).",
+      {});
+  },
+  function () {
+    return textq("Dans une expérience, des quantités égales de trois liquides sont versées dans des entonnoirs identiques, et on chronomètre l'écoulement complet de chaque liquide. À 25 degrés Celsius, les temps d'écoulement sont : huile végétale 4 s, glycérol 26 s, miel 62 s. À 10 degrés Celsius, les temps sont : huile végétale 9 s, glycérol 74 s, miel 185 s. (a) Classe les trois liquides par viscosité à chaque température, d'après les données. (1 point) (b) Explique ce classement à l'aide de la théorie particulaire. (1 point) (c) Explique pourquoi les temps d'écoulement changent quand la température baisse. (1 point) (d) Prédis, avec une raison, ce qui arriverait aux temps d'écoulement à une température encore plus froide, à 0 degré Celsius. (1 point) (4 points)",
+      ["le miel est le plus visqueux, puis le glycérol, puis l'huile végétale, aux deux températures", "un temps d'écoulement plus long veut dire une plus grande résistance à l'écoulement", "la friction et l'attraction entre les particules du miel sont les plus fortes", "au froid, les particules bougent plus lentement et restent plus près, donc la viscosité augmente"],
+      "<b>Réponse modèle :</b> (a) Aux deux températures, le classement est le même : le miel est le plus visqueux, puis le glycérol, puis l'huile végétale, la moins visqueuse. Un liquide plus visqueux s'écoule plus lentement, donc son temps d'écoulement est le plus long. (b) Selon la théorie particulaire, la viscosité vient de la friction et de l'attraction entre les particules du liquide. Les particules du miel résistent fortement à passer les unes devant les autres, donc le miel s'écoule très lentement; celles de l'huile végétale glissent beaucoup plus facilement, et le glycérol se situe entre les deux. (c) Quand la température baisse, les particules perdent de l'énergie, bougent plus lentement et restent plus près les unes des autres. La friction entre elles augmente, la viscosité de chaque liquide augmente, et l'écoulement prend plus de temps, avec l'effet le plus marqué sur le miel. (d) À 0 degré Celsius, les temps d'écoulement seraient encore plus longs qu'à 10 degrés, et le miel coulerait à peine, parce que le refroidissement supplémentaire ralentirait encore ses particules et augmenterait encore sa viscosité. L'ordre des trois liquides resterait le même.<br><br><b>Points d'attribution :</b> 1 point pour le classement correct aux deux températures (miel, glycérol, huile végétale), lu à partir des temps. 1 point pour l'explication du classement par la friction ou l'attraction entre les particules, différente d'un liquide à l'autre. 1 point pour l'explication du changement avec la température (des particules plus lentes et plus rapprochées donnent plus de friction et une viscosité plus élevée). 1 point pour la prédiction à la température plus froide (des temps encore plus longs, avec la même raison de particules).",
+      {});
+  },
+  function () {
+    return textq("Dans une expérience, on laisse tomber une bille identique dans des cylindres remplis à la même hauteur de trois huiles à moteur de grades différents, et on chronomètre la chute de la bille sur la même distance. À 20 degrés Celsius, les temps de chute sont : huile légère 3 s, huile moyenne 8 s, huile lourde 21 s. À 0 degré Celsius, les temps sont : huile légère 7 s, huile moyenne 23 s, huile lourde 58 s. (a) Classe les trois huiles par viscosité à chaque température, d'après les données. (1 point) (b) Explique ce classement à l'aide de la théorie particulaire. (1 point) (c) Explique pourquoi les temps de chute changent quand la température baisse. (1 point) (d) Prédis, avec une raison, ce qui arriverait aux temps de chute à une température encore plus froide, à moins 20 degrés Celsius. (1 point) (4 points)",
+      ["l'huile lourde est la plus visqueuse, puis l'huile moyenne, puis l'huile légère, aux deux températures", "un temps de chute plus long veut dire une plus grande résistance à l'écoulement", "la friction et l'attraction entre les particules de l'huile lourde sont les plus fortes", "au froid, les particules bougent plus lentement et restent plus près, donc la viscosité augmente"],
+      "<b>Réponse modèle :</b> (a) Aux deux températures, le classement est le même : l'huile lourde est la plus visqueuse, puis l'huile moyenne, puis l'huile légère, la moins visqueuse. Un liquide plus visqueux résiste davantage au mouvement, donc la bille y tombe le plus lentement. (b) Selon la théorie particulaire, la viscosité vient de la friction et de l'attraction entre les particules du liquide. Les particules de l'huile lourde se déplacent difficilement les unes par rapport aux autres et freinent fortement la bille; celles de l'huile légère glissent plus facilement les unes sur les autres, et l'huile moyenne se situe entre les deux. (c) Quand la température baisse, les particules perdent de l'énergie, bougent plus lentement et restent plus près les unes des autres. La friction entre elles augmente, la viscosité de chaque huile augmente, et la bille tombe plus lentement, avec l'effet le plus marqué sur l'huile lourde. (d) À moins 20 degrés Celsius, les temps de chute seraient encore plus longs qu'à 0 degré, parce que le refroidissement supplémentaire ralentirait encore les particules et augmenterait encore la viscosité de chaque huile. L'ordre des trois huiles resterait le même.<br><br><b>Points d'attribution :</b> 1 point pour le classement correct aux deux températures (huile lourde, huile moyenne, huile légère), lu à partir des temps. 1 point pour l'explication du classement par la friction ou l'attraction entre les particules, différente d'un liquide à l'autre. 1 point pour l'explication du changement avec la température (des particules plus lentes et plus rapprochées donnent plus de friction et une viscosité plus élevée). 1 point pour la prédiction à la température plus froide (des temps encore plus longs, avec la même raison de particules).",
+      {});
+  }
+]), ["Dans ces données, un temps plus long veut toujours dire une viscosité plus élevée.", "Utilise les particules deux fois : une fois pour comparer les liquides, une fois pour expliquer l'effet du froid."]);
+
+E("s8f-u2-cr-ballon", 2, ["SC8.4.5"], 2, "var", varset([
+  function () {
+    return textq("À un festival, une montgolfière s'élève quand son brûleur chauffe l'air à l'intérieur de l'enveloppe, et elle redescend doucement quand le pilote laisse cet air refroidir. Explique, à l'aide de la masse volumique, pourquoi la montgolfière s'élève quand l'air intérieur est chauffé (1 point) et pourquoi elle redescend quand cet air refroidit (1 point). (2 points)",
+      ["l'air chauffé se dilate et sa masse volumique baisse sous celle de l'air extérieur", "l'air refroidi se contracte et sa masse volumique remonte, donc la montgolfière descend"],
+      "<b>Réponse modèle :</b> Quand le brûleur chauffe l'air de l'enveloppe, les particules d'air bougent plus vite et s'écartent davantage, et une partie de l'air sort par l'ouverture du bas. Il reste donc moins de masse dans le même volume : la masse volumique de l'air intérieur devient plus faible que celle de l'air extérieur, plus frais et plus dense, et la montgolfière est poussée vers le haut. Quand l'air intérieur refroidit, ses particules se rapprochent, la masse volumique de l'air intérieur remonte jusqu'à égaler puis dépasser celle qui peut soutenir le vol, et la montgolfière redescend doucement.<br><br><b>Points d'attribution :</b> 1 point pour la montée expliquée par la masse volumique (l'air chauffé se dilate, contient moins de masse par volume et devient moins dense que l'air extérieur). 1 point pour la descente expliquée par la masse volumique (l'air refroidi se contracte et devient plus dense, donc la poussée vers le haut ne suffit plus).",
+      {});
+  },
+  function () {
+    return textq("Dans une démonstration en classe, un petit ballon en papier de soie se remplit d'air chauffé et s'élève jusqu'au plafond, puis redescend lentement à mesure que l'air qu'il contient refroidit. Explique, à l'aide de la masse volumique, pourquoi le ballon s'élève quand l'air intérieur est chauffé (1 point) et pourquoi il redescend quand cet air refroidit (1 point). (2 points)",
+      ["l'air chauffé se dilate et sa masse volumique baisse sous celle de l'air de la salle", "l'air refroidi se contracte et sa masse volumique remonte, donc le ballon descend"],
+      "<b>Réponse modèle :</b> Quand l'air du ballon est chauffé, ses particules bougent plus vite et s'écartent davantage, et une partie de l'air sort par l'ouverture du bas. Il reste donc moins de masse dans le même volume : la masse volumique de l'air intérieur devient plus faible que celle de l'air plus frais de la salle, et le ballon est poussé vers le haut. À mesure que l'air intérieur refroidit, ses particules se rapprochent, sa masse volumique remonte, et quand elle redevient comparable à celle de l'air de la salle, la poussée vers le haut ne suffit plus et le ballon redescend lentement.<br><br><b>Points d'attribution :</b> 1 point pour la montée expliquée par la masse volumique (l'air chauffé se dilate, contient moins de masse par volume et devient moins dense que l'air ambiant). 1 point pour la descente expliquée par la masse volumique (l'air refroidi se contracte et devient plus dense, donc la poussée vers le haut ne suffit plus).",
+      {});
+  },
+  function () {
+    return textq("Une montgolfière monte bien au départ, puis cesse de monter et reste à la même altitude : à mesure qu'elle s'élève, l'air à l'intérieur de l'enveloppe a refroidi lentement. Le pilote fait fonctionner le brûleur, et la montgolfière recommence à monter. Explique, à l'aide de la masse volumique, pourquoi la montgolfière avait cessé de monter (1 point) et pourquoi le brûleur la fait monter de nouveau (1 point). (2 points)",
+      ["en refroidissant, l'air intérieur est devenu aussi dense que l'air extérieur, donc plus de poussée nette vers le haut", "le brûleur réchauffe l'air, sa masse volumique baisse de nouveau sous celle de l'air extérieur"],
+      "<b>Réponse modèle :</b> À mesure que l'air intérieur refroidissait, ses particules se rapprochaient et sa masse volumique augmentait. Quand la masse volumique de l'air intérieur est devenue égale à celle de l'air extérieur à cette altitude, la poussée vers le haut a juste équilibré le poids de la montgolfière, qui a cessé de monter. Quand le pilote fait fonctionner le brûleur, l'air intérieur se réchauffe et se dilate, une partie s'échappe par l'ouverture, et sa masse volumique baisse de nouveau sous celle de l'air extérieur : la poussée vers le haut redevient plus grande que le poids, et la montgolfière recommence à monter.<br><br><b>Points d'attribution :</b> 1 point pour l'arrêt de la montée expliqué par la masse volumique (l'air intérieur refroidi est devenu aussi dense que l'air extérieur, donc la poussée équilibre juste le poids). 1 point pour la reprise de la montée expliquée par la masse volumique (le brûleur rend l'air intérieur moins dense que l'air extérieur, donc la poussée dépasse le poids).",
+      {});
+  }
+]), ["Suis la masse volumique de l'air intérieur et compare-la toujours à celle de l'air extérieur.", "Chauffé veut dire écarté et moins dense; refroidi veut dire rapproché et plus dense."]);
