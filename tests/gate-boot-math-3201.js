@@ -16,6 +16,7 @@
      Mathematics first, Science second, filter chips;
      this course is listed.
    - ?course=math-3201&teacher=1: teacher mode on. */
+/* Pin update, November 20, 2026 (Phase B written backfill): census pins updated for the one written entry added to Unit 2 (bank 256, CR manifest 173 keys, Unit 2 count 24, default practice pool 253); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
 const FILE = process.env.HOME + "/workspace/review-app-unified/index.html";
@@ -47,8 +48,16 @@ const ev = (dom, code) => dom.window.eval(code);
   ok(r.dom.window.document.title === "Math 3201 Review: Practice Question Bank", "course: page title, saw " + r.dom.window.document.title);
   ok(d.querySelector("#app h1").textContent === "Math 3201 Review", "course: header, saw " + d.querySelector("#app h1").textContent);
   ok(ev(r.dom, "window.__NOCOURSE === true") === false, "course: picker flag off (an unlisted course still boots by direct link)");
-  ok(ev(r.dom, "BANK.length") === 253, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
-  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 177, "course: CR_MARKS wired from the bank module");
+  ok(ev(r.dom, "BANK.length") === 257, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
+/* Pin update, November 20, 2026 (reverse bimodal registration, Level 3): census pins updated to the bank after the registration of the 54 strippable entries (22 class a, 32 class b, 112 marks; the disputed u8-reverse-count excluded, pending the owner's ruling) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathematics 3201: CR manifest 227 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 227, "course: CR_MARKS wired from the bank module");
+  /* Level basis labels (November 25, 2026): the bank module carries a
+     LEVELBASIS phrase for every audited entry (all 257 here); the
+     manifest loads for everyone, but tags() renders the basis only in
+     teacher mode (asserted in the teacher boot below). */
+  ok(ev(r.dom, "Object.keys(LEVELBASIS).length") === 257, "course: LEVELBASIS wired from the bank module, all 257 entries audited (the 256 of the November 25, 2026 audit plus u9-complementary-check, created by the split of November 27, 2026), saw " + ev(r.dom, "Object.keys(LEVELBASIS).length"));
+  ok(ev(r.dom, "tags({_entry:BANK.filter(function(e){return e.id==='u1-reverse-restrictions';})[0]})").indexOf("path test") === -1, "course (student): no basis label on an audited entry's card");
+  ok(ev(r.dom, "tags({_entry:BANK.filter(function(e){return e.id==='u9-complementary';})[0]})").indexOf("ruling pending") === -1, "course (student): no basis label on the split numeric entry either");
   const labels = Array.prototype.slice.call(d.querySelectorAll("#unitGrid label")).map(l => l.textContent);
   ok(labels.length === 9, "course: nine unit checkboxes, saw " + labels.length);
   ["Rational Expressions and Equations", "Polynomial Functions", "Sinusoidal Functions",
@@ -66,21 +75,21 @@ const ev = (dom, code) => dom.window.eval(code);
   // knowledge entries (41 across the bank: 21 in Units 1 to 4, 20 in
   // Units 5 to 9). With the switch on the figures are the earlier
   // ones: 246, 109 and 137.
-  ok((d.getElementById("poolInfo").textContent || "").includes("205 question templates"), "course: pool after All preset is the whole default pool with the PK switch off (bank 253 minus the 3 enrichment entries and the 45 prior knowledge entries; the pinned 205 stands because the November 18, 2026 Unit 3 additions raised the bank total and the PK count by the same four), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("209 question templates"), "course: pool after All preset is the whole default pool with the PK switch off (bank 257 minus the 3 enrichment entries and the 45 prior knowledge entries; the count stood at 207 through the November 18, 2026 Unit 3 additions, which raised the bank total and the PK count by the same four, the Phase B Unit 2 written entry of November 20, 2026 raises it to 208, and the u9-complementary split of November 27, 2026 raises it to 209), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ev(r.dom, "document.getElementById('presetMid').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("88 question templates"), "course: pool after Mid preset is Units 1 to 4 with the PK switch off, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("89 question templates"), "course: pool after Mid preset is Units 1 to 4 with the PK switch off, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ok(ev(r.dom, "settings().mix.join()") === "20,62,18", "course: mid preset mix 20/62/18, saw " + ev(r.dom, "settings().mix.join()"));
   ev(r.dom, "document.getElementById('presetFinal').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("117 question templates"), "course: pool after Final preset is Units 5 to 9 with the PK switch off, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("120 question templates"), "course: pool after Final preset is Units 5 to 9 with the PK switch off (119 before the u9-complementary split of November 27, 2026 added the Level 2 check entry to Unit 9), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ok(ev(r.dom, "settings().mix.join()") === "20,60,20", "course: final preset mix switches to 20/60/20, saw " + ev(r.dom, "settings().mix.join()"));
   ok(ev(r.dom, "Object.keys(REF_HTML).length") === 6, "course: per-unit reference panels for Units 4 to 9 only, saw " + ev(r.dom, "Object.keys(REF_HTML).length"));
   ok(ev(r.dom, "refPanelsHtml([1])").includes("Quadratic Formula") && !ev(r.dom, "refPanelsHtml([1])").includes("Formulas and facts"),
      "course: a Unit 1 selection shows the always-on Quadratic Formula panel and no unit panel");
   ok(ev(r.dom, "refPanelsHtml([4])").includes("Quadratic Formula") && ev(r.dom, "refPanelsHtml([4])").includes("Formulas and facts for Unit 4"),
      "course: a Unit 4 selection shows the Quadratic Formula panel plus the Unit 4 panel");
-  ok(d.getElementById("advToolsBtn") && !d.getElementById("advToolsBtn").hidden, "course (student): Advanced tools button visible beside Copy link at the builder's foot");
+  ok(d.getElementById("advToolsBtn") && !d.getElementById("advToolsBtn").hidden, "course (student): Advanced tools button visible at the builder's foot (label amended Nov 26, 2026: the Copy link button it sat beside was removed)");
   ok(!d.getElementById("advBox") && !d.getElementById("lv1") && !d.getElementById("timerChk"), "course (student): no Advanced options section or level/timer inputs in the builder");
-  ok(d.getElementById("mcCountIn") === null, "course (student): teacher-gated controls removed by tGateStudentUI");
+  ok(d.getElementById("mcCountIn") !== null && d.getElementById("ncCountIn") !== null && d.getElementById("lv1") === null, "course (student): sheet count boxes stay for everyone (Nov 25, 2026) while the level mix stays teacher-gated by tGateStudentUI");
   ok(r.errors.length === 0, "course: no page errors" + (r.errors.length ? " | " + r.errors.slice(0, 3).join(" ;; ") : ""));
   r.dom.window.close();
 
@@ -93,6 +102,10 @@ const ev = (dom, code) => dom.window.eval(code);
   ok(!d.getElementById("advBox"), "teacher: no Advanced options section in the builder (it lives in the set's teacher bar)");
   ok(!!d.getElementById("advToolsOff"), "teacher: Turn off advanced tools link present");
   ok(d.getElementById("presetFinal").style.display !== "none", "teacher: Final preset button visible");
+  /* Pin update, November 30, 2026 (full Level 3 audit): u1-reverse-restrictions was re-judged as delivered and retagged to Level 2 with the basis "taught procedure, multi-step" (delivered-item clause); the assertion below follows the audited bank. No bank content was changed to fit this gate. */
+  ok(ev(r.dom, "tags({_entry:BANK.filter(function(e){return e.id==='u1-reverse-restrictions';})[0]})").includes("Level 2 \u00B7 taught procedure, multi-step"), "teacher: basis label beside the level on an audited card (u1-reverse-restrictions, Level 2 since the November 30, 2026 audit)");
+  ok(ev(r.dom, "tags({_entry:BANK.filter(function(e){return e.id==='u9-complementary';})[0]})").includes("Level 1 \u00B7 one cued step"), "teacher: the split numeric entry carries its one cued step basis (u9-complementary)");
+  ok(ev(r.dom, "tags({_entry:BANK.filter(function(e){return e.id==='u9-complementary-check';})[0]})").includes("Level 2 \u00B7 two-condition check"), "teacher: the split check entry carries its two-condition check basis (u9-complementary-check)");
   ok(r.errors.length === 0, "teacher: no page errors" + (r.errors.length ? " | " + r.errors.slice(0, 3).join(" ;; ") : ""));
   r.dom.window.close();
 
@@ -128,7 +141,8 @@ const ev = (dom, code) => dom.window.eval(code);
   const logo = d.querySelector("#coursePicker img.pklogo");
   ok(!!logo && logo.getAttribute("src") === "cdli-logo.svg" && logo.getAttribute("alt") === "CDLI", "picker: the CDLI logo sits at the head of the page");
   const faqHeads = Array.prototype.slice.call(d.querySelectorAll(".pkfaq summary")).map(x => x.textContent);
-  ok(faqHeads.join() === ["What are the Review Apps?", "Who are they for?", "When should I use them?", "Where can I use them?", "Why does practice work?", "How should I practise?"].join(), "picker: the About card carries the five Ws plus How, saw " + faqHeads.join(" | "));
+  /* Pin update, November 25, 2026 (level basis labels): the About card gained a seventh entry, "How are questions levelled?", carrying the three level definitions and the four boundary tests from the adopted criteria card; the expected list below follows. */
+  ok(faqHeads.join() === ["What are the Review Apps?", "Who are they for?", "When should I use them?", "Where can I use them?", "Why does practice work?", "How should I practise?", "How are questions levelled?"].join(), "picker: the About card carries the five Ws plus How and the levelling entry, saw " + faqHeads.join(" | "));
   ok((d.querySelector("#coursePicker .card h2") || { textContent: "" }).textContent === "Choose your course", "picker: the courses card heads Choose your course");
   ok(r.errors.length === 0, "picker: no page errors" + (r.errors.length ? " | " + r.errors.slice(0, 3).join(" ;; ") : ""));
   r.dom.window.close();
