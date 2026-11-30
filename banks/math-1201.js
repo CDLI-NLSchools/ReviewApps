@@ -4971,15 +4971,21 @@ E("u4-context-problem",4,["4.32"],2,"gen",function(){
       {mode:mode,profName:prof.name,start:start,rate:rate,keyText:key2,stmt:true});
   }
   var maxIn=prof.drain?Math.floor(start/rate):ri(6,12);
-  var maxOut=prof.drain?0:start+rate*maxIn;
-  var loOut=prof.drain?0:start, hiOut=prof.drain?start:maxOut;
+  // Fix Nov 30, 2026: the draining profile keyed its range from 0, but over the stated span the
+  // volume left at the largest input is start - rate*maxIn, which is 0 only when the rate divides
+  // the start. The range is now keyed from that actual end value; the other profiles are unchanged.
+  var endOut=prof.drain?start-rate*maxIn:start+rate*maxIn;
+  var loOut=prof.drain?endOut:start, hiOut=prof.drain?start:endOut;
   function domStr(a,b,whole){return "Domain: "+(whole?"whole numbers":"values")+" from "+a+" to "+b+"; range: values from "+loOut+" to "+hiOut;}
   var whole=prof.drain?false:(prof.item==="bike"?false:true);
   var key3=domStr(0,maxIn,whole);
   var ds3=u4pickS3(key3,[domStr(0,maxIn+5,whole),domStr(start,maxIn,whole),"Domain: "+(whole?"values":"whole numbers")+" from 0 to "+maxIn+"; range: values from "+loOut+" to "+hiOut]);
+  var sol3=prof.drain
+    ? "The input starts at zero and is used only up to \\("+maxIn+"\\). At that largest input the output is \\("+start+" - "+rate+" \\times "+maxIn+" = "+endOut+"\\), so over this use the output runs from \\("+loOut+"\\) to \\("+hiOut+"\\): \\[ \\begin{aligned} \\text{Domain} &: 0 \\text{ to } "+maxIn+" \\\\ \\text{Range} &: "+loOut+" \\text{ to } "+hiOut+" \\end{aligned} \\] The sensible choice is: <b>"+key3+"</b>."
+    : "The input starts at zero and is used only up to \\("+maxIn+"\\), and the output then runs from \\("+loOut+"\\) to \\("+hiOut+"\\): \\[ \\begin{aligned} \\text{Domain} &: 0 \\text{ to } "+maxIn+" \\\\ \\text{Range} &: "+loOut+" \\text{ to } "+hiOut+" \\end{aligned} \\] The sensible choice is: <b>"+key3+"</b>.";
   return mcq(promptBase+" The model is used only for inputs from zero up to "+maxIn+". Which choice gives a sensible domain and range for the model in this use?",
     key3,ds3,
-    "The input starts at zero and is used only up to \\("+maxIn+"\\), and the output then runs from \\("+loOut+"\\) to \\("+hiOut+"\\): \\[ \\begin{aligned} \\text{Domain} &: 0 \\text{ to } "+maxIn+" \\\\ \\text{Range} &: "+loOut+" \\text{ to } "+hiOut+" \\end{aligned} \\] The sensible choice is: <b>"+key3+"</b>.",
+    sol3,
     {mode:mode,profName:prof.name,start:start,rate:rate,maxIn:maxIn,loOut:loOut,hiOut:hiOut,keyText:key3});
 });
 
