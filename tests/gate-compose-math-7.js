@@ -14,7 +14,22 @@
    also extracts isPK, because composeExam's pkPracticeOnly branch
    (math-7 carries the flag from this piece) calls it; the
    composed papers exclude the 45 flagged strand entries, and the
-   blueprint assertions are unchanged. */
+   blueprint assertions are unchanged.
+   Re-scoped Nov 30, 2026 (Jason's programme-wide direction of
+   Nov 29, 2026; Composer-Level-Flex-and-Specs-Table-Spec
+   Section 6): the level totals and the Section B Level 3
+   window share are printed measurements on every run, not
+   pass/fail assertions. Hard failures are structural only:
+   paper totals, section counts and marks, not flagged short,
+   and any Level 3 over-delivery beyond the 7-mark ceiling.
+   This gate never carried a Ruling 12 drift allowance for the
+   custom pair, so none is preserved. Amended in the same pass
+   as the Math 7 Level 3 audit retagged the bank's 35 Level 3
+   entries (30 to Level 2, 5 to Level 1; bank 192/139/35 to
+   197/169/0): under the original assertions the pre-retag bank
+   already failed this gate on the custom pair [2,3] alone
+   (185 of 200 exact, every miss a structurally exact paper at
+   levels [7, 20, 8], a one-mark Level 3 over-delivery). */
 const fs = require("fs");
 const ROOT = "/home/hatch/workspace/review-app-unified";
 
@@ -46,7 +61,7 @@ function extractFn(src, name) {
   }
   throw new Error("unbalanced " + name);
 }
-for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "isPK", "composeExam"]) eval(extractFn(html, n));
+for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "isPK", "bimodalClass", "stripQ", "composeExam"]) eval(extractFn(html, n));
 
 function stats(res) {
   const s = { total: res.total, sr: res.srMarks, cr: res.crMarks, short: res.short, levels: [0, 0, 0], crL3: 0 };
@@ -61,20 +76,29 @@ const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 let allOk = true;
 
 function runPooled(name, units, trials) {
-  let exact = 0, inWindow = 0; const bad = [];
+  /* Re-scoped Nov 30, 2026: structural exactness (35 marks,
+     SR 18 / CR 17, not short) stays a hard assertion, as does
+     Level 3 over-delivery beyond the 7-mark ceiling. The
+     level totals and the Section B Level 3 window share are
+     printed measurements. */
+  let struct = 0, atBlueprint = 0, inWindow = 0, over = 0; const dist = {}; const bad = [];
   for (let t = 0; t < trials; t++) {
     const res = composeExam(units, []);
     if (!res) { bad.push("null"); continue; }
     const s = stats(res);
-    if (!s.short && s.total === 35 && s.sr === 18 && s.cr === 17 && eq(s.levels, [7, 21, 7])) {
-      exact++;
+    if (s.levels[2] > 7) over++;
+    if (!s.short && s.total === 35 && s.sr === 18 && s.cr === 17) {
+      struct++;
+      const k = s.levels.join("/");
+      dist[k] = (dist[k] || 0) + 1;
+      if (eq(s.levels, [7, 21, 7])) atBlueprint++;
       if (s.crL3 === 6 || s.crL3 === 5 || s.crL3 === 7) inWindow++;
     } else if (bad.length < 3) bad.push(JSON.stringify({ total: s.total, sr: s.sr, cr: s.cr, short: s.short, levels: s.levels, crL3: s.crL3 }));
   }
-  console.log(name + ": exact " + exact + "/" + trials + " (Section B Level 3 in the {6, 5, 7} tried set in " + inWindow + " of the exact papers)" + (bad.length ? " | sample misses: " + bad.join(" ;; ") : ""));
-  if (exact < 190) allOk = false;
-  if (exact > 0 && inWindow / exact < 0.95) allOk = false;
-  return exact;
+  console.log(name + ": structural " + struct + "/" + trials + "; level totals distribution " + JSON.stringify(dist) + "; papers at blueprint levels 7/21/7: " + atBlueprint + "/" + trials + " (measurement); Section B Level 3 in the {6, 5, 7} tried set in " + inWindow + " of the structural papers (measurement); Level 3 over-delivery beyond the 7-mark ceiling in " + over + " papers" + (bad.length ? " | sample structural misses: " + bad.join(" ;; ") : ""));
+  if (struct < 190) allOk = false;
+  if (over !== 0) allOk = false;
+  return struct;
 }
 
 function runUnit(u, trials) {
