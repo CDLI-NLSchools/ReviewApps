@@ -4,6 +4,48 @@
 // CRMARKS: u2-cr-solve-input=5
 // CRMARKS: u2-cr-write-equation=4
 // CRMARKS: u2-cr-budget-solve=5
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u2-linear-characteristics=3
+// CRMARKS: u2-sort-one=3
+// CRMARKS: u2-connect-points=3
+// CRMARKS: u2-slope-from-graph=4
+// CRMARKS: u2-slope-rate-context=4
+// CRMARKS: u2-direct-partial-equation=4
+// CRMARKS: u2-direct-partial-graph=4
+// CRMARKS: u2-table-missing=4
+// CRMARKS: u2-pattern-differences=4
+// CRMARKS: u2-write-equation-context=4
+// CRMARKS: u2-apply-formula=4
+// CRMARKS: u2-wide-mixed=4
+// CRMARKS: u2-pk-rise-run=3
+// CRMARKS: u2-pk-slope-ramp=4
+// CRMARKS: u2-pk-slope-two-points=4
+// CRMARKS: u2-pk-error-slope=4
+// CRMARKS: u2-pk-rate-of-change=3
+// CRMARKS: u2-pk-table-equation=4
+// CRMARKS: u2-pk-point-on-graph=3
+// CRMARKS: u2-pk-balance-model=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u2-linear-characteristics=a
+// BIMODAL: u2-sort-one=a
+// BIMODAL: u2-connect-points=b
+// BIMODAL: u2-slope-from-graph=a
+// BIMODAL: u2-slope-rate-context=a
+// BIMODAL: u2-direct-partial-equation=b
+// BIMODAL: u2-direct-partial-graph=b
+// BIMODAL: u2-table-missing=a
+// BIMODAL: u2-pattern-differences=a
+// BIMODAL: u2-write-equation-context=b
+// BIMODAL: u2-apply-formula=a
+// BIMODAL: u2-wide-mixed=a
+// BIMODAL: u2-pk-rise-run=a
+// BIMODAL: u2-pk-slope-ramp=a
+// BIMODAL: u2-pk-slope-two-points=a
+// BIMODAL: u2-pk-error-slope=b
+// BIMODAL: u2-pk-rate-of-change=a
+// BIMODAL: u2-pk-table-equation=a
+// BIMODAL: u2-pk-point-on-graph=a
+// BIMODAL: u2-pk-balance-model=a
 /* ===== Unit 2 ===== */
 /* Math 3202 Unit 2: Linear Relationships. Helpers prefixed u2. Codes from ind-unit2.json. */
 function u2Gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ var t=a%b; a=b; b=t; } return a||1; }
@@ -405,7 +447,9 @@ E("u2-cr-solve-input", 2, ["2.7"], 2, "gen", function(){
     {M:M,B:B,x:x});
 }, ["Work backwards from the given output using inverse operations.", "Start by subtracting the added amount from the total."]);
 
-E("u2-wide-mixed", 2, ["2.8","2.7","2.4"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The unit's standard linear routines. The evaluation mode alone is Level 1 work, but the table and graph modes (slope and intercept read from data) carry the varset at Level 2.
+// LEVELBASIS: u2-wide-mixed=evaluate a linear model; read slope and intercept from a table or graph (2.8, 2.7, 2.4)
+E("u2-wide-mixed", 2, ["2.8","2.7","2.4"], 2, "gen", function(){
   var mode=ri(1,4);
   if(mode===1){
     var m=pick([1,2,3]); var b=pick([0,1,2,3,5]);
@@ -478,7 +522,9 @@ E("u2-wide-mixed", 2, ["2.8","2.7","2.4"], 3, "gen", function(){
     "\\[ \\begin{aligned} "+out4+" &= "+M4+"n + "+B4+" \\\\ n &= \\frac{"+out4+" - "+B4+"}{"+M4+"} = \\frac{"+(out4-B4)+"}{"+M4+"} = "+x4+" \\end{aligned} \\] The answer is <b>"+x4+"</b>.", {mode:4,M:M4,B:B4,x:x4});
 }, ["Decide first whether the question gives a graph, a table, an output or an input.", "Start by pulling out the slope and the starting value, or the given value to substitute."]);
 
-E("u2-cr-write-equation", 2, ["2.8","2.5"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. The stem hands over the exact form, pattern included; the student slots in the rate and the fee. One cued application finishes the question.
+// LEVELBASIS: u2-cr-write-equation=write a fee-plus-rate equation in the form the stem displays (2.8, 2.5)
+E("u2-cr-write-equation", 2, ["2.8","2.5"], 1, "gen", function(){
   var scenes=[
     {txt:"A kayak rental charges a deposit of ${B} plus ${M} per hour. Let \\(h\\) be the hours rented and \\(C\\) the total cost in dollars.", v:"h", out:"C"},
     {txt:"A moving company charges a truck fee of ${B} plus ${M} per kilometre. Let \\(d\\) be the kilometres driven and \\(C\\) the total cost in dollars.", v:"d", out:"C"},
@@ -494,7 +540,9 @@ E("u2-cr-write-equation", 2, ["2.8","2.5"], 3, "gen", function(){
     {M:M,B:B});
 }, ["Build the equation from a rate part and a fixed part.", "Start with the amount charged per unit times the variable."]);
 
-E("u2-cr-budget-solve", 2, ["2.7","2.8"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The canonical write-then-solve routine: build the fee-plus-rate equation, then a two-step solve.
+// LEVELBASIS: u2-cr-budget-solve=write a fee-plus-rate equation and solve it for the count (2.7, 2.8)
+E("u2-cr-budget-solve", 2, ["2.7","2.8"], 2, "gen", function(){
   var scenes=[
     {txt:"A trailer rental charges a booking fee of ${B} plus ${M} per day. A customer pays a total of ${OUT}.", v:"days", unit:"days"},
     {txt:"A boat tour charges a harbour fee of ${B} per booking plus ${M} per passenger. A booking totals ${OUT}.", v:"passengers", unit:"passengers"},

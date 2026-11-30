@@ -4,6 +4,34 @@
 // CRMARKS: u6-breakeven-cr=5
 // CRMARKS: u6-tax-return-exam-cr=4
 // CRMARKS: u6-target-profit-cr=5
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u6-business-expenses=3
+// CRMARKS: u6-why-file=3
+// CRMARKS: u6-tax-forms-docs=3
+// CRMARKS: u6-expense-total=4
+// CRMARKS: u6-profit-factors=4
+// CRMARKS: u6-credit-deduction=4
+// CRMARKS: u6-seasonal-analysis=4
+// CRMARKS: u6-pk-budget-totals=4
+// CRMARKS: u6-pk-week-spending=4
+// CRMARKS: u6-pk-profit-loss=3
+// CRMARKS: u6-pk-balance-model=3
+// CRMARKS: u6-pk-deduction-calc=4
+// CRMARKS: u6-pk-net-from-deductions=4
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u6-business-expenses=a
+// BIMODAL: u6-why-file=b
+// BIMODAL: u6-tax-forms-docs=a
+// BIMODAL: u6-expense-total=a
+// BIMODAL: u6-profit-factors=b
+// BIMODAL: u6-credit-deduction=a
+// BIMODAL: u6-seasonal-analysis=a
+// BIMODAL: u6-pk-budget-totals=a
+// BIMODAL: u6-pk-week-spending=a
+// BIMODAL: u6-pk-profit-loss=a
+// BIMODAL: u6-pk-balance-model=a
+// BIMODAL: u6-pk-deduction-calc=a
+// BIMODAL: u6-pk-net-from-deductions=a
 /* ===== Unit 6 ===== */
 /* Math 3202 Unit 6: Businesses and Taxes (1.5-1.9, 1.13-1.15). Helpers prefixed u6. */
 function u6M(n){ var neg=n<0; var s=Math.abs(Math.round(n*100)/100).toFixed(2); var p=s.split("."); p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,","); return (neg?"-$":"$")+p[0]+"."+p[1]; }
@@ -324,7 +352,9 @@ E("u6-credit-deduction", 6, ["1.14"], 2, "gen", function(){
     {mode:"credit",B:B,rate:crate});
 }, ["Keep the two mechanisms separate: a deduction lowers taxable income, a credit lowers tax payable.", "Start by deciding whether the amount is multiplied by a tax rate or a credit rate."]);
 
-E("u6-tax-return-exam-cr", 6, ["1.15"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Every rate and rule is stated in the stem; a fixed chain executed in order. Length is not demand.
+// LEVELBASIS: u6-tax-return-exam-cr=work a simplified tax return in order: taxable income, bracket tax, credits, balance (1.15)
+E("u6-tax-return-exam-cr", 6, ["1.15"], 2, "gen", function(){
   var name=pick(["Morgan","Devon","Priya","Logan","Farrah","Glen"]);
   var emp=ri(480,720)*100, other=pick([1200,2500,4000]), rrsp=ri(20,60)*100, union=pick([600,900]);
   var taxable=emp+other-rrsp-union;
@@ -338,7 +368,9 @@ E("u6-tax-return-exam-cr", 6, ["1.15"], 3, "gen", function(){
     {taxable:taxable,tax:tax,credits:credits,net:net,withheld:withheld});
 }, ["Follow the return in order and split taxable income at the $40,000 mark for the two rates.", "Start by adding the income sources and subtracting the deductions."]);
 
-E("u6-target-profit-cr", 6, ["1.8"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught target-profit template in three steps: contribution, amount to cover, divide.
+// LEVELBASIS: u6-target-profit-cr=divide fixed costs plus target profit by the contribution per item (1.8)
+E("u6-target-profit-cr", 6, ["1.8"], 2, "gen", function(){
   var biz=pick(["honey producer","wooden toy maker","frozen meal business","candle studio","juice company"]);
   var c=pick([5,6,8,10,12,15,20]), beUnits=ri(150,500), fixed=c*beUnits;
   var extra=ri(40,240), target=c*extra, v=pick([7,10,13,16,21]), price=v+c;
@@ -349,7 +381,9 @@ E("u6-target-profit-cr", 6, ["1.8"], 3, "gen", function(){
     {fixed:fixed,target:target,c:c,price:price,v:v});
 }, ["Profit targets sit on top of fixed costs: the contribution must cover both.", "Start by finding the contribution per item, then add fixed costs and target profit together."]);
 
-E("u6-seasonal-analysis", 6, ["1.9","1.7"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. One taught computation decides; the distractors are the same computation with a named step skipped or misapplied.
+// LEVELBASIS: u6-seasonal-analysis=total peak and off-season months separately and combine (1.9, 1.7)
+E("u6-seasonal-analysis", 6, ["1.9","1.7"], 2, "gen", function(){
   var ctxs=[
     {biz:"ice cream stand", peak:"summer", off:"the rest of the year"},
     {biz:"snow clearing business", peak:"winter", off:"the rest of the year"},

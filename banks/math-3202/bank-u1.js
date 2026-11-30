@@ -4,6 +4,42 @@
 // CRMARKS: u1-cr-mixed-tolerance=5
 // CRMARKS: u1-cr-classify-words=4
 // CRMARKS: u1-cr-assembly-tolerance=5
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u1-precision-why=3
+// CRMARKS: u1-accuracy-why=3
+// CRMARKS: u1-precision-vs-accuracy=3
+// CRMARKS: u1-uncertainty-state=4
+// CRMARKS: u1-tolerance-maxmin=4
+// CRMARKS: u1-percent-tolerance=4
+// CRMARKS: u1-compare-instruments=4
+// CRMARKS: u1-data-classify=4
+// CRMARKS: u1-limitations-trade=4
+// CRMARKS: u1-context-analyse=4
+// CRMARKS: u1-pk-referent=3
+// CRMARKS: u1-pk-measure-read=4
+// CRMARKS: u1-pk-estimate-ref=4
+// CRMARKS: u1-pk-reasonable=4
+// CRMARKS: u1-pk-diameter-fig=4
+// CRMARKS: u1-pk-rounding=3
+// CRMARKS: u1-pk-tolerance-arithmetic=4
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u1-precision-why=b
+// BIMODAL: u1-accuracy-why=b
+// BIMODAL: u1-precision-vs-accuracy=a
+// BIMODAL: u1-uncertainty-state=a
+// BIMODAL: u1-tolerance-maxmin=a
+// BIMODAL: u1-percent-tolerance=a
+// BIMODAL: u1-compare-instruments=a
+// BIMODAL: u1-data-classify=a
+// BIMODAL: u1-limitations-trade=b
+// BIMODAL: u1-context-analyse=b
+// BIMODAL: u1-pk-referent=b
+// BIMODAL: u1-pk-measure-read=a
+// BIMODAL: u1-pk-estimate-ref=a
+// BIMODAL: u1-pk-reasonable=b
+// BIMODAL: u1-pk-diameter-fig=a
+// BIMODAL: u1-pk-rounding=a
+// BIMODAL: u1-pk-tolerance-arithmetic=a
 /* ===== Unit 1 ===== */
 /* Math 3202 Unit 1: Measurement. Helpers prefixed u1. Codes from ind-unit1.json. */
 function u1Fmt(x){ return fmt(x,3); }
@@ -382,7 +418,9 @@ E("u1-cr-mixed-tolerance", 1, ["3.9","3.8"], 2, "gen", function(){
     {N:N,p:p});
 }, ["A percent tolerance is an amount once you calculate it.", "Start by finding the percent of the labelled amount."]);
 
-E("u1-mixed-wide", 1, ["3.9","3.7","3.5"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two taught tolerance routines: construct the range and test membership, or halve the smallest unit for the uncertainty bound. No path has to be found.
+// LEVELBASIS: u1-mixed-wide=judge a measurement against a tolerance range; apply the half-unit uncertainty rule (3.9, 3.7, 3.5)
+E("u1-mixed-wide", 1, ["3.9","3.7","3.5"], 2, "gen", function(){
   var mode=ri(1,4);
   if(mode===1){
     var S=pick([0.1,0.2,0.5,1,2,4]); var R=Math.round((pick([14,26,38,52,66,88,120])+ri(0,9)*S)*100)/100; var half=S/2;
@@ -421,7 +459,9 @@ E("u1-mixed-wide", 1, ["3.9","3.7","3.5"], 3, "gen", function(){
     "The acceptable range runs from "+u1Fmt(N4)+" minus "+u1Fmt(T4)+" to "+u1Fmt(N4)+" plus "+u1Fmt(T4)+", that is "+u1Fmt(lo)+" to "+u1Fmt(hi)+". The measurement "+u1Fmt(test)+" is "+(inside?"inside":"outside")+" that range. The answer is <b>"+(inside?"yes, it passes":"no, it fails")+"</b>.", {mode:4,N:N4,T:T4,test:test});
 }, ["Sort out which idea the question is using: uncertainty, tolerance, or error from a true value.", "Start by writing down the key given value and what must be found from it."]);
 
-E("u1-cr-classify-words", 1, ["3.3","3.4"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught precision and accuracy classification: two taught checks (spread, centre) select one of the four named forms the stem itself supplies.
+// LEVELBASIS: u1-cr-classify-words=classify repeated measurements by spread and centre against the true value (3.3, 3.4)
+E("u1-cr-classify-words", 1, ["3.3","3.4"], 2, "gen", function(){
   var unit=pick(["g","mL","cm"]);
   var T=pick([30,45,60,75,90]);
   var kind=ri(1,4);
@@ -437,7 +477,9 @@ E("u1-cr-classify-words", 1, ["3.3","3.4"], 3, "gen", function(){
     {T:T,kind:kind});
 }, ["Use the two checks: spread for precision, centre versus the true value for accuracy.", "Start by deciding whether the readings cluster tightly."]);
 
-E("u1-cr-assembly-tolerance", 1, ["3.9","3.8"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Taught two-step: push each part to the same extreme of its tolerance and add.
+// LEVELBASIS: u1-cr-assembly-tolerance=combine two toleranced parts at the same extreme (3.9, 3.8)
+E("u1-cr-assembly-tolerance", 1, ["3.9","3.8"], 2, "gen", function(){
   var scenes=[
     {ctx:"Two shelf boards are placed end to end. Board A is {A} cm long with a tolerance of plus or minus {TA} cm. Board B is {B} cm long with a tolerance of plus or minus {TB} cm.", unit:"cm", As:[40,50,60,80], Bs:[30,45,55,70], tols:[0.2,0.3,0.5,0.8]},
     {ctx:"A pipe run joins two pipes. Pipe A is {A} m long with a tolerance of plus or minus {TA} m. Pipe B is {B} m long with a tolerance of plus or minus {TB} m.", unit:"m", As:[2,3,4,5], Bs:[1.5,2.5,3.5,4], tols:[0.02,0.05,0.08,0.1]},
@@ -553,7 +595,9 @@ E("u1-pk-reasonable", 1, ["3.9"], 2, "gen", function(){
     "A small backyard fence run is roughly "+run+" m scale, in the tens of metres. "+repF+" m is far too large. The judgement is <b>no, it is not reasonable</b>.", {mode:mode, run:run});
 }, ["Compare the answer with a familiar referent or a rough check calculation.", "Ask whether the size of the answer fits the object being measured."]);
 
-E("u1-pk-diameter-fig", 1, ["3.5"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. One recalled fact (across a diameter the wall is crossed twice) and one subtraction finish every deal; no decision and no second procedure.
+// LEVELBASIS: u1-pk-diameter-fig=inside diameter is the outside diameter less twice the wall thickness (3.5)
+E("u1-pk-diameter-fig", 1, ["3.5"], 1, "gen", function(){
   var wall=pick([0.5,1,1.5,2,2.5,3]); var od=ri(10,32); var idd=od-2*wall;
   var ds=[
     {t:fmt(od-wall), fb:"That subtracts the wall only once: the wall appears on both sides of the opening."},

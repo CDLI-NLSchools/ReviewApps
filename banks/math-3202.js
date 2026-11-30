@@ -993,7 +993,9 @@ E("u1-cr-mixed-tolerance", 1, ["3.9","3.8"], 2, "gen", function(){
     {N:N,p:p});
 }, ["A percent tolerance is an amount once you calculate it.", "Start by finding the percent of the labelled amount."]);
 
-E("u1-mixed-wide", 1, ["3.9","3.7","3.5"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two taught tolerance routines: construct the range and test membership, or halve the smallest unit for the uncertainty bound. No path has to be found.
+// LEVELBASIS: u1-mixed-wide=judge a measurement against a tolerance range; apply the half-unit uncertainty rule (3.9, 3.7, 3.5)
+E("u1-mixed-wide", 1, ["3.9","3.7","3.5"], 2, "gen", function(){
   var mode=ri(1,4);
   if(mode===1){
     var S=pick([0.1,0.2,0.5,1,2,4]); var R=Math.round((pick([14,26,38,52,66,88,120])+ri(0,9)*S)*100)/100; var half=S/2;
@@ -1032,7 +1034,9 @@ E("u1-mixed-wide", 1, ["3.9","3.7","3.5"], 3, "gen", function(){
     "The acceptable range runs from "+u1Fmt(N4)+" minus "+u1Fmt(T4)+" to "+u1Fmt(N4)+" plus "+u1Fmt(T4)+", that is "+u1Fmt(lo)+" to "+u1Fmt(hi)+". The measurement "+u1Fmt(test)+" is "+(inside?"inside":"outside")+" that range. The answer is <b>"+(inside?"yes, it passes":"no, it fails")+"</b>.", {mode:4,N:N4,T:T4,test:test});
 }, ["Sort out which idea the question is using: uncertainty, tolerance, or error from a true value.", "Start by writing down the key given value and what must be found from it."]);
 
-E("u1-cr-classify-words", 1, ["3.3","3.4"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught precision and accuracy classification: two taught checks (spread, centre) select one of the four named forms the stem itself supplies.
+// LEVELBASIS: u1-cr-classify-words=classify repeated measurements by spread and centre against the true value (3.3, 3.4)
+E("u1-cr-classify-words", 1, ["3.3","3.4"], 2, "gen", function(){
   var unit=pick(["g","mL","cm"]);
   var T=pick([30,45,60,75,90]);
   var kind=ri(1,4);
@@ -1048,7 +1052,9 @@ E("u1-cr-classify-words", 1, ["3.3","3.4"], 3, "gen", function(){
     {T:T,kind:kind});
 }, ["Use the two checks: spread for precision, centre versus the true value for accuracy.", "Start by deciding whether the readings cluster tightly."]);
 
-E("u1-cr-assembly-tolerance", 1, ["3.9","3.8"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Taught two-step: push each part to the same extreme of its tolerance and add.
+// LEVELBASIS: u1-cr-assembly-tolerance=combine two toleranced parts at the same extreme (3.9, 3.8)
+E("u1-cr-assembly-tolerance", 1, ["3.9","3.8"], 2, "gen", function(){
   var scenes=[
     {ctx:"Two shelf boards are placed end to end. Board A is {A} cm long with a tolerance of plus or minus {TA} cm. Board B is {B} cm long with a tolerance of plus or minus {TB} cm.", unit:"cm", As:[40,50,60,80], Bs:[30,45,55,70], tols:[0.2,0.3,0.5,0.8]},
     {ctx:"A pipe run joins two pipes. Pipe A is {A} m long with a tolerance of plus or minus {TA} m. Pipe B is {B} m long with a tolerance of plus or minus {TB} m.", unit:"m", As:[2,3,4,5], Bs:[1.5,2.5,3.5,4], tols:[0.02,0.05,0.08,0.1]},
@@ -1164,7 +1170,9 @@ E("u1-pk-reasonable", 1, ["3.9"], 2, "gen", function(){
     "A small backyard fence run is roughly "+run+" m scale, in the tens of metres. "+repF+" m is far too large. The judgement is <b>no, it is not reasonable</b>.", {mode:mode, run:run});
 }, ["Compare the answer with a familiar referent or a rough check calculation.", "Ask whether the size of the answer fits the object being measured."]);
 
-E("u1-pk-diameter-fig", 1, ["3.5"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. One recalled fact (across a diameter the wall is crossed twice) and one subtraction finish every deal; no decision and no second procedure.
+// LEVELBASIS: u1-pk-diameter-fig=inside diameter is the outside diameter less twice the wall thickness (3.5)
+E("u1-pk-diameter-fig", 1, ["3.5"], 1, "gen", function(){
   var wall=pick([0.5,1,1.5,2,2.5,3]); var od=ri(10,32); var idd=od-2*wall;
   var ds=[
     {t:fmt(od-wall), fb:"That subtracts the wall only once: the wall appears on both sides of the opening."},
@@ -1712,7 +1720,9 @@ E("u2-cr-solve-input", 2, ["2.7"], 2, "gen", function(){
     {M:M,B:B,x:x});
 }, ["Work backwards from the given output using inverse operations.", "Start by subtracting the added amount from the total."]);
 
-E("u2-wide-mixed", 2, ["2.8","2.7","2.4"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The unit's standard linear routines. The evaluation mode alone is Level 1 work, but the table and graph modes (slope and intercept read from data) carry the varset at Level 2.
+// LEVELBASIS: u2-wide-mixed=evaluate a linear model; read slope and intercept from a table or graph (2.8, 2.7, 2.4)
+E("u2-wide-mixed", 2, ["2.8","2.7","2.4"], 2, "gen", function(){
   var mode=ri(1,4);
   if(mode===1){
     var m=pick([1,2,3]); var b=pick([0,1,2,3,5]);
@@ -1785,7 +1795,9 @@ E("u2-wide-mixed", 2, ["2.8","2.7","2.4"], 3, "gen", function(){
     "\\[ \\begin{aligned} "+out4+" &= "+M4+"n + "+B4+" \\\\ n &= \\frac{"+out4+" - "+B4+"}{"+M4+"} = \\frac{"+(out4-B4)+"}{"+M4+"} = "+x4+" \\end{aligned} \\] The answer is <b>"+x4+"</b>.", {mode:4,M:M4,B:B4,x:x4});
 }, ["Decide first whether the question gives a graph, a table, an output or an input.", "Start by pulling out the slope and the starting value, or the given value to substitute."]);
 
-E("u2-cr-write-equation", 2, ["2.8","2.5"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. The stem hands over the exact form, pattern included; the student slots in the rate and the fee. One cued application finishes the question.
+// LEVELBASIS: u2-cr-write-equation=write a fee-plus-rate equation in the form the stem displays (2.8, 2.5)
+E("u2-cr-write-equation", 2, ["2.8","2.5"], 1, "gen", function(){
   var scenes=[
     {txt:"A kayak rental charges a deposit of ${B} plus ${M} per hour. Let \\(h\\) be the hours rented and \\(C\\) the total cost in dollars.", v:"h", out:"C"},
     {txt:"A moving company charges a truck fee of ${B} plus ${M} per kilometre. Let \\(d\\) be the kilometres driven and \\(C\\) the total cost in dollars.", v:"d", out:"C"},
@@ -1801,7 +1813,9 @@ E("u2-cr-write-equation", 2, ["2.8","2.5"], 3, "gen", function(){
     {M:M,B:B});
 }, ["Build the equation from a rate part and a fixed part.", "Start with the amount charged per unit times the variable."]);
 
-E("u2-cr-budget-solve", 2, ["2.7","2.8"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The canonical write-then-solve routine: build the fee-plus-rate equation, then a two-step solve.
+// LEVELBASIS: u2-cr-budget-solve=write a fee-plus-rate equation and solve it for the count (2.7, 2.8)
+E("u2-cr-budget-solve", 2, ["2.7","2.8"], 2, "gen", function(){
   var scenes=[
     {txt:"A trailer rental charges a booking fee of ${B} plus ${M} per day. A customer pays a total of ${OUT}.", v:"days", unit:"days"},
     {txt:"A boat tour charges a harbour fee of ${B} per booking plus ${M} per passenger. A booking totals ${OUT}.", v:"passengers", unit:"passengers"},
@@ -2371,7 +2385,9 @@ E("u3-graph-reading-cr", 3, ["6.11","6.12"], 2, "gen", function(){
   return q;
 }, ["Find both heights from the graph pattern, then subtract.", "Start by finding the weekly growth from two plotted points."]);
 
-E("u3-trend-advanced", 3, ["6.11","6.15"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Interpreting a simple graph is Webb DOK 2; the shape, direction and strength framework is the taught description, read off the plot as delivered.
+// LEVELBASIS: u3-trend-advanced=describe a scatter plot's trend by shape, direction and strength (6.11, 6.15)
+E("u3-trend-advanced", 3, ["6.11","6.15"], 2, "gen", function(){
   var ctx=pick(u3Ctx);
   var kind=pick(["posStrong","posWeak","negStrong","negWeak","curve","curveDown"]);
   var pts=u3TrendPts(kind);
@@ -2398,7 +2414,9 @@ E("u3-trend-advanced", 3, ["6.11","6.15"], 3, "gen", function(){
   return q;
 }, ["A complete trend description names shape, direction and strength.", "Start by deciding whether the pattern is a straight band or a curve."]);
 
-E("u3-predict-advanced-cr", 3, ["6.12"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem names the structure (the increases grow by the same amount) and the method (extend the pattern of increases); constant second differences is the taught extension routine.
+// LEVELBASIS: u3-predict-advanced-cr=extend a sequence whose increases grow by a constant amount (6.12)
+E("u3-predict-advanced-cr", 3, ["6.12"], 2, "gen", function(){
   var a=pick([1,2]), b=ri(1,4), c=ri(2,8);
   function Y(x){ return a*x*x+b*x+c; }
   var xs=[1,2,3,4,5], ys=xs.map(Y);
@@ -2409,7 +2427,9 @@ E("u3-predict-advanced-cr", 3, ["6.12"], 3, "gen", function(){
     {a:a,b:b,c:c});
 }, ["When increases grow steadily, extend the increases first, then the values.", "Start by finding the increase from each week to the next."]);
 
-E("u3-scale-design-cr", 3, ["6.14"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. A fixed three-step procedure (divide, round up to a tidy step, multiply back) with the candidate steps listed in the stem.
+// LEVELBASIS: u3-scale-design-cr=choose the smallest tidy axis step that fits the largest value (6.14)
+E("u3-scale-design-cr", 3, ["6.14"], 2, "gen", function(){
   var nice=[5,10,20,25,50,100,200];
   var ctxs=["daily deliveries for a bakery","daily ticket sales for a theatre","weekly rainfall in millimetres for a farm","monthly visitors for a museum","daily litres of water used by a rink","weekly orders for a craft shop"];
   var ctx=pick(ctxs), maxVal=ri(31,460), intervals=pick([4,5,6,8,10]);
@@ -3017,7 +3037,9 @@ E("u4-trimmed-outlier-cr", 4, ["6.9","6.8"], 2, "gen", function(){
   return q;
 }, ["Trimming drops the highest and lowest values before averaging.", "Start by ordering the scores and crossing out the two extremes."]);
 
-E("u4-measure-advanced", 4, ["6.1","6.8","6.6"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Each mode is a taught central-measure routine: total from the mean and subtract, order and trim and average, or remove the outlier and take the middle.
+// LEVELBASIS: u4-measure-advanced=recover a missing value from the mean; compute a trimmed mean; median after outlier removal (6.1, 6.8, 6.6)
+E("u4-measure-advanced", 4, ["6.1","6.8","6.6"], 2, "gen", function(){
   var mode=pick(["missing","combined","trim2","afterRemove"]);
   if(mode==="missing"){
     var n=pick([6,7,8]), known=[], i;
@@ -3070,7 +3092,9 @@ E("u4-measure-advanced", 4, ["6.1","6.8","6.6"], 3, "gen", function(){
     {mode:mode, out:out});
 }, ["Work out which total, order, or weighting the question is really asking for.", "Start by writing what is given: the totals, the ordered values, or the group sizes."]);
 
-E("u4-outlier-effect-cr", 4, ["6.8","6.7"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two mean computations and a subtraction; the outlier is named in the stem, so nothing has to be diagnosed.
+// LEVELBASIS: u4-outlier-effect-cr=compare the mean with and without a named outlier (6.8, 6.7)
+E("u4-outlier-effect-cr", 4, ["6.8","6.7"], 2, "gen", function(){
   var base=ri(18,30), cluster=[], i;
   for(i=0;i<7;i++) cluster.push(base+ri(-4,4));
   var out=base+ri(45,70), all=cluster.concat([out]);
@@ -3083,7 +3107,9 @@ E("u4-outlier-effect-cr", 4, ["6.8","6.7"], 3, "gen", function(){
   return q;
 }, ["Calculate the mean with the outlier and without it, then compare.", "Start by totalling all the values, including the outlier."]);
 
-E("u4-weighted-advanced-cr", 4, ["6.6","6.5"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem dictates the steps (first average the tests, then weight); the weighted-mean routine.
+// LEVELBASIS: u4-weighted-advanced-cr=average a component, then apply the stated weights (6.6, 6.5)
+E("u4-weighted-advanced-cr", 4, ["6.6","6.5"], 2, "gen", function(){
   var tests=[ri(55,95),ri(55,95),ri(55,95)];
   var testAvg=u4Sum(tests)/3;
   var proj=ri(55,97), exam=ri(50,96);
@@ -3175,7 +3201,9 @@ E("u4-pk-missing-mean", 4, ["6.2"], 2, "gen", function(){
     {M:M,known:known});
 }, ["A stated mean tells you the total; work from the total back to the missing value.", "Start by multiplying the mean by the number of scores."]);
 
-E("u4-pk-central-problem", 4, ["6.2"],3,"gen",function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Standard mean manipulations, two taught steps each: turn means back into totals, or total for the target and subtract.
+// LEVELBASIS: u4-pk-central-problem=work the mean backwards: combined mean, mean without an outlier, score needed for a target mean (6.2)
+E("u4-pk-central-problem", 4, ["6.2"],2,"gen",function(){
   var mode=pick(["remove","combine","target"]);
   if(mode==="remove"){
     var base=ri(6,12);var vals=[];for(var i=0;i<5;i++)vals.push(base+ri(-2,2));var out=base+ri(28,44);var all=shuffle(vals.concat([out]));
@@ -3536,7 +3564,9 @@ E("u5-rent-vs-own", 5, ["1.12"], 2, "gen", function(){
     {years:years,rTotal:rTotal,oTotal:oTotal});
 }, ["Compare the two options over exactly the same time period, with every cost included.", "Start by turning each monthly amount into a total for the full period."]);
 
-E("u5-rental-term-cr", 5, ["1.10"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. A multi-component budget total; the one variation (rent is paid for 11 of the 12 months) is stated in the stem. Length of the total is not demand.
+// LEVELBASIS: u5-rental-term-cr=total a lease term with one free month, full-term extras and a one-time deposit (1.10)
+E("u5-rental-term-cr", 5, ["1.10"], 2, "gen", function(){
   var towns=["St. John's","Corner Brook","Mount Pearl","Gander","Happy Valley-Goose Bay"];
   var town=pick(towns), rent=ri(90,150)*10, util=pick([90,110,130,150]), park=pick([40,50,60,75]), deposit=rent;
   var total=rent*11 + (util+park)*12 + deposit;
@@ -3546,7 +3576,9 @@ E("u5-rental-term-cr", 5, ["1.10"], 3, "gen", function(){
     {town:town,rent:rent,util:util,park:park,deposit:deposit});
 }, ["Track each part for the right number of months: rent for 11, the rest for 12, and the deposit once.", "Start with the rent: multiply by 11, not 12, because the first month is free."]);
 
-E("u5-rent-own-province-cr", 5, ["1.12"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Total each plan over the same four years and subtract; a long chain of taught steps, identical every deal.
+// LEVELBASIS: u5-rent-own-province-cr=total two housing plans over the same term and compare (1.12)
+E("u5-rent-own-province-cr", 5, ["1.12"], 2, "gen", function(){
   var years=4, mort=ri(135,175)*10, tax=pick([2400,2700,3000,3300,3600]), ins=pick([1000,1100,1200,1300]), upkeep=pick([1200,1400,1600,1800]);
   var rent=ri(105,130)*10, rUtil=pick([150,180,200,220,250]);
   var oTotal=mort*12*years+(tax+ins+upkeep)*years;
@@ -3558,7 +3590,9 @@ E("u5-rent-own-province-cr", 5, ["1.12"], 3, "gen", function(){
     {oTotal:oTotal,rTotal:rTotal,diff:diff});
 }, ["Total both plans over the same 4 year period before subtracting anything.", "Start by turning the monthly mortgage payment into a 48 month total."]);
 
-E("u5-mileage-decision", 5, ["1.2"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Judgement dress, decided by the recognition test: the verdict follows mechanically from one taught computation (extra kilometres times rate times years), the keyed conclusion never varies across deals, and the wrong options pair wrong totals with their conclusions.
+// LEVELBASIS: u5-mileage-decision=cost the over-mileage charge over the term and match the statement it supports (1.2)
+E("u5-mileage-decision", 5, ["1.2"], 2, "gen", function(){
   var names=["Sarah","Mark","Julie","Peter","Erin","Colin","Tara","Shane"];
   var n=pick(names), excess=pick([4000,5000,6000,8000,10000,12000]), allow=pick([20000,24000,25000]);
   var years=pick([2,3,3,4]), rate=pick([0.10,0.15,0.20,0.25]);
@@ -3746,7 +3780,9 @@ E("u5-pk-percent-change", 5, ["1.11"], 2, "gen", function(){
     {mode:2,O:O,p:p,inc:inc?1:0});
 }, ["Percent change is always measured against the original amount.", "Start by finding the size of the change, then compare it with the original amount."]);
 
-E("u5-pk-modify-for-goal", 5, ["1.10"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two-step budget routine: balance first, then the gap to the goal, including the negative-balance case.
+// LEVELBASIS: u5-pk-modify-for-goal=find the budget balance, then the gap to a savings goal (1.10)
+E("u5-pk-modify-for-goal", 5, ["1.10"], 2, "gen", function(){
   var name=pick(u5Names), attempt=0, out=null;
   while(attempt<80 && !out){
     attempt++;
@@ -4189,7 +4225,9 @@ E("u6-credit-deduction", 6, ["1.14"], 2, "gen", function(){
     {mode:"credit",B:B,rate:crate});
 }, ["Keep the two mechanisms separate: a deduction lowers taxable income, a credit lowers tax payable.", "Start by deciding whether the amount is multiplied by a tax rate or a credit rate."]);
 
-E("u6-tax-return-exam-cr", 6, ["1.15"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Every rate and rule is stated in the stem; a fixed chain executed in order. Length is not demand.
+// LEVELBASIS: u6-tax-return-exam-cr=work a simplified tax return in order: taxable income, bracket tax, credits, balance (1.15)
+E("u6-tax-return-exam-cr", 6, ["1.15"], 2, "gen", function(){
   var name=pick(["Morgan","Devon","Priya","Logan","Farrah","Glen"]);
   var emp=ri(480,720)*100, other=pick([1200,2500,4000]), rrsp=ri(20,60)*100, union=pick([600,900]);
   var taxable=emp+other-rrsp-union;
@@ -4203,7 +4241,9 @@ E("u6-tax-return-exam-cr", 6, ["1.15"], 3, "gen", function(){
     {taxable:taxable,tax:tax,credits:credits,net:net,withheld:withheld});
 }, ["Follow the return in order and split taxable income at the $40,000 mark for the two rates.", "Start by adding the income sources and subtracting the deductions."]);
 
-E("u6-target-profit-cr", 6, ["1.8"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught target-profit template in three steps: contribution, amount to cover, divide.
+// LEVELBASIS: u6-target-profit-cr=divide fixed costs plus target profit by the contribution per item (1.8)
+E("u6-target-profit-cr", 6, ["1.8"], 2, "gen", function(){
   var biz=pick(["honey producer","wooden toy maker","frozen meal business","candle studio","juice company"]);
   var c=pick([5,6,8,10,12,15,20]), beUnits=ri(150,500), fixed=c*beUnits;
   var extra=ri(40,240), target=c*extra, v=pick([7,10,13,16,21]), price=v+c;
@@ -4214,7 +4254,9 @@ E("u6-target-profit-cr", 6, ["1.8"], 3, "gen", function(){
     {fixed:fixed,target:target,c:c,price:price,v:v});
 }, ["Profit targets sit on top of fixed costs: the contribution must cover both.", "Start by finding the contribution per item, then add fixed costs and target profit together."]);
 
-E("u6-seasonal-analysis", 6, ["1.9","1.7"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. One taught computation decides; the distractors are the same computation with a named step skipped or misapplied.
+// LEVELBASIS: u6-seasonal-analysis=total peak and off-season months separately and combine (1.9, 1.7)
+E("u6-seasonal-analysis", 6, ["1.9","1.7"], 2, "gen", function(){
   var ctxs=[
     {biz:"ice cream stand", peak:"summer", off:"the rest of the year"},
     {biz:"snow clearing business", peak:"winter", off:"the rest of the year"},
@@ -4917,7 +4959,9 @@ E("u7-cr-symmetry-tile", 7, ["3.12", "3.15"], 2, "gen", function(){
     {mode:"from-sum", S:S, n:n});
 }, ["First work out how many sides the polygon has, then connect that to symmetry.", "Start by finding the exterior angle at one vertex: it is 180 minus the interior angle."]);
 
-E("u7-poly-challenge", 7, ["3.12", "3.15"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Each mode is a direct formula application; the inverse mode runs the taught exterior-angle route (180 less the interior angle, then 360 divided by it).
+// LEVELBASIS: u7-poly-challenge=apply the polygon angle formulas, including n from an interior angle via the exterior angle (3.12, 3.15)
+E("u7-poly-challenge", 7, ["3.12", "3.15"], 2, "gen", function(){
   var INTN=[5,6,8,9,10,12,15,18,20,24], mode=ri(0,6), q;
   if(mode===0){
     var n=ri(5,30), S=180*(n-2);
@@ -5019,7 +5063,9 @@ E("u7-poly-challenge", 7, ["3.12", "3.15"], 3, "gen", function(){
   return q;
 }, ["Choose the polygon formula that matches what is given: a side count, an angle, or an angle sum.", "Start by deciding whether to work forwards from the side count or backwards from an angle or a sum."]);
 
-E("u7-cr-third-side-max", 7, ["3.14"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Constraint-shaped, but the constraint is the unit's named theorem in its canonical greatest-integer form: add the two sides, then step down one. The constraint does not change the method; it is the method.
+// LEVELBASIS: u7-cr-third-side-max=greatest whole-number third side under the triangle inequality (3.14)
+E("u7-cr-third-side-max", 7, ["3.14"], 2, "gen", function(){
   var a=ri(4,20), b=a+ri(1,10), s=a+b;
   var item=pick(["triangular shelf bracket","triangular brace for a deck frame","triangular tent frame section","triangular kite spar section"]);
   return numq("Two sides of a "+item+" measure \\("+a+"\\) cm and \\("+b+"\\) cm. The third side is a whole number of centimetres. What is the greatest possible length, in centimetres, of the third side? Show your work.",
@@ -5028,7 +5074,9 @@ E("u7-cr-third-side-max", 7, ["3.14"], 3, "gen", function(){
     {a:a, b:b});
 }, ["Use the triangle inequality: any side of a triangle is shorter than the other two sides added together.", "Start by adding the two given sides; the third side must stay below that total."]);
 
-E("u7-cr-tri-perimeter", 7, ["3.14"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. One recalled relation and one subtraction. The triangle-inequality check the stem requests never binds, because the generator deals only valid triangles, so it cannot change the answer.
+// LEVELBASIS: u7-cr-tri-perimeter=third side is the perimeter less the two given sides (3.14)
+E("u7-cr-tri-perimeter", 7, ["3.14"], 1, "gen", function(){
   var s1=ri(6,12), s2=ri(6,12);
   var lo=Math.abs(s1-s2)+2, hi=s1+s2-2;
   var t=ri(lo,hi), P=s1+s2+t;
@@ -5144,7 +5192,9 @@ E("u7-pk-context-transversal", 7, ["3.16"], 2, "gen", function(){
   q.figure=transversalSVG("TR",a+"°", sc.rel==="eq"?"BL":"BR", "?"); return q;
 }, ["Confirm the two lines in the story are parallel, then name the angle pair.", "Equal pairs keep the measure; same side interior pairs add to 180."]);
 
-E("u7-pk-trans-algebra", 7, ["3.12"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught angle relation, a two-step equation, and substitution back: a fixed chain.
+// LEVELBASIS: u7-pk-trans-algebra=set transversal angle expressions equal or supplementary, solve, substitute back (3.12)
+E("u7-pk-trans-algebra", 7, ["3.12"], 2, "gen", function(){
   var supp=ri(0,1)===0;
   var x0=pick([9,11,12,14,15,16,18,20]), aC=pick([3,4,5]);
   var A=aC*x0; if(A<30||A>150){A=60;x0=15;aC=4;}
@@ -5835,7 +5885,9 @@ E("u8-cr-blueprint", 8, ["3.20"], 2, "gen", function(){
     {F:F, p:p});
 }, ["The blueprint measurements grow by the stated scale, and the final unit is metres, not centimetres.", "Start by multiplying the blueprint length by the scale factor to get centimetres."]);
 
-E("u8-challenge", 8, ["3.21", "3.22", "3.23"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Each mapping rule is taught; chaining two rules in the order the stem lists them does not change the method.
+// LEVELBASIS: u8-challenge=apply one or two taught coordinate rules in sequence (3.21, 3.22, 3.23)
+E("u8-challenge", 8, ["3.21", "3.22", "3.23"], 2, "gen", function(){
   var mode=ri(0,2), q;
   if(mode===0){
     var pool=[
@@ -5898,7 +5950,9 @@ E("u8-challenge", 8, ["3.21", "3.22", "3.23"], 3, "gen", function(){
   return q;
 }, ["Sort out the type of transformation first: sliding, flipping, turning, or scaling, and in which order for combined moves.", "Start by following one labelled vertex and applying the stated rule or rules to it alone."]);
 
-E("u8-cr-design-coords", 8, ["3.25"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two taught rules applied in order, with the quadrant named after each step.
+// LEVELBASIS: u8-cr-design-coords=track a point through two taught transformations (3.25)
+E("u8-cr-design-coords", 8, ["3.25"], 2, "gen", function(){
   var P=[ri(2,4), ri(1,3)], mode=ri(0,2), steps, ans, solSteps;
   if(mode===0){
     var dy=pick([-2,-3,2]);
@@ -5926,7 +5980,9 @@ E("u8-cr-design-coords", 8, ["3.25"], 3, "gen", function(){
   return q;
 }, ["Work through the design moves in order, recording the point and its quadrant after each one.", "Start with the first move only: apply its coordinate rule to the starting point."]);
 
-E("u8-cr-similar-sides", 8, ["3.17", "3.18"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The canonical two-step proportion routine.
+// LEVELBASIS: u8-cr-similar-sides=find the scale factor from a given pair, then scale the asked side (3.17, 3.18)
+E("u8-cr-similar-sides", 8, ["3.17", "3.18"], 2, "gen", function(){
   var combos=[
     {base:[6,8,10], k:1.5}, {base:[6,8,10], k:2.5}, {base:[3,4,5], k:2},
     {base:[3,4,5], k:3}, {base:[5,12,13], k:2}, {base:[4,6,8], k:1.5},
@@ -6635,7 +6691,9 @@ E("u9-mixed-choose-cr", 9, ["5.3"], 2, "gen", function(){
   return q;
 }, ["Decide which law fits the pattern of givens before calculating.", "The known angle sits between the two known distances, so start with that law in side form."]);
 
-E("u9-mixed-wide", 9, ["5.1","5.2","5.3"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Single law applications; the ambiguous-case mode hands the student the height and asks only for the taught comparison of a against the height and against b.
+// LEVELBASIS: u9-mixed-wide=apply the cosine or sine law once; count triangles by comparing a with the given height and with b (5.1, 5.2, 5.3)
+E("u9-mixed-wide", 9, ["5.1","5.2","5.3"], 2, "gen", function(){
   var mode=ri(0,4);
   if(mode===0){
     var A=ri(30,60), B=ri(34,68), a=ri(8,30), guard=0;
@@ -6701,7 +6759,9 @@ E("u9-mixed-wide", 9, ["5.1","5.2","5.3"], 3, "gen", function(){
   return q5;
 }, ["Sort the givens first, then pick the law that matches the pattern.", "Look for a known side and opposite angle pair, two sides with the contained angle, or all three sides."]);
 
-E("u9-two-step-cr", 9, ["5.3","5.2","5.1"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem names both steps in order; the standard two-law chain, the same shape that came down throughout Math 2201 Unit 1.
+// LEVELBASIS: u9-two-step-cr=cosine law for a side, then sine law for an angle (5.3, 5.2, 5.1)
+E("u9-two-step-cr", 9, ["5.3","5.2","5.1"], 2, "gen", function(){
   var b,c,A,a,Bv,guard=0;
   do { b=ri(8,15); c=ri(14,24); A=ri(50,95); a=Math.sqrt(b*b+c*c-2*b*c*u9cos(A)); Bv=u9deg(Math.asin(Math.min(1,b*u9sin(A)/a))); guard++; }
   while(guard<80 && (b>=a || Bv<20 || Bv>75));
@@ -6714,7 +6774,9 @@ E("u9-two-step-cr", 9, ["5.3","5.2","5.1"], 3, "gen", function(){
   return q;
 }, ["Plan the order first: one law creates the known pair the other law needs.", "Start with the side opposite the contained angle, using the two given sides."]);
 
-E("u9-survey-application-cr", 9, ["5.4","5.3"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The canonical surveying template; its own solution names it a standard surveying use of the sine law.
+// LEVELBASIS: u9-survey-application-cr=third angle, then the sine law on a measured baseline (5.4, 5.3)
+E("u9-survey-application-cr", 9, ["5.4","5.3"], 2, "gen", function(){
   var A,B,base,guard=0;
   do { A=ri(48,72); B=ri(42,68); base=ri(30,60); guard++; } while(guard<60 && A+B>140);
   if(A+B>140){A=60; B=55; base=45;}
@@ -7383,7 +7445,9 @@ E("u10-expected-count-cr", 10, ["7.7"], 2, "gen", function(){
     {mode:"expected-count-cr", a:a, b:b, N:N});
 }, ["Turn the odds into a probability first, using the total of both odds parts.", "Multiply the probability by the number of trials to get the expected count."]);
 
-E("u10-wide-mixed", 10, ["7.1","7.2","7.4","7.7"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. Every mode is a single taught move: convert and compare, one multiplication for an expected value or count, or one application of the odds-to-probability formula.
+// LEVELBASIS: u10-wide-mixed=compare two probabilities; expected payout or count by one multiplication; probability from odds (7.1, 7.2, 7.4, 7.7)
+E("u10-wide-mixed", 10, ["7.1","7.2","7.4","7.7"], 1, "gen", function(){
   var mode=ri(0,5);
   if(mode===0){
     var counts=[ri(4,20),ri(4,20),ri(4,20),ri(4,20)], fav=ri(0,3);
@@ -7431,7 +7495,9 @@ E("u10-wide-mixed", 10, ["7.1","7.2","7.4","7.7"], 3, "gen", function(){
     {mode:"wide-compare", fa:pA[0], ta:pA[1], fb:pB[0], tb:pB[1]});
 }, ["Sort out which form each part of the question uses before calculating.", "Convert odds or fractions into a probability first, then answer the question asked."]);
 
-E("u10-compare-offers-cr", 10, ["7.7","7.4"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Three taught steps chained: odds to probability, trials to probability, subtract in percent form.
+// LEVELBASIS: u10-compare-offers-cr=convert odds and trial results to probabilities and compare in percentage points (7.7, 7.4)
+E("u10-compare-offers-cr", 10, ["7.7","7.4"], 2, "gen", function(){
   var a,b,w,t,guard=0,pA,pB;
   do {
     a=ri(1,7); b=ri(2,9); t=pick([20,25,40,50]); w=ri(3,t-3);
@@ -7445,7 +7511,9 @@ E("u10-compare-offers-cr", 10, ["7.7","7.4"], 3, "gen", function(){
     {mode:"compare-offers-cr", a:a, b:b, w:w, t:t});
 }, ["Each game states its chance in a different form. Convert both to percents first.", "For the odds, add the two parts to get the total before dividing."]);
 
-E("u10-fair-prize-cr", 10, ["7.6","7.7"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Reverse in form, but the stem states the fairness condition outright and the fair-game inversion (convert the odds, then price divided by the probability) is the taught routine for this performance; the reverse-construction qualification is not met.
+// LEVELBASIS: u10-fair-prize-cr=prize that makes a game fair: price divided by the win probability from odds (7.6, 7.7)
+E("u10-fair-prize-cr", 10, ["7.6","7.7"], 2, "gen", function(){
   var cost=pick([2,3,4,5]), ao=pick([1,1,2]);
   var bb= ao===1? ri(4,14) : 2*ri(3,8);
   var ans=cost*(ao+bb)/ao;
@@ -7462,7 +7530,9 @@ E("u10-fair-prize-cr", 10, ["7.6","7.7"], 3, "gen", function(){
    5-mark entries. One new 6-mark Level 3 CR entry pairs with each 4-mark
    entry, giving three workable pairs. Applied model: two-stage authored
    hints on the entry, as every entry in this bank carries. */
-E("u8-cr-triple-transform", 8, ["3.23", "3.18"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Length of chain is not demand; every step is a taught mapping applied in the order given.
+// LEVELBASIS: u8-cr-triple-transform=apply three taught coordinate rules in sequence (3.23, 3.18)
+E("u8-cr-triple-transform", 8, ["3.23", "3.18"], 2, "gen", function(){
   var templates=[
     [{k:"RX"},{k:"R90"}],
     [{k:"R180"},{k:"T",dx:2,dy:-1}],
@@ -7748,3 +7818,10 @@ window.__BANK_CRMARKS={"u1-accuracy-why":3,"u1-compare-instruments":4,"u1-contex
    multiple-choice questions may be stripped to constructed
    response, class a (online-checkable) or b (print/self-check). */
 window.__BANK_BIMODAL={"u1-accuracy-why":"b","u1-compare-instruments":"a","u1-context-analyse":"b","u1-data-classify":"a","u1-limitations-trade":"b","u1-percent-tolerance":"a","u1-pk-diameter-fig":"a","u1-pk-estimate-ref":"a","u1-pk-measure-read":"a","u1-pk-reasonable":"b","u1-pk-referent":"b","u1-pk-rounding":"a","u1-pk-tolerance-arithmetic":"a","u1-precision-vs-accuracy":"a","u1-precision-why":"b","u1-tolerance-maxmin":"a","u1-uncertainty-state":"a","u10-applications":"b","u10-decisions":"b","u10-express-context":"a","u10-express-forms":"a","u10-odds-explain":"b","u10-pk-prob-basic":"a","u10-pk-prob-in-media":"b","u10-pk-two-events":"a","u10-prob-from-data":"a","u10-prob-from-odds-basic":"a","u10-wide-mixed":"a","u2-apply-formula":"a","u2-connect-points":"b","u2-direct-partial-equation":"b","u2-direct-partial-graph":"b","u2-linear-characteristics":"a","u2-pattern-differences":"a","u2-pk-balance-model":"a","u2-pk-error-slope":"b","u2-pk-point-on-graph":"a","u2-pk-rate-of-change":"a","u2-pk-rise-run":"a","u2-pk-slope-ramp":"a","u2-pk-slope-two-points":"a","u2-pk-table-equation":"a","u2-slope-from-graph":"a","u2-slope-rate-context":"a","u2-sort-one":"a","u2-table-missing":"a","u2-wide-mixed":"a","u2-write-equation-context":"b","u3-context-graph-match":"b","u3-context-match-gen":"b","u3-create-scale":"a","u3-create-type":"a","u3-interp-extrap-graph":"a","u3-pk-choose-graph":"b","u3-pk-histogram-read":"a","u3-pk-interpolate":"a","u3-pk-misleading-axis":"b","u3-pk-read-value":"a","u3-pk-scatter-trend":"b","u3-pk-trend-basic":"b","u3-pk-two-conclusions":"b","u3-scatter-classify":"a","u3-trend-advanced":"a","u3-trend-describe":"a","u3-trend-strength":"a","u4-advantages-weighting":"b","u4-context-problem":"a","u4-error-mean":"a","u4-error-median-mode":"a","u4-mean-basic":"a","u4-measure-advanced":"a","u4-media-interpret":"b","u4-median-basic":"a","u4-mode-basic":"a","u4-outlier-effect":"a","u4-outlier-identify":"a","u4-pk-mean-basic":"a","u4-pk-median-mode":"a","u4-trimmed-mean":"a","u4-weighted-mean":"a","u5-home-costs-identify":"b","u5-justify-vehicle-choice":"b","u5-mileage-decision":"a","u5-operating-cost-types":"a","u5-option-match":"a","u5-pk-budget-totals":"a","u5-pk-card-vs-loan":"a","u5-pk-modify-for-goal":"a","u5-pk-percent-change":"a","u5-pk-percent-of-income":"a","u5-pk-rent-compare":"a","u5-rent-vs-own":"a","u5-rental-monthly":"a","u5-vehicle-deal-compare":"a","u5-vehicle-options":"a","u6-business-expenses":"a","u6-credit-deduction":"a","u6-expense-total":"a","u6-pk-balance-model":"a","u6-pk-budget-totals":"a","u6-pk-deduction-calc":"a","u6-pk-net-from-deductions":"a","u6-pk-profit-loss":"a","u6-pk-week-spending":"a","u6-profit-factors":"b","u6-seasonal-analysis":"a","u6-tax-forms-docs":"a","u6-why-file":"b","u7-applications":"b","u7-iso-angles":"a","u7-para-angles":"a","u7-pk-adjacent-describe":"a","u7-pk-comp-supp":"a","u7-pk-context-transversal":"a","u7-pk-pair-names":"b","u7-pk-trans-algebra":"a","u7-pk-trans-find":"a","u7-pk-trans-relationships":"a","u7-poly-angle-sum":"a","u7-poly-challenge":"a","u7-poly-each-angle":"a","u7-property-applies":"b","u7-quad-fourth-angle":"a","u7-tri-third-angle":"a","u8-applications":"a","u8-challenge":"a","u8-combined-point":"a","u8-context-calc":"a","u8-design-analyse":"a","u8-dilation-grid":"a","u8-dilation-scale":"a","u8-identify-one":"b","u8-is-dilation":"b","u8-pk-corresponding-sides":"a","u8-pk-reflect-point":"a","u8-pk-related-shapes":"b","u8-pk-rotate-vertex":"a","u8-pk-scale-actual":"a","u8-pk-scale-read":"a","u8-pk-similar-check":"b","u8-pk-similar-missing-side":"a","u8-pk-transformation-symmetry":"a","u8-pk-translation-rule":"a","u8-single-point":"a","u8-symmetry-count":"a","u9-applications":"a","u9-choose-law":"b","u9-cosine-angle":"a","u9-cosine-context":"a","u9-cosine-side":"a","u9-mixed-wide":"a","u9-pk-choose-ratio":"a","u9-pk-unknown-angle":"a","u9-sine-angle":"a","u9-sine-context":"a","u9-sine-side":"a","u9r-elevation-depression":"a","u9r-find-angle":"a","u9r-find-side":"a","u9r-find-side-workplace":"a","u9r-ratio-value":"a","u9r-reasonable-result":"b"};
+/* ============ Level basis labels (generated) ============ */
+/* Built by assemble-bank.py from the LEVELBASIS comments at each
+   audited entry (November 25, 2026): the criterion that decided
+   the entry's level under the adopted criteria card, shown in
+   teacher mode beside the level on the question card. Entries
+   no audit has covered have no label. */
+window.__BANK_LEVELBASIS={"u1-cr-assembly-tolerance":"combine two toleranced parts at the same extreme (3.9, 3.8)","u1-cr-classify-words":"classify repeated measurements by spread and centre against the true value (3.3, 3.4)","u1-mixed-wide":"judge a measurement against a tolerance range; apply the half-unit uncertainty rule (3.9, 3.7, 3.5)","u1-pk-diameter-fig":"inside diameter is the outside diameter less twice the wall thickness (3.5)","u10-compare-offers-cr":"convert odds and trial results to probabilities and compare in percentage points (7.7, 7.4)","u10-fair-prize-cr":"prize that makes a game fair: price divided by the win probability from odds (7.6, 7.7)","u10-wide-mixed":"compare two probabilities; expected payout or count by one multiplication; probability from odds (7.1, 7.2, 7.4, 7.7)","u2-cr-budget-solve":"write a fee-plus-rate equation and solve it for the count (2.7, 2.8)","u2-cr-write-equation":"write a fee-plus-rate equation in the form the stem displays (2.8, 2.5)","u2-wide-mixed":"evaluate a linear model; read slope and intercept from a table or graph (2.8, 2.7, 2.4)","u3-predict-advanced-cr":"extend a sequence whose increases grow by a constant amount (6.12)","u3-scale-design-cr":"choose the smallest tidy axis step that fits the largest value (6.14)","u3-trend-advanced":"describe a scatter plot's trend by shape, direction and strength (6.11, 6.15)","u4-measure-advanced":"recover a missing value from the mean; compute a trimmed mean; median after outlier removal (6.1, 6.8, 6.6)","u4-outlier-effect-cr":"compare the mean with and without a named outlier (6.8, 6.7)","u4-pk-central-problem":"work the mean backwards: combined mean, mean without an outlier, score needed for a target mean (6.2)","u4-weighted-advanced-cr":"average a component, then apply the stated weights (6.6, 6.5)","u5-mileage-decision":"cost the over-mileage charge over the term and match the statement it supports (1.2)","u5-pk-modify-for-goal":"find the budget balance, then the gap to a savings goal (1.10)","u5-rent-own-province-cr":"total two housing plans over the same term and compare (1.12)","u5-rental-term-cr":"total a lease term with one free month, full-term extras and a one-time deposit (1.10)","u6-seasonal-analysis":"total peak and off-season months separately and combine (1.9, 1.7)","u6-target-profit-cr":"divide fixed costs plus target profit by the contribution per item (1.8)","u6-tax-return-exam-cr":"work a simplified tax return in order: taxable income, bracket tax, credits, balance (1.15)","u7-cr-third-side-max":"greatest whole-number third side under the triangle inequality (3.14)","u7-cr-tri-perimeter":"third side is the perimeter less the two given sides (3.14)","u7-pk-trans-algebra":"set transversal angle expressions equal or supplementary, solve, substitute back (3.12)","u7-poly-challenge":"apply the polygon angle formulas, including n from an interior angle via the exterior angle (3.12, 3.15)","u8-challenge":"apply one or two taught coordinate rules in sequence (3.21, 3.22, 3.23)","u8-cr-design-coords":"track a point through two taught transformations (3.25)","u8-cr-similar-sides":"find the scale factor from a given pair, then scale the asked side (3.17, 3.18)","u8-cr-triple-transform":"apply three taught coordinate rules in sequence (3.23, 3.18)","u9-mixed-wide":"apply the cosine or sine law once; count triangles by comparing a with the given height and with b (5.1, 5.2, 5.3)","u9-survey-application-cr":"third angle, then the sine law on a measured baseline (5.4, 5.3)","u9-two-step-cr":"cosine law for a side, then sine law for an angle (5.3, 5.2, 5.1)"};

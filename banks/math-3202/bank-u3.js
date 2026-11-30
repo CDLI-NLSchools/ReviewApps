@@ -4,6 +4,42 @@
 // CRMARKS: u3-graph-reading-cr=5
 // CRMARKS: u3-predict-advanced-cr=4
 // CRMARKS: u3-scale-design-cr=5
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u3-trend-describe=3
+// CRMARKS: u3-scatter-classify=3
+// CRMARKS: u3-context-graph-match=3
+// CRMARKS: u3-trend-strength=4
+// CRMARKS: u3-interp-extrap-graph=4
+// CRMARKS: u3-context-match-gen=4
+// CRMARKS: u3-create-scale=4
+// CRMARKS: u3-create-type=4
+// CRMARKS: u3-trend-advanced=4
+// CRMARKS: u3-pk-read-value=3
+// CRMARKS: u3-pk-histogram-read=3
+// CRMARKS: u3-pk-trend-basic=3
+// CRMARKS: u3-pk-scatter-trend=4
+// CRMARKS: u3-pk-choose-graph=3
+// CRMARKS: u3-pk-interpolate=4
+// CRMARKS: u3-pk-misleading-axis=4
+// CRMARKS: u3-pk-two-conclusions=4
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u3-trend-describe=a
+// BIMODAL: u3-scatter-classify=a
+// BIMODAL: u3-context-graph-match=b
+// BIMODAL: u3-trend-strength=a
+// BIMODAL: u3-interp-extrap-graph=a
+// BIMODAL: u3-context-match-gen=b
+// BIMODAL: u3-create-scale=a
+// BIMODAL: u3-create-type=a
+// BIMODAL: u3-trend-advanced=a
+// BIMODAL: u3-pk-read-value=a
+// BIMODAL: u3-pk-histogram-read=a
+// BIMODAL: u3-pk-trend-basic=b
+// BIMODAL: u3-pk-scatter-trend=b
+// BIMODAL: u3-pk-choose-graph=b
+// BIMODAL: u3-pk-interpolate=a
+// BIMODAL: u3-pk-misleading-axis=b
+// BIMODAL: u3-pk-two-conclusions=b
 /* ===== Unit 3 ===== */
 /* Math 3202 Unit 3: Graphing Data (6.11-6.15). Helpers prefixed u3. */
 function u3Plot(pts, xMax, yMax, xLab, yLab, line){
@@ -306,7 +342,9 @@ E("u3-graph-reading-cr", 3, ["6.11","6.12"], 2, "gen", function(){
   return q;
 }, ["Find both heights from the graph pattern, then subtract.", "Start by finding the weekly growth from two plotted points."]);
 
-E("u3-trend-advanced", 3, ["6.11","6.15"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Interpreting a simple graph is Webb DOK 2; the shape, direction and strength framework is the taught description, read off the plot as delivered.
+// LEVELBASIS: u3-trend-advanced=describe a scatter plot's trend by shape, direction and strength (6.11, 6.15)
+E("u3-trend-advanced", 3, ["6.11","6.15"], 2, "gen", function(){
   var ctx=pick(u3Ctx);
   var kind=pick(["posStrong","posWeak","negStrong","negWeak","curve","curveDown"]);
   var pts=u3TrendPts(kind);
@@ -333,7 +371,9 @@ E("u3-trend-advanced", 3, ["6.11","6.15"], 3, "gen", function(){
   return q;
 }, ["A complete trend description names shape, direction and strength.", "Start by deciding whether the pattern is a straight band or a curve."]);
 
-E("u3-predict-advanced-cr", 3, ["6.12"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem names the structure (the increases grow by the same amount) and the method (extend the pattern of increases); constant second differences is the taught extension routine.
+// LEVELBASIS: u3-predict-advanced-cr=extend a sequence whose increases grow by a constant amount (6.12)
+E("u3-predict-advanced-cr", 3, ["6.12"], 2, "gen", function(){
   var a=pick([1,2]), b=ri(1,4), c=ri(2,8);
   function Y(x){ return a*x*x+b*x+c; }
   var xs=[1,2,3,4,5], ys=xs.map(Y);
@@ -344,7 +384,9 @@ E("u3-predict-advanced-cr", 3, ["6.12"], 3, "gen", function(){
     {a:a,b:b,c:c});
 }, ["When increases grow steadily, extend the increases first, then the values.", "Start by finding the increase from each week to the next."]);
 
-E("u3-scale-design-cr", 3, ["6.14"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. A fixed three-step procedure (divide, round up to a tidy step, multiply back) with the candidate steps listed in the stem.
+// LEVELBASIS: u3-scale-design-cr=choose the smallest tidy axis step that fits the largest value (6.14)
+E("u3-scale-design-cr", 3, ["6.14"], 2, "gen", function(){
   var nice=[5,10,20,25,50,100,200];
   var ctxs=["daily deliveries for a bakery","daily ticket sales for a theatre","weekly rainfall in millimetres for a farm","monthly visitors for a museum","daily litres of water used by a rink","weekly orders for a craft shop"];
   var ctx=pick(ctxs), maxVal=ri(31,460), intervals=pick([4,5,6,8,10]);

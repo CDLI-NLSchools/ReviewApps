@@ -4,6 +4,30 @@
 // CRMARKS: u10-expected-count-cr=5
 // CRMARKS: u10-compare-offers-cr=4
 // CRMARKS: u10-fair-prize-cr=5
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u10-prob-from-data=3
+// CRMARKS: u10-express-forms=3
+// CRMARKS: u10-prob-from-odds-basic=3
+// CRMARKS: u10-express-context=4
+// CRMARKS: u10-odds-explain=4
+// CRMARKS: u10-decisions=4
+// CRMARKS: u10-applications=4
+// CRMARKS: u10-wide-mixed=4
+// CRMARKS: u10-pk-prob-basic=3
+// CRMARKS: u10-pk-two-events=4
+// CRMARKS: u10-pk-prob-in-media=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u10-prob-from-data=a
+// BIMODAL: u10-express-forms=a
+// BIMODAL: u10-prob-from-odds-basic=a
+// BIMODAL: u10-express-context=a
+// BIMODAL: u10-odds-explain=b
+// BIMODAL: u10-decisions=b
+// BIMODAL: u10-applications=b
+// BIMODAL: u10-wide-mixed=a
+// BIMODAL: u10-pk-prob-basic=a
+// BIMODAL: u10-pk-two-events=a
+// BIMODAL: u10-pk-prob-in-media=b
 /* ===== Unit 10 ===== */
 /* Math 3202 Unit 10: Probability (7.1 to 7.7). Helpers prefixed u10.
    Probabilities are built from data sets, expressed in several forms, and
@@ -302,7 +326,9 @@ E("u10-expected-count-cr", 10, ["7.7"], 2, "gen", function(){
     {mode:"expected-count-cr", a:a, b:b, N:N});
 }, ["Turn the odds into a probability first, using the total of both odds parts.", "Multiply the probability by the number of trials to get the expected count."]);
 
-E("u10-wide-mixed", 10, ["7.1","7.2","7.4","7.7"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. Every mode is a single taught move: convert and compare, one multiplication for an expected value or count, or one application of the odds-to-probability formula.
+// LEVELBASIS: u10-wide-mixed=compare two probabilities; expected payout or count by one multiplication; probability from odds (7.1, 7.2, 7.4, 7.7)
+E("u10-wide-mixed", 10, ["7.1","7.2","7.4","7.7"], 1, "gen", function(){
   var mode=ri(0,5);
   if(mode===0){
     var counts=[ri(4,20),ri(4,20),ri(4,20),ri(4,20)], fav=ri(0,3);
@@ -350,7 +376,9 @@ E("u10-wide-mixed", 10, ["7.1","7.2","7.4","7.7"], 3, "gen", function(){
     {mode:"wide-compare", fa:pA[0], ta:pA[1], fb:pB[0], tb:pB[1]});
 }, ["Sort out which form each part of the question uses before calculating.", "Convert odds or fractions into a probability first, then answer the question asked."]);
 
-E("u10-compare-offers-cr", 10, ["7.7","7.4"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Three taught steps chained: odds to probability, trials to probability, subtract in percent form.
+// LEVELBASIS: u10-compare-offers-cr=convert odds and trial results to probabilities and compare in percentage points (7.7, 7.4)
+E("u10-compare-offers-cr", 10, ["7.7","7.4"], 2, "gen", function(){
   var a,b,w,t,guard=0,pA,pB;
   do {
     a=ri(1,7); b=ri(2,9); t=pick([20,25,40,50]); w=ri(3,t-3);
@@ -364,7 +392,9 @@ E("u10-compare-offers-cr", 10, ["7.7","7.4"], 3, "gen", function(){
     {mode:"compare-offers-cr", a:a, b:b, w:w, t:t});
 }, ["Each game states its chance in a different form. Convert both to percents first.", "For the odds, add the two parts to get the total before dividing."]);
 
-E("u10-fair-prize-cr", 10, ["7.6","7.7"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Reverse in form, but the stem states the fairness condition outright and the fair-game inversion (convert the odds, then price divided by the probability) is the taught routine for this performance; the reverse-construction qualification is not met.
+// LEVELBASIS: u10-fair-prize-cr=prize that makes a game fair: price divided by the win probability from odds (7.6, 7.7)
+E("u10-fair-prize-cr", 10, ["7.6","7.7"], 2, "gen", function(){
   var cost=pick([2,3,4,5]), ao=pick([1,1,2]);
   var bb= ao===1? ri(4,14) : 2*ri(3,8);
   var ans=cost*(ao+bb)/ao;
@@ -381,7 +411,9 @@ E("u10-fair-prize-cr", 10, ["7.6","7.7"], 3, "gen", function(){
    5-mark entries. One new 6-mark Level 3 CR entry pairs with each 4-mark
    entry, giving three workable pairs. Applied model: two-stage authored
    hints on the entry, as every entry in this bank carries. */
-E("u8-cr-triple-transform", 8, ["3.23", "3.18"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Length of chain is not demand; every step is a taught mapping applied in the order given.
+// LEVELBASIS: u8-cr-triple-transform=apply three taught coordinate rules in sequence (3.23, 3.18)
+E("u8-cr-triple-transform", 8, ["3.23", "3.18"], 2, "gen", function(){
   var templates=[
     [{k:"RX"},{k:"R90"}],
     [{k:"R180"},{k:"T",dx:2,dy:-1}],

@@ -4,6 +4,40 @@
 // CRMARKS: u7-cr-symmetry-tile=5
 // CRMARKS: u7-cr-third-side-max=4
 // CRMARKS: u7-cr-tri-perimeter=5
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u7-tri-third-angle=3
+// CRMARKS: u7-quad-fourth-angle=3
+// CRMARKS: u7-poly-angle-sum=3
+// CRMARKS: u7-iso-angles=4
+// CRMARKS: u7-para-angles=4
+// CRMARKS: u7-poly-each-angle=4
+// CRMARKS: u7-property-applies=4
+// CRMARKS: u7-applications=4
+// CRMARKS: u7-poly-challenge=4
+// CRMARKS: u7-pk-comp-supp=3
+// CRMARKS: u7-pk-pair-names=3
+// CRMARKS: u7-pk-adjacent-describe=4
+// CRMARKS: u7-pk-trans-relationships=4
+// CRMARKS: u7-pk-trans-find=4
+// CRMARKS: u7-pk-context-transversal=4
+// CRMARKS: u7-pk-trans-algebra=4
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u7-tri-third-angle=a
+// BIMODAL: u7-quad-fourth-angle=a
+// BIMODAL: u7-poly-angle-sum=a
+// BIMODAL: u7-iso-angles=a
+// BIMODAL: u7-para-angles=a
+// BIMODAL: u7-poly-each-angle=a
+// BIMODAL: u7-property-applies=b
+// BIMODAL: u7-applications=b
+// BIMODAL: u7-poly-challenge=a
+// BIMODAL: u7-pk-comp-supp=a
+// BIMODAL: u7-pk-pair-names=b
+// BIMODAL: u7-pk-adjacent-describe=a
+// BIMODAL: u7-pk-trans-relationships=a
+// BIMODAL: u7-pk-trans-find=a
+// BIMODAL: u7-pk-context-transversal=a
+// BIMODAL: u7-pk-trans-algebra=a
 /* ===== Unit 7 ===== */
 /* Math 3202 Unit 7: Properties of Figures. Helpers prefixed u7. */
 function u7txt(x,y,str,anchor,size,bold){
@@ -448,7 +482,9 @@ E("u7-cr-symmetry-tile", 7, ["3.12", "3.15"], 2, "gen", function(){
     {mode:"from-sum", S:S, n:n});
 }, ["First work out how many sides the polygon has, then connect that to symmetry.", "Start by finding the exterior angle at one vertex: it is 180 minus the interior angle."]);
 
-E("u7-poly-challenge", 7, ["3.12", "3.15"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Each mode is a direct formula application; the inverse mode runs the taught exterior-angle route (180 less the interior angle, then 360 divided by it).
+// LEVELBASIS: u7-poly-challenge=apply the polygon angle formulas, including n from an interior angle via the exterior angle (3.12, 3.15)
+E("u7-poly-challenge", 7, ["3.12", "3.15"], 2, "gen", function(){
   var INTN=[5,6,8,9,10,12,15,18,20,24], mode=ri(0,6), q;
   if(mode===0){
     var n=ri(5,30), S=180*(n-2);
@@ -550,7 +586,9 @@ E("u7-poly-challenge", 7, ["3.12", "3.15"], 3, "gen", function(){
   return q;
 }, ["Choose the polygon formula that matches what is given: a side count, an angle, or an angle sum.", "Start by deciding whether to work forwards from the side count or backwards from an angle or a sum."]);
 
-E("u7-cr-third-side-max", 7, ["3.14"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Constraint-shaped, but the constraint is the unit's named theorem in its canonical greatest-integer form: add the two sides, then step down one. The constraint does not change the method; it is the method.
+// LEVELBASIS: u7-cr-third-side-max=greatest whole-number third side under the triangle inequality (3.14)
+E("u7-cr-third-side-max", 7, ["3.14"], 2, "gen", function(){
   var a=ri(4,20), b=a+ri(1,10), s=a+b;
   var item=pick(["triangular shelf bracket","triangular brace for a deck frame","triangular tent frame section","triangular kite spar section"]);
   return numq("Two sides of a "+item+" measure \\("+a+"\\) cm and \\("+b+"\\) cm. The third side is a whole number of centimetres. What is the greatest possible length, in centimetres, of the third side? Show your work.",
@@ -559,7 +597,9 @@ E("u7-cr-third-side-max", 7, ["3.14"], 3, "gen", function(){
     {a:a, b:b});
 }, ["Use the triangle inequality: any side of a triangle is shorter than the other two sides added together.", "Start by adding the two given sides; the third side must stay below that total."]);
 
-E("u7-cr-tri-perimeter", 7, ["3.14"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. One recalled relation and one subtraction. The triangle-inequality check the stem requests never binds, because the generator deals only valid triangles, so it cannot change the answer.
+// LEVELBASIS: u7-cr-tri-perimeter=third side is the perimeter less the two given sides (3.14)
+E("u7-cr-tri-perimeter", 7, ["3.14"], 1, "gen", function(){
   var s1=ri(6,12), s2=ri(6,12);
   var lo=Math.abs(s1-s2)+2, hi=s1+s2-2;
   var t=ri(lo,hi), P=s1+s2+t;
@@ -675,7 +715,9 @@ E("u7-pk-context-transversal", 7, ["3.16"], 2, "gen", function(){
   q.figure=transversalSVG("TR",a+"°", sc.rel==="eq"?"BL":"BR", "?"); return q;
 }, ["Confirm the two lines in the story are parallel, then name the angle pair.", "Equal pairs keep the measure; same side interior pairs add to 180."]);
 
-E("u7-pk-trans-algebra", 7, ["3.12"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught angle relation, a two-step equation, and substitution back: a fixed chain.
+// LEVELBASIS: u7-pk-trans-algebra=set transversal angle expressions equal or supplementary, solve, substitute back (3.12)
+E("u7-pk-trans-algebra", 7, ["3.12"], 2, "gen", function(){
   var supp=ri(0,1)===0;
   var x0=pick([9,11,12,14,15,16,18,20]), aC=pick([3,4,5]);
   var A=aC*x0; if(A<30||A>150){A=60;x0=15;aC=4;}

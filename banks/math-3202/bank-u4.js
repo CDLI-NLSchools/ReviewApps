@@ -4,6 +4,38 @@
 // CRMARKS: u4-trimmed-outlier-cr=5
 // CRMARKS: u4-outlier-effect-cr=4
 // CRMARKS: u4-weighted-advanced-cr=5
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u4-mean-basic=3
+// CRMARKS: u4-median-basic=3
+// CRMARKS: u4-mode-basic=3
+// CRMARKS: u4-outlier-identify=3
+// CRMARKS: u4-context-problem=4
+// CRMARKS: u4-error-mean=4
+// CRMARKS: u4-error-median-mode=4
+// CRMARKS: u4-advantages-weighting=4
+// CRMARKS: u4-weighted-mean=4
+// CRMARKS: u4-outlier-effect=4
+// CRMARKS: u4-trimmed-mean=4
+// CRMARKS: u4-media-interpret=4
+// CRMARKS: u4-measure-advanced=4
+// CRMARKS: u4-pk-mean-basic=3
+// CRMARKS: u4-pk-median-mode=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u4-mean-basic=a
+// BIMODAL: u4-median-basic=a
+// BIMODAL: u4-mode-basic=a
+// BIMODAL: u4-outlier-identify=a
+// BIMODAL: u4-context-problem=a
+// BIMODAL: u4-error-mean=a
+// BIMODAL: u4-error-median-mode=a
+// BIMODAL: u4-advantages-weighting=b
+// BIMODAL: u4-weighted-mean=a
+// BIMODAL: u4-outlier-effect=a
+// BIMODAL: u4-trimmed-mean=a
+// BIMODAL: u4-media-interpret=b
+// BIMODAL: u4-measure-advanced=a
+// BIMODAL: u4-pk-mean-basic=a
+// BIMODAL: u4-pk-median-mode=a
 /* ===== Unit 4 ===== */
 /* Math 3202 Unit 4: Working with Data (6.1-6.10). Helpers prefixed u4. No box plots, stem-and-leaf or range. */
 function u4Sum(a){ return a.reduce(function(s,n){return s+n;},0); }
@@ -339,7 +371,9 @@ E("u4-trimmed-outlier-cr", 4, ["6.9","6.8"], 2, "gen", function(){
   return q;
 }, ["Trimming drops the highest and lowest values before averaging.", "Start by ordering the scores and crossing out the two extremes."]);
 
-E("u4-measure-advanced", 4, ["6.1","6.8","6.6"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Each mode is a taught central-measure routine: total from the mean and subtract, order and trim and average, or remove the outlier and take the middle.
+// LEVELBASIS: u4-measure-advanced=recover a missing value from the mean; compute a trimmed mean; median after outlier removal (6.1, 6.8, 6.6)
+E("u4-measure-advanced", 4, ["6.1","6.8","6.6"], 2, "gen", function(){
   var mode=pick(["missing","combined","trim2","afterRemove"]);
   if(mode==="missing"){
     var n=pick([6,7,8]), known=[], i;
@@ -392,7 +426,9 @@ E("u4-measure-advanced", 4, ["6.1","6.8","6.6"], 3, "gen", function(){
     {mode:mode, out:out});
 }, ["Work out which total, order, or weighting the question is really asking for.", "Start by writing what is given: the totals, the ordered values, or the group sizes."]);
 
-E("u4-outlier-effect-cr", 4, ["6.8","6.7"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two mean computations and a subtraction; the outlier is named in the stem, so nothing has to be diagnosed.
+// LEVELBASIS: u4-outlier-effect-cr=compare the mean with and without a named outlier (6.8, 6.7)
+E("u4-outlier-effect-cr", 4, ["6.8","6.7"], 2, "gen", function(){
   var base=ri(18,30), cluster=[], i;
   for(i=0;i<7;i++) cluster.push(base+ri(-4,4));
   var out=base+ri(45,70), all=cluster.concat([out]);
@@ -405,7 +441,9 @@ E("u4-outlier-effect-cr", 4, ["6.8","6.7"], 3, "gen", function(){
   return q;
 }, ["Calculate the mean with the outlier and without it, then compare.", "Start by totalling all the values, including the outlier."]);
 
-E("u4-weighted-advanced-cr", 4, ["6.6","6.5"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem dictates the steps (first average the tests, then weight); the weighted-mean routine.
+// LEVELBASIS: u4-weighted-advanced-cr=average a component, then apply the stated weights (6.6, 6.5)
+E("u4-weighted-advanced-cr", 4, ["6.6","6.5"], 2, "gen", function(){
   var tests=[ri(55,95),ri(55,95),ri(55,95)];
   var testAvg=u4Sum(tests)/3;
   var proj=ri(55,97), exam=ri(50,96);
@@ -497,7 +535,9 @@ E("u4-pk-missing-mean", 4, ["6.2"], 2, "gen", function(){
     {M:M,known:known});
 }, ["A stated mean tells you the total; work from the total back to the missing value.", "Start by multiplying the mean by the number of scores."]);
 
-E("u4-pk-central-problem", 4, ["6.2"],3,"gen",function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Standard mean manipulations, two taught steps each: turn means back into totals, or total for the target and subtract.
+// LEVELBASIS: u4-pk-central-problem=work the mean backwards: combined mean, mean without an outlier, score needed for a target mean (6.2)
+E("u4-pk-central-problem", 4, ["6.2"],2,"gen",function(){
   var mode=pick(["remove","combine","target"]);
   if(mode==="remove"){
     var base=ri(6,12);var vals=[];for(var i=0;i<5;i++)vals.push(base+ri(-2,2));var out=base+ri(28,44);var all=shuffle(vals.concat([out]));

@@ -4,6 +4,38 @@
 // CRMARKS: u5-home-cash-cr=5
 // CRMARKS: u5-rental-term-cr=4
 // CRMARKS: u5-rent-own-province-cr=5
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u5-vehicle-options=3
+// CRMARKS: u5-home-costs-identify=3
+// CRMARKS: u5-operating-cost-types=3
+// CRMARKS: u5-justify-vehicle-choice=4
+// CRMARKS: u5-option-match=4
+// CRMARKS: u5-rental-monthly=4
+// CRMARKS: u5-vehicle-deal-compare=4
+// CRMARKS: u5-rent-vs-own=4
+// CRMARKS: u5-mileage-decision=4
+// CRMARKS: u5-pk-budget-totals=4
+// CRMARKS: u5-pk-percent-of-income=4
+// CRMARKS: u5-pk-card-vs-loan=4
+// CRMARKS: u5-pk-percent-change=4
+// CRMARKS: u5-pk-modify-for-goal=4
+// CRMARKS: u5-pk-rent-compare=4
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u5-vehicle-options=a
+// BIMODAL: u5-home-costs-identify=b
+// BIMODAL: u5-operating-cost-types=a
+// BIMODAL: u5-justify-vehicle-choice=b
+// BIMODAL: u5-option-match=a
+// BIMODAL: u5-rental-monthly=a
+// BIMODAL: u5-vehicle-deal-compare=a
+// BIMODAL: u5-rent-vs-own=a
+// BIMODAL: u5-mileage-decision=a
+// BIMODAL: u5-pk-budget-totals=a
+// BIMODAL: u5-pk-percent-of-income=a
+// BIMODAL: u5-pk-card-vs-loan=a
+// BIMODAL: u5-pk-percent-change=a
+// BIMODAL: u5-pk-modify-for-goal=a
+// BIMODAL: u5-pk-rent-compare=a
 /* ===== Unit 5 ===== */
 /* Math 3202 Unit 5: Major Financial Purchases (1.1-1.4, 1.10-1.12). Helpers prefixed u5. */
 function u5M(n){ var neg=n<0; var s=Math.abs(Math.round(n*100)/100).toFixed(2); var p=s.split("."); p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,","); return (neg?"-$":"$")+p[0]+"."+p[1]; }
@@ -288,7 +320,9 @@ E("u5-rent-vs-own", 5, ["1.12"], 2, "gen", function(){
     {years:years,rTotal:rTotal,oTotal:oTotal});
 }, ["Compare the two options over exactly the same time period, with every cost included.", "Start by turning each monthly amount into a total for the full period."]);
 
-E("u5-rental-term-cr", 5, ["1.10"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. A multi-component budget total; the one variation (rent is paid for 11 of the 12 months) is stated in the stem. Length of the total is not demand.
+// LEVELBASIS: u5-rental-term-cr=total a lease term with one free month, full-term extras and a one-time deposit (1.10)
+E("u5-rental-term-cr", 5, ["1.10"], 2, "gen", function(){
   var towns=["St. John's","Corner Brook","Mount Pearl","Gander","Happy Valley-Goose Bay"];
   var town=pick(towns), rent=ri(90,150)*10, util=pick([90,110,130,150]), park=pick([40,50,60,75]), deposit=rent;
   var total=rent*11 + (util+park)*12 + deposit;
@@ -298,7 +332,9 @@ E("u5-rental-term-cr", 5, ["1.10"], 3, "gen", function(){
     {town:town,rent:rent,util:util,park:park,deposit:deposit});
 }, ["Track each part for the right number of months: rent for 11, the rest for 12, and the deposit once.", "Start with the rent: multiply by 11, not 12, because the first month is free."]);
 
-E("u5-rent-own-province-cr", 5, ["1.12"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Total each plan over the same four years and subtract; a long chain of taught steps, identical every deal.
+// LEVELBASIS: u5-rent-own-province-cr=total two housing plans over the same term and compare (1.12)
+E("u5-rent-own-province-cr", 5, ["1.12"], 2, "gen", function(){
   var years=4, mort=ri(135,175)*10, tax=pick([2400,2700,3000,3300,3600]), ins=pick([1000,1100,1200,1300]), upkeep=pick([1200,1400,1600,1800]);
   var rent=ri(105,130)*10, rUtil=pick([150,180,200,220,250]);
   var oTotal=mort*12*years+(tax+ins+upkeep)*years;
@@ -310,7 +346,9 @@ E("u5-rent-own-province-cr", 5, ["1.12"], 3, "gen", function(){
     {oTotal:oTotal,rTotal:rTotal,diff:diff});
 }, ["Total both plans over the same 4 year period before subtracting anything.", "Start by turning the monthly mortgage payment into a 48 month total."]);
 
-E("u5-mileage-decision", 5, ["1.2"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Judgement dress, decided by the recognition test: the verdict follows mechanically from one taught computation (extra kilometres times rate times years), the keyed conclusion never varies across deals, and the wrong options pair wrong totals with their conclusions.
+// LEVELBASIS: u5-mileage-decision=cost the over-mileage charge over the term and match the statement it supports (1.2)
+E("u5-mileage-decision", 5, ["1.2"], 2, "gen", function(){
   var names=["Sarah","Mark","Julie","Peter","Erin","Colin","Tara","Shane"];
   var n=pick(names), excess=pick([4000,5000,6000,8000,10000,12000]), allow=pick([20000,24000,25000]);
   var years=pick([2,3,3,4]), rate=pick([0.10,0.15,0.20,0.25]);
@@ -498,7 +536,9 @@ E("u5-pk-percent-change", 5, ["1.11"], 2, "gen", function(){
     {mode:2,O:O,p:p,inc:inc?1:0});
 }, ["Percent change is always measured against the original amount.", "Start by finding the size of the change, then compare it with the original amount."]);
 
-E("u5-pk-modify-for-goal", 5, ["1.10"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two-step budget routine: balance first, then the gap to the goal, including the negative-balance case.
+// LEVELBASIS: u5-pk-modify-for-goal=find the budget balance, then the gap to a savings goal (1.10)
+E("u5-pk-modify-for-goal", 5, ["1.10"], 2, "gen", function(){
   var name=pick(u5Names), attempt=0, out=null;
   while(attempt<80 && !out){
     attempt++;

@@ -4,6 +4,42 @@
 // CRMARKS: u9-mixed-choose-cr=5
 // CRMARKS: u9-two-step-cr=4
 // CRMARKS: u9-survey-application-cr=5
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u9-sine-side=3
+// CRMARKS: u9-cosine-side=3
+// CRMARKS: u9-choose-law=3
+// CRMARKS: u9-sine-angle=4
+// CRMARKS: u9-cosine-angle=4
+// CRMARKS: u9-sine-context=4
+// CRMARKS: u9-cosine-context=4
+// CRMARKS: u9-applications=4
+// CRMARKS: u9-mixed-wide=4
+// CRMARKS: u9r-ratio-value=3
+// CRMARKS: u9r-find-side=3
+// CRMARKS: u9r-find-side-workplace=4
+// CRMARKS: u9r-find-angle=4
+// CRMARKS: u9r-elevation-depression=4
+// CRMARKS: u9r-reasonable-result=4
+// CRMARKS: u9-pk-choose-ratio=3
+// CRMARKS: u9-pk-unknown-angle=4
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u9-sine-side=a
+// BIMODAL: u9-cosine-side=a
+// BIMODAL: u9-choose-law=b
+// BIMODAL: u9-sine-angle=a
+// BIMODAL: u9-cosine-angle=a
+// BIMODAL: u9-sine-context=a
+// BIMODAL: u9-cosine-context=a
+// BIMODAL: u9-applications=a
+// BIMODAL: u9-mixed-wide=a
+// BIMODAL: u9r-ratio-value=a
+// BIMODAL: u9r-find-side=a
+// BIMODAL: u9r-find-side-workplace=a
+// BIMODAL: u9r-find-angle=a
+// BIMODAL: u9r-elevation-depression=a
+// BIMODAL: u9r-reasonable-result=b
+// BIMODAL: u9-pk-choose-ratio=a
+// BIMODAL: u9-pk-unknown-angle=a
 /* ===== Unit 9 ===== */
 /* Math 3202 Unit 9: Trigonometry, sine law and cosine law (5.1 to 5.4), plus a
    primary ratio bridging set (ids u9r-, prior learning review, see notes9.md).
@@ -334,7 +370,9 @@ E("u9-mixed-choose-cr", 9, ["5.3"], 2, "gen", function(){
   return q;
 }, ["Decide which law fits the pattern of givens before calculating.", "The known angle sits between the two known distances, so start with that law in side form."]);
 
-E("u9-mixed-wide", 9, ["5.1","5.2","5.3"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Single law applications; the ambiguous-case mode hands the student the height and asks only for the taught comparison of a against the height and against b.
+// LEVELBASIS: u9-mixed-wide=apply the cosine or sine law once; count triangles by comparing a with the given height and with b (5.1, 5.2, 5.3)
+E("u9-mixed-wide", 9, ["5.1","5.2","5.3"], 2, "gen", function(){
   var mode=ri(0,4);
   if(mode===0){
     var A=ri(30,60), B=ri(34,68), a=ri(8,30), guard=0;
@@ -400,7 +438,9 @@ E("u9-mixed-wide", 9, ["5.1","5.2","5.3"], 3, "gen", function(){
   return q5;
 }, ["Sort the givens first, then pick the law that matches the pattern.", "Look for a known side and opposite angle pair, two sides with the contained angle, or all three sides."]);
 
-E("u9-two-step-cr", 9, ["5.3","5.2","5.1"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem names both steps in order; the standard two-law chain, the same shape that came down throughout Math 2201 Unit 1.
+// LEVELBASIS: u9-two-step-cr=cosine law for a side, then sine law for an angle (5.3, 5.2, 5.1)
+E("u9-two-step-cr", 9, ["5.3","5.2","5.1"], 2, "gen", function(){
   var b,c,A,a,Bv,guard=0;
   do { b=ri(8,15); c=ri(14,24); A=ri(50,95); a=Math.sqrt(b*b+c*c-2*b*c*u9cos(A)); Bv=u9deg(Math.asin(Math.min(1,b*u9sin(A)/a))); guard++; }
   while(guard<80 && (b>=a || Bv<20 || Bv>75));
@@ -413,7 +453,9 @@ E("u9-two-step-cr", 9, ["5.3","5.2","5.1"], 3, "gen", function(){
   return q;
 }, ["Plan the order first: one law creates the known pair the other law needs.", "Start with the side opposite the contained angle, using the two given sides."]);
 
-E("u9-survey-application-cr", 9, ["5.4","5.3"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The canonical surveying template; its own solution names it a standard surveying use of the sine law.
+// LEVELBASIS: u9-survey-application-cr=third angle, then the sine law on a measured baseline (5.4, 5.3)
+E("u9-survey-application-cr", 9, ["5.4","5.3"], 2, "gen", function(){
   var A,B,base,guard=0;
   do { A=ri(48,72); B=ri(42,68); base=ri(30,60); guard++; } while(guard<60 && A+B>140);
   if(A+B>140){A=60; B=55; base=45;}

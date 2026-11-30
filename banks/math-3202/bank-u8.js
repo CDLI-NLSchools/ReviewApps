@@ -5,6 +5,50 @@
 // CRMARKS: u8-cr-design-coords=4
 // CRMARKS: u8-cr-similar-sides=5
 // CRMARKS: u8-cr-triple-transform=6
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u8-single-point=3
+// CRMARKS: u8-dilation-scale=3
+// CRMARKS: u8-symmetry-count=3
+// CRMARKS: u8-dilation-grid=4
+// CRMARKS: u8-is-dilation=4
+// CRMARKS: u8-applications=4
+// CRMARKS: u8-context-calc=4
+// CRMARKS: u8-identify-one=4
+// CRMARKS: u8-combined-point=4
+// CRMARKS: u8-design-analyse=4
+// CRMARKS: u8-challenge=4
+// CRMARKS: u8-pk-scale-read=3
+// CRMARKS: u8-pk-scale-actual=4
+// CRMARKS: u8-pk-similar-check=3
+// CRMARKS: u8-pk-corresponding-sides=4
+// CRMARKS: u8-pk-similar-missing-side=4
+// CRMARKS: u8-pk-related-shapes=3
+// CRMARKS: u8-pk-transformation-symmetry=3
+// CRMARKS: u8-pk-translation-rule=3
+// CRMARKS: u8-pk-reflect-point=3
+// CRMARKS: u8-pk-rotate-vertex=4
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u8-single-point=a
+// BIMODAL: u8-dilation-scale=a
+// BIMODAL: u8-symmetry-count=a
+// BIMODAL: u8-dilation-grid=a
+// BIMODAL: u8-is-dilation=b
+// BIMODAL: u8-applications=a
+// BIMODAL: u8-context-calc=a
+// BIMODAL: u8-identify-one=b
+// BIMODAL: u8-combined-point=a
+// BIMODAL: u8-design-analyse=a
+// BIMODAL: u8-challenge=a
+// BIMODAL: u8-pk-scale-read=a
+// BIMODAL: u8-pk-scale-actual=a
+// BIMODAL: u8-pk-similar-check=b
+// BIMODAL: u8-pk-corresponding-sides=a
+// BIMODAL: u8-pk-similar-missing-side=a
+// BIMODAL: u8-pk-related-shapes=b
+// BIMODAL: u8-pk-transformation-symmetry=a
+// BIMODAL: u8-pk-translation-rule=a
+// BIMODAL: u8-pk-reflect-point=a
+// BIMODAL: u8-pk-rotate-vertex=a
 /* ===== Unit 8 ===== */
 /* Math 3202 Unit 8: Transformations. Helpers prefixed u8. */
 function u8txt(x,y,str,anchor,size,bold){
@@ -611,7 +655,9 @@ E("u8-cr-blueprint", 8, ["3.20"], 2, "gen", function(){
     {F:F, p:p});
 }, ["The blueprint measurements grow by the stated scale, and the final unit is metres, not centimetres.", "Start by multiplying the blueprint length by the scale factor to get centimetres."]);
 
-E("u8-challenge", 8, ["3.21", "3.22", "3.23"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Each mapping rule is taught; chaining two rules in the order the stem lists them does not change the method.
+// LEVELBASIS: u8-challenge=apply one or two taught coordinate rules in sequence (3.21, 3.22, 3.23)
+E("u8-challenge", 8, ["3.21", "3.22", "3.23"], 2, "gen", function(){
   var mode=ri(0,2), q;
   if(mode===0){
     var pool=[
@@ -674,7 +720,9 @@ E("u8-challenge", 8, ["3.21", "3.22", "3.23"], 3, "gen", function(){
   return q;
 }, ["Sort out the type of transformation first: sliding, flipping, turning, or scaling, and in which order for combined moves.", "Start by following one labelled vertex and applying the stated rule or rules to it alone."]);
 
-E("u8-cr-design-coords", 8, ["3.25"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two taught rules applied in order, with the quadrant named after each step.
+// LEVELBASIS: u8-cr-design-coords=track a point through two taught transformations (3.25)
+E("u8-cr-design-coords", 8, ["3.25"], 2, "gen", function(){
   var P=[ri(2,4), ri(1,3)], mode=ri(0,2), steps, ans, solSteps;
   if(mode===0){
     var dy=pick([-2,-3,2]);
@@ -702,7 +750,9 @@ E("u8-cr-design-coords", 8, ["3.25"], 3, "gen", function(){
   return q;
 }, ["Work through the design moves in order, recording the point and its quadrant after each one.", "Start with the first move only: apply its coordinate rule to the starting point."]);
 
-E("u8-cr-similar-sides", 8, ["3.17", "3.18"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The canonical two-step proportion routine.
+// LEVELBASIS: u8-cr-similar-sides=find the scale factor from a given pair, then scale the asked side (3.17, 3.18)
+E("u8-cr-similar-sides", 8, ["3.17", "3.18"], 2, "gen", function(){
   var combos=[
     {base:[6,8,10], k:1.5}, {base:[6,8,10], k:2.5}, {base:[3,4,5], k:2},
     {base:[3,4,5], k:3}, {base:[5,12,13], k:2}, {base:[4,6,8], k:1.5},
