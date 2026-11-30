@@ -811,6 +811,7 @@ E("u5-pk-frac-div-add",5,["3.8"], 2, "gen", function () {
 }, ["Division is the first job: flip the divisor and multiply, then do the addition.", "Rewrite the division as a multiplication by the reciprocal of the second fraction."]);
 
 /* u5-pk-multistep-rational: borrowed verbatim from math-9 entry u1-multistep-rational (math-9:6.1). */
+// Solution display fix Nov 29, 2026: the distance mode's worked solution formatted each term and the total with fmt's default 2 decimals, so exact values printed rounded (27/8 as 3.38, total 13.38 against the key 13.375). Terms and total now print at 3 decimals; every denominator dealt (2, 4, 5, 8, 10) terminates within 3 decimals, so the displayed arithmetic is exact on every deal. Key unchanged.
 // Level 3 audit Nov 29, 2026: retagged 3 to 2. Prior-knowledge arithmetic in several steps (decimal and fraction addition and subtraction in context); no decision or analysis is required on any deal.
 // LEVELBASIS: u5-pk-multistep-rational=prior knowledge: multi-step addition and subtraction of rationals and decimals in context
 E("u5-pk-multistep-rational",5,["3.8"], 2, "gen", function () {
@@ -834,7 +835,7 @@ E("u5-pk-multistep-rational",5,["3.8"], 2, "gen", function () {
   var nA = ri(3, 30), nB = ri(3, 30), nC = ri(3, 30);
   var ansD = n1round(nA / dA + nB / dB + nC / dC, 4);
   var promptD = "On a three day hike, a group walks " + n1frac(nA, dA) + " km on day 1, " + n1frac(nB, dB) + " km on day 2, and " + n1frac(nC, dC) + " km on day 3. Determine the total distance walked, in kilometres, as a decimal.";
-  var solD = "Add the three distances as decimals: \\[ \\begin{aligned} " + FR(nA, dA) + " + " + FR(nB, dB) + " + " + FR(nC, dC) + " &= " + fmt(n1round(nA / dA, 4)) + " + " + fmt(n1round(nB / dB, 4)) + " + " + fmt(n1round(nC / dC, 4)) + " \\\\ &= " + fmt(ansD) + " \\end{aligned} \\] So the total distance is <b>" + fmt(ansD) + " km</b>.";
+  var solD = "Add the three distances as decimals: \\[ \\begin{aligned} " + FR(nA, dA) + " + " + FR(nB, dB) + " + " + FR(nC, dC) + " &= " + fmt(nA / dA, 3) + " + " + fmt(nB / dB, 3) + " + " + fmt(nC / dC, 3) + " \\\\ &= " + fmt(ansD, 3) + " \\end{aligned} \\] So the total distance is <b>" + fmt(ansD, 3) + " km</b>.";
   return numq(promptD, ansD, 0.01, solD, { mode: "distance-3day", a: nA, b: nB, c: nC });
 }, ["Break the problem into one change or part at a time, in order.", "Start from the opening value and apply each step before moving to the next."]);
 

@@ -426,6 +426,7 @@ E("u7-inadmissible-root", 7, ["4.53", "4.54"], 2, "gen", function () {
 });
 
 /* ---------- 4.49, 4.51: the parameter that makes a system tangent (L3) ---------- */
+// Solution display fix Nov 29, 2026: the discriminant line squared the collected linear coefficient unparenthesized, so a negative coefficient printed as -6^2 (literally -36) while the next line used 36. The coefficient is now parenthesized, (-6)^2, matching the bank's discriminant lines in Unit 3. Key unchanged.
 E("u7-tangent-param", 7, ["4.49", "4.51"], 3, "gen", function () {
   var P = ri(-4, 4), M = ri(-3, 3);
   while ((P - M) % 2 !== 0) { M = ri(-3, 3); }
@@ -433,7 +434,7 @@ E("u7-tangent-param", 7, ["4.49", "4.51"], 3, "gen", function () {
   var kk = Q - dm * dm / 4;
   var key = "" + kk;
   var cands = ["" + (Q + dm * dm / 4), "" + (Q - dm * dm / 2), "" + (kk + 2), "" + (kk - 3), "" + (Q + dm * dm / 2), "" + (kk + 1), "" + (kk - 1), "" + (kk + 4), "" + (Q + 2), "" + (Q - 2)];
-  var sol = "Setting the expressions equal and collecting terms gives \\(" + u7Std(1, dm, 0) + " + (" + Q + " - k) = 0\\). Exactly one solution means the graphs touch, so this quadratic must have a repeated root: its discriminant is zero. \\[ \\begin{aligned} " + dm + "^2 - 4(1)(" + Q + " - k) &= 0 \\\\ " + (dm * dm) + " - (" + (4 * Q) + ") + 4k &= 0 \\\\ 4k &= " + (4 * Q - dm * dm) + " \\\\ k &= " + kk + " \\end{aligned} \\] With \\(k = " + kk + "\\), the system has exactly one solution. The value is <b>" + kk + "</b>.";
+  var sol = "Setting the expressions equal and collecting terms gives \\(" + u7Std(1, dm, 0) + " + (" + Q + " - k) = 0\\). Exactly one solution means the graphs touch, so this quadratic must have a repeated root: its discriminant is zero. \\[ \\begin{aligned} " + "(" + dm + ")^2 - 4(1)(" + Q + " - k) &= 0 \\\\ " + (dm * dm) + " - (" + (4 * Q) + ") + 4k &= 0 \\\\ 4k &= " + (4 * Q - dm * dm) + " \\\\ k &= " + kk + " \\end{aligned} \\] With \\(k = " + kk + "\\), the system has exactly one solution. The value is <b>" + kk + "</b>.";
   var lineStr = M === 0 ? "k" : u7Lin(M, 0) + " + k";
   return mcq("The system \\(y = " + u7Std(1, P, Q) + "\\) and \\(y = " + lineStr + "\\) has exactly one solution. What is the value of \\(k\\)?",
     key, u7dist3(key, cands), sol,
