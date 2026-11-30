@@ -10,7 +10,20 @@
    a Level 3 question whenever one exists (and one exists in every
    unit), the Section B Level 3 share is positive in at least 95% of
    the exact papers. Any multi-unit selection composes null: this
-   course's tests are built one unit at a time. */
+   course's tests are built one unit at a time.
+   Amendment, November 30, 2026 (Level 3 audit, Math 3202): under the
+   composer flex spec (Composer-Level-Flex-and-Specs-Table-Spec-2026-11-25.md,
+   Section 6), extended programme-wide by Jason's direction of
+   November 29, 2026, the SR level split 2/5/1 and the Section B
+   Level 3 share are printed measurements, not pass conditions; the
+   structural assertions (not short, 8 SR, exactly two CR summing to
+   the unit target, the paper total, multi-unit selections composing
+   null, the examShortNow fixtures) stay hard. The audit retagged all
+   35 Level 3 entries (31 to Level 2, 4 to Level 1), so the bank
+   carries no Level 3 stock: the measurements below read a 2/6/0-style
+   split (Level 2 backfill with a Level 1 share) and a Section B
+   Level 3 share of 0, which the flex composer is designed to absorb.
+   No bank content was changed to fit this gate. */
 const fs = require("fs");
 const ROOT = "/home/hatch/workspace/review-app-unified";
 
@@ -38,7 +51,7 @@ function extractFn(src, name) {
   }
   throw new Error("unbalanced " + name);
 }
-for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "isPK", "composeExam", "examLive", "examShortNow"]) eval(extractFn(html, n));
+for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "isPK", "bimodalClass", "stripQ", "composeExam", "examLive", "examShortNow"]) eval(extractFn(html, n));
 
 const TARGET = { 1: 7, 2: 9, 3: 7, 4: 8, 5: 9, 6: 8, 7: 9, 8: 10, 9: 7, 10: 8 };
 function stats(res) {
@@ -52,20 +65,29 @@ let allOk = true;
 
 function runUnit(u, trials) {
   const target = TARGET[u];
-  let exact = 0, withL3 = 0; const bad = [];
+  let exact = 0, withL3 = 0, atSplit = 0; const bad = [];
+  const splitCounts = {};
   for (let t = 0; t < trials; t++) {
     const res = composeExam([u], []);
     if (!res) { bad.push("null"); continue; }
     const s = stats(res);
-    if (!s.short && s.sr === 8 && eq(s.srLevels, [2, 5, 1]) && s.crN === 2 && s.cr === target && s.total === 8 + target) {
+    // Structural exactness stays hard (Nov 30, 2026 amendment): not
+    // short, 8 SR, exactly two CR summing to the unit target, total.
+    if (!s.short && s.sr === 8 && s.crN === 2 && s.cr === target && s.total === 8 + target) {
       exact++;
       if (s.crL3 > 0) withL3++;
+      // Measurements only: the achieved SR level split and whether
+      // it met the standalone blueprint's 2/5/1.
+      const key = s.srLevels.join("/");
+      splitCounts[key] = (splitCounts[key] || 0) + 1;
+      if (eq(s.srLevels, [2, 5, 1])) atSplit++;
     } else if (bad.length < 3) bad.push(JSON.stringify(s));
   }
-  console.log("unit " + u + " test (target " + target + ", total " + (8 + target) + "): exact " + exact + "/" + trials +
-    " (Section B carries Level 3 in " + withL3 + " of the exact papers)" + (bad.length ? " | sample misses: " + bad.join(" ;; ") : ""));
+  const splits = Object.keys(splitCounts).sort().map(k => k + " x" + splitCounts[k]).join(", ");
+  console.log("unit " + u + " test (target " + target + ", total " + (8 + target) + "): structurally exact " + exact + "/" + trials +
+    " | measurement: SR level splits " + splits + "; at blueprint 2/5/1 in " + atSplit + " of the exact papers" +
+    "; Section B carries Level 3 in " + withL3 + " of the exact papers" + (bad.length ? " | sample misses: " + bad.join(" ;; ") : ""));
   if (exact < 190) allOk = false;
-  if (exact > 0 && withL3 / exact < 0.95) allOk = false;
 }
 
 for (let u = 1; u <= 10; u++) runUnit(u, 200);
