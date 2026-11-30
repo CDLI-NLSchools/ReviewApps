@@ -9,6 +9,46 @@
 // CRMARKS: u1-cr-assembled-height=3
 // CRMARKS: u1-cr-level-off=2
 // CRMARKS: u1-cr-scale-area=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u1-identify-view=2
+// CRMARKS: u1-solid-views=2
+// CRMARKS: u1-vanishing-point-basics=2
+// CRMARKS: u1-exploded-top-part=2
+// CRMARKS: u1-iso-count-easy=2
+// CRMARKS: u1-front-view-dims=2
+// CRMARKS: u1-total-from-top=2
+// CRMARKS: u1-which-object=2
+// CRMARKS: u1-judge-views=2
+// CRMARKS: u1-iso-tallest=2
+// CRMARKS: u1-perspective-match=2
+// CRMARKS: u1-exploded-sequence=2
+// CRMARKS: u1-scale-component-mc=2
+// CRMARKS: u1-exploded-to-front=2
+// CRMARKS: u1-top-footprint=2
+// CRMARKS: u1-judge-complex=3
+// CRMARKS: u1-hidden-cubes=3
+// CRMARKS: u1-persp-vp-position=3
+// CRMARKS: u1-pk-rotate-predict=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u1-identify-view=a
+// BIMODAL: u1-solid-views=a
+// BIMODAL: u1-vanishing-point-basics=b
+// BIMODAL: u1-exploded-top-part=a
+// BIMODAL: u1-iso-count-easy=a
+// BIMODAL: u1-front-view-dims=b
+// BIMODAL: u1-total-from-top=a
+// BIMODAL: u1-which-object=a
+// BIMODAL: u1-judge-views=b
+// BIMODAL: u1-iso-tallest=a
+// BIMODAL: u1-perspective-match=b
+// BIMODAL: u1-exploded-sequence=b
+// BIMODAL: u1-scale-component-mc=a
+// BIMODAL: u1-exploded-to-front=a
+// BIMODAL: u1-top-footprint=b
+// BIMODAL: u1-judge-complex=b
+// BIMODAL: u1-hidden-cubes=a
+// BIMODAL: u1-persp-vp-position=a
+// BIMODAL: u1-pk-rotate-predict=a
 /* ===== Unit 1 ===== */
 // Unit 1 Drawing and Design (indicators 3.17-3.28)
 function u1T(x,y,s,size,anchor,bold){return '<text x="'+fmt(x,1)+'" y="'+fmt(y,1)+'" font-size="'+(size||12)+'" fill="'+FIG_INK+'" text-anchor="'+(anchor||"middle")+'" dominant-baseline="central"'+(bold?' font-weight="bold"':"")+'>'+s+'</text>';}
@@ -351,7 +391,9 @@ E("u1-cr-assembled-height",1,["3.25","3.28"],2,"gen",function(){
   q.figure=u1ExplFig(names,[110,95,80,65],thicks); return q;
 },["Start with the total of the component thicknesses, then account for the joins.","Add all four thicknesses, then subtract one overlap for each of the 3 joins."]);
 
-E("u1-judge-complex",1,["3.21"],3,"var",varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Judgement dress over the unit's taught view checks: each mode's verdict is settled by one standard rule (a side view is as wide as the stack is deep, a front column is the maximum in its line, the vanishing point sits on the horizon, hidden cubes still belong to the stack).
+// LEVELBASIS: u1-judge-complex=judge a drawing claim against the taught view rules for cube stacks and one-point perspective (3.21)
+E("u1-judge-complex",1,["3.21"],2,"var",varset([
   function(){return mcq("A stack is 4 cubes wide and 3 cubes deep. Its tallest column, at the back-right corner, is 4 cubes high, and every other column is 1 or 2 high. A student draws a side view that is 4 squares wide and 4 squares tall. Does the side view represent the stack, and why?",{t:"No: a side view is as wide as the stack is deep, so it should be 3 squares wide, though 4 tall is right",fb:"Yes: the side view pairs depth with height. The depth is 3 and the tallest column gives height 4."},[{t:"Yes: the side view uses the width and the height of the stack, so the view shown is right in full",fb:"Width pairs with height in the front view. The side view pairs depth with height."},{t:"No: the side view should be 3 squares wide and 3 squares tall, with nothing extra at either side",fb:"The width correction is right, but the height is the tallest column, which is 4, not 3."},{t:"Yes: the tallest column appears in the side view, so the view is complete and nothing is missing from it at all",fb:"Showing the tall column is not enough: the width of the view must match the depth of the stack."}],"The side view shows depth by height: 3 squares wide and 4 squares tall. The answer is <b>no: a side view is as wide as the stack is deep, so it should be 3 squares wide, though 4 tall is right</b>.",{});},
   function(){var q=mcq("The figure shows the top view of a cube stack, with column heights printed. A student says the front view is 3 squares tall in every column. Judge the claim using the figure.",{t:"The claim fails: the front columns have heights 1, 3 and 2 from the printed front row and back columns, so the front view columns differ",fb:"Yes: each front view column shows the tallest height in that line from front to back, and those maxima are not all 3."},[{t:"The claim holds: the tallest number printed is 3, and the front view only needs the tallest number in each column of the stack, nothing more",fb:"One column reaching 3 does not make every front column 3 tall."},{t:"The claim fails because front views never use printed top view numbers, which belong to the top view and to no other view",fb:"Front heights come exactly from these numbers: each view column takes the maximum in its line."},{t:"The claim holds because the front row contains a 3, and one tall column in the row is all the front view needs",fb:"A single 3 in the front row gives one tall column, not three."}],"Take the maximum in each front-to-back line: the maxima differ, so <b>the claim fails: the front columns have heights 1, 3 and 2 from the printed front row and back columns, so the front view columns differ</b>.",{});q.figure=u1ViewFig([[1,3,2],[2,1,1]],"top");return q;},
   function(){return mcq("An isometric drawing shows a stack whose back-left column is hidden behind a taller front column. A student counts only the cubes that can be seen and reports the total. A classmate says the total is too low. Who is right, and why?",{t:"The classmate: cubes in the hidden column still belong to the stack, and any column needs support cubes under its top cube",fb:"Yes: hidden cubes count. A column of height h contributes h cubes whether or not all of them are visible."},[{t:"The student: only visible cubes can be counted in a drawing total, and any cube that cannot be seen is left out",fb:"A total counts the object, not the visible faces: hidden supporting cubes are part of the stack."},{t:"The classmate, because isometric drawings always hide exactly half the cubes in every stack, whether it is large or small in size",fb:"There is no fixed hidden fraction: the shortfall depends on the column heights."},{t:"Neither: isometric drawings cannot be used to find totals at all, so no total from one can be trusted at all",fb:"Totals can be found when the column heights are known from the drawing and its views."}],"Hidden cubes are still part of the object, so <b>the classmate: cubes in the hidden column still belong to the stack, and any column needs support cubes under its top cube</b>.",{});},
@@ -359,7 +401,9 @@ E("u1-judge-complex",1,["3.21"],3,"var",varset([
   function(){return mcq("Views of a prism shaped like a wedge (a triangular prism lying with a rectangular face down) are drawn as: top view a rectangle, front view a rectangle, side view a triangle. A student says the front view must be wrong because the object has a triangular end. Judge the claim.",{t:"The claim fails: the front of the long side is a rectangle, and the triangle appears only in the end (side) view",fb:"Yes: which view shows the triangle depends on which end faces the viewer, and here the long side faces front."},[{t:"The claim holds: the triangular face must appear in every view of the wedge, no matter how it is turned or held up",fb:"Each view shows only the outline from its direction: most directions hide the triangle outline."},{t:"The claim holds: the top view of a wedge is a triangle, just like the end of the wedge itself",fb:"From above, the wedge outline covers its full footprint, which is a rectangle."},{t:"The claim fails because wedges have no rectangular faces, only triangular ends and two long slanted sides",fb:"A triangular prism has three rectangular faces along its length: the front view shows one of them."}],"Direction decides the outline: <b>the claim fails: the front of the long side is a rectangle, and the triangle appears only in the end (side) view</b>.",{});}
 ]),["Check each dimension and each position separately: a view can be right in one respect and wrong in another.","State the specific mismatch before choosing the judgement."]);
 
-E("u1-hidden-cubes",1,["3.22","3.19"],3,"gen",function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two taught steps: total the printed column heights, then subtract one visible top cube per column.
+// LEVELBASIS: u1-hidden-cubes=cubes hidden from directly above = total cubes less one top cube per column (3.22, 3.19)
+E("u1-hidden-cubes",1,["3.22","3.19"],2,"gen",function(){
   var h=u1Stack(ri(3,4),ri(2,3),4); if(u1Sum(h)-u1Foot(h)<3){h[0][0]=4;h[1][1]=3;}
   var hidden=u1Sum(h)-u1Foot(h), total=u1Sum(h), foot=u1Foot(h);
   var cand=[total,foot,total+foot,hidden+2,hidden+3,total+2,foot+1];
@@ -372,7 +416,9 @@ E("u1-hidden-cubes",1,["3.22","3.19"],3,"gen",function(){
   q.figure=u1ViewFig(h,"top"); return q;
 },["Each column shows exactly one cube from directly above, no matter how tall it is.","Find the total number of cubes first, then subtract one per column."]);
 
-E("u1-persp-vp-position",1,["3.23","3.24"],3,"gen",function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. One read-off: locate the dot against the horizon line and the front face; no procedure is applied to anything.
+// LEVELBASIS: u1-persp-vp-position=position of the vanishing point in a one-point perspective drawing (3.23, 3.24)
+E("u1-persp-vp-position",1,["3.23","3.24"],1,"gen",function(){
   var mode=pick(["left","centre","right"]);
   var vpX,fx=120,fw=100;
   if(mode==="left")vpX=pick([42,54,66,78,88,96]);
@@ -391,7 +437,9 @@ E("u1-persp-vp-position",1,["3.23","3.24"],3,"gen",function(){
   q.figure=u1PerspFig(vpX,90,fx,70,fw,fh); return q;
 },["First check the dot against the horizon line, then compare it with the front face.","Use the front rectangle as your reference for left, middle or right."]);
 
-E("u1-cr-level-off",1,["3.19","3.20"],3,"gen",function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught level-off routine: footprint times the tallest height, less the cubes already present.
+// LEVELBASIS: u1-cr-level-off=cubes to add to level a stack = footprint x tallest height - cubes present (3.19, 3.20)
+E("u1-cr-level-off",1,["3.19","3.20"],2,"gen",function(){
   var h=u1Stack(ri(3,4),ri(2,3),4); if(u1Max(h)<3)h[0][0]=4;
   var mx=u1Max(h),foot=u1Foot(h),total=u1Sum(h);
   if(foot===0){h[0][1]=1;foot=u1Foot(h);total=u1Sum(h);}
@@ -403,7 +451,9 @@ E("u1-cr-level-off",1,["3.19","3.20"],3,"gen",function(){
   q.figure=u1ViewFig(h,"top"); return q;
 },["Levelling every column to the tallest height makes a full block over the footprint.","Work out the finished total for the footprint at the target height, then subtract the cubes already there."]);
 
-E("u1-cr-scale-area",1,["3.27","3.28"],3,"gen",function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. A fixed chain: scale both lengths, convert to metres, multiply; the same shape as Math 2201's scale entries.
+// LEVELBASIS: u1-cr-scale-area=actual area from a scale drawing: scale each length, convert units, multiply (3.27, 3.28)
+E("u1-cr-scale-area",1,["3.27","3.28"],2,"gen",function(){
   var w=pick([3,4,5,6,7,8]), hd=pick([3,4,5,6,7]), n=pick([10,20,25]);
   var rw=w*n/100, rh=hd*n/100, area=Math.round(rw*rh*100)/100;
   var panel=pick(["a cabinet door panel","a worktop panel","a sign board panel","a shelf end panel"]);

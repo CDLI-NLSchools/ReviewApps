@@ -9,6 +9,40 @@
 // CRMARKS: u8-cr-clinometer-two-readings=3
 // CRMARKS: u8-cr-two-depressions=2
 // CRMARKS: u8-cr-baseline-height=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u8-elev-or-depress=2
+// CRMARKS: u8-choose-ratio-equation=2
+// CRMARKS: u8-count-right-triangles=2
+// CRMARKS: u8-ratio-meaning=2
+// CRMARKS: u8-elevation-height-mc=2
+// CRMARKS: u8-depression-distance-mc=2
+// CRMARKS: u8-two-triangles-gap-mc=2
+// CRMARKS: u8-fix-ratio-error=2
+// CRMARKS: u8-trig-in-trades=2
+// CRMARKS: u8-reasonable-or-not=2
+// CRMARKS: u8-two-stage-target-mc=3
+// CRMARKS: u8-equivalent-forms-mc=3
+// CRMARKS: u8-pk-choose-ratio=2
+// CRMARKS: u8-pk-sine-ratio-constant=2
+// CRMARKS: u8-pk-unknown-angle=2
+// CRMARKS: u8-pk-reasonable=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u8-elev-or-depress=b
+// BIMODAL: u8-choose-ratio-equation=a
+// BIMODAL: u8-count-right-triangles=a
+// BIMODAL: u8-ratio-meaning=b
+// BIMODAL: u8-elevation-height-mc=a
+// BIMODAL: u8-depression-distance-mc=a
+// BIMODAL: u8-two-triangles-gap-mc=a
+// BIMODAL: u8-fix-ratio-error=b
+// BIMODAL: u8-trig-in-trades=b
+// BIMODAL: u8-reasonable-or-not=b
+// BIMODAL: u8-two-stage-target-mc=a
+// BIMODAL: u8-equivalent-forms-mc=b
+// BIMODAL: u8-pk-choose-ratio=a
+// BIMODAL: u8-pk-sine-ratio-constant=a
+// BIMODAL: u8-pk-unknown-angle=a
+// BIMODAL: u8-pk-reasonable=b
 /* ===== Unit 8 ===== */
 /* Unit 8 Trigonometry, Mathematics 2202 Review. Helpers prefixed u8. */
 var U8R = Math.PI / 180;
@@ -549,7 +583,9 @@ E("u8-cr-clinometer-two-readings", 8, ["5.1", "2.4"], 2, "gen", function () {
   return q1;
 }, ["Each reading makes a right triangle with the top of the tree, and the triangles share the tree height.", "Write the ground distance from each spot using the height, then use the gap between the spots."]);
 
-E("u8-two-stage-target-mc", 8, ["5.2", "2.2"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught two-stage height template: the height from the elevation triangle, then that height as a leg of the second triangle; the same shape that came down throughout Math 2201 Unit 1.
+// LEVELBASIS: u8-two-stage-target-mc=a second distance or line length found through a tower's height (5.2, 2.2)
+E("u8-two-stage-target-mc",8,["5.2", "2.2"],2, "gen", function () {
   var d = ri(20, 70), a1 = ri(28, 52), a2 = ri(20, 55);
   var h = d * u8tan(a1);
   var mode = ri(0, 1);
@@ -576,7 +612,9 @@ E("u8-two-stage-target-mc", 8, ["5.2", "2.2"], 3, "gen", function () {
   return q2;
 }, ["The two triangles are linked by a side they share: find that side first.", "Stage one gives the shared side; stage two uses it with the second angle and the correct ratio."]);
 
-E("u8-equivalent-forms-mc", 8, ["2.6", "2.5"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. Every mode is one recalled equivalence (tangent as sine over cosine; the cofunction swap) or one rearrangement step.
+// LEVELBASIS: u8-equivalent-forms-mc=equivalent forms of a trigonometric ratio statement (2.6, 2.5)
+E("u8-equivalent-forms-mc",8,["2.6", "2.5"],1, "gen", function () {
   var mode = ri(0, 2);
   if (mode === 0) {
     var a = pick([27, 34, 43, 56, 63, 71]);
@@ -616,7 +654,9 @@ E("u8-equivalent-forms-mc", 8, ["2.6", "2.5"], 3, "gen", function () {
   return q;
 }, ["Two forms are equivalent only if they say the same thing about the same sides.", "Check the ratio each form builds, and remember the complement pairing between sine and cosine."]);
 
-E("u8-cr-two-depressions", 8, ["5.2"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The canonical two-depression template: the same tangent computation on each side of the tower, then add.
+// LEVELBASIS: u8-cr-two-depressions=distance between two points sighted from a tower top, on opposite sides (5.2)
+E("u8-cr-two-depressions",8,["5.2"],2, "gen", function () {
   var h = ri(30, 85), a1 = ri(21, 44), a2 = ri(23, 52);
   var ctx = pick([["airport control tower", "service vehicles"], ["ferry terminal tower", "buoys"], ["fire lookout", "clearings"], ["grain terminal", "rail cars"]]);
   var d1 = h / u8tan(a1), d2 = h / u8tan(a2), ans = d1 + d2;
@@ -628,6 +668,8 @@ E("u8-cr-two-depressions", 8, ["5.2"], 3, "gen", function () {
   return q;
 }, ["Split the diagram at the tower: two right triangles share its height.", "Find the ground distance on each side, then combine them for opposite sides."]);
 
+// Level 3 audit Nov 30, 2026: FLAGGED for Jason, left at Level 3 and not retagged. The two-angle baseline method: no distance to the base is given, so no single triangle can be solved; the unknown nearer distance has to be carried through two tangent relations and eliminated. Whether that method is a taught routine in this course is the deciding question, and it is reserved for Jason's ruling: if taught, the entry comes down to Level 2; if not, the path test holds it at Level 3.
+// LEVELBASIS: u8-cr-baseline-height=height from two angles of elevation over a measured baseline, base unreachable (2.4, 5.2, 2.3)
 E("u8-cr-baseline-height", 8, ["2.4", "5.2", "2.3"], 3, "gen", function () {
   var s = ri(20, 60), aF = ri(16, 30), aN = aF + ri(9, 20);
   var ctx = pick([["unfinished bridge pier", "A surveyor"], ["headland light tower", "A surveyor"], ["wind turbine mast", "A survey crew"], ["ski hill summit tower", "A surveyor"]]);

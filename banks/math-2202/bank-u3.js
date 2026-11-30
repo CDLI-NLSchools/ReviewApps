@@ -9,6 +9,58 @@
 // CRMARKS: u3-cr-composite=3
 // CRMARKS: u3-cr-capacity-remaining=2
 // CRMARKS: u3-cr-find-base-side=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u3-vol-vs-capacity=2
+// CRMARKS: u3-referents=2
+// CRMARKS: u3-choose-unit=2
+// CRMARKS: u3-si-cubed=2
+// CRMARKS: u3-imperial-cubed=2
+// CRMARKS: u3-prism-volume=2
+// CRMARKS: u3-estimate-referent=2
+// CRMARKS: u3-cylinder-volume=2
+// CRMARKS: u3-cone-pyramid-volume=2
+// CRMARKS: u3-sphere-volume=2
+// CRMARKS: u3-capacity-tools=2
+// CRMARKS: u3-dimension-change=2
+// CRMARKS: u3-one-third=2
+// CRMARKS: u3-composite-volume=2
+// CRMARKS: u3-trade-formula=2
+// CRMARKS: u3-equivalent-forms=2
+// CRMARKS: u3-create-solve=2
+// CRMARKS: u3-sphere-capacity=3
+// CRMARKS: u3-imperial-context=3
+// CRMARKS: u3-dimension-change-hard=3
+// CRMARKS: u3-estimate-hard=3
+// CRMARKS: u3-pk-holds-most=2
+// CRMARKS: u3-pk-area-si-convert=2
+// CRMARKS: u3-pk-area-imp-convert=2
+// CRMARKS: u3-pk-area-convert-adv=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u3-vol-vs-capacity=b
+// BIMODAL: u3-referents=b
+// BIMODAL: u3-choose-unit=a
+// BIMODAL: u3-si-cubed=a
+// BIMODAL: u3-imperial-cubed=a
+// BIMODAL: u3-prism-volume=a
+// BIMODAL: u3-estimate-referent=a
+// BIMODAL: u3-cylinder-volume=a
+// BIMODAL: u3-cone-pyramid-volume=a
+// BIMODAL: u3-sphere-volume=a
+// BIMODAL: u3-capacity-tools=a
+// BIMODAL: u3-dimension-change=a
+// BIMODAL: u3-one-third=a
+// BIMODAL: u3-composite-volume=a
+// BIMODAL: u3-trade-formula=b
+// BIMODAL: u3-equivalent-forms=b
+// BIMODAL: u3-create-solve=a
+// BIMODAL: u3-sphere-capacity=a
+// BIMODAL: u3-imperial-context=a
+// BIMODAL: u3-dimension-change-hard=a
+// BIMODAL: u3-estimate-hard=b
+// BIMODAL: u3-pk-holds-most=a
+// BIMODAL: u3-pk-area-si-convert=a
+// BIMODAL: u3-pk-area-imp-convert=a
+// BIMODAL: u3-pk-area-convert-adv=a
 /* ===== Unit 3 ===== */
 /* Unit 3: Volume and Capacity. Helpers prefixed u3v. */
 function u3vUniq(a){ return new Set(a.map(function(x){return String(x);})).size===a.length; }
@@ -621,7 +673,9 @@ E("u3-cr-composite", 3, ["3.16"], 2, "gen", function(){
 }, ["Split the composite into a prism part and a cylinder part, then add.", "Find the prism volume first; remember the cylinder needs the radius, half the diameter."]);
 
 /* ---------- Level 3, multiple choice ---------- */
-E("u3-sphere-capacity", 3, ["3.13","3.12"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two taught steps: the sphere volume formula, then convert cubic centimetres to litres.
+// LEVELBASIS: u3-sphere-capacity=capacity of a sphere: volume formula, then a unit conversion (3.13, 3.12)
+E("u3-sphere-capacity",3,["3.13","3.12"],2, "gen", function(){
   var r=ri(18,45), raw=4*Math.PI*r*r*r/3, ansL=raw/1000;
   var ds=[raw, 4*Math.PI*r*r/1000, ansL/2];
   var tank=pick(["A spherical water tank","A spherical storage tank","A spherical aquarium tank","A spherical process tank"]);
@@ -636,7 +690,9 @@ E("u3-sphere-capacity", 3, ["3.13","3.12"], 3, "gen", function(){
   return q;
 }, ["Find the sphere volume first, then convert the units.", "Cube the radius, apply the sphere formula, and divide cubic centimetres by 1,000 for litres."]);
 
-E("u3-imperial-context", 3, ["3.11","3.16","2.3"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. Every mode is a single conversion: cubic feet to cubic yards by the cubed factor and one division, or gallons by one multiplication by the rate the stem states.
+// LEVELBASIS: u3-imperial-context=convert a volume between imperial units (3.11, 3.16, 2.3)
+E("u3-imperial-context",3,["3.11","3.16","2.3"],1, "gen", function(){
   var mode=pick(["concrete","tankgal"]);
   if(mode==="concrete"){
     var ft=ri(2,20)*27, yd=ft/27;
@@ -654,7 +710,9 @@ E("u3-imperial-context", 3, ["3.11","3.16","2.3"], 3, "gen", function(){
     {mode:mode,ft:ft2});
 }, ["Convert with the cubed factor, or multiply by a rate when the stem states one.", "For cubic yards, divide cubic feet by 27, since 3 cubed is 27."]);
 
-E("u3-dimension-change-hard", 3, ["3.14","2.4"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Multiply the dimension factors (the radius factor squared in the cylinder mode); one taught scaling relationship in every mode.
+// LEVELBASIS: u3-dimension-change-hard=new volume under dimension changes = old volume times the product of the factors (3.14, 2.4)
+E("u3-dimension-change-hard",3,["3.14","2.4"],2, "gen", function(){
   var mode=pick(["mixed","allscale","cylmix"]);
   if(mode==="mixed"){
     var V=ri(40,400), ans=V*3;
@@ -686,7 +744,9 @@ E("u3-dimension-change-hard", 3, ["3.14","2.4"], 3, "gen", function(){
     {mode:mode,V:V3});
 }, ["Give each changed dimension its factor, remembering that a radius counts twice.", "Multiply all the factors first, then apply the net factor to the original volume."]);
 
-E("u3-estimate-hard", 3, ["3.9","3.16"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. Every mode is one multiplication by the referent (the bucket or jug count, or the three stick counts); in the tub and tank modes the stem itself states the direction of the adjustment.
+// LEVELBASIS: u3-estimate-hard=estimate a capacity or volume with a referent (3.9, 3.16)
+E("u3-estimate-hard",3,["3.9","3.16"],1, "gen", function(){
   var mode=pick(["room","tub","tank"]);
   if(mode==="room"){
     var a,b,c,est,rtries=0;
@@ -720,7 +780,9 @@ E("u3-estimate-hard", 3, ["3.9","3.16"], 3, "gen", function(){
 }, ["Start with the referent count times the referent size, then adjust for anything that adds or takes away space.", "Compute the raw estimate first, then decide whether the true value sits a little above or a little below it."]);
 
 /* ---------- Level 3, constructed response ---------- */
-E("u3-cr-capacity-remaining", 3, ["3.13","3.16","2.2"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. A fixed chain: empty depth, prism volume, convert to litres.
+// LEVELBASIS: u3-cr-capacity-remaining=capacity remaining in a partly filled tank (3.13, 3.16, 2.2)
+E("u3-cr-capacity-remaining",3,["3.13","3.16","2.2"],2, "gen", function(){
   var l=ri(10,15)*5, w=ri(8,12)*5, H=pick([40,50,60]), filled=pick([15,20,25,30]);
   if(filled>=H) filled=H-15;
   var rem=l*w*(H-filled), ans=rem/1000;
@@ -730,7 +792,9 @@ E("u3-cr-capacity-remaining", 3, ["3.13","3.16","2.2"], 3, "gen", function(){
     {l:l,w:w,H:H,filled:filled});
 }, ["Use the empty part of the tank, not the full depth.", "Subtract the filled depth from the total depth first, then find that volume and convert to litres."]);
 
-E("u3-cr-find-base-side", 3, ["2.2","3.12"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Reverse in form only: rearranging the pyramid volume formula is the taught manipulation routine, dealt with perfect-square values.
+// LEVELBASIS: u3-cr-find-base-side=base side of a square pyramid from its volume and height, by rearranging (2.2, 3.12)
+E("u3-cr-find-base-side",3,["2.2","3.12"],2, "gen", function(){
   var s=ri(4,15), h=pick([6,9,12,15,18,21,24]), V=s*s*h/3;
   return numq("A square based pyramid has height "+h+" cm and volume "+fmt(V)+" cm\u00B3. Find the side length of its square base. Give your answer in cm.",
     s, 0.2,

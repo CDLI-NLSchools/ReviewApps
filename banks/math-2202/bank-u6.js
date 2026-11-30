@@ -9,6 +9,42 @@
 // CRMARKS: u6-promo-deferred-interest=3
 // CRMARKS: u6-compound-solve-periods=2
 // CRMARKS: u6-credit-plan-savings=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u6-simple-interest-basic=2
+// CRMARKS: u6-account-types=2
+// CRMARKS: u6-keep-info-secure=2
+// CRMARKS: u6-compounding-periods=2
+// CRMARKS: u6-simple-vs-compound=2
+// CRMARKS: u6-best-account=2
+// CRMARKS: u6-credit-card-offers=2
+// CRMARKS: u6-credit-strategies=2
+// CRMARKS: u6-card-charges-choices=2
+// CRMARKS: u6-card-vs-loan-cost=2
+// CRMARKS: u6-simple-interest-fv=2
+// CRMARKS: u6-compound-growth-figure=3
+// CRMARKS: u6-card-payoff-months=3
+// CRMARKS: u6-promo-vs-loan=3
+// CRMARKS: u6-pk-commission=2
+// CRMARKS: u6-pk-product-law=2
+// CRMARKS: u6-pk-percent-change=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u6-simple-interest-basic=a
+// BIMODAL: u6-account-types=b
+// BIMODAL: u6-keep-info-secure=b
+// BIMODAL: u6-compounding-periods=a
+// BIMODAL: u6-simple-vs-compound=a
+// BIMODAL: u6-best-account=b
+// BIMODAL: u6-credit-card-offers=a
+// BIMODAL: u6-credit-strategies=b
+// BIMODAL: u6-card-charges-choices=a
+// BIMODAL: u6-card-vs-loan-cost=a
+// BIMODAL: u6-simple-interest-fv=a
+// BIMODAL: u6-compound-growth-figure=a
+// BIMODAL: u6-card-payoff-months=a
+// BIMODAL: u6-promo-vs-loan=a
+// BIMODAL: u6-pk-commission=a
+// BIMODAL: u6-pk-product-law=a
+// BIMODAL: u6-pk-percent-change=a
 /* ===== Unit 6 ===== */
 /* Unit 6 Banking (Math 2202). Helpers prefixed u6. */
 function u6d(x){var s=(Math.round(x*100)/100).toFixed(2);var p=s.split(".");p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,",");return "$"+p.join(".");}
@@ -573,7 +609,9 @@ E("u6-simple-interest-fv", 6, ["1.7","1.8"], 2, "gen", function(){
     {P:P, r:r, t:t});
 }, ["The final value is the principal plus the interest, so find the interest first.", "First compute I = Prt for the full term."]);
 
-E("u6-compound-solve-periods", 6, ["1.9","1.10"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Judged as delivered: a 60-deal mode census deals only future value and interest earned modes, each a direct substitution into the compound formula its solution states; no solve-for-periods mode exists in the deals, whatever the id promises.
+// LEVELBASIS: u6-compound-solve-periods=future value and interest earned under compound interest (1.9, 1.10)
+E("u6-compound-solve-periods",6,["1.9","1.10"],2, "gen", function(){
   var P=pick([1000,1500,2000,2500,3000,4000,5000]);
   var r=pick([3,3.5,4,4.5,5,5.5,6]);
   var n=pick([2,4,12]);
@@ -595,7 +633,9 @@ E("u6-compound-solve-periods", 6, ["1.9","1.10"], 3, "gen", function(){
     {mode:"earn", P:P, r:r, n:n, t:t});
 }, ["Use the compound form with n periods per year, and divide the rate by n before building the power.", "First identify n from the compounding word: semi-annually, quarterly or monthly."]);
 
-E("u6-credit-plan-savings", 6, ["1.19","1.20"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Total each plan over the year and subtract; the same shape as Math 3202's plan-comparison entries.
+// LEVELBASIS: u6-credit-plan-savings=savings from the cheaper of two credit plans, by totalling each (1.19, 1.20)
+E("u6-credit-plan-savings",6,["1.19","1.20"],2, "gen", function(){
   var P=pick([1000,1250,1500,2000,2500,3000]);
   var rs=pick([26,28,30]);
   var rl=pick([9,11,13]);
@@ -609,7 +649,9 @@ E("u6-credit-plan-savings", 6, ["1.19","1.20"], 3, "gen", function(){
     {P:P, rs:rs, rl:rl, fl:fl});
 }, ["Build the full one year cost of each plan, including fees, then compare the two totals.", "First compute the store card total: the price plus one year of interest."]);
 
-E("u6-compound-growth-figure", 6, ["1.8","1.10"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The chart frames the comparison; the graded work is the taught monthly-compounding future value less the principal, computed, not read off.
+// LEVELBASIS: u6-compound-growth-figure=interest earned by monthly compounding, from a comparison chart's figures (1.8, 1.10)
+E("u6-compound-growth-figure",6,["1.8","1.10"],2, "gen", function(){
   var P=pick([2000,3000,4000,5000]);
   var r=pick([5,6,7,8]);
   var t=pick([8,10,12,15]);
@@ -639,7 +681,9 @@ E("u6-compound-growth-figure", 6, ["1.8","1.10"], 3, "gen", function(){
   return q;
 }, ["The taller bar is the compound result. Interest earned is a future value minus the starting principal.", "First find the monthly compounding future value with n equal to 12."]);
 
-E("u6-card-payoff-months", 6, ["1.21","1.22"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. One small taught model run the same way in every mode: monthly reduction is payment less interest, divide and round up; the total paid and total interest modes extend the same run.
+// LEVELBASIS: u6-card-payoff-months=payoff time, total paid and total interest for a fixed-charge card (1.21, 1.22)
+E("u6-card-payoff-months",6,["1.21","1.22"],2, "gen", function(){
   var B=1150, id=20, pm=100;
   function ok(b,i,p){
     var net=p-i; if(net<=25) return false;
@@ -702,7 +746,9 @@ E("u6-card-payoff-months", 6, ["1.21","1.22"], 3, "gen", function(){
     {mode:"paid", B:B, id:id, pm:pm});
 }, ["Work out how much of each monthly payment actually reduces the balance after the interest charge.", "First subtract the monthly interest charge from the monthly payment."]);
 
-E("u6-promo-vs-loan", 6, ["1.23","1.19"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The deferred-interest condition is stated in the stem; total the plan, or both plans, and subtract.
+// LEVELBASIS: u6-promo-vs-loan=total owed under a deferred-interest promotion, and its difference from a loan (1.23, 1.19)
+E("u6-promo-vs-loan",6,["1.23","1.19"],2, "gen", function(){
   var P=pick([900,1000,1200,1500,1800,2000,2400]);
   var rp=pick([26,28,30]);
   var fp=pick([0,99]);

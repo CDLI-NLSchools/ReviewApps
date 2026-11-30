@@ -9,6 +9,38 @@
 // CRMARKS: u4-cr-interpolate=3
 // CRMARKS: u4-cr-predict-trend=2
 // CRMARKS: u4-cr-percent-change=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u4-histogram-read=2
+// CRMARKS: u4-trend-basic=2
+// CRMARKS: u4-read-value=2
+// CRMARKS: u4-histogram-combine=2
+// CRMARKS: u4-interpolate=2
+// CRMARKS: u4-misleading-axis=2
+// CRMARKS: u4-scatter-trend=2
+// CRMARKS: u4-two-conclusions=2
+// CRMARKS: u4-peak-pair=3
+// CRMARKS: u4-misleading-actual=3
+// CRMARKS: u4-pk-graph-describe=2
+// CRMARKS: u4-pk-point-on-graph=2
+// CRMARKS: u4-pk-graph-read=2
+// CRMARKS: u4-pk-graph-quantities=2
+// CRMARKS: u4-pk-line-graph=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u4-histogram-read=a
+// BIMODAL: u4-trend-basic=b
+// BIMODAL: u4-read-value=a
+// BIMODAL: u4-histogram-combine=a
+// BIMODAL: u4-interpolate=a
+// BIMODAL: u4-misleading-axis=b
+// BIMODAL: u4-scatter-trend=b
+// BIMODAL: u4-two-conclusions=b
+// BIMODAL: u4-peak-pair=b
+// BIMODAL: u4-misleading-actual=a
+// BIMODAL: u4-pk-graph-describe=b
+// BIMODAL: u4-pk-point-on-graph=a
+// BIMODAL: u4-pk-graph-read=a
+// BIMODAL: u4-pk-graph-quantities=a
+// BIMODAL: u4-pk-line-graph=a
 /* ===== Unit 4 ===== */
 /* Unit 4: Interpreting Graphs (indicators 6.1 to 6.7). Figure helpers prefixed u4. */
 function u4X(i, n) { return 58 + i * (258 / Math.max(n - 1, 1)); }
@@ -469,7 +501,9 @@ E("u4-cr-interpolate", 4, ["6.5"], 2, "gen", function () {
   return q;
 }, ["Interpolation uses the straight segment between two known points.", "Find the rise per unit step first, then move that many steps from the starting value."]);
 
-E("u4-peak-pair", 4, ["6.6"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Interpreting a simple graph is Webb DOK 2: read the peak and the final value off the points; the causal and prediction distractors fail on their face.
+// LEVELBASIS: u4-peak-pair=the pair of conclusions a line graph supports, read from its points (6.6)
+E("u4-peak-pair",4,["6.6"],2, "gen", function () {
   var ctxs = [
     { thing: "enrolment in evening fitness classes in Mount Pearl", unit: "members" },
     { thing: "visitors to a heritage site in Bonavista", unit: "visitors" },
@@ -492,7 +526,9 @@ E("u4-peak-pair", 4, ["6.6"], 3, "gen", function () {
   return q;
 }, ["Check both halves of each pair against the plotted points.", "Reject any half that adds a cause or a future promise the graph cannot show."]);
 
-E("u4-misleading-actual", 4, ["6.7", "6.3"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The truncated axis is the context; the graded work is the taught percent change computation on the labelled values the stem hands over. PK flag untouched.
+// LEVELBASIS: u4-misleading-actual=actual percent difference behind a truncated-axis graph (6.7, 6.3)
+E("u4-misleading-actual",4,["6.7", "6.3"],2, "gen", function () {
   var ctxs = [
     { thing: "average weekly pay at two plants in Newfoundland and Labrador", labels: ["Plant A", "Plant B"], unit: "dollars" },
     { thing: "season snowmobile sales at two dealers in Labrador", labels: ["Dealer A", "Dealer B"], unit: "machines" },
@@ -514,7 +550,9 @@ E("u4-misleading-actual", 4, ["6.7", "6.3"], 3, "gen", function () {
   return q;
 }, ["Use the labelled values, not the visible bar heights, when the axis does not start at 0.", "Divide the increase by the starting value and multiply by 100."]);
 
-E("u4-cr-predict-trend", 4, ["6.5", "6.4"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two taught steps: the steady increase read from the graph, then extend it two weeks.
+// LEVELBASIS: u4-cr-predict-trend=predict a later value by extending a steady graph trend (6.5, 6.4)
+E("u4-cr-predict-trend",4,["6.5", "6.4"],2, "gen", function () {
   var ctxs = [
     { thing: "weekly bookings for a boat tour in Gros Morne", unit: "bookings", y: "Bookings" },
     { thing: "height of a tomato plant in a school greenhouse in Gander", unit: "cm", y: "Height (cm)" },
@@ -533,7 +571,9 @@ E("u4-cr-predict-trend", 4, ["6.5", "6.4"], 3, "gen", function () {
   return q;
 }, ["A steady trend extends by the same increase for each extra step.", "Work out the increase per week, then add it once for each week beyond the last point."]);
 
-E("u4-cr-percent-change", 4, ["6.7", "6.3"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught percent increase routine on the labelled values; the truncated axis changes nothing the student must do. PK flag untouched.
+// LEVELBASIS: u4-cr-percent-change=percent increase from a graph's labelled values (6.7, 6.3)
+E("u4-cr-percent-change",4,["6.7", "6.3"],2, "gen", function () {
   var ctxs = [
     { thing: "monthly sales at a craft shop in Trinity before and after a ferry route reopened", labels: ["Before", "After"], unit: "items sold" },
     { thing: "weekly riders on a shuttle in Corner Brook before and after a schedule change", labels: ["Before", "After"], unit: "riders" },

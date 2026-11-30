@@ -9,6 +9,38 @@
 // CRMARKS: u5-cr-what-if-balance=3
 // CRMARKS: u5-cr-goal-after-change=2
 // CRMARKS: u5-cr-max-wants-spending=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u5-classify-item=2
+// CRMARKS: u5-budget-considerations=2
+// CRMARKS: u5-need-or-want=2
+// CRMARKS: u5-budget-totals-mc=2
+// CRMARKS: u5-percent-of-income-mc=2
+// CRMARKS: u5-week-spending-mc=2
+// CRMARKS: u5-modify-for-goal-mc=3
+// CRMARKS: u5-what-if-mc=3
+// CRMARKS: u5-pk-hours-total=2
+// CRMARKS: u5-pk-gross-overtime=2
+// CRMARKS: u5-pk-gross-tips=2
+// CRMARKS: u5-pk-deduction-calc=2
+// CRMARKS: u5-pk-net-pay=2
+// CRMARKS: u5-add-income-total=2
+// CRMARKS: u5-add-slow-month-plan=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u5-classify-item=a
+// BIMODAL: u5-budget-considerations=b
+// BIMODAL: u5-need-or-want=a
+// BIMODAL: u5-budget-totals-mc=a
+// BIMODAL: u5-percent-of-income-mc=a
+// BIMODAL: u5-week-spending-mc=a
+// BIMODAL: u5-modify-for-goal-mc=a
+// BIMODAL: u5-what-if-mc=a
+// BIMODAL: u5-pk-hours-total=a
+// BIMODAL: u5-pk-gross-overtime=a
+// BIMODAL: u5-pk-gross-tips=a
+// BIMODAL: u5-pk-deduction-calc=a
+// BIMODAL: u5-pk-net-pay=a
+// BIMODAL: u5-add-income-total=a
+// BIMODAL: u5-add-slow-month-plan=b
 /* ===== Unit 5 ===== */
 /* Unit 5 (Budgets) bank for Mathematics 2202 Review. Codes 1.1 to 1.6.
    All money is handled in integer cents so totals are exact to the cent. */
@@ -313,7 +345,9 @@ E("u5-week-spending-mc", 5, ["1.4"], 2, "gen", function(){
 
 /* ---------- Level 3 MC (generators) ---------- */
 
-E("u5-modify-for-goal-mc", 5, ["1.5","1.3"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two-step budget routine: current balance, then the gap to the saving goal, including the negative-balance case; the same disposition as Math 3202's u5-pk-modify-for-goal.
+// LEVELBASIS: u5-modify-for-goal-mc=spending reduction needed to reach a saving goal (1.5, 1.3)
+E("u5-modify-for-goal-mc",5,["1.5","1.3"],2, "gen", function(){
   var name=pick(u5Names), attempt=0, out=null;
   while(attempt<80 && !out){
     attempt++;
@@ -341,7 +375,9 @@ E("u5-modify-for-goal-mc", 5, ["1.5","1.3"], 3, "gen", function(){
     "The balance is 2600 minus 2500, which is 100. The gap to the goal is 300 minus 100, which is 200. Spending must be reduced by <b>$200.00</b>.", {need:20000});
 }, ["Work out the current balance first. The cut needed is the gap between that balance and the saving goal.", "Start with income minus total expenses to find what the budget already saves or overspends."]);
 
-E("u5-what-if-mc", 5, ["1.6","1.3"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. The stem hands over the current balance and the change in dollars; one subtraction finishes every deal.
+// LEVELBASIS: u5-what-if-mc=new balance after one stated change (1.6, 1.3)
+E("u5-what-if-mc",5,["1.6","1.3"],1, "gen", function(){
   var name=pick(u5Names), b=u5Budget(), mode=ri(0,3);
   var changeC, changeTxt, promptBase=name+" has a monthly income of "+u5M(b.inc)+" and monthly expenses of: "+u5ExpList(b.exps)+". The current balance is "+u5M(b.bal)+". ";
   var housing=b.exps[0].c;
@@ -448,7 +484,9 @@ E("u5-cr-what-if-balance", 5, ["1.6"], 2, "gen", function(){
     {newBal:newBal, drop:drop, rise:rise});
 }, ["Both changes make the balance smaller: one brings in less money and the other spends more.", "Start by finding the current balance from the income and the expense total."]);
 
-E("u5-cr-goal-after-change", 5, ["1.5","1.6"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The modify-for-goal routine with the income drop applied first; a fixed three-step chain.
+// LEVELBASIS: u5-cr-goal-after-change=spending reduction to hold a saving goal after an income drop (1.5, 1.6)
+E("u5-cr-goal-after-change",5,["1.5","1.6"],2, "gen", function(){
   var name=pick(u5Names), attempt=0, out=null;
   while(attempt<80 && !out){
     attempt++;
@@ -469,7 +507,9 @@ E("u5-cr-goal-after-change", 5, ["1.5","1.6"], 3, "gen", function(){
     "The current balance is 100. After the drop it is -100. The gap to the goal is 300 minus -100, which is 400. Monthly spending must be reduced by <b>$400.00</b>.", {need:40000});
 }, ["Update the balance for the income change first. The spending cut then has to close the gap between the new balance and the goal.", "Start with income minus total expenses, then subtract the income drop."]);
 
-E("u5-cr-max-wants-spending", 5, ["1.3","1.5","1.6"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. A fixed chain: raised income, total the needs, subtract the needs and the goal.
+// LEVELBASIS: u5-cr-max-wants-spending=most that can go to wants after a raise, needs and a saving goal (1.3, 1.5, 1.6)
+E("u5-cr-max-wants-spending",5,["1.3","1.5","1.6"],2, "gen", function(){
   var name=pick(u5Names), attempt=0, out=null;
   while(attempt<80 && !out){
     attempt++;
@@ -604,6 +644,38 @@ E("u5-pk-percent-of-amount", 5, ["1.5"], 1, "gen", function () {
   var sol3 = "A percent under 1% is a small fraction of the whole: \\[ \\begin{aligned} " + pStr3 + "\\% \\text{ of } " + W3 + " &= " + fmt(p10 / 1000, 4) + " \\times " + W3 + " \\\\ &= " + fmt(ans3, 0) + " \\end{aligned} \\] So about <b>" + fmt(ans3, 0) + " residents</b> were born on a holiday.";
   return numq(prompt3, ans3, 0.01, sol3, { mode: "pct-of-small", p: pStr3, w: W3 });
 }, ["Turn the percent into a decimal first, then multiply by the whole amount.", "First write the percent as a decimal by dividing it by 100."]);
+
+/* Bimodal build additions (Nov 19, 2026): two selected response entries for Unit 5, one on identifying all income for a budget and one on budget considerations when pay changes from month to month, placed on the thinnest Unit 5 indicators. SME-flagged for the specialist pass. */
+E("u5-add-income-total", 5, ["1.1"], 2, "gen", function(){
+  var name=pick(u5Names);
+  var payC=ri(1650,2850)*100;
+  var sideC=ri(180,640)*100;
+  var tipsC=ri(90,420)*100;
+  var totC=payC+sideC+tipsC;
+  return mcq(name+" is building a monthly budget and listing all income. The monthly income is: pay from a part time job, "+u5M(payC)+"; pay from weekend shifts at a garden centre, "+u5M(sideC)+"; and tips from the part time job, "+u5M(tipsC)+". What total monthly income should "+name+" record in the budget?",
+    {t:u5M(totC), fb:"Yes. Every source of income belongs in the budget, so all three amounts are added."},
+    [{t:u5M(totC-tipsC), fb:"This leaves out the tips. Tips are income and belong in the budget total."},
+     {t:u5M(totC-sideC), fb:"This leaves out the weekend shift pay. It is income and belongs in the budget total."},
+     {t:u5M(totC+tipsC), fb:"This counts the tips twice. Add each income amount once."}],
+    "Add every income amount, in dollars. \\[ \\begin{aligned} \\text{Total income} &= "+fmtF(payC/100,2)+" + "+fmtF(sideC/100,2)+" + "+fmtF(tipsC/100,2)+" \\\\ &= "+fmtF(totC/100,2)+" \\end{aligned} \\] The total monthly income is <b>"+u5M(totC)+"</b>.",
+    {pay:payC, side:sideC, tips:tipsC});
+}, ["Income includes every amount of money coming in, not just the main job pay.", "Look for all three income amounts in the list and add them together."]);
+
+E("u5-add-slow-month-plan", 5, ["1.2"], 2, "gen", function(){
+  var name=pick(u5Names);
+  var slowC=ri(1750,2350)*100;
+  var extraC=ri(250,600)*100;
+  var goodC=slowC+extraC;
+  var billsC=ri(1200,1650)*100;
+  return mcq(name+" works shifts, so the monthly pay changes from month to month. In a slow month the pay is "+u5M(slowC)+", and in a good month it is "+u5M(goodC)+". Regular bills total "+u5M(billsC)+" every month. Which plan follows a sound consideration when building the monthly budget?",
+    {t:"Build the budget on the slow month pay of "+u5M(slowC)+" and move extra pay to savings in good months", fb:"Yes. Basing the plan on the lower month keeps the regular bills covered in every month."},
+    [{t:"Build the budget on the good month pay of "+u5M(goodC)+" and move extra pay to savings in good months", fb:"Spending planned for a good month will not fit in a slow month, when the pay is lower."},
+     {t:"Build the budget on the good month pay of "+u5M(goodC)+" and borrow to cover the bills in slow months", fb:"Planning to borrow each slow month adds debt instead of fitting the budget to the income."},
+     {t:"Leave the regular bills out of the budget and pay them from whatever pay is left over each month", fb:"Regular bills are known costs that must be planned for first, not left to chance."}],
+    "When income changes from month to month, a sound budget is built on the lower amount, so the regular bills stay covered even in a slow month. Extra pay in a good month can then go to savings. The answer is <b>building the budget on the slow month pay</b>.",
+    {slow:slowC, good:goodC, bills:billsC});
+}, ["Think about which month the budget must still work in: the lowest pay month or the highest.", "A budget has to cover the regular bills in every month, including a slow one."]);
+
 
 /* PK tranche metadata pass for Unit 5. The tranche's own entries are flagged here.  */
 var PKT_U5_FOR=["1.1","1.2","1.3","1.4","1.5","1.6"];

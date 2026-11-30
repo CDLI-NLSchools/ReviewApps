@@ -996,7 +996,9 @@ E("u1-cr-assembled-height",1,["3.25","3.28"],2,"gen",function(){
   q.figure=u1ExplFig(names,[110,95,80,65],thicks); return q;
 },["Start with the total of the component thicknesses, then account for the joins.","Add all four thicknesses, then subtract one overlap for each of the 3 joins."]);
 
-E("u1-judge-complex",1,["3.21"],3,"var",varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Judgement dress over the unit's taught view checks: each mode's verdict is settled by one standard rule (a side view is as wide as the stack is deep, a front column is the maximum in its line, the vanishing point sits on the horizon, hidden cubes still belong to the stack).
+// LEVELBASIS: u1-judge-complex=judge a drawing claim against the taught view rules for cube stacks and one-point perspective (3.21)
+E("u1-judge-complex",1,["3.21"],2,"var",varset([
   function(){return mcq("A stack is 4 cubes wide and 3 cubes deep. Its tallest column, at the back-right corner, is 4 cubes high, and every other column is 1 or 2 high. A student draws a side view that is 4 squares wide and 4 squares tall. Does the side view represent the stack, and why?",{t:"No: a side view is as wide as the stack is deep, so it should be 3 squares wide, though 4 tall is right",fb:"Yes: the side view pairs depth with height. The depth is 3 and the tallest column gives height 4."},[{t:"Yes: the side view uses the width and the height of the stack, so the view shown is right in full",fb:"Width pairs with height in the front view. The side view pairs depth with height."},{t:"No: the side view should be 3 squares wide and 3 squares tall, with nothing extra at either side",fb:"The width correction is right, but the height is the tallest column, which is 4, not 3."},{t:"Yes: the tallest column appears in the side view, so the view is complete and nothing is missing from it at all",fb:"Showing the tall column is not enough: the width of the view must match the depth of the stack."}],"The side view shows depth by height: 3 squares wide and 4 squares tall. The answer is <b>no: a side view is as wide as the stack is deep, so it should be 3 squares wide, though 4 tall is right</b>.",{});},
   function(){var q=mcq("The figure shows the top view of a cube stack, with column heights printed. A student says the front view is 3 squares tall in every column. Judge the claim using the figure.",{t:"The claim fails: the front columns have heights 1, 3 and 2 from the printed front row and back columns, so the front view columns differ",fb:"Yes: each front view column shows the tallest height in that line from front to back, and those maxima are not all 3."},[{t:"The claim holds: the tallest number printed is 3, and the front view only needs the tallest number in each column of the stack, nothing more",fb:"One column reaching 3 does not make every front column 3 tall."},{t:"The claim fails because front views never use printed top view numbers, which belong to the top view and to no other view",fb:"Front heights come exactly from these numbers: each view column takes the maximum in its line."},{t:"The claim holds because the front row contains a 3, and one tall column in the row is all the front view needs",fb:"A single 3 in the front row gives one tall column, not three."}],"Take the maximum in each front-to-back line: the maxima differ, so <b>the claim fails: the front columns have heights 1, 3 and 2 from the printed front row and back columns, so the front view columns differ</b>.",{});q.figure=u1ViewFig([[1,3,2],[2,1,1]],"top");return q;},
   function(){return mcq("An isometric drawing shows a stack whose back-left column is hidden behind a taller front column. A student counts only the cubes that can be seen and reports the total. A classmate says the total is too low. Who is right, and why?",{t:"The classmate: cubes in the hidden column still belong to the stack, and any column needs support cubes under its top cube",fb:"Yes: hidden cubes count. A column of height h contributes h cubes whether or not all of them are visible."},[{t:"The student: only visible cubes can be counted in a drawing total, and any cube that cannot be seen is left out",fb:"A total counts the object, not the visible faces: hidden supporting cubes are part of the stack."},{t:"The classmate, because isometric drawings always hide exactly half the cubes in every stack, whether it is large or small in size",fb:"There is no fixed hidden fraction: the shortfall depends on the column heights."},{t:"Neither: isometric drawings cannot be used to find totals at all, so no total from one can be trusted at all",fb:"Totals can be found when the column heights are known from the drawing and its views."}],"Hidden cubes are still part of the object, so <b>the classmate: cubes in the hidden column still belong to the stack, and any column needs support cubes under its top cube</b>.",{});},
@@ -1004,7 +1006,9 @@ E("u1-judge-complex",1,["3.21"],3,"var",varset([
   function(){return mcq("Views of a prism shaped like a wedge (a triangular prism lying with a rectangular face down) are drawn as: top view a rectangle, front view a rectangle, side view a triangle. A student says the front view must be wrong because the object has a triangular end. Judge the claim.",{t:"The claim fails: the front of the long side is a rectangle, and the triangle appears only in the end (side) view",fb:"Yes: which view shows the triangle depends on which end faces the viewer, and here the long side faces front."},[{t:"The claim holds: the triangular face must appear in every view of the wedge, no matter how it is turned or held up",fb:"Each view shows only the outline from its direction: most directions hide the triangle outline."},{t:"The claim holds: the top view of a wedge is a triangle, just like the end of the wedge itself",fb:"From above, the wedge outline covers its full footprint, which is a rectangle."},{t:"The claim fails because wedges have no rectangular faces, only triangular ends and two long slanted sides",fb:"A triangular prism has three rectangular faces along its length: the front view shows one of them."}],"Direction decides the outline: <b>the claim fails: the front of the long side is a rectangle, and the triangle appears only in the end (side) view</b>.",{});}
 ]),["Check each dimension and each position separately: a view can be right in one respect and wrong in another.","State the specific mismatch before choosing the judgement."]);
 
-E("u1-hidden-cubes",1,["3.22","3.19"],3,"gen",function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two taught steps: total the printed column heights, then subtract one visible top cube per column.
+// LEVELBASIS: u1-hidden-cubes=cubes hidden from directly above = total cubes less one top cube per column (3.22, 3.19)
+E("u1-hidden-cubes",1,["3.22","3.19"],2,"gen",function(){
   var h=u1Stack(ri(3,4),ri(2,3),4); if(u1Sum(h)-u1Foot(h)<3){h[0][0]=4;h[1][1]=3;}
   var hidden=u1Sum(h)-u1Foot(h), total=u1Sum(h), foot=u1Foot(h);
   var cand=[total,foot,total+foot,hidden+2,hidden+3,total+2,foot+1];
@@ -1017,7 +1021,9 @@ E("u1-hidden-cubes",1,["3.22","3.19"],3,"gen",function(){
   q.figure=u1ViewFig(h,"top"); return q;
 },["Each column shows exactly one cube from directly above, no matter how tall it is.","Find the total number of cubes first, then subtract one per column."]);
 
-E("u1-persp-vp-position",1,["3.23","3.24"],3,"gen",function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. One read-off: locate the dot against the horizon line and the front face; no procedure is applied to anything.
+// LEVELBASIS: u1-persp-vp-position=position of the vanishing point in a one-point perspective drawing (3.23, 3.24)
+E("u1-persp-vp-position",1,["3.23","3.24"],1,"gen",function(){
   var mode=pick(["left","centre","right"]);
   var vpX,fx=120,fw=100;
   if(mode==="left")vpX=pick([42,54,66,78,88,96]);
@@ -1036,7 +1042,9 @@ E("u1-persp-vp-position",1,["3.23","3.24"],3,"gen",function(){
   q.figure=u1PerspFig(vpX,90,fx,70,fw,fh); return q;
 },["First check the dot against the horizon line, then compare it with the front face.","Use the front rectangle as your reference for left, middle or right."]);
 
-E("u1-cr-level-off",1,["3.19","3.20"],3,"gen",function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught level-off routine: footprint times the tallest height, less the cubes already present.
+// LEVELBASIS: u1-cr-level-off=cubes to add to level a stack = footprint x tallest height - cubes present (3.19, 3.20)
+E("u1-cr-level-off",1,["3.19","3.20"],2,"gen",function(){
   var h=u1Stack(ri(3,4),ri(2,3),4); if(u1Max(h)<3)h[0][0]=4;
   var mx=u1Max(h),foot=u1Foot(h),total=u1Sum(h);
   if(foot===0){h[0][1]=1;foot=u1Foot(h);total=u1Sum(h);}
@@ -1048,7 +1056,9 @@ E("u1-cr-level-off",1,["3.19","3.20"],3,"gen",function(){
   q.figure=u1ViewFig(h,"top"); return q;
 },["Levelling every column to the tallest height makes a full block over the footprint.","Work out the finished total for the footprint at the target height, then subtract the cubes already there."]);
 
-E("u1-cr-scale-area",1,["3.27","3.28"],3,"gen",function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. A fixed chain: scale both lengths, convert to metres, multiply; the same shape as Math 2201's scale entries.
+// LEVELBASIS: u1-cr-scale-area=actual area from a scale drawing: scale each length, convert units, multiply (3.27, 3.28)
+E("u1-cr-scale-area",1,["3.27","3.28"],2,"gen",function(){
   var w=pick([3,4,5,6,7,8]), hd=pick([3,4,5,6,7]), n=pick([10,20,25]);
   var rw=w*n/100, rh=hd*n/100, area=Math.round(rw*rh*100)/100;
   var panel=pick(["a cabinet door panel","a worktop panel","a sign board panel","a shelf end panel"]);
@@ -1822,7 +1832,9 @@ E("u2-cr-convert", 2, ["4.11","3.3"], 2, "gen", function(){
 
 /* ---------- Level 3, multiple choice ---------- */
 
-E("u2-composite-sa", 2, ["3.3","2.4"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Composite surface area by the taught part-by-part build in both modes (cylinder wall plus dome; open box face by face).
+// LEVELBASIS: u2-composite-sa=surface area of a composite or open solid built part by part (3.3, 2.4)
+E("u2-composite-sa",2,["3.3","2.4"],2, "gen", function(){
   var nm = pick(u2Names);
   var mode = ri(0,2);
   if (mode === 0) {
@@ -1863,7 +1875,9 @@ E("u2-composite-sa", 2, ["3.3","2.4"], 3, "gen", function(){
     {mode: "stacked", L: L, W: W, H: H, l2: l2, w2: w2, h2: h2});
 }, ["Break the object into its pieces, then adjust for faces that are missing or hidden where pieces join.", "A joined face is hidden on both pieces, so its area comes off twice."]);
 
-E("u2-manip-advanced", 2, ["3.4","2.2"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Reverse in form only: rearranging a surface area formula for one unknown is the unit's taught manipulation routine, identical in all three modes, and the options are checkable by substitution (reverse-construction qualification).
+// LEVELBASIS: u2-manip-advanced=rearrange a surface area formula to find one dimension (3.4, 2.2)
+E("u2-manip-advanced",2,["3.4","2.2"],2, "gen", function(){
   var nm = pick(u2Names);
   var mode = ri(0,2);
   if (mode === 0) {
@@ -1893,7 +1907,9 @@ E("u2-manip-advanced", 2, ["3.4","2.2"], 3, "gen", function(){
     {mode: "sphere-radius", r: rs});
 }, ["Rearrange the formula in two stages: remove the added terms, then undo the coefficient and the square.", "Identify which term contains the unknown, isolate that term, then divide and take roots as needed."]);
 
-E("u2-scaling-compare", 2, ["3.5","2.6"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. One taught relationship applied (area ratio is the square of the scale factor), or both surface areas computed and subtracted.
+// LEVELBASIS: u2-scaling-compare=compare surface areas under a scale change using the squared scale factor (3.5, 2.6)
+E("u2-scaling-compare",2,["3.5","2.6"],2, "gen", function(){
   var nm = pick(u2Names);
   if (ri(0,1) === 0) {
     var k = pick([2,3]);
@@ -1922,7 +1938,9 @@ E("u2-scaling-compare", 2, ["3.5","2.6"], 3, "gen", function(){
 
 /* ---------- Level 3, constructed response ---------- */
 
-E("u2-cr-tank-dome", 2, ["3.3"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written form of u2-composite-sa's tank mode: two taught part areas, added.
+// LEVELBASIS: u2-cr-tank-dome=painted area of a cylinder with a half-sphere dome, built from its two parts (3.3)
+E("u2-cr-tank-dome",2,["3.3"],2, "gen", function(){
   var nm = pick(u2Names);
   var r = ri(2,8), h = ri(4,12);
   var SA = 2*Math.PI*r*h + 2*Math.PI*r*r;
@@ -1932,7 +1950,9 @@ E("u2-cr-tank-dome", 2, ["3.3"], 3, "gen", function(){
     {r: r, h: h});
 }, ["Split the surface into the cylinder wall and the dome, and use half of the sphere formula for the dome.", "The bottom is on the ground, so leave it out; start with the curved wall term 2 pi r h."]);
 
-E("u2-cr-correct-error", 2, ["2.5","4.12","3.4"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem announces both errors, and the graded work is the correct computation (the squared conversion factor, then the sphere formula rearranged); the student is never asked to identify or explain an error, so the error framing does not raise the level (error-framing principle, Nov 26, 2026).
+// LEVELBASIS: u2-cr-correct-error=find a sphere radius from a surface area in another unit, avoiding the two stated errors (2.5, 4.12, 3.4)
+E("u2-cr-correct-error",2,["2.5","4.12","3.4"],2, "gen", function(){
   var nm = pick(u2Names);
   var r = ri(30,60);
   var SAcm = 4*Math.PI*r*r;
@@ -2808,7 +2828,9 @@ E("u3-cr-composite", 3, ["3.16"], 2, "gen", function(){
 }, ["Split the composite into a prism part and a cylinder part, then add.", "Find the prism volume first; remember the cylinder needs the radius, half the diameter."]);
 
 /* ---------- Level 3, multiple choice ---------- */
-E("u3-sphere-capacity", 3, ["3.13","3.12"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two taught steps: the sphere volume formula, then convert cubic centimetres to litres.
+// LEVELBASIS: u3-sphere-capacity=capacity of a sphere: volume formula, then a unit conversion (3.13, 3.12)
+E("u3-sphere-capacity",3,["3.13","3.12"],2, "gen", function(){
   var r=ri(18,45), raw=4*Math.PI*r*r*r/3, ansL=raw/1000;
   var ds=[raw, 4*Math.PI*r*r/1000, ansL/2];
   var tank=pick(["A spherical water tank","A spherical storage tank","A spherical aquarium tank","A spherical process tank"]);
@@ -2823,7 +2845,9 @@ E("u3-sphere-capacity", 3, ["3.13","3.12"], 3, "gen", function(){
   return q;
 }, ["Find the sphere volume first, then convert the units.", "Cube the radius, apply the sphere formula, and divide cubic centimetres by 1,000 for litres."]);
 
-E("u3-imperial-context", 3, ["3.11","3.16","2.3"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. Every mode is a single conversion: cubic feet to cubic yards by the cubed factor and one division, or gallons by one multiplication by the rate the stem states.
+// LEVELBASIS: u3-imperial-context=convert a volume between imperial units (3.11, 3.16, 2.3)
+E("u3-imperial-context",3,["3.11","3.16","2.3"],1, "gen", function(){
   var mode=pick(["concrete","tankgal"]);
   if(mode==="concrete"){
     var ft=ri(2,20)*27, yd=ft/27;
@@ -2841,7 +2865,9 @@ E("u3-imperial-context", 3, ["3.11","3.16","2.3"], 3, "gen", function(){
     {mode:mode,ft:ft2});
 }, ["Convert with the cubed factor, or multiply by a rate when the stem states one.", "For cubic yards, divide cubic feet by 27, since 3 cubed is 27."]);
 
-E("u3-dimension-change-hard", 3, ["3.14","2.4"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Multiply the dimension factors (the radius factor squared in the cylinder mode); one taught scaling relationship in every mode.
+// LEVELBASIS: u3-dimension-change-hard=new volume under dimension changes = old volume times the product of the factors (3.14, 2.4)
+E("u3-dimension-change-hard",3,["3.14","2.4"],2, "gen", function(){
   var mode=pick(["mixed","allscale","cylmix"]);
   if(mode==="mixed"){
     var V=ri(40,400), ans=V*3;
@@ -2873,7 +2899,9 @@ E("u3-dimension-change-hard", 3, ["3.14","2.4"], 3, "gen", function(){
     {mode:mode,V:V3});
 }, ["Give each changed dimension its factor, remembering that a radius counts twice.", "Multiply all the factors first, then apply the net factor to the original volume."]);
 
-E("u3-estimate-hard", 3, ["3.9","3.16"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. Every mode is one multiplication by the referent (the bucket or jug count, or the three stick counts); in the tub and tank modes the stem itself states the direction of the adjustment.
+// LEVELBASIS: u3-estimate-hard=estimate a capacity or volume with a referent (3.9, 3.16)
+E("u3-estimate-hard",3,["3.9","3.16"],1, "gen", function(){
   var mode=pick(["room","tub","tank"]);
   if(mode==="room"){
     var a,b,c,est,rtries=0;
@@ -2907,7 +2935,9 @@ E("u3-estimate-hard", 3, ["3.9","3.16"], 3, "gen", function(){
 }, ["Start with the referent count times the referent size, then adjust for anything that adds or takes away space.", "Compute the raw estimate first, then decide whether the true value sits a little above or a little below it."]);
 
 /* ---------- Level 3, constructed response ---------- */
-E("u3-cr-capacity-remaining", 3, ["3.13","3.16","2.2"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. A fixed chain: empty depth, prism volume, convert to litres.
+// LEVELBASIS: u3-cr-capacity-remaining=capacity remaining in a partly filled tank (3.13, 3.16, 2.2)
+E("u3-cr-capacity-remaining",3,["3.13","3.16","2.2"],2, "gen", function(){
   var l=ri(10,15)*5, w=ri(8,12)*5, H=pick([40,50,60]), filled=pick([15,20,25,30]);
   if(filled>=H) filled=H-15;
   var rem=l*w*(H-filled), ans=rem/1000;
@@ -2917,7 +2947,9 @@ E("u3-cr-capacity-remaining", 3, ["3.13","3.16","2.2"], 3, "gen", function(){
     {l:l,w:w,H:H,filled:filled});
 }, ["Use the empty part of the tank, not the full depth.", "Subtract the filled depth from the total depth first, then find that volume and convert to litres."]);
 
-E("u3-cr-find-base-side", 3, ["2.2","3.12"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Reverse in form only: rearranging the pyramid volume formula is the taught manipulation routine, dealt with perfect-square values.
+// LEVELBASIS: u3-cr-find-base-side=base side of a square pyramid from its volume and height, by rearranging (2.2, 3.12)
+E("u3-cr-find-base-side",3,["2.2","3.12"],2, "gen", function(){
   var s=ri(4,15), h=pick([6,9,12,15,18,21,24]), V=s*s*h/3;
   return numq("A square based pyramid has height "+h+" cm and volume "+fmt(V)+" cm\u00B3. Find the side length of its square base. Give your answer in cm.",
     s, 0.2,
@@ -3617,7 +3649,9 @@ E("u4-cr-interpolate", 4, ["6.5"], 2, "gen", function () {
   return q;
 }, ["Interpolation uses the straight segment between two known points.", "Find the rise per unit step first, then move that many steps from the starting value."]);
 
-E("u4-peak-pair", 4, ["6.6"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Interpreting a simple graph is Webb DOK 2: read the peak and the final value off the points; the causal and prediction distractors fail on their face.
+// LEVELBASIS: u4-peak-pair=the pair of conclusions a line graph supports, read from its points (6.6)
+E("u4-peak-pair",4,["6.6"],2, "gen", function () {
   var ctxs = [
     { thing: "enrolment in evening fitness classes in Mount Pearl", unit: "members" },
     { thing: "visitors to a heritage site in Bonavista", unit: "visitors" },
@@ -3640,7 +3674,9 @@ E("u4-peak-pair", 4, ["6.6"], 3, "gen", function () {
   return q;
 }, ["Check both halves of each pair against the plotted points.", "Reject any half that adds a cause or a future promise the graph cannot show."]);
 
-E("u4-misleading-actual", 4, ["6.7", "6.3"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The truncated axis is the context; the graded work is the taught percent change computation on the labelled values the stem hands over. PK flag untouched.
+// LEVELBASIS: u4-misleading-actual=actual percent difference behind a truncated-axis graph (6.7, 6.3)
+E("u4-misleading-actual",4,["6.7", "6.3"],2, "gen", function () {
   var ctxs = [
     { thing: "average weekly pay at two plants in Newfoundland and Labrador", labels: ["Plant A", "Plant B"], unit: "dollars" },
     { thing: "season snowmobile sales at two dealers in Labrador", labels: ["Dealer A", "Dealer B"], unit: "machines" },
@@ -3662,7 +3698,9 @@ E("u4-misleading-actual", 4, ["6.7", "6.3"], 3, "gen", function () {
   return q;
 }, ["Use the labelled values, not the visible bar heights, when the axis does not start at 0.", "Divide the increase by the starting value and multiply by 100."]);
 
-E("u4-cr-predict-trend", 4, ["6.5", "6.4"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two taught steps: the steady increase read from the graph, then extend it two weeks.
+// LEVELBASIS: u4-cr-predict-trend=predict a later value by extending a steady graph trend (6.5, 6.4)
+E("u4-cr-predict-trend",4,["6.5", "6.4"],2, "gen", function () {
   var ctxs = [
     { thing: "weekly bookings for a boat tour in Gros Morne", unit: "bookings", y: "Bookings" },
     { thing: "height of a tomato plant in a school greenhouse in Gander", unit: "cm", y: "Height (cm)" },
@@ -3681,7 +3719,9 @@ E("u4-cr-predict-trend", 4, ["6.5", "6.4"], 3, "gen", function () {
   return q;
 }, ["A steady trend extends by the same increase for each extra step.", "Work out the increase per week, then add it once for each week beyond the last point."]);
 
-E("u4-cr-percent-change", 4, ["6.7", "6.3"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught percent increase routine on the labelled values; the truncated axis changes nothing the student must do. PK flag untouched.
+// LEVELBASIS: u4-cr-percent-change=percent increase from a graph's labelled values (6.7, 6.3)
+E("u4-cr-percent-change",4,["6.7", "6.3"],2, "gen", function () {
   var ctxs = [
     { thing: "monthly sales at a craft shop in Trinity before and after a ferry route reopened", labels: ["Before", "After"], unit: "items sold" },
     { thing: "weekly riders on a shuttle in Corner Brook before and after a schedule change", labels: ["Before", "After"], unit: "riders" },
@@ -4264,7 +4304,9 @@ E("u5-week-spending-mc", 5, ["1.4"], 2, "gen", function(){
 
 /* ---------- Level 3 MC (generators) ---------- */
 
-E("u5-modify-for-goal-mc", 5, ["1.5","1.3"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two-step budget routine: current balance, then the gap to the saving goal, including the negative-balance case; the same disposition as Math 3202's u5-pk-modify-for-goal.
+// LEVELBASIS: u5-modify-for-goal-mc=spending reduction needed to reach a saving goal (1.5, 1.3)
+E("u5-modify-for-goal-mc",5,["1.5","1.3"],2, "gen", function(){
   var name=pick(u5Names), attempt=0, out=null;
   while(attempt<80 && !out){
     attempt++;
@@ -4292,7 +4334,9 @@ E("u5-modify-for-goal-mc", 5, ["1.5","1.3"], 3, "gen", function(){
     "The balance is 2600 minus 2500, which is 100. The gap to the goal is 300 minus 100, which is 200. Spending must be reduced by <b>$200.00</b>.", {need:20000});
 }, ["Work out the current balance first. The cut needed is the gap between that balance and the saving goal.", "Start with income minus total expenses to find what the budget already saves or overspends."]);
 
-E("u5-what-if-mc", 5, ["1.6","1.3"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. The stem hands over the current balance and the change in dollars; one subtraction finishes every deal.
+// LEVELBASIS: u5-what-if-mc=new balance after one stated change (1.6, 1.3)
+E("u5-what-if-mc",5,["1.6","1.3"],1, "gen", function(){
   var name=pick(u5Names), b=u5Budget(), mode=ri(0,3);
   var changeC, changeTxt, promptBase=name+" has a monthly income of "+u5M(b.inc)+" and monthly expenses of: "+u5ExpList(b.exps)+". The current balance is "+u5M(b.bal)+". ";
   var housing=b.exps[0].c;
@@ -4399,7 +4443,9 @@ E("u5-cr-what-if-balance", 5, ["1.6"], 2, "gen", function(){
     {newBal:newBal, drop:drop, rise:rise});
 }, ["Both changes make the balance smaller: one brings in less money and the other spends more.", "Start by finding the current balance from the income and the expense total."]);
 
-E("u5-cr-goal-after-change", 5, ["1.5","1.6"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The modify-for-goal routine with the income drop applied first; a fixed three-step chain.
+// LEVELBASIS: u5-cr-goal-after-change=spending reduction to hold a saving goal after an income drop (1.5, 1.6)
+E("u5-cr-goal-after-change",5,["1.5","1.6"],2, "gen", function(){
   var name=pick(u5Names), attempt=0, out=null;
   while(attempt<80 && !out){
     attempt++;
@@ -4420,7 +4466,9 @@ E("u5-cr-goal-after-change", 5, ["1.5","1.6"], 3, "gen", function(){
     "The current balance is 100. After the drop it is -100. The gap to the goal is 300 minus -100, which is 400. Monthly spending must be reduced by <b>$400.00</b>.", {need:40000});
 }, ["Update the balance for the income change first. The spending cut then has to close the gap between the new balance and the goal.", "Start with income minus total expenses, then subtract the income drop."]);
 
-E("u5-cr-max-wants-spending", 5, ["1.3","1.5","1.6"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. A fixed chain: raised income, total the needs, subtract the needs and the goal.
+// LEVELBASIS: u5-cr-max-wants-spending=most that can go to wants after a raise, needs and a saving goal (1.3, 1.5, 1.6)
+E("u5-cr-max-wants-spending",5,["1.3","1.5","1.6"],2, "gen", function(){
   var name=pick(u5Names), attempt=0, out=null;
   while(attempt<80 && !out){
     attempt++;
@@ -5213,7 +5261,9 @@ E("u6-simple-interest-fv", 6, ["1.7","1.8"], 2, "gen", function(){
     {P:P, r:r, t:t});
 }, ["The final value is the principal plus the interest, so find the interest first.", "First compute I = Prt for the full term."]);
 
-E("u6-compound-solve-periods", 6, ["1.9","1.10"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Judged as delivered: a 60-deal mode census deals only future value and interest earned modes, each a direct substitution into the compound formula its solution states; no solve-for-periods mode exists in the deals, whatever the id promises.
+// LEVELBASIS: u6-compound-solve-periods=future value and interest earned under compound interest (1.9, 1.10)
+E("u6-compound-solve-periods",6,["1.9","1.10"],2, "gen", function(){
   var P=pick([1000,1500,2000,2500,3000,4000,5000]);
   var r=pick([3,3.5,4,4.5,5,5.5,6]);
   var n=pick([2,4,12]);
@@ -5235,7 +5285,9 @@ E("u6-compound-solve-periods", 6, ["1.9","1.10"], 3, "gen", function(){
     {mode:"earn", P:P, r:r, n:n, t:t});
 }, ["Use the compound form with n periods per year, and divide the rate by n before building the power.", "First identify n from the compounding word: semi-annually, quarterly or monthly."]);
 
-E("u6-credit-plan-savings", 6, ["1.19","1.20"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Total each plan over the year and subtract; the same shape as Math 3202's plan-comparison entries.
+// LEVELBASIS: u6-credit-plan-savings=savings from the cheaper of two credit plans, by totalling each (1.19, 1.20)
+E("u6-credit-plan-savings",6,["1.19","1.20"],2, "gen", function(){
   var P=pick([1000,1250,1500,2000,2500,3000]);
   var rs=pick([26,28,30]);
   var rl=pick([9,11,13]);
@@ -5249,7 +5301,9 @@ E("u6-credit-plan-savings", 6, ["1.19","1.20"], 3, "gen", function(){
     {P:P, rs:rs, rl:rl, fl:fl});
 }, ["Build the full one year cost of each plan, including fees, then compare the two totals.", "First compute the store card total: the price plus one year of interest."]);
 
-E("u6-compound-growth-figure", 6, ["1.8","1.10"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The chart frames the comparison; the graded work is the taught monthly-compounding future value less the principal, computed, not read off.
+// LEVELBASIS: u6-compound-growth-figure=interest earned by monthly compounding, from a comparison chart's figures (1.8, 1.10)
+E("u6-compound-growth-figure",6,["1.8","1.10"],2, "gen", function(){
   var P=pick([2000,3000,4000,5000]);
   var r=pick([5,6,7,8]);
   var t=pick([8,10,12,15]);
@@ -5279,7 +5333,9 @@ E("u6-compound-growth-figure", 6, ["1.8","1.10"], 3, "gen", function(){
   return q;
 }, ["The taller bar is the compound result. Interest earned is a future value minus the starting principal.", "First find the monthly compounding future value with n equal to 12."]);
 
-E("u6-card-payoff-months", 6, ["1.21","1.22"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. One small taught model run the same way in every mode: monthly reduction is payment less interest, divide and round up; the total paid and total interest modes extend the same run.
+// LEVELBASIS: u6-card-payoff-months=payoff time, total paid and total interest for a fixed-charge card (1.21, 1.22)
+E("u6-card-payoff-months",6,["1.21","1.22"],2, "gen", function(){
   var B=1150, id=20, pm=100;
   function ok(b,i,p){
     var net=p-i; if(net<=25) return false;
@@ -5342,7 +5398,9 @@ E("u6-card-payoff-months", 6, ["1.21","1.22"], 3, "gen", function(){
     {mode:"paid", B:B, id:id, pm:pm});
 }, ["Work out how much of each monthly payment actually reduces the balance after the interest charge.", "First subtract the monthly interest charge from the monthly payment."]);
 
-E("u6-promo-vs-loan", 6, ["1.23","1.19"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The deferred-interest condition is stated in the stem; total the plan, or both plans, and subtract.
+// LEVELBASIS: u6-promo-vs-loan=total owed under a deferred-interest promotion, and its difference from a loan (1.23, 1.19)
+E("u6-promo-vs-loan",6,["1.23","1.19"],2, "gen", function(){
   var P=pick([900,1000,1200,1500,1800,2000,2400]);
   var rp=pick([26,28,30]);
   var fp=pick([0,99]);
@@ -6091,7 +6149,9 @@ E("u7-cr-run-find", 7, ["2.2","4.7"], 2, "gen", function(){
     {riseCm:riseCm,maxSlope:maxSlope});
 }, ["At the limit, use the allowed slope as an equation with the run unknown.", "Set rise over run equal to the allowed ratio and solve for the run, then convert to metres."]);
 
-E("u7-pitch-implications", 7, ["4.2","4.7"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Recognition test: compare the two pitch ratios, the deciding computation, and match the taught implication that follows from the steeper call; the implication text is the unit's set piece.
+// LEVELBASIS: u7-pitch-implications=compare two roof pitches and state the implication of the steeper one (4.2, 4.7)
+E("u7-pitch-implications",7,["4.2","4.7"],2, "gen", function(){
   var steep=pick([[7,12],[8,12],[9,12],[10,12],[11,12],[12,12],[6,10],[9,10]]);
   var gentle=pick([[2,12],[3,12],[4,12],[5,12],[3,10],[4,10]]);
   var ctx=pick(["a house in a snowy part of the province","a cabin that sheds heavy rain","a storage shed","a workshop near the coast","a barn on a farm","a community hall"]);
@@ -6106,7 +6166,9 @@ E("u7-pitch-implications", 7, ["4.2","4.7"], 3, "gen", function(){
   q.figure=u7RoofFig(steep[0],steep[1],gentle[0],gentle[1]); return q;
 }, ["Turn both pitches into decimal slopes before judging any implication.", "Compute each rise over run, then think about drainage and working safety for the steeper one."]);
 
-E("u7-create-solve-slope", 7, ["2.4","4.9"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. The stem states the model in words (start plus rate times minutes); the student evaluates it once.
+// LEVELBASIS: u7-create-solve-slope=evaluate a start-plus-rate amount whose form the stem states (2.4, 4.9)
+E("u7-create-solve-slope",7,["2.4","4.9"],1, "gen", function(){
   var rate=pick([12,14,15,18,20,24,25,30]);
   var start=pick([100,150,200,250,300,400,500]);
   var t=pick([3,4,5,6,8,10]);
@@ -6121,7 +6183,9 @@ E("u7-create-solve-slope", 7, ["2.4","4.9"], 3, "gen", function(){
     {rate:rate,start:start,t:t});
 }, ["Build the expression first: starting amount plus rate times time.", "Multiply the rate by the time, then add the starting amount."]);
 
-E("u7-constant-verify-advanced", 7, ["4.5","2.6"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Compute both slopes and compare; the claim's verdict follows from the two taught computations, and the generator deals true and false claims alike.
+// LEVELBASIS: u7-constant-verify-advanced=verify a constant slope claim by computing both rates of change (4.5, 2.6)
+E("u7-constant-verify-advanced",7,["4.5","2.6"],2, "gen", function(){
   var baseRun=pick([3,4,5,6,8,10,12]);
   var baseRise=pick([1,2,3,4]);
   var k=pick([2,3,4]);
@@ -6140,7 +6204,9 @@ E("u7-constant-verify-advanced", 7, ["4.5","2.6"], 3, "gen", function(){
     {baseRise:baseRise,baseRun:baseRun,r2:r2,run2:run2,same:same?1:0});
 }, ["Reduce both rise over run ratios to decimals and compare them.", "Work out the lower flight slope first, then the upper flight slope."]);
 
-E("u7-scale-multi-step", 7, ["4.17","4.16"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two taught steps chained: scale the map distance, then divide by the average speed.
+// LEVELBASIS: u7-scale-multi-step=travel time from a map scale distance and an average speed (4.17, 4.16)
+E("u7-scale-multi-step",7,["4.17","4.16"],2, "gen", function(){
   var repKm=pick([2,5,10,20,25]);
   var drawn=pick([3,4,5,6,7,8,9,11,13,14]);
   var distKm=drawn*repKm;
@@ -6155,7 +6221,9 @@ E("u7-scale-multi-step", 7, ["4.17","4.16"], 3, "gen", function(){
     {repKm:repKm,drawn:drawn,speed:speed});
 }, ["Do the scale step first, then the travel step.", "Turn the map measurement into kilometres, then divide by the speed."]);
 
-E("u7-cr-angle-slope", 7, ["4.6","2.2"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The unit's named performance in canonical form: form the rise over run ratio and invert the tangent.
+// LEVELBASIS: u7-cr-angle-slope=angle of elevation of a ramp from its rise and run (4.6, 2.2)
+E("u7-cr-angle-slope",7,["4.6","2.2"],2, "gen", function(){
   var rise=pick([1,2,3,4,5,6,7,8,9,10,12,15]);
   var run=pick([8,10,12,15,20,24,25,30,36,40,48,50,60,80,100]);
   var ang=Math.round(Math.atan(rise/run)*180/Math.PI*10)/10;
@@ -6166,7 +6234,9 @@ E("u7-cr-angle-slope", 7, ["4.6","2.2"], 3, "gen", function(){
     {rise:rise,run:run});
 }, ["The tangent of the angle of elevation is rise over run.", "Divide rise by run, then use the inverse tangent and round to the nearest degree."]);
 
-E("u7-cr-create-scale", 7, ["2.4","4.17"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Scale both plan lengths and multiply; the same chain as u1-cr-scale-area.
+// LEVELBASIS: u7-cr-create-scale=actual area of a rectangle from a scale plan (2.4, 4.17)
+E("u7-cr-create-scale",7,["2.4","4.17"],2, "gen", function(){
   var rep=pick([4,5,8,10,20,25,40]);
   var drawnW=pick([6,8,10,12,15,16,20]);
   var drawnH=pick([3,4,5,6,8,10]);
@@ -6922,7 +6992,9 @@ E("u8-cr-clinometer-two-readings", 8, ["5.1", "2.4"], 2, "gen", function () {
   return q1;
 }, ["Each reading makes a right triangle with the top of the tree, and the triangles share the tree height.", "Write the ground distance from each spot using the height, then use the gap between the spots."]);
 
-E("u8-two-stage-target-mc", 8, ["5.2", "2.2"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught two-stage height template: the height from the elevation triangle, then that height as a leg of the second triangle; the same shape that came down throughout Math 2201 Unit 1.
+// LEVELBASIS: u8-two-stage-target-mc=a second distance or line length found through a tower's height (5.2, 2.2)
+E("u8-two-stage-target-mc",8,["5.2", "2.2"],2, "gen", function () {
   var d = ri(20, 70), a1 = ri(28, 52), a2 = ri(20, 55);
   var h = d * u8tan(a1);
   var mode = ri(0, 1);
@@ -6949,7 +7021,9 @@ E("u8-two-stage-target-mc", 8, ["5.2", "2.2"], 3, "gen", function () {
   return q2;
 }, ["The two triangles are linked by a side they share: find that side first.", "Stage one gives the shared side; stage two uses it with the second angle and the correct ratio."]);
 
-E("u8-equivalent-forms-mc", 8, ["2.6", "2.5"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. Every mode is one recalled equivalence (tangent as sine over cosine; the cofunction swap) or one rearrangement step.
+// LEVELBASIS: u8-equivalent-forms-mc=equivalent forms of a trigonometric ratio statement (2.6, 2.5)
+E("u8-equivalent-forms-mc",8,["2.6", "2.5"],1, "gen", function () {
   var mode = ri(0, 2);
   if (mode === 0) {
     var a = pick([27, 34, 43, 56, 63, 71]);
@@ -6989,7 +7063,9 @@ E("u8-equivalent-forms-mc", 8, ["2.6", "2.5"], 3, "gen", function () {
   return q;
 }, ["Two forms are equivalent only if they say the same thing about the same sides.", "Check the ratio each form builds, and remember the complement pairing between sine and cosine."]);
 
-E("u8-cr-two-depressions", 8, ["5.2"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The canonical two-depression template: the same tangent computation on each side of the tower, then add.
+// LEVELBASIS: u8-cr-two-depressions=distance between two points sighted from a tower top, on opposite sides (5.2)
+E("u8-cr-two-depressions",8,["5.2"],2, "gen", function () {
   var h = ri(30, 85), a1 = ri(21, 44), a2 = ri(23, 52);
   var ctx = pick([["airport control tower", "service vehicles"], ["ferry terminal tower", "buoys"], ["fire lookout", "clearings"], ["grain terminal", "rail cars"]]);
   var d1 = h / u8tan(a1), d2 = h / u8tan(a2), ans = d1 + d2;
@@ -7001,6 +7077,8 @@ E("u8-cr-two-depressions", 8, ["5.2"], 3, "gen", function () {
   return q;
 }, ["Split the diagram at the tower: two right triangles share its height.", "Find the ground distance on each side, then combine them for opposite sides."]);
 
+// Level 3 audit Nov 30, 2026: FLAGGED for Jason, left at Level 3 and not retagged. The two-angle baseline method: no distance to the base is given, so no single triangle can be solved; the unknown nearer distance has to be carried through two tangent relations and eliminated. Whether that method is a taught routine in this course is the deciding question, and it is reserved for Jason's ruling: if taught, the entry comes down to Level 2; if not, the path test holds it at Level 3.
+// LEVELBASIS: u8-cr-baseline-height=height from two angles of elevation over a measured baseline, base unreachable (2.4, 5.2, 2.3)
 E("u8-cr-baseline-height", 8, ["2.4", "5.2", "2.3"], 3, "gen", function () {
   var s = ri(20, 60), aF = ri(16, 30), aN = aF + ri(9, 20);
   var ctx = pick([["unfinished bridge pier", "A surveyor"], ["headland light tower", "A surveyor"], ["wind turbine mast", "A survey crew"], ["ski hill summit tower", "A surveyor"]]);
@@ -7170,3 +7248,10 @@ window.__BANK_CRMARKS={"u1-cr-assembled-height":3,"u1-cr-front-real-height":2,"u
    multiple-choice questions may be stripped to constructed
    response, class a (online-checkable) or b (print/self-check). */
 window.__BANK_BIMODAL={"u1-exploded-sequence":"b","u1-exploded-to-front":"a","u1-exploded-top-part":"a","u1-front-view-dims":"b","u1-hidden-cubes":"a","u1-identify-view":"a","u1-iso-count-easy":"a","u1-iso-tallest":"a","u1-judge-complex":"b","u1-judge-views":"b","u1-persp-vp-position":"a","u1-perspective-match":"b","u1-pk-rotate-predict":"a","u1-scale-component-mc":"a","u1-solid-views":"a","u1-top-footprint":"b","u1-total-from-top":"a","u1-vanishing-point-basics":"b","u1-which-object":"a","u2-composite-sa":"a","u2-cylinder-sa":"a","u2-dim-change":"a","u2-equiv-forms":"b","u2-error-id":"a","u2-estimate-apply":"a","u2-manip-advanced":"a","u2-net-area":"a","u2-pk-circle-area":"a","u2-pk-composite-area":"a","u2-pk-error-analysis":"a","u2-pk-imp-si-convert":"a","u2-pk-perimeter":"a","u2-pk-si-convert":"a","u2-pk-si-imp-convert":"a","u2-pk-surface-prism":"a","u2-prism-basic":"a","u2-proportion-convert":"a","u2-pyramid-sa":"a","u2-referent-estimate":"a","u2-round-basic":"a","u2-sa-meaning":"b","u2-scaling-compare":"a","u2-trades-formula":"b","u2-unit-choice":"b","u2-unit-error":"a","u3-capacity-tools":"a","u3-choose-unit":"a","u3-composite-volume":"a","u3-cone-pyramid-volume":"a","u3-create-solve":"a","u3-cylinder-volume":"a","u3-dimension-change":"a","u3-dimension-change-hard":"a","u3-equivalent-forms":"b","u3-estimate-hard":"b","u3-estimate-referent":"a","u3-imperial-context":"a","u3-imperial-cubed":"a","u3-one-third":"a","u3-pk-area-convert-adv":"a","u3-pk-area-imp-convert":"a","u3-pk-area-si-convert":"a","u3-pk-holds-most":"a","u3-prism-volume":"a","u3-referents":"b","u3-si-cubed":"a","u3-sphere-capacity":"a","u3-sphere-volume":"a","u3-trade-formula":"b","u3-vol-vs-capacity":"b","u4-histogram-combine":"a","u4-histogram-read":"a","u4-interpolate":"a","u4-misleading-actual":"a","u4-misleading-axis":"b","u4-peak-pair":"b","u4-pk-graph-describe":"b","u4-pk-graph-quantities":"a","u4-pk-graph-read":"a","u4-pk-line-graph":"a","u4-pk-point-on-graph":"a","u4-read-value":"a","u4-scatter-trend":"b","u4-trend-basic":"b","u4-two-conclusions":"b","u5-add-income-total":"a","u5-add-slow-month-plan":"b","u5-budget-considerations":"b","u5-budget-totals-mc":"a","u5-classify-item":"a","u5-modify-for-goal-mc":"a","u5-need-or-want":"a","u5-percent-of-income-mc":"a","u5-pk-deduction-calc":"a","u5-pk-gross-overtime":"a","u5-pk-gross-tips":"a","u5-pk-hours-total":"a","u5-pk-net-pay":"a","u5-week-spending-mc":"a","u5-what-if-mc":"a","u6-account-types":"b","u6-best-account":"b","u6-card-charges-choices":"a","u6-card-payoff-months":"a","u6-card-vs-loan-cost":"a","u6-compound-growth-figure":"a","u6-compounding-periods":"a","u6-credit-card-offers":"a","u6-credit-strategies":"b","u6-keep-info-secure":"b","u6-pk-commission":"a","u6-pk-percent-change":"a","u6-pk-product-law":"a","u6-promo-vs-loan":"a","u6-simple-interest-basic":"a","u6-simple-interest-fv":"a","u6-simple-vs-compound":"a","u7-angle-elevation":"a","u7-constant-slope":"b","u7-constant-verify-advanced":"b","u7-create-solve-slope":"a","u7-drawn-length-choice":"a","u7-equivalent-forms":"a","u7-error-slope":"b","u7-model-dimensions":"a","u7-pitch-compare":"b","u7-pk-corresponding-sides":"a","u7-pk-express-rate":"a","u7-pk-identify-rate":"b","u7-pk-similar-check":"b","u7-pk-similar-missing-side":"a","u7-ramp-safety":"b","u7-rate-of-change-intro":"b","u7-rise-run-intro":"a","u7-scale-actual":"a","u7-scale-contexts":"b","u7-scale-drawing-read":"a","u7-scale-multi-step":"a","u7-slope-contexts":"a","u7-slope-from-ramp":"a","u7-slope-two-points":"a","u7-trades-slope":"b","u7-zero-undefined":"a","u8-choose-ratio-equation":"a","u8-count-right-triangles":"a","u8-depression-distance-mc":"a","u8-elev-or-depress":"b","u8-elevation-height-mc":"a","u8-equivalent-forms-mc":"b","u8-fix-ratio-error":"b","u8-pk-choose-ratio":"a","u8-pk-reasonable":"b","u8-pk-sine-ratio-constant":"a","u8-pk-unknown-angle":"a","u8-ratio-meaning":"b","u8-reasonable-or-not":"b","u8-trig-in-trades":"b","u8-two-stage-target-mc":"a","u8-two-triangles-gap-mc":"a"};
+/* ============ Level basis labels (generated) ============ */
+/* Built by assemble-bank.py from the LEVELBASIS comments at each
+   audited entry (November 25, 2026): the criterion that decided
+   the entry's level under the adopted criteria card, shown in
+   teacher mode beside the level on the question card. Entries
+   no audit has covered have no label. */
+window.__BANK_LEVELBASIS={"u1-cr-level-off":"cubes to add to level a stack = footprint x tallest height - cubes present (3.19, 3.20)","u1-cr-scale-area":"actual area from a scale drawing: scale each length, convert units, multiply (3.27, 3.28)","u1-hidden-cubes":"cubes hidden from directly above = total cubes less one top cube per column (3.22, 3.19)","u1-judge-complex":"judge a drawing claim against the taught view rules for cube stacks and one-point perspective (3.21)","u1-persp-vp-position":"position of the vanishing point in a one-point perspective drawing (3.23, 3.24)","u2-composite-sa":"surface area of a composite or open solid built part by part (3.3, 2.4)","u2-cr-correct-error":"find a sphere radius from a surface area in another unit, avoiding the two stated errors (2.5, 4.12, 3.4)","u2-cr-tank-dome":"painted area of a cylinder with a half-sphere dome, built from its two parts (3.3)","u2-manip-advanced":"rearrange a surface area formula to find one dimension (3.4, 2.2)","u2-scaling-compare":"compare surface areas under a scale change using the squared scale factor (3.5, 2.6)","u3-cr-capacity-remaining":"capacity remaining in a partly filled tank (3.13, 3.16, 2.2)","u3-cr-find-base-side":"base side of a square pyramid from its volume and height, by rearranging (2.2, 3.12)","u3-dimension-change-hard":"new volume under dimension changes = old volume times the product of the factors (3.14, 2.4)","u3-estimate-hard":"estimate a capacity or volume with a referent (3.9, 3.16)","u3-imperial-context":"convert a volume between imperial units (3.11, 3.16, 2.3)","u3-sphere-capacity":"capacity of a sphere: volume formula, then a unit conversion (3.13, 3.12)","u4-cr-percent-change":"percent increase from a graph's labelled values (6.7, 6.3)","u4-cr-predict-trend":"predict a later value by extending a steady graph trend (6.5, 6.4)","u4-misleading-actual":"actual percent difference behind a truncated-axis graph (6.7, 6.3)","u4-peak-pair":"the pair of conclusions a line graph supports, read from its points (6.6)","u5-cr-goal-after-change":"spending reduction to hold a saving goal after an income drop (1.5, 1.6)","u5-cr-max-wants-spending":"most that can go to wants after a raise, needs and a saving goal (1.3, 1.5, 1.6)","u5-modify-for-goal-mc":"spending reduction needed to reach a saving goal (1.5, 1.3)","u5-what-if-mc":"new balance after one stated change (1.6, 1.3)","u6-card-payoff-months":"payoff time, total paid and total interest for a fixed-charge card (1.21, 1.22)","u6-compound-growth-figure":"interest earned by monthly compounding, from a comparison chart's figures (1.8, 1.10)","u6-compound-solve-periods":"future value and interest earned under compound interest (1.9, 1.10)","u6-credit-plan-savings":"savings from the cheaper of two credit plans, by totalling each (1.19, 1.20)","u6-promo-vs-loan":"total owed under a deferred-interest promotion, and its difference from a loan (1.23, 1.19)","u7-constant-verify-advanced":"verify a constant slope claim by computing both rates of change (4.5, 2.6)","u7-cr-angle-slope":"angle of elevation of a ramp from its rise and run (4.6, 2.2)","u7-cr-create-scale":"actual area of a rectangle from a scale plan (2.4, 4.17)","u7-create-solve-slope":"evaluate a start-plus-rate amount whose form the stem states (2.4, 4.9)","u7-pitch-implications":"compare two roof pitches and state the implication of the steeper one (4.2, 4.7)","u7-scale-multi-step":"travel time from a map scale distance and an average speed (4.17, 4.16)","u8-cr-baseline-height":"height from two angles of elevation over a measured baseline, base unreachable (2.4, 5.2, 2.3)","u8-cr-two-depressions":"distance between two points sighted from a tower top, on opposite sides (5.2)","u8-equivalent-forms-mc":"equivalent forms of a trigonometric ratio statement (2.6, 2.5)","u8-two-stage-target-mc":"a second distance or line length found through a tower's height (5.2, 2.2)"};

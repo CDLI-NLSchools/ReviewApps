@@ -9,6 +9,60 @@
 // CRMARKS: u7-cr-run-find=3
 // CRMARKS: u7-cr-angle-slope=2
 // CRMARKS: u7-cr-create-scale=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u7-slope-contexts=2
+// CRMARKS: u7-zero-undefined=2
+// CRMARKS: u7-rise-run-intro=2
+// CRMARKS: u7-rate-of-change-intro=2
+// CRMARKS: u7-scale-contexts=2
+// CRMARKS: u7-scale-drawing-read=2
+// CRMARKS: u7-pitch-compare=2
+// CRMARKS: u7-slope-from-ramp=2
+// CRMARKS: u7-constant-slope=2
+// CRMARKS: u7-angle-elevation=2
+// CRMARKS: u7-ramp-safety=2
+// CRMARKS: u7-slope-two-points=2
+// CRMARKS: u7-error-slope=2
+// CRMARKS: u7-equivalent-forms=2
+// CRMARKS: u7-trades-slope=2
+// CRMARKS: u7-scale-actual=2
+// CRMARKS: u7-model-dimensions=2
+// CRMARKS: u7-drawn-length-choice=2
+// CRMARKS: u7-create-solve-slope=3
+// CRMARKS: u7-constant-verify-advanced=3
+// CRMARKS: u7-scale-multi-step=3
+// CRMARKS: u7-pk-express-rate=2
+// CRMARKS: u7-pk-identify-rate=2
+// CRMARKS: u7-pk-similar-check=2
+// CRMARKS: u7-pk-corresponding-sides=2
+// CRMARKS: u7-pk-similar-missing-side=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u7-slope-contexts=a
+// BIMODAL: u7-zero-undefined=a
+// BIMODAL: u7-rise-run-intro=a
+// BIMODAL: u7-rate-of-change-intro=b
+// BIMODAL: u7-scale-contexts=b
+// BIMODAL: u7-scale-drawing-read=a
+// BIMODAL: u7-pitch-compare=b
+// BIMODAL: u7-slope-from-ramp=a
+// BIMODAL: u7-constant-slope=b
+// BIMODAL: u7-angle-elevation=a
+// BIMODAL: u7-ramp-safety=b
+// BIMODAL: u7-slope-two-points=a
+// BIMODAL: u7-error-slope=b
+// BIMODAL: u7-equivalent-forms=a
+// BIMODAL: u7-trades-slope=b
+// BIMODAL: u7-scale-actual=a
+// BIMODAL: u7-model-dimensions=a
+// BIMODAL: u7-drawn-length-choice=a
+// BIMODAL: u7-create-solve-slope=a
+// BIMODAL: u7-constant-verify-advanced=b
+// BIMODAL: u7-scale-multi-step=a
+// BIMODAL: u7-pk-express-rate=a
+// BIMODAL: u7-pk-identify-rate=b
+// BIMODAL: u7-pk-similar-check=b
+// BIMODAL: u7-pk-corresponding-sides=a
+// BIMODAL: u7-pk-similar-missing-side=a
 /* ===== Unit 7 ===== */
 /* Unit 7 Slope and Scale, Math 2202 Review. Helpers prefixed u7. */
 function u7RampFig(rise, run, title){
@@ -489,7 +543,9 @@ E("u7-cr-run-find", 7, ["2.2","4.7"], 2, "gen", function(){
     {riseCm:riseCm,maxSlope:maxSlope});
 }, ["At the limit, use the allowed slope as an equation with the run unknown.", "Set rise over run equal to the allowed ratio and solve for the run, then convert to metres."]);
 
-E("u7-pitch-implications", 7, ["4.2","4.7"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Recognition test: compare the two pitch ratios, the deciding computation, and match the taught implication that follows from the steeper call; the implication text is the unit's set piece.
+// LEVELBASIS: u7-pitch-implications=compare two roof pitches and state the implication of the steeper one (4.2, 4.7)
+E("u7-pitch-implications",7,["4.2","4.7"],2, "gen", function(){
   var steep=pick([[7,12],[8,12],[9,12],[10,12],[11,12],[12,12],[6,10],[9,10]]);
   var gentle=pick([[2,12],[3,12],[4,12],[5,12],[3,10],[4,10]]);
   var ctx=pick(["a house in a snowy part of the province","a cabin that sheds heavy rain","a storage shed","a workshop near the coast","a barn on a farm","a community hall"]);
@@ -504,7 +560,9 @@ E("u7-pitch-implications", 7, ["4.2","4.7"], 3, "gen", function(){
   q.figure=u7RoofFig(steep[0],steep[1],gentle[0],gentle[1]); return q;
 }, ["Turn both pitches into decimal slopes before judging any implication.", "Compute each rise over run, then think about drainage and working safety for the steeper one."]);
 
-E("u7-create-solve-slope", 7, ["2.4","4.9"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. The stem states the model in words (start plus rate times minutes); the student evaluates it once.
+// LEVELBASIS: u7-create-solve-slope=evaluate a start-plus-rate amount whose form the stem states (2.4, 4.9)
+E("u7-create-solve-slope",7,["2.4","4.9"],1, "gen", function(){
   var rate=pick([12,14,15,18,20,24,25,30]);
   var start=pick([100,150,200,250,300,400,500]);
   var t=pick([3,4,5,6,8,10]);
@@ -519,7 +577,9 @@ E("u7-create-solve-slope", 7, ["2.4","4.9"], 3, "gen", function(){
     {rate:rate,start:start,t:t});
 }, ["Build the expression first: starting amount plus rate times time.", "Multiply the rate by the time, then add the starting amount."]);
 
-E("u7-constant-verify-advanced", 7, ["4.5","2.6"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Compute both slopes and compare; the claim's verdict follows from the two taught computations, and the generator deals true and false claims alike.
+// LEVELBASIS: u7-constant-verify-advanced=verify a constant slope claim by computing both rates of change (4.5, 2.6)
+E("u7-constant-verify-advanced",7,["4.5","2.6"],2, "gen", function(){
   var baseRun=pick([3,4,5,6,8,10,12]);
   var baseRise=pick([1,2,3,4]);
   var k=pick([2,3,4]);
@@ -538,7 +598,9 @@ E("u7-constant-verify-advanced", 7, ["4.5","2.6"], 3, "gen", function(){
     {baseRise:baseRise,baseRun:baseRun,r2:r2,run2:run2,same:same?1:0});
 }, ["Reduce both rise over run ratios to decimals and compare them.", "Work out the lower flight slope first, then the upper flight slope."]);
 
-E("u7-scale-multi-step", 7, ["4.17","4.16"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two taught steps chained: scale the map distance, then divide by the average speed.
+// LEVELBASIS: u7-scale-multi-step=travel time from a map scale distance and an average speed (4.17, 4.16)
+E("u7-scale-multi-step",7,["4.17","4.16"],2, "gen", function(){
   var repKm=pick([2,5,10,20,25]);
   var drawn=pick([3,4,5,6,7,8,9,11,13,14]);
   var distKm=drawn*repKm;
@@ -553,7 +615,9 @@ E("u7-scale-multi-step", 7, ["4.17","4.16"], 3, "gen", function(){
     {repKm:repKm,drawn:drawn,speed:speed});
 }, ["Do the scale step first, then the travel step.", "Turn the map measurement into kilometres, then divide by the speed."]);
 
-E("u7-cr-angle-slope", 7, ["4.6","2.2"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The unit's named performance in canonical form: form the rise over run ratio and invert the tangent.
+// LEVELBASIS: u7-cr-angle-slope=angle of elevation of a ramp from its rise and run (4.6, 2.2)
+E("u7-cr-angle-slope",7,["4.6","2.2"],2, "gen", function(){
   var rise=pick([1,2,3,4,5,6,7,8,9,10,12,15]);
   var run=pick([8,10,12,15,20,24,25,30,36,40,48,50,60,80,100]);
   var ang=Math.round(Math.atan(rise/run)*180/Math.PI*10)/10;
@@ -564,7 +628,9 @@ E("u7-cr-angle-slope", 7, ["4.6","2.2"], 3, "gen", function(){
     {rise:rise,run:run});
 }, ["The tangent of the angle of elevation is rise over run.", "Divide rise by run, then use the inverse tangent and round to the nearest degree."]);
 
-E("u7-cr-create-scale", 7, ["2.4","4.17"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Scale both plan lengths and multiply; the same chain as u1-cr-scale-area.
+// LEVELBASIS: u7-cr-create-scale=actual area of a rectangle from a scale plan (2.4, 4.17)
+E("u7-cr-create-scale",7,["2.4","4.17"],2, "gen", function(){
   var rep=pick([4,5,8,10,20,25,40]);
   var drawnW=pick([6,8,10,12,15,16,20]);
   var drawnH=pick([3,4,5,6,8,10]);
