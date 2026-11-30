@@ -1572,9 +1572,9 @@ E("u3-77-full-range",3,["7.7"],2,"gen",function(){
   var qTotKJ=qTotJ/1000;
   var ans=sfR(qTotKJ,3);
   var tol=Math.max(0.02*ans,0.05);
-  return numq("A "+gF(m)+".0 g sample of ice at "+tInit+" °C is heated until it turns completely into steam at 100 °C. Using c(ice) = 2.10 J/(g·°C), ΔHfus = 334 J/g, c(water) = 4.18 J/(g·°C), and ΔHvap = 2.26 × 10³ J/g, calculate the total heat absorbed, in kilojoules.",
+  return numq("A "+gF(m)+" g sample of ice at "+tInit+" °C is heated until it turns completely into steam at 100 °C. Using c(ice) = 2.10 J/(g·°C), ΔHfus = 334 J/g, c(water) = 4.18 J/(g·°C), and ΔHvap = 2.26 × 10³ J/g, calculate the total heat absorbed, in kilojoules.",
     ans,tol,
-    "Break the heating process into four stages:<br>1. Warm ice from "+tInit+" °C to 0 °C: q₁ = ("+gF(m)+".0 g)(2.10 J/(g·°C))("+dTIce+" °C) = "+iF(q1)+" J<br>2. Melt ice at 0 °C: q₂ = ("+gF(m)+".0 g)(334 J/g) = "+iF(q2)+" J<br>3. Warm liquid water from 0 °C to 100 °C: q₃ = ("+gF(m)+".0 g)(4.18 J/(g·°C))(100 °C) = "+iF(q3)+" J<br>4. Vaporize water at 100 °C: q₄ = ("+gF(m)+".0 g)(2.26 × 10³ J/g) = "+iF(q4)+" J<br>Total heat: q = "+iF(q1)+" + "+iF(q2)+" + "+iF(q3)+" + "+iF(q4)+" = "+iF(qTotJ)+" J = "+iF(qTotKJ)+" kJ. Rounded to three significant figures, the total heat absorbed is <b>"+F3(ans)+" kJ</b>.",
+    "Break the heating process into four stages:<br>1. Warm ice from "+tInit+" °C to 0 °C: q₁ = ("+gF(m)+" g)(2.10 J/(g·°C))("+dTIce+" °C) = "+iF(q1)+" J<br>2. Melt ice at 0 °C: q₂ = ("+gF(m)+" g)(334 J/g) = "+iF(q2)+" J<br>3. Warm liquid water from 0 °C to 100 °C: q₃ = ("+gF(m)+" g)(4.18 J/(g·°C))(100 °C) = "+iF(q3)+" J<br>4. Vaporize water at 100 °C: q₄ = ("+gF(m)+" g)(2.26 × 10³ J/g) = "+iF(q4)+" J<br>Total heat: q = "+iF(q1)+" + "+iF(q2)+" + "+iF(q3)+" + "+iF(q4)+" = "+iF(qTotJ)+" J = "+iF(qTotKJ)+" kJ. Rounded to three significant figures, the total heat absorbed is <b>"+F3(ans)+" kJ</b>.",
     {m:m,tInit:tInit,q1:sfR(q1,4),q2:sfR(q2,4),q3:sfR(q3,4),q4:sfR(q4,4),ans:ans});
 });
 
