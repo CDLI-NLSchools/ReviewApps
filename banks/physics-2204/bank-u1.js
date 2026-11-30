@@ -6,6 +6,42 @@
 // CRMARKS: u1-51-vectors-cr=3
 // CRMARKS: u1-52-graph-cr=3
 // CRMARKS: u1-53-meet-cr=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u1-51-distance-vs-disp=2
+// CRMARKS: u1-51-avg-velocity=3
+// CRMARKS: u1-51-convert-speed=2
+// CRMARKS: u1-51-signed-sum-choice=3
+// CRMARKS: u1-51-collinear-combo=4
+// CRMARKS: u1-52-vf-accel=3
+// CRMARKS: u1-52-accel-find=3
+// CRMARKS: u1-52-time-find=3
+// CRMARKS: u1-52-vt-graph-area=3
+// CRMARKS: u1-52-pt-graph=2
+// CRMARKS: u1-52-two-stage=4
+// CRMARKS: u1-52-avgvel-distance=3
+// CRMARKS: u1-53-frame-identify=2
+// CRMARKS: u1-53-relative-concept=2
+// CRMARKS: u1-53-opposite=3
+// CRMARKS: u1-53-boat-speed=3
+// CRMARKS: u1-53-wind-roundtrip=4
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u1-51-distance-vs-disp=b
+// BIMODAL: u1-51-avg-velocity=a
+// BIMODAL: u1-51-convert-speed=a
+// BIMODAL: u1-51-signed-sum-choice=a
+// BIMODAL: u1-51-collinear-combo=a
+// BIMODAL: u1-52-vf-accel=a
+// BIMODAL: u1-52-accel-find=a
+// BIMODAL: u1-52-time-find=a
+// BIMODAL: u1-52-vt-graph-area=a
+// BIMODAL: u1-52-pt-graph=a
+// BIMODAL: u1-52-two-stage=a
+// BIMODAL: u1-52-avgvel-distance=a
+// BIMODAL: u1-53-frame-identify=a
+// BIMODAL: u1-53-relative-concept=a
+// BIMODAL: u1-53-opposite=a
+// BIMODAL: u1-53-boat-speed=a
+// BIMODAL: u1-53-wind-roundtrip=a
 
 /* ---------- PH11.5.1 Vectors for displacement, velocity, acceleration ---------- */
 
@@ -113,7 +149,9 @@ E("u1-51-position-change",1,["PH11.5.1"],2,"gen",function(){
     q.figure=p22PosLine(west,east);return q;
 });
 
-E("u1-51-collinear-combo",1,["PH11.5.1"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The signed sum of three collinear legs, then displacement over time: the two taught steps of 5.1 in sequence, with candidate values in the options.
+// LEVELBASIS: u1-51-collinear-combo=signed sum of collinear legs, then displacement over time; the taught two-step of PH11.5.1
+E("u1-51-collinear-combo",1,["PH11.5.1"],2,"gen",function(){
   var a=ri(30,60),b=ri(10,30),c=ri(20,50),t=pick([12,15,18,20,24,25,30]);
   var eastTotal=a+c,net=eastTotal-b,dist=eastTotal+b;
   var avgv=sfR(net/t,4),avgs=sfR(dist/t,4);
@@ -124,7 +162,9 @@ E("u1-51-collinear-combo",1,["PH11.5.1"],3,"gen",function(){
     q.figure=p22Collinear([{v:a,t:gF(a)+" m east"},{v:-b,t:gF(b)+" m west"},{v:c,t:gF(c)+" m east"}],"east","west");return q;
 });
 
-E("u1-51-graphical-add",1,["PH11.5.1"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The opposed vectors are subtracted and the resultant converted at the stated scale: two cued steps, each named by the situation.
+// LEVELBASIS: u1-51-graphical-add=resultant of opposed vectors by subtraction, then the scale conversion
+E("u1-51-graphical-add",1,["PH11.5.1"],2,"gen",function(){
   var a=ri(55,90),b=ri(20,44);
   var mag=a-b,len=sfR(mag/10,4),bothLen=sfR((a+b)/10,4);
   var q=mcq("On a scale diagram, 1 cm represents 10 m. A vector of "+gF(a)+" m east and a vector of "+gF(b)+" m west are drawn tip to tail. Which statement describes the resultant vector on the diagram?",
@@ -227,7 +267,9 @@ E("u1-52-pt-graph",1,["PH11.5.2"],1,"gen",function(){
     q.figure=p22Plot({series:[{pts:[[0,x1],[t,x2]]}],xt:[[0,"0"],[t,gF(t)]],yt:[[x1,gF(x1)],[x2,gF(x2)]],xmax:t*1.08,ymax:x2*1.15,xl:"time (s)",yl:"position (m)",dots:true});return q;
 });
 
-E("u1-52-stopping-cr",1,["PH11.5.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Reaction distance plus braking distance at mu times g is the section's standard two-stage stopping routine; every step is taught and signposted.
+// LEVELBASIS: u1-52-stopping-cr=the taught two-stage stopping routine: reaction distance plus v squared over 2 mu g
+E("u1-52-stopping-cr",1,["PH11.5.2"],2,"gen",function(){
   var v=pick([12,14,16,18,20,22,25]),tr=pick([0.6,0.8,1,1.2,1.5]),mu=pick([0.3,0.4,0.5,0.6,0.7,0.8]);
   var acc=sfR(mu*9.8,4),dr=sfR(v*tr,4),v2=v*v,den=sfR(2*acc,4),dbP=sfR(v2/den,4),totP=sfR(dr+dbP,4),ans=sfR(totP,3);
   var sol="The stopping distance has two parts. During the reaction time the car keeps its full speed, so the reaction distance is speed times reaction time: "+iF(v)+" × "+iF(tr)+" = "+iF(dr)+" m. For the braking part, the friction gives an acceleration of mu times g: "+iF(mu)+" × "+iF(9.8)+" = "+iF(acc)+" m/s^2. The speed squared is "+iF(v)+" × "+iF(v)+" = "+iF(v2)+" m^2/s^2, and twice the braking acceleration is "+iF(2)+" × "+iF(acc)+" = "+iF(den)+" m/s^2. The braking distance is the speed squared divided by twice the braking acceleration: "+iF(v2)+" / "+iF(den)+" = "+iF(dbP)+" m. Add the two parts: "+iF(dr)+" + "+iF(dbP)+" = "+iF(totP)+" m. The total stopping distance is <b>"+F3(ans)+" m</b>.";
@@ -235,7 +277,9 @@ E("u1-52-stopping-cr",1,["PH11.5.2"],3,"gen",function(){
     ans,Math.max(0.02*Math.abs(ans),0.05),sol,{v:v,tr:tr,mu:mu});
 });
 
-E("u1-52-freefall-cr",1,["PH11.5.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. One application of the timeless velocity equation, final velocity squared equals initial squared plus 2 g h.
+// LEVELBASIS: u1-52-freefall-cr=the timeless velocity equation applied once
+E("u1-52-freefall-cr",1,["PH11.5.2"],2,"gen",function(){
   var vi=pick([4,5,6,8,10]),vfT=pick([22,26,30,34,38]);
   var ctx=pick(["from a coastal cliff","from a harbour crane platform","from a lighthouse gallery","from a bridge over a gorge"]);
   var hRaw=(vfT*vfT-vi*vi)/(2*9.8),h=sfR(hRaw,3);
@@ -256,7 +300,9 @@ E("u1-52-graph-cr",1,["PH11.5.2"],2,"gen",function(){
     q.figure=p22Plot({series:[{pts:[[0,v1],[t1,v1],[t1+t2,v2],[t1+t2+t3,v2]],shade:true}],xt:[[0,"0"],[t1,gF(t1)],[t1+t2,gF(t1+t2)],[t1+t2+t3,gF(t1+t2+t3)]],yt:[[v1,gF(v1)],[v2,gF(v2)]],xmax:(t1+t2+t3)*1.05,ymax:v2*1.18,xl:"time (s)",yl:"velocity (m/s)"});return q;
 });
 
-E("u1-52-stopping-simple",1,["PH11.5.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The same two-stage stopping routine with the deceleration given outright instead of through mu.
+// LEVELBASIS: u1-52-stopping-simple=the taught two-stage stopping routine: reaction distance plus v squared over 2a
+E("u1-52-stopping-simple",1,["PH11.5.2"],2,"gen",function(){
   var v=pick([15,18,21,24,27]),tr=pick([0.5,0.75,1,1.25]),ab=pick([3,4,5,6]);
   var dr=sfR(v*tr,4),v2=v*v,den=sfR(2*ab,4),dbP=sfR(v2/den,4),totP=sfR(dr+dbP,4),ans=sfR(totP,3);
   var sol="Split the stop into the thinking stage and the braking stage, in that order. During the reaction time the snowmobile still travels at full speed: "+iF(v)+" × "+iF(tr)+" = "+iF(dr)+" m. For the braking stage, the speed squared is "+iF(v)+" × "+iF(v)+" = "+iF(v2)+" m^2/s^2, and twice the deceleration is "+iF(2)+" × "+iF(ab)+" = "+iF(den)+" m/s^2. The braking distance is the speed squared divided by twice the deceleration: "+iF(v2)+" / "+iF(den)+" = "+iF(dbP)+" m. Add the stages: "+iF(dr)+" + "+iF(dbP)+" = "+iF(totP)+" m. The total stopping distance is <b>"+F3(ans)+" m</b>.";
@@ -264,7 +310,9 @@ E("u1-52-stopping-simple",1,["PH11.5.2"],3,"gen",function(){
     ans,Math.max(0.02*Math.abs(ans),0.05),sol,{v:v,tr:tr,ab:ab});
 });
 
-E("u1-52-two-stage",1,["PH11.5.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Accelerate, then coast: the distance is the sum of the two stage distances, each found by the stage's own taught formula.
+// LEVELBASIS: u1-52-two-stage=two-stage motion, the two stage distances added
+E("u1-52-two-stage",1,["PH11.5.2"],2,"gen",function(){
   var acc=pick([1.5,2,2.5,3,3.5,4]),t1=ri(3,6),t2=pick([4,5,6,7,8]);
   var v=acc*t1,prod=v*t1,d1=sfR(0.5*prod,4),d2=v*t2,tot=sfR(d1+d2,4);
   return mcq("A curling rink shuttle starts from rest and accelerates steadily at "+gF(acc)+" m/s^2 for "+gF(t1)+" s, then continues at the speed it reached for a further "+gF(t2)+" s. What is the total distance it travels?",
@@ -390,7 +438,9 @@ E("u1-53-relative-cr",1,["PH11.5.3"],2,"gen",function(){
     q.figure=p22VecLanes([{v:vb,east:true,t:"downstream leg, boat: "+gF(vb)+" km/h"},{v:vc,east:true,t:"downstream leg, current: "+gF(vc)+" km/h"},{v:vb,east:false,t:"upstream leg, boat: "+gF(vb)+" km/h"},{v:vc,east:true,t:"upstream leg, current: "+gF(vc)+" km/h"}]);return q;
 });
 
-E("u1-53-pass-separation",1,["PH11.5.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The closing speed gives the meeting time and the same speed gives the separation after passing; the stem states the cars pass and keep going, so the one twist is handed over in the wording.
+// LEVELBASIS: u1-53-pass-separation=relative speed for the meeting time, then separation after passing
+E("u1-53-pass-separation",1,["PH11.5.3"],2,"gen",function(){
   var v1=ri(8,14),v2=ri(8,14),tMeet=ri(5,12),extra=ri(3,10);
   var closing=v1+v2,sep0=closing*tMeet,total=tMeet+extra,sep=closing*extra,ans=sfR(sep,3);
   var sol="First find when the cars meet. Moving toward each other, they close the gap at "+iF(v1)+" + "+iF(v2)+" = "+iF(closing)+" m/s, so the meeting time is "+iF(sep0)+" / "+iF(closing)+" = "+iF(tMeet)+" s. The clock time asked about is later than that: "+iF(total)+" - "+iF(tMeet)+" = "+iF(extra)+" s after they pass each other. After passing, the same closing speed becomes a separating speed, so the separation then is "+iF(closing)+" × "+iF(extra)+" = "+iF(sep)+" m. The separation is <b>"+F3(ans)+" m</b>.";
@@ -399,7 +449,9 @@ E("u1-53-pass-separation",1,["PH11.5.3"],3,"gen",function(){
     q.figure=p22VecLanes([{v:v1,east:true,t:"car 1: "+gF(v1)+" m/s, starting separation "+gF(sep0)+" m"},{v:v2,east:false,t:"car 2: "+gF(v2)+" m/s, toward car 1"}]);return q;
 });
 
-E("u1-53-wind-roundtrip",1,["PH11.5.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Each leg is timed at its own ground speed and the times are added: the taught round-trip routine, run the same way on every deal.
+// LEVELBASIS: u1-53-wind-roundtrip=leg times at the two ground speeds, added
+E("u1-53-wind-roundtrip",1,["PH11.5.3"],2,"gen",function(){
   var va=ri(52,68),w=ri(6,14),D=ri(220,380);
   var go=va+w,gb=va-w,toP=sfR(D/go,4),tbP=sfR(D/gb,4),totP=sfR(toP+tbP,4),ans=sfR(totP,3);
   var bothTail=sfR(2*toP,4),oneWay=sfR(toP+sfR(D/va,4),4),bothHead=sfR(2*tbP,4);
@@ -409,3 +461,16 @@ E("u1-53-wind-roundtrip",1,["PH11.5.3"],3,"gen",function(){
     "The wind changes the ground speed on each leg, so the legs must be timed separately. Outbound, with the tailwind: "+iF(va)+" + "+iF(w)+" = "+iF(go)+" km/h, and the time is "+iF(D)+" / "+iF(go)+" = "+iF(toP)+" h. Returning, against the headwind: "+iF(va)+" - "+iF(w)+" = "+iF(gb)+" km/h, and the time is "+iF(D)+" / "+iF(gb)+" = "+iF(tbP)+" h. Add the leg times: "+iF(toP)+" + "+iF(tbP)+" = "+iF(totP)+" h. The total flight time is <b>"+F3(ans)+" hours</b>. The wind does not cancel out, because the plane spends longer in the headwind leg than in the tailwind leg.",{va:va,w:w,D:D});
     q.figure=p22VecLanes([{v:va,east:true,t:"way out, plane: "+gF(va)+" km/h"},{v:w,east:true,t:"way out, wind (tailwind): "+gF(w)+" km/h"},{v:va,east:false,t:"way back, plane: "+gF(va)+" km/h"},{v:w,east:true,t:"way back, wind (headwind): "+gF(w)+" km/h"}]);return q;
 });
+
+/* Prior knowledge flags (Nov 13, 2026): the entries named
+   below assess a Science 1206 bridging skill (unit conversion, this course's own bridging code B.3), and nothing on this
+   course's indicator list (Jason's assessed-target standard;
+   see the prior knowledge audit and its re-test). The pkFlag
+   property is set here in the bank module the way the enrich
+   flags are set in Math 2201's bank-u7.js; assembly carries
+   it into banks/physics-2204.js verbatim, and the shell's isPK
+   reads it alongside PK-coded indicators. Flagged entries
+   stay in practice pools by default and leave them only
+   when a teacher turns prior knowledge off in Advanced
+   tools. */
+BANK.forEach(function(e){if(["u1-51-convert-speed"].indexOf(e.id)>=0)e.pkFlag=true;});

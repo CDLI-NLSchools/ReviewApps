@@ -11,6 +11,76 @@
 // CRMARKS: u3-79-spring-launch-cr=3
 // CRMARKS: u3-710-period-cr=2
 // CRMARKS: u3-715-defect-energy-cr=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u3-71-work-angle=3
+// CRMARKS: u3-71-total-work=4
+// CRMARKS: u3-72-reference-level=2
+// CRMARKS: u3-72-eg-mcq=3
+// CRMARKS: u3-72-change-effect=4
+// CRMARKS: u3-73-net-work-mcq=3
+// CRMARKS: u3-73-sign-of-work=2
+// CRMARKS: u3-74-mechanical-concept=2
+// CRMARKS: u3-74-zero-point-shift=4
+// CRMARKS: u3-75-slide-speed=4
+// CRMARKS: u3-76-energy-account=4
+// CRMARKS: u3-77-electrical-mcq=3
+// CRMARKS: u3-77-compare-devices=4
+// CRMARKS: u3-78-time-work=3
+// CRMARKS: u3-78-rank-power=4
+// CRMARKS: u3-79-graph-k=3
+// CRMARKS: u3-79-spring-mcq=3
+// CRMARKS: u3-710-direction=2
+// CRMARKS: u3-710-accel-judgement=4
+// CRMARKS: u3-712-classify-mcq=4
+// CRMARKS: u3-712-elastic-check=3
+// CRMARKS: u3-712-best-method=4
+// CRMARKS: u3-713-alpha-properties=2
+// CRMARKS: u3-713-beta-gamma=2
+// CRMARKS: u3-713-alpha-decay=3
+// CRMARKS: u3-713-beta-decay=3
+// CRMARKS: u3-713-radiation-match=3
+// CRMARKS: u3-714-half-life-graph=3
+// CRMARKS: u3-715-mass-change-mcq=3
+// CRMARKS: u3-715-claim-judge=4
+// CRMARKS: u3-716-fission=2
+// CRMARKS: u3-716-fusion=3
+// CRMARKS: u3-716-chain-reaction=3
+// CRMARKS: u3-716-per-nucleon=4
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u3-71-work-angle=a
+// BIMODAL: u3-71-total-work=a
+// BIMODAL: u3-72-reference-level=b
+// BIMODAL: u3-72-eg-mcq=a
+// BIMODAL: u3-72-change-effect=a
+// BIMODAL: u3-73-net-work-mcq=a
+// BIMODAL: u3-73-sign-of-work=a
+// BIMODAL: u3-74-mechanical-concept=b
+// BIMODAL: u3-74-zero-point-shift=b
+// BIMODAL: u3-75-slide-speed=a
+// BIMODAL: u3-76-energy-account=a
+// BIMODAL: u3-77-electrical-mcq=a
+// BIMODAL: u3-77-compare-devices=b
+// BIMODAL: u3-78-time-work=a
+// BIMODAL: u3-78-rank-power=a
+// BIMODAL: u3-79-graph-k=a
+// BIMODAL: u3-79-spring-mcq=a
+// BIMODAL: u3-710-direction=b
+// BIMODAL: u3-710-accel-judgement=a
+// BIMODAL: u3-712-classify-mcq=b
+// BIMODAL: u3-712-elastic-check=b
+// BIMODAL: u3-712-best-method=b
+// BIMODAL: u3-713-alpha-properties=b
+// BIMODAL: u3-713-beta-gamma=b
+// BIMODAL: u3-713-alpha-decay=a
+// BIMODAL: u3-713-beta-decay=a
+// BIMODAL: u3-713-radiation-match=b
+// BIMODAL: u3-714-half-life-graph=a
+// BIMODAL: u3-715-mass-change-mcq=a
+// BIMODAL: u3-715-claim-judge=b
+// BIMODAL: u3-716-fission=b
+// BIMODAL: u3-716-fusion=b
+// BIMODAL: u3-716-chain-reaction=b
+// BIMODAL: u3-716-per-nucleon=b
 // Physics 2204 Unit 3 Work and Energy question bank
 // Constants used as literals: g = 9.8 m/s^2, c = 3.00 x 10^8 m/s.
 // (The shared constants PHYS_G and PHYS_C are defined only in the built
@@ -78,7 +148,9 @@ E("u3-71-work-lift",3,["PH11.7.1"],2,"gen",function(){
   "At a constant velocity the lifting force equals the weight. The weight is "+gF(m)+" kg × 9.8 m/s^2 = "+iF(w)+" N. Then "+iF(w)+" N × "+gF(h)+" m = "+F3(W)+" J. The lifting force does "+F3(W)+" J of work.",{m:m,h:h});
 });
 
-E("u3-71-total-work",3,["PH11.7.1"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The work of the push and the work of friction, added with their signs: two taught computations and a signed sum.
+// LEVELBASIS: u3-71-total-work=work of the push and of friction, added with signs
+E("u3-71-total-work",3,["PH11.7.1"],2,"gen",function(){
   var f=sfR(rf(10,25),3),F=sfR(f+rf(35,70),3),d=sfR(rf(3,10),3);
   var Wapp=sfR(F*d,3),Wfric=sfR(f*d,3),Wtot=sfR(Wapp-Wfric,3);
   return mcq("A crate is pushed across a floor with a horizontal force of "+gF(F)+" N. Kinetic friction of "+gF(f)+" N opposes the motion. The crate moves "+gF(d)+" m. What is the total work done on the crate?",
@@ -183,7 +255,9 @@ E("u3-72-eg-mcq",3,["PH11.7.2"],2,"gen",function(){
 // LEVEL: 3 - Analysis of how kinetic energy scales nonlinearly when mass and speed are varied together.
 // VARIANTS: four distinct (mass multiplier, speed multiplier) pairs chosen without replacement from eight scaling cases
 // LENGTHS: key=44, distractors=46,45,45
-E("u3-72-change-effect",3,["PH11.7.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. One proportional relationship, kinetic energy scaling as mass times speed squared, evaluated across the candidate changes; the mass and speed dealt in the stem never enter the answer.
+// LEVELBASIS: u3-72-change-effect=proportional reasoning on Ek = one half m v squared across candidate changes
+E("u3-72-change-effect",3,["PH11.7.2"],2,"gen",function(){
   var pool=[
     {mm:2,vm:1,txt:"Double the mass and keep the speed the same"},
     {mm:1,vm:2,txt:"Keep the mass the same and double the speed"},
@@ -262,7 +336,9 @@ E("u3-73-net-work-mcq",3,["PH11.7.3"],2,"gen",function(){
     "The work-energy theorem says net work equals the change in kinetic energy. Half the mass is 0.500 × "+gF(m)+" kg = "+iF(hm)+" kg. The initial kinetic energy is "+iF(hm)+" kg × "+iF(v2i)+" m^2/s^2 = "+F3(eki)+" J and the final kinetic energy is "+iF(hm)+" kg × "+iF(v2f)+" m^2/s^2 = "+F3(ekf)+" J. The change is "+F3(ekf)+" J - "+F3(eki)+" J = "+F3(W)+" J. The negative value means the net force does negative work as the object slows.",{m:m,vi:vi,vf:vf});
 });
 
-E("u3-73-friction-stop",3,["PH11.7.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The work done by friction is the whole change in kinetic energy under the work-energy theorem; the sliding distance dealt in the stem is never used.
+// LEVELBASIS: u3-73-friction-stop=the work-energy theorem with final kinetic energy zero
+E("u3-73-friction-stop",3,["PH11.7.3"],2,"gen",function(){
   var m=sfR(rf(2,10),3),vi=sfR(rf(3,12),3),d=sfR(rf(4,20),3);
   var v2i=sfR(vi*vi,4),hm=sfR(0.5*m,4),eki=sfR(hm*v2i,3),W=sfR(-eki,3);
   var ctx=pick(["A sled","A hockey puck","A storage bin","A wheeled cooler"]);
@@ -389,7 +465,9 @@ E("u3-74-find-ek",3,["PH11.7.4"],2,"gen",function(){
   q.figure=p22Bars([{t:"mechanical",v:em,vl:F3(em)+" J"},{t:"gravitational",v:eg,vl:F3(eg)+" J"}]);return q;
 });
 
-E("u3-74-find-height",3,["PH11.7.4"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Kinetic energy computed, subtracted from the stated mechanical energy, and the remainder divided by the weight: the energy account of 7.4 run in its taught order.
+// LEVELBASIS: u3-74-find-height=mechanical energy minus kinetic energy, over the weight
+E("u3-74-find-height",3,["PH11.7.4"],2,"gen",function(){
   var m=sfR(rf(2,6),3),v=sfR(rf(2,6),3),em=sfR(rf(150,400),3);
   var v2=sfR(v*v,4),hm=sfR(0.5*m,4),ek=sfR(hm*v2,3);
   var eg=sfR(em-ek,3),w=sfR(m*9.8,4),h=sfR(eg/w,3);
@@ -417,7 +495,9 @@ E("u3-74-total-from-motion",3,["PH11.7.4"],2,"gen",function(){
 // LEVEL: 3 - Analysis of how shifting the gravitational reference level changes potential energy and total mechanical energy while leaving kinetic energy unchanged.
 // VARIANTS: raising the reference level by a dealt vertical shift (100% of draws, parameterized over mass and shift)
 // LENGTHS: key=71, distractors=69,64,71
-E("u3-74-zero-point-shift",3,["PH11.7.4"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. One multiplication, m g times the shift, plus the taught point that kinetic energy does not move when the reference level moves.
+// LEVELBASIS: u3-74-zero-point-shift=m g times the reference shift, with kinetic energy unchanged
+E("u3-74-zero-point-shift",3,["PH11.7.4"],2,"gen",function(){
   var dir="decrease";
   var m=sfR(rf(1,20),3);
   var dh=sfR(rf(0.3,2),3);
@@ -434,7 +514,9 @@ E("u3-74-zero-point-shift",3,["PH11.7.4"],3,"gen",function(){
 });
 /* ---------- 7.5 Kinematics and dynamics using mechanical energy ---------- */
 
-E("u3-75-energy-cr",3,["PH11.7.5"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Conservation of mechanical energy between two heights, giving the speed from the drop or the drop from the speed: the named performance of 7.5.
+// LEVELBASIS: u3-75-energy-cr=conservation of mechanical energy between two heights
+E("u3-75-energy-cr",3,["PH11.7.5"],2,"gen",function(){
   var branch=pick(["lower","needed"]);
   if(branch==="lower"){
     var h1=sfR(rf(6,14),3),h2=sfR(rf(1,Math.max(2,h1-4)),3);
@@ -464,7 +546,9 @@ E("u3-75-height-for-speed",3,["PH11.7.5"],2,"gen",function(){
   "At the bottom all the starting gravitational potential energy has become kinetic energy, so the height is the speed squared divided by 19.6 m/s^2. The speed squared is "+gF(v)+" m/s × "+gF(v)+" m/s = "+iF(v2)+" m^2/s^2. Then "+iF(v2)+" m^2/s^2 / 19.6 m/s^2 = "+F3(h)+" m. It was released from "+F3(h)+" m.",{v:v});
 });
 
-E("u3-75-slide-speed",3,["PH11.7.5"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. v equals the square root of 2 g h with the mass cancelling: the standard frictionless-slide exercise of 7.5.
+// LEVELBASIS: u3-75-slide-speed=v = square root of 2 g h, mass cancelling
+E("u3-75-slide-speed",3,["PH11.7.5"],2,"gen",function(){
   var m=sfR(rf(5,40),3),h=sfR(rf(2,8),3),v2=sfR(19.6*h,4),v=sfR(Math.sqrt(v2),3);
   var q=mcq("A "+gF(m)+" kg sled starts from rest at the top of a frictionless slope "+gF(h)+" m above the bottom, taken as the reference level. What is the speed of the sled at the bottom?",
     F3(v)+" m/s",
@@ -473,7 +557,9 @@ E("u3-75-slide-speed",3,["PH11.7.5"],3,"gen",function(){
     q.figure=p22Incline(gF(h)+" m");return q;
 });
 
-E("u3-75-pendulum",3,["PH11.7.5"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The same conversion at the bottom of a pendulum swing: potential energy at the release height becomes kinetic energy at the lowest point.
+// LEVELBASIS: u3-75-pendulum=v = square root of 2 g h at the lowest point
+E("u3-75-pendulum",3,["PH11.7.5"],2,"gen",function(){
   var m=sfR(rf(1,5),3),dh=sfR(rf(1,5),3),v2=sfR(19.6*dh,4),v=sfR(Math.sqrt(v2),3);
   var q=numq("A pendulum bob of mass "+gF(m)+" kg is released from rest at a point "+gF(dh)+" m above its lowest position. The lowest position is taken as the reference level. What is the speed of the bob as it passes the lowest position? Give your answer in m/s.",v,Math.max(0.02*Math.abs(v),1e-9),
   "As the bob swings down, gravitational potential energy becomes kinetic energy and the mass cancels. The speed squared is 19.6 m/s^2 × "+gF(dh)+" m = "+iF(v2)+" m^2/s^2. The speed is the square root of "+iF(v2)+" m^2/s^2, which is "+F3(v)+" m/s.",{m:m,dh:dh});
@@ -559,7 +645,9 @@ E("u3-76-systems",3,["PH11.7.6"],1,"var",varset([
   }
 ]));
 
-E("u3-76-final-speed-heat",3,["PH11.7.6"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Total energy at the top, less the stated heat, converted back to a speed: the taught energy account of 7.6, every quantity given.
+// LEVELBASIS: u3-76-final-speed-heat=the energy account with a stated heat loss, solved for the final speed
+E("u3-76-final-speed-heat",3,["PH11.7.6"],2,"gen",function(){
   var m=sfR(rf(2,5),3),vi=sfR(rf(2,4),3),h=sfR(rf(2,5),3),Q=sfR(rf(20,80),3);
   var w=sfR(m*9.8,4),eg=sfR(w*h,3);
   var hm=sfR(0.5*m,4),v2i=sfR(vi*vi,4),eki=sfR(hm*v2i,3);
@@ -569,7 +657,9 @@ E("u3-76-final-speed-heat",3,["PH11.7.6"],3,"gen",function(){
   q.figure=p22Ramp({h:h,hLabel:gF(h)+" m",ref:true});return q;
 });
 
-E("u3-76-energy-account",3,["PH11.7.6"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 1. One subtraction of two numbers the stem hands over: total mechanical energy at the top minus kinetic energy at the bottom.
+// LEVELBASIS: u3-76-energy-account=one subtraction: total mechanical energy minus final kinetic energy
+E("u3-76-energy-account",3,["PH11.7.6"],1,"gen",function(){
   var ef=sfR(rf(90,200),3),Q0=sfR(rf(30,70),3),ei=sfR(ef+Q0,3),Q=sfR(ei-ef,3);
   var ctx=pick(["A block slides down a slope and friction acts.","A sled comes down a hill and friction acts.","A cart rolls down a ramp and friction acts."]);
   var q=mcq(ctx+" The total mechanical energy at the top is "+gF(ei)+" J and the kinetic energy at the bottom is "+gF(ef)+" J. How much heat was produced by friction?",
@@ -652,7 +742,9 @@ E("u3-77-efficiency-cr",3,["PH11.7.7"],2,"gen",function(){
 // LEVEL: 3 - Comparative quantitative analysis of two devices' efficiencies, resisting the larger-useful-output trap.
 // VARIANTS: Device A more efficient (50%) vs Device B more efficient (50%)
 // LENGTHS: key=55, distractors=55,55,58
-E("u3-77-compare-devices",3,["PH11.7.7"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Percent efficiency computed for each device and the difference taken: the named performance of 7.7, run twice.
+// LEVELBASIS: u3-77-compare-devices=percent efficiency for two devices, then the difference
+E("u3-77-compare-devices",3,["PH11.7.7"],2,"gen",function(){
   var winner=pick(["A","B"]);
   var ctx=pick(["motors","heaters","lamps"]);
   var labelA=ctx==="motors"?"Motor A":(ctx==="heaters"?"Heater A":"Lamp A");
@@ -739,7 +831,9 @@ E("u3-78-time-work",3,["PH11.7.8"],2,"gen",function(){
 // LEVEL: 3 - Multi-case quantitative comparison ranking power across three machines while resisting the largest-work trap.
 // VARIANTS: Machine A highest power (33%), Machine B highest power (33%), Machine C highest power (33%)
 // LENGTHS: key=37, distractors=37,37,43
-E("u3-78-rank-power",3,["PH11.7.8"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Average power is work over time, computed for three devices and the largest picked: the named performance of 7.8, run three times.
+// LEVELBASIS: u3-78-rank-power=average power computed for three devices and compared
+E("u3-78-rank-power",3,["PH11.7.8"],2,"gen",function(){
   var winIdx=ri(0,2);
   var ctx=pick(["motors","pumps","winches"]);
   var names=ctx==="motors"?["Motor A","Motor B","Motor C"]:(ctx==="pumps"?["Pump A","Pump B","Pump C"]:["Winch A","Winch B","Winch C"]);
@@ -953,7 +1047,9 @@ E("u3-710-greatest-accel",3,["PH11.7.10"],1,"var",varset([
   }
 ]));
 
-E("u3-710-accel-judgement",3,["PH11.7.10"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Despite its name the item is a computation, a equals (k/m) x, with the restoring direction attached; the options are candidate values.
+// LEVELBASIS: u3-710-accel-judgement=a = (k/m) x with the direction toward equilibrium
+E("u3-710-accel-judgement",3,["PH11.7.10"],2,"gen",function(){
   var k=sfR(rf(15,60),3),m=sfR(rf(1.5,4),3),x=sfR(rf(0.06,0.22),3);
   var km=sfR(k/m,4),a=sfR(km*x,3);
   var q=mcq("A "+gF(m)+" kg mass on a horizontal spring with spring constant "+gF(k)+" N/m is held "+gF(x)+" m to the right of equilibrium. What is its acceleration when it is released from rest there?",
@@ -1018,7 +1114,9 @@ E("u3-710-motion-describe",3,["PH11.7.10"],2,"var",varset([
 ]));
 /* ---------- 7.11 Energies in simple harmonic motion ---------- */
 
-E("u3-711-shm-energy-cr",3,["PH11.7.11"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Total energy at the amplitude less the elastic potential energy at the displacement: the two taught steps of the SHM energy account.
+// LEVELBASIS: u3-711-shm-energy-cr=total energy at the amplitude less elastic potential energy at the displacement
+E("u3-711-shm-energy-cr",3,["PH11.7.11"],2,"gen",function(){
   var branch=pick(["table","track"]);
   var k=sfR(rf(20,120),3),A=sfR(rf(0.12,0.30),3),x=sfR(A*rf(0.3,0.7),3);
   var halfk=sfR(0.5*k,4),A2=sfR(A*A,4),x2=sfR(x*x,4);
@@ -1045,7 +1143,9 @@ E("u3-711-total-energy",3,["PH11.7.11"],2,"gen",function(){
   q.figure=p22Spring("amplitude "+gF(A)+" m",null);return q;
 });
 
-E("u3-711-speed-at-x",3,["PH11.7.11"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The same SHM energy account carried one step further, from the kinetic energy to the speed.
+// LEVELBASIS: u3-711-speed-at-x=the SHM energy account, then v from the kinetic energy
+E("u3-711-speed-at-x",3,["PH11.7.11"],2,"gen",function(){
   var m=sfR(rf(0.5,3),3),k=sfR(rf(20,100),3),A=sfR(rf(0.15,0.35),3),x=sfR(A*rf(0.3,0.6),3);
   var halfk=sfR(0.5*k,4),A2=sfR(A*A,4),x2=sfR(x*x,4);
   var etot=sfR(halfk*A2,3),es=sfR(halfk*x2,3),ke=sfR(etot-es,3);
@@ -1055,7 +1155,9 @@ E("u3-711-speed-at-x",3,["PH11.7.11"],3,"gen",function(){
   q.figure=p22Spring("displacement "+gF(x)+" m",null);return q;
 });
 
-E("u3-711-speed-equilibrium",3,["PH11.7.11"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. All of the amplitude energy is kinetic at equilibrium: one half k A squared set equal to one half m v squared.
+// LEVELBASIS: u3-711-speed-equilibrium=one half k A squared set equal to one half m v squared
+E("u3-711-speed-equilibrium",3,["PH11.7.11"],2,"gen",function(){
   var m=sfR(rf(0.5,3),3),k=sfR(rf(20,100),3),A=sfR(rf(0.10,0.35),3);
   var halfk=sfR(0.5*k,4),A2=sfR(A*A,4),etot=sfR(halfk*A2,3);
   var twoE=sfR(2*etot,4),v2=sfR(twoE/m,4),v=sfR(Math.sqrt(v2),3);
@@ -1093,7 +1195,9 @@ E("u3-712-classify-cr",3,["PH11.7.12"],2,"gen",function(){
   "Momentum is conserved in the collision, so first find the common final speed. The momenta before are "+gF(m1)+" kg × "+gF(v1)+" m/s = "+iF(p1)+" kg m/s and "+gF(m2)+" kg × "+gF(v2)+" m/s = "+iF(p2)+" kg m/s. The total momentum is "+iF(p1)+" kg m/s + "+iF(p2)+" kg m/s = "+iF(ptot)+" kg m/s. The combined mass is "+gF(M)+" kg, so the final speed is "+iF(ptot)+" kg m/s / "+gF(M)+" kg = "+iF(vf)+" m/s. Now the kinetic energies. Half the first mass is 0.500 × "+gF(m1)+" kg = "+iF(hm1)+" kg and its speed squared is "+iF(v1sq)+" m^2/s^2, giving "+iF(hm1)+" kg × "+iF(v1sq)+" m^2/s^2 = "+F3(ke1)+" J. Half the second mass is 0.500 × "+gF(m2)+" kg = "+iF(hm2)+" kg and its speed squared is "+iF(v2sq)+" m^2/s^2, giving "+iF(hm2)+" kg × "+iF(v2sq)+" m^2/s^2 = "+F3(ke2)+" J. The kinetic energy before is "+F3(ke1)+" J + "+F3(ke2)+" J = "+F3(kei)+" J. Half the combined mass is 0.500 × "+gF(M)+" kg = "+iF(hmT)+" kg and the final speed squared is "+iF(vf)+" m/s × "+iF(vf)+" m/s = "+iF(vfsq)+" m^2/s^2, giving a final kinetic energy of "+iF(hmT)+" kg × "+iF(vfsq)+" m^2/s^2 = "+F3(kef)+" J. The kinetic energy lost is "+F3(kei)+" J - "+F3(kef)+" J = "+F3(lost)+" J. Because the carts stick together and kinetic energy is lost, the collision is inelastic: momentum is conserved, kinetic energy is not.",{m1:m1,v1:v1,m2:m2,v2:v2});
 });
 
-E("u3-712-classify-mcq",3,["PH11.7.12"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Kinetic energy is computed before and after and compared, the taught classification routine of 7.12; in the sticking variants the stem itself names the outcome.
+// LEVELBASIS: u3-712-classify-mcq=kinetic energy before and after compared; momentum conserved either way
+E("u3-712-classify-mcq",3,["PH11.7.12"],2,"gen",function(){
   var kind=pick(["elastic","inelastic"]);
   if(kind==="elastic"){
     var m=sfR(rf(1,4),3),v1=sfR(rf(4,8),3),v2=sfR(rf(1,3),3);
@@ -1237,7 +1341,9 @@ E("u3-712-elastic-check",3,["PH11.7.12"],2,"gen",function(){
 // LEVEL: 3 - Analysis of multi-stage collision-and-motion problems to assign the valid conservation law to each stage.
 // VARIANTS: three two-stage scenarios (hit-and-stick then rough slide; explosion then vertical rise; elastic bounce then ramp climb) at equal mix
 // LENGTHS: key=71, distractors=71,69,68
-E("u3-712-best-method",3,["PH11.7.12"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The three scenarios are the section's canonical two-stage archetypes (stick then slide, elastic then climb, explode then rise) and the law pairing for each stage is the taught decision table for exactly those archetypes: the recognition test.
+// LEVELBASIS: u3-712-best-method=recognition of the taught law pairing for the canonical two-stage archetypes
+E("u3-712-best-method",3,["PH11.7.12"],2,"var",varset([
   function(){
     var key="Stage 1: conservation of momentum; Stage 2: work-energy with friction";
     var ds=[
@@ -1548,7 +1654,9 @@ E("u3-715-mass-change-mcq",3,["PH11.7.15"],2,"gen",function(){
     "Rearrange Einstein's relation: m = E / c^2. Dividing the energy by the speed of light squared, 9.00 × 10¹⁶ m^2/s^2, gives a mass loss of "+F3(m)+" kg. Note the divisor is c squared, not c.",{coeff:coeff});
 });
 
-E("u3-715-claim-judge",3,["PH11.7.15"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. E = m c squared computed once and compared with the claimed value; the only trap is the exponent, and the verdict follows the single computation.
+// LEVELBASIS: u3-715-claim-judge=one application of E = m c squared, compared with the claimed value
+E("u3-715-claim-judge",3,["PH11.7.15"],2,"gen",function(){
   var coeff=sfR(rf(1,5),3),E=sfR(coeff*1e-6*9.00e16,3),casePick=pick(["correct","low","high"]);
   var claimStr="",correct="",distr=[];
   if(casePick==="correct"){
@@ -1590,7 +1698,9 @@ E("u3-715-defect-energy-cr",3,["PH11.7.15"],2,"gen",function(){
 });
 // LEVEL: 3 - Multi-step transfer chaining radiated power over converted time intervals into mass-energy equivalence for a star.
 // LENGTHS: key=11
-E("u3-715-sun-rate",3,["PH11.7.15"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Energy from power times time, then mass from E = m c squared: the taught chain of 7.15 in sequence.
+// LEVELBASIS: u3-715-sun-rate=energy from power and time, then mass from E = m c squared
+E("u3-715-sun-rate",3,["PH11.7.15"],2,"gen",function(){
   var isSun=(Math.random()<0.5);
   var P=isSun?3.85e26:sfR(rf(1,500)*1e24,3);
   var tUnit=pick(["hours","days"]);
@@ -1713,7 +1823,9 @@ E("u3-716-compare",3,["PH11.7.16"],2,"var",varset([
   }
 ]));
 
-E("u3-716-energy-compare",3,["PH11.7.16"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 1. One division of the two totals the stem hands over, with the larger of the two readable from the exponents.
+// LEVELBASIS: u3-716-energy-compare=one division comparing two stated totals
+E("u3-716-energy-compare",3,["PH11.7.16"],1,"gen",function(){
   var ratio=pick([2,2.5,3,4,5]),smallCoeff=sfR(rf(1,4),3),bigCoeff=sfR(ratio*smallCoeff,3);
   var bigIsFission=pick([true,false]);
   var bigE=bigCoeff*1e12,smallE=smallCoeff*1e12,rat=sfR(bigE/smallE,3);
@@ -1785,7 +1897,9 @@ E("u3-716-chain-reaction",3,["PH11.7.16"],2,"var",varset([
 // LEVEL: 3 - Quantitative comparison normalizing reaction energy release per participating nucleon to contrast fission and fusion.
 // VARIANTS: fusion releasing more energy per nucleon than fission across dealt physical-scale mass defects (100% of draws)
 // LENGTHS: key=89, distractors=90,89,84
-E("u3-716-per-nucleon",3,["PH11.7.16"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. E = delta m c squared for each process, divided by its nucleon count, and the two compared: the taught chain run twice, under 7.16's own compare-and-contrast wording.
+// LEVELBASIS: u3-716-per-nucleon=mass-energy per event over nucleon count, for both processes
+E("u3-716-per-nucleon",3,["PH11.7.16"],2,"gen",function(){
   var nFiss=236;
   var nFus=5;
   var dmFiss,dmFus,eFiss,eFus,perFiss,perFus,tries=0;

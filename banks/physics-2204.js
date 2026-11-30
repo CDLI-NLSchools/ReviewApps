@@ -620,7 +620,9 @@ E("u1-51-position-change",1,["PH11.5.1"],2,"gen",function(){
     q.figure=p22PosLine(west,east);return q;
 });
 
-E("u1-51-collinear-combo",1,["PH11.5.1"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The signed sum of three collinear legs, then displacement over time: the two taught steps of 5.1 in sequence, with candidate values in the options.
+// LEVELBASIS: u1-51-collinear-combo=signed sum of collinear legs, then displacement over time; the taught two-step of PH11.5.1
+E("u1-51-collinear-combo",1,["PH11.5.1"],2,"gen",function(){
   var a=ri(30,60),b=ri(10,30),c=ri(20,50),t=pick([12,15,18,20,24,25,30]);
   var eastTotal=a+c,net=eastTotal-b,dist=eastTotal+b;
   var avgv=sfR(net/t,4),avgs=sfR(dist/t,4);
@@ -631,7 +633,9 @@ E("u1-51-collinear-combo",1,["PH11.5.1"],3,"gen",function(){
     q.figure=p22Collinear([{v:a,t:gF(a)+" m east"},{v:-b,t:gF(b)+" m west"},{v:c,t:gF(c)+" m east"}],"east","west");return q;
 });
 
-E("u1-51-graphical-add",1,["PH11.5.1"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The opposed vectors are subtracted and the resultant converted at the stated scale: two cued steps, each named by the situation.
+// LEVELBASIS: u1-51-graphical-add=resultant of opposed vectors by subtraction, then the scale conversion
+E("u1-51-graphical-add",1,["PH11.5.1"],2,"gen",function(){
   var a=ri(55,90),b=ri(20,44);
   var mag=a-b,len=sfR(mag/10,4),bothLen=sfR((a+b)/10,4);
   var q=mcq("On a scale diagram, 1 cm represents 10 m. A vector of "+gF(a)+" m east and a vector of "+gF(b)+" m west are drawn tip to tail. Which statement describes the resultant vector on the diagram?",
@@ -734,7 +738,9 @@ E("u1-52-pt-graph",1,["PH11.5.2"],1,"gen",function(){
     q.figure=p22Plot({series:[{pts:[[0,x1],[t,x2]]}],xt:[[0,"0"],[t,gF(t)]],yt:[[x1,gF(x1)],[x2,gF(x2)]],xmax:t*1.08,ymax:x2*1.15,xl:"time (s)",yl:"position (m)",dots:true});return q;
 });
 
-E("u1-52-stopping-cr",1,["PH11.5.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Reaction distance plus braking distance at mu times g is the section's standard two-stage stopping routine; every step is taught and signposted.
+// LEVELBASIS: u1-52-stopping-cr=the taught two-stage stopping routine: reaction distance plus v squared over 2 mu g
+E("u1-52-stopping-cr",1,["PH11.5.2"],2,"gen",function(){
   var v=pick([12,14,16,18,20,22,25]),tr=pick([0.6,0.8,1,1.2,1.5]),mu=pick([0.3,0.4,0.5,0.6,0.7,0.8]);
   var acc=sfR(mu*9.8,4),dr=sfR(v*tr,4),v2=v*v,den=sfR(2*acc,4),dbP=sfR(v2/den,4),totP=sfR(dr+dbP,4),ans=sfR(totP,3);
   var sol="The stopping distance has two parts. During the reaction time the car keeps its full speed, so the reaction distance is speed times reaction time: "+iF(v)+" × "+iF(tr)+" = "+iF(dr)+" m. For the braking part, the friction gives an acceleration of mu times g: "+iF(mu)+" × "+iF(9.8)+" = "+iF(acc)+" m/s^2. The speed squared is "+iF(v)+" × "+iF(v)+" = "+iF(v2)+" m^2/s^2, and twice the braking acceleration is "+iF(2)+" × "+iF(acc)+" = "+iF(den)+" m/s^2. The braking distance is the speed squared divided by twice the braking acceleration: "+iF(v2)+" / "+iF(den)+" = "+iF(dbP)+" m. Add the two parts: "+iF(dr)+" + "+iF(dbP)+" = "+iF(totP)+" m. The total stopping distance is <b>"+F3(ans)+" m</b>.";
@@ -742,7 +748,9 @@ E("u1-52-stopping-cr",1,["PH11.5.2"],3,"gen",function(){
     ans,Math.max(0.02*Math.abs(ans),0.05),sol,{v:v,tr:tr,mu:mu});
 });
 
-E("u1-52-freefall-cr",1,["PH11.5.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. One application of the timeless velocity equation, final velocity squared equals initial squared plus 2 g h.
+// LEVELBASIS: u1-52-freefall-cr=the timeless velocity equation applied once
+E("u1-52-freefall-cr",1,["PH11.5.2"],2,"gen",function(){
   var vi=pick([4,5,6,8,10]),vfT=pick([22,26,30,34,38]);
   var ctx=pick(["from a coastal cliff","from a harbour crane platform","from a lighthouse gallery","from a bridge over a gorge"]);
   var hRaw=(vfT*vfT-vi*vi)/(2*9.8),h=sfR(hRaw,3);
@@ -763,7 +771,9 @@ E("u1-52-graph-cr",1,["PH11.5.2"],2,"gen",function(){
     q.figure=p22Plot({series:[{pts:[[0,v1],[t1,v1],[t1+t2,v2],[t1+t2+t3,v2]],shade:true}],xt:[[0,"0"],[t1,gF(t1)],[t1+t2,gF(t1+t2)],[t1+t2+t3,gF(t1+t2+t3)]],yt:[[v1,gF(v1)],[v2,gF(v2)]],xmax:(t1+t2+t3)*1.05,ymax:v2*1.18,xl:"time (s)",yl:"velocity (m/s)"});return q;
 });
 
-E("u1-52-stopping-simple",1,["PH11.5.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The same two-stage stopping routine with the deceleration given outright instead of through mu.
+// LEVELBASIS: u1-52-stopping-simple=the taught two-stage stopping routine: reaction distance plus v squared over 2a
+E("u1-52-stopping-simple",1,["PH11.5.2"],2,"gen",function(){
   var v=pick([15,18,21,24,27]),tr=pick([0.5,0.75,1,1.25]),ab=pick([3,4,5,6]);
   var dr=sfR(v*tr,4),v2=v*v,den=sfR(2*ab,4),dbP=sfR(v2/den,4),totP=sfR(dr+dbP,4),ans=sfR(totP,3);
   var sol="Split the stop into the thinking stage and the braking stage, in that order. During the reaction time the snowmobile still travels at full speed: "+iF(v)+" × "+iF(tr)+" = "+iF(dr)+" m. For the braking stage, the speed squared is "+iF(v)+" × "+iF(v)+" = "+iF(v2)+" m^2/s^2, and twice the deceleration is "+iF(2)+" × "+iF(ab)+" = "+iF(den)+" m/s^2. The braking distance is the speed squared divided by twice the deceleration: "+iF(v2)+" / "+iF(den)+" = "+iF(dbP)+" m. Add the stages: "+iF(dr)+" + "+iF(dbP)+" = "+iF(totP)+" m. The total stopping distance is <b>"+F3(ans)+" m</b>.";
@@ -771,7 +781,9 @@ E("u1-52-stopping-simple",1,["PH11.5.2"],3,"gen",function(){
     ans,Math.max(0.02*Math.abs(ans),0.05),sol,{v:v,tr:tr,ab:ab});
 });
 
-E("u1-52-two-stage",1,["PH11.5.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Accelerate, then coast: the distance is the sum of the two stage distances, each found by the stage's own taught formula.
+// LEVELBASIS: u1-52-two-stage=two-stage motion, the two stage distances added
+E("u1-52-two-stage",1,["PH11.5.2"],2,"gen",function(){
   var acc=pick([1.5,2,2.5,3,3.5,4]),t1=ri(3,6),t2=pick([4,5,6,7,8]);
   var v=acc*t1,prod=v*t1,d1=sfR(0.5*prod,4),d2=v*t2,tot=sfR(d1+d2,4);
   return mcq("A curling rink shuttle starts from rest and accelerates steadily at "+gF(acc)+" m/s^2 for "+gF(t1)+" s, then continues at the speed it reached for a further "+gF(t2)+" s. What is the total distance it travels?",
@@ -897,7 +909,9 @@ E("u1-53-relative-cr",1,["PH11.5.3"],2,"gen",function(){
     q.figure=p22VecLanes([{v:vb,east:true,t:"downstream leg, boat: "+gF(vb)+" km/h"},{v:vc,east:true,t:"downstream leg, current: "+gF(vc)+" km/h"},{v:vb,east:false,t:"upstream leg, boat: "+gF(vb)+" km/h"},{v:vc,east:true,t:"upstream leg, current: "+gF(vc)+" km/h"}]);return q;
 });
 
-E("u1-53-pass-separation",1,["PH11.5.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The closing speed gives the meeting time and the same speed gives the separation after passing; the stem states the cars pass and keep going, so the one twist is handed over in the wording.
+// LEVELBASIS: u1-53-pass-separation=relative speed for the meeting time, then separation after passing
+E("u1-53-pass-separation",1,["PH11.5.3"],2,"gen",function(){
   var v1=ri(8,14),v2=ri(8,14),tMeet=ri(5,12),extra=ri(3,10);
   var closing=v1+v2,sep0=closing*tMeet,total=tMeet+extra,sep=closing*extra,ans=sfR(sep,3);
   var sol="First find when the cars meet. Moving toward each other, they close the gap at "+iF(v1)+" + "+iF(v2)+" = "+iF(closing)+" m/s, so the meeting time is "+iF(sep0)+" / "+iF(closing)+" = "+iF(tMeet)+" s. The clock time asked about is later than that: "+iF(total)+" - "+iF(tMeet)+" = "+iF(extra)+" s after they pass each other. After passing, the same closing speed becomes a separating speed, so the separation then is "+iF(closing)+" × "+iF(extra)+" = "+iF(sep)+" m. The separation is <b>"+F3(ans)+" m</b>.";
@@ -906,7 +920,9 @@ E("u1-53-pass-separation",1,["PH11.5.3"],3,"gen",function(){
     q.figure=p22VecLanes([{v:v1,east:true,t:"car 1: "+gF(v1)+" m/s, starting separation "+gF(sep0)+" m"},{v:v2,east:false,t:"car 2: "+gF(v2)+" m/s, toward car 1"}]);return q;
 });
 
-E("u1-53-wind-roundtrip",1,["PH11.5.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Each leg is timed at its own ground speed and the times are added: the taught round-trip routine, run the same way on every deal.
+// LEVELBASIS: u1-53-wind-roundtrip=leg times at the two ground speeds, added
+E("u1-53-wind-roundtrip",1,["PH11.5.3"],2,"gen",function(){
   var va=ri(52,68),w=ri(6,14),D=ri(220,380);
   var go=va+w,gb=va-w,toP=sfR(D/go,4),tbP=sfR(D/gb,4),totP=sfR(toP+tbP,4),ans=sfR(totP,3);
   var bothTail=sfR(2*toP,4),oneWay=sfR(toP+sfR(D/va,4),4),bothHead=sfR(2*tbP,4);
@@ -1153,7 +1169,9 @@ E("u2-61-vector-direction",2,["PH11.6.1"],1,"var",varset([
   }
 ]));
 
-E("u2-61-evaluate-fbd",2,["PH11.6.1"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Each variant's claim is decided by one taught relationship (net force zero, a component no larger than its vector, the normal force under an angled pull, friction opposing the slide): the section's standard cautions, recognized rather than diagnosed fresh.
+// LEVELBASIS: u2-61-evaluate-fbd=recognition of the section's standard force cautions; one taught relationship per claim
+E("u2-61-evaluate-fbd",2,["PH11.6.1"],2,"var",varset([
   function(){
     var q=mcq("A student draws a free-body diagram for a wagon rolling east and adds an arrow labelled 'motion force' pointing east, in addition to the pull, friction, gravity, and the normal force. Which judgement of the diagram is correct?",
       "The motion force arrow should be removed, because motion is not a force and only interactions belong on the diagram",
@@ -1445,7 +1463,9 @@ E("u2-62-force-required",2,["PH11.6.2"],2,"gen",function(){
     {m:m,a:a,mu:mu});
 });
 
-E("u2-62-system-judgement",2,["PH11.6.2"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The four claims are the canonical Newton-law cautions, each decided by one taught relationship (deceleration mu g, apparent weight at constant velocity, third-law pairs acting on different bodies, tension below the pull).
+// LEVELBASIS: u2-62-system-judgement=recognition of the canonical Newton-law claims; one taught relationship per claim
+E("u2-62-system-judgement",2,["PH11.6.2"],2,"var",varset([
   function(){
     return mcq("Two blocks are connected by a rope and pulled along a frictionless surface. A student claims the tension in the rope equals the applied pull, because the rope transmits the pull unchanged. Which judgement is correct?",
       "The claim is wrong: the tension only accelerates the block ahead of the rope, so it is smaller than the applied pull",
@@ -1488,7 +1508,9 @@ E("u2-62-system-judgement",2,["PH11.6.2"],3,"var",varset([
   }
 ]));
 
-E("u2-62-angled-pull-friction",2,["PH11.6.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Resolve the pull, reduce the normal force, friction, net force over mass: the taught angled-pull routine in its standard order.
+// LEVELBASIS: u2-62-angled-pull-friction=the taught angled-pull routine with the reduced normal force
+E("u2-62-angled-pull-friction",2,["PH11.6.2"],2,"gen",function(){
   var m=sfR(rf(12.0,30.0),3), F, ang, mu, rad, cosR, sinR, Fx, Fy, wt, FN, fr, Fnet;
   do { // resample until the pull clearly beats friction: the sled must actually accelerate forward
     F=sfR(rf(60.0,140),3); ang=pick([28,36,42]); mu=pick([0.100,0.160,0.220,0.280]);
@@ -1503,7 +1525,9 @@ E("u2-62-angled-pull-friction",2,["PH11.6.2"],3,"gen",function(){
     q.figure=p22AngScene(gF(F)+" N",ang,"pull","friction");return q;
 });
 
-E("u2-62-multistep-cr",2,["PH11.6.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The angled-pull routine carried one step further, to the distance travelled from rest; the added step is itself taught.
+// LEVELBASIS: u2-62-multistep-cr=the angled-pull routine, then one half a t squared
+E("u2-62-multistep-cr",2,["PH11.6.2"],2,"gen",function(){
   var m=sfR(rf(14.0,26.0),3), F=sfR(rf(70.0,150),3), ang=pick([24,32,38]), mu=pick([0.120,0.180,0.240]), t=pick([3,4,5,6]);
   var rad=ang*Math.PI/180, cosR=sfR(Math.cos(rad),3), sinR=sfR(Math.sin(rad),3);
   var Fx=sfR(F*cosR,4), Fy=sfR(F*sinR,4), wt=sfR(m*9.8,4), FN=sfR(wt-Fy,4), fr=sfR(mu*FN,4), Fnet=sfR(Fx-fr,4);
@@ -1623,7 +1647,9 @@ E("u2-63-impulse-cr",2,["PH11.6.3"],2,"gen",function(){
     {m:m,vi:vi,vf:vf,t:t});
 });
 
-E("u2-63-stopping-tradeoff",2,["PH11.6.3"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Both variants are one application of average force equals change in momentum over time; the second variant's keyed option restates the theorem.
+// LEVELBASIS: u2-63-stopping-tradeoff=one application of the impulse-momentum theorem per variant
+E("u2-63-stopping-tradeoff",2,["PH11.6.3"],2,"var",varset([
   function(){
     return mcq("Two identical cars each slow from the same speed to a stop. One stops in 2.0 s on a dry road, and the other takes 6.0 s on an icy approach with gentle braking. Which judgement correctly compares the average braking forces?",
       "The gentle stop needs about one third of the average force, because the same change in momentum spread over three times the time needs one third of the force",
@@ -1773,7 +1799,9 @@ E("u2-64-explain-result",2,["PH11.6.4"],2,"var",varset([
   }
 ]));
 
-E("u2-64-tradeoff",2,["PH11.6.4"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. As delivered, the key is the only non-absolutist option in every variant and the distractors are caricatures (always wins, clearly better in every way), so the item is answered by tone rather than by weighing the trade-off: the shortcut test.
+// LEVELBASIS: u2-64-tradeoff=the balanced option identifiable by tone among absolutist distractors; no weighing is required as delivered
+E("u2-64-tradeoff",2,["PH11.6.4"],2,"var",varset([
   function(){
     return mcq("A team must pick a cushioning foam. Very soft foam bottoms out in tests, flattening completely before the egg stops, and very firm foam barely compresses. Which choice and reasoning is best?",
       "Choose a medium foam: it keeps compressing through the whole stop without bottoming out, giving the longest useful stopping time",
@@ -1832,7 +1860,9 @@ E("u2-64-landing-force",2,["PH11.6.4"],2,"gen",function(){
 // LEVEL: 3 - the full force calculation run twice, with both results judged against a design criterion
 // VARIANTS: four verdict frames (only design A meets the limit / only design B meets the limit / both designs meet the limit / neither design meets the limit), dealt at roughly equal mix, one in four each; the stopping times are dealt at clear margins on the sides of the threshold time the dealt verdict requires
 // LENGTHS: key=57, distractors=60,59,59
-E("u2-64-meets-limit",2,["PH11.6.4"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The landing momentum over the stopping time, run for each design and compared with the stated limit: the taught impulse routine twice, with the comparison at its end.
+// LEVELBASIS: u2-64-meets-limit=average force from impulse for two designs, compared with the limit
+E("u2-64-meets-limit",2,["PH11.6.4"],2,"gen",function(){
   var verdict=ri(0,3);
   var m=sfR(rf(0.0500,0.0700),3), h=sfR(rf(1.80,5.20),3);
   var v=sfR(Math.sqrt(2*9.8*h),4), p=sfR(m*v,4);
@@ -1944,7 +1974,9 @@ E("u2-65-explosion-recoil-mc",2,["PH11.6.5"],2,"gen",function(){
     {m1:m1,v1:v1,m2:m2});
 });
 
-E("u2-65-collision-cr",2,["PH11.6.5"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Conservation of momentum with signs, solved for the unknown mass; the rebound is the routine's standard sign case under 6.5.
+// LEVELBASIS: u2-65-collision-cr=momentum conservation with signs, solved for the unknown mass
+E("u2-65-collision-cr",2,["PH11.6.5"],2,"gen",function(){
   var mA=sfR(rf(1.5,5.0),3), vAi=sfR(rf(4.0,10.0),3), vAf=sfR(rf(1.5,4.5),3), vB=sfR(rf(2.0,7.0),3);
   var pi=sfR(mA*vAi,4), pAfmag=sfR(mA*vAf,4), pB=sfR(pi+pAfmag,4), ans=sfR(pB/vB,3);
   return numq("Take east as positive. A cart of mass "+gF(mA)+" kg moving east at "+gF(vAi)+" m/s collides with a stationary cart of unknown mass. After the collision the first cart rebounds west at "+gF(vAf)+" m/s, and the second cart moves east at "+gF(vB)+" m/s. What is the mass of the second cart? Give your answer in kg.",
@@ -1953,7 +1985,9 @@ E("u2-65-collision-cr",2,["PH11.6.5"],3,"gen",function(){
     {mA:mA,vAi:vAi,vAf:vAf,vB:vB});
 });
 
-E("u2-65-unknown-quantity",2,["PH11.6.5"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The same conservation routine in each variant, solved for whichever quantity is withheld (a mass, a velocity, an initial speed).
+// LEVELBASIS: u2-65-unknown-quantity=momentum conservation solved for the withheld quantity
+E("u2-65-unknown-quantity",2,["PH11.6.5"],2,"gen",function(){
   var mode=ri(1,3);
   if(mode===1){
     var m1=sfR(rf(1.0,6.0),3), m2=sfR(rf(1.0,6.0),3), vf=sfR(rf(1.5,4.5),3);
@@ -1980,7 +2014,9 @@ E("u2-65-unknown-quantity",2,["PH11.6.5"],3,"gen",function(){
     {mode:mode,m1:m1,v1i:v1i,m2:m2,v2i:v2i,v1f:v1f});
 });
 
-E("u2-65-result-judgement",2,["PH11.6.5"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The report is wrong on every deal and the key is the recomputed common velocity: the student recomputes rather than diagnoses, and the verdict never varies.
+// LEVELBASIS: u2-65-result-judgement=recompute the sticking-collision velocity and compare; the report is wrong on every deal
+E("u2-65-result-judgement",2,["PH11.6.5"],2,"gen",function(){
   var m1=sfR(rf(2.0,7.0),3), v1=sfR(rf(3.0,9.0),3), m2=sfR(rf(2.0,7.0),3);
   var p=sfR(m1*v1,4), tot=sfR(m1+m2,4), vf=sfR(p/tot,4), ans=sfR(vf,3);
   var claim=sfR(ans*1.6,3); if(claim===ans){claim=sfR(ans+1.25,3);}
@@ -2144,7 +2180,9 @@ E("u3-71-work-lift",3,["PH11.7.1"],2,"gen",function(){
   "At a constant velocity the lifting force equals the weight. The weight is "+gF(m)+" kg × 9.8 m/s^2 = "+iF(w)+" N. Then "+iF(w)+" N × "+gF(h)+" m = "+F3(W)+" J. The lifting force does "+F3(W)+" J of work.",{m:m,h:h});
 });
 
-E("u3-71-total-work",3,["PH11.7.1"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The work of the push and the work of friction, added with their signs: two taught computations and a signed sum.
+// LEVELBASIS: u3-71-total-work=work of the push and of friction, added with signs
+E("u3-71-total-work",3,["PH11.7.1"],2,"gen",function(){
   var f=sfR(rf(10,25),3),F=sfR(f+rf(35,70),3),d=sfR(rf(3,10),3);
   var Wapp=sfR(F*d,3),Wfric=sfR(f*d,3),Wtot=sfR(Wapp-Wfric,3);
   return mcq("A crate is pushed across a floor with a horizontal force of "+gF(F)+" N. Kinetic friction of "+gF(f)+" N opposes the motion. The crate moves "+gF(d)+" m. What is the total work done on the crate?",
@@ -2249,7 +2287,9 @@ E("u3-72-eg-mcq",3,["PH11.7.2"],2,"gen",function(){
 // LEVEL: 3 - Analysis of how kinetic energy scales nonlinearly when mass and speed are varied together.
 // VARIANTS: four distinct (mass multiplier, speed multiplier) pairs chosen without replacement from eight scaling cases
 // LENGTHS: key=44, distractors=46,45,45
-E("u3-72-change-effect",3,["PH11.7.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. One proportional relationship, kinetic energy scaling as mass times speed squared, evaluated across the candidate changes; the mass and speed dealt in the stem never enter the answer.
+// LEVELBASIS: u3-72-change-effect=proportional reasoning on Ek = one half m v squared across candidate changes
+E("u3-72-change-effect",3,["PH11.7.2"],2,"gen",function(){
   var pool=[
     {mm:2,vm:1,txt:"Double the mass and keep the speed the same"},
     {mm:1,vm:2,txt:"Keep the mass the same and double the speed"},
@@ -2328,7 +2368,9 @@ E("u3-73-net-work-mcq",3,["PH11.7.3"],2,"gen",function(){
     "The work-energy theorem says net work equals the change in kinetic energy. Half the mass is 0.500 × "+gF(m)+" kg = "+iF(hm)+" kg. The initial kinetic energy is "+iF(hm)+" kg × "+iF(v2i)+" m^2/s^2 = "+F3(eki)+" J and the final kinetic energy is "+iF(hm)+" kg × "+iF(v2f)+" m^2/s^2 = "+F3(ekf)+" J. The change is "+F3(ekf)+" J - "+F3(eki)+" J = "+F3(W)+" J. The negative value means the net force does negative work as the object slows.",{m:m,vi:vi,vf:vf});
 });
 
-E("u3-73-friction-stop",3,["PH11.7.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The work done by friction is the whole change in kinetic energy under the work-energy theorem; the sliding distance dealt in the stem is never used.
+// LEVELBASIS: u3-73-friction-stop=the work-energy theorem with final kinetic energy zero
+E("u3-73-friction-stop",3,["PH11.7.3"],2,"gen",function(){
   var m=sfR(rf(2,10),3),vi=sfR(rf(3,12),3),d=sfR(rf(4,20),3);
   var v2i=sfR(vi*vi,4),hm=sfR(0.5*m,4),eki=sfR(hm*v2i,3),W=sfR(-eki,3);
   var ctx=pick(["A sled","A hockey puck","A storage bin","A wheeled cooler"]);
@@ -2455,7 +2497,9 @@ E("u3-74-find-ek",3,["PH11.7.4"],2,"gen",function(){
   q.figure=p22Bars([{t:"mechanical",v:em,vl:F3(em)+" J"},{t:"gravitational",v:eg,vl:F3(eg)+" J"}]);return q;
 });
 
-E("u3-74-find-height",3,["PH11.7.4"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Kinetic energy computed, subtracted from the stated mechanical energy, and the remainder divided by the weight: the energy account of 7.4 run in its taught order.
+// LEVELBASIS: u3-74-find-height=mechanical energy minus kinetic energy, over the weight
+E("u3-74-find-height",3,["PH11.7.4"],2,"gen",function(){
   var m=sfR(rf(2,6),3),v=sfR(rf(2,6),3),em=sfR(rf(150,400),3);
   var v2=sfR(v*v,4),hm=sfR(0.5*m,4),ek=sfR(hm*v2,3);
   var eg=sfR(em-ek,3),w=sfR(m*9.8,4),h=sfR(eg/w,3);
@@ -2483,7 +2527,9 @@ E("u3-74-total-from-motion",3,["PH11.7.4"],2,"gen",function(){
 // LEVEL: 3 - Analysis of how shifting the gravitational reference level changes potential energy and total mechanical energy while leaving kinetic energy unchanged.
 // VARIANTS: raising the reference level by a dealt vertical shift (100% of draws, parameterized over mass and shift)
 // LENGTHS: key=71, distractors=69,64,71
-E("u3-74-zero-point-shift",3,["PH11.7.4"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. One multiplication, m g times the shift, plus the taught point that kinetic energy does not move when the reference level moves.
+// LEVELBASIS: u3-74-zero-point-shift=m g times the reference shift, with kinetic energy unchanged
+E("u3-74-zero-point-shift",3,["PH11.7.4"],2,"gen",function(){
   var dir="decrease";
   var m=sfR(rf(1,20),3);
   var dh=sfR(rf(0.3,2),3);
@@ -2500,7 +2546,9 @@ E("u3-74-zero-point-shift",3,["PH11.7.4"],3,"gen",function(){
 });
 /* ---------- 7.5 Kinematics and dynamics using mechanical energy ---------- */
 
-E("u3-75-energy-cr",3,["PH11.7.5"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Conservation of mechanical energy between two heights, giving the speed from the drop or the drop from the speed: the named performance of 7.5.
+// LEVELBASIS: u3-75-energy-cr=conservation of mechanical energy between two heights
+E("u3-75-energy-cr",3,["PH11.7.5"],2,"gen",function(){
   var branch=pick(["lower","needed"]);
   if(branch==="lower"){
     var h1=sfR(rf(6,14),3),h2=sfR(rf(1,Math.max(2,h1-4)),3);
@@ -2530,7 +2578,9 @@ E("u3-75-height-for-speed",3,["PH11.7.5"],2,"gen",function(){
   "At the bottom all the starting gravitational potential energy has become kinetic energy, so the height is the speed squared divided by 19.6 m/s^2. The speed squared is "+gF(v)+" m/s × "+gF(v)+" m/s = "+iF(v2)+" m^2/s^2. Then "+iF(v2)+" m^2/s^2 / 19.6 m/s^2 = "+F3(h)+" m. It was released from "+F3(h)+" m.",{v:v});
 });
 
-E("u3-75-slide-speed",3,["PH11.7.5"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. v equals the square root of 2 g h with the mass cancelling: the standard frictionless-slide exercise of 7.5.
+// LEVELBASIS: u3-75-slide-speed=v = square root of 2 g h, mass cancelling
+E("u3-75-slide-speed",3,["PH11.7.5"],2,"gen",function(){
   var m=sfR(rf(5,40),3),h=sfR(rf(2,8),3),v2=sfR(19.6*h,4),v=sfR(Math.sqrt(v2),3);
   var q=mcq("A "+gF(m)+" kg sled starts from rest at the top of a frictionless slope "+gF(h)+" m above the bottom, taken as the reference level. What is the speed of the sled at the bottom?",
     F3(v)+" m/s",
@@ -2539,7 +2589,9 @@ E("u3-75-slide-speed",3,["PH11.7.5"],3,"gen",function(){
     q.figure=p22Incline(gF(h)+" m");return q;
 });
 
-E("u3-75-pendulum",3,["PH11.7.5"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The same conversion at the bottom of a pendulum swing: potential energy at the release height becomes kinetic energy at the lowest point.
+// LEVELBASIS: u3-75-pendulum=v = square root of 2 g h at the lowest point
+E("u3-75-pendulum",3,["PH11.7.5"],2,"gen",function(){
   var m=sfR(rf(1,5),3),dh=sfR(rf(1,5),3),v2=sfR(19.6*dh,4),v=sfR(Math.sqrt(v2),3);
   var q=numq("A pendulum bob of mass "+gF(m)+" kg is released from rest at a point "+gF(dh)+" m above its lowest position. The lowest position is taken as the reference level. What is the speed of the bob as it passes the lowest position? Give your answer in m/s.",v,Math.max(0.02*Math.abs(v),1e-9),
   "As the bob swings down, gravitational potential energy becomes kinetic energy and the mass cancels. The speed squared is 19.6 m/s^2 × "+gF(dh)+" m = "+iF(v2)+" m^2/s^2. The speed is the square root of "+iF(v2)+" m^2/s^2, which is "+F3(v)+" m/s.",{m:m,dh:dh});
@@ -2625,7 +2677,9 @@ E("u3-76-systems",3,["PH11.7.6"],1,"var",varset([
   }
 ]));
 
-E("u3-76-final-speed-heat",3,["PH11.7.6"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Total energy at the top, less the stated heat, converted back to a speed: the taught energy account of 7.6, every quantity given.
+// LEVELBASIS: u3-76-final-speed-heat=the energy account with a stated heat loss, solved for the final speed
+E("u3-76-final-speed-heat",3,["PH11.7.6"],2,"gen",function(){
   var m=sfR(rf(2,5),3),vi=sfR(rf(2,4),3),h=sfR(rf(2,5),3),Q=sfR(rf(20,80),3);
   var w=sfR(m*9.8,4),eg=sfR(w*h,3);
   var hm=sfR(0.5*m,4),v2i=sfR(vi*vi,4),eki=sfR(hm*v2i,3);
@@ -2635,7 +2689,9 @@ E("u3-76-final-speed-heat",3,["PH11.7.6"],3,"gen",function(){
   q.figure=p22Ramp({h:h,hLabel:gF(h)+" m",ref:true});return q;
 });
 
-E("u3-76-energy-account",3,["PH11.7.6"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 1. One subtraction of two numbers the stem hands over: total mechanical energy at the top minus kinetic energy at the bottom.
+// LEVELBASIS: u3-76-energy-account=one subtraction: total mechanical energy minus final kinetic energy
+E("u3-76-energy-account",3,["PH11.7.6"],1,"gen",function(){
   var ef=sfR(rf(90,200),3),Q0=sfR(rf(30,70),3),ei=sfR(ef+Q0,3),Q=sfR(ei-ef,3);
   var ctx=pick(["A block slides down a slope and friction acts.","A sled comes down a hill and friction acts.","A cart rolls down a ramp and friction acts."]);
   var q=mcq(ctx+" The total mechanical energy at the top is "+gF(ei)+" J and the kinetic energy at the bottom is "+gF(ef)+" J. How much heat was produced by friction?",
@@ -2718,7 +2774,9 @@ E("u3-77-efficiency-cr",3,["PH11.7.7"],2,"gen",function(){
 // LEVEL: 3 - Comparative quantitative analysis of two devices' efficiencies, resisting the larger-useful-output trap.
 // VARIANTS: Device A more efficient (50%) vs Device B more efficient (50%)
 // LENGTHS: key=55, distractors=55,55,58
-E("u3-77-compare-devices",3,["PH11.7.7"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Percent efficiency computed for each device and the difference taken: the named performance of 7.7, run twice.
+// LEVELBASIS: u3-77-compare-devices=percent efficiency for two devices, then the difference
+E("u3-77-compare-devices",3,["PH11.7.7"],2,"gen",function(){
   var winner=pick(["A","B"]);
   var ctx=pick(["motors","heaters","lamps"]);
   var labelA=ctx==="motors"?"Motor A":(ctx==="heaters"?"Heater A":"Lamp A");
@@ -2805,7 +2863,9 @@ E("u3-78-time-work",3,["PH11.7.8"],2,"gen",function(){
 // LEVEL: 3 - Multi-case quantitative comparison ranking power across three machines while resisting the largest-work trap.
 // VARIANTS: Machine A highest power (33%), Machine B highest power (33%), Machine C highest power (33%)
 // LENGTHS: key=37, distractors=37,37,43
-E("u3-78-rank-power",3,["PH11.7.8"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Average power is work over time, computed for three devices and the largest picked: the named performance of 7.8, run three times.
+// LEVELBASIS: u3-78-rank-power=average power computed for three devices and compared
+E("u3-78-rank-power",3,["PH11.7.8"],2,"gen",function(){
   var winIdx=ri(0,2);
   var ctx=pick(["motors","pumps","winches"]);
   var names=ctx==="motors"?["Motor A","Motor B","Motor C"]:(ctx==="pumps"?["Pump A","Pump B","Pump C"]:["Winch A","Winch B","Winch C"]);
@@ -3019,7 +3079,9 @@ E("u3-710-greatest-accel",3,["PH11.7.10"],1,"var",varset([
   }
 ]));
 
-E("u3-710-accel-judgement",3,["PH11.7.10"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Despite its name the item is a computation, a equals (k/m) x, with the restoring direction attached; the options are candidate values.
+// LEVELBASIS: u3-710-accel-judgement=a = (k/m) x with the direction toward equilibrium
+E("u3-710-accel-judgement",3,["PH11.7.10"],2,"gen",function(){
   var k=sfR(rf(15,60),3),m=sfR(rf(1.5,4),3),x=sfR(rf(0.06,0.22),3);
   var km=sfR(k/m,4),a=sfR(km*x,3);
   var q=mcq("A "+gF(m)+" kg mass on a horizontal spring with spring constant "+gF(k)+" N/m is held "+gF(x)+" m to the right of equilibrium. What is its acceleration when it is released from rest there?",
@@ -3084,7 +3146,9 @@ E("u3-710-motion-describe",3,["PH11.7.10"],2,"var",varset([
 ]));
 /* ---------- 7.11 Energies in simple harmonic motion ---------- */
 
-E("u3-711-shm-energy-cr",3,["PH11.7.11"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Total energy at the amplitude less the elastic potential energy at the displacement: the two taught steps of the SHM energy account.
+// LEVELBASIS: u3-711-shm-energy-cr=total energy at the amplitude less elastic potential energy at the displacement
+E("u3-711-shm-energy-cr",3,["PH11.7.11"],2,"gen",function(){
   var branch=pick(["table","track"]);
   var k=sfR(rf(20,120),3),A=sfR(rf(0.12,0.30),3),x=sfR(A*rf(0.3,0.7),3);
   var halfk=sfR(0.5*k,4),A2=sfR(A*A,4),x2=sfR(x*x,4);
@@ -3111,7 +3175,9 @@ E("u3-711-total-energy",3,["PH11.7.11"],2,"gen",function(){
   q.figure=p22Spring("amplitude "+gF(A)+" m",null);return q;
 });
 
-E("u3-711-speed-at-x",3,["PH11.7.11"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The same SHM energy account carried one step further, from the kinetic energy to the speed.
+// LEVELBASIS: u3-711-speed-at-x=the SHM energy account, then v from the kinetic energy
+E("u3-711-speed-at-x",3,["PH11.7.11"],2,"gen",function(){
   var m=sfR(rf(0.5,3),3),k=sfR(rf(20,100),3),A=sfR(rf(0.15,0.35),3),x=sfR(A*rf(0.3,0.6),3);
   var halfk=sfR(0.5*k,4),A2=sfR(A*A,4),x2=sfR(x*x,4);
   var etot=sfR(halfk*A2,3),es=sfR(halfk*x2,3),ke=sfR(etot-es,3);
@@ -3121,7 +3187,9 @@ E("u3-711-speed-at-x",3,["PH11.7.11"],3,"gen",function(){
   q.figure=p22Spring("displacement "+gF(x)+" m",null);return q;
 });
 
-E("u3-711-speed-equilibrium",3,["PH11.7.11"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. All of the amplitude energy is kinetic at equilibrium: one half k A squared set equal to one half m v squared.
+// LEVELBASIS: u3-711-speed-equilibrium=one half k A squared set equal to one half m v squared
+E("u3-711-speed-equilibrium",3,["PH11.7.11"],2,"gen",function(){
   var m=sfR(rf(0.5,3),3),k=sfR(rf(20,100),3),A=sfR(rf(0.10,0.35),3);
   var halfk=sfR(0.5*k,4),A2=sfR(A*A,4),etot=sfR(halfk*A2,3);
   var twoE=sfR(2*etot,4),v2=sfR(twoE/m,4),v=sfR(Math.sqrt(v2),3);
@@ -3159,7 +3227,9 @@ E("u3-712-classify-cr",3,["PH11.7.12"],2,"gen",function(){
   "Momentum is conserved in the collision, so first find the common final speed. The momenta before are "+gF(m1)+" kg × "+gF(v1)+" m/s = "+iF(p1)+" kg m/s and "+gF(m2)+" kg × "+gF(v2)+" m/s = "+iF(p2)+" kg m/s. The total momentum is "+iF(p1)+" kg m/s + "+iF(p2)+" kg m/s = "+iF(ptot)+" kg m/s. The combined mass is "+gF(M)+" kg, so the final speed is "+iF(ptot)+" kg m/s / "+gF(M)+" kg = "+iF(vf)+" m/s. Now the kinetic energies. Half the first mass is 0.500 × "+gF(m1)+" kg = "+iF(hm1)+" kg and its speed squared is "+iF(v1sq)+" m^2/s^2, giving "+iF(hm1)+" kg × "+iF(v1sq)+" m^2/s^2 = "+F3(ke1)+" J. Half the second mass is 0.500 × "+gF(m2)+" kg = "+iF(hm2)+" kg and its speed squared is "+iF(v2sq)+" m^2/s^2, giving "+iF(hm2)+" kg × "+iF(v2sq)+" m^2/s^2 = "+F3(ke2)+" J. The kinetic energy before is "+F3(ke1)+" J + "+F3(ke2)+" J = "+F3(kei)+" J. Half the combined mass is 0.500 × "+gF(M)+" kg = "+iF(hmT)+" kg and the final speed squared is "+iF(vf)+" m/s × "+iF(vf)+" m/s = "+iF(vfsq)+" m^2/s^2, giving a final kinetic energy of "+iF(hmT)+" kg × "+iF(vfsq)+" m^2/s^2 = "+F3(kef)+" J. The kinetic energy lost is "+F3(kei)+" J - "+F3(kef)+" J = "+F3(lost)+" J. Because the carts stick together and kinetic energy is lost, the collision is inelastic: momentum is conserved, kinetic energy is not.",{m1:m1,v1:v1,m2:m2,v2:v2});
 });
 
-E("u3-712-classify-mcq",3,["PH11.7.12"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Kinetic energy is computed before and after and compared, the taught classification routine of 7.12; in the sticking variants the stem itself names the outcome.
+// LEVELBASIS: u3-712-classify-mcq=kinetic energy before and after compared; momentum conserved either way
+E("u3-712-classify-mcq",3,["PH11.7.12"],2,"gen",function(){
   var kind=pick(["elastic","inelastic"]);
   if(kind==="elastic"){
     var m=sfR(rf(1,4),3),v1=sfR(rf(4,8),3),v2=sfR(rf(1,3),3);
@@ -3303,7 +3373,9 @@ E("u3-712-elastic-check",3,["PH11.7.12"],2,"gen",function(){
 // LEVEL: 3 - Analysis of multi-stage collision-and-motion problems to assign the valid conservation law to each stage.
 // VARIANTS: three two-stage scenarios (hit-and-stick then rough slide; explosion then vertical rise; elastic bounce then ramp climb) at equal mix
 // LENGTHS: key=71, distractors=71,69,68
-E("u3-712-best-method",3,["PH11.7.12"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The three scenarios are the section's canonical two-stage archetypes (stick then slide, elastic then climb, explode then rise) and the law pairing for each stage is the taught decision table for exactly those archetypes: the recognition test.
+// LEVELBASIS: u3-712-best-method=recognition of the taught law pairing for the canonical two-stage archetypes
+E("u3-712-best-method",3,["PH11.7.12"],2,"var",varset([
   function(){
     var key="Stage 1: conservation of momentum; Stage 2: work-energy with friction";
     var ds=[
@@ -3614,7 +3686,9 @@ E("u3-715-mass-change-mcq",3,["PH11.7.15"],2,"gen",function(){
     "Rearrange Einstein's relation: m = E / c^2. Dividing the energy by the speed of light squared, 9.00 × 10¹⁶ m^2/s^2, gives a mass loss of "+F3(m)+" kg. Note the divisor is c squared, not c.",{coeff:coeff});
 });
 
-E("u3-715-claim-judge",3,["PH11.7.15"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. E = m c squared computed once and compared with the claimed value; the only trap is the exponent, and the verdict follows the single computation.
+// LEVELBASIS: u3-715-claim-judge=one application of E = m c squared, compared with the claimed value
+E("u3-715-claim-judge",3,["PH11.7.15"],2,"gen",function(){
   var coeff=sfR(rf(1,5),3),E=sfR(coeff*1e-6*9.00e16,3),casePick=pick(["correct","low","high"]);
   var claimStr="",correct="",distr=[];
   if(casePick==="correct"){
@@ -3656,7 +3730,9 @@ E("u3-715-defect-energy-cr",3,["PH11.7.15"],2,"gen",function(){
 });
 // LEVEL: 3 - Multi-step transfer chaining radiated power over converted time intervals into mass-energy equivalence for a star.
 // LENGTHS: key=11
-E("u3-715-sun-rate",3,["PH11.7.15"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Energy from power times time, then mass from E = m c squared: the taught chain of 7.15 in sequence.
+// LEVELBASIS: u3-715-sun-rate=energy from power and time, then mass from E = m c squared
+E("u3-715-sun-rate",3,["PH11.7.15"],2,"gen",function(){
   var isSun=(Math.random()<0.5);
   var P=isSun?3.85e26:sfR(rf(1,500)*1e24,3);
   var tUnit=pick(["hours","days"]);
@@ -3779,7 +3855,9 @@ E("u3-716-compare",3,["PH11.7.16"],2,"var",varset([
   }
 ]));
 
-E("u3-716-energy-compare",3,["PH11.7.16"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 1. One division of the two totals the stem hands over, with the larger of the two readable from the exponents.
+// LEVELBASIS: u3-716-energy-compare=one division comparing two stated totals
+E("u3-716-energy-compare",3,["PH11.7.16"],1,"gen",function(){
   var ratio=pick([2,2.5,3,4,5]),smallCoeff=sfR(rf(1,4),3),bigCoeff=sfR(ratio*smallCoeff,3);
   var bigIsFission=pick([true,false]);
   var bigE=bigCoeff*1e12,smallE=smallCoeff*1e12,rat=sfR(bigE/smallE,3);
@@ -3851,7 +3929,9 @@ E("u3-716-chain-reaction",3,["PH11.7.16"],2,"var",varset([
 // LEVEL: 3 - Quantitative comparison normalizing reaction energy release per participating nucleon to contrast fission and fusion.
 // VARIANTS: fusion releasing more energy per nucleon than fission across dealt physical-scale mass defects (100% of draws)
 // LENGTHS: key=89, distractors=90,89,84
-E("u3-716-per-nucleon",3,["PH11.7.16"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. E = delta m c squared for each process, divided by its nucleon count, and the two compared: the taught chain run twice, under 7.16's own compare-and-contrast wording.
+// LEVELBASIS: u3-716-per-nucleon=mass-energy per event over nucleon count, for both processes
+E("u3-716-per-nucleon",3,["PH11.7.16"],2,"gen",function(){
   var nFiss=236;
   var nFus=5;
   var dmFiss,dmFus,eFiss,eFus,perFiss,perFus,tries=0;
@@ -4106,7 +4186,9 @@ E("u4-82-wave-eq-cr",4,["PH11.8.2"],2,"gen",function(){
     ans, Math.max(0.02*Math.abs(ans),1e-9), sol, {v:v,T:T});
 });
 
-E("u4-82-combined-mc",4,["PH11.8.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Speed from the travel data, then lambda = v / f: two taught steps of the wave equation's section, in sequence.
+// LEVELBASIS: u4-82-combined-mc=speed from distance over time, then the wave equation
+E("u4-82-combined-mc",4,["PH11.8.2"],2,"gen",function(){
   var D=sfR(rf(30.0,300),3);
   var t=sfR(rf(2.0,20.0),3);
   var f=sfR(rf(2.0,60.0),3);
@@ -4356,7 +4438,9 @@ E("u4-84-closed-fundamental",4,["PH11.8.4"],2,"gen",function(){
     q.figure=p22Column("closed",1,gF(L)+" m","fundamental");return q;
 });
 
-E("u4-84-resonance-cr",4,["PH11.8.4"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The closed-column lengths lambda/4, 3 lambda/4, 5 lambda/4 give the wavelength, then v = f lambda: the taught resonance routine.
+// LEVELBASIS: u4-84-resonance-cr=the closed-column resonance lengths, then v = f lambda
+E("u4-84-resonance-cr",4,["PH11.8.4"],2,"gen",function(){
   var ctx=pick(["A resonance tube closed at one end","A bottle blown across the top","A length of pipe closed at one end"]);
   var r=ri(1,3);
   var odd=2*r-1;
@@ -4374,7 +4458,9 @@ E("u4-84-resonance-cr",4,["PH11.8.4"],3,"gen",function(){
     q.figure=p22Column("closed",odd,gF(L)+" m",word+" resonance");return q;
 });
 
-E("u4-84-speed-by-resonance",4,["PH11.8.4"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Successive resonance lengths are half a wavelength apart, then v = f lambda: the standard form of the resonance experiment's analysis.
+// LEVELBASIS: u4-84-speed-by-resonance=the gap between successive resonances is half a wavelength
+E("u4-84-speed-by-resonance",4,["PH11.8.4"],2,"gen",function(){
   var lam=sfR(rf(0.650,1.25),3);
   var vT=sfR(rf(335,350),3);
   var f=sfR(vT/lam,3);
@@ -4616,7 +4702,9 @@ E("u4-86-slit-separation",4,["PH11.8.6"],2,"gen",function(){
     q.figure=p22Slit("?",gF(Lm)+" m",gF(xMm)+" mm",m);return q;
 });
 
-E("u4-86-diffraction-design",4,["PH11.8.6"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Both variants are decided by the one taught relationship, that spreading grows as the opening approaches the wavelength; the claim variant is that relationship with the colours reversed.
+// LEVELBASIS: u4-86-diffraction-design=recognition of the one taught diffraction relationship in both variants
+E("u4-86-diffraction-design",4,["PH11.8.6"],2,"var",varset([
   function(){
     var w=pick([520,560,600]);
     return mcq("A class wants light of wavelength "+w+" nm to spread out as much as possible after passing through a single opening. They can choose an opening of width 0.50 mm, 0.050 mm, or 0.0050 mm. Which choice gives the most spreading, and why?",
@@ -4766,7 +4854,9 @@ E("u4-87-radar",4,["PH11.8.7"],2,"var",varset([
   }
 ]));
 
-E("u4-87-both",4,["PH11.8.7"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The Doppler formula with both signs in their toward-and-toward places: the standard case of the routine, no sign ever in doubt across deals.
+// LEVELBASIS: u4-87-both=the Doppler formula with both motions toward, signs in their standard places
+E("u4-87-both",4,["PH11.8.7"],2,"gen",function(){
   var f0=sfR(rf(300,750),3);
   var vs=sfR(rf(8.00,30.0),3);
   var vo=sfR(rf(4.00,25.0),3);
@@ -4853,7 +4943,9 @@ E("u4-88-frequency-boundary",4,["PH11.8.8"],2,"gen",function(){
     sol,{lam0:lam0,n:pair[1]});
 });
 
-E("u4-88-wavelength-medium",4,["PH11.8.8"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Speed from c over n, then lambda = v / f at the unchanged frequency: two taught steps.
+// LEVELBASIS: u4-88-wavelength-medium=speed from the index, then the wave equation in the medium
+E("u4-88-wavelength-medium",4,["PH11.8.8"],2,"gen",function(){
   var pair=pick([["glass",1.50],["water",1.33],["a clear plastic",1.46],["quartz",1.54],["flint glass",1.65]]);
   var f14=sfR(rf(4.00,7.50),3);
   var v4=sfR(3.00/pair[1],4);
@@ -4889,7 +4981,9 @@ E("u4-89-critical",4,["PH11.8.9"],2,"gen",function(){
     ans, Math.max(0.02*Math.abs(ans),1e-9), sol, {n1:n1});
 });
 
-E("u4-89-snell-cr",4,["PH11.8.9"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Snell's law for the second index, then the wavelength scaled by the index ratio at fixed frequency: the taught chain of 8.9.
+// LEVELBASIS: u4-89-snell-cr=Snell's law for the unknown index, then wavelength scaling at fixed frequency
+E("u4-89-snell-cr",4,["PH11.8.9"],2,"gen",function(){
   var lam1=pick([405,436,470,505,546,589,630]);
   var th1=pick([40,45,50,55]);
   var th2=th1-ri(8,18);
@@ -4904,7 +4998,9 @@ E("u4-89-snell-cr",4,["PH11.8.9"],3,"gen",function(){
     q.figure=p22Refract("water","transparent solid",th1+"\u00B0",th1,th2+"\u00B0",th2);return q;
 });
 
-E("u4-89-tir",4,["PH11.8.9"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Each variant is one check of the taught total-internal-reflection conditions, or the fibre-optics account that restates them.
+// LEVELBASIS: u4-89-tir=the taught total-internal-reflection conditions, one check per variant
+E("u4-89-tir",4,["PH11.8.9"],2,"var",varset([
   function(){
     return mcq("Light inside glass (n = 1.50) strikes a glass to air boundary at 50° from the normal. The critical angle for glass to air is about 42°. What happens?",
       "The light is totally internally reflected, because it is travelling toward the lower index medium above the critical angle",
@@ -4950,7 +5046,9 @@ E("u4-89-tir",4,["PH11.8.9"],3,"var",varset([
   }
 ]));
 
-E("u4-89-claim-index",4,["PH11.8.9"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The flaw is identical on every deal (the sine ratio inverted, the claim always below 1) and the item asks only for the corrected value from the taught formula: error framing without any fresh diagnosis to make.
+// LEVELBASIS: u4-89-claim-index=Snell's law applied once; the dealt claim inverts the ratio on every deal
+E("u4-89-claim-index",4,["PH11.8.9"],2,"gen",function(){
   var th1=sfR(rf(35.0,60.0),3);
   var th2=sfR(th1-rf(8.0,20.0),3);
   var n1=1.00;
@@ -4962,7 +5060,9 @@ E("u4-89-claim-index",4,["PH11.8.9"],3,"gen",function(){
     q.figure=p22Refract("air","unknown solid",gF(th1)+"\u00B0",th1,gF(th2)+"\u00B0",th2);return q;
 });
 
-E("u4-89-angle-to-speed",4,["PH11.8.9"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Snell's law in its speed form, one ratio of sines applied once.
+// LEVELBASIS: u4-89-angle-to-speed=v2 over v1 = sin theta2 over sin theta1, applied once
+E("u4-89-angle-to-speed",4,["PH11.8.9"],2,"gen",function(){
   var v1=sfR(rf(2.80,3.00),3);
   var th1=sfR(rf(38.0,62.0),3);
   var th2=sfR(th1-rf(9.0,20.0),3);
@@ -5153,3 +5253,10 @@ window.__BANK_CRMARKS={"br-b1-speed-compare":2,"br-b2-motion-description":2,"br-
    multiple-choice questions may be stripped to constructed
    response, class a (online-checkable) or b (print/self-check). */
 window.__BANK_BIMODAL={"br-b1-speed-compare":"a","br-b2-motion-description":"b","br-b2-slope-meaning":"a","u1-51-avg-velocity":"a","u1-51-collinear-combo":"a","u1-51-convert-speed":"a","u1-51-distance-vs-disp":"b","u1-51-signed-sum-choice":"a","u1-52-accel-find":"a","u1-52-avgvel-distance":"a","u1-52-pt-graph":"a","u1-52-time-find":"a","u1-52-two-stage":"a","u1-52-vf-accel":"a","u1-52-vt-graph-area":"a","u1-53-boat-speed":"a","u1-53-frame-identify":"a","u1-53-opposite":"a","u1-53-relative-concept":"a","u1-53-wind-roundtrip":"a","u2-61-accel-diagram":"a","u2-61-evaluate-fbd":"b","u2-61-fbd-select":"a","u2-61-netforce-components-mc":"a","u2-62-connected-blocks-mc":"a","u2-62-elevator-mc":"a","u2-62-fma-mc":"a","u2-62-friction-mc":"a","u2-62-law-id":"a","u2-62-system-judgement":"b","u2-62-thirdlaw-pair":"b","u2-62-weight-mass-mc":"a","u2-63-avg-force-mc":"a","u2-63-ft-graph-mc":"a","u2-63-impulse-concept":"b","u2-63-impulse-force-time-mc":"a","u2-63-stopping-tradeoff":"b","u2-64-crumple-why":"b","u2-64-meets-limit":"b","u2-65-explosion-recoil-mc":"a","u2-65-momentum-compare-mc":"a","u2-65-result-judgement":"b","u2-65-stick-velocity-mc":"a","u3-71-total-work":"a","u3-71-work-angle":"a","u3-710-accel-judgement":"a","u3-710-direction":"b","u3-712-best-method":"b","u3-712-classify-mcq":"b","u3-712-elastic-check":"b","u3-713-alpha-decay":"a","u3-713-alpha-properties":"b","u3-713-beta-decay":"a","u3-713-beta-gamma":"b","u3-713-radiation-match":"b","u3-714-half-life-graph":"a","u3-715-claim-judge":"b","u3-715-mass-change-mcq":"a","u3-716-chain-reaction":"b","u3-716-fission":"b","u3-716-fusion":"b","u3-716-per-nucleon":"b","u3-72-change-effect":"a","u3-72-eg-mcq":"a","u3-72-reference-level":"b","u3-73-net-work-mcq":"a","u3-73-sign-of-work":"a","u3-74-mechanical-concept":"b","u3-74-zero-point-shift":"b","u3-75-slide-speed":"a","u3-76-energy-account":"a","u3-77-compare-devices":"b","u3-77-electrical-mcq":"a","u3-78-rank-power":"a","u3-78-time-work":"a","u3-79-graph-k":"a","u3-79-spring-mcq":"a","u4-81-anatomy":"b","u4-81-period-mc":"a","u4-82-combined-mc":"a","u4-82-frequency-mc":"a","u4-83-medium-speed":"b","u4-83-production":"b","u4-84-fixed-free":"b","u4-84-string-mc":"a","u4-84-superposition":"b","u4-85-medium-effect":"b","u4-85-which-travels":"b","u4-86-diffraction":"b","u4-86-diffraction-design":"b","u4-87-direction":"b","u4-87-radar":"b","u4-88-bending":"b","u4-88-frequency-boundary":"a","u4-89-tir":"b"};
+/* ============ Level basis labels (generated) ============ */
+/* Built by assemble-bank.py from the LEVELBASIS comments at each
+   audited entry (November 25, 2026): the criterion that decided
+   the entry's level under the adopted criteria card, shown in
+   teacher mode beside the level on the question card. Entries
+   no audit has covered have no label. */
+window.__BANK_LEVELBASIS={"u1-51-collinear-combo":"signed sum of collinear legs, then displacement over time; the taught two-step of PH11.5.1","u1-51-graphical-add":"resultant of opposed vectors by subtraction, then the scale conversion","u1-52-freefall-cr":"the timeless velocity equation applied once","u1-52-stopping-cr":"the taught two-stage stopping routine: reaction distance plus v squared over 2 mu g","u1-52-stopping-simple":"the taught two-stage stopping routine: reaction distance plus v squared over 2a","u1-52-two-stage":"two-stage motion, the two stage distances added","u1-53-pass-separation":"relative speed for the meeting time, then separation after passing","u1-53-wind-roundtrip":"leg times at the two ground speeds, added","u2-61-evaluate-fbd":"recognition of the section's standard force cautions; one taught relationship per claim","u2-62-angled-pull-friction":"the taught angled-pull routine with the reduced normal force","u2-62-multistep-cr":"the angled-pull routine, then one half a t squared","u2-62-system-judgement":"recognition of the canonical Newton-law claims; one taught relationship per claim","u2-63-stopping-tradeoff":"one application of the impulse-momentum theorem per variant","u2-64-meets-limit":"average force from impulse for two designs, compared with the limit","u2-64-tradeoff":"the balanced option identifiable by tone among absolutist distractors; no weighing is required as delivered","u2-65-collision-cr":"momentum conservation with signs, solved for the unknown mass","u2-65-result-judgement":"recompute the sticking-collision velocity and compare; the report is wrong on every deal","u2-65-unknown-quantity":"momentum conservation solved for the withheld quantity","u3-71-total-work":"work of the push and of friction, added with signs","u3-710-accel-judgement":"a = (k/m) x with the direction toward equilibrium","u3-711-shm-energy-cr":"total energy at the amplitude less elastic potential energy at the displacement","u3-711-speed-at-x":"the SHM energy account, then v from the kinetic energy","u3-711-speed-equilibrium":"one half k A squared set equal to one half m v squared","u3-712-best-method":"recognition of the taught law pairing for the canonical two-stage archetypes","u3-712-classify-mcq":"kinetic energy before and after compared; momentum conserved either way","u3-715-claim-judge":"one application of E = m c squared, compared with the claimed value","u3-715-sun-rate":"energy from power and time, then mass from E = m c squared","u3-716-energy-compare":"one division comparing two stated totals","u3-716-per-nucleon":"mass-energy per event over nucleon count, for both processes","u3-72-change-effect":"proportional reasoning on Ek = one half m v squared across candidate changes","u3-73-friction-stop":"the work-energy theorem with final kinetic energy zero","u3-74-find-height":"mechanical energy minus kinetic energy, over the weight","u3-74-zero-point-shift":"m g times the reference shift, with kinetic energy unchanged","u3-75-energy-cr":"conservation of mechanical energy between two heights","u3-75-pendulum":"v = square root of 2 g h at the lowest point","u3-75-slide-speed":"v = square root of 2 g h, mass cancelling","u3-76-energy-account":"one subtraction: total mechanical energy minus final kinetic energy","u3-76-final-speed-heat":"the energy account with a stated heat loss, solved for the final speed","u3-77-compare-devices":"percent efficiency for two devices, then the difference","u3-78-rank-power":"average power computed for three devices and compared","u4-82-combined-mc":"speed from distance over time, then the wave equation","u4-84-resonance-cr":"the closed-column resonance lengths, then v = f lambda","u4-84-speed-by-resonance":"the gap between successive resonances is half a wavelength","u4-86-diffraction-design":"recognition of the one taught diffraction relationship in both variants","u4-87-both":"the Doppler formula with both motions toward, signs in their standard places","u4-88-wavelength-medium":"speed from the index, then the wave equation in the medium","u4-89-angle-to-speed":"v2 over v1 = sin theta2 over sin theta1, applied once","u4-89-claim-index":"Snell's law applied once; the dealt claim inverts the ratio on every deal","u4-89-snell-cr":"Snell's law for the unknown index, then wavelength scaling at fixed frequency","u4-89-tir":"the taught total-internal-reflection conditions, one check per variant"};

@@ -7,6 +7,54 @@
 // CRMARKS: u2-62-friction-cr=3
 // CRMARKS: u2-64-landing-force=3
 // CRMARKS: u2-65-stick-cr=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u2-61-fbd-select=2
+// CRMARKS: u2-61-netforce-components-mc=3
+// CRMARKS: u2-61-accel-diagram=3
+// CRMARKS: u2-61-evaluate-fbd=4
+// CRMARKS: u2-62-law-id=2
+// CRMARKS: u2-62-thirdlaw-pair=2
+// CRMARKS: u2-62-fma-mc=3
+// CRMARKS: u2-62-weight-mass-mc=3
+// CRMARKS: u2-62-friction-mc=3
+// CRMARKS: u2-62-connected-blocks-mc=3
+// CRMARKS: u2-62-elevator-mc=3
+// CRMARKS: u2-62-system-judgement=4
+// CRMARKS: u2-63-impulse-concept=2
+// CRMARKS: u2-63-impulse-force-time-mc=3
+// CRMARKS: u2-63-avg-force-mc=3
+// CRMARKS: u2-63-ft-graph-mc=3
+// CRMARKS: u2-63-stopping-tradeoff=4
+// CRMARKS: u2-64-crumple-why=2
+// CRMARKS: u2-64-meets-limit=4
+// CRMARKS: u2-65-momentum-compare-mc=3
+// CRMARKS: u2-65-stick-velocity-mc=3
+// CRMARKS: u2-65-explosion-recoil-mc=3
+// CRMARKS: u2-65-result-judgement=4
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u2-61-fbd-select=a
+// BIMODAL: u2-61-netforce-components-mc=a
+// BIMODAL: u2-61-accel-diagram=a
+// BIMODAL: u2-61-evaluate-fbd=b
+// BIMODAL: u2-62-law-id=a
+// BIMODAL: u2-62-thirdlaw-pair=b
+// BIMODAL: u2-62-fma-mc=a
+// BIMODAL: u2-62-weight-mass-mc=a
+// BIMODAL: u2-62-friction-mc=a
+// BIMODAL: u2-62-connected-blocks-mc=a
+// BIMODAL: u2-62-elevator-mc=a
+// BIMODAL: u2-62-system-judgement=b
+// BIMODAL: u2-63-impulse-concept=b
+// BIMODAL: u2-63-impulse-force-time-mc=a
+// BIMODAL: u2-63-avg-force-mc=a
+// BIMODAL: u2-63-ft-graph-mc=a
+// BIMODAL: u2-63-stopping-tradeoff=b
+// BIMODAL: u2-64-crumple-why=b
+// BIMODAL: u2-64-meets-limit=b
+// BIMODAL: u2-65-momentum-compare-mc=a
+// BIMODAL: u2-65-stick-velocity-mc=a
+// BIMODAL: u2-65-explosion-recoil-mc=a
+// BIMODAL: u2-65-result-judgement=b
 
 /* ---------- PH11.6.1 Vectors for force and acceleration ---------- */
 
@@ -172,7 +220,9 @@ E("u2-61-vector-direction",2,["PH11.6.1"],1,"var",varset([
   }
 ]));
 
-E("u2-61-evaluate-fbd",2,["PH11.6.1"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Each variant's claim is decided by one taught relationship (net force zero, a component no larger than its vector, the normal force under an angled pull, friction opposing the slide): the section's standard cautions, recognized rather than diagnosed fresh.
+// LEVELBASIS: u2-61-evaluate-fbd=recognition of the section's standard force cautions; one taught relationship per claim
+E("u2-61-evaluate-fbd",2,["PH11.6.1"],2,"var",varset([
   function(){
     var q=mcq("A student draws a free-body diagram for a wagon rolling east and adds an arrow labelled 'motion force' pointing east, in addition to the pull, friction, gravity, and the normal force. Which judgement of the diagram is correct?",
       "The motion force arrow should be removed, because motion is not a force and only interactions belong on the diagram",
@@ -464,7 +514,9 @@ E("u2-62-force-required",2,["PH11.6.2"],2,"gen",function(){
     {m:m,a:a,mu:mu});
 });
 
-E("u2-62-system-judgement",2,["PH11.6.2"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The four claims are the canonical Newton-law cautions, each decided by one taught relationship (deceleration mu g, apparent weight at constant velocity, third-law pairs acting on different bodies, tension below the pull).
+// LEVELBASIS: u2-62-system-judgement=recognition of the canonical Newton-law claims; one taught relationship per claim
+E("u2-62-system-judgement",2,["PH11.6.2"],2,"var",varset([
   function(){
     return mcq("Two blocks are connected by a rope and pulled along a frictionless surface. A student claims the tension in the rope equals the applied pull, because the rope transmits the pull unchanged. Which judgement is correct?",
       "The claim is wrong: the tension only accelerates the block ahead of the rope, so it is smaller than the applied pull",
@@ -507,7 +559,9 @@ E("u2-62-system-judgement",2,["PH11.6.2"],3,"var",varset([
   }
 ]));
 
-E("u2-62-angled-pull-friction",2,["PH11.6.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Resolve the pull, reduce the normal force, friction, net force over mass: the taught angled-pull routine in its standard order.
+// LEVELBASIS: u2-62-angled-pull-friction=the taught angled-pull routine with the reduced normal force
+E("u2-62-angled-pull-friction",2,["PH11.6.2"],2,"gen",function(){
   var m=sfR(rf(12.0,30.0),3), F, ang, mu, rad, cosR, sinR, Fx, Fy, wt, FN, fr, Fnet;
   do { // resample until the pull clearly beats friction: the sled must actually accelerate forward
     F=sfR(rf(60.0,140),3); ang=pick([28,36,42]); mu=pick([0.100,0.160,0.220,0.280]);
@@ -522,7 +576,9 @@ E("u2-62-angled-pull-friction",2,["PH11.6.2"],3,"gen",function(){
     q.figure=p22AngScene(gF(F)+" N",ang,"pull","friction");return q;
 });
 
-E("u2-62-multistep-cr",2,["PH11.6.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The angled-pull routine carried one step further, to the distance travelled from rest; the added step is itself taught.
+// LEVELBASIS: u2-62-multistep-cr=the angled-pull routine, then one half a t squared
+E("u2-62-multistep-cr",2,["PH11.6.2"],2,"gen",function(){
   var m=sfR(rf(14.0,26.0),3), F=sfR(rf(70.0,150),3), ang=pick([24,32,38]), mu=pick([0.120,0.180,0.240]), t=pick([3,4,5,6]);
   var rad=ang*Math.PI/180, cosR=sfR(Math.cos(rad),3), sinR=sfR(Math.sin(rad),3);
   var Fx=sfR(F*cosR,4), Fy=sfR(F*sinR,4), wt=sfR(m*9.8,4), FN=sfR(wt-Fy,4), fr=sfR(mu*FN,4), Fnet=sfR(Fx-fr,4);
@@ -642,7 +698,9 @@ E("u2-63-impulse-cr",2,["PH11.6.3"],2,"gen",function(){
     {m:m,vi:vi,vf:vf,t:t});
 });
 
-E("u2-63-stopping-tradeoff",2,["PH11.6.3"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Both variants are one application of average force equals change in momentum over time; the second variant's keyed option restates the theorem.
+// LEVELBASIS: u2-63-stopping-tradeoff=one application of the impulse-momentum theorem per variant
+E("u2-63-stopping-tradeoff",2,["PH11.6.3"],2,"var",varset([
   function(){
     return mcq("Two identical cars each slow from the same speed to a stop. One stops in 2.0 s on a dry road, and the other takes 6.0 s on an icy approach with gentle braking. Which judgement correctly compares the average braking forces?",
       "The gentle stop needs about one third of the average force, because the same change in momentum spread over three times the time needs one third of the force",
@@ -792,7 +850,9 @@ E("u2-64-explain-result",2,["PH11.6.4"],2,"var",varset([
   }
 ]));
 
-E("u2-64-tradeoff",2,["PH11.6.4"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. As delivered, the key is the only non-absolutist option in every variant and the distractors are caricatures (always wins, clearly better in every way), so the item is answered by tone rather than by weighing the trade-off: the shortcut test.
+// LEVELBASIS: u2-64-tradeoff=the balanced option identifiable by tone among absolutist distractors; no weighing is required as delivered
+E("u2-64-tradeoff",2,["PH11.6.4"],2,"var",varset([
   function(){
     return mcq("A team must pick a cushioning foam. Very soft foam bottoms out in tests, flattening completely before the egg stops, and very firm foam barely compresses. Which choice and reasoning is best?",
       "Choose a medium foam: it keeps compressing through the whole stop without bottoming out, giving the longest useful stopping time",
@@ -851,7 +911,9 @@ E("u2-64-landing-force",2,["PH11.6.4"],2,"gen",function(){
 // LEVEL: 3 - the full force calculation run twice, with both results judged against a design criterion
 // VARIANTS: four verdict frames (only design A meets the limit / only design B meets the limit / both designs meet the limit / neither design meets the limit), dealt at roughly equal mix, one in four each; the stopping times are dealt at clear margins on the sides of the threshold time the dealt verdict requires
 // LENGTHS: key=57, distractors=60,59,59
-E("u2-64-meets-limit",2,["PH11.6.4"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The landing momentum over the stopping time, run for each design and compared with the stated limit: the taught impulse routine twice, with the comparison at its end.
+// LEVELBASIS: u2-64-meets-limit=average force from impulse for two designs, compared with the limit
+E("u2-64-meets-limit",2,["PH11.6.4"],2,"gen",function(){
   var verdict=ri(0,3);
   var m=sfR(rf(0.0500,0.0700),3), h=sfR(rf(1.80,5.20),3);
   var v=sfR(Math.sqrt(2*9.8*h),4), p=sfR(m*v,4);
@@ -963,7 +1025,9 @@ E("u2-65-explosion-recoil-mc",2,["PH11.6.5"],2,"gen",function(){
     {m1:m1,v1:v1,m2:m2});
 });
 
-E("u2-65-collision-cr",2,["PH11.6.5"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Conservation of momentum with signs, solved for the unknown mass; the rebound is the routine's standard sign case under 6.5.
+// LEVELBASIS: u2-65-collision-cr=momentum conservation with signs, solved for the unknown mass
+E("u2-65-collision-cr",2,["PH11.6.5"],2,"gen",function(){
   var mA=sfR(rf(1.5,5.0),3), vAi=sfR(rf(4.0,10.0),3), vAf=sfR(rf(1.5,4.5),3), vB=sfR(rf(2.0,7.0),3);
   var pi=sfR(mA*vAi,4), pAfmag=sfR(mA*vAf,4), pB=sfR(pi+pAfmag,4), ans=sfR(pB/vB,3);
   return numq("Take east as positive. A cart of mass "+gF(mA)+" kg moving east at "+gF(vAi)+" m/s collides with a stationary cart of unknown mass. After the collision the first cart rebounds west at "+gF(vAf)+" m/s, and the second cart moves east at "+gF(vB)+" m/s. What is the mass of the second cart? Give your answer in kg.",
@@ -972,7 +1036,9 @@ E("u2-65-collision-cr",2,["PH11.6.5"],3,"gen",function(){
     {mA:mA,vAi:vAi,vAf:vAf,vB:vB});
 });
 
-E("u2-65-unknown-quantity",2,["PH11.6.5"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The same conservation routine in each variant, solved for whichever quantity is withheld (a mass, a velocity, an initial speed).
+// LEVELBASIS: u2-65-unknown-quantity=momentum conservation solved for the withheld quantity
+E("u2-65-unknown-quantity",2,["PH11.6.5"],2,"gen",function(){
   var mode=ri(1,3);
   if(mode===1){
     var m1=sfR(rf(1.0,6.0),3), m2=sfR(rf(1.0,6.0),3), vf=sfR(rf(1.5,4.5),3);
@@ -999,7 +1065,9 @@ E("u2-65-unknown-quantity",2,["PH11.6.5"],3,"gen",function(){
     {mode:mode,m1:m1,v1i:v1i,m2:m2,v2i:v2i,v1f:v1f});
 });
 
-E("u2-65-result-judgement",2,["PH11.6.5"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The report is wrong on every deal and the key is the recomputed common velocity: the student recomputes rather than diagnoses, and the verdict never varies.
+// LEVELBASIS: u2-65-result-judgement=recompute the sticking-collision velocity and compare; the report is wrong on every deal
+E("u2-65-result-judgement",2,["PH11.6.5"],2,"gen",function(){
   var m1=sfR(rf(2.0,7.0),3), v1=sfR(rf(3.0,9.0),3), m2=sfR(rf(2.0,7.0),3);
   var p=sfR(m1*v1,4), tot=sfR(m1+m2,4), vf=sfR(p/tot,4), ans=sfR(vf,3);
   var claim=sfR(ans*1.6,3); if(claim===ans){claim=sfR(ans+1.25,3);}

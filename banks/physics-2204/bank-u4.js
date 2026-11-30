@@ -6,6 +6,44 @@
 // CRMARKS: u4-86-doubleslit-cr=3
 // CRMARKS: u4-82-wave-eq-cr=3
 // CRMARKS: u4-84-standing-cr=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u4-81-anatomy=2
+// CRMARKS: u4-81-period-mc=2
+// CRMARKS: u4-82-frequency-mc=2
+// CRMARKS: u4-82-combined-mc=4
+// CRMARKS: u4-83-production=2
+// CRMARKS: u4-83-medium-speed=2
+// CRMARKS: u4-84-fixed-free=2
+// CRMARKS: u4-84-superposition=3
+// CRMARKS: u4-84-string-mc=3
+// CRMARKS: u4-85-medium-effect=3
+// CRMARKS: u4-85-which-travels=3
+// CRMARKS: u4-86-diffraction=2
+// CRMARKS: u4-86-diffraction-design=4
+// CRMARKS: u4-87-direction=3
+// CRMARKS: u4-87-radar=3
+// CRMARKS: u4-88-bending=3
+// CRMARKS: u4-88-frequency-boundary=3
+// CRMARKS: u4-89-tir=4
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u4-81-anatomy=b
+// BIMODAL: u4-81-period-mc=a
+// BIMODAL: u4-82-frequency-mc=a
+// BIMODAL: u4-82-combined-mc=a
+// BIMODAL: u4-83-production=b
+// BIMODAL: u4-83-medium-speed=b
+// BIMODAL: u4-84-fixed-free=b
+// BIMODAL: u4-84-superposition=b
+// BIMODAL: u4-84-string-mc=a
+// BIMODAL: u4-85-medium-effect=b
+// BIMODAL: u4-85-which-travels=b
+// BIMODAL: u4-86-diffraction=b
+// BIMODAL: u4-86-diffraction-design=b
+// BIMODAL: u4-87-direction=b
+// BIMODAL: u4-87-radar=b
+// BIMODAL: u4-88-bending=b
+// BIMODAL: u4-88-frequency-boundary=a
+// BIMODAL: u4-89-tir=b
 
 /* ---------- 8.1 Wave characteristics ---------- */
 
@@ -175,7 +213,9 @@ E("u4-82-wave-eq-cr",4,["PH11.8.2"],2,"gen",function(){
     ans, Math.max(0.02*Math.abs(ans),1e-9), sol, {v:v,T:T});
 });
 
-E("u4-82-combined-mc",4,["PH11.8.2"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Speed from the travel data, then lambda = v / f: two taught steps of the wave equation's section, in sequence.
+// LEVELBASIS: u4-82-combined-mc=speed from distance over time, then the wave equation
+E("u4-82-combined-mc",4,["PH11.8.2"],2,"gen",function(){
   var D=sfR(rf(30.0,300),3);
   var t=sfR(rf(2.0,20.0),3);
   var f=sfR(rf(2.0,60.0),3);
@@ -425,7 +465,9 @@ E("u4-84-closed-fundamental",4,["PH11.8.4"],2,"gen",function(){
     q.figure=p22Column("closed",1,gF(L)+" m","fundamental");return q;
 });
 
-E("u4-84-resonance-cr",4,["PH11.8.4"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The closed-column lengths lambda/4, 3 lambda/4, 5 lambda/4 give the wavelength, then v = f lambda: the taught resonance routine.
+// LEVELBASIS: u4-84-resonance-cr=the closed-column resonance lengths, then v = f lambda
+E("u4-84-resonance-cr",4,["PH11.8.4"],2,"gen",function(){
   var ctx=pick(["A resonance tube closed at one end","A bottle blown across the top","A length of pipe closed at one end"]);
   var r=ri(1,3);
   var odd=2*r-1;
@@ -443,7 +485,9 @@ E("u4-84-resonance-cr",4,["PH11.8.4"],3,"gen",function(){
     q.figure=p22Column("closed",odd,gF(L)+" m",word+" resonance");return q;
 });
 
-E("u4-84-speed-by-resonance",4,["PH11.8.4"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Successive resonance lengths are half a wavelength apart, then v = f lambda: the standard form of the resonance experiment's analysis.
+// LEVELBASIS: u4-84-speed-by-resonance=the gap between successive resonances is half a wavelength
+E("u4-84-speed-by-resonance",4,["PH11.8.4"],2,"gen",function(){
   var lam=sfR(rf(0.650,1.25),3);
   var vT=sfR(rf(335,350),3);
   var f=sfR(vT/lam,3);
@@ -685,7 +729,9 @@ E("u4-86-slit-separation",4,["PH11.8.6"],2,"gen",function(){
     q.figure=p22Slit("?",gF(Lm)+" m",gF(xMm)+" mm",m);return q;
 });
 
-E("u4-86-diffraction-design",4,["PH11.8.6"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Both variants are decided by the one taught relationship, that spreading grows as the opening approaches the wavelength; the claim variant is that relationship with the colours reversed.
+// LEVELBASIS: u4-86-diffraction-design=recognition of the one taught diffraction relationship in both variants
+E("u4-86-diffraction-design",4,["PH11.8.6"],2,"var",varset([
   function(){
     var w=pick([520,560,600]);
     return mcq("A class wants light of wavelength "+w+" nm to spread out as much as possible after passing through a single opening. They can choose an opening of width 0.50 mm, 0.050 mm, or 0.0050 mm. Which choice gives the most spreading, and why?",
@@ -835,7 +881,9 @@ E("u4-87-radar",4,["PH11.8.7"],2,"var",varset([
   }
 ]));
 
-E("u4-87-both",4,["PH11.8.7"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The Doppler formula with both signs in their toward-and-toward places: the standard case of the routine, no sign ever in doubt across deals.
+// LEVELBASIS: u4-87-both=the Doppler formula with both motions toward, signs in their standard places
+E("u4-87-both",4,["PH11.8.7"],2,"gen",function(){
   var f0=sfR(rf(300,750),3);
   var vs=sfR(rf(8.00,30.0),3);
   var vo=sfR(rf(4.00,25.0),3);
@@ -922,7 +970,9 @@ E("u4-88-frequency-boundary",4,["PH11.8.8"],2,"gen",function(){
     sol,{lam0:lam0,n:pair[1]});
 });
 
-E("u4-88-wavelength-medium",4,["PH11.8.8"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Speed from c over n, then lambda = v / f at the unchanged frequency: two taught steps.
+// LEVELBASIS: u4-88-wavelength-medium=speed from the index, then the wave equation in the medium
+E("u4-88-wavelength-medium",4,["PH11.8.8"],2,"gen",function(){
   var pair=pick([["glass",1.50],["water",1.33],["a clear plastic",1.46],["quartz",1.54],["flint glass",1.65]]);
   var f14=sfR(rf(4.00,7.50),3);
   var v4=sfR(3.00/pair[1],4);
@@ -958,7 +1008,9 @@ E("u4-89-critical",4,["PH11.8.9"],2,"gen",function(){
     ans, Math.max(0.02*Math.abs(ans),1e-9), sol, {n1:n1});
 });
 
-E("u4-89-snell-cr",4,["PH11.8.9"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Snell's law for the second index, then the wavelength scaled by the index ratio at fixed frequency: the taught chain of 8.9.
+// LEVELBASIS: u4-89-snell-cr=Snell's law for the unknown index, then wavelength scaling at fixed frequency
+E("u4-89-snell-cr",4,["PH11.8.9"],2,"gen",function(){
   var lam1=pick([405,436,470,505,546,589,630]);
   var th1=pick([40,45,50,55]);
   var th2=th1-ri(8,18);
@@ -973,7 +1025,9 @@ E("u4-89-snell-cr",4,["PH11.8.9"],3,"gen",function(){
     q.figure=p22Refract("water","transparent solid",th1+"\u00B0",th1,th2+"\u00B0",th2);return q;
 });
 
-E("u4-89-tir",4,["PH11.8.9"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Each variant is one check of the taught total-internal-reflection conditions, or the fibre-optics account that restates them.
+// LEVELBASIS: u4-89-tir=the taught total-internal-reflection conditions, one check per variant
+E("u4-89-tir",4,["PH11.8.9"],2,"var",varset([
   function(){
     return mcq("Light inside glass (n = 1.50) strikes a glass to air boundary at 50° from the normal. The critical angle for glass to air is about 42°. What happens?",
       "The light is totally internally reflected, because it is travelling toward the lower index medium above the critical angle",
@@ -1019,7 +1073,9 @@ E("u4-89-tir",4,["PH11.8.9"],3,"var",varset([
   }
 ]));
 
-E("u4-89-claim-index",4,["PH11.8.9"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The flaw is identical on every deal (the sine ratio inverted, the claim always below 1) and the item asks only for the corrected value from the taught formula: error framing without any fresh diagnosis to make.
+// LEVELBASIS: u4-89-claim-index=Snell's law applied once; the dealt claim inverts the ratio on every deal
+E("u4-89-claim-index",4,["PH11.8.9"],2,"gen",function(){
   var th1=sfR(rf(35.0,60.0),3);
   var th2=sfR(th1-rf(8.0,20.0),3);
   var n1=1.00;
@@ -1031,7 +1087,9 @@ E("u4-89-claim-index",4,["PH11.8.9"],3,"gen",function(){
     q.figure=p22Refract("air","unknown solid",gF(th1)+"\u00B0",th1,gF(th2)+"\u00B0",th2);return q;
 });
 
-E("u4-89-angle-to-speed",4,["PH11.8.9"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Snell's law in its speed form, one ratio of sines applied once.
+// LEVELBASIS: u4-89-angle-to-speed=v2 over v1 = sin theta2 over sin theta1, applied once
+E("u4-89-angle-to-speed",4,["PH11.8.9"],2,"gen",function(){
   var v1=sfR(rf(2.80,3.00),3);
   var th1=sfR(rf(38.0,62.0),3);
   var th2=sfR(th1-rf(9.0,20.0),3);
