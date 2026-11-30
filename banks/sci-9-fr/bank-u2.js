@@ -13,6 +13,127 @@
 // CRMARKS: s9f-u2-cr-conclusion=3
 // CRMARKS: s9f-u2-cr-trends=3
 // CRMARKS: s9f-u2-cr-classify-change=3
+// CRMARKS: s9f-u2-cr-changement-preuves=4
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: s9f-u2-chem-property=2
+// CRMARKS: s9f-u2-property-cases=2
+// CRMARKS: s9f-u2-particle-table=2
+// CRMARKS: s9f-u2-atom-def=2
+// CRMARKS: s9f-u2-counts-gen=2
+// CRMARKS: s9f-u2-atom-figure=3
+// CRMARKS: s9f-u2-symbol-gen=2
+// CRMARKS: s9f-u2-name-gen=2
+// CRMARKS: s9f-u2-case-rule=2
+// CRMARKS: s9f-u2-latin-symbols=3
+// CRMARKS: s9f-u2-co-versus-co=3
+// CRMARKS: s9f-u2-metal-props=2
+// CRMARKS: s9f-u2-period-family=2
+// CRMARKS: s9f-u2-locate-gen=2
+// CRMARKS: s9f-u2-metalloid=2
+// CRMARKS: s9f-u2-family-props=3
+// CRMARKS: s9f-u2-valence-gen=2
+// CRMARKS: s9f-u2-bohr-levels=2
+// CRMARKS: s9f-u2-noble-full=3
+// CRMARKS: s9f-u2-same-family-why=3
+// CRMARKS: s9f-u2-atoms-in-formula=2
+// CRMARKS: s9f-u2-compound-name-gen=2
+// CRMARKS: s9f-u2-recognize-names=3
+// CRMARKS: s9f-u2-change-sort=2
+// CRMARKS: s9f-u2-evidence-change=2
+// CRMARKS: s9f-u2-particle-view=3
+// CRMARKS: s9f-u2-earlier-ideas=3
+// CRMARKS: s9f-u2-law-theory=2
+// CRMARKS: s9f-u2-confidence=3
+// CRMARKS: s9f-u2-model-order=2
+// CRMARKS: s9f-u2-scientist-match=3
+// CRMARKS: s9f-u2-model-change-why=3
+// CRMARKS: s9f-u2-foil-result=2
+// CRMARKS: s9f-u2-foil-inference=3
+// CRMARKS: s9f-u2-settings-cases=3
+// CRMARKS: s9f-u2-precise-word=2
+// CRMARKS: s9f-u2-mendeleev=3
+// CRMARKS: s9f-u2-gaps=3
+// CRMARKS: s9f-u2-need-drives=3
+// CRMARKS: s9f-u2-tech-analysis=2
+// CRMARKS: s9f-u2-design-impact=3
+// CRMARKS: s9f-u2-function-basis=3
+// CRMARKS: s9f-u2-decision-balance=3
+// CRMARKS: s9f-u2-whmis-action=2
+// CRMARKS: s9f-u2-msds-use=2
+// CRMARKS: s9f-u2-hypothesis-form=2
+// CRMARKS: s9f-u2-data-table-fig=2
+// CRMARKS: s9f-u2-display-choice=2
+// CRMARKS: s9f-u2-organize-format=2
+// CRMARKS: s9f-u2-units-heading=2
+// CRMARKS: s9f-u2-new-question-pt=2
+// CRMARKS: s9f-u2-trend-graph=2
+// CRMARKS: s9f-u2-flame-safety=2
+// CRMARKS: s9f-u2-new-question-change=2
+// CRMARKS: s9f-u2-follow-up-q=3
+// CRMARKS: s9f-u2-flame-table=2
+// CRMARKS: s9f-u2-loi-theorie-juger=2
+// CRMARKS: s9f-u2-terme-precis=2
+// CRMARKS: s9f-u2-periodique-preuves=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: s9f-u2-chem-property=a
+// BIMODAL: s9f-u2-property-cases=a
+// BIMODAL: s9f-u2-particle-table=b
+// BIMODAL: s9f-u2-atom-def=a
+// BIMODAL: s9f-u2-counts-gen=a
+// BIMODAL: s9f-u2-atom-figure=a
+// BIMODAL: s9f-u2-symbol-gen=a
+// BIMODAL: s9f-u2-name-gen=a
+// BIMODAL: s9f-u2-case-rule=b
+// BIMODAL: s9f-u2-latin-symbols=b
+// BIMODAL: s9f-u2-co-versus-co=b
+// BIMODAL: s9f-u2-metal-props=a
+// BIMODAL: s9f-u2-period-family=a
+// BIMODAL: s9f-u2-locate-gen=a
+// BIMODAL: s9f-u2-metalloid=a
+// BIMODAL: s9f-u2-family-props=b
+// BIMODAL: s9f-u2-valence-gen=a
+// BIMODAL: s9f-u2-bohr-levels=a
+// BIMODAL: s9f-u2-noble-full=b
+// BIMODAL: s9f-u2-same-family-why=a
+// BIMODAL: s9f-u2-atoms-in-formula=a
+// BIMODAL: s9f-u2-compound-name-gen=a
+// BIMODAL: s9f-u2-recognize-names=a
+// BIMODAL: s9f-u2-change-sort=a
+// BIMODAL: s9f-u2-evidence-change=a
+// BIMODAL: s9f-u2-particle-view=b
+// BIMODAL: s9f-u2-earlier-ideas=b
+// BIMODAL: s9f-u2-law-theory=b
+// BIMODAL: s9f-u2-confidence=b
+// BIMODAL: s9f-u2-model-order=a
+// BIMODAL: s9f-u2-scientist-match=b
+// BIMODAL: s9f-u2-model-change-why=b
+// BIMODAL: s9f-u2-foil-result=b
+// BIMODAL: s9f-u2-foil-inference=b
+// BIMODAL: s9f-u2-settings-cases=b
+// BIMODAL: s9f-u2-precise-word=b
+// BIMODAL: s9f-u2-mendeleev=b
+// BIMODAL: s9f-u2-gaps=b
+// BIMODAL: s9f-u2-need-drives=b
+// BIMODAL: s9f-u2-tech-analysis=b
+// BIMODAL: s9f-u2-design-impact=b
+// BIMODAL: s9f-u2-function-basis=b
+// BIMODAL: s9f-u2-decision-balance=b
+// BIMODAL: s9f-u2-whmis-action=b
+// BIMODAL: s9f-u2-msds-use=b
+// BIMODAL: s9f-u2-hypothesis-form=b
+// BIMODAL: s9f-u2-data-table-fig=b
+// BIMODAL: s9f-u2-display-choice=b
+// BIMODAL: s9f-u2-organize-format=b
+// BIMODAL: s9f-u2-units-heading=b
+// BIMODAL: s9f-u2-new-question-pt=b
+// BIMODAL: s9f-u2-trend-graph=a
+// BIMODAL: s9f-u2-flame-safety=b
+// BIMODAL: s9f-u2-new-question-change=b
+// BIMODAL: s9f-u2-follow-up-q=b
+// BIMODAL: s9f-u2-flame-table=a
+// BIMODAL: s9f-u2-loi-theorie-juger=b
+// BIMODAL: s9f-u2-terme-precis=a
+// BIMODAL: s9f-u2-periodique-preuves=b
 // Sciences 9, Unité 2 : Les atomes, les éléments et les composés
 // (SC9.4.1 à SC9.6.10), banque construite le Nov 16, 2026, selon la
 // spécification d'auteur de l'unité Atomes. Toutes les questions
@@ -89,10 +210,14 @@ E("s9f-u2-counts-gen", 2, ["SC9.4.2"], 2, "gen", function () {
   ]);
   return mcq(c.p, c.k, c.d, c.s, {});
 }, ["Dans un atome neutre, compare les charges positives et négatives.", "Neutre veut dire : autant d'électrons que de protons."]);
-E("s9f-u2-atom-figure", 2, ["SC9.4.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. One recalled fact (the particles on the levels around the centre are electrons, negative) plus locating the numbered particle in the canonical diagram finishes the item. Level 1 boundary.
+// LEVELBASIS: s9f-u2-atom-figure=identify the electron on the canonical Bohr diagram from its place and charge (SC9.4.2)
+E("s9f-u2-atom-figure", 2, ["SC9.4.2"], 1, "var", varset([
   function () { var q = mcq("Sur le schéma, que représente la particule numérotée 2, située sur un niveau autour du centre?", "Un électron, la particule négative qui occupe les niveaux d'énergie autour du noyau", ["Un proton, la particule négative qui occupe les niveaux d'énergie autour du noyau", "Un neutron, la particule négative qui occupe les niveaux d'énergie autour du noyau", "Un électron, la particule positive qui occupe le centre dense de l'atome entier"], "Sur un modèle de Bohr, le centre (numéro 1) est le noyau, qui contient protons et neutrons. Les particules placées sur les ellipses autour du noyau (numéro 2) sont les électrons, de charge négative, répartis sur les niveaux d'énergie.", {}); q.figure = s9fu2AtomSVG(); return q; }
 ]), ["L'emplacement décide : autour du noyau, ce ne peut être qu'une seule particule.", "Les protons et les neutrons ne quittent pas le noyau."]);
-E("s9f-u2-cr-atom-model", 2, ["SC9.4.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught Bohr construction run once (nucleus from the given counts, electrons filled 2 then 1) plus the model's taught limit. Level 2 boundary.
+// LEVELBASIS: s9f-u2-cr-atom-model=run the taught Bohr construction for lithium and name the model's taught limit (SC9.4.2)
+E("s9f-u2-cr-atom-model", 2, ["SC9.4.2"], 2, "var", varset([
   function () { return textq("Dessine en mots le modèle de Bohr d'un atome de lithium (3 protons, 4 neutrons) : décris le noyau, puis la répartition des électrons sur les niveaux d'énergie, et nomme UNE limite de ce modèle. (3 points)", ["noyau : 3 protons et 4 neutrons au centre", "électrons : 3 au total, 2 sur le premier niveau et 1 sur le deuxième niveau", "limite : le modèle place les électrons sur des trajets fixes, ce qui simplifie leur comportement réel"], "<b>Réponse modèle :</b> Le noyau, au centre, contient 3 protons et 4 neutrons. L'atome neutre compte 3 électrons : le premier niveau d'énergie, qui peut en contenir 2, est rempli, et le troisième électron occupe le deuxième niveau. Une limite du modèle de Bohr : il représente les électrons sur des trajets fixes et bien définis autour du noyau, alors que leur comportement réel ne se laisse pas décrire comme de simples orbites.<br><br><b>Points d'attribution :</b> 1 point pour le noyau correctement composé. 1 point pour la répartition 2 puis 1 des trois électrons. 1 point pour une limite pertinente du modèle.", {}); }
 ]), ["Pense à la structure de la réponse : une idée complète par point.", "Relis la question et vérifie que chaque partie demandée est traitée."]);
 E("s9f-u2-symbol-gen", 2, ["SC9.4.3"], 1, "gen", function () {
@@ -138,7 +263,9 @@ E("s9f-u2-locate-gen", 2, ["SC9.4.4"], 2, "gen", function () {
 E("s9f-u2-metalloid", 2, ["SC9.4.4"], 2, "var", varset([
   function () { return mcq("Le silicium sert dans les puces d'ordinateur parce qu'il conduit l'électricité de façon contrôlable. À quelle catégorie appartient-il?", "Aux métalloïdes, dont la conductivité intermédiaire se situe entre celle des métaux et celle des non-métaux", ["Aux métaux de transition, dont la conductivité intermédiaire se situe entre celle des métaux et des non-métaux", "Aux non-métaux, dont la conductivité intermédiaire se situe entre celle des métaux et des gaz nobles", "Aux gaz nobles, dont la conductivité intermédiaire se situe entre celle des métaux et des non-métaux"], "Le silicium est un métalloïde : ses propriétés sont intermédiaires. Sa conductivité, faible mais contrôlable, en fait un semi-conducteur idéal pour l'électronique, ni aussi conducteur qu'un métal ni isolant comme un non-métal.", {}); }
 ]), ["Une conductivité « entre les deux » est la signature des métalloïdes.", "Pense à la ligne en escalier du tableau périodique."]);
-E("s9f-u2-family-props", 2, ["SC9.4.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught family organization applied to the sodium, potassium and magnesium contrast. Level 2 boundary.
+// LEVELBASIS: s9f-u2-family-props=apply the taught family organization to the sodium, potassium and magnesium contrast (SC9.4.4)
+E("s9f-u2-family-props", 2, ["SC9.4.4"], 2, "var", varset([
   function () { return mcq("Le sodium et le potassium réagissent vivement avec l'eau, tandis que le magnésium y réagit à peine. Quelle organisation du tableau périodique explique cette différence?", "Le sodium et le potassium sont dans la même famille très réactive, alors que le magnésium appartient à une autre famille", ["Le sodium et le potassium sont dans la même période très réactive, alors que le magnésium appartient à une autre famille", "Le sodium et le potassium ont la même masse que l'eau, alors que le magnésium appartient à une autre famille", "Le sodium et le potassium sont des non-métaux réactifs, alors que le magnésium appartient à une autre famille"], "Les familles (colonnes) regroupent des éléments aux comportements semblables. Le sodium et le potassium sont des métaux alcalins de la première famille, très réactifs avec l'eau. Le magnésium, dans la famille voisine, est un métal alcalino-terreux beaucoup moins réactif avec l'eau froide.", {}); }
 ]), ["La ressemblance chimique se lit dans les colonnes.", "Sodium et potassium partagent une colonne célèbre pour sa réactivité."]);
 E("s9f-u2-valence-gen", 2, ["SC9.4.5"], 1, "gen", function () {
@@ -154,10 +281,14 @@ E("s9f-u2-bohr-levels", 2, ["SC9.4.5"], 2, "var", varset([
 E("s9f-u2-noble-full", 2, ["SC9.4.5"], 2, "var", varset([
   function () { return mcq("Pourquoi les gaz nobles réagissent-ils très peu avec les autres éléments?", "Parce que leur dernier niveau d'énergie est déjà complet, ce qui les rend particulièrement stables", ["Parce que leur dernier niveau d'énergie est déjà vide, ce qui les rend particulièrement stables", "Parce qu'ils n'ont aucun électron, ce qui les rend particulièrement stables et inertes", "Parce qu'ils ont un seul proton, ce qui les rend particulièrement stables et inertes"], "La stabilité d'un atome est liée à un dernier niveau complet : 2 électrons pour l'hélium, 8 pour le néon et l'argon. Les gaz nobles ont déjà cette configuration, donc ils n'ont pas tendance à gagner, perdre ou partager des électrons.", {}); }
 ]), ["Un niveau externe complet est l'état recherché par les autres éléments.", "Les autres éléments réagissent justement pour compléter leur dernier niveau."]);
-E("s9f-u2-same-family-why", 2, ["SC9.4.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught single valence electron account recognized among mass, proton-count and full-level versions. Recognition test.
+// LEVELBASIS: s9f-u2-same-family-why=recognize the taught single valence electron account of a family's shared behaviour (SC9.4.5)
+E("s9f-u2-same-family-why", 2, ["SC9.4.5"], 2, "var", varset([
   function () { return mcq("Le lithium, le sodium et le potassium sont dans la même famille et réagissent tous avec l'eau, de plus en plus fort. Quelle caractéristique commune explique leur comportement semblable?", "Ils ont chacun un seul électron sur leur dernier niveau, qu'ils perdent facilement lors des réactions", ["Ils ont chacun huit électrons sur leur dernier niveau, qu'ils perdent facilement lors des réactions", "Ils ont chacun le même nombre de protons, qu'ils perdent facilement lors des réactions chimiques", "Ils ont chacun la même masse atomique, qu'ils perdent facilement lors des réactions chimiques"], "Les métaux alcalins ont tous un seul électron externe. Le perdre leur donne un niveau complet, ce qui rend la réaction facile et semblable pour toute la famille. En descendant la famille, cet électron est de plus en plus loin du noyau et part de plus en plus facilement, d'où une réactivité croissante.", {}); }
 ]), ["La famille partage le même nombre d'électrons externes.", "Un électron externe unique, facile à perdre."]);
-E("s9f-u2-energy-level-def", 2, ["SC9.4.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. One taught definition reproduced against corrupted versions; no case is applied. Level 1 boundary.
+// LEVELBASIS: s9f-u2-energy-level-def=reproduce the taught definition of an energy level against corrupted versions (SC9.4.5)
+E("s9f-u2-energy-level-def", 2, ["SC9.4.5"], 1, "var", varset([
   function () { return mcq("Quel énoncé définit correctement un niveau d'énergie dans le modèle de Bohr?", "Une région autour du noyau où se trouvent les électrons, chaque région ayant une capacité maximale propre", ["Une région à l'intérieur du noyau où se trouvent les électrons, chaque région ayant une capacité maximale propre", "Une région autour du noyau où se trouvent les protons, chaque région ayant une capacité maximale propre", "Une région fixe dans le tableau périodique où se trouvent les familles, chacune ayant une capacité propre"], "Dans le modèle de Bohr, les électrons occupent des niveaux d'énergie autour du noyau, comme des étages successifs. Chaque niveau a une capacité maximale (2, puis 8, puis 8 pour les premiers éléments), et on remplit les niveaux en commençant par le plus proche du noyau.", {}); }
 ]), ["Les niveaux sont autour du noyau, jamais dedans.", "Imagine des étages autour d'un centre, remplis de bas en haut."]);
 E("s9f-u2-atoms-in-formula", 2, ["SC9.4.6"], 1, "gen", function () {
@@ -177,7 +308,9 @@ E("s9f-u2-compound-name-gen", 2, ["SC9.4.6"], 2, "gen", function () {
   ]);
   return mcq(c.p, c.k, c.d, c.s, {});
 }, ["Les préfixes des noms (mono, di) annoncent les indices.", "Attention à la casse : C n'est pas Co."]);
-E("s9f-u2-recognize-names", 2, ["SC9.4.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. Every option states the same combining ratio (two external electrons, two chlorines), so the delivered work is recalling the written formula MgCl2 and the symbol Mg against Mn. Level 1 boundary.
+// LEVELBASIS: s9f-u2-recognize-names=recall the written formula of magnesium chloride, the combining ratio being stated in every option (SC9.4.6)
+E("s9f-u2-recognize-names", 2, ["SC9.4.6"], 1, "var", varset([
   function () { return mcq("On lit sur une étiquette : « contient du chlorure de magnésium ». Quelle formule correspond à ce composé courant?", "MgCl<sub>2</sub>, car le magnésium, de la famille à 2 électrons externes, se combine à deux chlores", ["MgCl, car le magnésium, de la famille à 2 électrons externes, se combine à deux chlores", "Mg<sub>2</sub>Cl, car le magnésium, de la famille à 2 électrons externes, se combine à deux chlores", "MnCl<sub>2</sub>, car le magnésium, de la famille à 2 électrons externes, se combine à deux chlores"], "Le chlorure de magnésium s'écrit MgCl<sub>2</sub> : le magnésium (symbole Mg, à ne pas confondre avec Mn, le manganèse) cède ses 2 électrons externes à deux atomes de chlore, qui en acceptent un chacun. La formule reflète cet équilibre.", {}); }
 ]), ["Vérifie d'abord le symbole du magnésium.", "Deux électrons à donner, un électron à recevoir par chlore."]);
 E("s9f-u2-cr-formulas", 2, ["SC9.4.6"], 2, "var", varset([
@@ -193,7 +326,9 @@ E("s9f-u2-change-sort", 2, ["SC9.4.7"], 1, "gen", function () {
 E("s9f-u2-evidence-change", 2, ["SC9.4.7"], 2, "var", varset([
   function () { return mcq("Un comprimé effervescent est déposé dans l'eau : des bulles se forment et la température du verre change légèrement. Que peut-on conclure?", "Un changement chimique a probablement eu lieu, car un gaz nouveau s'est dégagé pendant la réaction observée", ["Un changement physique a probablement eu lieu, car un gaz nouveau s'est dégagé pendant la réaction observée", "Aucun changement n'a eu lieu, car un gaz nouveau s'est dégagé pendant la réaction observée seulement", "Un changement chimique est impossible, car les bulles prouvent toujours une simple ébullition de l'eau"], "La production d'un gaz qui n'était pas là au départ est un indice classique de changement chimique, surtout combinée à un changement de température. L'ébullition produit aussi des bulles, mais ici il n'y a aucun chauffage : le gaz vient d'une réaction.", {}); }
 ]), ["Combine les deux indices : gaz nouveau et température qui change.", "Des bulles sans chauffage ne sont pas de la vapeur."]);
-E("s9f-u2-new-substance", 2, ["SC9.4.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. The stem states the deciding facts outright (the bent nail keeps iron's chemical properties, the rusted one no longer has them), so one recalled criterion, a new substance forms, finishes both cases. Level 1 boundary.
+// LEVELBASIS: s9f-u2-new-substance=match the taught new substance criterion to two cases whose deciding facts the stem states (SC9.4.7)
+E("s9f-u2-new-substance", 2, ["SC9.4.7"], 1, "var", varset([
   function () { return mcq("Un clou en fer et un clou en fer plié ont les mêmes propriétés chimiques, mais un clou rouillé n'a plus celles du fer. Quelle conclusion est juste?", "Plier est un changement physique qui conserve la substance; rouiller est un changement chimique qui la transforme", ["Plier est un changement chimique qui conserve la substance; rouiller est un changement physique qui la transforme", "Plier et rouiller sont deux changements physiques, car le clou garde la même forme générale dans les deux cas", "Plier et rouiller sont deux changements chimiques, car le clou change d'apparence dans les deux cas étudiés"], "Le critère décisif est la substance : plié, le clou reste du fer avec les mêmes propriétés; rouillé, il est devenu en surface une substance nouvelle, la rouille, friable et différente. Le premier changement est physique, le second est chimique.", {}); }
 ]), ["Compare les propriétés avant et après, pas seulement l'apparence.", "La rouille n'est plus du fer; le fer plié est encore du fer."]);
 E("s9f-u2-cr-changes", 2, ["SC9.4.7"], 2, "var", varset([
@@ -205,7 +340,9 @@ E("s9f-u2-matter-or-not", 2, ["SC9.5.1"], 1, "var", varset([
 E("s9f-u2-particle-view", 2, ["SC9.5.1"], 2, "var", varset([
   function () { return mcq("Comment la conception actuelle de la matière diffère-t-elle de l'idée ancienne des quatre éléments (terre, air, feu, eau)?", "Elle décrit la matière comme faite de particules minuscules combinées en plus d'une centaine d'éléments distincts", ["Elle décrit la matière comme faite de quatre éléments seulement combinés en proportions variables et continues", "Elle décrit la matière comme un tout continu sans particules, formé d'une centaine d'éléments distincts", "Elle décrit la matière comme faite de particules identiques partout, sans aucun élément distinct"], "Les penseurs anciens expliquaient la matière par quatre éléments continus. La conception actuelle est particulaire : toute matière est faite d'atomes, et il existe plus d'une centaine d'éléments chimiques distincts dont les combinaisons forment toutes les substances.", {}); }
 ]), ["Deux changements : des particules, et beaucoup plus d'éléments.", "Quatre éléments continus contre une centaine d'éléments particulaires."]);
-E("s9f-u2-earlier-ideas", 2, ["SC9.5.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught account (an idea without verifiable evidence stays speculation) recognized among false publication and proof claims. Recognition test.
+// LEVELBASIS: s9f-u2-earlier-ideas=recognize the taught evidence account of why Democritus's idea was not retained (SC9.5.1)
+E("s9f-u2-earlier-ideas", 2, ["SC9.5.1"], 2, "var", varset([
   function () { return mcq("Démocrite proposait déjà des particules indivisibles, mais son idée n'a pas été retenue pendant des siècles. Pourquoi?", "Parce qu'aucune expérience de son époque ne permettait de vérifier l'existence de ces particules invisibles", ["Parce que ses particules ont été observées directement et jugées trop petites pour être importantes", "Parce que les expériences de son époque prouvaient que la matière était parfaitement continue", "Parce qu'il avait publié ses résultats dans un journal scientifique que personne ne lisait alors"], "Une idée scientifique a besoin de preuves vérifiables. À l'époque de Démocrite, aucun instrument ne permettait d'observer ou de tester des particules invisibles; l'idée est restée une spéculation jusqu'à ce que des expériences, bien plus tard, appuient la théorie particulaire.", {}); }
 ]), ["Une idée sans preuve vérifiable ne s'impose pas en sciences.", "Les instruments de l'époque ne voyaient pas l'infiniment petit."]);
 E("s9f-u2-law-theory", 2, ["SC9.5.2"], 1, "var", varset([
@@ -220,7 +357,9 @@ E("s9f-u2-model-order", 2, ["SC9.5.3"], 1, "var", varset([
 E("s9f-u2-scientist-match", 2, ["SC9.5.3"], 2, "var", varset([
   function () { return mcq("Quel jumelage scientifique et apport est exact?", "Thomson a découvert l'électron et proposé un modèle où les électrons sont répartis dans une masse positive", ["Dalton a découvert l'électron et proposé un modèle où les électrons sont répartis dans une masse positive", "Bohr a découvert le noyau et proposé un modèle où les électrons sont répartis dans une masse positive", "Rutherford a découvert l'électron et proposé un modèle où les électrons sont répartis dans une masse positive"], "Thomson a démontré l'existence des électrons, des particules négatives beaucoup plus légères que l'atome, et les a imaginés répartis dans une matière positive diffuse. Dalton pensait l'atome indivisible, Rutherford a découvert le noyau, et Bohr a ajouté les niveaux d'énergie.", {}); }
 ]), ["L'électron a été découvert avant le noyau.", "Le modèle « masse positive parsemée d'électrons » porte le nom de Thomson."]);
-E("s9f-u2-model-change-why", 2, ["SC9.5.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught new evidence account of the model's changes recognized among weariness and naming motives. Recognition test.
+// LEVELBASIS: s9f-u2-model-change-why=recognize the taught new evidence account of the atomic model's changes (SC9.5.3)
+E("s9f-u2-model-change-why", 2, ["SC9.5.3"], 2, "var", varset([
   function () { return mcq("Pourquoi le modèle de l'atome a-t-il changé plusieurs fois entre Dalton et Bohr?", "Parce que de nouvelles expériences révélaient des faits que le modèle précédent ne pouvait pas expliquer", ["Parce que les scientifiques se lassaient de chaque modèle après quelques années d'utilisation scolaire", "Parce que chaque génération voulait donner son nom à un modèle sans tenir compte des preuves", "Parce que les instruments anciens inventaient des résultats que les modèles devaient suivre"], "Chaque changement suit une preuve nouvelle : la découverte de l'électron oblige à abandonner l'atome indivisible de Dalton; l'expérience de la feuille d'or oblige à placer la masse dans un noyau; les niveaux de Bohr expliquent mieux la stabilité et les spectres. Les modèles changent quand les preuves l'exigent.", {}); }
 ]), ["Le moteur du changement est la preuve expérimentale.", "Un modèle survit tant qu'il explique les faits connus."]);
 E("s9f-u2-cr-atomic-history", 2, ["SC9.5.3"], 2, "var", varset([
@@ -232,7 +371,9 @@ E("s9f-u2-foil-result", 2, ["SC9.5.4"], 1, "var", varset([
 E("s9f-u2-foil-inference", 2, ["SC9.5.4"], 2, "var", varset([
   function () { return mcq("Que peut-on déduire du fait que la grande majorité des particules alpha traversaient la feuille sans dévier?", "Que l'atome est composé surtout de vide, sa masse étant concentrée dans un noyau minuscule au centre", ["Que l'atome est composé surtout de matière pleine, sa masse étant concentrée dans un noyau minuscule", "Que l'atome ne contient aucune charge, sa masse étant concentrée dans un noyau minuscule au centre", "Que l'atome est composé surtout de vide, sa masse étant répartie également dans tout son volume"], "Si les particules traversent presque toujours sans rencontrer d'obstacle, c'est que l'atome est presque entièrement vide. Sa masse et sa charge positive tiennent dans un noyau minuscule, rarement touché de plein fouet.", {}); }
 ]), ["Traverser sans dévier signifie : rien rencontré en chemin.", "Le vide domine; le noyau est l'exception minuscule."]);
-E("s9f-u2-cr-gold-foil", 2, ["SC9.5.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem scaffolds the canonical account's three parts (Thomson's prediction, the observation, Rutherford's conclusion). Recognition test, written form.
+// LEVELBASIS: s9f-u2-cr-gold-foil=produce the canonical gold foil account in the stem's three cued parts (SC9.5.4)
+E("s9f-u2-cr-gold-foil", 2, ["SC9.5.4"], 2, "var", varset([
   function () { return textq("L'expérience de Rutherford devait « vérifier » le modèle de Thomson. Explique ce que le modèle de Thomson prévoyait, ce qui a été observé, et la conclusion que Rutherford en a tirée sur la structure de l'atome. (3 points)", ["prévision de Thomson : charge positive diffuse, donc déviations faibles seulement", "observation : la plupart traversent, mais quelques-unes rebondissent à grand angle", "conclusion : noyau minuscule, dense et positif; atome surtout vide"], "<b>Réponse modèle :</b> Le modèle de Thomson prévoyait une charge positive répartie dans tout l'atome, comme une pâte : les particules alpha auraient dû traverser avec, au plus, de faibles déviations. L'observation a contredit cette prévision : la plupart des particules traversaient presque sans dévier, mais quelques-unes rebondissaient à très grand angle, parfois vers l'arrière. Rutherford en a conclu que la charge positive et presque toute la masse sont concentrées dans un noyau minuscule et dense au centre de l'atome, lequel est donc composé surtout de vide.<br><br><b>Points d'attribution :</b> 1 point pour la prévision du modèle de Thomson correctement énoncée. 1 point pour l'observation complète (traversées et rebonds). 1 point pour la conclusion du noyau dense et de l'atome surtout vide.", {}); }
 ]), ["Pense à la structure de la réponse : une idée complète par point.", "Relis la question et vérifie que chaque partie demandée est traitée."]);
 E("s9f-u2-settings", 2, ["SC9.5.5"], 1, "var", varset([
@@ -254,7 +395,9 @@ E("s9f-u2-element-def", 2, ["SC9.5.6"], 1, "var", varset([
 E("s9f-u2-mendeleev", 2, ["SC9.5.7"], 2, "var", varset([
   function () { return mcq("Comment Mendeleïev a-t-il construit son tableau périodique à partir des données disponibles?", "Il a rangé les éléments par masse croissante en regroupant ceux aux propriétés semblables, laissant des cases vides", ["Il a rangé les éléments par ordre alphabétique en regroupant ceux aux propriétés semblables, laissant des cases vides", "Il a rangé les éléments par couleur en regroupant ceux aux propriétés semblables, laissant des cases vides partout", "Il a rangé les éléments au hasard en regroupant ceux aux propriétés semblables, laissant des cases vides partout"], "Mendeleïev a recueilli les données sur les masses et les propriétés des éléments connus, cherché des régularités, et rangé les éléments en lignes et colonnes selon la masse croissante et les propriétés semblables. Il a même laissé des cases vides pour des éléments encore inconnus, dont il a prévu les propriétés.", {}); }
 ]), ["Trois ingrédients : des données, des régularités, et de l'imagination pour les manques.", "Les cases vides étaient des prévisions, pas des erreurs."]);
-E("s9f-u2-gaps", 2, ["SC9.5.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught prediction and confirmation account recognized among chance and copying claims. Recognition test.
+// LEVELBASIS: s9f-u2-gaps=recognize the taught prediction and confirmation account of Mendeleev's table (SC9.5.7)
+E("s9f-u2-gaps", 2, ["SC9.5.7"], 2, "var", varset([
   function () { return mcq("Les prévisions de Mendeleïev sur un élément manquant sous l'aluminium se sont révélées presque exactes quand le gallium a été découvert. Qu'est-ce que cela démontre sur sa démarche?", "Que la régularité qu'il avait repérée dans les données était réelle et permettait de prévoir des propriétés inconnues", ["Que ses prévisions étaient des coïncidences, car aucune régularité réelle ne reliait les éléments connus entre eux", "Que la chance seule explique ses prévisions, car aucune régularité réelle ne reliait les éléments connus", "Que les éléments nouveaux copient toujours l'élément au-dessus d'eux sans aucune régularité réelle"], "Quand le gallium a été découvert, ses propriétés mesurées correspondaient presque exactement à celles que Mendeleïev avait prévues pour la case vide sous l'aluminium. Une prévision aussi précise ne peut pas être un hasard : la régularité périodique qu'il avait dégagée des données était réelle.", {}); }
 ]), ["Les régularités bien établies permettent des prévisions.", "Une prévision réussie valide la régularité repérée."]);
 E("s9f-u2-cr-periodic-evidence", 2, ["SC9.5.7"], 2, "var", varset([
@@ -266,13 +409,17 @@ E("s9f-u2-chem-products", 2, ["SC9.5.8"], 1, "var", varset([
 E("s9f-u2-household-chem", 2, ["SC9.5.8"], 2, "var", varset([
   function () { return mcq("À la maison, quel produit illustre le mieux des connaissances chimiques transformées en matériau commercial?", "Un détergent formulé pour dissoudre les graisses grâce aux propriétés de ses molécules actives choisies", ["Un savon obtenu par simple pressage d'huiles, choisi pour dissoudre les graisses grâce à sa forme solide", "Une éponge naturelle choisie pour dissoudre les graisses grâce aux propriétés de ses fibres seulement", "Un linge de coton choisi pour dissoudre les graisses grâce aux propriétés de ses fibres seulement"], "Un détergent est formulé : ses molécules actives sont choisies parce qu'elles s'attachent aux graisses et les détachent des surfaces. C'est une application directe de connaissances chimiques sur les propriétés des substances, transformée en produit commercial.", {}); }
 ]), ["Le produit a été formulé, pas seulement trouvé.", "Ses molécules ont été choisies pour leur action sur les graisses."]);
-E("s9f-u2-cr-commercial-material", 2, ["SC9.5.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The strand's taught STSE pattern (named chemical knowledge, targeted property, concrete advantage) assembled around a self-chosen example; the pattern is rehearsed, only the example varies. Level 2 boundary.
+// LEVELBASIS: s9f-u2-cr-commercial-material=assemble the strand's taught STSE pattern around a self-chosen material (SC9.5.8)
+E("s9f-u2-cr-commercial-material", 2, ["SC9.5.8"], 2, "var", varset([
   function () { return textq("Prends un matériau commercial (par exemple un plastique, un alliage ou un verre traité) et explique comment des connaissances chimiques précises ont permis de le créer, en nommant la propriété visée et l'avantage obtenu. (3 points)", ["connaissance chimique nommée : structure ou composition contrôlée du matériau", "propriété visée décrite : légèreté, résistance, transparence, conductivité selon le matériau", "avantage concret expliqué pour les utilisateurs ou l'industrie"], "<b>Réponse modèle :</b> Exemple avec un plastique comme le polyéthylène : les chimistes savaient que de longues chaînes de molécules donnent un matériau souple, léger et résistant à l'eau. En assemblant des molécules d'éthylène en longues chaînes contrôlées, ils ont obtenu un matériau qui se moule facilement et ne rouille pas. La propriété visée était donc une matière légère, moulable et durable; l'avantage obtenu est immense : contenants, tuyaux et emballages bon marché qui remplacent des matériaux plus lourds ou périssables.<br><br><b>Points d'attribution :</b> 1 point pour une connaissance chimique précise et correctement nommée. 1 point pour la propriété visée clairement décrite. 1 point pour l'avantage du matériau expliqué de façon concrète.", {}); }
 ]), ["Pense à la structure de la réponse : une idée complète par point.", "Relis la question et vérifie que chaque partie demandée est traitée."]);
 E("s9f-u2-need-drives", 2, ["SC9.5.9"], 2, "var", varset([
   function () { return mcq("Pendant une pénurie de caoutchouc naturel, des chimistes ont mis au point le caoutchouc synthétique. Quel principe cet exemple illustre-t-il?", "Les besoins de la société peuvent orienter et accélérer les développements en chimie et leurs applications", ["Les besoins de la société freinent toujours les développements en chimie et retardent leurs applications utiles", "Les développements en chimie ne dépendent jamais des besoins de la société ni de ses demandes", "Les besoins de la société nuisent toujours aux développements en chimie et à leurs applications"], "Quand un besoin social devient urgent, comme remplacer le caoutchouc naturel en pénurie, la recherche chimique reçoit une cible claire et des moyens, et elle aboutit plus vite. Les besoins de la société orientent donc une partie des développements chimiques.", {}); }
 ]), ["La demande crée une pression qui oriente la recherche.", "Un besoin urgent a déclenché une solution chimique nouvelle."]);
-E("s9f-u2-plastics-need", 2, ["SC9.5.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught need meeting chemistry pattern recognized among denials that structures can change. Recognition test.
+// LEVELBASIS: s9f-u2-plastics-need=recognize the taught need meeting chemistry pattern (SC9.5.9)
+E("s9f-u2-plastics-need", 2, ["SC9.5.9"], 2, "var", varset([
   function () { return mcq("Une ville veut réduire ses déchets d'emballage et demande des plastiques qui se dégradent plus vite. Quelle analyse de cette situation est la plus juste?", "Le besoin social crée une cible précise pour la recherche : modifier la structure des plastiques pour les rendre dégradables", ["Le besoin social sera réglé en interdisant la recherche, car la structure des plastiques ne peut jamais changer", "Le besoin social ne peut rien changer, car la structure des plastiques est fixée pour toujours par la nature", "Le besoin social sera réglé sans chimie, car les plastiques se dégradent déjà tous en quelques semaines"], "Le besoin de réduire les déchets donne aux chimistes une cible précise : concevoir des plastiques dont la structure se dégrade après usage. La structure d'un plastique est un choix de fabrication, pas une fatalité, et la recherche peut la modifier.", {}); }
 ]), ["La société pose le problème; la chimie cherche la solution.", "La cible est une propriété précise à modifier."]);
 E("s9f-u2-tech-analysis", 2, ["SC9.5.10"], 1, "var", varset([
@@ -281,15 +428,21 @@ E("s9f-u2-tech-analysis", 2, ["SC9.5.10"], 1, "var", varset([
 E("s9f-u2-design-impact", 2, ["SC9.5.10"], 2, "var", varset([
   function () { return mcq("Une bouilloire s'arrête automatiquement à ébullition. Quel effet de cette conception sur la vie quotidienne est le plus important?", "Elle réduit le gaspillage d'énergie et le risque d'oublier l'appareil en marche, donc les risques d'incident domestique", ["Elle rend l'eau bouillie plus riche en minéraux dissous, donc les risques d'incident domestique diminuent aussi", "Elle rend l'eau plus pure sur le plan chimique, donc les risques d'incident domestique diminuent aussi", "Elle accélère l'ébullition au point de doubler la température maximale atteinte par l'eau chauffée"], "L'arrêt automatique coupe le courant dès l'ébullition atteinte : l'appareil ne continue pas à chauffer inutilement, ce qui économise l'énergie, et il ne peut pas bouillir à sec si on l'oublie, ce qui réduit un risque réel d'incident domestique.", {}); }
 ]), ["Pense à la sécurité et à l'énergie, pas à la chimie de l'eau.", "L'arrêt automatique protège et économise."]);
-E("s9f-u2-function-basis", 2, ["SC9.5.10"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The one option resting on the material's properties (conduction and heat resistance); the distractors rest on colour and cost. Shortcut test.
+// LEVELBASIS: s9f-u2-function-basis=select the one option resting on the material's properties for a heating element (SC9.5.10)
+E("s9f-u2-function-basis", 2, ["SC9.5.10"], 2, "var", varset([
   function () { return mcq("Pourquoi l'élément chauffant d'une bouilloire est-il fait d'un alliage métallique plutôt que de plastique?", "Parce que le métal conduit le courant et la chaleur et résiste aux températures, ce que le plastique ne peut pas assurer", ["Parce que le métal coûte moins cher à produire que le plastique, ce que le plastique ne peut pas assurer non plus", "Parce que le métal est toujours moins cher que le plastique, ce que le plastique ne peut pas assurer non plus", "Parce que le métal a une plus belle couleur que le plastique, ce que le plastique ne peut pas assurer"], "L'élément chauffant doit conduire le courant, transformer l'énergie en chaleur et supporter des températures élevées sans se dégrader. Un alliage métallique remplit ces trois exigences; un plastique, isolant et fusible, ne peut remplir ni la conduction ni la résistance à la chaleur.", {}); }
 ]), ["Le choix du matériau suit la fonction : conduire et résister à la chaleur.", "Un élément chauffant en plastique fondrait ou isolerait."]);
 E("s9f-u2-decision-balance", 2, ["SC9.5.11"], 2, "var", varset([
   function () { return mcq("Une entreprise propose un emballage plastique très pratique mais non recyclable. Quelle démarche mène à une décision éclairée?", "Comparer les avantages pratiques aux inconvénients pour l'environnement et la société, à court et à long terme", ["Ne considérer que le prix de vente du produit, car l'environnement ne compte pas dans ce type de décision", "Ne considérer que les avantages pratiques immédiats, car l'environnement ne compte pas dans la décision", "Ne considérer que l'inconvénient environnemental, car les avantages pratiques ne comptent jamais"], "Une décision éclairée sur une application des sciences compare systématiquement les avantages et les inconvénients, pour la société comme pour l'environnement, et à court comme à long terme. Ne regarder qu'un seul côté, quel qu'il soit, ne permet pas de décider de façon avisées.", {}); }
 ]), ["Une décision éclairée pèse les deux plateaux de la balance.", "Court terme et long terme doivent tous deux entrer dans la décision."]);
-E("s9f-u2-plastics-tradeoff", 2, ["SC9.5.11"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught balanced trade-off recognized against versions denying one side outright. Recognition test.
+// LEVELBASIS: s9f-u2-plastics-tradeoff=recognize the taught balanced trade-off against absolutist versions (SC9.5.11)
+E("s9f-u2-plastics-tradeoff", 2, ["SC9.5.11"], 2, "var", varset([
   function () { return mcq("Les plastiques ont réduit le gaspillage alimentaire grâce à des emballages légers, mais ils s'accumulent dans l'environnement. Quelle conclusion équilibrée s'impose?", "Leur bilan dépend de l'usage : très favorable pour protéger les aliments, défavorable quand l'emballage est jetable et mal géré", ["Leur bilan est entièrement neutre, car ils ne protègent pas vraiment les aliments et ne s'accumulent pas du tout", "Leur bilan est entièrement positif, car ils protègent les aliments, peu importe leur fin de vie dans l'environnement", "Leur bilan est entièrement négatif, car ils s'accumulent, peu importe les aliments qu'ils ont permis de sauver"], "Le bilan des plastiques n'est ni tout positif ni tout négatif : comme emballage alimentaire, ils réduisent les pertes et le gaspillage; comme déchet persistant, ils s'accumulent quand ils sont jetables et mal gérés. La conclusion honnête dépend donc de l'usage et de la fin de vie.", {}); }
 ]), ["Évite les bilans tout blancs ou tout noirs.", "Le même matériau peut être un atout et un problème selon l'usage."]);
+// Level 3 audit Nov 30, 2026: holds at Level 3. The decision is open: the rubric credits a clear decision either way, supported by two advantages and two disadvantages weighed across society and the environment; neither outcome is the taught one. Judgement test.
+// LEVELBASIS: s9f-u2-cr-materials-decision=take and defend an open municipal decision on compostable packaging, weighing two advantages and two disadvantages (SC9.5.11)
 E("s9f-u2-cr-materials-decision", 2, ["SC9.5.11"], 3, "var", varset([
   function () { return textq("Une municipalité doit décider si elle autorise un nouvel emballage en plastique compostable, plus cher mais dégradable. Prends une décision et justifie-la avec DEUX avantages et DEUX inconvénients, en tenant compte de la société et de l'environnement. (4 points)", ["décision claire énoncée", "avantages : moins de déchets persistants, image et tri plus simples, ou protection équivalente des aliments", "inconvénients : coût plus élevé, conditions de compostage industriel requises, risque de contamination du recyclage"], "<b>Réponse modèle :</b> Décision : autoriser l'emballage compostable, d'abord pour les usages où le recyclage est impossible, comme les emballages souillés par la nourriture. Avantages : il se dégrade au lieu de persister des décennies dans l'environnement, et il simplifie le tri des déchets alimentaires en allant au compost avec son contenu. Inconvénients : il coûte plus cher à produire, ce qui peut se refléter dans les prix, et il exige un compostage industriel que toutes les régions n'ont pas; jeté au recyclage par erreur, il peut aussi contaminer le flux des plastiques ordinaires. La décision limite donc son usage aux cas où ses avantages sont réels.<br><br><b>Points d'attribution :</b> 1 point pour une décision claire. 1 point pour deux avantages pertinents. 1 point pour deux inconvénients pertinents. 1 point pour la prise en compte explicite de la société et de l'environnement.", {}); }
 ]), ["Pense à la structure de la réponse : une idée complète par point.", "Relis la question et vérifie que chaque partie demandée est traitée."]);
@@ -335,7 +488,9 @@ E("s9f-u2-trend-graph", 2, ["SC9.6.7"], 1, "var", varset([
 E("s9f-u2-valence-trend", 2, ["SC9.6.7"], 2, "var", varset([
   function () { return mcq("En traversant une période du tableau, le nombre d'électrons externes passe de 1 à 8 de façon régulière. Quelle interprétation est correcte?", "Il y a un rapport ordonné entre la position dans la période et le nombre d'électrons externes des éléments traversés", ["Le rapport est aléatoire : le nombre d'électrons externes varie sans ordre en traversant la période de gauche à droite", "Il n'y a aucun rapport entre la position dans la période et le nombre d'électrons externes des éléments traversés", "Le rapport est inversé : le nombre d'électrons externes diminue de 8 à 1 en traversant la période de gauche à droite"], "En traversant une période de gauche à droite, chaque élément compte un électron externe de plus que le précédent, de 1 jusqu'à 8. C'est un rapport ordonné et prévisible entre la position dans la période et la structure des atomes, au fondement même du tableau périodique.", {}); }
 ]), ["Traverser une période ajoute un électron externe à chaque pas.", "La régularité est croissante et prévisible."]);
-E("s9f-u2-cr-trends", 2, ["SC9.6.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. A family's density trend read off the four given values, the variable relationship stated, then one cautious extrapolation; the taught trend routine. Level 2 boundary.
+// LEVELBASIS: s9f-u2-cr-trends=read a family's density trend off given values and extrapolate once with caution (SC9.6.7)
+E("s9f-u2-cr-trends", 2, ["SC9.6.7"], 2, "var", varset([
   function () { return textq("Un tableau donne la masse volumique de quatre éléments d'une même famille, du haut vers le bas : 0,53; 0,97; 1,53; 1,87 (en grammes par centimètre cube). Décris la tendance, explique le rapport entre les variables, et prévois, avec prudence, la valeur de l'élément suivant de la famille. (3 points)", ["tendance : la masse volumique augmente en descendant la famille", "rapport : la position dans la famille (du haut vers le bas) varie avec la masse volumique, de façon croissante", "prévision prudente : valeur supérieure à 1,87, de l'ordre de 2 à 2,5, présentée comme une extrapolation incertaine"], "<b>Réponse modèle :</b> La tendance est nette : la masse volumique augmente régulièrement en descendant la famille, de 0,53 à 1,87 gramme par centimètre cube. Le rapport entre les variables est donc croissant : plus l'élément est bas dans la famille, plus sa masse volumique est élevée. Pour l'élément suivant, on peut prévoir par extrapolation une valeur supérieure à 1,87, peut-être autour de 2 à 2,5 grammes par centimètre cube, tout en gardant une marge d'incertitude, car une tendance observée sur quatre éléments ne garantit pas la valeur exacte du cinquième.<br><br><b>Points d'attribution :</b> 1 point pour la tendance correctement décrite. 1 point pour le rapport entre les variables correctement expliqué. 1 point pour une prévision chiffrée prudente, présentée comme une extrapolation.", {}); }
 ]), ["Pense à la structure de la réponse : une idée complète par point.", "Relis la question et vérifie que chaque partie demandée est traitée."]);
 E("s9f-u2-flame-safety", 2, ["SC9.6.8"], 1, "var", varset([
@@ -361,3 +516,168 @@ E("s9f-u2-cr-classify-change", 2, ["SC9.6.10"], 2, "var", varset([
    composés. */
 var NO_COMPOSE_U2 = { "s9f-u2-cr-design-change": true };
 BANK.forEach(function (e) { if (NO_COMPOSE_U2[e.id]) { e.noCompose = true; } });
+
+/* Ajouts de l'allongement (20 nov. 2026). */
+E("s9f-u2-changement-preuves", 2, ["SC9.4.7"], 2, "var", varset([
+  function () {
+    return mcq("Une clou de fer laissé dehors tout l'hiver est retrouvé couvert de rouille orange et friable. Lequel de ces constats est la meilleure preuve qu'un changement chimique a eu lieu?",
+      "La rouille est une substance nouvelle aux propriétés différentes du fer : elle est orange, friable et ne réagit plus comme le fer",
+      ["Le clou a simplement changé de couleur pendant l'hiver, et n'importe quel changement de couleur prouve toujours et automatiquement un changement chimique complet", "Le clou de fer est devenu un peu plus léger avec le temps passé dehors, et les objets qui perdent de la masse ont toujours nécessairement réagi chimiquement", "Le clou est froid au toucher au printemps, et la température prouve le genre de changement survenu"],
+      "Le signe décisif d'un changement chimique est l'apparition d'une substance nouvelle aux propriétés nouvelles. <b>La rouille est une substance nouvelle aux propriétés différentes du fer</b>.", {});
+  },
+  function () {
+    return mcq("On verse du vinaigre sur du bicarbonate de soude : un pétillement vigoureux se produit et le mélange refroidit. Quelle est la meilleure preuve d'un changement chimique?",
+      "Un gaz nouveau se forme et l'énergie du mélange change : des substances nouvelles sont apparues pendant la réaction",
+      ["Le pétillement vigoureux à lui seul, car n'importe quel liquide qui pétille ou qui bouillonne subit nécessairement et toujours un changement chimique complet", "Le changement de volume total du mélange dans le bécher, car les changements chimiques changent toujours et nécessairement le volume mesuré des substances", "L'odeur du vinaigre, qui prouve que le vinaigre a réagi avant même d'être versé sur la poudre"],
+      "Formation d'un gaz nouveau et variation d'énergie : des substances nouvelles se sont formées. <b>Un gaz nouveau se forme et l'énergie du mélange change</b>.", {});
+  },
+  function () {
+    return mcq("Un morceau de bois brûle dans un foyer en laissant des cendres grises. Un élève affirme qu'il s'agit d'un changement physique parce que « le bois est encore là, en plus petit ». Quelle est la meilleure correction?",
+      "La cendre est une substance nouvelle qui ne peut pas redevenir du bois : la combustion est un changement chimique",
+      ["L'élève a entièrement raison dans son affirmation : tout changement quelconque qui rend un objet plus petit qu'avant est par définition un changement physique", "Le changement survenu est un changement physique parce que la fumée produite par le feu contient encore tout le bois d'origine, intact et inchangé", "Le changement est chimique uniquement parce que la flamme était très chaude pendant la combustion"],
+      "Si le produit ne peut pas redevenir la substance de départ, le changement est chimique. <b>La cendre est une substance nouvelle : la combustion est un changement chimique</b>.", {});
+  },
+  function () {
+    return mcq("Du lait tourné dégage une odeur aigre et forme des grumeaux. Lequel de ces constats est la meilleure preuve d'un changement chimique?",
+      "De nouvelles substances acides se sont formées dans le lait, avec une odeur et une texture nouvelles",
+      ["Les grumeaux formés dans le lait à eux seuls, car n'importe quel aliment liquide qui épaissit avec le temps a nécessairement subi un changement chimique complet", "Le lait est tout simplement resté trop longtemps au fond du réfrigérateur, et le seul temps écoulé suffit à prouver hors de tout doute le genre de changement", "Le contenant du lait a changé de place, ce qui accompagne toujours les changements chimiques"],
+      "Odeur aigre et grumeaux signalent des substances nouvelles formées par l'action des bactéries. <b>De nouvelles substances acides se sont formées dans le lait</b>.", {});
+  },
+  function () {
+    return mcq("On chauffe doucement une poudre blanche inconnue : elle noircit et dégage une odeur de brûlé, et le changement ne s'inverse pas au refroidissement. Quelle conclusion est la mieux appuyée?",
+      "Un changement chimique a eu lieu : la couleur, l'odeur et l'irréversibilité indiquent des substances nouvelles",
+      ["Un changement physique seulement a eu lieu dans le tube : le chauffage d'une substance ne produit jamais, en aucune circonstance, que des changements physiques", "Aucun changement réel n'a eu lieu pendant l'essai au laboratoire : la poudre blanche inconnue est simplement devenue un peu chaude pendant le chauffage doux", "Un changement chimique aurait exigé une flamme visible, donc rien ne s'est produit ici"],
+      "Noircissement, odeur nouvelle et irréversibilité : trois indices concordants d'un changement chimique. <b>Un changement chimique a eu lieu</b>.", {});
+  }
+]), ["Un changement chimique produit une substance nouvelle aux propriétés nouvelles.", "La couleur ou les bulles seules peuvent tromper; la substance nouvelle décide."]);
+
+
+E("s9f-u2-loi-theorie-juger", 2, ["SC9.5.2"], 1, "var", varset([
+  function () {
+    return mcq("Un élève écrit : « Une théorie scientifique n'est qu'une supposition sans preuves; quand elle sera prouvée, elle deviendra une loi. » Qu'est-ce qui cloche dans cet énoncé?",
+      "Une théorie est une explication appuyée par beaucoup de preuves, et elle ne « devient » jamais une loi : lois et théories jouent des rôles différents",
+      ["Rien du tout ne cloche dans cet énoncé : toutes les lois scientifiques actuelles ont d'abord été des théories qui ont ensuite été prouvées par les expériences", "Le seul et unique problème de l'énoncé est le choix du mot « supposition » : il aurait simplement fallu écrire le mot « hypothèse » à la place, et tout serait correct", "Les théories deviennent des lois uniquement quand un vote de scientifiques le décide officiellement"],
+      "Une loi décrit un phénomène régulier; une théorie l'explique. L'une ne se transforme pas en l'autre. <b>Une théorie est une explication appuyée par beaucoup de preuves et elle ne devient jamais une loi</b>.", {});
+  },
+  function () {
+    return mcq("La loi des proportions définies énonce qu'un composé donné contient toujours ses éléments dans les mêmes proportions de masse. Quel rôle joue cet énoncé en science?",
+      "C'est une loi : elle décrit une régularité observée dans les composés, sans expliquer pourquoi elle existe",
+      ["C'est une théorie scientifique complète : elle explique en détail et en profondeur pourquoi les atomes des éléments se combinent toujours dans ces proportions précises", "C'est une simple hypothèse de départ : elle n'a pas encore été vérifiée par la moindre expérience de laboratoire, ni même par une seule mesure en deux siècles", "C'est une opinion : les scientifiques peuvent choisir d'autres proportions s'ils le préfèrent"],
+      "Décrire une régularité mesurée, sans l'expliquer : c'est le rôle d'une loi scientifique. <b>C'est une loi : elle décrit une régularité observée</b>.", {});
+  },
+  function () {
+    return mcq("La théorie atomique explique pourquoi les éléments se combinent toujours dans les mêmes proportions. Quel rôle joue-t-elle par rapport à la loi des proportions définies?",
+      "Elle fournit l'explication (des atomes qui se combinent en nombres entiers) derrière la régularité que la loi décrit",
+      ["Elle remplace entièrement la loi des proportions définies, qui doit maintenant être retirée de tous les manuels de chimie parce qu'elle est enfin expliquée", "Elle contredit directement la loi des proportions définies, et les scientifiques du monde entier doivent donc choisir laquelle des deux ils vont conserver", "Elle transforme la loi en théorie, selon l'ordre normal de progression en science"],
+      "La théorie explique la loi; les deux coexistent et se renforcent. <b>Elle fournit l'explication derrière la régularité que la loi décrit</b>.", {});
+  },
+  function () {
+    return mcq("Un élève demande : « Si la théorie de l'évolution est seulement une théorie, pourquoi les scientifiques la prennent-ils au sérieux? » Quelle est la meilleure réponse?",
+      "Parce qu'en science, une théorie est une explication solidement établie, appuyée par une grande quantité de preuves concordantes",
+      ["Parce que les théories scientifiques sont en fait tout simplement des lois complètes qui n'ont pas encore reçu leur nom officiel de la part des académies", "Parce que les scientifiques qui l'enseignent n'ont encore absolument aucune preuve à l'appui, mais ils espèrent sincèrement en trouver un jour dans l'avenir", "Parce qu'une théorie devient automatiquement vraie après cent ans d'existence en science"],
+      "« Théorie » en science ne veut pas dire supposition : c'est le plus haut degré d'explication appuyée par des preuves. <b>Une théorie est une explication solidement établie, appuyée par beaucoup de preuves</b>.", {});
+  }
+]), ["Une loi décrit une régularité; une théorie l'explique. Ce sont deux rôles.", "Les théories ne deviennent jamais des lois, peu importe les preuves accumulées."]);
+
+
+E("s9f-u2-feuille-scenario", 2, ["SC9.5.4"], 2, "var", varset([
+  function () {
+    return mcq("Rutherford bombarde une feuille d'or très mince de particules alpha. La plupart traversent tout droit, mais quelques-unes rebondissent presque directement. Quelle conclusion tire-t-il sur l'atome?",
+      "La masse de l'atome est concentrée dans un minuscule noyau dense et chargé positivement",
+      ["L'atome d'or est une boule solide, dure et parfaitement uniforme qui bloque la plupart des particules alpha lancées contre la feuille mince", "Les petits électrons de l'atome occupent presque tout le volume de l'atome d'or et portent à eux seuls la quasi-totalité de sa masse totale", "L'atome est creux partout, sans aucune structure capable de dévier une particule"],
+      "Seul un minuscule noyau dense et positif peut repousser une particule alpha presque directement. <b>La masse de l'atome est concentrée dans un minuscule noyau dense et chargé positivement</b>.", {});
+  },
+  function () {
+    return mcq("Dans le modèle de l'atome de Thomson (le « pudding aux raisins »), comment les résultats de l'expérience de la feuille d'or auraient-ils dû paraître?",
+      "Presque toutes les particules auraient traversé avec de très faibles déviations, la charge positive étant répartie dans toute la « pâte »",
+      ["La plupart des particules alpha lancées auraient rebondi directement vers la source dès leur arrivée à la surface de la feuille d'or très mince", "Aucune particule alpha n'aurait pu traverser la feuille d'or d'aucune façon, l'atome selon Thomson étant une boule parfaitement solide et pleine", "Les particules auraient été absorbées par les électrons et ne seraient jamais ressorties de la feuille"],
+      "Charge positive diffuse = déviations faibles seulement. Les grands rebonds observés ont réfuté le modèle. <b>Presque toutes les particules auraient traversé avec de très faibles déviations</b>.", {});
+  },
+  function () {
+    return mcq("Pourquoi la grande majorité des particules alpha traversent-elles la feuille d'or sans être déviées, dans le modèle de Rutherford?",
+      "Parce que l'atome est surtout fait d'espace vide : la plupart des particules ne rencontrent rien sur leur chemin",
+      ["Parce que les particules alpha projetées sont beaucoup trop petites et trop rapides pour être « vues » ou dérangées par les atomes d'or sur leur passage", "Parce que la feuille d'or utilisée dans l'expérience est tellement mince et fragile qu'elle ne contient presque pas d'atomes d'or du tout sur le trajet", "Parce que les électrons attirent les particules alpha et les guident en ligne droite à travers la feuille"],
+      "Si l'atome est presque entièrement vide, la plupart des trajectoires ne rencontrent ni noyau ni obstacle. <b>Parce que l'atome est surtout fait d'espace vide</b>.", {});
+  },
+  function () {
+    return mcq("Un élève conclut de l'expérience : « L'expérience prouve que le modèle de Rutherford est définitivement vrai et ne changera plus jamais. » Quelle est la meilleure correction?",
+      "L'expérience appuie fortement le modèle et réfute celui de Thomson, mais les modèles scientifiques restent ouverts aux révisions devant de nouvelles preuves",
+      ["L'élève a entièrement raison dans sa conclusion : une seule expérience réussie et célèbre suffit à rendre un modèle scientifique vrai pour toujours", "L'expérience de la feuille d'or ne prouve absolument rien du tout, car les modèles scientifiques ne peuvent jamais être mis à l'épreuve par l'observation", "Le modèle de Rutherford a été remplacé parce que l'expérience de la feuille d'or l'a réfuté"],
+      "Les preuves appuient ou réfutent; elles ne figent jamais un modèle pour toujours. <b>L'expérience appuie fortement le modèle, mais les modèles restent ouverts aux révisions</b>.", {});
+  }
+]), ["La plupart traversent tout droit : que dit cela de l'intérieur de l'atome?", "Quelques rebonds violents exigent quelque chose de petit, dense et positif."]);
+
+
+E("s9f-u2-terme-precis", 2, ["SC9.5.6"], 1, "var", varset([
+  function () {
+    return mcq("Un élève écrit : « Le sel de table est un élément, car c'est une substance pure de cuisine. » Quel terme corrige cet énoncé?",
+      "Composé : le sel de table (chlorure de sodium) contient deux éléments combinés chimiquement en proportions définies",
+      ["Mélange mécanique : le sel de table ordinaire contient toujours un peu de sable et d'eau mélangés physiquement à ses cristaux blancs dans la salière", "Atome de cuisine : le sel de table est littéralement le plus petit morceau de matière qui existe et qu'on peut trouver dans une cuisine ordinaire", "Molécule de sodium : le sel est formé uniquement de sodium du début à la fin"],
+      "Deux éléments combinés chimiquement en proportions définies forment un composé, pas un élément. Le terme précis est <b>composé</b>.", {});
+  },
+  function () {
+    return mcq("Un élève écrit : « L'air de la classe est un composé, car il contient plusieurs gaz. » Quel terme corrige cet énoncé?",
+      "Solution (un mélange homogène) : les gaz de l'air sont mélangés uniformément sans être combinés chimiquement",
+      ["Élément gazeux : l'air de la classe ne contient en réalité qu'un seul et unique genre d'atomes, répété partout dans la pièce du laboratoire", "Composé gazeux véritable : les différents gaz de l'air de la classe sont liés chimiquement les uns aux autres de façon permanente et définie", "Substance pure : l'air a exactement la même composition partout dans l'univers entier"],
+      "Des gaz mélangés uniformément sans combinaison chimique forment une solution gazeuse, pas un composé. Le terme précis est <b>solution (mélange homogène)</b>.", {});
+  },
+  function () {
+    return mcq("Un élève écrit : « Une molécule d'eau contient un atome d'oxygène et deux atomes d'hydrogène; c'est donc un mélange. » Quel terme corrige cet énoncé?",
+      "Composé : ses atomes sont combinés chimiquement en proportions définies, et non simplement mélangés",
+      ["Élément liquide : l'eau pure ne contient qu'un seul et unique genre d'atomes dans chacune de ses milliards de molécules identiques", "Solution aqueuse : l'hydrogène gazeux est simplement dissous dans l'oxygène liquide exactement comme un sucre se dissout dans un verre d'eau", "Mélange mécanique : on peut séparer ses parties par simple filtration au laboratoire"],
+      "Des atomes combinés chimiquement en proportions fixes forment un composé. Le terme précis est <b>composé</b>.", {});
+  },
+  function () {
+    return mcq("Un élève écrit : « Le fer de ce clou est un composé de métal. » Quel terme corrige cet énoncé?",
+      "Élément : le fer ne contient qu'un seul genre d'atomes, donc ce n'est pas un composé",
+      ["Mélange de métaux : un clou de fer contient toujours et nécessairement plusieurs métaux différents mélangés ensemble sans aucune proportion définie", "Solution solide particulière : le fer du clou est en réalité un gaz dissous dans un autre métal depuis le moment de sa fabrication en usine", "Molécule : chaque morceau de fer est une seule molécule géante de plusieurs éléments"],
+      "Un seul genre d'atomes : c'est la définition d'un élément. Le terme précis est <b>élément</b>.", {});
+  },
+  function () {
+    return mcq("Un élève écrit : « En faisant bouillir de l'eau salée, on sépare le sel par un changement chimique. » Quel terme corrige cet énoncé?",
+      "Changement physique : l'ébullition sépare le mélange sans changer l'identité chimique de l'eau ni du sel",
+      ["Réaction de décomposition chimique : l'eau salée chauffée se décompose entièrement en éléments chimiques nouveaux sous l'effet de la chaleur du brûleur", "Changement chimique complet : toute séparation de substances faite au moyen d'un chauffage, quel qu'il soit, est nécessairement un changement chimique", "Sublimation chimique : le sel devient un gaz nouveau pendant que l'eau bout dans la casserole"],
+      "Séparer un mélange par ébullition ne crée aucune substance nouvelle : changement physique. Le terme précis est <b>changement physique</b>.", {});
+  }
+]), ["Un seul genre d'atomes : élément; éléments combinés chimiquement : composé.", "Mélangés sans combinaison chimique : mélange ou solution."]);
+
+
+E("s9f-u2-periodique-preuves", 2, ["SC9.5.7"], 2, "var", varset([
+  function () {
+    return mcq("Mendeleïev a laissé des cases vides dans son tableau périodique. Pourquoi ce geste était-il scientifiquement audacieux et utile?",
+      "Il prédisait l'existence et les propriétés d'éléments encore inconnus, que les découvertes ultérieures ont confirmées",
+      ["Il trouvait simplement et honnêtement son tableau périodique plus joli et plus équilibré avec des espaces vides répartis un peu partout entre les éléments connus", "Il refusait délibérément d'y inscrire les éléments connus qu'il n'aimait pas personnellement, pour de simples raisons de goût et de préférence esthétique", "Il manquait de données parce que ses cahiers de laboratoire avaient été perdus dans un incendie"],
+      "Des prédictions précises, confirmées ensuite (gallium, germanium), ont validé le tableau. <b>Il prédisait l'existence et les propriétés d'éléments encore inconnus</b>.", {});
+  },
+  function () {
+    return mcq("Mendeleïev a placé le tellure avant l'iode même si le tellure a une masse atomique légèrement plus grande, parce que leurs propriétés chimiques l'exigeaient. Qu'est-ce que ce choix montre?",
+      "Il a fait passer les propriétés chimiques (les familles) avant l'ordre strict des masses quand les deux semblaient se contredire",
+      ["Il a tout simplement commis une erreur d'impression dans la première édition, erreur qui n'a jamais été corrigée dans aucune des éditions suivantes du tableau", "Il ignorait complètement et entièrement les masses atomiques mesurées de ces deux éléments au moment précis où il a publié son tableau périodique célèbre", "Il a prouvé que les masses atomiques n'ont aucune importance dans l'organisation des éléments"],
+      "Le tableau est organisé par propriétés récurrentes; Mendeleïev a privilégié les familles chimiques. <b>Il a fait passer les propriétés chimiques avant l'ordre strict des masses</b>.", {});
+  },
+  function () {
+    return mcq("Le gallium, découvert quelques années après le tableau de Mendeleïev, possédait presque exactement la masse, la densité et le point de fusion prédits pour la case vide sous l'aluminium. Pourquoi cette découverte a-t-elle tant compté?",
+      "Une prédiction quantitative confirmée est une preuve forte qu'un modèle ou un classement saisit une réalité de la nature",
+      ["Parce que le gallium nouvellement découvert était, de loin, l'élément chimique le plus abondant de toute la croûte terrestre jamais découvert par les chimistes", "Parce que cette découverte a prouvé d'un seul coup que tous les autres éléments déjà inscrits dans le tableau étaient eux aussi, à l'origine, des prédictions", "Parce que Mendeleïev avait lui-même découvert le gallium dans son propre laboratoire cette année-là"],
+      "Prédire juste avant de découvrir : c'est la marque d'un modèle qui correspond à la réalité. <b>Une prédiction quantitative confirmée est une preuve forte</b>.", {});
+  },
+  function () {
+    return mcq("Les éléments d'une même colonne du tableau périodique, comme le lithium, le sodium et le potassium, réagissent tous vivement avec l'eau. Quelle conclusion ce motif appuie-t-il?",
+      "Les éléments d'une même famille partagent des propriétés chimiques semblables, qui se répètent périodiquement dans le tableau",
+      ["Ces trois métaux alcalins sont en fait, en réalité, un seul et même élément chimique observé et mesuré à trois températures différentes en laboratoire", "La réaction vive avec l'eau froide est un pur hasard de laboratoire qui ne se répète absolument nulle part ailleurs dans tout le tableau périodique", "Les éléments d'une colonne ont exactement la même masse atomique et la même densité"],
+      "La périodicité des propriétés par famille est le principe organisateur du tableau. <b>Les éléments d'une même famille partagent des propriétés chimiques semblables</b>.", {});
+  }
+]), ["Le tableau de Mendeleïev se juge à ses prédictions : cases vides et paires inversées.", "Un élément prédit puis découvert avec les propriétés prédites est une preuve forte."]);
+
+/* CR denomination tranche additions (Nov 20, 2026): written
+   entries closing the exact CR denomination gaps named in
+   CR-Denomination-Gap-2026-11-20.md: s9f-u2-cr-changement-preuves closes Unit 2 Test 3 (4 marks, Level 3). SME-flagged for the
+   specialist pass. */
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Each part is the taught new substance test run once on a described event, plus one cued atom count. Negative test.
+// LEVELBASIS: s9f-u2-cr-changement-preuves=run the taught new substance test on three described events and count one formula's atoms (SC9.4.6, SC9.4.7)
+E("s9f-u2-cr-changement-preuves", 2, ["SC9.4.6", "SC9.4.7"], 2, "var", varset([
+  function () { return textq("Trois événements sont décrits : (1) un ruban de magnésium tenu dans une flamme brûle avec un éclat éblouissant et laisse une cendre blanche poudreuse, l’oxyde de magnésium MgO; (2) un morceau de glace sèche posé dans une pièce chaude diminue et disparaît sans laisser de liquide; (3) du zinc plongé dans un acide bouillonne vivement, dégage un gaz et disparaît peu à peu. (a) Classe l’événement (1) comme changement physique ou chimique et donne la preuve décisive (1 point). (b) Classe l’événement (2) comme changement physique ou chimique et donne la preuve décisive (1 point). (c) Classe l’événement (3) comme changement physique ou chimique et donne la preuve décisive (1 point). (d) Compte les atomes de chaque élément dans la formule MgO (1 point). (4 points)", ["(1) chimique : une substance nouvelle, la cendre blanche MgO, se forme avec dégagement de lumière et de chaleur", "(2) physique : la glace sèche se sublime, elle passe du solide au gaz sans changer de substance, c’est toujours du CO₂", "(3) chimique : un gaz nouveau se dégage et le zinc se dissout, des substances nouvelles apparaissent", "(d) MgO : 1 atome de magnésium et 1 atome d’oxygène"], "<b>Réponse modèle :</b> (1) Changement chimique : le ruban brillant disparaît et une substance nouvelle apparaît, une cendre blanche poudreuse aux propriétés entièrement différentes, avec un fort dégagement de lumière et de chaleur; on ne peut pas retrouver le ruban de départ. (2) Changement physique : la glace sèche se sublime, c’est-à-dire qu’elle passe directement de l’état solide à l’état gazeux. La substance reste du dioxyde de carbone, CO₂; seul son état change, comme dans tout changement d’état. (3) Changement chimique : les bulles sont un gaz nouveau formé pendant la réaction, et le zinc disparaît en se dissolvant; des substances nouvelles remplacent les substances de départ. (d) Dans MgO, l’absence d’indice vaut 1 pour chaque élément : 1 atome de magnésium et 1 atome d’oxygène.<br><br><b>Points d’attribution :</b> 1 point pour chaque événement correctement classé avec sa preuve décisive (maximum 3 points). 1 point pour le compte exact des atomes de MgO.", {}); },
+  function () { return textq("Trois événements sont décrits : (1) des clous de fer laissés dans un pot humide se couvrent peu à peu d’un dépôt orange et friable; (2) une chandelle est allumée : la cire près de la flamme fond et coule, tandis que la mèche brûle en produisant une flamme; (3) une solution bleue de sulfate de cuivre, CuSO₄, laissée à l’air libre, perd son eau peu à peu et dépose des cristaux bleus au fond du plat. (a) Classe l’événement (1) comme changement physique ou chimique et donne la preuve décisive (1 point). (b) Classe l’événement (2) en traitant ses deux étapes, la fusion de la cire et la combustion de la mèche (1 point). (c) Classe l’événement (3) comme changement physique ou chimique et donne la preuve décisive (1 point). (d) Compte les atomes de chaque élément dans la formule CuSO₄ (1 point). (4 points)", ["(1) chimique : la rouille est une substance nouvelle, orange et friable, différente du fer", "(2) la fusion de la cire est physique, même substance et simple changement d’état; la combustion de la mèche est chimique, avec des substances nouvelles et une flamme", "(3) physique : l’eau s’évapore et le sulfate de cuivre, inchangé, cristallise; on peut le redissoudre", "(d) CuSO₄ : 1 atome de cuivre, 1 atome de soufre et 4 atomes d’oxygène"], "<b>Réponse modèle :</b> (1) Changement chimique : le dépôt orange et friable est la rouille, une substance nouvelle dont les propriétés ne sont pas celles du fer brillant et dur de départ; le fer ne peut pas être retrouvé par un simple changement d’état. (2) L’événement contient les deux types : la fusion de la cire est un changement physique, car la cire fondue est toujours de la cire et elle se resolidifie en refroidissant; la combustion de la mèche est un changement chimique, car elle produit une flamme, de la chaleur et des substances nouvelles. (3) Changement physique : l’eau de la solution s’évapore lentement, et le sulfate de cuivre qu’elle contenait, inchangé, se dépose en cristaux; aucune substance nouvelle ne se forme, et on peut redissoudre les cristaux pour refaire la même solution. (d) Dans CuSO₄, le cuivre et le soufre n’ont pas d’indice, donc 1 atome chacun, et l’indice 4 après l’oxygène donne 4 atomes d’oxygène.<br><br><b>Points d’attribution :</b> 1 point pour chaque événement correctement classé avec sa preuve décisive, la cire exigeant ses deux étapes distinguées (maximum 3 points). 1 point pour le compte exact des atomes de CuSO₄.", {}); },
+  function () { return textq("Trois événements sont décrits : (1) un bloc de glace sèche, CO₂ solide, posé sur un comptoir, devient de plus en plus petit et disparaît sans mouiller le comptoir; (2) un ruban de magnésium brûle dans une flamme avec un éclat éblouissant et devient une cendre blanche; (3) un clou de fer brillant, après un hiver dans un pot humide, est devenu terne, orange et friable en surface. (a) Classe l’événement (1) comme changement physique ou chimique et donne la preuve décisive (1 point). (b) Classe l’événement (2) comme changement physique ou chimique et donne la preuve décisive (1 point). (c) Classe l’événement (3) comme changement physique ou chimique et donne la preuve décisive (1 point). (d) Compte les atomes de chaque élément dans la formule CO₂ (1 point). (4 points)", ["(1) physique : sublimation du CO₂, changement d’état sans substance nouvelle et sans passage par le liquide", "(2) chimique : une cendre blanche nouvelle se forme, avec lumière et chaleur dégagées, et le retour au ruban est impossible", "(3) chimique : la rouille formée en surface est une substance nouvelle aux propriétés différentes du fer", "(d) CO₂ : 1 atome de carbone et 2 atomes d’oxygène"], "<b>Réponse modèle :</b> (1) Changement physique : la glace sèche se sublime, elle passe directement de l’état solide à l’état gazeux, ce qui explique qu’elle disparaisse sans laisser de liquide sur le comptoir. La substance reste du dioxyde de carbone; seul son état a changé. (2) Changement chimique : le ruban métallique est remplacé par une cendre blanche, une substance nouvelle, et la réaction dégage un éclat éblouissant et de la chaleur; aucun refroidissement ne peut redonner le ruban. (3) Changement chimique : la surface terne, orange et friable est de la rouille, une substance nouvelle formée par la réaction du fer avec l’air et l’eau; ses propriétés n’ont rien de celles du fer brillant de départ. (d) Dans CO₂, le carbone n’a pas d’indice, donc 1 atome, et l’indice 2 après l’oxygène donne 2 atomes d’oxygène.<br><br><b>Points d’attribution :</b> 1 point pour chaque événement correctement classé avec sa preuve décisive (maximum 3 points). 1 point pour le compte exact des atomes de CO₂.", {}); },
+  function () { return textq("Trois événements sont décrits : (1) des granules de zinc tombent dans de l’acide chlorhydrique, HCl : un bouillonnement vif se produit, un gaz s’échappe et les granules rapetissent jusqu’à disparaître; (2) la cire d’une chandelle fond près de la flamme, coule, puis se resolidifie plus bas, tandis qu’en haut la mèche noircit et brûle; (3) une solution de sulfate de cuivre s’évapore lentement dans un plat et laisse des cristaux bleus bien formés. (a) Classe l’événement (1) comme changement physique ou chimique et donne la preuve décisive (1 point). (b) Classe l’événement (2) en traitant ses deux étapes, la fusion de la cire et la combustion de la mèche (1 point). (c) Classe l’événement (3) comme changement physique ou chimique et donne la preuve décisive (1 point). (d) Compte les atomes de chaque élément dans la formule HCl (1 point). (4 points)", ["(1) chimique : un gaz nouveau se forme et le zinc se dissout, des substances nouvelles apparaissent", "(2) la fusion puis la resolidification de la cire sont physiques, changement d’état réversible de la même substance; la combustion de la mèche est chimique", "(3) physique : évaporation de l’eau et cristallisation du même sulfate de cuivre, sans substance nouvelle", "(d) HCl : 1 atome d’hydrogène et 1 atome de chlore"], "<b>Réponse modèle :</b> (1) Changement chimique : le bouillonnement est le dégagement d’un gaz nouveau formé par la réaction, et les granules de zinc disparaissent en se dissolvant; les substances de départ sont remplacées par des substances nouvelles. (2) L’événement contient les deux types : la cire qui fond puis se resolidifie subit un changement physique, car c’est un changement d’état réversible et la cire reste de la cire; la mèche qui noircit et brûle subit un changement chimique, car la combustion la transforme en substances nouvelles avec flamme et chaleur. (3) Changement physique : seule l’eau s’évapore; le sulfate de cuivre dissous se retrouve tel quel sous forme de cristaux, et aucune substance nouvelle n’apparaît. (d) Dans HCl, aucun des deux éléments n’a d’indice, donc 1 atome d’hydrogène et 1 atome de chlore.<br><br><b>Points d’attribution :</b> 1 point pour chaque événement correctement classé avec sa preuve décisive, la cire exigeant ses deux étapes distinguées (maximum 3 points). 1 point pour le compte exact des atomes de HCl.", {}); }
+]), ["La preuve décisive d’un changement chimique est l’apparition d’une substance nouvelle; un changement d’état seul reste physique.", "Dans une formule, l’indice donne le nombre d’atomes de l’élément juste avant lui, et l’absence d’indice vaut 1."]);
