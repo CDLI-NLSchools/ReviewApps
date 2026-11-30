@@ -159,7 +159,8 @@ ok(crU1.filter(e => CR[e.id] === 3).length === 32, "thirty-two U1 CR entries at 
 ok(CR["s8-u1-cr-decision"] === 4 && CR["s8-u1-cr-design-salinity"] === 4, "the decision CR and the design CR carry 4 marks");
 ok(U1.filter(e => CR[e.id] === undefined).length === 16, "16 SR entries, saw " + U1.filter(e => CR[e.id] === undefined).length);
 function levels(list) { const lv = [0, 0, 0]; list.forEach(e => { lv[e.level - 1]++; }); return JSON.stringify(lv); }
-ok(levels(U1) === "[33,36,18]", "U1 levels 33/36/18, saw " + levels(U1));
+/* Pin update, November 30, 2026 (Level 3 audit): all 75 Level 3 entries were audited as delivered against the adopted criteria card; 73 were retagged (70 to Level 2, 3 to Level 1) and 2 Unit 4 written decision entries held at Level 3. Level pins updated to the verified state: U1 [33,54,0], U2 [32,54,0], U3 [38,64,0], U4 [35,53,2]; course 138/225/2. Values verified from the assembled bank the same day. No bank content was changed to fit this gate. Audit table: Level-3-Review-Sci-8-2026-11-30.md. */
+ok(levels(U1) === "[33,54,0]", "U1 levels 33/54/0, saw " + levels(U1));
 ok(U1.filter(e => e.kind === "gen").length === 14, "14 U1 generator entries, saw " + U1.filter(e => e.kind === "gen").length);
 const crU2 = U2.filter(e => CR[e.id] !== undefined);
 ok(crU2.length === 71, "71 CR entries in Unit 2, saw " + crU2.length);
@@ -167,7 +168,7 @@ ok(markSum(crU2) === 198, "U2 CR marks sum to 198, saw " + markSum(crU2));
 ok(crU2.filter(e => CR[e.id] === 3).length === 36, "thirty-six U2 CR entries at exactly 3 marks, saw " + crU2.filter(e => CR[e.id] === 3).length);
 ok(CR["s8-u2-cr-cleaning-claim"] === 4 && CR["s8-u2-cr-design-viscosity"] === 4, "the cleaning claim CR and the design CR carry 4 marks");
 ok(U2.filter(e => CR[e.id] === undefined).length === 15, "15 SR entries in Unit 2, saw " + U2.filter(e => CR[e.id] === undefined).length);
-ok(levels(U2) === "[32,37,17]", "U2 levels 32/37/17, saw " + levels(U2));
+ok(levels(U2) === "[32,54,0]", "U2 levels 32/54/0, saw " + levels(U2));
 ok(U2.filter(e => e.kind === "gen").length === 25, "25 U2 generator entries, saw " + U2.filter(e => e.kind === "gen").length);
 const crU3 = U3.filter(e => CR[e.id] !== undefined);
 ok(crU3.length === 71, "71 CR entries in Unit 3, saw " + crU3.length);
@@ -175,7 +176,7 @@ ok(markSum(crU3) === 197, "U3 CR marks sum to 197, saw " + markSum(crU3));
 ok(crU3.filter(e => CR[e.id] === 3).length === 33, "thirty-three U3 CR entries at exactly 3 marks, saw " + crU3.filter(e => CR[e.id] === 3).length);
 ok(CR["s8-u3-cr-fibre"] === 4 && CR["s8-u3-cr-design-refraction"] === 4, "the fibre optics CR and the design CR carry 4 marks");
 ok(U3.filter(e => CR[e.id] === undefined).length === 31, "31 SR entries in Unit 3, saw " + U3.filter(e => CR[e.id] === undefined).length);
-ok(levels(U3) === "[36,45,21]", "U3 levels 36/45/21, saw " + levels(U3));
+ok(levels(U3) === "[38,64,0]", "U3 levels 38/64/0, saw " + levels(U3));
 ok(U3.filter(e => e.kind === "gen").length === 18, "18 U3 generator entries, saw " + U3.filter(e => e.kind === "gen").length);
 const crU4 = U4.filter(e => CR[e.id] !== undefined);
 ok(crU4.length === 76, "76 CR entries in Unit 4, saw " + crU4.length);
@@ -183,7 +184,7 @@ ok(markSum(crU4) === 207, "U4 CR marks sum to 207, saw " + markSum(crU4));
 ok(crU4.filter(e => CR[e.id] === 3).length === 35, "thirty-five U4 CR entries at exactly 3 marks, saw " + crU4.filter(e => CR[e.id] === 3).length);
 ok(CR["s8-u4-cr-artificial"] === 4 && CR["s8-u4-cr-design-rates"] === 4, "the artificial organs CR and the design CR carry 4 marks");
 ok(U4.filter(e => CR[e.id] === undefined).length === 14, "14 SR entries in Unit 4, saw " + U4.filter(e => CR[e.id] === undefined).length);
-ok(levels(U4) === "[34,37,19]", "U4 levels 34/37/19, saw " + levels(U4));
+ok(levels(U4) === "[35,53,2]", "U4 levels 35/53/2, saw " + levels(U4));
 ok(U4.filter(e => e.kind === "gen").length === 2, "2 U4 generator entries, saw " + U4.filter(e => e.kind === "gen").length);
 ok(crU1.length + crU2.length + crU3.length + crU4.length === 289 && markSum(crU1) + markSum(crU2) + markSum(crU3) + markSum(crU4) === 796, "course-wide CR manifest is 289 entries and 796 marks");
 const noComp = BANK.filter(e => e.noCompose === true).map(e => e.id).sort();

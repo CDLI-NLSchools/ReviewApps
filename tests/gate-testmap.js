@@ -202,8 +202,22 @@ const EXPECTED_SHORT = {
   "sci-7-fr|3|1": { sr: [10, 11], cr: [12] },
   "sci-7-fr|4|1": { sr: [10], cr: [12] },
   "sci-7-fr|4|3": { sr: [10], cr: [12] },
-  "sci-8|2|1": { sr: [12], cr: [12] },
-  "sci-8|4|2": { sr: [11], cr: [12] },
+  /* Pin updates, November 30, 2026 (Science 8 Level 3 audit):
+     three sci-8 pins amended or added to the verified post-audit
+     state. The audit retagged 73 of the bank's 75 Level 3 entries
+     (70 to Level 2, 3 to Level 1), which changed the level pools
+     inside these tests' indicator slices; pool membership did not
+     change, so the shortfalls are level-driven, not pool-size-
+     driven, and no bank content was changed to fit this gate.
+     Verified by a scoped replica of this gate restricted to
+     sci-8 and by a 24-trial measurement per test: U1 T3,
+     previously exact at SR 13, now deals SR 10 (pin added); U2 T1
+     deals SR 11 against the old pin of 12; U4 T2 deals SR 10
+     against the old pin of 11. Every dealt paper carries CR 12 in
+     full and is honestly flagged short. */
+  "sci-8|1|3": { sr: [10], cr: [12] },
+  "sci-8|2|1": { sr: [11], cr: [12] },
+  "sci-8|4|2": { sr: [10], cr: [12] },
   "sci-8-fr|1|1": { sr: [11], cr: [12] },
   "sci-8-fr|1|3": { sr: [12], cr: [12] },
   "sci-8-fr|2|1": { sr: [12], cr: [12] },
