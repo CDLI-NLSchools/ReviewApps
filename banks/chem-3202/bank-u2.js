@@ -24,6 +24,85 @@
 // CRMARKS: u2-68-titration-diprotic=4
 // CRMARKS: u2-68-aliquot-concentration=4
 // CRMARKS: u2-68-average-titre=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u2-61-arrhenius-ions=2
+// CRMARKS: u2-61-bronsted-role=3
+// CRMARKS: u2-61-properties=2
+// CRMARKS: u2-61-amphiprotic=2
+// CRMARKS: u2-61-conjugate-pair=2
+// CRMARKS: u2-61-identify-roles=2
+// CRMARKS: u2-62-strong-list=2
+// CRMARKS: u2-62-dissociation-eq=2
+// CRMARKS: u2-62-conductivity=3
+// CRMARKS: u2-62-weak-meaning=2
+// CRMARKS: u2-62-equilibrium-judgement=4
+// CRMARKS: u2-62-salt-predict=3
+// CRMARKS: u2-62-hydrolysis-ion=2
+// CRMARKS: u2-62-kw-relation=2
+// CRMARKS: u2-62-equivalence-ph=3
+// CRMARKS: u2-62-curve-equivalence=3
+// CRMARKS: u2-63-spectators=2
+// CRMARKS: u2-63-salt-formed=2
+// CRMARKS: u2-63-predict-products=3
+// CRMARKS: u2-64-scale-compare=2
+// CRMARKS: u2-64-neutral-water=2
+// CRMARKS: u2-65-compare-ph=3
+// CRMARKS: u2-65-approx-validity=3
+// CRMARKS: u2-65-half-equivalence=3
+// CRMARKS: u2-66-indicator-choice=2
+// CRMARKS: u2-66-indicator-colour=2
+// CRMARKS: u2-66-endpoint-equivalence=2
+// CRMARKS: u2-66-which-form=3
+// CRMARKS: u2-66-why-it-fails=3
+// CRMARKS: u2-67-water-equilibrium=2
+// CRMARKS: u2-67-acid-added=2
+// CRMARKS: u2-67-base-added=2
+// CRMARKS: u2-67-neutralize-shift=3
+// CRMARKS: u2-67-temperature-kw=3
+// CRMARKS: u2-68-technique=2
+// CRMARKS: u2-68-standard-solution=2
+// CRMARKS: u2-64-mc-ph-two-ways=2
+// CRMARKS: u2-68-mc-titration-find-conc=2
+// BIMODAL: u2-63-net-equation=b
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u2-61-arrhenius-ions=a
+// BIMODAL: u2-61-bronsted-role=b
+// BIMODAL: u2-61-properties=a
+// BIMODAL: u2-61-amphiprotic=a
+// BIMODAL: u2-61-conjugate-pair=a
+// BIMODAL: u2-61-identify-roles=a
+// BIMODAL: u2-62-strong-list=a
+// BIMODAL: u2-62-dissociation-eq=a
+// BIMODAL: u2-62-conductivity=b
+// BIMODAL: u2-62-weak-meaning=b
+// BIMODAL: u2-62-equilibrium-judgement=b
+// BIMODAL: u2-62-salt-predict=b
+// BIMODAL: u2-62-hydrolysis-ion=a
+// BIMODAL: u2-62-kw-relation=a
+// BIMODAL: u2-62-equivalence-ph=b
+// BIMODAL: u2-62-curve-equivalence=b
+// BIMODAL: u2-63-spectators=a
+// BIMODAL: u2-63-salt-formed=a
+// BIMODAL: u2-63-predict-products=b
+// BIMODAL: u2-64-scale-compare=a
+// BIMODAL: u2-64-neutral-water=b
+// BIMODAL: u2-65-compare-ph=b
+// BIMODAL: u2-65-approx-validity=b
+// BIMODAL: u2-65-half-equivalence=a
+// BIMODAL: u2-66-indicator-choice=a
+// BIMODAL: u2-66-indicator-colour=a
+// BIMODAL: u2-66-endpoint-equivalence=b
+// BIMODAL: u2-66-which-form=b
+// BIMODAL: u2-66-why-it-fails=b
+// BIMODAL: u2-67-water-equilibrium=a
+// BIMODAL: u2-67-acid-added=a
+// BIMODAL: u2-67-base-added=a
+// BIMODAL: u2-67-neutralize-shift=b
+// BIMODAL: u2-67-temperature-kw=b
+// BIMODAL: u2-68-technique=b
+// BIMODAL: u2-68-standard-solution=a
+// BIMODAL: u2-64-mc-ph-two-ways=a
+// BIMODAL: u2-68-mc-titration-find-conc=a
 
 /* Scientific-notation formatter at a chosen significant-figure count,
    used wherever a concentration or constant is very small or very large.
@@ -305,7 +384,9 @@ var EQJCASES=[
     {eq:"NH\u2084\u207A(aq) + CH\u2083COO\u207B(aq) \u21CC NH\u2083(aq) + CH\u2083COOH(aq)",ans:"Reactants are slightly favoured: acetic acid (Ka = 1.8 \u00D7 10\u207B\u2075) is a much stronger acid than the ammonium ion (Ka = 5.6 \u00D7 10\u207B\u00B9\u2070), so the equilibrium favours the side holding the weaker acid, NH\u2084\u207A",w:["Products are strongly favoured: both products are neutral molecules","Neither side is favoured, because the two Ka values are nearly equal","Products are favoured, because NH\u2083 is a gas and escapes"]}
 ];
 
-E("u2-62-equilibrium-judgement",2,["6.2"],3,"var",varset(EQJCASES.map(function(r){return function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Compare the two Ka values in the Reference Information and apply the taught rule that the equilibrium favours the weaker-acid side; one comparison and one rule on every deal.
+// LEVELBASIS: u2-62-equilibrium-judgement=compare two Ka values and apply the taught weaker-acid-side rule
+E("u2-62-equilibrium-judgement",2,["6.2"],2,"var",varset(EQJCASES.map(function(r){return function(){
   return mcq("Use the Ka values in the Reference Information to predict the position of this acid-base equilibrium: "+r.eq+".",
     r.ans,r.w,
     "In an acid-base equilibrium, the position favours the side with the weaker acid (and weaker base): the proton ends up on the stronger base. Comparing the Ka values gives the answer. <b>"+r.ans.split(":")[0]+"</b>.",{});
@@ -489,7 +570,9 @@ var NETCASES=[
      show:"CH\u2083COOH(aq) + OH\u207B(aq) \u2192 CH\u2083COO\u207B(aq) + H\u2082O(l)"}
 ];
 
-E("u2-63-write-net",2,["6.3"],3,"var",varset(NETCASES.map(function(r){return function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Writing the net ionic equation is the taught routine under 6.3: weak electrolytes written whole, spectators cancelled.
+// LEVELBASIS: u2-63-write-net=net ionic equation by the taught routine; weak electrolytes whole, spectators cancelled
+E("u2-63-write-net",2,["6.3"],2,"var",varset(NETCASES.map(function(r){return function(){
   return textq("Write the net ionic equation for "+r.desc+". Type the equation using \u2192 or -> between the reactants and products.",
     r.ans,
     "Identify the actual reacting species and cancel the spectators. Weak electrolytes (HF, NH\u2083, CH\u2083COOH) and the ion NH\u2084\u207A are written as they exist in solution. The net ionic equation is <b>"+r.show+"</b>.",{});
@@ -695,7 +778,9 @@ E("u2-63-predict-products",2,["6.3"],2,"var",varset([
 // LEVEL: 3 - Constructing a full balanced molecular equation from named reactants, including stoichiometric coefficients for polyprotic acids and dihydroxide bases, is a multi-step symbolic synthesis task.
 // VARIANTS: 12 acid-base pairs (3 acids x 4 bases) dealt uniformly, covering 1:1, 1:2, and 2:1 stoichiometries.
 // LENGTHS: key=26
-E("u2-63-write-molecular",2,["6.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The balanced molecular equation for a neutralization is produced by the taught pairing (H with OH to water, cation with anion to salt) and a balance check.
+// LEVELBASIS: u2-63-write-molecular=balanced molecular equation for a neutralization by the taught pairing routine
+E("u2-63-write-molecular",2,["6.3"],2,"gen",function(){
   var acids = [
     {name:"hydrochloric acid", formula:"HCl", anionSym:"Cl", charge:1, poly:false},
     {name:"nitric acid", formula:"HNO₃", anionSym:"NO₃", charge:1, poly:true},
@@ -832,7 +917,9 @@ E("u2-64-neutral-water",2,["6.4"],1,"var",varset([
   }
 ]));
 
-E("u2-64-dilution-ph",2,["6.4"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. A dilution calculation chained into the pH calculation 6.4 names; two taught routines in sequence.
+// LEVELBASIS: u2-64-dilution-ph=dilution formula, then pH; two chained routines named by 6.4
+E("u2-64-dilution-ph",2,["6.4"],2,"gen",function(){
   var combos=[
     {c1:1.00,v1:10.0,v2:1000},{c1:1.00,v1:25.0,v2:500},{c1:0.500,v1:10.0,v2:250},
     {c1:2.00,v1:10.0,v2:1000},{c1:0.100,v1:50.0,v2:500},{c1:1.00,v1:20.0,v2:200},
@@ -860,7 +947,9 @@ E("u2-64-dilution-ph",2,["6.4"],3,"gen",function(){
     "Dilution: C\u2082 = C\u2081V\u2081 / V\u2082 = ("+gF(c.c1)+" \u00D7 "+gF(c.v1)+") / "+gF(c.v2)+" = "+sciF(c2,4)+" mol/L, which is "+sciF(c2s,3)+" mol/L to three significant figures. Sodium hydroxide is a strong base, so [OH\u207B] = "+sciF(c2s,3)+" mol/L. pOH = -log("+sciF(c2s,3)+") = "+phF(pOH,3)+", and pH = 14.00 - "+phF(pOH,3)+" = "+phF(pH,3)+". The pH is <b>"+phF(pH,3)+"</b>.",{});
 });
 
-E("u2-64-mix-stoich-ph",2,["6.4"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Moles of each reactant, the excess over the total volume, then pH: the standard mixing chain, with no condition that changes the route.
+// LEVELBASIS: u2-64-mix-stoich-ph=moles of each, excess over the total volume, then pH; the standard mixing chain
+E("u2-64-mix-stoich-ph",2,["6.4"],2,"gen",function(){
   var combos=[
     {va:50.0,ca:0.200,vb:30.0,cb:0.200},{va:40.0,ca:0.250,vb:25.0,cb:0.200},
     {va:25.0,ca:0.400,vb:40.0,cb:0.100},{va:60.0,ca:0.150,vb:20.0,cb:0.300},
@@ -898,7 +987,9 @@ E("u2-64-mix-stoich-ph",2,["6.4"],3,"gen",function(){
 
 /* ---------- 6.5 Compare strong and weak acids and bases using the concept of equilibrium (mathematical) ---------- */
 
-E("u2-65-weak-acid-ph",2,["6.5"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The square-root Ka routine for a weak acid's pH; the 5 percent validity check the solution performs passes on every generated deal, so it never changes the route.
+// LEVELBASIS: u2-65-weak-acid-ph=the square-root Ka routine; the 5 percent check passes on every generated deal
+E("u2-65-weak-acid-ph",2,["6.5"],2,"gen",function(){
   var pools=[
     {name:"acetic acid",ka:1.8e-5,cs:[0.0100,0.0150,0.0200,0.0250,0.0300,0.0400,0.0500,0.0600,0.0800,0.100,0.150,0.200,0.250,0.300,0.400,0.500]},
     {name:"hydrofluoric acid",ka:3.5e-4,cs:[0.200,0.250,0.300,0.400,0.500,0.600,0.750,0.800,1.00]},
@@ -916,7 +1007,9 @@ E("u2-65-weak-acid-ph",2,["6.5"],3,"gen",function(){
     "For the equilibrium, [H\u2083O\u207A] \u2248 \u221A(Ka \u00D7 C) = \u221A("+sciF(p.ka,2)+" \u00D7 "+gF(C)+") = "+sciF(x4,4)+" mol/L, which is "+sciF(x3,3)+" mol/L to three significant figures. Check: "+sciF(x3,3)+" / "+gF(C)+" \u00D7 100% = "+F3(pct)+"%, so [H\u2083O\u207A] is well under 5% of "+gF(C)+" mol/L and the approximation holds. pH = -log("+sciF(x3,3)+") = "+phF(pH,3)+". The pH is <b>"+phF(pH,3)+"</b>.",{});
 });
 
-E("u2-65-weak-base-ph",2,["6.5"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The square-root Kb routine for a weak base's pH; the 5 percent validity check passes on every generated deal.
+// LEVELBASIS: u2-65-weak-base-ph=the square-root Kb routine; the 5 percent check passes on every generated deal
+E("u2-65-weak-base-ph",2,["6.5"],2,"gen",function(){
   var pools=[
     {name:"ammonia",kb:1.8e-5,cs:[0.0100,0.0150,0.0200,0.0250,0.0300,0.0400,0.0500,0.0600,0.0800,0.100,0.150,0.200,0.250,0.300,0.400,0.500,0.750,1.00],label:"NH\u2083"},
     {name:"a sodium cyanide solution (CN\u207B)",kb:1.6e-5,cs:[0.0200,0.0300,0.0400,0.0500,0.0600,0.0800,0.100,0.150,0.200,0.250,0.300,0.400,0.500,0.750,1.00],label:"CN\u207B"},
@@ -933,7 +1026,9 @@ E("u2-65-weak-base-ph",2,["6.5"],3,"gen",function(){
     "The base ionizes (or hydrolyzes) to produce OH\u207B: [OH\u207B] \u2248 \u221A(Kb \u00D7 C) = \u221A("+sciF(p.kb,2)+" \u00D7 "+gF(C)+") = "+sciF(x4,4)+" mol/L, which is "+sciF(x3,3)+" mol/L to three significant figures. Check: "+sciF(x3,3)+" / "+gF(C)+" \u00D7 100% = "+F3(pct)+"%, so the approximation holds. pOH = -log("+sciF(x3,3)+") = "+phF(pOH,3)+", and pH = 14.00 - "+phF(pOH,3)+" = "+phF(pH,3)+". The pH is <b>"+phF(pH,3)+"</b>.",{});
 });
 
-E("u2-65-ka-from-ph",2,["6.5"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Antilog the pH to [H3O+], set out the equilibrium row, substitute into the Ka expression: the standard Ka-from-pH exercise, run the taught way.
+// LEVELBASIS: u2-65-ka-from-ph=antilog the pH and substitute into the Ka expression; the standard Ka-from-pH exercise
+E("u2-65-ka-from-ph",2,["6.5"],2,"gen",function(){
   var pools=[
     {name:"acetic acid",cs:[0.0100,0.100,0.500,1.00]},
     {name:"benzoic acid",cs:[0.0200,0.0250]},
@@ -972,7 +1067,9 @@ E("u2-65-percent-ionization",2,["6.5"],2,"gen",function(){
     "[H\u2083O\u207A] \u2248 \u221A(Ka \u00D7 C) = \u221A("+sciF(p.ka,2)+" \u00D7 "+gF(C)+") = "+sciF(x,4)+" mol/L. Percent ionization = [H\u2083O\u207A] / C \u00D7 100% = "+sciF(x,4)+" / "+gF(C)+" \u00D7 100% = "+F3(pct)+"%. The percent ionization is <b>"+F3(ans)+"%</b>.",{});
 });
 
-E("u2-65-compare-ph",2,["6.5"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The square-root routine run once per solution and the two pH values compared; 6.5 names the mathematical comparison itself.
+// LEVELBASIS: u2-65-compare-ph=the square-root routine run twice and compared; 6.5 names the comparison
+E("u2-65-compare-ph",2,["6.5"],2,"gen",function(){
   var acids=[
     {name:"hydrofluoric acid",ka:3.5e-4,cs:[0.100,0.200,0.500]},
     {name:"acetic acid",ka:1.8e-5,cs:[0.0100,0.100,0.500]},
@@ -1068,7 +1165,9 @@ E("u2-65-kb-from-ka",2,["6.5"],2,"gen",function(){
     "For a conjugate acid-base pair, Ka \u00D7 Kb = Kw = 1.0 \u00D7 10\u207B\u00B9\u2074 at 25 \u00B0C. Kb = 1.0 \u00D7 10\u207B\u00B9\u2074 / "+sciF(Ka,2)+" = "+sciF(Kb2,4)+". So Kb = <b>"+sciF(ans2,3)+"</b>.",{named:0});
 });
 
-E("u2-65-half-equivalence",2,["6.5"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. One taught fact (at half-equivalence pH equals pKa) and one antilog; the volume and concentration in the stem are decoration.
+// LEVELBASIS: u2-65-half-equivalence=one taught fact (pH equals pKa at half-equivalence) and one antilog
+E("u2-65-half-equivalence",2,["6.5"],2,"gen",function(){
   var acids=[
     {name:"acetic acid",ka:1.8e-5,pka:"4.74"},
     {name:"benzoic acid",ka:6.3e-5,pka:"4.20"},
@@ -1288,7 +1387,9 @@ E("u2-66-which-form",2,["6.6"],2,"gen",function(){
 // LENGTHS: key=137, distractors=131,134,132
 // LENGTHS: key=133, distractors=128,131,131
 // LENGTHS: key=142, distractors=135,134,132
-E("u2-66-why-it-fails",2,["6.6"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The options are the taught account of indicator function under 6.6 (the transition range must overlap the steep portion), recognized in an option list in each variant.
+// LEVELBASIS: u2-66-why-it-fails=recognition of the taught account of indicator function under 6.6
+E("u2-66-why-it-fails",2,["6.6"],2,"var",varset([
   function(){
     var key = "its range sits on the flat buffer region where pH moves slowly per drop, so the HIn to In⁻ ratio drifts and finishes changing too early";
     var ds = [
@@ -1478,7 +1579,9 @@ E("u2-67-neutralize-shift",2,["6.7"],2,"gen",function(){
 // LEVEL: 3 - Combining endothermic equilibrium shift analysis with pH calculation from temperature-dependent Kw and distinguishing chemical neutrality ([H₃O⁺] = [OH⁻]) from pH 7 requires multi-step conceptual and quantitative reasoning.
 // VARIANTS: 3 temperatures (37 °C with Kw = 2.4e-14, 50 °C with Kw = 5.5e-14, 60 °C with Kw = 9.6e-14) dealt uniformly.
 // LENGTHS: key=89, distractors=85,90,91
-E("u2-67-temperature-kw",2,["6.7"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Square root of the given Kw, then pH, plus the taught neutrality definition (equal [H3O+] and [OH-], not pH 7); the verdict half is the unit's standard caution.
+// LEVELBASIS: u2-67-temperature-kw=square root of Kw, then pH, plus the taught neutrality definition
+E("u2-67-temperature-kw",2,["6.7"],2,"gen",function(){
   var cases = [
     {temp:37, kw:2.4e-14},
     {temp:50, kw:5.5e-14},
@@ -1594,7 +1697,9 @@ E("u2-68-titration-calc",2,["6.8"],2,"gen",function(){
   return q;
 });
 
-E("u2-68-titration-diprotic",2,["6.8"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Titration stoichiometry with the 2 to 1 diprotic ratio as the one extra step; 6.8 names determining concentration using stoichiometry.
+// LEVELBASIS: u2-68-titration-diprotic=titration stoichiometry with the 2 to 1 diprotic ratio; 6.8 names the performance
+E("u2-68-titration-diprotic",2,["6.8"],2,"gen",function(){
   var mode=Math.random()<0.5;
   var acids=[["sulfuric acid","H\u2082SO\u2084"],["oxalic acid","H\u2082C\u2082O\u2084"]];
   var a=pick(acids);
@@ -1768,7 +1873,9 @@ E("u2-68-average-titre",2,["6.8"],2,"gen",function(){
 // LEVEL: 3 - Chaining aliquot titration stoichiometry with volumetric dilution recovery requires working backwards across two proportional steps from diluted titre to original stock concentration.
 // VARIANTS: 2 titration directions (unknown acid with standard base; unknown base with standard acid) across 2 1:1 pairs (HCl/NaOH, HNO₃/KOH) with 2 sample volumes and 2 aliquot volumes.
 // LENGTHS: key=4
-E("u2-68-aliquot-concentration",2,["6.8"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Titration stoichiometry on the aliquot, then back through the dilution factor: a chain of taught routines, each step signposted by the stem.
+// LEVELBASIS: u2-68-aliquot-concentration=titration stoichiometry on the aliquot, then the dilution factor; a taught chain
+E("u2-68-aliquot-concentration",2,["6.8"],2,"gen",function(){
   var pairs = [
     {acid:"hydrochloric acid", acidForm:"HCl", base:"sodium hydroxide", baseForm:"NaOH"},
     {acid:"nitric acid", acidForm:"HNO₃", base:"potassium hydroxide", baseForm:"KOH"}
@@ -1825,3 +1932,48 @@ E("u2-68-aliquot-concentration",2,["6.8"],3,"gen",function(){
    tools. */
 
 BANK.forEach(function(e){if(["u2-61-properties"].indexOf(e.id)>=0)e.pkFlag=true;});
+
+
+
+/* Lengthening tranche additions (Nov 20, 2026): multiple-choice depth
+   priced in Science-Test-Lengthening-Feasibility-2026-11-20.md,
+   Section 6: 6.4 x1 and 6.8 x1 for Unit 2. SME-flagged for the
+   specialist pass. t3sf/t3opts are shared with the Unit 3 and Unit 4
+   tranche additions in this bank. */
+function t3sf(x){return sfF(x,3);}
+function t3opts(correct,wrongs,unit){
+  var cStr=t3sf(correct)+(unit?" "+unit:""),seen={},out=[];
+  function push(v){var s=t3sf(v)+(unit?" "+unit:"");if(s!==cStr&&!seen[s]){seen[s]=1;out.push(s);}}
+  wrongs.forEach(push);
+  [correct*1.5,correct*0.6,correct*4,correct*0.25,correct*12,correct+2].forEach(function(v){if(out.length<3)push(v);});
+  return {c:cStr,w:out.slice(0,3)};
+}
+
+E("u2-64-mc-ph-two-ways",2,["6.4"],2,"gen",function(){
+  var mode=ri(0,1);
+  var mant=pick([1.00,2.00,5.00]),exp=ri(2,12);
+  var ph=exp-Math.log10(mant);
+  function sci(m,e){return t3sf(m)+" \u00D7 10\u207B"+e;}
+  if(mode===0){
+    var cStr=ph.toFixed(2),seen={},wr=[];
+    [ph+1,ph-1,14-ph,ph+2,ph-2,ph+0.5].forEach(function(v){var s=v.toFixed(2);if(s!==cStr&&!seen[s]){seen[s]=1;wr.push(s);}});
+    return mcq("What is the pH of a solution with [H\u207A] = "+sci(mant,exp)+" mol/L?",
+      cStr,wr.slice(0,3),
+      "pH = \u2212log[H\u207A] = \u2212log("+sci(mant,exp)+") = <b>"+cStr+"</b>.",{exp:exp,mant:mant});
+  }
+  var cStr2=sci(mant,exp),seen2={},wr2=[];
+  [sci(mant,exp-1),sci(mant,exp+1),sci(10-mant,exp),sci(mant*2>9?mant/2:mant*2,exp),sci(1.00,exp)].forEach(function(s){if(s!==cStr2&&!seen2[s]){seen2[s]=1;wr2.push(s);}});
+  return mcq("A solution has a pH of "+ph.toFixed(2)+". What is its [H\u207A] in mol/L?",
+    cStr2,wr2.slice(0,3),
+    "[H\u207A] = 10\u207B\u1D56\u1D34 = 10\u207B"+ph.toFixed(2)+" = <b>"+cStr2+" mol/L</b>.",{ph:ph.toFixed(2)});
+});
+
+E("u2-68-mc-titration-find-conc",2,["6.8"],2,"gen",function(){
+  var va=pick([20.00,25.00]),cb=pick([0.100,0.200,0.500]);
+  var vb=pick([16.40,18.20,19.60,21.30,22.80,24.10,25.00,26.70,28.40,29.90,31.20,33.50]);
+  var ca=cb*vb/va;
+  var o=t3opts(ca,[cb,cb*va/vb,ca*2],"mol/L");
+  return mcq("In a titration, "+t3sf(vb)+" mL of "+t3sf(cb)+" mol/L NaOH(aq) neutralizes "+t3sf(va)+" mL of an HCl(aq) solution. What is the concentration of the HCl(aq)?",
+    o.c,o.w,
+    "At the endpoint the amounts are equal for this 1 : 1 reaction: n(NaOH) = "+t3sf(cb)+" mol/L \u00D7 "+t3sf(vb/1000)+" L = "+t3sf(cb*vb/1000)+" mol, so n(HCl) is the same. Concentration = amount / volume = "+t3sf(cb*vb/1000)+" mol / "+t3sf(va/1000)+" L = <b>"+o.c+"</b>.",{vb:vb,cb:cb,va:va});
+});

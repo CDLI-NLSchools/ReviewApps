@@ -1,16 +1,60 @@
+// CRMARKS: u1-57-cr-shift-explain=2
 // Chemistry 3202 Unit 1 From Kinetics to Equilibrium question bank
 // Phase C diagram figures (Nov 2026): original SVG figures generated from
 // each question's own values were added to the 5.3 potential energy diagram
 // entries. Shared figure helpers live below the sig-fig helpers in this
 // slice because the assembler order for chem-3202 is u1, u2, u3, u4, br
 // and this course has no bank-helpers.js slice; Units 2 to 4 reuse them.
-// CRMARKS: u1-51-rate-explain=3
-// CRMARKS: u1-52-rate-scenario=2
+// Tranche 7 (Nov 2026): Maxwell-Boltzmann and equilibrium graphs in this
+// unit, computed and schematic titration curves in Unit 2, an enthalpy
+// level diagram in Unit 3, and cell, beaker, and plating diagrams in
+// Unit 4, all attach-only with no stem, answer, or solution changes.
 // CRMARKS: u1-53-ea-reverse=3
 // CRMARKS: u1-54-mechanism-analysis=4
 // CRMARKS: u1-56-k-calc=3
 // CRMARKS: u1-56-ice-k=4
 // CRMARKS: u1-57-shift-predict=2
+// CRMARKS: u1-wcr-factor-changes-explain=4
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u1-51-collision-conditions=2
+// CRMARKS: u1-51-successful-collision=2
+// CRMARKS: u1-51-catalyst-collision=3
+// CRMARKS: u1-52-factor-effect=2
+// CRMARKS: u1-52-not-a-factor=2
+// CRMARKS: u1-53-diagram-read=2
+// CRMARKS: u1-53-exo-endo=2
+// CRMARKS: u1-53-catalyst-diagram=3
+// CRMARKS: u1-53-activated-complex=2
+// CRMARKS: u1-54-intermediate=2
+// CRMARKS: u1-54-catalyst-identify=2
+// CRMARKS: u1-54-rds=2
+// CRMARKS: u1-54-overall-reaction=2
+// CRMARKS: u1-55-closed-system=2
+// CRMARKS: u1-55-dynamic-meaning=3
+// CRMARKS: u1-56-write-k=2
+// CRMARKS: u1-56-omit-solids=2
+// CRMARKS: u1-57-temperature-k=3
+// BIMODAL: u1-54-mechanism-analysis=b
+// BIMODAL: u1-57-shift-predict=a
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u1-51-collision-conditions=b
+// BIMODAL: u1-51-successful-collision=a
+// BIMODAL: u1-51-catalyst-collision=b
+// BIMODAL: u1-52-factor-effect=a
+// BIMODAL: u1-52-not-a-factor=a
+// BIMODAL: u1-53-diagram-read=a
+// BIMODAL: u1-53-exo-endo=b
+// BIMODAL: u1-53-catalyst-diagram=b
+// BIMODAL: u1-53-activated-complex=b
+// BIMODAL: u1-54-intermediate=a
+// BIMODAL: u1-54-catalyst-identify=a
+// BIMODAL: u1-54-rds=a
+// BIMODAL: u1-54-overall-reaction=a
+// BIMODAL: u1-55-closed-system=a
+// BIMODAL: u1-55-dynamic-meaning=b
+// BIMODAL: u1-56-write-k=a
+// BIMODAL: u1-56-omit-solids=a
+// BIMODAL: u1-57-temperature-k=b
 
 /* ============ Units and significant figures discipline (Nov 2026) ============
    Givens print at 3 significant figures minimum (data sheet constants such
@@ -167,6 +211,165 @@ function c32electroSVG(name){
   return out+'</svg>';
 }
 
+/* ============ Tranche 7 figures (Nov 2026) ============
+   c32mbSVG draws the Maxwell-Boltzmann energy distribution at two
+   temperatures from the stem, computed from the distribution itself
+   with equal total areas; the activation energy line carries no value,
+   and the fraction of successful collisions is deliberately not shaded,
+   because judging that fraction is the question. c32eqConcSVG is a
+   schematic concentration-time graph for a system reaching equilibrium:
+   generic labels, no values, and the two plateaus deliberately unequal,
+   because equal concentrations is one of the distractors. c32titrCalcSVG
+   computes the strong acid and strong base curve point by point from
+   the draw's own volumes and concentrations and marks the equivalence
+   point where the calculation puts it; the volume axis carries no
+   numbers, because that volume is the asked answer. c32titrDiproticSVG
+   is the schematic two-jump diprotic shape (the bank supplies no Ka
+   values, so no computed curve is possible), with both equivalence
+   points at the volume fractions the stoichiometry fixes. c32beakerSVG
+   shows only the setup a stem describes (strip and ion solution), never
+   the outcome. c32plateSVG draws an electrolytic bath with labels taken
+   from the stem; terminal marks appear only when the stem states them. */
+function c32mbSVG(tLow,tHigh){
+  var W=340,H=248,x0=52,x1=314,yb=212,yt=30,Emax=120,Ea=78;
+  function X(e){return x0+e/Emax*(x1-x0);}
+  function dist(e,tau){return Math.sqrt(Math.max(e,0.0001))*Math.exp(-e/tau);}
+  function curve(tC){
+    var tau=0.115*(tC+273),pts=[],area=0,prev=null,i,e,y;
+    for(i=0;i<=120;i++){
+      e=Emax*i/120; y=dist(e,tau);
+      if(prev!==null)area+=(y+prev)/2*(Emax/120);
+      prev=y; pts.push([e,y]);
+    }
+    var peak=0; pts.forEach(function(p){if(p[1]>peak)peak=p[1];});
+    return {raw:pts,area:area,peak:peak,tau:tau};
+  }
+  var lo=curve(tLow),hi=curve(tHigh);
+  var scale=(yb-yt-26)/Math.max(lo.peak/lo.area,hi.peak/hi.area);
+  function ptsStr(c){
+    return c.raw.map(function(p){
+      return fmt(X(p[0]),1)+","+fmt(yb-(p[1]/c.area)*scale,2);
+    }).join(" ");
+  }
+  function peakXY(c){
+    var bp=c.raw[0]; c.raw.forEach(function(p){if(p[1]>bp[1])bp=p;});
+    return [X(bp[0]),yb-(bp[1]/c.area)*scale];
+  }
+  var pkL=peakXY(lo),pkH=peakXY(hi);
+  var out='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maxwell-Boltzmann distribution curves at '+tLow+' and '+tHigh+' degrees Celsius" data-t1="'+tLow+'" data-t2="'+tHigh+'">';
+  out+='<line x1="'+x0+'" y1="24" x2="'+x0+'" y2="'+yb+'" stroke="#17352a" stroke-width="1.4"/>';
+  out+='<line x1="'+x0+'" y1="'+yb+'" x2="'+x1+'" y2="'+yb+'" stroke="#17352a" stroke-width="1.4"/>';
+  out+='<line x1="'+fmt(X(Ea),1)+'" y1="34" x2="'+fmt(X(Ea),1)+'" y2="'+yb+'" stroke="#b3541e" stroke-width="1.6" stroke-dasharray="5 4"/>';
+  out+=c32txt(X(Ea)+2,26,"Ea",11.5,true,"start","#b3541e");
+  out+='<polyline class="mb-low" points="'+ptsStr(lo)+'" fill="none" stroke="#17352a" stroke-width="2.2"/>';
+  out+='<polyline class="mb-high" points="'+ptsStr(hi)+'" fill="none" stroke="#2e7d4f" stroke-width="2.2"/>';
+  out+=c32txt(pkL[0],pkL[1]-14,tLow+" \u00B0C",11.5,true);
+  out+=c32txt(pkH[0]+16,pkH[1]-14,tHigh+" \u00B0C",11.5,true,"middle","#2e7d4f");
+  out+=c32txt(30,26,"Number of particles",11,true);
+  out+=c32txt(183,234,"Particle energy",11.5,false);
+  return out+'</svg>';
+}
+function c32eqConcSVG(){
+  var W=340,H=248,x0=52,x1=314,yb=212;
+  function rp(x){return 150-92*Math.exp(-(x-x0)/52);}
+  function pp(x){return 112+94*Math.exp(-(x-x0)/52);}
+  var rPts=[],pPts=[],x;
+  for(x=x0;x<=x1;x+=7){rPts.push(fmt(x,1)+","+fmt(rp(x),1)); pPts.push(fmt(x,1)+","+fmt(pp(x),1));}
+  var out='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Concentration against time graph: reactant and product concentrations level off at equilibrium">';
+  out+='<line x1="'+x0+'" y1="24" x2="'+x0+'" y2="'+yb+'" stroke="#17352a" stroke-width="1.4"/>';
+  out+='<line x1="'+x0+'" y1="'+yb+'" x2="'+x1+'" y2="'+yb+'" stroke="#17352a" stroke-width="1.4"/>';
+  out+='<polyline class="eq-react" points="'+rPts.join(" ")+'" fill="none" stroke="#17352a" stroke-width="2.2"/>';
+  out+='<polyline class="eq-prod" points="'+pPts.join(" ")+'" fill="none" stroke="#2e7d4f" stroke-width="2.2"/>';
+  out+=c32txt(268,164,"Reactants",11.5,true);
+  out+=c32txt(268,100,"Products",11.5,true,"middle","#2e7d4f");
+  out+=c32txt(30,26,"Concentration",11,true);
+  out+=c32txt(183,234,"Time",11.5,false);
+  return out+'</svg>';
+}
+function c32titrCalcSVG(va,ca,cb,vb){
+  var W=340,H=248,x0=52,x1=314,yb=212;
+  var vmax=Math.ceil(vb*1.6/5)*5;
+  function X(v){return x0+v/vmax*(x1-x0);}
+  function Y(ph){return yb-(ph/14)*178;}
+  function pHat(v){
+    var ex=ca*va-cb*v,tot=va+v,ph;
+    if(ex>1e-9){ph=-Math.log10(ex/tot);}
+    else if(ex<-1e-9){ph=14+Math.log10(-ex/tot);}
+    else{ph=7;}
+    return Math.max(0,Math.min(14,ph));
+  }
+  var pts=[],i,v;
+  for(i=0;i<=80;i++){v=vmax*i/80; pts.push([X(v),Y(pHat(v))]);}
+  var out='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Titration curve computed from the stated volumes and concentrations" data-eq-vb="'+fmt(vb,4)+'" data-vmax="'+vmax+'">';
+  [0,7,14].forEach(function(ph){
+    out+='<line x1="'+x0+'" y1="'+fmt(Y(ph),1)+'" x2="'+x1+'" y2="'+fmt(Y(ph),1)+'" stroke="#cfe4d6" stroke-width="1"/>';
+    out+=c32txt(42,Y(ph),String(ph),10.5,false,"end");
+  });
+  out+='<line x1="'+x0+'" y1="24" x2="'+x0+'" y2="'+yb+'" stroke="#17352a" stroke-width="1.4"/>';
+  out+='<line x1="'+x0+'" y1="'+yb+'" x2="'+x1+'" y2="'+yb+'" stroke="#17352a" stroke-width="1.4"/>';
+  out+='<path d="'+c32smooth(pts)+'" fill="none" stroke="#17352a" stroke-width="2.2"/>';
+  out+='<line x1="'+fmt(X(vb),1)+'" y1="'+fmt(Y(7),1)+'" x2="'+fmt(X(vb),1)+'" y2="'+yb+'" stroke="#b3541e" stroke-width="1.2" stroke-dasharray="4 3"/>';
+  out+='<circle class="eq-dot" cx="'+fmt(X(vb),1)+'" cy="'+fmt(Y(7),1)+'" r="4.5" fill="#b3541e"/>';
+  var anchorEnd=X(vb)>x0+(x1-x0)*0.52;
+  out+=c32txt(anchorEnd?X(vb)-9:X(vb)+9,Y(7)-16,"equivalence point",11,true,anchorEnd?"end":"start","#b3541e");
+  out+=c32txt(30,26,"pH",12,true);
+  out+=c32txt(183,234,"Volume of base added",11.5,false);
+  return out+'</svg>';
+}
+function c32titrDiproticSVG(vb2){
+  var W=340,H=248,x0=52,x1=314,yb=212;
+  var vmax=vb2*1.5;
+  function X(v){return x0+v/vmax*(x1-x0);}
+  function Y(ph){return yb-(ph/14)*178;}
+  var keys=[[0,2.2],[0.2,3.4],[0.4,4.4],[0.48,5.0],[0.52,6.2],[0.7,7.0],[0.9,7.9],[0.97,8.6],[1.0,9.8],[1.05,11.0],[1.25,11.9],[1.5,12.3]];
+  var pts=keys.map(function(k){return [X(k[0]*vb2),Y(k[1])];});
+  var out='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic titration curve for a diprotic acid, with two equivalence points" data-vb2="'+fmt(vb2,4)+'">';
+  [0,7,14].forEach(function(ph){
+    out+='<line x1="'+x0+'" y1="'+fmt(Y(ph),1)+'" x2="'+x1+'" y2="'+fmt(Y(ph),1)+'" stroke="#cfe4d6" stroke-width="1"/>';
+    out+=c32txt(42,Y(ph),String(ph),10.5,false,"end");
+  });
+  out+='<line x1="'+x0+'" y1="24" x2="'+x0+'" y2="'+yb+'" stroke="#17352a" stroke-width="1.4"/>';
+  out+='<line x1="'+x0+'" y1="'+yb+'" x2="'+x1+'" y2="'+yb+'" stroke="#17352a" stroke-width="1.4"/>';
+  out+='<path d="'+c32smooth(pts)+'" fill="none" stroke="#17352a" stroke-width="2.2"/>';
+  out+='<circle class="eq-dot1" cx="'+fmt(X(vb2/2),1)+'" cy="'+fmt(Y(5.6),1)+'" r="4" fill="#b3541e"/>';
+  out+='<circle class="eq-dot2" cx="'+fmt(X(vb2),1)+'" cy="'+fmt(Y(9.8),1)+'" r="4.5" fill="#b3541e"/>';
+  out+=c32txt(X(vb2/2)-8,Y(5.6)-14,"first equivalence point",10.5,true,"end","#b3541e");
+  out+=c32txt(X(vb2)+8,Y(9.8)-14,"second equivalence point",10.5,true,"start","#b3541e");
+  out+=c32txt(30,26,"pH",12,true);
+  out+=c32txt(183,234,"Volume of base added",11.5,false);
+  return out+'</svg>';
+}
+function c32beakerSVG(stripMetal,ionLabel){
+  var W=340,H=240;
+  var out='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Beaker containing a solution of '+ionLabel+' ions, with a '+stripMetal+' strip dipping into it">';
+  out+='<rect x="72" y="112" width="196" height="91" fill="#dceef7"/>';
+  out+='<path d="M70 70 L70 205 L270 205 L270 70" fill="none" stroke="#17352a" stroke-width="2"/>';
+  out+='<rect x="152" y="30" width="26" height="122" fill="#b9c4cc" stroke="#17352a" stroke-width="1.6"/>';
+  out+=c32txt(165,18,stripMetal+" strip",12,true);
+  out+=c32txt(170,182,ionLabel+" ions (aq)",11.5,false);
+  out+=c32txt(170,226,"Metal strip in an ion solution",11,false);
+  return out+'</svg>';
+}
+function c32plateSVG(lLab,rLab,solLab,lTag,rTag){
+  var W=340,H=254;
+  var out='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Electrolytic cell diagram">';
+  out+='<rect x="72" y="146" width="196" height="67" fill="#dceef7"/>';
+  out+='<path d="M70 118 L70 215 L270 215 L270 118" fill="none" stroke="#17352a" stroke-width="2"/>';
+  out+='<rect x="118" y="58" width="12" height="104" fill="#b9c4cc" stroke="#17352a" stroke-width="1.6"/>';
+  out+='<rect x="208" y="58" width="12" height="104" fill="#b9c4cc" stroke="#17352a" stroke-width="1.6"/>';
+  out+='<path d="M124 58 L124 40 L172 40" fill="none" stroke="#17352a" stroke-width="2"/>';
+  out+='<path d="M188 40 L214 40 L214 58" fill="none" stroke="#17352a" stroke-width="2"/>';
+  out+='<line x1="172" y1="25" x2="172" y2="55" stroke="#17352a" stroke-width="3"/>';
+  out+='<line x1="188" y1="33" x2="188" y2="47" stroke="#17352a" stroke-width="6"/>';
+  out+=c32txt(170,12,"DC power supply",11,false);
+  if(lTag)out+=c32txt(104,66,lTag,14,true,"end","#b3541e");
+  if(rTag)out+=c32txt(236,66,rTag,14,true,"start","#b3541e");
+  out+=c32txt(170,184,solLab,11.5,true);
+  out+=c32txt(124,234,lLab,12,true);
+  out+=c32txt(214,234,rLab,12,true);
+  return out+'</svg>';
+}
+
 /* ---------- 5.1 Collision theory ---------- */
 
 E("u1-51-collision-conditions",1,["5.1"],1,"gen",function(){
@@ -293,12 +496,14 @@ E("u1-51-rate-explain",1,["5.1"],2,"var",varset([
 E("u1-51-temperature-effect",1,["5.1"],2,"gen",function(){
   var rise=pick([10,10,20]),factor=rise===20?"about four times":"about double";
   var base=ri(10,40);
-  return mcq("For many reactions, raising the temperature from "+base+" \u00B0C by "+rise+" \u00B0C makes the reaction run "+factor+" as fast. Which statement best explains why the effect of temperature is so large?",
+  var q=mcq("For many reactions, raising the temperature from "+base+" \u00B0C by "+rise+" \u00B0C makes the reaction run "+factor+" as fast. Which statement best explains why the effect of temperature is so large?",
     "Particles collide slightly more often, but the main effect is that a much larger fraction of collisions reach the activation energy",
     ["Particles collide "+factor+" as often, and the fraction reaching the activation energy is unchanged",
      "The activation energy falls as temperature rises, so the same collisions succeed more easily",
      "The reaction becomes more exothermic at higher temperatures, so it releases energy faster"],
     "Collision frequency rises only modestly with temperature. The large effect comes from the energy distribution: at the higher temperature a much larger fraction of collisions carry at least the activation energy, so far more collisions succeed. Particles collide slightly more often, but the main effect is that a much larger fraction of collisions reach the activation energy.",{rise:rise,base:base});
+  q.figure=c32mbSVG(base,base+rise);
+  return q;
 });
 
 E("u1-51-catalyst-collision",1,["5.1"],2,"var",varset([
@@ -655,7 +860,9 @@ E("u1-54-overall-reaction",1,["5.4"],2,"gen",function(){
     "Add the steps together, then cancel any species that appears on both sides. The intermediate cancels completely, leaving the overall reaction: <b>"+m.overall+"</b>.",{});
 });
 
-E("u1-54-mechanism-analysis",1,["5.4"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Mixed, retagged 3 to 2. Most deals bundle two taught identifications (the intermediate; the slow step as rate-determining); the claim variant judges rate-law membership by the taught rate-determining-step rule, so no deal needs a path found fresh.
+// LEVELBASIS: u1-54-mechanism-analysis=two taught identifications bundled in most deals; the claim variant applies the taught rate-determining-step rule
+E("u1-54-mechanism-analysis",1,["5.4"],2,"var",varset([
   function(){
     return mcq("A reaction proceeds by the mechanism:\nStep 1: A + B \u2192 C + D (fast)\nStep 2: C + E \u2192 F + G (slow)\nStep 3: D + H \u2192 F + A (fast)\nA student claims that doubling the concentration of B will noticeably speed up the overall reaction, because B is a reactant in the first step. Is the claim correct?",
       "No. The first step is fast, and the overall rate is set by the slow second step, in which B does not appear",
@@ -695,12 +902,14 @@ E("u1-54-mechanism-analysis",1,["5.4"],3,"var",varset([
 E("u1-55-equilibrium-state",1,["5.5"],1,"gen",function(){
   var rxn=pick(["N\u2082O\u2084(g) \u21CC 2 NO\u2082(g)","H\u2082(g) + I\u2082(g) \u21CC 2 HI(g)","2 SO\u2082(g) + O\u2082(g) \u21CC 2 SO\u2083(g)","PCl\u2085(g) \u21CC PCl\u2083(g) + Cl\u2082(g)"]);
   var t=pick([25,80,150,200,250,300,350,400,450,500,550,600,700,800,1000]);
-  return mcq("The reaction "+rxn+" has reached equilibrium in a sealed container at "+t+" \u00B0C. Which statement correctly describes the system?",
+  var q=mcq("The reaction "+rxn+" has reached equilibrium in a sealed container at "+t+" \u00B0C. Which statement correctly describes the system?",
     "The forward and reverse reactions continue at equal rates, so the concentrations stay constant",
     ["Both reactions have stopped, so the concentrations stay constant",
      "The concentrations of reactants and products are equal",
      "The forward reaction continues but the reverse reaction has stopped"],
     "Equilibrium is dynamic: both reactions keep running, but at equal rates, so there is no net change. Concentrations stay constant, but they are not necessarily equal to each other. The forward and reverse reactions continue at equal rates, so the concentrations stay constant.",{rxn:rxn});
+  q.figure=c32eqConcSVG();
+  return q;
 });
 
 E("u1-55-not-equilibrium",1,["5.5"],2,"var",varset([
@@ -848,7 +1057,9 @@ E("u1-56-omit-solids",1,["5.6"],2,"gen",function(){
     "Pure solids (and pure liquids) have constant concentrations, so they are left out of the K expression. Only the gases and dissolved species appear. <b>"+e.k+"</b>.",{eq:e.eq});
 });
 
-E("u1-56-ice-k",1,["5.6"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. An ICE table run to K from one equilibrium concentration is the unit's taught routine; the change row is fixed by the stoichiometry on every deal.
+// LEVELBASIS: u1-56-ice-k=ICE table to K from one equilibrium concentration; the unit's taught routine
+E("u1-56-ice-k",1,["5.6"],2,"gen",function(){
   var fam=pick(["hi","n2o4","pcl5"]);
   var scale=pick([0.8,1,1.25,1.5,1.75,2,2.5,3]);
   var tk=pick([25,200,350,450,500,575]);
@@ -904,7 +1115,9 @@ E("u1-57-shift-predict",1,["5.7"],2,"gen",function(){
     "By Le Ch\u00E2telier's principle the system counteracts the change: "+ch.why+". The equilibrium shifts <b>"+ch.dir+"</b>.",{});
 });
 
-E("u1-57-explain-rates",1,["5.7"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The key is the taught rates explanation of a shift, recognized in an option list; indicator 5.7 names explaining how factors affect equilibrium, and the key is also the longest, most complete option on every deal.
+// LEVELBASIS: u1-57-explain-rates=recognition of the taught rates explanation of a shift; 5.7 names the explanation
+E("u1-57-explain-rates",1,["5.7"],2,"var",varset([
   function(){
     var amt=pick(["0.100","0.200","0.250","0.400","0.500"]);
     return mcq("An equilibrium mixture for 2 NO\u2082(g) \u21CC N\u2082O\u2084(g) in a 1.00 L container is disturbed when more NO\u2082 is injected, raising [NO\u2082] by "+amt+" mol/L at once. Which statement correctly EXPLAINS, in terms of reaction rates, how the new equilibrium is reached?",
@@ -983,7 +1196,9 @@ E("u1-57-catalyst-equilibrium",1,["5.7"],1,"var",varset([
   }
 ]));
 
-E("u1-57-pressure-nuance",1,["5.7"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Both scenario families are the unit's standard pressure cautions (inert gas at constant volume; equal moles of gas on both sides), recognized rather than diagnosed fresh.
+// LEVELBASIS: u1-57-pressure-nuance=the unit's two standard pressure cautions, recognized in option form
+E("u1-57-pressure-nuance",1,["5.7"],2,"gen",function(){
   var fam=pick(["equal","inert"]);
   var t=pick([350,400,450,500]);
   if(fam==="equal"){
@@ -1003,3 +1218,71 @@ E("u1-57-pressure-nuance",1,["5.7"],3,"gen",function(){
      "The equilibrium shifts right, because argon acts as a catalyst"],
     "What matters for the equilibrium is the concentrations (partial pressures) of the reacting gases, not the total pressure. At constant volume the argon changes none of them, so there is no shift. A pressure shift requires a volume change. There is no shift.",{fam:fam,vol:vol});
 });
+
+/* Bimodal build additions (Nov 19, 2026): written-form entries closing the Chemistry 3202 Unit 1 Test 1 and Unit 4 Test 2 fillability gaps. SME-flagged for the specialist pass. */
+
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Two collision-theory factor explanations written side by side, and the two changes always reinforce as generated, so no net effect has to be judged; indicator 5.2 names discussing the factors that affect rate.
+// LEVELBASIS: u1-wcr-factor-changes-explain=two taught collision-theory explanations side by side, the changes always reinforcing
+E("u1-wcr-factor-changes-explain",1,["5.2"],2,"var",varset([
+  function(){
+    var c1=pick([0.500,1.00]),c2=c1*2,t1=pick([20,22,25]),t2=t1+pick([15,20,25]);
+    var model="Raising the acid concentration to "+gF(c2)+" mol/L puts twice as many acid particles in each litre, so collisions between the acid particles and the magnesium surface happen more often. Raising the temperature to "+t2+" °C gives the particles more kinetic energy, so a larger fraction of the collisions reach the activation energy. Both changes increase the number of successful collisions per second, so the rate of reaction increases.";
+    return textq("A student reacts magnesium ribbon with "+gF(c1)+" mol/L hydrochloric acid at "+t1+" °C. The experiment is repeated with two changes made together: the acid concentration is raised to "+gF(c2)+" mol/L, and the temperature is raised to "+t2+" °C. Explain, using collision theory, how each change affects the rate of reaction, and state the combined effect on the rate. Write your answer in full sentences.",
+      [model],
+      "Marking points (4): 1 mark for stating that the higher concentration increases the rate; 1 mark for explaining that more acid particles per litre collide with the magnesium more often; 1 mark for stating that the higher temperature increases the rate; 1 mark for explaining that a larger fraction of collisions reach the activation energy, so successful collisions happen more often each second. Model answer: "+model+" The combined effect is <b>a faster rate, because both changes increase the number of successful collisions per second</b>.",{c1:c1,c2:c2,t1:t1,t2:t2});
+  },
+  function(){
+    var m=pick([5,10,20]),c1=pick([0.500,1.00]),c2=c1*2;
+    var model="Crushing the "+m+" g of marble chips into a powder exposes far more calcium carbonate particles at the surface of the solid, so collisions between the solid and the acid happen far more often. Raising the acid concentration to "+gF(c2)+" mol/L puts more acid particles in each litre, so collisions happen more often again. Both changes increase the number of successful collisions per second, so the rate of reaction increases.";
+    return textq("A student adds "+m+" g of marble chips (calcium carbonate) to "+gF(c1)+" mol/L hydrochloric acid. The experiment is repeated with two changes made together: the "+m+" g of marble chips is crushed to a powder first, and the acid concentration is raised to "+gF(c2)+" mol/L. Explain, using collision theory, how each change affects the rate of reaction, and state the combined effect on the rate. Write your answer in full sentences.",
+      [model],
+      "Marking points (4): 1 mark for stating that crushing increases the rate; 1 mark for explaining that only surface particles of the solid can collide with the acid, and the powder exposes far more of them; 1 mark for stating that the higher concentration increases the rate; 1 mark for explaining that more acid particles per litre collide more often, so successful collisions happen more often each second. Model answer: "+model+" The combined effect is <b>a faster rate, because both changes increase the number of successful collisions per second</b>.",{m:m,c1:c1,c2:c2});
+  },
+  function(){
+    var c1=pick([0.400,0.500,1.00]),c2=c1/2,t1=pick([30,35,40]),t2=t1-pick([15,20]);
+    var model="Diluting the solution to "+gF(c2)+" mol/L puts fewer reactant particles in each litre, so collisions between the particles happen less often. Cooling the mixture to "+t2+" °C gives the particles less kinetic energy, so a smaller fraction of the collisions reach the activation energy. Both changes decrease the number of successful collisions per second, so the rate of reaction decreases.";
+    return textq("A reaction between two solutions is carried out at "+t1+" °C, with one reactant at a concentration of "+gF(c1)+" mol/L. The experiment is repeated with two changes made together: that reactant is diluted to "+gF(c2)+" mol/L, and the mixture is cooled to "+t2+" °C. Explain, using collision theory, how each change affects the rate of reaction, and state the combined effect on the rate. Write your answer in full sentences.",
+      [model],
+      "Marking points (4): 1 mark for stating that the dilution decreases the rate; 1 mark for explaining that fewer particles per litre collide less often; 1 mark for stating that the cooling decreases the rate; 1 mark for explaining that a smaller fraction of collisions reach the activation energy, so successful collisions happen less often each second. Model answer: "+model+" The combined effect is <b>a slower rate, because both changes decrease the number of successful collisions per second</b>.",{c1:c1,c2:c2,t1:t1,t2:t2});
+  },
+  function(){
+    var t1=pick([20,22,25]),t2=t1+pick([10,15,20]);
+    var model="The manganese(IV) oxide catalyst provides a different pathway with a lower activation energy, so a larger fraction of the collisions that occur are successful, even though the particles collide at about the same rate. Warming the solution to "+t2+" °C gives the particles more kinetic energy, so a larger fraction of collisions reach the activation energy. Both changes increase the number of successful collisions per second, so the rate of reaction increases.";
+    return textq("Hydrogen peroxide solution decomposes slowly at "+t1+" °C. The experiment is repeated with two changes made together: a manganese(IV) oxide catalyst is added, and the solution is warmed to "+t2+" °C. Explain, using collision theory, how each change affects the rate of reaction, and state the combined effect on the rate. Write your answer in full sentences.",
+      [model],
+      "Marking points (4): 1 mark for stating that the catalyst increases the rate; 1 mark for explaining that it lowers the activation energy, so a larger fraction of collisions succeed without the collision rate changing much; 1 mark for stating that warming increases the rate; 1 mark for explaining that a larger fraction of collisions reach the activation energy, so successful collisions happen more often each second. Model answer: "+model+" The combined effect is <b>a faster rate, because both changes increase the number of successful collisions per second</b>.",{t1:t1,t2:t2});
+  }
+]));
+
+/* CR denomination tranche additions (Nov 20, 2026): written
+   entries closing the exact CR denomination gaps named in
+   CR-Denomination-Gap-2026-11-20.md: u1-57-cr-shift-explain closes Unit 1 Test
+   2 (2 marks, Level 2). SME-flagged for the
+   specialist pass. */
+
+E("u1-57-cr-shift-explain", 1, ["5.7"], 2, "var", varset([
+  function () {
+    var model = "Increasing the pressure by compression shifts the equilibrium to the right, toward NH\u2083: the forward side has 2 mol of gas while the reactant side has 4 mol of gas (1 mol of N\u2082 and 3 mol of H\u2082), so forming NH\u2083 reduces the number of gas molecules and partly relieves the added pressure. Increasing the temperature shifts the equilibrium to the left, toward N\u2082 and H\u2082: the forward reaction is exothermic (\u0394H = \u221292 kJ), so the reverse reaction absorbs heat and partly counteracts the temperature rise.";
+    return textq("The equilibrium N\u2082(g) + 3 H\u2082(g) \u21CC 2 NH\u2083(g), \u0394H = \u221292 kJ, is established in a sealed container. Two changes are made, one at a time.\n(a) The pressure is increased by compressing the mixture into a smaller volume. State the direction of the shift, if any, and explain it in terms of the system counteracting the change. (1)\n(b) The temperature is increased. State the direction of the shift, if any, and explain it in terms of the system counteracting the change. (1)",
+      [model],
+      "Marking points (2): (a) 1 mark for a shift to the right, explained by the mole count: compression favours the side with fewer gas molecules, 2 mol of products against 4 mol of reactants, so making NH\u2083 partly relieves the pressure increase. (b) 1 mark for a shift to the left, explained by the enthalpy sign: the forward reaction is exothermic, so the endothermic reverse reaction absorbs the added heat and partly counteracts the temperature increase. Model answer: " + model + " In short, <b>compression shifts the equilibrium right, and heating shifts it left</b>.", {});
+  },
+  function () {
+    var model = "Removing HI shifts the equilibrium to the right, toward HI: the system partly replaces what was taken away by converting more H\u2082 and I\u2082 into HI, counteracting the removal. Decreasing the volume causes no shift: both sides of the equation have 2 mol of gas (1 mol of H\u2082 and 1 mol of I\u2082 on the left, 2 mol of HI on the right), so compression raises every concentration in the same proportion and neither side is favoured.";
+    return textq("The equilibrium H\u2082(g) + I\u2082(g) \u21CC 2 HI(g), \u0394H = \u221213 kJ, is established in a sealed container. Two changes are made, one at a time.\n(a) Some HI(g) is removed from the container. State the direction of the shift, if any, and explain it in terms of the system counteracting the change. (1)\n(b) The volume of the container is decreased, raising the pressure. State the direction of the shift, if any, and explain it in terms of the system counteracting the change. (1)",
+      [model],
+      "Marking points (2): (a) 1 mark for a shift to the right, explained as the system replacing the removed product: more H\u2082 and I\u2082 react to restore some of the HI that was taken out. (b) 1 mark for no shift, explained by the equal mole counts: 2 mol of gas on each side, so a volume change raises all concentrations equally and favours neither side, even though the pressure rises. Model answer: " + model + " In short, <b>removing HI shifts the equilibrium right, and decreasing the volume causes no shift</b>.", {});
+  },
+  function () {
+    var model = "Pumping in CO\u2082 shifts the equilibrium to the left, toward CaCO\u2083: the system uses up some of the added CO\u2082 by combining it with CaO to form more CaCO\u2083, partly counteracting the addition. Raising the temperature shifts the equilibrium to the right, toward CaO and CO\u2082: the forward reaction is endothermic (\u0394H = +178 kJ), so decomposing more CaCO\u2083 absorbs heat and partly counteracts the temperature rise.";
+    return textq("The equilibrium CaCO\u2083(s) \u21CC CaO(s) + CO\u2082(g), \u0394H = +178 kJ, is established in a sealed container. Two changes are made, one at a time.\n(a) Additional CO\u2082(g) is pumped into the container. State the direction of the shift, if any, and explain it in terms of the system counteracting the change. (1)\n(b) The temperature is raised. State the direction of the shift, if any, and explain it in terms of the system counteracting the change. (1)",
+      [model],
+      "Marking points (2): (a) 1 mark for a shift to the left, explained as the system consuming the added product gas: CO\u2082 reacts with CaO to form CaCO\u2083, partly removing the added CO\u2082. The solids do not affect the position directly; the gas concentration is what changes. (b) 1 mark for a shift to the right, explained by the enthalpy sign: the forward reaction is endothermic, so it absorbs the added heat as more CaCO\u2083 decomposes. Model answer: " + model + " In short, <b>adding CO\u2082 shifts the equilibrium left, and heating shifts it right</b>.", {});
+  },
+  function () {
+    var model = "Adding Cl\u2082 shifts the equilibrium to the left, toward PCl\u2085: the system uses up some of the added Cl\u2082 by combining it with PCl\u2083 to form more PCl\u2085, partly counteracting the addition. Increasing the volume (lowering the pressure) shifts the equilibrium to the right, toward PCl\u2083 and Cl\u2082: the product side has 2 mol of gas against 1 mol on the reactant side, so forming more gas molecules partly fills the larger volume and counteracts the pressure drop.";
+    return textq("The equilibrium PCl\u2085(g) \u21CC PCl\u2083(g) + Cl\u2082(g), \u0394H = +92 kJ, is established in a sealed container. Two changes are made, one at a time.\n(a) Additional Cl\u2082(g) is added to the container. State the direction of the shift, if any, and explain it in terms of the system counteracting the change. (1)\n(b) The volume of the container is increased, lowering the pressure. State the direction of the shift, if any, and explain it in terms of the system counteracting the change. (1)",
+      [model],
+      "Marking points (2): (a) 1 mark for a shift to the left, explained as the system consuming the added product: Cl\u2082 reacts with PCl\u2083 to form PCl\u2085, partly removing the added Cl\u2082. (b) 1 mark for a shift to the right, explained by the mole count: expansion favours the side with more gas molecules, 2 mol of products against 1 mol of reactant, so dissociation partly counteracts the pressure drop. Model answer: " + model + " In short, <b>adding Cl\u2082 shifts the equilibrium left, and increasing the volume shifts it right</b>.", {});
+  }
+]));

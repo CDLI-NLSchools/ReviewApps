@@ -7,13 +7,74 @@
 // CRMARKS: u4-83-balance-acidic=5
 // CRMARKS: u4-83-half-reaction-write=3
 // CRMARKS: u4-83-net-reaction=4
-// CRMARKS: u4-84-build-cell=4
-// CRMARKS: u4-84-label-scenario=2
 // CRMARKS: u4-86-predict-spontaneous=3
 // CRMARKS: u4-87-cell-voltage=4
 // CRMARKS: u4-87-find-e-half=3
 // CRMARKS: u4-88-faraday-mass=4
 // CRMARKS: u4-88-faraday-time=4
+// CRMARKS: u4-wcr-fuel-cell-response=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u4-81-oxidation-number=2
+// CRMARKS: u4-81-rules=2
+// CRMARKS: u4-81-identify-redox=2
+// CRMARKS: u4-81-definition=2
+// CRMARKS: u4-82-concept=2
+// CRMARKS: u4-82-split-equation=2
+// CRMARKS: u4-82-electron-count=2
+// CRMARKS: u4-83-identify-half=2
+// CRMARKS: u4-83-balance-steps=2
+// CRMARKS: u4-83-basic-solution=3
+// CRMARKS: u4-84-label-parts=2
+// CRMARKS: u4-84-electron-flow=2
+// CRMARKS: u4-84-salt-bridge=3
+// CRMARKS: u4-85-compare=3
+// CRMARKS: u4-85-features=2
+// CRMARKS: u4-85-molten-products=2
+// CRMARKS: u4-85-scenario-judgement=3
+// CRMARKS: u4-86-table-reading=2
+// CRMARKS: u4-86-strongest-ranking=2
+// CRMARKS: u4-86-e-not-multiply=3
+// CRMARKS: u4-87-standard-conditions=2
+// CRMARKS: u4-87-voltage-compare=3
+// CRMARKS: u4-88-faraday-concept=2
+// CRMARKS: u4-89-fuel-cell-basics=2
+// CRMARKS: u4-89-fuel-cell-half=3
+// CRMARKS: u4-89-fuel-cell-reasoning=3
+// CRMARKS: u4-88-mc-electrolysis-products=2
+// CRMARKS: u4-88-mc-plating-mass=3
+// CRMARKS: u4-87-mc-cell-from-table=2
+// BIMODAL: u4-86-predict-spontaneous=b
+// BIMODAL: u4-83-net-reaction=b
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u4-81-oxidation-number=a
+// BIMODAL: u4-81-rules=b
+// BIMODAL: u4-81-identify-redox=a
+// BIMODAL: u4-81-definition=a
+// BIMODAL: u4-82-concept=b
+// BIMODAL: u4-82-split-equation=a
+// BIMODAL: u4-82-electron-count=a
+// BIMODAL: u4-83-identify-half=a
+// BIMODAL: u4-83-balance-steps=b
+// BIMODAL: u4-83-basic-solution=a
+// BIMODAL: u4-84-label-parts=b
+// BIMODAL: u4-84-electron-flow=b
+// BIMODAL: u4-84-salt-bridge=b
+// BIMODAL: u4-85-compare=b
+// BIMODAL: u4-85-features=b
+// BIMODAL: u4-85-molten-products=a
+// BIMODAL: u4-85-scenario-judgement=b
+// BIMODAL: u4-86-table-reading=a
+// BIMODAL: u4-86-strongest-ranking=a
+// BIMODAL: u4-86-e-not-multiply=b
+// BIMODAL: u4-87-standard-conditions=b
+// BIMODAL: u4-87-voltage-compare=a
+// BIMODAL: u4-88-faraday-concept=a
+// BIMODAL: u4-89-fuel-cell-basics=a
+// BIMODAL: u4-89-fuel-cell-half=b
+// BIMODAL: u4-89-fuel-cell-reasoning=b
+// BIMODAL: u4-88-mc-electrolysis-products=a
+// BIMODAL: u4-88-mc-plating-mass=a
+// BIMODAL: u4-87-mc-cell-from-table=a
 
 /* Standard reduction couples (metal systems), matching the Reference
    Information panel. e is E\u00B0 in volts for ion + electrons \u2192 metal. */
@@ -269,13 +330,17 @@ var BALACID=[
    ans:["H\u2082O\u2082 + 2 H\u207A + 2 e\u207B \u2192 2 H\u2082O","H2O2 + 2 H+ + 2 e- -> 2 H2O","H\u2082O\u2082(aq) + 2 H\u207A(aq) + 2 e\u207B \u2192 2 H\u2082O(l)","H2O2(aq) + 2 H+(aq) + 2 e- -> 2 H2O(l)","H\u2082O\u2082 + 2 H\u207A + 2e\u207B \u2192 2 H\u2082O","H2O2 + 2 H+ + 2e- -> 2 H2O"],
    show:"H\u2082O\u2082(aq) + 2 H\u207A(aq) + 2 e\u207B \u2192 2 H\u2082O(l)",steps:"Balance O by writing 2 H\u2082O on the right, then H with 2 H\u207A on the left, then charge: left is +2 before electrons and right is 0, so 2 e\u207B go on the left."}
 ];
-E("u4-83-balance-acidic",4,["8.3"],3,"var",varset(BALACID.map(function(c){return function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The four-step half-reaction algorithm (atoms, O with H2O, H with H+, charge with electrons) is the performance 8.3 names; the solution itself recites the order.
+// LEVELBASIS: u4-83-balance-acidic=the four-step half-reaction algorithm; 8.3 names balancing half-reactions
+E("u4-83-balance-acidic",4,["8.3"],2,"var",varset(BALACID.map(function(c){return function(){
   return textq("Balance this half-reaction in acidic solution: "+c.skel+". Type the balanced half-reaction using \u2192 or -> and e\u207B or e- for electrons.",
     c.ans,
     "Work in order: balance atoms other than O and H, balance O with H\u2082O, balance H with H\u207A, then balance charge with electrons. "+c.steps+" The balanced half-reaction is <b>"+c.show+"</b>.",{});
 };})));
 
-E("u4-83-net-reaction",4,["8.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Combine the two half-reactions so electrons cancel and check the E° sign; the taught routines of 8.3 and 8.7 bundled in one option choice.
+// LEVELBASIS: u4-83-net-reaction=combine the half-reactions and check balance and E° sign; taught routines of 8.3 and 8.7
+E("u4-83-net-reaction",4,["8.3"],2,"gen",function(){
   var cells=[
     {desc:"zinc metal with copper(II) ions",eq:"Zn(s) + Cu\u00B2\u207A(aq) \u2192 Zn\u00B2\u207A(aq) + Cu(s)",E:"1.10",w:["Zn(s) + Cu\u00B2\u207A(aq) \u2192 Zn\u00B2\u207A(aq) + Cu(s) + 2 e\u207B","Cu(s) + Zn\u00B2\u207A(aq) \u2192 Cu\u00B2\u207A(aq) + Zn(s)","2 Zn(s) + Cu\u00B2\u207A(aq) \u2192 2 Zn\u00B2\u207A(aq) + Cu(s)"]},
     {desc:"magnesium metal with silver ions",eq:"Mg(s) + 2 Ag\u207A(aq) \u2192 Mg\u00B2\u207A(aq) + 2 Ag(s)",E:"3.17",w:["Mg(s) + Ag\u207A(aq) \u2192 Mg\u00B2\u207A(aq) + Ag(s)","Mg(s) + 2 Ag\u207A(aq) \u2192 Mg\u207A(aq) + 2 Ag(s)","2 Ag(s) + Mg\u00B2\u207A(aq) \u2192 2 Ag\u207A(aq) + Mg(s)"]},
@@ -339,7 +404,9 @@ var BASICCASES=[
     {h:"ClO\u207B(aq) \u2192 Cl\u207B(aq)",acid:"ClO\u207B + 2 H\u207A + 2 e\u207B \u2192 Cl\u207B + H\u2082O",base:"ClO\u207B + H\u2082O + 2 e\u207B \u2192 Cl\u207B + 2 OH\u207B"},
     {h:"NO\u2082\u207B(aq) \u2192 NH\u2083(g)",acid:"NO\u2082\u207B + 8 H\u207A + 6 e\u207B \u2192 NH\u2084\u207A + 2 H\u2082O",base:"NO\u2082\u207B + 5 H\u2082O + 6 e\u207B \u2192 NH\u2083 + 7 OH\u207B"}
 ];
-E("u4-83-basic-solution",4,["8.3"],3,"var",varset(BASICCASES.map(function(c){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The acid-balanced form is given, and the conversion is the taught algorithm (add OH- to both sides, combine H+ + OH- to water, cancel water).
+// LEVELBASIS: u4-83-basic-solution=the taught basic-solution conversion: add OH- to both sides and cancel
+E("u4-83-basic-solution",4,["8.3"],2,"var",varset(BASICCASES.map(function(c){
   return function(){
     return mcq("The half-reaction "+c.h+" is balanced in acidic solution as "+c.acid+". Converted to BASIC solution, the correctly balanced half-reaction is",
       c.base,
@@ -430,7 +497,9 @@ E("u4-84-salt-bridge",4,["8.4"],2,"var",varset(SBCASES.map(function(v){
   };
 })));
 
-E("u4-84-build-cell",4,["8.4"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. One determination (the lower-E° couple is the anode) settles the notation variant and every component of the description variant; 8.4 names illustrating cells and explaining how they work.
+// LEVELBASIS: u4-84-build-cell=the lower-E° couple is the anode; notation and flow follow from that one determination
+E("u4-84-build-cell",4,["8.4"],2,"gen",function(){
   var pairs=[["Zn","Cu"],["Mg","Cu"],["Fe","Cu"],["Zn","Ag"],["Mg","Zn"],["Fe","Zn"],["Ni","Cu"],["Pb","Ag"],["Al","Cu"],["Mg","Ag"]];
   var pr=pick(pairs);
   var map={}; ECOUPLES.forEach(function(c){map[c.metal]=c;});
@@ -549,14 +618,18 @@ E("u4-85-molten-products",4,["8.5"],2,"gen",function(){
   return q;
 });
 
-E("u4-85-scenario-judgement",4,["8.5"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Mixed, retagged 3 to 2. The plating variant chains taught facts (negative terminal, cathode, reduction deposits), but the battery and fuel-cell variants are the canonical illustrations of the 8.5 comparison itself.
+// LEVELBASIS: u4-85-scenario-judgement=the battery and fuel-cell variants are the canonical 8.5 illustrations; the plating variant chains taught facts
+E("u4-85-scenario-judgement",4,["8.5"],2,"var",varset([
   function(){
-    return mcq("A jeweller connects a silver-plating bath to a DC power supply: the object to be plated is wired to the negative terminal and a silver bar to the positive terminal, both in a silver nitrate solution. Which judgement is correct?",
+    var q=mcq("A jeweller connects a silver-plating bath to a DC power supply: the object to be plated is wired to the negative terminal and a silver bar to the positive terminal, both in a silver nitrate solution. Which judgement is correct?",
       "This is an electrolytic cell: the object is the cathode, where Ag\u207A is reduced and deposited, and the silver bar is the anode, where silver is oxidized to replace the ions used",
       ["This is a galvanic cell: the object is the anode, where silver is deposited by oxidation",
        "This is an electrolytic cell: the object is the anode, where Ag\u207A is reduced",
        "No cell is involved, because plating is a physical coating process"],
       "Plating is driven by the supply, so it is electrolysis. Reduction (deposition) happens at the cathode, which must be the object; the supply's negative terminal feeds it electrons. The silver anode dissolves to keep [Ag\u207A] steady. <b>Electrolytic; object = cathode; bar = anode</b>.",{});
+    q.figure=c32plateSVG("Object to be plated","Silver bar","Silver nitrate solution","-","+");
+    return q;
   },
   function(){
     return mcq("A fuel cell in a bus combines hydrogen and oxygen to produce water and electricity, and it runs a motor as long as fuel is supplied. Which judgement is correct?",
@@ -596,9 +669,11 @@ E("u4-86-predict-spontaneous",4,["8.6"],2,"gen",function(){
     ["The "+strip.metal+" strip dissolves and "+ionC.metal+" plates out, because any metal dissolves in any ion solution",
      "The solution changes colour as "+strip.ion+" is reduced by the "+ionC.metal+" ions",
      "Hydrogen gas bubbles off the strip, because ion solutions are acidic"];
-  return mcq("A strip of "+strip.metal+" is placed in "+vol+" mL of a "+gF(conc)+" mol/L solution containing "+ionC.ion+" ions. Using the reduction potentials in the Reference Information (E\u00B0 for "+strip.ion+" is "+eF(strip.e)+" V and for "+ionC.ion+" is "+eF(ionC.e)+" V), what is observed?",
+  var q=mcq("A strip of "+strip.metal+" is placed in "+vol+" mL of a "+gF(conc)+" mol/L solution containing "+ionC.ion+" ions. Using the reduction potentials in the Reference Information (E\u00B0 for "+strip.ion+" is "+eF(strip.e)+" V and for "+ionC.ion+" is "+eF(ionC.e)+" V), what is observed?",
     correct,wrongs,
     "A metal can reduce the ions of a metal below it in the reduction table, that is, a couple with a higher E\u00B0. Here E\u00B0("+ionC.ion+") = "+eF(ionC.e)+" V and E\u00B0("+strip.ion+") = "+eF(strip.e)+" V. "+(reacts?"Since "+eF(ionC.e)+" > "+eF(strip.e)+", the displacement goes ahead.":"Since "+eF(ionC.e)+" < "+eF(strip.e)+", the displacement cannot go ahead.")+" <b>"+(reacts?"The reaction is spontaneous":"No reaction")+"</b>.",{});
+  q.figure=c32beakerSVG(strip.metal,ionC.ion);
+  return q;
 });
 
 E("u4-86-table-reading",4,["8.6"],1,"gen",function(){
@@ -678,12 +753,16 @@ E("u4-87-cell-voltage",4,["8.7"],2,"gen",function(){
   if(hi.e<lo.e){var tmp=hi;hi=lo;lo=tmp;}
   var E=sfR(hi.e-lo.e,3);
   var device=pick(["a voltmeter","a small electric motor","an LED circuit"]);
-  return numq("A galvanic cell is built from a "+lo.metal+" electrode in "+lo.ion+" solution and a "+hi.metal+" electrode in "+hi.ion+" solution, and connected to "+device+". Using the standard reduction potentials in the Reference Information, calculate the standard cell potential. Give your answer in V.",
+  var q=numq("A galvanic cell is built from a "+lo.metal+" electrode in "+lo.ion+" solution and a "+hi.metal+" electrode in "+hi.ion+" solution, and connected to "+device+". Using the standard reduction potentials in the Reference Information, calculate the standard cell potential. Give your answer in V.",
     E,0.02,
     "The cathode is the couple with the higher E\u00B0: "+hi.ion+" ("+eF(hi.e)+" V). The anode is "+lo.ion+" ("+eF(lo.e)+" V). E\u00B0cell = E\u00B0(cathode) - E\u00B0(anode) = "+fmtF(hi.e,2)+" V - ("+fmtF(lo.e,2)+" V) = +"+fmtF(E,2)+" V. The standard cell potential is <b>+"+fmtF(E,2)+" V</b>.",{});
+  q.figure=c32cellSVG(lo.metal+" electrode",lo.ion+"(aq) solution",hi.metal+" electrode",hi.ion+"(aq) solution","Salt bridge");
+  return q;
 });
 
-E("u4-87-find-e-half",4,["8.7"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. One rearrangement of E°cell = E°(cathode) - E°(anode) with both other values given.
+// LEVELBASIS: u4-87-find-e-half=one rearrangement of E°cell = E°(cathode) - E°(anode)
+E("u4-87-find-e-half",4,["8.7"],2,"gen",function(){
   var map={}; ECOUPLES.forEach(function(c){map[c.metal]=c;});
   var keys=Object.keys(map);
   var i=ri(0,keys.length-1),j=ri(0,keys.length-1);
@@ -729,7 +808,9 @@ E("u4-87-standard-conditions",4,["8.7"],1,"var",varset([
   }
 ]));
 
-E("u4-87-voltage-compare",4,["8.7"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The one taught subtraction (higher E° minus lower E°) applied to four pairings from the table, then the largest chosen; 8.7 names predicting cell voltage.
+// LEVELBASIS: u4-87-voltage-compare=four gaps by the one taught subtraction, then the largest; 8.7 names predicting voltage
+E("u4-87-voltage-compare",4,["8.7"],2,"gen",function(){
   var map={}; ECOUPLES.forEach(function(c){map[c.metal]=c;});
   var names=["Mg","Al","Zn","Fe","Ni","Pb","Cu","Ag"];
   var pairs=[];
@@ -762,14 +843,16 @@ var PLATING=[
   {ion:"Ag\u207A",metal:"silver",z:1,M:107.87},
   {ion:"Cu\u00B2\u207A",metal:"copper",z:2,M:63.55},
   {ion:"Al\u00B3\u207A",metal:"aluminium",z:3,M:26.98},
-  {ion:"Zn\u00B2\u207A",metal:"zinc",z:2,M:65.39},
-  {ion:"Ni\u00B2\u207A",metal:"nickel",z:2,M:58.69},
+  {ion:"Zn\u00B2\u207A",metal:"zinc",z:2,M:65.38},
+  {ion:"Ni\u00B2\u207A",metal:"nickel",z:2,M:58.71},
   {ion:"Cr\u00B3\u207A",metal:"chromium",z:3,M:52.00},
-  {ion:"Pb\u00B2\u207A",metal:"lead",z:2,M:207.20},
-  {ion:"Sn\u00B2\u207A",metal:"tin",z:2,M:118.71}
+  {ion:"Pb\u00B2\u207A",metal:"lead",z:2,M:207.19},
+  {ion:"Sn\u00B2\u207A",metal:"tin",z:2,M:118.69}
 ];
 
-E("u4-88-faraday-mass",4,["8.8"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The Faraday chain (Q = It, n = Q/F, divide by the ion charge, times the molar mass) is the taught quantitative routine of electrolysis under 8.8.
+// LEVELBASIS: u4-88-faraday-mass=the Faraday chain Q = It, n = Q/F, divide by ion charge, times molar mass
+E("u4-88-faraday-mass",4,["8.8"],2,"gen",function(){
   var p=pick(PLATING);
   var I=pick([0.500,1.00,1.50,2.00,2.50,3.00,5.00]);
   var mins=pick([10.0,15.0,20.0,30.0,45.0,60.0,90.0]);
@@ -779,12 +862,16 @@ E("u4-88-faraday-mass",4,["8.8"],3,"gen",function(){
   var n=sfR(ne/p.z,4);
   var mass=sfR(n*p.M,4);
   var ans=sfR(mass,3);
-  return numq("A solution containing "+p.ion+" ions is electrolyzed with a current of "+gF(I)+" A for "+gF(mins)+" min. Calculate the mass of "+p.metal+" deposited at the cathode. Use F = 9.65 \u00D7 10\u2074 C/mol. Give your answer in g.",
+  var q=numq("A solution containing "+p.ion+" ions is electrolyzed with a current of "+gF(I)+" A for "+gF(mins)+" min. Calculate the mass of "+p.metal+" deposited at the cathode. Use F = 9.65 \u00D7 10\u2074 C/mol. Give your answer in g.",
     ans,Math.max(0.02*ans,0.01),
     "Charge passed: Q = I \u00D7 t = "+gF(I)+" A \u00D7 ("+gF(mins)+" \u00D7 60) s = "+iF(Q)+" C. Moles of electrons: n = Q / F = "+iF(Q)+" / 96500 = "+iF(ne)+" mol. Each "+p.ion+" ion needs "+p.z+" electron"+(p.z>1?"s":"")+", so moles of "+p.metal+" = "+iF(ne)+" / "+p.z+" = "+iF(n)+" mol. Mass = "+iF(n)+" mol \u00D7 "+gF(p.M)+" g/mol = "+iF(mass)+" g. The mass deposited is <b>"+F3(ans)+" g</b>.",{});
+  q.figure=c32plateSVG("Cathode","Electrode","Solution containing "+p.ion+" ions",null,null);
+  return q;
 });
 
-E("u4-88-faraday-time",4,["8.8"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The same Faraday chain run backwards from the target mass to the time.
+// LEVELBASIS: u4-88-faraday-time=the Faraday chain run backwards from the target mass
+E("u4-88-faraday-time",4,["8.8"],2,"gen",function(){
   var p=pick(PLATING);
   var target=pick([0.500,1.00,2.00,2.50,5.00,10.0]);
   var I=pick([0.500,1.00,1.50,2.00,2.50,3.00,5.00]);
@@ -794,9 +881,11 @@ E("u4-88-faraday-time",4,["8.8"],3,"gen",function(){
   var tsec=sfR(Q/I,4);
   var tmin=sfR(tsec/60,4);
   var ans=sfR(tmin,3);
-  return numq("How long must a current of "+gF(I)+" A be passed through a solution containing "+p.ion+" ions to deposit "+gF(target)+" g of "+p.metal+" at the cathode? Use F = 9.65 \u00D7 10\u2074 C/mol. Give your answer in minutes.",
+  var q=numq("How long must a current of "+gF(I)+" A be passed through a solution containing "+p.ion+" ions to deposit "+gF(target)+" g of "+p.metal+" at the cathode? Use F = 9.65 \u00D7 10\u2074 C/mol. Give your answer in minutes.",
     ans,Math.max(0.02*ans,0.2),
     "Moles of "+p.metal+": n = "+gF(target)+" g / "+gF(p.M)+" g/mol = "+iF(n)+" mol. Each "+p.ion+" ion needs "+p.z+" electron"+(p.z>1?"s":"")+", so moles of electrons = "+p.z+" \u00D7 "+iF(n)+" = "+iF(ne)+" mol. Charge needed: Q = "+iF(ne)+" \u00D7 96500 = "+iF(Q)+" C. Time: t = Q / I = "+iF(Q)+" / "+gF(I)+" = "+iF(tsec)+" s = "+iF(tmin)+" min. The time required is <b>"+F3(ans)+" min</b>.",{});
+  q.figure=c32plateSVG("Cathode","Electrode","Solution containing "+p.ion+" ions",null,null);
+  return q;
 });
 
 E("u4-88-electrons-moles",4,["8.8"],2,"gen",function(){
@@ -906,3 +995,104 @@ E("u4-89-fuel-cell-reasoning",4,["8.9"],2,"var",varset(FCCASES.map(function(v){
       "<b>"+v.a+"</b>.",{t:t});
   };
 })));
+
+/* Bimodal build additions (Nov 19, 2026): written-form entries closing the Chemistry 3202 Unit 1 Test 1 and Unit 4 Test 2 fillability gaps. SME-flagged for the specialist pass. */
+
+E("u4-wcr-fuel-cell-response",4,["8.9"],2,"var",varset([
+  function(){
+    var t=pick([25,40,60,80]);
+    var ctx=pick(["a test bus","a delivery van","a spacecraft","an emergency backup power unit"]);
+    var model="Anode (oxidation): H₂(g) → 2 H⁺(aq) + 2 e⁻. Cathode (reduction): O₂(g) + 4 H⁺(aq) + 4 e⁻ → 2 H₂O(l). Overall: 2 H₂(g) + O₂(g) → 2 H₂O(l).";
+    return textq("A hydrogen fuel cell with an acidic electrolyte powers "+ctx+" at "+t+" °C. Hydrogen gas is fed to the anode and oxygen gas to the cathode. Write the half-reaction that occurs at the anode, the half-reaction that occurs at the cathode, and the overall reaction for the cell.",
+      [model],
+      "Marking points (3): 1 mark for the anode half-reaction, with hydrogen oxidized and the electrons written as products; 1 mark for the cathode half-reaction, with oxygen reduced and the electrons written as reactants; 1 mark for the overall reaction, in which the electrons and the H⁺ ions cancel. Model answer: "+model+" The overall reaction is <b>2 H₂(g) + O₂(g) → 2 H₂O(l)</b>.",{t:t});
+  },
+  function(){
+    var t=pick([25,40,60,80]);
+    var ctx=pick(["a test bus","a delivery van","a spacecraft","an emergency backup power unit"]);
+    var model="Anode (oxidation): H₂(g) + 2 OH⁻(aq) → 2 H₂O(l) + 2 e⁻. Cathode (reduction): O₂(g) + 2 H₂O(l) + 4 e⁻ → 4 OH⁻(aq). Overall: 2 H₂(g) + O₂(g) → 2 H₂O(l).";
+    return textq("A hydrogen fuel cell with an alkaline electrolyte powers "+ctx+" at "+t+" °C. Hydrogen gas is fed to the anode and oxygen gas to the cathode. Write the half-reaction that occurs at the anode, the half-reaction that occurs at the cathode, and the overall reaction for the cell.",
+      [model],
+      "Marking points (3): 1 mark for the anode half-reaction, with hydrogen oxidized in the presence of OH⁻ and the electrons written as products; 1 mark for the cathode half-reaction, with oxygen reduced to OH⁻ and the electrons written as reactants; 1 mark for the overall reaction, in which the electrons, the OH⁻ ions and two of the water molecules cancel. Model answer: "+model+" The overall reaction is <b>2 H₂(g) + O₂(g) → 2 H₂O(l)</b>.",{t:t});
+  },
+  function(){
+    var t=pick([25,40,60,80]);
+    var model="Hydrogen is oxidized at the anode, which releases electrons. The electrons travel through the external circuit, and their flow is the electric current that powers the load, before they arrive at the cathode. At the cathode, oxygen is reduced and combines with H⁺ to form water. Because hydrogen and oxygen are supplied continuously from outside the cell, the cell keeps producing electricity for as long as the supply lasts, and its only product is water.";
+    return textq("A hydrogen fuel cell operates at "+t+" °C in a test vehicle. Explain how the cell produces electrical energy, referring to what happens at each electrode and to the path taken by the electrons. Write your answer in full sentences.",
+      [model],
+      "Marking points (3): 1 mark for stating that hydrogen is oxidized at the anode, releasing electrons; 1 mark for stating that the electrons travel through the external circuit, where their flow is the electric current that does the work; 1 mark for stating that oxygen is reduced at the cathode and water is formed, with the cell running for as long as the reactants are supplied. Model answer: "+model+" The cell produces electrical energy because <b>electrons released by oxidation at the anode flow through the external circuit to the cathode</b>.",{t:t});
+  },
+  function(){
+    var model="Hydrogen is oxidized: its oxidation number rises from 0 in H₂ to +1 in water, so it loses electrons. Oxygen is reduced: its oxidation number falls from 0 in O₂ to -2 in water, so it gains electrons. Overall: 2 H₂(g) + O₂(g) → 2 H₂O(l).";
+    return textq("In a hydrogen fuel cell, hydrogen gas and oxygen gas react to form water, and the energy released is obtained as electrical energy. State which reactant is oxidized and which reactant is reduced, justify each choice using oxidation numbers, and write the overall reaction for the cell.",
+      [model],
+      "Marking points (3): 1 mark for identifying hydrogen as oxidized, justified by its oxidation number rising from 0 to +1; 1 mark for identifying oxygen as reduced, justified by its oxidation number falling from 0 to -2; 1 mark for the correct overall reaction. Model answer: "+model+" The overall reaction is <b>2 H₂(g) + O₂(g) → 2 H₂O(l)</b>.",{});
+  }
+]));
+
+
+
+/* Lengthening tranche additions (Nov 20, 2026): multiple-choice depth
+   priced in Science-Test-Lengthening-Feasibility-2026-11-20.md,
+   Section 6: 8.8 x2 and 8.7 x1 for Unit 4. SME-flagged for the
+   specialist pass. Uses ECOUPLES from bank-u4.js. */
+
+E("u4-88-mc-electrolysis-products",4,["8.8"],2,"gen",function(){
+  var cases=[
+    {sys:"molten sodium chloride, NaCl(l)",el:"cathode",prod:"sodium metal",hr:"Na\u207A + e\u207B \u2192 Na",wrongs:["chlorine gas","hydrogen gas","oxygen gas"],whr:["2Cl\u207B \u2192 Cl\u2082 + 2e\u207B","2H\u207A + 2e\u207B \u2192 H\u2082","2O\u00B2\u207B \u2192 O\u2082 + 4e\u207B"]},
+    {sys:"molten sodium chloride, NaCl(l)",el:"anode",prod:"chlorine gas",hr:"2Cl\u207B \u2192 Cl\u2082 + 2e\u207B",wrongs:["sodium metal","hydrogen gas","oxygen gas"],whr:["Na\u207A + e\u207B \u2192 Na","2H\u207A + 2e\u207B \u2192 H\u2082","2O\u00B2\u207B \u2192 O\u2082 + 4e\u207B"]},
+    {sys:"molten magnesium chloride, MgCl\u2082(l)",el:"cathode",prod:"magnesium metal",hr:"Mg\u00B2\u207A + 2e\u207B \u2192 Mg",wrongs:["chlorine gas","hydrogen gas","oxygen gas"],whr:["2Cl\u207B \u2192 Cl\u2082 + 2e\u207B","2H\u207A + 2e\u207B \u2192 H\u2082","2O\u00B2\u207B \u2192 O\u2082 + 4e\u207B"]},
+    {sys:"molten magnesium chloride, MgCl\u2082(l)",el:"anode",prod:"chlorine gas",hr:"2Cl\u207B \u2192 Cl\u2082 + 2e\u207B",wrongs:["magnesium metal","hydrogen gas","sodium metal"],whr:["Mg\u00B2\u207A + 2e\u207B \u2192 Mg","2H\u207A + 2e\u207B \u2192 H\u2082","Na\u207A + e\u207B \u2192 Na"]},
+    {sys:"aqueous copper(II) sulfate, CuSO\u2084(aq), with inert electrodes",el:"cathode",prod:"copper metal",hr:"Cu\u00B2\u207A + 2e\u207B \u2192 Cu",wrongs:["hydrogen gas","oxygen gas","sulfur"],whr:["2H\u207A + 2e\u207B \u2192 H\u2082","2H\u2082O \u2192 O\u2082 + 4H\u207A + 4e\u207B","SO\u2084\u00B2\u207B + 8H\u207A + 6e\u207B \u2192 S + 4H\u2082O"]},
+    {sys:"aqueous copper(II) sulfate, CuSO\u2084(aq), with inert electrodes",el:"anode",prod:"oxygen gas",hr:"2H\u2082O \u2192 O\u2082 + 4H\u207A + 4e\u207B",wrongs:["copper metal","hydrogen gas","chlorine gas"],whr:["Cu\u00B2\u207A + 2e\u207B \u2192 Cu","2H\u207A + 2e\u207B \u2192 H\u2082","2Cl\u207B \u2192 Cl\u2082 + 2e\u207B"]},
+    {sys:"molten aluminum oxide, Al\u2082O\u2083(l), as in the Hall-H\u00e9roult process",el:"cathode",prod:"aluminum metal",hr:"Al\u00B3\u207A + 3e\u207B \u2192 Al",wrongs:["oxygen gas","carbon dioxide gas","hydrogen gas"],whr:["2O\u00B2\u207B \u2192 O\u2082 + 4e\u207B","C + O\u2082 \u2192 CO\u2082","2H\u207A + 2e\u207B \u2192 H\u2082"]},
+    {sys:"molten aluminum oxide, Al\u2082O\u2083(l), as in the Hall-H\u00e9roult process",el:"anode",prod:"oxygen gas",hr:"2O\u00B2\u207B \u2192 O\u2082 + 4e\u207B",wrongs:["aluminum metal","carbon metal","hydrogen gas"],whr:["Al\u00B3\u207A + 3e\u207B \u2192 Al","C + 4e\u207B \u2192 C\u2074\u207B","2H\u207A + 2e\u207B \u2192 H\u2082"]}
+  ];
+  var c=pick(cases),mode=ri(0,1);
+  var ctx=pick([""," The cell runs for several minutes."," A student labels a diagram of the cell."," The electrodes are connected to a DC power supply."]);
+  if(mode===0){
+    return mcq("In the electrolysis of "+c.sys+", what is produced at the "+c.el+"?"+ctx,
+      c.prod,c.wrongs,
+      "At the "+c.el+", "+(c.el==="cathode"?"reduction occurs: the metal ions gain electrons and form the metal":"oxidation occurs: the non-metal ions lose electrons")+". The half-reaction is "+c.hr+", so the product at the "+c.el+" is <b>"+c.prod+"</b>.",{sys:c.sys,el:c.el});
+  }
+  var pool=[];
+  cases.forEach(function(k){if(k.hr!==c.hr)pool.push(k.hr);k.whr.forEach(function(w){if(w!==c.hr)pool.push(w);});});
+  pool=pool.filter(function(w,i){return pool.indexOf(w)===i;});
+  pool.sort(function(x,y){return y.length-x.length;});
+  var wr3=shuffle(pool.slice(0,6)).slice(0,3);
+  return mcq("In the electrolysis of "+c.sys+", which half-reaction occurs at the "+c.el+"?"+ctx,
+    c.hr,wr3,
+    "At the "+c.el+", "+(c.el==="cathode"?"reduction occurs, so ions gain electrons":"oxidation occurs, so ions lose electrons")+". The half-reaction there is <b>"+c.hr+"</b>, producing "+c.prod+".",{sys:c.sys,el:c.el});
+});
+
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The Faraday chain in multiple-choice form; the distractors are the chain's factor errors.
+// LEVELBASIS: u4-88-mc-plating-mass=the Faraday chain in multiple-choice form; distractors are factor errors
+E("u4-88-mc-plating-mass",4,["8.8"],2,"gen",function(){
+  var metals=[["silver","Ag\u207A",1,107.87],["copper","Cu\u00B2\u207A",2,63.55],["nickel","Ni\u00B2\u207A",2,58.71],["zinc","Zn\u00B2\u207A",2,65.38],["aluminum","Al\u00B3\u207A",3,26.98],["chromium","Cr\u00B3\u207A",3,52.00]];
+  var m=pick(metals),cur=pick([1.50,2.00,2.50,3.00,4.00,5.00,6.00,8.00]);
+  var mins=pick([10.0,15.0,20.0,30.0,40.0,45.0,60.0]);
+  var mass=cur*(mins*60)/96500*m[3]/m[2];
+  var o=t3opts(mass,[mass*m[2],mass/60,mass*2],"g");
+  return mcq("An electroplating cell passes a current of "+t3sf(cur)+" A for "+t3sf(mins)+" min through a solution containing "+m[1]+" ions. What mass of "+m[0]+" is plated onto the cathode? (F = 9.65 \u00D7 10\u2074 C/mol)",
+    o.c,o.w,
+    "Charge passed: Q = It = "+t3sf(cur)+" A \u00D7 "+t3sf(mins*60)+" s = "+t3sf(cur*mins*60)+" C. Moles of electrons = Q / F = "+t3sf(cur*mins*60/96500)+" mol. Each "+m[1]+" ion takes "+m[2]+" electron(s), so moles of "+m[0]+" = "+t3sf(cur*mins*60/96500/m[2])+" mol, and mass = \u00D7 "+m[3].toFixed(2)+" g/mol = <b>"+o.c+"</b>.",{metal:m[0],cur:cur,mins:mins});
+});
+
+E("u4-87-mc-cell-from-table",4,["8.7"],2,"gen",function(){
+  var i=ri(0,ECOUPLES.length-1),j=(i+ri(1,ECOUPLES.length-1))%ECOUPLES.length;
+  var A=ECOUPLES[i],B=ECOUPLES[j];
+  var cath=A.e>B.e?A:B,an=A.e>B.e?B:A,ecell=cath.e-an.e;
+  var mode=ri(0,1);
+  var table="Standard reduction potentials: "+A.ion+" + "+A.z+"e\u207B \u2192 "+A.metal+", E\u00B0 = "+eF(A.e)+" V; "+B.ion+" + "+B.z+"e\u207B \u2192 "+B.metal+", E\u00B0 = "+eF(B.e)+" V.";
+  if(mode===0){
+    var o=t3opts(ecell,[A.e+B.e,an.e-cath.e,ecell*2],"V");
+    o.c=eF(ecell)+" V";o.w=[eF(A.e+B.e)+" V",eF(an.e-cath.e)+" V",eF(ecell*2)+" V"].filter(function(s){return s!==o.c;});
+    while(o.w.length<3)o.w.push(eF(ecell+0.50)+" V");
+    return mcq(table+" What is the standard potential of a voltaic cell built from these two half-cells?",
+      o.c,o.w.slice(0,3),
+      "The half-cell with the higher reduction potential is the cathode ("+cath.metal+"), and the other is oxidized at the anode ("+an.metal+"). E\u00B0cell = E\u00B0cathode \u2212 E\u00B0anode = "+eF(cath.e)+" \u2212 ("+eF(an.e)+") = <b>"+o.c+"</b>.",{a:A.metal,b:B.metal});
+  }
+  return mcq(table+" In the voltaic cell built from these two half-cells, which metal is oxidized at the anode?",
+    an.metal,[cath.metal,"Both metals are oxidized","Neither metal is oxidized"],
+    "Oxidation happens at the anode, and the anode is the half-cell with the lower reduction potential: "+an.ion+" has E\u00B0 = "+eF(an.e)+" V, below "+cath.ion+" at "+eF(cath.e)+" V. So <b>"+an.metal+"</b> is oxidized.",{a:A.metal,b:B.metal});
+});

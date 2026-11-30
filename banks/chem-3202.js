@@ -866,7 +866,9 @@ E("u1-54-overall-reaction",1,["5.4"],2,"gen",function(){
     "Add the steps together, then cancel any species that appears on both sides. The intermediate cancels completely, leaving the overall reaction: <b>"+m.overall+"</b>.",{});
 });
 
-E("u1-54-mechanism-analysis",1,["5.4"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Mixed, retagged 3 to 2. Most deals bundle two taught identifications (the intermediate; the slow step as rate-determining); the claim variant judges rate-law membership by the taught rate-determining-step rule, so no deal needs a path found fresh.
+// LEVELBASIS: u1-54-mechanism-analysis=two taught identifications bundled in most deals; the claim variant applies the taught rate-determining-step rule
+E("u1-54-mechanism-analysis",1,["5.4"],2,"var",varset([
   function(){
     return mcq("A reaction proceeds by the mechanism:\nStep 1: A + B \u2192 C + D (fast)\nStep 2: C + E \u2192 F + G (slow)\nStep 3: D + H \u2192 F + A (fast)\nA student claims that doubling the concentration of B will noticeably speed up the overall reaction, because B is a reactant in the first step. Is the claim correct?",
       "No. The first step is fast, and the overall rate is set by the slow second step, in which B does not appear",
@@ -1061,7 +1063,9 @@ E("u1-56-omit-solids",1,["5.6"],2,"gen",function(){
     "Pure solids (and pure liquids) have constant concentrations, so they are left out of the K expression. Only the gases and dissolved species appear. <b>"+e.k+"</b>.",{eq:e.eq});
 });
 
-E("u1-56-ice-k",1,["5.6"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. An ICE table run to K from one equilibrium concentration is the unit's taught routine; the change row is fixed by the stoichiometry on every deal.
+// LEVELBASIS: u1-56-ice-k=ICE table to K from one equilibrium concentration; the unit's taught routine
+E("u1-56-ice-k",1,["5.6"],2,"gen",function(){
   var fam=pick(["hi","n2o4","pcl5"]);
   var scale=pick([0.8,1,1.25,1.5,1.75,2,2.5,3]);
   var tk=pick([25,200,350,450,500,575]);
@@ -1117,7 +1121,9 @@ E("u1-57-shift-predict",1,["5.7"],2,"gen",function(){
     "By Le Ch\u00E2telier's principle the system counteracts the change: "+ch.why+". The equilibrium shifts <b>"+ch.dir+"</b>.",{});
 });
 
-E("u1-57-explain-rates",1,["5.7"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The key is the taught rates explanation of a shift, recognized in an option list; indicator 5.7 names explaining how factors affect equilibrium, and the key is also the longest, most complete option on every deal.
+// LEVELBASIS: u1-57-explain-rates=recognition of the taught rates explanation of a shift; 5.7 names the explanation
+E("u1-57-explain-rates",1,["5.7"],2,"var",varset([
   function(){
     var amt=pick(["0.100","0.200","0.250","0.400","0.500"]);
     return mcq("An equilibrium mixture for 2 NO\u2082(g) \u21CC N\u2082O\u2084(g) in a 1.00 L container is disturbed when more NO\u2082 is injected, raising [NO\u2082] by "+amt+" mol/L at once. Which statement correctly EXPLAINS, in terms of reaction rates, how the new equilibrium is reached?",
@@ -1196,7 +1202,9 @@ E("u1-57-catalyst-equilibrium",1,["5.7"],1,"var",varset([
   }
 ]));
 
-E("u1-57-pressure-nuance",1,["5.7"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Both scenario families are the unit's standard pressure cautions (inert gas at constant volume; equal moles of gas on both sides), recognized rather than diagnosed fresh.
+// LEVELBASIS: u1-57-pressure-nuance=the unit's two standard pressure cautions, recognized in option form
+E("u1-57-pressure-nuance",1,["5.7"],2,"gen",function(){
   var fam=pick(["equal","inert"]);
   var t=pick([350,400,450,500]);
   if(fam==="equal"){
@@ -1219,7 +1227,9 @@ E("u1-57-pressure-nuance",1,["5.7"],3,"gen",function(){
 
 /* Bimodal build additions (Nov 19, 2026): written-form entries closing the Chemistry 3202 Unit 1 Test 1 and Unit 4 Test 2 fillability gaps. SME-flagged for the specialist pass. */
 
-E("u1-wcr-factor-changes-explain",1,["5.2"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Two collision-theory factor explanations written side by side, and the two changes always reinforce as generated, so no net effect has to be judged; indicator 5.2 names discussing the factors that affect rate.
+// LEVELBASIS: u1-wcr-factor-changes-explain=two taught collision-theory explanations side by side, the changes always reinforcing
+E("u1-wcr-factor-changes-explain",1,["5.2"],2,"var",varset([
   function(){
     var c1=pick([0.500,1.00]),c2=c1*2,t1=pick([20,22,25]),t2=t1+pick([15,20,25]);
     var model="Raising the acid concentration to "+gF(c2)+" mol/L puts twice as many acid particles in each litre, so collisions between the acid particles and the magnesium surface happen more often. Raising the temperature to "+t2+" °C gives the particles more kinetic energy, so a larger fraction of the collisions reach the activation energy. Both changes increase the number of successful collisions per second, so the rate of reaction increases.";
@@ -1670,7 +1680,9 @@ var EQJCASES=[
     {eq:"NH\u2084\u207A(aq) + CH\u2083COO\u207B(aq) \u21CC NH\u2083(aq) + CH\u2083COOH(aq)",ans:"Reactants are slightly favoured: acetic acid (Ka = 1.8 \u00D7 10\u207B\u2075) is a much stronger acid than the ammonium ion (Ka = 5.6 \u00D7 10\u207B\u00B9\u2070), so the equilibrium favours the side holding the weaker acid, NH\u2084\u207A",w:["Products are strongly favoured: both products are neutral molecules","Neither side is favoured, because the two Ka values are nearly equal","Products are favoured, because NH\u2083 is a gas and escapes"]}
 ];
 
-E("u2-62-equilibrium-judgement",2,["6.2"],3,"var",varset(EQJCASES.map(function(r){return function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Compare the two Ka values in the Reference Information and apply the taught rule that the equilibrium favours the weaker-acid side; one comparison and one rule on every deal.
+// LEVELBASIS: u2-62-equilibrium-judgement=compare two Ka values and apply the taught weaker-acid-side rule
+E("u2-62-equilibrium-judgement",2,["6.2"],2,"var",varset(EQJCASES.map(function(r){return function(){
   return mcq("Use the Ka values in the Reference Information to predict the position of this acid-base equilibrium: "+r.eq+".",
     r.ans,r.w,
     "In an acid-base equilibrium, the position favours the side with the weaker acid (and weaker base): the proton ends up on the stronger base. Comparing the Ka values gives the answer. <b>"+r.ans.split(":")[0]+"</b>.",{});
@@ -1854,7 +1866,9 @@ var NETCASES=[
      show:"CH\u2083COOH(aq) + OH\u207B(aq) \u2192 CH\u2083COO\u207B(aq) + H\u2082O(l)"}
 ];
 
-E("u2-63-write-net",2,["6.3"],3,"var",varset(NETCASES.map(function(r){return function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Writing the net ionic equation is the taught routine under 6.3: weak electrolytes written whole, spectators cancelled.
+// LEVELBASIS: u2-63-write-net=net ionic equation by the taught routine; weak electrolytes whole, spectators cancelled
+E("u2-63-write-net",2,["6.3"],2,"var",varset(NETCASES.map(function(r){return function(){
   return textq("Write the net ionic equation for "+r.desc+". Type the equation using \u2192 or -> between the reactants and products.",
     r.ans,
     "Identify the actual reacting species and cancel the spectators. Weak electrolytes (HF, NH\u2083, CH\u2083COOH) and the ion NH\u2084\u207A are written as they exist in solution. The net ionic equation is <b>"+r.show+"</b>.",{});
@@ -2060,7 +2074,9 @@ E("u2-63-predict-products",2,["6.3"],2,"var",varset([
 // LEVEL: 3 - Constructing a full balanced molecular equation from named reactants, including stoichiometric coefficients for polyprotic acids and dihydroxide bases, is a multi-step symbolic synthesis task.
 // VARIANTS: 12 acid-base pairs (3 acids x 4 bases) dealt uniformly, covering 1:1, 1:2, and 2:1 stoichiometries.
 // LENGTHS: key=26
-E("u2-63-write-molecular",2,["6.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The balanced molecular equation for a neutralization is produced by the taught pairing (H with OH to water, cation with anion to salt) and a balance check.
+// LEVELBASIS: u2-63-write-molecular=balanced molecular equation for a neutralization by the taught pairing routine
+E("u2-63-write-molecular",2,["6.3"],2,"gen",function(){
   var acids = [
     {name:"hydrochloric acid", formula:"HCl", anionSym:"Cl", charge:1, poly:false},
     {name:"nitric acid", formula:"HNO₃", anionSym:"NO₃", charge:1, poly:true},
@@ -2197,7 +2213,9 @@ E("u2-64-neutral-water",2,["6.4"],1,"var",varset([
   }
 ]));
 
-E("u2-64-dilution-ph",2,["6.4"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. A dilution calculation chained into the pH calculation 6.4 names; two taught routines in sequence.
+// LEVELBASIS: u2-64-dilution-ph=dilution formula, then pH; two chained routines named by 6.4
+E("u2-64-dilution-ph",2,["6.4"],2,"gen",function(){
   var combos=[
     {c1:1.00,v1:10.0,v2:1000},{c1:1.00,v1:25.0,v2:500},{c1:0.500,v1:10.0,v2:250},
     {c1:2.00,v1:10.0,v2:1000},{c1:0.100,v1:50.0,v2:500},{c1:1.00,v1:20.0,v2:200},
@@ -2225,7 +2243,9 @@ E("u2-64-dilution-ph",2,["6.4"],3,"gen",function(){
     "Dilution: C\u2082 = C\u2081V\u2081 / V\u2082 = ("+gF(c.c1)+" \u00D7 "+gF(c.v1)+") / "+gF(c.v2)+" = "+sciF(c2,4)+" mol/L, which is "+sciF(c2s,3)+" mol/L to three significant figures. Sodium hydroxide is a strong base, so [OH\u207B] = "+sciF(c2s,3)+" mol/L. pOH = -log("+sciF(c2s,3)+") = "+phF(pOH,3)+", and pH = 14.00 - "+phF(pOH,3)+" = "+phF(pH,3)+". The pH is <b>"+phF(pH,3)+"</b>.",{});
 });
 
-E("u2-64-mix-stoich-ph",2,["6.4"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Moles of each reactant, the excess over the total volume, then pH: the standard mixing chain, with no condition that changes the route.
+// LEVELBASIS: u2-64-mix-stoich-ph=moles of each, excess over the total volume, then pH; the standard mixing chain
+E("u2-64-mix-stoich-ph",2,["6.4"],2,"gen",function(){
   var combos=[
     {va:50.0,ca:0.200,vb:30.0,cb:0.200},{va:40.0,ca:0.250,vb:25.0,cb:0.200},
     {va:25.0,ca:0.400,vb:40.0,cb:0.100},{va:60.0,ca:0.150,vb:20.0,cb:0.300},
@@ -2263,7 +2283,9 @@ E("u2-64-mix-stoich-ph",2,["6.4"],3,"gen",function(){
 
 /* ---------- 6.5 Compare strong and weak acids and bases using the concept of equilibrium (mathematical) ---------- */
 
-E("u2-65-weak-acid-ph",2,["6.5"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The square-root Ka routine for a weak acid's pH; the 5 percent validity check the solution performs passes on every generated deal, so it never changes the route.
+// LEVELBASIS: u2-65-weak-acid-ph=the square-root Ka routine; the 5 percent check passes on every generated deal
+E("u2-65-weak-acid-ph",2,["6.5"],2,"gen",function(){
   var pools=[
     {name:"acetic acid",ka:1.8e-5,cs:[0.0100,0.0150,0.0200,0.0250,0.0300,0.0400,0.0500,0.0600,0.0800,0.100,0.150,0.200,0.250,0.300,0.400,0.500]},
     {name:"hydrofluoric acid",ka:3.5e-4,cs:[0.200,0.250,0.300,0.400,0.500,0.600,0.750,0.800,1.00]},
@@ -2281,7 +2303,9 @@ E("u2-65-weak-acid-ph",2,["6.5"],3,"gen",function(){
     "For the equilibrium, [H\u2083O\u207A] \u2248 \u221A(Ka \u00D7 C) = \u221A("+sciF(p.ka,2)+" \u00D7 "+gF(C)+") = "+sciF(x4,4)+" mol/L, which is "+sciF(x3,3)+" mol/L to three significant figures. Check: "+sciF(x3,3)+" / "+gF(C)+" \u00D7 100% = "+F3(pct)+"%, so [H\u2083O\u207A] is well under 5% of "+gF(C)+" mol/L and the approximation holds. pH = -log("+sciF(x3,3)+") = "+phF(pH,3)+". The pH is <b>"+phF(pH,3)+"</b>.",{});
 });
 
-E("u2-65-weak-base-ph",2,["6.5"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The square-root Kb routine for a weak base's pH; the 5 percent validity check passes on every generated deal.
+// LEVELBASIS: u2-65-weak-base-ph=the square-root Kb routine; the 5 percent check passes on every generated deal
+E("u2-65-weak-base-ph",2,["6.5"],2,"gen",function(){
   var pools=[
     {name:"ammonia",kb:1.8e-5,cs:[0.0100,0.0150,0.0200,0.0250,0.0300,0.0400,0.0500,0.0600,0.0800,0.100,0.150,0.200,0.250,0.300,0.400,0.500,0.750,1.00],label:"NH\u2083"},
     {name:"a sodium cyanide solution (CN\u207B)",kb:1.6e-5,cs:[0.0200,0.0300,0.0400,0.0500,0.0600,0.0800,0.100,0.150,0.200,0.250,0.300,0.400,0.500,0.750,1.00],label:"CN\u207B"},
@@ -2298,7 +2322,9 @@ E("u2-65-weak-base-ph",2,["6.5"],3,"gen",function(){
     "The base ionizes (or hydrolyzes) to produce OH\u207B: [OH\u207B] \u2248 \u221A(Kb \u00D7 C) = \u221A("+sciF(p.kb,2)+" \u00D7 "+gF(C)+") = "+sciF(x4,4)+" mol/L, which is "+sciF(x3,3)+" mol/L to three significant figures. Check: "+sciF(x3,3)+" / "+gF(C)+" \u00D7 100% = "+F3(pct)+"%, so the approximation holds. pOH = -log("+sciF(x3,3)+") = "+phF(pOH,3)+", and pH = 14.00 - "+phF(pOH,3)+" = "+phF(pH,3)+". The pH is <b>"+phF(pH,3)+"</b>.",{});
 });
 
-E("u2-65-ka-from-ph",2,["6.5"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Antilog the pH to [H3O+], set out the equilibrium row, substitute into the Ka expression: the standard Ka-from-pH exercise, run the taught way.
+// LEVELBASIS: u2-65-ka-from-ph=antilog the pH and substitute into the Ka expression; the standard Ka-from-pH exercise
+E("u2-65-ka-from-ph",2,["6.5"],2,"gen",function(){
   var pools=[
     {name:"acetic acid",cs:[0.0100,0.100,0.500,1.00]},
     {name:"benzoic acid",cs:[0.0200,0.0250]},
@@ -2337,7 +2363,9 @@ E("u2-65-percent-ionization",2,["6.5"],2,"gen",function(){
     "[H\u2083O\u207A] \u2248 \u221A(Ka \u00D7 C) = \u221A("+sciF(p.ka,2)+" \u00D7 "+gF(C)+") = "+sciF(x,4)+" mol/L. Percent ionization = [H\u2083O\u207A] / C \u00D7 100% = "+sciF(x,4)+" / "+gF(C)+" \u00D7 100% = "+F3(pct)+"%. The percent ionization is <b>"+F3(ans)+"%</b>.",{});
 });
 
-E("u2-65-compare-ph",2,["6.5"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The square-root routine run once per solution and the two pH values compared; 6.5 names the mathematical comparison itself.
+// LEVELBASIS: u2-65-compare-ph=the square-root routine run twice and compared; 6.5 names the comparison
+E("u2-65-compare-ph",2,["6.5"],2,"gen",function(){
   var acids=[
     {name:"hydrofluoric acid",ka:3.5e-4,cs:[0.100,0.200,0.500]},
     {name:"acetic acid",ka:1.8e-5,cs:[0.0100,0.100,0.500]},
@@ -2433,7 +2461,9 @@ E("u2-65-kb-from-ka",2,["6.5"],2,"gen",function(){
     "For a conjugate acid-base pair, Ka \u00D7 Kb = Kw = 1.0 \u00D7 10\u207B\u00B9\u2074 at 25 \u00B0C. Kb = 1.0 \u00D7 10\u207B\u00B9\u2074 / "+sciF(Ka,2)+" = "+sciF(Kb2,4)+". So Kb = <b>"+sciF(ans2,3)+"</b>.",{named:0});
 });
 
-E("u2-65-half-equivalence",2,["6.5"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. One taught fact (at half-equivalence pH equals pKa) and one antilog; the volume and concentration in the stem are decoration.
+// LEVELBASIS: u2-65-half-equivalence=one taught fact (pH equals pKa at half-equivalence) and one antilog
+E("u2-65-half-equivalence",2,["6.5"],2,"gen",function(){
   var acids=[
     {name:"acetic acid",ka:1.8e-5,pka:"4.74"},
     {name:"benzoic acid",ka:6.3e-5,pka:"4.20"},
@@ -2653,7 +2683,9 @@ E("u2-66-which-form",2,["6.6"],2,"gen",function(){
 // LENGTHS: key=137, distractors=131,134,132
 // LENGTHS: key=133, distractors=128,131,131
 // LENGTHS: key=142, distractors=135,134,132
-E("u2-66-why-it-fails",2,["6.6"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The options are the taught account of indicator function under 6.6 (the transition range must overlap the steep portion), recognized in an option list in each variant.
+// LEVELBASIS: u2-66-why-it-fails=recognition of the taught account of indicator function under 6.6
+E("u2-66-why-it-fails",2,["6.6"],2,"var",varset([
   function(){
     var key = "its range sits on the flat buffer region where pH moves slowly per drop, so the HIn to In⁻ ratio drifts and finishes changing too early";
     var ds = [
@@ -2843,7 +2875,9 @@ E("u2-67-neutralize-shift",2,["6.7"],2,"gen",function(){
 // LEVEL: 3 - Combining endothermic equilibrium shift analysis with pH calculation from temperature-dependent Kw and distinguishing chemical neutrality ([H₃O⁺] = [OH⁻]) from pH 7 requires multi-step conceptual and quantitative reasoning.
 // VARIANTS: 3 temperatures (37 °C with Kw = 2.4e-14, 50 °C with Kw = 5.5e-14, 60 °C with Kw = 9.6e-14) dealt uniformly.
 // LENGTHS: key=89, distractors=85,90,91
-E("u2-67-temperature-kw",2,["6.7"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Square root of the given Kw, then pH, plus the taught neutrality definition (equal [H3O+] and [OH-], not pH 7); the verdict half is the unit's standard caution.
+// LEVELBASIS: u2-67-temperature-kw=square root of Kw, then pH, plus the taught neutrality definition
+E("u2-67-temperature-kw",2,["6.7"],2,"gen",function(){
   var cases = [
     {temp:37, kw:2.4e-14},
     {temp:50, kw:5.5e-14},
@@ -2959,7 +2993,9 @@ E("u2-68-titration-calc",2,["6.8"],2,"gen",function(){
   return q;
 });
 
-E("u2-68-titration-diprotic",2,["6.8"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Titration stoichiometry with the 2 to 1 diprotic ratio as the one extra step; 6.8 names determining concentration using stoichiometry.
+// LEVELBASIS: u2-68-titration-diprotic=titration stoichiometry with the 2 to 1 diprotic ratio; 6.8 names the performance
+E("u2-68-titration-diprotic",2,["6.8"],2,"gen",function(){
   var mode=Math.random()<0.5;
   var acids=[["sulfuric acid","H\u2082SO\u2084"],["oxalic acid","H\u2082C\u2082O\u2084"]];
   var a=pick(acids);
@@ -3133,7 +3169,9 @@ E("u2-68-average-titre",2,["6.8"],2,"gen",function(){
 // LEVEL: 3 - Chaining aliquot titration stoichiometry with volumetric dilution recovery requires working backwards across two proportional steps from diluted titre to original stock concentration.
 // VARIANTS: 2 titration directions (unknown acid with standard base; unknown base with standard acid) across 2 1:1 pairs (HCl/NaOH, HNO₃/KOH) with 2 sample volumes and 2 aliquot volumes.
 // LENGTHS: key=4
-E("u2-68-aliquot-concentration",2,["6.8"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Titration stoichiometry on the aliquot, then back through the dilution factor: a chain of taught routines, each step signposted by the stem.
+// LEVELBASIS: u2-68-aliquot-concentration=titration stoichiometry on the aliquot, then the dilution factor; a taught chain
+E("u2-68-aliquot-concentration",2,["6.8"],2,"gen",function(){
   var pairs = [
     {acid:"hydrochloric acid", acidForm:"HCl", base:"sodium hydroxide", baseForm:"NaOH"},
     {acid:"nitric acid", acidForm:"HNO₃", base:"potassium hydroxide", baseForm:"KOH"}
@@ -4129,7 +4167,9 @@ E("u3-74-find-c",3,["7.4"],2,"gen",function(){
     "c = q / (m\u0394T) = "+F3(q0)+" J / ("+gF(m)+" g \u00D7 "+gF(dt)+" \u00B0C) = "+iF(c)+" J/(g\u00B7\u00B0C). The specific heat capacity is <b>"+F3(ans)+" J/(g\u00B7\u00B0C)</b>, which matches "+s.n+" in the Reference Information.",{});
 });
 
-E("u3-74-mixture-temp",3,["7.4"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Set heat lost equal to heat gained and solve for the final temperature; the standard mixture routine of the unit.
+// LEVELBASIS: u3-74-mixture-temp=heat lost equals heat gained, solved for the final temperature; the standard mixture routine
+E("u3-74-mixture-temp",3,["7.4"],2,"gen",function(){
   var metals=[{n:"aluminium",c:0.897},{n:"copper",c:0.385},{n:"iron",c:0.450}];
   var s=pick(metals);
   var m1=pick([25.0,40.0,50.0,60.0,80.0,100]);
@@ -4146,7 +4186,9 @@ E("u3-74-mixture-temp",3,["7.4"],3,"gen",function(){
 
 // LEVEL: 3 - Summing two heat sinks (solution and calorimeter apparatus) in a temperature-change calculation.
 // LENGTHS: key=4
-E("u3-74-cup-heat",3,["7.4"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The solution's mcΔT plus the apparatus's CΔT; the stem names both absorbers and supplies the heat capacity.
+// LEVELBASIS: u3-74-cup-heat=solution mcΔT plus apparatus CΔT; the stem names both absorbers
+E("u3-74-cup-heat",3,["7.4"],2,"gen",function(){
   var m=ri(10,30)*10;
   var C=ri(15,60);
   var dT=ri(30,120)/10;
@@ -4594,7 +4636,9 @@ E("u3-76-diagram-select",3,["7.6"],2,"var",varset([
 // LEVEL: 3 - Distinguishing kinetics (activation energy lowering) from thermodynamics (unchanged ΔH and endpoint levels) on a catalyst diagram.
 // VARIANTS: Uncatalyzed activation energy (90, 110, 130, 150 kJ) paired with catalyst drop (30, 45, 60 kJ).
 // LENGTHS: key=113, distractors=107,104,100
-E("u3-76-diagram-catalyst",3,["7.6"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The taught reading of a catalyzed potential energy curve (Ea falls, ΔH and both plateau levels unchanged), with both Ea values stated in the stem; 7.6 names interpreting these diagrams.
+// LEVELBASIS: u3-76-diagram-catalyst=the taught reading of a catalyzed curve; both Ea values stated in the stem
+E("u3-76-diagram-catalyst",3,["7.6"],2,"gen",function(){
   var peak=pick([90,110,130,150]);
   var drop=pick([30,45,60]);
   var catPeak=peak-drop;
@@ -4615,7 +4659,9 @@ E("u3-76-diagram-catalyst",3,["7.6"],3,"gen",function(){
 // LEVEL: 3 - Determining overall ΔH across a two-step reaction profile through an intermediate.
 // VARIANTS: Five dealt energy levels (reactants, peak 1, intermediate, peak 2, products) with exothermic or endothermic overall ΔH.
 // LENGTHS: key=26, distractors=26,26,26
-E("u3-76-diagram-two-step",3,["7.6"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 1. One recalled principle (overall ΔH depends only on the endpoints) and one subtraction, with all five energy levels stated numerically in the stem.
+// LEVELBASIS: u3-76-diagram-two-step=one recalled principle (overall ΔH from the endpoints only) and one subtraction
+E("u3-76-diagram-two-step",3,["7.6"],1,"gen",function(){
   function twoStepSVG(R,p1,mid,p2,Pr){
     var maxV=Math.max(R,p1,mid,p2,Pr,100);
     var minV=Math.min(R,p1,mid,p2,Pr,0);
@@ -4701,7 +4747,9 @@ E("u3-77-q-phase",3,["7.7"],2,"gen",function(){
     "q = n \u00D7 "+(fus2?"\u0394Hfus":"\u0394Hvap")+" = "+gF(n)+" mol \u00D7 "+(fus2?"6.01":"40.7")+" kJ/mol = "+iF(qk)+" kJ. The heat required is <b>"+F3(ansk)+" kJ</b>.",{mode:mode});
 });
 
-E("u3-77-q-combined",3,["7.7"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The staged heating routine (warm, melt, warm; or cool, freeze); 7.7 names calculating energy in changes of state and temperature.
+// LEVELBASIS: u3-77-q-combined=the staged heating routine; 7.7 names the performance
+E("u3-77-q-combined",3,["7.7"],2,"gen",function(){
   var heat=Math.random()<0.5;
   var m=pick([10.0,20.0,25.0,40.0,50.0]);
   if(heat){
@@ -4787,7 +4835,9 @@ E("u3-77-q-release",3,["7.7"],2,"gen",function(){
 
 // LEVEL: 3 - Four-stage heating calculation from sub-zero ice completely to steam at 100 °C.
 // LENGTHS: key=4
-E("u3-77-full-range",3,["7.7"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The same staged routine over four stages to steam; length of chain is not demand, and 7.7 names the performance.
+// LEVELBASIS: u3-77-full-range=the staged heating routine over four stages; 7.7 names the performance
+E("u3-77-full-range",3,["7.7"],2,"gen",function(){
   var m=ri(10,50);
   var tInit=-ri(5,20);
   var dTIce=0-tInit;
@@ -4913,7 +4963,9 @@ E("u3-78-compare-release",3,["7.8"],2,"gen",function(){
 
 // LEVEL: 3 - Determining limiting reactant from unequal acid/base volumes and concentrations before calculating molar enthalpy of neutralization.
 // LENGTHS: key=5
-E("u3-78-limiting",3,["7.8"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Moles of each reactant at 1 to 1, q = mcΔT, then ΔH per mole of the limiting reactant; each step is taught and the stem names the basis.
+// LEVELBASIS: u3-78-limiting=moles at 1 to 1, q = mcΔT, ΔH per mole of limiting reactant; a taught chain
+E("u3-78-limiting",3,["7.8"],2,"gen",function(){
   var vols=[25.0,50.0,100];
   var concs=[0.500,1.00,2.00];
   var vA,cA,vB,cB,nA,nB,tries=0;
@@ -4973,7 +5025,9 @@ E("u3-78-dh-value",3,["7.8"],2,"gen",function(){
 
 /* ---------- 7.9 Determine experimentally the changes in energy of various chemical reactions ---------- */
 
-E("u3-79-calorimetry-error",3,["7.9"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The flaw is restated inside the options and both flaw families (heat loss; a delayed maximum reading) land on the same verdict, the unit's standard heat-loss caution.
+// LEVELBASIS: u3-79-calorimetry-error=the unit's standard heat-loss caution; the flaw is restated in the options and every deal lands on one verdict
+E("u3-79-calorimetry-error",3,["7.9"],2,"gen",function(){
   var v=pick([
     {setup:"A student burns a fuel under an open beaker on a bench, with no lid and no insulation, in a room with a noticeable draft",flaw:"heat escapes to the air and the beaker instead of all going into the water",effect:"the calculated enthalpy change is too small in magnitude (less exothermic than the true value)"},
     {setup:"A student reads the starting temperature of the water, lights the fuel, and records the temperature only after the flame has been out for a minute",flaw:"the water cools toward room temperature during the delay, so the recorded maximum temperature is too low",effect:"the calculated enthalpy change is too small in magnitude (less exothermic than the true value)"},
@@ -5115,7 +5169,9 @@ E("u3-79-precision",3,["7.9"],1,"gen",function(){
 
 /* ---------- 7.10 Compare the molar enthalpies of several combustion reactions involving organic compounds ---------- */
 
-E("u3-710-calorimetry-molar",3,["7.10"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. q = mcΔT, moles from the fuel mass, ΔH = -q/n: the taught calorimetry chain.
+// LEVELBASIS: u3-710-calorimetry-molar=q = mcΔT, then moles, then ΔH = -q/n; the taught calorimetry chain
+E("u3-710-calorimetry-molar",3,["7.10"],2,"gen",function(){
   var fuels=[{n:"methanol",M:32.05},{n:"ethanol",M:46.07},{n:"propane",M:44.10},{n:"glucose",M:180.16}];
   var f=pick(fuels);
   var mass=pick([0.500,0.800,1.00,1.25,1.50,2.00]);
@@ -5174,7 +5230,9 @@ E("u3-710-combustion-products",3,["7.10"],1,"var",varset([
   }
 ]));
 
-E("u3-710-molar-combustion",3,["7.10"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The calorimetry chain plus one correction step the stem signposts (only a stated percentage of the heat is captured, so divide by it).
+// LEVELBASIS: u3-710-molar-combustion=the calorimetry chain plus one signposted efficiency correction
+E("u3-710-molar-combustion",3,["7.10"],2,"gen",function(){
   var fuels=[{n:"propane",M:44.10},{n:"butane",M:58.12},{n:"octane",M:114.23},{n:"ethanol",M:46.07}];
   var f=pick(fuels);
   var mass=pick([0.400,0.600,0.800,1.00,1.20]);
@@ -5193,7 +5251,9 @@ E("u3-710-molar-combustion",3,["7.10"],3,"gen",function(){
 // LEVEL: 3 - Converting two organic fuels to heat released per gram and computing the difference.
 // VARIANTS: Unordered pairs of distinct fuels from the 5-fuel table (methane, propane, ethanol, butane, octane) differing by at least 3 kJ/g.
 // LENGTHS: key=4
-E("u3-710-compare-per-gram",3,["7.10"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Each molar enthalpy divided by its molar mass and the two results compared and subtracted; 7.10 names comparing combustion enthalpies.
+// LEVELBASIS: u3-710-compare-per-gram=each molar enthalpy divided by its molar mass, then compared; 7.10 names the comparison
+E("u3-710-compare-per-gram",3,["7.10"],2,"gen",function(){
   var fuels=[
     {name:"methane",formula:"CH₄",M:16.04,dh:-890},
     {name:"propane",formula:"C₃H₈",M:44.10,dh:-2219},
@@ -5368,7 +5428,9 @@ E("u3-711-alkane-equation",3,["7.11"],2,"gen",function(){
 // LEVEL: 3 - Restating an entire thermochemical equation (all coefficients and energy term) on a new molar basis.
 // VARIANTS: Five combinations of equation and target species yielding a scaling factor of 1/2 or 2.
 // LENGTHS: key=40, distractors=40,41,38
-E("u3-711-per-mole-basis",3,["7.11"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. One proportional rescaling of every coefficient and the energy term to the new basis; 7.11 names writing thermochemical equations.
+// LEVELBASIS: u3-711-per-mole-basis=one proportional rescaling to a new basis; 7.11 names thermochemical equations
+E("u3-711-per-mole-basis",3,["7.11"],2,"gen",function(){
   var cases=[
     {
       orig:"2 H₂(g) + O₂(g) → 2 H₂O(l) + 572 kJ",
@@ -5441,7 +5503,9 @@ E("u3-711-per-mole-basis",3,["7.11"],3,"gen",function(){
 // LEVEL: 3 - Quantitative application scaling a thermochemical equation's energy term by stoichiometric mole ratios to a dealt amount of a reactant or product.
 // VARIANTS: eligible coefficient-2 species only (H₂ and H₂O from 2 H₂(g) + O₂(g) → 2 H₂O(l) + 572 kJ; O₂ and H₂O from CH₄(g) + 2 O₂(g) → CO₂(g) + 2 H₂O(l) + 890 kJ; CaCO₃ equation excluded because all coefficients are 1)
 // LENGTHS: key=18, distractors=18,18,18
-E("u3-711-scaled-amount",3,["7.11"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. One ratio scaling from the thermochemical equation (energy per stated moles, scaled to the amount asked).
+// LEVELBASIS: u3-711-scaled-amount=one ratio scaling from the thermochemical equation
+E("u3-711-scaled-amount",3,["7.11"],2,"gen",function(){
   var eligible=[
     {eq:"2 H₂(g) + O₂(g) → 2 H₂O(l) + 572 kJ",q:572,dir:"released",species:"H₂",coeff:2,role:"reacts"},
     {eq:"2 H₂(g) + O₂(g) → 2 H₂O(l) + 572 kJ",q:572,dir:"released",species:"H₂O",coeff:2,role:"forms"},
@@ -5531,7 +5595,9 @@ E("u3-712-formation",3,["7.12"],2,"gen",function(){
     "\u0394H = \u03A3 n \u0394Hf(products) - \u03A3 n \u0394Hf(reactants) = ("+r.pSum+") - ("+r.rSum+") = "+iF(r.pVal)+" - ("+iF(r.rVal)+") = "+iF(dH)+" kJ. So \u0394H = <b>"+F3(ans)+" kJ</b>. Elements in their standard states contribute 0.",{});
 });
 
-E("u3-712-hess",3,["7.12"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The stem directs Hess's law and 7.12 names it; the work is the taught manipulations (reverse, scale, add) of the given equations.
+// LEVELBASIS: u3-712-hess=Hess manipulations of the given equations; 7.12 names Hess's law
+E("u3-712-hess",3,["7.12"],2,"gen",function(){
   var fams=[
     {target:"2 C(s) + H\u2082(g) \u2192 C\u2082H\u2082(g)",rev:"C\u2082H\u2082(g) \u2192 2 C(s) + H\u2082(g)",
      given:"(1) C\u2082H\u2082(g) + 5/2 O\u2082(g) \u2192 2 CO\u2082(g) + H\u2082O(l), \u0394H = -1299.5 kJ\n(2) C(s) + O\u2082(g) \u2192 CO\u2082(g), \u0394H = -393.5 kJ\n(3) H\u2082(g) + \u00BD O\u2082(g) \u2192 H\u2082O(l), \u0394H = -285.8 kJ",
@@ -5628,7 +5694,9 @@ E("u3-712-bond-compare",3,["7.12"],2,"gen",function(){
 // LEVEL: 3 - Solving the standard enthalpy of formation formula backwards for an unknown fuel ΔHf°.
 // VARIANTS: Two fuels at equal mix: methane (-890 kJ/mol) and ethanol (-1367 kJ/mol).
 // LENGTHS: key=5
-E("u3-712-formation-solve",3,["7.12"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The formation-sum formula set up for the combustion reaction and rearranged for the one unknown ΔHf; a single taught formula, inverted once.
+// LEVELBASIS: u3-712-formation-solve=the formation-sum formula rearranged for one unknown ΔHf
+E("u3-712-formation-solve",3,["7.12"],2,"gen",function(){
   var isMeth=Math.random()<0.5;
   var fuel,eq,dhComb,nCO2,nH2O,prodSum,dhFuel,ans,tol,prompt,sol;
   if(isMeth){
@@ -5689,7 +5757,9 @@ E("u3-74-mc-find-mass",3,["7.4"],2,"gen",function(){
 
 var T3_FUELS=[["methane",16.05,890],["propane",44.11,2220],["butane",58.14,2878],["ethanol",46.08,1367],["methanol",32.05,726],["octane",114.26,5471],["hydrogen",2.02,286],["glucose",180.18,2805]];
 
-E("u3-710-mc-per-mole-or-gram",3,["7.10"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Mixed, retagged 3 to 2. The per-gram deals are two divisions and a comparison, but the per-mole deals ask only which of two handed-over molar enthalpies is larger, so the varset splits across the boundary.
+// LEVELBASIS: u3-710-mc-per-mole-or-gram=per-gram deals divide and compare; per-mole deals compare the handed-over values directly
+E("u3-710-mc-per-mole-or-gram",3,["7.10"],2,"gen",function(){
   var i=ri(0,T3_FUELS.length-1),j=(i+ri(1,T3_FUELS.length-1))%T3_FUELS.length;
   var A=T3_FUELS[i],B=T3_FUELS[j],mode=ri(0,1);
   var perGramA=A[2]/A[1],perGramB=B[2]/B[1];
@@ -5715,7 +5785,9 @@ E("u3-710-mc-energy-from-mass",3,["7.10"],2,"gen",function(){
     "Amount burned: n = "+t3sf(mass)+" g / "+f[1].toFixed(2)+" g/mol = "+t3sf(mass/f[1])+" mol. Energy released = n \u00D7 |\u0394H| = "+t3sf(mass/f[1])+" mol \u00D7 "+f[2]+" kJ/mol = <b>"+o.c+"</b>.",{fuel:f[0],mass:mass});
 });
 
-E("u3-712-mc-formation-calc",3,["7.12"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Products minus reactants from the given formation values; any doubling or reversal is stated in the stem, so the one taught formula finishes every deal.
+// LEVELBASIS: u3-712-mc-formation-calc=products minus reactants from given formation values; twists stated in the stem
+E("u3-712-mc-formation-calc",3,["7.12"],2,"gen",function(){
   var sets=[
     {rxn:"CH\u2084(g) + 2O\u2082(g) \u2192 CO\u2082(g) + 2H\u2082O(l)",data:[["CH\u2084(g)",-75],["O\u2082(g)",0],["CO\u2082(g)",-394],["H\u2082O(l)",-286]],prod:[2,3],react:[0,1],coefP:[1,2],coefR:[1,2],ask:"the combustion of methane"},
     {rxn:"2CO(g) + O\u2082(g) \u2192 2CO\u2082(g)",data:[["CO(g)",-111],["O\u2082(g)",0],["CO\u2082(g)",-394]],prod:[2],react:[0,1],coefP:[2],coefR:[2,1],ask:"the oxidation of carbon monoxide"},
@@ -6085,13 +6157,17 @@ var BALACID=[
    ans:["H\u2082O\u2082 + 2 H\u207A + 2 e\u207B \u2192 2 H\u2082O","H2O2 + 2 H+ + 2 e- -> 2 H2O","H\u2082O\u2082(aq) + 2 H\u207A(aq) + 2 e\u207B \u2192 2 H\u2082O(l)","H2O2(aq) + 2 H+(aq) + 2 e- -> 2 H2O(l)","H\u2082O\u2082 + 2 H\u207A + 2e\u207B \u2192 2 H\u2082O","H2O2 + 2 H+ + 2e- -> 2 H2O"],
    show:"H\u2082O\u2082(aq) + 2 H\u207A(aq) + 2 e\u207B \u2192 2 H\u2082O(l)",steps:"Balance O by writing 2 H\u2082O on the right, then H with 2 H\u207A on the left, then charge: left is +2 before electrons and right is 0, so 2 e\u207B go on the left."}
 ];
-E("u4-83-balance-acidic",4,["8.3"],3,"var",varset(BALACID.map(function(c){return function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The four-step half-reaction algorithm (atoms, O with H2O, H with H+, charge with electrons) is the performance 8.3 names; the solution itself recites the order.
+// LEVELBASIS: u4-83-balance-acidic=the four-step half-reaction algorithm; 8.3 names balancing half-reactions
+E("u4-83-balance-acidic",4,["8.3"],2,"var",varset(BALACID.map(function(c){return function(){
   return textq("Balance this half-reaction in acidic solution: "+c.skel+". Type the balanced half-reaction using \u2192 or -> and e\u207B or e- for electrons.",
     c.ans,
     "Work in order: balance atoms other than O and H, balance O with H\u2082O, balance H with H\u207A, then balance charge with electrons. "+c.steps+" The balanced half-reaction is <b>"+c.show+"</b>.",{});
 };})));
 
-E("u4-83-net-reaction",4,["8.3"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Combine the two half-reactions so electrons cancel and check the E° sign; the taught routines of 8.3 and 8.7 bundled in one option choice.
+// LEVELBASIS: u4-83-net-reaction=combine the half-reactions and check balance and E° sign; taught routines of 8.3 and 8.7
+E("u4-83-net-reaction",4,["8.3"],2,"gen",function(){
   var cells=[
     {desc:"zinc metal with copper(II) ions",eq:"Zn(s) + Cu\u00B2\u207A(aq) \u2192 Zn\u00B2\u207A(aq) + Cu(s)",E:"1.10",w:["Zn(s) + Cu\u00B2\u207A(aq) \u2192 Zn\u00B2\u207A(aq) + Cu(s) + 2 e\u207B","Cu(s) + Zn\u00B2\u207A(aq) \u2192 Cu\u00B2\u207A(aq) + Zn(s)","2 Zn(s) + Cu\u00B2\u207A(aq) \u2192 2 Zn\u00B2\u207A(aq) + Cu(s)"]},
     {desc:"magnesium metal with silver ions",eq:"Mg(s) + 2 Ag\u207A(aq) \u2192 Mg\u00B2\u207A(aq) + 2 Ag(s)",E:"3.17",w:["Mg(s) + Ag\u207A(aq) \u2192 Mg\u00B2\u207A(aq) + Ag(s)","Mg(s) + 2 Ag\u207A(aq) \u2192 Mg\u207A(aq) + 2 Ag(s)","2 Ag(s) + Mg\u00B2\u207A(aq) \u2192 2 Ag\u207A(aq) + Mg(s)"]},
@@ -6155,7 +6231,9 @@ var BASICCASES=[
     {h:"ClO\u207B(aq) \u2192 Cl\u207B(aq)",acid:"ClO\u207B + 2 H\u207A + 2 e\u207B \u2192 Cl\u207B + H\u2082O",base:"ClO\u207B + H\u2082O + 2 e\u207B \u2192 Cl\u207B + 2 OH\u207B"},
     {h:"NO\u2082\u207B(aq) \u2192 NH\u2083(g)",acid:"NO\u2082\u207B + 8 H\u207A + 6 e\u207B \u2192 NH\u2084\u207A + 2 H\u2082O",base:"NO\u2082\u207B + 5 H\u2082O + 6 e\u207B \u2192 NH\u2083 + 7 OH\u207B"}
 ];
-E("u4-83-basic-solution",4,["8.3"],3,"var",varset(BASICCASES.map(function(c){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The acid-balanced form is given, and the conversion is the taught algorithm (add OH- to both sides, combine H+ + OH- to water, cancel water).
+// LEVELBASIS: u4-83-basic-solution=the taught basic-solution conversion: add OH- to both sides and cancel
+E("u4-83-basic-solution",4,["8.3"],2,"var",varset(BASICCASES.map(function(c){
   return function(){
     return mcq("The half-reaction "+c.h+" is balanced in acidic solution as "+c.acid+". Converted to BASIC solution, the correctly balanced half-reaction is",
       c.base,
@@ -6246,7 +6324,9 @@ E("u4-84-salt-bridge",4,["8.4"],2,"var",varset(SBCASES.map(function(v){
   };
 })));
 
-E("u4-84-build-cell",4,["8.4"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. One determination (the lower-E° couple is the anode) settles the notation variant and every component of the description variant; 8.4 names illustrating cells and explaining how they work.
+// LEVELBASIS: u4-84-build-cell=the lower-E° couple is the anode; notation and flow follow from that one determination
+E("u4-84-build-cell",4,["8.4"],2,"gen",function(){
   var pairs=[["Zn","Cu"],["Mg","Cu"],["Fe","Cu"],["Zn","Ag"],["Mg","Zn"],["Fe","Zn"],["Ni","Cu"],["Pb","Ag"],["Al","Cu"],["Mg","Ag"]];
   var pr=pick(pairs);
   var map={}; ECOUPLES.forEach(function(c){map[c.metal]=c;});
@@ -6365,7 +6445,9 @@ E("u4-85-molten-products",4,["8.5"],2,"gen",function(){
   return q;
 });
 
-E("u4-85-scenario-judgement",4,["8.5"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Mixed, retagged 3 to 2. The plating variant chains taught facts (negative terminal, cathode, reduction deposits), but the battery and fuel-cell variants are the canonical illustrations of the 8.5 comparison itself.
+// LEVELBASIS: u4-85-scenario-judgement=the battery and fuel-cell variants are the canonical 8.5 illustrations; the plating variant chains taught facts
+E("u4-85-scenario-judgement",4,["8.5"],2,"var",varset([
   function(){
     var q=mcq("A jeweller connects a silver-plating bath to a DC power supply: the object to be plated is wired to the negative terminal and a silver bar to the positive terminal, both in a silver nitrate solution. Which judgement is correct?",
       "This is an electrolytic cell: the object is the cathode, where Ag\u207A is reduced and deposited, and the silver bar is the anode, where silver is oxidized to replace the ions used",
@@ -6505,7 +6587,9 @@ E("u4-87-cell-voltage",4,["8.7"],2,"gen",function(){
   return q;
 });
 
-E("u4-87-find-e-half",4,["8.7"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. One rearrangement of E°cell = E°(cathode) - E°(anode) with both other values given.
+// LEVELBASIS: u4-87-find-e-half=one rearrangement of E°cell = E°(cathode) - E°(anode)
+E("u4-87-find-e-half",4,["8.7"],2,"gen",function(){
   var map={}; ECOUPLES.forEach(function(c){map[c.metal]=c;});
   var keys=Object.keys(map);
   var i=ri(0,keys.length-1),j=ri(0,keys.length-1);
@@ -6551,7 +6635,9 @@ E("u4-87-standard-conditions",4,["8.7"],1,"var",varset([
   }
 ]));
 
-E("u4-87-voltage-compare",4,["8.7"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The one taught subtraction (higher E° minus lower E°) applied to four pairings from the table, then the largest chosen; 8.7 names predicting cell voltage.
+// LEVELBASIS: u4-87-voltage-compare=four gaps by the one taught subtraction, then the largest; 8.7 names predicting voltage
+E("u4-87-voltage-compare",4,["8.7"],2,"gen",function(){
   var map={}; ECOUPLES.forEach(function(c){map[c.metal]=c;});
   var names=["Mg","Al","Zn","Fe","Ni","Pb","Cu","Ag"];
   var pairs=[];
@@ -6591,7 +6677,9 @@ var PLATING=[
   {ion:"Sn\u00B2\u207A",metal:"tin",z:2,M:118.69}
 ];
 
-E("u4-88-faraday-mass",4,["8.8"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The Faraday chain (Q = It, n = Q/F, divide by the ion charge, times the molar mass) is the taught quantitative routine of electrolysis under 8.8.
+// LEVELBASIS: u4-88-faraday-mass=the Faraday chain Q = It, n = Q/F, divide by ion charge, times molar mass
+E("u4-88-faraday-mass",4,["8.8"],2,"gen",function(){
   var p=pick(PLATING);
   var I=pick([0.500,1.00,1.50,2.00,2.50,3.00,5.00]);
   var mins=pick([10.0,15.0,20.0,30.0,45.0,60.0,90.0]);
@@ -6608,7 +6696,9 @@ E("u4-88-faraday-mass",4,["8.8"],3,"gen",function(){
   return q;
 });
 
-E("u4-88-faraday-time",4,["8.8"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The same Faraday chain run backwards from the target mass to the time.
+// LEVELBASIS: u4-88-faraday-time=the Faraday chain run backwards from the target mass
+E("u4-88-faraday-time",4,["8.8"],2,"gen",function(){
   var p=pick(PLATING);
   var target=pick([0.500,1.00,2.00,2.50,5.00,10.0]);
   var I=pick([0.500,1.00,1.50,2.00,2.50,3.00,5.00]);
@@ -6802,7 +6892,9 @@ E("u4-88-mc-electrolysis-products",4,["8.8"],2,"gen",function(){
     "At the "+c.el+", "+(c.el==="cathode"?"reduction occurs, so ions gain electrons":"oxidation occurs, so ions lose electrons")+". The half-reaction there is <b>"+c.hr+"</b>, producing "+c.prod+".",{sys:c.sys,el:c.el});
 });
 
-E("u4-88-mc-plating-mass",4,["8.8"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The Faraday chain in multiple-choice form; the distractors are the chain's factor errors.
+// LEVELBASIS: u4-88-mc-plating-mass=the Faraday chain in multiple-choice form; distractors are factor errors
+E("u4-88-mc-plating-mass",4,["8.8"],2,"gen",function(){
   var metals=[["silver","Ag\u207A",1,107.87],["copper","Cu\u00B2\u207A",2,63.55],["nickel","Ni\u00B2\u207A",2,58.71],["zinc","Zn\u00B2\u207A",2,65.38],["aluminum","Al\u00B3\u207A",3,26.98],["chromium","Cr\u00B3\u207A",3,52.00]];
   var m=pick(metals),cur=pick([1.50,2.00,2.50,3.00,4.00,5.00,6.00,8.00]);
   var mins=pick([10.0,15.0,20.0,30.0,40.0,45.0,60.0]);
@@ -6980,3 +7072,10 @@ window.__BANK_CRMARKS={"br-b1-molar-mass":2,"br-b3-mole-ratio":2,"br-b4-equilibr
    multiple-choice questions may be stripped to constructed
    response, class a (online-checkable) or b (print/self-check). */
 window.__BANK_BIMODAL={"br-b1-molar-mass":"a","br-b3-mole-ratio":"a","br-b4-equilibrium-basics":"b","br-b4-solubility":"a","u1-51-catalyst-collision":"b","u1-51-collision-conditions":"b","u1-51-successful-collision":"a","u1-52-factor-effect":"a","u1-52-not-a-factor":"a","u1-53-activated-complex":"b","u1-53-catalyst-diagram":"b","u1-53-diagram-read":"a","u1-53-exo-endo":"b","u1-54-catalyst-identify":"a","u1-54-intermediate":"a","u1-54-mechanism-analysis":"b","u1-54-overall-reaction":"a","u1-54-rds":"a","u1-55-closed-system":"a","u1-55-dynamic-meaning":"b","u1-56-omit-solids":"a","u1-56-write-k":"a","u1-57-shift-predict":"a","u1-57-temperature-k":"b","u2-61-amphiprotic":"a","u2-61-arrhenius-ions":"a","u2-61-bronsted-role":"b","u2-61-conjugate-pair":"a","u2-61-identify-roles":"a","u2-61-properties":"a","u2-62-conductivity":"b","u2-62-curve-equivalence":"b","u2-62-dissociation-eq":"a","u2-62-equilibrium-judgement":"b","u2-62-equivalence-ph":"b","u2-62-hydrolysis-ion":"a","u2-62-kw-relation":"a","u2-62-salt-predict":"b","u2-62-strong-list":"a","u2-62-weak-meaning":"b","u2-63-net-equation":"b","u2-63-predict-products":"b","u2-63-salt-formed":"a","u2-63-spectators":"a","u2-64-mc-ph-two-ways":"a","u2-64-neutral-water":"b","u2-64-scale-compare":"a","u2-65-approx-validity":"b","u2-65-compare-ph":"b","u2-65-half-equivalence":"a","u2-66-endpoint-equivalence":"b","u2-66-indicator-choice":"a","u2-66-indicator-colour":"a","u2-66-which-form":"b","u2-66-why-it-fails":"b","u2-67-acid-added":"a","u2-67-base-added":"a","u2-67-neutralize-shift":"b","u2-67-temperature-kw":"b","u2-67-water-equilibrium":"a","u2-68-mc-titration-find-conc":"a","u2-68-standard-solution":"a","u2-68-technique":"b","u3-71-chem-chains":"a","u3-71-conversion":"a","u3-71-forms":"a","u3-71-heat-flow":"b","u3-71-heat-vs-temp":"b","u3-71-stored-or-motion":"b","u3-710-combustion-products":"a","u3-710-mc-energy-from-mass":"a","u3-710-mc-per-mole-or-gram":"a","u3-711-alkane-equation":"a","u3-711-per-mole-basis":"a","u3-711-reading-equation":"a","u3-711-reversed":"a","u3-711-scaled-amount":"a","u3-712-bond-average":"a","u3-712-bond-compare":"b","u3-712-mc-formation-calc":"a","u3-72-boundary-choice":"b","u3-72-conservation":"a","u3-72-crossing-judgement":"a","u3-72-isolated-judgement":"b","u3-72-surroundings":"a","u3-72-system-types":"b","u3-73-c-units-judge":"a","u3-73-c-versus-capacity":"a","u3-73-define-c":"a","u3-73-larger-c":"b","u3-73-rank-cooling":"a","u3-73-water-moderates":"b","u3-74-compare-heating":"b","u3-74-mc-find-mass":"a","u3-74-mc-q-of-sample":"a","u3-75-calorimeter-types":"b","u3-75-exo-endo":"b","u3-75-per-mole":"b","u3-75-q-vs-dh":"b","u3-75-qp-statement":"b","u3-75-sign-judgement":"a","u3-75-temp-direction":"b","u3-75-work-sign":"b","u3-76-diagram-catalyst":"b","u3-76-diagram-dh":"a","u3-76-diagram-language":"a","u3-76-diagram-parts":"a","u3-76-diagram-select":"b","u3-76-diagram-two-step":"a","u3-77-curve-read":"b","u3-77-phase-concept":"b","u3-78-compare-release":"b","u3-78-dh-value":"a","u3-78-mc-molar-enthalpy":"a","u3-79-assumptions":"a","u3-79-controls":"a","u3-79-design-eval":"b","u3-79-device-choice":"a","u3-79-error-direction":"b","u3-79-insulation-effect":"b","u3-79-precision":"b","u3-79-procedure":"b","u4-81-definition":"a","u4-81-identify-redox":"a","u4-81-oxidation-number":"a","u4-81-rules":"b","u4-82-concept":"b","u4-82-electron-count":"a","u4-82-split-equation":"a","u4-83-balance-steps":"b","u4-83-basic-solution":"a","u4-83-identify-half":"a","u4-83-net-reaction":"b","u4-84-electron-flow":"b","u4-84-label-parts":"b","u4-84-salt-bridge":"b","u4-85-compare":"b","u4-85-features":"b","u4-85-molten-products":"a","u4-85-scenario-judgement":"b","u4-86-e-not-multiply":"b","u4-86-predict-spontaneous":"b","u4-86-strongest-ranking":"a","u4-86-table-reading":"a","u4-87-mc-cell-from-table":"a","u4-87-standard-conditions":"b","u4-87-voltage-compare":"a","u4-88-faraday-concept":"a","u4-88-mc-electrolysis-products":"a","u4-88-mc-plating-mass":"a","u4-89-fuel-cell-basics":"a","u4-89-fuel-cell-half":"b","u4-89-fuel-cell-reasoning":"b"};
+/* ============ Level basis labels (generated) ============ */
+/* Built by assemble-bank.py from the LEVELBASIS comments at each
+   audited entry (November 25, 2026): the criterion that decided
+   the entry's level under the adopted criteria card, shown in
+   teacher mode beside the level on the question card. Entries
+   no audit has covered have no label. */
+window.__BANK_LEVELBASIS={"u1-54-mechanism-analysis":"two taught identifications bundled in most deals; the claim variant applies the taught rate-determining-step rule","u1-56-ice-k":"ICE table to K from one equilibrium concentration; the unit's taught routine","u1-57-explain-rates":"recognition of the taught rates explanation of a shift; 5.7 names the explanation","u1-57-pressure-nuance":"the unit's two standard pressure cautions, recognized in option form","u1-wcr-factor-changes-explain":"two taught collision-theory explanations side by side, the changes always reinforcing","u2-62-equilibrium-judgement":"compare two Ka values and apply the taught weaker-acid-side rule","u2-63-write-molecular":"balanced molecular equation for a neutralization by the taught pairing routine","u2-63-write-net":"net ionic equation by the taught routine; weak electrolytes whole, spectators cancelled","u2-64-dilution-ph":"dilution formula, then pH; two chained routines named by 6.4","u2-64-mix-stoich-ph":"moles of each, excess over the total volume, then pH; the standard mixing chain","u2-65-compare-ph":"the square-root routine run twice and compared; 6.5 names the comparison","u2-65-half-equivalence":"one taught fact (pH equals pKa at half-equivalence) and one antilog","u2-65-ka-from-ph":"antilog the pH and substitute into the Ka expression; the standard Ka-from-pH exercise","u2-65-weak-acid-ph":"the square-root Ka routine; the 5 percent check passes on every generated deal","u2-65-weak-base-ph":"the square-root Kb routine; the 5 percent check passes on every generated deal","u2-66-why-it-fails":"recognition of the taught account of indicator function under 6.6","u2-67-temperature-kw":"square root of Kw, then pH, plus the taught neutrality definition","u2-68-aliquot-concentration":"titration stoichiometry on the aliquot, then the dilution factor; a taught chain","u2-68-titration-diprotic":"titration stoichiometry with the 2 to 1 diprotic ratio; 6.8 names the performance","u3-710-calorimetry-molar":"q = mcΔT, then moles, then ΔH = -q/n; the taught calorimetry chain","u3-710-compare-per-gram":"each molar enthalpy divided by its molar mass, then compared; 7.10 names the comparison","u3-710-mc-per-mole-or-gram":"per-gram deals divide and compare; per-mole deals compare the handed-over values directly","u3-710-molar-combustion":"the calorimetry chain plus one signposted efficiency correction","u3-711-per-mole-basis":"one proportional rescaling to a new basis; 7.11 names thermochemical equations","u3-711-scaled-amount":"one ratio scaling from the thermochemical equation","u3-712-formation-solve":"the formation-sum formula rearranged for one unknown ΔHf","u3-712-hess":"Hess manipulations of the given equations; 7.12 names Hess's law","u3-712-mc-formation-calc":"products minus reactants from given formation values; twists stated in the stem","u3-74-cup-heat":"solution mcΔT plus apparatus CΔT; the stem names both absorbers","u3-74-mixture-temp":"heat lost equals heat gained, solved for the final temperature; the standard mixture routine","u3-76-diagram-catalyst":"the taught reading of a catalyzed curve; both Ea values stated in the stem","u3-76-diagram-two-step":"one recalled principle (overall ΔH from the endpoints only) and one subtraction","u3-77-full-range":"the staged heating routine over four stages; 7.7 names the performance","u3-77-q-combined":"the staged heating routine; 7.7 names the performance","u3-78-limiting":"moles at 1 to 1, q = mcΔT, ΔH per mole of limiting reactant; a taught chain","u3-79-calorimetry-error":"the unit's standard heat-loss caution; the flaw is restated in the options and every deal lands on one verdict","u4-83-balance-acidic":"the four-step half-reaction algorithm; 8.3 names balancing half-reactions","u4-83-basic-solution":"the taught basic-solution conversion: add OH- to both sides and cancel","u4-83-net-reaction":"combine the half-reactions and check balance and E° sign; taught routines of 8.3 and 8.7","u4-84-build-cell":"the lower-E° couple is the anode; notation and flow follow from that one determination","u4-85-scenario-judgement":"the battery and fuel-cell variants are the canonical 8.5 illustrations; the plating variant chains taught facts","u4-87-find-e-half":"one rearrangement of E°cell = E°(cathode) - E°(anode)","u4-87-voltage-compare":"four gaps by the one taught subtraction, then the largest; 8.7 names predicting voltage","u4-88-faraday-mass":"the Faraday chain Q = It, n = Q/F, divide by ion charge, times molar mass","u4-88-faraday-time":"the Faraday chain run backwards from the target mass","u4-88-mc-plating-mass":"the Faraday chain in multiple-choice form; distractors are factor errors"};

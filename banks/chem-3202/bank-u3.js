@@ -19,7 +19,6 @@
 // enthalpy diagram from its own values, and u3-77-curve-read draws the
 // standard heating curve (no plateau temperatures are given by that entry,
 // so none are labelled). Figure helpers are in bank-u1.js.
-// CRMARKS: u3-79-calorimetry-error=4
 // CRMARKS: u3-710-calorimetry-molar=4
 // CRMARKS: u3-74-find-delta-t=2
 // CRMARKS: u3-74-mixture-temp=4
@@ -39,6 +38,126 @@
 // CRMARKS: u3-712-formation=3
 // CRMARKS: u3-712-hess=5
 // CRMARKS: u3-712-formation-solve=4
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u3-71-forms=2
+// CRMARKS: u3-71-conversion=2
+// CRMARKS: u3-71-heat-flow=3
+// CRMARKS: u3-71-stored-or-motion=2
+// CRMARKS: u3-71-chem-chains=2
+// CRMARKS: u3-71-heat-vs-temp=3
+// CRMARKS: u3-72-system-types=2
+// CRMARKS: u3-72-isolated-judgement=3
+// CRMARKS: u3-72-surroundings=2
+// CRMARKS: u3-72-conservation=2
+// CRMARKS: u3-72-boundary-choice=3
+// CRMARKS: u3-72-crossing-judgement=2
+// CRMARKS: u3-73-define-c=2
+// CRMARKS: u3-73-c-units-judge=2
+// CRMARKS: u3-73-larger-c=3
+// CRMARKS: u3-73-c-versus-capacity=2
+// CRMARKS: u3-73-water-moderates=3
+// CRMARKS: u3-73-rank-cooling=2
+// CRMARKS: u3-74-compare-heating=3
+// CRMARKS: u3-75-exo-endo=2
+// CRMARKS: u3-75-temp-direction=2
+// CRMARKS: u3-75-q-vs-dh=3
+// CRMARKS: u3-75-calorimeter-types=3
+// CRMARKS: u3-75-qp-statement=2
+// CRMARKS: u3-75-work-sign=3
+// CRMARKS: u3-75-sign-judgement=2
+// CRMARKS: u3-75-per-mole=2
+// CRMARKS: u3-76-diagram-language=2
+// CRMARKS: u3-76-diagram-parts=2
+// CRMARKS: u3-76-diagram-dh=2
+// CRMARKS: u3-76-diagram-select=2
+// CRMARKS: u3-76-diagram-catalyst=3
+// CRMARKS: u3-76-diagram-two-step=3
+// CRMARKS: u3-77-curve-read=3
+// CRMARKS: u3-77-phase-concept=2
+// CRMARKS: u3-78-compare-release=3
+// CRMARKS: u3-78-dh-value=2
+// CRMARKS: u3-79-assumptions=2
+// CRMARKS: u3-79-device-choice=2
+// CRMARKS: u3-79-insulation-effect=3
+// CRMARKS: u3-79-procedure=3
+// CRMARKS: u3-79-controls=2
+// CRMARKS: u3-79-error-direction=3
+// CRMARKS: u3-79-design-eval=4
+// CRMARKS: u3-79-precision=2
+// CRMARKS: u3-710-combustion-products=2
+// CRMARKS: u3-711-reading-equation=2
+// CRMARKS: u3-711-reversed=2
+// CRMARKS: u3-711-alkane-equation=2
+// CRMARKS: u3-711-per-mole-basis=3
+// CRMARKS: u3-711-scaled-amount=3
+// CRMARKS: u3-712-bond-average=2
+// CRMARKS: u3-712-bond-compare=3
+// CRMARKS: u3-74-mc-q-of-sample=2
+// CRMARKS: u3-74-mc-find-mass=2
+// CRMARKS: u3-710-mc-per-mole-or-gram=3
+// CRMARKS: u3-710-mc-energy-from-mass=2
+// CRMARKS: u3-712-mc-formation-calc=3
+// CRMARKS: u3-78-mc-molar-enthalpy=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u3-71-forms=a
+// BIMODAL: u3-71-conversion=a
+// BIMODAL: u3-71-heat-flow=b
+// BIMODAL: u3-71-stored-or-motion=b
+// BIMODAL: u3-71-chem-chains=a
+// BIMODAL: u3-71-heat-vs-temp=b
+// BIMODAL: u3-72-system-types=b
+// BIMODAL: u3-72-isolated-judgement=b
+// BIMODAL: u3-72-surroundings=a
+// BIMODAL: u3-72-conservation=a
+// BIMODAL: u3-72-boundary-choice=b
+// BIMODAL: u3-72-crossing-judgement=a
+// BIMODAL: u3-73-define-c=a
+// BIMODAL: u3-73-c-units-judge=a
+// BIMODAL: u3-73-larger-c=b
+// BIMODAL: u3-73-c-versus-capacity=a
+// BIMODAL: u3-73-water-moderates=b
+// BIMODAL: u3-73-rank-cooling=a
+// BIMODAL: u3-74-compare-heating=b
+// BIMODAL: u3-75-exo-endo=b
+// BIMODAL: u3-75-temp-direction=b
+// BIMODAL: u3-75-q-vs-dh=b
+// BIMODAL: u3-75-calorimeter-types=b
+// BIMODAL: u3-75-qp-statement=b
+// BIMODAL: u3-75-work-sign=b
+// BIMODAL: u3-75-sign-judgement=a
+// BIMODAL: u3-75-per-mole=b
+// BIMODAL: u3-76-diagram-language=a
+// BIMODAL: u3-76-diagram-parts=a
+// BIMODAL: u3-76-diagram-dh=a
+// BIMODAL: u3-76-diagram-select=b
+// BIMODAL: u3-76-diagram-catalyst=b
+// BIMODAL: u3-76-diagram-two-step=a
+// BIMODAL: u3-77-curve-read=b
+// BIMODAL: u3-77-phase-concept=b
+// BIMODAL: u3-78-compare-release=b
+// BIMODAL: u3-78-dh-value=a
+// BIMODAL: u3-79-assumptions=a
+// BIMODAL: u3-79-device-choice=a
+// BIMODAL: u3-79-insulation-effect=b
+// BIMODAL: u3-79-procedure=b
+// BIMODAL: u3-79-controls=a
+// BIMODAL: u3-79-error-direction=b
+// BIMODAL: u3-79-design-eval=b
+// BIMODAL: u3-79-precision=b
+// BIMODAL: u3-710-combustion-products=a
+// BIMODAL: u3-711-reading-equation=a
+// BIMODAL: u3-711-reversed=a
+// BIMODAL: u3-711-alkane-equation=a
+// BIMODAL: u3-711-per-mole-basis=a
+// BIMODAL: u3-711-scaled-amount=a
+// BIMODAL: u3-712-bond-average=a
+// BIMODAL: u3-712-bond-compare=b
+// BIMODAL: u3-74-mc-q-of-sample=a
+// BIMODAL: u3-74-mc-find-mass=a
+// BIMODAL: u3-710-mc-per-mole-or-gram=a
+// BIMODAL: u3-710-mc-energy-from-mass=a
+// BIMODAL: u3-712-mc-formation-calc=a
+// BIMODAL: u3-78-mc-molar-enthalpy=a
 
 /* ---------- 7.1 Explain temperature and heat using the concept of kinetic energy and the particle model of matter ---------- */
 
@@ -771,7 +890,9 @@ E("u3-74-find-c",3,["7.4"],2,"gen",function(){
     "c = q / (m\u0394T) = "+F3(q0)+" J / ("+gF(m)+" g \u00D7 "+gF(dt)+" \u00B0C) = "+iF(c)+" J/(g\u00B7\u00B0C). The specific heat capacity is <b>"+F3(ans)+" J/(g\u00B7\u00B0C)</b>, which matches "+s.n+" in the Reference Information.",{});
 });
 
-E("u3-74-mixture-temp",3,["7.4"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Set heat lost equal to heat gained and solve for the final temperature; the standard mixture routine of the unit.
+// LEVELBASIS: u3-74-mixture-temp=heat lost equals heat gained, solved for the final temperature; the standard mixture routine
+E("u3-74-mixture-temp",3,["7.4"],2,"gen",function(){
   var metals=[{n:"aluminium",c:0.897},{n:"copper",c:0.385},{n:"iron",c:0.450}];
   var s=pick(metals);
   var m1=pick([25.0,40.0,50.0,60.0,80.0,100]);
@@ -788,7 +909,9 @@ E("u3-74-mixture-temp",3,["7.4"],3,"gen",function(){
 
 // LEVEL: 3 - Summing two heat sinks (solution and calorimeter apparatus) in a temperature-change calculation.
 // LENGTHS: key=4
-E("u3-74-cup-heat",3,["7.4"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The solution's mcΔT plus the apparatus's CΔT; the stem names both absorbers and supplies the heat capacity.
+// LEVELBASIS: u3-74-cup-heat=solution mcΔT plus apparatus CΔT; the stem names both absorbers
+E("u3-74-cup-heat",3,["7.4"],2,"gen",function(){
   var m=ri(10,30)*10;
   var C=ri(15,60);
   var dT=ri(30,120)/10;
@@ -1236,7 +1359,9 @@ E("u3-76-diagram-select",3,["7.6"],2,"var",varset([
 // LEVEL: 3 - Distinguishing kinetics (activation energy lowering) from thermodynamics (unchanged ΔH and endpoint levels) on a catalyst diagram.
 // VARIANTS: Uncatalyzed activation energy (90, 110, 130, 150 kJ) paired with catalyst drop (30, 45, 60 kJ).
 // LENGTHS: key=113, distractors=107,104,100
-E("u3-76-diagram-catalyst",3,["7.6"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The taught reading of a catalyzed potential energy curve (Ea falls, ΔH and both plateau levels unchanged), with both Ea values stated in the stem; 7.6 names interpreting these diagrams.
+// LEVELBASIS: u3-76-diagram-catalyst=the taught reading of a catalyzed curve; both Ea values stated in the stem
+E("u3-76-diagram-catalyst",3,["7.6"],2,"gen",function(){
   var peak=pick([90,110,130,150]);
   var drop=pick([30,45,60]);
   var catPeak=peak-drop;
@@ -1257,7 +1382,9 @@ E("u3-76-diagram-catalyst",3,["7.6"],3,"gen",function(){
 // LEVEL: 3 - Determining overall ΔH across a two-step reaction profile through an intermediate.
 // VARIANTS: Five dealt energy levels (reactants, peak 1, intermediate, peak 2, products) with exothermic or endothermic overall ΔH.
 // LENGTHS: key=26, distractors=26,26,26
-E("u3-76-diagram-two-step",3,["7.6"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 1. One recalled principle (overall ΔH depends only on the endpoints) and one subtraction, with all five energy levels stated numerically in the stem.
+// LEVELBASIS: u3-76-diagram-two-step=one recalled principle (overall ΔH from the endpoints only) and one subtraction
+E("u3-76-diagram-two-step",3,["7.6"],1,"gen",function(){
   function twoStepSVG(R,p1,mid,p2,Pr){
     var maxV=Math.max(R,p1,mid,p2,Pr,100);
     var minV=Math.min(R,p1,mid,p2,Pr,0);
@@ -1343,7 +1470,9 @@ E("u3-77-q-phase",3,["7.7"],2,"gen",function(){
     "q = n \u00D7 "+(fus2?"\u0394Hfus":"\u0394Hvap")+" = "+gF(n)+" mol \u00D7 "+(fus2?"6.01":"40.7")+" kJ/mol = "+iF(qk)+" kJ. The heat required is <b>"+F3(ansk)+" kJ</b>.",{mode:mode});
 });
 
-E("u3-77-q-combined",3,["7.7"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The staged heating routine (warm, melt, warm; or cool, freeze); 7.7 names calculating energy in changes of state and temperature.
+// LEVELBASIS: u3-77-q-combined=the staged heating routine; 7.7 names the performance
+E("u3-77-q-combined",3,["7.7"],2,"gen",function(){
   var heat=Math.random()<0.5;
   var m=pick([10.0,20.0,25.0,40.0,50.0]);
   if(heat){
@@ -1429,7 +1558,9 @@ E("u3-77-q-release",3,["7.7"],2,"gen",function(){
 
 // LEVEL: 3 - Four-stage heating calculation from sub-zero ice completely to steam at 100 °C.
 // LENGTHS: key=4
-E("u3-77-full-range",3,["7.7"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The same staged routine over four stages to steam; length of chain is not demand, and 7.7 names the performance.
+// LEVELBASIS: u3-77-full-range=the staged heating routine over four stages; 7.7 names the performance
+E("u3-77-full-range",3,["7.7"],2,"gen",function(){
   var m=ri(10,50);
   var tInit=-ri(5,20);
   var dTIce=0-tInit;
@@ -1478,7 +1609,7 @@ E("u3-78-dissolving",3,["7.8"],2,"gen",function(){
 });
 
 E("u3-78-molar-from-data",3,["7.8"],2,"gen",function(){
-  var subs=[{n:"magnesium",M:24.31,dH:-602,verb:"burns in oxygen"},{n:"calcium",M:40.08,dH:-635,verb:"burns in oxygen"},{n:"sulfur",M:32.07,dH:-297,verb:"burns in oxygen"},{n:"zinc",M:65.39,dH:-350,verb:"reacts completely with excess acid"}];
+  var subs=[{n:"magnesium",M:24.31,dH:-602,verb:"burns in oxygen"},{n:"calcium",M:40.08,dH:-635,verb:"burns in oxygen"},{n:"sulfur",M:32.07,dH:-297,verb:"burns in oxygen"},{n:"zinc",M:65.38,dH:-350,verb:"reacts completely with excess acid"}];
   var s=pick(subs);
   var mass=pick([1.00,1.50,2.00,2.50,3.00,5.00]);
   var n=sfR(mass/s.M,4);
@@ -1555,7 +1686,9 @@ E("u3-78-compare-release",3,["7.8"],2,"gen",function(){
 
 // LEVEL: 3 - Determining limiting reactant from unequal acid/base volumes and concentrations before calculating molar enthalpy of neutralization.
 // LENGTHS: key=5
-E("u3-78-limiting",3,["7.8"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Moles of each reactant at 1 to 1, q = mcΔT, then ΔH per mole of the limiting reactant; each step is taught and the stem names the basis.
+// LEVELBASIS: u3-78-limiting=moles at 1 to 1, q = mcΔT, ΔH per mole of limiting reactant; a taught chain
+E("u3-78-limiting",3,["7.8"],2,"gen",function(){
   var vols=[25.0,50.0,100];
   var concs=[0.500,1.00,2.00];
   var vA,cA,vB,cB,nA,nB,tries=0;
@@ -1615,7 +1748,9 @@ E("u3-78-dh-value",3,["7.8"],2,"gen",function(){
 
 /* ---------- 7.9 Determine experimentally the changes in energy of various chemical reactions ---------- */
 
-E("u3-79-calorimetry-error",3,["7.9"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The flaw is restated inside the options and both flaw families (heat loss; a delayed maximum reading) land on the same verdict, the unit's standard heat-loss caution.
+// LEVELBASIS: u3-79-calorimetry-error=the unit's standard heat-loss caution; the flaw is restated in the options and every deal lands on one verdict
+E("u3-79-calorimetry-error",3,["7.9"],2,"gen",function(){
   var v=pick([
     {setup:"A student burns a fuel under an open beaker on a bench, with no lid and no insulation, in a room with a noticeable draft",flaw:"heat escapes to the air and the beaker instead of all going into the water",effect:"the calculated enthalpy change is too small in magnitude (less exothermic than the true value)"},
     {setup:"A student reads the starting temperature of the water, lights the fuel, and records the temperature only after the flame has been out for a minute",flaw:"the water cools toward room temperature during the delay, so the recorded maximum temperature is too low",effect:"the calculated enthalpy change is too small in magnitude (less exothermic than the true value)"},
@@ -1757,7 +1892,9 @@ E("u3-79-precision",3,["7.9"],1,"gen",function(){
 
 /* ---------- 7.10 Compare the molar enthalpies of several combustion reactions involving organic compounds ---------- */
 
-E("u3-710-calorimetry-molar",3,["7.10"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. q = mcΔT, moles from the fuel mass, ΔH = -q/n: the taught calorimetry chain.
+// LEVELBASIS: u3-710-calorimetry-molar=q = mcΔT, then moles, then ΔH = -q/n; the taught calorimetry chain
+E("u3-710-calorimetry-molar",3,["7.10"],2,"gen",function(){
   var fuels=[{n:"methanol",M:32.05},{n:"ethanol",M:46.07},{n:"propane",M:44.10},{n:"glucose",M:180.16}];
   var f=pick(fuels);
   var mass=pick([0.500,0.800,1.00,1.25,1.50,2.00]);
@@ -1816,7 +1953,9 @@ E("u3-710-combustion-products",3,["7.10"],1,"var",varset([
   }
 ]));
 
-E("u3-710-molar-combustion",3,["7.10"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The calorimetry chain plus one correction step the stem signposts (only a stated percentage of the heat is captured, so divide by it).
+// LEVELBASIS: u3-710-molar-combustion=the calorimetry chain plus one signposted efficiency correction
+E("u3-710-molar-combustion",3,["7.10"],2,"gen",function(){
   var fuels=[{n:"propane",M:44.10},{n:"butane",M:58.12},{n:"octane",M:114.23},{n:"ethanol",M:46.07}];
   var f=pick(fuels);
   var mass=pick([0.400,0.600,0.800,1.00,1.20]);
@@ -1835,7 +1974,9 @@ E("u3-710-molar-combustion",3,["7.10"],3,"gen",function(){
 // LEVEL: 3 - Converting two organic fuels to heat released per gram and computing the difference.
 // VARIANTS: Unordered pairs of distinct fuels from the 5-fuel table (methane, propane, ethanol, butane, octane) differing by at least 3 kJ/g.
 // LENGTHS: key=4
-E("u3-710-compare-per-gram",3,["7.10"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Each molar enthalpy divided by its molar mass and the two results compared and subtracted; 7.10 names comparing combustion enthalpies.
+// LEVELBASIS: u3-710-compare-per-gram=each molar enthalpy divided by its molar mass, then compared; 7.10 names the comparison
+E("u3-710-compare-per-gram",3,["7.10"],2,"gen",function(){
   var fuels=[
     {name:"methane",formula:"CH₄",M:16.04,dh:-890},
     {name:"propane",formula:"C₃H₈",M:44.10,dh:-2219},
@@ -2010,7 +2151,9 @@ E("u3-711-alkane-equation",3,["7.11"],2,"gen",function(){
 // LEVEL: 3 - Restating an entire thermochemical equation (all coefficients and energy term) on a new molar basis.
 // VARIANTS: Five combinations of equation and target species yielding a scaling factor of 1/2 or 2.
 // LENGTHS: key=40, distractors=40,41,38
-E("u3-711-per-mole-basis",3,["7.11"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. One proportional rescaling of every coefficient and the energy term to the new basis; 7.11 names writing thermochemical equations.
+// LEVELBASIS: u3-711-per-mole-basis=one proportional rescaling to a new basis; 7.11 names thermochemical equations
+E("u3-711-per-mole-basis",3,["7.11"],2,"gen",function(){
   var cases=[
     {
       orig:"2 H₂(g) + O₂(g) → 2 H₂O(l) + 572 kJ",
@@ -2083,7 +2226,9 @@ E("u3-711-per-mole-basis",3,["7.11"],3,"gen",function(){
 // LEVEL: 3 - Quantitative application scaling a thermochemical equation's energy term by stoichiometric mole ratios to a dealt amount of a reactant or product.
 // VARIANTS: eligible coefficient-2 species only (H₂ and H₂O from 2 H₂(g) + O₂(g) → 2 H₂O(l) + 572 kJ; O₂ and H₂O from CH₄(g) + 2 O₂(g) → CO₂(g) + 2 H₂O(l) + 890 kJ; CaCO₃ equation excluded because all coefficients are 1)
 // LENGTHS: key=18, distractors=18,18,18
-E("u3-711-scaled-amount",3,["7.11"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. One ratio scaling from the thermochemical equation (energy per stated moles, scaled to the amount asked).
+// LEVELBASIS: u3-711-scaled-amount=one ratio scaling from the thermochemical equation
+E("u3-711-scaled-amount",3,["7.11"],2,"gen",function(){
   var eligible=[
     {eq:"2 H₂(g) + O₂(g) → 2 H₂O(l) + 572 kJ",q:572,dir:"released",species:"H₂",coeff:2,role:"reacts"},
     {eq:"2 H₂(g) + O₂(g) → 2 H₂O(l) + 572 kJ",q:572,dir:"released",species:"H₂O",coeff:2,role:"forms"},
@@ -2173,7 +2318,9 @@ E("u3-712-formation",3,["7.12"],2,"gen",function(){
     "\u0394H = \u03A3 n \u0394Hf(products) - \u03A3 n \u0394Hf(reactants) = ("+r.pSum+") - ("+r.rSum+") = "+iF(r.pVal)+" - ("+iF(r.rVal)+") = "+iF(dH)+" kJ. So \u0394H = <b>"+F3(ans)+" kJ</b>. Elements in their standard states contribute 0.",{});
 });
 
-E("u3-712-hess",3,["7.12"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The stem directs Hess's law and 7.12 names it; the work is the taught manipulations (reverse, scale, add) of the given equations.
+// LEVELBASIS: u3-712-hess=Hess manipulations of the given equations; 7.12 names Hess's law
+E("u3-712-hess",3,["7.12"],2,"gen",function(){
   var fams=[
     {target:"2 C(s) + H\u2082(g) \u2192 C\u2082H\u2082(g)",rev:"C\u2082H\u2082(g) \u2192 2 C(s) + H\u2082(g)",
      given:"(1) C\u2082H\u2082(g) + 5/2 O\u2082(g) \u2192 2 CO\u2082(g) + H\u2082O(l), \u0394H = -1299.5 kJ\n(2) C(s) + O\u2082(g) \u2192 CO\u2082(g), \u0394H = -393.5 kJ\n(3) H\u2082(g) + \u00BD O\u2082(g) \u2192 H\u2082O(l), \u0394H = -285.8 kJ",
@@ -2270,7 +2417,9 @@ E("u3-712-bond-compare",3,["7.12"],2,"gen",function(){
 // LEVEL: 3 - Solving the standard enthalpy of formation formula backwards for an unknown fuel ΔHf°.
 // VARIANTS: Two fuels at equal mix: methane (-890 kJ/mol) and ethanol (-1367 kJ/mol).
 // LENGTHS: key=5
-E("u3-712-formation-solve",3,["7.12"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The formation-sum formula set up for the combustion reaction and rearranged for the one unknown ΔHf; a single taught formula, inverted once.
+// LEVELBASIS: u3-712-formation-solve=the formation-sum formula rearranged for one unknown ΔHf
+E("u3-712-formation-solve",3,["7.12"],2,"gen",function(){
   var isMeth=Math.random()<0.5;
   var fuel,eq,dhComb,nCO2,nH2O,prodSum,dhFuel,ans,tol,prompt,sol;
   if(isMeth){
@@ -2299,4 +2448,101 @@ E("u3-712-formation-solve",3,["7.12"],3,"gen",function(){
     sol="Apply ΔH°rxn = ΣnΔH°f(products) − ΣnΔH°f(reactants):<br>−1367 kJ/mol = [2(−393.5) + 3(−285.8)] − [ΔH°f(C₂H₅OH) + 3(0)]<br>−1367 = "+fmtF(prodSum,1)+" − ΔH°f(C₂H₅OH)<br>ΔH°f(C₂H₅OH) = "+fmtF(prodSum,1)+" − (−1367) = "+fmtF(dhFuel,1)+" kJ/mol. Rounded to three significant figures, ΔH°f = <b>"+F3(ans)+" kJ/mol</b>.";
   }
   return numq(prompt,ans,tol,sol,{fuel:fuel,dhComb:dhComb,nCO2:nCO2,nH2O:nH2O,ans:ans});
+});
+
+
+
+/* Lengthening tranche additions (Nov 20, 2026): multiple-choice depth
+   priced in Science-Test-Lengthening-Feasibility-2026-11-20.md,
+   Section 6: 7.4 x2, 7.10 x2, 7.12 x1, 7.8 x1 for Unit 3.
+   SME-flagged for the specialist pass. */
+var T3_SUBS=[["water",4.18],["aluminum",0.897],["copper",0.385],["iron",0.450],["ethanol",2.44],["ice",2.09],["lead",0.128],["silver",0.235]];
+
+E("u3-74-mc-q-of-sample",3,["7.4"],2,"gen",function(){
+  var s=pick(T3_SUBS),m=pick([50.0,100.0,150.0,200.0,250.0,300.0,400.0,500.0]);
+  var dt=pick([5.00,10.0,15.0,20.0,25.0,30.0,40.0,50.0]);
+  var q=m*s[1]*dt/1000;
+  var o=t3opts(q,[m*s[1]/1000,q*2,(m+100)*s[1]*dt/1000],"kJ");
+  return mcq("How much energy, in kilojoules, is needed to raise the temperature of "+t3sf(m)+" g of "+s[0]+" by "+t3sf(dt)+" \u00B0C? The specific heat capacity of "+s[0]+" is "+t3sf(s[1])+" J/(g\u00B7\u00B0C).",
+    o.c,o.w,
+    "q = mc\u0394T = "+t3sf(m)+" g \u00D7 "+t3sf(s[1])+" J/(g\u00B7\u00B0C) \u00D7 "+t3sf(dt)+" \u00B0C = "+t3sf(q*1000)+" J = <b>"+o.c+"</b>.",{sub:s[0],m:m,dt:dt});
+});
+
+E("u3-74-mc-find-mass",3,["7.4"],2,"gen",function(){
+  var s=pick(T3_SUBS),dt=pick([8.00,12.0,18.0,24.0,36.0,45.0]);
+  var m=pick([40.0,60.0,80.0,120.0,160.0,240.0,320.0]);
+  var q=m*s[1]*dt/1000;
+  var o=t3opts(m,[q*1000/s[1],m*2,q*1000/(s[1]*dt)*10],"g");
+  return mcq("A sample of "+s[0]+" absorbs "+t3sf(q)+" kJ of energy and its temperature rises by "+t3sf(dt)+" \u00B0C. The specific heat capacity of "+s[0]+" is "+t3sf(s[1])+" J/(g\u00B7\u00B0C). What is the mass of the sample?",
+    o.c,o.w,
+    "Rearrange q = mc\u0394T to m = q / (c\u0394T) = "+t3sf(q*1000)+" J / ("+t3sf(s[1])+" J/(g\u00B7\u00B0C) \u00D7 "+t3sf(dt)+" \u00B0C) = <b>"+o.c+"</b>.",{sub:s[0],dt:dt,q:q});
+});
+
+var T3_FUELS=[["methane",16.05,890],["propane",44.11,2220],["butane",58.14,2878],["ethanol",46.08,1367],["methanol",32.05,726],["octane",114.26,5471],["hydrogen",2.02,286],["glucose",180.18,2805]];
+
+// Level 3 audit Nov 29, 2026: Mixed, retagged 3 to 2. The per-gram deals are two divisions and a comparison, but the per-mole deals ask only which of two handed-over molar enthalpies is larger, so the varset splits across the boundary.
+// LEVELBASIS: u3-710-mc-per-mole-or-gram=per-gram deals divide and compare; per-mole deals compare the handed-over values directly
+E("u3-710-mc-per-mole-or-gram",3,["7.10"],2,"gen",function(){
+  var i=ri(0,T3_FUELS.length-1),j=(i+ri(1,T3_FUELS.length-1))%T3_FUELS.length;
+  var A=T3_FUELS[i],B=T3_FUELS[j],mode=ri(0,1);
+  var perGramA=A[2]/A[1],perGramB=B[2]/B[1];
+  var stem="The molar enthalpy of combustion of "+A[0]+" is \u2212"+A[2]+" kJ/mol and that of "+B[0]+" is \u2212"+B[2]+" kJ/mol. The molar mass of "+A[0]+" is "+A[1].toFixed(2)+" g/mol and that of "+B[0]+" is "+B[1].toFixed(2)+" g/mol. ";
+  if(mode===0){
+    var win=A[2]>B[2]?A[0]:B[0];
+    return mcq(stem+"Burning one mole of each fuel, which fuel releases more energy?",
+      win,[A[0]===win?B[0]:A[0],"They release the same amount","It cannot be decided from these data"],
+      "Per mole, the releases are the molar enthalpies themselves: "+A[0]+" releases "+A[2]+" kJ/mol and "+B[0]+" releases "+B[2]+" kJ/mol. The larger molar enthalpy of combustion releases more per mole, so <b>"+win+"</b> releases more.",{a:A[0],b:B[0]});
+  }
+  var win2=perGramA>perGramB?A[0]:B[0];
+  return mcq(stem+"Burning one gram of each fuel, which fuel releases more energy?",
+    win2,[A[0]===win2?B[0]:A[0],"They release the same amount","It cannot be decided from these data"],
+    "Per gram, divide each molar enthalpy by the molar mass: "+A[0]+" releases "+A[2]+" / "+A[1].toFixed(2)+" = "+t3sf(perGramA)+" kJ/g, and "+B[0]+" releases "+B[2]+" / "+B[1].toFixed(2)+" = "+t3sf(perGramB)+" kJ/g. The larger value per gram releases more, so <b>"+win2+"</b> releases more.",{a:A[0],b:B[0]});
+});
+
+E("u3-710-mc-energy-from-mass",3,["7.10"],2,"gen",function(){
+  var f=pick(T3_FUELS),mass=pick([8.00,10.0,16.0,20.0,25.0,40.0,50.0,80.0,100.0,200.0]);
+  var e=mass/f[1]*f[2];
+  var o=t3opts(e,[mass*f[2],e/10,mass/f[1]*f[2]/2],"kJ");
+  return mcq("The molar enthalpy of combustion of "+f[0]+" is \u2212"+f[2]+" kJ/mol, and its molar mass is "+f[1].toFixed(2)+" g/mol. How much energy is released when "+t3sf(mass)+" g of "+f[0]+" burns completely?",
+    o.c,o.w,
+    "Amount burned: n = "+t3sf(mass)+" g / "+f[1].toFixed(2)+" g/mol = "+t3sf(mass/f[1])+" mol. Energy released = n \u00D7 |\u0394H| = "+t3sf(mass/f[1])+" mol \u00D7 "+f[2]+" kJ/mol = <b>"+o.c+"</b>.",{fuel:f[0],mass:mass});
+});
+
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Products minus reactants from the given formation values; any doubling or reversal is stated in the stem, so the one taught formula finishes every deal.
+// LEVELBASIS: u3-712-mc-formation-calc=products minus reactants from given formation values; twists stated in the stem
+E("u3-712-mc-formation-calc",3,["7.12"],2,"gen",function(){
+  var sets=[
+    {rxn:"CH\u2084(g) + 2O\u2082(g) \u2192 CO\u2082(g) + 2H\u2082O(l)",data:[["CH\u2084(g)",-75],["O\u2082(g)",0],["CO\u2082(g)",-394],["H\u2082O(l)",-286]],prod:[2,3],react:[0,1],coefP:[1,2],coefR:[1,2],ask:"the combustion of methane"},
+    {rxn:"2CO(g) + O\u2082(g) \u2192 2CO\u2082(g)",data:[["CO(g)",-111],["O\u2082(g)",0],["CO\u2082(g)",-394]],prod:[2],react:[0,1],coefP:[2],coefR:[2,1],ask:"the oxidation of carbon monoxide"},
+    {rxn:"N\u2082(g) + 3H\u2082(g) \u2192 2NH\u2083(g)",data:[["N\u2082(g)",0],["H\u2082(g)",0],["NH\u2083(g)",-46]],prod:[2],react:[0,1],coefP:[2],coefR:[1,3],ask:"the synthesis of ammonia"},
+    {rxn:"CaCO\u2083(s) \u2192 CaO(s) + CO\u2082(g)",data:[["CaCO\u2083(s)",-1207],["CaO(s)",-635],["CO\u2082(g)",-394]],prod:[1,2],react:[0],coefP:[1,1],coefR:[1],ask:"the decomposition of calcium carbonate"},
+    {rxn:"2H\u2082O\u2082(l) \u2192 2H\u2082O(l) + O\u2082(g)",data:[["H\u2082O\u2082(l)",-188],["H\u2082O(l)",-286],["O\u2082(g)",0]],prod:[1,2],react:[0],coefP:[2,1],coefR:[2],ask:"the decomposition of hydrogen peroxide"}
+  ];
+  var s=pick(sets),jit=pick([0.95,1.00,1.05]);
+  var vals=s.data.map(function(d){return Math.round(d[1]*jit);});
+  var table=s.data.map(function(d,i){return "\u0394H\u0192\u00B0("+d[0]+") = "+vals[i]+" kJ/mol";}).join("; ")+".";
+  var sumP=0,sumR=0;
+  s.prod.forEach(function(idx,k){sumP+=s.coefP[k]*vals[idx];});
+  s.react.forEach(function(idx,k){sumR+=s.coefR[k]*vals[idx];});
+  var scale=pick([1,2]),rev=ri(0,1)===1;
+  var dh=(sumP-sumR)*scale*(rev?-1:1);
+  var o=t3opts(dh,[(sumR-sumP)*scale*(rev?-1:1),dh+100*scale,dh-100*scale],"kJ");
+  var dirNote=rev?"the reverse of the reaction as written":"the reaction as written";
+  var scaleNote=scale===2?", with every coefficient in the equation doubled":"";
+  return mcq("Standard enthalpies of formation: "+table+" Using these values, what is the enthalpy change for "+dirNote+" ("+s.rxn+")"+scaleNote+"?",
+    o.c,o.w,
+    "\u0394H\u00B0 = \u03A3\u0394H\u0192\u00B0(products) \u2212 \u03A3\u0394H\u0192\u00B0(reactants), with each value multiplied by its coefficient in the balanced equation. Products total "+t3sf(sumP)+" kJ and reactants total "+t3sf(sumR)+" kJ, so \u0394H\u00B0 = "+t3sf(sumP)+" \u2212 ("+t3sf(sumR)+") = "+t3sf(sumP-sumR)+" kJ for the equation as written"+(scale===2?"; doubling every coefficient doubles the enthalpy change":"")+(rev?"; reversing the reaction reverses the sign":"")+". The enthalpy change is <b>"+o.c+"</b> for "+s.ask+".",{rxn:s.rxn});
+});
+
+E("u3-78-mc-molar-enthalpy",3,["7.8"],2,"gen",function(){
+  var sols=[["sodium hydroxide","NaOH",40.01,"exothermic"],["ammonium nitrate","NH\u2084NO\u2083",80.05,"endothermic"],["calcium chloride","CaCl\u2082",110.98,"exothermic"],["potassium nitrate","KNO\u2083",101.11,"endothermic"]];
+  var s=pick(sols),ms=pick([2.00,4.00,5.00,8.00,10.0,20.0]);
+  var mw=pick([100.0,200.0,250.0,500.0]),dt=pick([1.50,2.00,2.50,3.00,4.00,5.00,6.00]);
+  var q=mw*4.18*dt/1000,n=ms/s[2],dh=q/n;
+  var signed=s[3]==="exothermic"?-dh:dh;
+  var o=t3opts(signed,[-signed,q,ms*4.18*dt/1000/(ms)],"kJ/mol");
+  o.w[1]=t3sf(q)+" kJ/mol";
+  return mcq("When "+t3sf(ms)+" g of "+s[0]+", "+s[1]+", dissolves in "+t3sf(mw)+" g of water in a calorimeter, the temperature "+(s[3]==="exothermic"?"rises":"falls")+" by "+t3sf(dt)+" \u00B0C. The molar mass of "+s[1]+" is "+s[2].toFixed(2)+" g/mol. What is the molar enthalpy of solution of "+s[1]+"?",
+    o.c,o.w,
+    "Heat exchanged with the water: q = mc\u0394T = "+t3sf(mw)+" g \u00D7 4.18 J/(g\u00B7\u00B0C) \u00D7 "+t3sf(dt)+" \u00B0C = "+t3sf(q)+" kJ. Amount dissolved: n = "+t3sf(ms)+" g / "+s[2].toFixed(2)+" g/mol = "+t3sf(n)+" mol. Molar enthalpy = q / n = "+t3sf(dh)+" kJ/mol, and because dissolving is "+s[3]+" the sign is "+(s[3]==="exothermic"?"negative":"positive")+": <b>"+o.c+"</b>.",{solute:s[1],ms:ms});
 });
