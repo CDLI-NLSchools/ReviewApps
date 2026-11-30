@@ -230,12 +230,26 @@ const EXPECTED_SHORT = {
   "sci-9|4|1": { sr: [10], cr: [12] },
   "sci-9|4|2": { sr: [11], cr: [12] },
   "sci-9|4|3": { sr: [11], cr: [12] },
+  /* Pin updates, November 30, 2026 (Science 9 FR Level 3 audit):
+     five sci-9-fr pins amended or added to the verified post-audit
+     state. The audit retagged 73 of the bank's 76 Level 3 entries
+     (63 to Level 2, 10 to Level 1), which changed the level pools
+     inside these tests' thin indicator slices; the shortfalls are
+     level-driven, not pool-size-driven, and no bank content was
+     changed to fit this gate. Verified by a scoped replica of
+     this gate restricted to sci-9-fr: U1 T3 now deals SR 11
+     against the old pin of 12; U2 T3 deals SR 11 against the old
+     pin of 12; U4 T1 deals SR 10 against the old pin of 12; U4 T2,
+     previously exact at SR 13, now deals SR 11 (pin added); U4 T3
+     deals SR 9 against the old pin of 11. The sci-9-fr|1|1 and
+     sci-9-fr|3|2 pins are unchanged and still match. */
   "sci-9-fr|1|1": { sr: [10], cr: [12] },
-  "sci-9-fr|1|3": { sr: [12], cr: [12] },
-  "sci-9-fr|2|3": { sr: [12], cr: [12] },
+  "sci-9-fr|1|3": { sr: [11], cr: [12] },
+  "sci-9-fr|2|3": { sr: [11], cr: [12] },
   "sci-9-fr|3|2": { sr: [10, 11], cr: [12] },
-  "sci-9-fr|4|1": { sr: [12], cr: [12] },
-  "sci-9-fr|4|3": { sr: [11], cr: [12] },
+  "sci-9-fr|4|1": { sr: [10], cr: [12] },
+  "sci-9-fr|4|2": { sr: [11], cr: [12] },
+  "sci-9-fr|4|3": { sr: [9], cr: [12] },
 };
 
 /* ---------- registry and shell machinery ---------- */
