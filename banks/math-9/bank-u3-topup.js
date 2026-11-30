@@ -289,7 +289,7 @@ E("u3-power-model-var", 3, ["3.4"], 1, "var", varset([
     var q = mcq("A student tries to model \\(3^{2}\\) by building a model of a power. The model the student built is shown. It is a cube with edge 2 units. Which power does the model actually show?",
       { t: u3tPowOpt(2, 3), fb: "Correct. The model is a cube, so it is a cube power, and its edge gives base 2, not a square power with base 3." },
       [
-        { t: u3tPowOpt(3, 2), fb: "That is the power the student wanted. Read the model itself: it is a cube, not a square region." },
+        { t: u3tPowOpt(2, 1), fb: "That reads one edge only, a one-dimensional image. The model is a cube with three dimensions, so the exponent is 3." },
         { t: u3tPowOpt(2, 2), fb: "That reads the model as a flat square region. A cube has 3 dimensions, so the exponent is 3." },
         { t: u3tPowOpt(3, 3), fb: "That uses 3 as the base. Each edge of this cube is 2 units, not 3." }
       ],

@@ -2860,7 +2860,7 @@ E("u3-power-model-var", 3, ["3.4"], 1, "var", varset([
     var q = mcq("Un élève essaie de représenter \\(3^{2}\\) en construisant un modèle d'une puissance. Le modèle construit par l'élève est montré. C'est un cube d'arête 2 unités. Quelle puissance le modèle montre-t-il en réalité ?",
       { t: u3tPowOpt(2, 3), fb: "Exact. Le modèle est un cube, donc c'est une puissance cubique, et son arête donne la base 2, pas une puissance carrée de base 3." },
       [
-        { t: u3tPowOpt(3, 2), fb: "C'est la puissance que l'élève voulait. Lis le modèle lui-même : c'est un cube, pas une région carrée." },
+        { t: u3tPowOpt(2, 1), fb: "Cela lit une seule arête, une image à une dimension. Le modèle est un cube à trois dimensions, donc l'exposant est 3." },
         { t: u3tPowOpt(2, 2), fb: "Cela lit le modèle comme une région carrée plate. Un cube a 3 dimensions, donc l'exposant est 3." },
         { t: u3tPowOpt(3, 3), fb: "Cela utilise 3 comme base. Chaque arête de ce cube mesure 2 unités, pas 3." }
       ],
