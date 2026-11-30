@@ -29,6 +29,15 @@
    and lands the same 9-mark share; the composer retries exact
    papers whose Level 3 share misses the course's crL3 list, so
    the share sits in the 7 to 9 window in every exact paper here. */
+/* Amendment, November 29, 2026: the level totals and the Section B
+   window share described above are measurements now, not pass
+   conditions, under the November 25, 2026 composer flex spec
+   (Composer-Level-Flex-and-Specs-Table-Spec-2026-11-25.md,
+   Section 6), extended across the programme on Jason's direction
+   of November 29, 2026; this is the same re-scope the Math 3200
+   and 3201 gates took on November 25, 2026. See the re-scope
+   note at runPooled. The scope rules above (the mid-course cap,
+   prior knowledge, enrichment) are structural and stay hard. */
 const fs = require("fs");
 const ROOT = "/home/hatch/workspace/review-app-unified";
 
@@ -78,8 +87,21 @@ BANK.forEach(e => { byId[e.id] = e; });
 const isPkId = id => byId[id].indicators.some(c => c.indexOf("PK") === 0);
 let allOk = true;
 
+/* Re-scoped November 29, 2026 (Composer-Level-Flex-and-Specs-
+   Table-Spec-2026-11-25.md, Section 6; the Math 3200/3201
+   amendment of November 25, 2026 extended programme-wide on
+   Jason's direction): the level mix is a target approached, not
+   a quota. This gate fails on structure only: total, section
+   marks, and the short flag, plus any paper dealing Level 3
+   above the 10-mark blueprint ceiling, and the scope rules
+   (prior knowledge here; the mid-course cap and enrichment at
+   their checks below), which stay hard. The drift figures, the
+   achieved level distribution and the Section B Level 3 window
+   count are printed as measurements, not gated. The driftMax
+   argument is retained so the call sites (and the Ruling 12
+   history below) stay readable. */
 function runPooled(name, units, trials, driftMax) {
-  let exact = 0, within = 0, inWindow = 0, pkSeen = 0, postMidSeen = 0; const bad = [];
+  let exact = 0, within = 0, withinDrift = 0, inWindow = 0, overL3 = 0, pkSeen = 0, postMidSeen = 0; const bad = []; const lvDist = {};
   for (let t = 0; t < trials; t++) {
     const res = composeExam(units, []);
     if (!res) { bad.push("null"); continue; }
@@ -87,15 +109,18 @@ function runPooled(name, units, trials, driftMax) {
     if (s.ids.some(isPkId)) pkSeen++;
     if (s.ids.some(id => POSTMID.includes(id))) postMidSeen++;
     const drift = s.levels.reduce((a, v, i) => a + Math.abs(v - [10, 30, 10][i]), 0);
-    if (!s.short && s.total === 50 && s.sr === 27 && s.cr === 23 && (driftMax ? drift <= driftMax : drift === 0)) {
+    if (s.levels[2] > 10) overL3++;
+    const k = s.levels.join("/"); lvDist[k] = (lvDist[k] || 0) + 1;
+    if (!s.short && s.total === 50 && s.sr === 27 && s.cr === 23) {
       within++;
       if (drift === 0) exact++;
+      if (driftMax && drift <= driftMax) withinDrift++;
       if (s.crL3 >= 7 && s.crL3 <= 9) inWindow++;
     } else if (bad.length < 3) bad.push(JSON.stringify({ total: s.total, sr: s.sr, cr: s.cr, short: s.short, levels: s.levels, crL3: s.crL3 }));
   }
-  console.log(name + ": exact " + exact + "/" + trials + (driftMax ? " (within drift " + driftMax + ": " + within + "/" + trials + ")" : "") + " (Section B Level 3 in the 7 to 9 window in " + inWindow + " of the counted papers; PK entries in " + pkSeen + " papers; postMid entries in " + postMidSeen + ")" + (bad.length ? " | sample misses: " + bad.join(" ;; ") : ""));
-  if ((driftMax ? within : exact) < 190) allOk = false;
-  if (within > 0 && inWindow / within < 0.95) allOk = false;
+  console.log(name + ": structurally exact " + within + "/" + trials + " (at the blueprint levels exactly: " + exact + (driftMax ? "; within drift " + driftMax + ": " + withinDrift : "") + ") | measurement: Section B Level 3 in the 7 to 9 window in " + inWindow + " of the structurally exact papers; Level 3 over the 10-mark ceiling in " + overL3 + "; level distributions " + JSON.stringify(lvDist) + "; PK entries in " + pkSeen + " papers; postMid entries in " + postMidSeen + (bad.length ? " | sample misses: " + bad.join(" ;; ") : ""));
+  if (within < 190) allOk = false;
+  if (overL3 > 0) allOk = false;
   if (pkSeen > 0) { console.log("FAIL: prior-knowledge entries reached a composed paper in " + name); allOk = false; }
   return { postMidSeen };
 }
