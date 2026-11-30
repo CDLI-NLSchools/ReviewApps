@@ -344,7 +344,9 @@ E("bio-u1-52-q10",1,["5.2"],2,"var",varset([
       {});
   }
 ]),["If predators of primary consumers disappear, what happens to the primary consumer population, and then what happens to what the primary consumers eat?"]);
-E("bio-u1-52-q11",1,["5.2"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The 10 percent law applied in its canonical strategy form; all three distractors increase trophic losses and eliminate themselves, so the taught set piece is recognized rather than an analysis performed.
+// LEVELBASIS: bio-u1-52-q11=most efficient feeding strategy read off the 10 percent law
+E("bio-u1-52-q11",1,["5.2"],2,"var",varset([
   function(){
     return mcq("A farmer wants to maximize the amount of food energy available for human consumption. Which strategy would be most efficient?",
       "Harvest producers directly for food.",
@@ -384,7 +386,9 @@ E("bio-u1-82-q02",1,["8.2"],2,"var",varset([
       {});
   }
 ]),["Apply the 10% rule across three energy transfers and think about why the top of a food chain always supports fewer individuals."]);
-E("bio-u1-82-q03",1,["8.2"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The claim is the unit's standard misconception and the key is its taught correction (energy flows through an ecosystem and is lost as heat; matter is what cycles). The two 'claim is correct' options carry false reasons and the remaining distractor is a flat falsehood.
+// LEVELBASIS: bio-u1-82-q03=energy is not recycled, the taught correction of the standard claim
+E("bio-u1-82-q03",1,["8.2"],2,"var",varset([
   function(){
     return mcq("A student claims that all energy entering an ecosystem is eventually recycled. Which statement best evaluates this claim?",
       "The claim is incorrect because much energy is lost as heat during metabolism.",
@@ -581,7 +585,9 @@ E("bio-u1-54-q09",1,["5.4"],2,"var",varset([
       {});
   }
 ]),["Use the Lincoln-Petersen formula: N = (number marked first capture \u00d7 total second capture) \u00f7 number recaptured marked."]);
-E("bio-u1-54-q10",1,["5.4"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Read the graph's direction over Years 5 to 10 (the population falls from its Year 5 peak), then apply the taught population-change relationship: one inference from a simple graph.
+// LEVELBASIS: bio-u1-54-q10=graph trend translated into the (b+i) versus (d+e) relationship
+E("bio-u1-54-q10",1,["5.4"],2,"var",varset([
   function(){
     var q=mcq("Based on the graph, which mathematical relationship best describes the population dynamics occurring between Year 5 and Year 10?",
       "(d + e) is greater than (b + i)",
@@ -742,7 +748,9 @@ E("bio-u1-83-q02",1,["8.3"],1,"var",varset([
       {});
   }
 ]),["Break down the prefixes: 'inter-' means between, 'intra-' means within. Which type of competition involves different species versus the same species?"]);
-E("bio-u1-83-q03",1,["8.3"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The key is the only balanced option; the distractors are absolutist or false ('always improve', 'reduced all plant populations', 'predators cannot influence population size'), so the item is answered by tone without any weighing being done (shortcut test).
+// LEVELBASIS: bio-u1-83-q03=biocontrol weighed as benefit and risk, the only non-absolutist option
+E("bio-u1-83-q03",1,["8.3"],2,"var",varset([
   function(){
     return mcq("A farmer introduces a non-native beetle species to control an invasive weed that is damaging crops. After several years, the beetle population spreads and begins feeding on native plant species. Which statement best evaluates this biological control strategy?",
       "The strategy had both benefits and risks because controlling one species may negatively affect other organisms.",
@@ -852,7 +860,9 @@ E("bio-u1-55-q03",1,["5.5"],1,"var",varset([
       {});
   }
 ]),["Think about what changed around the 18th-19th centuries that allowed more people to survive and live longer."]);
-E("bio-u1-55-q04",1,["5.5"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Two taught facts recognized (a pyramid narrowing toward its base means declining growth; ecological footprint is per-person resource use); the distractors fail on absolutes ('always', 'all', 'any') or on irrelevance, so no fresh evaluation is performed.
+// LEVELBASIS: bio-u1-55-q04=pyramid shape and the footprint definition recognized against a conflated claim
+E("bio-u1-55-q04",1,["5.5"],2,"var",varset([
   function(){
     var q=mcq("A student claims, \u201cThis country has a high ecological footprint because its population pyramid shows rapid population growth.\u201d How should this claim be evaluated?",
       "The claim is incorrect because the pyramid suggests declining growth, and ecological footprint depends on resource use per person.",
@@ -1988,7 +1998,9 @@ E("bio-u2-67-q09",2,["6.7"],1,"var",varset([
       {});
   }
 ]),["This process moves substances down their concentration gradient (like simple diffusion) but needs a protein helper because the molecule can't cross the membrane directly."]);
-E("bio-u2-67-q10",2,["6.7"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The definitions of the two transport modes applied to the scenario; each distractor contradicts one definition (active transport requires ATP and moves against the gradient; facilitated diffusion moves with it and needs no ATP).
+// LEVELBASIS: bio-u2-67-q10=active versus facilitated transport definitions applied to two cells
+E("bio-u2-67-q10",2,["6.7"],2,"var",varset([
   function(){
     return mcq("Two cells contain equal concentrations of glucose. Cell A actively transports glucose while Cell B uses facilitated diffusion. Which conclusion is most reasonable?",
       "Cell A must be moving glucose against its concentration gradient.",
@@ -2748,7 +2760,9 @@ E("bio-u3-72-q15",3,["7.2"],1,"var",varset([
 ]),["Bananas change colour as they ripen. Which hormone promotes the ripening process in fruit?"]);
 
 /* ---------- 7.3 Tropisms & Homeostasis ---------- */
-E("bio-u3-73-q01",3,["7.3"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The taught auxin mechanism run once: auxin promotes elongation where it acts, so the blocked right side grows less and the stem bends toward it. The experimental dress is new, but the causal step is the section's own content.
+// LEVELBASIS: bio-u3-73-q01=one-sided auxin block predicted from the elongation mechanism
+E("bio-u3-73-q01",3,["7.3"],2,"var",varset([
   function(){
     return mcq("A researcher chemically blocks auxin transport on only the right side of a vertically growing stem while keeping the plant in overhead light. What will be the observed result?",
       "The stem will bend to the right",
@@ -2947,7 +2961,9 @@ E("bio-u3-74-q17",3,["7.4"],2,"var",varset([
     return q;
   }
 ]),["Look at the graph, the membrane potential rises but never crosses the dashed threshold line. What is required for an action potential to fire?"]);
-E("bio-u3-74-q18",3,["7.4"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. One taught relationship (a threshold nearer the resting potential is easier to reach) with the threshold value changed on the graph's sub-threshold stimulus; the change alters the verdict, not the path.
+// LEVELBASIS: bio-u3-74-q18=lowered threshold judged against the graph's sub-threshold stimulus
+E("bio-u3-74-q18",3,["7.4"],2,"var",varset([
   function(){
     var q=mcq("A drug lowers the threshold potential from \u221255 mV to \u221260 mV. Based on the graph, what effect would this change most likely have?",
       "The neuron would generate an action potential from the same stimulus.",
@@ -2994,7 +3010,9 @@ E("bio-u3-74-q22",3,["7.4"],1,"var",varset([
       {});
   }
 ]),["Think about the fight-or-flight response. Which branch of the nervous system activates it, and what chemical messenger does it release to prepare the body for rapid action?"]);
-E("bio-u3-74-q23",3,["7.4"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The taught cholinesterase chain run forward once: the enzyme blocked, acetylcholine persists in the cleft, the postsynaptic stimulation continues. The distractors name other transmitters and other processes.
+// LEVELBASIS: bio-u3-74-q23=cholinesterase inhibition chained to continuous stimulation
+E("bio-u3-74-q23",3,["7.4"],2,"var",varset([
   function(){
     return mcq("What would be the result of a nerve gas that irreversibly inhibits the enzyme cholinesterase?",
       "Continuous stimulation of the postsynaptic membrane",
@@ -3310,7 +3328,9 @@ E("bio-u3-77-q18",3,["7.7"],2,"var",varset([
       {});
   }
 ]),["Think about what thyroxine's primary role is in the body, it influences how quickly or slowly cells carry out their metabolic processes. If the amount of thyroxine available drops below normal, what would you expect to happen to that rate of activity?"]);
-E("bio-u3-77-q19",3,["7.7"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The low thyroxine with high TSH pattern is the unit's canonical negative-feedback exemplar; the key restates the taught interpretation rather than requiring a fresh one.
+// LEVELBASIS: bio-u3-77-q19=low thyroxine with high TSH read as pituitary compensation
+E("bio-u3-77-q19",3,["7.7"],2,"var",varset([
   function(){
     return mcq("A blood test reveals low thyroxine levels and elevated TSH levels. Which interpretation is most consistent with thyroid regulation?",
       "The pituitary gland is responding appropriately through negative feedback",
@@ -3519,7 +3539,9 @@ E("bio-u3-78-q13",3,["7.8", "7.9"],2,"var",varset([
       {});
   }
 ]),["During exercise, active muscles need more oxygen and glucose. Does the circulatory system increase or decrease blood flow to those muscles?"]);
-E("bio-u3-78-q14",3,["7.8", "7.9"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 1. The key is the memorized list of blood's transport functions (hormones, nutrients and wastes as well as oxygen); every distractor is a flat falsehood, and no procedure or scenario interpretation is required. Recall as delivered.
+// LEVELBASIS: bio-u3-78-q14=blood transports more than oxygen, recalled
+E("bio-u3-78-q14",3,["7.8", "7.9"],1,"var",varset([
   function(){
     return mcq("A student states that the circulatory system only transports oxygen. Which evidence best refutes this claim?",
       "Blood also transports hormones, nutrients, and wastes",
@@ -3834,7 +3856,9 @@ E("bio-u3-78-q48",3,["7.8", "7.9"],2,"var",varset([
       {});
   }
 ]),["Recovery time after exercise reflects how efficiently the heart and lungs restore normal conditions. Which student's cardiovascular system responds more efficiently?"]);
-E("bio-u3-78-q49",3,["7.8", "7.9"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The taught training adaptation recognized: at the same workload a lower heart rate means a larger stroke volume delivers the same cardiac output. The distractors are opposite or false physiology.
+// LEVELBASIS: bio-u3-78-q49=lower athlete heart rate explained by increased stroke volume
+E("bio-u3-78-q49",3,["7.8", "7.9"],2,"var",varset([
   function(){
     return mcq("A trained athlete and an untrained individual are running at the same speed. The athlete's heart rate is lower. Which explanation best accounts for this observation?",
       "The athlete has increased stroke volume.",
@@ -4258,7 +4282,9 @@ E("bio-u3-712-q15",3,["7.12", "7.13"],2,"var",varset([
       {});
   }
 ]),["Pepsin is activated by HCl (hydrochloric acid) in the stomach. If stomach pH is raised to neutral, can pepsin function properly?"]);
-E("bio-u3-712-q16",3,["7.12", "7.13"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The taught CCK chain run once (CCK signals the gallbladder to release bile, and bile emulsifies fat); the distractors belong to other hormones and other organs.
+// LEVELBASIS: bio-u3-712-q16=CCK blockage chained to impaired fat emulsification
+E("bio-u3-712-q16",3,["7.12", "7.13"],2,"var",varset([
   function(){
     return mcq("A patient takes a medication that blocks cholecystokinin (CCK) receptors. Which digestive process will be most severely impaired?",
       "Fat emulsification in the small intestine",
@@ -4404,7 +4430,9 @@ E("bio-u3-714-q13",3,["7.14"],2,"var",varset([
       {});
   }
 ]),["Think about which hormone the body releases in response to low blood water levels. Where in the nephron does it act, and what does it cause the nephron to do with the water in the filtrate?"]);
-E("bio-u3-714-q14",3,["7.14"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The two canonical nephron signatures, both stated in the stem itself: the substance fully reabsorbed by the end of the proximal tubule is glucose, and the substance concentrated as water leaves is urea. A taught reading of the canonical figure.
+// LEVELBASIS: bio-u3-714-q14=nephron curves read as glucose reabsorbed and urea concentrated
+E("bio-u3-714-q14",3,["7.14"],2,"var",varset([
   function(){
     var q=mcq("According to the graph, the concentration of Substance X drops to zero by the end of the proximal convoluted tubule, while Substance Y's concentration steadily increases throughout the entire nephron. What are the most likely identities of Substances X and Y?",
       "X is glucose; Y is urea",
@@ -4802,3 +4830,10 @@ window.__BANK_CRMARKS={"bio-gen-52-down":2,"bio-gen-52-lost":2,"bio-gen-52-up":2
    multiple-choice questions may be stripped to constructed
    response, class a (online-checkable) or b (print/self-check). */
 window.__BANK_BIMODAL={"bio-gen-52-down":"a","bio-gen-52-lost":"a","bio-gen-52-up":"a","bio-gen-54-change":"a","bio-gen-54-density":"a","bio-gen-54-mark":"a","bio-gen-54-quadrat":"a","bio-gen-95-fov":"a","bio-gen-95-size":"a","bio-gen-95-total":"a","bio-lb-action":"a","bio-lb-dig":"a","bio-lb-endo":"a","bio-lb-heart":"a","bio-lb-nephron":"a","bio-lb-neuron":"a","bio-lb-resp":"a","bio-u1-51-q01":"a","bio-u1-51-q02":"a","bio-u1-51-q03":"a","bio-u1-51-q04":"a","bio-u1-52-q01":"a","bio-u1-52-q02":"a","bio-u1-52-q03":"a","bio-u1-52-q05":"a","bio-u1-52-q06":"a","bio-u1-52-q07":"b","bio-u1-52-q08":"b","bio-u1-52-q09":"a","bio-u1-52-q10":"b","bio-u1-52-q11":"a","bio-u1-52-q12":"b","bio-u1-53-q01":"a","bio-u1-53-q02":"a","bio-u1-53-q03":"a","bio-u1-53-q04":"a","bio-u1-53-q06":"a","bio-u1-54-q01":"a","bio-u1-54-q02":"a","bio-u1-54-q03":"a","bio-u1-54-q04":"a","bio-u1-54-q08":"a","bio-u1-54-q09":"a","bio-u1-54-q11":"a","bio-u1-54-q12":"a","bio-u1-54-q14":"b","bio-u1-54-q15":"a","bio-u1-54-q16":"b","bio-u1-54-q17":"a","bio-u1-54-q18":"a","bio-u1-54-q19":"a","bio-u1-54-q21":"b","bio-u1-54-q22":"a","bio-u1-54-q23":"a","bio-u1-54-q24":"b","bio-u1-55-q01":"a","bio-u1-55-q02":"b","bio-u1-55-q03":"a","bio-u1-55-q05":"b","bio-u1-55-q07":"b","bio-u1-55-q09":"b","bio-u1-55-q10":"a","bio-u1-55-q11":"a","bio-u1-55-q12":"a","bio-u1-81-q02":"a","bio-u1-81-q05":"a","bio-u1-82-q01":"a","bio-u1-82-q04":"a","bio-u1-82-q06":"b","bio-u1-82-q07":"b","bio-u1-82-q08":"b","bio-u1-83-q01":"a","bio-u1-83-q04":"a","bio-u1-83-q05":"b","bio-u1-83-q06":"a","bio-u1-83-q09":"b","bio-u1-83-q10":"b","bio-u1-83-q11":"a","bio-u2-61-q02":"a","bio-u2-61-q03":"a","bio-u2-61-q04":"b","bio-u2-61-q07":"a","bio-u2-61-q08":"b","bio-u2-61-q09":"b","bio-u2-62-q01":"a","bio-u2-62-q03":"a","bio-u2-62-q06":"a","bio-u2-62-q07":"a","bio-u2-62-q08":"a","bio-u2-62-q09":"a","bio-u2-62-q10":"a","bio-u2-62-q11":"a","bio-u2-62-q12":"a","bio-u2-62-q13":"a","bio-u2-62-q14":"b","bio-u2-63-q01":"a","bio-u2-63-q02":"a","bio-u2-63-q03":"a","bio-u2-63-q04":"a","bio-u2-63-q05":"b","bio-u2-64-q01":"a","bio-u2-64-q02":"a","bio-u2-64-q04":"a","bio-u2-64-q06":"a","bio-u2-65-q01":"a","bio-u2-65-q02":"b","bio-u2-65-q03":"a","bio-u2-66-q01":"a","bio-u2-66-q02":"b","bio-u2-66-q03":"a","bio-u2-66-q05":"b","bio-u2-67-q01":"b","bio-u2-67-q02":"a","bio-u2-67-q03":"a","bio-u2-67-q04":"a","bio-u2-67-q06":"a","bio-u2-67-q07":"a","bio-u2-67-q08":"b","bio-u2-67-q09":"a","bio-u2-67-q11":"b","bio-u2-67-q12":"a","bio-u2-67-q13":"a","bio-u2-67-q14":"b","bio-u2-68-q01":"a","bio-u2-68-q02":"a","bio-u2-68-q03":"a","bio-u2-68-q05":"a","bio-u2-68-q06":"a","bio-u2-68-q07":"a","bio-u2-68-q08":"a","bio-u2-68-q09":"a","bio-u2-68-q10":"a","bio-u2-91-q01":"b","bio-u2-91-q03":"a","bio-u2-92-q01":"b","bio-u2-92-q02":"b","bio-u2-93-q01":"b","bio-u2-93-q02":"b","bio-u2-93-q03":"a","bio-u2-93-q04":"a","bio-u2-94-q01":"a","bio-u2-94-q02":"a","bio-u2-94-q03":"a","bio-u2-94-q04":"a","bio-u2-94-q05":"a","bio-u2-94-q06":"a","bio-u2-94-q07":"a","bio-u2-95-q01":"a","bio-u2-95-q02":"b","bio-u2-95-q03":"a","bio-u2-95-q04":"a","bio-u2-95-q05":"a","bio-u2-95-q06":"b","bio-u2-95-q07":"b","bio-u2-95-q08":"a","bio-u2-95-q09":"b","bio-u2-95-q10":"a","bio-u2-95-q11":"b","bio-u2-95-q12":"b","bio-u2-95-q13":"a","bio-u2-95-q14":"a","bio-u2-95-q15":"a","bio-u2-95-q16":"a","bio-u2-95-q17":"a","bio-u2-95-q19":"a","bio-u2-95-q20":"a","bio-u3-71-q01":"a","bio-u3-71-q02":"a","bio-u3-71-q03":"b","bio-u3-71-q04":"a","bio-u3-71-q07":"b","bio-u3-710-q02":"a","bio-u3-710-q03":"a","bio-u3-710-q04":"a","bio-u3-710-q05":"a","bio-u3-710-q06":"a","bio-u3-710-q07":"a","bio-u3-710-q09":"a","bio-u3-710-q10":"a","bio-u3-710-q11":"b","bio-u3-710-q12":"a","bio-u3-711-q01":"a","bio-u3-711-q02":"a","bio-u3-711-q03":"a","bio-u3-711-q04":"b","bio-u3-711-q05":"a","bio-u3-711-q06":"a","bio-u3-711-q07":"a","bio-u3-711-q08":"a","bio-u3-711-q09":"a","bio-u3-711-q10":"a","bio-u3-711-q11":"a","bio-u3-711-q12":"a","bio-u3-711-q13":"a","bio-u3-711-q14":"a","bio-u3-711-q15":"a","bio-u3-711-q16":"b","bio-u3-711-q17":"b","bio-u3-711-q18":"a","bio-u3-712-q01":"a","bio-u3-712-q02":"a","bio-u3-712-q03":"a","bio-u3-712-q05":"a","bio-u3-712-q06":"b","bio-u3-712-q07":"b","bio-u3-712-q08":"b","bio-u3-712-q09":"a","bio-u3-712-q10":"a","bio-u3-712-q11":"a","bio-u3-712-q12":"a","bio-u3-712-q13":"a","bio-u3-712-q14":"a","bio-u3-712-q15":"a","bio-u3-712-q16":"a","bio-u3-712-q17":"b","bio-u3-712-q18":"b","bio-u3-714-q01":"a","bio-u3-714-q02":"a","bio-u3-714-q03":"a","bio-u3-714-q04":"a","bio-u3-714-q05":"a","bio-u3-714-q07":"a","bio-u3-714-q08":"a","bio-u3-714-q09":"a","bio-u3-714-q10":"a","bio-u3-714-q11":"a","bio-u3-714-q13":"a","bio-u3-714-q14":"a","bio-u3-714-q15":"a","bio-u3-72-q01":"a","bio-u3-72-q02":"a","bio-u3-72-q03":"a","bio-u3-72-q04":"a","bio-u3-72-q06":"a","bio-u3-72-q07":"a","bio-u3-72-q08":"a","bio-u3-72-q09":"a","bio-u3-72-q10":"b","bio-u3-72-q12":"a","bio-u3-72-q13":"b","bio-u3-72-q14":"a","bio-u3-72-q15":"a","bio-u3-73-q01":"b","bio-u3-73-q02":"b","bio-u3-73-q03":"a","bio-u3-73-q04":"a","bio-u3-74-q01":"b","bio-u3-74-q02":"a","bio-u3-74-q03":"a","bio-u3-74-q04":"a","bio-u3-74-q05":"b","bio-u3-74-q07":"a","bio-u3-74-q09":"a","bio-u3-74-q10":"a","bio-u3-74-q11":"b","bio-u3-74-q12":"a","bio-u3-74-q13":"a","bio-u3-74-q14":"a","bio-u3-74-q16":"a","bio-u3-74-q17":"b","bio-u3-74-q18":"b","bio-u3-74-q19":"b","bio-u3-74-q20":"a","bio-u3-74-q21":"a","bio-u3-74-q22":"a","bio-u3-74-q23":"a","bio-u3-74-q24":"a","bio-u3-74-q25":"b","bio-u3-74-q26":"a","bio-u3-74-q27":"a","bio-u3-74-q28":"a","bio-u3-74-q29":"a","bio-u3-74-q30":"a","bio-u3-74-q31":"a","bio-u3-74-q32":"a","bio-u3-74-q33":"a","bio-u3-75-q01":"a","bio-u3-75-q02":"a","bio-u3-75-q03":"a","bio-u3-75-q04":"b","bio-u3-77-q01":"b","bio-u3-77-q04":"a","bio-u3-77-q05":"a","bio-u3-77-q06":"a","bio-u3-77-q08":"b","bio-u3-77-q09":"a","bio-u3-77-q10":"a","bio-u3-77-q11":"a","bio-u3-77-q12":"a","bio-u3-77-q13":"a","bio-u3-77-q14":"a","bio-u3-77-q15":"b","bio-u3-77-q16":"a","bio-u3-77-q17":"a","bio-u3-77-q18":"a","bio-u3-77-q20":"a","bio-u3-77-q21":"b","bio-u3-77-q22":"b","bio-u3-77-q23":"a","bio-u3-77-q24":"a","bio-u3-77-q25":"a","bio-u3-77-q26":"b","bio-u3-77-q28":"a","bio-u3-78-q01":"a","bio-u3-78-q02":"a","bio-u3-78-q03":"a","bio-u3-78-q04":"a","bio-u3-78-q05":"a","bio-u3-78-q06":"a","bio-u3-78-q07":"a","bio-u3-78-q10":"a","bio-u3-78-q11":"a","bio-u3-78-q12":"a","bio-u3-78-q13":"a","bio-u3-78-q15":"a","bio-u3-78-q16":"a","bio-u3-78-q17":"a","bio-u3-78-q18":"a","bio-u3-78-q19":"a","bio-u3-78-q20":"b","bio-u3-78-q21":"b","bio-u3-78-q22":"a","bio-u3-78-q23":"a","bio-u3-78-q24":"a","bio-u3-78-q25":"a","bio-u3-78-q26":"a","bio-u3-78-q27":"a","bio-u3-78-q28":"a","bio-u3-78-q30":"b","bio-u3-78-q31":"a","bio-u3-78-q32":"a","bio-u3-78-q33":"a","bio-u3-78-q34":"b","bio-u3-78-q35":"b","bio-u3-78-q36":"a","bio-u3-78-q37":"a","bio-u3-78-q38":"a","bio-u3-78-q39":"a","bio-u3-78-q40":"a","bio-u3-78-q41":"a","bio-u3-78-q42":"b","bio-u3-78-q43":"a","bio-u3-78-q44":"a","bio-u3-78-q45":"b","bio-u3-78-q46":"b","bio-u3-78-q47":"a","bio-u3-78-q49":"b"};
+/* ============ Level basis labels (generated) ============ */
+/* Built by assemble-bank.py from the LEVELBASIS comments at each
+   audited entry (November 25, 2026): the criterion that decided
+   the entry's level under the adopted criteria card, shown in
+   teacher mode beside the level on the question card. Entries
+   no audit has covered have no label. */
+window.__BANK_LEVELBASIS={"bio-u1-52-q11":"most efficient feeding strategy read off the 10 percent law","bio-u1-54-q10":"graph trend translated into the (b+i) versus (d+e) relationship","bio-u1-55-q04":"pyramid shape and the footprint definition recognized against a conflated claim","bio-u1-82-q03":"energy is not recycled, the taught correction of the standard claim","bio-u1-83-q03":"biocontrol weighed as benefit and risk, the only non-absolutist option","bio-u2-67-q10":"active versus facilitated transport definitions applied to two cells","bio-u3-712-q16":"CCK blockage chained to impaired fat emulsification","bio-u3-714-q14":"nephron curves read as glucose reabsorbed and urea concentrated","bio-u3-73-q01":"one-sided auxin block predicted from the elongation mechanism","bio-u3-74-q18":"lowered threshold judged against the graph's sub-threshold stimulus","bio-u3-74-q23":"cholinesterase inhibition chained to continuous stimulation","bio-u3-77-q19":"low thyroxine with high TSH read as pituitary compensation","bio-u3-78-q14":"blood transports more than oxygen, recalled","bio-u3-78-q49":"lower athlete heart rate explained by increased stroke volume"};
