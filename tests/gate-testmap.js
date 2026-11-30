@@ -219,9 +219,30 @@ const EXPECTED_SHORT = {
   "sci-8|2|1": { sr: [11], cr: [12] },
   "sci-8|4|2": { sr: [10], cr: [12] },
   "sci-8-fr|1|1": { sr: [11], cr: [12] },
-  "sci-8-fr|1|3": { sr: [12], cr: [12] },
-  "sci-8-fr|2|1": { sr: [12], cr: [12] },
-  "sci-8-fr|4|2": { sr: [12], cr: [12] },
+  /* Pin updates, November 30, 2026 (Science 8 French Level 3 audit):
+     three sci-8-fr pins amended to the verified post-audit state.
+     The audit retagged 74 of the bank's 76 Level 3 entries (71 to
+     Level 2, 3 to Level 1), which changed the level pools inside
+     these tests' indicator slices; pool membership did not change,
+     so the shortfalls are level-driven, not pool-size-driven, and
+     no bank content was changed to fit this gate. Verified by a
+     scoped replica of this gate restricted to sci-8-fr and by a
+     24-trial measurement per test: U1 T3 deals SR 9 against the old
+     pin of 12; U2 T1 deals SR 11 against the old pin of 12; U4 T2
+     deals SR 11 against the old pin of 12. Every dealt paper
+     carries CR 12 in full and is honestly flagged short. The
+     sci-8-fr|1|1 pin above is unchanged and still matches. */
+  "sci-8-fr|1|3": { sr: [9], cr: [12] },
+  "sci-8-fr|2|1": { sr: [11], cr: [12] },
+  "sci-8-fr|4|2": { sr: [11], cr: [12] },
+  /* Pin added, November 30, 2026 (same audit): sci-8-fr U4 T3 was
+     previously unpinned and exact. After the retags it deals its
+     full plan (SR 13, CR 12) in 44 of 48 measured compositions and
+     SR 12, honestly flagged short, in 4 of 48; against the
+     pre-audit bank (the 74 retagged levels restored) it deals
+     exact in 48 of 48, so this shortfall is level-driven too. It
+     is pinned with its measured profile, never silently absorbed. */
+  "sci-8-fr|4|3": { sr: [12, 13], cr: [12] },
   /* Pin updates, November 30, 2026 (Science 9 Level 3 audit):
      five sci-9 pins amended or added to the verified post-audit
      state. The audit retagged 72 of the bank's 75 Level 3 entries
