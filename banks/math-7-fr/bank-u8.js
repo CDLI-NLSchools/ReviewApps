@@ -8,6 +8,44 @@
 // CRMARKS: u8-successive-cr=2
 // CRMARKS: u8-bisector-cr=3
 // CRMARKS: u8-transform-cr=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u8-parallel-perp-id=2
+// CRMARKS: u8-axes-origin=2
+// CRMARKS: u8-read-point=2
+// CRMARKS: u8-env-examples=2
+// CRMARKS: u8-plot-point=2
+// CRMARKS: u8-bisector-env=2
+// CRMARKS: u8-bisector-reason=2
+// CRMARKS: u8-draw-reason=2
+// CRMARKS: u8-shape-vertices=2
+// CRMARKS: u8-move-describe=2
+// CRMARKS: u8-reflect-point=2
+// CRMARKS: u8-complete-shape=2
+// CRMARKS: u8-transform-describe=2
+// CRMARKS: u8-quadrant-locate=2
+// CRMARKS: u8-grid-scale=2
+// CRMARKS: u8-transform-image=3
+// CRMARKS: u8-design-shape=3
+// CRMARKS: u8-construct-verify=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u8-parallel-perp-id=a
+// BIMODAL: u8-axes-origin=a
+// BIMODAL: u8-read-point=a
+// BIMODAL: u8-env-examples=b
+// BIMODAL: u8-plot-point=a
+// BIMODAL: u8-bisector-env=b
+// BIMODAL: u8-bisector-reason=a
+// BIMODAL: u8-draw-reason=b
+// BIMODAL: u8-shape-vertices=a
+// BIMODAL: u8-move-describe=a
+// BIMODAL: u8-reflect-point=a
+// BIMODAL: u8-complete-shape=a
+// BIMODAL: u8-transform-describe=a
+// BIMODAL: u8-quadrant-locate=a
+// BIMODAL: u8-grid-scale=a
+// BIMODAL: u8-transform-image=a
+// BIMODAL: u8-design-shape=a
+// BIMODAL: u8-construct-verify=b
 /*
  * TRANSLATOR NOTES
  * Chunk: Unit 8 (La géométrie), Math 7 FR. Entries translated: 23 (all
@@ -442,7 +480,9 @@ E("u8-grid-scale",8,["10.6","10.9"],1,"gen",function(){
   return q;
 },["Quand les axes utilisent une échelle, multiplie les pas de grille par la valeur de chaque pas.","Commence par compter les pas à partir de l'origine, puis applique l'échelle."]);
 
-E("u8-bisector-cr",8,["10.15","10.16"],3,"gen",function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two taught property applications: equidistance from the bisector (French mode census over 60 deals: path 19 and perimeter 18) and halve-then-supplement (23). Indicator-wording ceiling.
+// LEVELBASIS: u8-bisector-cr=apply the perpendicular bisector equidistance property or halve then supplement (10.15, 10.16)
+E("u8-bisector-cr",8,["10.15","10.16"],2,"gen",function(){
   var mode=pick(["perimeter","supp","path"]);
   if(mode==="supp"){var T=ri(15,80)*2;var half=T/2;var ans=180-half;
     var q=numq("Un angle de "+T+" degrés est partagé par sa bissectrice. Un des deux angles égaux se trouve sur une droite avec un angle marqué x. Trouve x, en degrés.",
@@ -460,7 +500,9 @@ E("u8-bisector-cr",8,["10.15","10.16"],3,"gen",function(){
     "P se trouve sur la médiatrice, donc P est à la même distance de B que de A : PB vaut "+d+" m. \\[ \\begin{aligned} \\text{sentier} &= "+d+" + "+d+" \\\\ &= "+(2*d)+" \\end{aligned} \\] Le sentier est <b>"+(2*d)+" m</b>.",{mode:mode}); q.figure=figEqui(null,d+" m"); return q;
 },["Les points d'une médiatrice sont à égale distance des extrémités du segment; une bissectrice coupe un angle en deux.","Commence par écrire ce que la bissectrice ou la médiatrice garantit avant de calculer."]);
 
-E("u8-transform-cr",8,["10.20","10.12"],3,"gen",function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two named transformations applied in sequence: the taught coordinate rules chained. Indicator-wording ceiling.
+// LEVELBASIS: u8-transform-cr=apply two transformations in sequence to a point (10.20, 10.12)
+E("u8-transform-cr",8,["10.20","10.12"],2,"gen",function(){
   var x=pick([-5,-4,-3,-2,-1,1,2,3,4,5]);var y=pick([-5,-4,-3,-2,-1,1,2,3,4,5]);
   var dx=pick([-4,-3,-2,-1,1,2,3,4]);var dy=pick([-4,-3,-2,-1,1,2,3,4]);
   var order=pick(["reflectFirst","translateFirst"]);var overX=Math.random()<0.5;var axis=overX?"axe des x":"axe des y";
@@ -476,7 +518,9 @@ E("u8-transform-cr",8,["10.20","10.12"],3,"gen",function(){
     "Applique les transformations dans l'ordre. \\[ \\begin{aligned} \\text{départ} &= "+u8pair(x,y)+" \\\\ \\text{après l'étape 1} &= "+u8pair(step1[0],step1[1])+" \\\\ \\text{image finale} &= "+u8pair(step2[0],step2[1])+" \\end{aligned} \\] La coordonnée "+(askX?"x":"y")+" du point image est <b>"+ans+"</b>.",{mode:order}); q.figure=figWideGrid([{x:x,y:y,label:"P"}],null,null); return q;
 },["Fais les transformations une à la fois, dans l'ordre donné, en mettant à jour le point après chaque étape.","Commence par appliquer la première transformation au point de départ."]);
 
-E("u8-transform-image",8,["10.11","10.12"],3,"gen",function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. The stem names the single transformation, and one application of its coordinate rule to one vertex read from the figure finishes the question: the one-application disposition of Mathematics 9's u4-area-monomial. Level 1 boundary.
+// LEVELBASIS: u8-transform-image=apply one named transformation to one vertex (10.11, 10.12)
+E("u8-transform-image",8,["10.11","10.12"],1,"gen",function(){
   var base=[[ri(-5,-3),ri(-3,0)],[ri(0,2),ri(-3,0)],[ri(-2,0),ri(2,4)]];
   var labels=["A","B","C"];var type=pick(["translate","reflectX","reflectY"]);
   var dx=pick([-3,-2,2,3]);var dy=pick([-3,-2,2,3]);
@@ -499,7 +543,9 @@ E("u8-transform-image",8,["10.11","10.12"],3,"gen",function(){
   return q;
 },["Applique la transformation au sommet nommé exactement comme elle est donnée.","Commence par écrire les coordonnées du sommet nommé à partir du diagramme."]);
 
-E("u8-design-shape",8,["10.17","10.18"],3,"var",varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Coordinate completion and recognition modes (the varset's five modes, all shared with the English entry: complete a rectangle or square corner, mirror a point, identify the plotted shape, choose the vertex list for a named quadrant); each mode is a taught coordinate routine or a recognition, and none assembles an untaught path. Level 2 boundary.
+// LEVELBASIS: u8-design-shape=complete or identify a shape or symmetric design on the grid (10.17, 10.18)
+E("u8-design-shape",8,["10.17","10.18"],2,"var",varset([
   function(){var q=mcq("Un motif utilise les points (1, 1), (5, 1) et (5, 4) comme trois coins d'un rectangle, dans l'ordre. Quel point complète le rectangle ?",
     {t:"(1, 4)",fb:"Oui : il a le même x que le premier point et le même y que le troisième, ce qui ferme le rectangle."},
     [{t:"(5, 5)",fb:"Ce point prolonge le côté droit au-delà du haut; le quatrième coin doit s'aligner verticalement avec (1, 1)."},{t:"(1, 0)",fb:"Ce point se trouve sous le premier coin; le quatrième coin doit correspondre à la hauteur du haut, 4."},{t:"(4, 4)",fb:"Le quatrième coin doit avoir la même coordonnée x que le premier point, 1, pour fermer le côté gauche."}],
@@ -522,7 +568,9 @@ E("u8-design-shape",8,["10.17","10.18"],3,"var",varset([
     "Le côté du bas mesure 3 unités de (2, 1) à (5, 1), donc le quatrième coin se trouve à 3 unités au-dessus de (2, 1). La réponse est <b>(2, 4)</b>.",{mode:"square"}); q.figure=figWideGrid([{x:2,y:1},{x:5,y:1},{x:5,y:4}],null,[[2,1,5,1],[5,1,5,4]]); return q;}
 ]),["Utilise les patrons de coordonnées de la figure : des valeurs de x ou de y partagées pour les rectangles, des pas de côté égaux pour les carrés.","Commence par esquisser les points donnés et par chercher le patron du coin manquant."]);
 
-E("u8-construct-verify",8,["10.13","10.14","10.15"],3,"var",varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key in each variant is the taught verification or the taught reason the construction works, recognized among distractors that fail on their face. Recognition test.
+// LEVELBASIS: u8-construct-verify=verify a construction or explain why it works (10.13, 10.14, 10.15)
+E("u8-construct-verify",8,["10.13","10.14","10.15"],2,"var",varset([
   function(){var q=mcq("Un élève construit la médiatrice d'un segment avec des arcs de compas. Quelle vérification confirme la construction ?",
     {t:"Mesure du point de croisement à chaque extrémité; les distances sont égales, et l'angle de croisement est de 90 degrés",fb:"Oui : des moitiés égales plus un angle droit sont les deux propriétés qui la définissent."},
     [{t:"Mesure tout le segment; il correspond à l'ouverture du compas utilisée pour les deux arcs tracés à partir des extrémités",fb:"L'ouverture du compas est un outil de construction, pas une propriété de la médiatrice."},{t:"Vérifie que la médiatrice est plus longue que le segment, des deux côtés du segment qu'elle croise dans le diagramme",fb:"La longueur de la droite médiatrice ne fait pas partie de sa définition."},{t:"Vérifie que la médiatrice passe par une extrémité du segment qu'elle partage en deux parties égales",fb:"Une médiatrice passe par le milieu, pas par une extrémité."}],

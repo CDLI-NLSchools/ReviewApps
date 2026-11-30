@@ -8,6 +8,42 @@
 // CRMARKS: u4-cr-graph-quantity=2
 // CRMARKS: u4-cr-area-circle=3
 // CRMARKS: u4-cr-composite=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u4-radius-diameter=2
+// CRMARKS: u4-draw-circle=2
+// CRMARKS: u4-circ-approx=2
+// CRMARKS: u4-pi-ratio=2
+// CRMARKS: u4-circumference=2
+// CRMARKS: u4-para-from-rect=2
+// CRMARKS: u4-area-parallelogram=2
+// CRMARKS: u4-triangle-from=2
+// CRMARKS: u4-area-triangle=2
+// CRMARKS: u4-estimate-circle-area=2
+// CRMARKS: u4-area-circle=2
+// CRMARKS: u4-central-angles=2
+// CRMARKS: u4-circle-context=3
+// CRMARKS: u4-graph-attributes=2
+// CRMARKS: u4-graph-read=2
+// CRMARKS: u4-graph-quantities=2
+// CRMARKS: u4-graph-create=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u4-radius-diameter=a
+// BIMODAL: u4-draw-circle=b
+// BIMODAL: u4-circ-approx=a
+// BIMODAL: u4-pi-ratio=a
+// BIMODAL: u4-circumference=a
+// BIMODAL: u4-para-from-rect=b
+// BIMODAL: u4-area-parallelogram=a
+// BIMODAL: u4-triangle-from=b
+// BIMODAL: u4-area-triangle=a
+// BIMODAL: u4-estimate-circle-area=a
+// BIMODAL: u4-area-circle=a
+// BIMODAL: u4-central-angles=a
+// BIMODAL: u4-circle-context=a
+// BIMODAL: u4-graph-attributes=a
+// BIMODAL: u4-graph-read=a
+// BIMODAL: u4-graph-quantities=a
+// BIMODAL: u4-graph-create=a
 /* TRANSLATOR NOTES
    Chunk: Math 7, Unit 4 (Le cercle et l'aire), entries u4-* (23 entries).
    Translated per RULES.md, GLOSSARY.md and the Grade 7 guide section
@@ -460,7 +496,9 @@ E("u4-central-angles", 4, ["9.13","11.2"], 1, "gen", function(){
   return q;
 }, ["Les angles au centre autour du centre d'un cercle s'additionnent pour donner 360 degrés.", "Commence par additionner les trois angles marqués, puis soustrais le total de 360."]);
 
-E("u4-circle-context", 4, ["9.10"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Circumference, then the taught second step (twice around, or turns times circumference with a centimetre to metre conversion). Indicator-wording ceiling.
+// LEVELBASIS: u4-circle-context=apply circumference with a second taught step (9.10)
+E("u4-circle-context", 4, ["9.10"], 2, "gen", function(){
   if(ri(0,1)===0){
     var d=ri(40,80), n=ri(8,25), dist=3.14*d*n/100;
     var pool=[dist/10,dist/2,dist+n,dist*2];
@@ -583,7 +621,9 @@ E("u4-graph-quantities", 4, ["11.5","11.4"], 1, "gen", function(){
   return q;
 }, ["Transforme le pourcentage du secteur en nombre en le multipliant par le total interrogé.", "Commence par lire le pourcentage de la catégorie dans la légende."]);
 
-E("u4-graph-create", 4, ["11.3","9.13"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Share of the total, then that share of 360 degrees: the taught two-step calculation behind creating a circle graph. Indicator-wording ceiling.
+// LEVELBASIS: u4-graph-create=compute a circle graph sector angle from a share of the total (11.3, 9.13)
+E("u4-graph-create", 4, ["11.3","9.13"], 2, "gen", function(){
   var topics=[
     {t:"la saison préférée", cats:["Printemps","Été","Automne","Hiver"]},
     {t:"l'animal de compagnie préféré", cats:["Chien","Chat","Poisson","Oiseau"]},
@@ -642,7 +682,9 @@ E("u4-cr-graph-quantity", 4, ["11.5"], 1, "gen", function(){
     {idx:idx, T:T});
 }, ["Multiplie le pourcentage de la catégorie par le nombre total d'élèves.", "Commence par écrire le pourcentage comme une fraction sur 100."]);
 
-E("u4-cr-area-circle", 4, ["9.9","9.3"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 9.9 names determining the area; the diameter mode adds the taught halving step (French mode census over 60 deals: 33 radius to 27 diameter). Judged Level 2 as a whole varset under the indicator-wording ceiling.
+// LEVELBASIS: u4-cr-area-circle=determine the area of a circle from its radius or diameter (9.9, 9.3)
+E("u4-cr-area-circle", 4, ["9.9","9.3"], 2, "gen", function(){
   if(ri(0,1)===0){
     var d=2*ri(3,30), r=d/2, A=3.14*r*r;
     var q=numq("Une aire de jeux d'eau circulaire a un diamètre de "+d+" m. En utilisant 3,14 pour pi, quelle est l'aire de cette surface ? Donne ta réponse en mètres carrés.",
@@ -657,7 +699,9 @@ E("u4-cr-area-circle", 4, ["9.9","9.3"], 3, "gen", function(){
     {mode:"r", r:rr}); q.figure=u4circleFig("r = "+rr+" m","r"); return q;
 }, ["Assure-toi d'avoir le rayon, puis utilise A = pi × r².", "Commence par trouver le rayon : divise le diamètre par deux si c'est lui qui est donné."]);
 
-E("u4-cr-composite", 4, ["9.3","9.10"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Rectangle area plus semicircle area, added: two taught area computations in the composite form 9.3 names. Indicator-wording ceiling.
+// LEVELBASIS: u4-cr-composite=add the areas of a rectangle and a semicircle (9.3, 9.10)
+E("u4-cr-composite", 4, ["9.3","9.10"], 2, "gen", function(){
   var w=pick([5,6,7,8,9,10,11,12,14,16]), L=ri(4,14), r=w/2, semi=3.14*r*r/2, tot=w*L+semi;
   var q=numq("Un panneau est un rectangle de "+w+" m de large et de "+L+" m de haut, avec un demi-cercle (la moitié d'un cercle) de diamètre "+w+" m fixé sur le dessus. En utilisant 3,14 pour pi, quelle est l'aire totale du panneau ? Donne ta réponse en mètres carrés.",
     tot, 0.05,

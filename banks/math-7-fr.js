@@ -666,7 +666,9 @@ E("u1-graph-relation", 1, ["7.10","7.5"], 2, "gen", function(){
   return q;
 }, ["Lis la hauteur de départ et la taille du pas à partir des points.", "Commence par le point à x = 0; sa hauteur est le terme constant."]);
 
-E("u1-graph-conclusion", 1, ["7.11","7.10"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Read the start and step off the graph and evaluate beyond the plotted points: the taught graph-extension routine, two reads and one multiply-add. Indicator-wording ceiling.
+// LEVELBASIS: u1-graph-conclusion=extend a graphed pattern beyond the plotted points (7.11, 7.10)
+E("u1-graph-conclusion", 1, ["7.11","7.10"], 2, "gen", function(){
   var a=ri(1,5), b=ri(1,8), tx=pick([5,6,7]);
   var pts=[0,1,2,3,4].map(function(x){return [x,a*x+b];});
   var yMax=a*4+b+1, val=a*tx+b;
@@ -721,7 +723,9 @@ E("u1-describe-graph", 1, ["7.12"], 2, "var", varset([
     q.figure=u1Plot([[0,0],[1,9],[2,18],[3,27],[4,36]],4,40,"billets","coût ($)"); return q; }
 ]), ["Lis le point de départ et la taille de chaque pas, puis dis-les en mots simples.", "Commence par le point où x vaut 0 : c'est le montant de départ."]);
 
-E("u1-environment-pattern", 1, ["7.4"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Build the an + b relation from three counts, or evaluate it at a far term (French mode census over 60 deals: 23 expression to 37 evaluate): the canonical pattern-relation routine. Indicator-wording ceiling.
+// LEVELBASIS: u1-environment-pattern=build or evaluate a pattern relation from three counts (7.4)
+E("u1-environment-pattern", 1, ["7.4"], 2, "gen", function(){
   var T=pick([
     {txt:"Des tables carrées sont mises bout à bout en rangée pour une fête de classe. Une table accueille 6 personnes, deux tables accueillent 10 personnes et trois tables accueillent 14 personnes", a:4,b:2,thing:"tables",ask:"places"},
     {txt:"Une rangée de cadres photo est bordée de carreaux. Un cadre utilise 7 carreaux, deux cadres utilisent 10 carreaux et trois cadres utilisent 13 carreaux", a:3,b:4,thing:"cadres",ask:"carreaux"},
@@ -776,7 +780,9 @@ E("u1-match-graph-panel", 1, ["7.6"], 1, "gen", function(){
   return q;
 }, ["Vérifie d'abord la hauteur de départ, puis la pente.", "Commence par trouver quels graphiques commencent à la bonne hauteur quand x vaut 0."]);
 
-E("u1-pattern-equation", 1, ["7.2"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. 7.2 names representing a given pattern using an equation; as delivered the pattern arrives already expressed, and the only work is setting the given relation equal to the known total, one application of the named move, which the stem itself describes. Level 1 boundary.
+// LEVELBASIS: u1-pattern-equation=set a given pattern relation equal to a known total (7.2)
+E("u1-pattern-equation", 1, ["7.2"], 1, "gen", function(){
   var d=ri(2,6), c=ri(1,9), k=ri(5,10); if(c===d)c+=2; var V=d*k+c;
   var corr=u1Expr(d,c)+" = "+V;
   var cand=[u1Expr(d,c), u1Expr(c,d)+" = "+V, u1Expr(d,-c)+" = "+V];
@@ -823,7 +829,9 @@ E("u1-table-value-cr", 1, ["7.9","7.7"], 1, "gen", function(){
     {rate:rate,start:start,k:k});
 }, ["Substitue le nombre donné dans la relation.", "Commence par remplacer la variable par le nombre d'unités."]);
 
-E("u1-far-term-cr", 1, ["7.1","7.7"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Build the relation and evaluate it at the far position: the taught Unit 1 routine in the stem's own order. Indicator-wording ceiling.
+// LEVELBASIS: u1-far-term-cr=build a pattern relation and evaluate a far term (7.1, 7.7)
+E("u1-far-term-cr", 1, ["7.1","7.7"], 2, "gen", function(){
   var a0=ri(3,12), d=ri(3,8), pos=ri(15,30), val=a0+(pos-1)*d;
   var terms=[a0,a0+d,a0+2*d];
   return numq("Une régularité de nombres commence par \\("+terms.join(", ")+", \\ldots\\) Quelle est la valeur du terme à la position "+pos+" ? Montre comment tu l'obtiens à partir d'une relation pour la régularité.", val, 0,
@@ -831,7 +839,9 @@ E("u1-far-term-cr", 1, ["7.1","7.7"], 3, "gen", function(){
     {a0:a0,d:d,pos:pos});
 }, ["Construis une relation pour le terme à la position n au lieu d'énumérer chaque terme.", "Commence par trouver la taille du pas à partir des trois premiers termes."]);
 
-E("u1-solve-812-cr", 1, ["8.12","7.2"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Set the relation equal to the total and run the two-step solve: the canonical routine for 8.12. Indicator-wording ceiling.
+// LEVELBASIS: u1-solve-812-cr=model a total with an equation and solve it (8.12, 7.2)
+E("u1-solve-812-cr", 1, ["8.12","7.2"], 2, "gen", function(){
   var T=pick([
     {txt:"Une figure de carreaux dans une régularité croissante", thing:"numéro de figure", v:"n", unit:"carreaux"},
     {txt:"Un laissez-passer de manèges de foire scolaire avec un coût d'inscription plus un coût par manège", thing:"nombre de manèges", v:"r", unit:"dollars"},
@@ -1077,7 +1087,9 @@ E("u2-mixed-chain", 2, ["6.29","6.25","6.27"], 1, "gen", function(){
     {a:a,b:b,c:c});
 }, ["Travaille de gauche à droite, une opération à la fois.", "Commence par faire la première opération et note le total courant."]);
 
-E("u2-error-spot", 2, ["6.25","6.27"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. The error is described in the stem and never has to be identified; the delivered work is one integer addition or subtraction, a single cued operation. Level 1 boundary and error-framing principle (November 26, 2026).
+// LEVELBASIS: u2-error-spot=compute one integer addition or subtraction correctly (6.25, 6.27)
+E("u2-error-spot", 2, ["6.25","6.27"], 1, "var", varset([
   function(){ return mcq("Un élève calcule \\((-4) + (-5)\\) et écrit 9, en disant que les grandeurs s'additionnent pour donner 9. Quelle est la bonne réponse ?",
     {t:"-9", fb:"Exact : des signes identiques additionnent les grandeurs et gardent le signe négatif."},
     [{t:"9", fb:"C'est la réponse de l'élève : les grandeurs s'additionnent pour donner 9, mais deux nombres négatifs donnent un total négatif."},
@@ -1158,7 +1170,9 @@ E("u2-numberline-cr", 2, ["6.26","6.28"], 1, "gen", function(){
   return q;
 }, ["La direction et la longueur de la flèche donnent le déplacement signé.", "Commence au point marqué et compte les graduations dans la direction de la flèche."]);
 
-E("u2-problem-cr", 2, ["6.29"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Three integer gains and losses applied in the order given: multi-step execution of the taught routine. Length of chain is not demand. Indicator-wording ceiling.
+// LEVELBASIS: u2-problem-cr=apply a chain of integer gains and losses in order (6.29)
+E("u2-problem-cr", 2, ["6.29"], 2, "gen", function(){
   var T=pick([
     {pre:"Une station météo enregistre une température de ", u:" degrés à 18 h. Pendant la nuit, la température baisse de ", mid:" degrés, puis elle augmente de ", post:" degrés avant le matin, puis elle baisse de ", post2:" degrés de plus avant midi. Quelle est la température à midi, en degrés ?"},
     {pre:"Un submersible est à ", u:" m par rapport à la surface (sous la surface est négatif). Il plonge de ", mid:" m, puis monte de ", post:" m, puis plonge de ", post2:" m de plus. Quelle est sa position finale, en mètres ?"},
@@ -1170,7 +1184,9 @@ E("u2-problem-cr", 2, ["6.29"], 3, "gen", function(){
     {s:s,f1:f1,r:r,f2:f2});
 }, ["Donne un signe à chaque changement et garde un total courant.", "Commence par écrire le premier changement comme un nombre signé ajouté au départ."]);
 
-E("u2-missing-addend-cr", 2, ["6.25","6.24"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The standard total-minus-known form, settled by one taught inverse move (named in the stem) and one signed subtraction: the Mathematics 9 missing-addend disposition. Level 2 boundary.
+// LEVELBASIS: u2-missing-addend-cr=find a missing addend using the opposite (6.25, 6.24)
+E("u2-missing-addend-cr", 2, ["6.25","6.24"], 2, "gen", function(){
   var a=0,b=ri(-15,15),g=0;
   while(g++<100){ a=ri(-15,15); if(a!==0)break; }
   var ans=b-a;
@@ -1627,7 +1643,9 @@ E("u3-decimal-to-fraction", 3, ["3.12"], 1, "gen", function(){
     {m:m, pl:pl});
 }, ["Le nombre de chiffres après la virgule te donne le dénominateur : dixièmes, centièmes ou millièmes.", "Commence par écrire le nombre décimal comme une fraction sur 10, 100 ou 1000."]);
 
-E("u3-repeating-to-fraction", 3, ["3.13"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught conversion rule (the repeating block over 9 or 99, chosen by the block's length) plus simplification to lowest terms: a two-part taught procedure. Indicator-wording ceiling.
+// LEVELBASIS: u3-repeating-to-fraction=convert a repeating decimal to a fraction in lowest terms (3.13)
+E("u3-repeating-to-fraction", 3, ["3.13"], 2, "gen", function(){
   var pool, corS, disp;
   if(ri(0,1)===0){
     var a=ri(2,8); corS=u3simp(a,9); disp="0,"+a+""+a+""+a+"...";
@@ -1865,7 +1883,9 @@ E("u3-div-decimals", 3, ["6.8"], 1, "gen", function(){
     {dv:dv, q:q});
 }, ["La division défait la multiplication : la réponse fois le diviseur doit redonner la quantité de départ.", "Commence par estimer : combien de groupes de la taille du diviseur entrent dans la quantité de départ ?"]);
 
-E("u3-tech-multdiv", 3, ["6.9"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. One multiplication or division performed with technology, exactly as 6.9 frames the work (workbook totals; a prize shared equally, the division mode's rounding cued in the stem); one operation finishes the question, and the options differ by place value or by the rounding. Level 1 boundary.
+// LEVELBASIS: u3-tech-multdiv=perform one multiplication or division with technology (6.9)
+E("u3-tech-multdiv", 3, ["6.9"], 1, "gen", function(){
   if(ri(0,1)===0){
     var n=ri(105,390), p=ri(125,975)/100, total=n*p;
     var pool=[total-p,total+10,total/10,total+p*2];
@@ -1898,7 +1918,9 @@ E("u3-tech-multdiv", 3, ["6.9"], 3, "gen", function(){
     {mode:"div", T:T, n:nv});
 }, ["Décompose le calcul en une mise en place (quelle opération, quels nombres) avant d'utiliser la technologie pour le calcul.", "Commence par écrire la multiplication ou la division que le problème décrit."]);
 
-E("u3-order-ops-dec", 3, ["6.10"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 6.10 names the order of operations evaluation itself; each deal executes it in the taught order. Indicator-wording ceiling.
+// LEVELBASIS: u3-order-ops-dec=evaluate a decimal expression using order of operations (6.10)
+E("u3-order-ops-dec", 3, ["6.10"], 2, "gen", function(){
   var tpl=ri(0,2), ans, wrong, prompt, work;
   if(tpl===0){
     var a=ri(12,89)/10, b=ri(11,49)/10, c=ri(2,9);
@@ -1970,7 +1992,9 @@ E("u3-percent-of", 3, ["6.11","3.7"], 1, "gen", function(){
     {mode:"find", N:N2, k:k2});
 }, ["Pourcentage d'un nombre : convertis le pourcentage en nombre décimal et multiplie.", "Commence par écrire le pourcentage sous forme décimale (divise par 100)."]);
 
-E("u3-tax-total", 3, ["6.12"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Percent of the price, then add it on: the two taught steps of the tax problem. Indicator-wording ceiling.
+// LEVELBASIS: u3-tax-total=add a percent tax to a price (6.12)
+E("u3-tax-total", 3, ["6.12"], 2, "gen", function(){
   var price=ri(450,9999)/100;
   var tax=Math.round(price*0.15*100)/100;
   var total=Math.round((price+tax)*100)/100;
@@ -2061,7 +2085,9 @@ E("u3-cr-repeating-frac", 3, ["3.13"], 2, "gen", function(){
     {m:m});
 }, ["Un bloc périodique de deux chiffres va sur 99.", "Commence par écrire les chiffres périodiques sur 99, puis réduis."]);
 
-E("u3-cr-percent", 3, ["6.11","6.12"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Discount then tax: the canonical two-step percent chain, assembled the same way every deal. Indicator-wording ceiling.
+// LEVELBASIS: u3-cr-percent=apply a discount then tax in sequence (6.11, 6.12)
+E("u3-cr-percent", 3, ["6.11","6.12"], 2, "gen", function(){
   var price=pick([60,80,100,120,140,160,180,200,240,280,320]);
   var off=pick([10,20,25,30,40,50]);
   var sale=price*(100-off)/100;
@@ -2072,7 +2098,9 @@ E("u3-cr-percent", 3, ["6.11","6.12"], 3, "gen", function(){
     {price:price, off:off});
 }, ["Retire d'abord le rabais, puis ajoute la taxe au prix de solde.", "Commence par trouver le prix de solde après le pourcentage de rabais."]);
 
-E("u3-cr-order-ops", 3, ["6.10"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written form of the 6.10 chain: brackets, multiply, subtract. Indicator-wording ceiling.
+// LEVELBASIS: u3-cr-order-ops=evaluate a decimal expression using order of operations (6.10)
+E("u3-cr-order-ops", 3, ["6.10"], 2, "gen", function(){
   var a=ri(15,45)/10, b=ri(12,38)/10, c=ri(2,6), e=ri(11,29)/10;
   var ans=Math.round((a*(b+c)-e)*100)/100;
   return numq("Calcule : "+fmtD(a,1)+" x ("+fmtD(b,1)+" + "+c+") - "+fmtD(e,1)+".",
@@ -2580,7 +2608,9 @@ E("u4-central-angles", 4, ["9.13","11.2"], 1, "gen", function(){
   return q;
 }, ["Les angles au centre autour du centre d'un cercle s'additionnent pour donner 360 degrés.", "Commence par additionner les trois angles marqués, puis soustrais le total de 360."]);
 
-E("u4-circle-context", 4, ["9.10"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Circumference, then the taught second step (twice around, or turns times circumference with a centimetre to metre conversion). Indicator-wording ceiling.
+// LEVELBASIS: u4-circle-context=apply circumference with a second taught step (9.10)
+E("u4-circle-context", 4, ["9.10"], 2, "gen", function(){
   if(ri(0,1)===0){
     var d=ri(40,80), n=ri(8,25), dist=3.14*d*n/100;
     var pool=[dist/10,dist/2,dist+n,dist*2];
@@ -2703,7 +2733,9 @@ E("u4-graph-quantities", 4, ["11.5","11.4"], 1, "gen", function(){
   return q;
 }, ["Transforme le pourcentage du secteur en nombre en le multipliant par le total interrogé.", "Commence par lire le pourcentage de la catégorie dans la légende."]);
 
-E("u4-graph-create", 4, ["11.3","9.13"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Share of the total, then that share of 360 degrees: the taught two-step calculation behind creating a circle graph. Indicator-wording ceiling.
+// LEVELBASIS: u4-graph-create=compute a circle graph sector angle from a share of the total (11.3, 9.13)
+E("u4-graph-create", 4, ["11.3","9.13"], 2, "gen", function(){
   var topics=[
     {t:"la saison préférée", cats:["Printemps","Été","Automne","Hiver"]},
     {t:"l'animal de compagnie préféré", cats:["Chien","Chat","Poisson","Oiseau"]},
@@ -2762,7 +2794,9 @@ E("u4-cr-graph-quantity", 4, ["11.5"], 1, "gen", function(){
     {idx:idx, T:T});
 }, ["Multiplie le pourcentage de la catégorie par le nombre total d'élèves.", "Commence par écrire le pourcentage comme une fraction sur 100."]);
 
-E("u4-cr-area-circle", 4, ["9.9","9.3"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 9.9 names determining the area; the diameter mode adds the taught halving step (French mode census over 60 deals: 33 radius to 27 diameter). Judged Level 2 as a whole varset under the indicator-wording ceiling.
+// LEVELBASIS: u4-cr-area-circle=determine the area of a circle from its radius or diameter (9.9, 9.3)
+E("u4-cr-area-circle", 4, ["9.9","9.3"], 2, "gen", function(){
   if(ri(0,1)===0){
     var d=2*ri(3,30), r=d/2, A=3.14*r*r;
     var q=numq("Une aire de jeux d'eau circulaire a un diamètre de "+d+" m. En utilisant 3,14 pour pi, quelle est l'aire de cette surface ? Donne ta réponse en mètres carrés.",
@@ -2777,7 +2811,9 @@ E("u4-cr-area-circle", 4, ["9.9","9.3"], 3, "gen", function(){
     {mode:"r", r:rr}); q.figure=u4circleFig("r = "+rr+" m","r"); return q;
 }, ["Assure-toi d'avoir le rayon, puis utilise A = pi × r².", "Commence par trouver le rayon : divise le diamètre par deux si c'est lui qui est donné."]);
 
-E("u4-cr-composite", 4, ["9.3","9.10"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Rectangle area plus semicircle area, added: two taught area computations in the composite form 9.3 names. Indicator-wording ceiling.
+// LEVELBASIS: u4-cr-composite=add the areas of a rectangle and a semicircle (9.3, 9.10)
+E("u4-cr-composite", 4, ["9.3","9.10"], 2, "gen", function(){
   var w=pick([5,6,7,8,9,10,11,12,14,16]), L=ri(4,14), r=w/2, semi=3.14*r*r/2, tot=w*L+semi;
   var q=numq("Un panneau est un rectangle de "+w+" m de large et de "+L+" m de haut, avec un demi-cercle (la moitié d'un cercle) de diamètre "+w+" m fixé sur le dessus. En utilisant 3,14 pour pi, quelle est l'aire totale du panneau ? Donne ta réponse en mètres carrés.",
     tot, 0.05,
@@ -3151,7 +3187,9 @@ E("u5-model-sub-equation", 5, ["6.18","6.19"], 1, "var", varset([
   }
 ]), ["Dans un modèle, les parties barrées sont retirées, donc le modèle représente une soustraction.", "Commence par écrire la quantité ombrée, puis soustrais la quantité barrée."]);
 
-E("u5-sub-mixed-borrow", 5, ["6.21","6.20"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Compare the fraction parts, regroup one whole, subtract, simplify: the taught regrouping procedure over several steps. Indicator-wording ceiling.
+// LEVELBASIS: u5-sub-mixed-borrow=subtract mixed numbers with regrouping (6.21, 6.20)
+E("u5-sub-mixed-borrow", 5, ["6.21","6.20"], 2, "gen", function(){
   var d=pick([3,4,5,6,8,10,12]);var w2=ri(1,3);var w1=w2+ri(1,3);var n1=ri(1,d-2);var n2=n1+ri(1,d-1-n1);var cc=0;
   while((u5gcd(n1,d)!==1||u5gcd(n2,d)!==1)&&cc<40){n1=ri(1,d-2);n2=n1+ri(1,d-1-n1);cc++;}
   if(u5gcd(n1,d)!==1||u5gcd(n2,d)!==1){d=7;n1=ri(1,5);n2=n1+ri(1,6-n1);}
@@ -3168,7 +3206,9 @@ E("u5-sub-mixed-borrow", 5, ["6.21","6.20"], 3, "gen", function(){
     sol,{mode:"sub-mixed-borrow",w1:w1,n1:n1,w2:w2,n2:n2,d:d});
 }, ["Compare d'abord les parties fractionnaires : la première est peut-être trop petite pour soustraire directement.", "Commence par regrouper un tout en parties fractionnaires avec le même dénominateur."]);
 
-E("u5-three-fractions", 5, ["6.23","6.17","6.22"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Three fractions combined over a common denominator: the taught procedure across a three-term chain. Indicator-wording ceiling. (A display defect in this entry's solutions is recorded in the audit table.)
+// LEVELBASIS: u5-three-fractions=combine three fractions over a common denominator (6.23, 6.17, 6.22)
+E("u5-three-fractions", 5, ["6.23","6.17","6.22"], 2, "gen", function(){
   var mode=pick(["total","left"]);
   var denoms=[[2,4,8],[3,6,12],[2,3,6],[4,8,12],[2,6,12],[3,4,12],[2,4,12],[6,3,12]];
   var ds=pick(denoms);var L=12;
@@ -3192,7 +3232,9 @@ E("u5-three-fractions", 5, ["6.23","6.17","6.22"], 3, "gen", function(){
   return textq(prompt,u5accept(ansN,L),sol,{mode:"three-"+mode,ns:ns,ds:ds});
 }, ["Utilise un seul dénominateur commun pour chaque fraction du problème.", "Commence par réécrire chaque fraction avec le plus petit commun multiple de tous les dénominateurs."]);
 
-E("u5-reasonable", 5, ["6.23","6.22"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The flawed claim is shown but never has to be identified or judged; as delivered the item is the taught unlike-denominator procedure or the taught benchmark comparison (the best-explanation variant, 16 of 60 French deals, is settled by recognizing that comparison). Error-framing principle (November 26, 2026).
+// LEVELBASIS: u5-reasonable=add or subtract fractions with unlike denominators (6.23, 6.22)
+E("u5-reasonable", 5, ["6.23","6.22"], 2, "var", varset([
   function(){
     return mcq("Alex additionne "+u5M(1,2)+" et "+u5M(1,3)+" et obtient "+u5M(2,5)+", en disant qu'il a additionné les numérateurs et les dénominateurs. Quelle est la somme correcte ?",
       {t:u5M(5,6),fb:"Oui : avec le dénominateur commun 6, la somme est 3/6 + 2/6 = 5/6."},
@@ -3240,7 +3282,9 @@ E("u5-reasonable", 5, ["6.23","6.22"], 3, "var", varset([
   }
 ]), ["Vérifie l'affirmation avec un repère ou en refaisant le calcul avec un dénominateur commun.", "Commence par te demander si la réponse annoncée a même la bonne taille pour la question."]);
 
-E("u5-mixed-multistep", 5, ["6.23","6.21"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two mixed-number operations chained: the taught procedures in sequence. Indicator-wording ceiling.
+// LEVELBASIS: u5-mixed-multistep=chain two mixed-number operations (6.23, 6.21)
+E("u5-mixed-multistep", 5, ["6.23","6.21"], 2, "gen", function(){
   var d=pick([4,5,6,8,10,12]);
   var mode=pick(["used-two","add-then-cut"]);
   var N,prompt,sol,A,B,C;
@@ -3780,7 +3824,9 @@ E("u6-preservation-problem-cr", 6, ["8.2","8.15"], 1, "gen", function(){
   return numq(prompt,x,0,sol,{mode:mode});
 }, ["Transforme le problème en équation, puis garde-la en équilibre en faisant la même opération aux deux côtés.", "Commence par nommer l'inconnue et par écrire ce que les groupes ou les paquets multiplient pour donner."]);
 
-E("u6-model-solve-cr", 6, ["8.12","8.15"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 8.15 names modelling a problem with a linear equation; the deal runs that routine in the stem's own framing. Indicator-wording ceiling.
+// LEVELBASIS: u6-model-solve-cr=model a fee-plus-per-unit problem with a linear equation and solve it (8.12, 8.15)
+E("u6-model-solve-cr", 6, ["8.12","8.15"], 2, "gen", function(){
   var a=ri(3,12),b=ri(10,45),x=ri(6,20),c=a*x+b;
   var tpl=pick([
     {p:"La location d'une salle coûte des frais de réservation de "+b+" $ plus "+a+" $ par invité pour la restauration. Un groupe paie "+c+" $ en tout. Pour combien d'invités la restauration a-t-elle été fournie ?",u:"invités"},
@@ -3792,7 +3838,9 @@ E("u6-model-solve-cr", 6, ["8.12","8.15"], 3, "gen", function(){
   return numq(tpl.p+" Modélise le problème avec une équation linéaire et résous-la. Donne ta réponse comme un nombre de "+tpl.u+".",x,0,sol,{mode:"model-solve",a:a,b:b});
 }, ["Modélise d'abord : une quantité fixe plus une quantité par unité fois l'inconnue égale le total.", "Commence par nommer l'inconnue et par écrire l'équation que l'histoire décrit."]);
 
-E("u6-two-step-context", 6, ["8.15","8.12"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The two-step routine in selected response form, in both of the varset's templates (the ferry discount; the baker's trays); the numeric options can also be checked by substitution. Indicator-wording ceiling.
+// LEVELBASIS: u6-two-step-context=solve a two-step equation in a context (8.15, 8.12)
+E("u6-two-step-context", 6, ["8.15","8.12"], 2, "gen", function(){
   var mode=pick(["left","per"]);
   var prompt,sol,corr,errs,x;
   if(mode==="left"){
@@ -3813,7 +3861,9 @@ E("u6-two-step-context", 6, ["8.15","8.12"], 3, "gen", function(){
   return mcq(prompt,corr,u6iopts(x2,errs),sol,{mode:mode});
 }, ["Écris l'équation que l'histoire décrit, en surveillant les quantités ajoutées au total ou enlevées du total.", "Commence par séparer la partie par unité de la quantité fixe qui est ajoutée ou soustraite."]);
 
-E("u6-verify-error", 6, ["8.16","8.10"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The flawed work is shown but the error never has to be identified; as delivered the item is the taught solve (French mode census over 60 deals: 50 wrong-steps to 10 verify-claim; both modes are the solve as delivered). Error-framing principle (November 26, 2026).
+// LEVELBASIS: u6-verify-error=solve an equation whose shown work or verification is flawed (8.16, 8.10)
+E("u6-verify-error", 6, ["8.16","8.10"], 2, "var", varset([
   function(){
     return mcq("Rae résout \\(2x + 4 = 18\\) en écrivant \\(2x = 22\\), puis \\(x = 11\\). Quelle est la bonne solution ?",
       {t:"7",fb:"Oui : en soustrayant 4 des deux côtés, on obtient 2x = 14, et en divisant par 2, on obtient 7."},
@@ -3861,7 +3911,9 @@ E("u6-verify-error", 6, ["8.16","8.10"], 3, "var", varset([
   }
 ]), ["Lis le travail montré ligne par ligne et trouve la première ligne qui brise l'équilibre ou le calcul.", "Commence par vérifier la première étape du travail montré contre l'opération inverse qu'elle demande."]);
 
-E("u6-solve-challenge-cr", 6, ["8.2","8.14"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught preservation-of-equality routine for 8.14, in both orientations. Indicator-wording ceiling.
+// LEVELBASIS: u6-solve-challenge-cr=solve a two-step equation showing balanced steps (8.2, 8.14)
+E("u6-solve-challenge-cr", 6, ["8.2","8.14"], 2, "gen", function(){
   var v=pick(["x","n","m","y"]);
   var mode=pick(["minus","swapped"]);
   var prompt,sol,x;
@@ -4356,7 +4408,9 @@ E("u7-outlier-measure-choice",7,["11.11","11.8"],2,"gen",function(){
     "Un seul salaire extrême fausse la moyenne. La médiane reste parmi les salaires typiques. La réponse est <b>La médiane, parce que le salaire du propriétaire tire la moyenne vers le haut</b>.",{mode:"choose"});
 },["Demande-toi quelle mesure la valeur aberrante peut tirer : la moyenne utilise la taille de chaque valeur.","Commence par vérifier si une valeur est loin du reste des données."]);
 
-E("u7-outlier-judge",7,["11.10","11.12","11.13"],3,"var",varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Each key is the guide's own taught verdict for its case, stated in 11.10's Focus for Learning (error outliers ignored, genuine values included, median preferred when outliers are present), recognized among options that fail on their face. Recognition test.
+// LEVELBASIS: u7-outlier-judge=judge whether an outlier is kept, excluded or reported with the median (11.10, 11.12, 11.13)
+E("u7-outlier-judge",7,["11.10","11.12","11.13"],2,"var",varset([
   function(){return mcq("Les temps de course d'un coureur, en secondes, sont pour la plupart près de 62, mais un temps est 95 parce que le coureur s'est arrêté pour rattacher son soulier. Un rapport sur le temps typique du coureur devrait :",
     {t:"Laisser de côté le 95, parce qu'il reflète l'arrêt, pas la vitesse du coureur",fb:"Oui : la valeur aberrante vient d'une interruption, donc elle représente mal le rendement typique."},
     [{t:"Garder le 95, parce que chaque valeur enregistrée doit toujours être utilisée",fb:"Les valeurs causées par un problème d'enregistrement ou une interruption peuvent être exclues à juste titre, avec une raison énoncée."},{t:"Garder le 95 et rapporter seulement la moyenne de ses temps de course", fb:"La moyenne avec le 95 inclus surestimerait le plus le temps typique."},{t:"Remplacer le 95 par le temps le plus rapide jamais enregistré par le coureur", fb:"Changer une valeur enregistrée pour un autre nombre invente des données."}],
@@ -4379,7 +4433,9 @@ E("u7-outlier-judge",7,["11.10","11.12","11.13"],3,"var",varset([
     "Un rendement remarquable et véritable appartient aux données. Les erreurs d'instruments ou de frappe n'y appartiennent pas. La réponse est <b>Un joueur de basketball marque 41 points dans un match</b>.",{mode:"keep"});}
 ]),["Décide d'abord si la valeur aberrante est une donnée véritable ou une erreur, puis choisis le traitement.","Commence par te demander ce qui a causé la valeur inhabituelle."]);
 
-E("u7-central-problem-cr",7,["11.9","11.11"],3,"gen",function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The missing score is the mean's standard problem form, settled by one taught inverse move; the other modes run the forward routine with one preliminary step (French mode census over 60 deals: missing score 22, combined mean 16, remove outlier 22). Reverse-construction qualification.
+// LEVELBASIS: u7-central-problem-cr=find a missing score, a combined mean, or a mean after removing an outlier (11.9, 11.11)
+E("u7-central-problem-cr",7,["11.9","11.11"],2,"gen",function(){
   var mode=pick(["remove","combine","target"]);
   if(mode==="remove"){
     var base=ri(6,12);var vals=[];for(var i=0;i<5;i++)vals.push(base+ri(-2,2));var out=base+ri(28,44);var all=shuffle(vals.concat([out]));
@@ -4402,7 +4458,9 @@ E("u7-central-problem-cr",7,["11.9","11.11"],3,"gen",function(){
     "Cinq tests avec une moyenne de "+fmtD(target/10,1)+" doivent totaliser \\(5 \\times "+fmtD(target/10,1)+" = "+fmtD(target/2,1)+"\\). \\[ \\begin{aligned} \\text{cinquième résultat} &= "+fmtD(target/2,1)+" - "+s+" \\\\ &= "+fmtD(need,1)+" \\end{aligned} \\] Le cinquième résultat est <b>"+fmtD(need,1)+"</b>.",{mode:"target"});
 },["Transforme d'abord les moyennes en totaux; ce sont les totaux qui se combinent et se comparent.","Commence par multiplier chaque moyenne par son nombre de valeurs."]);
 
-E("u7-expected-count-cr",7,["12.6","12.7"],3,"gen",function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Theoretical probability, then multiply by the trials: the two taught steps of the expected count performance. Indicator-wording ceiling.
+// LEVELBASIS: u7-expected-count-cr=predict an expected count from theoretical probability (12.6, 12.7)
+E("u7-expected-count-cr",7,["12.6","12.7"],2,"gen",function(){
   var fam=pick(["die","die","coin","bag","spinner","twocoin"]);
   var fav,total,trials,desc;
   if(fam==="die"){var tg=pick([["obtenir un 6",1],["obtenir un 1",1],["obtenir un nombre pair",3],["obtenir un nombre impair",3],["obtenir un nombre supérieur à 4",2],["obtenir un nombre inférieur à 3",2],["obtenir un nombre premier",3]]);fav=tg[1];total=6;trials=6*ri(5,30);desc=tg[0]+" avec un dé équitable";}
@@ -4416,7 +4474,9 @@ E("u7-expected-count-cr",7,["12.6","12.7"],3,"gen",function(){
     expected,0.01,
     "La probabilité théorique est \\("+FR(fav,total)+"\\). Multiplie par le nombre d'essais. \\[ \\begin{aligned} \\text{nombre prévu} &= "+FR(fav,total)+" \\times "+trials+" \\\\ &= "+fmtD(expected)+" \\end{aligned} \\] Le nombre prévu est <b>"+fmtD(expected)+"</b>.",{mode:"expected",fam:fam});
 },["Le nombre prévu est la probabilité théorique fois le nombre d'essais.","Commence par écrire la probabilité théorique sous forme de fraction."]);
-E("u7-zero-one",7,["12.2","12.3"],3,"var",varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. Each variant is settled by one recalled definition matched to canonical examples (all four spinner sections yellow; no green marbles in the bag; a coin toss and a die roll do not affect each other): TIMSS knowing, recognition of standard relationships. Level 1 boundary.
+// LEVELBASIS: u7-zero-one=match the probability 0, probability 1 and independence definitions to examples (12.2, 12.3)
+E("u7-zero-one",7,["12.2","12.3"],1,"var",varset([
   function(){return mcq("Un sac contient seulement des billes rouges et bleues. Quel évènement a une probabilité de 0 ?",
     {t:"Piger une bille verte",fb:"Oui : il n'y a aucune bille verte, donc l'évènement est impossible."},
     [{t:"Piger une bille rouge",fb:"Des billes rouges sont dans le sac, donc cette probabilité est supérieure à 0."},{t:"Piger une bille bleue",fb:"Des billes bleues sont dans le sac, donc cette probabilité est supérieure à 0."},{t:"Piger une bille",fb:"Chaque pige donne une bille, donc cette probabilité est 1, pas 0."}],
@@ -4922,7 +4982,9 @@ E("u8-grid-scale",8,["10.6","10.9"],1,"gen",function(){
   return q;
 },["Quand les axes utilisent une échelle, multiplie les pas de grille par la valeur de chaque pas.","Commence par compter les pas à partir de l'origine, puis applique l'échelle."]);
 
-E("u8-bisector-cr",8,["10.15","10.16"],3,"gen",function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two taught property applications: equidistance from the bisector (French mode census over 60 deals: path 19 and perimeter 18) and halve-then-supplement (23). Indicator-wording ceiling.
+// LEVELBASIS: u8-bisector-cr=apply the perpendicular bisector equidistance property or halve then supplement (10.15, 10.16)
+E("u8-bisector-cr",8,["10.15","10.16"],2,"gen",function(){
   var mode=pick(["perimeter","supp","path"]);
   if(mode==="supp"){var T=ri(15,80)*2;var half=T/2;var ans=180-half;
     var q=numq("Un angle de "+T+" degrés est partagé par sa bissectrice. Un des deux angles égaux se trouve sur une droite avec un angle marqué x. Trouve x, en degrés.",
@@ -4940,7 +5002,9 @@ E("u8-bisector-cr",8,["10.15","10.16"],3,"gen",function(){
     "P se trouve sur la médiatrice, donc P est à la même distance de B que de A : PB vaut "+d+" m. \\[ \\begin{aligned} \\text{sentier} &= "+d+" + "+d+" \\\\ &= "+(2*d)+" \\end{aligned} \\] Le sentier est <b>"+(2*d)+" m</b>.",{mode:mode}); q.figure=figEqui(null,d+" m"); return q;
 },["Les points d'une médiatrice sont à égale distance des extrémités du segment; une bissectrice coupe un angle en deux.","Commence par écrire ce que la bissectrice ou la médiatrice garantit avant de calculer."]);
 
-E("u8-transform-cr",8,["10.20","10.12"],3,"gen",function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two named transformations applied in sequence: the taught coordinate rules chained. Indicator-wording ceiling.
+// LEVELBASIS: u8-transform-cr=apply two transformations in sequence to a point (10.20, 10.12)
+E("u8-transform-cr",8,["10.20","10.12"],2,"gen",function(){
   var x=pick([-5,-4,-3,-2,-1,1,2,3,4,5]);var y=pick([-5,-4,-3,-2,-1,1,2,3,4,5]);
   var dx=pick([-4,-3,-2,-1,1,2,3,4]);var dy=pick([-4,-3,-2,-1,1,2,3,4]);
   var order=pick(["reflectFirst","translateFirst"]);var overX=Math.random()<0.5;var axis=overX?"axe des x":"axe des y";
@@ -4956,7 +5020,9 @@ E("u8-transform-cr",8,["10.20","10.12"],3,"gen",function(){
     "Applique les transformations dans l'ordre. \\[ \\begin{aligned} \\text{départ} &= "+u8pair(x,y)+" \\\\ \\text{après l'étape 1} &= "+u8pair(step1[0],step1[1])+" \\\\ \\text{image finale} &= "+u8pair(step2[0],step2[1])+" \\end{aligned} \\] La coordonnée "+(askX?"x":"y")+" du point image est <b>"+ans+"</b>.",{mode:order}); q.figure=figWideGrid([{x:x,y:y,label:"P"}],null,null); return q;
 },["Fais les transformations une à la fois, dans l'ordre donné, en mettant à jour le point après chaque étape.","Commence par appliquer la première transformation au point de départ."]);
 
-E("u8-transform-image",8,["10.11","10.12"],3,"gen",function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. The stem names the single transformation, and one application of its coordinate rule to one vertex read from the figure finishes the question: the one-application disposition of Mathematics 9's u4-area-monomial. Level 1 boundary.
+// LEVELBASIS: u8-transform-image=apply one named transformation to one vertex (10.11, 10.12)
+E("u8-transform-image",8,["10.11","10.12"],1,"gen",function(){
   var base=[[ri(-5,-3),ri(-3,0)],[ri(0,2),ri(-3,0)],[ri(-2,0),ri(2,4)]];
   var labels=["A","B","C"];var type=pick(["translate","reflectX","reflectY"]);
   var dx=pick([-3,-2,2,3]);var dy=pick([-3,-2,2,3]);
@@ -4979,7 +5045,9 @@ E("u8-transform-image",8,["10.11","10.12"],3,"gen",function(){
   return q;
 },["Applique la transformation au sommet nommé exactement comme elle est donnée.","Commence par écrire les coordonnées du sommet nommé à partir du diagramme."]);
 
-E("u8-design-shape",8,["10.17","10.18"],3,"var",varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Coordinate completion and recognition modes (the varset's five modes, all shared with the English entry: complete a rectangle or square corner, mirror a point, identify the plotted shape, choose the vertex list for a named quadrant); each mode is a taught coordinate routine or a recognition, and none assembles an untaught path. Level 2 boundary.
+// LEVELBASIS: u8-design-shape=complete or identify a shape or symmetric design on the grid (10.17, 10.18)
+E("u8-design-shape",8,["10.17","10.18"],2,"var",varset([
   function(){var q=mcq("Un motif utilise les points (1, 1), (5, 1) et (5, 4) comme trois coins d'un rectangle, dans l'ordre. Quel point complète le rectangle ?",
     {t:"(1, 4)",fb:"Oui : il a le même x que le premier point et le même y que le troisième, ce qui ferme le rectangle."},
     [{t:"(5, 5)",fb:"Ce point prolonge le côté droit au-delà du haut; le quatrième coin doit s'aligner verticalement avec (1, 1)."},{t:"(1, 0)",fb:"Ce point se trouve sous le premier coin; le quatrième coin doit correspondre à la hauteur du haut, 4."},{t:"(4, 4)",fb:"Le quatrième coin doit avoir la même coordonnée x que le premier point, 1, pour fermer le côté gauche."}],
@@ -5002,7 +5070,9 @@ E("u8-design-shape",8,["10.17","10.18"],3,"var",varset([
     "Le côté du bas mesure 3 unités de (2, 1) à (5, 1), donc le quatrième coin se trouve à 3 unités au-dessus de (2, 1). La réponse est <b>(2, 4)</b>.",{mode:"square"}); q.figure=figWideGrid([{x:2,y:1},{x:5,y:1},{x:5,y:4}],null,[[2,1,5,1],[5,1,5,4]]); return q;}
 ]),["Utilise les patrons de coordonnées de la figure : des valeurs de x ou de y partagées pour les rectangles, des pas de côté égaux pour les carrés.","Commence par esquisser les points donnés et par chercher le patron du coin manquant."]);
 
-E("u8-construct-verify",8,["10.13","10.14","10.15"],3,"var",varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key in each variant is the taught verification or the taught reason the construction works, recognized among distractors that fail on their face. Recognition test.
+// LEVELBASIS: u8-construct-verify=verify a construction or explain why it works (10.13, 10.14, 10.15)
+E("u8-construct-verify",8,["10.13","10.14","10.15"],2,"var",varset([
   function(){var q=mcq("Un élève construit la médiatrice d'un segment avec des arcs de compas. Quelle vérification confirme la construction ?",
     {t:"Mesure du point de croisement à chaque extrémité; les distances sont égales, et l'angle de croisement est de 90 degrés",fb:"Oui : des moitiés égales plus un angle droit sont les deux propriétés qui la définissent."},
     [{t:"Mesure tout le segment; il correspond à l'ouverture du compas utilisée pour les deux arcs tracés à partir des extrémités",fb:"L'ouverture du compas est un outil de construction, pas une propriété de la médiatrice."},{t:"Vérifie que la médiatrice est plus longue que le segment, des deux côtés du segment qu'elle croise dans le diagramme",fb:"La longueur de la droite médiatrice ne fait pas partie de sa définition."},{t:"Vérifie que la médiatrice passe par une extrémité du segment qu'elle partage en deux parties égales",fb:"Une médiatrice passe par le milieu, pas par une extrémité."}],
@@ -5323,4 +5393,4 @@ window.__BANK_BIMODAL={"u1-carroll-cell":"a","u1-describe-graph":"b","u1-divisib
    the entry's level under the adopted criteria card, shown in
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
-window.__BANK_LEVELBASIS={};
+window.__BANK_LEVELBASIS={"u1-environment-pattern":"build or evaluate a pattern relation from three counts (7.4)","u1-far-term-cr":"build a pattern relation and evaluate a far term (7.1, 7.7)","u1-graph-conclusion":"extend a graphed pattern beyond the plotted points (7.11, 7.10)","u1-pattern-equation":"set a given pattern relation equal to a known total (7.2)","u1-solve-812-cr":"model a total with an equation and solve it (8.12, 7.2)","u2-error-spot":"compute one integer addition or subtraction correctly (6.25, 6.27)","u2-missing-addend-cr":"find a missing addend using the opposite (6.25, 6.24)","u2-problem-cr":"apply a chain of integer gains and losses in order (6.29)","u3-cr-order-ops":"evaluate a decimal expression using order of operations (6.10)","u3-cr-percent":"apply a discount then tax in sequence (6.11, 6.12)","u3-order-ops-dec":"evaluate a decimal expression using order of operations (6.10)","u3-repeating-to-fraction":"convert a repeating decimal to a fraction in lowest terms (3.13)","u3-tax-total":"add a percent tax to a price (6.12)","u3-tech-multdiv":"perform one multiplication or division with technology (6.9)","u4-circle-context":"apply circumference with a second taught step (9.10)","u4-cr-area-circle":"determine the area of a circle from its radius or diameter (9.9, 9.3)","u4-cr-composite":"add the areas of a rectangle and a semicircle (9.3, 9.10)","u4-graph-create":"compute a circle graph sector angle from a share of the total (11.3, 9.13)","u5-mixed-multistep":"chain two mixed-number operations (6.23, 6.21)","u5-reasonable":"add or subtract fractions with unlike denominators (6.23, 6.22)","u5-sub-mixed-borrow":"subtract mixed numbers with regrouping (6.21, 6.20)","u5-three-fractions":"combine three fractions over a common denominator (6.23, 6.17, 6.22)","u6-model-solve-cr":"model a fee-plus-per-unit problem with a linear equation and solve it (8.12, 8.15)","u6-solve-challenge-cr":"solve a two-step equation showing balanced steps (8.2, 8.14)","u6-two-step-context":"solve a two-step equation in a context (8.15, 8.12)","u6-verify-error":"solve an equation whose shown work or verification is flawed (8.16, 8.10)","u7-central-problem-cr":"find a missing score, a combined mean, or a mean after removing an outlier (11.9, 11.11)","u7-expected-count-cr":"predict an expected count from theoretical probability (12.6, 12.7)","u7-outlier-judge":"judge whether an outlier is kept, excluded or reported with the median (11.10, 11.12, 11.13)","u7-zero-one":"match the probability 0, probability 1 and independence definitions to examples (12.2, 12.3)","u8-bisector-cr":"apply the perpendicular bisector equidistance property or halve then supplement (10.15, 10.16)","u8-construct-verify":"verify a construction or explain why it works (10.13, 10.14, 10.15)","u8-design-shape":"complete or identify a shape or symmetric design on the grid (10.17, 10.18)","u8-transform-cr":"apply two transformations in sequence to a point (10.20, 10.12)","u8-transform-image":"apply one named transformation to one vertex (10.11, 10.12)"};
