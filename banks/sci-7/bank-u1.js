@@ -502,7 +502,9 @@ E("s7-u1-energy-transfer", 1, ["SC7.1.5"], 2, "var", varset([
   }
 ]), ["Follow one mouthful of food: living costs energy at every step.", "If most energy passed on, the numbers at each link would be about equal. They are not."]);
 
-E("s7-u1-cr-energy-flow", 1, ["SC7.1.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer is the canonical energy loss account produced in the three parts the stem names (source, entry by photosynthesis, loss at each link). Recognition test.
+// LEVELBASIS: s7-u1-cr-energy-flow=produce the taught energy flow and loss account for a named food chain (SC7.1.5)
+E("s7-u1-cr-energy-flow", 1, ["SC7.1.5"], 2, "var", varset([
   function () {
     return textq("Trace the energy in this food chain from its source to the top consumer: grass -> grasshopper -> frog -> heron. In your answer, name the original source of the energy, describe how it enters the chain, and explain why the heron ends up with only a small part of the energy the grass captured.",
       ["The Sun is the source; grass captures it by photosynthesis and stores it as food; each eater uses most of the energy it takes in for life processes and loses much as heat, so only a small part is stored in body tissue and passed on, link by link, leaving little for the heron"],
@@ -545,7 +547,9 @@ E("s7-u1-web-readoff", 1, ["SC7.1.6"], 2, "var", varset([
   }
 ]), ["Arrows point at the eater. Find the arrows that end at the animal in the question.", "To find shared prey, list what each predator's incoming arrows come from and compare the lists."]);
 
-E("s7-u1-web-removal", 1, ["SC7.1.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is read off the web's arrows: the hare's predators, or the frog's remaining food, are the taught direct-link reading of a food web applied to the figure. Level 2 boundary.
+// LEVELBASIS: s7-u1-web-removal=trace direct feeding links in a food web figure (SC7.1.6)
+E("s7-u1-web-removal", 1, ["SC7.1.6"], 2, "var", varset([
   function () {
     var q = mcq("Use the pond food web diagram. If every minnow in the pond were removed, the frog population would most likely",
       "decrease, because the frogs lose one of their two food sources",
@@ -568,7 +572,9 @@ E("s7-u1-web-removal", 1, ["SC7.1.6"], 3, "var", varset([
   }
 ]), ["Find the removed organism's arrows: who eats it, and what else do those eaters eat?", "The first effects travel one arrow away from the change. Start there."]);
 
-E("s7-u1-cr-web-change", 1, ["SC7.1.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two effects traced through the web's arrows: the taught web-tracing routine applied to a stated change, and any two correctly traced effects earn the marks. Level 2 boundary.
+// LEVELBASIS: s7-u1-cr-web-change=trace a population change through a food web (SC7.1.6)
+E("s7-u1-cr-web-change", 1, ["SC7.1.6"], 2, "var", varset([
   function () {
     var q = textq("Use the meadow food web diagram. A farmer sprays the meadow and the grasshopper population falls sharply. Explain the effect of this change on TWO other populations in the web, giving the reason for each effect.",
       ["Effects traced through arrows, for example: frogs decrease because grasshoppers are their food in the web; mice decrease or are pressured because they also eat grasshoppers and now compete for less; snakes decrease later because frogs and mice (their food) decline; hawks may decline as mice and snakes decline"],
@@ -771,7 +777,9 @@ E("s7-u1-web-chains", 1, ["SC7.2.2"], 2, "var", varset([
   }
 ]), ["Test a chain one arrow at a time; a chain fails if any single link is missing.", "Every arrow in your chain must exist in the diagram, pointing the same way."]);
 
-E("s7-u1-web-predict", 1, ["SC7.2.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key identifies the population whose only incoming arrow comes from the removed species, or the prey released by a removed predator: the taught direct-link reading of the web. Level 2 boundary.
+// LEVELBASIS: s7-u1-web-predict=identify the population directly affected in a food web (SC7.2.2)
+E("s7-u1-web-predict", 1, ["SC7.2.2"], 2, "var", varset([
   function () {
     var q = mcq("Use the meadow food web diagram. If all the clover in the meadow died in a drought, which population would be affected first and most directly?",
       "The bees, because clover is their only food source in the web",
@@ -794,7 +802,9 @@ E("s7-u1-web-predict", 1, ["SC7.2.2"], 3, "var", varset([
   }
 ]), ["A population with only one incoming arrow has no backup food source.", "Predict one arrow at a time: food lost, eater down; predator lost, prey up."]);
 
-E("s7-u1-cr-web-interpret", 1, ["SC7.2.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two parts are recall (the producers, the arrow meaning) and the third traces one effect through the arrows, the taught web routine. Recognition test.
+// LEVELBASIS: s7-u1-cr-web-interpret=read a food web: producers, arrow meaning, one traced effect (SC7.2.2)
+E("s7-u1-cr-web-interpret", 1, ["SC7.2.2"], 2, "var", varset([
   function () {
     var q = textq("Use the forest food web diagram. (a) Name the two producers in the web. (b) Explain what the arrows in a food web show. (c) A spruce budworm outbreak kills most of the balsam fir. State ONE effect this could have on the web and explain it using the arrows.",
       ["(a) Grass and balsam fir. (b) Arrows show the flow of energy: they point from the organism that is eaten to the organism that eats it. (c) Effects traced by arrows, for example: moose lose one of their two foods and may decline or depend wholly on grass; squirrels lose their only food in the web and decline; martens and owls then lose the squirrels"],
@@ -882,6 +892,8 @@ E("s7-u1-harvest-effects", 1, ["SC7.2.4"], 1, "var", varset([
   }
 ]), ["Think about what bare ground does in the rain, and what races the seedlings to grow.", "Replanting is about securing the next stand early, not about finishing the job."]);
 
+// Level 3 audit Nov 30, 2026: Held at Level 3. Either plan earns full marks when defended with a genuine environmental advantage and an honestly addressed disadvantage of the chosen plan; the considerations are weighed from this valley's salmon stream and jobs, not recalled, and the verdict is the student's own. Judgement test.
+// LEVELBASIS: s7-u1-cr-harvest-decision=weigh two harvest plans on environmental and employment considerations into a defended decision (SC7.2.4)
 E("s7-u1-cr-harvest-decision", 1, ["SC7.2.4"], 3, "var", varset([
   function () {
     return textq("A company proposes to harvest a spruce valley in central Newfoundland. The valley has a salmon stream running through it, and the town nearby depends on the woods work for jobs. The company offers two plans: clearcut the whole valley in one season, or selective harvest over ten years, taking about a third of the trees. Choose ONE plan and defend it as the better decision. Your defence must use at least one environmental advantage and address at least one disadvantage of your chosen plan.",
@@ -930,7 +942,9 @@ E("s7-u1-boreal-effects", 1, ["SC7.2.5"], 2, "var", varset([
   }
 ]), ["Both items describe copying a natural pattern. Name the pattern, then the effect follows.", "Ask: what does the natural version of this (fire patches, streamside forest) do for the ecosystem?"]);
 
-E("s7-u1-cr-boreal-example", 1, ["SC7.2.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The example the rubric credits is the unit's taught one (fire renewal leading to patch harvesting, or reseeding leading to seed trees) produced with its positive effect. Recognition test.
+// LEVELBASIS: s7-u1-cr-boreal-example=produce the taught boreal ecology to harvesting practice example (SC7.2.5)
+E("s7-u1-cr-boreal-example", 1, ["SC7.2.5"], 2, "var", varset([
   function () {
     return textq("Provide ONE example of how our understanding of boreal forest ecology has influenced a harvesting practice, and identify the positive effect of that practice. Your answer must connect the ecology (what we learned about how this forest works) to the practice it produced.",
       ["Any well-connected example, for example: learning that fire renews the boreal forest in patches led to patch harvesting that mimics fire, whose positive effect is a lasting mix of forest ages and habitats; or learning that black spruce reseeds after disturbance led to leaving seed trees or relying on natural seeding on suitable sites"],
@@ -1008,6 +1022,8 @@ E("s7-u1-habitat-tradeoffs", 1, ["SC7.2.7"], 2, "var", varset([
   }
 ]), ["A trade-off item always has one option with a real gain AND a real loss. Find it.", "Cross out any option that pretends one side of the decision is cost-free."]);
 
+// Level 3 audit Nov 30, 2026: Held at Level 3. The course of action is the student's own (refuse this beach, or a setback campground with a nesting-season closure), the habitat reason must be tied to this bird and this site, and one genuine cost of the plan must be faced; no canonical action is keyed. Judgement test. The nearer of this unit's two Holds.
+// LEVELBASIS: s7-u1-cr-habitat-defence=defend a habitat protection course of action with its cost faced (SC7.2.7)
 E("s7-u1-cr-habitat-defence", 1, ["SC7.2.7"], 3, "var", varset([
   function () {
     return textq("A rare shorebird nests each summer on one gravel beach in your region, the only nesting site it has locally. A developer proposes a campground on that beach, which would bring jobs and visitors to the town. Defend a course of action to protect the bird's habitat. Your defence must state your course of action clearly, give the reason it protects the habitat, and deal honestly with one thing your plan gives up or costs.",
@@ -1175,7 +1191,9 @@ E("s7-u1-record-format", 1, ["SC7.3.3"], 2, "var", varset([
   }
 ]), ["Recording is for comparing later. Ask whether the format keeps every spot's data side by side.", "Same rows, same columns, same words: that is what makes field records usable."]);
 
-E("s7-u1-record-plan", 1, ["SC7.3.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught fair-comparison condition (same hour, same instruments and scales, same table) recognized among plans that break it. Recognition test.
+// LEVELBASIS: s7-u1-record-plan=recognize the conditions that make field records comparable (SC7.3.3)
+E("s7-u1-record-plan", 1, ["SC7.3.3"], 2, "var", varset([
   function () {
     return mcq("A team plans to record the schoolyard at four spots. Which plan produces records that can actually be compared?",
       "Visit all four spots within the same hour, use the same instruments and scales at each, and record in the same table",
@@ -1239,7 +1257,9 @@ E("s7-u1-evaluate-criteria", 1, ["SC7.3.6"], 2, "var", varset([
   }
 ]), ["Process means how the work was done, not what the work produced.", "Evidence about a process has to come from during the work, not from the final product."]);
 
-E("s7-u1-evaluate-next-step", 1, ["SC7.3.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught process-evaluation principle (spread the doing to spread the understanding) recognized among steps that leave the problem in place. Recognition test.
+// LEVELBASIS: s7-u1-evaluate-next-step=recognize the process fix that spreads skills across a team (SC7.3.6)
+E("s7-u1-evaluate-next-step", 1, ["SC7.3.6"], 2, "var", varset([
   function () {
     return mcq("During a survey, one member of a four-person team did all the measuring while the others watched, and the team later could not explain how its own data was collected. Which next step best addresses the problem the team identified in its process?",
       "Rotate the jobs at each new spot, so every member measures, records and checks in turn",
@@ -1322,7 +1342,9 @@ E("s7-u1-design-controls", 1, ["SC7.3.8"], 2, "var", varset([
   }
 ]), ["Only one thing may differ between the groups: the variable being tested.", "List everything that touches the plants, then protect all of it except one."]);
 
-E("s7-u1-design-flaw", 1, ["SC7.3.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The flaw is the unit's single canonical confound (light and water both change at once), which must be spotted rather than read off, but it is the standard caution of the paired design items. Recognition test.
+// LEVELBASIS: s7-u1-design-flaw=spot the two-variables-at-once confound in a described design (SC7.3.8)
+E("s7-u1-design-flaw", 1, ["SC7.3.8"], 2, "var", varset([
   function () {
     return mcq("A student tests whether seedlings grow better in sunlight or shade. She puts one tray on a sunny windowsill and one tray in a dark cupboard, and waters the windowsill tray every day but the cupboard tray only once a week. The flaw in this design is that",
       "two variables change at once, so any difference in growth cannot be blamed on light alone",
@@ -1333,7 +1355,9 @@ E("s7-u1-design-flaw", 1, ["SC7.3.8"], 3, "var", varset([
   }
 ]), ["Compare the two groups item by item and count how many things differ.", "If the count is more than one, the experiment cannot point at a cause."]);
 
-E("s7-u1-cr-design-experiment", 1, ["SC7.3.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem names every element the design must state (hypothesis, independent and dependent variables, at least two controls, set-up); what remains is assembly of the taught investigation frame. Negative test.
+// LEVELBASIS: s7-u1-cr-design-experiment=assemble a design from the elements the stem names (SC7.3.8)
+E("s7-u1-cr-design-experiment", 1, ["SC7.3.8"], 2, "var", varset([
   function () {
     return textq("Design an experiment to answer this question: does the amount of salt in the soil affect whether bean seeds germinate? In your design, state a hypothesis, name the independent variable, the dependent variable and at least two variables you would control, and describe briefly how you would set the experiment up. (This entry is for practice and teacher-picked sets; it is not drawn by the unit test convention.)",
       ["A complete design: hypothesis linking salt to germination; independent variable the amount of salt; dependent variable the number or percentage of seeds germinating; controls such as same seed type and number, same soil, water, temperature and time; a set-up with several salt amounts plus a no-salt group, counted after a fixed time"],
@@ -1365,7 +1389,9 @@ E("s7-u1-table-read", 1, ["SC7.3.9"], 2, "var", varset([
   }
 ]), ["Read the numbers in order and describe the direction of the pattern before choosing.", "An effect can be strong even when the outcome never reaches zero."]);
 
-E("s7-u1-graph-interpret", 1, ["SC7.3.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught competition explanation for slowing growth recognized among absolutist alternatives, applied to the graph's flattening curve. Recognition test.
+// LEVELBASIS: s7-u1-graph-interpret=recognize the taught competition explanation of a growth curve (SC7.3.9)
+E("s7-u1-graph-interpret", 1, ["SC7.3.9"], 2, "var", varset([
   function () {
     var q = mcq("The graph shows the average height of spruce trees growing back on a clearcut site over ten years. Which statement best explains why the growth slows in the later years shown?",
       "As the trees grow larger and closer together, they compete more for light, water and nutrients, so each tree grows more slowly",
@@ -1378,7 +1404,9 @@ E("s7-u1-graph-interpret", 1, ["SC7.3.9"], 3, "var", varset([
   }
 ]), ["Look at the shape first: steep early, flattening later. Then ask what changes as a stand fills in.", "The resource supply stays roughly the same while the demand on it grows. That is competition."]);
 
-E("s7-u1-cr-data-display", 1, ["SC7.3.9", "SC7.1.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Part (a) reads the pattern off the graph and part (b) produces the canonical succession and competition account for it, both cued. Recognition test.
+// LEVELBASIS: s7-u1-cr-data-display=describe a regrowth graph and produce the taught succession account (SC7.3.9, SC7.1.8)
+E("s7-u1-cr-data-display", 1, ["SC7.3.9", "SC7.1.8"], 2, "var", varset([
   function () {
     var q = textq("The graph shows the average height of spruce trees on a replanted site over ten years after harvesting. (a) Describe the pattern the graph shows. (b) Explain what this pattern tells you about how the site is changing as an ecosystem.",
       ["(a) Growth is fast in the first years and slows steadily, with the stand still growing but by smaller amounts each year. (b) The site is passing through succession: the young stand is closing in, competition is increasing, and the ecosystem is moving from open ground toward a young forest"],
@@ -1409,7 +1437,9 @@ E("s7-u1-position-support", 1, ["SC7.3.10"], 2, "var", varset([
   }
 ]), ["A supporting finding must be evidence for the claim, not just a fact about the topic.", "Ask of each finding: if this is true, does the position become more believable?"]);
 
-E("s7-u1-cr-defend-position", 1, ["SC7.3.10"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The position is given in the stem, so no verdict is the student's to reach; the work is selecting the two findings that support it (sediment tripled, young salmon halved) and deploying them accurately, the taught evidence-use routine. Level 2 boundary. Near call recorded in the audit table.
+// LEVELBASIS: s7-u1-cr-defend-position=defend a given position with two supplied findings (SC7.3.10)
+E("s7-u1-cr-defend-position", 1, ["SC7.3.10"], 2, "var", varset([
   function () {
     return textq("Findings from a study of a harvested valley: (1) the stream below the clearcut carried three times as much sediment in the spring after cutting as in the spring before; (2) the number of young salmon in the stream fell by half over the same period; (3) the replanted part of the valley has seedlings growing well after two years; (4) the cutting provided forty jobs for one season. Defend this position: \"Future harvests in this valley should leave an uncut buffer strip along the stream.\" Use at least TWO of the findings in your defence.",
       ["A defence built on findings 1 and 2 (sediment tripled, young salmon halved when no buffer was left), concluding that a buffer addresses exactly that harm; finding 4 may be acknowledged, and finding 3 used to show replanting works but does not protect the stream during the bare-ground period"],
@@ -1441,7 +1471,9 @@ E("s7-u1-flowchart-complete", 1, ["SC7.3.11"], 2, "var", varset([
   }
 ]), ["Put all four panels in order first; then read off which one the chart is missing.", "The chart gives you the first, second and last stages. Only one panel is left."]);
 
-E("s7-u1-succession-predict", 1, ["SC7.3.11"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The next stage is the taught succession sequence applied to the panel the site matches today. Level 2 boundary.
+// LEVELBASIS: s7-u1-succession-predict=apply the taught succession sequence to predict the next stage (SC7.3.11)
+E("s7-u1-succession-predict", 1, ["SC7.3.11"], 2, "var", varset([
   function () {
     var q = mcq("The panels show succession on bare rock in mixed order. A site today looks like panel B. If the site is left undisturbed, which description best predicts its next stage?",
       "Shrubs spread and young trees grow up through them, shading out many of the grasses and mosses",
@@ -1676,7 +1708,9 @@ E("s7-u1-cr-marsh-change", 1, ["SC7.1.2"], 2, "var", varset([
    1 (3 marks, Level 3); s7-u1-cr-succession-evidence closes Unit 1 Test
    3 (3 marks, Level 2). SME-flagged for the
    specialist pass. */
-E("s7-u1-cr-effect-chain", 1, ["SC7.1.1", "SC7.1.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The three-part chain (name the abiotic change, predict an effect with a justification, add a knock-on effect) is the taught frame for these indicators, each part is cued in the stem, and any plausible justified link earns its mark; the scenarios rotate through the same frame. Level 2 boundary. Near call recorded in the audit table.
+// LEVELBASIS: s7-u1-cr-effect-chain=run the taught abiotic change effects chain on a described scenario (SC7.1.1, SC7.1.2)
+E("s7-u1-cr-effect-chain", 1, ["SC7.1.1", "SC7.1.2"], 2, "var", varset([
   function () {
     return textq("A beaver pond sits behind a dam on a small stream. To build a road, workers drain the pond and remove the dam, so the stream runs in a narrow channel again and the pond bed dries out. (a) Name the abiotic change that starts the chain of effects. (1) (b) Predict one effect on an organism or population that lived in the pond, and justify your prediction. (1) (c) Describe a further knock-on effect on another organism. (1) (3 marks)",
       ["Abiotic change: the standing water is removed and the pond bed dries (water amount falls). Pond organisms such as frogs or pondweed lose their habitat and decline. A knock-on effect follows for a predator or dependent organism, such as herons losing a food source."],
@@ -1828,7 +1862,9 @@ E("s7-u1-succession-kind", 1, ["SC7.1.8"], 2, "var", varset([
   }
 ]), ["Ask one question first: was soil present on the site when the change began?", "No soil at the start means primary; soil remaining after a disturbance means secondary."]);
 
-E("s7-u1-succession-claim", 1, ["SC7.1.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The conclusion follows from reading the evidence record against the taught succession account; the distractors contradict the record on their face. Error framing adds nothing: the evidence settles the claim directly. Recognition test.
+// LEVELBASIS: s7-u1-succession-claim=judge a succession claim against a described evidence record (SC7.1.8)
+E("s7-u1-succession-claim", 1, ["SC7.1.8"], 2, "var", varset([
   function () {
     return mcq("A student claims: succession always ends with the same mature forest, wherever it happens. A class compares two undisturbed sites after many decades. On a sheltered inland site a spruce forest stands. On a windy coastal headland nearby, only low shrubs and grasses grow, though the headland has been undisturbed just as long. Which conclusion is best supported?",
       "The claim is not supported, because the end community depends on local conditions such as wind exposure",
@@ -1863,7 +1899,9 @@ E("s7-u1-succession-claim", 1, ["SC7.1.8"], 3, "var", varset([
   }
 ]), ["Compare the claim word by word with what the evidence actually shows.", "A conclusion can carry the right verdict but the wrong reason; check both parts."]);
 
-E("s7-u1-succession-data", 1, ["SC7.1.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Three data pairs or counts are read for their trend and matched to the taught succession account. Level 2 boundary.
+// LEVELBASIS: s7-u1-succession-data=read a data trend and match it to the taught succession account (SC7.1.8)
+E("s7-u1-succession-data", 1, ["SC7.1.8"], 2, "var", varset([
   function () {
     return mcq("Students survey the same rocky site in three different years. Ground cover: in 2005, lichens and mosses 60 percent, grasses 30 percent, shrubs 10 percent, trees 0 percent. In 2015, lichens and mosses 20 percent, grasses 45 percent, shrubs 30 percent, trees 5 percent. In 2025, lichens and mosses 5 percent, grasses 25 percent, shrubs 40 percent, trees 30 percent. Which conclusion do the data support?",
       "Succession is advancing: later stages are growing while the pioneer cover shrinks over time",

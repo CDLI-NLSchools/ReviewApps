@@ -247,7 +247,9 @@ E("s7-u3-combination", 3, ["SC7.7.2"], 2, "var", varset([
   }
 ]), ["Look for two behaviours in one mixture: a dissolved part and a visible part.", "Combinations are real; the two classes are the ends of a continuum."]);
 
-E("s7-u3-cr-classify", 3, ["SC7.7.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The classification follows from the taught homogeneous and heterogeneous criteria applied to the four lab observations, any two of which justify it. Level 2 boundary.
+// LEVELBASIS: s7-u3-cr-classify=classify a mixture from lab observations against the taught criteria (SC7.7.2)
+E("s7-u3-cr-classify", 3, ["SC7.7.2"], 2, "var", varset([
   function () {
     return textq("In a Core Lab activity, a group examined an unknown drink four ways. Their record: unaided eye, looks uniform; hand lens, tiny specks visible; microscope, particles of different sizes visible; flashlight, the beam scatters as it crosses the drink. Classify the drink as homogeneous or heterogeneous, and justify your classification with two of the observations. (3 marks)",
       ["heterogeneous", "particles visible under lens or microscope", "light scatters"],
@@ -305,7 +307,9 @@ E("s7-u3-solution-states", 3, ["SC7.7.3"], 2, "var", varset([
   }
 ]), ["Work through the four examples one state pair at a time.", "Brass is the giveaway: a solution can be solid."]);
 
-E("s7-u3-cr-dissolving", 3, ["SC7.7.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The particle account of dissolving, the solute and solvent names, and sand's insolubility are the canonical content in three cued parts. Recognition test.
+// LEVELBASIS: s7-u3-cr-dissolving=produce the taught particle account of dissolving (SC7.7.3)
+E("s7-u3-cr-dissolving", 3, ["SC7.7.3"], 2, "var", varset([
   function () {
     return textq("A student stirs drink crystals into water and the colour spreads evenly through the whole glass. (a) Explain what is happening at the particle level. (b) Name the solute and the solvent. (c) The student then stirs sand into a second glass and it settles at the bottom. Explain why the sand behaves differently. (3 marks)",
       ["particles spread evenly among water particles", "drink crystals solute, water solvent", "sand is insoluble"],
@@ -373,7 +377,9 @@ E("s7-u3-conc-change", 3, ["SC7.7.4"], 2, "var", varset([
   }
 ]), ["Concentration changes by adding solute or by changing the solvent amount.", "Removing solvent concentrates; adding solvent dilutes."]);
 
-E("s7-u3-cr-concentration", 3, ["SC7.7.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The comparison runs the unit's taught common-volume method; the total-amount trap is the standard one that method exists to defeat. Level 2 boundary.
+// LEVELBASIS: s7-u3-cr-concentration=compare concentrations at a common volume (SC7.7.4)
+E("s7-u3-cr-concentration", 3, ["SC7.7.4"], 2, "var", varset([
   function () {
     return textq("Two sports drinks are mixed. Drink A uses 30 g of powder in 200 mL of water. Drink B uses 20 g of powder in 100 mL of water. Which drink is more concentrated? Prove your answer by comparing the two at a common volume. (3 marks)",
       ["B is more concentrated", "per 100 mL: A is 15 g, B is 20 g", "common volume comparison"],
@@ -463,7 +469,9 @@ E("s7-u3-method-property", 3, ["SC7.7.6"], 2, "var", varset([
   }
 ]), ["A failed method usually means the property difference was not there.", "Filters catch size; magnets need magnetism; solutions need boiling point methods."]);
 
-E("s7-u3-cr-separate", 3, ["SC7.7.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Filtration is the taught method for a liquid carrying an undissolved solid, chosen and explained by the components' properties, with both components recovered. Level 2 boundary.
+// LEVELBASIS: s7-u3-cr-separate=choose and explain a separation method from component properties (SC7.7.6)
+E("s7-u3-cr-separate", 3, ["SC7.7.6"], 2, "var", varset([
   function () {
     return textq("A mixture of sawdust and water must be separated so that both the sawdust and the water are recovered clean. Describe the method you would use and explain, in terms of the components' properties, why it works. (3 marks)",
       ["filtration", "sawdust is an undissolved solid", "water passes through the filter"],
@@ -510,7 +518,9 @@ E("s7-u3-choose-technique", 3, ["SC7.7.7"], 2, "var", varset([
   }
 ]), ["Start from the property difference you actually have.", "Similar size and no magnetism rules out the quick methods; say so when it is so."]);
 
-E("s7-u3-cr-three-part", 3, ["SC7.7.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The sequence (filter out the sand, then evaporate the filtrate) is the canonical two-technique routine for this standard mixture, its workable order included. Level 2 boundary.
+// LEVELBASIS: s7-u3-cr-three-part=run the taught two-step separation sequence in order (SC7.7.7)
+E("s7-u3-cr-three-part", 3, ["SC7.7.7"], 2, "var", varset([
   function () {
     return textq("A jar holds a mixture of salt, sand and water. Describe, in order, the steps you would take to recover the salt and the sand separately, naming the technique used at each step. (3 marks)",
       ["filter out the sand", "evaporate the water from the filtrate", "salt remains"],
@@ -684,7 +694,9 @@ E("s7-u3-deicing-improve", 3, ["SC7.8.5"], 1, "var", varset([
   }
 ]), ["The improvement is when and how, not just how much.", "Before the bond forms beats after: anti-icing, pre-wetting, weather data."]);
 
-E("s7-u3-salt-science", 3, ["SC7.8.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem states the particle-count principle itself; the item applies it to the two named substances and checks the module's table. Level 2 boundary.
+// LEVELBASIS: s7-u3-salt-science=apply the stated particle-count principle to de-icing chemicals (SC7.8.5)
+E("s7-u3-salt-science", 3, ["SC7.8.5"], 2, "var", varset([
   function () {
     return mcq("Freezing point depression depends on the number of particles a substance dissolves into, not on the type of particle. Sodium chloride dissolves into 2 particles per unit; calcium chloride into 3. What does this predict, and does the module's table agree?",
       "Calcium chloride should lower water's freezing point more than sodium chloride, and it does: its practical limit is about -29 °C against salt's -9 °C",
@@ -718,6 +730,8 @@ E("s7-u3-salt-adv", 3, ["SC7.8.6"], 2, "var", varset([
   }
 ]), ["State each side at its strongest; that is what a fair decision needs.", "Cheap and proven against cumulative harm and smarter use."]);
 
+// Level 3 audit Nov 30, 2026: Held at Level 3. Either recommendation earns full marks when the environmental, social and economic considerations are accurately weighed, and a one-sided answer that ignores a whole category cannot earn full marks; the stem names the categories but hands over none of the considerations and neither side of the weighing. Judgement test.
+// LEVELBASIS: s7-u3-cr-salt-decision=weigh road salt's effects across three categories into a defended recommendation (SC7.8.6)
 E("s7-u3-cr-salt-decision", 3, ["SC7.8.6"], 3, "var", varset([
   function () {
     return textq("A town council must decide whether to keep road salt as its main de-icing chemical. Make a recommendation for the council and defend it, taking into account the environmental, social and economic advantages and disadvantages of road salt and its alternatives. (3 marks)",
@@ -777,7 +791,9 @@ E("s7-u3-delimit", 3, ["SC7.9.2"], 1, "var", varset([
   }
 ]), ["One question, one changed variable, one measurable outcome.", "Changing everything at once identifies nothing."]);
 
-E("s7-u3-delimit-plan", 3, ["SC7.9.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Both flaws (the plan measures dissolving time, not amount; stirring is left to vary) are the unit's standard pair judged against the delimited question the stem quotes. Recognition test. Near call recorded in the audit table.
+// LEVELBASIS: s7-u3-delimit-plan=judge a plan against its own delimited question (SC7.9.2)
+E("s7-u3-delimit-plan", 3, ["SC7.9.2"], 2, "var", varset([
   function () {
     return mcq("A group's question is: 'How does water temperature affect how much sugar dissolves?' Their plan measures the dissolving time for one spoonful of sugar at three temperatures, stirring each cup a different number of times 'to help it along.' What is wrong with the plan against its own question?",
       "The plan measures time, not amount, and lets stirring vary, so it cannot answer a question about how much dissolves",
@@ -820,7 +836,9 @@ E("s7-u3-interpolate", 3, ["SC7.9.3"], 2, "gen", function () {
   return q;
 }, ["Go up from the temperature to the right solute's line, then across.", "Between measured points is interpolation; use the line, not a nearby point."]);
 
-E("s7-u3-extrapolate", 3, ["SC7.9.3"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem names the move (extend the line of best fit) and the value is read off the extension: the taught extrapolation routine of the core lab. Level 2 boundary.
+// LEVELBASIS: s7-u3-extrapolate=extrapolate a solubility line of best fit and read the value (SC7.9.3)
+E("s7-u3-extrapolate", 3, ["SC7.9.3"], 2, "gen", function () {
   var series = [
     { name: "Substance K", color: "#b3541e", pts: [[0, 10], [20, 27], [40, 44], [60, 61], [80, 78]] },
     { name: "Substance S", color: "#2e6f8e", pts: [[0, 36], [20, 37], [40, 38], [60, 39], [80, 40]] }
@@ -838,7 +856,9 @@ E("s7-u3-extrapolate", 3, ["SC7.9.3"], 3, "gen", function () {
   return q;
 }, ["Extend the line past the last point, then read across.", "Beyond the data is extrapolation: a prediction, stated as an estimate."]);
 
-E("s7-u3-cr-best-fit", 3, ["SC7.9.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Trend, interpolation and extrapolation are the taught graph routine in three cued parts, the same disposition as Science 8's population graph item. Negative test.
+// LEVELBASIS: s7-u3-cr-best-fit=run the taught line of best fit routine in cued parts (SC7.9.3)
+E("s7-u3-cr-best-fit", 3, ["SC7.9.3"], 2, "var", varset([
   function () {
     var q = textq("The graph shows a class's solubility results for Substance K. (a) Describe the trend the line of best fit shows. (b) Use the line to estimate the solubility at 30 °C. (c) Predict the solubility at 90 °C and state what kind of estimate that is. (3 marks)",
       ["solubility increases with temperature", "about 36 g at 30", "about 87 g at 90, extrapolation"],
@@ -893,7 +913,9 @@ E("s7-u3-controls", 3, ["SC7.9.5"], 1, "var", varset([
   }
 ]), ["Only temperature changes; everything else that could matter is held.", "Volume, solute, spoon, stirring: the control list."]);
 
-E("s7-u3-controls-judge", 3, ["SC7.9.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The flaw is the unit's single canonical confound (the water volume differed between the runs) and the conclusion is the taught rerun-at-one-volume fix. Recognition test.
+// LEVELBASIS: s7-u3-controls-judge=spot the confounded volume in a reported solubility comparison (SC7.9.5)
+E("s7-u3-controls-judge", 3, ["SC7.9.5"], 2, "var", varset([
   function () {
     return mcq("A group reports: 'At 20 °C, 35 g dissolved in our beaker; at 60 °C, 52 g dissolved, so temperature increased the solubility.' Their notebook shows the 20 °C run used 100 mL of water and the 60 °C run used 150 mL. What should be concluded?",
       "Nothing yet: the larger volume at 60 °C would dissolve more solute on its own, so temperature and volume are confounded and the runs must be redone at one volume",
@@ -905,7 +927,9 @@ E("s7-u3-controls-judge", 3, ["SC7.9.5"], 3, "var", varset([
   }
 ]), ["Two variables changed; the conclusion can belong to either.", "Confounded data are redone, not averaged."]);
 
-E("s7-u3-cr-design-solubility", 3, ["SC7.9.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem names every element the design must state (hypothesis, variables changed, measured and controlled, procedure); what remains is assembly of the taught frame. Negative test.
+// LEVELBASIS: s7-u3-cr-design-solubility=assemble a solubility study design from the elements the stem names (SC7.9.5)
+E("s7-u3-cr-design-solubility", 3, ["SC7.9.5"], 2, "var", varset([
   function () {
     return textq("Design a study to answer this question: how does the temperature of water affect the amount of sugar that will dissolve in it? State your hypothesis, the variables you will change, measure and control, and the procedure you will follow. This design question is for practice and teacher-picked sets; it does not appear in composed unit tests. (4 marks)",
       ["hypothesis: more sugar dissolves as temperature increases", "same volume of water at each temperature", "measure mass dissolved until saturation", "controls: same sugar, same stirring"],
@@ -1091,7 +1115,9 @@ E("s7-u3-separation-plan", 3, ["SC7.7.6"], 2, "var", varset([
   };
 })), ["Match the tool to the property that differs: magnetism, particle size, dissolving, density.", "Dissolved solids cannot be filtered out; they need evaporation."]);
 
-E("s7-u3-separation-property", 3, ["SC7.7.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. One recalled property is matched to its canonical separation example (magnet and steel, sun pan, strainer, standing dressing); the stem names the ask and the distractors fail on their face. Level 1 boundary. Near call recorded in the audit table.
+// LEVELBASIS: s7-u3-separation-property=name the property a described separation exploits (SC7.7.6)
+E("s7-u3-separation-property", 3, ["SC7.7.6"], 1, "var", varset([
   { s: "separating the pulp from orange juice by pouring it through a strainer", key: "Particle size: the strainer's holes pass the juice but hold back the larger pulp pieces", d: ["Boiling point: the juice boils away completely before the pulp does while the mixture sits in the strainer", "Magnetism: the pulp is attracted to the metal of the strainer as it pours", "Solubility: the pulp dissolves in the juice and is left behind in solution"] },
   { s: "recovering drinking water from seawater aboard a ship by distillation", key: "Boiling point: the water evaporates and condenses while the dissolved salts stay behind", d: ["Particle size: the particles of salt in the seawater are too large to evaporate along with the water vapour", "Density: the salt floats on top of the vapour as the water boils away", "Magnetism: the salt is drawn out of the vapour by the cold condenser"] },
   { s: "separating the dyes in a felt-pen ink using a strip of wet filter paper", key: "How far each dye travels in the solvent: the dyes spread out along the paper at different rates", d: ["Particle size alone: the paper blocks the larger dye completely at the starting line and lets the smaller one pass", "Boiling point: each dye boils off the wet paper in turn as it warms up", "Density: the heaviest dye sinks off the bottom of the paper into the solvent"] },
@@ -1209,7 +1235,9 @@ E("s7-u3-cr-separation-plan", 3, ["SC7.7.6", "SC7.7.7"], 2, "var", varset([
 ]), ["Work through the mixture one component at a time, and keep the dissolved component for last.", "Every technique must be defended by a property: magnetism, particle size, density, or boiling point."]);
 /* ---------- Added November 21, 2026: test plan build (Rulings 9, 10, 11) ---------- */
 
-E("s7-u3-solubility-gas-claim", 3, ["SC7.7.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The keyed option pairs the right verdict on the claim with the taught gas solubility direction (pressure or temperature) read off the described observations; the distractors pair a right verdict with a wrong direction or the reverse. Recognition test.
+// LEVELBASIS: s7-u3-solubility-gas-claim=judge a gas solubility claim against described observations (SC7.7.5)
+E("s7-u3-solubility-gas-claim", 3, ["SC7.7.5"], 2, "var", varset([
   function () {
     return mcq("Two identical bottles of pop are opened at the same time. One is left in a warm kitchen and the other in a cold refrigerator. An hour later the warm pop has lost far more of its fizz. A student claims this shows that temperature does not affect how much gas water can hold. Which conclusion do the observations support?",
       "The claim is wrong: warm water holds less dissolved gas, so more carbon dioxide escaped from it",

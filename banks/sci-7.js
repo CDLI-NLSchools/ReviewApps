@@ -1170,7 +1170,9 @@ E("s7-u1-energy-transfer", 1, ["SC7.1.5"], 2, "var", varset([
   }
 ]), ["Follow one mouthful of food: living costs energy at every step.", "If most energy passed on, the numbers at each link would be about equal. They are not."]);
 
-E("s7-u1-cr-energy-flow", 1, ["SC7.1.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer is the canonical energy loss account produced in the three parts the stem names (source, entry by photosynthesis, loss at each link). Recognition test.
+// LEVELBASIS: s7-u1-cr-energy-flow=produce the taught energy flow and loss account for a named food chain (SC7.1.5)
+E("s7-u1-cr-energy-flow", 1, ["SC7.1.5"], 2, "var", varset([
   function () {
     return textq("Trace the energy in this food chain from its source to the top consumer: grass -> grasshopper -> frog -> heron. In your answer, name the original source of the energy, describe how it enters the chain, and explain why the heron ends up with only a small part of the energy the grass captured.",
       ["The Sun is the source; grass captures it by photosynthesis and stores it as food; each eater uses most of the energy it takes in for life processes and loses much as heat, so only a small part is stored in body tissue and passed on, link by link, leaving little for the heron"],
@@ -1213,7 +1215,9 @@ E("s7-u1-web-readoff", 1, ["SC7.1.6"], 2, "var", varset([
   }
 ]), ["Arrows point at the eater. Find the arrows that end at the animal in the question.", "To find shared prey, list what each predator's incoming arrows come from and compare the lists."]);
 
-E("s7-u1-web-removal", 1, ["SC7.1.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is read off the web's arrows: the hare's predators, or the frog's remaining food, are the taught direct-link reading of a food web applied to the figure. Level 2 boundary.
+// LEVELBASIS: s7-u1-web-removal=trace direct feeding links in a food web figure (SC7.1.6)
+E("s7-u1-web-removal", 1, ["SC7.1.6"], 2, "var", varset([
   function () {
     var q = mcq("Use the pond food web diagram. If every minnow in the pond were removed, the frog population would most likely",
       "decrease, because the frogs lose one of their two food sources",
@@ -1236,7 +1240,9 @@ E("s7-u1-web-removal", 1, ["SC7.1.6"], 3, "var", varset([
   }
 ]), ["Find the removed organism's arrows: who eats it, and what else do those eaters eat?", "The first effects travel one arrow away from the change. Start there."]);
 
-E("s7-u1-cr-web-change", 1, ["SC7.1.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two effects traced through the web's arrows: the taught web-tracing routine applied to a stated change, and any two correctly traced effects earn the marks. Level 2 boundary.
+// LEVELBASIS: s7-u1-cr-web-change=trace a population change through a food web (SC7.1.6)
+E("s7-u1-cr-web-change", 1, ["SC7.1.6"], 2, "var", varset([
   function () {
     var q = textq("Use the meadow food web diagram. A farmer sprays the meadow and the grasshopper population falls sharply. Explain the effect of this change on TWO other populations in the web, giving the reason for each effect.",
       ["Effects traced through arrows, for example: frogs decrease because grasshoppers are their food in the web; mice decrease or are pressured because they also eat grasshoppers and now compete for less; snakes decrease later because frogs and mice (their food) decline; hawks may decline as mice and snakes decline"],
@@ -1439,7 +1445,9 @@ E("s7-u1-web-chains", 1, ["SC7.2.2"], 2, "var", varset([
   }
 ]), ["Test a chain one arrow at a time; a chain fails if any single link is missing.", "Every arrow in your chain must exist in the diagram, pointing the same way."]);
 
-E("s7-u1-web-predict", 1, ["SC7.2.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key identifies the population whose only incoming arrow comes from the removed species, or the prey released by a removed predator: the taught direct-link reading of the web. Level 2 boundary.
+// LEVELBASIS: s7-u1-web-predict=identify the population directly affected in a food web (SC7.2.2)
+E("s7-u1-web-predict", 1, ["SC7.2.2"], 2, "var", varset([
   function () {
     var q = mcq("Use the meadow food web diagram. If all the clover in the meadow died in a drought, which population would be affected first and most directly?",
       "The bees, because clover is their only food source in the web",
@@ -1462,7 +1470,9 @@ E("s7-u1-web-predict", 1, ["SC7.2.2"], 3, "var", varset([
   }
 ]), ["A population with only one incoming arrow has no backup food source.", "Predict one arrow at a time: food lost, eater down; predator lost, prey up."]);
 
-E("s7-u1-cr-web-interpret", 1, ["SC7.2.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two parts are recall (the producers, the arrow meaning) and the third traces one effect through the arrows, the taught web routine. Recognition test.
+// LEVELBASIS: s7-u1-cr-web-interpret=read a food web: producers, arrow meaning, one traced effect (SC7.2.2)
+E("s7-u1-cr-web-interpret", 1, ["SC7.2.2"], 2, "var", varset([
   function () {
     var q = textq("Use the forest food web diagram. (a) Name the two producers in the web. (b) Explain what the arrows in a food web show. (c) A spruce budworm outbreak kills most of the balsam fir. State ONE effect this could have on the web and explain it using the arrows.",
       ["(a) Grass and balsam fir. (b) Arrows show the flow of energy: they point from the organism that is eaten to the organism that eats it. (c) Effects traced by arrows, for example: moose lose one of their two foods and may decline or depend wholly on grass; squirrels lose their only food in the web and decline; martens and owls then lose the squirrels"],
@@ -1550,6 +1560,8 @@ E("s7-u1-harvest-effects", 1, ["SC7.2.4"], 1, "var", varset([
   }
 ]), ["Think about what bare ground does in the rain, and what races the seedlings to grow.", "Replanting is about securing the next stand early, not about finishing the job."]);
 
+// Level 3 audit Nov 30, 2026: Held at Level 3. Either plan earns full marks when defended with a genuine environmental advantage and an honestly addressed disadvantage of the chosen plan; the considerations are weighed from this valley's salmon stream and jobs, not recalled, and the verdict is the student's own. Judgement test.
+// LEVELBASIS: s7-u1-cr-harvest-decision=weigh two harvest plans on environmental and employment considerations into a defended decision (SC7.2.4)
 E("s7-u1-cr-harvest-decision", 1, ["SC7.2.4"], 3, "var", varset([
   function () {
     return textq("A company proposes to harvest a spruce valley in central Newfoundland. The valley has a salmon stream running through it, and the town nearby depends on the woods work for jobs. The company offers two plans: clearcut the whole valley in one season, or selective harvest over ten years, taking about a third of the trees. Choose ONE plan and defend it as the better decision. Your defence must use at least one environmental advantage and address at least one disadvantage of your chosen plan.",
@@ -1598,7 +1610,9 @@ E("s7-u1-boreal-effects", 1, ["SC7.2.5"], 2, "var", varset([
   }
 ]), ["Both items describe copying a natural pattern. Name the pattern, then the effect follows.", "Ask: what does the natural version of this (fire patches, streamside forest) do for the ecosystem?"]);
 
-E("s7-u1-cr-boreal-example", 1, ["SC7.2.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The example the rubric credits is the unit's taught one (fire renewal leading to patch harvesting, or reseeding leading to seed trees) produced with its positive effect. Recognition test.
+// LEVELBASIS: s7-u1-cr-boreal-example=produce the taught boreal ecology to harvesting practice example (SC7.2.5)
+E("s7-u1-cr-boreal-example", 1, ["SC7.2.5"], 2, "var", varset([
   function () {
     return textq("Provide ONE example of how our understanding of boreal forest ecology has influenced a harvesting practice, and identify the positive effect of that practice. Your answer must connect the ecology (what we learned about how this forest works) to the practice it produced.",
       ["Any well-connected example, for example: learning that fire renews the boreal forest in patches led to patch harvesting that mimics fire, whose positive effect is a lasting mix of forest ages and habitats; or learning that black spruce reseeds after disturbance led to leaving seed trees or relying on natural seeding on suitable sites"],
@@ -1676,6 +1690,8 @@ E("s7-u1-habitat-tradeoffs", 1, ["SC7.2.7"], 2, "var", varset([
   }
 ]), ["A trade-off item always has one option with a real gain AND a real loss. Find it.", "Cross out any option that pretends one side of the decision is cost-free."]);
 
+// Level 3 audit Nov 30, 2026: Held at Level 3. The course of action is the student's own (refuse this beach, or a setback campground with a nesting-season closure), the habitat reason must be tied to this bird and this site, and one genuine cost of the plan must be faced; no canonical action is keyed. Judgement test. The nearer of this unit's two Holds.
+// LEVELBASIS: s7-u1-cr-habitat-defence=defend a habitat protection course of action with its cost faced (SC7.2.7)
 E("s7-u1-cr-habitat-defence", 1, ["SC7.2.7"], 3, "var", varset([
   function () {
     return textq("A rare shorebird nests each summer on one gravel beach in your region, the only nesting site it has locally. A developer proposes a campground on that beach, which would bring jobs and visitors to the town. Defend a course of action to protect the bird's habitat. Your defence must state your course of action clearly, give the reason it protects the habitat, and deal honestly with one thing your plan gives up or costs.",
@@ -1843,7 +1859,9 @@ E("s7-u1-record-format", 1, ["SC7.3.3"], 2, "var", varset([
   }
 ]), ["Recording is for comparing later. Ask whether the format keeps every spot's data side by side.", "Same rows, same columns, same words: that is what makes field records usable."]);
 
-E("s7-u1-record-plan", 1, ["SC7.3.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught fair-comparison condition (same hour, same instruments and scales, same table) recognized among plans that break it. Recognition test.
+// LEVELBASIS: s7-u1-record-plan=recognize the conditions that make field records comparable (SC7.3.3)
+E("s7-u1-record-plan", 1, ["SC7.3.3"], 2, "var", varset([
   function () {
     return mcq("A team plans to record the schoolyard at four spots. Which plan produces records that can actually be compared?",
       "Visit all four spots within the same hour, use the same instruments and scales at each, and record in the same table",
@@ -1907,7 +1925,9 @@ E("s7-u1-evaluate-criteria", 1, ["SC7.3.6"], 2, "var", varset([
   }
 ]), ["Process means how the work was done, not what the work produced.", "Evidence about a process has to come from during the work, not from the final product."]);
 
-E("s7-u1-evaluate-next-step", 1, ["SC7.3.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught process-evaluation principle (spread the doing to spread the understanding) recognized among steps that leave the problem in place. Recognition test.
+// LEVELBASIS: s7-u1-evaluate-next-step=recognize the process fix that spreads skills across a team (SC7.3.6)
+E("s7-u1-evaluate-next-step", 1, ["SC7.3.6"], 2, "var", varset([
   function () {
     return mcq("During a survey, one member of a four-person team did all the measuring while the others watched, and the team later could not explain how its own data was collected. Which next step best addresses the problem the team identified in its process?",
       "Rotate the jobs at each new spot, so every member measures, records and checks in turn",
@@ -1990,7 +2010,9 @@ E("s7-u1-design-controls", 1, ["SC7.3.8"], 2, "var", varset([
   }
 ]), ["Only one thing may differ between the groups: the variable being tested.", "List everything that touches the plants, then protect all of it except one."]);
 
-E("s7-u1-design-flaw", 1, ["SC7.3.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The flaw is the unit's single canonical confound (light and water both change at once), which must be spotted rather than read off, but it is the standard caution of the paired design items. Recognition test.
+// LEVELBASIS: s7-u1-design-flaw=spot the two-variables-at-once confound in a described design (SC7.3.8)
+E("s7-u1-design-flaw", 1, ["SC7.3.8"], 2, "var", varset([
   function () {
     return mcq("A student tests whether seedlings grow better in sunlight or shade. She puts one tray on a sunny windowsill and one tray in a dark cupboard, and waters the windowsill tray every day but the cupboard tray only once a week. The flaw in this design is that",
       "two variables change at once, so any difference in growth cannot be blamed on light alone",
@@ -2001,7 +2023,9 @@ E("s7-u1-design-flaw", 1, ["SC7.3.8"], 3, "var", varset([
   }
 ]), ["Compare the two groups item by item and count how many things differ.", "If the count is more than one, the experiment cannot point at a cause."]);
 
-E("s7-u1-cr-design-experiment", 1, ["SC7.3.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem names every element the design must state (hypothesis, independent and dependent variables, at least two controls, set-up); what remains is assembly of the taught investigation frame. Negative test.
+// LEVELBASIS: s7-u1-cr-design-experiment=assemble a design from the elements the stem names (SC7.3.8)
+E("s7-u1-cr-design-experiment", 1, ["SC7.3.8"], 2, "var", varset([
   function () {
     return textq("Design an experiment to answer this question: does the amount of salt in the soil affect whether bean seeds germinate? In your design, state a hypothesis, name the independent variable, the dependent variable and at least two variables you would control, and describe briefly how you would set the experiment up. (This entry is for practice and teacher-picked sets; it is not drawn by the unit test convention.)",
       ["A complete design: hypothesis linking salt to germination; independent variable the amount of salt; dependent variable the number or percentage of seeds germinating; controls such as same seed type and number, same soil, water, temperature and time; a set-up with several salt amounts plus a no-salt group, counted after a fixed time"],
@@ -2033,7 +2057,9 @@ E("s7-u1-table-read", 1, ["SC7.3.9"], 2, "var", varset([
   }
 ]), ["Read the numbers in order and describe the direction of the pattern before choosing.", "An effect can be strong even when the outcome never reaches zero."]);
 
-E("s7-u1-graph-interpret", 1, ["SC7.3.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught competition explanation for slowing growth recognized among absolutist alternatives, applied to the graph's flattening curve. Recognition test.
+// LEVELBASIS: s7-u1-graph-interpret=recognize the taught competition explanation of a growth curve (SC7.3.9)
+E("s7-u1-graph-interpret", 1, ["SC7.3.9"], 2, "var", varset([
   function () {
     var q = mcq("The graph shows the average height of spruce trees growing back on a clearcut site over ten years. Which statement best explains why the growth slows in the later years shown?",
       "As the trees grow larger and closer together, they compete more for light, water and nutrients, so each tree grows more slowly",
@@ -2046,7 +2072,9 @@ E("s7-u1-graph-interpret", 1, ["SC7.3.9"], 3, "var", varset([
   }
 ]), ["Look at the shape first: steep early, flattening later. Then ask what changes as a stand fills in.", "The resource supply stays roughly the same while the demand on it grows. That is competition."]);
 
-E("s7-u1-cr-data-display", 1, ["SC7.3.9", "SC7.1.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Part (a) reads the pattern off the graph and part (b) produces the canonical succession and competition account for it, both cued. Recognition test.
+// LEVELBASIS: s7-u1-cr-data-display=describe a regrowth graph and produce the taught succession account (SC7.3.9, SC7.1.8)
+E("s7-u1-cr-data-display", 1, ["SC7.3.9", "SC7.1.8"], 2, "var", varset([
   function () {
     var q = textq("The graph shows the average height of spruce trees on a replanted site over ten years after harvesting. (a) Describe the pattern the graph shows. (b) Explain what this pattern tells you about how the site is changing as an ecosystem.",
       ["(a) Growth is fast in the first years and slows steadily, with the stand still growing but by smaller amounts each year. (b) The site is passing through succession: the young stand is closing in, competition is increasing, and the ecosystem is moving from open ground toward a young forest"],
@@ -2077,7 +2105,9 @@ E("s7-u1-position-support", 1, ["SC7.3.10"], 2, "var", varset([
   }
 ]), ["A supporting finding must be evidence for the claim, not just a fact about the topic.", "Ask of each finding: if this is true, does the position become more believable?"]);
 
-E("s7-u1-cr-defend-position", 1, ["SC7.3.10"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The position is given in the stem, so no verdict is the student's to reach; the work is selecting the two findings that support it (sediment tripled, young salmon halved) and deploying them accurately, the taught evidence-use routine. Level 2 boundary. Near call recorded in the audit table.
+// LEVELBASIS: s7-u1-cr-defend-position=defend a given position with two supplied findings (SC7.3.10)
+E("s7-u1-cr-defend-position", 1, ["SC7.3.10"], 2, "var", varset([
   function () {
     return textq("Findings from a study of a harvested valley: (1) the stream below the clearcut carried three times as much sediment in the spring after cutting as in the spring before; (2) the number of young salmon in the stream fell by half over the same period; (3) the replanted part of the valley has seedlings growing well after two years; (4) the cutting provided forty jobs for one season. Defend this position: \"Future harvests in this valley should leave an uncut buffer strip along the stream.\" Use at least TWO of the findings in your defence.",
       ["A defence built on findings 1 and 2 (sediment tripled, young salmon halved when no buffer was left), concluding that a buffer addresses exactly that harm; finding 4 may be acknowledged, and finding 3 used to show replanting works but does not protect the stream during the bare-ground period"],
@@ -2109,7 +2139,9 @@ E("s7-u1-flowchart-complete", 1, ["SC7.3.11"], 2, "var", varset([
   }
 ]), ["Put all four panels in order first; then read off which one the chart is missing.", "The chart gives you the first, second and last stages. Only one panel is left."]);
 
-E("s7-u1-succession-predict", 1, ["SC7.3.11"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The next stage is the taught succession sequence applied to the panel the site matches today. Level 2 boundary.
+// LEVELBASIS: s7-u1-succession-predict=apply the taught succession sequence to predict the next stage (SC7.3.11)
+E("s7-u1-succession-predict", 1, ["SC7.3.11"], 2, "var", varset([
   function () {
     var q = mcq("The panels show succession on bare rock in mixed order. A site today looks like panel B. If the site is left undisturbed, which description best predicts its next stage?",
       "Shrubs spread and young trees grow up through them, shading out many of the grasses and mosses",
@@ -2344,7 +2376,9 @@ E("s7-u1-cr-marsh-change", 1, ["SC7.1.2"], 2, "var", varset([
    1 (3 marks, Level 3); s7-u1-cr-succession-evidence closes Unit 1 Test
    3 (3 marks, Level 2). SME-flagged for the
    specialist pass. */
-E("s7-u1-cr-effect-chain", 1, ["SC7.1.1", "SC7.1.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The three-part chain (name the abiotic change, predict an effect with a justification, add a knock-on effect) is the taught frame for these indicators, each part is cued in the stem, and any plausible justified link earns its mark; the scenarios rotate through the same frame. Level 2 boundary. Near call recorded in the audit table.
+// LEVELBASIS: s7-u1-cr-effect-chain=run the taught abiotic change effects chain on a described scenario (SC7.1.1, SC7.1.2)
+E("s7-u1-cr-effect-chain", 1, ["SC7.1.1", "SC7.1.2"], 2, "var", varset([
   function () {
     return textq("A beaver pond sits behind a dam on a small stream. To build a road, workers drain the pond and remove the dam, so the stream runs in a narrow channel again and the pond bed dries out. (a) Name the abiotic change that starts the chain of effects. (1) (b) Predict one effect on an organism or population that lived in the pond, and justify your prediction. (1) (c) Describe a further knock-on effect on another organism. (1) (3 marks)",
       ["Abiotic change: the standing water is removed and the pond bed dries (water amount falls). Pond organisms such as frogs or pondweed lose their habitat and decline. A knock-on effect follows for a predator or dependent organism, such as herons losing a food source."],
@@ -2496,7 +2530,9 @@ E("s7-u1-succession-kind", 1, ["SC7.1.8"], 2, "var", varset([
   }
 ]), ["Ask one question first: was soil present on the site when the change began?", "No soil at the start means primary; soil remaining after a disturbance means secondary."]);
 
-E("s7-u1-succession-claim", 1, ["SC7.1.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The conclusion follows from reading the evidence record against the taught succession account; the distractors contradict the record on their face. Error framing adds nothing: the evidence settles the claim directly. Recognition test.
+// LEVELBASIS: s7-u1-succession-claim=judge a succession claim against a described evidence record (SC7.1.8)
+E("s7-u1-succession-claim", 1, ["SC7.1.8"], 2, "var", varset([
   function () {
     return mcq("A student claims: succession always ends with the same mature forest, wherever it happens. A class compares two undisturbed sites after many decades. On a sheltered inland site a spruce forest stands. On a windy coastal headland nearby, only low shrubs and grasses grow, though the headland has been undisturbed just as long. Which conclusion is best supported?",
       "The claim is not supported, because the end community depends on local conditions such as wind exposure",
@@ -2531,7 +2567,9 @@ E("s7-u1-succession-claim", 1, ["SC7.1.8"], 3, "var", varset([
   }
 ]), ["Compare the claim word by word with what the evidence actually shows.", "A conclusion can carry the right verdict but the wrong reason; check both parts."]);
 
-E("s7-u1-succession-data", 1, ["SC7.1.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Three data pairs or counts are read for their trend and matched to the taught succession account. Level 2 boundary.
+// LEVELBASIS: s7-u1-succession-data=read a data trend and match it to the taught succession account (SC7.1.8)
+E("s7-u1-succession-data", 1, ["SC7.1.8"], 2, "var", varset([
   function () {
     return mcq("Students survey the same rocky site in three different years. Ground cover: in 2005, lichens and mosses 60 percent, grasses 30 percent, shrubs 10 percent, trees 0 percent. In 2015, lichens and mosses 20 percent, grasses 45 percent, shrubs 30 percent, trees 5 percent. In 2025, lichens and mosses 5 percent, grasses 25 percent, shrubs 40 percent, trees 30 percent. Which conclusion do the data support?",
       "Succession is advancing: later stages are growing while the pioneer cover shrinks over time",
@@ -2795,7 +2833,9 @@ E("s7-u2-thermometer-read", 2, ["SC7.4.1"], 2, "var", varset([
   }
 ]), ["Think about safety first, then about what makes a reading accurate.", "One answer is about why alcohol replaces mercury; the other is about waiting, keeping the bulb in place, and eye level."]);
 
-E("s7-u2-instrument-choose", 2, ["SC7.4.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The pairing matches the taught instrument properties (switching, contact, range) to the described jobs. Level 2 boundary.
+// LEVELBASIS: s7-u2-instrument-choose=match taught instrument properties to described jobs (SC7.4.1)
+E("s7-u2-instrument-choose", 2, ["SC7.4.1"], 2, "var", varset([
   function () {
     return mcq("A nurse needs the temperature of a burn patient's skin without touching the skin, and a furnace technician needs the temperature inside a running furnace. Which pairing of instruments fits both jobs?",
       "Infrared thermometer for the skin; thermocouple for the furnace",
@@ -2874,7 +2914,9 @@ E("s7-u2-particle-points", 2, ["SC7.4.2"], 1, "gen", function () {
     {});
 }, ["Five statements make up the theory; four of these options break one of them.", "Watch for absolute claims: only, never, all the same, stop completely."]);
 
-E("s7-u2-particle-speed", 2, ["SC7.4.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught particle theory explanation (faster particles, harder and more frequent collisions) recognized among the standard misconceptions. Recognition test.
+// LEVELBASIS: s7-u2-particle-speed=recognize the taught particle explanation of warming (SC7.4.2)
+E("s7-u2-particle-speed", 2, ["SC7.4.2"], 2, "var", varset([
   function () {
     return mcq("Two identical containers hold the same gas. In container A the particles are drawn with short movement arrows and are close together. In container B the particles are drawn with long movement arrows and fill the whole container. What can be concluded?",
       "B is at the higher temperature, and its particles have spread out because they are moving faster",
@@ -2895,7 +2937,9 @@ E("s7-u2-particle-speed", 2, ["SC7.4.2"], 3, "var", varset([
   }
 ]), ["Arrow length stands for speed; spacing stands for how far particles have spread.", "Higher temperature means faster particles, and faster particles spread out."]);
 
-E("s7-u2-cr-temp-explain", 2, ["SC7.4.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer is the canonical particle account (temperature as the particles' average kinetic energy) produced on cue. Recognition test.
+// LEVELBASIS: s7-u2-cr-temp-explain=produce the taught particle account of temperature (SC7.4.2)
+E("s7-u2-cr-temp-explain", 2, ["SC7.4.2"], 2, "var", varset([
   function () {
     return textq("A thermometer in a pot of soup reads 20 °C. After heating, it reads 85 °C. Explain, using the particle theory, what the thermometer is actually measuring and what changed in the soup. (3 marks)",
       ["temperature measures average kinetic energy", "average kinetic energy of particles", "particles move faster when heated"],
@@ -3035,7 +3079,9 @@ E("s7-u2-change-particles", 2, ["SC7.4.4"], 2, "var", varset([
   }
 ]), ["During a change of state, energy breaks attractions instead of speeding particles up.", "Evaporation takes the fastest surface particles, which is why it cools what is left."]);
 
-E("s7-u2-cr-plateau", 2, ["SC7.4.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Part (a) reads the two plateau values off the graph and part (b) produces the canonical energy-into-attractions account, both cued. Recognition test.
+// LEVELBASIS: s7-u2-cr-plateau=read plateau temperatures and produce the taught change of state account (SC7.4.4)
+E("s7-u2-cr-plateau", 2, ["SC7.4.4"], 2, "var", varset([
   function () {
     var q = textq("The graph shows a solid substance being heated steadily. (a) At what temperatures does the substance melt and boil? (b) Explain why the temperature stays the same during each of those changes even though heat is still being added. (3 marks)",
       ["melts at 40", "boils at 140", "energy breaks attractions between particles"],
@@ -3117,7 +3163,9 @@ E("s7-u2-stove-three", 2, ["SC7.4.5"], 2, "var", varset([
   }
 ]), ["Take the three effects one at a time: touching, circulating air, felt at a distance.", "Contact is conduction, a circulating fluid is convection, across a gap is radiation."]);
 
-E("s7-u2-cr-transfer-explain", 2, ["SC7.4.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Each of the three processes is the taught account placed in the named scene, one mark each, all cued by the stem. Recognition test.
+// LEVELBASIS: s7-u2-cr-transfer-explain=place the three taught heat transfer accounts in a scene (SC7.4.5)
+E("s7-u2-cr-transfer-explain", 2, ["SC7.4.5"], 2, "var", varset([
   function () {
     return textq("A pot of water sits on a campfire. Explain how each of the three heat transfer processes is at work in this scene. (3 marks)",
       ["conduction through the pot", "convection in the water", "radiation from the fire"],
@@ -3140,7 +3188,9 @@ E("s7-u2-absorb-classify", 2, ["SC7.4.6"], 1, "gen", function () {
     {});
 }, ["Two features matter: colour (dark beats light) and finish (dull beats shiny).", "The strongest absorber is dark and dull; the weakest is light and shiny."]);
 
-E("s7-u2-absorb-lab", 2, ["SC7.4.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The conclusion reads the steeper line off the graph and the caution is the laboratory's own named control check, recognized. Recognition test.
+// LEVELBASIS: s7-u2-absorb-lab=read the absorption graph and recognize the lab's control caution (SC7.4.6)
+E("s7-u2-absorb-lab", 2, ["SC7.4.6"], 2, "var", varset([
   function () {
     var q = mcq("Two cans of oil, one dark and one light, stood the same distance from a 100 W lamp. The graph shows their temperatures over 15 minutes. Which conclusion and caution are both sound?",
       "The dark can warmed faster; but before concluding, check that both cans held the same amount of oil and sat the same distance from the lamp",
@@ -3409,6 +3459,8 @@ E("s7-u2-heating-disadv", 2, ["SC7.5.5"], 2, "var", varset([
   }
 ]), ["Disadvantages here also come from the module's question sets.", "Oil's weakness is storage and spills; electricity's weakness is running cost; wood's is labour."]);
 
+// Level 3 audit Nov 30, 2026: Held at Level 3. Any of the taught technologies earns full marks when its advantages are tied to this family's situation (both adults away at work, money tight this year, a stay of decades, a wooded lot) and one genuine disadvantage is honestly stated; the weighing is the student's own and no canonical choice is keyed. Judgement test.
+// LEVELBASIS: s7-u2-cr-heating-decision=weigh heating technologies against a family's situation into a defended choice (SC7.5.5)
 E("s7-u2-cr-heating-decision", 2, ["SC7.5.5"], 3, "var", varset([
   function () {
     return textq("A family is building a house on a wooded lot outside a small town. Both adults work full time away from home. Money is tight this year, but they plan to stay in the house for decades. Choose a main heating technology for this family and defend your choice with advantages and disadvantages, using what you know about the technologies. (3 marks)",
@@ -3483,7 +3535,9 @@ E("s7-u2-pump-science", 2, ["SC7.5.7"], 2, "var", varset([
   }
 ]), ["Evaporation absorbs heat; pressure controls how easily a liquid evaporates.", "There is heat in cold air, because heat exists above absolute zero."]);
 
-E("s7-u2-cr-pump-chain", 2, ["SC7.5.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The chain is the unit's taught knowledge to technology account (evaporation absorbs heat, condensation releases it, pressure controls both) produced step by step on cue. Recognition test.
+// LEVELBASIS: s7-u2-cr-pump-chain=produce the taught evaporation and condensation chain behind the heat pump (SC7.5.7)
+E("s7-u2-cr-pump-chain", 2, ["SC7.5.7"], 2, "var", varset([
   function () {
     return textq("Explain, step by step, how the scientific understanding of evaporation and condensation led to the heat pump as a way of heating a house. (3 marks)",
       ["evaporation absorbs heat", "condensation releases heat", "low pressure evaporates refrigerant", "compressor raises pressure"],
@@ -3626,7 +3680,9 @@ E("s7-u2-calibrate", 2, ["SC7.6.1"], 2, "var", varset([
   }
 ]), ["Two fixed points first: melting ice and boiling water.", "Then divide the space between them evenly."]);
 
-E("s7-u2-thermometer-test", 2, ["SC7.6.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught instrument-test principle (compare against a trusted standard, in the same substances, at the same times, across a range) recognized. Recognition test.
+// LEVELBASIS: s7-u2-thermometer-test=recognize what makes an instrument test sound (SC7.6.1)
+E("s7-u2-thermometer-test", 2, ["SC7.6.1"], 2, "var", varset([
   function () {
     return mcq("A team built and calibrated an air thermometer and now tests it. Their plan: put their thermometer in three beakers (ice water, room-temperature water, warm water), read it, and also read a known-accurate thermometer in the same beakers at the same times. What makes this a sound test of their instrument?",
       "Their thermometer is compared against a trusted one, in the same substances, at the same times, across a range of temperatures",
@@ -3685,7 +3741,9 @@ E("s7-u2-hypothesis-form", 2, ["SC7.6.3"], 1, "var", varset([
   }
 ]), ["A hypothesis predicts a result and gives a reason the data can judge.", "Too vague to test is the flaw in one option; a restated fact is the flaw in another."]);
 
-E("s7-u2-experiment-chain", 2, ["SC7.6.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The flaw is the unit's single canonical confound (the amounts of oil differed) inside a quoted write-up; the standard caution of the fair test frame. Recognition test.
+// LEVELBASIS: s7-u2-experiment-chain=spot the confounded variable in a described investigation (SC7.6.3)
+E("s7-u2-experiment-chain", 2, ["SC7.6.3"], 2, "var", varset([
   function () {
     return mcq("A team investigated whether a black or a white can warms faster under a lamp. Their write-up says: 'Hypothesis: the black can will warm faster. We filled the black can with 200 mL of oil and the white can with 100 mL, put both under the lamp, and measured after 15 minutes. The black can was warmer, so our hypothesis was correct.' What is the serious flaw in this chain?",
       "The amounts of oil differed, so the colour was not the only difference between the cans; the conclusion cannot be trusted",
@@ -3697,7 +3755,9 @@ E("s7-u2-experiment-chain", 2, ["SC7.6.3"], 3, "var", varset([
   }
 ]), ["Check the chain link by link: hypothesis, variables, procedure, conclusion.", "A conclusion is only as good as the controls behind it."]);
 
-E("s7-u2-cr-inquiry", 2, ["SC7.6.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The conclusion is the taught plateau account read off results that display it directly, with the hypothesis judged against the melting and boiling periods. Level 2 boundary.
+// LEVELBASIS: s7-u2-cr-inquiry=state a conclusion from plateau results and judge the hypothesis (SC7.6.3)
+E("s7-u2-cr-inquiry", 2, ["SC7.6.3"], 2, "var", varset([
   function () {
     return textq("A student's hypothesis for The Plateau Problem was: 'The temperature of the water will keep rising steadily the whole time it is heated, including while the ice melts.' Her results: the temperature stayed at 0 °C for the first 12 minutes while ice was present, then rose steadily to 100 °C, then stayed at 100 °C while the water boiled. State a conclusion from these results and explain how it stands against her hypothesis. (3 marks)",
       ["conclusion: temperature stays constant during changes of state", "hypothesis refuted during melting and boiling", "temperature rises only between changes of state"],
@@ -3756,7 +3816,9 @@ E("s7-u2-table-build", 2, ["SC7.6.5"], 1, "var", varset([
   }
 ]), ["The table must keep time with temperature, for both runs.", "No times, no plateaus: the display would hide the result."]);
 
-E("s7-u2-graph-choice", 2, ["SC7.6.5"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two plateau values are read off a heating curve, which the card's Webb exemplar places at DOK 2: the student must know changes of state sit on the plateaus and read both values. Level 2 boundary.
+// LEVELBASIS: s7-u2-graph-choice=read melting and boiling plateaus off a heating curve (SC7.6.5)
+E("s7-u2-graph-choice", 2, ["SC7.6.5"], 2, "gen", function () {
   var cases = [
     { sub: "a waxy solid", melt: -10, boil: 55, yMax: 80 },
     { sub: "a crystalline solid", melt: 5, boil: 78, yMax: 100 },
@@ -3809,7 +3871,9 @@ E("s7-u2-design-challenge", 2, ["SC7.6.6"], 2, "var", varset([
   }
 ]), ["A result means little without the comparison case.", "The control shows what happens with no treatment, in the same conditions."]);
 
-E("s7-u2-cr-design-test", 2, ["SC7.6.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem names every element the design must state (question, hypothesis, variables changed, kept and measured, procedure); what remains is assembly of the taught frame. Negative test.
+// LEVELBASIS: s7-u2-cr-design-test=assemble a fair test design from the elements the stem names (SC7.6.6)
+E("s7-u2-cr-design-test", 2, ["SC7.6.6"], 2, "var", varset([
   function () {
     return textq("A school wants to know which of three wrapping materials (bubble wrap, newspaper, or a wool blanket) best keeps a hot drink hot during a winter bus ride. Design a fair test to find out. State the question your test answers, your hypothesis, the variables you will change, keep the same, and measure, and the procedure you will follow. This design question is for practice and teacher-picked sets; it does not appear in composed unit tests. (4 marks)",
       ["hypothesis naming a material", "same drink volume and starting temperature", "temperature measured at set times", "control cup with no wrapping"],
@@ -3859,7 +3923,9 @@ E("s7-u2-graph-key", 2, ["SC7.6.8"], 1, "var", varset([
   }
 ]), ["Two lines need a key; values need labelled axes with units.", "A display that hides which line is which has failed at its job."]);
 
-E("s7-u2-display-absorb", 2, ["SC7.6.8", "SC7.6.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The values are read off the graph at 15 minutes and the prediction applies the laboratory's taught emission principle (good absorbers are also good emitters). Level 2 boundary.
+// LEVELBASIS: s7-u2-display-absorb=read the absorption graph and apply the taught emission principle (SC7.6.8, SC7.6.5)
+E("s7-u2-display-absorb", 2, ["SC7.6.8", "SC7.6.5"], 2, "var", varset([
   function () {
     var q = mcq("The graph shows the two cans from Absorb That Energy. At the 15-minute mark the lamp is switched off. Which statement is best supported?",
       "At 15 minutes the dark can is about 10 °C warmer, and because good absorbers are also good emitters, the dark can should also cool faster once the lamp is off",
@@ -3898,7 +3964,9 @@ E("s7-u2-conclusion-refute", 2, ["SC7.6.9"], 2, "var", varset([
   }
 ]), ["Judge the prediction against the numbers, not against the intention.", "Equal shining is not equal absorbing."]);
 
-E("s7-u2-cr-conclusion", 2, ["SC7.6.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The verdict on each part of the hypothesis follows from the two fair comparisons (dark dull against light dull; light dull against light shiny), the taught comparison move applied to given results. Level 2 boundary.
+// LEVELBASIS: s7-u2-cr-conclusion=judge a two-part hypothesis by the fair comparisons in given results (SC7.6.9)
+E("s7-u2-cr-conclusion", 2, ["SC7.6.9"], 2, "var", varset([
   function () {
     return textq("In Absorb That Energy, a team's hypothesis was: 'The dark can will warm faster than the light can, and the dull can will warm faster than the shiny can.' Their results after 15 minutes under the lamp: dark dull can, 43 °C; light shiny can, 33 °C; light dull can, 38 °C. State a conclusion and explain how the data support or refute each part of the hypothesis. (3 marks)",
       ["dark warmed faster, supported", "dull warmed faster, supported", "both parts supported by the data"],
@@ -4056,7 +4124,9 @@ E("s7-u2-cr-radiant-explain", 2, ["SC7.4.6"], 2, "var", varset([
    2 (2 marks, Level 2); s7-u2-cr-specific-heat closes Unit 2 Test
    3 (3 marks, Level 2). SME-flagged for the
    specialist pass. */
-E("s7-u2-cr-instrument-design", 2, ["SC7.4.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Each part matches a taught instrument property to a stated job constraint, and the four parts are named in the stem; instrument selection is the performance SC7.4.1 itself names, so the indicator-wording ceiling caps it at Level 2. Near call recorded in the audit table.
+// LEVELBASIS: s7-u2-cr-instrument-design=select and justify instruments for described jobs in cued parts (SC7.4.1)
+E("s7-u2-cr-instrument-design", 2, ["SC7.4.1"], 2, "var", varset([
   function () {
     return textq("Choose instruments from this list: a liquid-in-glass thermometer, an infrared thermometer, a thermocouple thermometer, a resistance thermometer with a probe wired to a display. Job A: find the air temperature inside a sealed terrarium that must not be opened during the study. Job B: find the temperature inside a pottery kiln firing at about 1000 degrees Celsius. (a) Name the instrument for Job A and justify your choice with a property of the instrument. (1) (b) Name the instrument for Job B and justify your choice with a property of the instrument. (1) (c) Explain one limitation that rules out a liquid-in-glass thermometer for Job B. (1) (d) State what would make the Job A readings trustworthy. (1) (4 marks)",
       ["Job A: a resistance thermometer, because its probe can be sealed inside the terrarium before it is closed while its display stays outside on the wire. Job B: a thermocouple thermometer, because it is built to measure temperatures far beyond the range of glass instruments. A liquid-in-glass thermometer is ruled out for the kiln because its liquid would boil and the glass would break at kiln temperatures. Trustworthy Job A readings come from leaving the probe in place, waiting for the reading to settle, and repeating the reading."],
@@ -4224,7 +4294,9 @@ E("s7-u2-instrument-task", 2, ["SC7.4.1"], 2, "var", varset([
   }
 ]), ["Underline the job's special condition first: extreme heat, no contact, no cables, or a wired signal.", "Both halves of the answer must fit: the right instrument with the wrong reason is a wrong answer."]);
 
-E("s7-u2-instrument-extremes", 2, ["SC7.4.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The choice matches the taught instrument properties (an electrical signal to record and send, extreme-heat survival, surface-only reading) to the described job. Level 2 boundary.
+// LEVELBASIS: s7-u2-instrument-extremes=match taught instrument properties to extreme jobs (SC7.4.1)
+E("s7-u2-instrument-extremes", 2, ["SC7.4.1"], 2, "var", varset([
   function () {
     return mcq("Workers must measure the temperature of molten steel in a ladle, at about 1500 °C, many times a day. A glass thermometer would be destroyed instantly, and the surface of the melt is covered with slag. Which choice is best justified?",
       "A thermocouple in a protective sheath, dipped briefly into the melt, because it is built for extreme heat",
@@ -4259,7 +4331,9 @@ E("s7-u2-instrument-extremes", 2, ["SC7.4.1"], 3, "var", varset([
   }
 ]), ["Name the extreme condition first: the heat, the movement, the sealed space, or the distance.", "Test each instrument against that one condition; three of them fail it."]);
 
-E("s7-u2-instrument-error", 2, ["SC7.4.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Each flaw is one of the unit's canonical instrument cautions (the bulb reads what it touches, the probe reads at its tip, infrared reads the surface it is pointed at) recognized in a described set-up. Error framing: the cautions are the taught set, not a fresh diagnosis.
+// LEVELBASIS: s7-u2-instrument-error=recognize the taught instrument cautions in described set-ups (SC7.4.1)
+E("s7-u2-instrument-error", 2, ["SC7.4.1"], 2, "var", varset([
   function () {
     return mcq("A student heats water in a beaker over a burner and rests the thermometer's bulb on the bottom of the beaker while taking readings. The recorded temperature climbs well above the temperature of the water itself. What is the flaw and its effect?",
       "The bulb touches the heated glass, so the thermometer reads the beaker's bottom, hotter than the water",
@@ -4610,7 +4684,9 @@ E("s7-u3-combination", 3, ["SC7.7.2"], 2, "var", varset([
   }
 ]), ["Look for two behaviours in one mixture: a dissolved part and a visible part.", "Combinations are real; the two classes are the ends of a continuum."]);
 
-E("s7-u3-cr-classify", 3, ["SC7.7.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The classification follows from the taught homogeneous and heterogeneous criteria applied to the four lab observations, any two of which justify it. Level 2 boundary.
+// LEVELBASIS: s7-u3-cr-classify=classify a mixture from lab observations against the taught criteria (SC7.7.2)
+E("s7-u3-cr-classify", 3, ["SC7.7.2"], 2, "var", varset([
   function () {
     return textq("In a Core Lab activity, a group examined an unknown drink four ways. Their record: unaided eye, looks uniform; hand lens, tiny specks visible; microscope, particles of different sizes visible; flashlight, the beam scatters as it crosses the drink. Classify the drink as homogeneous or heterogeneous, and justify your classification with two of the observations. (3 marks)",
       ["heterogeneous", "particles visible under lens or microscope", "light scatters"],
@@ -4668,7 +4744,9 @@ E("s7-u3-solution-states", 3, ["SC7.7.3"], 2, "var", varset([
   }
 ]), ["Work through the four examples one state pair at a time.", "Brass is the giveaway: a solution can be solid."]);
 
-E("s7-u3-cr-dissolving", 3, ["SC7.7.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The particle account of dissolving, the solute and solvent names, and sand's insolubility are the canonical content in three cued parts. Recognition test.
+// LEVELBASIS: s7-u3-cr-dissolving=produce the taught particle account of dissolving (SC7.7.3)
+E("s7-u3-cr-dissolving", 3, ["SC7.7.3"], 2, "var", varset([
   function () {
     return textq("A student stirs drink crystals into water and the colour spreads evenly through the whole glass. (a) Explain what is happening at the particle level. (b) Name the solute and the solvent. (c) The student then stirs sand into a second glass and it settles at the bottom. Explain why the sand behaves differently. (3 marks)",
       ["particles spread evenly among water particles", "drink crystals solute, water solvent", "sand is insoluble"],
@@ -4736,7 +4814,9 @@ E("s7-u3-conc-change", 3, ["SC7.7.4"], 2, "var", varset([
   }
 ]), ["Concentration changes by adding solute or by changing the solvent amount.", "Removing solvent concentrates; adding solvent dilutes."]);
 
-E("s7-u3-cr-concentration", 3, ["SC7.7.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The comparison runs the unit's taught common-volume method; the total-amount trap is the standard one that method exists to defeat. Level 2 boundary.
+// LEVELBASIS: s7-u3-cr-concentration=compare concentrations at a common volume (SC7.7.4)
+E("s7-u3-cr-concentration", 3, ["SC7.7.4"], 2, "var", varset([
   function () {
     return textq("Two sports drinks are mixed. Drink A uses 30 g of powder in 200 mL of water. Drink B uses 20 g of powder in 100 mL of water. Which drink is more concentrated? Prove your answer by comparing the two at a common volume. (3 marks)",
       ["B is more concentrated", "per 100 mL: A is 15 g, B is 20 g", "common volume comparison"],
@@ -4826,7 +4906,9 @@ E("s7-u3-method-property", 3, ["SC7.7.6"], 2, "var", varset([
   }
 ]), ["A failed method usually means the property difference was not there.", "Filters catch size; magnets need magnetism; solutions need boiling point methods."]);
 
-E("s7-u3-cr-separate", 3, ["SC7.7.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Filtration is the taught method for a liquid carrying an undissolved solid, chosen and explained by the components' properties, with both components recovered. Level 2 boundary.
+// LEVELBASIS: s7-u3-cr-separate=choose and explain a separation method from component properties (SC7.7.6)
+E("s7-u3-cr-separate", 3, ["SC7.7.6"], 2, "var", varset([
   function () {
     return textq("A mixture of sawdust and water must be separated so that both the sawdust and the water are recovered clean. Describe the method you would use and explain, in terms of the components' properties, why it works. (3 marks)",
       ["filtration", "sawdust is an undissolved solid", "water passes through the filter"],
@@ -4873,7 +4955,9 @@ E("s7-u3-choose-technique", 3, ["SC7.7.7"], 2, "var", varset([
   }
 ]), ["Start from the property difference you actually have.", "Similar size and no magnetism rules out the quick methods; say so when it is so."]);
 
-E("s7-u3-cr-three-part", 3, ["SC7.7.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The sequence (filter out the sand, then evaporate the filtrate) is the canonical two-technique routine for this standard mixture, its workable order included. Level 2 boundary.
+// LEVELBASIS: s7-u3-cr-three-part=run the taught two-step separation sequence in order (SC7.7.7)
+E("s7-u3-cr-three-part", 3, ["SC7.7.7"], 2, "var", varset([
   function () {
     return textq("A jar holds a mixture of salt, sand and water. Describe, in order, the steps you would take to recover the salt and the sand separately, naming the technique used at each step. (3 marks)",
       ["filter out the sand", "evaporate the water from the filtrate", "salt remains"],
@@ -5047,7 +5131,9 @@ E("s7-u3-deicing-improve", 3, ["SC7.8.5"], 1, "var", varset([
   }
 ]), ["The improvement is when and how, not just how much.", "Before the bond forms beats after: anti-icing, pre-wetting, weather data."]);
 
-E("s7-u3-salt-science", 3, ["SC7.8.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem states the particle-count principle itself; the item applies it to the two named substances and checks the module's table. Level 2 boundary.
+// LEVELBASIS: s7-u3-salt-science=apply the stated particle-count principle to de-icing chemicals (SC7.8.5)
+E("s7-u3-salt-science", 3, ["SC7.8.5"], 2, "var", varset([
   function () {
     return mcq("Freezing point depression depends on the number of particles a substance dissolves into, not on the type of particle. Sodium chloride dissolves into 2 particles per unit; calcium chloride into 3. What does this predict, and does the module's table agree?",
       "Calcium chloride should lower water's freezing point more than sodium chloride, and it does: its practical limit is about -29 °C against salt's -9 °C",
@@ -5081,6 +5167,8 @@ E("s7-u3-salt-adv", 3, ["SC7.8.6"], 2, "var", varset([
   }
 ]), ["State each side at its strongest; that is what a fair decision needs.", "Cheap and proven against cumulative harm and smarter use."]);
 
+// Level 3 audit Nov 30, 2026: Held at Level 3. Either recommendation earns full marks when the environmental, social and economic considerations are accurately weighed, and a one-sided answer that ignores a whole category cannot earn full marks; the stem names the categories but hands over none of the considerations and neither side of the weighing. Judgement test.
+// LEVELBASIS: s7-u3-cr-salt-decision=weigh road salt's effects across three categories into a defended recommendation (SC7.8.6)
 E("s7-u3-cr-salt-decision", 3, ["SC7.8.6"], 3, "var", varset([
   function () {
     return textq("A town council must decide whether to keep road salt as its main de-icing chemical. Make a recommendation for the council and defend it, taking into account the environmental, social and economic advantages and disadvantages of road salt and its alternatives. (3 marks)",
@@ -5140,7 +5228,9 @@ E("s7-u3-delimit", 3, ["SC7.9.2"], 1, "var", varset([
   }
 ]), ["One question, one changed variable, one measurable outcome.", "Changing everything at once identifies nothing."]);
 
-E("s7-u3-delimit-plan", 3, ["SC7.9.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Both flaws (the plan measures dissolving time, not amount; stirring is left to vary) are the unit's standard pair judged against the delimited question the stem quotes. Recognition test. Near call recorded in the audit table.
+// LEVELBASIS: s7-u3-delimit-plan=judge a plan against its own delimited question (SC7.9.2)
+E("s7-u3-delimit-plan", 3, ["SC7.9.2"], 2, "var", varset([
   function () {
     return mcq("A group's question is: 'How does water temperature affect how much sugar dissolves?' Their plan measures the dissolving time for one spoonful of sugar at three temperatures, stirring each cup a different number of times 'to help it along.' What is wrong with the plan against its own question?",
       "The plan measures time, not amount, and lets stirring vary, so it cannot answer a question about how much dissolves",
@@ -5183,7 +5273,9 @@ E("s7-u3-interpolate", 3, ["SC7.9.3"], 2, "gen", function () {
   return q;
 }, ["Go up from the temperature to the right solute's line, then across.", "Between measured points is interpolation; use the line, not a nearby point."]);
 
-E("s7-u3-extrapolate", 3, ["SC7.9.3"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem names the move (extend the line of best fit) and the value is read off the extension: the taught extrapolation routine of the core lab. Level 2 boundary.
+// LEVELBASIS: s7-u3-extrapolate=extrapolate a solubility line of best fit and read the value (SC7.9.3)
+E("s7-u3-extrapolate", 3, ["SC7.9.3"], 2, "gen", function () {
   var series = [
     { name: "Substance K", color: "#b3541e", pts: [[0, 10], [20, 27], [40, 44], [60, 61], [80, 78]] },
     { name: "Substance S", color: "#2e6f8e", pts: [[0, 36], [20, 37], [40, 38], [60, 39], [80, 40]] }
@@ -5201,7 +5293,9 @@ E("s7-u3-extrapolate", 3, ["SC7.9.3"], 3, "gen", function () {
   return q;
 }, ["Extend the line past the last point, then read across.", "Beyond the data is extrapolation: a prediction, stated as an estimate."]);
 
-E("s7-u3-cr-best-fit", 3, ["SC7.9.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Trend, interpolation and extrapolation are the taught graph routine in three cued parts, the same disposition as Science 8's population graph item. Negative test.
+// LEVELBASIS: s7-u3-cr-best-fit=run the taught line of best fit routine in cued parts (SC7.9.3)
+E("s7-u3-cr-best-fit", 3, ["SC7.9.3"], 2, "var", varset([
   function () {
     var q = textq("The graph shows a class's solubility results for Substance K. (a) Describe the trend the line of best fit shows. (b) Use the line to estimate the solubility at 30 °C. (c) Predict the solubility at 90 °C and state what kind of estimate that is. (3 marks)",
       ["solubility increases with temperature", "about 36 g at 30", "about 87 g at 90, extrapolation"],
@@ -5256,7 +5350,9 @@ E("s7-u3-controls", 3, ["SC7.9.5"], 1, "var", varset([
   }
 ]), ["Only temperature changes; everything else that could matter is held.", "Volume, solute, spoon, stirring: the control list."]);
 
-E("s7-u3-controls-judge", 3, ["SC7.9.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The flaw is the unit's single canonical confound (the water volume differed between the runs) and the conclusion is the taught rerun-at-one-volume fix. Recognition test.
+// LEVELBASIS: s7-u3-controls-judge=spot the confounded volume in a reported solubility comparison (SC7.9.5)
+E("s7-u3-controls-judge", 3, ["SC7.9.5"], 2, "var", varset([
   function () {
     return mcq("A group reports: 'At 20 °C, 35 g dissolved in our beaker; at 60 °C, 52 g dissolved, so temperature increased the solubility.' Their notebook shows the 20 °C run used 100 mL of water and the 60 °C run used 150 mL. What should be concluded?",
       "Nothing yet: the larger volume at 60 °C would dissolve more solute on its own, so temperature and volume are confounded and the runs must be redone at one volume",
@@ -5268,7 +5364,9 @@ E("s7-u3-controls-judge", 3, ["SC7.9.5"], 3, "var", varset([
   }
 ]), ["Two variables changed; the conclusion can belong to either.", "Confounded data are redone, not averaged."]);
 
-E("s7-u3-cr-design-solubility", 3, ["SC7.9.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem names every element the design must state (hypothesis, variables changed, measured and controlled, procedure); what remains is assembly of the taught frame. Negative test.
+// LEVELBASIS: s7-u3-cr-design-solubility=assemble a solubility study design from the elements the stem names (SC7.9.5)
+E("s7-u3-cr-design-solubility", 3, ["SC7.9.5"], 2, "var", varset([
   function () {
     return textq("Design a study to answer this question: how does the temperature of water affect the amount of sugar that will dissolve in it? State your hypothesis, the variables you will change, measure and control, and the procedure you will follow. This design question is for practice and teacher-picked sets; it does not appear in composed unit tests. (4 marks)",
       ["hypothesis: more sugar dissolves as temperature increases", "same volume of water at each temperature", "measure mass dissolved until saturation", "controls: same sugar, same stirring"],
@@ -5454,7 +5552,9 @@ E("s7-u3-separation-plan", 3, ["SC7.7.6"], 2, "var", varset([
   };
 })), ["Match the tool to the property that differs: magnetism, particle size, dissolving, density.", "Dissolved solids cannot be filtered out; they need evaporation."]);
 
-E("s7-u3-separation-property", 3, ["SC7.7.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. One recalled property is matched to its canonical separation example (magnet and steel, sun pan, strainer, standing dressing); the stem names the ask and the distractors fail on their face. Level 1 boundary. Near call recorded in the audit table.
+// LEVELBASIS: s7-u3-separation-property=name the property a described separation exploits (SC7.7.6)
+E("s7-u3-separation-property", 3, ["SC7.7.6"], 1, "var", varset([
   { s: "separating the pulp from orange juice by pouring it through a strainer", key: "Particle size: the strainer's holes pass the juice but hold back the larger pulp pieces", d: ["Boiling point: the juice boils away completely before the pulp does while the mixture sits in the strainer", "Magnetism: the pulp is attracted to the metal of the strainer as it pours", "Solubility: the pulp dissolves in the juice and is left behind in solution"] },
   { s: "recovering drinking water from seawater aboard a ship by distillation", key: "Boiling point: the water evaporates and condenses while the dissolved salts stay behind", d: ["Particle size: the particles of salt in the seawater are too large to evaporate along with the water vapour", "Density: the salt floats on top of the vapour as the water boils away", "Magnetism: the salt is drawn out of the vapour by the cold condenser"] },
   { s: "separating the dyes in a felt-pen ink using a strip of wet filter paper", key: "How far each dye travels in the solvent: the dyes spread out along the paper at different rates", d: ["Particle size alone: the paper blocks the larger dye completely at the starting line and lets the smaller one pass", "Boiling point: each dye boils off the wet paper in turn as it warms up", "Density: the heaviest dye sinks off the bottom of the paper into the solvent"] },
@@ -5572,7 +5672,9 @@ E("s7-u3-cr-separation-plan", 3, ["SC7.7.6", "SC7.7.7"], 2, "var", varset([
 ]), ["Work through the mixture one component at a time, and keep the dissolved component for last.", "Every technique must be defended by a property: magnetism, particle size, density, or boiling point."]);
 /* ---------- Added November 21, 2026: test plan build (Rulings 9, 10, 11) ---------- */
 
-E("s7-u3-solubility-gas-claim", 3, ["SC7.7.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The keyed option pairs the right verdict on the claim with the taught gas solubility direction (pressure or temperature) read off the described observations; the distractors pair a right verdict with a wrong direction or the reverse. Recognition test.
+// LEVELBASIS: s7-u3-solubility-gas-claim=judge a gas solubility claim against described observations (SC7.7.5)
+E("s7-u3-solubility-gas-claim", 3, ["SC7.7.5"], 2, "var", varset([
   function () {
     return mcq("Two identical bottles of pop are opened at the same time. One is left in a warm kitchen and the other in a cold refrigerator. An hour later the warm pop has lost far more of its fizz. A student claims this shows that temperature does not affect how much gas water can hold. Which conclusion do the observations support?",
       "The claim is wrong: warm water holds less dissolved gas, so more carbon dioxide escaped from it",
@@ -5836,7 +5938,9 @@ E("s7-u4-streak-reliable", 4, ["SC7.10.1"], 2, "var", varset([
   }
 ]), ["Colour is the property that varies most between samples of one mineral.", "The streak is the colour of the mineral as a powder, and it stays constant."]);
 
-E("s7-u4-cr-mineral-tests", 4, ["SC7.10.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two discriminating tests are selected from the taught mineral test repertoire (hardness, streak, acid, cleavage) and the expected result for each mineral is recalled accurately. Level 2 boundary.
+// LEVELBASIS: s7-u4-cr-mineral-tests=select taught mineral tests that distinguish a look-alike pair (SC7.10.1)
+E("s7-u4-cr-mineral-tests", 4, ["SC7.10.1"], 2, "var", varset([
   function () {
     return textq("Two mineral samples look almost alike: both are brassy yellow with a metallic shine. One is gold and the other is pyrite. Describe TWO tests you could do to tell them apart, and state what result each test would give for gold and for pyrite.",
       ["Any two of: streak test (gold leaves a yellow streak, pyrite a greenish-black streak); hardness test (gold is soft, about 2.5 to 3, and can be scratched by a copper penny or nail, pyrite is hard, about 6 to 6.5, and cannot); shape test (gold is malleable and flattens when hammered, pyrite is brittle and shatters)"],
@@ -5947,7 +6051,9 @@ E("s7-u4-metamorphic-parent", 4, ["SC7.10.2"], 2, "gen", function () {
     "Each parent rock has its metamorphic product: limestone becomes marble, shale becomes slate, sandstone becomes quartzite, and granite becomes gneiss.", {});
 }, ["The parent rock decides the product: the minerals are rearranged, not replaced.", "If you know two of the four pairs for certain, use them to eliminate."]);
 
-E("s7-u4-cr-rock-journey", 4, ["SC7.10.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The journey runs the taught rock cycle processes in their canonical order; the variant offering a choice of starting rock still runs the same taught paths. Recognition test.
+// LEVELBASIS: s7-u4-cr-rock-journey=trace a rock cycle journey naming the processes in order (SC7.10.2)
+E("s7-u4-cr-rock-journey", 4, ["SC7.10.2"], 2, "var", varset([
   function () {
     return textq("Choose ONE starting rock: a granite, a sandstone, or a slate. Describe a journey that rock could take through the rock cycle until it becomes a rock of a DIFFERENT family. Name each process in your journey, in order.",
       ["A complete journey names the starting rock, at least two processes in order (from weathering and erosion, compaction and cementation, heat and pressure, melting, cooling), and a finishing rock from a different family. Example: granite is weathered and eroded into sediments; the sediments are compacted and cemented into sandstone (sedimentary)"],
@@ -6078,7 +6184,9 @@ E("s7-u4-event-effects", 4, ["SC7.10.4"], 2, "var", varset([
   }
 ]), ["Match the effect to the event's setting: sea floor earthquakes move water; bulging mountainsides fall.", "Watch for effects borrowed from the wrong event type."]);
 
-E("s7-u4-cr-event-compare", 4, ["SC7.10.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Cause and one effect for each event are the canonical accounts in cued parts; the comparison point (warning time, or how effects differ with distance) is a small addition inside a taught whole. Recognition test.
+// LEVELBASIS: s7-u4-cr-event-compare=compare earthquake and eruption causes and effects from the taught accounts (SC7.10.4)
+E("s7-u4-cr-event-compare", 4, ["SC7.10.4"], 2, "var", varset([
   function () {
     return textq("A coastal town sits near a plate boundary where earthquakes occur offshore, and a volcano stands 60 km inland. Compare an earthquake and a volcanic eruption as risks to this town: for EACH event, state its cause and one effect the town could experience.",
       ["Earthquake: caused by rock under stress snapping or slipping along a fault as plates move; effects include shaking that damages buildings, and, because it is offshore, a possible tsunami. Volcano: caused by magma rising through the crust and erupting; effects include ash fall over the town, lava or mudflows nearer the volcano, and gases. Full credit compares cause and effect for both events"],
@@ -6130,7 +6238,9 @@ E("s7-u4-distribution-map", 4, ["SC7.10.5"], 2, "var", varset([
   }
 ]), ["Read the map as a whole first: where are the points dense, and where are they absent?", "Compare the two symbols belt by belt before judging the claim."]);
 
-E("s7-u4-ring-of-fire", 4, ["SC7.10.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. One recalled association finishes the item: the belt coincides with the boundaries of the plate under the Pacific, the unit's central taught fact, asked directly against distractors that fail on their face. Level 1 boundary.
+// LEVELBASIS: s7-u4-ring-of-fire=recall what the Ring of Fire coincides with (SC7.10.5)
+E("s7-u4-ring-of-fire", 4, ["SC7.10.5"], 1, "var", varset([
   function () {
     var q = mcq("Use the map. The dense belt of earthquakes and volcanoes around the edge of the Pacific Ocean is called the Ring of Fire. What does this belt coincide with?",
       "The boundaries of the plate that lies under the Pacific Ocean, where it meets the plates around it",
@@ -6153,7 +6263,9 @@ E("s7-u4-ring-of-fire", 4, ["SC7.10.5"], 3, "var", varset([
   }
 ]), ["A belt of events is a boundary made visible; ask what the belt outlines.", "Test each option against the map: does the belt follow the equator, the coasts, or something else?"]);
 
-E("s7-u4-cr-distribution", 4, ["SC7.10.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The pattern is described from the map and the inference drawn is the unit's standard one (the belts are the plate boundaries), reasoned through the taught boundary processes. Recognition test.
+// LEVELBASIS: s7-u4-cr-distribution=describe the event distribution and produce the taught plate boundary inference (SC7.10.5)
+E("s7-u4-cr-distribution", 4, ["SC7.10.5"], 2, "var", varset([
   function () {
     var q = textq("Use the map of earthquake and volcano locations. (a) Describe the pattern in where these events occur. (b) Infer the relationship between the pattern and plate boundaries, and explain your reasoning.",
       ["(a) The events are not evenly spread: they cluster in belts, around the Pacific Ocean, down the middle of the Atlantic, and across the Mediterranean to the Himalayas, with large areas (central continents, much of the ocean floors away from the belts) nearly empty. (b) The belts coincide with plate boundaries: the events happen where plates meet, because that is where plates dive, pull apart or slide, stressing rock (earthquakes) and letting magma rise (volcanoes). The map's pattern is evidence for the plate model"],
@@ -6203,7 +6315,9 @@ E("s7-u4-mountain-process", 4, ["SC7.10.6"], 2, "var", varset([
   }
 ]), ["Three builders: squeezing (folding and faulting), stacking (volcanic), and neither erosion nor deposition raises a range.", "Time is a clue: a mountain that appears in a year was stacked, not squeezed."]);
 
-E("s7-u4-cr-mountain-explain", 4, ["SC7.10.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The explanation is the canonical continent collision account (converging plates, crust too buoyant to sink, folding and faulting upward, still converging) produced on cue. Recognition test.
+// LEVELBASIS: s7-u4-cr-mountain-explain=produce the taught collision account of the Himalayas (SC7.10.6)
+E("s7-u4-cr-mountain-explain", 4, ["SC7.10.6"], 2, "var", varset([
   function () {
     return textq("The Himalayas are still growing taller today. Using plate tectonics, explain how this mountain range formed and why it is still rising.",
       ["Two plates carrying continents are converging; neither continent sinks easily, so the collision squeezes the rock between them, which folds and faults upward into mountains. The plates are still converging today, so the squeezing continues and the range keeps rising (while erosion wears it down)"],
@@ -6249,7 +6363,9 @@ E("s7-u4-era-scale", 4, ["SC7.10.7"], 2, "var", varset([
   }
 ]), ["The strip is drawn to scale: judge lengths, not the fame of the events.", "Recent does not mean long: the era we live in is the shortest on the strip."]);
 
-E("s7-u4-cr-timeline", 4, ["SC7.10.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The four events are ordered by the taught era sequence, and one boundary is justified from the era definitions the course teaches. Level 2 boundary.
+// LEVELBASIS: s7-u4-cr-timeline=order first appearances by era and justify one boundary (SC7.10.7)
+E("s7-u4-cr-timeline", 4, ["SC7.10.7"], 2, "var", varset([
   function () {
     return textq("A student is building a chronological model of Earth's history as a timeline. Place these four events in order from oldest to most recent, and justify where you placed ONE of the boundaries between the eras: first life forms appear; first fish appear; first mammals appear; first humans appear.",
       ["Order: first life forms (Precambrian); first fish (Paleozoic); first mammals (Mesozoic); first humans (Cenozoic). A justified boundary names an era change and the event that marks it, for example the Paleozoic to Mesozoic boundary is placed where new dominant life (mammals, flowering plants) appears after the era of fish and forests, or the Cenozoic is justified as the era in which humans appear, the most recent era"],
@@ -6337,7 +6453,9 @@ E("s7-u4-winter-chime", 4, ["SC7.10.8"], 2, "var", varset([
   }
 ]), ["Sort each damage type first: broken, or chemically changed?", "A protection only works on the process it blocks: coatings block reactions, shields block impacts."]);
 
-E("s7-u4-cr-weathering", 4, ["SC7.10.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The chain (weathering at the cliff, erosion and transport, then soil formation or burial, compaction and cementation) is the canonical process sequence produced in order. Recognition test.
+// LEVELBASIS: s7-u4-cr-weathering=trace cliff material to soil or sedimentary rock through the taught processes (SC7.10.8)
+E("s7-u4-cr-weathering", 4, ["SC7.10.8"], 2, "var", varset([
   function () {
     return textq("A granite cliff stands above a river. Explain how material from this cliff could, over a very long time, end up as part of a soil or a sedimentary rock. Name the processes in order.",
       ["Weathering breaks the cliff down (frost wedging in cracks, root action, chemical weathering of its minerals); erosion (gravity dropping pieces, the river carrying them) moves the material; the pieces are broken down further as they travel; where the material settles and stays, it can build soil in place (with decaying organic matter added) or be buried, compacted and cemented into sedimentary rock"],
@@ -6477,7 +6595,9 @@ E("s7-u4-convection", 4, ["SC7.11.1"], 2, "var", varset([
   }
 ]), ["The soup pot is a model: rising, spreading, sinking, in a slow loop.", "Ask what problem the idea solved. The theory before it had a famous missing piece."]);
 
-E("s7-u4-new-evidence", 4, ["SC7.11.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught evidence account (spreading predicted the age pattern; sonar, magnetometers and drilling together established it) recognized among inversions. Recognition test.
+// LEVELBASIS: s7-u4-new-evidence=recognize the taught evidence account for plate tectonics (SC7.11.1)
+E("s7-u4-new-evidence", 4, ["SC7.11.1"], 2, "var", varset([
   function () {
     return mcq("In the 1960s, drilling ships brought up rock samples from the ocean floor. The rocks were youngest at the mid-ocean ridges and older farther away, on both sides. Why was this evidence so powerful for plate tectonics?",
       "It showed new crust forming at the ridges and spreading outward, exactly as sea floor spreading predicted",
@@ -6496,7 +6616,9 @@ E("s7-u4-new-evidence", 4, ["SC7.11.1"], 3, "var", varset([
   }
 ]), ["Judge evidence by what it confirms: a prediction that comes true carries weight.", "Three tools, three different kinds of data, one conclusion: check that the conclusion uses all three."]);
 
-E("s7-u4-cr-theory-evolved", 4, ["SC7.11.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Wegener's evidence, the missing mechanism and the new evidence are the canonical theory-change account in the three parts the stem names. Recognition test.
+// LEVELBASIS: s7-u4-cr-theory-evolved=produce the taught drift to plate tectonics account in named parts (SC7.11.1)
+E("s7-u4-cr-theory-evolved", 4, ["SC7.11.1"], 2, "var", varset([
   function () {
     return textq("Explain how the explanation of the moving Earth changed from Wegener's continental drift to modern plate tectonics. In your answer, name the evidence Wegener started with, the problem his theory could not solve, and the new evidence that solved it.",
       ["Wegener's evidence: the fit of the continents, matching fossils across oceans, matching rock layers, and climate evidence such as coal in Antarctica. The problem: no mechanism; he could not say what force moved the continents, so most scientists rejected the theory. The new evidence: sonar mapping of mid-ocean ridges, magnetometer records of magnetic stripes, and deep sea drilling showing the ocean floor aging away from the ridges, leading to sea floor spreading and convection currents as the mechanism. The theory that resulted (plate tectonics) has whole plates, continents and ocean floor together, moving"],
@@ -6584,7 +6706,9 @@ E("s7-u4-evidence-link", 4, ["SC7.11.3"], 2, "var", varset([
   }
 ]), ["Strong cases pair independent observations that point the same way.", "Ask of each option: if this were true, would it actually support the claim?"]);
 
-E("s7-u4-cr-big-picture", 4, ["SC7.11.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The single explanation connecting the three given observations is sea floor spreading, the unit's standard synthesis, taught as its set piece on how explanations are built. Recognition test. Near call recorded in the audit table.
+// LEVELBASIS: s7-u4-cr-big-picture=connect three given observations to the taught sea floor spreading explanation (SC7.11.3)
+E("s7-u4-cr-big-picture", 4, ["SC7.11.3"], 2, "var", varset([
   function () {
     return textq("In the 1950s, scientists had three separate observations: a mountain ridge runs down the middle of the Atlantic Ocean; the rocks of the ocean floor carry stripes of normal and reversed magnetism; and the ocean floor is youngest in the middle and older toward the continents. Explain how scientists connected these separate observations into ONE explanation.",
       ["The three observations fit a single process: new crust forms at the ridge (explaining the ridge and the young rocks there), spreads outward carrying the magnetic record with it (explaining the matching stripes), and ages as it travels (explaining the age pattern). The explanation, sea floor spreading, is built by finding the relationship among the observations, not from any one of them alone"],
@@ -6632,7 +6756,9 @@ E("s7-u4-change-why", 4, ["SC7.11.4"], 2, "var", varset([
   }
 ]), ["A theory can have true evidence and still fail: check for the missing mechanism.", "Understanding changes when evidence changes; look for the new instrument or data set."]);
 
-E("s7-u4-cr-change-explain", 4, ["SC7.11.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Before, evidence and after are the canonical fixed-Earth to plate tectonics account in three cued parts, for either body of evidence the stem offers. Recognition test.
+// LEVELBASIS: s7-u4-cr-change-explain=produce the taught theory-change account for one body of evidence (SC7.11.4)
+E("s7-u4-cr-change-explain", 4, ["SC7.11.4"], 2, "var", varset([
   function () {
     return textq("Describe how scientific understanding of the forces that shape the Earth changed as ONE of these bodies of evidence was collected: the magnetic stripes in the ocean floor, OR the ages of ocean floor rocks from drilling. In your answer, state what scientists believed before the evidence, what the evidence showed, and how the understanding changed.",
       ["Before: the ocean floor was assumed old and unchanging, and continents were widely believed fixed (drift rejected). The magnetic stripes showed bands of normal and reversed magnetism matching on both sides of the mid-ocean ridge, a record of the floor spreading from the ridge; OR the drilling ages showed the floor youngest at the ridge and older with distance, proving new crust forms at ridges. After: the floor itself moves, carrying continents as parts of plates; the fixed-Earth understanding gave way to plate tectonics"],
@@ -6990,7 +7116,9 @@ E("s7-u4-question-identify", 4, ["SC7.12.4"], 1, "var", varset([
   }
 ]), ["Investigable means evidence can be brought to bear: samples, observations, comparisons.", "Questions of taste, purpose or exact distant futures cannot be investigated, however interesting they are."]);
 
-E("s7-u4-question-best", 4, ["SC7.12.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the only candidate meeting the taught criteria for an investigable question (observable differences, measurable with the tools named); the rest are taste, uncountable or definitional. Recognition test.
+// LEVELBASIS: s7-u4-question-best=recognize the strongest investigable question by the taught criteria (SC7.12.4)
+E("s7-u4-question-best", 4, ["SC7.12.4"], 2, "var", varset([
   function () {
     return mcq("After studying the rock cycle, a student still has a question and wants one that could drive a real investigation with rock samples, a freezer, water and a tumbler of sand. Which question is strongest?",
       "Does freezing and thawing water in rock cracks break rock faster than tumbling the same rock in sand and water?",
@@ -7078,7 +7206,9 @@ E("s7-u4-fair-test-design", 4, ["SC7.12.5"], 2, "var", varset([
   }
 ]), ["Fair means one difference only: the thing being tested.", "A discovered unfairness is fixed by redoing the trial properly, not by adjusting the numbers."]);
 
-E("s7-u4-cr-design-investigation", 4, ["SC7.12.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem names every element the design must state (hypothesis, manipulated and responding variables, at least two controls, set-up); what remains is assembly of the taught frame. Negative test.
+// LEVELBASIS: s7-u4-cr-design-investigation=assemble a fair test design from the elements the stem names (SC7.12.5)
+E("s7-u4-cr-design-investigation", 4, ["SC7.12.5"], 2, "var", varset([
   function () {
     return textq("Design a fair test to answer this question: does the size of a soil's particles affect how fast water drains through it? In your design, state a hypothesis, name the manipulated variable, the responding variable and at least two variables you would control, and describe briefly how you would set the test up. (This entry is for practice and teacher-picked sets; it is not drawn by the unit test convention.)",
       ["A complete design: hypothesis linking particle size to drainage speed; manipulated variable the soil type (particle size: sand, loam, clay or gravel); responding variable the time for a fixed volume of water (for example 25 mL) to drain through; controls such as same volume of soil, same cup and filter, same volume and pouring of water, same preparation; a set-up repeating the timing for each soil under identical conditions"],
@@ -7197,7 +7327,9 @@ E("s7-u4-pattern-drainage", 4, ["SC7.12.8"], 2, "var", varset([
   }
 ]), ["Order the samples by particle size first, then read the times in that order.", "A pattern you cannot predict from is a pattern you have not really read."]);
 
-E("s7-u4-pattern-infer", 4, ["SC7.12.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The relationship inferred is the taught one (the harder material scratches the softer; composition, not rock family, drives the acid reaction) read off a clean data pattern. Level 2 boundary.
+// LEVELBASIS: s7-u4-pattern-infer=infer the taught relationship from a plotted or tabulated pattern (SC7.12.8)
+E("s7-u4-pattern-infer", 4, ["SC7.12.8"], 2, "var", varset([
   function () {
     return mcq("In the fizz test, the results were: granite no fizz, sandstone no fizz, shale no fizz, chalk strong fizz, marble strong fizz, limestone strong fizz. Marble is metamorphosed limestone, and chalk is a soft form of limestone. Which inference best explains the pattern?",
       "The fizzing rocks are all forms of the same material (limestone), so the acid reaction depends on what the rock is made of, not on the rock family it belongs to",
@@ -7216,7 +7348,9 @@ E("s7-u4-pattern-infer", 4, ["SC7.12.8"], 3, "var", varset([
   }
 ]), ["Group the results two ways (by family, by composition; by colour, by hardness) and see which grouping explains the split.", "The explaining variable is the one whose groups line up perfectly with the outcomes."]);
 
-E("s7-u4-cr-pattern", 4, ["SC7.12.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The pattern is described from the given drainage times and the explanation is the canonical pore size and permeability account applied to them. Recognition test.
+// LEVELBASIS: s7-u4-cr-pattern=describe drainage data and produce the taught permeability account (SC7.12.8)
+E("s7-u4-cr-pattern", 4, ["SC7.12.8"], 2, "var", varset([
   function () {
     return textq("A class tested how long 25 mL of water took to drain through four soils: gravel 6 s, sand 14 s, loam 47 s, clay 168 s. (a) Describe the pattern in the data. (b) Explain the relationship between the soils' particle sizes and the drainage times, using the idea of spaces between particles.",
       ["(a) Drainage time increases steadily as the soil gets finer: gravel fastest, then sand, then loam, with clay far slower than all the others. (b) Larger particles leave larger connected spaces (pores) between them, so water moves through quickly (high permeability); fine clay particles pack tightly with tiny spaces, so water creeps through slowly even though the clay can hold a lot of water in total"],
@@ -7256,7 +7390,9 @@ E("s7-u4-conclusion-refute", 4, ["SC7.12.9"], 2, "var", varset([
   }
 ]), ["When the data and the prediction disagree, the conclusion sides with the data and says so.", "A refuted prediction is a finding: state what the data points to instead."]);
 
-E("s7-u4-cr-conclusion", 4, ["SC7.12.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The conclusion and the refutation of the class's initial idea follow directly from the three given times, explained by the taught particle-space model. Level 2 boundary.
+// LEVELBASIS: s7-u4-cr-conclusion=state a conclusion from drainage data and judge the initial idea (SC7.12.9)
+E("s7-u4-cr-conclusion", 4, ["SC7.12.9"], 2, "var", varset([
   function () {
     return textq("A class began with this idea: 'Adding sand to a clay soil will not change how it drains, because the clay will still be there.' They tested pure clay (drainage time 168 s), then clay mixed with sand (74 s), then clay mixed with twice as much sand (38 s), using the same volume of soil and water each time. State a conclusion from this data, and explain how the data supports or refutes the class's initial idea.",
       ["Conclusion: adding sand makes clay soil drain faster, and more sand makes it faster still. The initial idea is refuted: the drainage time fell from 168 s to 74 s to 38 s as sand was added, even though the clay was still present in every mixture. Explanation: the sand's larger particles open larger spaces in the mixture, raising its permeability"],
@@ -7418,4 +7554,4 @@ window.__BANK_BIMODAL={"s7-u1-boreal-effects":"b","s7-u1-boreal-practice":"b","s
    the entry's level under the adopted criteria card, shown in
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
-window.__BANK_LEVELBASIS={};
+window.__BANK_LEVELBASIS={"s7-u1-cr-boreal-example":"produce the taught boreal ecology to harvesting practice example (SC7.2.5)","s7-u1-cr-data-display":"describe a regrowth graph and produce the taught succession account (SC7.3.9, SC7.1.8)","s7-u1-cr-defend-position":"defend a given position with two supplied findings (SC7.3.10)","s7-u1-cr-design-experiment":"assemble a design from the elements the stem names (SC7.3.8)","s7-u1-cr-effect-chain":"run the taught abiotic change effects chain on a described scenario (SC7.1.1, SC7.1.2)","s7-u1-cr-energy-flow":"produce the taught energy flow and loss account for a named food chain (SC7.1.5)","s7-u1-cr-habitat-defence":"defend a habitat protection course of action with its cost faced (SC7.2.7)","s7-u1-cr-harvest-decision":"weigh two harvest plans on environmental and employment considerations into a defended decision (SC7.2.4)","s7-u1-cr-web-change":"trace a population change through a food web (SC7.1.6)","s7-u1-cr-web-interpret":"read a food web: producers, arrow meaning, one traced effect (SC7.2.2)","s7-u1-design-flaw":"spot the two-variables-at-once confound in a described design (SC7.3.8)","s7-u1-evaluate-next-step":"recognize the process fix that spreads skills across a team (SC7.3.6)","s7-u1-graph-interpret":"recognize the taught competition explanation of a growth curve (SC7.3.9)","s7-u1-record-plan":"recognize the conditions that make field records comparable (SC7.3.3)","s7-u1-succession-claim":"judge a succession claim against a described evidence record (SC7.1.8)","s7-u1-succession-data":"read a data trend and match it to the taught succession account (SC7.1.8)","s7-u1-succession-predict":"apply the taught succession sequence to predict the next stage (SC7.3.11)","s7-u1-web-predict":"identify the population directly affected in a food web (SC7.2.2)","s7-u1-web-removal":"trace direct feeding links in a food web figure (SC7.1.6)","s7-u2-absorb-lab":"read the absorption graph and recognize the lab's control caution (SC7.4.6)","s7-u2-cr-conclusion":"judge a two-part hypothesis by the fair comparisons in given results (SC7.6.9)","s7-u2-cr-design-test":"assemble a fair test design from the elements the stem names (SC7.6.6)","s7-u2-cr-heating-decision":"weigh heating technologies against a family's situation into a defended choice (SC7.5.5)","s7-u2-cr-inquiry":"state a conclusion from plateau results and judge the hypothesis (SC7.6.3)","s7-u2-cr-instrument-design":"select and justify instruments for described jobs in cued parts (SC7.4.1)","s7-u2-cr-plateau":"read plateau temperatures and produce the taught change of state account (SC7.4.4)","s7-u2-cr-pump-chain":"produce the taught evaporation and condensation chain behind the heat pump (SC7.5.7)","s7-u2-cr-temp-explain":"produce the taught particle account of temperature (SC7.4.2)","s7-u2-cr-transfer-explain":"place the three taught heat transfer accounts in a scene (SC7.4.5)","s7-u2-display-absorb":"read the absorption graph and apply the taught emission principle (SC7.6.8, SC7.6.5)","s7-u2-experiment-chain":"spot the confounded variable in a described investigation (SC7.6.3)","s7-u2-graph-choice":"read melting and boiling plateaus off a heating curve (SC7.6.5)","s7-u2-instrument-choose":"match taught instrument properties to described jobs (SC7.4.1)","s7-u2-instrument-error":"recognize the taught instrument cautions in described set-ups (SC7.4.1)","s7-u2-instrument-extremes":"match taught instrument properties to extreme jobs (SC7.4.1)","s7-u2-particle-speed":"recognize the taught particle explanation of warming (SC7.4.2)","s7-u2-thermometer-test":"recognize what makes an instrument test sound (SC7.6.1)","s7-u3-controls-judge":"spot the confounded volume in a reported solubility comparison (SC7.9.5)","s7-u3-cr-best-fit":"run the taught line of best fit routine in cued parts (SC7.9.3)","s7-u3-cr-classify":"classify a mixture from lab observations against the taught criteria (SC7.7.2)","s7-u3-cr-concentration":"compare concentrations at a common volume (SC7.7.4)","s7-u3-cr-design-solubility":"assemble a solubility study design from the elements the stem names (SC7.9.5)","s7-u3-cr-dissolving":"produce the taught particle account of dissolving (SC7.7.3)","s7-u3-cr-salt-decision":"weigh road salt's effects across three categories into a defended recommendation (SC7.8.6)","s7-u3-cr-separate":"choose and explain a separation method from component properties (SC7.7.6)","s7-u3-cr-three-part":"run the taught two-step separation sequence in order (SC7.7.7)","s7-u3-delimit-plan":"judge a plan against its own delimited question (SC7.9.2)","s7-u3-extrapolate":"extrapolate a solubility line of best fit and read the value (SC7.9.3)","s7-u3-salt-science":"apply the stated particle-count principle to de-icing chemicals (SC7.8.5)","s7-u3-separation-property":"name the property a described separation exploits (SC7.7.6)","s7-u3-solubility-gas-claim":"judge a gas solubility claim against described observations (SC7.7.5)","s7-u4-cr-big-picture":"connect three given observations to the taught sea floor spreading explanation (SC7.11.3)","s7-u4-cr-change-explain":"produce the taught theory-change account for one body of evidence (SC7.11.4)","s7-u4-cr-conclusion":"state a conclusion from drainage data and judge the initial idea (SC7.12.9)","s7-u4-cr-design-investigation":"assemble a fair test design from the elements the stem names (SC7.12.5)","s7-u4-cr-distribution":"describe the event distribution and produce the taught plate boundary inference (SC7.10.5)","s7-u4-cr-event-compare":"compare earthquake and eruption causes and effects from the taught accounts (SC7.10.4)","s7-u4-cr-mineral-tests":"select taught mineral tests that distinguish a look-alike pair (SC7.10.1)","s7-u4-cr-mountain-explain":"produce the taught collision account of the Himalayas (SC7.10.6)","s7-u4-cr-pattern":"describe drainage data and produce the taught permeability account (SC7.12.8)","s7-u4-cr-rock-journey":"trace a rock cycle journey naming the processes in order (SC7.10.2)","s7-u4-cr-theory-evolved":"produce the taught drift to plate tectonics account in named parts (SC7.11.1)","s7-u4-cr-timeline":"order first appearances by era and justify one boundary (SC7.10.7)","s7-u4-cr-weathering":"trace cliff material to soil or sedimentary rock through the taught processes (SC7.10.8)","s7-u4-new-evidence":"recognize the taught evidence account for plate tectonics (SC7.11.1)","s7-u4-pattern-infer":"infer the taught relationship from a plotted or tabulated pattern (SC7.12.8)","s7-u4-question-best":"recognize the strongest investigable question by the taught criteria (SC7.12.4)","s7-u4-ring-of-fire":"recall what the Ring of Fire coincides with (SC7.10.5)"};

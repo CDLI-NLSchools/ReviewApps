@@ -1,3 +1,6 @@
+// CRMARKS: s7-u4-cr-soil-choice=2
+// CRMARKS: s7-u4-cr-mineral-identify=4
+// CRMARKS: s7-u4-cr-soil-formation=3
 /* Science 7, Unit 4: Earth's Crust (built Nov 15, 2026).
    85 entries across the strand's 25 indicators: Knowledge SC7.10.1
    to SC7.10.9, STSE SC7.11.1 to SC7.11.7, Skills SC7.12.1 to
@@ -33,6 +36,120 @@
 // CRMARKS: s7-u4-cr-table-display=2
 // CRMARKS: s7-u4-cr-pattern=3
 // CRMARKS: s7-u4-cr-conclusion=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: s7-u4-mineral-properties=2
+// CRMARKS: s7-u4-mohs-order=2
+// CRMARKS: s7-u4-streak-reliable=3
+// CRMARKS: s7-u4-rock-families=2
+// CRMARKS: s7-u4-igneous-cooling=2
+// CRMARKS: s7-u4-cycle-diagram=2
+// CRMARKS: s7-u4-sedimentary-form=3
+// CRMARKS: s7-u4-metamorphic-parent=3
+// CRMARKS: s7-u4-earth-layers=2
+// CRMARKS: s7-u4-study-tech=3
+// CRMARKS: s7-u4-earthquake-why=2
+// CRMARKS: s7-u4-volcano-where=3
+// CRMARKS: s7-u4-event-effects=3
+// CRMARKS: s7-u4-distribution-data=2
+// CRMARKS: s7-u4-ring-of-fire=4
+// CRMARKS: s7-u4-fold-fault=2
+// CRMARKS: s7-u4-mountain-process=3
+// CRMARKS: s7-u4-era-order=2
+// CRMARKS: s7-u4-weathering-types=2
+// CRMARKS: s7-u4-frost-wedging=2
+// CRMARKS: s7-u4-winter-chime=3
+// CRMARKS: s7-u4-soil-texture=2
+// CRMARKS: s7-u4-soil-form=2
+// CRMARKS: s7-u4-soil-drainage=3
+// CRMARKS: s7-u4-boundaries=2
+// CRMARKS: s7-u4-convection=3
+// CRMARKS: s7-u4-new-evidence=4
+// CRMARKS: s7-u4-canadian-match=2
+// CRMARKS: s7-u4-canadian-scenario=2
+// CRMARKS: s7-u4-evidence-link=3
+// CRMARKS: s7-u4-change-timeline=2
+// CRMARKS: s7-u4-change-why=3
+// CRMARKS: s7-u4-drift-identify=2
+// CRMARKS: s7-u4-drift-evidence=3
+// CRMARKS: s7-u4-drift-flaw=3
+// CRMARKS: s7-u4-shift-contrast=3
+// CRMARKS: s7-u4-past-explanations=2
+// CRMARKS: s7-u4-past-purpose=3
+// CRMARKS: s7-u4-key-mineral=2
+// CRMARKS: s7-u4-key-mineral-2=3
+// CRMARKS: s7-u4-key-choose=3
+// CRMARKS: s7-u4-method-match=2
+// CRMARKS: s7-u4-method-plan=3
+// CRMARKS: s7-u4-mineral-id=2
+// CRMARKS: s7-u4-mineral-id-2=3
+// CRMARKS: s7-u4-mineral-pair=3
+// CRMARKS: s7-u4-cycle-path=3
+// CRMARKS: s7-u4-fizz-variables=2
+// CRMARKS: s7-u4-fair-test-design=3
+// CRMARKS: s7-u4-instrument-read=2
+// CRMARKS: s7-u4-instrument-choose=2
+// CRMARKS: s7-u4-table-build=2
+// CRMARKS: s7-u4-conclusion-refute=3
+// CRMARKS: s7-u4-mountain-scenario=3
+// CRMARKS: s7-u4-event-order=3
+// CRMARKS: s7-u4-soil-feel-test=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: s7-u4-mineral-properties=a
+// BIMODAL: s7-u4-mohs-order=b
+// BIMODAL: s7-u4-streak-reliable=b
+// BIMODAL: s7-u4-rock-families=a
+// BIMODAL: s7-u4-igneous-cooling=b
+// BIMODAL: s7-u4-cycle-diagram=b
+// BIMODAL: s7-u4-sedimentary-form=b
+// BIMODAL: s7-u4-metamorphic-parent=a
+// BIMODAL: s7-u4-earth-layers=b
+// BIMODAL: s7-u4-study-tech=b
+// BIMODAL: s7-u4-earthquake-why=b
+// BIMODAL: s7-u4-volcano-where=b
+// BIMODAL: s7-u4-event-effects=b
+// BIMODAL: s7-u4-distribution-data=b
+// BIMODAL: s7-u4-ring-of-fire=b
+// BIMODAL: s7-u4-fold-fault=b
+// BIMODAL: s7-u4-mountain-process=b
+// BIMODAL: s7-u4-era-order=a
+// BIMODAL: s7-u4-weathering-types=b
+// BIMODAL: s7-u4-frost-wedging=b
+// BIMODAL: s7-u4-winter-chime=b
+// BIMODAL: s7-u4-soil-texture=b
+// BIMODAL: s7-u4-soil-form=b
+// BIMODAL: s7-u4-soil-drainage=b
+// BIMODAL: s7-u4-boundaries=b
+// BIMODAL: s7-u4-convection=b
+// BIMODAL: s7-u4-new-evidence=b
+// BIMODAL: s7-u4-canadian-match=b
+// BIMODAL: s7-u4-canadian-scenario=b
+// BIMODAL: s7-u4-evidence-link=b
+// BIMODAL: s7-u4-change-timeline=b
+// BIMODAL: s7-u4-change-why=b
+// BIMODAL: s7-u4-drift-identify=b
+// BIMODAL: s7-u4-drift-evidence=b
+// BIMODAL: s7-u4-drift-flaw=b
+// BIMODAL: s7-u4-shift-contrast=b
+// BIMODAL: s7-u4-past-explanations=b
+// BIMODAL: s7-u4-past-purpose=b
+// BIMODAL: s7-u4-key-mineral=a
+// BIMODAL: s7-u4-key-mineral-2=a
+// BIMODAL: s7-u4-key-choose=b
+// BIMODAL: s7-u4-method-match=b
+// BIMODAL: s7-u4-method-plan=b
+// BIMODAL: s7-u4-mineral-id=a
+// BIMODAL: s7-u4-mineral-id-2=a
+// BIMODAL: s7-u4-mineral-pair=b
+// BIMODAL: s7-u4-cycle-path=b
+// BIMODAL: s7-u4-fizz-variables=a
+// BIMODAL: s7-u4-fair-test-design=b
+// BIMODAL: s7-u4-instrument-read=b
+// BIMODAL: s7-u4-instrument-choose=b
+// BIMODAL: s7-u4-table-build=b
+// BIMODAL: s7-u4-conclusion-refute=b
+// BIMODAL: s7-u4-mountain-scenario=b
+// BIMODAL: s7-u4-event-order=a
+// BIMODAL: s7-u4-soil-feel-test=b
 
 /* ---------- SC7.10.1 Classify minerals by physical properties ---------- */
 
@@ -101,7 +218,9 @@ E("s7-u4-streak-reliable", 4, ["SC7.10.1"], 2, "var", varset([
   }
 ]), ["Colour is the property that varies most between samples of one mineral.", "The streak is the colour of the mineral as a powder, and it stays constant."]);
 
-E("s7-u4-cr-mineral-tests", 4, ["SC7.10.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two discriminating tests are selected from the taught mineral test repertoire (hardness, streak, acid, cleavage) and the expected result for each mineral is recalled accurately. Level 2 boundary.
+// LEVELBASIS: s7-u4-cr-mineral-tests=select taught mineral tests that distinguish a look-alike pair (SC7.10.1)
+E("s7-u4-cr-mineral-tests", 4, ["SC7.10.1"], 2, "var", varset([
   function () {
     return textq("Two mineral samples look almost alike: both are brassy yellow with a metallic shine. One is gold and the other is pyrite. Describe TWO tests you could do to tell them apart, and state what result each test would give for gold and for pyrite.",
       ["Any two of: streak test (gold leaves a yellow streak, pyrite a greenish-black streak); hardness test (gold is soft, about 2.5 to 3, and can be scratched by a copper penny or nail, pyrite is hard, about 6 to 6.5, and cannot); shape test (gold is malleable and flattens when hammered, pyrite is brittle and shatters)"],
@@ -212,7 +331,9 @@ E("s7-u4-metamorphic-parent", 4, ["SC7.10.2"], 2, "gen", function () {
     "Each parent rock has its metamorphic product: limestone becomes marble, shale becomes slate, sandstone becomes quartzite, and granite becomes gneiss.", {});
 }, ["The parent rock decides the product: the minerals are rearranged, not replaced.", "If you know two of the four pairs for certain, use them to eliminate."]);
 
-E("s7-u4-cr-rock-journey", 4, ["SC7.10.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The journey runs the taught rock cycle processes in their canonical order; the variant offering a choice of starting rock still runs the same taught paths. Recognition test.
+// LEVELBASIS: s7-u4-cr-rock-journey=trace a rock cycle journey naming the processes in order (SC7.10.2)
+E("s7-u4-cr-rock-journey", 4, ["SC7.10.2"], 2, "var", varset([
   function () {
     return textq("Choose ONE starting rock: a granite, a sandstone, or a slate. Describe a journey that rock could take through the rock cycle until it becomes a rock of a DIFFERENT family. Name each process in your journey, in order.",
       ["A complete journey names the starting rock, at least two processes in order (from weathering and erosion, compaction and cementation, heat and pressure, melting, cooling), and a finishing rock from a different family. Example: granite is weathered and eroded into sediments; the sediments are compacted and cemented into sandstone (sedimentary)"],
@@ -343,7 +464,9 @@ E("s7-u4-event-effects", 4, ["SC7.10.4"], 2, "var", varset([
   }
 ]), ["Match the effect to the event's setting: sea floor earthquakes move water; bulging mountainsides fall.", "Watch for effects borrowed from the wrong event type."]);
 
-E("s7-u4-cr-event-compare", 4, ["SC7.10.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Cause and one effect for each event are the canonical accounts in cued parts; the comparison point (warning time, or how effects differ with distance) is a small addition inside a taught whole. Recognition test.
+// LEVELBASIS: s7-u4-cr-event-compare=compare earthquake and eruption causes and effects from the taught accounts (SC7.10.4)
+E("s7-u4-cr-event-compare", 4, ["SC7.10.4"], 2, "var", varset([
   function () {
     return textq("A coastal town sits near a plate boundary where earthquakes occur offshore, and a volcano stands 60 km inland. Compare an earthquake and a volcanic eruption as risks to this town: for EACH event, state its cause and one effect the town could experience.",
       ["Earthquake: caused by rock under stress snapping or slipping along a fault as plates move; effects include shaking that damages buildings, and, because it is offshore, a possible tsunami. Volcano: caused by magma rising through the crust and erupting; effects include ash fall over the town, lava or mudflows nearer the volcano, and gases. Full credit compares cause and effect for both events"],
@@ -395,7 +518,9 @@ E("s7-u4-distribution-map", 4, ["SC7.10.5"], 2, "var", varset([
   }
 ]), ["Read the map as a whole first: where are the points dense, and where are they absent?", "Compare the two symbols belt by belt before judging the claim."]);
 
-E("s7-u4-ring-of-fire", 4, ["SC7.10.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. One recalled association finishes the item: the belt coincides with the boundaries of the plate under the Pacific, the unit's central taught fact, asked directly against distractors that fail on their face. Level 1 boundary.
+// LEVELBASIS: s7-u4-ring-of-fire=recall what the Ring of Fire coincides with (SC7.10.5)
+E("s7-u4-ring-of-fire", 4, ["SC7.10.5"], 1, "var", varset([
   function () {
     var q = mcq("Use the map. The dense belt of earthquakes and volcanoes around the edge of the Pacific Ocean is called the Ring of Fire. What does this belt coincide with?",
       "The boundaries of the plate that lies under the Pacific Ocean, where it meets the plates around it",
@@ -418,7 +543,9 @@ E("s7-u4-ring-of-fire", 4, ["SC7.10.5"], 3, "var", varset([
   }
 ]), ["A belt of events is a boundary made visible; ask what the belt outlines.", "Test each option against the map: does the belt follow the equator, the coasts, or something else?"]);
 
-E("s7-u4-cr-distribution", 4, ["SC7.10.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The pattern is described from the map and the inference drawn is the unit's standard one (the belts are the plate boundaries), reasoned through the taught boundary processes. Recognition test.
+// LEVELBASIS: s7-u4-cr-distribution=describe the event distribution and produce the taught plate boundary inference (SC7.10.5)
+E("s7-u4-cr-distribution", 4, ["SC7.10.5"], 2, "var", varset([
   function () {
     var q = textq("Use the map of earthquake and volcano locations. (a) Describe the pattern in where these events occur. (b) Infer the relationship between the pattern and plate boundaries, and explain your reasoning.",
       ["(a) The events are not evenly spread: they cluster in belts, around the Pacific Ocean, down the middle of the Atlantic, and across the Mediterranean to the Himalayas, with large areas (central continents, much of the ocean floors away from the belts) nearly empty. (b) The belts coincide with plate boundaries: the events happen where plates meet, because that is where plates dive, pull apart or slide, stressing rock (earthquakes) and letting magma rise (volcanoes). The map's pattern is evidence for the plate model"],
@@ -468,7 +595,9 @@ E("s7-u4-mountain-process", 4, ["SC7.10.6"], 2, "var", varset([
   }
 ]), ["Three builders: squeezing (folding and faulting), stacking (volcanic), and neither erosion nor deposition raises a range.", "Time is a clue: a mountain that appears in a year was stacked, not squeezed."]);
 
-E("s7-u4-cr-mountain-explain", 4, ["SC7.10.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The explanation is the canonical continent collision account (converging plates, crust too buoyant to sink, folding and faulting upward, still converging) produced on cue. Recognition test.
+// LEVELBASIS: s7-u4-cr-mountain-explain=produce the taught collision account of the Himalayas (SC7.10.6)
+E("s7-u4-cr-mountain-explain", 4, ["SC7.10.6"], 2, "var", varset([
   function () {
     return textq("The Himalayas are still growing taller today. Using plate tectonics, explain how this mountain range formed and why it is still rising.",
       ["Two plates carrying continents are converging; neither continent sinks easily, so the collision squeezes the rock between them, which folds and faults upward into mountains. The plates are still converging today, so the squeezing continues and the range keeps rising (while erosion wears it down)"],
@@ -514,7 +643,9 @@ E("s7-u4-era-scale", 4, ["SC7.10.7"], 2, "var", varset([
   }
 ]), ["The strip is drawn to scale: judge lengths, not the fame of the events.", "Recent does not mean long: the era we live in is the shortest on the strip."]);
 
-E("s7-u4-cr-timeline", 4, ["SC7.10.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The four events are ordered by the taught era sequence, and one boundary is justified from the era definitions the course teaches. Level 2 boundary.
+// LEVELBASIS: s7-u4-cr-timeline=order first appearances by era and justify one boundary (SC7.10.7)
+E("s7-u4-cr-timeline", 4, ["SC7.10.7"], 2, "var", varset([
   function () {
     return textq("A student is building a chronological model of Earth's history as a timeline. Place these four events in order from oldest to most recent, and justify where you placed ONE of the boundaries between the eras: first life forms appear; first fish appear; first mammals appear; first humans appear.",
       ["Order: first life forms (Precambrian); first fish (Paleozoic); first mammals (Mesozoic); first humans (Cenozoic). A justified boundary names an era change and the event that marks it, for example the Paleozoic to Mesozoic boundary is placed where new dominant life (mammals, flowering plants) appears after the era of fish and forests, or the Cenozoic is justified as the era in which humans appear, the most recent era"],
@@ -602,7 +733,9 @@ E("s7-u4-winter-chime", 4, ["SC7.10.8"], 2, "var", varset([
   }
 ]), ["Sort each damage type first: broken, or chemically changed?", "A protection only works on the process it blocks: coatings block reactions, shields block impacts."]);
 
-E("s7-u4-cr-weathering", 4, ["SC7.10.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The chain (weathering at the cliff, erosion and transport, then soil formation or burial, compaction and cementation) is the canonical process sequence produced in order. Recognition test.
+// LEVELBASIS: s7-u4-cr-weathering=trace cliff material to soil or sedimentary rock through the taught processes (SC7.10.8)
+E("s7-u4-cr-weathering", 4, ["SC7.10.8"], 2, "var", varset([
   function () {
     return textq("A granite cliff stands above a river. Explain how material from this cliff could, over a very long time, end up as part of a soil or a sedimentary rock. Name the processes in order.",
       ["Weathering breaks the cliff down (frost wedging in cracks, root action, chemical weathering of its minerals); erosion (gravity dropping pieces, the river carrying them) moves the material; the pieces are broken down further as they travel; where the material settles and stays, it can build soil in place (with decaying organic matter added) or be buried, compacted and cemented into sedimentary rock"],
@@ -742,7 +875,9 @@ E("s7-u4-convection", 4, ["SC7.11.1"], 2, "var", varset([
   }
 ]), ["The soup pot is a model: rising, spreading, sinking, in a slow loop.", "Ask what problem the idea solved. The theory before it had a famous missing piece."]);
 
-E("s7-u4-new-evidence", 4, ["SC7.11.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught evidence account (spreading predicted the age pattern; sonar, magnetometers and drilling together established it) recognized among inversions. Recognition test.
+// LEVELBASIS: s7-u4-new-evidence=recognize the taught evidence account for plate tectonics (SC7.11.1)
+E("s7-u4-new-evidence", 4, ["SC7.11.1"], 2, "var", varset([
   function () {
     return mcq("In the 1960s, drilling ships brought up rock samples from the ocean floor. The rocks were youngest at the mid-ocean ridges and older farther away, on both sides. Why was this evidence so powerful for plate tectonics?",
       "It showed new crust forming at the ridges and spreading outward, exactly as sea floor spreading predicted",
@@ -761,7 +896,9 @@ E("s7-u4-new-evidence", 4, ["SC7.11.1"], 3, "var", varset([
   }
 ]), ["Judge evidence by what it confirms: a prediction that comes true carries weight.", "Three tools, three different kinds of data, one conclusion: check that the conclusion uses all three."]);
 
-E("s7-u4-cr-theory-evolved", 4, ["SC7.11.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Wegener's evidence, the missing mechanism and the new evidence are the canonical theory-change account in the three parts the stem names. Recognition test.
+// LEVELBASIS: s7-u4-cr-theory-evolved=produce the taught drift to plate tectonics account in named parts (SC7.11.1)
+E("s7-u4-cr-theory-evolved", 4, ["SC7.11.1"], 2, "var", varset([
   function () {
     return textq("Explain how the explanation of the moving Earth changed from Wegener's continental drift to modern plate tectonics. In your answer, name the evidence Wegener started with, the problem his theory could not solve, and the new evidence that solved it.",
       ["Wegener's evidence: the fit of the continents, matching fossils across oceans, matching rock layers, and climate evidence such as coal in Antarctica. The problem: no mechanism; he could not say what force moved the continents, so most scientists rejected the theory. The new evidence: sonar mapping of mid-ocean ridges, magnetometer records of magnetic stripes, and deep sea drilling showing the ocean floor aging away from the ridges, leading to sea floor spreading and convection currents as the mechanism. The theory that resulted (plate tectonics) has whole plates, continents and ocean floor together, moving"],
@@ -849,7 +986,9 @@ E("s7-u4-evidence-link", 4, ["SC7.11.3"], 2, "var", varset([
   }
 ]), ["Strong cases pair independent observations that point the same way.", "Ask of each option: if this were true, would it actually support the claim?"]);
 
-E("s7-u4-cr-big-picture", 4, ["SC7.11.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The single explanation connecting the three given observations is sea floor spreading, the unit's standard synthesis, taught as its set piece on how explanations are built. Recognition test. Near call recorded in the audit table.
+// LEVELBASIS: s7-u4-cr-big-picture=connect three given observations to the taught sea floor spreading explanation (SC7.11.3)
+E("s7-u4-cr-big-picture", 4, ["SC7.11.3"], 2, "var", varset([
   function () {
     return textq("In the 1950s, scientists had three separate observations: a mountain ridge runs down the middle of the Atlantic Ocean; the rocks of the ocean floor carry stripes of normal and reversed magnetism; and the ocean floor is youngest in the middle and older toward the continents. Explain how scientists connected these separate observations into ONE explanation.",
       ["The three observations fit a single process: new crust forms at the ridge (explaining the ridge and the young rocks there), spreads outward carrying the magnetic record with it (explaining the matching stripes), and ages as it travels (explaining the age pattern). The explanation, sea floor spreading, is built by finding the relationship among the observations, not from any one of them alone"],
@@ -897,7 +1036,9 @@ E("s7-u4-change-why", 4, ["SC7.11.4"], 2, "var", varset([
   }
 ]), ["A theory can have true evidence and still fail: check for the missing mechanism.", "Understanding changes when evidence changes; look for the new instrument or data set."]);
 
-E("s7-u4-cr-change-explain", 4, ["SC7.11.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Before, evidence and after are the canonical fixed-Earth to plate tectonics account in three cued parts, for either body of evidence the stem offers. Recognition test.
+// LEVELBASIS: s7-u4-cr-change-explain=produce the taught theory-change account for one body of evidence (SC7.11.4)
+E("s7-u4-cr-change-explain", 4, ["SC7.11.4"], 2, "var", varset([
   function () {
     return textq("Describe how scientific understanding of the forces that shape the Earth changed as ONE of these bodies of evidence was collected: the magnetic stripes in the ocean floor, OR the ages of ocean floor rocks from drilling. In your answer, state what scientists believed before the evidence, what the evidence showed, and how the understanding changed.",
       ["Before: the ocean floor was assumed old and unchanging, and continents were widely believed fixed (drift rejected). The magnetic stripes showed bands of normal and reversed magnetism matching on both sides of the mid-ocean ridge, a record of the floor spreading from the ridge; OR the drilling ages showed the floor youngest at the ridge and older with distance, proving new crust forms at ridges. After: the floor itself moves, carrying continents as parts of plates; the fixed-Earth understanding gave way to plate tectonics"],
@@ -1255,7 +1396,9 @@ E("s7-u4-question-identify", 4, ["SC7.12.4"], 1, "var", varset([
   }
 ]), ["Investigable means evidence can be brought to bear: samples, observations, comparisons.", "Questions of taste, purpose or exact distant futures cannot be investigated, however interesting they are."]);
 
-E("s7-u4-question-best", 4, ["SC7.12.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the only candidate meeting the taught criteria for an investigable question (observable differences, measurable with the tools named); the rest are taste, uncountable or definitional. Recognition test.
+// LEVELBASIS: s7-u4-question-best=recognize the strongest investigable question by the taught criteria (SC7.12.4)
+E("s7-u4-question-best", 4, ["SC7.12.4"], 2, "var", varset([
   function () {
     return mcq("After studying the rock cycle, a student still has a question and wants one that could drive a real investigation with rock samples, a freezer, water and a tumbler of sand. Which question is strongest?",
       "Does freezing and thawing water in rock cracks break rock faster than tumbling the same rock in sand and water?",
@@ -1343,7 +1486,9 @@ E("s7-u4-fair-test-design", 4, ["SC7.12.5"], 2, "var", varset([
   }
 ]), ["Fair means one difference only: the thing being tested.", "A discovered unfairness is fixed by redoing the trial properly, not by adjusting the numbers."]);
 
-E("s7-u4-cr-design-investigation", 4, ["SC7.12.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem names every element the design must state (hypothesis, manipulated and responding variables, at least two controls, set-up); what remains is assembly of the taught frame. Negative test.
+// LEVELBASIS: s7-u4-cr-design-investigation=assemble a fair test design from the elements the stem names (SC7.12.5)
+E("s7-u4-cr-design-investigation", 4, ["SC7.12.5"], 2, "var", varset([
   function () {
     return textq("Design a fair test to answer this question: does the size of a soil's particles affect how fast water drains through it? In your design, state a hypothesis, name the manipulated variable, the responding variable and at least two variables you would control, and describe briefly how you would set the test up. (This entry is for practice and teacher-picked sets; it is not drawn by the unit test convention.)",
       ["A complete design: hypothesis linking particle size to drainage speed; manipulated variable the soil type (particle size: sand, loam, clay or gravel); responding variable the time for a fixed volume of water (for example 25 mL) to drain through; controls such as same volume of soil, same cup and filter, same volume and pouring of water, same preparation; a set-up repeating the timing for each soil under identical conditions"],
@@ -1462,7 +1607,9 @@ E("s7-u4-pattern-drainage", 4, ["SC7.12.8"], 2, "var", varset([
   }
 ]), ["Order the samples by particle size first, then read the times in that order.", "A pattern you cannot predict from is a pattern you have not really read."]);
 
-E("s7-u4-pattern-infer", 4, ["SC7.12.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The relationship inferred is the taught one (the harder material scratches the softer; composition, not rock family, drives the acid reaction) read off a clean data pattern. Level 2 boundary.
+// LEVELBASIS: s7-u4-pattern-infer=infer the taught relationship from a plotted or tabulated pattern (SC7.12.8)
+E("s7-u4-pattern-infer", 4, ["SC7.12.8"], 2, "var", varset([
   function () {
     return mcq("In the fizz test, the results were: granite no fizz, sandstone no fizz, shale no fizz, chalk strong fizz, marble strong fizz, limestone strong fizz. Marble is metamorphosed limestone, and chalk is a soft form of limestone. Which inference best explains the pattern?",
       "The fizzing rocks are all forms of the same material (limestone), so the acid reaction depends on what the rock is made of, not on the rock family it belongs to",
@@ -1481,7 +1628,9 @@ E("s7-u4-pattern-infer", 4, ["SC7.12.8"], 3, "var", varset([
   }
 ]), ["Group the results two ways (by family, by composition; by colour, by hardness) and see which grouping explains the split.", "The explaining variable is the one whose groups line up perfectly with the outcomes."]);
 
-E("s7-u4-cr-pattern", 4, ["SC7.12.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The pattern is described from the given drainage times and the explanation is the canonical pore size and permeability account applied to them. Recognition test.
+// LEVELBASIS: s7-u4-cr-pattern=describe drainage data and produce the taught permeability account (SC7.12.8)
+E("s7-u4-cr-pattern", 4, ["SC7.12.8"], 2, "var", varset([
   function () {
     return textq("A class tested how long 25 mL of water took to drain through four soils: gravel 6 s, sand 14 s, loam 47 s, clay 168 s. (a) Describe the pattern in the data. (b) Explain the relationship between the soils' particle sizes and the drainage times, using the idea of spaces between particles.",
       ["(a) Drainage time increases steadily as the soil gets finer: gravel fastest, then sand, then loam, with clay far slower than all the others. (b) Larger particles leave larger connected spaces (pores) between them, so water moves through quickly (high permeability); fine clay particles pack tightly with tiny spaces, so water creeps through slowly even though the clay can hold a lot of water in total"],
@@ -1521,7 +1670,9 @@ E("s7-u4-conclusion-refute", 4, ["SC7.12.9"], 2, "var", varset([
   }
 ]), ["When the data and the prediction disagree, the conclusion sides with the data and says so.", "A refuted prediction is a finding: state what the data points to instead."]);
 
-E("s7-u4-cr-conclusion", 4, ["SC7.12.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The conclusion and the refutation of the class's initial idea follow directly from the three given times, explained by the taught particle-space model. Level 2 boundary.
+// LEVELBASIS: s7-u4-cr-conclusion=state a conclusion from drainage data and judge the initial idea (SC7.12.9)
+E("s7-u4-cr-conclusion", 4, ["SC7.12.9"], 2, "var", varset([
   function () {
     return textq("A class began with this idea: 'Adding sand to a clay soil will not change how it drains, because the clay will still be there.' They tested pure clay (drainage time 168 s), then clay mixed with sand (74 s), then clay mixed with twice as much sand (38 s), using the same volume of soil and water each time. State a conclusion from this data, and explain how the data supports or refutes the class's initial idea.",
       ["Conclusion: adding sand makes clay soil drain faster, and more sand makes it faster still. The initial idea is refuted: the drainage time fell from 168 s to 74 s to 38 s as sand was added, even though the clay was still present in every mixture. Explanation: the sand's larger particles open larger spaces in the mixture, raising its permeability"],
@@ -1538,3 +1689,131 @@ var NO_COMPOSE_U4 = {
   "s7-u4-cr-design-investigation": true
 };
 BANK.forEach(function (e) { if (NO_COMPOSE_U4[e.id]) { e.noCompose = true; } });
+
+
+
+
+/* Lengthening tranche additions (Nov 20, 2026): depth priced in
+   Science-Test-Lengthening-Feasibility-2026-11-20.md, Sections 6-7:
+   SR on SC7.10.6, SC7.10.7, SC7.10.9 and one 2-mark Level 2 CR entry
+   closing Unit 4 Test 3's CR gap. SME-flagged. */
+
+E("s7-u4-mountain-scenario", 4, ["SC7.10.6"], 2, "var", varset([
+  { s: "Two plates push toward each other and the rock layers between them crumple into wavy bends", key: "Folding: compression bends the rock layers into folds, building folded mountains over time", d: ["Faulting: the rock breaks cleanly along a crack and the blocks on either side slide past each other vertically", "Volcanism: lava erupts at the surface and piles up into a cone-shaped mountain", "Erosion: wind and water carve the rock away until only the mountains are left"] },
+  { s: "Rock along a crack breaks, and one block is pushed up while the other drops down", key: "Faulting: the rock breaks along a fault and the blocks move, raising fault-block mountains", d: ["Folding: compression from the moving plates bends the rock layers into smooth waves without breaking them apart", "Volcanism: magma erupts at the surface and builds a cone of lava and ash", "Deposition: sediments settle in layers and harden into rock over a long time"] },
+  { s: "Magma erupts at the surface again and again, and the lava and ash pile up into a cone-shaped peak", key: "Volcanism: erupted material builds up layer by layer into a volcanic mountain", d: ["Folding: the cooling lava bends itself into wavy folded layers as it piles up around the vent over the years", "Faulting: blocks of hardened lava slide past each other to form the cone", "Erosion: the cone is carved out of a solid block of rock by wind and rain"] },
+  { s: "The Appalachian Mountains of eastern Canada show long ridges of bent and tilted sedimentary rock", key: "Folding and uplift from an ancient plate collision bent the layers and raised the whole range", d: ["Recent lava flows from volcanoes built the long ridges layer by layer over the bent sedimentary rock beneath them", "Glaciers stacked the loose rock into ridges during the last winter season", "The ridges are coastal sand dunes that hardened into rock in recent times"] },
+  { s: "A plateau is cut by a crack, and the block on one side rises to form a steep-faced highland", key: "Faulting: movement along the fault raised one block of rock relative to the other block", d: ["Folding: the whole plateau bent slowly upward into a smooth arch over millions of years without any breaking", "Volcanism: lava flooded evenly over the plateau and built it up on one side", "Weathering: the highland was left standing as everything around it dissolved away"] },
+  { s: "Underground magma pushes the rock layers above it upward into a dome, without erupting", key: "Uplift: pressure from the magma below raised the layers into a dome-shaped mountain", d: ["Faulting: the dome of rock dropped down along a crack in the rock beneath it as the pressure under it grew", "Erosion: rivers dug the dome out from below the surrounding rock layers", "Deposition: sediments rained down from above into a dome-shaped pile"] }
+].map(function (c) {
+  return function () {
+    return mcq("Which mountain-forming process is described here: " + c.s + "?",
+      c.key, c.d,
+      "Mountains form by folding (layers bend under compression), faulting (blocks move along breaks), volcanism (erupted material piles up) or uplift. This description matches <b>" + c.key.split(":")[0].toLowerCase() + "</b>.", {});
+  };
+})), ["Is the rock being broken by a force or dissolved by a reaction?", "Ice, roots and rubbing are physical; acids are chemical."]);
+
+E("s7-u4-event-order", 4, ["SC7.10.7"], 2, "gen", function () {
+  var events = [
+    ["The first fish appear in the oceans", 1], ["The first plants grow on land", 2], ["The first forests of tall trees spread", 3],
+    ["Dinosaurs dominate the land", 4], ["The first flowering plants appear", 5], ["Dinosaurs become extinct", 6],
+    ["The Atlantic Ocean begins to open", 7], ["The first humans appear", 8]
+  ];
+  var i = ri(0, events.length - 2), j = ri(i + 1, events.length - 1);
+  var mode = ri(0, 1), A = events[i], B = events[j];
+  if (mode === 0) {
+    return mcq("On the geological time scale, which of these events happened FIRST: \"" + A[0] + "\" or \"" + B[0] + "\"?",
+      A[0],
+      [B[0], "They happened at exactly the same time", "Neither: both happened before the Earth formed"],
+      "The geological time scale orders the major events of Earth's history. Of the two, the earlier event is <b>" + A[0].toLowerCase() + "</b>, which came before \"" + B[0].toLowerCase() + "\".", { a: A[0], b: B[0] });
+  }
+  var mid = events[ri(i, j)];
+  return mcq("Three events from Earth's history are listed. Which list puts them in the correct chronological order, earliest first?",
+    A[0] + " \u2192 " + mid[0] + " \u2192 " + B[0],
+    [B[0] + " \u2192 " + mid[0] + " \u2192 " + A[0], A[0] + " \u2192 " + B[0] + " \u2192 " + mid[0], mid[0] + " \u2192 " + A[0] + " \u2192 " + B[0]].filter(function (w) { return w !== A[0] + " \u2192 " + mid[0] + " \u2192 " + B[0]; }).concat(["All three happened in the same year"]).slice(0, 3),
+    "Chronological order follows the geological time scale: the earliest of the three is \"" + A[0].toLowerCase() + "\", then \"" + mid[0].toLowerCase() + "\", then \"" + B[0].toLowerCase() + "\". The correct order is <b>" + A[0] + " \u2192 " + mid[0] + " \u2192 " + B[0] + "</b>.", { a: A[0], b: B[0] });
+}, ["Find the event that must come first: nothing else can happen before it.", "Then chain the rest: each step makes the next one possible."]);
+
+E("s7-u4-soil-feel-test", 4, ["SC7.10.9"], 2, "var", varset([
+  { s: "The moist soil feels gritty, falls apart when squeezed, and will not form a ribbon", key: "Sandy soil: mostly sand particles, which feel gritty and do not stick together at all", d: ["Clay soil: mostly clay particles, which feel sticky in the hand and hold together in long ribbons when rolled", "Loam: an even mix of particles that holds together in a weak ribbon shape", "Silt soil: feels smooth like flour and forms long ribbons when it is rolled"] },
+  { s: "The moist soil is sticky, stains the hands, and can be rolled into a long thin ribbon", key: "Clay soil: mostly tiny clay particles, which stick together and hold a long ribbon", d: ["Sandy soil: mostly sand particles, which are gritty and never stick together in any shape, wet or dry", "Loam: an even mix of particles that cannot be rolled into a ribbon at all", "Peat soil: mostly decayed plant material, which feels spongy and springy"] },
+  { s: "The moist soil feels smooth like flour, forms a short ribbon, and is not gritty or very sticky", key: "Silt soil: mostly silt particles, which feel smooth and floury to the touch", d: ["Clay soil: forms the longest and strongest ribbons of any soil and is very sticky and heavy to handle", "Sandy soil: gritty in the hand and falls apart the moment it is squeezed", "Gravel soil: mostly stones larger than two millimetres across throughout"] },
+  { s: "The moist soil forms a weak ball that crumbles, feels slightly gritty and slightly smooth, and holds together briefly", key: "Loam: a balanced mix of sand, silt and clay particles in roughly even amounts", d: ["Pure clay: the stickiest soil of all, forming the strongest and longest ribbon of any sample in the test", "Pure sand: no ball shape can be formed from it at all, wet or dry", "Pure silt: feels exactly like dry flour and never forms any ball shape"] },
+  { s: "The dry soil pours through the fingers like beach sand and will not clump even when it is wet", key: "Sandy soil: dominated by large sand particles with big air spaces between them", d: ["Clay soil: dominated by the tiniest particles of any soil, which clump together tightly whenever they are wet", "Loam: the balanced garden soil with a mix of particle sizes throughout", "Silt soil: dominated by floury particles that pack into a smooth mass"] }
+].map(function (c) {
+  return function () {
+    return mcq("A soil sample is tested by hand. " + c.s + ". How is this soil classified?",
+      c.key, c.d,
+      "Texture class follows particle size: sand is gritty and loose, silt is smooth and floury, clay is sticky and holds ribbons, and loam is the balanced mix. <b>" + c.key + "</b>.", {});
+  };
+})), ["Gritty means sand, silky means silt, sticky and mouldable means clay.", "In the jar test, the finest particles settle last and cloud the water longest."]);
+
+E("s7-u4-cr-soil-choice", 4, ["SC7.10.9"], 2, "var", varset([
+  function () {
+    return textq("Choosing a soil for a garden (2 marks)\nA gardener can plant vegetables in one of two beds. Bed A is mostly clay: sticky when wet, hard when dry, and puddles sit on it after rain. Bed B is a loam: it crumbles in the hand, drains after rain, and stays moist for days. State which bed is better for the vegetables, and explain your choice using TWO properties of the soils. (2)",
+      ["Bed B, the loam, is better: its balanced texture drains excess water instead of puddling."],
+      "Marking points (2): 1 mark for choosing the loam. 1 mark for two linked properties (any two of: loam drains while holding moisture, its mix of particle sizes lets roots spread and air reach them, clay puddles and shuts out air when wet and cracks when dry). Model answer: Bed B is better because <b>loam drains freely yet holds moisture, while clay waterlogs when wet and hardens when dry</b>.", {});
+  },
+  function () {
+    return textq("Choosing a soil for a garden (2 marks)\nA farmer's field has two areas. Area A is sandy: water runs through it quickly and it dries out two days after rain. Area B is a clay loam: it holds water for a week but is sticky to work when wet. The farmer wants to grow a crop that needs steady moisture all summer. State which area suits the crop better, and explain your choice using TWO properties of the soils. (2)",
+      ["Area B, the clay loam, suits the crop better: its smaller particles hold water in the soil far longer."],
+      "Marking points (2): 1 mark for choosing the clay loam. 1 mark for two linked properties (any two of: clay loam's fine particles hold water against drainage, sand's large spaces let water escape quickly, the loam also holds nutrients better than sand). Model answer: Area B suits the crop because <b>its fine particles hold water and nutrients through dry spells, while the sandy area drains and dries too fast</b>.", {});
+  },
+  function () {
+    return textq("Choosing a soil for a garden (2 marks)\nA school garden club tests two soils for a new bed. Soil A feels gritty, will not form a ball, and a jar test shows it is 80% sand. Soil B forms a weak ball, feels both gritty and smooth, and the jar test shows a mix of sand, silt and clay. State which soil the club should choose for vegetables, and explain your choice using TWO properties of the soils. (2)",
+      ["Soil B should be chosen: its mixed texture holds a weak ball, showing it has enough fine particles to hold water."],
+      "Marking points (2): 1 mark for choosing Soil B. 1 mark for two linked properties (any two of: the mix drains yet holds moisture, roots can spread in it, Soil A's 80% sand drains too fast and holds few nutrients). Model answer: Soil B is the better choice because <b>its balanced texture drains after rain but still holds the moisture and nutrients vegetables need</b>.", {});
+  }
+]), ["Match the soil to the job: drainage, water holding and firmness all follow texture.", "Give two texture-linked reasons, not just a preference."]);
+
+/* CR denomination tranche additions (Nov 20, 2026): written
+   entries closing the exact CR denomination gaps named in
+   CR-Denomination-Gap-2026-11-20.md: s7-u4-cr-mineral-identify closes Unit 4 Test
+   1 (4 marks, Level 2); s7-u4-cr-soil-formation closes Unit 4 Test
+   3 (3 marks, Level 2). SME-flagged for the
+   specialist pass. */
+E("s7-u4-cr-mineral-identify", 4, ["SC7.10.1"], 2, "var", varset([
+  function () {
+    return textq("Two unknown samples are tested. The pair is calcite and quartz, in some order. Results: Sample A: hardness 3, scratched by a copper penny; white streak; glassy lustre; fizzes when a drop of dilute acid is placed on it. Sample B: hardness 7, scratches glass and is not scratched by a steel file; white streak; glassy lustre; no reaction to dilute acid. (a) Identify Sample A. (1) (b) Identify Sample B. (1) (c) Justify the identification of Sample A with TWO test results. (1) (d) Justify the identification of Sample B with TWO test results. (1) (4 marks)",
+      ["Sample A is calcite: hardness 3 and fizzing in dilute acid both fit calcite and rule out quartz. Sample B is quartz: hardness 7 and no reaction to acid both fit quartz and rule out calcite."],
+      "<b>Model answer:</b> (a) Sample A is calcite. (b) Sample B is quartz. (c) Sample A is calcite because its hardness is only 3, so a copper penny scratches it, which is far too soft for quartz; and it fizzes in dilute acid, the special reaction that identifies calcite, while quartz does not react at all. (d) Sample B is quartz because its hardness is 7, so it scratches glass and a steel file cannot scratch it, which is far too hard for calcite; and it shows no reaction to dilute acid, ruling calcite out. The streak and lustre are the same for both samples, so those results cannot separate the pair.<br><br><b>Marking points:</b> 1 mark for Sample A identified as calcite. 1 mark for Sample B identified as quartz. 1 mark for Sample A justified with two test results that fit calcite (hardness 3, or acid fizz). 1 mark for Sample B justified with two test results that fit quartz (hardness 7, or no acid reaction).", {});
+  },
+  function () {
+    return textq("Two unknown samples are tested. The pair is hematite and magnetite, in some order. Results: Sample A: dark grey to black; metallic lustre; streak red-brown; hardness about 6; not attracted to a magnet. Sample B: black; metallic lustre; streak black; hardness about 6; strongly attracted to a magnet. (a) Identify Sample A. (1) (b) Identify Sample B. (1) (c) Justify the identification of Sample A with TWO test results. (1) (d) Justify the identification of Sample B with TWO test results. (1) (4 marks)",
+      ["Sample A is hematite: its red-brown streak is the decisive result, and it is not magnetic. Sample B is magnetite: its black streak and strong attraction to a magnet both fit magnetite and rule out hematite."],
+      "<b>Model answer:</b> (a) Sample A is hematite. (b) Sample B is magnetite. (c) Sample A is hematite because its streak is red-brown, the signature streak of hematite, whatever colour the sample itself appears; and it is not attracted to a magnet, which rules out magnetite, the look-alike it is most often confused with. (d) Sample B is magnetite because it is strongly attracted to a magnet, a property hematite does not show; and its streak is black, matching magnetite and not the red-brown streak of hematite. Hardness and lustre are about the same for the two, so they cannot do the separating.<br><br><b>Marking points:</b> 1 mark for Sample A identified as hematite. 1 mark for Sample B identified as magnetite. 1 mark for Sample A justified with two test results that fit hematite (red-brown streak, or no attraction to a magnet). 1 mark for Sample B justified with two test results that fit magnetite (strong attraction to a magnet, or black streak).", {});
+  },
+  function () {
+    return textq("Two unknown samples are tested. The pair is mica and feldspar, in some order. Results: Sample A: silvery and shiny; splits easily into very thin, flexible sheets; hardness about 2.5, scratched by a fingernail with effort and easily by a copper penny; white streak. Sample B: dull pink to white; does not split into sheets, but breaks along flat surfaces in two directions; hardness 6, scratches glass; white streak. (a) Identify Sample A. (1) (b) Identify Sample B. (1) (c) Justify the identification of Sample A with TWO test results. (1) (d) Justify the identification of Sample B with TWO test results. (1) (4 marks)",
+      ["Sample A is mica: splitting into thin flexible sheets and a low hardness of about 2.5 both fit mica. Sample B is feldspar: hardness 6 and flat cleavage surfaces in two directions, with no sheet splitting, both fit feldspar."],
+      "<b>Model answer:</b> (a) Sample A is mica. (b) Sample B is feldspar. (c) Sample A is mica because it splits easily into very thin, flexible sheets, the cleavage behaviour that defines mica in this pair; and its hardness is only about 2.5, soft enough for a copper penny to scratch easily, which is far too soft for feldspar. (d) Sample B is feldspar because its hardness is 6, so it scratches glass, matching feldspar and ruling out the soft mica; and it breaks along flat cleavage surfaces in two directions without ever splitting into thin sheets, which is feldspar cleavage rather than mica sheet cleavage.<br><br><b>Marking points:</b> 1 mark for Sample A identified as mica. 1 mark for Sample B identified as feldspar. 1 mark for Sample A justified with two test results that fit mica (splitting into thin flexible sheets, or hardness about 2.5). 1 mark for Sample B justified with two test results that fit feldspar (hardness 6, or cleavage in two directions with no sheet splitting).", {});
+  },
+  function () {
+    return textq("Two unknown samples are tested. The pair is halite and calcite, in some order. Results: Sample A: colourless to white; glassy lustre; hardness 2.5, scratched by a copper penny; breaks into small cube shaped pieces along flat surfaces; no reaction to dilute acid; a tiny cleaned grain tastes salty. Sample B: white; glassy to pearly lustre; hardness 3, scratched by a copper penny; breaks along flat surfaces that are not at right angles; fizzes when a drop of dilute acid is placed on it; no salty taste. (a) Identify Sample A. (1) (b) Identify Sample B. (1) (c) Justify the identification of Sample A with TWO test results. (1) (d) Justify the identification of Sample B with TWO test results. (1) (4 marks)",
+      ["Sample A is halite: the salty taste and the cube shaped cleavage both fit halite, and it does not fizz in acid. Sample B is calcite: fizzing in dilute acid and hardness 3 both fit calcite and rule out halite."],
+      "<b>Model answer:</b> (a) Sample A is halite. (b) Sample B is calcite. (c) Sample A is halite because a cleaned grain tastes salty, the special test for halite, which is rock salt; and it breaks into cube shaped pieces along flat surfaces at right angles, the cubic cleavage of halite, while showing no reaction to acid. (d) Sample B is calcite because it fizzes when dilute acid touches it, the reaction that identifies calcite in this pair; and its hardness is 3 with cleavage surfaces that are not at right angles, which fits calcite and not the cubic pattern of halite. Hardness alone is weak evidence here because the two values are close, so the taste, cleavage shape and acid results do the separating.<br><br><b>Marking points:</b> 1 mark for Sample A identified as halite. 1 mark for Sample B identified as calcite. 1 mark for Sample A justified with two test results that fit halite (salty taste, or cubic cleavage, or no acid reaction). 1 mark for Sample B justified with two test results that fit calcite (acid fizz, or hardness 3 with non cubic cleavage).", {});
+  }
+]), ["Find the decisive results first: a special reaction, a streak, or magnetism separates a pair faster than colour does.", "Each justification needs two results, and results the pair shares cannot separate them."]);
+
+E("s7-u4-cr-soil-formation", 4, ["SC7.10.8", "SC7.10.9"], 2, "var", varset([
+  function () {
+    return textq("On a steep rocky hillside the soil is thin, stony and patchy, and bare rock shows through in many places. In the flat valley below the same hillside, the soil is deep, fine and dark, and few stones are found in it. (a) Explain how weathering, erosion and deposition together produced this difference between the hillside soil and the valley soil. (2) (b) State which soil better suits farming, and give a reason tied to particle size or to how the soil handles water. (1) (3 marks)",
+      ["Weathering breaks the hillside rock down, but on the steep slope erosion by rain and gravity carries the weathered material downhill about as fast as it forms, so the hillside soil stays thin and stony. The eroded material is deposited where the slope levels out in the valley, building up deep, fine soil over time. The valley soil better suits farming: its finer particles and greater depth hold water and nutrients for roots instead of draining or washing away."],
+      "<b>Model answer:</b> (a) Weathering acts in both places, breaking rock into smaller particles by processes such as frost wedging and root action. On the steep hillside, erosion wins: rain washes and gravity pulls the loosened material downhill about as fast as weathering can make it, so the soil never builds up and stays thin, stony and patchy over the rock. That same eroded material is carried to the valley and deposited there as the moving water slows on the flat ground. Deposition adds layer on layer in the valley, and mixed with decaying plant material it builds the deep, fine, dark soil. (b) The valley soil better suits farming. It is deep and made of finer particles, so it holds water and nutrients around plant roots, while the thin hillside soil holds little water, offers roots little depth, and keeps losing material to erosion.<br><br><b>Marking points:</b> 1 mark for weathering and erosion on the hillside: rock is broken down but the material is removed about as fast as it forms, leaving thin, stony soil. 1 mark for deposition in the valley: the eroded material settles on the flat ground and builds deep, fine soil. 1 mark for the valley soil chosen for farming, with a reason tied to depth, particle size, or water holding.", {});
+  },
+  function () {
+    return textq("Beside a river, the soil on the flat riverside field is deep, smooth and fine grained, and it stays moist long after rain. On the hilltop above the river, the soil is thin and gritty, with small stones mixed through it, and it dries out quickly. (a) Explain how weathering, erosion and deposition together produced this difference between the riverside soil and the hilltop soil. (2) (b) State which soil better suits farming, and give a reason tied to particle size or to how the soil handles water. (1) (3 marks)",
+      ["On the hilltop, weathering breaks rock down but wind and rain erode the fine material away, leaving a thin, gritty, stony soil. The river carries eroded material along and deposits it on the flat riverside field when flood water slows, building deep, fine soil. The riverside soil better suits farming because its fine particles hold water and nutrients, while the hilltop soil drains and dries quickly."],
+      "<b>Model answer:</b> (a) Weathering breaks the hilltop rock into particles, but the hilltop is exposed: rain and wind erode the finer material and carry it down toward the river, so the soil left behind stays thin and gritty, with the coarser stones remaining. The river transports the eroded sediment, and when the river spreads over its flat bank or floods the field, the water slows and deposition drops its load of fine sediment on the riverside field. Repeated deposition builds the deep, smooth, fine grained soil there. (b) The riverside soil better suits farming. Its fine particles hold water in the soil for plant roots and keep it moist long after rain, while the thin, gritty hilltop soil lets water drain through quickly and dries out.<br><br><b>Marking points:</b> 1 mark for weathering and erosion on the hilltop: rock breaks down but fine material is carried away, leaving thin, gritty soil. 1 mark for transport and deposition by the river building deep, fine soil on the flat field. 1 mark for the riverside soil chosen for farming, with a reason tied to particle size or water holding.", {});
+  },
+  function () {
+    return textq("A mountain slope is covered by a thin, coarse soil with angular rock fragments mixed through it, and patches of bare bedrock show between the plants. On the flat basin floor at the foot of the mountain, the soil is deep and much finer, with rounded grains and almost no large fragments near the surface. (a) Explain how weathering, erosion and deposition together produced this difference between the slope soil and the basin soil. (2) (b) State which soil better suits farming, and give a reason tied to particle size or to how the soil handles water. (1) (3 marks)",
+      ["Weathering, including frost wedging, breaks the mountain rock into angular fragments, but gravity and running water erode them down the slope before a deep soil can form. Streams carry the fragments to the basin, breaking and rounding them on the way, and deposit them on the flat floor, where fine material settles and builds deep soil. The basin soil better suits farming: it is deep and fine, holding water for roots, while the slope soil is thin, coarse and drought prone."],
+      "<b>Model answer:</b> (a) On the mountain, weathering breaks the bedrock down, and frost wedging in cracks pries angular fragments loose. The slope is steep, so erosion by gravity and by streams carries those fragments away downhill about as fast as they form, and the soil on the slope stays thin and coarse with bedrock showing. The streams transport the fragments toward the basin, tumbling and rounding them as they go. On the flat basin floor the water slows, deposition takes over, and the carried sediment, including the finest particles, settles out layer on layer, building a deep, fine soil. (b) The basin soil better suits farming. Its finer particles and greater depth hold water around roots instead of letting it drain straight through, while the thin, coarse slope soil dries quickly and gives roots little room.<br><br><b>Marking points:</b> 1 mark for weathering and erosion on the slope: rock is broken into fragments but they are removed downhill, leaving thin, coarse soil. 1 mark for transport and deposition on the basin floor building deep, fine soil. 1 mark for the basin soil chosen for farming, with a reason tied to particle size, depth, or water holding.", {});
+  },
+  function () {
+    return textq("Along one farm, the upland field on a gentle rise has thin, sandy soil that warms and dries quickly in spring and needs watering in dry weeks. The lowland field at the bottom of the rise has deep, loamy soil that stays moist and is slow to dry after rain. (a) Explain how weathering, erosion and deposition together produced this difference between the upland soil and the lowland soil. (2) (b) State which soil better suits farming a crop that needs steady moisture, and give a reason tied to particle size or to how the soil handles water. (1) (3 marks)",
+      ["Weathering forms soil material on the rise, but rain washes the finer particles down the slope (erosion), leaving the upland soil thin and sandy. The washed material is deposited at the bottom of the rise, building deep lowland soil with more fine particles mixed in. The lowland soil better suits a moisture loving crop because its finer, deeper soil holds water, while the sandy upland soil drains and dries fast."],
+      "<b>Model answer:</b> (a) Weathering breaks down the rock and old soil material across the whole farm. On the rise, rain running down the gentle slope erodes the surface, and it carries the finer particles with it, so the upland soil is left thin and sandy, with mostly coarse particles that hold little water. At the bottom of the rise the running water slows, and deposition drops the carried fine material there. Over many years that deposited material, mixed with the soil forming in place and with decaying plant matter, builds the deep, loamy lowland soil. (b) The lowland soil better suits a crop that needs steady moisture. It is deeper and contains more fine particles, so it holds water in the root zone through dry weeks, while the sandy upland soil lets water drain away quickly and dries out.<br><br><b>Marking points:</b> 1 mark for weathering and erosion on the rise: fine material is washed away, leaving thin, sandy soil. 1 mark for deposition at the bottom of the rise building deep soil with more fine particles. 1 mark for the lowland soil chosen for the moisture loving crop, with a reason tied to particle size or water holding.", {});
+  }
+]), ["Keep the three processes apart: weathering breaks down in place, erosion carries away, deposition drops and builds up.", "The farming choice must be defended by particle size or water behaviour, not by depth alone without a reason."]);

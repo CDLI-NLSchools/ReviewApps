@@ -203,7 +203,9 @@ E("s7-u2-thermometer-read", 2, ["SC7.4.1"], 2, "var", varset([
   }
 ]), ["Think about safety first, then about what makes a reading accurate.", "One answer is about why alcohol replaces mercury; the other is about waiting, keeping the bulb in place, and eye level."]);
 
-E("s7-u2-instrument-choose", 2, ["SC7.4.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The pairing matches the taught instrument properties (switching, contact, range) to the described jobs. Level 2 boundary.
+// LEVELBASIS: s7-u2-instrument-choose=match taught instrument properties to described jobs (SC7.4.1)
+E("s7-u2-instrument-choose", 2, ["SC7.4.1"], 2, "var", varset([
   function () {
     return mcq("A nurse needs the temperature of a burn patient's skin without touching the skin, and a furnace technician needs the temperature inside a running furnace. Which pairing of instruments fits both jobs?",
       "Infrared thermometer for the skin; thermocouple for the furnace",
@@ -282,7 +284,9 @@ E("s7-u2-particle-points", 2, ["SC7.4.2"], 1, "gen", function () {
     {});
 }, ["Five statements make up the theory; four of these options break one of them.", "Watch for absolute claims: only, never, all the same, stop completely."]);
 
-E("s7-u2-particle-speed", 2, ["SC7.4.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught particle theory explanation (faster particles, harder and more frequent collisions) recognized among the standard misconceptions. Recognition test.
+// LEVELBASIS: s7-u2-particle-speed=recognize the taught particle explanation of warming (SC7.4.2)
+E("s7-u2-particle-speed", 2, ["SC7.4.2"], 2, "var", varset([
   function () {
     return mcq("Two identical containers hold the same gas. In container A the particles are drawn with short movement arrows and are close together. In container B the particles are drawn with long movement arrows and fill the whole container. What can be concluded?",
       "B is at the higher temperature, and its particles have spread out because they are moving faster",
@@ -303,7 +307,9 @@ E("s7-u2-particle-speed", 2, ["SC7.4.2"], 3, "var", varset([
   }
 ]), ["Arrow length stands for speed; spacing stands for how far particles have spread.", "Higher temperature means faster particles, and faster particles spread out."]);
 
-E("s7-u2-cr-temp-explain", 2, ["SC7.4.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer is the canonical particle account (temperature as the particles' average kinetic energy) produced on cue. Recognition test.
+// LEVELBASIS: s7-u2-cr-temp-explain=produce the taught particle account of temperature (SC7.4.2)
+E("s7-u2-cr-temp-explain", 2, ["SC7.4.2"], 2, "var", varset([
   function () {
     return textq("A thermometer in a pot of soup reads 20 °C. After heating, it reads 85 °C. Explain, using the particle theory, what the thermometer is actually measuring and what changed in the soup. (3 marks)",
       ["temperature measures average kinetic energy", "average kinetic energy of particles", "particles move faster when heated"],
@@ -443,7 +449,9 @@ E("s7-u2-change-particles", 2, ["SC7.4.4"], 2, "var", varset([
   }
 ]), ["During a change of state, energy breaks attractions instead of speeding particles up.", "Evaporation takes the fastest surface particles, which is why it cools what is left."]);
 
-E("s7-u2-cr-plateau", 2, ["SC7.4.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Part (a) reads the two plateau values off the graph and part (b) produces the canonical energy-into-attractions account, both cued. Recognition test.
+// LEVELBASIS: s7-u2-cr-plateau=read plateau temperatures and produce the taught change of state account (SC7.4.4)
+E("s7-u2-cr-plateau", 2, ["SC7.4.4"], 2, "var", varset([
   function () {
     var q = textq("The graph shows a solid substance being heated steadily. (a) At what temperatures does the substance melt and boil? (b) Explain why the temperature stays the same during each of those changes even though heat is still being added. (3 marks)",
       ["melts at 40", "boils at 140", "energy breaks attractions between particles"],
@@ -525,7 +533,9 @@ E("s7-u2-stove-three", 2, ["SC7.4.5"], 2, "var", varset([
   }
 ]), ["Take the three effects one at a time: touching, circulating air, felt at a distance.", "Contact is conduction, a circulating fluid is convection, across a gap is radiation."]);
 
-E("s7-u2-cr-transfer-explain", 2, ["SC7.4.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Each of the three processes is the taught account placed in the named scene, one mark each, all cued by the stem. Recognition test.
+// LEVELBASIS: s7-u2-cr-transfer-explain=place the three taught heat transfer accounts in a scene (SC7.4.5)
+E("s7-u2-cr-transfer-explain", 2, ["SC7.4.5"], 2, "var", varset([
   function () {
     return textq("A pot of water sits on a campfire. Explain how each of the three heat transfer processes is at work in this scene. (3 marks)",
       ["conduction through the pot", "convection in the water", "radiation from the fire"],
@@ -548,7 +558,9 @@ E("s7-u2-absorb-classify", 2, ["SC7.4.6"], 1, "gen", function () {
     {});
 }, ["Two features matter: colour (dark beats light) and finish (dull beats shiny).", "The strongest absorber is dark and dull; the weakest is light and shiny."]);
 
-E("s7-u2-absorb-lab", 2, ["SC7.4.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The conclusion reads the steeper line off the graph and the caution is the laboratory's own named control check, recognized. Recognition test.
+// LEVELBASIS: s7-u2-absorb-lab=read the absorption graph and recognize the lab's control caution (SC7.4.6)
+E("s7-u2-absorb-lab", 2, ["SC7.4.6"], 2, "var", varset([
   function () {
     var q = mcq("Two cans of oil, one dark and one light, stood the same distance from a 100 W lamp. The graph shows their temperatures over 15 minutes. Which conclusion and caution are both sound?",
       "The dark can warmed faster; but before concluding, check that both cans held the same amount of oil and sat the same distance from the lamp",
@@ -817,6 +829,8 @@ E("s7-u2-heating-disadv", 2, ["SC7.5.5"], 2, "var", varset([
   }
 ]), ["Disadvantages here also come from the module's question sets.", "Oil's weakness is storage and spills; electricity's weakness is running cost; wood's is labour."]);
 
+// Level 3 audit Nov 30, 2026: Held at Level 3. Any of the taught technologies earns full marks when its advantages are tied to this family's situation (both adults away at work, money tight this year, a stay of decades, a wooded lot) and one genuine disadvantage is honestly stated; the weighing is the student's own and no canonical choice is keyed. Judgement test.
+// LEVELBASIS: s7-u2-cr-heating-decision=weigh heating technologies against a family's situation into a defended choice (SC7.5.5)
 E("s7-u2-cr-heating-decision", 2, ["SC7.5.5"], 3, "var", varset([
   function () {
     return textq("A family is building a house on a wooded lot outside a small town. Both adults work full time away from home. Money is tight this year, but they plan to stay in the house for decades. Choose a main heating technology for this family and defend your choice with advantages and disadvantages, using what you know about the technologies. (3 marks)",
@@ -891,7 +905,9 @@ E("s7-u2-pump-science", 2, ["SC7.5.7"], 2, "var", varset([
   }
 ]), ["Evaporation absorbs heat; pressure controls how easily a liquid evaporates.", "There is heat in cold air, because heat exists above absolute zero."]);
 
-E("s7-u2-cr-pump-chain", 2, ["SC7.5.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The chain is the unit's taught knowledge to technology account (evaporation absorbs heat, condensation releases it, pressure controls both) produced step by step on cue. Recognition test.
+// LEVELBASIS: s7-u2-cr-pump-chain=produce the taught evaporation and condensation chain behind the heat pump (SC7.5.7)
+E("s7-u2-cr-pump-chain", 2, ["SC7.5.7"], 2, "var", varset([
   function () {
     return textq("Explain, step by step, how the scientific understanding of evaporation and condensation led to the heat pump as a way of heating a house. (3 marks)",
       ["evaporation absorbs heat", "condensation releases heat", "low pressure evaporates refrigerant", "compressor raises pressure"],
@@ -1034,7 +1050,9 @@ E("s7-u2-calibrate", 2, ["SC7.6.1"], 2, "var", varset([
   }
 ]), ["Two fixed points first: melting ice and boiling water.", "Then divide the space between them evenly."]);
 
-E("s7-u2-thermometer-test", 2, ["SC7.6.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught instrument-test principle (compare against a trusted standard, in the same substances, at the same times, across a range) recognized. Recognition test.
+// LEVELBASIS: s7-u2-thermometer-test=recognize what makes an instrument test sound (SC7.6.1)
+E("s7-u2-thermometer-test", 2, ["SC7.6.1"], 2, "var", varset([
   function () {
     return mcq("A team built and calibrated an air thermometer and now tests it. Their plan: put their thermometer in three beakers (ice water, room-temperature water, warm water), read it, and also read a known-accurate thermometer in the same beakers at the same times. What makes this a sound test of their instrument?",
       "Their thermometer is compared against a trusted one, in the same substances, at the same times, across a range of temperatures",
@@ -1093,7 +1111,9 @@ E("s7-u2-hypothesis-form", 2, ["SC7.6.3"], 1, "var", varset([
   }
 ]), ["A hypothesis predicts a result and gives a reason the data can judge.", "Too vague to test is the flaw in one option; a restated fact is the flaw in another."]);
 
-E("s7-u2-experiment-chain", 2, ["SC7.6.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The flaw is the unit's single canonical confound (the amounts of oil differed) inside a quoted write-up; the standard caution of the fair test frame. Recognition test.
+// LEVELBASIS: s7-u2-experiment-chain=spot the confounded variable in a described investigation (SC7.6.3)
+E("s7-u2-experiment-chain", 2, ["SC7.6.3"], 2, "var", varset([
   function () {
     return mcq("A team investigated whether a black or a white can warms faster under a lamp. Their write-up says: 'Hypothesis: the black can will warm faster. We filled the black can with 200 mL of oil and the white can with 100 mL, put both under the lamp, and measured after 15 minutes. The black can was warmer, so our hypothesis was correct.' What is the serious flaw in this chain?",
       "The amounts of oil differed, so the colour was not the only difference between the cans; the conclusion cannot be trusted",
@@ -1105,7 +1125,9 @@ E("s7-u2-experiment-chain", 2, ["SC7.6.3"], 3, "var", varset([
   }
 ]), ["Check the chain link by link: hypothesis, variables, procedure, conclusion.", "A conclusion is only as good as the controls behind it."]);
 
-E("s7-u2-cr-inquiry", 2, ["SC7.6.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The conclusion is the taught plateau account read off results that display it directly, with the hypothesis judged against the melting and boiling periods. Level 2 boundary.
+// LEVELBASIS: s7-u2-cr-inquiry=state a conclusion from plateau results and judge the hypothesis (SC7.6.3)
+E("s7-u2-cr-inquiry", 2, ["SC7.6.3"], 2, "var", varset([
   function () {
     return textq("A student's hypothesis for The Plateau Problem was: 'The temperature of the water will keep rising steadily the whole time it is heated, including while the ice melts.' Her results: the temperature stayed at 0 °C for the first 12 minutes while ice was present, then rose steadily to 100 °C, then stayed at 100 °C while the water boiled. State a conclusion from these results and explain how it stands against her hypothesis. (3 marks)",
       ["conclusion: temperature stays constant during changes of state", "hypothesis refuted during melting and boiling", "temperature rises only between changes of state"],
@@ -1164,7 +1186,9 @@ E("s7-u2-table-build", 2, ["SC7.6.5"], 1, "var", varset([
   }
 ]), ["The table must keep time with temperature, for both runs.", "No times, no plateaus: the display would hide the result."]);
 
-E("s7-u2-graph-choice", 2, ["SC7.6.5"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two plateau values are read off a heating curve, which the card's Webb exemplar places at DOK 2: the student must know changes of state sit on the plateaus and read both values. Level 2 boundary.
+// LEVELBASIS: s7-u2-graph-choice=read melting and boiling plateaus off a heating curve (SC7.6.5)
+E("s7-u2-graph-choice", 2, ["SC7.6.5"], 2, "gen", function () {
   var cases = [
     { sub: "a waxy solid", melt: -10, boil: 55, yMax: 80 },
     { sub: "a crystalline solid", melt: 5, boil: 78, yMax: 100 },
@@ -1217,7 +1241,9 @@ E("s7-u2-design-challenge", 2, ["SC7.6.6"], 2, "var", varset([
   }
 ]), ["A result means little without the comparison case.", "The control shows what happens with no treatment, in the same conditions."]);
 
-E("s7-u2-cr-design-test", 2, ["SC7.6.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem names every element the design must state (question, hypothesis, variables changed, kept and measured, procedure); what remains is assembly of the taught frame. Negative test.
+// LEVELBASIS: s7-u2-cr-design-test=assemble a fair test design from the elements the stem names (SC7.6.6)
+E("s7-u2-cr-design-test", 2, ["SC7.6.6"], 2, "var", varset([
   function () {
     return textq("A school wants to know which of three wrapping materials (bubble wrap, newspaper, or a wool blanket) best keeps a hot drink hot during a winter bus ride. Design a fair test to find out. State the question your test answers, your hypothesis, the variables you will change, keep the same, and measure, and the procedure you will follow. This design question is for practice and teacher-picked sets; it does not appear in composed unit tests. (4 marks)",
       ["hypothesis naming a material", "same drink volume and starting temperature", "temperature measured at set times", "control cup with no wrapping"],
@@ -1267,7 +1293,9 @@ E("s7-u2-graph-key", 2, ["SC7.6.8"], 1, "var", varset([
   }
 ]), ["Two lines need a key; values need labelled axes with units.", "A display that hides which line is which has failed at its job."]);
 
-E("s7-u2-display-absorb", 2, ["SC7.6.8", "SC7.6.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The values are read off the graph at 15 minutes and the prediction applies the laboratory's taught emission principle (good absorbers are also good emitters). Level 2 boundary.
+// LEVELBASIS: s7-u2-display-absorb=read the absorption graph and apply the taught emission principle (SC7.6.8, SC7.6.5)
+E("s7-u2-display-absorb", 2, ["SC7.6.8", "SC7.6.5"], 2, "var", varset([
   function () {
     var q = mcq("The graph shows the two cans from Absorb That Energy. At the 15-minute mark the lamp is switched off. Which statement is best supported?",
       "At 15 minutes the dark can is about 10 °C warmer, and because good absorbers are also good emitters, the dark can should also cool faster once the lamp is off",
@@ -1306,7 +1334,9 @@ E("s7-u2-conclusion-refute", 2, ["SC7.6.9"], 2, "var", varset([
   }
 ]), ["Judge the prediction against the numbers, not against the intention.", "Equal shining is not equal absorbing."]);
 
-E("s7-u2-cr-conclusion", 2, ["SC7.6.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The verdict on each part of the hypothesis follows from the two fair comparisons (dark dull against light dull; light dull against light shiny), the taught comparison move applied to given results. Level 2 boundary.
+// LEVELBASIS: s7-u2-cr-conclusion=judge a two-part hypothesis by the fair comparisons in given results (SC7.6.9)
+E("s7-u2-cr-conclusion", 2, ["SC7.6.9"], 2, "var", varset([
   function () {
     return textq("In Absorb That Energy, a team's hypothesis was: 'The dark can will warm faster than the light can, and the dull can will warm faster than the shiny can.' Their results after 15 minutes under the lamp: dark dull can, 43 °C; light shiny can, 33 °C; light dull can, 38 °C. State a conclusion and explain how the data support or refute each part of the hypothesis. (3 marks)",
       ["dark warmed faster, supported", "dull warmed faster, supported", "both parts supported by the data"],
@@ -1464,7 +1494,9 @@ E("s7-u2-cr-radiant-explain", 2, ["SC7.4.6"], 2, "var", varset([
    2 (2 marks, Level 2); s7-u2-cr-specific-heat closes Unit 2 Test
    3 (3 marks, Level 2). SME-flagged for the
    specialist pass. */
-E("s7-u2-cr-instrument-design", 2, ["SC7.4.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Each part matches a taught instrument property to a stated job constraint, and the four parts are named in the stem; instrument selection is the performance SC7.4.1 itself names, so the indicator-wording ceiling caps it at Level 2. Near call recorded in the audit table.
+// LEVELBASIS: s7-u2-cr-instrument-design=select and justify instruments for described jobs in cued parts (SC7.4.1)
+E("s7-u2-cr-instrument-design", 2, ["SC7.4.1"], 2, "var", varset([
   function () {
     return textq("Choose instruments from this list: a liquid-in-glass thermometer, an infrared thermometer, a thermocouple thermometer, a resistance thermometer with a probe wired to a display. Job A: find the air temperature inside a sealed terrarium that must not be opened during the study. Job B: find the temperature inside a pottery kiln firing at about 1000 degrees Celsius. (a) Name the instrument for Job A and justify your choice with a property of the instrument. (1) (b) Name the instrument for Job B and justify your choice with a property of the instrument. (1) (c) Explain one limitation that rules out a liquid-in-glass thermometer for Job B. (1) (d) State what would make the Job A readings trustworthy. (1) (4 marks)",
       ["Job A: a resistance thermometer, because its probe can be sealed inside the terrarium before it is closed while its display stays outside on the wire. Job B: a thermocouple thermometer, because it is built to measure temperatures far beyond the range of glass instruments. A liquid-in-glass thermometer is ruled out for the kiln because its liquid would boil and the glass would break at kiln temperatures. Trustworthy Job A readings come from leaving the probe in place, waiting for the reading to settle, and repeating the reading."],
@@ -1632,7 +1664,9 @@ E("s7-u2-instrument-task", 2, ["SC7.4.1"], 2, "var", varset([
   }
 ]), ["Underline the job's special condition first: extreme heat, no contact, no cables, or a wired signal.", "Both halves of the answer must fit: the right instrument with the wrong reason is a wrong answer."]);
 
-E("s7-u2-instrument-extremes", 2, ["SC7.4.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The choice matches the taught instrument properties (an electrical signal to record and send, extreme-heat survival, surface-only reading) to the described job. Level 2 boundary.
+// LEVELBASIS: s7-u2-instrument-extremes=match taught instrument properties to extreme jobs (SC7.4.1)
+E("s7-u2-instrument-extremes", 2, ["SC7.4.1"], 2, "var", varset([
   function () {
     return mcq("Workers must measure the temperature of molten steel in a ladle, at about 1500 °C, many times a day. A glass thermometer would be destroyed instantly, and the surface of the melt is covered with slag. Which choice is best justified?",
       "A thermocouple in a protective sheath, dipped briefly into the melt, because it is built for extreme heat",
@@ -1667,7 +1701,9 @@ E("s7-u2-instrument-extremes", 2, ["SC7.4.1"], 3, "var", varset([
   }
 ]), ["Name the extreme condition first: the heat, the movement, the sealed space, or the distance.", "Test each instrument against that one condition; three of them fail it."]);
 
-E("s7-u2-instrument-error", 2, ["SC7.4.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Each flaw is one of the unit's canonical instrument cautions (the bulb reads what it touches, the probe reads at its tip, infrared reads the surface it is pointed at) recognized in a described set-up. Error framing: the cautions are the taught set, not a fresh diagnosis.
+// LEVELBASIS: s7-u2-instrument-error=recognize the taught instrument cautions in described set-ups (SC7.4.1)
+E("s7-u2-instrument-error", 2, ["SC7.4.1"], 2, "var", varset([
   function () {
     return mcq("A student heats water in a beaker over a burner and rests the thermometer's bulb on the bottom of the beaker while taking readings. The recorded temperature climbs well above the temperature of the water itself. What is the flaw and its effect?",
       "The bulb touches the heated glass, so the thermometer reads the beaker's bottom, hotter than the water",
