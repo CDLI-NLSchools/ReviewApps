@@ -2508,7 +2508,7 @@ E("u1-pkf-model-whole-div-frac", 1, ["3.1"], 1, "gen", function () {
   var ans = w * d;
   var thing = pick(["wholes", "pizzas", "ribbons", "litres of juice"]);
   var prompt = "A diagram shows \\(" + w + "\\) " + (thing === "wholes" ? "wholes" : "whole " + thing) + ". Each whole is split into \\(" + d + "\\) equal parts, modelling \\(" + w + " \\div " + FR(1, d) + "\\). How many parts are there in all?";
-  var solution = "Read the diagram first: each of the \\(" + w + "\\) wholes is split into \\(" + d + "\\) equal parts, and counting the parts in all the wholes gives \\(" + w + " \\times " + d + " = " + ans + "\\) parts. The algebra agrees: dividing by " + FR(1, d) + " is multiplying by \\(" + d + "\\): \\[ \\begin{aligned} " + w + " \\div " + FR(1, d) + " &= " + w + " \\times " + d + " \\\\ &= " + ans + " \\end{aligned} \\] So there are <b>" + ans + " parts</b> in all.";
+  var solution = "Read the diagram first: each of the \\(" + w + "\\) wholes is split into \\(" + d + "\\) equal parts, and counting the parts in all the wholes gives \\(" + w + " \\times " + d + " = " + ans + "\\) parts. The algebra agrees: dividing by \\(" + FR(1, d) + "\\) is multiplying by \\(" + d + "\\): \\[ \\begin{aligned} " + w + " \\div " + FR(1, d) + " &= " + w + " \\times " + d + " \\\\ &= " + ans + " \\end{aligned} \\] So there are <b>" + ans + " parts</b> in all.";
   var q = mcq(prompt,
     { t: "" + ans, fb: "Correct. Multiply the number of wholes by the parts in each whole." },
     [

@@ -1281,7 +1281,7 @@ E("u3-model-frac-times-whole", 3, ["6.4"], 1, "gen", function () {
   var prompt = "A model shows \\(" + P.w + "\\) equal groups. In each group, " + u3disp(P.n, P.d) + " is shaded. What is the total amount shaded?";
   var adds = []; for (var i = 0; i < P.w; i++) adds.push(FR(P.n, P.d));
   var red = u3red(P.n, P.d);
-  var solution = "Read the model first: each of the \\(" + P.w + "\\) bars is split into \\(" + red[1] + "\\) equal parts with \\(" + red[0] + "\\) shaded, which is " + u3disp(P.n, P.d) + " of a bar. Counting the shaded parts across all the groups gives \\(" + P.w + " \\times " + red[0] + " = " + (P.w * red[0]) + "\\) shaded parts, and each part is " + FR(1, red[1]) + " of a whole, for a total of " + u3disp(P.w * red[0], red[1]) + ". The algebra agrees: add the same fraction once for each group, which is multiplication: \\[ \\begin{aligned} " + adds.join(" + ") + " &= " + P.w + " \\times " + FR(P.n, P.d) + " \\\\ &= " + FR(P.w * P.n, P.d) + " \\\\ &= " + u3plain(P.w * P.n, P.d) + " \\end{aligned} \\] So the total shaded is <b>" + u3disp(P.w * P.n, P.d) + "</b>.";
+  var solution = "Read the model first: each of the \\(" + P.w + "\\) bars is split into \\(" + red[1] + "\\) equal parts with \\(" + red[0] + "\\) shaded, which is " + u3disp(P.n, P.d) + " of a bar. Counting the shaded parts across all the groups gives \\(" + P.w + " \\times " + red[0] + " = " + (P.w * red[0]) + "\\) shaded parts, and each part is \\(" + FR(1, red[1]) + "\\) of a whole, for a total of " + u3disp(P.w * red[0], red[1]) + ". The algebra agrees: add the same fraction once for each group, which is multiplication: \\[ \\begin{aligned} " + adds.join(" + ") + " &= " + P.w + " \\times " + FR(P.n, P.d) + " \\\\ &= " + FR(P.w * P.n, P.d) + " \\\\ &= " + u3plain(P.w * P.n, P.d) + " \\end{aligned} \\] So the total shaded is <b>" + u3disp(P.w * P.n, P.d) + "</b>.";
   var q = mcq(prompt,
     { t: P.vals[0], fb: "Correct. Each of the " + P.w + " groups contributes the same fraction." },
     [
@@ -1328,7 +1328,7 @@ E("u3-model-whole-div-frac", 3, ["6.9"], 1, "gen", function () {
   var ans = w * d;
   var thing = pick(["wholes", "pizzas", "ribbons", "litres of juice"]);
   var prompt = "A diagram shows \\(" + w + "\\) " + (thing === "wholes" ? "wholes" : "whole " + thing) + ". Each whole is split into \\(" + d + "\\) equal parts, modelling \\(" + w + " \\div " + FR(1, d) + "\\). How many parts are there in all?";
-  var solution = "Read the diagram first: each of the \\(" + w + "\\) wholes is split into \\(" + d + "\\) equal parts, and counting the parts in all the wholes gives \\(" + w + " \\times " + d + " = " + ans + "\\) parts. The algebra agrees: dividing by " + FR(1, d) + " is multiplying by \\(" + d + "\\): \\[ \\begin{aligned} " + w + " \\div " + FR(1, d) + " &= " + w + " \\times " + d + " \\\\ &= " + ans + " \\end{aligned} \\] So there are <b>" + ans + " parts</b> in all.";
+  var solution = "Read the diagram first: each of the \\(" + w + "\\) wholes is split into \\(" + d + "\\) equal parts, and counting the parts in all the wholes gives \\(" + w + " \\times " + d + " = " + ans + "\\) parts. The algebra agrees: dividing by \\(" + FR(1, d) + "\\) is multiplying by \\(" + d + "\\): \\[ \\begin{aligned} " + w + " \\div " + FR(1, d) + " &= " + w + " \\times " + d + " \\\\ &= " + ans + " \\end{aligned} \\] So there are <b>" + ans + " parts</b> in all.";
   var q = mcq(prompt,
     { t: "" + ans, fb: "Correct. Multiply the number of wholes by the parts in each whole." },
     [
