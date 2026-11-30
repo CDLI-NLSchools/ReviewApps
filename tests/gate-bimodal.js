@@ -97,18 +97,45 @@ function ok(c, m) { if (c) pass++; else { fail++; if (fails.length < 40) fails.p
    2201 expectation grows by the build's 16 new dual-form
    registrations (1 class a, 15 class b), from [120, 98] to
    [121, 113]. */
+/* Amendment, November 25, 2026 (Chemistry 2202 6.11 forces rebuild): the six
+   6.11 entries rebuilt from numeric to multiple choice are registered bimodal
+   so they can serve Section B stripped: u2-52 class a (subscript-free formula
+   key), u2-51, u2-53, u2-72, u2-73 and u2-74 class b (prose keys). The
+   Chemistry 2202 expectation grows from [87, 31] to [88, 36]. */
+/* Amendment, November 25, 2026 (choice-dependent stems unflagged, Jason's
+   drop-in flag): math-2200 u3-derive-formula and math-2201
+   u3-formula-substitution lose their class b registration and their
+   CRMARKS lines; their stems ask what the next step is, or which
+   substitution is correct, which cannot be answered without the choices.
+   Both expectations drop one class b: math-2200 [54, 63] to [54, 62],
+   math-2201 [121, 113] to [121, 112]. */
+/* Amendment, November 26, 2026 (u1-npv-quadratic registration, Jason's
+   ruling): math-3201 u1-npv-quadratic carried CR marks but no bimodal
+   registration; after its November 25, 2026 audit retag to Level 2 it
+   could deal unstripped into Section B. Registered class a (its key has
+   the same pair form as u1-solve-quad-eq). The math-3201 expectation
+   grows from [38, 48] to [39, 48]. */
+/* Amendment, November 26, 2026 (Math 7 guide-audit removals, Jason's
+   rulings 1, 2, 4 and 5): ten entries were removed from the Math 7 bank,
+   among them u2-gap-order-ops-sr, the bank's one removed bimodal
+   registration (class a). The math-7 expectation drops from [250, 23]
+   to [249, 23]. */
+/* Amendment, November 27, 2026 (Calculus Placement Test tranche,
+   Math 3208): nine of the Version C written questions were authored
+   as strippable multiple choice and registered class a, so the
+   math-3208 expectation rises from [42, 67] to [51, 67]. */
 const EXPECT_BIMODAL = { /* course: [class a count, class b count] */
-  "math-9": [126, 39], "math-9-fr": [69, 40], "math-1201": [69, 60], "math-1202": [115, 43],
+  "math-9": [125, 38] /* Nov 26, 2026: u2-gap-cylinder-sa-mc removed (ruling 2 duplicate), class a count 126 to 125; ruling 5 the same day removed u9-self-assessment (indicators 11.7 to 11.10 out of scope), class b count 39 to 38 */, "math-9-fr": [69, 39] /* Nov 26, 2026: French port of ruling 5 removed u9-self-assessment (class b), 40 to 39; see the math-9 note */, "math-1201": [69, 60], "math-1202": [115, 43],
   "math-8": [136, 19], "math-8-fr": [64, 34],
-  "math-7": [250, 23], "math-7-fr": [100, 27],
-  "math-2200": [54, 63], "math-2201": [121, 113], "math-3200": [46, 61],
-  "math-3201": [38, 48], "math-3208": [42, 67], "chem-3202": [84, 69],
+  "math-7": [249, 23], "math-7-fr": [99, 27] /* Nov 26, 2026: French port of the Math 7 audit removals took out u2-gap-order-ops-sr (class a), 100 to 99 */,
+  "math-2200": [54, 62], "math-2201": [121, 112], "math-3200": [46, 62], /* 61 to 62 on Nov 25, 2026: u6-why-insufficient registered class b under Route 1 of the Math 3200 written Level 3 strengthening plan */
+  "math-3201": [39, 47], "math-3208": [51, 67], "chem-3202": [84, 69],
   "bio-2201": [268, 79], "bio-3201": [209, 52],
   "sci-7": [55, 146], "sci-8": [67, 147], "sci-8-fr": [78, 142],
   "sci-7-fr": [21, 196], "sci-9": [53, 168], "sci-9-fr": [78, 152],
   "math-3202": [125, 37],
   "physics-3204": [52, 30], "math-2202": [114, 45], "physics-2204": [56, 39],
-  "chem-2202": [87, 31], "sci-1206": [55, 123], "earth-3209": [388, 24]
+  "chem-2202": [88, 36], "sci-1206": [55, 123], "earth-3209": [388, 24]
 };
 const REMOVED = ["math-9:u1-ooo-first-error","math-9:u3-find-the-error","math-9:u9-generalization-critique","math-9-fr:u1-ooo-first-error","math-9-fr:u3-find-the-error","math-9-fr:u9-generalization-critique","math-1201:u2-error","math-1201:u4-context-problem","math-1201:u4-domain-decision","math-1201:u4-function-repair","math-1201:u7-elevation-decision","math-2200:u1-law-proof-steps","math-2200:u2-evaluate-claim","math-2200:u2-why-quadratic","math-2200:u3-derive-discriminant-origin","math-2200:u3-discriminant-statements","math-2200:u3-error-analysis","math-2200:u3-error-cts-nonmonic","math-2200:u3-error-discriminant","math-2200:u3-error-graph-read","math-2200:u3-error-reduce","math-2200:u3-factor-test-explain","math-2200:u3-factor-test-which","math-2200:u3-method-compare","math-2200:u3-method-flawed-why","math-2200:u3-method-graph-approx","math-2200:u3-verify-methods","math-2200:u4-identity-truth","math-2200:u9-derive-formulas","math-2201:u3-formula-exact-roots","math-2201:u5-outlier-range","math-2201:u5-poll-position","math-2201:u5-sd-compare","math-3200:u6-proof-invalid-step","math-3201:u2-correct-the-claim-cr","math-3201:u8-reverse-count","math-3208:u3-behaviour-analysis","math-3208:u5-given-deriv","math-3208:u5-rat-arc","math-3208:u5-rat-second","math-2200:u5-solve-extraneous","math-3200:u1-modelling","math-3200:u3-sqrtf-evaluate","math-3200:u4-ratio-problem","math-3200:u5-model-build","math-3200:u7-model-from-data","math-3200:u9-patterns-coefficients","math-3200:u9-binomial-term","math-3200:u9-perm-constraints","math-3200:u9-comb-basic","math-3200:u9-comb-symmetry-solve","math-3201:u2-interpret-model","math-3201:u6-compare-frequency","math-3201:u6-deferred-offer","math-3201:u8-factorial-fraction","math-3208:u4-implicit","math-3208:u5-poly-critical","math-3208:u5-poly-second","math-3208:u5-rat-critical","math-3208:u6-tangent-trig","math-3208:u6-extrema-trig","math-3208:u7-tangent-extremum","math-3208:u7-log-diff-compute","chem-3202:u1-51-rate-explain","chem-3202:u1-52-rate-scenario","chem-3202:u3-79-calorimetry-error","chem-3202:u4-84-label-scenario","chem-3202:u4-84-build-cell"];
 
