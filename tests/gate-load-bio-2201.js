@@ -16,8 +16,21 @@
    fixed MC renders with
    the book's key (with the one sanctioned repair from
    bio2201-fixes.json applied) and its levels.json level; book
-   figures are present exactly where the books carry media; and the
+   figures are present exactly where the books carry media, plus
+   the one sanctioned media repair below (u1mid:78); and the
    shell's own poolFor produces the full unit pools, uncapped. */
+/* Amendment, November 29, 2026 (Level 3 audit): the audit retagged
+   all 14 of the bank's Level 3 entries (13 to Level 2, 1 to
+   Level 1; Level-3-Review-Bio-2201-2026-11-29.md). All 14 are
+   fixed book MC entries whose levels this gate checks against
+   bio2201-levels.json, so that manifest was amended to the
+   verified state the same day: the 14 records (u1mid:22,
+   u1mid:26, u1mid:47, u1mid:64, u1mid:76, u2mid:91, u3homeo:24,
+   u3nerv:18, u3nerv:23, u3endo:19, u3circ:14, u3circ:49,
+   u3dig:16, u3dig:32) now read their audited levels (u3circ:14
+   reads Level 1, the rest Level 2) with the audit note appended
+   to their why. No bank content was changed to fit this gate;
+   the manifest followed the audit. */
 const fs = require("fs");
 const ROOT = "/home/hatch/workspace/review-app-unified";
 const BIO = "/home/hatch/workspace/goals/science-review-apps-for-physics-and-chemistry/hidden_files/bio2201-program";
@@ -76,6 +89,14 @@ const KEY_FIXES = {
      the converter's dash rule renders them with colons. */
   "u1mid:70": "Tick: parasitism; bee: mutualism; bird: commensalism"
 };
+/* Sanctioned media repair, November 24, 2026: u1mid question 78
+   (bank bio-u1-55-q06) asks students to read a population pyramid
+   the book never carried (teacher report through the Report a
+   Problem form, November 16, 2026). The bank entry now carries a
+   pyramid figure (banks/bio-2201/assets/u1-55-q06.png) whose age
+   distribution supports the book's key, so figure presence for
+   this one entry is expected beyond the book's media. */
+const MEDIA_FIXES = { "u1mid:78": true };
 const full = JSON.parse(fs.readFileSync(BIO + "/bio2201-full.json", "utf8"));
 const levels = JSON.parse(fs.readFileSync(BIO + "/bio2201-levels.json", "utf8"));
 ok(full.questions.length === 397, "extraction holds 397 questions, saw " + full.questions.length);
@@ -83,7 +104,7 @@ const byStem = new Map();
 for (const q of full.questions) {
   let key = (q.answers.find(a => a.correct) || {}).text;
   if (KEY_FIXES[q.book + ":" + q.n_in_book]) key = KEY_FIXES[q.book + ":" + q.n_in_book];
-  byStem.set(q.stem, { key, level: (levels[q.book + ":" + q.n_in_book] || {}).level, media: !!q.media });
+  byStem.set(q.stem, { key, level: (levels[q.book + ":" + q.n_in_book] || {}).level, media: !!q.media, bk: q.book + ":" + q.n_in_book });
 }
 ok(byStem.size === 397, "all 397 book stems are unique, saw " + byStem.size);
 
@@ -157,7 +178,7 @@ for (const e of BANK) {
   if (exp) {
     ok(q.options[q.correct] === exp.key, e.id + " key matches the book (with sanctioned repairs), saw " + JSON.stringify(q.options[q.correct]));
     ok(e.level === exp.level, e.id + " level matches levels.json (" + exp.level + "), saw " + e.level);
-    ok(!!q.figure === exp.media, e.id + " figure presence matches its book media");
+    ok(!!q.figure === (exp.media || !!MEDIA_FIXES[exp.bk]), e.id + " figure presence matches its book media (or a sanctioned media repair)");
   }
   if (q.figure) {
     figuredFixed++;
@@ -169,7 +190,7 @@ for (const e of BANK) {
 ok(fixedSeen === 397, "397 fixed MC entries, saw " + fixedSeen);
 ok(genSeen === 10, "10 generator entries, saw " + genSeen);
 ok(labelSeen === 7, "7 labelling entries, saw " + labelSeen);
-ok(figuredFixed === 30, "30 figured fixed entries, saw " + figuredFixed);
+ok(figuredFixed === 31, "31 figured fixed entries (30 book media + the u1mid:78 sanctioned repair), saw " + figuredFixed);
 
 /* Scope behaviour, proven with the shell's own poolFor/scopeCap:
    no caps anywhere, so the preset pools are the full unit pools. */
