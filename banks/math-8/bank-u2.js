@@ -8,6 +8,22 @@
 // CRMARKS: u2-ooo-brackets-num=3
 // CRMARKS: u2-ooo-num=2
 // CRMARKS: u2-sign-product-problem=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u2-mult-model-chips=2
+// CRMARKS: u2-product-sign-apply=2
+// CRMARKS: u2-quotient-sign-apply=2
+// CRMARKS: u2-div-model-groups=2
+// CRMARKS: u2-identify-operation=2
+// CRMARKS: u2-ooo-evaluate-mc=2
+// CRMARKS: u2-div-share-change=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u2-mult-model-chips=a
+// BIMODAL: u2-product-sign-apply=a
+// BIMODAL: u2-quotient-sign-apply=a
+// BIMODAL: u2-div-model-groups=a
+// BIMODAL: u2-identify-operation=a
+// BIMODAL: u2-ooo-evaluate-mc=a
+// BIMODAL: u2-div-share-change=a
 /* Unit 2: Integers */
 // Unit 2: Integers (Math 8, NL). Entries only; helpers prefixed u2.
 function u2sg(n) { return n < 0 ? "(" + n + ")" : "" + n; }
@@ -379,7 +395,9 @@ E("u2-sign-product-problem", 2, ["6.18", "6.20"], 1, "gen", function () {
 }, ["The rounds all change the score by the same signed amount, so that part is a product.", "Multiply the signed change by the number of rounds, then add it to the starting score."]);
 
 // 14. L3, 6.27, CR 3: order of operations with brackets and three operations.
-E("u2-ooo-brackets-num", 2, ["6.27"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 6.27 names solving a problem involving integers taking into consideration order of operations; every deal is that named evaluation carried out in the taught order (brackets, multiplication and division, then subtraction). Indicator-wording ceiling.
+// LEVELBASIS: u2-ooo-brackets-num=evaluate an integer expression with brackets using order of operations (6.27)
+E("u2-ooo-brackets-num", 2, ["6.27"], 2, "gen", function () {
   var e = pick([2, 3, 4, 5, 6]) * (Math.random() < 0.5 ? -1 : 1);
   var dq = ri(2, 8) * (Math.random() < 0.5 ? -1 : 1);
   var d = e * dq;
@@ -393,7 +411,9 @@ E("u2-ooo-brackets-num", 2, ["6.27"], 3, "gen", function () {
 }, ["Start with the brackets, even when other operations look tempting first.", "Finish the bracket, then do the multiplication and division before the final subtraction."]);
 
 // 15. L3, 6.26 and 6.27, CR 2: multi-step mixed problem, choose and order the operations.
-E("u2-mixed-problem", 2, ["6.26", "6.27"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 6.26 names identifying the operation required and 6.27 the order of operations evaluation; each deal is one of two canonical templates (an account with a repeated fee and a donation, a temperature with a repeated fall and a rise) solved by one product set inside additions. Indicator-wording ceiling.
+// LEVELBASIS: u2-mixed-problem=model a short integer problem as one product inside additions and evaluate (6.26, 6.27)
+E("u2-mixed-problem", 2, ["6.26", "6.27"], 2, "gen", function () {
   if (Math.random() < 0.5) {
     var start = ri(-4, 10), r = ri(2, 5), h = ri(3, 6), rise = ri(2, 9);
     var ans = start - r * h + rise;
@@ -409,7 +429,9 @@ E("u2-mixed-problem", 2, ["6.26", "6.27"], 3, "gen", function () {
 }, ["One part of the problem repeats, so it is a multiplication; the single extra change is added or subtracted after.", "Work out the repeated part first, then combine it with the starting value and the single change."]);
 
 // 16. L3, 6.19 and 6.23: variant set of context and model reasoning statics.
-E("u2-context-reasoning-var", 2, ["6.19", "6.23"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 6.19 and 6.23 name providing a context that requires multiplying or dividing two integers; as delivered the student recognizes which given context matches the operation, and each distractor fails on its sign or its structure. Recognition test.
+// LEVELBASIS: u2-context-reasoning-var=match an integer product or quotient to the context it represents (6.19, 6.23)
+E("u2-context-reasoning-var", 2, ["6.19", "6.23"], 2, "var", varset([
   function () {
     var prompt = "Which situation can be represented by the product \\((-5) \\times 4\\)?";
     var solution = "The product repeats a negative change of \\(-5\\) four times: \\[ \\begin{aligned} (-5) \\times 4 &= -20 \\end{aligned} \\] So it matches the situation with the same loss repeated <b>4 times</b>.";
@@ -447,3 +469,32 @@ E("u2-context-reasoning-var", 2, ["6.19", "6.23"], 3, "var", varset([
       solution, { mode: "var-model-product" });
   }
 ]), ["For each situation, decide whether a change repeats, a total is split, or single amounts are combined.", "Match the signs as well as the operation: removal and red chips are both negative."]);
+
+/* Bimodal build additions (Nov 19, 2026): one selected-response generator for Unit 2, on the thinnest indicator 6.21. SME-flagged for the specialist pass. */
+E("u2-div-share-change", 2, ["6.21"], 2, "gen", function () {
+  for (var att = 0; att < 200; att++) {
+    var g = ri(3, 6), v = ri(3, 8), T = g * v;
+    var third = -g;
+    if (third === -v || third === -(v - 1) || third === -(v + 1)) {
+      if (v + 2 <= 9) third = -(v + 2); else continue;
+    }
+    var ctx = pick(["lift", "temp", "account", "tank"]);
+    var prompt, part;
+    if (ctx === "lift") { prompt = "An elevator descends " + T + " metres in total, in " + g + " equal stages. The change in height is the same in each stage. What is the change in height in each stage, in metres?"; part = "stage"; }
+    else if (ctx === "temp") { prompt = "Over " + g + " equal time periods, the temperature changes by -" + T + " degrees in total, changing by the same amount in each period. What is the change in each period, in degrees?"; part = "period"; }
+    else if (ctx === "account") { prompt = "A savings account balance changes by -" + T + " dollars over " + g + " weeks, with the same change in the balance each week. What is the change in the balance each week, in dollars?"; part = "week"; }
+    else { prompt = "A water tank level changes by -" + T + " centimetres over " + g + " days, with the same change in the level each day. What is the change in the level each day, in centimetres?"; part = "day"; }
+    var sol = "Sharing a total change equally is a division. The total change is negative, and the number of parts is positive, so each part is negative.\\[ \\begin{aligned} (" + (-T) + ") \\div " + g + " &= " + (-v) + " \\end{aligned} \\] The change in each " + part + " is <b>" + (-v) + "</b>.";
+    return mcq(prompt,
+      { t: fmt(-v), fb: "Correct. The total change of -" + T + " split into " + g + " equal parts gives -" + v + " in each part." },
+      [{ t: fmt(-(v - 1)), fb: "That part is too small: " + g + " parts of that size would total -" + (g * (v - 1)) + ", not -" + T + "." },
+       { t: fmt(-(v + 1)), fb: "That part is too large: " + g + " parts of that size would total -" + (g * (v + 1)) + ", not -" + T + "." },
+       { t: fmt(third), fb: "That value does not split the total of -" + T + " into " + g + " equal parts." }],
+      sol, { mode: "div-share-change", g: g, v: v });
+  }
+  return mcq("An elevator descends 24 metres in total, in 4 equal stages. The change in height is the same in each stage. What is the change in height in each stage, in metres?",
+    { t: "-6", fb: "Correct. -24 split into 4 equal parts gives -6 in each part." },
+    [{ t: "-5", fb: "That part is too small." }, { t: "-7", fb: "That part is too large." }, { t: "-4", fb: "That is the number of stages, not the change in each stage." }],
+    "Sharing a total change equally is a division.\\[ \\begin{aligned} (-24) \\div 4 &= -6 \\end{aligned} \\] The change in each stage is <b>-6</b>.",
+    { mode: "div-share-change-fallback" });
+}, ["Sharing a total into equal parts is division.", "Write the total change divided by the number of parts, then use the sign rule."]);

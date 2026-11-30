@@ -8,6 +8,32 @@
 // CRMARKS: u4-sa-tri-prism=3
 // CRMARKS: u4-vol-cylinder-diam=2
 // CRMARKS: u4-vol-tri-prism=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u4-net-match=2
+// CRMARKS: u4-faces-identify=2
+// CRMARKS: u4-sa-from-net=2
+// CRMARKS: u4-net-choose=2
+// CRMARKS: u4-net-predict=2
+// CRMARKS: u4-net-build-parts=2
+// CRMARKS: u4-vol-rect-prism=2
+// CRMARKS: u4-vol-missing-height=2
+// CRMARKS: u4-base-volume-link=2
+// CRMARKS: u4-holds-most=2
+// CRMARKS: u4-position-volume=3
+// CRMARKS: u4-sa-missing-edge=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u4-net-match=a
+// BIMODAL: u4-faces-identify=a
+// BIMODAL: u4-sa-from-net=a
+// BIMODAL: u4-net-choose=a
+// BIMODAL: u4-net-predict=a
+// BIMODAL: u4-net-build-parts=a
+// BIMODAL: u4-vol-rect-prism=a
+// BIMODAL: u4-vol-missing-height=a
+// BIMODAL: u4-base-volume-link=b
+// BIMODAL: u4-holds-most=a
+// BIMODAL: u4-position-volume=a
+// BIMODAL: u4-sa-missing-edge=a
 /* Unit 4: Measuring Prisms and Cylinders */
 function u4r1(x){return Math.round(x*10)/10;}
 function u4r2(x){return Math.round(x*100)/100;}
@@ -431,7 +457,9 @@ E("u4-holds-most", 4, ["9.11"], 2, "gen", function(){
     {mode:"holds-most", best:best}); q.figure=m8TanksSVG(sets,names); return q;
 }, ["Holding the most water means having the greatest volume.", "Multiply the three dimensions of each tank, then compare the four volumes."]);
 
-E("u4-position-volume", 4, ["9.10"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. 9.10 names the invariance itself: demonstrate that the position of a 3-D object does not affect its volume. As delivered the item asks only for the volume, one direct application of V = l x w x h finishes it, and the distractors are the same product with one dimension off by one. Level 1 boundary.
+// LEVELBASIS: u4-position-volume=compute the volume of a right rectangular prism from its three dimensions (9.10)
+E("u4-position-volume", 4, ["9.10"], 1, "gen", function(){
   var l=ri(4,12), w=ri(3,10), h=ri(2,9);
   var V=l*w*h;
   var ds=u4d3(V,[l*w*(h+1),l*(w+1)*h,(l+1)*w*h,2*V,l*w+w*h]);
@@ -442,7 +470,9 @@ E("u4-position-volume", 4, ["9.10"], 3, "gen", function(){
     {mode:"tipped", l:l, w:w, h:h}); q.figure=u4boxSVG(l,w,h); return q;
 }, ["Ask whether turning the tank changes any of its three dimensions.", "Multiply the same length, width and height: tipping only changes which face is on the bottom."]);
 
-E("u4-sa-open-tank", 4, ["9.5","9.6"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 9.5 names solving a given problem involving surface area and 9.6 the strategies for determining the surface area of a right cylinder; the open top is the standard taught variation, worked by the net (one circle for the bottom plus the unrolled curved side). Indicator-wording ceiling.
+// LEVELBASIS: u4-sa-open-tank=find the surface area of an open-topped right cylinder from its net (9.5, 9.6)
+E("u4-sa-open-tank", 4, ["9.5","9.6"], 2, "gen", function(){
   var r=ri(2,8), h=ri(4,14);
   var sa=u4r1(3.14*r*r+2*3.14*r*h);
   var q=numq("A garden water barrel is shaped like a right cylinder with radius "+r+" m and height "+h+" m. It is open at the top. Metal sheet is used for the bottom and the curved side only. How many square metres of metal are needed? Use \\(\\pi = 3.14\\) and give your answer to one decimal place.", sa, 0.6,
@@ -450,7 +480,9 @@ E("u4-sa-open-tank", 4, ["9.5","9.6"], 3, "gen", function(){
     {mode:"open-barrel", r:r, h:h}); q.figure=m8CylLabSVG(r+" m",h+" m",false,true); return q;
 }, ["An open top changes the count of circles: read the problem for which parts are covered.", "Add one circle for the bottom to the curved side area."]);
 
-E("u4-vol-cylinder-diam", 4, ["9.9","9.11"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 9.11 names applying a formula to solve a given problem involving the volume of a right cylinder; the deal adds one taught preliminary step, halving the diameter, to that named application. Indicator-wording ceiling.
+// LEVELBASIS: u4-vol-cylinder-diam=halve the diameter, then apply the cylinder volume formula (9.9, 9.11)
+E("u4-vol-cylinder-diam", 4, ["9.9","9.11"], 2, "gen", function(){
   var r=ri(2,9); var d=2*r; var h=ri(4,16);
   var V=u4r1(3.14*r*r*h);
   var q=numq("A water tank is shaped like a right cylinder with diameter "+d+" cm and height "+h+" cm. How many cubic centimetres of water does it hold when full? Use \\(\\pi = 3.14\\) and give your answer to one decimal place.", V, 0.6,
@@ -458,7 +490,9 @@ E("u4-vol-cylinder-diam", 4, ["9.9","9.11"], 3, "gen", function(){
     {mode:"diam-vol", r:r, h:h}); q.figure=u4cylSVG(r,h,true); return q;
 }, ["The formula needs the radius, but the problem gives the diameter.", "Halve the diameter first, then square the radius and multiply by pi and the height."]);
 
-E("u4-sa-missing-edge", 4, ["9.5"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Reverse construction, settled under the card's qualification: the guide's own suggested task for this unit inverts surface area to recover a dimension (determine the volume of a cube having a surface area of 96 cm2), the assembly uses Unit 6's taught equation solving on the face-built expression, and the consecutive integer options can be checked by substitution. One routine assembled from taught parts; removing its hardest step leaves taught procedures. Negative test.
+// LEVELBASIS: u4-sa-missing-edge=build the surface area expression from the faces and solve for the missing dimension (9.5)
+E("u4-sa-missing-edge", 4, ["9.5"], 2, "gen", function(){
   var l=ri(4,12), w=ri(3,10), h=ri(2,9);
   var sa=2*(l*w+l*h+w*h);
   var ds=u4d3(h,[h+1,h+2,h-1,2*h,h+3]);

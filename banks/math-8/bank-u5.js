@@ -8,6 +8,46 @@
 // CRMARKS: u5-percent-of-percent-quantity=2
 // CRMARKS: u5-rate-problem-solve=2
 // CRMARKS: u5-ratio-problem-solve=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u5-percent-convert=2
+// CRMARKS: u5-decimal-convert=2
+// CRMARKS: u5-fraction-convert=2
+// CRMARKS: u5-two-term-ratio=2
+// CRMARKS: u5-express-rate=2
+// CRMARKS: u5-grid-fractional-percent=2
+// CRMARKS: u5-grid-over-100=2
+// CRMARKS: u5-shaded-grid-read=2
+// CRMARKS: u5-percent-of-percent=2
+// CRMARKS: u5-three-term-ratio=2
+// CRMARKS: u5-part-to-whole-fraction=2
+// CRMARKS: u5-ratio-as-percent=2
+// CRMARKS: u5-meaning-of-ratio-ab=2
+// CRMARKS: u5-identify-ratio-simplest=2
+// CRMARKS: u5-identify-rate-example=2
+// CRMARKS: u5-why-rate-not-percent=2
+// CRMARKS: u5-successive-percents=3
+// CRMARKS: u5-better-buy=3
+// CRMARKS: u5-mixed-forms-order=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u5-percent-convert=a
+// BIMODAL: u5-decimal-convert=a
+// BIMODAL: u5-fraction-convert=a
+// BIMODAL: u5-two-term-ratio=a
+// BIMODAL: u5-express-rate=a
+// BIMODAL: u5-grid-fractional-percent=a
+// BIMODAL: u5-grid-over-100=a
+// BIMODAL: u5-shaded-grid-read=a
+// BIMODAL: u5-percent-of-percent=a
+// BIMODAL: u5-three-term-ratio=a
+// BIMODAL: u5-part-to-whole-fraction=a
+// BIMODAL: u5-ratio-as-percent=a
+// BIMODAL: u5-meaning-of-ratio-ab=b
+// BIMODAL: u5-identify-ratio-simplest=a
+// BIMODAL: u5-identify-rate-example=a
+// BIMODAL: u5-why-rate-not-percent=b
+// BIMODAL: u5-successive-percents=a
+// BIMODAL: u5-better-buy=a
+// BIMODAL: u5-mixed-forms-order=a
 /* Unit 5: Percent, Ratio and Rate */
 // Unit 5: Percent, Ratio and Rate (Math 8, NL). Entries only; helpers prefixed u5.
 function u5gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
@@ -688,7 +728,9 @@ E("u5-rate-problem-solve", 5, ["6.29"], 2, "gen", function () {
 }, ["Every rate problem starts from the unit rate: the amount for one unit of the second quantity.", "First divide to get the amount per single hour, kilometre or minute in the problem."]);
 
 // 25. L3, 6.1, CR 3: percent increase or decrease.
-E("u5-percent-change", 5, ["6.1"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 6.1 names solving a given problem involving percents; percent change is the taught two-step form, the change compared with the starting amount. Indicator-wording ceiling.
+// LEVELBASIS: u5-percent-change=find a percent increase or decrease as change over the original amount (6.1)
+E("u5-percent-change", 5, ["6.1"], 2, "gen", function () {
   var inc = Math.random() < 0.5;
   var c = inc ? pick([5, 10, 15, 20, 25, 30, 40, 50, 60, 80, 100]) : pick([5, 10, 15, 20, 25, 30, 40, 50, 60, 75, 80]);
   var O = pick([40, 60, 80, 100, 120, 160, 200, 240, 300, 400, 500]);
@@ -708,7 +750,9 @@ E("u5-percent-change", 5, ["6.1"], 3, "gen", function () {
 }, ["Percent change always uses the starting amount as the whole, not the ending amount.", "First find the size of the change, then divide it by the starting amount."]);
 
 // 26. L3, 6.2: successive percents, choose the final price.
-E("u5-successive-percents", 5, ["6.2"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 6.2 names combined percents outright; each deal applies two taught multipliers in sequence, each to the amount the step before left. Indicator-wording ceiling.
+// LEVELBASIS: u5-successive-percents=apply two percents in sequence, each to the running amount (6.2)
+E("u5-successive-percents", 5, ["6.2"], 2, "gen", function () {
   if (Math.random() < 0.5) {
     var P = pick([100, 150, 200, 300, 350, 400]), d1 = pick([10, 20, 25, 30]), d2 = pick([10, 20, 25].filter(function (x) { return x !== d1; }));
     var fin = u5r2(P * (1 - d1 / 100) * (1 - d2 / 100));
@@ -736,7 +780,9 @@ E("u5-successive-percents", 5, ["6.2"], 3, "gen", function () {
 }, ["Successive percents never act on the same starting amount; each one acts on the amount left by the step before.", "First work out the amount after the first percent change, and use that as the new starting amount."]);
 
 // 27. L3, 6.3, CR 2: percent of a percent applied to a quantity.
-E("u5-percent-of-percent-quantity", 5, ["6.3"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 6.3 names solving a problem that involves finding the percent of a percent; the deal narrows the group twice with two taught percent-of-amount steps. Indicator-wording ceiling.
+// LEVELBASIS: u5-percent-of-percent-quantity=take a percent of a quantity, then a percent of the result (6.3)
+E("u5-percent-of-percent-quantity", 5, ["6.3"], 2, "gen", function () {
   var T = 800, A = 50, B = 40, att = 0;
   do {
     T = pick([200, 400, 500, 600, 800, 1000, 1200, 2000]); A = pick([20, 25, 30, 40, 50, 60, 75, 80, 90]); B = pick([20, 25, 30, 40, 50, 60, 75, 80, 90]); att++;
@@ -753,7 +799,9 @@ E("u5-percent-of-percent-quantity", 5, ["6.3"], 3, "gen", function () {
 }, ["Take the percents one stage at a time; the second percent acts only on the group left by the first.", "First find how many are in the group after the first percent is applied."]);
 
 // 28. L3, 6.28: advanced ratio problem.
-E("u5-ratio-problem-advanced", 5, ["6.28"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 6.28 names solving a given problem involving ratio; all three modes (difference of parts, equivalent ratio scale, three-way share) run the taught parts method in two steps. Indicator-wording ceiling.
+// LEVELBASIS: u5-ratio-problem-advanced=solve a ratio problem by the value of one part or an equivalent ratio scale (6.28)
+E("u5-ratio-problem-advanced", 5, ["6.28"], 2, "gen", function () {
   var mode = ri(0, 2);
   if (mode === 0) {
     var trip = pick([[2, 3, 4], [3, 2, 5], [4, 3, 2], [5, 3, 2], [2, 5, 3], [3, 4, 5]]);
@@ -774,7 +822,9 @@ E("u5-ratio-problem-advanced", 5, ["6.28"], 3, "gen", function () {
 }, ["Translate the extra information, a total, a difference or a known term, into the value of one ratio part.", "First decide which combination of the ratio parts matches the amount given in the problem."]);
 
 // 29. L3, 6.29: compare unit rates, better buy.
-E("u5-better-buy", 5, ["6.29"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 6.29 names solving a given problem involving rates; the better buy is the canonical unit rate comparison, two divisions and a comparison, with each pack's unit price printed in the options to be verified by those divisions. Indicator-wording ceiling.
+// LEVELBASIS: u5-better-buy=compare two packs by their unit rates (6.29)
+E("u5-better-buy", 5, ["6.29"], 2, "gen", function () {
   var items = [
     { thing: "granola bars", unit: "bar" }, { thing: "juice boxes", unit: "box" }, { thing: "pencils", unit: "pencil" },
     { thing: "muffins", unit: "muffin" }, { thing: "stickers", unit: "sticker" }, { thing: "tennis balls", unit: "ball" }
@@ -797,7 +847,9 @@ E("u5-better-buy", 5, ["6.29"], 3, "gen", function () {
 }, ["Pack prices cannot be compared directly when the packs hold different counts; compare one item at a time.", "First divide each pack price by the number of items in that pack."]);
 
 // 30. L3, 3.5 and 3.7: order values given in percent, fraction and decimal form.
-E("u5-mixed-forms-order", 5, ["3.5", "3.7"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 3.5 and 3.7 name the conversions themselves (express a percent in decimal or fractional form; express a fraction in decimal or percent form); the deal converts three values to decimals and orders them, the taught convert-then-order routine. Indicator-wording ceiling.
+// LEVELBASIS: u5-mixed-forms-order=convert a percent, a fraction and a decimal to one form and order them (3.5, 3.7)
+E("u5-mixed-forms-order", 5, ["3.5", "3.7"], 2, "gen", function () {
   var vals = [
     { v: 0.1, fr: [1, 10] }, { v: 0.2, fr: [1, 5] }, { v: 0.25, fr: [1, 4] }, { v: 0.4, fr: [2, 5] },
     { v: 0.5, fr: [1, 2] }, { v: 0.6, fr: [3, 5] }, { v: 0.75, fr: [3, 4] }, { v: 0.8, fr: [4, 5] },

@@ -8,6 +8,32 @@
 // CRMARKS: u3-mult-div-chain-cr=2
 // CRMARKS: u3-multiply-mixed-cr=3
 // CRMARKS: u3-order-of-ops-fractions=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u3-model-frac-times-whole=2
+// CRMARKS: u3-estimate-product-benchmark=2
+// CRMARKS: u3-model-whole-div-frac=2
+// CRMARKS: u3-multiply-two-fractions=2
+// CRMARKS: u3-area-model-product=2
+// CRMARKS: u3-context-multiply-expression=2
+// CRMARKS: u3-estimate-quotient-benchmark=2
+// CRMARKS: u3-divide-frac-by-frac=2
+// CRMARKS: u3-context-divide-expression=2
+// CRMARKS: u3-identify-operation=2
+// CRMARKS: u3-successive-fractions=3
+// CRMARKS: u3-estimate-reasoning-var=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u3-model-frac-times-whole=a
+// BIMODAL: u3-estimate-product-benchmark=a
+// BIMODAL: u3-model-whole-div-frac=a
+// BIMODAL: u3-multiply-two-fractions=a
+// BIMODAL: u3-area-model-product=a
+// BIMODAL: u3-context-multiply-expression=a
+// BIMODAL: u3-estimate-quotient-benchmark=a
+// BIMODAL: u3-divide-frac-by-frac=a
+// BIMODAL: u3-context-divide-expression=a
+// BIMODAL: u3-identify-operation=a
+// BIMODAL: u3-successive-fractions=a
+// BIMODAL: u3-estimate-reasoning-var=a
 /* Unit 3: Operations with Fractions */
 // Unit 3: Operations with Fractions (Math 8, NL). Entries only; helpers prefixed u3.
 function u3gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
@@ -15,12 +41,19 @@ function u3red(n, d) { var g = u3gcd(n, d); return [n / g, d / g]; }
 function u3disp(n, d) { var r = u3red(n, d); n = r[0]; d = r[1]; if (d === 1) return "\\(" + n + "\\)"; if (n < d) return "\\(" + FR(n, d) + "\\)"; var w = Math.floor(n / d), rem = n % d; if (rem === 0) return "\\(" + w + "\\)"; return "\\(" + w + FR(rem, d) + "\\)"; }
 function u3plain(n, d) { var r = u3red(n, d); n = r[0]; d = r[1]; if (d === 1) return "" + n; if (n < d) return n + "/" + d; var w = Math.floor(n / d), rem = n % d; if (rem === 0) return "" + w; return w + " " + rem + "/" + d; }
 function u3accepted(n, d) { var r = u3red(n, d); var rn = r[0], rd = r[1]; var out = []; if (rd === 1) { out.push("" + rn); return out; } out.push(rn + "/" + rd); out.push(rn + " / " + rd); var mix = u3plain(n, d); if (mix.indexOf(" ") >= 0) out.push(mix); var dd = rd; while (dd % 2 === 0) dd /= 2; while (dd % 5 === 0) dd /= 5; if (dd === 1) { var v = rn / rd; out.push(("" + v).replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, "")); } return out; }
+/* Area model shading fixed November 27, 2026 (teacher Report a Problem, indicator 6.5):
+   both bands now run the FULL length of the rectangle, as in the eNLightenED Focus for
+   Learning model: the n1 rows are shaded across every column and the n2 columns down
+   every row, and the overlap (the product) is where the two shadings cross. Before this
+   fix the row shading stopped at the shaded columns, so a shaded row read as partial. */
 function u3areaSVG(n1, d1, n2, d2) {
   var W = 252, H = 144, cw = W / d2, ch = H / d1, cells = "";
   for (var r = 0; r < d1; r++) for (var c = 0; c < d2; c++) {
-    var fill = "none";
-    if (c < n2 && r < n1) fill = FIG_ACC; else if (c < n2) fill = FIG_SHADE;
-    cells += "<rect x='" + (c * cw) + "' y='" + (r * ch) + "' width='" + cw + "' height='" + ch + "' fill='" + fill + "' fill-opacity='" + (fill === FIG_ACC ? "0.55" : "1") + "' stroke='" + FIG_INK + "' stroke-width='1'/>";
+    var inRow = r < n1, inCol = c < n2, fill = "none", op = "1";
+    if (inRow && inCol) { fill = FIG_ACC; op = "0.55"; }
+    else if (inCol) fill = FIG_SHADE;
+    else if (inRow) { fill = FIG_ALT; op = "0.4"; }
+    cells += "<rect x='" + (c * cw) + "' y='" + (r * ch) + "' width='" + cw + "' height='" + ch + "' fill='" + fill + "' fill-opacity='" + op + "' stroke='" + FIG_INK + "' stroke-width='1'/>";
   }
   return "<svg viewBox='0 0 252 144' width='252' height='144' xmlns='http://www.w3.org/2000/svg'>" + cells + "<rect x='0' y='0' width='252' height='144' fill='none' stroke='" + FIG_INK + "' stroke-width='2.5'/></svg>";
 }
@@ -363,7 +396,9 @@ E("u3-divide-word-cr", 3, ["6.12"], 1, "gen", function () {
 }, ["The total is divided by the size of one bottle.", "Flip the divisor and multiply."]);
 
 // 16. L3, 6.15 and 6.16: successive fractions of an amount.
-E("u3-successive-fractions", 3, ["6.15", "6.16"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 6.16 names solving a given problem involving positive fractions; the deal runs the unit's canonical remainder template, fraction of the amount, subtract, fraction of what is left, subtract. Indicator-wording ceiling and negative test.
+// LEVELBASIS: u3-successive-fractions=take a fraction of an amount, then a fraction of the remainder (6.15, 6.16)
+E("u3-successive-fractions", 3, ["6.15", "6.16"], 2, "gen", function () {
   var P = null;
   for (var t = 0; t < 300 && !P; t++) {
     var a = pick([2, 3, 4, 5]), b = pick([2, 3, 4, 5]);
@@ -390,7 +425,9 @@ E("u3-successive-fractions", 3, ["6.15", "6.16"], 3, "gen", function () {
 }, ["The second fraction is of the amount left, not of the starting amount.", "Find what remains after the first spending before applying the second fraction."]);
 
 // 17. L3, 6.15 and 6.16, CR 3: two step problem, use part then add more (typed answer).
-E("u3-mixed-multistep-cr", 3, ["6.15", "6.16"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written form of the same taught chain: fraction of the flour used, subtract it, then add the amount bought (6.15, 6.16). Three cued steps in the order the stem gives them; no path to find. Indicator-wording ceiling.
+// LEVELBASIS: u3-mixed-multistep-cr=work a three-step fraction problem: part used, subtract, add (6.15, 6.16)
+E("u3-mixed-multistep-cr", 3, ["6.15", "6.16"], 2, "gen", function () {
   var P = null;
   for (var t = 0; t < 400 && !P; t++) {
     var d1 = pick([2, 3, 4]), w = ri(2, 5), n1 = ri(1, d1 - 1);
@@ -412,7 +449,9 @@ E("u3-mixed-multistep-cr", 3, ["6.15", "6.16"], 3, "gen", function () {
 }, ["Split the problem into steps: find the part used, subtract, then add.", "First multiply to find how much flour the morning baking used."]);
 
 // 18. L3, 6.16, CR 2: bracketed multiply then divide chain (numeric answer as a decimal).
-E("u3-mult-div-chain-cr", 3, ["6.16"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 6.16 names solving a problem involving positive fractions taking order of operations into consideration; each deal is that named chain (brackets, division, then addition) answered as a decimal. Indicator-wording ceiling.
+// LEVELBASIS: u3-mult-div-chain-cr=evaluate a bracketed fraction chain using order of operations (6.16)
+E("u3-mult-div-chain-cr", 3, ["6.16"], 2, "gen", function () {
   var P = null;
   for (var t = 0; t < 400 && !P; t++) {
     var pool = [2, 4, 5, 8, 10];
@@ -432,7 +471,9 @@ E("u3-mult-div-chain-cr", 3, ["6.16"], 3, "gen", function () {
 }, ["Brackets first, then division, then addition.", "Start with the product inside the brackets."]);
 
 // 19. L3, 6.7 and 6.11: reasoning about products and quotients (variant set).
-E("u3-estimate-reasoning-var", 3, ["6.7", "6.11"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 6.7 names estimating the product of two proper fractions against benchmarks and 6.11 estimating a quotient and comparing it to benchmarks; each deal is settled by the one taught benchmark fact for its case (a product of two proper fractions sits below each factor; dividing by a small fraction gives more than the dividend). Indicator-wording ceiling.
+// LEVELBASIS: u3-estimate-reasoning-var=estimate a fraction product or quotient against whole number benchmarks (6.7, 6.11)
+E("u3-estimate-reasoning-var", 3, ["6.7", "6.11"], 2, "var", varset([
   function () {
     var prompt = "Which statement about the product \\(" + FR(7, 8) + " \\times " + FR(8, 9) + "\\) is true?";
     var solution = "Both factors are less than 1, so the product is smaller than each factor: \\[ \\begin{aligned} " + FR(7, 8) + " \\times " + FR(8, 9) + " &= " + FR(56, 72) + " = " + FR(7, 9) + " \\end{aligned} \\] Since \\(" + FR(7, 9) + "\\) is less than \\(" + FR(7, 8) + "\\), the product is <b>less than \\(" + FR(7, 8) + "\\)</b>.";

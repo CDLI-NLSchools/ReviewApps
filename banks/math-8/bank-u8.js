@@ -8,6 +8,24 @@
 // CRMARKS: u8-irregular-angle-num=2
 // CRMARKS: u8-mixed-point-num=2
 // CRMARKS: u8-rotate-front-num=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u8-top-view-choice=2
+// CRMARKS: u8-env-views-var=2
+// CRMARKS: u8-front-view-choice=2
+// CRMARKS: u8-match-object=3
+// CRMARKS: u8-rotate-predict=2
+// CRMARKS: u8-build-from-views=2
+// CRMARKS: u8-tess-transform=2
+// CRMARKS: u8-combo-transform=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u8-top-view-choice=a
+// BIMODAL: u8-env-views-var=b
+// BIMODAL: u8-front-view-choice=a
+// BIMODAL: u8-match-object=b
+// BIMODAL: u8-rotate-predict=a
+// BIMODAL: u8-build-from-views=a
+// BIMODAL: u8-tess-transform=a
+// BIMODAL: u8-combo-transform=a
 /* Unit 8: Geometry */
 // Unit 8: Geometry (Math 8, NL). Entries only; helpers prefixed u8.
 // Block objects are shown as height maps: a labelled grid where each number
@@ -479,6 +497,7 @@ E("u8-around-point-num", 8, ["10.4"], 1, "gen", function () {
 }, ["Angles around a point add to exactly 360 degrees.", "Multiply the interior angle by the number of tiles placed, then compare with 360."]);
 
 // 13. 10.5 L2 gen num, CR 2: the missing angle of an irregular quadrilateral, and tessellating.
+// PK-flagged November 26, 2026 (Jason's D4 ruling; see the flag assignment at the end of this file).
 E("u8-irregular-angle-num", 8, ["10.5"], 1, "gen", function () {
   for (var att = 0; att < 100; att++) {
     var a = ri(55, 130), b = ri(55, 130), c = ri(55, 130);
@@ -498,6 +517,83 @@ E("u8-irregular-angle-num", 8, ["10.5"], 1, "gen", function () {
   qf.figure = u8Svg(120, 120, u8RegPoly(60, 60, 30, 4, 10), "An irregular quadrilateral tile");
   return qf;
 }, ["The interior angles of a quadrilateral always add to 360 degrees.", "Add the three given angles first, then subtract from 360."]);
+
+// 13A. 10.5 L2 gen MC: which irregular polygons tessellate, justified by angle measurements.
+// SR only, no CRMARKS: the verdict-and-reason options cannot be stripped to a written form, so the
+// entry must never deal into Section B (gate-bimodal caught an MC deal there on November 27, 2026;
+// same rule as u9-complementary-check in Math 3201).
+// Authored November 27, 2026 on Jason's ruling: after the D5 retagging, 10.5 had no regular entry
+// (its only carrier, u8-irregular-angle-num above, is prior knowledge). Every verdict rests on the
+// angle test: copies tessellate only if their angles can meet around a point and add to exactly 360.
+E("u8-irregular-tessellate", 8, ["10.5"], 2, "gen", function () {
+  var DIVS = [36, 40, 45, 60, 72, 90, 120];
+  function quadAngles() {
+    for (var att = 0; att < 200; att++) {
+      var a = ri(60, 140), b = ri(60, 140), c = ri(60, 140), d = 360 - a - b - c;
+      if (d < 55 || d > 145) continue;
+      var angs = [a, b, c, d];
+      if (new Set(angs).size < 3) continue;
+      if (angs.every(function (x) { return DIVS.indexOf(x) >= 0; })) continue;
+      return angs;
+    }
+    return [85, 95, 110, 70];
+  }
+  function triAngles() {
+    for (var att = 0; att < 200; att++) {
+      var a = ri(35, 110), b = ri(35, 110), c = 180 - a - b;
+      if (c < 30 || c > 120) continue;
+      var angs = [a, b, c];
+      if (new Set(angs).size < 3) continue;
+      if (angs.every(function (x) { return DIVS.indexOf(x) >= 0; })) continue;
+      return angs;
+    }
+    return [50, 60, 70];
+  }
+  function listDeg(angs) {
+    return angs.slice(0, -1).join(" degrees, ") + " degrees and " + angs[angs.length - 1] + " degrees";
+  }
+  var mode = pick(["quad", "tri", "hexno", "set"]);
+  if (mode === "quad") {
+    var qa = quadAngles();
+    return mcq("An irregular quadrilateral tile has interior angles of " + listDeg(qa) + ". Can congruent copies of this tile cover a floor with no gaps and no overlaps?",
+      { t: "Yes. Its four angles add to 360 degrees, so one of each angle can meet at a point and fill it exactly.", fb: "Correct: the four angles fill the point exactly." },
+      [{ t: "Yes, because each of its angles divides 360 degrees evenly.", fb: "Not every angle here divides 360; the four angles fill the point together." },
+       { t: "No. Only regular polygons can tessellate.", fb: "Irregular polygons can tessellate too; every quadrilateral does." },
+       { t: "No. Its angles are all different, so copies of it would leave gaps.", fb: "Different angles are fine when they add to exactly 360 around a point." }],
+      "For copies of a tile to cover a floor with no gaps or overlaps, the angles that meet at each point must add to exactly 360 degrees. The four interior angles add to \\[ \\begin{aligned} " + qa[0] + "° + " + qa[1] + "° + " + qa[2] + "° + " + qa[3] + "° &= 360° \\end{aligned} \\] so one of each angle can meet at every point and fill it exactly. So the quadrilateral <b>does tessellate</b>.",
+      { mode: "quad", angles: qa });
+  }
+  if (mode === "tri") {
+    var ta = triAngles();
+    return mcq("An irregular triangle tile has interior angles of " + listDeg(ta) + ". Can congruent copies of this tile cover a floor with no gaps and no overlaps?",
+      { t: "Yes. Two copies of each angle can meet at a point, and 2 × (" + ta[0] + " + " + ta[1] + " + " + ta[2] + ") = 360 degrees.", fb: "Correct: two of each angle make 360 around a point." },
+      [{ t: "No. Its angles add to 180 degrees, not 360 degrees, so they cannot fill a point.", fb: "Copies meet at a point, so each angle appears more than once around it." },
+       { t: "No. Only equilateral triangles can tessellate.", fb: "Every triangle tessellates, not just equilateral ones." },
+       { t: "Yes, because each of its angles divides 360 degrees evenly.", fb: "Not every angle here divides 360; the angles work in combination." }],
+      "For copies of a tile to cover a floor with no gaps or overlaps, the angles that meet at each point must add to exactly 360 degrees. The three interior angles add to 180 degrees, so two copies of each angle meeting at a point add to \\[ \\begin{aligned} 2 \\times (" + ta[0] + "° + " + ta[1] + "° + " + ta[2] + "°) &= 2 \\times 180° \\\\ &= 360° \\end{aligned} \\] which fills the point exactly. So the triangle <b>does tessellate</b>.",
+      { mode: "tri", angles: ta });
+  }
+  if (mode === "hexno") {
+    var pair = pick([[100, 140], [105, 135]]);
+    var ha = [pair[0], pair[1], pair[0], pair[1], pair[0], pair[1]];
+    var s3 = [3 * pair[0], 2 * pair[0] + pair[1], pair[0] + 2 * pair[1], 3 * pair[1]];
+    return mcq("An irregular hexagon tile has interior angles of " + listDeg(ha) + ". Can congruent copies of this tile cover a floor with no gaps and no overlaps?",
+      { t: "No. No combination of its angles adds to exactly 360 degrees, so its angles cannot fill the space around a point.", fb: "Correct: no meeting of its angles can fill a point." },
+      [{ t: "Yes. Its six angles add to 720 degrees, and 720 is a multiple of 360.", fb: "The total of all six angles is not the test; the angles around each point must add to 360." },
+       { t: "Yes. It has six sides, and regular hexagons tessellate.", fb: "A regular hexagon's 120 degree angles divide 360; this tile's angles do not combine to 360." },
+       { t: "No. An irregular polygon can never tessellate.", fb: "Irregular triangles and quadrilaterals do tessellate; this hexagon fails on its angles." }],
+      "For copies of a tile to cover a floor with no gaps or overlaps, the angles that meet at each point must add to exactly 360 degrees. Only three of its angles can meet at a point: two add to at most " + (2 * pair[1]) + " degrees, and four add to at least " + (4 * pair[0]) + " degrees. The three-angle totals are \\[ \\begin{aligned} " + s3[0] + "°, \\quad " + s3[1] + "°, \\quad " + s3[2] + "°, \\quad " + s3[3] + "° \\end{aligned} \\] and none of them is 360 degrees, so a gap or an overlap is unavoidable. So the hexagon <b>does not tessellate</b>.",
+      { mode: "hexno", angles: ha });
+  }
+  var qa2 = quadAngles(), ta2 = triAngles(), pa = [95, 105, 110, 115, 115];
+  return mcq("Three irregular tiles are on a table. Tile 1 is a quadrilateral with interior angles of " + listDeg(qa2) + ". Tile 2 is a triangle with interior angles of " + listDeg(ta2) + ". Tile 3 is a pentagon with interior angles of " + listDeg(pa) + ". Which of the tiles can cover a floor in congruent copies, with no gaps and no overlaps?",
+    { t: "Tiles 1 and 2 only.", fb: "Correct: the quadrilateral and the triangle pass the angle test; the pentagon does not." },
+    [{ t: "All three tiles.", fb: "The pentagon's angles cannot fill a point, so it cannot tessellate." },
+     { t: "Tile 1 only.", fb: "The triangle tessellates too: two of each angle make 360 around a point." },
+     { t: "Tiles 1 and 3 only.", fb: "The pentagon fails the angle test, and the triangle passes it." }],
+    "The angles that meet at each point must add to exactly 360 degrees. Tile 1: its four angles add to " + qa2[0] + "° + " + qa2[1] + "° + " + qa2[2] + "° + " + qa2[3] + "° = 360°, so one of each angle fills every point, and it tessellates. Tile 2: its angles add to 180°, so two copies of each angle add to 360° at every point, and it tessellates. Tile 3: at most three of its angles can meet at a point, because the four smallest already add to 95° + 105° + 110° + 115° = 425°, and its three largest add to only 110° + 115° + 115° = 340°, short of 360°, so its angles can never fill a point. So the tiles that tessellate are <b>Tiles 1 and 2 only</b>.",
+    { mode: "set", quad: qa2, tri: ta2, penta: pa });
+}, ["Angles around a point add to exactly 360 degrees.", "Check whether the angles, or copies of them, can be combined to make exactly 360."]);
 
 // 14. 10.7 L2 gen MC with figure: which single transformation maps tile 1 to tile 2.
 E("u8-tess-transform", 8, ["10.7"], 1, "gen", function () {
@@ -570,7 +666,9 @@ E("u8-create-tess-var", 8, ["10.13"], 1, "var", varset([
 ]), ["A working plan must cover with no gaps and no overlaps, and areas add across tiles.", "Name the transformation doing the repeating, then check what happens to area."]);
 
 // 16. 10.8 L3 gen MC with figure: a combination of transformations in a tessellation.
-E("u8-combo-transform", 8, ["10.8"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 10.8 names identifying a combination of transformations in a given tessellation; the entry's single fixed variant states the flip and the shift in its own stem, so the student matches the stem's description to the option that names it. Indicator-wording ceiling.
+// LEVELBASIS: u8-combo-transform=identify a glide reflection in a tessellation (10.8)
+E("u8-combo-transform", 8, ["10.8"], 2, "gen", function () {
   var s = ri(26, 34), gap = ri(16, 24), lift = ri(6, 12);
   function tile(cx, cy, kind) {
     var pts;
@@ -597,7 +695,9 @@ E("u8-combo-transform", 8, ["10.8"], 3, "gen", function () {
 }, ["Check two things separately: has the tile been flipped, and has it been shifted?", "When a tile is both mirrored and moved along, the transformation is a combination."]);
 
 // 17. 10.14 L3 var: creating a new tessellating shape from a tessellating polygon.
-E("u8-new-shape-var", 8, ["10.14"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 10.14 names creating a new tessellating shape by transforming a portion of a given tessellating polygon and describing the result in terms of transformations and conservation of area; as delivered the student recognizes the taught cut-and-move principle and its area conservation across the variants, and the distractors fail on their face (area growing, the cut piece discarded). Recognition test.
+// LEVELBASIS: u8-new-shape-var=apply the cut-and-move construction and conservation of area to a modified tessellating shape (10.14)
+E("u8-new-shape-var", 8, ["10.14"], 2, "var", varset([
   function () {
     var q=mcq("A square tessellates. A student cuts a small triangle from the middle of the square's left side and tapes the same triangle onto the middle of the right side. What is true of the new shape?",
       { t: "It still tessellates by sliding, and its area is the same as the square's.", fb: "Correct. The bump on one side fits the notch on the opposite side, and moving a piece keeps the total area unchanged." },
@@ -629,6 +729,8 @@ E("u8-new-shape-var", 8, ["10.14"], 3, "var", varset([
 ]), ["The reliable method moves a piece from one side to the side it pairs with, so copies still fit.", "Moving a piece never changes total area; adding or discarding a piece does."]);
 
 // 18. 10.17 L3 gen num, CR 3: greatest number of cubes that could match given views.
+// Level 3 audit Nov 30, 2026: FLAGGED for Jason; the level is left at 3 pending his ruling, per the audit protocol for taught-routine calls. The greatest-cubes deal turns on a constraint the student must assemble across the three views (each stack is capped by the smaller of its front and side column heights, summed over the top view). Whether that maximum form is a taught problem type for 10.17 or an untaught assembly is the deciding question, and the guide does not settle it: 10.17 names building a 3-D object given the views, and its Focus for Learning covers drawing, comparing and building from views without naming a greatest or least count. Constraint test if untaught; taught routine if the maximum form is rehearsed.
+// LEVELBASIS: u8-build-max-num=greatest possible cube count consistent with the three views (10.17)
 E("u8-build-max-num", 8, ["10.17"], 3, "gen", function () {
   for (var att = 0; att < 200; att++) {
     var hm = u8RandHM(2, 3, 3, 6, 10);
@@ -664,7 +766,9 @@ E("u8-build-max-num", 8, ["10.17"], 3, "gen", function () {
 }, ["Each stack is limited by two views at once: its front column and its side column.", "For every filled square in the top view, take the smaller of the two limiting heights, then add."]);
 
 // 19. 10.13 L3 gen num, CR 2: mixed regular shapes around a point in a created tessellation.
-E("u8-mixed-point-num", 8, ["10.13"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The angles-around-a-point completion is the taught check for shapes meeting at a point in a tessellation (10.13): subtract the given interior angles from 360 degrees, then share the remainder or read it off. Indicator-wording ceiling.
+// LEVELBASIS: u8-mixed-point-num=use angles around a point to complete a tessellation vertex (10.13)
+E("u8-mixed-point-num", 8, ["10.13"], 2, "gen", function () {
   var mode = ri(0, 2), ans, prompt, sol, n;
   var R = ri(24, 33), rot = ri(0, 50);
   if (mode === 0) {
@@ -688,3 +792,17 @@ E("u8-mixed-point-num", 8, ["10.13"], 3, "gen", function () {
   q.figure = fig;
   return q;
 }, ["Angles around a point in a tessellation add to exactly 360 degrees.", "Add the angles already at the point and subtract from 360."]);
+
+/* Prior knowledge flag, November 26, 2026 (Jason's ruling on the Math 8
+   guide audit, finding D4): u8-irregular-angle-num is prior knowledge, not
+   enrichment. The Math 7 guide (MA7.9.13, Focus for Learning) treats "the
+   sum of the angles of any quadrilateral is 360 degrees" as knowledge
+   Grade 7 students build on, so the quadrilateral angle sum this entry
+   rehearses is established Grade 7 knowledge feeding Math 8's tessellation
+   angle work. Its tag stays 10.5, now read as a feeds-into tag under the
+   D5 tightening (the angle sum is the assumed knowledge behind 10.5's
+   "use angle measurements to justify choices" for irregular polygons);
+   as a regular entry it presented that supporting skill as the
+   indicator's own task, which the audit flagged. Flagged the same way
+   the removed mean entries were flagged in bank-fix.js. */
+BANK.forEach(function(e){if(e.id==="u8-irregular-angle-num"){e.pkFlag=true;}});

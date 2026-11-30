@@ -9,6 +9,28 @@
 // CRMARKS: u6-solve-div-plus=2
 // CRMARKS: u6-solve-group-problem=3
 // CRMARKS: u6-solve-two-step=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u6-solve-one-step=2
+// CRMARKS: u6-verify-left-side=2
+// CRMARKS: u6-model-equation=3
+// CRMARKS: u6-identify-error=3
+// CRMARKS: u6-visual-step=2
+// CRMARKS: u6-describe-graph=3
+// CRMARKS: u6-construct-graph-points=2
+// CRMARKS: u6-verify-conclusion=3
+// CRMARKS: u6-add-correct-first-step=3
+// CRMARKS: u6-add-table-describe=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u6-solve-one-step=a
+// BIMODAL: u6-verify-left-side=a
+// BIMODAL: u6-model-equation=b
+// BIMODAL: u6-identify-error=b
+// BIMODAL: u6-visual-step=a
+// BIMODAL: u6-describe-graph=b
+// BIMODAL: u6-construct-graph-points=a
+// BIMODAL: u6-verify-conclusion=b
+// BIMODAL: u6-add-correct-first-step=b
+// BIMODAL: u6-add-table-describe=b
 /* Unit 6: Linear Equations and Graphing */
 // Unit 6: Linear Equations and Graphing (Math 8, NL). Entries only; helpers prefixed u6.
 function u6pick3(corr, cands) {
@@ -342,7 +364,9 @@ E("u6-construct-graph-points", 6, ["7.4"], 1, "gen", function () {
 }, ["Build the points one at a time by substituting x = 0, 1, 2, 3 into the equation.", "The point at x = 0 always has y equal to the start value in the equation."]);
 
 // 14. L3, 8.7, CR 3: a problem in the a(x + b) = c form.
-E("u6-solve-group-problem", 6, ["8.7"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 8.7 lists the form a(x + b) = c outright among the equations students solve a problem with; the groups wrapper deals exactly that named form. Indicator-wording ceiling.
+// LEVELBASIS: u6-solve-group-problem=model a groups problem as a(x + b) = c and solve (8.7)
+E("u6-solve-group-problem", 6, ["8.7"], 2, "gen", function () {
   var a = ri(3, 6), b = ri(1, 4), x = ri(4, 15), c = a * (x + b);
   var ctx = pick([
     { q: "A school books " + a + " vans for a trip. Each van carries x students and " + b + " teachers. In total, " + c + " people are travelling. How many students are in each van?", unit: "students" },
@@ -354,7 +378,9 @@ E("u6-solve-group-problem", 6, ["8.7"], 3, "gen", function () {
 }, ["Each group holds the unknown amount plus the fixed extra, and there are several identical groups.", "Write the equation with brackets, expand, then subtract and divide."]);
 
 // 15. L3, 7.3, CR 2: extend a graphed discrete relation to a missing ordered pair.
-E("u6-graph-extend-pair", 6, ["7.3"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 7.3 names determining the missing value in an ordered pair for a given equation; the deal reads the start and the step off the graphed points and extends the taught pattern to the asked x. Indicator-wording ceiling.
+// LEVELBASIS: u6-graph-extend-pair=extend a graphed linear pattern to a missing ordered pair value (7.3)
+E("u6-graph-extend-pair", 6, ["7.3"], 2, "gen", function () {
   var ctx = pick([
     { xl: "crates", yl: "bottles", thing: "bottles" },
     { xl: "days", yl: "laps", thing: "laps" },
@@ -371,7 +397,9 @@ E("u6-graph-extend-pair", 6, ["7.3"], 3, "gen", function () {
 }, ["Work out the pattern from the plotted points first: a start value and a steady step.", "Build the equation from the start and step, then substitute the given x value."]);
 
 // 16. L3, 8.3: verify a claimed solution by substitution and judge the conclusion.
-E("u6-verify-conclusion", 6, ["8.3"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 8.3 names verifying the solution to a given linear equation; the verdict follows from the taught substitution check, and the true solution carried in the key comes from the unit's standard two-step solve. The wrong claim is the standard check this indicator teaches, not a fresh flaw the student must diagnose. Indicator-wording ceiling and error-framing principle.
+// LEVELBASIS: u6-verify-conclusion=verify a claimed solution by substitution and state the correct solution (8.3)
+E("u6-verify-conclusion", 6, ["8.3"], 2, "gen", function () {
   for (var att = 0; att < 300; att++) {
     var a = ri(2, 8), b = ri(1, 12), xt = ri(2, 12), c = a * xt + b;
     var claim = xt + pick([-3, -2, -1, 1, 2, 3]);
@@ -395,3 +423,58 @@ E("u6-verify-conclusion", 6, ["8.3"], 3, "gen", function () {
     [{ t: "The check gives a left side of 17, which matches 14, so x = 5 is the solution and the claim is correct.", fb: "17 and 14 are not equal, so the claim fails." }, { t: "The check gives a left side of 14, so x = 5 is the solution; no further work is needed.", fb: "Work out 3(5) + 2: it is 17, not 14." }, { t: "Substitution cannot check this equation, so the claim must be accepted as it stands.", fb: "Substitution checks any equation." }],
     "Substitute: \\[ \\begin{aligned} 3x + 2 &= 3(5) + 2 \\\\ &= 17 \\\\ 17 &\\ne 14 \\end{aligned} \\] So the correct conclusion is <b>x = 5 is not the solution; the solution is x = 4</b>.", { mode: "verify-conclusion-fallback" });
 }, ["A check by substitution compares the worked-out left side with the right side.", "Do the substitution yourself first, then judge each conclusion against your numbers."]);
+
+/* Bimodal build additions (Nov 19, 2026): two selected-response generators for Unit 6, on the thinnest indicators 8.6 and 7.1. SME-flagged for the specialist pass. */
+E("u6-add-correct-first-step", 6, ["8.6"], 2, "gen", function () {
+  for (var att = 0; att < 300; att++) {
+    var a = ri(3, 8), b = ri(2, 9), x = ri(4, 9);
+    if (b === a) continue;
+    var ax = a * x, c = ax + b;
+    if (ax < 10 || c + b > 99) continue;
+    var name = pick(["Liam", "Noor", "Ethan", "Priya", "Marcus", "Sofia"]);
+    var keyT = fmt(a) + "x = " + fmt(ax);
+    var sol = "The first line adds " + fmt(b) + " to the right side. To undo adding " + fmt(b) + ", subtract " + fmt(b) + " from both sides instead.\\[ \\begin{aligned} " + fmt(a) + "x + " + fmt(b) + " &= " + fmt(c) + " \\\\ " + fmt(a) + "x &= " + fmt(c) + " - " + fmt(b) + " \\\\ " + fmt(a) + "x &= " + fmt(ax) + " \\end{aligned} \\] So the first line should be <b>" + keyT + "</b>.";
+    return mcq(name + " solves the equation \\(" + fmt(a) + "x + " + fmt(b) + " = " + fmt(c) + "\\). The first line of the work is \\(" + fmt(a) + "x = " + fmt(c + b) + "\\). That line is wrong. Which equation should the first line be?",
+      { t: keyT, fb: "Correct. Subtracting " + fmt(b) + " from both sides gives " + fmt(c) + " - " + fmt(b) + " = " + fmt(ax) + "." },
+      [{ t: fmt(a) + "x = " + fmt(c + b), fb: "That is the line with the error. It adds " + fmt(b) + " to the right side instead of subtracting it." },
+       { t: fmt(a) + "x = " + fmt(c), fb: "That leaves the right side unchanged. The " + fmt(b) + " must be subtracted from both sides, not ignored." },
+       { t: fmt(b) + "x = " + fmt(ax), fb: "That changes the coefficient of x. The coefficient stays " + fmt(a) + "; only the constant moves." }],
+      sol, { mode: "correct-first-step", a: a, b: b });
+  }
+  return mcq("Liam solves the equation \\(3x + 4 = 19\\). The first line of the work is \\(3x = 23\\). That line is wrong. Which equation should the first line be?",
+    { t: "3x = 15", fb: "Correct. Subtracting 4 from both sides gives 19 - 4 = 15." },
+    [{ t: "3x = 23", fb: "That is the line with the error." }, { t: "3x = 19", fb: "That leaves the right side unchanged." }, { t: "4x = 15", fb: "That changes the coefficient of x." }],
+    "To undo adding 4, subtract 4 from both sides.\\[ \\begin{aligned} 3x + 4 &= 19 \\\\ 3x &= 15 \\end{aligned} \\] So the first line should be <b>3x = 15</b>.",
+    { mode: "correct-first-step-fallback" });
+}, ["Look at what the first line did to the constant on the left side.", "Undo adding a constant by subtracting it from both sides."]);
+
+E("u6-add-table-describe", 6, ["7.1"], 2, "gen", function () {
+  for (var att = 0; att < 300; att++) {
+    var m = ri(2, 6), b = ri(1, 9);
+    if (m === b) continue;
+    var ctx = pick([
+      { xp: "number of hours", yp: "distance in kilometres" },
+      { xp: "number of crates", yp: "number of bottles" },
+      { xp: "number of bags", yp: "number of marbles" },
+      { xp: "number of days", yp: "height in centimetres" },
+      { xp: "number of tickets", yp: "total cost in dollars" }
+    ]);
+    function sent(step, start, verb) { return "As the " + ctx.xp + " grows by 1, the " + ctx.yp + " " + verb + " by " + fmt(step) + ", starting from " + fmt(start) + "."; }
+    var keyT = sent(m, b, "grows");
+    var prompt = "A table shows a linear relation. When x is 0, y is " + fmt(b) + ". When x is 1, y is " + fmt(b + m) + ". When x is 2, y is " + fmt(b + 2 * m) + ". When x is 3, y is " + fmt(b + 3 * m) + ". The x values count the " + ctx.xp + ", and the y values give the " + ctx.yp + ". Which sentence describes the relationship?";
+    var sol = "The value at x = 0 is the start, which is " + fmt(b) + ". Neighbouring y values rise by " + fmt(b + m) + " - " + fmt(b) + " = " + fmt(m) + " each time x grows by 1. So the sentence that describes the relationship is <b>" + keyT + "</b>";
+    return mcq(prompt,
+      { t: keyT, fb: "Correct. The start is the value at x = 0, and the step is the steady rise in y." },
+      [{ t: sent(b, m, "grows"), fb: "That swaps the start and the step. The start is the value at x = 0, which is " + fmt(b) + "." },
+       { t: sent(m + 1, b, "grows"), fb: "That step is too large. Neighbouring y values rise by " + fmt(m) + ", not " + fmt(m + 1) + "." },
+       { t: sent(m, b, "shrinks"), fb: "The y values rise as x grows, so the relationship grows rather than shrinks." }],
+      sol, { mode: "table-describe", m: m, b: b });
+  }
+  return mcq("A table shows a linear relation. When x is 0, y is 2. When x is 1, y is 5. When x is 2, y is 8. When x is 3, y is 11. The x values count the number of hours, and the y values give the distance in kilometres. Which sentence describes the relationship?",
+    { t: "As the number of hours grows by 1, the distance in kilometres grows by 3, starting from 2.", fb: "Correct. The start is 2 and the step is 3." },
+    [{ t: "As the number of hours grows by 1, the distance in kilometres grows by 2, starting from 3.", fb: "That swaps the start and the step." },
+     { t: "As the number of hours grows by 1, the distance in kilometres grows by 4, starting from 2.", fb: "That step is too large." },
+     { t: "As the number of hours grows by 1, the distance in kilometres shrinks by 3, starting from 2.", fb: "The y values rise, so the relationship grows." }],
+    "The value at x = 0 is the start, which is 2. Neighbouring y values rise by 3 each time. So the sentence that describes the relationship is <b>As the number of hours grows by 1, the distance in kilometres grows by 3, starting from 2.</b>",
+    { mode: "table-describe-fallback" });
+}, ["Start with the value where x is 0: that is the starting value of the relation.", "Compare two neighbouring y values to find how much y changes for each step of 1 in x."]);

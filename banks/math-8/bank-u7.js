@@ -8,6 +8,18 @@
 // CRMARKS: u7-same-colour-twice=3
 // CRMARKS: u7-two-draws-percent=3
 // CRMARKS: u7-two-spinners-decimal=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u7-choose-graph-basic=2
+// CRMARKS: u7-product-rule-intro=2
+// CRMARKS: u7-misleading-format=2
+// CRMARKS: u7-deep-critique=3
+// CRMARKS: u7-add-choose-graph-gen=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u7-choose-graph-basic=a
+// BIMODAL: u7-product-rule-intro=a
+// BIMODAL: u7-misleading-format=b
+// BIMODAL: u7-deep-critique=b
+// BIMODAL: u7-add-choose-graph-gen=a
 /* Unit 7: Data Analysis and Probability */
 // Unit 7: Data Analysis and Probability (Math 8, NL). Entries only; helpers prefixed u7.
 
@@ -455,7 +467,9 @@ E("u7-apply-rule-percent", 7, ["12.3"], 1, "gen", function () {
   return numq(prompt, ans, 0.01, sol, { mode: "apply-rule", S: S, F: F });
 }, ["The rule for independent events says multiply the separate probabilities.", "The coin contributes one half; multiply it by the spinner fraction and convert to a percent."]);
 
-E("u7-same-colour-twice", 7, ["12.4", "12.1"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 12.4 names solving a problem that involves determining the probability of independent events, and 12.1 determining the probability of two independent events and verifying it using a different strategy, which the solution's counting check performs; the same-colour deal sums the three taught two-draw products. Indicator-wording ceiling and negative test.
+// LEVELBASIS: u7-same-colour-twice=add the two-draw probabilities for each matching colour (12.4, 12.1)
+E("u7-same-colour-twice", 7, ["12.4", "12.1"], 2, "gen", function () {
   var triples = [["red", "blue", "green"], ["red", "yellow", "blue"], ["white", "black", "orange"], ["purple", "green", "yellow"], ["blue", "orange", "pink"]];
   var counts = null;
   for (var t = 0; t < 80 && !counts; t++) {
@@ -472,7 +486,9 @@ E("u7-same-colour-twice", 7, ["12.4", "12.1"], 3, "gen", function () {
   return numq(prompt, ans, 0.01, sol, { mode: "same-colour", counts: counts.join("-") });
 }, ["Same colour is not one event; list every colour that could match on both draws.", "For each colour, multiply its fraction by itself, then add the three results."]);
 
-E("u7-apparent-height-ratio", 7, ["11.4"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 11.4 names explaining how the format of a graph, including where its axis starts, may lead to misinterpretation; the deal quantifies that named effect by the taught measure, both bar heights taken from the axis start, then their ratio. Indicator-wording ceiling.
+// LEVELBASIS: u7-apparent-height-ratio=measure two bar heights from a truncated axis start and take their ratio (11.4)
+E("u7-apparent-height-ratio", 7, ["11.4"], 2, "gen", function () {
   var contexts = [
     { name: "quiz averages", labels: ["Class A", "Class B"], bases: [70, 80], scale: 1, cap: 100, unit: "points" },
     { name: "ferry passengers on two Saturdays (in hundreds)", labels: ["First Sat", "Second Sat"], bases: [300, 400], scale: 20, cap: 700, unit: "passengers" },
@@ -500,7 +516,9 @@ E("u7-apparent-height-ratio", 7, ["11.4"], 3, "gen", function () {
   return q;
 }, ["Do not compare the printed values; compare the bar heights, which start at the axis value.", "Subtract the axis start from each value first, then divide the taller height by the shorter height."]);
 
-E("u7-deep-critique", 7, ["11.6", "11.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 11.6 names identifying conclusions inconsistent with a given data set or graph and explaining the misinterpretation, and 11.5 the formatting half of the same critique; each scenario's two flaws are the unit's canonical set (a plurality called a majority, a truncated axis, a cherry-picked range, unequal pictograph symbols), and the key is the one option whose two halves are both those taught critiques, the others failing on their face. Indicator-wording ceiling and recognition test.
+// LEVELBASIS: u7-deep-critique=critique a data claim on both its numbers and its graph format (11.6, 11.5)
+E("u7-deep-critique", 7, ["11.6", "11.5"], 2, "var", varset([
   function(){
     return mcq("A juice stand advert uses a bar graph with its axis starting at 90. Sales were 94 glasses in January and 98 glasses in February, and the advert claims sales doubled in February. Which critique is fully correct?",
       {t:"The axis starting at 90 exaggerates the gap, and 98 is only slightly more than 94, so the doubled claim misrepresents the data", fb:"Right: both the format flaw and the false claim are named, and each is checked against the values."},
@@ -538,3 +556,55 @@ E("u7-deep-critique", 7, ["11.6", "11.5"], 3, "var", varset([
       {mode:"deep-pets"});
   }
 ]), ["A complete critique checks two things: how the graph is built, and whether the words match the numbers.", "Test the claim with the actual values first, then name the format feature that pushes readers the same wrong way."]);
+
+/* Bimodal build additions (Nov 19, 2026): one selected-response generator for Unit 7, on the thinnest indicator 11.3. SME-flagged for the specialist pass. */
+E("u7-add-choose-graph-gen", 7, ["11.3"], 2, "gen", function () {
+  var kinds = [
+    { key: "Line graph", reason: "the data show how a value changes over time",
+      make: function () {
+        var subj = pick(["outdoor temperature", "number of bus riders", "height of a sunflower", "water level in a tank"]);
+        var unit = subj === "outdoor temperature" ? "every hour" : (subj === "number of bus riders" ? "every hour" : (subj === "height of a sunflower" ? "every week" : "every day"));
+        var n = ri(5, 12);
+        return "A class records the " + subj + " " + unit + " for " + n + " time periods in a row and wants to show how it changed.";
+      },
+      job: "Data recorded over time are shown by joining the points in time order, so rises and falls are easy to follow." },
+    { key: "Circle graph", reason: "the parts add up to one whole amount",
+      make: function () {
+        var amt = ri(30, 90);
+        var item = pick(["school fair budget of " + amt + " dollars is split among food, games, prizes and supplies", "lunch order of " + amt + " dollars is split among sandwiches, drinks, fruit and desserts", "trip fund of " + amt + " dollars is split among the bus, meals, tickets and snacks"]);
+        return "A student council wants to show how a " + item + ".";
+      },
+      job: "Parts that make up one whole are shown as slices, so each slice is a share of the total amount." },
+    { key: "Bar graph", reason: "separate categories are compared by their counts",
+      make: function () {
+        var n = ri(4, 7);
+        var item = pick(["students signed up for each of " + n + " lunch clubs", "books borrowed in each of " + n + " genres at the library", "votes cast for each of " + n + " choices for a class trip", "players registered in each of " + n + " age groups in a league"]);
+        return "A teacher wants to compare the number of " + item + ".";
+      },
+      job: "Counts for separate categories are compared with one bar for each category, read against a scale." },
+    { key: "Double bar graph", reason: "two groups are compared inside each category",
+      make: function () {
+        var n = ri(3, 6);
+        var item = pick(["Grade 7 and Grade 8 students play each of " + n + " sports", "boys and girls signed up for each of " + n + " art classes", "junior and senior members belong to each of " + n + " community clubs"]);
+        return "A coach wants to compare how many " + item + ".";
+      },
+      job: "Two groups inside each category are compared with paired bars, so the two groups sit side by side." },
+    { key: "Pictograph", reason: "amounts for young children are shown with picture symbols",
+      make: function () {
+        var val = pick([5, 10]);
+        var item = pick(["picture books, chapter books and comics were borrowed by a class", "apples, oranges and bananas were sold at a school stand", "cars, trucks and buses were counted on a street"]);
+        return "A teacher makes a poster for young children showing how many " + item + ", using picture symbols where one symbol stands for " + val + " items.";
+      },
+      job: "Amounts for a young audience are shown with picture symbols, which give a quick and friendly sense of size." }
+  ];
+  var kind = pick(kinds);
+  var prompt = kind.make() + " Which graph is the best choice?";
+  var others = shuffle(kinds.filter(function (k) { return k.key !== kind.key; })).slice(0, 3);
+  var ds = others.map(function (k) {
+    return { t: k.key + ", because " + kind.reason, fb: "That graph does not fit this job. " + kind.job };
+  });
+  var sol = kind.job + " So the best choice is <b>" + kind.key + "</b>.";
+  return mcq(prompt,
+    { t: kind.key + ", because " + kind.reason, fb: "Right: " + kind.job },
+    ds, sol, { mode: "choose-graph-gen", graph: kind.key });
+}, ["Decide what the data are doing first: changing over time, splitting a whole, comparing categories, or comparing two groups.", "Match that job to the graph built for it: line, circle, bar, double bar, or pictograph."]);

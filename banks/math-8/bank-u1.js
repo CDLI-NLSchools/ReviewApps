@@ -8,6 +8,28 @@
 // CRMARKS: u1-missing-leg=3
 // CRMARKS: u1-square-plot-perimeter=2
 // CRMARKS: u1-triple-find=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u1-square-of-number=2
+// CRMARKS: u1-sqrt-perfect=2
+// CRMARKS: u1-perfect-square-region=2
+// CRMARKS: u1-factors-root=2
+// CRMARKS: u1-estimate-between=2
+// CRMARKS: u1-why-approx=2
+// CRMARKS: u1-pythag-model=2
+// CRMARKS: u1-is-right=2
+// CRMARKS: u1-right-test-decide=3
+// CRMARKS: u1-best-estimate=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u1-square-of-number=a
+// BIMODAL: u1-sqrt-perfect=a
+// BIMODAL: u1-perfect-square-region=a
+// BIMODAL: u1-factors-root=a
+// BIMODAL: u1-estimate-between=a
+// BIMODAL: u1-why-approx=b
+// BIMODAL: u1-pythag-model=a
+// BIMODAL: u1-is-right=a
+// BIMODAL: u1-right-test-decide=b
+// BIMODAL: u1-best-estimate=a
 /* Unit 1: Square Roots and the Pythagorean Theorem */
 function u1d3(val,cands){var out=[];for(var i=0;i<cands.length;i++){var c=cands[i];if(c!==val&&c>0&&out.indexOf(c)<0){out.push(c);}if(out.length===3){break;}}return out;}
 function u1nonSquare(lo,hi){var n=ri(lo,hi);var t=0;while(Math.floor(Math.sqrt(n))*Math.floor(Math.sqrt(n))===n&&t<80){n=ri(lo,hi);t++;}if(Math.floor(Math.sqrt(n))*Math.floor(Math.sqrt(n))===n){n=lo+1;while(Math.floor(Math.sqrt(n))*Math.floor(Math.sqrt(n))===n){n++;}}return n;}
@@ -306,7 +328,9 @@ E("u1-ladder-context", 1, ["9.12"], 1, "gen", function(){
   return q2;
 }, ["Draw the situation as a right triangle and mark the hypotenuse.", "Decide whether the unknown is a leg (subtract the squares) or the hypotenuse (add the squares)."]);
 
-E("u1-right-test-decide", 1, ["9.13"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 9.13 names determining whether or not a given triangle is a right triangle by applying the Pythagorean theorem; the decide deals run that named test on near-triple sides, and the judge-the-claim deals are settled by recognizing the taught full-test correction (the two shorter squares must add to the longest square), the unit's standard incomplete-test caution. Indicator-wording ceiling and recognition test.
+// LEVELBASIS: u1-right-test-decide=apply the converse Pythagorean test, or recognize why a partial check proves nothing (9.13)
+E("u1-right-test-decide", 1, ["9.13"], 2, "gen", function(){
   var mode=pick(["close-call","claim","swap"]);
   if(mode==="swap"){
     var tb=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]);
@@ -345,7 +369,9 @@ E("u1-right-test-decide", 1, ["9.13"], 3, "gen", function(){
     {mode:"claim", a:a2, b:b2, c:c2}); q.figure=triSVG(c2,b2,a2,{L:["A","B","C"],side:[c2+"",b2+"",a2+""]}); return q;
 }, ["Closeness to a triple is not proof: the squares must match exactly.", "Compute the sum of the two shorter squares and the longest square, then compare."]);
 
-E("u1-best-estimate", 1, ["6.30"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 6.30 names estimating a square root of a number that is not a perfect square using the roots of perfect squares as benchmarks; refining the bracket to one decimal place is the taught benchmark-and-test-tenths routine, and the options are decided by squaring the candidates. Indicator-wording ceiling.
+// LEVELBASIS: u1-best-estimate=estimate a square root to one decimal place using perfect square benchmarks (6.30)
+E("u1-best-estimate", 1, ["6.30"], 2, "gen", function(){
   var n=u1nonSquare(20,150); var root=Math.sqrt(n);
   var best=u1r1(root);
   var vals=[u1r1(best-0.4), best, u1r1(best+0.4), u1r1(best+0.8)];
@@ -360,7 +386,9 @@ E("u1-best-estimate", 1, ["6.30"], 3, "gen", function(){
   return q;
 }, ["Bracket the root between two whole numbers first.", "Square the nearby one-decimal values and pick the square closest to the number."]);
 
-E("u1-diagonal-square", 1, ["9.12"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 9.12 names determining the measure of the third side of a right triangle to solve a problem; the diagonal is one application of the theorem with both legs equal to the side. Indicator-wording ceiling.
+// LEVELBASIS: u1-diagonal-square=find the diagonal of a square with the Pythagorean theorem (9.12)
+E("u1-diagonal-square", 1, ["9.12"], 2, "gen", function(){
   var s=ri(4,20);
   var diag=u1r1(s*Math.sqrt(2));
   var ctx=pick(["A square garden plot in Corner Brook","A square field near Bay Roberts","A square skating rink in Mount Pearl","A square classroom rug in a St. John's school"]);
@@ -369,7 +397,9 @@ E("u1-diagonal-square", 1, ["9.12"], 3, "gen", function(){
     {s:s}); q.figure=m8RectDiagSVG(s,s,s+" m",s+" m","?"); return q;
 }, ["Split the square along the path: it becomes a right triangle with two equal legs.", "Square the side, double it, then take the square root and round."]);
 
-E("u1-square-plot-perimeter", 1, ["5.2"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two taught moves chained: the side is the square root of a perfect square area (5.2 names determining that root) and the perimeter is four times the side. No choice of approach and no second idea is required. Level 2 boundary.
+// LEVELBASIS: u1-square-plot-perimeter=take the square root of the area, then multiply by four for the perimeter (5.2)
+E("u1-square-plot-perimeter", 1, ["5.2"], 2, "gen", function(){
   var r=ri(5,20); var area=r*r; var per=4*r;
   var ctx=pick(["A square vegetable plot","A square quilt top","A square sandbox","A square photo print"]);
   var edge=pick(["Fencing is placed around all four sides of it. How many metres of fencing are needed?","A border is sewn around all four sides of it. How many metres of border are needed?","Edging is placed around all four sides of it. How many metres of edging are needed?","A frame runs around all four sides of it. How many metres of framing are needed?"]);
