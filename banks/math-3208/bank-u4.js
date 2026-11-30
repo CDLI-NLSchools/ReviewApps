@@ -9,7 +9,6 @@
 // CRMARKS: u4-chain-rule=2
 // CRMARKS: u4-tangent-normal=2
 // CRMARKS: u4-motion=2
-// CRMARKS: u4-implicit=3
 // CRMARKS: u4-implicit-second=3
 // CRMARKS: u4-tangent-parameter=3
 // CRMARKS: u4-chain-values=2
@@ -20,10 +19,68 @@
 // CRMARKS: u4-derivative-extremum-x=2
 // CRMARKS: u4-basic-derivatives-value=1
 // CRMARKS: u4-implicit-second-hyperbola=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u4-secant-tangent=2
+// CRMARKS: u4-notation=2
+// CRMARKS: u4-first-principles-pick=2
+// CRMARKS: u4-differentiability-why=2
+// CRMARKS: u4-derivative-graph-features=2
+// CRMARKS: u4-sketch-from-derivative=3
+// CRMARKS: u4-average-rate-secant-slope=2
+// CRMARKS: u4-instantaneous-estimate=2
+// CRMARKS: u4-instantaneous-meaning=2
+// CRMARKS: u4-definition-identify=2
+// CRMARKS: u4-first-principles-setup=2
+// CRMARKS: u4-notation-convert=2
+// CRMARKS: u4-differentiable-values=2
+// CRMARKS: u4-quotient-rule-setup=2
+// CRMARKS: u4-derivative-roots-form=2
+// CRMARKS: u4-higher-derivative-expression=2
+// CRMARKS: u4-chain-rule-power-fraction=2
+// CRMARKS: u4-implicit-expression=3
+// CRMARKS: u4-differentiability-point=2
+// CRMARKS: u4-product-rule-derive=2
+// CRMARKS: u4-motion-direction=2
+// BIMODAL: u4-tangent-normal=b
+// BIMODAL: u4-product-quotient=b
+// BIMODAL: u4-first-principles=b
+// BIMODAL: u4-chain-rule=b
+// BIMODAL: u4-basic-derivatives=b
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u4-secant-tangent=b
+// BIMODAL: u4-notation=b
+// BIMODAL: u4-first-principles-pick=b
+// BIMODAL: u4-differentiability-why=b
+// BIMODAL: u4-derivative-graph-features=b
+// BIMODAL: u4-sketch-from-derivative=b
+// BIMODAL: u4-average-rate-secant-slope=a
+// BIMODAL: u4-instantaneous-estimate=a
+// BIMODAL: u4-instantaneous-meaning=b
+// BIMODAL: u4-definition-identify=b
+// BIMODAL: u4-first-principles-setup=b
+// BIMODAL: u4-notation-convert=a
+// BIMODAL: u4-differentiable-values=b
+// BIMODAL: u4-quotient-rule-setup=b
+// BIMODAL: u4-derivative-roots-form=b
+// BIMODAL: u4-higher-derivative-expression=b
+// BIMODAL: u4-chain-rule-power-fraction=b
+// BIMODAL: u4-implicit-expression=b
+// BIMODAL: u4-differentiability-point=b
+// BIMODAL: u4-product-rule-derive=b
+// BIMODAL: u4-motion-direction=a
 /* Math 3208 Review, Unit 4 (Derivatives), tranche 1 entries.
    Format per brief-common.md. Fractions are written as literal \frac strings
    (this chassis does not define an FR helper). */
 
+// Level 3 audit Nov 29, 2026: level basis labels for the entries retagged in this file.
+// LEVELBASIS: u4-sketch-from-derivative=sign-chart translation of f' into monotonicity and extrema; the taught reading
+// LEVELBASIS: u4-implicit=implicit differentiation at a point; the performance indicator 3.18 names
+// LEVELBASIS: u4-implicit-second=second derivative by implicit differentiation; the performance indicator 3.20 names
+// LEVELBASIS: u4-tangent-parameter=tangency parameter from the two taught conditions, slope match and shared point
+// LEVELBASIS: u4-chain-values=chain rule on tabulated values; one taught move
+// LEVELBASIS: u4-derivative-extremum-x=sign test on a factored derivative; the taught reading
+// LEVELBASIS: u4-implicit-expression=implicit differentiation in expression form; the performance indicator 3.18 names
+// LEVELBASIS: u4-implicit-second-hyperbola=second derivative by implicit differentiation; the performance indicator 3.20 names
 E("u4-secant-tangent",4,["3.1"],1,"var",varset([
   function(){return mcq("Which statement best describes a secant line to the graph of \\( y = f(x) \\)?",
     "It is a line through two points on the graph, and its slope is the average rate of change between them",
@@ -426,7 +483,8 @@ E("u4-derivative-graph-features",4,["3.10","3.11"],2,"gen",function(){
   return mcq(prompt, correct, [d1,d2,d3], sol, {mode:"abs"});
 });
 
-E("u4-sketch-from-derivative",4,["3.12"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Translating a sign pattern of f' into monotonicity and extrema is the taught first-derivative reading; each option falls to the same sign-chart routine.
+E("u4-sketch-from-derivative",4,["3.12"],2,"gen",function(){
   var p=ri(-6,3), q=p+ri(2,6), pattern=pick([0,1]);
   var prompt, correct, d1, d2, d3, sol;
   if(pattern===0){
@@ -447,7 +505,8 @@ E("u4-sketch-from-derivative",4,["3.12"],3,"gen",function(){
   return mcq(prompt, correct, [d1,d2,d3], sol, {pattern:pattern});
 });
 
-E("u4-implicit",4,["3.18"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Indicator 3.18 names the performance (determine the derivative of an implicit relation); differentiate, solve for dy/dx, substitute the point, identically every deal.
+E("u4-implicit",4,["3.18"],2,"gen",function(){
   var mode=ri(0,2);
   if(mode===0){
     var triples=[[3,4,5],[4,3,5],[6,8,10],[8,6,10],[5,12,13],[12,5,13],[8,15,17],[15,8,17],[7,24,25],[24,7,25],[9,12,15],[20,21,29]];
@@ -470,7 +529,8 @@ E("u4-implicit",4,["3.18"],3,"gen",function(){
   return mcq(prompt, "\\( \\frac{-x}{"+a+"y} \\)", ["\\( \\frac{x}{"+a+"y} \\)","\\( \\frac{-"+a+"y}{x} \\)","\\( \\frac{-x}{y} \\)"], sol, {mode:"expr"});
 });
 
-E("u4-implicit-second",4,["3.20"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Indicator 3.20 names the performance (second derivative by implicit differentiation); a longer chain, but the taught one.
+E("u4-implicit-second",4,["3.20"],2,"gen",function(){
   if(Math.random()<0.5){
     var pairs=[[5,3],[5,4],[10,6],[10,8],[13,5],[13,12],[17,8],[17,15],[25,7],[25,24],[26,10],[26,24],[29,20],[29,21],[15,9],[15,12],[20,12],[20,16]];
     var pr=pick(pairs), r=pr[0], ya=pr[1], xa=Math.sqrt(r*r-ya*ya);
@@ -485,7 +545,8 @@ E("u4-implicit-second",4,["3.20"],3,"gen",function(){
   return numq(prompt, ans, 0.011, sol, {mode:"hyperbola"});
 });
 
-E("u4-tangent-parameter",4,["3.17"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Finding the parameter for tangency runs the taught two-condition template (slope match and shared point, or discriminant zero); it is the standard method for this named problem type.
+E("u4-tangent-parameter",4,["3.17"],2,"gen",function(){
   function L(p,q){var s="";if(p!==0)s+=(p===1?"x":p===-1?"-x":p+"x");if(q!==0){if(s)s+=(q>0?" + ":" - ")+Math.abs(q);else s=""+q;}if(!s)s="0";return s;}
   function P(cs){var n=cs.length-1,parts=[],i,c,p,t;for(i=0;i<cs.length;i++){c=cs[i];if(c===0)continue;p=n-i;if(p===0)t=""+Math.abs(c);else t=(Math.abs(c)===1?"":Math.abs(c))+(p===1?"x":"x^{"+p+"}");parts.push({neg:c<0,term:t});}
     if(!parts.length)return "0";var s=parts[0].neg?"-"+parts[0].term:parts[0].term;for(var j=1;j<parts.length;j++)s+=parts[j].neg?" - "+parts[j].term:" + "+parts[j].term;return s;}
@@ -502,7 +563,8 @@ E("u4-tangent-parameter",4,["3.17"],3,"gen",function(){
   return numq(prompt, a, 0.011, sol, {mode:"slope"});
 });
 
-E("u4-chain-values",4,["3.16"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The chain rule applied to table values is one taught move (outer derivative at the inner value, times the inner derivative); the extra tabulated values are decoration.
+E("u4-chain-values",4,["3.16"],2,"gen",function(){
   function nz(){ return pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]); }
   var a0=pick([1,2,3]), v=pick([1,2,3,4]), w=pick([2,3,4,5]);
   while(v===a0) v=pick([1,2,3,4]);
@@ -811,7 +873,8 @@ E("u4-derivative-zero-points",4,["3.10"],2,"gen",function(){
     {a:a,b:b,c:c,x0:x0});
 });
 
-E("u4-derivative-extremum-x",4,["3.12"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Reading the local minimum off a factored f' is the taught sign test in its simplest form.
+E("u4-derivative-extremum-x",4,["3.12"],2,"gen",function(){
   var r1=ri(-5,3);
   var r2=ri(r1+2,6);
   var lead=pick([-3,-2,-1,1,2,3]);
@@ -935,7 +998,8 @@ E("u4-chain-rule-power-fraction",4,["3.16"],2,"gen",function(){
 });
 
 
-E("u4-implicit-expression",4,["3.18"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Same routine as u4-implicit: indicator 3.18 names the performance, and the options are the candidate results of carrying it out.
+E("u4-implicit-expression",4,["3.18"],2,"gen",function(){
   var a=pick([2,3,4,5]),b=pick([2,3,4,5]),c=pick([2,3,4]),k=ri(5,20);
   var key="\\(\\frac{dy}{dx} = \\frac{-"+(2*a)+"x - "+b+"y}{"+b+"x + "+(2*c)+"y}\\)";
   var ds=[
@@ -949,7 +1013,8 @@ E("u4-implicit-expression",4,["3.18"],3,"gen",function(){
     {a:a,b:b,c:c,k:k});
 });
 
-E("u4-implicit-second-hyperbola",4,["3.20"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Same routine as u4-implicit-second: indicator 3.20 names the performance.
+E("u4-implicit-second-hyperbola",4,["3.20"],2,"gen",function(){
   var triples=[[5,3,4],[5,4,3],[10,6,8],[10,8,6],[13,5,12],[13,12,5]];
   var tr=pick(triples);
   var x0=tr[0]*(Math.random()<0.5?1:-1);
@@ -1079,3 +1144,89 @@ E("u4-motion-direction", 4, ["3.17"], 2, "gen", function () {
     { A, B, C, a, mode, targetVelocity, targetPosition }
   );
 });
+
+/* ================= Calculus Placement Test entries (Nov 27, 2026) =================
+   Mined from two CPT samples shared with NL mathematics teachers by
+   Jonathan Mauger (Holy Heart) through the Teachers: Mathematics 7-12
+   list: the June 2026 Version C paper (ids cpt-c-) and the Classroom
+   practice set "Sample 2" (ids cpt-s-). Every key was re-solved at
+   authoring and agrees with the sample's own key. Entries carry the
+   cpt flag (set at the end of this file) and are excluded from
+   ordinary unit and test draws; they deal in the Calculus Placement
+   Test practice scope and in teacher-built sets that include them. */
+// CRMARKS: cpt-c-deriv-definition=7
+// CRMARKS: cpt-c-tangent-line=4
+// BIMODAL: cpt-c-deriv-definition=a
+// BIMODAL: cpt-c-tangent-line=a
+E("cpt-c-deriv-product-trig",4,["3.14","3.16"],2,"var",varset([
+  function(){return mcq("Compute the derivative of \\(y\\) with respect to \\(x\\): \\(y = x^4 \\cos(x^3)\\)",
+    "\\(x^3\\left[4\\cos(x^3) - 3x^3\\sin(x^3)\\right]\\)",
+    ["\\(-12x^5\\sin(x^3)\\)","\\(x^3\\left[4\\cos(x^3) + 3x^3\\sin(x^3)\\right]\\)","\\(4x^3\\left[\\cos(x^3) - x^3\\sin(x^3)\\right]\\)"],
+    "Use the product rule, with the chain rule on \\(\\cos(x^3)\\): \\[ y' = 4x^3\\cos(x^3) + x^4\\left(-\\sin(x^3)\\right)(3x^2) = 4x^3\\cos(x^3) - 3x^6\\sin(x^3) \\] Factoring out \\(x^3\\) gives <b>\\(x^3\\left[4\\cos(x^3) - 3x^3\\sin(x^3)\\right]\\)</b>.",
+    {src:"CPT-C Q2A"});}
+]));
+E("cpt-c-deriv-quotient-radical",4,["3.14","3.16"],2,"var",varset([
+  function(){return mcq("Compute the derivative of \\(y\\) with respect to \\(x\\): \\(y = \\frac{4x}{\\sqrt{x^2 + 3}}\\)",
+    "\\(\\frac{12}{(x^2 + 3)^{3/2}}\\)",
+    ["\\(\\frac{4(2x^2 + 3)}{(x^2 + 3)^{3/2}}\\)","\\(\\frac{4(x^2 - 3)}{(x^2 + 3)^{3/2}}\\)","\\(\\frac{6}{(x^2 + 3)^{3/2}}\\)"],
+    "Write \\(y = 4x(x^2 + 3)^{-1/2}\\) and use the product rule with the chain rule: \\[ y' = 4(x^2 + 3)^{-1/2} + 4x\\left(-\\tfrac{1}{2}\\right)(x^2 + 3)^{-3/2}(2x) = \\frac{4(x^2 + 3) - 4x^2}{(x^2 + 3)^{3/2}} = \\frac{12}{(x^2 + 3)^{3/2}} \\] The derivative is <b>\\(\\frac{12}{(x^2 + 3)^{3/2}}\\)</b>.",
+    {src:"CPT-C Q2B"});}
+]));
+E("cpt-c-deriv-implicit",4,["3.18"],2,"var",varset([
+  function(){return mcq("Compute the derivative of \\(y\\) with respect to \\(x\\): \\(x^2 y^5 = \\cos(4y)\\)",
+    "\\(\\frac{-2xy^5}{5x^2 y^4 + 4\\sin(4y)}\\)",
+    ["\\(\\frac{2xy^5}{5x^2 y^4 - 4\\sin(4y)}\\)","\\(\\frac{-2xy^5}{5x^2 y^4 - 4\\sin(4y)}\\)","\\(\\frac{2xy^5}{5x^2 y^4 + 4\\sin(4y)}\\)"],
+    "Differentiate both sides with respect to \\(x\\), treating \\(y\\) as a function of \\(x\\): \\[ 2xy^5 + 5x^2 y^4 y' = -4\\sin(4y)\\, y' \\] Collect the \\(y'\\) terms: \\(y'\\left(5x^2 y^4 + 4\\sin(4y)\\right) = -2xy^5\\), so <b>\\(y' = \\frac{-2xy^5}{5x^2 y^4 + 4\\sin(4y)}\\)</b>.",
+    {src:"CPT-C Q2D"});}
+]));
+E("cpt-c-deriv-definition",4,["3.6"],2,"var",varset([
+  function(){return mcq("Use the definition of the derivative to differentiate \\(f(x) = \\frac{3x - 4}{3 - x}\\)",
+    "\\(\\frac{5}{(3 - x)^2}\\)",
+    ["\\(\\frac{-5}{(3 - x)^2}\\)","\\(\\frac{5}{3 - x}\\)","\\(\\frac{1}{(3 - x)^2}\\)"],
+    "By the definition, \\[ f'(x) = \\lim_{h \\to 0} \\frac{1}{h}\\left[\\frac{3(x + h) - 4}{3 - (x + h)} - \\frac{3x - 4}{3 - x}\\right] \\] Putting the difference over the common denominator \\((3 - x - h)(3 - x)\\), the numerator simplifies to \\(5h\\): \\[ f'(x) = \\lim_{h \\to 0} \\frac{5h}{h(3 - x - h)(3 - x)} = \\lim_{h \\to 0} \\frac{5}{(3 - x - h)(3 - x)} = \\frac{5}{(3 - x)^2} \\] The derivative is <b>\\(\\frac{5}{(3 - x)^2}\\)</b>.",
+    {src:"CPT-C Q4a"});}
+]));
+E("cpt-c-tangent-line",4,["3.5"],2,"var",varset([
+  function(){return mcq("Find the equation of the tangent line to the curve \\(f(x) = \\frac{3x - 4}{3 - x}\\) at the point \\(x = 2\\)",
+    "\\(y = 5x - 8\\)",
+    ["\\(y = 5x + 8\\)","\\(y = -5x - 8\\)","\\(y = 5x - 2\\)"],
+    "The point: \\(f(2) = \\frac{3(2) - 4}{3 - 2} = 2\\). The slope: \\(f'(x) = \\frac{5}{(3 - x)^2}\\), so \\(f'(2) = \\frac{5}{1} = 5\\). The tangent line is \\(y - 2 = 5(x - 2)\\), which simplifies to <b>\\(y = 5x - 8\\)</b>.",
+    {src:"CPT-C Q4b"});}
+]));
+E("cpt-s-deriv-product-trig",4,["3.14","3.16"],2,"var",varset([
+  function(){return mcq("Compute the derivative of \\(y\\) with respect to \\(x\\): \\(y = x^5 \\sin(x^4)\\)",
+    "\\(x^4\\left[5\\sin(x^4) + 4x^4\\cos(x^4)\\right]\\)",
+    ["\\(20x^7\\cos(x^4)\\)","\\(x^4\\left[5\\sin(x^4) - 4x^4\\cos(x^4)\\right]\\)","\\(5x^4\\left[\\sin(x^4) + x^4\\cos(x^4)\\right]\\)"],
+    "Use the product rule, with the chain rule on \\(\\sin(x^4)\\): \\[ y' = 5x^4\\sin(x^4) + x^5\\cos(x^4)(4x^3) = 5x^4\\sin(x^4) + 4x^8\\cos(x^4) \\] Factoring out \\(x^4\\) gives <b>\\(x^4\\left[5\\sin(x^4) + 4x^4\\cos(x^4)\\right]\\)</b>.",
+    {src:"CPT-S P5"});}
+]));
+E("cpt-s-deriv-quotient-radical",4,["3.14","3.16"],2,"var",varset([
+  function(){return mcq("Compute the derivative of \\(y\\) with respect to \\(x\\): \\(y = \\frac{5x}{\\sqrt{x^4 + 2}}\\)",
+    "\\(\\frac{5(2 - x^4)}{(x^4 + 2)^{3/2}}\\)",
+    ["\\(\\frac{5(3x^4 + 2)}{(x^4 + 2)^{3/2}}\\)","\\(\\frac{5(x^4 - 2)}{(x^4 + 2)^{3/2}}\\)","\\(\\frac{10}{(x^4 + 2)^{3/2}}\\)"],
+    "Write \\(y = 5x(x^4 + 2)^{-1/2}\\) and use the product rule with the chain rule: \\[ y' = 5(x^4 + 2)^{-1/2} + 5x\\left(-\\tfrac{1}{2}\\right)(x^4 + 2)^{-3/2}(4x^3) = \\frac{5(x^4 + 2) - 10x^4}{(x^4 + 2)^{3/2}} = \\frac{5(2 - x^4)}{(x^4 + 2)^{3/2}} \\] The derivative is <b>\\(\\frac{5(2 - x^4)}{(x^4 + 2)^{3/2}}\\)</b>.",
+    {src:"CPT-S P6"});}
+]));
+E("cpt-s-deriv-implicit",4,["3.18"],2,"var",varset([
+  function(){return mcq("Compute the derivative of \\(y\\) with respect to \\(x\\): \\(x^4 y^3 = \\sin(5y)\\)",
+    "\\(\\frac{-4x^3 y^3}{3x^4 y^2 - 5\\cos(5y)}\\)",
+    ["\\(\\frac{4x^3 y^3}{3x^4 y^2 - 5\\cos(5y)}\\)","\\(\\frac{-4x^3 y^3}{3x^4 y^2 + 5\\cos(5y)}\\)","\\(\\frac{4x^3 y^3}{3x^4 y^2 + 5\\cos(5y)}\\)"],
+    "Differentiate both sides with respect to \\(x\\), treating \\(y\\) as a function of \\(x\\): \\[ 4x^3 y^3 + 3x^4 y^2 y' = 5\\cos(5y)\\, y' \\] Collect the \\(y'\\) terms: \\(y'\\left(3x^4 y^2 - 5\\cos(5y)\\right) = -4x^3 y^3\\), so <b>\\(y' = \\frac{-4x^3 y^3}{3x^4 y^2 - 5\\cos(5y)}\\)</b>.",
+    {src:"CPT-S P8"});}
+]));
+E("cpt-s-deriv-definition",4,["3.6"],2,"var",varset([
+  function(){return mcq("Use the definition of the derivative to find \\(f'(x)\\) if \\(f(x) = \\frac{4x - 7}{4 - x}\\)",
+    "\\(\\frac{9}{(4 - x)^2}\\)",
+    ["\\(\\frac{-9}{(4 - x)^2}\\)","\\(\\frac{23}{(4 - x)^2}\\)","\\(\\frac{9}{4 - x}\\)"],
+    "By the definition, \\[ f'(x) = \\lim_{h \\to 0} \\frac{1}{h}\\left[\\frac{4(x + h) - 7}{4 - (x + h)} - \\frac{4x - 7}{4 - x}\\right] \\] Putting the difference over the common denominator \\((4 - x - h)(4 - x)\\), the numerator simplifies to \\(9h\\): \\[ f'(x) = \\lim_{h \\to 0} \\frac{9h}{h(4 - x - h)(4 - x)} = \\lim_{h \\to 0} \\frac{9}{(4 - x - h)(4 - x)} = \\frac{9}{(4 - x)^2} \\] The derivative is <b>\\(\\frac{9}{(4 - x)^2}\\)</b>.",
+    {src:"CPT-S P12"});}
+]));
+E("cpt-s-tangent-line",4,["3.5"],2,"var",varset([
+  function(){return mcq("Find the equation of the tangent line to the curve \\(f(x) = \\frac{4x - 7}{4 - x}\\) at \\(x = 3\\)",
+    "\\(y - 5 = 9(x - 3)\\)",
+    ["\\(y - 5 = 11(x - 3)\\)","\\(y - 5 = -3(x - 3)\\)","\\(y - 5 = -9(x - 3)\\)"],
+    "The point: \\(f(3) = \\frac{4(3) - 7}{4 - 3} = 5\\). The slope: \\(f'(x) = \\frac{9}{(4 - x)^2}\\), so \\(f'(3) = \\frac{9}{1} = 9\\). The tangent line is <b>\\(y - 5 = 9(x - 3)\\)</b>.",
+    {src:"CPT-S P13"});}
+]));
+/* CPT flag for this file's placement test entries (Nov 27, 2026). */
+BANK.forEach(function(e){if(["cpt-c-deriv-product-trig","cpt-c-deriv-quotient-radical","cpt-c-deriv-implicit","cpt-c-deriv-definition","cpt-c-tangent-line","cpt-s-deriv-product-trig","cpt-s-deriv-quotient-radical","cpt-s-deriv-implicit","cpt-s-deriv-definition","cpt-s-tangent-line"].indexOf(e.id)>=0)e.cpt=true;});

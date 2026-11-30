@@ -1,3 +1,59 @@
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u1-pk-simplify-basic=2
+// CRMARKS: u1-pk-npv-basic=2
+// CRMARKS: u1-pk-defined-values=2
+// CRMARKS: u2-pk-simplify-trinomial=2
+// CRMARKS: u2-pk-geo-ratio=2
+// CRMARKS: u2-pk-converge-check=2
+// CRMARKS: u2-pk-infinite-sum=2
+// CRMARKS: u3-pk-npv-quadratic=2
+// CRMARKS: u3-pk-lcd=2
+// CRMARKS: u3-pk-recip-features=2
+// CRMARKS: u4-pk-slope-rise-run=2
+// CRMARKS: u4-pk-eq-slope-point=2
+// CRMARKS: u4-pk-eq-two-points=2
+// CRMARKS: u4-pk-factor-common=2
+// CRMARKS: u5-pk-characteristics=2
+// CRMARKS: u6-pk-exact-values=2
+// CRMARKS: u6-pk-solve-equation=2
+// CRMARKS: u6-pk-point-ratios=2
+// CRMARKS: u6-pk-reflection-points=3
+// CRMARKS: u7-pk-product-law=2
+// CRMARKS: u7-pk-convert-form=2
+// CRMARKS: u7-pk-sketch-log=2
+// CRMARKS: u7-pk-laws-equivalent=2
+// CRMARKS: u7-pk-inverse-graph=3
+// CRMARKS: u8-pk-area-triangle=2
+// CRMARKS: u8-pk-area-parallelogram=2
+// CRMARKS: u8-pk-multiply-monomial=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u1-pk-simplify-basic=b
+// BIMODAL: u1-pk-npv-basic=b
+// BIMODAL: u1-pk-defined-values=b
+// BIMODAL: u2-pk-simplify-trinomial=b
+// BIMODAL: u2-pk-geo-ratio=a
+// BIMODAL: u2-pk-converge-check=b
+// BIMODAL: u2-pk-infinite-sum=a
+// BIMODAL: u3-pk-npv-quadratic=a
+// BIMODAL: u3-pk-lcd=b
+// BIMODAL: u3-pk-recip-features=b
+// BIMODAL: u4-pk-slope-rise-run=a
+// BIMODAL: u4-pk-eq-slope-point=a
+// BIMODAL: u4-pk-eq-two-points=a
+// BIMODAL: u4-pk-factor-common=b
+// BIMODAL: u5-pk-characteristics=a
+// BIMODAL: u6-pk-exact-values=a
+// BIMODAL: u6-pk-solve-equation=b
+// BIMODAL: u6-pk-point-ratios=a
+// BIMODAL: u6-pk-reflection-points=a
+// BIMODAL: u7-pk-product-law=a
+// BIMODAL: u7-pk-convert-form=b
+// BIMODAL: u7-pk-sketch-log=a
+// BIMODAL: u7-pk-laws-equivalent=b
+// BIMODAL: u7-pk-inverse-graph=a
+// BIMODAL: u8-pk-area-triangle=a
+// BIMODAL: u8-pk-area-parallelogram=a
+// BIMODAL: u8-pk-multiply-monomial=b
 /* ============================================================
    PRIOR KNOWLEDGE TRANCHE (Band 2, November 16, 2026)
    Mathematics 3208 prerequisite checks. Every entry here is
@@ -321,6 +377,10 @@ function u4m(a,b,c){return "\\("+u4p(a,b,c)+"\\)";}
 function u4ok(c,ds){var all=[c];for(var i=0;i<ds.length;i++){if(all.indexOf(ds[i].t)>=0)return false;all.push(ds[i].t);}return true;}
 function u4p(a,b,c){return u4expr([[a,"x^{2}"],[b,"x"],[c,""]]);}
 function u4expr(terms){var s="",first=true;for(var i=0;i<terms.length;i++){var cf=terms[i][0],v=terms[i][1];if(cf===0)continue;var mag;if(v===""){mag=fmt(Math.abs(cf));}else if(Math.abs(cf)===1){mag=v;}else{mag=fmt(Math.abs(cf))+v;}if(first){s+=(cf<0?"-":"")+mag;first=false;}else{s+=(cf<0?"-":"+")+mag;}}return s===""?"0":s;}
+// Level 3 audit Nov 29, 2026: level basis labels for the entries retagged in this file.
+// LEVELBASIS: u5-pk-indirect-measure=one scale factor or similar-triangle proportion; prior knowledge
+// LEVELBASIS: u6-pk-reflection-points=one recalled unit-circle or reference-angle fact per deal
+// LEVELBASIS: u7-pk-inverse-graph=one recalled fact about inverse function pairs per deal
 E("u1-pk-simplify-basic",1,["1.1"],1,"gen",function(){
   var mode=pick(["mono","binom"]);
   if(mode==="mono"){
@@ -925,7 +985,8 @@ E("u5-pk-similar-context",5,["3.21"], 2, "gen", function () {
     q.figure = solShadowFig([{ name: "Person", h: hp, s: sp, hLab: fmt(hp) + " m", sLab: fmt(sp) + " m" }, { name: "Flagpole", h: ans3, s: sPole, hLab: "?", sLab: fmt(sPole) + " m" }], "A person and a flagpole with their shadows");
     return q;
 }, ["Find the scale factor from the pair of lengths you know, then use it on the matching length.", "Divide the known image length by its matching original length first."]);
-E("u5-pk-indirect-measure",5,["3.21"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Prior knowledge: one scale factor or one similar-triangle proportion finishes every mode.
+E("u5-pk-indirect-measure",5,["3.21"], 2, "gen", function () {
   var mode = ri(0, 2);
   if (mode === 0) {
     var hs = pick([1, 1.2, 1.5]), ss = pick([0.8, 1, 1.2, 1.5]);
@@ -1075,7 +1136,8 @@ E("u6-pk-point-ratios",6,["1.12"], 2, "gen", function () {
     "First find the distance from the origin: \\(r = \\sqrt{(" + x + ")^2 + (" + y + ")^2} = " + r + "\\). Using \\(" + defn + "\\): \\[ \\begin{aligned} \\" + kd + " \\theta &= " + corr.slice(2, -2) + " \\end{aligned} \\] The exact value is <b>" + corr + "</b>.",
     { x: x, y: y, kind: kind });
 });
-E("u6-pk-reflection-points",6,["1.12"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: retagged 3 to 1. Prior knowledge: each deal is one recalled fact (a sign flip for the reference-angle point, or a unit-circle value pattern), the profile of Math 3200 u8-inverse-graph, retagged to Level 1 in that audit.
+E("u6-pk-reflection-points",6,["1.12"], 1, "gen", function () {
   if (Math.random() < 0.5) {
     var x = ri(2, 9), y = ri(2, 9);
     var target = pick([2, 3, 4]);
@@ -1445,7 +1507,8 @@ E("u7-pk-laws-equivalent",7,["3.41"],2,"gen",function(){
     "Reverse the laws: each coefficient becomes an exponent (power law), the sum becomes a product (product law), and the subtracted term goes to the denominator (quotient law): " + steps,
     {mode:"condense", b:b});
 });
-E("u7-pk-inverse-graph",7,["3.41"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 1. Prior knowledge: one recalled fact about inverse pairs per deal (swap the coordinates, reflect in y = x, domain and range swap), the profile of Math 3200 u8-inverse-graph, retagged to Level 1 in that audit.
+E("u7-pk-inverse-graph",7,["3.41"],1,"gen",function(){
   var mode = pick(["exp2log","log2exp","reflect","swap","intercepts"]);
   if (mode === "reflect"){
     var c = pick([2,3]);

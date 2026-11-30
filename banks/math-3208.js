@@ -489,6 +489,12 @@ function u2qPoly(cf){var n=cf.length-1,parts=[];for(var i=0;i<cf.length;i++){var
 function u2qJoin(nums){var s=""+nums[0];for(var i=1;i<nums.length;i++)s+=nums[i]<0?" - "+(-nums[i]):" + "+nums[i];return s;}
 function u2qF3(v){var r=Math.round(v*1000)/1000;if(r===Math.round(r))return ""+Math.round(r);var s=r.toFixed(3);while(s.charAt(s.length-1)==="0")s=s.slice(0,-1);return s;}
 
+// Level 3 audit Nov 29, 2026: level basis labels for the entries retagged in this file.
+// LEVELBASIS: u2-continuity-definition=equate the two branches at the point and solve for k; the taught continuity-definition exercise
+// LEVELBASIS: u2-continuity-interval=three taught continuity checks (value, blow-up, one-sided limits) bundled into one verdict statement
+// LEVELBASIS: u2-removable-redefine=factor, cancel and evaluate the limit; the performance indicator 2.18 names
+// LEVELBASIS: u2-limit-absvalue=one-sided sign analysis of the absolute-value quotient; the taught limit routine
+// LEVELBASIS: u2-limit-error-analysis=error diagnosis; the limit-value variants can be settled by computing the limit and matching
 E("u2-limit-table",2,["2.4"],1,"gen",function(){
   var mode=pick(["cancel","cubic","quad"]);
   var offs=pick([[0.5,0.1,0.01],[0.2,0.05,0.005],[0.1,0.01,0.001],[0.25,0.05,0.01]]);
@@ -924,7 +930,8 @@ E("u2-discontinuity-type",2,["2.13","2.14"],1,"var",varset([
     {v:5});}
 ]));
 
-E("u2-continuity-definition",2,["2.15","2.16"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Equating the two branches at the point and solving for k is the canonical taught exercise for the definition of continuity; one equation, one unknown, every deal.
+E("u2-continuity-definition",2,["2.15","2.16"],2,"gen",function(){
   var form=pick(["linleft","quadleft","quadk"]);
   if(form==="linleft"){
     var k0=ri(-4,4),a=ri(-3,3);while(a===0)a=ri(-3,3);
@@ -956,7 +963,8 @@ E("u2-continuity-definition",2,["2.15","2.16"],3,"gen",function(){
     "Continuity at \\(x = "+a3+"\\) requires the two one-sided limits to agree with the function value there, which comes from the first branch.\\[ \\begin{aligned} \\lim_{x \\to "+a3+"^-} f(x) &= "+(a3*a3)+"k"+(b3>0?" + "+b3:(b3<0?" - "+(-b3):""))+" \\\\ \\lim_{x \\to "+a3+"^+} f(x) &= "+Rv3+" \\end{aligned} \\] Setting them equal: \\("+(a3*a3)+"k"+(b3>0?" + "+b3:(b3<0?" - "+(-b3):""))+" = "+Rv3+"\\), so \\(k = "+k3+"\\). The value is <b>\\("+k3+"\\)</b>.",
     {form:form,a:a3,k:k3});
 });
-E("u2-continuity-interval",2,["2.17"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the statement options are verdicts that cannot be settled without checking all three points, but each check is the taught definition routine of indicator 2.17, whose wording names the performance.
+E("u2-continuity-interval",2,["2.17"],2,"gen",function(){
   var a=pick([-3,-2,-1]),b=pick([3,4,5]),c=pick([0,1,2]);
   while(!(a<c&&c<b)){c=pick([0,1,2]);a=pick([-3,-2,-1]);b=pick([3,4,5]);}
   var p=ri(-4,4);while(a*a+p===0)p=ri(-4,4);
@@ -975,7 +983,8 @@ E("u2-continuity-interval",2,["2.17"],3,"gen",function(){
     "Check each special point with the definition of continuity. At \\(x = "+a+"\\): the value is \\(f("+a+") = "+V+"\\), and the limit from the right is \\(\\frac{"+q+"}{"+a+" - "+c+"} = "+V+"\\), matching the value from the left branch, so \\(f\\) is continuous there. At \\(x = "+c+"\\): the middle branch has denominator \\(0\\) with numerator \\("+q+"\\), so the values blow up: an infinite discontinuity. At \\(x = "+b+"\\): the limit from the left is \\("+u2qFracRaw(q,b-c)+"\\) but \\(f("+b+") = "+W+"\\), so the graph jumps. Away from these points each branch is continuous on its own interval. The correct statement is the one naming <b>continuity at \\("+a+"\\), an infinite discontinuity at \\("+c+"\\), and a jump at \\("+b+"\\)</b>.",
     {a:a,b:b,c:c,p:p,q:q});
 });
-E("u2-removable-redefine",2,["2.18"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Indicator 2.18 names this performance (rewrite a removable discontinuity by modifying the function); as delivered it is factor, cancel, evaluate the limit.
+E("u2-removable-redefine",2,["2.18"],2,"gen",function(){
   var mode=pick(["quad","sq","both"]);
   if(mode==="quad"){
     var r=ri(-6,6),s=ri(-6,6);while(s===r)s=ri(-6,6);
@@ -1001,7 +1010,8 @@ E("u2-removable-redefine",2,["2.18"],3,"gen",function(){
     "To remove the discontinuity, the new value must equal the limit at the point. Both parts share the factor \\(\\left("+u2qDen(r3)+"\\right)\\); cancel it and substitute.\\[ \\begin{aligned} \\lim_{x \\to "+r3+"} \\frac{"+numB+"}{"+denB+"} &= \\lim_{x \\to "+r3+"} \\frac{"+u2qDen(s3)+"}{"+u2qDen(t)+"} \\\\ &= "+u2qFracRaw(r3-s3,r3-t)+" \\\\ &= "+kk+" \\end{aligned} \\] So the redefined value must be <b>\\("+kk+"\\)</b>.",
     {mode:mode,r:r3,t:t,ans:kk});
 });
-E("u2-limit-absvalue",2,["2.7","2.8"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. One-sided sign analysis of an absolute-value quotient is the taught manipulation for this limit family; a single routine finishes every mode.
+E("u2-limit-absvalue",2,["2.7","2.8"],2,"gen",function(){
   var mode=pick(["sign","oneside","square"]);
   var DNE="\\(\\text{does not exist}\\)";
   if(mode==="sign"){
@@ -1038,7 +1048,8 @@ E("u2-limit-absvalue",2,["2.7","2.8"],3,"gen",function(){
     return mcq("Evaluate \\(\\lim_{x \\to "+a3+((ask==="right")?"^+":(ask==="left")?"^-":"")+"} "+disp+"\\).",
     key3,ds3,sol3,{mode:mode,a:a3,ask:ask});
 });
-E("u2-limit-error-analysis",2,["2.7","2.16"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the continuity variant is a genuine judgement (a limit existing does not make f(1) exist), but the 0/0 and infinity variants can be settled by computing the limit and matching the option that carries it, so the varset splits.
+E("u2-limit-error-analysis",2,["2.7","2.16"],2,"var",varset([
   function(){return mcq("A student is asked for \\(\\lim_{x \\to 2} \\frac{x^2 - 4}{x - 2}\\). The student substitutes \\(x = 2\\), gets \\(\\frac{0}{0}\\), and writes: the limit does not exist, because the expression is undefined at \\(x = 2\\) and \\(\\frac{0}{0}\\) has no value. Which statement best describes the student's work?",
     "The conclusion is wrong: \\(\\frac{0}{0}\\) is an indeterminate form, and factoring the numerator first shows the limit is 4",
     ["The work is correct: a limit cannot exist at a point where the function itself is undefined, just as it is here",
@@ -1948,6 +1959,15 @@ E("u3-rational-application-cr",3,["1.10"],2,"var",varset([
    Format per brief-common.md. Fractions are written as literal \frac strings
    (this chassis does not define an FR helper). */
 
+// Level 3 audit Nov 29, 2026: level basis labels for the entries retagged in this file.
+// LEVELBASIS: u4-sketch-from-derivative=sign-chart translation of f' into monotonicity and extrema; the taught reading
+// LEVELBASIS: u4-implicit=implicit differentiation at a point; the performance indicator 3.18 names
+// LEVELBASIS: u4-implicit-second=second derivative by implicit differentiation; the performance indicator 3.20 names
+// LEVELBASIS: u4-tangent-parameter=tangency parameter from the two taught conditions, slope match and shared point
+// LEVELBASIS: u4-chain-values=chain rule on tabulated values; one taught move
+// LEVELBASIS: u4-derivative-extremum-x=sign test on a factored derivative; the taught reading
+// LEVELBASIS: u4-implicit-expression=implicit differentiation in expression form; the performance indicator 3.18 names
+// LEVELBASIS: u4-implicit-second-hyperbola=second derivative by implicit differentiation; the performance indicator 3.20 names
 E("u4-secant-tangent",4,["3.1"],1,"var",varset([
   function(){return mcq("Which statement best describes a secant line to the graph of \\( y = f(x) \\)?",
     "It is a line through two points on the graph, and its slope is the average rate of change between them",
@@ -2350,7 +2370,8 @@ E("u4-derivative-graph-features",4,["3.10","3.11"],2,"gen",function(){
   return mcq(prompt, correct, [d1,d2,d3], sol, {mode:"abs"});
 });
 
-E("u4-sketch-from-derivative",4,["3.12"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Translating a sign pattern of f' into monotonicity and extrema is the taught first-derivative reading; each option falls to the same sign-chart routine.
+E("u4-sketch-from-derivative",4,["3.12"],2,"gen",function(){
   var p=ri(-6,3), q=p+ri(2,6), pattern=pick([0,1]);
   var prompt, correct, d1, d2, d3, sol;
   if(pattern===0){
@@ -2371,7 +2392,8 @@ E("u4-sketch-from-derivative",4,["3.12"],3,"gen",function(){
   return mcq(prompt, correct, [d1,d2,d3], sol, {pattern:pattern});
 });
 
-E("u4-implicit",4,["3.18"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Indicator 3.18 names the performance (determine the derivative of an implicit relation); differentiate, solve for dy/dx, substitute the point, identically every deal.
+E("u4-implicit",4,["3.18"],2,"gen",function(){
   var mode=ri(0,2);
   if(mode===0){
     var triples=[[3,4,5],[4,3,5],[6,8,10],[8,6,10],[5,12,13],[12,5,13],[8,15,17],[15,8,17],[7,24,25],[24,7,25],[9,12,15],[20,21,29]];
@@ -2394,7 +2416,8 @@ E("u4-implicit",4,["3.18"],3,"gen",function(){
   return mcq(prompt, "\\( \\frac{-x}{"+a+"y} \\)", ["\\( \\frac{x}{"+a+"y} \\)","\\( \\frac{-"+a+"y}{x} \\)","\\( \\frac{-x}{y} \\)"], sol, {mode:"expr"});
 });
 
-E("u4-implicit-second",4,["3.20"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Indicator 3.20 names the performance (second derivative by implicit differentiation); a longer chain, but the taught one.
+E("u4-implicit-second",4,["3.20"],2,"gen",function(){
   if(Math.random()<0.5){
     var pairs=[[5,3],[5,4],[10,6],[10,8],[13,5],[13,12],[17,8],[17,15],[25,7],[25,24],[26,10],[26,24],[29,20],[29,21],[15,9],[15,12],[20,12],[20,16]];
     var pr=pick(pairs), r=pr[0], ya=pr[1], xa=Math.sqrt(r*r-ya*ya);
@@ -2409,7 +2432,8 @@ E("u4-implicit-second",4,["3.20"],3,"gen",function(){
   return numq(prompt, ans, 0.011, sol, {mode:"hyperbola"});
 });
 
-E("u4-tangent-parameter",4,["3.17"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Finding the parameter for tangency runs the taught two-condition template (slope match and shared point, or discriminant zero); it is the standard method for this named problem type.
+E("u4-tangent-parameter",4,["3.17"],2,"gen",function(){
   function L(p,q){var s="";if(p!==0)s+=(p===1?"x":p===-1?"-x":p+"x");if(q!==0){if(s)s+=(q>0?" + ":" - ")+Math.abs(q);else s=""+q;}if(!s)s="0";return s;}
   function P(cs){var n=cs.length-1,parts=[],i,c,p,t;for(i=0;i<cs.length;i++){c=cs[i];if(c===0)continue;p=n-i;if(p===0)t=""+Math.abs(c);else t=(Math.abs(c)===1?"":Math.abs(c))+(p===1?"x":"x^{"+p+"}");parts.push({neg:c<0,term:t});}
     if(!parts.length)return "0";var s=parts[0].neg?"-"+parts[0].term:parts[0].term;for(var j=1;j<parts.length;j++)s+=parts[j].neg?" - "+parts[j].term:" + "+parts[j].term;return s;}
@@ -2426,7 +2450,8 @@ E("u4-tangent-parameter",4,["3.17"],3,"gen",function(){
   return numq(prompt, a, 0.011, sol, {mode:"slope"});
 });
 
-E("u4-chain-values",4,["3.16"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The chain rule applied to table values is one taught move (outer derivative at the inner value, times the inner derivative); the extra tabulated values are decoration.
+E("u4-chain-values",4,["3.16"],2,"gen",function(){
   function nz(){ return pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]); }
   var a0=pick([1,2,3]), v=pick([1,2,3,4]), w=pick([2,3,4,5]);
   while(v===a0) v=pick([1,2,3,4]);
@@ -2735,7 +2760,8 @@ E("u4-derivative-zero-points",4,["3.10"],2,"gen",function(){
     {a:a,b:b,c:c,x0:x0});
 });
 
-E("u4-derivative-extremum-x",4,["3.12"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Reading the local minimum off a factored f' is the taught sign test in its simplest form.
+E("u4-derivative-extremum-x",4,["3.12"],2,"gen",function(){
   var r1=ri(-5,3);
   var r2=ri(r1+2,6);
   var lead=pick([-3,-2,-1,1,2,3]);
@@ -2859,7 +2885,8 @@ E("u4-chain-rule-power-fraction",4,["3.16"],2,"gen",function(){
 });
 
 
-E("u4-implicit-expression",4,["3.18"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Same routine as u4-implicit: indicator 3.18 names the performance, and the options are the candidate results of carrying it out.
+E("u4-implicit-expression",4,["3.18"],2,"gen",function(){
   var a=pick([2,3,4,5]),b=pick([2,3,4,5]),c=pick([2,3,4]),k=ri(5,20);
   var key="\\(\\frac{dy}{dx} = \\frac{-"+(2*a)+"x - "+b+"y}{"+b+"x + "+(2*c)+"y}\\)";
   var ds=[
@@ -2873,7 +2900,8 @@ E("u4-implicit-expression",4,["3.18"],3,"gen",function(){
     {a:a,b:b,c:c,k:k});
 });
 
-E("u4-implicit-second-hyperbola",4,["3.20"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Same routine as u4-implicit-second: indicator 3.20 names the performance.
+E("u4-implicit-second-hyperbola",4,["3.20"],2,"gen",function(){
   var triples=[[5,3,4],[5,4,3],[10,6,8],[10,8,6],[13,5,12],[13,12,5]];
   var tr=pick(triples);
   var x0=tr[0]*(Math.random()<0.5?1:-1);
@@ -3117,6 +3145,11 @@ BANK.forEach(function(e){if(["cpt-c-deriv-product-trig","cpt-c-deriv-quotient-ra
    Format per brief-common.md. Fractions are written as literal \frac strings
    inside math delimiters. All scenarios and values are original. */
 
+// Level 3 audit Nov 29, 2026: level basis labels for the entries retagged in this file.
+// LEVELBASIS: u5-given-deriv=extrema and inflection read off the given f' and f''; the identifications indicators 3.21 and 3.22 name
+// LEVELBASIS: u5-rat-arc=full rational-curve description from the given derivatives; taught readings plus one division
+// LEVELBASIS: u5-rr-tracking=related rates on the tangent relation; the taught template
+// LEVELBASIS: u5-opt-charter=vertex of the discount-tier revenue quadratic; the capacity and tier checks never bind as generated
 E("u5-crit-quadratic",5,["3.21"],1,"gen",function(){
   function P(cs){var n=cs.length-1,parts=[],i,c,p,t;for(i=0;i<cs.length;i++){c=cs[i];if(c===0)continue;p=n-i;if(p===0)t=""+Math.abs(c);else t=(Math.abs(c)===1?"":Math.abs(c))+(p===1?"x":"x^{"+p+"}");parts.push({neg:c<0,term:t});}
     if(!parts.length)return "0";var s=parts[0].neg?"-"+parts[0].term:parts[0].term;for(var j=1;j<parts.length;j++)s+=parts[j].neg?" - "+parts[j].term:" + "+parts[j].term;return s;}
@@ -3284,7 +3317,8 @@ E("u5-poly-second",5,["3.22"],2,"gen",function(){
   return numq(prompt, yv, 0.011, sol, {mode:"infly"});
 });
 
-E("u5-given-deriv",5,["3.21","3.22","3.23"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. With f' and f'' handed over in factored form, each option is settled by the taught readings (roots and leading sign, f'' root); indicators 3.21 and 3.22 name those identifications.
+E("u5-given-deriv",5,["3.21","3.22","3.23"],2,"gen",function(){
   var p=ri(-6,3), gap=pick([2,4,6,8]), q=p+gap, m=(p+q)/2, sgn=Math.random()<0.5?1:-1;
   var fp = sgn===1 ? "(x - ("+p+"))(x - ("+q+"))" : "- (x - ("+p+"))(x - ("+q+"))";
   var cst = p+q;
@@ -3403,7 +3437,8 @@ E("u5-rat-second",5,["3.26"],2,"gen",function(){
   return mcq(prompt, key, ["There is a point of inflection at \\( x = 0 \\), where the concavity changes from down to up across the vertical asymptote","There is a point of inflection at \\( x = "+r+" \\), the location of the local minimum of \\( f \\) on its graph","There is a point of inflection at \\( x = "+(-r)+" \\), the location of the local maximum of \\( f \\) on its graph"], sol, {mode:"infl"});
 });
 
-E("u5-rat-arc",5,["3.25","3.26","3.27","3.28"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the oblique asymptote must be produced by division and the inflection-at-the-asymptote option is a real judgement, but with f' and f'' given the rest is the taught readings of indicators 3.25 to 3.28.
+E("u5-rat-arc",5,["3.25","3.26","3.27","3.28"],2,"gen",function(){
   function lin(v){ return v===0 ? "x" : (v>0 ? "x - "+v : "x + "+(-v)); }
   if(Math.random()<0.5){
     var h=ri(-5,5), m=ri(Math.abs(h)+1,7), a=m*m-h*h;
@@ -3499,7 +3534,8 @@ E("u5-rr-separation",5,["3.29"],2,"gen",function(){
   return numq(prompt, vx, 0.011, sol, {mode:"one"});
 });
 
-E("u5-rr-tracking",5,["3.29"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The tracking-camera setup is the unit's related-rates template (tangent relation, differentiate, solve for the unknown rate); only the direction of the unknown changes between deals.
+E("u5-rr-tracking",5,["3.29"],2,"gen",function(){
   var skins=[
     {obj:"A rocket is launched vertically from a launch pad", cam:"A tracking camera is mounted at ground level", unit:"km", tunit:"km per minute"},
     {obj:"A weather balloon rises vertically from a release site", cam:"A tracking camera is mounted at ground level", unit:"km", tunit:"km per minute"}
@@ -3774,7 +3810,8 @@ E("u5-opt-endpoint",5,["3.33","3.34"],3,"gen",function(){
    the base fare is read off it (P0 = d(2 nStar - T)), so the vertex of
    the discount-tier revenue sits exactly at nStar, the fare there is
    exactly d*nStar, and the maximum revenue is exactly d*nStar^2. */
-E("u5-opt-charter",5,["3.33"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Build the discount-tier revenue and read the vertex: the drilled optimization template. As generated, the vertex always lands inside the tier and within capacity, so the tier and capacity conditions never change the answer.
+E("u5-opt-charter",5,["3.33"],2,"gen",function(){
   var skins=[
     {biz:"A whale-watching company",veh:"tour boat",loc:"out of Bay Bulls",capWord:"passengers"},
     {biz:"A harbour cruise company",veh:"cruise boat",loc:"in St. John's harbour",capWord:"passengers"},
@@ -3992,6 +4029,10 @@ function u6pick3(pool,key){var c=pool.filter(function(s){return s!==key;}),out=[
 var U6ANG=[["-\\frac{\\pi}{2}",-Math.PI/2],["-\\frac{\\pi}{3}",-Math.PI/3],["-\\frac{\\pi}{4}",-Math.PI/4],["-\\frac{\\pi}{6}",-Math.PI/6],["0",0],["\\frac{\\pi}{6}",Math.PI/6],["\\frac{\\pi}{4}",Math.PI/4],["\\frac{\\pi}{3}",Math.PI/3],["\\frac{\\pi}{2}",Math.PI/2],["\\frac{2\\pi}{3}",2*Math.PI/3],["\\frac{3\\pi}{4}",3*Math.PI/4],["\\frac{5\\pi}{6}",5*Math.PI/6],["\\pi",Math.PI]];
 var U6PAIRS=[[6,3],[6,2],[8,2],[8,4],[9,3],[4,2],[10,5],[3,6],[2,8],[4,8],[5,10],[10,2],[12,4],[12,3]];
 
+// Level 3 audit Nov 29, 2026: level basis labels for the entries retagged in this file.
+// LEVELBASIS: u6-extrema-trig=extrema of a sin x + b cos x by the standard derivative procedure
+// LEVELBASIS: u6-angle-rate=related rates on the tangent relation; the taught template
+// LEVELBASIS: u6-limit-param=one standard-limit fact inverted to recover the parameter
 E("u6-inv-exact",6,["1.15"],1,"gen",function(){
   var RS="\\left[ -\\frac{\\pi}{2}, \\frac{\\pi}{2} \\right]", RC="[0, \\pi]", RT="\\left( -\\frac{\\pi}{2}, \\frac{\\pi}{2} \\right)";
   var ROWS=[
@@ -4525,7 +4566,8 @@ E("u6-invderiv",6,["3.39"],2,"gen",function(){
 
 var U6AB=[[3,4],[4,3],[6,8],[8,6],[5,12],[12,5],[9,12],[12,9],[8,15],[15,8],[7,24],[24,7],[20,21],[21,20],[12,16],[16,12]];
 
-E("u6-extrema-trig",6,["3.37"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The extrema of a sin x + b cos x come from the standard procedure (derivative, critical point, evaluate) and the value is always the amplitude at an interior point; a rehearsed chain, however many steps.
+E("u6-extrema-trig",6,["3.37"],2,"gen",function(){
   var pr=pick(U6AB), a=pr[0], b=pr[1], R=Math.sqrt(a*a+b*b), sgn=Math.random()<0.5?1:-1, mode=ri(0,3);
   var fstr=a+" \\sin x "+(sgn>0?"+ ":"- ")+b+" \\cos x";
   var dstr=sgn>0 ? a+" \\cos x - "+b+" \\sin x" : a+" \\cos x + "+b+" \\sin x";
@@ -4551,7 +4593,8 @@ var U6SK=[
   {pre:"An observer on a dock is ", mid:" from the straight path of a boat travelling parallel to the shore and watches the boat through binoculars. Let \\( \\theta \\) be the angle between the observer's line of sight and the perpendicular from the dock to the boat's path, and let \\( x \\) be the distance from the boat to the point of its path closest to the dock.", thing:"boat", pairs:[[30,40],[45,60],[60,45],[36,48]]}
 ];
 
-E("u6-angle-rate",6,["3.40"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Same related-rates template as u5-rr-tracking, with the angle as the unknown rate.
+E("u6-angle-rate",6,["3.40"],2,"gen",function(){
   var sk=pick(U6SK), pr=pick(sk.pairs), d=pr[0], x=pr[1], den=d*d+x*x, v=0, tries=0;
   do { v=ri(2,12); tries++; } while(((d*v*1000)%den)!==0 && tries<200);
   var rate=d*v/den, mode=ri(0,1);
@@ -4567,7 +4610,8 @@ E("u6-angle-rate",6,["3.40"],3,"gen",function(){
   return numq(prompt, v, 0.011, sol, {d:d, x:x, v:v, mode:mode});
 });
 
-E("u6-limit-param",6,["2.20"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Each mode inverts a single standard-limit fact (sin kx over mx, or 1 - cos kx over x squared) in one step; the parameter falls out of the memorized ratio.
+E("u6-limit-param",6,["2.20"],2,"gen",function(){
   var mode=ri(0,3), prompt, sol, key, ds, prm={mode:mode};
   function opts(ansV, cands){
     var seen={}, out=[];
@@ -4700,6 +4744,9 @@ function u7fracR(n,d){if(d<0){n=-n;d=-d;}var g=u7gcd(n,d);n/=g;d/=g;if(d===1)ret
 function u7lin(a,b){var s=(a===1?"x":a===-1?"-x":a+"x");if(b>0)s+=" + "+b;else if(b<0)s+=" - "+(-b);return s;}
 function u7poly(terms){var out="";for(var i=0;i<terms.length;i++){var c=terms[i][0],p=terms[i][1];if(c===0)continue;var mag;if(p===0)mag=""+Math.abs(c);else mag=(Math.abs(c)===1?"":Math.abs(c))+"x"+(p>1?"^"+p:"");if(out==="")out=(c<0?"-":"")+mag;else out+=(c<0?" - ":" + ")+mag;}return out===""?"0":out;}
 
+// Level 3 audit Nov 29, 2026: level basis labels for the entries retagged in this file.
+// LEVELBASIS: u7-interpret-derivative=interpretation of a derivative value as an instantaneous rate; the taught meaning
+// LEVELBASIS: u7-hyperbolic-solve=one hyperbolic identity applied per deal; the taught routine
 E("u7-exp-log-features",7,["1.11"],1,"var",varset([
   function(){return mcq("Which statement describes the graph of \\( y = e^x \\)?",
     "It increases on its whole domain, passes through \\( (0, 1) \\), and approaches the \\( x \\)-axis as a horizontal asymptote",
@@ -4990,7 +5037,8 @@ E("u7-log-diff-error",7,["3.45"],3,"var",varset([
     "Logarithmic differentiation produces \\( \\frac{y'}{y} \\), and the final step is always to multiply by \\( y \\) itself. Here that multiplication never happens, so the stated \\( y' \\) is really only \\( \\frac{y'}{y} \\). The error is <b>the missing multiplication by \\( y \\) in the last line</b>.",{});}
 ]));
 
-E("u7-interpret-derivative",7,["3.43"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Interpreting f'(a) as an instantaneous rate is the taught meaning of the derivative value; the same three-way discrimination (value, total change, average rate) decides every variant.
+E("u7-interpret-derivative",7,["3.43"],2,"var",varset([
   function(){return mcq("A town's population \\( t \\) years from now is modelled by \\( P(t) \\). Given that \\( P'(5) = 240 \\), interpret what this value says about the town's population.",
     "At \\( t = 5 \\), the population is increasing at a rate of 240 people per year",
     ["Over the first 5 years, the population increased by a total of 240 people altogether",
@@ -5017,7 +5065,8 @@ E("u7-interpret-derivative",7,["3.43"],3,"var",varset([
     "The value \\( N'(0) \\) is a rate at the single instant \\( t = 0 \\), in bacteria per hour. The size of the colony at the start is \\( N(0) = 500 \\), and the growth over the first hour is a total change, which the derivative alone does not give. The correct interpretation is <b>that the colony is initially growing at 150 bacteria per hour</b>.",{});}
 ]));
 
-E("u7-hyperbolic-solve",7,["3.46"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Each mode applies one hyperbolic identity (with a rigged Pythagorean triple) or the exponential definition, by the taught routine.
+E("u7-hyperbolic-solve",7,["3.46"],2,"gen",function(){
   var tl=[[2,1],[3,1],[4,1],[5,1],[6,1],[7,1],[3,2],[4,3],[5,2],[5,3],[7,2],[7,3],[5,4],[7,4],[8,3],[9,2]];
   var pr=pick(tl), p=pr[0], q=pr[1], mode=ri(1,3);
   var F=[p*p-q*q,2*p*q], C=[p*p+q*q,2*p*q], Tv=[p*p-q*q,p*p+q*q];
@@ -5235,6 +5284,9 @@ function u8ErrAnti(t){ // the designated-term error: antiderivative with the div
 }
 
 /* ---------- 4.1: meaning of antiderivative (L1, var) ---------- */
+// Level 3 audit Nov 29, 2026: level basis labels for the entries retagged in this file.
+// LEVELBASIS: u8-riemann-convert=Riemann sum read as a definite integral; the conversion indicator 4.9 names
+// LEVELBASIS: u8-area-between=intersections, then integrate top minus bottom; the performance indicator 4.12 names
 E("u8-antiderivative-meaning",8,["4.1"],1,"var",varset([
   function(){return mcq("Which statement explains what it means to say that \\( F(x) = x^3 - 4x \\) is an antiderivative of \\( f(x) = 3x^2 - 4 \\)?",
     "Differentiating \\( F \\) gives \\( f \\), because the derivative of \\( x^3 - 4x \\) is \\( 3x^2 - 4 \\)",
@@ -5460,7 +5512,8 @@ E("u8-area-estimate",8,["4.7"],1,"gen",function(){
 });
 
 /* ---------- 4.8, 4.9: Riemann sum to definite integral (L3, gen) ---------- */
-E("u8-riemann-convert",8,["4.8","4.9"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Indicator 4.9 names this conversion outright; reading delta x and the sample points off the sum is the taught translation.
+E("u8-riemann-convert",8,["4.8","4.9"],2,"gen",function(){
   var forms=[
     {id:"sq",   g:function(u){return "\\left( "+u+" \\right)^2";},      gx:"x^2"},
     {id:"cube", g:function(u){return "\\left( "+u+" \\right)^3";},      gx:"x^3"},
@@ -5556,7 +5609,8 @@ E("u8-area-under",8,["4.10","4.11"],2,"gen",function(){
 });
 
 /* ---------- 4.12: area between two polynomials (L3, gen, numq) ---------- */
-E("u8-area-between",8,["4.12"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Indicator 4.12 names the performance; find the intersections and integrate the difference is the taught chain, identical every deal.
+E("u8-area-between",8,["4.12"],2,"gen",function(){
   var combos=[[2,3],[3,1],[3,2],[4,3],[3,4]];
   var combo=pick(combos), wdt=combo[0], k=combo[1];
   var r1=pick([-3,-2,-1,0]), r2=r1+wdt;
@@ -5700,7 +5754,17 @@ E("u8-add-estimate-expression",8,["4.7"],2,"gen",function(){
    Unit 3: one Level 3 MC generator; Level 3 CR at 3, 2 and 2 marks. */
 
 /* U1 MC. Build the composite and judge its domain (1.5, 1.6, L3) */
-E("u1-compose-justify",1,["1.5","1.6"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Despite the name, the delivered item is composition as indicator 1.5 names it (substitute and simplify), with the excluded value tracked in the rational mode.
+// Level 3 audit Nov 29, 2026: level basis labels for the entries retagged in this file.
+// LEVELBASIS: u1-compose-justify=composition by substitution; the performance indicator 1.5 names
+// LEVELBASIS: u1-compose-solve-cr=compose, then solve the quadratic; a fixed chain
+// LEVELBASIS: u1-domain-count-cr=domain of a composite by one taught routine per mode
+// LEVELBASIS: u1-decompose-cr=decomposition with g given; read off f and evaluate
+// LEVELBASIS: u3-rational-justify=cancel the common factor and evaluate; the determination indicator 1.9 names
+// LEVELBASIS: u3-hole-value-cr=cancel and evaluate at the hole; one taught move
+// LEVELBASIS: u3-asymptote-value-cr=ratio of the leading coefficients; one recalled rule
+// LEVELBASIS: u3-rational-equation-cr=rational equation solve; the count mode turns on the taught non-permissible-value check
+E("u1-compose-justify",1,["1.5","1.6"],2,"gen",function(){
   var mode=ri(1,2);
   if(mode===1){
     var c=ri(-3,4),d=ri(-4,4); if(d===0)d=3;
@@ -5726,7 +5790,8 @@ E("u1-compose-justify",1,["1.5","1.6"],3,"gen",function(){
 });
 
 /* U1 CR3. Solve for the input of a composite (1.5, L3, CR 3) */
-E("u1-compose-solve-cr",1,["1.5"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Compose, then solve the resulting quadratic and take the positive root: a fixed two-step chain.
+E("u1-compose-solve-cr",1,["1.5"],2,"gen",function(){
   var p=ri(-3,4),q=pick([2,3]),r=ri(-4,4),x0=pick([2,3,4,5,6]);
   var V=q*x0*x0+q*p+r;
   return numq("Let \\(f(x) = "+u1quad(1,0,p)+"\\) and \\(g(x) = "+u1lin(q,r)+"\\). Given that \\((g \\circ f)(x) = "+V+"\\), what is the positive value of \\(x\\)?",
@@ -5736,7 +5801,8 @@ E("u1-compose-solve-cr",1,["1.5"],3,"gen",function(){
 });
 
 /* U1 CR2a. Domain of a composite, counted or bounded (1.3, 1.6, L3, CR 2) */
-E("u1-domain-count-cr",1,["1.3","1.6"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Indicator 1.6 names the domain of a composite; each mode is one domain routine after composing (solve x squared = s squared, or read the radicand bound).
+E("u1-domain-count-cr",1,["1.3","1.6"],2,"gen",function(){
   var mode=ri(1,2);
   if(mode===1){
     var s=pick([2,3,4,5]);
@@ -5753,7 +5819,8 @@ E("u1-domain-count-cr",1,["1.3","1.6"],3,"gen",function(){
 });
 
 /* U1 CR2b. Recover the outer function of a decomposition (1.7, L3, CR 2) */
-E("u1-decompose-cr",1,["1.7"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Indicator 1.7 names decomposition, and the stem hands over g, so the work is reading off f and evaluating it once.
+E("u1-decompose-cr",1,["1.7"],2,"gen",function(){
   var a=u1nz(-4,4),b=ri(-5,5),c0=ri(-6,6),mode=ri(1,2);
   var gs=u1lin(a,b);
   if(mode===1){
@@ -5820,7 +5887,8 @@ E("u1-compose-equation-cr",1,["1.5"],2,"gen",function(){
 });
 
 /* U3 MC. Judge the hole and the asymptote of one rational function (1.8, 1.9, L3) */
-E("u3-rational-justify",3,["1.8","1.9"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Indicator 1.9 names the determination (asymptote or hole at a non-permissible value); cancel the common factor and evaluate for the hole's height, the taught analysis.
+E("u3-rational-justify",3,["1.8","1.9"],2,"gen",function(){
   var vs=u3Distinct(3,-5,5,false),h=vs[0],bb=vs[1],cc=vs[2];
   var k=pick([1,2,3]),tries=0,Ln,Ld;
   do{vs=u3Distinct(3,-5,5,false);h=vs[0];bb=vs[1];cc=vs[2];Ln=k*(h-bb);Ld=h-cc;tries++;}while((Ld===0||Ln===0||Math.abs(Ln)===Math.abs(Ld))&&tries<90);
@@ -5837,7 +5905,8 @@ E("u3-rational-justify",3,["1.8","1.9"],3,"gen",function(){
 });
 
 /* U3 CR3. The y-value of a hole (1.9, L3, CR 3) */
-E("u3-hole-value-cr",3,["1.9"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. The stem gives the hole and its x-coordinate; cancel and evaluate is the whole item.
+E("u3-hole-value-cr",3,["1.9"],2,"gen",function(){
   var vs=u3Distinct(3,-6,6,false),h=vs[0],bb=vs[1],cc=vs[2],k=pick([1,2,3]),tries=0,val;
   do{vs=u3Distinct(3,-6,6,false);h=vs[0];bb=vs[1];cc=vs[2];val=k*(h-bb)/(h-cc);tries++;}while((!isFinite(val)||Math.abs(val*2-Math.round(val*2))>1e-9||val===0)&&tries<120);
   var numS=(k>1?""+k:"")+u3FacS(h)+u3FacS(bb),denS=u3FacS(h)+u3FacS(cc);
@@ -5848,7 +5917,8 @@ E("u3-hole-value-cr",3,["1.9"],3,"gen",function(){
 });
 
 /* U3 CR2a. A horizontal or oblique asymptote value (1.10, L3, CR 2) */
-E("u3-asymptote-value-cr",3,["1.10"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 1. Both modes are one recalled rule (the ratio of the leading coefficients) and one division; the stem names which asymptote, so no degree decision remains.
+E("u3-asymptote-value-cr",3,["1.10"],1,"gen",function(){
   var mode=ri(1,2);
   if(mode===1){
     var q=pick([1,2]),mult=pick([1,2,3,-1,-2]),p=q*mult;
@@ -5867,7 +5937,8 @@ E("u3-asymptote-value-cr",3,["1.10"],3,"gen",function(){
 });
 
 /* U3 CR2b. Solve a rational equation, checking the non-permissible value (1.8, 1.9, L3, CR 2) */
-E("u3-rational-equation-cr",3,["1.8","1.9"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the count mode turns on rejecting the candidate that equals the non-permissible value, but that rejection is the unit's standard taught check, and the solve mode is a routine solve whose check always passes as generated.
+E("u3-rational-equation-cr",3,["1.8","1.9"],2,"gen",function(){
   var mode=ri(1,2);
   if(mode===1){
     var a=ri(-5,5),p=ri(-6,6),kk=pick([2,3,4]),x,tries=0;
@@ -6268,6 +6339,10 @@ function u4m(a,b,c){return "\\("+u4p(a,b,c)+"\\)";}
 function u4ok(c,ds){var all=[c];for(var i=0;i<ds.length;i++){if(all.indexOf(ds[i].t)>=0)return false;all.push(ds[i].t);}return true;}
 function u4p(a,b,c){return u4expr([[a,"x^{2}"],[b,"x"],[c,""]]);}
 function u4expr(terms){var s="",first=true;for(var i=0;i<terms.length;i++){var cf=terms[i][0],v=terms[i][1];if(cf===0)continue;var mag;if(v===""){mag=fmt(Math.abs(cf));}else if(Math.abs(cf)===1){mag=v;}else{mag=fmt(Math.abs(cf))+v;}if(first){s+=(cf<0?"-":"")+mag;first=false;}else{s+=(cf<0?"-":"+")+mag;}}return s===""?"0":s;}
+// Level 3 audit Nov 29, 2026: level basis labels for the entries retagged in this file.
+// LEVELBASIS: u5-pk-indirect-measure=one scale factor or similar-triangle proportion; prior knowledge
+// LEVELBASIS: u6-pk-reflection-points=one recalled unit-circle or reference-angle fact per deal
+// LEVELBASIS: u7-pk-inverse-graph=one recalled fact about inverse function pairs per deal
 E("u1-pk-simplify-basic",1,["1.1"],1,"gen",function(){
   var mode=pick(["mono","binom"]);
   if(mode==="mono"){
@@ -6872,7 +6947,8 @@ E("u5-pk-similar-context",5,["3.21"], 2, "gen", function () {
     q.figure = solShadowFig([{ name: "Person", h: hp, s: sp, hLab: fmt(hp) + " m", sLab: fmt(sp) + " m" }, { name: "Flagpole", h: ans3, s: sPole, hLab: "?", sLab: fmt(sPole) + " m" }], "A person and a flagpole with their shadows");
     return q;
 }, ["Find the scale factor from the pair of lengths you know, then use it on the matching length.", "Divide the known image length by its matching original length first."]);
-E("u5-pk-indirect-measure",5,["3.21"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Prior knowledge: one scale factor or one similar-triangle proportion finishes every mode.
+E("u5-pk-indirect-measure",5,["3.21"], 2, "gen", function () {
   var mode = ri(0, 2);
   if (mode === 0) {
     var hs = pick([1, 1.2, 1.5]), ss = pick([0.8, 1, 1.2, 1.5]);
@@ -7022,7 +7098,8 @@ E("u6-pk-point-ratios",6,["1.12"], 2, "gen", function () {
     "First find the distance from the origin: \\(r = \\sqrt{(" + x + ")^2 + (" + y + ")^2} = " + r + "\\). Using \\(" + defn + "\\): \\[ \\begin{aligned} \\" + kd + " \\theta &= " + corr.slice(2, -2) + " \\end{aligned} \\] The exact value is <b>" + corr + "</b>.",
     { x: x, y: y, kind: kind });
 });
-E("u6-pk-reflection-points",6,["1.12"], 3, "gen", function () {
+// Level 3 audit Nov 29, 2026: retagged 3 to 1. Prior knowledge: each deal is one recalled fact (a sign flip for the reference-angle point, or a unit-circle value pattern), the profile of Math 3200 u8-inverse-graph, retagged to Level 1 in that audit.
+E("u6-pk-reflection-points",6,["1.12"], 1, "gen", function () {
   if (Math.random() < 0.5) {
     var x = ri(2, 9), y = ri(2, 9);
     var target = pick([2, 3, 4]);
@@ -7392,7 +7469,8 @@ E("u7-pk-laws-equivalent",7,["3.41"],2,"gen",function(){
     "Reverse the laws: each coefficient becomes an exponent (power law), the sum becomes a product (product law), and the subtracted term goes to the denominator (quotient law): " + steps,
     {mode:"condense", b:b});
 });
-E("u7-pk-inverse-graph",7,["3.41"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 1. Prior knowledge: one recalled fact about inverse pairs per deal (swap the coordinates, reflect in y = x, domain and range swap), the profile of Math 3200 u8-inverse-graph, retagged to Level 1 in that audit.
+E("u7-pk-inverse-graph",7,["3.41"],1,"gen",function(){
   var mode = pick(["exp2log","log2exp","reflect","swap","intercepts"]);
   if (mode === "reflect"){
     var c = pick([2,3]);
@@ -7607,4 +7685,4 @@ window.__BANK_BIMODAL={"cpt-c-asymptotes-horizontal":"a","cpt-c-asymptotes-verti
    the entry's level under the adopted criteria card, shown in
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
-window.__BANK_LEVELBASIS={};
+window.__BANK_LEVELBASIS={"u1-compose-justify":"composition by substitution; the performance indicator 1.5 names","u1-compose-solve-cr":"compose, then solve the quadratic; a fixed chain","u1-decompose-cr":"decomposition with g given; read off f and evaluate","u1-domain-count-cr":"domain of a composite by one taught routine per mode","u2-continuity-definition":"equate the two branches at the point and solve for k; the taught continuity-definition exercise","u2-continuity-interval":"three taught continuity checks (value, blow-up, one-sided limits) bundled into one verdict statement","u2-limit-absvalue":"one-sided sign analysis of the absolute-value quotient; the taught limit routine","u2-limit-error-analysis":"error diagnosis; the limit-value variants can be settled by computing the limit and matching","u2-removable-redefine":"factor, cancel and evaluate the limit; the performance indicator 2.18 names","u3-asymptote-value-cr":"ratio of the leading coefficients; one recalled rule","u3-hole-value-cr":"cancel and evaluate at the hole; one taught move","u3-rational-equation-cr":"rational equation solve; the count mode turns on the taught non-permissible-value check","u3-rational-justify":"cancel the common factor and evaluate; the determination indicator 1.9 names","u4-chain-values":"chain rule on tabulated values; one taught move","u4-derivative-extremum-x":"sign test on a factored derivative; the taught reading","u4-implicit":"implicit differentiation at a point; the performance indicator 3.18 names","u4-implicit-expression":"implicit differentiation in expression form; the performance indicator 3.18 names","u4-implicit-second":"second derivative by implicit differentiation; the performance indicator 3.20 names","u4-implicit-second-hyperbola":"second derivative by implicit differentiation; the performance indicator 3.20 names","u4-sketch-from-derivative":"sign-chart translation of f' into monotonicity and extrema; the taught reading","u4-tangent-parameter":"tangency parameter from the two taught conditions, slope match and shared point","u5-given-deriv":"extrema and inflection read off the given f' and f''; the identifications indicators 3.21 and 3.22 name","u5-opt-charter":"vertex of the discount-tier revenue quadratic; the capacity and tier checks never bind as generated","u5-pk-indirect-measure":"one scale factor or similar-triangle proportion; prior knowledge","u5-rat-arc":"full rational-curve description from the given derivatives; taught readings plus one division","u5-rr-tracking":"related rates on the tangent relation; the taught template","u6-angle-rate":"related rates on the tangent relation; the taught template","u6-extrema-trig":"extrema of a sin x + b cos x by the standard derivative procedure","u6-limit-param":"one standard-limit fact inverted to recover the parameter","u6-pk-reflection-points":"one recalled unit-circle or reference-angle fact per deal","u7-hyperbolic-solve":"one hyperbolic identity applied per deal; the taught routine","u7-interpret-derivative":"interpretation of a derivative value as an instantaneous rate; the taught meaning","u7-pk-inverse-graph":"one recalled fact about inverse function pairs per deal","u8-area-between":"intersections, then integrate top minus bottom; the performance indicator 4.12 names","u8-riemann-convert":"Riemann sum read as a definite integral; the conversion indicator 4.9 names"};

@@ -25,7 +25,15 @@
    (Practice what I missed) deals a group-keyed check set whose
    summary names skills in plain language.
    Run: NODE_PATH=<jsdom node_modules> node tests/gate-pkcheck-math-3208.js
-   (--bankonly skips the jsdom part.) */
+   (--bankonly skips the jsdom part.)
+   Pin update, November 29, 2026 (Level 3 audit): the Unit 5, 6 and 7
+   pools' single Level 3 entries (u5-pk-indirect-measure,
+   u6-pk-reflection-points, u7-pk-inverse-graph) were retagged to
+   Level 2, 1 and 1 under the adopted criteria card, so no PK pool
+   holds a Level 3 entry and the dealt Level 3 count is 0 for every
+   unit; the draw-loop pin was updated to match. No bank content was
+   changed to fit this gate; the retags are recorded in
+   Level-3-Review-Math-3208-2026-11-29.md in the goal files. */
 const fs = require("fs");
 const vm = require("vm");
 const ROOT = "/home/hatch/workspace/review-app-unified";
@@ -62,7 +70,7 @@ function makeSandbox(bankFile) {
   vm.runInContext('var BANK=[]; function E(id,unit,indicators,level,kind,gen,hints){var e={id:id,unit:unit,indicators:indicators,level:level,kind:kind,gen:gen}; if(hints){e.hint1=hints[0]||"";e.hint2=hints[1]||"";} BANK.push(e);}', sb);
   vm.runInContext(fs.readFileSync(bankFile, "utf8"), sb);
   vm.runInContext('var CR_MARKS=window.__BANK_CRMARKS||{}; var _probeCache={};', sb);
-  for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "isPK", "pkGroupOf", "drawSet", "drawSheetSet", "composeExam"])
+  for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "isPK", "pkGroupOf", "drawSet", "drawSheetSet", "bimodalClass", "stripQ", "composeExam"])
     vm.runInContext(extractFn(html, n), sb);
   vm.runInContext('var PKONLY_DRAW=false,PKONLY_GROUPS=null; var __PK=true; function pkIncluded(){return __PK;} function enrichIncluded(){return false;}', sb);
   vm.runInContext('function __reseed(n){var s=n>>>0; Math.random=function(){s|=0;s=(s+0x6D2B79F5)|0;var t=Math.imul(s^(s>>>15),1|s);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};}', sb);
@@ -125,7 +133,7 @@ for (let u = 1; u <= 8; u++) {
     ok(r.n === Math.min(8, r.pool), "unit " + u + " seed " + seed + ": deals min(8, pool) questions, saw " + r.n);
     ok(new Set(r.ids).size === r.ids.length, "unit " + u + " seed " + seed + ": no entry repeats");
     ok(JSON.stringify([...new Set(r.groups)].sort()) === JSON.stringify(poolGroups(u)), "unit " + u + " seed " + seed + ": every pkGroup is sampled");
-    ok(r.l3 === (u === 5 || u === 6 || u === 7 ? 1 : 0), "unit " + u + " seed " + seed + ": Level 3 discipline holds (a pool's single Level 3 entry is dealt only as filler when its Level 1 and 2 entries cannot fill the check), saw " + r.l3);
+    ok(r.l3 === 0, "unit " + u + " seed " + seed + ": Level 3 discipline holds (no PK pool holds a Level 3 entry after the Nov 29, 2026 audit, so no Level 3 question is dealt), saw " + r.l3);
     const dup = new Set(r.canon).size !== r.canon.length;
     ok(r.thin === (dup || r.n < Math.min(8, r.pool)), "unit " + u + " seed " + seed + ": thin reports exactly the genuine duplicate/shortfall state");
   }

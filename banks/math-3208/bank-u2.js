@@ -17,6 +17,21 @@
 // CRMARKS: u2-limit-absvalue=2
 // CRMARKS: u2-sequence-convergence=1
 // CRMARKS: u2-repeating-decimal=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u2-asymptote-behaviour=2
+// CRMARKS: u2-discontinuity-type=2
+// CRMARKS: u2-continuity-interval=3
+// BIMODAL: u2-repeating-decimal=a
+// BIMODAL: u2-oblique-asymptote=b
+// BIMODAL: u2-limit-graph=a
+// BIMODAL: u2-limit-factor-cancel=a
+// BIMODAL: u2-limit-conjugate=a
+// BIMODAL: u2-limit-complex-fraction=a
+// BIMODAL: u2-limit-absvalue=a
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u2-asymptote-behaviour=a
+// BIMODAL: u2-discontinuity-type=a
+// BIMODAL: u2-continuity-interval=a
 /* Math 3208 Review, Unit 2 (Limits and Continuity) entries. Helpers carry the
    u2q prefix so they cannot collide with other units when files are assembled. */
 function u2qGcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a||1;}
@@ -29,6 +44,12 @@ function u2qPoly(cf){var n=cf.length-1,parts=[];for(var i=0;i<cf.length;i++){var
 function u2qJoin(nums){var s=""+nums[0];for(var i=1;i<nums.length;i++)s+=nums[i]<0?" - "+(-nums[i]):" + "+nums[i];return s;}
 function u2qF3(v){var r=Math.round(v*1000)/1000;if(r===Math.round(r))return ""+Math.round(r);var s=r.toFixed(3);while(s.charAt(s.length-1)==="0")s=s.slice(0,-1);return s;}
 
+// Level 3 audit Nov 29, 2026: level basis labels for the entries retagged in this file.
+// LEVELBASIS: u2-continuity-definition=equate the two branches at the point and solve for k; the taught continuity-definition exercise
+// LEVELBASIS: u2-continuity-interval=three taught continuity checks (value, blow-up, one-sided limits) bundled into one verdict statement
+// LEVELBASIS: u2-removable-redefine=factor, cancel and evaluate the limit; the performance indicator 2.18 names
+// LEVELBASIS: u2-limit-absvalue=one-sided sign analysis of the absolute-value quotient; the taught limit routine
+// LEVELBASIS: u2-limit-error-analysis=error diagnosis; the limit-value variants can be settled by computing the limit and matching
 E("u2-limit-table",2,["2.4"],1,"gen",function(){
   var mode=pick(["cancel","cubic","quad"]);
   var offs=pick([[0.5,0.1,0.01],[0.2,0.05,0.005],[0.1,0.01,0.001],[0.25,0.05,0.01]]);
@@ -464,7 +485,8 @@ E("u2-discontinuity-type",2,["2.13","2.14"],1,"var",varset([
     {v:5});}
 ]));
 
-E("u2-continuity-definition",2,["2.15","2.16"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Equating the two branches at the point and solving for k is the canonical taught exercise for the definition of continuity; one equation, one unknown, every deal.
+E("u2-continuity-definition",2,["2.15","2.16"],2,"gen",function(){
   var form=pick(["linleft","quadleft","quadk"]);
   if(form==="linleft"){
     var k0=ri(-4,4),a=ri(-3,3);while(a===0)a=ri(-3,3);
@@ -496,7 +518,8 @@ E("u2-continuity-definition",2,["2.15","2.16"],3,"gen",function(){
     "Continuity at \\(x = "+a3+"\\) requires the two one-sided limits to agree with the function value there, which comes from the first branch.\\[ \\begin{aligned} \\lim_{x \\to "+a3+"^-} f(x) &= "+(a3*a3)+"k"+(b3>0?" + "+b3:(b3<0?" - "+(-b3):""))+" \\\\ \\lim_{x \\to "+a3+"^+} f(x) &= "+Rv3+" \\end{aligned} \\] Setting them equal: \\("+(a3*a3)+"k"+(b3>0?" + "+b3:(b3<0?" - "+(-b3):""))+" = "+Rv3+"\\), so \\(k = "+k3+"\\). The value is <b>\\("+k3+"\\)</b>.",
     {form:form,a:a3,k:k3});
 });
-E("u2-continuity-interval",2,["2.17"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the statement options are verdicts that cannot be settled without checking all three points, but each check is the taught definition routine of indicator 2.17, whose wording names the performance.
+E("u2-continuity-interval",2,["2.17"],2,"gen",function(){
   var a=pick([-3,-2,-1]),b=pick([3,4,5]),c=pick([0,1,2]);
   while(!(a<c&&c<b)){c=pick([0,1,2]);a=pick([-3,-2,-1]);b=pick([3,4,5]);}
   var p=ri(-4,4);while(a*a+p===0)p=ri(-4,4);
@@ -515,7 +538,8 @@ E("u2-continuity-interval",2,["2.17"],3,"gen",function(){
     "Check each special point with the definition of continuity. At \\(x = "+a+"\\): the value is \\(f("+a+") = "+V+"\\), and the limit from the right is \\(\\frac{"+q+"}{"+a+" - "+c+"} = "+V+"\\), matching the value from the left branch, so \\(f\\) is continuous there. At \\(x = "+c+"\\): the middle branch has denominator \\(0\\) with numerator \\("+q+"\\), so the values blow up: an infinite discontinuity. At \\(x = "+b+"\\): the limit from the left is \\("+u2qFracRaw(q,b-c)+"\\) but \\(f("+b+") = "+W+"\\), so the graph jumps. Away from these points each branch is continuous on its own interval. The correct statement is the one naming <b>continuity at \\("+a+"\\), an infinite discontinuity at \\("+c+"\\), and a jump at \\("+b+"\\)</b>.",
     {a:a,b:b,c:c,p:p,q:q});
 });
-E("u2-removable-redefine",2,["2.18"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Indicator 2.18 names this performance (rewrite a removable discontinuity by modifying the function); as delivered it is factor, cancel, evaluate the limit.
+E("u2-removable-redefine",2,["2.18"],2,"gen",function(){
   var mode=pick(["quad","sq","both"]);
   if(mode==="quad"){
     var r=ri(-6,6),s=ri(-6,6);while(s===r)s=ri(-6,6);
@@ -541,7 +565,8 @@ E("u2-removable-redefine",2,["2.18"],3,"gen",function(){
     "To remove the discontinuity, the new value must equal the limit at the point. Both parts share the factor \\(\\left("+u2qDen(r3)+"\\right)\\); cancel it and substitute.\\[ \\begin{aligned} \\lim_{x \\to "+r3+"} \\frac{"+numB+"}{"+denB+"} &= \\lim_{x \\to "+r3+"} \\frac{"+u2qDen(s3)+"}{"+u2qDen(t)+"} \\\\ &= "+u2qFracRaw(r3-s3,r3-t)+" \\\\ &= "+kk+" \\end{aligned} \\] So the redefined value must be <b>\\("+kk+"\\)</b>.",
     {mode:mode,r:r3,t:t,ans:kk});
 });
-E("u2-limit-absvalue",2,["2.7","2.8"],3,"gen",function(){
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. One-sided sign analysis of an absolute-value quotient is the taught manipulation for this limit family; a single routine finishes every mode.
+E("u2-limit-absvalue",2,["2.7","2.8"],2,"gen",function(){
   var mode=pick(["sign","oneside","square"]);
   var DNE="\\(\\text{does not exist}\\)";
   if(mode==="sign"){
@@ -578,7 +603,8 @@ E("u2-limit-absvalue",2,["2.7","2.8"],3,"gen",function(){
     return mcq("Evaluate \\(\\lim_{x \\to "+a3+((ask==="right")?"^+":(ask==="left")?"^-":"")+"} "+disp+"\\).",
     key3,ds3,sol3,{mode:mode,a:a3,ask:ask});
 });
-E("u2-limit-error-analysis",2,["2.7","2.16"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the continuity variant is a genuine judgement (a limit existing does not make f(1) exist), but the 0/0 and infinity variants can be settled by computing the limit and matching the option that carries it, so the varset splits.
+E("u2-limit-error-analysis",2,["2.7","2.16"],2,"var",varset([
   function(){return mcq("A student is asked for \\(\\lim_{x \\to 2} \\frac{x^2 - 4}{x - 2}\\). The student substitutes \\(x = 2\\), gets \\(\\frac{0}{0}\\), and writes: the limit does not exist, because the expression is undefined at \\(x = 2\\) and \\(\\frac{0}{0}\\) has no value. Which statement best describes the student's work?",
     "The conclusion is wrong: \\(\\frac{0}{0}\\) is an indeterminate form, and factoring the numerator first shows the limit is 4",
     ["The work is correct: a limit cannot exist at a point where the function itself is undefined, just as it is here",
@@ -697,3 +723,114 @@ E("u2-repeating-decimal",2,["2.10"],2,"gen",function(){
    when a teacher turns prior knowledge off in Advanced
    tools. */
 BANK.forEach(function(e){if(["u2-repeating-decimal"].indexOf(e.id)>=0)e.pkFlag=true;});
+
+/* ================= Calculus Placement Test entries (Nov 27, 2026) =================
+   Mined from two CPT samples shared with NL mathematics teachers by
+   Jonathan Mauger (Holy Heart) through the Teachers: Mathematics 7-12
+   list: the June 2026 Version C paper (ids cpt-c-) and the Classroom
+   practice set "Sample 2" (ids cpt-s-). Every key was re-solved at
+   authoring and agrees with the sample's own key. Entries carry the
+   cpt flag (set at the end of this file) and are excluded from
+   ordinary unit and test draws; they deal in the Calculus Placement
+   Test practice scope and in teacher-built sets that include them.
+   Sample 2's continuity pair shared a piecewise function carried in
+   the Classroom set as an image, which the exported JSON does not
+   contain; the function used here is a reconstruction that produces
+   exactly the sample's keyed behaviour (jump at x = 3, vertical
+   asymptote at x = -3, k = -7/6 for continuity at x = 5). */
+// CRMARKS: cpt-c-continuity-x2=3
+// CRMARKS: cpt-c-continuity-k=6
+// CRMARKS: cpt-c-create-discontinuity=2
+E("cpt-c-limit-abs",2,["2.3","2.7"],2,"var",varset([
+  function(){return mcq("Evaluate the limit, or indicate that the limit does not exist: \\(\\lim_{x \\to 4} \\frac{|x - 4|}{x^2 - 2x - 8}\\)",
+    "\\(\\text{does not exist}\\)",
+    ["\\(-\\frac{1}{6}\\)","\\(\\frac{1}{6}\\)","\\(0\\)"],
+    "Factor the denominator: \\(x^2 - 2x - 8 = (x - 4)(x + 2)\\). From the left, \\(|x - 4| = -(x - 4)\\), so \\(\\lim_{x \\to 4^-} \\frac{|x - 4|}{x^2 - 2x - 8} = \\lim_{x \\to 4^-} \\frac{-1}{x + 2} = -\\frac{1}{6}\\). From the right, \\(|x - 4| = x - 4\\), so \\(\\lim_{x \\to 4^+} \\frac{|x - 4|}{x^2 - 2x - 8} = \\lim_{x \\to 4^+} \\frac{1}{x + 2} = \\frac{1}{6}\\). The one-sided limits are finite but unequal, so the limit <b>does not exist</b>.",
+    {src:"CPT-C Q1A"});}
+]));
+E("cpt-c-limit-conjugate",2,["2.7"],2,"var",varset([
+  function(){return mcq("Evaluate the limit, or indicate that the limit does not exist: \\(\\lim_{x \\to 2} \\frac{\\sqrt{x + 7} - 3}{6 - 3x}\\)",
+    "\\(-\\frac{1}{18}\\)",
+    ["\\(\\frac{1}{18}\\)","\\(-\\frac{1}{6}\\)","\\(\\frac{1}{6}\\)"],
+    "Rationalize the numerator by multiplying by the conjugate \\(\\sqrt{x + 7} + 3\\): \\[ \\lim_{x \\to 2} \\frac{(x + 7) - 9}{(6 - 3x)(\\sqrt{x + 7} + 3)} = \\lim_{x \\to 2} \\frac{x - 2}{-3(x - 2)(\\sqrt{x + 7} + 3)} = \\lim_{x \\to 2} \\frac{-1}{3(\\sqrt{x + 7} + 3)} \\] At \\(x = 2\\) this is \\(\\frac{-1}{3(3 + 3)} = -\\frac{1}{18}\\). The limit is <b>\\(-\\frac{1}{18}\\)</b>.",
+    {src:"CPT-C Q1B"});}
+]));
+E("cpt-c-limit-infinity",2,["2.10"],2,"var",varset([
+  function(){return mcq("Evaluate the limit, or indicate that the limit does not exist: \\(\\lim_{x \\to -\\infty} \\frac{5x + 3}{2x - \\sqrt{9x^2 + 4}}\\)",
+    "\\(1\\)",
+    ["\\(0\\)","\\(-5\\)","\\(\\frac{5}{2}\\)"],
+    "For \\(x \\to -\\infty\\), \\(\\sqrt{9x^2 + 4} = |x|\\sqrt{9 + \\frac{4}{x^2}} = -x\\sqrt{9 + \\frac{4}{x^2}}\\), since \\(|x| = -x\\) when \\(x < 0\\). Dividing the numerator and the denominator by \\(x\\): \\[ \\lim_{x \\to -\\infty} \\frac{5 + \\frac{3}{x}}{2 + \\sqrt{9 + \\frac{4}{x^2}}} = \\frac{5}{2 + 3} = 1 \\] The limit is <b>\\(1\\)</b>.",
+    {src:"CPT-C Q1D"});}
+]));
+E("cpt-s-limit-abs",2,["2.3","2.7"],2,"var",varset([
+  function(){return mcq("Evaluate the limit, or indicate that the limit does not exist: \\(\\lim_{x \\to 6} \\frac{|x - 6|}{x^2 - 4x - 12}\\)",
+    "\\(\\text{does not exist}\\)",
+    ["\\(-\\frac{1}{8}\\)","\\(\\frac{1}{8}\\)","\\(0\\)"],
+    "Factor the denominator: \\(x^2 - 4x - 12 = (x - 6)(x + 2)\\). From the left, \\(|x - 6| = -(x - 6)\\), so the limit is \\(\\lim_{x \\to 6^-} \\frac{-1}{x + 2} = -\\frac{1}{8}\\). From the right, \\(|x - 6| = x - 6\\), so the limit is \\(\\lim_{x \\to 6^+} \\frac{1}{x + 2} = \\frac{1}{8}\\). The one-sided limits are finite but unequal, so the limit <b>does not exist</b>.",
+    {src:"CPT-S P1"});}
+]));
+E("cpt-s-limit-conjugate",2,["2.7"],2,"var",varset([
+  function(){return mcq("Evaluate the limit, or indicate that the limit does not exist: \\(\\lim_{x \\to 7} \\frac{\\sqrt{x + 9} - 4}{14 - 2x}\\)",
+    "\\(-\\frac{1}{16}\\)",
+    ["\\(\\frac{1}{16}\\)","\\(-\\frac{1}{8}\\)","\\(\\text{does not exist}\\)"],
+    "Rationalize the numerator by multiplying by the conjugate \\(\\sqrt{x + 9} + 4\\): \\[ \\lim_{x \\to 7} \\frac{(x + 9) - 16}{(14 - 2x)(\\sqrt{x + 9} + 4)} = \\lim_{x \\to 7} \\frac{x - 7}{-2(x - 7)(\\sqrt{x + 9} + 4)} = \\lim_{x \\to 7} \\frac{-1}{2(\\sqrt{x + 9} + 4)} \\] At \\(x = 7\\) this is \\(\\frac{-1}{2(4 + 4)} = -\\frac{1}{16}\\). The limit is <b>\\(-\\frac{1}{16}\\)</b>.",
+    {src:"CPT-S P2"});}
+]));
+E("cpt-s-limit-infinity",2,["2.10"],2,"var",varset([
+  function(){return mcq("Evaluate the limit, or indicate that the limit does not exist: \\(\\lim_{x \\to -\\infty} \\frac{8x - 5}{3x - \\sqrt{25x^2 + 7}}\\)",
+    "\\(1\\)",
+    ["\\(-8\\)","\\(0\\)","\\(\\frac{8}{3}\\)"],
+    "For \\(x \\to -\\infty\\), \\(\\sqrt{25x^2 + 7} = |x|\\sqrt{25 + \\frac{7}{x^2}} = -x\\sqrt{25 + \\frac{7}{x^2}}\\), since \\(|x| = -x\\) when \\(x < 0\\). Dividing the numerator and the denominator by \\(x\\): \\[ \\lim_{x \\to -\\infty} \\frac{8 - \\frac{5}{x}}{3 + \\sqrt{25 + \\frac{7}{x^2}}} = \\frac{8}{3 + 5} = 1 \\] The limit is <b>\\(1\\)</b>.",
+    {src:"CPT-S P3"});}
+]));
+E("cpt-c-continuity-x2",2,["2.16","2.14"],2,"var",varset([
+  function(){
+    var piece="\\(f(x) = \\begin{cases} \\frac{x - 2}{x^2 - 4}, & x < 2 \\\\ \\frac{3x - 6}{2}, & 2 \\le x < 4 \\\\ k - 1, & x = 4 \\\\ \\frac{x^2 - 16}{x - 4} - 5, & x > 4 \\end{cases}\\)";
+    return textq("Consider the function "+piece+". (a) Use the definition of continuity to determine whether \\(f\\) is continuous at \\(x = 2\\). If it is not, state whether the discontinuity is removable or non-removable. (3 marks)",
+      ["not continuous at x = 2, non-removable jump discontinuity","discontinuous at x = 2, jump, non-removable"],
+      "Continuity at \\(x = 2\\) requires \\(\\lim_{x \\to 2^-} f(x) = \\lim_{x \\to 2^+} f(x) = f(2)\\). From the left, \\(\\lim_{x \\to 2^-} \\frac{x - 2}{x^2 - 4} = \\lim_{x \\to 2^-} \\frac{1}{x + 2} = \\frac{1}{4}\\) (1 mark). The function value comes from the second piece: \\(f(2) = \\frac{3(2) - 6}{2} = 0\\), and the right-hand limit agrees with it, \\(\\lim_{x \\to 2^+} f(x) = 0\\) (1 mark). Since the one-sided limits are finite and unequal, \\(\\frac{1}{4} \\ne 0\\), the two-sided limit does not exist and \\(f\\) is not continuous at \\(x = 2\\); no single redefined value can repair a jump, so the discontinuity is non-removable (1 mark). The answer is <b>\\(f\\) is not continuous at \\(x = 2\\); the discontinuity is a non-removable (jump) discontinuity</b>.",
+      {src:"CPT-C Q3a"});
+  }
+]));
+E("cpt-c-continuity-k",2,["2.16","2.14"],2,"var",varset([
+  function(){
+    var piece="\\(f(x) = \\begin{cases} \\frac{x - 2}{x^2 - 4}, & x < 2 \\\\ \\frac{3x - 6}{2}, & 2 \\le x < 4 \\\\ k - 1, & x = 4 \\\\ \\frac{x^2 - 16}{x - 4} - 5, & x > 4 \\end{cases}\\)";
+    return textq("Consider the function "+piece+". (b) Use the definition of continuity to determine the value of \\(k\\) that makes \\(f\\) continuous at \\(x = 4\\). Then determine all other points at which \\(f\\) is not continuous, and classify each discontinuity as removable or non-removable. (6 marks)",
+      ["k = 4"],
+      "At \\(x = 4\\), the left-hand limit comes from the second piece: \\(\\lim_{x \\to 4^-} \\frac{3x - 6}{2} = \\frac{12 - 6}{2} = 3\\) (1 mark). The right-hand limit comes from the fourth piece: \\(\\lim_{x \\to 4^+} \\left(\\frac{x^2 - 16}{x - 4} - 5\\right) = \\lim_{x \\to 4^+} \\left((x + 4) - 5\\right) = 8 - 5 = 3\\) (1 mark). Continuity requires \\(f(4)\\) to equal this common limit: \\(k - 1 = 3\\), so \\(k = 4\\) (1 mark). For the remaining points, the only other place a piece is undefined is \\(x = -2\\), where the first piece's denominator \\(x^2 - 4\\) is zero (1 mark). There \\(\\lim_{x \\to -2} \\frac{x - 2}{x^2 - 4} = \\lim_{x \\to -2} \\frac{1}{x + 2}\\), which is infinite (1 mark), so \\(x = -2\\) is a non-removable (infinite) discontinuity (1 mark). The answers are <b>\\(k = 4\\); the only other discontinuity is at \\(x = -2\\), and it is non-removable (infinite)</b>.",
+      {src:"CPT-C Q3b"});
+  }
+]));
+E("cpt-c-create-discontinuity",2,["2.14","2.18"],2,"var",varset([
+  function(){return textq("Create a function that has a removable discontinuity at \\(x = 3\\) and an infinite discontinuity at \\(x = -2\\). (2 marks)",
+    ["(x - 3)/((x - 3)(x + 2))","f(x) = (x-3)/((x-3)(x+2))"],
+    "One example is \\(f(x) = \\frac{x - 3}{(x - 3)(x + 2)}\\). At \\(x = 3\\) the factor \\((x - 3)\\) appears in both the numerator and the denominator and cancels, leaving \\(\\frac{1}{x + 2}\\), so the limit there is the finite value \\(\\frac{1}{5}\\) while \\(f(3)\\) is undefined: a removable discontinuity (a hole) (1 mark). At \\(x = -2\\) the factor \\((x + 2)\\) appears only in the denominator and does not cancel, so the function values grow without bound: an infinite discontinuity (1 mark). Any rational function with a cancelled \\((x - 3)\\) factor and an uncancelled \\((x + 2)\\) denominator factor works. One answer is <b>\\(f(x) = \\frac{x - 3}{(x - 3)(x + 2)}\\)</b>.",
+    {src:"CPT-C Q5"});}
+]));
+E("cpt-s-continuity-x3",2,["2.16","2.14"],2,"var",varset([
+  function(){
+    var piece="\\(f(x) = \\begin{cases} \\frac{x + 1}{x + 3}, & x < 3 \\\\ \\frac{7 - x}{2}, & 3 \\le x < 5 \\\\ kx + \\frac{41}{6}, & x \\ge 5 \\end{cases}\\)";
+    return mcq("Consider the function "+piece+". Use the definition of continuity to determine whether \\(f\\) is continuous at \\(x = 3\\). If it is not, is the discontinuity removable or non-removable?",
+      "\\(f\\) is not continuous at \\(x = 3\\); the discontinuity is non-removable (a jump)",
+      ["\\(f\\) is not continuous at \\(x = 3\\); the discontinuity is removable",
+       "\\(f\\) is continuous at \\(x = 3\\)",
+       "\\(f\\) is not continuous at \\(x = 3\\); \\(x = 3\\) is a vertical asymptote"],
+      "From the left, \\(\\lim_{x \\to 3^-} \\frac{x + 1}{x + 3} = \\frac{4}{6} = \\frac{2}{3}\\). The function value and the right-hand limit come from the second piece: \\(f(3) = \\frac{7 - 3}{2} = 2\\). Since \\(\\frac{2}{3} \\ne 2\\), the two-sided limit does not exist, so \\(f\\) is not continuous at \\(x = 3\\). Both one-sided limits are finite, so this is a jump, and a jump cannot be repaired by redefining a single value. The answer is <b>\\(f\\) is not continuous at \\(x = 3\\); the discontinuity is non-removable (a jump)</b>.",
+      {src:"CPT-S P10 (function reconstructed; see header note)"});
+  }
+]));
+E("cpt-s-continuity-k",2,["2.16","2.14"],2,"var",varset([
+  function(){
+    var piece="\\(f(x) = \\begin{cases} \\frac{x + 1}{x + 3}, & x < 3 \\\\ \\frac{7 - x}{2}, & 3 \\le x < 5 \\\\ kx + \\frac{41}{6}, & x \\ge 5 \\end{cases}\\)";
+    return mcq("Consider the function "+piece+". Use the definition of continuity to determine the value of \\(k\\) that makes \\(f\\) continuous at \\(x = 5\\), and classify any other discontinuity of \\(f\\).",
+      "\\(k = -\\frac{7}{6}\\); the only other discontinuity is \\(x = -3\\), which is non-removable (infinite)",
+      ["\\(k = \\frac{7}{6}\\); the only other discontinuity is \\(x = -3\\), which is non-removable (infinite)",
+       "No value of \\(k\\) makes \\(f\\) continuous at \\(x = 5\\); the only other discontinuity is \\(x = -3\\), which is non-removable (infinite)",
+       "\\(k = -\\frac{7}{6}\\); the only other discontinuity is \\(x = -3\\), which is removable"],
+      "At \\(x = 5\\), the left-hand limit comes from the second piece: \\(\\lim_{x \\to 5^-} \\frac{7 - x}{2} = 1\\). Continuity requires \\(f(5)\\) to equal it: \\(5k + \\frac{41}{6} = 1\\), so \\(5k = -\\frac{35}{6}\\) and \\(k = -\\frac{7}{6}\\). The only other point where a piece is undefined is \\(x = -3\\), the zero of the first piece's denominator; the limit there is infinite, so that discontinuity is non-removable (infinite). The answer is <b>\\(k = -\\frac{7}{6}\\); the only other discontinuity is \\(x = -3\\), which is non-removable (infinite)</b>.",
+      {src:"CPT-S P11 (function reconstructed; see header note)"});
+  }
+]));
+/* CPT flag for this file's placement test entries (Nov 27, 2026),
+   set the way the pkFlag is set above. */
+BANK.forEach(function(e){if(["cpt-c-limit-abs","cpt-c-limit-conjugate","cpt-c-limit-infinity","cpt-s-limit-abs","cpt-s-limit-conjugate","cpt-s-limit-infinity","cpt-c-continuity-x2","cpt-c-continuity-k","cpt-c-create-discontinuity","cpt-s-continuity-x3","cpt-s-continuity-k"].indexOf(e.id)>=0)e.cpt=true;});
