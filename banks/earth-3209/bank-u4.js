@@ -25,6 +25,226 @@
 // CRMARKS: es-u4-cr-q25=2
 // CRMARKS: es-u4-cr-q26=2
 // CRMARKS: es-u4-cr-q27=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: es-u4-91-q01=2
+// CRMARKS: es-u4-91-q02=3
+// CRMARKS: es-u4-92-q01=2
+// CRMARKS: es-u4-92-q02=2
+// CRMARKS: es-u4-92-q03=2
+// CRMARKS: es-u4-93-q01=2
+// CRMARKS: es-u4-93-q02=2
+// CRMARKS: es-u4-93-q03=2
+// CRMARKS: es-u4-93-q04=2
+// CRMARKS: es-u4-94-q01=2
+// CRMARKS: es-u4-94-q02=3
+// CRMARKS: es-u4-95-q01=2
+// CRMARKS: es-u4-95-q02=2
+// CRMARKS: es-u4-96-q01=2
+// CRMARKS: es-u4-41-q01=2
+// CRMARKS: es-u4-41-q02=2
+// CRMARKS: es-u4-41-q03=2
+// CRMARKS: es-u4-41-q04=2
+// CRMARKS: es-u4-42-q01=2
+// CRMARKS: es-u4-42-q02=2
+// CRMARKS: es-u4-42-q03=2
+// CRMARKS: es-u4-42-q04=2
+// CRMARKS: es-u4-42-q05=2
+// CRMARKS: es-u4-42-q06=2
+// CRMARKS: es-u4-42-q07=2
+// CRMARKS: es-u4-42-q08=2
+// CRMARKS: es-u4-43-q01=2
+// CRMARKS: es-u4-43-q02=2
+// CRMARKS: es-u4-43-q03=3
+// CRMARKS: es-u4-44-q01=2
+// CRMARKS: es-u4-44-q02=2
+// CRMARKS: es-u4-44-q03=2
+// CRMARKS: es-u4-44-q04=2
+// CRMARKS: es-u4-44-q05=2
+// CRMARKS: es-u4-45-q01=2
+// CRMARKS: es-u4-45-q02=2
+// CRMARKS: es-u4-45-q03=2
+// CRMARKS: es-u4-45-q04=2
+// CRMARKS: es-u4-46-q01=2
+// CRMARKS: es-u4-46-q02=2
+// CRMARKS: es-u4-47-q01=2
+// CRMARKS: es-u4-47-q02=2
+// CRMARKS: es-u4-47-q03=2
+// CRMARKS: es-u4-48-q01=2
+// CRMARKS: es-u4-48-q02=2
+// CRMARKS: es-u4-49-q01=2
+// CRMARKS: es-u4-49-q02=2
+// CRMARKS: es-u4-410-q01=2
+// CRMARKS: es-u4-410-q02=3
+// CRMARKS: es-u4-411-q01=2
+// CRMARKS: es-u4-411-q02=2
+// CRMARKS: es-u4-411-q03=2
+// CRMARKS: es-u4-411-q04=2
+// CRMARKS: es-u4-411-q05=2
+// CRMARKS: es-u4-411-q06=2
+// CRMARKS: es-u4-411-q07=2
+// CRMARKS: es-u4-411-q08=2
+// CRMARKS: es-u4-411-q09=2
+// CRMARKS: es-u4-411-q10=2
+// CRMARKS: es-u4-412-q01=2
+// CRMARKS: es-u4-412-q02=2
+// CRMARKS: es-u4-412-q03=2
+// CRMARKS: es-u4-413-q01=2
+// CRMARKS: es-u4-413-q02=2
+// CRMARKS: es-u4-413-q03=2
+// CRMARKS: es-u4-413-q04=2
+// CRMARKS: es-u4-414-q01=2
+// CRMARKS: es-u4-414-q02=2
+// CRMARKS: es-u4-415-q01=2
+// CRMARKS: es-u4-415-q02=2
+// CRMARKS: es-u4-415-q03=2
+// CRMARKS: es-u4-415-q04=2
+// CRMARKS: es-u4-415-q05=2
+// CRMARKS: es-u4-416-q01=2
+// CRMARKS: es-u4-416-q02=2
+// CRMARKS: es-u4-416-q03=2
+// CRMARKS: es-u4-417-q01=2
+// CRMARKS: es-u4-417-q02=2
+// CRMARKS: es-u4-417-q03=2
+// CRMARKS: es-u4-417-q04=2
+// CRMARKS: es-u4-417-q05=3
+// CRMARKS: es-u4-418-q01=2
+// CRMARKS: es-u4-418-q02=2
+// CRMARKS: es-u4-418-q03=2
+// CRMARKS: es-u4-418-q04=2
+// CRMARKS: es-u4-419-q01=2
+// CRMARKS: es-u4-419-q02=2
+// CRMARKS: es-u4-419-q03=2
+// CRMARKS: es-u4-420-q01=2
+// CRMARKS: es-u4-420-q02=2
+// CRMARKS: es-u4-420-q03=2
+// CRMARKS: es-u4-421-q01=2
+// CRMARKS: es-u4-421-q02=2
+// CRMARKS: es-u4-421-q03=2
+// CRMARKS: es-u4-421-q04=2
+// CRMARKS: es-u4-422-q01=2
+// CRMARKS: es-u4-422-q02=2
+// CRMARKS: es-u4-423-q01=2
+// CRMARKS: es-u4-423-q03=3
+// CRMARKS: es-u4-424-q01=3
+// CRMARKS: es-u4-424-q02=3
+// CRMARKS: es-u4-97-q01=2
+// CRMARKS: es-u4-97-q02=2
+// CRMARKS: es-u4-97-q03=2
+// CRMARKS: es-u4-415-q06=3
+// CRMARKS: es-u4-418-q05=3
+// CRMARKS: es-u4-95-q03=3
+// CRMARKS: es-u4-420-q04=4
+// CRMARKS: es-u4-42-q09=4
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: es-u4-91-q01=a
+// BIMODAL: es-u4-91-q02=b
+// BIMODAL: es-u4-92-q01=a
+// BIMODAL: es-u4-92-q02=a
+// BIMODAL: es-u4-92-q03=a
+// BIMODAL: es-u4-93-q01=a
+// BIMODAL: es-u4-93-q02=a
+// BIMODAL: es-u4-93-q03=a
+// BIMODAL: es-u4-93-q04=a
+// BIMODAL: es-u4-94-q01=a
+// BIMODAL: es-u4-94-q02=b
+// BIMODAL: es-u4-95-q01=a
+// BIMODAL: es-u4-95-q02=a
+// BIMODAL: es-u4-96-q01=a
+// BIMODAL: es-u4-41-q01=a
+// BIMODAL: es-u4-41-q02=a
+// BIMODAL: es-u4-41-q03=a
+// BIMODAL: es-u4-41-q04=a
+// BIMODAL: es-u4-42-q01=a
+// BIMODAL: es-u4-42-q02=a
+// BIMODAL: es-u4-42-q03=a
+// BIMODAL: es-u4-42-q04=a
+// BIMODAL: es-u4-42-q05=a
+// BIMODAL: es-u4-42-q06=a
+// BIMODAL: es-u4-42-q07=a
+// BIMODAL: es-u4-42-q08=a
+// BIMODAL: es-u4-43-q01=a
+// BIMODAL: es-u4-43-q02=a
+// BIMODAL: es-u4-43-q03=b
+// BIMODAL: es-u4-44-q01=a
+// BIMODAL: es-u4-44-q02=a
+// BIMODAL: es-u4-44-q03=a
+// BIMODAL: es-u4-44-q04=a
+// BIMODAL: es-u4-44-q05=a
+// BIMODAL: es-u4-45-q01=a
+// BIMODAL: es-u4-45-q02=a
+// BIMODAL: es-u4-45-q03=a
+// BIMODAL: es-u4-45-q04=a
+// BIMODAL: es-u4-46-q01=a
+// BIMODAL: es-u4-46-q02=a
+// BIMODAL: es-u4-47-q01=a
+// BIMODAL: es-u4-47-q02=a
+// BIMODAL: es-u4-47-q03=a
+// BIMODAL: es-u4-48-q01=a
+// BIMODAL: es-u4-48-q02=a
+// BIMODAL: es-u4-49-q01=a
+// BIMODAL: es-u4-49-q02=a
+// BIMODAL: es-u4-410-q01=a
+// BIMODAL: es-u4-410-q02=a
+// BIMODAL: es-u4-411-q01=a
+// BIMODAL: es-u4-411-q02=a
+// BIMODAL: es-u4-411-q03=a
+// BIMODAL: es-u4-411-q04=a
+// BIMODAL: es-u4-411-q05=a
+// BIMODAL: es-u4-411-q06=a
+// BIMODAL: es-u4-411-q07=a
+// BIMODAL: es-u4-411-q08=a
+// BIMODAL: es-u4-411-q09=a
+// BIMODAL: es-u4-411-q10=a
+// BIMODAL: es-u4-412-q01=a
+// BIMODAL: es-u4-412-q02=a
+// BIMODAL: es-u4-412-q03=a
+// BIMODAL: es-u4-413-q01=a
+// BIMODAL: es-u4-413-q02=a
+// BIMODAL: es-u4-413-q03=a
+// BIMODAL: es-u4-413-q04=a
+// BIMODAL: es-u4-414-q01=a
+// BIMODAL: es-u4-414-q02=a
+// BIMODAL: es-u4-415-q01=a
+// BIMODAL: es-u4-415-q02=a
+// BIMODAL: es-u4-415-q03=a
+// BIMODAL: es-u4-415-q04=a
+// BIMODAL: es-u4-415-q05=a
+// BIMODAL: es-u4-416-q01=a
+// BIMODAL: es-u4-416-q02=a
+// BIMODAL: es-u4-416-q03=a
+// BIMODAL: es-u4-417-q01=a
+// BIMODAL: es-u4-417-q02=a
+// BIMODAL: es-u4-417-q03=a
+// BIMODAL: es-u4-417-q04=a
+// BIMODAL: es-u4-417-q05=a
+// BIMODAL: es-u4-418-q01=a
+// BIMODAL: es-u4-418-q02=a
+// BIMODAL: es-u4-418-q03=a
+// BIMODAL: es-u4-418-q04=a
+// BIMODAL: es-u4-419-q01=a
+// BIMODAL: es-u4-419-q02=a
+// BIMODAL: es-u4-419-q03=a
+// BIMODAL: es-u4-420-q01=a
+// BIMODAL: es-u4-420-q02=a
+// BIMODAL: es-u4-420-q03=a
+// BIMODAL: es-u4-421-q01=a
+// BIMODAL: es-u4-421-q02=a
+// BIMODAL: es-u4-421-q03=a
+// BIMODAL: es-u4-421-q04=a
+// BIMODAL: es-u4-422-q01=a
+// BIMODAL: es-u4-422-q02=a
+// BIMODAL: es-u4-423-q01=a
+// BIMODAL: es-u4-423-q03=a
+// BIMODAL: es-u4-424-q01=b
+// BIMODAL: es-u4-424-q02=b
+// BIMODAL: es-u4-97-q01=a
+// BIMODAL: es-u4-97-q02=a
+// BIMODAL: es-u4-97-q03=a
+// BIMODAL: es-u4-415-q06=a
+// BIMODAL: es-u4-418-q05=a
+// BIMODAL: es-u4-95-q03=a
+// BIMODAL: es-u4-420-q04=b
+// BIMODAL: es-u4-42-q09=b
 // Earth Systems 3209, Unit 4: The Forces within Earth.
 // Sources: NL public exams June/August 2006-2009, the Dr Dean sample final and
 // sample midterm (items carried verbatim, house fixes only); Dr Dean Chapter
@@ -41,7 +261,9 @@
 // Source: Dr Dean sample final, item 79(c).
 E("es-u4-cr-q01",4,["EA12.9.1"],2,"var",varset([function(){return textq("State two pieces of evidence that were used to support the theory of continental drift.",["Any two of: the jigsaw fit of the continents; fossil correlation between continents; folded mountain ranges and shield rocks lining up when the continents are reassembled; paleoclimatic evidence such as coal deposits and glacial deposits."],"<b>Model answer:</b> Any two of the following: (1) The continents fit together like pieces of a jigsaw puzzle, such as South America and Africa. (2) Identical fossils are found on continents now separated by oceans. (3) Folded mountain ranges and ancient shield rocks line up across the Atlantic when the continents are put back together. (4) Paleoclimatic evidence: coal deposits (formed in warm, wet climates) and glacial deposits are found in places whose present climates do not match them.<br><br><b>Marking points (2 marks):</b><br>- 1 mark for each of two valid pieces of evidence.<br><br>",{});}]),["Drift was argued from fit and from matching records, not from a mechanism."]);
 // Source: August 2009 public exam, item 64(a).
-E("es-u4-cr-q02",4,["EA12.9.1"],3,"var",varset([function(){return textq("Contrast the theory of continental drift with the theory of plate tectonics.",["Continental drift was supported by the fit of the continents, matching rocks and fossils, and paleoclimate evidence, but proposed no mechanism. Plate tectonics explains the movement: convection in the asthenosphere drives the plates, supported by seafloor spreading, magnetic reversals, ocean floor age, hotspots, Wadati-Benioff zones and polar wandering."],"<b>Model answer:</b> Continental drift held that the continents moved, based on evidence such as the fit of the continents, matching rock types and fossils, and paleoclimatic evidence (coal and glacial deposits), but it offered no mechanism for the movement. Plate tectonics supplies the mechanism and much more evidence: convection currents in the asthenosphere carry the plates, and the theory is supported by seafloor spreading, magnetic reversals, the age of the ocean floor, hotspots, Wadati-Benioff zones and polar wandering.<br><br><b>Marking points (3 marks):</b><br>- 1 mark: the evidence base of continental drift (fit, rocks, fossils, paleoclimate).<br>- 1 mark: noting that drift proposed no mechanism.<br>- 1 mark: the plate tectonic mechanism and its added evidence (convection, seafloor spreading, magnetic reversals, ocean floor age, hotspots, Wadati-Benioff zones, polar wandering).<br><br>",{});}]),["Same moving continents; what did the newer theory add?"]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The drift-versus-tectonics contrast (evidence without a mechanism against a mechanism with added evidence) is the unit's standard comparison, produced as taught.
+// LEVELBASIS: es-u4-cr-q02=the taught drift-versus-tectonics comparison produced
+E("es-u4-cr-q02",4,["EA12.9.1"],2,"var",varset([function(){return textq("Contrast the theory of continental drift with the theory of plate tectonics.",["Continental drift was supported by the fit of the continents, matching rocks and fossils, and paleoclimate evidence, but proposed no mechanism. Plate tectonics explains the movement: convection in the asthenosphere drives the plates, supported by seafloor spreading, magnetic reversals, ocean floor age, hotspots, Wadati-Benioff zones and polar wandering."],"<b>Model answer:</b> Continental drift held that the continents moved, based on evidence such as the fit of the continents, matching rock types and fossils, and paleoclimatic evidence (coal and glacial deposits), but it offered no mechanism for the movement. Plate tectonics supplies the mechanism and much more evidence: convection currents in the asthenosphere carry the plates, and the theory is supported by seafloor spreading, magnetic reversals, the age of the ocean floor, hotspots, Wadati-Benioff zones and polar wandering.<br><br><b>Marking points (3 marks):</b><br>- 1 mark: the evidence base of continental drift (fit, rocks, fossils, paleoclimate).<br>- 1 mark: noting that drift proposed no mechanism.<br>- 1 mark: the plate tectonic mechanism and its added evidence (convection, seafloor spreading, magnetic reversals, ocean floor age, hotspots, Wadati-Benioff zones, polar wandering).<br><br>",{});}]),["Same moving continents; what did the newer theory add?"]);
 
 /* ----- EA12.9.3: Explain the roles of Wegener and Holmes ----- */
 // Source: August 2007 public exam, item 63(e).
@@ -57,9 +279,13 @@ E("es-u4-cr-q05",4,["EA12.4.1"],2,"var",varset([function(){return textq("The dia
 
 /* ----- EA12.4.2: Convergent plate boundaries ----- */
 // Source: August 2006 public exam, item 64(a).
-E("es-u4-cr-q06",4,["EA12.4.2"],3,"var",varset([function(){return textq("A newly discovered planet has volcanic chains, metamorphic rocks, rhyolite and granite, and extensive reverse faulting. Explain why this planet most likely has a convergent (subduction) plate boundary.",["The features point to compression and subduction: compressional forces, plate collision, subduction, trench formation, volcanic eruptions, new rock types forming, and melting of plates and sediment."],"<b>Model answer:</b> Each feature is a product of convergence. Reverse faulting requires compressional forces, which occur where plates collide. Subduction of one plate beneath the other forms trenches and melts plate material and sediment, producing volcanic chains and new igneous rocks such as rhyolite and granite. The heat and pressure of collision also produce metamorphic rocks. Together, the features indicate a convergent subduction environment.<br><br><b>Marking points (3 marks):</b><br>- 1 mark for each of three correctly explained convergent features (compressional forces, plate collision, subduction, trench formation, volcanic eruptions, new rock types, melting of plates or sediment).<br><br>",{});}]),["Work feature by feature: what force and process makes each one?"]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Each feature is matched to convergence by the link the unit teaches for it; the conclusion is the named situation the feature set is taught to indicate.
+// LEVELBASIS: es-u4-cr-q06=matching each taught feature of a subduction boundary
+E("es-u4-cr-q06",4,["EA12.4.2"],2,"var",varset([function(){return textq("A newly discovered planet has volcanic chains, metamorphic rocks, rhyolite and granite, and extensive reverse faulting. Explain why this planet most likely has a convergent (subduction) plate boundary.",["The features point to compression and subduction: compressional forces, plate collision, subduction, trench formation, volcanic eruptions, new rock types forming, and melting of plates and sediment."],"<b>Model answer:</b> Each feature is a product of convergence. Reverse faulting requires compressional forces, which occur where plates collide. Subduction of one plate beneath the other forms trenches and melts plate material and sediment, producing volcanic chains and new igneous rocks such as rhyolite and granite. The heat and pressure of collision also produce metamorphic rocks. Together, the features indicate a convergent subduction environment.<br><br><b>Marking points (3 marks):</b><br>- 1 mark for each of three correctly explained convergent features (compressional forces, plate collision, subduction, trench formation, volcanic eruptions, new rock types, melting of plates or sediment).<br><br>",{});}]),["Work feature by feature: what force and process makes each one?"]);
 // Source: August 2008 public exam, item 63(f).
-E("es-u4-cr-q07",4,["EA12.4.2"],3,"var",varset([function(){var q=textq("Use the diagram below to answer the following. (i) Describe the pattern of earthquake foci and volcanic activity across the section from west to east. (ii) Name the type of plate collision shown.",["(i) A trench lies at the west; earthquake foci deepen from shallow in the west to intermediate and deep toward the east along the descending slab; volcanoes sit on the overriding plate above where the slab reaches melting depth. (ii) An ocean-continent plate collision, with the oceanic plate subducting beneath the continental plate."],"<b>Model answer:</b> (i) At the west is an ocean trench where the oceanic plate begins to descend. Earthquake foci are shallow near the trench and become progressively deeper, intermediate then deep, toward the east, tracing the slab as it sinks. Volcanoes occur on the overriding continental plate, above the depth at which the descending slab begins to melt. (ii) This is an ocean-continent plate collision: the denser oceanic plate subducts beneath the continental plate.<br><br><b>Marking points (3 marks):</b><br>- 1 mark: the west-to-east pattern of foci (shallow, then intermediate, then deep along the slab).<br>- 1 mark: volcanoes positioned above the melting depth of the slab.<br>- 1 mark: naming the collision as ocean-continent, oceanic plate subducting.<br><br>",{});q.figure='<img src="banks/earth-3209/assets/u4-42-aug08-63f.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["Follow the slab down: the foci trace it."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The deepening-foci pattern and the collision type are the taught reading of the canonical subduction section.
+// LEVELBASIS: es-u4-cr-q07=the taught reading of the subduction cross-section figure
+E("es-u4-cr-q07",4,["EA12.4.2"],2,"var",varset([function(){var q=textq("Use the diagram below to answer the following. (i) Describe the pattern of earthquake foci and volcanic activity across the section from west to east. (ii) Name the type of plate collision shown.",["(i) A trench lies at the west; earthquake foci deepen from shallow in the west to intermediate and deep toward the east along the descending slab; volcanoes sit on the overriding plate above where the slab reaches melting depth. (ii) An ocean-continent plate collision, with the oceanic plate subducting beneath the continental plate."],"<b>Model answer:</b> (i) At the west is an ocean trench where the oceanic plate begins to descend. Earthquake foci are shallow near the trench and become progressively deeper, intermediate then deep, toward the east, tracing the slab as it sinks. Volcanoes occur on the overriding continental plate, above the depth at which the descending slab begins to melt. (ii) This is an ocean-continent plate collision: the denser oceanic plate subducts beneath the continental plate.<br><br><b>Marking points (3 marks):</b><br>- 1 mark: the west-to-east pattern of foci (shallow, then intermediate, then deep along the slab).<br>- 1 mark: volcanoes positioned above the melting depth of the slab.<br>- 1 mark: naming the collision as ocean-continent, oceanic plate subducting.<br><br>",{});q.figure='<img src="banks/earth-3209/assets/u4-42-aug08-63f.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["Follow the slab down: the foci trace it."]);
 // Source: June 2006 public exam, item 64(a).
 E("es-u4-cr-q08",4,["EA12.4.2","EA12.4.21"],2,"var",varset([function(){return textq("Describe one similarity and one difference between the rocks formed at convergent plate boundaries and the rocks formed at transform plate boundaries.",["Similarity: metamorphic rocks form at both boundary types. Difference: igneous rocks form at convergent boundaries but not at transform boundaries."],"<b>Model answer:</b> Similarity: metamorphic rocks form at both convergent and transform boundaries, because both subject rock to great pressure (and, at convergent boundaries, heat). Difference: igneous rocks form at convergent boundaries, where subduction and melting produce magma, but igneous rocks do not form at transform boundaries, where plates slide past each other without subduction or melting.<br><br><b>Marking points (2 marks):</b><br>- 1 mark: the similarity (metamorphic rocks at both).<br>- 1 mark: the difference (igneous rocks at convergent boundaries only).<br><br>",{});}]),["One rock family is shared; one needs melting."]);
 
@@ -69,7 +295,9 @@ E("es-u4-cr-q09",4,["EA12.4.3","EA12.9.3"],2,"var",varset([function(){return tex
 
 /* ----- EA12.4.5: Geology of Newfoundland and Labrador ----- */
 // Source: June 2007 public exam, item 64(b).
-E("es-u4-cr-q10",4,["EA12.4.5"],3,"var",varset([function(){return textq("Explain the origin of the three geologic zones of Newfoundland in terms of plate tectonics.",["The western zone is part of the ancient North American continent; the central zone is made of ocean-floor volcanic rocks from the Iapetus Ocean; the eastern zone is part of the ancient African continent. The zones were joined when the African plate collided with the North American plate, and part of the African plate was left behind when Pangaea broke apart."],"<b>Model answer:</b> Newfoundland's three zones record the opening and closing of the Iapetus Ocean. The western zone was part of the ancient North American plate. The central zone consists of ocean-floor volcanic rocks formed in the Iapetus Ocean. The eastern zone was part of the ancient African plate. As the plates converged, Africa collided with North America and the zones were squeezed together; when Pangaea later broke apart, a piece of the African plate remained attached, forming eastern Newfoundland.<br><br><b>Marking points (3 marks):</b><br>- 1 mark: the African plate collided with the North American plate.<br>- 1 mark: ocean-floor volcanic rocks form the central region.<br>- 1 mark: the three regions are related to plate tectonics, with part of the African plate left behind when Pangaea split.<br><br>",{});}]),["West is North America, east is Africa; what lies between?"]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The three zones and the Iapetus story are the province's canonical taught account, produced as taught.
+// LEVELBASIS: es-u4-cr-q10=the taught Newfoundland zones account produced
+E("es-u4-cr-q10",4,["EA12.4.5"],2,"var",varset([function(){return textq("Explain the origin of the three geologic zones of Newfoundland in terms of plate tectonics.",["The western zone is part of the ancient North American continent; the central zone is made of ocean-floor volcanic rocks from the Iapetus Ocean; the eastern zone is part of the ancient African continent. The zones were joined when the African plate collided with the North American plate, and part of the African plate was left behind when Pangaea broke apart."],"<b>Model answer:</b> Newfoundland's three zones record the opening and closing of the Iapetus Ocean. The western zone was part of the ancient North American plate. The central zone consists of ocean-floor volcanic rocks formed in the Iapetus Ocean. The eastern zone was part of the ancient African plate. As the plates converged, Africa collided with North America and the zones were squeezed together; when Pangaea later broke apart, a piece of the African plate remained attached, forming eastern Newfoundland.<br><br><b>Marking points (3 marks):</b><br>- 1 mark: the African plate collided with the North American plate.<br>- 1 mark: ocean-floor volcanic rocks form the central region.<br>- 1 mark: the three regions are related to plate tectonics, with part of the African plate left behind when Pangaea split.<br><br>",{});}]),["West is North America, east is Africa; what lies between?"]);
 // Source: June 2009 public exam, item 64(b).
 E("es-u4-cr-q11",4,["EA12.4.5"],2,"var",varset([function(){var q=textq("Using the map of Newfoundland below, describe the plate tectonic origin of each of the island's three geologic zones.",["Western (Humber) Zone: ancient Laurentia, the North American continent. Central (Dunnage and Gander) Zones: crust of the Iapetus Ocean, including island arc volcanoes, with metamorphism from the collision. Eastern (Avalon) Zone: ancient Gondwanaland, the African continent."],"<b>Model answer:</b> From west to east: the Western (Humber) Zone is the margin of ancient Laurentia, the North American continent. The Central (Dunnage and Gander) Zones are remnants of the Iapetus Ocean: its crust, island arc volcanoes and sediments, metamorphosed as the ocean closed. The Eastern (Avalon) Zone is a fragment of ancient Gondwanaland, the African side of the collision, left attached to North America when the Atlantic opened.<br><br><b>Marking points (3 marks):</b><br>- 1.5 marks: correctly identifying the three zones west to east.<br>- 1.5 marks: correctly giving the origin of each zone.<br><br>",{});q.figure='<img src="banks/earth-3209/assets/u4-45-jun09-64b.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["Read the island west to east: two continents and an ocean between."]);
 // Source: August 2009 public exam, item 64(b).
@@ -79,7 +307,9 @@ E("es-u4-cr-q12",4,["EA12.4.5"],2,"var",varset([function(){return textq("Explain
 // Source: June 2007 public exam, item 63(d).
 E("es-u4-cr-q13",4,["EA12.4.11"],2,"var",varset([function(){return textq("For each of a normal fault, a reverse fault and a transform fault, state the direction of the forces that produce it and the relative motion of the rock on either side.",["Normal: tensional forces pull the crust apart and the hanging wall moves down. Reverse: compressional forces push the crust together and the hanging wall moves up. Transform: shear forces slide the blocks horizontally past each other."],"<b>Model answer:</b> Normal fault: tensional forces pull the blocks apart, and the hanging wall moves down relative to the footwall. Reverse fault: compressional forces push the blocks together, and the hanging wall moves up relative to the footwall. Transform fault: shear forces act horizontally, and the blocks slide sideways past each other with no vertical motion.<br><br><b>Marking points (3 marks):</b><br>- 0.5 marks per fault for the correct force direction (1.5 total).<br>- 0.5 marks per fault for the correct relative motion (1.5 total).<br><br>",{});}]),["Three faults: pull apart, push together, slide past."]);
 // Source: August 2007 public exam, item 63(g).
-E("es-u4-cr-q14",4,["EA12.4.11"],3,"var",varset([function(){return textq("Reverse faults and thrust faults both form at convergent plate boundaries. Describe each fault type and explain how they differ.",["Both are compressional faults in which the hanging wall moves up. A reverse fault has a steep fault plane; a thrust fault is a reverse fault with a low-angle (nearly horizontal) fault plane."],"<b>Model answer:</b> At a convergent boundary, compressional forces squeeze the crust until it fractures. In both reverse and thrust faults the hanging wall is pushed up over the footwall. They differ in the angle of the fault plane: a reverse fault has a steep angle, while a thrust fault is a low-angle reverse fault, with a nearly horizontal plane along which the hanging wall is pushed a long distance over the footwall.<br><br><b>Marking points (4 marks):</b><br>- 2 marks: the reverse fault (compression fractures the plate; hanging wall moves up; steep angle).<br>- 2 marks: the thrust fault (compression fractures the plate; hanging wall moves up; low angle).<br><br>",{});}]),["Same motion, different angle."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Both fault types are defined in the unit and differ in the one taught feature, the angle of the fault plane.
+// LEVELBASIS: es-u4-cr-q14=the taught fault definitions contrasted on fault-plane angle
+E("es-u4-cr-q14",4,["EA12.4.11"],2,"var",varset([function(){return textq("Reverse faults and thrust faults both form at convergent plate boundaries. Describe each fault type and explain how they differ.",["Both are compressional faults in which the hanging wall moves up. A reverse fault has a steep fault plane; a thrust fault is a reverse fault with a low-angle (nearly horizontal) fault plane."],"<b>Model answer:</b> At a convergent boundary, compressional forces squeeze the crust until it fractures. In both reverse and thrust faults the hanging wall is pushed up over the footwall. They differ in the angle of the fault plane: a reverse fault has a steep angle, while a thrust fault is a low-angle reverse fault, with a nearly horizontal plane along which the hanging wall is pushed a long distance over the footwall.<br><br><b>Marking points (4 marks):</b><br>- 2 marks: the reverse fault (compression fractures the plate; hanging wall moves up; steep angle).<br>- 2 marks: the thrust fault (compression fractures the plate; hanging wall moves up; low angle).<br><br>",{});}]),["Same motion, different angle."]);
 
 // Source: Dr Dean sample final, item 79(a).
 E("es-u4-cr-q15",4,["EA12.4.11"],2,"var",varset([function(){return textq("The diagram in the sample final showed a low-angle fault with arrows indicating compression, the hanging wall pushed up and over the footwall. Name this type of fault and describe the boundary conditions under which it forms.",["A thrust fault: a low-angle reverse fault in which the hanging wall moves up relative to the footwall. Thrust faults form at convergent plate boundaries under compressional forces."],"<b>Model answer:</b> The fault is a thrust fault, a reverse fault with a low angle of dip. The hanging wall has been pushed up and over the footwall along the nearly horizontal fault plane. Thrust faults form at convergent plate boundaries, where compressional forces squeeze the crust.<br><br><b>Marking points (2 marks):</b><br>- 1 mark: describing the thrust fault (low-angle reverse fault; hanging wall up, footwall down; compression arrows).<br>- 1 mark: thrust faults occur at convergent boundaries under compressional forces.<br><br>",{});}]),["Low angle plus hanging wall up is the signature."]);
@@ -90,13 +320,19 @@ E("es-u4-cr-q16",4,["EA12.4.14"],2,"var",varset([function(){var q=textq("The map
 
 /* ----- EA12.4.15: Seismic waves ----- */
 // Source: June 2006 public exam, item 63(i).
-E("es-u4-cr-q17",4,["EA12.4.15"],3,"var",varset([function(){var q=textq("The diagram below shows seismic waves from an earthquake reaching stations A, B, C, D and E around Earth. Explain which waves arrive at each station and why.",["A and B receive both P and S waves through the solid crust and mantle. C is in the shadow zone: S waves are stopped and P waves refracted by the liquid outer core. D and E receive only P waves, which pass through the outer core and the solid inner core."],"<b>Model answer:</b> Stations A and B receive both P waves and S waves, because their paths pass only through the solid crust and mantle. Station C lies in the shadow zone: S waves are terminated because they cannot travel through the liquid outer core, and P waves are refracted (bent) by the outer core away from this region. Stations D and E receive only P waves, which can travel through the liquid outer core and the solid inner core.<br><br><b>Marking points (3 marks):</b><br>- 1 mark: A and B receive P and S (paths through solid crust and mantle only).<br>- 1 mark: C is in the shadow zone (S terminated, P refracted by the liquid outer core).<br>- 1 mark: only P waves reach D and E, through the outer and inner core.<br><br>",{});q.figure='<img src="banks/earth-3209/assets/u4-415-jun06-63i.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["Track each path: does it cross the liquid outer core?"]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Each station is settled by the taught propagation rules (S waves stopped by the liquid outer core, P waves refracted and transmitted) applied to its path.
+// LEVELBASIS: es-u4-cr-q17=the taught P and S propagation rules applied station by station
+E("es-u4-cr-q17",4,["EA12.4.15"],2,"var",varset([function(){var q=textq("The diagram below shows seismic waves from an earthquake reaching stations A, B, C, D and E around Earth. Explain which waves arrive at each station and why.",["A and B receive both P and S waves through the solid crust and mantle. C is in the shadow zone: S waves are stopped and P waves refracted by the liquid outer core. D and E receive only P waves, which pass through the outer core and the solid inner core."],"<b>Model answer:</b> Stations A and B receive both P waves and S waves, because their paths pass only through the solid crust and mantle. Station C lies in the shadow zone: S waves are terminated because they cannot travel through the liquid outer core, and P waves are refracted (bent) by the outer core away from this region. Stations D and E receive only P waves, which can travel through the liquid outer core and the solid inner core.<br><br><b>Marking points (3 marks):</b><br>- 1 mark: A and B receive P and S (paths through solid crust and mantle only).<br>- 1 mark: C is in the shadow zone (S terminated, P refracted by the liquid outer core).<br>- 1 mark: only P waves reach D and E, through the outer and inner core.<br><br>",{});q.figure='<img src="banks/earth-3209/assets/u4-415-jun06-63i.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["Track each path: does it cross the liquid outer core?"]);
 
 /* ----- EA12.4.18: Locating an epicentre ----- */
 // Source: June 2007 public exam, item 63(f).
-E("es-u4-cr-q18",4,["EA12.4.18"],3,"var",varset([function(){var q=textq("Use the seismogram and the travel-time graph below. (i) At what time did the P waves arrive at the station? (ii) What is the time difference between the P and S wave arrivals? (iii) How far is the station from the epicentre? (iv) A second station is 3500 km from the epicentre and its P waves arrived at 10:05. At approximately what time did its S waves arrive?",["(i) P waves arrived 2 minutes after the earthquake. (ii) The difference is 4 minutes (6 - 2). (iii) About 2250 to 2750 km. (iv) About 10:11."],"<b>Model answer:</b> (i) On the seismogram, the first disturbance (P waves) arrives at 2 minutes. (ii) The S waves arrive at 6 minutes, so the arrival time difference is 6 - 2 = 4 minutes. (iii) On the travel-time graph, a 4-minute difference between the P and S curves corresponds to a distance of about 2250 to 2750 km. (iv) At 3500 km the S-P difference is about 6 minutes, so with P arriving at 10:05 the S waves arrive at about 10:11.<br><br><b>Marking points (4 marks):</b><br>- 1 mark: P arrival at 2 minutes, read from the seismogram.<br>- 1 mark: the arrival difference of 4 minutes.<br>- 1 mark: the distance, 2250 to 2750 km, from the travel-time graph.<br>- 1 mark: S arrival at about 10:11 for the 3500 km station.<br><br>",{});q.figure='<img src="banks/earth-3209/assets/u4-418-jun07-63f.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["Read arrivals off the seismogram, then convert the gap with the graph."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Reading arrivals and converting the gap on the travel-time graph is the unit's standard epicentre procedure; part (iv) reruns it for a second station.
+// LEVELBASIS: es-u4-cr-q18=the taught seismogram and travel-time graph procedure
+E("es-u4-cr-q18",4,["EA12.4.18"],2,"var",varset([function(){var q=textq("Use the seismogram and the travel-time graph below. (i) At what time did the P waves arrive at the station? (ii) What is the time difference between the P and S wave arrivals? (iii) How far is the station from the epicentre? (iv) A second station is 3500 km from the epicentre and its P waves arrived at 10:05. At approximately what time did its S waves arrive?",["(i) P waves arrived 2 minutes after the earthquake. (ii) The difference is 4 minutes (6 - 2). (iii) About 2250 to 2750 km. (iv) About 10:11."],"<b>Model answer:</b> (i) On the seismogram, the first disturbance (P waves) arrives at 2 minutes. (ii) The S waves arrive at 6 minutes, so the arrival time difference is 6 - 2 = 4 minutes. (iii) On the travel-time graph, a 4-minute difference between the P and S curves corresponds to a distance of about 2250 to 2750 km. (iv) At 3500 km the S-P difference is about 6 minutes, so with P arriving at 10:05 the S waves arrive at about 10:11.<br><br><b>Marking points (4 marks):</b><br>- 1 mark: P arrival at 2 minutes, read from the seismogram.<br>- 1 mark: the arrival difference of 4 minutes.<br>- 1 mark: the distance, 2250 to 2750 km, from the travel-time graph.<br>- 1 mark: S arrival at about 10:11 for the 3500 km station.<br><br>",{});q.figure='<img src="banks/earth-3209/assets/u4-418-jun07-63f.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["Read arrivals off the seismogram, then convert the gap with the graph."]);
 // Source: June 2008 public exam, item 63(g).
-E("es-u4-cr-q19",4,["EA12.4.18"],3,"var",varset([function(){var q=textq("Use the travel-time graph below. (i) What is the time difference between the P and S wave arrivals at a station 3000 km from the epicentre? (ii) Why does this difference exist? (iii) At a station 750 km away, the P waves arrived at 8:42:00 a.m. At what time did the S waves arrive?",["(i) 4.5 minutes. (ii) P waves travel faster than S waves. (iii) 8:43:30 a.m."],"<b>Model answer:</b> (i) At 3000 km, the travel-time graph gives an S-P arrival difference of 4.5 minutes. (ii) The difference exists because P waves travel faster than S waves through the same material, so the gap between them grows with distance. (iii) At 750 km the difference is 1.5 minutes, so the S waves arrived at 8:42:00 + 1:30 = 8:43:30 a.m.<br><br><b>Marking points (4 marks):</b><br>- 1 mark: the 4.5-minute difference at 3000 km.<br>- 1 mark: P waves travel faster than S waves.<br>- 2 marks: the S arrival time of 8:43:30 a.m. for the 750 km station.<br><br>",{});q.figure='<img src="banks/earth-3209/assets/u4-418-jun08-63g.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["The graph turns an arrival gap into a distance."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The travel-time graph procedure in its standard form, with the one taught reason for the gap.
+// LEVELBASIS: es-u4-cr-q19=the taught travel-time graph procedure
+E("es-u4-cr-q19",4,["EA12.4.18"],2,"var",varset([function(){var q=textq("Use the travel-time graph below. (i) What is the time difference between the P and S wave arrivals at a station 3000 km from the epicentre? (ii) Why does this difference exist? (iii) At a station 750 km away, the P waves arrived at 8:42:00 a.m. At what time did the S waves arrive?",["(i) 4.5 minutes. (ii) P waves travel faster than S waves. (iii) 8:43:30 a.m."],"<b>Model answer:</b> (i) At 3000 km, the travel-time graph gives an S-P arrival difference of 4.5 minutes. (ii) The difference exists because P waves travel faster than S waves through the same material, so the gap between them grows with distance. (iii) At 750 km the difference is 1.5 minutes, so the S waves arrived at 8:42:00 + 1:30 = 8:43:30 a.m.<br><br><b>Marking points (4 marks):</b><br>- 1 mark: the 4.5-minute difference at 3000 km.<br>- 1 mark: P waves travel faster than S waves.<br>- 2 marks: the S arrival time of 8:43:30 a.m. for the 750 km station.<br><br>",{});q.figure='<img src="banks/earth-3209/assets/u4-418-jun08-63g.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["The graph turns an arrival gap into a distance."]);
 // Source: August 2006 public exam, item 63(f).
 E("es-u4-cr-q20",4,["EA12.4.18"],2,"var",varset([function(){var q=textq("Station B recorded S waves arriving 11.5 minutes after an earthquake, and the station is 3500 km from the epicentre. Use the travel-time graph below to determine the P wave arrival time and the time difference between the P and S arrivals at Station B.",["P waves arrived at 6.25 minutes; the time difference is 11.5 - 6.25 = 5.25 minutes."],"<b>Model answer:</b> At a distance of 3500 km, the travel-time graph gives a P wave travel time of 6.25 minutes, so the P waves arrived 6.25 minutes after the earthquake. The S waves arrived at 11.5 minutes, so the time difference between the arrivals is 11.5 - 6.25 = 5.25 minutes.<br><br><b>Marking points (2 marks):</b><br>- 1 mark: the P arrival time of 6.25 minutes from the graph.<br>- 1 mark: the arrival difference of 5.25 minutes.<br><br>",{});q.figure='<img src="banks/earth-3209/assets/u4-418-aug06-63f.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["Distance first, then read the P curve at that distance."]);
 
@@ -108,7 +344,9 @@ E("es-u4-cr-q21",4,["EA12.4.19"],2,"var",varset([function(){return textq("A volc
 // Source: June 2007 public exam, item 63(e).
 E("es-u4-cr-q22",4,["EA12.4.23"],2,"var",varset([function(){return textq("Explain how hot spots provide evidence that supports the theory of plate tectonics.",["A stationary hotspot produces a chain of volcanic islands as the plate moves over it; the chain shows the direction of plate motion, and island age increases with distance from the hotspot."],"<b>Model answer:</b> A hotspot is a stationary plume of magma rising from the mantle. As a plate moves over it, the hotspot punches through to form a volcano; the plate carries the older volcano away and a new one forms over the hotspot, producing a chain of volcanic islands. The chain records the direction of plate motion, and the islands get older with distance from the active hotspot, exactly as plate tectonics predicts.<br><br><b>Marking points (2 marks):</b><br>- 0.5 marks: a chain of volcanic islands forms.<br>- 0.5 marks: the chain shows the direction of plate motion.<br>- 0.5 marks: the hotspot is stationary while the plate moves over it.<br>- 0.5 marks: island age increases with distance from the hotspot.<br><br>",{});}]),["A fixed plume plus a moving plate leaves a dated trail."]);
 // Source: June 2009 public exam, item 63(d).
-E("es-u4-cr-q23",4,["EA12.4.23"],3,"var",varset([function(){return textq("A volcano is discovered in the middle of the Australian-Indian Plate, far from any plate boundary. Explain how this volcano most likely formed and describe its shape and lava.",["A shield volcano formed over a stationary hotspot: molten rock upwelling from the mantle melts through the plate, and its low-viscosity basaltic lava flows easily, building a broad volcano with gentle slopes."],"<b>Model answer:</b> Away from any boundary, the volcano most likely formed over a hotspot. A stationary plume of molten rock rising from the mantle melts and burns through the plate above it. The magma is basaltic, with low viscosity, so the lava flows long distances before solidifying. The result is a shield volcano: very broad, with gentle slopes built from many fluid lava flows.<br><br><b>Marking points (3 marks):</b><br>- 1 mark: identifying a shield volcano formed at a hotspot.<br>- 1 mark: the stationary upwelling melting or burning through the plate.<br>- 1 mark: low-viscosity basaltic lava producing the broad, low shape.<br><br>",{});}]),["Mid-plate volcanism points to a hotspot, not a boundary."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Mid-plate position points to a hotspot and a hotspot to a basaltic shield volcano: the unit's taught inference chain.
+// LEVELBASIS: es-u4-cr-q23=the taught hotspot inference chain: mid-plate, hotspot, shield
+E("es-u4-cr-q23",4,["EA12.4.23"],2,"var",varset([function(){return textq("A volcano is discovered in the middle of the Australian-Indian Plate, far from any plate boundary. Explain how this volcano most likely formed and describe its shape and lava.",["A shield volcano formed over a stationary hotspot: molten rock upwelling from the mantle melts through the plate, and its low-viscosity basaltic lava flows easily, building a broad volcano with gentle slopes."],"<b>Model answer:</b> Away from any boundary, the volcano most likely formed over a hotspot. A stationary plume of molten rock rising from the mantle melts and burns through the plate above it. The magma is basaltic, with low viscosity, so the lava flows long distances before solidifying. The result is a shield volcano: very broad, with gentle slopes built from many fluid lava flows.<br><br><b>Marking points (3 marks):</b><br>- 1 mark: identifying a shield volcano formed at a hotspot.<br>- 1 mark: the stationary upwelling melting or burning through the plate.<br>- 1 mark: low-viscosity basaltic lava producing the broad, low shape.<br><br>",{});}]),["Mid-plate volcanism points to a hotspot, not a boundary."]);
 
 /* ----- EA12.4.25: Volcanic interactions with the spheres ----- */
 // Source: June 2006 public exam, item 64(b).
@@ -201,7 +439,9 @@ E("es-u4-49-q02",4,["EA12.4.9"],2,"var",varset([function(){return mcq("A cold ro
 
 /* ----- EA12.4.10: Faulting ----- */
 E("es-u4-410-q01",4,["EA12.4.10"],1,"var",varset([function(){return mcq("What is faulting?","the breaking of rock along a fracture, with movement of the rock on either side",["the bending of rock layers into arches and troughs without breaking","the slow flowing of rock in the solid state under heat and pressure","the elastic stretching of rock that recovers when stress is removed"],"Faulting occurs when stress exceeds the rock's strength and it fractures, and the blocks on either side of the fracture (the fault) move relative to each other. Bending without breaking is folding.",{});}]),["A fault needs a break and movement."]);
-E("es-u4-410-q02",4,["EA12.4.10"],3,"var",varset([function(){return mcq("Continual compression is applied to rock in two places: rapidly, at shallow depth, and slowly, deep in the crust. What is the most likely result in each place?","Faulting at shallow depth; folding deep in the crust.",["Folding at shallow depth; faulting deep in the crust.","Faulting in both places, because compression always breaks rock.","Folding in both places, because compression always bends rock."],"Shallow rock is cold and brittle, so rapid compression breaks it: faulting. Deep rock is hot and under confining pressure, so slow compression bends it: folding. Depth, temperature and rate decide which response compression produces.",{});}]),["Same force, different depth and rate."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Shallow and rapid breaks, deep and slow bends: the taught brittle-versus-ductile account decides both halves.
+// LEVELBASIS: es-u4-410-q02=the taught brittle-versus-ductile response account
+E("es-u4-410-q02",4,["EA12.4.10"],2,"var",varset([function(){return mcq("Continual compression is applied to rock in two places: rapidly, at shallow depth, and slowly, deep in the crust. What is the most likely result in each place?","Faulting at shallow depth; folding deep in the crust.",["Folding at shallow depth; faulting deep in the crust.","Faulting in both places, because compression always breaks rock.","Folding in both places, because compression always bends rock."],"Shallow rock is cold and brittle, so rapid compression breaks it: faulting. Deep rock is hot and under confining pressure, so slow compression bends it: folding. Depth, temperature and rate decide which response compression produces.",{});}]),["Same force, different depth and rate."]);
 
 /* ----- EA12.4.11: Faulting ----- */
 E("es-u4-411-q01",4,["EA12.4.11"],1,"var",varset([function(){return mcq("What is a low angle (less than 45 degrees) compressional fault called?","thrust",["graben","horst","normal"],"A thrust fault is a low-angle reverse fault: compression pushes the hanging wall up and over the footwall along a gently dipping plane. A graben is a dropped fault block and a horst a raised one; both are tensional features, and a normal fault dips steeply.",{});}]),["Low angle plus compression is the definition."]);
@@ -247,7 +487,9 @@ E("es-u4-417-q01",4,["EA12.4.17"],2,"var",varset([function(){return mcq("How muc
 E("es-u4-417-q02",4,["EA12.4.17"],2,"var",varset([function(){return mcq("An earthquake in Japan registered 7.5 on the Richter scale and another earthquake in Mexico measured 6.5. Which earthquake showed the greatest amplitude, and by how much?","Japan by 10 times",["Japan by 30 times","Mexico by 10 times","Mexico by 30 times"],"The larger magnitude has the greater amplitude. One step on the Richter scale (7.5 - 6.5) means 10 times the amplitude. (Energy would increase by about 30 times, but the question asks about amplitude.)",{});}]),["Amplitude and energy use different multipliers."]);
 E("es-u4-417-q03",4,["EA12.4.17"],2,"var",varset([function(){return mcq("How does the energy released by an earthquake of magnitude 7 compare to the energy released by an earthquake of magnitude 4?","27,000 times more energy",["30 times more energy","90 times more energy","900 times more energy"],"Each magnitude step multiplies energy released by about 30. Three steps (7 - 4 = 3) multiply it by 30 x 30 x 30 = 27,000.",{});}]),["Energy grows by about 30 per step; count the steps."]);
 E("es-u4-417-q04",4,["EA12.4.17"],2,"var",varset([function(){return mcq("How would the energy released by an earthquake of magnitude 6.5 be compared to the energy released by an earthquake of magnitude 3.5?","27,000 times more energy",["30 times more energy","90 times more energy","900 times more energy"],"The difference is 3 magnitude steps, and each step multiplies energy by about 30: 30 x 30 x 30 = 27,000 times more energy.",{});}]),["Same rule: about 30 per step, three steps."]);
-E("es-u4-417-q05",4,["EA12.4.17"],3,"var",varset([function(){return mcq("An earthquake released 27,000 times more energy than an earthquake of magnitude 3.5. What was the magnitude of the larger earthquake?","6.5",["4.5","5.5","7.5"],"Energy multiplies by about 30 per magnitude step. 27,000 = 30 x 30 x 30, which is three steps above 3.5, giving 3.5 + 3 = 6.5.",{});}]),["Work backwards: how many factors of 30 make 27,000?"]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Each option is checkable by the forward rule (about 30 times the energy per magnitude step); 27,000 is three forward steps from 3.5.
+// LEVELBASIS: es-u4-417-q05=the taught energy-per-magnitude rule, checked forward from each option
+E("es-u4-417-q05",4,["EA12.4.17"],2,"var",varset([function(){return mcq("An earthquake released 27,000 times more energy than an earthquake of magnitude 3.5. What was the magnitude of the larger earthquake?","6.5",["4.5","5.5","7.5"],"Energy multiplies by about 30 per magnitude step. 27,000 = 30 x 30 x 30, which is three steps above 3.5, giving 3.5 + 3 = 6.5.",{});}]),["Work backwards: how many factors of 30 make 27,000?"]);
 
 /* ----- EA12.4.18: Locating an epicentre ----- */
 E("es-u4-418-q01",4,["EA12.4.18"],2,"var",varset([function(){var q=mcq("If the difference in arrival times between P- and S-waves on the graph below is 2.5 minutes, what is the distance from the epicentre of the earthquake to the seismograph station?","1500 km",["600 km","100 km","2500 km"],"On the travel-time graph, find where the gap between the S curve and the P curve equals 2.5 minutes; that gap occurs at a distance of about 1500 km.",{});q.figure='<img src="banks/earth-3209/assets/u4-418-jun06-43.png" alt="Travel-time graph for P and S waves" style="max-width:100%;height:auto">';return q;}]),["Match the arrival gap to the gap between the curves."]);
@@ -278,7 +520,9 @@ E("es-u4-422-q02",4,["EA12.4.22"],1,"var",varset([function(){return mcq("Which d
 /* ----- EA12.4.23: Hotspots ----- */
 E("es-u4-423-q01",4,["EA12.4.23"],2,"var",varset([function(){return mcq("A series of older, extinct volcanoes extends north from a large active volcano in the center of a tectonic plate. Which most likely formed all these volcanoes?","hot spot",["deep-ocean trench","mid-ocean ridge","plate boundary"],"The volcanoes sit in the middle of a plate, away from any boundary. A stationary hot spot under the moving plate built each volcano in turn, leaving a chain that ages away from the active end.",{});}]),["Mid-plate and arranged in an aging line."]);
 E("es-u4-423-q02",4,["EA12.4.23"],1,"var",varset([function(){return mcq("Which is an example of hotspot volcanism?","Hawaiian Islands",["Aleutian Trench","Himalayan Mountains","San Andreas Fault"],"The Hawaiian Islands were built by a hot spot under the Pacific plate. The Aleutians are a subduction island arc, the Himalayas a continent-continent collision, and the San Andreas a transform fault.",{});}]),["One of these is mid-plate."]);
-E("es-u4-423-q03",4,["EA12.4.23"],3,"var",varset([function(){var q=mcq("The cross-section below shows the direction of movement of an oceanic plate over a mantle hotspot. The age of volcano C is shown. What are the most likely ages of volcanoes B and D?","Volcano B: 5 million years old; Volcano D: 12 million years old",["Volcano B: 2 million years old; Volcano D: 6 million years old","Volcano B: 9 million years old; Volcano D: 9 million years old","Volcano B: 10 million years old; Volcano D: 4 million years old"],"Volcanoes age with distance from the hot spot, in the direction the plate has carried them. B lies a short distance past C, so it is slightly older; D lies much farther along the track, so it is the oldest.",{});q.figure='<img src="banks/earth-3209/assets/u4-423-jun07-39.png" alt="Cross-section of volcanoes A to D over a mantle hotspot" style="max-width:100%;height:auto">';return q;}]),["Age increases with distance from the plume."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Age increases with distance from the hotspot along the track: the one taught relationship, read off the figure.
+// LEVELBASIS: es-u4-423-q03=the taught hotspot-track relationship: age grows with distance
+E("es-u4-423-q03",4,["EA12.4.23"],2,"var",varset([function(){var q=mcq("The cross-section below shows the direction of movement of an oceanic plate over a mantle hotspot. The age of volcano C is shown. What are the most likely ages of volcanoes B and D?","Volcano B: 5 million years old; Volcano D: 12 million years old",["Volcano B: 2 million years old; Volcano D: 6 million years old","Volcano B: 9 million years old; Volcano D: 9 million years old","Volcano B: 10 million years old; Volcano D: 4 million years old"],"Volcanoes age with distance from the hot spot, in the direction the plate has carried them. B lies a short distance past C, so it is slightly older; D lies much farther along the track, so it is the oldest.",{});q.figure='<img src="banks/earth-3209/assets/u4-423-jun07-39.png" alt="Cross-section of volcanoes A to D over a mantle hotspot" style="max-width:100%;height:auto">';return q;}]),["Age increases with distance from the plume."]);
 
 /* ----- EA12.4.24: Lava plateaus ----- */
 E("es-u4-424-q01",4,["EA12.4.24"],1,"var",varset([function(){return mcq("How does a lava plateau form?","Huge volumes of fluid lava pour from long fissures and spread over the landscape in successive flows.",["A single central volcano erupts for millions of years, stacking lava into a high plateau.","Ash from explosive eruptions settles evenly over a region and hardens into flat layers.","A block of crust is uplifted between faults and then levelled flat by erosion."],"A lava plateau is built by fissure eruptions: cracks that reach deep toward the mantle release enormous volumes of runny basalt, which floods the surface flow after flow until a thick, flat plateau stands where valleys once were. It does not come from a crater or a single cone.",{});}]),["Fissures, not craters, flood whole landscapes."]);
@@ -298,16 +542,26 @@ E("es-u4-97-q03",4,["EA12.9.7"],1,"var",varset([function(){return mcq("A mining 
    two variables to a novel scenario. No existing item was retagged. ===== */
 
 /* ----- EA12.4.15: Describe properties of the different seismic waves ----- */
-E("es-u4-415-q06",4,["EA12.4.15"],3,"var",varset([function(){return mcq("Through Earth's crust, P-waves travel at about 6 km/s and S-waves at about 3.6 km/s. An earthquake occurs 360 km from a seismograph station. How much later than the P-waves do the S-waves arrive at the station?","40 seconds",["60 seconds","100 seconds","160 seconds"],"The P-waves cover the 360 km at 6 km/s, taking 360 / 6 = 60 seconds. The S-waves cover the same 360 km at 3.6 km/s, taking 360 / 3.6 = 100 seconds. The S-waves therefore arrive 100 - 60 = 40 seconds after the P-waves. The gap grows with distance, which is what makes it useful for locating an epicentre.",{});}]),["Find each wave's travel time separately, then compare the two times."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Two divisions and a subtraction; the distractors are the two travel times themselves.
+// LEVELBASIS: es-u4-415-q06=the taught arrival-time computation: two travel times differenced
+E("es-u4-415-q06",4,["EA12.4.15"],2,"var",varset([function(){return mcq("Through Earth's crust, P-waves travel at about 6 km/s and S-waves at about 3.6 km/s. An earthquake occurs 360 km from a seismograph station. How much later than the P-waves do the S-waves arrive at the station?","40 seconds",["60 seconds","100 seconds","160 seconds"],"The P-waves cover the 360 km at 6 km/s, taking 360 / 6 = 60 seconds. The S-waves cover the same 360 km at 3.6 km/s, taking 360 / 3.6 = 100 seconds. The S-waves therefore arrive 100 - 60 = 40 seconds after the P-waves. The gap grows with distance, which is what makes it useful for locating an epicentre.",{});}]),["Find each wave's travel time separately, then compare the two times."]);
 
 /* ----- EA12.4.18: Describe how seismographs and resulting seismograms are used ----- */
-E("es-u4-418-q05",4,["EA12.4.18"],3,"var",varset([function(){return mcq("One earthquake was recorded at three seismograph stations. Station A recorded the P-waves at 10:02 and the S-waves at 10:06. Station B recorded the P-waves at 10:04 and the S-waves at 10:11. Station C recorded the P-waves at 10:01 and the S-waves at 10:03. Which statement about the stations' distances from the epicentre is correct?","Station C is the closest to the epicentre and Station B is the farthest.",["Station B is the closest to the epicentre and Station C is the farthest.","Station A is the closest to the epicentre and Station C is the farthest.","All three stations are about the same distance from the epicentre."],"Distance is read from the gap between the P and S arrivals at each station. The gaps are 4 minutes at Station A (10:06 minus 10:02), 7 minutes at Station B (10:11 minus 10:04) and 2 minutes at Station C (10:03 minus 10:01). S-waves fall further behind P-waves the longer both have travelled, so the smallest gap marks the shortest journey: Station C is closest, and Station B, with the largest gap, is farthest.",{});}]),["Work out the P-to-S gap at each station first; rank the gaps, not the clock times."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Compute each station's gap and rank them: the taught gap-distance relationship applied three times.
+// LEVELBASIS: es-u4-418-q05=the taught gap-distance relationship applied to three stations
+E("es-u4-418-q05",4,["EA12.4.18"],2,"var",varset([function(){return mcq("One earthquake was recorded at three seismograph stations. Station A recorded the P-waves at 10:02 and the S-waves at 10:06. Station B recorded the P-waves at 10:04 and the S-waves at 10:11. Station C recorded the P-waves at 10:01 and the S-waves at 10:03. Which statement about the stations' distances from the epicentre is correct?","Station C is the closest to the epicentre and Station B is the farthest.",["Station B is the closest to the epicentre and Station C is the farthest.","Station A is the closest to the epicentre and Station C is the farthest.","All three stations are about the same distance from the epicentre."],"Distance is read from the gap between the P and S arrivals at each station. The gaps are 4 minutes at Station A (10:06 minus 10:02), 7 minutes at Station B (10:11 minus 10:04) and 2 minutes at Station C (10:03 minus 10:01). S-waves fall further behind P-waves the longer both have travelled, so the smallest gap marks the shortest journey: Station C is closest, and Station B, with the largest gap, is farthest.",{});}]),["Work out the P-to-S gap at each station first; rank the gaps, not the clock times."]);
 
 /* ----- EA12.9.5: Analyse examples of Canadian contributions to science ----- */
-E("es-u4-95-q03",4,["EA12.9.5"],3,"var",varset([function(){return mcq("Wilson's hot spot idea lets the ages of a volcanic island chain record plate motion. One island in a chain lies 300 km from the presently active volcano and has been dated at 6 million years old. At what average rate has the plate been moving over the hot spot?","5 cm per year",["50 cm per year","0.5 cm per year","180 cm per year"],"The island has been carried 300 km in 6 million years, so the plate averages 300 / 6 = 50 km per million years. Converting units: 50 km is 5,000,000 cm and one million years is 1,000,000 years, so the rate is 5,000,000 / 1,000,000 = 5 cm per year, a typical plate speed and the kind of estimate a hot spot track makes possible.",{});}]),["Divide distance by age first, then convert km per million years into cm per year."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Distance over age, then a unit conversion: the section's standard rate computation, with the distractors as its conversion errors.
+// LEVELBASIS: es-u4-95-q03=the taught plate-rate computation with unit conversion
+E("es-u4-95-q03",4,["EA12.9.5"],2,"var",varset([function(){return mcq("Wilson's hot spot idea lets the ages of a volcanic island chain record plate motion. One island in a chain lies 300 km from the presently active volcano and has been dated at 6 million years old. At what average rate has the plate been moving over the hot spot?","5 cm per year",["50 cm per year","0.5 cm per year","180 cm per year"],"The island has been carried 300 km in 6 million years, so the plate averages 300 / 6 = 50 km per million years. Converting units: 50 km is 5,000,000 cm and one million years is 1,000,000 years, so the rate is 5,000,000 / 1,000,000 = 5 cm per year, a typical plate speed and the kind of estimate a hot spot track makes possible.",{});}]),["Divide distance by age first, then convert km per million years into cm per year."]);
 
 /* ----- EA12.4.19 / EA12.4.20: Volcano types, eruption factors, and eruption type by boundary ----- */
-E("es-u4-420-q04",4,["EA12.4.19","EA12.4.20"],3,"var",varset([function(){return mcq("Two volcanoes are fed by different magmas. Volcano A is fed by magma with about 50% silica and about 1% dissolved gas. Volcano B is fed by magma with about 70% silica and about 5% dissolved gas. Which pairing of eruption style and volcano type is correct?","A: quiet, free-flowing lava flows that build a broad shield volcano; B: violent, explosive eruptions that build a steep ash and cinder cone",["A: violent, explosive eruptions that build a steep ash and cinder cone; B: quiet, free-flowing lava flows that build a broad shield volcano","A: quiet, free-flowing lava flows that build a broad shield volcano; B: alternating lava flows and explosive eruptions that build a composite cone","A: alternating lava flows and explosive eruptions that build a composite cone; B: violent, explosive eruptions that build a steep ash and cinder cone"],"Silica content sets the magma's viscosity, and dissolved gas supplies the explosive pressure. Volcano A's magma is the lowest in both silica and gas, so it is runny and releases its gas easily: it erupts in quiet, free-flowing flows that spread out into a broad shield volcano. Volcano B's magma is the highest in both silica and gas, so it is stiff and traps its gas until it bursts free: it erupts violently and explosively, piling fragments into a steep ash and cinder cone.",{});}]),["Rank each magma for silica and for gas, then match the lowest and the highest against the volcano table."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Both magmas are the end members of the taught silica-and-gas table; matching the extremes to the table's rows settles both volcanoes.
+// LEVELBASIS: es-u4-420-q04=matching the taught silica-and-gas table at its two extremes
+E("es-u4-420-q04",4,["EA12.4.19","EA12.4.20"],2,"var",varset([function(){return mcq("Two volcanoes are fed by different magmas. Volcano A is fed by magma with about 50% silica and about 1% dissolved gas. Volcano B is fed by magma with about 70% silica and about 5% dissolved gas. Which pairing of eruption style and volcano type is correct?","A: quiet, free-flowing lava flows that build a broad shield volcano; B: violent, explosive eruptions that build a steep ash and cinder cone",["A: violent, explosive eruptions that build a steep ash and cinder cone; B: quiet, free-flowing lava flows that build a broad shield volcano","A: quiet, free-flowing lava flows that build a broad shield volcano; B: alternating lava flows and explosive eruptions that build a composite cone","A: alternating lava flows and explosive eruptions that build a composite cone; B: violent, explosive eruptions that build a steep ash and cinder cone"],"Silica content sets the magma's viscosity, and dissolved gas supplies the explosive pressure. Volcano A's magma is the lowest in both silica and gas, so it is runny and releases its gas easily: it erupts in quiet, free-flowing flows that spread out into a broad shield volcano. Volcano B's magma is the highest in both silica and gas, so it is stiff and traps its gas until it bursts free: it erupts violently and explosively, piling fragments into a steep ash and cinder cone.",{});}]),["Rank each magma for silica and for gas, then match the lowest and the highest against the volcano table."]);
 
 /* ----- EA12.4.2: Describe and give examples of the different types of convergent plate boundaries ----- */
-E("es-u4-42-q09",4,["EA12.4.2"],3,"var",varset([function(){return mcq("Along one plate boundary, earthquakes occur at shallow depths beneath an offshore trench, at intermediate depths beneath the coast, and at depths of several hundred kilometres far inland. Taken together, the earthquake foci define a single zone that dips inland at about 45 degrees. What does this pattern indicate?","Oceanic lithosphere is subducting beneath the overriding plate, and the earthquakes trace the descending slab.",["A transform fault is slipping sideways along the boundary, and the earthquakes deepen where the fault bends downward.","A mantle plume is rising beneath the continent, and the earthquakes trace the plume's path toward the surface.","Two continental plates are colliding head-on, and the earthquakes mark a fault zone that cuts vertically through the crust."],"Earthquake foci that deepen steadily along a dipping zone are the signature of a subducting slab: the cold oceanic lithosphere sinks into the mantle at about 45 degrees and keeps generating earthquakes as it descends, shallow near the trench and several hundred kilometres deep far inland. Transform faults produce shallow foci only, and a continental collision deforms the crust without sending a slab to such depths.",{});}]),["Ask what moving body could carry earthquake sources to several hundred kilometres deep along a sloping path."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Foci deepening inland along a dipping zone are the unit's named signature of a subducting slab; recognizing the signature is the taught interpretation of this pattern.
+// LEVELBASIS: es-u4-42-q09=recognition of the taught Wadati-Benioff signature
+E("es-u4-42-q09",4,["EA12.4.2"],2,"var",varset([function(){return mcq("Along one plate boundary, earthquakes occur at shallow depths beneath an offshore trench, at intermediate depths beneath the coast, and at depths of several hundred kilometres far inland. Taken together, the earthquake foci define a single zone that dips inland at about 45 degrees. What does this pattern indicate?","Oceanic lithosphere is subducting beneath the overriding plate, and the earthquakes trace the descending slab.",["A transform fault is slipping sideways along the boundary, and the earthquakes deepen where the fault bends downward.","A mantle plume is rising beneath the continent, and the earthquakes trace the plume's path toward the surface.","Two continental plates are colliding head-on, and the earthquakes mark a fault zone that cuts vertically through the crust."],"Earthquake foci that deepen steadily along a dipping zone are the signature of a subducting slab: the cold oceanic lithosphere sinks into the mantle at about 45 degrees and keeps generating earthquakes as it descends, shallow near the trench and several hundred kilometres deep far inland. Transform faults produce shallow foci only, and a continental collision deforms the crust without sending a slab to such depths.",{});}]),["Ask what moving body could carry earthquake sources to several hundred kilometres deep along a sloping path."]);

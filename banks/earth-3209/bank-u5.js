@@ -14,6 +14,140 @@
 // CRMARKS: es-u5-cr-q14=2
 // CRMARKS: es-u5-cr-q15=2
 // CRMARKS: es-u5-cr-q16=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: es-u5-51-q01=2
+// CRMARKS: es-u5-51-q02=2
+// CRMARKS: es-u5-51-q03=2
+// CRMARKS: es-u5-51-q04=2
+// CRMARKS: es-u5-51-q05=2
+// CRMARKS: es-u5-51-q06=2
+// CRMARKS: es-u5-51-q07=2
+// CRMARKS: es-u5-51-q08=2
+// CRMARKS: es-u5-51-q09=2
+// CRMARKS: es-u5-51-q10=2
+// CRMARKS: es-u5-51-q11=2
+// CRMARKS: es-u5-51-q12=2
+// CRMARKS: es-u5-51-q13=2
+// CRMARKS: es-u5-51-q14=2
+// CRMARKS: es-u5-51-q15=2
+// CRMARKS: es-u5-51-q16=2
+// CRMARKS: es-u5-51-q17=2
+// CRMARKS: es-u5-51-q18=2
+// CRMARKS: es-u5-51-q19=2
+// CRMARKS: es-u5-52-q02=2
+// CRMARKS: es-u5-52-q03=2
+// CRMARKS: es-u5-52-q04=2
+// CRMARKS: es-u5-101-q01=2
+// CRMARKS: es-u5-101-q02=2
+// CRMARKS: es-u5-101-q03=2
+// CRMARKS: es-u5-53-q01=2
+// CRMARKS: es-u5-53-q02=2
+// CRMARKS: es-u5-53-q03=2
+// CRMARKS: es-u5-53-q04=2
+// CRMARKS: es-u5-53-q05=2
+// CRMARKS: es-u5-54-q01=2
+// CRMARKS: es-u5-54-q02=2
+// CRMARKS: es-u5-54-q03=2
+// CRMARKS: es-u5-54-q04=2
+// CRMARKS: es-u5-55-q01=2
+// CRMARKS: es-u5-55-q02=2
+// CRMARKS: es-u5-55-q03=2
+// CRMARKS: es-u5-57-q01=2
+// CRMARKS: es-u5-57-q02=2
+// CRMARKS: es-u5-58-q01=2
+// CRMARKS: es-u5-58-q02=2
+// CRMARKS: es-u5-58-q03=2
+// CRMARKS: es-u5-59-q01=2
+// CRMARKS: es-u5-59-q02=2
+// CRMARKS: es-u5-59-q03=2
+// CRMARKS: es-u5-59-q04=2
+// CRMARKS: es-u5-59-q05=2
+// CRMARKS: es-u5-59-q06=2
+// CRMARKS: es-u5-510-q01=2
+// CRMARKS: es-u5-510-q02=2
+// CRMARKS: es-u5-510-q03=3
+// CRMARKS: es-u5-510-q04=2
+// CRMARKS: es-u5-510-q05=2
+// CRMARKS: es-u5-511-q01=2
+// CRMARKS: es-u5-511-q02=4
+// CRMARKS: es-u5-512-q01=2
+// CRMARKS: es-u5-512-q02=2
+// CRMARKS: es-u5-512-q03=3
+// CRMARKS: es-u5-512-q04=2
+// CRMARKS: es-u5-513-q01=2
+// CRMARKS: es-u5-513-q02=2
+// CRMARKS: es-u5-513-q03=2
+// CRMARKS: es-u5-513-q04=2
+// CRMARKS: es-u5-514-q02=2
+// CRMARKS: es-u5-514-q03=2
+// CRMARKS: es-u5-514-q04=4
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: es-u5-51-q01=a
+// BIMODAL: es-u5-51-q02=a
+// BIMODAL: es-u5-51-q03=a
+// BIMODAL: es-u5-51-q04=a
+// BIMODAL: es-u5-51-q05=a
+// BIMODAL: es-u5-51-q06=a
+// BIMODAL: es-u5-51-q07=a
+// BIMODAL: es-u5-51-q08=a
+// BIMODAL: es-u5-51-q09=a
+// BIMODAL: es-u5-51-q10=a
+// BIMODAL: es-u5-51-q11=a
+// BIMODAL: es-u5-51-q12=a
+// BIMODAL: es-u5-51-q13=a
+// BIMODAL: es-u5-51-q14=a
+// BIMODAL: es-u5-51-q15=a
+// BIMODAL: es-u5-51-q16=a
+// BIMODAL: es-u5-51-q17=a
+// BIMODAL: es-u5-51-q18=a
+// BIMODAL: es-u5-51-q19=a
+// BIMODAL: es-u5-52-q02=a
+// BIMODAL: es-u5-52-q03=a
+// BIMODAL: es-u5-52-q04=a
+// BIMODAL: es-u5-101-q01=a
+// BIMODAL: es-u5-101-q02=a
+// BIMODAL: es-u5-101-q03=a
+// BIMODAL: es-u5-53-q01=a
+// BIMODAL: es-u5-53-q02=a
+// BIMODAL: es-u5-53-q03=a
+// BIMODAL: es-u5-53-q04=a
+// BIMODAL: es-u5-53-q05=a
+// BIMODAL: es-u5-54-q01=a
+// BIMODAL: es-u5-54-q02=a
+// BIMODAL: es-u5-54-q03=a
+// BIMODAL: es-u5-54-q04=a
+// BIMODAL: es-u5-55-q01=a
+// BIMODAL: es-u5-55-q02=a
+// BIMODAL: es-u5-55-q03=a
+// BIMODAL: es-u5-57-q01=a
+// BIMODAL: es-u5-57-q02=a
+// BIMODAL: es-u5-58-q01=a
+// BIMODAL: es-u5-58-q02=a
+// BIMODAL: es-u5-58-q03=a
+// BIMODAL: es-u5-59-q01=a
+// BIMODAL: es-u5-59-q02=a
+// BIMODAL: es-u5-59-q03=a
+// BIMODAL: es-u5-59-q04=a
+// BIMODAL: es-u5-59-q05=a
+// BIMODAL: es-u5-59-q06=a
+// BIMODAL: es-u5-510-q01=a
+// BIMODAL: es-u5-510-q02=a
+// BIMODAL: es-u5-510-q03=a
+// BIMODAL: es-u5-510-q04=a
+// BIMODAL: es-u5-510-q05=a
+// BIMODAL: es-u5-511-q01=a
+// BIMODAL: es-u5-511-q02=b
+// BIMODAL: es-u5-512-q01=a
+// BIMODAL: es-u5-512-q02=a
+// BIMODAL: es-u5-512-q03=b
+// BIMODAL: es-u5-512-q04=a
+// BIMODAL: es-u5-513-q01=a
+// BIMODAL: es-u5-513-q02=a
+// BIMODAL: es-u5-513-q03=a
+// BIMODAL: es-u5-513-q04=a
+// BIMODAL: es-u5-514-q02=a
+// BIMODAL: es-u5-514-q03=a
+// BIMODAL: es-u5-514-q04=b
 // Earth Systems 3209, Unit 5: Earth Resources: Real Life Applications.
 // Sources: NL public exams June/August 2006-2009 and the Dr Dean sample final
 // (items carried verbatim, house fixes only, keys re-verified against the
@@ -98,7 +232,9 @@ E("es-u5-52-q03",5,["EA12.5.2"],2,"var",varset([function(){return mcq("An ore bo
 E("es-u5-52-q04",5,["EA12.5.2"],2,"var",varset([function(){return mcq("During exploration, a company drills a series of narrow holes and examines the cylinders of rock brought up from each hole. What is the main purpose of examining these drill cores?","to observe the rock layers and judge the quality of the ore below the surface",["to measure the magnetic field produced by the buried rock layers","to refine the petroleum contained in the rock into usable fractions","to remove the ore from the deposit a small amount at a time"],"Drill cores give geologists a direct sample of the rock below the surface: the layers can be identified and logged, and the amount of ore mineral in the core shows whether the deposit is worth developing.",{});}]),["The cores are a sample of what lies underground."]);
 
 // Source: Authored for this bank from the curriculum guide's elaboration of EA12.5.2.
-E("es-u5-52-q05",5,["EA12.5.2"],3,"var",varset([function(){return mcq("Seismic records and drill cores from an offshore site show a permeable sandstone layer folded into an arch and sealed above by impermeable shale. Which conclusion is best supported by this evidence?","The structure could trap petroleum and is a promising target for an exploration well",["No petroleum exploration is worthwhile because the reservoir rock is folded","The sandstone is an ore body that should be extracted by open pit mining","The site is ready for petroleum refining to begin immediately"],"A folded, permeable reservoir layer sealed by impermeable cap rock is the geometry of a petroleum trap: petroleum migrating through the sandstone would collect at the crest of the arch and be held there by the shale. The evidence justifies drilling an exploration well to test it.",{});}]),["Put the exploration evidence together: reservoir, seal and structure."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. A permeable reservoir folded into an arch under an impermeable seal is the taught geometry of a petroleum trap; the other options fail on their face.
+// LEVELBASIS: es-u5-52-q05=recognition of the taught petroleum-trap geometry
+E("es-u5-52-q05",5,["EA12.5.2"],2,"var",varset([function(){return mcq("Seismic records and drill cores from an offshore site show a permeable sandstone layer folded into an arch and sealed above by impermeable shale. Which conclusion is best supported by this evidence?","The structure could trap petroleum and is a promising target for an exploration well",["No petroleum exploration is worthwhile because the reservoir rock is folded","The sandstone is an ore body that should be extracted by open pit mining","The site is ready for petroleum refining to begin immediately"],"A folded, permeable reservoir layer sealed by impermeable cap rock is the geometry of a petroleum trap: petroleum migrating through the sandstone would collect at the crest of the arch and be held there by the shale. The evidence justifies drilling an exploration well to test it.",{});}]),["Put the exploration evidence together: reservoir, seal and structure."]);
 
 // EA12.10.1 Analyse and describe examples where technologies were developed based on scientific understanding
 // Source: Authored for this bank from the curriculum guide's elaboration of EA12.10.1, Core Lab #7: Seismic Reflection Imaging.
@@ -192,7 +328,9 @@ E("es-u5-510-q01",5,["EA12.5.10"],2,"var",varset([function(){var q=mcq("The diag
 E("es-u5-510-q02",5,["EA12.5.10"],1,"var",varset([function(){return mcq("Which type of trap generally forms in a simple fold?","anticline",["fault","salt dome","stratigraphic"],"A simple fold that arches upward is an anticline, and petroleum migrating through the reservoir layer collects at the crest of the arch, held down by the cap rock.",{});}]),["The fold arches upward."]);
 
 // Source: Sample final exam, item 73.
-E("es-u5-510-q03",5,["EA12.5.10"],3,"var",varset([function(){var q=mcq("Which type of force and trap are represented in the diagram below?","tensional: fault",["compressional: salt dome","compressional: stratigraphic","tensional: anticline"],"In the diagram the layers are cut by a fault and the block on the right has dropped down relative to the block on the left, which is the offset of a normal fault. Normal faults are produced by tensional forces pulling the crust apart, so the trap shown is a fault trap formed by tension.",{});q.figure="<img src=\"banks/earth-3209/assets/u5-510-final-73.png\" alt=\"Cross-section of three tilted parallel rock layers cut by a diagonal fault. The layers on the right side of the fault sit lower than the matching layers on the left, so each layer is offset downward to the right.\">";return q;}]),["Work out the fault type from which side moved down."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Read the dropped block in the figure as a normal fault, then tension and fault trap: the taught figure reading.
+// LEVELBASIS: es-u5-510-q03=the taught fault-trap figure reading
+E("es-u5-510-q03",5,["EA12.5.10"],2,"var",varset([function(){var q=mcq("Which type of force and trap are represented in the diagram below?","tensional: fault",["compressional: salt dome","compressional: stratigraphic","tensional: anticline"],"In the diagram the layers are cut by a fault and the block on the right has dropped down relative to the block on the left, which is the offset of a normal fault. Normal faults are produced by tensional forces pulling the crust apart, so the trap shown is a fault trap formed by tension.",{});q.figure="<img src=\"banks/earth-3209/assets/u5-510-final-73.png\" alt=\"Cross-section of three tilted parallel rock layers cut by a diagonal fault. The layers on the right side of the fault sit lower than the matching layers on the left, so each layer is offset downward to the right.\">";return q;}]),["Work out the fault type from which side moved down."]);
 
 // Source: Authored for this bank from the curriculum guide's elaboration of EA12.5.10.
 E("es-u5-510-q04",5,["EA12.5.10"],1,"var",varset([function(){return mcq("Which type of petroleum trap forms when a buried salt mass flows upward and arches the rock layers above it?","salt dome trap",["anticline trap","fault trap","stratigraphic trap"],"A rising mass of salt pushes up and deforms the layers above it, creating a salt dome trap: petroleum collects in the arched reservoir rock around and above the salt, sealed by impermeable layers.",{});}]),["The trap is named for the material that rises."]);
@@ -205,7 +343,9 @@ E("es-u5-510-q05",5,["EA12.5.10"],2,"var",varset([function(){return mcq("A porou
 E("es-u5-511-q01",5,["EA12.5.11"],1,"var",varset([function(){return mcq("In a petroleum reservoir, gas, oil and water are arranged from top to bottom in which order?","gas, oil, water",["gas, water, oil","oil, gas, water","water, oil, gas"],"The fluids separate by density inside the reservoir: water is denser than oil, and oil is denser than gas, so gas collects at the top, oil in the middle, and water at the bottom.",{});}]),["The least dense fluid rises to the top."]);
 
 // Source: Authored for this bank from the curriculum guide's elaboration of EA12.5.11.
-E("es-u5-511-q02",5,["EA12.5.11"],3,"var",varset([function(){return mcq("A well drilled down through a petroleum trap passes through gas first, then oil, and finally water as the hole deepens. Which statement best explains this sequence?","The fluids separate by density inside the reservoir: gas is the least dense and collects at the top, while water is the most dense and settles at the bottom",["Pressure increases with depth and compresses the deepest fluid in the reservoir into water","The fluids were deposited in that order as the reservoir rock formed grain by grain","The oil dissolved the gas above it and pushed the water down by chemical reaction"],"Water is denser than oil and oil is denser than gas, so the three fluids sort themselves by density inside the reservoir rock. A drill working downward therefore encounters the least dense fluid, gas, first, and the most dense, water, last.",{});}]),["Compare the densities of the three fluids."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The gas, oil, water order down a well is the one taught principle of density sorting in a reservoir.
+// LEVELBASIS: es-u5-511-q02=the taught density-sorting principle for reservoir fluids
+E("es-u5-511-q02",5,["EA12.5.11"],2,"var",varset([function(){return mcq("A well drilled down through a petroleum trap passes through gas first, then oil, and finally water as the hole deepens. Which statement best explains this sequence?","The fluids separate by density inside the reservoir: gas is the least dense and collects at the top, while water is the most dense and settles at the bottom",["Pressure increases with depth and compresses the deepest fluid in the reservoir into water","The fluids were deposited in that order as the reservoir rock formed grain by grain","The oil dissolved the gas above it and pushed the water down by chemical reaction"],"Water is denser than oil and oil is denser than gas, so the three fluids sort themselves by density inside the reservoir rock. A drill working downward therefore encounters the least dense fluid, gas, first, and the most dense, water, last.",{});}]),["Compare the densities of the three fluids."]);
 
 // EA12.5.12 Explain how the extraction of the immobile hydrocarbons coal and tar sands, differ from the extraction of oil and natural gas
 // Source: Authored for this bank from the curriculum guide's elaboration of EA12.5.12.
@@ -243,7 +383,9 @@ E("es-u5-514-q02",5,["EA12.5.14"],1,"var",varset([function(){return mcq("Which i
 E("es-u5-514-q03",5,["EA12.5.14"],2,"var",varset([function(){return mcq("Judging whether an Earth resource is being developed in a sustainable manner requires considering","economic, environmental, and social and cultural factors together",["economic factors only, since profit decides whether a project proceeds","environmental factors only, since other concerns lie outside Earth science","political factors only, since governments approve all resource projects"],"Sustainability in resource development includes sustainable economics, effects on the environment, and the political, social and cultural aspects of a project. The decisions made today about a non-renewable resource will impact the future, so all of these factors have to be weighed together.",{});}]),["Sustainability is broader than any single factor."]);
 
 // Source: Authored for this bank from the curriculum guide's elaboration of EA12.5.14.
-E("es-u5-514-q04",5,["EA12.5.14"],3,"var",varset([function(){return mcq("A company develops the Voisey’s Bay nickel deposit and ships concentrate to the Long Harbour processing facility. Which approach best reflects developing the resource in a sustainable manner?","Weighing the jobs and revenue the project creates against its environmental effects and its impacts on local communities, so that decisions made today do not compromise the future",["Delaying all development until the resource can be extracted at no financial cost","Maximizing the rate of extraction so the deposit is used up while prices are highest","Proceeding only if the project can operate with no environmental effects of any kind"],"Because the resource is non-renewable, the decisions made today will impact the future. Sustainable development weighs the economics of the project, its environmental effects, and its social and cultural impacts on communities together, rather than maximizing short-term extraction or demanding an impossible zero-impact operation.",{});}]),["Balance the economics, the environment and the people affected."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The key restates the taught definition of sustainable development; the distractors are its impossible extremes and eliminate themselves.
+// LEVELBASIS: es-u5-514-q04=recognition of the taught sustainable-development definition
+E("es-u5-514-q04",5,["EA12.5.14"],2,"var",varset([function(){return mcq("A company develops the Voisey’s Bay nickel deposit and ships concentrate to the Long Harbour processing facility. Which approach best reflects developing the resource in a sustainable manner?","Weighing the jobs and revenue the project creates against its environmental effects and its impacts on local communities, so that decisions made today do not compromise the future",["Delaying all development until the resource can be extracted at no financial cost","Maximizing the rate of extraction so the deposit is used up while prices are highest","Proceeding only if the project can operate with no environmental effects of any kind"],"Because the resource is non-renewable, the decisions made today will impact the future. Sustainable development weighs the economics of the project, its environmental effects, and its social and cultural impacts on communities together, rather than maximizing short-term extraction or demanding an impossible zero-impact operation.",{});}]),["Balance the economics, the environment and the people affected."]);
 
 // Constructed response (marking schemes from the official grading standards
 // and answer keys; diagram-sketch items are banked as describe tasks, the
@@ -258,7 +400,9 @@ E("es-u5-cr-q02",5,["EA12.5.1"],2,"var",varset([function(){return textq("Before 
 E("es-u5-cr-q03",5,["EA12.5.1"],2,"var",varset([function(){return textq("Describe one type of mineral deposit that may be associated with a large igneous intrusion.",["magmatic deposits form as minerals crystallize from the cooling magma","hydrothermal deposits form as hot mineral-laden water precipitates minerals in cracks"],"<b>Model answer:</b> Either type earns full marks. Magmatic: as the large intrusion cools and crystallizes, valuable minerals crystallize from the magma itself and are concentrated in the intrusion, either as massive bodies or disseminated through the rock. Hydrothermal: water heated by the intrusion becomes laden with dissolved minerals, moves through cracks in the surrounding rock, and precipitates the minerals in veins as it cools.<br><br><b>Marking points (2 marks):</b> 2 marks for one type correctly described: formation during magma crystallization for a magmatic deposit, or precipitation from hot, mineral-laden water for a hydrothermal deposit.",{});}]),["The intrusion can concentrate minerals inside itself, or in the rock around it."]);
 
 // Source: June 2009 public exam, item 63(h), 3 marks; marking points from the official grading standards.
-E("es-u5-cr-q04",5,["EA12.5.1"],3,"var",varset([function(){var q=textq("Indicate the type of mineral deposit which could form at location A and explain the process.",["the deposit type is hydrothermal, a vein deposit","fluids fractured the overlying rock, dissolved elements while warm, and precipitated them in the fractures as they cooled"],"<b>Model answer:</b> A hydrothermal (vein) deposit forms at location A. As the magma intruded, its pressure and heat fractured the overlying sedimentary rock layers. Warm water moving through those fractures dissolved elements from the rock, and as the water cooled the elements precipitated into the fractures, concentrating minerals in veins above the intrusion.<br><br><b>Marking points (3 marks):</b> 1 mark for identifying a hydrothermal (vein) deposit; 1 mark for the fractures in the overlying sedimentary layers caused by the intrusion; 1 mark for warm water dissolving elements and cold water precipitating them into the fractures to form the deposit.",{});q.figure="<img src=\"banks/earth-3209/assets/u5-51-jun09-63h.png\" alt=\"Cross-section of a speckled magma body, labelled Magma, intruding layered sedimentary rocks. Dark fractures run through the sedimentary layers above the intrusion, and the letter A in a circle marks one of the fractures near the top of the magma body.\">";return q;}]),["Location A sits in cracked rock directly above the heat source."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The deposit type is read from the figure's setting and its formation is the section's standard hydrothermal account.
+// LEVELBASIS: es-u5-cr-q04=the taught hydrothermal deposit account tied to the figure
+E("es-u5-cr-q04",5,["EA12.5.1"],2,"var",varset([function(){var q=textq("Indicate the type of mineral deposit which could form at location A and explain the process.",["the deposit type is hydrothermal, a vein deposit","fluids fractured the overlying rock, dissolved elements while warm, and precipitated them in the fractures as they cooled"],"<b>Model answer:</b> A hydrothermal (vein) deposit forms at location A. As the magma intruded, its pressure and heat fractured the overlying sedimentary rock layers. Warm water moving through those fractures dissolved elements from the rock, and as the water cooled the elements precipitated into the fractures, concentrating minerals in veins above the intrusion.<br><br><b>Marking points (3 marks):</b> 1 mark for identifying a hydrothermal (vein) deposit; 1 mark for the fractures in the overlying sedimentary layers caused by the intrusion; 1 mark for warm water dissolving elements and cold water precipitating them into the fractures to form the deposit.",{});q.figure="<img src=\"banks/earth-3209/assets/u5-51-jun09-63h.png\" alt=\"Cross-section of a speckled magma body, labelled Magma, intruding layered sedimentary rocks. Dark fractures run through the sedimentary layers above the intrusion, and the letter A in a circle marks one of the fractures near the top of the magma body.\">";return q;}]),["Location A sits in cracked rock directly above the heat source."]);
 
 // Source: Sample final exam, item 80(b), 3 marks; marking points from the official answer key.
 E("es-u5-cr-q05",5,["EA12.5.1"],2,"var",varset([function(){var q=textq("Which letter represents a location in the river where a placer deposit would most likely form? Explain two reasons to support your choice.",["location C, on the inside of a bend where the water moves slowest","placer minerals are dense, so they settle out where the current loses energy"],"<b>Model answer:</b> Location C. The water in a meandering river moves slowest on the inside of a bend, which is where C sits. Placer minerals such as gold are very dense and need fast-moving water to be transported, so where the current slows and loses energy they settle out and accumulate, forming a placer deposit.<br><br><b>Marking points (3 marks):</b> 1 mark for identifying location C; 1 mark for connecting C to the slow-moving water on the inside of a meander bend; 1 mark for connecting the high density of placer minerals to their settling where the current's energy drops.",{});q.figure="<img src=\"banks/earth-3209/assets/u5-51-final-80b.png\" alt=\"Plan view of a meandering river drawn as a winding band with arrows showing the flow direction. Four locations are marked with letters: A at the lower left, B at the lower right, C at the upper left on the inside of a bend, and D near the top of the diagram.\">";return q;}]),["Heavy minerals drop out where the water slows down."]);
@@ -270,10 +414,14 @@ E("es-u5-cr-q06",5,["EA12.5.5","EA12.5.6"],2,"var",varset([function(){return tex
 E("es-u5-cr-q07",5,["EA12.5.9"],2,"var",varset([function(){return textq("Using an example, explain how a rock can be very porous, yet impermeable.",["the rock's pore spaces are not interconnected, so fluid cannot flow through it","examples: shale, vesicular basalt, or pumice"],"<b>Model answer:</b> A rock can hold many pore spaces, giving it high porosity, but if those pores are not interconnected the fluid stored in them cannot move from pore to pore, so the rock is impermeable. Shale is an example: its tiny pores hold water but do not connect, so water cannot flow through it. Vesicular basalt and pumice, whose gas-bubble pores are sealed off from one another, are also accepted examples.<br><br><b>Marking points (2 marks):</b> 1 mark for explaining that the pore spaces are not interconnected; 1 mark for a valid example (shale, vesicular basalt, or pumice).",{});}]),["Porosity counts the spaces; permeability asks whether they connect."]);
 
 // Source: August 2009 public exam, item 63(j), 4 marks; marking points from the official grading standards.
-E("es-u5-cr-q08",5,["EA12.5.9"],3,"var",varset([function(){return textq("Explain the conditions needed to form an oil trap, including the roles of the source rock, reservoir rock and cap rock, and the structure that must be present.",["a source rock rich in hydrocarbons, covered by a porous and permeable reservoir rock","an impermeable cap rock above, and a trap structure to hold the petroleum"],"<b>Model answer:</b> First, a source rock rich in hydrocarbons (from buried organic matter) must be covered by a reservoir rock that is porous and permeable, such as sandstone, and the reservoir must in turn be buried by an impermeable cap rock such as shale. Given heat, pressure and time, the hydrocarbons mature in the source rock and are squeezed into the reservoir rock, where they migrate upward by buoyancy. Finally, a trap structure, such as an anticline, fault, salt dome or stratigraphic trap, must be present so the cap rock holds the petroleum in place instead of letting it disperse.<br><br><b>Marking points (4 marks):</b> 1 mark for a hydrocarbon-rich source rock covered by a porous, permeable reservoir rock; 1 mark for the reservoir buried by an impermeable cap rock; 1 mark for heat, pressure and time maturing the hydrocarbons, which migrate upward by buoyancy into the reservoir; 1 mark for a trap structure being present to hold the petroleum. (The source item asked for a labelled diagram; it is banked here as an explanation so every scheme point stays assessable.)",{});}]),["Build the system in order: source, reservoir, seal, structure."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Source rock, reservoir rock, cap rock and structure in order is the section's standard system account, produced as taught.
+// LEVELBASIS: es-u5-cr-q08=the taught oil-trap system account produced
+E("es-u5-cr-q08",5,["EA12.5.9"],2,"var",varset([function(){return textq("Explain the conditions needed to form an oil trap, including the roles of the source rock, reservoir rock and cap rock, and the structure that must be present.",["a source rock rich in hydrocarbons, covered by a porous and permeable reservoir rock","an impermeable cap rock above, and a trap structure to hold the petroleum"],"<b>Model answer:</b> First, a source rock rich in hydrocarbons (from buried organic matter) must be covered by a reservoir rock that is porous and permeable, such as sandstone, and the reservoir must in turn be buried by an impermeable cap rock such as shale. Given heat, pressure and time, the hydrocarbons mature in the source rock and are squeezed into the reservoir rock, where they migrate upward by buoyancy. Finally, a trap structure, such as an anticline, fault, salt dome or stratigraphic trap, must be present so the cap rock holds the petroleum in place instead of letting it disperse.<br><br><b>Marking points (4 marks):</b> 1 mark for a hydrocarbon-rich source rock covered by a porous, permeable reservoir rock; 1 mark for the reservoir buried by an impermeable cap rock; 1 mark for heat, pressure and time maturing the hydrocarbons, which migrate upward by buoyancy into the reservoir; 1 mark for a trap structure being present to hold the petroleum. (The source item asked for a labelled diagram; it is banked here as an explanation so every scheme point stays assessable.)",{});}]),["Build the system in order: source, reservoir, seal, structure."]);
 
 // Source: Sample final exam, item 80(a), 2 marks; marking points from the official answer key.
-E("es-u5-cr-q09",5,["EA12.5.9"],3,"var",varset([function(){return textq("A petroleum company drilled an exploration well and encountered the sedimentary rocks of shale, conglomerate and shale with increasing depth. Only water was encountered in the conglomerate. Explain two reasons why the exploration well was unsuccessful.",["there may have been no kerogen in the source rock to mature into petroleum","there may have been no trap structure, so any petroleum dispersed instead of accumulating"],"<b>Model answer:</b> Any two of the following. The source rock may have contained no organic matter (kerogen) to mature into petroleum in the first place. There may have been no actual trap structure, so any petroleum that formed dispersed rather than accumulating in the conglomerate. The cap rock may have been fractured, letting the petroleum leak away. Or the well may have missed the top of the trap and entered the conglomerate where water, the densest fluid, sits below any petroleum.<br><br><b>Marking points (2 marks):</b> 1 mark for each valid reason, any two of: no organic matter (kerogen) in the source rock; no trap structure, so the petroleum dispersed; leakage through a fractured cap rock; the well missed the top of the trap and hit the water below the petroleum.",{});}]),["The well found a reservoir rock but no petroleum: what could be missing?"]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Any two of the taught failure modes earn the marks; no single analysis is forced by the stem's facts.
+// LEVELBASIS: es-u5-cr-q09=any two of the taught reasons an exploration well fails
+E("es-u5-cr-q09",5,["EA12.5.9"],2,"var",varset([function(){return textq("A petroleum company drilled an exploration well and encountered the sedimentary rocks of shale, conglomerate and shale with increasing depth. Only water was encountered in the conglomerate. Explain two reasons why the exploration well was unsuccessful.",["there may have been no kerogen in the source rock to mature into petroleum","there may have been no trap structure, so any petroleum dispersed instead of accumulating"],"<b>Model answer:</b> Any two of the following. The source rock may have contained no organic matter (kerogen) to mature into petroleum in the first place. There may have been no actual trap structure, so any petroleum that formed dispersed rather than accumulating in the conglomerate. The cap rock may have been fractured, letting the petroleum leak away. Or the well may have missed the top of the trap and entered the conglomerate where water, the densest fluid, sits below any petroleum.<br><br><b>Marking points (2 marks):</b> 1 mark for each valid reason, any two of: no organic matter (kerogen) in the source rock; no trap structure, so the petroleum dispersed; leakage through a fractured cap rock; the well missed the top of the trap and hit the water below the petroleum.",{});}]),["The well found a reservoir rock but no petroleum: what could be missing?"]);
 
 // Source: June 2007 public exam, item 63(h), 2 marks; marking points from the official grading standards.
 E("es-u5-cr-q10",5,["EA12.5.10"],2,"var",varset([function(){return textq("A large oil reservoir was discovered in a deformed sedimentary basin located in a shallow ocean. Describe how the oil is trapped, including the sequence of fluids within the reservoir rock, and indicate the best location for drilling a well.",["an impermeable cap rock seals a porous reservoir rock in the deformed basin","gas lies above oil above water, and the best drilling location is the crest of the trap"],"<b>Model answer:</b> In the deformed (folded) basin, a porous and permeable reservoir rock is sealed above by an impermeable cap rock, so petroleum migrating into the reservoir cannot escape. Within the reservoir the fluids settle by density: natural gas at the top, oil below it, and water at the bottom. The best location for drilling a well is at the top of the trap, through the cap rock into the crest where the oil and gas have collected.<br><br><b>Marking points (2 marks):</b> one half mark each for the cap rock, the reservoir rock, the water-oil-gas sequence within the reservoir, and the best drilling location at the top of the trap. (The source item asked for a labelled diagram; it is banked here as a description so every scheme point stays assessable.)",{});}]),["Name the seal, the reservoir, the fluid order and the drill site."]);
@@ -288,7 +436,9 @@ E("es-u5-cr-q12",5,["EA12.5.10"],2,"var",varset([function(){return textq("Descri
 E("es-u5-cr-q13",5,["EA12.5.10"],2,"var",varset([function(){return textq("Describe an anticline oil trap, including its cap rock, reservoir rock, and the positions of oil, natural gas and water within it.",["the reservoir rock is folded into an arch and sealed by an impermeable cap rock","gas collects at the crest, with oil below it and water at the bottom"],"<b>Model answer:</b> The reservoir rock, a porous and permeable layer such as sandstone, is folded into an upward arch and covered by an impermeable cap rock such as shale. Petroleum migrating through the reservoir rises to the crest of the arch and is trapped there, sorted by density: natural gas at the very top, oil beneath the gas, and water at the bottom of the reservoir.<br><br><b>Marking points (2 marks):</b> award across the five components the source item requires to be labelled: the cap rock, the reservoir rock, the oil, the natural gas, and the water, each in its correct position. (The source item asked for a labelled sketch and is banked here as a description so every component stays assessable.)",{});}]),["An anticline is an arch; the lightest fluid takes the top."]);
 
 // Source: August 2007 public exam, item 63(k), 2 marks; marking points from the official grading standards.
-E("es-u5-cr-q14",5,["EA12.5.10"],3,"var",varset([function(){var q=textq("The diagram below shows two sites that are being considered for oil drilling. Select the better site and explain why it is better.",["Site #1 is the better site","oil moving through the permeable sandstone is trapped in the anticline at Site #1, while Site #2 sits over a syncline"],"<b>Model answer:</b> Site #1. Oil, natural gas and water move through the permeable sandstone layer, and at Site #1 the sandstone is folded into an anticline, an up-fold. The low-density oil rises into the crest of the fold and is trapped there by the impermeable shale above it. Site #2 sits over a syncline, a down-fold, where fluids drain away from the crest rather than collecting, so no trap exists there.<br><br><b>Marking points (2 marks):</b> 1 mark for selecting Site #1; 1 mark for explaining that oil moving through the permeable sandstone is trapped in the anticline up-fold under the impermeable shale, while Site #2 is a syncline.",{});q.figure="<img src=\"banks/earth-3209/assets/u5-510-aug07-63k.png\" alt=\"Cross-section of a permeable sandstone layer, shown as a dotted band, folded into a wave shape between impermeable shale layers. A drill rig labelled Site #1 stands at the surface above a crest of the fold, and a second rig labelled Site #2 stands above a trough of the fold.\">";return q;}]),["Petroleum collects in up-folds, not down-folds."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Anticline traps and syncline drains: the taught trap reading of the figure, with the standard reason.
+// LEVELBASIS: es-u5-cr-q14=the taught anticline-versus-syncline trap reading
+E("es-u5-cr-q14",5,["EA12.5.10"],2,"var",varset([function(){var q=textq("The diagram below shows two sites that are being considered for oil drilling. Select the better site and explain why it is better.",["Site #1 is the better site","oil moving through the permeable sandstone is trapped in the anticline at Site #1, while Site #2 sits over a syncline"],"<b>Model answer:</b> Site #1. Oil, natural gas and water move through the permeable sandstone layer, and at Site #1 the sandstone is folded into an anticline, an up-fold. The low-density oil rises into the crest of the fold and is trapped there by the impermeable shale above it. Site #2 sits over a syncline, a down-fold, where fluids drain away from the crest rather than collecting, so no trap exists there.<br><br><b>Marking points (2 marks):</b> 1 mark for selecting Site #1; 1 mark for explaining that oil moving through the permeable sandstone is trapped in the anticline up-fold under the impermeable shale, while Site #2 is a syncline.",{});q.figure="<img src=\"banks/earth-3209/assets/u5-510-aug07-63k.png\" alt=\"Cross-section of a permeable sandstone layer, shown as a dotted band, folded into a wave shape between impermeable shale layers. A drill rig labelled Site #1 stands at the surface above a crest of the fold, and a second rig labelled Site #2 stands above a trough of the fold.\">";return q;}]),["Petroleum collects in up-folds, not down-folds."]);
 
 // Source: August 2006 public exam, item 64(b), 2 marks; marking points from the official grading standards.
 E("es-u5-cr-q15",5,["EA12.5.14"],2,"var",varset([function(){return textq("Name one renewable and one non-renewable resource found in Newfoundland and Labrador and explain why each resource is classified this way.",["a renewable resource such as trees, fish or water, which regenerates naturally","a non-renewable resource such as a mineral or fossil fuel, which does not regenerate and is gone once used"],"<b>Model answer:</b> Renewable: trees (or fish, or water), because the resource regenerates naturally and can be replaced as it is used. Non-renewable: a mineral resource such as iron ore, or a fossil fuel such as the province's offshore oil, because it does not regenerate on a human timescale and is gone for good once it is used up.<br><br><b>Marking points (2 marks):</b> 1 mark for a renewable resource found in Newfoundland and Labrador with the regeneration reason; 1 mark for a non-renewable resource found in Newfoundland and Labrador with the reason that it does not regenerate and is exhausted once used.",{});}]),["Classification turns on whether nature replaces the resource."]);

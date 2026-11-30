@@ -24,6 +24,152 @@
 // CRMARKS: es-u2-cr-q24=2
 // CRMARKS: es-u2-cr-q25=2
 // CRMARKS: es-u2-cr-q26=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: es-u2-23-q01=2
+// CRMARKS: es-u2-23-q02=2
+// CRMARKS: es-u2-23-q03=2
+// CRMARKS: es-u2-23-q04=2
+// CRMARKS: es-u2-23-q05=2
+// CRMARKS: es-u2-23-q06=2
+// CRMARKS: es-u2-23-q07=2
+// CRMARKS: es-u2-23-q08=2
+// CRMARKS: es-u2-23-q09=2
+// CRMARKS: es-u2-23-q10=2
+// CRMARKS: es-u2-23-q11=2
+// CRMARKS: es-u2-24-q01=3
+// CRMARKS: es-u2-24-q03=3
+// CRMARKS: es-u2-24-q04=3
+// CRMARKS: es-u2-24-q05=2
+// CRMARKS: es-u2-24-q06=2
+// CRMARKS: es-u2-25-q01=2
+// CRMARKS: es-u2-26-q01=2
+// CRMARKS: es-u2-26-q02=2
+// CRMARKS: es-u2-26-q03=3
+// CRMARKS: es-u2-26-q04=2
+// CRMARKS: es-u2-27-q01=2
+// CRMARKS: es-u2-27-q02=2
+// CRMARKS: es-u2-27-q03=2
+// CRMARKS: es-u2-27-q04=2
+// CRMARKS: es-u2-27-q05=3
+// CRMARKS: es-u2-27-q06=2
+// CRMARKS: es-u2-27-q07=2
+// CRMARKS: es-u2-27-q08=2
+// CRMARKS: es-u2-115-q01=2
+// CRMARKS: es-u2-115-q02=2
+// CRMARKS: es-u2-115-q03=3
+// CRMARKS: es-u2-73-q01=3
+// CRMARKS: es-u2-28-q01=2
+// CRMARKS: es-u2-28-q02=2
+// CRMARKS: es-u2-28-q04=2
+// CRMARKS: es-u2-29-q01=2
+// CRMARKS: es-u2-210-q01=2
+// CRMARKS: es-u2-210-q02=2
+// CRMARKS: es-u2-210-q03=2
+// CRMARKS: es-u2-211-q01=2
+// CRMARKS: es-u2-211-q02=2
+// CRMARKS: es-u2-211-q03=2
+// CRMARKS: es-u2-211-q04=2
+// CRMARKS: es-u2-211-q05=2
+// CRMARKS: es-u2-211-q07=3
+// CRMARKS: es-u2-212-q01=2
+// CRMARKS: es-u2-212-q02=2
+// CRMARKS: es-u2-212-q03=2
+// CRMARKS: es-u2-213-q01=2
+// CRMARKS: es-u2-213-q02=2
+// CRMARKS: es-u2-214-q01=2
+// CRMARKS: es-u2-214-q02=2
+// CRMARKS: es-u2-215-q01=2
+// CRMARKS: es-u2-216-q01=2
+// CRMARKS: es-u2-216-q02=2
+// CRMARKS: es-u2-216-q03=2
+// CRMARKS: es-u2-217-q01=2
+// CRMARKS: es-u2-217-q02=2
+// CRMARKS: es-u2-217-q03=2
+// CRMARKS: es-u2-217-q04=2
+// CRMARKS: es-u2-217-q05=2
+// CRMARKS: es-u2-217-q06=2
+// CRMARKS: es-u2-218-q01=2
+// CRMARKS: es-u2-218-q02=2
+// CRMARKS: es-u2-218-q03=2
+// CRMARKS: es-u2-218-q04=2
+// CRMARKS: es-u2-218-q05=2
+// CRMARKS: es-u2-218-q06=3
+// CRMARKS: es-u2-219-q01=2
+// CRMARKS: es-u2-219-q02=2
+// CRMARKS: es-u2-219-q03=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: es-u2-23-q01=a
+// BIMODAL: es-u2-23-q02=a
+// BIMODAL: es-u2-23-q03=a
+// BIMODAL: es-u2-23-q04=a
+// BIMODAL: es-u2-23-q05=a
+// BIMODAL: es-u2-23-q06=a
+// BIMODAL: es-u2-23-q07=a
+// BIMODAL: es-u2-23-q08=a
+// BIMODAL: es-u2-23-q09=a
+// BIMODAL: es-u2-23-q10=a
+// BIMODAL: es-u2-23-q11=a
+// BIMODAL: es-u2-24-q01=a
+// BIMODAL: es-u2-24-q03=a
+// BIMODAL: es-u2-24-q04=a
+// BIMODAL: es-u2-24-q05=a
+// BIMODAL: es-u2-24-q06=a
+// BIMODAL: es-u2-25-q01=a
+// BIMODAL: es-u2-26-q01=a
+// BIMODAL: es-u2-26-q02=a
+// BIMODAL: es-u2-26-q03=b
+// BIMODAL: es-u2-26-q04=a
+// BIMODAL: es-u2-27-q01=a
+// BIMODAL: es-u2-27-q02=a
+// BIMODAL: es-u2-27-q03=a
+// BIMODAL: es-u2-27-q04=a
+// BIMODAL: es-u2-27-q05=a
+// BIMODAL: es-u2-27-q06=a
+// BIMODAL: es-u2-27-q07=a
+// BIMODAL: es-u2-27-q08=a
+// BIMODAL: es-u2-115-q01=a
+// BIMODAL: es-u2-115-q02=a
+// BIMODAL: es-u2-115-q03=b
+// BIMODAL: es-u2-73-q01=b
+// BIMODAL: es-u2-28-q01=a
+// BIMODAL: es-u2-28-q02=a
+// BIMODAL: es-u2-28-q04=a
+// BIMODAL: es-u2-29-q01=a
+// BIMODAL: es-u2-210-q01=a
+// BIMODAL: es-u2-210-q02=a
+// BIMODAL: es-u2-210-q03=a
+// BIMODAL: es-u2-211-q01=a
+// BIMODAL: es-u2-211-q02=a
+// BIMODAL: es-u2-211-q03=a
+// BIMODAL: es-u2-211-q04=a
+// BIMODAL: es-u2-211-q05=a
+// BIMODAL: es-u2-211-q07=b
+// BIMODAL: es-u2-212-q01=a
+// BIMODAL: es-u2-212-q02=a
+// BIMODAL: es-u2-212-q03=a
+// BIMODAL: es-u2-213-q01=a
+// BIMODAL: es-u2-213-q02=a
+// BIMODAL: es-u2-214-q01=a
+// BIMODAL: es-u2-214-q02=a
+// BIMODAL: es-u2-215-q01=a
+// BIMODAL: es-u2-216-q01=a
+// BIMODAL: es-u2-216-q02=a
+// BIMODAL: es-u2-216-q03=a
+// BIMODAL: es-u2-217-q01=a
+// BIMODAL: es-u2-217-q02=a
+// BIMODAL: es-u2-217-q03=a
+// BIMODAL: es-u2-217-q04=a
+// BIMODAL: es-u2-217-q05=a
+// BIMODAL: es-u2-217-q06=a
+// BIMODAL: es-u2-218-q01=a
+// BIMODAL: es-u2-218-q02=a
+// BIMODAL: es-u2-218-q03=a
+// BIMODAL: es-u2-218-q04=a
+// BIMODAL: es-u2-218-q05=a
+// BIMODAL: es-u2-218-q06=a
+// BIMODAL: es-u2-219-q01=a
+// BIMODAL: es-u2-219-q02=a
+// BIMODAL: es-u2-219-q03=b
 // Earth Systems 3209, Unit 2: Historical Geology.
 // Sources: NL public exams June/August 2006-2009 and the Dr Dean sample final
 // (items carried verbatim, house fixes only); Dr Dean Chapter 8 test and the
@@ -56,10 +202,18 @@ E("es-u2-23-q10",2,["EA12.2.3"],1,"var",varset([function(){var q=mcq("Which feat
 E("es-u2-23-q11",2,["EA12.2.3"],2,"var",varset([function(){return mcq("Cliffs on opposite sides of a harbour expose the same distinctive sequence: a coal seam lying below a sandstone bed that contains the same fossil fern. A geologist concludes that the two cliffs expose the same rock units. Which method has the geologist used?","correlation, matching rock units between separate locations",["superposition, ordering rock units within a single location","cross-cutting, ordering features that cut across rock units","uniformitarianism, applying present-day processes to the past"],"Matching the same rock units from one place to another, using rock type and fossil content, is correlation. Superposition and cross-cutting both order units or features within a single section; neither one matches units between separate locations.",{});}]),["The method matches units between two places, not within one cliff."]);
 
 /* ----- EA12.2.4: Construct and interpret cross-sectional diagrams ----- */
-E("es-u2-24-q01",2,["EA12.2.4"],3,"var",varset([function(){var q=mcq("Which sequence, from oldest to youngest, is correct for the geologic cross-section below?","C, F, B, Z, X, E, D, Y",["C, F, B, X, Z, E, D, Y","Y, D, E, X, Z, B, F, C","Y, E, D, Z, X, B, F, C"],"By superposition the lower tilted units (C, then F, then B) are oldest. The fault Z cuts them, the erosion surface X truncates both, E was deposited on X, the dyke D cuts everything below the top surface, and the surface deposit Y is youngest. (House fix: the sample final printed the first option with a missing comma before Y.)",{});q.figure='<img src="banks/earth-3209/assets/u2-24-final-07.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["Build the order from the bottom up, then place the fault, the erosion surface and the dyke."]);
-E("es-u2-24-q02",2,["EA12.2.4"],3,"var",varset([function(){var q=mcq("Which is correct regarding the cross-section below?","B is the youngest rock in the cross-section",["C has folding at its base","E was faulted after the formation of A","D is the result of tensional forces"],"The dyke B cuts across every other unit in the section, including the uppermost beds, so by cross-cutting relationships it is the youngest rock present. The base of C is the erosion surface A, not a fold, and the fault is truncated by A, so faulting came before A formed.",{});q.figure='<img src="banks/earth-3209/assets/u2-24-jun07-49.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["Test each statement against superposition and cross-cutting."]);
-E("es-u2-24-q03",2,["EA12.2.4"],3,"var",varset([function(){var q=mcq("If letters A through G represent rock layers in the diagram below, which sequence of geological events caused the unconformity indicated by letter H?","folding, uplift, erosion, deposition",["deposition, uplift, erosion, folding","erosion, folding, deposition, intrusion","intrusion, erosion, folding, uplift"],"The layers below H were deposited flat, then folded, then uplifted and eroded to produce the wavy surface H; flat layers F and G were deposited on that surface afterward. The event order that built the unconformity is folding, uplift, erosion, then renewed deposition.",{});q.figure='<img src="banks/earth-3209/assets/u2-24-aug09-42.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["Work out what had to happen to the lower layers before the flat layers could rest on them."]);
-E("es-u2-24-q04",2,["EA12.2.4"],3,"var",varset([function(){var q=mcq("Which sequence of events, from oldest to youngest, is correct for the cross-section below?","deposition of the tilted layers, faulting, erosion (surface A), deposition of layer C, intrusion of dyke B",["deposition of the tilted layers, erosion (surface A), faulting, deposition of layer C, intrusion of dyke B","intrusion of dyke B, deposition of the tilted layers, faulting, erosion (surface A), deposition of layer C","deposition of the tilted layers, faulting, deposition of layer C, erosion (surface A), intrusion of dyke B"],"The tilted layers were deposited first, then faulted. The erosion surface A truncates both the tilted layers and the fault, so erosion followed faulting. Layer C and the beds above it were deposited on A, and the dyke B cuts every unit, so it came last.",{});q.figure='<img src="banks/earth-3209/assets/u2-24-jun07-49.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["The erosion surface A cuts the fault off; the dyke cuts everything."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Ordering a cross-section by superposition, cross-cutting and unconformities is the named performance of EA12.2.4, the unit's drilled routine, however many units the section holds.
+// LEVELBASIS: es-u2-24-q01=the taught relative-dating routine applied to the cross-section
+E("es-u2-24-q01",2,["EA12.2.4"],2,"var",varset([function(){var q=mcq("Which sequence, from oldest to youngest, is correct for the geologic cross-section below?","C, F, B, Z, X, E, D, Y",["C, F, B, X, Z, E, D, Y","Y, D, E, X, Z, B, F, C","Y, E, D, Z, X, B, F, C"],"By superposition the lower tilted units (C, then F, then B) are oldest. The fault Z cuts them, the erosion surface X truncates both, E was deposited on X, the dyke D cuts everything below the top surface, and the surface deposit Y is youngest. (House fix: the sample final printed the first option with a missing comma before Y.)",{});q.figure='<img src="banks/earth-3209/assets/u2-24-final-07.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["Build the order from the bottom up, then place the fault, the erosion surface and the dyke."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The dyke cuts every other unit, so one application of the cross-cutting principle settles it: the taught relative-dating routine at its shortest.
+// LEVELBASIS: es-u2-24-q02=cross-cutting applied once: the dyke that cuts everything is youngest
+E("es-u2-24-q02",2,["EA12.2.4"],2,"var",varset([function(){var q=mcq("Which is correct regarding the cross-section below?","B is the youngest rock in the cross-section",["C has folding at its base","E was faulted after the formation of A","D is the result of tensional forces"],"The dyke B cuts across every other unit in the section, including the uppermost beds, so by cross-cutting relationships it is the youngest rock present. The base of C is the erosion surface A, not a fold, and the fault is truncated by A, so faulting came before A formed.",{});q.figure='<img src="banks/earth-3209/assets/u2-24-jun07-49.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["Test each statement against superposition and cross-cutting."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The event order that builds an angular unconformity (folding, uplift, erosion, deposition) is the taught sequence for this named figure type.
+// LEVELBASIS: es-u2-24-q03=the taught event sequence for an angular unconformity
+E("es-u2-24-q03",2,["EA12.2.4"],2,"var",varset([function(){var q=mcq("If letters A through G represent rock layers in the diagram below, which sequence of geological events caused the unconformity indicated by letter H?","folding, uplift, erosion, deposition",["deposition, uplift, erosion, folding","erosion, folding, deposition, intrusion","intrusion, erosion, folding, uplift"],"The layers below H were deposited flat, then folded, then uplifted and eroded to produce the wavy surface H; flat layers F and G were deposited on that surface afterward. The event order that built the unconformity is folding, uplift, erosion, then renewed deposition.",{});q.figure='<img src="banks/earth-3209/assets/u2-24-aug09-42.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["Work out what had to happen to the lower layers before the flat layers could rest on them."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Superposition, the truncating erosion surface and the dyke that cuts everything: the taught relative-dating routine in its standard form.
+// LEVELBASIS: es-u2-24-q04=the taught relative-dating routine applied to the cross-section
+E("es-u2-24-q04",2,["EA12.2.4"],2,"var",varset([function(){var q=mcq("Which sequence of events, from oldest to youngest, is correct for the cross-section below?","deposition of the tilted layers, faulting, erosion (surface A), deposition of layer C, intrusion of dyke B",["deposition of the tilted layers, erosion (surface A), faulting, deposition of layer C, intrusion of dyke B","intrusion of dyke B, deposition of the tilted layers, faulting, erosion (surface A), deposition of layer C","deposition of the tilted layers, faulting, deposition of layer C, erosion (surface A), intrusion of dyke B"],"The tilted layers were deposited first, then faulted. The erosion surface A truncates both the tilted layers and the fault, so erosion followed faulting. Layer C and the beds above it were deposited on A, and the dyke B cuts every unit, so it came last.",{});q.figure='<img src="banks/earth-3209/assets/u2-24-jun07-49.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["The erosion surface A cuts the fault off; the dyke cuts everything."]);
 E("es-u2-24-q05",2,["EA12.2.4"],1,"var",varset([function(){var q=mcq("Which feature is indicated by X in the cross-section below?","normal fault",["dyke","fold","unconformity"],"X marks the fracture along which the rock layers have been displaced: the same three layers sit lower on the right side of the break than on the left, which is the offset produced by faulting, with the upper (hanging-wall) side moved down. The layers are not bent, as a fold would bend them; no igneous band cuts across them, as a dyke would; and no erosion surface separates two sets of layers, as an unconformity would.",{});q.figure='<img src="banks/earth-3209/assets/u2-24-harvest-q05.png" alt="Cross-section diagram showing three horizontal rock layers whose boundaries step down along a diagonal break labelled X, so the layers on the right sit lower than the same layers on the left" style="max-width:100%;height:auto">';return q;}]),["Follow one layer across X and compare its height on the two sides."]);
 E("es-u2-24-q06",2,["EA12.2.4"],2,"var",varset([function(){var q=mcq("Which sequence, from oldest to youngest, is correct for the cross-section below?","A, C, B, D",["A, B, C, D","D, B, C, A","B, C, A, D"],"By the principle of superposition, the lowest layer, A, is the oldest, followed by C above it and then B at the top. The dyke D cuts across all three layers, so by cross-cutting relationships it must have formed after every layer it cuts, making it the youngest unit in the section.",{});q.figure='<img src="banks/earth-3209/assets/u2-24-harvest-q06.png" alt="Cross-section diagram showing three horizontal rock layers labelled A at the bottom, C in the middle and B at the top, cut through by a narrow vertical band labelled D" style="max-width:100%;height:auto">';return q;}]),["Order the layers from the bottom up, then place the feature that cuts them."]);
 
@@ -78,7 +232,9 @@ E("es-u2-27-q01",2,["EA12.2.7"],1,"var",varset([function(){return mcq("The proce
 E("es-u2-27-q02",2,["EA12.2.7"],2,"var",varset([function(){return mcq("A sample of a fossil is found to contain 1/8 the amount of carbon-14 that it originally contained. How old is this fossil? [Half-life = 5 730 years]","17 190 years",["716 years","5730 years","34 380 years"],"One-eighth remaining means 1/2 x 1/2 x 1/2, so 3 half-lives have passed. Age = 3 x 5,730 = 17,190 years.",{});}]),["1/8 = (1/2) cubed. How many halvings is that?"]);
 E("es-u2-27-q03",2,["EA12.2.7"],2,"var",varset([function(){return mcq("If a mineral contained 100% C14, and the sample now contains 25% C14, how old is the sample? (C14 half-life = 5730 yrs)","11,460 years",["716 years","5,730 years","17,190 years"],"Falling from 100% to 25% is two halvings (100 to 50 to 25), so 2 half-lives have passed. Age = 2 x 5,730 = 11,460 years.",{});}]),["Count the halvings from 100% down to 25%."]);
 E("es-u2-27-q04",2,["EA12.2.7"],2,"var",varset([function(){return mcq("If the half-life of potassium-40 is 1.3 billion years, how old is a rock in which only 1/8 of the original potassium-40 remains?","3.9 billion years",["1.3 billion years","2.6 billion years","5.2 billion years"],"One-eighth remaining means 3 half-lives have passed. Age = 3 x 1.3 billion = 3.9 billion years.",{});}]),["1/8 remaining means three halvings."]);
-E("es-u2-27-q05",2,["EA12.2.7"],3,"var",varset([function(){return mcq("A rock was analyzed using U-235 which has a half-life of 713 million years. There is 25 g of the parent isotope and 175 g of the daughter product, lead-207, in the rock. How old is the sample?","2139 million years",["713 million years","1426 million years","2852 million years"],"The rock started with 25 + 175 = 200 g of parent. Halving: 200 to 100 to 50 to 25 g, so 3 half-lives have passed. Age = 3 x 713 million = 2139 million years.",{});}]),["Rebuild the original amount first: parent plus daughter."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Rebuild the original amount, count the halvings, multiply by the half-life: the section's standard chain, with the distractors as its intermediate counts.
+// LEVELBASIS: es-u2-27-q05=the taught half-life chain: rebuild, count halvings, multiply
+E("es-u2-27-q05",2,["EA12.2.7"],2,"var",varset([function(){return mcq("A rock was analyzed using U-235 which has a half-life of 713 million years. There is 25 g of the parent isotope and 175 g of the daughter product, lead-207, in the rock. How old is the sample?","2139 million years",["713 million years","1426 million years","2852 million years"],"The rock started with 25 + 175 = 200 g of parent. Halving: 200 to 100 to 50 to 25 g, so 3 half-lives have passed. Age = 3 x 713 million = 2139 million years.",{});}]),["Rebuild the original amount first: parent plus daughter."]);
 E("es-u2-27-q06",2,["EA12.2.7"],2,"var",varset([function(){return mcq("A sample has 1/16 of its original radioactive parent isotope remaining. If the half-life of the isotope is 47,000 years, how old is the sample?","188,000 years",["47,000 years","94,000 years","141,000 years"],"One-sixteenth remaining means 4 half-lives have passed (1/2, 1/4, 1/8, 1/16). Age = 4 x 47,000 = 188,000 years. (Converted from a workbook Unit 2b question.)",{});}]),["Keep halving: 1/2, 1/4, 1/8, then 1/16."]);
 E("es-u2-27-q07",2,["EA12.2.7"],2,"var",varset([function(){return mcq("During radioactive decay, what will be the parent/daughter ratio after three half-lives?","1:7",["1:3","1:5","1:6"],"After three half-lives the parent is 1/8 of the original amount and the daughter is 7/8, so the parent/daughter ratio is 1:7. (Converted from the Dr Dean Chapter 8 test.)",{});}]),["After three halvings, what fraction is still parent?"]);
 E("es-u2-27-q08",2,["EA12.2.7"],2,"var",varset([function(){return mcq("A frozen mammoth carcass is recovered from permafrost, and researchers estimate that it died a few thousand years ago. Which dating approach is most appropriate for determining its age?","carbon-14, whose short half-life suits once-living material only a few thousand years old",["potassium-40, whose long half-life suits once-living material only a few thousand years old","uranium-238, whose long half-life suits once-living material only a few thousand years old","carbon-14, whose short half-life suits ancient igneous rock billions of years old"],"Carbon-14 dating applies to once-living material, and its half-life of about 5,730 years matches an age of a few thousand years: enough carbon-14 remains in the carcass to measure. The long-lived systems, potassium-40 and uranium-238, are used on ancient rocks; over a few thousand years they decay far too little to give a measurable difference.",{});}]),["Match the isotope to the material and to the size of the age."]);
@@ -152,7 +308,9 @@ E("es-u2-218-q02",2,["EA12.2.18"],1,"var",varset([function(){return mcq("When di
 E("es-u2-218-q03",2,["EA12.2.18"],2,"var",varset([function(){return mcq("Which correctly shows the evolution of life on Earth?","fish, amphibian, reptiles, mammals",["amphibian, reptiles, mammals, fish","mammals, reptiles, amphibian, fish","reptiles, mammals, fish, amphibian"],"Life moved from water to land in this order: fish first, then amphibians, then reptiles, then mammals. (The source prints the sequences with arrows; they are given here as comma lists.)",{});}]),["The sequence follows the move from water to land."]);
 E("es-u2-218-q04",2,["EA12.2.18"],2,"var",varset([function(){return mcq("Which represents the correct order in which organisms appeared on Earth?","trilobites, amphibians, reptiles, mammals",["amphibians, trilobites, mammals, reptiles","mammals, reptiles, amphibians, trilobites","trilobites, reptiles, amphibians, mammals"],"Trilobites appear in the Cambrian seas, amphibians in the later Paleozoic, reptiles after them, and mammals last. (The source prints the sequences with arrows; they are given here as comma lists.)",{});}]),["Trilobites are Cambrian; mammals come last."]);
 E("es-u2-218-q05",2,["EA12.2.18"],2,"var",varset([function(){return mcq("Which is the correct pairing of the geological boundary and the extinction of major life forms? Geological Boundary Extinction of Life Forms","Paleozoic/Mesozoic: Marine Invertebrates",["Mesozoic/Cenozoic: Mammals","Precambrian/Paleozoic: Land Plants","Precambrian/Paleozoic: Reptiles"],"The end-Permian extinction at the Paleozoic/Mesozoic boundary wiped out the great majority of marine invertebrate species. Mammals were not extinguished at the Mesozoic/Cenozoic boundary (they rose after it), and neither land plants nor reptiles existed at the Precambrian/Paleozoic boundary to become extinct.",{});}]),["One boundary hosts the largest extinction of all."]);
-E("es-u2-218-q06",2,["EA12.2.18"],3,"var",varset([function(){return mcq("If fossils of animals with shells were found in rock that existed 800 million years ago, how would this change the geologic time scale?","Paleozoic boundary would begin at 800 million years.",["Dinosaurs would appear in the early Paleozoic","Mesozoic would include the last 800 million years","Trilobites would move to the Cretaceous"],"The Paleozoic is defined by the appearance of abundant shelled, complex life. Finding shelled animals at 800 million years would push the base of the Paleozoic (and the Phanerozoic) back to that age.",{});}]),["What event currently defines the base of the Paleozoic?"]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The item is decided by recalling the one taught definition, that the Paleozoic begins with abundant shelled life, and applying it to the stated age.
+// LEVELBASIS: es-u2-218-q06=the taught definition of the Paleozoic base applied to a hypothetical find
+E("es-u2-218-q06",2,["EA12.2.18"],2,"var",varset([function(){return mcq("If fossils of animals with shells were found in rock that existed 800 million years ago, how would this change the geologic time scale?","Paleozoic boundary would begin at 800 million years.",["Dinosaurs would appear in the early Paleozoic","Mesozoic would include the last 800 million years","Trilobites would move to the Cretaceous"],"The Paleozoic is defined by the appearance of abundant shelled, complex life. Finding shelled animals at 800 million years would push the base of the Paleozoic (and the Phanerozoic) back to that age.",{});}]),["What event currently defines the base of the Paleozoic?"]);
 
 /* ----- EA12.2.19: Recognize that life forms, climate, continental positions, and Earth's crust have changed over time ----- */
 E("es-u2-219-q01",2,["EA12.2.19"],2,"var",varset([function(){return mcq("Which environment did the trilobite live in?","shallow marine and low energy",["deep ocean marine and high energy","freshwater and high energy","freshwater and low energy"],"Trilobites were bottom-dwelling marine animals. Their flat, segmented bodies and delicate appendages suit quiet, shallow marine water, and their fossils occur in shallow-marine rocks.",{});}]),["Trilobites are marine, and their build suits calm water."]);
@@ -169,7 +327,9 @@ E("es-u2-cr-q02",2,["EA12.2.1","EA12.2.19"],2,"var",varset([function(){return te
 
 /* ----- Constructed-Response Practice ----- */
 // Source: Dr Dean sample final, item 77(b).
-E("es-u2-cr-q03",2,["EA12.2.1","EA12.2.12"],3,"var",varset([function(){return textq("Based on the information below, answer the question that follows. 'The Earth has been covered by giant combinations of continents, called supercontinents, many times in its past, and it will be again one day in the distant future. The next predicted supercontinent ... may form when the Americas and Asia both drift northward to merge, closing off the Arctic Ocean ....' (Charles Q. Choi, Our Amazing Planet) Identify and explain a concept that scientists could use to support the idea suggested in the above quotation.",["Uniformitarianism: the processes that formed and broke up past supercontinents still operate today, so they will keep operating and can build another supercontinent."],"<b>Model answer:</b> The concept is uniformitarianism. It holds that the same geologic processes that operated in the past are still operating today and will continue to operate in the future. Earth has formed and destroyed supercontinents before through plate movement; since those same processes continue, another supercontinent can form again.<br><br><b>Marking points (3 marks):</b><br>- 1 mark: identifying the concept as uniformitarianism.<br>- 1 mark: explaining the concept (past processes still operate today and will continue).<br>- 1 mark: relating it to past and future supercontinents.<br><br>",{});}]),["Which concept links Earth's past behaviour to its future?"]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The quotation is a standard illustration of the unit's named principle; identifying uniformitarianism and stating its textbook explanation is recognition plus the taught account.
+// LEVELBASIS: es-u2-cr-q03=recognition of uniformitarianism and its standard explanation
+E("es-u2-cr-q03",2,["EA12.2.1","EA12.2.12"],2,"var",varset([function(){return textq("Based on the information below, answer the question that follows. 'The Earth has been covered by giant combinations of continents, called supercontinents, many times in its past, and it will be again one day in the distant future. The next predicted supercontinent ... may form when the Americas and Asia both drift northward to merge, closing off the Arctic Ocean ....' (Charles Q. Choi, Our Amazing Planet) Identify and explain a concept that scientists could use to support the idea suggested in the above quotation.",["Uniformitarianism: the processes that formed and broke up past supercontinents still operate today, so they will keep operating and can build another supercontinent."],"<b>Model answer:</b> The concept is uniformitarianism. It holds that the same geologic processes that operated in the past are still operating today and will continue to operate in the future. Earth has formed and destroyed supercontinents before through plate movement; since those same processes continue, another supercontinent can form again.<br><br><b>Marking points (3 marks):</b><br>- 1 mark: identifying the concept as uniformitarianism.<br>- 1 mark: explaining the concept (past processes still operate today and will continue).<br>- 1 mark: relating it to past and future supercontinents.<br><br>",{});}]),["Which concept links Earth's past behaviour to its future?"]);
 
 /* ----- Constructed-Response Practice ----- */
 // Source: June 2008 public exam, item 61(a).
@@ -181,23 +341,33 @@ E("es-u2-cr-q05",2,["EA12.2.3"],2,"var",varset([function(){return textq("Angular
 
 /* ----- Constructed-Response Practice ----- */
 // Source: June 2008 public exam, item 63(a)(i).
-E("es-u2-cr-q06",2,["EA12.2.4"],3,"var",varset([function(){return textq("Use the list of events below to answer the question that follows. A: deposition of shale. B: folding of pre-existing limestone. C: intrusion of granite. D: deposition of limestone. E: erosion of present-day surface. F: intrusion of basalt. G: deposition of sandstone. Arrange the events in chronological order from oldest to youngest.",["D, B, G, C, A, F, E"],"<b>Model answer:</b> D, B, G, C, A, F, E. The limestone (D) must be deposited before it can be folded (B). Sandstone (G) lies on the folded limestone. The granite (C) cuts the sandstone, the shale (A) is deposited over the granite, the basalt (F) cuts the shale, and the present-day erosion surface (E) truncates everything, so it is last.<br><br><b>Marking points (3 marks):</b><br>- 0.5 mark per letter placed in the correct position, to a maximum of 3 marks.<br><br>",{});}]),["The limestone exists before it can fold; the erosion surface truncates everything."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Arranging a listed set of events is the taught relative-dating routine in list form; each placement is one of its standard rules.
+// LEVELBASIS: es-u2-cr-q06=the taught relative-dating routine applied to a listed event set
+E("es-u2-cr-q06",2,["EA12.2.4"],2,"var",varset([function(){return textq("Use the list of events below to answer the question that follows. A: deposition of shale. B: folding of pre-existing limestone. C: intrusion of granite. D: deposition of limestone. E: erosion of present-day surface. F: intrusion of basalt. G: deposition of sandstone. Arrange the events in chronological order from oldest to youngest.",["D, B, G, C, A, F, E"],"<b>Model answer:</b> D, B, G, C, A, F, E. The limestone (D) must be deposited before it can be folded (B). Sandstone (G) lies on the folded limestone. The granite (C) cuts the sandstone, the shale (A) is deposited over the granite, the basalt (F) cuts the shale, and the present-day erosion surface (E) truncates everything, so it is last.<br><br><b>Marking points (3 marks):</b><br>- 0.5 mark per letter placed in the correct position, to a maximum of 3 marks.<br><br>",{});}]),["The limestone exists before it can fold; the erosion surface truncates everything."]);
 
 /* ----- Constructed-Response Practice ----- */
 // Source: August 2008 public exam, item 63(g).
-E("es-u2-cr-q07",2,["EA12.2.4"],3,"var",varset([function(){return textq("Draw a cross-section showing the following sequence of events: (i) sandstone, shale, and conglomerate are deposited in horizontal layers; (ii) the layers are folded into a syncline and an anticline; (iii) an erosion event (E) occurs; (iv) a limestone unit (L) is deposited on top of the sequence; (v) magma (M) intrudes the entire sequence but does not reach the surface; (vi) contact metamorphism (X) occurs along the sides of the intrusion. Use the legend: SS = sandstone, S = shale, C = conglomerate, LS = limestone, E = erosion, M = magma, X = contact metamorphism.",["Horizontal SS, S, C layers folded into a syncline and anticline, cut by erosion surface E, flat limestone on top, intrusion M crossing all units without reaching the surface, X symbols along both margins of M."],"<b>Model answer:</b> Draw the three sedimentary units as horizontal layers in the order deposited, fold the whole stack into one anticline and one syncline, and truncate the folds with the erosion surface E. Lay the limestone flat across the top of E. Draw the magma body M cutting up through every unit, including the limestone, but stopping below the surface, with X marked along both contacts where the magma baked the surrounding rock.<br><br><b>Marking points (2 marks):</b><br>- 1 mark: correct event order in the drawing (deposition, folding, erosion, limestone).<br>- 1 mark: intrusion M cutting the whole sequence without reaching the surface, with contact metamorphism X along its margins, all units labelled from the legend.<br><br>",{});}]),["Build the drawing event by event, in order."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The stem lists every event in order; the drawing executes the listed sequence, which is the taught construction for this indicator.
+// LEVELBASIS: es-u2-cr-q07=executing the stem's listed event sequence as a drawing
+E("es-u2-cr-q07",2,["EA12.2.4"],2,"var",varset([function(){return textq("Draw a cross-section showing the following sequence of events: (i) sandstone, shale, and conglomerate are deposited in horizontal layers; (ii) the layers are folded into a syncline and an anticline; (iii) an erosion event (E) occurs; (iv) a limestone unit (L) is deposited on top of the sequence; (v) magma (M) intrudes the entire sequence but does not reach the surface; (vi) contact metamorphism (X) occurs along the sides of the intrusion. Use the legend: SS = sandstone, S = shale, C = conglomerate, LS = limestone, E = erosion, M = magma, X = contact metamorphism.",["Horizontal SS, S, C layers folded into a syncline and anticline, cut by erosion surface E, flat limestone on top, intrusion M crossing all units without reaching the surface, X symbols along both margins of M."],"<b>Model answer:</b> Draw the three sedimentary units as horizontal layers in the order deposited, fold the whole stack into one anticline and one syncline, and truncate the folds with the erosion surface E. Lay the limestone flat across the top of E. Draw the magma body M cutting up through every unit, including the limestone, but stopping below the surface, with X marked along both contacts where the magma baked the surrounding rock.<br><br><b>Marking points (2 marks):</b><br>- 1 mark: correct event order in the drawing (deposition, folding, erosion, limestone).<br>- 1 mark: intrusion M cutting the whole sequence without reaching the surface, with contact metamorphism X along its margins, all units labelled from the legend.<br><br>",{});}]),["Build the drawing event by event, in order."]);
 
 /* ----- Constructed-Response Practice ----- */
 // Source: June 2007 public exam, item 63(g).
-E("es-u2-cr-q08",2,["EA12.2.4"],3,"var",varset([function(){var q=textq("Use the diagram below to answer the following questions. (i) List the rock units in order from oldest to youngest. (ii) Identify the feature labelled K. (iii) Identify the oldest igneous rock unit in the diagram, and explain your choice.",["(i) J, I, H, F, D, E, K, C, B, A, G. (ii) K is an angular unconformity. (iii) E is the oldest igneous unit, because G cuts E and contact-metamorphoses it."],"<b>Model answer:</b> (i) Oldest to youngest: J, I, H, F, D, E, K, C, B, A, G. The tilted set (J up to D) was deposited first, then the granite E intruded; K is the erosion surface cut across them; the flat set C, B, A was deposited on K; the dyke G cuts everything, so it is youngest. (ii) K is an angular unconformity. (iii) E is the oldest igneous unit: the dyke G cuts across E (cross-cutting relationships), and contact metamorphism from G affected E, so E existed first.<br><br><b>Marking points (4 marks):</b><br>- 1 mark: the J-I-H-F-D-E block in the correct order in part (i).<br>- 1 mark: the K-C-B-A-G block in the correct order in part (i).<br>- 1 mark: K identified as an angular unconformity.<br>- 1 mark: E identified as the oldest igneous unit, with the cross-cutting or contact-metamorphism reasoning.<br><br>Diagram key: A conglomerate, B sandstone, C shale, D limestone, F sandstone, H conglomerate, I coal, J sandstone, E granite, G basalt.",{});q.figure='<img src="banks/earth-3209/assets/u2-24-jun07-63g.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["Work the tilted set first, then the surface K, then the flat set and the dyke."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Ordering the section, naming the angular unconformity and picking the older intrusion by cross-cutting are the taught moves of EA12.2.4 chained.
+// LEVELBASIS: es-u2-cr-q08=the taught relative-dating routine plus the cross-cutting comparison of two intrusions
+E("es-u2-cr-q08",2,["EA12.2.4"],2,"var",varset([function(){var q=textq("Use the diagram below to answer the following questions. (i) List the rock units in order from oldest to youngest. (ii) Identify the feature labelled K. (iii) Identify the oldest igneous rock unit in the diagram, and explain your choice.",["(i) J, I, H, F, D, E, K, C, B, A, G. (ii) K is an angular unconformity. (iii) E is the oldest igneous unit, because G cuts E and contact-metamorphoses it."],"<b>Model answer:</b> (i) Oldest to youngest: J, I, H, F, D, E, K, C, B, A, G. The tilted set (J up to D) was deposited first, then the granite E intruded; K is the erosion surface cut across them; the flat set C, B, A was deposited on K; the dyke G cuts everything, so it is youngest. (ii) K is an angular unconformity. (iii) E is the oldest igneous unit: the dyke G cuts across E (cross-cutting relationships), and contact metamorphism from G affected E, so E existed first.<br><br><b>Marking points (4 marks):</b><br>- 1 mark: the J-I-H-F-D-E block in the correct order in part (i).<br>- 1 mark: the K-C-B-A-G block in the correct order in part (i).<br>- 1 mark: K identified as an angular unconformity.<br>- 1 mark: E identified as the oldest igneous unit, with the cross-cutting or contact-metamorphism reasoning.<br><br>Diagram key: A conglomerate, B sandstone, C shale, D limestone, F sandstone, H conglomerate, I coal, J sandstone, E granite, G basalt.",{});q.figure='<img src="banks/earth-3209/assets/u2-24-jun07-63g.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["Work the tilted set first, then the surface K, then the flat set and the dyke."]);
 
 /* ----- Constructed-Response Practice ----- */
 // Source: June 2009 public exam, item 63(g).
-E("es-u2-cr-q09",2,["EA12.2.4"],3,"var",varset([function(){var q=textq("Use the diagram below to answer the following questions. (i) List the rock units in order from oldest to youngest. (ii) Is rock unit A sedimentary or intrusive? Give a reason for your answer.",["(i) B, C, H, G, F, D, E, J, I, A. (ii) A is intrusive: contact metamorphism (the X symbols) appears in the layers both below and above it."],"<b>Model answer:</b> (i) Oldest to youngest: B, C, H, G, F, D, E, J, I, A. The sedimentary units were deposited in superposition order, and A cuts across the top of the sequence, so A is youngest. (ii) A is an intrusive igneous unit. The X symbols (contact metamorphism) appear in layer J below it and in layer I above it; only a hot intrusion baking the rock on both sides explains metamorphism both below and above.<br><br><b>Marking points (4 marks):</b><br>- 0.5 mark each for the blocks B-C, H-G-F, D-E and J-I-A in the correct order in part (i) (2 marks).<br>- 1 mark: A identified as intrusive.<br>- 1 mark: the reason (contact metamorphism on both sides of A).<br><br>",{});q.figure='<img src="banks/earth-3209/assets/u2-24-jun09-63g.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["For part (ii), look at where the X symbols sit relative to A."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Ordering by superposition, then the contact-metamorphism test for whether a unit is intrusive: both are the section's taught moves.
+// LEVELBASIS: es-u2-cr-q09=the taught relative-dating routine plus the contact-metamorphism test
+E("es-u2-cr-q09",2,["EA12.2.4"],2,"var",varset([function(){var q=textq("Use the diagram below to answer the following questions. (i) List the rock units in order from oldest to youngest. (ii) Is rock unit A sedimentary or intrusive? Give a reason for your answer.",["(i) B, C, H, G, F, D, E, J, I, A. (ii) A is intrusive: contact metamorphism (the X symbols) appears in the layers both below and above it."],"<b>Model answer:</b> (i) Oldest to youngest: B, C, H, G, F, D, E, J, I, A. The sedimentary units were deposited in superposition order, and A cuts across the top of the sequence, so A is youngest. (ii) A is an intrusive igneous unit. The X symbols (contact metamorphism) appear in layer J below it and in layer I above it; only a hot intrusion baking the rock on both sides explains metamorphism both below and above.<br><br><b>Marking points (4 marks):</b><br>- 0.5 mark each for the blocks B-C, H-G-F, D-E and J-I-A in the correct order in part (i) (2 marks).<br>- 1 mark: A identified as intrusive.<br>- 1 mark: the reason (contact metamorphism on both sides of A).<br><br>",{});q.figure='<img src="banks/earth-3209/assets/u2-24-jun09-63g.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["For part (ii), look at where the X symbols sit relative to A."]);
 
 /* ----- Constructed-Response Practice ----- */
 // Source: August 2007 public exam, item 63(j).
-E("es-u2-cr-q10",2,["EA12.2.4"],3,"var",varset([function(){var q=textq("Use the diagram below to answer the following questions. (i) List the rock units in order from oldest to youngest. (ii) Identify the feature found in rock unit M. (iii) Explain how the feature in rock unit M was formed.",["(i) Q, O, N, L, M, P, H, I, J, K. (ii) Inclusions (included fragments of older rock). (iii) When M intruded, pieces of the surrounding units N and L broke off and were enclosed in M as it solidified."],"<b>Model answer:</b> (i) Oldest to youngest: Q, O, N, L, M, P, H, I, J, K. The sedimentary units were deposited in order; M intrudes L and N; P, H, I and J were deposited above; K is the youngest intrusion. (ii) The feature in M is inclusions: fragments of other rock enclosed within it. (iii) As the magma of M forced its way through units N and L, fragments of those rocks were broken off and incorporated into M, where they were trapped as the magma solidified. The inclusions must be older than the rock that contains them.<br><br><b>Marking points (4 marks):</b><br>- 2 marks: the sequence in part (i) in the correct order.<br>- 1 mark: the feature in M identified as inclusions.<br>- 1 mark: the explanation (fragments of N and L broken off and enclosed during the intrusion of M).<br><br>",{});q.figure='<img src="banks/earth-3209/assets/u2-24-aug07-63j.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["Fragments inside a rock are older than the rock around them."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Ordering by superposition and intrusion, then the principle of inclusions and its standard formation story: the taught routine and the taught explanation.
+// LEVELBASIS: es-u2-cr-q10=the taught relative-dating routine plus the principle of inclusions
+E("es-u2-cr-q10",2,["EA12.2.4"],2,"var",varset([function(){var q=textq("Use the diagram below to answer the following questions. (i) List the rock units in order from oldest to youngest. (ii) Identify the feature found in rock unit M. (iii) Explain how the feature in rock unit M was formed.",["(i) Q, O, N, L, M, P, H, I, J, K. (ii) Inclusions (included fragments of older rock). (iii) When M intruded, pieces of the surrounding units N and L broke off and were enclosed in M as it solidified."],"<b>Model answer:</b> (i) Oldest to youngest: Q, O, N, L, M, P, H, I, J, K. The sedimentary units were deposited in order; M intrudes L and N; P, H, I and J were deposited above; K is the youngest intrusion. (ii) The feature in M is inclusions: fragments of other rock enclosed within it. (iii) As the magma of M forced its way through units N and L, fragments of those rocks were broken off and incorporated into M, where they were trapped as the magma solidified. The inclusions must be older than the rock that contains them.<br><br><b>Marking points (4 marks):</b><br>- 2 marks: the sequence in part (i) in the correct order.<br>- 1 mark: the feature in M identified as inclusions.<br>- 1 mark: the explanation (fragments of N and L broken off and enclosed during the intrusion of M).<br><br>",{});q.figure='<img src="banks/earth-3209/assets/u2-24-aug07-63j.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["Fragments inside a rock are older than the rock around them."]);
 
 /* ----- Constructed-Response Practice ----- */
 // Source: June 2006 public exam, item 63(d).
@@ -229,6 +399,8 @@ E("es-u2-cr-q17",2,["EA12.2.7"],2,"var",varset([function(){return textq("A sampl
 
 /* ----- Constructed-Response Practice ----- */
 // Source: June 2009 public exam, item 61(b).
+// Level 3 audit Nov 29, 2026: Held at Level 3. The flaw is not shown: only the wrong outcome (an age 700 million years too old) is given, and the student must reason backwards through the parent-daughter ratio to name the error, contamination by the daughter isotope, and explain why it inflates the calculated age. Judgement test.
+// LEVELBASIS: es-u2-cr-q18=error diagnosis: reasoning from an inflated age back to daughter contamination
 E("es-u2-cr-q18",2,["EA12.11.5"],3,"var",varset([function(){return textq("In the 1950's, scientists determined the age of Earth to be 4.5 billion years old based on uranium/lead dating of meteorites. Canadian scientists at the Geological Survey of Canada initially determined an age of 3.5 billion years old for a rock sample. This age was later found to be incorrect and the rock was actually 2.8 billion years old. Which error most likely occurred during the dating of this rock sample to cause the age to be 3.5 billion years old, and why did this error cause an overestimation of age?",["Lead from the seals of the sample containers contaminated the sample, adding extra daughter isotope; more daughter makes more half-lives appear to have passed, so the calculated age was too old."],"<b>Model answer:</b> The error was contamination by the daughter isotope: lead from the seals of the sample containers entered the sample, raising the measured amount of lead (daughter product). A higher daughter-to-parent ratio makes it appear that more half-lives have passed than actually have, so the calculated age (3.5 billion years) overestimated the true age (2.8 billion years).<br><br><b>Marking points (2 marks):</b><br>- 1 mark: the error (extra lead from the container seals added to the sample).<br>- 1 mark: the mechanism (added daughter isotope inflates the ratio and the calculated number of half-lives, so the age comes out too old).<br><br>",{});}]),["The date came out too old: which isotope measurement was inflated, and how?"]);
 
 /* ----- Constructed-Response Practice ----- */

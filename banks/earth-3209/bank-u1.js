@@ -8,6 +8,106 @@
 // CRMARKS: es-u1-cr-q08=2
 // CRMARKS: es-u1-cr-q09=2
 // CRMARKS: es-u1-cr-q10=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: es-u1-61-q01=2
+// CRMARKS: es-u1-61-q02=2
+// CRMARKS: es-u1-61-q03=2
+// CRMARKS: es-u1-61-q04=2
+// CRMARKS: es-u1-61-q05=2
+// CRMARKS: es-u1-61-q06=2
+// CRMARKS: es-u1-61-q08=2
+// CRMARKS: es-u1-11-q01=2
+// CRMARKS: es-u1-11-q02=2
+// CRMARKS: es-u1-11-q03=2
+// CRMARKS: es-u1-11-q04=3
+// CRMARKS: es-u1-11-q05=2
+// CRMARKS: es-u1-11-q06=3
+// CRMARKS: es-u1-62-q01=2
+// CRMARKS: es-u1-62-q02=2
+// CRMARKS: es-u1-62-q03=2
+// CRMARKS: es-u1-62-q04=2
+// CRMARKS: es-u1-62-q05=2
+// CRMARKS: es-u1-12-q01=2
+// CRMARKS: es-u1-12-q02=2
+// CRMARKS: es-u1-12-q03=2
+// CRMARKS: es-u1-12-q04=2
+// CRMARKS: es-u1-12-q05=4
+// CRMARKS: es-u1-13-q01=2
+// CRMARKS: es-u1-13-q02=2
+// CRMARKS: es-u1-13-q03=2
+// CRMARKS: es-u1-13-q04=2
+// CRMARKS: es-u1-13-q05=2
+// CRMARKS: es-u1-13-q07=2
+// CRMARKS: es-u1-13-q08=2
+// CRMARKS: es-u1-13-q09=2
+// CRMARKS: es-u1-13-q10=2
+// CRMARKS: es-u1-13-q11=2
+// CRMARKS: es-u1-13-q12=2
+// CRMARKS: es-u1-13-q13=2
+// CRMARKS: es-u1-14-q01=2
+// CRMARKS: es-u1-14-q03=2
+// CRMARKS: es-u1-14-q04=2
+// CRMARKS: es-u1-15-q01=2
+// CRMARKS: es-u1-15-q02=2
+// CRMARKS: es-u1-15-q03=2
+// CRMARKS: es-u1-15-q04=2
+// CRMARKS: es-u1-15-q05=2
+// CRMARKS: es-u1-15-q06=2
+// CRMARKS: es-u1-15-q07=2
+// CRMARKS: es-u1-15-q08=2
+// CRMARKS: es-u1-15-q09=2
+// CRMARKS: es-u1-15-q10=2
+// CRMARKS: es-u1-15-q11=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: es-u1-61-q01=a
+// BIMODAL: es-u1-61-q02=a
+// BIMODAL: es-u1-61-q03=a
+// BIMODAL: es-u1-61-q04=a
+// BIMODAL: es-u1-61-q05=a
+// BIMODAL: es-u1-61-q06=a
+// BIMODAL: es-u1-61-q08=a
+// BIMODAL: es-u1-11-q01=a
+// BIMODAL: es-u1-11-q02=a
+// BIMODAL: es-u1-11-q03=a
+// BIMODAL: es-u1-11-q04=a
+// BIMODAL: es-u1-11-q05=a
+// BIMODAL: es-u1-11-q06=b
+// BIMODAL: es-u1-62-q01=a
+// BIMODAL: es-u1-62-q02=a
+// BIMODAL: es-u1-62-q03=a
+// BIMODAL: es-u1-62-q04=a
+// BIMODAL: es-u1-62-q05=a
+// BIMODAL: es-u1-12-q01=a
+// BIMODAL: es-u1-12-q02=a
+// BIMODAL: es-u1-12-q03=a
+// BIMODAL: es-u1-12-q04=a
+// BIMODAL: es-u1-12-q05=b
+// BIMODAL: es-u1-13-q01=a
+// BIMODAL: es-u1-13-q02=a
+// BIMODAL: es-u1-13-q03=a
+// BIMODAL: es-u1-13-q04=a
+// BIMODAL: es-u1-13-q05=a
+// BIMODAL: es-u1-13-q07=a
+// BIMODAL: es-u1-13-q08=a
+// BIMODAL: es-u1-13-q09=a
+// BIMODAL: es-u1-13-q10=a
+// BIMODAL: es-u1-13-q11=a
+// BIMODAL: es-u1-13-q12=a
+// BIMODAL: es-u1-13-q13=a
+// BIMODAL: es-u1-14-q01=a
+// BIMODAL: es-u1-14-q03=a
+// BIMODAL: es-u1-14-q04=a
+// BIMODAL: es-u1-15-q01=a
+// BIMODAL: es-u1-15-q02=a
+// BIMODAL: es-u1-15-q03=a
+// BIMODAL: es-u1-15-q04=a
+// BIMODAL: es-u1-15-q05=a
+// BIMODAL: es-u1-15-q06=a
+// BIMODAL: es-u1-15-q07=a
+// BIMODAL: es-u1-15-q08=a
+// BIMODAL: es-u1-15-q09=a
+// BIMODAL: es-u1-15-q10=a
+// BIMODAL: es-u1-15-q11=a
 // Earth Systems 3209, Unit 1: Introduction to Earth Science.
 // Sources: NL public exams June/August 2006-2009 and the Dr Dean sample final
 // (items carried verbatim, house fixes only); the Woodland workbook Unit 1
@@ -53,7 +153,9 @@ E("es-u1-11-q02",1,["EA12.1.1"],1,"var",varset([function(){return mcq("Which the
 E("es-u1-11-q03",1,["EA12.1.1"],1,"var",varset([function(){return mcq("What refers to the process by which the solar system forms from dust and gases in space?","nebular hypothesis",["accretion","differentiation","segregation"],"The nebular hypothesis is the process by which the solar system formed from a cloud of dust and gases in space. Accretion is one step within it, when particles collided and stuck together to build the planets.",{});}]),["It is named for the cloud the solar system formed from."]);
 
 // Source: Sample final exam, item 2.
-E("es-u1-11-q04",1,["EA12.1.1"],3,"var",varset([function(){var q=mcq("Which sequence of events produced the solar system according to the Nebular Hypothesis?","C, A, B, D",["A, B, D, C","A, D, C, B","C, B, D, A"],"Panel C shows the nebula contracting, with arrows pointing inward. In panel A the cloud is rotating and flattening, with material concentrating at the centre where the sun forms. Panels B and D then show the flattened disk, in which the remaining material collected and accreted into planets.",{});q.figure="<img src=\"banks/earth-3209/assets/u1-11-final-02.png\" alt=\"Four panels labelled A, B, C and D showing stages in the formation of the solar system: A is a bright rotating flattened cloud, B is a ringed disk seen at an angle, C is a cloud with arrows pointing inward, and D is a ringed disk seen from above with a bright centre.\">";return q;}]),["Start with the panel whose arrows point inward."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The four panels are the Nebular Hypothesis in its taught order; reading the figure and recognizing the canonical sequence is the section's standard exercise.
+// LEVELBASIS: es-u1-11-q04=reading the taught Nebular Hypothesis sequence off the panel figure
+E("es-u1-11-q04",1,["EA12.1.1"],2,"var",varset([function(){var q=mcq("Which sequence of events produced the solar system according to the Nebular Hypothesis?","C, A, B, D",["A, B, D, C","A, D, C, B","C, B, D, A"],"Panel C shows the nebula contracting, with arrows pointing inward. In panel A the cloud is rotating and flattening, with material concentrating at the centre where the sun forms. Panels B and D then show the flattened disk, in which the remaining material collected and accreted into planets.",{});q.figure="<img src=\"banks/earth-3209/assets/u1-11-final-02.png\" alt=\"Four panels labelled A, B, C and D showing stages in the formation of the solar system: A is a bright rotating flattened cloud, B is a ringed disk seen at an angle, C is a cloud with arrows pointing inward, and D is a ringed disk seen from above with a bright centre.\">";return q;}]),["Start with the panel whose arrows point inward."]);
 
 // Source: Authored for this bank from the four stages as set out in the Woodland workbook, Unit 1, Lesson 2.
 E("es-u1-11-q05",1,["EA12.1.1"],2,"var",varset([function(){return mcq("According to the solar nebular hypothesis, what happens during the third stage of the solar system's formation?","Particles in the cooling disk collide and accrete to form the planets and moons",["The cloud of dust and gas begins to contract under its own gravity","Material concentrates at the centre of the disk and heats up to form the sun","Solar winds sweep the remaining debris out of the disk into space"],"In stage 1 the nebula contracts under gravity and rotates faster; in stage 2 material concentrates at the centre and forms the sun, leaving a flattened disk; in stage 3 the disk cools and its particles collide and accrete into planets and moons; in stage 4 solar winds clear the remaining debris.",{});}]),["Stage 3 is where the planets themselves are built."]);
@@ -95,7 +197,9 @@ E("es-u1-12-q03",1,["EA12.1.2"],2,"var",varset([function(){return mcq("Which pro
 E("es-u1-12-q04",1,["EA12.1.2"],1,"var",varset([function(){return mcq("What first had to happen to the young Earth before its materials could separate into layers?","Its interior had to melt from heat generated inside it",["Its surface had to cool into a solid crust of rock","Its oceans had to condense from water vapour in the air","Its atmosphere had to form from volcanic gases"],"Segregation is a sorting of material by density, and solid rock cannot sort itself. Heat from particle collisions and the decay of radioactive elements first melted the interior; only then could gravity pull dense material toward the centre and force lighter material upward.",{});}]),["Density sorting needs material that can move."]);
 
 // Source: Authored for this bank, applying the segregation model of the August 2008 and sample final exams to a new case.
-E("es-u1-12-q05",1,["EA12.1.2"],3,"var",varset([function(){return mcq("A newly discovered planet is found to have the same composition throughout its interior, with dense iron-rich material still present near its surface. Which statement best explains the planet's structure?","Its interior never melted, so segregation by density could not occur",["Its gravity is too weak to hold an atmosphere in place","Its core cooled and solidified before its mantle formed","Its layers were mixed together by the impact that formed it"],"Segregation requires a molten interior: heat melts the planet, gravity sinks the dense material and floats the light material, and layers result. A planet whose interior never melted keeps the unsorted composition it formed with, dense material near the surface included.",{});}]),["Work through what segregation needs in order to happen."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. A planet that never melted could not segregate: the key is the section's standard account of differentiation, and the other options fail on their face.
+// LEVELBASIS: es-u1-12-q05=the taught differentiation account: no melting, no segregation
+E("es-u1-12-q05",1,["EA12.1.2"],2,"var",varset([function(){return mcq("A newly discovered planet is found to have the same composition throughout its interior, with dense iron-rich material still present near its surface. Which statement best explains the planet's structure?","Its interior never melted, so segregation by density could not occur",["Its gravity is too weak to hold an atmosphere in place","Its core cooled and solidified before its mantle formed","Its layers were mixed together by the impact that formed it"],"Segregation requires a molten interior: heat melts the planet, gravity sinks the dense material and floats the light material, and layers result. A planet whose interior never melted keeps the unsorted composition it formed with, dense material near the surface included.",{});}]),["Work through what segregation needs in order to happen."]);
 
 // EA12.1.3 Identify the various Earth layers
 // Source: June 2006 public exam, item 7.
@@ -185,7 +289,9 @@ E("es-u1-15-q10",1,["EA12.1.5"],1,"var",varset([function(){return mcq("Which of 
 E("es-u1-15-q11",1,["EA12.1.5"],1,"var",varset([function(){return mcq("Which represents the entire Earth from the core to the surface?","geosphere",["asthenosphere","crust","mantle"],"The geosphere is the entire solid Earth from the core to the surface; the crust, mantle and asthenosphere are each only one part of it.",{});}]),["One option names the whole solid Earth, not a layer of it."]);
 
 // Source: Authored for this bank from the curriculum guide's elaboration of EA12.1.5, which uses a volcanic eruption as its example of spheres interacting.
-E("es-u1-15-q12",1,["EA12.1.5","EA12.5.6"],3,"var",varset([function(){return mcq("A volcanic eruption pours lava over farmland, releases gases and ash that dim sunlight for weeks, and sends ash-laden runoff into a nearby river. Which statement correctly identifies the interactions?","The geosphere interacts with the atmosphere, the biosphere and the hydrosphere.",["The hydrosphere interacts with the geosphere, the biosphere and the atmosphere.","The atmosphere interacts with the geosphere, the hydrosphere and the biosphere.","The biosphere interacts with the atmosphere, the geosphere and the hydrosphere."],"The eruption originates in the geosphere. Its gases and ash enter the atmosphere, its lava destroys living farmland in the biosphere, and its runoff enters the river in the hydrosphere, so one geosphere event interacts with all three other spheres.",{});}]),["Start from the sphere where the event begins."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Every option is the same sentence with the spheres rotated; the item is decided by the one taught observation that the event begins in the geosphere.
+// LEVELBASIS: es-u1-15-q12=one taught observation: the event originates in the geosphere
+E("es-u1-15-q12",1,["EA12.1.5","EA12.5.6"],2,"var",varset([function(){return mcq("A volcanic eruption pours lava over farmland, releases gases and ash that dim sunlight for weeks, and sends ash-laden runoff into a nearby river. Which statement correctly identifies the interactions?","The geosphere interacts with the atmosphere, the biosphere and the hydrosphere.",["The hydrosphere interacts with the geosphere, the biosphere and the atmosphere.","The atmosphere interacts with the geosphere, the hydrosphere and the biosphere.","The biosphere interacts with the atmosphere, the geosphere and the hydrosphere."],"The eruption originates in the geosphere. Its gases and ash enter the atmosphere, its lava destroys living farmland in the biosphere, and its runoff enters the river in the hydrosphere, so one geosphere event interacts with all three other spheres.",{});}]),["Start from the sphere where the event begins."]);
 
 // Constructed response. Official items carry their grading-standard schemes.
 // EA12.1.1
@@ -207,10 +313,14 @@ E("es-u1-cr-q04",1,["EA12.1.2"],2,"var",varset([function(){return textq("Explain
 E("es-u1-cr-q05",1,["EA12.1.2"],2,"var",varset([function(){return textq("Describe the process that could lead to the segregation of layers within a newly-formed planet.",["impacts and radioactive decay heat the planet's interior until it melts","gravity then sorts the molten material by density into layers"],"<b>Model answer:</b> A newly-formed planet has a homogeneous solid interior, the same throughout. Impacts from meteoroids and asteroids make its particles collide and heat up through friction, and heat also builds as radioactive elements in the rock decay. The accumulated heat eventually melts the interior. Once molten, the heavier, denser elements move toward the centre and the lighter, less dense elements move toward the surface, and over an extended period the planet becomes segregated into layers according to density.<br><br><b>Marking points (2 marks):</b> award the 2 marks across the heating and melting of the interior and the density sorting by gravity that follows.",{});}]),["Start with a planet that is the same throughout."]);
 
 // Source: June 2009 public exam, item 62(a), 2 marks; marking points from the official grading standards.
-E("es-u1-cr-q06",1,["EA12.1.2"],3,"var",varset([function(){return textq("There is no evidence to suggest that Pluto ever melted. How would its interior structure differ from that of Earth?",["without melting, segregation (differentiation) could not occur","no distinct layers could form; the interior stays an unorganized solid mass"],"<b>Model answer:</b> Earth's layers exist because its interior melted (heated by radioactive decay, accretion and gravitational forces) and then segregated: high-density materials sank toward the centre and low-density materials rose toward the surface. With no melting on Pluto, segregation could not take place, so distinct layers could not form; Pluto's interior would remain a large, solid, unorganized mass of mixed elements and minerals rather than a layered structure.<br><br><b>Marking points (2 marks):</b> 1 mark for indicating that segregation was unable to occur because there was no melting (no sufficient sources of heat); 1 mark for indicating that distinct layers could not form without segregation.",{});}]),["No melting means no segregation."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The model answer is the section's standard account produced: no melting, so no segregation, so no layers.
+// LEVELBASIS: es-u1-cr-q06=the taught segregation account produced for an unmelted body
+E("es-u1-cr-q06",1,["EA12.1.2"],2,"var",varset([function(){return textq("There is no evidence to suggest that Pluto ever melted. How would its interior structure differ from that of Earth?",["without melting, segregation (differentiation) could not occur","no distinct layers could form; the interior stays an unorganized solid mass"],"<b>Model answer:</b> Earth's layers exist because its interior melted (heated by radioactive decay, accretion and gravitational forces) and then segregated: high-density materials sank toward the centre and low-density materials rose toward the surface. With no melting on Pluto, segregation could not take place, so distinct layers could not form; Pluto's interior would remain a large, solid, unorganized mass of mixed elements and minerals rather than a layered structure.<br><br><b>Marking points (2 marks):</b> 1 mark for indicating that segregation was unable to occur because there was no melting (no sufficient sources of heat); 1 mark for indicating that distinct layers could not form without segregation.",{});}]),["No melting means no segregation."]);
 
 // Source: Sample final exam, item 76, 2 marks; marking points from the official answer key.
-E("es-u1-cr-q07",1,["EA12.1.2"],3,"var",varset([function(){return textq("Based on the information below, answer the question that follows. A recently discovered planet in our solar system has been found to be a mass of entirely solid rock. Several large deposits of pure nickel and iron were found near the surface. Advanced seismic records showed that there are several large regions of silicate minerals at depth. How does this planet differ in structure from present day Earth? Explain a process that must occur for this planet to acquire Earth's structure.",["unlike Earth, the planet never underwent segregation","its interior would have to melt so that gravity could sort its materials by density"],"<b>Model answer:</b> Unlike Earth, this planet did not experience segregation. The evidence is the unsorted distribution of its materials: high-density nickel and iron sit near the surface and low-density silicate minerals lie at depth, the reverse of Earth, and the planet is one solid mass rather than Earth's structure of solid, liquid and plastic-like layers. For the planet to acquire Earth's structure, its interior would have to melt (through heat from impacts and radioactive decay) so that gravity could segregate the material by density, sinking the nickel and iron to form a core and floating the silicates upward.<br><br><b>Marking points (2 marks):</b> 1 mark for indicating that, unlike Earth, the planet did not experience segregation; 1 mark for the supporting evidence (dense materials near the surface, light materials at depth, no layered states) and the melting that segregation requires. (House fix: the sample final printed 'nickle'; the standard spelling is 'nickel'.)",{});}]),["Compare where the planet's materials sit with where Earth's sit."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The evidence pattern (dense minerals at the surface, light ones at depth) is read by the one inference the section teaches, and the remedy asked for is the same taught melting-and-segregation account.
+// LEVELBASIS: es-u1-cr-q07=the taught segregation inference applied to the reversed density pattern
+E("es-u1-cr-q07",1,["EA12.1.2"],2,"var",varset([function(){return textq("Based on the information below, answer the question that follows. A recently discovered planet in our solar system has been found to be a mass of entirely solid rock. Several large deposits of pure nickel and iron were found near the surface. Advanced seismic records showed that there are several large regions of silicate minerals at depth. How does this planet differ in structure from present day Earth? Explain a process that must occur for this planet to acquire Earth's structure.",["unlike Earth, the planet never underwent segregation","its interior would have to melt so that gravity could sort its materials by density"],"<b>Model answer:</b> Unlike Earth, this planet did not experience segregation. The evidence is the unsorted distribution of its materials: high-density nickel and iron sit near the surface and low-density silicate minerals lie at depth, the reverse of Earth, and the planet is one solid mass rather than Earth's structure of solid, liquid and plastic-like layers. For the planet to acquire Earth's structure, its interior would have to melt (through heat from impacts and radioactive decay) so that gravity could segregate the material by density, sinking the nickel and iron to form a core and floating the silicates upward.<br><br><b>Marking points (2 marks):</b> 1 mark for indicating that, unlike Earth, the planet did not experience segregation; 1 mark for the supporting evidence (dense materials near the surface, light materials at depth, no layered states) and the melting that segregation requires. (House fix: the sample final printed 'nickle'; the standard spelling is 'nickel'.)",{});}]),["Compare where the planet's materials sit with where Earth's sit."]);
 
 // EA12.1.4
 // Source: Authored for this bank from the curriculum guide's elaboration of EA12.1.4.

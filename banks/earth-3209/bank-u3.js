@@ -17,6 +17,240 @@
 // CRMARKS: es-u3-cr-q17=2
 // CRMARKS: es-u3-cr-q18=3
 // CRMARKS: es-u3-cr-q19=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: es-u3-31-q01=2
+// CRMARKS: es-u3-31-q02=2
+// CRMARKS: es-u3-31-q03=2
+// CRMARKS: es-u3-32-q01=2
+// CRMARKS: es-u3-32-q02=2
+// CRMARKS: es-u3-32-q03=2
+// CRMARKS: es-u3-33-q01=2
+// CRMARKS: es-u3-33-q02=2
+// CRMARKS: es-u3-33-q03=2
+// CRMARKS: es-u3-34-q02=2
+// CRMARKS: es-u3-35-q01=3
+// CRMARKS: es-u3-35-q02=2
+// CRMARKS: es-u3-36-q02=2
+// CRMARKS: es-u3-36-q03=2
+// CRMARKS: es-u3-36-q04=2
+// CRMARKS: es-u3-37-q01=2
+// CRMARKS: es-u3-37-q02=2
+// CRMARKS: es-u3-38-q01=2
+// CRMARKS: es-u3-38-q02=2
+// CRMARKS: es-u3-38-q03=2
+// CRMARKS: es-u3-39-q01=2
+// CRMARKS: es-u3-39-q02=2
+// CRMARKS: es-u3-39-q03=2
+// CRMARKS: es-u3-39-q04=2
+// CRMARKS: es-u3-39-q05=2
+// CRMARKS: es-u3-39-q06=3
+// CRMARKS: es-u3-39-q07=2
+// CRMARKS: es-u3-39-q08=2
+// CRMARKS: es-u3-39-q09=2
+// CRMARKS: es-u3-39-q10=2
+// CRMARKS: es-u3-310-q01=2
+// CRMARKS: es-u3-310-q02=2
+// CRMARKS: es-u3-310-q03=3
+// CRMARKS: es-u3-310-q04=3
+// CRMARKS: es-u3-81-q01=2
+// CRMARKS: es-u3-81-q02=2
+// CRMARKS: es-u3-311-q02=2
+// CRMARKS: es-u3-82-q01=2
+// CRMARKS: es-u3-82-q03=3
+// CRMARKS: es-u3-82-q04=2
+// CRMARKS: es-u3-312-q01=2
+// CRMARKS: es-u3-312-q02=2
+// CRMARKS: es-u3-312-q03=2
+// CRMARKS: es-u3-313-q01=3
+// CRMARKS: es-u3-313-q02=2
+// CRMARKS: es-u3-313-q03=2
+// CRMARKS: es-u3-313-q04=2
+// CRMARKS: es-u3-314-q01=2
+// CRMARKS: es-u3-314-q02=3
+// CRMARKS: es-u3-315-q01=2
+// CRMARKS: es-u3-315-q02=2
+// CRMARKS: es-u3-315-q03=2
+// CRMARKS: es-u3-316-q01=2
+// CRMARKS: es-u3-316-q02=2
+// CRMARKS: es-u3-316-q03=2
+// CRMARKS: es-u3-316-q04=2
+// CRMARKS: es-u3-317-q01=2
+// CRMARKS: es-u3-317-q02=2
+// CRMARKS: es-u3-317-q03=2
+// CRMARKS: es-u3-317-q04=4
+// CRMARKS: es-u3-318-q01=2
+// CRMARKS: es-u3-318-q02=2
+// CRMARKS: es-u3-318-q03=3
+// CRMARKS: es-u3-319-q01=2
+// CRMARKS: es-u3-319-q02=2
+// CRMARKS: es-u3-319-q03=3
+// CRMARKS: es-u3-320-q01=2
+// CRMARKS: es-u3-320-q02=2
+// CRMARKS: es-u3-320-q03=2
+// CRMARKS: es-u3-320-q04=2
+// CRMARKS: es-u3-321-q01=2
+// CRMARKS: es-u3-321-q02=2
+// CRMARKS: es-u3-321-q03=2
+// CRMARKS: es-u3-322-q02=2
+// CRMARKS: es-u3-323-q01=2
+// CRMARKS: es-u3-323-q03=2
+// CRMARKS: es-u3-323-q04=4
+// CRMARKS: es-u3-324-q01=2
+// CRMARKS: es-u3-324-q02=2
+// CRMARKS: es-u3-325-q01=2
+// CRMARKS: es-u3-325-q02=2
+// CRMARKS: es-u3-325-q03=2
+// CRMARKS: es-u3-326-q02=2
+// CRMARKS: es-u3-327-q01=2
+// CRMARKS: es-u3-327-q02=2
+// CRMARKS: es-u3-328-q01=2
+// CRMARKS: es-u3-328-q03=2
+// CRMARKS: es-u3-329-q01=2
+// CRMARKS: es-u3-329-q02=2
+// CRMARKS: es-u3-329-q03=2
+// CRMARKS: es-u3-330-q01=2
+// CRMARKS: es-u3-330-q02=3
+// CRMARKS: es-u3-331-q01=2
+// CRMARKS: es-u3-331-q02=2
+// CRMARKS: es-u3-332-q01=2
+// CRMARKS: es-u3-332-q02=2
+// CRMARKS: es-u3-333-q01=2
+// CRMARKS: es-u3-333-q02=3
+// CRMARKS: es-u3-334-q01=2
+// CRMARKS: es-u3-334-q02=3
+// CRMARKS: es-u3-334-q03=2
+// CRMARKS: es-u3-334-q04=4
+// CRMARKS: es-u3-335-q01=2
+// CRMARKS: es-u3-335-q02=2
+// CRMARKS: es-u3-335-q03=2
+// CRMARKS: es-u3-336-q01=2
+// CRMARKS: es-u3-336-q02=2
+// CRMARKS: es-u3-337-q01=3
+// CRMARKS: es-u3-337-q02=2
+// CRMARKS: es-u3-338-q01=2
+// CRMARKS: es-u3-338-q02=2
+// CRMARKS: es-u3-339-q01=2
+// CRMARKS: es-u3-339-q02=2
+// CRMARKS: es-u3-339-q03=2
+// CRMARKS: es-u3-88-q01=2
+// CRMARKS: es-u3-88-q02=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: es-u3-31-q01=a
+// BIMODAL: es-u3-31-q02=a
+// BIMODAL: es-u3-31-q03=a
+// BIMODAL: es-u3-32-q01=a
+// BIMODAL: es-u3-32-q02=a
+// BIMODAL: es-u3-32-q03=a
+// BIMODAL: es-u3-33-q01=a
+// BIMODAL: es-u3-33-q02=a
+// BIMODAL: es-u3-33-q03=a
+// BIMODAL: es-u3-34-q02=a
+// BIMODAL: es-u3-35-q01=b
+// BIMODAL: es-u3-35-q02=a
+// BIMODAL: es-u3-36-q02=a
+// BIMODAL: es-u3-36-q03=a
+// BIMODAL: es-u3-36-q04=a
+// BIMODAL: es-u3-37-q01=a
+// BIMODAL: es-u3-37-q02=a
+// BIMODAL: es-u3-38-q01=a
+// BIMODAL: es-u3-38-q02=a
+// BIMODAL: es-u3-38-q03=a
+// BIMODAL: es-u3-39-q01=a
+// BIMODAL: es-u3-39-q02=a
+// BIMODAL: es-u3-39-q03=a
+// BIMODAL: es-u3-39-q04=a
+// BIMODAL: es-u3-39-q05=a
+// BIMODAL: es-u3-39-q06=a
+// BIMODAL: es-u3-39-q07=a
+// BIMODAL: es-u3-39-q08=a
+// BIMODAL: es-u3-39-q09=a
+// BIMODAL: es-u3-39-q10=a
+// BIMODAL: es-u3-310-q01=a
+// BIMODAL: es-u3-310-q02=a
+// BIMODAL: es-u3-310-q03=a
+// BIMODAL: es-u3-310-q04=a
+// BIMODAL: es-u3-81-q01=a
+// BIMODAL: es-u3-81-q02=a
+// BIMODAL: es-u3-311-q02=a
+// BIMODAL: es-u3-82-q01=a
+// BIMODAL: es-u3-82-q03=a
+// BIMODAL: es-u3-82-q04=a
+// BIMODAL: es-u3-312-q01=a
+// BIMODAL: es-u3-312-q02=a
+// BIMODAL: es-u3-312-q03=a
+// BIMODAL: es-u3-313-q01=a
+// BIMODAL: es-u3-313-q02=a
+// BIMODAL: es-u3-313-q03=a
+// BIMODAL: es-u3-313-q04=a
+// BIMODAL: es-u3-314-q01=a
+// BIMODAL: es-u3-314-q02=a
+// BIMODAL: es-u3-315-q01=a
+// BIMODAL: es-u3-315-q02=a
+// BIMODAL: es-u3-315-q03=a
+// BIMODAL: es-u3-316-q01=a
+// BIMODAL: es-u3-316-q02=a
+// BIMODAL: es-u3-316-q03=a
+// BIMODAL: es-u3-316-q04=a
+// BIMODAL: es-u3-317-q01=a
+// BIMODAL: es-u3-317-q02=a
+// BIMODAL: es-u3-317-q03=a
+// BIMODAL: es-u3-317-q04=b
+// BIMODAL: es-u3-318-q01=a
+// BIMODAL: es-u3-318-q02=a
+// BIMODAL: es-u3-318-q03=a
+// BIMODAL: es-u3-319-q01=a
+// BIMODAL: es-u3-319-q02=a
+// BIMODAL: es-u3-319-q03=b
+// BIMODAL: es-u3-320-q01=a
+// BIMODAL: es-u3-320-q02=a
+// BIMODAL: es-u3-320-q03=a
+// BIMODAL: es-u3-320-q04=a
+// BIMODAL: es-u3-321-q01=a
+// BIMODAL: es-u3-321-q02=a
+// BIMODAL: es-u3-321-q03=a
+// BIMODAL: es-u3-322-q02=a
+// BIMODAL: es-u3-323-q01=a
+// BIMODAL: es-u3-323-q03=a
+// BIMODAL: es-u3-323-q04=b
+// BIMODAL: es-u3-324-q01=a
+// BIMODAL: es-u3-324-q02=a
+// BIMODAL: es-u3-325-q01=a
+// BIMODAL: es-u3-325-q02=a
+// BIMODAL: es-u3-325-q03=a
+// BIMODAL: es-u3-326-q02=a
+// BIMODAL: es-u3-327-q01=a
+// BIMODAL: es-u3-327-q02=a
+// BIMODAL: es-u3-328-q01=a
+// BIMODAL: es-u3-328-q03=a
+// BIMODAL: es-u3-329-q01=a
+// BIMODAL: es-u3-329-q02=a
+// BIMODAL: es-u3-329-q03=a
+// BIMODAL: es-u3-330-q01=a
+// BIMODAL: es-u3-330-q02=b
+// BIMODAL: es-u3-331-q01=a
+// BIMODAL: es-u3-331-q02=a
+// BIMODAL: es-u3-332-q01=a
+// BIMODAL: es-u3-332-q02=a
+// BIMODAL: es-u3-333-q01=a
+// BIMODAL: es-u3-333-q02=a
+// BIMODAL: es-u3-334-q01=a
+// BIMODAL: es-u3-334-q02=a
+// BIMODAL: es-u3-334-q03=a
+// BIMODAL: es-u3-334-q04=b
+// BIMODAL: es-u3-335-q01=a
+// BIMODAL: es-u3-335-q02=a
+// BIMODAL: es-u3-335-q03=a
+// BIMODAL: es-u3-336-q01=a
+// BIMODAL: es-u3-336-q02=a
+// BIMODAL: es-u3-337-q01=b
+// BIMODAL: es-u3-337-q02=a
+// BIMODAL: es-u3-338-q01=a
+// BIMODAL: es-u3-338-q02=a
+// BIMODAL: es-u3-339-q01=a
+// BIMODAL: es-u3-339-q02=a
+// BIMODAL: es-u3-339-q03=a
+// BIMODAL: es-u3-88-q01=a
+// BIMODAL: es-u3-88-q02=a
 // Earth Systems 3209, Unit 3: Earth Materials.
 // Sources: NL public exams June/August 2006-2009 and the Dr Dean sample final
 // (items carried verbatim, house fixes only); Dr Dean chapter tests
@@ -73,7 +307,9 @@ E("es-u3-39-q02",3,["EA12.3.9"],2,"var",varset([function(){return mcq("Given the
 E("es-u3-39-q03",3,["EA12.3.9"],2,"var",varset([function(){return mcq("A prospector is trying to determine the name of a mineral by measuring hardness. The mineral can be scratched by an iron nail and glass but cannot be scratched by a copper penny or fingernail. What is the mineral? (Moh's scale: talc 1, gypsum 2, calcite 3, fluorite 4, apatite 5, feldspar 6, quartz 7, topaz 8, corundum 9, diamond 10. Common objects: fingernail 2.5, copper penny 3.5, iron nail 4.5, glass 5.5, steel file 6.5.)","Fluorite",["Apatite","Calcite","Quartz"],"The mineral's hardness lies between the copper penny (3.5) and the iron nail (4.5): it is scratched by the nail but not by the penny. Fluorite, at hardness 4, is the only listed mineral in that range.",{});}]),["Bracket the hardness between the softest object that scratches it and the hardest that cannot."]);
 E("es-u3-39-q04",3,["EA12.3.9"],2,"var",varset([function(){var q=mcq("Which mineral exhibits the cleavage pattern shown below?","mica",["calcite","feldspar","halite"],"The diagram shows thin, flexible sheets peeling apart, the one-directional cleavage of mica.",{});q.figure='<img src="banks/earth-3209/assets/u3-39-jun08-17.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["Which mineral splits into thin sheets?"]);
 E("es-u3-39-q05",3,["EA12.3.9"],1,"var",varset([function(){return mcq("What is the fracture shown by minerals, such as quartz, that break into smooth, curved surfaces like broken glass?","Conchoidal fracture",["Earthy fracture","Fibrous fracture","Uneven fracture"],"Smooth, curved breakage surfaces like those in broken glass are conchoidal fracture, typical of quartz and glass, which have no cleavage planes.",{});}]),["The name comes from the shell-like curve of the surface."]);
-E("es-u3-39-q06",3,["EA12.3.9","EA12.3.10"],3,"var",varset([function(){return mcq("A mineral sample is glassy, has a hardness of about 6, shows no cleavage, and has a specific gravity of 2.65. Which mineral is it?","Quartz",["Calcite","Fluorite","Orthoclase feldspar"],"The data set fits quartz: hardness 6 to 7, specific gravity 2.65, glassy lustre and no cleavage. Calcite is softer (3) and reacts with acid, fluorite is softer (4) with perfect cleavage, and orthoclase shows two cleavage directions.",{});}]),["Test each candidate against all four measurements, not just one."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Matching a measured property set to a mineral is the section's standard identification exercise; each distractor fails on one listed property.
+// LEVELBASIS: es-u3-39-q06=the taught property-matching identification exercise
+E("es-u3-39-q06",3,["EA12.3.9","EA12.3.10"],2,"var",varset([function(){return mcq("A mineral sample is glassy, has a hardness of about 6, shows no cleavage, and has a specific gravity of 2.65. Which mineral is it?","Quartz",["Calcite","Fluorite","Orthoclase feldspar"],"The data set fits quartz: hardness 6 to 7, specific gravity 2.65, glassy lustre and no cleavage. Calcite is softer (3) and reacts with acid, fluorite is softer (4) with perfect cleavage, and orthoclase shows two cleavage directions.",{});}]),["Test each candidate against all four measurements, not just one."]);
 E("es-u3-39-q07",3,["EA12.3.9"],1,"var",varset([function(){return mcq("A student rubs a mineral sample across an unglazed porcelain plate and examines the colour of the powder left behind. Which mineral property is the student testing?","streak",["cleavage","hardness","lustre"],"The colour of a mineral's powder, produced by rubbing the mineral on unglazed porcelain, is its streak. Streak is a standard identification test because it is usually more consistent than the colour of the mineral sample itself, which can vary with weathering and impurities.",{});}]),["The powder's colour is the property being observed."]);
 E("es-u3-39-q08",3,["EA12.3.9"],1,"var",varset([function(){return mcq("A dark, metallic-looking mineral sample leaves a red-brown powder when it is rubbed on a porcelain plate. Which mineral is it?","hematite",["galena","magnetite","pyrite"],"A red-brown streak is the diagnostic sign of hematite, the iron oxide whose name comes from the Greek word for blood. The sample's dark, metallic appearance is misleading; the streak gives it away. Galena leaves a grey streak, magnetite a black one, and pyrite a greenish-black one.",{});}]),["The streak colour, not the sample's appearance, names this mineral."]);
 E("es-u3-39-q09",3,["EA12.3.9"],1,"var",varset([function(){return mcq("Under an ultraviolet lamp, a sample of fluorite glows bright purple, although it looks pale and colourless in ordinary light. Which mineral property is the sample displaying?","fluorescence",["double refraction","magnetism","radioactivity"],"Glowing under ultraviolet light is fluorescence, the property named after fluorite, the mineral in which the effect was first described. The glow appears while the ultraviolet light shines on the sample and stops when the light is removed.",{});}]),["The property is named after the mineral fluorite itself."]);
@@ -82,8 +318,12 @@ E("es-u3-39-q10",3,["EA12.3.9"],1,"var",varset([function(){return mcq("Which min
 /* ----- EA12.3.10: Identify minerals based on their mineral properties and explain why minerals exhibit different mineral properties ----- */
 E("es-u3-310-q01",3,["EA12.3.10"],2,"var",varset([function(){return mcq("Which best explains why diamond is much harder than graphite?","atomic arrangement",["cleavage","impurities","specific gravity"],"Diamond and graphite have the same composition (carbon) but different atomic arrangements. Diamond's tightly bonded three-dimensional network makes it much harder than graphite's loosely bonded sheets.",{});}]),["Same atoms, different structure."]);
 E("es-u3-310-q02",3,["EA12.3.10"],2,"var",varset([function(){return mcq("Which is the least reliable indicator of a mineral’s identity?","colour",["cleavage","hardness","streak"],"Colour is the least reliable indicator because a single mineral can occur in many colours and many minerals share the same colour. Cleavage, hardness and streak are far more consistent.",{});}]),["Think of quartz, which occurs in many colours."]);
-E("es-u3-310-q03",3,["EA12.3.10"],3,"var",varset([function(){return mcq("The specific gravity of four white-coloured minerals is listed in the chart below. A geologist has discovered a mineral sample that has a mass of 85 grams and a volume of 19.1 milliliters. What is the name of the sample? Mineral Specific Gravity","barite (specific gravity 4.45)",["calcite (specific gravity 2.71)","fluorite (specific gravity 3.18)","quartz (specific gravity 2.65)"],"Specific gravity = 85 g / 19.1 mL = 4.45, which matches barite in the chart.",{});}]),["Compute the specific gravity, then match it to the chart."]);
-E("es-u3-310-q04",3,["EA12.3.10"],3,"var",varset([function(){return mcq("Based on the description below, which type of mineral does the geologist have? A geologist has a sample that looks like quartz. It has a rhombohedral shape and demonstrates double refraction. She places a drop of acid on it and notices bubbles forming.","calcite",["chalcopyrite","diamond","fluorite"],"Rhombohedral shape, double refraction and fizzing in acid are diagnostic of calcite, even though the sample resembles quartz. Quartz does not react with acid and has no cleavage.",{});}]),["The acid test result decides this one."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. One division to get the specific gravity, then a chart match: the section's two-step routine.
+// LEVELBASIS: es-u3-310-q03=compute specific gravity, then match the chart
+E("es-u3-310-q03",3,["EA12.3.10"],2,"var",varset([function(){return mcq("The specific gravity of four white-coloured minerals is listed in the chart below. A geologist has discovered a mineral sample that has a mass of 85 grams and a volume of 19.1 milliliters. What is the name of the sample? Mineral Specific Gravity","barite (specific gravity 4.45)",["calcite (specific gravity 2.71)","fluorite (specific gravity 3.18)","quartz (specific gravity 2.65)"],"Specific gravity = 85 g / 19.1 mL = 4.45, which matches barite in the chart.",{});}]),["Compute the specific gravity, then match it to the chart."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Rhombohedral shape, double refraction and fizzing in acid are the taught diagnostic set for calcite; recognizing the mineral from it is the section's standard identification.
+// LEVELBASIS: es-u3-310-q04=the taught diagnostic property set for calcite
+E("es-u3-310-q04",3,["EA12.3.10"],2,"var",varset([function(){return mcq("Based on the description below, which type of mineral does the geologist have? A geologist has a sample that looks like quartz. It has a rhombohedral shape and demonstrates double refraction. She places a drop of acid on it and notices bubbles forming.","calcite",["chalcopyrite","diamond","fluorite"],"Rhombohedral shape, double refraction and fizzing in acid are diagnostic of calcite, even though the sample resembles quartz. Quartz does not react with acid and has no cleavage.",{});}]),["The acid test result decides this one."]);
 
 /* ----- EA12.8.1: Identify careers that relate to mineral chemistry ----- */
 E("es-u3-81-q01",3,["EA12.8.1"],1,"var",varset([function(){return mcq("Which career works most directly with mineral chemistry, testing ore samples to determine their metal content before a mine makes production decisions?","An assayer in a geochemistry laboratory",["A cartographer drawing topographic maps","A meteorologist forecasting weather","A seismologist monitoring earthquakes"],"Assayers and geochemists analyse the chemical composition of mineral and ore samples, the direct workplace use of mineral chemistry.",{});}]),["The job is analysing what minerals are made of."]);
@@ -96,7 +336,9 @@ E("es-u3-311-q02",3,["EA12.3.11"],2,"var",varset([function(){return mcq("A rock 
 /* ----- EA12.8.2: Analyse the rock cycle as a natural system and explain its structure and dynamics ----- */
 E("es-u3-82-q01",3,["EA12.8.2"],2,"var",varset([function(){var q=mcq("Which rock type will form at location Z in the diagram below?","intrusive igneous",["chemical sedimentary","clastic sedimentary","extrusive igneous"],"Location Z marks magma bodies cooling inside the continental crust. Rock that crystallizes from magma below the surface is intrusive igneous rock.",{});q.figure='<img src="banks/earth-3209/assets/u3-82-jun08-39.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["Find what is happening at Z: magma cooling underground."]);
 E("es-u3-82-q02",3,["EA12.8.2"],2,"var",varset([function(){return mcq("Which statement is true about the rock cycle?","sedimentary rocks may contain igneous and metamorphic rocks",["magma cools and crystallizes to form metamorphic rocks","metamorphic rocks lithify to form sediments","weathering affects only igneous rocks"],"Sedimentary rocks form from fragments of any older rock, so they may contain pieces of igneous and metamorphic rocks. Magma crystallizes into igneous rock, metamorphic rocks weather into sediments rather than lithifying into them, and weathering affects all rock types.",{});}]),["Test each statement against the rock cycle diagram."]);
-E("es-u3-82-q03",3,["EA12.8.2"],3,"var",varset([function(){return mcq("Based on the information below, which rock type(s) would a geologist expect to find? The discovery of a planet reveals no atmosphere or liquid water and plate tectonic activity has been occurring.","igneous only",["igneous and metamorphic","metamorphic only","sedimentary and metamorphic"],"With no atmosphere or liquid water there is no weathering, erosion or deposition, so sedimentary rock cannot form. Plate tectonics still melts and deforms rock, so igneous rock forms and can be changed into metamorphic rock.",{});}]),["Work through which rock types need surface water and air."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Each rock type is checked against the formation conditions the unit teaches; the hardest step, that sedimentary rock needs surface water and air, is the section's named point. (The entry also carries a defect, recorded in the audit table.)
+// LEVELBASIS: es-u3-82-q03=checking each rock type against its taught formation conditions
+E("es-u3-82-q03",3,["EA12.8.2"],2,"var",varset([function(){return mcq("Based on the information below, which rock type(s) would a geologist expect to find? The discovery of a planet reveals no atmosphere or liquid water and plate tectonic activity has been occurring.","igneous only",["igneous and metamorphic","metamorphic only","sedimentary and metamorphic"],"With no atmosphere or liquid water there is no weathering, erosion or deposition, so sedimentary rock cannot form. Plate tectonics still melts and deforms rock, so igneous rock forms and can be changed into metamorphic rock.",{});}]),["Work through which rock types need surface water and air."]);
 E("es-u3-82-q04",3,["EA12.8.2"],1,"var",varset([function(){return mcq("Which rock type makes up the great majority of the rocks exposed at Earth's surface?","Sedimentary rocks",["Igneous rocks","Metamorphic rocks","Volcanic rocks"],"Sedimentary rocks cover most of the surface as a thin veneer, even though igneous and metamorphic rocks make up most of the crust's volume below.",{});}]),["Surface exposure and total volume give different answers; this asks about exposure."]);
 
 /* ----- EA12.3.12: Recognize that igneous rocks are classified according to their mineral composition and texture ----- */
@@ -105,14 +347,18 @@ E("es-u3-312-q02",3,["EA12.3.12"],1,"var",varset([function(){return mcq("What is
 E("es-u3-312-q03",3,["EA12.3.12"],2,"var",varset([function(){return mcq("Why can two igneous rocks contain the same minerals yet have different names?","They have different textures.",["Igneous rock names are arbitrary.","They were found in different places.","They have different colours."],"Igneous rocks are named by texture as well as composition: granite and rhyolite hold the same minerals, but granite's coarse texture records slow cooling underground and rhyolite's fine texture records rapid cooling at the surface.",{});}]),["Composition is only half of igneous classification."]);
 
 /* ----- EA12.3.13: Describe how mafic igneous rocks differ from felsic igneous rocks based on chemical composition. ----- */
-E("es-u3-313-q01",3,["EA12.3.13"],3,"var",varset([function(){var q=mcq("From the graph below, which best describes the concentration of pyroxene in felsic and mafic rocks? Felsic Mafic","Felsic: low; Mafic: high",["Felsic: high; Mafic: high","Felsic: high; Mafic: low","Felsic: low; Mafic: low"],"On the chart, pyroxene makes up almost none of the felsic (granite) band but a large share of mafic rocks such as gabbro, so its concentration is low in felsic rocks and high in mafic rocks.",{});q.figure='<img src="banks/earth-3209/assets/u3-313-aug06-24.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["Read the pyroxene band at the granite end and at the gabbro end."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Reading the pyroxene band at the two ends of the classification chart is the taught reading of the unit's canonical figure.
+// LEVELBASIS: es-u3-313-q01=reading the classification chart at its felsic and mafic ends
+E("es-u3-313-q01",3,["EA12.3.13"],2,"var",varset([function(){var q=mcq("From the graph below, which best describes the concentration of pyroxene in felsic and mafic rocks? Felsic Mafic","Felsic: low; Mafic: high",["Felsic: high; Mafic: high","Felsic: high; Mafic: low","Felsic: low; Mafic: low"],"On the chart, pyroxene makes up almost none of the felsic (granite) band but a large share of mafic rocks such as gabbro, so its concentration is low in felsic rocks and high in mafic rocks.",{});q.figure='<img src="banks/earth-3209/assets/u3-313-aug06-24.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["Read the pyroxene band at the granite end and at the gabbro end."]);
 E("es-u3-313-q02",3,["EA12.3.13"],2,"var",varset([function(){return mcq("Which best explains the difference in density between continental and oceanic crust?","composition",["crystallization","porosity","state"],"Oceanic crust is denser because of its mafic composition, rich in iron and magnesium, while continental crust is less dense felsic material. The difference is composition, not porosity or state.",{});}]),["Density differences between the two crusts come from what they are made of."]);
 E("es-u3-313-q03",3,["EA12.3.13"],2,"var",varset([function(){return mcq("What is the correct match for magma composition and environment? Magma Composition Environment","Mafic magma: ridge",["Felsic magma: divergent boundary","Felsic magma: hot spots","Mafic magma: transform boundary"],"Mafic magma is the basaltic magma erupted at ocean ridges, where plates diverge and new oceanic crust forms.",{});}]),["Ocean ridges are built from one magma type."]);
 E("es-u3-313-q04",3,["EA12.3.13"],2,"var",varset([function(){return mcq("To what is a magma's viscosity most directly related?","Its silica content",["Its age","Its colour","Its depth"],"Silica content controls viscosity: silica-rich felsic magma is thick and resistant to flow, while silica-poor mafic magma is runny.",{});}]),["It is a property of the magma's chemistry."]);
 
 /* ----- EA12.3.14: Identify igneous rocks that have similar chemical compositions ----- */
 E("es-u3-314-q01",3,["EA12.3.14"],1,"var",varset([function(){return mcq("Which pair of rocks have the same mineral composition?","gabbro and basalt",["andesite and basalt","andesite and rhyolite","gabbro and rhyolite"],"Gabbro and basalt share the same mafic mineral composition; gabbro is the coarse-grained intrusive form and basalt its fine-grained extrusive equivalent.",{});}]),["Look for an intrusive and extrusive pair with the same composition."]);
-E("es-u3-314-q02",3,["EA12.3.14"],3,"var",varset([function(){return mcq("Using the diagram below, what is the volcanic equivalent of a rock that has 55% plagioclase feldspar, 25% hornblende and 20% pyroxene?","andesite",["basalt","komatiite","rhyolite"],"The percentages plot in the Diorite/Andesite column of the chart: plagioclase is dominant with hornblende and pyroxene. The volcanic (extrusive) equivalent of diorite is andesite.",{});}]),["Find which column the three percentages fit, then take its volcanic rock name."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Plot the percentages in the chart, take the column, then name the volcanic equivalent: the taught chart routine.
+// LEVELBASIS: es-u3-314-q02=the taught classification-chart routine plus the volcanic equivalent
+E("es-u3-314-q02",3,["EA12.3.14"],2,"var",varset([function(){return mcq("Using the diagram below, what is the volcanic equivalent of a rock that has 55% plagioclase feldspar, 25% hornblende and 20% pyroxene?","andesite",["basalt","komatiite","rhyolite"],"The percentages plot in the Diorite/Andesite column of the chart: plagioclase is dominant with hornblende and pyroxene. The volcanic (extrusive) equivalent of diorite is andesite.",{});}]),["Find which column the three percentages fit, then take its volcanic rock name."]);
 
 /* ----- EA12.3.15: Identify igneous rocks based on texture ----- */
 E("es-u3-315-q01",3,["EA12.3.15"],2,"var",varset([function(){var q=mcq("In the diagram below, where would you most likely find a rock with a vesicular texture?","A",["B","C","D"],"Vesicular texture forms where gas bubbles are trapped in lava that solidifies at the surface, which is location A, the top of the surface flow.",{});q.figure='<img src="banks/earth-3209/assets/u3-315-aug06-25.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["Vesicles need lava exposed to the air as it hardens."]);
@@ -129,12 +375,16 @@ E("es-u3-316-q04",3,["EA12.3.16"],2,"var",varset([function(){var q=mcq("Based on
 E("es-u3-317-q01",3,["EA12.3.17"],2,"var",varset([function(){return mcq("Which mineral is found in a greater percentage in andesite than in rhyolite?","plagioclase",["biotite","orthoclase","quartz"],"Moving from rhyolite to andesite, the melt becomes more mafic and plagioclase feldspar increases, while quartz, orthoclase and biotite decrease.",{});}]),["Compare the two rocks on the composition chart."]);
 E("es-u3-317-q02",3,["EA12.3.17"],1,"var",varset([function(){var q=mcq("Based on the diagram below, which mineral is found in most igneous rocks?","plagioclase feldspar",["biotite","olivine","potassium feldspar"],"Plagioclase feldspar spans the widest band on the composition chart, appearing in nearly every igneous rock type from granite to peridotite.",{});q.figure='<img src="banks/earth-3209/assets/u3-317-aug08-21.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["Find the mineral whose band crosses the most rock columns."]);
 E("es-u3-317-q03",3,["EA12.3.17"],2,"var",varset([function(){return mcq("According to Bowen's reaction series, igneous rocks made mainly of feldspar and quartz, the last minerals to crystallize from a cooling magma, have which composition?","Granitic (felsic)",["Basaltic (mafic)","Intermediate","Ultramafic"],"Quartz and feldspar crystallize last, at the lowest temperatures in Bowen's series, and rocks built from them have a granitic, or felsic, composition.",{});}]),["The last minerals to form are the light-coloured, silica-rich ones."]);
-E("es-u3-317-q04",3,["EA12.3.17"],3,"var",varset([function(){return mcq("A basaltic magma begins to crystallize. Using Bowen's reaction series, which minerals crystallize first, and what happens to the composition of the magma that remains?","Olivine and calcium-rich plagioclase crystallize first, leaving the remaining magma richer in silica.",["Quartz and potassium feldspar crystallize first, leaving the remaining magma richer in iron.","Olivine and calcium-rich plagioclase crystallize first, leaving the remaining magma richer in iron and magnesium.","Quartz and potassium feldspar crystallize first, leaving the remaining magma richer in silica."],"Bowen's series starts at the highest temperatures with olivine and calcium-rich plagioclase. Removing those iron, magnesium and calcium-rich crystals leaves the leftover melt progressively richer in silica, which is how one parent magma can produce a range of rock types.",{});}]),["The first crystals are the high-temperature, mafic ones; removing them changes what is left behind."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The first crystals and the silica enrichment of the remaining melt are the two taught statements of Bowen's series and fractional crystallization.
+// LEVELBASIS: es-u3-317-q04=the taught Bowen's series order and its taught consequence for the melt
+E("es-u3-317-q04",3,["EA12.3.17"],2,"var",varset([function(){return mcq("A basaltic magma begins to crystallize. Using Bowen's reaction series, which minerals crystallize first, and what happens to the composition of the magma that remains?","Olivine and calcium-rich plagioclase crystallize first, leaving the remaining magma richer in silica.",["Quartz and potassium feldspar crystallize first, leaving the remaining magma richer in iron.","Olivine and calcium-rich plagioclase crystallize first, leaving the remaining magma richer in iron and magnesium.","Quartz and potassium feldspar crystallize first, leaving the remaining magma richer in silica."],"Bowen's series starts at the highest temperatures with olivine and calcium-rich plagioclase. Removing those iron, magnesium and calcium-rich crystals leaves the leftover melt progressively richer in silica, which is how one parent magma can produce a range of rock types.",{});}]),["The first crystals are the high-temperature, mafic ones; removing them changes what is left behind."]);
 
 /* ----- EA12.3.18: Identify igneous rocks based on mineral composition and texture ----- */
 E("es-u3-318-q01",3,["EA12.3.18"],2,"var",varset([function(){return mcq("Which rock type is matched to the correct characteristics? Rock Type Silica Content Crystal Content","Granite: high silica, large crystals",["Basalt: high silica, large crystals","Gabbro: low silica, small crystals","Rhyolite: low silica, small crystals"],"Granite is a high-silica rock with large, coarse crystals from slow cooling underground. Basalt is low silica, gabbro has small crystals only in its extrusive pair, and rhyolite is high silica.",{});}]),["Check both columns for each row."]);
 E("es-u3-318-q02",3,["EA12.3.18"],1,"var",varset([function(){return mcq("Which igneous rock is matched with its correct texture? Rock Texture","Granite: coarse",["Basalt: glassy","Obsidian: fine","Rhyolite: porphyritic"],"Granite is coarse grained from slow cooling at depth. Basalt is fine grained rather than glassy, obsidian is glassy rather than fine, and rhyolite is fine grained unless it carries phenocrysts.",{});}]),["Match each rock to the texture its cooling history produces."]);
-E("es-u3-318-q03",3,["EA12.3.18"],3,"var",varset([function(){var q=mcq("Using the description and diagram below, which is the rock’s classification and type? • coarse-grained • 20 % olivine • 50 % pyroxene • 30 % calcium-rich plagioclase feldspar","mafic and gabbro",["felsic and granite","felsic and rhyolite","mafic and basalt"],"Olivine, pyroxene and calcium-rich plagioclase are the mafic minerals, and the coarse grain size means the rock cooled slowly underground. The mafic intrusive rock is gabbro.",{});q.figure='<img src="banks/earth-3209/assets/u3-318-aug09-21.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["Composition first (mafic), then grain size (intrusive)."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Composition gives mafic, grain size gives intrusive, the chart gives gabbro: the taught classification routine.
+// LEVELBASIS: es-u3-318-q03=the taught composition-plus-grain-size classification routine
+E("es-u3-318-q03",3,["EA12.3.18"],2,"var",varset([function(){var q=mcq("Using the description and diagram below, which is the rock’s classification and type? • coarse-grained • 20 % olivine • 50 % pyroxene • 30 % calcium-rich plagioclase feldspar","mafic and gabbro",["felsic and granite","felsic and rhyolite","mafic and basalt"],"Olivine, pyroxene and calcium-rich plagioclase are the mafic minerals, and the coarse grain size means the rock cooled slowly underground. The mafic intrusive rock is gabbro.",{});q.figure='<img src="banks/earth-3209/assets/u3-318-aug09-21.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["Composition first (mafic), then grain size (intrusive)."]);
 
 /* ----- EA12.3.19: Describe the formation of kimberlite and its relationship with diamond deposits ----- */
 E("es-u3-319-q01",3,["EA12.3.19"],2,"var",varset([function(){return mcq("Based on the statement below, which is the correct match between mineral and rock type? Beneath a circular lake is a carrot-shaped deposit of ultramafic composition. Mineral Rock Type","diamond kimberlite",["diamond gabbro","gold gabbro","gold kimberlite"],"A carrot-shaped ultramafic pipe beneath a circular lake (a kimberlite pipe) is the host rock for diamonds, so the match is diamond and kimberlite.",{});}]),["The carrot-shaped pipe is the signature of one rock type."]);
@@ -162,6 +412,8 @@ E("es-u3-322-q02",3,["EA12.3.22"],2,"var",varset([function(){return mcq("Which r
 E("es-u3-323-q01",3,["EA12.3.23"],2,"var",varset([function(){var q=mcq("What would a geologist determine from the section of sedimentary rock below?","Feldspar grains have traveled a shorter distance than other types of grains.",["Feldspar grains are harder than other types of grains.","Quartz grains are softer than other types of grains.","Quartz grains have traveled a shorter distance than other types of grains."],"In the section, the feldspar grains are still angular while the quartz grains are rounded. Feldspar is softer and weathers quickly, so angular feldspar grains cannot have travelled far; they were deposited a shorter distance from their source.",{});q.figure='<img src="banks/earth-3209/assets/u3-323-jun08-24.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["Angular grains have not been transported far, and feldspar does not survive long trips."]);
 E("es-u3-323-q02",3,["EA12.3.23"],1,"var",varset([function(){var q=mcq("Which diagram shows a well-sorted sediment?","",["","",""],"Diagram A shows grains that are all about the same size, which is what well sorted means. The other diagrams mix large and small grains.",{});q.figure='<img src="banks/earth-3209/assets/u3-323-jun08-26.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["Well sorted means a narrow size range."]);
 E("es-u3-323-q03",3,["EA12.3.23"],2,"var",varset([function(){return mcq("Which property best distinguishes sediment deposited by a river from sediment deposited by a glacier?","amount of sediment sorting",["age of fossils found in the sediment","mineral composition of the sediment","thickness of sediment layers"],"River sediment is sorted by flowing water, while a glacier deposits its load unsorted, so the amount of sorting best distinguishes the two.",{});}]),["Think about what moving water does that ice does not."]);
+// Level 3 audit Nov 29, 2026: Held at Level 3. The two pieces of evidence point different ways: rounding records long transport while the wide size range records no sorting. Each distractor fails on a different one of the two, so the key is reached only by weighing both against every option. Judgement test.
+// LEVELBASIS: es-u3-323-q04=judgement: reconciling rounding against sorting to choose the transporting agent
 E("es-u3-323-q04",3,["EA12.3.23"],3,"var",varset([function(){return mcq("A sandstone contains grains that are well rounded but range widely in size from fine sand to pebbles. What does this combination indicate about the sediment's history?","The grains were transported far enough to be rounded, but were deposited by an agent, such as a glacier or debris flow, that did not sort them by size.",["The grains were deposited close to their source, where a fast, turbulent river rounded them quickly but had no time to sort them by size.","The grains were transported a long distance by a steady river that rounded them by abrasion and sorted them thoroughly on the way.","The grains formed in place where the bedrock weathered, so no transporting agent ever moved, rounded or arranged them."],"Rounding records a long transport history, but the wide size range shows poor sorting. Running water rounds and sorts together, so the mismatch points to an agent like ice or a debris flow, which carries all sizes and drops them together.",{});}]),["Treat rounding and sorting as two separate pieces of evidence."]);
 
 /* ----- EA12.3.24: Relate particle size to current velocity ----- */
@@ -207,13 +459,19 @@ E("es-u3-332-q03",3,["EA12.3.32"],1,"var",varset([function(){return mcq("Which i
 
 /* ----- EA12.3.33: Describe possible changes that result from metamorphism ----- */
 E("es-u3-333-q01",3,["EA12.3.33"],1,"var",varset([function(){return mcq("Which metamorphic rock has undergone the highest grade of change?","gneiss",["phyllite","schist","slate"],"Of the shale family listed, gneiss has undergone the highest grade of metamorphic change, through slate, phyllite and schist as grade increases.",{});}]),["Order the four rocks from low grade to high grade."]);
-E("es-u3-333-q02",3,["EA12.3.33"],3,"var",varset([function(){return mcq("Which is the correct sequence in the metamorphism of shale?","slate þ phyllite þ schist þ gneiss",["phyllite þ gneiss þ slate þ schist","phyllite þ slate þ gneiss þ schist","slate þ schist þ phyllite þ gneiss"],"With increasing grade, shale changes to slate, then phyllite, then schist, and finally gneiss.",{});}]),["Follow the shale family from low grade to high grade."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 1. The sequence slate, phyllite, schist, gneiss is reproduced from memory; the key is the same on every deal and the options are its permutations. One recalled list decides it, with no procedure. (The options also carry an encoding defect, recorded in the audit table.)
+// LEVELBASIS: es-u3-333-q02=recall of the taught shale metamorphic sequence
+E("es-u3-333-q02",3,["EA12.3.33"],1,"var",varset([function(){return mcq("Which is the correct sequence in the metamorphism of shale?","slate þ phyllite þ schist þ gneiss",["phyllite þ gneiss þ slate þ schist","phyllite þ slate þ gneiss þ schist","slate þ schist þ phyllite þ gneiss"],"With increasing grade, shale changes to slate, then phyllite, then schist, and finally gneiss.",{});}]),["Follow the shale family from low grade to high grade."]);
 
 /* ----- EA12.3.34: Describe the result of selected rocks being metamorphosed ----- */
 E("es-u3-334-q01",3,["EA12.3.34"],2,"var",varset([function(){var q=mcq("What type of rock will form from the contact metamorphism at Y in the diagram below?","quartzite",["marble","schist","slate"],"At Y the intrusion's heat acts on sandstone, which recrystallizes into quartzite, a nonfoliated metamorphic rock. Marble forms from limestone, and schist and slate are foliated products of shale.",{});q.figure='<img src="banks/earth-3209/assets/u3-334-jun08-23.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["Name the parent rock at Y first, then its metamorphic product."]);
-E("es-u3-334-q02",3,["EA12.3.34"],3,"var",varset([function(){var q=mcq("If the magma chamber in the diagram below is granitic and the continental crust at “X” is granite, which type of metamorphic rock would be found at “Y” and which extrusive igneous rock would form during an eruption occurring at “Z”? Metamorphic Rock at Extrusive Igneous Rock “Y” at “Z”","Metamorphic rock at Y: gneiss; Extrusive igneous rock at Z: rhyolite",["Metamorphic rock at Y: gneiss; Extrusive igneous rock at Z: basalt","Metamorphic rock at Y: marble; Extrusive igneous rock at Z: basalt","Metamorphic rock at Y: marble; Extrusive igneous rock at Z: rhyolite"],"Granite metamorphosed by the heat of the magma chamber becomes gneiss at Y, and the granitic (felsic) magma erupting at Z cools as rhyolite, its extrusive equivalent.",{});q.figure='<img src="banks/earth-3209/assets/u3-334-final-27.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["Y takes the parent rock (granite) plus heat; Z takes the magma type (granitic) to the surface."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Granite recrystallizes to gneiss and granitic magma erupts as rhyolite: two taught identifications read off the diagram.
+// LEVELBASIS: es-u3-334-q02=two taught identifications: granite to gneiss, granitic magma to rhyolite
+E("es-u3-334-q02",3,["EA12.3.34"],2,"var",varset([function(){var q=mcq("If the magma chamber in the diagram below is granitic and the continental crust at “X” is granite, which type of metamorphic rock would be found at “Y” and which extrusive igneous rock would form during an eruption occurring at “Z”? Metamorphic Rock at Extrusive Igneous Rock “Y” at “Z”","Metamorphic rock at Y: gneiss; Extrusive igneous rock at Z: rhyolite",["Metamorphic rock at Y: gneiss; Extrusive igneous rock at Z: basalt","Metamorphic rock at Y: marble; Extrusive igneous rock at Z: basalt","Metamorphic rock at Y: marble; Extrusive igneous rock at Z: rhyolite"],"Granite metamorphosed by the heat of the magma chamber becomes gneiss at Y, and the granitic (felsic) magma erupting at Z cools as rhyolite, its extrusive equivalent.",{});q.figure='<img src="banks/earth-3209/assets/u3-334-final-27.png" alt="Diagram for this question" style="max-width:100%;height:auto">';return q;}]),["Y takes the parent rock (granite) plus heat; Z takes the magma type (granitic) to the surface."]);
 E("es-u3-334-q03",3,["EA12.3.34"],2,"var",varset([function(){return mcq("Which is the correct match between parent rock and metamorphic rock? Parent Rock Metamorphic Rock","Black shale: schist",["Granite: marble","Limestone: quartzite","Quartz sandstone: gneiss"],"Black shale metamorphoses into schist at higher grades. Granite forms gneiss, limestone forms marble, and quartz sandstone forms quartzite, so the other pairings are crossed.",{});}]),["Check each parent against its known product."]);
-E("es-u3-334-q04",3,["EA12.3.34"],3,"var",varset([function(){return mcq("A layer of limestone is caught beside a large granite intrusion and is strongly heated, while a nearby layer of the same limestone farther from the intrusion is unchanged. Which rock forms in the heated layer, and why only there?","Marble forms there, because the limestone recrystallized where the intrusion's heat reached it.",["Quartzite forms there, because the limestone recrystallized where the intrusion's heat reached it.","Marble forms there, because the limestone melted and cooled as a new igneous rock.","Slate forms there, because the limestone was squeezed by the intrusion's weight."],"Limestone recrystallizes into marble under the heat of contact metamorphism. The change is confined to the aureole beside the intrusion, which is why the same limestone farther away is unchanged. Marble forms by recrystallization, not melting.",{});}]),["Name the metamorphic product of limestone, then match the process."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Limestone to marble, confined to where the heat reached, is the section's standard account of contact metamorphism.
+// LEVELBASIS: es-u3-334-q04=the taught contact-metamorphism account: limestone to marble in the aureole
+E("es-u3-334-q04",3,["EA12.3.34"],2,"var",varset([function(){return mcq("A layer of limestone is caught beside a large granite intrusion and is strongly heated, while a nearby layer of the same limestone farther from the intrusion is unchanged. Which rock forms in the heated layer, and why only there?","Marble forms there, because the limestone recrystallized where the intrusion's heat reached it.",["Quartzite forms there, because the limestone recrystallized where the intrusion's heat reached it.","Marble forms there, because the limestone melted and cooled as a new igneous rock.","Slate forms there, because the limestone was squeezed by the intrusion's weight."],"Limestone recrystallizes into marble under the heat of contact metamorphism. The change is confined to the aureole beside the intrusion, which is why the same limestone farther away is unchanged. Marble forms by recrystallization, not melting.",{});}]),["Name the metamorphic product of limestone, then match the process."]);
 
 /* ----- EA12.3.35: Contrast the two types of metamorphism ----- */
 E("es-u3-335-q01",3,["EA12.3.35"],1,"var",varset([function(){return mcq("Which occurs at the boundary of an igneous intrusion and existing rock?","contact metamorphism",["cross bedding","pillow basalts","regional metamorphism"],"Where an igneous intrusion meets existing rock, the heat bakes the rock at the boundary: contact metamorphism.",{});}]),["Intrusion boundaries are the classic setting for one type."]);
@@ -269,7 +527,9 @@ E("es-u3-cr-q08",3,["EA12.3.16"],2,"var",varset([function(){return textq("Descri
 E("es-u3-cr-q09",3,["EA12.3.18"],2,"var",varset([function(){return textq("Briefly describe how a geologist would use texture and mineral composition to determine the type of igneous rock.",["texture records the cooling environment and rate; composition groups the rock as felsic, intermediate, mafic or ultramafic"],"<b>Model answer:</b> Texture (the size, shape and arrangement of the crystals) records the cooling environment and rate: fast cooling gives a glassy or fine (aphanitic) texture, and slow cooling gives a coarse (phaneritic) texture. Mineral composition records the melt's chemistry: the proportions of quartz, feldspars, pyroxene, amphibole and olivine place the rock in the felsic, intermediate, mafic or ultramafic family. Texture and composition together name the rock (for example, coarse grained and felsic is granite).<br><br><b>Marking points (3 marks):</b> 1.5 marks for texture correctly explained and tied to cooling; 1.5 marks for composition correctly explained and tied to rock families.",{});}]));
 
 /* ----- Constructed-Response Practice ----- */
-E("es-u3-cr-q10",3,["EA12.3.19"],3,"var",varset([function(){return textq("Describe the formation of kimberlite and explain its relationship with diamond deposits.",["kimberlite is an ultramafic magma from deep in the mantle that erupts rapidly through carrot-shaped pipes, carrying diamonds formed at depth to the surface"],"<b>Model answer:</b> Kimberlite is an ultramafic magma that originates deep in the mantle, at depths where the pressure is high enough for diamond, rather than graphite, to be the stable form of carbon. Gas-charged kimberlite magma rises extremely rapidly and erupts through narrow, carrot-shaped pipes. Diamond crystals that formed at depth are picked up and carried to the surface as foreign fragments (xenocrysts) before they can convert to graphite, which is why kimberlite pipes are mined as the world's primary source of natural diamonds.<br><br><b>Marking points (3 marks):</b> 1 mark for the deep mantle (ultramafic) origin; 1 mark for rapid ascent through pipes; 1 mark for diamonds forming at depth and being carried up as passengers, not crystallizing from the kimberlite itself.",{});}]));
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The kimberlite account (deep ultramafic magma, rapid pipe ascent, diamonds carried up as passengers) is the section's set piece, produced as taught.
+// LEVELBASIS: es-u3-cr-q10=the taught kimberlite and diamond account produced
+E("es-u3-cr-q10",3,["EA12.3.19"],2,"var",varset([function(){return textq("Describe the formation of kimberlite and explain its relationship with diamond deposits.",["kimberlite is an ultramafic magma from deep in the mantle that erupts rapidly through carrot-shaped pipes, carrying diamonds formed at depth to the surface"],"<b>Model answer:</b> Kimberlite is an ultramafic magma that originates deep in the mantle, at depths where the pressure is high enough for diamond, rather than graphite, to be the stable form of carbon. Gas-charged kimberlite magma rises extremely rapidly and erupts through narrow, carrot-shaped pipes. Diamond crystals that formed at depth are picked up and carried to the surface as foreign fragments (xenocrysts) before they can convert to graphite, which is why kimberlite pipes are mined as the world's primary source of natural diamonds.<br><br><b>Marking points (3 marks):</b> 1 mark for the deep mantle (ultramafic) origin; 1 mark for rapid ascent through pipes; 1 mark for diamonds forming at depth and being carried up as passengers, not crystallizing from the kimberlite itself.",{});}]));
 
 /* ----- Constructed-Response Practice ----- */
 E("es-u3-cr-q11",3,["EA12.3.20"],2,"var",varset([function(){return textq("In relation to the rock cycle, explain two processes responsible for the formation of sedimentary rocks.",["compaction and cementation"],"<b>Model answer:</b> Sediment becomes rock by lithification (diagenesis), in two stages. (1) Compaction: as more sediment piles on top, its weight squeezes the grains closer together, reducing pore space and driving out water. (2) Cementation: mineral matter such as silica or calcite, carried in the remaining pore water, precipitates in the spaces between grains and binds them into solid rock.<br><br><b>Marking points (2 marks):</b> 1 mark for each process correctly explained (compaction, cementation), following the official scheme.",{});}]));
@@ -278,22 +538,32 @@ E("es-u3-cr-q11",3,["EA12.3.20"],2,"var",varset([function(){return textq("In rel
 E("es-u3-cr-q12",3,["EA12.3.29"],2,"var",varset([function(){return textq("Give two reasons why swamps provide a suitable environment for coal formation.",["abundant organic material and an oxygen-deficient environment"],"<b>Model answer:</b> Swamps supply (1) abundant organic material from lush plant growth and (2) a low-oxygen (anaerobic) environment in stagnant water, with a lack of decay bacteria, so plant matter accumulates instead of rotting away. Burial then adds the moisture, temperature and compaction conditions that convert the accumulation toward coal.<br><br><b>Marking points (2 marks):</b> 1 mark for any two of: low-oxygen environment, abundant organic material, lack of decay bacteria (official scheme).",{});}]));
 
 /* ----- Constructed-Response Practice ----- */
-E("es-u3-cr-q13",3,["EA12.3.31"],3,"var",varset([function(){return textq("Describe two sedimentary features that can be used to determine if a sedimentary bed has been inverted (i.e., overturned).",["graded bedding with coarse grains at the top, or mud cracks opening downward"],"<b>Model answer:</b> Any two of: (1) Graded bedding: in an overturned bed the coarser sediment is at the top and the finer at the bottom, the reverse of normal settling. (2) Mud cracks: the V-shaped cracks open downward, or the crack edges curl downward, instead of opening upward. (3) Fossils: shells are found with their open (concave) side up. (4) Cross bedding or ripple marks: the truncated and curved surfaces appear reversed from their normal orientation.<br><br><b>Marking points (2 marks):</b> 1 mark for each feature correctly described in its inverted form (maximum 2 marks), following the official scheme.",{});}]));
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The way-up criteria are the section's taught list; stating two of them in their inverted form is the standard exercise for this indicator.
+// LEVELBASIS: es-u3-cr-q13=the taught way-up criteria stated in inverted form
+E("es-u3-cr-q13",3,["EA12.3.31"],2,"var",varset([function(){return textq("Describe two sedimentary features that can be used to determine if a sedimentary bed has been inverted (i.e., overturned).",["graded bedding with coarse grains at the top, or mud cracks opening downward"],"<b>Model answer:</b> Any two of: (1) Graded bedding: in an overturned bed the coarser sediment is at the top and the finer at the bottom, the reverse of normal settling. (2) Mud cracks: the V-shaped cracks open downward, or the crack edges curl downward, instead of opening upward. (3) Fossils: shells are found with their open (concave) side up. (4) Cross bedding or ripple marks: the truncated and curved surfaces appear reversed from their normal orientation.<br><br><b>Marking points (2 marks):</b> 1 mark for each feature correctly described in its inverted form (maximum 2 marks), following the official scheme.",{});}]));
 
 /* ----- Constructed-Response Practice ----- */
-E("es-u3-cr-q14",3,["EA12.3.31"],3,"var",varset([function(){return textq("With reference to the rock cycle, describe two reasons that account for over 40 percent of the sedimentary rocks on Earth's surface being younger than 100 million years.",["older sedimentary rocks have had more time to be weathered and eroded away, or to be recycled by melting and subduction"],"<b>Model answer:</b> Any two of: (1) Time for destruction: older sedimentary rocks have been exposed to weathering and erosion for longer, so a smaller share of them survives. (2) Recycling: with time, sedimentary rocks are increasingly likely to have been buried, melted back into magma (returning as igneous rock), metamorphosed, or subducted, removing them from the sedimentary record. Younger rocks have simply had less opportunity to be destroyed or recycled.<br><br><b>Marking points (2 marks):</b> 1 mark for each valid rock-cycle reason (maximum 2 marks), following the sample answer key.",{});}]));
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Destruction over time and recycling through the rock cycle are the taught reasons; the item asks for the standard explanation.
+// LEVELBASIS: es-u3-cr-q14=the taught rock-cycle explanation for the youth of sedimentary rock
+E("es-u3-cr-q14",3,["EA12.3.31"],2,"var",varset([function(){return textq("With reference to the rock cycle, describe two reasons that account for over 40 percent of the sedimentary rocks on Earth's surface being younger than 100 million years.",["older sedimentary rocks have had more time to be weathered and eroded away, or to be recycled by melting and subduction"],"<b>Model answer:</b> Any two of: (1) Time for destruction: older sedimentary rocks have been exposed to weathering and erosion for longer, so a smaller share of them survives. (2) Recycling: with time, sedimentary rocks are increasingly likely to have been buried, melted back into magma (returning as igneous rock), metamorphosed, or subducted, removing them from the sedimentary record. Younger rocks have simply had less opportunity to be destroyed or recycled.<br><br><b>Marking points (2 marks):</b> 1 mark for each valid rock-cycle reason (maximum 2 marks), following the sample answer key.",{});}]));
 
 /* ----- Constructed-Response Practice ----- */
 E("es-u3-cr-q15",3,["EA12.3.32"],2,"var",varset([function(){return textq("Explain how sedimentary rocks may eventually form metamorphic rocks.",["sedimentary rocks buried and exposed to heat, pressure and chemically active fluids recrystallize into metamorphic rocks"],"<b>Model answer:</b> Sedimentary rocks become metamorphic rocks when burial or tectonics exposes them to high heat, high pressure, or chemically active fluids. Heat bakes the rock and can grow new minerals; pressure compacts and aligns minerals (producing foliation); fluids change the chemistry. The rock recrystallizes in the solid state: for example, shale becomes slate, then phyllite, schist and gneiss as the grade increases.<br><br><b>Marking points (2 marks):</b> 1 mark for naming the metamorphic conditions (heat, pressure, fluids); 1 mark for explaining the change as recrystallization in the solid state, ideally with an example.",{});}]));
 
 /* ----- Constructed-Response Practice ----- */
-E("es-u3-cr-q16",3,["EA12.3.33"],3,"var",varset([function(){return textq("Explain the sequence of changes that will occur in shale as it is buried deeper and deeper within the folded mountains at a continent-to-continent plate collision.",["shale becomes slate, then phyllite, then schist, then gneiss as grade increases"],"<b>Model answer:</b> As shale is buried deeper, heat and pressure increase and the grade of metamorphism rises in a predictable sequence. Low grade: shale recrystallizes into slate, a hard rock that splits along flat cleavage. Increasing grade: slate becomes phyllite, with a slight sheen from growing mica. Higher grade: phyllite becomes schist, with visible mica crystals and strong foliation. Highest grade: schist becomes gneiss, with minerals segregated into light and dark bands.<br><br><b>Marking points (3 marks):</b> 1 mark for the driving conditions (rising heat and pressure with burial); 2 marks for the correct sequence (slate, phyllite, schist, gneiss) with at least two correct descriptions of the changes.",{});}]));
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The shale sequence with its grade descriptions is the section's set piece, produced in order.
+// LEVELBASIS: es-u3-cr-q16=the taught shale metamorphic sequence produced with its descriptions
+E("es-u3-cr-q16",3,["EA12.3.33"],2,"var",varset([function(){return textq("Explain the sequence of changes that will occur in shale as it is buried deeper and deeper within the folded mountains at a continent-to-continent plate collision.",["shale becomes slate, then phyllite, then schist, then gneiss as grade increases"],"<b>Model answer:</b> As shale is buried deeper, heat and pressure increase and the grade of metamorphism rises in a predictable sequence. Low grade: shale recrystallizes into slate, a hard rock that splits along flat cleavage. Increasing grade: slate becomes phyllite, with a slight sheen from growing mica. Higher grade: phyllite becomes schist, with visible mica crystals and strong foliation. Highest grade: schist becomes gneiss, with minerals segregated into light and dark bands.<br><br><b>Marking points (3 marks):</b> 1 mark for the driving conditions (rising heat and pressure with burial); 2 marks for the correct sequence (slate, phyllite, schist, gneiss) with at least two correct descriptions of the changes.",{});}]));
 
 /* ----- Constructed-Response Practice ----- */
-E("es-u3-cr-q17",3,["EA12.3.34","EA12.3.29"],3,"var",varset([function(){return textq("Why is anthracite often found in association with slate rather than shale or sandstone?",["anthracite and slate are both metamorphic products formed under similar heat and pressure, while shale and sandstone are unmetamorphosed sedimentary rocks"],"<b>Model answer:</b> Anthracite is the highest grade of coal and slate is a low-grade metamorphic rock; both are metamorphic in origin and form under similar conditions of heat and pressure, so they occur together in deformed, metamorphosed terrain. Shale and sandstone are sedimentary rocks that have not undergone those conditions.<br><br><b>Marking points (2 marks):</b> 1 mark for recognizing anthracite and slate as metamorphic products of similar conditions; 1 mark for recognizing shale and sandstone as sedimentary (official scheme).",{});}]));
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. One taught inference, that anthracite and slate are both metamorphic products of similar conditions, carries the whole item.
+// LEVELBASIS: es-u3-cr-q17=one taught inference: both are metamorphic products
+E("es-u3-cr-q17",3,["EA12.3.34","EA12.3.29"],2,"var",varset([function(){return textq("Why is anthracite often found in association with slate rather than shale or sandstone?",["anthracite and slate are both metamorphic products formed under similar heat and pressure, while shale and sandstone are unmetamorphosed sedimentary rocks"],"<b>Model answer:</b> Anthracite is the highest grade of coal and slate is a low-grade metamorphic rock; both are metamorphic in origin and form under similar conditions of heat and pressure, so they occur together in deformed, metamorphosed terrain. Shale and sandstone are sedimentary rocks that have not undergone those conditions.<br><br><b>Marking points (2 marks):</b> 1 mark for recognizing anthracite and slate as metamorphic products of similar conditions; 1 mark for recognizing shale and sandstone as sedimentary (official scheme).",{});}]));
 
 /* ----- Constructed-Response Practice ----- */
-E("es-u3-cr-q18",3,["EA12.3.35"],3,"var",varset([function(){return textq("Explain the difference between regional metamorphism and contact metamorphism within a mountain environment. Include a labelled diagram with your answer.",["regional metamorphism changes rock over a large area under heat and directed pressure; contact metamorphism bakes rock locally around an intrusion with heat alone"],"<b>Model answer:</b> Regional metamorphism: both heat and directed pressure act together over a large area, as in the deep interior of a mountain belt, producing foliated rocks such as schist and gneiss. Contact metamorphism: heat from a nearby magma body alone bakes the surrounding rock over a small area (an aureole), producing nonfoliated rocks such as hornfels or marble. A labelled diagram should show a magma body with a narrow baked zone around it, set within a much larger region of folded, foliated rock.<br><br><b>Marking points (3 marks):</b> 1 mark for regional (heat plus pressure, large area); 1 mark for contact (heat only, small area around an intrusion); 1 mark for a labelled diagram showing both settings.",{});}]));
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The regional-versus-contact contrast is the section's standard comparison, produced with its standard diagram.
+// LEVELBASIS: es-u3-cr-q18=the taught regional-versus-contact contrast produced
+E("es-u3-cr-q18",3,["EA12.3.35"],2,"var",varset([function(){return textq("Explain the difference between regional metamorphism and contact metamorphism within a mountain environment. Include a labelled diagram with your answer.",["regional metamorphism changes rock over a large area under heat and directed pressure; contact metamorphism bakes rock locally around an intrusion with heat alone"],"<b>Model answer:</b> Regional metamorphism: both heat and directed pressure act together over a large area, as in the deep interior of a mountain belt, producing foliated rocks such as schist and gneiss. Contact metamorphism: heat from a nearby magma body alone bakes the surrounding rock over a small area (an aureole), producing nonfoliated rocks such as hornfels or marble. A labelled diagram should show a magma body with a narrow baked zone around it, set within a much larger region of folded, foliated rock.<br><br><b>Marking points (3 marks):</b> 1 mark for regional (heat plus pressure, large area); 1 mark for contact (heat only, small area around an intrusion); 1 mark for a labelled diagram showing both settings.",{});}]));
 
 /* ----- Constructed-Response Practice ----- */
 E("es-u3-cr-q19",3,["EA12.3.35"],2,"var",varset([function(){return textq("Explain the relationship between subduction and the formation of both types of metamorphic rocks.",["subduction supplies the heat and pressure for regional metamorphism and the magma whose heat causes contact metamorphism"],"<b>Model answer:</b> At a subduction zone, the sinking plate carries rock to depths of high heat and pressure, and the compression of the collision drives regional metamorphism over a wide area. The subducting plate also generates magma, which rises into the crust; rock baked around those magma bodies undergoes contact metamorphism. Subduction therefore drives both types.<br><br><b>Marking points (2 marks):</b> 1 mark for subduction producing the heat and pressure of regional metamorphism; 1 mark for subduction-generated magma producing contact metamorphism (sample answer key).",{});}]));
