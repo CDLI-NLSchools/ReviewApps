@@ -17,6 +17,7 @@
 // CRMARKS: u2-limit-absvalue=2
 // CRMARKS: u2-sequence-convergence=1
 // CRMARKS: u2-repeating-decimal=2
+// CRMARKS: u2-limit-argument-cr=3
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // CRMARKS: u2-asymptote-behaviour=2
 // CRMARKS: u2-discontinuity-type=2
@@ -50,6 +51,7 @@ function u2qF3(v){var r=Math.round(v*1000)/1000;if(r===Math.round(r))return ""+M
 // LEVELBASIS: u2-removable-redefine=factor, cancel and evaluate the limit; the performance indicator 2.18 names
 // LEVELBASIS: u2-limit-absvalue=one-sided sign analysis of the absolute-value quotient; the taught limit routine
 // LEVELBASIS: u2-limit-error-analysis=error diagnosis; the limit-value variants can be settled by computing the limit and matching
+// LEVELBASIS: u2-limit-argument-cr=error diagnosis of a shown limit argument in written form; the errors are the commonly taught errors to avoid, so grading the argument is a taught routine (Jason's ruling, Nov 30, 2026)
 E("u2-limit-table",2,["2.4"],1,"gen",function(){
   var mode=pick(["cancel","cubic","quad"]);
   var offs=pick([[0.5,0.1,0.01],[0.2,0.05,0.005],[0.1,0.01,0.001],[0.25,0.05,0.01]]);
@@ -633,6 +635,43 @@ E("u2-limit-error-analysis",2,["2.7","2.16"],2,"var",varset([
      "The error is using a decimal: limits at a point must be checked with fractions, never with a decimal value like this one"],
     "The number \\(0.001\\) tests only the right side of \\(0\\). From the left, values such as \\(\\frac{1}{-0.001} = -1000\\) are large and negative, so the two sides disagree completely. The first statement is the accurate one: <b>only the right side was considered, and the two-sided limit does not exist</b>.",
     {v:4});}
+]));
+
+/* Written companion to u2-limit-error-analysis, November 30, 2026
+   (Route 2 extension, Math 3208 Sketch 2, built at Level 2 on Jason's
+   ruling of the same day): the sketch's shown-argument grading does
+   not pass at Level 3, because the errors it turns on are the commonly
+   taught errors to avoid, but Jason approved the written form at
+   Level 2 on one condition: its equations must not mimic the
+   selected-response entry's. None of the five variants reuses an SR
+   equation or a near copy of one, and no (x^2 - a^2)/(x - a) shape
+   appears at all. The variants are a cubic over a linear factor whose
+   0/0 is declared equal to 0, a square root split across the sum
+   inside it, an absolute-value quotient sampled from the right side
+   only, a radical quotient whose 0/0 is declared equal to 1, and a
+   fully correct conjugate argument as the control, so the item cannot
+   be beaten by always answering "invalid". */
+E("u2-limit-argument-cr",2,["2.6","2.7"],2,"var",varset([
+  function(){return textq("A student evaluates \\(\\lim_{x \\to 1} \\frac{x^3 - 1}{x - 1}\\) in three steps. Step 1: substituting \\(x = 1\\) gives \\(\\frac{0}{0}\\). Step 2: \\(\\frac{0}{0} = 0\\). Step 3: therefore the limit is \\(0\\). State whether the argument is valid. If it is not valid, identify the invalid step, explain why it is invalid, and give the correct value of the limit. (3 marks)",
+    ["invalid; step 2; 0/0 is indeterminate; the limit is 3","the argument is invalid and the limit is 3","invalid, the limit is 3"],
+    "The argument is invalid (1 mark). Step 1 is a correct substitution, but the invalid step is Step 2: \\(\\frac{0}{0}\\) is an indeterminate form, not a number, so it cannot be set equal to \\(0\\); it means the method has stalled and the expression must be rewritten before the limit can be found (1 mark). Factoring gives \\(x^3 - 1 = (x - 1)(x^2 + x + 1)\\), and cancelling the common factor, which is legitimate because the limit concerns \\(x \\ne 1\\), leaves \\(x^2 + x + 1\\), whose value at \\(x = 1\\) is \\(3\\) (1 mark). The argument is <b>invalid, and the limit is \\(3\\)</b>.",
+    {v:1});},
+  function(){return textq("A student evaluates \\(\\lim_{x \\to 4} \\sqrt{x + 5}\\) in three steps. Step 1: \\(\\sqrt{x + 5} = \\sqrt{x} + \\sqrt{5}\\). Step 2: substituting \\(x = 4\\) gives \\(\\sqrt{4} + \\sqrt{5} = 2 + \\sqrt{5}\\). Step 3: therefore the limit is \\(2 + \\sqrt{5}\\). State whether the argument is valid. If it is not valid, identify the invalid step, explain why it is invalid, and give the correct value of the limit. (3 marks)",
+    ["invalid; step 1; a square root does not split over a sum; the limit is 3","the argument is invalid and the limit is 3","invalid, the limit is 3"],
+    "The argument is invalid (1 mark). The invalid step is Step 1: a square root does not distribute over a sum, so \\(\\sqrt{x + 5} \\ne \\sqrt{x} + \\sqrt{5}\\) in general; the root law for limits applies to the whole radicand at once, \\(\\lim_{x \\to 4} \\sqrt{x + 5} = \\sqrt{\\lim_{x \\to 4} (x + 5)}\\) (1 mark). That gives \\(\\sqrt{9} = 3\\) (1 mark). The argument is <b>invalid, and the limit is \\(3\\)</b>.",
+    {v:2});},
+  function(){return textq("A student evaluates \\(\\lim_{x \\to -3} \\frac{|x + 3|}{x + 3}\\) in three steps. Step 1: at \\(x = -2.99\\), the quotient is \\(\\frac{0.01}{0.01} = 1\\). Step 2: at \\(x = -2.9\\), the quotient is \\(\\frac{0.1}{0.1} = 1\\). Step 3: the values are both \\(1\\), so the limit is \\(1\\). State whether the argument is valid. If it is not valid, identify the invalid step, explain why it is invalid, and give the correct value of the limit. (3 marks)",
+    ["invalid; only values to the right of -3 were tested; the limit does not exist","the argument is invalid and the limit does not exist","invalid, the limit does not exist"],
+    "The argument is invalid (1 mark). The invalid step is the sampling in Steps 1 and 2: both test values lie to the right of \\(-3\\), so only the right-hand behaviour was examined, and a two-sided limit cannot be settled from one side (1 mark). For \\(x < -3\\), \\(|x + 3| = -(x + 3)\\), so the quotient is \\(-1\\) on the whole left side, while it is \\(1\\) on the right; the one-sided limits disagree, so the two-sided limit does not exist (1 mark). The argument is <b>invalid, and the limit does not exist</b>.",
+    {v:3});},
+  function(){return textq("A student evaluates \\(\\lim_{x \\to 0} \\frac{\\sqrt{x + 16} - 4}{x}\\) in three steps. Step 1: substituting \\(x = 0\\) gives \\(\\frac{4 - 4}{0} = \\frac{0}{0}\\). Step 2: \\(\\frac{0}{0} = 1\\). Step 3: therefore the limit is \\(1\\). State whether the argument is valid. If it is not valid, identify the invalid step, explain why it is invalid, and give the correct value of the limit. (3 marks)",
+    ["invalid; step 2; 0/0 is indeterminate; the limit is 1/8","the argument is invalid and the limit is 1/8","invalid, the limit is \\(\\frac{1}{8}\\)"],
+    "The argument is invalid (1 mark). Step 1 is a correct substitution, but the invalid step is Step 2: \\(\\frac{0}{0}\\) is an indeterminate form, not a number, so it cannot be set equal to \\(1\\); the expression must be rewritten before the limit can be found (1 mark). Multiplying the numerator and the denominator by the conjugate \\(\\sqrt{x + 16} + 4\\) turns the numerator into \\((x + 16) - 16 = x\\), so the quotient is \\(\\frac{x}{x\\left(\\sqrt{x + 16} + 4\\right)} = \\frac{1}{\\sqrt{x + 16} + 4}\\) for \\(x \\ne 0\\), which gives \\(\\frac{1}{4 + 4} = \\frac{1}{8}\\) at \\(x = 0\\) (1 mark). The argument is <b>invalid, and the limit is \\(\\frac{1}{8}\\)</b>.",
+    {v:4});},
+  function(){return textq("A student evaluates \\(\\lim_{x \\to 5} \\frac{\\sqrt{x + 4} - 3}{x - 5}\\) in four steps. Step 1: multiply the numerator and the denominator by \\(\\sqrt{x + 4} + 3\\). Step 2: the numerator becomes \\((x + 4) - 9 = x - 5\\), so the quotient is \\(\\frac{x - 5}{(x - 5)\\left(\\sqrt{x + 4} + 3\\right)}\\). Step 3: cancelling \\(x - 5\\) leaves \\(\\frac{1}{\\sqrt{x + 4} + 3}\\). Step 4: substituting \\(x = 5\\) gives \\(\\frac{1}{3 + 3} = \\frac{1}{6}\\). State whether the argument is valid, and give the correct value of the limit. (3 marks)",
+    ["valid; the limit is 1/6","the argument is valid and the limit is 1/6","valid, the limit is \\(\\frac{1}{6}\\)"],
+    "The argument is valid (1 mark). Every step is legitimate: multiplying by the conjugate \\(\\sqrt{x + 4} + 3\\) is multiplying by a form of \\(1\\), the numerator simplifies to \\(x - 5\\) as stated, and cancelling \\(x - 5\\) is legitimate because the limit concerns \\(x \\ne 5\\) (1 mark). The simplified expression is continuous at \\(x = 5\\), so substituting there is valid and gives \\(\\frac{1}{\\sqrt{9} + 3} = \\frac{1}{6}\\) (1 mark). The argument is <b>valid, and the limit is \\(\\frac{1}{6}\\)</b>.",
+    {v:5});}
 ]));
 
 /* Pure Math review additions, November 13, 2026 (scan build order step 3):
