@@ -30,6 +30,16 @@
    authored three are flagged, holding them out of the mid scope),
    and the final pool holds 137. Figures verified against the
    assembled bank. */
+/* Amendment, November 29, 2026 (Level 3 audit): the audit retagged
+   all 27 of the bank's Level 3 entries (26 to Level 2, 1 to Level 1;
+   Level-3-Review-Bio-3201-2026-11-29.md). Fourteen of them are fixed
+   book MC entries whose levels this gate checks against
+   bio3201-levels.json, so that manifest was amended to the verified
+   state the same day: the 14 records (u1mid:88, u1mid:126, u1mid:128,
+   u1mid:131, u2mid:14, u2mid:33, u2mid:40, u2mid:43, u2mid:45,
+   u2mid:46, u2mid:49, u2fin:28, u2fin:31, u3fin:82) now read level 2
+   with the audit note appended to their why. No bank content was
+   changed to fit this gate; the manifest followed the audit. */
 const fs = require("fs");
 const ROOT = "/home/hatch/workspace/review-app-unified";
 const BIO = "/home/hatch/workspace/goals/science-review-apps-for-physics-and-chemistry/hidden_files/bio-program";

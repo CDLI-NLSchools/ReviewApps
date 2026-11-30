@@ -1057,7 +1057,9 @@ E("bio-u1-58-q05",1,["5.8"],2,"var",varset([
     return q;
   }
 ]),["Find the hormone whose line spikes sharply just before ovulation on the graph. That spike is the one that bursts the follicle."]);
-E("bio-u1-58-q06",1,["5.8"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The graph is the unit's canonical cycle graph and the verdict is its taught reading: hormone levels still high at day 28 mean the corpus luteum is being maintained, which only hCG from a successfully implanted embryo does. One inference from the figure's one relevant feature.
+// LEVELBASIS: bio-u1-58-q06=graph interpretation: hormone levels high at day 28 point to implantation maintaining the corpus luteum
+E("bio-u1-58-q06",1,["5.8"],2,"var",varset([
   function(){
     var q=mcq("What is the most likely cause of the hormone levels observed on day 28?",
       "Successful implantation and the continued support of pregnancy",
@@ -1423,7 +1425,9 @@ E("bio-u1-85-q04",1,["8.5"],2,"var",varset([
 ]),["The couple's family is complete and they used the word \"permanent.\" Which option is a one-time surgical solution?"]);
 
 /* ---------- 8.7 (STSE) Funding Decisions ---------- */
-E("bio-u1-87-q01",1,["8.7"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The three distractors eliminate themselves on absolutist or empty wording (always, eliminates all environmental problems, distributed randomly), so the delivered demand is recognizing the one defensible argument, not weighing evidence for a funding decision.
+// LEVELBASIS: bio-u1-87-q01=argument evaluation where the overclaiming options eliminate themselves
+E("bio-u1-87-q01",1,["8.7"],2,"var",varset([
   function(){
     return mcq("A region experiences rapid population growth and shortages of food and housing. Which argument would most strongly support funding population-control research?",
       "reducing population growth may lessen pressure on limited resources",
@@ -1443,7 +1447,9 @@ E("bio-u1-86-q01",1,["8.6"],2,"var",varset([
       {});
   }
 ]),["Three options name genuine costs or concerns of reproductive technology. One option describes the whole point of the technology: is achieving the goal itself a \"risk\"?"]);
-E("bio-u1-86-q02",1,["8.6"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The distractors all overclaim (completely eliminates infertility, guarantees healthy offspring, removes the need for adoption), so the item is decided by elimination; the surviving demand is the section's taught benefit point.
+// LEVELBASIS: bio-u1-86-q02=argument evaluation where the overclaiming options eliminate themselves
+E("bio-u1-86-q02",1,["8.6"],2,"var",varset([
   function(){
     return mcq("The government is considering increased funding for IVF programs. Which argument best reflects a potential benefit to society?",
       "IVF provides additional reproductive options for families",
@@ -1472,7 +1478,9 @@ E("bio-u1-88-q02",1,["8.8"],2,"var",varset([
       {});
   }
 ]),["Compare the ranges: both types can divide and specialize, but one has a much shorter list of cell types it can become. Which type has the shorter list?"]);
-E("bio-u1-88-q03",1,["8.8"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The distractors are an impossible claim (eliminating mutations from all body cells), the opposite of how stem cells work (preventing specialized cell formation), and an outcome nobody seeks, so the item is decided by elimination and the key is the section's taught therapeutic point.
+// LEVELBASIS: bio-u1-88-q03=argument evaluation where the impossible and opposite options eliminate themselves
+E("bio-u1-88-q03",1,["8.8"],2,"var",varset([
   function(){
     return mcq("Researchers are testing stem-cell-based therapies for patients with spinal cord injuries. Which argument provides the strongest justification for continued funding of this research?",
       "Regaining lost function in damaged cells",
@@ -1491,7 +1499,9 @@ E("bio-u1-cr-q01",1,["5.1", "5.4"],2,"var",varset([
       {});
   }
 ]));
-E("bio-u1-cr-q02",1,["5.8"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Part (a) is the taught identification of the two canonical cycle patterns, and part (b) is the unit's standard causal account (the LH spike triggers ovulation; with no hCG the corpus luteum degenerates and progesterone falls), produced rather than recognized but a set piece throughout.
+// LEVELBASIS: bio-u1-cr-q02=identification of the canonical hormone patterns plus the taught explanation of the progesterone fall
+E("bio-u1-cr-q02",1,["5.8"],2,"var",varset([
   function(){
     return textq("A researcher measures two hormones in a volunteer's blood over one 28-day menstrual cycle. Hormone A stays low for the first 13 days, spikes sharply to its highest level on day 14, then falls again. Hormone B stays low until about day 15, rises, remains high until day 26, and then falls. (a) Identify hormone A and hormone B. (b) Explain which event hormone A's spike triggers, and explain why hormone B falls around day 26 when no pregnancy occurs.",
       ["Hormone A is LH (luteinizing hormone) and hormone B is progesterone","A is LH and B is progesterone"],
@@ -1499,7 +1509,9 @@ E("bio-u1-cr-q02",1,["5.8"],3,"var",varset([
       {});
   }
 ]));
-E("bio-u1-cr-q03",1,["8.4"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The evaluation is assembled entirely from the unit's taught screening-versus-diagnostic comparison (non-invasive but probabilistic against invasive but diagnostic); the couple's disagreement changes nothing in the analysis, and either recommendation earns the marks with the standard reason.
+// LEVELBASIS: bio-u1-cr-q03=evaluation built from the taught screening-versus-diagnostic comparison
+E("bio-u1-cr-q03",1,["8.4"],2,"var",varset([
   function(){
     return textq("A couple is offered prenatal screening. One partner wants to start with cell-free DNA screening; the other wants to go straight to amniocentesis \"to be certain.\" Evaluate the choice: give one advantage of each approach, then make a recommendation and support it with a reason.",
       ["Start with cell-free DNA screening: it is non-invasive, and follow up with amniocentesis only if the screening result is high-risk","Go straight to amniocentesis: it gives a diagnostic result rather than a probability"],
@@ -1911,8 +1923,10 @@ E("bio-u2-62-q08",2,["6.2"],2,"var",varset([
       {});
   }
 ]),["One parent always passes on a recessive allele; the other passes on A half the time and a half the time. Fill the square and group by appearance."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Infer the woman's genotype from her blue-eyed mother (she must be Bb), then run the cross with the blue-eyed man: the section's standard two-step routine.
+// LEVELBASIS: bio-u2-62-q09=genotype inferred from a parent, then a test cross
 
-E("bio-u2-62-q09",2,["6.2"],3,"var",varset([
+E("bio-u2-62-q09",2,["6.2"],2,"var",varset([
   function(){
     return mcq("Brown eyes are dominant to blue eyes. A blue-eyed man mates with a brown-eyed woman, whose father was brown-eyed and whose mother was blue-eyed. What are the possible genotypes of their offspring?",
       "Bb and bb",
@@ -2093,8 +2107,10 @@ E("bio-u2-63-q07",2,["6.3"],1,"var",varset([
       {});
   }
 ]),["A female with one recessive allele on an X usually has a normal allele on her other X to mask it. Does a male have that second copy?"]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Infer the carrier from her colourblind mother, then run the X-linked cross and count the colourblind children: the section's standard routine.
+// LEVELBASIS: bio-u2-63-q08=carrier inferred from her mother, then an X-linked cross
 
-E("bio-u2-63-q08",2,["6.3"],3,"var",varset([
+E("bio-u2-63-q08",2,["6.3"],2,"var",varset([
   function(){
     return mcq("Colour blindness is an X-linked recessive trait. A woman who is normal for colour vision, has a mother who is colourblind. If she mates with a man who is colourblind, what is the probability that they will have a child who is colourblind?",
       "1/2",
@@ -2163,8 +2179,10 @@ E("bio-u2-63-q14",2,["6.3"],2,"var",varset([
       {});
   }
 ]),["Handle both traits at once: the mother is I^A i Rr and the father is ii rr (Rh-positive R is dominant to Rh-negative r). The mother makes four gamete types; the father makes only one. Which of the four outcomes is type A and Rh-negative?"]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Working back from the children's blood types to the parents' genotypes is the taught deduction for this problem family (a type O child forces an i allele from each parent; A and B children force the other two alleles), and each option pair is checkable by the forward routine.
+// LEVELBASIS: bio-u2-63-q15=parental genotypes deduced from offspring blood types by the taught routine
 
-E("bio-u2-63-q15",2,["6.3"],3,"var",varset([
+E("bio-u2-63-q15",2,["6.3"],2,"var",varset([
   function(){
     return mcq("What are possible genotypes of a couple that produced children with blood types A, B, and O?",
       "I^A i and I^B i",
@@ -2193,8 +2211,10 @@ E("bio-u2-63-q17",2,["6.3"],2,"var",varset([
       {});
   }
 ]),["The genes are nearly the same; the outcomes are not. What changed between the two siblings, their DNA, or the conditions their DNA was expressed in?"]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Read both parents' genotypes out of the supplied table, form the gametes, combine them, and read the offspring phenotypes back out of the table: a table-mediated cross, every step taught.
+// LEVELBASIS: bio-u2-63-q18=two-gene cross worked through the supplied genotype table
 
-E("bio-u2-63-q18",2,["6.3"],3,"var",varset([
+E("bio-u2-63-q18",2,["6.3"],2,"var",varset([
   function(){
     var q=mcq("The table below shows the gene pairs involved in determining eye colour. One pair codes for pigment in the front of the iris and the other for pigment in the back of the iris. If a man with black-brown eyes and a woman with dark blue eyes mate, what are the expected phenotypes of their offspring?",
       "Brown-green flecked and light brown",
@@ -2219,8 +2239,10 @@ E("bio-u2-64-q01",2,["6.4"],1,"var",varset([
     return q;
   }
 ]),["The diagram uses squares, circles, and shading to track a trait through several generations of one family. Which term is the precise genetics name for that kind of diagram?"]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The two-step pedigree diagnosis the unit teaches: unaffected parents with affected children make the trait recessive, and affected individuals of both sexes make it autosomal.
+// LEVELBASIS: bio-u2-64-q02=pedigree pattern from the taught two-step diagnosis
 
-E("bio-u2-64-q02",2,["6.4"],3,"var",varset([
+E("bio-u2-64-q02",2,["6.4"],2,"var",varset([
   function(){
     var q=mcq("What type of inheritance pattern is illustrated?",
       "Autosomal recessive",
@@ -2231,8 +2253,10 @@ E("bio-u2-64-q02",2,["6.4"],3,"var",varset([
     return q;
   }
 ]),["Work through the pedigree in order: (1) Can two unaffected parents have an affected child under a dominant pattern? (2) Are affected individuals of both sexes, scattered through the family, or mostly one sex?"]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. One forcing deduction on the same pedigree: the affected son (aa) must have received an a allele from his unaffected mother, so she is Aa. The section's standard move.
+// LEVELBASIS: bio-u2-64-q03=genotype forced by an affected child, the taught pedigree deduction
 
-E("bio-u2-64-q03",2,["6.4"],3,"var",varset([
+E("bio-u2-64-q03",2,["6.4"],2,"var",varset([
   function(){
     var q=mcq("What would be the genotype of individual 20?",
       "Aa",
@@ -2263,8 +2287,10 @@ E("bio-u2-64-q05",2,["6.4"],2,"var",varset([
       {});
   }
 ]),["If the trait were dominant, could it skip the parents entirely and appear in their child? Which pattern allows two carriers to look unaffected themselves?"]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The same taught two-step pedigree diagnosis as its autosomal sibling: the trait skips generations, so it is recessive; the affected are (almost) all male, born to carrier mothers with no father-to-son transmission, so it is X-linked.
+// LEVELBASIS: bio-u2-64-q06=pedigree pattern from the taught two-step diagnosis
 
-E("bio-u2-64-q06",2,["6.4"],3,"var",varset([
+E("bio-u2-64-q06",2,["6.4"],2,"var",varset([
   function(){
     var q=mcq("Which inheritance pattern is shown in the pedigree?",
       "X-linked recessive",
@@ -2301,8 +2327,10 @@ E("bio-u2-62-cr1",2,["6.2"],2,"var",varset([
       {});
   }
 ]));
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The full pedigree routine in produced form: the pattern from the two observations the stem itself states (no females affected; the trait does not appear in every generation), the carrier explanation, and the risk as a product of the two taught halves (1/2 a carrier, times 1/2 an affected son). Every part is a move on the unit's standard checklist.
+// LEVELBASIS: bio-u2-64-cr2=pedigree analysis assembled from the taught pattern, carrier and risk moves
 
-E("bio-u2-64-cr2",2,["6.4"],3,"var",varset([
+E("bio-u2-64-cr2",2,["6.4"],2,"var",varset([
   function(){
     return textq("A family pedigree shows the following. In generation I, an unaffected man and an unaffected woman have three children: an affected son, an unaffected daughter, and an unaffected son. In generation II, the unaffected daughter has children with an unrelated unaffected man; they have an affected son and an unaffected daughter (generation III). No females in the family are affected, and the trait does not appear in every generation. (a) Identify the most likely inheritance pattern, and give two observations from the pedigree that support your call. (b) Explain why the unaffected daughter in generation II must be a carrier. (c) The unaffected daughter in generation III later has a child with an unaffected man. What is the probability that a son of theirs would be affected? Show your reasoning.",
       ["X-linked recessive; a son of the generation III daughter has a 1/4 (25%) chance of being affected","X-linked recessive","1/4","25%"],
@@ -2523,8 +2551,10 @@ E("bio-u2-67-q08",2,["6.7"],2,"var",varset([
     return q;
   }
 ]),["The tRNA anticodon pairs with the mRNA codon. GUC is the anticodon, what mRNA codon is complementary to GUC? (Remember antiparallel: G-C, U-A, C-G). Then look it up in the codon table."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Working backwards from an amino acid sequence to a DNA sequence is the section's standard exercise, and every option is checkable by running the forward translation; two of the options are the mRNA sequence itself, the strand trap the unit teaches students to avoid.
+// LEVELBASIS: bio-u2-67-q09=reverse translation checked against the codon table, the section's standard exercise
 
-E("bio-u2-67-q09",2,["6.7"],3,"var",varset([
+E("bio-u2-67-q09",2,["6.7"],2,"var",varset([
   function(){
     var q=mcq("Which DNA sequence could have produced the following sequence of amino acids: alanine - proline - valine?",
       "CGA GGG CAC",
@@ -2557,8 +2587,10 @@ E("bio-u2-68-q02",2,["6.8"],2,"var",varset([
       {});
   }
 ]),["Skin cells are body cells, not reproductive cells. What type of mutation occurs in body cells, somatic or germline? Can it be passed to children?"]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Each option is settled by translating its one changed codon and comparing the amino acid with the original: the taught codon-table check, run once per option.
+// LEVELBASIS: bio-u2-68-q03=silent mutation identified by translating the changed codon in each option
 
-E("bio-u2-68-q03",2,["6.8"],3,"var",varset([
+E("bio-u2-68-q03",2,["6.8"],2,"var",varset([
   function(){
     return mcq("A scientist has isolated a strand of DNA with the sequence: AAA AGA CCC. Which of the following DNA sequences illustrates a silent mutation of the original strand?",
       "AAG AGA CCC",
@@ -2736,8 +2768,10 @@ E("bio-u2-92-q01",2,["9.2"],2,"var",varset([
    flagging passes below: the postMid list holds them out of the
    mid scope, and their molecular indicators (6.6 to 6.8) keep them
    inside the final scope. */
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The canonical transcription and translation chain in three parts (complementary mRNA, codon-table amino acids, the stop-codon explanation), identical in structure on every variant and ending at a stop codon by construction on each.
+// LEVELBASIS: bio-u2-67-cr1=transcription and translation chain with the stop-codon explanation
 
-E("bio-u2-67-cr1",2,["6.7"],3,"var",varset([
+E("bio-u2-67-cr1",2,["6.7"],2,"var",varset([
   function(){
     var q=textq("A segment of the template strand of a gene reads 3′-TAC CCG ATA ACT-5′. Use the codon table shown with this question. (a) Write the sequence of the mRNA transcribed from this segment of the gene. (b) Write the amino acid sequence that the ribosome will build from this mRNA. (c) State what happens when the ribosome reaches the final codon, and why.",
       ["mRNA 5′-AUG GGC UAU UGA-3′; amino acids methionine, glycine, tyrosine; UGA is a stop codon, so translation ends there","AUG GGC UAU UGA; Met, Gly, Tyr; the final codon is a stop codon and the chain is released"],
@@ -3821,8 +3855,10 @@ E("bio-u3-710-q09",3,["7.10"],1,"var",varset([
       {});
   }
 ]),["The amniotic egg was key for reproduction on land. But for movement and breathing on land, what two anatomical features were also necessary?"]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Every statement is settled by the one relationship the unit teaches for cladograms, the recency of the pair's shared node; the four statements differ only in which pair of species they name, not in the move they require.
+// LEVELBASIS: bio-u3-710-q10=cladogram relatedness read from the recency of shared nodes
 
-E("bio-u3-710-q10",3,["7.10"],3,"var",varset([
+E("bio-u3-710-q10",3,["7.10"],2,"var",varset([
   function(){
     var q=mcq("Which of the following statements is true?",
       "Species F and G share a more recent common ancestry than E and F",
@@ -3835,7 +3871,9 @@ E("bio-u3-710-q10",3,["7.10"],3,"var",varset([
 ]),["On a cladogram, species that share a more RECENT branching node are more closely related. Find the node where each pair of species listed diverged from a common ancestor, which pair branches most recently?"]);
 
 /* ---------- Constructed-Response Practice (authored Nov 20, 2026) ---------- */
-E("bio-u3-77-cr1",3,["7.7"],3,"var",varset([
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The Hardy-Weinberg routine in its standard three-part form (q from the square root of q squared, p from 1 minus q, then the p squared and 2pq counts), identical across all three variants.
+// LEVELBASIS: bio-u3-77-cr1=the Hardy-Weinberg calculation chain in its standard form
+E("bio-u3-77-cr1",3,["7.7"],2,"var",varset([
   function(){
     return textq("In a population of 2,000 garden snails, 180 have an unbanded shell. The unbanded shell is the recessive form of the trait; a banded shell is dominant. Assume the population is in Hardy-Weinberg equilibrium. (a) Calculate the frequency of the recessive allele and the frequency of the dominant allele. (b) Calculate the frequency of carriers (heterozygotes) in the population. (c) How many snails in the population are expected to be carriers?",
       ["q = 0.30, p = 0.70, carrier frequency 0.42, and 840 of the snails are expected to be carriers","The recessive allele frequency is 0.3, the dominant allele frequency is 0.7, the carrier frequency is 0.42, and about 840 snails are carriers"],
@@ -4307,8 +4345,10 @@ E("bio-u2-63-g03", 2, ["6.3"], 2, "gen", function () {
 }, ["A two-gene Punnett square has 16 boxes when both parents are heterozygous. Group the boxes by phenotype and count how many fall in each of the four groups."]);
 
 /* ---------- 6.3 test cross: infer the unknown genotype (Level 3) ---------- */
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The test-cross inference the section teaches: any recessive offspring prove the unknown parent carries the recessive allele, and none prove it homozygous dominant. One deduction on every deal; the offspring counts beyond any-or-none are decoration.
+// LEVELBASIS: bio-u2-63-g04=test-cross genotype inference from the offspring phenotypes
 
-E("bio-u2-63-g04", 2, ["6.3"], 3, "gen", function () {
+E("bio-u2-63-g04", 2, ["6.3"], 2, "gen", function () {
   var t = pick(BXG_MONO);
   var hetCase = pick([true, false]);
   var N = pick([16, 20, 24, 30, 36, 40]);
@@ -4381,8 +4421,10 @@ E("bio-u3-77-g01", 3, ["7.7"], 2, "gen", function () {
     key, distr, sol,
     { kind: "hw", q2: s.q2, ask: askP ? "p" : "q" });
 }, ["The recessive phenotype frequency is q^2. Take its square root to get q, then use p + q = 1 if you need p."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The same Hardy-Weinberg chain (square root of the recessive frequency, 1 minus q, then 2pq), with the chain's own intermediate values (q squared, q, p) as the distractors.
+// LEVELBASIS: bio-u3-77-g02=Hardy-Weinberg carrier frequency by the taught chain
 
-E("bio-u3-77-g02", 3, ["7.7"], 3, "gen", function () {
+E("bio-u3-77-g02", 3, ["7.7"], 2, "gen", function () {
   var s = bxgHwSetup();
   var key = fmt(2 * s.p * s.q, 2);
   var distr = [fmt(s.p * s.p, 2), fmt(s.q2, 2), fmt(s.p, 2)];
@@ -4395,8 +4437,10 @@ E("bio-u3-77-g02", 3, ["7.7"], 3, "gen", function () {
     key, distr, sol,
     { kind: "hw", q2: s.q2, ask: "2pq" });
 }, ["Carriers are the heterozygotes, with frequency 2pq. Find q from the recessive phenotype frequency first, then p, then combine them."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The same Hardy-Weinberg chain carried one step further, the genotype frequency times the population size.
+// LEVELBASIS: bio-u3-77-g03=Hardy-Weinberg genotype counts by the taught chain
 
-E("bio-u3-77-g03", 3, ["7.7"], 3, "gen", function () {
+E("bio-u3-77-g03", 3, ["7.7"], 2, "gen", function () {
   var s = bxgHwSetup();
   var N = pick([200, 400, 500, 1000, 2000, 5000, 10000]);
   var askAa = pick([true, false]);
@@ -4694,8 +4738,10 @@ E("bio-gen-68-sub", 2, ["6.8"], 2, "gen", function () {
     { coding: coding, mutated: mutated, codonIndex: sub.codonIndex, effect: effect });
   return sqWithTable(q);
 }, ["Translate just the changed codon in both versions, using the codon table. Compare the two amino acids: the same, different, or a stop?"]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 1. The stem states the change (a single base inserted or deleted), the generator deals nothing else, and the key is the same on every deal: one recalled rule, that a one-base insertion or deletion shifts the reading frame, decides it. No computation and no procedure is required; the codon regrouping shown in the solution is never asked of the student.
+// LEVELBASIS: bio-gen-68-indel=one recalled rule: a single-base insertion or deletion is a frameshift
 
-E("bio-gen-68-indel", 2, ["6.8"], 3, "gen", function () {
+E("bio-gen-68-indel", 2, ["6.8"], 1, "gen", function () {
   var bases = ["A", "C", "G", "T"];
   var coding = null, mutatedBases = "", kind = "", pos = 0, base = "";
   for (var tries = 0; tries < 200 && !coding; tries++) {
@@ -4728,8 +4774,10 @@ E("bio-gen-68-indel", 2, ["6.8"], 3, "gen", function () {
     ", so the amino acid sequence changes from that point on. A shift of the reading frame like this is a frameshift mutation.",
     { coding: coding, mutated: mutCodons, kind: kind, pos: pos });
 }, ["Count the bases added or removed. If the number is not a multiple of three, every codon after the change point is regrouped and read differently."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Translate the four codons of the mutated sequence with the supplied table: the taught translation routine, four lookups long, with the options differing at the changed codon and its neighbours.
+// LEVELBASIS: bio-gen-68-aa=translation of the mutated sequence with the codon table
 
-E("bio-gen-68-aa", 2, ["6.8"], 3, "gen", function () {
+E("bio-gen-68-aa", 2, ["6.8"], 2, "gen", function () {
   var codingMRNA = null, sub = null, mutated = null;
   for (var tries = 0; tries < 200 && !sub; tries++) {
     codingMRNA = sqDraw(SQ_POOL, 4);
@@ -5669,20 +5717,26 @@ function toBank(q) {
 })();
 
 /* ---------- 6.4 Pedigrees and Genetic Disorders: generator ---------- */
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The taught two-step pedigree diagnosis applied to a freshly generated pedigree each deal; the checklist (does it skip generations, who is affected, is there father-to-son transmission) is the same however the pedigree is drawn.
+// LEVELBASIS: bio-u2-64-gen-mode=pedigree pattern from the taught two-step diagnosis on a generated pedigree
 
-E("bio-u2-64-gen-mode", 2, ["6.4"], 3, "gen", function () {
+E("bio-u2-64-gen-mode", 2, ["6.4"], 2, "gen", function () {
   var q = null;
   for (var k = 0; k < 30 && !q; k++) q = PED64.make(Math.random, "mode");
   return PED64.toBank(q);
 }, ["Start with the parents of an affected child: if two unaffected parents have an affected child, the trait cannot be dominant. Then look at who shows the trait, males only or both sexes, and whether any affected father has an affected son."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. One forcing deduction on a generated pedigree: an affected child or parent settles the asked individual's genotype as the carrier or heterozygote, the section's standard move, with the pattern itself identified along the way.
+// LEVELBASIS: bio-u2-64-gen-genotype=genotype forced by an affected relative, the taught pedigree deduction
 
-E("bio-u2-64-gen-genotype", 2, ["6.4"], 3, "gen", function () {
+E("bio-u2-64-gen-genotype", 2, ["6.4"], 2, "gen", function () {
   var q = null;
   for (var k = 0; k < 30 && !q; k++) q = PED64.make(Math.random, "genotype");
   return PED64.toBank(q);
 }, ["First decide the inheritance pattern from the whole tree. Then look at the named individual's closest relatives: an affected child, or an affected parent, can reveal an allele the individual must carry even when their own shading does not show it."]);
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Force both parents' genotypes from the pedigree, then read the asked outcome off the Punnett square: the section's two taught moves chained, on every deal.
+// LEVELBASIS: bio-u2-64-gen-probability=forced parental genotypes, then a Punnett-square probability
 
-E("bio-u2-64-gen-probability", 2, ["6.4"], 3, "gen", function () {
+E("bio-u2-64-gen-probability", 2, ["6.4"], 2, "gen", function () {
   var q = null;
   for (var k = 0; k < 30 && !q; k++) q = PED64.make(Math.random, "probability");
   return PED64.toBank(q);
@@ -5714,4 +5768,4 @@ window.__BANK_BIMODAL={"bio-gen-66-mrna":"a","bio-gen-66-rep":"a","bio-gen-67-aa
    the entry's level under the adopted criteria card, shown in
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
-window.__BANK_LEVELBASIS={};
+window.__BANK_LEVELBASIS={"bio-gen-68-aa":"translation of the mutated sequence with the codon table","bio-gen-68-indel":"one recalled rule: a single-base insertion or deletion is a frameshift","bio-u1-58-q06":"graph interpretation: hormone levels high at day 28 point to implantation maintaining the corpus luteum","bio-u1-86-q02":"argument evaluation where the overclaiming options eliminate themselves","bio-u1-87-q01":"argument evaluation where the overclaiming options eliminate themselves","bio-u1-88-q03":"argument evaluation where the impossible and opposite options eliminate themselves","bio-u1-cr-q02":"identification of the canonical hormone patterns plus the taught explanation of the progesterone fall","bio-u1-cr-q03":"evaluation built from the taught screening-versus-diagnostic comparison","bio-u2-62-q09":"genotype inferred from a parent, then a test cross","bio-u2-63-g04":"test-cross genotype inference from the offspring phenotypes","bio-u2-63-q08":"carrier inferred from her mother, then an X-linked cross","bio-u2-63-q15":"parental genotypes deduced from offspring blood types by the taught routine","bio-u2-63-q18":"two-gene cross worked through the supplied genotype table","bio-u2-64-cr2":"pedigree analysis assembled from the taught pattern, carrier and risk moves","bio-u2-64-gen-genotype":"genotype forced by an affected relative, the taught pedigree deduction","bio-u2-64-gen-mode":"pedigree pattern from the taught two-step diagnosis on a generated pedigree","bio-u2-64-gen-probability":"forced parental genotypes, then a Punnett-square probability","bio-u2-64-q02":"pedigree pattern from the taught two-step diagnosis","bio-u2-64-q03":"genotype forced by an affected child, the taught pedigree deduction","bio-u2-64-q06":"pedigree pattern from the taught two-step diagnosis","bio-u2-67-cr1":"transcription and translation chain with the stop-codon explanation","bio-u2-67-q09":"reverse translation checked against the codon table, the section's standard exercise","bio-u2-68-q03":"silent mutation identified by translating the changed codon in each option","bio-u3-710-q10":"cladogram relatedness read from the recency of shared nodes","bio-u3-77-cr1":"the Hardy-Weinberg calculation chain in its standard form","bio-u3-77-g02":"Hardy-Weinberg carrier frequency by the taught chain","bio-u3-77-g03":"Hardy-Weinberg genotype counts by the taught chain"};
