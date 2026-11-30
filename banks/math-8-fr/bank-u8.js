@@ -8,6 +8,28 @@
 // CRMARKS: u8-irregular-angle-num=2
 // CRMARKS: u8-mixed-point-num=2
 // CRMARKS: u8-rotate-front-num=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u8-env-views-var=2
+// CRMARKS: u8-regular-tessellates-var=2
+// CRMARKS: u8-env-tess-var=2
+// CRMARKS: u8-match-object=3
+// CRMARKS: u8-rotate-predict=2
+// CRMARKS: u8-build-from-views=3
+// CRMARKS: u8-tess-transform=2
+// CRMARKS: u8-create-tess-var=2
+// CRMARKS: u8-combo-transform=3
+// CRMARKS: u8-new-shape-var=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u8-env-views-var=a
+// BIMODAL: u8-regular-tessellates-var=a
+// BIMODAL: u8-env-tess-var=b
+// BIMODAL: u8-match-object=b
+// BIMODAL: u8-rotate-predict=a
+// BIMODAL: u8-build-from-views=b
+// BIMODAL: u8-tess-transform=a
+// BIMODAL: u8-create-tess-var=b
+// BIMODAL: u8-combo-transform=a
+// BIMODAL: u8-new-shape-var=b
 /*
  * TRANSLATOR NOTES
  * Chunk: Unit 8 (Geometry), Math 8 FR. Entries translated: 19 (all stems,
@@ -530,6 +552,83 @@ E("u8-irregular-angle-num", 8, ["10.5"], 1, "gen", function () {
   return qf;
 }, ["Les angles intérieurs d'un quadrilatère totalisent toujours 360 degrés.", "Additionne d'abord les trois angles donnés, puis soustrais de 360."]);
 
+// 13A. 10.5 L2 gen MC: which irregular polygons tessellate, justified by angle measurements.
+// SR only, no CRMARKS: the verdict-and-reason options cannot be stripped to a written form, so the
+// entry must never deal into Section B (gate-bimodal caught an MC deal there on November 27, 2026;
+// same rule as u9-complementary-check in Math 3201).
+// Authored November 27, 2026 on Jason's ruling: after the D5 retagging, 10.5 had no regular entry
+// (its only carrier, u8-irregular-angle-num above, is prior knowledge). Every verdict rests on the
+// angle test: copies tessellate only if their angles can meet around a point and add to exactly 360.
+E("u8-irregular-tessellate", 8, ["10.5"], 2, "gen", function () {
+  var DIVS = [36, 40, 45, 60, 72, 90, 120];
+  function quadAngles() {
+    for (var att = 0; att < 200; att++) {
+      var a = ri(60, 140), b = ri(60, 140), c = ri(60, 140), d = 360 - a - b - c;
+      if (d < 55 || d > 145) continue;
+      var angs = [a, b, c, d];
+      if (new Set(angs).size < 3) continue;
+      if (angs.every(function (x) { return DIVS.indexOf(x) >= 0; })) continue;
+      return angs;
+    }
+    return [85, 95, 110, 70];
+  }
+  function triAngles() {
+    for (var att = 0; att < 200; att++) {
+      var a = ri(35, 110), b = ri(35, 110), c = 180 - a - b;
+      if (c < 30 || c > 120) continue;
+      var angs = [a, b, c];
+      if (new Set(angs).size < 3) continue;
+      if (angs.every(function (x) { return DIVS.indexOf(x) >= 0; })) continue;
+      return angs;
+    }
+    return [50, 60, 70];
+  }
+  function listDeg(angs) {
+    return angs.slice(0, -1).map(function (x) { return fmtD(x); }).join(" degrés, ") + " degrés et " + fmtD(angs[angs.length - 1]) + " degrés";
+  }
+  var mode = pick(["quad", "tri", "hexno", "set"]);
+  if (mode === "quad") {
+    var qa = quadAngles();
+    return mcq("Une tuile en quadrilatère irrégulier a des angles intérieurs de " + listDeg(qa) + ". Des copies congrues de cette tuile peuvent-elles recouvrir un plancher sans laisser de vides et sans chevauchements ?",
+      { t: "Oui. Ses quatre angles totalisent 360 degrés, donc un angle de chaque sorte peut se rencontrer en un point et le remplir exactement.", fb: "Exact : les quatre angles remplissent le point exactement." },
+      [{ t: "Oui, parce que chacun de ses angles divise 360 degrés exactement.", fb: "Les angles ici ne divisent pas tous 360 ; les quatre angles remplissent le point ensemble." },
+       { t: "Non. Seuls les polygones réguliers peuvent former un dallage.", fb: "Les polygones irréguliers peuvent aussi former un dallage ; tout quadrilatère le fait." },
+       { t: "Non. Ses angles sont tous différents, donc ses copies laisseraient des vides.", fb: "Des angles différents conviennent quand ils totalisent exactement 360 autour d'un point." }],
+      "Pour que des copies d'une tuile recouvrent un plancher sans vides et sans chevauchements, les angles qui se rencontrent en chaque point doivent totaliser exactement 360 degrés. Les quatre angles intérieurs totalisent \\[ \\begin{aligned} " + fmtD(qa[0]) + "° + " + fmtD(qa[1]) + "° + " + fmtD(qa[2]) + "° + " + fmtD(qa[3]) + "° &= 360° \\end{aligned} \\] donc un angle de chaque sorte peut se rencontrer en chaque point et le remplir exactement. Donc le quadrilatère <b>forme un dallage</b>.",
+      { mode: "quad", angles: qa });
+  }
+  if (mode === "tri") {
+    var ta = triAngles();
+    return mcq("Une tuile en triangle irrégulier a des angles intérieurs de " + listDeg(ta) + ". Des copies congrues de cette tuile peuvent-elles recouvrir un plancher sans laisser de vides et sans chevauchements ?",
+      { t: "Oui. Deux copies de chaque angle peuvent se rencontrer en un point, et 2 × (" + fmtD(ta[0]) + " + " + fmtD(ta[1]) + " + " + fmtD(ta[2]) + ") = 360 degrés.", fb: "Exact : deux copies de chaque angle donnent 360 autour d'un point." },
+      [{ t: "Non. Ses angles totalisent 180 degrés, et non 360 degrés, donc ils ne peuvent pas remplir un point.", fb: "Des copies se rencontrent en un point, donc chaque angle y apparaît plus d'une fois." },
+       { t: "Non. Seuls les triangles équilatéraux peuvent former un dallage.", fb: "Tout triangle forme un dallage, pas seulement les triangles équilatéraux." },
+       { t: "Oui, parce que chacun de ses angles divise 360 degrés exactement.", fb: "Les angles ici ne divisent pas tous 360 ; les angles fonctionnent en combinaison." }],
+      "Pour que des copies d'une tuile recouvrent un plancher sans vides et sans chevauchements, les angles qui se rencontrent en chaque point doivent totaliser exactement 360 degrés. Les trois angles intérieurs totalisent 180 degrés, donc deux copies de chaque angle qui se rencontrent en un point totalisent \\[ \\begin{aligned} 2 \\times (" + fmtD(ta[0]) + "° + " + fmtD(ta[1]) + "° + " + fmtD(ta[2]) + "°) &= 2 \\times 180° \\\\ &= 360° \\end{aligned} \\] ce qui remplit le point exactement. Donc le triangle <b>forme un dallage</b>.",
+      { mode: "tri", angles: ta });
+  }
+  if (mode === "hexno") {
+    var pair = pick([[100, 140], [105, 135]]);
+    var ha = [pair[0], pair[1], pair[0], pair[1], pair[0], pair[1]];
+    var s3 = [3 * pair[0], 2 * pair[0] + pair[1], pair[0] + 2 * pair[1], 3 * pair[1]];
+    return mcq("Une tuile en hexagone irrégulier a des angles intérieurs de " + listDeg(ha) + ". Des copies congrues de cette tuile peuvent-elles recouvrir un plancher sans laisser de vides et sans chevauchements ?",
+      { t: "Non. Aucune combinaison de ses angles ne totalise exactement 360 degrés, donc ses angles ne peuvent pas remplir l'espace autour d'un point.", fb: "Exact : aucune rencontre de ses angles ne peut remplir un point." },
+      [{ t: "Oui. Ses six angles totalisent 720 degrés, et 720 est un multiple de 360.", fb: "Le total des six angles n'est pas le critère ; les angles autour de chaque point doivent totaliser 360." },
+       { t: "Oui. Il a six côtés, et les hexagones réguliers forment un dallage.", fb: "Les angles de 120 degrés d'un hexagone régulier divisent 360 ; les angles de cette tuile ne se combinent pas pour donner 360." },
+       { t: "Non. Un polygone irrégulier ne peut jamais former un dallage.", fb: "Les triangles et les quadrilatères irréguliers forment un dallage ; cet hexagone échoue à cause de ses angles." }],
+      "Pour que des copies d'une tuile recouvrent un plancher sans vides et sans chevauchements, les angles qui se rencontrent en chaque point doivent totaliser exactement 360 degrés. Seulement trois de ses angles peuvent se rencontrer en un point : deux totalisent au plus " + fmtD(2 * pair[1]) + " degrés, et quatre totalisent au moins " + fmtD(4 * pair[0]) + " degrés. Les totaux possibles avec trois angles sont \\[ \\begin{aligned} " + fmtD(s3[0]) + "°, \\quad " + fmtD(s3[1]) + "°, \\quad " + fmtD(s3[2]) + "°, \\quad " + fmtD(s3[3]) + "° \\end{aligned} \\] et aucun n'est 360 degrés, donc un vide ou un chevauchement est inévitable. Donc l'hexagone <b>ne forme pas un dallage</b>.",
+      { mode: "hexno", angles: ha });
+  }
+  var qa2 = quadAngles(), ta2 = triAngles(), pa = [95, 105, 110, 115, 115];
+  return mcq("Trois tuiles irrégulières sont sur une table. La tuile 1 est un quadrilatère dont les angles intérieurs sont de " + listDeg(qa2) + ". La tuile 2 est un triangle dont les angles intérieurs sont de " + listDeg(ta2) + ". La tuile 3 est un pentagone dont les angles intérieurs sont de " + listDeg(pa) + ". Lesquelles de ces tuiles peuvent recouvrir un plancher en copies congrues, sans vides et sans chevauchements ?",
+    { t: "Les tuiles 1 et 2 seulement.", fb: "Exact : le quadrilatère et le triangle réussissent le critère des angles ; le pentagone échoue." },
+    [{ t: "Les trois tuiles.", fb: "Les angles du pentagone ne peuvent pas remplir un point, donc il ne peut pas former un dallage." },
+     { t: "La tuile 1 seulement.", fb: "Le triangle forme aussi un dallage : deux copies de chaque angle donnent 360 autour d'un point." },
+     { t: "Les tuiles 1 et 3 seulement.", fb: "Le pentagone échoue au critère des angles, et le triangle le réussit." }],
+    "Les angles qui se rencontrent en chaque point doivent totaliser exactement 360 degrés. Tuile 1 : ses quatre angles totalisent " + fmtD(qa2[0]) + "° + " + fmtD(qa2[1]) + "° + " + fmtD(qa2[2]) + "° + " + fmtD(qa2[3]) + "° = 360°, donc un angle de chaque sorte remplit chaque point, et elle forme un dallage. Tuile 2 : ses angles totalisent 180°, donc deux copies de chaque angle totalisent 360° en chaque point, et elle forme un dallage. Tuile 3 : au plus trois de ses angles peuvent se rencontrer en un point, parce que les quatre plus petits totalisent déjà 95° + 105° + 110° + 115° = 425°, et ses trois plus grands angles totalisent seulement 110° + 115° + 115° = 340°, ce qui est moins que 360°, donc ses angles ne peuvent jamais remplir un point. Donc les tuiles qui forment un dallage sont <b>les tuiles 1 et 2 seulement</b>.",
+    { mode: "set", quad: qa2, tri: ta2, penta: pa });
+}, ["Les angles autour d'un point totalisent exactement 360 degrés.", "Vérifie si les angles, ou des copies des angles, peuvent être combinés pour donner exactement 360."]);
+
 // 14. 10.7 L2 gen MC with figure: which single transformation maps tile 1 to tile 2.
 E("u8-tess-transform", 8, ["10.7"], 1, "gen", function () {
   var mode = pick(["translation", "reflection", "rotation"]);
@@ -601,7 +700,9 @@ E("u8-create-tess-var", 8, ["10.13"], 1, "var", varset([
 ]), ["Un plan qui fonctionne doit couvrir sans espaces et sans chevauchements, et les aires s'additionnent d'une tuile à l'autre.", "Nomme la transformation qui fait la répétition, puis vérifie ce qui arrive à l'aire."]);
 
 // 16. 10.8 L3 gen MC with figure: a combination of transformations in a tessellation.
-E("u8-combo-transform", 8, ["10.8"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 10.8 names identifying a combination of transformations in a given tessellation; the entry's single fixed variant states the flip and the shift in its own stem, so the student matches the stem's description to the option that names it. Indicator-wording ceiling.
+// LEVELBASIS: u8-combo-transform=identify a glide reflection in a tessellation (10.8)
+E("u8-combo-transform", 8, ["10.8"], 2, "gen", function () {
   var s = ri(26, 34), gap = ri(16, 24), lift = ri(6, 12);
   function tile(cx, cy, kind) {
     var pts;
@@ -628,7 +729,9 @@ E("u8-combo-transform", 8, ["10.8"], 3, "gen", function () {
 }, ["Vérifie deux choses séparément : la tuile a-t-elle été retournée, et a-t-elle été décalée ?", "Quand une tuile est à la fois reflétée et déplacée, la transformation est une combinaison."]);
 
 // 17. 10.14 L3 var: creating a new tessellating shape from a tessellating polygon.
-E("u8-new-shape-var", 8, ["10.14"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 10.14 names creating a new tessellating shape by transforming a portion of a given tessellating polygon and describing the result in terms of transformations and conservation of area; as delivered the student recognizes the taught cut-and-move principle and its area conservation across the variants, and the distractors fail on their face (area growing, the cut piece discarded). Recognition test.
+// LEVELBASIS: u8-new-shape-var=apply the cut-and-move construction and conservation of area to a modified tessellating shape (10.14)
+E("u8-new-shape-var", 8, ["10.14"], 2, "var", varset([
   function () {
     var q=mcq("Un carré forme un dallage. Un élève coupe un petit triangle au milieu du côté gauche du carré et colle le même triangle au milieu du côté droit. Qu'est-ce qui est vrai de la nouvelle forme ?",
       { t: "Elle forme encore un dallage par glissement, et son aire est la même que celle du carré.", fb: "Exact. La bosse d'un côté s'ajuste à l'entaille du côté opposé, et déplacer un morceau garde l'aire totale inchangée." },
@@ -660,6 +763,8 @@ E("u8-new-shape-var", 8, ["10.14"], 3, "var", varset([
 ]), ["La méthode fiable déplace un morceau d'un côté au côté avec lequel il s'apparie, pour que les copies s'ajustent encore.", "Déplacer un morceau ne change jamais l'aire totale; ajouter ou jeter un morceau la change."]);
 
 // 18. 10.17 L3 gen num, CR 3: greatest number of cubes that could match given views.
+// Level 3 audit Nov 30, 2026: FLAGGED for Jason; the level is left at 3 pending his ruling, per the audit protocol for taught-routine calls. The greatest-cubes deal turns on a constraint the student must assemble across the three views (each stack is capped by the smaller of its front and side column heights, summed over the top view). Whether that maximum form is a taught problem type for 10.17 or an untaught assembly is the deciding question, and the guide does not settle it: 10.17 names building a 3-D object given the views, and its Focus for Learning covers drawing, comparing and building from views without naming a greatest or least count. Constraint test if untaught; taught routine if the maximum form is rehearsed. Mirror audit (math-8-fr), same date: the French item deals the same shape (front column heights over three columns, side column heights over two read front to back, the greatest count keyed by the same min-cap sum) and is flagged identically, on the French deals.
+// LEVELBASIS: u8-build-max-num=greatest possible cube count consistent with the three views (10.17)
 E("u8-build-max-num", 8, ["10.17"], 3, "gen", function () {
   for (var att = 0; att < 200; att++) {
     var hm = u8RandHM(2, 3, 3, 6, 10);
@@ -695,7 +800,9 @@ E("u8-build-max-num", 8, ["10.17"], 3, "gen", function () {
 }, ["Chaque pile est limitée par deux vues à la fois : sa colonne de face et sa colonne de côté.", "Pour chaque case remplie de la vue de dessus, prends la plus petite des deux hauteurs limites, puis additionne."]);
 
 // 19. 10.13 L3 gen num, CR 2: mixed regular shapes around a point in a created tessellation.
-E("u8-mixed-point-num", 8, ["10.13"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The angles-around-a-point completion is the taught check for shapes meeting at a point in a tessellation (10.13): subtract the given interior angles from 360 degrees, then share the remainder or read it off. The French varset deals two further modes beyond the English entry's count mode (the angle a third shape must contribute; the space remaining at a point before a second octagon is placed), and both run the same subtract-from-360 completion. Indicator-wording ceiling.
+// LEVELBASIS: u8-mixed-point-num=use angles around a point to complete a tessellation vertex (10.13)
+E("u8-mixed-point-num", 8, ["10.13"], 2, "gen", function () {
   var mode = ri(0, 2), ans, prompt, sol, n;
   var R = ri(24, 33), rot = ri(0, 50);
   if (mode === 0) {

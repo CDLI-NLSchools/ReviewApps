@@ -629,7 +629,9 @@ E("u1-ladder-context", 1, ["9.12"], 1, "gen", function(){
   return q2;
 }, ["Dessine la situation comme un triangle rectangle et marque l'hypoténuse.", "Décide si l'inconnue est une cathète (soustrais les carrés) ou l'hypoténuse (additionne les carrés)."]);
 
-E("u1-right-test-decide", 1, ["9.13"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 9.13 names determining whether or not a given triangle is a right triangle by applying the Pythagorean theorem; the decide deals run that named test on near-triple sides, and the judge-the-claim deals are settled by recognizing the taught full-test correction (the two shorter squares must add to the longest square), the unit's standard incomplete-test caution. Indicator-wording ceiling and recognition test.
+// LEVELBASIS: u1-right-test-decide=apply the converse Pythagorean test, or recognize why a partial check proves nothing (9.13)
+E("u1-right-test-decide", 1, ["9.13"], 2, "gen", function(){
   var mode=pick(["close-call","claim","swap"]);
   if(mode==="swap"){
     var tb=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]);
@@ -668,7 +670,9 @@ E("u1-right-test-decide", 1, ["9.13"], 3, "gen", function(){
     {mode:"claim", a:a2, b:b2, c:c2}); q.figure=triSVG(c2,b2,a2,{L:["A","B","C"],side:[c2+"",b2+"",a2+""]}); return q;
 }, ["Être proche d'un triplet n'est pas une preuve : les carrés doivent correspondre exactement.", "Calcule la somme des deux carrés les plus courts et le carré le plus long, puis compare."]);
 
-E("u1-best-estimate", 1, ["6.30"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 6.30 names estimating a square root of a number that is not a perfect square using the roots of perfect squares as benchmarks; refining the bracket to one decimal place is the taught benchmark-and-test-tenths routine, and the options are decided by squaring the candidates. Indicator-wording ceiling.
+// LEVELBASIS: u1-best-estimate=estimate a square root to one decimal place using perfect square benchmarks (6.30)
+E("u1-best-estimate", 1, ["6.30"], 2, "gen", function(){
   var n=u1nonSquare(20,150); var root=Math.sqrt(n);
   var best=u1r1(root);
   var vals=[u1r1(best-0.4), best, u1r1(best+0.4), u1r1(best+0.8)];
@@ -683,7 +687,9 @@ E("u1-best-estimate", 1, ["6.30"], 3, "gen", function(){
   return q;
 }, ["Encadre d'abord la racine entre deux nombres entiers.", "Mets les valeurs à une décimale proches au carré et choisis le carré le plus proche du nombre."]);
 
-E("u1-diagonal-square", 1, ["9.12"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 9.12 names determining the measure of the third side of a right triangle to solve a problem; the diagonal is one application of the theorem with both legs equal to the side. Indicator-wording ceiling.
+// LEVELBASIS: u1-diagonal-square=find the diagonal of a square with the Pythagorean theorem (9.12)
+E("u1-diagonal-square", 1, ["9.12"], 2, "gen", function(){
   var s=ri(4,20);
   var diag=u1r1(s*Math.sqrt(2));
   var ctx=pick(["Un terrain de jardin carré à Corner Brook","Un champ carré près de Bay Roberts","Une patinoire carrée à Mount Pearl","Un tapis de classe carré dans une école de St. John's"]);
@@ -692,7 +698,9 @@ E("u1-diagonal-square", 1, ["9.12"], 3, "gen", function(){
     {s:s}); q.figure=m8RectDiagSVG(s,s,s+" m",s+" m","?"); return q;
 }, ["Divise le carré le long du trajet : il devient un triangle rectangle avec deux cathètes égales.", "Mets le côté au carré, double-le, puis prends la racine carrée et arrondis."]);
 
-E("u1-square-plot-perimeter", 1, ["5.2"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two taught moves chained: the side is the square root of a perfect square area (5.2 names determining that root) and the perimeter is four times the side. No choice of approach and no second idea is required. Level 2 boundary.
+// LEVELBASIS: u1-square-plot-perimeter=take the square root of the area, then multiply by four for the perimeter (5.2)
+E("u1-square-plot-perimeter", 1, ["5.2"], 2, "gen", function(){
   var r=ri(5,20); var area=r*r; var per=4*r;
   var ctx=pick(["Un potager carré","Un dessus de courtepointe carré","Un bac à sable carré","Une photo imprimée carrée"]);
   var edge=pick(["Une clôture est placée autour de ses quatre côtés. Combien de mètres de clôture faut-il ?","Une bordure est cousue autour de ses quatre côtés. Combien de mètres de bordure faut-il ?","Une bordure est placée autour de ses quatre côtés. Combien de mètres de bordure faut-il ?","Un cadre fait le tour de ses quatre côtés. Combien de mètres de cadre faut-il ?"]);
@@ -1131,7 +1139,9 @@ E("u2-sign-product-problem", 2, ["6.18", "6.20"], 1, "gen", function () {
 }, ["Les rondes changent toutes le pointage de la même valeur signée, donc cette partie est un produit.", "Multiplie le changement signé par le nombre de rondes, puis ajoute-le au pointage de départ."]);
 
 // 14. L3, 6.27, CR 3: order of operations with brackets and three operations.
-E("u2-ooo-brackets-num", 2, ["6.27"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 6.27 names solving a problem involving integers taking into consideration order of operations; every deal is that named evaluation carried out in the taught order (brackets, multiplication and division, then subtraction). Indicator-wording ceiling.
+// LEVELBASIS: u2-ooo-brackets-num=evaluate an integer expression with brackets using order of operations (6.27)
+E("u2-ooo-brackets-num", 2, ["6.27"], 2, "gen", function () {
   var e = pick([2, 3, 4, 5, 6]) * (Math.random() < 0.5 ? -1 : 1);
   var dq = ri(2, 8) * (Math.random() < 0.5 ? -1 : 1);
   var d = e * dq;
@@ -1145,7 +1155,9 @@ E("u2-ooo-brackets-num", 2, ["6.27"], 3, "gen", function () {
 }, ["Commence par les parenthèses, même quand d'autres opérations semblent tentantes d'abord.", "Termine les parenthèses, puis fais la multiplication et la division avant la soustraction finale."]);
 
 // 15. L3, 6.26 and 6.27, CR 2: multi-step mixed problem, choose and order the operations.
-E("u2-mixed-problem", 2, ["6.26", "6.27"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 6.26 names identifying the operation required and 6.27 the order of operations evaluation; each deal is one of two canonical templates (an account with a repeated fee and a donation, a temperature with a repeated fall and a rise) solved by one product set inside additions. Indicator-wording ceiling.
+// LEVELBASIS: u2-mixed-problem=model a short integer problem as one product inside additions and evaluate (6.26, 6.27)
+E("u2-mixed-problem", 2, ["6.26", "6.27"], 2, "gen", function () {
   if (Math.random() < 0.5) {
     var start = ri(-4, 10), r = ri(2, 5), h = ri(3, 6), rise = ri(2, 9);
     var ans = start - r * h + rise;
@@ -1161,7 +1173,9 @@ E("u2-mixed-problem", 2, ["6.26", "6.27"], 3, "gen", function () {
 }, ["Une partie du problème se répète, donc c'est une multiplication ; le changement seul est ajouté ou soustrait après.", "Calcule d'abord la partie répétée, puis combine-la avec la valeur de départ et le changement seul."]);
 
 // 16. L3, 6.19 and 6.23: variant set of context and model reasoning statics.
-E("u2-context-reasoning-var", 2, ["6.19", "6.23"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 6.19 and 6.23 name providing a context that requires multiplying or dividing two integers; as delivered the student recognizes which given context matches the operation, and each distractor fails on its sign or its structure. Recognition test.
+// LEVELBASIS: u2-context-reasoning-var=match an integer product or quotient to the context it represents (6.19, 6.23)
+E("u2-context-reasoning-var", 2, ["6.19", "6.23"], 2, "var", varset([
   function () {
     var prompt = "Quelle situation peut être représentée par le produit \\((-5) \\times 4\\) ?";
     var solution = "Le produit répète un changement négatif de \\(-5\\) quatre fois : \\[ \\begin{aligned} (-5) \\times 4 &= -20 \\end{aligned} \\] Donc il correspond à la situation où la même perte se répète <b>4 fois</b>.";
@@ -1670,7 +1684,9 @@ E("u3-divide-word-cr", 3, ["6.12"], 1, "gen", function () {
 }, ["Le total est divisé par la taille d'une bouteille.", "Inverse le diviseur et multiplie."]);
 
 // 16. L3, 6.15 and 6.16: successive fractions of an amount.
-E("u3-successive-fractions", 3, ["6.15", "6.16"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 6.16 names solving a given problem involving positive fractions; the deal runs the unit's canonical remainder template, fraction of the amount, subtract, fraction of what is left, subtract. Indicator-wording ceiling and negative test.
+// LEVELBASIS: u3-successive-fractions=take a fraction of an amount, then a fraction of the remainder (6.15, 6.16)
+E("u3-successive-fractions", 3, ["6.15", "6.16"], 2, "gen", function () {
   var P = null;
   for (var t = 0; t < 300 && !P; t++) {
     var a = pick([2, 3, 4, 5]), b = pick([2, 3, 4, 5]);
@@ -1697,7 +1713,9 @@ E("u3-successive-fractions", 3, ["6.15", "6.16"], 3, "gen", function () {
 }, ["La deuxième fraction porte sur le montant qui reste, pas sur le montant de départ.", "Trouve ce qui reste après la première dépense avant d'appliquer la deuxième fraction."]);
 
 // 17. L3, 6.15 and 6.16, CR 3: two step problem, use part then add more (typed answer).
-E("u3-mixed-multistep-cr", 3, ["6.15", "6.16"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written form of the same taught chain: fraction of the flour used, subtract it, then add the amount bought (6.15, 6.16). Three cued steps in the order the stem gives them; no path to find. Indicator-wording ceiling.
+// LEVELBASIS: u3-mixed-multistep-cr=work a three-step fraction problem: part used, subtract, add (6.15, 6.16)
+E("u3-mixed-multistep-cr", 3, ["6.15", "6.16"], 2, "gen", function () {
   var P = null;
   for (var t = 0; t < 400 && !P; t++) {
     var d1 = pick([2, 3, 4]), w = ri(2, 5), n1 = ri(1, d1 - 1);
@@ -1719,7 +1737,9 @@ E("u3-mixed-multistep-cr", 3, ["6.15", "6.16"], 3, "gen", function () {
 }, ["Divise le problème en étapes : trouve la partie utilisée, soustrais, puis ajoute.", "Multiplie d'abord pour trouver la farine utilisée le matin."]);
 
 // 18. L3, 6.16, CR 2: bracketed multiply then divide chain (numeric answer as a decimal).
-E("u3-mult-div-chain-cr", 3, ["6.16"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 6.16 names solving a problem involving positive fractions taking order of operations into consideration; each deal is that named chain (brackets, division, then addition) answered as a decimal. Indicator-wording ceiling.
+// LEVELBASIS: u3-mult-div-chain-cr=evaluate a bracketed fraction chain using order of operations (6.16)
+E("u3-mult-div-chain-cr", 3, ["6.16"], 2, "gen", function () {
   var P = null;
   for (var t = 0; t < 400 && !P; t++) {
     var pool = [2, 4, 5, 8, 10];
@@ -1739,7 +1759,9 @@ E("u3-mult-div-chain-cr", 3, ["6.16"], 3, "gen", function () {
 }, ["Les parenthèses d'abord, puis la division, puis l'addition.", "Commence par le produit entre parenthèses."]);
 
 // 19. L3, 6.7 and 6.11: reasoning about products and quotients (variant set).
-E("u3-estimate-reasoning-var", 3, ["6.7", "6.11"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 6.7 names estimating the product of two proper fractions against benchmarks and 6.11 estimating a quotient and comparing it to benchmarks; each deal is settled by the one taught benchmark fact for its case (a product of two proper fractions sits below each factor; dividing by a small fraction gives more than the dividend). Indicator-wording ceiling.
+// LEVELBASIS: u3-estimate-reasoning-var=estimate a fraction product or quotient against whole number benchmarks (6.7, 6.11)
+E("u3-estimate-reasoning-var", 3, ["6.7", "6.11"], 2, "var", varset([
   function () {
     var prompt = "Quel énoncé au sujet du produit \\(" + FR(7, 8) + " \\times " + FR(8, 9) + "\\) est vrai ?";
     var solution = "Les deux facteurs sont plus petits que 1, donc le produit est plus petit que chaque facteur : \\[ \\begin{aligned} " + FR(7, 8) + " \\times " + FR(8, 9) + " &= " + FR(56, 72) + " = " + FR(7, 9) + " \\end{aligned} \\] Comme \\(" + FR(7, 9) + "\\) est plus petit que \\(" + FR(7, 8) + "\\), le produit est <b>plus petit que \\(" + FR(7, 8) + "\\)</b>.";
@@ -2268,7 +2290,9 @@ E("u4-holds-most", 4, ["9.11"], 2, "gen", function(){
     {mode:"holds-most", best:best}); q.figure=m8TanksSVG(sets,names); return q;
 }, ["Contenir le plus d'eau signifie avoir le plus grand volume.", "Multiplie les trois dimensions de chaque réservoir, puis compare les quatre volumes."]);
 
-E("u4-position-volume", 4, ["9.10"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. 9.10 names the invariance itself: demonstrate that the position of a 3-D object does not affect its volume. As delivered the item asks only for the volume, one direct application of V = l x w x h finishes it, and the distractors are the same product with one dimension off by one. Level 1 boundary.
+// LEVELBASIS: u4-position-volume=compute the volume of a right rectangular prism from its three dimensions (9.10)
+E("u4-position-volume", 4, ["9.10"], 1, "gen", function(){
   var l=ri(4,12), w=ri(3,10), h=ri(2,9);
   var V=l*w*h;
   var ds=u4d3(V,[l*w*(h+1),l*(w+1)*h,(l+1)*w*h,2*V,l*w+w*h]);
@@ -2279,7 +2303,9 @@ E("u4-position-volume", 4, ["9.10"], 3, "gen", function(){
     {mode:"tipped", l:l, w:w, h:h}); q.figure=u4boxSVG(l,w,h); return q;
 }, ["Demande-toi si retourner l'aquarium change une de ses trois dimensions.", "Multiplie la même longueur, largeur et hauteur : basculer change seulement la face qui est en bas."]);
 
-E("u4-sa-open-tank", 4, ["9.5","9.6"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 9.5 names solving a given problem involving surface area and 9.6 the strategies for determining the surface area of a right cylinder; the open top is the standard taught variation, worked by the net (one circle for the bottom plus the unrolled curved side). Indicator-wording ceiling.
+// LEVELBASIS: u4-sa-open-tank=find the surface area of an open-topped right cylinder from its net (9.5, 9.6)
+E("u4-sa-open-tank", 4, ["9.5","9.6"], 2, "gen", function(){
   var r=ri(2,8), h=ri(4,14);
   var sa=u4r1(3.14*r*r+2*3.14*r*h);
   var q=numq("Un baril d'eau de jardin a la forme d'un cylindre droit de rayon "+r+" m et de hauteur "+h+" m. Il est ouvert en haut. Une feuille de métal est utilisée pour le fond et le côté courbé seulement. Combien de mètres carrés de métal sont nécessaires ? Utilise \\(\\pi = 3,14\\) et donne ta réponse avec une décimale.", sa, 0.6,
@@ -2287,7 +2313,9 @@ E("u4-sa-open-tank", 4, ["9.5","9.6"], 3, "gen", function(){
     {mode:"open-barrel", r:r, h:h}); q.figure=m8CylLabSVG(r+" m",h+" m",false,true); return q;
 }, ["Un dessus ouvert change le nombre de cercles : lis le problème pour voir quelles parties sont couvertes.", "Additionne un cercle pour le fond à l'aire du côté courbé."]);
 
-E("u4-vol-cylinder-diam", 4, ["9.9","9.11"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 9.11 names applying a formula to solve a given problem involving the volume of a right cylinder; the deal adds one taught preliminary step, halving the diameter, to that named application. Indicator-wording ceiling.
+// LEVELBASIS: u4-vol-cylinder-diam=halve the diameter, then apply the cylinder volume formula (9.9, 9.11)
+E("u4-vol-cylinder-diam", 4, ["9.9","9.11"], 2, "gen", function(){
   var r=ri(2,9); var d=2*r; var h=ri(4,16);
   var V=u4r1(3.14*r*r*h);
   var q=numq("Un réservoir d'eau a la forme d'un cylindre droit de diamètre "+d+" cm et de hauteur "+h+" cm. Combien de centimètres cubes d'eau contient-il quand il est plein ? Utilise \\(\\pi = 3,14\\) et donne ta réponse avec une décimale.", V, 0.6,
@@ -2295,7 +2323,9 @@ E("u4-vol-cylinder-diam", 4, ["9.9","9.11"], 3, "gen", function(){
     {mode:"diam-vol", r:r, h:h}); q.figure=u4cylSVG(r,h,true); return q;
 }, ["La formule a besoin du rayon, mais le problème donne le diamètre.", "Divise d'abord le diamètre par deux, puis mets le rayon au carré et multiplie par pi et par la hauteur."]);
 
-E("u4-sa-missing-edge", 4, ["9.5"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Reverse construction, settled under the card's qualification: the guide's own suggested task for this unit inverts surface area to recover a dimension (determine the volume of a cube having a surface area of 96 cm2), the assembly uses Unit 6's taught equation solving on the face-built expression, and the consecutive integer options can be checked by substitution. One routine assembled from taught parts; removing its hardest step leaves taught procedures. Negative test.
+// LEVELBASIS: u4-sa-missing-edge=build the surface area expression from the faces and solve for the missing dimension (9.5)
+E("u4-sa-missing-edge", 4, ["9.5"], 2, "gen", function(){
   var l=ri(4,12), w=ri(3,10), h=ri(2,9);
   var sa=2*(l*w+l*h+w*h);
   var ds=u4d3(h,[h+1,h+2,h-1,2*h,h+3]);
@@ -3123,7 +3153,9 @@ E("u5-rate-problem-solve", 5, ["6.29"], 2, "gen", function () {
 }, ["Chaque problème de taux commence par le taux unitaire : la quantité pour une unité de la deuxième quantité.", "Divise d'abord pour obtenir la quantité par heure, par kilomètre ou par minute dans le problème."]);
 
 // 25. L3, 6.1, CR 3: percent increase or decrease.
-E("u5-percent-change", 5, ["6.1"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 6.1 names solving a given problem involving percents; percent change is the taught two-step form, the change compared with the starting amount. Indicator-wording ceiling.
+// LEVELBASIS: u5-percent-change=find a percent increase or decrease as change over the original amount (6.1)
+E("u5-percent-change", 5, ["6.1"], 2, "gen", function () {
   var inc = Math.random() < 0.5;
   var c = inc ? pick([5, 10, 15, 20, 25, 30, 40, 50, 60, 80, 100]) : pick([5, 10, 15, 20, 25, 30, 40, 50, 60, 75, 80]);
   var O = pick([40, 60, 80, 100, 120, 160, 200, 240, 300, 400, 500]);
@@ -3143,7 +3175,9 @@ E("u5-percent-change", 5, ["6.1"], 3, "gen", function () {
 }, ["Le pourcentage de variation utilise toujours le montant de départ comme entier, pas le montant final.", "Trouve d'abord la taille de la variation, puis divise-la par le montant de départ."]);
 
 // 26. L3, 6.2: successive percents, choose the final price.
-E("u5-successive-percents", 5, ["6.2"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 6.2 names combined percents outright; each deal applies two taught multipliers in sequence, each to the amount the step before left. Indicator-wording ceiling.
+// LEVELBASIS: u5-successive-percents=apply two percents in sequence, each to the running amount (6.2)
+E("u5-successive-percents", 5, ["6.2"], 2, "gen", function () {
   if (Math.random() < 0.5) {
     var P = pick([100, 150, 200, 300, 350, 400]), d1 = pick([10, 20, 25, 30]), d2 = pick([10, 20, 25].filter(function (x) { return x !== d1; }));
     var fin = u5r2(P * (1 - d1 / 100) * (1 - d2 / 100));
@@ -3171,7 +3205,9 @@ E("u5-successive-percents", 5, ["6.2"], 3, "gen", function () {
 }, ["Les pourcentages successifs n'agissent jamais sur le même montant de départ. Chacun agit sur le montant laissé par l'étape précédente.", "Calcule d'abord le montant après le premier changement de pourcentage, et utilise-le comme nouveau montant de départ."]);
 
 // 27. L3, 6.3, CR 2: percent of a percent applied to a quantity.
-E("u5-percent-of-percent-quantity", 5, ["6.3"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 6.3 names solving a problem that involves finding the percent of a percent; the deal narrows the group twice with two taught percent-of-amount steps. Indicator-wording ceiling.
+// LEVELBASIS: u5-percent-of-percent-quantity=take a percent of a quantity, then a percent of the result (6.3)
+E("u5-percent-of-percent-quantity", 5, ["6.3"], 2, "gen", function () {
   var T = 800, A = 50, B = 40, att = 0;
   do {
     T = pick([200, 400, 500, 600, 800, 1000, 1200, 2000]); A = pick([20, 25, 30, 40, 50, 60, 75, 80, 90]); B = pick([20, 25, 30, 40, 50, 60, 75, 80, 90]); att++;
@@ -3188,7 +3224,9 @@ E("u5-percent-of-percent-quantity", 5, ["6.3"], 3, "gen", function () {
 }, ["Prends les pourcentages une étape à la fois. Le deuxième pourcentage agit seulement sur le groupe laissé par le premier.", "Trouve d'abord combien il y a dans le groupe après le premier pourcentage."]);
 
 // 28. L3, 6.28: advanced ratio problem.
-E("u5-ratio-problem-advanced", 5, ["6.28"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 6.28 names solving a given problem involving ratio; all three modes (difference of parts, equivalent ratio scale, three-way share) run the taught parts method in two steps. Indicator-wording ceiling.
+// LEVELBASIS: u5-ratio-problem-advanced=solve a ratio problem by the value of one part or an equivalent ratio scale (6.28)
+E("u5-ratio-problem-advanced", 5, ["6.28"], 2, "gen", function () {
   var mode = ri(0, 2);
   if (mode === 0) {
     var trip = pick([[2, 3, 4], [3, 2, 5], [4, 3, 2], [5, 3, 2], [2, 5, 3], [3, 4, 5]]);
@@ -3209,7 +3247,9 @@ E("u5-ratio-problem-advanced", 5, ["6.28"], 3, "gen", function () {
 }, ["Transforme l'information supplémentaire, un total, une différence ou un terme connu, en valeur d'une partie du rapport.", "Décide d'abord quelle combinaison des parties du rapport correspond à la quantité donnée dans le problème."]);
 
 // 29. L3, 6.29: compare unit rates, better buy.
-E("u5-better-buy", 5, ["6.29"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 6.29 names solving a given problem involving rates; the better buy is the canonical unit rate comparison, two divisions and a comparison, with each pack's unit price printed in the options to be verified by those divisions. Indicator-wording ceiling.
+// LEVELBASIS: u5-better-buy=compare two packs by their unit rates (6.29)
+E("u5-better-buy", 5, ["6.29"], 2, "gen", function () {
   var items = [
     { thing: "barres granola", unit: "barre" }, { thing: "boîtes de jus", unit: "boîte" }, { thing: "crayons", unit: "crayon" },
     { thing: "muffins", unit: "muffin" }, { thing: "autocollants", unit: "autocollant" }, { thing: "balles de tennis", unit: "balle" }
@@ -3232,7 +3272,9 @@ E("u5-better-buy", 5, ["6.29"], 3, "gen", function () {
 }, ["Les prix des paquets ne peuvent pas être comparés directement quand les paquets contiennent des nombres différents. Compare un article à la fois.", "Divise d'abord chaque prix de paquet par le nombre d'articles dans ce paquet."]);
 
 // 30. L3, 3.5 and 3.7: order values given in percent, fraction and decimal form.
-E("u5-mixed-forms-order", 5, ["3.5", "3.7"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 3.5 and 3.7 name the conversions themselves (express a percent in decimal or fractional form; express a fraction in decimal or percent form); the deal converts three values to decimals and orders them, the taught convert-then-order routine. Indicator-wording ceiling.
+// LEVELBASIS: u5-mixed-forms-order=convert a percent, a fraction and a decimal to one form and order them (3.5, 3.7)
+E("u5-mixed-forms-order", 5, ["3.5", "3.7"], 2, "gen", function () {
   var vals = [
     { v: 0.1, fr: [1, 10] }, { v: 0.2, fr: [1, 5] }, { v: 0.25, fr: [1, 4] }, { v: 0.4, fr: [2, 5] },
     { v: 0.5, fr: [1, 2] }, { v: 0.6, fr: [3, 5] }, { v: 0.75, fr: [3, 4] }, { v: 0.8, fr: [4, 5] },
@@ -3660,7 +3702,9 @@ E("u6-construct-graph-points", 6, ["7.4"], 1, "gen", function () {
 }, ["Construis les points un à la fois en remplaçant x = 0, 1, 2, 3 dans l'équation.", "Le point à x = 0 a toujours y égal à la valeur de départ dans l'équation."]);
 
 // 14. L3, 8.7, CR 3: a problem in the a(x + b) = c form.
-E("u6-solve-group-problem", 6, ["8.7"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 8.7 lists the form a(x + b) = c outright among the equations students solve a problem with; the groups wrapper deals exactly that named form. Indicator-wording ceiling.
+// LEVELBASIS: u6-solve-group-problem=model a groups problem as a(x + b) = c and solve (8.7)
+E("u6-solve-group-problem", 6, ["8.7"], 2, "gen", function () {
   var a = ri(3, 6), b = ri(1, 4), x = ri(4, 15), c = a * (x + b);
   var ctx = pick([
     { q: "Une école réserve " + a + " fourgonnettes pour une sortie. Chaque fourgonnette transporte x élèves et " + b + " enseignants. En tout, " + c + " personnes voyagent. Combien d'élèves y a-t-il dans chaque fourgonnette ?", unit: "élèves" },
@@ -3672,7 +3716,9 @@ E("u6-solve-group-problem", 6, ["8.7"], 3, "gen", function () {
 }, ["Chaque groupe contient la quantité inconnue plus le supplément fixe, et il y a plusieurs groupes identiques.", "Écris l'équation avec des parenthèses, développe, puis soustrais et divise."]);
 
 // 15. L3, 7.3, CR 2: extend a graphed discrete relation to a missing ordered pair.
-E("u6-graph-extend-pair", 6, ["7.3"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 7.3 names determining the missing value in an ordered pair for a given equation; the deal reads the start and the step off the graphed points and extends the taught pattern to the asked x. Indicator-wording ceiling.
+// LEVELBASIS: u6-graph-extend-pair=extend a graphed linear pattern to a missing ordered pair value (7.3)
+E("u6-graph-extend-pair", 6, ["7.3"], 2, "gen", function () {
   var ctx = pick([
     { xl: "caisses", yl: "bouteilles", thing: "bouteilles" },
     { xl: "jours", yl: "tours", thing: "tours" },
@@ -3689,7 +3735,9 @@ E("u6-graph-extend-pair", 6, ["7.3"], 3, "gen", function () {
 }, ["Trouve d'abord la régularité à partir des points tracés : une valeur de départ et un pas constant.", "Construis l'équation à partir du départ et du pas, puis remplace la valeur de x donnée."]);
 
 // 16. L3, 8.3: verify a claimed solution by substitution and judge the conclusion.
-E("u6-verify-conclusion", 6, ["8.3"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 8.3 names verifying the solution to a given linear equation; the verdict follows from the taught substitution check, and the true solution carried in the key comes from the unit's standard two-step solve. The wrong claim is the standard check this indicator teaches, not a fresh flaw the student must diagnose. Indicator-wording ceiling and error-framing principle.
+// LEVELBASIS: u6-verify-conclusion=verify a claimed solution by substitution and state the correct solution (8.3)
+E("u6-verify-conclusion", 6, ["8.3"], 2, "gen", function () {
   for (var att = 0; att < 300; att++) {
     var a = ri(2, 8), b = ri(1, 12), xt = ri(2, 12), c = a * xt + b;
     var claim = xt + pick([-3, -2, -1, 1, 2, 3]);
@@ -4289,7 +4337,9 @@ E("u7-apply-rule-percent", 7, ["12.3"], 1, "gen", function () {
   return numq(prompt, ans, 0.01, sol, { mode: "apply-rule", S: S, F: F });
 }, ["La règle pour les événements indépendants dit de multiplier les probabilités séparées.", "La pièce donne une probabilité de un demi ; multiplie-la par la fraction de la roulette et convertis en pourcentage."]);
 
-E("u7-same-colour-twice", 7, ["12.4", "12.1"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 12.4 names solving a problem that involves determining the probability of independent events, and 12.1 determining the probability of two independent events and verifying it using a different strategy, which the solution's counting check performs; the same-colour deal sums the three taught two-draw products. Indicator-wording ceiling and negative test.
+// LEVELBASIS: u7-same-colour-twice=add the two-draw probabilities for each matching colour (12.4, 12.1)
+E("u7-same-colour-twice", 7, ["12.4", "12.1"], 2, "gen", function () {
   var triples = [["rouge", "bleue", "verte"], ["rouge", "jaune", "bleue"], ["blanche", "noire", "orange"], ["violette", "verte", "jaune"], ["bleue", "orange", "rose"]];
   var counts = null;
   for (var t = 0; t < 80 && !counts; t++) {
@@ -4306,7 +4356,9 @@ E("u7-same-colour-twice", 7, ["12.4", "12.1"], 3, "gen", function () {
   return numq(prompt, ans, 0.01, sol, { mode: "same-colour", counts: counts.join("-") });
 }, ["La même couleur n'est pas un seul événement ; liste chaque couleur qui peut correspondre aux deux tirages.", "Pour chaque couleur, multiplie sa fraction par elle-même, puis additionne les trois résultats."]);
 
-E("u7-apparent-height-ratio", 7, ["11.4"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 11.4 names explaining how the format of a graph, including where its axis starts, may lead to misinterpretation; the deal quantifies that named effect by the taught measure, both bar heights taken from the axis start, then their ratio. Indicator-wording ceiling.
+// LEVELBASIS: u7-apparent-height-ratio=measure two bar heights from a truncated axis start and take their ratio (11.4)
+E("u7-apparent-height-ratio", 7, ["11.4"], 2, "gen", function () {
   var contexts = [
     { name: "les moyennes de quiz", labels: ["Classe A", "Classe B"], bases: [70, 80], scale: 1, cap: 100, unit: "points" },
     { name: "les passagers de traversier lors de deux samedis (en centaines)", labels: ["Samedi 1", "Samedi 2"], bases: [300, 400], scale: 20, cap: 700, unit: "passagers" },
@@ -4334,7 +4386,9 @@ E("u7-apparent-height-ratio", 7, ["11.4"], 3, "gen", function () {
   return q;
 }, ["Ne compare pas les valeurs imprimées ; compare les hauteurs des bandes, qui commencent à la valeur de l'axe.", "Soustrais d'abord le début de l'axe de chaque valeur, puis divise la grande hauteur par la petite hauteur."]);
 
-E("u7-deep-critique", 7, ["11.6", "11.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 11.6 names identifying conclusions inconsistent with a given data set or graph and explaining the misinterpretation, and 11.5 the formatting half of the same critique; each scenario's two flaws are the unit's canonical set (a plurality called a majority, a truncated axis, a cherry-picked range, unequal pictograph symbols), and the key is the one option whose two halves are both those taught critiques, the others failing on their face. Indicator-wording ceiling and recognition test.
+// LEVELBASIS: u7-deep-critique=critique a data claim on both its numbers and its graph format (11.6, 11.5)
+E("u7-deep-critique", 7, ["11.6", "11.5"], 2, "var", varset([
   function(){
     return mcq("Une publicité de kiosque de jus utilise un diagramme à bandes dont l'axe commence à 90. Les ventes étaient de 94 verres en janvier et 98 verres en février, et la publicité affirme que les ventes ont doublé en février. Quelle critique est entièrement exacte ?",
       {t:"L'axe qui commence à 90 exagère l'écart, et 98 est seulement un peu plus que 94, donc l'affirmation de doublement représente mal les données", fb:"Exact : le défaut de format et la fausse affirmation sont nommés, et chacun est vérifié contre les valeurs."},
@@ -5128,7 +5182,9 @@ E("u8-create-tess-var", 8, ["10.13"], 1, "var", varset([
 ]), ["Un plan qui fonctionne doit couvrir sans espaces et sans chevauchements, et les aires s'additionnent d'une tuile à l'autre.", "Nomme la transformation qui fait la répétition, puis vérifie ce qui arrive à l'aire."]);
 
 // 16. 10.8 L3 gen MC with figure: a combination of transformations in a tessellation.
-E("u8-combo-transform", 8, ["10.8"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 10.8 names identifying a combination of transformations in a given tessellation; the entry's single fixed variant states the flip and the shift in its own stem, so the student matches the stem's description to the option that names it. Indicator-wording ceiling.
+// LEVELBASIS: u8-combo-transform=identify a glide reflection in a tessellation (10.8)
+E("u8-combo-transform", 8, ["10.8"], 2, "gen", function () {
   var s = ri(26, 34), gap = ri(16, 24), lift = ri(6, 12);
   function tile(cx, cy, kind) {
     var pts;
@@ -5155,7 +5211,9 @@ E("u8-combo-transform", 8, ["10.8"], 3, "gen", function () {
 }, ["Vérifie deux choses séparément : la tuile a-t-elle été retournée, et a-t-elle été décalée ?", "Quand une tuile est à la fois reflétée et déplacée, la transformation est une combinaison."]);
 
 // 17. 10.14 L3 var: creating a new tessellating shape from a tessellating polygon.
-E("u8-new-shape-var", 8, ["10.14"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 10.14 names creating a new tessellating shape by transforming a portion of a given tessellating polygon and describing the result in terms of transformations and conservation of area; as delivered the student recognizes the taught cut-and-move principle and its area conservation across the variants, and the distractors fail on their face (area growing, the cut piece discarded). Recognition test.
+// LEVELBASIS: u8-new-shape-var=apply the cut-and-move construction and conservation of area to a modified tessellating shape (10.14)
+E("u8-new-shape-var", 8, ["10.14"], 2, "var", varset([
   function () {
     var q=mcq("Un carré forme un dallage. Un élève coupe un petit triangle au milieu du côté gauche du carré et colle le même triangle au milieu du côté droit. Qu'est-ce qui est vrai de la nouvelle forme ?",
       { t: "Elle forme encore un dallage par glissement, et son aire est la même que celle du carré.", fb: "Exact. La bosse d'un côté s'ajuste à l'entaille du côté opposé, et déplacer un morceau garde l'aire totale inchangée." },
@@ -5187,6 +5245,8 @@ E("u8-new-shape-var", 8, ["10.14"], 3, "var", varset([
 ]), ["La méthode fiable déplace un morceau d'un côté au côté avec lequel il s'apparie, pour que les copies s'ajustent encore.", "Déplacer un morceau ne change jamais l'aire totale; ajouter ou jeter un morceau la change."]);
 
 // 18. 10.17 L3 gen num, CR 3: greatest number of cubes that could match given views.
+// Level 3 audit Nov 30, 2026: FLAGGED for Jason; the level is left at 3 pending his ruling, per the audit protocol for taught-routine calls. The greatest-cubes deal turns on a constraint the student must assemble across the three views (each stack is capped by the smaller of its front and side column heights, summed over the top view). Whether that maximum form is a taught problem type for 10.17 or an untaught assembly is the deciding question, and the guide does not settle it: 10.17 names building a 3-D object given the views, and its Focus for Learning covers drawing, comparing and building from views without naming a greatest or least count. Constraint test if untaught; taught routine if the maximum form is rehearsed. Mirror audit (math-8-fr), same date: the French item deals the same shape (front column heights over three columns, side column heights over two read front to back, the greatest count keyed by the same min-cap sum) and is flagged identically, on the French deals.
+// LEVELBASIS: u8-build-max-num=greatest possible cube count consistent with the three views (10.17)
 E("u8-build-max-num", 8, ["10.17"], 3, "gen", function () {
   for (var att = 0; att < 200; att++) {
     var hm = u8RandHM(2, 3, 3, 6, 10);
@@ -5222,7 +5282,9 @@ E("u8-build-max-num", 8, ["10.17"], 3, "gen", function () {
 }, ["Chaque pile est limitée par deux vues à la fois : sa colonne de face et sa colonne de côté.", "Pour chaque case remplie de la vue de dessus, prends la plus petite des deux hauteurs limites, puis additionne."]);
 
 // 19. 10.13 L3 gen num, CR 2: mixed regular shapes around a point in a created tessellation.
-E("u8-mixed-point-num", 8, ["10.13"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The angles-around-a-point completion is the taught check for shapes meeting at a point in a tessellation (10.13): subtract the given interior angles from 360 degrees, then share the remainder or read it off. The French varset deals two further modes beyond the English entry's count mode (the angle a third shape must contribute; the space remaining at a point before a second octagon is placed), and both run the same subtract-from-360 completion. Indicator-wording ceiling.
+// LEVELBASIS: u8-mixed-point-num=use angles around a point to complete a tessellation vertex (10.13)
+E("u8-mixed-point-num", 8, ["10.13"], 2, "gen", function () {
   var mode = ri(0, 2), ans, prompt, sol, n;
   var R = ri(24, 33), rot = ri(0, 50);
   if (mode === 0) {
@@ -5793,4 +5855,4 @@ window.__BANK_BIMODAL={"u1-best-estimate":"a","u1-diagonal-mc-gap":"a","u1-estim
    the entry's level under the adopted criteria card, shown in
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
-window.__BANK_LEVELBASIS={};
+window.__BANK_LEVELBASIS={"u1-best-estimate":"estimate a square root to one decimal place using perfect square benchmarks (6.30)","u1-diagonal-square":"find the diagonal of a square with the Pythagorean theorem (9.12)","u1-right-test-decide":"apply the converse Pythagorean test, or recognize why a partial check proves nothing (9.13)","u1-square-plot-perimeter":"take the square root of the area, then multiply by four for the perimeter (5.2)","u2-context-reasoning-var":"match an integer product or quotient to the context it represents (6.19, 6.23)","u2-mixed-problem":"model a short integer problem as one product inside additions and evaluate (6.26, 6.27)","u2-ooo-brackets-num":"evaluate an integer expression with brackets using order of operations (6.27)","u3-estimate-reasoning-var":"estimate a fraction product or quotient against whole number benchmarks (6.7, 6.11)","u3-mixed-multistep-cr":"work a three-step fraction problem: part used, subtract, add (6.15, 6.16)","u3-mult-div-chain-cr":"evaluate a bracketed fraction chain using order of operations (6.16)","u3-successive-fractions":"take a fraction of an amount, then a fraction of the remainder (6.15, 6.16)","u4-position-volume":"compute the volume of a right rectangular prism from its three dimensions (9.10)","u4-sa-missing-edge":"build the surface area expression from the faces and solve for the missing dimension (9.5)","u4-sa-open-tank":"find the surface area of an open-topped right cylinder from its net (9.5, 9.6)","u4-vol-cylinder-diam":"halve the diameter, then apply the cylinder volume formula (9.9, 9.11)","u5-better-buy":"compare two packs by their unit rates (6.29)","u5-mixed-forms-order":"convert a percent, a fraction and a decimal to one form and order them (3.5, 3.7)","u5-percent-change":"find a percent increase or decrease as change over the original amount (6.1)","u5-percent-of-percent-quantity":"take a percent of a quantity, then a percent of the result (6.3)","u5-ratio-problem-advanced":"solve a ratio problem by the value of one part or an equivalent ratio scale (6.28)","u5-successive-percents":"apply two percents in sequence, each to the running amount (6.2)","u6-graph-extend-pair":"extend a graphed linear pattern to a missing ordered pair value (7.3)","u6-solve-group-problem":"model a groups problem as a(x + b) = c and solve (8.7)","u6-verify-conclusion":"verify a claimed solution by substitution and state the correct solution (8.3)","u7-apparent-height-ratio":"measure two bar heights from a truncated axis start and take their ratio (11.4)","u7-deep-critique":"critique a data claim on both its numbers and its graph format (11.6, 11.5)","u7-same-colour-twice":"add the two-draw probabilities for each matching colour (12.4, 12.1)","u8-build-max-num":"greatest possible cube count consistent with the three views (10.17)","u8-combo-transform":"identify a glide reflection in a tessellation (10.8)","u8-mixed-point-num":"use angles around a point to complete a tessellation vertex (10.13)","u8-new-shape-var":"apply the cut-and-move construction and conservation of area to a modified tessellating shape (10.14)"};

@@ -8,6 +8,30 @@
 // CRMARKS: u4-sa-tri-prism=3
 // CRMARKS: u4-vol-cylinder-diam=2
 // CRMARKS: u4-vol-tri-prism=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u4-net-match=2
+// CRMARKS: u4-faces-identify=2
+// CRMARKS: u4-sa-from-net=2
+// CRMARKS: u4-net-predict=2
+// CRMARKS: u4-net-build-parts=2
+// CRMARKS: u4-vol-rect-prism=2
+// CRMARKS: u4-vol-missing-height=2
+// CRMARKS: u4-base-volume-link=2
+// CRMARKS: u4-holds-most=2
+// CRMARKS: u4-position-volume=3
+// CRMARKS: u4-sa-missing-edge=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u4-net-match=a
+// BIMODAL: u4-faces-identify=a
+// BIMODAL: u4-sa-from-net=a
+// BIMODAL: u4-net-predict=a
+// BIMODAL: u4-net-build-parts=a
+// BIMODAL: u4-vol-rect-prism=a
+// BIMODAL: u4-vol-missing-height=a
+// BIMODAL: u4-base-volume-link=b
+// BIMODAL: u4-holds-most=a
+// BIMODAL: u4-position-volume=a
+// BIMODAL: u4-sa-missing-edge=a
 /* TRANSLATOR NOTES
    Chunk: Math 8, Unit 4 (Measuring Prisms and Cylinders), entries u4-*.
    Translated per RULES.md and GLOSSARY.md (grade 8 specifics).
@@ -315,7 +339,7 @@ E("u4-sa-rect-prism", 4, ["9.4"], 2, "gen", function(){
   var l=ri(3,14), w=ri(3,12), h=ri(2,10);
   var sa=2*(l*w+l*h+w*h);
   var q=numq("Trouve l'aire totale du prisme droit à base rectangulaire montré, en centimètres carrés.", sa, 0.01,
-    "Travaille face par face. Le devant et le dos mesurent "+l+" sur "+h+", les côtés mesurent "+w+" sur "+h+", et le dessus et le dessous mesurent "+l+" sur "+w+" : \\[ \\begin{aligned} AT &= 2(lw+lh+wh) \\\\ &= 2("+fmtD(l*w)+"+"+fmtD(l*h)+"+"+fmtD(w*h)+") \\\\ &= 2("+fmtD(l*w+l*h+w*h)+") \\\\ &= "+sa+" \\end{aligned} \\] L'aire totale est <b>"+sa+" cm\\(^{2}\\)</b>.",
+    "Travaille face par face. Le devant et le dos mesurent "+l+" sur "+h+", d'aire "+fmtD(l*h)+" chacun ; les côtés mesurent "+w+" sur "+h+", d'aire "+fmtD(w*h)+" chacun ; et le dessus et le dessous mesurent "+l+" sur "+w+", d'aire "+fmtD(l*w)+" chacun. Double l'aire de chaque face pour sa paire et additionne : \\[ \\begin{aligned} AT &= 2("+fmtD(l*w)+") + 2("+fmtD(l*h)+") + 2("+fmtD(w*h)+") \\\\ &= "+sa+" \\end{aligned} \\] L'aire totale est <b>"+sa+" cm\\(^{2}\\)</b>.",
     {mode:"rect-sa", l:l, w:w, h:h});
   q.figure=u4boxSVG(l,w,h);
   return q;
@@ -326,17 +350,17 @@ E("u4-sa-tri-prism", 4, ["9.4"], 2, "gen", function(){
   var a=tr[0], b=tr[1], c=tr[2]; var L=ri(4,16);
   var sa=a*b+(a+b+c)*L;
   var q=numq("Trouve l'aire totale du prisme droit à base triangulaire montré, en centimètres carrés.", sa, 0.01,
-    "Deux extrémités triangulaires plus trois rectangles le long de la longueur : \\[ \\begin{aligned} AT &= 2\\left("+FR(1,2)+"\\times "+a+"\\times "+b+"\\right)+("+a+"+"+b+"+"+c+")\\times "+L+" \\\\ &= "+fmtD(a*b)+"+"+fmtD((a+b+c)*L)+" \\\\ &= "+sa+" \\end{aligned} \\] L'aire totale est <b>"+sa+" cm\\(^{2}\\)</b>.",
+    "Deux extrémités triangulaires plus trois rectangles le long de la longueur. Chaque extrémité triangulaire a une aire de "+fmtD(a*b/2)+", et les trois rectangles ont des aires de "+fmtD(a*L)+", "+fmtD(b*L)+" et "+fmtD(c*L)+" : \\[ \\begin{aligned} AT &= 2("+fmtD(a*b/2)+") + "+fmtD(a*L)+" + "+fmtD(b*L)+" + "+fmtD(c*L)+" \\\\ &= "+sa+" \\end{aligned} \\] L'aire totale est <b>"+sa+" cm\\(^{2}\\)</b>.",
     {mode:"tri-sa", a:a, b:b, c:c, L:L});
   q.figure=u4triSVG(a,b,c,L);
   return q;
-}, ["Divise la surface en deux extrémités triangulaires et trois rectangles.", "Trouve d'abord les extrémités, puis multiplie le périmètre d'une extrémité par la longueur pour les rectangles."]);
+}, ["Divise la surface en deux extrémités triangulaires et trois rectangles.", "Trouve d'abord les extrémités, puis calcule chacun des trois rectangles le long de la longueur et additionne-les."]);
 
 E("u4-sa-cylinder", 4, ["9.6"], 2, "gen", function(){
   var r=ri(2,9), h=ri(3,14);
   var sa=u4r1(2*3.14*r*(r+h));
   var q=numq("Trouve l'aire totale du cylindre droit montré. Utilise \\(\\pi = 3,14\\) et donne ta réponse en centimètres carrés, avec une décimale.", sa, 0.6,
-    "Deux cercles plus le côté courbé, qui se déroule en un rectangle : \\[ \\begin{aligned} AT &= 2\\pi r^{2}+2\\pi r h \\\\ &= 2(3,14)("+r+")("+r+"+"+h+") \\\\ &= "+fmtD(sa)+" \\end{aligned} \\] L'aire totale est <b>"+fmtD(sa)+" cm\\(^{2}\\)</b>.",
+    "Deux cercles plus le côté courbé, qui se déroule en un rectangle. Chaque cercle a une aire de \\(3,14 \\times "+r+" \\times "+r+" = "+fmtD(u4r2(3.14*r*r))+"\\). Le rectangle a pour longueur la circonférence, \\(2 \\times 3,14 \\times "+r+" = "+fmtD(u4r2(2*3.14*r))+"\\), et pour largeur "+h+", donc son aire est \\("+fmtD(u4r2(2*3.14*r))+" \\times "+h+" = "+fmtD(u4r2(2*3.14*r*h))+"\\). Additionne les parties : \\[ \\begin{aligned} AT &= 2("+fmtD(u4r2(3.14*r*r))+") + "+fmtD(u4r2(2*3.14*r*h))+" \\\\ &= "+fmtD(u4r2(2*3.14*r*r+2*3.14*r*h))+" \\\\ &\\approx "+fmtD(sa)+" \\end{aligned} \\] L'aire totale est <b>"+fmtD(sa)+" cm\\(^{2}\\)</b>.",
     {mode:"cyl-sa", r:r, h:h});
   q.figure=u4cylSVG(r,h,false);
   return q;
@@ -349,13 +373,13 @@ E("u4-sa-problem-wrap", 4, ["9.5"], 2, "gen", function(){
     var cover=pick([20,25,30,40,50]);
     var cans=Math.ceil(sa/cover-0.0000001);
     var q=numq("Une boîte de rangement en forme de prisme droit à base rectangulaire mesure "+l+" m de long, "+w+" m de large et "+h+" m de haut. Elle est peinte sur toutes ses faces extérieures. Un pot de peinture couvre "+cover+" mètres carrés. Combien de pots de peinture sont nécessaires ?", cans, 0.01,
-      "Trouve d'abord l'aire totale, puis divise par la surface couverte et arrondis vers le haut : \\[ \\begin{aligned} AT &= 2("+fmtD(l*w)+"+"+fmtD(l*h)+"+"+fmtD(w*h)+") \\\\ &= "+sa+" \\end{aligned} \\] Puis \\("+sa+" \\div "+cover+" \\approx "+fmtD(u4r2(sa/cover))+"\\), et on ne peut pas acheter un pot partiel. Le nombre de pots nécessaires est <b>"+cans+"</b>.",
+      "Trouve d'abord l'aire totale : les trois faces de la boîte ont des aires de "+fmtD(l*w)+", "+fmtD(l*h)+" et "+fmtD(w*h)+", et chaque face a une face opposée identique : \\[ \\begin{aligned} AT &= 2("+fmtD(l*w)+") + 2("+fmtD(l*h)+") + 2("+fmtD(w*h)+") \\\\ &= "+sa+" \\end{aligned} \\] Puis \\("+sa+" \\div "+cover+" \\approx "+fmtD(u4r2(sa/cover))+"\\), et on ne peut pas acheter un pot partiel. Le nombre de pots nécessaires est <b>"+cans+"</b>.",
       {mode:"paint-cans", l:l, w:w, h:h, cover:cover}); q.figure=m8BoxLabSVG(l+" m",w+" m",h+" m",false); return q;
   }
   var l2=ri(20,60)/2, w2=ri(16,44)/2, h2=ri(12,36)/2;
   var sa2=2*(l2*w2+l2*h2+w2*h2);
   var q=numq("Une boîte-cadeau en forme de prisme droit à base rectangulaire mesure "+fmtD(l2)+" cm de long, "+fmtD(w2)+" cm de large et "+fmtD(h2)+" cm de haut. Le papier d'emballage couvre toutes les faces sans chevauchement. Combien de centimètres carrés de papier sont nécessaires ?", sa2, 0.01,
-    "Le papier doit couvrir toute la surface de la boîte : \\[ \\begin{aligned} AT &= 2("+fmtD(l2*w2)+"+"+fmtD(l2*h2)+"+"+fmtD(w2*h2)+") \\\\ &= "+fmtD(sa2)+" \\end{aligned} \\] Le papier nécessaire est <b>"+fmtD(sa2)+" cm\\(^{2}\\)</b>.",
+    "Le papier doit couvrir toute la surface de la boîte : ses trois faces ont des aires de "+fmtD(l2*w2)+", "+fmtD(l2*h2)+" et "+fmtD(w2*h2)+", et chaque face a une face opposée identique : \\[ \\begin{aligned} AT &= 2("+fmtD(l2*w2)+") + 2("+fmtD(l2*h2)+") + 2("+fmtD(w2*h2)+") \\\\ &= "+fmtD(sa2)+" \\end{aligned} \\] Le papier nécessaire est <b>"+fmtD(sa2)+" cm\\(^{2}\\)</b>.",
     {mode:"wrap-paper", l:l2, w:w2, h:h2}); q.figure=m8BoxLabSVG(fmtD(l2)+" cm",fmtD(w2)+" cm",fmtD(h2)+" cm",false); return q;
 }, ["Calcule l'aire totale avant d'utiliser la surface couverte ou de finir le problème.", "Divise l'aire totale par la surface couverte par pot et arrondis vers le haut, car on ne peut pas acheter un pot partiel."]);
 
@@ -463,7 +487,9 @@ E("u4-holds-most", 4, ["9.11"], 2, "gen", function(){
     {mode:"holds-most", best:best}); q.figure=m8TanksSVG(sets,names); return q;
 }, ["Contenir le plus d'eau signifie avoir le plus grand volume.", "Multiplie les trois dimensions de chaque réservoir, puis compare les quatre volumes."]);
 
-E("u4-position-volume", 4, ["9.10"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. 9.10 names the invariance itself: demonstrate that the position of a 3-D object does not affect its volume. As delivered the item asks only for the volume, one direct application of V = l x w x h finishes it, and the distractors are the same product with one dimension off by one. Level 1 boundary.
+// LEVELBASIS: u4-position-volume=compute the volume of a right rectangular prism from its three dimensions (9.10)
+E("u4-position-volume", 4, ["9.10"], 1, "gen", function(){
   var l=ri(4,12), w=ri(3,10), h=ri(2,9);
   var V=l*w*h;
   var ds=u4d3(V,[l*w*(h+1),l*(w+1)*h,(l+1)*w*h,2*V,l*w+w*h]);
@@ -474,15 +500,19 @@ E("u4-position-volume", 4, ["9.10"], 3, "gen", function(){
     {mode:"tipped", l:l, w:w, h:h}); q.figure=u4boxSVG(l,w,h); return q;
 }, ["Demande-toi si retourner l'aquarium change une de ses trois dimensions.", "Multiplie la même longueur, largeur et hauteur : basculer change seulement la face qui est en bas."]);
 
-E("u4-sa-open-tank", 4, ["9.5","9.6"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 9.5 names solving a given problem involving surface area and 9.6 the strategies for determining the surface area of a right cylinder; the open top is the standard taught variation, worked by the net (one circle for the bottom plus the unrolled curved side). Indicator-wording ceiling.
+// LEVELBASIS: u4-sa-open-tank=find the surface area of an open-topped right cylinder from its net (9.5, 9.6)
+E("u4-sa-open-tank", 4, ["9.5","9.6"], 2, "gen", function(){
   var r=ri(2,8), h=ri(4,14);
   var sa=u4r1(3.14*r*r+2*3.14*r*h);
   var q=numq("Un baril d'eau de jardin a la forme d'un cylindre droit de rayon "+r+" m et de hauteur "+h+" m. Il est ouvert en haut. Une feuille de métal est utilisée pour le fond et le côté courbé seulement. Combien de mètres carrés de métal sont nécessaires ? Utilise \\(\\pi = 3,14\\) et donne ta réponse avec une décimale.", sa, 0.6,
-    "Un dessus ouvert signifie qu'un seul cercle est nécessaire, pour le fond, plus le côté courbé : \\[ \\begin{aligned} AT &= \\pi r^{2}+2\\pi r h \\\\ &= 3,14("+r+")^{2}+2(3,14)("+r+")("+h+") \\\\ &= "+fmtD(u4r2(3.14*r*r))+"+"+fmtD(u4r1(2*3.14*r*h))+" \\\\ &= "+fmtD(sa)+" \\end{aligned} \\] Le métal nécessaire est <b>"+fmtD(sa)+" m\\(^{2}\\)</b>.",
+    "Un dessus ouvert signifie qu'un seul cercle est nécessaire, pour le fond, plus le côté courbé. Le cercle du fond a une aire de \\(3,14 \\times "+r+" \\times "+r+" = "+fmtD(u4r2(3.14*r*r))+"\\). Le côté courbé se déroule en un rectangle dont la longueur est la circonférence, \\(2 \\times 3,14 \\times "+r+" = "+fmtD(u4r2(2*3.14*r))+"\\), et la hauteur est "+h+", donc son aire est \\("+fmtD(u4r2(2*3.14*r))+" \\times "+h+" = "+fmtD(u4r2(2*3.14*r*h))+"\\). Additionne les deux parties : \\[ \\begin{aligned} AT &= "+fmtD(u4r2(3.14*r*r))+" + "+fmtD(u4r2(2*3.14*r*h))+" \\\\ &\\approx "+fmtD(sa)+" \\end{aligned} \\] Le métal nécessaire est <b>"+fmtD(sa)+" m\\(^{2}\\)</b>.",
     {mode:"open-barrel", r:r, h:h}); q.figure=m8CylLabSVG(r+" m",h+" m",false,true); return q;
 }, ["Un dessus ouvert change le nombre de cercles : lis le problème pour voir quelles parties sont couvertes.", "Additionne un cercle pour le fond à l'aire du côté courbé."]);
 
-E("u4-vol-cylinder-diam", 4, ["9.9","9.11"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 9.11 names applying a formula to solve a given problem involving the volume of a right cylinder; the deal adds one taught preliminary step, halving the diameter, to that named application. Indicator-wording ceiling.
+// LEVELBASIS: u4-vol-cylinder-diam=halve the diameter, then apply the cylinder volume formula (9.9, 9.11)
+E("u4-vol-cylinder-diam", 4, ["9.9","9.11"], 2, "gen", function(){
   var r=ri(2,9); var d=2*r; var h=ri(4,16);
   var V=u4r1(3.14*r*r*h);
   var q=numq("Un réservoir d'eau a la forme d'un cylindre droit de diamètre "+d+" cm et de hauteur "+h+" cm. Combien de centimètres cubes d'eau contient-il quand il est plein ? Utilise \\(\\pi = 3,14\\) et donne ta réponse avec une décimale.", V, 0.6,
@@ -490,7 +520,9 @@ E("u4-vol-cylinder-diam", 4, ["9.9","9.11"], 3, "gen", function(){
     {mode:"diam-vol", r:r, h:h}); q.figure=u4cylSVG(r,h,true); return q;
 }, ["La formule a besoin du rayon, mais le problème donne le diamètre.", "Divise d'abord le diamètre par deux, puis mets le rayon au carré et multiplie par pi et par la hauteur."]);
 
-E("u4-sa-missing-edge", 4, ["9.5"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Reverse construction, settled under the card's qualification: the guide's own suggested task for this unit inverts surface area to recover a dimension (determine the volume of a cube having a surface area of 96 cm2), the assembly uses Unit 6's taught equation solving on the face-built expression, and the consecutive integer options can be checked by substitution. One routine assembled from taught parts; removing its hardest step leaves taught procedures. Negative test.
+// LEVELBASIS: u4-sa-missing-edge=build the surface area expression from the faces and solve for the missing dimension (9.5)
+E("u4-sa-missing-edge", 4, ["9.5"], 2, "gen", function(){
   var l=ri(4,12), w=ri(3,10), h=ri(2,9);
   var sa=2*(l*w+l*h+w*h);
   var ds=u4d3(h,[h+1,h+2,h-1,2*h,h+3]);
@@ -500,6 +532,6 @@ E("u4-sa-missing-edge", 4, ["9.5"], 3, "gen", function(){
   });
   var q=mcq("Un prisme droit à base rectangulaire mesure "+l+" cm de long et "+w+" cm de large, et son aire totale est "+sa+" cm\\(^{2}\\). Quelle est sa hauteur, en centimètres ?",
     {t:String(h), fb:"Oui : une hauteur de "+h+" donne exactement l'aire totale donnée."}, opts,
-    "Essaie la hauteur dans la formule de l'aire totale et résous. Avec une hauteur \\(h\\) : \\[ \\begin{aligned} 2("+fmtD(l*w)+") + 2("+l+"+"+w+")h &= "+sa+" \\\\ "+(2*l*w)+" + "+(2*(l+w))+"h &= "+sa+" \\\\ h &= "+h+" \\end{aligned} \\] La hauteur est <b>"+h+" cm</b>.",
+    "Construis l'aire totale à partir de ses faces et résous pour la hauteur. Avec une hauteur \\(h\\) : \\[ \\begin{aligned} 2("+fmtD(l*w)+") + 2("+l+"+"+w+")h &= "+sa+" \\\\ "+(2*l*w)+" + "+(2*(l+w))+"h &= "+sa+" \\\\ h &= "+h+" \\end{aligned} \\] La hauteur est <b>"+h+" cm</b>.",
     {mode:"missing-edge", l:l, w:w, h:h}); q.figure=m8BoxLabSVG(l+" cm",w+" cm","?",false); return q;
-}, ["Mets la hauteur inconnue dans la formule de l'aire totale sous forme de lettre.", "Calcule d'abord les aires des faces connues, puis vois ce qui reste pour les faces qui utilisent la hauteur."]);
+}, ["Écris l'aire totale face par face, avec une lettre pour la hauteur inconnue.", "Calcule d'abord les aires des faces connues, puis vois ce qui reste pour les faces qui utilisent la hauteur."]);
