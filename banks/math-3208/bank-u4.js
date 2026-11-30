@@ -19,6 +19,7 @@
 // CRMARKS: u4-derivative-extremum-x=2
 // CRMARKS: u4-basic-derivatives-value=1
 // CRMARKS: u4-implicit-second-hyperbola=3
+// CRMARKS: u4-differentiable-params=3
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // CRMARKS: u4-secant-tangent=2
 // CRMARKS: u4-notation=2
@@ -81,6 +82,7 @@
 // LEVELBASIS: u4-derivative-extremum-x=sign test on a factored derivative; the taught reading
 // LEVELBASIS: u4-implicit-expression=implicit differentiation in expression form; the performance indicator 3.18 names
 // LEVELBASIS: u4-implicit-second-hyperbola=second derivative by implicit differentiation; the performance indicator 3.20 names
+// LEVELBASIS: u4-differentiable-params=the two taught differentiability conditions, continuity and derivative match, solved together for the parameters against a claim; Jason's ruling, Nov 30, 2026: fine at Level 2, since the displayed unknowns hand the student the checklist in order
 E("u4-secant-tangent",4,["3.1"],1,"var",varset([
   function(){return mcq("Which statement best describes a secant line to the graph of \\( y = f(x) \\)?",
     "It is a line through two points on the graph, and its slope is the average rate of change between them",
@@ -1228,5 +1230,52 @@ E("cpt-s-tangent-line",4,["3.5"],2,"var",varset([
     "The point: \\(f(3) = \\frac{4(3) - 7}{4 - 3} = 5\\). The slope: \\(f'(x) = \\frac{9}{(4 - x)^2}\\), so \\(f'(3) = \\frac{9}{1} = 9\\). The tangent line is <b>\\(y - 5 = 9(x - 3)\\)</b>.",
     {src:"CPT-S P13"});}
 ]));
+/* Route 2 extension build, November 30, 2026 (Math 3208 Sketch 4,
+   "Make it differentiable", built at Level 2 on Jason's ruling of the
+   same day): the sketch does not pass at Level 3, because with the
+   parameters written in the open as the unknowns the work is the
+   taught differentiability checklist at the join, continuity and
+   matching derivatives, applied in the taught order; Jason approved
+   it at Level 2. The bank has no twin: u4-differentiability-point
+   judges a given piecewise function as smooth, corner or jump, and
+   u4-differentiability-why is graph-based; neither chooses parameters
+   to force differentiability. The left-hand piece and the join point
+   vary from deal to deal, and the claimed values are built to satisfy
+   at most one of the two conditions (the slope only, continuity only,
+   or neither), except in control deals, about two in five, where the
+   claim is fully correct, so always answering "incorrect" fails. */
+E("u4-differentiable-params",4,["3.8","3.9"],2,"gen",function(){
+  function P(cs){var n=cs.length-1,parts=[],i,c,p,t;for(i=0;i<cs.length;i++){c=cs[i];if(c===0)continue;p=n-i;if(p===0)t=""+Math.abs(c);else t=(Math.abs(c)===1?"":Math.abs(c))+(p===1?"x":"x^{"+p+"}");parts.push({neg:c<0,term:t});}
+    if(!parts.length)return "0";var s=parts[0].neg?"-"+parts[0].term:parts[0].term;for(var k=1;k<parts.length;k++)s+=parts[k].neg?" - "+parts[k].term:" + "+parts[k].term;return s;}
+  function ev(cs,x){var v=0;for(var i=0;i<cs.length;i++)v=v*x+cs[i];return v;}
+  function dv(cs){var n=cs.length-1,out=[];for(var i=0;i<cs.length-1;i++)out.push(cs[i]*(n-i));return out;}
+  function par(v){return v<0?"("+v+")":""+v;}
+  var j=pick([-2,-1,1,2,3]), cs;
+  if(Math.random()<0.25){ j=pick([-2,-1,1,2]); cs=[1,0,pick([-3,0,3]),0]; }
+  else cs=[pick([1,1,2,3,-1]),pick([-3,-2,-1,0,1,2,3]),pick([-4,-3,-2,-1,0,1,2,3,4])];
+  var Lj=ev(cs,j), dj=ev(dv(cs),j), aT=dj, bT=Lj-aT*j;
+  var type=pick(["control","control","slope","cont","neither"]), aC, bC;
+  if(type==="control"){ aC=aT; bC=bT; }
+  else if(type==="slope"){ aC=aT; bC=bT+pick([-3,-2,-1,1,2,3]); }
+  else if(type==="cont"){ aC=aT+pick([-2,-1,1,2]); bC=Lj-aC*j; }
+  else { aC=aT+pick([-2,-1,1,2]); do{ bC=bT+pick([-3,-2,-1,1,2,3]); }while(aC*j+bC===Lj); }
+  var der=P(dv(cs)), claimVal=aC*j+bC, sol, answers;
+  var prompt="The function \\(f\\) is defined by \\[f(x) = \\begin{cases} "+P(cs)+", & x \\le "+j+" \\\\ ax + b, & x \\gt "+j+". \\end{cases}\\] A classmate claims that with \\(a = "+aC+"\\) and \\(b = "+bC+"\\), the function \\(f\\) is differentiable at \\(x = "+j+"\\). State whether the claim is correct. Determine the values of \\(a\\) and \\(b\\) that make \\(f\\) differentiable at \\(x = "+j+"\\), and explain why both conditions for differentiability at the join are needed. (3 marks)";
+  if(type==="control"){
+    sol="The claim is correct (1 mark). Check the two conditions for differentiability at \\(x = "+j+"\\). Continuity: the right branch at \\(x = "+j+"\\) is \\("+aC+" \\cdot "+par(j)+" + "+par(bC)+" = "+Lj+"\\), which equals the left branch's value \\(f("+j+") = "+Lj+"\\), so the branches meet there. Derivatives: the left branch has \\(f'(x) = "+der+"\\), giving \\("+dj+"\\) at \\(x = "+j+"\\), and the right branch has slope \\(a = "+aC+"\\), so the slopes agree (1 mark). Both conditions are needed in general: continuity alone would still allow a corner where the slopes differ, and matching slopes alone would still allow a jump where the branches fail to meet. Here the claimed values satisfy both conditions, so the values that make \\(f\\) differentiable at \\(x = "+j+"\\) are <b>\\(a = "+aT+"\\) and \\(b = "+bT+"\\)</b>, exactly as claimed (1 mark).";
+    answers=["correct; a = "+aT+" and b = "+bT,"the claim is correct; a = "+aT+" and b = "+bT,"correct, a = "+aT+", b = "+bT];
+  } else if(type==="slope"){
+    sol="The claim is incorrect (1 mark). The derivative condition holds: the left branch has \\(f'(x) = "+der+"\\), so matching slopes at \\(x = "+j+"\\) requires \\(a = "+dj+"\\), and the claim does have \\(a = "+aC+"\\). But the continuity condition fails: the right branch at \\(x = "+j+"\\) is \\("+aC+" \\cdot "+par(j)+" + "+par(bC)+" = "+claimVal+"\\), while the left branch's value is \\(f("+j+") = "+Lj+"\\). The branches do not meet, so \\(f\\) is not continuous at \\(x = "+j+"\\), and a function that is not continuous at a point cannot be differentiable there; the failed condition is continuity (1 mark). Solving the continuity condition \\(a \\cdot "+par(j)+" + b = "+Lj+"\\) with \\(a = "+aT+"\\) gives \\(b = "+bT+"\\). Matching the slope alone is not enough: a line with the correct slope can still sit at the wrong height and leave a jump at the join. The values that make \\(f\\) differentiable at \\(x = "+j+"\\) are <b>\\(a = "+aT+"\\) and \\(b = "+bT+"\\)</b> (1 mark).";
+    answers=["incorrect; a = "+aT+" and b = "+bT,"the claim is incorrect; a = "+aT+" and b = "+bT,"incorrect, a = "+aT+", b = "+bT];
+  } else if(type==="cont"){
+    sol="The claim is incorrect (1 mark). The continuity condition holds: the right branch at \\(x = "+j+"\\) is \\("+aC+" \\cdot "+par(j)+" + "+par(bC)+" = "+Lj+"\\), matching the left branch's value \\(f("+j+") = "+Lj+"\\), so the branches meet there. But the derivative condition fails: the left branch has \\(f'(x) = "+der+"\\), giving slope \\("+dj+"\\) at \\(x = "+j+"\\), while the right branch has slope \\(a = "+aC+"\\). The branches meet at different angles, so the graph has a corner at the join and \\(f\\) is not differentiable there; the failed condition is matching derivatives (1 mark). Taking \\(a = "+aT+"\\) and solving the continuity condition \\(a \\cdot "+par(j)+" + b = "+Lj+"\\) gives \\(b = "+bT+"\\). Continuity alone is not enough: branches that meet can still form a corner. The values that make \\(f\\) differentiable at \\(x = "+j+"\\) are <b>\\(a = "+aT+"\\) and \\(b = "+bT+"\\)</b> (1 mark).";
+    answers=["incorrect; a = "+aT+" and b = "+bT,"the claim is incorrect; a = "+aT+" and b = "+bT,"incorrect, a = "+aT+", b = "+bT];
+  } else {
+    sol="The claim is incorrect (1 mark). In fact both conditions fail. Continuity: the right branch at \\(x = "+j+"\\) is \\("+aC+" \\cdot "+par(j)+" + "+par(bC)+" = "+claimVal+"\\), not the left branch's value \\(f("+j+") = "+Lj+"\\), so the branches do not even meet there. Derivatives: the left branch has \\(f'(x) = "+der+"\\), giving slope \\("+dj+"\\) at \\(x = "+j+"\\), not the claimed \\(a = "+aC+"\\) (1 mark). Solving the two conditions, \\(a = "+dj+"\\) from matching derivatives and then \\(a \\cdot "+par(j)+" + b = "+Lj+"\\) from continuity, gives \\(b = "+bT+"\\). Neither condition can be dropped: continuity alone allows a corner, and matching slopes alone allows a jump. The values that make \\(f\\) differentiable at \\(x = "+j+"\\) are <b>\\(a = "+aT+"\\) and \\(b = "+bT+"\\)</b> (1 mark).";
+    answers=["incorrect; a = "+aT+" and b = "+bT,"the claim is incorrect; a = "+aT+" and b = "+bT,"incorrect, a = "+aT+", b = "+bT];
+  }
+  return textq(prompt, answers, sol, {mode:type, join:j, coeffs:cs, a:aT, b:bT, aClaim:aC, bClaim:bC});
+});
+
 /* CPT flag for this file's placement test entries (Nov 27, 2026). */
 BANK.forEach(function(e){if(["cpt-c-deriv-product-trig","cpt-c-deriv-quotient-radical","cpt-c-deriv-implicit","cpt-c-deriv-definition","cpt-c-tangent-line","cpt-s-deriv-product-trig","cpt-s-deriv-quotient-radical","cpt-s-deriv-implicit","cpt-s-deriv-definition","cpt-s-tangent-line"].indexOf(e.id)>=0)e.cpt=true;});

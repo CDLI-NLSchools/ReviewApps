@@ -3,10 +3,10 @@
      node tests/gate-boot-math-3208.js   (NODE_PATH set to the 2204 node_modules)
    - ?course=math-3208: Math 3208 title and header, eight unit
      checkboxes with the right names, both preset labels, the All
-     preset sweeping all eight units (pool 196), the course default
+     preset sweeping all eight units (pool 167, Nov 20, 2026), the course default
      mix 20/60/20 in force, the mid preset over Units 1 to 4 (pool
-     115) with the face scope worded "Mid-course review: Units 1 to
-     4", the final preset over Units 5 to 8 (pool 81) with the face
+     98, Nov 20, 2026) with the face scope worded "Mid-course review: Units 1 to
+     4", the final preset over Units 5 to 8 (pool 69, Nov 20, 2026) with the face
      scope worded "End-of-course review: Units 5 to 8" as the
      standalone words it, and reference panels: the three always-on
      panels (Quadratic Formula, Trigonometry, Double Angle
@@ -27,6 +27,7 @@
    BANK.length 193 to 196, the All pool text 193 to 196 and the Mid
    pool text 112 to 115. CR_MARKS keys stay at 110 and the Final
    pool is unchanged at 81. */
+/* Pin update, November 20, 2026 (Phase B written backfill): census pins updated for the two written entries added to Unit 3 (bank 210, CR manifest 103 keys, five-mark denominations 1 to 3, CR marks sum 228, Unit 3 count 23); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
 const FILE = process.env.HOME + "/workspace/review-app-unified/index.html";
@@ -58,8 +59,12 @@ const ev = (dom, code) => dom.window.eval(code);
   ok(r.dom.window.document.title === "Math 3208 Review: Practice Question Bank", "course: page title, saw " + r.dom.window.document.title);
   ok(d.querySelector("#app h1").textContent === "Math 3208 Review", "course: header, saw " + d.querySelector("#app h1").textContent);
   ok(ev(r.dom, "window.__NOCOURSE === true") === false, "course: picker flag off (an unlisted course still boots by direct link)");
-  ok(ev(r.dom, "BANK.length") === 196, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
-  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 110, "course: CR_MARKS wired from the bank module");
+  /* Pin update, November 27, 2026 (Calculus Placement Test tranche): BANK.length 210 to 252 and CR_MARKS keys 180 to 193 for the 42 CPT entries; the All, Mid and Final pool texts are unchanged (169, 100, 69) because CPT entries stay out of every general pool. Values verified from the assembled bank the same day. */
+  /* Pin update, November 30, 2026 (u2-limit-argument-cr): BANK.length 252 to 253 and CR_MARKS keys 193 to 194 for the one written entry added to Unit 2; the All pool text rises 169 to 170 and the Mid pool text 100 to 101 because the entry sits in the general pools, and the Final pool text is unchanged (69). Values verified from the assembled bank the same day. */
+  /* Pin update, November 30, 2026 (u4-differentiable-params): BANK.length 253 to 254 and CR_MARKS keys 194 to 195 for the one written entry added to Unit 4; the All pool text rises 170 to 171 and the Mid pool text 101 to 102 because the entry sits in the general pools, and the Final pool text is unchanged (69). Values verified from the assembled bank the same day. */
+  ok(ev(r.dom, "BANK.length") === 254, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
+/* Pin update, November 20, 2026 (reverse bimodal registration, Level 3): census pins updated to the bank after the registration of the 77 strippable entries (26 class a, 51 class b, 161 marks) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathematics 3208: CR manifest 180 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 195, "course: CR_MARKS wired from the bank module");
   const labels = Array.prototype.slice.call(d.querySelectorAll("#unitGrid label")).map(l => l.textContent);
   ok(labels.length === 8, "course: eight unit checkboxes, saw " + labels.length);
   ["Pre-Calculus", "Limits and Continuity", "Rational Functions", "Derivatives",
@@ -72,15 +77,15 @@ const ev = (dom, code) => dom.window.eval(code);
   ok(d.getElementById("presetFinal").style.display !== "none", "course: Final preset button visible (this course has a final preset)");
   ok(ev(r.dom, "settings().mix.join()") === "20,60,20", "course: default level mix is the course default 20/60/20, saw " + ev(r.dom, "settings().mix.join()"));
   ev(r.dom, "document.getElementById('presetAll').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("196 question templates"), "course: pool after All preset is the whole bank, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("171 question templates"), "course: pool after All preset is the whole bank, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ev(r.dom, "document.getElementById('presetMid').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("115 question templates"), "course: pool after Mid preset is Units 1 to 4, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("102 question templates"), "course: pool after Mid preset is Units 1 to 4, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ok(ev(r.dom, "settings().mix.join()") === "20,60,20", "course: mid preset mix 20/60/20, saw " + ev(r.dom, "settings().mix.join()"));
   ev(r.dom, "refreshFace()");
   ok(d.getElementById("faceScope").textContent === "Mid-course review: Units 1 to 4",
      "course: face scope for the mid scope in the standalone's wording, saw: " + d.getElementById("faceScope").textContent);
   ev(r.dom, "document.getElementById('presetFinal').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("81 question templates"), "course: pool after Final preset is Units 5 to 8, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("69 question templates"), "course: pool after Final preset is Units 5 to 8, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ok(ev(r.dom, "settings().mix.join()") === "20,60,20", "course: final preset mix 20/60/20, saw " + ev(r.dom, "settings().mix.join()"));
   ev(r.dom, "refreshFace()");
   ok(d.getElementById("faceScope").textContent === "End-of-course review: Units 5 to 8",
@@ -93,7 +98,7 @@ const ev = (dom, code) => dom.window.eval(code);
      "course: a Unit 5 selection shows its unit panel with the standalone's content");
   ok(d.getElementById("advToolsBtn") && !d.getElementById("advToolsBtn").hidden, "course (student): Advanced tools button visible beside Copy link at the builder's foot");
   ok(!d.getElementById("advBox") && !d.getElementById("lv1") && !d.getElementById("timerChk"), "course (student): no Advanced options section or level/timer inputs in the builder");
-  ok(d.getElementById("mcCountIn") === null, "course (student): teacher-gated controls removed by tGateStudentUI");
+  ok(d.getElementById("mcCountIn") !== null && d.getElementById("ncCountIn") !== null && d.getElementById("lv1") === null, "course (student): sheet count boxes stay for everyone (Nov 25, 2026) while the level mix stays teacher-gated by tGateStudentUI");
   ok(r.errors.length === 0, "course: no page errors" + (r.errors.length ? " | " + r.errors.slice(0, 3).join(" ;; ") : ""));
   r.dom.window.close();
 
@@ -141,7 +146,8 @@ const ev = (dom, code) => dom.window.eval(code);
   const logo = d.querySelector("#coursePicker img.pklogo");
   ok(!!logo && logo.getAttribute("src") === "cdli-logo.svg" && logo.getAttribute("alt") === "CDLI", "picker: the CDLI logo sits at the head of the page");
   const faqHeads = Array.prototype.slice.call(d.querySelectorAll(".pkfaq summary")).map(x => x.textContent);
-  ok(faqHeads.join() === ["What are the Review Apps?", "Who are they for?", "When should I use them?", "Where can I use them?", "Why does practice work?", "How should I practise?"].join(), "picker: the About card carries the five Ws plus How, saw " + faqHeads.join(" | "));
+  /* Pin update, November 25, 2026 (level basis labels): the About card gained a seventh entry, "How are questions levelled?", carrying the three level definitions and the four boundary tests from the adopted criteria card; the expected list below follows. */
+  ok(faqHeads.join() === ["What are the Review Apps?", "Who are they for?", "When should I use them?", "Where can I use them?", "Why does practice work?", "How should I practise?", "How are questions levelled?"].join(), "picker: the About card carries the five Ws plus How and the levelling entry, saw " + faqHeads.join(" | "));
   ok((d.querySelector("#coursePicker .card h2") || { textContent: "" }).textContent === "Choose your course", "picker: the courses card heads Choose your course");
   ok(r.errors.length === 0, "picker: no page errors" + (r.errors.length ? " | " + r.errors.slice(0, 3).join(" ;; ") : ""));
   r.dom.window.close();

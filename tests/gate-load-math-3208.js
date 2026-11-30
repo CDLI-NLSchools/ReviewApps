@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Gate 1 (load) for Math 3208: chassis helpers + courses.js + the
-   assembled Math 3208 bank module evaluate cleanly; BANK has 196
-   entries (per unit 23/26/19/47/26/19/20/16, including the two
+   assembled Math 3208 bank module evaluate cleanly; BANK has 208
+   entries (per unit 24/26/21/47/26/20/22/22, including the two
    Unit 3 items authored under ruling 48 on November 13, 2026, the
    three Pure Math harvest items of build order step 3 the same
    day: one Unit 1 and two Unit 2 entries, and the step 9 tiered
@@ -14,12 +14,17 @@
    three Unit 4 entries in their ChatGPT versions, completing the
    pilot assignment at the full 22 entries, none of them constructed
    response, so the CR pins below are unchanged);
-   window.__BANK_CRMARKS has 110 keys (carried as manifest comments,
-   denominations 1x17, 2x63, 3x28, 4x2, marks summing to 235);
+   window.__BANK_CRMARKS has 101 keys (carried as manifest comments,
+   denominations 1x17, 2x56, 3x24, 4x3, 5x1, marks summing to 218);
    every registered indicator has entries and no
    entry uses an unregistered code; every entry generates a prompt
    in this shell and every multiple choice generation has exactly
-   four options. */
+   four options.
+   Amended November 20, 2026 at the bimodal build landing: the
+   build added twelve entries and moved twelve entries out of
+   the CR manifest while three written entries joined it, taking
+   the bank to 208 and the manifest to 101 keys. */
+/* Pin update, November 20, 2026 (Phase B written backfill): census pins updated for the two written entries added to Unit 3 (bank 210, CR manifest 103 keys, five-mark denominations 1 to 3, CR marks sum 228, Unit 3 count 23); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
 const fs = require("fs");
 const ROOT = "/home/hatch/workspace/review-app-unified";
 const fails = [];
@@ -46,25 +51,29 @@ var BANK = [];
 function E(id, unit, indicators, level, kind, gen) { BANK.push({ id, unit, indicators, level, kind, gen }); }
 eval(fs.readFileSync(ROOT + "/banks/math-3208.js", "utf8"));
 
-ok(BANK.length === 196, "BANK has 196 entries, saw " + BANK.length);
+/* Pin update, November 27, 2026 (Calculus Placement Test tranche): census pins updated for the 42 CPT entries mined from the two released samples shared by Jonathan Mauger (bank 210 to 252, CR manifest 180 to 193 keys, CR marks sum 389 to 446); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+/* Pin update, November 30, 2026 (u2-limit-argument-cr): census pins updated for the one written entry added to Unit 2 (bank 252 to 253, CR manifest 193 to 194 keys, CR marks sum 446 to 449, 3-mark denominations 33 to 34, Unit 2 count 37 to 38); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+/* Pin update, November 30, 2026 (u4-differentiable-params): census pins updated for the one written entry added to Unit 4 (bank 253 to 254, CR manifest 194 to 195 keys, CR marks sum 449 to 452, 3-mark denominations 34 to 35, Unit 4 count 57 to 58); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+ok(BANK.length === 254, "BANK has 254 entries, saw " + BANK.length);
 const cr = window.__BANK_CRMARKS || {};
 const crKeys = Object.keys(cr);
-ok(crKeys.length === 110, "__BANK_CRMARKS has 110 keys, saw " + crKeys.length);
+/* Pin update, November 20, 2026 (reverse bimodal registration, Level 3): census pins updated to the bank after the registration of the 77 strippable entries (26 class a, 51 class b, 161 marks; the disputed u6-extrema-trig was not among the volume's strippable entries and is untouched) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathematics 3208: CR manifest 180 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+ok(crKeys.length === 195, "__BANK_CRMARKS has 195 keys, saw " + crKeys.length);
 const bankIds = new Set(BANK.map(e => e.id));
 ok(crKeys.every(k => bankIds.has(k)), "every CR key is a bank entry id");
 ok(bankIds.size === BANK.length, "entry ids are unique");
 const denom = {};
 let crSum = 0;
 crKeys.forEach(k => { denom[cr[k]] = (denom[cr[k]] || 0) + 1; crSum += cr[k]; });
-ok(JSON.stringify(denom) === JSON.stringify({ 1: 17, 2: 63, 3: 28, 4: 2 }), "CR denominations match the bank manifest (1x17, 2x63, 3x28, 4x2), saw " + JSON.stringify(denom));
-ok(crSum === 235, "CR marks sum to 235, saw " + crSum);
+ok(JSON.stringify(denom) === JSON.stringify({ 1: 17, 2: 128, 3: 35, 4: 8, 5: 3, 6: 1, 7: 3 }), "CR denominations match the bank manifest (1x17, 2x128, 3x35, 4x8, 5x3, 6x1, 7x3), saw " + JSON.stringify(denom));
+ok(crSum === 452, "CR marks sum to 452, saw " + crSum);
 ok(cr["u1-evaluate-operation"] === 1 && cr["u5-rr-ladder"] === 3 && cr["u8-general-antiderivative"] === 3 && cr["u1-compose-solve-cr"] === 3,
    "CR spot values match the standalone map (u1-evaluate-operation 1, u5-rr-ladder 3, u8-general-antiderivative 3, u1-compose-solve-cr 3)");
 
 const census = {}, perUnit = {};
 BANK.forEach(e => { perUnit[e.unit] = (perUnit[e.unit] || 0) + 1; e.indicators.forEach(c => { census[c] = (census[c] || 0) + 1; }); });
-const wantPerUnit = { 1: 23, 2: 26, 3: 19, 4: 47, 5: 26, 6: 19, 7: 20, 8: 16 };
-ok(JSON.stringify(perUnit) === JSON.stringify(wantPerUnit), "per-unit counts match the bank (23/26/19/47/26/19/20/16), saw " + JSON.stringify(perUnit));
+const wantPerUnit = { 1: 24, 2: 38, 3: 23, 4: 58, 5: 40, 6: 25, 7: 24, 8: 22 };
+ok(JSON.stringify(perUnit) === JSON.stringify(wantPerUnit), "per-unit counts match the bank (24/38/23/58/40/25/24/22), saw " + JSON.stringify(perUnit));
 const codes = Object.keys(window.__COURSE.indicators);
 const empty = codes.filter(c => (census[c] || 0) < 1);
 ok(empty.length === 0, "indicators with no entries: " + empty.join(", "));
