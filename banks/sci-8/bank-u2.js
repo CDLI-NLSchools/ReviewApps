@@ -1,3 +1,4 @@
+// CRMARKS: s8-u2-cr-viscosity-test=3
 // CRMARKS: s8-u2-cr-molasses=3
 // CRMARKS: s8-u2-cr-layers=3
 // CRMARKS: s8-u2-cr-density-block=3
@@ -12,6 +13,118 @@
 // CRMARKS: s8-u2-cr-design-viscosity=4
 // CRMARKS: s8-u2-cr-data-infer=3
 // CRMARKS: s8-u2-cr-displacement-calc=3
+// CRMARKS: s8-u2-cr-viscosity-design=4
+// CRMARKS: s8-u2-cr-balloon=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: s8-u2-viscosity-def=2
+// CRMARKS: s8-u2-flow-ranking=2
+// CRMARKS: s8-u2-viscosity-use=2
+// CRMARKS: s8-u2-flow-lab=2
+// CRMARKS: s8-u2-viscosity-compare=3
+// CRMARKS: s8-u2-factors=2
+// CRMARKS: s8-u2-heating-honey=3
+// CRMARKS: s8-u2-concentration=4
+// CRMARKS: s8-u2-definitions=2
+// CRMARKS: s8-u2-ratio-constant=3
+// CRMARKS: s8-u2-calc-density=3
+// CRMARKS: s8-u2-calc-mass=3
+// CRMARKS: s8-u2-calc-volume=3
+// CRMARKS: s8-u2-identify-substance=4
+// CRMARKS: s8-u2-displacement-calc=3
+// CRMARKS: s8-u2-hot-air=2
+// CRMARKS: s8-u2-seasoning=3
+// CRMARKS: s8-u2-density-life=2
+// CRMARKS: s8-u2-forces=2
+// CRMARKS: s8-u2-force-figure=3
+// CRMARKS: s8-u2-mass-weight=2
+// CRMARKS: s8-u2-moon-suitcase=4
+// CRMARKS: s8-u2-buoyancy-rule=2
+// CRMARKS: s8-u2-archimedes=3
+// CRMARKS: s8-u2-calc-pressure=3
+// CRMARKS: s8-u2-calc-force=3
+// CRMARKS: s8-u2-calc-area=4
+// CRMARKS: s8-u2-snowshoes=2
+// CRMARKS: s8-u2-gas-laws=2
+// CRMARKS: s8-u2-compressible=2
+// CRMARKS: s8-u2-depth-pressure=3
+// CRMARKS: s8-u2-personal=2
+// CRMARKS: s8-u2-products=2
+// CRMARKS: s8-u2-cleaning=3
+// CRMARKS: s8-u2-underlying=2
+// CRMARKS: s8-u2-disciplines=2
+// CRMARKS: s8-u2-submarine=3
+// CRMARKS: s8-u2-average-density=4
+// CRMARKS: s8-u2-pascal=2
+// CRMARKS: s8-u2-hydraulic-pneumatic=3
+// CRMARKS: s8-u2-question-problem=3
+// CRMARKS: s8-u2-rephrase=2
+// CRMARKS: s8-u2-define-problem=3
+// CRMARKS: s8-u2-discrepancy-density=4
+// CRMARKS: s8-u2-graph-choice=2
+// CRMARKS: s8-u2-variables=4
+// CRMARKS: s8-u2-instruments=2
+// CRMARKS: s8-u2-displacement=2
+// CRMARKS: s8-u2-sk-calc-density=3
+// CRMARKS: s8-u2-sk-calc-mass=3
+// CRMARKS: s8-u2-sk-calc-volume=3
+// CRMARKS: s8-u2-units=2
+// CRMARKS: s8-u2-viscosity-factor-judge=3
+// CRMARKS: s8-u2-density-everyday=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: s8-u2-viscosity-def=b
+// BIMODAL: s8-u2-flow-ranking=a
+// BIMODAL: s8-u2-viscosity-use=b
+// BIMODAL: s8-u2-flow-lab=a
+// BIMODAL: s8-u2-viscosity-compare=b
+// BIMODAL: s8-u2-factors=a
+// BIMODAL: s8-u2-heating-honey=b
+// BIMODAL: s8-u2-concentration=b
+// BIMODAL: s8-u2-definitions=b
+// BIMODAL: s8-u2-ratio-constant=b
+// BIMODAL: s8-u2-calc-density=a
+// BIMODAL: s8-u2-calc-mass=a
+// BIMODAL: s8-u2-calc-volume=a
+// BIMODAL: s8-u2-identify-substance=a
+// BIMODAL: s8-u2-displacement-calc=a
+// BIMODAL: s8-u2-hot-air=b
+// BIMODAL: s8-u2-seasoning=b
+// BIMODAL: s8-u2-density-life=b
+// BIMODAL: s8-u2-forces=b
+// BIMODAL: s8-u2-force-figure=b
+// BIMODAL: s8-u2-mass-weight=b
+// BIMODAL: s8-u2-moon-suitcase=b
+// BIMODAL: s8-u2-buoyancy-rule=b
+// BIMODAL: s8-u2-archimedes=b
+// BIMODAL: s8-u2-calc-pressure=a
+// BIMODAL: s8-u2-calc-force=a
+// BIMODAL: s8-u2-calc-area=a
+// BIMODAL: s8-u2-snowshoes=b
+// BIMODAL: s8-u2-gas-laws=b
+// BIMODAL: s8-u2-compressible=b
+// BIMODAL: s8-u2-depth-pressure=b
+// BIMODAL: s8-u2-personal=b
+// BIMODAL: s8-u2-products=b
+// BIMODAL: s8-u2-cleaning=b
+// BIMODAL: s8-u2-underlying=b
+// BIMODAL: s8-u2-disciplines=b
+// BIMODAL: s8-u2-submarine=b
+// BIMODAL: s8-u2-average-density=b
+// BIMODAL: s8-u2-pascal=b
+// BIMODAL: s8-u2-hydraulic-pneumatic=b
+// BIMODAL: s8-u2-question-problem=b
+// BIMODAL: s8-u2-rephrase=b
+// BIMODAL: s8-u2-define-problem=b
+// BIMODAL: s8-u2-discrepancy-density=b
+// BIMODAL: s8-u2-graph-choice=b
+// BIMODAL: s8-u2-variables=b
+// BIMODAL: s8-u2-instruments=b
+// BIMODAL: s8-u2-displacement=b
+// BIMODAL: s8-u2-sk-calc-density=a
+// BIMODAL: s8-u2-sk-calc-mass=a
+// BIMODAL: s8-u2-sk-calc-volume=a
+// BIMODAL: s8-u2-units=b
+// BIMODAL: s8-u2-viscosity-factor-judge=b
+// BIMODAL: s8-u2-density-everyday=b
 // Science 8 Unit 2 bank: Fluids (SC8.4.1 to SC8.6.10), built
 // Nov 15, 2026 to the Fluids authoring spec. All entries are
 // original and were written new for this app. Existing tests and
@@ -140,7 +253,9 @@ E("s8-u2-heating-honey", 2, ["SC8.4.2"], 2, "var", varset([
   }
 ]), ["Work through the particles: energy, spacing, friction, then viscosity.", "Faster, farther apart, less friction: viscosity falls."]);
 
-E("s8-u2-concentration", 2, ["SC8.4.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught particle account of concentration and viscosity recognized among reversed versions of it. Recognition test.
+// LEVELBASIS: s8-u2-concentration=recognize the taught concentration and viscosity particle account (SC8.4.2)
+E("s8-u2-concentration", 2, ["SC8.4.2"], 2, "var", varset([
   function () {
     return mcq("A dairy lists skim milk, 1 percent milk, 2 percent milk, whole milk and cream in order of increasing fat concentration. A student predicts their viscosities will follow the same order. Is the prediction sound, and why?",
       "Yes: higher concentration means more particles in a given volume, which raises the friction between particles and so raises viscosity",
@@ -246,7 +361,9 @@ E("s8-u2-calc-volume", 2, ["SC8.4.4"], 2, "gen", function () {
     {});
 }, ["Volume = mass / density.", "Check the size: a denser material packs the same mass into less volume."]);
 
-E("s8-u2-identify-substance", 2, ["SC8.4.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Compute density from mass and volume, then match the taught density table: two taught steps in sequence, each cued by the stem. Level 2 boundary.
+// LEVELBASIS: s8-u2-identify-substance=compute density and match the density table (SC8.4.4)
+E("s8-u2-identify-substance", 2, ["SC8.4.4"], 2, "var", varset([
   function () {
     var q = mcq("A student measures a liquid sample: mass 63 g, volume 50 mL. Using the density table, which substance is the sample?",
       "Glycerol",
@@ -336,7 +453,9 @@ E("s8-u2-hot-air", 2, ["SC8.4.5"], 1, "var", varset([
   }
 ]), ["Same story as every temperature case: spacing decides density.", "Spread out particles mean less mass in each unit of volume."]);
 
-E("s8-u2-cr-temp-situations", 2, ["SC8.4.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem names the temperature, volume and density relationship, and both situations (the frozen lake, the rising balloon) are its taught applications. Recognition test.
+// LEVELBASIS: s8-u2-cr-temp-situations=apply the taught temperature and density relationship (SC8.4.5)
+E("s8-u2-cr-temp-situations", 2, ["SC8.4.5"], 2, "var", varset([
   function () {
     return textq("Use the relationship between temperature, volume and density to explain both of these situations: (a) vinyl siding installed in cold weather must be fitted with small spaces between the pieces; (b) drivers are warned not to over-inflate car tires in hot summer months. (3 marks)",
       ["siding expands as it warms, so gaps leave room", "heated air in tires expands and pressure rises", "both follow from particles spreading as temperature rises"],
@@ -371,7 +490,9 @@ E("s8-u2-density-life", 2, ["SC8.4.6"], 1, "gen", function () {
     {});
 }, ["Ask whose density changes, and in which direction.", "Sinking needs greater density than the fluid; rising needs less."]);
 
-E("s8-u2-cr-raise-ship", 2, ["SC8.4.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer is the taught average density and buoyancy explanation produced in the stem's named steps. Recognition test.
+// LEVELBASIS: s8-u2-cr-raise-ship=produce the taught buoyancy and average density explanation (SC8.4.6)
+E("s8-u2-cr-raise-ship", 2, ["SC8.4.6"], 2, "var", varset([
   function () {
     return textq("A fishing boat has sunk in a harbour and rests on the bottom. Salvage crews attach large sealed barrels to the hull and pump them full of air, and the boat slowly rises. Explain how this works, using average density and buoyancy. (3 marks)",
       ["the barrels add a large volume with little mass", "the boat and barrels together have an average density below the water's", "so the buoyant force overcomes the total weight"],
@@ -456,7 +577,9 @@ E("s8-u2-mass-weight", 2, ["SC8.4.8"], 1, "gen", function () {
     {});
 }, ["Amount of matter: mass and balance. Gravity's pull: weight and force meter.", "Submerging changes the pull you measure, never the matter in the brick."]);
 
-E("s8-u2-moon-suitcase", 2, ["SC8.4.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the guide's exact mass versus weight scenario recognized: mass unchanged, weight falls with gravity. Recognition test.
+// LEVELBASIS: s8-u2-moon-suitcase=recognize the guide's mass versus weight account (SC8.4.8)
+E("s8-u2-moon-suitcase", 2, ["SC8.4.8"], 2, "var", varset([
   function () {
     return mcq("An astronaut's suitcase is packed to the mission limit of 20 kg on Earth. On the Moon's space station, the astronaut finds the suitcase weighs noticeably less, and worries something was removed. A crewmate says nothing is missing. Who is right, and why?",
       "The crewmate: the suitcase's mass is still 20 kg because its matter is unchanged; its weight dropped because the Moon's gravity is weaker than Earth's",
@@ -514,7 +637,9 @@ E("s8-u2-balls", 2, ["SC8.4.9"], 1, "gen", function () {
     {});
 }, ["Same size, same displaced water. What differs from ball to ball?", "Weight is the variable; buoyancy is nearly fixed by size."]);
 
-E("s8-u2-cr-piggyback", 2, ["SC8.4.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer is the taught buoyant force explanation produced (the lower diver carries both weights). Recognition test.
+// LEVELBASIS: s8-u2-cr-piggyback=produce the taught buoyant force explanation (SC8.4.9)
+E("s8-u2-cr-piggyback", 2, ["SC8.4.9"], 2, "var", varset([
   function () {
     return textq("A student finds it much easier to give a younger brother a piggyback ride in a swimming pool than in the living room, even though the brother's mass is the same in both places. Explain the difference using buoyant forces. (3 marks)",
       ["in the pool the water exerts a buoyant force on the brother", "the buoyant force acts opposite to his weight, so the student supports only the difference", "his mass and true weight are unchanged; the apparent load is reduced"],
@@ -549,7 +674,9 @@ E("s8-u2-calc-force", 2, ["SC8.4.10"], 2, "gen", function () {
     {});
 }, ["Pressure is shared; force scales with area. Find the pressure first, then apply it to the big piston.", "Area ratio and force ratio are the same number."]);
 
-E("s8-u2-calc-area", 2, ["SC8.4.10"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Recall and rearrange A = F/P, then one division; more than one cued step, so it sits above the Level 1 line, but the path is the taught one throughout. Level 2 boundary.
+// LEVELBASIS: s8-u2-calc-area=rearrange and apply the pressure relation (SC8.4.10)
+E("s8-u2-calc-area", 2, ["SC8.4.10"], 2, "gen", function () {
   var pairs = [[200, 50], [1000, 200], [500, 25], [2400, 400], [800, 80], [360, 60], [1500, 300], [720, 90]];
   var pr = pick(pairs);
   var F = pr[0], P = pr[1], A = F / P;
@@ -634,7 +761,9 @@ E("s8-u2-personal", 2, ["SC8.5.1"], 1, "gen", function () {
     {});
 }, ["Name the fluid, then the property the activity depends on.", "Batter and oil are viscosity stories; the tire is a compressibility story."]);
 
-E("s8-u2-winter-oil", 2, ["SC8.5.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught temperature and viscosity account recognized among distractors that fail on their face. Recognition test.
+// LEVELBASIS: s8-u2-winter-oil=recognize the taught temperature and viscosity account (SC8.5.1)
+E("s8-u2-winter-oil", 2, ["SC8.5.1"], 2, "var", varset([
   function () {
     return mcq("Two identical engines are filled with the same oil. One runs in a warm garage; the other is parked outside through a January cold snap in St. John's. On a cold start, the outdoor engine's oil circulates poorly and the engine wears faster. Which explanation connects the observation to the fluid science?",
       "Cold raised the oil's viscosity, so it resisted flowing to the moving parts; the oil's particles, moving slowly and staying close, produced more internal friction",
@@ -672,7 +801,9 @@ E("s8-u2-cleaning", 2, ["SC8.5.2"], 2, "var", varset([
   }
 ]), ["Plain water fails on grease. What do the cleaning particles do that water cannot?", "Surround, lift, suspend, rinse: the four steps."]);
 
-E("s8-u2-cr-cleaning-claim", 2, ["SC8.5.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The claim's flaw is the unit's standard confusion (viscosity is not cleaning strength), and the fair test the item asks for is the taught fair test frame applied to it. Recognition test.
+// LEVELBASIS: s8-u2-cr-cleaning-claim=evaluate a viscosity claim and apply the fair test frame (SC8.5.2)
+E("s8-u2-cr-cleaning-claim", 2, ["SC8.5.2"], 2, "var", varset([
   function () {
     return textq("An advertisement claims: 'Thicker cleaning fluids clean better, because high viscosity means stronger cleaning.' Evaluate this claim the way the core STSE suggests: state what the claim gets right or wrong about viscosity, and describe a fair test that would settle whether a higher-viscosity cleaner actually cleans better. (4 marks)",
       ["viscosity is resistance to flow, not cleaning strength", "cleaning depends on the detergent action on dirt and grease", "a fair test holds cleaner amount, surface, dirt and scrubbing the same while varying the cleaner", "a measurable result such as cleanliness judged the same way for each"],
@@ -745,7 +876,9 @@ E("s8-u2-disciplines", 2, ["SC8.5.5"], 1, "var", varset([
 
 /* ---------- SC8.5.6 Density and buoyancy technologies ---------- */
 
-E("s8-u2-pfd", 2, ["SC8.5.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the guide's own aging explanation recognized: the foam compresses and the jacket's average density rises. Recognition test.
+// LEVELBASIS: s8-u2-pfd=recognize the guide's life jacket aging account (SC8.5.6)
+E("s8-u2-pfd", 2, ["SC8.5.6"], 2, "var", varset([
   function () {
     return mcq("A life jacket that has served for many years is retired because it no longer keeps a swimmer afloat as well as it should. The guide explains this aging effect. Which statement gives the correct explanation, and the principle the jacket was built on?",
       "The jacket works by lowering the swimmer's average density below the water's; over years its foam compresses and grows denser, so it adds less low-density volume and buoys less",
@@ -769,7 +902,9 @@ E("s8-u2-submarine", 2, ["SC8.5.6"], 2, "var", varset([
   }
 ]), ["Flooding adds mass without adding volume. Follow the average density.", "Denser than the sea means down."]);
 
-E("s8-u2-average-density", 2, ["SC8.5.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the one taught concept, average density, recognized among single-cause slogans. Recognition test.
+// LEVELBASIS: s8-u2-average-density=recognize the taught average density account (SC8.5.6)
+E("s8-u2-average-density", 2, ["SC8.5.6"], 2, "var", varset([
   function () {
     return mcq("A wooden boat floats for decades, but a waterlogged stick of the same wood sinks. A solid steel block sinks instantly, but a steel ship floats. Which single idea explains both pairs?",
       "Average density: what matters is the total mass divided by the total volume of the whole object, including the air spaces and absorbed water it carries",
@@ -882,7 +1017,9 @@ E("s8-u2-discrepancy-flow", 2, ["SC8.6.3"], 2, "var", varset([
   }
 ]), ["Three groups agree and one is far off. Where does a scientist look first?", "One odd trial usually has one odd cause in how it was run."]);
 
-E("s8-u2-discrepancy-density", 2, ["SC8.6.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Both explanations are given in the stem and are settled by taught checks (the shared source fact and the direction of the volume error); no explanation has to be generated. Level 2 boundary.
+// LEVELBASIS: s8-u2-discrepancy-density=judge two given density explanations by taught checks (SC8.6.9)
+E("s8-u2-discrepancy-density", 2, ["SC8.6.9"], 2, "var", varset([
   function () {
     return mcq("Four groups measure the density of the same aluminum bar. Three report 2.7 g/cm3. The fourth reports 3.4 g/cm3 and offers two explanations: (1) their bar was a different alloy; (2) they read the graduated cylinder's level from above instead of at eye level, under-recording the volume. The bars were all cut from one sheet. Which evaluation is strongest?",
       "Explanation (2) is the one to act on: the shared source rules out a different alloy, and under-recording volume inflates the calculated density in exactly the direction observed, so the group should re-measure at eye level",
@@ -896,7 +1033,9 @@ E("s8-u2-discrepancy-density", 2, ["SC8.6.9"], 3, "var", varset([
 
 /* ---------- SC8.6.4 Compiling and displaying data in a bar graph ---------- */
 
-E("s8-u2-bargraph", 2, ["SC8.6.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The bar graph is read and the taught display rule applied (the longest bar is the most viscous liquid). Recognition test.
+// LEVELBASIS: s8-u2-bargraph=read viscosity data and choose the taught display (SC8.6.4)
+E("s8-u2-bargraph", 2, ["SC8.6.4"], 2, "var", varset([
   function () {
     var q = mcq("A group measured flow times for four liquids and displayed them in the bar graph shown. Their lab partner claims the graph proves Liquid B is the most viscous because its bar is 'in the middle.' Which evaluation of the display and the claim is correct?",
       "The bar graph is an appropriate display for comparing separate liquids, but the claim misreads it: the most viscous liquid is the one with the longest flow time, Liquid D",
@@ -924,7 +1063,9 @@ E("s8-u2-graph-choice", 2, ["SC8.6.4"], 1, "var", varset([
 
 /* ---------- SC8.6.5 Carrying out procedures controlling variables (CORE) ---------- */
 
-E("s8-u2-variables", 2, ["SC8.6.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught variable role frame is applied to a described experiment; the roles are identified, not designed. Recognition test.
+// LEVELBASIS: s8-u2-variables=identify variable roles in a described experiment (SC8.6.5)
+E("s8-u2-variables", 2, ["SC8.6.5"], 2, "var", varset([
   function () {
     return mcq("A group tests whether temperature affects the flow rate of cooking oil. They warm or cool the oil to three temperatures, pour 100 mL through the same funnel each time, and time each pour. Which identification of the variables is correct?",
       "Changed variable: the oil's temperature. Measured variable: the flow time. Kept the same: the oil, its volume, and the funnel",
@@ -936,7 +1077,9 @@ E("s8-u2-variables", 2, ["SC8.6.5"], 3, "var", varset([
   }
 ]), ["Sort by role: what they set, what they measured, what they froze in place.", "The changed variable is the one in the question being tested."]);
 
-E("s8-u2-cr-design-viscosity", 2, ["SC8.6.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem lists every element of the taught design frame (question, changed and measured variables, controls, decision rule); the design is assembled from named parts. Design test.
+// LEVELBASIS: s8-u2-cr-design-viscosity=design a viscosity test in the taught frame (SC8.6.5)
+E("s8-u2-cr-design-viscosity", 2, ["SC8.6.5"], 2, "var", varset([
   function () {
     return textq("Design a controlled investigation to compare the viscosities of three liquids: water, cooking oil and honey. Your plan must state the method you will use to compare them, the variable you will change, the variable you will measure, at least two variables you will keep the same, and how you will make the comparison fair and repeatable. (4 marks)",
       ["a workable method such as timing flow through the same funnel or down the same ramp", "the liquid as the changed variable", "flow time or distance as the measured variable", "amount of liquid, apparatus, temperature and repeats kept the same"],
@@ -998,7 +1141,9 @@ E("s8-u2-displacement", 2, ["SC8.6.8"], 1, "var", varset([
   }
 ]), ["The volume is the rise. Which option actually measures a rise?", "Fully submerged, gently lowered, subtract the levels."]);
 
-E("s8-u2-displacement-error", 2, ["SC8.6.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem itself states the flaw (the cube is not fully submerged and is wedged); what the item tests is the taught validity requirement recognized, and the student is not asked to explain an error the stem has not already named. Recognition test.
+// LEVELBASIS: s8-u2-displacement-error=recognize the taught displacement validity requirement (SC8.6.8)
+E("s8-u2-displacement-error", 2, ["SC8.6.8"], 2, "var", varset([
   function () {
     return mcq("A group determines a metal cube's volume by displacement and gets 14 mL, but calculating from the cube's measured sides gives 27 cm3. Their notes say the cube 'stuck out of the water a little' in the cylinder, which was also too narrow, so the cube wedged against the sides. Which judgement best evaluates their displacement result?",
       "The displacement value is invalid: the cube was not fully submerged, so it displaced less than its full volume, and the wedging made it worse; they need a wider container and full submersion",
@@ -1078,3 +1223,165 @@ var NO_COMPOSE_U2 = {
   "s8-u2-cr-design-viscosity": true
 };
 BANK.forEach(function (e) { if (NO_COMPOSE_U2[e.id]) { e.noCompose = true; } });
+
+
+
+
+/* Lengthening tranche additions (Nov 20, 2026): depth priced in
+   Science-Test-Lengthening-Feasibility-2026-11-20.md, Sections 6-7:
+   SR on SC8.4.2, SC8.4.6, SC8.4.8, and one 3-mark Level 2 CR entry
+   closing Unit 2 Test 1's CR gap. SME-flagged. */
+
+E("s8-u2-viscosity-factor-judge", 2, ["SC8.4.2"], 2, "var", varset([
+  function () {
+    return mcq("On a cold morning, a bottle of dish soap pours much more slowly than it did in a warm kitchen the night before. What changed the soap's viscosity?",
+      "The lower temperature raised its viscosity: its particles move more slowly and resist flowing",
+      ["The cold made the soap expand, and a larger volume of liquid always flows more slowly", "The soap absorbed extra water from the cold air in the room overnight, thickening it slowly from the outside in", "The bottle's shape changed in the cold, narrowing the opening the soap pours through"],
+      "Cooling a liquid raises its viscosity because its particles have less energy to slide past each other. <b>The lower temperature raised its viscosity: its particles move more slowly and resist flowing</b>.", {});
+  },
+  function () {
+    return mcq("A cook stirs a spoon of flour into a thin soup and keeps it simmering. The soup gradually becomes noticeably thicker. Which factor raised its viscosity?",
+      "Concentration: adding flour increased the amount of suspended material the liquid carries",
+      ["Temperature alone: simmering on the stove always thickens any soup, no matter what is or is not added to it", "Colour: the soup became paler as it cooked, and paler liquids are more viscous", "Time alone: any liquid left standing in a pot becomes thicker as it ages"],
+      "Adding suspended solids raises a liquid's concentration and with it its viscosity. <b>Concentration: adding flour increased the amount of suspended material the liquid carries</b>.", {});
+  },
+  function () {
+    return mcq("Two samples of the same motor oil are tested. Sample A is at 10 \u00B0C and sample B is at 60 \u00B0C. Which sample has the lower viscosity, and why?",
+      "Sample B: at the higher temperature its particles move faster and slide past each other more easily",
+      ["Sample A: cold oil particles pack tightly and slip past each other without any resistance", "Both samples are exactly equal: temperature changes a liquid's volume and colour but never how easily it flows", "Sample B: heating breaks the oil into a gas, and gases always flow faster than liquids"],
+      "Viscosity falls as temperature rises, because the particles gain energy and move past each other more freely. <b>Sample B: at the higher temperature its particles move faster and slide past each other more easily</b>.", {});
+  },
+  function () {
+    return mcq("A shampoo maker wants a new shampoo to pour more slowly from the bottle without changing its cleaning ingredients. Which change would raise its viscosity?",
+      "Adding a thickener to raise the concentration of dissolved and suspended material in it",
+      ["Warming the shampoo bottle on a sunny shelf so that the shampoo stays permanently thinner while it sits there", "Shaking air bubbles into the shampoo so that it takes up more room in the bottle", "Colouring the shampoo darker, because darker liquids resist flowing more strongly"],
+      "Viscosity can be raised by increasing concentration (a thickener) or by cooling; warming does the opposite. <b>Adding a thickener to raise the concentration of dissolved and suspended material in it</b>.", {});
+  },
+  function () {
+    return mcq("Maple sap collected in early spring flows like water, but the finished maple syrup pours slowly. What is the main reason for the difference?",
+      "Boiling removed most of the water, so the syrup is a far more concentrated sugar solution",
+      ["The finished syrup is colder than the sap was when collected, and cold alone accounts for all of the change in it", "The syrup's sugar particles grew larger during boiling and now jam against each other", "The sap contained air bubbles that made it flow faster while it was in the tree"],
+      "Evaporating water concentrates the sugar, and higher concentration means higher viscosity. <b>Boiling removed most of the water, so the syrup is a far more concentrated sugar solution</b>.", {});
+  }
+]), ["Viscosity is resistance to flow; check what changed between the two trials.", "Warming a liquid lowers its viscosity; concentrating it raises it."]);
+
+E("s8-u2-density-everyday", 2, ["SC8.4.6"], 2, "var", varset([
+  function () {
+    return mcq("In a lava lamp, blobs of wax rise when the lamp warms and sink when they cool near the top. What makes a blob rise?",
+      "Heating lowers the wax's density below that of the surrounding liquid, so it floats upward",
+      ["Heating makes the wax heavier for its size than the liquid around it, so the liquid pushes it up out of the way", "The lamp's light pushes the warm blobs upward by the pressure of its rays on them", "Air bubbles form inside the warm wax and carry it to the top of the lamp"],
+      "A substance floats in a liquid when its density is lower; heating expands the wax and lowers its density. <b>Heating lowers the wax's density below that of the surrounding liquid, so it floats upward</b>.", {});
+  },
+  function () {
+    return mcq("A hot air balloon rises when the burner heats the air inside the envelope. Why does heating the air lift the balloon?",
+      "The heated air expands, so its density drops below the density of the cooler air outside",
+      ["The heated air inside becomes heavier than the outside air around the balloon and pulls the whole balloon upward", "The burner burns away the air's mass, leaving the envelope with nothing inside it", "The flame's upward draft carries the balloon with it as the hot gases escape"],
+      "Expanding lowers the air's density; the balloon rises because the air inside is less dense than the air it displaces. <b>The heated air expands, so its density drops below the density of the cooler air outside</b>.", {});
+  },
+  function () {
+    return mcq("Oil and vinegar salad dressing separates in the bottle, with the oil always on top. What does this show about the two liquids?",
+      "The oil is less dense than the vinegar, so it floats on it, and the two do not mix",
+      ["The oil is more dense than the vinegar, so it is pushed up by the heavier liquid", "The oil layer forms on top because the bottle was filled in that order at the factory", "The vinegar evaporates from the bottom of the bottle, leaving the oil floating on air"],
+      "Liquids that do not mix arrange themselves by density, the least dense on top. <b>The oil is less dense than the vinegar, so it floats on it, and the two do not mix</b>.", {});
+  },
+  function () {
+    return mcq("A hydrometer floats higher in a concentrated salt solution than in pure water. What does the higher floating show?",
+      "The salt solution is denser than pure water, so it buoys the hydrometer up further",
+      ["The salt solution is less dense than pure water, so the hydrometer sinks into it less", "The salt makes the hydrometer itself lighter, so it rests higher in any liquid", "The hydrometer expands in salt water, taking up more room and floating higher"],
+      "A floating object sits higher in a denser liquid; hydrometers use this to measure density. <b>The salt solution is denser than pure water, so it buoys the hydrometer up further</b>.", {});
+  },
+  function () {
+    return mcq("Ice floats on a pond in winter, and the water below stays liquid, letting fish survive. Which property of water makes this possible?",
+      "Ice is less dense than liquid water, a rare case of a solid floating on its own liquid",
+      ["Ice is more dense than the liquid water below it, so it is held up entirely by the pressure of the water beneath it", "The pond's water turns to ice from the bottom up, leaving the top layer liquid", "Fish warm the water below the ice with their bodies through the whole winter"],
+      "Water expands as it freezes, so ice is less dense than the liquid and floats, insulating the water below. <b>Ice is less dense than liquid water, a rare case of a solid floating on its own liquid</b>.", {});
+  }
+]), ["Floating and sinking compare the object's average density with the liquid's.", "If the liquid's density rises past the object's, the object floats."]);
+
+E("s8-u2-mass-weight-places", 2, ["SC8.4.8"], 2, "gen", function () {
+  var places = [["Earth", 9.8], ["the Moon", 1.6], ["Mars", 3.7], ["Jupiter", 24.8]];
+  var m = pick([5.0, 10.0, 12.0, 20.0, 25.0, 40.0, 60.0]);
+  var pi = ri(0, 3), pl = places[pi];
+  var mode = ri(0, 1);
+  function sf(x) { return String(Math.round(x * 10) / 10); }
+  if (mode === 0) {
+    var w = m * pl[1];
+    var wrongs = [sf(m * 9.8), sf(m), sf(w * 2)].filter(function (x) { return x !== sf(w); });
+    while (wrongs.length < 3) wrongs.push(sf(w + wrongs.length * 3 + 1));
+    return mcq("An astronaut's tool kit has a mass of " + sf(m) + " kg. What is its weight on " + pl[0] + ", where the gravitational field strength is " + pl[1] + " N/kg?",
+      sf(w) + " N", wrongs.slice(0, 3).map(function (x) { return x + " N"; }),
+      "Weight = mass \u00D7 gravitational field strength = " + sf(m) + " kg \u00D7 " + pl[1] + " N/kg = <b>" + sf(w) + " N</b>. The mass stays " + sf(m) + " kg everywhere; only the weight changes with the place.", { m: m, place: pl[0] });
+  }
+  return mcq("An astronaut travels from Earth to " + pl[0] + " (gravitational field strength " + pl[1] + " N/kg) with a " + sf(m) + " kg sample case. Which statement is correct?",
+    "Its mass stays " + sf(m) + " kg, but its weight changes because gravity differs there",
+    ["Its mass changes to match the new gravity, but its weight stays exactly the same", "Both its mass and its weight stay exactly the same as they were on Earth", "Its mass becomes zero in space, so the case has no weight anywhere at all"],
+    "Mass is the amount of matter and does not change with location; weight is the gravitational force on that mass and does change. <b>Its mass stays " + sf(m) + " kg, but its weight changes because gravity differs there</b>.", { m: m, place: pl[0] });
+}, ["Mass is the amount of matter and never changes with place.", "Weight is mass times the local gravity; recompute it for the new place."]);
+
+E("s8-u2-cr-viscosity-test", 2, ["SC8.4.2"], 2, "var", varset([
+  function () {
+    return textq("Explaining a viscosity result (3 marks)\nA class times how long steel balls take to fall through three liquids in identical tubes: vegetable oil 4 s, glycerin 11 s, and liquid dish soap 7 s. (a) Rank the liquids from lowest to highest viscosity, and explain what the fall times show. (1) (b) The class repeats the test with the glycerin warmed to 40 \u00B0C and the ball falls in 6 s. Explain why warming changed the result. (1) (c) State ONE variable, other than temperature, that the class had to keep the same for the comparison to be fair, and why. (1)",
+      ["(a) Vegetable oil (lowest), then dish soap, then glycerin (highest): the slower the ball falls, the more the liquid resists flowing around it."],
+      "Marking points (3): (a) 1 mark for the correct order with the reasoning that a slower fall means higher viscosity. (b) 1 mark for the particle explanation: warming gives the glycerin's particles more energy, so they slide past each other and the ball more easily, lowering the viscosity. (c) 1 mark for a controlled variable with a reason (same ball size and mass, same tube, same volume/depth of liquid, same drop method). Model answer: Warming lowered the glycerin's viscosity because <b>its particles gained energy and moved past each other more easily</b>.", {});
+  },
+  function () {
+    return textq("Explaining a viscosity result (3 marks)\nA mechanic pours two engine oils through a funnel at \u221210 \u00B0C. Oil A drains in 30 s; Oil B takes 95 s. At 20 \u00B0C both drain in about 20 s. (a) Which oil has the higher viscosity at \u221210 \u00B0C, and how do the times show it? (1) (b) Explain, using the particle theory, why both oils flow more easily at 20 \u00B0C. (1) (c) Explain why a car owner in a cold climate should care about an oil's viscosity at low temperature. (1)",
+      ["(a) Oil B: it took much longer to drain, so it resisted flowing more at \u221210 \u00B0C."],
+      "Marking points (3): (a) 1 mark for Oil B with the drain-time reasoning. (b) 1 mark for the particle explanation: at higher temperature the particles have more kinetic energy and slide past each other more easily, so viscosity falls. (c) 1 mark for a practical consequence (a very viscous cold oil circulates slowly at startup, so engine parts are poorly lubricated and wear faster; or the starter must work harder). Model answer: Both oils thin as they warm because <b>their particles move faster and slide past each other more easily</b>.", {});
+  },
+  function () {
+    return textq("Explaining a viscosity result (3 marks)\nA student compares honey from the fridge (straight from a 4 \u00B0C shelf) with honey kept in a warm cupboard (22 \u00B0C). The fridge honey takes 48 s to pour off a spoon; the cupboard honey takes 9 s. (a) State which honey has the higher viscosity and the evidence for it. (1) (b) Explain the difference using the particle theory. (1) (c) The student then stirs a spoon of water into a third sample of fridge honey and it pours in 20 s. Name the factor, other than temperature, that changed the viscosity, and explain its effect. (1)",
+      ["(a) The fridge honey: it poured much more slowly, so it resisted flowing more."],
+      "Marking points (3): (a) 1 mark for the fridge honey with the pour-time evidence. (b) 1 mark for the particle explanation (cold particles move slowly and resist sliding; warm particles move faster and slide easily). (c) 1 mark for concentration: diluting the honey lowered the concentration of sugar, so the mixture's viscosity fell. Model answer: The water lowered the honey's viscosity by <b>reducing the concentration of the sugar solution</b>.", {});
+  }
+]), ["A fair test changes one variable and holds the rest identical.", "State the expected result and tie it to how viscosity behaves."]);
+
+/* CR denomination tranche additions (Nov 20, 2026): written
+   entries closing the exact CR denomination gaps named in
+   CR-Denomination-Gap-2026-11-20.md: s8-u2-cr-viscosity-design closes Unit 2 Test
+   1 (4 marks, Level 3). s8-u2-cr-balloon closes Unit 2 Test
+   2 (2 marks, Level 2). SME-flagged for the
+   specialist pass. */
+
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Parts (a), (b) and (c) are all named in the stem; the comparison methods rotate by variant (ramp, falling ball, funnel) but the heating explanation asked for is the taught particle account. Design test.
+// LEVELBASIS: s8-u2-cr-viscosity-design=carry out the taught viscosity comparison design (SC8.4.1, SC8.4.2)
+E("s8-u2-cr-viscosity-design", 2, ["SC8.4.1", "SC8.4.2"], 2, "var", varset([
+  function () {
+    return textq("Design a fair test to compare the viscosity of three liquids: honey, motor oil and water. (a) Describe the apparatus you would use and the procedure you would follow. (1 mark) (b) State the variable you would change and the variables you would control, including temperature. (2 marks) (c) State what result would count as evidence that one liquid is more viscous than another, and explain how heating one of the liquids would change the outcome and why. (1 mark) (4 marks)",
+      ["time a fixed volume of each liquid flowing through the same funnel, changing only the liquid and controlling volume, apparatus and temperature", "the longest flow time is the evidence for the highest viscosity, and heating lowers viscosity because the particles gain energy and slide past each other more easily"],
+      "<b>Model answer:</b> (a) Apparatus: the same funnel held over a measuring cylinder, a stopwatch and a supply of each liquid. Procedure: pour 100 mL of one liquid into the funnel and time how long it takes to pass through into the cylinder; rinse and dry the funnel, then repeat with each of the other liquids, and repeat each test to check the times. (b) The variable changed is the liquid itself (honey, motor oil, water). Variables controlled include the volume of liquid (100 mL each time), the same funnel and cylinder, the same start and stop rule for timing, and temperature: all three liquids are kept in the same room so they are tested at the same temperature. (c) The liquid with the longest flow time has resisted flowing the most, so the longest time is evidence of the highest viscosity. Heating one liquid, such as the honey, would shorten its flow time: heat gives its particles more energy, they move faster and slide past each other more easily, so its viscosity falls.<br><br><b>Marking points:</b> 1 mark for workable apparatus and procedure (a timed flow comparison using identical equipment). 1 mark for the changed variable correctly stated (the liquid). 1 mark for at least two controlled variables, including temperature kept the same for all liquids. 1 mark for the evidence (longest flow time means highest viscosity) together with the heating effect (viscosity falls on heating, because the particles gain energy and slide past each other more easily).", {});
+  },
+  function () {
+    return textq("Design a fair test to compare the viscosity of three liquids: shampoo, glycerol and cooking oil. (a) Describe the apparatus you would use and the procedure you would follow. (1 mark) (b) State the variable you would change and the variables you would control, including temperature. (2 marks) (c) State what result would count as evidence that one liquid is more viscous than another, and explain how heating one of the liquids would change the outcome and why. (1 mark) (4 marks)",
+      ["time the same steel ball falling through a fixed depth in identical cylinders of each liquid, changing only the liquid and controlling ball, depth, volume and temperature", "the slowest fall is the evidence for the highest viscosity, and heating lowers viscosity because the particles gain energy and slide past each other and the ball more easily"],
+      "<b>Model answer:</b> (a) Apparatus: three identical tall measuring cylinders, the same small steel ball, a ruler and a stopwatch. Procedure: fill each cylinder with a different liquid to the same depth, drop the ball at the surface, and time how long it takes to fall between two marks a fixed distance apart; repeat each liquid and compare the times. (b) The variable changed is the liquid itself (shampoo, glycerol, cooking oil). Variables controlled include the same ball, the same cylinder size, the same volume and depth of liquid, the same fall distance timed, and temperature: all three cylinders stand in the same room so the liquids are at the same temperature. (c) The liquid in which the ball falls most slowly resists the ball's motion the most, so the longest fall time is evidence of the highest viscosity. Heating one liquid, such as the glycerol, would make the ball fall faster: heat gives its particles more energy, they move faster and slide past each other and past the ball more easily, so its viscosity falls.<br><br><b>Marking points:</b> 1 mark for workable apparatus and procedure (a timed ball fall through a fixed depth, using identical equipment). 1 mark for the changed variable correctly stated (the liquid). 1 mark for at least two controlled variables, including temperature kept the same for all liquids. 1 mark for the evidence (slowest fall means highest viscosity) together with the heating effect (viscosity falls on heating, because the particles gain energy and slide past each other more easily).", {});
+  },
+  function () {
+    return textq("A garage stocks three grades of engine oil and claims one grade flows more easily in winter than the others. Design a fair test to compare the viscosity of the three grades of engine oil. (a) Describe the apparatus you would use and the procedure you would follow. (1 mark) (b) State the variable you would change and the variables you would control, including temperature. (2 marks) (c) State what result would count as evidence that one grade is more viscous than another, and explain how heating one of the grades would change the outcome and why. (1 mark) (4 marks)",
+      ["release an equal spoonful of each grade at the top of the same tilted ramp and compare distance travelled in a fixed time, changing only the grade and controlling volume, ramp and temperature", "the shortest distance travelled is the evidence for the highest viscosity, and heating lowers viscosity because the particles gain energy and slide past each other more easily"],
+      "<b>Model answer:</b> (a) Apparatus: a smooth tray or board propped at a fixed angle as a ramp, a measuring spoon, a ruler and a stopwatch. Procedure: place one level spoonful (5 mL) of one grade at the top of the ramp, release it, and measure how far it flows in 30 seconds; clean the ramp, then repeat with each of the other grades, and repeat each grade to check the distances. (b) The variable changed is the grade of oil. Variables controlled include the volume of oil (5 mL each time), the same ramp at the same angle with the same clean surface, the same flow time (30 seconds), and temperature: all three samples are kept in the same cold room or fridge so they are tested at the same low temperature, which is the condition the claim is about. (c) The grade that travels the shortest distance in the fixed time flows the least readily, so the shortest distance is evidence of the highest viscosity. Heating one grade would make it travel farther in the 30 seconds: heat gives its particles more energy, they move faster and slide past each other more easily, so its viscosity falls.<br><br><b>Marking points:</b> 1 mark for workable apparatus and procedure (an identical flow comparison for each grade). 1 mark for the changed variable correctly stated (the grade of oil). 1 mark for at least two controlled variables, including temperature kept the same for all grades. 1 mark for the evidence (shortest distance, or longest flow time, means highest viscosity) together with the heating effect (viscosity falls on heating, because the particles gain energy and slide past each other more easily).", {});
+  },
+  function () {
+    return textq("Design a fair test to compare the viscosity of three liquids: molasses, maple syrup and water. (a) Describe the apparatus you would use and the procedure you would follow. (1 mark) (b) State the variable you would change and the variables you would control, including temperature. (2 marks) (c) State what result would count as evidence that one liquid is more viscous than another, and explain how heating the molasses would change the outcome and why. (1 mark) (4 marks)",
+      ["time a fixed volume of each liquid flowing through the same funnel at the same room temperature, changing only the liquid and controlling volume, apparatus and temperature", "the longest flow time is the evidence for the highest viscosity, and heating the molasses lowers its viscosity because its particles gain energy and slide past each other more easily"],
+      "<b>Model answer:</b> (a) Apparatus: the same funnel held over a measuring cylinder, a stopwatch and a supply of each liquid. Procedure: leave all three liquids in the same room until they reach room temperature, then pour 100 mL of one liquid through the funnel and time how long it takes to pass through; rinse and dry the funnel and repeat with each of the other liquids, repeating each test to check the times. (b) The variable changed is the liquid itself (molasses, maple syrup, water). Variables controlled include the volume of liquid (100 mL each time), the same funnel and cylinder, the same start and stop rule for timing, and temperature: all three liquids are tested at the same room temperature, since a warmer sample would flow more easily and spoil the comparison. (c) The liquid with the longest flow time has resisted flowing the most, so the longest time is evidence of the highest viscosity. Heating the molasses would shorten its flow time: heat gives its particles more energy, they move faster and slide past each other more easily, so its viscosity falls.<br><br><b>Marking points:</b> 1 mark for workable apparatus and procedure (a timed flow comparison using identical equipment). 1 mark for the changed variable correctly stated (the liquid). 1 mark for at least two controlled variables, including temperature kept the same for all liquids. 1 mark for the evidence (longest flow time means highest viscosity) together with the heating effect (the molasses viscosity falls on heating, because its particles gain energy and slide past each other more easily).", {});
+  }
+]), ["Design it like the core flow lab, but make the controls explicit: that is where the marks are.", "Four parts: method, changed variable, controlled variables with temperature named, then the result that counts as evidence."]);
+
+E("s8-u2-cr-balloon", 2, ["SC8.4.5"], 2, "var", varset([
+  function () {
+    return textq("At a festival, a hot air balloon rises gently after its burner heats the air inside the envelope, and later descends when the pilot lets the air inside cool. Explain, using density, why the balloon rises when the air inside is heated (1 mark) and why it descends when the air cools. (1 mark) (2 marks)",
+      ["heating spreads the air particles apart so the air inside becomes less dense than the air outside and the balloon is buoyed up", "cooling brings the particles closer so the inside air becomes as dense as, then denser than, the outside air and the balloon sinks"],
+      "<b>Model answer:</b> When the burner heats the air inside the envelope, its particles move faster and spread farther apart, so each unit of volume inside holds less mass: the inside air becomes less dense than the cooler air outside the balloon. The denser outside air buoys the balloon up, and it rises. When the air inside is allowed to cool, its particles slow down and move closer together, so the inside air becomes denser, matching and then exceeding the density of the outside air. The balloon is no longer buoyed up and it descends.<br><br><b>Marking points:</b> 1 mark for the rise explained by density (heating spreads the particles, the inside air becomes less dense than the outside air, so the balloon is buoyed up). 1 mark for the descent explained by density (cooling brings the particles closer, the inside air becomes as dense as or denser than the outside air, so the balloon sinks).", {});
+  },
+  function () {
+    return textq("In a classroom demonstration, a lightweight tissue paper balloon is filled with warm air from a hair dryer. It rises to the ceiling, hovers briefly, and then slowly sinks back to the floor as the air inside it cools. Explain, using density, why the balloon rises while its air is warm (1 mark) and why it sinks as the air cools. (1 mark) (2 marks)",
+      ["warm air inside is spread out and less dense than the room air, so the balloon is buoyed up", "as the inside air cools its particles move closer, its density rises to match the room air, and the balloon sinks"],
+      "<b>Model answer:</b> The hair dryer warms the air trapped in the balloon. Its particles move faster and spread farther apart, so the air inside becomes less dense than the cooler room air around the balloon, and the denser room air buoys the light balloon upward. As the trapped air cools toward room temperature, its particles slow and move closer together, so its density rises until it matches the room air: the balloon hovers while the densities are nearly equal, then sinks as the inside air becomes slightly denser and is no longer buoyed up.<br><br><b>Marking points:</b> 1 mark for the rise explained by density (warming spreads the particles, the inside air becomes less dense than the room air, so the balloon is buoyed up). 1 mark for the sinking explained by density (cooling brings the particles closer, the inside density rises to equal and then pass the room air density, so the balloon sinks).", {});
+  },
+  function () {
+    return textq("A hot air balloon climbs after the pilot fires the burner, then levels off and stops rising as the air inside gradually cools. The pilot fires the burner again and the balloon climbs once more. Explain, using density, why firing the burner makes the balloon climb (1 mark) and why it levelled off as the inside air cooled. (1 mark) (2 marks)",
+      ["burner heat spreads the inside air particles so the inside air is less dense than the outside air and the balloon is buoyed up", "as the inside air cooled its density rose to equal the outside air at that height, so there was no longer a density difference to lift it"],
+      "<b>Model answer:</b> Firing the burner heats the air in the envelope: its particles move faster and spread farther apart, so the inside air becomes less dense than the air outside, and the balloon is buoyed upward and climbs. As the flight continues, the inside air gradually cools, its particles move closer together, and its density rises. When the inside density rises to equal the density of the outside air at that height, there is no longer a density difference to lift the balloon, so it levels off, neither rising nor sinking, until reheating lowers the inside density again.<br><br><b>Marking points:</b> 1 mark for the climb explained by density (burner heat spreads the particles, the inside air becomes less dense than the outside air, so the balloon is buoyed up). 1 mark for the levelling off explained by density (cooling raises the inside density until it equals the outside density, so the lift disappears).", {});
+  }
+]), ["Follow the particles: heating spreads them out, cooling brings them closer.", "In each state, compare the density inside the balloon with the density outside it."]);

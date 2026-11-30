@@ -317,7 +317,9 @@ E("s8-u1-estuary", 1, ["SC8.1.3"], 1, "var", varset([
   }
 ]), ["An estuary is where a river meets the ocean. What happens to the water there?", "Brackish describes mixing, not pollution or muddiness."]);
 
-E("s8-u1-productivity", 1, ["SC8.1.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught upwelling, nutrients and plankton account recognized among absolutist distractors; no analysis beyond recognizing that account is needed. Recognition test.
+// LEVELBASIS: s8-u1-productivity=recognize the taught upwelling and productivity account (SC8.1.3)
+E("s8-u1-productivity", 1, ["SC8.1.3"], 2, "var", varset([
   function () {
     return mcq("Two bays are surveyed. Bay A receives a steady upwelling of deep ocean water. Bay B has no upwelling and few nutrients reaching its surface water. Both bays get similar sunlight and temperatures. Which bay should support more species, and why?",
       "Bay A, because the upwelled water carries nutrients that feed plankton, which supports the rest of the food web",
@@ -365,7 +367,9 @@ E("s8-u1-cr-abiotic", 1, ["SC8.1.4"], 2, "var", varset([
   }
 ]), ["Take the two changes one at a time: cloudy water, then fertilizer.", "Each factor acts through a mechanism. Name the factor, then its mechanism, then the species effect."]);
 
-E("s8-u1-temp-oxygen", 1, ["SC8.1.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the guide's own temperature and dissolved oxygen chain recognized among inverted and absolutist versions of it. Recognition test.
+// LEVELBASIS: s8-u1-temp-oxygen=recognize the guide's temperature and dissolved oxygen account (SC8.1.4)
+E("s8-u1-temp-oxygen", 1, ["SC8.1.4"], 2, "var", varset([
   function () {
     return mcq("Ocean temperatures in a fishing region rise over several years. Following the chain of effects the guide describes, which sequence is correct?",
       "Warmer water holds less dissolved oxygen, so fish move to other areas, and the local fishery is affected",
@@ -409,7 +413,9 @@ E("s8-u1-profile-figure", 1, ["SC8.1.5"], 1, "var", varset([
   }
 ]), ["Work from the shore outward: shelf, then the steep drop, then the flat deep floor, then the ridge.", "The slope is the steep part of the profile."]);
 
-E("s8-u1-basin-process", 1, ["SC8.1.5"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught feature to process classification (subduction, rifting, seafloor spreading, uplift) is applied to a described basin; the classification itself is the unit's standard content. Level 2 boundary.
+// LEVELBASIS: s8-u1-basin-process=apply the taught basin forming process classification (SC8.1.5)
+E("s8-u1-basin-process", 1, ["SC8.1.5"], 2, "gen", function () {
   var cases = [
     { d: "a long underwater mountain range where molten material rises, cools and hardens into new ocean floor", k: "Volcanic action and plate tectonics building new floor at a mid-ocean ridge", w: ["Erosion wearing down the outer edge of the continent over a long period of time", "Glaciation carving a deep drainage channel through the land as the ice moves", "Deposition of sediment settling slowly across the flat abyssal plain over time"] },
     { d: "a deep valley system on land that now carries a river's water toward the ocean, cut over thousands of years by moving ice and then by flowing water", k: "Glaciation and erosion shaping a continental drainage system", w: ["Plate tectonics raising a mid-ocean ridge along the middle of the ocean floor", "Volcanic action forming new ocean floor where the plates spread apart", "Deposition building up the outer edge of the continental shelf over a long period of time"] }
@@ -495,7 +501,9 @@ E("s8-u1-heat-storage", 1, ["SC8.1.6"], 2, "var", varset([
   }
 ]), ["The ocean is a heat store. Think about how slowly a large body of water changes temperature.", "Heat capacity: water resists temperature change, and the coast shares that steadiness."]);
 
-E("s8-u1-cr-coastal-climate", 1, ["SC8.1.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer is the canonical moderation explanation (water stores heat and releases it slowly) produced in full; recognition in written form. Recognition test.
+// LEVELBASIS: s8-u1-cr-coastal-climate=produce the taught coastal climate moderation explanation (SC8.1.6)
+E("s8-u1-cr-coastal-climate", 1, ["SC8.1.6"], 2, "var", varset([
   function () {
     return textq("A coastal town and an inland town sit at the same latitude. In January the coastal town averages -4 degrees Celsius while the inland town averages -14 degrees Celsius, and in July the coastal town is the cooler of the two. Explain the ocean's role in this pattern. (3 marks)",
       ["the ocean stores heat because water heats and cools slowly", "stored heat is released in winter and the ocean stays cool in summer", "currents and winds move the moderated air over the coast"],
@@ -504,7 +512,9 @@ E("s8-u1-cr-coastal-climate", 1, ["SC8.1.6"], 3, "var", varset([
   }
 ]), ["The pattern runs both ways: warmer in winter, cooler in summer. One property of water explains both.", "Think of the ocean as a very slow heater and cooler beside the town."]);
 
-E("s8-u1-iceberg", 1, ["SC8.1.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught Labrador Current correction recognized; the distractors fail on their face, since icebergs calve from glaciers and currents do not freeze them. Recognition test.
+// LEVELBASIS: s8-u1-iceberg=recognize the taught iceberg and Labrador Current account (SC8.1.6)
+E("s8-u1-iceberg", 1, ["SC8.1.6"], 2, "var", varset([
   function () {
     return mcq("Each spring, tour operators off St. John's advertise iceberg viewing as the bergs drift south past the Avalon Peninsula. A student claims the Gulf Stream brings the bergs. Which correction is right, and why does it matter to the tour season?",
       "The cold Labrador Current carries the bergs south from Greenland; it matters because the bergs arrive as the current carries them past the coast in spring",
@@ -598,7 +608,9 @@ E("s8-u1-cr-tides", 1, ["SC8.1.7"], 2, "var", varset([
   }
 ]), ["Start with what causes tides at all, then compare the two arrangements of the three bodies.", "Same cause, two geometries: in line, or at right angles."]);
 
-E("s8-u1-wave-size", 1, ["SC8.1.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The three taught wave factors (wind speed, duration, fetch) are applied to a two-bay comparison; the factor set itself is recalled whole. Level 2 boundary.
+// LEVELBASIS: s8-u1-wave-size=apply the taught wave size factors to a comparison (SC8.1.7)
+E("s8-u1-wave-size", 1, ["SC8.1.7"], 2, "var", varset([
   function () {
     return mcq("Three storms are compared. Storm 1: strong wind for two hours over a small bay. Storm 2: the same wind for two days over a small bay. Storm 3: the same wind for two days across a wide ocean. Which storm produces the largest waves, and why?",
       "Storm 3, because wave size grows with wind speed, with how long the wind blows, and with the size of the water area it passes over",
@@ -815,7 +827,9 @@ E("s8-u1-protection", 1, ["SC8.2.4"], 1, "gen", function () {
     {});
 }, ["Picture where the structure sits: out in the water, along the shore, or living roots in the soil.", "A breakwater stands offshore and takes the wave's energy first."]);
 
-E("s8-u1-protection-choice", 1, ["SC8.2.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the conclusion of the guide's own comparison activity recognized: planting restores the shore's own defences rather than replacing them. Recognition test.
+// LEVELBASIS: s8-u1-protection-choice=recognize the guide's shoreline protection comparison conclusion (SC8.2.4)
+E("s8-u1-protection-choice", 1, ["SC8.2.4"], 2, "var", varset([
   function () {
     return mcq("A town must protect a beach that is also a nesting area for shorebirds. Engineers compare three plans: a concrete sea wall, a rock breakwater, and restoring the dune grasses that once covered the beach. The town's council asks which plan appears most successful at limiting damage with the least impact on the ecosystem present. Based on the guide's treatment, which answer is best supported?",
       "Restoring the dune vegetation, because living roots hold the shore and absorb wave wash while leaving the habitat in place",
@@ -827,7 +841,9 @@ E("s8-u1-protection-choice", 1, ["SC8.2.4"], 3, "var", varset([
   }
 ]), ["The question has two tests: does it limit damage, and what does it do to the ecosystem that is there?", "A living shore can do both jobs; a wall trades habitat for hardness."]);
 
-E("s8-u1-cr-protect", 1, ["SC8.2.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The choice of technology is open, but the rubric credits the taught pattern (a named technology, how it limits damage, one drawback) and any technology justified in that pattern earns full marks; the mechanism for each choice is taught content. Recognition test.
+// LEVELBASIS: s8-u1-cr-protect=justify a chosen protection technology in the taught pattern (SC8.2.4)
+E("s8-u1-cr-protect", 1, ["SC8.2.4"], 2, "var", varset([
   function () {
     return textq("A small coastal community has a wharf used by fishing boats and a low, gently sloping shore that floods during winter storms. Choose one protection technology for this shore and justify your choice: say how it limits wave or tide damage, and name one drawback the community should weigh. (3 marks)",
       ["a named technology such as breakwater, sea wall, boulders or vegetation", "how it reduces wave energy or holds the shore", "a drawback such as cost, habitat impact or upkeep"],
@@ -883,7 +899,9 @@ E("s8-u1-cr-tech-effects", 1, ["SC8.2.5"], 2, "var", varset([
   }
 ]), ["Pick the technology you can say the most about, then keep both effects tied to it.", "The third mark is for the balance: say which side weighs more, from your own two effects."]);
 
-E("s8-u1-offshore", 1, ["SC8.2.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the guide's named offshore effects (spills, platforms, supply traffic) recognized among on-topic invented mechanisms. Recognition test.
+// LEVELBASIS: s8-u1-offshore=recognize the guide's offshore development effects (SC8.2.5)
+E("s8-u1-offshore", 1, ["SC8.2.5"], 2, "var", varset([
   function () {
     return mcq("A review of an offshore oil project lists four findings. Which finding describes an effect on marine environments that the guide attributes to the offshore oil industry?",
       "Drilling activity scours the ocean floor, destroying marine habitats, and spills can spread oil across the surface",
@@ -909,7 +927,9 @@ E("s8-u1-sustain-aspects", 1, ["SC8.2.6"], 1, "var", varset([
   }
 ]), ["Sort the two consequences: jobs belong to one aspect, sea birds to another.", "The three aspects are environmental, economic, and social and cultural."]);
 
-E("s8-u1-cr-decision", 1, ["SC8.2.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem hands over the guide's decision frame expressly ('the way the guide frames such decisions'), the effects weighed are the canonical aquaculture effects, and the closing part is the taught point that science informs but values decide. Recognition test.
+// LEVELBASIS: s8-u1-cr-decision=present an aquaculture decision in the guide's frame (SC8.2.6)
+E("s8-u1-cr-decision", 1, ["SC8.2.6"], 2, "var", varset([
   function () {
     return textq("A company proposes a new aquaculture development in a bay that also supports a small inshore fishery and a community that values its traditional way of life. Lay out the decision the way the guide frames such decisions: give one possible positive effect and one possible negative effect, covering different aspects of sustainable development, state your recommendation, and explain why scientific and technological knowledge alone cannot settle the question. (4 marks)",
       ["a positive effect in one aspect, such as economic jobs", "a negative effect in another aspect, such as environmental or social and cultural", "a clear recommendation", "science informs the decision but values and compromise decide it"],
@@ -944,7 +964,9 @@ E("s8-u1-lab-extension", 1, ["SC8.3.1"], 2, "var", varset([
   }
 ]), ["Carry the lab result outdoors: same two waters, now a river meeting the ocean.", "Less dense water stays on top, in the lab and in the estuary."]);
 
-E("s8-u1-cr-design-salinity", 1, ["SC8.3.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem lists every element of the taught investigation frame (question, changed and measured variables, controls, replication, decision rule); the design is assembled from named parts. Design test.
+// LEVELBASIS: s8-u1-cr-design-salinity=design a salinity investigation in the taught frame (SC8.3.1)
+E("s8-u1-cr-design-salinity", 1, ["SC8.3.1"], 2, "var", varset([
   function () {
     return textq("Design an investigation to test how salinity affects the density of water. Your plan must state the question you are testing, the variable you will change, the variables you will keep the same, what you will observe or measure, and how your observations will let you draw a conclusion. (4 marks)",
       ["testable question about salinity and density", "salinity changed while volume and temperature stay the same", "observe where each sample settles or whether an object floats higher", "conclusion drawn from comparing the samples"],
@@ -990,7 +1012,9 @@ E("s8-u1-health-figure", 1, ["SC8.3.3"], 2, "var", varset([
   }
 ]), ["Compare every bar with the dashed threshold line, not just with each other.", "The dashed line is the standard: 5 mg/L."]);
 
-E("s8-u1-data-relationship", 1, ["SC8.3.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Three data pairs are read and matched to the canonical inverse trend, which is the guide's own example chain; the reading is direct. Level 2 boundary.
+// LEVELBASIS: s8-u1-data-relationship=read the taught temperature and oxygen trend from data (SC8.3.3)
+E("s8-u1-data-relationship", 1, ["SC8.3.3"], 2, "var", varset([
   function () {
     return mcq("A class measures a pond through the summer. In June the water is 12 degrees Celsius and holds 9.5 mg/L of dissolved oxygen. In July it is 18 degrees and holds 8.1 mg/L. In August it is 24 degrees and holds 6.8 mg/L. Which statement correctly interprets the trend in this data?",
       "As the water temperature increased, the dissolved oxygen decreased: warmer water holds less dissolved oxygen",
@@ -1091,7 +1115,9 @@ E("s8-u1-pattern-infer", 1, ["SC8.3.7"], 2, "var", varset([
   }
 ]), ["A repeating pattern plus a known mechanism makes an inference. Look for the option that has both.", "Capelin eat plankton. What feeds the plankton?"]);
 
-E("s8-u1-relationship-explain", 1, ["SC8.3.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught upwelling chain recognized among distractors that fail on their face. Recognition test.
+// LEVELBASIS: s8-u1-relationship-explain=recognize the taught upwelling explanation (SC8.3.7)
+E("s8-u1-relationship-explain", 1, ["SC8.3.7"], 2, "var", varset([
   function () {
     return mcq("Along a coastline, the bays with the most reliable upwelling also have the densest populations of seabirds, even though the birds nest on land. Which explanation best accounts for the whole pattern?",
       "Upwelling brings nutrients to the surface, plankton flourish, fish gather to feed on the plankton, and the seabirds feed on the fish, so the birds concentrate where the chain begins",
@@ -1126,7 +1152,9 @@ E("s8-u1-cr-pond-data", 1, ["SC8.3.8"], 2, "var", varset([
   }
 ]), ["Report factor by factor first, then combine them into the pond's overall picture.", "Two factors fail their ranges. The conclusion connects them."]);
 
-E("s8-u1-process-evaluate", 1, ["SC8.3.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the unit's standard sampling caution recognized: one edge sample cannot represent the whole pond. Recognition test.
+// LEVELBASIS: s8-u1-process-evaluate=recognize the taught representative sampling caution (SC8.3.8)
+E("s8-u1-process-evaluate", 1, ["SC8.3.8"], 2, "var", varset([
   function () {
     return mcq("A group evaluated its water health investigation afterwards. Their plan had been: one sample, taken at the pond's edge on one afternoon, tested once for each factor. Their report concluded the whole pond was unhealthy because the oxygen reading was low. Which evaluation of their process is most accurate?",
       "The process was too weak for the conclusion: a single edge sample on one day cannot represent the whole pond, and one low reading should have been checked with repeat samples before concluding",
@@ -1182,7 +1210,9 @@ E("s8-u1-pop-extrapolate", 1, ["SC8.3.9"], 2, "var", varset([
   }
 ]), ["Find the yearly step in the data, then take one more step of the same size.", "Extrapolation extends the trend; it does not repeat the last value."]);
 
-E("s8-u1-cr-population", 1, ["SC8.3.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Interpolate, extrapolate and state the assumption are the taught graph routine produced in three cued parts; nothing in the item requires a path the student must find. Negative test.
+// LEVELBASIS: s8-u1-cr-population=apply the taught interpolation and extrapolation routine (SC8.3.9)
+E("s8-u1-cr-population", 1, ["SC8.3.9"], 2, "var", varset([
   function () {
     var q = textq("The graph shows counts of a marine species in a bay, taken every two years from 2018 to 2024. (a) Interpolate: estimate the count in 2021. (b) Extrapolate: predict the count in 2026 if the trend continues. (c) State the assumption your prediction depends on. (3 marks)",
       ["2021 about 130, between 110 and 150", "2026 about 230, continuing the increase of about 40 every two years", "the prediction assumes conditions and the trend stay the same"],
@@ -1193,7 +1223,9 @@ E("s8-u1-cr-population", 1, ["SC8.3.9"], 3, "var", varset([
   }
 ]), ["Part (a) reads between points; part (b) extends the pattern; part (c) names what could break it.", "The two-year steps in the counts are your guide for both estimates."]);
 
-E("s8-u1-temp-population", 1, ["SC8.3.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the guide's own graphs activity conclusion recognized (warming tracks the decline; correlation is not proof) among absolutist and reversed options. Recognition test.
+// LEVELBASIS: s8-u1-temp-population=recognize the guide's temperature and population graph conclusion (SC8.3.9)
+E("s8-u1-temp-population", 1, ["SC8.3.9"], 2, "var", varset([
   function () {
     return mcq("A class plots two graphs for the same bay over eight years: average summer water temperature, rising steadily, and the population of a cold-water fish species, falling steadily. They also know fishing pressure stayed about the same. Which suggestion best fits the guide's approach to relating the graphs?",
       "The rising temperature is a reasonable suggested cause of the decline, because warmer water holds less dissolved oxygen, but the graphs alone show a relationship, not proof, and other changing factors should be checked",
@@ -1367,7 +1399,9 @@ E("s8-u1-cr-distribution-shift", 1, ["SC8.1.4"], 2, "var", varset([
    3 (4 marks, Level 3). SME-flagged for the
    specialist pass. */
 
-E("s8-u1-cr-watershed", 1, ["SC8.1.1", "SC8.1.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Part (a) traces the canonical water cycle chain and part (b) applies the taught infiltration and runoff account; both parts are cued and both accounts are the unit's standard content. Negative test.
+// LEVELBASIS: s8-u1-cr-watershed=apply the taught watershed and runoff account (SC8.1.1, SC8.1.2)
+E("s8-u1-cr-watershed", 1, ["SC8.1.1", "SC8.1.2"], 2, "var", varset([
   function () {
     return textq("A town takes its drinking water from a reservoir in a valley. The reservoir is filled by streams flowing down from snow covered mountains. (a) Trace the path of water through the water cycle from the ocean to the reservoir, naming each process in order. (2 marks) (b) Winters in the region are becoming warmer, so more winter precipitation falls as rain instead of snow and the mountain snowpack is shrinking. Predict the effect of this change on the town's water supply and justify your prediction. (2 marks) (4 marks)",
       ["evaporation, condensation, precipitation as snow, storage in the snowpack, then meltwater run-off through streams into the reservoir", "less snow stored means less meltwater released in spring and summer, so the reservoir runs lower and the supply is less reliable"],
@@ -1390,7 +1424,9 @@ E("s8-u1-cr-watershed", 1, ["SC8.1.1", "SC8.1.2"], 3, "var", varset([
   }
 ]), ["Follow one drop: ocean, air, hills or mountains, then the town's store.", "For part (b), ask what the change does to how much water is stored, and to when it arrives."]);
 
-E("s8-u1-cr-range-shift", 1, ["SC8.1.3", "SC8.1.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught tolerance range frame is applied in three cued parts across rotated scenarios; part (c) accepts any plausible knock-on effect but carries 1 mark inside a taught-frame item. Level 2 boundary.
+// LEVELBASIS: s8-u1-cr-range-shift=apply the taught tolerance range frame to a range shift (SC8.1.3, SC8.1.4)
+E("s8-u1-cr-range-shift", 1, ["SC8.1.3", "SC8.1.4"], 2, "var", varset([
   function () {
     return textq("A fish species in a lake used to feed in the shallow water near the surface. As summers have warmed, the fish are now caught mostly in deep water, and few remain near the surface in midsummer. (a) Identify the abiotic factor that changed and the limit it sets for the fish. (1 mark) (b) Explain why the fish have shifted into deeper water. (2 marks) (c) Predict one knock-on effect of this shift on another species in the lake. (1 mark) (4 marks)",
       ["water temperature sets an upper limit the fish can tolerate", "the surface water has warmed past that limit while deep water stays within the range, and the small animals the fish now eat in deep water decline under the extra feeding"],

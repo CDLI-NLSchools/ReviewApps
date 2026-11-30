@@ -183,7 +183,9 @@ E("s8-u3-spectrum-order", 3, ["SC8.7.1"], 1, "var", varset([
   }
 ]), ["ROY G BIV, and red bends least.", "Least refracted first: start at red."]);
 
-E("s8-u3-dispersion", 3, ["SC8.7.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught dispersion account recognized (white light separates because each colour bends differently). Recognition test.
+// LEVELBASIS: s8-u3-dispersion=recognize the taught dispersion account (SC8.7.1)
+E("s8-u3-dispersion", 3, ["SC8.7.1"], 2, "var", varset([
   function () {
     return mcq("A teacher shines two beams through the same prism: white light from a ray box, and the single-colour light of a red laser. The white light fans into a spectrum, but the laser beam only bends, staying red. Which explanation is correct?",
       "Dispersion separates a mixture of colours; the laser's light is a single wavelength, so there is nothing to separate, though it still refracts",
@@ -268,7 +270,9 @@ E("s8-u3-em-uses", 3, ["SC8.7.2"], 1, "gen", function () {
     {});
 }, ["Work through the guide's list type by type.", "Cooking is microwaves; bones are X-rays; therapy is gamma."]);
 
-E("s8-u3-em-compare", 3, ["SC8.7.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Radio waves are located on the spectrum figure and the one recalled pattern (longer wavelength, lower frequency, lower energy) is applied consistently across the three quantities. Level 2 boundary.
+// LEVELBASIS: s8-u3-em-compare=apply the taught spectrum pattern to a comparison (SC8.7.2)
+E("s8-u3-em-compare", 3, ["SC8.7.2"], 2, "var", varset([
   function () {
     var q = mcq("Compared with visible light, radio waves have which combination of wavelength, frequency and energy?",
       "Longer wavelength, lower frequency, and lower energy",
@@ -318,7 +322,9 @@ E("s8-u3-em-detection", 3, ["SC8.7.2"], 2, "var", varset([
   }
 ]), ["The radiation is there. What limits our detection of it?", "Our eyes are tuned to one narrow band only."]);
 
-E("s8-u3-cr-em", 3, ["SC8.7.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer is a recalled spectrum comparison plus the guide's named uses, produced in the stem's two cued parts. Recognition test.
+// LEVELBASIS: s8-u3-cr-em=produce a taught electromagnetic spectrum comparison (SC8.7.2)
+E("s8-u3-cr-em", 3, ["SC8.7.2"], 2, "var", varset([
   function () {
     return textq("Choose two types of electromagnetic radiation from different ends of the spectrum (for example, radio waves and gamma rays). Compare them on wavelength, frequency and energy, and give the guide's example use for each. (3 marks)",
       ["a correct comparison of wavelength, frequency and energy", "the two types at clearly different spectrum positions", "a correct use for each type"],
@@ -410,7 +416,9 @@ E("s8-u3-plane-spot", 3, ["SC8.7.3"], 2, "var", varset([
   }
 ]), ["SPOT: Size, Position, Orientation, Type. Plane mirrors are the 'everything equal' case.", "Same, same, upright, virtual."]);
 
-E("s8-u3-lateral", 3, ["SC8.7.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. One recalled property (lateral inversion) and its stated behaviour decide the item; the ambulance lettering is that property's canonical taught example, and no procedure is applied. Level 1 boundary.
+// LEVELBASIS: s8-u3-lateral=recall lateral inversion and its behaviour (SC8.7.3)
+E("s8-u3-lateral", 3, ["SC8.7.3"], 1, "var", varset([
   function () {
     return mcq("The word AMBULANCE is printed in reverse on the front of the vehicle so that drivers ahead can read it in their rear-view mirrors. Which property of plane mirror images makes this work, and what exactly does the mirror do to the lettering?",
       "Lateral inversion: the mirror reverses the image left-to-right, so the reversed printing reads correctly in the mirror",
@@ -431,7 +439,9 @@ E("s8-u3-cr-reflection", 3, ["SC8.7.3"], 2, "var", varset([
   }
 ]), ["Two mirrors, two applications of the same law, and one orientation puzzle to explain.", "Each 45 degree mirror turns the light exactly 90 degrees."]);
 
-E("s8-u3-cr-diffuse", 3, ["SC8.7.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The objection is answered by producing the unit's canonical diffuse reflection account in full; the account, not a fresh analysis, carries the marks. Recognition test.
+// LEVELBASIS: s8-u3-cr-diffuse=produce the taught diffuse reflection account (SC8.7.3)
+E("s8-u3-cr-diffuse", 3, ["SC8.7.3"], 2, "var", varset([
   function () {
     return textq("A student objects: 'If the law of reflection is true, a sheet of paper should act like a mirror, since light reflects off it too. But I can't see my face in paper.' Answer the objection: explain why paper gives no image even though every ray striking it obeys the law of reflection. (3 marks)",
       ["the law holds for each individual ray at its own point on the surface", "paper's surface is rough, so the normals point in many directions and rays scatter", "a mirror's smooth surface keeps the reflected rays ordered, so an image forms"],
@@ -466,7 +476,9 @@ E("s8-u3-bent-stick", 3, ["SC8.7.4"], 2, "var", varset([
   }
 ]), ["The stick is fine. What happens to its light at the surface?", "Refraction at the boundary plus a brain that assumes straight travel."]);
 
-E("s8-u3-speed-density", 3, ["SC8.7.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the guide's speed and density account recognized (slower in the denser medium, bending away from the normal on leaving it). Recognition test.
+// LEVELBASIS: s8-u3-speed-density=recognize the guide's speed and density account (SC8.7.4)
+E("s8-u3-speed-density", 3, ["SC8.7.4"], 2, "var", varset([
   function () {
     return mcq("A ray of light passes at an angle from air into glass, and separately from glass back into air. Using the guide's speed and density account, which statement is correct?",
       "Light slows down entering the denser glass and bends; entering the less dense air it speeds up and bends the other way",
@@ -517,7 +529,9 @@ E("s8-u3-lens-examples", 3, ["SC8.7.4"], 1, "var", varset([
   }
 ]), ["The magnifying glass is the convex exemplar.", "Glasses can be either kind; the magnifier is always convex."]);
 
-E("s8-u3-cr-refraction", 3, ["SC8.7.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer is the canonical apparent depth explanation produced (bending away from the normal at the surface, back-traced to a shallower position). Recognition test.
+// LEVELBASIS: s8-u3-cr-refraction=produce the taught apparent depth explanation (SC8.7.4)
+E("s8-u3-cr-refraction", 3, ["SC8.7.4"], 2, "var", varset([
   function () {
     return textq("A fish under the water appears to be higher (closer to the surface) than it really is, which is why a heron must aim below the fish it sees. Explain the fish's apparent position using refraction, and state the direction the light bends at the surface. (3 marks)",
       ["light from the fish refracts as it leaves the water for the air", "leaving the denser medium it bends away from the normal", "the brain traces the rays straight back, placing the fish shallower than it is"],
@@ -625,7 +639,9 @@ E("s8-u3-cr-words", 3, ["SC8.8.3"], 2, "var", varset([
 
 /* ---------- SC8.8.4 Effects of EM technologies ---------- */
 
-E("s8-u3-effects", 3, ["SC8.8.4"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught radiation effects account recognized (higher energy radiation does more harm; protection is advised) among absolutist options. Recognition test.
+// LEVELBASIS: s8-u3-effects=recognize the taught radiation effects account (SC8.8.4)
+E("s8-u3-effects", 3, ["SC8.8.4"], 2, "gen", function () {
   var cases = [
     { q: "Which analysis of a technology's effects is best supported?", k: "X-ray machines give doctors a way to detect injuries without surgery (positive), but each exposure adds a dose of higher-energy radiation, so exposures are limited and shielded (negative)", w: ["X-ray machines have only positive effects on the patients who are examined with them in hospitals, because they are medical devices used by doctors", "Microwave ovens are dangerous to their users in the same way that gamma ray sources are dangerous, because every kind of radiation is equally harmful to the human body at any exposure", "Cell phones have no effects at all on the people who use them every day that are worth discussing in this strand, either positive effects or negative ones"] },
     { q: "A safety pamphlet is being written about ultraviolet radiation. Which statement belongs in it?", k: "Ultraviolet is higher-energy radiation that can damage skin and eyes with overexposure, so protection such as sunscreen and sunglasses is advised, even though moderate exposure has uses such as tanning", w: ["Ultraviolet is the lowest-energy form of radiation found in sunlight at the beach, so it needs no precautions of any kind from the people exposed to it", "Exposure to ultraviolet radiation is beneficial to the skin and the eyes in unlimited amounts, at any time of day, so no limit on time in the sun is ever needed for anyone", "Sunglasses are worn at the beach in summer to protect the eyes from the gamma radiation that is present in the sunlight reaching the sand there"] }
@@ -648,7 +664,9 @@ E("s8-u3-harm-energy", 3, ["SC8.8.4"], 1, "var", varset([
   }
 ]), ["Danger follows energy, and energy follows frequency upward.", "Gamma end: dangerous. Radio end: comparatively safe."]);
 
-E("s8-u3-atmosphere", 3, ["SC8.8.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught shielding fact recognized: the atmosphere absorbs much of the dangerous higher-energy radiation. Recognition test.
+// LEVELBASIS: s8-u3-atmosphere=recognize the taught atmosphere shielding account (SC8.8.4)
+E("s8-u3-atmosphere", 3, ["SC8.8.4"], 2, "var", varset([
   function () {
     return mcq("Astronauts outside Earth's atmosphere face a harsher radiation environment than people on the surface, even at the same distance from the Sun. Which explanation is correct?",
       "Earth's atmosphere blocks or absorbs much of the dangerous higher-energy radiation from space, and that protection is missing outside it",
@@ -686,7 +704,9 @@ E("s8-u3-materials-constraint", 3, ["SC8.8.5"], 1, "var", varset([
   }
 ]), ["The idea was old. What was missing until the material arrived?", "No suitable material, no technology: that is the constraint."]);
 
-E("s8-u3-cr-fibre", 3, ["SC8.8.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer retells the taught Fibre Optics story as the trial and error chain the stem names (two steps, the problem each exposed, the material property that finished it). Recognition test.
+// LEVELBASIS: s8-u3-cr-fibre=retell the taught fibre optics development story (SC8.8.5)
+E("s8-u3-cr-fibre", 3, ["SC8.8.5"], 2, "var", varset([
   function () {
     return textq("Using the Fibre Optics story, explain how an optical technology develops through systematic trial and error. Your answer should trace at least two steps in the chain from early light signalling to the fibre optic cable, name the problem each step exposed, and identify the material property that finally made fibre optics practical. (4 marks)",
       ["a chain of attempts, each answering a problem the last one exposed", "problems such as weather, interference and line of sight for open-air light signals", "very pure glass drawn hair-thin, guiding light by repeated reflection inside the core", "development as systematic and collaborative rather than a single leap"],
@@ -807,7 +827,9 @@ E("s8-u3-definitions", 3, ["SC8.9.2"], 1, "gen", function () {
     {});
 }, ["Every angle in reflection hangs off the normal.", "Incident arrives; reflected leaves; normal stands at 90 degrees."]);
 
-E("s8-u3-definitions-figure", 3, ["SC8.9.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. The four labelled parts of a reflection diagram are identified from their taught definitions; no procedure is applied to anything. Level 1 boundary.
+// LEVELBASIS: s8-u3-definitions-figure=identify the parts of a reflection diagram (SC8.9.2)
+E("s8-u3-definitions-figure", 3, ["SC8.9.2"], 1, "var", varset([
   function () {
     var q = mcq("The diagram shows a reflection with parts labelled A, B, C and D. Which labelling is correct?",
       "A is the incident ray, B is the reflected ray, C is the normal, and D is the mirror",
@@ -1022,7 +1044,9 @@ E("s8-u3-evidence", 3, ["SC8.9.7"], 2, "var", varset([
   }
 ]), ["Compare the whole claim, mechanism included, with what the data show.", "Right direction, wrong reason still counts as refuted."]);
 
-E("s8-u3-cr-conclusion", 3, ["SC8.9.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Part (a) states the conclusion the three reliable values state directly, and part (b) checks the glycerol value against the unit's one bending rule (a refraction angle into a denser liquid cannot exceed the incidence angle); the stem isolates the value to evaluate. Level 2 boundary.
+// LEVELBASIS: s8-u3-cr-conclusion=conclude from refraction data and check one value against the bending rule (SC8.9.7)
+E("s8-u3-cr-conclusion", 3, ["SC8.9.7"], 2, "var", varset([
   function () {
     return textq("A class tests whether the angle of refraction depends on the liquid, shining a ray at 40 degrees incidence from air into three liquids. Their measured angles of refraction are: water 29 degrees, vegetable oil 26 degrees, 30 percent sugar solution 27 degrees. One group also recorded glycerol at 41 degrees. (a) State a conclusion the class data supports about liquids and refraction. (b) Evaluate the glycerol result. (3 marks)",
       ["the denser liquids bend the ray more toward the normal, giving smaller refraction angles", "oil and sugar solution bend more than water in this data", "the glycerol value breaks the pattern and exceeds the incidence angle, so it should be remeasured"],
@@ -1072,7 +1096,9 @@ E("s8-u3-estimate-bend", 3, ["SC8.9.9"], 2, "gen", function () {
   return q;
 }, ["Direction first: toward the normal entering denser, away leaving it.", "The dashed line is the no-bend path; the real ray sits on the normal side of it, or the far side."]);
 
-E("s8-u3-estimate-compare", 3, ["SC8.9.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The core lab's taught bending pattern is applied (toward the normal entering water, and more bending at the larger incidence angle). Level 2 boundary.
+// LEVELBASIS: s8-u3-estimate-compare=apply the taught bending pattern to two rays (SC8.9.9)
+E("s8-u3-estimate-compare", 3, ["SC8.9.9"], 2, "var", varset([
   function () {
     return mcq("Two rays strike a water surface from the air, one at 20 degrees incidence and one at 55 degrees. A student estimates both refraction angles. Which estimate pattern is sound?",
       "Both refraction angles are smaller than their incidence angles, and the 55 degree ray bends by more degrees than the 20 degree ray",
@@ -1121,7 +1147,9 @@ E("s8-u3-method-steps", 3, ["SC8.9.10"], 1, "var", varset([
 
 /* ---------- SC8.9.11 Designing an experiment and identifying variables ---------- */
 
-E("s8-u3-variables", 3, ["SC8.9.11"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught variable role frame is applied to a described experiment; the roles are identified, not designed. Recognition test.
+// LEVELBASIS: s8-u3-variables=identify variable roles in a described experiment (SC8.9.11)
+E("s8-u3-variables", 3, ["SC8.9.11"], 2, "var", varset([
   function () {
     return mcq("A group designs an experiment to test whether the type of liquid affects how much a ray bends. They shine a ray from air into water, vegetable oil and sugar solution at the same 40 degree angle, and measure each angle of refraction. Which identification of the variables is correct?",
       "Changed variable: the liquid. Measured variable: the angle of refraction. Kept the same: the angle of incidence, the ray source and the container",
@@ -1133,7 +1161,9 @@ E("s8-u3-variables", 3, ["SC8.9.11"], 3, "var", varset([
   }
 ]), ["What they set, what they read, what they froze: assign each before judging.", "The liquid is set by hand; the angle is read off. That settles the roles."]);
 
-E("s8-u3-cr-design-refraction", 3, ["SC8.9.11"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem lists every element of the taught design frame (question, method, changed and measured variables, controls, decision rule); the design is assembled from named parts. Design test.
+// LEVELBASIS: s8-u3-cr-design-refraction=design a refraction comparison in the taught frame (SC8.9.11)
+E("s8-u3-cr-design-refraction", 3, ["SC8.9.11"], 2, "var", varset([
   function () {
     return textq("Design an experiment to determine whether a ray bends more when it enters vegetable oil or a 30 percent sugar solution from air. Your design must state the question being tested, the method (including how the ray's path will be recorded), the variable you will change, the variable you will measure, at least two variables you will keep the same, and how you will decide which liquid bends the ray more. (4 marks)",
       ["a clear testable question comparing the two liquids", "a ray-tracing method with dots, outline and ruler, and the normal drawn", "the liquid changed, the angle of refraction measured", "incidence angle and apparatus kept the same, with the decision rule stated"],
@@ -1195,7 +1225,9 @@ E("s8-u3-bend-straight", 3, ["SC8.9.13"], 2, "var", varset([
   }
 ]), ["Zero angle of incidence is the exception case. What survives: speed change or direction change?", "Straight on means slow down, no veer."]);
 
-E("s8-u3-bend-two-boundary", 3, ["SC8.9.13"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The solution names it the classic block result from the core lab family: the bending rule applied at both faces is a taught composite, not a path the student must assemble. Level 2 boundary.
+// LEVELBASIS: s8-u3-bend-two-boundary=apply the taught two boundary bending result (SC8.9.13)
+E("s8-u3-bend-two-boundary", 3, ["SC8.9.13"], 2, "var", varset([
   function () {
     return mcq("A ray passes from air into a glass block, travels through it, and exits the parallel opposite face back into air. Which description of the ray's full path is correct?",
       "It bends toward the normal entering the glass, travels straight through, then bends away from the normal leaving, emerging parallel to its original direction but shifted sideways",
@@ -1229,7 +1261,9 @@ E("s8-u3-cr-predict", 3, ["SC8.9.14"], 2, "var", varset([
   }
 ]), ["Compare at equal incidence: smaller refraction angle means more bending means denser.", "Then run the same rule at a shallower incidence."]);
 
-E("s8-u3-cr-identify-medium", 3, ["SC8.9.14"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The fragment's bending is matched to the known samples at equal incidence, the application the stem quotes the guide as naming, and the fairness point is the taught controlled variable requirement. Recognition test.
+// LEVELBASIS: s8-u3-cr-identify-medium=identify a medium by matching its bending (SC8.9.14)
+E("s8-u3-cr-identify-medium", 3, ["SC8.9.14"], 2, "var", varset([
   function () {
     return textq("A forensic technician notes that the guide for this strand says the degree of refraction can help identify an unknown material. A ray entering a clear fragment from air at 60 degrees incidence refracts at 35 degrees; the same test on known glass gives 35 degrees, and on a known clear plastic gives 39 degrees. State the technician's conclusion, explain the reasoning from the bending rule, and name one thing the technician must hold the same across the tests for the conclusion to be fair. (3 marks)",
       ["the fragment matches glass, not the plastic, on this test", "equal incidence with equal refraction angle means equal bending, the denser-match signature", "the angle of incidence (and the ray setup) held the same"],
@@ -1479,7 +1513,9 @@ E("s8-u3-mirror-uses", 3, ["SC8.7.3"], 2, "var", varset([
   }
 ]), ["Plane mirror images: same size, same distance behind, upright, and left-right reversed.", "Apply one characteristic at a time to the scene described."]);
 
-E("s8-u3-reflection-design", 3, ["SC8.7.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The law of reflection (equal angles on the other side of the normal) is recognized at work in described mirror devices. Recognition test.
+// LEVELBASIS: s8-u3-reflection-design=recognize the law of reflection in mirror devices (SC8.7.3)
+E("s8-u3-reflection-design", 3, ["SC8.7.3"], 2, "var", varset([
   function () {
     return mcq("A periscope's two plane mirrors are each tilted at 45 degrees to the tube. Why does that particular angle make the periscope work?",
       "At 45 degrees, each mirror turns the light by exactly 90 degrees, sending it straight down or along the tube",
@@ -1527,7 +1563,9 @@ E("s8-u3-reflection-design", 3, ["SC8.7.3"], 3, "var", varset([
   }
 ]), ["Justify the arrangement with the law: equal angles at each mirror, and the path that creates.", "Ask where the equal-angle path leads from the object to the eye."]);
 
-E("s8-u3-diffuse-claim", 3, ["SC8.7.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The evaluation picked is the taught diffuse reflection account; the claim is answered by recognizing that account, not by explaining an error in the student's own words. Recognition test.
+// LEVELBASIS: s8-u3-diffuse-claim=recognize the taught diffuse reflection account (SC8.7.3)
+E("s8-u3-diffuse-claim", 3, ["SC8.7.3"], 2, "var", varset([
   function () {
     return mcq("A driver claims a rough asphalt road cannot reflect a headlight beam at all, because the road is not shiny. Why can the driver still see the road surface ahead at night?",
       "The rough surface reflects diffusely, scattering some headlight rays in many directions, including back toward the driver's eyes",
@@ -1721,7 +1759,9 @@ E("s8-u3-apparent-depth", 3, ["SC8.7.4"], 2, "var", varset([
   }
 ]), ["Objects under water viewed from the air always appear shallower than they are.", "Leaving water, light bends away from the normal; the eye traces it back in straight lines."]);
 
-E("s8-u3-refraction-novel", 3, ["SC8.7.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Despite the entry name, the variants are taught refraction accounts (the magnifier, starlight at the horizon, the mirage) recognized among one-word corruptions of them. Recognition test.
+// LEVELBASIS: s8-u3-refraction-novel=recognize taught refraction explanations (SC8.7.4)
+E("s8-u3-refraction-novel", 3, ["SC8.7.4"], 2, "var", varset([
   function () {
     return mcq("A beam of white light enters a glass prism and spreads into a spectrum on a screen, with the violet end bent through the largest angle. Which explanation is correct?",
       "Each colour refracts by a slightly different amount in the glass, and violet bends the most of all the colours in the beam",
@@ -1769,7 +1809,9 @@ E("s8-u3-refraction-novel", 3, ["SC8.7.4"], 3, "var", varset([
   }
 ]), ["Carry the boundary rule into the new setting: which medium change, and which way does the light bend?", "The eye always traces arriving light back in straight lines."]);
 
-E("s8-u3-refraction-claim", 3, ["SC8.7.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The evaluations picked are the taught apparent depth and dispersion accounts; the claims are answered by recognizing those accounts. Recognition test.
+// LEVELBASIS: s8-u3-refraction-claim=recognize the taught refraction accounts (SC8.7.4)
+E("s8-u3-refraction-claim", 3, ["SC8.7.4"], 2, "var", varset([
   function () {
     return mcq("A student claims a straw in a glass of water looks bent because the pressure of the water bends the straw itself while it stands there. Which evaluation of the claim is correct?",
       "The claim is wrong: the straw stays straight, and light from its underwater part refracts at the surface, shifting its apparent place",

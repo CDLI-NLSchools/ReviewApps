@@ -816,7 +816,9 @@ E("s8-u1-estuary", 1, ["SC8.1.3"], 1, "var", varset([
   }
 ]), ["An estuary is where a river meets the ocean. What happens to the water there?", "Brackish describes mixing, not pollution or muddiness."]);
 
-E("s8-u1-productivity", 1, ["SC8.1.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught upwelling, nutrients and plankton account recognized among absolutist distractors; no analysis beyond recognizing that account is needed. Recognition test.
+// LEVELBASIS: s8-u1-productivity=recognize the taught upwelling and productivity account (SC8.1.3)
+E("s8-u1-productivity", 1, ["SC8.1.3"], 2, "var", varset([
   function () {
     return mcq("Two bays are surveyed. Bay A receives a steady upwelling of deep ocean water. Bay B has no upwelling and few nutrients reaching its surface water. Both bays get similar sunlight and temperatures. Which bay should support more species, and why?",
       "Bay A, because the upwelled water carries nutrients that feed plankton, which supports the rest of the food web",
@@ -864,7 +866,9 @@ E("s8-u1-cr-abiotic", 1, ["SC8.1.4"], 2, "var", varset([
   }
 ]), ["Take the two changes one at a time: cloudy water, then fertilizer.", "Each factor acts through a mechanism. Name the factor, then its mechanism, then the species effect."]);
 
-E("s8-u1-temp-oxygen", 1, ["SC8.1.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the guide's own temperature and dissolved oxygen chain recognized among inverted and absolutist versions of it. Recognition test.
+// LEVELBASIS: s8-u1-temp-oxygen=recognize the guide's temperature and dissolved oxygen account (SC8.1.4)
+E("s8-u1-temp-oxygen", 1, ["SC8.1.4"], 2, "var", varset([
   function () {
     return mcq("Ocean temperatures in a fishing region rise over several years. Following the chain of effects the guide describes, which sequence is correct?",
       "Warmer water holds less dissolved oxygen, so fish move to other areas, and the local fishery is affected",
@@ -908,7 +912,9 @@ E("s8-u1-profile-figure", 1, ["SC8.1.5"], 1, "var", varset([
   }
 ]), ["Work from the shore outward: shelf, then the steep drop, then the flat deep floor, then the ridge.", "The slope is the steep part of the profile."]);
 
-E("s8-u1-basin-process", 1, ["SC8.1.5"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught feature to process classification (subduction, rifting, seafloor spreading, uplift) is applied to a described basin; the classification itself is the unit's standard content. Level 2 boundary.
+// LEVELBASIS: s8-u1-basin-process=apply the taught basin forming process classification (SC8.1.5)
+E("s8-u1-basin-process", 1, ["SC8.1.5"], 2, "gen", function () {
   var cases = [
     { d: "a long underwater mountain range where molten material rises, cools and hardens into new ocean floor", k: "Volcanic action and plate tectonics building new floor at a mid-ocean ridge", w: ["Erosion wearing down the outer edge of the continent over a long period of time", "Glaciation carving a deep drainage channel through the land as the ice moves", "Deposition of sediment settling slowly across the flat abyssal plain over time"] },
     { d: "a deep valley system on land that now carries a river's water toward the ocean, cut over thousands of years by moving ice and then by flowing water", k: "Glaciation and erosion shaping a continental drainage system", w: ["Plate tectonics raising a mid-ocean ridge along the middle of the ocean floor", "Volcanic action forming new ocean floor where the plates spread apart", "Deposition building up the outer edge of the continental shelf over a long period of time"] }
@@ -994,7 +1000,9 @@ E("s8-u1-heat-storage", 1, ["SC8.1.6"], 2, "var", varset([
   }
 ]), ["The ocean is a heat store. Think about how slowly a large body of water changes temperature.", "Heat capacity: water resists temperature change, and the coast shares that steadiness."]);
 
-E("s8-u1-cr-coastal-climate", 1, ["SC8.1.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer is the canonical moderation explanation (water stores heat and releases it slowly) produced in full; recognition in written form. Recognition test.
+// LEVELBASIS: s8-u1-cr-coastal-climate=produce the taught coastal climate moderation explanation (SC8.1.6)
+E("s8-u1-cr-coastal-climate", 1, ["SC8.1.6"], 2, "var", varset([
   function () {
     return textq("A coastal town and an inland town sit at the same latitude. In January the coastal town averages -4 degrees Celsius while the inland town averages -14 degrees Celsius, and in July the coastal town is the cooler of the two. Explain the ocean's role in this pattern. (3 marks)",
       ["the ocean stores heat because water heats and cools slowly", "stored heat is released in winter and the ocean stays cool in summer", "currents and winds move the moderated air over the coast"],
@@ -1003,7 +1011,9 @@ E("s8-u1-cr-coastal-climate", 1, ["SC8.1.6"], 3, "var", varset([
   }
 ]), ["The pattern runs both ways: warmer in winter, cooler in summer. One property of water explains both.", "Think of the ocean as a very slow heater and cooler beside the town."]);
 
-E("s8-u1-iceberg", 1, ["SC8.1.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught Labrador Current correction recognized; the distractors fail on their face, since icebergs calve from glaciers and currents do not freeze them. Recognition test.
+// LEVELBASIS: s8-u1-iceberg=recognize the taught iceberg and Labrador Current account (SC8.1.6)
+E("s8-u1-iceberg", 1, ["SC8.1.6"], 2, "var", varset([
   function () {
     return mcq("Each spring, tour operators off St. John's advertise iceberg viewing as the bergs drift south past the Avalon Peninsula. A student claims the Gulf Stream brings the bergs. Which correction is right, and why does it matter to the tour season?",
       "The cold Labrador Current carries the bergs south from Greenland; it matters because the bergs arrive as the current carries them past the coast in spring",
@@ -1097,7 +1107,9 @@ E("s8-u1-cr-tides", 1, ["SC8.1.7"], 2, "var", varset([
   }
 ]), ["Start with what causes tides at all, then compare the two arrangements of the three bodies.", "Same cause, two geometries: in line, or at right angles."]);
 
-E("s8-u1-wave-size", 1, ["SC8.1.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The three taught wave factors (wind speed, duration, fetch) are applied to a two-bay comparison; the factor set itself is recalled whole. Level 2 boundary.
+// LEVELBASIS: s8-u1-wave-size=apply the taught wave size factors to a comparison (SC8.1.7)
+E("s8-u1-wave-size", 1, ["SC8.1.7"], 2, "var", varset([
   function () {
     return mcq("Three storms are compared. Storm 1: strong wind for two hours over a small bay. Storm 2: the same wind for two days over a small bay. Storm 3: the same wind for two days across a wide ocean. Which storm produces the largest waves, and why?",
       "Storm 3, because wave size grows with wind speed, with how long the wind blows, and with the size of the water area it passes over",
@@ -1314,7 +1326,9 @@ E("s8-u1-protection", 1, ["SC8.2.4"], 1, "gen", function () {
     {});
 }, ["Picture where the structure sits: out in the water, along the shore, or living roots in the soil.", "A breakwater stands offshore and takes the wave's energy first."]);
 
-E("s8-u1-protection-choice", 1, ["SC8.2.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the conclusion of the guide's own comparison activity recognized: planting restores the shore's own defences rather than replacing them. Recognition test.
+// LEVELBASIS: s8-u1-protection-choice=recognize the guide's shoreline protection comparison conclusion (SC8.2.4)
+E("s8-u1-protection-choice", 1, ["SC8.2.4"], 2, "var", varset([
   function () {
     return mcq("A town must protect a beach that is also a nesting area for shorebirds. Engineers compare three plans: a concrete sea wall, a rock breakwater, and restoring the dune grasses that once covered the beach. The town's council asks which plan appears most successful at limiting damage with the least impact on the ecosystem present. Based on the guide's treatment, which answer is best supported?",
       "Restoring the dune vegetation, because living roots hold the shore and absorb wave wash while leaving the habitat in place",
@@ -1326,7 +1340,9 @@ E("s8-u1-protection-choice", 1, ["SC8.2.4"], 3, "var", varset([
   }
 ]), ["The question has two tests: does it limit damage, and what does it do to the ecosystem that is there?", "A living shore can do both jobs; a wall trades habitat for hardness."]);
 
-E("s8-u1-cr-protect", 1, ["SC8.2.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The choice of technology is open, but the rubric credits the taught pattern (a named technology, how it limits damage, one drawback) and any technology justified in that pattern earns full marks; the mechanism for each choice is taught content. Recognition test.
+// LEVELBASIS: s8-u1-cr-protect=justify a chosen protection technology in the taught pattern (SC8.2.4)
+E("s8-u1-cr-protect", 1, ["SC8.2.4"], 2, "var", varset([
   function () {
     return textq("A small coastal community has a wharf used by fishing boats and a low, gently sloping shore that floods during winter storms. Choose one protection technology for this shore and justify your choice: say how it limits wave or tide damage, and name one drawback the community should weigh. (3 marks)",
       ["a named technology such as breakwater, sea wall, boulders or vegetation", "how it reduces wave energy or holds the shore", "a drawback such as cost, habitat impact or upkeep"],
@@ -1382,7 +1398,9 @@ E("s8-u1-cr-tech-effects", 1, ["SC8.2.5"], 2, "var", varset([
   }
 ]), ["Pick the technology you can say the most about, then keep both effects tied to it.", "The third mark is for the balance: say which side weighs more, from your own two effects."]);
 
-E("s8-u1-offshore", 1, ["SC8.2.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the guide's named offshore effects (spills, platforms, supply traffic) recognized among on-topic invented mechanisms. Recognition test.
+// LEVELBASIS: s8-u1-offshore=recognize the guide's offshore development effects (SC8.2.5)
+E("s8-u1-offshore", 1, ["SC8.2.5"], 2, "var", varset([
   function () {
     return mcq("A review of an offshore oil project lists four findings. Which finding describes an effect on marine environments that the guide attributes to the offshore oil industry?",
       "Drilling activity scours the ocean floor, destroying marine habitats, and spills can spread oil across the surface",
@@ -1408,7 +1426,9 @@ E("s8-u1-sustain-aspects", 1, ["SC8.2.6"], 1, "var", varset([
   }
 ]), ["Sort the two consequences: jobs belong to one aspect, sea birds to another.", "The three aspects are environmental, economic, and social and cultural."]);
 
-E("s8-u1-cr-decision", 1, ["SC8.2.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem hands over the guide's decision frame expressly ('the way the guide frames such decisions'), the effects weighed are the canonical aquaculture effects, and the closing part is the taught point that science informs but values decide. Recognition test.
+// LEVELBASIS: s8-u1-cr-decision=present an aquaculture decision in the guide's frame (SC8.2.6)
+E("s8-u1-cr-decision", 1, ["SC8.2.6"], 2, "var", varset([
   function () {
     return textq("A company proposes a new aquaculture development in a bay that also supports a small inshore fishery and a community that values its traditional way of life. Lay out the decision the way the guide frames such decisions: give one possible positive effect and one possible negative effect, covering different aspects of sustainable development, state your recommendation, and explain why scientific and technological knowledge alone cannot settle the question. (4 marks)",
       ["a positive effect in one aspect, such as economic jobs", "a negative effect in another aspect, such as environmental or social and cultural", "a clear recommendation", "science informs the decision but values and compromise decide it"],
@@ -1443,7 +1463,9 @@ E("s8-u1-lab-extension", 1, ["SC8.3.1"], 2, "var", varset([
   }
 ]), ["Carry the lab result outdoors: same two waters, now a river meeting the ocean.", "Less dense water stays on top, in the lab and in the estuary."]);
 
-E("s8-u1-cr-design-salinity", 1, ["SC8.3.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem lists every element of the taught investigation frame (question, changed and measured variables, controls, replication, decision rule); the design is assembled from named parts. Design test.
+// LEVELBASIS: s8-u1-cr-design-salinity=design a salinity investigation in the taught frame (SC8.3.1)
+E("s8-u1-cr-design-salinity", 1, ["SC8.3.1"], 2, "var", varset([
   function () {
     return textq("Design an investigation to test how salinity affects the density of water. Your plan must state the question you are testing, the variable you will change, the variables you will keep the same, what you will observe or measure, and how your observations will let you draw a conclusion. (4 marks)",
       ["testable question about salinity and density", "salinity changed while volume and temperature stay the same", "observe where each sample settles or whether an object floats higher", "conclusion drawn from comparing the samples"],
@@ -1489,7 +1511,9 @@ E("s8-u1-health-figure", 1, ["SC8.3.3"], 2, "var", varset([
   }
 ]), ["Compare every bar with the dashed threshold line, not just with each other.", "The dashed line is the standard: 5 mg/L."]);
 
-E("s8-u1-data-relationship", 1, ["SC8.3.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Three data pairs are read and matched to the canonical inverse trend, which is the guide's own example chain; the reading is direct. Level 2 boundary.
+// LEVELBASIS: s8-u1-data-relationship=read the taught temperature and oxygen trend from data (SC8.3.3)
+E("s8-u1-data-relationship", 1, ["SC8.3.3"], 2, "var", varset([
   function () {
     return mcq("A class measures a pond through the summer. In June the water is 12 degrees Celsius and holds 9.5 mg/L of dissolved oxygen. In July it is 18 degrees and holds 8.1 mg/L. In August it is 24 degrees and holds 6.8 mg/L. Which statement correctly interprets the trend in this data?",
       "As the water temperature increased, the dissolved oxygen decreased: warmer water holds less dissolved oxygen",
@@ -1590,7 +1614,9 @@ E("s8-u1-pattern-infer", 1, ["SC8.3.7"], 2, "var", varset([
   }
 ]), ["A repeating pattern plus a known mechanism makes an inference. Look for the option that has both.", "Capelin eat plankton. What feeds the plankton?"]);
 
-E("s8-u1-relationship-explain", 1, ["SC8.3.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught upwelling chain recognized among distractors that fail on their face. Recognition test.
+// LEVELBASIS: s8-u1-relationship-explain=recognize the taught upwelling explanation (SC8.3.7)
+E("s8-u1-relationship-explain", 1, ["SC8.3.7"], 2, "var", varset([
   function () {
     return mcq("Along a coastline, the bays with the most reliable upwelling also have the densest populations of seabirds, even though the birds nest on land. Which explanation best accounts for the whole pattern?",
       "Upwelling brings nutrients to the surface, plankton flourish, fish gather to feed on the plankton, and the seabirds feed on the fish, so the birds concentrate where the chain begins",
@@ -1625,7 +1651,9 @@ E("s8-u1-cr-pond-data", 1, ["SC8.3.8"], 2, "var", varset([
   }
 ]), ["Report factor by factor first, then combine them into the pond's overall picture.", "Two factors fail their ranges. The conclusion connects them."]);
 
-E("s8-u1-process-evaluate", 1, ["SC8.3.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the unit's standard sampling caution recognized: one edge sample cannot represent the whole pond. Recognition test.
+// LEVELBASIS: s8-u1-process-evaluate=recognize the taught representative sampling caution (SC8.3.8)
+E("s8-u1-process-evaluate", 1, ["SC8.3.8"], 2, "var", varset([
   function () {
     return mcq("A group evaluated its water health investigation afterwards. Their plan had been: one sample, taken at the pond's edge on one afternoon, tested once for each factor. Their report concluded the whole pond was unhealthy because the oxygen reading was low. Which evaluation of their process is most accurate?",
       "The process was too weak for the conclusion: a single edge sample on one day cannot represent the whole pond, and one low reading should have been checked with repeat samples before concluding",
@@ -1681,7 +1709,9 @@ E("s8-u1-pop-extrapolate", 1, ["SC8.3.9"], 2, "var", varset([
   }
 ]), ["Find the yearly step in the data, then take one more step of the same size.", "Extrapolation extends the trend; it does not repeat the last value."]);
 
-E("s8-u1-cr-population", 1, ["SC8.3.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Interpolate, extrapolate and state the assumption are the taught graph routine produced in three cued parts; nothing in the item requires a path the student must find. Negative test.
+// LEVELBASIS: s8-u1-cr-population=apply the taught interpolation and extrapolation routine (SC8.3.9)
+E("s8-u1-cr-population", 1, ["SC8.3.9"], 2, "var", varset([
   function () {
     var q = textq("The graph shows counts of a marine species in a bay, taken every two years from 2018 to 2024. (a) Interpolate: estimate the count in 2021. (b) Extrapolate: predict the count in 2026 if the trend continues. (c) State the assumption your prediction depends on. (3 marks)",
       ["2021 about 130, between 110 and 150", "2026 about 230, continuing the increase of about 40 every two years", "the prediction assumes conditions and the trend stay the same"],
@@ -1692,7 +1722,9 @@ E("s8-u1-cr-population", 1, ["SC8.3.9"], 3, "var", varset([
   }
 ]), ["Part (a) reads between points; part (b) extends the pattern; part (c) names what could break it.", "The two-year steps in the counts are your guide for both estimates."]);
 
-E("s8-u1-temp-population", 1, ["SC8.3.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the guide's own graphs activity conclusion recognized (warming tracks the decline; correlation is not proof) among absolutist and reversed options. Recognition test.
+// LEVELBASIS: s8-u1-temp-population=recognize the guide's temperature and population graph conclusion (SC8.3.9)
+E("s8-u1-temp-population", 1, ["SC8.3.9"], 2, "var", varset([
   function () {
     return mcq("A class plots two graphs for the same bay over eight years: average summer water temperature, rising steadily, and the population of a cold-water fish species, falling steadily. They also know fishing pressure stayed about the same. Which suggestion best fits the guide's approach to relating the graphs?",
       "The rising temperature is a reasonable suggested cause of the decline, because warmer water holds less dissolved oxygen, but the graphs alone show a relationship, not proof, and other changing factors should be checked",
@@ -1866,7 +1898,9 @@ E("s8-u1-cr-distribution-shift", 1, ["SC8.1.4"], 2, "var", varset([
    3 (4 marks, Level 3). SME-flagged for the
    specialist pass. */
 
-E("s8-u1-cr-watershed", 1, ["SC8.1.1", "SC8.1.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Part (a) traces the canonical water cycle chain and part (b) applies the taught infiltration and runoff account; both parts are cued and both accounts are the unit's standard content. Negative test.
+// LEVELBASIS: s8-u1-cr-watershed=apply the taught watershed and runoff account (SC8.1.1, SC8.1.2)
+E("s8-u1-cr-watershed", 1, ["SC8.1.1", "SC8.1.2"], 2, "var", varset([
   function () {
     return textq("A town takes its drinking water from a reservoir in a valley. The reservoir is filled by streams flowing down from snow covered mountains. (a) Trace the path of water through the water cycle from the ocean to the reservoir, naming each process in order. (2 marks) (b) Winters in the region are becoming warmer, so more winter precipitation falls as rain instead of snow and the mountain snowpack is shrinking. Predict the effect of this change on the town's water supply and justify your prediction. (2 marks) (4 marks)",
       ["evaporation, condensation, precipitation as snow, storage in the snowpack, then meltwater run-off through streams into the reservoir", "less snow stored means less meltwater released in spring and summer, so the reservoir runs lower and the supply is less reliable"],
@@ -1889,7 +1923,9 @@ E("s8-u1-cr-watershed", 1, ["SC8.1.1", "SC8.1.2"], 3, "var", varset([
   }
 ]), ["Follow one drop: ocean, air, hills or mountains, then the town's store.", "For part (b), ask what the change does to how much water is stored, and to when it arrives."]);
 
-E("s8-u1-cr-range-shift", 1, ["SC8.1.3", "SC8.1.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught tolerance range frame is applied in three cued parts across rotated scenarios; part (c) accepts any plausible knock-on effect but carries 1 mark inside a taught-frame item. Level 2 boundary.
+// LEVELBASIS: s8-u1-cr-range-shift=apply the taught tolerance range frame to a range shift (SC8.1.3, SC8.1.4)
+E("s8-u1-cr-range-shift", 1, ["SC8.1.3", "SC8.1.4"], 2, "var", varset([
   function () {
     return textq("A fish species in a lake used to feed in the shallow water near the surface. As summers have warmed, the fish are now caught mostly in deep water, and few remain near the surface in midsummer. (a) Identify the abiotic factor that changed and the limit it sets for the fish. (1 mark) (b) Explain why the fish have shifted into deeper water. (2 marks) (c) Predict one knock-on effect of this shift on another species in the lake. (1 mark) (4 marks)",
       ["water temperature sets an upper limit the fish can tolerate", "the surface water has warmed past that limit while deep water stays within the range, and the small animals the fish now eat in deep water decline under the extra feeding"],
@@ -2187,7 +2223,9 @@ E("s8-u2-heating-honey", 2, ["SC8.4.2"], 2, "var", varset([
   }
 ]), ["Work through the particles: energy, spacing, friction, then viscosity.", "Faster, farther apart, less friction: viscosity falls."]);
 
-E("s8-u2-concentration", 2, ["SC8.4.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught particle account of concentration and viscosity recognized among reversed versions of it. Recognition test.
+// LEVELBASIS: s8-u2-concentration=recognize the taught concentration and viscosity particle account (SC8.4.2)
+E("s8-u2-concentration", 2, ["SC8.4.2"], 2, "var", varset([
   function () {
     return mcq("A dairy lists skim milk, 1 percent milk, 2 percent milk, whole milk and cream in order of increasing fat concentration. A student predicts their viscosities will follow the same order. Is the prediction sound, and why?",
       "Yes: higher concentration means more particles in a given volume, which raises the friction between particles and so raises viscosity",
@@ -2293,7 +2331,9 @@ E("s8-u2-calc-volume", 2, ["SC8.4.4"], 2, "gen", function () {
     {});
 }, ["Volume = mass / density.", "Check the size: a denser material packs the same mass into less volume."]);
 
-E("s8-u2-identify-substance", 2, ["SC8.4.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Compute density from mass and volume, then match the taught density table: two taught steps in sequence, each cued by the stem. Level 2 boundary.
+// LEVELBASIS: s8-u2-identify-substance=compute density and match the density table (SC8.4.4)
+E("s8-u2-identify-substance", 2, ["SC8.4.4"], 2, "var", varset([
   function () {
     var q = mcq("A student measures a liquid sample: mass 63 g, volume 50 mL. Using the density table, which substance is the sample?",
       "Glycerol",
@@ -2383,7 +2423,9 @@ E("s8-u2-hot-air", 2, ["SC8.4.5"], 1, "var", varset([
   }
 ]), ["Same story as every temperature case: spacing decides density.", "Spread out particles mean less mass in each unit of volume."]);
 
-E("s8-u2-cr-temp-situations", 2, ["SC8.4.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem names the temperature, volume and density relationship, and both situations (the frozen lake, the rising balloon) are its taught applications. Recognition test.
+// LEVELBASIS: s8-u2-cr-temp-situations=apply the taught temperature and density relationship (SC8.4.5)
+E("s8-u2-cr-temp-situations", 2, ["SC8.4.5"], 2, "var", varset([
   function () {
     return textq("Use the relationship between temperature, volume and density to explain both of these situations: (a) vinyl siding installed in cold weather must be fitted with small spaces between the pieces; (b) drivers are warned not to over-inflate car tires in hot summer months. (3 marks)",
       ["siding expands as it warms, so gaps leave room", "heated air in tires expands and pressure rises", "both follow from particles spreading as temperature rises"],
@@ -2418,7 +2460,9 @@ E("s8-u2-density-life", 2, ["SC8.4.6"], 1, "gen", function () {
     {});
 }, ["Ask whose density changes, and in which direction.", "Sinking needs greater density than the fluid; rising needs less."]);
 
-E("s8-u2-cr-raise-ship", 2, ["SC8.4.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer is the taught average density and buoyancy explanation produced in the stem's named steps. Recognition test.
+// LEVELBASIS: s8-u2-cr-raise-ship=produce the taught buoyancy and average density explanation (SC8.4.6)
+E("s8-u2-cr-raise-ship", 2, ["SC8.4.6"], 2, "var", varset([
   function () {
     return textq("A fishing boat has sunk in a harbour and rests on the bottom. Salvage crews attach large sealed barrels to the hull and pump them full of air, and the boat slowly rises. Explain how this works, using average density and buoyancy. (3 marks)",
       ["the barrels add a large volume with little mass", "the boat and barrels together have an average density below the water's", "so the buoyant force overcomes the total weight"],
@@ -2503,7 +2547,9 @@ E("s8-u2-mass-weight", 2, ["SC8.4.8"], 1, "gen", function () {
     {});
 }, ["Amount of matter: mass and balance. Gravity's pull: weight and force meter.", "Submerging changes the pull you measure, never the matter in the brick."]);
 
-E("s8-u2-moon-suitcase", 2, ["SC8.4.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the guide's exact mass versus weight scenario recognized: mass unchanged, weight falls with gravity. Recognition test.
+// LEVELBASIS: s8-u2-moon-suitcase=recognize the guide's mass versus weight account (SC8.4.8)
+E("s8-u2-moon-suitcase", 2, ["SC8.4.8"], 2, "var", varset([
   function () {
     return mcq("An astronaut's suitcase is packed to the mission limit of 20 kg on Earth. On the Moon's space station, the astronaut finds the suitcase weighs noticeably less, and worries something was removed. A crewmate says nothing is missing. Who is right, and why?",
       "The crewmate: the suitcase's mass is still 20 kg because its matter is unchanged; its weight dropped because the Moon's gravity is weaker than Earth's",
@@ -2561,7 +2607,9 @@ E("s8-u2-balls", 2, ["SC8.4.9"], 1, "gen", function () {
     {});
 }, ["Same size, same displaced water. What differs from ball to ball?", "Weight is the variable; buoyancy is nearly fixed by size."]);
 
-E("s8-u2-cr-piggyback", 2, ["SC8.4.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer is the taught buoyant force explanation produced (the lower diver carries both weights). Recognition test.
+// LEVELBASIS: s8-u2-cr-piggyback=produce the taught buoyant force explanation (SC8.4.9)
+E("s8-u2-cr-piggyback", 2, ["SC8.4.9"], 2, "var", varset([
   function () {
     return textq("A student finds it much easier to give a younger brother a piggyback ride in a swimming pool than in the living room, even though the brother's mass is the same in both places. Explain the difference using buoyant forces. (3 marks)",
       ["in the pool the water exerts a buoyant force on the brother", "the buoyant force acts opposite to his weight, so the student supports only the difference", "his mass and true weight are unchanged; the apparent load is reduced"],
@@ -2596,7 +2644,9 @@ E("s8-u2-calc-force", 2, ["SC8.4.10"], 2, "gen", function () {
     {});
 }, ["Pressure is shared; force scales with area. Find the pressure first, then apply it to the big piston.", "Area ratio and force ratio are the same number."]);
 
-E("s8-u2-calc-area", 2, ["SC8.4.10"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Recall and rearrange A = F/P, then one division; more than one cued step, so it sits above the Level 1 line, but the path is the taught one throughout. Level 2 boundary.
+// LEVELBASIS: s8-u2-calc-area=rearrange and apply the pressure relation (SC8.4.10)
+E("s8-u2-calc-area", 2, ["SC8.4.10"], 2, "gen", function () {
   var pairs = [[200, 50], [1000, 200], [500, 25], [2400, 400], [800, 80], [360, 60], [1500, 300], [720, 90]];
   var pr = pick(pairs);
   var F = pr[0], P = pr[1], A = F / P;
@@ -2681,7 +2731,9 @@ E("s8-u2-personal", 2, ["SC8.5.1"], 1, "gen", function () {
     {});
 }, ["Name the fluid, then the property the activity depends on.", "Batter and oil are viscosity stories; the tire is a compressibility story."]);
 
-E("s8-u2-winter-oil", 2, ["SC8.5.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught temperature and viscosity account recognized among distractors that fail on their face. Recognition test.
+// LEVELBASIS: s8-u2-winter-oil=recognize the taught temperature and viscosity account (SC8.5.1)
+E("s8-u2-winter-oil", 2, ["SC8.5.1"], 2, "var", varset([
   function () {
     return mcq("Two identical engines are filled with the same oil. One runs in a warm garage; the other is parked outside through a January cold snap in St. John's. On a cold start, the outdoor engine's oil circulates poorly and the engine wears faster. Which explanation connects the observation to the fluid science?",
       "Cold raised the oil's viscosity, so it resisted flowing to the moving parts; the oil's particles, moving slowly and staying close, produced more internal friction",
@@ -2719,7 +2771,9 @@ E("s8-u2-cleaning", 2, ["SC8.5.2"], 2, "var", varset([
   }
 ]), ["Plain water fails on grease. What do the cleaning particles do that water cannot?", "Surround, lift, suspend, rinse: the four steps."]);
 
-E("s8-u2-cr-cleaning-claim", 2, ["SC8.5.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The claim's flaw is the unit's standard confusion (viscosity is not cleaning strength), and the fair test the item asks for is the taught fair test frame applied to it. Recognition test.
+// LEVELBASIS: s8-u2-cr-cleaning-claim=evaluate a viscosity claim and apply the fair test frame (SC8.5.2)
+E("s8-u2-cr-cleaning-claim", 2, ["SC8.5.2"], 2, "var", varset([
   function () {
     return textq("An advertisement claims: 'Thicker cleaning fluids clean better, because high viscosity means stronger cleaning.' Evaluate this claim the way the core STSE suggests: state what the claim gets right or wrong about viscosity, and describe a fair test that would settle whether a higher-viscosity cleaner actually cleans better. (4 marks)",
       ["viscosity is resistance to flow, not cleaning strength", "cleaning depends on the detergent action on dirt and grease", "a fair test holds cleaner amount, surface, dirt and scrubbing the same while varying the cleaner", "a measurable result such as cleanliness judged the same way for each"],
@@ -2792,7 +2846,9 @@ E("s8-u2-disciplines", 2, ["SC8.5.5"], 1, "var", varset([
 
 /* ---------- SC8.5.6 Density and buoyancy technologies ---------- */
 
-E("s8-u2-pfd", 2, ["SC8.5.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the guide's own aging explanation recognized: the foam compresses and the jacket's average density rises. Recognition test.
+// LEVELBASIS: s8-u2-pfd=recognize the guide's life jacket aging account (SC8.5.6)
+E("s8-u2-pfd", 2, ["SC8.5.6"], 2, "var", varset([
   function () {
     return mcq("A life jacket that has served for many years is retired because it no longer keeps a swimmer afloat as well as it should. The guide explains this aging effect. Which statement gives the correct explanation, and the principle the jacket was built on?",
       "The jacket works by lowering the swimmer's average density below the water's; over years its foam compresses and grows denser, so it adds less low-density volume and buoys less",
@@ -2816,7 +2872,9 @@ E("s8-u2-submarine", 2, ["SC8.5.6"], 2, "var", varset([
   }
 ]), ["Flooding adds mass without adding volume. Follow the average density.", "Denser than the sea means down."]);
 
-E("s8-u2-average-density", 2, ["SC8.5.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the one taught concept, average density, recognized among single-cause slogans. Recognition test.
+// LEVELBASIS: s8-u2-average-density=recognize the taught average density account (SC8.5.6)
+E("s8-u2-average-density", 2, ["SC8.5.6"], 2, "var", varset([
   function () {
     return mcq("A wooden boat floats for decades, but a waterlogged stick of the same wood sinks. A solid steel block sinks instantly, but a steel ship floats. Which single idea explains both pairs?",
       "Average density: what matters is the total mass divided by the total volume of the whole object, including the air spaces and absorbed water it carries",
@@ -2929,7 +2987,9 @@ E("s8-u2-discrepancy-flow", 2, ["SC8.6.3"], 2, "var", varset([
   }
 ]), ["Three groups agree and one is far off. Where does a scientist look first?", "One odd trial usually has one odd cause in how it was run."]);
 
-E("s8-u2-discrepancy-density", 2, ["SC8.6.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Both explanations are given in the stem and are settled by taught checks (the shared source fact and the direction of the volume error); no explanation has to be generated. Level 2 boundary.
+// LEVELBASIS: s8-u2-discrepancy-density=judge two given density explanations by taught checks (SC8.6.9)
+E("s8-u2-discrepancy-density", 2, ["SC8.6.9"], 2, "var", varset([
   function () {
     return mcq("Four groups measure the density of the same aluminum bar. Three report 2.7 g/cm3. The fourth reports 3.4 g/cm3 and offers two explanations: (1) their bar was a different alloy; (2) they read the graduated cylinder's level from above instead of at eye level, under-recording the volume. The bars were all cut from one sheet. Which evaluation is strongest?",
       "Explanation (2) is the one to act on: the shared source rules out a different alloy, and under-recording volume inflates the calculated density in exactly the direction observed, so the group should re-measure at eye level",
@@ -2943,7 +3003,9 @@ E("s8-u2-discrepancy-density", 2, ["SC8.6.9"], 3, "var", varset([
 
 /* ---------- SC8.6.4 Compiling and displaying data in a bar graph ---------- */
 
-E("s8-u2-bargraph", 2, ["SC8.6.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The bar graph is read and the taught display rule applied (the longest bar is the most viscous liquid). Recognition test.
+// LEVELBASIS: s8-u2-bargraph=read viscosity data and choose the taught display (SC8.6.4)
+E("s8-u2-bargraph", 2, ["SC8.6.4"], 2, "var", varset([
   function () {
     var q = mcq("A group measured flow times for four liquids and displayed them in the bar graph shown. Their lab partner claims the graph proves Liquid B is the most viscous because its bar is 'in the middle.' Which evaluation of the display and the claim is correct?",
       "The bar graph is an appropriate display for comparing separate liquids, but the claim misreads it: the most viscous liquid is the one with the longest flow time, Liquid D",
@@ -2971,7 +3033,9 @@ E("s8-u2-graph-choice", 2, ["SC8.6.4"], 1, "var", varset([
 
 /* ---------- SC8.6.5 Carrying out procedures controlling variables (CORE) ---------- */
 
-E("s8-u2-variables", 2, ["SC8.6.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught variable role frame is applied to a described experiment; the roles are identified, not designed. Recognition test.
+// LEVELBASIS: s8-u2-variables=identify variable roles in a described experiment (SC8.6.5)
+E("s8-u2-variables", 2, ["SC8.6.5"], 2, "var", varset([
   function () {
     return mcq("A group tests whether temperature affects the flow rate of cooking oil. They warm or cool the oil to three temperatures, pour 100 mL through the same funnel each time, and time each pour. Which identification of the variables is correct?",
       "Changed variable: the oil's temperature. Measured variable: the flow time. Kept the same: the oil, its volume, and the funnel",
@@ -2983,7 +3047,9 @@ E("s8-u2-variables", 2, ["SC8.6.5"], 3, "var", varset([
   }
 ]), ["Sort by role: what they set, what they measured, what they froze in place.", "The changed variable is the one in the question being tested."]);
 
-E("s8-u2-cr-design-viscosity", 2, ["SC8.6.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem lists every element of the taught design frame (question, changed and measured variables, controls, decision rule); the design is assembled from named parts. Design test.
+// LEVELBASIS: s8-u2-cr-design-viscosity=design a viscosity test in the taught frame (SC8.6.5)
+E("s8-u2-cr-design-viscosity", 2, ["SC8.6.5"], 2, "var", varset([
   function () {
     return textq("Design a controlled investigation to compare the viscosities of three liquids: water, cooking oil and honey. Your plan must state the method you will use to compare them, the variable you will change, the variable you will measure, at least two variables you will keep the same, and how you will make the comparison fair and repeatable. (4 marks)",
       ["a workable method such as timing flow through the same funnel or down the same ramp", "the liquid as the changed variable", "flow time or distance as the measured variable", "amount of liquid, apparatus, temperature and repeats kept the same"],
@@ -3045,7 +3111,9 @@ E("s8-u2-displacement", 2, ["SC8.6.8"], 1, "var", varset([
   }
 ]), ["The volume is the rise. Which option actually measures a rise?", "Fully submerged, gently lowered, subtract the levels."]);
 
-E("s8-u2-displacement-error", 2, ["SC8.6.8"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem itself states the flaw (the cube is not fully submerged and is wedged); what the item tests is the taught validity requirement recognized, and the student is not asked to explain an error the stem has not already named. Recognition test.
+// LEVELBASIS: s8-u2-displacement-error=recognize the taught displacement validity requirement (SC8.6.8)
+E("s8-u2-displacement-error", 2, ["SC8.6.8"], 2, "var", varset([
   function () {
     return mcq("A group determines a metal cube's volume by displacement and gets 14 mL, but calculating from the cube's measured sides gives 27 cm3. Their notes say the cube 'stuck out of the water a little' in the cylinder, which was also too narrow, so the cube wedged against the sides. Which judgement best evaluates their displacement result?",
       "The displacement value is invalid: the cube was not fully submerged, so it displaced less than its full volume, and the wedging made it worse; they need a wider container and full submersion",
@@ -3245,7 +3313,9 @@ E("s8-u2-cr-viscosity-test", 2, ["SC8.4.2"], 2, "var", varset([
    2 (2 marks, Level 2). SME-flagged for the
    specialist pass. */
 
-E("s8-u2-cr-viscosity-design", 2, ["SC8.4.1", "SC8.4.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Parts (a), (b) and (c) are all named in the stem; the comparison methods rotate by variant (ramp, falling ball, funnel) but the heating explanation asked for is the taught particle account. Design test.
+// LEVELBASIS: s8-u2-cr-viscosity-design=carry out the taught viscosity comparison design (SC8.4.1, SC8.4.2)
+E("s8-u2-cr-viscosity-design", 2, ["SC8.4.1", "SC8.4.2"], 2, "var", varset([
   function () {
     return textq("Design a fair test to compare the viscosity of three liquids: honey, motor oil and water. (a) Describe the apparatus you would use and the procedure you would follow. (1 mark) (b) State the variable you would change and the variables you would control, including temperature. (2 marks) (c) State what result would count as evidence that one liquid is more viscous than another, and explain how heating one of the liquids would change the outcome and why. (1 mark) (4 marks)",
       ["time a fixed volume of each liquid flowing through the same funnel, changing only the liquid and controlling volume, apparatus and temperature", "the longest flow time is the evidence for the highest viscosity, and heating lowers viscosity because the particles gain energy and slide past each other more easily"],
@@ -3472,7 +3542,9 @@ E("s8-u3-spectrum-order", 3, ["SC8.7.1"], 1, "var", varset([
   }
 ]), ["ROY G BIV, and red bends least.", "Least refracted first: start at red."]);
 
-E("s8-u3-dispersion", 3, ["SC8.7.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught dispersion account recognized (white light separates because each colour bends differently). Recognition test.
+// LEVELBASIS: s8-u3-dispersion=recognize the taught dispersion account (SC8.7.1)
+E("s8-u3-dispersion", 3, ["SC8.7.1"], 2, "var", varset([
   function () {
     return mcq("A teacher shines two beams through the same prism: white light from a ray box, and the single-colour light of a red laser. The white light fans into a spectrum, but the laser beam only bends, staying red. Which explanation is correct?",
       "Dispersion separates a mixture of colours; the laser's light is a single wavelength, so there is nothing to separate, though it still refracts",
@@ -3557,7 +3629,9 @@ E("s8-u3-em-uses", 3, ["SC8.7.2"], 1, "gen", function () {
     {});
 }, ["Work through the guide's list type by type.", "Cooking is microwaves; bones are X-rays; therapy is gamma."]);
 
-E("s8-u3-em-compare", 3, ["SC8.7.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Radio waves are located on the spectrum figure and the one recalled pattern (longer wavelength, lower frequency, lower energy) is applied consistently across the three quantities. Level 2 boundary.
+// LEVELBASIS: s8-u3-em-compare=apply the taught spectrum pattern to a comparison (SC8.7.2)
+E("s8-u3-em-compare", 3, ["SC8.7.2"], 2, "var", varset([
   function () {
     var q = mcq("Compared with visible light, radio waves have which combination of wavelength, frequency and energy?",
       "Longer wavelength, lower frequency, and lower energy",
@@ -3607,7 +3681,9 @@ E("s8-u3-em-detection", 3, ["SC8.7.2"], 2, "var", varset([
   }
 ]), ["The radiation is there. What limits our detection of it?", "Our eyes are tuned to one narrow band only."]);
 
-E("s8-u3-cr-em", 3, ["SC8.7.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer is a recalled spectrum comparison plus the guide's named uses, produced in the stem's two cued parts. Recognition test.
+// LEVELBASIS: s8-u3-cr-em=produce a taught electromagnetic spectrum comparison (SC8.7.2)
+E("s8-u3-cr-em", 3, ["SC8.7.2"], 2, "var", varset([
   function () {
     return textq("Choose two types of electromagnetic radiation from different ends of the spectrum (for example, radio waves and gamma rays). Compare them on wavelength, frequency and energy, and give the guide's example use for each. (3 marks)",
       ["a correct comparison of wavelength, frequency and energy", "the two types at clearly different spectrum positions", "a correct use for each type"],
@@ -3699,7 +3775,9 @@ E("s8-u3-plane-spot", 3, ["SC8.7.3"], 2, "var", varset([
   }
 ]), ["SPOT: Size, Position, Orientation, Type. Plane mirrors are the 'everything equal' case.", "Same, same, upright, virtual."]);
 
-E("s8-u3-lateral", 3, ["SC8.7.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. One recalled property (lateral inversion) and its stated behaviour decide the item; the ambulance lettering is that property's canonical taught example, and no procedure is applied. Level 1 boundary.
+// LEVELBASIS: s8-u3-lateral=recall lateral inversion and its behaviour (SC8.7.3)
+E("s8-u3-lateral", 3, ["SC8.7.3"], 1, "var", varset([
   function () {
     return mcq("The word AMBULANCE is printed in reverse on the front of the vehicle so that drivers ahead can read it in their rear-view mirrors. Which property of plane mirror images makes this work, and what exactly does the mirror do to the lettering?",
       "Lateral inversion: the mirror reverses the image left-to-right, so the reversed printing reads correctly in the mirror",
@@ -3720,7 +3798,9 @@ E("s8-u3-cr-reflection", 3, ["SC8.7.3"], 2, "var", varset([
   }
 ]), ["Two mirrors, two applications of the same law, and one orientation puzzle to explain.", "Each 45 degree mirror turns the light exactly 90 degrees."]);
 
-E("s8-u3-cr-diffuse", 3, ["SC8.7.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The objection is answered by producing the unit's canonical diffuse reflection account in full; the account, not a fresh analysis, carries the marks. Recognition test.
+// LEVELBASIS: s8-u3-cr-diffuse=produce the taught diffuse reflection account (SC8.7.3)
+E("s8-u3-cr-diffuse", 3, ["SC8.7.3"], 2, "var", varset([
   function () {
     return textq("A student objects: 'If the law of reflection is true, a sheet of paper should act like a mirror, since light reflects off it too. But I can't see my face in paper.' Answer the objection: explain why paper gives no image even though every ray striking it obeys the law of reflection. (3 marks)",
       ["the law holds for each individual ray at its own point on the surface", "paper's surface is rough, so the normals point in many directions and rays scatter", "a mirror's smooth surface keeps the reflected rays ordered, so an image forms"],
@@ -3755,7 +3835,9 @@ E("s8-u3-bent-stick", 3, ["SC8.7.4"], 2, "var", varset([
   }
 ]), ["The stick is fine. What happens to its light at the surface?", "Refraction at the boundary plus a brain that assumes straight travel."]);
 
-E("s8-u3-speed-density", 3, ["SC8.7.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the guide's speed and density account recognized (slower in the denser medium, bending away from the normal on leaving it). Recognition test.
+// LEVELBASIS: s8-u3-speed-density=recognize the guide's speed and density account (SC8.7.4)
+E("s8-u3-speed-density", 3, ["SC8.7.4"], 2, "var", varset([
   function () {
     return mcq("A ray of light passes at an angle from air into glass, and separately from glass back into air. Using the guide's speed and density account, which statement is correct?",
       "Light slows down entering the denser glass and bends; entering the less dense air it speeds up and bends the other way",
@@ -3806,7 +3888,9 @@ E("s8-u3-lens-examples", 3, ["SC8.7.4"], 1, "var", varset([
   }
 ]), ["The magnifying glass is the convex exemplar.", "Glasses can be either kind; the magnifier is always convex."]);
 
-E("s8-u3-cr-refraction", 3, ["SC8.7.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer is the canonical apparent depth explanation produced (bending away from the normal at the surface, back-traced to a shallower position). Recognition test.
+// LEVELBASIS: s8-u3-cr-refraction=produce the taught apparent depth explanation (SC8.7.4)
+E("s8-u3-cr-refraction", 3, ["SC8.7.4"], 2, "var", varset([
   function () {
     return textq("A fish under the water appears to be higher (closer to the surface) than it really is, which is why a heron must aim below the fish it sees. Explain the fish's apparent position using refraction, and state the direction the light bends at the surface. (3 marks)",
       ["light from the fish refracts as it leaves the water for the air", "leaving the denser medium it bends away from the normal", "the brain traces the rays straight back, placing the fish shallower than it is"],
@@ -3914,7 +3998,9 @@ E("s8-u3-cr-words", 3, ["SC8.8.3"], 2, "var", varset([
 
 /* ---------- SC8.8.4 Effects of EM technologies ---------- */
 
-E("s8-u3-effects", 3, ["SC8.8.4"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught radiation effects account recognized (higher energy radiation does more harm; protection is advised) among absolutist options. Recognition test.
+// LEVELBASIS: s8-u3-effects=recognize the taught radiation effects account (SC8.8.4)
+E("s8-u3-effects", 3, ["SC8.8.4"], 2, "gen", function () {
   var cases = [
     { q: "Which analysis of a technology's effects is best supported?", k: "X-ray machines give doctors a way to detect injuries without surgery (positive), but each exposure adds a dose of higher-energy radiation, so exposures are limited and shielded (negative)", w: ["X-ray machines have only positive effects on the patients who are examined with them in hospitals, because they are medical devices used by doctors", "Microwave ovens are dangerous to their users in the same way that gamma ray sources are dangerous, because every kind of radiation is equally harmful to the human body at any exposure", "Cell phones have no effects at all on the people who use them every day that are worth discussing in this strand, either positive effects or negative ones"] },
     { q: "A safety pamphlet is being written about ultraviolet radiation. Which statement belongs in it?", k: "Ultraviolet is higher-energy radiation that can damage skin and eyes with overexposure, so protection such as sunscreen and sunglasses is advised, even though moderate exposure has uses such as tanning", w: ["Ultraviolet is the lowest-energy form of radiation found in sunlight at the beach, so it needs no precautions of any kind from the people exposed to it", "Exposure to ultraviolet radiation is beneficial to the skin and the eyes in unlimited amounts, at any time of day, so no limit on time in the sun is ever needed for anyone", "Sunglasses are worn at the beach in summer to protect the eyes from the gamma radiation that is present in the sunlight reaching the sand there"] }
@@ -3937,7 +4023,9 @@ E("s8-u3-harm-energy", 3, ["SC8.8.4"], 1, "var", varset([
   }
 ]), ["Danger follows energy, and energy follows frequency upward.", "Gamma end: dangerous. Radio end: comparatively safe."]);
 
-E("s8-u3-atmosphere", 3, ["SC8.8.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught shielding fact recognized: the atmosphere absorbs much of the dangerous higher-energy radiation. Recognition test.
+// LEVELBASIS: s8-u3-atmosphere=recognize the taught atmosphere shielding account (SC8.8.4)
+E("s8-u3-atmosphere", 3, ["SC8.8.4"], 2, "var", varset([
   function () {
     return mcq("Astronauts outside Earth's atmosphere face a harsher radiation environment than people on the surface, even at the same distance from the Sun. Which explanation is correct?",
       "Earth's atmosphere blocks or absorbs much of the dangerous higher-energy radiation from space, and that protection is missing outside it",
@@ -3975,7 +4063,9 @@ E("s8-u3-materials-constraint", 3, ["SC8.8.5"], 1, "var", varset([
   }
 ]), ["The idea was old. What was missing until the material arrived?", "No suitable material, no technology: that is the constraint."]);
 
-E("s8-u3-cr-fibre", 3, ["SC8.8.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer retells the taught Fibre Optics story as the trial and error chain the stem names (two steps, the problem each exposed, the material property that finished it). Recognition test.
+// LEVELBASIS: s8-u3-cr-fibre=retell the taught fibre optics development story (SC8.8.5)
+E("s8-u3-cr-fibre", 3, ["SC8.8.5"], 2, "var", varset([
   function () {
     return textq("Using the Fibre Optics story, explain how an optical technology develops through systematic trial and error. Your answer should trace at least two steps in the chain from early light signalling to the fibre optic cable, name the problem each step exposed, and identify the material property that finally made fibre optics practical. (4 marks)",
       ["a chain of attempts, each answering a problem the last one exposed", "problems such as weather, interference and line of sight for open-air light signals", "very pure glass drawn hair-thin, guiding light by repeated reflection inside the core", "development as systematic and collaborative rather than a single leap"],
@@ -4096,7 +4186,9 @@ E("s8-u3-definitions", 3, ["SC8.9.2"], 1, "gen", function () {
     {});
 }, ["Every angle in reflection hangs off the normal.", "Incident arrives; reflected leaves; normal stands at 90 degrees."]);
 
-E("s8-u3-definitions-figure", 3, ["SC8.9.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. The four labelled parts of a reflection diagram are identified from their taught definitions; no procedure is applied to anything. Level 1 boundary.
+// LEVELBASIS: s8-u3-definitions-figure=identify the parts of a reflection diagram (SC8.9.2)
+E("s8-u3-definitions-figure", 3, ["SC8.9.2"], 1, "var", varset([
   function () {
     var q = mcq("The diagram shows a reflection with parts labelled A, B, C and D. Which labelling is correct?",
       "A is the incident ray, B is the reflected ray, C is the normal, and D is the mirror",
@@ -4311,7 +4403,9 @@ E("s8-u3-evidence", 3, ["SC8.9.7"], 2, "var", varset([
   }
 ]), ["Compare the whole claim, mechanism included, with what the data show.", "Right direction, wrong reason still counts as refuted."]);
 
-E("s8-u3-cr-conclusion", 3, ["SC8.9.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Part (a) states the conclusion the three reliable values state directly, and part (b) checks the glycerol value against the unit's one bending rule (a refraction angle into a denser liquid cannot exceed the incidence angle); the stem isolates the value to evaluate. Level 2 boundary.
+// LEVELBASIS: s8-u3-cr-conclusion=conclude from refraction data and check one value against the bending rule (SC8.9.7)
+E("s8-u3-cr-conclusion", 3, ["SC8.9.7"], 2, "var", varset([
   function () {
     return textq("A class tests whether the angle of refraction depends on the liquid, shining a ray at 40 degrees incidence from air into three liquids. Their measured angles of refraction are: water 29 degrees, vegetable oil 26 degrees, 30 percent sugar solution 27 degrees. One group also recorded glycerol at 41 degrees. (a) State a conclusion the class data supports about liquids and refraction. (b) Evaluate the glycerol result. (3 marks)",
       ["the denser liquids bend the ray more toward the normal, giving smaller refraction angles", "oil and sugar solution bend more than water in this data", "the glycerol value breaks the pattern and exceeds the incidence angle, so it should be remeasured"],
@@ -4361,7 +4455,9 @@ E("s8-u3-estimate-bend", 3, ["SC8.9.9"], 2, "gen", function () {
   return q;
 }, ["Direction first: toward the normal entering denser, away leaving it.", "The dashed line is the no-bend path; the real ray sits on the normal side of it, or the far side."]);
 
-E("s8-u3-estimate-compare", 3, ["SC8.9.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The core lab's taught bending pattern is applied (toward the normal entering water, and more bending at the larger incidence angle). Level 2 boundary.
+// LEVELBASIS: s8-u3-estimate-compare=apply the taught bending pattern to two rays (SC8.9.9)
+E("s8-u3-estimate-compare", 3, ["SC8.9.9"], 2, "var", varset([
   function () {
     return mcq("Two rays strike a water surface from the air, one at 20 degrees incidence and one at 55 degrees. A student estimates both refraction angles. Which estimate pattern is sound?",
       "Both refraction angles are smaller than their incidence angles, and the 55 degree ray bends by more degrees than the 20 degree ray",
@@ -4410,7 +4506,9 @@ E("s8-u3-method-steps", 3, ["SC8.9.10"], 1, "var", varset([
 
 /* ---------- SC8.9.11 Designing an experiment and identifying variables ---------- */
 
-E("s8-u3-variables", 3, ["SC8.9.11"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught variable role frame is applied to a described experiment; the roles are identified, not designed. Recognition test.
+// LEVELBASIS: s8-u3-variables=identify variable roles in a described experiment (SC8.9.11)
+E("s8-u3-variables", 3, ["SC8.9.11"], 2, "var", varset([
   function () {
     return mcq("A group designs an experiment to test whether the type of liquid affects how much a ray bends. They shine a ray from air into water, vegetable oil and sugar solution at the same 40 degree angle, and measure each angle of refraction. Which identification of the variables is correct?",
       "Changed variable: the liquid. Measured variable: the angle of refraction. Kept the same: the angle of incidence, the ray source and the container",
@@ -4422,7 +4520,9 @@ E("s8-u3-variables", 3, ["SC8.9.11"], 3, "var", varset([
   }
 ]), ["What they set, what they read, what they froze: assign each before judging.", "The liquid is set by hand; the angle is read off. That settles the roles."]);
 
-E("s8-u3-cr-design-refraction", 3, ["SC8.9.11"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem lists every element of the taught design frame (question, method, changed and measured variables, controls, decision rule); the design is assembled from named parts. Design test.
+// LEVELBASIS: s8-u3-cr-design-refraction=design a refraction comparison in the taught frame (SC8.9.11)
+E("s8-u3-cr-design-refraction", 3, ["SC8.9.11"], 2, "var", varset([
   function () {
     return textq("Design an experiment to determine whether a ray bends more when it enters vegetable oil or a 30 percent sugar solution from air. Your design must state the question being tested, the method (including how the ray's path will be recorded), the variable you will change, the variable you will measure, at least two variables you will keep the same, and how you will decide which liquid bends the ray more. (4 marks)",
       ["a clear testable question comparing the two liquids", "a ray-tracing method with dots, outline and ruler, and the normal drawn", "the liquid changed, the angle of refraction measured", "incidence angle and apparatus kept the same, with the decision rule stated"],
@@ -4484,7 +4584,9 @@ E("s8-u3-bend-straight", 3, ["SC8.9.13"], 2, "var", varset([
   }
 ]), ["Zero angle of incidence is the exception case. What survives: speed change or direction change?", "Straight on means slow down, no veer."]);
 
-E("s8-u3-bend-two-boundary", 3, ["SC8.9.13"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The solution names it the classic block result from the core lab family: the bending rule applied at both faces is a taught composite, not a path the student must assemble. Level 2 boundary.
+// LEVELBASIS: s8-u3-bend-two-boundary=apply the taught two boundary bending result (SC8.9.13)
+E("s8-u3-bend-two-boundary", 3, ["SC8.9.13"], 2, "var", varset([
   function () {
     return mcq("A ray passes from air into a glass block, travels through it, and exits the parallel opposite face back into air. Which description of the ray's full path is correct?",
       "It bends toward the normal entering the glass, travels straight through, then bends away from the normal leaving, emerging parallel to its original direction but shifted sideways",
@@ -4518,7 +4620,9 @@ E("s8-u3-cr-predict", 3, ["SC8.9.14"], 2, "var", varset([
   }
 ]), ["Compare at equal incidence: smaller refraction angle means more bending means denser.", "Then run the same rule at a shallower incidence."]);
 
-E("s8-u3-cr-identify-medium", 3, ["SC8.9.14"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The fragment's bending is matched to the known samples at equal incidence, the application the stem quotes the guide as naming, and the fairness point is the taught controlled variable requirement. Recognition test.
+// LEVELBASIS: s8-u3-cr-identify-medium=identify a medium by matching its bending (SC8.9.14)
+E("s8-u3-cr-identify-medium", 3, ["SC8.9.14"], 2, "var", varset([
   function () {
     return textq("A forensic technician notes that the guide for this strand says the degree of refraction can help identify an unknown material. A ray entering a clear fragment from air at 60 degrees incidence refracts at 35 degrees; the same test on known glass gives 35 degrees, and on a known clear plastic gives 39 degrees. State the technician's conclusion, explain the reasoning from the bending rule, and name one thing the technician must hold the same across the tests for the conclusion to be fair. (3 marks)",
       ["the fragment matches glass, not the plastic, on this test", "equal incidence with equal refraction angle means equal bending, the denser-match signature", "the angle of incidence (and the ray setup) held the same"],
@@ -4768,7 +4872,9 @@ E("s8-u3-mirror-uses", 3, ["SC8.7.3"], 2, "var", varset([
   }
 ]), ["Plane mirror images: same size, same distance behind, upright, and left-right reversed.", "Apply one characteristic at a time to the scene described."]);
 
-E("s8-u3-reflection-design", 3, ["SC8.7.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The law of reflection (equal angles on the other side of the normal) is recognized at work in described mirror devices. Recognition test.
+// LEVELBASIS: s8-u3-reflection-design=recognize the law of reflection in mirror devices (SC8.7.3)
+E("s8-u3-reflection-design", 3, ["SC8.7.3"], 2, "var", varset([
   function () {
     return mcq("A periscope's two plane mirrors are each tilted at 45 degrees to the tube. Why does that particular angle make the periscope work?",
       "At 45 degrees, each mirror turns the light by exactly 90 degrees, sending it straight down or along the tube",
@@ -4816,7 +4922,9 @@ E("s8-u3-reflection-design", 3, ["SC8.7.3"], 3, "var", varset([
   }
 ]), ["Justify the arrangement with the law: equal angles at each mirror, and the path that creates.", "Ask where the equal-angle path leads from the object to the eye."]);
 
-E("s8-u3-diffuse-claim", 3, ["SC8.7.3"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The evaluation picked is the taught diffuse reflection account; the claim is answered by recognizing that account, not by explaining an error in the student's own words. Recognition test.
+// LEVELBASIS: s8-u3-diffuse-claim=recognize the taught diffuse reflection account (SC8.7.3)
+E("s8-u3-diffuse-claim", 3, ["SC8.7.3"], 2, "var", varset([
   function () {
     return mcq("A driver claims a rough asphalt road cannot reflect a headlight beam at all, because the road is not shiny. Why can the driver still see the road surface ahead at night?",
       "The rough surface reflects diffusely, scattering some headlight rays in many directions, including back toward the driver's eyes",
@@ -5010,7 +5118,9 @@ E("s8-u3-apparent-depth", 3, ["SC8.7.4"], 2, "var", varset([
   }
 ]), ["Objects under water viewed from the air always appear shallower than they are.", "Leaving water, light bends away from the normal; the eye traces it back in straight lines."]);
 
-E("s8-u3-refraction-novel", 3, ["SC8.7.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Despite the entry name, the variants are taught refraction accounts (the magnifier, starlight at the horizon, the mirage) recognized among one-word corruptions of them. Recognition test.
+// LEVELBASIS: s8-u3-refraction-novel=recognize taught refraction explanations (SC8.7.4)
+E("s8-u3-refraction-novel", 3, ["SC8.7.4"], 2, "var", varset([
   function () {
     return mcq("A beam of white light enters a glass prism and spreads into a spectrum on a screen, with the violet end bent through the largest angle. Which explanation is correct?",
       "Each colour refracts by a slightly different amount in the glass, and violet bends the most of all the colours in the beam",
@@ -5058,7 +5168,9 @@ E("s8-u3-refraction-novel", 3, ["SC8.7.4"], 3, "var", varset([
   }
 ]), ["Carry the boundary rule into the new setting: which medium change, and which way does the light bend?", "The eye always traces arriving light back in straight lines."]);
 
-E("s8-u3-refraction-claim", 3, ["SC8.7.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The evaluations picked are the taught apparent depth and dispersion accounts; the claims are answered by recognizing those accounts. Recognition test.
+// LEVELBASIS: s8-u3-refraction-claim=recognize the taught refraction accounts (SC8.7.4)
+E("s8-u3-refraction-claim", 3, ["SC8.7.4"], 2, "var", varset([
   function () {
     return mcq("A student claims a straw in a glass of water looks bent because the pressure of the water bends the straw itself while it stands there. Which evaluation of the claim is correct?",
       "The claim is wrong: the straw stays straight, and light from its underwater part refracts at the surface, shifting its apparent place",
@@ -5449,7 +5561,9 @@ E("s8-u4-needs-apply", 4, ["SC8.10.5"], 2, "var", varset([
     "A single cell needs oxygen, nutrients and waste removal just as the whole organism does. Cut off the oxygen and the cell cannot carry on its life processes.", {}); }
 ]), ["Apply the shared-necessities idea to one cell.", "What does every cell need?"]);
 
-E("s8-u4-needs-system", 4, ["SC8.10.5", "SC8.10.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught digestive and circulatory pairing recognized: digestion absorbs the nutrients and the blood carries them to the cell. Recognition test.
+// LEVELBASIS: s8-u4-needs-system=recognize the taught nutrient delivery system pairing (SC8.10.5, SC8.10.7)
+E("s8-u4-needs-system", 4, ["SC8.10.5", "SC8.10.7"], 2, "var", varset([
   function () { return mcq("A cell deep in your leg muscle needs nutrients that entered your body through a meal. Which pairing of systems gets the nutrients from the meal to that cell?",
     "The digestive system breaks down the food and absorbs the nutrients, and the circulatory system carries them in the blood to the cell",
     ["The respiratory system absorbs the nutrients from the meal and the nervous system carries them in signals to the cell", "The excretory system absorbs the nutrients from the meal and the muscular system squeezes them through the body to the cell", "The digestive system carries the absorbed nutrients itself, through its own tubes, directly to every cell in the leg"],
@@ -5476,14 +5590,18 @@ E("s8-u4-factor-effect", 4, ["SC8.10.6"], 2, "var", varset([
     "Fatty deposits narrow the vessels, raising the heart's workload and reducing the circulatory system's efficiency over time.", {}); }
 ]), ["Name the system the factor acts on.", "Then say how its efficiency changes."]);
 
-E("s8-u4-sedentary", 4, ["SC8.10.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught activity and efficiency account recognized among absolutist distractors. Recognition test.
+// LEVELBASIS: s8-u4-sedentary=recognize the taught activity and system efficiency account (SC8.10.6)
+E("s8-u4-sedentary", 4, ["SC8.10.6"], 2, "var", varset([
   function () { return mcq("Two students have similar diets. One is active daily; the other is sedentary. After a year, the sedentary student tires much faster climbing stairs. The best explanation is that",
     "without regular activity, the heart and breathing muscles stay less efficient, so oxygen reaches the muscles more slowly during effort",
     ["the sedentary student's lungs have stopped exchanging gases with the air even while the student is at rest", "Being active permanently enlarges the heart of the active student, and only of that student, over the year", "the sedentary student's blood has lost its ability to carry oxygen from the lungs to the muscles at all"],
     "Exercise keeps the circulatory and respiratory systems efficient. Without it, the heart pumps less effectively and breathing capacity is lower, so during effort the muscles get oxygen more slowly and tire sooner.", {}); }
 ]), ["Compare the two systems' efficiency.", "Oxygen delivery during effort is the key."]);
 
-E("s8-u4-cr-factors", 4, ["SC8.10.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two factors from the guide's own list are produced with their taught system effects, in the pattern the stem names. Recognition test.
+// LEVELBASIS: s8-u4-cr-factors=produce taught lifestyle factor effects on body systems (SC8.10.6)
+E("s8-u4-cr-factors", 4, ["SC8.10.6"], 2, "var", varset([
   function () { return textq("Choose two lifestyle factors from the guide's list (diet, nutrition, exercise, stress, smoking, alcohol, sedentary lifestyle). For each, explain its effect on the function or efficiency of a named body system. (3 marks)",
     ["Regular exercise strengthens the heart so the circulatory system delivers oxygen more efficiently, while smoking damages the lungs and airways so the respiratory system exchanges gases less efficiently (any two guide factors with a named system and a correct efficiency effect are acceptable)."],
     "<b>Model answer:</b> Exercise: regular exercise strengthens the heart muscle, so the circulatory system pumps blood and delivers oxygen to cells more efficiently. Smoking: smoke damages the lungs and airways, so the respiratory system exchanges oxygen and carbon dioxide less efficiently, and the blood carries less oxygen to the body.<br><br><b>Marking points:</b> 1 mark for each factor correctly tied to a named system with a correct effect on its function or efficiency (2 marks), and 1 mark for one effect explained as a change in efficiency (more or less effective delivery, exchange or removal).", {}); }
@@ -5516,14 +5634,18 @@ E("s8-u4-pair-nerv-musc", 4, ["SC8.10.7"], 2, "var", varset([
     "The nervous system coordinates the response: muscles in the vessel walls relax under its signals, blood flow near the skin rises, and heat escapes. The nervous, muscular and circulatory systems are interacting.", {}); }
 ]), ["One system senses and signals; another acts.", "Shivering is muscle work ordered by nerves."]);
 
-E("s8-u4-interdependence-why", 4, ["SC8.10.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught interdependence account recognized: neither system can meet the sprint's need alone. Recognition test.
+// LEVELBASIS: s8-u4-interdependence-why=recognize the taught system interdependence account (SC8.10.7)
+E("s8-u4-interdependence-why", 4, ["SC8.10.7"], 2, "var", varset([
   function () { return mcq("During a sprint, a runner's breathing rate and heart rate both rise sharply. Why must both rise together?",
     "Working muscles need much more oxygen and produce more carbon dioxide; the lungs must exchange gases faster while the heart transports them faster, so neither system can meet the need alone",
     ["The heart rate rises first at the start of the sprint, and the pressure it builds up in the chest forces the lungs to follow along behind it at the same rate", "Breathing rate rises during a sprint mainly in order to cool the runner's blood down, and the heart rate rises only to move that cooled blood around the body to the skin", "Both rates are controlled by the runner's body to rise by exactly the same fixed amount, beat for beat, in every situation that a runner meets on the track"],
     "The systems are interdependent: the respiratory system can only load oxygen as fast as the blood carries it away, and the heart can only deliver what the lungs load. Sprinting raises the cells' demand, so both must increase together.", {}); }
 ]), ["Neither system can do the whole job alone.", "Demand at the cells drives both."]);
 
-E("s8-u4-cr-interdependence", 4, ["SC8.10.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer is the taught interdependence account produced for a chosen pair, following the guide's example pattern. Recognition test.
+// LEVELBASIS: s8-u4-cr-interdependence=produce the taught system interdependence account (SC8.10.7)
+E("s8-u4-cr-interdependence", 4, ["SC8.10.7"], 2, "var", varset([
   function () { return textq("Choose one pair of body systems from this unit (circulatory and respiratory, digestive and circulatory, or nervous and muscular). Explain how the two systems depend on each other, using a specific example from the body. (3 marks)",
     ["The circulatory and respiratory systems depend on each other: the lungs exchange gases with the blood, taking in oxygen and removing carbon dioxide, and the heart and vessels transport those gases between the lungs and the cells, so neither system can supply the cells on its own (the digestive/circulatory or nervous/muscular pair explained with its guide example is equally acceptable)."],
     "<b>Model answer:</b> The respiratory system brings air into the lungs, where oxygen passes into the blood and carbon dioxide passes out. On its own, that oxygen would stay in the lungs. The circulatory system completes the job: the heart pumps the oxygen-rich blood to every cell and returns carbon dioxide to the lungs to be breathed out. Each system depends on the other; if breathing stopped, the blood would have no oxygen to carry, and if the heart stopped, the oxygen in the lungs would never reach the cells.<br><br><b>Marking points:</b> 1 mark for naming a valid pair from the unit; 1 mark for explaining what each system contributes; 1 mark for a specific body example showing the dependence.", {}); }
@@ -5544,7 +5666,9 @@ E("s8-u4-early-modern", 4, ["SC8.11.1"], 2, "var", varset([
     "Early explanations were guesses about the world without ways to observe the very small. The cell theory came from systematic observation once microscopes let scientists see that every living thing is made of cells.", {}); }
 ]), ["What tool changed what could be observed?", "The microscope is the turning point."]);
 
-E("s8-u4-dynamic", 4, ["SC8.11.1", "SC8.11.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught dynamic science account recognized: better tools gave clearer observations and the disagreement settled. Recognition test.
+// LEVELBASIS: s8-u4-dynamic=recognize the taught dynamic nature of science account (SC8.11.1, SC8.11.2)
+E("s8-u4-dynamic", 4, ["SC8.11.1", "SC8.11.2"], 2, "var", varset([
   function () { return mcq("Early scientists could not agree on whether tiny organisms seen through early microscopes were really alive. The disagreement was settled mainly because",
     "improved microscopes gave clearer observations, showing the organisms were made of cells with the characteristics of life",
     ["the scientists of the time settled the disagreement by voting on the question at a meeting", "the tiny organisms themselves grew larger over time until everyone could agree that they were alive", "the early scientists simply stopped studying the question and moved on to other problems instead"],
@@ -5650,7 +5774,9 @@ E("s8-u4-tech-match", 4, ["SC8.11.4"], 1, "var", varset([
     "Cochlear implants pick up sound and turn it into electrical impulses for the auditory nerve, assisting a damaged inner ear.", {}); }
 ]), ["Match the device to the organ it assists.", "Pacemaker: heart rhythm. Cochlear: hearing."]);
 
-E("s8-u4-cr-artificial", 4, ["SC8.11.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer is the taught organ and technology account produced in the stem's named pattern (the organ's job, what goes wrong, how the technology does the job). Recognition test.
+// LEVELBASIS: s8-u4-cr-artificial=produce the taught organ assisting technology account (SC8.11.4)
+E("s8-u4-cr-artificial", 4, ["SC8.11.4"], 2, "var", varset([
   function () { return textq("Choose one technology that assists or replaces an unhealthy organ or system (for example a dialysis machine, an insulin pump, an artificial heart valve or a pacemaker). Explain the science of the organ it assists: what the organ does, what goes wrong, and how the technology applies scientific knowledge to do or support that job. (4 marks)",
     ["A dialysis machine assists the kidneys: the kidneys filter wastes such as urea from the blood and balance its water and salts; when kidneys fail, wastes build up and poison the body; dialysis applies knowledge of filtration, passing the blood across a membrane that removes wastes and restores balance, several times a week (any guide technology explained at this depth is acceptable)."],
     "<b>Model answer:</b> The kidneys clean the blood: their nephrons remove wastes such as urea, keep the right balance of water and salts, and help hold blood pH steady. When both kidneys fail, wastes accumulate and the person becomes seriously ill. A dialysis machine applies what science knows about filtration: blood is passed across a membrane beside a special fluid, wastes diffuse out of the blood into the fluid, and the cleaned blood returns to the body. It does the kidney's filtering job from outside the body, usually for several hours at a time, several times a week.<br><br><b>Marking points:</b> 1 mark for naming the technology and the organ; 1 mark for what the healthy organ does; 1 mark for what goes wrong when it fails; 1 mark for how the technology applies scientific knowledge to do or support the job.", {}); }
@@ -5663,7 +5789,9 @@ E("s8-u4-knowledge-tech", 4, ["SC8.11.5"], 2, "var", varset([
     "Knowledge came first: once scientists understood the heart's electrical control, engineers could build a device that supplies the signal. In the other options the direction of the claim is reversed or wrong.", {}); }
 ]), ["Which came first, knowledge or device?", "Understanding signals, then the pacemaker."]);
 
-E("s8-u4-knowledge-tech2", 4, ["SC8.11.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught knowledge to technology chain recognized among options that fail on their face. Recognition test.
+// LEVELBASIS: s8-u4-knowledge-tech2=recognize the taught knowledge to technology account (SC8.11.5)
+E("s8-u4-knowledge-tech2", 4, ["SC8.11.5"], 2, "var", varset([
   function () { return mcq("Artificial heart valves are made of materials the body tolerates and shaped to open and close with blood flow. Which chain best explains how this technology came to exist?",
     "Knowledge of how heart valves work and of suitable materials was applied to design a replacement part",
     ["The working valves were discovered growing naturally inside the body and were copied exactly as found", "Surgeons needed the replacement part, so the part simply appeared for them without any research behind it", "Knowledge of red blood cells alone, and nothing else, was enough for engineers to produce the valve"],
@@ -5694,6 +5822,8 @@ E("s8-u4-decision-sr", 4, ["SC8.11.7"], 2, "var", varset([
     "Medical waste disposal affects the environment. Travel time, jobs and visiting are social considerations. An informed decision weighs both kinds.", {}); }
 ]), ["Environmental means effects on the surroundings.", "Waste, water, energy: environmental."]);
 
+// Level 3 audit Nov 30, 2026: Held at Level 3. Either funding choice earns full marks when defended with a genuine social advantage, a social disadvantage and an environmental consideration, and none of those considerations is taught content to recall: the student weighs access against throughput for this allocation and commits. The verdict is the student's own. Judgement test.
+// LEVELBASIS: s8-u4-cr-decision=weigh a funding choice on social and environmental considerations into a defended decision (SC8.11.7)
 E("s8-u4-cr-decision", 4, ["SC8.11.7"], 3, "var", varset([
   function () { return textq("A health authority can fund either more dialysis machines in one city hospital or a smaller dialysis unit in a rural community whose patients now travel three hours each way. Make an informed decision: state your choice, give one social advantage and one social disadvantage of it, and one environmental consideration. (3 marks)",
     ["Fund the rural unit: socially, patients keep their treatment near home and family, though the smaller unit serves fewer patients per machine than the city site; environmentally, far less travel fuel is burned, though the new unit adds medical waste to dispose of locally (either choice, defended with a genuine social advantage, disadvantage and environmental consideration, is acceptable)."],
@@ -5707,6 +5837,8 @@ E("s8-u4-propose-sr", 4, ["SC8.11.8"], 2, "var", varset([
     "A sound proposal acts on the health evidence (human needs) in a proportionate way and explains itself. Blanket bans on everything and doing nothing both fail the test.", {}); }
 ]), ["Proportionate, evidence-based, explained.", "Human needs include students' health."]);
 
+// Level 3 audit Nov 30, 2026: Held at Level 3. The action proposed and the objection answered are the student's own: the rubric credits any workable action that protects the stated human need and fairly answers an objection, and no canonical action is keyed. The nearer of this bank's two Holds, recorded as such. Judgement test.
+// LEVELBASIS: s8-u4-cr-propose=propose and defend a course of action on a body systems issue (SC8.11.8)
 E("s8-u4-cr-propose", 4, ["SC8.11.8"], 3, "var", varset([
   function () { return textq("Adults smoking in cars with children present is a social issue connected to the respiratory system. Propose a course of action on this issue. Your proposal must state the action, the human need it protects, and one objection people might raise with your answer to it. (3 marks)",
     ["Propose that smoking in a vehicle with children be prohibited and enforced with fines: it protects children's developing lungs from second-hand smoke, which damages airways and worsens asthma; the objection that it interferes with adults' freedom in their own car is answered by the child's inability to choose or leave (any workable action with a stated human need and a fairly answered objection is acceptable)."],
@@ -5720,7 +5852,9 @@ E("s8-u4-personal-decision", 4, ["SC8.11.10"], 2, "var", varset([
     "An informed decision weighs the science: steroids affect several systems (circulatory, excretory organs such as the liver, and hormonal control), so the personal advantage is outweighed by real disadvantages.", {}); }
 ]), ["Weigh advantage against system damage.", "Short term gain, long term cost."]);
 
-E("s8-u4-cr-decision-personal", 4, ["SC8.11.10"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Either decision is acceptable, but the stem hands over the advantage side in the marketing claim itself, and the deciding content (the body-systems science) is the unit's taught interdependence account produced on cue. Recognition test.
+// LEVELBASIS: s8-u4-cr-decision-personal=decide on a device using the taught interdependence account (SC8.11.10)
+E("s8-u4-cr-decision-personal", 4, ["SC8.11.10"], 2, "var", varset([
   function () { return textq("Make an informed decision about this application of science and technology: a fitness company markets a machine that promises strong muscles with no exercise, using electrical stimulation while the user sits. State your decision about using it, one personal advantage claimed or real, one personal or social disadvantage, and the body-systems science behind your decision. (3 marks)",
     ["I would not rely on the machine: its claimed advantage is convenience, but electrical stimulation does not train the heart and lungs the way real activity does, and unused fitness still declines; socially, marketing such devices can mislead people away from effective exercise, and the muscular system works with the circulatory and respiratory systems, which the machine leaves untrained (either decision defended with a real advantage, a real disadvantage and correct systems science is acceptable)."],
     "<b>Model answer:</b> I would not use the machine as a substitute for exercise. Its real advantage is convenience, and stimulation can contract muscles. But fitness is not one system: real exercise trains the muscular system together with the circulatory and respiratory systems, strengthening the heart and improving gas exchange. A seated device leaves those systems untrained, so overall health gains are small, and socially such marketing can mislead people into skipping activity that works.<br><br><b>Marking points:</b> 1 mark for a clear decision; 1 mark for a genuine personal advantage and a personal or social disadvantage; 1 mark for correct body-systems science supporting the decision.", {}); }
@@ -5820,7 +5954,9 @@ E("s8-u4-model-accuracy", 4, ["SC8.12.4"], 2, "var", varset([
     "Cells are three-dimensional, which is why the guide uses 3-D models, and animal cells have no chloroplasts. A cell wall would also be wrong for an animal cell.", {}); }
 ]), ["Cells are not flat.", "Animal cells lack chloroplasts and walls."]);
 
-E("s8-u4-eval-process", 4, ["SC8.12.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught evaluation principle recognized: criteria agreed in advance, with evidence noted against each point. Recognition test.
+// LEVELBASIS: s8-u4-eval-process=recognize the taught process evaluation principle (SC8.12.5)
+E("s8-u4-eval-process", 4, ["SC8.12.5"], 2, "var", varset([
   function () { return mcq("A class builds cell models, then evaluates each group's process. Which evaluation is the fairest and most useful?",
     "Judge against a checklist the class agreed on before building (accuracy of parts, teamwork, use of time), with evidence noted for each point",
     ["Give the highest mark in the class to whichever model looks the best finished, regardless of the process its group used", "Let each group in the class mark its own work by itself, with no criteria given to anyone beforehand", "Rank all of the groups in the class from first place to last place, with no explanation given for the order"],
@@ -5849,7 +5985,9 @@ E("s8-u4-protocol", 4, ["SC8.12.6"], 1, "var", varset([
     "Single counts vary with small timing and counting errors. Repeating and averaging reduces the effect of any one faulty count, giving a more trustworthy resting rate.", {}); }
 ]), ["One count can be off.", "Repeats plus an average: reliability."]);
 
-E("s8-u4-cr-design-rates", 4, ["SC8.12.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem lists every element of the taught design frame (question, changed variable, two controls, how both rates are measured, a reliability step); the design is assembled from named parts. Design test.
+// LEVELBASIS: s8-u4-cr-design-rates=design a rates experiment in the taught frame (SC8.12.6)
+E("s8-u4-cr-design-rates", 4, ["SC8.12.6"], 2, "var", varset([
   function () { return textq("Design an experiment to compare heart rate and breathing rate at rest and after two levels of activity. State the question, the variable you will change, two variables you will control, how you will measure both rates, and how you will make the results reliable. (4 marks)",
     ["Question: how do heart rate and breathing rate change with activity level? Change the activity (rest, walking for one minute, step-ups for one minute). Control the person tested and the time between stopping and measuring. Measure heart rate by counting the wrist pulse for 15 seconds times 4, and breathing rate by counting breaths for 15 seconds times 4. Repeat each measurement and average, or repeat the whole experiment, to make results reliable."],
     "<b>Model answer:</b> Question: how do heart rate and breathing rate change as activity level rises? Manipulated variable: the activity level (sitting at rest, walking for 1 minute, running step-ups for 1 minute). Controlled variables: the same person throughout, the same activity time of 1 minute each, and the same delay before measuring. Measurements: heart rate from the wrist pulse counted for 15 seconds and multiplied by 4; breathing rate from breaths counted for 15 seconds and multiplied by 4. Reliability: take each resting measurement three times and average, and repeat the full set on another day to compare.<br><br><b>Marking points:</b> 1 mark for a clear question and the manipulated variable; 1 mark for two sensible controlled variables; 1 mark for a workable measurement method for both rates; 1 mark for a reliability step (repeats or averaging).", {}); }
@@ -5890,7 +6028,9 @@ E("s8-u4-control", 4, ["SC8.12.9"], 2, "var", varset([
     "Controlling the major variables includes using the same measurement method for every trial and every person. Different pulse points and techniques introduce differences that are not caused by the activity.", {}); }
 ]), ["Fair tests keep methods identical.", "Same method for everyone."]);
 
-E("s8-u4-control-error", 4, ["SC8.12.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The flaw to spot is the unit's canonical confound (a different person at each activity level), taught with this very lab family; delivered as options, the key is that taught validity point recognized. Recognition test.
+// LEVELBASIS: s8-u4-control-error=recognize the taught confounding variable flaw (SC8.12.9)
+E("s8-u4-control-error", 4, ["SC8.12.9"], 2, "var", varset([
   function () { return mcq("A group tests activity levels this way: Person A rests, Person B walks, Person C runs, and they compare the three heart rates to decide the effect of activity. Why can they not conclude anything about activity from these results?",
     "Different people have different resting rates, so the person is an uncontrolled variable tangled up with the activity level",
     ["Using only three people in total is far too few for any experiment of this kind to mean anything", "A person's heart rate cannot be measured at all in the minutes after they finish running", "The three activities should simply have been done by the group in the opposite order to theirs"],
@@ -5913,7 +6053,9 @@ E("s8-u4-rates-figure", 4, ["SC8.12.10"], 1, "var", varset([
     q.figure = s8BarSVG(["Mouse", "Hamster", "Cat", "Dog", "Whale"], [450, 300, 120, 70, 8], "Resting heart rate (beats per minute)"); return q; }
 ]), ["Find the shortest bar.", "Read the value above it."]);
 
-E("s8-u4-recovery-figure", 4, ["SC8.12.10", "SC8.12.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. The plotted points are read and the first one below 90 beats per minute is picked: one read-off from the figure, with no procedure applied. Level 1 boundary.
+// LEVELBASIS: s8-u4-recovery-figure=read a recovery value from a graph (SC8.12.10, SC8.12.6)
+E("s8-u4-recovery-figure", 4, ["SC8.12.10", "SC8.12.6"], 1, "var", varset([
   function () { var q = mcq("The graph shows a student's heart rate during recovery after intense exercise. Her resting rate is about 72 beats per minute. After how many minutes does her heart rate first fall below 90 beats per minute?",
     "4 minutes", ["2 minutes", "3 minutes", "5 minutes"],
     "Reading the plotted points: 138, 120, 106 and 94 beats per minute at minutes 0 to 3 are all above 90; at minute 4 the rate is 84, the first reading below 90, as it settles back toward the resting rate of about 72.", {});
@@ -5927,7 +6069,9 @@ E("s8-u4-variation-explain", 4, ["SC8.12.11"], 2, "var", varset([
     "Resting measurements vary with recent activity, stress, counting errors and time of day. A rate taken right after rushing upstairs is not a true resting rate, which is exactly why repeats and settling time matter.", {}); }
 ]), ["What differed between the two days?", "True rest must be settled."]);
 
-E("s8-u4-animal-pattern", 4, ["SC8.12.11", "SC8.10.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The size pattern is read off the bars and matched to the taught explanation (smaller animals circulate faster for their size). Level 2 boundary.
+// LEVELBASIS: s8-u4-animal-pattern=explain the taught animal heart rate pattern from a graph (SC8.12.11, SC8.10.6)
+E("s8-u4-animal-pattern", 4, ["SC8.12.11", "SC8.10.6"], 2, "var", varset([
   function () { var q = mcq("The bar graph shows resting heart rates for five animals. Which statement best explains the pattern?",
     "Smaller animals have much higher resting heart rates; their bodies must circulate blood and deliver oxygen at a faster rate for their size",
     ["Larger animals have higher resting heart rates than smaller animals do, because their much bigger bodies hold a great deal more blood", "The resting heart rate of an animal is completely unrelated to the size of the animal's body or to the kind of life it lives", "The whale's resting rate is the lowest of the five animals only because the whale lives its whole life in cold ocean water"],
@@ -6091,7 +6235,9 @@ E("s8-u4-cr-needs-investigation", 4, ["SC8.10.5"], 2, "var", varset([
    3 (4 marks, Level 2). SME-flagged for the
    specialist pass. */
 
-E("s8-u4-cr-cell-compare", 4, ["SC8.10.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two taught structural differences and their jobs are named in two cued parts; the evaluate-the-claim framing adds nothing beyond the taught plant and animal cell comparison. Recognition test.
+// LEVELBASIS: s8-u4-cr-cell-compare=produce the taught plant and animal cell comparison (SC8.10.2)
+E("s8-u4-cr-cell-compare", 4, ["SC8.10.2"], 2, "var", varset([
   function () {
     return textq("A student claims that a leaf cell and a cheek cell are 'the same because both are cells.' Evaluate the claim. (a) Name two structural differences between a leaf cell and a cheek cell. (1 mark) (b) For each difference, explain the job it does for the organism. (1 mark) (2 marks)",
       ["a leaf cell has a cell wall and chloroplasts, which a cheek cell lacks (a large central vacuole in the leaf cell is also correct)", "the wall supports and protects the plant cell and holds its shape, and the chloroplasts carry out photosynthesis to make food for the plant"],
@@ -6109,7 +6255,9 @@ E("s8-u4-cr-cell-compare", 4, ["SC8.10.2"], 3, "var", varset([
   }
 ]), ["Use the guide's organelle set: the wall, chloroplasts and vacuole size are where plant and animal cells differ.", "A difference earns the second mark only when you say what job it does for the organism."]);
 
-E("s8-u4-cr-levels-apply", 4, ["SC8.10.4", "SC8.10.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Five structures are arranged into the taught levels sequence and a cell's need is explained through the taught cooperation account; both parts are cued. Recognition test.
+// LEVELBASIS: s8-u4-cr-levels-apply=apply the taught levels of organization account (SC8.10.4, SC8.10.5)
+E("s8-u4-cr-levels-apply", 4, ["SC8.10.4", "SC8.10.5"], 2, "var", varset([
   function () {
     return textq("Five structures of a human are listed out of order: heart, cardiac tissue, circulatory system, a human, heart muscle cell. (a) Arrange the five structures in order from the cell level to the whole organism, naming the level each structure belongs to. (2 marks) (b) A heart muscle cell needs oxygen to keep working. Explain how this need is met through the cooperation of two levels above the cell level, naming each level and what it contributes. (2 marks) (4 marks)",
       ["heart muscle cell (cell), cardiac tissue (tissue), heart (organ), circulatory system (organ system), a human (organism)", "at the organ level the heart pumps oxygen rich blood into the vessels, and at the organ system level the circulatory system transports that oxygen to every cell, including the heart muscle cells"],
@@ -6255,7 +6403,9 @@ E("s8-u4-system-factors", 4, ["SC8.10.6"], 2, "var", varset([
   }
 ]), ["Name the factor, name the system, then say whether its function rises or falls.", "Exercise, illness, blockage, temperature and stress are the factor types in these cases."]);
 
-E("s8-u4-system-factors-apply", 4, ["SC8.10.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The unit's taught interdependence chain is followed from a described failure to its whole-body effect; the options are that chain with one link flipped. Level 2 boundary.
+// LEVELBASIS: s8-u4-system-factors-apply=apply the taught whole body effects chain (SC8.10.6)
+E("s8-u4-system-factors-apply", 4, ["SC8.10.6"], 2, "var", varset([
   function () {
     return mcq("After surgery, a person's small intestine is much shorter than normal, so far fewer nutrients are absorbed from the food passing through it. What is the most likely effect on the whole body over the months that follow?",
       "Cells throughout the body receive fewer nutrients and less energy, so growth, repair and activity all suffer",
@@ -6319,4 +6469,4 @@ window.__BANK_BIMODAL={"s8-u1-abiotic":"b","s8-u1-aquaculture":"b","s8-u1-basin-
    the entry's level under the adopted criteria card, shown in
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
-window.__BANK_LEVELBASIS={};
+window.__BANK_LEVELBASIS={"s8-u1-basin-process":"apply the taught basin forming process classification (SC8.1.5)","s8-u1-cr-coastal-climate":"produce the taught coastal climate moderation explanation (SC8.1.6)","s8-u1-cr-decision":"present an aquaculture decision in the guide's frame (SC8.2.6)","s8-u1-cr-design-salinity":"design a salinity investigation in the taught frame (SC8.3.1)","s8-u1-cr-population":"apply the taught interpolation and extrapolation routine (SC8.3.9)","s8-u1-cr-protect":"justify a chosen protection technology in the taught pattern (SC8.2.4)","s8-u1-cr-range-shift":"apply the taught tolerance range frame to a range shift (SC8.1.3, SC8.1.4)","s8-u1-cr-watershed":"apply the taught watershed and runoff account (SC8.1.1, SC8.1.2)","s8-u1-data-relationship":"read the taught temperature and oxygen trend from data (SC8.3.3)","s8-u1-iceberg":"recognize the taught iceberg and Labrador Current account (SC8.1.6)","s8-u1-offshore":"recognize the guide's offshore development effects (SC8.2.5)","s8-u1-process-evaluate":"recognize the taught representative sampling caution (SC8.3.8)","s8-u1-productivity":"recognize the taught upwelling and productivity account (SC8.1.3)","s8-u1-protection-choice":"recognize the guide's shoreline protection comparison conclusion (SC8.2.4)","s8-u1-relationship-explain":"recognize the taught upwelling explanation (SC8.3.7)","s8-u1-temp-oxygen":"recognize the guide's temperature and dissolved oxygen account (SC8.1.4)","s8-u1-temp-population":"recognize the guide's temperature and population graph conclusion (SC8.3.9)","s8-u1-wave-size":"apply the taught wave size factors to a comparison (SC8.1.7)","s8-u2-average-density":"recognize the taught average density account (SC8.5.6)","s8-u2-bargraph":"read viscosity data and choose the taught display (SC8.6.4)","s8-u2-calc-area":"rearrange and apply the pressure relation (SC8.4.10)","s8-u2-concentration":"recognize the taught concentration and viscosity particle account (SC8.4.2)","s8-u2-cr-cleaning-claim":"evaluate a viscosity claim and apply the fair test frame (SC8.5.2)","s8-u2-cr-design-viscosity":"design a viscosity test in the taught frame (SC8.6.5)","s8-u2-cr-piggyback":"produce the taught buoyant force explanation (SC8.4.9)","s8-u2-cr-raise-ship":"produce the taught buoyancy and average density explanation (SC8.4.6)","s8-u2-cr-temp-situations":"apply the taught temperature and density relationship (SC8.4.5)","s8-u2-cr-viscosity-design":"carry out the taught viscosity comparison design (SC8.4.1, SC8.4.2)","s8-u2-discrepancy-density":"judge two given density explanations by taught checks (SC8.6.9)","s8-u2-displacement-error":"recognize the taught displacement validity requirement (SC8.6.8)","s8-u2-identify-substance":"compute density and match the density table (SC8.4.4)","s8-u2-moon-suitcase":"recognize the guide's mass versus weight account (SC8.4.8)","s8-u2-pfd":"recognize the guide's life jacket aging account (SC8.5.6)","s8-u2-variables":"identify variable roles in a described experiment (SC8.6.5)","s8-u2-winter-oil":"recognize the taught temperature and viscosity account (SC8.5.1)","s8-u3-atmosphere":"recognize the taught atmosphere shielding account (SC8.8.4)","s8-u3-bend-two-boundary":"apply the taught two boundary bending result (SC8.9.13)","s8-u3-cr-conclusion":"conclude from refraction data and check one value against the bending rule (SC8.9.7)","s8-u3-cr-design-refraction":"design a refraction comparison in the taught frame (SC8.9.11)","s8-u3-cr-diffuse":"produce the taught diffuse reflection account (SC8.7.3)","s8-u3-cr-em":"produce a taught electromagnetic spectrum comparison (SC8.7.2)","s8-u3-cr-fibre":"retell the taught fibre optics development story (SC8.8.5)","s8-u3-cr-identify-medium":"identify a medium by matching its bending (SC8.9.14)","s8-u3-cr-refraction":"produce the taught apparent depth explanation (SC8.7.4)","s8-u3-definitions-figure":"identify the parts of a reflection diagram (SC8.9.2)","s8-u3-diffuse-claim":"recognize the taught diffuse reflection account (SC8.7.3)","s8-u3-dispersion":"recognize the taught dispersion account (SC8.7.1)","s8-u3-effects":"recognize the taught radiation effects account (SC8.8.4)","s8-u3-em-compare":"apply the taught spectrum pattern to a comparison (SC8.7.2)","s8-u3-estimate-compare":"apply the taught bending pattern to two rays (SC8.9.9)","s8-u3-lateral":"recall lateral inversion and its behaviour (SC8.7.3)","s8-u3-reflection-design":"recognize the law of reflection in mirror devices (SC8.7.3)","s8-u3-refraction-claim":"recognize the taught refraction accounts (SC8.7.4)","s8-u3-refraction-novel":"recognize taught refraction explanations (SC8.7.4)","s8-u3-speed-density":"recognize the guide's speed and density account (SC8.7.4)","s8-u3-variables":"identify variable roles in a described experiment (SC8.9.11)","s8-u4-animal-pattern":"explain the taught animal heart rate pattern from a graph (SC8.12.11, SC8.10.6)","s8-u4-control-error":"recognize the taught confounding variable flaw (SC8.12.9)","s8-u4-cr-artificial":"produce the taught organ assisting technology account (SC8.11.4)","s8-u4-cr-cell-compare":"produce the taught plant and animal cell comparison (SC8.10.2)","s8-u4-cr-decision":"weigh a funding choice on social and environmental considerations into a defended decision (SC8.11.7)","s8-u4-cr-decision-personal":"decide on a device using the taught interdependence account (SC8.11.10)","s8-u4-cr-design-rates":"design a rates experiment in the taught frame (SC8.12.6)","s8-u4-cr-factors":"produce taught lifestyle factor effects on body systems (SC8.10.6)","s8-u4-cr-interdependence":"produce the taught system interdependence account (SC8.10.7)","s8-u4-cr-levels-apply":"apply the taught levels of organization account (SC8.10.4, SC8.10.5)","s8-u4-cr-propose":"propose and defend a course of action on a body systems issue (SC8.11.8)","s8-u4-dynamic":"recognize the taught dynamic nature of science account (SC8.11.1, SC8.11.2)","s8-u4-eval-process":"recognize the taught process evaluation principle (SC8.12.5)","s8-u4-interdependence-why":"recognize the taught system interdependence account (SC8.10.7)","s8-u4-knowledge-tech2":"recognize the taught knowledge to technology account (SC8.11.5)","s8-u4-needs-system":"recognize the taught nutrient delivery system pairing (SC8.10.5, SC8.10.7)","s8-u4-recovery-figure":"read a recovery value from a graph (SC8.12.10, SC8.12.6)","s8-u4-sedentary":"recognize the taught activity and system efficiency account (SC8.10.6)","s8-u4-system-factors-apply":"apply the taught whole body effects chain (SC8.10.6)"};

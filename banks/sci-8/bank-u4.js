@@ -322,7 +322,9 @@ E("s8-u4-needs-apply", 4, ["SC8.10.5"], 2, "var", varset([
     "A single cell needs oxygen, nutrients and waste removal just as the whole organism does. Cut off the oxygen and the cell cannot carry on its life processes.", {}); }
 ]), ["Apply the shared-necessities idea to one cell.", "What does every cell need?"]);
 
-E("s8-u4-needs-system", 4, ["SC8.10.5", "SC8.10.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught digestive and circulatory pairing recognized: digestion absorbs the nutrients and the blood carries them to the cell. Recognition test.
+// LEVELBASIS: s8-u4-needs-system=recognize the taught nutrient delivery system pairing (SC8.10.5, SC8.10.7)
+E("s8-u4-needs-system", 4, ["SC8.10.5", "SC8.10.7"], 2, "var", varset([
   function () { return mcq("A cell deep in your leg muscle needs nutrients that entered your body through a meal. Which pairing of systems gets the nutrients from the meal to that cell?",
     "The digestive system breaks down the food and absorbs the nutrients, and the circulatory system carries them in the blood to the cell",
     ["The respiratory system absorbs the nutrients from the meal and the nervous system carries them in signals to the cell", "The excretory system absorbs the nutrients from the meal and the muscular system squeezes them through the body to the cell", "The digestive system carries the absorbed nutrients itself, through its own tubes, directly to every cell in the leg"],
@@ -349,14 +351,18 @@ E("s8-u4-factor-effect", 4, ["SC8.10.6"], 2, "var", varset([
     "Fatty deposits narrow the vessels, raising the heart's workload and reducing the circulatory system's efficiency over time.", {}); }
 ]), ["Name the system the factor acts on.", "Then say how its efficiency changes."]);
 
-E("s8-u4-sedentary", 4, ["SC8.10.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught activity and efficiency account recognized among absolutist distractors. Recognition test.
+// LEVELBASIS: s8-u4-sedentary=recognize the taught activity and system efficiency account (SC8.10.6)
+E("s8-u4-sedentary", 4, ["SC8.10.6"], 2, "var", varset([
   function () { return mcq("Two students have similar diets. One is active daily; the other is sedentary. After a year, the sedentary student tires much faster climbing stairs. The best explanation is that",
     "without regular activity, the heart and breathing muscles stay less efficient, so oxygen reaches the muscles more slowly during effort",
     ["the sedentary student's lungs have stopped exchanging gases with the air even while the student is at rest", "Being active permanently enlarges the heart of the active student, and only of that student, over the year", "the sedentary student's blood has lost its ability to carry oxygen from the lungs to the muscles at all"],
     "Exercise keeps the circulatory and respiratory systems efficient. Without it, the heart pumps less effectively and breathing capacity is lower, so during effort the muscles get oxygen more slowly and tire sooner.", {}); }
 ]), ["Compare the two systems' efficiency.", "Oxygen delivery during effort is the key."]);
 
-E("s8-u4-cr-factors", 4, ["SC8.10.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two factors from the guide's own list are produced with their taught system effects, in the pattern the stem names. Recognition test.
+// LEVELBASIS: s8-u4-cr-factors=produce taught lifestyle factor effects on body systems (SC8.10.6)
+E("s8-u4-cr-factors", 4, ["SC8.10.6"], 2, "var", varset([
   function () { return textq("Choose two lifestyle factors from the guide's list (diet, nutrition, exercise, stress, smoking, alcohol, sedentary lifestyle). For each, explain its effect on the function or efficiency of a named body system. (3 marks)",
     ["Regular exercise strengthens the heart so the circulatory system delivers oxygen more efficiently, while smoking damages the lungs and airways so the respiratory system exchanges gases less efficiently (any two guide factors with a named system and a correct efficiency effect are acceptable)."],
     "<b>Model answer:</b> Exercise: regular exercise strengthens the heart muscle, so the circulatory system pumps blood and delivers oxygen to cells more efficiently. Smoking: smoke damages the lungs and airways, so the respiratory system exchanges oxygen and carbon dioxide less efficiently, and the blood carries less oxygen to the body.<br><br><b>Marking points:</b> 1 mark for each factor correctly tied to a named system with a correct effect on its function or efficiency (2 marks), and 1 mark for one effect explained as a change in efficiency (more or less effective delivery, exchange or removal).", {}); }
@@ -389,14 +395,18 @@ E("s8-u4-pair-nerv-musc", 4, ["SC8.10.7"], 2, "var", varset([
     "The nervous system coordinates the response: muscles in the vessel walls relax under its signals, blood flow near the skin rises, and heat escapes. The nervous, muscular and circulatory systems are interacting.", {}); }
 ]), ["One system senses and signals; another acts.", "Shivering is muscle work ordered by nerves."]);
 
-E("s8-u4-interdependence-why", 4, ["SC8.10.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught interdependence account recognized: neither system can meet the sprint's need alone. Recognition test.
+// LEVELBASIS: s8-u4-interdependence-why=recognize the taught system interdependence account (SC8.10.7)
+E("s8-u4-interdependence-why", 4, ["SC8.10.7"], 2, "var", varset([
   function () { return mcq("During a sprint, a runner's breathing rate and heart rate both rise sharply. Why must both rise together?",
     "Working muscles need much more oxygen and produce more carbon dioxide; the lungs must exchange gases faster while the heart transports them faster, so neither system can meet the need alone",
     ["The heart rate rises first at the start of the sprint, and the pressure it builds up in the chest forces the lungs to follow along behind it at the same rate", "Breathing rate rises during a sprint mainly in order to cool the runner's blood down, and the heart rate rises only to move that cooled blood around the body to the skin", "Both rates are controlled by the runner's body to rise by exactly the same fixed amount, beat for beat, in every situation that a runner meets on the track"],
     "The systems are interdependent: the respiratory system can only load oxygen as fast as the blood carries it away, and the heart can only deliver what the lungs load. Sprinting raises the cells' demand, so both must increase together.", {}); }
 ]), ["Neither system can do the whole job alone.", "Demand at the cells drives both."]);
 
-E("s8-u4-cr-interdependence", 4, ["SC8.10.7"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer is the taught interdependence account produced for a chosen pair, following the guide's example pattern. Recognition test.
+// LEVELBASIS: s8-u4-cr-interdependence=produce the taught system interdependence account (SC8.10.7)
+E("s8-u4-cr-interdependence", 4, ["SC8.10.7"], 2, "var", varset([
   function () { return textq("Choose one pair of body systems from this unit (circulatory and respiratory, digestive and circulatory, or nervous and muscular). Explain how the two systems depend on each other, using a specific example from the body. (3 marks)",
     ["The circulatory and respiratory systems depend on each other: the lungs exchange gases with the blood, taking in oxygen and removing carbon dioxide, and the heart and vessels transport those gases between the lungs and the cells, so neither system can supply the cells on its own (the digestive/circulatory or nervous/muscular pair explained with its guide example is equally acceptable)."],
     "<b>Model answer:</b> The respiratory system brings air into the lungs, where oxygen passes into the blood and carbon dioxide passes out. On its own, that oxygen would stay in the lungs. The circulatory system completes the job: the heart pumps the oxygen-rich blood to every cell and returns carbon dioxide to the lungs to be breathed out. Each system depends on the other; if breathing stopped, the blood would have no oxygen to carry, and if the heart stopped, the oxygen in the lungs would never reach the cells.<br><br><b>Marking points:</b> 1 mark for naming a valid pair from the unit; 1 mark for explaining what each system contributes; 1 mark for a specific body example showing the dependence.", {}); }
@@ -417,7 +427,9 @@ E("s8-u4-early-modern", 4, ["SC8.11.1"], 2, "var", varset([
     "Early explanations were guesses about the world without ways to observe the very small. The cell theory came from systematic observation once microscopes let scientists see that every living thing is made of cells.", {}); }
 ]), ["What tool changed what could be observed?", "The microscope is the turning point."]);
 
-E("s8-u4-dynamic", 4, ["SC8.11.1", "SC8.11.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught dynamic science account recognized: better tools gave clearer observations and the disagreement settled. Recognition test.
+// LEVELBASIS: s8-u4-dynamic=recognize the taught dynamic nature of science account (SC8.11.1, SC8.11.2)
+E("s8-u4-dynamic", 4, ["SC8.11.1", "SC8.11.2"], 2, "var", varset([
   function () { return mcq("Early scientists could not agree on whether tiny organisms seen through early microscopes were really alive. The disagreement was settled mainly because",
     "improved microscopes gave clearer observations, showing the organisms were made of cells with the characteristics of life",
     ["the scientists of the time settled the disagreement by voting on the question at a meeting", "the tiny organisms themselves grew larger over time until everyone could agree that they were alive", "the early scientists simply stopped studying the question and moved on to other problems instead"],
@@ -523,7 +535,9 @@ E("s8-u4-tech-match", 4, ["SC8.11.4"], 1, "var", varset([
     "Cochlear implants pick up sound and turn it into electrical impulses for the auditory nerve, assisting a damaged inner ear.", {}); }
 ]), ["Match the device to the organ it assists.", "Pacemaker: heart rhythm. Cochlear: hearing."]);
 
-E("s8-u4-cr-artificial", 4, ["SC8.11.4"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The written answer is the taught organ and technology account produced in the stem's named pattern (the organ's job, what goes wrong, how the technology does the job). Recognition test.
+// LEVELBASIS: s8-u4-cr-artificial=produce the taught organ assisting technology account (SC8.11.4)
+E("s8-u4-cr-artificial", 4, ["SC8.11.4"], 2, "var", varset([
   function () { return textq("Choose one technology that assists or replaces an unhealthy organ or system (for example a dialysis machine, an insulin pump, an artificial heart valve or a pacemaker). Explain the science of the organ it assists: what the organ does, what goes wrong, and how the technology applies scientific knowledge to do or support that job. (4 marks)",
     ["A dialysis machine assists the kidneys: the kidneys filter wastes such as urea from the blood and balance its water and salts; when kidneys fail, wastes build up and poison the body; dialysis applies knowledge of filtration, passing the blood across a membrane that removes wastes and restores balance, several times a week (any guide technology explained at this depth is acceptable)."],
     "<b>Model answer:</b> The kidneys clean the blood: their nephrons remove wastes such as urea, keep the right balance of water and salts, and help hold blood pH steady. When both kidneys fail, wastes accumulate and the person becomes seriously ill. A dialysis machine applies what science knows about filtration: blood is passed across a membrane beside a special fluid, wastes diffuse out of the blood into the fluid, and the cleaned blood returns to the body. It does the kidney's filtering job from outside the body, usually for several hours at a time, several times a week.<br><br><b>Marking points:</b> 1 mark for naming the technology and the organ; 1 mark for what the healthy organ does; 1 mark for what goes wrong when it fails; 1 mark for how the technology applies scientific knowledge to do or support the job.", {}); }
@@ -536,7 +550,9 @@ E("s8-u4-knowledge-tech", 4, ["SC8.11.5"], 2, "var", varset([
     "Knowledge came first: once scientists understood the heart's electrical control, engineers could build a device that supplies the signal. In the other options the direction of the claim is reversed or wrong.", {}); }
 ]), ["Which came first, knowledge or device?", "Understanding signals, then the pacemaker."]);
 
-E("s8-u4-knowledge-tech2", 4, ["SC8.11.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught knowledge to technology chain recognized among options that fail on their face. Recognition test.
+// LEVELBASIS: s8-u4-knowledge-tech2=recognize the taught knowledge to technology account (SC8.11.5)
+E("s8-u4-knowledge-tech2", 4, ["SC8.11.5"], 2, "var", varset([
   function () { return mcq("Artificial heart valves are made of materials the body tolerates and shaped to open and close with blood flow. Which chain best explains how this technology came to exist?",
     "Knowledge of how heart valves work and of suitable materials was applied to design a replacement part",
     ["The working valves were discovered growing naturally inside the body and were copied exactly as found", "Surgeons needed the replacement part, so the part simply appeared for them without any research behind it", "Knowledge of red blood cells alone, and nothing else, was enough for engineers to produce the valve"],
@@ -567,6 +583,8 @@ E("s8-u4-decision-sr", 4, ["SC8.11.7"], 2, "var", varset([
     "Medical waste disposal affects the environment. Travel time, jobs and visiting are social considerations. An informed decision weighs both kinds.", {}); }
 ]), ["Environmental means effects on the surroundings.", "Waste, water, energy: environmental."]);
 
+// Level 3 audit Nov 30, 2026: Held at Level 3. Either funding choice earns full marks when defended with a genuine social advantage, a social disadvantage and an environmental consideration, and none of those considerations is taught content to recall: the student weighs access against throughput for this allocation and commits. The verdict is the student's own. Judgement test.
+// LEVELBASIS: s8-u4-cr-decision=weigh a funding choice on social and environmental considerations into a defended decision (SC8.11.7)
 E("s8-u4-cr-decision", 4, ["SC8.11.7"], 3, "var", varset([
   function () { return textq("A health authority can fund either more dialysis machines in one city hospital or a smaller dialysis unit in a rural community whose patients now travel three hours each way. Make an informed decision: state your choice, give one social advantage and one social disadvantage of it, and one environmental consideration. (3 marks)",
     ["Fund the rural unit: socially, patients keep their treatment near home and family, though the smaller unit serves fewer patients per machine than the city site; environmentally, far less travel fuel is burned, though the new unit adds medical waste to dispose of locally (either choice, defended with a genuine social advantage, disadvantage and environmental consideration, is acceptable)."],
@@ -580,6 +598,8 @@ E("s8-u4-propose-sr", 4, ["SC8.11.8"], 2, "var", varset([
     "A sound proposal acts on the health evidence (human needs) in a proportionate way and explains itself. Blanket bans on everything and doing nothing both fail the test.", {}); }
 ]), ["Proportionate, evidence-based, explained.", "Human needs include students' health."]);
 
+// Level 3 audit Nov 30, 2026: Held at Level 3. The action proposed and the objection answered are the student's own: the rubric credits any workable action that protects the stated human need and fairly answers an objection, and no canonical action is keyed. The nearer of this bank's two Holds, recorded as such. Judgement test.
+// LEVELBASIS: s8-u4-cr-propose=propose and defend a course of action on a body systems issue (SC8.11.8)
 E("s8-u4-cr-propose", 4, ["SC8.11.8"], 3, "var", varset([
   function () { return textq("Adults smoking in cars with children present is a social issue connected to the respiratory system. Propose a course of action on this issue. Your proposal must state the action, the human need it protects, and one objection people might raise with your answer to it. (3 marks)",
     ["Propose that smoking in a vehicle with children be prohibited and enforced with fines: it protects children's developing lungs from second-hand smoke, which damages airways and worsens asthma; the objection that it interferes with adults' freedom in their own car is answered by the child's inability to choose or leave (any workable action with a stated human need and a fairly answered objection is acceptable)."],
@@ -593,7 +613,9 @@ E("s8-u4-personal-decision", 4, ["SC8.11.10"], 2, "var", varset([
     "An informed decision weighs the science: steroids affect several systems (circulatory, excretory organs such as the liver, and hormonal control), so the personal advantage is outweighed by real disadvantages.", {}); }
 ]), ["Weigh advantage against system damage.", "Short term gain, long term cost."]);
 
-E("s8-u4-cr-decision-personal", 4, ["SC8.11.10"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Either decision is acceptable, but the stem hands over the advantage side in the marketing claim itself, and the deciding content (the body-systems science) is the unit's taught interdependence account produced on cue. Recognition test.
+// LEVELBASIS: s8-u4-cr-decision-personal=decide on a device using the taught interdependence account (SC8.11.10)
+E("s8-u4-cr-decision-personal", 4, ["SC8.11.10"], 2, "var", varset([
   function () { return textq("Make an informed decision about this application of science and technology: a fitness company markets a machine that promises strong muscles with no exercise, using electrical stimulation while the user sits. State your decision about using it, one personal advantage claimed or real, one personal or social disadvantage, and the body-systems science behind your decision. (3 marks)",
     ["I would not rely on the machine: its claimed advantage is convenience, but electrical stimulation does not train the heart and lungs the way real activity does, and unused fitness still declines; socially, marketing such devices can mislead people away from effective exercise, and the muscular system works with the circulatory and respiratory systems, which the machine leaves untrained (either decision defended with a real advantage, a real disadvantage and correct systems science is acceptable)."],
     "<b>Model answer:</b> I would not use the machine as a substitute for exercise. Its real advantage is convenience, and stimulation can contract muscles. But fitness is not one system: real exercise trains the muscular system together with the circulatory and respiratory systems, strengthening the heart and improving gas exchange. A seated device leaves those systems untrained, so overall health gains are small, and socially such marketing can mislead people into skipping activity that works.<br><br><b>Marking points:</b> 1 mark for a clear decision; 1 mark for a genuine personal advantage and a personal or social disadvantage; 1 mark for correct body-systems science supporting the decision.", {}); }
@@ -693,7 +715,9 @@ E("s8-u4-model-accuracy", 4, ["SC8.12.4"], 2, "var", varset([
     "Cells are three-dimensional, which is why the guide uses 3-D models, and animal cells have no chloroplasts. A cell wall would also be wrong for an animal cell.", {}); }
 ]), ["Cells are not flat.", "Animal cells lack chloroplasts and walls."]);
 
-E("s8-u4-eval-process", 4, ["SC8.12.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The key is the taught evaluation principle recognized: criteria agreed in advance, with evidence noted against each point. Recognition test.
+// LEVELBASIS: s8-u4-eval-process=recognize the taught process evaluation principle (SC8.12.5)
+E("s8-u4-eval-process", 4, ["SC8.12.5"], 2, "var", varset([
   function () { return mcq("A class builds cell models, then evaluates each group's process. Which evaluation is the fairest and most useful?",
     "Judge against a checklist the class agreed on before building (accuracy of parts, teamwork, use of time), with evidence noted for each point",
     ["Give the highest mark in the class to whichever model looks the best finished, regardless of the process its group used", "Let each group in the class mark its own work by itself, with no criteria given to anyone beforehand", "Rank all of the groups in the class from first place to last place, with no explanation given for the order"],
@@ -722,7 +746,9 @@ E("s8-u4-protocol", 4, ["SC8.12.6"], 1, "var", varset([
     "Single counts vary with small timing and counting errors. Repeating and averaging reduces the effect of any one faulty count, giving a more trustworthy resting rate.", {}); }
 ]), ["One count can be off.", "Repeats plus an average: reliability."]);
 
-E("s8-u4-cr-design-rates", 4, ["SC8.12.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The stem lists every element of the taught design frame (question, changed variable, two controls, how both rates are measured, a reliability step); the design is assembled from named parts. Design test.
+// LEVELBASIS: s8-u4-cr-design-rates=design a rates experiment in the taught frame (SC8.12.6)
+E("s8-u4-cr-design-rates", 4, ["SC8.12.6"], 2, "var", varset([
   function () { return textq("Design an experiment to compare heart rate and breathing rate at rest and after two levels of activity. State the question, the variable you will change, two variables you will control, how you will measure both rates, and how you will make the results reliable. (4 marks)",
     ["Question: how do heart rate and breathing rate change with activity level? Change the activity (rest, walking for one minute, step-ups for one minute). Control the person tested and the time between stopping and measuring. Measure heart rate by counting the wrist pulse for 15 seconds times 4, and breathing rate by counting breaths for 15 seconds times 4. Repeat each measurement and average, or repeat the whole experiment, to make results reliable."],
     "<b>Model answer:</b> Question: how do heart rate and breathing rate change as activity level rises? Manipulated variable: the activity level (sitting at rest, walking for 1 minute, running step-ups for 1 minute). Controlled variables: the same person throughout, the same activity time of 1 minute each, and the same delay before measuring. Measurements: heart rate from the wrist pulse counted for 15 seconds and multiplied by 4; breathing rate from breaths counted for 15 seconds and multiplied by 4. Reliability: take each resting measurement three times and average, and repeat the full set on another day to compare.<br><br><b>Marking points:</b> 1 mark for a clear question and the manipulated variable; 1 mark for two sensible controlled variables; 1 mark for a workable measurement method for both rates; 1 mark for a reliability step (repeats or averaging).", {}); }
@@ -763,7 +789,9 @@ E("s8-u4-control", 4, ["SC8.12.9"], 2, "var", varset([
     "Controlling the major variables includes using the same measurement method for every trial and every person. Different pulse points and techniques introduce differences that are not caused by the activity.", {}); }
 ]), ["Fair tests keep methods identical.", "Same method for everyone."]);
 
-E("s8-u4-control-error", 4, ["SC8.12.9"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The flaw to spot is the unit's canonical confound (a different person at each activity level), taught with this very lab family; delivered as options, the key is that taught validity point recognized. Recognition test.
+// LEVELBASIS: s8-u4-control-error=recognize the taught confounding variable flaw (SC8.12.9)
+E("s8-u4-control-error", 4, ["SC8.12.9"], 2, "var", varset([
   function () { return mcq("A group tests activity levels this way: Person A rests, Person B walks, Person C runs, and they compare the three heart rates to decide the effect of activity. Why can they not conclude anything about activity from these results?",
     "Different people have different resting rates, so the person is an uncontrolled variable tangled up with the activity level",
     ["Using only three people in total is far too few for any experiment of this kind to mean anything", "A person's heart rate cannot be measured at all in the minutes after they finish running", "The three activities should simply have been done by the group in the opposite order to theirs"],
@@ -786,7 +814,9 @@ E("s8-u4-rates-figure", 4, ["SC8.12.10"], 1, "var", varset([
     q.figure = s8BarSVG(["Mouse", "Hamster", "Cat", "Dog", "Whale"], [450, 300, 120, 70, 8], "Resting heart rate (beats per minute)"); return q; }
 ]), ["Find the shortest bar.", "Read the value above it."]);
 
-E("s8-u4-recovery-figure", 4, ["SC8.12.10", "SC8.12.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. The plotted points are read and the first one below 90 beats per minute is picked: one read-off from the figure, with no procedure applied. Level 1 boundary.
+// LEVELBASIS: s8-u4-recovery-figure=read a recovery value from a graph (SC8.12.10, SC8.12.6)
+E("s8-u4-recovery-figure", 4, ["SC8.12.10", "SC8.12.6"], 1, "var", varset([
   function () { var q = mcq("The graph shows a student's heart rate during recovery after intense exercise. Her resting rate is about 72 beats per minute. After how many minutes does her heart rate first fall below 90 beats per minute?",
     "4 minutes", ["2 minutes", "3 minutes", "5 minutes"],
     "Reading the plotted points: 138, 120, 106 and 94 beats per minute at minutes 0 to 3 are all above 90; at minute 4 the rate is 84, the first reading below 90, as it settles back toward the resting rate of about 72.", {});
@@ -800,7 +830,9 @@ E("s8-u4-variation-explain", 4, ["SC8.12.11"], 2, "var", varset([
     "Resting measurements vary with recent activity, stress, counting errors and time of day. A rate taken right after rushing upstairs is not a true resting rate, which is exactly why repeats and settling time matter.", {}); }
 ]), ["What differed between the two days?", "True rest must be settled."]);
 
-E("s8-u4-animal-pattern", 4, ["SC8.12.11", "SC8.10.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The size pattern is read off the bars and matched to the taught explanation (smaller animals circulate faster for their size). Level 2 boundary.
+// LEVELBASIS: s8-u4-animal-pattern=explain the taught animal heart rate pattern from a graph (SC8.12.11, SC8.10.6)
+E("s8-u4-animal-pattern", 4, ["SC8.12.11", "SC8.10.6"], 2, "var", varset([
   function () { var q = mcq("The bar graph shows resting heart rates for five animals. Which statement best explains the pattern?",
     "Smaller animals have much higher resting heart rates; their bodies must circulate blood and deliver oxygen at a faster rate for their size",
     ["Larger animals have higher resting heart rates than smaller animals do, because their much bigger bodies hold a great deal more blood", "The resting heart rate of an animal is completely unrelated to the size of the animal's body or to the kind of life it lives", "The whale's resting rate is the lowest of the five animals only because the whale lives its whole life in cold ocean water"],
@@ -964,7 +996,9 @@ E("s8-u4-cr-needs-investigation", 4, ["SC8.10.5"], 2, "var", varset([
    3 (4 marks, Level 2). SME-flagged for the
    specialist pass. */
 
-E("s8-u4-cr-cell-compare", 4, ["SC8.10.2"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Two taught structural differences and their jobs are named in two cued parts; the evaluate-the-claim framing adds nothing beyond the taught plant and animal cell comparison. Recognition test.
+// LEVELBASIS: s8-u4-cr-cell-compare=produce the taught plant and animal cell comparison (SC8.10.2)
+E("s8-u4-cr-cell-compare", 4, ["SC8.10.2"], 2, "var", varset([
   function () {
     return textq("A student claims that a leaf cell and a cheek cell are 'the same because both are cells.' Evaluate the claim. (a) Name two structural differences between a leaf cell and a cheek cell. (1 mark) (b) For each difference, explain the job it does for the organism. (1 mark) (2 marks)",
       ["a leaf cell has a cell wall and chloroplasts, which a cheek cell lacks (a large central vacuole in the leaf cell is also correct)", "the wall supports and protects the plant cell and holds its shape, and the chloroplasts carry out photosynthesis to make food for the plant"],
@@ -982,7 +1016,9 @@ E("s8-u4-cr-cell-compare", 4, ["SC8.10.2"], 3, "var", varset([
   }
 ]), ["Use the guide's organelle set: the wall, chloroplasts and vacuole size are where plant and animal cells differ.", "A difference earns the second mark only when you say what job it does for the organism."]);
 
-E("s8-u4-cr-levels-apply", 4, ["SC8.10.4", "SC8.10.5"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Five structures are arranged into the taught levels sequence and a cell's need is explained through the taught cooperation account; both parts are cued. Recognition test.
+// LEVELBASIS: s8-u4-cr-levels-apply=apply the taught levels of organization account (SC8.10.4, SC8.10.5)
+E("s8-u4-cr-levels-apply", 4, ["SC8.10.4", "SC8.10.5"], 2, "var", varset([
   function () {
     return textq("Five structures of a human are listed out of order: heart, cardiac tissue, circulatory system, a human, heart muscle cell. (a) Arrange the five structures in order from the cell level to the whole organism, naming the level each structure belongs to. (2 marks) (b) A heart muscle cell needs oxygen to keep working. Explain how this need is met through the cooperation of two levels above the cell level, naming each level and what it contributes. (2 marks) (4 marks)",
       ["heart muscle cell (cell), cardiac tissue (tissue), heart (organ), circulatory system (organ system), a human (organism)", "at the organ level the heart pumps oxygen rich blood into the vessels, and at the organ system level the circulatory system transports that oxygen to every cell, including the heart muscle cells"],
@@ -1128,7 +1164,9 @@ E("s8-u4-system-factors", 4, ["SC8.10.6"], 2, "var", varset([
   }
 ]), ["Name the factor, name the system, then say whether its function rises or falls.", "Exercise, illness, blockage, temperature and stress are the factor types in these cases."]);
 
-E("s8-u4-system-factors-apply", 4, ["SC8.10.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The unit's taught interdependence chain is followed from a described failure to its whole-body effect; the options are that chain with one link flipped. Level 2 boundary.
+// LEVELBASIS: s8-u4-system-factors-apply=apply the taught whole body effects chain (SC8.10.6)
+E("s8-u4-system-factors-apply", 4, ["SC8.10.6"], 2, "var", varset([
   function () {
     return mcq("After surgery, a person's small intestine is much shorter than normal, so far fewer nutrients are absorbed from the food passing through it. What is the most likely effect on the whole body over the months that follow?",
       "Cells throughout the body receive fewer nutrients and less energy, so growth, repair and activity all suffer",
