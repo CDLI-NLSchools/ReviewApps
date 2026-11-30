@@ -1,3 +1,141 @@
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u1-pk-ooo-evaluate=2
+// CRMARKS: u1-pk-identify-operation=2
+// CRMARKS: u1-pk-add-context=2
+// CRMARKS: u1-pk-add-unlike=2
+// CRMARKS: u1-pk-sub-unlike=2
+// CRMARKS: u1-pk-multiply-fractions=2
+// CRMARKS: u1-pk-divide-fractions=2
+// CRMARKS: u1-pk-add-sub-decimals=2
+// CRMARKS: u1-pk-mult-decimals=2
+// CRMARKS: u1-pk-order-mixed=2
+// CRMARKS: u2-pk-sqrt-perfect=2
+// CRMARKS: u2-pk-square-of-number=2
+// CRMARKS: u2-pk-estimate-between=2
+// CRMARKS: u3-pk-product-sign=2
+// CRMARKS: u3-pk-quotient-sign=2
+// CRMARKS: u4-pk-identify-parts=2
+// CRMARKS: u4-pk-solve-one-step=2
+// CRMARKS: u5-pk-model-equation=3
+// CRMARKS: u5-pk-verify-solution=2
+// CRMARKS: u5-pk-identify-error=3
+// CRMARKS: u5-pk-numberline-place=2
+// CRMARKS: u5-pk-misplaced=2
+// CRMARKS: u6-pk-pattern-expression=3
+// CRMARKS: u6-pk-construct-graph=2
+// CRMARKS: u6-pk-describe-graph=3
+// CRMARKS: u7-pk-two-term-ratio=2
+// CRMARKS: u7-pk-ratio-simplest=2
+// CRMARKS: u7-pk-reflect-point=2
+// CRMARKS: u7-pk-transform-describe=2
+// CRMARKS: u7-pk-tess-transform=2
+// CRMARKS: u8-pk-central-angles=2
+// CRMARKS: u8-pk-radius-diameter=2
+// CRMARKS: u8-pk-pi-ratio=2
+// CRMARKS: u8-pk-circumference=2
+// CRMARKS: u8-pk-parallel-perp=2
+// CRMARKS: u9-pk-mean-basic=2
+// CRMARKS: u9-pk-median-mode=2
+// CRMARKS: u9-pk-misleading-format=2
+// CRMARKS: u9-pk-circle-graph=2
+// CRMARKS: u9-pk-prob-basic=2
+// CRMARKS: u9-pk-product-rule=2
+// CRMARKS: u9-pk-exp-vs-theor=2
+// CRMARKS: u3-pk-repeated-product=2
+// CRMARKS: u3-pk-repeated-write=2
+// CRMARKS: u3-pk-doubling-step=2
+// CRMARKS: u3-pk-annex-zeros=2
+// CRMARKS: u1-pkf-fact-recall=2
+// CRMARKS: u1-pkf-fact-division=2
+// CRMARKS: u1-pkf-fact-halving=2
+// CRMARKS: u1-pkf-order-line=2
+// CRMARKS: u1-pkf-order-below=2
+// CRMARKS: u1-pkf-mult-model-chips=2
+// CRMARKS: u1-pkf-product-sign-apply=2
+// CRMARKS: u1-pkf-quotient-sign-apply=2
+// CRMARKS: u1-pkf-model-frac-times-whole=2
+// CRMARKS: u1-pkf-area-model-product=2
+// CRMARKS: u1-pkf-estimate-product-benchmark=2
+// CRMARKS: u1-pkf-model-whole-div-frac=2
+// CRMARKS: u1-pkf-context-divide-expression=2
+// CRMARKS: u1-pkf-div-decimals=2
+// CRMARKS: u1-pkf-frontend-sum=2
+// CRMARKS: u1-pkf-frontend-prod-quot=2
+// CRMARKS: u1-pkf-reasonableness=2
+// CRMARKS: u5-pkf-solve-one-step=2
+// CRMARKS: u5-pkf-visual-step=2
+// CRMARKS: u9-pkf-mean-basic=2
+// CRMARKS: u9-pkf-median-mode=2
+// CRMARKS: u9-pkf-range-basic=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u1-pk-ooo-evaluate=a
+// BIMODAL: u1-pk-identify-operation=a
+// BIMODAL: u1-pk-add-context=a
+// BIMODAL: u1-pk-add-unlike=a
+// BIMODAL: u1-pk-sub-unlike=a
+// BIMODAL: u1-pk-multiply-fractions=a
+// BIMODAL: u1-pk-divide-fractions=a
+// BIMODAL: u1-pk-add-sub-decimals=a
+// BIMODAL: u1-pk-mult-decimals=a
+// BIMODAL: u1-pk-order-mixed=a
+// BIMODAL: u2-pk-sqrt-perfect=a
+// BIMODAL: u2-pk-square-of-number=a
+// BIMODAL: u2-pk-estimate-between=a
+// BIMODAL: u3-pk-product-sign=a
+// BIMODAL: u3-pk-quotient-sign=a
+// BIMODAL: u4-pk-identify-parts=a
+// BIMODAL: u4-pk-solve-one-step=a
+// BIMODAL: u5-pk-model-equation=b
+// BIMODAL: u5-pk-verify-solution=a
+// BIMODAL: u5-pk-identify-error=b
+// BIMODAL: u5-pk-numberline-place=a
+// BIMODAL: u5-pk-misplaced=a
+// BIMODAL: u6-pk-pattern-expression=b
+// BIMODAL: u6-pk-construct-graph=a
+// BIMODAL: u6-pk-describe-graph=b
+// BIMODAL: u7-pk-two-term-ratio=a
+// BIMODAL: u7-pk-ratio-simplest=a
+// BIMODAL: u7-pk-reflect-point=a
+// BIMODAL: u7-pk-transform-describe=a
+// BIMODAL: u7-pk-tess-transform=a
+// BIMODAL: u8-pk-central-angles=a
+// BIMODAL: u8-pk-radius-diameter=a
+// BIMODAL: u8-pk-pi-ratio=a
+// BIMODAL: u8-pk-circumference=a
+// BIMODAL: u8-pk-parallel-perp=a
+// BIMODAL: u9-pk-mean-basic=a
+// BIMODAL: u9-pk-median-mode=a
+// BIMODAL: u9-pk-misleading-format=b
+// BIMODAL: u9-pk-circle-graph=a
+// BIMODAL: u9-pk-prob-basic=a
+// BIMODAL: u9-pk-product-rule=a
+// BIMODAL: u9-pk-exp-vs-theor=a
+// BIMODAL: u3-pk-repeated-product=a
+// BIMODAL: u3-pk-repeated-write=a
+// BIMODAL: u3-pk-doubling-step=a
+// BIMODAL: u3-pk-annex-zeros=a
+// BIMODAL: u1-pkf-fact-recall=a
+// BIMODAL: u1-pkf-fact-division=a
+// BIMODAL: u1-pkf-fact-halving=a
+// BIMODAL: u1-pkf-order-line=a
+// BIMODAL: u1-pkf-order-below=a
+// BIMODAL: u1-pkf-mult-model-chips=a
+// BIMODAL: u1-pkf-product-sign-apply=a
+// BIMODAL: u1-pkf-quotient-sign-apply=a
+// BIMODAL: u1-pkf-model-frac-times-whole=a
+// BIMODAL: u1-pkf-area-model-product=a
+// BIMODAL: u1-pkf-estimate-product-benchmark=a
+// BIMODAL: u1-pkf-model-whole-div-frac=a
+// BIMODAL: u1-pkf-context-divide-expression=a
+// BIMODAL: u1-pkf-div-decimals=a
+// BIMODAL: u1-pkf-frontend-sum=a
+// BIMODAL: u1-pkf-frontend-prod-quot=a
+// BIMODAL: u1-pkf-reasonableness=b
+// BIMODAL: u5-pkf-solve-one-step=a
+// BIMODAL: u5-pkf-visual-step=b
+// BIMODAL: u9-pkf-mean-basic=a
+// BIMODAL: u9-pkf-median-mode=a
+// BIMODAL: u9-pkf-range-basic=a
 /* Math 9 PK tranche (November 15, 2026). Prior knowledge check entries
    for all nine units, per Math-9-PK-Tranche-Spec-2026-11-15.md. Borrowed
    generators are verbatim copies from the Mathematics 8 and Mathematics 7
@@ -481,6 +619,7 @@ E("u1-pk-divide-fractions", 1, ["6.1"], 1, "gen", function () {
     ],
     solution, { mode: "div-frac-frac", n1: P.n1, d1: P.d1, n2: P.n2, d2: P.d2 });
 }, ["Division by a fraction means multiply by its reciprocal.", "Flip only the second fraction, the divisor."]);
+// Solution display fix Nov 29, 2026: the final value printed with fmt's default 2 decimals, so exact values showed rounded (4.625 shown as 4.63 against the key 4.625). The generator already guarantees the value terminates within 3 decimals, and it now prints at 3 decimals, exact on every deal. Key unchanged.
 E("u1-pk-ooo-fractions", 1, ["6.2"], 2, "gen", function () {
   var P = null;
   for (var t = 0; t < 300 && !P; t++) {
@@ -494,7 +633,7 @@ E("u1-pk-ooo-fractions", 1, ["6.2"], 2, "gen", function () {
   if (!P) P = { n1: 1, d1: 2, n2: 3, d2: 4, w: 2, val: 2 };
   var prompt = "Evaluate: \\(" + FR(P.n1, P.d1) + " + " + FR(P.n2, P.d2) + " \\times " + P.w + "\\). Give your answer as a decimal.";
   var prod = u3red(P.n2 * P.w, P.d2);
-  var solution = "Multiplication is done before addition: \\[ \\begin{aligned} " + FR(P.n1, P.d1) + " + " + FR(P.n2, P.d2) + " \\times " + P.w + " &= " + FR(P.n1, P.d1) + " + " + FR(prod[0], prod[1]) + " \\\\ &= " + fmt(P.val) + " \\end{aligned} \\] So the value is <b>" + fmt(P.val) + "</b>.";
+  var solution = "Multiplication is done before addition: \\[ \\begin{aligned} " + FR(P.n1, P.d1) + " + " + FR(P.n2, P.d2) + " \\times " + P.w + " &= " + FR(P.n1, P.d1) + " + " + FR(prod[0], prod[1]) + " \\\\ &= " + fmt(P.val, 3) + " \\end{aligned} \\] So the value is <b>" + fmt(P.val, 3) + "</b>.";
   return numq(prompt, P.val, 0.01, solution, { mode: "ooo-frac", n1: P.n1, d1: P.d1, n2: P.n2, d2: P.d2, w: P.w });
 }, ["Multiplication comes before addition in the order of operations.", "First work out the fraction times the whole number."]);
 E("u1-pk-add-sub-decimals", 1, ["6.1"], 1, "gen", function(){
@@ -1472,7 +1611,7 @@ E("u8-pk-angle-chain", 8, ["9.5"], 2, "gen", function(){
     "Find angle P from the straight line first, then use the triangle angle sum. \\[ \\begin{aligned} P &= 180 - "+B+" = "+C+" \\\\ \\text{third angle} &= 180 - "+C+" - "+D+" = "+third+" \\end{aligned} \\] The answer is <b>"+third+"</b>.",
     {B:B,D:D}); q.figure=triAngSVG(C,D,third,{L:["","",""],ang:["P",D+"°","?"]}); return q;
 }, ["Two angle facts are chained here: use the straight-line fact first, then feed its result into the triangle.", "Start by finding the supplementary angle on the straight line."]);
-E("u9-pk-mean-basic", 9, ["11.9"],1,"gen",function(){
+E("u9-pk-mean-basic", 9, [],1,"gen",function(){
   var ctx=pick(["quiz scores","laps swum each day","pages read each day","points scored each game","seedlings sprouting each day"]);
   var n=pick([5,5,6]);var vals=[];for(var i=0;i<n;i++)vals.push(ri(2,14));
   var m=u7mean(vals);var ms=fmt(m);
@@ -1486,7 +1625,7 @@ E("u9-pk-mean-basic", 9, ["11.9"],1,"gen",function(){
     {mode:"mean",n:n});
   return q;
 },["The mean is the total of all the values divided by how many values there are.","Start by adding all the values together."]);
-E("u9-pk-median-mode", 9, ["11.9"],1,"gen",function(){
+E("u9-pk-median-mode", 9, [],1,"gen",function(){
   var askMode=Math.random()<0.5;
   var base=ri(3,9);var vals;
   if(askMode){var modeV=ri(2,12);var others=[];while(others.length<4){var v=ri(1,15);if(v!==modeV&&others.indexOf(v)<0)others.push(v);}vals=shuffle([modeV,modeV,modeV].concat(others.slice(0,3)));
@@ -1642,7 +1781,7 @@ E("u9-pk-false-conclusion", 9, ["11.6"], 2, "var", varset([
       {mode:"false-practice"});
   }
 ]), ["Test each conclusion against every number given, not just the first ones you notice.", "Watch for strong words like most, always and every; they need more than half, or every case, to hold."]);
-E("u9-pk-circle-graph", 9, ["11.8"],1,"gen",function(){
+E("u9-pk-circle-graph", 9, [],1,"gen",function(){
   var labelSets=[["Bus","Walk","Bike"],["Reading","Games","Sport","Music"],["Apples","Bananas","Oranges"],["Red","Blue","Green","Yellow"],["Soccer","Hockey","Dance"],["Tea","Juice","Water","Milk"]];
   var pctSets=[[50,30,20],[40,30,20,10],[25,50,25],[30,30,25,15],[60,25,15],[45,35,20],[20,20,30,30],[35,45,20]];
   var labels=pick(labelSets);var pcts=pick(pctSets);var guard=0;while(pcts.length!==labels.length&&guard<20){pcts=pick(pctSets);guard++;}
@@ -1870,7 +2009,13 @@ var PK9_FOR_C9=["10.7","10.8","10.14","10.15","10.16","10.17","10.18","10.19"];
 var PK9_FOR_C10=["10.1","10.2","10.3","10.4","10.5","10.6","10.9","10.10","10.11","10.12","10.13"];
 var PK9_FOR_C11=["9.4","9.5","9.6","9.7","9.8","9.9"];
 var PK9_FOR_C12=["12.1","12.2","12.3","12.4"];
-var PK9_FOR_C13=["11.1","11.2","11.3","11.4","11.5","11.6","11.7","11.8","11.9","11.10"];
+/* Ruling 5 amendment, November 26, 2026: indicators 11.7 to 11.10 left
+   the registry scope (project outcomes, assessed through the project),
+   so the Unit 9 data cluster list now runs 11.1 to 11.6 only. The PK
+   centre-measures and graphing-data entries that carried 11.8 or 11.9 as
+   their E tag now carry no indicator tag; their skills are unchanged,
+   and the entries whose pkFor named 11.9 now take this cluster list. */
+var PK9_FOR_C13=["11.1","11.2","11.3","11.4","11.5","11.6"];
 var PKT9={
   "u1-pk-ooo-evaluate":{src:"Math 8 indicator 6.27",group:"integer-operations",for:PK9_FOR_C1},
   "u1-pk-identify-operation":{src:"Math 8 indicator 6.26",group:"integer-operations",for:PK9_FOR_C1},
@@ -1909,7 +2054,7 @@ var PKT9={
   "u5-pk-numberline-place":{src:"Math 7 indicators 3.1 and 3.4",group:"ordering-numbers",for:PK9_FOR_C7},
   "u5-pk-misplaced":{src:"Math 7 indicators 3.3 and 3.6",group:"ordering-numbers",for:PK9_FOR_C7},
   "u6-pk-pattern-expression":{src:"Math 7 indicator 7.1",group:"patterns",for:PK9_FOR_C8},
-  "u6-pk-two-points-evaluate":{src:"Math 8 indicators 7.2 and 7.3",group:"patterns",for:PK9_FOR_C8},
+  "u6-pk-two-points-evaluate":{src:"Enrichment on this course: the Math 8 guide never teaches deriving an equation from two points (provenance corrected November 26, 2026)",group:"patterns",for:PK9_FOR_C8},
   "u6-pk-table-missing":{src:"Math 8 indicator 7.2",group:"tables-and-graphs",for:PK9_FOR_C8},
   "u6-pk-missing-pair":{src:"Math 8 indicator 7.3",group:"tables-and-graphs",for:PK9_FOR_C8},
   "u6-pk-construct-graph":{src:"Math 8 indicator 7.4",group:"tables-and-graphs",for:PK9_FOR_C8},
@@ -1945,10 +2090,15 @@ var PKT9={
   "u3-pk-related-division":{src:"Mathematics 5 indicator MA5.5.19 (authored for this tranche; no banked source exists)",group:"repeated-multiplication",for:PK9_FOR_C4},
   "u3-pk-doubling-step":{src:"Mathematics 5 indicator MA5.5.16 (authored for this tranche; no banked source exists)",group:"repeated-multiplication",for:PK9_FOR_C4},
   "u3-pk-annex-zeros":{src:"Mathematics 5 indicator MA5.5.18 (authored for this tranche; no banked source exists)",group:"repeated-multiplication",for:PK9_FOR_C4},
-  "u9-gap-freq-mean-cr":{src:"Math 7 indicators 11.6 and 11.9",group:"freq-table",for:["11.9"]},
-  "u9-gap-freq-mean-mc":{src:"Math 7 indicators 11.6 and 11.9",group:"freq-table",for:["11.9"]},
-  "u9-gap-mean-diff-cr":{src:"Math 7 indicators 11.6 and 11.9",group:"centre-measures",for:["11.9"]},
+  "u9-gap-freq-mean-cr":{src:"Math 7 indicators 11.6 and 11.9",group:"freq-table",for:PK9_FOR_C13},
+  "u9-gap-freq-mean-mc":{src:"Math 7 indicators 11.6 and 11.9",group:"freq-table",for:PK9_FOR_C13},
+  "u9-gap-mean-diff-cr":{src:"Math 7 indicators 11.6 and 11.9",group:"centre-measures",for:PK9_FOR_C13},
   "u9-gap-expected-freq-cr":{src:"Math 7 indicators 12.6 and 12.7",group:"expected-count",for:["12.4"]},
+  /* Metadata completed November 26, 2026: the two entries flagged by ruling 2 of the
+     Math 9 guide audit (bank-fix.js tail) carried pkFlag only; they take their tranche
+     metadata here like the November 13, 2026 flags above. */
+  "u1-gap-mean-target-cr":{src:"Math 7 indicators 11.6 and 11.9",group:"centre-measures",for:PK9_FOR_C13},
+  "u9-gap-complement-pct-cr":{src:"Math 8 indicator 12.3",group:"probability-forms",for:PK9_FOR_C12},
   "u9-gap-win-points-cr":{src:"Math 7 indicators 12.6 and 12.7",group:"expected-count",for:["12.4"]}
 };
 BANK.forEach(function(e){var t=PKT9[e.id];if(t){e.pkFlag=true;e.pkSrc=t.src;e.pkFor=t.for.slice();e.pkGroup=t.group;}});
@@ -2061,9 +2211,11 @@ function u3plain(n, d) { var r = u3red(n, d); n = r[0]; d = r[1]; if (d === 1) r
 function u3areaSVG(n1, d1, n2, d2) {
   var W = 252, H = 144, cw = W / d2, ch = H / d1, cells = "";
   for (var r = 0; r < d1; r++) for (var c = 0; c < d2; c++) {
-    var fill = "none";
-    if (c < n2 && r < n1) fill = FIG_ACC; else if (c < n2) fill = FIG_SHADE;
-    cells += "<rect x='" + (c * cw) + "' y='" + (r * ch) + "' width='" + cw + "' height='" + ch + "' fill='" + fill + "' fill-opacity='" + (fill === FIG_ACC ? "0.55" : "1") + "' stroke='" + FIG_INK + "' stroke-width='1'/>";
+    var inRow = r < n1, inCol = c < n2, fill = "none", op = "1";
+    if (inRow && inCol) { fill = FIG_ACC; op = "0.55"; }
+    else if (inCol) fill = FIG_SHADE;
+    else if (inRow) { fill = FIG_ALT; op = "0.4"; }
+    cells += "<rect x='" + (c * cw) + "' y='" + (r * ch) + "' width='" + cw + "' height='" + ch + "' fill='" + fill + "' fill-opacity='" + op + "' stroke='" + FIG_INK + "' stroke-width='1'/>";
   }
   return "<svg viewBox='0 0 252 144' width='252' height='144' xmlns='http://www.w3.org/2000/svg'>" + cells + "<rect x='0' y='0' width='252' height='144' fill='none' stroke='" + FIG_INK + "' stroke-width='2.5'/></svg>";
 }
@@ -2401,9 +2553,18 @@ E("u1-pkf-div-decimals", 1, ["3.1"], 1, "gen", function(){
   ];
   var useDecDiv=ri(0,1)===0;
   var dv=useDecDiv?ri(3,9)/10:ri(3,9);
-  var q=ri(125,2400)/100;
+  /* Constraint, November 26, 2026 (Jason's ruling 8 on the Math 9 guide audit):
+     the decimal divisor mode no longer shares the count contexts above, which
+     dealt "split equally among 0.8 friends" and "cut into 0.6 equal pieces".
+     It uses size contexts instead (each piece or bottle has a size), and the
+     answer is a whole-number count, q=ri(4,30), the same fix as Math 7's
+     u3-div-decimals. The whole-number divisor mode keeps the count contexts. */
+  var q=useDecDiv?ri(4,30):ri(125,2400)/100;
   var dvd=q*dv;
-  var c=pick(ctxs);
+  var c=useDecDiv?pick([
+    {s:"A rope %D m long is cut into pieces that are each %V m long. How many pieces are cut?"},
+    {s:"A jug holds %D L of juice, poured into bottles that each hold %V L. How many bottles are filled?"}
+  ]):pick(ctxs);
   var prompt=c.s.replace("%D",fmt(dvd,3)).replace("%V",fmt(dv,1));
   var money=c.s.indexOf("$")>=0;
   var pool=[q*10,q/10,q+dv,q- dv];
@@ -2615,7 +2776,7 @@ E("u5-pkf-solve-context-problem", 5, ["8.17"], 2, "gen", function () {
   return numq(ctx.q, x, 0.01, sol, { mode: "solve-context-problem", a: a, b: b, c: c, unit: ctx.unit });
 }, ["Write an equation first: one-time fee plus per-unit charge times the unknown, equal to the total.","Subtract the fee from the total, then divide what is left by the per-unit charge."]);
 
-E("u9-pkf-mean-basic", 9, ["11.9"], 1, "gen", function(){
+E("u9-pkf-mean-basic", 9, [], 1, "gen", function(){
   var ctx=pick(["quiz scores","laps swum each day","pages read each day","points scored each game","seedlings sprouting each day"]);
   var n=pick([5,5,6]);var vals=[];for(var i=0;i<n;i++)vals.push(ri(2,14));
   var m=u7mean(vals);var ms=fmt(m);
@@ -2630,7 +2791,7 @@ E("u9-pkf-mean-basic", 9, ["11.9"], 1, "gen", function(){
   return q;
 }, ["The mean is the total of all the values divided by how many values there are.","Start by adding all the values together."]);
 
-E("u9-pkf-median-mode", 9, ["11.9"], 1, "gen", function(){
+E("u9-pkf-median-mode", 9, [], 1, "gen", function(){
   var askMode=Math.random()<0.5;
   var base=ri(3,9);var vals;
   if(askMode){var modeV=ri(2,12);var others=[];while(others.length<4){var v=ri(1,15);if(v!==modeV&&others.indexOf(v)<0)others.push(v);}vals=shuffle([modeV,modeV,modeV].concat(others.slice(0,3)));
@@ -2651,7 +2812,7 @@ E("u9-pkf-median-mode", 9, ["11.9"], 1, "gen", function(){
     "Order the values: "+srt.join(", ")+". With "+n+" values, the middle position holds <b>"+fmt(med)+"</b>.",{mode:"median"});
 }, ["Order the values first for the median; count frequencies for the mode.","Start by rewriting the data set in increasing order."]);
 
-E("u9-pkf-range-basic", 9, ["11.9"], 1, "gen", function(){
+E("u9-pkf-range-basic", 9, [], 1, "gen", function(){
   var ctx=pick(["daily high temperatures in degrees","heights of plants in centimetres","race times in seconds","numbers of pets per household","goals scored each week"]);
   var lo=ri(2,10),hi=lo+ri(4,14);var vals=[lo,hi];var n=ri(4,6);for(var i=0;i<n;i++)vals.push(ri(lo,hi));vals=shuffle(vals);
   var r=hi-lo;
@@ -2690,8 +2851,27 @@ var PKT9S={
   "u5-pkf-solve-distributive":{src:"math-8:8.5",group:"equation-solving",for:PK9_FOR_C6},
   "u5-pkf-solve-div-plus":{src:"math-8:8.4",group:"equation-solving",for:PK9_FOR_C6},
   "u5-pkf-solve-context-problem":{src:"math-8:8.7",group:"equation-solving",for:PK9_FOR_C6},
-  "u9-pkf-mean-basic":{src:"math-7:11.6",group:"centre-measures",for:["11.9"]},
-  "u9-pkf-median-mode":{src:"math-7:11.6",group:"centre-measures",for:["11.9"]},
-  "u9-pkf-range-basic":{src:"math-7:11.7",group:"centre-measures",for:["11.9"]}
+  "u9-pkf-mean-basic":{src:"math-7:11.6",group:"centre-measures",for:PK9_FOR_C13},
+  "u9-pkf-median-mode":{src:"math-7:11.6",group:"centre-measures",for:PK9_FOR_C13},
+  "u9-pkf-range-basic":{src:"math-7:11.7",group:"centre-measures",for:PK9_FOR_C13}
 };
 BANK.forEach(function(e){var t=PKT9S[e.id];if(t){e.pkFlag=true;e.pkSrc=t.src;e.pkFor=t.for.slice();e.pkGroup=t.group;}});
+
+/* Enrichment flags (November 26, 2026, Jason's rulings on the Math 9 guide
+   audit): the entries named below are kept in the bank as enrichment, the
+   house mechanism from the November 13, 2026 ruling. The flag is a property
+   on the entry, set here in the bank module the way the enrich flags are set
+   in Math 2201's bank-u7.js; flagged entries stay out of practice draws and
+   composed papers unless enrichment is deliberately included. Ruling 1a:
+   u3-gap-laws-mc and u3-gap-simplify-sub-cr (fully symbolic exponent work;
+   the guide's Unit 3 uses integral bases). Ruling 1c: u3-gap-sci-product-cr
+   (scientific notation products) and u3-gap-solve-exponent-cr (solving for
+   an exponent; the guide's work is forward-only). Ruling 3c:
+   u6-pk-two-points-evaluate (deriving an equation from two points is not
+   taught in Grade 8; its PK provenance is corrected above). Ruling 6:
+   u8-gap-cyclic-diag-cr (the cyclic quadrilateral theorem, never stated in
+   the guide) and the reflex family u8-inscribed-reflex,
+   u8-gap-reflex-arc-cr and u8-gap-two-theorems-mc (reflex central angles
+   and inscribed angles on a major arc, past the guide's ordinary cases). */
+var ENRICH9 = ["u3-gap-laws-mc", "u3-gap-simplify-sub-cr", "u3-gap-sci-product-cr", "u3-gap-solve-exponent-cr", "u6-pk-two-points-evaluate", "u8-gap-cyclic-diag-cr", "u8-inscribed-reflex", "u8-gap-reflex-arc-cr", "u8-gap-two-theorems-mc"];
+BANK.forEach(function(e){if(ENRICH9.indexOf(e.id)>=0)e.enrich=true;});

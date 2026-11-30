@@ -468,6 +468,7 @@ E("u1-between-two", 1, ["3.2"], 1, "gen", function () {
 }, ["Un nombre entre deux autres est plus grand que le plus petit et plus petit que le plus grand.", "Compare chaque choix avec les deux bornes, une à la fois."]);
 
 // 3. L2, 6.1, CR 3: add or subtract fractions in context, answer as a decimal.
+// Solution display fix Nov 29, 2026: the solution's decimal conversion and final restatement used fmtD's default 2 decimals, so exact answers printed rounded (63/40 = 1,575 shown as 1,58 against the key 1,575). The answer now prints at 3 decimals; every result denominator dealt (an lcm of pairs from 2, 4, 5, 8, 10, 20, so at most 40) terminates within 3 decimals, so the display is exact on every deal. Key unchanged. (Mirror of the math-9 fix.)
 E("u1-frac-context", 1, ["6.1"], 1, "gen", function () {
   var dens = [2, 4, 5, 8, 10, 20];
   var d1 = pick(dens), d2 = pick(dens);
@@ -485,7 +486,7 @@ E("u1-frac-context", 1, ["6.1"], 1, "gen", function () {
   var prompt = sub
     ? "Un projet commence avec " + u1frac(n1, d1) + " " + thing + ". Ensuite, on utilise " + u1frac(n2, d2) + " " + thing + ". Combien en reste-t-il ? Donne ta réponse sous forme décimale."
     : "Un projet utilise " + u1frac(n1, d1) + " " + thing + " le matin et " + u1frac(n2, d2) + " " + thing + " l'après-midi. Combien utilise-t-on en tout ? Donne ta réponse sous forme décimale.";
-  var solution = "Utilise le dénominateur commun \\(" + lcm + "\\) : \\[ \\begin{aligned} " + FR(n1, d1) + (sub ? " - " : " + ") + FR(n2, d2) + " &= " + FR(e1, lcm) + (sub ? " - " : " + ") + FR(e2, lcm) + " \\\\ &= " + FR(resN, lcm) + " = " + fmtD(ans) + " \\end{aligned} \\] Donc la réponse est <b>" + fmtD(ans) + "</b>.";
+  var solution = "Utilise le dénominateur commun \\(" + lcm + "\\) : \\[ \\begin{aligned} " + FR(n1, d1) + (sub ? " - " : " + ") + FR(n2, d2) + " &= " + FR(e1, lcm) + (sub ? " - " : " + ") + FR(e2, lcm) + " \\\\ &= " + FR(resN, lcm) + " = " + fmtD(ans, 3) + " \\end{aligned} \\] Donc la réponse est <b>" + fmtD(ans, 3) + "</b>.";
   return numq(prompt, ans, 0.01, solution, { mode: sub ? "sub-frac-ctx" : "add-frac-ctx", a: n1, b: d1, c: n2, d: d2 });
 }, ["Des fractions avec des dénominateurs différents ont d'abord besoin d'un dénominateur commun.", "Écris les deux fractions avec le plus petit dénominateur commun, puis combine les numérateurs."]);
 
@@ -660,6 +661,7 @@ E("u1-ordering-reasoning-var", 1, ["3.1", "3.2"], 3, "var", varset([
 ]), ["Pour une valeur à mi-chemin, fais la moyenne des deux bornes.", "Compare chaque valeur d'un ensemble, en surveillant les signes et les décimales périodiques, avant de choisir."]);
 
 // 9. L3, 6.1, CR 3: multi-step problem, numq.
+// Solution display fix Nov 29, 2026: the distance mode's worked solution formatted each term and the total with fmtD's default 2 decimals, so exact values printed rounded (27/8 as 3,38, total 13,38 against the key 13,375). Terms and total now print at 3 decimals; every denominator dealt (2, 4, 5, 8, 10) terminates within 3 decimals, so the displayed arithmetic is exact on every deal. Key unchanged. (Mirror of the math-9 fix.)
 E("u1-multistep-rational", 1, ["6.1"], 3, "gen", function () {
   var mode = ri(0, 2);
   if (mode === 0) {
@@ -681,7 +683,7 @@ E("u1-multistep-rational", 1, ["6.1"], 3, "gen", function () {
   var nA = ri(3, 30), nB = ri(3, 30), nC = ri(3, 30);
   var ansD = u1round(nA / dA + nB / dB + nC / dC, 4);
   var promptD = "Lors d'une randonnée de trois jours, un groupe marche " + u1frac(nA, dA) + " km le jour 1, " + u1frac(nB, dB) + " km le jour 2 et " + u1frac(nC, dC) + " km le jour 3. Détermine la distance totale marchée, en kilomètres, sous forme décimale.";
-  var solD = "Additionne les trois distances sous forme décimale : \\[ \\begin{aligned} " + FR(nA, dA) + " + " + FR(nB, dB) + " + " + FR(nC, dC) + " &= " + fmtD(u1round(nA / dA, 4)) + " + " + fmtD(u1round(nB / dB, 4)) + " + " + fmtD(u1round(nC / dC, 4)) + " \\\\ &= " + fmtD(ansD) + " \\end{aligned} \\] Donc la distance totale est <b>" + fmtD(ansD) + " km</b>.";
+  var solD = "Additionne les trois distances sous forme décimale : \\[ \\begin{aligned} " + FR(nA, dA) + " + " + FR(nB, dB) + " + " + FR(nC, dC) + " &= " + fmtD(u1round(nA / dA, 4), 3) + " + " + fmtD(u1round(nB / dB, 4), 3) + " + " + fmtD(u1round(nC / dC, 4), 3) + " \\\\ &= " + fmtD(ansD, 3) + " \\end{aligned} \\] Donc la distance totale est <b>" + fmtD(ansD, 3) + " km</b>.";
   return numq(promptD, ansD, 0.01, solD, { mode: "distance-3day", a: nA, b: nB, c: nC });
 }, ["Divise le problème en un changement ou une partie à la fois, dans l'ordre.", "Pars de la valeur de départ et applique chaque étape avant de passer à la suivante."]);
 
@@ -1486,6 +1488,7 @@ E("u3-two-laws-evaluate", 3, ["3.12"], 1, "gen", function () {
     { mode: "two-laws-" + mode, a: a });
 }, ["Utilise une loi des exposants pour écrire d'abord l'expression comme une seule puissance.", "Combine les exposants avec la loi qui correspond, puis calcule cette puissance."]);
 
+// Solution display fix Nov 29, 2026 (quotDec mode only): the squared value printed with fmtD's default 2 decimals, so exact values showed rounded (1,75^2 = 3,0625 shown as 3,06 against the key 3,0625). dval now prints at 4 decimals; every dealt dv has at most 2 decimals, so its square has at most 4 and the display is exact on every deal. Key unchanged. (Mirror of the math-9 fix.)
 E("u3-power-of-product-quotient", 3, ["3.12"], 1, "gen", function () {
   var mode = pick(["prod", "prod", "quotInt", "quotDec"]);
   if (mode === "prod") {
@@ -1506,7 +1509,7 @@ E("u3-power-of-product-quotient", 3, ["3.12"], 1, "gen", function () {
   var dpairs = [[3, 2], [5, 2], [7, 2], [9, 2], [5, 4], [3, 4], [7, 4], [9, 4], [6, 4], [10, 4]];
   var dp = pick(dpairs), dv = dp[0] / dp[1], dval = dv * dv;
   return numq("Calcule \\((" + dp[0] + "\\div " + dp[1] + ")^{2}\\). Donne ta réponse comme nombre décimal.", dval, 0.01,
-    "Calcule d'abord la valeur entre parenthèses, puis mets-la au carré : \\[ \\begin{aligned} (" + dp[0] + "\\div " + dp[1] + ")^{2} &= " + fmtD(dv) + "^{2} \\\\ &= " + fmtD(dval) + " \\end{aligned} \\] Donc la valeur est <b>" + fmtD(dval) + "</b>.",
+    "Calcule d'abord la valeur entre parenthèses, puis mets-la au carré : \\[ \\begin{aligned} (" + dp[0] + "\\div " + dp[1] + ")^{2} &= " + fmtD(dv) + "^{2} \\\\ &= " + fmtD(dval, 4) + " \\end{aligned} \\] Donc la valeur est <b>" + fmtD(dval, 4) + "</b>.",
     { mode: "power-of-quotient-dec", a: dp[0], b: dp[1], n: 2 });
 }, ["Commence par la valeur entre parenthèses.", "Calcule entre les parenthèses, puis applique la puissance extérieure à cette valeur."]);
 

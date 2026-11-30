@@ -5,9 +5,28 @@
 // CRMARKS: u3-power-of-product-quotient=3
 // CRMARKS: u3-sum-of-powers=3
 // CRMARKS: u3-difference-of-powers=2
-// CRMARKS: u3-find-the-error=2
 // CRMARKS: u3-three-laws-evaluate=3
 // CRMARKS: u3-law-then-sum-difference=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u3-repeated-multiplication=2
+// CRMARKS: u3-power-from-repeated=2
+// CRMARKS: u3-interchanged-base-exponent=2
+// CRMARKS: u3-parentheses-sign=2
+// CRMARKS: u3-zero-exponent=2
+// CRMARKS: u3-product-law=2
+// CRMARKS: u3-quotient-law=2
+// CRMARKS: u3-power-of-power-law=2
+// CRMARKS: u3-explanations-var=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u3-repeated-multiplication=a
+// BIMODAL: u3-power-from-repeated=a
+// BIMODAL: u3-interchanged-base-exponent=a
+// BIMODAL: u3-parentheses-sign=a
+// BIMODAL: u3-zero-exponent=a
+// BIMODAL: u3-product-law=a
+// BIMODAL: u3-quotient-law=a
+// BIMODAL: u3-power-of-power-law=a
+// BIMODAL: u3-explanations-var=b
 /* Unit 3: Powers and Exponent Laws */
 // Unit 3: Powers and Exponent Laws
 
@@ -280,6 +299,7 @@ E("u3-two-laws-evaluate", 3, ["3.12"], 1, "gen", function () {
     { mode: "two-laws-" + mode, a: a });
 }, ["Use an exponent law to write the expression as one power first.", "Combine the exponents with the matching law, then evaluate that power."]);
 
+// Solution display fix Nov 29, 2026 (quotDec mode only): the squared value printed with fmt's default 2 decimals, so exact values showed rounded (1.75^2 = 3.0625 shown as 3.06 against the key 3.0625). dval now prints at 4 decimals; every dealt dv has at most 2 decimals, so its square has at most 4 and the display is exact on every deal. Key unchanged.
 E("u3-power-of-product-quotient", 3, ["3.12"], 1, "gen", function () {
   var mode = pick(["prod", "prod", "quotInt", "quotDec"]);
   if (mode === "prod") {
@@ -300,7 +320,7 @@ E("u3-power-of-product-quotient", 3, ["3.12"], 1, "gen", function () {
   var dpairs = [[3, 2], [5, 2], [7, 2], [9, 2], [5, 4], [3, 4], [7, 4], [9, 4], [6, 4], [10, 4]];
   var dp = pick(dpairs), dv = dp[0] / dp[1], dval = dv * dv;
   return numq("Evaluate \\((" + dp[0] + "\\div " + dp[1] + ")^{2}\\). Give your answer as a decimal.", dval, 0.01,
-    "Work out the value inside the brackets first, then square it: \\[ \\begin{aligned} (" + dp[0] + "\\div " + dp[1] + ")^{2} &= " + fmt(dv) + "^{2} \\\\ &= " + fmt(dval) + " \\end{aligned} \\] So the value is <b>" + fmt(dval) + "</b>.",
+    "Work out the value inside the brackets first, then square it: \\[ \\begin{aligned} (" + dp[0] + "\\div " + dp[1] + ")^{2} &= " + fmt(dv) + "^{2} \\\\ &= " + fmt(dval, 4) + " \\end{aligned} \\] So the value is <b>" + fmt(dval, 4) + "</b>.",
     { mode: "power-of-quotient-dec", a: dp[0], b: dp[1], n: 2 });
 }, ["Start with the value inside the brackets.", "Calculate inside the brackets, then apply the outside power to that value."]);
 
@@ -426,7 +446,11 @@ E("u3-law-then-sum-difference", 3, ["3.13", "3.14"], 3, "gen", function () {
     { mode: "law-then-" + word, a: a, m: m, n: n, p: p });
 }, ["Simplify any power that needs a law before you combine values.", "Start with the power of a power, then evaluate each part."]);
 
-E("u3-explanations-var", 3, ["3.5", "3.8"], 3, "var", varset([
+/* Level retagged 3 to 2, Nov 26, 2026 (Jason's ruling on a dealt
+   instance: "this is level 2, at best"): each variant asks the
+   student to recognize the taught meaning of a power or of the
+   base, a set method applied, not a path the student must find. */
+E("u3-explanations-var", 3, ["3.5", "3.8"], 2, "var", varset([
   function () {
     return mcq("Which explanation shows why \\(2^{3}\\) and \\(3^{2}\\) have different values?",
       { t: "\\(2^{3}=2\\times 2\\times 2=8\\) while \\(3^{2}=3\\times 3=9\\)", fb: "Correct. The repeated multiplication is different in each power." },

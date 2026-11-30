@@ -397,6 +397,7 @@ E("u1-between-two", 1, ["3.2"], 1, "gen", function () {
 }, ["A number between two others is bigger than the smaller one and smaller than the bigger one.", "Compare each choice with both endpoints, one at a time."]);
 
 // 3. L2, 6.1, CR 3: add or subtract fractions in context, answer as a decimal.
+// Solution display fix Nov 29, 2026: the solution's decimal conversion and final restatement used fmt's default 2 decimals, so exact answers printed rounded (63/40 = 1.575 shown as 1.58 against the key 1.575). The answer now prints at 3 decimals; every result denominator dealt (an lcm of pairs from 2, 4, 5, 8, 10, 20, so at most 40) terminates within 3 decimals, so the display is exact on every deal. Key unchanged.
 E("u1-frac-context", 1, ["6.1"], 1, "gen", function () {
   var dens = [2, 4, 5, 8, 10, 20];
   var d1 = pick(dens), d2 = pick(dens);
@@ -414,7 +415,7 @@ E("u1-frac-context", 1, ["6.1"], 1, "gen", function () {
   var prompt = sub
     ? "A project starts with " + u1frac(n1, d1) + " " + thing + ". Then " + u1frac(n2, d2) + " " + thing + " is used. How much is left? Give your answer as a decimal."
     : "A project uses " + u1frac(n1, d1) + " " + thing + " in the morning and " + u1frac(n2, d2) + " " + thing + " in the afternoon. How much is used in total? Give your answer as a decimal.";
-  var solution = "Use the common denominator \\(" + lcm + "\\): \\[ \\begin{aligned} " + FR(n1, d1) + (sub ? " - " : " + ") + FR(n2, d2) + " &= " + FR(e1, lcm) + (sub ? " - " : " + ") + FR(e2, lcm) + " \\\\ &= " + FR(resN, lcm) + " = " + fmt(ans) + " \\end{aligned} \\] So the answer is <b>" + fmt(ans) + "</b>.";
+  var solution = "Use the common denominator \\(" + lcm + "\\): \\[ \\begin{aligned} " + FR(n1, d1) + (sub ? " - " : " + ") + FR(n2, d2) + " &= " + FR(e1, lcm) + (sub ? " - " : " + ") + FR(e2, lcm) + " \\\\ &= " + FR(resN, lcm) + " = " + fmt(ans, 3) + " \\end{aligned} \\] So the answer is <b>" + fmt(ans, 3) + "</b>.";
   return numq(prompt, ans, 0.01, solution, { mode: sub ? "sub-frac-ctx" : "add-frac-ctx", a: n1, b: d1, c: n2, d: d2 });
 }, ["Fractions with different denominators need a common denominator first.", "Rewrite both fractions with the least common denominator, then combine the numerators."]);
 
@@ -589,6 +590,7 @@ E("u1-ordering-reasoning-var", 1, ["3.1", "3.2"], 3, "var", varset([
 ]), ["For a halfway value, average the two endpoints.", "Compare every value in a set, watching signs and repeating decimals, before choosing."]);
 
 // 9. L3, 6.1, CR 3: multi-step problem, numq.
+// Solution display fix Nov 29, 2026: the distance mode's worked solution formatted each term and the total with fmt's default 2 decimals, so exact values printed rounded (27/8 as 3.38, total 13.38 against the key 13.375). Terms and total now print at 3 decimals; every denominator dealt (2, 4, 5, 8, 10) terminates within 3 decimals, so the displayed arithmetic is exact on every deal. Key unchanged. (Same fix as math-2200 u5-pk-multistep-rational, which was borrowed from this entry.)
 E("u1-multistep-rational", 1, ["6.1"], 3, "gen", function () {
   var mode = ri(0, 2);
   if (mode === 0) {
@@ -610,7 +612,7 @@ E("u1-multistep-rational", 1, ["6.1"], 3, "gen", function () {
   var nA = ri(3, 30), nB = ri(3, 30), nC = ri(3, 30);
   var ansD = u1round(nA / dA + nB / dB + nC / dC, 4);
   var promptD = "On a three day hike, a group walks " + u1frac(nA, dA) + " km on day 1, " + u1frac(nB, dB) + " km on day 2, and " + u1frac(nC, dC) + " km on day 3. Determine the total distance walked, in kilometres, as a decimal.";
-  var solD = "Add the three distances as decimals: \\[ \\begin{aligned} " + FR(nA, dA) + " + " + FR(nB, dB) + " + " + FR(nC, dC) + " &= " + fmt(u1round(nA / dA, 4)) + " + " + fmt(u1round(nB / dB, 4)) + " + " + fmt(u1round(nC / dC, 4)) + " \\\\ &= " + fmt(ansD) + " \\end{aligned} \\] So the total distance is <b>" + fmt(ansD) + " km</b>.";
+  var solD = "Add the three distances as decimals: \\[ \\begin{aligned} " + FR(nA, dA) + " + " + FR(nB, dB) + " + " + FR(nC, dC) + " &= " + fmt(u1round(nA / dA, 4), 3) + " + " + fmt(u1round(nB / dB, 4), 3) + " + " + fmt(u1round(nC / dC, 4), 3) + " \\\\ &= " + fmt(ansD, 3) + " \\end{aligned} \\] So the total distance is <b>" + fmt(ansD, 3) + " km</b>.";
   return numq(promptD, ansD, 0.01, solD, { mode: "distance-3day", a: nA, b: nB, c: nC });
 }, ["Break the problem into one change or part at a time, in order.", "Start from the opening value and apply each step before moving to the next."]);
 
@@ -1304,6 +1306,7 @@ E("u3-two-laws-evaluate", 3, ["3.12"], 1, "gen", function () {
     { mode: "two-laws-" + mode, a: a });
 }, ["Use an exponent law to write the expression as one power first.", "Combine the exponents with the matching law, then evaluate that power."]);
 
+// Solution display fix Nov 29, 2026 (quotDec mode only): the squared value printed with fmt's default 2 decimals, so exact values showed rounded (1.75^2 = 3.0625 shown as 3.06 against the key 3.0625). dval now prints at 4 decimals; every dealt dv has at most 2 decimals, so its square has at most 4 and the display is exact on every deal. Key unchanged.
 E("u3-power-of-product-quotient", 3, ["3.12"], 1, "gen", function () {
   var mode = pick(["prod", "prod", "quotInt", "quotDec"]);
   if (mode === "prod") {
@@ -1324,7 +1327,7 @@ E("u3-power-of-product-quotient", 3, ["3.12"], 1, "gen", function () {
   var dpairs = [[3, 2], [5, 2], [7, 2], [9, 2], [5, 4], [3, 4], [7, 4], [9, 4], [6, 4], [10, 4]];
   var dp = pick(dpairs), dv = dp[0] / dp[1], dval = dv * dv;
   return numq("Evaluate \\((" + dp[0] + "\\div " + dp[1] + ")^{2}\\). Give your answer as a decimal.", dval, 0.01,
-    "Work out the value inside the brackets first, then square it: \\[ \\begin{aligned} (" + dp[0] + "\\div " + dp[1] + ")^{2} &= " + fmt(dv) + "^{2} \\\\ &= " + fmt(dval) + " \\end{aligned} \\] So the value is <b>" + fmt(dval) + "</b>.",
+    "Work out the value inside the brackets first, then square it: \\[ \\begin{aligned} (" + dp[0] + "\\div " + dp[1] + ")^{2} &= " + fmt(dv) + "^{2} \\\\ &= " + fmt(dval, 4) + " \\end{aligned} \\] So the value is <b>" + fmt(dval, 4) + "</b>.",
     { mode: "power-of-quotient-dec", a: dp[0], b: dp[1], n: 2 });
 }, ["Start with the value inside the brackets.", "Calculate inside the brackets, then apply the outside power to that value."]);
 
@@ -8134,6 +8137,7 @@ E("u1-pk-divide-fractions", 1, ["6.1"], 1, "gen", function () {
     ],
     solution, { mode: "div-frac-frac", n1: P.n1, d1: P.d1, n2: P.n2, d2: P.d2 });
 }, ["Division by a fraction means multiply by its reciprocal.", "Flip only the second fraction, the divisor."]);
+// Solution display fix Nov 29, 2026: the final value printed with fmt's default 2 decimals, so exact values showed rounded (4.625 shown as 4.63 against the key 4.625). The generator already guarantees the value terminates within 3 decimals, and it now prints at 3 decimals, exact on every deal. Key unchanged.
 E("u1-pk-ooo-fractions", 1, ["6.2"], 2, "gen", function () {
   var P = null;
   for (var t = 0; t < 300 && !P; t++) {
@@ -8147,7 +8151,7 @@ E("u1-pk-ooo-fractions", 1, ["6.2"], 2, "gen", function () {
   if (!P) P = { n1: 1, d1: 2, n2: 3, d2: 4, w: 2, val: 2 };
   var prompt = "Evaluate: \\(" + FR(P.n1, P.d1) + " + " + FR(P.n2, P.d2) + " \\times " + P.w + "\\). Give your answer as a decimal.";
   var prod = u3red(P.n2 * P.w, P.d2);
-  var solution = "Multiplication is done before addition: \\[ \\begin{aligned} " + FR(P.n1, P.d1) + " + " + FR(P.n2, P.d2) + " \\times " + P.w + " &= " + FR(P.n1, P.d1) + " + " + FR(prod[0], prod[1]) + " \\\\ &= " + fmt(P.val) + " \\end{aligned} \\] So the value is <b>" + fmt(P.val) + "</b>.";
+  var solution = "Multiplication is done before addition: \\[ \\begin{aligned} " + FR(P.n1, P.d1) + " + " + FR(P.n2, P.d2) + " \\times " + P.w + " &= " + FR(P.n1, P.d1) + " + " + FR(prod[0], prod[1]) + " \\\\ &= " + fmt(P.val, 3) + " \\end{aligned} \\] So the value is <b>" + fmt(P.val, 3) + "</b>.";
   return numq(prompt, P.val, 0.01, solution, { mode: "ooo-frac", n1: P.n1, d1: P.d1, n2: P.n2, d2: P.d2, w: P.w });
 }, ["Multiplication comes before addition in the order of operations.", "First work out the fraction times the whole number."]);
 E("u1-pk-add-sub-decimals", 1, ["6.1"], 1, "gen", function(){

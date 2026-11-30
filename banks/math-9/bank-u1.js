@@ -5,9 +5,10 @@
 // CRMARKS: u1-money-decimals=3
 // CRMARKS: u1-ooo-evaluate-mc=3
 // CRMARKS: u1-ooo-calculator=2
-// CRMARKS: u1-ooo-first-error=2
 // CRMARKS: u1-ordering-reasoning-var=2
 // CRMARKS: u1-multistep-rational=3
+// BIMODAL: u1-ordering-reasoning-var=a
+// BIMODAL: u1-ooo-evaluate-mc=a
 /* Unit 1: Rational Numbers */
 // Unit 1: Rational Numbers (Math 9, NL). Entries only; helpers prefixed u1.
 function u1gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
@@ -94,6 +95,7 @@ E("u1-between-two", 1, ["3.2"], 1, "gen", function () {
 }, ["A number between two others is bigger than the smaller one and smaller than the bigger one.", "Compare each choice with both endpoints, one at a time."]);
 
 // 3. L2, 6.1, CR 3: add or subtract fractions in context, answer as a decimal.
+// Solution display fix Nov 29, 2026: the solution's decimal conversion and final restatement used fmt's default 2 decimals, so exact answers printed rounded (63/40 = 1.575 shown as 1.58 against the key 1.575). The answer now prints at 3 decimals; every result denominator dealt (an lcm of pairs from 2, 4, 5, 8, 10, 20, so at most 40) terminates within 3 decimals, so the display is exact on every deal. Key unchanged.
 E("u1-frac-context", 1, ["6.1"], 1, "gen", function () {
   var dens = [2, 4, 5, 8, 10, 20];
   var d1 = pick(dens), d2 = pick(dens);
@@ -111,7 +113,7 @@ E("u1-frac-context", 1, ["6.1"], 1, "gen", function () {
   var prompt = sub
     ? "A project starts with " + u1frac(n1, d1) + " " + thing + ". Then " + u1frac(n2, d2) + " " + thing + " is used. How much is left? Give your answer as a decimal."
     : "A project uses " + u1frac(n1, d1) + " " + thing + " in the morning and " + u1frac(n2, d2) + " " + thing + " in the afternoon. How much is used in total? Give your answer as a decimal.";
-  var solution = "Use the common denominator \\(" + lcm + "\\): \\[ \\begin{aligned} " + FR(n1, d1) + (sub ? " - " : " + ") + FR(n2, d2) + " &= " + FR(e1, lcm) + (sub ? " - " : " + ") + FR(e2, lcm) + " \\\\ &= " + FR(resN, lcm) + " = " + fmt(ans) + " \\end{aligned} \\] So the answer is <b>" + fmt(ans) + "</b>.";
+  var solution = "Use the common denominator \\(" + lcm + "\\): \\[ \\begin{aligned} " + FR(n1, d1) + (sub ? " - " : " + ") + FR(n2, d2) + " &= " + FR(e1, lcm) + (sub ? " - " : " + ") + FR(e2, lcm) + " \\\\ &= " + FR(resN, lcm) + " = " + fmt(ans, 3) + " \\end{aligned} \\] So the answer is <b>" + fmt(ans, 3) + "</b>.";
   return numq(prompt, ans, 0.01, solution, { mode: sub ? "sub-frac-ctx" : "add-frac-ctx", a: n1, b: d1, c: n2, d: d2 });
 }, ["Fractions with different denominators need a common denominator first.", "Rewrite both fractions with the least common denominator, then combine the numerators."]);
 
@@ -286,6 +288,7 @@ E("u1-ordering-reasoning-var", 1, ["3.1", "3.2"], 3, "var", varset([
 ]), ["For a halfway value, average the two endpoints.", "Compare every value in a set, watching signs and repeating decimals, before choosing."]);
 
 // 9. L3, 6.1, CR 3: multi-step problem, numq.
+// Solution display fix Nov 29, 2026: the distance mode's worked solution formatted each term and the total with fmt's default 2 decimals, so exact values printed rounded (27/8 as 3.38, total 13.38 against the key 13.375). Terms and total now print at 3 decimals; every denominator dealt (2, 4, 5, 8, 10) terminates within 3 decimals, so the displayed arithmetic is exact on every deal. Key unchanged. (Same fix as math-2200 u5-pk-multistep-rational, which was borrowed from this entry.)
 E("u1-multistep-rational", 1, ["6.1"], 3, "gen", function () {
   var mode = ri(0, 2);
   if (mode === 0) {
@@ -307,7 +310,7 @@ E("u1-multistep-rational", 1, ["6.1"], 3, "gen", function () {
   var nA = ri(3, 30), nB = ri(3, 30), nC = ri(3, 30);
   var ansD = u1round(nA / dA + nB / dB + nC / dC, 4);
   var promptD = "On a three day hike, a group walks " + u1frac(nA, dA) + " km on day 1, " + u1frac(nB, dB) + " km on day 2, and " + u1frac(nC, dC) + " km on day 3. Determine the total distance walked, in kilometres, as a decimal.";
-  var solD = "Add the three distances as decimals: \\[ \\begin{aligned} " + FR(nA, dA) + " + " + FR(nB, dB) + " + " + FR(nC, dC) + " &= " + fmt(u1round(nA / dA, 4)) + " + " + fmt(u1round(nB / dB, 4)) + " + " + fmt(u1round(nC / dC, 4)) + " \\\\ &= " + fmt(ansD) + " \\end{aligned} \\] So the total distance is <b>" + fmt(ansD) + " km</b>.";
+  var solD = "Add the three distances as decimals: \\[ \\begin{aligned} " + FR(nA, dA) + " + " + FR(nB, dB) + " + " + FR(nC, dC) + " &= " + fmt(u1round(nA / dA, 4), 3) + " + " + fmt(u1round(nB / dB, 4), 3) + " + " + fmt(u1round(nC / dC, 4), 3) + " \\\\ &= " + fmt(ansD, 3) + " \\end{aligned} \\] So the total distance is <b>" + fmt(ansD, 3) + " km</b>.";
   return numq(promptD, ansD, 0.01, solD, { mode: "distance-3day", a: nA, b: nB, c: nC });
 }, ["Break the problem into one change or part at a time, in order.", "Start from the opening value and apply each step before moving to the next."]);
 
