@@ -3989,28 +3989,30 @@ E("u4-84-debroglie-orbits",4,["PH12.8.4"],2,"var",varset([
 
 /* ---------- PH12.8.5 Bohr energy levels and photons ---------- */
 
+// Correctness fix Nov 29, 2026: the photon energy was differenced as |Ei| - |Ef|, which is negative for every emission deal, so the entry dealt negative photon energies. The difference is now Ei - Ef.
 E("u4-85-transition-energy",4,["PH12.8.5"],2,"gen",function(){
   var ni=ri(2,6), nf=ri(1,ni-1);
   var ctx=pick(PH4CTX);
   var Ei=bohrE(ni), Ef=bohrE(nf);
-  var dE=Math.abs(Ei)-Math.abs(Ef);
+  var dE=Ei-Ef;
   var ans=sfR(dE,3);
   var qq3204 = numq("An electron in a hydrogen atom "+ctx+" falls from the n = "+ni+" level to the n = "+nf+" level. Calculate the energy of the photon emitted. Give your answer in electron volts (eV).",
     ans,Math.max(0.02*Math.abs(ans),0.001),
-    "The hydrogen level energies are E_n = -13.6 eV / n\u00B2. For n = "+ni+": 13.6 / "+(ni*ni)+" = "+gF(Math.abs(Ei))+", so the level energy is "+gF(Ei)+" eV. For n = "+nf+": 13.6 / "+(nf*nf)+" = "+gF(Math.abs(Ef))+", so the level energy is "+gF(Ef)+" eV. The photon carries away the difference: "+gF(Math.abs(Ei))+" - "+gF(Math.abs(Ef))+" = "+gF(dE)+" eV, which is "+F3(dE)+" eV at three significant figures.",
+    "The hydrogen level energies are E_n = -13.6 eV / n\u00B2. For n = "+ni+": 13.6 / "+(ni*ni)+" = "+gF(Math.abs(Ei))+", so the level energy is "+gF(Ei)+" eV. For n = "+nf+": 13.6 / "+(nf*nf)+" = "+gF(Math.abs(Ef))+", so the level energy is "+gF(Ef)+" eV. The photon carries away the difference between the two levels: "+gF(Ei)+" - ("+gF(Ef)+") = "+gF(dE)+" eV, which is "+F3(dE)+" eV at three significant figures.",
     {ni:ni,nf:nf}); qq3204.figure = p32figBohr(6,ni,nf,"down"); return qq3204;
 });
 
+// Correctness fix Nov 29, 2026: the photon energy was differenced as |Ei| - |Ef|, which is negative for every emission deal, so the entry dealt negative wavelengths. The difference is now Ei - Ef.
 E("u4-85-photon-wavelength",4,["PH12.8.5"],2,"gen",function(){
   var ni=ri(2,6), nf=ri(1,ni-1);
   var ctx=pick(PH4CTX);
   var Ei=bohrE(ni), Ef=bohrE(nf);
-  var dE=Math.abs(Ei)-Math.abs(Ef);
+  var dE=Ei-Ef;
   var lam=PHYS_H*PHYS_C/(dE*PHYS_E)/1e-9;
   var ans=sfR(lam,3);
   var qq3204 = numq("An electron in a hydrogen atom "+ctx+" falls from the n = "+ni+" level to the n = "+nf+" level. Calculate the wavelength of the photon emitted. Give your answer in nanometres (nm).",
     ans,Math.max(0.02*Math.abs(ans),0.01),
-    "The level energies are E_n = -13.6 eV / n\u00B2, so the n = "+ni+" level is "+gF(Ei)+" eV and the n = "+nf+" level is "+gF(Ef)+" eV. The photon energy is the difference, "+gF(Math.abs(Ei))+" - "+gF(Math.abs(Ef))+" = "+gF(dE)+" eV. Converting that energy to joules and using \u03BB = hc / E gives the wavelength. \u03BB = "+F3(lam)+" nm.",
+    "The level energies are E_n = -13.6 eV / n\u00B2, so the n = "+ni+" level is "+gF(Ei)+" eV and the n = "+nf+" level is "+gF(Ef)+" eV. The photon energy is the difference between the two levels, "+gF(Ei)+" - ("+gF(Ef)+") = "+gF(dE)+" eV. Converting that energy to joules and using \u03BB = hc / E gives the wavelength. \u03BB = "+F3(lam)+" nm.",
     {ni:ni,nf:nf}); qq3204.figure = p32figBohr(6,ni,nf,"down"); return qq3204;
 });
 
