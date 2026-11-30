@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Gate 1 (load) for Math 3201: chassis helpers + courses.js + the
-   assembled Math 3201 bank module evaluate cleanly; BANK has 253
+   assembled Math 3201 bank module evaluate cleanly; BANK has 255
    entries (the standalone app's count, per unit 28/18/21/22/23/20/
    24/29/27; Unit 8 gained the grid-pathway CR entries u8-pathways and
    u8-pathways-context on Nov 13, 2026, split across Levels 2 and 3 by
@@ -10,7 +10,7 @@
    later the same day under Jason's enrichment ruling, build step 8
    of the Pure Math scan; the default practice pool, taken through
    the shell's own poolFor with no enrichment state set, is still
-   the pre-enrichment 209, asserted below); window.__BANK_CRMARKS has 177 keys (the standalone bank
+   the pre-enrichment 209, asserted below); window.__BANK_CRMARKS has 172 keys (the standalone bank
    source's own CR_MARKS map, carried as manifest comments; the
    cr_tags.json sidecar agrees with it but the bank source is the
    authority); every
@@ -22,7 +22,13 @@
    knowledge entries (u3-pk-sine-law-side, u3-pk-sine-law-angle,
    u3-pk-cosine-law-side, u3-pk-cosine-law-angle) closed the sine law
    and cosine law gap named in the guide's Focus for Learning for
-   indicator 7.1. CR keys stay 177: PK entries carry no CR marks. */
+   indicator 7.1. CR keys stay 177: PK entries carry no CR marks.
+   Amended November 20, 2026 at the bimodal build landing: BANK
+   is 255 entries (two Unit 6 entries added, one of them the
+   written u6-wcr-compound-loan-interest) and CR keys are 172
+   (six entries moved out of the manifest, the one written entry
+   added); the default practice pool is 252. */
+/* Pin update, November 20, 2026 (Phase B written backfill): census pins updated for the one written entry added to Unit 2 (bank 256, CR manifest 173 keys, Unit 2 count 24, default practice pool 253); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
 const fs = require("fs");
 const ROOT = "/home/hatch/workspace/review-app-unified";
 const fails = [];
@@ -49,17 +55,18 @@ var BANK = [];
 function E(id, unit, indicators, level, kind, gen) { BANK.push({ id, unit, indicators, level, kind, gen }); }
 eval(fs.readFileSync(ROOT + "/banks/math-3201.js", "utf8"));
 
-ok(BANK.length === 253, "BANK has 253 entries, saw " + BANK.length);
+ok(BANK.length === 255, "BANK has 255 entries (257 before November 30, 2026, when u2-fit-value and u2-model-decision were removed on Jason's ruling that finite differences is not a taught technique of this course; 256 plus u9-complementary-check before the split of November 27, 2026), saw " + BANK.length);
 const crKeys = Object.keys(window.__BANK_CRMARKS || {});
-ok(crKeys.length === 177, "__BANK_CRMARKS has 177 keys, saw " + crKeys.length);
+/* Pin update, November 20, 2026 (reverse bimodal registration, Level 3): census pins updated to the bank after the registration of the 54 strippable entries (22 class a, 32 class b, 112 marks; the disputed u8-reverse-count excluded, pending the owner's ruling) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathematics 3201: CR manifest 227 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+ok(crKeys.length === 225, "__BANK_CRMARKS has 225 keys (227 before the November 30, 2026 removal of u2-fit-value and u2-model-decision), saw " + crKeys.length);
 const bankIds = new Set(BANK.map(e => e.id));
 ok(crKeys.every(k => bankIds.has(k)), "every CR key is a bank entry id");
 ok(bankIds.size === BANK.length, "entry ids are unique");
 
 const census = {}, perUnit = {};
 BANK.forEach(e => { perUnit[e.unit] = (perUnit[e.unit] || 0) + 1; e.indicators.forEach(c => { census[c] = (census[c] || 0) + 1; }); });
-const wantPerUnit = { 1: 34, 2: 23, 3: 30, 4: 26, 5: 27, 6: 25, 7: 26, 8: 32, 9: 30 };
-ok(JSON.stringify(perUnit) === JSON.stringify(wantPerUnit), "per-unit counts (34/23/30/26/27/25/26/32/30) after the PK tranche of November 16, 2026 added 37 borrowed entries across all nine units (Unit 9 at 30: 27 plus 3 borrowed; its 3 flagged seed entries were already in the bank; Unit 3 at 30 since November 18, 2026, 26 plus the four authored sine law and cosine law PK entries), saw " + JSON.stringify(perUnit));
+const wantPerUnit = { 1: 34, 2: 22, 3: 30, 4: 26, 5: 27, 6: 27, 7: 26, 8: 28, 9: 35 };
+ok(JSON.stringify(perUnit) === JSON.stringify(wantPerUnit), "per-unit counts (34/22/30/26/27/27/26/28/35); Unit 2 at 22 since November 30, 2026 (24 before the removal of u2-fit-value and u2-model-decision on Jason's finite-differences ruling); counts after the PK tranche of November 16, 2026 added 37 borrowed entries across all nine units (Unit 9 at 30: 27 plus 3 borrowed; its 3 flagged seed entries were already in the bank; Unit 3 at 30 since November 18, 2026, 26 plus the four authored sine law and cosine law PK entries; Unit 6 at 27 after the bimodal build’s two entries of November 19, 2026; Units 8 and 9 amended November 24, 2026 to 30 and 32 when the two probability-with-combinations generators moved from Unit 8 to Unit 9 as u9-prob-comb and u9-prob-comb-hard under Jason’s ruling that probability questions belong in the Probability unit, and to 28 and 34 when the two probability PK entries followed them the same day as u9-pk-product-rule and u9-pk-two-draws; Unit 9 at 35 since November 27, 2026, when u9-complementary split into the numeric entry at Level 1 and u9-complementary-check at Level 2 on Jason's ruling), saw " + JSON.stringify(perUnit));
 
 /* Enrichment (Nov 13, 2026, Jason's ruling): content beyond the
    named indicators is flagged enrich on the entry and stays out
@@ -70,8 +77,8 @@ ok(JSON.stringify(perUnit) === JSON.stringify(wantPerUnit), "per-unit counts (34
    state exists in this harness, so the flagged entries must be
    out and the pool must be the pre-enrichment 209. */
 const enrich = BANK.filter(e => e.enrich).map(e => e.id).sort();
-ok(JSON.stringify(enrich) === JSON.stringify(["u9-binomial-expected", "u9-binomial-identify", "u9-binomial-prob"]),
-   "enrich flags land on the three Unit 9 binomial entries, saw " + enrich.join(", "));
+ok(JSON.stringify(enrich) === JSON.stringify(["u2-reverse-intercepts", "u9-binomial-expected", "u9-binomial-identify", "u9-binomial-prob"]),
+   "enrich flags land on the three Unit 9 binomial entries and, since November 30, 2026, on u2-reverse-intercepts (Jason's ruling the same day: the cubic-from-intercepts construction is enrichment only), saw " + enrich.join(", "));
 function extractFn(src, name) {
   const start = src.indexOf("function " + name + "(");
   if (start < 0) throw new Error("missing function " + name);
@@ -84,9 +91,9 @@ function extractFn(src, name) {
 }
 eval(extractFn(html, "poolFor"));
 const defPool = poolFor([1, 2, 3, 4, 5, 6, 7, 8, 9], []);
-ok(defPool.length === 250, "default practice pool has 250 entries (bank 253 minus the 3 enrichment entries), saw " + defPool.length);
+ok(defPool.length === 251, "default practice pool has 251 entries (bank 255 minus the 4 enrichment entries; 252 before November 30, 2026, when u2-reverse-intercepts was flagged enrichment on Jason's ruling), saw " + defPool.length);
 ok(!defPool.some(e => e.enrich), "default practice pool holds no enrichment entry");
-ok(poolFor([9], []).length === 27, "default Unit 9 pool has 27 entries (30 in the bank minus the 3 enrichment entries), saw " + poolFor([9], []).length);
+ok(poolFor([9], []).length === 32, "default Unit 9 pool has 32 entries (35 in the bank minus the 3 enrichment entries; 30 in the bank before the four probability entries arrived from Unit 8 on November 24, 2026; 31 before the u9-complementary split of November 27, 2026 added u9-complementary-check), saw " + poolFor([9], []).length);
 const codes = Object.keys(window.__COURSE.indicators);
 const empty = codes.filter(c => (census[c] || 0) < 1);
 ok(empty.length === 0, "indicators with no entries: " + empty.join(", "));
