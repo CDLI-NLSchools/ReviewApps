@@ -26,7 +26,26 @@
    groups in plain language, and the end-mode retry switch (and
    its rkeep=1 override) behave as ruled. Run with --bankonly to
    stop after Part 1 (the pre-tranche failure demonstration uses
-   it against the pre-tranche bank state). */
+   it against the pre-tranche bank state).
+   Amendment, November 30, 2026 (Level 3 audit;
+   Level-3-Review-Math-2202-2026-11-30.md): the audit retagged
+   Unit 4's two percent-change prior knowledge entries
+   (u4-misleading-actual and u4-cr-percent-change) from Level 3
+   to Level 2. Their PK flags, groups and content are untouched.
+   Every draw below behaves exactly as before except its Level 3
+   count, with one exception: the mixed retry's group split was
+   itself level-driven, because its single percent-change
+   question came through a Level 3 filler place; with no Level 3
+   entry left in either group it now deals 4 percent-change and
+   4 graph-reading. Unit 4 pkonly draws now deal no Level 3
+   question (the at-most-one bound still holds and binds), the
+   mixed retry deals its percent-change questions at Level 2,
+   and the percent-change group retry fills to 8 from its two
+   entries with no Level 3 dealt. The amended expectations
+   record the audited state; every other structural assertion
+   (pool sizes, group sampling, fill counts, distinct counts,
+   entry ids) is unchanged. No bank content was changed to fit
+   this gate. */
 const fs = require("fs");
 const vm = require("vm");
 const ROOT = "/home/hatch/workspace/review-app-unified";
@@ -55,7 +74,7 @@ function makeSandbox() {
   vm.runInContext('var BANK=[]; function E(id,unit,indicators,level,kind,gen,hints){var e={id:id,unit:unit,indicators:indicators,level:level,kind:kind,gen:gen}; if(hints){e.hint1=hints[0]||"";e.hint2=hints[1]||"";} BANK.push(e);}', sb);
   vm.runInContext(fs.readFileSync(ROOT + "/banks/math-2202.js", "utf8"), sb);
   vm.runInContext('var CR_MARKS=window.__BANK_CRMARKS||{}; var _probeCache={};', sb);
-  for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "isPK", "pkGroupOf", "drawSet", "drawSheetSet", "composeExam"])
+  for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "isPK", "pkGroupOf", "drawSet", "drawSheetSet", "bimodalClass", "stripQ", "composeExam"])
     vm.runInContext(extractFn(html, n), sb);
   vm.runInContext('var PKONLY_DRAW=false,PKONLY_GROUPS=null; var __PK=true; function pkIncluded(){return __PK;} function enrichIncluded(){return false;}', sb);
   vm.runInContext('function __reseed(n){var s=n>>>0; Math.random=function(){s|=0;s=(s+0x6D2B79F5)|0;var t=Math.imul(s^(s>>>15),1|s);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};}', sb);
@@ -105,7 +124,7 @@ for (let u = 1; u <= 8; u++) {
     ok(new Set(r.ids).size === r.ids.length, "unit " + u + " seed " + seed + ": no entry repeats");
     ok(JSON.stringify([...new Set(r.groups)].sort()) === JSON.stringify(poolGroups(u)), "unit " + u + " seed " + seed + ": every pkGroup is sampled");
     ok(r.l3 <= 1, "unit " + u + " seed " + seed + ": at most one Level 3 question, saw " + r.l3);
-    if (u === 4) ok(r.l3 === 1, "unit 4 seed " + seed + ": exactly one Level 3 question (the percent-change filler), saw " + r.l3);
+    if (u === 4) ok(r.l3 === 0, "unit 4 seed " + seed + ": no Level 3 question (the percent-change filler deals at Level 2 since the Nov 30, 2026 audit), saw " + r.l3);
     const dup = new Set(r.canon).size !== r.canon.length;
     ok(r.thin === (dup || r.n < Math.min(8, r.pool)), "unit " + u + " seed " + seed + ": thin reports exactly the genuine duplicate/shortfall state");
   }
@@ -149,14 +168,14 @@ function retryDraw(unit, groups, seed) {
      "retry u4: the graph-reading retry fills 8 from the group's four entries with no Level 3, saw n=" + r.n + " l3=" + r.l3 + " distinct=" + r.distinct);
   const m = retryDraw(4, ["percent-change", "graph-reading"], 99);
   const c = {}; m.groups.forEach((g) => { c[g] = (c[g] || 0) + 1; });
-  ok(m.n === 8 && m.l3 === 1 && c["percent-change"] === 1 && c["graph-reading"] === 7,
-     "retry u4: the mixed retry deals exactly one percent-change question through the Level 3 filler place, saw " + JSON.stringify(c) + " l3=" + m.l3);
+  ok(m.n === 8 && m.l3 === 0 && c["percent-change"] === 4 && c["graph-reading"] === 4,
+     "retry u4: the mixed retry deals 4 percent-change and 4 graph-reading questions, all at Level 2 or below since the Nov 30, 2026 audit (before the audit it dealt 1 percent-change through the Level 3 filler place and 7 graph-reading), saw " + JSON.stringify(c) + " l3=" + m.l3);
 }
 {
   for (const seed of [11, 99, 424242]) {
     const r = retryDraw(4, ["percent-change"], seed);
-    ok(r.n === 8 && r.l3 === 8 && r.distinct === 2 && r.ids.every((id) => id === "u4-misleading-actual" || id === "u4-cr-percent-change"),
-       "retry u4 seed " + seed + ": the all-Level-3 percent-change group fills its retry to 8 from its two entries under the relaxation, saw n=" + r.n + " l3=" + r.l3 + " distinct=" + r.distinct);
+    ok(r.n === 8 && r.l3 === 0 && r.distinct === 2 && r.ids.every((id) => id === "u4-misleading-actual" || id === "u4-cr-percent-change"),
+       "retry u4 seed " + seed + ": the percent-change group (both entries retagged to Level 2 in the Nov 30, 2026 audit) fills its retry to 8 from its two entries under the relaxation, saw n=" + r.n + " l3=" + r.l3 + " distinct=" + r.distinct);
   }
 }
 {
