@@ -620,8 +620,10 @@ E("u1-ooo-first-error", 1, ["6.4"], 2, "gen", function () {
   return mcq(prompt, correctOpt, distractors, solution, { mode: "first-error-" + scen, err: errIdx + 1 });
 }, ["Vérifie chaque étape avec la priorité des opérations, en commençant par l'étape 1.", "Une étape plus tard peut sembler fausse seulement parce qu'elle utilise une valeur fausse précédente."]);
 
-// 8. L3, 3.1 and 3.2, CR 2: varset of three MC statics.
-E("u1-ordering-reasoning-var", 1, ["3.1", "3.2"], 3, "var", varset([
+// 8. L2, 3.1 and 3.2, CR 2: varset of three MC statics.
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Each variant runs two taught Unit 1 moves in sequence (order or compare the rationals, then add them, average them or step the equal spacing); 3.1 and 3.2 name the ordering and between-number performances.
+// LEVELBASIS: u1-ordering-reasoning-var=order or compare rationals, then add, average or step the equal spacing (3.1, 3.2)
+E("u1-ordering-reasoning-var", 1, ["3.1", "3.2"], 2, "var", varset([
   function () {
     var prompt = "Quel nombre se trouve exactement à mi-chemin entre " + u1frac(-3, 4) + " et " + u1frac(1, 2) + " ?";
     var solution = "Additionne les deux nombres, puis divise par 2 : \\[ \\begin{aligned} -" + FR(3, 4) + " + " + FR(1, 2) + " &= -" + FR(1, 4) + " \\\\ -" + FR(1, 4) + " \\div 2 &= -" + FR(1, 8) + " \\end{aligned} \\] Donc le nombre à mi-chemin est <b>\\(-" + FR(1, 8) + "\\)</b>.";
@@ -662,7 +664,9 @@ E("u1-ordering-reasoning-var", 1, ["3.1", "3.2"], 3, "var", varset([
 
 // 9. L3, 6.1, CR 3: multi-step problem, numq.
 // Solution display fix Nov 29, 2026: the distance mode's worked solution formatted each term and the total with fmtD's default 2 decimals, so exact values printed rounded (27/8 as 3,38, total 13,38 against the key 13,375). Terms and total now print at 3 decimals; every denominator dealt (2, 4, 5, 8, 10) terminates within 3 decimals, so the displayed arithmetic is exact on every deal. Key unchanged. (Mirror of the math-9 fix.)
-E("u1-multistep-rational", 1, ["6.1"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 6.1 names solving a problem involving operations on rational numbers; each deal applies a short sequence of signed additions and subtractions in the order the stem gives them.
+// LEVELBASIS: u1-multistep-rational=apply a sequence of signed rational additions and subtractions in order (6.1)
+E("u1-multistep-rational", 1, ["6.1"], 2, "gen", function () {
   var mode = ri(0, 2);
   if (mode === 0) {
     var start = ri(-160, 80) / 4, r1 = ri(2, 20) / 4, f1 = ri(2, 16) / 4, r2 = ri(2, 12) / 4;
@@ -1100,7 +1104,9 @@ E("u2-why-approx", 2, ["6.7"], 1, "var", varset([
   }
 ]), ["Demande-toi si mettre la valeur montrée au carré redonne exactement le nombre de départ.", "Vérifie la valeur montrée en la mettant au carré, et pense à savoir si d'autres chiffres existent."]);
 
-E("u2-sa-cyl-on-prism", 2, ["9.3"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 9.3 names solving a problem involving surface area; the deal runs the taught composite routine with the overlap handled once the two solids are combined.
+// LEVELBASIS: u2-sa-cyl-on-prism=composite surface area: each solid in full, overlap subtracted twice (9.3)
+E("u2-sa-cyl-on-prism", 2, ["9.3"], 2, "gen", function(){
   var r=ri(2,5), hc=ri(4,12), l=ri(10,16), w=ri(10,16), h=ri(3,8);
   var prism=2*(l*w+l*h+w*h);
   var side=u2r1(2*3.14*r*hc), top=u2r2(3.14*r*r);
@@ -1113,7 +1119,9 @@ E("u2-sa-cyl-on-prism", 2, ["9.3"], 3, "gen", function(){
     return q;
 }, ["Divise le solide en prisme et en cylindre, puis pense au joint.", "Trouve l'aire de la surface du prisme, puis additionne seulement les parties exposées du cylindre."]);
 
-E("u2-best-estimate-side", 2, ["6.5","6.8"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 6.5 names estimating the square root of a non-square rational using the roots of perfect squares as benchmarks; the taught benchmark check (square the candidates) decides among the options.
+// LEVELBASIS: u2-best-estimate-side=estimate a square root from perfect square benchmarks (6.5, 6.8)
+E("u2-best-estimate-side", 2, ["6.5","6.8"], 2, "gen", function(){
   var best=u2r1(ri(24,98)/10);
   var A=u2r1(best*best+pick([-0.6,-0.3,0.3,0.6]));
   var ctx=pick(["Un patio carré","Une photo imprimée carrée","Un tapis de sol carré","Un tapis carré"]);
@@ -1129,7 +1137,9 @@ E("u2-best-estimate-side", 2, ["6.5","6.8"], 3, "gen", function(){
   return q;
 }, ["La longueur du côté est la racine carrée de l'aire, donc estime cette racine.", "Mets au carré chaque valeur à une décimale voisine et trouve quel carré tombe le plus proche de l'aire."]);
 
-E("u2-reasoning-var", 2, ["3.3","6.10"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 3.3 names determining whether a rational number is a square number, and each claim is settled by the one taught check for it; the estimate variant is 6.10's named error identification on the standard halving flaw.
+// LEVELBASIS: u2-reasoning-var=judge a square number or square root claim by the taught check (3.3, 6.10)
+E("u2-reasoning-var", 2, ["3.3","6.10"], 2, "var", varset([
   function(){
     return mcq("Rina affirme que 0,81 est un carré parfait parce que 81 est un carré parfait et que les chiffres sont les mêmes. Quelle option juge son affirmation correctement ?",
       {t:"L'affirmation est exacte, car 0,9 fois 0,9 égale 0,81", fb:"Exact : un nombre décimal est un carré parfait quand un nombre au carré le donne."},
@@ -1588,7 +1598,9 @@ E("u3-find-the-error", 3, ["3.15"], 2, "gen", function () {
     { mode: "find-error", a: a, m: m, n: n, p: p, err: err });
 }, ["Vérifie les étapes dans l'ordre, une loi à la fois.", "Commence par l'étape 1 et demande-toi si la loi de la puissance d'une puissance a été utilisée correctement."]);
 
-E("u3-three-laws-evaluate", 3, ["3.12"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 3.12 names evaluating a given expression by applying the exponent laws; each deal applies the taught laws in sequence.
+// LEVELBASIS: u3-three-laws-evaluate=evaluate an expression by applying the exponent laws in sequence (3.12)
+E("u3-three-laws-evaluate", 3, ["3.12"], 2, "gen", function () {
   var mode = pick(["chain", "negbase"]);
   if (mode === "negbase") {
     var b = ri(2, 6), e = pick([2, 3, 4]), f = ri(1, 2);
@@ -1611,7 +1623,9 @@ E("u3-three-laws-evaluate", 3, ["3.12"], 3, "gen", function () {
     { mode: "three-laws-chain", a: a2, m: m2, n: n2, p: p2 });
 }, ["Travaille avec les lois dans un ordre logique, une loi à la fois.", "Commence par la puissance d'une puissance entre parenthèses."]);
 
-E("u3-law-then-sum-difference", 3, ["3.13", "3.14"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 3.13 and 3.14 name determining the sum and the difference of two powers and recording the process; the stem also names the first step outright.
+// LEVELBASIS: u3-law-then-sum-difference=simplify a power of a power, evaluate, then add or subtract the powers (3.13, 3.14)
+E("u3-law-then-sum-difference", 3, ["3.13", "3.14"], 2, "gen", function () {
   var a = ri(2, 6), mn = pick([[2, 2], [2, 3], [3, 2]]), m = mn[0], n = mn[1], p = ri(2, 5);
   var first = Math.pow(a, m * n), second = Math.pow(a, p);
   var isSum = pick([true, false]);
@@ -2024,7 +2038,9 @@ E("u4-equiv-var", 4, ["8.5"], 2, "var", varset([
   }
 ]), ["Des expressions équivalentes ont les mêmes termes et la même valeur pour chaque x.", "Calcule d'abord ce à quoi l'expression donnée se simplifie, puis compare chaque option avec ce résultat."]);
 
-E("u4-missing", 4, ["8.11"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 8.11 names addition and subtraction of polynomial expressions; the missing addend is the standard total minus known form, settled by one trinomial subtraction (the French varset also deals a two-known-addend form, settled the same way), and the options can be checked by adding.
+// LEVELBASIS: u4-missing=find a missing addend polynomial by subtracting the known part from the total (8.11)
+E("u4-missing", 4, ["8.11"], 2, "gen", function(){
   for(var att=0;att<200;att++){
     var three=ri(0,1)===1;
     var a1=u4nz(-6,6),b1=u4nz(-8,8),c1=ri(-8,8);
@@ -2045,7 +2061,9 @@ E("u4-missing", 4, ["8.11"], 3, "gen", function(){
   return mcq("Trouve le polynôme manquant : "+u4m(0,3,2)+" + manquant = "+u4m(0,7,-5)+". Quel polynôme manque-t-il ?",{t:u4m(0,4,-7),fb:"Exact : le total moins la partie connue laisse ce polynôme."},[{t:u4m(0,4,7),fb:"La constante a le mauvais signe."},{t:u4m(0,-4,-7),fb:"Le terme en x a le mauvais signe."},{t:u4m(0,10,-3),fb:"Cela additionne la partie connue au total au lieu de la soustraire."}],"La soustraction donne <b>"+u4m(0,4,-7)+"</b>.",{mode:"missing-two",cr:3});
 }, ["La partie manquante est le total moins les parties que tu connais déjà.", "Soustrais d'abord le polynôme connu du total, terme à terme."]);
 
-E("u4-area-monomial", 4, ["8.12"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 1. Each mode is one application of the named move: distribute a monomial over a binomial, or divide a binomial term by term by a monomial. The French varset carries a third mode its English counterpart lacks, multiplying by the variable monomial x; that mode is still one distribution, so the Level 1 boundary test decides the entry on its typical deal.
+// LEVELBASIS: u4-area-monomial=multiply or divide a binomial by a monomial in one step (8.12)
+E("u4-area-monomial", 4, ["8.12"], 1, "gen", function(){
   /* Constraint, November 26, 2026 (Jason's ruling 8 on the Math 9 guide audit):
      the numeric lengths below (k and d) are drawn positive only; the entry
      dealt rectangles with a negative length or a negative known side. The
@@ -2081,7 +2099,9 @@ E("u4-area-monomial", 4, ["8.12"], 3, "gen", function(){
   return mcq("Un rectangle a une longueur de \\(3\\) et une largeur de "+u4m(0,2,5)+". Quelle expression donne son aire ?",{t:u4m(0,6,15),fb:"Exact : la longueur multiplie chaque terme de la largeur."},[{t:u4m(0,6,5),fb:"Le deuxième terme de la largeur n'a pas été multiplié."},{t:u4m(0,5,8),fb:"Cela additionne la longueur à chaque terme ; l'aire multiplie."},{t:u4m(0,6,-15),fb:"Le deuxième produit a le mauvais signe."}],"La longueur fois la largeur donne <b>"+u4m(0,6,15)+"</b>.",{mode:"area-mult-const",cr:2});
 }, ["L'aire d'un rectangle est la longueur fois la largeur ; un côté manquant est l'aire divisée par le côté connu.", "Multiplie ou divise d'abord le premier terme, puis fais la même chose à chaque terme restant."]);
 
-E("u4-error-var", 4, ["8.13","8.10"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. The equivalence variant is 8.10's named performance; the error variants never ask for the error to be identified, only for the correct simplification, so as delivered each is one taught simplification (error-framing principle).
+// LEVELBASIS: u4-error-var=recognize an equivalent expression, or carry out the correct simplification (8.13, 8.10)
+E("u4-error-var", 4, ["8.13","8.10"], 2, "var", varset([
   function(){
     var corr=u4m(0,3,7);
     var sol="Soustraire change le signe de \\(-4\\) en \\(+4\\): \\[ \\begin{aligned} (5x+3)-(2x-4) &= 5x+3-2x+4 \\\\ &= 3x+7 \\end{aligned} \\] L'expression correcte est donc <b>"+corr+"</b>.";
@@ -2235,7 +2255,9 @@ E("u1-ooo-calc-display", 1, ["6.3"], 1, "gen", function () {
 }, ["Une calculatrice suit la priorité des opérations quand on entre toute l'expression en une seule saisie.", "Calcule d'abord la somme entre parenthèses, et garde la pleine précision jusqu'à l'arrondi final."]);
 
 // T3. L2, 6.4: worked solution with one error, ask for the correct final value, MC.
-E("u1-ooo-error-value", 1, ["6.4"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Error framing without error identification: the shown work is flawed, but the student is asked only for the correct value, never to identify the error; as delivered the item is the taught order of operations routine (error-framing principle, November 26, 2026).
+// LEVELBASIS: u1-ooo-error-value=evaluate the expression by the taught order of operations; the shown error is not the question (6.4)
+E("u1-ooo-error-value", 1, ["6.4"], 2, "gen", function () {
   var scen = ri(0, 3);
   var R = null;
   for (var tries = 0; tries < 500 && !R; tries++) {
@@ -2474,7 +2496,9 @@ E("u2-approx-explain-gen", 2, ["6.7"], 1, "gen", function(){
     {mode:frame, N:N, places:places});
 }, ["Demande-toi si mettre la valeur montrée au carré redonne exactement le nombre de départ.", "Mets la valeur montrée au carré et compare-la avec le nombre sous le signe de racine."]);
 
-E("u2-overlap-pair", 2, ["9.1"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 9.1 names determining the overlap and explaining its effect on surface area; the stem states the join is hidden, and the work is the face sums with the overlap off twice.
+// LEVELBASIS: u2-overlap-pair=composite surface area from the faces, overlap subtracted twice (9.1)
+E("u2-overlap-pair", 2, ["9.1"], 2, "gen", function(){
   if(pick(["tri-on-rect","cyl-on-tri"])==="tri-on-rect"){
     var tr=pick([[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15]]);
     var a=tr[0], b=tr[1], c=tr[2];
@@ -2958,7 +2982,9 @@ E("u3-two-laws-context", 3, ["3.12"], 2, "gen", function () {
     { mode: "topup-context-powprod", a: a2, m: m2, p: p2 });
 }, ["Transforme d'abord le contexte en puissances d'une même base, puis choisis les lois.", "Écris le total comme un produit ou un quotient de puissances avant de calculer quoi que ce soit."]);
 
-E("u3-laws-mixed-eval", 3, ["3.12"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 3.12 names the performance; each deal chains the taught product, quotient and power of a power laws.
+// LEVELBASIS: u3-laws-mixed-eval=evaluate by chaining the product, quotient and power laws (3.12)
+E("u3-laws-mixed-eval", 3, ["3.12"], 2, "gen", function () {
   var tuples = [];
   var A, B, N, P, Q, val;
   for (A = 2; A <= 4; A++) for (B = 2; B <= 4; B++) for (N = 2; N <= 3; N++) for (P = 1; P <= N; P++) for (Q = 1; Q <= N; Q++) {
@@ -3208,7 +3234,9 @@ E("u4-match-equivalent", 4, ["8.4"], 2, "gen", function(){
   return mcq("Quelle expression est équivalente à \\(5+3x^{2}-2x\\) ? Les expressions équivalentes ont la même valeur pour chaque valeur de \\(x\\).",{t:"\\(x^{2}+2x^{2}-2x+5\\)",fb:"Exact : ses termes divisés se combinent pour redonner exactement les coefficients cibles."},[{t:u4m(3,2,5),fb:"Le coefficient de x a le mauvais signe."},{t:u4m(4,-2,5),fb:"Le coefficient de x au carré est décalé de un."},{t:u4m(3,-2,-5),fb:"La constante a le mauvais signe."}],"Combiner la partie divisée en x au carré, 1 plus 2, donne la cible, donc la correspondance est <b>\\(x^{2}+2x^{2}-2x+5\\)</b>.",{mode:"match-equiv",a:3,b:-2,c:5,sk:0});
 }, ["Compare les coefficients sorte par sorte : les formes équivalentes ont le même coefficient de x au carré, le même coefficient de x et la même constante.", "Réécris d'abord la cible avec le terme en x au carré en premier, puis vérifie quel choix se combine pour donner ces trois mêmes nombres."]);
 
-E("u4-mult-monomial-area", 4, ["8.8"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 8.8 names modelling multiplication of a polynomial by a monomial pictorially and recording the process symbolically; the deal is that named performance.
+// LEVELBASIS: u4-mult-monomial-area=area model for a monomial times a binomial, recorded symbolically (8.8)
+E("u4-mult-monomial-area", 4, ["8.8"], 2, "gen", function(){
   for(var att=0;att<300;att++){
     var m=ri(2,4),p=ri(1,5),c=u4nz(-6,6);
     var mp=m*p,mc=m*c;
@@ -3232,7 +3260,9 @@ E("u4-mult-monomial-area", 4, ["8.8"], 3, "gen", function(){
   return qf;
 }, ["Multiplie le monôme par chaque partie du côté divisé, puis additionne les aires des deux régions.", "Trouve d'abord l'aire de la région de gauche : multiplie la hauteur par la première partie du côté du haut."]);
 
-E("u4-divide-missing-term", 4, ["8.9"], 3, "gen", function(){
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 8.9 names the forward division; the missing-term form is the indicator's standard problem form and one taught inverse multiplication settles it (reverse-construction qualification).
+// LEVELBASIS: u4-divide-missing-term=find a missing dividend term by multiplying the paired quotient term by the divisor (8.9)
+E("u4-divide-missing-term", 4, ["8.9"], 2, "gen", function(){
   for(var att=0;att<300;att++){
     var m=pick([-4,-3,-2,2,3,4]),p=u4nz(-5,5),qq=u4nz(-5,5);
     var B=m*qq,mp=m*p;
@@ -3430,8 +3460,10 @@ E("u5-solve-two-step", 5, ["8.18"], 2, "gen", function () {
   return numq("Résous l'équation \\(" + fmtD(a3) + "x = " + u5lin(c3, b3) + "\\). Quelle est la valeur de \\(x\\) ?", x2, 0.01, sol3, { mode: "ax=cx+b", a: a3, b: b3, c: c3 });
 }, ["Défais les opérations dans l'ordre inverse : occupe-toi du terme constant avant le terme lié à x.", "Isole d'abord le terme en x d'un côté, avec la même opération des deux côtés."]);
 
-// 3. L3, 8.18, CR 3: brackets and variables on both sides.
-E("u5-solve-brackets-both", 5, ["8.18"], 3, "gen", function () {
+// 3. L2, 8.18, CR 3: brackets and variables on both sides.
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Both forms appear in 8.18's own list of forms; each deal is the taught expand, collect and solve routine.
+// LEVELBASIS: u5-solve-brackets-both=solve a bracket equation with variables on both sides (8.18)
+E("u5-solve-brackets-both", 5, ["8.18"], 2, "gen", function () {
   for (var att = 0; att < 300; att++) {
     if (Math.random() < 0.5) {
       var a = ri(2, 4), b = ri(2, 5), c = ri(-6, 6), d = ri(2, 4), e = ri(1, 4), f = ri(-6, 6);
@@ -3609,8 +3641,10 @@ E("u5-word-two-step", 5, ["8.22"], 2, "gen", function () {
   return numq("Sara achète des cahiers qui coûtent " + fmtDF(a3, 2) + " $ chacun, plus un stylo pour " + fmtDF(b3, 2) + " $. Elle dépense " + fmtDF(c3, 2) + " $ en tout. Combien de cahiers a-t-elle achetés ?", n3, 0.01, sol3, { mode: "word-notebooks", a: a3, b: b3, c: c3 });
 }, ["Écris d'abord une équation pour l'histoire : un taux fois l'inconnue, plus un montant fixe, égale le total.", "Décide d'abord ce que la variable compte, puis construis l'équation à partir de l'histoire."]);
 
-// 10. L3, 8.22, CR 2: word problem, brackets or both sides.
-E("u5-word-brackets", 5, ["8.22"], 3, "gen", function () {
+// 10. L2, 8.22, CR 2: word problem, brackets or both sides.
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 8.22 names modelling a problem using a linear equation and solving it; both templates are canonical, and the rows stem states the row's seat count as s plus the dealt offset outright.
+// LEVELBASIS: u5-word-brackets=model a two-plan or grouped-rows problem with a linear equation and solve (8.22)
+E("u5-word-brackets", 5, ["8.22"], 2, "gen", function () {
   if (Math.random() < 0.5) {
     var x0 = ri(3, 12), a = ri(3, 8), c = ri(1, a - 1), b = ri(5, 30), d = b + (a - c) * x0;
     var sol = "Soit g les gigaoctets utilisés. Égaler les coûts des deux forfaits donne : \\[ \\begin{aligned} " + fmtD(a) + "g+" + fmtD(b) + " &= " + fmtD(c) + "g+" + fmtD(d) + " \\\\ " + fmtD(a - c) + "g &= " + fmtD(d - b) + " \\\\ g &= " + fmtD(x0) + " \\end{aligned} \\] Donc les forfaits coûtent le même prix à <b>" + fmtD(x0) + " Go</b>.";
@@ -3739,8 +3773,10 @@ E("u5-solve-ineq-pos-div", 5, ["8.26"], 2, "gen", function () {
   return mcq("Résous l'inéquation \\(" + u5lin(a, b) + " " + u5sym(r) + " " + fmtD(c) + "\\). Quelle inéquation est la solution ?", { t: corr, fb: "Exact : la constante a été défaite, puis les deux côtés ont été divisés par le coefficient positif." }, ds, sol, { mode: "pos-div", a: a, b: b, c: c, r: r });
 }, ["Résous-la comme l'équation correspondante, et rappelle-toi que diviser par un nombre positif n'inverse jamais le signe.", "Défais d'abord le terme constant, puis divise les deux côtés par le coefficient de x."]);
 
-// 18. L3, 8.26: negative coefficient, sign must flip.
-E("u5-solve-ineq-neg-flip", 5, ["8.26"], 3, "gen", function () {
+// 18. L2, 8.26: negative coefficient, sign must flip.
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 8.26 names generalizing and applying the rule for multiplying or dividing by a negative number; each deal is the two-step solve with the flip at the division step.
+// LEVELBASIS: u5-solve-ineq-neg-flip=solve a two-step inequality with a negative coefficient, flipping the sign (8.26)
+E("u5-solve-ineq-neg-flip", 5, ["8.26"], 2, "gen", function () {
   var a = ri(2, 6), k = ri(-6, 6); if (k === 0) k = 3;
   var b = ri(-9, 9); if (b === 0) b = 5;
   var c = -a * k + b, r = pick(["lt", "gt", "le", "ge"]), fr = u5flip(r);
@@ -3755,8 +3791,10 @@ E("u5-solve-ineq-neg-flip", 5, ["8.26"], 3, "gen", function () {
   return mcq("Résous l'inéquation \\(" + u5lin(-a, b) + " " + u5sym(r) + " " + fmtD(c) + "\\). Quelle inéquation est la solution ?", { t: corr, fb: "Exact : la valeur limite est bonne et le signe a été inversé pour le diviseur négatif." }, ds, sol, { mode: "neg-flip", a: a, b: b, c: c, r: r });
 }, ["Surveille l'étape où tu divises par le coefficient : un diviseur négatif inverse le signe d'inéquation.", "Déplace d'abord le terme constant, puis note le signe du coefficient avant de diviser."]);
 
-// 19. L3, 8.27: multi-step inequality with a negative coefficient, boundary value.
-E("u5-solve-ineq-multistep-neg", 5, ["8.27"], 3, "gen", function () {
+// 19. L2, 8.27: multi-step inequality with a negative coefficient, boundary value.
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 8.27 names solving a linear inequality algebraically; the stem hands over the solution's form and the work is the taught expand and flip routine.
+// LEVELBASIS: u5-solve-ineq-multistep-neg=solve a multistep inequality with a negative coefficient and give the boundary value (8.27)
+E("u5-solve-ineq-multistep-neg", 5, ["8.27"], 2, "gen", function () {
   var r = pick(["lt", "gt", "le", "ge"]), fr = u5flip(r);
   var fsym = (fr === "lt" || fr === "le") ? "<" : ">";
   if (Math.random() < 0.5) {
@@ -3783,8 +3821,10 @@ E("u5-solve-ineq-two-step-choose", 5, ["8.27"], 2, "gen", function () {
   return mcq("Quelle inéquation est la solution entièrement correcte de \\(" + fmtD(a) + "x - " + fmtD(b) + " " + u5sym(r) + " " + fmtD(c) + "\\) ?", { t: corr, fb: "Exact : les deux étapes sont bonnes et le sens du signe est inchangé." }, ds, sol, { mode: "two-step-choose", a: a, b: b, c: c, r: r });
 }, ["Résous le problème toi-même, une étape à la fois, puis compare ton résultat aux choix.", "Défais d'abord le terme constant en l'ajoutant aux deux côtés, puis divise."]);
 
-// 21. L3, 8.28, var: equation process vs inequality process.
-E("u5-compare-eq-ineq-process", 5, ["8.28"], 3, "var", varset([
+// 21. L2, 8.28, var: equation process vs inequality process.
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 8.28 names comparing the process for an equation with the process for an inequality; the key is the taught comparison recognized among false variants.
+// LEVELBASIS: u5-compare-eq-ineq-process=recognize the taught comparison of the equation and inequality processes (8.28)
+E("u5-compare-eq-ineq-process", 5, ["8.28"], 2, "var", varset([
   function () {
     var sol = "Les deux problèmes divisent par \\(-2\\), mais seule l'inéquation change de sens : \\[ \\begin{aligned} -2x &= 6 \\\\ x &= -3 \\end{aligned} \\] \\[ \\begin{aligned} -2x &> 6 \\\\ x &< -3 \\end{aligned} \\] Donc l'énoncé vrai est que <b>les étapes sont les mêmes, mais le signe d'inéquation s'inverse quand on divise par un nombre négatif</b>.";
     return mcq("Compare la résolution de \\(-2x = 6\\) avec celle de \\(-2x > 6\\). Quel énoncé au sujet des deux démarches est vrai ?", { t: "Les étapes sont les mêmes, mais le signe d'inéquation s'inverse quand les deux côtés sont divisés par -2.", fb: "Exact : diviser par un nombre négatif inverse un signe d'inéquation, et une équation n'a pas de signe à inverser." }, [
@@ -4466,8 +4506,10 @@ E("u6-interpolate-graph", 6, ["7.8"], 1, "gen", function () {
   return q;
 }, ["Va horizontalement de la valeur de x donnée jusqu'à la droite, puis descends tout droit pour lire la valeur de y.", "Tu peux aussi utiliser la régularité : la valeur de départ plus le pas fois x."]);
 
-// 11. L3, 7.9: extrapolate beyond the drawn range.
-E("u6-extrapolate-graph", 6, ["7.9"], 3, "gen", function () {
+// 11. L2, 7.9: extrapolate beyond the drawn range.
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 7.9 names extrapolating the approximate value of one variable from a given graph given the value of the other; the deal reads the start and step off the drawn line and evaluates beyond the range.
+// LEVELBASIS: u6-extrapolate-graph=extrapolate a linear graph beyond its drawn range (7.9)
+E("u6-extrapolate-graph", 6, ["7.9"], 2, "gen", function () {
   var ctxs = [
     { xl: "heures", yl: "km", prompt: "Le graphique montre la distance parcourue par une camionnette de livraison lors d'un trajet sur l'autoroute. L'axe des abscisses est le temps en heures et l'axe des ordonnées est la distance en kilomètres.", ask: "Si la camionnette continue de la même façon, combien de kilomètres aura-t-elle parcourus après XQ heures ?" },
     { xl: "semaines", yl: "cm", prompt: "Le graphique montre la hauteur d'un tournesol pendant ses premières semaines. L'axe des abscisses est le temps en semaines et l'axe des ordonnées est la hauteur en centimètres.", ask: "Si le tournesol continue de grandir de la même façon, quelle sera sa hauteur à la semaine XQ, en centimètres ?" },
@@ -4493,8 +4535,10 @@ E("u6-extrapolate-graph", 6, ["7.9"], 3, "gen", function () {
   return q;
 }, ["La valeur de x demandée est après la fin du graphique tracé, donc trouve la régularité et prolonge-la.", "Trouve d'abord la valeur de départ et le pas dans la partie tracée du graphique."]);
 
-// 12. L3, 7.10, CR 3: solve a problem by graphing two plans.
-E("u6-two-plans-graph", 6, ["7.10"], 3, "gen", function () {
+// 12. L2, 7.10, CR 3: solve a problem by graphing two plans.
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 7.10 names solving a problem by graphing a linear relation and analyzing the graph; each mode is the canonical two-line analysis.
+// LEVELBASIS: u6-two-plans-graph=analyze two graphed plans: difference at a point or the break-even value (7.10)
+E("u6-two-plans-graph", 6, ["7.10"], 2, "gen", function () {
   var ctxs = [
     { xl: "Go", yl: "$", thing: "phone plans", xu: "Go de données", prompt: "Le graphique montre le coût mensuel de deux forfaits de téléphone pour différentes quantités de données. L'axe des abscisses est les données utilisées en Go et l'axe des ordonnées est le coût en dollars. Le forfait A est la droite pleine et le forfait B est la droite pointillée." },
     { xl: "jours", yl: "$", thing: "car rentals", xu: "jours loués", prompt: "Le graphique montre le coût de deux offres de location de voiture pour différentes durées de location. L'axe des abscisses est les jours loués et l'axe des ordonnées est le coût en dollars. Le forfait A est la droite pleine et le forfait B est la droite pointillée." },
@@ -4545,8 +4589,10 @@ E("u6-pattern-solve-n", 6, ["8.23"], 2, "gen", function () {
   return numq(ctx.prompt, nT, 0.01, sol, { mode: "pattern-solve-n", F: F, m: m, nT: nT, item: ctx.item });
 }, ["Écris d'abord une équation : le nombre de la première figure plus le pas fois le nombre de figures ajoutées.", "Le pas est la différence entre les nombres de deux figures voisines."]);
 
-// 14. L3, 8.23, CR 2: fractional step size, solve for n or total at a large stage.
-E("u6-pattern-large", 6, ["8.23"], 3, "gen", function () {
+// 14. L2, 8.23, CR 2: fractional step size, solve for n or total at a large stage.
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 8.23 names solving pattern problems using a linear equation; the taught first term plus step times (n - 1) model and its inversion are the standard pattern routine.
+// LEVELBASIS: u6-pattern-large=solve a linear pattern at a large stage, or for the stage reaching a value (8.23)
+E("u6-pattern-large", 6, ["8.23"], 2, "gen", function () {
   var Fh = ri(8, 24), sh = pick([3, 5, 7]);
   var F = Fh / 2, step = sh / 2;
   var c2 = (Fh + sh) / 2, c3 = (Fh + 2 * sh) / 2;
@@ -4592,8 +4638,10 @@ E("u6-add-interpolation-choix", 6, ["7.8"], 2, "gen", function () {
   return q;
 }, ["Va horizontalement de la valeur de x donnée jusqu'à la droite, puis descends tout droit pour lire la valeur de y.", "Tu peux aussi utiliser la régularité : la valeur de départ plus le pas fois x."]);
 
-// 16. L3, 7.10: break-even point of two graphed plans, MC version.
-E("u6-add-seuil-rentabilite", 6, ["7.10"], 3, "gen", function () {
+// 16. L2, 7.10: break-even point of two graphed plans, MC version.
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. Judged fresh: no English counterpart (one of the November 19, 2026 bimodal build's French additions). 7.10 names solving a problem by graphing and analyzing; the stem states both plans' fees and rates outright, and the work is the canonical break-even move, equate the two costs and solve.
+// LEVELBASIS: u6-add-seuil-rentabilite=break-even of two plans whose fees and rates are stated: equate the costs and solve (7.10)
+E("u6-add-seuil-rentabilite", 6, ["7.10"], 2, "gen", function () {
   var ctxs = [
     { xl: "Go", yl: "$", unit: "Go", ask: "À combien de Go les deux forfaits coûtent-ils le même prix ?", prompt: "Le graphique montre le coût mensuel de deux forfaits de téléphone pour différentes quantités de données. L'axe des abscisses est les données utilisées en Go et l'axe des ordonnées est le coût en dollars. Le forfait A est la droite pleine et le forfait B est la droite pointillée." },
     { xl: "jours", yl: "$", unit: "jour", ask: "Après combien de jours les deux forfaits coûtent-ils le même prix ?", prompt: "Le graphique montre le coût de deux offres de location de voiture pour différentes durées de location. L'axe des abscisses est les jours loués et l'axe des ordonnées est le coût en dollars. Le forfait A est la droite pleine et le forfait B est la droite pointillée." },
@@ -4994,8 +5042,10 @@ E("u7-similar-verdict", 7, ["10.7"], 1, "gen", function () {
     "Les angles correspondent et chaque rapport de côtés est 2, donc <b>ils sont semblables</b>.", { mode: "verdict-similar", tr: "3,4,5", k: 2 });
 }, ["Des polygones semblables exigent deux vérifications : des angles correspondants égaux et des côtés correspondants proportionnels.", "Compare d'abord les étiquettes des angles, puis divise chaque côté de la figure image par son côté correspondant dans la figure d'origine."]);
 
-// 6. 10.7 L3 gen MC: three pairs in text, choose the pair that is similar.
-E("u7-similar-pair", 7, ["10.7"], 3, "gen", function () {
+// 6. 10.7 L2 gen MC: three pairs in text, choose the pair that is similar.
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 10.7 names determining if the polygons in a given set are similar; the deal runs the taught equal-ratio check on three pairs in turn. Checking three pairs is length, not demand.
+// LEVELBASIS: u7-similar-pair=determine the similar pair by the equal-ratio check (10.7)
+E("u7-similar-pair", 7, ["10.7"], 2, "gen", function () {
   var triBases = [[3, 4, 5], [5, 12, 13], [6, 8, 10], [5, 5, 6], [8, 15, 17]];
   var quadBases = [[2, 3, 4, 5], [3, 4, 5, 6], [2, 4, 5, 7], [4, 5, 6, 8]];
   function sortedStr(arr) { return arr.slice().sort(function (x, y) { return x - y; }).map(function (v) { return fmtD(v); }).join(", "); }
@@ -5133,8 +5183,10 @@ E("u7-similar-context-num", 7, ["10.15"], 2, "gen", function () {
     return q;
 }, ["Trouve le facteur d'échelle à partir de la paire de longueurs que tu connais, puis utilise-le sur la longueur correspondante.", "Divise d'abord la longueur image connue par sa longueur d'origine correspondante."]);
 
-// 9. 10.15 L3 gen num, CR 3: two-step similar-figures problems.
-E("u7-similar-two-step-num", 7, ["10.15"], 3, "gen", function () {
+// 9. 10.15 L2 gen num, CR 3: two-step similar-figures problems.
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 10.15 names solving a problem using the properties of similar polygons; the modes chain scale factors or run scale factor, new side, perimeter.
+// LEVELBASIS: u7-similar-two-step-num=solve with similar polygons: chained scale factors or a scaled perimeter (10.15)
+E("u7-similar-two-step-num", 7, ["10.15"], 2, "gen", function () {
   var mode = ri(0, 2);
   if (mode === 0) {
     var so = pick([4, 5, 6, 8, 10]), k = pick([1.5, 2, 2.5, 3]);
@@ -5167,8 +5219,10 @@ E("u7-similar-two-step-num", 7, ["10.15"], 3, "gen", function () {
     return q;
 }, ["Divise le problème en étapes : trouve d'abord un facteur d'échelle, puis utilise-le.", "Utilise la paire de longueurs correspondantes qu'on te donne pour obtenir le facteur d'échelle avant de chercher autre chose."]);
 
-// 10. 10.19 L3 gen num, CR 2: indirect measurement with similar triangles.
-E("u7-indirect-measure-num", 7, ["10.19"], 3, "gen", function () {
+// 10. 10.19 L2 gen num, CR 2: indirect measurement with similar triangles.
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 10.19 names solving a problem involving a scale diagram by applying the properties of similar triangles; the shadow template is the canonical indirect measurement problem, and the pond-scale mode is one scale multiplication inside a Level 2 whole.
+// LEVELBASIS: u7-indirect-measure-num=indirect measurement by similar triangles, or one scale conversion (10.19)
+E("u7-indirect-measure-num", 7, ["10.19"], 2, "gen", function () {
   var mode = ri(0, 2);
   if (mode === 0) {
     var hs = pick([1, 1.2, 1.5]), ss = pick([0.8, 1, 1.2, 1.5]);
@@ -5637,8 +5691,10 @@ E("u7-transformation-symmetry", 7, ["10.6"], 1, "gen", function () {
   return q;
 }, ["Traite la forme et son image comme un seul ensemble, puis teste les pliages et les tours sur tout l'ensemble.", "Regarde où se trouve l'image par rapport à la forme : reflétée de côté, reflétée de haut en bas, ou tournée d'un demi-tour."]);
 
-// 20. 10.12 L3 gen MC with figure: complete a transformation and name the resulting symmetry.
-E("u7-complete-transformation", 7, ["10.12"], 3, "gen", function () {
+// 20. 10.12 L2 gen MC with figure: complete a transformation and name the resulting symmetry.
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 10.12 names completing a given transformation of a 2-D shape and describing the type of symmetry that results; the deal applies one taught coordinate rule to one vertex and names the taught symmetry for that transformation.
+// LEVELBASIS: u7-complete-transformation=complete a reflection or half turn and name the resulting symmetry (10.12)
+E("u7-complete-transformation", 7, ["10.12"], 2, "gen", function () {
   for (var att = 0; att < 300; att++) {
     var mode = pick(["reflY", "reflX", "rot180"]);
     var A = [ri(1, 2), ri(1, 2)], B = [ri(3, 5), ri(1, 3)], C = [ri(1, 3), ri(4, 5)];
@@ -6051,8 +6107,10 @@ E("u8-same-arc-angles", 8, ["9.9"], 1, "gen", function () {
   return q;
 }, ["Utilise la propriété du même arc : compare les deux angles inscrits qui interceptent l'arc AB.", "Les deux angles ont leur sommet sur le cercle et leurs côtés passent par A et par B."]);
 
-// 9. 9.5 L3 num, CR 3: two-step chord problem through the sagitta MD.
-E("u8-chord-two-step", 8, ["9.5"], 3, "gen", function () {
+// 9. 9.5 L2 num, CR 3: two-step chord problem through the sagitta MD.
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 9.5 names solving a problem involving application of one or more of the circle properties; the chain (radius minus the sagitta, the perpendicular bisector property, Pythagoras, double) is the unit's standard chord problem.
+// LEVELBASIS: u8-chord-two-step=chord length from the radius and sagitta by Pythagoras (9.5)
+E("u8-chord-two-step", 8, ["9.5"], 2, "gen", function () {
   var tr = pick(U8_TRIPLES), k = pick([1, 2]);
   var d = tr[0] * k, half = tr[1] * k, r = tr[2] * k;
   if (Math.random() < 0.5) { var tmp = d; d = half; half = tmp; }
@@ -6069,8 +6127,10 @@ E("u8-chord-two-step", 8, ["9.5"], 3, "gen", function () {
   return q;
 }, ["Travaille en deux étapes : une longueur d'abord, puis la propriété de la corde avec la perpendiculaire qui va du centre.", "OD est un rayon, donc soustrais MD de OD pour obtenir OM, puis utilise le triangle OMA."]);
 
-// 10. 9.5 L3 MC, CR 2: tangent right angle, then central to inscribed.
-E("u8-tangent-central-inscribed", 8, ["9.5"], 3, "gen", function () {
+// 10. 9.5 L2 MC, CR 2: tangent right angle, then central to inscribed.
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 9.5 names the same performance; the deal chains the tangent right angle, the triangle angle sum, and the inscribed angle as half the central angle.
+// LEVELBASIS: u8-tangent-central-inscribed=inscribed angle from a tangent configuration: right angle, central angle, halve (9.5)
+E("u8-tangent-central-inscribed", 8, ["9.5"], 2, "gen", function () {
   var delta = pick([40, 50, 55, 65, 70, 75]);
   var tAng = pick([200, 230, 260, 290, 320]);
   var sgn = Math.random() < 0.5 ? 1 : -1;
@@ -6641,7 +6701,9 @@ E("u9-collection-problem", 9, ["11.1"], 1, "var", varset([
   }
 ]), ["Nomme l'influence à l'œuvre : qui a été interrogé, comment c'était formulé, quand ça s'est passé, ou comment les gens ont été traités.", "Vérifie d'abord qui a été interrogé; un groupe d'un seul côté pointe vers le biais avant tout autre facteur."]);
 
-E("u9-collection-biggest-threat", 9, ["11.1"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 11.1 names analyzing a case study and identifying the potential problems; each scenario spotlights one canonical flaw of its category and the ranking follows from its taught severity.
+// LEVELBASIS: u9-collection-biggest-threat=identify the data collection problem that most threatens validity (11.1)
+E("u9-collection-biggest-threat", 9, ["11.1"], 2, "var", varset([
   function(){
     return mcq("Un sondage sur le site Web d'une ville au sujet d'une nouvelle piscine permet à n'importe qui de voter aussi souvent qu'il le veut, et il reste ouvert pendant une semaine. Des partisans partagent le lien partout dès le premier jour. Quel problème menace le plus la validité des résultats ?",
       {t:"Biais, parce que les votes répétés et les liens partagés laissent un groupe motivé inonder les résultats", fb:"Exact : des votes répétés sans limite brisent tout lien entre les résultats et la ville au complet."},
@@ -6899,7 +6961,9 @@ E("u9-population-limitation", 9, ["11.5"], 1, "var", varset([
   }
 ]), ["Un échantillon remplace une population quand quelque chose bloque une couverture complète : l'argent, le temps, les ressources, la destruction, ou la taille pure.", "Trouve d'abord le détail qui bloque dans l'histoire, puis associe-le à la limite qu'il nomme."]);
 
-E("u9-generalization-critique", 9, ["11.6"], 3, "var", varset([
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 11.6 names identifying and critiquing a generalization; the scenarios are the canonical sampling flaws and the key is the taught critique recognized among options that fail on their face.
+// LEVELBASIS: u9-generalization-critique=recognize the sound critique of a generalization from a sample (11.6)
+E("u9-generalization-critique", 9, ["11.6"], 2, "var", varset([
   function(){
     return mcq("Jordan interroge 5 amis proches au dîner, puis affirme que tous les adolescents de la ville aiment un nouveau magasin de planches. Quelle option donne la critique la plus solide de cette généralisation à partir d'un échantillon ?",
       {t:"L'échantillon est trop petit et fait seulement d'amis, donc il ne peut pas parler pour tous les adolescents de la ville", fb:"Exact : cinq amis partagent des goûts et manquent la plupart des adolescents, donc l'affirmation va bien au-delà de l'échantillon."},
@@ -7776,4 +7840,4 @@ window.__BANK_BIMODAL={"u1-add-calculatrice-arrondi":"a","u1-add-solde-argent":"
    the entry's level under the adopted criteria card, shown in
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
-window.__BANK_LEVELBASIS={};
+window.__BANK_LEVELBASIS={"u1-multistep-rational":"apply a sequence of signed rational additions and subtractions in order (6.1)","u1-ooo-error-value":"evaluate the expression by the taught order of operations; the shown error is not the question (6.4)","u1-ordering-reasoning-var":"order or compare rationals, then add, average or step the equal spacing (3.1, 3.2)","u2-best-estimate-side":"estimate a square root from perfect square benchmarks (6.5, 6.8)","u2-overlap-pair":"composite surface area from the faces, overlap subtracted twice (9.1)","u2-reasoning-var":"judge a square number or square root claim by the taught check (3.3, 6.10)","u2-sa-cyl-on-prism":"composite surface area: each solid in full, overlap subtracted twice (9.3)","u3-law-then-sum-difference":"simplify a power of a power, evaluate, then add or subtract the powers (3.13, 3.14)","u3-laws-mixed-eval":"evaluate by chaining the product, quotient and power laws (3.12)","u3-three-laws-evaluate":"evaluate an expression by applying the exponent laws in sequence (3.12)","u4-area-monomial":"multiply or divide a binomial by a monomial in one step (8.12)","u4-divide-missing-term":"find a missing dividend term by multiplying the paired quotient term by the divisor (8.9)","u4-error-var":"recognize an equivalent expression, or carry out the correct simplification (8.13, 8.10)","u4-missing":"find a missing addend polynomial by subtracting the known part from the total (8.11)","u4-mult-monomial-area":"area model for a monomial times a binomial, recorded symbolically (8.8)","u5-compare-eq-ineq-process":"recognize the taught comparison of the equation and inequality processes (8.28)","u5-solve-brackets-both":"solve a bracket equation with variables on both sides (8.18)","u5-solve-ineq-multistep-neg":"solve a multistep inequality with a negative coefficient and give the boundary value (8.27)","u5-solve-ineq-neg-flip":"solve a two-step inequality with a negative coefficient, flipping the sign (8.26)","u5-word-brackets":"model a two-plan or grouped-rows problem with a linear equation and solve (8.22)","u6-add-seuil-rentabilite":"break-even of two plans whose fees and rates are stated: equate the costs and solve (7.10)","u6-extrapolate-graph":"extrapolate a linear graph beyond its drawn range (7.9)","u6-pattern-large":"solve a linear pattern at a large stage, or for the stage reaching a value (8.23)","u6-two-plans-graph":"analyze two graphed plans: difference at a point or the break-even value (7.10)","u7-complete-transformation":"complete a reflection or half turn and name the resulting symmetry (10.12)","u7-indirect-measure-num":"indirect measurement by similar triangles, or one scale conversion (10.19)","u7-similar-pair":"determine the similar pair by the equal-ratio check (10.7)","u7-similar-two-step-num":"solve with similar polygons: chained scale factors or a scaled perimeter (10.15)","u8-chord-two-step":"chord length from the radius and sagitta by Pythagoras (9.5)","u8-tangent-central-inscribed":"inscribed angle from a tangent configuration: right angle, central angle, halve (9.5)","u9-collection-biggest-threat":"identify the data collection problem that most threatens validity (11.1)","u9-generalization-critique":"recognize the sound critique of a generalization from a sample (11.6)"};

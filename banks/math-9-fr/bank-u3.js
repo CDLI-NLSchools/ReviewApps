@@ -399,7 +399,9 @@ E("u3-find-the-error", 3, ["3.15"], 2, "gen", function () {
     { mode: "find-error", a: a, m: m, n: n, p: p, err: err });
 }, ["Vérifie les étapes dans l'ordre, une loi à la fois.", "Commence par l'étape 1 et demande-toi si la loi de la puissance d'une puissance a été utilisée correctement."]);
 
-E("u3-three-laws-evaluate", 3, ["3.12"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 3.12 names evaluating a given expression by applying the exponent laws; each deal applies the taught laws in sequence.
+// LEVELBASIS: u3-three-laws-evaluate=evaluate an expression by applying the exponent laws in sequence (3.12)
+E("u3-three-laws-evaluate", 3, ["3.12"], 2, "gen", function () {
   var mode = pick(["chain", "negbase"]);
   if (mode === "negbase") {
     var b = ri(2, 6), e = pick([2, 3, 4]), f = ri(1, 2);
@@ -422,7 +424,9 @@ E("u3-three-laws-evaluate", 3, ["3.12"], 3, "gen", function () {
     { mode: "three-laws-chain", a: a2, m: m2, n: n2, p: p2 });
 }, ["Travaille avec les lois dans un ordre logique, une loi à la fois.", "Commence par la puissance d'une puissance entre parenthèses."]);
 
-E("u3-law-then-sum-difference", 3, ["3.13", "3.14"], 3, "gen", function () {
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 3.13 and 3.14 name determining the sum and the difference of two powers and recording the process; the stem also names the first step outright.
+// LEVELBASIS: u3-law-then-sum-difference=simplify a power of a power, evaluate, then add or subtract the powers (3.13, 3.14)
+E("u3-law-then-sum-difference", 3, ["3.13", "3.14"], 2, "gen", function () {
   var a = ri(2, 6), mn = pick([[2, 2], [2, 3], [3, 2]]), m = mn[0], n = mn[1], p = ri(2, 5);
   var first = Math.pow(a, m * n), second = Math.pow(a, p);
   var isSum = pick([true, false]);

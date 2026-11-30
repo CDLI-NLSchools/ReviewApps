@@ -8,6 +8,30 @@
 // CRMARKS: u7-indirect-measure-num=2
 // CRMARKS: u7-complete-half=2
 // CRMARKS: u7-translation-rule=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u7-scale-media-var=2
+// CRMARKS: u7-similar-pair=3
+// CRMARKS: u7-lines-symmetry=2
+// CRMARKS: u7-rotation-symmetry-var=2
+// CRMARKS: u7-rotate-vertex=2
+// CRMARKS: u7-tessellation-var=2
+// CRMARKS: u7-artwork-symmetry-var=2
+// CRMARKS: u7-both-symmetry-var=2
+// CRMARKS: u7-related-shapes=2
+// CRMARKS: u7-transformation-symmetry=2
+// CRMARKS: u7-complete-transformation=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u7-scale-media-var=a
+// BIMODAL: u7-similar-pair=a
+// BIMODAL: u7-lines-symmetry=a
+// BIMODAL: u7-rotation-symmetry-var=a
+// BIMODAL: u7-rotate-vertex=a
+// BIMODAL: u7-tessellation-var=a
+// BIMODAL: u7-artwork-symmetry-var=a
+// BIMODAL: u7-both-symmetry-var=b
+// BIMODAL: u7-related-shapes=a
+// BIMODAL: u7-transformation-symmetry=a
+// BIMODAL: u7-complete-transformation=b
 // Unit 7: Similarity and Transformations (Math 9, NL). Entries only; helpers prefixed u7.
 function u7T(x, y, str, size, bold, anchor) {
   return '<text x="' + fmt(x, 1) + '" y="' + fmt(y, 1) + '" font-size="' + (size || 13) + '" fill="' + FIG_INK + '" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="' + (anchor || "middle") + '" dominant-baseline="central"' + (bold ? ' font-weight="bold"' : "") + '>' + str + '</text>'; /* FMT-GEOM */
@@ -338,8 +362,10 @@ E("u7-similar-verdict", 7, ["10.7"], 1, "gen", function () {
     "Les angles correspondent et chaque rapport de côtés est 2, donc <b>ils sont semblables</b>.", { mode: "verdict-similar", tr: "3,4,5", k: 2 });
 }, ["Des polygones semblables exigent deux vérifications : des angles correspondants égaux et des côtés correspondants proportionnels.", "Compare d'abord les étiquettes des angles, puis divise chaque côté de la figure image par son côté correspondant dans la figure d'origine."]);
 
-// 6. 10.7 L3 gen MC: three pairs in text, choose the pair that is similar.
-E("u7-similar-pair", 7, ["10.7"], 3, "gen", function () {
+// 6. 10.7 L2 gen MC: three pairs in text, choose the pair that is similar.
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 10.7 names determining if the polygons in a given set are similar; the deal runs the taught equal-ratio check on three pairs in turn. Checking three pairs is length, not demand.
+// LEVELBASIS: u7-similar-pair=determine the similar pair by the equal-ratio check (10.7)
+E("u7-similar-pair", 7, ["10.7"], 2, "gen", function () {
   var triBases = [[3, 4, 5], [5, 12, 13], [6, 8, 10], [5, 5, 6], [8, 15, 17]];
   var quadBases = [[2, 3, 4, 5], [3, 4, 5, 6], [2, 4, 5, 7], [4, 5, 6, 8]];
   function sortedStr(arr) { return arr.slice().sort(function (x, y) { return x - y; }).map(function (v) { return fmtD(v); }).join(", "); }
@@ -477,8 +503,10 @@ E("u7-similar-context-num", 7, ["10.15"], 2, "gen", function () {
     return q;
 }, ["Trouve le facteur d'échelle à partir de la paire de longueurs que tu connais, puis utilise-le sur la longueur correspondante.", "Divise d'abord la longueur image connue par sa longueur d'origine correspondante."]);
 
-// 9. 10.15 L3 gen num, CR 3: two-step similar-figures problems.
-E("u7-similar-two-step-num", 7, ["10.15"], 3, "gen", function () {
+// 9. 10.15 L2 gen num, CR 3: two-step similar-figures problems.
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 10.15 names solving a problem using the properties of similar polygons; the modes chain scale factors or run scale factor, new side, perimeter.
+// LEVELBASIS: u7-similar-two-step-num=solve with similar polygons: chained scale factors or a scaled perimeter (10.15)
+E("u7-similar-two-step-num", 7, ["10.15"], 2, "gen", function () {
   var mode = ri(0, 2);
   if (mode === 0) {
     var so = pick([4, 5, 6, 8, 10]), k = pick([1.5, 2, 2.5, 3]);
@@ -511,8 +539,10 @@ E("u7-similar-two-step-num", 7, ["10.15"], 3, "gen", function () {
     return q;
 }, ["Divise le problème en étapes : trouve d'abord un facteur d'échelle, puis utilise-le.", "Utilise la paire de longueurs correspondantes qu'on te donne pour obtenir le facteur d'échelle avant de chercher autre chose."]);
 
-// 10. 10.19 L3 gen num, CR 2: indirect measurement with similar triangles.
-E("u7-indirect-measure-num", 7, ["10.19"], 3, "gen", function () {
+// 10. 10.19 L2 gen num, CR 2: indirect measurement with similar triangles.
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 10.19 names solving a problem involving a scale diagram by applying the properties of similar triangles; the shadow template is the canonical indirect measurement problem, and the pond-scale mode is one scale multiplication inside a Level 2 whole.
+// LEVELBASIS: u7-indirect-measure-num=indirect measurement by similar triangles, or one scale conversion (10.19)
+E("u7-indirect-measure-num", 7, ["10.19"], 2, "gen", function () {
   var mode = ri(0, 2);
   if (mode === 0) {
     var hs = pick([1, 1.2, 1.5]), ss = pick([0.8, 1, 1.2, 1.5]);
@@ -981,8 +1011,10 @@ E("u7-transformation-symmetry", 7, ["10.6"], 1, "gen", function () {
   return q;
 }, ["Traite la forme et son image comme un seul ensemble, puis teste les pliages et les tours sur tout l'ensemble.", "Regarde où se trouve l'image par rapport à la forme : reflétée de côté, reflétée de haut en bas, ou tournée d'un demi-tour."]);
 
-// 20. 10.12 L3 gen MC with figure: complete a transformation and name the resulting symmetry.
-E("u7-complete-transformation", 7, ["10.12"], 3, "gen", function () {
+// 20. 10.12 L2 gen MC with figure: complete a transformation and name the resulting symmetry.
+// Level 3 audit Nov 30, 2026: retagged 3 to 2. 10.12 names completing a given transformation of a 2-D shape and describing the type of symmetry that results; the deal applies one taught coordinate rule to one vertex and names the taught symmetry for that transformation.
+// LEVELBASIS: u7-complete-transformation=complete a reflection or half turn and name the resulting symmetry (10.12)
+E("u7-complete-transformation", 7, ["10.12"], 2, "gen", function () {
   for (var att = 0; att < 300; att++) {
     var mode = pick(["reflY", "reflX", "rot180"]);
     var A = [ri(1, 2), ri(1, 2)], B = [ri(3, 5), ri(1, 3)], C = [ri(1, 3), ri(4, 5)];
