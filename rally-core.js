@@ -287,10 +287,12 @@ var RESULTS_FORM = {
 /* ---------------- music and sound (December 1, 2026) ----------------
    All sound is generated in the page with WebAudio: no audio
    files, nothing streamed (school networks and licensing rule
-   out hosted tracks). Two chiptune loops in an 8-bit idiom
-   (square wave lead, triangle bass, noise hats): a light lobby
-   loop while students join and wait, and a winners loop for
-   the final podium screen. The start lights get a short beep
+   out hosted tracks). Both tunes are one melody in an 8-bit
+   idiom (square wave lead, triangle bass, noise hats): "Up
+   the Pond", the Royal St. John's Regatta tune, played fast
+   as a loop while students join and wait, and at a moderate
+   tempo, once through, for the final podium screen. The
+   start lights get a short beep
    as each red lamp lights and a higher, longer tone at green.
    The rules every caller follows:
    - The AudioContext is created or resumed only on a user
@@ -309,27 +311,107 @@ var RESULTS_FORM = {
 var RallySound = (function () {
   var ctx = null, master = null, noiseBuf = null;
   var enabled = true, muted = false;
-  var music = { kind: null, timer: null, step: 0, nextTime: 0 };
+  var music = { kind: null, timer: null, step: 0, nextTime: 0, playedOut: null };
   var MASTER_VOL = 0.42;
-  /* Note numbers are MIDI; 0 is a rest. Lobby: a bright
-     4-bar loop in C. Winners: a fanfare figure that lands
-     back on the tonic. Bass lines are per step, mostly
-     quarter notes. */
-  var LOOPS = {
-    lobby: {
-      stepDur: 60 / 116 / 2, hatEvery: 4, hatOff: 2,
-      lead: [72, 0, 76, 0, 79, 0, 76, 0, 81, 0, 79, 0, 76, 0, 72, 0,
-             74, 0, 77, 0, 81, 0, 77, 0, 79, 0, 76, 0, 72, 0, 0, 0],
-      bass: [48, 0, 0, 0, 53, 0, 0, 0, 48, 0, 0, 0, 55, 0, 0, 0,
-             48, 0, 0, 0, 53, 0, 0, 0, 55, 0, 0, 0, 48, 0, 0, 0]
+  /* The tune is "Up the Pond" (Francis Forbes, 1820), also
+     titled "The Banks of Newfoundland", the official tune of
+     the Royal St. John's Regatta: a jig in D major (F#, C#)
+     and 6/8, in parts AABBCCDD. The melodies below are
+     [note, length in eighths] events, transcribed note for
+     note from two sources that agree exactly: the
+     Traditional Tune Archive's "Banks of Newfoundland (1)",
+     from Don Messer's Anthology of Favorite Fiddle Tunes
+     No. 144, and Memorial University's UpThePond.abc. Each
+     part is a 48-eighth block: a one-eighth pickup, seven
+     full bars and a five-eighth final bar. A repeated note
+     is a fresh attack; a longer length is one held note.
+     Bass roots are one per bar, played in the low register
+     as two triangle pulses a dotted quarter apart (eighths
+     0 and 3 of the bar). Note names become MIDI numbers in
+     code (A4 is 69, and tone() tunes from 440 Hz); there is
+     no hardcoded frequency table. */
+  var SEMIS = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+  function midi(name) {
+    var m = /^([A-G])(#?)(\d)$/.exec(name);
+    return (parseInt(m[3], 10) + 1) * 12 + SEMIS[m[1]] + (m[2] ? 1 : 0);
+  }
+  var PARTS = {
+    A: {
+      lead: [["F#5", 1], ["A5", 2], ["G5", 1], ["F#5", 1], ["E5", 1], ["D5", 1],
+             ["E5", 2], ["D5", 1], ["C#5", 1], ["B4", 1], ["A4", 1],
+             ["B4", 1], ["C#5", 1], ["D5", 1], ["E5", 1], ["F#5", 1], ["G5", 1],
+             ["E5", 1], ["F#5", 1], ["D5", 1], ["C#5", 1], ["B4", 1], ["A4", 1],
+             ["A5", 2], ["G5", 1], ["F#5", 1], ["E5", 1], ["D5", 1],
+             ["E5", 2], ["D5", 1], ["C#5", 1], ["B4", 1], ["A4", 1],
+             ["B4", 1], ["C#5", 1], ["D5", 1], ["E5", 1], ["F#5", 1], ["G5", 1],
+             ["F#5", 1], ["G5", 1], ["E5", 1], ["D5", 2]],
+      bass: ["D", "A", "G", "A", "D", "A", "G", "D"]
     },
-    winners: {
-      stepDur: 60 / 132 / 2, hatEvery: 2, hatOff: 0,
-      lead: [72, 0, 72, 0, 72, 0, 76, 0, 79, 0, 0, 0, 76, 0, 0, 0,
-             81, 0, 81, 0, 79, 0, 76, 0, 84, 0, 79, 0, 76, 0, 72, 0],
-      bass: [48, 0, 0, 0, 55, 0, 0, 0, 57, 0, 0, 0, 53, 0, 0, 0,
-             48, 0, 0, 0, 55, 0, 0, 0, 48, 0, 0, 0, 55, 0, 0, 0]
+    B: {
+      lead: [["A4", 1],
+             ["A4", 1], ["B4", 1], ["C#5", 1], ["D5", 1], ["E5", 1], ["F#5", 1],
+             ["G5", 3], ["F#5", 3],
+             ["B4", 2], ["E5", 1], ["E5", 1], ["F#5", 1], ["D5", 1],
+             ["C#5", 1], ["D5", 1], ["B4", 1], ["A4", 2], ["A4", 1],
+             ["A4", 1], ["B4", 1], ["C#5", 1], ["D5", 1], ["E5", 1], ["F#5", 1],
+             ["G5", 3], ["F#5", 3],
+             ["B4", 1], ["E5", 1], ["D5", 1], ["C#5", 1], ["B4", 1], ["C#5", 1],
+             ["D5", 2], ["F#5", 1], ["D5", 2]],
+      bass: ["D", "G", "E", "A", "D", "G", "A", "D"]
+    },
+    C: {
+      lead: [["A4", 1],
+             ["A4", 1], ["B4", 1], ["A4", 1], ["F#4", 2], ["G4", 1],
+             ["A4", 2], ["D5", 1], ["D5", 2], ["C#5", 1],
+             ["B4", 1], ["C#5", 1], ["B4", 1], ["G5", 2], ["F#5", 1],
+             ["F#5", 3], ["E5", 2], ["A4", 1],
+             ["A4", 1], ["B4", 1], ["A4", 1], ["F#4", 2], ["G4", 1],
+             ["A4", 2], ["D5", 1], ["D5", 2], ["C#5", 1],
+             ["B4", 1], ["E5", 1], ["D5", 1], ["C#5", 1], ["B4", 1], ["C#5", 1],
+             ["D5", 2], ["F#5", 1], ["D5", 2]],
+      bass: ["D", "D", "G", "D", "D", "D", "A", "D"]
+    },
+    D: {
+      lead: [["F#5", 1],
+             ["E5", 1], ["F#5", 1], ["D5", 1], ["C#5", 1], ["B4", 1], ["A4", 1],
+             ["D5", 1], ["C#5", 1], ["D5", 1], ["F#5", 1], ["E5", 1], ["D5", 1],
+             ["D5", 1], ["F#5", 1], ["A5", 1], ["D5", 1], ["F#5", 1], ["A5", 1],
+             ["G5", 1], ["F#5", 1], ["E5", 1], ["D5", 1], ["C#5", 1], ["B4", 1],
+             ["A4", 1], ["B4", 1], ["A4", 1], ["F#4", 2], ["G4", 1],
+             ["A4", 2], ["D5", 1], ["D5", 2], ["C#5", 1],
+             ["B4", 1], ["E5", 1], ["D5", 1], ["C#5", 1], ["B4", 1], ["C#5", 1],
+             ["D5", 2], ["F#5", 1], ["D5", 2]],
+      bass: ["A", "D", "D", "G", "D", "D", "A", "D"]
     }
+  };
+  /* Expand a play order into per-eighth attack tables:
+     lead[i] and bass[i] hold the MIDI note attacking on
+     eighth i (empty where none), and the Len tables hold
+     its length in eighths. */
+  function buildSeq(order, eighth, loop) {
+    var lead = [], leadLen = [], bass = [], bassLen = [], total = 0;
+    order.forEach(function (p) {
+      var P = PARTS[p], at = total;
+      P.lead.forEach(function (ev) {
+        lead[at] = midi(ev[0]); leadLen[at] = ev[1]; at += ev[1];
+      });
+      P.bass.forEach(function (root, bar) {
+        var b = total + bar * 6, n = midi(root + "3");
+        bass[b] = n; bassLen[b] = 2;
+        bass[b + 3] = n; bassLen[b + 3] = 2;
+      });
+      total = at;
+    });
+    return { stepDur: eighth, total: total, lead: lead, leadLen: leadLen,
+             bass: bass, bassLen: bassLen, loop: loop };
+  }
+  /* Lobby: the whole tune, AABBCCDD, looping at a fast jig
+     tempo (one eighth is 160 ms, a full turn about 61 s).
+     Winners: AABB once through at a moderate tempo (one
+     eighth is 250 ms, about 48 s), then silence. */
+  var SEQS = {
+    lobby: buildSeq(["A", "A", "B", "B", "C", "C", "D", "D"], 0.160, true),
+    winners: buildSeq(["A", "A", "B", "B"], 0.250, false)
   };
   function context() {
     if (ctx) return ctx;
@@ -377,15 +459,21 @@ var RallySound = (function () {
       src.start(at); src.stop(at + 0.06);
     } catch (e) {}
   }
-  function scheduleStep(kind, step, at) {
-    var L = LOOPS[kind], i = step % L.lead.length;
-    if (L.lead[i]) tone(L.lead[i], at, L.stepDur * 0.92, "square", 0.12);
-    if (L.bass[i]) tone(L.bass[i], at, L.stepDur * 1.8, "triangle", 0.15);
-    if (i % L.hatEvery === L.hatOff) hat(at, 0.045);
+  function scheduleStep(S, step, at) {
+    var i = S.loop ? step % S.total : step;
+    if (S.lead[i]) tone(S.lead[i], at, S.leadLen[i] * S.stepDur * 0.92, "square", 0.12);
+    if (S.bass[i]) tone(S.bass[i], at, S.bassLen[i] * S.stepDur * 0.9, "triangle", 0.15);
+    if (i % 3 !== 0) hat(at, 0.04);
   }
   function startMusic(kind) {
-    if (!LOOPS[kind]) return;
+    var S = SEQS[kind];
+    if (!S) return;
     if (music.kind === kind && music.timer) return;
+    /* A once-through tune that has played out stays played
+       out: the phase callers keep asking while the final
+       screen is up, and the winners tune must not restart.
+       An explicit stopMusic (a state change) re-arms it. */
+    if (music.playedOut === kind) return;
     stopMusic();
     if (!enabled) return;
     unlock();
@@ -396,16 +484,28 @@ var RallySound = (function () {
       if (!ctx || music.kind !== kind) return;
       try {
         while (music.nextTime < ctx.currentTime + 0.14) {
-          scheduleStep(kind, music.step, music.nextTime);
-          music.nextTime += LOOPS[kind].stepDur;
+          if (!S.loop && music.step >= S.total) {
+            /* Every note is scheduled; let the last ones
+               ring out, then close the tune for good. */
+            if (ctx.currentTime >= music.nextTime) finishMusic(kind);
+            break;
+          }
+          scheduleStep(S, music.step, music.nextTime);
+          music.nextTime += S.stepDur;
           music.step++;
         }
       } catch (e) {}
     }, 40);
   }
+  function finishMusic(kind) {
+    if (music.timer) clearInterval(music.timer);
+    music.timer = null; music.kind = null;
+    music.playedOut = kind;
+  }
   function stopMusic() {
     if (music.timer) clearInterval(music.timer);
     music.timer = null; music.kind = null;
+    music.playedOut = null;
   }
   document.addEventListener("pointerdown", unlock, true);
   return {
