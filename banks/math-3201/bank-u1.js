@@ -1,6 +1,8 @@
 // Math 3201 Unit 1 Rational Expressions and Equations question bank
 // CRMARKS: u1-add-diff-den=2
 // CRMARKS: u1-add-same-den=2
+// CRMARKS: u1-answers-cannot-be-right=4
+// CRMARKS: u1-build-reject-equation=3
 // CRMARKS: u1-context-cost=3
 // CRMARKS: u1-context-wind=3
 // CRMARKS: u1-context-work=3
@@ -431,4 +433,72 @@ E("u1-two-step-simplify",1,["3.12"],2,"gen",function(){
     k,0.001,
     "Factor the difference of squares: \\("+numQuad+" = "+linF(s)+linF(-s)+"\\). Cancelling \\("+linF(s)+"\\) leaves \\(\\frac{"+k+linF(-s)+"}{"+linF(t)+"}\\). Dividing by \\("+FR(linF(-s),linF(t))+"\\) means multiplying by its reciprocal, and both remaining factors cancel, leaving <b>\\("+k+"\\)</b>. (Restrictions: \\(x \\ne "+s+"\\), \\(x \\ne "+t+"\\), \\(x \\ne "+(-s)+"\\).)",
     {s:s,t:t,k:k});
+});
+
+/* Route 2 extension build, December 1, 2026: Sketch 1A of the
+   Route-2-Extension-Plan-2026-11-30 (Math 3201, mid-course tranche),
+   proposed by Jason on November 30, 2026 and approved the same day.
+   Two taps and a drain run together. Two attempted equations each
+   carry one planted error from a distinct family (the drain's term
+   added instead of subtracted, a setup error against the context;
+   the right-hand side set to the common denominator instead of 1
+   whole tank; a tap's rate inverted), and each attempt is solved
+   correctly for the equation as written, so the errors live in the
+   equations and not in the solving shown. Each bad answer is ruled
+   out by a bound the situation sets, and the corrected answer lands
+   inside the band. */
+// LEVELBASIS: u1-answers-cannot-be-right=judgement test
+E("u1-answers-cannot-be-right",1,["3.13","3.14","3.15"],3,"gen",function(){
+  function lcm2(x,y){return x*y/gcd2(x,y);}
+  function red(n,d){var g=gcd2(n,d);return [n/g,d/g];}
+  function tStr(fr){if(fr[1]===1)return ""+fr[0];return "\\frac{"+fr[0]+"}{"+fr[1]+"} \\approx "+fmt(fr[0]/fr[1],2);}
+  var triples=[[5,10,15],[4,6,12],[6,10,15],[4,8,12],[6,12,18],[5,15,20],[8,12,24],[3,6,18],[10,15,30]];
+  var tr=pick(triples),a=tr[0],b=tr[1],c=tr[2];
+  var L=lcm2(lcm2(a,b),c);
+  var sT=L/a+L/b-L/c, sF=L/a+L/b, sA=L/a+L/b+L/c;
+  var T=red(L,sT), TF=red(L,sF), TA=red(L,sA), U=red(a*c,c-a), TI=red(a*c,c+a*b*c-a);
+  var fams=[
+    {k:"sign",eq:"\\frac{x}{"+a+"} + \\frac{x}{"+b+"} + \\frac{x}{"+c+"} = 1",ans:TA,an:TA[0],ad:TA[1]},
+    {k:"rhs",eq:"\\frac{x}{"+a+"} + \\frac{x}{"+b+"} - \\frac{x}{"+c+"} = "+L,ans:red(L*L,sT),an:red(L*L,sT)[0],ad:red(L*L,sT)[1]},
+    {k:"invert",eq:"\\frac{x}{"+a+"} + "+b+"x - \\frac{x}{"+c+"} = 1",ans:TI,an:TI[0],ad:TI[1]}
+  ];
+  var i1=ri(0,2),i2=ri(0,2);while(i2===i1)i2=ri(0,2);
+  var at1=fams[i1],at2=fams[i2];
+  function boundText(f){
+    if(f.k==="sign")return "With the drain closed, the two taps together take \\("+tStr(TF)+"\\) hours, and an open drain can only slow the filling, so the true time must be more than \\("+tStr(TF)+"\\) hours. This attempt's answer is less than that, so it cannot be right. The error is in the setup: the drain's term is added, but the drain takes water out of the tank, so its term has to be subtracted.";
+    if(f.k==="rhs")return "Tap A alone, working against the open drain, fills the tank in \\("+tStr(U)+"\\) hours, and Tap B's help can only shorten that time, so the true time must be less than \\("+tStr(U)+"\\) hours. This attempt's answer is far more than that, so it cannot be right. The error is the right-hand side: it is set to "+L+", the common denominator, instead of 1, one whole tank.";
+    return "Even if the drain were a third tap helping to fill, all three running together could not fill the tank in less than \\("+tStr(TA)+"\\) hours. This attempt's answer is less than that, so it cannot be right. The error is Tap B's rate written upside down: the term is written as \\("+b+"x\\), as if Tap B filled "+b+" tanks in one hour, but Tap B fills \\(\\frac{1}{"+b+"}\\) of the tank in one hour, so in \\(x\\) hours it fills \\(\\frac{x}{"+b+"}\\) of the tank.";
+  }
+  var prompt="A tank is filled by two taps and emptied by an open drain, all three running at the same time. Tap A alone fills the tank in "+a+" hours and Tap B alone fills it in "+b+" hours, while the open drain alone empties a full tank in "+c+" hours. Two students each set up an equation for the time \\(x\\), in hours, that the tank takes to fill with all three running, and each student solved their own equation correctly.\nFirst attempt: \\("+at1.eq+"\\), giving \\(x = "+tStr(at1.ans)+"\\) hours.\nSecond attempt: \\("+at2.eq+"\\), giving \\(x = "+tStr(at2.ans)+"\\) hours.\n(a) Neither answer can be right. For each attempt, give a bound that the true time must satisfy and use it to rule that answer out, and identify and explain the error in that attempt's equation. (2)\n(b) Write the correct equation and solve it. (2)\nRecord the correct time in the answer box (for example, 30/7 or 4.29). Your reasoning is marked from your written work.";
+  var sol="Marking points (4): 1 mark for each attempt, for the bound that rules its answer out together with the error identified and explained; 2 marks for the correct equation and its solution.\nFirst attempt: "+boundText(at1)+"\nSecond attempt: "+boundText(at2)+"\nThe correct equation subtracts the drain's term and sets the total to one whole tank: \\[ \\begin{aligned} \\frac{x}{"+a+"} + \\frac{x}{"+b+"} - \\frac{x}{"+c+"} &= 1 \\\\ \\frac{"+sT+"}{"+L+"}x &= 1 \\\\ x &= \\frac{"+L+"}{"+sT+"} \\end{aligned} \\] The correct time is <b>\\(x = "+tStr(T)+"\\) hours</b>, inside the band the situation allows: slower than the two taps on their own, faster than Tap A alone against the drain.";
+  return textq(prompt,
+    [T[0]+"/"+T[1],fmt(T[0]/T[1],2),"x = "+T[0]+"/"+T[1],T[0]+"/"+T[1]+" hours",fmt(T[0]/T[1],2)+" hours"],
+    sol,
+    {a:a,b:b,c:c,L:L,fam1:at1.k,fam2:at2.k,a1n:at1.an,a1d:at1.ad,a2n:at2.an,a2d:at2.ad,Tn:T[0],Td:T[1],TFn:TF[0],TFd:TF[1],Un:U[0],Ud:U[1],TAn:TA[0],TAd:TA[1]});
+});
+/* Route 2 extension build, December 1, 2026: Sketch 1 of the
+   Route-2-Extension-Plan-2026-11-30 (Math 3201, mid-course tranche),
+   ruled down to Level 2 by Jason on November 30, 2026 and built in
+   the recorded form: write a rational equation meeting a
+   specification (a stated only solution, a stated candidate that
+   must be rejected) and solve it, showing the clearing, the
+   candidates and the rejection with its reason. The model answer
+   sets a non-zero right-hand side, which the guide's Focus for
+   Learning for the solving indicators supports and which keeps the
+   construction from being the zero template. */
+// LEVELBASIS: u1-build-reject-equation=taught procedure, multi-step
+E("u1-build-reject-equation",1,["3.13","3.14","3.15"],2,"gen",function(){
+  var s=pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]);
+  var r=pick([-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6].filter(function(v){return v!==s;}));
+  var c=pick([2,3,-2,-3]),t=0;
+  var B=c-s-r,C0=r*(s-c);
+  while(B===0&&C0===0&&t<40){c=pick([2,3,-2,-3]);B=c-s-r;C0=r*(s-c);t++;}
+  var num=quadS(1,B,C0),den=linS(1,-r),clin=linS(c,-c*r);
+  var numVal=c*(s-r),denVal=s-r;
+  var prompt="Write a rational equation whose only solution is \\(x = "+s+"\\) and which produces \\(x = "+r+"\\) as a candidate solution that must be rejected. Solve your equation, showing the clearing step, the candidate solutions, and the reason the rejected candidate is not a solution.\nRecord the solution set in the answer box in the form {"+s+"} (for example, {3}). Your working is marked from your written work.";
+  var sol="Marking points (3): 1 mark for an equation that has \\(x = "+r+"\\) as a non-permissible value and produces both candidates when it is cleared; 1 mark for the clearing step and the two candidate solutions; 1 mark for rejecting \\(x = "+r+"\\) with the reason and stating the solution set.\nOne equation that works is \\("+FR(num,den)+" = "+c+"\\). Its non-permissible value is \\(x = "+r+"\\), where the denominator is 0. Multiply both sides by \\(("+den+")\\): \\[ \\begin{aligned} "+num+" &= "+c+"("+den+") \\\\ "+num+" &= "+clin+" \\\\ "+quadR(s,r)+" &= 0 \\\\ "+linF(s)+linF(r)+" &= 0 \\end{aligned} \\] So the candidates are \\(x = "+s+"\\) and \\(x = "+r+"\\). The candidate \\(x = "+r+"\\) makes the denominator of the original equation 0, so it is rejected. Checking \\(x = "+s+"\\): the numerator is "+numVal+" and the denominator is "+denVal+", and \\("+FR(""+numVal,""+denVal)+" = "+c+"\\), matching the right-hand side. The solution set is <b>\\(\\{"+s+"\\}\\)</b>.";
+  return textq(prompt,
+    ["{"+s+"}","x = "+s,""+s],
+    sol,
+    {s:s,r:r,c:c,B:B,C0:C0});
 });
