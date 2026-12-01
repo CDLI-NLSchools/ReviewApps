@@ -18,6 +18,7 @@
 // CRMARKS: u2-sequence-convergence=1
 // CRMARKS: u2-repeating-decimal=2
 // CRMARKS: u2-limit-argument-cr=3
+// CRMARKS: u2-limit-undetermined=4
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // CRMARKS: u2-asymptote-behaviour=2
 // CRMARKS: u2-discontinuity-type=2
@@ -52,6 +53,7 @@ function u2qF3(v){var r=Math.round(v*1000)/1000;if(r===Math.round(r))return ""+M
 // LEVELBASIS: u2-limit-absvalue=one-sided sign analysis of the absolute-value quotient; the taught limit routine
 // LEVELBASIS: u2-limit-error-analysis=error diagnosis; the limit-value variants can be settled by computing the limit and matching
 // LEVELBASIS: u2-limit-argument-cr=error diagnosis of a shown limit argument in written form; the errors are the commonly taught errors to avoid, so grading the argument is a taught routine (Jason's ruling, Nov 30, 2026)
+// LEVELBASIS: u2-limit-undetermined=information sufficiency for limits: deciding what a set of given limit values does and does not determine, with non-determination proved by exhibiting two function pairs that fit the givens; the guide's 2.6 names the properties of limits and their hypotheses only (Route 2 Sketch 2B, approved by Jason, Nov 30, 2026)
 E("u2-limit-table",2,["2.4"],1,"gen",function(){
   var mode=pick(["cancel","cubic","quad"]);
   var offs=pick([[0.5,0.1,0.01],[0.2,0.05,0.005],[0.1,0.01,0.001],[0.25,0.05,0.01]]);
@@ -870,6 +872,80 @@ E("cpt-s-continuity-k",2,["2.16","2.14"],2,"var",varset([
       {src:"CPT-S P11 (function reconstructed; see header note)"});
   }
 ]));
+/* Route 2 extension build, December 1, 2026 (Math 3208 Sketch 2B,
+   "What the given limits do not tell you", approved by Jason on
+   November 30, 2026): the student is given the limits of f, g and h
+   at a point, with no formulas, and judges four combination limits.
+   Three are settled by the limit laws, one of them only after the
+   quotient rule's hypothesis is checked; the fourth, in standard
+   deals, is not determined by the information, and the verdict earns
+   its marks only with two exhibited function pairs that fit the
+   givens and give different results. Per Jason's approved amendment,
+   the undetermined quotient rotates between the 0/0 form (f/g, whose
+   scenarios give two different finite values) and the
+   non-zero-over-0 form (h/g, whose scenarios differ in sign
+   behaviour) across deals, and in control deals (two in five) the
+   denominator's given limit is non-zero, so every target is
+   determined and "not determined" cannot be a default answer. */
+E("u2-limit-undetermined",2,["2.6","2.7"],3,"gen",function(){
+  function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a||1;}
+  function frT(n,d){if(d<0){n=-n;d=-d;}var g=gcd(n,d);n/=g;d/=g;return d===1?""+n:"\\frac{"+n+"}{"+d+"}";}
+  function frP(n,d){if(d<0){n=-n;d=-d;}var g=gcd(n,d);n/=g;d/=g;return d===1?""+n:(n+"/"+d);}
+  function fac(r){return r===0?"x":(r>0?"(x - "+r+")":"(x + "+(-r)+")");}
+  var c=pick([-3,-2,-1,0,1,2,3]);
+  var H=pick([3,4,5,6,-3,-4,-5]);
+  var control=Math.random()<0.4;
+  var M=control?pick([2,-2,4,-4]):0;
+  var poolS=[
+    {tex:"h(x) f(x)", val:0, why:"the product rule applies, since both limits exist: \\("+H+" \\cdot 0 = 0\\)"},
+    {tex:"h(x) + g(x)", val:H, why:"the sum rule applies: \\("+H+" + 0 = "+H+"\\)"},
+    {tex:"h(x) - g(x)", val:H, why:"the difference rule applies: \\("+H+" - 0 = "+H+"\\)"},
+    {tex:"f(x) + g(x)", val:0, why:"the sum rule applies: \\(0 + 0 = 0\\)"},
+    {tex:"h(x) + f(x)", val:H, why:"the sum rule applies: \\("+H+" + 0 = "+H+"\\)"},
+    {tex:"g(x) h(x)", val:0, why:"the product rule applies, since both limits exist: \\(0 \\cdot "+H+" = 0\\)"}
+  ];
+  var poolC=[
+    {tex:"h(x) f(x)", val:0, why:"the product rule applies, since both limits exist: \\("+H+" \\cdot 0 = 0\\)"},
+    {tex:"h(x) + g(x)", val:H+M, why:"the sum rule applies: \\("+H+" + "+M+" = "+(H+M)+"\\)"},
+    {tex:"h(x) - g(x)", val:H-M, why:"the difference rule applies: \\("+H+" - "+par2(M)+" = "+(H-M)+"\\)"},
+    {tex:"f(x) + g(x)", val:M, why:"the sum rule applies: \\(0 + "+M+" = "+M+"\\)"},
+    {tex:"h(x) + f(x)", val:H, why:"the sum rule applies: \\("+H+" + 0 = "+H+"\\)"},
+    {tex:"g(x) h(x)", val:M*H, why:"the product rule applies, since both limits exist: \\("+M+" \\cdot "+H+" = "+(M*H)+"\\)"}
+  ];
+  function par2(v){return v<0?"("+v+")":""+v;}
+  var pool=shuffle(control?poolC:poolS), mid=[pool[0],pool[1]];
+  var form=control?"control":(Math.random()<0.5?"fg":"hg");
+  var parts=[
+    {label:"a", tex:"\\frac{f(x)}{h(x)}", valT:"0", valP:"0",
+     why:"the quotient rule applies, and its hypothesis must be checked first: \\(\\lim_{x \\to "+c+"} h(x) = "+H+" \\ne 0\\), so the rule gives \\(\\frac{0}{"+H+"} = 0\\)"},
+    {label:"b", tex:mid[0].tex, valT:""+mid[0].val, valP:""+mid[0].val, why:mid[0].why},
+    {label:"c", tex:mid[1].tex, valT:""+mid[1].val, valP:""+mid[1].val, why:mid[1].why}
+  ];
+  var dWhy, dValT, dValP, dTex;
+  if(form==="fg"){
+    dTex="\\frac{f(x)}{g(x)}";
+    dWhy="the quotient rule cannot be applied, because its hypothesis fails: \\(\\lim_{x \\to "+c+"} g(x) = 0\\). The information does not determine this limit (1 mark). First pair: \\(f(x) = "+fac(c)+"\\) and \\(g(x) = "+fac(c)+"\\); both have limit \\(0\\) at \\(x = "+c+"\\), as given, and their quotient is \\(1\\) for every \\(x \\ne "+c+"\\), so the limit is \\(1\\). Second pair: \\(f(x) = "+fac(c)+"^2\\) and \\(g(x) = "+fac(c)+"\\); both again have limit \\(0\\) at \\(x = "+c+"\\), and their quotient is \\("+fac(c)+"\\) for \\(x \\ne "+c+"\\), so the limit is \\(0\\). Two pairs of functions fit the same given information and give different values, so the given limits cannot determine this one (1 mark)";
+    dValT="not determined"; dValP="not determined";
+  } else if(form==="hg"){
+    dTex="\\frac{h(x)}{g(x)}";
+    var sInf=H>0?"+\\infty":"-\\infty", sOpp=H>0?"-\\infty":"+\\infty";
+    dWhy="the quotient rule cannot be applied, because its hypothesis fails: \\(\\lim_{x \\to "+c+"} g(x) = 0\\). The information does not determine this limit (1 mark). Take \\(h(x) = "+H+"\\) throughout, which fits the given limit. First pair: with \\(g(x) = "+fac(c)+"^2\\), which has limit \\(0\\) at \\(x = "+c+"\\), the quotient \\(\\frac{"+H+"}{"+fac(c)+"^2}\\) tends to \\("+sInf+"\\) from both sides. Second pair: with \\(g(x) = "+fac(c)+"\\), the same quotient tends to \\("+sOpp+"\\) on the left of \\(x = "+c+"\\) and \\("+sInf+"\\) on the right, so the two-sided limit does not exist at all. The same given information allows both behaviours, so the given limits cannot determine this one (1 mark)";
+    dValT="not determined"; dValP="not determined";
+  } else {
+    dTex="\\frac{h(x)}{g(x)}";
+    dWhy="the quotient rule applies, and its hypothesis must be checked first: \\(\\lim_{x \\to "+c+"} g(x) = "+M+" \\ne 0\\), so the rule gives \\(\\frac{"+H+"}{"+M+"}\\)"+(frT(H,M)===("\\frac{"+H+"}{"+M+"}")?"":" = \\("+frT(H,M)+"\\)");
+    dValT=frT(H,M); dValP=frP(H,M);
+  }
+  parts.push({label:"d", tex:dTex, valT:dValT, valP:dValP, why:dWhy});
+  var prompt="As \\(x \\to "+c+"\\), the limits of three functions are known, but the functions themselves are not given: \\[ \\lim_{x \\to "+c+"} f(x) = 0, \\qquad \\lim_{x \\to "+c+"} g(x) = "+(control?M:0)+", \\qquad \\lim_{x \\to "+c+"} h(x) = "+H+". \\] For each of the following limits, state its value, or state that the given information does not determine it. If a limit is not determined, support your answer by giving two explicit pairs of functions that satisfy the given limits but produce different results for that limit. (a) \\(\\lim_{x \\to "+c+"} "+parts[0].tex+"\\) (b) \\(\\lim_{x \\to "+c+"} "+parts[1].tex+"\\) (c) \\(\\lim_{x \\to "+c+"} "+parts[2].tex+"\\) (d) \\(\\lim_{x \\to "+c+"} "+parts[3].tex+"\\) (4 marks)";
+  var sol="(a) Here "+parts[0].why+" (1 mark, including the check of the quotient rule's hypothesis). (b) Here "+parts[1].why+". (c) Here "+parts[2].why+" (1 mark for (b) and (c) together). (d) Here "+parts[3].why+(form==="control"?" (1 mark for the value, and 1 mark for the check of the quotient rule's hypothesis).":".")+" The four limits are <b>(a) \\("+parts[0].valT+"\\), (b) \\("+parts[1].valT+"\\), (c) \\("+parts[2].valT+"\\), (d) "+(form==="control"?"\\("+dValT+"\\)":dValT)+"</b>.";
+  var answers=["(a) "+parts[0].valP+", (b) "+parts[1].valP+", (c) "+parts[2].valP+", (d) "+dValP,
+               "(a) "+parts[0].valP+" (b) "+parts[1].valP+" (c) "+parts[2].valP+" (d) "+dValP,
+               parts[0].valP+", "+parts[1].valP+", "+parts[2].valP+", "+dValP];
+  return textq(prompt, answers, sol, {control:control, form:form, c:c, H:H, M:M,
+    midTex:[mid[0].tex, mid[1].tex], midVal:[mid[0].val, mid[1].val]});
+});
+
 /* CPT flag for this file's placement test entries (Nov 27, 2026),
    set the way the pkFlag is set above. */
 BANK.forEach(function(e){if(["cpt-c-limit-abs","cpt-c-limit-conjugate","cpt-c-limit-infinity","cpt-s-limit-abs","cpt-s-limit-conjugate","cpt-s-limit-infinity","cpt-c-continuity-x2","cpt-c-continuity-k","cpt-c-create-discontinuity","cpt-s-continuity-x3","cpt-s-continuity-k"].indexOf(e.id)>=0)e.cpt=true;});
