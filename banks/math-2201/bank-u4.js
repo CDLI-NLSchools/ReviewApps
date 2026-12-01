@@ -18,6 +18,8 @@
 // CRMARKS: u4-cube-equation-shifted=2
 // CRMARKS: u4-extraneous-valid-root=2
 // CRMARKS: u4-model-solve-variable=2
+// Route 2 extension build, December 1, 2026: one native written entry.
+// CRMARKS: u4-radical-error-analysis=4
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // CRMARKS: u4-pk-radical-mixed=2
 // CRMARKS: u4-pk-radical-entire=2
@@ -972,3 +974,71 @@ var PKT_U4={
  "u4-pk-solve-two-step":{src:"math-9:8.18",group:"equation-solving"},
  "u4-pk-defined":{src:"authored:definedness-numerical",group:"definedness"}};
 BANK.forEach(function(e){var t=PKT_U4[e.id];if(t){e.pkFlag=true;e.pkSrc=t.src;e.pkFor=PKT_U4_FOR.slice();e.pkGroup=t.group;}});
+
+/* Route 2 extension build, December 1, 2026 (Math 2201 Sketch 2,
+   redesigned on Jason's ruling of the same day): an identify the
+   error item on a solution shown IN FULL. The sparse original was
+   ruled a taught procedure, because a student could bypass the
+   shown work and just solve; the full showing forces engagement
+   with the work as presented. On Jason's specification there is
+   ALWAYS an error (no fully correct control deals, his explicit
+   preference for this entry), and the error is never trivial: it
+   comes from one of two families, the restrictions not considered
+   (an extraneous root accepted because the restriction was never
+   stated) or a squaring error (squaring individual terms before
+   isolating the radical, the error the guide itself names). The
+   shown work after the planted error follows correctly from it, so
+   the planted error is the only defect. This is Section 4.4
+   content: the entry is flagged postMid in bank-fix.js with the
+   other Section 4.4 entries, and serves Unit 4 practice. */
+function u4ieNum(x){var r=Math.round(x*100)/100;return r===Math.round(r)?(""+Math.round(r)):(""+r);}
+function u4ieFac(r){return r===0?"x":(r>0?"(x - "+r+")":"(x + "+(-r)+")");}
+// LEVELBASIS: u4-radical-error-analysis=identify and explain a substantive procedural error in a full shown solution (the restrictions never considered, or a squaring error), then complete the solve; an error is present on every deal, on Jason's specification of December 1, 2026. Section 4.4 content, flagged postMid: it serves Unit 4 practice and deals on neither the mid-course nor the final exam, by design
+E("u4-radical-error-analysis",4,["1.8","1.9"],3,"gen",function(){
+  var fam=pick(["A","B"]);
+  if(fam==="A"){
+    var C=ri(1,4),pairs=[];
+    for(var w=C-6;w<C;w++){
+      var v=2*C+1-w,B=C*C-w*v;
+      if(v<=C)continue;
+      if(B<1)continue;
+      if(w+B<1)continue;
+      pairs.push({w:w,v:v,B:B});
+    }
+    var pr=pick(pairs),B2=pr.B,w2=pr.w,v2=pr.v;
+    var quadConst=C*C-B2;
+    var promptA="A student solves \\(\\sqrt{x + "+B2+"} = x - "+C+"\\) as shown. Step 1: squaring both sides gives \\(x + "+B2+" = (x - "+C+")^2 = x^2 - "+(2*C)+"x + "+(C*C)+"\\). Step 2: rearranging gives \\(x^2 - "+(2*C+1)+"x"+(quadConst>=0?" + ":" - ")+Math.abs(quadConst)+" = "+u4ieFac(w2)+u4ieFac(v2)+" = 0\\). Step 3: so \\(x = "+w2+"\\) or \\(x = "+v2+"\\), and the solution set is \\(\\{"+w2+", "+v2+"\\}\\). Identify the error in this solution, explain why it is an error, and give the correct solution set. (4 marks)";
+    var solA="The algebra in Steps 1 and 2 is correct, but the solution never states a restriction and never checks a root (1 mark). Because the right side, \\(x - "+C+"\\), equals a square root, it cannot be negative, so the restriction is \\(x \\geq "+C+"\\) (1 mark). The root \\(x = "+w2+"\\) breaks that restriction: at \\(x = "+w2+"\\) the right side is \\("+w2+" - "+C+" = "+(w2-C)+"\\), a negative number, while a square root is never negative, so \\("+w2+"\\) is an extraneous root and must be rejected (1 mark). The other root checks: \\(\\sqrt{"+v2+" + "+B2+"} = \\sqrt{"+(v2+B2)+"} = "+(v2-C)+"\\) and \\("+v2+" - "+C+" = "+(v2-C)+"\\). The correct solution set is <b>\\(\\{"+v2+"\\}\\)</b> (1 mark).";
+    return textq(promptA,
+      ["the restriction x >= "+C+" was never stated; "+w2+" is extraneous; the solution set is {"+v2+"}",
+       "no restriction was considered; "+w2+" is extraneous; {"+v2+"}",
+       "the solution set is {"+v2+"}"],
+      solA,
+      {fam:"A",B:B2,C:C,w:w2,v:v2});
+  }
+  var combos=[];
+  [2,3].forEach(function(p){
+    for(var s=3;s<=6;s++){
+      for(var xs=4;xs<=18;xs++){
+        var xStar=xs/2,q=s*s-p*xStar;
+        if(q<1||q>12||q!==Math.round(q))continue;
+        for(var c0=2;c0<=6;c0++){
+          var r0=c0+s,M=r0*r0-c0*c0-q;
+          if(M<=0||M%p!==0)continue;
+          var xBad=M/p;
+          if(xBad===xStar||xBad<=0)continue;
+          combos.push({p:p,s:s,q:q,xStar:xStar,c0:c0,r0:r0,M:M,xBad:xBad});
+        }
+      }
+    }
+  });
+  var cb=pick(combos);
+  var promptB="A student solves \\("+cb.c0+" + \\sqrt{"+cb.p+"x + "+cb.q+"} = "+cb.r0+"\\) as shown. Step 1: squaring each term gives \\("+(cb.c0*cb.c0)+" + ("+cb.p+"x + "+cb.q+") = "+(cb.r0*cb.r0)+"\\). Step 2: so \\("+cb.p+"x = "+cb.M+"\\), and \\(x = "+u4ieNum(cb.xBad)+"\\). Identify the error in this solution, explain why it is an error, and give the correct solution. (4 marks)";
+  var solB="The error is in Step 1: the student squared each term on the left side separately (1 mark). Squaring applies to a whole side at once, never term by term, and the radical has to be isolated before squaring (1 mark). Correct work: isolate the radical, \\(\\sqrt{"+cb.p+"x + "+cb.q+"} = "+cb.r0+" - "+cb.c0+" = "+cb.s+"\\); square both sides, \\("+cb.p+"x + "+cb.q+" = "+(cb.s*cb.s)+"\\); so \\("+cb.p+"x = "+(cb.s*cb.s-cb.q)+"\\), and \\(x = "+u4ieNum(cb.xStar)+"\\) (1 mark). This checks: \\("+cb.c0+" + \\sqrt{"+cb.p+" \\times "+u4ieNum(cb.xStar)+" + "+cb.q+"} = "+cb.c0+" + "+cb.s+" = "+cb.r0+"\\), while the student's \\(x = "+u4ieNum(cb.xBad)+"\\) does not satisfy the original equation. The correct solution is <b>\\(x = "+u4ieNum(cb.xStar)+"\\)</b> (1 mark).";
+  return textq(promptB,
+    ["squared each term instead of isolating the radical first; x = "+u4ieNum(cb.xStar),
+     "the squaring in step 1 is wrong; x = "+u4ieNum(cb.xStar),
+     "x = "+u4ieNum(cb.xStar)],
+    solB,
+    {fam:"B",c0:cb.c0,p:cb.p,q:cb.q,r0:cb.r0,s:cb.s,xStar:cb.xStar,xBad:cb.xBad});
+});
