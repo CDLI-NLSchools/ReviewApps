@@ -43,7 +43,8 @@ const ev = (dom, code) => dom.window.eval(code);
   ok(d.querySelector("#app h1").textContent === "Earth Systems 3209 Review", "course: header, saw " + d.querySelector("#app h1").textContent);
   ok(ev(r.dom, "window.__NOCOURSE === true") === false, "course: picker flag off (the course boots by direct link)");
   ok(ev(r.dom, "BANK.length") === 546, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
-  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 98, "course: CR_MARKS wired from the bank module, saw " + ev(r.dom, "Object.keys(CR_MARKS).length"));
+/* Pin update, November 20, 2026 (reverse bimodal registration, Level 3): census pins updated to the bank after the registration of the 412 strippable entries (388 class a, 24 class b, 878 marks) per Bimodal-Classification-SR-Pools-Science-2026-11-20.md (Earth Systems 3209: CR manifest 510 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 510, "course: CR_MARKS wired from the bank module, saw " + ev(r.dom, "Object.keys(CR_MARKS).length"));
   ok(ev(r.dom, "BANK.filter(e=>e.unit===1).length") === 65, "course: slice bank carries 65 Unit 1 entries, saw " + ev(r.dom, "BANK.filter(e=>e.unit===1).length"));
   ok(ev(r.dom, "BANK.filter(e=>e.unit===2).length") === 108, "course: slice bank carries 108 Unit 2 entries, saw " + ev(r.dom, "BANK.filter(e=>e.unit===2).length"));
   ok(ev(r.dom, "BANK.filter(e=>e.unit===3).length") === 151, "course: slice bank carries 151 Unit 3 entries, saw " + ev(r.dom, "BANK.filter(e=>e.unit===3).length"));
@@ -66,7 +67,8 @@ const ev = (dom, code) => dom.window.eval(code);
     });
     return { n: n, bad: bad };
   })()`);
-  ok(figCheck.n === 93 && figCheck.bad.length === 0, "course: 93 figure entries render figure HTML with bank asset paths and alt text" + (figCheck.bad.length ? " | " + figCheck.bad.join(" ;; ") : "") + ", saw " + figCheck.n);
+  // Figure count 93 to 94 on Dec 1, 2026 (Jason approved): es-u3-314-q02's stem says "Using the diagram below" but carried no figure; its igneous classification chart (u3-314-jun09-20.png) was wired in as a sanctioned media repair, adding one figure entry.
+  ok(figCheck.n === 94 && figCheck.bad.length === 0, "course: 94 figure entries render figure HTML with bank asset paths and alt text" + (figCheck.bad.length ? " | " + figCheck.bad.join(" ;; ") : "") + ", saw " + figCheck.n);
   const labels = Array.prototype.slice.call(d.querySelectorAll("#unitGrid label")).map(l => l.textContent);
   ok(labels.length === 5, "course: five unit checkboxes, saw " + labels.length);
   ["Introduction to Earth Science", "Historical Geology", "Earth Materials", "The Forces within Earth", "Earth Resources: Real Life Applications"].forEach(n =>
