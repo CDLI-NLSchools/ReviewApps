@@ -24,6 +24,7 @@
         <button type="button" class="big" id="goJoin">Join</button>
       </div>
       <p id="homeMsg"></p>
+      <p class="sub">Anonymous usage counts help us see which courses and features are used. No student information is collected.<br>Des comptes d'utilisation anonymes nous aident à voir quels cours et quelles fonctions sont utilisés. Aucun renseignement sur les élèves n'est recueilli.</p>
     </div>
     <p>Are you the teacher? <a href="host.html">Host a game</a></p>
   </section>
@@ -68,7 +69,7 @@ var Play = {
   code: null, pid: null, room: null, unlisten: null, hbInt: null,
   name: "", avatar: AVATARS[0], myAnswers: {}, myDetail: {}, shared: false,
   classId: "", roomRequireId: false, roomPubKey: null, _pubKeyP: null,
-  _joinConfirmId: null, _confirmId: null,
+  _joinConfirmId: null, _confirmId: null, _joinedCounted: false,
   lastState: "", lastQn: -1, timerInt: null, lightsInt: null, _lightsFor: -1,
 
   beginJoin: function (code) {
@@ -154,6 +155,11 @@ var Play = {
       return Relay.create("rooms/" + self.code + "/players/" + self.pid, data);
     }).then(function () {
       self.saveJoinRecord();
+      /* Anonymous usage counting (December 1, 2026): one
+         player_joined count per player page session. The flag
+         keeps heartbeats, reconnects and re-renders in this
+         session from ever recounting. */
+      if (!self._joinedCounted) { self._joinedCounted = true; countEvent("player_joined", []); }
       Relay.heartbeat(self.code, self.pid, true);
       self.hbInt = setInterval(function () { Relay.heartbeat(self.code, self.pid); }, 8000);
       $("playJoin").classList.add("hidden");
@@ -403,6 +409,12 @@ var Play = {
       " (opens the Review Apps). If you share your results above, this becomes a set aimed at your own misses.</p></div>";
     $("playMain").innerHTML = html;
     this.renderShareZone(res, room);
+    /* The class-level follow-up link (December 1, 2026): a tap
+       counts followup_clicked/class. The student's own link,
+       shown after they share their results, counts as personal
+       (see postShare). */
+    var pl = $("practiceLink");
+    if (pl) pl.addEventListener("click", function () { countEvent("followup_clicked", ["class"]); });
   },
   /* The share card (November 26, 2026). A student who gave their
      class ID at join sees it named here, on their own screen only,
@@ -481,8 +493,14 @@ var Play = {
     fetch(RESULTS_FORM.url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body.toString() })
       .then(function () {
         self.shared = true;
+        /* Anonymous usage counting (December 1, 2026): the
+           results form post went through, so count the share.
+           Nothing about the student travels with the count. */
+        countEvent("results_shared", []);
         $("shareZone").innerHTML = '<p class="ok">Shared. Your results are on your teacher\'s sheet under class ID <b>' + esc(cid) + "</b>.</p>" +
-          (res.practice ? '<p>Your practice set: <a href="' + esc(res.practice) + '" target="_blank" rel="noopener">Practise your missed indicators</a></p>' : "");
+          (res.practice ? '<p>Your practice set: <a id="personalPracticeLink" href="' + esc(res.practice) + '" target="_blank" rel="noopener">Practise your missed indicators</a></p>' : "");
+        var pp = $("personalPracticeLink");
+        if (pp) pp.addEventListener("click", function () { countEvent("followup_clicked", ["personal"]); });
       })
       .catch(function () {
         if (btn) btn.disabled = false;

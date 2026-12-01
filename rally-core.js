@@ -284,6 +284,35 @@ var RESULTS_FORM = {
   missed: "entry.142178108", detail: "entry.835101603"
 };
 
+/* ---------------- anonymous usage counting (December 1, 2026) ----------------
+   The same counting the Review Apps shell runs (November 15,
+   2026, Jason's analytics spec), mirrored here for the game:
+   aggregate counts only, through GoatCounter (site code cdli).
+   countEvent(name, dims) builds a path from the event name and
+   the dimension values the caller passes; every value comes
+   from a closed vocabulary (a mode, a room source, a follow-up
+   kind, a registry course id), and nothing else is ever sent:
+   no room code, no class ID, no name, no score, no answer, no
+   page URL. Rally sends events only, never a pageview, so game
+   traffic never lands in the apps' pageview count. The send is
+   fire-and-forget inside a guard: a blocked, failed or slow
+   endpoint changes nothing in the game, and an empty endpoint
+   disables counting entirely. Counting is independent of the
+   room's sound flag and of the per-device mute. */
+var ANALYTICS_ENDPOINT = "https://cdli.goatcounter.com/count";
+function analyticsSend(path, isEvent) {
+  try {
+    if (!ANALYTICS_ENDPOINT) return;
+    var url = ANALYTICS_ENDPOINT + "?p=" + encodeURIComponent(path) + (isEvent ? "&e=1" : "");
+    if (navigator.sendBeacon && navigator.sendBeacon(url)) return;
+    var img = new Image(); img.src = url;
+  } catch (e) {}
+}
+function countEvent(name, dims) {
+  var parts = (dims || []).filter(function (d) { return d !== null && d !== undefined && d !== ""; });
+  analyticsSend("/event/" + name + (parts.length ? "/" + parts.join("/") : ""), true);
+}
+
 /* ---------------- music and sound (December 1, 2026) ----------------
    All sound is generated in the page with WebAudio: no audio
    files, nothing streamed (school networks and licensing rule

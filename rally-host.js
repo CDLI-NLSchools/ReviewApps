@@ -559,7 +559,7 @@ var Host = {
        exactly what the room gets. The count and the prior knowledge
        toggle play no part on this path. */
     var settings = {
-      mode: "showcase", courseId: ls.courseId, courseName: c.shortName,
+      mode: "showcase", source: "set", courseId: ls.courseId, courseName: c.shortName,
       units: units, levels: [1, 2, 3], includePK: true,
       requireId: $("requireIdToggle").checked,
       timerSec: +$("timerSel").value, showStem: $("stemToggle").checked,
@@ -580,7 +580,7 @@ var Host = {
     if (!units.length) { $("setupMsg").textContent = "Pick at least one unit."; return; }
     var mode = document.querySelector('input[name="mode"]:checked').value;
     var settings = {
-      mode: mode, courseId: COURSE.id, courseName: COURSE.shortName,
+      mode: mode, source: "course", courseId: COURSE.id, courseName: COURSE.shortName,
       units: units, levels: levels, includePK: $("pkToggle").checked,
       requireId: $("requireIdToggle").checked,
       timerSec: +$("timerSel").value, showStem: $("stemToggle").checked,
@@ -610,6 +610,7 @@ var Host = {
     var self = this;
     var mode = settings.mode;
     this.settings = settings;
+    this._finishCounted = false;
     var code = randStr(6);
     this.code = code;
     var roomData = {
@@ -647,6 +648,12 @@ var Host = {
     $("createRoomFromSetBtn").disabled = true;
     var created = function () {
       self.phase = "lobby";
+      /* Anonymous usage counting (December 1, 2026): one count
+         per room actually created, on both creation paths (they
+         both funnel through openRoom). The dimensions are the
+         mode, the source and the course id; the room code is
+         never sent. */
+      countEvent("room_created", [settings.mode, settings.source || "course", settings.courseId]);
       $("hostSetup").classList.add("hidden");
       $("hostLobby").classList.remove("hidden");
       $("roomCodeBig").textContent = code;
@@ -743,6 +750,7 @@ var Host = {
     RallySound.unlock();
     RallySound.stopMusic(); /* the lobby tune ends as the game starts */
     this.phase = "playing";
+    countEvent("game_started", [this.settings.mode]);
     this.scores = {}; this.perQ = []; this.cur = -1;
     this.playersList().forEach(function (v) { Host.scores[v._pid] = 0; });
     $("hostLobby").classList.add("hidden");
@@ -996,6 +1004,10 @@ var Host = {
   },
   finishGame: function () {
     var s = this.settings;
+    /* One game_finished count per game, from the host only
+       (December 1, 2026); the guard keeps a repeat call from
+       recounting. */
+    if (!this._finishCounted) { this._finishCounted = true; countEvent("game_finished", [s.mode]); }
     var board = this.leaderboard(0);
     var players = (this.room && this.room.players) || {};
     var updates = { state: "final" };
@@ -1167,6 +1179,7 @@ var Host = {
     // check and cross marks in STUDENT RESPONSES render instead of mojibake
     // (Jason's test CSV, November 26, 2026).
     download(s.courseName + " game results - " + stampFile(new Date()) + ".csv", "\uFEFF" + L.join("\r\n"), "text/csv");
+    countEvent("csv_downloaded", []);
   }
 };
 function csvq(v) {
