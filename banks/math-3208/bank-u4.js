@@ -20,6 +20,7 @@
 // CRMARKS: u4-basic-derivatives-value=1
 // CRMARKS: u4-implicit-second-hyperbola=3
 // CRMARKS: u4-differentiable-params=3
+// CRMARKS: u4-abs-value-claim=4
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // CRMARKS: u4-secant-tangent=2
 // CRMARKS: u4-notation=2
@@ -83,6 +84,7 @@
 // LEVELBASIS: u4-implicit-expression=implicit differentiation in expression form; the performance indicator 3.18 names
 // LEVELBASIS: u4-implicit-second-hyperbola=second derivative by implicit differentiation; the performance indicator 3.20 names
 // LEVELBASIS: u4-differentiable-params=the two taught differentiability conditions, continuity and derivative match, solved together for the parameters against a claim; Jason's ruling, Nov 30, 2026: fine at Level 2, since the displayed unknowns hand the student the checklist in order
+// LEVELBASIS: u4-abs-value-claim=settling a universal claim about |f| at a zero of f, by a counterexample, a confirming case and the deciding condition; it holds at Level 3 because the deciding condition, that |f| is differentiable at a zero a of f exactly when f'(a) = 0, is not taught (Jason's condition on approval, Nov 30, 2026)
 E("u4-secant-tangent",4,["3.1"],1,"var",varset([
   function(){return mcq("Which statement best describes a secant line to the graph of \\( y = f(x) \\)?",
     "It is a line through two points on the graph, and its slope is the average rate of change between them",
@@ -1275,6 +1277,53 @@ E("u4-differentiable-params",4,["3.8","3.9"],2,"gen",function(){
     answers=["incorrect; a = "+aT+" and b = "+bT,"the claim is incorrect; a = "+aT+" and b = "+bT,"incorrect, a = "+aT+", b = "+bT];
   }
   return textq(prompt, answers, sol, {mode:type, join:j, coeffs:cs, a:aT, b:bT, aClaim:aC, bClaim:bC});
+});
+
+/* Route 2 extension build, December 1, 2026 (Math 3208 Sketch 4B,
+   "Settle the claim about |f|", approved by Jason on November 30,
+   2026): the student is handed a universal claim and no function, so
+   the taught differentiability checklist cannot start until the
+   student builds the functions that test the claim. In universal
+   deals the settlement needs a counterexample, a confirming case and
+   the deciding condition; in specific deals the claim is made about
+   one named function and point and is true in about half of them, so
+   "always false" fails. Every named example is a polynomial whose
+   one-sided derivatives for |f| at the point are computed in the
+   model answer. Per Jason's condition on approval, the LEVELBASIS
+   line for this entry records that it holds because the deciding
+   condition is not taught. */
+E("u4-abs-value-claim",4,["3.8","3.9"],3,"gen",function(){
+  var FAIL=[
+    {tex:"x", a:0, coeffs:[1,0], fp:1, why:"\\(|f(x)| = |x|\\), the standard corner: the left-hand derivative of \\(|f|\\) at \\(0\\) is \\(-1\\) and the right-hand derivative is \\(1\\)"},
+    {tex:"2x", a:0, coeffs:[2,0], fp:2, why:"\\(|f(x)| = 2|x|\\), so the left-hand derivative of \\(|f|\\) at \\(0\\) is \\(-2\\) and the right-hand derivative is \\(2\\)"},
+    {tex:"x - 1", a:1, coeffs:[1,-1], fp:1, why:"\\(|f(x)| = |x - 1|\\), so the left-hand derivative of \\(|f|\\) at \\(1\\) is \\(-1\\) and the right-hand derivative is \\(1\\)"},
+    {tex:"x^2 + x", a:0, coeffs:[1,1,0], fp:1, why:"near \\(0\\), \\(f(x) = x(x + 1)\\) has the sign of \\(x\\), so \\(|f| = -f\\) on the left of \\(0\\) and \\(|f| = f\\) on the right; since \\(f'(0) = 1\\), the left-hand derivative of \\(|f|\\) at \\(0\\) is \\(-1\\) and the right-hand derivative is \\(1\\)"}
+  ];
+  var HOLD=[
+    {tex:"x^2", a:0, coeffs:[1,0,0], fp:0, why:"\\(x^2 \\ge 0\\) everywhere, so \\(|f| = f\\), and \\(|f|\\) is differentiable at \\(0\\) with derivative \\(0\\): the one-sided derivatives agree"},
+    {tex:"x^3", a:0, coeffs:[1,0,0,0], fp:0, why:"on the left of \\(0\\), \\(|f| = -x^3\\), whose derivative \\(-3x^2\\) tends to \\(0\\); on the right, \\(|f| = x^3\\), whose derivative \\(3x^2\\) tends to \\(0\\); the one-sided derivatives agree at \\(0\\)"},
+    {tex:"(x - 1)^2", a:1, coeffs:[1,-2,1], fp:0, why:"\\((x - 1)^2 \\ge 0\\) everywhere, so \\(|f| = f\\), whose derivative \\(2(x - 1)\\) is \\(0\\) at \\(x = 1\\): the one-sided derivatives agree"},
+    {tex:"(x + 2)^2", a:-2, coeffs:[1,4,4], fp:0, why:"\\((x + 2)^2 \\ge 0\\) everywhere, so \\(|f| = f\\), whose derivative \\(2(x + 2)\\) is \\(0\\) at \\(x = -2\\): the one-sided derivatives agree"}
+  ];
+  function osd(ex){ return ex.fp===0?{left:0,right:0}:{left:-Math.abs(ex.fp),right:Math.abs(ex.fp)}; }
+  var mode=Math.random()<0.55?"universal":"specific", prompt, sol, answers;
+  if(mode==="universal"){
+    var F=pick(FAIL), Hd=pick(HOLD), fo=osd(F);
+    prompt="A claim is made: \"If \\(f\\) is differentiable everywhere and \\(f(a) = 0\\), then \\(|f|\\) is differentiable at \\(a\\).\" (a) State whether the claim is true or false. (b) Give one example of a function for which the conclusion fails and one for which it holds, justifying each with the one-sided derivatives of \\(|f|\\) at the point. (c) State the condition on \\(f\\) that decides which case occurs. (4 marks)";
+    sol="The claim is false (1 mark). A failing example: \\(f(x) = "+F.tex+"\\) at \\(a = "+F.a+"\\), where \\(f("+F.a+") = 0\\). There "+F.why+", so the one-sided derivatives differ and \\(|f|\\) is not differentiable at \\(a = "+F.a+"\\) (1 mark). A holding example: \\(f(x) = "+Hd.tex+"\\) at \\(a = "+Hd.a+"\\), where \\(f("+Hd.a+") = 0\\). There "+Hd.why+", so \\(|f|\\) is differentiable at \\(a = "+Hd.a+"\\) (1 mark). The deciding condition: at a zero \\(a\\) of a differentiable function \\(f\\), \\(|f|\\) is differentiable at \\(a\\) exactly when \\(f'(a) = 0\\), that is, when the graph of \\(f\\) touches the \\(x\\)-axis at \\(a\\) rather than crossing it; the failing example has \\(f'("+F.a+") = "+F.fp+" \\ne 0\\), and the holding example has \\(f'("+Hd.a+") = 0\\) (1 mark). The claim is <b>false; \\(|f|\\) is differentiable at a zero \\(a\\) of \\(f\\) exactly when \\(f'(a) = 0\\)</b>.";
+    answers=["false","the claim is false","false; |f| is differentiable at a exactly when f'(a) = 0"];
+    return textq(prompt, answers, sol, {mode:mode, fail:{coeffs:F.coeffs, a:F.a, fp:F.fp, left:fo.left, right:fo.right}, hold:{coeffs:Hd.coeffs, a:Hd.a, fp:0, left:0, right:0}});
+  }
+  var ex=Math.random()<0.5?pick(FAIL):pick(HOLD), o=osd(ex), truth=ex.fp===0;
+  prompt="For the function \\(f(x) = "+ex.tex+"\\), a classmate claims that \\(|f|\\) is differentiable at \\(x = "+ex.a+"\\), where \\(f("+ex.a+") = 0\\). (a) State whether the claim is correct. (b) Justify your answer using the one-sided derivatives of \\(|f|\\) at \\(x = "+ex.a+"\\). (c) State the condition on \\(f'("+ex.a+")\\) that decides questions of this kind. (4 marks)";
+  if(truth){
+    sol="The claim is correct (1 mark). For this function, "+ex.why+" (2 marks). The deciding condition: at a zero \\(a\\) of a differentiable function \\(f\\), \\(|f|\\) is differentiable at \\(a\\) exactly when \\(f'(a) = 0\\); here \\(f'("+ex.a+") = 0\\), so the holding case occurs (1 mark). The claim is <b>correct; \\(|f|\\) is differentiable at \\(x = "+ex.a+"\\) because \\(f'("+ex.a+") = 0\\)</b>.";
+    answers=["correct","the claim is correct","correct; f'("+ex.a+") = 0"];
+  } else {
+    sol="The claim is incorrect (1 mark). For this function, "+ex.why+", so the one-sided derivatives of \\(|f|\\) at \\(x = "+ex.a+"\\) are \\("+o.left+"\\) and \\("+o.right+"\\), which differ, and \\(|f|\\) is not differentiable there (2 marks). The deciding condition: at a zero \\(a\\) of a differentiable function \\(f\\), \\(|f|\\) is differentiable at \\(a\\) exactly when \\(f'(a) = 0\\); here \\(f'("+ex.a+") = "+ex.fp+" \\ne 0\\), so the failing case occurs (1 mark). The claim is <b>incorrect; \\(|f|\\) is not differentiable at \\(x = "+ex.a+"\\) because \\(f'("+ex.a+") = "+ex.fp+" \\ne 0\\)</b>.";
+    answers=["incorrect","the claim is incorrect","incorrect; f'("+ex.a+") = "+ex.fp];
+  }
+  return textq(prompt, answers, sol, {mode:mode, spec:{coeffs:ex.coeffs, a:ex.a, fp:ex.fp, left:o.left, right:o.right, truth:truth}});
 });
 
 /* CPT flag for this file's placement test entries (Nov 27, 2026). */
