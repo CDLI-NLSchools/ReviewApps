@@ -54,26 +54,27 @@ eval(fs.readFileSync(ROOT + "/banks/math-3208.js", "utf8"));
 /* Pin update, November 27, 2026 (Calculus Placement Test tranche): census pins updated for the 42 CPT entries mined from the two released samples shared by Jonathan Mauger (bank 210 to 252, CR manifest 180 to 193 keys, CR marks sum 389 to 446); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
 /* Pin update, November 30, 2026 (u2-limit-argument-cr): census pins updated for the one written entry added to Unit 2 (bank 252 to 253, CR manifest 193 to 194 keys, CR marks sum 446 to 449, 3-mark denominations 33 to 34, Unit 2 count 37 to 38); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
 /* Pin update, November 30, 2026 (u4-differentiable-params): census pins updated for the one written entry added to Unit 4 (bank 253 to 254, CR manifest 194 to 195 keys, CR marks sum 449 to 452, 3-mark denominations 34 to 35, Unit 4 count 57 to 58); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-ok(BANK.length === 254, "BANK has 254 entries, saw " + BANK.length);
+/* Pin update, December 1, 2026 (Route 2 extension build, Math 3208 Sketches 1, 2B, 3 and 4B): census pins updated for the four written Level 3 entries added one per unit to Units 1 to 4 (u1-compose-params 3 marks, u2-limit-undetermined 4, u3-rational-to-spec 4, u4-abs-value-claim 4; bank 254 to 258, CR manifest 195 to 199 keys, CR marks sum 452 to 467, 3-mark denominations 35 to 36, 4-mark denominations 8 to 11, unit counts 24/38/23/58 to 25/39/24/59); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+ok(BANK.length === 258, "BANK has 258 entries, saw " + BANK.length);
 const cr = window.__BANK_CRMARKS || {};
 const crKeys = Object.keys(cr);
 /* Pin update, November 20, 2026 (reverse bimodal registration, Level 3): census pins updated to the bank after the registration of the 77 strippable entries (26 class a, 51 class b, 161 marks; the disputed u6-extrema-trig was not among the volume's strippable entries and is untouched) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathematics 3208: CR manifest 180 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-ok(crKeys.length === 195, "__BANK_CRMARKS has 195 keys, saw " + crKeys.length);
+ok(crKeys.length === 199, "__BANK_CRMARKS has 199 keys, saw " + crKeys.length);
 const bankIds = new Set(BANK.map(e => e.id));
 ok(crKeys.every(k => bankIds.has(k)), "every CR key is a bank entry id");
 ok(bankIds.size === BANK.length, "entry ids are unique");
 const denom = {};
 let crSum = 0;
 crKeys.forEach(k => { denom[cr[k]] = (denom[cr[k]] || 0) + 1; crSum += cr[k]; });
-ok(JSON.stringify(denom) === JSON.stringify({ 1: 17, 2: 128, 3: 35, 4: 8, 5: 3, 6: 1, 7: 3 }), "CR denominations match the bank manifest (1x17, 2x128, 3x35, 4x8, 5x3, 6x1, 7x3), saw " + JSON.stringify(denom));
-ok(crSum === 452, "CR marks sum to 452, saw " + crSum);
+ok(JSON.stringify(denom) === JSON.stringify({ 1: 17, 2: 128, 3: 36, 4: 11, 5: 3, 6: 1, 7: 3 }), "CR denominations match the bank manifest (1x17, 2x128, 3x36, 4x11, 5x3, 6x1, 7x3), saw " + JSON.stringify(denom));
+ok(crSum === 467, "CR marks sum to 467, saw " + crSum);
 ok(cr["u1-evaluate-operation"] === 1 && cr["u5-rr-ladder"] === 3 && cr["u8-general-antiderivative"] === 3 && cr["u1-compose-solve-cr"] === 3,
    "CR spot values match the standalone map (u1-evaluate-operation 1, u5-rr-ladder 3, u8-general-antiderivative 3, u1-compose-solve-cr 3)");
 
 const census = {}, perUnit = {};
 BANK.forEach(e => { perUnit[e.unit] = (perUnit[e.unit] || 0) + 1; e.indicators.forEach(c => { census[c] = (census[c] || 0) + 1; }); });
-const wantPerUnit = { 1: 24, 2: 38, 3: 23, 4: 58, 5: 40, 6: 25, 7: 24, 8: 22 };
-ok(JSON.stringify(perUnit) === JSON.stringify(wantPerUnit), "per-unit counts match the bank (24/38/23/58/40/25/24/22), saw " + JSON.stringify(perUnit));
+const wantPerUnit = { 1: 25, 2: 39, 3: 24, 4: 59, 5: 40, 6: 25, 7: 24, 8: 22 };
+ok(JSON.stringify(perUnit) === JSON.stringify(wantPerUnit), "per-unit counts match the bank (25/39/24/59/40/25/24/22), saw " + JSON.stringify(perUnit));
 const codes = Object.keys(window.__COURSE.indicators);
 const empty = codes.filter(c => (census[c] || 0) < 1);
 ok(empty.length === 0, "indicators with no entries: " + empty.join(", "));
