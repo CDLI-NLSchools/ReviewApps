@@ -1967,5 +1967,7 @@ E("u7-figure-pattern",7,["2.1"],1,"gen",function(){
 /* Mid-course scope (Table of Specifications, verified Oct 26, 2026): the mid-course
    exam samples Unit 4 only to Section 4.3, so the two Radical Equations entries
    (Section 4.4) are flagged postMid and held out whenever the Mid preset is active.
-   Picking Unit 4 directly still serves the full unit. */
-BANK.forEach(function(e){if(e.id==="u4-radical-equation"||e.id==="u4-extraneous"||e.id==="u4-model-equation"||e.id==="u4-model-evaluate"||e.id==="u4-cube-equation")e.postMid=true;});
+   Picking Unit 4 directly still serves the full unit. Amended December 1, 2026:
+   the Route 2 entry u4-radical-error-analysis (Section 4.4, identify the error)
+   is flagged the same way, taking the held-out set to six entries. */
+BANK.forEach(function(e){if(e.id==="u4-radical-equation"||e.id==="u4-extraneous"||e.id==="u4-model-equation"||e.id==="u4-model-evaluate"||e.id==="u4-cube-equation"||e.id==="u4-radical-error-analysis")e.postMid=true;});
