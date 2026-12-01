@@ -81,7 +81,10 @@ function stats(res) {
   return s;
 }
 const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-const POSTMID = ["u4-radical-equation", "u4-extraneous", "u4-model-equation", "u4-model-evaluate", "u4-cube-equation"];
+/* Amended December 1, 2026: the Route 2 entry
+   u4-radical-error-analysis (Section 4.4) is flagged postMid with
+   the standalone's five, taking the held-out set to six. */
+const POSTMID = ["u4-radical-equation", "u4-extraneous", "u4-model-equation", "u4-model-evaluate", "u4-cube-equation", "u4-radical-error-analysis"];
 const byId = {};
 BANK.forEach(e => { byId[e.id] = e; });
 const isPkId = id => byId[id].indicators.some(c => c.indexOf("PK") === 0);

@@ -60,9 +60,9 @@ const MID_NOTE = "Mid-course scope: Unit 4 stops at Section 4.3, so the Radical 
   ok(r.dom.window.document.title === "Math 2201 Review: Practice Question Bank", "course: page title, saw " + r.dom.window.document.title);
   ok(d.querySelector("#app h1").textContent === "Math 2201 Review", "course: header, saw " + d.querySelector("#app h1").textContent);
   ok(ev(r.dom, "window.__NOCOURSE === true") === false, "course: picker flag off (an unlisted course still boots by direct link)");
-  ok(ev(r.dom, "BANK.length") === 580, "course: bank loaded via the loader (580 since the Class B build, Nov 22, 2026; 550 since the Class A completion build, Nov 22, 2026; 520 since the bimodal build, Nov 20, 2026; 513 since the Unit 5 threshold tranche, Nov 19, 2026; 510 since the Unit 5 external drafting redraft tranche, Nov 18, 2026; 505 since the Unit 5 external drafting tranche, Nov 18, 2026; 492 since the Unit 4 external drafting tranche, Nov 18, 2026; 471 since the Unit 3 expansion, Nov 18, 2026; 455 since the Unit 2 expansion, Nov 18, 2026; 395 since sequence-rebuild batch D, Nov 17, 2026; 385 since the strip-audit entry, Nov 17, 2026; 384 since the Unit 1 enrichment, Nov 17, 2026; 295 since the PK tranche, Nov 15, 2026; 236 before it), BANK.length = " + ev(r.dom, "BANK.length"));
+  ok(ev(r.dom, "BANK.length") === 581, "course: bank loaded via the loader (581 since the December 1, 2026 Route 2 extension build; 579 since the November 25, 2026 removal of u3-discriminant-value on Jason's discriminant ruling; 580 since the Class B build, Nov 22, 2026; 550 since the Class A completion build, Nov 22, 2026; 520 since the bimodal build, Nov 20, 2026; 513 since the Unit 5 threshold tranche, Nov 19, 2026; 510 since the Unit 5 external drafting redraft tranche, Nov 18, 2026; 505 since the Unit 5 external drafting tranche, Nov 18, 2026; 492 since the Unit 4 external drafting tranche, Nov 18, 2026; 471 since the Unit 3 expansion, Nov 18, 2026; 455 since the Unit 2 expansion, Nov 18, 2026; 395 since sequence-rebuild batch D, Nov 17, 2026; 385 since the strip-audit entry, Nov 17, 2026; 384 since the Unit 1 enrichment, Nov 17, 2026; 295 since the PK tranche, Nov 15, 2026; 236 before it), BANK.length = " + ev(r.dom, "BANK.length"));
 /* Pin update, November 20, 2026 (reverse bimodal registration, Level 2): census pins updated to the bank after the registration of the 173 strippable entries (96 class a, 77 class b, 364 marks) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathematics 2201: CR manifest 435 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 492, "course: CR_MARKS wired from the bank module (492 since the Class B build, Nov 22, 2026; 462 since the Class A completion build, Nov 22, 2026; 435 since the reverse bimodal registration, Nov 20, 2026; 265 since the Unit 5 external drafting tranche, Nov 18, 2026; 259 since the Unit 4 external drafting tranche, Nov 18, 2026; 253 since the Unit 3 expansion, Nov 18, 2026; 244 since the Unit 2 expansion, Nov 18, 2026; 224 since sequence-rebuild batch D, Nov 17, 2026; 218 before it)");
+  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 492, "course: CR_MARKS wired from the bank module (492 since the December 1, 2026 Route 2 extension build; 490 since the November 25, 2026 unflagging of u3-formula-substitution and removal of u3-discriminant-value; 492 since the Class B build, Nov 22, 2026; 462 since the Class A completion build, Nov 22, 2026; 435 since the reverse bimodal registration, Nov 20, 2026; 265 since the Unit 5 external drafting tranche, Nov 18, 2026; 259 since the Unit 4 external drafting tranche, Nov 18, 2026; 253 since the Unit 3 expansion, Nov 18, 2026; 244 since the Unit 2 expansion, Nov 18, 2026; 224 since sequence-rebuild batch D, Nov 17, 2026; 218 before it)");
   const labels = Array.prototype.slice.call(d.querySelectorAll("#unitGrid label")).map(l => l.textContent);
   ok(labels.length === 8, "course: eight unit checkboxes, saw " + labels.length);
   ["Acute Triangle Trigonometry", "Quadratic Functions", "Quadratic Equations",
@@ -99,13 +99,18 @@ const MID_NOTE = "Mid-course scope: Unit 4 stops at Section 4.3, so the Radical 
   // none of them prior knowledge or enrichment. The All figure
   // rises to 468 and the Final figure to 203; with the switch on
   // they are 578 and 239.
-  ok((d.getElementById("poolInfo").textContent || "").includes("468 question templates"), "course: pool after All preset is the whole bank with the PK switch off, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  // Pool figures amended Nov 25, 2026: u3-discriminant-value
+  // (Unit 3, Level 1, not prior knowledge) was removed on Jason's
+  // discriminant ruling. The All figure drops to 467, the Mid and
+  // capped preset-link pools to 259, and the manual Units 1 to 4
+  // pool to 264.
+  ok((d.getElementById("poolInfo").textContent || "").includes("469 question templates"), "course: pool after All preset is the whole bank with the PK switch off (469 since the December 1, 2026 Route 2 extension build), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ok(ev(r.dom, "settings().midCap") === false, "course: All preset leaves the mid-course cap off");
 
   // mid preset: cap on, capped pool, the note, preset serialization
   ev(r.dom, "document.getElementById('presetMid').click()");
   ok(ev(r.dom, "settings().midCap") === true, "course: Mid preset switches the mid-course cap on");
-  ok((d.getElementById("poolInfo").textContent || "").includes("260 question templates"), "course: pool after Mid preset is Units 1 to 4 minus the five held-out entries, with the PK switch off, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("260 question templates"), "course: pool after Mid preset is Units 1 to 4 minus the six held-out entries, with the PK switch off (260 since the December 1, 2026 Route 2 extension build), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ok((d.getElementById("poolInfo").textContent || "").includes(MID_NOTE), "course: pool line carries the standalone's held-out note while the cap is on");
   ok(ev(r.dom, "settingsToURL()").includes("preset=mid"), "course: settings link serializes preset=mid while the cap is on, saw " + ev(r.dom, "settingsToURL()"));
   ev(r.dom, "refreshFace()");
@@ -127,9 +132,9 @@ const MID_NOTE = "Mid-course scope: Unit 4 stops at Section 4.3, so the Radical 
      "course: a Unit 1 selection shows its unit panel with the standalone's content");
   ok(ev(r.dom, "refPanelsHtml([5])").includes("Formulas and facts for Unit 5: Statistical Reasoning"),
      "course: a Unit 5 selection shows its unit panel");
-  ok(d.getElementById("advToolsBtn") && !d.getElementById("advToolsBtn").hidden, "course (student): Advanced tools button visible beside Copy link at the builder's foot");
+  ok(d.getElementById("advToolsBtn") && !d.getElementById("advToolsBtn").hidden, "course (student): Advanced tools button visible at the builder's foot (label amended Nov 26, 2026: the Copy link button it sat beside was removed)");
   ok(!d.getElementById("advBox") && !d.getElementById("lv1") && !d.getElementById("timerChk"), "course (student): no Advanced options section or level/timer inputs in the builder");
-  ok(d.getElementById("mcCountIn") === null, "course (student): teacher-gated controls removed by tGateStudentUI");
+  ok(d.getElementById("mcCountIn") !== null && d.getElementById("ncCountIn") !== null && d.getElementById("lv1") === null, "course (student): sheet count boxes stay for everyone (Nov 25, 2026) while the level mix stays teacher-gated by tGateStudentUI");
   ok(r.errors.length === 0, "course: no page errors" + (r.errors.length ? " | " + r.errors.slice(0, 3).join(" ;; ") : ""));
   r.dom.window.close();
 
@@ -144,7 +149,7 @@ const MID_NOTE = "Mid-course scope: Unit 4 stops at Section 4.3, so the Radical 
   d = r.dom.window.document;
   ev(r.dom, "updatePoolInfo()");
   ok(ev(r.dom, "settings().midCap") === false, "manual: a unit=1,2,3,4 link boots uncapped");
-  ok((d.getElementById("poolInfo").textContent || "").includes("265 question templates"), "manual: pool is all of Units 1 to 4 with the PK switch off, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("266 question templates"), "manual: pool is all of Units 1 to 4 with the PK switch off (266 since the December 1, 2026 Route 2 extension build), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ok(!(d.getElementById("poolInfo").textContent || "").includes(MID_NOTE), "manual: no held-out note while uncapped");
   ok(!ev(r.dom, "settingsToURL()").includes("preset=mid") && ev(r.dom, "settingsToURL()").includes("unit=1%2C2%2C3%2C4"),
      "manual: settings link serializes plain units, not preset=mid, saw " + ev(r.dom, "settingsToURL()"));
@@ -156,7 +161,7 @@ const MID_NOTE = "Mid-course scope: Unit 4 stops at Section 4.3, so the Radical 
   d = r.dom.window.document;
   ev(r.dom, "updatePoolInfo()");
   ok(ev(r.dom, "settings().midCap") === true, "preset link: a preset=mid link boots with the cap on");
-  ok((d.getElementById("poolInfo").textContent || "").includes("260 question templates"), "preset link: capped pool with the PK switch off, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("260 question templates"), "preset link: capped pool with the PK switch off (260 since the December 1, 2026 Route 2 extension build), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ok(r.errors.length === 0, "preset link: no page errors" + (r.errors.length ? " | " + r.errors.slice(0, 3).join(" ;; ") : ""));
   r.dom.window.close();
 
@@ -204,7 +209,8 @@ const MID_NOTE = "Mid-course scope: Unit 4 stops at Section 4.3, so the Radical 
   const logo = d.querySelector("#coursePicker img.pklogo");
   ok(!!logo && logo.getAttribute("src") === "cdli-logo.svg" && logo.getAttribute("alt") === "CDLI", "picker: the CDLI logo sits at the head of the page");
   const faqHeads = Array.prototype.slice.call(d.querySelectorAll(".pkfaq summary")).map(x => x.textContent);
-  ok(faqHeads.join() === ["What are the Review Apps?", "Who are they for?", "When should I use them?", "Where can I use them?", "Why does practice work?", "How should I practise?"].join(), "picker: the About card carries the five Ws plus How, saw " + faqHeads.join(" | "));
+  /* Pin update, November 25, 2026 (level basis labels): the About card gained a seventh entry, "How are questions levelled?", carrying the three level definitions and the four boundary tests from the adopted criteria card; the expected list below follows. */
+  ok(faqHeads.join() === ["What are the Review Apps?", "Who are they for?", "When should I use them?", "Where can I use them?", "Why does practice work?", "How should I practise?", "How are questions levelled?"].join(), "picker: the About card carries the five Ws plus How and the levelling entry, saw " + faqHeads.join(" | "));
   const coursesCard = d.getElementById("courseList") ? d.getElementById("courseList").closest(".card") : null;
   ok(!!coursesCard && (coursesCard.querySelector("h2") || { textContent: "" }).textContent === "Choose your course", "picker: the courses card heads Choose your course");
   ok(r.errors.length === 0, "picker: no page errors" + (r.errors.length ? " | " + r.errors.slice(0, 3).join(" ;; ") : ""));

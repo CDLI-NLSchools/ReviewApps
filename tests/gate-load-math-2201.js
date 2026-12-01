@@ -73,8 +73,13 @@ eval(fs.readFileSync(ROOT + "/banks/math-2201.js", "utf8"));
    new entries (24 in Unit 6, 3 in Unit 7, 3 in Unit 8) take the
    bank from 520 to 550. Amended again the same day for the
    Class B build: 30 new entries (18 in Unit 6, 6 in Unit 7, 6
-   in Unit 8) take the bank from 550 to 580. */
-ok(BANK.length === 580, "BANK has 580 entries, saw " + BANK.length);
+   in Unit 8) take the bank from 550 to 580. Amended November 25,
+   2026: u3-discriminant-value removed on Jason's discriminant
+   ruling, taking the bank from 580 to 579. Amended December 1,
+   2026 for the Route 2 extension build: two native written
+   entries (u2-parabola-fence, Unit 2; u4-radical-error-analysis,
+   Unit 4) take the bank from 579 to 581. */
+ok(BANK.length === 581, "BANK has 581 entries, saw " + BANK.length);
 const cr = window.__BANK_CRMARKS || {};
 const crKeys = Object.keys(cr);
 /* Pin update, November 20, 2026 (reverse bimodal registration, Level 2): census pins updated to the bank after the registration of the 173 strippable entries (96 class a, 77 class b, 364 marks) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathematics 2201: CR manifest 435 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
@@ -86,6 +91,14 @@ const crKeys = Object.keys(cr);
    entries add 30 CR keys (denominations 1x1, 2x23, 3x6; 65
    marks), taking the manifest to 492 keys and 1001 marks;
    values verified from the assembled bank the same day. */
+/* Pin update, November 25, 2026: u3-formula-substitution (2 marks) was
+   unflagged as a written question and u3-discriminant-value (1 mark) was
+   removed outright, both on Jason's rulings from the drop-in session;
+   the manifest drops to 490 keys and 998 marks. Values verified from
+   the assembled bank the same day. Amended December 1, 2026 for
+   the Route 2 extension build: the two new written entries at
+   4 marks each take the manifest to 492 keys and 1006 marks;
+   values verified from the assembled bank the same day. */
 ok(crKeys.length === 492, "__BANK_CRMARKS has 492 keys, saw " + crKeys.length);
 const bankIds = new Set(BANK.map(e => e.id));
 ok(crKeys.every(k => bankIds.has(k)), "every CR key is a bank entry id");
@@ -93,14 +106,17 @@ ok(bankIds.size === BANK.length, "entry ids are unique");
 const denom = {};
 let crSum = 0;
 crKeys.forEach(k => { denom[cr[k]] = (denom[cr[k]] || 0) + 1; crSum += cr[k]; });
-ok(JSON.stringify(denom) === JSON.stringify({ 1: 79, 2: 328, 3: 74, 4: 11 }), "CR denominations (the standalone map 1x63, 2x92, 3x25, 4x6, plus the November 17, 2026 Unit 1 enrichment adding 2x11, 3x17, 4x4, plus the November 17, 2026 sequence-rebuild batch D adding 2x6, plus the November 18, 2026 Unit 2 expansion adding 1x2, 2x15, 3x3 after its level calibration pass, plus the November 18, 2026 Unit 3 expansion adding 1x2, 2x7, plus the November 18, 2026 Unit 4 external drafting tranche adding 1x3, 2x3, plus the November 18, 2026 Unit 5 external drafting tranche adding 1x3, 2x3, plus the November 19, 2026 bimodal build moving four entries out of the manifest (2x3, 3x1) and adding one written entry at 4 marks, plus the November 22, 2026 Class A completion build adding 1x5, 2x16, 3x6, plus the November 22, 2026 Class B build adding 1x1, 2x23, 3x6), saw " + JSON.stringify(denom));
-ok(crSum === 1001, "CR marks sum to 1001, saw " + crSum);
+ok(JSON.stringify(denom) === JSON.stringify({ 1: 78, 2: 327, 3: 74, 4: 13 }), "CR denominations (the standalone map 1x63, 2x92, 3x25, 4x6, plus the November 17, 2026 Unit 1 enrichment adding 2x11, 3x17, 4x4, plus the November 17, 2026 sequence-rebuild batch D adding 2x6, plus the November 18, 2026 Unit 2 expansion adding 1x2, 2x15, 3x3 after its level calibration pass, plus the November 18, 2026 Unit 3 expansion adding 1x2, 2x7, plus the November 18, 2026 Unit 4 external drafting tranche adding 1x3, 2x3, plus the November 18, 2026 Unit 5 external drafting tranche adding 1x3, 2x3, plus the November 19, 2026 bimodal build moving four entries out of the manifest (2x3, 3x1) and adding one written entry at 4 marks, plus the November 22, 2026 Class A completion build adding 1x5, 2x16, 3x6, plus the November 22, 2026 Class B build adding 1x1, 2x23, 3x6, minus the November 25, 2026 removals of u3-formula-substitution at 2 marks and u3-discriminant-value at 1 mark, plus the December 1, 2026 Route 2 extension build adding two written entries at 4 marks), saw " + JSON.stringify(denom));
+ok(crSum === 1006, "CR marks sum to 1006, saw " + crSum);
 ok(cr["u1-two-triangles"] === 4 && cr["u5-media"] === 4 && cr["u5-sd-decisions"] === 4 && cr["u4-extraneous"] === 3 && cr["u4-rationalize"] === 1 && cr["u5-centre-mean"] === 1 && cr["u3-factor-monic"] === 2 && cr["u8-regular-sides-from-angle"] === 3,
    "CR spot values match the standalone map (u1-two-triangles 4, u5-media 4, u5-sd-decisions 4, u4-extraneous 3, u4-rationalize 1, u5-centre-mean 1, u3-factor-monic 2, u8-regular-sides-from-angle 3)");
 
 const postMid = BANK.filter(e => e.postMid).map(e => e.id).sort();
-ok(JSON.stringify(postMid) === JSON.stringify(["u4-cube-equation", "u4-extraneous", "u4-model-equation", "u4-model-evaluate", "u4-radical-equation"]),
-   "postMid flags land on the standalone's five entries, saw " + postMid.join(", "));
+/* Pin amended December 1, 2026: the Route 2 entry
+   u4-radical-error-analysis (Section 4.4) is flagged postMid with
+   the standalone's five, taking the set to six. */
+ok(JSON.stringify(postMid) === JSON.stringify(["u4-cube-equation", "u4-extraneous", "u4-model-equation", "u4-model-evaluate", "u4-radical-equation", "u4-radical-error-analysis"]),
+   "postMid flags land on the standalone's five entries plus the December 1, 2026 Route 2 entry, saw " + postMid.join(", "));
 /* Enrichment (Nov 13, 2026, Jason's ruling): content beyond the
    named indicators is flagged enrich on the entry and stays out
    of default pools. The first flagged content is step 7 of the
@@ -125,7 +141,7 @@ function extractFn(src, name) {
 eval(extractFn(html, "poolFor"));
 eval(extractFn(html, "isPK"));
 const defPool = poolFor([1, 2, 3, 4, 5, 6, 7, 8], []);
-ok(defPool.length === 578, "default practice pool has 578 entries (bank 580 minus the 2 enrichment entries), saw " + defPool.length);
+ok(defPool.length === 579, "default practice pool has 579 entries (bank 581 minus the 2 enrichment entries; 577 before the December 1, 2026 Route 2 extension build), saw " + defPool.length);
 ok(!defPool.some(e => e.enrich), "default practice pool holds no enrichment entry");
 ok(poolFor([7], []).length === 42, "default Unit 7 pool has 42 entries (44 in the bank minus the 2 enrichment entries), saw " + poolFor([7], []).length);
 /* Prior knowledge, amended November 15, 2026 for the PK tranche:
@@ -150,8 +166,8 @@ ok(JSON.stringify(pk) === JSON.stringify(["u1-pk-angle-from-legs", "u1-pk-angle-
 
 const census = {}, perUnit = {}, kinds = {};
 BANK.forEach(e => { perUnit[e.unit] = (perUnit[e.unit] || 0) + 1; kinds[e.kind] = (kinds[e.kind] || 0) + 1; e.indicators.forEach(c => { census[c] = (census[c] || 0) + 1; }); });
-const wantPerUnit = { 1: 127, 2: 99, 3: 50, 4: 63, 5: 73, 6: 77, 7: 44, 8: 47 };
-ok(JSON.stringify(perUnit) === JSON.stringify(wantPerUnit), "per-unit counts (the standalone's 19/31/30/34/47/22/24/27, Unit 7 at 26 after the two enrichment entries, and the November 15, 2026 PK tranche adding 8/8/4/8/5/8/9/9, and the November 17, 2026 enrichment adding 89 to Unit 1, plus one further Unit 1 generator added the same day under the StudyMate pack strip-audit ruling, plus 10 further Unit 1 entries added the same day as sequence-rebuild batch D, plus the November 18, 2026 Unit 2 expansion adding 60 to Unit 2, plus the November 18, 2026 Unit 3 expansion adding 16 to Unit 3, plus the November 18, 2026 Unit 4 external drafting tranche adding 21 to Unit 4, plus the November 18, 2026 Unit 5 external drafting tranche adding 13 to Unit 5, plus the November 18, 2026 Unit 5 external drafting redraft tranche adding 5 to Unit 5, plus the November 19, 2026 Unit 5 threshold tranche adding 3 to Unit 5, plus the November 19, 2026 bimodal build adding 5 to Unit 6 and 2 to Unit 8, plus the November 22, 2026 Class A completion build adding 24 to Unit 6, 3 to Unit 7 and 3 to Unit 8, plus the November 22, 2026 Class B build adding 18 to Unit 6, 6 to Unit 7 and 6 to Unit 8), saw " + JSON.stringify(perUnit));
+const wantPerUnit = { 1: 127, 2: 100, 3: 49, 4: 64, 5: 73, 6: 77, 7: 44, 8: 47 };
+ok(JSON.stringify(perUnit) === JSON.stringify(wantPerUnit), "per-unit counts (the standalone's 19/31/30/34/47/22/24/27, Unit 7 at 26 after the two enrichment entries, and the November 15, 2026 PK tranche adding 8/8/4/8/5/8/9/9, and the November 17, 2026 enrichment adding 89 to Unit 1, plus one further Unit 1 generator added the same day under the StudyMate pack strip-audit ruling, plus 10 further Unit 1 entries added the same day as sequence-rebuild batch D, plus the November 18, 2026 Unit 2 expansion adding 60 to Unit 2, plus the November 18, 2026 Unit 3 expansion adding 16 to Unit 3, plus the November 18, 2026 Unit 4 external drafting tranche adding 21 to Unit 4, plus the November 18, 2026 Unit 5 external drafting tranche adding 13 to Unit 5, plus the November 18, 2026 Unit 5 external drafting redraft tranche adding 5 to Unit 5, plus the November 19, 2026 Unit 5 threshold tranche adding 3 to Unit 5, plus the November 19, 2026 bimodal build adding 5 to Unit 6 and 2 to Unit 8, plus the November 22, 2026 Class A completion build adding 24 to Unit 6, 3 to Unit 7 and 3 to Unit 8, plus the November 22, 2026 Class B build adding 18 to Unit 6, 6 to Unit 7 and 6 to Unit 8, minus the November 25, 2026 removal of u3-discriminant-value from Unit 3, plus the December 1, 2026 Route 2 extension build adding 1 to Unit 2 and 1 to Unit 4), saw " + JSON.stringify(perUnit));
 /* Kind counts amended November 12, 2026, on Jason's ruling: six
    entries (u2-vertex-x, u2-vertex-value, u2-vertex-shift,
    u2-xintercepts, u2-xintercepts-factored, u3-discriminant) were
@@ -194,8 +210,13 @@ ok(JSON.stringify(perUnit) === JSON.stringify(wantPerUnit), "per-unit counts (th
    generators and 3 variant sets, taking the bank to 461 gen,
    89 var. Amended Nov 22, 2026 for the Class B build: its 30
    entries are 9 generators and 21 variant sets, taking the
-   bank to 470 gen, 110 var. */
-ok(kinds.gen === 470 && kinds.var === 110, "entry kinds (470 gen, 110 var; see the Tranche 1b, Tranche 3, enrichment and PK tranche notes above), saw " + JSON.stringify(kinds));
+   bank to 470 gen, 110 var. Amended November 25, 2026: the
+   removed u3-discriminant-value
+   was a generator, taking the bank to 469 gen, 110 var.
+   Amended December 1, 2026 for the Route 2 extension build:
+   its two entries are both generators, taking the bank to
+   471 gen, 110 var. */
+ok(kinds.gen === 471 && kinds.var === 110, "entry kinds (471 gen, 110 var; see the Tranche 1b, Tranche 3, enrichment and PK tranche notes above), saw " + JSON.stringify(kinds));
 const codes = Object.keys(window.__COURSE.indicators);
 const empty = codes.filter(c => (census[c] || 0) < 1);
 ok(empty.length === 0, "indicators with no entries: " + empty.join(", "));
