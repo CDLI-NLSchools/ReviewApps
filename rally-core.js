@@ -288,7 +288,7 @@ var RESULTS_FORM = {
    All sound is generated in the page with WebAudio: no audio
    files, nothing streamed (school networks and licensing rule
    out hosted tracks). Both tunes are one melody in an 8-bit
-   idiom (square wave lead, triangle bass, noise hats): "Up
+   idiom (triangle wave lead, triangle bass, noise hats): "Up
    the Pond", the Royal St. John's Regatta tune, played fast
    as a loop while students join and wait, and at a moderate
    tempo, once through, for the final podium screen. The
@@ -461,7 +461,13 @@ var RallySound = (function () {
   }
   function scheduleStep(S, step, at) {
     var i = S.loop ? step % S.total : step;
-    if (S.lead[i]) tone(S.lead[i], at, S.leadLen[i] * S.stepDur * 0.92, "square", 0.12);
+    /* Lead voice: triangle since December 1, 2026 (Jason
+       chose the fife-like lead over the original square wave;
+       the gain rose from 0.12 to 0.16 because a triangle reads
+       quieter than a square at the same gain). The start
+       lights beeps are NOT this voice: beep() below passes its
+       own square wave and is unchanged. */
+    if (S.lead[i]) tone(S.lead[i], at, S.leadLen[i] * S.stepDur * 0.92, "triangle", 0.16);
     if (S.bass[i]) tone(S.bass[i], at, S.bassLen[i] * S.stepDur * 0.9, "triangle", 0.15);
     if (i % 3 !== 0) hat(at, 0.04);
   }
