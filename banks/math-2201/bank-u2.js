@@ -29,6 +29,8 @@
 // CRMARKS: u2-standard-to-vertex-k=2
 // CRMARKS: u2-vertex-to-standard-c=1
 // CRMARKS: u2-a-from-intercepts-point=3
+// Route 2 extension build, December 1, 2026: one native written entry.
+// CRMARKS: u2-parabola-fence=4
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // CRMARKS: u2-domain-range=2
 // CRMARKS: u2-vertex-form-params=2
@@ -1178,3 +1180,63 @@ var PKT_U2={
  "u2-pk-dr-segment-graph":{src:"math-1201:4.10",group:"domain-range"},
  "u2-pk-scatter-dr":{src:"math-1201:4.9",group:"graphing-data"}};
 BANK.forEach(function(e){var t=PKT_U2[e.id];if(t){e.pkFlag=true;e.pkSrc=t.src;e.pkFor=PKT_U2_FOR.slice();e.pkGroup=t.group;}});
+
+/* Route 2 extension build, December 1, 2026 (Math 2201 Sketch 1,
+   "Two conditions, one parabola", as redesigned by Jason the same
+   day): part (a) determines the quadratic function from a vertex and
+   a point; part (b) is Jason's fence form, a threshold decision
+   against the built function. The plan's original part (b), judging
+   a claimed landing time, was struck because finding the landing
+   time means solving a quadratic equation, a Unit 3 skill; the
+   evaluation and symmetry repair was also ruled a taught procedure.
+   No part of this entry requires solving a quadratic equation. In
+   every deal the height at the fence time lands clearly above or
+   clearly below the fence height, never at it, and deals split
+   between hit and clear; in hit deals the fence time sits just
+   before the landing time, so the ball is still in the air and
+   "still flying" tempts, while the height comparison decides. */
+function u2pfNum(x){var r=Math.round(x*100)/100;return r===Math.round(r)?(""+Math.round(r)):(""+r);}
+// LEVELBASIS: u2-parabola-fence=the function must be built from the two conditions before the fence verdict can be decided, and the verdict is a threshold comparison against the built function, not a taught evaluation and not an equation solve (part (b) in Jason's fence form, December 1, 2026)
+E("u2-parabola-fence",2,["4.16","4.2"],3,"gen",function(){
+  var deal=null,tries=0;
+  while(!deal&&tries<800){tries++;
+    var h=pick([1.5,2,2.5,3]);
+    var a=pick([-2,-3,-4,-5]);
+    if((h===1.5||h===2.5)&&(a===-3||a===-5))continue;
+    var y0=ri(2,9);
+    var k=y0-a*h*h;
+    var tLand=h+Math.sqrt(k/(-a));
+    var hit=ri(0,1)===0;
+    var cands=[];
+    for(var t=h+1;t<tLand-0.04;t+=0.5){
+      var yF=k+a*(t-h)*(t-h);
+      if(yF<=0.5)continue;
+      if(hit){
+        if(tLand-t>0.6)continue;
+        if(yF<0.75)continue;
+        var Hh=Math.ceil((yF+1)*2)/2;
+        if(Hh>k-2||Hh<2)continue;
+        cands.push({tF:t,yF:yF,H:Hh});
+      }else{
+        if(yF<3.5)continue;
+        var Hc=Math.floor((yF-1)*2)/2;
+        if(Hc<1.5)continue;
+        cands.push({tF:t,yF:yF,H:Hc});
+      }
+    }
+    if(cands.length)deal={h:h,a:a,y0:y0,k:k,tLand:tLand,hit:hit,c:pick(cands)};
+  }
+  var d=deal,c=d.c;
+  var fnStr="h(t) = "+d.a+"(t - "+u2pfNum(d.h)+")^2 + "+u2pfNum(d.k);
+  var fnTex="\\(h(t) = "+d.a+"\\left(t - "+u2pfNum(d.h)+"\\right)^2 + "+u2pfNum(d.k)+"\\)";
+  var prompt="A ball is thrown into the air. Its height, in metres, at time \\(t\\) seconds follows a quadratic function. The graph of the function has vertex \\("+u2pfNum(d.h)+", "+u2pfNum(d.k)+"\\) and passes through \\((0, "+d.y0+")\\). (a) Determine the function that gives the ball's height at time \\(t\\). (b) At \\(t = "+u2pfNum(c.tF)+"\\) s the ball reaches a fence that is \\("+u2pfNum(c.H)+"\\) m tall. Use your equation from part (a) to determine whether the ball hit the fence or went over it. (4 marks)";
+  var verdict=d.hit?"hit the fence":"went over the fence";
+  var sol="(a) Write the function in vertex form, \\(h(t) = a\\left(t - "+u2pfNum(d.h)+"\\right)^2 + "+u2pfNum(d.k)+"\\). The point \\((0, "+d.y0+")\\) lies on the graph, so \\("+d.y0+" = a\\left("+u2pfNum(d.h)+"\\right)^2 + "+u2pfNum(d.k)+" = "+u2pfNum(d.h*d.h)+"a + "+u2pfNum(d.k)+"\\), which gives \\(a = "+d.a+"\\). The function is "+fnTex+" (2 marks). (b) At \\(t = "+u2pfNum(c.tF)+"\\) s, the ball's height is \\(h\\left("+u2pfNum(c.tF)+"\\right) = "+d.a+"\\left("+u2pfNum(c.tF-d.h)+"\\right)^2 + "+u2pfNum(d.k)+" = "+u2pfNum(c.yF)+"\\) m. "+
+    (d.hit?("The fence is \\("+u2pfNum(c.H)+"\\) m tall and \\("+u2pfNum(c.yF)+" < "+u2pfNum(c.H)+"\\), so the ball is below the top of the fence when it reaches it. The ball is still in the air at that moment, since its height is above the ground, but being in the air is not enough: to clear the fence it would have to be above \\("+u2pfNum(c.H)+"\\) m."):
+           ("The fence is \\("+u2pfNum(c.H)+"\\) m tall and \\("+u2pfNum(c.yF)+" > "+u2pfNum(c.H)+"\\), so the ball is above the top of the fence when it reaches it."))+
+    " The ball <b>"+verdict+"</b> (2 marks).";
+  return textq(prompt,
+    [fnStr+"; "+verdict, fnStr+", "+verdict, verdict, "the ball "+verdict, (d.hit?"hit":"over")],
+    sol,
+    {h:d.h,k:d.k,a:d.a,y0:d.y0,tF:c.tF,H:c.H,yF:c.yF,hit:d.hit,tLand:d.tLand});
+});
