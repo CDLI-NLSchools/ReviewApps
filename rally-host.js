@@ -351,7 +351,26 @@ var Host = {
       $("preflight").className = "err";
       $("preflight").textContent = "This network cannot reach the game service, so a game cannot be hosted from here. (" + (e.message || e) + ") The projected practice set with mini-whiteboards, or a waterfall chat in a virtual class, is the fallback for today.";
     });
-    this.courseChanged();
+    var bootLoad = this.courseChanged();
+    /* Arriving from the Review Apps share box (December 1, 2026):
+       the share box's Rally button opens this page as
+       host.html?set=CODE, carrying the set's raw code. When the
+       parameter is a valid set code (the same normalization and
+       validation the set field applies to a typed code), put it
+       in the field and run the very load the Load the Set button
+       runs, once the boot bank load has settled. A missing
+       parameter changes nothing; an invalid one is ignored
+       completely, leaving the plain host page; a valid code
+       whose set cannot load lands in the load flow's own error
+       wording, with the code still in the field to fix or
+       clear. */
+    var rawSet = "";
+    try { rawSet = new URLSearchParams(location.search).get("set") || ""; } catch (e) {}
+    var autoCode = rawSet.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (SET_CODE_RE.test(autoCode)) {
+      $("setCodeInput").value = autoCode;
+      bootLoad.then(function () { self.loadSet(); });
+    }
   },
   modeChanged: function () {
     var m = document.querySelector('input[name="mode"]:checked').value;
@@ -371,7 +390,7 @@ var Host = {
     this._bankOk = false;
     $("createRoomBtn").disabled = true;
     $("setupMsg").textContent = "Loading the question bank…";
-    loadCourse(cid).then(function () {
+    return loadCourse(cid).then(function () {
       self._bankOk = true; self._maybeEnable();
       var units = COURSE.units || {};
       $("unitChecks").innerHTML = Object.keys(units).map(function (u) {
