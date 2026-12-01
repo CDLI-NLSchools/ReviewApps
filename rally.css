@@ -1,0 +1,87 @@
+/* Review Rally shared styles (landing split, December 1, 2026).
+   One stylesheet for both pages, game.html (players) and
+   host.html (hosts), so their look cannot drift apart. */
+  *{box-sizing:border-box;}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;background:#f2f4f7;color:#1c2430;}
+  main{max-width:1060px;margin:0 auto;padding:20px 16px 56px;}
+  h1{font-size:1.5rem;margin:6px 0 2px;}
+  h2{font-size:1.2rem;margin:18px 0 8px;}
+  .sub{color:#52617a;margin:0 0 14px;}
+  .card{background:#fff;border:1px solid #d5dce6;border-radius:14px;padding:18px;margin:0 0 16px;}
+  .hidden{display:none !important;}
+  .dimmed{opacity:.45;}
+  button{font:inherit;padding:10px 18px;border-radius:10px;border:1px solid #31435f;background:#31435f;color:#fff;cursor:pointer;}
+  button.alt{background:#fff;color:#31435f;}
+  button.good{background:#1e7d46;border-color:#1e7d46;}
+  button.danger{background:#fff;color:#b3261e;border-color:#b3261e;}
+  button:disabled{opacity:.45;cursor:default;}
+  button.big{font-size:1.15rem;padding:14px 22px;}
+  input[type=text],input[type=number],select{font:inherit;padding:10px 12px;border:1px solid #aeb9c9;border-radius:10px;background:#fff;}
+  label.f{display:block;margin:12px 0 4px;font-weight:600;}
+  .checks{display:flex;flex-wrap:wrap;gap:8px 16px;margin:6px 0;}
+  .checks label{font-weight:400;display:flex;gap:6px;align-items:center;background:#eef2f7;border-radius:8px;padding:6px 10px;}
+  .code{font-size:3.2rem;font-weight:800;letter-spacing:.18em;text-align:center;margin:6px 0;}
+  .joinline{text-align:center;color:#52617a;}
+  .players{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;}
+  .player{display:flex;align-items:center;gap:8px;background:#eef2f7;border-radius:999px;padding:6px 12px 6px 8px;font-size:1.05rem;}
+  .player .av{font-size:1.5rem;}
+  .player.stale{opacity:.45;}
+  .player button{padding:2px 9px;border-radius:999px;font-size:.85rem;}
+  .qprompt{font-size:1.45rem;line-height:1.5;margin:10px 0;}
+  .qprompt .katex{font-size:1.06em;}
+  .fig{margin:10px 0;text-align:center;}
+  .fig svg{max-width:100%;height:auto;}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0;}
+  @media (max-width:640px){.opts{grid-template-columns:1fr;}}
+  .opt{border:2px solid #c4cedd;border-radius:12px;padding:16px;font-size:1.2rem;background:#fff;text-align:left;color:#1c2430;width:100%;}
+  .opt .tag{font-weight:800;margin-right:10px;color:#31435f;}
+  button.opt{cursor:pointer;}
+  button.opt:hover:not(:disabled){border-color:#31435f;}
+  button.opt.picked{border-color:#31435f;background:#dbe7ff;}
+  .opt.correct{border-color:#1e7d46;background:#eafaf0;}
+  .opt.wrongpick{border-color:#b3261e;background:#fdecea;}
+  .opt .split{float:right;font-weight:700;color:#52617a;}
+  .timerbar{height:14px;background:#e3e9f1;border-radius:999px;overflow:hidden;margin:10px 0;}
+  .timerbar div{height:100%;background:#31435f;transition:width .25s linear;}
+  .timerbar div.low{background:#b3261e;}
+  .bigstat{font-size:1.25rem;}
+  .boardq .qprompt{font-size:1.7rem;}
+  table{border-collapse:collapse;width:100%;margin:8px 0;}
+  th,td{border-bottom:1px solid #e0e6ee;padding:7px 9px;text-align:left;}
+  th{color:#52617a;font-weight:600;}
+  .podium{display:flex;gap:14px;justify-content:center;align-items:flex-end;margin:18px 0;flex-wrap:wrap;}
+  .podcar{text-align:center;background:#eef2f7;border-radius:14px;padding:12px 14px 14px;min-width:216px;animation:rollin .7s ease-out both;}
+  .podcar.first{background:#fdf3d7;border:2px solid #d9a400;}
+  .podcar.podempty{visibility:hidden;animation:none;}
+  .podcar .nm{font-weight:700;font-size:1.15rem;margin-top:4px;}
+  .carwrap{position:relative;width:210px;max-width:100%;margin:10px auto 0;}
+  .carwrap svg{width:100%;height:auto;display:block;}
+  .driver{position:absolute;left:44%;top:-16px;transform:translateX(-50%);font-size:2.1rem;line-height:1;}
+  @keyframes rollin{from{transform:translateX(-70px);opacity:0;}to{transform:translateX(0);opacity:1;}}
+  .checkers{height:16px;border-radius:4px;margin:10px 0 6px;border:1px solid #c4cedd;background:repeating-conic-gradient(#1c2430 0% 25%, #ffffff 0% 50%);background-size:16px 16px;}
+  .lights{display:flex;gap:18px;justify-content:center;margin:30px 0 12px;}
+  .lights.small{gap:8px;margin:0;}
+  .lamp{width:64px;height:64px;border-radius:50%;background:#2b3442;border:3px solid #141a22;}
+  .lights.small .lamp{width:20px;height:20px;border-width:2px;}
+  .lamp.red{background:#e0342b;box-shadow:0 0 22px rgba(224,52,43,.55);}
+  .lamp.green{background:#2fae4e;box-shadow:0 0 22px rgba(47,174,78,.55);}
+  .lightsmsg{text-align:center;font-size:1.4rem;font-weight:700;min-height:1.6em;margin:6px 0;}
+  .lightsout{display:flex;align-items:center;gap:10px;font-weight:800;color:#1e7d46;font-size:1.1rem;margin:2px 0 8px;pointer-events:none;animation:lofade 1.8s ease forwards;}
+  @keyframes lofade{0%,65%{opacity:1;}100%{opacity:0;}}
+  .avatars{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}
+  .avatars button{font-size:1.7rem;padding:8px 12px;background:#fff;border:2px solid #c4cedd;border-radius:12px;}
+  .avatars button.sel{border-color:#31435f;background:#dbe7ff;}
+  .myname{font-size:1.6rem;font-weight:700;}
+  .setbox{border:2px dashed #aeb9c9;border-radius:12px;padding:14px 16px;margin:14px 0;background:#fbfcfe;}
+  .setbox h2{margin-top:0;}
+  .note{background:#fff7e6;border:1px solid #e3c98a;border-radius:10px;padding:12px 14px;}
+  .err{background:#fdecea;border:1px solid #e5a19c;border-radius:10px;padding:12px 14px;}
+  .ok{background:#eafaf0;border:1px solid #9fd4b2;border-radius:10px;padding:12px 14px;}
+  .rowflex{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+  .meter{height:16px;background:#e3e9f1;border-radius:999px;overflow:hidden;}
+  .meter div{height:100%;background:#1e7d46;}
+  .chip{display:inline-block;border-radius:999px;padding:4px 12px;background:#eef2f7;margin:3px 4px 3px 0;}
+  .chip.done{background:#eafaf0;border:1px solid #1e7d46;}
+  .chip.open{background:#fff7e6;border:1px solid #a86a00;}
+  footer{color:#68778e;font-size:.88rem;line-height:1.55;margin-top:26px;}
+  a{color:#2456a6;}

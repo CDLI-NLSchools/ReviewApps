@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review Rally: Host a Game</title>
+<link rel="icon" href="favicon.jpg">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="rally.css">
+</head>
+<body>
+<main>
+  <h1>Review Rally <span style="font-size:.8rem;vertical-align:middle;background:#a86a00;color:#fff;border-radius:6px;padding:2px 8px;">PILOT</span></h1>
+  <p class="sub">Formula Fun: a whole-class game played from the Review Apps question banks. The teacher hosts on the board; students join on their own devices with the room code.</p>
+  <div class="checkers" aria-hidden="true"></div>
+
+  <p>Playing as a student? <a href="game.html">Join a game</a></p>
+  <p><button type="button" class="alt hidden" id="muteBtn">Mute sound</button></p>
+  <section id="hostView">
+    <div class="card" id="hostSetup">
+      <h2>Game setup</h2>
+      <div id="preflight" class="note">Checking the connection to the game service…</div>
+      <div class="setbox" id="setBox">
+        <h2>Play a set I built</h2>
+        <p>Built a set in the Review Apps ahead of time and shared it? Paste its share link here, or type its six character set code, and the game plays that set: same questions, same order. This is the set code from the Review Apps, not the room code. Students still join with the room code, which is created when you start.</p>
+        <div class="rowflex">
+          <input type="text" id="setCodeInput" placeholder="Set code or share link" style="flex:1;min-width:240px;">
+          <button type="button" id="loadSetBtn">Load the set</button>
+        </div>
+        <p style="margin:8px 0 0;font-size:.92rem;"><a href="https://cdli-nlschools.github.io/ReviewApps/" target="_blank" rel="noopener">Build a set in the Review Apps</a></p>
+        <p id="setLoadMsg"></p>
+        <div id="setConfirm" class="ok hidden">
+          <p id="setConfirmText" style="margin:0 0 10px;"></p>
+          <div class="checks" id="setToggles"></div>
+          <div class="rowflex">
+            <button type="button" class="big good" id="createRoomFromSetBtn" disabled>Create the room</button>
+            <button type="button" class="alt" id="clearSetBtn">Clear the set and use the picks below</button>
+          </div>
+        </div>
+      </div>
+      <label class="f" for="courseSel">Course</label>
+      <select id="courseSel"></select>
+      <label class="f">Mode</label>
+      <div class="checks" id="modeChecks">
+        <label><input type="radio" name="mode" value="showcase" checked> Showcase (points race)</label>
+        <label><input type="radio" name="mode" value="mastery"> Mastery (the class clears each indicator together)</label>
+      </div>
+      <label class="f">Units</label>
+      <div class="checks" id="unitChecks"></div>
+      <div id="masterySetup" class="hidden">
+        <label class="f">Indicators to master (from the units above)</label>
+        <div class="checks" id="indChecks"></div>
+        <label class="f" for="thresholdSel">Class threshold</label>
+        <select id="thresholdSel">
+          <option value="0.7">70% of the class correct</option>
+          <option value="0.8">80% of the class correct</option>
+          <option value="0.9" selected>90% of the class correct</option>
+        </select>
+        <p class="sub">An indicator counts as cleared when the class average over its last three questions reaches the threshold. At most eight questions per indicator.</p>
+      </div>
+      <label class="f">Levels</label>
+      <div class="checks" id="levelChecks">
+        <label><input type="checkbox" value="1" checked> Level 1</label>
+        <label><input type="checkbox" value="2" checked> Level 2</label>
+        <label><input type="checkbox" value="3" checked> Level 3</label>
+      </div>
+      <div id="countRow">
+        <label class="f" for="countSel">Questions</label>
+        <select id="countSel">
+          <option>5</option><option>8</option><option selected>10</option><option>15</option><option>20</option>
+        </select>
+      </div>
+      <label class="f" for="timerSel">Time per question</label>
+      <select id="timerSel">
+        <option value="20">20 seconds</option>
+        <option value="30" selected>30 seconds</option>
+        <option value="45">45 seconds</option>
+        <option value="60">60 seconds</option>
+      </select>
+      <div class="checks" style="margin-top:12px;">
+        <label><input type="checkbox" id="stemToggle" checked> Show the question text on student devices too</label>
+        <label><input type="checkbox" id="pkToggle"> Include prior knowledge questions</label>
+        <label><input type="checkbox" id="requireIdToggle" checked> Class ID required to join: students must enter the class ID number you gave them before they can join. It labels their results in your CSV, is stored encrypted, and never appears on any screen.</label>
+        <label><input type="checkbox" id="soundToggle" checked> Music and sound effects: a short tune while students join and at the winners presentation, plus beeps with the start lights, on this board and on student devices. Turn it off and the whole room plays in silence.</label>
+      </div>
+      <p id="setupMsg"></p>
+      <div class="rowflex">
+        <button type="button" class="big good" id="createRoomBtn" disabled>Create the room</button>
+      </div>
+    </div>
+
+    <div class="card hidden" id="hostLobby">
+      <h2>Join with this code</h2>
+      <div class="code" id="roomCodeBig"></div>
+      <p class="joinline">Open <b>cdli-nlschools.github.io/ReviewApps/game.html</b> and tap Join, or scan: students enter the code, get a game name, and pick an avatar.</p>
+      <h2>Players (<span id="lobbyCount">0</span>)</h2>
+      <div class="players" id="lobbyPlayers"></div>
+      <p id="lobbyMsg"></p>
+      <div class="rowflex">
+        <button type="button" class="big good" id="startGameBtn" disabled>Start the game</button>
+        <button type="button" class="danger" id="cancelRoomBtn">Cancel the room</button>
+      </div>
+    </div>
+
+    <div class="card hidden" id="hostBoard"></div>
+
+    <div class="card hidden" id="hostFinal"></div>
+  </section>
+
+
+  <footer>
+    Review Rally is a pilot game built on the Review Apps question banks. Students play under generated names; no student accounts are created and no real names are entered. Rooms are temporary and are deleted when the teacher ends the game. A student who wants their results recorded can enter their class ID number when they join; it is stored encrypted in the room, shown on no screen, and only their teacher can match it to them.
+  </footer>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="katex/katex.min.js"></script>
+<script src="katex/contrib/auto-render.min.js"></script>
+<script src="courses.js"></script>
+<script src="rally-core.js"></script>
+<script src="rally-host.js"></script>
+<script>
+"use strict";
+/* The host page lands on the setup (landing split,
+   December 1, 2026): run it as the page loads. */
+Host.setup();
+</script>
