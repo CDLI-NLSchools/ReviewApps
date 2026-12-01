@@ -8,6 +8,20 @@
 // CRMARKS: u1-decompose=2
 // CRMARKS: u1-graph-operation=2
 // CRMARKS: u1-compound-inequality=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u1-domain-combined=2
+// CRMARKS: u1-compose-domain-range=2
+// CRMARKS: u1-compose-params=3
+// CRMARKS: u1-add-graph-sum-point=2
+// BIMODAL: u1-range-product=a
+// BIMODAL: u1-quotient-restrictions=a
+// BIMODAL: u1-compound-inequality=a
+// BIMODAL: u1-compose-equation=b
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u1-domain-combined=b
+// BIMODAL: u1-compose-domain-range=b
+// BIMODAL: u1-add-graph-sum-point=a
+// LEVELBASIS: u1-compose-params=two-unknown design form: parameters solved across both component functions against a target composite plus an anchor condition; the guide names determining a composite and recovering originals from a given composition, not the two-parameter design form (Route 2 Sketch 1, approved by Jason, Nov 30, 2026)
 /* ================= Unit 1: Pre-Calculus ================= */
 /* Indicators: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7. Types follow the Mauger
    Chapter 1 material (operations on functions, compositions in both
@@ -390,3 +404,50 @@ E("u1-compound-inequality",1,["1.3"],2,"gen",function(){
   return cand;
 });
 
+
+/* Bimodal build additions (Nov 19, 2026): one selected-response entry for Unit 1 on indicator 1.2, the thinnest indicator in the unit, reading combined values off two graphs. SME-flagged for the specialist pass. */
+E("u1-add-graph-sum-point",1,["1.2"],2,"gen",function(){
+  function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a||1;}
+  function frS(n,d){var g=gcd(n,d);n/=g;d/=g;if(d===1)return ""+n;return "\\frac{"+n+"}{"+d+"}";}
+  var p=ri(-3,4), A=ri(2,7), B=ri(2,6);
+  if(B===A)B=A+1;
+  var ops=[
+    {nm:"(f + g)(x)",sym:"+",vs:""+(A+B),ph:"adding the value of \\(g\\) to the value of \\(f\\)"},
+    {nm:"(f - g)(x)",sym:"-",vs:""+(A-B),ph:"subtracting the value of \\(g\\) from the value of \\(f\\)"},
+    {nm:"(fg)(x)",sym:"\\cdot",vs:""+(A*B),ph:"multiplying the value of \\(f\\) by the value of \\(g\\)"},
+    {nm:"(f/g)(x)",sym:"\\div",vs:frS(A,B),ph:"dividing the value of \\(f\\) by the value of \\(g\\)"}
+  ];
+  var oi=ri(0,3), op=ops[oi];
+  function stmt(o){return "At \\(x = "+p+"\\), the graph of \\(h\\) passes through the point \\(\\left("+p+", "+o.vs+"\\right)\\), found by "+o.ph;}
+  var key=stmt(op);
+  var ds=ops.filter(function(o,j){return j!==oi;}).map(stmt);
+  var sol="Read the two values from the graphs at \\(x = "+p+"\\), then combine them as the definition of \\(h\\) directs: \\[ \\begin{aligned} f("+p+") &= "+A+" \\\\ g("+p+") &= "+B+" \\\\ h("+p+") &= "+A+" "+op.sym+" "+B+" = "+op.vs+" \\end{aligned} \\] The correct statement is <b>"+key+"</b>.";
+  return mcq("The graphs of two functions \\(f\\) and \\(g\\) are given. At \\(x = "+p+"\\), the graph of \\(f\\) passes through \\(\\left("+p+", "+A+"\\right)\\) and the graph of \\(g\\) passes through \\(\\left("+p+", "+B+"\\right)\\). Let \\(h(x) = "+op.nm+"\\). Which statement correctly describes the graph of \\(h\\) at \\(x = "+p+"\\)?",key,ds,sol,{p:p,A:A,B:B,oi:oi});
+});
+
+/* Route 2 extension build, December 1, 2026 (Math 3208 Sketch 1,
+   "Pick the pair that composes to the target", approved by Jason on
+   November 30, 2026): f and g are given in parameter form, and the
+   student determines both parameters from a target composite plus one
+   anchor value. The target alone fixes only one combination of the
+   two parameters (a + b in one direction, ma + b in the other), so
+   the anchor is load-bearing in every deal; the composition direction
+   deals both ways and the parameters vary in sign. */
+E("u1-compose-params",1,["1.5","1.7"],3,"gen",function(){
+  function par(v){return v<0?"("+v+")":""+v;}
+  function linT(m,c){var s=(m===1?"x":(m===-1?"-x":m+"x"));if(c>0)s+=" + "+c;else if(c<0)s+=" - "+(-c);return s;}
+  function symG(m){return (m===1?"x":(m===-1?"-x":m+"x"))+" + b";}
+  var dir=Math.random()<0.5?"fg":"gf";
+  var m=pick([2,3,4,-2,-3]), a=ri(-6,6), b=ri(-6,6), x0=pick([-2,-1,0,1,2,3]), t, v, prompt, sol;
+  var answers=["a = "+a+" and b = "+b,"a = "+a+", b = "+b,"b = "+b+" and a = "+a,"b = "+b+", a = "+a];
+  if(dir==="fg"){
+    t=a+b; v=m*x0+b;
+    prompt="Let \\(f(x) = x + a\\) and \\(g(x) = "+symG(m)+"\\), where \\(a\\) and \\(b\\) are constants. It is known that \\((f \\circ g)(x) = "+linT(m,t)+"\\) and that \\(g("+x0+") = "+v+"\\). Determine the values of \\(a\\) and \\(b\\), and verify your answer by composing the two functions. (3 marks)";
+    sol="Use the anchor first: \\(g("+x0+") = "+m+" \\cdot "+par(x0)+" + b = "+v+"\\), so \\(b = "+v+" - "+(m*x0)+" = "+b+"\\) (1 mark). The target composite gives the second condition: \\((f \\circ g)(x) = g(x) + a = "+linT(m,b)+" + a\\), and matching it against \\("+linT(m,t)+"\\) gives \\(b + a = "+t+"\\), so \\(a = "+t+" - "+par(b)+" = "+a+"\\) (1 mark). The target alone could not have decided the pair, since it fixes only the sum \\(a + b\\); the anchor is what separates them. Verification: with \\(a = "+a+"\\) and \\(b = "+b+"\\), \\((f \\circ g)(x) = ("+linT(m,b)+") + "+par(a)+" = "+linT(m,t)+"\\), exactly the target (1 mark). The values are <b>\\(a = "+a+"\\) and \\(b = "+b+"\\)</b>.";
+  } else {
+    t=m*a+b; v=x0+a;
+    prompt="Let \\(f(x) = x + a\\) and \\(g(x) = "+symG(m)+"\\), where \\(a\\) and \\(b\\) are constants. It is known that \\((g \\circ f)(x) = "+linT(m,t)+"\\) and that \\(f("+x0+") = "+v+"\\). Determine the values of \\(a\\) and \\(b\\), and verify your answer by composing the two functions. (3 marks)";
+    sol="Use the anchor first: \\(f("+x0+") = "+x0+" + a = "+v+"\\), so \\(a = "+v+" - "+par(x0)+" = "+a+"\\) (1 mark). The target composite gives the second condition: \\((g \\circ f)(x) = "+m+"(x + a) + b = "+linT(m,m*a)+" + b\\), and matching it against \\("+linT(m,t)+"\\) gives \\("+m+"a + b = "+t+"\\), so \\(b = "+t+" - "+par(m*a)+" = "+b+"\\) (1 mark). The target alone could not have decided the pair, since it fixes only the combination \\("+m+"a + b\\); the anchor is what separates them. Verification: with \\(a = "+a+"\\) and \\(b = "+b+"\\), \\((g \\circ f)(x) = "+m+"(x + "+par(a)+") + "+par(b)+" = "+linT(m,t)+"\\), exactly the target (1 mark). The values are <b>\\(a = "+a+"\\) and \\(b = "+b+"\\)</b>.";
+  }
+  return textq(prompt, answers, sol, {dir:dir, m:m, a:a, b:b, x0:x0, t:t, v:v});
+});
