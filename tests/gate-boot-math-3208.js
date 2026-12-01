@@ -62,9 +62,10 @@ const ev = (dom, code) => dom.window.eval(code);
   /* Pin update, November 27, 2026 (Calculus Placement Test tranche): BANK.length 210 to 252 and CR_MARKS keys 180 to 193 for the 42 CPT entries; the All, Mid and Final pool texts are unchanged (169, 100, 69) because CPT entries stay out of every general pool. Values verified from the assembled bank the same day. */
   /* Pin update, November 30, 2026 (u2-limit-argument-cr): BANK.length 252 to 253 and CR_MARKS keys 193 to 194 for the one written entry added to Unit 2; the All pool text rises 169 to 170 and the Mid pool text 100 to 101 because the entry sits in the general pools, and the Final pool text is unchanged (69). Values verified from the assembled bank the same day. */
   /* Pin update, November 30, 2026 (u4-differentiable-params): BANK.length 253 to 254 and CR_MARKS keys 194 to 195 for the one written entry added to Unit 4; the All pool text rises 170 to 171 and the Mid pool text 101 to 102 because the entry sits in the general pools, and the Final pool text is unchanged (69). Values verified from the assembled bank the same day. */
-  ok(ev(r.dom, "BANK.length") === 254, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
+  /* Pin update, December 1, 2026 (Route 2 extension build, Math 3208 Sketches 1, 2B, 3 and 4B): BANK.length 254 to 258 and CR_MARKS keys 195 to 199 for the four written Level 3 entries added to Units 1 to 4; the All pool text rises 171 to 175 and the Mid pool text 102 to 106 because the entries sit in the general pools, and the Final pool text is unchanged (69). Values verified from the assembled bank the same day. */
+  ok(ev(r.dom, "BANK.length") === 258, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
 /* Pin update, November 20, 2026 (reverse bimodal registration, Level 3): census pins updated to the bank after the registration of the 77 strippable entries (26 class a, 51 class b, 161 marks) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathematics 3208: CR manifest 180 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 195, "course: CR_MARKS wired from the bank module");
+  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 199, "course: CR_MARKS wired from the bank module");
   const labels = Array.prototype.slice.call(d.querySelectorAll("#unitGrid label")).map(l => l.textContent);
   ok(labels.length === 8, "course: eight unit checkboxes, saw " + labels.length);
   ["Pre-Calculus", "Limits and Continuity", "Rational Functions", "Derivatives",
@@ -77,9 +78,9 @@ const ev = (dom, code) => dom.window.eval(code);
   ok(d.getElementById("presetFinal").style.display !== "none", "course: Final preset button visible (this course has a final preset)");
   ok(ev(r.dom, "settings().mix.join()") === "20,60,20", "course: default level mix is the course default 20/60/20, saw " + ev(r.dom, "settings().mix.join()"));
   ev(r.dom, "document.getElementById('presetAll').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("171 question templates"), "course: pool after All preset is the whole bank, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("175 question templates"), "course: pool after All preset is the whole bank, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ev(r.dom, "document.getElementById('presetMid').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("102 question templates"), "course: pool after Mid preset is Units 1 to 4, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("106 question templates"), "course: pool after Mid preset is Units 1 to 4, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ok(ev(r.dom, "settings().mix.join()") === "20,60,20", "course: mid preset mix 20/60/20, saw " + ev(r.dom, "settings().mix.join()"));
   ev(r.dom, "refreshFace()");
   ok(d.getElementById("faceScope").textContent === "Mid-course review: Units 1 to 4",
