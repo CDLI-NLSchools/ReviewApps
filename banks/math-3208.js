@@ -30,6 +30,7 @@ function FR(n,d){return "\\frac{"+n+"}{"+d+"}";}
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // CRMARKS: u1-domain-combined=2
 // CRMARKS: u1-compose-domain-range=2
+// CRMARKS: u1-compose-params=3
 // CRMARKS: u1-add-graph-sum-point=2
 // BIMODAL: u1-range-product=a
 // BIMODAL: u1-quotient-restrictions=a
@@ -39,6 +40,7 @@ function FR(n,d){return "\\frac{"+n+"}{"+d+"}";}
 // BIMODAL: u1-domain-combined=b
 // BIMODAL: u1-compose-domain-range=b
 // BIMODAL: u1-add-graph-sum-point=a
+// LEVELBASIS: u1-compose-params=two-unknown design form: parameters solved across both component functions against a target composite plus an anchor condition; the guide names determining a composite and recovering originals from a given composition, not the two-parameter design form (Route 2 Sketch 1, approved by Jason, Nov 30, 2026)
 /* ================= Unit 1: Pre-Calculus ================= */
 /* Indicators: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7. Types follow the Mauger
    Chapter 1 material (operations on functions, compositions in both
@@ -442,6 +444,33 @@ E("u1-add-graph-sum-point",1,["1.2"],2,"gen",function(){
   return mcq("The graphs of two functions \\(f\\) and \\(g\\) are given. At \\(x = "+p+"\\), the graph of \\(f\\) passes through \\(\\left("+p+", "+A+"\\right)\\) and the graph of \\(g\\) passes through \\(\\left("+p+", "+B+"\\right)\\). Let \\(h(x) = "+op.nm+"\\). Which statement correctly describes the graph of \\(h\\) at \\(x = "+p+"\\)?",key,ds,sol,{p:p,A:A,B:B,oi:oi});
 });
 
+/* Route 2 extension build, December 1, 2026 (Math 3208 Sketch 1,
+   "Pick the pair that composes to the target", approved by Jason on
+   November 30, 2026): f and g are given in parameter form, and the
+   student determines both parameters from a target composite plus one
+   anchor value. The target alone fixes only one combination of the
+   two parameters (a + b in one direction, ma + b in the other), so
+   the anchor is load-bearing in every deal; the composition direction
+   deals both ways and the parameters vary in sign. */
+E("u1-compose-params",1,["1.5","1.7"],3,"gen",function(){
+  function par(v){return v<0?"("+v+")":""+v;}
+  function linT(m,c){var s=(m===1?"x":(m===-1?"-x":m+"x"));if(c>0)s+=" + "+c;else if(c<0)s+=" - "+(-c);return s;}
+  function symG(m){return (m===1?"x":(m===-1?"-x":m+"x"))+" + b";}
+  var dir=Math.random()<0.5?"fg":"gf";
+  var m=pick([2,3,4,-2,-3]), a=ri(-6,6), b=ri(-6,6), x0=pick([-2,-1,0,1,2,3]), t, v, prompt, sol;
+  var answers=["a = "+a+" and b = "+b,"a = "+a+", b = "+b,"b = "+b+" and a = "+a,"b = "+b+", a = "+a];
+  if(dir==="fg"){
+    t=a+b; v=m*x0+b;
+    prompt="Let \\(f(x) = x + a\\) and \\(g(x) = "+symG(m)+"\\), where \\(a\\) and \\(b\\) are constants. It is known that \\((f \\circ g)(x) = "+linT(m,t)+"\\) and that \\(g("+x0+") = "+v+"\\). Determine the values of \\(a\\) and \\(b\\), and verify your answer by composing the two functions. (3 marks)";
+    sol="Use the anchor first: \\(g("+x0+") = "+m+" \\cdot "+par(x0)+" + b = "+v+"\\), so \\(b = "+v+" - "+(m*x0)+" = "+b+"\\) (1 mark). The target composite gives the second condition: \\((f \\circ g)(x) = g(x) + a = "+linT(m,b)+" + a\\), and matching it against \\("+linT(m,t)+"\\) gives \\(b + a = "+t+"\\), so \\(a = "+t+" - "+par(b)+" = "+a+"\\) (1 mark). The target alone could not have decided the pair, since it fixes only the sum \\(a + b\\); the anchor is what separates them. Verification: with \\(a = "+a+"\\) and \\(b = "+b+"\\), \\((f \\circ g)(x) = ("+linT(m,b)+") + "+par(a)+" = "+linT(m,t)+"\\), exactly the target (1 mark). The values are <b>\\(a = "+a+"\\) and \\(b = "+b+"\\)</b>.";
+  } else {
+    t=m*a+b; v=x0+a;
+    prompt="Let \\(f(x) = x + a\\) and \\(g(x) = "+symG(m)+"\\), where \\(a\\) and \\(b\\) are constants. It is known that \\((g \\circ f)(x) = "+linT(m,t)+"\\) and that \\(f("+x0+") = "+v+"\\). Determine the values of \\(a\\) and \\(b\\), and verify your answer by composing the two functions. (3 marks)";
+    sol="Use the anchor first: \\(f("+x0+") = "+x0+" + a = "+v+"\\), so \\(a = "+v+" - "+par(x0)+" = "+a+"\\) (1 mark). The target composite gives the second condition: \\((g \\circ f)(x) = "+m+"(x + a) + b = "+linT(m,m*a)+" + b\\), and matching it against \\("+linT(m,t)+"\\) gives \\("+m+"a + b = "+t+"\\), so \\(b = "+t+" - "+par(m*a)+" = "+b+"\\) (1 mark). The target alone could not have decided the pair, since it fixes only the combination \\("+m+"a + b\\); the anchor is what separates them. Verification: with \\(a = "+a+"\\) and \\(b = "+b+"\\), \\((g \\circ f)(x) = "+m+"(x + "+par(a)+") + "+par(b)+" = "+linT(m,t)+"\\), exactly the target (1 mark). The values are <b>\\(a = "+a+"\\) and \\(b = "+b+"\\)</b>.";
+  }
+  return textq(prompt, answers, sol, {dir:dir, m:m, a:a, b:b, x0:x0, t:t, v:v});
+});
+
 /* ----- bank-u2.js ----- */
 // Math 3208 Unit 2 Limits and Continuity question bank
 // CRMARKS: u2-limit-table=1
@@ -463,6 +492,7 @@ E("u1-add-graph-sum-point",1,["1.2"],2,"gen",function(){
 // CRMARKS: u2-sequence-convergence=1
 // CRMARKS: u2-repeating-decimal=2
 // CRMARKS: u2-limit-argument-cr=3
+// CRMARKS: u2-limit-undetermined=4
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // CRMARKS: u2-asymptote-behaviour=2
 // CRMARKS: u2-discontinuity-type=2
@@ -497,6 +527,7 @@ function u2qF3(v){var r=Math.round(v*1000)/1000;if(r===Math.round(r))return ""+M
 // LEVELBASIS: u2-limit-absvalue=one-sided sign analysis of the absolute-value quotient; the taught limit routine
 // LEVELBASIS: u2-limit-error-analysis=error diagnosis; the limit-value variants can be settled by computing the limit and matching
 // LEVELBASIS: u2-limit-argument-cr=error diagnosis of a shown limit argument in written form; the errors are the commonly taught errors to avoid, so grading the argument is a taught routine (Jason's ruling, Nov 30, 2026)
+// LEVELBASIS: u2-limit-undetermined=information sufficiency for limits: deciding what a set of given limit values does and does not determine, with non-determination proved by exhibiting two function pairs that fit the givens; the guide's 2.6 names the properties of limits and their hypotheses only (Route 2 Sketch 2B, approved by Jason, Nov 30, 2026)
 E("u2-limit-table",2,["2.4"],1,"gen",function(){
   var mode=pick(["cancel","cubic","quad"]);
   var offs=pick([[0.5,0.1,0.01],[0.2,0.05,0.005],[0.1,0.01,0.001],[0.25,0.05,0.01]]);
@@ -1315,6 +1346,80 @@ E("cpt-s-continuity-k",2,["2.16","2.14"],2,"var",varset([
       {src:"CPT-S P11 (function reconstructed; see header note)"});
   }
 ]));
+/* Route 2 extension build, December 1, 2026 (Math 3208 Sketch 2B,
+   "What the given limits do not tell you", approved by Jason on
+   November 30, 2026): the student is given the limits of f, g and h
+   at a point, with no formulas, and judges four combination limits.
+   Three are settled by the limit laws, one of them only after the
+   quotient rule's hypothesis is checked; the fourth, in standard
+   deals, is not determined by the information, and the verdict earns
+   its marks only with two exhibited function pairs that fit the
+   givens and give different results. Per Jason's approved amendment,
+   the undetermined quotient rotates between the 0/0 form (f/g, whose
+   scenarios give two different finite values) and the
+   non-zero-over-0 form (h/g, whose scenarios differ in sign
+   behaviour) across deals, and in control deals (two in five) the
+   denominator's given limit is non-zero, so every target is
+   determined and "not determined" cannot be a default answer. */
+E("u2-limit-undetermined",2,["2.6","2.7"],3,"gen",function(){
+  function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a||1;}
+  function frT(n,d){if(d<0){n=-n;d=-d;}var g=gcd(n,d);n/=g;d/=g;return d===1?""+n:"\\frac{"+n+"}{"+d+"}";}
+  function frP(n,d){if(d<0){n=-n;d=-d;}var g=gcd(n,d);n/=g;d/=g;return d===1?""+n:(n+"/"+d);}
+  function fac(r){return r===0?"x":(r>0?"(x - "+r+")":"(x + "+(-r)+")");}
+  var c=pick([-3,-2,-1,0,1,2,3]);
+  var H=pick([3,4,5,6,-3,-4,-5]);
+  var control=Math.random()<0.4;
+  var M=control?pick([2,-2,4,-4]):0;
+  var poolS=[
+    {tex:"h(x) f(x)", val:0, why:"the product rule applies, since both limits exist: \\("+H+" \\cdot 0 = 0\\)"},
+    {tex:"h(x) + g(x)", val:H, why:"the sum rule applies: \\("+H+" + 0 = "+H+"\\)"},
+    {tex:"h(x) - g(x)", val:H, why:"the difference rule applies: \\("+H+" - 0 = "+H+"\\)"},
+    {tex:"f(x) + g(x)", val:0, why:"the sum rule applies: \\(0 + 0 = 0\\)"},
+    {tex:"h(x) + f(x)", val:H, why:"the sum rule applies: \\("+H+" + 0 = "+H+"\\)"},
+    {tex:"g(x) h(x)", val:0, why:"the product rule applies, since both limits exist: \\(0 \\cdot "+H+" = 0\\)"}
+  ];
+  var poolC=[
+    {tex:"h(x) f(x)", val:0, why:"the product rule applies, since both limits exist: \\("+H+" \\cdot 0 = 0\\)"},
+    {tex:"h(x) + g(x)", val:H+M, why:"the sum rule applies: \\("+H+" + "+M+" = "+(H+M)+"\\)"},
+    {tex:"h(x) - g(x)", val:H-M, why:"the difference rule applies: \\("+H+" - "+par2(M)+" = "+(H-M)+"\\)"},
+    {tex:"f(x) + g(x)", val:M, why:"the sum rule applies: \\(0 + "+M+" = "+M+"\\)"},
+    {tex:"h(x) + f(x)", val:H, why:"the sum rule applies: \\("+H+" + 0 = "+H+"\\)"},
+    {tex:"g(x) h(x)", val:M*H, why:"the product rule applies, since both limits exist: \\("+M+" \\cdot "+H+" = "+(M*H)+"\\)"}
+  ];
+  function par2(v){return v<0?"("+v+")":""+v;}
+  var pool=shuffle(control?poolC:poolS), mid=[pool[0],pool[1]];
+  var form=control?"control":(Math.random()<0.5?"fg":"hg");
+  var parts=[
+    {label:"a", tex:"\\frac{f(x)}{h(x)}", valT:"0", valP:"0",
+     why:"the quotient rule applies, and its hypothesis must be checked first: \\(\\lim_{x \\to "+c+"} h(x) = "+H+" \\ne 0\\), so the rule gives \\(\\frac{0}{"+H+"} = 0\\)"},
+    {label:"b", tex:mid[0].tex, valT:""+mid[0].val, valP:""+mid[0].val, why:mid[0].why},
+    {label:"c", tex:mid[1].tex, valT:""+mid[1].val, valP:""+mid[1].val, why:mid[1].why}
+  ];
+  var dWhy, dValT, dValP, dTex;
+  if(form==="fg"){
+    dTex="\\frac{f(x)}{g(x)}";
+    dWhy="the quotient rule cannot be applied, because its hypothesis fails: \\(\\lim_{x \\to "+c+"} g(x) = 0\\). The information does not determine this limit (1 mark). First pair: \\(f(x) = "+fac(c)+"\\) and \\(g(x) = "+fac(c)+"\\); both have limit \\(0\\) at \\(x = "+c+"\\), as given, and their quotient is \\(1\\) for every \\(x \\ne "+c+"\\), so the limit is \\(1\\). Second pair: \\(f(x) = "+fac(c)+"^2\\) and \\(g(x) = "+fac(c)+"\\); both again have limit \\(0\\) at \\(x = "+c+"\\), and their quotient is \\("+fac(c)+"\\) for \\(x \\ne "+c+"\\), so the limit is \\(0\\). Two pairs of functions fit the same given information and give different values, so the given limits cannot determine this one (1 mark)";
+    dValT="not determined"; dValP="not determined";
+  } else if(form==="hg"){
+    dTex="\\frac{h(x)}{g(x)}";
+    var sInf=H>0?"+\\infty":"-\\infty", sOpp=H>0?"-\\infty":"+\\infty";
+    dWhy="the quotient rule cannot be applied, because its hypothesis fails: \\(\\lim_{x \\to "+c+"} g(x) = 0\\). The information does not determine this limit (1 mark). Take \\(h(x) = "+H+"\\) throughout, which fits the given limit. First pair: with \\(g(x) = "+fac(c)+"^2\\), which has limit \\(0\\) at \\(x = "+c+"\\), the quotient \\(\\frac{"+H+"}{"+fac(c)+"^2}\\) tends to \\("+sInf+"\\) from both sides. Second pair: with \\(g(x) = "+fac(c)+"\\), the same quotient tends to \\("+sOpp+"\\) on the left of \\(x = "+c+"\\) and \\("+sInf+"\\) on the right, so the two-sided limit does not exist at all. The same given information allows both behaviours, so the given limits cannot determine this one (1 mark)";
+    dValT="not determined"; dValP="not determined";
+  } else {
+    dTex="\\frac{h(x)}{g(x)}";
+    dWhy="the quotient rule applies, and its hypothesis must be checked first: \\(\\lim_{x \\to "+c+"} g(x) = "+M+" \\ne 0\\), so the rule gives \\(\\frac{"+H+"}{"+M+"}\\)"+(frT(H,M)===("\\frac{"+H+"}{"+M+"}")?"":" = \\("+frT(H,M)+"\\)");
+    dValT=frT(H,M); dValP=frP(H,M);
+  }
+  parts.push({label:"d", tex:dTex, valT:dValT, valP:dValP, why:dWhy});
+  var prompt="As \\(x \\to "+c+"\\), the limits of three functions are known, but the functions themselves are not given: \\[ \\lim_{x \\to "+c+"} f(x) = 0, \\qquad \\lim_{x \\to "+c+"} g(x) = "+(control?M:0)+", \\qquad \\lim_{x \\to "+c+"} h(x) = "+H+". \\] For each of the following limits, state its value, or state that the given information does not determine it. If a limit is not determined, support your answer by giving two explicit pairs of functions that satisfy the given limits but produce different results for that limit. (a) \\(\\lim_{x \\to "+c+"} "+parts[0].tex+"\\) (b) \\(\\lim_{x \\to "+c+"} "+parts[1].tex+"\\) (c) \\(\\lim_{x \\to "+c+"} "+parts[2].tex+"\\) (d) \\(\\lim_{x \\to "+c+"} "+parts[3].tex+"\\) (4 marks)";
+  var sol="(a) Here "+parts[0].why+" (1 mark, including the check of the quotient rule's hypothesis). (b) Here "+parts[1].why+". (c) Here "+parts[2].why+" (1 mark for (b) and (c) together). (d) Here "+parts[3].why+(form==="control"?" (1 mark for the value, and 1 mark for the check of the quotient rule's hypothesis).":".")+" The four limits are <b>(a) \\("+parts[0].valT+"\\), (b) \\("+parts[1].valT+"\\), (c) \\("+parts[2].valT+"\\), (d) "+(form==="control"?"\\("+dValT+"\\)":dValT)+"</b>.";
+  var answers=["(a) "+parts[0].valP+", (b) "+parts[1].valP+", (c) "+parts[2].valP+", (d) "+dValP,
+               "(a) "+parts[0].valP+" (b) "+parts[1].valP+" (c) "+parts[2].valP+" (d) "+dValP,
+               parts[0].valP+", "+parts[1].valP+", "+parts[2].valP+", "+dValP];
+  return textq(prompt, answers, sol, {control:control, form:form, c:c, H:H, M:M,
+    midTex:[mid[0].tex, mid[1].tex], midVal:[mid[0].val, mid[1].val]});
+});
+
 /* CPT flag for this file's placement test entries (Nov 27, 2026),
    set the way the pkFlag is set above. */
 BANK.forEach(function(e){if(["cpt-c-limit-abs","cpt-c-limit-conjugate","cpt-c-limit-infinity","cpt-s-limit-abs","cpt-s-limit-conjugate","cpt-s-limit-infinity","cpt-c-continuity-x2","cpt-c-continuity-k","cpt-c-create-discontinuity","cpt-s-continuity-x3","cpt-s-continuity-k"].indexOf(e.id)>=0)e.cpt=true;});
@@ -1332,6 +1437,7 @@ BANK.forEach(function(e){if(["cpt-c-limit-abs","cpt-c-limit-conjugate","cpt-c-li
 // CRMARKS: u3-inequality-integers=2
 // CRMARKS: u3-behaviour-written-cr=5
 // CRMARKS: u3-rational-application-cr=5
+// CRMARKS: u3-rational-to-spec=4
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // CRMARKS: u3-add-intercept-asymptote-pair=2
 // CRMARKS: u3-add-double-factor-classify=2
@@ -1340,6 +1446,7 @@ BANK.forEach(function(e){if(["cpt-c-limit-abs","cpt-c-limit-conjugate","cpt-c-li
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // BIMODAL: u3-add-intercept-asymptote-pair=b
 // BIMODAL: u3-add-double-factor-classify=b
+// LEVELBASIS: u3-rational-to-spec=construction inverted: building a rational function to a feature specification (a hole, a vertical asymptote, a horizontal asymptote) with each feature justified from the factors; the guide names determining the features of a given function, not constructing one to spec (Route 2 Sketch 3, provenance checked against the 2200 and 3200 guides and approved by Jason, Nov 30, 2026)
 /* ================= Unit 3: Rational Functions (MA3208.1.8 to 1.10) =================
    Tranche 1, mid scope. All functions, values and statements are original.
    Helpers are prefixed u3; entries register through E(...). */
@@ -1923,6 +2030,41 @@ E("u3-rational-application-cr",3,["1.10"],2,"var",varset([
   }
 ]));
 
+/* Route 2 extension build, December 1, 2026 (Math 3208 Sketch 3,
+   "Build the rational function to spec", approved by Jason on
+   November 30, 2026 after the provenance check recorded in the plan):
+   the student constructs a rational function meeting a stated
+   specification (a hole at one value, a vertical asymptote at
+   another, a stated horizontal asymptote) and justifies each feature
+   from the factors. In zero deals the horizontal asymptote is y = 0,
+   engineered by the denominator's higher degree; in ratio deals it
+   is y = k with k non-zero, engineered by equal degrees with leading
+   coefficient ratio k. The hole and asymptote values are always
+   distinct. */
+E("u3-rational-to-spec",3,["1.8","1.9","1.10"],3,"gen",function(){
+  var h0=0, v=0, tries=0;
+  do{ h0=ri(-4,4); v=ri(-4,4); tries++; }while(h0===v&&tries<50);
+  var form=Math.random()<0.6?"zero":"ratio";
+  var k=0, r=null, numT="", denT="", numP="", denP="", haWhy="";
+  if(form==="zero"){
+    numT=u3FacS(h0); denT=u3FacS(h0)+u3FacS(v);
+    numP=u3FacS(h0); denP=u3FacS(h0)+u3FacS(v);
+    haWhy="The numerator has degree \\(1\\) and the denominator degree \\(2\\), so for large \\(|x|\\) the function behaves like a constant over \\(x\\) and approaches \\(0\\): the horizontal asymptote is \\(y = 0\\) (1 mark)";
+  } else {
+    k=pick([2,3,-2,-3]); tries=0;
+    do{ r=ri(-4,4); tries++; }while((r===h0||r===v)&&tries<50);
+    var lead=(k===-1?"-":""+k);
+    numT=lead+u3FacS(h0)+u3FacS(r); denT=u3FacS(h0)+u3FacS(v);
+    numP=lead+u3FacS(h0)+u3FacS(r); denP=u3FacS(h0)+u3FacS(v);
+    haWhy="The numerator and the denominator have the same degree, \\(2\\), and the ratio of their leading coefficients is \\(\\frac{"+k+"}{1} = "+k+"\\), so the horizontal asymptote is \\(y = "+k+"\\) (1 mark)";
+  }
+  var fT="\\frac{"+numT+"}{"+denT+"}";
+  var prompt="Write a rational function \\(f(x)\\) that has a hole at \\(x = "+h0+"\\), a vertical asymptote at \\(x = "+v+"\\), and the horizontal asymptote \\(y = "+(form==="zero"?0:k)+"\\). Justify each of the three features from the factors of your function. (4 marks)";
+  var sol="One such function is \\[ f(x) = "+fT+" \\] (the function meeting the specification is not unique). The factor \\("+u3BinS(h0)+"\\) appears in both the numerator and the denominator, so it cancels for \\(x \\ne "+h0+"\\), leaving a removable discontinuity: a hole at \\(x = "+h0+"\\) (1 mark). After that cancellation the factor \\("+u3BinS(v)+"\\) remains in the denominator and is not a factor of the numerator, so the function is undefined at \\(x = "+v+"\\) and grows without bound near it: a vertical asymptote at \\(x = "+v+"\\) (1 mark). "+haWhy+". With all three features verified against the construction (1 mark), the function is <b>\\(f(x) = "+fT+"\\)</b>.";
+  var answers=["f(x) = ("+numP+")/("+denP+")","f(x) = "+numP+"/"+denP];
+  return textq(prompt, answers, sol, {form:form, h0:h0, v:v, k:k, r:r, num:numT, den:denT});
+});
+
 /* ----- bank-u4.js ----- */
 // Math 3208 Unit 4 Derivatives question bank
 // CRMARKS: u4-average-rate=1
@@ -1946,6 +2088,7 @@ E("u3-rational-application-cr",3,["1.10"],2,"var",varset([
 // CRMARKS: u4-basic-derivatives-value=1
 // CRMARKS: u4-implicit-second-hyperbola=3
 // CRMARKS: u4-differentiable-params=3
+// CRMARKS: u4-abs-value-claim=4
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // CRMARKS: u4-secant-tangent=2
 // CRMARKS: u4-notation=2
@@ -2009,6 +2152,7 @@ E("u3-rational-application-cr",3,["1.10"],2,"var",varset([
 // LEVELBASIS: u4-implicit-expression=implicit differentiation in expression form; the performance indicator 3.18 names
 // LEVELBASIS: u4-implicit-second-hyperbola=second derivative by implicit differentiation; the performance indicator 3.20 names
 // LEVELBASIS: u4-differentiable-params=the two taught differentiability conditions, continuity and derivative match, solved together for the parameters against a claim; Jason's ruling, Nov 30, 2026: fine at Level 2, since the displayed unknowns hand the student the checklist in order
+// LEVELBASIS: u4-abs-value-claim=settling a universal claim about |f| at a zero of f, by a counterexample, a confirming case and the deciding condition; it holds at Level 3 because the deciding condition, that |f| is differentiable at a zero a of f exactly when f'(a) = 0, is not taught (Jason's condition on approval, Nov 30, 2026)
 E("u4-secant-tangent",4,["3.1"],1,"var",varset([
   function(){return mcq("Which statement best describes a secant line to the graph of \\( y = f(x) \\)?",
     "It is a line through two points on the graph, and its slope is the average rate of change between them",
@@ -3201,6 +3345,53 @@ E("u4-differentiable-params",4,["3.8","3.9"],2,"gen",function(){
     answers=["incorrect; a = "+aT+" and b = "+bT,"the claim is incorrect; a = "+aT+" and b = "+bT,"incorrect, a = "+aT+", b = "+bT];
   }
   return textq(prompt, answers, sol, {mode:type, join:j, coeffs:cs, a:aT, b:bT, aClaim:aC, bClaim:bC});
+});
+
+/* Route 2 extension build, December 1, 2026 (Math 3208 Sketch 4B,
+   "Settle the claim about |f|", approved by Jason on November 30,
+   2026): the student is handed a universal claim and no function, so
+   the taught differentiability checklist cannot start until the
+   student builds the functions that test the claim. In universal
+   deals the settlement needs a counterexample, a confirming case and
+   the deciding condition; in specific deals the claim is made about
+   one named function and point and is true in about half of them, so
+   "always false" fails. Every named example is a polynomial whose
+   one-sided derivatives for |f| at the point are computed in the
+   model answer. Per Jason's condition on approval, the LEVELBASIS
+   line for this entry records that it holds because the deciding
+   condition is not taught. */
+E("u4-abs-value-claim",4,["3.8","3.9"],3,"gen",function(){
+  var FAIL=[
+    {tex:"x", a:0, coeffs:[1,0], fp:1, why:"\\(|f(x)| = |x|\\), the standard corner: the left-hand derivative of \\(|f|\\) at \\(0\\) is \\(-1\\) and the right-hand derivative is \\(1\\)"},
+    {tex:"2x", a:0, coeffs:[2,0], fp:2, why:"\\(|f(x)| = 2|x|\\), so the left-hand derivative of \\(|f|\\) at \\(0\\) is \\(-2\\) and the right-hand derivative is \\(2\\)"},
+    {tex:"x - 1", a:1, coeffs:[1,-1], fp:1, why:"\\(|f(x)| = |x - 1|\\), so the left-hand derivative of \\(|f|\\) at \\(1\\) is \\(-1\\) and the right-hand derivative is \\(1\\)"},
+    {tex:"x^2 + x", a:0, coeffs:[1,1,0], fp:1, why:"near \\(0\\), \\(f(x) = x(x + 1)\\) has the sign of \\(x\\), so \\(|f| = -f\\) on the left of \\(0\\) and \\(|f| = f\\) on the right; since \\(f'(0) = 1\\), the left-hand derivative of \\(|f|\\) at \\(0\\) is \\(-1\\) and the right-hand derivative is \\(1\\)"}
+  ];
+  var HOLD=[
+    {tex:"x^2", a:0, coeffs:[1,0,0], fp:0, why:"\\(x^2 \\ge 0\\) everywhere, so \\(|f| = f\\), and \\(|f|\\) is differentiable at \\(0\\) with derivative \\(0\\): the one-sided derivatives agree"},
+    {tex:"x^3", a:0, coeffs:[1,0,0,0], fp:0, why:"on the left of \\(0\\), \\(|f| = -x^3\\), whose derivative \\(-3x^2\\) tends to \\(0\\); on the right, \\(|f| = x^3\\), whose derivative \\(3x^2\\) tends to \\(0\\); the one-sided derivatives agree at \\(0\\)"},
+    {tex:"(x - 1)^2", a:1, coeffs:[1,-2,1], fp:0, why:"\\((x - 1)^2 \\ge 0\\) everywhere, so \\(|f| = f\\), whose derivative \\(2(x - 1)\\) is \\(0\\) at \\(x = 1\\): the one-sided derivatives agree"},
+    {tex:"(x + 2)^2", a:-2, coeffs:[1,4,4], fp:0, why:"\\((x + 2)^2 \\ge 0\\) everywhere, so \\(|f| = f\\), whose derivative \\(2(x + 2)\\) is \\(0\\) at \\(x = -2\\): the one-sided derivatives agree"}
+  ];
+  function osd(ex){ return ex.fp===0?{left:0,right:0}:{left:-Math.abs(ex.fp),right:Math.abs(ex.fp)}; }
+  var mode=Math.random()<0.55?"universal":"specific", prompt, sol, answers;
+  if(mode==="universal"){
+    var F=pick(FAIL), Hd=pick(HOLD), fo=osd(F);
+    prompt="A claim is made: \"If \\(f\\) is differentiable everywhere and \\(f(a) = 0\\), then \\(|f|\\) is differentiable at \\(a\\).\" (a) State whether the claim is true or false. (b) Give one example of a function for which the conclusion fails and one for which it holds, justifying each with the one-sided derivatives of \\(|f|\\) at the point. (c) State the condition on \\(f\\) that decides which case occurs. (4 marks)";
+    sol="The claim is false (1 mark). A failing example: \\(f(x) = "+F.tex+"\\) at \\(a = "+F.a+"\\), where \\(f("+F.a+") = 0\\). There "+F.why+", so the one-sided derivatives differ and \\(|f|\\) is not differentiable at \\(a = "+F.a+"\\) (1 mark). A holding example: \\(f(x) = "+Hd.tex+"\\) at \\(a = "+Hd.a+"\\), where \\(f("+Hd.a+") = 0\\). There "+Hd.why+", so \\(|f|\\) is differentiable at \\(a = "+Hd.a+"\\) (1 mark). The deciding condition: at a zero \\(a\\) of a differentiable function \\(f\\), \\(|f|\\) is differentiable at \\(a\\) exactly when \\(f'(a) = 0\\), that is, when the graph of \\(f\\) touches the \\(x\\)-axis at \\(a\\) rather than crossing it; the failing example has \\(f'("+F.a+") = "+F.fp+" \\ne 0\\), and the holding example has \\(f'("+Hd.a+") = 0\\) (1 mark). The claim is <b>false; \\(|f|\\) is differentiable at a zero \\(a\\) of \\(f\\) exactly when \\(f'(a) = 0\\)</b>.";
+    answers=["false","the claim is false","false; |f| is differentiable at a exactly when f'(a) = 0"];
+    return textq(prompt, answers, sol, {mode:mode, fail:{coeffs:F.coeffs, a:F.a, fp:F.fp, left:fo.left, right:fo.right}, hold:{coeffs:Hd.coeffs, a:Hd.a, fp:0, left:0, right:0}});
+  }
+  var ex=Math.random()<0.5?pick(FAIL):pick(HOLD), o=osd(ex), truth=ex.fp===0;
+  prompt="For the function \\(f(x) = "+ex.tex+"\\), a classmate claims that \\(|f|\\) is differentiable at \\(x = "+ex.a+"\\), where \\(f("+ex.a+") = 0\\). (a) State whether the claim is correct. (b) Justify your answer using the one-sided derivatives of \\(|f|\\) at \\(x = "+ex.a+"\\). (c) State the condition on \\(f'("+ex.a+")\\) that decides questions of this kind. (4 marks)";
+  if(truth){
+    sol="The claim is correct (1 mark). For this function, "+ex.why+" (2 marks). The deciding condition: at a zero \\(a\\) of a differentiable function \\(f\\), \\(|f|\\) is differentiable at \\(a\\) exactly when \\(f'(a) = 0\\); here \\(f'("+ex.a+") = 0\\), so the holding case occurs (1 mark). The claim is <b>correct; \\(|f|\\) is differentiable at \\(x = "+ex.a+"\\) because \\(f'("+ex.a+") = 0\\)</b>.";
+    answers=["correct","the claim is correct","correct; f'("+ex.a+") = 0"];
+  } else {
+    sol="The claim is incorrect (1 mark). For this function, "+ex.why+", so the one-sided derivatives of \\(|f|\\) at \\(x = "+ex.a+"\\) are \\("+o.left+"\\) and \\("+o.right+"\\), which differ, and \\(|f|\\) is not differentiable there (2 marks). The deciding condition: at a zero \\(a\\) of a differentiable function \\(f\\), \\(|f|\\) is differentiable at \\(a\\) exactly when \\(f'(a) = 0\\); here \\(f'("+ex.a+") = "+ex.fp+" \\ne 0\\), so the failing case occurs (1 mark). The claim is <b>incorrect; \\(|f|\\) is not differentiable at \\(x = "+ex.a+"\\) because \\(f'("+ex.a+") = "+ex.fp+" \\ne 0\\)</b>.";
+    answers=["incorrect","the claim is incorrect","incorrect; f'("+ex.a+") = "+ex.fp];
+  }
+  return textq(prompt, answers, sol, {mode:mode, spec:{coeffs:ex.coeffs, a:ex.a, fp:ex.fp, left:o.left, right:o.right, truth:truth}});
 });
 
 /* CPT flag for this file's placement test entries (Nov 27, 2026). */
@@ -7760,7 +7951,7 @@ BANK.forEach(function(e){var t=PKT3208[e.id];if(t){e.pkFlag=true;e.pkSrc=t.src;e
 /* ============ Constructed-response marks (generated) ============ */
 /* Built by assemble-bank.py from the CRMARKS manifests at the top of
    each unit file. Exam Section B draws only from these entries. */
-window.__BANK_CRMARKS={"cpt-c-asymptotes-horizontal":4,"cpt-c-asymptotes-vertical":4,"cpt-c-continuity-k":6,"cpt-c-continuity-x2":3,"cpt-c-create-discontinuity":2,"cpt-c-curve-concavity":4,"cpt-c-curve-intercepts":2,"cpt-c-curve-monotonic":4,"cpt-c-deriv-definition":7,"cpt-c-optimization":7,"cpt-c-related-rates":7,"cpt-c-tangent-line":4,"cpt-s-proof-sine-derivative":3,"u1-add-graph-sum-point":2,"u1-compose-domain-range":2,"u1-compose-equation":2,"u1-compose-equation-cr":2,"u1-compose-justify":3,"u1-compose-solve-cr":3,"u1-compose-value":2,"u1-compose-value-cr":3,"u1-compound-inequality":2,"u1-decompose":2,"u1-decompose-cr":2,"u1-domain-combined":2,"u1-domain-count-cr":2,"u1-evaluate-operation":1,"u1-graph-operation":2,"u1-operation-value-cr":3,"u1-pk-defined-values":2,"u1-pk-npv-basic":2,"u1-pk-simplify-basic":2,"u1-quotient-restrictions":2,"u1-range-product":2,"u1-write-operation":2,"u2-asymptote-behaviour":2,"u2-continuity-definition":3,"u2-continuity-interval":3,"u2-discontinuity-type":2,"u2-horizontal-asymptote":1,"u2-limit-absvalue":2,"u2-limit-argument-cr":3,"u2-limit-at-infinity":2,"u2-limit-complex-fraction":2,"u2-limit-conjugate":2,"u2-limit-existence":1,"u2-limit-factor-cancel":2,"u2-limit-graph":3,"u2-limit-infinite":2,"u2-limit-properties":1,"u2-limit-substitution":1,"u2-limit-table":1,"u2-oblique-asymptote":2,"u2-pk-converge-check":2,"u2-pk-geo-ratio":2,"u2-pk-infinite-sum":2,"u2-pk-simplify-trinomial":2,"u2-reciprocal-limit":1,"u2-removable-redefine":3,"u2-repeating-decimal":2,"u2-sequence-convergence":1,"u3-add-double-factor-classify":2,"u3-add-intercept-asymptote-pair":2,"u3-asymptote-set":3,"u3-asymptote-value-cr":2,"u3-behaviour-written-cr":5,"u3-build-from-features":2,"u3-end-behaviour":2,"u3-features-basic":2,"u3-hole-coordinates":3,"u3-hole-or-asymptote":1,"u3-hole-value-cr":3,"u3-inequality-integers":2,"u3-near-npv":2,"u3-pk-lcd":2,"u3-pk-npv-quadratic":2,"u3-pk-recip-features":2,"u3-rational-application-cr":5,"u3-rational-equation-cr":2,"u3-rational-justify":3,"u3-sketch-features":3,"u4-average-rate":1,"u4-average-rate-context":1,"u4-average-rate-secant-slope":2,"u4-basic-derivatives":2,"u4-basic-derivatives-value":1,"u4-chain-rule":2,"u4-chain-rule-power-fraction":2,"u4-chain-values":2,"u4-definition-h-form":2,"u4-definition-identify":2,"u4-definition-point":2,"u4-derivative-extremum-x":2,"u4-derivative-graph-features":2,"u4-derivative-roots-form":2,"u4-derivative-zero-points":1,"u4-differentiability-point":2,"u4-differentiability-why":2,"u4-differentiable-params":3,"u4-differentiable-values":2,"u4-first-principles":2,"u4-first-principles-pick":2,"u4-first-principles-setup":2,"u4-higher-derivative-expression":2,"u4-higher-derivatives":2,"u4-implicit-expression":3,"u4-implicit-second":3,"u4-implicit-second-hyperbola":3,"u4-instantaneous-concept":1,"u4-instantaneous-estimate":2,"u4-instantaneous-meaning":2,"u4-motion":2,"u4-motion-direction":2,"u4-notation":2,"u4-notation-convert":2,"u4-pk-eq-slope-point":2,"u4-pk-eq-two-points":2,"u4-pk-factor-common":2,"u4-pk-slope-rise-run":2,"u4-product-quotient":3,"u4-product-rule-derive":2,"u4-quotient-rule-setup":2,"u4-secant-tangent":2,"u4-sketch-from-derivative":3,"u4-tangent-normal":2,"u4-tangent-parameter":3,"u4-tangent-point-slope":2,"u5-concavity-meaning":2,"u5-opt-charter":3,"u5-opt-endpoint":4,"u5-opt-setup":2,"u5-opt-solve-a":3,"u5-opt-solve-b":2,"u5-pk-characteristics":2,"u5-poly-intervals":2,"u5-rr-cone":3,"u5-rr-interpret":2,"u5-rr-ladder":3,"u5-rr-separation":2,"u5-rr-tracking":3,"u6-angle-rate":2,"u6-deriv-proof":2,"u6-inv-compose":2,"u6-inv-exact":1,"u6-inv-graph":2,"u6-inv-relate":2,"u6-inv-restrict":2,"u6-invderiv":2,"u6-invderiv-derive":2,"u6-limit-param":2,"u6-pk-exact-values":2,"u6-pk-point-ratios":2,"u6-pk-reflection-points":3,"u6-pk-solve-equation":2,"u6-std-limits":2,"u6-trig-deriv":3,"u6-trig-limit":2,"u6-wcr-tangent-slope-tan":4,"u7-add-hyperbolic-definition":2,"u7-deriv-exponential":2,"u7-deriv-log":2,"u7-derivation-next-step":2,"u7-exp-log-features":2,"u7-exponential-limit":1,"u7-growth-decay":2,"u7-hyperbolic-solve":3,"u7-hyperbolic-values":2,"u7-interpret-derivative":2,"u7-pk-convert-form":2,"u7-pk-inverse-graph":3,"u7-pk-laws-equivalent":2,"u7-pk-product-law":2,"u7-pk-sketch-log":2,"u7-wcr-hyperbolic-derivative-point":5,"u8-add-antiderivative-linear-combination":2,"u8-add-estimate-expression":2,"u8-add-general-antiderivative-power":2,"u8-add-notation-correct-equation":2,"u8-add-particular-constant":2,"u8-antiderivative-meaning":2,"u8-area-between":3,"u8-area-estimate":1,"u8-area-under":2,"u8-definite-eval":2,"u8-general-antiderivative":3,"u8-motion-acceleration":3,"u8-motion-velocity":2,"u8-notation":2,"u8-particular-solution":2,"u8-pk-area-parallelogram":2,"u8-pk-area-triangle":2,"u8-pk-multiply-monomial":2,"u8-properties":2,"u8-riemann-convert":2,"u8-wcr-integral-properties-value":4};
+window.__BANK_CRMARKS={"cpt-c-asymptotes-horizontal":4,"cpt-c-asymptotes-vertical":4,"cpt-c-continuity-k":6,"cpt-c-continuity-x2":3,"cpt-c-create-discontinuity":2,"cpt-c-curve-concavity":4,"cpt-c-curve-intercepts":2,"cpt-c-curve-monotonic":4,"cpt-c-deriv-definition":7,"cpt-c-optimization":7,"cpt-c-related-rates":7,"cpt-c-tangent-line":4,"cpt-s-proof-sine-derivative":3,"u1-add-graph-sum-point":2,"u1-compose-domain-range":2,"u1-compose-equation":2,"u1-compose-equation-cr":2,"u1-compose-justify":3,"u1-compose-params":3,"u1-compose-solve-cr":3,"u1-compose-value":2,"u1-compose-value-cr":3,"u1-compound-inequality":2,"u1-decompose":2,"u1-decompose-cr":2,"u1-domain-combined":2,"u1-domain-count-cr":2,"u1-evaluate-operation":1,"u1-graph-operation":2,"u1-operation-value-cr":3,"u1-pk-defined-values":2,"u1-pk-npv-basic":2,"u1-pk-simplify-basic":2,"u1-quotient-restrictions":2,"u1-range-product":2,"u1-write-operation":2,"u2-asymptote-behaviour":2,"u2-continuity-definition":3,"u2-continuity-interval":3,"u2-discontinuity-type":2,"u2-horizontal-asymptote":1,"u2-limit-absvalue":2,"u2-limit-argument-cr":3,"u2-limit-at-infinity":2,"u2-limit-complex-fraction":2,"u2-limit-conjugate":2,"u2-limit-existence":1,"u2-limit-factor-cancel":2,"u2-limit-graph":3,"u2-limit-infinite":2,"u2-limit-properties":1,"u2-limit-substitution":1,"u2-limit-table":1,"u2-limit-undetermined":4,"u2-oblique-asymptote":2,"u2-pk-converge-check":2,"u2-pk-geo-ratio":2,"u2-pk-infinite-sum":2,"u2-pk-simplify-trinomial":2,"u2-reciprocal-limit":1,"u2-removable-redefine":3,"u2-repeating-decimal":2,"u2-sequence-convergence":1,"u3-add-double-factor-classify":2,"u3-add-intercept-asymptote-pair":2,"u3-asymptote-set":3,"u3-asymptote-value-cr":2,"u3-behaviour-written-cr":5,"u3-build-from-features":2,"u3-end-behaviour":2,"u3-features-basic":2,"u3-hole-coordinates":3,"u3-hole-or-asymptote":1,"u3-hole-value-cr":3,"u3-inequality-integers":2,"u3-near-npv":2,"u3-pk-lcd":2,"u3-pk-npv-quadratic":2,"u3-pk-recip-features":2,"u3-rational-application-cr":5,"u3-rational-equation-cr":2,"u3-rational-justify":3,"u3-rational-to-spec":4,"u3-sketch-features":3,"u4-abs-value-claim":4,"u4-average-rate":1,"u4-average-rate-context":1,"u4-average-rate-secant-slope":2,"u4-basic-derivatives":2,"u4-basic-derivatives-value":1,"u4-chain-rule":2,"u4-chain-rule-power-fraction":2,"u4-chain-values":2,"u4-definition-h-form":2,"u4-definition-identify":2,"u4-definition-point":2,"u4-derivative-extremum-x":2,"u4-derivative-graph-features":2,"u4-derivative-roots-form":2,"u4-derivative-zero-points":1,"u4-differentiability-point":2,"u4-differentiability-why":2,"u4-differentiable-params":3,"u4-differentiable-values":2,"u4-first-principles":2,"u4-first-principles-pick":2,"u4-first-principles-setup":2,"u4-higher-derivative-expression":2,"u4-higher-derivatives":2,"u4-implicit-expression":3,"u4-implicit-second":3,"u4-implicit-second-hyperbola":3,"u4-instantaneous-concept":1,"u4-instantaneous-estimate":2,"u4-instantaneous-meaning":2,"u4-motion":2,"u4-motion-direction":2,"u4-notation":2,"u4-notation-convert":2,"u4-pk-eq-slope-point":2,"u4-pk-eq-two-points":2,"u4-pk-factor-common":2,"u4-pk-slope-rise-run":2,"u4-product-quotient":3,"u4-product-rule-derive":2,"u4-quotient-rule-setup":2,"u4-secant-tangent":2,"u4-sketch-from-derivative":3,"u4-tangent-normal":2,"u4-tangent-parameter":3,"u4-tangent-point-slope":2,"u5-concavity-meaning":2,"u5-opt-charter":3,"u5-opt-endpoint":4,"u5-opt-setup":2,"u5-opt-solve-a":3,"u5-opt-solve-b":2,"u5-pk-characteristics":2,"u5-poly-intervals":2,"u5-rr-cone":3,"u5-rr-interpret":2,"u5-rr-ladder":3,"u5-rr-separation":2,"u5-rr-tracking":3,"u6-angle-rate":2,"u6-deriv-proof":2,"u6-inv-compose":2,"u6-inv-exact":1,"u6-inv-graph":2,"u6-inv-relate":2,"u6-inv-restrict":2,"u6-invderiv":2,"u6-invderiv-derive":2,"u6-limit-param":2,"u6-pk-exact-values":2,"u6-pk-point-ratios":2,"u6-pk-reflection-points":3,"u6-pk-solve-equation":2,"u6-std-limits":2,"u6-trig-deriv":3,"u6-trig-limit":2,"u6-wcr-tangent-slope-tan":4,"u7-add-hyperbolic-definition":2,"u7-deriv-exponential":2,"u7-deriv-log":2,"u7-derivation-next-step":2,"u7-exp-log-features":2,"u7-exponential-limit":1,"u7-growth-decay":2,"u7-hyperbolic-solve":3,"u7-hyperbolic-values":2,"u7-interpret-derivative":2,"u7-pk-convert-form":2,"u7-pk-inverse-graph":3,"u7-pk-laws-equivalent":2,"u7-pk-product-law":2,"u7-pk-sketch-log":2,"u7-wcr-hyperbolic-derivative-point":5,"u8-add-antiderivative-linear-combination":2,"u8-add-estimate-expression":2,"u8-add-general-antiderivative-power":2,"u8-add-notation-correct-equation":2,"u8-add-particular-constant":2,"u8-antiderivative-meaning":2,"u8-area-between":3,"u8-area-estimate":1,"u8-area-under":2,"u8-definite-eval":2,"u8-general-antiderivative":3,"u8-motion-acceleration":3,"u8-motion-velocity":2,"u8-notation":2,"u8-particular-solution":2,"u8-pk-area-parallelogram":2,"u8-pk-area-triangle":2,"u8-pk-multiply-monomial":2,"u8-properties":2,"u8-riemann-convert":2,"u8-wcr-integral-properties-value":4};
 /* ============ Bimodal entries (generated) ============ */
 /* Built by assemble-bank.py from the BIMODAL manifests in the unit
    files (Spec-Bimodal-Questions-2026-11-19.md): entries whose
@@ -7773,4 +7964,4 @@ window.__BANK_BIMODAL={"cpt-c-asymptotes-horizontal":"a","cpt-c-asymptotes-verti
    the entry's level under the adopted criteria card, shown in
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
-window.__BANK_LEVELBASIS={"u1-compose-justify":"composition by substitution; the performance indicator 1.5 names","u1-compose-solve-cr":"compose, then solve the quadratic; a fixed chain","u1-decompose-cr":"decomposition with g given; read off f and evaluate","u1-domain-count-cr":"domain of a composite by one taught routine per mode","u2-continuity-definition":"equate the two branches at the point and solve for k; the taught continuity-definition exercise","u2-continuity-interval":"three taught continuity checks (value, blow-up, one-sided limits) bundled into one verdict statement","u2-limit-absvalue":"one-sided sign analysis of the absolute-value quotient; the taught limit routine","u2-limit-argument-cr":"error diagnosis of a shown limit argument in written form; the errors are the commonly taught errors to avoid, so grading the argument is a taught routine (Jason's ruling, Nov 30, 2026)","u2-limit-error-analysis":"error diagnosis; the limit-value variants can be settled by computing the limit and matching","u2-removable-redefine":"factor, cancel and evaluate the limit; the performance indicator 2.18 names","u3-asymptote-value-cr":"ratio of the leading coefficients; one recalled rule","u3-hole-value-cr":"cancel and evaluate at the hole; one taught move","u3-rational-equation-cr":"rational equation solve; the count mode turns on the taught non-permissible-value check","u3-rational-justify":"cancel the common factor and evaluate; the determination indicator 1.9 names","u4-chain-values":"chain rule on tabulated values; one taught move","u4-derivative-extremum-x":"sign test on a factored derivative; the taught reading","u4-differentiable-params":"the two taught differentiability conditions, continuity and derivative match, solved together for the parameters against a claim; Jason's ruling, Nov 30, 2026: fine at Level 2, since the displayed unknowns hand the student the checklist in order","u4-implicit":"implicit differentiation at a point; the performance indicator 3.18 names","u4-implicit-expression":"implicit differentiation in expression form; the performance indicator 3.18 names","u4-implicit-second":"second derivative by implicit differentiation; the performance indicator 3.20 names","u4-implicit-second-hyperbola":"second derivative by implicit differentiation; the performance indicator 3.20 names","u4-sketch-from-derivative":"sign-chart translation of f' into monotonicity and extrema; the taught reading","u4-tangent-parameter":"tangency parameter from the two taught conditions, slope match and shared point","u5-given-deriv":"extrema and inflection read off the given f' and f''; the identifications indicators 3.21 and 3.22 name","u5-opt-charter":"vertex of the discount-tier revenue quadratic; the capacity and tier checks never bind as generated","u5-pk-indirect-measure":"one scale factor or similar-triangle proportion; prior knowledge","u5-rat-arc":"full rational-curve description from the given derivatives; taught readings plus one division","u5-rr-tracking":"related rates on the tangent relation; the taught template","u6-angle-rate":"related rates on the tangent relation; the taught template","u6-extrema-trig":"extrema of a sin x + b cos x by the standard derivative procedure","u6-limit-param":"one standard-limit fact inverted to recover the parameter","u6-pk-reflection-points":"one recalled unit-circle or reference-angle fact per deal","u7-hyperbolic-solve":"one hyperbolic identity applied per deal; the taught routine","u7-interpret-derivative":"interpretation of a derivative value as an instantaneous rate; the taught meaning","u7-pk-inverse-graph":"one recalled fact about inverse function pairs per deal","u8-area-between":"intersections, then integrate top minus bottom; the performance indicator 4.12 names","u8-riemann-convert":"Riemann sum read as a definite integral; the conversion indicator 4.9 names"};
+window.__BANK_LEVELBASIS={"u1-compose-justify":"composition by substitution; the performance indicator 1.5 names","u1-compose-params":"two-unknown design form: parameters solved across both component functions against a target composite plus an anchor condition; the guide names determining a composite and recovering originals from a given composition, not the two-parameter design form (Route 2 Sketch 1, approved by Jason, Nov 30, 2026)","u1-compose-solve-cr":"compose, then solve the quadratic; a fixed chain","u1-decompose-cr":"decomposition with g given; read off f and evaluate","u1-domain-count-cr":"domain of a composite by one taught routine per mode","u2-continuity-definition":"equate the two branches at the point and solve for k; the taught continuity-definition exercise","u2-continuity-interval":"three taught continuity checks (value, blow-up, one-sided limits) bundled into one verdict statement","u2-limit-absvalue":"one-sided sign analysis of the absolute-value quotient; the taught limit routine","u2-limit-argument-cr":"error diagnosis of a shown limit argument in written form; the errors are the commonly taught errors to avoid, so grading the argument is a taught routine (Jason's ruling, Nov 30, 2026)","u2-limit-error-analysis":"error diagnosis; the limit-value variants can be settled by computing the limit and matching","u2-limit-undetermined":"information sufficiency for limits: deciding what a set of given limit values does and does not determine, with non-determination proved by exhibiting two function pairs that fit the givens; the guide's 2.6 names the properties of limits and their hypotheses only (Route 2 Sketch 2B, approved by Jason, Nov 30, 2026)","u2-removable-redefine":"factor, cancel and evaluate the limit; the performance indicator 2.18 names","u3-asymptote-value-cr":"ratio of the leading coefficients; one recalled rule","u3-hole-value-cr":"cancel and evaluate at the hole; one taught move","u3-rational-equation-cr":"rational equation solve; the count mode turns on the taught non-permissible-value check","u3-rational-justify":"cancel the common factor and evaluate; the determination indicator 1.9 names","u3-rational-to-spec":"construction inverted: building a rational function to a feature specification (a hole, a vertical asymptote, a horizontal asymptote) with each feature justified from the factors; the guide names determining the features of a given function, not constructing one to spec (Route 2 Sketch 3, provenance checked against the 2200 and 3200 guides and approved by Jason, Nov 30, 2026)","u4-abs-value-claim":"settling a universal claim about |f| at a zero of f, by a counterexample, a confirming case and the deciding condition; it holds at Level 3 because the deciding condition, that |f| is differentiable at a zero a of f exactly when f'(a) = 0, is not taught (Jason's condition on approval, Nov 30, 2026)","u4-chain-values":"chain rule on tabulated values; one taught move","u4-derivative-extremum-x":"sign test on a factored derivative; the taught reading","u4-differentiable-params":"the two taught differentiability conditions, continuity and derivative match, solved together for the parameters against a claim; Jason's ruling, Nov 30, 2026: fine at Level 2, since the displayed unknowns hand the student the checklist in order","u4-implicit":"implicit differentiation at a point; the performance indicator 3.18 names","u4-implicit-expression":"implicit differentiation in expression form; the performance indicator 3.18 names","u4-implicit-second":"second derivative by implicit differentiation; the performance indicator 3.20 names","u4-implicit-second-hyperbola":"second derivative by implicit differentiation; the performance indicator 3.20 names","u4-sketch-from-derivative":"sign-chart translation of f' into monotonicity and extrema; the taught reading","u4-tangent-parameter":"tangency parameter from the two taught conditions, slope match and shared point","u5-given-deriv":"extrema and inflection read off the given f' and f''; the identifications indicators 3.21 and 3.22 name","u5-opt-charter":"vertex of the discount-tier revenue quadratic; the capacity and tier checks never bind as generated","u5-pk-indirect-measure":"one scale factor or similar-triangle proportion; prior knowledge","u5-rat-arc":"full rational-curve description from the given derivatives; taught readings plus one division","u5-rr-tracking":"related rates on the tangent relation; the taught template","u6-angle-rate":"related rates on the tangent relation; the taught template","u6-extrema-trig":"extrema of a sin x + b cos x by the standard derivative procedure","u6-limit-param":"one standard-limit fact inverted to recover the parameter","u6-pk-reflection-points":"one recalled unit-circle or reference-angle fact per deal","u7-hyperbolic-solve":"one hyperbolic identity applied per deal; the taught routine","u7-interpret-derivative":"interpretation of a derivative value as an instantaneous rate; the taught meaning","u7-pk-inverse-graph":"one recalled fact about inverse function pairs per deal","u8-area-between":"intersections, then integrate top minus bottom; the performance indicator 4.12 names","u8-riemann-convert":"Riemann sum read as a definite integral; the conversion indicator 4.9 names"};
