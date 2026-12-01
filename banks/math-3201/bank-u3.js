@@ -16,6 +16,7 @@
 // CRMARKS: u3-graph-period-midline=1
 // CRMARKS: u3-graph-range=1
 // CRMARKS: u3-match-eq-graph=2
+// CRMARKS: u3-model-two-conditions=3
 // CRMARKS: u3-rad-to-deg=1
 // CRMARKS: u3-temp-model=3
 // CRMARKS: u3-tide-predict=3
@@ -395,4 +396,50 @@ E("u3-characteristics-combo-cr",3,["7.2"],2,"gen",function(){
     [opt(K,A,P), opt(M-m,K,P), opt(A,K,2*P)],
     "Amplitude is half the distance between the extremes: \\(\\frac{"+M+" - ("+m+")}{2} = "+A+"\\). The midline sits halfway between them: \\(\\frac{"+M+" + ("+m+")}{2} = "+K+"\\). The period is the length of one full cycle, "+P+"°.",
     {M:M,m:m,P:P});
+});
+
+/* Route 2 extension build, December 1, 2026: Sketch 3 of the
+   Route-2-Extension-Plan-2026-11-30 (Math 3201, mid-course tranche),
+   approved by Jason on November 30, 2026. A claimed sinusoidal model
+   is tested against two stated conditions, a maximum and minimum
+   height and a period. Across deals the claim fails on the period,
+   fails on the heights, or (a control share) is fully correct, so the
+   verdict is never a tell; in every flawed deal exactly one of the
+   two conditions fails. */
+// LEVELBASIS: u3-model-two-conditions=constraint test
+E("u3-model-two-conditions",3,["7.2","7.3"],3,"gen",function(){
+  function piB(mm){return "\\frac{\\pi}{"+mm+"}";}
+  function model(A,mm,D){return A+" \\sin\\left("+piB(mm)+" t\\right) + "+D;}
+  var A=pick([6,7,8,9,10,11,12,13,14,15]);
+  var D=A+pick([2,3,4,5,6]);
+  var P=pick([16,20,24,32,40,48,60]),m=P/2;
+  var MAX=D+A,MIN=D-A;
+  var roll=ri(1,5),variant=roll<=2?"period":(roll<=4?"height":"correct");
+  var cA=A,cD=D,cm=m,t=0;
+  if(variant==="period"){cm=Math.random()<0.5?P:P/4;}
+  if(variant==="height"){
+    while(t<60){
+      cA=A;cD=D;
+      if(Math.random()<0.5)cA=A+pick([-2,-1,1,2,3]);else cD=D+pick([-2,-1,1,2]);
+      if(cA>=3&&(cD-cA)>=0&&(cA!==A||cD!==D))break;
+      t++;
+    }
+  }
+  var cMAX=cD+cA,cMIN=cD-cA,cP=2*cm;
+  var prompt="A Ferris wheel carries a rider whose height above the ground, in metres, follows a sinusoidal model \\(h(t)\\), where \\(t\\) is the time in seconds. The rider reaches a maximum height of "+MAX+" m and a minimum height of "+MIN+" m, and the wheel takes "+P+" s for one full rotation. A student claims that the height is modelled by \\(h(t) = "+model(cA,cm,cD)+"\\).\n(a) Test the claim against both stated conditions: the maximum and minimum heights, and the period. (1)\n(b) State your verdict. If the claim fails a condition, identify the condition it fails and write the corrected model, with one check that confirms your model. If the claim is correct, show the checks that confirm it. (2)\nRecord the corrected model in the answer box in plain text (for example, h(t) = 12 sin(pi t/20) + 14), or record: the claim is correct. Your reasoning is marked from your written work.";
+  var heightsHold="From the claimed model, the amplitude is "+cA+" and the midline is "+cD+", so its maximum is "+cD+" + "+cA+" = "+cMAX+" m and its minimum is "+cD+" - "+cA+" = "+cMIN+" m";
+  var periodHold="Its period is \\(\\frac{2\\pi}{\\pi/"+cm+"} = "+cP+"\\) s";
+  var corrected="The corrected model is <b>\\(h(t) = "+model(A,m,D)+"\\)</b>. Check: at \\(t = "+(P/4)+"\\) s, a quarter of the stated period, the sine factor is \\(\\sin\\frac{\\pi}{2} = 1\\), so the height is "+A+" + "+D+" = "+MAX+" m, the stated maximum.";
+  var sol;
+  if(variant==="period"){
+    sol="Marking points (3): 1 mark for testing both conditions against the claim; 1 mark for identifying the period as the condition that fails; 1 mark for the corrected model with a confirming check.\n"+heightsHold+", matching the stated heights. "+periodHold+", not the stated "+P+" s, so the claim fails on the period: the heights are right, but the wheel in the claimed model turns too "+(cP<P?"fast":"slowly")+". "+corrected;
+  }else if(variant==="height"){
+    sol="Marking points (3): 1 mark for testing both conditions against the claim; 1 mark for identifying the heights as the condition that fails; 1 mark for the corrected model with a confirming check.\n"+periodHold+", matching the stated rotation time. "+heightsHold+", not the stated maximum of "+MAX+" m and minimum of "+MIN+" m, so the claim fails on the heights. "+corrected;
+  }else{
+    sol="Marking points (3): 1 mark for testing both conditions against the claim; 2 marks for the two confirming checks and the verdict.\n"+heightsHold+", matching the stated heights. "+periodHold+", matching the stated rotation time. Both conditions hold, so <b>the claim is correct</b>: \\(h(t) = "+model(A,m,D)+"\\) meets the stated maximum, minimum and period.";
+  }
+  var keys=variant==="correct"?
+    ["the claim is correct","correct","the claim is right"]:
+    ["h(t) = "+A+" sin(pi t/"+m+") + "+D,"h(t) = "+A+"sin(pi t/"+m+") + "+D,A+" sin(pi t/"+m+") + "+D];
+  return textq(prompt,keys,sol,{A:A,D:D,P:P,m:m,cA:cA,cD:cD,cm:cm,variant:variant});
 });
