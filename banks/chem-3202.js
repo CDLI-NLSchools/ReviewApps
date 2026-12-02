@@ -812,10 +812,14 @@ var MECHS=[
   {steps:["O\u2083(g) \u2192 O\u2082(g) + O(g)","O(g) + O\u2083(g) \u2192 2 O\u2082(g)"],inter:"O",cat:null,overall:"2 O\u2083(g) \u2192 3 O\u2082(g)",wrong:["O\u2083(g) \u2192 O\u2082(g) + O(g)","O\u2083(g) + O(g) \u2192 2 O\u2082(g)","3 O\u2083(g) \u2192 4 O\u2082(g)"]},
   {steps:["H\u2082(g) + ICl(g) \u2192 HI(g) + HCl(g)","HI(g) + ICl(g) \u2192 HCl(g) + I\u2082(g)"],inter:"HI",cat:null,overall:"H\u2082(g) + 2 ICl(g) \u2192 2 HCl(g) + I\u2082(g)",wrong:["H\u2082(g) + ICl(g) \u2192 HI(g) + HCl(g)","H\u2082(g) + 2 ICl(g) \u2192 HI(g) + HCl(g) + I\u2082(g)","2 H\u2082(g) + 2 ICl(g) \u2192 2 HCl(g) + I\u2082(g)"]}
 ];
+// Dec 2, 2026 (audit fix C4): the Ce/Mn/Tl second step and the old
+// Fe/thiosulfate mechanism dealt unbalanced steps (charge +4 to +5;
+// sulfur and oxygen uncounted). Both are replaced with balanced steps
+// whose sums give a balanced overall reaction.
 var CATMECHS=[
-  {steps:["Ce\u2074\u207A(aq) + Mn\u00B2\u207A(aq) \u2192 Ce\u00B3\u207A(aq) + Mn\u00B3\u207A(aq)","Mn\u00B3\u207A(aq) + Tl\u207A(aq) \u2192 Mn\u00B2\u207A(aq) + Tl\u00B3\u207A(aq)"],cat:"Mn\u00B2\u207A",inter:"Mn\u00B3\u207A",note:"Mn\u00B2\u207A is consumed in the first step and regenerated in the second, which is the behaviour of a catalyst"},
+  {steps:["Ce\u2074\u207A(aq) + Mn\u00B2\u207A(aq) \u2192 Ce\u00B3\u207A(aq) + Mn\u00B3\u207A(aq)","2 Mn\u00B3\u207A(aq) + Tl\u207A(aq) \u2192 2 Mn\u00B2\u207A(aq) + Tl\u00B3\u207A(aq)"],cat:"Mn\u00B2\u207A",inter:"Mn\u00B3\u207A",note:"Mn\u00B2\u207A is consumed in the first step and regenerated in the second, which is the behaviour of a catalyst"},
   {steps:["I\u207B(aq) + H\u2082O\u2082(aq) \u2192 IO\u207B(aq) + H\u2082O(l)","IO\u207B(aq) + H\u2082O\u2082(aq) \u2192 I\u207B(aq) + H\u2082O(l) + O\u2082(g)"],cat:"I\u207B",inter:"IO\u207B",note:"I\u207B is consumed in the first step and regenerated in the second, which is the behaviour of a catalyst"},
-  {steps:["Fe\u00B3\u207A(aq) + S\u2082O\u2083\u00B2\u207B(aq) \u2192 Fe\u00B2\u207A(aq) + S\u2082O\u2083\u207B(aq)","Fe\u00B2\u207A(aq) + S\u2082O\u2088\u00B2\u207B(aq) \u2192 Fe\u00B3\u207A(aq) + SO\u2084\u00B2\u207B(aq) + S\u2082O\u2083\u00B2\u207B(aq)"],cat:"Fe\u00B3\u207A",inter:"Fe\u00B2\u207A",note:"Fe\u00B3\u207A is consumed in the first step and regenerated in the second, which is the behaviour of a catalyst"}
+  {steps:["2 Fe\u00B3\u207A(aq) + 2 I\u207B(aq) \u2192 2 Fe\u00B2\u207A(aq) + I\u2082(aq)","2 Fe\u00B2\u207A(aq) + S\u2082O\u2088\u00B2\u207B(aq) \u2192 2 Fe\u00B3\u207A(aq) + 2 SO\u2084\u00B2\u207B(aq)"],cat:"Fe\u00B3\u207A",inter:"Fe\u00B2\u207A",note:"Fe\u00B3\u207A is consumed in the first step and regenerated in the second, which is the behaviour of a catalyst"}
 ];
 
 E("u1-54-intermediate",1,["5.4"],2,"gen",function(){
@@ -1613,12 +1617,12 @@ E("u2-62-dissociation-eq",2,["6.2"],2,"gen",function(){
 
 E("u2-62-strength-vs-conc",2,["6.2"],2,"var",varset([
   function(){
-    return mcq("Solution A is 6.0 mol/L acetic acid (a weak acid). Solution B is 0.0010 mol/L hydrochloric acid (a strong acid). Which statement is correct?",
-      "A is the more concentrated solution, but B may still have the higher [H\u2083O\u207A], because strength and concentration are different ideas",
+    return mcq("Solution A is 1.0 mol/L acetic acid (a weak acid). Solution B is 0.010 mol/L hydrochloric acid (a strong acid). Which statement is correct?",
+      "B has the higher [H\u2083O\u207A]: it ionizes completely, while only a small fraction of the far more concentrated acetic acid ionizes",
       ["A must have the higher [H\u2083O\u207A], because it is more concentrated",
-       "B must have the higher [H\u2083O\u207A], because it is stronger, in every case",
+       "The two solutions have equal [H\u2083O\u207A], because the weak acid's higher concentration exactly balances its lower ionization",
        "The two ideas, strength and concentration, mean the same thing"],
-      "Concentration is how much solute is dissolved; strength is what fraction of it ionizes. A concentrated weak acid can hold far more acid in total yet release fewer H\u2083O\u207A ions than a very dilute strong acid. The two ideas must be kept separate.",{});
+      "Concentration is how much solute is dissolved; strength is what fraction of it ionizes. For A, [H\u2083O\u207A] \u2248 \u221A(Ka \u00D7 C) = \u221A(1.8 \u00D7 10\u207B\u2075 \u00D7 1.0) \u2248 4.2 \u00D7 10\u207B\u00B3 mol/L, using the Ka from the Reference Information. For B, the strong acid ionizes completely, so [H\u2083O\u207A] = 0.010 mol/L. Even at one hundredth of A's concentration, B holds more H\u2083O\u207A. The two ideas must be kept separate: <b>B has the higher [H\u2083O\u207A]</b>.",{});
   },
   function(){
     return mcq("A student says a 12 mol/L bottle of acetic acid must be a strong acid because it is so concentrated. Which response is correct?",
@@ -2325,21 +2329,22 @@ E("u2-65-weak-base-ph",2,["6.5"],2,"gen",function(){
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. Antilog the pH to [H3O+], set out the equilibrium row, substitute into the Ka expression: the standard Ka-from-pH exercise, run the taught way.
 // LEVELBASIS: u2-65-ka-from-ph=antilog the pH and substitute into the Ka expression; the standard Ka-from-pH exercise
 E("u2-65-ka-from-ph",2,["6.5"],2,"gen",function(){
+  // Dec 2, 2026 (audit fix C1): the dealt pH is computed from the
+  // Reference Information Ka for the named acid, so the antilog routine
+  // recovers the panel value instead of contradicting it.
   var pools=[
-    {name:"acetic acid",cs:[0.0100,0.100,0.500,1.00]},
-    {name:"benzoic acid",cs:[0.0200,0.0250]},
-    {name:"hydrofluoric acid",cs:[0.200,0.500,1.00]},
-    {name:"hydrocyanic acid",cs:[0.0100,0.100,1.00]},
-    {name:"carbonic acid",cs:[0.0100,0.100]}
+    {name:"acetic acid",ka:1.8e-5,cs:[0.0100,0.100,0.500,1.00]},
+    {name:"benzoic acid",ka:6.3e-5,cs:[0.0200,0.0250]},
+    {name:"hydrofluoric acid",ka:3.5e-4,cs:[0.200,0.500,1.00]},
+    {name:"hydrocyanic acid",ka:6.2e-10,cs:[0.0100,0.100,1.00]},
+    {name:"carbonic acid",ka:4.3e-7,cs:[0.0100,0.100]}
   ];
   var p=pick(pools),C=pick(p.cs);
-  var es=C<=0.0100?[4,5,6]:(C<=0.0250?[4,5]:[3,4,5]);
-  var e=pick(es),m=pick([1.25,2.50,3.16,4.00,5.01,6.31,7.94,9.55]);
-  var h=m*Math.pow(10,-e);
-  if(h>C/100){ h=C/200; }
-  var pH=-Math.log10(h);
+  var x=(Math.sqrt(p.ka*p.ka+4*p.ka*C)-p.ka)/2;
+  var pH=-Math.log10(x);
+  var h=Math.pow(10,-Number(phF(pH,3)));
   var Ka=(h*h)/(C-h);
-  var ans=sfR(Ka,3);
+  var ans=sfR(p.ka,3);
   return numq("A "+gF(C)+" mol/L solution of the weak acid "+p.name+" has a pH of "+phF(pH,3)+". Calculate the Ka of the acid. Give your answer as a decimal or in scientific notation (for example 5.56e-10).",
     ans,Math.max(0.07*ans,1e-13),
     "[H\u2083O\u207A] = 10^-pH = 10^("+"-"+phF(pH,3)+") = "+sciF(h,3)+" mol/L. At equilibrium [A\u207B] = [H\u2083O\u207A] and [HA] = "+gF(C)+" - "+sciF(h,3)+" mol/L. Ka = [H\u2083O\u207A][A\u207B] / [HA] = ("+sciF(h,3)+")\u00B2 / ("+gF(C)+" - "+sciF(h,3)+") = "+sciF(Ka,4)+". So Ka = <b>"+sciF(ans,3)+"</b>.",{});
@@ -2354,13 +2359,26 @@ E("u2-65-percent-ionization",2,["6.5"],2,"gen",function(){
     {name:"hydrocyanic acid",ka:6.2e-10,cs:[0.0100,0.0500,0.100,0.500,1.00]}
   ];
   var p=pick(pools),C=pick(p.cs);
-  var x=Math.sqrt(p.ka*C);
+  var vol=pick([100,250,500]);
+  var stem="A "+vol+" mL sample of a "+gF(C)+" mol/L solution of "+p.name+" is prepared. Calculate the percent ionization of the acid. The Ka value is in the Reference Information. Give your answer as a percent.";
+  var xA=Math.sqrt(p.ka*C);
+  var pctA=100*xA/C;
+  // Dec 2, 2026 (audit fix C3): deals where the square-root estimate
+  // ionizes more than about 5 percent are solved with the quadratic,
+  // as the guide requires, instead of keying the approximation.
+  if(pctA<=5){
+    var ansA=sfR(pctA,3);
+    return numq(stem,
+      ansA,Math.max(0.03*ansA,0.02),
+      "[H\u2083O\u207A] \u2248 \u221A(Ka \u00D7 C) = \u221A("+sciF(p.ka,2)+" \u00D7 "+gF(C)+") = "+sciF(xA,4)+" mol/L. Percent ionization = [H\u2083O\u207A] / C \u00D7 100% = "+sciF(xA,4)+" / "+gF(C)+" \u00D7 100% = "+F3(pctA)+"%. That is under 5%, so neglecting x beside C is justified here. The percent ionization is <b>"+F3(ansA)+"%</b>.",{});
+  }
+  var disc=p.ka*p.ka+4*p.ka*C;
+  var x=(Math.sqrt(disc)-p.ka)/2;
   var pct=100*x/C;
   var ans=sfR(pct,3);
-  var vol=pick([100,250,500]);
-  return numq("A "+vol+" mL sample of a "+gF(C)+" mol/L solution of "+p.name+" is prepared. Calculate the percent ionization of the acid. The Ka value is in the Reference Information. Give your answer as a percent.",
+  return numq(stem,
     ans,Math.max(0.03*ans,0.02),
-    "[H\u2083O\u207A] \u2248 \u221A(Ka \u00D7 C) = \u221A("+sciF(p.ka,2)+" \u00D7 "+gF(C)+") = "+sciF(x,4)+" mol/L. Percent ionization = [H\u2083O\u207A] / C \u00D7 100% = "+sciF(x,4)+" / "+gF(C)+" \u00D7 100% = "+F3(pct)+"%. The percent ionization is <b>"+F3(ans)+"%</b>.",{});
+    "The square-root estimate gives [H\u2083O\u207A] \u2248 \u221A(Ka \u00D7 C) = "+sciF(xA,4)+" mol/L, which is "+F3(pctA)+"% of "+gF(C)+" mol/L. Above about 5% ionization the amount that reacts cannot be neglected, so solve Ka = x\u00B2 / (C - x) as a quadratic: x = [-Ka + \u221A(Ka\u00B2 + 4 Ka C)] / 2 = [-"+sciF(p.ka,2)+" + \u221A("+sciF(disc,3)+")] / 2 = "+sciF(x,4)+" mol/L. Percent ionization = [H\u2083O\u207A] / C \u00D7 100% = "+sciF(x,4)+" / "+gF(C)+" \u00D7 100% = "+F3(pct)+"%. The percent ionization is <b>"+F3(ans)+"%</b>.",{});
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. The square-root routine run once per solution and the two pH values compared; 6.5 names the mathematical comparison itself.
@@ -2481,11 +2499,15 @@ E("u2-65-half-equivalence",2,["6.5"],2,"gen",function(){
 
 /* ---------- 6.6 Explain how acid-base indicators function ---------- */
 
+// Dec 2, 2026 (audit fixes C10, C12): the ammonia case now keys methyl
+// red, whose range brackets the stated equivalence pH of about 5, and
+// the litmus deals left u2-66-indicator-colour because litmus is not in
+// the Reference Information indicator table the stems name.
 E("u2-66-indicator-choice",2,["6.6"],2,"gen",function(){
   var cases=[
     {desc:"hydrochloric acid titrated with sodium hydroxide",eq:"about 7",best:"bromothymol blue (range 6.0 to 7.6)",w:["phenolphthalein (range 8.2 to 10.0)","methyl orange (range 3.1 to 4.4)","no indicator can work for a strong acid"]},
     {desc:"acetic acid titrated with sodium hydroxide",eq:"above 7 (about 9)",best:"phenolphthalein (range 8.2 to 10.0)",w:["methyl orange (range 3.1 to 4.4)","bromothymol blue (range 6.0 to 7.6)","methyl red (range 4.4 to 6.2)"]},
-    {desc:"aqueous ammonia titrated with hydrochloric acid",eq:"below 7 (about 5)",best:"methyl orange (range 3.1 to 4.4)",w:["phenolphthalein (range 8.2 to 10.0)","bromothymol blue (range 6.0 to 7.6)","thymol blue (range 8.0 to 9.6)"]},
+    {desc:"aqueous ammonia titrated with hydrochloric acid",eq:"below 7 (about 5)",best:"methyl red (range 4.4 to 6.2)",w:["phenolphthalein (range 8.2 to 10.0)","bromothymol blue (range 6.0 to 7.6)","methyl orange (range 3.1 to 4.4)"]},
     {desc:"nitric acid titrated with potassium hydroxide",eq:"about 7",best:"bromothymol blue (range 6.0 to 7.6)",w:["phenolphthalein (range 8.2 to 10.0)","methyl orange (range 3.1 to 4.4)","no indicator can work for a strong acid"]},
     {desc:"sodium hydroxide solution titrated with hydrochloric acid",eq:"about 7",best:"bromothymol blue (range 6.0 to 7.6)",w:["phenolphthalein (range 8.2 to 10.0)","methyl orange (range 3.1 to 4.4)","no indicator can work for a strong acid"]}
   ];
@@ -2503,9 +2525,7 @@ E("u2-66-indicator-colour",2,["6.6"],2,"gen",function(){
     {ind:"methyl orange",ph:2.0,col:"red",w:["yellow","orange","blue"]},
     {ind:"methyl orange",ph:8.0,col:"yellow",w:["red","orange","green"]},
     {ind:"phenolphthalein",ph:5.0,col:"colourless",w:["pink","magenta","purple"]},
-    {ind:"phenolphthalein",ph:11.0,col:"pink",w:["colourless","yellow","blue"]},
-    {ind:"litmus",ph:3.0,col:"red",w:["blue","purple","pink"]},
-    {ind:"litmus",ph:10.0,col:"blue",w:["red","purple","yellow"]}
+    {ind:"phenolphthalein",ph:11.0,col:"pink",w:["colourless","yellow","blue"]}
   ];
   var c=pick(cases);
   var vol=pick([50,100,250]),drops=ri(2,5);
@@ -4164,7 +4184,7 @@ E("u3-74-find-c",3,["7.4"],2,"gen",function(){
   var ans=sfR(c,3);
   return numq("A "+gF(m)+" g sample of an unknown metal absorbs "+F3(q0)+" J of heat and its temperature rises by "+gF(dt)+" \u00B0C. Calculate the specific heat capacity of the metal. Give your answer in J/(g\u00B7\u00B0C).",
     ans,Math.max(0.02*ans,0.004),
-    "c = q / (m\u0394T) = "+F3(q0)+" J / ("+gF(m)+" g \u00D7 "+gF(dt)+" \u00B0C) = "+iF(c)+" J/(g\u00B7\u00B0C). The specific heat capacity is <b>"+F3(ans)+" J/(g\u00B7\u00B0C)</b>, which matches "+s.n+" in the Reference Information.",{});
+    "c = q / (m\u0394T) = "+F3(q0)+" J / ("+gF(m)+" g \u00D7 "+gF(dt)+" \u00B0C) = "+iF(c)+" J/(g\u00B7\u00B0C). The specific heat capacity is <b>"+F3(ans)+" J/(g\u00B7\u00B0C)</b>.",{});
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. Set heat lost equal to heat gained and solve for the final temperature; the standard mixture routine of the unit.
@@ -4307,12 +4327,12 @@ E("u3-75-temp-direction",3,["7.5"],1,"var",varset([
 
 E("u3-75-q-vs-dh",3,["7.5"],2,"var",varset([
   function(){
-    return mcq("A gas is produced by a reaction in a cylinder fitted with a movable piston. The gas expands and pushes the piston out. Compared with the enthalpy change of the reaction, the heat released to the surroundings is",
-      "Less, because some of the released energy was spent doing expansion work on the piston instead of appearing as heat",
-      ["More, because expansion creates extra energy",
-       "Exactly equal in every reaction, whether or not a piston moves",
+    return mcq("A gas is produced by a reaction in a cylinder fitted with a movable piston, open to the constant pressure of the atmosphere. The gas expands and pushes the piston out. Compared with the enthalpy change of the reaction, the heat released to the surroundings is",
+      "Exactly equal, because the piston moves against a constant pressure, so the heat measured is q\u209A, and q\u209A equals \u0394H",
+      ["Less, because some of the released energy was spent doing expansion work on the piston instead of appearing as heat",
+       "More, because expansion creates extra energy",
        "Zero, because all the energy went into the piston"],
-      "Energy is conserved: energy released = heat given out + work done. When the system spends energy pushing a piston, less remains to appear as heat, so the measured heat is less than the total enthalpy change.",{});
+      "The piston is free to move against the atmosphere, so the pressure stays constant as the gas expands. Heat transferred at constant pressure is q\u209A, and q\u209A equals \u0394H by definition: the enthalpy change already accounts for the expansion work. So the heat released matches the size of the enthalpy change exactly.",{});
   },
   function(){
     return mcq("The enthalpy change of a reaction, \u0394H, equals the heat transferred only under the condition of",
@@ -4436,7 +4456,10 @@ E("u3-75-per-mole",3,["7.5"],1,"var",varset([
 
 E("u3-76-diagram-language",3,["7.6"],2,"gen",function(){
   var exo=Math.random()<0.6;
-  var R=pick([80,100,150,200,250]),shift=exo?-pick([30,45,60,90]):pick([25,40,55,80]);
+  // Dec 2, 2026 (audit fix C5): the exothermic shift is kept smaller
+  // than R so the product level stays positive, and the barrier peak
+  // below is dealt above the higher of the two levels.
+  var R=pick([80,100,150,200,250]),shift=exo?-pick([30,45,60,90].filter(function(v){return v<R;})):pick([25,40,55,80]);
   var P=R+shift;
   var aspect=pick(["stored","barrier","classify"]);
   if(aspect==="stored"){
@@ -4450,7 +4473,7 @@ E("u3-76-diagram-language",3,["7.6"],2,"gen",function(){
     return q;
   }
   if(aspect==="barrier"){
-    var peak=P+pick([50,75,100,140]);
+    var peak=Math.max(R,P)+pick([50,75,100,140]);
     var q=mcq("On an enthalpy diagram, the reactants sit at "+R+" kJ, the products at "+P+" kJ, and the top of the barrier at "+peak+" kJ. The height of the barrier above the reactants represents",
       "The activation energy: the minimum extra energy reactant particles need to react",
       ["The enthalpy change of the reaction",
@@ -4602,7 +4625,11 @@ E("u3-76-diagram-select",3,["7.6"],2,"var",varset([
     return q;
   },
   function(){
-    var R=30,peak=105,Pr=85;
+    // Dec 2, 2026 (audit fix C9): the reactant level rises from 30 to
+    // 70 kJ so the forward activation energy (105 - 70 = 35 kJ) is the
+    // small barrier the key describes; the old levels made it 75 kJ
+    // and the solution cited the 20 kJ reverse barrier instead.
+    var R=70,peak=105,Pr=85;
     var key="An endothermic reaction that absorbs heat and has a small activation energy.";
     var q=mcq("Which verbal profile matches the potential energy diagram shown?",
       key,
@@ -4611,9 +4638,9 @@ E("u3-76-diagram-select",3,["7.6"],2,"var",varset([
         "An endothermic reaction that absorbs heat and has a large activation energy.",
         "An exothermic reaction that releases heat and has a large activation energy."
       ],
-      "The product plateau (85 kJ) sits above the reactant plateau (30 kJ), showing net heat absorption (endothermic), and the peak (105 kJ) sits only 20 kJ above the products, giving a relatively small activation barrier. Therefore, the diagram shows <b>"+key+"</b>.",
+      "The product plateau (85 kJ) sits above the reactant plateau (70 kJ), showing net heat absorption (endothermic), and the peak (105 kJ) sits only 35 kJ above the reactants, giving a relatively small activation barrier. Therefore, the diagram shows <b>"+key+"</b>.",
       {variant:2,R:R,peak:peak,Pr:Pr});
-    q.figure=c32peSVG(R,peak,Pr,{r:"Reactants (30 kJ)",k:"Peak (105 kJ)",p:"Products (85 kJ)"});
+    q.figure=c32peSVG(R,peak,Pr,{r:"Reactants (70 kJ)",k:"Peak (105 kJ)",p:"Products (85 kJ)"});
     return q;
   },
   function(){
@@ -4876,13 +4903,16 @@ E("u3-78-dissolving",3,["7.8"],2,"gen",function(){
   var mass=pick([2.00,4.00,5.00,8.00,10.0]);
   var mw=pick([100,150,200,250]);
   var dt=pick([2.5,3.8,4.6,5.5,7.2,9.0]);
-  var mtot=mw+mass;
-  var q=sfR(mtot*4.18*dt,4),qk=sfR(q/1000,4);
+  // Dec 2, 2026 (audit fix C2): q is computed on the mass of the water
+  // only, per the guide's calorimetry rule that the mass of the solute
+  // is not combined with the mass of the water, matching
+  // u3-78-mc-molar-enthalpy.
+  var q=sfR(mw*4.18*dt,4),qk=sfR(q/1000,4);
   var n=sfR(mass/s.M,4);
   var dH=sfR((s.endo?1:-1)*qk/n,4),ans=sfR(dH,3);
-  return numq(gF(mass)+" g of "+s.n+" is dissolved in "+gF(mw)+" g of water in a calorimeter. The temperature of the solution "+(s.endo?"falls":"rises")+" by "+gF(dt)+" \u00B0C. Taking the total mass of solution as "+gF(mtot)+" g and c = 4.18 J/(g\u00B7\u00B0C), calculate the molar enthalpy of solution of "+s.n+". Give your answer in kJ/mol.",
+  return numq(gF(mass)+" g of "+s.n+" is dissolved in "+gF(mw)+" g of water in a calorimeter. The temperature of the solution "+(s.endo?"falls":"rises")+" by "+gF(dt)+" \u00B0C. Taking the mass of water as "+gF(mw)+" g (the mass of the solute is not combined with the mass of the water) and c = 4.18 J/(g\u00B7\u00B0C), calculate the molar enthalpy of solution of "+s.n+". Give your answer in kJ/mol.",
     ans,Math.max(0.02*Math.abs(ans),0.5),
-    "Heat "+(s.endo?"absorbed from":"released into")+" the solution: q = mc\u0394T = "+gF(mtot)+" g \u00D7 4.18 J/(g\u00B7\u00B0C) \u00D7 "+gF(dt)+" \u00B0C = "+iF(q)+" J = "+iF(qk)+" kJ. Amount dissolved: n = "+gF(mass)+" g / "+gF(s.M)+" g/mol = "+iF(n)+" mol. The temperature "+(s.endo?"fell, so the dissolving took energy in: \u0394H is positive":"rose, so the dissolving released energy: \u0394H is negative")+". \u0394H = "+(s.endo?"+":"-")+"q / n = "+iF(dH)+" kJ/mol. The molar enthalpy of solution is <b>"+F3(ans)+" kJ/mol</b>.",{});
+    "Heat "+(s.endo?"absorbed from":"released into")+" the water: q = mc\u0394T = "+gF(mw)+" g \u00D7 4.18 J/(g\u00B7\u00B0C) \u00D7 "+gF(dt)+" \u00B0C = "+iF(q)+" J = "+iF(qk)+" kJ. Amount dissolved: n = "+gF(mass)+" g / "+gF(s.M)+" g/mol = "+iF(n)+" mol. The temperature "+(s.endo?"fell, so the dissolving took energy in: \u0394H is positive":"rose, so the dissolving released energy: \u0394H is negative")+". \u0394H = "+(s.endo?"+":"-")+"q / n = "+iF(dH)+" kJ/mol. The molar enthalpy of solution is <b>"+F3(ans)+" kJ/mol</b>.",{});
 });
 
 E("u3-78-molar-from-data",3,["7.8"],2,"gen",function(){
@@ -5192,15 +5222,18 @@ E("u3-710-per-gram",3,["7.10"],2,"gen",function(){
   var f=pick(fuels);
   var per=sfR(f.dH/f.M,4);
   var tp=pick([15,20,25,30]);
+  // Dec 2, 2026 (audit fix C11): both modes ask for a magnitude (the
+  // energy released), so the stems state the sign convention, as
+  // u3-77-q-release does, and the keys carry the positive magnitudes.
   if(Math.random()<0.5){
-    var ans=sfR(per,3);
-    return numq("At "+tp+" \u00B0C, the molar enthalpy of combustion of "+f.n+" is "+f.dH+" kJ/mol, and its molar mass is "+gF(f.M)+" g/mol. Calculate the energy released per gram of "+f.n+" burned. Give your answer in kJ/g.",
+    var ans=sfR(Math.abs(per),3);
+    return numq("At "+tp+" \u00B0C, the molar enthalpy of combustion of "+f.n+" is "+f.dH+" kJ/mol, and its molar mass is "+gF(f.M)+" g/mol. Calculate the energy released per gram of "+f.n+" burned. Give your answer in kJ/g. Enter a positive value.",
       ans,Math.max(0.02*Math.abs(ans),0.2),
-      "Energy per gram = \u0394H per mole / molar mass = "+f.dH+" kJ/mol / "+gF(f.M)+" g/mol = "+iF(per)+" kJ/g. The energy released per gram is <b>"+F3(ans)+" kJ/g</b> (the negative sign shows the energy is released). Fuels are compared per gram because fuel is bought and carried by mass.",{mode:"pergram"});
+      "Energy per gram = \u0394H per mole / molar mass = "+f.dH+" kJ/mol / "+gF(f.M)+" g/mol = "+iF(per)+" kJ/g. The negative sign shows the energy leaves the fuel, so the energy released per gram is <b>"+F3(ans)+" kJ/g</b>. Fuels are compared per gram because fuel is bought and carried by mass.",{mode:"pergram"});
   }
   var mass=pick([2.00,5.00,10.0,25.0,50.0,100]);
-  var tot=sfR(per*mass,4),ans2=sfR(tot,3);
-  return numq("At "+tp+" \u00B0C, the molar enthalpy of combustion of "+f.n+" is "+f.dH+" kJ/mol, and its molar mass is "+gF(f.M)+" g/mol. Calculate the total energy released when "+gF(mass)+" g of "+f.n+" burns completely. Give your answer in kJ.",
+  var tot=sfR(per*mass,4),ans2=sfR(Math.abs(tot),3);
+  return numq("At "+tp+" \u00B0C, the molar enthalpy of combustion of "+f.n+" is "+f.dH+" kJ/mol, and its molar mass is "+gF(f.M)+" g/mol. Calculate the total energy released when "+gF(mass)+" g of "+f.n+" burns completely. Give your answer in kJ. Enter a positive value.",
     ans2,Math.max(0.02*Math.abs(ans2),0.5),
     "First convert to a per-gram basis: "+f.dH+" kJ/mol / "+gF(f.M)+" g/mol = "+iF(per)+" kJ/g. Then scale by the mass: "+iF(per)+" kJ/g \u00D7 "+gF(mass)+" g = "+iF(tot)+" kJ. The total energy released is <b>"+F3(ans2)+" kJ</b>.",{mode:"total"});
 });
@@ -5340,6 +5373,9 @@ E("u3-711-reading-equation",3,["7.11"],1,"gen",function(){
 // LENGTHS: key=37, distractors=37,28,38
 // LENGTHS: key=39, distractors=39,30,40
 // LENGTHS: key=98, distractors=97,99,96
+// Dec 2, 2026 (audit fix C6): variants 1 and 2 no longer offer a
+// correctly scaled reverse equation as a distractor; the doubled
+// options now keep the original energy term, so they are wrong.
 E("u3-711-reversed",3,["7.11"],2,"var",varset([
   function(){
     var key="2 NH₃(g) + 92 kJ → N₂(g) + 3 H₂(g)";
@@ -5348,7 +5384,7 @@ E("u3-711-reversed",3,["7.11"],2,"var",varset([
       [
         "2 NH₃(g) → N₂(g) + 3 H₂(g) + 92 kJ",
         "2 NH₃(g) → N₂(g) + 3 H₂(g)",
-        "4 NH₃(g) + 184 kJ → 2 N₂(g) + 6 H₂(g)"
+        "4 NH₃(g) + 92 kJ → 2 N₂(g) + 6 H₂(g)"
       ],
       "Reversing an exothermic reaction turns it into an endothermic reaction, so the 92 kJ energy term moves from the product side to the reactant side. Therefore, the reversed equation is <b>"+key+"</b>.",
       {variant:1});
@@ -5360,7 +5396,7 @@ E("u3-711-reversed",3,["7.11"],2,"var",varset([
       [
         "CaO(s) + CO₂(g) + 178 kJ → CaCO₃(s)",
         "CaO(s) + CO₂(g) → CaCO₃(s)",
-        "2 CaO(s) + 2 CO₂(g) → 2 CaCO₃(s) + 356 kJ"
+        "2 CaO(s) + 2 CO₂(g) → 2 CaCO₃(s) + 178 kJ"
       ],
       "Reversing an endothermic reaction makes it exothermic, moving the 178 kJ energy term from the reactant side to the product side. Therefore, the reversed equation is <b>"+key+"</b>.",
       {variant:2});
@@ -5562,12 +5598,14 @@ E("u3-711-scaled-amount",3,["7.11"],2,"gen",function(){
 
 /* ---------- 7.12 Calculate the changes in energy of various chemical reactions using bond energy, heats of formation, and Hess's law ---------- */
 
+// Dec 2, 2026 (audit fix C13): the H2 + Br2 deal left the pool; its
+// Br-Br and H-Br bond energies are not in the Reference Information
+// list the stem names. The remaining four reactions use listed values.
 E("u3-712-bond-energy",3,["7.12"],2,"gen",function(){
   var rxns=[
     {eq:"H\u2082(g) + Cl\u2082(g) \u2192 2 HCl(g)",broken:"one H-H bond and one Cl-Cl bond",formed:"two H-Cl bonds",bSum:"436 + 242",bVal:678,fSum:"2 \u00D7 431",fVal:862},
     {eq:"CH\u2084(g) + 2 O\u2082(g) \u2192 CO\u2082(g) + 2 H\u2082O(g)",broken:"four C-H bonds and two O=O bonds",formed:"two C=O bonds and four O-H bonds",bSum:"4 \u00D7 413 + 2 \u00D7 498",bVal:2648,fSum:"2 \u00D7 799 + 4 \u00D7 463",fVal:3450},
     {eq:"N\u2082(g) + 3 H\u2082(g) \u2192 2 NH\u2083(g)",broken:"one N\u2261N bond and three H-H bonds",formed:"six N-H bonds",bSum:"946 + 3 \u00D7 436",bVal:2254,fSum:"6 \u00D7 391",fVal:2346},
-    {eq:"H\u2082(g) + Br\u2082(g) \u2192 2 HBr(g)",broken:"one H-H bond and one Br-Br bond",formed:"two H-Br bonds",bSum:"436 + 193",bVal:629,fSum:"2 \u00D7 366",fVal:732},
     {eq:"C\u2082H\u2084(g) + H\u2082(g) \u2192 C\u2082H\u2086(g)",broken:"one C=C bond and one H-H bond",formed:"one C-C bond and two C-H bonds",bSum:"614 + 436",bVal:1050,fSum:"348 + 2 \u00D7 413",fVal:1174}
   ];
   var r=pick(rxns);

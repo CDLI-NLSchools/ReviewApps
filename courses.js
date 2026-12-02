@@ -24,19 +24,21 @@ window.COURSES = {
     4: "Introduction to Quantum Physics"
   },
 
-  /* Knowledge indicators only (27), wording from the Physics 3204 Units
-     and Indicators spreadsheet, as harvested Nov 11, 2026. */
+  /* Knowledge (27) and STSE (14) indicators. Wording from the Physics 3204
+     Units and Indicators spreadsheet, as harvested Nov 11, 2026; STSE codes
+     added Nov 22, 2026; display names aligned to the curriculum guide
+     Dec 2, 2026. */
   indicators: {
     "PH12.5.1": "Use vectors to represent displacement, velocity, acceleration and force",
-    "PH12.5.2": "Identify the frame of reference",
-    "PH12.5.3": "Analyse quantitatively two-dimensional motion in a horizontal plane and in a vertical plane",
+    "PH12.5.2": "Identify the frame of reference for a given motion",
+    "PH12.5.3": "Analyze quantitatively two-dimensional motion in a horizontal plane and a vertical plane",
     "PH12.5.4": "Analyse quantitatively the horizontal and vertical motion of a projectile",
     "PH12.5.5": "Apply quantitatively the laws of conservation of momentum to two-dimensional collisions and explosions",
     "PH12.6.1": "Describe uniform circular motion, using algebraic and vector analysis",
     "PH12.6.2": "Explain quantitatively circular motion using Newton's laws",
     "PH12.6.3": "Analyse quantitatively two-dimensional motion in a parallel and perpendicular plane",
     "PH12.6.4": "Analyse quantitatively two-dimensional systems involving mass, static equilibrium and torques",
-    "PH12.7.1": "Describe a gravitational field as a region of space that affects mass",
+    "PH12.7.1": "Describe gravitational field as regions of space that affect mass",
     "PH12.7.2": "Apply Newton's universal law of gravitation quantitatively",
     "PH12.7.3": "Describe electric fields as regions of space that affect charge",
     "PH12.7.4": "Apply Coulomb's law quantitatively",
@@ -48,9 +50,9 @@ window.COURSES = {
     "PH12.7.10": "Compare and contrast the way a motor and a generator function, using the principles of electromagnetism",
     "PH12.8.1": "Describe how the quantum energy concept explains blackbody radiation and the photoelectric effect",
     "PH12.8.2": "Explain qualitatively and quantitatively the photoelectric effect",
-    "PH12.8.3": "Explain the Compton effect using the laws of mechanics, the conservation of momentum and the conservation of energy",
+    "PH12.8.3": "Explain the Compton effect using the laws of mechanics, the conservation of momentum, and the nature of light",
     "PH12.8.4": "Explain qualitatively the Bohr atomic model as a synthesis of classical and quantum concepts",
-    "PH12.8.5": "Explain the relationship between the energy levels in Bohr's model, the energy difference between the levels and the energy of the photons emitted and absorbed",
+    "PH12.8.5": "Explain the relationship between the energy levels in Bohr's model, the energy difference between the levels, and the energy of the emitted photons",
     "PH12.8.6": "Use the quantum mechanical model to explain natural luminous phenomena",
     "PH12.8.7": "Summarize the evidence for the wave and particle models of light",
     "PH12.8.8": "Explain the de Broglie hypothesis",
@@ -2006,9 +2008,11 @@ window.COURSES = {
     "5": "Chemistry 2202 Review (prior learning)"
   },
 
-  /* The 36 content indicators plus the four Chemistry 2202 bridging
-     codes (B.1 to B.4), wording carried verbatim from the standalone
-     app's curriculum map. The Integrated Skills indicators are out of
+  /* The 36 content indicators, the 20 STSE indicators (families 9 to
+     12, registered November 22, 2026 for rich-task use, with no bank
+     entries), plus the four Chemistry 2202 bridging codes (B.1 to
+     B.4), wording carried verbatim from the standalone app's
+     curriculum map. The Integrated Skills indicators are out of
      scope, the same ruling the standalone ships with. */
   indicators: {
     "5.1": "Describe collision theory and its connection to factors involved in altering reaction rates",
@@ -2057,7 +2061,7 @@ window.COURSES = {
     "9.4": "Explain the roles of evidence, theories, and paradigms in the development of scientific knowledge",
     "10.1": "Explain how scientific knowledge evolves as new evidence comes to light and as laws and theories are tested and subsequently restricted, revised, or replaced",
     "10.2": "Explain the roles of evidence, theories, and paradigms in the development of scientific knowledge",
-    "10.3": "Construct arguments to support a decision, or judgment, using examples and evidence and recognizing variousperspectives",
+    "10.3": "Analyze from a variety of perspectives the risks and benefits to society and the environment of applying scientific knowledge or introducing a particular technology",
     "10.4": "Analyze society's influence on scientific and technological endeavours using examples from acid-base chemistry",
     "10.5": "Describe science and technology-based careers related to acid-base chemistry",
     "10.6": "Explain the importance of communicating the results of a scientific or technological endeavour, using appropriate language and conventions",

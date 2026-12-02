@@ -317,12 +317,12 @@ E("u2-62-dissociation-eq",2,["6.2"],2,"gen",function(){
 
 E("u2-62-strength-vs-conc",2,["6.2"],2,"var",varset([
   function(){
-    return mcq("Solution A is 6.0 mol/L acetic acid (a weak acid). Solution B is 0.0010 mol/L hydrochloric acid (a strong acid). Which statement is correct?",
-      "A is the more concentrated solution, but B may still have the higher [H\u2083O\u207A], because strength and concentration are different ideas",
+    return mcq("Solution A is 1.0 mol/L acetic acid (a weak acid). Solution B is 0.010 mol/L hydrochloric acid (a strong acid). Which statement is correct?",
+      "B has the higher [H\u2083O\u207A]: it ionizes completely, while only a small fraction of the far more concentrated acetic acid ionizes",
       ["A must have the higher [H\u2083O\u207A], because it is more concentrated",
-       "B must have the higher [H\u2083O\u207A], because it is stronger, in every case",
+       "The two solutions have equal [H\u2083O\u207A], because the weak acid's higher concentration exactly balances its lower ionization",
        "The two ideas, strength and concentration, mean the same thing"],
-      "Concentration is how much solute is dissolved; strength is what fraction of it ionizes. A concentrated weak acid can hold far more acid in total yet release fewer H\u2083O\u207A ions than a very dilute strong acid. The two ideas must be kept separate.",{});
+      "Concentration is how much solute is dissolved; strength is what fraction of it ionizes. For A, [H\u2083O\u207A] \u2248 \u221A(Ka \u00D7 C) = \u221A(1.8 \u00D7 10\u207B\u2075 \u00D7 1.0) \u2248 4.2 \u00D7 10\u207B\u00B3 mol/L, using the Ka from the Reference Information. For B, the strong acid ionizes completely, so [H\u2083O\u207A] = 0.010 mol/L. Even at one hundredth of A's concentration, B holds more H\u2083O\u207A. The two ideas must be kept separate: <b>B has the higher [H\u2083O\u207A]</b>.",{});
   },
   function(){
     return mcq("A student says a 12 mol/L bottle of acetic acid must be a strong acid because it is so concentrated. Which response is correct?",
@@ -1029,21 +1029,22 @@ E("u2-65-weak-base-ph",2,["6.5"],2,"gen",function(){
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. Antilog the pH to [H3O+], set out the equilibrium row, substitute into the Ka expression: the standard Ka-from-pH exercise, run the taught way.
 // LEVELBASIS: u2-65-ka-from-ph=antilog the pH and substitute into the Ka expression; the standard Ka-from-pH exercise
 E("u2-65-ka-from-ph",2,["6.5"],2,"gen",function(){
+  // Dec 2, 2026 (audit fix C1): the dealt pH is computed from the
+  // Reference Information Ka for the named acid, so the antilog routine
+  // recovers the panel value instead of contradicting it.
   var pools=[
-    {name:"acetic acid",cs:[0.0100,0.100,0.500,1.00]},
-    {name:"benzoic acid",cs:[0.0200,0.0250]},
-    {name:"hydrofluoric acid",cs:[0.200,0.500,1.00]},
-    {name:"hydrocyanic acid",cs:[0.0100,0.100,1.00]},
-    {name:"carbonic acid",cs:[0.0100,0.100]}
+    {name:"acetic acid",ka:1.8e-5,cs:[0.0100,0.100,0.500,1.00]},
+    {name:"benzoic acid",ka:6.3e-5,cs:[0.0200,0.0250]},
+    {name:"hydrofluoric acid",ka:3.5e-4,cs:[0.200,0.500,1.00]},
+    {name:"hydrocyanic acid",ka:6.2e-10,cs:[0.0100,0.100,1.00]},
+    {name:"carbonic acid",ka:4.3e-7,cs:[0.0100,0.100]}
   ];
   var p=pick(pools),C=pick(p.cs);
-  var es=C<=0.0100?[4,5,6]:(C<=0.0250?[4,5]:[3,4,5]);
-  var e=pick(es),m=pick([1.25,2.50,3.16,4.00,5.01,6.31,7.94,9.55]);
-  var h=m*Math.pow(10,-e);
-  if(h>C/100){ h=C/200; }
-  var pH=-Math.log10(h);
+  var x=(Math.sqrt(p.ka*p.ka+4*p.ka*C)-p.ka)/2;
+  var pH=-Math.log10(x);
+  var h=Math.pow(10,-Number(phF(pH,3)));
   var Ka=(h*h)/(C-h);
-  var ans=sfR(Ka,3);
+  var ans=sfR(p.ka,3);
   return numq("A "+gF(C)+" mol/L solution of the weak acid "+p.name+" has a pH of "+phF(pH,3)+". Calculate the Ka of the acid. Give your answer as a decimal or in scientific notation (for example 5.56e-10).",
     ans,Math.max(0.07*ans,1e-13),
     "[H\u2083O\u207A] = 10^-pH = 10^("+"-"+phF(pH,3)+") = "+sciF(h,3)+" mol/L. At equilibrium [A\u207B] = [H\u2083O\u207A] and [HA] = "+gF(C)+" - "+sciF(h,3)+" mol/L. Ka = [H\u2083O\u207A][A\u207B] / [HA] = ("+sciF(h,3)+")\u00B2 / ("+gF(C)+" - "+sciF(h,3)+") = "+sciF(Ka,4)+". So Ka = <b>"+sciF(ans,3)+"</b>.",{});
@@ -1058,13 +1059,26 @@ E("u2-65-percent-ionization",2,["6.5"],2,"gen",function(){
     {name:"hydrocyanic acid",ka:6.2e-10,cs:[0.0100,0.0500,0.100,0.500,1.00]}
   ];
   var p=pick(pools),C=pick(p.cs);
-  var x=Math.sqrt(p.ka*C);
+  var vol=pick([100,250,500]);
+  var stem="A "+vol+" mL sample of a "+gF(C)+" mol/L solution of "+p.name+" is prepared. Calculate the percent ionization of the acid. The Ka value is in the Reference Information. Give your answer as a percent.";
+  var xA=Math.sqrt(p.ka*C);
+  var pctA=100*xA/C;
+  // Dec 2, 2026 (audit fix C3): deals where the square-root estimate
+  // ionizes more than about 5 percent are solved with the quadratic,
+  // as the guide requires, instead of keying the approximation.
+  if(pctA<=5){
+    var ansA=sfR(pctA,3);
+    return numq(stem,
+      ansA,Math.max(0.03*ansA,0.02),
+      "[H\u2083O\u207A] \u2248 \u221A(Ka \u00D7 C) = \u221A("+sciF(p.ka,2)+" \u00D7 "+gF(C)+") = "+sciF(xA,4)+" mol/L. Percent ionization = [H\u2083O\u207A] / C \u00D7 100% = "+sciF(xA,4)+" / "+gF(C)+" \u00D7 100% = "+F3(pctA)+"%. That is under 5%, so neglecting x beside C is justified here. The percent ionization is <b>"+F3(ansA)+"%</b>.",{});
+  }
+  var disc=p.ka*p.ka+4*p.ka*C;
+  var x=(Math.sqrt(disc)-p.ka)/2;
   var pct=100*x/C;
   var ans=sfR(pct,3);
-  var vol=pick([100,250,500]);
-  return numq("A "+vol+" mL sample of a "+gF(C)+" mol/L solution of "+p.name+" is prepared. Calculate the percent ionization of the acid. The Ka value is in the Reference Information. Give your answer as a percent.",
+  return numq(stem,
     ans,Math.max(0.03*ans,0.02),
-    "[H\u2083O\u207A] \u2248 \u221A(Ka \u00D7 C) = \u221A("+sciF(p.ka,2)+" \u00D7 "+gF(C)+") = "+sciF(x,4)+" mol/L. Percent ionization = [H\u2083O\u207A] / C \u00D7 100% = "+sciF(x,4)+" / "+gF(C)+" \u00D7 100% = "+F3(pct)+"%. The percent ionization is <b>"+F3(ans)+"%</b>.",{});
+    "The square-root estimate gives [H\u2083O\u207A] \u2248 \u221A(Ka \u00D7 C) = "+sciF(xA,4)+" mol/L, which is "+F3(pctA)+"% of "+gF(C)+" mol/L. Above about 5% ionization the amount that reacts cannot be neglected, so solve Ka = x\u00B2 / (C - x) as a quadratic: x = [-Ka + \u221A(Ka\u00B2 + 4 Ka C)] / 2 = [-"+sciF(p.ka,2)+" + \u221A("+sciF(disc,3)+")] / 2 = "+sciF(x,4)+" mol/L. Percent ionization = [H\u2083O\u207A] / C \u00D7 100% = "+sciF(x,4)+" / "+gF(C)+" \u00D7 100% = "+F3(pct)+"%. The percent ionization is <b>"+F3(ans)+"%</b>.",{});
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. The square-root routine run once per solution and the two pH values compared; 6.5 names the mathematical comparison itself.
@@ -1185,11 +1199,15 @@ E("u2-65-half-equivalence",2,["6.5"],2,"gen",function(){
 
 /* ---------- 6.6 Explain how acid-base indicators function ---------- */
 
+// Dec 2, 2026 (audit fixes C10, C12): the ammonia case now keys methyl
+// red, whose range brackets the stated equivalence pH of about 5, and
+// the litmus deals left u2-66-indicator-colour because litmus is not in
+// the Reference Information indicator table the stems name.
 E("u2-66-indicator-choice",2,["6.6"],2,"gen",function(){
   var cases=[
     {desc:"hydrochloric acid titrated with sodium hydroxide",eq:"about 7",best:"bromothymol blue (range 6.0 to 7.6)",w:["phenolphthalein (range 8.2 to 10.0)","methyl orange (range 3.1 to 4.4)","no indicator can work for a strong acid"]},
     {desc:"acetic acid titrated with sodium hydroxide",eq:"above 7 (about 9)",best:"phenolphthalein (range 8.2 to 10.0)",w:["methyl orange (range 3.1 to 4.4)","bromothymol blue (range 6.0 to 7.6)","methyl red (range 4.4 to 6.2)"]},
-    {desc:"aqueous ammonia titrated with hydrochloric acid",eq:"below 7 (about 5)",best:"methyl orange (range 3.1 to 4.4)",w:["phenolphthalein (range 8.2 to 10.0)","bromothymol blue (range 6.0 to 7.6)","thymol blue (range 8.0 to 9.6)"]},
+    {desc:"aqueous ammonia titrated with hydrochloric acid",eq:"below 7 (about 5)",best:"methyl red (range 4.4 to 6.2)",w:["phenolphthalein (range 8.2 to 10.0)","bromothymol blue (range 6.0 to 7.6)","methyl orange (range 3.1 to 4.4)"]},
     {desc:"nitric acid titrated with potassium hydroxide",eq:"about 7",best:"bromothymol blue (range 6.0 to 7.6)",w:["phenolphthalein (range 8.2 to 10.0)","methyl orange (range 3.1 to 4.4)","no indicator can work for a strong acid"]},
     {desc:"sodium hydroxide solution titrated with hydrochloric acid",eq:"about 7",best:"bromothymol blue (range 6.0 to 7.6)",w:["phenolphthalein (range 8.2 to 10.0)","methyl orange (range 3.1 to 4.4)","no indicator can work for a strong acid"]}
   ];
@@ -1207,9 +1225,7 @@ E("u2-66-indicator-colour",2,["6.6"],2,"gen",function(){
     {ind:"methyl orange",ph:2.0,col:"red",w:["yellow","orange","blue"]},
     {ind:"methyl orange",ph:8.0,col:"yellow",w:["red","orange","green"]},
     {ind:"phenolphthalein",ph:5.0,col:"colourless",w:["pink","magenta","purple"]},
-    {ind:"phenolphthalein",ph:11.0,col:"pink",w:["colourless","yellow","blue"]},
-    {ind:"litmus",ph:3.0,col:"red",w:["blue","purple","pink"]},
-    {ind:"litmus",ph:10.0,col:"blue",w:["red","purple","yellow"]}
+    {ind:"phenolphthalein",ph:11.0,col:"pink",w:["colourless","yellow","blue"]}
   ];
   var c=pick(cases);
   var vol=pick([50,100,250]),drops=ri(2,5);
