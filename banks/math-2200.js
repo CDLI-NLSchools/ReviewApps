@@ -850,6 +850,8 @@ function clipCurveSVG(fn,X,Y,x0,x1,y0,y1){
 /* ----- bank-u1.js ----- */
 // Math 2200 Unit 1 Trigonometry question bank
 // CRMARKS: u1-ambiguous-case=3
+// CRMARKS: u1-ambiguous-limit=4
+// CRMARKS: u1-ambiguous-range=3
 // CRMARKS: u1-axis-ratios=2
 // CRMARKS: u1-context-distance=3
 // CRMARKS: u1-cosine-law=2
@@ -940,6 +942,35 @@ function u1armSVG(deg) { /* axes, unit circle, rotation arc and terminal arm for
   out += '<path d="M ' + (cx + 38) + ' ' + cy + ' A 38 38 0 ' + large + ' ' + sweep + ' ' + fmt(ax, 1) + ' ' + fmt(ay, 1) + '" fill="none" stroke="' + FIG_ACC + '" stroke-width="2"/>';
   out += '<line x1="' + cx + '" y1="' + cy + '" x2="' + fmt(ex, 1) + '" y2="' + fmt(ey, 1) + '" stroke="' + FIG_INK + '" stroke-width="2.2"/>';
   out += '<circle cx="' + fmt(ex, 1) + '" cy="' + fmt(ey, 1) + '" r="3.2" fill="' + FIG_ALT + '"/>';
+  return out + '</svg>';
+}
+
+function u1siteSVG(A, b) { /* Route 2 Sketch 1B partial diagram, givens only (Jason's
+   condition, December 1, 2026): the depot point A, the tower point C with the
+   A to C distance labelled, the service road as a ray from A, and the angle at A
+   marked. The hut position, the candidate triangles, any distance arc and the
+   limit are never drawn. */
+  var W = 360, H = 250, ox = 52, oy = 198;
+  var rad = A * Math.PI / 180;
+  var sc = Math.min(13, 212 / (b * Math.cos(rad)), 168 / (b * Math.sin(rad)));
+  var cx = ox + b * Math.cos(rad) * sc, cy = oy - b * Math.sin(rad) * sc;
+  var roadEnd = ox + 272;
+  var out = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram: depot at A, tower at C, service road from A">';
+  out += '<line x1="' + ox + '" y1="' + oy + '" x2="' + roadEnd + '" y2="' + oy + '" stroke="' + FIG_INK + '" stroke-width="2.4"/>';
+  out += '<path d="M ' + roadEnd + ' ' + oy + ' l -11 -5.5 l 0 11 z" fill="' + FIG_INK + '"/>';
+  out += '<line x1="' + ox + '" y1="' + oy + '" x2="' + fmt(cx, 1) + '" y2="' + fmt(cy, 1) + '" stroke="' + FIG_ACC + '" stroke-width="1.8" stroke-dasharray="7 5"/>';
+  var ar = 44, ax = ox + ar * Math.cos(rad), ay = oy - ar * Math.sin(rad);
+  out += '<path d="M ' + (ox + ar) + ' ' + oy + ' A ' + ar + ' ' + ar + ' 0 0 0 ' + fmt(ax, 1) + ' ' + fmt(ay, 1) + '" fill="none" stroke="' + FIG_ALT + '" stroke-width="2"/>';
+  out += '<circle cx="' + ox + '" cy="' + oy + '" r="4" fill="' + FIG_INK + '"/>';
+  out += '<circle cx="' + fmt(cx, 1) + '" cy="' + fmt(cy, 1) + '" r="4" fill="' + FIG_INK + '"/>';
+  var mx = (ox + cx) / 2, my = (oy + cy) / 2;
+  var lx = mx - Math.sin(rad) * 17, ly = my - Math.cos(rad) * 17;
+  out += '<text x="' + fmt(lx, 1) + '" y="' + fmt(ly, 1) + '" font-size="14" font-weight="bold" fill="' + FIG_ACC + '" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="middle" dominant-baseline="central" transform="rotate(' + fmt(-A, 1) + ' ' + fmt(lx, 1) + ' ' + fmt(ly, 1) + ')">' + b + ' km</text>';
+  var gx = ox + 64 * Math.cos(rad / 2), gy = oy - 64 * Math.sin(rad / 2);
+  out += '<text x="' + fmt(gx, 1) + '" y="' + fmt(gy, 1) + '" font-size="14" font-weight="bold" fill="' + FIG_ALT + '" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="middle" dominant-baseline="central">' + A + '°</text>';
+  out += _txt(ox - 2, oy + 24, "A (depot)", 13, false, "middle");
+  out += _txt(cx + 9, cy - 2, "C (tower)", 13, false, "start");
+  out += '<text x="' + (roadEnd - 34) + '" y="' + (oy + 25) + '" font-size="12.5" font-style="italic" fill="' + FIG_INK + '" text-anchor="middle">service road</text>';
   return out + '</svg>';
 }
 
@@ -1360,6 +1391,104 @@ E("u1-ambiguous-case", 1, ["7.5"], 2, "gen", function () {
     key, dis,
     expl + " So <b>" + key.charAt(0).toLowerCase() + key.slice(1) + "</b>.",
     { mode: mode, A: A, b: b, a: a });
+});
+
+/* ---- 7.5: the ambiguous case, the range of a giving two triangles (Route 2 Sketch 1, at Level 2) ---- */
+// Route 2 build, December 2, 2026. Sketch 1 from the extension plan, built at
+// Level 2 on Jason's December 1, 2026 ruling: the textbook treatment of 7.5
+// tabulates the ambiguous case in exactly this range form, so determining the
+// range is the taught procedure, asked here in the inverse direction in writing.
+// LEVELBASIS: u1-ambiguous-range=the taught height comparison: b sin A against a and b, asked in the inverse (range) form in writing
+E("u1-ambiguous-range", 1, ["7.5"], 2, "gen", function () {
+  var A = pick([28, 30, 32, 35, 38, 40, 42, 45, 48, 50, 55, 60]);
+  var b = pick([10, 12, 14, 15, 16, 18, 20, 22, 24]);
+  var h = b * Math.sin(A * Math.PI / 180);
+  var hS = fmt(h, 1);
+  var prompt = "In triangle ABC, angle A is " + A + "° and side b is " + b + " cm. Side a can be any positive length. " +
+    "Determine the values of a for which exactly two different triangles satisfy these measurements. " +
+    "State what happens when a is equal to each endpoint of your range. (3 marks)";
+  var sol = "The altitude from the third vertex is \\(h = b \\sin A = " + b + " \\sin " + A + "^\\circ \\approx " + hS + "\\) cm. " +
+    "Side a swings from the vertex at A: it can meet the base in two positions exactly when it is longer than the altitude but shorter than side b, that is, when \\(" + hS + " < a < " + b + "\\). " +
+    "At the lower endpoint, \\(a = " + hS + "\\), side a just reaches the base and forms a single right-angled triangle. " +
+    "At the upper endpoint, \\(a = " + b + "\\), sides a and b are equal and there is again one triangle; for larger a there is still one triangle, and for a below " + hS + " there is none. " +
+    "So exactly two different triangles satisfy the measurements when <b>" + hS + " < a < " + b + "</b>.";
+  return textq(prompt,
+    [hS + " < a < " + b, hS + "<a<" + b, "between " + hS + " and " + b, hS + " to " + b, hS + " < x < " + b],
+    sol,
+    { A: A, b: b, h: +hS, lo: +hS, hi: b });
+});
+
+/* ---- 7.5: the ambiguous case in a situation; the limit rules one out (Route 2 Sketch 1B) ---- */
+// Route 2 build, December 2, 2026. Approved by Jason December 1, 2026 with the
+// partial-diagram condition carried by u1siteSVG: the figure shows the givens
+// only; the hut position, the candidate triangles and the limit are never drawn.
+// The limit sits at least 1 km from both candidate sites on every deal; deals
+// rotate which solution the limit rules out, and a share of deals place the
+// limit beyond both candidates, where either site works.
+// LEVELBASIS: u1-ambiguous-limit=the taught table says two triangles exist but does not decide between them; the deciding step is testing each completed sine-law solution against the limit stated in the situation
+E("u1-ambiguous-limit", 1, ["7.5"], 3, "gen", function () {
+  function mk(A, b, a, band, L) {
+    var sinA = Math.sin(A * Math.PI / 180);
+    var s = b * sinA / a;
+    if (!(s > 0 && s < 1)) return null;
+    var B1 = Math.asin(s) * 180 / Math.PI, B2 = 180 - B1;
+    var cNear = a * Math.sin((B1 - A) * Math.PI / 180) / sinA;
+    var cFar = a * Math.sin((180 - A - B1) * Math.PI / 180) / sinA;
+    if (!(cFar > cNear)) return null;
+    if (band === "either") { if (L < cFar + 1) return null; }
+    else if (!(L >= cNear + 1 && L <= cFar - 1)) return null;
+    return { A: A, b: b, a: a, sB: s, B1: B1, B2: B2, cNear: cNear, cFar: cFar, band: band, L: L };
+  }
+  var deal = null, tries = 0;
+  while (!deal && tries < 900) {
+    tries++;
+    var A = pick([25, 30, 35, 40, 45, 50, 55, 60]);
+    var b = pick([10, 12, 14, 15, 16, 18, 20]);
+    var sinA = Math.sin(A * Math.PI / 180), h = b * sinA;
+    var a = Math.round((h + (0.3 + 0.4 * Math.random()) * (b - h)) * 2) / 2;
+    if (!(a > h + 0.4 && a < b - 0.4)) continue;
+    var s0 = b * sinA / a; if (s0 >= 1) continue;
+    var B1 = Math.asin(s0) * 180 / Math.PI;
+    var cN = a * Math.sin((B1 - A) * Math.PI / 180) / sinA;
+    var cF = a * Math.sin((180 - A - B1) * Math.PI / 180) / sinA;
+    if (cF - cN < 4) continue;
+    var band = pick(["farOut", "nearOut", "either"]);
+    var L;
+    if (band === "either") { L = Math.ceil(cF + 1 + Math.random() * 3); }
+    else { var lo = Math.ceil(cN + 1), hi = Math.floor(cF - 1); if (hi < lo) continue; L = ri(lo, hi); }
+    deal = mk(A, b, a, band, L);
+  }
+  if (!deal) deal = mk(40, 12, 9, "farOut", 10);
+  var d = deal;
+  var limitText, verdict, testText;
+  if (d.band === "farOut") {
+    limitText = "A protected wetland begins " + d.L + " km from the depot along the road and continues onward. The hut cannot be built in the wetland.";
+    verdict = "the hut is built " + fmt(d.cNear, 1) + " km from the depot";
+    testText = "The site " + fmt(d.cFar, 1) + " km from the depot lies in the wetland, which begins at " + d.L + " km, so it cannot be used even though it satisfies the measurements. The site " + fmt(d.cNear, 1) + " km from the depot is before the wetland.";
+  } else if (d.band === "nearOut") {
+    limitText = "No building is permitted within the first " + d.L + " km from the depot, where the road passes a school. The hut must be built beyond that stretch.";
+    verdict = "the hut is built " + fmt(d.cFar, 1) + " km from the depot";
+    testText = "The site " + fmt(d.cNear, 1) + " km from the depot lies inside the no-building stretch, which runs to " + d.L + " km, so it cannot be used even though it satisfies the measurements. The site " + fmt(d.cFar, 1) + " km from the depot is beyond that stretch.";
+  } else {
+    limitText = "A protected wetland begins " + d.L + " km from the depot along the road and continues onward. The hut cannot be built in the wetland.";
+    verdict = "either site can be used: " + fmt(d.cNear, 1) + " km or " + fmt(d.cFar, 1) + " km from the depot";
+    testText = "The wetland begins at " + d.L + " km, beyond both sites, so neither site is in the wetland.";
+  }
+  var prompt = "A straight service road runs from a depot at A. A communications tower stands at C, " + d.b + " km from A, and the road makes an angle of " + d.A + "° with the line from A to the tower. " +
+    "A relay hut is to be built on the road exactly " + fmt(d.a, 1) + " km from the tower. " + limitText + " " +
+    "Determine where along the road the hut can be built, giving the distance from the depot. (4 marks)";
+  var sol = "Work in triangle ABC, with the hut at B. By the sine law, \\(\\sin B = \\frac{" + d.b + " \\sin " + d.A + "^\\circ}{" + fmt(d.a, 1) + "} \\approx " + fmt(d.sB, 3) + "\\), so \\(B \\approx " + fmt(d.B1, 1) + "^\\circ\\) or \\(B \\approx " + fmt(d.B2, 1) + "^\\circ\\): the measurements fit two triangles. " +
+    "If \\(B \\approx " + fmt(d.B1, 1) + "^\\circ\\), then \\(C \\approx " + fmt(180 - d.A - d.B1, 1) + "^\\circ\\) and the sine law gives the distance from A as \\(\\frac{" + fmt(d.a, 1) + " \\sin " + fmt(180 - d.A - d.B1, 1) + "^\\circ}{\\sin " + d.A + "^\\circ} \\approx " + fmt(d.cFar, 1) + "\\) km. " +
+    "If \\(B \\approx " + fmt(d.B2, 1) + "^\\circ\\), then \\(C \\approx " + fmt(180 - d.A - d.B2, 1) + "^\\circ\\) and the distance from A is \\(\\frac{" + fmt(d.a, 1) + " \\sin " + fmt(180 - d.A - d.B2, 1) + "^\\circ}{\\sin " + d.A + "^\\circ} \\approx " + fmt(d.cNear, 1) + "\\) km. " +
+    testText + " So <b>" + verdict + "</b>.";
+  var sv = d.band === "farOut" ? d.cNear : d.cFar;
+  var answers = d.band === "either"
+    ? [verdict, fmt(d.cNear, 1) + " km or " + fmt(d.cFar, 1) + " km", fmt(d.cNear, 1) + " or " + fmt(d.cFar, 1), "either " + fmt(d.cNear, 1) + " km or " + fmt(d.cFar, 1) + " km"]
+    : [verdict, fmt(sv, 1) + " km from the depot", fmt(sv, 1) + " km", fmt(sv, 1)];
+  var q = textq(prompt, answers, sol,
+    { A: d.A, b: d.b, a: d.a, sB: +fmt(d.sB, 3), B1: +fmt(d.B1, 1), B2: +fmt(d.B2, 1), cNear: +fmt(d.cNear, 1), cFar: +fmt(d.cFar, 1), band: d.band, L: d.L });
+  q.figure = u1siteSVG(d.A, d.b);
+  return q;
 });
 
 /* ---- 7.3: steps in the proofs of the sine law and cosine law ---- */
@@ -2752,6 +2881,7 @@ BANK.forEach(function(e){var t=PKT_U2[e.id];if(t){e.pkFlag=true;e.pkSrc=t.src;e.
 // CRMARKS: u3-intercepts-find-a=3
 // CRMARKS: u3-method-choice=3
 // CRMARKS: u3-method-verify-check=2
+// CRMARKS: u3-problem-designs=4
 // CRMARKS: u3-problem-model=3
 // CRMARKS: u3-problem-path=3
 // CRMARKS: u3-problem-projectile-height=3
@@ -5312,6 +5442,65 @@ E("u3-problem-path",3,["4.15"], 2,"gen",function(){
     {W:W, H:H, x:x, PA:PA});
 });
 
+/* ---------- 4.15: how many designs survive the wall? (L3, Route 2 Sketch 2B) ---------- */
+// Route 2 build, December 2, 2026. Approved by Jason December 1, 2026 ("that's a
+// keeper"), with the rotation-objection sentence carried in the worked solution.
+// Both roots are distinct and positive and both designs geometrically valid on
+// every deal; the wall length dealt falls in one of three rotating bands (both
+// designs stand / exactly one stands / none stand), each at least 2 m clear of
+// both critical lengths. Square designs are excluded (x2 = 2 x1), which also
+// keeps each design's side along the wall at least its depth, so a rejected
+// design turned around would always need more material than there is.
+// LEVELBASIS: u3-problem-designs=setting up and solving the quadratic is taught; the untaught step is adjudicating both designs against the wall length the situation allows, including the verdict that none can be built
+E("u3-problem-designs",3,["4.15"],3,"gen",function(){
+  var DR=[
+    {who:"A farmer",thing:"a rectangular pen",wall:"barn",mat:"fencing",verb:"encloses"},
+    {who:"A gardener",thing:"a rectangular garden",wall:"house",mat:"fencing",verb:"encloses"},
+    {who:"A homeowner",thing:"a rectangular deck",wall:"cottage",mat:"railing",verb:"covers"}
+  ];
+  var deal=null,tries=0;
+  while(!deal&&tries<900){tries++;
+    var x1=ri(3,8), x2=x1+ri(2,4);
+    if(x2>=2*x1) continue;
+    var F=2*(x1+x2), S=2*x1*x2, w1=2*x2, w2=2*x1;
+    var band=pick(["both","one","none"]), L;
+    if(band==="both"){ L=w1+ri(2,6); }
+    else if(band==="one"){ if(w1-2<w2+2) continue; L=ri(w2+2,w1-2); }
+    else { L=w2-ri(2,5); if(L<5) continue; }
+    deal={x1:x1,x2:x2,F:F,S:S,w1:w1,w2:w2,band:band,L:L};
+  }
+  var d=deal, dr=pick(DR);
+  function testDesign(x,w){
+    var head="Design with depth "+x+" m: the side along the "+dr.wall+" is "+d.F+" - 2("+x+") = "+w+" m. ";
+    if(w<=d.L) return {ok:true, text:head+"Since "+w+" <= "+d.L+", this design fits the wall."};
+    return {ok:false, text:head+"Since "+w+" > "+d.L+", this design cannot be built. It cannot be turned around to fit either: the "+dr.mat+" total fixes which side lies against the "+dr.wall+", and turned around it would need "+x+" + 2("+w+") = "+(x+2*w)+" m of "+dr.mat+", more than the "+d.F+" m there is."};
+  }
+  var t1=testDesign(d.x1,d.w1), t2=testDesign(d.x2,d.w2);
+  var verdict, answers;
+  if(d.band==="both"){
+    verdict="both designs can be built: "+d.x1+" m deep by "+d.w1+" m along the "+dr.wall+", or "+d.x2+" m deep by "+d.w2+" m along the "+dr.wall;
+    answers=[verdict,"both designs can be built","both",d.x1+" m by "+d.w1+" m or "+d.x2+" m by "+d.w2+" m"];
+  } else if(d.band==="one"){
+    verdict="exactly one design can be built: "+d.x2+" m deep by "+d.w2+" m along the "+dr.wall;
+    answers=[verdict,d.x2+" m deep by "+d.w2+" m",d.x2+" by "+d.w2,"one design: "+d.x2+" m deep, "+d.w2+" m along the wall"];
+  } else {
+    verdict="neither design can be built";
+    answers=[verdict,"none","no design can be built","the layout cannot be built as specified"];
+  }
+  var prompt=dr.who+" builds "+dr.thing+" against a "+dr.wall+", using all "+d.F+" m of "+dr.mat+" for the three sides away from the "+dr.wall+", and it "+dr.verb+" "+d.S+" square metres. "+
+    "The length of "+dr.wall+" wall available is "+d.L+" m. "+
+    "Determine which designs can be built, giving the depth and the length of the side along the "+dr.wall+" for each design that can be built. If no design can be built, say so and explain why. (4 marks)";
+  var sol="Let the depth be \\(x\\) m, so the side along the "+dr.wall+" is \\((" + d.F + " - 2x)\\) m. The area gives:"+
+    "\\[ \\begin{aligned} x(" + d.F + " - 2x) &= " + d.S + " \\\\ x^2 - " + (d.F/2) + "x + " + (d.S/2) + " &= 0 \\\\ (x - " + d.x1 + ")(x - " + d.x2 + ") &= 0 \\end{aligned} \\]"+
+    "So \\(x = " + d.x1 + "\\) or \\(x = " + d.x2 + "\\): two designs use all the "+dr.mat+" and give the required area. "+
+    t1.text+" "+t2.text+" "+
+    (d.band==="none"
+      ? "The wall available ("+d.L+" m) is shorter than either design's side along the "+dr.wall+" ("+d.w2+" m and "+d.w1+" m), so the layout cannot be built as specified. So <b>"+verdict+"</b>."
+      : "So <b>"+verdict+"</b>.");
+  return textq(prompt,answers,sol,
+    {x1:d.x1,x2:d.x2,F:d.F,S:d.S,w1:d.w1,w2:d.w2,band:d.band,L:d.L,dr:DR.indexOf(dr)});
+});
+
 /* ----- bank-u4.js ----- */
 // Math 2200 Unit 4 Radical Expressions and Equations question bank
 // CRMARKS: u4-conjugate-why=3
@@ -5323,6 +5512,7 @@ E("u3-problem-path",3,["4.15"], 2,"gen",function(){
 // CRMARKS: u4-rationalize-binomial=3
 // CRMARKS: u4-rationalize-mono=1
 // CRMARKS: u4-root-of-square=1
+// CRMARKS: u4-roots-survive=3
 // CRMARKS: u4-simplify-ops=2
 // CRMARKS: u4-solve-radical=2
 // CRMARKS: u4-var-to-entire=1
@@ -5855,6 +6045,33 @@ E("u4-extraneous-why",4,["1.19"], 2,"gen",function(){
     ""+s,[""+r,"Both values","Neither value"],
     "Substitute each value into the original equation. At \\(x = "+r+"\\): the left side is \\(\\sqrt{"+(r+b)+"} = \\sqrt{"+((r-c)*(r-c))+"} = "+(r-c)+"\\) and the right side is \\("+r+" - "+c+" = "+(r-c)+"\\), so it checks. At \\(x = "+s+"\\): the left side is \\(\\sqrt{"+(k*k)+"} = "+k+"\\) but the right side is \\("+s+" - "+c+" = "+(-k)+"\\), so it fails. The extraneous value is <b>\\(x = "+s+"\\)</b>.",
     {c:c,k:k,s:s,r:r,shape:shape});
+});
+
+/* ---------- 1.17 + 1.19: for which k do both roots survive? (L3, Route 2 Sketch 3) ---------- */
+// Route 2 build, December 2, 2026. Sketch 3 from the extension plan, approved
+// by Jason December 2, 2026. A family analysis over two boundary conditions:
+// the discriminant must be non-negative (setting the lower endpoint) and the
+// smaller candidate must clear the restriction x >= c (setting the upper).
+// LEVELBASIS: u4-roots-survive=solving a given radical equation is taught; determining the parameter values for which both candidate roots survive is a family analysis over the two boundary conditions
+E("u4-roots-survive",4,["1.17","1.19"],3,"gen",function(){
+  var c=pick([1,2,3,4]);
+  var lo=-(4*c+1)/4, hi=-c;
+  var loFrac="-\\frac{"+(4*c+1)+"}{4}", loDec=fmt(lo,2);
+  var prompt="Consider the equation \\(\\sqrt{x + k} = x - "+c+"\\), where k is a constant. "+
+    "Determine the values of k for which the equation has two valid solutions. "+
+    "A solution is valid if it satisfies the original equation. (3 marks)";
+  var sol="Squaring both sides gives \\(x + k = (x - "+c+")^2\\), so "+
+    "\\[ x^2 - "+(2*c+1)+"x + ("+(c*c)+" - k) = 0 \\]"+
+    "The candidates are \\(x = \\frac{"+(2*c+1)+" \\pm \\sqrt{"+(4*c+1)+" + 4k}}{2}\\). Two conditions must both hold. "+
+    "First, the candidates must be real, so the discriminant must be non-negative: \\("+(4*c+1)+" + 4k \\ge 0\\), giving \\(k \\ge "+loFrac+"\\). "+
+    "Second, a candidate is valid only if it satisfies the original equation. The left side is a square root, so it is never negative; a valid solution must make the right side non-negative too, that is, \\(x \\ge "+c+"\\). "+
+    "The smaller candidate is \\(\\frac{"+(2*c+1)+" - \\sqrt{"+(4*c+1)+" + 4k}}{2}\\), and requiring it to be at least "+c+" gives \\(\\sqrt{"+(4*c+1)+" + 4k} \\le 1\\), so \\("+(4*c+1)+" + 4k \\le 1\\) and \\(k \\le "+hi+"\\). "+
+    "Check the upper endpoint, \\(k = "+hi+"\\): the equation is \\(\\sqrt{x - "+c+"} = x - "+c+"\\), with solutions \\(x = "+c+"\\) and \\(x = "+(c+1)+"\\), and both satisfy the original equation (\\(\\sqrt{0} = 0\\) and \\(\\sqrt{1} = 1\\)). "+
+    "So the equation has two valid solutions exactly when <b>\\("+loFrac+" \\le k \\le "+hi+"\\)</b>.";
+  return textq(prompt,
+    [loDec+" <= k <= "+hi, "-"+(4*c+1)+"/4 <= k <= "+hi, loDec+" ≤ k ≤ "+hi, loDec+"<=k<="+hi, "between "+loDec+" and "+hi],
+    sol,
+    {c:c, lo:lo, hi:hi});
 });
 
 /* ---------- 1.20: model a situation with a radical equation (L2) ---------- */
@@ -10717,7 +10934,7 @@ E("u7-context-roots-cr",7,["4.53","4.54"], 2,"gen",function(){
 /* ============ Constructed-response marks (generated) ============ */
 /* Built by assemble-bank.py from the CRMARKS manifests at the top of
    each unit file. Exam Section B draws only from these entries. */
-window.__BANK_CRMARKS={"u1-ambiguous-case":3,"u1-axis-ratios":2,"u1-context-distance":3,"u1-cosine-law":2,"u1-diagram-choice":2,"u1-exact-values":2,"u1-pk-label-sides":2,"u1-pk-pythagoras":2,"u1-pk-ratio-def":2,"u1-pk-ratio-similar":2,"u1-point-angle":2,"u1-point-distance":2,"u1-point-ratios":2,"u1-quadrant":1,"u1-read-sketch":1,"u1-reference-angle":1,"u1-same-reference":2,"u1-sine-law":2,"u1-solve-equation":2,"u1-terminal-point-cr":3,"u2-analyze-problem":3,"u2-complete-square":2,"u2-cts-reasoning":2,"u2-effect-of-a":2,"u2-error-complete-square":3,"u2-graph-features":2,"u2-intercepts-count":2,"u2-model-situation":3,"u2-model-situation-evaluate":3,"u2-pk-binom-expand":3,"u2-pk-dr-linear":2,"u2-pk-graph-data":2,"u2-translations":1,"u2-vertex-read":1,"u2-vertex-rule":3,"u2-vertex-standard":2,"u2-write-from-characteristics":3,"u3-derive-apply":3,"u3-derive-cts-number":1,"u3-derive-first-step":2,"u3-derive-late-steps":3,"u3-discriminant-compute":1,"u3-discriminant-k":3,"u3-discriminant-param":3,"u3-discriminant-range":2,"u3-error-expand":2,"u3-factor-common":1,"u3-factor-completely":2,"u3-factor-func-diff":2,"u3-factor-negative":2,"u3-factor-pst":2,"u3-factor-test":2,"u3-factor-test-evaluate":1,"u3-factor-test-find-k":2,"u3-factor-test-remainder":2,"u3-factor-trinomial":2,"u3-factor-trinomial-nonmonic":2,"u3-factor-trinomial-two-var":2,"u3-factor-two-var":2,"u3-func-diff-completely":3,"u3-func-diff-expand":1,"u3-func-diff-functions":2,"u3-func-diff-quad-inner":2,"u3-func-diff-simple":2,"u3-intercepts-find-a":3,"u3-method-choice":3,"u3-method-verify-check":2,"u3-pk-diff-squares":2,"u3-pk-gcf":2,"u3-pk-graph-form":2,"u3-pk-graph-strategy":2,"u3-pk-monomial-expand":2,"u3-pk-sqrt-eval":2,"u3-problem-model":3,"u3-problem-path":3,"u3-problem-projectile-height":3,"u3-problem-revenue":3,"u3-problem-sum-squares":3,"u3-problem-triangle":3,"u3-roots-from-graph":2,"u3-roots-zeros":1,"u3-solve-formula-radical":2,"u3-solve-fraction-roots":2,"u3-solve-nature-roots":2,"u3-solve-strategies":2,"u3-zeros-count":1,"u4-conjugate-why":3,"u4-convert-numeric":1,"u4-defined-values":2,"u4-extraneous-why":3,"u4-model-radical":3,"u4-order-radicals":2,"u4-pk-laws-integral":3,"u4-pk-laws-rational":3,"u4-pk-radical-entire":2,"u4-pk-radical-mixed":2,"u4-pk-sort-numbers":2,"u4-pk-which-is-solution":2,"u4-rationalize-binomial":3,"u4-rationalize-mono":1,"u4-root-of-square":1,"u4-simplify-ops":2,"u4-solve-radical":2,"u4-var-to-entire":1,"u4-var-to-mixed":2,"u4-verify-roots":2,"u5-add-subtract":2,"u5-complex-fraction":2,"u5-divide":2,"u5-equivalent-form":1,"u5-equivalent-restrictions":2,"u5-error-cancel":2,"u5-lcd":1,"u5-lcd-choose":2,"u5-meeting-problem":3,"u5-multiply":2,"u5-npv-basic":1,"u5-npv-quadratic":2,"u5-pk-equiv-fractions":2,"u5-pk-factor-product":3,"u5-pk-gcf":3,"u5-pk-npv-numerical":2,"u5-simplify-basic":1,"u5-simplify-evaluate":2,"u5-simplify-trinomial":2,"u5-solve-linear":2,"u5-word-problem":3,"u6-abs-context":2,"u6-distance":1,"u6-equation-from-graph":2,"u6-evaluate-abs":1,"u6-graph-features":2,"u6-invariant-points":2,"u6-no-solution":2,"u6-order-abs":1,"u6-original-from-reciprocal":3,"u6-piecewise":2,"u6-pk-fn-notation":2,"u6-pk-graph-data":2,"u6-pk-reciprocal-values":2,"u6-pk-sort-numbers":2,"u6-recip-features":2,"u6-simplify-expr":2,"u6-solve-graphical":2,"u6-solve-linear":2,"u6-solve-quadratic":3,"u6-wcr-abs-error-correction":4,"u6-wcr-drone-height":5,"u7-add-model-tickets":3,"u7-add-solution-count":2,"u7-classify-algebraic":2,"u7-context-area":2,"u7-context-projectile":3,"u7-context-roots-cr":2,"u7-graph-count":1,"u7-graph-solutions":2,"u7-inadmissible-root":3,"u7-intersection-meaning":1,"u7-model-two-numbers":3,"u7-pk-intersection":2,"u7-pk-relate":2,"u7-pk-strategy":2,"u7-pk-verify":2,"u7-solve-linquad":2,"u7-solve-quadquad":2,"u7-tangent-param":4,"u8-add-boundary-shading":3,"u8-both-hold":3,"u8-graph-linear-desc":3,"u8-inequality-design":3,"u8-model-context":3,"u8-numberline-quad":2,"u8-numberline-read":1,"u8-pk-context-graph":2,"u8-pk-graph-to-ineq":2,"u8-pk-solve-ineq-pos-div":2,"u8-pk-solve-ineq-two-step":2,"u8-point-test":2,"u8-quad-graph-id":2,"u8-quad-solve-inside":2,"u8-quad-solve-special":3,"u8-scenario-solve":2,"u8-sign-analysis-cr":2,"u8-solve-linear-basic":1,"u8-solve-linear-flip":2,"u8-wcr-ticket-fundraiser":5,"u9-add-bounce-total":3,"u9-arith-diff":1,"u9-arith-find-missing":2,"u9-arith-general-term":2,"u9-arith-graph-link":2,"u9-arith-nth-count":2,"u9-arith-series-context":2,"u9-arith-sum-formula":2,"u9-converge-check":2,"u9-crossover":3,"u9-evaluate-offers":3,"u9-geo-find-index":2,"u9-geo-nth-term":2,"u9-geo-ratio":1,"u9-geo-sum-finite":2,"u9-infinite-sum":2,"u9-pk-context-equation":2,"u9-pk-fn-notation":2,"u9-pk-laws-integral":3,"u9-pk-pattern-figure":2,"u9-pk-table-equation":2,"u9-wcr-geo-series-views":5,"u9-wcr-geo-two-terms":4};
+window.__BANK_CRMARKS={"u1-ambiguous-case":3,"u1-ambiguous-limit":4,"u1-ambiguous-range":3,"u1-axis-ratios":2,"u1-context-distance":3,"u1-cosine-law":2,"u1-diagram-choice":2,"u1-exact-values":2,"u1-pk-label-sides":2,"u1-pk-pythagoras":2,"u1-pk-ratio-def":2,"u1-pk-ratio-similar":2,"u1-point-angle":2,"u1-point-distance":2,"u1-point-ratios":2,"u1-quadrant":1,"u1-read-sketch":1,"u1-reference-angle":1,"u1-same-reference":2,"u1-sine-law":2,"u1-solve-equation":2,"u1-terminal-point-cr":3,"u2-analyze-problem":3,"u2-complete-square":2,"u2-cts-reasoning":2,"u2-effect-of-a":2,"u2-error-complete-square":3,"u2-graph-features":2,"u2-intercepts-count":2,"u2-model-situation":3,"u2-model-situation-evaluate":3,"u2-pk-binom-expand":3,"u2-pk-dr-linear":2,"u2-pk-graph-data":2,"u2-translations":1,"u2-vertex-read":1,"u2-vertex-rule":3,"u2-vertex-standard":2,"u2-write-from-characteristics":3,"u3-derive-apply":3,"u3-derive-cts-number":1,"u3-derive-first-step":2,"u3-derive-late-steps":3,"u3-discriminant-compute":1,"u3-discriminant-k":3,"u3-discriminant-param":3,"u3-discriminant-range":2,"u3-error-expand":2,"u3-factor-common":1,"u3-factor-completely":2,"u3-factor-func-diff":2,"u3-factor-negative":2,"u3-factor-pst":2,"u3-factor-test":2,"u3-factor-test-evaluate":1,"u3-factor-test-find-k":2,"u3-factor-test-remainder":2,"u3-factor-trinomial":2,"u3-factor-trinomial-nonmonic":2,"u3-factor-trinomial-two-var":2,"u3-factor-two-var":2,"u3-func-diff-completely":3,"u3-func-diff-expand":1,"u3-func-diff-functions":2,"u3-func-diff-quad-inner":2,"u3-func-diff-simple":2,"u3-intercepts-find-a":3,"u3-method-choice":3,"u3-method-verify-check":2,"u3-pk-diff-squares":2,"u3-pk-gcf":2,"u3-pk-graph-form":2,"u3-pk-graph-strategy":2,"u3-pk-monomial-expand":2,"u3-pk-sqrt-eval":2,"u3-problem-designs":4,"u3-problem-model":3,"u3-problem-path":3,"u3-problem-projectile-height":3,"u3-problem-revenue":3,"u3-problem-sum-squares":3,"u3-problem-triangle":3,"u3-roots-from-graph":2,"u3-roots-zeros":1,"u3-solve-formula-radical":2,"u3-solve-fraction-roots":2,"u3-solve-nature-roots":2,"u3-solve-strategies":2,"u3-zeros-count":1,"u4-conjugate-why":3,"u4-convert-numeric":1,"u4-defined-values":2,"u4-extraneous-why":3,"u4-model-radical":3,"u4-order-radicals":2,"u4-pk-laws-integral":3,"u4-pk-laws-rational":3,"u4-pk-radical-entire":2,"u4-pk-radical-mixed":2,"u4-pk-sort-numbers":2,"u4-pk-which-is-solution":2,"u4-rationalize-binomial":3,"u4-rationalize-mono":1,"u4-root-of-square":1,"u4-roots-survive":3,"u4-simplify-ops":2,"u4-solve-radical":2,"u4-var-to-entire":1,"u4-var-to-mixed":2,"u4-verify-roots":2,"u5-add-subtract":2,"u5-complex-fraction":2,"u5-divide":2,"u5-equivalent-form":1,"u5-equivalent-restrictions":2,"u5-error-cancel":2,"u5-lcd":1,"u5-lcd-choose":2,"u5-meeting-problem":3,"u5-multiply":2,"u5-npv-basic":1,"u5-npv-quadratic":2,"u5-pk-equiv-fractions":2,"u5-pk-factor-product":3,"u5-pk-gcf":3,"u5-pk-npv-numerical":2,"u5-simplify-basic":1,"u5-simplify-evaluate":2,"u5-simplify-trinomial":2,"u5-solve-linear":2,"u5-word-problem":3,"u6-abs-context":2,"u6-distance":1,"u6-equation-from-graph":2,"u6-evaluate-abs":1,"u6-graph-features":2,"u6-invariant-points":2,"u6-no-solution":2,"u6-order-abs":1,"u6-original-from-reciprocal":3,"u6-piecewise":2,"u6-pk-fn-notation":2,"u6-pk-graph-data":2,"u6-pk-reciprocal-values":2,"u6-pk-sort-numbers":2,"u6-recip-features":2,"u6-simplify-expr":2,"u6-solve-graphical":2,"u6-solve-linear":2,"u6-solve-quadratic":3,"u6-wcr-abs-error-correction":4,"u6-wcr-drone-height":5,"u7-add-model-tickets":3,"u7-add-solution-count":2,"u7-classify-algebraic":2,"u7-context-area":2,"u7-context-projectile":3,"u7-context-roots-cr":2,"u7-graph-count":1,"u7-graph-solutions":2,"u7-inadmissible-root":3,"u7-intersection-meaning":1,"u7-model-two-numbers":3,"u7-pk-intersection":2,"u7-pk-relate":2,"u7-pk-strategy":2,"u7-pk-verify":2,"u7-solve-linquad":2,"u7-solve-quadquad":2,"u7-tangent-param":4,"u8-add-boundary-shading":3,"u8-both-hold":3,"u8-graph-linear-desc":3,"u8-inequality-design":3,"u8-model-context":3,"u8-numberline-quad":2,"u8-numberline-read":1,"u8-pk-context-graph":2,"u8-pk-graph-to-ineq":2,"u8-pk-solve-ineq-pos-div":2,"u8-pk-solve-ineq-two-step":2,"u8-point-test":2,"u8-quad-graph-id":2,"u8-quad-solve-inside":2,"u8-quad-solve-special":3,"u8-scenario-solve":2,"u8-sign-analysis-cr":2,"u8-solve-linear-basic":1,"u8-solve-linear-flip":2,"u8-wcr-ticket-fundraiser":5,"u9-add-bounce-total":3,"u9-arith-diff":1,"u9-arith-find-missing":2,"u9-arith-general-term":2,"u9-arith-graph-link":2,"u9-arith-nth-count":2,"u9-arith-series-context":2,"u9-arith-sum-formula":2,"u9-converge-check":2,"u9-crossover":3,"u9-evaluate-offers":3,"u9-geo-find-index":2,"u9-geo-nth-term":2,"u9-geo-ratio":1,"u9-geo-sum-finite":2,"u9-infinite-sum":2,"u9-pk-context-equation":2,"u9-pk-fn-notation":2,"u9-pk-laws-integral":3,"u9-pk-pattern-figure":2,"u9-pk-table-equation":2,"u9-wcr-geo-series-views":5,"u9-wcr-geo-two-terms":4};
 /* ============ Bimodal entries (generated) ============ */
 /* Built by assemble-bank.py from the BIMODAL manifests in the unit
    files (Spec-Bimodal-Questions-2026-11-19.md): entries whose
@@ -10730,4 +10947,4 @@ window.__BANK_BIMODAL={"u1-ambiguous-case":"a","u1-diagram-choice":"a","u1-exact
    the entry's level under the adopted criteria card, shown in
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
-window.__BANK_LEVELBASIS={"u1-ambiguous-case":"the taught height comparison: b sin A against a and b","u1-law-proof-steps":"explain the steps of the given proof of the sine or cosine law (7.3)","u1-reflection-points":"one recalled fact per deal: the quadrant sign pattern for the same reference angle","u2-error-complete-square":"complete the square to vertex form; the error framing does not have to be identified","u2-evaluate-claim":"compute the vertex of a revenue quadratic and compare it with the claim","u2-vertex-rule":"read the vertex from vertex form; the rule is stated by the stem's examples and applied once","u3-derive-discriminant-origin":"recall the scope and conditions of the quadratic formula's derivation (4.11)","u3-derive-formula":"the steps and reasons of the taught derivation of the quadratic formula (4.11)","u3-error-cts-nonmonic":"audit three lines of nonmonic completing the square against its standard error menu","u3-error-graph-read":"one taught graph distinction per variant (intercepts, vertex, zeros as values)","u3-factor-pst":"recognize and factor a perfect square trinomial (3.15)","u3-factor-test-explain":"apply the factor and remainder theorems to a claimed factor (3.16)","u3-factor-two-var":"extract the monomial common factor from a two-variable polynomial (3.14)","u3-func-diff-completely":"factor a^2(f(x))^2 - b^2(g(y))^2 completely: difference of squares twice, with the GCF (3.17)","u3-intercepts-find-a":"substitute a known point into the given factored form and solve for a","u3-method-choice":"select the method 4.13 names, by the equation's form","u3-method-flawed-why":"assess a method claim against the one taught criterion it turns on (4.13)","u3-problem-path":"assemble the path-area model (outer dimensions minus the garden) and solve; the canonical template","u3-problem-sum-squares":"model two numbers differing by d with a sum of squares; reject the negative root","u3-solve-fraction-roots":"solve a nonmonic quadratic by factoring (4.10)","u3-verify-methods":"recognize the correct statement of the verification doctrine (4.13)","u4-conjugate-why":"the difference-of-squares relationship behind rationalizing with the conjugate (1.15)","u4-extraneous-why":"the standard extraneous-root explanation, checked against the specific candidate","u4-model-radical":"substitute into the given radical model and evaluate, or solve it for the other variable","u5-error-cancel":"simplify by the factors-not-terms check; the error does not have to be identified","u5-meeting-problem":"the combined-speed meeting and separation template","u5-pk-multistep-rational":"prior knowledge: multi-step addition and subtraction of rationals and decimals in context","u5-solve-first-error":"audit four lines of a rational-equation solution in order for the first error","u5-word-problem":"model with a rational equation from the standard templates (cost-share, work rate, reciprocal)","u6-error-analysis":"name the standard absolute-value caution a summarized solution violates","u6-no-solution":"one recalled fact: an absolute value is never negative","u6-original-from-reciprocal":"assemble f from the reciprocal graph: asymptotes give the zeros, a marked point gives the coefficient","u7-context-roots-cr":"solve the context quadratic and apply the standard closing interpretation of the roots","u7-inadmissible-root":"solve the context system and reject the root that is negative on its face","u8-both-hold":"solve two quadratic inequalities by sign analysis and intersect the intervals","u8-error-analysis":"name the standard caution a one-line inequality solution violates","u8-inequality-design":"solve the projectile-above-a-height problem: inequality, boundary roots, span","u8-sign-analysis-cr":"sign analysis of a quadratic inequality, then count the integers in the interval (4.24)","u9-add-bounce-total":"total distance of a bouncing ball: two infinite geometric series, the first drop counted once","u9-crossover":"first strict crossing of two arithmetic sequences, with the boundary month checked","u9-derive-formulas":"the taught derivation steps, and the sum of two arithmetic general terms","u9-evaluate-offers":"apply the arithmetic series sum to two offers and subtract"};
+window.__BANK_LEVELBASIS={"u1-ambiguous-case":"the taught height comparison: b sin A against a and b","u1-ambiguous-limit":"the taught table says two triangles exist but does not decide between them; the deciding step is testing each completed sine-law solution against the limit stated in the situation","u1-ambiguous-range":"the taught height comparison: b sin A against a and b, asked in the inverse (range) form in writing","u1-law-proof-steps":"explain the steps of the given proof of the sine or cosine law (7.3)","u1-reflection-points":"one recalled fact per deal: the quadrant sign pattern for the same reference angle","u2-error-complete-square":"complete the square to vertex form; the error framing does not have to be identified","u2-evaluate-claim":"compute the vertex of a revenue quadratic and compare it with the claim","u2-vertex-rule":"read the vertex from vertex form; the rule is stated by the stem's examples and applied once","u3-derive-discriminant-origin":"recall the scope and conditions of the quadratic formula's derivation (4.11)","u3-derive-formula":"the steps and reasons of the taught derivation of the quadratic formula (4.11)","u3-error-cts-nonmonic":"audit three lines of nonmonic completing the square against its standard error menu","u3-error-graph-read":"one taught graph distinction per variant (intercepts, vertex, zeros as values)","u3-factor-pst":"recognize and factor a perfect square trinomial (3.15)","u3-factor-test-explain":"apply the factor and remainder theorems to a claimed factor (3.16)","u3-factor-two-var":"extract the monomial common factor from a two-variable polynomial (3.14)","u3-func-diff-completely":"factor a^2(f(x))^2 - b^2(g(y))^2 completely: difference of squares twice, with the GCF (3.17)","u3-intercepts-find-a":"substitute a known point into the given factored form and solve for a","u3-method-choice":"select the method 4.13 names, by the equation's form","u3-method-flawed-why":"assess a method claim against the one taught criterion it turns on (4.13)","u3-problem-designs":"setting up and solving the quadratic is taught; the untaught step is adjudicating both designs against the wall length the situation allows, including the verdict that none can be built","u3-problem-path":"assemble the path-area model (outer dimensions minus the garden) and solve; the canonical template","u3-problem-sum-squares":"model two numbers differing by d with a sum of squares; reject the negative root","u3-solve-fraction-roots":"solve a nonmonic quadratic by factoring (4.10)","u3-verify-methods":"recognize the correct statement of the verification doctrine (4.13)","u4-conjugate-why":"the difference-of-squares relationship behind rationalizing with the conjugate (1.15)","u4-extraneous-why":"the standard extraneous-root explanation, checked against the specific candidate","u4-model-radical":"substitute into the given radical model and evaluate, or solve it for the other variable","u4-roots-survive":"solving a given radical equation is taught; determining the parameter values for which both candidate roots survive is a family analysis over the two boundary conditions","u5-error-cancel":"simplify by the factors-not-terms check; the error does not have to be identified","u5-meeting-problem":"the combined-speed meeting and separation template","u5-pk-multistep-rational":"prior knowledge: multi-step addition and subtraction of rationals and decimals in context","u5-solve-first-error":"audit four lines of a rational-equation solution in order for the first error","u5-word-problem":"model with a rational equation from the standard templates (cost-share, work rate, reciprocal)","u6-error-analysis":"name the standard absolute-value caution a summarized solution violates","u6-no-solution":"one recalled fact: an absolute value is never negative","u6-original-from-reciprocal":"assemble f from the reciprocal graph: asymptotes give the zeros, a marked point gives the coefficient","u7-context-roots-cr":"solve the context quadratic and apply the standard closing interpretation of the roots","u7-inadmissible-root":"solve the context system and reject the root that is negative on its face","u8-both-hold":"solve two quadratic inequalities by sign analysis and intersect the intervals","u8-error-analysis":"name the standard caution a one-line inequality solution violates","u8-inequality-design":"solve the projectile-above-a-height problem: inequality, boundary roots, span","u8-sign-analysis-cr":"sign analysis of a quadratic inequality, then count the integers in the interval (4.24)","u9-add-bounce-total":"total distance of a bouncing ball: two infinite geometric series, the first drop counted once","u9-crossover":"first strict crossing of two arithmetic sequences, with the boundary month checked","u9-derive-formulas":"the taught derivation steps, and the sum of two arithmetic general terms","u9-evaluate-offers":"apply the arithmetic series sum to two offers and subtract"};

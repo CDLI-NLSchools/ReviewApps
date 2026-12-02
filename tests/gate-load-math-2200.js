@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Gate 1 (load) for Math 2200: chassis helpers + courses.js + the
-   assembled Math 2200 bank module evaluate cleanly; BANK has 259
+   assembled Math 2200 bank module evaluate cleanly; BANK has 269
    entries (the standalone app's count, per unit 19/17/13/15/19/16/
    12/15/16 with the November 9, 2026 pool fix additions counted in
    Units 1, 7 and 8, the November 13, 2026 ruling 8 splits counted
@@ -8,22 +8,27 @@
    authored November 13, 2026 in the step 9 scenario harvest; plus
    the November 15, 2026 prior knowledge tranche's 72 flagged
    entries, per unit 10/8/8/9/8/8/8/5/8 on top of those counts,
-   taking the per-unit totals to 29/25/66/24/27/24/20/20/24 and
+   taking the per-unit totals to 29/25/66/24/27/26/22/22/28 and
    the flagged set, with the three entries flagged November 13,
    2026, to the pinned 75 below; plus the November 19, 2026 Bank
    Strengthening Programme pass 5 additions, 45 entries all in
    Unit 3, counted in the Unit 3 total of 66 above);
-   window.__BANK_CRMARKS has 172 keys (the
+   window.__BANK_CRMARKS has 158 keys (the
    standalone bank source's own CR_MARKS map at the end of
    bank-src.js, carried as manifest comments derived from that map
    itself, plus the 45 pass 5 manifest lines in bank-u3.js,
-   denominations 1x29, 2x89, 3x50, 4x4, marks summing to
-   373); every registered indicator has entries and no entry uses
+   denominations 1x29, 2x84, 3x38, 4x4, 5x3, marks summing to
+   342); every registered indicator has entries and no entry uses
    an unregistered code; every entry generates a prompt in this
    shell and every multiple choice generation has exactly four
    options. The bank sources were cut from the standalone's
    bank-src.js (its maintained, assembled bank), not from its
-   tranche drafts, which differ from it. */
+   tranche drafts, which differ from it. Amended November 20,
+   2026 at the bimodal build landing: the build added ten entries
+   (Units 6 to 9) and moved nineteen entries out of the CR
+   manifest while five written entries joined it, taking the bank
+   to 269, the manifest to 158 keys and the per-unit totals of
+   Units 6 to 9 to 26/22/22/28. */
 const fs = require("fs");
 const ROOT = "/home/hatch/workspace/review-app-unified";
 const fails = [];
@@ -50,25 +55,37 @@ var BANK = [];
 function E(id, unit, indicators, level, kind, gen) { BANK.push({ id, unit, indicators, level, kind, gen }); }
 eval(fs.readFileSync(ROOT + "/banks/math-2200.js", "utf8"));
 
-ok(BANK.length === 259, "BANK has 259 entries, saw " + BANK.length);
+/* Pin update, December 2, 2026 (Route 2 Math 2200 mid-course build):
+   four written entries added (u1-ambiguous-range 3 marks, u1-ambiguous-limit
+   4, u3-problem-designs 4, u4-roots-survive 3), taking the bank to 273, the
+   CR manifest to 213 keys and 467 marks, denominations 3x51 and 4x5, and
+   the per-unit totals of Units 1, 3 and 4 to 31, 67 and 25. Values verified
+   from the assembled bank the same day. */
+ok(BANK.length === 273, "BANK has 273 entries, saw " + BANK.length);
 const cr = window.__BANK_CRMARKS || {};
 const crKeys = Object.keys(cr);
-ok(crKeys.length === 172, "__BANK_CRMARKS has 172 keys, saw " + crKeys.length);
+/* Pin update, November 20, 2026 (reverse bimodal registration, Level 2): census pins updated to the bank after the registration of the 52 strippable entries (29 class a, 23 class b, 115 marks) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathematics 2200: CR manifest 210 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+/* Pin update, November 25, 2026: u3-derive-formula (4 marks) was
+   unflagged as a written question on Jason's drop-in flag (its variants
+   ask what the next step is, unanswerable without the choices); the
+   manifest drops to 209 keys and 453 marks. Values verified from the
+   assembled bank the same day. */
+ok(crKeys.length === 213, "__BANK_CRMARKS has 213 keys, saw " + crKeys.length);
 const bankIds = new Set(BANK.map(e => e.id));
 ok(crKeys.every(k => bankIds.has(k)), "every CR key is a bank entry id");
 ok(bankIds.size === BANK.length, "entry ids are unique");
 const denom = {};
 let crSum = 0;
 crKeys.forEach(k => { denom[cr[k]] = (denom[cr[k]] || 0) + 1; crSum += cr[k]; });
-ok(JSON.stringify(denom) === JSON.stringify({ 1: 29, 2: 89, 3: 50, 4: 4 }), "CR denominations (the standalone map 1x24, 2x68, 3x31, 4x4, plus the November 19, 2026 pass 5 additions 1x5, 2x21, 3x19), saw " + JSON.stringify(denom));
-ok(crSum === 373, "CR marks sum to 373, saw " + crSum);
-ok(cr["u1-quadrant"] === 1 && cr["u2-evaluate-claim"] === 4 && cr["u3-derive-formula"] === 4 && cr["u7-tangent-param"] === 4 && cr["u9-derive-formulas"] === 4 && cr["u8-inequality-design"] === 3 && cr["u1-terminal-point-cr"] === 3 && cr["u4-rationalize-binomial"] === 3,
-   "CR spot values match the standalone map (u1-quadrant 1, u2-evaluate-claim 4, u3-derive-formula 4, u7-tangent-param 4, u9-derive-formulas 4, u8-inequality-design 3, u1-terminal-point-cr 3, u4-rationalize-binomial 3)");
+ok(JSON.stringify(denom) === JSON.stringify({ 1: 29, 2: 125, 3: 51, 4: 5, 5: 3 }), "CR denominations (the standalone map 1x24, 2x68, 3x31, 4x4, plus the November 19, 2026 pass 5 additions 1x5, 2x21, 3x19, plus the November 19, 2026 bimodal build: nineteen entries out at 2x5, 3x12, 4x2 and five written entries in at 4x2, 5x3, minus the November 25, 2026 removal of u3-derive-formula at 4 marks, plus the December 2, 2026 Route 2 build: four written entries in at 3x2, 4x2), saw " + JSON.stringify(denom));
+ok(crSum === 467, "CR marks sum to 467, saw " + crSum);
+ok(cr["u1-quadrant"] === 1 && cr["u7-tangent-param"] === 4 && cr["u8-inequality-design"] === 3 && cr["u1-terminal-point-cr"] === 3 && cr["u4-rationalize-binomial"] === 3 && cr["u6-wcr-drone-height"] === 5 && cr["u9-wcr-geo-series-views"] === 5,
+   "CR spot values match the standalone map (u1-quadrant 1, u7-tangent-param 4, u8-inequality-design 3, u1-terminal-point-cr 3, u4-rationalize-binomial 3), with two bimodal-build written entries (u6-wcr-drone-height 5, u9-wcr-geo-series-views 5) in place of u2-evaluate-claim and u9-derive-formulas, which the build moved out of the manifest");
 
 const census = {}, perUnit = {};
 BANK.forEach(e => { perUnit[e.unit] = (perUnit[e.unit] || 0) + 1; e.indicators.forEach(c => { census[c] = (census[c] || 0) + 1; }); });
-const wantPerUnit = { 1: 29, 2: 25, 3: 66, 4: 24, 5: 27, 6: 24, 7: 20, 8: 20, 9: 24 };
-ok(JSON.stringify(perUnit) === JSON.stringify(wantPerUnit), "per-unit counts match the standalone plus the PK tranche and the November 19, 2026 pass 5 additions (29/25/66/24/27/24/20/20/24), saw " + JSON.stringify(perUnit));
+const wantPerUnit = { 1: 31, 2: 25, 3: 67, 4: 25, 5: 27, 6: 26, 7: 22, 8: 22, 9: 28 };
+ok(JSON.stringify(perUnit) === JSON.stringify(wantPerUnit), "per-unit counts match the standalone plus the PK tranche and the November 19, 2026 pass 5 additions, plus the bimodal build additions in Units 6 to 9, plus the December 2, 2026 Route 2 build in Units 1, 3 and 4 (31/25/67/25/27/26/22/22/28), saw " + JSON.stringify(perUnit));
 
 /* The prior knowledge pin (Nov 15, 2026, the PK tranche): the
    flagged set is exactly these 75 entries (the 72 tranche entries

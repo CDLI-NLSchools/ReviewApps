@@ -36,6 +36,7 @@
 // CRMARKS: u3-intercepts-find-a=3
 // CRMARKS: u3-method-choice=3
 // CRMARKS: u3-method-verify-check=2
+// CRMARKS: u3-problem-designs=4
 // CRMARKS: u3-problem-model=3
 // CRMARKS: u3-problem-path=3
 // CRMARKS: u3-problem-projectile-height=3
@@ -2594,4 +2595,63 @@ E("u3-problem-path",3,["4.15"], 2,"gen",function(){
     "\\[ \\begin{aligned} (" + W + " + 2x)(" + H + " + 2x) - " + (W*H) + " &= " + PA + " \\\\ 4x^2 + " + (2*S) + "x - " + PA + " &= 0 \\\\ x &= \\frac{-" + (2*S) + " \\pm \\sqrt{" + (2*S) + "^2 + 16(" + PA + ")}}{8} \\\\ &= \\frac{-" + (2*S) + " \\pm " + (2*S + 8*x) + "}{8} \\end{aligned} \\]" +
     "The two values are \\(x = " + x + "\\) and \\(x = " + fmt(-(S/2) - x, 2) + "\\). A width cannot be negative, so the width is <b>" + x + " m</b>.",
     {W:W, H:H, x:x, PA:PA});
+});
+
+/* ---------- 4.15: how many designs survive the wall? (L3, Route 2 Sketch 2B) ---------- */
+// Route 2 build, December 2, 2026. Approved by Jason December 1, 2026 ("that's a
+// keeper"), with the rotation-objection sentence carried in the worked solution.
+// Both roots are distinct and positive and both designs geometrically valid on
+// every deal; the wall length dealt falls in one of three rotating bands (both
+// designs stand / exactly one stands / none stand), each at least 2 m clear of
+// both critical lengths. Square designs are excluded (x2 = 2 x1), which also
+// keeps each design's side along the wall at least its depth, so a rejected
+// design turned around would always need more material than there is.
+// LEVELBASIS: u3-problem-designs=setting up and solving the quadratic is taught; the untaught step is adjudicating both designs against the wall length the situation allows, including the verdict that none can be built
+E("u3-problem-designs",3,["4.15"],3,"gen",function(){
+  var DR=[
+    {who:"A farmer",thing:"a rectangular pen",wall:"barn",mat:"fencing",verb:"encloses"},
+    {who:"A gardener",thing:"a rectangular garden",wall:"house",mat:"fencing",verb:"encloses"},
+    {who:"A homeowner",thing:"a rectangular deck",wall:"cottage",mat:"railing",verb:"covers"}
+  ];
+  var deal=null,tries=0;
+  while(!deal&&tries<900){tries++;
+    var x1=ri(3,8), x2=x1+ri(2,4);
+    if(x2>=2*x1) continue;
+    var F=2*(x1+x2), S=2*x1*x2, w1=2*x2, w2=2*x1;
+    var band=pick(["both","one","none"]), L;
+    if(band==="both"){ L=w1+ri(2,6); }
+    else if(band==="one"){ if(w1-2<w2+2) continue; L=ri(w2+2,w1-2); }
+    else { L=w2-ri(2,5); if(L<5) continue; }
+    deal={x1:x1,x2:x2,F:F,S:S,w1:w1,w2:w2,band:band,L:L};
+  }
+  var d=deal, dr=pick(DR);
+  function testDesign(x,w){
+    var head="Design with depth "+x+" m: the side along the "+dr.wall+" is "+d.F+" - 2("+x+") = "+w+" m. ";
+    if(w<=d.L) return {ok:true, text:head+"Since "+w+" <= "+d.L+", this design fits the wall."};
+    return {ok:false, text:head+"Since "+w+" > "+d.L+", this design cannot be built. It cannot be turned around to fit either: the "+dr.mat+" total fixes which side lies against the "+dr.wall+", and turned around it would need "+x+" + 2("+w+") = "+(x+2*w)+" m of "+dr.mat+", more than the "+d.F+" m there is."};
+  }
+  var t1=testDesign(d.x1,d.w1), t2=testDesign(d.x2,d.w2);
+  var verdict, answers;
+  if(d.band==="both"){
+    verdict="both designs can be built: "+d.x1+" m deep by "+d.w1+" m along the "+dr.wall+", or "+d.x2+" m deep by "+d.w2+" m along the "+dr.wall;
+    answers=[verdict,"both designs can be built","both",d.x1+" m by "+d.w1+" m or "+d.x2+" m by "+d.w2+" m"];
+  } else if(d.band==="one"){
+    verdict="exactly one design can be built: "+d.x2+" m deep by "+d.w2+" m along the "+dr.wall;
+    answers=[verdict,d.x2+" m deep by "+d.w2+" m",d.x2+" by "+d.w2,"one design: "+d.x2+" m deep, "+d.w2+" m along the wall"];
+  } else {
+    verdict="neither design can be built";
+    answers=[verdict,"none","no design can be built","the layout cannot be built as specified"];
+  }
+  var prompt=dr.who+" builds "+dr.thing+" against a "+dr.wall+", using all "+d.F+" m of "+dr.mat+" for the three sides away from the "+dr.wall+", and it "+dr.verb+" "+d.S+" square metres. "+
+    "The length of "+dr.wall+" wall available is "+d.L+" m. "+
+    "Determine which designs can be built, giving the depth and the length of the side along the "+dr.wall+" for each design that can be built. If no design can be built, say so and explain why. (4 marks)";
+  var sol="Let the depth be \\(x\\) m, so the side along the "+dr.wall+" is \\((" + d.F + " - 2x)\\) m. The area gives:"+
+    "\\[ \\begin{aligned} x(" + d.F + " - 2x) &= " + d.S + " \\\\ x^2 - " + (d.F/2) + "x + " + (d.S/2) + " &= 0 \\\\ (x - " + d.x1 + ")(x - " + d.x2 + ") &= 0 \\end{aligned} \\]"+
+    "So \\(x = " + d.x1 + "\\) or \\(x = " + d.x2 + "\\): two designs use all the "+dr.mat+" and give the required area. "+
+    t1.text+" "+t2.text+" "+
+    (d.band==="none"
+      ? "The wall available ("+d.L+" m) is shorter than either design's side along the "+dr.wall+" ("+d.w2+" m and "+d.w1+" m), so the layout cannot be built as specified. So <b>"+verdict+"</b>."
+      : "So <b>"+verdict+"</b>.");
+  return textq(prompt,answers,sol,
+    {x1:d.x1,x2:d.x2,F:d.F,S:d.S,w1:d.w1,w2:d.w2,band:d.band,L:d.L,dr:DR.indexOf(dr)});
 });

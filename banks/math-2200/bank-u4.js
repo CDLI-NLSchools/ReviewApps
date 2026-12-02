@@ -8,6 +8,7 @@
 // CRMARKS: u4-rationalize-binomial=3
 // CRMARKS: u4-rationalize-mono=1
 // CRMARKS: u4-root-of-square=1
+// CRMARKS: u4-roots-survive=3
 // CRMARKS: u4-simplify-ops=2
 // CRMARKS: u4-solve-radical=2
 // CRMARKS: u4-var-to-entire=1
@@ -540,6 +541,33 @@ E("u4-extraneous-why",4,["1.19"], 2,"gen",function(){
     ""+s,[""+r,"Both values","Neither value"],
     "Substitute each value into the original equation. At \\(x = "+r+"\\): the left side is \\(\\sqrt{"+(r+b)+"} = \\sqrt{"+((r-c)*(r-c))+"} = "+(r-c)+"\\) and the right side is \\("+r+" - "+c+" = "+(r-c)+"\\), so it checks. At \\(x = "+s+"\\): the left side is \\(\\sqrt{"+(k*k)+"} = "+k+"\\) but the right side is \\("+s+" - "+c+" = "+(-k)+"\\), so it fails. The extraneous value is <b>\\(x = "+s+"\\)</b>.",
     {c:c,k:k,s:s,r:r,shape:shape});
+});
+
+/* ---------- 1.17 + 1.19: for which k do both roots survive? (L3, Route 2 Sketch 3) ---------- */
+// Route 2 build, December 2, 2026. Sketch 3 from the extension plan, approved
+// by Jason December 2, 2026. A family analysis over two boundary conditions:
+// the discriminant must be non-negative (setting the lower endpoint) and the
+// smaller candidate must clear the restriction x >= c (setting the upper).
+// LEVELBASIS: u4-roots-survive=solving a given radical equation is taught; determining the parameter values for which both candidate roots survive is a family analysis over the two boundary conditions
+E("u4-roots-survive",4,["1.17","1.19"],3,"gen",function(){
+  var c=pick([1,2,3,4]);
+  var lo=-(4*c+1)/4, hi=-c;
+  var loFrac="-\\frac{"+(4*c+1)+"}{4}", loDec=fmt(lo,2);
+  var prompt="Consider the equation \\(\\sqrt{x + k} = x - "+c+"\\), where k is a constant. "+
+    "Determine the values of k for which the equation has two valid solutions. "+
+    "A solution is valid if it satisfies the original equation. (3 marks)";
+  var sol="Squaring both sides gives \\(x + k = (x - "+c+")^2\\), so "+
+    "\\[ x^2 - "+(2*c+1)+"x + ("+(c*c)+" - k) = 0 \\]"+
+    "The candidates are \\(x = \\frac{"+(2*c+1)+" \\pm \\sqrt{"+(4*c+1)+" + 4k}}{2}\\). Two conditions must both hold. "+
+    "First, the candidates must be real, so the discriminant must be non-negative: \\("+(4*c+1)+" + 4k \\ge 0\\), giving \\(k \\ge "+loFrac+"\\). "+
+    "Second, a candidate is valid only if it satisfies the original equation. The left side is a square root, so it is never negative; a valid solution must make the right side non-negative too, that is, \\(x \\ge "+c+"\\). "+
+    "The smaller candidate is \\(\\frac{"+(2*c+1)+" - \\sqrt{"+(4*c+1)+" + 4k}}{2}\\), and requiring it to be at least "+c+" gives \\(\\sqrt{"+(4*c+1)+" + 4k} \\le 1\\), so \\("+(4*c+1)+" + 4k \\le 1\\) and \\(k \\le "+hi+"\\). "+
+    "Check the upper endpoint, \\(k = "+hi+"\\): the equation is \\(\\sqrt{x - "+c+"} = x - "+c+"\\), with solutions \\(x = "+c+"\\) and \\(x = "+(c+1)+"\\), and both satisfy the original equation (\\(\\sqrt{0} = 0\\) and \\(\\sqrt{1} = 1\\)). "+
+    "So the equation has two valid solutions exactly when <b>\\("+loFrac+" \\le k \\le "+hi+"\\)</b>.";
+  return textq(prompt,
+    [loDec+" <= k <= "+hi, "-"+(4*c+1)+"/4 <= k <= "+hi, loDec+" ≤ k ≤ "+hi, loDec+"<=k<="+hi, "between "+loDec+" and "+hi],
+    sol,
+    {c:c, lo:lo, hi:hi});
 });
 
 /* ---------- 1.20: model a situation with a radical equation (L2) ---------- */

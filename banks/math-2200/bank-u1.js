@@ -1,5 +1,7 @@
 // Math 2200 Unit 1 Trigonometry question bank
 // CRMARKS: u1-ambiguous-case=3
+// CRMARKS: u1-ambiguous-limit=4
+// CRMARKS: u1-ambiguous-range=3
 // CRMARKS: u1-axis-ratios=2
 // CRMARKS: u1-context-distance=3
 // CRMARKS: u1-cosine-law=2
@@ -90,6 +92,35 @@ function u1armSVG(deg) { /* axes, unit circle, rotation arc and terminal arm for
   out += '<path d="M ' + (cx + 38) + ' ' + cy + ' A 38 38 0 ' + large + ' ' + sweep + ' ' + fmt(ax, 1) + ' ' + fmt(ay, 1) + '" fill="none" stroke="' + FIG_ACC + '" stroke-width="2"/>';
   out += '<line x1="' + cx + '" y1="' + cy + '" x2="' + fmt(ex, 1) + '" y2="' + fmt(ey, 1) + '" stroke="' + FIG_INK + '" stroke-width="2.2"/>';
   out += '<circle cx="' + fmt(ex, 1) + '" cy="' + fmt(ey, 1) + '" r="3.2" fill="' + FIG_ALT + '"/>';
+  return out + '</svg>';
+}
+
+function u1siteSVG(A, b) { /* Route 2 Sketch 1B partial diagram, givens only (Jason's
+   condition, December 1, 2026): the depot point A, the tower point C with the
+   A to C distance labelled, the service road as a ray from A, and the angle at A
+   marked. The hut position, the candidate triangles, any distance arc and the
+   limit are never drawn. */
+  var W = 360, H = 250, ox = 52, oy = 198;
+  var rad = A * Math.PI / 180;
+  var sc = Math.min(13, 212 / (b * Math.cos(rad)), 168 / (b * Math.sin(rad)));
+  var cx = ox + b * Math.cos(rad) * sc, cy = oy - b * Math.sin(rad) * sc;
+  var roadEnd = ox + 272;
+  var out = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram: depot at A, tower at C, service road from A">';
+  out += '<line x1="' + ox + '" y1="' + oy + '" x2="' + roadEnd + '" y2="' + oy + '" stroke="' + FIG_INK + '" stroke-width="2.4"/>';
+  out += '<path d="M ' + roadEnd + ' ' + oy + ' l -11 -5.5 l 0 11 z" fill="' + FIG_INK + '"/>';
+  out += '<line x1="' + ox + '" y1="' + oy + '" x2="' + fmt(cx, 1) + '" y2="' + fmt(cy, 1) + '" stroke="' + FIG_ACC + '" stroke-width="1.8" stroke-dasharray="7 5"/>';
+  var ar = 44, ax = ox + ar * Math.cos(rad), ay = oy - ar * Math.sin(rad);
+  out += '<path d="M ' + (ox + ar) + ' ' + oy + ' A ' + ar + ' ' + ar + ' 0 0 0 ' + fmt(ax, 1) + ' ' + fmt(ay, 1) + '" fill="none" stroke="' + FIG_ALT + '" stroke-width="2"/>';
+  out += '<circle cx="' + ox + '" cy="' + oy + '" r="4" fill="' + FIG_INK + '"/>';
+  out += '<circle cx="' + fmt(cx, 1) + '" cy="' + fmt(cy, 1) + '" r="4" fill="' + FIG_INK + '"/>';
+  var mx = (ox + cx) / 2, my = (oy + cy) / 2;
+  var lx = mx - Math.sin(rad) * 17, ly = my - Math.cos(rad) * 17;
+  out += '<text x="' + fmt(lx, 1) + '" y="' + fmt(ly, 1) + '" font-size="14" font-weight="bold" fill="' + FIG_ACC + '" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="middle" dominant-baseline="central" transform="rotate(' + fmt(-A, 1) + ' ' + fmt(lx, 1) + ' ' + fmt(ly, 1) + ')">' + b + ' km</text>';
+  var gx = ox + 64 * Math.cos(rad / 2), gy = oy - 64 * Math.sin(rad / 2);
+  out += '<text x="' + fmt(gx, 1) + '" y="' + fmt(gy, 1) + '" font-size="14" font-weight="bold" fill="' + FIG_ALT + '" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="middle" dominant-baseline="central">' + A + '°</text>';
+  out += _txt(ox - 2, oy + 24, "A (depot)", 13, false, "middle");
+  out += _txt(cx + 9, cy - 2, "C (tower)", 13, false, "start");
+  out += '<text x="' + (roadEnd - 34) + '" y="' + (oy + 25) + '" font-size="12.5" font-style="italic" fill="' + FIG_INK + '" text-anchor="middle">service road</text>';
   return out + '</svg>';
 }
 
@@ -510,6 +541,104 @@ E("u1-ambiguous-case", 1, ["7.5"], 2, "gen", function () {
     key, dis,
     expl + " So <b>" + key.charAt(0).toLowerCase() + key.slice(1) + "</b>.",
     { mode: mode, A: A, b: b, a: a });
+});
+
+/* ---- 7.5: the ambiguous case, the range of a giving two triangles (Route 2 Sketch 1, at Level 2) ---- */
+// Route 2 build, December 2, 2026. Sketch 1 from the extension plan, built at
+// Level 2 on Jason's December 1, 2026 ruling: the textbook treatment of 7.5
+// tabulates the ambiguous case in exactly this range form, so determining the
+// range is the taught procedure, asked here in the inverse direction in writing.
+// LEVELBASIS: u1-ambiguous-range=the taught height comparison: b sin A against a and b, asked in the inverse (range) form in writing
+E("u1-ambiguous-range", 1, ["7.5"], 2, "gen", function () {
+  var A = pick([28, 30, 32, 35, 38, 40, 42, 45, 48, 50, 55, 60]);
+  var b = pick([10, 12, 14, 15, 16, 18, 20, 22, 24]);
+  var h = b * Math.sin(A * Math.PI / 180);
+  var hS = fmt(h, 1);
+  var prompt = "In triangle ABC, angle A is " + A + "° and side b is " + b + " cm. Side a can be any positive length. " +
+    "Determine the values of a for which exactly two different triangles satisfy these measurements. " +
+    "State what happens when a is equal to each endpoint of your range. (3 marks)";
+  var sol = "The altitude from the third vertex is \\(h = b \\sin A = " + b + " \\sin " + A + "^\\circ \\approx " + hS + "\\) cm. " +
+    "Side a swings from the vertex at A: it can meet the base in two positions exactly when it is longer than the altitude but shorter than side b, that is, when \\(" + hS + " < a < " + b + "\\). " +
+    "At the lower endpoint, \\(a = " + hS + "\\), side a just reaches the base and forms a single right-angled triangle. " +
+    "At the upper endpoint, \\(a = " + b + "\\), sides a and b are equal and there is again one triangle; for larger a there is still one triangle, and for a below " + hS + " there is none. " +
+    "So exactly two different triangles satisfy the measurements when <b>" + hS + " < a < " + b + "</b>.";
+  return textq(prompt,
+    [hS + " < a < " + b, hS + "<a<" + b, "between " + hS + " and " + b, hS + " to " + b, hS + " < x < " + b],
+    sol,
+    { A: A, b: b, h: +hS, lo: +hS, hi: b });
+});
+
+/* ---- 7.5: the ambiguous case in a situation; the limit rules one out (Route 2 Sketch 1B) ---- */
+// Route 2 build, December 2, 2026. Approved by Jason December 1, 2026 with the
+// partial-diagram condition carried by u1siteSVG: the figure shows the givens
+// only; the hut position, the candidate triangles and the limit are never drawn.
+// The limit sits at least 1 km from both candidate sites on every deal; deals
+// rotate which solution the limit rules out, and a share of deals place the
+// limit beyond both candidates, where either site works.
+// LEVELBASIS: u1-ambiguous-limit=the taught table says two triangles exist but does not decide between them; the deciding step is testing each completed sine-law solution against the limit stated in the situation
+E("u1-ambiguous-limit", 1, ["7.5"], 3, "gen", function () {
+  function mk(A, b, a, band, L) {
+    var sinA = Math.sin(A * Math.PI / 180);
+    var s = b * sinA / a;
+    if (!(s > 0 && s < 1)) return null;
+    var B1 = Math.asin(s) * 180 / Math.PI, B2 = 180 - B1;
+    var cNear = a * Math.sin((B1 - A) * Math.PI / 180) / sinA;
+    var cFar = a * Math.sin((180 - A - B1) * Math.PI / 180) / sinA;
+    if (!(cFar > cNear)) return null;
+    if (band === "either") { if (L < cFar + 1) return null; }
+    else if (!(L >= cNear + 1 && L <= cFar - 1)) return null;
+    return { A: A, b: b, a: a, sB: s, B1: B1, B2: B2, cNear: cNear, cFar: cFar, band: band, L: L };
+  }
+  var deal = null, tries = 0;
+  while (!deal && tries < 900) {
+    tries++;
+    var A = pick([25, 30, 35, 40, 45, 50, 55, 60]);
+    var b = pick([10, 12, 14, 15, 16, 18, 20]);
+    var sinA = Math.sin(A * Math.PI / 180), h = b * sinA;
+    var a = Math.round((h + (0.3 + 0.4 * Math.random()) * (b - h)) * 2) / 2;
+    if (!(a > h + 0.4 && a < b - 0.4)) continue;
+    var s0 = b * sinA / a; if (s0 >= 1) continue;
+    var B1 = Math.asin(s0) * 180 / Math.PI;
+    var cN = a * Math.sin((B1 - A) * Math.PI / 180) / sinA;
+    var cF = a * Math.sin((180 - A - B1) * Math.PI / 180) / sinA;
+    if (cF - cN < 4) continue;
+    var band = pick(["farOut", "nearOut", "either"]);
+    var L;
+    if (band === "either") { L = Math.ceil(cF + 1 + Math.random() * 3); }
+    else { var lo = Math.ceil(cN + 1), hi = Math.floor(cF - 1); if (hi < lo) continue; L = ri(lo, hi); }
+    deal = mk(A, b, a, band, L);
+  }
+  if (!deal) deal = mk(40, 12, 9, "farOut", 10);
+  var d = deal;
+  var limitText, verdict, testText;
+  if (d.band === "farOut") {
+    limitText = "A protected wetland begins " + d.L + " km from the depot along the road and continues onward. The hut cannot be built in the wetland.";
+    verdict = "the hut is built " + fmt(d.cNear, 1) + " km from the depot";
+    testText = "The site " + fmt(d.cFar, 1) + " km from the depot lies in the wetland, which begins at " + d.L + " km, so it cannot be used even though it satisfies the measurements. The site " + fmt(d.cNear, 1) + " km from the depot is before the wetland.";
+  } else if (d.band === "nearOut") {
+    limitText = "No building is permitted within the first " + d.L + " km from the depot, where the road passes a school. The hut must be built beyond that stretch.";
+    verdict = "the hut is built " + fmt(d.cFar, 1) + " km from the depot";
+    testText = "The site " + fmt(d.cNear, 1) + " km from the depot lies inside the no-building stretch, which runs to " + d.L + " km, so it cannot be used even though it satisfies the measurements. The site " + fmt(d.cFar, 1) + " km from the depot is beyond that stretch.";
+  } else {
+    limitText = "A protected wetland begins " + d.L + " km from the depot along the road and continues onward. The hut cannot be built in the wetland.";
+    verdict = "either site can be used: " + fmt(d.cNear, 1) + " km or " + fmt(d.cFar, 1) + " km from the depot";
+    testText = "The wetland begins at " + d.L + " km, beyond both sites, so neither site is in the wetland.";
+  }
+  var prompt = "A straight service road runs from a depot at A. A communications tower stands at C, " + d.b + " km from A, and the road makes an angle of " + d.A + "° with the line from A to the tower. " +
+    "A relay hut is to be built on the road exactly " + fmt(d.a, 1) + " km from the tower. " + limitText + " " +
+    "Determine where along the road the hut can be built, giving the distance from the depot. (4 marks)";
+  var sol = "Work in triangle ABC, with the hut at B. By the sine law, \\(\\sin B = \\frac{" + d.b + " \\sin " + d.A + "^\\circ}{" + fmt(d.a, 1) + "} \\approx " + fmt(d.sB, 3) + "\\), so \\(B \\approx " + fmt(d.B1, 1) + "^\\circ\\) or \\(B \\approx " + fmt(d.B2, 1) + "^\\circ\\): the measurements fit two triangles. " +
+    "If \\(B \\approx " + fmt(d.B1, 1) + "^\\circ\\), then \\(C \\approx " + fmt(180 - d.A - d.B1, 1) + "^\\circ\\) and the sine law gives the distance from A as \\(\\frac{" + fmt(d.a, 1) + " \\sin " + fmt(180 - d.A - d.B1, 1) + "^\\circ}{\\sin " + d.A + "^\\circ} \\approx " + fmt(d.cFar, 1) + "\\) km. " +
+    "If \\(B \\approx " + fmt(d.B2, 1) + "^\\circ\\), then \\(C \\approx " + fmt(180 - d.A - d.B2, 1) + "^\\circ\\) and the distance from A is \\(\\frac{" + fmt(d.a, 1) + " \\sin " + fmt(180 - d.A - d.B2, 1) + "^\\circ}{\\sin " + d.A + "^\\circ} \\approx " + fmt(d.cNear, 1) + "\\) km. " +
+    testText + " So <b>" + verdict + "</b>.";
+  var sv = d.band === "farOut" ? d.cNear : d.cFar;
+  var answers = d.band === "either"
+    ? [verdict, fmt(d.cNear, 1) + " km or " + fmt(d.cFar, 1) + " km", fmt(d.cNear, 1) + " or " + fmt(d.cFar, 1), "either " + fmt(d.cNear, 1) + " km or " + fmt(d.cFar, 1) + " km"]
+    : [verdict, fmt(sv, 1) + " km from the depot", fmt(sv, 1) + " km", fmt(sv, 1)];
+  var q = textq(prompt, answers, sol,
+    { A: d.A, b: d.b, a: d.a, sB: +fmt(d.sB, 3), B1: +fmt(d.B1, 1), B2: +fmt(d.B2, 1), cNear: +fmt(d.cNear, 1), cFar: +fmt(d.cFar, 1), band: d.band, L: d.L });
+  q.figure = u1siteSVG(d.A, d.b);
+  return q;
 });
 
 /* ---- 7.3: steps in the proofs of the sine law and cosine law ---- */
