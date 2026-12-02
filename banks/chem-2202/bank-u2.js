@@ -1635,6 +1635,7 @@ E("u2-54", 2, ["6.12"], 2, "gen", function () {
   return mcq("Why does ice in contact with a solution of " + s + ", as when salt is " + ctx + ", melt below 0 °C?", correct1, ds1, "Pure ice melts at 0 °C because water molecules leave and join its crystal at equal rates there. Dissolved particles of " + s + " get in the way of water molecules settling into the ordered ice crystal, so the balance point shifts to a lower temperature. The melting point of the ice is depressed by the dissolved solute.", { salt: s, ctx: ctx });
 });
 
+// Alignment audit Group 5, December 2, 2026: reworked from quantitative to qualitative (F-21). The entry previously required multiplying a mol/L concentration by the particles per formula unit; the ranking is now decided from particle counts and relative amounts stated in words, matching the qualitative Focus of 6.12.
 E("u2-55", 2, ["6.12"], 2, "gen", function () {
   var solutes = [
     { f: "sugar (does not split into ions)", p: 1 }, { f: "glucose (does not split into ions)", p: 1 },
@@ -1642,19 +1643,46 @@ E("u2-55", 2, ["6.12"], 2, "gen", function () {
     { f: "calcium chloride (splits into 3 particles)", p: 3 }, { f: "magnesium chloride (splits into 3 particles)", p: 3 },
     { f: "sodium sulfate (splits into 3 particles)", p: 3 }
   ];
-  var concs = [0.5, 1.0, 1.5, 2.0];
-  var a = pick(solutes), b = pick(solutes), ca = pick(concs), cb = pick(concs), tries = 0;
-  while ((a === b && ca === cb) || a.p * ca === b.p * cb) { b = pick(solutes); cb = pick(concs); if (++tries > 40) { cb = ca === 2.0 ? 0.5 : 2.0; b = solutes[0] === a ? solutes[2] : solutes[0]; } }
-  var aWins = a.p * ca > b.p * cb;
+  var pWord = { 1: "one particle", 2: "two particles", 3: "three particles" };
+  var a = pick(solutes), b = pick(solutes), ma = 1, mb = 1, tries = 0;
+  while (a.p * ma === b.p * mb) {
+    a = pick(solutes); b = pick(solutes);
+    var pat = ri(0, 2); ma = pat === 1 ? 2 : 1; mb = pat === 2 ? 2 : 1;
+    if (++tries > 60) { a = solutes[0]; b = solutes[4]; ma = 1; mb = 1; }
+  }
+  var aWins = a.p * ma > b.p * mb;
   var winner = aWins ? "Solution A" : "Solution B";
-  var correct = winner + ", because it has the greater total concentration of dissolved particles";
+  var loser = aWins ? "Solution B" : "Solution A";
+  var wSolute = aWins ? a : b, lSolute = aWins ? b : a;
+  var wMult = aWins ? ma : mb, lMult = aWins ? mb : ma;
+  var stem;
+  if (ma === 1 && mb === 1) {
+    stem = "Solution A and Solution B are made by dissolving the same number of formula units of two solutes in equal volumes of water. Solution A contains " + a.f + ". Solution B contains " + b.f + ".";
+  } else if (ma === 2) {
+    stem = "Solution A is made by dissolving twice as many formula units of " + a.f + " as Solution B contains of " + b.f + ", in equal volumes of water.";
+  } else {
+    stem = "Solution B is made by dissolving twice as many formula units of " + b.f + " as Solution A contains of " + a.f + ", in equal volumes of water.";
+  }
+  var correct = winner + ", because it has the greater total number of dissolved particles";
   var ds = shuffle([
-    (aWins ? "Solution B" : "Solution A") + ", because it has the greater total concentration of dissolved particles",
+    loser + ", because it has the greater total number of dissolved particles",
     "Both solutions give the same melting point, because equal volumes of solution always behave the same way",
     "Pure water with no solute, because adding solute always raises the melting point of ice",
     winner + ", because its solute has the greatest molar mass of the two solutes"
   ].filter(function (x) { return x !== correct; })).slice(0, 3);
-  return mcq("Solution A is made with " + F3(ca) + " mol/L of " + a.f + ". Solution B is made with " + F3(cb) + " mol/L of " + b.f + ". Equal samples of ice are placed in each solution. Which solution gives the lower melting point for the ice?", correct, ds, "The size of the melting point lowering depends on the total concentration of dissolved particles, counting each ion separately when a solute splits in solution. Solution A has " + F3(ca) + " x " + a.p + " = " + F3(a.p * ca) + " mol/L of particles, and solution B has " + F3(cb) + " x " + b.p + " = " + F3(b.p * cb) + " mol/L of particles. The solution with more particles per litre, " + winner + ", lowers the melting point more.", { a: a.f, b: b.f });
+  var reason;
+  if (wMult === lMult) {
+    reason = "The two solutions hold the same number of formula units, so the count is decided by the particles each formula unit releases: each formula unit of the solute in " + winner + " gives " + pWord[wSolute.p] + ", while each formula unit of the solute in " + loser + " gives " + pWord[lSolute.p] + ", so " + winner + " has more dissolved particles in total.";
+  } else if (wMult > lMult && wSolute.p === lSolute.p) {
+    reason = winner + " holds twice as many formula units, and each formula unit of its solute gives " + pWord[wSolute.p] + ", the same as each formula unit in " + loser + ", so " + winner + " has more dissolved particles in total.";
+  } else if (wMult > lMult && wSolute.p > lSolute.p) {
+    reason = winner + " holds twice as many formula units, and each of its formula units gives " + pWord[wSolute.p] + " against " + pWord[lSolute.p] + " for " + loser + ", so " + winner + " has more dissolved particles in total on both counts.";
+  } else if (wMult > lMult) {
+    reason = winner + " holds twice as many formula units of its solute. Each of those formula units gives " + pWord[wSolute.p] + ", and that doubled count outweighs the " + pWord[lSolute.p] + " from each of the fewer formula units in " + loser + ", so " + winner + " has more dissolved particles in total.";
+  } else {
+    reason = loser + " holds twice as many formula units, but each formula unit of its solute gives only " + pWord[lSolute.p] + ". Each formula unit of the solute in " + winner + " gives " + pWord[wSolute.p] + ", and that difference in particles per formula unit more than makes up for " + winner + " holding fewer formula units, so " + winner + " has more dissolved particles in total.";
+  }
+  return mcq(stem + " Equal samples of ice are placed in each solution. Which solution gives the lower melting point for the ice?", correct, ds, "The size of the melting point lowering depends on the total number of dissolved particles in the water: dissolved particles get in the way of water molecules joining the ice crystal, and more of them lower the melting point more. " + reason + " The answer is <b>" + correct + "</b>.", { a: a.f, b: b.f, ma: ma, mb: mb });
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. 6.12 names explaining the effect of solutes on the melting point of solid water; each variant is that taught explanation carried into a context (road salt, the ice cream maker, pre-treatment brine, the saturation limit).
@@ -2214,30 +2242,38 @@ E("u2-75", 2, ["6.12"], 1, "gen", function () {
     { solute: s, cA: cA, cB: cB });
 });
 
-// LEVEL: 2 - the particle concentration (concentration times particles released per formula unit) must be worked out for three solutions and both extremes identified
-// LENGTHS: correct=88, others 88/88/88
+// LEVEL: 2 - the particle totals of three solutions, stated in words (particles released per formula unit and relative numbers of formula units), must be compared and both extremes identified
+// LENGTHS: correct=89, others 89/89/89
+// Alignment audit Group 5, December 2, 2026: reworked from quantitative to qualitative (F-22). The mol/L concentrations and the multiplication in the solution are gone; the ranking follows the particle counts and relative amounts stated in words, matching the qualitative Focus of 6.12. The rework also corrects the keyed extremes, which the previous generator had inverted against its own solution text: the solution with the greatest particle total gives the lowest melting point.
 E("u2-76", 2, ["6.12"], 2, "gen", function () {
   var solutes = [
-    { f: "sugar", p: 1 }, { f: "glucose", p: 1 }, { f: "sodium chloride", p: 2 }, { f: "potassium chloride", p: 2 },
-    { f: "calcium chloride", p: 3 }, { f: "magnesium chloride", p: 3 }, { f: "sodium sulfate", p: 3 }
+    { f: "sugar", d: "each formula unit stays as one particle in solution", p: 1 }, { f: "glucose", d: "each formula unit stays as one particle in solution", p: 1 },
+    { f: "sodium chloride", d: "each formula unit splits into 2 particles in solution", p: 2 }, { f: "potassium chloride", d: "each formula unit splits into 2 particles in solution", p: 2 },
+    { f: "calcium chloride", d: "each formula unit splits into 3 particles in solution", p: 3 }, { f: "magnesium chloride", d: "each formula unit splits into 3 particles in solution", p: 3 },
+    { f: "sodium sulfate", d: "each formula unit splits into 3 particles in solution", p: 3 }
   ];
-  var concs = [0.5, 1.0, 1.5, 2.0];
-  function deal() { var s = pick(solutes); return { f: s.f, p: s.p, c: pick(concs) }; }
-  var A = deal(), B = deal(), C = deal(), tries = 0;
-  while (tries < 60 && (A.p * A.c === B.p * B.c || A.p * A.c === C.p * C.c || B.p * B.c === C.p * C.c)) { A = deal(); B = deal(); C = deal(); tries++; }
-  if (A.p * A.c === B.p * B.c || A.p * A.c === C.p * C.c || B.p * B.c === C.p * C.c) {
-    A = { f: "sugar", p: 1, c: 2.0 }; B = { f: "sodium chloride", p: 2, c: 1.5 }; C = { f: "calcium chloride", p: 3, c: 0.5 };
+  var pWord = { 1: "one particle", 2: "two particles", 3: "three particles" };
+  function deal(m) { var s = pick(solutes); return { f: s.f, d: s.d, p: s.p, m: m }; }
+  var A = deal(1), B = deal(ri(1, 2)), C = deal(ri(1, 2)), tries = 0;
+  while (tries < 60 && (A.p * A.m === B.p * B.m || A.p * A.m === C.p * C.m || B.p * B.m === C.p * C.m)) { A = deal(1); B = deal(ri(1, 2)); C = deal(ri(1, 2)); tries++; }
+  if (A.p * A.m === B.p * B.m || A.p * A.m === C.p * C.m || B.p * B.m === C.p * C.m) {
+    A = { f: "sugar", d: "each formula unit stays as one particle in solution", p: 1, m: 1 };
+    B = { f: "sodium chloride", d: "each formula unit splits into 2 particles in solution", p: 2, m: 1 };
+    C = { f: "calcium chloride", d: "each formula unit splits into 3 particles in solution", p: 3, m: 1 };
   }
+  function amtWord(x, first) { return x.m === 2 ? "twice as many formula units" : (first ? "a batch of formula units" : "the same number of formula units"); }
   var rows = [{ L: "A", d: A }, { L: "B", d: B }, { L: "C", d: C }];
-  var sorted = rows.slice().sort(function (r1, r2) { return r1.d.p * r1.d.c - r2.d.p * r2.d.c; });
-  var lo = sorted[0].L, mid = sorted[1].L, hi = sorted[2].L;
+  var sorted = rows.slice().sort(function (r1, r2) { return r1.d.p * r1.d.m - r2.d.p * r2.d.m; });
+  var fewest = sorted[0], middle = sorted[1], most = sorted[2];
   function stmt(x, y) { return "Solution " + x + " gives the lowest melting point and solution " + y + " gives the highest melting point"; }
-  var correct = stmt(lo, hi);
-  var ds = [stmt(hi, lo), stmt(lo, mid), stmt(mid, hi)];
-  return mcq("Three solutions are prepared. Solution A is " + F3(A.c) + " mol/L of " + A.f + ". Solution B is " + F3(B.c) + " mol/L of " + B.f + ". Solution C is " + F3(C.c) + " mol/L of " + C.f + ". Equal samples of ice are placed in each solution. Which statement correctly identifies the solutions in which the ice melts at the lowest and the highest temperature?",
+  var correct = stmt(most.L, fewest.L);
+  var ds = [stmt(fewest.L, most.L), stmt(most.L, middle.L), stmt(middle.L, fewest.L)];
+  var stemParts = rows.map(function (r, i) { return "Solution " + r.L + " is made from " + amtWord(r.d, i === 0) + " of " + r.d.f + " (" + r.d.d + ")"; });
+  var descParts = rows.map(function (r, i) { return "Solution " + r.L + " holds " + amtWord(r.d, i === 0) + (i > 0 && r.d.m === 1 ? " as Solution A" : "") + " of " + r.d.f + ", each formula unit giving " + pWord[r.d.p]; });
+  return mcq("Three solutions are prepared in equal volumes of water. " + stemParts.join(". ") + ". Equal samples of ice are placed in each solution. Which statement correctly identifies the solutions in which the ice melts at the lowest and the highest temperature?",
     correct, ds,
-    "What matters is the total concentration of dissolved particles, the concentration multiplied by the number of particles each formula unit releases. Solution A: " + F3(A.c) + " x " + A.p + " = " + F3(A.p * A.c) + " mol/L of particles. Solution B: " + F3(B.c) + " x " + B.p + " = " + F3(B.p * B.c) + " mol/L of particles. Solution C: " + F3(C.c) + " x " + C.p + " = " + F3(C.p * C.c) + " mol/L of particles. The greatest particle concentration lowers the melting point most, and the smallest lowers it least. The correct statement is <b>" + correct + "</b>.",
-    { a: A.f, ca: A.c, b: B.f, cb: B.c, c: C.f, cc: C.c });
+    "What matters is the total number of dissolved particles in each solution, which depends on how many formula units are dissolved and how many particles each formula unit gives. " + descParts.join(". ") + ". Comparing the totals, Solution " + most.L + " has the most dissolved particles, Solution " + middle.L + " is in between, and Solution " + fewest.L + " has the fewest. The most dissolved particles get in the way of the forming ice crystal most, so they lower the melting point most; the fewest lower it least. The correct statement is <b>" + correct + "</b>.",
+    { a: A.f, ma: A.m, b: B.f, mb: B.m, c: C.f, mc: C.m });
 });
 
 // LEVEL: 2 - the particle explanation of melting point lowering must be transferred to contexts outside the road salt and ice cream settings of u2-54 to u2-56

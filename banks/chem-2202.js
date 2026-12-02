@@ -576,7 +576,7 @@ E("u1-51-acids-hydrates",1,["5.1"],2,"gen",function(){
   return mcq("What is the name of the molecular compound "+m.f+"?",m.n,m.w,"The subscripts are read as prefixes in the name, with mono used for a single atom of the second element but omitted for a single atom of the first element. Reading "+m.f+" this way gives <b>"+m.n+"</b>.",{formula:m.f});
 });
 
-E("u1-52-molar-mass",1,["5.2"],1,"gen",function(){
+E("u1-52-molar-mass",1,["5.2"],2,"gen",function(){
   var water=2*CHEM_AM.H+CHEM_AM.O;
   var bases=[{f:"NaCl",m:CHEM_AM.Na+CHEM_AM.Cl,b:"22.99 + 35.45"},{f:"CaCl\u2082",m:CHEM_AM.Ca+2*CHEM_AM.Cl,b:"40.08 + 2(35.45)"},{f:"MgSO\u2084",m:CHEM_AM.Mg+CHEM_AM.S+4*CHEM_AM.O,b:"24.31 + 32.07 + 4(16.00)"},{f:"CuSO\u2084",m:CHEM_AM.Cu+CHEM_AM.S+4*CHEM_AM.O,b:"63.55 + 32.07 + 4(16.00)"},{f:"KNO\u2083",m:CHEM_AM.K+CHEM_AM.N+3*CHEM_AM.O,b:"39.10 + 14.01 + 3(16.00)"},{f:"Na\u2082CO\u2083",m:CHEM_AM.Na*2+CHEM_AM.C+3*CHEM_AM.O,b:"2(22.99) + 12.01 + 3(16.00)"},{f:"BaCl\u2082",m:CHEM_AM.Ba+2*CHEM_AM.Cl,b:"137.33 + 2(35.45)"},{f:"NH\u2084NO\u2083",m:2*CHEM_AM.N+4*CHEM_AM.H+3*CHEM_AM.O,b:"2(14.01) + 4(1.01) + 3(16.00)"},{f:"Ca(OH)\u2082",m:CHEM_AM.Ca+2*(CHEM_AM.O+CHEM_AM.H),b:"40.08 + 2(16.00 + 1.01)"},{f:"Al\u2082(SO\u2084)\u2083",m:2*CHEM_AM.Al+3*(CHEM_AM.S+4*CHEM_AM.O),b:"2(26.98) + 3(32.07 + 4(16.00))"},{f:"C\u2086H\u2081\u2082O\u2086",m:6*CHEM_AM.C+12*CHEM_AM.H+6*CHEM_AM.O,b:"6(12.01) + 12(1.01) + 6(16.00)"},{f:"Fe\u2082O\u2083",m:2*CHEM_AM.Fe+3*CHEM_AM.O,b:"2(55.85) + 3(16.00)"}];
   var b=pick(bases),w=pick([0,0,0,0,1,2,3,5,6,7,10]);
@@ -1299,48 +1299,58 @@ E("u1-54-equilibrium-conditions", 1, ["5.4"], 2, "gen", function() {
   );
 });
 
-// LEVEL: 3 - Tracks sequential disturbances (reversible vs sustained) on a saturated solution at equilibrium.
-// VARIANTS: four two-step sequences: (a) add water then evaporate same water (25%), (b) heat then cool back (25%), (c) heat and keep hot (25%), (d) cool and keep cold (25%)
-// LENGTHS: key=102, distractors=103,102,104
-// Level 3 audit Nov 29, 2026: Held at 3. Judgement test: two changes are applied in sequence to a saturated solution at equilibrium and the verdict covers two state quantities at once; on about half the deals in a 300-deal census the second change exactly reverses the first (the same volume of water evaporated off, a return to the exact starting temperature), so the autopilot answer that something must have changed fails, and the key is reachable only by tracking the sequence through to its net state.
-// LEVELBASIS: u1-54-two-changes=track two sequential changes to their net state; the reversal frames defeat the change-implies-difference response
-E("u1-54-two-changes", 1, ["5.4"], 3, "gen", function() {
-  var frame = ri(0, 3);
+// LEVEL: 2 - Applies the definition of dynamic solubility equilibrium to one disturbance: a single change to a saturated solution, with one quantity tracked to its new equilibrium state.
+// VARIANTS: four single changes (add water, evaporate water, warm, cool) crossed with two tracked quantities (mass of undissolved solid, solution concentration), eight deals
+// LENGTHS: key=59 to 63, distractors within the same band (option sets are parallel for the two quantities)
+// Alignment audit Group 5, December 2, 2026: reworked and re-levelled 3 to 2 (F-19). The entry previously tracked two sequential changes, including exact reversals, to a net state for two quantities at once, well above the define-level demand of 5.4; it now presents one change and asks about one quantity.
+// LEVELBASIS: u1-54-two-changes=apply the saturated-solution equilibrium definition to one disturbance and state the resulting state of one quantity
+E("u1-54-two-changes", 1, ["5.4"], 2, "gen", function() {
+  var frames = [
+    {
+      desc: "Pure water is added and the mixture is stirred, at the original temperature, until equilibrium is re-established.",
+      solid: -1, conc: 0,
+      expSolid: "Adding water makes the solution unsaturated for a moment, so some of the undissolved solid dissolves until the solution is saturated again. Dissolving stops at saturation, leaving a smaller mass of undissolved solid than at the start.",
+      expConc: "Adding water dilutes the solution for a moment, so solid dissolves until the solution is saturated again. At the same temperature, a saturated solution of " + "SOLUTE" + " always has the same concentration, so the concentration returns to its starting value even though some solid has dissolved."
+    },
+    {
+      desc: "Some of the water is evaporated off at the original temperature, and the mixture is left until equilibrium is re-established.",
+      solid: 1, conc: 0,
+      expSolid: "With less water holding the same dissolved solute, the solution is more than saturated for a moment, so solute crystallizes out until the solution is saturated again. The deposited solute leaves a larger mass of undissolved solid than at the start.",
+      expConc: "As water evaporates, solute crystallizes out to keep the solution saturated. At the same temperature, a saturated solution of " + "SOLUTE" + " always has the same concentration, so the concentration is the same as at the start even though solid has been deposited."
+    },
+    {
+      desc: "The beaker is warmed to a higher temperature and held there until equilibrium is re-established.",
+      solid: -1, conc: 1,
+      expSolid: "Because the solubility of " + "SOLUTE" + " increases as temperature rises, more solute can stay dissolved at the higher temperature. Some of the undissolved solid dissolves until the solution is saturated again, leaving a smaller mass of undissolved solid than at the start.",
+      expConc: "Because the solubility of " + "SOLUTE" + " increases as temperature rises, more solute dissolves at the higher temperature until the solution is saturated again. A saturated solution at the higher temperature holds more solute per volume, so the concentration is higher than at the start."
+    },
+    {
+      desc: "The beaker is cooled to a lower temperature and held there until equilibrium is re-established.",
+      solid: 1, conc: -1,
+      expSolid: "Because the solubility of " + "SOLUTE" + " decreases as temperature drops, solute crystallizes out of the cooling solution until it is saturated at the lower temperature. The deposited solute leaves a larger mass of undissolved solid than at the start.",
+      expConc: "Because the solubility of " + "SOLUTE" + " decreases as temperature drops, solute crystallizes out until the solution is saturated at the lower temperature. A saturated solution at the lower temperature holds less solute per volume, so the concentration is lower than at the start."
+    }
+  ];
+  var solidOpts = { "-1": "The mass of undissolved solid is smaller than at the start.", "0": "The mass of undissolved solid is the same as at the start.", "1": "The mass of undissolved solid is larger than at the start." };
+  var concOpts = { "-1": "The concentration of the solution is lower than at the start.", "0": "The concentration of the solution is the same as at the start.", "1": "The concentration of the solution is higher than at the start." };
+  var noInfo = "There is not enough information to compare it with the start.";
+  var f = frames[ri(0, 3)];
+  var askConc = Math.random() < 0.5;
   var solutes = ["potassium nitrate", "sodium nitrate", "ammonium chloride"];
   var solute = pick(solutes);
-  var changeDesc, key, explanation;
-  var optSame = "The mass of undissolved solid is equal to the starting mass, and the solution concentration is equal to the start.";
-  var optLessMore = "The mass of undissolved solid is smaller than the starting mass, and the solution concentration is higher.";
-  var optMoreLess = "The mass of undissolved solid is larger than the starting mass, and the solution concentration is lower.";
-  var optMoreMore = "The mass of undissolved solid is larger than the starting mass, and the solution concentration is higher.";
-  if (frame === 0) {
-    changeDesc = "First, pure water is added and stirred until some excess solid dissolves; second, that exact same volume of water is evaporated off at the starting temperature.";
-    key = optSame;
-    explanation = "Adding water dissolves more solid to keep the solution saturated, and evaporating the exact same volume of water at the original temperature forces that same mass of solute to recrystallize, returning both the solid mass and the saturated concentration to their starting values.";
-  } else if (frame === 1) {
-    changeDesc = "First, the mixture is warmed until more solid dissolves; second, the closed container is cooled back to the exact starting temperature and allowed to settle.";
-    key = optSame;
-    explanation = "Because solubility depends only on temperature in a closed system, cooling back to the exact starting temperature restores the original solubility, recrystallizing the extra dissolved solute so both solid mass and concentration match the start.";
-  } else if (frame === 2) {
-    changeDesc = "First, the closed container is warmed to a higher temperature; second, it is held at that higher temperature until equilibrium is re-established.";
-    key = optLessMore;
-    explanation = "Because the solubility of " + solute + " increases with temperature, warming dissolves more of the excess solid (leaving a smaller mass of undissolved solid) and produces a saturated solution with a higher concentration.";
-  } else {
-    changeDesc = "First, the closed container is cooled to a lower temperature; second, it is held at that lower temperature until equilibrium is re-established.";
-    key = optMoreLess;
-    explanation = "Because the solubility of " + solute + " decreases as temperature drops, solute crystallizes out of solution (leaving a larger mass of undissolved solid) and produces a saturated solution with a lower concentration.";
-  }
-  var allOpts = [optSame, optLessMore, optMoreLess, optMoreMore];
+  var opts = askConc ? concOpts : solidOpts;
+  var delta = askConc ? f.conc : f.solid;
+  var key = opts[String(delta)];
   var distractors = [];
-  for (var i = 0; i < allOpts.length; i++) {
-    if (allOpts[i] !== key) distractors.push(allOpts[i]);
-  }
+  for (var k in opts) { if (opts[k] !== key) distractors.push(opts[k]); }
+  distractors.push(noInfo);
+  var explanation = (askConc ? f.expConc : f.expSolid).split("SOLUTE").join(solute);
   return mcq(
-    "A closed beaker holds a saturated aqueous solution of " + solute + " over excess undissolved solid at equilibrium. The solubility of " + solute + " in water increases as temperature rises. Two changes are applied in sequence: " + changeDesc + " How do the final mass of undissolved solid and the final solution concentration compare with the start?",
+    "A beaker holds a saturated aqueous solution of " + solute + " in contact with excess undissolved solid at equilibrium, and some undissolved solid remains present the whole time. The solubility of " + solute + " in water increases as temperature rises. One change is made: " + f.desc + " Compared with the start, what happens to the " + (askConc ? "concentration of the solution" : "mass of undissolved solid") + "?",
     key,
     distractors,
     explanation + " <b>" + key + "</b>",
-    { solute: solute, frame: frame }
+    { solute: solute, change: f.desc, quantity: askConc ? "concentration" : "solid" }
   );
 });
 
@@ -3508,6 +3518,7 @@ E("u2-54", 2, ["6.12"], 2, "gen", function () {
   return mcq("Why does ice in contact with a solution of " + s + ", as when salt is " + ctx + ", melt below 0 °C?", correct1, ds1, "Pure ice melts at 0 °C because water molecules leave and join its crystal at equal rates there. Dissolved particles of " + s + " get in the way of water molecules settling into the ordered ice crystal, so the balance point shifts to a lower temperature. The melting point of the ice is depressed by the dissolved solute.", { salt: s, ctx: ctx });
 });
 
+// Alignment audit Group 5, December 2, 2026: reworked from quantitative to qualitative (F-21). The entry previously required multiplying a mol/L concentration by the particles per formula unit; the ranking is now decided from particle counts and relative amounts stated in words, matching the qualitative Focus of 6.12.
 E("u2-55", 2, ["6.12"], 2, "gen", function () {
   var solutes = [
     { f: "sugar (does not split into ions)", p: 1 }, { f: "glucose (does not split into ions)", p: 1 },
@@ -3515,19 +3526,46 @@ E("u2-55", 2, ["6.12"], 2, "gen", function () {
     { f: "calcium chloride (splits into 3 particles)", p: 3 }, { f: "magnesium chloride (splits into 3 particles)", p: 3 },
     { f: "sodium sulfate (splits into 3 particles)", p: 3 }
   ];
-  var concs = [0.5, 1.0, 1.5, 2.0];
-  var a = pick(solutes), b = pick(solutes), ca = pick(concs), cb = pick(concs), tries = 0;
-  while ((a === b && ca === cb) || a.p * ca === b.p * cb) { b = pick(solutes); cb = pick(concs); if (++tries > 40) { cb = ca === 2.0 ? 0.5 : 2.0; b = solutes[0] === a ? solutes[2] : solutes[0]; } }
-  var aWins = a.p * ca > b.p * cb;
+  var pWord = { 1: "one particle", 2: "two particles", 3: "three particles" };
+  var a = pick(solutes), b = pick(solutes), ma = 1, mb = 1, tries = 0;
+  while (a.p * ma === b.p * mb) {
+    a = pick(solutes); b = pick(solutes);
+    var pat = ri(0, 2); ma = pat === 1 ? 2 : 1; mb = pat === 2 ? 2 : 1;
+    if (++tries > 60) { a = solutes[0]; b = solutes[4]; ma = 1; mb = 1; }
+  }
+  var aWins = a.p * ma > b.p * mb;
   var winner = aWins ? "Solution A" : "Solution B";
-  var correct = winner + ", because it has the greater total concentration of dissolved particles";
+  var loser = aWins ? "Solution B" : "Solution A";
+  var wSolute = aWins ? a : b, lSolute = aWins ? b : a;
+  var wMult = aWins ? ma : mb, lMult = aWins ? mb : ma;
+  var stem;
+  if (ma === 1 && mb === 1) {
+    stem = "Solution A and Solution B are made by dissolving the same number of formula units of two solutes in equal volumes of water. Solution A contains " + a.f + ". Solution B contains " + b.f + ".";
+  } else if (ma === 2) {
+    stem = "Solution A is made by dissolving twice as many formula units of " + a.f + " as Solution B contains of " + b.f + ", in equal volumes of water.";
+  } else {
+    stem = "Solution B is made by dissolving twice as many formula units of " + b.f + " as Solution A contains of " + a.f + ", in equal volumes of water.";
+  }
+  var correct = winner + ", because it has the greater total number of dissolved particles";
   var ds = shuffle([
-    (aWins ? "Solution B" : "Solution A") + ", because it has the greater total concentration of dissolved particles",
+    loser + ", because it has the greater total number of dissolved particles",
     "Both solutions give the same melting point, because equal volumes of solution always behave the same way",
     "Pure water with no solute, because adding solute always raises the melting point of ice",
     winner + ", because its solute has the greatest molar mass of the two solutes"
   ].filter(function (x) { return x !== correct; })).slice(0, 3);
-  return mcq("Solution A is made with " + F3(ca) + " mol/L of " + a.f + ". Solution B is made with " + F3(cb) + " mol/L of " + b.f + ". Equal samples of ice are placed in each solution. Which solution gives the lower melting point for the ice?", correct, ds, "The size of the melting point lowering depends on the total concentration of dissolved particles, counting each ion separately when a solute splits in solution. Solution A has " + F3(ca) + " x " + a.p + " = " + F3(a.p * ca) + " mol/L of particles, and solution B has " + F3(cb) + " x " + b.p + " = " + F3(b.p * cb) + " mol/L of particles. The solution with more particles per litre, " + winner + ", lowers the melting point more.", { a: a.f, b: b.f });
+  var reason;
+  if (wMult === lMult) {
+    reason = "The two solutions hold the same number of formula units, so the count is decided by the particles each formula unit releases: each formula unit of the solute in " + winner + " gives " + pWord[wSolute.p] + ", while each formula unit of the solute in " + loser + " gives " + pWord[lSolute.p] + ", so " + winner + " has more dissolved particles in total.";
+  } else if (wMult > lMult && wSolute.p === lSolute.p) {
+    reason = winner + " holds twice as many formula units, and each formula unit of its solute gives " + pWord[wSolute.p] + ", the same as each formula unit in " + loser + ", so " + winner + " has more dissolved particles in total.";
+  } else if (wMult > lMult && wSolute.p > lSolute.p) {
+    reason = winner + " holds twice as many formula units, and each of its formula units gives " + pWord[wSolute.p] + " against " + pWord[lSolute.p] + " for " + loser + ", so " + winner + " has more dissolved particles in total on both counts.";
+  } else if (wMult > lMult) {
+    reason = winner + " holds twice as many formula units of its solute. Each of those formula units gives " + pWord[wSolute.p] + ", and that doubled count outweighs the " + pWord[lSolute.p] + " from each of the fewer formula units in " + loser + ", so " + winner + " has more dissolved particles in total.";
+  } else {
+    reason = loser + " holds twice as many formula units, but each formula unit of its solute gives only " + pWord[lSolute.p] + ". Each formula unit of the solute in " + winner + " gives " + pWord[wSolute.p] + ", and that difference in particles per formula unit more than makes up for " + winner + " holding fewer formula units, so " + winner + " has more dissolved particles in total.";
+  }
+  return mcq(stem + " Equal samples of ice are placed in each solution. Which solution gives the lower melting point for the ice?", correct, ds, "The size of the melting point lowering depends on the total number of dissolved particles in the water: dissolved particles get in the way of water molecules joining the ice crystal, and more of them lower the melting point more. " + reason + " The answer is <b>" + correct + "</b>.", { a: a.f, b: b.f, ma: ma, mb: mb });
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. 6.12 names explaining the effect of solutes on the melting point of solid water; each variant is that taught explanation carried into a context (road salt, the ice cream maker, pre-treatment brine, the saturation limit).
@@ -4087,30 +4125,38 @@ E("u2-75", 2, ["6.12"], 1, "gen", function () {
     { solute: s, cA: cA, cB: cB });
 });
 
-// LEVEL: 2 - the particle concentration (concentration times particles released per formula unit) must be worked out for three solutions and both extremes identified
-// LENGTHS: correct=88, others 88/88/88
+// LEVEL: 2 - the particle totals of three solutions, stated in words (particles released per formula unit and relative numbers of formula units), must be compared and both extremes identified
+// LENGTHS: correct=89, others 89/89/89
+// Alignment audit Group 5, December 2, 2026: reworked from quantitative to qualitative (F-22). The mol/L concentrations and the multiplication in the solution are gone; the ranking follows the particle counts and relative amounts stated in words, matching the qualitative Focus of 6.12. The rework also corrects the keyed extremes, which the previous generator had inverted against its own solution text: the solution with the greatest particle total gives the lowest melting point.
 E("u2-76", 2, ["6.12"], 2, "gen", function () {
   var solutes = [
-    { f: "sugar", p: 1 }, { f: "glucose", p: 1 }, { f: "sodium chloride", p: 2 }, { f: "potassium chloride", p: 2 },
-    { f: "calcium chloride", p: 3 }, { f: "magnesium chloride", p: 3 }, { f: "sodium sulfate", p: 3 }
+    { f: "sugar", d: "each formula unit stays as one particle in solution", p: 1 }, { f: "glucose", d: "each formula unit stays as one particle in solution", p: 1 },
+    { f: "sodium chloride", d: "each formula unit splits into 2 particles in solution", p: 2 }, { f: "potassium chloride", d: "each formula unit splits into 2 particles in solution", p: 2 },
+    { f: "calcium chloride", d: "each formula unit splits into 3 particles in solution", p: 3 }, { f: "magnesium chloride", d: "each formula unit splits into 3 particles in solution", p: 3 },
+    { f: "sodium sulfate", d: "each formula unit splits into 3 particles in solution", p: 3 }
   ];
-  var concs = [0.5, 1.0, 1.5, 2.0];
-  function deal() { var s = pick(solutes); return { f: s.f, p: s.p, c: pick(concs) }; }
-  var A = deal(), B = deal(), C = deal(), tries = 0;
-  while (tries < 60 && (A.p * A.c === B.p * B.c || A.p * A.c === C.p * C.c || B.p * B.c === C.p * C.c)) { A = deal(); B = deal(); C = deal(); tries++; }
-  if (A.p * A.c === B.p * B.c || A.p * A.c === C.p * C.c || B.p * B.c === C.p * C.c) {
-    A = { f: "sugar", p: 1, c: 2.0 }; B = { f: "sodium chloride", p: 2, c: 1.5 }; C = { f: "calcium chloride", p: 3, c: 0.5 };
+  var pWord = { 1: "one particle", 2: "two particles", 3: "three particles" };
+  function deal(m) { var s = pick(solutes); return { f: s.f, d: s.d, p: s.p, m: m }; }
+  var A = deal(1), B = deal(ri(1, 2)), C = deal(ri(1, 2)), tries = 0;
+  while (tries < 60 && (A.p * A.m === B.p * B.m || A.p * A.m === C.p * C.m || B.p * B.m === C.p * C.m)) { A = deal(1); B = deal(ri(1, 2)); C = deal(ri(1, 2)); tries++; }
+  if (A.p * A.m === B.p * B.m || A.p * A.m === C.p * C.m || B.p * B.m === C.p * C.m) {
+    A = { f: "sugar", d: "each formula unit stays as one particle in solution", p: 1, m: 1 };
+    B = { f: "sodium chloride", d: "each formula unit splits into 2 particles in solution", p: 2, m: 1 };
+    C = { f: "calcium chloride", d: "each formula unit splits into 3 particles in solution", p: 3, m: 1 };
   }
+  function amtWord(x, first) { return x.m === 2 ? "twice as many formula units" : (first ? "a batch of formula units" : "the same number of formula units"); }
   var rows = [{ L: "A", d: A }, { L: "B", d: B }, { L: "C", d: C }];
-  var sorted = rows.slice().sort(function (r1, r2) { return r1.d.p * r1.d.c - r2.d.p * r2.d.c; });
-  var lo = sorted[0].L, mid = sorted[1].L, hi = sorted[2].L;
+  var sorted = rows.slice().sort(function (r1, r2) { return r1.d.p * r1.d.m - r2.d.p * r2.d.m; });
+  var fewest = sorted[0], middle = sorted[1], most = sorted[2];
   function stmt(x, y) { return "Solution " + x + " gives the lowest melting point and solution " + y + " gives the highest melting point"; }
-  var correct = stmt(lo, hi);
-  var ds = [stmt(hi, lo), stmt(lo, mid), stmt(mid, hi)];
-  return mcq("Three solutions are prepared. Solution A is " + F3(A.c) + " mol/L of " + A.f + ". Solution B is " + F3(B.c) + " mol/L of " + B.f + ". Solution C is " + F3(C.c) + " mol/L of " + C.f + ". Equal samples of ice are placed in each solution. Which statement correctly identifies the solutions in which the ice melts at the lowest and the highest temperature?",
+  var correct = stmt(most.L, fewest.L);
+  var ds = [stmt(fewest.L, most.L), stmt(most.L, middle.L), stmt(middle.L, fewest.L)];
+  var stemParts = rows.map(function (r, i) { return "Solution " + r.L + " is made from " + amtWord(r.d, i === 0) + " of " + r.d.f + " (" + r.d.d + ")"; });
+  var descParts = rows.map(function (r, i) { return "Solution " + r.L + " holds " + amtWord(r.d, i === 0) + (i > 0 && r.d.m === 1 ? " as Solution A" : "") + " of " + r.d.f + ", each formula unit giving " + pWord[r.d.p]; });
+  return mcq("Three solutions are prepared in equal volumes of water. " + stemParts.join(". ") + ". Equal samples of ice are placed in each solution. Which statement correctly identifies the solutions in which the ice melts at the lowest and the highest temperature?",
     correct, ds,
-    "What matters is the total concentration of dissolved particles, the concentration multiplied by the number of particles each formula unit releases. Solution A: " + F3(A.c) + " x " + A.p + " = " + F3(A.p * A.c) + " mol/L of particles. Solution B: " + F3(B.c) + " x " + B.p + " = " + F3(B.p * B.c) + " mol/L of particles. Solution C: " + F3(C.c) + " x " + C.p + " = " + F3(C.p * C.c) + " mol/L of particles. The greatest particle concentration lowers the melting point most, and the smallest lowers it least. The correct statement is <b>" + correct + "</b>.",
-    { a: A.f, ca: A.c, b: B.f, cb: B.c, c: C.f, cc: C.c });
+    "What matters is the total number of dissolved particles in each solution, which depends on how many formula units are dissolved and how many particles each formula unit gives. " + descParts.join(". ") + ". Comparing the totals, Solution " + most.L + " has the most dissolved particles, Solution " + middle.L + " is in between, and Solution " + fewest.L + " has the fewest. The most dissolved particles get in the way of the forming ice crystal most, so they lower the melting point most; the fewest lower it least. The correct statement is <b>" + correct + "</b>.",
+    { a: A.f, ma: A.m, b: B.f, mb: B.m, c: C.f, mc: C.m });
 });
 
 // LEVEL: 2 - the particle explanation of melting point lowering must be transferred to contexts outside the road salt and ice cream settings of u2-54 to u2-56
@@ -5710,4 +5756,4 @@ window.__BANK_BIMODAL={"br-b1-isotopes-def":"a","br-b2-why-not-whole":"b","br-b3
    the entry's level under the adopted criteria card, shown in
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
-window.__BANK_LEVELBASIS={"u1-52-mass-to-particles":"mass-to-moles-to-particles conversion chain; molar mass given in the stem","u1-52-mc-mass-volume-stp":"mass-to-moles-to-volume chain with both constants given","u1-53-predict-state":"classify the resulting solution state against the 5.3 equilibrium definitions","u1-54-rate-comparison":"apply the dynamic equilibrium model to one disturbance","u1-54-two-changes":"track two sequential changes to their net state; the reversal frames defeat the change-implies-difference response","u1-55-temperature-prediction":"one recalled solubility-temperature trend","u1-56-precipitate-formula-advanced":"Solubility Rules table plus charge balance, the routine 5.6 names","u1-57-balance-then-ratio":"balance, then read the mole ratio","u1-57-particles-ratio":"particles-to-moles conversion, then the mole ratio","u1-58-excess-remaining":"limiting-reactant chain extended to the excess remaining","u1-58-limiting-theoretical-yield":"limiting-reactant test on both reactants, then the yield chain 5.8 names","u1-58-mc-limiting":"ratio-units comparison, the taught limiting test","u1-59-maximize-yield":"match the scenario to the taught yield-improvement catalogue 5.9 names","u1-59-over-100-diagnosis":"the stem states the contaminant; match it to its restatement","u1-59-why-yield-is-low":"match the stated loss to the taught yield-loss catalogue","u2-06":"count electrons in the Lewis structure; match the octet case","u2-11":"count electron regions and read the VSEPR shape, the 6.2 routine","u2-16":"the hydrogen-on-N/O/F check applied to each option","u2-25":"recognize the taught intermolecular-force explanation for a canonical comparison","u2-27":"name the attraction behind a boiling point difference from the structural difference","u2-32":"criss-cross charge balance, reduced","u2-41":"one lattice-model feature predicts the property asked, as 6.8 names","u2-50":"like-dissolves-like polarity match","u2-53":"recognize the taught charge-attraction explanation in a fixed option set","u2-56":"the taught melting point depression explanation applied to a context, as 6.12 names","u2-60":"classify from the property table, the performance 6.13 names","u2-61":"the 6.13 classification routine applied to two samples","u2-64":"one pointed-out structural feature decides both predictions","u2-67":"recognize the taught lattice account against the standard molecules misconception","u2-70":"electrons released per atom compared through the electron sea model, as 6.9 names","u3-72-classify-pair":"classify each compound by its functional group, the performance 7.2 names","u3-73-formula-branch":"carbon count from the name, then the general formula","u3-73-name-hard":"the IUPAC naming routine 7.3 names","u3-74-relationship":"compare formulas and connectivity, the 7.4 isomer check","u3-74-shared-formula":"atom count from a branched condensed structure","u3-75-benzene-compare":"one recalled aromatic distinction, or one subtraction from given formulas","u3-76-carbonyl-choice":"identify the carbonyl family from the carbonyl carbon's other bonds","u3-76-cr-family-identify":"family, functional group and atom count, the 7.6 identifications","u3-77-cracking":"atom-balance check on the cracking products, the 7.7 routine","u3-77-reaction-analysis":"classify the reaction type and pair its product"};
+window.__BANK_LEVELBASIS={"u1-52-mass-to-particles":"mass-to-moles-to-particles conversion chain; molar mass given in the stem","u1-52-mc-mass-volume-stp":"mass-to-moles-to-volume chain with both constants given","u1-53-predict-state":"classify the resulting solution state against the 5.3 equilibrium definitions","u1-54-rate-comparison":"apply the dynamic equilibrium model to one disturbance","u1-54-two-changes":"apply the saturated-solution equilibrium definition to one disturbance and state the resulting state of one quantity","u1-55-temperature-prediction":"one recalled solubility-temperature trend","u1-56-precipitate-formula-advanced":"Solubility Rules table plus charge balance, the routine 5.6 names","u1-57-balance-then-ratio":"balance, then read the mole ratio","u1-57-particles-ratio":"particles-to-moles conversion, then the mole ratio","u1-58-excess-remaining":"limiting-reactant chain extended to the excess remaining","u1-58-limiting-theoretical-yield":"limiting-reactant test on both reactants, then the yield chain 5.8 names","u1-58-mc-limiting":"ratio-units comparison, the taught limiting test","u1-59-maximize-yield":"match the scenario to the taught yield-improvement catalogue 5.9 names","u1-59-over-100-diagnosis":"the stem states the contaminant; match it to its restatement","u1-59-why-yield-is-low":"match the stated loss to the taught yield-loss catalogue","u2-06":"count electrons in the Lewis structure; match the octet case","u2-11":"count electron regions and read the VSEPR shape, the 6.2 routine","u2-16":"the hydrogen-on-N/O/F check applied to each option","u2-25":"recognize the taught intermolecular-force explanation for a canonical comparison","u2-27":"name the attraction behind a boiling point difference from the structural difference","u2-32":"criss-cross charge balance, reduced","u2-41":"one lattice-model feature predicts the property asked, as 6.8 names","u2-50":"like-dissolves-like polarity match","u2-53":"recognize the taught charge-attraction explanation in a fixed option set","u2-56":"the taught melting point depression explanation applied to a context, as 6.12 names","u2-60":"classify from the property table, the performance 6.13 names","u2-61":"the 6.13 classification routine applied to two samples","u2-64":"one pointed-out structural feature decides both predictions","u2-67":"recognize the taught lattice account against the standard molecules misconception","u2-70":"electrons released per atom compared through the electron sea model, as 6.9 names","u3-72-classify-pair":"classify each compound by its functional group, the performance 7.2 names","u3-73-formula-branch":"carbon count from the name, then the general formula","u3-73-name-hard":"the IUPAC naming routine 7.3 names","u3-74-relationship":"compare formulas and connectivity, the 7.4 isomer check","u3-74-shared-formula":"atom count from a branched condensed structure","u3-75-benzene-compare":"one recalled aromatic distinction, or one subtraction from given formulas","u3-76-carbonyl-choice":"identify the carbonyl family from the carbonyl carbon's other bonds","u3-76-cr-family-identify":"family, functional group and atom count, the 7.6 identifications","u3-77-cracking":"atom-balance check on the cracking products, the 7.7 routine","u3-77-reaction-analysis":"classify the reaction type and pair its product"};

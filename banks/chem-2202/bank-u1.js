@@ -212,7 +212,7 @@ E("u1-51-acids-hydrates",1,["5.1"],2,"gen",function(){
   return mcq("What is the name of the molecular compound "+m.f+"?",m.n,m.w,"The subscripts are read as prefixes in the name, with mono used for a single atom of the second element but omitted for a single atom of the first element. Reading "+m.f+" this way gives <b>"+m.n+"</b>.",{formula:m.f});
 });
 
-E("u1-52-molar-mass",1,["5.2"],1,"gen",function(){
+E("u1-52-molar-mass",1,["5.2"],2,"gen",function(){
   var water=2*CHEM_AM.H+CHEM_AM.O;
   var bases=[{f:"NaCl",m:CHEM_AM.Na+CHEM_AM.Cl,b:"22.99 + 35.45"},{f:"CaCl\u2082",m:CHEM_AM.Ca+2*CHEM_AM.Cl,b:"40.08 + 2(35.45)"},{f:"MgSO\u2084",m:CHEM_AM.Mg+CHEM_AM.S+4*CHEM_AM.O,b:"24.31 + 32.07 + 4(16.00)"},{f:"CuSO\u2084",m:CHEM_AM.Cu+CHEM_AM.S+4*CHEM_AM.O,b:"63.55 + 32.07 + 4(16.00)"},{f:"KNO\u2083",m:CHEM_AM.K+CHEM_AM.N+3*CHEM_AM.O,b:"39.10 + 14.01 + 3(16.00)"},{f:"Na\u2082CO\u2083",m:CHEM_AM.Na*2+CHEM_AM.C+3*CHEM_AM.O,b:"2(22.99) + 12.01 + 3(16.00)"},{f:"BaCl\u2082",m:CHEM_AM.Ba+2*CHEM_AM.Cl,b:"137.33 + 2(35.45)"},{f:"NH\u2084NO\u2083",m:2*CHEM_AM.N+4*CHEM_AM.H+3*CHEM_AM.O,b:"2(14.01) + 4(1.01) + 3(16.00)"},{f:"Ca(OH)\u2082",m:CHEM_AM.Ca+2*(CHEM_AM.O+CHEM_AM.H),b:"40.08 + 2(16.00 + 1.01)"},{f:"Al\u2082(SO\u2084)\u2083",m:2*CHEM_AM.Al+3*(CHEM_AM.S+4*CHEM_AM.O),b:"2(26.98) + 3(32.07 + 4(16.00))"},{f:"C\u2086H\u2081\u2082O\u2086",m:6*CHEM_AM.C+12*CHEM_AM.H+6*CHEM_AM.O,b:"6(12.01) + 12(1.01) + 6(16.00)"},{f:"Fe\u2082O\u2083",m:2*CHEM_AM.Fe+3*CHEM_AM.O,b:"2(55.85) + 3(16.00)"}];
   var b=pick(bases),w=pick([0,0,0,0,1,2,3,5,6,7,10]);
@@ -935,48 +935,58 @@ E("u1-54-equilibrium-conditions", 1, ["5.4"], 2, "gen", function() {
   );
 });
 
-// LEVEL: 3 - Tracks sequential disturbances (reversible vs sustained) on a saturated solution at equilibrium.
-// VARIANTS: four two-step sequences: (a) add water then evaporate same water (25%), (b) heat then cool back (25%), (c) heat and keep hot (25%), (d) cool and keep cold (25%)
-// LENGTHS: key=102, distractors=103,102,104
-// Level 3 audit Nov 29, 2026: Held at 3. Judgement test: two changes are applied in sequence to a saturated solution at equilibrium and the verdict covers two state quantities at once; on about half the deals in a 300-deal census the second change exactly reverses the first (the same volume of water evaporated off, a return to the exact starting temperature), so the autopilot answer that something must have changed fails, and the key is reachable only by tracking the sequence through to its net state.
-// LEVELBASIS: u1-54-two-changes=track two sequential changes to their net state; the reversal frames defeat the change-implies-difference response
-E("u1-54-two-changes", 1, ["5.4"], 3, "gen", function() {
-  var frame = ri(0, 3);
+// LEVEL: 2 - Applies the definition of dynamic solubility equilibrium to one disturbance: a single change to a saturated solution, with one quantity tracked to its new equilibrium state.
+// VARIANTS: four single changes (add water, evaporate water, warm, cool) crossed with two tracked quantities (mass of undissolved solid, solution concentration), eight deals
+// LENGTHS: key=59 to 63, distractors within the same band (option sets are parallel for the two quantities)
+// Alignment audit Group 5, December 2, 2026: reworked and re-levelled 3 to 2 (F-19). The entry previously tracked two sequential changes, including exact reversals, to a net state for two quantities at once, well above the define-level demand of 5.4; it now presents one change and asks about one quantity.
+// LEVELBASIS: u1-54-two-changes=apply the saturated-solution equilibrium definition to one disturbance and state the resulting state of one quantity
+E("u1-54-two-changes", 1, ["5.4"], 2, "gen", function() {
+  var frames = [
+    {
+      desc: "Pure water is added and the mixture is stirred, at the original temperature, until equilibrium is re-established.",
+      solid: -1, conc: 0,
+      expSolid: "Adding water makes the solution unsaturated for a moment, so some of the undissolved solid dissolves until the solution is saturated again. Dissolving stops at saturation, leaving a smaller mass of undissolved solid than at the start.",
+      expConc: "Adding water dilutes the solution for a moment, so solid dissolves until the solution is saturated again. At the same temperature, a saturated solution of " + "SOLUTE" + " always has the same concentration, so the concentration returns to its starting value even though some solid has dissolved."
+    },
+    {
+      desc: "Some of the water is evaporated off at the original temperature, and the mixture is left until equilibrium is re-established.",
+      solid: 1, conc: 0,
+      expSolid: "With less water holding the same dissolved solute, the solution is more than saturated for a moment, so solute crystallizes out until the solution is saturated again. The deposited solute leaves a larger mass of undissolved solid than at the start.",
+      expConc: "As water evaporates, solute crystallizes out to keep the solution saturated. At the same temperature, a saturated solution of " + "SOLUTE" + " always has the same concentration, so the concentration is the same as at the start even though solid has been deposited."
+    },
+    {
+      desc: "The beaker is warmed to a higher temperature and held there until equilibrium is re-established.",
+      solid: -1, conc: 1,
+      expSolid: "Because the solubility of " + "SOLUTE" + " increases as temperature rises, more solute can stay dissolved at the higher temperature. Some of the undissolved solid dissolves until the solution is saturated again, leaving a smaller mass of undissolved solid than at the start.",
+      expConc: "Because the solubility of " + "SOLUTE" + " increases as temperature rises, more solute dissolves at the higher temperature until the solution is saturated again. A saturated solution at the higher temperature holds more solute per volume, so the concentration is higher than at the start."
+    },
+    {
+      desc: "The beaker is cooled to a lower temperature and held there until equilibrium is re-established.",
+      solid: 1, conc: -1,
+      expSolid: "Because the solubility of " + "SOLUTE" + " decreases as temperature drops, solute crystallizes out of the cooling solution until it is saturated at the lower temperature. The deposited solute leaves a larger mass of undissolved solid than at the start.",
+      expConc: "Because the solubility of " + "SOLUTE" + " decreases as temperature drops, solute crystallizes out until the solution is saturated at the lower temperature. A saturated solution at the lower temperature holds less solute per volume, so the concentration is lower than at the start."
+    }
+  ];
+  var solidOpts = { "-1": "The mass of undissolved solid is smaller than at the start.", "0": "The mass of undissolved solid is the same as at the start.", "1": "The mass of undissolved solid is larger than at the start." };
+  var concOpts = { "-1": "The concentration of the solution is lower than at the start.", "0": "The concentration of the solution is the same as at the start.", "1": "The concentration of the solution is higher than at the start." };
+  var noInfo = "There is not enough information to compare it with the start.";
+  var f = frames[ri(0, 3)];
+  var askConc = Math.random() < 0.5;
   var solutes = ["potassium nitrate", "sodium nitrate", "ammonium chloride"];
   var solute = pick(solutes);
-  var changeDesc, key, explanation;
-  var optSame = "The mass of undissolved solid is equal to the starting mass, and the solution concentration is equal to the start.";
-  var optLessMore = "The mass of undissolved solid is smaller than the starting mass, and the solution concentration is higher.";
-  var optMoreLess = "The mass of undissolved solid is larger than the starting mass, and the solution concentration is lower.";
-  var optMoreMore = "The mass of undissolved solid is larger than the starting mass, and the solution concentration is higher.";
-  if (frame === 0) {
-    changeDesc = "First, pure water is added and stirred until some excess solid dissolves; second, that exact same volume of water is evaporated off at the starting temperature.";
-    key = optSame;
-    explanation = "Adding water dissolves more solid to keep the solution saturated, and evaporating the exact same volume of water at the original temperature forces that same mass of solute to recrystallize, returning both the solid mass and the saturated concentration to their starting values.";
-  } else if (frame === 1) {
-    changeDesc = "First, the mixture is warmed until more solid dissolves; second, the closed container is cooled back to the exact starting temperature and allowed to settle.";
-    key = optSame;
-    explanation = "Because solubility depends only on temperature in a closed system, cooling back to the exact starting temperature restores the original solubility, recrystallizing the extra dissolved solute so both solid mass and concentration match the start.";
-  } else if (frame === 2) {
-    changeDesc = "First, the closed container is warmed to a higher temperature; second, it is held at that higher temperature until equilibrium is re-established.";
-    key = optLessMore;
-    explanation = "Because the solubility of " + solute + " increases with temperature, warming dissolves more of the excess solid (leaving a smaller mass of undissolved solid) and produces a saturated solution with a higher concentration.";
-  } else {
-    changeDesc = "First, the closed container is cooled to a lower temperature; second, it is held at that lower temperature until equilibrium is re-established.";
-    key = optMoreLess;
-    explanation = "Because the solubility of " + solute + " decreases as temperature drops, solute crystallizes out of solution (leaving a larger mass of undissolved solid) and produces a saturated solution with a lower concentration.";
-  }
-  var allOpts = [optSame, optLessMore, optMoreLess, optMoreMore];
+  var opts = askConc ? concOpts : solidOpts;
+  var delta = askConc ? f.conc : f.solid;
+  var key = opts[String(delta)];
   var distractors = [];
-  for (var i = 0; i < allOpts.length; i++) {
-    if (allOpts[i] !== key) distractors.push(allOpts[i]);
-  }
+  for (var k in opts) { if (opts[k] !== key) distractors.push(opts[k]); }
+  distractors.push(noInfo);
+  var explanation = (askConc ? f.expConc : f.expSolid).split("SOLUTE").join(solute);
   return mcq(
-    "A closed beaker holds a saturated aqueous solution of " + solute + " over excess undissolved solid at equilibrium. The solubility of " + solute + " in water increases as temperature rises. Two changes are applied in sequence: " + changeDesc + " How do the final mass of undissolved solid and the final solution concentration compare with the start?",
+    "A beaker holds a saturated aqueous solution of " + solute + " in contact with excess undissolved solid at equilibrium, and some undissolved solid remains present the whole time. The solubility of " + solute + " in water increases as temperature rises. One change is made: " + f.desc + " Compared with the start, what happens to the " + (askConc ? "concentration of the solution" : "mass of undissolved solid") + "?",
     key,
     distractors,
     explanation + " <b>" + key + "</b>",
-    { solute: solute, frame: frame }
+    { solute: solute, change: f.desc, quantity: askConc ? "concentration" : "solid" }
   );
 });
 
