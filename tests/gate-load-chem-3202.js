@@ -21,7 +21,10 @@
    moved from Unit 3 to Unit 1 under 5.4, u2-61-properties moved to
    the bridging unit under the new code B.5: bank stays 232, CR keys
    197 to 198, unit counts 38/60/84/42/8 to 39/59/83/42/9,
-   registered codes 60 to 61). */
+   registered codes 60 to 61). Counts updated again Dec 2, 2026 at the
+   Level 3 build landing (audit fix 7: the two written 7.9 entries
+   u3-79-cold-pack-design and u3-79-two-temps added: bank 232 to 234,
+   Unit 3 83 to 85, CR keys 198 to 200). */
 const fs = require("fs");
 const ROOT = "/home/hatch/workspace/review-app-unified";
 const fails = [];
@@ -50,11 +53,12 @@ eval(fs.readFileSync(ROOT + "/banks/chem-3202.js", "utf8"));
 
 /* Pin update, November 20, 2026 (science test lengthening tranche): census pins updated to the deepened bank; values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
 /* Pin update, November 20, 2026 (CR denomination tranche): census pins updated for the one denomination entry added to Unit 1 (232 entries, 49 CR keys, Unit 1 count 38); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-ok(BANK.length === 232, "BANK has 232 entries, saw " + BANK.length);
+/* Pin update, December 2, 2026 (Level 3 build, audit fix 7): the two approved written 7.9 entries (u3-79-cold-pack-design, u3-79-two-temps) landed: bank 232 to 234, Unit 3 83 to 85, CR keys 198 to 200, 7.9 pool 9 to 11. Verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+ok(BANK.length === 234, "BANK has 234 entries, saw " + BANK.length);
 const crKeys = Object.keys(window.__BANK_CRMARKS || {});
 /* Pin update, November 20, 2026 (reverse bimodal registration): the CRMARKS census pin updated to the bank after the registration of the 148 strippable entries (83 class a, 65 class b, 348 marks) per Bimodal-Classification-SR-Pools-Science-2026-11-20.md (Chemistry 3202: CR manifest 197 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
 /* Pin update, December 2, 2026 (audit fixes 4 and 6): u2-65-kb-calc (2 marks) was deleted outright, and the two pkFlag split entries u2-63-salt-formed-pk (2) and u2-63-predict-products-pk (3) were registered; the CR key pin moves from 197 to 198. Verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-ok(crKeys.length === 198, "__BANK_CRMARKS has 198 keys (197 before the December 2, 2026 audit fixes), saw " + crKeys.length);
+ok(crKeys.length === 200, "__BANK_CRMARKS has 200 keys (198 before the December 2, 2026 Level 3 build), saw " + crKeys.length);
 const bankIds = new Set(BANK.map(e => e.id));
 ok(crKeys.every(k => bankIds.has(k)), "every CR key is a bank entry id");
 ok(bankIds.size === BANK.length, "entry ids are unique");
@@ -62,7 +66,7 @@ ok(bankIds.size === BANK.length, "entry ids are unique");
 const census = {}, perUnit = {};
 BANK.forEach(e => { perUnit[e.unit] = (perUnit[e.unit] || 0) + 1; e.indicators.forEach(c => { census[c] = (census[c] || 0) + 1; }); });
 /* Pin update, December 2, 2026 (audit fixes C35 to C40): u3-76-diagram-catalyst moved from Unit 3 to Unit 1 under 5.4 and u2-61-properties moved from Unit 2 to the bridging unit under B.5; content unit counts 38/60/84/42 to 39/59/83/42 and the bridging unit 8 to 9. Verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-ok(perUnit[1] === 39 && perUnit[2] === 59 && perUnit[3] === 83 && perUnit[4] === 42, "content unit counts 39/59/83/42 (38/60/84/42 before the December 2, 2026 audit fixes), saw " + JSON.stringify(perUnit));
+ok(perUnit[1] === 39 && perUnit[2] === 59 && perUnit[3] === 85 && perUnit[4] === 42, "content unit counts 39/59/85/42 (39/59/83/42 before the December 2, 2026 Level 3 build), saw " + JSON.stringify(perUnit));
 ok(perUnit[5] === 9, "bridging unit has 9 entries, saw " + perUnit[5]);
 const codes = Object.keys(window.__COURSE.indicators);
 const empty = codes.filter(c => (census[c] || 0) < 1 && !/^(9|10|11|12)\./.test(c));

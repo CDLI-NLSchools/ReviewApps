@@ -19,6 +19,11 @@
 // enthalpy diagram from its own values, and u3-77-curve-read draws the
 // standard heating curve (no plateau temperatures are given by that entry,
 // so none are labelled). Figure helpers are in bank-u1.js.
+// Level 3 build (Dec 2, 2026): the two approved written entries for 7.9
+// (u3-79-cold-pack-design and u3-79-two-temps, from the sketches in
+// Level-3-Sketches-Chemistry-3202-2026-12-02.md) landed under audit
+// fix 7 (finding C42): bank 232 to 234, Unit 3 83 to 85, CR keys
+// 198 to 200, 7.9 pool 9 to 11.
 // CRMARKS: u3-710-calorimetry-molar=4
 // CRMARKS: u3-74-find-delta-t=2
 // CRMARKS: u3-74-mixture-temp=4
@@ -83,6 +88,8 @@
 // CRMARKS: u3-79-error-direction=3
 // CRMARKS: u3-79-design-eval=4
 // CRMARKS: u3-79-precision=2
+// CRMARKS: u3-79-cold-pack-design=4
+// CRMARKS: u3-79-two-temps=4
 // CRMARKS: u3-710-combustion-products=2
 // CRMARKS: u3-711-reading-equation=2
 // CRMARKS: u3-711-reversed=2
@@ -1865,6 +1872,49 @@ E("u3-79-precision",3,["7.9"],1,"gen",function(){
   return mcq("During a calorimetry practical at "+tp+" \u00B0C using "+vol+" mL of water, the following point comes up. "+v.q+":",
     v.a,v.w,
     "<b>"+v.a+"</b>.",{vol:vol});
+});
+
+// Level 3 build, Dec 2, 2026 (audit fix 7, finding C42): written design entry from the approved
+// sketch "Choosing the cold pack chemical" (Level-3-Sketches-Chemistry-3202-2026-12-02.md).
+// The variants rotate the setting, the order the three chemicals are named, and the procedure
+// quantities (mass to volume ratio held constant, so the ammonium chloride temperature fall
+// stays about 3 \u00B0C in each); the assessed design work is identical in every variant.
+// LEVELBASIS: u3-79-cold-pack-design=the investigation is generated, not recognized: the container is weighed on heat capacity and heat loss, the measurements and controls are chosen to make the three-way comparison fair, and the decision rule is a per-gram calculation tied to the purpose of a cold pack
+function c3279pack(o){
+  var model="The foam cup is the container. Very little of the energy change goes into the foam cup itself, so its heat capacity is negligible, and the foam insulates the contents, slowing heat loss to the room; the temperature change of the water then reflects the dissolving process itself. A glass beaker has a much larger heat capacity and takes up a noticeable share of the energy change before the water registers it, and it loses heat through its walls; a tin can conducts heat quickly away to the bench and the air. Procedure: for each chemical, measure "+o.V+" mL of water into the foam cup and record its temperature. Add "+o.m+" g of the chemical, stir gently, and record the extreme temperature reached. Repeat the trial for each chemical at least twice. Keep the same in every trial: the volume of water, the mass of chemical, the starting temperature of the water, the container, the thermometer, and the stirring. The measurements taken are the starting temperature, the extreme temperature reached, and the masses of water and chemical. Decision: a cold pack must remove heat from the injury, so the chemical's dissolving must be endothermic and the temperature of the water must fall. For each trial, calculate the heat exchanged by the water from q = mc\u0394T and divide by the mass of chemical used, giving the heat absorbed per gram. The best cold-pack chemical is the one that absorbs the most heat per gram. Of the three chemicals, only ammonium chloride dissolves endothermically (about a 3 \u00B0C fall for "+o.m+" g in "+o.V+" mL of water); calcium chloride and lithium chloride release heat as they dissolve and warm the water, so they would suit a hot pack instead. The chemical the investigation selects is ammonium chloride.";
+  return textq(o.open+" A class is asked to find out which of three chemicals, "+o.chems+", would make the best cold pack. The available equipment includes a balance, thermometers, measuring cylinders, and three possible containers: a tin can, a glass beaker, and a foam cup.\n(a) Choose one container for the investigation and justify the choice in terms of heat capacity and heat loss. (1)\n(b) Describe the procedure you would follow, including the measurements you would take and what you would keep the same in every trial so that the comparison of the three chemicals is fair. (2)\n(c) Explain how you would use your results to decide which chemical makes the best cold pack, including the calculation you would use to compare the chemicals. (1)",
+    [model],
+    "Marking points (4): 1 mark for choosing the foam cup, justified on both grounds: the container's own heat capacity is negligible and the foam insulates against heat loss (the beaker's larger heat capacity or the tin can's conduction named as the contrast). 1 mark for the measurements: the starting temperature, the extreme temperature reached, and the masses of water and chemical, with each chemical tried at least twice. 1 mark for the fair comparison: the same volume of water, mass of chemical, starting temperature, container, thermometer and stirring in every trial. 1 mark for the decision rule: the dissolving must be endothermic, the heat for each trial is calculated from q = mc\u0394T and compared per gram of chemical, and ammonium chloride is selected as the only one of the three that dissolves endothermically. Model answer: "+model+" The best cold pack chemical is <b>ammonium chloride, the only one of the three whose dissolving absorbs heat</b>.",
+    {});
+}
+E("u3-79-cold-pack-design",3,["7.9"],3,"var",varset([
+  function(){ return c3279pack({open:"The first-aid room at a community hockey arena stocks instant cold packs for treating sprains.",chems:"ammonium chloride, calcium chloride, or lithium chloride",V:"100.0",m:"5.0"}); },
+  function(){ return c3279pack({open:"The first-aid tent at a school soccer tournament stocks instant cold packs for treating sprains.",chems:"calcium chloride, lithium chloride, or ammonium chloride",V:"200.0",m:"10.0"}); },
+  function(){ return c3279pack({open:"The patrol hut at a ski hill stocks instant cold packs for treating sprains.",chems:"lithium chloride, ammonium chloride, or calcium chloride",V:"50.0",m:"2.5"}); }
+]));
+
+// Level 3 build, Dec 2, 2026 (audit fix 7, finding C42): written entry from the approved sketch
+// "Two starting temperatures" (Level-3-Sketches-Chemistry-3202-2026-12-02.md). The dealt
+// temperatures, volumes and concentration vary; the shown working always uses the acid's
+// starting temperature as the baseline (the same flaw every deal), and the peak is set from a
+// target enthalpy near the accepted value, with the key then recomputed from the dealt values.
+// LEVELBASIS: u3-79-two-temps=the mixture's true starting temperature (the average of the two solutions) must be judged before the calorimetry routine can start; the flaw is invisible to substitution alone
+E("u3-79-two-temps",3,["7.9"],3,"gen",function(){
+  var V=pick([25.0,50.0,100.0]),c=pick([0.500,1.00]);
+  var n=c*V/1000,m=2*V;
+  var dhT=pick([56.8,57.7,58.6]);
+  var dTset=dhT*n*1000/(m*4.18);
+  var gaps=[20,30,40].filter(function(g){var r=(g/20)/dTset;return r>=0.12&&r<=0.35;});
+  var gap10=pick(gaps),ta10=ri(180,230),tb10=ta10+gap10;
+  var Ta=ta10/10,Tb=tb10/10,Tbase=(ta10+gap10/2)/10;
+  var Tp=Math.round((Tbase+dTset)*10)/10;
+  var dTu=Math.round((Tp-Tbase)*10)/10,dTf=Math.round((Tp-Ta)*10)/10;
+  var q=m*4.18*dTu,dh=-(q/1000)/n,dhF=-((m*4.18*dTf)/1000)/n;
+  var model="The two solutions start at different temperatures, so the moment they are mixed, before the reaction has released any appreciable heat, the mixture sits at the average of the two temperatures: ("+phF(Ta,1)+" + "+phF(Tb,1)+") / 2 = "+phF(Tbase,1)+" \u00B0C. The student's \u0394T of "+phF(dTf,1)+" \u00B0C measures from the acid's temperature and so credits the reaction with warming that was really done by the warmer base solution, which is why the student's value is too large in magnitude. The temperature change for the reaction is \u0394T = "+phF(Tp,1)+" \u00B0C \u2212 "+phF(Tbase,1)+" \u00B0C = "+phF(dTu,1)+" \u00B0C. The amount of acid that reacts, and so of water formed, is "+phF(V/1000,3)+" L \u00D7 "+gF(c)+" mol/L = "+F3(n)+" mol. Heat released: q = mc\u0394T = "+gF(m)+" g \u00D7 4.18 J/(g\u00B7\u00B0C) \u00D7 "+phF(dTu,1)+" \u00B0C = "+iF(q)+" J, about "+F3(q/1000)+" kJ. Molar enthalpy of neutralization = \u2212"+F3(q/1000)+" kJ \u00F7 "+F3(n)+" mol = "+F3(dh)+" kJ/mol, negative because the reaction releases heat.";
+  return textq("A student sets out to determine the molar enthalpy of neutralization of hydrochloric acid with sodium hydroxide solution. The student measures "+phF(V,1)+" mL of "+gF(c)+" mol/L HCl(aq), at "+phF(Ta,1)+" \u00B0C, into a foam cup, and "+phF(V,1)+" mL of "+gF(c)+" mol/L NaOH(aq), at "+phF(Tb,1)+" \u00B0C, into a second container. The base is poured into the acid, the mixture is stirred, and the highest temperature reached is "+phF(Tp,1)+" \u00B0C. The student uses \u0394T = "+phF(Tp,1)+" \u00B0C \u2212 "+phF(Ta,1)+" \u00B0C = "+phF(dTf,1)+" \u00B0C and calculates a molar enthalpy of neutralization of "+F3(dhF)+" kJ/mol. (Assume the mixture has a mass of "+gF(m)+" g and the specific heat capacity of water, 4.18 J/(g\u00B7\u00B0C).)\n(a) Explain why the student's temperature change is wrong, and state the temperature change that should be used. (2)\n(b) Determine the molar enthalpy of neutralization from this experiment. (2)",
+    [F3(dh)+" kJ/mol",F3(dh)],
+    "Marking points (4): (a) 1 mark for identifying the error: the student's \u0394T is measured from the acid's starting temperature, but the mixture's starting temperature is the average of the two solutions, "+phF(Tbase,1)+" \u00B0C. 1 mark for the temperature change that should be used, \u0394T = "+phF(dTu,1)+" \u00B0C. (b) 1 mark for the heat released, q = mc\u0394T = "+iF(q)+" J (about "+F3(q/1000)+" kJ). 1 mark for dividing by the amount of acid, "+F3(n)+" mol, and giving the negative sign for heat released. Model answer: "+model+" The molar enthalpy of neutralization is <b>"+F3(dh)+" kJ/mol</b>.",
+    {V:V,c:c,Ta:Ta,Tb:Tb,Tbase:Tbase,Tp:Tp,ans:dh});
 });
 
 /* ---------- 7.10 Compare the molar enthalpies of several combustion reactions involving organic compounds ---------- */

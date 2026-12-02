@@ -51,10 +51,11 @@ const ev = (dom, code) => dom.window.eval(code);
   ok(ev(r.dom, "window.__NOCOURSE === true") === false, "course: picker flag off (an unlisted course still boots by direct link)");
   /* Pin update, November 20, 2026 (science test lengthening tranche): bank and pool pins updated to the deepened bank; values taken from the gate's own saw output and verified against the assembled bank the same day. No bank content was changed to fit this gate. */
 /* Pin update, November 20, 2026 (CR denomination tranche): pool and census pins updated for the one denomination entry added to Unit 1 (bank 232, CR keys 49, pools 223 and 231); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-ok(ev(r.dom, "BANK.length") === 232, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
+/* Pin update, December 2, 2026 (Level 3 build, audit fix 7): bank 232 to 234 and CR_MARKS 198 to 200 (the two written 7.9 entries); pools rise by the same two entries (All preset 221 to 223, all five units 229 to 231). Verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+ok(ev(r.dom, "BANK.length") === 234, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
     /* Pin update, November 20, 2026 (reverse bimodal registration): CR_MARKS count updated to 197 after the registration of the 148 entries (83 class a, 65 class b) per Bimodal-Classification-SR-Pools-Science-2026-11-20.md; verified from the assembled bank the same day. */
     /* Pin update, December 2, 2026 (audit fixes 4 and 6): CR_MARKS count 197 to 198 (u2-65-kb-calc deleted outright; the two pkFlag split entries u2-63-salt-formed-pk and u2-63-predict-products-pk registered); verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 198, "course: CR_MARKS wired from the bank module");
+  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 200, "course: CR_MARKS wired from the bank module");
   const labels = Array.prototype.slice.call(d.querySelectorAll("#unitGrid label")).map(l => l.textContent);
   ok(labels.length === 5, "course: five unit checkboxes, saw " + labels.length);
   ["From Kinetics to Equilibrium", "Acids and Bases", "Thermochemistry", "Electrochemistry", "Chemistry 2202 Review (prior learning)"].forEach(n =>
@@ -63,9 +64,9 @@ ok(ev(r.dom, "BANK.length") === 232, "course: bank loaded via the loader, BANK.l
   ok(d.getElementById("presetFinal") && d.getElementById("presetFinal").style.display === "none", "course: Final preset button hidden (no final preset in this course)");
   ev(r.dom, "document.getElementById('presetAll').click()");
   /* Pin update, December 2, 2026 (audit fixes 4, 5 and 6): the pools exclude pkFlagged entries. All preset: content entries 224 to 223 (catalyst move net zero, properties to the bridging unit, two Kb entries deleted, two pkFlag split entries added) with pkFlagged entries in scope 1 to 2, so 223 to 221. All five units: 232 entries with pkFlagged 1 to 3, so 231 to 229. Values taken from the gate's own saw output and verified against the assembled bank the same day. No bank content was changed to fit this gate. */
-  ok((d.getElementById("poolInfo").textContent || "").includes("221 question templates"), "course: pool after All preset excludes bridging, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("223 question templates"), "course: pool after All preset excludes bridging, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ev(r.dom, "setPreset([1,2,3,4,5])");
-  ok((d.getElementById("poolInfo").textContent || "").includes("229 question templates"), "course: pool with all five units, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("231 question templates"), "course: pool with all five units, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ok(d.getElementById("advToolsBtn") && !d.getElementById("advToolsBtn").hidden, "course (student): Advanced tools button visible beside Copy link at the builder's foot");
   ok(!d.getElementById("advBox") && !d.getElementById("lv1") && !d.getElementById("timerChk"), "course (student): no Advanced options section or level/timer inputs in the builder");
   ok(d.getElementById("mcCountIn") !== null && d.getElementById("ncCountIn") !== null && d.getElementById("lv1") === null, "course (student): sheet count boxes stay for everyone (Nov 25, 2026) while the level mix stays teacher-gated by tGateStudentUI");
