@@ -317,7 +317,8 @@ function countEvent(name, dims) {
    All sound is generated in the page with WebAudio: no audio
    files, nothing streamed (school networks and licensing rule
    out hosted tracks). Both tunes are one melody in an 8-bit
-   idiom (triangle wave lead, triangle bass, noise hats): "Up
+   idiom (triangle wave lead, triangle bass, and a low
+   bodhrán-style stroke for percussion): "Up
    the Pond", the Royal St. John's Regatta tune, played fast
    as a loop while students join and wait, and at a moderate
    tempo, once through, for the final podium screen. The
@@ -477,21 +478,42 @@ var RallySound = (function () {
       o.start(at); o.stop(at + dur + 0.05);
     } catch (e) {}
   }
-  function hat(at, vol) {
+  /* The percussion is a bodhrán stroke, not a drum kit
+     (December 1, 2026: Jason asked for a low bodhrán beat,
+     "ticketa-ticketa", in place of the high noise hats,
+     whose ticks sat on the off-eighths and read as noise
+     against the jig). One stroke lands on every eighth:
+     a skin thump (a sine whose pitch drops as it decays)
+     with a tipper click (a short band of noise) on the
+     attack. The strokes on the two beats of each bar
+     (i % 3 === 1, where the bass also lands) are accented:
+     lower, louder, longer. The four off-eighth strokes
+     are lighter, so each bar breathes accent-light-light,
+     accent-light-light. */
+  function bodhran(at, accent) {
     if (!ctx || !master) return;
     try {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(accent ? 165 : 145, at);
+      o.frequency.exponentialRampToValueAtTime(accent ? 78 : 88, at + 0.07);
+      g.gain.setValueAtTime(0.0001, at);
+      g.gain.exponentialRampToValueAtTime(accent ? 0.20 : 0.09, at + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + (accent ? 0.13 : 0.085));
+      o.connect(g); g.connect(master);
+      o.start(at); o.stop(at + 0.16);
       if (!noiseBuf) {
         noiseBuf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.1), ctx.sampleRate);
         var d = noiseBuf.getChannelData(0);
         for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
       }
       var src = ctx.createBufferSource(); src.buffer = noiseBuf;
-      var f = ctx.createBiquadFilter(); f.type = "highpass"; f.frequency.value = 6000;
-      var g = ctx.createGain();
-      g.gain.setValueAtTime(vol, at);
-      g.gain.exponentialRampToValueAtTime(0.0001, at + 0.045);
-      src.connect(f); f.connect(g); g.connect(master);
-      src.start(at); src.stop(at + 0.06);
+      var f = ctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 2100; f.Q.value = 0.9;
+      var ng = ctx.createGain();
+      ng.gain.setValueAtTime(accent ? 0.055 : 0.028, at);
+      ng.gain.exponentialRampToValueAtTime(0.0001, at + 0.03);
+      src.connect(f); f.connect(ng); ng.connect(master);
+      src.start(at); src.stop(at + 0.04);
     } catch (e) {}
   }
   function scheduleStep(S, step, at) {
@@ -504,11 +526,11 @@ var RallySound = (function () {
        own square wave and is unchanged. */
     if (S.lead[i]) tone(S.lead[i], at, S.leadLen[i] * S.stepDur * 0.92, "triangle", 0.16);
     if (S.bass[i]) tone(S.bass[i], at, S.bassLen[i] * S.stepDur * 0.9, "triangle", 0.15);
-    /* Hats fill the eighths the bass does not take. Bass
-       attacks sit at i % 3 === 1 (each part opens with a
-       one-eighth pickup, so the bars start one eighth in),
-       so the hats skip that residue. */
-    if (i % 3 !== 1) hat(at, 0.04);
+    /* The bodhrán plays every eighth, accented where the
+       bass lands: bass attacks sit at i % 3 === 1 (each
+       part opens with a one-eighth pickup, so the bars
+       start one eighth in). */
+    bodhran(at, i % 3 === 1);
   }
   function startMusic(kind) {
     var S = SEQS[kind];
