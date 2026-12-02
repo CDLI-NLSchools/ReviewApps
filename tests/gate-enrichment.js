@@ -129,7 +129,8 @@ for (const id of COURSE_IDS) {
 }
 /* Pin update, November 26, 2026 (French ports of the guide-audit enrichment flags, landed the same day): the programme total grows from 19 to 32 as math-9-fr gains the eight flags of rulings 1a, 1c and 6 (the English Math 9 set less u6-pk-two-points-evaluate, which has no French counterpart), math-8-fr gains its three (ENRICH8FR, mirroring Math 8) and math-7-fr gains its two (ENRICH7, mirroring Math 7). Values verified from the assembled banks the same day. No bank content was changed to fit this gate. */
 /* Pin update, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 2): u1-58-excess-remaining is flagged enrichment (the 5.8 Focus carries excess-reactant-remaining calculations only as an Extension), so Chemistry 2202 joins the flagged set below and the Part A and Part B blocks. The same run repairs this gate's staleness from two earlier landings it had not been re-run against: Math 3201's u2-reverse-intercepts enrichment flag of November 30, 2026 (programme total 32 to 33 at that landing; the Math 3201 flagged set and pool pins below move with it) and the December 1, 2026 Route 2 builds (Math 2201 bank 579 to 581, Math 3201 bank 257 to 259 net of the November 30 finite-differences removals; the whole-bank and draw pool pins below move by the same counts). With the Chemistry 2202 flag the programme total is 34. Values verified from the assembled banks the same day. No bank content was changed to fit this gate. */
-ok(totalFlagged === 34, "programme carries exactly 34 enrichment entries, saw " + totalFlagged);
+/* Pin update, December 2, 2026 (Physics 3204 alignment audit decisions build): u4-84-shell-capacity is flagged enrichment on ruling D4 (the PH12.8.4 Focus does not carry the 2n squared shell-capacity rule), so Physics 3204 joins the flagged set below and gains a Part B block, and the programme total moves 34 to 35. Values verified from the assembled banks the same day. No bank content was changed to fit this gate. */
+ok(totalFlagged === 35, "programme carries exactly 35 enrichment entries, saw " + totalFlagged);
 ok(JSON.stringify((flaggedByCourse["math-2201"] || []).slice().sort()) === JSON.stringify(["u7-converse-contrapositive", "u7-converse-truth"]),
    "the Math 2201 flagged entries are its two Unit 7 entries, saw " + JSON.stringify(flaggedByCourse["math-2201"]));
 ok(JSON.stringify((flaggedByCourse["math-3201"] || []).slice().sort()) === JSON.stringify(["u2-reverse-intercepts", "u9-binomial-expected", "u9-binomial-identify", "u9-binomial-prob"]),
@@ -144,7 +145,9 @@ ok(JSON.stringify((flaggedByCourse["math-9-fr"] || []).slice().sort()) === JSON.
    "the math-9-fr flagged entries are its eight guide-audit entries (the English Math 9 set less u6-pk-two-points-evaluate, which has no French counterpart), saw " + JSON.stringify(flaggedByCourse["math-9-fr"]));
 ok(JSON.stringify((flaggedByCourse["chem-2202"] || []).slice().sort()) === JSON.stringify(["u1-58-excess-remaining"]),
    "the Chemistry 2202 flagged entry is u1-58-excess-remaining (December 2, 2026, Group 2 of its alignment audit fixes), saw " + JSON.stringify(flaggedByCourse["chem-2202"]));
-ok(COURSE_IDS.every(id => id === "math-2201" || id === "math-3201" || id === "math-9" || id === "math-8" || id === "math-7" || id === "math-9-fr" || id === "math-8-fr" || id === "math-7-fr" || id === "chem-2202" || (flaggedByCourse[id] || []).length === 0), "no course other than Math 2201, Math 3201, Math 9, Math 8, Math 7, the French Math 9, Math 8 and Math 7 banks and Chemistry 2202 carries an enrichment entry");
+ok(JSON.stringify((flaggedByCourse["physics-3204"] || []).slice().sort()) === JSON.stringify(["u4-84-shell-capacity"]),
+   "the Physics 3204 flagged entry is u4-84-shell-capacity (December 2, 2026, ruling D4 of its alignment audit decisions build), saw " + JSON.stringify(flaggedByCourse["physics-3204"]));
+ok(COURSE_IDS.every(id => id === "math-2201" || id === "math-3201" || id === "math-9" || id === "math-8" || id === "math-7" || id === "math-9-fr" || id === "math-8-fr" || id === "math-7-fr" || id === "chem-2202" || id === "physics-3204" || (flaggedByCourse[id] || []).length === 0), "no course other than Math 2201, Math 3201, Math 9, Math 8, Math 7, the French Math 9, Math 8 and Math 7 banks, Chemistry 2202 and Physics 3204 carries an enrichment entry");
 /* The prior knowledge pin, extended Nov 13, 2026 for the
    flagging pass: Math 2201's seven PK-coded entries plus the
    24 approved pkFlag entries (30 flag instances with the two
@@ -526,15 +529,16 @@ for (const id of ["math-9", "math-9-fr", "math-8", "math-8-fr", "math-3202", "ma
 {
   const sb = loadCourse("chem-2202");
   run(sb, 'var __ENR=false,__PK=true; function enrichIncluded(){return __ENR;} function pkIncluded(){return __PK;}');
-  ok(run(sb, "poolFor([1],[])").length === 65, "chem-2202 toggle off: Unit 1 practice pool is 65");
-  ok(run(sb, 'poolFor([1],["5.8"])').length === 8, "chem-2202 toggle off: 5.8 pool is 8");
-  ok(run(sb, "poolFor([1,2,3,4],[])").length === 202, "chem-2202 toggle off: whole-bank pool is 202");
+  /* Pin update, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 7): the two new 5.8 Level 3 entries raise the Unit 1 pools by two and the whole-bank pool by six (two per content unit); the 5.8 pins also absorb Group 4's retag of u1-58-mc-mole-ratio from 5.8 to 5.7 earlier the same day, which this gate had not been re-run against (net 5.8 off pool 8 to 9, on pool 9 to 10). Values measured from the assembled bank the same day. */
+  ok(run(sb, "poolFor([1],[])").length === 67, "chem-2202 toggle off: Unit 1 practice pool is 67");
+  ok(run(sb, 'poolFor([1],["5.8"])').length === 9, "chem-2202 toggle off: 5.8 pool is 9");
+  ok(run(sb, "poolFor([1,2,3,4],[])").length === 208, "chem-2202 toggle off: whole-bank pool is 208");
   run(sb, "__ENR=true;");
   const u1on = run(sb, "poolFor([1],[])");
-  ok(u1on.length === 66 && u1on.some(e => e.id === "u1-58-excess-remaining"),
+  ok(u1on.length === 68 && u1on.some(e => e.id === "u1-58-excess-remaining"),
      "chem-2202 toggle on: the enrichment entry appears in the Unit 1 practice pool (pool " + u1on.length + ")");
-  ok(run(sb, 'poolFor([1],["5.8"])').length === 9 && run(sb, 'poolFor([1],["5.8"])').some(e => e.id === "u1-58-excess-remaining"),
-     "chem-2202 toggle on: the enrichment entry appears in the 5.8 pool (pool 9)");
+  ok(run(sb, 'poolFor([1],["5.8"])').length === 10 && run(sb, 'poolFor([1],["5.8"])').some(e => e.id === "u1-58-excess-remaining"),
+     "chem-2202 toggle on: the enrichment entry appears in the 5.8 pool (pool 10)");
   run(sb, "__ENR=false;");
   let leak = 0;
   for (let i = 0; i < 25; i++) {
@@ -543,7 +547,7 @@ for (const id of ["math-9", "math-9-fr", "math-8", "math-8-fr", "math-3202", "ma
   }
   ok(leak === 0, "chem-2202 draws, enrichment off: zero enrichment entries in 25 drawn Unit 1 sets, saw " + leak);
   run(sb, "__ENR=true;");
-  ok(run(sb, "drawSet([1],[],10,[20,60,20],'unit',false)").pool === 66, "chem-2202 draws, enrichment on: Unit 1 draw pool is 66");
+  ok(run(sb, "drawSet([1],[],10,[20,60,20],'unit',false)").pool === 68, "chem-2202 draws, enrichment on: Unit 1 draw pool is 68");
 }
 
 /* ---------------- Part B: jsdom visibility and links ---------------- */
@@ -651,7 +655,8 @@ const ev = (dom, code) => dom.window.eval(code);
   ok(!!d.querySelector("#enrChk"), "visibility: Chemistry 2202 teacher bar renders the enrichment toggle");
   ok(d.querySelector("#enrChk") && !d.querySelector("#enrChk").checked, "visibility: Chemistry 2202 enrichment toggle starts unchecked (default out)");
   ok(ev(r.dom, "settings().enr") === false, "link state: Chemistry 2202 defaults read enr off");
-  ok(ev(r.dom, "BANK.length") === 203 && ev(r.dom, "poolFor([1],[]).length") === 65, "live shell: Chemistry 2202 bank 203, default Unit 1 pool 65");
+  /* Pin update, December 2, 2026 (Group 7): bank 203 to 209 and the default Unit 1 pool 65 to 67 for the six Level 3 entries; the enr=1 pool below rises 66 to 68. Measured from the assembled bank the same day. */
+  ok(ev(r.dom, "BANK.length") === 209 && ev(r.dom, "poolFor([1],[]).length") === 67, "live shell: Chemistry 2202 bank 209, default Unit 1 pool 67");
   ok(ev(r.dom, "current.every(function(q){return !q._entry.enrich;})"), "live shell: the auto-started Chemistry 2202 default set holds no enrichment question");
   ok(ev(r.dom, "tags({ _entry: BANK.find(function(e){return e.enrich;}) })").includes("Enrichment"), "marking: a drawn Chemistry 2202 enrichment question's card tags carry the word Enrichment");
   r.dom.window.close();
@@ -660,8 +665,31 @@ const ev = (dom, code) => dom.window.eval(code);
   d = r.dom.window.document;
   ev(r.dom, "startOnline()");
   ok(ev(r.dom, "settings().enr") === true && ev(r.dom, "enrichIncluded()") === true, "link state: enr=1 lands in Chemistry 2202 settings and the accessor");
-  ok(ev(r.dom, "poolFor([1],[]).length") === 66, "link state: enr=1 opens the Chemistry 2202 Unit 1 pool to 66");
+  ok(ev(r.dom, "poolFor([1],[]).length") === 68, "link state: enr=1 opens the Chemistry 2202 Unit 1 pool to 68");
   ok(d.querySelector("#enrChk") && d.querySelector("#enrChk").checked, "visibility: with enr=1 the rendered Chemistry 2202 toggle is checked");
+  r.dom.window.close();
+
+  // Physics 3204 carries one enrichment entry since December 2,
+  // 2026 (u4-84-shell-capacity, ruling D4 of its alignment audit
+  // decisions build) and no prior knowledge entries: the teacher
+  // bar renders the enrichment toggle alone.
+  r = await boot("course=physics-3204&teacher=1&unit=4&count=5");
+  d = r.dom.window.document;
+  ev(r.dom, "startOnline()");
+  ok(!!d.querySelector("#enrChk"), "visibility: Physics 3204 teacher bar renders the enrichment toggle");
+  ok(d.querySelector("#enrChk") && !d.querySelector("#enrChk").checked, "visibility: Physics 3204 enrichment toggle starts unchecked (default out)");
+  ok(ev(r.dom, "settings().enr") === false, "link state: Physics 3204 defaults read enr off");
+  ok(ev(r.dom, "BANK.length") === 185 && ev(r.dom, "poolFor([4],[]).length") === 37, "live shell: Physics 3204 bank 185, default Unit 4 pool 37");
+  ok(ev(r.dom, "current.every(function(q){return !q._entry.enrich;})"), "live shell: the auto-started Physics 3204 default set holds no enrichment question");
+  ok(ev(r.dom, "tags({ _entry: BANK.find(function(e){return e.enrich;}) })").includes("Enrichment"), "marking: a drawn Physics 3204 enrichment question's card tags carry the word Enrichment");
+  r.dom.window.close();
+
+  r = await boot("course=physics-3204&teacher=1&unit=4&count=5&enr=1");
+  d = r.dom.window.document;
+  ev(r.dom, "startOnline()");
+  ok(ev(r.dom, "settings().enr") === true && ev(r.dom, "enrichIncluded()") === true, "link state: enr=1 lands in Physics 3204 settings and the accessor");
+  ok(ev(r.dom, "poolFor([4],[]).length") === 38, "link state: enr=1 opens the Physics 3204 Unit 4 pool to 38");
+  ok(d.querySelector("#enrChk") && d.querySelector("#enrChk").checked, "visibility: with enr=1 the rendered Physics 3204 toggle is checked");
   r.dom.window.close();
 
   // the remaining newly flagged courses of the Nov 13 pass:

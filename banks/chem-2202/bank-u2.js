@@ -70,6 +70,8 @@
 // CRMARKS: u2-78=2
 // CRMARKS: u2-611-mc-from-mass=2
 // CRMARKS: u2-611-mc-mass-dissolved=2
+// CRMARKS: u2-611-more-grams=4
+// CRMARKS: u2-611-unfiltered-sample=4
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // BIMODAL: u2-01=a
 // BIMODAL: u2-04=a
@@ -2366,6 +2368,32 @@ E("u2-611-mc-mass-dissolved", 2, ["6.11"], 2, "gen", function () {
     key[0], wrongs,
     "The ions in " + key[0] + " carry single charges, so their attractions for each other are weak enough for the attractions with water to pull the lattice apart: " + key[0] + " has high solubility, because " + key[3] + ". The others pair doubly charged ions and are all low solubility: " + sol611why(wrows) + " The compound is <b>" + key[0] + "</b>.",
     { set: key[0] + "|" + wrongs.join("|") });
+});
+
+/* Level 3 build, December 2, 2026 (Chemistry 2202 alignment audit
+   fixes, Group 7): Sketch 3 of Level-3-Sketches-Chemistry-2202-
+   2026-12-02.md, approved by Jason on December 2, 2026. A fixed
+   instance on the sketch's own data: the gram ranking and the molar
+   ranking of the same two compounds point in opposite directions.
+   Molar masses are computed from the bank's CHEM_AM table. */
+// LEVELBASIS: u2-611-more-grams=judge solubility on the mole basis against the gram ranking
+E("u2-611-more-grams", 2, ["6.11"], 3, "gen", function () {
+  var prompt = "At 25 \u00B0C, 2.1 g of calcium sulfate, CaSO\u2084, dissolves in a litre of water before the solution is saturated, and 1.7 g of calcium hydroxide, Ca(OH)\u2082, dissolves in a litre of water before the solution is saturated. A student concludes that calcium sulfate is the more soluble compound, because more grams of it dissolve. Evaluate the student's conclusion: determine the molar solubility of each compound, state which compound actually has the greater molar solubility, and explain why the student's mass comparison misleads.\nRecord the compound with the greater molar solubility in the answer box by name. Your reasoning is marked from your written work.";
+  var sol = "Marking points (4): 1 mark for the molar solubility of calcium sulfate; 1 mark for the molar solubility of calcium hydroxide; 1 mark for the verdict that the student's conclusion is wrong and calcium hydroxide has the greater molar solubility; 1 mark for explaining why the mass comparison misleads.\nSolubility comparisons must be made in moles per litre, because molar solubility counts the formula units that dissolve, and the two compounds' formula units have very different masses. Molar mass of CaSO\u2084 = 40.08 + 32.07 + 4(16.00) = 136.15 g/mol, so its molar solubility is 2.1 g/L / 136.15 g/mol = 0.015 mol/L. Molar mass of Ca(OH)\u2082 = 40.08 + 2(16.00 + 1.01) = 74.10 g/mol, so its molar solubility is 1.7 g/L / 74.10 g/mol = 0.023 mol/L. The student's conclusion is wrong: on the mole basis the ranking reverses, and calcium hydroxide has the greater molar solubility (0.023 mol/L against 0.015 mol/L). The mass comparison misleads because each gram of calcium sulfate contains fewer formula units than each gram of calcium hydroxide; both values are below 0.1 mol/L, so the solubility table classes both compounds as low solubility, which the mass figures alone would never show. The compound with the greater molar solubility is <b>calcium hydroxide, at 0.023 mol/L</b>.";
+  return textq(prompt, ["calcium hydroxide", "ca(oh)2", "ca(oh)\u2082"], sol, { fixed: "sketch3" });
+});
+
+/* Level 3 build, December 2, 2026 (Chemistry 2202 alignment audit
+   fixes, Group 7): Sketch 4 of Level-3-Sketches-Chemistry-2202-
+   2026-12-02.md, approved by Jason on December 2, 2026. A fixed
+   instance on the sketch's own data: the calculation chain is the
+   same for both students, so the marks ride on judging which
+   measurement counts dissolved solid only. */
+// LEVELBASIS: u2-611-unfiltered-sample=judge which measurement counts dissolved solid only
+E("u2-611-unfiltered-sample", 2, ["6.11"], 3, "gen", function () {
+  var prompt = "Two students set out to determine the molar solubility of calcium sulfate, CaSO\u2084, at 25 \u00B0C. Each stirs excess solid calcium sulfate in distilled water until no more will dissolve, then measures out 250.0 mL of liquid and evaporates it to dryness. Student A pours the 250.0 mL straight from the beaker, including some cloudy liquid, and recovers 0.640 g of solid. Student B filters the saturated solution first, then evaporates 250.0 mL of the clear filtrate and recovers 0.525 g of solid.\n(a) State which student's result can be used to determine the molar solubility, and explain what is wrong with the other student's procedure. (2)\n(b) Determine the molar solubility of calcium sulfate. (2)\nRecord the molar solubility in the answer box in mol/L (for example, 0.0154 mol/L). Your reasoning is marked from your written work.";
+  var sol = "Marking points (4): 1 mark for choosing Student B's result in (a); 1 mark for explaining that Student A also evaporated undissolved solid suspended in the cloudy liquid, so A's mass is too high; 1 mark for the amount dissolved from B's mass; 1 mark for the molar solubility in (b).\n(a) Student B's result is the one to use. Molar solubility counts only the solid that actually dissolved. Student A evaporated not just the saturated solution but also undissolved solid that was still suspended in the cloudy liquid, so A's recovered mass is larger than the mass that was dissolved in 250.0 mL, and any molar solubility calculated from it is too high. Filtering first, as B did, removes the undissolved solid so that only dissolved material is measured. (b) Using B's mass: amount dissolved = 0.525 g / 136.15 g/mol = 0.00386 mol, in 0.2500 L of solution. Molar solubility = 0.00386 mol / 0.2500 L = 0.0154 mol/L. (Student A's figures would give 0.0188 mol/L, an inflated value.) The result is below 0.1 mol/L, matching the solubility table, which classes calcium sulfate as low solubility. The molar solubility of calcium sulfate is <b>0.0154 mol/L</b>.";
+  return textq(prompt, ["0.0154 mol/L", "0.0154"], sol, { fixed: "sketch4" });
 });
 
 /* ============ Moved from Unit 1, December 2, 2026 ============

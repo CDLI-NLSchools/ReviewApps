@@ -41,10 +41,11 @@ eval(fs.readFileSync(ROOT + "/banks/chem-2202.js", "utf8"));
 
 /* Pin update, November 20, 2026 (science test lengthening tranche): census pins updated to the deepened bank; values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
 /* Pin update, November 20, 2026 (CR denomination tranche): census pins updated for the one denomination entry added to Unit 3 (203 entries, 58 CR keys, Unit 3 count 46); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-ok(BANK.length === 203, "BANK has 203 entries (190 after the November 19, 2026 Bank Strengthening Programme passes, plus 12 lengthening tranche entries of November 20, 2026: nine in Unit 1, two in Unit 2, one in Unit 3, plus one CR denomination tranche entry of November 20, 2026 in Unit 3), saw " + BANK.length);
+/* Pin update, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 7): the six approved Level 3 written entries were added (two at 5.8 in Unit 1, two at 6.11 in Unit 2, two at 7.7 in Unit 3, 4 marks each), so the bank rises 203 to 209, the CR keys 176 to 182 and the content unit counts 66/83/46 to 68/85/48; values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+ok(BANK.length === 209, "BANK has 209 entries (203 before the December 2, 2026 Group 7 Level 3 build added the six approved written entries), saw " + BANK.length);
 const crKeys = Object.keys(window.__BANK_CRMARKS || {});
 /* Pin update, November 20, 2026 (reverse bimodal registration): the CRMARKS census pin updated to the bank after the registration of the 118 strippable entries (87 class a, 31 class b, 274 marks) per Bimodal-Classification-SR-Pools-Science-2026-11-20.md (Chemistry 2202: CR manifest 176 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-ok(crKeys.length === 176, "__BANK_CRMARKS has 176 keys (58 before the reverse bimodal registration, plus the 118 entries registered November 20, 2026), saw " + crKeys.length);
+ok(crKeys.length === 182, "__BANK_CRMARKS has 182 keys (176 before the December 2, 2026 Group 7 Level 3 build registered the six new written entries), saw " + crKeys.length);
 const bankIds = new Set(BANK.map(e => e.id));
 ok(crKeys.every(k => bankIds.has(k)), "every CR key is a bank entry id");
 ok(bankIds.size === BANK.length, "entry ids are unique");
@@ -52,7 +53,7 @@ ok(bankIds.size === BANK.length, "entry ids are unique");
 const census = {}, perUnit = {};
 BANK.forEach(e => { perUnit[e.unit] = (perUnit[e.unit] || 0) + 1; e.indicators.forEach(c => { census[c] = (census[c] || 0) + 1; }); });
 /* Pin update, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 2): three solubility entries moved from Unit 1 to Unit 2 (u1-55-like-dissolves-like and u1-55-polarity-prediction retagged 5.5 to 6.10, u1-55-explain-variation retagged 5.5 to 6.5), so the content unit counts move 69/80/46 to 66/83/46 and the coverage moves 5.5 6 to 3, 6.10 6 to 8, 6.5 6 to 7; the bank total is unchanged at 203 and CR keys stay 176. Values verified from the assembled bank the same day. */
-ok(perUnit[1] === 66 && perUnit[2] === 83 && perUnit[3] === 46, "content unit counts 66/83/46 (69/80/46 before the December 2, 2026 Group 2 moves of the three 5.5 solubility entries to Unit 2), saw " + JSON.stringify(perUnit));
+ok(perUnit[1] === 68 && perUnit[2] === 85 && perUnit[3] === 48, "content unit counts 68/85/48 (66/83/46 before the December 2, 2026 Group 7 Level 3 build added two entries to each content unit), saw " + JSON.stringify(perUnit));
 ok(perUnit[4] === 8, "bridging unit has 8 entries, saw " + perUnit[4]);
 const codes = Object.keys(window.__COURSE.indicators);
 const empty = codes.filter(c => (census[c] || 0) < 1 && !/^(8|9|10)\./.test(c));

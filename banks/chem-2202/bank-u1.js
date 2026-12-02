@@ -21,6 +21,8 @@
 // CRMARKS: u1-58-dilution=2
 // CRMARKS: u1-58-limiting-theoretical-yield=4
 // CRMARKS: u1-58-excess-remaining=4
+// CRMARKS: u1-58-ratio-not-mass=4
+// CRMARKS: u1-58-chloride-two-sources=4
 // CRMARKS: u1-59-percent-yield-direct=2
 // CRMARKS: u1-59-percent-yield-from-reaction=3
 // CRMARKS: u1-510-antacid-calculation=3
@@ -683,6 +685,68 @@ E("u1-58-excess-remaining",1,["5.8"],2,"gen",function(){
   var aLimits=fromA<fromB,L=aLimits?r.A:r.B,X=aLimits?r.B:r.A,nL=aLimits?nA:nB,nX=aLimits?nB:nA,massX=aLimits?massB:massA;
   var used=sfR(nL*X.c/L.c,4),left=sfR(nX-used,4),ans=sfR(left*X.m,3);
   return numq("For the reaction "+r.eq+", a mixture of "+gF(massA)+" g of "+r.A.f+" and "+gF(massB)+" g of "+r.B.f+" reacts completely. What mass of the excess reactant remains unreacted? Give your answer in g.",ans,Math.max(0.05,ans*0.02),"First find the limiting reactant. "+r.A.f+" can make "+iF(fromA)+" mol of "+r.P.f+" and "+r.B.f+" can make "+iF(fromB)+" mol, so "+L.f+" is limiting and "+X.f+" is in excess. The limiting reactant uses "+iF(nL)+" mol \u00D7 ("+X.c+" / "+L.c+") = "+iF(used)+" mol of "+X.f+". Excess remaining = "+iF(nX)+" - "+iF(used)+" = "+iF(left)+" mol, which is "+iF(left)+" \u00D7 "+fmtF(X.m,2)+" g/mol = <b>"+F3(ans)+" g</b> of "+X.f+".",{eq:r.eq,massA:massA,massB:massB,excess:X.f});
+});
+
+/* Level 3 build, December 2, 2026 (Chemistry 2202 alignment audit
+   fixes, Group 7): Sketch 1 of Level-3-Sketches-Chemistry-2202-
+   2026-12-02.md, approved by Jason on December 2, 2026. A shown
+   student applies the equation's mole ratio directly to masses; the
+   flaw is identical on every deal, only the reaction and the given
+   mass vary. The first scenario at scale 1 is the sketch's sample. */
+// LEVELBASIS: u1-58-ratio-not-mass=error diagnosis: the equation ratio counts moles, not mass
+E("u1-58-ratio-not-mass",1,["5.8"],3,"gen",function(){
+  var SC=[
+    {eq:"N\u2082 + 3H\u2082 \u2192 2NH\u2083",G:{f:"N\u2082",n:"nitrogen",m:2*CHEM_AM.N,c:1},T:{f:"NH\u2083",n:"ammonia",m:CHEM_AM.N+3*CHEM_AM.H,c:2},moles:1,scales:[1,2],chk:{el:"nitrogen",frac:CHEM_AM.N/(CHEM_AM.N+3*CHEM_AM.H)}},
+    {eq:"N\u2082 + 3H\u2082 \u2192 2NH\u2083",G:{f:"H\u2082",n:"hydrogen",m:2*CHEM_AM.H,c:3},T:{f:"NH\u2083",n:"ammonia",m:CHEM_AM.N+3*CHEM_AM.H,c:2},moles:3,scales:[1,2]},
+    {eq:"2KClO\u2083 \u2192 2KCl + 3O\u2082",G:{f:"KClO\u2083",n:"potassium chlorate",m:CHEM_AM.K+CHEM_AM.Cl+3*CHEM_AM.O,c:2},T:{f:"O\u2082",n:"oxygen",m:2*CHEM_AM.O,c:3},moles:0.2,scales:[1,2]},
+    {eq:"2Na + Cl\u2082 \u2192 2NaCl",G:{f:"Cl\u2082",n:"chlorine",m:2*CHEM_AM.Cl,c:1},T:{f:"NaCl",n:"sodium chloride",m:CHEM_AM.Na+CHEM_AM.Cl,c:2},moles:0.1,scales:[1,2]},
+    {eq:"2Al + 3Cl\u2082 \u2192 2AlCl\u2083",G:{f:"Cl\u2082",n:"chlorine",m:2*CHEM_AM.Cl,c:3},T:{f:"AlCl\u2083",n:"aluminum chloride",m:CHEM_AM.Al+3*CHEM_AM.Cl,c:2},moles:0.3,scales:[0.5,1]},
+    {eq:"4Fe + 3O\u2082 \u2192 2Fe\u2082O\u2083",G:{f:"O\u2082",n:"oxygen",m:2*CHEM_AM.O,c:3},T:{f:"Fe\u2082O\u2083",n:"iron(III) oxide",m:2*CHEM_AM.Fe+3*CHEM_AM.O,c:2},moles:0.3,scales:[1,2]},
+    {eq:"CH\u2084 + 2O\u2082 \u2192 CO\u2082 + 2H\u2082O",G:{f:"O\u2082",n:"oxygen",m:2*CHEM_AM.O,c:2},T:{f:"CO\u2082",n:"carbon dioxide",m:CHEM_AM.C+2*CHEM_AM.O,c:1},moles:1,scales:[1,2]}
+  ];
+  var s=pick(SC),k=pick(s.scales);
+  var massG=sfR(s.moles*k*s.G.m,3),nG=sfR(massG/s.G.m,4),nT=sfR(nG*s.T.c/s.G.c,4),ans=sfR(nT*s.T.m,3);
+  var flawed=sfR(massG*s.T.c/s.G.c,3);
+  var ratioTxt=s.G.c===1?("\u00D7 "+s.T.c):("\u00D7 "+s.T.c+"/"+s.G.c);
+  var molPhrase=function(c,f){return c+(c===1?" mole of ":" moles of ")+f;};
+  var prompt="A student is asked what mass of "+s.T.n+" can be produced from "+gF(massG)+" g of "+s.G.n+" in the reaction "+s.eq+", with the other reactant in excess. The student writes:\n\u201CFrom the equation, "+s.G.c+" "+s.G.f+" produces "+s.T.c+" "+s.T.f+", so the ratio is "+s.G.c+" : "+s.T.c+".\nMass of "+s.T.f+" = "+gF(massG)+" g "+ratioTxt+" = "+F3(flawed)+" g.\u201D\n(a) State whether the student's final answer is correct. (1)\n(b) Identify the step where the reasoning goes wrong, and explain the error. (2)\n(c) Calculate the correct mass of "+s.T.n+" produced. (1)\nRecord the correct mass in the answer box in grams (for example, 34.1 g). Your reasoning is marked from your written work.";
+  var sol="Marking points (4): 1 mark for the verdict in (a); 1 mark for identifying the second line as the step that goes wrong; 1 mark for explaining that the ratio in a balanced equation counts moles, not grams, and the two substances have different molar masses; 1 mark for the correct mass calculated through moles.\n(a) The final answer is not correct. (b) The error is in the second line. The "+s.G.c+" : "+s.T.c+" ratio in the balanced equation counts moles, not grams: "+molPhrase(s.G.c,s.G.f)+" produces "+molPhrase(s.T.c,s.T.f)+". A chemical equation is read in terms of moles and not mass, so the coefficient ratio cannot be applied directly to masses, because a mole of "+s.G.f+" and a mole of "+s.T.f+" have different masses ("+fmtF(s.G.m,2)+" g and "+fmtF(s.T.m,2)+" g).";
+  if(s.chk){sol+=" The student's answer would also require "+F3(flawed)+" g of "+s.T.f+" to contain about "+F3(flawed*s.chk.frac)+" g of "+s.chk.el+", when only "+gF(massG)+" g of "+s.chk.el+" was supplied.";}
+  sol+=" (c) Change the given mass to moles: "+gF(massG)+" g / "+fmtF(s.G.m,2)+" g/mol = "+iF(nG)+" mol of "+s.G.f+". Apply the mole ratio: "+iF(nG)+" \u00D7 ("+s.T.c+" / "+s.G.c+") = "+iF(nT)+" mol of "+s.T.f+". Change back to mass: "+iF(nT)+" \u00D7 "+fmtF(s.T.m,2)+" g/mol = <b>"+F3(ans)+" g</b> of "+s.T.n+".";
+  var ansTxt=F3(ans),ansAlt=ansTxt.replace(/(\.\d*?)0+$/,"$1").replace(/\.$/,"");
+  var keys=[ansTxt+" g",ansTxt+"g",ansTxt]; if(ansAlt!==ansTxt){keys.push(ansAlt+" g");keys.push(ansAlt);}
+  return textq(prompt,keys,sol,{eq:s.eq,given:s.G.f,massG:massG,flawed:flawed,ans:ans});
+});
+
+/* Level 3 build, December 2, 2026 (Chemistry 2202 alignment audit
+   fixes, Group 7): Sketch 2 of Level-3-Sketches-Chemistry-2202-
+   2026-12-02.md, approved by Jason on December 2, 2026. Chloride
+   enters from two solutions and the dichloride source supplies two
+   ions per formula unit; the sketch's sample (200.0 mL of 0.150
+   mol/L CaCl2 with 300.0 mL of 0.100 mol/L NaCl, answer 0.180
+   mol/L) sits inside the dealt family. */
+// LEVELBASIS: u1-58-chloride-two-sources=ion total conserved across mixing; the two sources contribute unequally
+E("u1-58-chloride-two-sources",1,["5.8"],3,"gen",function(){
+  var DI=[{f:"CaCl\u2082",n:"calcium chloride"},{f:"MgCl\u2082",n:"magnesium chloride"}];
+  var MO=[{f:"NaCl",n:"sodium chloride"},{f:"KCl",n:"potassium chloride"}];
+  var d=pick(DI),o=pick(MO);
+  var v1=pick([100,150,200,250,300]),v2=pick([100,150,200,250,300,400]);
+  var CONCS=[0.100,0.150,0.200,0.250,0.300];
+  var c1=pick(CONCS),ci=ri(0,CONCS.length-1),c2=CONCS[ci];
+  // Keep the key off a three-significant-figure rounding boundary:
+  // with the concentrations in hundredths, the exact key in thousandths
+  // is (2*v1*C1 + v2*C2)*10 / (v1+v2); rotate c2 until that value's
+  // fractional part is clear of 0.5, so a student's calculator rounding
+  // of the exact value cannot split from the key.
+  for(var guard=0;guard<CONCS.length;guard++){
+    var tKey=(2*v1*Math.round(c1*100)+v2*Math.round(c2*100))*10/(v1+v2),fracKey=tKey-Math.floor(tKey);
+    if(Math.abs(fracKey-0.5)>0.001)break;
+    ci=(ci+1)%CONCS.length; c2=CONCS[ci];
+  }
+  var n1=sfR(v1/1000*c1,4),cl1=sfR(2*n1,4),n2=sfR(v2/1000*c2,4),tot=sfR(cl1+n2,4),ans=sfR(tot/((v1+v2)/1000),3);
+  var prompt="A technician prepares a mixture by combining "+v1+".0 mL of "+F3(c1)+" mol/L "+d.n+" solution, "+d.f+"(aq), with "+v2+".0 mL of "+F3(c2)+" mol/L "+o.n+" solution, "+o.f+"(aq). No reaction takes place. Calculate the concentration of chloride ions, Cl\u207B, in the final mixture. (Assume the volumes add.)\nRecord the concentration in the answer box in mol/L (for example, 0.180 mol/L). Your reasoning is marked from your written work.";
+  var sol="Marking points (4): 1 mark for the moles of Cl\u207B from the "+d.n+" solution, counting two chloride ions per formula unit; 1 mark for the moles of Cl\u207B from the "+o.n+" solution; 1 mark for adding the moles of Cl\u207B and dividing by the combined volume; 1 mark for the final concentration.\nChloride ions enter the mixture from both solutions, so count the moles of Cl\u207B from each source. From the "+d.n+" solution: "+F3(v1/1000)+" L \u00D7 "+F3(c1)+" mol/L = "+iF(n1)+" mol of "+d.f+", and each formula unit of "+d.f+" releases two chloride ions, so this source supplies 2 \u00D7 "+iF(n1)+" = "+iF(cl1)+" mol of Cl\u207B. From the "+o.n+" solution: "+F3(v2/1000)+" L \u00D7 "+F3(c2)+" mol/L = "+iF(n2)+" mol of "+o.f+", which supplies "+iF(n2)+" mol of Cl\u207B. Total amount of Cl\u207B = "+iF(cl1)+" + "+iF(n2)+" = "+iF(tot)+" mol. Total volume = "+v1+".0 mL + "+v2+".0 mL = "+(v1+v2)+".0 mL = "+F3((v1+v2)/1000)+" L. Concentration of Cl\u207B = "+iF(tot)+" mol / "+F3((v1+v2)/1000)+" L = <b>"+F3(ans)+" mol/L</b>.";
+  return textq(prompt,[F3(ans)+" mol/L",F3(ans)],sol,{salt1:d.f,salt2:o.f,v1:v1,v2:v2,c1:c1,c2:c2,ans:ans});
 });
 
 E("u1-59-percent-yield-direct",1,["5.9"],2,"gen",function(){

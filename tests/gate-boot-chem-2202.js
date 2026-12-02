@@ -47,9 +47,10 @@ const ev = (dom, code) => dom.window.eval(code);
   ok(ev(r.dom, "window.__NOCOURSE === true") === false, "course: picker flag off (an unlisted course still boots by direct link)");
   /* Pin update, November 20, 2026 (science test lengthening tranche): bank and pool pins updated to the deepened bank; values taken from the gate's own saw output and verified against the assembled bank the same day. No bank content was changed to fit this gate. */
 /* Pin update, November 20, 2026 (CR denomination tranche): pool and census pins updated for the one denomination entry added to Unit 3 (bank 203, CR keys 58, pools 195 and 203); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-ok(ev(r.dom, "BANK.length") === 203, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
+/* Pin update, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 7): the six approved Level 3 written entries were added, so the bank rises 203 to 209 and CR_MARKS 176 to 182; values verified from the assembled bank the same day. */
+ok(ev(r.dom, "BANK.length") === 209, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
     /* Pin update, November 20, 2026 (reverse bimodal registration): CR_MARKS count updated to 176 after the registration of the 118 entries (87 class a, 31 class b) per Bimodal-Classification-SR-Pools-Science-2026-11-20.md; verified from the assembled bank the same day. */
-  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 176, "course: CR_MARKS wired from the bank module");
+  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 182, "course: CR_MARKS wired from the bank module");
   const labels = Array.prototype.slice.call(d.querySelectorAll("#unitGrid label")).map(l => l.textContent);
   ok(labels.length === 4, "course: four unit checkboxes, saw " + labels.length);
   ["Stoichiometry", "From Structures to Properties", "Organic Chemistry", "Science 1206 Review (prior learning)"].forEach(n =>
@@ -63,9 +64,10 @@ ok(ev(r.dom, "BANK.length") === 203, "course: bank loaded via the loader, BANK.l
   ok(d.getElementById("faceScope").textContent === "Final review: Unit 3", "course: face scope for the final preset, saw " + d.getElementById("faceScope").textContent);
   ev(r.dom, "document.getElementById('presetAll').click()");
   /* Pin update, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 2): u1-58-excess-remaining is flagged enrichment, so the default pools drop by one (All preset 195 to 194, all four units 203 to 202); the bank itself is unchanged at 203 entries. Values verified from the assembled bank the same day. */
-  ok((d.getElementById("poolInfo").textContent || "").includes("194 question templates"), "course: pool after All preset excludes bridging and the one enrichment entry, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  /* Pin update, December 2, 2026 (Group 7): the six Level 3 entries join the content units, so the All preset pool rises 194 to 200 and the four-unit pool 202 to 208. */
+  ok((d.getElementById("poolInfo").textContent || "").includes("200 question templates"), "course: pool after All preset excludes bridging and the one enrichment entry, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ev(r.dom, "setPreset([1,2,3,4])");
-  ok((d.getElementById("poolInfo").textContent || "").includes("202 question templates"), "course: pool with all four units excludes the one enrichment entry, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("208 question templates"), "course: pool with all four units excludes the one enrichment entry, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ok(d.getElementById("advToolsBtn") && !d.getElementById("advToolsBtn").hidden, "course (student): Advanced tools button visible at the builder's foot (label amended Nov 26, 2026: the Copy link button it sat beside was removed)");
   ok(!d.getElementById("advBox") && !d.getElementById("lv1") && !d.getElementById("timerChk"), "course (student): no Advanced options section or level/timer inputs in the builder");
   ok(d.getElementById("mcCountIn") !== null && d.getElementById("ncCountIn") !== null && d.getElementById("lv1") === null, "course (student): sheet count boxes stay for everyone (Nov 25, 2026) while the level mix stays teacher-gated by tGateStudentUI");

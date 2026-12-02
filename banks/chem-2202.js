@@ -385,6 +385,8 @@ function chemCondensedInfo(src){
 // CRMARKS: u1-58-dilution=2
 // CRMARKS: u1-58-limiting-theoretical-yield=4
 // CRMARKS: u1-58-excess-remaining=4
+// CRMARKS: u1-58-ratio-not-mass=4
+// CRMARKS: u1-58-chloride-two-sources=4
 // CRMARKS: u1-59-percent-yield-direct=2
 // CRMARKS: u1-59-percent-yield-from-reaction=3
 // CRMARKS: u1-510-antacid-calculation=3
@@ -1047,6 +1049,68 @@ E("u1-58-excess-remaining",1,["5.8"],2,"gen",function(){
   var aLimits=fromA<fromB,L=aLimits?r.A:r.B,X=aLimits?r.B:r.A,nL=aLimits?nA:nB,nX=aLimits?nB:nA,massX=aLimits?massB:massA;
   var used=sfR(nL*X.c/L.c,4),left=sfR(nX-used,4),ans=sfR(left*X.m,3);
   return numq("For the reaction "+r.eq+", a mixture of "+gF(massA)+" g of "+r.A.f+" and "+gF(massB)+" g of "+r.B.f+" reacts completely. What mass of the excess reactant remains unreacted? Give your answer in g.",ans,Math.max(0.05,ans*0.02),"First find the limiting reactant. "+r.A.f+" can make "+iF(fromA)+" mol of "+r.P.f+" and "+r.B.f+" can make "+iF(fromB)+" mol, so "+L.f+" is limiting and "+X.f+" is in excess. The limiting reactant uses "+iF(nL)+" mol \u00D7 ("+X.c+" / "+L.c+") = "+iF(used)+" mol of "+X.f+". Excess remaining = "+iF(nX)+" - "+iF(used)+" = "+iF(left)+" mol, which is "+iF(left)+" \u00D7 "+fmtF(X.m,2)+" g/mol = <b>"+F3(ans)+" g</b> of "+X.f+".",{eq:r.eq,massA:massA,massB:massB,excess:X.f});
+});
+
+/* Level 3 build, December 2, 2026 (Chemistry 2202 alignment audit
+   fixes, Group 7): Sketch 1 of Level-3-Sketches-Chemistry-2202-
+   2026-12-02.md, approved by Jason on December 2, 2026. A shown
+   student applies the equation's mole ratio directly to masses; the
+   flaw is identical on every deal, only the reaction and the given
+   mass vary. The first scenario at scale 1 is the sketch's sample. */
+// LEVELBASIS: u1-58-ratio-not-mass=error diagnosis: the equation ratio counts moles, not mass
+E("u1-58-ratio-not-mass",1,["5.8"],3,"gen",function(){
+  var SC=[
+    {eq:"N\u2082 + 3H\u2082 \u2192 2NH\u2083",G:{f:"N\u2082",n:"nitrogen",m:2*CHEM_AM.N,c:1},T:{f:"NH\u2083",n:"ammonia",m:CHEM_AM.N+3*CHEM_AM.H,c:2},moles:1,scales:[1,2],chk:{el:"nitrogen",frac:CHEM_AM.N/(CHEM_AM.N+3*CHEM_AM.H)}},
+    {eq:"N\u2082 + 3H\u2082 \u2192 2NH\u2083",G:{f:"H\u2082",n:"hydrogen",m:2*CHEM_AM.H,c:3},T:{f:"NH\u2083",n:"ammonia",m:CHEM_AM.N+3*CHEM_AM.H,c:2},moles:3,scales:[1,2]},
+    {eq:"2KClO\u2083 \u2192 2KCl + 3O\u2082",G:{f:"KClO\u2083",n:"potassium chlorate",m:CHEM_AM.K+CHEM_AM.Cl+3*CHEM_AM.O,c:2},T:{f:"O\u2082",n:"oxygen",m:2*CHEM_AM.O,c:3},moles:0.2,scales:[1,2]},
+    {eq:"2Na + Cl\u2082 \u2192 2NaCl",G:{f:"Cl\u2082",n:"chlorine",m:2*CHEM_AM.Cl,c:1},T:{f:"NaCl",n:"sodium chloride",m:CHEM_AM.Na+CHEM_AM.Cl,c:2},moles:0.1,scales:[1,2]},
+    {eq:"2Al + 3Cl\u2082 \u2192 2AlCl\u2083",G:{f:"Cl\u2082",n:"chlorine",m:2*CHEM_AM.Cl,c:3},T:{f:"AlCl\u2083",n:"aluminum chloride",m:CHEM_AM.Al+3*CHEM_AM.Cl,c:2},moles:0.3,scales:[0.5,1]},
+    {eq:"4Fe + 3O\u2082 \u2192 2Fe\u2082O\u2083",G:{f:"O\u2082",n:"oxygen",m:2*CHEM_AM.O,c:3},T:{f:"Fe\u2082O\u2083",n:"iron(III) oxide",m:2*CHEM_AM.Fe+3*CHEM_AM.O,c:2},moles:0.3,scales:[1,2]},
+    {eq:"CH\u2084 + 2O\u2082 \u2192 CO\u2082 + 2H\u2082O",G:{f:"O\u2082",n:"oxygen",m:2*CHEM_AM.O,c:2},T:{f:"CO\u2082",n:"carbon dioxide",m:CHEM_AM.C+2*CHEM_AM.O,c:1},moles:1,scales:[1,2]}
+  ];
+  var s=pick(SC),k=pick(s.scales);
+  var massG=sfR(s.moles*k*s.G.m,3),nG=sfR(massG/s.G.m,4),nT=sfR(nG*s.T.c/s.G.c,4),ans=sfR(nT*s.T.m,3);
+  var flawed=sfR(massG*s.T.c/s.G.c,3);
+  var ratioTxt=s.G.c===1?("\u00D7 "+s.T.c):("\u00D7 "+s.T.c+"/"+s.G.c);
+  var molPhrase=function(c,f){return c+(c===1?" mole of ":" moles of ")+f;};
+  var prompt="A student is asked what mass of "+s.T.n+" can be produced from "+gF(massG)+" g of "+s.G.n+" in the reaction "+s.eq+", with the other reactant in excess. The student writes:\n\u201CFrom the equation, "+s.G.c+" "+s.G.f+" produces "+s.T.c+" "+s.T.f+", so the ratio is "+s.G.c+" : "+s.T.c+".\nMass of "+s.T.f+" = "+gF(massG)+" g "+ratioTxt+" = "+F3(flawed)+" g.\u201D\n(a) State whether the student's final answer is correct. (1)\n(b) Identify the step where the reasoning goes wrong, and explain the error. (2)\n(c) Calculate the correct mass of "+s.T.n+" produced. (1)\nRecord the correct mass in the answer box in grams (for example, 34.1 g). Your reasoning is marked from your written work.";
+  var sol="Marking points (4): 1 mark for the verdict in (a); 1 mark for identifying the second line as the step that goes wrong; 1 mark for explaining that the ratio in a balanced equation counts moles, not grams, and the two substances have different molar masses; 1 mark for the correct mass calculated through moles.\n(a) The final answer is not correct. (b) The error is in the second line. The "+s.G.c+" : "+s.T.c+" ratio in the balanced equation counts moles, not grams: "+molPhrase(s.G.c,s.G.f)+" produces "+molPhrase(s.T.c,s.T.f)+". A chemical equation is read in terms of moles and not mass, so the coefficient ratio cannot be applied directly to masses, because a mole of "+s.G.f+" and a mole of "+s.T.f+" have different masses ("+fmtF(s.G.m,2)+" g and "+fmtF(s.T.m,2)+" g).";
+  if(s.chk){sol+=" The student's answer would also require "+F3(flawed)+" g of "+s.T.f+" to contain about "+F3(flawed*s.chk.frac)+" g of "+s.chk.el+", when only "+gF(massG)+" g of "+s.chk.el+" was supplied.";}
+  sol+=" (c) Change the given mass to moles: "+gF(massG)+" g / "+fmtF(s.G.m,2)+" g/mol = "+iF(nG)+" mol of "+s.G.f+". Apply the mole ratio: "+iF(nG)+" \u00D7 ("+s.T.c+" / "+s.G.c+") = "+iF(nT)+" mol of "+s.T.f+". Change back to mass: "+iF(nT)+" \u00D7 "+fmtF(s.T.m,2)+" g/mol = <b>"+F3(ans)+" g</b> of "+s.T.n+".";
+  var ansTxt=F3(ans),ansAlt=ansTxt.replace(/(\.\d*?)0+$/,"$1").replace(/\.$/,"");
+  var keys=[ansTxt+" g",ansTxt+"g",ansTxt]; if(ansAlt!==ansTxt){keys.push(ansAlt+" g");keys.push(ansAlt);}
+  return textq(prompt,keys,sol,{eq:s.eq,given:s.G.f,massG:massG,flawed:flawed,ans:ans});
+});
+
+/* Level 3 build, December 2, 2026 (Chemistry 2202 alignment audit
+   fixes, Group 7): Sketch 2 of Level-3-Sketches-Chemistry-2202-
+   2026-12-02.md, approved by Jason on December 2, 2026. Chloride
+   enters from two solutions and the dichloride source supplies two
+   ions per formula unit; the sketch's sample (200.0 mL of 0.150
+   mol/L CaCl2 with 300.0 mL of 0.100 mol/L NaCl, answer 0.180
+   mol/L) sits inside the dealt family. */
+// LEVELBASIS: u1-58-chloride-two-sources=ion total conserved across mixing; the two sources contribute unequally
+E("u1-58-chloride-two-sources",1,["5.8"],3,"gen",function(){
+  var DI=[{f:"CaCl\u2082",n:"calcium chloride"},{f:"MgCl\u2082",n:"magnesium chloride"}];
+  var MO=[{f:"NaCl",n:"sodium chloride"},{f:"KCl",n:"potassium chloride"}];
+  var d=pick(DI),o=pick(MO);
+  var v1=pick([100,150,200,250,300]),v2=pick([100,150,200,250,300,400]);
+  var CONCS=[0.100,0.150,0.200,0.250,0.300];
+  var c1=pick(CONCS),ci=ri(0,CONCS.length-1),c2=CONCS[ci];
+  // Keep the key off a three-significant-figure rounding boundary:
+  // with the concentrations in hundredths, the exact key in thousandths
+  // is (2*v1*C1 + v2*C2)*10 / (v1+v2); rotate c2 until that value's
+  // fractional part is clear of 0.5, so a student's calculator rounding
+  // of the exact value cannot split from the key.
+  for(var guard=0;guard<CONCS.length;guard++){
+    var tKey=(2*v1*Math.round(c1*100)+v2*Math.round(c2*100))*10/(v1+v2),fracKey=tKey-Math.floor(tKey);
+    if(Math.abs(fracKey-0.5)>0.001)break;
+    ci=(ci+1)%CONCS.length; c2=CONCS[ci];
+  }
+  var n1=sfR(v1/1000*c1,4),cl1=sfR(2*n1,4),n2=sfR(v2/1000*c2,4),tot=sfR(cl1+n2,4),ans=sfR(tot/((v1+v2)/1000),3);
+  var prompt="A technician prepares a mixture by combining "+v1+".0 mL of "+F3(c1)+" mol/L "+d.n+" solution, "+d.f+"(aq), with "+v2+".0 mL of "+F3(c2)+" mol/L "+o.n+" solution, "+o.f+"(aq). No reaction takes place. Calculate the concentration of chloride ions, Cl\u207B, in the final mixture. (Assume the volumes add.)\nRecord the concentration in the answer box in mol/L (for example, 0.180 mol/L). Your reasoning is marked from your written work.";
+  var sol="Marking points (4): 1 mark for the moles of Cl\u207B from the "+d.n+" solution, counting two chloride ions per formula unit; 1 mark for the moles of Cl\u207B from the "+o.n+" solution; 1 mark for adding the moles of Cl\u207B and dividing by the combined volume; 1 mark for the final concentration.\nChloride ions enter the mixture from both solutions, so count the moles of Cl\u207B from each source. From the "+d.n+" solution: "+F3(v1/1000)+" L \u00D7 "+F3(c1)+" mol/L = "+iF(n1)+" mol of "+d.f+", and each formula unit of "+d.f+" releases two chloride ions, so this source supplies 2 \u00D7 "+iF(n1)+" = "+iF(cl1)+" mol of Cl\u207B. From the "+o.n+" solution: "+F3(v2/1000)+" L \u00D7 "+F3(c2)+" mol/L = "+iF(n2)+" mol of "+o.f+", which supplies "+iF(n2)+" mol of Cl\u207B. Total amount of Cl\u207B = "+iF(cl1)+" + "+iF(n2)+" = "+iF(tot)+" mol. Total volume = "+v1+".0 mL + "+v2+".0 mL = "+(v1+v2)+".0 mL = "+F3((v1+v2)/1000)+" L. Concentration of Cl\u207B = "+iF(tot)+" mol / "+F3((v1+v2)/1000)+" L = <b>"+F3(ans)+" mol/L</b>.";
+  return textq(prompt,[F3(ans)+" mol/L",F3(ans)],sol,{salt1:d.f,salt2:o.f,v1:v1,v2:v2,c1:c1,c2:c2,ans:ans});
 });
 
 E("u1-59-percent-yield-direct",1,["5.9"],2,"gen",function(){
@@ -1953,6 +2017,8 @@ BANK.forEach(function(e){if(e.id==="u1-58-excess-remaining")e.enrich=true;});
 // CRMARKS: u2-78=2
 // CRMARKS: u2-611-mc-from-mass=2
 // CRMARKS: u2-611-mc-mass-dissolved=2
+// CRMARKS: u2-611-more-grams=4
+// CRMARKS: u2-611-unfiltered-sample=4
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // BIMODAL: u2-01=a
 // BIMODAL: u2-04=a
@@ -4251,6 +4317,32 @@ E("u2-611-mc-mass-dissolved", 2, ["6.11"], 2, "gen", function () {
     { set: key[0] + "|" + wrongs.join("|") });
 });
 
+/* Level 3 build, December 2, 2026 (Chemistry 2202 alignment audit
+   fixes, Group 7): Sketch 3 of Level-3-Sketches-Chemistry-2202-
+   2026-12-02.md, approved by Jason on December 2, 2026. A fixed
+   instance on the sketch's own data: the gram ranking and the molar
+   ranking of the same two compounds point in opposite directions.
+   Molar masses are computed from the bank's CHEM_AM table. */
+// LEVELBASIS: u2-611-more-grams=judge solubility on the mole basis against the gram ranking
+E("u2-611-more-grams", 2, ["6.11"], 3, "gen", function () {
+  var prompt = "At 25 \u00B0C, 2.1 g of calcium sulfate, CaSO\u2084, dissolves in a litre of water before the solution is saturated, and 1.7 g of calcium hydroxide, Ca(OH)\u2082, dissolves in a litre of water before the solution is saturated. A student concludes that calcium sulfate is the more soluble compound, because more grams of it dissolve. Evaluate the student's conclusion: determine the molar solubility of each compound, state which compound actually has the greater molar solubility, and explain why the student's mass comparison misleads.\nRecord the compound with the greater molar solubility in the answer box by name. Your reasoning is marked from your written work.";
+  var sol = "Marking points (4): 1 mark for the molar solubility of calcium sulfate; 1 mark for the molar solubility of calcium hydroxide; 1 mark for the verdict that the student's conclusion is wrong and calcium hydroxide has the greater molar solubility; 1 mark for explaining why the mass comparison misleads.\nSolubility comparisons must be made in moles per litre, because molar solubility counts the formula units that dissolve, and the two compounds' formula units have very different masses. Molar mass of CaSO\u2084 = 40.08 + 32.07 + 4(16.00) = 136.15 g/mol, so its molar solubility is 2.1 g/L / 136.15 g/mol = 0.015 mol/L. Molar mass of Ca(OH)\u2082 = 40.08 + 2(16.00 + 1.01) = 74.10 g/mol, so its molar solubility is 1.7 g/L / 74.10 g/mol = 0.023 mol/L. The student's conclusion is wrong: on the mole basis the ranking reverses, and calcium hydroxide has the greater molar solubility (0.023 mol/L against 0.015 mol/L). The mass comparison misleads because each gram of calcium sulfate contains fewer formula units than each gram of calcium hydroxide; both values are below 0.1 mol/L, so the solubility table classes both compounds as low solubility, which the mass figures alone would never show. The compound with the greater molar solubility is <b>calcium hydroxide, at 0.023 mol/L</b>.";
+  return textq(prompt, ["calcium hydroxide", "ca(oh)2", "ca(oh)\u2082"], sol, { fixed: "sketch3" });
+});
+
+/* Level 3 build, December 2, 2026 (Chemistry 2202 alignment audit
+   fixes, Group 7): Sketch 4 of Level-3-Sketches-Chemistry-2202-
+   2026-12-02.md, approved by Jason on December 2, 2026. A fixed
+   instance on the sketch's own data: the calculation chain is the
+   same for both students, so the marks ride on judging which
+   measurement counts dissolved solid only. */
+// LEVELBASIS: u2-611-unfiltered-sample=judge which measurement counts dissolved solid only
+E("u2-611-unfiltered-sample", 2, ["6.11"], 3, "gen", function () {
+  var prompt = "Two students set out to determine the molar solubility of calcium sulfate, CaSO\u2084, at 25 \u00B0C. Each stirs excess solid calcium sulfate in distilled water until no more will dissolve, then measures out 250.0 mL of liquid and evaporates it to dryness. Student A pours the 250.0 mL straight from the beaker, including some cloudy liquid, and recovers 0.640 g of solid. Student B filters the saturated solution first, then evaporates 250.0 mL of the clear filtrate and recovers 0.525 g of solid.\n(a) State which student's result can be used to determine the molar solubility, and explain what is wrong with the other student's procedure. (2)\n(b) Determine the molar solubility of calcium sulfate. (2)\nRecord the molar solubility in the answer box in mol/L (for example, 0.0154 mol/L). Your reasoning is marked from your written work.";
+  var sol = "Marking points (4): 1 mark for choosing Student B's result in (a); 1 mark for explaining that Student A also evaporated undissolved solid suspended in the cloudy liquid, so A's mass is too high; 1 mark for the amount dissolved from B's mass; 1 mark for the molar solubility in (b).\n(a) Student B's result is the one to use. Molar solubility counts only the solid that actually dissolved. Student A evaporated not just the saturated solution but also undissolved solid that was still suspended in the cloudy liquid, so A's recovered mass is larger than the mass that was dissolved in 250.0 mL, and any molar solubility calculated from it is too high. Filtering first, as B did, removes the undissolved solid so that only dissolved material is measured. (b) Using B's mass: amount dissolved = 0.525 g / 136.15 g/mol = 0.00386 mol, in 0.2500 L of solution. Molar solubility = 0.00386 mol / 0.2500 L = 0.0154 mol/L. (Student A's figures would give 0.0188 mol/L, an inflated value.) The result is below 0.1 mol/L, matching the solubility table, which classes calcium sulfate as low solubility. The molar solubility of calcium sulfate is <b>0.0154 mol/L</b>.";
+  return textq(prompt, ["0.0154 mol/L", "0.0154"], sol, { fixed: "sketch4" });
+});
+
 /* ============ Moved from Unit 1, December 2, 2026 ============
    Three solubility entries moved here from bank-u1.js in Group 2 of
    the Chemistry 2202 alignment audit fixes (Jason's ruling: content
@@ -4373,6 +4465,8 @@ E("u1-55-explain-variation", 2, ["6.5"], 2, "var", varset([
 // CRMARKS: u3-76-deriv-formula=2
 // CRMARKS: u3-76-formula-from-structure=2
 // CRMARKS: u3-77-combustion-coeff=3
+// CRMARKS: u3-77-two-alkenes=4
+// CRMARKS: u3-77-ester-from-name=4
 // CRMARKS: u3-78-monomer-name=2
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // CRMARKS: u3-71-carbon-bonds=2
@@ -5247,6 +5341,49 @@ E("u3-77-reaction-analysis",3,["7.7"],2,"gen",function(){
     {type:s.type,form:form});
 });
 
+/* Level 3 build, December 2, 2026 (Chemistry 2202 alignment audit
+   fixes, Group 7): Sketch 5 of Level-3-Sketches-Chemistry-2202-
+   2026-12-02.md, approved by Jason on December 2, 2026. The alcohol
+   is the guide's own sample activity (butan-2-ol); deals vary only
+   in which alkene the student names as the sole product, so the
+   missing product alternates between but-1-ene and but-2-ene. */
+// LEVELBASIS: u3-77-two-alkenes=generate the second dehydration product from the structure
+E("u3-77-two-alkenes",3,["7.7"],3,"gen",function(){
+  var ALC="CH\u2083CH(OH)CH\u2082CH\u2083";
+  var PRODS=[
+    {name:"but-2-ene",f:"CH\u2083CH=CHCH\u2083",fa:"ch3ch=chch3",from:3,other:{name:"but-1-ene",f:"CH\u2082=CHCH\u2082CH\u2083",fa:"ch2=chch2ch3",from:1}},
+    {name:"but-1-ene",f:"CH\u2082=CHCH\u2082CH\u2083",fa:"ch2=chch2ch3",from:1,other:{name:"but-2-ene",f:"CH\u2083CH=CHCH\u2083",fa:"ch3ch=chch3",from:3}}
+  ];
+  var p=pick(PRODS);
+  var prompt="Butan-2-ol, "+ALC+", is heated with a concentrated acid catalyst and undergoes an elimination reaction, losing water to form an alkene. A student writes a single equation for the reaction, with "+p.name+" as the only organic product.\n(a) Write the balanced equation for the reaction the student described. (1)\n(b) The student's account is incomplete. Explain why a second alkene also forms, and write the balanced equation for its formation. (3)\nRecord the name of the second alkene in the answer box. Your reasoning is marked from your written work.";
+  var sol="Marking points (4): 1 mark for the balanced equation in (a); 1 mark for explaining that the hydrogen can be removed from either neighbouring carbon of carbon 2; 1 mark for naming the second alkene; 1 mark for its balanced equation.\n(a) In this acid elimination (dehydration), the -OH group leaves from carbon 2 and a hydrogen leaves from carbon "+p.from+", forming a double bond and water: "+ALC+" \u2192 "+p.f+" + H\u2082O.\n(b) Carbon 2 has two different neighbouring carbons that carry hydrogens, carbon 1 and carbon 3, and the hydrogen can be removed from either one. Removing it from carbon "+p.from+" gives the "+p.name+" of part (a); removing it from carbon "+p.other.from+" puts the double bond "+(p.other.from===1?"at the end of the chain":"between carbons 2 and 3")+" instead, giving "+p.other.name+": "+ALC+" \u2192 "+p.other.f+" + H\u2082O. Both alkenes are C\u2084H\u2088 isomers of each other, and both equations balance (C\u2084H\u2081\u2080O \u2192 C\u2084H\u2088 + H\u2082O). The second alkene that forms is <b>"+p.other.name+", "+p.other.f+"</b>.";
+  var q=textq(prompt,[p.other.name,p.other.fa,p.other.name+", "+p.other.fa],sol,{student:p.name,second:p.other.name});
+  var fig=chemCondensedFigure(ALC); if(fig)q.figure=fig;
+  return q;
+});
+
+/* Level 3 build, December 2, 2026 (Chemistry 2202 alignment audit
+   fixes, Group 7): Sketch 6 of Level-3-Sketches-Chemistry-2202-
+   2026-12-02.md, approved by Jason on December 2, 2026. Deals run
+   over the six directed ester pairs whose acid and alkyl chains
+   differ and total at most five carbons (the guide's limit); the
+   sketch's sample is the ethyl propanoate pair. */
+// LEVELBASIS: u3-77-ester-from-name=reverse the ester name into its reactants; the swapped assembly is a different ester
+E("u3-77-ester-from-name",3,["7.7"],3,"gen",function(){
+  var SB=["\u2080","\u2081","\u2082","\u2083","\u2084","\u2085","\u2086","\u2087","\u2088","\u2089"];
+  function SN(k){return String(k).split("").map(function(d){return SB[+d];}).join("");}
+  var ACID={1:{name:"methanoic acid",ano:"methanoate",f:"HCOOH"},2:{name:"ethanoic acid",ano:"ethanoate",f:"CH\u2083COOH"},3:{name:"propanoic acid",ano:"propanoate",f:"CH\u2083CH\u2082COOH"},4:{name:"butanoic acid",ano:"butanoate",f:"CH\u2083CH\u2082CH\u2082COOH"}};
+  var ALC={1:{name:"methanol",alk:"methyl",f:"CH\u2083OH",g:"CH\u2083"},2:{name:"ethanol",alk:"ethyl",f:"CH\u2083CH\u2082OH",g:"CH\u2082CH\u2083"},3:{name:"propan-1-ol",alk:"propyl",f:"CH\u2083CH\u2082CH\u2082OH",g:"CH\u2082CH\u2082CH\u2083"},4:{name:"butan-1-ol",alk:"butyl",f:"CH\u2083CH\u2082CH\u2082CH\u2082OH",g:"CH\u2082CH\u2082CH\u2082CH\u2083"}};
+  var PAIRS=[[3,2],[2,3],[4,1],[1,4],[3,1],[1,3]];
+  var pr=pick(PAIRS),a=pr[0],b=pr[1];
+  var ester=ALC[b].alk+" "+ACID[a].ano, trap=ALC[a].alk+" "+ACID[b].ano;
+  var esterF=ACID[a].f.replace("COOH","COO")+ALC[b].g;
+  var tot=a+b, mf="C"+SN(tot)+"H"+SN(2*tot)+"O\u2082";
+  var prompt="A class is preparing esters with different scents and wants to make "+ester+".\n(a) Name the carboxylic acid and the alcohol the class should react together. (1)\n(b) Write the balanced chemical equation for the esterification. (1)\n(c) A second group proposes using "+ACID[b].name+" and "+ALC[a].name+" instead, arguing that the ester produced has the same molecular formula, "+mf+", so it must be the same ester. Name the ester the second group's reactants actually produce, and explain why it is not "+ester+". (2)\nRecord the name of the ester the second group actually produces in the answer box. Your reasoning is marked from your written work.";
+  var sol="Marking points (4): 1 mark for the carboxylic acid and the alcohol in (a); 1 mark for the balanced equation in (b); 1 mark for naming the ester the second group actually produces in (c); 1 mark for explaining that the two esters have their chains swapped across the -COO- link, so they are structural isomers.\n(a) An ester's name is its construction instructions: the first part ("+ALC[b].alk+") comes from the alcohol and the second part ("+ACID[a].ano+") comes from the carboxylic acid. The class needs "+ALC[b].name+" and "+ACID[a].name+".\n(b) "+ACID[a].f+" + "+ALC[b].f+" \u2192 "+esterF+" + H\u2082O (the -OH from the acid and an H from the alcohol form the water). Atoms check: C"+SN(tot)+"H"+SN(2*tot+2)+"O\u2083 on each side.\n(c) "+ACID[b].name+" and "+ALC[a].name+" produce "+trap+". It is a different compound from "+ester+" even though both have the molecular formula "+mf+": in "+ester+" the "+a+"-carbon chain sits on the acid side of the -COO- link and the "+b+"-carbon chain on the alcohol side, while in "+trap+" those chains are swapped, so the two esters are structural isomers with different structures and different properties. The ester the second group would actually make is <b>"+trap+"</b>.";
+  return textq(prompt,[trap],sol,{a:a,b:b,ester:ester,trap:trap});
+});
+
 /* 7.8 Polymerization */
 E("u3-78-add-or-cond",3,["7.8"],1,"gen",function(){
   var ADD=[["polyethylene","ethene"],["polypropylene","propene"],["PVC","chloroethene"],["polystyrene","phenylethene"]];
@@ -5743,7 +5880,7 @@ E("br-b3-molecular-poly", 4, ["B.3"], 2, "gen", function () {
 /* ============ Constructed-response marks (generated) ============ */
 /* Built by assemble-bank.py from the CRMARKS manifests at the top of
    each unit file. Exam Section B draws only from these entries. */
-window.__BANK_CRMARKS={"br-b1-ion-electrons":2,"br-b1-isotopes-def":2,"br-b1-neutrons":2,"br-b2-avg-mass":2,"br-b2-why-not-whole":2,"br-b3-binary-name":2,"br-b3-molecular-poly":2,"u1-51-acids-hydrates":2,"u1-51-formula-to-name":2,"u1-51-mc-correct-formula":2,"u1-51-name-to-formula":2,"u1-51-write-acid-formula":2,"u1-51-write-formula":2,"u1-51-write-name":2,"u1-510-airbag-and-fertilizer":3,"u1-510-antacid-calculation":3,"u1-510-application-idea":2,"u1-510-application-reasoning":3,"u1-510-limestone-lime":3,"u1-510-mc-stoich-use":2,"u1-510-peroxide-oxygen":3,"u1-52-mass-to-moles":2,"u1-52-mass-to-particles":3,"u1-52-mass-to-volume-stp":3,"u1-52-mc-mass-moles":2,"u1-52-mc-mass-volume-stp":3,"u1-52-mc-molar-mass":2,"u1-52-mc-moles-particles":2,"u1-52-molar-mass":2,"u1-52-moles-to-mass":2,"u1-52-particles-to-moles":2,"u1-53-evaporation":3,"u1-53-identify-type":2,"u1-53-observations":3,"u1-53-predict-state":2,"u1-54-add-solvent-or-solute":2,"u1-54-rate-comparison":2,"u1-54-two-changes":3,"u1-54-what-stays-constant":3,"u1-55-compare-solubility-data":2,"u1-55-explain-variation":3,"u1-55-like-dissolves-like":2,"u1-55-polarity-prediction":2,"u1-55-temperature-effects":3,"u1-55-temperature-prediction":2,"u1-56-precipitate-formula":3,"u1-56-precipitate-formula-advanced":3,"u1-56-precipitate-ions":2,"u1-56-precipitate-or-soluble":2,"u1-56-solubility-rule":2,"u1-56-which-mixture-precipitates":2,"u1-57-balance-then-ratio":3,"u1-57-identify-ratio":2,"u1-57-moles-direct":2,"u1-57-moles-mcq":2,"u1-57-moles-reverse":2,"u1-57-particles-ratio":3,"u1-58-concentration":2,"u1-58-dilution":2,"u1-58-excess-remaining":4,"u1-58-limiting-theoretical-yield":4,"u1-58-mass-to-gas-volume":3,"u1-58-mass-to-mass":3,"u1-58-mc-limiting":3,"u1-58-mc-mass-mass":2,"u1-58-mc-mole-ratio":2,"u1-59-actual-from-percent":2,"u1-59-maximize-yield":3,"u1-59-percent-yield-direct":2,"u1-59-percent-yield-from-reaction":3,"u1-59-why-yield-is-low":3,"u2-01":2,"u2-02":2,"u2-03":3,"u2-04":2,"u2-06":3,"u2-07":2,"u2-08":2,"u2-09":2,"u2-10":2,"u2-11":3,"u2-13":2,"u2-14":2,"u2-15":2,"u2-17":2,"u2-19":3,"u2-20":2,"u2-21":2,"u2-22":2,"u2-23":2,"u2-24":2,"u2-26":3,"u2-27":2,"u2-29":2,"u2-30":2,"u2-31":2,"u2-32":3,"u2-34":2,"u2-35":3,"u2-36":2,"u2-37":2,"u2-39":3,"u2-40":3,"u2-41":3,"u2-42":2,"u2-43":2,"u2-47":2,"u2-48":3,"u2-49":3,"u2-50":3,"u2-51":2,"u2-52":2,"u2-53":3,"u2-54":3,"u2-55":3,"u2-57":2,"u2-58":3,"u2-59":2,"u2-60":3,"u2-61":3,"u2-611-mc-from-mass":2,"u2-611-mc-mass-dissolved":2,"u2-64":3,"u2-65":2,"u2-66":2,"u2-67":4,"u2-69":3,"u2-72":2,"u2-73":2,"u2-74":2,"u2-75":2,"u2-76":2,"u2-78":2,"u3-71-bond-types":2,"u3-71-carbon-bonds":2,"u3-71-catenation":2,"u3-71-why-many-var":3,"u3-72-classify-pair":3,"u3-72-family-from-group":2,"u3-72-family-from-name":2,"u3-72-family-from-structure":2,"u3-72-formula-family":2,"u3-72-saturation":2,"u3-73-formula-branch":3,"u3-73-formula-from-name":2,"u3-73-mc-name-unsaturated-branch":2,"u3-73-name-alkane":2,"u3-73-name-hard":2,"u3-73-name-unsaturated":2,"u3-74-def":2,"u3-74-evaluate-claim":3,"u3-74-isomer-count":2,"u3-74-shared-formula":2,"u3-74-which-pair":2,"u3-75-aromatic-formula":3,"u3-75-aromatic-or-aliphatic":2,"u3-75-benzene-basics":2,"u3-75-benzene-compare":3,"u3-75-name-derivative":2,"u3-76-cr-family-identify":2,"u3-76-deriv-formula":2,"u3-76-ester-naming":2,"u3-76-formula-from-structure":2,"u3-76-group-id":2,"u3-76-name-derivative":2,"u3-77-addition-product":2,"u3-77-combustion-coeff":3,"u3-77-combustion-equation":2,"u3-77-cracking":3,"u3-77-esterification":2,"u3-77-reaction-analysis":3,"u3-78-add-or-cond":2,"u3-78-monomer-name":2,"u3-78-natural-or-synthetic":2,"u3-78-polymer-from-monomer":2,"u3-78-polymer-uses-var":2};
+window.__BANK_CRMARKS={"br-b1-ion-electrons":2,"br-b1-isotopes-def":2,"br-b1-neutrons":2,"br-b2-avg-mass":2,"br-b2-why-not-whole":2,"br-b3-binary-name":2,"br-b3-molecular-poly":2,"u1-51-acids-hydrates":2,"u1-51-formula-to-name":2,"u1-51-mc-correct-formula":2,"u1-51-name-to-formula":2,"u1-51-write-acid-formula":2,"u1-51-write-formula":2,"u1-51-write-name":2,"u1-510-airbag-and-fertilizer":3,"u1-510-antacid-calculation":3,"u1-510-application-idea":2,"u1-510-application-reasoning":3,"u1-510-limestone-lime":3,"u1-510-mc-stoich-use":2,"u1-510-peroxide-oxygen":3,"u1-52-mass-to-moles":2,"u1-52-mass-to-particles":3,"u1-52-mass-to-volume-stp":3,"u1-52-mc-mass-moles":2,"u1-52-mc-mass-volume-stp":3,"u1-52-mc-molar-mass":2,"u1-52-mc-moles-particles":2,"u1-52-molar-mass":2,"u1-52-moles-to-mass":2,"u1-52-particles-to-moles":2,"u1-53-evaporation":3,"u1-53-identify-type":2,"u1-53-observations":3,"u1-53-predict-state":2,"u1-54-add-solvent-or-solute":2,"u1-54-rate-comparison":2,"u1-54-two-changes":3,"u1-54-what-stays-constant":3,"u1-55-compare-solubility-data":2,"u1-55-explain-variation":3,"u1-55-like-dissolves-like":2,"u1-55-polarity-prediction":2,"u1-55-temperature-effects":3,"u1-55-temperature-prediction":2,"u1-56-precipitate-formula":3,"u1-56-precipitate-formula-advanced":3,"u1-56-precipitate-ions":2,"u1-56-precipitate-or-soluble":2,"u1-56-solubility-rule":2,"u1-56-which-mixture-precipitates":2,"u1-57-balance-then-ratio":3,"u1-57-identify-ratio":2,"u1-57-moles-direct":2,"u1-57-moles-mcq":2,"u1-57-moles-reverse":2,"u1-57-particles-ratio":3,"u1-58-chloride-two-sources":4,"u1-58-concentration":2,"u1-58-dilution":2,"u1-58-excess-remaining":4,"u1-58-limiting-theoretical-yield":4,"u1-58-mass-to-gas-volume":3,"u1-58-mass-to-mass":3,"u1-58-mc-limiting":3,"u1-58-mc-mass-mass":2,"u1-58-mc-mole-ratio":2,"u1-58-ratio-not-mass":4,"u1-59-actual-from-percent":2,"u1-59-maximize-yield":3,"u1-59-percent-yield-direct":2,"u1-59-percent-yield-from-reaction":3,"u1-59-why-yield-is-low":3,"u2-01":2,"u2-02":2,"u2-03":3,"u2-04":2,"u2-06":3,"u2-07":2,"u2-08":2,"u2-09":2,"u2-10":2,"u2-11":3,"u2-13":2,"u2-14":2,"u2-15":2,"u2-17":2,"u2-19":3,"u2-20":2,"u2-21":2,"u2-22":2,"u2-23":2,"u2-24":2,"u2-26":3,"u2-27":2,"u2-29":2,"u2-30":2,"u2-31":2,"u2-32":3,"u2-34":2,"u2-35":3,"u2-36":2,"u2-37":2,"u2-39":3,"u2-40":3,"u2-41":3,"u2-42":2,"u2-43":2,"u2-47":2,"u2-48":3,"u2-49":3,"u2-50":3,"u2-51":2,"u2-52":2,"u2-53":3,"u2-54":3,"u2-55":3,"u2-57":2,"u2-58":3,"u2-59":2,"u2-60":3,"u2-61":3,"u2-611-mc-from-mass":2,"u2-611-mc-mass-dissolved":2,"u2-611-more-grams":4,"u2-611-unfiltered-sample":4,"u2-64":3,"u2-65":2,"u2-66":2,"u2-67":4,"u2-69":3,"u2-72":2,"u2-73":2,"u2-74":2,"u2-75":2,"u2-76":2,"u2-78":2,"u3-71-bond-types":2,"u3-71-carbon-bonds":2,"u3-71-catenation":2,"u3-71-why-many-var":3,"u3-72-classify-pair":3,"u3-72-family-from-group":2,"u3-72-family-from-name":2,"u3-72-family-from-structure":2,"u3-72-formula-family":2,"u3-72-saturation":2,"u3-73-formula-branch":3,"u3-73-formula-from-name":2,"u3-73-mc-name-unsaturated-branch":2,"u3-73-name-alkane":2,"u3-73-name-hard":2,"u3-73-name-unsaturated":2,"u3-74-def":2,"u3-74-evaluate-claim":3,"u3-74-isomer-count":2,"u3-74-shared-formula":2,"u3-74-which-pair":2,"u3-75-aromatic-formula":3,"u3-75-aromatic-or-aliphatic":2,"u3-75-benzene-basics":2,"u3-75-benzene-compare":3,"u3-75-name-derivative":2,"u3-76-cr-family-identify":2,"u3-76-deriv-formula":2,"u3-76-ester-naming":2,"u3-76-formula-from-structure":2,"u3-76-group-id":2,"u3-76-name-derivative":2,"u3-77-addition-product":2,"u3-77-combustion-coeff":3,"u3-77-combustion-equation":2,"u3-77-cracking":3,"u3-77-ester-from-name":4,"u3-77-esterification":2,"u3-77-reaction-analysis":3,"u3-77-two-alkenes":4,"u3-78-add-or-cond":2,"u3-78-monomer-name":2,"u3-78-natural-or-synthetic":2,"u3-78-polymer-from-monomer":2,"u3-78-polymer-uses-var":2};
 /* ============ Bimodal entries (generated) ============ */
 /* Built by assemble-bank.py from the BIMODAL manifests in the unit
    files (Spec-Bimodal-Questions-2026-11-19.md): entries whose
@@ -5756,4 +5893,4 @@ window.__BANK_BIMODAL={"br-b1-isotopes-def":"a","br-b2-why-not-whole":"b","br-b3
    the entry's level under the adopted criteria card, shown in
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
-window.__BANK_LEVELBASIS={"u1-52-mass-to-particles":"mass-to-moles-to-particles conversion chain; molar mass given in the stem","u1-52-mc-mass-volume-stp":"mass-to-moles-to-volume chain with both constants given","u1-53-predict-state":"classify the resulting solution state against the 5.3 equilibrium definitions","u1-54-rate-comparison":"apply the dynamic equilibrium model to one disturbance","u1-54-two-changes":"apply the saturated-solution equilibrium definition to one disturbance and state the resulting state of one quantity","u1-55-temperature-prediction":"one recalled solubility-temperature trend","u1-56-precipitate-formula-advanced":"Solubility Rules table plus charge balance, the routine 5.6 names","u1-57-balance-then-ratio":"balance, then read the mole ratio","u1-57-particles-ratio":"particles-to-moles conversion, then the mole ratio","u1-58-excess-remaining":"limiting-reactant chain extended to the excess remaining","u1-58-limiting-theoretical-yield":"limiting-reactant test on both reactants, then the yield chain 5.8 names","u1-58-mc-limiting":"ratio-units comparison, the taught limiting test","u1-59-maximize-yield":"match the scenario to the taught yield-improvement catalogue 5.9 names","u1-59-over-100-diagnosis":"the stem states the contaminant; match it to its restatement","u1-59-why-yield-is-low":"match the stated loss to the taught yield-loss catalogue","u2-06":"count electrons in the Lewis structure; match the octet case","u2-11":"count electron regions and read the VSEPR shape, the 6.2 routine","u2-16":"the hydrogen-on-N/O/F check applied to each option","u2-25":"recognize the taught intermolecular-force explanation for a canonical comparison","u2-27":"name the attraction behind a boiling point difference from the structural difference","u2-32":"criss-cross charge balance, reduced","u2-41":"one lattice-model feature predicts the property asked, as 6.8 names","u2-50":"like-dissolves-like polarity match","u2-53":"recognize the taught charge-attraction explanation in a fixed option set","u2-56":"the taught melting point depression explanation applied to a context, as 6.12 names","u2-60":"classify from the property table, the performance 6.13 names","u2-61":"the 6.13 classification routine applied to two samples","u2-64":"one pointed-out structural feature decides both predictions","u2-67":"recognize the taught lattice account against the standard molecules misconception","u2-70":"electrons released per atom compared through the electron sea model, as 6.9 names","u3-72-classify-pair":"classify each compound by its functional group, the performance 7.2 names","u3-73-formula-branch":"carbon count from the name, then the general formula","u3-73-name-hard":"the IUPAC naming routine 7.3 names","u3-74-relationship":"compare formulas and connectivity, the 7.4 isomer check","u3-74-shared-formula":"atom count from a branched condensed structure","u3-75-benzene-compare":"one recalled aromatic distinction, or one subtraction from given formulas","u3-76-carbonyl-choice":"identify the carbonyl family from the carbonyl carbon's other bonds","u3-76-cr-family-identify":"family, functional group and atom count, the 7.6 identifications","u3-77-cracking":"atom-balance check on the cracking products, the 7.7 routine","u3-77-reaction-analysis":"classify the reaction type and pair its product"};
+window.__BANK_LEVELBASIS={"u1-52-mass-to-particles":"mass-to-moles-to-particles conversion chain; molar mass given in the stem","u1-52-mc-mass-volume-stp":"mass-to-moles-to-volume chain with both constants given","u1-53-predict-state":"classify the resulting solution state against the 5.3 equilibrium definitions","u1-54-rate-comparison":"apply the dynamic equilibrium model to one disturbance","u1-54-two-changes":"apply the saturated-solution equilibrium definition to one disturbance and state the resulting state of one quantity","u1-55-temperature-prediction":"one recalled solubility-temperature trend","u1-56-precipitate-formula-advanced":"Solubility Rules table plus charge balance, the routine 5.6 names","u1-57-balance-then-ratio":"balance, then read the mole ratio","u1-57-particles-ratio":"particles-to-moles conversion, then the mole ratio","u1-58-chloride-two-sources":"ion total conserved across mixing; the two sources contribute unequally","u1-58-excess-remaining":"limiting-reactant chain extended to the excess remaining","u1-58-limiting-theoretical-yield":"limiting-reactant test on both reactants, then the yield chain 5.8 names","u1-58-mc-limiting":"ratio-units comparison, the taught limiting test","u1-58-ratio-not-mass":"error diagnosis: the equation ratio counts moles, not mass","u1-59-maximize-yield":"match the scenario to the taught yield-improvement catalogue 5.9 names","u1-59-over-100-diagnosis":"the stem states the contaminant; match it to its restatement","u1-59-why-yield-is-low":"match the stated loss to the taught yield-loss catalogue","u2-06":"count electrons in the Lewis structure; match the octet case","u2-11":"count electron regions and read the VSEPR shape, the 6.2 routine","u2-16":"the hydrogen-on-N/O/F check applied to each option","u2-25":"recognize the taught intermolecular-force explanation for a canonical comparison","u2-27":"name the attraction behind a boiling point difference from the structural difference","u2-32":"criss-cross charge balance, reduced","u2-41":"one lattice-model feature predicts the property asked, as 6.8 names","u2-50":"like-dissolves-like polarity match","u2-53":"recognize the taught charge-attraction explanation in a fixed option set","u2-56":"the taught melting point depression explanation applied to a context, as 6.12 names","u2-60":"classify from the property table, the performance 6.13 names","u2-61":"the 6.13 classification routine applied to two samples","u2-611-more-grams":"judge solubility on the mole basis against the gram ranking","u2-611-unfiltered-sample":"judge which measurement counts dissolved solid only","u2-64":"one pointed-out structural feature decides both predictions","u2-67":"recognize the taught lattice account against the standard molecules misconception","u2-70":"electrons released per atom compared through the electron sea model, as 6.9 names","u3-72-classify-pair":"classify each compound by its functional group, the performance 7.2 names","u3-73-formula-branch":"carbon count from the name, then the general formula","u3-73-name-hard":"the IUPAC naming routine 7.3 names","u3-74-relationship":"compare formulas and connectivity, the 7.4 isomer check","u3-74-shared-formula":"atom count from a branched condensed structure","u3-75-benzene-compare":"one recalled aromatic distinction, or one subtraction from given formulas","u3-76-carbonyl-choice":"identify the carbonyl family from the carbonyl carbon's other bonds","u3-76-cr-family-identify":"family, functional group and atom count, the 7.6 identifications","u3-77-cracking":"atom-balance check on the cracking products, the 7.7 routine","u3-77-ester-from-name":"reverse the ester name into its reactants; the swapped assembly is a different ester","u3-77-reaction-analysis":"classify the reaction type and pair its product","u3-77-two-alkenes":"generate the second dehydration product from the structure"};

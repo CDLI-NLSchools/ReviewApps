@@ -12,6 +12,8 @@
 // CRMARKS: u3-76-deriv-formula=2
 // CRMARKS: u3-76-formula-from-structure=2
 // CRMARKS: u3-77-combustion-coeff=3
+// CRMARKS: u3-77-two-alkenes=4
+// CRMARKS: u3-77-ester-from-name=4
 // CRMARKS: u3-78-monomer-name=2
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // CRMARKS: u3-71-carbon-bonds=2
@@ -884,6 +886,49 @@ E("u3-77-reaction-analysis",3,["7.7"],2,"gen",function(){
   return mcq(prompt,correct,ds,
     "Decide the reaction type from what happens to the molecules, then check the product that follows from it. Here the type is "+s.type.toLowerCase()+" and the product is "+s.prod+", so only one pairing has both parts right.",
     {type:s.type,form:form});
+});
+
+/* Level 3 build, December 2, 2026 (Chemistry 2202 alignment audit
+   fixes, Group 7): Sketch 5 of Level-3-Sketches-Chemistry-2202-
+   2026-12-02.md, approved by Jason on December 2, 2026. The alcohol
+   is the guide's own sample activity (butan-2-ol); deals vary only
+   in which alkene the student names as the sole product, so the
+   missing product alternates between but-1-ene and but-2-ene. */
+// LEVELBASIS: u3-77-two-alkenes=generate the second dehydration product from the structure
+E("u3-77-two-alkenes",3,["7.7"],3,"gen",function(){
+  var ALC="CH\u2083CH(OH)CH\u2082CH\u2083";
+  var PRODS=[
+    {name:"but-2-ene",f:"CH\u2083CH=CHCH\u2083",fa:"ch3ch=chch3",from:3,other:{name:"but-1-ene",f:"CH\u2082=CHCH\u2082CH\u2083",fa:"ch2=chch2ch3",from:1}},
+    {name:"but-1-ene",f:"CH\u2082=CHCH\u2082CH\u2083",fa:"ch2=chch2ch3",from:1,other:{name:"but-2-ene",f:"CH\u2083CH=CHCH\u2083",fa:"ch3ch=chch3",from:3}}
+  ];
+  var p=pick(PRODS);
+  var prompt="Butan-2-ol, "+ALC+", is heated with a concentrated acid catalyst and undergoes an elimination reaction, losing water to form an alkene. A student writes a single equation for the reaction, with "+p.name+" as the only organic product.\n(a) Write the balanced equation for the reaction the student described. (1)\n(b) The student's account is incomplete. Explain why a second alkene also forms, and write the balanced equation for its formation. (3)\nRecord the name of the second alkene in the answer box. Your reasoning is marked from your written work.";
+  var sol="Marking points (4): 1 mark for the balanced equation in (a); 1 mark for explaining that the hydrogen can be removed from either neighbouring carbon of carbon 2; 1 mark for naming the second alkene; 1 mark for its balanced equation.\n(a) In this acid elimination (dehydration), the -OH group leaves from carbon 2 and a hydrogen leaves from carbon "+p.from+", forming a double bond and water: "+ALC+" \u2192 "+p.f+" + H\u2082O.\n(b) Carbon 2 has two different neighbouring carbons that carry hydrogens, carbon 1 and carbon 3, and the hydrogen can be removed from either one. Removing it from carbon "+p.from+" gives the "+p.name+" of part (a); removing it from carbon "+p.other.from+" puts the double bond "+(p.other.from===1?"at the end of the chain":"between carbons 2 and 3")+" instead, giving "+p.other.name+": "+ALC+" \u2192 "+p.other.f+" + H\u2082O. Both alkenes are C\u2084H\u2088 isomers of each other, and both equations balance (C\u2084H\u2081\u2080O \u2192 C\u2084H\u2088 + H\u2082O). The second alkene that forms is <b>"+p.other.name+", "+p.other.f+"</b>.";
+  var q=textq(prompt,[p.other.name,p.other.fa,p.other.name+", "+p.other.fa],sol,{student:p.name,second:p.other.name});
+  var fig=chemCondensedFigure(ALC); if(fig)q.figure=fig;
+  return q;
+});
+
+/* Level 3 build, December 2, 2026 (Chemistry 2202 alignment audit
+   fixes, Group 7): Sketch 6 of Level-3-Sketches-Chemistry-2202-
+   2026-12-02.md, approved by Jason on December 2, 2026. Deals run
+   over the six directed ester pairs whose acid and alkyl chains
+   differ and total at most five carbons (the guide's limit); the
+   sketch's sample is the ethyl propanoate pair. */
+// LEVELBASIS: u3-77-ester-from-name=reverse the ester name into its reactants; the swapped assembly is a different ester
+E("u3-77-ester-from-name",3,["7.7"],3,"gen",function(){
+  var SB=["\u2080","\u2081","\u2082","\u2083","\u2084","\u2085","\u2086","\u2087","\u2088","\u2089"];
+  function SN(k){return String(k).split("").map(function(d){return SB[+d];}).join("");}
+  var ACID={1:{name:"methanoic acid",ano:"methanoate",f:"HCOOH"},2:{name:"ethanoic acid",ano:"ethanoate",f:"CH\u2083COOH"},3:{name:"propanoic acid",ano:"propanoate",f:"CH\u2083CH\u2082COOH"},4:{name:"butanoic acid",ano:"butanoate",f:"CH\u2083CH\u2082CH\u2082COOH"}};
+  var ALC={1:{name:"methanol",alk:"methyl",f:"CH\u2083OH",g:"CH\u2083"},2:{name:"ethanol",alk:"ethyl",f:"CH\u2083CH\u2082OH",g:"CH\u2082CH\u2083"},3:{name:"propan-1-ol",alk:"propyl",f:"CH\u2083CH\u2082CH\u2082OH",g:"CH\u2082CH\u2082CH\u2083"},4:{name:"butan-1-ol",alk:"butyl",f:"CH\u2083CH\u2082CH\u2082CH\u2082OH",g:"CH\u2082CH\u2082CH\u2082CH\u2083"}};
+  var PAIRS=[[3,2],[2,3],[4,1],[1,4],[3,1],[1,3]];
+  var pr=pick(PAIRS),a=pr[0],b=pr[1];
+  var ester=ALC[b].alk+" "+ACID[a].ano, trap=ALC[a].alk+" "+ACID[b].ano;
+  var esterF=ACID[a].f.replace("COOH","COO")+ALC[b].g;
+  var tot=a+b, mf="C"+SN(tot)+"H"+SN(2*tot)+"O\u2082";
+  var prompt="A class is preparing esters with different scents and wants to make "+ester+".\n(a) Name the carboxylic acid and the alcohol the class should react together. (1)\n(b) Write the balanced chemical equation for the esterification. (1)\n(c) A second group proposes using "+ACID[b].name+" and "+ALC[a].name+" instead, arguing that the ester produced has the same molecular formula, "+mf+", so it must be the same ester. Name the ester the second group's reactants actually produce, and explain why it is not "+ester+". (2)\nRecord the name of the ester the second group actually produces in the answer box. Your reasoning is marked from your written work.";
+  var sol="Marking points (4): 1 mark for the carboxylic acid and the alcohol in (a); 1 mark for the balanced equation in (b); 1 mark for naming the ester the second group actually produces in (c); 1 mark for explaining that the two esters have their chains swapped across the -COO- link, so they are structural isomers.\n(a) An ester's name is its construction instructions: the first part ("+ALC[b].alk+") comes from the alcohol and the second part ("+ACID[a].ano+") comes from the carboxylic acid. The class needs "+ALC[b].name+" and "+ACID[a].name+".\n(b) "+ACID[a].f+" + "+ALC[b].f+" \u2192 "+esterF+" + H\u2082O (the -OH from the acid and an H from the alcohol form the water). Atoms check: C"+SN(tot)+"H"+SN(2*tot+2)+"O\u2083 on each side.\n(c) "+ACID[b].name+" and "+ALC[a].name+" produce "+trap+". It is a different compound from "+ester+" even though both have the molecular formula "+mf+": in "+ester+" the "+a+"-carbon chain sits on the acid side of the -COO- link and the "+b+"-carbon chain on the alcohol side, while in "+trap+" those chains are swapped, so the two esters are structural isomers with different structures and different properties. The ester the second group would actually make is <b>"+trap+"</b>.";
+  return textq(prompt,[trap],sol,{a:a,b:b,ester:ester,trap:trap});
 });
 
 /* 7.8 Polymerization */
