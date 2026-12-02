@@ -277,10 +277,15 @@ E("u3-72-formula-family",3,["7.2"],1,"gen",function(){
 });
 
 /* 7.3 Aliphatic naming and formulas */
+// Audit fix Dec 2, 2026 (F-25): the table previously held 2-methylpentane
+// twice (CH3CH(CH3)CH2CH2CH3 and its reverse writing CH3CH2CH2CH(CH3)CH3),
+// so structure-matching deals could offer two correct options. The reverse
+// writing was removed; the remaining 23 structure/name pairs are all
+// distinct compounds.
 E("u3-73-name-alkane",3,["7.3"],2,"gen",function(){
   var T=[
     ["CH\u2083CH(CH\u2083)CH\u2083","2-methylpropane"],["CH\u2083CH(CH\u2083)CH\u2082CH\u2083","2-methylbutane"],["C(CH\u2083)\u2084","2,2-dimethylpropane"],
-    ["CH\u2083CH\u2082CH(CH\u2083)CH\u2082CH\u2083","3-methylpentane"],["CH\u2083CH(CH\u2083)CH\u2082CH\u2082CH\u2083","2-methylpentane"],["CH\u2083CH\u2082CH\u2082CH(CH\u2083)CH\u2083","2-methylpentane"],
+    ["CH\u2083CH\u2082CH(CH\u2083)CH\u2082CH\u2083","3-methylpentane"],["CH\u2083CH(CH\u2083)CH\u2082CH\u2082CH\u2083","2-methylpentane"],
     ["CH\u2083C(CH\u2083)\u2082CH\u2082CH\u2083","2,2-dimethylbutane"],["CH\u2083CH(CH\u2083)CH(CH\u2083)CH\u2083","2,3-dimethylbutane"],["CH\u2083CH\u2082CH(CH\u2082CH\u2083)CH\u2082CH\u2083","3-ethylpentane"],
     ["CH\u2083CH\u2082CH(CH\u2083)CH\u2082CH\u2082CH\u2083","3-methylhexane"],["CH\u2083CH(CH\u2083)CH\u2082CH\u2082CH\u2082CH\u2083","2-methylhexane"],["CH\u2083CH(CH\u2083)CH\u2082CH(CH\u2083)CH\u2083","2,4-dimethylpentane"],
     ["CH\u2083CH(CH\u2083)CH(CH\u2083)CH\u2082CH\u2083","2,3-dimethylpentane"],["CH\u2083CH\u2082CH(CH\u2082CH\u2083)CH\u2082CH\u2082CH\u2083","3-ethylhexane"],["CH\u2083C(CH\u2083)\u2082CH\u2082CH\u2082CH\u2083","2,2-dimethylpentane"],
@@ -659,8 +664,11 @@ E("u3-76-group-id",3,["7.6"],1,"gen",function(){
   var f=chemCondensedFigure(it[1]); if(f)q.figure=f;
   return q;
 });
+// Audit fix Dec 2, 2026 (F-27): amine keys rekeyed from the alkylamine
+// forms (methylamine, ethylamine, propylamine) to the PIN forms the
+// guide mandates (methanamine, ethanamine, propan-1-amine).
 E("u3-76-name-derivative",3,["7.6"],2,"gen",function(){
-  var DV=[["methanol","CH\u2083OH"],["ethanol","CH\u2083CH\u2082OH"],["propan-1-ol","CH\u2083CH\u2082CH\u2082OH"],["propan-2-ol","CH\u2083CH(OH)CH\u2083"],["butan-1-ol","CH\u2083CH\u2082CH\u2082CH\u2082OH"],["methanoic acid","HCOOH"],["ethanoic acid","CH\u2083COOH"],["propanoic acid","CH\u2083CH\u2082COOH"],["butanoic acid","CH\u2083CH\u2082CH\u2082COOH"],["methyl methanoate","HCOOCH\u2083"],["methyl ethanoate","CH\u2083COOCH\u2083"],["ethyl ethanoate","CH\u2083COOCH\u2082CH\u2083"],["ethyl methanoate","HCOOCH\u2082CH\u2083"],["methyl propanoate","CH\u2083CH\u2082COOCH\u2083"],["methanal","HCHO"],["ethanal","CH\u2083CHO"],["propanal","CH\u2083CH\u2082CHO"],["butanal","CH\u2083CH\u2082CH\u2082CHO"],["propanone","CH\u2083COCH\u2083"],["butan-2-one","CH\u2083COCH\u2082CH\u2083"],["pentan-3-one","CH\u2083CH\u2082COCH\u2082CH\u2083"],["pentan-2-one","CH\u2083COCH\u2082CH\u2082CH\u2083"],["methoxymethane","CH\u2083OCH\u2083"],["methoxyethane","CH\u2083OCH\u2082CH\u2083"],["ethoxyethane","CH\u2083CH\u2082OCH\u2082CH\u2083"],["methylamine","CH\u2083NH\u2082"],["ethylamine","CH\u2083CH\u2082NH\u2082"],["propylamine","CH\u2083CH\u2082CH\u2082NH\u2082"],["ethanamide","CH\u2083CONH\u2082"],["propanamide","CH\u2083CH\u2082CONH\u2082"],["chloromethane","CH\u2083Cl"],["chloroethane","CH\u2083CH\u2082Cl"],["bromoethane","CH\u2083CH\u2082Br"],["2-chloropropane","CH\u2083CHClCH\u2083"]];
+  var DV=[["methanol","CH\u2083OH"],["ethanol","CH\u2083CH\u2082OH"],["propan-1-ol","CH\u2083CH\u2082CH\u2082OH"],["propan-2-ol","CH\u2083CH(OH)CH\u2083"],["butan-1-ol","CH\u2083CH\u2082CH\u2082CH\u2082OH"],["methanoic acid","HCOOH"],["ethanoic acid","CH\u2083COOH"],["propanoic acid","CH\u2083CH\u2082COOH"],["butanoic acid","CH\u2083CH\u2082CH\u2082COOH"],["methyl methanoate","HCOOCH\u2083"],["methyl ethanoate","CH\u2083COOCH\u2083"],["ethyl ethanoate","CH\u2083COOCH\u2082CH\u2083"],["ethyl methanoate","HCOOCH\u2082CH\u2083"],["methyl propanoate","CH\u2083CH\u2082COOCH\u2083"],["methanal","HCHO"],["ethanal","CH\u2083CHO"],["propanal","CH\u2083CH\u2082CHO"],["butanal","CH\u2083CH\u2082CH\u2082CHO"],["propanone","CH\u2083COCH\u2083"],["butan-2-one","CH\u2083COCH\u2082CH\u2083"],["pentan-3-one","CH\u2083CH\u2082COCH\u2082CH\u2083"],["pentan-2-one","CH\u2083COCH\u2082CH\u2082CH\u2083"],["methoxymethane","CH\u2083OCH\u2083"],["methoxyethane","CH\u2083OCH\u2082CH\u2083"],["ethoxyethane","CH\u2083CH\u2082OCH\u2082CH\u2083"],["methanamine","CH\u2083NH\u2082"],["ethanamine","CH\u2083CH\u2082NH\u2082"],["propan-1-amine","CH\u2083CH\u2082CH\u2082NH\u2082"],["ethanamide","CH\u2083CONH\u2082"],["propanamide","CH\u2083CH\u2082CONH\u2082"],["chloromethane","CH\u2083Cl"],["chloroethane","CH\u2083CH\u2082Cl"],["bromoethane","CH\u2083CH\u2082Br"],["2-chloropropane","CH\u2083CHClCH\u2083"]];
   var it=pick(DV); var mode=ri(0,1);
   var names=DV.map(function(x){return x[0];}); var structs=DV.map(function(x){return x[1];});
   if(mode===0){
@@ -996,6 +1004,11 @@ E("u3-78-polymer-uses-var",3,["7.8"],1,"var",varset([
    Science-Test-Lengthening-Feasibility-2026-11-20.md, Section 6.
    Structures are branched alkenes and alkynes, complementing the
    existing alkane tables. SME-flagged for the specialist pass. */
+// Audit fix Dec 2, 2026 (F-26): CH3CH2C#CCH(CH3)CH3 was keyed
+// "5-methylhex-2-yne"; the correct name is 2-methylhex-3-yne (the triple
+// bond takes locant 3 from either end, so numbering gives the methyl
+// branch locant 2). The other 13 table entries were rechecked for the
+// same numbering pattern and are correct as keyed.
 E("u3-73-mc-name-unsaturated-branch",3,["7.3"],2,"gen",function(){
   var T=[
     ["CH\u2083CH=CHCH(CH\u2083)CH\u2083","4-methylpent-2-ene"],
@@ -1007,7 +1020,7 @@ E("u3-73-mc-name-unsaturated-branch",3,["7.3"],2,"gen",function(){
     ["CH\u2083CH(CH\u2083)CH=CHCH\u2082CH\u2083","2-methylhex-3-ene"],
     ["CH\u2083C\u2261CCH\u2082CH\u2083","pent-2-yne"],
     ["HC\u2261CCH(CH\u2083)CH\u2082CH\u2083","3-methylpent-1-yne"],
-    ["CH\u2083CH\u2082C\u2261CCH(CH\u2083)CH\u2083","5-methylhex-2-yne"],
+    ["CH\u2083CH\u2082C\u2261CCH(CH\u2083)CH\u2083","2-methylhex-3-yne","For this chain the triple bond takes locant 3 counted from either end, so the numbering direction is the one that gives the methyl branch the lower locant, 2 rather than 5."],
     ["CH\u2083CH(CH\u2083)C\u2261CH","3-methylbut-1-yne"],
     ["CH\u2082=CHC(CH\u2083)\u2082CH\u2083","3,3-dimethylbut-1-ene"],
     ["CH\u2083C\u2261CCH(CH\u2083)CH\u2083","4-methylpent-2-yne"],
@@ -1022,14 +1035,14 @@ E("u3-73-mc-name-unsaturated-branch",3,["7.3"],2,"gen",function(){
     var wrongs=shuffle(cand.slice(0,6)).slice(0,3);
     return mcq("What is the IUPAC name of "+it[0]+"?"+ctx,
       it[1],wrongs,
-      "Find the longest carbon chain holding the multiple bond, number it so the multiple bond gets the lowest locant, then name any branches with their positions. That gives <b>"+it[1]+"</b>.",{struct:it[0]});
+      "Find the longest carbon chain holding the multiple bond, number it so the multiple bond gets the lowest locant, then name any branches with their positions."+(it[2]?(" "+it[2]):"")+" That gives <b>"+it[1]+"</b>.",{struct:it[0]});
   }
   var cand2=structs.filter(function(s){return s!==it[0];});
   cand2.sort(function(x,y){return y.length-x.length;});
   var wrongs2=shuffle(cand2.slice(0,6)).slice(0,3);
   return mcq("Which structure matches the name "+it[1]+"?"+ctx,
     it[0],wrongs2,
-    "The name "+it[1]+" fixes the parent chain, the position of the multiple bond and the position of each branch; only one structure matches all three. The matching structure is <b>"+it[0]+"</b>.",{name:it[1]});
+    "The name "+it[1]+" fixes the parent chain, the position of the multiple bond and the position of each branch; only one structure matches all three."+(it[2]?(" "+it[2]):"")+" The matching structure is <b>"+it[0]+"</b>.",{name:it[1]});
 });
 
 /* CR denomination tranche additions (Nov 20, 2026): written

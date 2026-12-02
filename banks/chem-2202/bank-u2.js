@@ -457,7 +457,15 @@ E("u2-14", 2, ["6.3"], 2, "gen", function () {
     return mcq("Which list puts the three cases in order from " + (rev ? "weakest attraction to strongest attraction" : "strongest attraction to weakest attraction") + "? The cases are: (1) " + it.a + "; (2) " + it.b + "; (3) " + it.c + ".", correct, ds, "Attractions between ions are generally the strongest of these, because full charges attract. Hydrogen bonds and other dipole attractions between molecules are weaker than ion to ion attraction but stronger than London dispersion forces, which come only from temporary dipoles. Any dipole to dipole case here sits in the same middle range. The correct order is " + correct + ".", { ask: "order", rev: rev });
   }
   var correct2 = q === 0 ? it.a : it.c;
-  var extra = pick(["a sample of helium gas", "a piece of wax", "a crystal of dry ice", "a sample of methane gas"].filter(function (x) { return [it.a, it.b, it.c].indexOf(x) < 0; }));
+  // Audit fix Dec 2, 2026 (F-29): on weakest-attraction deals the added
+  // option must be unambiguously stronger than the London dispersion key,
+  // so the weakest-deal pool uses ionic, hydrogen bond and dipole cases
+  // (helium gas and methane gas could undercut the key and have been
+  // removed from that side).
+  var extraPool = q === 0
+    ? ["a sample of helium gas", "a piece of wax", "a crystal of dry ice", "a sample of methane gas"]
+    : ["a molten ionic compound", "a liquid held in part by hydrogen bonds", "a polar liquid held by dipole to dipole attractions", "a crystal held by ionic attractions"];
+  var extra = pick(extraPool.filter(function (x) { return [it.a, it.b, it.c].indexOf(x) < 0; }));
   var ds2 = shuffle([it.a, it.b, it.c, extra].filter(function (x) { return x !== correct2; })).slice(0, 3);
   return mcq("Of the following cases, which one involves the " + (q === 0 ? "strongest" : "weakest") + " attractions? The cases are: (1) " + it.a + "; (2) " + it.b + "; (3) " + it.c + ".", correct2, ds2, "Ion to ion attractions between full charges are the strongest attractions in this list. Hydrogen bonds and dipole attractions are in the middle range. London dispersion forces from temporary dipoles are the weakest here. The case asked for is " + correct2 + ".", { ask: q });
 });
@@ -637,47 +645,50 @@ E("u2-21", 2, ["6.4"], 2, "gen", function () {
 // 6.5 Intermolecular forces account for properties
 E("u2-22", 2, ["6.5"], 2, "gen", function () {
   if (pick([0, 1]) === 0) {
+    // Audit fix Dec 2, 2026 (F-24): each set carries its boiling points
+    // (deg C) and the keyed order is computed from them. Six of the twelve
+    // sets were previously keyed in an order the boiling points do not
+    // support, and several solutions contradicted their own key.
     var sets = [
-      { items: ["H₂O", "H₂S", "H₂Se"], why: "Water is the exception in its group because its molecules form hydrogen bonds, which are much stronger than the dipole and dispersion forces in H₂S and H₂Se. Between H₂S and H₂Se, the larger electron cloud of H₂Se gives stronger dispersion forces." },
-      { items: ["HF", "HCl", "HBr"], why: "HF forms hydrogen bonds between its molecules, giving it the highest boiling point despite its small size. HCl and HBr have no hydrogen bonding, and HBr has the larger electron cloud, so its dispersion forces are stronger than those in HCl." },
-      { items: ["NH₃", "PH₃", "AsH₃"], why: "NH₃ forms hydrogen bonds between its molecules, which lifts its boiling point above the others. PH₃ and AsH₃ rely on dipole and dispersion forces, and the larger AsH₃ molecules have stronger dispersion forces." },
-      { items: ["CH₃CH₂OH", "CH₃OCH₃", "C₃H₈"], why: "Ethanol forms hydrogen bonds, so it boils highest. Dimethyl ether is polar but cannot hydrogen bond to itself, so it is next. Propane is nonpolar and has only dispersion forces, so it boils lowest." },
-      { items: ["I₂", "Br₂", "Cl₂"], why: "All three are nonpolar, so only dispersion forces act. The forces grow with the number of electrons and the size of the molecules, so I₂ is held most strongly and Cl₂ least strongly." },
-      { items: ["CH₃OH", "CH₃SH", "CH₃Cl"], why: "Methanol forms hydrogen bonds and boils highest. The other two are polar molecules without hydrogen bonding to themselves, and their order follows the strength of their dipole and dispersion attractions." },
-      { items: ["Xe", "Kr", "Ar"], why: "These noble gases are single atoms with only dispersion forces between them. Xenon has the most electrons and the largest, most easily distorted electron cloud, so its dispersion forces are strongest and it boils highest." },
-      { items: ["C₅H₁₂", "C₃H₈", "CH₄"], why: "These alkanes are nonpolar, so dispersion forces decide the order. Longer chains have more electrons and more contact between molecules, so C₅H₁₂ boils highest and CH₄ lowest." },
-      { items: ["H₂O", "CH₃OH", "CH₄"], why: "Water and methanol both hydrogen bond, and water forms the more extensive hydrogen bond network, so it boils highest. Methane is nonpolar with only weak dispersion forces, so it boils far lower." },
-      { items: ["Br₂", "ICl", "F₂"], why: "ICl is polar, so dipole attractions add to its dispersion forces. Br₂ and F₂ are nonpolar, and Br₂ has far more electrons than F₂, so its dispersion forces are much stronger." },
-      { items: ["CH₃CH₂OH", "CH₃CH₂CH₂OH", "H₂O"], why: "All three can hydrogen bond. Water forms hydrogen bonds in every direction and boils highest here, and the longer alcohol has a larger electron cloud and stronger dispersion forces than the shorter one." },
-      { items: ["HCl", "F₂", "HBr"], why: "HCl and HBr are polar and HBr also has the larger electron cloud, so HBr boils highest of the three. F₂ is nonpolar with few electrons, so its dispersion forces are the weakest." }
+      { items: [{ f: "H₂O", bp: 100 }, { f: "H₂S", bp: -60 }, { f: "H₂Se", bp: -41 }], why: "Water is the exception in its group: its molecules form hydrogen bonds, much stronger than the dipole and dispersion forces in H₂S and H₂Se, so water boils far above both. Between H₂S and H₂Se, neither hydrogen bonds, and the larger electron cloud of H₂Se gives stronger dispersion forces, so H₂Se boils above H₂S." },
+      { items: [{ f: "HF", bp: 19.5 }, { f: "HCl", bp: -85 }, { f: "HBr", bp: -66 }], why: "HF forms hydrogen bonds between its molecules, giving it the highest boiling point despite its small size. HCl and HBr have no hydrogen bonding, and HBr has the larger electron cloud, so its dispersion forces are stronger than those in HCl and it boils above HCl." },
+      { items: [{ f: "NH₃", bp: -33 }, { f: "PH₃", bp: -88 }, { f: "AsH₃", bp: -62 }], why: "NH₃ forms hydrogen bonds between its molecules, which lifts its boiling point above the others. PH₃ and AsH₃ rely on dipole and dispersion forces, and the larger AsH₃ molecules have stronger dispersion forces, so AsH₃ boils above PH₃." },
+      { items: [{ f: "CH₃CH₂OH", bp: 78 }, { f: "CH₃OCH₃", bp: -24 }, { f: "C₃H₈", bp: -42 }], why: "Ethanol forms hydrogen bonds, so it boils highest. Dimethyl ether is polar but cannot hydrogen bond to itself, so it is next. Propane is nonpolar and has only dispersion forces, so it boils lowest." },
+      { items: [{ f: "I₂", bp: 184 }, { f: "Br₂", bp: 59 }, { f: "Cl₂", bp: -34 }], why: "All three are nonpolar, so only dispersion forces act. The forces grow with the number of electrons and the size of the molecules, so I₂ is held most strongly and Cl₂ least strongly." },
+      { items: [{ f: "CH₃OH", bp: 65 }, { f: "CH₃SH", bp: 6 }, { f: "CH₃Cl", bp: -24 }], why: "Methanol forms hydrogen bonds and boils highest. The other two are polar molecules without hydrogen bonding to themselves, and their order follows the strength of their dipole and dispersion attractions." },
+      { items: [{ f: "Xe", bp: -108 }, { f: "Kr", bp: -153 }, { f: "Ar", bp: -186 }], why: "These noble gases are single atoms with only dispersion forces between them. Xenon has the most electrons and the largest, most easily distorted electron cloud, so its dispersion forces are strongest and it boils highest." },
+      { items: [{ f: "C₅H₁₂", bp: 36 }, { f: "C₃H₈", bp: -42 }, { f: "CH₄", bp: -161 }], why: "These alkanes are nonpolar, so dispersion forces decide the order. Longer chains have more electrons and more contact between molecules, so C₅H₁₂ boils highest and CH₄ lowest." },
+      { items: [{ f: "H₂O", bp: 100 }, { f: "CH₃OH", bp: 65 }, { f: "CH₄", bp: -161 }], why: "Water and methanol both hydrogen bond, and water forms the more extensive hydrogen bond network, so it boils highest. Methane is nonpolar with only weak dispersion forces, so it boils far lower." },
+      { items: [{ f: "Br₂", bp: 59 }, { f: "ICl", bp: 97 }, { f: "F₂", bp: -188 }], why: "ICl is polar, so dipole attractions add to its dispersion forces, and it boils highest of the three. Br₂ and F₂ are nonpolar, and Br₂ has far more electrons than F₂, so its dispersion forces are much stronger and it boils well above F₂." },
+      { items: [{ f: "CH₃CH₂OH", bp: 78 }, { f: "CH₃CH₂CH₂OH", bp: 97 }, { f: "H₂O", bp: 100 }], why: "All three can hydrogen bond. Water forms hydrogen bonds in every direction and boils highest here. Between the two alcohols, the longer chain of CH₃CH₂CH₂OH gives it a larger electron cloud and stronger dispersion forces, so it boils above CH₃CH₂OH." },
+      { items: [{ f: "HCl", bp: -85 }, { f: "F₂", bp: -188 }, { f: "HBr", bp: -66 }], why: "HBr and HCl are both polar, and HBr also has the larger electron cloud, so its dispersion forces are stronger and it boils highest of the three. F₂ is nonpolar with few electrons, so its dispersion forces are the weakest and it boils lowest." }
     ];
     var s = pick(sets), rev = pick([true, false]);
-    var hiFirst = s.items.join(", then ");
-    var loFirst = s.items.slice().reverse().join(", then ");
-    var correct = rev ? loFirst : hiFirst;
-    var others = [
-      s.items[1] + ", then " + s.items[0] + ", then " + s.items[2],
-      s.items[0] + ", then " + s.items[2] + ", then " + s.items[1],
-      s.items[2] + ", then " + s.items[1] + ", then " + s.items[0],
-      s.items[1] + ", then " + s.items[2] + ", then " + s.items[0]
-    ];
-    var ds = shuffle(others.filter(function (x) { return x !== correct; })).slice(0, 3);
-    return mcq("Which list orders these substances from " + (rev ? "lowest boiling point to highest boiling point" : "highest boiling point to lowest boiling point") + ": " + s.items.join(", ") + "?", correct, ds, s.why + " Putting the substances in the order asked for gives: " + correct + ".", { set: s.items.join("/") });
+    var desc = s.items.slice().sort(function (x, y) { return y.bp - x.bp; }).map(function (x) { return x.f; });
+    var ordered = rev ? desc.slice().reverse() : desc;
+    var correct = ordered.join(", then ");
+    var perms = [];
+    [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]].forEach(function (p) {
+      var t = p.map(function (i) { return ordered[i]; }).join(", then ");
+      if (t !== correct) perms.push(t);
+    });
+    var ds = shuffle(perms).slice(0, 3);
+    return mcq("Which list orders these substances from " + (rev ? "lowest boiling point to highest boiling point" : "highest boiling point to lowest boiling point") + ": " + s.items.map(function (x) { return x.f; }).join(", ") + "?", correct, ds, s.why + " Putting the substances in the order asked for gives: <b>" + correct + "</b>.", { set: s.items.map(function (x) { return x.f; }).join("/") });
   }
   var pool = [
-    { f: "water", rank: 7, note: "extensive hydrogen bonding" }, { f: "ethanol", rank: 6, note: "hydrogen bonding" },
-    { f: "methanol", rank: 5, note: "hydrogen bonding" }, { f: "octane", rank: 8, note: "strong dispersion forces in long chains" },
-    { f: "hexane", rank: 5.5, note: "dispersion forces in medium chains" }, { f: "acetone", rank: 4, note: "dipole attractions" },
-    { f: "butane", rank: 3, note: "dispersion forces in short chains" }, { f: "propane", rank: 2, note: "weak dispersion forces" },
-    { f: "methane", rank: 1, note: "very weak dispersion forces" }, { f: "hydrogen peroxide", rank: 9, note: "hydrogen bonding" },
-    { f: "iodine", rank: 10, note: "very strong dispersion forces in a large electron cloud" }, { f: "bromine", rank: 4.5, note: "dispersion forces in a large electron cloud" }
+    { f: "water", bp: 100, note: "extensive hydrogen bonding" }, { f: "ethanol", bp: 78, note: "hydrogen bonding" },
+    { f: "methanol", bp: 65, note: "hydrogen bonding" }, { f: "octane", bp: 125, note: "strong dispersion forces in long chains" },
+    { f: "hexane", bp: 69, note: "dispersion forces in medium chains" }, { f: "acetone", bp: 56, note: "dipole attractions" },
+    { f: "butane", bp: -1, note: "dispersion forces in short chains" }, { f: "propane", bp: -42, note: "weak dispersion forces" },
+    { f: "methane", bp: -161, note: "very weak dispersion forces" }, { f: "hydrogen peroxide", bp: 150, note: "hydrogen bonding" },
+    { f: "iodine", bp: 184, note: "very strong dispersion forces in a large electron cloud" }, { f: "bromine", bp: 59, note: "dispersion forces in a large electron cloud" }
   ];
   var four = shuffle(pool.slice()).slice(0, 4);
-  var byRank = four.slice().sort(function (x, y) { return x.rank - y.rank; });
+  var byBp = four.slice().sort(function (x, y) { return x.bp - y.bp; });
   var mode = pick([0, 1]);
-  var target = mode === 0 ? byRank[byRank.length - 1] : byRank[0];
+  var target = mode === 0 ? byBp[byBp.length - 1] : byBp[0];
   var ds2 = four.filter(function (x) { return x !== target; }).map(function (x) { return x.f; });
-  return mcq("Four substances are compared: " + four.map(function (x) { return x.f; }).join(", ") + ". Based on the attractions between their molecules, which one has the " + (mode === 0 ? "highest" : "lowest") + " boiling point?", target.f, ds2, "Rank the substances by the strength of the attractions between their particles. Hydrogen bonding and large electron clouds give strong attractions and high boiling points, while small nonpolar molecules have weak dispersion forces and low boiling points. In this set " + target.f + " is the extreme case because of " + target.note + ".", { substance: target.f, mode: mode });
+  return mcq("Four substances are compared: " + four.map(function (x) { return x.f; }).join(", ") + ". Based on the attractions between their molecules, which one has the " + (mode === 0 ? "highest" : "lowest") + " boiling point?", target.f, ds2, "Rank the substances by the strength of the attractions between their particles. Hydrogen bonding and large electron clouds give strong attractions and high boiling points, while small nonpolar molecules have weak dispersion forces and low boiling points. In this set " + target.f + " is the extreme case because of " + target.note + ". The answer is <b>" + target.f + "</b>.", { substance: target.f, mode: mode });
 });
 
 E("u2-23", 2, ["6.5"], 2, "gen", function () {

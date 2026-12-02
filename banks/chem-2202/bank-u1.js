@@ -544,11 +544,19 @@ E("u1-57-identify-ratio",1,["5.7"],1,"gen",function(){
   ];
   var r=pick(rxns),i=ri(0,r.sp.length-1),j=ri(0,r.sp.length-1);
   while(j===i){j=ri(0,r.sp.length-1);}
-  var A=r.sp[i],B=r.sp[j],correct=A.c+":"+B.c;
+  var A=r.sp[i],B=r.sp[j];
+  function gcd(x,y){while(y){var t=x%y;x=y;y=t;}return x;}
+  var g=gcd(A.c,B.c),correct=(A.c/g)+":"+(B.c/g);
+  // Audit fix Dec 2, 2026 (F-28): the key is always the ratio in lowest
+  // terms, and distractors are filtered by reduced form so none can be
+  // equivalent to the key (a dealt 2:2 key beside a 1:1 distractor
+  // previously marked an equivalent ratio wrong).
+  function red(s){var p=s.split(":"),x=+p[0],y=+p[1],d=gcd(x,y);return (x/d)+":"+(y/d);}
   var pool=[B.c+":"+A.c,"1:1",(A.c+1)+":"+B.c,A.c+":"+(B.c+1),"1:"+B.c,A.c+":1",(A.c+B.c)+":"+B.c,(A.c+2)+":"+B.c,A.c+":"+(B.c+2),(A.c+1)+":"+(B.c+1),"3:2","2:3",(B.c+2)+":"+A.c],seen={},ds=[];
   var cand=shuffle(pool.slice());
-  for(var k=0;k<cand.length&&ds.length<3;k++){if(cand[k]!==correct&&!seen[cand[k]]){seen[cand[k]]=1;ds.push(cand[k]);}}
-  return mcq("For the reaction "+r.eq+", what is the mole ratio of "+A.n+" to "+B.n+"?",correct,ds,"Mole ratios are read directly from the coefficients of the balanced equation. The coefficient of "+A.n+" is "+A.c+" and the coefficient of "+B.n+" is "+B.c+", so the ratio of "+A.n+" to "+B.n+" is <b>"+correct+"</b>.",{eq:r.eq,a:A.n,b:B.n});
+  for(var k=0;k<cand.length&&ds.length<3;k++){var r0=red(cand[k]);if(r0!==correct&&!seen[r0]){seen[r0]=1;ds.push(cand[k]);}}
+  var sol="Mole ratios are read directly from the coefficients of the balanced equation. The coefficient of "+A.n+" is "+A.c+" and the coefficient of "+B.n+" is "+B.c+(g>1?(", and dividing both coefficients by "+g+" gives the ratio in lowest terms"):"")+", so the ratio of "+A.n+" to "+B.n+" is <b>"+correct+"</b>.";
+  return mcq("For the reaction "+r.eq+", what is the mole ratio of "+A.n+" to "+B.n+"?",correct,ds,sol,{eq:r.eq,a:A.n,b:B.n});
 });
 
 E("u1-57-moles-direct",1,["5.7"],2,"gen",function(){
