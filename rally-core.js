@@ -356,7 +356,9 @@ var RallySound = (function () {
      is a fresh attack; a longer length is one held note.
      Bass roots are one per bar, played in the low register
      as two triangle pulses a dotted quarter apart (eighths
-     0 and 3 of the bar). Note names become MIDI numbers in
+     0 and 3 of the bar; the bars themselves start one
+     eighth into each part, after the pickup, so the bass
+     grid sits one eighth after the part start). Note names become MIDI numbers in
      code (A4 is 69, and tone() tunes from 440 Hz); there is
      no hardcoded frequency table. */
   var SEMIS = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
@@ -425,7 +427,11 @@ var RallySound = (function () {
         lead[at] = midi(ev[0]); leadLen[at] = ev[1]; at += ev[1];
       });
       P.bass.forEach(function (root, bar) {
-        var b = total + bar * 6, n = midi(root + "3");
+        /* +1: the part's bars start after its one-eighth
+           pickup. Anchoring the bass to the part start put
+           every pulse one eighth early, on the off-beat
+           (the backbeat feel Jason reported, Dec 1, 2026). */
+        var b = total + 1 + bar * 6, n = midi(root + "3");
         bass[b] = n; bassLen[b] = 2;
         bass[b + 3] = n; bassLen[b + 3] = 2;
       });
@@ -498,7 +504,11 @@ var RallySound = (function () {
        own square wave and is unchanged. */
     if (S.lead[i]) tone(S.lead[i], at, S.leadLen[i] * S.stepDur * 0.92, "triangle", 0.16);
     if (S.bass[i]) tone(S.bass[i], at, S.bassLen[i] * S.stepDur * 0.9, "triangle", 0.15);
-    if (i % 3 !== 0) hat(at, 0.04);
+    /* Hats fill the eighths the bass does not take. Bass
+       attacks sit at i % 3 === 1 (each part opens with a
+       one-eighth pickup, so the bars start one eighth in),
+       so the hats skip that residue. */
+    if (i % 3 !== 1) hat(at, 0.04);
   }
   function startMusic(kind) {
     var S = SEQS[kind];
