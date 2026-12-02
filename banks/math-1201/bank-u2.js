@@ -32,6 +32,10 @@
 // CRMARKS: u2-pk-between-two=2
 // CRMARKS: u2-pk-frac-to-decimal=2
 // CRMARKS: u2-pk-decimal-to-fraction=2
+// Route 2 build, December 2, 2026 (Sketch 3B from the extension
+// plan, ruled down to Level 2 by Jason December 2, 2026 and built
+// at Level 2).
+// CRMARKS: u2-which-two-same=3
 // BIMODAL: u2-laws-rational=b
 // BIMODAL: u2-laws-integral=b
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
@@ -1191,6 +1195,66 @@ E("u2-pk-decimal-to-fraction", 2, ["1.18"], 1, "gen", function(){
     "\\[ \\begin{aligned} "+fmt(corV,3)+" &= "+FR(m,den)+" \\\\ &= "+FR(s[0],s[1])+" \\end{aligned} \\] The answer is <b>\\("+FR(s[0],s[1])+"\\)</b>.",
     {m:m, pl:pl});
 }, ["The number of decimal places tells you the denominator: tenths, hundredths or thousandths.", "Start by writing the decimal as a fraction over 10, 100 or 1000."]);
+
+/* ---------- 1.3 + 1.6: which two are the same? (L2, Route 2 Sketch 3B) ---------- */
+// Route 2 build, December 2, 2026. Sketch 3B from the extension plan,
+// ruled down to Level 2 by Jason December 2, 2026 and built at that
+// level: three expressions in x (x > 0) in mixed radical and
+// rational-exponent dress; exactly two are equivalent for all x > 0.
+// The student states the grouping, proves the equality by rewriting
+// both to a common form, and proves the third unequal by evaluating
+// all three at a chosen value. The templates below are fixed
+// families whose exponents were verified by hand; the position of
+// the odd expression and the identity of the pair rotate by shuffle,
+// and the check value in the key always separates the pair from the
+// odd expression with exact integer values (never 0 or 1, where all
+// power forms coincide).
+// LEVELBASIS: u2-which-two-same=simplify each expression with the exponent laws, then recognize the two identical results; the separating evaluation confirms what the simplified forms already show (ruled down from Level 3, December 2, 2026)
+E("u2-which-two-same",2,["1.3","1.6"],2,"gen",function(){
+  function red(n,d){return u2red(n,d);}
+  function rad(m,idx){var e=red(m,idx);return {tex:u2radS(idx,"x^{"+m+"}"),n:e[0],d:e[1],dress:"rad",
+    work:u2radS(idx,"x^{"+m+"}")+" = x^{"+u2fracS(m,idx)+"}"};}
+  function powp(m,n){var e=red(m,n);return {tex:"(x^{"+m+"})^{"+u2fracS(1,n)+"}",n:e[0],d:e[1],dress:"pow",
+    work:"(x^{"+m+"})^{"+u2fracS(1,n)+"} = x^{"+m+"/"+n+"} = x^{"+u2fracS(m,n)+"}"};}
+  function radprod(m,idx,fn,fd){var e=red(m*fd+fn*idx,idx*fd);
+    var second=(e&&fn===fd)?"x":("x^{"+u2fracS(fn,fd)+"}");
+    var tex=u2radS(idx,"x^{"+m+"}")+" \\cdot "+second;
+    return {tex:tex,n:e[0],d:e[1],dress:"prod",
+      work:tex+" = x^{"+u2fracS(m,idx)+"} \\cdot "+second+" = x^{"+u2fracS(e[0],e[1])+"}"};}
+  function quot(fn,fd,gn,gd){var e=red(fn*gd-gn*fd,fd*gd);
+    var tex="\\frac{x^{"+u2fracS(fn,fd)+"}}{x^{"+u2fracS(gn,gd)+"}}";
+    return {tex:tex,n:e[0],d:e[1],dress:"quot",
+      work:tex+" = x^{"+u2fracS(fn,fd)+" - "+u2fracS(gn,gd)+"} = x^{"+u2fracS(e[0],e[1])+"}"};}
+  var T=[
+    {forms:[radprod(3,2,1,2),powp(8,4),rad(5,2)],x:4},
+    {forms:[powp(6,3),rad(4,2),powp(10,4)],x:4},
+    {forms:[rad(6,2),powp(9,3),rad(7,2)],x:4},
+    {forms:[rad(3,2),powp(6,4),rad(4,2)],x:4},
+    {forms:[rad(5,2),powp(10,4),radprod(3,2,1,2)],x:4},
+    {forms:[rad(4,3),radprod(3,3,1,3),rad(3,2)],x:64},
+    {forms:[rad(5,3),radprod(2,3,1,1),rad(4,3)],x:64},
+    {forms:[radprod(4,2,1,1),powp(12,4),rad(5,2)],x:4},
+    {forms:[quot(5,2,1,2),rad(4,2),powp(10,4)],x:4},
+    {forms:[rad(7,2),powp(14,4),rad(6,2)],x:4}
+  ];
+  var t=pick(T),forms=t.forms.slice();
+  for(var i=forms.length-1;i>0;i--){var j=ri(0,i),tmp=forms[i];forms[i]=forms[j];forms[j]=tmp;}
+  var letters=["A","B","C"];
+  var pairIdx=[],oddIdx=-1;
+  for(var a=0;a<3;a++)for(var b=a+1;b<3;b++)
+    if(forms[a].n===forms[b].n&&forms[a].d===forms[b].d){pairIdx=[a,b];oddIdx=3-a-b;}
+  var p1=forms[pairIdx[0]],p2=forms[pairIdx[1]],od=forms[oddIdx];
+  var L1=letters[pairIdx[0]],L2=letters[pairIdx[1]],LO=letters[oddIdx];
+  var aStr=u2fracS(p1.n,p1.d);
+  var vP=Math.round(Math.pow(t.x,p1.n/p1.d)),vO=Math.round(Math.pow(t.x,od.n/od.d));
+  var prompt="For \\(x > 0\\), consider the three expressions: A: \\("+forms[0].tex+"\\) \\(\\qquad\\) B: \\("+forms[1].tex+"\\) \\(\\qquad\\) C: \\("+forms[2].tex+"\\). Exactly two of the expressions are equivalent for all \\(x > 0\\). State which two are equivalent. Prove the two are equivalent by rewriting both in the same form. Prove the third is not equivalent to them by evaluating all three expressions at a value of \\(x\\) that you choose. (3 marks)";
+  var sol="Rewrite each expression as a power of \\(x\\). A: \\("+forms[0].work+"\\). B: \\("+forms[1].work+"\\). C: \\("+forms[2].work+"\\). So "+L1+" and "+L2+" both equal \\(x^{"+aStr+"}\\) for every \\(x > 0\\), which proves they are equivalent. To show "+LO+" is not equivalent to them, evaluate all three at \\(x = "+t.x+"\\): "+L1+" and "+L2+" give "+vP+", while "+LO+" gives "+vO+". One value can never prove two expressions equal, but a single value where they differ proves they are not equivalent. So the equivalent pair is <b>"+L1+" and "+L2+"</b>, both equal to \\(x^{"+aStr+"}\\).";
+  var answers=[L1.toLowerCase()+" and "+L2.toLowerCase(),L2.toLowerCase()+" and "+L1.toLowerCase(),
+    L1.toLowerCase()+", "+L2.toLowerCase(),L2.toLowerCase()+", "+L1.toLowerCase(),
+    (L1+L2).toLowerCase(),L1.toLowerCase()+" and "+L2.toLowerCase()+" are equivalent"];
+  return textq(prompt,answers,sol,{pair:[L1,L2],odd:LO,a:[p1.n,p1.d],b:[od.n,od.d],x:t.x,
+    forms:forms.map(function(f){return {n:f.n,d:f.d,dress:f.dress,tex:f.tex};})});
+});
 
 /* PK tranche metadata pass for Unit 2. The tranche's own entries are flagged here.  */
 var PKT_U2_FOR=["1.1","1.2","1.3","1.4","1.5","1.6","1.7","1.8","1.9","1.10","1.12","1.13","1.14","1.15","1.16","1.17","1.18","1.19","1.20","1.21","1.22"];

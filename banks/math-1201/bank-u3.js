@@ -27,6 +27,9 @@
 // CRMARKS: u3-pk-addsub-xy=3
 // CRMARKS: u3-pk-multiply-monomial=2
 // CRMARKS: u3-pk-divide-monomial=2
+// Route 2 build, December 2, 2026 (Sketch 4 from the extension
+// plan, approved by Jason December 2, 2026).
+// CRMARKS: u3-factorable-k-cr=3
 // BIMODAL: u3-mult-error=b
 // BIMODAL: u3-gcf=b
 // BIMODAL: u3-factorable-k=a
@@ -1056,6 +1059,33 @@ E("u3-pk-divide-monomial", 3, ["3.4"], 1, "gen", function(){
   }
   return mcq("Divide: \\((6x+9) \\div 3\\)",{t:u4m(0,2,3),fb:"Correct: every term is divided by the monomial."},[{t:u4m(0,2,9),fb:"The constant was left undivided."},{t:u4m(0,3,6),fb:"That subtracts the divisor from each coefficient."},{t:u4m(0,2,-3),fb:"The constant quotient has the wrong sign."}],"Dividing every term gives <b>"+u4m(0,2,3)+"</b>.",{mode:"div-const",cr:2});
 }, ["Every term of the polynomial is divided by the monomial, one term at a time.", "First divide the first term, then divide each remaining term by the same monomial."]);
+
+/* ---------- 3.9 + 3.11: which k makes it factorable? (L3, Route 2 Sketch 4) ---------- */
+// Route 2 build, December 2, 2026. Sketch 4 from the extension plan,
+// approved by Jason December 2, 2026 on the all-integers form: find
+// every integer k for x^2 + kx + c, with the completeness of the
+// list as part of the answer. The bank's u3-factorable-k is the
+// Level 2 selected-response form of the enumeration, at 3.12; this
+// entry is the written form, at 3.9/3.11, and its marking supports
+// partial credit pair by pair plus the completeness argument
+// (Jason's note on approval). Deals rotate the constant across
+// values with differing factor-pair counts: square constants such
+// as 9 and 25 give two pairs (the repeated pair included) and four
+// values of k; 36 gives five pairs and ten values.
+// LEVELBASIS: u3-factorable-k-cr=factoring a given trinomial is taught; determining every coefficient value for which factoring over the integers is possible, and proving the list complete, inverts the task
+E("u3-factorable-k-cr",3,["3.9","3.11"],3,"gen",function(){
+  var cs=[4,6,8,9,10,12,14,15,16,18,20,21,22,24,25,26,27,28,30,32,33,35,36];
+  var c=pick(cs),P=u3PairsOf(c);
+  var sums=P.map(function(f){return f[0]+f[1];});
+  var ks=[];sums.forEach(function(s){ks.push(s,-s);});
+  ks=u3SetArr(ks);
+  var pairStr=P.map(function(f){return "("+f[0]+", "+f[1]+")";}).join(", ");
+  var prompt="Find all integers \\(k\\) for which \\(x^2 + kx + "+c+"\\) can be factored over the integers. Show how you know you have found all of them. (3 marks)";
+  var sol="The trinomial factors over the integers exactly when it splits as \\((x + p)(x + q)\\) with \\(pq = "+c+"\\) and \\(p + q = k\\). The factor pairs of \\("+c+"\\) are "+pairStr+". Their sums are "+sums.join(", ")+", and taking both members of a pair negative gives the further sums "+sums.map(function(s){return -s;}).join(", ")+". Every factorization comes from one of these pairs, and every pair gives a factorization: for example, \\(x^2 + "+sums[0]+"x + "+c+" = (x + "+P[0][0]+")(x + "+P[0][1]+")\\). No other pair of integers has product "+c+", so no other value of \\(k\\) is possible. The values of \\(k\\) are <b>"+u3M(u3SetRaw(ks))+"</b>. (Marking: credit is given pair by pair, one share for the two values of \\(k\\) from each factor pair, with the final share for the completeness argument that the factor pairs of "+c+" are exhausted.)";
+  var asc=ks.join(", "),desc=ks.slice().reverse().join(", ");
+  var answers=[asc,desc,"k = "+asc,"k="+asc,ks.join(","),ks.join(" ")];
+  return textq(prompt,answers,sol,{c:c,ks:ks,pairs:P.length});
+});
 
 /* PK tranche metadata pass for Unit 3. The tranche's own entries are flagged here.  */
 var PKT_U3_FOR=["3.1","3.2","3.3","3.4","3.5","3.6","3.7","3.8","3.9","3.10","3.11","3.12","3.13","3.14"];

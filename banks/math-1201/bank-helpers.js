@@ -786,3 +786,29 @@ function u7TriLabels(P, letters, angs, sides) {
   }
   return s;
 }
+
+/* Planter for u1-planter-claim (Route 2 build, December 2, 2026):
+   a cube in oblique view with a half-cylinder trough on top, drawn
+   to a fixed schematic (the trough's radius is half the cube's edge
+   and its length is the full depth, as in every deal). The trough's
+   opening is shaded so it reads as part of the planter that also
+   gets filled; the cube edge, the trough radius and the trough
+   length are labelled from the deal's own values. */
+function u1figPlanter(edgeLab,radLab,lenLab){
+  var W=340,H=250,out="";
+  /* the trough opening: front semicircle, rim band, back semicircle */
+  out+='<path d="M 92 108 A 60 60 0 0 1 212 108 L 252 80 A 60 60 0 0 0 132 80 Z" fill="'+FIG_SHADE+'" stroke="none"/>';
+  /* cube body: front face, right face, two hidden back edges */
+  out+=u1figLine(92,108,212,108,2)+u1figLine(212,108,212,228,2)+u1figLine(212,228,92,228,2)+u1figLine(92,228,92,108,2);
+  out+=u1figLine(212,108,252,80,2)+u1figLine(252,80,252,200,2)+u1figLine(252,200,212,228,2);
+  out+=u1figLine(132,200,252,200,1.3,true)+u1figLine(132,80,132,200,1.3,true);
+  /* trough outline: front and back semicircles */
+  out+='<path d="M 92 108 A 60 60 0 0 1 212 108" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  out+='<path d="M 132 80 A 60 60 0 0 1 252 80" fill="none" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
+  /* radius: dashed line from the centre of the front diameter to the arc */
+  out+=u1figLine(152,108,152,48,1.3,true);
+  out+=_txt(158,84,radLab,12.5,false);
+  out+=_txt(262,100,lenLab,12.5,false);
+  out+=_txt(84,172,edgeLab,12.5,false,"end");
+  return u1figSvg(W,H,out,"Planter diagram: a cube with a half-cylinder trough on top");
+}

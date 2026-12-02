@@ -51,6 +51,10 @@
 // inline SVG diagrams drawn from each generator's own values, with
 // the helpers in bank-helpers.js. Conversion, referent, estimation,
 // justification and strategy entries stay figureless.
+// Route 2 build, December 2, 2026 (Sketches 1 and 2 from the
+// extension plan, both approved by Jason December 2, 2026).
+// CRMARKS: u1-planter-claim=4
+// CRMARKS: u1-cone-shortcut=4
 /* Unit 1: Measurement (indicators 5.1 to 5.15, 6.1 to 6.4).
    All scenarios and values are original. Helper prefix: u1. */
 
@@ -1084,6 +1088,70 @@ E("u1-pk-estimate-reasonable", 1, ["5.12"], 1, "gen", function(){
     c.why+" The reasonable estimate is <b>"+fmt(c.ans)+" "+c.unit+"</b>; the other choices are ten or a hundred times too large or too small.",
     {mode:"estimate-reasonable"});
 }, ["Compare the choices with a familiar object of about that size.", "Rule out any choice that is ten or a hundred times too big or too small."]);;
+
+/* ---------- 5.9 + 5.3: judge the bag claim for a composite planter (L3, Route 2 Sketch 1) ---------- */
+// Route 2 build, December 2, 2026. Sketch 1 from the extension plan,
+// approved by Jason December 2, 2026 with the diagram condition: the
+// figure (u1figPlanter in bank-helpers.js) shows the trough as part
+// of the planter, with the edge, radius and length labelled. Deals
+// keep the bag quotient strictly between integers (fractional part
+// between 0.2 and 0.8, so no near-integer ambiguity); the claim is
+// one bag low in flawed deals and exact in a control share.
+// LEVELBASIS: u1-planter-claim=computing a composite volume is taught; judging a purchase claim against both the capacity total and the whole-bag rounding the situation forces is not
+E("u1-planter-claim",1,["5.9","5.3"],3,"gen",function(){
+  var combos=[];
+  [30,40,50,60].forEach(function(a){
+    var V=a*a*a+0.5*Math.PI*(a/2)*(a/2)*a;
+    [10000,15000,20000,25000,30000,40000,50000].forEach(function(B){
+      var q=V/B,f=q-Math.floor(q);
+      if(Math.floor(q)>=1&&f>=0.2&&f<=0.8)combos.push({a:a,B:B,V:V,q:q});
+    });
+  });
+  var c=pick(combos),a=c.a,r=a/2,B=c.B;
+  var need=Math.ceil(c.q),flawed=ri(1,3)!==1,claim=flawed?need-1:need;
+  var cubeV=a*a*a,tc=Math.round(0.5*Math.PI*r*r*a),Vt=Math.round(c.V);
+  var prompt="A planter is made from a cube with edge length "+a+" cm, with a half-cylinder trough on top. The trough has radius "+r+" cm and length "+a+" cm, and it is part of the planter, so it also gets filled. Soil is sold in bags of "+fmt(B)+" cubic centimetres. A gardener claims that "+claim+" bags of soil are enough to fill the planter. Is the claim correct? If it is not, state how many bags are needed. (4 marks)";
+  var sol="Find the volume of the planter in two parts. The cube: \\[ \\begin{aligned} V_{\\text{cube}} &= "+a+"^3 \\\\ &= "+fmt(cubeV)+" \\end{aligned} \\] The trough is half a cylinder with radius "+r+" cm and length "+a+" cm: \\[ \\begin{aligned} V_{\\text{trough}} &= \\frac{1}{2}\\pi r^2 L = \\frac{1}{2}\\pi("+r+")^2("+a+") \\\\ &\\approx "+fmt(tc)+" \\end{aligned} \\] So the planter holds about \\("+fmt(cubeV)+" + "+fmt(tc)+" = "+fmt(Vt)+"\\) cubic centimetres. The number of bags is \\[ \\frac{"+fmt(Vt)+"}{"+fmt(B)+"} \\approx "+fmt(c.q,2)+" \\] ";
+  sol+=flawed
+    ? claim+" bags hold only \\("+fmt(claim*B)+"\\) cubic centimetres, which is less than the planter holds, and a part bag cannot be bought, so the count must round up. So the claim is wrong: <b>"+need+" bags are needed</b>."
+    : "so "+need+" bags are needed, and "+claim+" bags hold \\("+fmt(claim*B)+"\\) cubic centimetres, which covers the planter. So the claim is correct: <b>"+need+" bags are needed</b>.";
+  var answers=flawed
+    ? [""+need,need+" bags","no, "+need,"no, "+need+" bags","the claim is wrong, "+need+" bags","wrong, "+need+" bags"]
+    : [""+need,need+" bags","yes","yes, "+need+" bags","the claim is correct","correct, "+need+" bags"];
+  var q=textq(prompt,answers,sol,{a:a,bag:B,need:need,claim:claim,flawed:flawed});
+  q.figure=u1figPlanter(a+" cm",r+" cm",a+" cm");
+  return q;
+});
+
+/* ---------- 5.5: two boys, one step (L3, Route 2 Sketch 2) ---------- */
+// Route 2 build, December 2, 2026. Sketch 2 from the extension plan,
+// revised at Jason's direction and approved by him December 2, 2026.
+// One boy's pair compensates (different radii and different heights
+// with equal r^2 h products), so his shortcut answer is numerically
+// right although the one-third relationship does not apply to his
+// pair; the other boy's pair does not compensate and his answer is
+// wrong. Deals rotate the names and which boy compensates, and the
+// failing cone lands above or below the shortcut answer (in one
+// family it equals the boy's whole cylinder, as in the sample).
+// LEVELBASIS: u1-cone-shortcut=the one-third relationship for a cone and a cylinder with the same base and height is taught; judging a carried use of it, including a case where it lands on the right number for the wrong reason, is not
+E("u1-cone-shortcut",1,["5.5"],3,"gen",function(){
+  var comp=[[3,8,6,2],[6,2,3,8],[2,9,6,1],[6,1,2,9],[2,18,6,2],[6,2,2,18],[4,9,6,4],[6,4,4,9],[4,3,2,12],[2,12,4,3],[2,36,6,4],[6,4,2,36]];
+  var fail=[[2,9,6,3],[3,4,6,2],[2,6,4,3],[3,8,6,3],[6,3,3,4],[4,3,2,6],[6,2,3,2],[3,6,2,9],[4,6,6,6],[5,3,3,5]];
+  var cc=pick(comp),fc=null,tries=0;
+  do{ fc=pick(fail); tries++; }while(tries<60&&((fc[0]===cc[0]&&fc[1]===cc[1])||(fc[2]===cc[2]&&fc[3]===cc[3])));
+  var namePairs=[["Gehr","Juri"],["Liam","Noah"],["Owen","Eli"],["Amos","Silas"],["Felix","Hugo"],["Mateo","Lucas"],["Ravi","Arjun"],["Tomas","Petr"]];
+  var names=pick(namePairs),flip=ri(0,1)===1;
+  function boy(name,cfg){var r=cfg[0],h=cfg[1],R=cfg[2],H=cfg[3];
+    return {name:name,r:r,h:h,R:R,H:H,cylProd:r*r*h,coneProd:R*R*H,short:(r*r*h)/3,coneVol:(R*R*H)/3};}
+  var boyA=boy(names[0],flip?fc:cc),boyB=boy(names[1],flip?cc:fc);
+  var compBoy=flip?boyB:boyA,failBoy=flip?boyA:boyB;
+  function pairText(b){return b.name+"'s pair: the cylinder has radius "+b.r+" units and height "+b.h+" units, and the cone has radius "+b.R+" units and height "+b.H+" units. "+b.name+"'s answer for his cone is "+b.short+"\\pi cubic units.";}
+  var prompt=names[0]+" and "+names[1]+" are each given a cylinder and a cone. Each boy correctly works out the volume of his cylinder, then writes: \"A cone is 1/3 the volume of a cylinder, so the volume of my cone is 1/3 of the volume of my cylinder.\" "+pairText(boyA)+" "+pairText(boyB)+" One boy's answer for his cone is correct and the other's is not, even though both boys used the same step. Explain why the step gave the correct volume for one boy and failed for the other. Give the correct volume of the other boy's cone as part of your answer. (4 marks)";
+  var sol="Work out each cone from its own dimensions. "+compBoy.name+"'s cone: \\[ V = \\frac{1}{3}\\pi R^2 H = \\frac{1}{3}\\pi("+compBoy.R+")^2("+compBoy.H+") = "+compBoy.coneVol+"\\pi \\] which matches his answer. "+failBoy.name+"'s cone: \\[ V = \\frac{1}{3}\\pi R^2 H = \\frac{1}{3}\\pi("+failBoy.R+")^2("+failBoy.H+") = "+failBoy.coneVol+"\\pi \\] which is not his answer of "+failBoy.short+"\\pi. The one-third relationship holds only for a cone and a cylinder with the same base and the same height. Neither pair has the same base and height: "+compBoy.name+"'s radii are "+compBoy.r+" and "+compBoy.R+" and his heights are "+compBoy.h+" and "+compBoy.H+", and "+failBoy.name+"'s radii are "+failBoy.r+" and "+failBoy.R+" with heights "+failBoy.h+" and "+failBoy.H+", so the step is not justified for either pair. It still gave "+compBoy.name+" the right number because his cone's \\(R^2 H = "+compBoy.R+"^2 \\times "+compBoy.H+" = "+compBoy.coneProd+"\\) equals his cylinder's \\(r^2 h = "+compBoy.r+"^2 \\times "+compBoy.h+" = "+compBoy.cylProd+"\\): the cone is wider but shorter in exactly the proportion that makes up the difference. For "+failBoy.name+" there is no such make-up: his cone's \\(R^2 H = "+failBoy.coneProd+"\\) against his cylinder's \\(r^2 h = "+failBoy.cylProd+"\\). So "+compBoy.name+"'s answer is right by a coincidence of the dimensions, and the correct volume of "+failBoy.name+"'s cone is <b>"+failBoy.coneVol+"\\pi cubic units</b>.";
+  var answers=[failBoy.coneVol+"π",failBoy.coneVol+" pi",failBoy.coneVol+"π cubic units",failBoy.coneVol+" pi cubic units"];
+  return textq(prompt,answers,sol,{compName:compBoy.name,failName:failBoy.name,
+    comp:{r:compBoy.r,h:compBoy.h,R:compBoy.R,H:compBoy.H},fail:{r:failBoy.r,h:failBoy.h,R:failBoy.R,H:failBoy.H}});
+});
 
 /* PK tranche metadata pass for Unit 1. The tranche's own entries are flagged here.  */
 var PKT_U1_FOR=["5.1","5.2","5.3","5.4","5.5","5.6","5.7","5.8","5.9","5.10","5.11","5.12","5.13","5.14","5.15","6.1","6.2","6.3","6.4"];

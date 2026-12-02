@@ -27,6 +27,19 @@
    still meet the blueprint exactly with the choices on, and
    every single-unit test (test scope, where the blueprint
    governs regardless of the toggle) still composes exactly.
+   Route 2 amendment (Dec 2, 2026): the custom pair's choices-on
+   position changed with the mid-course build. The written-only
+   Section B pool for Units 2 and 3 topped out at 18 of 23 marks
+   under the November 20, 2026 arithmetic; the build added two
+   written entries to that pool (u2-which-two-same, 3 marks, and
+   u3-factorable-k-cr, 3 marks), taking it to 24 marks with exact
+   23-mark subsets, so the pair now composes full 50-mark papers
+   with the choices on as well (measured 200/200, CR exactly 23
+   in every paper). The choices-on assertion below therefore
+   asserts full papers in both toggle positions; the honest-short
+   assertion is retired because the shortfall it guarded against
+   no longer exists, not relaxed. The Section B Level 3 share in
+   both positions stays a printed measurement.
    Re-scoped Nov 30, 2026 (Jason's programme-wide direction of
    Nov 29, 2026; Composer-Level-Flex-and-Specs-Table-Spec
    Section 6): the level totals and the Section B Level 3
@@ -72,10 +85,10 @@ ok(typeof composeExam === "function", "built shell carries composeExam");
 
 /* Pool shapes the config implies (standalone pools: mid covers
    Units 1 to 3 whole, final Units 4 to 7 whole, no caps). */
-ok(poolFor([1, 2, 3, 4, 5, 6, 7], [], false).length === 237,
-   "All-units pool is the whole bank (237), saw " + poolFor([1, 2, 3, 4, 5, 6, 7], [], false).length);
-ok(poolFor([1, 2, 3], [], false).length === 108,
-   "Mid pool is 108, saw " + poolFor([1, 2, 3], [], false).length);
+ok(poolFor([1, 2, 3, 4, 5, 6, 7], [], false).length === 241,
+   "All-units pool is the whole bank (241), saw " + poolFor([1, 2, 3, 4, 5, 6, 7], [], false).length);
+ok(poolFor([1, 2, 3], [], false).length === 112,
+   "Mid pool is 112, saw " + poolFor([1, 2, 3], [], false).length);
 ok(poolFor([4, 5, 6, 7], [], false).length === 129,
    "Final pool is 129, saw " + poolFor([4, 5, 6, 7], [], false).length);
 
@@ -132,21 +145,21 @@ runPooled("mid [1,2,3]", [1, 2, 3], 200);
 runPooled("final [4,5,6,7]", [4, 5, 6, 7], 200);
 runPooled("all [1..7]", [1, 2, 3, 4, 5, 6, 7], 200);
 
-/* Custom pair [2,3] under the bimodal ruling (see the header):
-   choices on, the paper must come back honestly short with its
-   full Section A and a Section B below the 23-mark target;
-   choices off, it must fill to the full 50 marks with the
-   Section B Level 3 marks inside the 7 to 9 window. */
+/* Custom pair [2,3] under the bimodal ruling, as amended
+   Dec 2, 2026 (see the header): in both toggle positions the
+   paper must fill to the full 50 marks; the Section B Level 3
+   share is a printed measurement in both. */
 function runCustom23(trials) {
   BIMODAL_OFF = false;
-  let honest = 0;
+  let fullOn = 0, inWinOn = 0;
   for (let t = 0; t < trials; t++) {
     const res = composeExam([2, 3], []);
     if (!res) continue;
     const s = stats(res);
-    if (s.short && s.sr === 27 && s.cr < 23 && s.total === s.sr + s.cr) honest++;
+    if (!s.short && s.total === 50 && s.sr === 27 && s.cr === 23) { fullOn++; if (s.crL3 >= 7 && s.crL3 <= 9) inWinOn++; }
   }
-  ok(honest >= 190, "custom [2,3] choices on: honestly short papers with a full Section A in at least 190/200 trials, saw " + honest);
+  console.log("custom [2,3] choices on: Section B Level 3 in the 7 to 9 window in " + inWinOn + " of " + fullOn + " full papers (measurement)");
+  ok(fullOn >= 190, "custom [2,3] choices on: full 50-mark papers in at least 190/200 trials, saw " + fullOn);
   BIMODAL_OFF = true;
   let full = 0, inWin = 0;
   for (let t = 0; t < trials; t++) {

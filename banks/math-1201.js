@@ -793,6 +793,32 @@ function u7TriLabels(P, letters, angs, sides) {
   return s;
 }
 
+/* Planter for u1-planter-claim (Route 2 build, December 2, 2026):
+   a cube in oblique view with a half-cylinder trough on top, drawn
+   to a fixed schematic (the trough's radius is half the cube's edge
+   and its length is the full depth, as in every deal). The trough's
+   opening is shaded so it reads as part of the planter that also
+   gets filled; the cube edge, the trough radius and the trough
+   length are labelled from the deal's own values. */
+function u1figPlanter(edgeLab,radLab,lenLab){
+  var W=340,H=250,out="";
+  /* the trough opening: front semicircle, rim band, back semicircle */
+  out+='<path d="M 92 108 A 60 60 0 0 1 212 108 L 252 80 A 60 60 0 0 0 132 80 Z" fill="'+FIG_SHADE+'" stroke="none"/>';
+  /* cube body: front face, right face, two hidden back edges */
+  out+=u1figLine(92,108,212,108,2)+u1figLine(212,108,212,228,2)+u1figLine(212,228,92,228,2)+u1figLine(92,228,92,108,2);
+  out+=u1figLine(212,108,252,80,2)+u1figLine(252,80,252,200,2)+u1figLine(252,200,212,228,2);
+  out+=u1figLine(132,200,252,200,1.3,true)+u1figLine(132,80,132,200,1.3,true);
+  /* trough outline: front and back semicircles */
+  out+='<path d="M 92 108 A 60 60 0 0 1 212 108" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  out+='<path d="M 132 80 A 60 60 0 0 1 252 80" fill="none" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
+  /* radius: dashed line from the centre of the front diameter to the arc */
+  out+=u1figLine(152,108,152,48,1.3,true);
+  out+=_txt(158,84,radLab,12.5,false);
+  out+=_txt(262,100,lenLab,12.5,false);
+  out+=_txt(84,172,edgeLab,12.5,false,"end");
+  return u1figSvg(W,H,out,"Planter diagram: a cube with a half-cylinder trough on top");
+}
+
 /* ----- bank-u1.js ----- */
 // Math 1201 Unit 1 Measurement question bank
 // Cut verbatim from the standalone bank source
@@ -847,6 +873,10 @@ function u7TriLabels(P, letters, angs, sides) {
 // inline SVG diagrams drawn from each generator's own values, with
 // the helpers in bank-helpers.js. Conversion, referent, estimation,
 // justification and strategy entries stay figureless.
+// Route 2 build, December 2, 2026 (Sketches 1 and 2 from the
+// extension plan, both approved by Jason December 2, 2026).
+// CRMARKS: u1-planter-claim=4
+// CRMARKS: u1-cone-shortcut=4
 /* Unit 1: Measurement (indicators 5.1 to 5.15, 6.1 to 6.4).
    All scenarios and values are original. Helper prefix: u1. */
 
@@ -1881,6 +1911,70 @@ E("u1-pk-estimate-reasonable", 1, ["5.12"], 1, "gen", function(){
     {mode:"estimate-reasonable"});
 }, ["Compare the choices with a familiar object of about that size.", "Rule out any choice that is ten or a hundred times too big or too small."]);;
 
+/* ---------- 5.9 + 5.3: judge the bag claim for a composite planter (L3, Route 2 Sketch 1) ---------- */
+// Route 2 build, December 2, 2026. Sketch 1 from the extension plan,
+// approved by Jason December 2, 2026 with the diagram condition: the
+// figure (u1figPlanter in bank-helpers.js) shows the trough as part
+// of the planter, with the edge, radius and length labelled. Deals
+// keep the bag quotient strictly between integers (fractional part
+// between 0.2 and 0.8, so no near-integer ambiguity); the claim is
+// one bag low in flawed deals and exact in a control share.
+// LEVELBASIS: u1-planter-claim=computing a composite volume is taught; judging a purchase claim against both the capacity total and the whole-bag rounding the situation forces is not
+E("u1-planter-claim",1,["5.9","5.3"],3,"gen",function(){
+  var combos=[];
+  [30,40,50,60].forEach(function(a){
+    var V=a*a*a+0.5*Math.PI*(a/2)*(a/2)*a;
+    [10000,15000,20000,25000,30000,40000,50000].forEach(function(B){
+      var q=V/B,f=q-Math.floor(q);
+      if(Math.floor(q)>=1&&f>=0.2&&f<=0.8)combos.push({a:a,B:B,V:V,q:q});
+    });
+  });
+  var c=pick(combos),a=c.a,r=a/2,B=c.B;
+  var need=Math.ceil(c.q),flawed=ri(1,3)!==1,claim=flawed?need-1:need;
+  var cubeV=a*a*a,tc=Math.round(0.5*Math.PI*r*r*a),Vt=Math.round(c.V);
+  var prompt="A planter is made from a cube with edge length "+a+" cm, with a half-cylinder trough on top. The trough has radius "+r+" cm and length "+a+" cm, and it is part of the planter, so it also gets filled. Soil is sold in bags of "+fmt(B)+" cubic centimetres. A gardener claims that "+claim+" bags of soil are enough to fill the planter. Is the claim correct? If it is not, state how many bags are needed. (4 marks)";
+  var sol="Find the volume of the planter in two parts. The cube: \\[ \\begin{aligned} V_{\\text{cube}} &= "+a+"^3 \\\\ &= "+fmt(cubeV)+" \\end{aligned} \\] The trough is half a cylinder with radius "+r+" cm and length "+a+" cm: \\[ \\begin{aligned} V_{\\text{trough}} &= \\frac{1}{2}\\pi r^2 L = \\frac{1}{2}\\pi("+r+")^2("+a+") \\\\ &\\approx "+fmt(tc)+" \\end{aligned} \\] So the planter holds about \\("+fmt(cubeV)+" + "+fmt(tc)+" = "+fmt(Vt)+"\\) cubic centimetres. The number of bags is \\[ \\frac{"+fmt(Vt)+"}{"+fmt(B)+"} \\approx "+fmt(c.q,2)+" \\] ";
+  sol+=flawed
+    ? claim+" bags hold only \\("+fmt(claim*B)+"\\) cubic centimetres, which is less than the planter holds, and a part bag cannot be bought, so the count must round up. So the claim is wrong: <b>"+need+" bags are needed</b>."
+    : "so "+need+" bags are needed, and "+claim+" bags hold \\("+fmt(claim*B)+"\\) cubic centimetres, which covers the planter. So the claim is correct: <b>"+need+" bags are needed</b>.";
+  var answers=flawed
+    ? [""+need,need+" bags","no, "+need,"no, "+need+" bags","the claim is wrong, "+need+" bags","wrong, "+need+" bags"]
+    : [""+need,need+" bags","yes","yes, "+need+" bags","the claim is correct","correct, "+need+" bags"];
+  var q=textq(prompt,answers,sol,{a:a,bag:B,need:need,claim:claim,flawed:flawed});
+  q.figure=u1figPlanter(a+" cm",r+" cm",a+" cm");
+  return q;
+});
+
+/* ---------- 5.5: two boys, one step (L3, Route 2 Sketch 2) ---------- */
+// Route 2 build, December 2, 2026. Sketch 2 from the extension plan,
+// revised at Jason's direction and approved by him December 2, 2026.
+// One boy's pair compensates (different radii and different heights
+// with equal r^2 h products), so his shortcut answer is numerically
+// right although the one-third relationship does not apply to his
+// pair; the other boy's pair does not compensate and his answer is
+// wrong. Deals rotate the names and which boy compensates, and the
+// failing cone lands above or below the shortcut answer (in one
+// family it equals the boy's whole cylinder, as in the sample).
+// LEVELBASIS: u1-cone-shortcut=the one-third relationship for a cone and a cylinder with the same base and height is taught; judging a carried use of it, including a case where it lands on the right number for the wrong reason, is not
+E("u1-cone-shortcut",1,["5.5"],3,"gen",function(){
+  var comp=[[3,8,6,2],[6,2,3,8],[2,9,6,1],[6,1,2,9],[2,18,6,2],[6,2,2,18],[4,9,6,4],[6,4,4,9],[4,3,2,12],[2,12,4,3],[2,36,6,4],[6,4,2,36]];
+  var fail=[[2,9,6,3],[3,4,6,2],[2,6,4,3],[3,8,6,3],[6,3,3,4],[4,3,2,6],[6,2,3,2],[3,6,2,9],[4,6,6,6],[5,3,3,5]];
+  var cc=pick(comp),fc=null,tries=0;
+  do{ fc=pick(fail); tries++; }while(tries<60&&((fc[0]===cc[0]&&fc[1]===cc[1])||(fc[2]===cc[2]&&fc[3]===cc[3])));
+  var namePairs=[["Gehr","Juri"],["Liam","Noah"],["Owen","Eli"],["Amos","Silas"],["Felix","Hugo"],["Mateo","Lucas"],["Ravi","Arjun"],["Tomas","Petr"]];
+  var names=pick(namePairs),flip=ri(0,1)===1;
+  function boy(name,cfg){var r=cfg[0],h=cfg[1],R=cfg[2],H=cfg[3];
+    return {name:name,r:r,h:h,R:R,H:H,cylProd:r*r*h,coneProd:R*R*H,short:(r*r*h)/3,coneVol:(R*R*H)/3};}
+  var boyA=boy(names[0],flip?fc:cc),boyB=boy(names[1],flip?cc:fc);
+  var compBoy=flip?boyB:boyA,failBoy=flip?boyA:boyB;
+  function pairText(b){return b.name+"'s pair: the cylinder has radius "+b.r+" units and height "+b.h+" units, and the cone has radius "+b.R+" units and height "+b.H+" units. "+b.name+"'s answer for his cone is "+b.short+"\\pi cubic units.";}
+  var prompt=names[0]+" and "+names[1]+" are each given a cylinder and a cone. Each boy correctly works out the volume of his cylinder, then writes: \"A cone is 1/3 the volume of a cylinder, so the volume of my cone is 1/3 of the volume of my cylinder.\" "+pairText(boyA)+" "+pairText(boyB)+" One boy's answer for his cone is correct and the other's is not, even though both boys used the same step. Explain why the step gave the correct volume for one boy and failed for the other. Give the correct volume of the other boy's cone as part of your answer. (4 marks)";
+  var sol="Work out each cone from its own dimensions. "+compBoy.name+"'s cone: \\[ V = \\frac{1}{3}\\pi R^2 H = \\frac{1}{3}\\pi("+compBoy.R+")^2("+compBoy.H+") = "+compBoy.coneVol+"\\pi \\] which matches his answer. "+failBoy.name+"'s cone: \\[ V = \\frac{1}{3}\\pi R^2 H = \\frac{1}{3}\\pi("+failBoy.R+")^2("+failBoy.H+") = "+failBoy.coneVol+"\\pi \\] which is not his answer of "+failBoy.short+"\\pi. The one-third relationship holds only for a cone and a cylinder with the same base and the same height. Neither pair has the same base and height: "+compBoy.name+"'s radii are "+compBoy.r+" and "+compBoy.R+" and his heights are "+compBoy.h+" and "+compBoy.H+", and "+failBoy.name+"'s radii are "+failBoy.r+" and "+failBoy.R+" with heights "+failBoy.h+" and "+failBoy.H+", so the step is not justified for either pair. It still gave "+compBoy.name+" the right number because his cone's \\(R^2 H = "+compBoy.R+"^2 \\times "+compBoy.H+" = "+compBoy.coneProd+"\\) equals his cylinder's \\(r^2 h = "+compBoy.r+"^2 \\times "+compBoy.h+" = "+compBoy.cylProd+"\\): the cone is wider but shorter in exactly the proportion that makes up the difference. For "+failBoy.name+" there is no such make-up: his cone's \\(R^2 H = "+failBoy.coneProd+"\\) against his cylinder's \\(r^2 h = "+failBoy.cylProd+"\\). So "+compBoy.name+"'s answer is right by a coincidence of the dimensions, and the correct volume of "+failBoy.name+"'s cone is <b>"+failBoy.coneVol+"\\pi cubic units</b>.";
+  var answers=[failBoy.coneVol+"π",failBoy.coneVol+" pi",failBoy.coneVol+"π cubic units",failBoy.coneVol+" pi cubic units"];
+  return textq(prompt,answers,sol,{compName:compBoy.name,failName:failBoy.name,
+    comp:{r:compBoy.r,h:compBoy.h,R:compBoy.R,H:compBoy.H},fail:{r:failBoy.r,h:failBoy.h,R:failBoy.R,H:failBoy.H}});
+});
+
 /* PK tranche metadata pass for Unit 1. The tranche's own entries are flagged here.  */
 var PKT_U1_FOR=["5.1","5.2","5.3","5.4","5.5","5.6","5.7","5.8","5.9","5.10","5.11","5.12","5.13","5.14","5.15","6.1","6.2","6.3","6.4"];
 var PKT_U1={
@@ -1941,6 +2035,10 @@ BANK.forEach(function(e){var t=PKT_U1[e.id];if(t){e.pkFlag=true;e.pkSrc=t.src;e.
 // CRMARKS: u2-pk-between-two=2
 // CRMARKS: u2-pk-frac-to-decimal=2
 // CRMARKS: u2-pk-decimal-to-fraction=2
+// Route 2 build, December 2, 2026 (Sketch 3B from the extension
+// plan, ruled down to Level 2 by Jason December 2, 2026 and built
+// at Level 2).
+// CRMARKS: u2-which-two-same=3
 // BIMODAL: u2-laws-rational=b
 // BIMODAL: u2-laws-integral=b
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
@@ -3101,6 +3199,66 @@ E("u2-pk-decimal-to-fraction", 2, ["1.18"], 1, "gen", function(){
     {m:m, pl:pl});
 }, ["The number of decimal places tells you the denominator: tenths, hundredths or thousandths.", "Start by writing the decimal as a fraction over 10, 100 or 1000."]);
 
+/* ---------- 1.3 + 1.6: which two are the same? (L2, Route 2 Sketch 3B) ---------- */
+// Route 2 build, December 2, 2026. Sketch 3B from the extension plan,
+// ruled down to Level 2 by Jason December 2, 2026 and built at that
+// level: three expressions in x (x > 0) in mixed radical and
+// rational-exponent dress; exactly two are equivalent for all x > 0.
+// The student states the grouping, proves the equality by rewriting
+// both to a common form, and proves the third unequal by evaluating
+// all three at a chosen value. The templates below are fixed
+// families whose exponents were verified by hand; the position of
+// the odd expression and the identity of the pair rotate by shuffle,
+// and the check value in the key always separates the pair from the
+// odd expression with exact integer values (never 0 or 1, where all
+// power forms coincide).
+// LEVELBASIS: u2-which-two-same=simplify each expression with the exponent laws, then recognize the two identical results; the separating evaluation confirms what the simplified forms already show (ruled down from Level 3, December 2, 2026)
+E("u2-which-two-same",2,["1.3","1.6"],2,"gen",function(){
+  function red(n,d){return u2red(n,d);}
+  function rad(m,idx){var e=red(m,idx);return {tex:u2radS(idx,"x^{"+m+"}"),n:e[0],d:e[1],dress:"rad",
+    work:u2radS(idx,"x^{"+m+"}")+" = x^{"+u2fracS(m,idx)+"}"};}
+  function powp(m,n){var e=red(m,n);return {tex:"(x^{"+m+"})^{"+u2fracS(1,n)+"}",n:e[0],d:e[1],dress:"pow",
+    work:"(x^{"+m+"})^{"+u2fracS(1,n)+"} = x^{"+m+"/"+n+"} = x^{"+u2fracS(m,n)+"}"};}
+  function radprod(m,idx,fn,fd){var e=red(m*fd+fn*idx,idx*fd);
+    var second=(e&&fn===fd)?"x":("x^{"+u2fracS(fn,fd)+"}");
+    var tex=u2radS(idx,"x^{"+m+"}")+" \\cdot "+second;
+    return {tex:tex,n:e[0],d:e[1],dress:"prod",
+      work:tex+" = x^{"+u2fracS(m,idx)+"} \\cdot "+second+" = x^{"+u2fracS(e[0],e[1])+"}"};}
+  function quot(fn,fd,gn,gd){var e=red(fn*gd-gn*fd,fd*gd);
+    var tex="\\frac{x^{"+u2fracS(fn,fd)+"}}{x^{"+u2fracS(gn,gd)+"}}";
+    return {tex:tex,n:e[0],d:e[1],dress:"quot",
+      work:tex+" = x^{"+u2fracS(fn,fd)+" - "+u2fracS(gn,gd)+"} = x^{"+u2fracS(e[0],e[1])+"}"};}
+  var T=[
+    {forms:[radprod(3,2,1,2),powp(8,4),rad(5,2)],x:4},
+    {forms:[powp(6,3),rad(4,2),powp(10,4)],x:4},
+    {forms:[rad(6,2),powp(9,3),rad(7,2)],x:4},
+    {forms:[rad(3,2),powp(6,4),rad(4,2)],x:4},
+    {forms:[rad(5,2),powp(10,4),radprod(3,2,1,2)],x:4},
+    {forms:[rad(4,3),radprod(3,3,1,3),rad(3,2)],x:64},
+    {forms:[rad(5,3),radprod(2,3,1,1),rad(4,3)],x:64},
+    {forms:[radprod(4,2,1,1),powp(12,4),rad(5,2)],x:4},
+    {forms:[quot(5,2,1,2),rad(4,2),powp(10,4)],x:4},
+    {forms:[rad(7,2),powp(14,4),rad(6,2)],x:4}
+  ];
+  var t=pick(T),forms=t.forms.slice();
+  for(var i=forms.length-1;i>0;i--){var j=ri(0,i),tmp=forms[i];forms[i]=forms[j];forms[j]=tmp;}
+  var letters=["A","B","C"];
+  var pairIdx=[],oddIdx=-1;
+  for(var a=0;a<3;a++)for(var b=a+1;b<3;b++)
+    if(forms[a].n===forms[b].n&&forms[a].d===forms[b].d){pairIdx=[a,b];oddIdx=3-a-b;}
+  var p1=forms[pairIdx[0]],p2=forms[pairIdx[1]],od=forms[oddIdx];
+  var L1=letters[pairIdx[0]],L2=letters[pairIdx[1]],LO=letters[oddIdx];
+  var aStr=u2fracS(p1.n,p1.d);
+  var vP=Math.round(Math.pow(t.x,p1.n/p1.d)),vO=Math.round(Math.pow(t.x,od.n/od.d));
+  var prompt="For \\(x > 0\\), consider the three expressions: A: \\("+forms[0].tex+"\\) \\(\\qquad\\) B: \\("+forms[1].tex+"\\) \\(\\qquad\\) C: \\("+forms[2].tex+"\\). Exactly two of the expressions are equivalent for all \\(x > 0\\). State which two are equivalent. Prove the two are equivalent by rewriting both in the same form. Prove the third is not equivalent to them by evaluating all three expressions at a value of \\(x\\) that you choose. (3 marks)";
+  var sol="Rewrite each expression as a power of \\(x\\). A: \\("+forms[0].work+"\\). B: \\("+forms[1].work+"\\). C: \\("+forms[2].work+"\\). So "+L1+" and "+L2+" both equal \\(x^{"+aStr+"}\\) for every \\(x > 0\\), which proves they are equivalent. To show "+LO+" is not equivalent to them, evaluate all three at \\(x = "+t.x+"\\): "+L1+" and "+L2+" give "+vP+", while "+LO+" gives "+vO+". One value can never prove two expressions equal, but a single value where they differ proves they are not equivalent. So the equivalent pair is <b>"+L1+" and "+L2+"</b>, both equal to \\(x^{"+aStr+"}\\).";
+  var answers=[L1.toLowerCase()+" and "+L2.toLowerCase(),L2.toLowerCase()+" and "+L1.toLowerCase(),
+    L1.toLowerCase()+", "+L2.toLowerCase(),L2.toLowerCase()+", "+L1.toLowerCase(),
+    (L1+L2).toLowerCase(),L1.toLowerCase()+" and "+L2.toLowerCase()+" are equivalent"];
+  return textq(prompt,answers,sol,{pair:[L1,L2],odd:LO,a:[p1.n,p1.d],b:[od.n,od.d],x:t.x,
+    forms:forms.map(function(f){return {n:f.n,d:f.d,dress:f.dress,tex:f.tex};})});
+});
+
 /* PK tranche metadata pass for Unit 2. The tranche's own entries are flagged here.  */
 var PKT_U2_FOR=["1.1","1.2","1.3","1.4","1.5","1.6","1.7","1.8","1.9","1.10","1.12","1.13","1.14","1.15","1.16","1.17","1.18","1.19","1.20","1.21","1.22"];
 var PKT_U2={
@@ -3154,6 +3312,9 @@ BANK.forEach(function(e){var t=PKT_U2[e.id];if(t){e.pkFlag=true;e.pkSrc=t.src;e.
 // CRMARKS: u3-pk-addsub-xy=3
 // CRMARKS: u3-pk-multiply-monomial=2
 // CRMARKS: u3-pk-divide-monomial=2
+// Route 2 build, December 2, 2026 (Sketch 4 from the extension
+// plan, approved by Jason December 2, 2026).
+// CRMARKS: u3-factorable-k-cr=3
 // BIMODAL: u3-mult-error=b
 // BIMODAL: u3-gcf=b
 // BIMODAL: u3-factorable-k=a
@@ -4183,6 +4344,33 @@ E("u3-pk-divide-monomial", 3, ["3.4"], 1, "gen", function(){
   }
   return mcq("Divide: \\((6x+9) \\div 3\\)",{t:u4m(0,2,3),fb:"Correct: every term is divided by the monomial."},[{t:u4m(0,2,9),fb:"The constant was left undivided."},{t:u4m(0,3,6),fb:"That subtracts the divisor from each coefficient."},{t:u4m(0,2,-3),fb:"The constant quotient has the wrong sign."}],"Dividing every term gives <b>"+u4m(0,2,3)+"</b>.",{mode:"div-const",cr:2});
 }, ["Every term of the polynomial is divided by the monomial, one term at a time.", "First divide the first term, then divide each remaining term by the same monomial."]);
+
+/* ---------- 3.9 + 3.11: which k makes it factorable? (L3, Route 2 Sketch 4) ---------- */
+// Route 2 build, December 2, 2026. Sketch 4 from the extension plan,
+// approved by Jason December 2, 2026 on the all-integers form: find
+// every integer k for x^2 + kx + c, with the completeness of the
+// list as part of the answer. The bank's u3-factorable-k is the
+// Level 2 selected-response form of the enumeration, at 3.12; this
+// entry is the written form, at 3.9/3.11, and its marking supports
+// partial credit pair by pair plus the completeness argument
+// (Jason's note on approval). Deals rotate the constant across
+// values with differing factor-pair counts: square constants such
+// as 9 and 25 give two pairs (the repeated pair included) and four
+// values of k; 36 gives five pairs and ten values.
+// LEVELBASIS: u3-factorable-k-cr=factoring a given trinomial is taught; determining every coefficient value for which factoring over the integers is possible, and proving the list complete, inverts the task
+E("u3-factorable-k-cr",3,["3.9","3.11"],3,"gen",function(){
+  var cs=[4,6,8,9,10,12,14,15,16,18,20,21,22,24,25,26,27,28,30,32,33,35,36];
+  var c=pick(cs),P=u3PairsOf(c);
+  var sums=P.map(function(f){return f[0]+f[1];});
+  var ks=[];sums.forEach(function(s){ks.push(s,-s);});
+  ks=u3SetArr(ks);
+  var pairStr=P.map(function(f){return "("+f[0]+", "+f[1]+")";}).join(", ");
+  var prompt="Find all integers \\(k\\) for which \\(x^2 + kx + "+c+"\\) can be factored over the integers. Show how you know you have found all of them. (3 marks)";
+  var sol="The trinomial factors over the integers exactly when it splits as \\((x + p)(x + q)\\) with \\(pq = "+c+"\\) and \\(p + q = k\\). The factor pairs of \\("+c+"\\) are "+pairStr+". Their sums are "+sums.join(", ")+", and taking both members of a pair negative gives the further sums "+sums.map(function(s){return -s;}).join(", ")+". Every factorization comes from one of these pairs, and every pair gives a factorization: for example, \\(x^2 + "+sums[0]+"x + "+c+" = (x + "+P[0][0]+")(x + "+P[0][1]+")\\). No other pair of integers has product "+c+", so no other value of \\(k\\) is possible. The values of \\(k\\) are <b>"+u3M(u3SetRaw(ks))+"</b>. (Marking: credit is given pair by pair, one share for the two values of \\(k\\) from each factor pair, with the final share for the completeness argument that the factor pairs of "+c+" are exhausted.)";
+  var asc=ks.join(", "),desc=ks.slice().reverse().join(", ");
+  var answers=[asc,desc,"k = "+asc,"k="+asc,ks.join(","),ks.join(" ")];
+  return textq(prompt,answers,sol,{c:c,ks:ks,pairs:P.length});
+});
 
 /* PK tranche metadata pass for Unit 3. The tranche's own entries are flagged here.  */
 var PKT_U3_FOR=["3.1","3.2","3.3","3.4","3.5","3.6","3.7","3.8","3.9","3.10","3.11","3.12","3.13","3.14"];
@@ -8704,7 +8892,7 @@ E("u5-line-point-cr",5,["4.24"],2,"gen",function(){
 /* ============ Constructed-response marks (generated) ============ */
 /* Built by assemble-bank.py from the CRMARKS manifests at the top of
    each unit file. Exam Section B draws only from these entries. */
-window.__BANK_CRMARKS={"u1-composite":3,"u1-composite-sa":2,"u1-convert-between":2,"u1-convert-choice":2,"u1-convert-multistep":2,"u1-convert-si":2,"u1-estimate":2,"u1-justify-unit":3,"u1-linear-problem":2,"u1-pk-area-circle":2,"u1-pk-circumference":2,"u1-pk-estimate-count":2,"u1-pk-estimate-reasonable":2,"u1-pk-pythag-model":2,"u1-pk-sa-from-net":2,"u1-pk-vol-rect-prism":2,"u1-read-instrument":2,"u1-reasonable":3,"u1-referent":2,"u1-sa-basic":3,"u1-sa-choice":2,"u1-sa-unknown":2,"u1-sphere":3,"u1-strategy":3,"u1-unit-analysis":2,"u1-vol-basic":2,"u1-vol-choice":2,"u1-vol-relation":2,"u1-vol-unknown":2,"u2-entire-radical-cr":3,"u2-evaluate-exp":2,"u2-gcf-lcm":2,"u2-gcf-lcm-problem":3,"u2-index":2,"u2-laws-integral":3,"u2-laws-rational":2,"u2-order-irrational":3,"u2-perfect":2,"u2-pk-between-two":2,"u2-pk-decimal-to-fraction":2,"u2-pk-divisible-by":2,"u2-pk-estimate-between":2,"u2-pk-factor-list":2,"u2-pk-factors-root":2,"u2-pk-frac-to-decimal":2,"u2-pk-order-four":2,"u2-pk-parentheses-sign":2,"u2-pk-product-law":2,"u2-pk-repeated-mult":2,"u2-pk-root-between":2,"u2-pk-sqrt-perfect":2,"u2-pk-square-of-number":2,"u2-prime-factor":2,"u2-prime-factor-cr":2,"u2-problem":3,"u2-radical-entire":2,"u2-radical-mixed":2,"u2-rational-exp":2,"u2-rational-pattern":2,"u2-root-context":2,"u2-sort-numbers":2,"u2-square-diagonal":3,"u2-zero-one":2,"u3-area-model":2,"u3-binom-tri-expand":3,"u3-binomial-expand":2,"u3-diff-squares":2,"u3-factor-error":3,"u3-factor-gcf-first":2,"u3-factor-hard":3,"u3-factor-monic":2,"u3-factor-product":2,"u3-factorable-k":3,"u3-gcf":2,"u3-monomial-expand":2,"u3-mult-error":2,"u3-mult-factor-rel":2,"u3-pk-add":2,"u3-pk-addsub-xy":3,"u3-pk-degree":2,"u3-pk-divide-monomial":2,"u3-pk-multiply-monomial":2,"u3-pk-parts":2,"u3-pk-subtract":3,"u3-special-products":2,"u3-strategy":3,"u3-two-digit":2,"u3-verify-sub":1,"u4-connect-points":3,"u4-domain-range":3,"u4-dr-linear":2,"u4-eval-function":2,"u4-fn-convert":2,"u4-fn-notation":2,"u4-graph-data":2,"u4-graph-read-cr":2,"u4-indep-dep":2,"u4-intercept-count":2,"u4-intercepts":2,"u4-intercepts-solve":2,"u4-match-representations":3,"u4-match-slope-intercept":2,"u4-pair-intercept-cr":2,"u4-pk-evaluate-expression":2,"u4-pk-graph-describe":3,"u4-pk-pattern-figure":2,"u4-pk-point-on-graph":2,"u4-pk-table-equation":2,"u4-rate-of-change":3,"u4-represent":2,"u4-situation-graph":2,"u4-sketch-fn":2,"u4-sketch-situation":2,"u4-solve-input":2,"u4-sort-graphs":2,"u4-table-extend-cr":3,"u4-wcr-context-domain":3,"u5-another-point":2,"u5-compare-forms":3,"u5-context-line":2,"u5-draw-line":2,"u5-eq-from-graph":3,"u5-eq-parallel-perp":2,"u5-eq-slope-point":2,"u5-eq-two-points":3,"u5-equivalent":3,"u5-graph-form":2,"u5-graph-strategy":2,"u5-identify-form":2,"u5-line-point-cr":2,"u5-match-graphs":2,"u5-parallel-perp":2,"u5-pk-construct-graph":2,"u5-pk-express-rate":2,"u5-pk-graph-equation":2,"u5-pk-two-term-ratio":2,"u5-pk-which-is-solution":2,"u5-point-from-slope-cr":3,"u5-problem-equation":2,"u5-problem-equation-solve":2,"u5-rewrite-form":2,"u5-slope-any-two":3,"u5-slope-context":3,"u5-slope-error":2,"u5-slope-from-form-cr":2,"u5-slope-hv":2,"u5-slope-rate":3,"u5-slope-rise-run":2,"u5-slope-sign":2,"u6-add-count-standard":2,"u6-add-strategy-choice":3,"u6-add-term-meaning":3,"u6-break-even":2,"u6-intersection":2,"u6-mixture":2,"u6-model":3,"u6-pk-balance-model":2,"u6-pk-context-equation":2,"u6-pk-table-equation":2,"u6-pk-which-is-solution":2,"u6-problem":3,"u6-relate":2,"u6-solution-count":2,"u6-solve-algebra":3,"u6-solve-elimination":4,"u6-solve-graph":3,"u6-strategy":2,"u6-travel":2,"u6-verify":2,"u6-word-problem":2,"u7-add-identify-side":2,"u7-add-ramp-angle":2,"u7-add-ratio-345":2,"u7-add-solve-hypotenuse":2,"u7-brace-leftover":2,"u7-choose-ratio":2,"u7-clinometer":3,"u7-find-angle":2,"u7-find-hypotenuse":2,"u7-find-side":3,"u7-label-sides":2,"u7-pk-is-right":2,"u7-pythagoras":2,"u7-ramp-run":3,"u7-ratio-def":2,"u7-ratio-similar":2,"u7-rope-angle":2,"u7-solve-triangle":3,"u7-two-triangles":2,"u7-wcr-two-observation-height":5};
+window.__BANK_CRMARKS={"u1-composite":3,"u1-composite-sa":2,"u1-cone-shortcut":4,"u1-convert-between":2,"u1-convert-choice":2,"u1-convert-multistep":2,"u1-convert-si":2,"u1-estimate":2,"u1-justify-unit":3,"u1-linear-problem":2,"u1-pk-area-circle":2,"u1-pk-circumference":2,"u1-pk-estimate-count":2,"u1-pk-estimate-reasonable":2,"u1-pk-pythag-model":2,"u1-pk-sa-from-net":2,"u1-pk-vol-rect-prism":2,"u1-planter-claim":4,"u1-read-instrument":2,"u1-reasonable":3,"u1-referent":2,"u1-sa-basic":3,"u1-sa-choice":2,"u1-sa-unknown":2,"u1-sphere":3,"u1-strategy":3,"u1-unit-analysis":2,"u1-vol-basic":2,"u1-vol-choice":2,"u1-vol-relation":2,"u1-vol-unknown":2,"u2-entire-radical-cr":3,"u2-evaluate-exp":2,"u2-gcf-lcm":2,"u2-gcf-lcm-problem":3,"u2-index":2,"u2-laws-integral":3,"u2-laws-rational":2,"u2-order-irrational":3,"u2-perfect":2,"u2-pk-between-two":2,"u2-pk-decimal-to-fraction":2,"u2-pk-divisible-by":2,"u2-pk-estimate-between":2,"u2-pk-factor-list":2,"u2-pk-factors-root":2,"u2-pk-frac-to-decimal":2,"u2-pk-order-four":2,"u2-pk-parentheses-sign":2,"u2-pk-product-law":2,"u2-pk-repeated-mult":2,"u2-pk-root-between":2,"u2-pk-sqrt-perfect":2,"u2-pk-square-of-number":2,"u2-prime-factor":2,"u2-prime-factor-cr":2,"u2-problem":3,"u2-radical-entire":2,"u2-radical-mixed":2,"u2-rational-exp":2,"u2-rational-pattern":2,"u2-root-context":2,"u2-sort-numbers":2,"u2-square-diagonal":3,"u2-which-two-same":3,"u2-zero-one":2,"u3-area-model":2,"u3-binom-tri-expand":3,"u3-binomial-expand":2,"u3-diff-squares":2,"u3-factor-error":3,"u3-factor-gcf-first":2,"u3-factor-hard":3,"u3-factor-monic":2,"u3-factor-product":2,"u3-factorable-k":3,"u3-factorable-k-cr":3,"u3-gcf":2,"u3-monomial-expand":2,"u3-mult-error":2,"u3-mult-factor-rel":2,"u3-pk-add":2,"u3-pk-addsub-xy":3,"u3-pk-degree":2,"u3-pk-divide-monomial":2,"u3-pk-multiply-monomial":2,"u3-pk-parts":2,"u3-pk-subtract":3,"u3-special-products":2,"u3-strategy":3,"u3-two-digit":2,"u3-verify-sub":1,"u4-connect-points":3,"u4-domain-range":3,"u4-dr-linear":2,"u4-eval-function":2,"u4-fn-convert":2,"u4-fn-notation":2,"u4-graph-data":2,"u4-graph-read-cr":2,"u4-indep-dep":2,"u4-intercept-count":2,"u4-intercepts":2,"u4-intercepts-solve":2,"u4-match-representations":3,"u4-match-slope-intercept":2,"u4-pair-intercept-cr":2,"u4-pk-evaluate-expression":2,"u4-pk-graph-describe":3,"u4-pk-pattern-figure":2,"u4-pk-point-on-graph":2,"u4-pk-table-equation":2,"u4-rate-of-change":3,"u4-represent":2,"u4-situation-graph":2,"u4-sketch-fn":2,"u4-sketch-situation":2,"u4-solve-input":2,"u4-sort-graphs":2,"u4-table-extend-cr":3,"u4-wcr-context-domain":3,"u5-another-point":2,"u5-compare-forms":3,"u5-context-line":2,"u5-draw-line":2,"u5-eq-from-graph":3,"u5-eq-parallel-perp":2,"u5-eq-slope-point":2,"u5-eq-two-points":3,"u5-equivalent":3,"u5-graph-form":2,"u5-graph-strategy":2,"u5-identify-form":2,"u5-line-point-cr":2,"u5-match-graphs":2,"u5-parallel-perp":2,"u5-pk-construct-graph":2,"u5-pk-express-rate":2,"u5-pk-graph-equation":2,"u5-pk-two-term-ratio":2,"u5-pk-which-is-solution":2,"u5-point-from-slope-cr":3,"u5-problem-equation":2,"u5-problem-equation-solve":2,"u5-rewrite-form":2,"u5-slope-any-two":3,"u5-slope-context":3,"u5-slope-error":2,"u5-slope-from-form-cr":2,"u5-slope-hv":2,"u5-slope-rate":3,"u5-slope-rise-run":2,"u5-slope-sign":2,"u6-add-count-standard":2,"u6-add-strategy-choice":3,"u6-add-term-meaning":3,"u6-break-even":2,"u6-intersection":2,"u6-mixture":2,"u6-model":3,"u6-pk-balance-model":2,"u6-pk-context-equation":2,"u6-pk-table-equation":2,"u6-pk-which-is-solution":2,"u6-problem":3,"u6-relate":2,"u6-solution-count":2,"u6-solve-algebra":3,"u6-solve-elimination":4,"u6-solve-graph":3,"u6-strategy":2,"u6-travel":2,"u6-verify":2,"u6-word-problem":2,"u7-add-identify-side":2,"u7-add-ramp-angle":2,"u7-add-ratio-345":2,"u7-add-solve-hypotenuse":2,"u7-brace-leftover":2,"u7-choose-ratio":2,"u7-clinometer":3,"u7-find-angle":2,"u7-find-hypotenuse":2,"u7-find-side":3,"u7-label-sides":2,"u7-pk-is-right":2,"u7-pythagoras":2,"u7-ramp-run":3,"u7-ratio-def":2,"u7-ratio-similar":2,"u7-rope-angle":2,"u7-solve-triangle":3,"u7-two-triangles":2,"u7-wcr-two-observation-height":5};
 /* ============ Bimodal entries (generated) ============ */
 /* Built by assemble-bank.py from the BIMODAL manifests in the unit
    files (Spec-Bimodal-Questions-2026-11-19.md): entries whose
@@ -8717,4 +8905,4 @@ window.__BANK_BIMODAL={"u1-convert-between":"a","u1-convert-choice":"a","u1-conv
    the entry's level under the adopted criteria card, shown in
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
-window.__BANK_LEVELBASIS={"u1-composite":"decompose a composite solid and add or subtract the part volumes (5.9)","u1-composite-sa":"surface area of a composite solid over its exposed faces (5.9)","u1-justify-unit":"recognize the unit matched to the size of the measure (5.13)","u1-reasonable":"judge a stated conversion against one recalled conversion fact, or estimate with one referent multiplication (6.4)","u1-strategy":"select the taught measurement strategy for a hard-to-measure length (5.15)","u2-error":"identify the first wrong step in a power simplification and give the correct value (1.7)","u2-order-irrational":"estimate each irrational between integers and order the set (1.22)","u2-problem":"apply one exponent or radical model in context (1.4)","u2-square-diagonal":"area of a square from its diagonal, by Pythagoras (1.9, 1.20)","u3-factor-error":"factor the polynomial a flawed attempt was attempting (3.13)","u3-mult-error":"expand the product a flawed attempt was attempting (3.7)","u3-strategy":"recognize the taught generalization for multiplying polynomials (3.6)","u4-connect-points":"decide from the scenario whether intermediate values are meaningful (4.3)","u4-context-problem":"interpret the intercept, rate of change, or sensible domain and range of a stated linear model (4.32)","u4-domain-decision":"state the domain and range of a graphed linear relation (4.10, 4.12)","u4-function-error":"correct the canonical wrong claims about functions (4.5, 4.8)","u4-function-repair":"correct the canonical wrong claims about functions (4.6, 4.8)","u4-function-rule":"state and apply the taught function tests (4.8)","u4-relation-not-function":"apply the function definition to the canonical relation examples (4.6)","u4-wcr-context-domain":"find where a stated linear model reaches a stated limit (4.10)","u5-context-line":"build a line from two contextual data points and evaluate it (4.36)","u5-eq-parallel-perp":"equation of a line through a point, parallel or perpendicular to a given line (4.44)","u5-slope-any-two":"recognize why the slope is the same for any two points on a line (4.20)","u5-slope-context":"compare or apply slopes in a measurement context (4.27)","u5-slope-error":"compute the slope a flawed attempt was attempting (4.18, 4.43)","u6-break-even":"break-even point of two cost plans (4.54)","u6-problem":"build and solve the two-purchase system (4.54)","u6-solution-count":"classify a system by comparing slopes and intercepts (4.57)","u7-clinometer":"height from a clinometer angle, tangent ratio plus instrument height (7.5)","u7-elevation-decision":"compute a reach or length and judge it against the stated requirement (7.5, 7.7)","u7-two-triangles":"solve the two-right-triangle measurement problem (7.7)","u7-wcr-two-observation-height":"height from two angles of elevation at a known separation (7.7)"};
+window.__BANK_LEVELBASIS={"u1-composite":"decompose a composite solid and add or subtract the part volumes (5.9)","u1-composite-sa":"surface area of a composite solid over its exposed faces (5.9)","u1-cone-shortcut":"the one-third relationship for a cone and a cylinder with the same base and height is taught; judging a carried use of it, including a case where it lands on the right number for the wrong reason, is not","u1-justify-unit":"recognize the unit matched to the size of the measure (5.13)","u1-planter-claim":"computing a composite volume is taught; judging a purchase claim against both the capacity total and the whole-bag rounding the situation forces is not","u1-reasonable":"judge a stated conversion against one recalled conversion fact, or estimate with one referent multiplication (6.4)","u1-strategy":"select the taught measurement strategy for a hard-to-measure length (5.15)","u2-error":"identify the first wrong step in a power simplification and give the correct value (1.7)","u2-order-irrational":"estimate each irrational between integers and order the set (1.22)","u2-problem":"apply one exponent or radical model in context (1.4)","u2-square-diagonal":"area of a square from its diagonal, by Pythagoras (1.9, 1.20)","u2-which-two-same":"simplify each expression with the exponent laws, then recognize the two identical results; the separating evaluation confirms what the simplified forms already show (ruled down from Level 3, December 2, 2026)","u3-factor-error":"factor the polynomial a flawed attempt was attempting (3.13)","u3-factorable-k-cr":"factoring a given trinomial is taught; determining every coefficient value for which factoring over the integers is possible, and proving the list complete, inverts the task","u3-mult-error":"expand the product a flawed attempt was attempting (3.7)","u3-strategy":"recognize the taught generalization for multiplying polynomials (3.6)","u4-connect-points":"decide from the scenario whether intermediate values are meaningful (4.3)","u4-context-problem":"interpret the intercept, rate of change, or sensible domain and range of a stated linear model (4.32)","u4-domain-decision":"state the domain and range of a graphed linear relation (4.10, 4.12)","u4-function-error":"correct the canonical wrong claims about functions (4.5, 4.8)","u4-function-repair":"correct the canonical wrong claims about functions (4.6, 4.8)","u4-function-rule":"state and apply the taught function tests (4.8)","u4-relation-not-function":"apply the function definition to the canonical relation examples (4.6)","u4-wcr-context-domain":"find where a stated linear model reaches a stated limit (4.10)","u5-context-line":"build a line from two contextual data points and evaluate it (4.36)","u5-eq-parallel-perp":"equation of a line through a point, parallel or perpendicular to a given line (4.44)","u5-slope-any-two":"recognize why the slope is the same for any two points on a line (4.20)","u5-slope-context":"compare or apply slopes in a measurement context (4.27)","u5-slope-error":"compute the slope a flawed attempt was attempting (4.18, 4.43)","u6-break-even":"break-even point of two cost plans (4.54)","u6-problem":"build and solve the two-purchase system (4.54)","u6-solution-count":"classify a system by comparing slopes and intercepts (4.57)","u7-clinometer":"height from a clinometer angle, tangent ratio plus instrument height (7.5)","u7-elevation-decision":"compute a reach or length and judge it against the stated requirement (7.5, 7.7)","u7-two-triangles":"solve the two-right-triangle measurement problem (7.7)","u7-wcr-two-observation-height":"height from two angles of elevation at a known separation (7.7)"};
