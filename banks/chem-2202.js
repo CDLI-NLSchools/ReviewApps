@@ -401,8 +401,6 @@ function chemCondensedInfo(src){
 // CRMARKS: u1-53-identify-type=2
 // CRMARKS: u1-54-what-stays-constant=3
 // CRMARKS: u1-54-add-solvent-or-solute=2
-// CRMARKS: u1-55-like-dissolves-like=2
-// CRMARKS: u1-55-polarity-prediction=2
 // CRMARKS: u1-55-temperature-effects=3
 // CRMARKS: u1-56-solubility-rule=2
 // CRMARKS: u1-56-which-mixture-precipitates=2
@@ -416,7 +414,6 @@ function chemCondensedInfo(src){
 // CRMARKS: u1-53-evaporation=3
 // CRMARKS: u1-54-two-changes=3
 // CRMARKS: u1-55-compare-solubility-data=2
-// CRMARKS: u1-55-explain-variation=3
 // CRMARKS: u1-56-precipitate-ions=2
 // CRMARKS: u1-57-balance-then-ratio=3
 // CRMARKS: u1-52-mc-molar-mass=2
@@ -436,8 +433,6 @@ function chemCondensedInfo(src){
 // BIMODAL: u1-53-identify-type=a
 // BIMODAL: u1-54-what-stays-constant=b
 // BIMODAL: u1-54-add-solvent-or-solute=a
-// BIMODAL: u1-55-like-dissolves-like=a
-// BIMODAL: u1-55-polarity-prediction=a
 // BIMODAL: u1-55-temperature-effects=b
 // BIMODAL: u1-56-solubility-rule=a
 // BIMODAL: u1-56-which-mixture-precipitates=a
@@ -451,7 +446,6 @@ function chemCondensedInfo(src){
 // BIMODAL: u1-53-evaporation=b
 // BIMODAL: u1-54-two-changes=b
 // BIMODAL: u1-55-compare-solubility-data=a
-// BIMODAL: u1-55-explain-variation=b
 // BIMODAL: u1-56-precipitate-ions=a
 // BIMODAL: u1-57-balance-then-ratio=a
 // BIMODAL: u1-52-mc-molar-mass=a
@@ -743,26 +737,6 @@ E("u1-54-rate-comparison",1,["5.4"],2,"gen",function(){
     return textq("A clear solution holds "+hi+" g of "+s+" dissolved in 100 mL of water at "+t+" \u00B0C, although a saturated solution at this temperature holds only "+lo+" g per 100 mL. A seed crystal of "+s+" is dropped in. In the first moments after the seed is added, which process is temporarily faster: dissolving or crystallizing? Give one word.",["crystallizing","crystallisation","crystallizing out"],"The solution is supersaturated, so it holds more solute than it can keep at equilibrium. The seed crystal triggers the excess solute to come out of solution, so the temporarily faster process is <b>crystallizing</b>.",{branch:branch,solute:s});
   }
   return textq("A saturated solution of "+s+" at "+t+" \u00B0C has sat closed and undisturbed at equilibrium for a full day, with solid present. How do the rates of dissolving and crystallizing compare? Give one word.",["equal","same","balanced"],"Nothing has disturbed the system, so it is still at equilibrium. At equilibrium the two opposing rates are <b>equal</b>.",{branch:branch,solute:s});
-});
-
-E("u1-55-like-dissolves-like",1,["5.5"],1,"gen",function(){
-  var t=ri(20,30);
-  var matched=pick(["ethanol in water","cooking oil in grease solvent","wax in hexane","sugar in water","sodium chloride in water","iodine in hexane"]);
-  var mismatched=["cooking oil in water","wax in water","sodium chloride in hexane","sugar in hexane","grease in water","potassium nitrate in oil"];
-  var ds=shuffle(mismatched.slice()).slice(0,3);
-  return mcq("At "+t+" \u00B0C, which pair is most likely to mix well and form a solution?",matched,ds,"Solutes and solvents with similar polarity mix well, summed up as like dissolves like. Polar or ionic substances dissolve in polar solvents such as water, and nonpolar substances dissolve in nonpolar solvents. The matching pair is <b>"+matched+"</b>.",{pair:matched,t:t});
-});
-
-E("u1-55-polarity-prediction",1,["5.5"],2,"gen",function(){
-  var t=ri(19,29),branch=pick(["water","hexane"]);
-  if(branch==="water"){
-    var correct=pick(["ethanol","glucose","ammonia","sodium chloride","potassium nitrate","copper(II) sulfate"]);
-    var ds=shuffle(["cooking oil","wax","grease","iodine","sulfur"].slice()).slice(0,3);
-    return mcq("Water is a polar solvent. At "+t+" \u00B0C, which substance is most likely to dissolve readily in water?",correct,ds,correct+" is polar or ionic, so it is attracted to polar water molecules and dissolves readily. Oil, wax, grease, iodine and sulfur are nonpolar and do not dissolve appreciably in water. Like dissolves like.",{solvent:"water",correct:correct});
-  }
-  var c2=pick(["cooking oil","wax","grease","iodine","naphthalene"]);
-  var d2=shuffle(["sodium chloride","glucose","potassium nitrate","copper(II) sulfate","ammonia"].slice()).slice(0,3);
-  return mcq("Hexane is a nonpolar solvent. At "+t+" \u00B0C, which substance is most likely to dissolve readily in hexane?",c2,d2,c2+" is nonpolar, so it mixes with the nonpolar solvent hexane. Ionic and strongly polar substances are not attracted to hexane and stay undissolved. Like dissolves like.",{solvent:"hexane",correct:c2});
 });
 
 E("u1-55-temperature-effects",1,["5.5"],2,"gen",function(){
@@ -1438,75 +1412,6 @@ E("u1-55-compare-solubility-data", 1, ["5.5"], 2, "gen", function() {
   }
 });
 
-// LEVEL: 2 - Explains solubility differences between solute-solvent pairs using intermolecular forces and polarity.
-// VARIANTS: four solute-solvent contrast pairs: (a) iodine in hexane vs water, (b) NaCl in water vs hexane, (c) sugar vs wax in water, (d) ethanol vs cooking oil in water
-// LENGTHS: key=130, distractors=131,126,133
-// LENGTHS: key=125, distractors=127,128,121
-// LENGTHS: key=126, distractors=122,129,124
-// LENGTHS: key=128, distractors=131,121,129
-E("u1-55-explain-variation", 1, ["5.5"], 2, "var", varset([
-  function() {
-    var key = "Iodine is nonpolar and attracts nonpolar hexane, whereas polar water molecules attract one another much more strongly than iodine.";
-    var distractors = [
-      "Iodine molecules are much larger than water molecules, so they cannot fit into the small spaces between liquid water molecules.",
-      "Iodine reacts chemically with liquid hexane to form a new soluble compound, whereas iodine cannot react with liquid water.",
-      "Iodine has a much higher density than liquid water, so gravity pulls solid iodine crystals to the bottom before they dissolve."
-    ];
-    return mcq(
-      "Solid iodine (I₂) dissolves readily in liquid hexane (C₆H₁₄) to form a purple solution, but dissolves only slightly in water. Why does iodine dissolve much better in hexane than in water?",
-      key,
-      distractors,
-      "Both I₂ and C₆H₁₄ are nonpolar molecules that experience similar dispersion forces, whereas polar H₂O molecules form strong hydrogen bonds with each other that nonpolar I₂ cannot disrupt. <b>" + key + "</b>",
-      { variant: 1, solute: "I₂", solventA: "hexane", solventB: "water" }
-    );
-  },
-  function() {
-    var key = "Polar water molecules attract and pull apart the charged ions, whereas nonpolar hexane molecules cannot attract ions strongly.";
-    var distractors = [
-      "Sodium chloride has a very low melting point in water, whereas sodium chloride stays too rigid to melt inside liquid hexane.",
-      "Sodium chloride molecules are small enough to slip between water molecules, whereas hexane molecules are packed too tightly.",
-      "Sodium chloride reacts with water to produce dissolved gases, whereas sodium chloride is completely unreactive in hexane."
-    ];
-    return mcq(
-      "Table salt (sodium chloride, NaCl) dissolves readily in water, but does not dissolve in nonpolar hexane (C₆H₁₄). Why does NaCl dissolve in water but not in hexane?",
-      key,
-      distractors,
-      "Water is strongly polar, so the partial negative oxygen ends attract Na⁺ and the partial positive hydrogen ends attract Cl⁻ to overcome the ionic lattice, while nonpolar hexane lacks charge separation to stabilize free ions. <b>" + key + "</b>",
-      { variant: 2, solute: "NaCl", solventA: "water", solventB: "hexane" }
-    );
-  },
-  function() {
-    var key = "Sugar molecules have many polar -OH groups that hydrogen-bond with water, whereas wax consists of nonpolar hydrocarbon chains.";
-    var distractors = [
-      "Sugar has a lower density than water and floats while dissolving, whereas wax is too heavy for water molecules to support.",
-      "Sugar crystals break apart because sugar melts at room temperature in water, whereas wax remains a solid below its boiling point.",
-      "Sugar molecules are smaller than single water molecules, whereas wax molecules are too massive to enter any liquid solvent."
-    ];
-    return mcq(
-      "Table sugar (sucrose) dissolves readily in water, whereas paraffin candle wax does not dissolve in water at all. Why do these two molecular solids behave so differently in water?",
-      key,
-      distractors,
-      "Sucrose carries multiple polar hydroxyl (-OH) groups that form strong hydrogen bonds with water molecules, whereas paraffin wax is made of nonpolar carbon-hydrogen chains that cannot form favorable attractions with water. <b>" + key + "</b>",
-      { variant: 3, soluteA: "sugar", soluteB: "wax", solvent: "water" }
-    );
-  },
-  function() {
-    var key = "Ethanol is polar and forms hydrogen bonds with water, whereas cooking oil is nonpolar and cannot mix with polar water molecules.";
-    var distractors = [
-      "Ethanol has a lower density than water so it blends evenly, whereas cooking oil is much denser than water and sinks below it.",
-      "Ethanol reacts chemically with water to form a single new liquid, whereas cooking oil cannot undergo a reaction with water.",
-      "Ethanol molecules are tiny enough to fit between water molecules, whereas cooking oil molecules are too wide to pass between them."
-    ];
-    return mcq(
-      "Liquid ethanol mixes with water in all proportions, whereas liquid cooking oil separates into a distinct layer when mixed with water. Why does ethanol mix with water while cooking oil does not?",
-      key,
-      distractors,
-      "Ethanol has a polar -OH group capable of hydrogen-bonding with water, whereas cooking oil consists of nonpolar triglyceride molecules that are excluded as water molecules hydrogen-bond with one another. <b>" + key + "</b>",
-      { variant: 4, soluteA: "ethanol", soluteB: "cooking oil", solvent: "water" }
-    );
-  }
-]));
-
 // LEVEL: 2 - Identifies the specific cation-anion pair that combines to form an insoluble precipitate upon mixing two aqueous solutions.
 // LENGTHS: key=29, distractors=28,28,29
 E("u1-56-precipitate-ions", 1, ["5.6"], 2, "gen", function() {
@@ -1952,6 +1857,17 @@ E("u1-510-mc-stoich-use",1,["5.10"],1,"var",varset([
   }
 ]));
 
+/* Enrichment flag (December 2, 2026, Group 2 of the Chemistry 2202
+   alignment audit fixes, on Jason's ruling): u1-58-excess-remaining
+   calculates the mass of excess reactant remaining, which the 5.8
+   Focus for Learning carries only as an Extension (finding F-11),
+   so the entry is held as enrichment on the house mechanism of
+   November 13, 2026. The flag is a property on the entry, set here
+   in the bank module the way the enrich flags are set in the math
+   banks; the entry stays out of practice draws and composed papers
+   unless enrichment is deliberately included. */
+BANK.forEach(function(e){if(e.id==="u1-58-excess-remaining")e.enrich=true;});
+
 /* ----- bank-u2.js ----- */
 // Chemistry 2202 Unit 2 bank: From Structures to Properties.
 // Phase C diagram figures (Nov 2026): u2-03 and u2-07 attach an original
@@ -2083,6 +1999,15 @@ E("u1-510-mc-stoich-use",1,["5.10"],1,"var",varset([
 // BIMODAL: u2-78=a
 // BIMODAL: u2-611-mc-from-mass=a
 // BIMODAL: u2-611-mc-mass-dissolved=a
+// Moved from Unit 1, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 2):
+// the three solubility entries at the end of this file were tagged 5.5 in bank-u1.js;
+// their manifest lines move with them.
+// CRMARKS: u1-55-like-dissolves-like=2
+// CRMARKS: u1-55-polarity-prediction=2
+// CRMARKS: u1-55-explain-variation=3
+// BIMODAL: u1-55-like-dissolves-like=a
+// BIMODAL: u1-55-polarity-prediction=a
+// BIMODAL: u1-55-explain-variation=b
 
 // 6.1 Formation of covalent bonds
 E("u2-01", 2, ["6.1"], 1, "gen", function () {
@@ -4270,6 +4195,113 @@ E("u2-611-mc-mass-dissolved", 2, ["6.11"], 2, "gen", function () {
     { set: key[0] + "|" + wrongs.join("|") });
 });
 
+/* ============ Moved from Unit 1, December 2, 2026 ============
+   Three solubility entries moved here from bank-u1.js in Group 2 of
+   the Chemistry 2202 alignment audit fixes (Jason's ruling: content
+   moves to the indicator whose Focus for Learning carries it). The
+   5.5 Focus defers explaining solubility variation to this unit:
+   u1-55-like-dissolves-like and u1-55-polarity-prediction now sit
+   under 6.10 (the dissolving process), and u1-55-explain-variation
+   under 6.5 (intermolecular forces). Entry ids are unchanged. */
+
+// Moved from Unit 1, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 2, finding F-8):
+// the 5.5 Focus defers explaining solubility to the From Structures to Properties unit, and
+// like dissolves like pairing is the dissolving process of 6.10. Entry id unchanged.
+E("u1-55-like-dissolves-like",2,["6.10"],1,"gen",function(){
+  var t=ri(20,30);
+  var matched=pick(["ethanol in water","cooking oil in grease solvent","wax in hexane","sugar in water","sodium chloride in water","iodine in hexane"]);
+  var mismatched=["cooking oil in water","wax in water","sodium chloride in hexane","sugar in hexane","grease in water","potassium nitrate in oil"];
+  var ds=shuffle(mismatched.slice()).slice(0,3);
+  return mcq("At "+t+" \u00B0C, which pair is most likely to mix well and form a solution?",matched,ds,"Solutes and solvents with similar polarity mix well, summed up as like dissolves like. Polar or ionic substances dissolve in polar solvents such as water, and nonpolar substances dissolve in nonpolar solvents. The matching pair is <b>"+matched+"</b>.",{pair:matched,t:t});
+});
+
+// Moved from Unit 1, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 2, finding F-9):
+// predicting solubility from polarity in water versus hexane is dissolving-process content
+// under 6.10, deferred there by the 5.5 Focus. Entry id unchanged.
+E("u1-55-polarity-prediction",2,["6.10"],2,"gen",function(){
+  var t=ri(19,29),branch=pick(["water","hexane"]);
+  if(branch==="water"){
+    var correct=pick(["ethanol","glucose","ammonia","sodium chloride","potassium nitrate","copper(II) sulfate"]);
+    var ds=shuffle(["cooking oil","wax","grease","iodine","sulfur"].slice()).slice(0,3);
+    return mcq("Water is a polar solvent. At "+t+" \u00B0C, which substance is most likely to dissolve readily in water?",correct,ds,correct+" is polar or ionic, so it is attracted to polar water molecules and dissolves readily. Oil, wax, grease, iodine and sulfur are nonpolar and do not dissolve appreciably in water. Like dissolves like.",{solvent:"water",correct:correct});
+  }
+  var c2=pick(["cooking oil","wax","grease","iodine","naphthalene"]);
+  var d2=shuffle(["sodium chloride","glucose","potassium nitrate","copper(II) sulfate","ammonia"].slice()).slice(0,3);
+  return mcq("Hexane is a nonpolar solvent. At "+t+" \u00B0C, which substance is most likely to dissolve readily in hexane?",c2,d2,c2+" is nonpolar, so it mixes with the nonpolar solvent hexane. Ionic and strongly polar substances are not attracted to hexane and stay undissolved. Like dissolves like.",{solvent:"hexane",correct:c2});
+});
+
+// Moved from Unit 1, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 2, finding F-10):
+// the keys explain solubility differences through hydrogen bonding, dispersion forces and
+// lattice energies, the intermolecular forces content of 6.5. Entry id unchanged.
+// LEVEL: 2 - Explains solubility differences between solute-solvent pairs using intermolecular forces and polarity.
+// VARIANTS: four solute-solvent contrast pairs: (a) iodine in hexane vs water, (b) NaCl in water vs hexane, (c) sugar vs wax in water, (d) ethanol vs cooking oil in water
+// LENGTHS: key=130, distractors=131,126,133
+// LENGTHS: key=125, distractors=127,128,121
+// LENGTHS: key=126, distractors=122,129,124
+// LENGTHS: key=128, distractors=131,121,129
+E("u1-55-explain-variation", 2, ["6.5"], 2, "var", varset([
+  function() {
+    var key = "Iodine is nonpolar and attracts nonpolar hexane, whereas polar water molecules attract one another much more strongly than iodine.";
+    var distractors = [
+      "Iodine molecules are much larger than water molecules, so they cannot fit into the small spaces between liquid water molecules.",
+      "Iodine reacts chemically with liquid hexane to form a new soluble compound, whereas iodine cannot react with liquid water.",
+      "Iodine has a much higher density than liquid water, so gravity pulls solid iodine crystals to the bottom before they dissolve."
+    ];
+    return mcq(
+      "Solid iodine (I₂) dissolves readily in liquid hexane (C₆H₁₄) to form a purple solution, but dissolves only slightly in water. Why does iodine dissolve much better in hexane than in water?",
+      key,
+      distractors,
+      "Both I₂ and C₆H₁₄ are nonpolar molecules that experience similar dispersion forces, whereas polar H₂O molecules form strong hydrogen bonds with each other that nonpolar I₂ cannot disrupt. <b>" + key + "</b>",
+      { variant: 1, solute: "I₂", solventA: "hexane", solventB: "water" }
+    );
+  },
+  function() {
+    var key = "Polar water molecules attract and pull apart the charged ions, whereas nonpolar hexane molecules cannot attract ions strongly.";
+    var distractors = [
+      "Sodium chloride has a very low melting point in water, whereas sodium chloride stays too rigid to melt inside liquid hexane.",
+      "Sodium chloride molecules are small enough to slip between water molecules, whereas hexane molecules are packed too tightly.",
+      "Sodium chloride reacts with water to produce dissolved gases, whereas sodium chloride is completely unreactive in hexane."
+    ];
+    return mcq(
+      "Table salt (sodium chloride, NaCl) dissolves readily in water, but does not dissolve in nonpolar hexane (C₆H₁₄). Why does NaCl dissolve in water but not in hexane?",
+      key,
+      distractors,
+      "Water is strongly polar, so the partial negative oxygen ends attract Na⁺ and the partial positive hydrogen ends attract Cl⁻ to overcome the ionic lattice, while nonpolar hexane lacks charge separation to stabilize free ions. <b>" + key + "</b>",
+      { variant: 2, solute: "NaCl", solventA: "water", solventB: "hexane" }
+    );
+  },
+  function() {
+    var key = "Sugar molecules have many polar -OH groups that hydrogen-bond with water, whereas wax consists of nonpolar hydrocarbon chains.";
+    var distractors = [
+      "Sugar has a lower density than water and floats while dissolving, whereas wax is too heavy for water molecules to support.",
+      "Sugar crystals break apart because sugar melts at room temperature in water, whereas wax remains a solid below its boiling point.",
+      "Sugar molecules are smaller than single water molecules, whereas wax molecules are too massive to enter any liquid solvent."
+    ];
+    return mcq(
+      "Table sugar (sucrose) dissolves readily in water, whereas paraffin candle wax does not dissolve in water at all. Why do these two molecular solids behave so differently in water?",
+      key,
+      distractors,
+      "Sucrose carries multiple polar hydroxyl (-OH) groups that form strong hydrogen bonds with water molecules, whereas paraffin wax is made of nonpolar carbon-hydrogen chains that cannot form favorable attractions with water. <b>" + key + "</b>",
+      { variant: 3, soluteA: "sugar", soluteB: "wax", solvent: "water" }
+    );
+  },
+  function() {
+    var key = "Ethanol is polar and forms hydrogen bonds with water, whereas cooking oil is nonpolar and cannot mix with polar water molecules.";
+    var distractors = [
+      "Ethanol has a lower density than water so it blends evenly, whereas cooking oil is much denser than water and sinks below it.",
+      "Ethanol reacts chemically with water to form a single new liquid, whereas cooking oil cannot undergo a reaction with water.",
+      "Ethanol molecules are tiny enough to fit between water molecules, whereas cooking oil molecules are too wide to pass between them."
+    ];
+    return mcq(
+      "Liquid ethanol mixes with water in all proportions, whereas liquid cooking oil separates into a distinct layer when mixed with water. Why does ethanol mix with water while cooking oil does not?",
+      key,
+      distractors,
+      "Ethanol has a polar -OH group capable of hydrogen-bonding with water, whereas cooking oil consists of nonpolar triglyceride molecules that are excluded as water molecules hydrogen-bond with one another. <b>" + key + "</b>",
+      { variant: 4, soluteA: "ethanol", soluteB: "cooking oil", solvent: "water" }
+    );
+  }
+]));
+
 /* ----- bank-u3.js ----- */
 // CRMARKS: u3-76-cr-family-identify=2
 // Chemistry 2202 Review, Unit 3: Organic Chemistry. Fragment file: E(...) registrations only.
@@ -4742,8 +4774,11 @@ E("u3-74-which-pair",3,["7.4"],2,"gen",function(){
     "Structural isomers share one molecular formula but differ in structure. Check each pair by counting atoms: only the correct pair has the same formula for both compounds, with different structures. Note that one pair shows the same compound written in two ways, which is not isomerism.",
     {pair:correct});
 });
+// Cut, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 2, findings F-14 and F-23):
+// the heptane (9 isomers) and octane (18 isomers) deals are removed; the guide limits alkane
+// structural isomers to up to 6 carbons. Deals for butane, pentane and hexane stay.
 E("u3-74-isomer-count",3,["7.4"],2,"gen",function(){
-  var D=[["butane","C\u2084H\u2081\u2080",4,2],["pentane","C\u2085H\u2081\u2082",5,3],["hexane","C\u2086H\u2081\u2084",6,5],["heptane","C\u2087H\u2081\u2086",7,9],["octane","C\u2088H\u2081\u2088",8,18]];
+  var D=[["butane","C\u2084H\u2081\u2080",4,2],["pentane","C\u2085H\u2081\u2082",5,3],["hexane","C\u2086H\u2081\u2084",6,5]];
   var it=pick(D); var form=ri(0,2); var ctx=pick(["found in a fuel blend","found in a solvent mixture","listed in a data book","used in an exam review","found in a lab sample","listed in a refinery report"]);
   var prompts=[
     "How many structural isomers does the alkane "+it[0]+" ("+it[1]+"), "+ctx+", have?",
@@ -5055,29 +5090,35 @@ E("u3-77-combustion-equation",3,["7.7"],2,"gen",function(){
     "Complete combustion of any hydrocarbon in excess oxygen gives carbon dioxide and water only. The fuel "+it[0]+" is a hydrocarbon, so its complete combustion products are carbon dioxide and water.",
     {fuel:it[0],form:form});
 });
+// Cut, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 2, finding F-17): the six
+// hydration deals (alkene + H2O to an alcohol, including the Markovnikov propan-2-ol case) are
+// removed from COMBOS; the guide's selected additions are only halogen or hydrogen to an alkene
+// or alkyne. With two reaction types left per alkene, the distractor pool now fills from the
+// remaining in-scope products so each deal still offers three distractors.
 E("u3-77-addition-product",3,["7.7"],2,"gen",function(){
   var COMBOS=[
-    ["ethene","CH\u2082=CH\u2082","H\u2082","hydrogenation","ethane","CH\u2083CH\u2083"],["ethene","CH\u2082=CH\u2082","Br\u2082","halogenation","1,2-dibromoethane","CH\u2082BrCH\u2082Br"],["ethene","CH\u2082=CH\u2082","H\u2082O","hydration","ethanol","CH\u2083CH\u2082OH"],
-    ["propene","CH\u2082=CHCH\u2083","H\u2082","hydrogenation","propane","CH\u2083CH\u2082CH\u2083"],["propene","CH\u2082=CHCH\u2083","Br\u2082","halogenation","1,2-dibromopropane","CH\u2082BrCHBrCH\u2083"],["propene","CH\u2082=CHCH\u2083","H\u2082O","hydration","propan-2-ol","CH\u2083CH(OH)CH\u2083"],
-    ["but-1-ene","CH\u2082=CHCH\u2082CH\u2083","H\u2082","hydrogenation","butane","CH\u2083CH\u2082CH\u2082CH\u2083"],["but-1-ene","CH\u2082=CHCH\u2082CH\u2083","Br\u2082","halogenation","1,2-dibromobutane","CH\u2082BrCHBrCH\u2082CH\u2083"],["but-1-ene","CH\u2082=CHCH\u2082CH\u2083","H\u2082O","hydration","butan-2-ol","CH\u2083CH(OH)CH\u2082CH\u2083"],
-    ["but-2-ene","CH\u2083CH=CHCH\u2083","H\u2082","hydrogenation","butane","CH\u2083CH\u2082CH\u2082CH\u2083"],["but-2-ene","CH\u2083CH=CHCH\u2083","Br\u2082","halogenation","2,3-dibromobutane","CH\u2083CHBrCHBrCH\u2083"],["but-2-ene","CH\u2083CH=CHCH\u2083","H\u2082O","hydration","butan-2-ol","CH\u2083CH(OH)CH\u2082CH\u2083"],
-    ["pent-1-ene","CH\u2082=CHCH\u2082CH\u2082CH\u2083","H\u2082","hydrogenation","pentane","CH\u2083CH\u2082CH\u2082CH\u2082CH\u2083"],["pent-1-ene","CH\u2082=CHCH\u2082CH\u2082CH\u2083","Br\u2082","halogenation","1,2-dibromopentane","CH\u2082BrCHBrCH\u2082CH\u2082CH\u2083"],["pent-1-ene","CH\u2082=CHCH\u2082CH\u2082CH\u2083","H\u2082O","hydration","pentan-2-ol","CH\u2083CH(OH)CH\u2082CH\u2082CH\u2083"],
-    ["pent-2-ene","CH\u2083CH=CHCH\u2082CH\u2083","H\u2082","hydrogenation","pentane","CH\u2083CH\u2082CH\u2082CH\u2082CH\u2083"],["pent-2-ene","CH\u2083CH=CHCH\u2082CH\u2083","Br\u2082","halogenation","2,3-dibromopentane","CH\u2083CHBrCHBrCH\u2082CH\u2083"],["pent-2-ene","CH\u2083CH=CHCH\u2082CH\u2083","H\u2082O","hydration","a mixture of pentan-2-ol and pentan-3-ol",null]];
+    ["ethene","CH\u2082=CH\u2082","H\u2082","hydrogenation","ethane","CH\u2083CH\u2083"],["ethene","CH\u2082=CH\u2082","Br\u2082","halogenation","1,2-dibromoethane","CH\u2082BrCH\u2082Br"],
+    ["propene","CH\u2082=CHCH\u2083","H\u2082","hydrogenation","propane","CH\u2083CH\u2082CH\u2083"],["propene","CH\u2082=CHCH\u2083","Br\u2082","halogenation","1,2-dibromopropane","CH\u2082BrCHBrCH\u2083"],
+    ["but-1-ene","CH\u2082=CHCH\u2082CH\u2083","H\u2082","hydrogenation","butane","CH\u2083CH\u2082CH\u2082CH\u2083"],["but-1-ene","CH\u2082=CHCH\u2082CH\u2083","Br\u2082","halogenation","1,2-dibromobutane","CH\u2082BrCHBrCH\u2082CH\u2083"],
+    ["but-2-ene","CH\u2083CH=CHCH\u2083","H\u2082","hydrogenation","butane","CH\u2083CH\u2082CH\u2082CH\u2083"],["but-2-ene","CH\u2083CH=CHCH\u2083","Br\u2082","halogenation","2,3-dibromobutane","CH\u2083CHBrCHBrCH\u2083"],
+    ["pent-1-ene","CH\u2082=CHCH\u2082CH\u2082CH\u2083","H\u2082","hydrogenation","pentane","CH\u2083CH\u2082CH\u2082CH\u2082CH\u2083"],["pent-1-ene","CH\u2082=CHCH\u2082CH\u2082CH\u2083","Br\u2082","halogenation","1,2-dibromopentane","CH\u2082BrCHBrCH\u2082CH\u2082CH\u2083"],
+    ["pent-2-ene","CH\u2083CH=CHCH\u2082CH\u2083","H\u2082","hydrogenation","pentane","CH\u2083CH\u2082CH\u2082CH\u2082CH\u2083"],["pent-2-ene","CH\u2083CH=CHCH\u2082CH\u2083","Br\u2082","halogenation","2,3-dibromopentane","CH\u2083CHBrCHBrCH\u2082CH\u2083"]];
   var c=pick(COMBOS);
   var askStruct=(c[5]!==null&&ri(0,1)===0);
   var wording=pick(["symbol","words"]);
-  var reagentShown=(wording==="symbol")?c[2]:({"H\u2082":"hydrogen gas with a catalyst","Br\u2082":"bromine","H\u2082O":"water with an acid catalyst"})[c[2]];
+  var reagentShown=(wording==="symbol")?c[2]:({"H\u2082":"hydrogen gas with a catalyst","Br\u2082":"bromine"})[c[2]];
   var sibs=COMBOS.filter(function(x){return x[0]===c[0]&&x[3]!==c[3];});
+  function dpool(idx,key){var out=[];sibs.forEach(function(x){if(x[idx]!==key&&out.indexOf(x[idx])<0)out.push(x[idx]);});COMBOS.forEach(function(x){if(x[idx]!==key&&out.indexOf(x[idx])<0)out.push(x[idx]);});return out;}
   var q;
   if(askStruct){
-    var dsS=sibs.map(function(x){return x[5];}).concat([c[1]]);
+    var dsS=dpool(5,c[5]).slice(0,2).concat([c[1]]);
     q=mcq(c[0]+" ("+c[1]+") undergoes "+c[3]+" with "+reagentShown+". What is the condensed structure of the product?",
       c[5],dsS,
       "In "+c[3]+", the reagent adds across the double bond, so the double bond becomes a single bond and each carbon of the former double bond gains one new group. The product is "+c[4]+", "+c[5]+".",
       {alkene:c[0],reaction:c[3],ask:"struct"});
   }
   else{
-    var dsN=sibs.map(function(x){return x[4];}).concat([c[0]]);
+    var dsN=dpool(4,c[4]).slice(0,2).concat([c[0]]);
     q=mcq(c[0]+" ("+c[1]+") undergoes "+c[3]+" with "+reagentShown+". What is the name of the organic product?",
       c[4],dsN,
       "In "+c[3]+", the reagent adds across the double bond of "+c[0]+". Following where each added atom goes gives the product "+c[4]+".",
@@ -5128,11 +5169,14 @@ E("u3-77-cracking",3,["7.7"],2,"gen",function(){
     {total:T,a:a,form:form});
 });
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. Classify the described reaction among the taught types and pair it with the product that follows; both halves are the standard 7.7 identifications.
+// Cut, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 2, finding F-18): the
+// hydration scenario (but-1-ene + water to butan-2-ol) is removed; hydration is not among the
+// guide's selected 7.7 reactions. The other scenarios stay.
 // LEVELBASIS: u3-77-reaction-analysis=classify the reaction type and pair its product
 E("u3-77-reaction-analysis",3,["7.7"],2,"gen",function(){
   var SC=[];
   [["methane","CH\u2084"],["propane","C\u2083H\u2088"],["pentane","C\u2085H\u2081\u2082"],["ethene","C\u2082H\u2084"],["propyne","C\u2083H\u2084"]].forEach(function(x){SC.push({desc:x[0]+" ("+x[1]+") burns in excess oxygen",type:"Complete combustion",prod:"carbon dioxide and water",wt:["Addition","Esterification","Cracking"],wp:["ethane","propan-2-ol","ethyl ethanoate"]});});
-  [["ethene","hydrogen","ethane"],["propene","hydrogen","propane"],["propene","bromine","1,2-dibromopropane"],["but-1-ene","water","butan-2-ol"],["but-2-ene","bromine","2,3-dibromobutane"],["pent-1-ene","hydrogen","pentane"]].forEach(function(x){SC.push({desc:x[0]+" reacts with "+x[1]+" across its double bond",type:"Addition",prod:x[2],wt:["Complete combustion","Esterification","Cracking"],wp:["carbon dioxide and water","methyl ethanoate","a shorter alkane and an alkene"]});});
+  [["ethene","hydrogen","ethane"],["propene","hydrogen","propane"],["propene","bromine","1,2-dibromopropane"],["but-2-ene","bromine","2,3-dibromobutane"],["pent-1-ene","hydrogen","pentane"]].forEach(function(x){SC.push({desc:x[0]+" reacts with "+x[1]+" across its double bond",type:"Addition",prod:x[2],wt:["Complete combustion","Esterification","Cracking"],wp:["carbon dioxide and water","methyl ethanoate","a shorter alkane and an alkene"]});});
   [["ethanoic acid","methanol","methyl ethanoate"],["ethanoic acid","ethanol","ethyl ethanoate"],["propanoic acid","methanol","methyl propanoate"],["methanoic acid","ethanol","ethyl methanoate"]].forEach(function(x){SC.push({desc:x[0]+" is warmed with "+x[1],type:"Esterification",prod:x[2]+" and water",wt:["Addition","Complete combustion","Cracking"],wp:["propane","carbon dioxide and water","propan-2-ol"]});});
   [["decane","pentane and pent-1-ene"],["octane","propane and pent-1-ene"],["dodecane","hexane and hex-1-ene"],["nonane","butane and pent-1-ene"]].forEach(function(x){SC.push({desc:x[0]+" is heated strongly with a catalyst and breaks into "+x[1],type:"Cracking",prod:x[1],wt:["Addition","Esterification","Complete combustion"],wp:["carbon dioxide and water","ethyl ethanoate","ethane"]});});
   var s=pick(SC); var form=ri(0,1); var ctx=pick(["in a worksheet","in a plant log","in a test question","in a revision set"]);

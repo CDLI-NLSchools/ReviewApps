@@ -51,7 +51,8 @@ ok(bankIds.size === BANK.length, "entry ids are unique");
 
 const census = {}, perUnit = {};
 BANK.forEach(e => { perUnit[e.unit] = (perUnit[e.unit] || 0) + 1; e.indicators.forEach(c => { census[c] = (census[c] || 0) + 1; }); });
-ok(perUnit[1] === 69 && perUnit[2] === 80 && perUnit[3] === 46, "content unit counts 69/80/46 (60/78/44 before the November 20, 2026 lengthening tranche added 9/2/1, and the CR denomination tranche added one more in Unit 3), saw " + JSON.stringify(perUnit));
+/* Pin update, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 2): three solubility entries moved from Unit 1 to Unit 2 (u1-55-like-dissolves-like and u1-55-polarity-prediction retagged 5.5 to 6.10, u1-55-explain-variation retagged 5.5 to 6.5), so the content unit counts move 69/80/46 to 66/83/46 and the coverage moves 5.5 6 to 3, 6.10 6 to 8, 6.5 6 to 7; the bank total is unchanged at 203 and CR keys stay 176. Values verified from the assembled bank the same day. */
+ok(perUnit[1] === 66 && perUnit[2] === 83 && perUnit[3] === 46, "content unit counts 66/83/46 (69/80/46 before the December 2, 2026 Group 2 moves of the three 5.5 solubility entries to Unit 2), saw " + JSON.stringify(perUnit));
 ok(perUnit[4] === 8, "bridging unit has 8 entries, saw " + perUnit[4]);
 const codes = Object.keys(window.__COURSE.indicators);
 const empty = codes.filter(c => (census[c] || 0) < 1 && !/^(8|9|10)\./.test(c));

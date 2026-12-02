@@ -45,8 +45,11 @@ const ev = (dom, code) => dom.window.eval(code);
   ok(r.dom.window.document.title === "Chemistry 2202 Review: Practice Question Bank", "course: page title, saw " + r.dom.window.document.title);
   ok(d.querySelector("#app h1").textContent === "Chemistry 2202 Review", "course: header, saw " + d.querySelector("#app h1").textContent);
   ok(ev(r.dom, "window.__NOCOURSE === true") === false, "course: picker flag off (an unlisted course still boots by direct link)");
-  ok(ev(r.dom, "BANK.length") === 190, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
-  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 57, "course: CR_MARKS wired from the bank module");
+  /* Pin update, November 20, 2026 (science test lengthening tranche): bank and pool pins updated to the deepened bank; values taken from the gate's own saw output and verified against the assembled bank the same day. No bank content was changed to fit this gate. */
+/* Pin update, November 20, 2026 (CR denomination tranche): pool and census pins updated for the one denomination entry added to Unit 3 (bank 203, CR keys 58, pools 195 and 203); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+ok(ev(r.dom, "BANK.length") === 203, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
+    /* Pin update, November 20, 2026 (reverse bimodal registration): CR_MARKS count updated to 176 after the registration of the 118 entries (87 class a, 31 class b) per Bimodal-Classification-SR-Pools-Science-2026-11-20.md; verified from the assembled bank the same day. */
+  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 176, "course: CR_MARKS wired from the bank module");
   const labels = Array.prototype.slice.call(d.querySelectorAll("#unitGrid label")).map(l => l.textContent);
   ok(labels.length === 4, "course: four unit checkboxes, saw " + labels.length);
   ["Stoichiometry", "From Structures to Properties", "Organic Chemistry", "Science 1206 Review (prior learning)"].forEach(n =>
@@ -59,12 +62,13 @@ const ev = (dom, code) => dom.window.eval(code);
   ev(r.dom, "document.getElementById('presetFinal').click()");
   ok(d.getElementById("faceScope").textContent === "Final review: Unit 3", "course: face scope for the final preset, saw " + d.getElementById("faceScope").textContent);
   ev(r.dom, "document.getElementById('presetAll').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("182 question templates"), "course: pool after All preset excludes bridging, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  /* Pin update, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 2): u1-58-excess-remaining is flagged enrichment, so the default pools drop by one (All preset 195 to 194, all four units 203 to 202); the bank itself is unchanged at 203 entries. Values verified from the assembled bank the same day. */
+  ok((d.getElementById("poolInfo").textContent || "").includes("194 question templates"), "course: pool after All preset excludes bridging and the one enrichment entry, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ev(r.dom, "setPreset([1,2,3,4])");
-  ok((d.getElementById("poolInfo").textContent || "").includes("190 question templates"), "course: pool with all four units, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
-  ok(d.getElementById("advToolsBtn") && !d.getElementById("advToolsBtn").hidden, "course (student): Advanced tools button visible beside Copy link at the builder's foot");
+  ok((d.getElementById("poolInfo").textContent || "").includes("202 question templates"), "course: pool with all four units excludes the one enrichment entry, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok(d.getElementById("advToolsBtn") && !d.getElementById("advToolsBtn").hidden, "course (student): Advanced tools button visible at the builder's foot (label amended Nov 26, 2026: the Copy link button it sat beside was removed)");
   ok(!d.getElementById("advBox") && !d.getElementById("lv1") && !d.getElementById("timerChk"), "course (student): no Advanced options section or level/timer inputs in the builder");
-  ok(d.getElementById("mcCountIn") === null, "course (student): teacher-gated controls removed by tGateStudentUI");
+  ok(d.getElementById("mcCountIn") !== null && d.getElementById("ncCountIn") !== null && d.getElementById("lv1") === null, "course (student): sheet count boxes stay for everyone (Nov 25, 2026) while the level mix stays teacher-gated by tGateStudentUI");
   ok(r.errors.length === 0, "course: no page errors" + (r.errors.length ? " | " + r.errors.slice(0, 3).join(" ;; ") : ""));
   r.dom.window.close();
 
@@ -111,7 +115,8 @@ const ev = (dom, code) => dom.window.eval(code);
   const logo = d.querySelector("#coursePicker img.pklogo");
   ok(!!logo && logo.getAttribute("src") === "cdli-logo.svg" && logo.getAttribute("alt") === "CDLI", "picker: the CDLI logo sits at the head of the page");
   const faqHeads = Array.prototype.slice.call(d.querySelectorAll(".pkfaq summary")).map(x => x.textContent);
-  ok(faqHeads.join() === ["What are the Review Apps?", "Who are they for?", "When should I use them?", "Where can I use them?", "Why does practice work?", "How should I practise?"].join(), "picker: the About card carries the five Ws plus How, saw " + faqHeads.join(" | "));
+  /* Pin update, November 25, 2026 (level basis labels): the About card gained a seventh entry, "How are questions levelled?", carrying the three level definitions and the four boundary tests from the adopted criteria card; the expected list below follows. */
+  ok(faqHeads.join() === ["What are the Review Apps?", "Who are they for?", "When should I use them?", "Where can I use them?", "Why does practice work?", "How should I practise?", "How are questions levelled?"].join(), "picker: the About card carries the five Ws plus How and the levelling entry, saw " + faqHeads.join(" | "));
   ok((d.querySelector("#coursePicker .card h2") || { textContent: "" }).textContent === "Choose your course", "picker: the courses card heads Choose your course");
   ok(r.errors.length === 0, "picker: no page errors" + (r.errors.length ? " | " + r.errors.slice(0, 3).join(" ;; ") : ""));
   r.dom.window.close();

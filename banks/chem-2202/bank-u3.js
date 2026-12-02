@@ -469,8 +469,11 @@ E("u3-74-which-pair",3,["7.4"],2,"gen",function(){
     "Structural isomers share one molecular formula but differ in structure. Check each pair by counting atoms: only the correct pair has the same formula for both compounds, with different structures. Note that one pair shows the same compound written in two ways, which is not isomerism.",
     {pair:correct});
 });
+// Cut, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 2, findings F-14 and F-23):
+// the heptane (9 isomers) and octane (18 isomers) deals are removed; the guide limits alkane
+// structural isomers to up to 6 carbons. Deals for butane, pentane and hexane stay.
 E("u3-74-isomer-count",3,["7.4"],2,"gen",function(){
-  var D=[["butane","C\u2084H\u2081\u2080",4,2],["pentane","C\u2085H\u2081\u2082",5,3],["hexane","C\u2086H\u2081\u2084",6,5],["heptane","C\u2087H\u2081\u2086",7,9],["octane","C\u2088H\u2081\u2088",8,18]];
+  var D=[["butane","C\u2084H\u2081\u2080",4,2],["pentane","C\u2085H\u2081\u2082",5,3],["hexane","C\u2086H\u2081\u2084",6,5]];
   var it=pick(D); var form=ri(0,2); var ctx=pick(["found in a fuel blend","found in a solvent mixture","listed in a data book","used in an exam review","found in a lab sample","listed in a refinery report"]);
   var prompts=[
     "How many structural isomers does the alkane "+it[0]+" ("+it[1]+"), "+ctx+", have?",
@@ -782,29 +785,35 @@ E("u3-77-combustion-equation",3,["7.7"],2,"gen",function(){
     "Complete combustion of any hydrocarbon in excess oxygen gives carbon dioxide and water only. The fuel "+it[0]+" is a hydrocarbon, so its complete combustion products are carbon dioxide and water.",
     {fuel:it[0],form:form});
 });
+// Cut, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 2, finding F-17): the six
+// hydration deals (alkene + H2O to an alcohol, including the Markovnikov propan-2-ol case) are
+// removed from COMBOS; the guide's selected additions are only halogen or hydrogen to an alkene
+// or alkyne. With two reaction types left per alkene, the distractor pool now fills from the
+// remaining in-scope products so each deal still offers three distractors.
 E("u3-77-addition-product",3,["7.7"],2,"gen",function(){
   var COMBOS=[
-    ["ethene","CH\u2082=CH\u2082","H\u2082","hydrogenation","ethane","CH\u2083CH\u2083"],["ethene","CH\u2082=CH\u2082","Br\u2082","halogenation","1,2-dibromoethane","CH\u2082BrCH\u2082Br"],["ethene","CH\u2082=CH\u2082","H\u2082O","hydration","ethanol","CH\u2083CH\u2082OH"],
-    ["propene","CH\u2082=CHCH\u2083","H\u2082","hydrogenation","propane","CH\u2083CH\u2082CH\u2083"],["propene","CH\u2082=CHCH\u2083","Br\u2082","halogenation","1,2-dibromopropane","CH\u2082BrCHBrCH\u2083"],["propene","CH\u2082=CHCH\u2083","H\u2082O","hydration","propan-2-ol","CH\u2083CH(OH)CH\u2083"],
-    ["but-1-ene","CH\u2082=CHCH\u2082CH\u2083","H\u2082","hydrogenation","butane","CH\u2083CH\u2082CH\u2082CH\u2083"],["but-1-ene","CH\u2082=CHCH\u2082CH\u2083","Br\u2082","halogenation","1,2-dibromobutane","CH\u2082BrCHBrCH\u2082CH\u2083"],["but-1-ene","CH\u2082=CHCH\u2082CH\u2083","H\u2082O","hydration","butan-2-ol","CH\u2083CH(OH)CH\u2082CH\u2083"],
-    ["but-2-ene","CH\u2083CH=CHCH\u2083","H\u2082","hydrogenation","butane","CH\u2083CH\u2082CH\u2082CH\u2083"],["but-2-ene","CH\u2083CH=CHCH\u2083","Br\u2082","halogenation","2,3-dibromobutane","CH\u2083CHBrCHBrCH\u2083"],["but-2-ene","CH\u2083CH=CHCH\u2083","H\u2082O","hydration","butan-2-ol","CH\u2083CH(OH)CH\u2082CH\u2083"],
-    ["pent-1-ene","CH\u2082=CHCH\u2082CH\u2082CH\u2083","H\u2082","hydrogenation","pentane","CH\u2083CH\u2082CH\u2082CH\u2082CH\u2083"],["pent-1-ene","CH\u2082=CHCH\u2082CH\u2082CH\u2083","Br\u2082","halogenation","1,2-dibromopentane","CH\u2082BrCHBrCH\u2082CH\u2082CH\u2083"],["pent-1-ene","CH\u2082=CHCH\u2082CH\u2082CH\u2083","H\u2082O","hydration","pentan-2-ol","CH\u2083CH(OH)CH\u2082CH\u2082CH\u2083"],
-    ["pent-2-ene","CH\u2083CH=CHCH\u2082CH\u2083","H\u2082","hydrogenation","pentane","CH\u2083CH\u2082CH\u2082CH\u2082CH\u2083"],["pent-2-ene","CH\u2083CH=CHCH\u2082CH\u2083","Br\u2082","halogenation","2,3-dibromopentane","CH\u2083CHBrCHBrCH\u2082CH\u2083"],["pent-2-ene","CH\u2083CH=CHCH\u2082CH\u2083","H\u2082O","hydration","a mixture of pentan-2-ol and pentan-3-ol",null]];
+    ["ethene","CH\u2082=CH\u2082","H\u2082","hydrogenation","ethane","CH\u2083CH\u2083"],["ethene","CH\u2082=CH\u2082","Br\u2082","halogenation","1,2-dibromoethane","CH\u2082BrCH\u2082Br"],
+    ["propene","CH\u2082=CHCH\u2083","H\u2082","hydrogenation","propane","CH\u2083CH\u2082CH\u2083"],["propene","CH\u2082=CHCH\u2083","Br\u2082","halogenation","1,2-dibromopropane","CH\u2082BrCHBrCH\u2083"],
+    ["but-1-ene","CH\u2082=CHCH\u2082CH\u2083","H\u2082","hydrogenation","butane","CH\u2083CH\u2082CH\u2082CH\u2083"],["but-1-ene","CH\u2082=CHCH\u2082CH\u2083","Br\u2082","halogenation","1,2-dibromobutane","CH\u2082BrCHBrCH\u2082CH\u2083"],
+    ["but-2-ene","CH\u2083CH=CHCH\u2083","H\u2082","hydrogenation","butane","CH\u2083CH\u2082CH\u2082CH\u2083"],["but-2-ene","CH\u2083CH=CHCH\u2083","Br\u2082","halogenation","2,3-dibromobutane","CH\u2083CHBrCHBrCH\u2083"],
+    ["pent-1-ene","CH\u2082=CHCH\u2082CH\u2082CH\u2083","H\u2082","hydrogenation","pentane","CH\u2083CH\u2082CH\u2082CH\u2082CH\u2083"],["pent-1-ene","CH\u2082=CHCH\u2082CH\u2082CH\u2083","Br\u2082","halogenation","1,2-dibromopentane","CH\u2082BrCHBrCH\u2082CH\u2082CH\u2083"],
+    ["pent-2-ene","CH\u2083CH=CHCH\u2082CH\u2083","H\u2082","hydrogenation","pentane","CH\u2083CH\u2082CH\u2082CH\u2082CH\u2083"],["pent-2-ene","CH\u2083CH=CHCH\u2082CH\u2083","Br\u2082","halogenation","2,3-dibromopentane","CH\u2083CHBrCHBrCH\u2082CH\u2083"]];
   var c=pick(COMBOS);
   var askStruct=(c[5]!==null&&ri(0,1)===0);
   var wording=pick(["symbol","words"]);
-  var reagentShown=(wording==="symbol")?c[2]:({"H\u2082":"hydrogen gas with a catalyst","Br\u2082":"bromine","H\u2082O":"water with an acid catalyst"})[c[2]];
+  var reagentShown=(wording==="symbol")?c[2]:({"H\u2082":"hydrogen gas with a catalyst","Br\u2082":"bromine"})[c[2]];
   var sibs=COMBOS.filter(function(x){return x[0]===c[0]&&x[3]!==c[3];});
+  function dpool(idx,key){var out=[];sibs.forEach(function(x){if(x[idx]!==key&&out.indexOf(x[idx])<0)out.push(x[idx]);});COMBOS.forEach(function(x){if(x[idx]!==key&&out.indexOf(x[idx])<0)out.push(x[idx]);});return out;}
   var q;
   if(askStruct){
-    var dsS=sibs.map(function(x){return x[5];}).concat([c[1]]);
+    var dsS=dpool(5,c[5]).slice(0,2).concat([c[1]]);
     q=mcq(c[0]+" ("+c[1]+") undergoes "+c[3]+" with "+reagentShown+". What is the condensed structure of the product?",
       c[5],dsS,
       "In "+c[3]+", the reagent adds across the double bond, so the double bond becomes a single bond and each carbon of the former double bond gains one new group. The product is "+c[4]+", "+c[5]+".",
       {alkene:c[0],reaction:c[3],ask:"struct"});
   }
   else{
-    var dsN=sibs.map(function(x){return x[4];}).concat([c[0]]);
+    var dsN=dpool(4,c[4]).slice(0,2).concat([c[0]]);
     q=mcq(c[0]+" ("+c[1]+") undergoes "+c[3]+" with "+reagentShown+". What is the name of the organic product?",
       c[4],dsN,
       "In "+c[3]+", the reagent adds across the double bond of "+c[0]+". Following where each added atom goes gives the product "+c[4]+".",
@@ -855,11 +864,14 @@ E("u3-77-cracking",3,["7.7"],2,"gen",function(){
     {total:T,a:a,form:form});
 });
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. Classify the described reaction among the taught types and pair it with the product that follows; both halves are the standard 7.7 identifications.
+// Cut, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 2, finding F-18): the
+// hydration scenario (but-1-ene + water to butan-2-ol) is removed; hydration is not among the
+// guide's selected 7.7 reactions. The other scenarios stay.
 // LEVELBASIS: u3-77-reaction-analysis=classify the reaction type and pair its product
 E("u3-77-reaction-analysis",3,["7.7"],2,"gen",function(){
   var SC=[];
   [["methane","CH\u2084"],["propane","C\u2083H\u2088"],["pentane","C\u2085H\u2081\u2082"],["ethene","C\u2082H\u2084"],["propyne","C\u2083H\u2084"]].forEach(function(x){SC.push({desc:x[0]+" ("+x[1]+") burns in excess oxygen",type:"Complete combustion",prod:"carbon dioxide and water",wt:["Addition","Esterification","Cracking"],wp:["ethane","propan-2-ol","ethyl ethanoate"]});});
-  [["ethene","hydrogen","ethane"],["propene","hydrogen","propane"],["propene","bromine","1,2-dibromopropane"],["but-1-ene","water","butan-2-ol"],["but-2-ene","bromine","2,3-dibromobutane"],["pent-1-ene","hydrogen","pentane"]].forEach(function(x){SC.push({desc:x[0]+" reacts with "+x[1]+" across its double bond",type:"Addition",prod:x[2],wt:["Complete combustion","Esterification","Cracking"],wp:["carbon dioxide and water","methyl ethanoate","a shorter alkane and an alkene"]});});
+  [["ethene","hydrogen","ethane"],["propene","hydrogen","propane"],["propene","bromine","1,2-dibromopropane"],["but-2-ene","bromine","2,3-dibromobutane"],["pent-1-ene","hydrogen","pentane"]].forEach(function(x){SC.push({desc:x[0]+" reacts with "+x[1]+" across its double bond",type:"Addition",prod:x[2],wt:["Complete combustion","Esterification","Cracking"],wp:["carbon dioxide and water","methyl ethanoate","a shorter alkane and an alkene"]});});
   [["ethanoic acid","methanol","methyl ethanoate"],["ethanoic acid","ethanol","ethyl ethanoate"],["propanoic acid","methanol","methyl propanoate"],["methanoic acid","ethanol","ethyl methanoate"]].forEach(function(x){SC.push({desc:x[0]+" is warmed with "+x[1],type:"Esterification",prod:x[2]+" and water",wt:["Addition","Complete combustion","Cracking"],wp:["propane","carbon dioxide and water","propan-2-ol"]});});
   [["decane","pentane and pent-1-ene"],["octane","propane and pent-1-ene"],["dodecane","hexane and hex-1-ene"],["nonane","butane and pent-1-ene"]].forEach(function(x){SC.push({desc:x[0]+" is heated strongly with a catalyst and breaks into "+x[1],type:"Cracking",prod:x[1],wt:["Addition","Esterification","Complete combustion"],wp:["carbon dioxide and water","ethyl ethanoate","ethane"]});});
   var s=pick(SC); var form=ri(0,1); var ctx=pick(["in a worksheet","in a plant log","in a test question","in a revision set"]);

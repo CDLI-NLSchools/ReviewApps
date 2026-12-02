@@ -128,6 +128,15 @@
 // BIMODAL: u2-78=a
 // BIMODAL: u2-611-mc-from-mass=a
 // BIMODAL: u2-611-mc-mass-dissolved=a
+// Moved from Unit 1, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 2):
+// the three solubility entries at the end of this file were tagged 5.5 in bank-u1.js;
+// their manifest lines move with them.
+// CRMARKS: u1-55-like-dissolves-like=2
+// CRMARKS: u1-55-polarity-prediction=2
+// CRMARKS: u1-55-explain-variation=3
+// BIMODAL: u1-55-like-dissolves-like=a
+// BIMODAL: u1-55-polarity-prediction=a
+// BIMODAL: u1-55-explain-variation=b
 
 // 6.1 Formation of covalent bonds
 E("u2-01", 2, ["6.1"], 1, "gen", function () {
@@ -2314,3 +2323,110 @@ E("u2-611-mc-mass-dissolved", 2, ["6.11"], 2, "gen", function () {
     "The ions in " + key[0] + " carry single charges, so their attractions for each other are weak enough for the attractions with water to pull the lattice apart: " + key[0] + " has high solubility, because " + key[3] + ". The others pair doubly charged ions and are all low solubility: " + sol611why(wrows) + " The compound is <b>" + key[0] + "</b>.",
     { set: key[0] + "|" + wrongs.join("|") });
 });
+
+/* ============ Moved from Unit 1, December 2, 2026 ============
+   Three solubility entries moved here from bank-u1.js in Group 2 of
+   the Chemistry 2202 alignment audit fixes (Jason's ruling: content
+   moves to the indicator whose Focus for Learning carries it). The
+   5.5 Focus defers explaining solubility variation to this unit:
+   u1-55-like-dissolves-like and u1-55-polarity-prediction now sit
+   under 6.10 (the dissolving process), and u1-55-explain-variation
+   under 6.5 (intermolecular forces). Entry ids are unchanged. */
+
+// Moved from Unit 1, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 2, finding F-8):
+// the 5.5 Focus defers explaining solubility to the From Structures to Properties unit, and
+// like dissolves like pairing is the dissolving process of 6.10. Entry id unchanged.
+E("u1-55-like-dissolves-like",2,["6.10"],1,"gen",function(){
+  var t=ri(20,30);
+  var matched=pick(["ethanol in water","cooking oil in grease solvent","wax in hexane","sugar in water","sodium chloride in water","iodine in hexane"]);
+  var mismatched=["cooking oil in water","wax in water","sodium chloride in hexane","sugar in hexane","grease in water","potassium nitrate in oil"];
+  var ds=shuffle(mismatched.slice()).slice(0,3);
+  return mcq("At "+t+" \u00B0C, which pair is most likely to mix well and form a solution?",matched,ds,"Solutes and solvents with similar polarity mix well, summed up as like dissolves like. Polar or ionic substances dissolve in polar solvents such as water, and nonpolar substances dissolve in nonpolar solvents. The matching pair is <b>"+matched+"</b>.",{pair:matched,t:t});
+});
+
+// Moved from Unit 1, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 2, finding F-9):
+// predicting solubility from polarity in water versus hexane is dissolving-process content
+// under 6.10, deferred there by the 5.5 Focus. Entry id unchanged.
+E("u1-55-polarity-prediction",2,["6.10"],2,"gen",function(){
+  var t=ri(19,29),branch=pick(["water","hexane"]);
+  if(branch==="water"){
+    var correct=pick(["ethanol","glucose","ammonia","sodium chloride","potassium nitrate","copper(II) sulfate"]);
+    var ds=shuffle(["cooking oil","wax","grease","iodine","sulfur"].slice()).slice(0,3);
+    return mcq("Water is a polar solvent. At "+t+" \u00B0C, which substance is most likely to dissolve readily in water?",correct,ds,correct+" is polar or ionic, so it is attracted to polar water molecules and dissolves readily. Oil, wax, grease, iodine and sulfur are nonpolar and do not dissolve appreciably in water. Like dissolves like.",{solvent:"water",correct:correct});
+  }
+  var c2=pick(["cooking oil","wax","grease","iodine","naphthalene"]);
+  var d2=shuffle(["sodium chloride","glucose","potassium nitrate","copper(II) sulfate","ammonia"].slice()).slice(0,3);
+  return mcq("Hexane is a nonpolar solvent. At "+t+" \u00B0C, which substance is most likely to dissolve readily in hexane?",c2,d2,c2+" is nonpolar, so it mixes with the nonpolar solvent hexane. Ionic and strongly polar substances are not attracted to hexane and stay undissolved. Like dissolves like.",{solvent:"hexane",correct:c2});
+});
+
+// Moved from Unit 1, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 2, finding F-10):
+// the keys explain solubility differences through hydrogen bonding, dispersion forces and
+// lattice energies, the intermolecular forces content of 6.5. Entry id unchanged.
+// LEVEL: 2 - Explains solubility differences between solute-solvent pairs using intermolecular forces and polarity.
+// VARIANTS: four solute-solvent contrast pairs: (a) iodine in hexane vs water, (b) NaCl in water vs hexane, (c) sugar vs wax in water, (d) ethanol vs cooking oil in water
+// LENGTHS: key=130, distractors=131,126,133
+// LENGTHS: key=125, distractors=127,128,121
+// LENGTHS: key=126, distractors=122,129,124
+// LENGTHS: key=128, distractors=131,121,129
+E("u1-55-explain-variation", 2, ["6.5"], 2, "var", varset([
+  function() {
+    var key = "Iodine is nonpolar and attracts nonpolar hexane, whereas polar water molecules attract one another much more strongly than iodine.";
+    var distractors = [
+      "Iodine molecules are much larger than water molecules, so they cannot fit into the small spaces between liquid water molecules.",
+      "Iodine reacts chemically with liquid hexane to form a new soluble compound, whereas iodine cannot react with liquid water.",
+      "Iodine has a much higher density than liquid water, so gravity pulls solid iodine crystals to the bottom before they dissolve."
+    ];
+    return mcq(
+      "Solid iodine (I₂) dissolves readily in liquid hexane (C₆H₁₄) to form a purple solution, but dissolves only slightly in water. Why does iodine dissolve much better in hexane than in water?",
+      key,
+      distractors,
+      "Both I₂ and C₆H₁₄ are nonpolar molecules that experience similar dispersion forces, whereas polar H₂O molecules form strong hydrogen bonds with each other that nonpolar I₂ cannot disrupt. <b>" + key + "</b>",
+      { variant: 1, solute: "I₂", solventA: "hexane", solventB: "water" }
+    );
+  },
+  function() {
+    var key = "Polar water molecules attract and pull apart the charged ions, whereas nonpolar hexane molecules cannot attract ions strongly.";
+    var distractors = [
+      "Sodium chloride has a very low melting point in water, whereas sodium chloride stays too rigid to melt inside liquid hexane.",
+      "Sodium chloride molecules are small enough to slip between water molecules, whereas hexane molecules are packed too tightly.",
+      "Sodium chloride reacts with water to produce dissolved gases, whereas sodium chloride is completely unreactive in hexane."
+    ];
+    return mcq(
+      "Table salt (sodium chloride, NaCl) dissolves readily in water, but does not dissolve in nonpolar hexane (C₆H₁₄). Why does NaCl dissolve in water but not in hexane?",
+      key,
+      distractors,
+      "Water is strongly polar, so the partial negative oxygen ends attract Na⁺ and the partial positive hydrogen ends attract Cl⁻ to overcome the ionic lattice, while nonpolar hexane lacks charge separation to stabilize free ions. <b>" + key + "</b>",
+      { variant: 2, solute: "NaCl", solventA: "water", solventB: "hexane" }
+    );
+  },
+  function() {
+    var key = "Sugar molecules have many polar -OH groups that hydrogen-bond with water, whereas wax consists of nonpolar hydrocarbon chains.";
+    var distractors = [
+      "Sugar has a lower density than water and floats while dissolving, whereas wax is too heavy for water molecules to support.",
+      "Sugar crystals break apart because sugar melts at room temperature in water, whereas wax remains a solid below its boiling point.",
+      "Sugar molecules are smaller than single water molecules, whereas wax molecules are too massive to enter any liquid solvent."
+    ];
+    return mcq(
+      "Table sugar (sucrose) dissolves readily in water, whereas paraffin candle wax does not dissolve in water at all. Why do these two molecular solids behave so differently in water?",
+      key,
+      distractors,
+      "Sucrose carries multiple polar hydroxyl (-OH) groups that form strong hydrogen bonds with water molecules, whereas paraffin wax is made of nonpolar carbon-hydrogen chains that cannot form favorable attractions with water. <b>" + key + "</b>",
+      { variant: 3, soluteA: "sugar", soluteB: "wax", solvent: "water" }
+    );
+  },
+  function() {
+    var key = "Ethanol is polar and forms hydrogen bonds with water, whereas cooking oil is nonpolar and cannot mix with polar water molecules.";
+    var distractors = [
+      "Ethanol has a lower density than water so it blends evenly, whereas cooking oil is much denser than water and sinks below it.",
+      "Ethanol reacts chemically with water to form a single new liquid, whereas cooking oil cannot undergo a reaction with water.",
+      "Ethanol molecules are tiny enough to fit between water molecules, whereas cooking oil molecules are too wide to pass between them."
+    ];
+    return mcq(
+      "Liquid ethanol mixes with water in all proportions, whereas liquid cooking oil separates into a distinct layer when mixed with water. Why does ethanol mix with water while cooking oil does not?",
+      key,
+      distractors,
+      "Ethanol has a polar -OH group capable of hydrogen-bonding with water, whereas cooking oil consists of nonpolar triglyceride molecules that are excluded as water molecules hydrogen-bond with one another. <b>" + key + "</b>",
+      { variant: 4, soluteA: "ethanol", soluteB: "cooking oil", solvent: "water" }
+    );
+  }
+]));
