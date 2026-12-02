@@ -751,10 +751,11 @@ E("u3-76-formula-from-structure",3,["7.6"],2,"gen",function(){
 });
 
 /* 7.7 Reactions of organic compounds */
+// Cut, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 3, finding F-15): the benzene case is removed from the fuel table below; benzene is C6H6, past the guide's five-carbon limit for compounds in 7.7 reactions.
 E("u3-77-combustion-coeff",3,["7.7"],2,"gen",function(){
   var D=[
     ["methane","CH\u2084",1,2,1,2],["ethane","C\u2082H\u2086",2,7,4,6],["propane","C\u2083H\u2088",1,5,3,4],["butane","C\u2084H\u2081\u2080",2,13,8,10],["pentane","C\u2085H\u2081\u2082",1,8,5,6],
-    ["ethene","C\u2082H\u2084",1,3,2,2],["propene","C\u2083H\u2086",2,9,6,6],["ethyne","C\u2082H\u2082",2,5,4,2],["propyne","C\u2083H\u2084",1,4,3,2],["benzene","C\u2086H\u2086",2,15,12,6]];
+    ["ethene","C\u2082H\u2084",1,3,2,2],["propene","C\u2083H\u2086",2,9,6,6],["ethyne","C\u2082H\u2082",2,5,4,2],["propyne","C\u2083H\u2084",1,4,3,2]];
   var it=pick(D); var targets=[["O\u2082",it[3],"oxygen"],["CO\u2082",it[4],"carbon dioxide"],["H\u2082O",it[5],"water"]];
   var tg=pick(targets); var form=ri(0,1);
   function cf(k){return (k===1)?"":(k+" ");}
@@ -765,10 +766,11 @@ E("u3-77-combustion-coeff",3,["7.7"],2,"gen",function(){
     "Balance the atoms in order: carbon, then hydrogen, then oxygen. For "+it[0]+", the balanced equation needs "+tg[1]+" in front of "+tg[2]+", so the missing coefficient is "+tg[1]+".",
     {fuel:it[0],target:tg[0],form:form});
 });
+// Cut, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 3, finding F-16): the benzene case is removed from the fuel table below; benzene is C6H6, past the guide's five-carbon limit for compounds in 7.7 reactions.
 E("u3-77-combustion-equation",3,["7.7"],2,"gen",function(){
   var D=[
     ["methane","CH\u2084",1,2,1,2],["ethane","C\u2082H\u2086",2,7,4,6],["propane","C\u2083H\u2088",1,5,3,4],["butane","C\u2084H\u2081\u2080",2,13,8,10],["pentane","C\u2085H\u2081\u2082",1,8,5,6],
-    ["ethene","C\u2082H\u2084",1,3,2,2],["propene","C\u2083H\u2086",2,9,6,6],["ethyne","C\u2082H\u2082",2,5,4,2],["propyne","C\u2083H\u2084",1,4,3,2],["benzene","C\u2086H\u2086",2,15,12,6]];
+    ["ethene","C\u2082H\u2084",1,3,2,2],["propene","C\u2083H\u2086",2,9,6,6],["ethyne","C\u2082H\u2082",2,5,4,2],["propyne","C\u2083H\u2084",1,4,3,2]];
   var it=pick(D); var form=ri(0,1);
   var frame=pick(["in a Bunsen burner","in a gas furnace","in a camp stove","in an engine","in a laboratory test","as a fuel sample"]);
   function eq(a,o,c,w){function cf(k){return (k===1)?"":(k+" ");} return cf(a)+it[1]+" + "+cf(o)+"O\u2082 \u2192 "+cf(c)+"CO\u2082 + "+cf(w)+"H\u2082O";}

@@ -2117,28 +2117,25 @@ E("u2-05", 2, ["6.1"], 2, "gen", function () {
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. Count the electrons around the named atom in the usual Lewis structure and match the count to the taught octet-case catalogue of 6.1 (complete, incomplete, expanded, duet, odd electron).
+// Cut, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 3, finding F-12): the
+// expanded-octet cases (PCl5, SF6, SF4, PF5, ClF3, XeF4, XeF2, BrF5), the incomplete-octet
+// cases (BF3, BCl3, BBr3, BH3, AlCl3, BeCl2, BeH2) and the odd-electron molecules (NO, NO2,
+// ClO2, ClO) are removed from the deal table; the guide's 6.1 Focus teaches the octet rule
+// with filled valence shells. The cases left are complete octets and hydrogen duets, and the
+// classification solution below no longer names the removed exception families.
 // LEVELBASIS: u2-06=count electrons in the Lewis structure; match the octet case
 E("u2-06", 2, ["6.1"], 2, "gen", function () {
   var sc = [
-    { m: "BF₃", c: "boron", n: 6, k: "an incomplete octet" }, { m: "BCl₃", c: "boron", n: 6, k: "an incomplete octet" },
-    { m: "BeCl₂", c: "beryllium", n: 4, k: "an incomplete octet" }, { m: "BeH₂", c: "beryllium", n: 4, k: "an incomplete octet" },
-    { m: "PCl₅", c: "phosphorus", n: 10, k: "an expanded octet" }, { m: "SF₆", c: "sulfur", n: 12, k: "an expanded octet" },
-    { m: "SF₄", c: "sulfur", n: 10, k: "an expanded octet" }, { m: "PF₅", c: "phosphorus", n: 10, k: "an expanded octet" },
-    { m: "ClF₃", c: "chlorine", n: 10, k: "an expanded octet" }, { m: "XeF₄", c: "xenon", n: 12, k: "an expanded octet" },
     { m: "H₂", c: "hydrogen", n: 2, k: "a duet" }, { m: "HCl", c: "hydrogen", n: 2, k: "a duet" },
-    { m: "CH₄", c: "hydrogen", n: 2, k: "a duet" }, { m: "NO", c: "the molecule as a whole", n: 11, k: "an odd number of valence electrons" },
-    { m: "NO₂", c: "the molecule as a whole", n: 17, k: "an odd number of valence electrons" }, { m: "ClO₂", c: "the molecule as a whole", n: 19, k: "an odd number of valence electrons" },
+    { m: "CH₄", c: "hydrogen", n: 2, k: "a duet" },
     { m: "H₂O", c: "oxygen", n: 8, k: "a complete octet" }, { m: "NH₃", c: "nitrogen", n: 8, k: "a complete octet" },
-    { m: "BBr₃", c: "boron", n: 6, k: "an incomplete octet" }, { m: "BH₃", c: "boron", n: 6, k: "an incomplete octet" },
-    { m: "AlCl₃", c: "aluminium", n: 6, k: "an incomplete octet" }, { m: "XeF₂", c: "xenon", n: 10, k: "an expanded octet" },
-    { m: "BrF₅", c: "bromine", n: 12, k: "an expanded octet" }, { m: "ClO", c: "the molecule as a whole", n: 13, k: "an odd number of valence electrons" },
     { m: "H₂S", c: "sulfur", n: 8, k: "a complete octet" }, { m: "PH₃", c: "phosphorus", n: 8, k: "a complete octet" }
   ];
   var s = pick(sc), q = pick([0, 1]);
   if (q === 0) {
     var kinds = ["an incomplete octet", "an expanded octet", "a duet", "an odd number of valence electrons", "a complete octet"];
     var ds = shuffle(kinds.filter(function (x) { return x !== s.k; })).slice(0, 3);
-    return mcq("In the usual Lewis structure of " + s.m + ", the central case to examine is " + s.c + ". How does this case relate to the octet rule?", s.k, ds, "Count the electrons around the atom named, or count the total valence electrons when the molecule itself is named. In " + s.m + " the count is " + s.n + ", which is described as " + s.k + ". Most atoms in this course follow the octet rule, but incomplete octets, expanded octets, duets for hydrogen and odd electron molecules are recognised exceptions or special cases.", { mol: s.m, kind: s.k });
+    return mcq("In the usual Lewis structure of " + s.m + ", the central case to examine is " + s.c + ". How does this case relate to the octet rule?", s.k, ds, "Count the electrons around the atom named, or count the total valence electrons when the molecule itself is named. In " + s.m + " the count is " + s.n + ", which is described as " + s.k + ". Atoms in this course follow the octet rule, holding eight electrons in their outer shell; hydrogen is the special case, holding a duet of two electrons instead.", { mol: s.m, kind: s.k });
   }
   var ds2 = [], offs = [2, -2, 4, -4, 1], oi = 0;
   while (ds2.length < 3 && oi < offs.length) { var v = s.n + offs[oi++]; if (v > 0 && v !== s.n && ds2.indexOf(String(v)) < 0) ds2.push(String(v)); }
@@ -2162,6 +2159,17 @@ E("u2-07", 2, ["6.2"], 2, "gen", function () {
   return qq;
 });
 
+// Cut and repair, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 3, finding
+// F-13): the combos table below is restricted to combinations with at most four electron
+// regions in total. The [5, 0] combination named in F-13 dealt "trigonal bipyramidal"
+// electron-pair geometry, and deal enumeration for this fix showed [4, 1] and [4, 2] dealt
+// the same out-of-guide name through geoOf(br + lp) ([4, 2] is six regions, where the name
+// is not even the right geometry); the guide's 6.2 Focus lists only linear, trigonal planar,
+// tetrahedral, bent and trigonal pyramidal. The same enumeration exposed a pre-existing
+// wrong-key fault in this entry: shapeOf is written for total electron regions but both
+// branches called it with bonding regions, so shape asks keyed H2O and H2S "linear" and
+// NH3, PCl3, H3O+ and PH3 "bent". The four call sites now pass the total (r and rr), which
+// keys every molecule in the table correctly; no molecule or remaining combination changed.
 E("u2-08", 2, ["6.2"], 2, "gen", function () {
   var names = { "linear": ["linear"], "trigonal planar": ["trigonal planar"], "tetrahedral": ["tetrahedral"], "bent": ["bent", "angular"], "trigonal pyramidal": ["trigonal pyramidal", "pyramidal"], "trigonal bipyramidal": ["trigonal bipyramidal"] };
   var geoOf = function (r) { return r === 2 ? "linear" : r === 3 ? "trigonal planar" : r === 4 ? "tetrahedral" : "trigonal bipyramidal"; };
@@ -2182,16 +2190,16 @@ E("u2-08", 2, ["6.2"], 2, "gen", function () {
       { f: "AlCl₃", br: 3, lp: 0 }, { f: "CHCl₃", br: 4, lp: 0 }
     ];
     var m = pick(ms), r = m.br + m.lp;
-    var ans = askGeo ? geoOf(r) : shapeOf(m.br, m.lp);
+    var ans = askGeo ? geoOf(r) : shapeOf(r, m.lp);
     var prompt = askGeo ? "What is the electron pair geometry of " + m.f + "? Give the name only."
       : "What is the molecular shape of " + m.f + "? Give the name only.";
-    return textq(prompt, names[ans], "The central atom of " + m.f + " has " + m.br + " bonding regions and " + m.lp + " lone pair or pairs, giving " + r + " electron regions in total. The electron pair geometry for " + r + " regions is " + geoOf(r) + ". Ignoring the lone pairs and looking only at the atoms gives the shape " + shapeOf(m.br, m.lp) + ". The name asked for is " + ans + ".", { mol: m.f, geo: askGeo });
+    return textq(prompt, names[ans], "The central atom of " + m.f + " has " + m.br + " bonding regions and " + m.lp + " lone pair or pairs, giving " + r + " electron regions in total. The electron pair geometry for " + r + " regions is " + geoOf(r) + ". Ignoring the lone pairs and looking only at the atoms gives the shape " + shapeOf(r, m.lp) + ". The name asked for is " + ans + ".", { mol: m.f, geo: askGeo });
   }
-  var combos = [[2, 0], [3, 0], [3, 1], [4, 0], [4, 1], [4, 2], [5, 0]];
+  var combos = [[2, 0], [3, 0], [3, 1], [4, 0]];
   var c = pick(combos), br = c[0], lp = c[1], rr = br + lp;
-  var ans2 = askGeo ? geoOf(rr) : shapeOf(br, lp);
+  var ans2 = askGeo ? geoOf(rr) : shapeOf(rr, lp);
   var prompt2 = "A central atom has " + br + " bonding regions and " + lp + " lone pair or pairs. " + (askGeo ? "What is its electron pair geometry? Give the name only." : "What is the molecular shape around it? Give the name only.");
-  return textq(prompt2, names[ans2], "The total number of electron regions is " + br + " + " + lp + " = " + rr + ", so the electron pair geometry is " + geoOf(rr) + ". The shape is found from the positions of the atoms only, with lone pairs left out of the name, which gives " + shapeOf(br, lp) + ". The name asked for is " + ans2 + ".", { br: br, lp: lp, geo: askGeo });
+  return textq(prompt2, names[ans2], "The total number of electron regions is " + br + " + " + lp + " = " + rr + ", so the electron pair geometry is " + geoOf(rr) + ". The shape is found from the positions of the atoms only, with lone pairs left out of the name, which gives " + shapeOf(rr, lp) + ". The name asked for is " + ans2 + ".", { br: br, lp: lp, geo: askGeo });
 });
 
 E("u2-09", 2, ["6.2"], 1, "gen", function () {
@@ -5056,10 +5064,11 @@ E("u3-76-formula-from-structure",3,["7.6"],2,"gen",function(){
 });
 
 /* 7.7 Reactions of organic compounds */
+// Cut, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 3, finding F-15): the benzene case is removed from the fuel table below; benzene is C6H6, past the guide's five-carbon limit for compounds in 7.7 reactions.
 E("u3-77-combustion-coeff",3,["7.7"],2,"gen",function(){
   var D=[
     ["methane","CH\u2084",1,2,1,2],["ethane","C\u2082H\u2086",2,7,4,6],["propane","C\u2083H\u2088",1,5,3,4],["butane","C\u2084H\u2081\u2080",2,13,8,10],["pentane","C\u2085H\u2081\u2082",1,8,5,6],
-    ["ethene","C\u2082H\u2084",1,3,2,2],["propene","C\u2083H\u2086",2,9,6,6],["ethyne","C\u2082H\u2082",2,5,4,2],["propyne","C\u2083H\u2084",1,4,3,2],["benzene","C\u2086H\u2086",2,15,12,6]];
+    ["ethene","C\u2082H\u2084",1,3,2,2],["propene","C\u2083H\u2086",2,9,6,6],["ethyne","C\u2082H\u2082",2,5,4,2],["propyne","C\u2083H\u2084",1,4,3,2]];
   var it=pick(D); var targets=[["O\u2082",it[3],"oxygen"],["CO\u2082",it[4],"carbon dioxide"],["H\u2082O",it[5],"water"]];
   var tg=pick(targets); var form=ri(0,1);
   function cf(k){return (k===1)?"":(k+" ");}
@@ -5070,10 +5079,11 @@ E("u3-77-combustion-coeff",3,["7.7"],2,"gen",function(){
     "Balance the atoms in order: carbon, then hydrogen, then oxygen. For "+it[0]+", the balanced equation needs "+tg[1]+" in front of "+tg[2]+", so the missing coefficient is "+tg[1]+".",
     {fuel:it[0],target:tg[0],form:form});
 });
+// Cut, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 3, finding F-16): the benzene case is removed from the fuel table below; benzene is C6H6, past the guide's five-carbon limit for compounds in 7.7 reactions.
 E("u3-77-combustion-equation",3,["7.7"],2,"gen",function(){
   var D=[
     ["methane","CH\u2084",1,2,1,2],["ethane","C\u2082H\u2086",2,7,4,6],["propane","C\u2083H\u2088",1,5,3,4],["butane","C\u2084H\u2081\u2080",2,13,8,10],["pentane","C\u2085H\u2081\u2082",1,8,5,6],
-    ["ethene","C\u2082H\u2084",1,3,2,2],["propene","C\u2083H\u2086",2,9,6,6],["ethyne","C\u2082H\u2082",2,5,4,2],["propyne","C\u2083H\u2084",1,4,3,2],["benzene","C\u2086H\u2086",2,15,12,6]];
+    ["ethene","C\u2082H\u2084",1,3,2,2],["propene","C\u2083H\u2086",2,9,6,6],["ethyne","C\u2082H\u2082",2,5,4,2],["propyne","C\u2083H\u2084",1,4,3,2]];
   var it=pick(D); var form=ri(0,1);
   var frame=pick(["in a Bunsen burner","in a gas furnace","in a camp stove","in an engine","in a laboratory test","as a fuel sample"]);
   function eq(a,o,c,w){function cf(k){return (k===1)?"":(k+" ");} return cf(a)+it[1]+" + "+cf(o)+"O\u2082 \u2192 "+cf(c)+"CO\u2082 + "+cf(w)+"H\u2082O";}
