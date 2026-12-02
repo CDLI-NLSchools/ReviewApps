@@ -51,7 +51,7 @@ window.COURSES = {
     "PH12.8.1": "Describe how the quantum energy concept explains blackbody radiation and the photoelectric effect",
     "PH12.8.2": "Explain qualitatively and quantitatively the photoelectric effect",
     "PH12.8.3": "Explain the Compton effect using the laws of mechanics, the conservation of momentum, and the nature of light",
-    "PH12.8.4": "Explain qualitatively the Bohr atomic model as a synthesis of classical and quantum concepts",
+    "PH12.8.4": "Explain quantitatively the Bohr atomic model as a synthesis of classical and quantum concepts",
     "PH12.8.5": "Explain the relationship between the energy levels in Bohr's model, the energy difference between the levels, and the energy of the emitted photons",
     "PH12.8.6": "Use the quantum mechanical model to explain natural luminous phenomena",
     "PH12.8.7": "Summarize the evidence for the wave and particle models of light",
@@ -2013,7 +2013,12 @@ window.COURSES = {
      entries), plus the four Chemistry 2202 bridging codes (B.1 to
      B.4), wording carried verbatim from the standalone app's
      curriculum map. The Integrated Skills indicators are out of
-     scope, the same ruling the standalone ships with. */
+     scope, the same ruling the standalone ships with. B.5 was added
+     December 2, 2026 (alignment audit finding C40, Jason's ruling):
+     a Science 1206 review code for the properties of acids and
+     bases, home of the entry formerly tagged 6.1 (u2-61-properties,
+     which assesses Science 1206 SC10.8.4 and carries the bank's
+     pkFlag). */
   indicators: {
     "5.1": "Describe collision theory and its connection to factors involved in altering reaction rates",
     "5.2": "Identify and discuss the properties and factors which affect reaction rate",
@@ -2055,6 +2060,7 @@ window.COURSES = {
     "B.2": "Chemistry 2202 review: concentration and dilution",
     "B.3": "Chemistry 2202 review: stoichiometry and yield",
     "B.4": "Chemistry 2202 review: solubility and equilibrium basics",
+    "B.5": "Science 1206 review: properties of acids and bases",
     "9.1": "Analyze and describe examples where technologies were developed based upon scientific understanding",
     "9.2": "Analyze and describe examples where scientific understanding was enhanced or revised as a result of the invention of a technology",
     "9.3": "Identify and describe science and technology-based careers",
@@ -2146,7 +2152,8 @@ window.COURSES = {
       "B.1",
       "B.2",
       "B.3",
-      "B.4"
+      "B.4",
+      "B.5"
     ]
   },
 

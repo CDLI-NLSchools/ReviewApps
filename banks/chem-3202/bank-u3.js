@@ -70,7 +70,6 @@
 // CRMARKS: u3-76-diagram-parts=2
 // CRMARKS: u3-76-diagram-dh=2
 // CRMARKS: u3-76-diagram-select=2
-// CRMARKS: u3-76-diagram-catalyst=3
 // CRMARKS: u3-76-diagram-two-step=3
 // CRMARKS: u3-77-curve-read=3
 // CRMARKS: u3-77-phase-concept=2
@@ -130,7 +129,6 @@
 // BIMODAL: u3-76-diagram-parts=a
 // BIMODAL: u3-76-diagram-dh=a
 // BIMODAL: u3-76-diagram-select=b
-// BIMODAL: u3-76-diagram-catalyst=b
 // BIMODAL: u3-76-diagram-two-step=a
 // BIMODAL: u3-77-curve-read=b
 // BIMODAL: u3-77-phase-concept=b
@@ -184,19 +182,6 @@ E("u3-71-forms",3,["7.1"],1,"var",varset([
   }
 ]));
 
-E("u3-71-conversion",3,["7.1"],2,"gen",function(){
-  var v=pick([
-    {d:"a burning candle lighting a room",a:"Chemical potential energy \u2192 thermal energy and light (radiant energy)",w:["Kinetic energy \u2192 chemical potential energy","Electrical energy \u2192 chemical potential energy","Radiant energy \u2192 gravitational potential energy"]},
-    {d:"a plant carrying out photosynthesis",a:"Radiant energy (sunlight) \u2192 chemical potential energy stored in glucose",w:["Chemical potential energy \u2192 radiant energy leaving the plant","Thermal energy \u2192 kinetic energy of the leaves","Electrical energy \u2192 chemical potential energy"]},
-    {d:"a battery-powered flashlight switched on",a:"Chemical potential energy \u2192 electrical energy \u2192 radiant energy and thermal energy",w:["Radiant energy \u2192 electrical energy \u2192 chemical energy","Kinetic energy \u2192 electrical energy \u2192 chemical energy","Electrical energy \u2192 chemical energy \u2192 radiant energy"]},
-    {d:"a hydroelectric dam generating power",a:"Gravitational potential energy \u2192 kinetic energy of water \u2192 electrical energy",w:["Electrical energy \u2192 kinetic energy \u2192 gravitational potential energy","Chemical potential energy \u2192 electrical energy directly","Kinetic energy \u2192 chemical potential energy \u2192 electrical energy"]},
-    {d:"a car engine driving the wheels",a:"Chemical potential energy of the fuel \u2192 thermal energy \u2192 kinetic energy of the car",w:["Kinetic energy of the fuel \u2192 chemical potential energy \u2192 thermal energy","Electrical energy \u2192 chemical potential energy \u2192 kinetic energy","Thermal energy \u2192 chemical potential energy \u2192 kinetic energy"]}
-  ]);
-  var t=ri(10,30);
-  return mcq("At an ambient temperature of "+t+" \u00B0C, consider "+v.d+". Which chain correctly describes the energy conversions?",
-    v.a,v.w,
-    "Energy changes form but the total is conserved. Tracing the stored energy through its conversions gives: <b>"+v.a+"</b>.",{t:t});
-});
 
 // LEVEL: 2 - Applying the particle model to a concrete thermal contact rather than reciting definitions.
 // VARIANTS: Two asks at equal mix: (a) direction of heat flow and final thermal equilibrium state; (b) particle-level meaning of the shared final temperature.
@@ -295,10 +280,75 @@ E("u3-71-stored-or-motion",3,["7.1"],1,"var",varset([
   }
 ]));
 
+
+// LEVEL: 2 - Separating temperature (average particle kinetic energy) from heat and total thermal energy.
+// VARIANTS: Three fixed variants: (a) what temperature measures; (b) large cool sample vs small hot sample; (c) two objects at the same temperature in contact.
+// LENGTHS: key=102, distractors=103,103,103
+// LENGTHS: key=107, distractors=103,101,105
+// LENGTHS: key=107, distractors=104,106,104
+E("u3-71-heat-vs-temp",3,["7.1"],2,"var",varset([
+  function(){
+    var key="Temperature measures the average kinetic energy of the particles, not the total energy in a sample.";
+    return mcq("Which statement accurately distinguishes temperature from the thermal energy contained in a sample of matter?",
+      key,
+      [
+        "Temperature measures the total kinetic energy of all particles combined, regardless of sample mass.",
+        "Temperature measures the amount of heat substance stored inside an object that flows out on contact.",
+        "Temperature measures the potential energy stored in chemical bonds rather than any particle motion."
+      ],
+      "Temperature depends only on the average kinetic energy per particle, whereas total thermal energy also depends on the number of particles present. Therefore, <b>"+key+"</b>.",
+      {variant:1});
+  },
+  function(){
+    var key="The large bucket can hold more total thermal energy because total energy depends on mass and temperature.";
+    return mcq("A large bucket holds 20 kg of water at 25 °C, while a small cup holds 0.20 kg of water at 80 °C. How do their energies compare?",
+      key,
+      [
+        "The small cup holds more total thermal energy because the hotter sample always contains more energy.",
+        "Both samples hold the exact same total thermal energy because both are made of pure liquid water.",
+        "The large bucket has a higher average particle kinetic energy because its total mass is much larger."
+      ],
+      "Although particles in the 80 °C cup have higher average kinetic energy, the bucket has 100 times as many particles, giving it far greater total thermal energy. Therefore, <b>"+key+"</b>.",
+      {variant:2});
+  },
+  function(){
+    var key="No net heat flows between them because heat is energy in transfer driven by a temperature difference.";
+    return mcq("A copper block at 22 °C is placed against an iron block at 22 °C inside an insulated box. What happens next?",
+      key,
+      [
+        "All particle motion in both blocks stops immediately because the two temperatures are now identical.",
+        "Heat flows from the denser metal to the less dense metal until each block holds equal heat content.",
+        "A steady quantity of heat flows back and forth because every object contains a fixed store of heat."
+      ],
+      "Heat is thermal energy transferred due to a temperature difference; when two objects are at the same temperature, particle collisions continue equally in both directions with zero net transfer. Therefore, <b>"+key+"</b>.",
+      {variant:3});
+  }
+]));
+
+/* ---------- 7.2 Distinguish between a system and surroundings and the relationship of each to the universe ---------- */
+
+// Dec 2, 2026 (audit fixes C35, C36): this entry and u3-71-chem-chains were retagged 7.1 to 7.2 and moved to the 7.2
+// section. Their variants trace energy-conversion chains, which sit in 7.2's conservation-of-energy discussion;
+// they carry none of 7.1's temperature, heat or particle-model content.
+E("u3-71-conversion",3,["7.2"],2,"gen",function(){
+  var v=pick([
+    {d:"a burning candle lighting a room",a:"Chemical potential energy \u2192 thermal energy and light (radiant energy)",w:["Kinetic energy \u2192 chemical potential energy","Electrical energy \u2192 chemical potential energy","Radiant energy \u2192 gravitational potential energy"]},
+    {d:"a plant carrying out photosynthesis",a:"Radiant energy (sunlight) \u2192 chemical potential energy stored in glucose",w:["Chemical potential energy \u2192 radiant energy leaving the plant","Thermal energy \u2192 kinetic energy of the leaves","Electrical energy \u2192 chemical potential energy"]},
+    {d:"a battery-powered flashlight switched on",a:"Chemical potential energy \u2192 electrical energy \u2192 radiant energy and thermal energy",w:["Radiant energy \u2192 electrical energy \u2192 chemical energy","Kinetic energy \u2192 electrical energy \u2192 chemical energy","Electrical energy \u2192 chemical energy \u2192 radiant energy"]},
+    {d:"a hydroelectric dam generating power",a:"Gravitational potential energy \u2192 kinetic energy of water \u2192 electrical energy",w:["Electrical energy \u2192 kinetic energy \u2192 gravitational potential energy","Chemical potential energy \u2192 electrical energy directly","Kinetic energy \u2192 chemical potential energy \u2192 electrical energy"]},
+    {d:"a car engine driving the wheels",a:"Chemical potential energy of the fuel \u2192 thermal energy \u2192 kinetic energy of the car",w:["Kinetic energy of the fuel \u2192 chemical potential energy \u2192 thermal energy","Electrical energy \u2192 chemical potential energy \u2192 kinetic energy","Thermal energy \u2192 chemical potential energy \u2192 kinetic energy"]}
+  ]);
+  var t=ri(10,30);
+  return mcq("At an ambient temperature of "+t+" \u00B0C, consider "+v.d+". Which chain correctly describes the energy conversions?",
+    v.a,v.w,
+    "Energy changes form but the total is conserved. Tracing the stored energy through its conversions gives: <b>"+v.a+"</b>.",{t:t});
+});
+
+// Dec 2, 2026 (audit fix C36): retagged 7.1 to 7.2, as for u3-71-conversion above.
 // LEVEL: 2 - Tracing energy conversion chains across thermochemistry processes.
 // VARIANTS: Five contexts at equal mix: chemical hand warmer, glow stick, electric kettle, solar panel charging a battery, gas stove burner.
 // LENGTHS: key=43, distractors=43,34,42
-E("u3-71-chem-chains",3,["7.1"],2,"gen",function(){
+E("u3-71-chem-chains",3,["7.2"],2,"gen",function(){
   var cases=[
     {
       ctx:"a disposable iron-powder chemical hand warmer warming a skier's hands",
@@ -357,52 +407,6 @@ E("u3-71-chem-chains",3,["7.1"],2,"gen",function(){
     c.exp+" The chain is <b>"+c.key+"</b>.",
     {ctx:c.ctx});
 });
-
-// LEVEL: 2 - Separating temperature (average particle kinetic energy) from heat and total thermal energy.
-// VARIANTS: Three fixed variants: (a) what temperature measures; (b) large cool sample vs small hot sample; (c) two objects at the same temperature in contact.
-// LENGTHS: key=102, distractors=103,103,103
-// LENGTHS: key=107, distractors=103,101,105
-// LENGTHS: key=107, distractors=104,106,104
-E("u3-71-heat-vs-temp",3,["7.1"],2,"var",varset([
-  function(){
-    var key="Temperature measures the average kinetic energy of the particles, not the total energy in a sample.";
-    return mcq("Which statement accurately distinguishes temperature from the thermal energy contained in a sample of matter?",
-      key,
-      [
-        "Temperature measures the total kinetic energy of all particles combined, regardless of sample mass.",
-        "Temperature measures the amount of heat substance stored inside an object that flows out on contact.",
-        "Temperature measures the potential energy stored in chemical bonds rather than any particle motion."
-      ],
-      "Temperature depends only on the average kinetic energy per particle, whereas total thermal energy also depends on the number of particles present. Therefore, <b>"+key+"</b>.",
-      {variant:1});
-  },
-  function(){
-    var key="The large bucket can hold more total thermal energy because total energy depends on mass and temperature.";
-    return mcq("A large bucket holds 20 kg of water at 25 °C, while a small cup holds 0.20 kg of water at 80 °C. How do their energies compare?",
-      key,
-      [
-        "The small cup holds more total thermal energy because the hotter sample always contains more energy.",
-        "Both samples hold the exact same total thermal energy because both are made of pure liquid water.",
-        "The large bucket has a higher average particle kinetic energy because its total mass is much larger."
-      ],
-      "Although particles in the 80 °C cup have higher average kinetic energy, the bucket has 100 times as many particles, giving it far greater total thermal energy. Therefore, <b>"+key+"</b>.",
-      {variant:2});
-  },
-  function(){
-    var key="No net heat flows between them because heat is energy in transfer driven by a temperature difference.";
-    return mcq("A copper block at 22 °C is placed against an iron block at 22 °C inside an insulated box. What happens next?",
-      key,
-      [
-        "All particle motion in both blocks stops immediately because the two temperatures are now identical.",
-        "Heat flows from the denser metal to the less dense metal until each block holds equal heat content.",
-        "A steady quantity of heat flows back and forth because every object contains a fixed store of heat."
-      ],
-      "Heat is thermal energy transferred due to a temperature difference; when two objects are at the same temperature, particle collisions continue equally in both directions with zero net transfer. Therefore, <b>"+key+"</b>.",
-      {variant:3});
-  }
-]));
-
-/* ---------- 7.2 Distinguish between a system and surroundings and the relationship of each to the universe ---------- */
 
 E("u3-72-system-types",3,["7.2"],1,"var",varset([
   function(){
@@ -1055,25 +1059,6 @@ E("u3-75-q-vs-dh",3,["7.5"],2,"var",varset([
   }
 ]));
 
-E("u3-75-calorimeter-types",3,["7.5"],2,"gen",function(){
-  var bomb=Math.random()<0.5;
-  var v=pick([100,150,200,250]);
-  var tp=ri(15,30);
-  if(bomb){
-    return mcq("At "+tp+" \u00B0C, a "+v+" mL coffee-cup calorimeter is open to the air and used for a reaction in solution. A bomb calorimeter is sealed and rigid. Which statement is correct?",
-      "The coffee-cup calorimeter works at constant pressure, so it measures \u0394H directly; the bomb works at constant volume",
-      ["The coffee-cup calorimeter works at constant volume, so it measures \u0394H directly",
-       "Both instruments work at constant pressure",
-       "The bomb calorimeter is used mainly for reactions in solution"],
-      "The open cup is exposed to the atmosphere, so the pressure stays constant and the heat measured is \u0394H. The sealed, rigid bomb holds volume constant instead. <b>Constant pressure for the cup, constant volume for the bomb</b>.",{});
-  }
-  return mcq("At "+tp+" \u00B0C, a fuel sample is burned in a bomb calorimeter (containing a measured mass of water) to find its energy content. The bomb is the right choice mainly because",
-    "Its sealed, rigid design prevents matter loss and expansion work, so the heat measured captures the full energy change of the combustion",
-    ["It is open to the air, so the pressure stays constant",
-     "It lets the hot gases escape so they do not disturb the thermometer",
-     "It uses a larger mass of water than any other calorimeter"],
-    "Combustion produces hot, expanding gases. The rigid sealed bomb keeps everything in and forbids expansion work, so the temperature rise of the water accounts for the energy change. <b>The sealed, rigid design is the point</b>.",{});
-});
 
 E("u3-75-qp-statement",3,["7.5"],1,"var",varset([
   function(){
@@ -1102,24 +1087,28 @@ E("u3-75-qp-statement",3,["7.5"],1,"var",varset([
   }
 ]));
 
+// Dec 2, 2026 (audit fix C22): rebuilt in scope. The old entry assessed expansion and compression work, a concept that appears nowhere in 7.5's Focus for Learning (the six definitions, \u0394H at constant pressure, thermochemical notation) or elsewhere in the Unit 3 guide material. The entry now deals the 7.5 definitions and the reading of thermochemical notation. The id is retained.
 E("u3-75-work-sign",3,["7.5"],2,"gen",function(){
-  var dir=Math.random()<0.5;
-  var L=pick([0.5,1.0,1.5,2.0]);
-  var tp=ri(15,35);
-  if(dir){
-    return mcq("During a reaction in a piston at "+tp+" \u00B0C, the gas volume increases by "+gF(L)+" L as the products form. Which statement about work is correct?",
-      "The system does work on the surroundings, so part of the reaction's energy leaves as work rather than heat",
-      ["The surroundings do work on the system, adding energy to it",
-       "No work is done, because gases cannot push pistons",
-       "The work done increases the enthalpy of the products"],
-      "The expanding gas pushes the piston outward: the system spends energy on the surroundings. That energy is work, and it is separate from the heat transferred. <b>The system does work on the surroundings</b>.",{L:L});
-  }
-  return mcq("A gas in a piston at "+tp+" \u00B0C is compressed by "+gF(L)+" L when the surroundings push the piston in. Which statement about work is correct?",
-    "The surroundings do work on the system, adding energy to the system",
-    ["The system does work on the surroundings, losing energy",
-     "No work is done, because the volume change is small",
-     "Compression destroys energy, lowering the total"],
-    "Pushing the piston in means the surroundings spend energy on the gas: work is done on the system and its energy increases. <b>The surroundings do work on the system</b>.",{L:L});
+  var cases=[
+    {q:"The energy required to break one mole of a given bond in the gas phase is defined as the",
+     a:"Bond energy",
+     w:["Molar enthalpy","Heat of reaction","Enthalpy"],
+     s:"The definition names the energy tied to one mole of a specified bond in the gas phase. That term is <b>bond energy</b>."},
+    {q:"A reaction absorbs heat from the surroundings as it proceeds, and its \u0394H is positive. By definition, the reaction is",
+     a:"Endothermic",
+     w:["Exothermic","A combustion","At constant volume"],
+     s:"Absorbing heat from the surroundings is the defining feature, and it makes \u0394H positive. The reaction is <b>endothermic</b>."},
+    {q:"In the thermochemical equation CH\u2084(g) + 2 O\u2082(g) \u2192 CO\u2082(g) + 2 H\u2082O(l), \u0394H = \u2212890 kJ, the value \u2212890 kJ is the heat change when",
+     a:"1 mol of CH\u2084 burns completely, at constant pressure",
+     w:["1 g of CH\u2084 burns completely, at constant pressure","2 mol of CH\u2084 burn completely, at constant volume","Any amount of CH\u2084 burns, at any pressure"],
+     s:"A thermochemical equation is written for the amounts in the equation as written, so its \u0394H belongs to 1 mol of CH\u2084 here, and \u0394H is by definition the heat change at constant pressure. The value is the heat change when <b>1 mol of CH\u2084 burns completely, at constant pressure</b>."},
+    {q:"The enthalpy change for a process, reported in kJ per mole of a named substance that reacts or forms, is called its",
+     a:"Molar enthalpy",
+     w:["Bond energy","Heat capacity","Enthalpy of the system"],
+     s:"Reporting the enthalpy change per mole of a specified substance is exactly what the term means. It is the <b>molar enthalpy</b>."}
+  ];
+  var c=pick(cases);
+  return mcq(c.q,c.a,c.w,c.s,{});
 });
 
 E("u3-75-sign-judgement",3,["7.5"],2,"gen",function(){
@@ -1363,28 +1352,6 @@ E("u3-76-diagram-select",3,["7.6"],2,"var",varset([
   }
 ]));
 
-// LEVEL: 3 - Distinguishing kinetics (activation energy lowering) from thermodynamics (unchanged ΔH and endpoint levels) on a catalyst diagram.
-// VARIANTS: Uncatalyzed activation energy (90, 110, 130, 150 kJ) paired with catalyst drop (30, 45, 60 kJ).
-// LENGTHS: key=113, distractors=107,104,100
-// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The taught reading of a catalyzed potential energy curve (Ea falls, ΔH and both plateau levels unchanged), with both Ea values stated in the stem; 7.6 names interpreting these diagrams.
-// LEVELBASIS: u3-76-diagram-catalyst=the taught reading of a catalyzed curve; both Ea values stated in the stem
-E("u3-76-diagram-catalyst",3,["7.6"],2,"gen",function(){
-  var peak=pick([90,110,130,150]);
-  var drop=pick([30,45,60]);
-  var catPeak=peak-drop;
-  var key="The catalyst lowers Ea from "+peak+" kJ to "+catPeak+" kJ and speeds the reaction, while ΔH and both levels stay unchanged.";
-  var ds=[
-    "The catalyst lowers Ea from "+peak+" kJ to "+catPeak+" kJ and makes ΔH more negative by "+drop+" kJ at the products.",
-    "The catalyst keeps Ea at "+peak+" kJ while lowering the product plateau by "+drop+" kJ to release extra heat.",
-    "The catalyst raises Ea from "+catPeak+" kJ to "+peak+" kJ, slowing the reaction while leaving ΔH unchanged."
-  ];
-  var q=mcq("The diagram compares the same exothermic reaction without a catalyst (solid curve, Ea = "+peak+" kJ) and with a catalyst (dashed curve, Ea = "+catPeak+" kJ). What does adding the catalyst change, and what does it leave unchanged?",
-    key,ds,
-    "A catalyst provides an alternative pathway with a lower transition-state barrier, reducing Ea from "+peak+" kJ to "+catPeak+" kJ (a drop of "+drop+" kJ) so the reaction proceeds faster. Because the reactant and product plateaus do not move, ΔH is unchanged. Therefore, <b>"+key+"</b>.",
-    {peak:peak,drop:drop,catPeak:catPeak});
-  q.figure=c32catSVG(peak,drop);
-  return q;
-});
 
 // LEVEL: 3 - Determining overall ΔH across a two-step reaction profile through an intermediate.
 // VARIANTS: Five dealt energy levels (reactants, peak 1, intermediate, peak 2, products) with exothermic or endothermic overall ΔH.
@@ -1901,6 +1868,29 @@ E("u3-79-precision",3,["7.9"],1,"gen",function(){
 });
 
 /* ---------- 7.10 Compare the molar enthalpies of several combustion reactions involving organic compounds ---------- */
+
+// Dec 2, 2026 (audit fix C37): retagged 7.5 to 7.10 and moved to the 7.10 section. The stem asks only about calorimeter
+// hardware (a bomb calorimeter is sealed and rigid) and defines none of 7.5's six terms; bomb calorimeters are named in
+// 7.10's Focus for Learning.
+E("u3-75-calorimeter-types",3,["7.10"],2,"gen",function(){
+  var bomb=Math.random()<0.5;
+  var v=pick([100,150,200,250]);
+  var tp=ri(15,30);
+  if(bomb){
+    return mcq("At "+tp+" \u00B0C, a "+v+" mL coffee-cup calorimeter is open to the air and used for a reaction in solution. A bomb calorimeter is sealed and rigid. Which statement is correct?",
+      "The coffee-cup calorimeter works at constant pressure, so it measures \u0394H directly; the bomb works at constant volume",
+      ["The coffee-cup calorimeter works at constant volume, so it measures \u0394H directly",
+       "Both instruments work at constant pressure",
+       "The bomb calorimeter is used mainly for reactions in solution"],
+      "The open cup is exposed to the atmosphere, so the pressure stays constant and the heat measured is \u0394H. The sealed, rigid bomb holds volume constant instead. <b>Constant pressure for the cup, constant volume for the bomb</b>.",{});
+  }
+  return mcq("At "+tp+" \u00B0C, a fuel sample is burned in a bomb calorimeter (containing a measured mass of water) to find its energy content. The bomb is the right choice mainly because",
+    "Its sealed, rigid design prevents matter loss and expansion work, so the heat measured captures the full energy change of the combustion",
+    ["It is open to the air, so the pressure stays constant",
+     "It lets the hot gases escape so they do not disturb the thermometer",
+     "It uses a larger mass of water than any other calorimeter"],
+    "Combustion produces hot, expanding gases. The rigid sealed bomb keeps everything in and forbids expansion work, so the temperature rise of the water accounts for the energy change. <b>The sealed, rigid design is the point</b>.",{});
+});
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. q = mcΔT, moles from the fuel mass, ΔH = -q/n: the taught calorimetry chain.
 // LEVELBASIS: u3-710-calorimetry-molar=q = mcΔT, then moles, then ΔH = -q/n; the taught calorimetry chain
@@ -2496,7 +2486,8 @@ E("u3-74-mc-find-mass",3,["7.4"],2,"gen",function(){
     "Rearrange q = mc\u0394T to m = q / (c\u0394T) = "+t3sf(q*1000)+" J / ("+t3sf(s[1])+" J/(g\u00B7\u00B0C) \u00D7 "+t3sf(dt)+" \u00B0C) = <b>"+o.c+"</b>.",{sub:s[0],dt:dt,q:q});
 });
 
-var T3_FUELS=[["methane",16.05,890],["propane",44.11,2220],["butane",58.14,2878],["ethanol",46.08,1367],["methanol",32.05,726],["octane",114.26,5471],["hydrogen",2.02,286],["glucose",180.18,2805]];
+// Dec 2, 2026 (audit fixes C26, C27): hydrogen left the shared fuel table. Indicator 7.10 is limited to combustion reactions involving organic compounds, and hydrogen is not an organic compound. Only the two u3-710-mc entries below draw on this table.
+var T3_FUELS=[["methane",16.05,890],["propane",44.11,2220],["butane",58.14,2878],["ethanol",46.08,1367],["methanol",32.05,726],["octane",114.26,5471],["glucose",180.18,2805]];
 
 // Level 3 audit Nov 29, 2026: Mixed, retagged 3 to 2. The per-gram deals are two divisions and a comparison, but the per-mole deals ask only which of two handed-over molar enthalpies is larger, so the varset splits across the boundary.
 // LEVELBASIS: u3-710-mc-per-mole-or-gram=per-gram deals divide and compare; per-mole deals compare the handed-over values directly

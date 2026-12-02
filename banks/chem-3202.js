@@ -17,6 +17,7 @@
 // Unit 4, all attach-only with no stem, answer, or solution changes.
 // CRMARKS: u1-53-ea-reverse=3
 // CRMARKS: u1-54-mechanism-analysis=4
+// CRMARKS: u3-76-diagram-catalyst=3
 // CRMARKS: u1-56-k-calc=3
 // CRMARKS: u1-56-ice-k=4
 // CRMARKS: u1-57-shift-predict=2
@@ -41,6 +42,7 @@
 // CRMARKS: u1-56-omit-solids=2
 // CRMARKS: u1-57-temperature-k=3
 // BIMODAL: u1-54-mechanism-analysis=b
+// BIMODAL: u3-76-diagram-catalyst=b
 // BIMODAL: u1-57-shift-predict=a
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // BIMODAL: u1-51-collision-conditions=b
@@ -870,17 +872,10 @@ E("u1-54-overall-reaction",1,["5.4"],2,"gen",function(){
     "Add the steps together, then cancel any species that appears on both sides. The intermediate cancels completely, leaving the overall reaction: <b>"+m.overall+"</b>.",{});
 });
 
-// Level 3 audit Nov 29, 2026: Mixed, retagged 3 to 2. Most deals bundle two taught identifications (the intermediate; the slow step as rate-determining); the claim variant judges rate-law membership by the taught rate-determining-step rule, so no deal needs a path found fresh.
-// LEVELBASIS: u1-54-mechanism-analysis=two taught identifications bundled in most deals; the claim variant applies the taught rate-determining-step rule
+// Level 3 audit Nov 29, 2026: Mixed, retagged 3 to 2. Deals bundle two taught identifications (the intermediate; the slow step as rate-determining).
+// Dec 2, 2026 (audit fix C21): the two claim variants left the entry. They judged rate-law membership (species that appear only in fast steps do not appear in the rate law), which 5.4's Focus for Learning does not include; it requires identifying intermediates, catalysts and the rate-determining step, and writing the overall reaction.
+// LEVELBASIS: u1-54-mechanism-analysis=two taught identifications bundled: the intermediate, and the slow step as rate-determining
 E("u1-54-mechanism-analysis",1,["5.4"],2,"var",varset([
-  function(){
-    return mcq("A reaction proceeds by the mechanism:\nStep 1: A + B \u2192 C + D (fast)\nStep 2: C + E \u2192 F + G (slow)\nStep 3: D + H \u2192 F + A (fast)\nA student claims that doubling the concentration of B will noticeably speed up the overall reaction, because B is a reactant in the first step. Is the claim correct?",
-      "No. The first step is fast, and the overall rate is set by the slow second step, in which B does not appear",
-      ["Yes. Every reactant in the mechanism appears in the rate law",
-       "Yes. Doubling any reactant concentration always doubles the overall rate",
-       "No. Changing any concentration has no effect once a mechanism has more than one step"],
-      "The overall rate is governed by the rate-determining step, here the slow second step. Species that appear only in fast steps do not appear in the rate law, so changing [B] has a negligible effect on the overall rate. The claim is not correct.",{});
-  },
   function(){
     return mcq("A reaction proceeds by the mechanism:\nStep 1: A + B \u2192 C + D (fast)\nStep 2: C + E \u2192 F + G (slow)\nStep 3: D + H \u2192 F + A (fast)\nWhich species is an intermediate, and which step is rate-determining?",
       "C is the intermediate, and step 2 is rate-determining",
@@ -888,14 +883,6 @@ E("u1-54-mechanism-analysis",1,["5.4"],2,"var",varset([
        "E is the intermediate, and step 2 is rate-determining",
        "B is the catalyst, and step 3 is rate-determining"],
       "An intermediate is made in one step and consumed in another: C is produced in step 1 and consumed in step 2. (A appears as a reactant in step 1 and a product in step 3, which makes A the catalyst, not B.) The rate-determining step is the slow step, step 2. <b>C is the intermediate, and step 2 is rate-determining</b>.",{});
-  },
-  function(){
-    return mcq("A reaction proceeds by the mechanism:\nStep 1: P + Q \u2192 R + S (fast)\nStep 2: R + T \u2192 U + V (slow)\nStep 3: S + W \u2192 U + P (fast)\nA student claims that doubling the concentration of Q will noticeably speed up the overall reaction, because Q is a reactant in the first step. Is the claim correct?",
-      "No. The first step is fast, and the overall rate is set by the slow second step, in which Q does not appear",
-      ["Yes. Every reactant in the mechanism appears in the rate law",
-       "Yes. Doubling any reactant concentration always doubles the overall rate",
-       "No. A three-step mechanism has no rate-determining step"],
-      "The overall rate is governed by the rate-determining step, here the slow second step. Species that appear only in fast steps do not appear in the rate law, so changing [Q] has a negligible effect on the overall rate. The claim is not correct.",{});
   },
   function(){
     return mcq("A reaction proceeds by the mechanism:\nStep 1: P + Q \u2192 R + S (fast)\nStep 2: R + T \u2192 U + V (slow)\nStep 3: S + W \u2192 U + P (fast)\nWhich species is an intermediate, and which step is rate-determining?",
@@ -906,6 +893,30 @@ E("u1-54-mechanism-analysis",1,["5.4"],2,"var",varset([
       "An intermediate is made in one step and consumed in another: R is produced in step 1 and consumed in step 2. (P appears as a reactant in step 1 and a product in step 3, which makes P the catalyst, not Q.) The rate-determining step is the slow step, step 2. <b>R is the intermediate, and step 2 is rate-determining</b>.",{});
   }
 ]));
+
+// Dec 2, 2026 (audit fix C38): moved here from bank-u3.js and retagged 7.6 to 5.4. The key assesses a catalyst's effect on rate and barrier; a catalyst's role is 5.4's statement and is not in 7.6's Focus for Learning. The entry id is retained.
+// LEVEL: 3 - Distinguishing kinetics (activation energy lowering) from thermodynamics (unchanged \u0394H and endpoint levels) on a catalyst diagram.
+// VARIANTS: Uncatalyzed activation energy (90, 110, 130, 150 kJ) paired with catalyst drop (30, 45, 60 kJ).
+// LENGTHS: key=113, distractors=107,104,100
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The taught reading of a catalyzed potential energy curve (Ea falls, \u0394H and both plateau levels unchanged), with both Ea values stated in the stem.
+// LEVELBASIS: u3-76-diagram-catalyst=the taught reading of a catalyzed curve; both Ea values stated in the stem
+E("u3-76-diagram-catalyst",1,["5.4"],2,"gen",function(){
+  var peak=pick([90,110,130,150]);
+  var drop=pick([30,45,60]);
+  var catPeak=peak-drop;
+  var key="The catalyst lowers Ea from "+peak+" kJ to "+catPeak+" kJ and speeds the reaction, while ΔH and both levels stay unchanged.";
+  var ds=[
+    "The catalyst lowers Ea from "+peak+" kJ to "+catPeak+" kJ and makes ΔH more negative by "+drop+" kJ at the products.",
+    "The catalyst keeps Ea at "+peak+" kJ while lowering the product plateau by "+drop+" kJ to release extra heat.",
+    "The catalyst raises Ea from "+catPeak+" kJ to "+peak+" kJ, slowing the reaction while leaving ΔH unchanged."
+  ];
+  var q=mcq("The diagram compares the same exothermic reaction without a catalyst (solid curve, Ea = "+peak+" kJ) and with a catalyst (dashed curve, Ea = "+catPeak+" kJ). What does adding the catalyst change, and what does it leave unchanged?",
+    key,ds,
+    "A catalyst provides an alternative pathway with a lower transition-state barrier, reducing Ea from "+peak+" kJ to "+catPeak+" kJ (a drop of "+drop+" kJ) so the reaction proceeds faster. Because the reactant and product plateaus do not move, ΔH is unchanged. Therefore, <b>"+key+"</b>.",
+    {peak:peak,drop:drop,catPeak:catPeak});
+  q.figure=c32catSVG(peak,drop);
+  return q;
+});
 
 /* ---------- 5.5 Dynamic equilibrium ---------- */
 
@@ -943,9 +954,9 @@ E("u1-55-not-equilibrium",1,["5.5"],2,"var",varset([
   },
   function(){
     return mcq("Which statement about a system at equilibrium is FALSE?",
-      "Adding a catalyst shifts the equilibrium toward the products",
-      ["A catalyst does not change the value of K","A catalyst speeds up the forward and reverse reactions equally","A catalyst helps the system reach equilibrium sooner"],
-      "A catalyst speeds both directions equally, so it cannot shift the position of equilibrium or change K. The false statement is the claim that it shifts the equilibrium toward the products.",{});
+      "Equilibrium can be reached only by starting with reactants; starting with products alone can never produce an equilibrium",
+      ["At equilibrium, the forward and reverse reactions occur at equal rates","A closed system can reach the same equilibrium starting from the product side","At equilibrium, concentrations remain constant unless the conditions change"],
+      "Equilibrium is a balance of rates, not a direction of approach: in a closed system the same equilibrium state can be reached starting from reactants, from products, or from a mixture of the two. The false statement is the claim that only a reactant start can reach it.",{});
   }
 ]));
 
@@ -1206,10 +1217,10 @@ E("u1-57-catalyst-equilibrium",1,["5.7"],1,"var",varset([
   }
 ]));
 
-// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Both scenario families are the unit's standard pressure cautions (inert gas at constant volume; equal moles of gas on both sides), recognized rather than diagnosed fresh.
-// LEVELBASIS: u1-57-pressure-nuance=the unit's two standard pressure cautions, recognized in option form
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Dec 2, 2026 (audit fix C18): the inert-gas family left the entry (the guide states that the effect of the addition of inert gases is not an expectation of this course) and was replaced by the unequal-moles volume-change family; both remaining families are pressure effects 5.7 carries, recognized rather than diagnosed fresh.
+// LEVELBASIS: u1-57-pressure-nuance=the guide's pressure effects for 5.7, recognized in option form: a volume change shifts an equilibrium with unequal gas moles toward the side with fewer molecules; equal gas moles on both sides means no shift
 E("u1-57-pressure-nuance",1,["5.7"],2,"gen",function(){
-  var fam=pick(["equal","inert"]);
+  var fam=pick(["equal","moles"]);
   var t=pick([350,400,450,500]);
   if(fam==="equal"){
     var p0=pick([100,150,200,250,300,400,500,600]),frac=pick(["half","a third","a quarter"]);
@@ -1220,13 +1231,22 @@ E("u1-57-pressure-nuance",1,["5.7"],2,"gen",function(){
        "The student is right: compression always favours the side with more molecules"],
       "Pressure changes shift an equilibrium only when the two sides have different numbers of gas molecules. Here both sides have 2 mol of gas, so no side is favoured and there is no shift, even though the pressure rose sharply. The student is wrong.",{fam:fam,p0:p0});
   }
-  var vol=pick([1.00,2.00,5.00,10.0]),add=pick([50,80,100,150,200,250,300,400]);
-  return mcq("The equilibrium N\u2082(g) + 3 H\u2082(g) \u21CC 2 NH\u2083(g) is established in a "+gF(vol)+" L container at "+t+" \u00B0C. Argon gas is pumped in, raising the total pressure by "+add+" kPa, while the volume is kept constant. Which statement is correct?",
-    "There is no shift: the concentrations of N\u2082, H\u2082 and NH\u2083 are unchanged, because the volume did not change",
-    ["The equilibrium shifts right, because the total pressure increased",
-     "The equilibrium shifts left, because argon dilutes the reacting gases",
-     "The equilibrium shifts right, because argon acts as a catalyst"],
-    "What matters for the equilibrium is the concentrations (partial pressures) of the reacting gases, not the total pressure. At constant volume the argon changes none of them, so there is no shift. A pressure shift requires a volume change. There is no shift.",{fam:fam,vol:vol});
+  var dir=Math.random()<0.5;
+  var p0=pick([100,150,200,250,300,400,500,600]);
+  if(dir){
+    return mcq("The equilibrium N\u2082(g) + 3 H\u2082(g) \u21CC 2 NH\u2083(g) is established in a container at "+t+" \u00B0C and "+p0+" kPa. The mixture is compressed into a smaller volume, raising the pressure. Which judgement is correct?",
+      "The equilibrium shifts toward the products: the reactant side has 4 mol of gas and the product side has 2 mol, so forming NH\u2083 reduces the number of gas molecules and partly relieves the added pressure",
+      ["The equilibrium shifts toward the reactants, because higher pressure always favours the side with more molecules",
+       "There is no shift, because a pressure change never affects an equilibrium",
+       "The equilibrium shifts toward the products, because compression increases the value of K"],
+      "A volume change shifts an equilibrium when the two sides have different numbers of gas molecules: compression favours the side with fewer. Here 4 mol of reactant gas form 2 mol of product gas, so compression shifts the equilibrium toward NH\u2083. Temperature alone changes K; compression does not. The equilibrium shifts toward the products.",{fam:fam,p0:p0});
+  }
+  return mcq("The equilibrium N\u2082(g) + 3 H\u2082(g) \u21CC 2 NH\u2083(g) is established in a container at "+t+" \u00B0C and "+p0+" kPa. The mixture is allowed to expand into a larger volume, lowering the pressure. Which judgement is correct?",
+    "The equilibrium shifts toward the reactants: expansion favours the side with more gas molecules, and the reactant side has 4 mol of gas against 2 mol on the product side",
+    ["The equilibrium shifts toward the products, because lower pressure always favours the products",
+     "There is no shift, because a pressure change never affects an equilibrium",
+     "The equilibrium shifts toward the reactants, because expansion decreases the value of K"],
+    "Expansion lowers the pressure, and the system partly counteracts it by favouring the side with more gas molecules. Here that is the reactant side, 4 mol of gas against 2 mol of NH\u2083, so the equilibrium shifts toward N\u2082 and H\u2082. Temperature alone changes K; expansion does not. The equilibrium shifts toward the reactants.",{fam:fam,p0:p0});
 });
 
 /* Bimodal build additions (Nov 19, 2026): written-form entries closing the Chemistry 3202 Unit 1 Test 1 and Unit 4 Test 2 fillability gaps. SME-flagged for the specialist pass. */
@@ -1319,7 +1339,6 @@ E("u1-57-cr-shift-explain", 1, ["5.7"], 2, "var", varset([
 // CRMARKS: u2-65-ka-from-ph=3
 // CRMARKS: u2-65-weak-acid-ph=4
 // CRMARKS: u2-65-weak-base-ph=4
-// CRMARKS: u2-65-kb-calc=2
 // CRMARKS: u2-68-titration-calc=3
 // CRMARKS: u2-68-titration-diprotic=4
 // CRMARKS: u2-68-aliquot-concentration=4
@@ -1327,7 +1346,6 @@ E("u1-57-cr-shift-explain", 1, ["5.7"], 2, "var", varset([
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // CRMARKS: u2-61-arrhenius-ions=2
 // CRMARKS: u2-61-bronsted-role=3
-// CRMARKS: u2-61-properties=2
 // CRMARKS: u2-61-amphiprotic=2
 // CRMARKS: u2-61-conjugate-pair=2
 // CRMARKS: u2-61-identify-roles=2
@@ -1344,6 +1362,8 @@ E("u1-57-cr-shift-explain", 1, ["5.7"], 2, "var", varset([
 // CRMARKS: u2-63-spectators=2
 // CRMARKS: u2-63-salt-formed=2
 // CRMARKS: u2-63-predict-products=3
+// CRMARKS: u2-63-salt-formed-pk=2
+// CRMARKS: u2-63-predict-products-pk=3
 // CRMARKS: u2-64-scale-compare=2
 // CRMARKS: u2-64-neutral-water=2
 // CRMARKS: u2-65-compare-ph=3
@@ -1367,7 +1387,6 @@ E("u1-57-cr-shift-explain", 1, ["5.7"], 2, "var", varset([
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // BIMODAL: u2-61-arrhenius-ions=a
 // BIMODAL: u2-61-bronsted-role=b
-// BIMODAL: u2-61-properties=a
 // BIMODAL: u2-61-amphiprotic=a
 // BIMODAL: u2-61-conjugate-pair=a
 // BIMODAL: u2-61-identify-roles=a
@@ -1384,6 +1403,8 @@ E("u1-57-cr-shift-explain", 1, ["5.7"], 2, "var", varset([
 // BIMODAL: u2-63-spectators=a
 // BIMODAL: u2-63-salt-formed=a
 // BIMODAL: u2-63-predict-products=b
+// BIMODAL: u2-63-salt-formed-pk=a
+// BIMODAL: u2-63-predict-products-pk=b
 // BIMODAL: u2-64-scale-compare=a
 // BIMODAL: u2-64-neutral-water=b
 // BIMODAL: u2-65-compare-ph=b
@@ -1484,31 +1505,6 @@ E("u2-61-bronsted-role",2,["6.1"],2,"var",varset([
       "NH\u2083, because it accepts the proton from the acetic acid",
       ["CH\u2083COOH, because it accepts a proton","CH\u2083COO\u207B, because it is formed from an acid","NH\u2084\u207A, because it carries a positive charge"],
       "Follow the proton: the acid donates it and the base accepts it. Here <b>NH\u2083, because it accepts the proton from the acetic acid</b>.",{});
-  }
-]));
-
-E("u2-61-properties",2,["6.1"],1,"var",varset([
-  function(){
-    return mcq("Which set of properties belongs to aqueous solutions of acids?",
-      "Sour taste, turn blue litmus red, react with active metals to produce hydrogen gas",
-      ["Slippery feel, turn red litmus blue, taste bitter",
-       "Sour taste, turn red litmus blue, feel slippery",
-       "No reaction with metals, turn blue litmus red, feel slippery"],
-      "Acids taste sour, turn blue litmus red, and react with active metals to release hydrogen gas. The slippery feel and bitter taste belong to bases. <b>Sour taste, blue litmus turns red, hydrogen gas with active metals</b>.",{});
-  },
-  function(){
-    return mcq("Which set of properties belongs to aqueous solutions of bases?",
-      "Bitter taste, slippery feel, turn red litmus blue",
-      ["Sour taste, slippery feel, turn blue litmus red",
-       "Bitter taste, turn red litmus blue, react with metals to produce hydrogen",
-       "Slippery feel, sour taste, no effect on litmus"],
-      "Bases taste bitter, feel slippery, and turn red litmus blue. The sour taste and the hydrogen gas reaction belong to acids. <b>Bitter taste, slippery feel, red litmus turns blue</b>.",{});
-  },
-  function(){
-    return mcq("A drop of an unknown solution turns blue litmus red but does not feel slippery. The solution is most likely",
-      "An acid",
-      ["A base","A neutral salt solution","Pure water"],
-      "Blue litmus turning red is the acid test, and acids do not feel slippery (that is a base property). The solution is an acid.",{});
   }
 ]));
 
@@ -1686,19 +1682,20 @@ var EQJCASES=[
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. Compare the two Ka values in the Reference Information and apply the taught rule that the equilibrium favours the weaker-acid side; one comparison and one rule on every deal.
 // LEVELBASIS: u2-62-equilibrium-judgement=compare two Ka values and apply the taught weaker-acid-side rule
-E("u2-62-equilibrium-judgement",2,["6.2"],2,"var",varset(EQJCASES.map(function(r){return function(){
+// Dec 2, 2026 (audit fix C39): retagged 6.2 to 6.3. Predicting which side of an acid-base equilibrium is favoured is 6.3's stated work, not 6.2's theoretical comparison.
+E("u2-62-equilibrium-judgement",2,["6.3"],2,"var",varset(EQJCASES.map(function(r){return function(){
   return mcq("Use the Ka values in the Reference Information to predict the position of this acid-base equilibrium: "+r.eq+".",
     r.ans,r.w,
     "In an acid-base equilibrium, the position favours the side with the weaker acid (and weaker base): the proton ends up on the stronger base. Comparing the Ka values gives the answer. <b>"+r.ans.split(":")[0]+"</b>.",{});
 };})));
 
+// Dec 2, 2026 (audit fix C23): the iron(III) chloride deals left the table. Fe3+ charge-density hydrolysis sits outside 6.2's conjugate acid-base strength framework, and no Fe3+ Ka is supplied in the Reference Information.
 E("u2-62-salt-predict",2,["6.2"],2,"gen",function(){
   var salts=[
     {s:"sodium chloride",v:"neutral (pH = 7)",why:"Na\u207A and Cl\u207B come from a strong base and a strong acid, so neither ion hydrolyzes"},
     {s:"potassium nitrate",v:"neutral (pH = 7)",why:"K\u207A and NO\u2083\u207B come from a strong base and a strong acid, so neither ion hydrolyzes"},
     {s:"ammonium chloride",v:"acidic (pH < 7)",why:"NH\u2084\u207A is the conjugate acid of a weak base and donates a proton to water, producing H\u2083O\u207A"},
     {s:"ammonium sulfate",v:"acidic (pH < 7)",why:"NH\u2084\u207A is the conjugate acid of a weak base and donates a proton to water, producing H\u2083O\u207A"},
-    {s:"iron(III) chloride",v:"acidic (pH < 7)",why:"the small, highly charged Fe\u00B3\u207A ion pulls electron density from water and releases H\u2083O\u207A"},
     {s:"sodium acetate",v:"basic (pH > 7)",why:"CH\u2083COO\u207B is the conjugate base of a weak acid and accepts a proton from water, producing OH\u207B"},
     {s:"sodium cyanide",v:"basic (pH > 7)",why:"CN\u207B is the conjugate base of a weak acid and accepts a proton from water, producing OH\u207B"},
     {s:"sodium fluoride",v:"basic (pH > 7)",why:"F\u207B is the conjugate base of a weak acid and accepts a proton from water, producing OH\u207B"},
@@ -1878,11 +1875,11 @@ E("u2-63-write-net",2,["6.3"],2,"var",varset(NETCASES.map(function(r){return fun
     "Identify the actual reacting species and cancel the spectators. Weak electrolytes (HF, NH\u2083, CH\u2083COOH) and the ion NH\u2084\u207A are written as they exist in solution. The net ionic equation is <b>"+r.show+"</b>.",{});
 };})));
 
-// LEVEL: 2 - Predicting the named product set of a reaction across acid-base, acid-metal, and acid-carbonate families requires identifying the reaction pattern and pairing the correct salt anion and secondary products.
-// VARIANTS: 3 reaction families (acid + base, acid + metal, acid + carbonate) dealt at equal thirds (1/3 each), with 3 acids and 3-4 partners per family.
+// LEVEL: 2 - Predicting the named product set of a neutralization requires identifying the reaction pattern and pairing the correct salt anion and secondary products.
+// VARIANTS: the acid + base (neutralization) family only since December 2, 2026 (audit fix C24): the acid + metal and acid + carbonate families are prior-course reaction types and now deal from u2-63-salt-formed-pk under the prior-knowledge flag. 3 acids and 4 base partners.
 // LENGTHS: key=22, distractors=24,25,22
 E("u2-63-salt-formed",2,["6.3"],2,"gen",function(){
-  var family = pick(["base","metal","carbonate"]);
+  var family = "base";
   var acids = [
     {name:"hydrochloric acid", formula:"HCl", anion:"chloride", anionSym:"Cl", charge:1},
     {name:"nitric acid", formula:"HNO₃", anion:"nitrate", anionSym:"NO₃", charge:1, poly:true},
@@ -2019,12 +2016,175 @@ E("u2-63-salt-formed",2,["6.3"],2,"gen",function(){
   }
 });
 
-// LEVEL: 2 - Predicting both the chemical products and the confirming experimental observation across the three standard acid reaction families requires chaining product prediction with gas test identification.
-// VARIANTS: 3 fixed variants ((a) acid + carbonate with limewater test, (b) acid + metal with lighted splint pop test, (c) acid + base neutralization with no gas and warming), equal 1/3 mix.
-// LENGTHS: key=74, distractors=74,72,71
-// LENGTHS: key=68, distractors=73,67,63
+// Prior-knowledge companion to u2-63-salt-formed (December 2, 2026, audit fix C24): the acid + metal and acid + carbonate
+// families are Science 1206 reaction types, carried here under the bank's pkFlag (applied at the foot of this file)
+// rather than in the 6.3 pool proper. Level and marks mirror the parent entry.
+E("u2-63-salt-formed-pk",2,["6.3"],2,"gen",function(){
+  var family = pick(["metal","carbonate"]);
+  var acids = [
+    {name:"hydrochloric acid", formula:"HCl", anion:"chloride", anionSym:"Cl", charge:1},
+    {name:"nitric acid", formula:"HNO₃", anion:"nitrate", anionSym:"NO₃", charge:1, poly:true},
+    {name:"sulfuric acid", formula:"H₂SO₄", anion:"sulfate", anionSym:"SO₄", charge:2, poly:true}
+  ];
+  var acid = pick(acids);
+  var otherAcids = acids.filter(function(a){ return a.name !== acid.name; });
+  var wrongAcid1 = otherAcids[0];
+  var wrongAcid2 = otherAcids[1];
+
+  function saltFormula(cationSym, cationCharge, an) {
+    if (cationSym === "NH₄") {
+      return an.charge === 1 ? "NH₄" + an.anionSym : "(NH₄)₂" + an.anionSym;
+    }
+    if (cationCharge === 1 && an.charge === 1) return cationSym + an.anionSym;
+    if (cationCharge === 2 && an.charge === 2) return cationSym + an.anionSym;
+    if (cationCharge === 2 && an.charge === 1) {
+      return cationSym + (an.poly ? "(" + an.anionSym + ")₂" : an.anionSym + "₂");
+    }
+    if (cationCharge === 1 && an.charge === 2) {
+      return cationSym + "₂" + an.anionSym;
+    }
+    return cationSym + an.anionSym;
+  }
+
+  var partner, key, ds, prompt, eqStr, saltName;
+  if (family === "base") {
+    var bases = [
+      {name:"sodium hydroxide", formula:"NaOH", cation:"sodium", sym:"Na", charge:1},
+      {name:"potassium hydroxide", formula:"KOH", cation:"potassium", sym:"K", charge:1},
+      {name:"calcium hydroxide", formula:"Ca(OH)₂", cation:"calcium", sym:"Ca", charge:2},
+      {name:"ammonia solution", formula:"NH₃", cation:"ammonium", sym:"NH₄", charge:1, isAmmonia:true}
+    ];
+    partner = pick(bases);
+    saltName = partner.cation + " " + acid.anion;
+    var wrongSalt1 = partner.cation + " " + wrongAcid1.anion;
+    var sForm = saltFormula(partner.sym, partner.charge, acid);
+    if (partner.isAmmonia) {
+      key = saltName + " only (in aqueous solution)";
+      ds = [
+        wrongSalt1 + " only (in aqueous solution)",
+        saltName + " and hydrogen gas",
+        saltName + " and carbon dioxide gas"
+      ];
+      eqStr = acid.charge === 1
+        ? acid.formula + " + NH₃ → " + sForm
+        : acid.formula + " + 2 NH₃ → " + sForm;
+      prompt = "An aqueous solution of " + acid.name + " reacts with " + partner.name + ". Which product or set of products forms?";
+    } else {
+      key = saltName + " and water";
+      ds = [
+        wrongSalt1 + " and water",
+        saltName + " and hydrogen gas",
+        saltName + " only, with no water"
+      ];
+      if (partner.charge === 1 && acid.charge === 1) {
+        eqStr = acid.formula + " + " + partner.formula + " → " + sForm + " + H₂O";
+      } else if (partner.charge === 1 && acid.charge === 2) {
+        eqStr = acid.formula + " + 2 " + partner.formula + " → " + sForm + " + 2 H₂O";
+      } else if (partner.charge === 2 && acid.charge === 1) {
+        eqStr = "2 " + acid.formula + " + " + partner.formula + " → " + sForm + " + 2 H₂O";
+      } else {
+        eqStr = acid.formula + " + " + partner.formula + " → " + sForm + " + 2 H₂O";
+      }
+      prompt = "Aqueous " + acid.name + " reacts with aqueous " + partner.name + ". Which set of products forms?";
+    }
+    return mcq(
+      prompt,
+      key,
+      ds,
+      "An acid-base neutralization pairs the cation from the base (" + partner.cation + ") with the anion from " + acid.name + " (" + acid.anion + ") to form " + saltName + (partner.isAmmonia ? " in solution, without forming a gas" : ", together with water") + ". The balanced molecular equation is " + eqStr + ". The products formed are <b>" + key + "</b>.",
+      {family:family, acid:acid.name, partner:partner.name, productSet:key}
+    );
+  } else if (family === "metal") {
+    var metals = [
+      {name:"magnesium", sym:"Mg", charge:2},
+      {name:"zinc", sym:"Zn", charge:2},
+      {name:"iron", sym:"Fe", charge:2}
+    ];
+    partner = pick(metals);
+    saltName = partner.name + " " + acid.anion;
+    var wrongSaltM = partner.name + " " + wrongAcid1.anion;
+    var sFormM = saltFormula(partner.sym, partner.charge, acid);
+    key = saltName + " and hydrogen";
+    ds = [
+      wrongSaltM + " and hydrogen",
+      saltName + " and carbon dioxide",
+      saltName + ", water and hydrogen"
+    ];
+    eqStr = acid.charge === 1
+      ? partner.sym + " + 2 " + acid.formula + " → " + sFormM + " + H₂"
+      : partner.sym + " + " + acid.formula + " → " + sFormM + " + H₂";
+    prompt = "Solid " + partner.name + " reacts with dilute " + acid.name + ". Which set of products forms?";
+    return mcq(
+      prompt,
+      key,
+      ds,
+      "A reactive metal displaces hydrogen from a dilute acid to produce a salt and hydrogen gas, with no water formed. Pairing " + partner.name + " with the " + acid.anion + " ion from " + acid.name + " gives " + saltName + ". The balanced molecular equation is " + eqStr + ". The products formed are <b>" + key + "</b>.",
+      {family:family, acid:acid.name, partner:partner.name, productSet:key}
+    );
+  } else {
+    var carbonates = [
+      {name:"sodium carbonate", formula:"Na₂CO₃", cation:"sodium", sym:"Na", charge:1},
+      {name:"potassium carbonate", formula:"K₂CO₃", cation:"potassium", sym:"K", charge:1},
+      {name:"calcium carbonate", formula:"CaCO₃", cation:"calcium", sym:"Ca", charge:2}
+    ];
+    partner = pick(carbonates);
+    saltName = partner.cation + " " + acid.anion;
+    var wrongSaltC = partner.cation + " " + wrongAcid2.anion;
+    var sFormC = saltFormula(partner.sym, partner.charge, acid);
+    key = saltName + ", water and carbon dioxide";
+    ds = [
+      wrongSaltC + ", water and carbon dioxide",
+      saltName + ", water and hydrogen",
+      saltName + " and carbon dioxide only"
+    ];
+    if (partner.charge === 1 && acid.charge === 1) {
+      eqStr = partner.formula + " + 2 " + acid.formula + " → 2 " + sFormC + " + H₂O + CO₂";
+    } else if (partner.charge === 1 && acid.charge === 2) {
+      eqStr = partner.formula + " + " + acid.formula + " → " + sFormC + " + H₂O + CO₂";
+    } else if (partner.charge === 2 && acid.charge === 1) {
+      eqStr = partner.formula + " + 2 " + acid.formula + " → " + sFormC + " + H₂O + CO₂";
+    } else {
+      eqStr = partner.formula + " + " + acid.formula + " → " + sFormC + " + H₂O + CO₂";
+    }
+    prompt = "Solid " + partner.name + " reacts with dilute " + acid.name + ". Which set of products forms?";
+    return mcq(
+      prompt,
+      key,
+      ds,
+      "An acid reacting with a metal carbonate produces a salt, water, and carbon dioxide gas. Pairing the " + partner.cation + " ion with the " + acid.anion + " ion from " + acid.name + " forms " + saltName + ". The balanced molecular equation is " + eqStr + ". The products formed are <b>" + key + "</b>.",
+      {family:family, acid:acid.name, partner:partner.name, productSet:key}
+    );
+  }
+});
+
+// LEVEL: 2 - Predicting both the chemical products and the accompanying observation for a neutralization requires chaining product prediction with the reaction's observable effect.
+// VARIANTS: the neutralization variant only since December 2, 2026 (audit fix C25): the acid + carbonate (limewater test) and acid + metal (splint pop test) variants rest on prior-course gas diagnostic tests and now deal from u2-63-predict-products-pk under the prior-knowledge flag.
 // LENGTHS: key=77, distractors=78,76,77
 E("u2-63-predict-products",2,["6.3"],2,"var",varset([
+  function(){
+    var reaction = "nitric acid + potassium hydroxide";
+    var key = "potassium nitrate and water form, and no gas; the mixture warms as it reacts";
+    var ds = [
+      "potassium nitrate and hydrogen form; a lighted splint in the gas gives a pop",
+      "potassium sulfate and water form, and no gas; the mixture warms as it reacts",
+      "potassium nitrate, water and carbon dioxide form; the gas turns limewater milky"
+    ];
+    return mcq(
+      "Aqueous nitric acid is neutralized by aqueous potassium hydroxide in a beaker. What products form, and what observation accompanies the reaction?",
+      key,
+      ds,
+      "Nitric acid and potassium hydroxide undergo an exothermic neutralization reaction according to HNO₃ + KOH → KNO₃ + H₂O, producing aqueous potassium nitrate and water with no gas evolved, while releasing heat that warms the mixture. Thus, <b>" + key + "</b>.",
+      {variant:3, reaction:reaction}
+    );
+  }
+]));
+
+// Prior-knowledge companion to u2-63-predict-products (December 2, 2026, audit fix C25): the acid + carbonate and acid + metal
+// variants, whose confirming observations are the Science 1206 gas tests (limewater turns milky; a lighted splint pops),
+// carried here under the bank's pkFlag (applied at the foot of this file) rather than in the 6.3 pool proper.
+// LENGTHS: key=74, distractors=74,72,71
+// LENGTHS: key=68, distractors=73,67,63
+E("u2-63-predict-products-pk",2,["6.3"],2,"var",varset([
   function(){
     var reaction = "hydrochloric acid + calcium carbonate";
     var key = "calcium chloride, water and carbon dioxide form; the gas turns limewater milky";
@@ -2055,22 +2215,6 @@ E("u2-63-predict-products",2,["6.3"],2,"var",varset([
       ds,
       "Zinc displaces hydrogen from sulfuric acid according to Zn + H₂SO₄ → ZnSO₄ + H₂, forming zinc sulfate and hydrogen gas. Hydrogen ignites rapidly when tested with a lighted splint, producing a characteristic pop. Thus, <b>" + key + "</b>.",
       {variant:2, reaction:reaction}
-    );
-  },
-  function(){
-    var reaction = "nitric acid + potassium hydroxide";
-    var key = "potassium nitrate and water form, and no gas; the mixture warms as it reacts";
-    var ds = [
-      "potassium nitrate and hydrogen form; a lighted splint in the gas gives a pop",
-      "potassium sulfate and water form, and no gas; the mixture warms as it reacts",
-      "potassium nitrate, water and carbon dioxide form; the gas turns limewater milky"
-    ];
-    return mcq(
-      "Aqueous nitric acid is neutralized by aqueous potassium hydroxide in a beaker. What products form, and what observation accompanies the reaction?",
-      key,
-      ds,
-      "Nitric acid and potassium hydroxide undergo an exothermic neutralization reaction according to HNO₃ + KOH → KNO₃ + H₂O, producing aqueous potassium nitrate and water with no gas evolved, while releasing heat that warms the mixture. Thus, <b>" + key + "</b>.",
-      {variant:3, reaction:reaction}
     );
   }
 ]));
@@ -2441,60 +2585,27 @@ E("u2-65-approx-validity",2,["6.5"],2,"gen",function(){
     "Test the approximation: [H\u2083O\u207A] \u2248 \u221A("+sciF(c.ka,2)+" \u00D7 "+gF(c.C)+") = "+sciF(x,4)+" mol/L, and "+sciF(x,4)+" / "+gF(c.C)+" \u00D7 100% = "+F3(pct)+"%. The rule is that the ionized amount must be under about 5% of the initial concentration. <b>"+(ok?"Yes":"No")+"</b>: the value is "+F3(pct)+"% of C.",{});
 });
 
-E("u2-65-kb-calc",2,["6.5"],2,"gen",function(){
-  var mant=pick([1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.5]);
-  var expo=pick([-4,-5,-6,-7,-8,-9,-10]);
-  var ka=mant*Math.pow(10,expo);
-  var kb=1.0e-14/ka;
-  var ans=sfR(kb,3);
-  return numq("A weak acid HA has Ka = "+sciF(ka,2)+" at 25 \u00B0C. Calculate Kb for its conjugate base, A\u207B. Give your answer as a decimal or in scientific notation (for example 5.56e-10).",
-    ans,0.03*ans,
-    "For a conjugate acid-base pair, Ka \u00D7 Kb = Kw = 1.0 \u00D7 10\u207B\u00B9\u2074 at 25 \u00B0C. Kb = Kw / Ka = 1.0 \u00D7 10\u207B\u00B9\u2074 / "+sciF(ka,2)+" = "+sciF(kb,3)+". The Kb of A\u207B is <b>"+sciF(ans,3)+"</b>.",{});
-});
-
-E("u2-65-kb-from-ka",2,["6.5"],2,"gen",function(){
-  var pairs=[
-    {acid:"HF",ka:3.5e-4,base:"F\u207B"},
-    {acid:"acetic acid",ka:1.8e-5,base:"CH\u2083COO\u207B"},
-    {acid:"HCN",ka:6.2e-10,base:"CN\u207B"},
-    {acid:"benzoic acid",ka:6.3e-5,base:"C\u2086H\u2085COO\u207B"},
-    {acid:"the ammonium ion, NH\u2084\u207A",ka:5.6e-10,base:"NH\u2083"},
-    {acid:"carbonic acid",ka:4.3e-7,base:"HCO\u2083\u207B"}
-  ];
-  var named=Math.random()<0.45;
-  if(named){
-    var p=pick(pairs);
-    var Kb=1.0e-14/p.ka;
-    var ans=sfR(Kb,3);
-    return numq("At 25 \u00B0C, the Ka of "+p.acid+" is "+sciF(p.ka,2)+". Calculate the Kb of its conjugate base, "+p.base+". Give your answer as a decimal or in scientific notation (for example 5.56e-10).",
-      ans,Math.max(0.03*ans,1e-13),
-      "For a conjugate acid-base pair, Ka \u00D7 Kb = Kw = 1.0 \u00D7 10\u207B\u00B9\u2074 at 25 \u00B0C. Kb = 1.0 \u00D7 10\u207B\u00B9\u2074 / "+sciF(p.ka,2)+" = "+sciF(Kb,4)+". So Kb = <b>"+sciF(ans,3)+"</b>.",{named:1});
-  }
-  var mant=pick([1.0,1.8,2.5,3.5,4.3,5.6,6.2,6.3,7.9,9.0]),ex=pick([-3,-4,-5,-6,-7,-8,-9,-10]);
-  var Ka=mant*Math.pow(10,ex);
-  var Kb2=1.0e-14/Ka;
-  var ans2=sfR(Kb2,3);
-  return numq("A weak acid HA has Ka = "+sciF(Ka,2)+" at 25 \u00B0C. Calculate the Kb of its conjugate base, A\u207B. Give your answer as a decimal or in scientific notation (for example 5.56e-10).",
-    ans2,Math.max(0.03*ans2,1e-13),
-    "For a conjugate acid-base pair, Ka \u00D7 Kb = Kw = 1.0 \u00D7 10\u207B\u00B9\u2074 at 25 \u00B0C. Kb = 1.0 \u00D7 10\u207B\u00B9\u2074 / "+sciF(Ka,2)+" = "+sciF(Kb2,4)+". So Kb = <b>"+sciF(ans2,3)+"</b>.",{named:0});
-});
-
-// Level 3 audit Nov 29, 2026: Retagged 3 to 2. One taught fact (at half-equivalence pH equals pKa) and one antilog; the volume and concentration in the stem are decoration.
-// LEVELBASIS: u2-65-half-equivalence=one taught fact (pH equals pKa at half-equivalence) and one antilog
+// Dec 2, 2026 (audit fix C20): rebuilt in scope. The old entry's key rested entirely on pH = pKa at the half-equivalence point, a buffer relation that appears nowhere in 6.5's enumerated Ka and pH calculations; the entry now calculates Ka from a measured pH and the initial concentration through the equilibrium expression. The id is retained.
+// LEVELBASIS: u2-65-half-equivalence=calculate Ka from a measured pH and the initial concentration through the equilibrium expression
 E("u2-65-half-equivalence",2,["6.5"],2,"gen",function(){
   var acids=[
-    {name:"acetic acid",ka:1.8e-5,pka:"4.74"},
-    {name:"benzoic acid",ka:6.3e-5,pka:"4.20"},
-    {name:"hydrofluoric acid",ka:3.5e-4,pka:"3.46"},
-    {name:"carbonic acid",ka:4.3e-7,pka:"6.37"},
-    {name:"hydrocyanic acid",ka:6.2e-10,pka:"9.21"}
+    {name:"acetic acid",ka:1.8e-5,C:0.100},
+    {name:"benzoic acid",ka:6.3e-5,C:0.0500},
+    {name:"hydrofluoric acid",ka:3.5e-4,C:0.200},
+    {name:"carbonic acid",ka:4.3e-7,C:0.100},
+    {name:"hydrocyanic acid",ka:6.2e-10,C:0.100}
   ];
   var a=pick(acids);
-  var vol=pick([25.0,50.0]),conc=pick([0.0500,0.100,0.200]),base=pick(["sodium hydroxide","potassium hydroxide"]);
-  return mcq("A "+gF(vol)+" mL sample of "+gF(conc)+" mol/L "+a.name+" is titrated with "+base+". Halfway to the equivalence point, the pH meter reads "+a.pka+". What is the Ka of the acid?",
+  var tp=pick([18,20,25,30]);
+  var x=(-a.ka+Math.sqrt(a.ka*a.ka+4*a.ka*a.C))/2;
+  var pH=-Math.log10(x);
+  var pHs=fmt(pH,2);
+  var xr=Math.pow(10,-parseFloat(pHs));
+  var kaCalc=xr*xr/(a.C-xr);
+  return mcq("A "+gF(a.C)+" mol/L solution of "+a.name+" has a pH of "+pHs+" at "+tp+" \u00B0C. What is the Ka of the acid?",
     sciF(a.ka,2),
     [sciF(1.0e-14/a.ka,2),sciF(a.ka*10,2),sciF(a.ka/10,2)],
-    "At the half-equivalence point, exactly half the acid has been converted, so [HA] = [A\u207B] and the equilibrium expression collapses to [H\u2083O\u207A] = Ka: the pH equals the pKa. Ka = 10^-pKa = 10^("+"-"+a.pka+") = <b>"+sciF(a.ka,2)+"</b>.",{});
+    "From the pH, [H\u2083O\u207A] = 10^-pH = 10\u207B"+pHs+" = "+sciF(xr,3)+" mol/L. In the equilibrium expression Ka = [H\u2083O\u207A]\u00B2 / (C \u2212 [H\u2083O\u207A]), with C = "+gF(a.C)+" mol/L: Ka = ("+sciF(xr,3)+")\u00B2 / ("+gF(a.C)+" \u2212 "+sciF(xr,3)+") = "+sciF(kaCalc,3)+". The Ka of the acid is <b>"+sciF(a.ka,2)+"</b>.",{acid:a.name});
 });
 
 /* ---------- 6.6 Explain how acid-base indicators function ---------- */
@@ -3247,7 +3358,10 @@ E("u2-68-aliquot-concentration",2,["6.8"],2,"gen",function(){
    when a teacher turns prior knowledge off in Advanced
    tools. */
 
-BANK.forEach(function(e){if(["u2-61-properties"].indexOf(e.id)>=0)e.pkFlag=true;});
+/* December 2, 2026 (audit fixes C24, C25, C40): u2-61-properties, the entry this list used to name, moved to bank-br.js under the
+   prior-knowledge code B.5 and its flag is applied there. The entries flagged here are the prior-course reaction-family companions
+   split out of u2-63-salt-formed and u2-63-predict-products (fixes C24 and C25). */
+BANK.forEach(function(e){if(["u2-63-salt-formed-pk","u2-63-predict-products-pk"].indexOf(e.id)>=0)e.pkFlag=true;});
 
 
 
@@ -3367,7 +3481,6 @@ E("u2-68-mc-titration-find-conc",2,["6.8"],2,"gen",function(){
 // CRMARKS: u3-76-diagram-parts=2
 // CRMARKS: u3-76-diagram-dh=2
 // CRMARKS: u3-76-diagram-select=2
-// CRMARKS: u3-76-diagram-catalyst=3
 // CRMARKS: u3-76-diagram-two-step=3
 // CRMARKS: u3-77-curve-read=3
 // CRMARKS: u3-77-phase-concept=2
@@ -3427,7 +3540,6 @@ E("u2-68-mc-titration-find-conc",2,["6.8"],2,"gen",function(){
 // BIMODAL: u3-76-diagram-parts=a
 // BIMODAL: u3-76-diagram-dh=a
 // BIMODAL: u3-76-diagram-select=b
-// BIMODAL: u3-76-diagram-catalyst=b
 // BIMODAL: u3-76-diagram-two-step=a
 // BIMODAL: u3-77-curve-read=b
 // BIMODAL: u3-77-phase-concept=b
@@ -3481,19 +3593,6 @@ E("u3-71-forms",3,["7.1"],1,"var",varset([
   }
 ]));
 
-E("u3-71-conversion",3,["7.1"],2,"gen",function(){
-  var v=pick([
-    {d:"a burning candle lighting a room",a:"Chemical potential energy \u2192 thermal energy and light (radiant energy)",w:["Kinetic energy \u2192 chemical potential energy","Electrical energy \u2192 chemical potential energy","Radiant energy \u2192 gravitational potential energy"]},
-    {d:"a plant carrying out photosynthesis",a:"Radiant energy (sunlight) \u2192 chemical potential energy stored in glucose",w:["Chemical potential energy \u2192 radiant energy leaving the plant","Thermal energy \u2192 kinetic energy of the leaves","Electrical energy \u2192 chemical potential energy"]},
-    {d:"a battery-powered flashlight switched on",a:"Chemical potential energy \u2192 electrical energy \u2192 radiant energy and thermal energy",w:["Radiant energy \u2192 electrical energy \u2192 chemical energy","Kinetic energy \u2192 electrical energy \u2192 chemical energy","Electrical energy \u2192 chemical energy \u2192 radiant energy"]},
-    {d:"a hydroelectric dam generating power",a:"Gravitational potential energy \u2192 kinetic energy of water \u2192 electrical energy",w:["Electrical energy \u2192 kinetic energy \u2192 gravitational potential energy","Chemical potential energy \u2192 electrical energy directly","Kinetic energy \u2192 chemical potential energy \u2192 electrical energy"]},
-    {d:"a car engine driving the wheels",a:"Chemical potential energy of the fuel \u2192 thermal energy \u2192 kinetic energy of the car",w:["Kinetic energy of the fuel \u2192 chemical potential energy \u2192 thermal energy","Electrical energy \u2192 chemical potential energy \u2192 kinetic energy","Thermal energy \u2192 chemical potential energy \u2192 kinetic energy"]}
-  ]);
-  var t=ri(10,30);
-  return mcq("At an ambient temperature of "+t+" \u00B0C, consider "+v.d+". Which chain correctly describes the energy conversions?",
-    v.a,v.w,
-    "Energy changes form but the total is conserved. Tracing the stored energy through its conversions gives: <b>"+v.a+"</b>.",{t:t});
-});
 
 // LEVEL: 2 - Applying the particle model to a concrete thermal contact rather than reciting definitions.
 // VARIANTS: Two asks at equal mix: (a) direction of heat flow and final thermal equilibrium state; (b) particle-level meaning of the shared final temperature.
@@ -3592,10 +3691,75 @@ E("u3-71-stored-or-motion",3,["7.1"],1,"var",varset([
   }
 ]));
 
+
+// LEVEL: 2 - Separating temperature (average particle kinetic energy) from heat and total thermal energy.
+// VARIANTS: Three fixed variants: (a) what temperature measures; (b) large cool sample vs small hot sample; (c) two objects at the same temperature in contact.
+// LENGTHS: key=102, distractors=103,103,103
+// LENGTHS: key=107, distractors=103,101,105
+// LENGTHS: key=107, distractors=104,106,104
+E("u3-71-heat-vs-temp",3,["7.1"],2,"var",varset([
+  function(){
+    var key="Temperature measures the average kinetic energy of the particles, not the total energy in a sample.";
+    return mcq("Which statement accurately distinguishes temperature from the thermal energy contained in a sample of matter?",
+      key,
+      [
+        "Temperature measures the total kinetic energy of all particles combined, regardless of sample mass.",
+        "Temperature measures the amount of heat substance stored inside an object that flows out on contact.",
+        "Temperature measures the potential energy stored in chemical bonds rather than any particle motion."
+      ],
+      "Temperature depends only on the average kinetic energy per particle, whereas total thermal energy also depends on the number of particles present. Therefore, <b>"+key+"</b>.",
+      {variant:1});
+  },
+  function(){
+    var key="The large bucket can hold more total thermal energy because total energy depends on mass and temperature.";
+    return mcq("A large bucket holds 20 kg of water at 25 °C, while a small cup holds 0.20 kg of water at 80 °C. How do their energies compare?",
+      key,
+      [
+        "The small cup holds more total thermal energy because the hotter sample always contains more energy.",
+        "Both samples hold the exact same total thermal energy because both are made of pure liquid water.",
+        "The large bucket has a higher average particle kinetic energy because its total mass is much larger."
+      ],
+      "Although particles in the 80 °C cup have higher average kinetic energy, the bucket has 100 times as many particles, giving it far greater total thermal energy. Therefore, <b>"+key+"</b>.",
+      {variant:2});
+  },
+  function(){
+    var key="No net heat flows between them because heat is energy in transfer driven by a temperature difference.";
+    return mcq("A copper block at 22 °C is placed against an iron block at 22 °C inside an insulated box. What happens next?",
+      key,
+      [
+        "All particle motion in both blocks stops immediately because the two temperatures are now identical.",
+        "Heat flows from the denser metal to the less dense metal until each block holds equal heat content.",
+        "A steady quantity of heat flows back and forth because every object contains a fixed store of heat."
+      ],
+      "Heat is thermal energy transferred due to a temperature difference; when two objects are at the same temperature, particle collisions continue equally in both directions with zero net transfer. Therefore, <b>"+key+"</b>.",
+      {variant:3});
+  }
+]));
+
+/* ---------- 7.2 Distinguish between a system and surroundings and the relationship of each to the universe ---------- */
+
+// Dec 2, 2026 (audit fixes C35, C36): this entry and u3-71-chem-chains were retagged 7.1 to 7.2 and moved to the 7.2
+// section. Their variants trace energy-conversion chains, which sit in 7.2's conservation-of-energy discussion;
+// they carry none of 7.1's temperature, heat or particle-model content.
+E("u3-71-conversion",3,["7.2"],2,"gen",function(){
+  var v=pick([
+    {d:"a burning candle lighting a room",a:"Chemical potential energy \u2192 thermal energy and light (radiant energy)",w:["Kinetic energy \u2192 chemical potential energy","Electrical energy \u2192 chemical potential energy","Radiant energy \u2192 gravitational potential energy"]},
+    {d:"a plant carrying out photosynthesis",a:"Radiant energy (sunlight) \u2192 chemical potential energy stored in glucose",w:["Chemical potential energy \u2192 radiant energy leaving the plant","Thermal energy \u2192 kinetic energy of the leaves","Electrical energy \u2192 chemical potential energy"]},
+    {d:"a battery-powered flashlight switched on",a:"Chemical potential energy \u2192 electrical energy \u2192 radiant energy and thermal energy",w:["Radiant energy \u2192 electrical energy \u2192 chemical energy","Kinetic energy \u2192 electrical energy \u2192 chemical energy","Electrical energy \u2192 chemical energy \u2192 radiant energy"]},
+    {d:"a hydroelectric dam generating power",a:"Gravitational potential energy \u2192 kinetic energy of water \u2192 electrical energy",w:["Electrical energy \u2192 kinetic energy \u2192 gravitational potential energy","Chemical potential energy \u2192 electrical energy directly","Kinetic energy \u2192 chemical potential energy \u2192 electrical energy"]},
+    {d:"a car engine driving the wheels",a:"Chemical potential energy of the fuel \u2192 thermal energy \u2192 kinetic energy of the car",w:["Kinetic energy of the fuel \u2192 chemical potential energy \u2192 thermal energy","Electrical energy \u2192 chemical potential energy \u2192 kinetic energy","Thermal energy \u2192 chemical potential energy \u2192 kinetic energy"]}
+  ]);
+  var t=ri(10,30);
+  return mcq("At an ambient temperature of "+t+" \u00B0C, consider "+v.d+". Which chain correctly describes the energy conversions?",
+    v.a,v.w,
+    "Energy changes form but the total is conserved. Tracing the stored energy through its conversions gives: <b>"+v.a+"</b>.",{t:t});
+});
+
+// Dec 2, 2026 (audit fix C36): retagged 7.1 to 7.2, as for u3-71-conversion above.
 // LEVEL: 2 - Tracing energy conversion chains across thermochemistry processes.
 // VARIANTS: Five contexts at equal mix: chemical hand warmer, glow stick, electric kettle, solar panel charging a battery, gas stove burner.
 // LENGTHS: key=43, distractors=43,34,42
-E("u3-71-chem-chains",3,["7.1"],2,"gen",function(){
+E("u3-71-chem-chains",3,["7.2"],2,"gen",function(){
   var cases=[
     {
       ctx:"a disposable iron-powder chemical hand warmer warming a skier's hands",
@@ -3654,52 +3818,6 @@ E("u3-71-chem-chains",3,["7.1"],2,"gen",function(){
     c.exp+" The chain is <b>"+c.key+"</b>.",
     {ctx:c.ctx});
 });
-
-// LEVEL: 2 - Separating temperature (average particle kinetic energy) from heat and total thermal energy.
-// VARIANTS: Three fixed variants: (a) what temperature measures; (b) large cool sample vs small hot sample; (c) two objects at the same temperature in contact.
-// LENGTHS: key=102, distractors=103,103,103
-// LENGTHS: key=107, distractors=103,101,105
-// LENGTHS: key=107, distractors=104,106,104
-E("u3-71-heat-vs-temp",3,["7.1"],2,"var",varset([
-  function(){
-    var key="Temperature measures the average kinetic energy of the particles, not the total energy in a sample.";
-    return mcq("Which statement accurately distinguishes temperature from the thermal energy contained in a sample of matter?",
-      key,
-      [
-        "Temperature measures the total kinetic energy of all particles combined, regardless of sample mass.",
-        "Temperature measures the amount of heat substance stored inside an object that flows out on contact.",
-        "Temperature measures the potential energy stored in chemical bonds rather than any particle motion."
-      ],
-      "Temperature depends only on the average kinetic energy per particle, whereas total thermal energy also depends on the number of particles present. Therefore, <b>"+key+"</b>.",
-      {variant:1});
-  },
-  function(){
-    var key="The large bucket can hold more total thermal energy because total energy depends on mass and temperature.";
-    return mcq("A large bucket holds 20 kg of water at 25 °C, while a small cup holds 0.20 kg of water at 80 °C. How do their energies compare?",
-      key,
-      [
-        "The small cup holds more total thermal energy because the hotter sample always contains more energy.",
-        "Both samples hold the exact same total thermal energy because both are made of pure liquid water.",
-        "The large bucket has a higher average particle kinetic energy because its total mass is much larger."
-      ],
-      "Although particles in the 80 °C cup have higher average kinetic energy, the bucket has 100 times as many particles, giving it far greater total thermal energy. Therefore, <b>"+key+"</b>.",
-      {variant:2});
-  },
-  function(){
-    var key="No net heat flows between them because heat is energy in transfer driven by a temperature difference.";
-    return mcq("A copper block at 22 °C is placed against an iron block at 22 °C inside an insulated box. What happens next?",
-      key,
-      [
-        "All particle motion in both blocks stops immediately because the two temperatures are now identical.",
-        "Heat flows from the denser metal to the less dense metal until each block holds equal heat content.",
-        "A steady quantity of heat flows back and forth because every object contains a fixed store of heat."
-      ],
-      "Heat is thermal energy transferred due to a temperature difference; when two objects are at the same temperature, particle collisions continue equally in both directions with zero net transfer. Therefore, <b>"+key+"</b>.",
-      {variant:3});
-  }
-]));
-
-/* ---------- 7.2 Distinguish between a system and surroundings and the relationship of each to the universe ---------- */
 
 E("u3-72-system-types",3,["7.2"],1,"var",varset([
   function(){
@@ -4352,25 +4470,6 @@ E("u3-75-q-vs-dh",3,["7.5"],2,"var",varset([
   }
 ]));
 
-E("u3-75-calorimeter-types",3,["7.5"],2,"gen",function(){
-  var bomb=Math.random()<0.5;
-  var v=pick([100,150,200,250]);
-  var tp=ri(15,30);
-  if(bomb){
-    return mcq("At "+tp+" \u00B0C, a "+v+" mL coffee-cup calorimeter is open to the air and used for a reaction in solution. A bomb calorimeter is sealed and rigid. Which statement is correct?",
-      "The coffee-cup calorimeter works at constant pressure, so it measures \u0394H directly; the bomb works at constant volume",
-      ["The coffee-cup calorimeter works at constant volume, so it measures \u0394H directly",
-       "Both instruments work at constant pressure",
-       "The bomb calorimeter is used mainly for reactions in solution"],
-      "The open cup is exposed to the atmosphere, so the pressure stays constant and the heat measured is \u0394H. The sealed, rigid bomb holds volume constant instead. <b>Constant pressure for the cup, constant volume for the bomb</b>.",{});
-  }
-  return mcq("At "+tp+" \u00B0C, a fuel sample is burned in a bomb calorimeter (containing a measured mass of water) to find its energy content. The bomb is the right choice mainly because",
-    "Its sealed, rigid design prevents matter loss and expansion work, so the heat measured captures the full energy change of the combustion",
-    ["It is open to the air, so the pressure stays constant",
-     "It lets the hot gases escape so they do not disturb the thermometer",
-     "It uses a larger mass of water than any other calorimeter"],
-    "Combustion produces hot, expanding gases. The rigid sealed bomb keeps everything in and forbids expansion work, so the temperature rise of the water accounts for the energy change. <b>The sealed, rigid design is the point</b>.",{});
-});
 
 E("u3-75-qp-statement",3,["7.5"],1,"var",varset([
   function(){
@@ -4399,24 +4498,28 @@ E("u3-75-qp-statement",3,["7.5"],1,"var",varset([
   }
 ]));
 
+// Dec 2, 2026 (audit fix C22): rebuilt in scope. The old entry assessed expansion and compression work, a concept that appears nowhere in 7.5's Focus for Learning (the six definitions, \u0394H at constant pressure, thermochemical notation) or elsewhere in the Unit 3 guide material. The entry now deals the 7.5 definitions and the reading of thermochemical notation. The id is retained.
 E("u3-75-work-sign",3,["7.5"],2,"gen",function(){
-  var dir=Math.random()<0.5;
-  var L=pick([0.5,1.0,1.5,2.0]);
-  var tp=ri(15,35);
-  if(dir){
-    return mcq("During a reaction in a piston at "+tp+" \u00B0C, the gas volume increases by "+gF(L)+" L as the products form. Which statement about work is correct?",
-      "The system does work on the surroundings, so part of the reaction's energy leaves as work rather than heat",
-      ["The surroundings do work on the system, adding energy to it",
-       "No work is done, because gases cannot push pistons",
-       "The work done increases the enthalpy of the products"],
-      "The expanding gas pushes the piston outward: the system spends energy on the surroundings. That energy is work, and it is separate from the heat transferred. <b>The system does work on the surroundings</b>.",{L:L});
-  }
-  return mcq("A gas in a piston at "+tp+" \u00B0C is compressed by "+gF(L)+" L when the surroundings push the piston in. Which statement about work is correct?",
-    "The surroundings do work on the system, adding energy to the system",
-    ["The system does work on the surroundings, losing energy",
-     "No work is done, because the volume change is small",
-     "Compression destroys energy, lowering the total"],
-    "Pushing the piston in means the surroundings spend energy on the gas: work is done on the system and its energy increases. <b>The surroundings do work on the system</b>.",{L:L});
+  var cases=[
+    {q:"The energy required to break one mole of a given bond in the gas phase is defined as the",
+     a:"Bond energy",
+     w:["Molar enthalpy","Heat of reaction","Enthalpy"],
+     s:"The definition names the energy tied to one mole of a specified bond in the gas phase. That term is <b>bond energy</b>."},
+    {q:"A reaction absorbs heat from the surroundings as it proceeds, and its \u0394H is positive. By definition, the reaction is",
+     a:"Endothermic",
+     w:["Exothermic","A combustion","At constant volume"],
+     s:"Absorbing heat from the surroundings is the defining feature, and it makes \u0394H positive. The reaction is <b>endothermic</b>."},
+    {q:"In the thermochemical equation CH\u2084(g) + 2 O\u2082(g) \u2192 CO\u2082(g) + 2 H\u2082O(l), \u0394H = \u2212890 kJ, the value \u2212890 kJ is the heat change when",
+     a:"1 mol of CH\u2084 burns completely, at constant pressure",
+     w:["1 g of CH\u2084 burns completely, at constant pressure","2 mol of CH\u2084 burn completely, at constant volume","Any amount of CH\u2084 burns, at any pressure"],
+     s:"A thermochemical equation is written for the amounts in the equation as written, so its \u0394H belongs to 1 mol of CH\u2084 here, and \u0394H is by definition the heat change at constant pressure. The value is the heat change when <b>1 mol of CH\u2084 burns completely, at constant pressure</b>."},
+    {q:"The enthalpy change for a process, reported in kJ per mole of a named substance that reacts or forms, is called its",
+     a:"Molar enthalpy",
+     w:["Bond energy","Heat capacity","Enthalpy of the system"],
+     s:"Reporting the enthalpy change per mole of a specified substance is exactly what the term means. It is the <b>molar enthalpy</b>."}
+  ];
+  var c=pick(cases);
+  return mcq(c.q,c.a,c.w,c.s,{});
 });
 
 E("u3-75-sign-judgement",3,["7.5"],2,"gen",function(){
@@ -4660,28 +4763,6 @@ E("u3-76-diagram-select",3,["7.6"],2,"var",varset([
   }
 ]));
 
-// LEVEL: 3 - Distinguishing kinetics (activation energy lowering) from thermodynamics (unchanged ΔH and endpoint levels) on a catalyst diagram.
-// VARIANTS: Uncatalyzed activation energy (90, 110, 130, 150 kJ) paired with catalyst drop (30, 45, 60 kJ).
-// LENGTHS: key=113, distractors=107,104,100
-// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The taught reading of a catalyzed potential energy curve (Ea falls, ΔH and both plateau levels unchanged), with both Ea values stated in the stem; 7.6 names interpreting these diagrams.
-// LEVELBASIS: u3-76-diagram-catalyst=the taught reading of a catalyzed curve; both Ea values stated in the stem
-E("u3-76-diagram-catalyst",3,["7.6"],2,"gen",function(){
-  var peak=pick([90,110,130,150]);
-  var drop=pick([30,45,60]);
-  var catPeak=peak-drop;
-  var key="The catalyst lowers Ea from "+peak+" kJ to "+catPeak+" kJ and speeds the reaction, while ΔH and both levels stay unchanged.";
-  var ds=[
-    "The catalyst lowers Ea from "+peak+" kJ to "+catPeak+" kJ and makes ΔH more negative by "+drop+" kJ at the products.",
-    "The catalyst keeps Ea at "+peak+" kJ while lowering the product plateau by "+drop+" kJ to release extra heat.",
-    "The catalyst raises Ea from "+catPeak+" kJ to "+peak+" kJ, slowing the reaction while leaving ΔH unchanged."
-  ];
-  var q=mcq("The diagram compares the same exothermic reaction without a catalyst (solid curve, Ea = "+peak+" kJ) and with a catalyst (dashed curve, Ea = "+catPeak+" kJ). What does adding the catalyst change, and what does it leave unchanged?",
-    key,ds,
-    "A catalyst provides an alternative pathway with a lower transition-state barrier, reducing Ea from "+peak+" kJ to "+catPeak+" kJ (a drop of "+drop+" kJ) so the reaction proceeds faster. Because the reactant and product plateaus do not move, ΔH is unchanged. Therefore, <b>"+key+"</b>.",
-    {peak:peak,drop:drop,catPeak:catPeak});
-  q.figure=c32catSVG(peak,drop);
-  return q;
-});
 
 // LEVEL: 3 - Determining overall ΔH across a two-step reaction profile through an intermediate.
 // VARIANTS: Five dealt energy levels (reactants, peak 1, intermediate, peak 2, products) with exothermic or endothermic overall ΔH.
@@ -5198,6 +5279,29 @@ E("u3-79-precision",3,["7.9"],1,"gen",function(){
 });
 
 /* ---------- 7.10 Compare the molar enthalpies of several combustion reactions involving organic compounds ---------- */
+
+// Dec 2, 2026 (audit fix C37): retagged 7.5 to 7.10 and moved to the 7.10 section. The stem asks only about calorimeter
+// hardware (a bomb calorimeter is sealed and rigid) and defines none of 7.5's six terms; bomb calorimeters are named in
+// 7.10's Focus for Learning.
+E("u3-75-calorimeter-types",3,["7.10"],2,"gen",function(){
+  var bomb=Math.random()<0.5;
+  var v=pick([100,150,200,250]);
+  var tp=ri(15,30);
+  if(bomb){
+    return mcq("At "+tp+" \u00B0C, a "+v+" mL coffee-cup calorimeter is open to the air and used for a reaction in solution. A bomb calorimeter is sealed and rigid. Which statement is correct?",
+      "The coffee-cup calorimeter works at constant pressure, so it measures \u0394H directly; the bomb works at constant volume",
+      ["The coffee-cup calorimeter works at constant volume, so it measures \u0394H directly",
+       "Both instruments work at constant pressure",
+       "The bomb calorimeter is used mainly for reactions in solution"],
+      "The open cup is exposed to the atmosphere, so the pressure stays constant and the heat measured is \u0394H. The sealed, rigid bomb holds volume constant instead. <b>Constant pressure for the cup, constant volume for the bomb</b>.",{});
+  }
+  return mcq("At "+tp+" \u00B0C, a fuel sample is burned in a bomb calorimeter (containing a measured mass of water) to find its energy content. The bomb is the right choice mainly because",
+    "Its sealed, rigid design prevents matter loss and expansion work, so the heat measured captures the full energy change of the combustion",
+    ["It is open to the air, so the pressure stays constant",
+     "It lets the hot gases escape so they do not disturb the thermometer",
+     "It uses a larger mass of water than any other calorimeter"],
+    "Combustion produces hot, expanding gases. The rigid sealed bomb keeps everything in and forbids expansion work, so the temperature rise of the water accounts for the energy change. <b>The sealed, rigid design is the point</b>.",{});
+});
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. q = mcΔT, moles from the fuel mass, ΔH = -q/n: the taught calorimetry chain.
 // LEVELBASIS: u3-710-calorimetry-molar=q = mcΔT, then moles, then ΔH = -q/n; the taught calorimetry chain
@@ -5793,7 +5897,8 @@ E("u3-74-mc-find-mass",3,["7.4"],2,"gen",function(){
     "Rearrange q = mc\u0394T to m = q / (c\u0394T) = "+t3sf(q*1000)+" J / ("+t3sf(s[1])+" J/(g\u00B7\u00B0C) \u00D7 "+t3sf(dt)+" \u00B0C) = <b>"+o.c+"</b>.",{sub:s[0],dt:dt,q:q});
 });
 
-var T3_FUELS=[["methane",16.05,890],["propane",44.11,2220],["butane",58.14,2878],["ethanol",46.08,1367],["methanol",32.05,726],["octane",114.26,5471],["hydrogen",2.02,286],["glucose",180.18,2805]];
+// Dec 2, 2026 (audit fixes C26, C27): hydrogen left the shared fuel table. Indicator 7.10 is limited to combustion reactions involving organic compounds, and hydrogen is not an organic compound. Only the two u3-710-mc entries below draw on this table.
+var T3_FUELS=[["methane",16.05,890],["propane",44.11,2220],["butane",58.14,2878],["ethanol",46.08,1367],["methanol",32.05,726],["octane",114.26,5471],["glucose",180.18,2805]];
 
 // Level 3 audit Nov 29, 2026: Mixed, retagged 3 to 2. The per-gram deals are two divisions and a comparison, but the per-mole deals ask only which of two handed-over molar enthalpies is larger, so the varset splits across the boundary.
 // LEVELBASIS: u3-710-mc-per-mole-or-gram=per-gram deals divide and compare; per-mole deals compare the handed-over values directly
@@ -5957,6 +6062,61 @@ function eF(x){return (x>0?"+":"")+fmtF(x,2);}
 
 /* ---------- 8.1 Oxidation and reduction ---------- */
 
+E("u4-81-identify-redox",4,["8.1"],2,"gen",function(){
+  var rxns=[
+    {eq:"Zn(s) + Cu\u00B2\u207A(aq) \u2192 Zn\u00B2\u207A(aq) + Cu(s)",ox:"Zn",red:"Cu\u00B2\u207A",pool:["Zn","Cu\u00B2\u207A","Zn\u00B2\u207A","Cu"]},
+    {eq:"Mg(s) + 2 H\u207A(aq) \u2192 Mg\u00B2\u207A(aq) + H\u2082(g)",ox:"Mg",red:"H\u207A",pool:["Mg","H\u207A","Mg\u00B2\u207A","H\u2082"]},
+    {eq:"2 Fe\u00B2\u207A(aq) + Cl\u2082(g) \u2192 2 Fe\u00B3\u207A(aq) + 2 Cl\u207B(aq)",ox:"Fe\u00B2\u207A",red:"Cl\u2082",pool:["Fe\u00B2\u207A","Cl\u2082","Fe\u00B3\u207A","Cl\u207B"]},
+    {eq:"Cu(s) + 2 Ag\u207A(aq) \u2192 Cu\u00B2\u207A(aq) + 2 Ag(s)",ox:"Cu",red:"Ag\u207A",pool:["Cu","Ag\u207A","Cu\u00B2\u207A","Ag"]},
+    {eq:"Fe\u2082O\u2083(s) + 3 CO(g) \u2192 2 Fe(s) + 3 CO\u2082(g)",ox:"CO",red:"Fe\u2082O\u2083",pool:["CO","Fe\u2082O\u2083","Fe","CO\u2082"]},
+    {eq:"CH\u2084(g) + 2 O\u2082(g) \u2192 CO\u2082(g) + 2 H\u2082O(l)",ox:"CH\u2084",red:"O\u2082",pool:["CH\u2084","O\u2082","CO\u2082","H\u2082O"]}
+  ];
+  var r=pick(rxns);
+  var ask=pick(["oxidized","reduced","oxidizing","reducing"]);
+  var t=ri(15,35),vol=pick([100,250,500]);
+  var ans,explain;
+  if(ask==="oxidized"){ ans=r.ox; explain="Oxidation is loss of electrons (an increase in oxidation number)."; }
+  if(ask==="reduced"){ ans=r.red; explain="Reduction is gain of electrons (a decrease in oxidation number)."; }
+  if(ask==="oxidizing"){ ans=r.red; explain="The oxidizing agent is the species that gets reduced: it takes electrons from the other reactant."; }
+  if(ask==="reducing"){ ans=r.ox; explain="The reducing agent is the species that gets oxidized: it gives electrons to the other reactant."; }
+  var ds=r.pool.filter(function(x){return x!==ans;});
+  var askText={"oxidized":"which species is oxidized","reduced":"which species is reduced","oxidizing":"which species is the oxidizing agent","reducing":"which species is the reducing agent"}[ask];
+  return mcq("In the reaction "+r.eq+" (carried out at "+t+" \u00B0C, in "+vol+" mL of solution where a solution is involved), "+askText+"?",
+    ans,ds,
+    explain+" Tracking the electrons and oxidation numbers in this reaction gives <b>"+ans+"</b>.",{ask:ask});
+});
+
+E("u4-81-definition",4,["8.1"],1,"var",varset([
+  function(){
+    return mcq("Oxidation is best defined as",
+      "The loss of electrons by a species, shown by an increase in its oxidation number",
+      ["The gain of electrons by a species",
+       "Any reaction with oxygen gas",
+       "The loss of oxygen by a species in every case"],
+      "The modern definition is electron transfer: oxidation is loss of electrons, and the oxidation number rises. Reduction is the matching gain of electrons.",{});
+  },
+  function(){
+    return mcq("A species that is reduced in a reaction",
+      "Gains electrons, and its oxidation number decreases",
+      ["Loses electrons, and its oxidation number increases",
+       "Gains oxygen atoms in every case",
+       "Is always a metal"],
+      "Reduction is gain of electrons. With more electrons counted on the species, its oxidation number goes down, which is why it is called a reduction.",{});
+  },
+  function(){
+    return mcq("The phrases OIL RIG and LEO the lion summarize redox by stating that",
+      "Oxidation Is Loss (of electrons) and Reduction Is Gain; Loss of Electrons is Oxidation",
+      ["Oxidation Involves Light and Reduction Involves Gas",
+       "Oxygen Is Lost in every Reduction In General",
+       "Oxidation Is Limited to Reactions Involving Gases"],
+      "OIL RIG: Oxidation Is Loss, Reduction Is Gain (of electrons). LEO: Loss of Electrons = Oxidation. Both mnemonics track the electrons, which is the reliable definition.",{});
+  }
+]));
+
+/* ---------- 8.2 Oxidation numbers ---------- */
+
+// Dec 2, 2026 (audit fixes C28 to C30): the three entries in this section were retagged 8.1 to 8.2 and moved here.
+// Oxidation-number work is 8.2's Focus for Learning, not 8.1's define-oxidation-and-reduction statement.
 var ONCASES=[
     {q:"the oxidation number of Mn in KMnO\u2084",setup:"K is +1 and each O is -2. +1 + Mn + 4(-2) = 0, so Mn = +7",a:"+7",w:["+2","+5","+6"]},
     {q:"the oxidation number of Cr in K\u2082Cr\u2082O\u2087",setup:"Each K is +1 and each O is -2. 2(+1) + 2Cr + 7(-2) = 0, so 2Cr = +12 and Cr = +6",a:"+6",w:["+3","+7","+12"]},
@@ -5975,7 +6135,7 @@ var ONCASES=[
     {q:"the oxidation number of Cu in CuSO\u2084",setup:"The sulfate ion is -2 overall, so Cu balances it at +2",a:"+2",w:["+1","0","+4"]},
     {q:"the oxidation number of O in H\u2082O\u2082 (hydrogen peroxide)",setup:"Peroxides are the exception: O is -1 here (each H is +1 and 2(+1) + 2O = 0)",a:"-1",w:["-2","0","+1"]}
 ];
-E("u4-81-oxidation-number",4,["8.1"],1,"var",varset(ONCASES.map(function(c){
+E("u4-81-oxidation-number",4,["8.2"],1,"var",varset(ONCASES.map(function(c){
   return function(){
     return mcq("Determine "+c.q+":",
       c.a,c.w,
@@ -5983,7 +6143,7 @@ E("u4-81-oxidation-number",4,["8.1"],1,"var",varset(ONCASES.map(function(c){
   };
 })));
 
-E("u4-81-rules",4,["8.1"],1,"var",varset([
+E("u4-81-rules",4,["8.2"],1,"var",varset([
   function(){
     return mcq("The oxidation number of a free, uncombined element (such as Zn(s) or Cl\u2082(g)) is",
       "0",
@@ -6016,31 +6176,7 @@ E("u4-81-rules",4,["8.1"],1,"var",varset([
   }
 ]));
 
-E("u4-81-identify-redox",4,["8.1"],2,"gen",function(){
-  var rxns=[
-    {eq:"Zn(s) + Cu\u00B2\u207A(aq) \u2192 Zn\u00B2\u207A(aq) + Cu(s)",ox:"Zn",red:"Cu\u00B2\u207A",pool:["Zn","Cu\u00B2\u207A","Zn\u00B2\u207A","Cu"]},
-    {eq:"Mg(s) + 2 H\u207A(aq) \u2192 Mg\u00B2\u207A(aq) + H\u2082(g)",ox:"Mg",red:"H\u207A",pool:["Mg","H\u207A","Mg\u00B2\u207A","H\u2082"]},
-    {eq:"2 Fe\u00B2\u207A(aq) + Cl\u2082(g) \u2192 2 Fe\u00B3\u207A(aq) + 2 Cl\u207B(aq)",ox:"Fe\u00B2\u207A",red:"Cl\u2082",pool:["Fe\u00B2\u207A","Cl\u2082","Fe\u00B3\u207A","Cl\u207B"]},
-    {eq:"Cu(s) + 2 Ag\u207A(aq) \u2192 Cu\u00B2\u207A(aq) + 2 Ag(s)",ox:"Cu",red:"Ag\u207A",pool:["Cu","Ag\u207A","Cu\u00B2\u207A","Ag"]},
-    {eq:"Fe\u2082O\u2083(s) + 3 CO(g) \u2192 2 Fe(s) + 3 CO\u2082(g)",ox:"CO",red:"Fe\u2082O\u2083",pool:["CO","Fe\u2082O\u2083","Fe","CO\u2082"]},
-    {eq:"CH\u2084(g) + 2 O\u2082(g) \u2192 CO\u2082(g) + 2 H\u2082O(l)",ox:"CH\u2084",red:"O\u2082",pool:["CH\u2084","O\u2082","CO\u2082","H\u2082O"]}
-  ];
-  var r=pick(rxns);
-  var ask=pick(["oxidized","reduced","oxidizing","reducing"]);
-  var t=ri(15,35),vol=pick([100,250,500]);
-  var ans,explain;
-  if(ask==="oxidized"){ ans=r.ox; explain="Oxidation is loss of electrons (an increase in oxidation number)."; }
-  if(ask==="reduced"){ ans=r.red; explain="Reduction is gain of electrons (a decrease in oxidation number)."; }
-  if(ask==="oxidizing"){ ans=r.red; explain="The oxidizing agent is the species that gets reduced: it takes electrons from the other reactant."; }
-  if(ask==="reducing"){ ans=r.ox; explain="The reducing agent is the species that gets oxidized: it gives electrons to the other reactant."; }
-  var ds=r.pool.filter(function(x){return x!==ans;});
-  var askText={"oxidized":"which species is oxidized","reduced":"which species is reduced","oxidizing":"which species is the oxidizing agent","reducing":"which species is the reducing agent"}[ask];
-  return mcq("In the reaction "+r.eq+" (carried out at "+t+" \u00B0C, in "+vol+" mL of solution where a solution is involved), "+askText+"?",
-    ans,ds,
-    explain+" Tracking the electrons and oxidation numbers in this reaction gives <b>"+ans+"</b>.",{ask:ask});
-});
-
-E("u4-81-not-redox",4,["8.1"],2,"gen",function(){
+E("u4-81-not-redox",4,["8.2"],2,"gen",function(){
   var sets=[
     {nr:"AgNO\u2083(aq) + NaCl(aq) \u2192 AgCl(s) + NaNO\u2083(aq)",r:["Zn(s) + CuSO\u2084(aq) \u2192 ZnSO\u2084(aq) + Cu(s)","Mg(s) + 2 HCl(aq) \u2192 MgCl\u2082(aq) + H\u2082(g)","C(s) + O\u2082(g) \u2192 CO\u2082(g)"]},
     {nr:"HCl(aq) + NaOH(aq) \u2192 NaCl(aq) + H\u2082O(l)",r:["2 Mg(s) + O\u2082(g) \u2192 2 MgO(s)","Fe(s) + Cu\u00B2\u207A(aq) \u2192 Fe\u00B2\u207A(aq) + Cu(s)","2 H\u2082O\u2082(aq) \u2192 2 H\u2082O(l) + O\u2082(g)"]},
@@ -6054,36 +6190,12 @@ E("u4-81-not-redox",4,["8.1"],2,"gen",function(){
     "A redox reaction has changes in oxidation numbers. In the correct answer, every element keeps the same oxidation number from reactants to products: it is an exchange (or simple decomposition) with no electron transfer. <b>The reaction that is NOT redox here</b>: "+s.nr+".",{});
 });
 
-E("u4-81-definition",4,["8.1"],1,"var",varset([
-  function(){
-    return mcq("Oxidation is best defined as",
-      "The loss of electrons by a species, shown by an increase in its oxidation number",
-      ["The gain of electrons by a species",
-       "Any reaction with oxygen gas",
-       "The loss of oxygen by a species in every case"],
-      "The modern definition is electron transfer: oxidation is loss of electrons, and the oxidation number rises. Reduction is the matching gain of electrons.",{});
-  },
-  function(){
-    return mcq("A species that is reduced in a reaction",
-      "Gains electrons, and its oxidation number decreases",
-      ["Loses electrons, and its oxidation number increases",
-       "Gains oxygen atoms in every case",
-       "Is always a metal"],
-      "Reduction is gain of electrons. With more electrons counted on the species, its oxidation number goes down, which is why it is called a reduction.",{});
-  },
-  function(){
-    return mcq("The phrases OIL RIG and LEO the lion summarize redox by stating that",
-      "Oxidation Is Loss (of electrons) and Reduction Is Gain; Loss of Electrons is Oxidation",
-      ["Oxidation Involves Light and Reduction Involves Gas",
-       "Oxygen Is Lost in every Reduction In General",
-       "Oxidation Is Limited to Reactions Involving Gases"],
-      "OIL RIG: Oxidation Is Loss, Reduction Is Gain (of electrons). LEO: Loss of Electrons = Oxidation. Both mnemonics track the electrons, which is the reliable definition.",{});
-  }
-]));
+/* ---------- 8.3 Balancing redox equations ---------- */
 
-/* ---------- 8.2 Half-reactions ---------- */
 
-E("u4-82-concept",4,["8.2"],1,"var",varset([
+// Dec 2, 2026 (audit fixes C31 to C33): the first three entries in this section were retagged 8.2 to 8.3 and moved here.
+// Half-reaction work is 8.3's statement; the section header above previously named it for 8.2.
+E("u4-82-concept",4,["8.3"],1,"var",varset([
   function(){
     return mcq("A half-reaction is",
       "An equation that shows only the oxidation or only the reduction part of a redox reaction, with the electrons written explicitly",
@@ -6110,7 +6222,7 @@ E("u4-82-concept",4,["8.2"],1,"var",varset([
   }
 ]));
 
-E("u4-82-split-equation",4,["8.2"],2,"gen",function(){
+E("u4-82-split-equation",4,["8.3"],2,"gen",function(){
   var rxns=[
     {full:"Zn(s) + Cu\u00B2\u207A(aq) \u2192 Zn\u00B2\u207A(aq) + Cu(s)",ox:"Zn(s) \u2192 Zn\u00B2\u207A(aq) + 2 e\u207B",red:"Cu\u00B2\u207A(aq) + 2 e\u207B \u2192 Cu(s)",wox:"Zn(s) + 2 e\u207B \u2192 Zn\u00B2\u207A(aq)",wred:"Cu\u00B2\u207A(aq) \u2192 Cu(s) + 2 e\u207B"},
     {full:"Mg(s) + 2 H\u207A(aq) \u2192 Mg\u00B2\u207A(aq) + H\u2082(g)",ox:"Mg(s) \u2192 Mg\u00B2\u207A(aq) + 2 e\u207B",red:"2 H\u207A(aq) + 2 e\u207B \u2192 H\u2082(g)",wox:"Mg(s) + 2 e\u207B \u2192 Mg\u00B2\u207A(aq)",wred:"2 H\u207A(aq) \u2192 H\u2082(g) + 2 e\u207B"},
@@ -6139,7 +6251,7 @@ var ECCASES=[
     {half:"Cr\u2082O\u2087\u00B2\u207B + 14 H\u207A + 6 e\u207B \u2192 2 Cr\u00B3\u207A + 7 H\u2082O",e:6,sub:"Cr\u2082O\u2087\u00B2\u207B"},
     {half:"O\u2082 + 4 H\u207A + 4 e\u207B \u2192 2 H\u2082O",e:4,sub:"O\u2082"}
 ];
-E("u4-82-electron-count",4,["8.2"],2,"var",varset(ECCASES.map(function(c){
+E("u4-82-electron-count",4,["8.3"],2,"var",varset(ECCASES.map(function(c){
   return function(){
     var cands=[Math.max(1,c.e-1),c.e+1,c.e+2,c.e*2,Math.round(c.e*1.5),c.e+3].filter(function(x,i,arr){return x!==c.e&&x>0&&arr.indexOf(x)===i;});
     var ds=cands.slice(0,3);
@@ -6149,8 +6261,6 @@ E("u4-82-electron-count",4,["8.2"],2,"var",varset(ECCASES.map(function(c){
       "The electrons appear explicitly in the balanced half-reaction: <b>"+c.e+" electrons</b> for "+c.sub+".",{});
   };
 })));
-
-/* ---------- 8.3 Balancing redox equations ---------- */
 
 var HALFWRITE=[
   {ask:"the oxidation half-reaction when zinc metal reacts to form zinc ions",ctx:"Zn(s) \u2192 Zn\u00B2\u207A(aq)",
@@ -6264,19 +6374,19 @@ E("u4-83-balance-steps",4,["8.3"],2,"var",varset(BSCASES.map(function(c){
   };
 })));
 
-var BASICCASES=[
-    {h:"MnO\u2084\u207B(aq) \u2192 MnO\u2082(s)",acid:"MnO\u2084\u207B + 4 H\u207A + 3 e\u207B \u2192 MnO\u2082 + 2 H\u2082O",base:"MnO\u2084\u207B + 2 H\u2082O + 3 e\u207B \u2192 MnO\u2082 + 4 OH\u207B"},
-    {h:"ClO\u207B(aq) \u2192 Cl\u207B(aq)",acid:"ClO\u207B + 2 H\u207A + 2 e\u207B \u2192 Cl\u207B + H\u2082O",base:"ClO\u207B + H\u2082O + 2 e\u207B \u2192 Cl\u207B + 2 OH\u207B"},
-    {h:"NO\u2082\u207B(aq) \u2192 NH\u2083(g)",acid:"NO\u2082\u207B + 8 H\u207A + 6 e\u207B \u2192 NH\u2084\u207A + 2 H\u2082O",base:"NO\u2082\u207B + 5 H\u2082O + 6 e\u207B \u2192 NH\u2083 + 7 OH\u207B"}
+var ACIDCASES=[
+    {h:"MnO\u2084\u207B(aq) \u2192 MnO\u2082(s)",key:"MnO\u2084\u207B + 4 H\u207A + 3 e\u207B \u2192 MnO\u2082 + 2 H\u2082O",w:["MnO\u2084\u207B + 2 H\u2082O + 3 e\u207B \u2192 MnO\u2082 + 4 OH\u207B","MnO\u2084\u207B + 4 H\u207A + e\u207B \u2192 MnO\u2082 + 2 H\u2082O","MnO\u2084\u207B + 2 H\u207A + 3 e\u207B \u2192 MnO\u2082 + H\u2082O"]},
+    {h:"ClO\u207B(aq) \u2192 Cl\u207B(aq)",key:"ClO\u207B + 2 H\u207A + 2 e\u207B \u2192 Cl\u207B + H\u2082O",w:["ClO\u207B + H\u2082O + 2 e\u207B \u2192 Cl\u207B + 2 OH\u207B","ClO\u207B + 2 H\u207A + e\u207B \u2192 Cl\u207B + H\u2082O","ClO\u207B + 4 H\u207A + 2 e\u207B \u2192 Cl\u207B + 2 H\u2082O"]},
+    {h:"NO\u2082\u207B(aq) \u2192 NH\u2084\u207A(aq)",key:"NO\u2082\u207B + 8 H\u207A + 6 e\u207B \u2192 NH\u2084\u207A + 2 H\u2082O",w:["NO\u2082\u207B + 5 H\u2082O + 6 e\u207B \u2192 NH\u2083 + 7 OH\u207B","NO\u2082\u207B + 8 H\u207A + 4 e\u207B \u2192 NH\u2084\u207A + 2 H\u2082O","NO\u2082\u207B + 6 H\u207A + 6 e\u207B \u2192 NH\u2084\u207A + 2 H\u2082O"]}
 ];
-// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The acid-balanced form is given, and the conversion is the taught algorithm (add OH- to both sides, combine H+ + OH- to water, cancel water).
-// LEVELBASIS: u4-83-basic-solution=the taught basic-solution conversion: add OH- to both sides and cancel
-E("u4-83-basic-solution",4,["8.3"],2,"var",varset(BASICCASES.map(function(c){
+// Dec 2, 2026 (audit fix C19): rebuilt in scope. The old entry required balancing half-reactions in basic solution; the 8.3 Focus for Learning states that students balance under neutral and acidic conditions and are not expected to balance under basic conditions. The entry now asks for the balanced form in acidic solution, with the basic-solution form retained only as a distractor. The id is retained.
+// LEVELBASIS: u4-83-basic-solution=balance a half-reaction in acidic solution by the taught sequence: atoms, O with H2O, H with H+, charge with electrons
+E("u4-83-basic-solution",4,["8.3"],2,"var",varset(ACIDCASES.map(function(c){
   return function(){
-    return mcq("The half-reaction "+c.h+" is balanced in acidic solution as "+c.acid+". Converted to BASIC solution, the correctly balanced half-reaction is",
-      c.base,
-      [c.acid,"Add H\u207A to both sides until the OH\u207B is removed","Subtract OH\u207B from both sides of the acid-balanced equation"],
-      "Add the same number of OH\u207B to both sides as there are H\u207A: each H\u207A + OH\u207B becomes H\u2082O, then cancel any water appearing on both sides. For this half-reaction the result is <b>"+c.base+"</b>.",{});
+    return mcq("Balance the half-reaction "+c.h+" in ACIDIC solution. The correctly balanced half-reaction is",
+      c.key,
+      c.w,
+      "Balance in the standard order: atoms other than O and H first, then O by adding H\u2082O, then H by adding H\u207A, then charge by adding electrons. In acidic solution no OH\u207B is added and none appears in the result. The correctly balanced half-reaction is <b>"+c.key+"</b>.",{});
   };
 })));
 
@@ -6456,32 +6566,6 @@ E("u4-85-features",4,["8.5"],1,"var",varset([
       "Electrolysis stores energy in chemical form by forcing a nonspontaneous reaction (one whose cell potential as a galvanic cell would be negative). The energy books always balance: in from the supply, stored in the products.",{});
   }
 ]));
-
-E("u4-85-molten-products",4,["8.5"],2,"gen",function(){
-  var salts=[
-    {name:"sodium chloride",cat:"Sodium metal forms at the cathode",an:"Chlorine gas forms at the anode",wc:["Chlorine gas forms at the cathode","Sodium metal forms at the anode","Hydrogen gas forms at the cathode"]},
-    {name:"lead(II) bromide",cat:"Lead metal forms at the cathode",an:"Bromine forms at the anode",wc:["Bromine forms at the cathode","Lead metal forms at the anode","Oxygen gas forms at the cathode"]},
-    {name:"magnesium chloride",cat:"Magnesium metal forms at the cathode",an:"Chlorine gas forms at the anode",wc:["Chlorine gas forms at the cathode","Magnesium metal forms at the anode","Hydrogen gas forms at the anode"]},
-    {name:"calcium chloride",cat:"Calcium metal forms at the cathode",an:"Chlorine gas forms at the anode",wc:["Chlorine gas forms at the cathode","Calcium metal forms at the anode","Sodium metal forms at the cathode"]},
-    {name:"aluminium oxide (with cryolite, in the Hall process)",cat:"Aluminium metal forms at the cathode",an:"Oxygen gas forms at the anode (which slowly burns away)",wc:["Oxygen gas forms at the cathode","Aluminium metal forms at the anode","Carbon dioxide forms at the cathode"]}
-  ];
-  var s=pick(salts);
-  var cur=pick([2.00,4.00,5.00,10.0,25.0,50.0,100.0]);
-  var mins=pick([30,60,120,240]);
-  var askAnode=Math.random()<0.5;
-  if(askAnode){
-    var q=mcq("Molten "+s.name+" is electrolyzed with a current of "+gF(cur)+" A for "+mins+" minutes. What forms at the anode?",
-      s.an,[s.cat,s.wc[0],s.wc[2]],
-      "At the anode, oxidation: the negative ions give up electrons. For molten "+s.name+", <b>"+s.an.toLowerCase()+"</b>.",{cur:cur,mins:mins});
-    q.figure=c32electroSVG(s.name);
-    return q;
-  }
-  var q=mcq("Molten "+s.name+" is electrolyzed with a current of "+gF(cur)+" A for "+mins+" minutes. What forms at the cathode?",
-    s.cat,[s.an,s.wc[0],s.wc[1]],
-    "At the cathode, reduction: the positive metal ions gain electrons. For molten "+s.name+", <b>"+s.cat.toLowerCase()+"</b>.",{cur:cur,mins:mins});
-  q.figure=c32electroSVG(s.name);
-  return q;
-});
 
 // Level 3 audit Nov 29, 2026: Mixed, retagged 3 to 2. The plating variant chains taught facts (negative terminal, cathode, reduction deposits), but the battery and fuel-cell variants are the canonical illustrations of the 8.5 comparison itself.
 // LEVELBASIS: u4-85-scenario-judgement=the battery and fuel-cell variants are the canonical 8.5 illustrations; the plating variant chains taught facts
@@ -6703,6 +6787,34 @@ E("u4-87-voltage-compare",4,["8.7"],2,"gen",function(){
 });
 
 /* ---------- 8.8 Electrolysis calculations (Faraday's law) ---------- */
+
+// Dec 2, 2026 (audit fix C34): u4-85-molten-products was retagged 8.5 to 8.8 and moved here from the 8.5 section.
+// Predicting electrolytic cell products is 8.8's Focus for Learning, not 8.5's galvanic-versus-electrolytic comparison.
+E("u4-85-molten-products",4,["8.8"],2,"gen",function(){
+  var salts=[
+    {name:"sodium chloride",cat:"Sodium metal forms at the cathode",an:"Chlorine gas forms at the anode",wc:["Chlorine gas forms at the cathode","Sodium metal forms at the anode","Hydrogen gas forms at the cathode"]},
+    {name:"lead(II) bromide",cat:"Lead metal forms at the cathode",an:"Bromine forms at the anode",wc:["Bromine forms at the cathode","Lead metal forms at the anode","Oxygen gas forms at the cathode"]},
+    {name:"magnesium chloride",cat:"Magnesium metal forms at the cathode",an:"Chlorine gas forms at the anode",wc:["Chlorine gas forms at the cathode","Magnesium metal forms at the anode","Hydrogen gas forms at the anode"]},
+    {name:"calcium chloride",cat:"Calcium metal forms at the cathode",an:"Chlorine gas forms at the anode",wc:["Chlorine gas forms at the cathode","Calcium metal forms at the anode","Sodium metal forms at the cathode"]},
+    {name:"aluminium oxide (with cryolite, in the Hall process)",cat:"Aluminium metal forms at the cathode",an:"Oxygen gas forms at the anode (which slowly burns away)",wc:["Oxygen gas forms at the cathode","Aluminium metal forms at the anode","Carbon dioxide forms at the cathode"]}
+  ];
+  var s=pick(salts);
+  var cur=pick([2.00,4.00,5.00,10.0,25.0,50.0,100.0]);
+  var mins=pick([30,60,120,240]);
+  var askAnode=Math.random()<0.5;
+  if(askAnode){
+    var q=mcq("Molten "+s.name+" is electrolyzed with a current of "+gF(cur)+" A for "+mins+" minutes. What forms at the anode?",
+      s.an,[s.cat,s.wc[0],s.wc[2]],
+      "At the anode, oxidation: the negative ions give up electrons. For molten "+s.name+", <b>"+s.an.toLowerCase()+"</b>.",{cur:cur,mins:mins});
+    q.figure=c32electroSVG(s.name);
+    return q;
+  }
+  var q=mcq("Molten "+s.name+" is electrolyzed with a current of "+gF(cur)+" A for "+mins+" minutes. What forms at the cathode?",
+    s.cat,[s.an,s.wc[0],s.wc[1]],
+    "At the cathode, reduction: the positive metal ions gain electrons. For molten "+s.name+", <b>"+s.cat.toLowerCase()+"</b>.",{cur:cur,mins:mins});
+  q.figure=c32electroSVG(s.name);
+  return q;
+});
 
 var PLATING=[
   {ion:"Ag\u207A",metal:"silver",z:1,M:107.87},
@@ -6968,16 +7080,24 @@ E("u4-87-mc-cell-from-table",4,["8.7"],2,"gen",function(){
 // CRMARKS: br-b3-mole-ratio=2
 // CRMARKS: br-b4-solubility=2
 // CRMARKS: br-b4-equilibrium-basics=2
+// CRMARKS: u2-61-properties=2
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // BIMODAL: br-b1-molar-mass=a
 // BIMODAL: br-b3-mole-ratio=a
 // BIMODAL: br-b4-solubility=a
 // BIMODAL: br-b4-equilibrium-basics=b
+// BIMODAL: u2-61-properties=a
 /* Chemistry 3202: prior-learning bridging bank (Unit 5 slot).
    Source course: Chemistry 2202 (mole concept, concentration, stoichiometry,
    solubility and equilibrium foundations). Codes B.1 to B.4. NOT counted
    toward Chemistry 3202 coverage and carries no CR marks. These entries
-   reuse the helpers defined in bank-u1.js (shared scope). */
+   reuse the helpers defined in bank-u1.js (shared scope).
+   December 2, 2026 (alignment audit finding C40, Jason's ruling):
+   code B.5 (Science 1206 review: properties of acids and bases) was
+   registered for u2-61-properties, which moved here from bank-u2.js;
+   it assesses Science 1206 SC10.8.4, not Chemistry 3202's 6.1, and
+   it keeps the pkFlag it carried in bank-u2.js (applied at the foot
+   of this file, since this file assembles last). */
 
 E("br-b1-molar-mass",5,["B.1"],1,"gen",function(){
   var cs=[
@@ -7100,20 +7220,59 @@ E("br-b4-equilibrium-basics",5,["B.4"],1,"var",varset([
   }
 ]));
 
+/* ---------- B.5 Science 1206 review: properties of acids and bases ---------- */
+
+/* Moved here from bank-u2.js on December 2, 2026 (alignment audit
+   finding C40, Jason's ruling). The entry assesses Science 1206
+   SC10.8.4 (operational properties of acids and bases), not
+   Chemistry 3202's 6.1, so it now carries the prior-knowledge code
+   B.5 in this unit; the entry id is unchanged. */
+E("u2-61-properties",5,["B.5"],1,"var",varset([
+  function(){
+    return mcq("Which set of properties belongs to aqueous solutions of acids?",
+      "Sour taste, turn blue litmus red, react with active metals to produce hydrogen gas",
+      ["Slippery feel, turn red litmus blue, taste bitter",
+       "Sour taste, turn red litmus blue, feel slippery",
+       "No reaction with metals, turn blue litmus red, feel slippery"],
+      "Acids taste sour, turn blue litmus red, and react with active metals to release hydrogen gas. The slippery feel and bitter taste belong to bases. <b>Sour taste, blue litmus turns red, hydrogen gas with active metals</b>.",{});
+  },
+  function(){
+    return mcq("Which set of properties belongs to aqueous solutions of bases?",
+      "Bitter taste, slippery feel, turn red litmus blue",
+      ["Sour taste, slippery feel, turn blue litmus red",
+       "Bitter taste, turn red litmus blue, react with metals to produce hydrogen",
+       "Slippery feel, sour taste, no effect on litmus"],
+      "Bases taste bitter, feel slippery, and turn red litmus blue. The sour taste and the hydrogen gas reaction belong to acids. <b>Bitter taste, slippery feel, red litmus turns blue</b>.",{});
+  },
+  function(){
+    return mcq("A drop of an unknown solution turns blue litmus red but does not feel slippery. The solution is most likely",
+      "An acid",
+      ["A base","A neutral salt solution","Pure water"],
+      "Blue litmus turning red is the acid test, and acids do not feel slippery (that is a base property). The solution is an acid.",{});
+  }
+]));
+
+/* Prior knowledge flag for the B.5 entry above: set here, in the
+   file that assembles last, the way the flag was set at the foot of
+   the entry's old home in bank-u2.js (November 13, 2026 mechanism).
+   Flagged entries stay in practice pools by default and leave them
+   only when a teacher turns prior knowledge off in Advanced tools. */
+BANK.forEach(function(e){if(["u2-61-properties"].indexOf(e.id)>=0)e.pkFlag=true;});
+
 /* ============ Constructed-response marks (generated) ============ */
 /* Built by assemble-bank.py from the CRMARKS manifests at the top of
    each unit file. Exam Section B draws only from these entries. */
-window.__BANK_CRMARKS={"br-b1-molar-mass":2,"br-b3-mole-ratio":2,"br-b4-equilibrium-basics":2,"br-b4-solubility":2,"u1-51-catalyst-collision":3,"u1-51-collision-conditions":2,"u1-51-successful-collision":2,"u1-52-factor-effect":2,"u1-52-not-a-factor":2,"u1-53-activated-complex":2,"u1-53-catalyst-diagram":3,"u1-53-diagram-read":2,"u1-53-ea-reverse":3,"u1-53-exo-endo":2,"u1-54-catalyst-identify":2,"u1-54-intermediate":2,"u1-54-mechanism-analysis":4,"u1-54-overall-reaction":2,"u1-54-rds":2,"u1-55-closed-system":2,"u1-55-dynamic-meaning":3,"u1-56-ice-k":4,"u1-56-k-calc":3,"u1-56-omit-solids":2,"u1-56-write-k":2,"u1-57-cr-shift-explain":2,"u1-57-shift-predict":2,"u1-57-temperature-k":3,"u1-wcr-factor-changes-explain":4,"u2-61-amphiprotic":2,"u2-61-arrhenius-ions":2,"u2-61-bronsted-role":3,"u2-61-conjugate-pair":2,"u2-61-identify-roles":2,"u2-61-properties":2,"u2-62-conductivity":3,"u2-62-curve-equivalence":3,"u2-62-dissociation-eq":2,"u2-62-equilibrium-judgement":4,"u2-62-equivalence-ph":3,"u2-62-hydrolysis-ion":2,"u2-62-kw-relation":2,"u2-62-salt-predict":3,"u2-62-strong-list":2,"u2-62-weak-meaning":2,"u2-63-net-equation":3,"u2-63-predict-products":3,"u2-63-salt-formed":2,"u2-63-spectators":2,"u2-63-write-molecular":3,"u2-63-write-net":4,"u2-64-dilution-ph":3,"u2-64-mc-ph-two-ways":2,"u2-64-mix-stoich-ph":4,"u2-64-neutral-water":2,"u2-64-ph-from-h":2,"u2-64-scale-compare":2,"u2-65-approx-validity":3,"u2-65-compare-ph":3,"u2-65-half-equivalence":3,"u2-65-ka-from-ph":3,"u2-65-kb-calc":2,"u2-65-weak-acid-ph":4,"u2-65-weak-base-ph":4,"u2-66-endpoint-equivalence":2,"u2-66-indicator-choice":2,"u2-66-indicator-colour":2,"u2-66-which-form":3,"u2-66-why-it-fails":3,"u2-67-acid-added":2,"u2-67-base-added":2,"u2-67-neutralize-shift":3,"u2-67-temperature-kw":3,"u2-67-water-equilibrium":2,"u2-68-aliquot-concentration":4,"u2-68-average-titre":3,"u2-68-mc-titration-find-conc":2,"u2-68-standard-solution":2,"u2-68-technique":2,"u2-68-titration-calc":3,"u2-68-titration-diprotic":4,"u3-71-chem-chains":2,"u3-71-conversion":2,"u3-71-forms":2,"u3-71-heat-flow":3,"u3-71-heat-vs-temp":3,"u3-71-stored-or-motion":2,"u3-710-calorimetry-molar":4,"u3-710-combustion-products":2,"u3-710-compare-per-gram":3,"u3-710-mass-for-energy":3,"u3-710-mc-energy-from-mass":2,"u3-710-mc-per-mole-or-gram":3,"u3-710-molar-combustion":4,"u3-711-alkane-equation":2,"u3-711-per-mole-basis":3,"u3-711-reading-equation":2,"u3-711-reversed":2,"u3-711-scaled-amount":3,"u3-711-write-thermochem":3,"u3-712-bond-average":2,"u3-712-bond-compare":3,"u3-712-bond-energy":3,"u3-712-formation":3,"u3-712-formation-solve":4,"u3-712-hess":5,"u3-712-mc-formation-calc":3,"u3-72-boundary-choice":3,"u3-72-conservation":2,"u3-72-crossing-judgement":2,"u3-72-isolated-judgement":3,"u3-72-surroundings":2,"u3-72-system-types":2,"u3-73-c-units-judge":2,"u3-73-c-versus-capacity":2,"u3-73-define-c":2,"u3-73-larger-c":3,"u3-73-rank-cooling":2,"u3-73-water-moderates":3,"u3-74-compare-heating":3,"u3-74-cup-heat":3,"u3-74-find-delta-t":2,"u3-74-mc-find-mass":2,"u3-74-mc-q-of-sample":2,"u3-74-mixture-temp":4,"u3-74-q-temp":3,"u3-75-calorimeter-types":3,"u3-75-exo-endo":2,"u3-75-per-mole":2,"u3-75-q-vs-dh":3,"u3-75-qp-statement":2,"u3-75-sign-judgement":2,"u3-75-temp-direction":2,"u3-75-work-sign":3,"u3-76-diagram-catalyst":3,"u3-76-diagram-dh":2,"u3-76-diagram-language":2,"u3-76-diagram-parts":2,"u3-76-diagram-select":2,"u3-76-diagram-two-step":3,"u3-77-curve-read":3,"u3-77-full-range":5,"u3-77-phase-concept":2,"u3-77-q-combined":4,"u3-77-q-phase":3,"u3-77-q-release":3,"u3-78-compare-release":3,"u3-78-deltah-from-q":3,"u3-78-dh-value":2,"u3-78-limiting":3,"u3-78-mc-molar-enthalpy":2,"u3-79-assumptions":2,"u3-79-controls":2,"u3-79-design-eval":4,"u3-79-device-choice":2,"u3-79-error-direction":3,"u3-79-insulation-effect":3,"u3-79-precision":2,"u3-79-procedure":3,"u4-81-definition":2,"u4-81-identify-redox":2,"u4-81-oxidation-number":2,"u4-81-rules":2,"u4-82-concept":2,"u4-82-electron-count":2,"u4-82-split-equation":2,"u4-83-balance-acidic":5,"u4-83-balance-steps":2,"u4-83-basic-solution":3,"u4-83-half-reaction-write":3,"u4-83-identify-half":2,"u4-83-net-reaction":4,"u4-84-electron-flow":2,"u4-84-label-parts":2,"u4-84-salt-bridge":3,"u4-85-compare":3,"u4-85-features":2,"u4-85-molten-products":2,"u4-85-scenario-judgement":3,"u4-86-e-not-multiply":3,"u4-86-predict-spontaneous":3,"u4-86-strongest-ranking":2,"u4-86-table-reading":2,"u4-87-cell-voltage":4,"u4-87-find-e-half":3,"u4-87-mc-cell-from-table":2,"u4-87-standard-conditions":2,"u4-87-voltage-compare":3,"u4-88-faraday-concept":2,"u4-88-faraday-mass":4,"u4-88-faraday-time":4,"u4-88-mc-electrolysis-products":2,"u4-88-mc-plating-mass":3,"u4-89-fuel-cell-basics":2,"u4-89-fuel-cell-half":3,"u4-89-fuel-cell-reasoning":3,"u4-wcr-fuel-cell-response":3};
+window.__BANK_CRMARKS={"br-b1-molar-mass":2,"br-b3-mole-ratio":2,"br-b4-equilibrium-basics":2,"br-b4-solubility":2,"u1-51-catalyst-collision":3,"u1-51-collision-conditions":2,"u1-51-successful-collision":2,"u1-52-factor-effect":2,"u1-52-not-a-factor":2,"u1-53-activated-complex":2,"u1-53-catalyst-diagram":3,"u1-53-diagram-read":2,"u1-53-ea-reverse":3,"u1-53-exo-endo":2,"u1-54-catalyst-identify":2,"u1-54-intermediate":2,"u1-54-mechanism-analysis":4,"u1-54-overall-reaction":2,"u1-54-rds":2,"u1-55-closed-system":2,"u1-55-dynamic-meaning":3,"u1-56-ice-k":4,"u1-56-k-calc":3,"u1-56-omit-solids":2,"u1-56-write-k":2,"u1-57-cr-shift-explain":2,"u1-57-shift-predict":2,"u1-57-temperature-k":3,"u1-wcr-factor-changes-explain":4,"u2-61-amphiprotic":2,"u2-61-arrhenius-ions":2,"u2-61-bronsted-role":3,"u2-61-conjugate-pair":2,"u2-61-identify-roles":2,"u2-61-properties":2,"u2-62-conductivity":3,"u2-62-curve-equivalence":3,"u2-62-dissociation-eq":2,"u2-62-equilibrium-judgement":4,"u2-62-equivalence-ph":3,"u2-62-hydrolysis-ion":2,"u2-62-kw-relation":2,"u2-62-salt-predict":3,"u2-62-strong-list":2,"u2-62-weak-meaning":2,"u2-63-net-equation":3,"u2-63-predict-products":3,"u2-63-predict-products-pk":3,"u2-63-salt-formed":2,"u2-63-salt-formed-pk":2,"u2-63-spectators":2,"u2-63-write-molecular":3,"u2-63-write-net":4,"u2-64-dilution-ph":3,"u2-64-mc-ph-two-ways":2,"u2-64-mix-stoich-ph":4,"u2-64-neutral-water":2,"u2-64-ph-from-h":2,"u2-64-scale-compare":2,"u2-65-approx-validity":3,"u2-65-compare-ph":3,"u2-65-half-equivalence":3,"u2-65-ka-from-ph":3,"u2-65-weak-acid-ph":4,"u2-65-weak-base-ph":4,"u2-66-endpoint-equivalence":2,"u2-66-indicator-choice":2,"u2-66-indicator-colour":2,"u2-66-which-form":3,"u2-66-why-it-fails":3,"u2-67-acid-added":2,"u2-67-base-added":2,"u2-67-neutralize-shift":3,"u2-67-temperature-kw":3,"u2-67-water-equilibrium":2,"u2-68-aliquot-concentration":4,"u2-68-average-titre":3,"u2-68-mc-titration-find-conc":2,"u2-68-standard-solution":2,"u2-68-technique":2,"u2-68-titration-calc":3,"u2-68-titration-diprotic":4,"u3-71-chem-chains":2,"u3-71-conversion":2,"u3-71-forms":2,"u3-71-heat-flow":3,"u3-71-heat-vs-temp":3,"u3-71-stored-or-motion":2,"u3-710-calorimetry-molar":4,"u3-710-combustion-products":2,"u3-710-compare-per-gram":3,"u3-710-mass-for-energy":3,"u3-710-mc-energy-from-mass":2,"u3-710-mc-per-mole-or-gram":3,"u3-710-molar-combustion":4,"u3-711-alkane-equation":2,"u3-711-per-mole-basis":3,"u3-711-reading-equation":2,"u3-711-reversed":2,"u3-711-scaled-amount":3,"u3-711-write-thermochem":3,"u3-712-bond-average":2,"u3-712-bond-compare":3,"u3-712-bond-energy":3,"u3-712-formation":3,"u3-712-formation-solve":4,"u3-712-hess":5,"u3-712-mc-formation-calc":3,"u3-72-boundary-choice":3,"u3-72-conservation":2,"u3-72-crossing-judgement":2,"u3-72-isolated-judgement":3,"u3-72-surroundings":2,"u3-72-system-types":2,"u3-73-c-units-judge":2,"u3-73-c-versus-capacity":2,"u3-73-define-c":2,"u3-73-larger-c":3,"u3-73-rank-cooling":2,"u3-73-water-moderates":3,"u3-74-compare-heating":3,"u3-74-cup-heat":3,"u3-74-find-delta-t":2,"u3-74-mc-find-mass":2,"u3-74-mc-q-of-sample":2,"u3-74-mixture-temp":4,"u3-74-q-temp":3,"u3-75-calorimeter-types":3,"u3-75-exo-endo":2,"u3-75-per-mole":2,"u3-75-q-vs-dh":3,"u3-75-qp-statement":2,"u3-75-sign-judgement":2,"u3-75-temp-direction":2,"u3-75-work-sign":3,"u3-76-diagram-catalyst":3,"u3-76-diagram-dh":2,"u3-76-diagram-language":2,"u3-76-diagram-parts":2,"u3-76-diagram-select":2,"u3-76-diagram-two-step":3,"u3-77-curve-read":3,"u3-77-full-range":5,"u3-77-phase-concept":2,"u3-77-q-combined":4,"u3-77-q-phase":3,"u3-77-q-release":3,"u3-78-compare-release":3,"u3-78-deltah-from-q":3,"u3-78-dh-value":2,"u3-78-limiting":3,"u3-78-mc-molar-enthalpy":2,"u3-79-assumptions":2,"u3-79-controls":2,"u3-79-design-eval":4,"u3-79-device-choice":2,"u3-79-error-direction":3,"u3-79-insulation-effect":3,"u3-79-precision":2,"u3-79-procedure":3,"u4-81-definition":2,"u4-81-identify-redox":2,"u4-81-oxidation-number":2,"u4-81-rules":2,"u4-82-concept":2,"u4-82-electron-count":2,"u4-82-split-equation":2,"u4-83-balance-acidic":5,"u4-83-balance-steps":2,"u4-83-basic-solution":3,"u4-83-half-reaction-write":3,"u4-83-identify-half":2,"u4-83-net-reaction":4,"u4-84-electron-flow":2,"u4-84-label-parts":2,"u4-84-salt-bridge":3,"u4-85-compare":3,"u4-85-features":2,"u4-85-molten-products":2,"u4-85-scenario-judgement":3,"u4-86-e-not-multiply":3,"u4-86-predict-spontaneous":3,"u4-86-strongest-ranking":2,"u4-86-table-reading":2,"u4-87-cell-voltage":4,"u4-87-find-e-half":3,"u4-87-mc-cell-from-table":2,"u4-87-standard-conditions":2,"u4-87-voltage-compare":3,"u4-88-faraday-concept":2,"u4-88-faraday-mass":4,"u4-88-faraday-time":4,"u4-88-mc-electrolysis-products":2,"u4-88-mc-plating-mass":3,"u4-89-fuel-cell-basics":2,"u4-89-fuel-cell-half":3,"u4-89-fuel-cell-reasoning":3,"u4-wcr-fuel-cell-response":3};
 /* ============ Bimodal entries (generated) ============ */
 /* Built by assemble-bank.py from the BIMODAL manifests in the unit
    files (Spec-Bimodal-Questions-2026-11-19.md): entries whose
    multiple-choice questions may be stripped to constructed
    response, class a (online-checkable) or b (print/self-check). */
-window.__BANK_BIMODAL={"br-b1-molar-mass":"a","br-b3-mole-ratio":"a","br-b4-equilibrium-basics":"b","br-b4-solubility":"a","u1-51-catalyst-collision":"b","u1-51-collision-conditions":"b","u1-51-successful-collision":"a","u1-52-factor-effect":"a","u1-52-not-a-factor":"a","u1-53-activated-complex":"b","u1-53-catalyst-diagram":"b","u1-53-diagram-read":"a","u1-53-exo-endo":"b","u1-54-catalyst-identify":"a","u1-54-intermediate":"a","u1-54-mechanism-analysis":"b","u1-54-overall-reaction":"a","u1-54-rds":"a","u1-55-closed-system":"a","u1-55-dynamic-meaning":"b","u1-56-omit-solids":"a","u1-56-write-k":"a","u1-57-shift-predict":"a","u1-57-temperature-k":"b","u2-61-amphiprotic":"a","u2-61-arrhenius-ions":"a","u2-61-bronsted-role":"b","u2-61-conjugate-pair":"a","u2-61-identify-roles":"a","u2-61-properties":"a","u2-62-conductivity":"b","u2-62-curve-equivalence":"b","u2-62-dissociation-eq":"a","u2-62-equilibrium-judgement":"b","u2-62-equivalence-ph":"b","u2-62-hydrolysis-ion":"a","u2-62-kw-relation":"a","u2-62-salt-predict":"b","u2-62-strong-list":"a","u2-62-weak-meaning":"b","u2-63-net-equation":"b","u2-63-predict-products":"b","u2-63-salt-formed":"a","u2-63-spectators":"a","u2-64-mc-ph-two-ways":"a","u2-64-neutral-water":"b","u2-64-scale-compare":"a","u2-65-approx-validity":"b","u2-65-compare-ph":"b","u2-65-half-equivalence":"a","u2-66-endpoint-equivalence":"b","u2-66-indicator-choice":"a","u2-66-indicator-colour":"a","u2-66-which-form":"b","u2-66-why-it-fails":"b","u2-67-acid-added":"a","u2-67-base-added":"a","u2-67-neutralize-shift":"b","u2-67-temperature-kw":"b","u2-67-water-equilibrium":"a","u2-68-mc-titration-find-conc":"a","u2-68-standard-solution":"a","u2-68-technique":"b","u3-71-chem-chains":"a","u3-71-conversion":"a","u3-71-forms":"a","u3-71-heat-flow":"b","u3-71-heat-vs-temp":"b","u3-71-stored-or-motion":"b","u3-710-combustion-products":"a","u3-710-mc-energy-from-mass":"a","u3-710-mc-per-mole-or-gram":"a","u3-711-alkane-equation":"a","u3-711-per-mole-basis":"a","u3-711-reading-equation":"a","u3-711-reversed":"a","u3-711-scaled-amount":"a","u3-712-bond-average":"a","u3-712-bond-compare":"b","u3-712-mc-formation-calc":"a","u3-72-boundary-choice":"b","u3-72-conservation":"a","u3-72-crossing-judgement":"a","u3-72-isolated-judgement":"b","u3-72-surroundings":"a","u3-72-system-types":"b","u3-73-c-units-judge":"a","u3-73-c-versus-capacity":"a","u3-73-define-c":"a","u3-73-larger-c":"b","u3-73-rank-cooling":"a","u3-73-water-moderates":"b","u3-74-compare-heating":"b","u3-74-mc-find-mass":"a","u3-74-mc-q-of-sample":"a","u3-75-calorimeter-types":"b","u3-75-exo-endo":"b","u3-75-per-mole":"b","u3-75-q-vs-dh":"b","u3-75-qp-statement":"b","u3-75-sign-judgement":"a","u3-75-temp-direction":"b","u3-75-work-sign":"b","u3-76-diagram-catalyst":"b","u3-76-diagram-dh":"a","u3-76-diagram-language":"a","u3-76-diagram-parts":"a","u3-76-diagram-select":"b","u3-76-diagram-two-step":"a","u3-77-curve-read":"b","u3-77-phase-concept":"b","u3-78-compare-release":"b","u3-78-dh-value":"a","u3-78-mc-molar-enthalpy":"a","u3-79-assumptions":"a","u3-79-controls":"a","u3-79-design-eval":"b","u3-79-device-choice":"a","u3-79-error-direction":"b","u3-79-insulation-effect":"b","u3-79-precision":"b","u3-79-procedure":"b","u4-81-definition":"a","u4-81-identify-redox":"a","u4-81-oxidation-number":"a","u4-81-rules":"b","u4-82-concept":"b","u4-82-electron-count":"a","u4-82-split-equation":"a","u4-83-balance-steps":"b","u4-83-basic-solution":"a","u4-83-identify-half":"a","u4-83-net-reaction":"b","u4-84-electron-flow":"b","u4-84-label-parts":"b","u4-84-salt-bridge":"b","u4-85-compare":"b","u4-85-features":"b","u4-85-molten-products":"a","u4-85-scenario-judgement":"b","u4-86-e-not-multiply":"b","u4-86-predict-spontaneous":"b","u4-86-strongest-ranking":"a","u4-86-table-reading":"a","u4-87-mc-cell-from-table":"a","u4-87-standard-conditions":"b","u4-87-voltage-compare":"a","u4-88-faraday-concept":"a","u4-88-mc-electrolysis-products":"a","u4-88-mc-plating-mass":"a","u4-89-fuel-cell-basics":"a","u4-89-fuel-cell-half":"b","u4-89-fuel-cell-reasoning":"b"};
+window.__BANK_BIMODAL={"br-b1-molar-mass":"a","br-b3-mole-ratio":"a","br-b4-equilibrium-basics":"b","br-b4-solubility":"a","u1-51-catalyst-collision":"b","u1-51-collision-conditions":"b","u1-51-successful-collision":"a","u1-52-factor-effect":"a","u1-52-not-a-factor":"a","u1-53-activated-complex":"b","u1-53-catalyst-diagram":"b","u1-53-diagram-read":"a","u1-53-exo-endo":"b","u1-54-catalyst-identify":"a","u1-54-intermediate":"a","u1-54-mechanism-analysis":"b","u1-54-overall-reaction":"a","u1-54-rds":"a","u1-55-closed-system":"a","u1-55-dynamic-meaning":"b","u1-56-omit-solids":"a","u1-56-write-k":"a","u1-57-shift-predict":"a","u1-57-temperature-k":"b","u2-61-amphiprotic":"a","u2-61-arrhenius-ions":"a","u2-61-bronsted-role":"b","u2-61-conjugate-pair":"a","u2-61-identify-roles":"a","u2-61-properties":"a","u2-62-conductivity":"b","u2-62-curve-equivalence":"b","u2-62-dissociation-eq":"a","u2-62-equilibrium-judgement":"b","u2-62-equivalence-ph":"b","u2-62-hydrolysis-ion":"a","u2-62-kw-relation":"a","u2-62-salt-predict":"b","u2-62-strong-list":"a","u2-62-weak-meaning":"b","u2-63-net-equation":"b","u2-63-predict-products":"b","u2-63-predict-products-pk":"b","u2-63-salt-formed":"a","u2-63-salt-formed-pk":"a","u2-63-spectators":"a","u2-64-mc-ph-two-ways":"a","u2-64-neutral-water":"b","u2-64-scale-compare":"a","u2-65-approx-validity":"b","u2-65-compare-ph":"b","u2-65-half-equivalence":"a","u2-66-endpoint-equivalence":"b","u2-66-indicator-choice":"a","u2-66-indicator-colour":"a","u2-66-which-form":"b","u2-66-why-it-fails":"b","u2-67-acid-added":"a","u2-67-base-added":"a","u2-67-neutralize-shift":"b","u2-67-temperature-kw":"b","u2-67-water-equilibrium":"a","u2-68-mc-titration-find-conc":"a","u2-68-standard-solution":"a","u2-68-technique":"b","u3-71-chem-chains":"a","u3-71-conversion":"a","u3-71-forms":"a","u3-71-heat-flow":"b","u3-71-heat-vs-temp":"b","u3-71-stored-or-motion":"b","u3-710-combustion-products":"a","u3-710-mc-energy-from-mass":"a","u3-710-mc-per-mole-or-gram":"a","u3-711-alkane-equation":"a","u3-711-per-mole-basis":"a","u3-711-reading-equation":"a","u3-711-reversed":"a","u3-711-scaled-amount":"a","u3-712-bond-average":"a","u3-712-bond-compare":"b","u3-712-mc-formation-calc":"a","u3-72-boundary-choice":"b","u3-72-conservation":"a","u3-72-crossing-judgement":"a","u3-72-isolated-judgement":"b","u3-72-surroundings":"a","u3-72-system-types":"b","u3-73-c-units-judge":"a","u3-73-c-versus-capacity":"a","u3-73-define-c":"a","u3-73-larger-c":"b","u3-73-rank-cooling":"a","u3-73-water-moderates":"b","u3-74-compare-heating":"b","u3-74-mc-find-mass":"a","u3-74-mc-q-of-sample":"a","u3-75-calorimeter-types":"b","u3-75-exo-endo":"b","u3-75-per-mole":"b","u3-75-q-vs-dh":"b","u3-75-qp-statement":"b","u3-75-sign-judgement":"a","u3-75-temp-direction":"b","u3-75-work-sign":"b","u3-76-diagram-catalyst":"b","u3-76-diagram-dh":"a","u3-76-diagram-language":"a","u3-76-diagram-parts":"a","u3-76-diagram-select":"b","u3-76-diagram-two-step":"a","u3-77-curve-read":"b","u3-77-phase-concept":"b","u3-78-compare-release":"b","u3-78-dh-value":"a","u3-78-mc-molar-enthalpy":"a","u3-79-assumptions":"a","u3-79-controls":"a","u3-79-design-eval":"b","u3-79-device-choice":"a","u3-79-error-direction":"b","u3-79-insulation-effect":"b","u3-79-precision":"b","u3-79-procedure":"b","u4-81-definition":"a","u4-81-identify-redox":"a","u4-81-oxidation-number":"a","u4-81-rules":"b","u4-82-concept":"b","u4-82-electron-count":"a","u4-82-split-equation":"a","u4-83-balance-steps":"b","u4-83-basic-solution":"a","u4-83-identify-half":"a","u4-83-net-reaction":"b","u4-84-electron-flow":"b","u4-84-label-parts":"b","u4-84-salt-bridge":"b","u4-85-compare":"b","u4-85-features":"b","u4-85-molten-products":"a","u4-85-scenario-judgement":"b","u4-86-e-not-multiply":"b","u4-86-predict-spontaneous":"b","u4-86-strongest-ranking":"a","u4-86-table-reading":"a","u4-87-mc-cell-from-table":"a","u4-87-standard-conditions":"b","u4-87-voltage-compare":"a","u4-88-faraday-concept":"a","u4-88-mc-electrolysis-products":"a","u4-88-mc-plating-mass":"a","u4-89-fuel-cell-basics":"a","u4-89-fuel-cell-half":"b","u4-89-fuel-cell-reasoning":"b"};
 /* ============ Level basis labels (generated) ============ */
 /* Built by assemble-bank.py from the LEVELBASIS comments at each
    audited entry (November 25, 2026): the criterion that decided
    the entry's level under the adopted criteria card, shown in
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
-window.__BANK_LEVELBASIS={"u1-54-mechanism-analysis":"two taught identifications bundled in most deals; the claim variant applies the taught rate-determining-step rule","u1-56-ice-k":"ICE table to K from one equilibrium concentration; the unit's taught routine","u1-57-explain-rates":"recognition of the taught rates explanation of a shift; 5.7 names the explanation","u1-57-pressure-nuance":"the unit's two standard pressure cautions, recognized in option form","u1-wcr-factor-changes-explain":"two taught collision-theory explanations side by side, the changes always reinforcing","u2-62-equilibrium-judgement":"compare two Ka values and apply the taught weaker-acid-side rule","u2-63-write-molecular":"balanced molecular equation for a neutralization by the taught pairing routine","u2-63-write-net":"net ionic equation by the taught routine; weak electrolytes whole, spectators cancelled","u2-64-dilution-ph":"dilution formula, then pH; two chained routines named by 6.4","u2-64-mix-stoich-ph":"moles of each, excess over the total volume, then pH; the standard mixing chain","u2-65-compare-ph":"the square-root routine run twice and compared; 6.5 names the comparison","u2-65-half-equivalence":"one taught fact (pH equals pKa at half-equivalence) and one antilog","u2-65-ka-from-ph":"antilog the pH and substitute into the Ka expression; the standard Ka-from-pH exercise","u2-65-weak-acid-ph":"the square-root Ka routine; the 5 percent check passes on every generated deal","u2-65-weak-base-ph":"the square-root Kb routine; the 5 percent check passes on every generated deal","u2-66-why-it-fails":"recognition of the taught account of indicator function under 6.6","u2-67-temperature-kw":"square root of Kw, then pH, plus the taught neutrality definition","u2-68-aliquot-concentration":"titration stoichiometry on the aliquot, then the dilution factor; a taught chain","u2-68-titration-diprotic":"titration stoichiometry with the 2 to 1 diprotic ratio; 6.8 names the performance","u3-710-calorimetry-molar":"q = mcΔT, then moles, then ΔH = -q/n; the taught calorimetry chain","u3-710-compare-per-gram":"each molar enthalpy divided by its molar mass, then compared; 7.10 names the comparison","u3-710-mc-per-mole-or-gram":"per-gram deals divide and compare; per-mole deals compare the handed-over values directly","u3-710-molar-combustion":"the calorimetry chain plus one signposted efficiency correction","u3-711-per-mole-basis":"one proportional rescaling to a new basis; 7.11 names thermochemical equations","u3-711-scaled-amount":"one ratio scaling from the thermochemical equation","u3-712-formation-solve":"the formation-sum formula rearranged for one unknown ΔHf","u3-712-hess":"Hess manipulations of the given equations; 7.12 names Hess's law","u3-712-mc-formation-calc":"products minus reactants from given formation values; twists stated in the stem","u3-74-cup-heat":"solution mcΔT plus apparatus CΔT; the stem names both absorbers","u3-74-mixture-temp":"heat lost equals heat gained, solved for the final temperature; the standard mixture routine","u3-76-diagram-catalyst":"the taught reading of a catalyzed curve; both Ea values stated in the stem","u3-76-diagram-two-step":"one recalled principle (overall ΔH from the endpoints only) and one subtraction","u3-77-full-range":"the staged heating routine over four stages; 7.7 names the performance","u3-77-q-combined":"the staged heating routine; 7.7 names the performance","u3-78-limiting":"moles at 1 to 1, q = mcΔT, ΔH per mole of limiting reactant; a taught chain","u3-79-calorimetry-error":"the unit's standard heat-loss caution; the flaw is restated in the options and every deal lands on one verdict","u4-83-balance-acidic":"the four-step half-reaction algorithm; 8.3 names balancing half-reactions","u4-83-basic-solution":"the taught basic-solution conversion: add OH- to both sides and cancel","u4-83-net-reaction":"combine the half-reactions and check balance and E° sign; taught routines of 8.3 and 8.7","u4-84-build-cell":"the lower-E° couple is the anode; notation and flow follow from that one determination","u4-85-scenario-judgement":"the battery and fuel-cell variants are the canonical 8.5 illustrations; the plating variant chains taught facts","u4-87-find-e-half":"one rearrangement of E°cell = E°(cathode) - E°(anode)","u4-87-voltage-compare":"four gaps by the one taught subtraction, then the largest; 8.7 names predicting voltage","u4-88-faraday-mass":"the Faraday chain Q = It, n = Q/F, divide by ion charge, times molar mass","u4-88-faraday-time":"the Faraday chain run backwards from the target mass","u4-88-mc-plating-mass":"the Faraday chain in multiple-choice form; distractors are factor errors"};
+window.__BANK_LEVELBASIS={"u1-54-mechanism-analysis":"two taught identifications bundled: the intermediate, and the slow step as rate-determining","u1-56-ice-k":"ICE table to K from one equilibrium concentration; the unit's taught routine","u1-57-explain-rates":"recognition of the taught rates explanation of a shift; 5.7 names the explanation","u1-57-pressure-nuance":"the guide's pressure effects for 5.7, recognized in option form: a volume change shifts an equilibrium with unequal gas moles toward the side with fewer molecules; equal gas moles on both sides means no shift","u1-wcr-factor-changes-explain":"two taught collision-theory explanations side by side, the changes always reinforcing","u2-62-equilibrium-judgement":"compare two Ka values and apply the taught weaker-acid-side rule","u2-63-write-molecular":"balanced molecular equation for a neutralization by the taught pairing routine","u2-63-write-net":"net ionic equation by the taught routine; weak electrolytes whole, spectators cancelled","u2-64-dilution-ph":"dilution formula, then pH; two chained routines named by 6.4","u2-64-mix-stoich-ph":"moles of each, excess over the total volume, then pH; the standard mixing chain","u2-65-compare-ph":"the square-root routine run twice and compared; 6.5 names the comparison","u2-65-half-equivalence":"calculate Ka from a measured pH and the initial concentration through the equilibrium expression","u2-65-ka-from-ph":"antilog the pH and substitute into the Ka expression; the standard Ka-from-pH exercise","u2-65-weak-acid-ph":"the square-root Ka routine; the 5 percent check passes on every generated deal","u2-65-weak-base-ph":"the square-root Kb routine; the 5 percent check passes on every generated deal","u2-66-why-it-fails":"recognition of the taught account of indicator function under 6.6","u2-67-temperature-kw":"square root of Kw, then pH, plus the taught neutrality definition","u2-68-aliquot-concentration":"titration stoichiometry on the aliquot, then the dilution factor; a taught chain","u2-68-titration-diprotic":"titration stoichiometry with the 2 to 1 diprotic ratio; 6.8 names the performance","u3-710-calorimetry-molar":"q = mcΔT, then moles, then ΔH = -q/n; the taught calorimetry chain","u3-710-compare-per-gram":"each molar enthalpy divided by its molar mass, then compared; 7.10 names the comparison","u3-710-mc-per-mole-or-gram":"per-gram deals divide and compare; per-mole deals compare the handed-over values directly","u3-710-molar-combustion":"the calorimetry chain plus one signposted efficiency correction","u3-711-per-mole-basis":"one proportional rescaling to a new basis; 7.11 names thermochemical equations","u3-711-scaled-amount":"one ratio scaling from the thermochemical equation","u3-712-formation-solve":"the formation-sum formula rearranged for one unknown ΔHf","u3-712-hess":"Hess manipulations of the given equations; 7.12 names Hess's law","u3-712-mc-formation-calc":"products minus reactants from given formation values; twists stated in the stem","u3-74-cup-heat":"solution mcΔT plus apparatus CΔT; the stem names both absorbers","u3-74-mixture-temp":"heat lost equals heat gained, solved for the final temperature; the standard mixture routine","u3-76-diagram-catalyst":"the taught reading of a catalyzed curve; both Ea values stated in the stem","u3-76-diagram-two-step":"one recalled principle (overall ΔH from the endpoints only) and one subtraction","u3-77-full-range":"the staged heating routine over four stages; 7.7 names the performance","u3-77-q-combined":"the staged heating routine; 7.7 names the performance","u3-78-limiting":"moles at 1 to 1, q = mcΔT, ΔH per mole of limiting reactant; a taught chain","u3-79-calorimetry-error":"the unit's standard heat-loss caution; the flaw is restated in the options and every deal lands on one verdict","u4-83-balance-acidic":"the four-step half-reaction algorithm; 8.3 names balancing half-reactions","u4-83-basic-solution":"balance a half-reaction in acidic solution by the taught sequence: atoms, O with H2O, H with H+, charge with electrons","u4-83-net-reaction":"combine the half-reactions and check balance and E° sign; taught routines of 8.3 and 8.7","u4-84-build-cell":"the lower-E° couple is the anode; notation and flow follow from that one determination","u4-85-scenario-judgement":"the battery and fuel-cell variants are the canonical 8.5 illustrations; the plating variant chains taught facts","u4-87-find-e-half":"one rearrangement of E°cell = E°(cathode) - E°(anode)","u4-87-voltage-compare":"four gaps by the one taught subtraction, then the largest; 8.7 names predicting voltage","u4-88-faraday-mass":"the Faraday chain Q = It, n = Q/F, divide by ion charge, times molar mass","u4-88-faraday-time":"the Faraday chain run backwards from the target mass","u4-88-mc-plating-mass":"the Faraday chain in multiple-choice form; distractors are factor errors"};

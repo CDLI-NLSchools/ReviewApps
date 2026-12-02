@@ -15,7 +15,13 @@
    and u4-wcr-fuel-cell-response in Unit 4: bank 218 to 220, unit
    counts 36/58/78/38 to 37/58/78/39; five multiple-choice entries
    left the CR manifest and the two written entries joined it:
-   CR keys 51 to 48). */
+   CR keys 51 to 48). Counts updated again Dec 2, 2026 at the
+   alignment-audit fix landing (fixes 4, 5 and 6: two Kb entries
+   deleted, two pkFlag split entries added, u3-76-diagram-catalyst
+   moved from Unit 3 to Unit 1 under 5.4, u2-61-properties moved to
+   the bridging unit under the new code B.5: bank stays 232, CR keys
+   197 to 198, unit counts 38/60/84/42/8 to 39/59/83/42/9,
+   registered codes 60 to 61). */
 const fs = require("fs");
 const ROOT = "/home/hatch/workspace/review-app-unified";
 const fails = [];
@@ -35,7 +41,8 @@ eval(helperBlock.replace(/"use strict";/g, ""));
 ok(typeof mcq === "function" && typeof numq === "function" && typeof textq === "function" && typeof varset === "function", "mcq/numq/textq/varset defined");
 ok(window.__COURSE && UNITS[1] === "From Kinetics to Equilibrium" && UNITS[5] === "Chemistry 2202 Review (prior learning)", "UNITS read from the course config");
 /* Pin update, November 22, 2026 (STSE registration): the 20 STSE indicators (families 9, 10, 11, 12) were registered for rich-task use with no bank entries; the registered count pin rises from 40 to 60 and the no-entries check below covers the 40 bank-carrying codes. No bank content was changed to fit this gate. */
-ok(Object.keys(INDICATORS).length === 60, "INDICATORS has 60 codes (40 before the November 22, 2026 STSE registration), saw " + Object.keys(INDICATORS).length);
+/* Pin update, December 2, 2026 (audit fix C40): the prior-knowledge code B.5 (Science 1206 review) was registered for chem-3202 so u2-61-properties could move off 6.1 under Jason's ruling; the registered count pin rises from 60 to 61. Verified from courses.js the same day. No bank content was changed to fit this gate. */
+ok(Object.keys(INDICATORS).length === 61, "INDICATORS has 61 codes (60 before the December 2, 2026 B.5 registration), saw " + Object.keys(INDICATORS).length);
 
 var BANK = [];
 function E(id, unit, indicators, level, kind, gen) { BANK.push({ id, unit, indicators, level, kind, gen }); }
@@ -46,15 +53,17 @@ eval(fs.readFileSync(ROOT + "/banks/chem-3202.js", "utf8"));
 ok(BANK.length === 232, "BANK has 232 entries, saw " + BANK.length);
 const crKeys = Object.keys(window.__BANK_CRMARKS || {});
 /* Pin update, November 20, 2026 (reverse bimodal registration): the CRMARKS census pin updated to the bank after the registration of the 148 strippable entries (83 class a, 65 class b, 348 marks) per Bimodal-Classification-SR-Pools-Science-2026-11-20.md (Chemistry 3202: CR manifest 197 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-ok(crKeys.length === 197, "__BANK_CRMARKS has 197 keys (49 before the reverse bimodal registration, plus the 148 entries registered November 20, 2026), saw " + crKeys.length);
+/* Pin update, December 2, 2026 (audit fixes 4 and 6): u2-65-kb-calc (2 marks) was deleted outright, and the two pkFlag split entries u2-63-salt-formed-pk (2) and u2-63-predict-products-pk (3) were registered; the CR key pin moves from 197 to 198. Verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+ok(crKeys.length === 198, "__BANK_CRMARKS has 198 keys (197 before the December 2, 2026 audit fixes), saw " + crKeys.length);
 const bankIds = new Set(BANK.map(e => e.id));
 ok(crKeys.every(k => bankIds.has(k)), "every CR key is a bank entry id");
 ok(bankIds.size === BANK.length, "entry ids are unique");
 
 const census = {}, perUnit = {};
 BANK.forEach(e => { perUnit[e.unit] = (perUnit[e.unit] || 0) + 1; e.indicators.forEach(c => { census[c] = (census[c] || 0) + 1; }); });
-ok(perUnit[1] === 38 && perUnit[2] === 60 && perUnit[3] === 84 && perUnit[4] === 42, "content unit counts 38/60/84/42 (37/58/78/39 before the November 20, 2026 lengthening tranche added 0/2/6/3, and the CR denomination tranche of November 20, 2026 added one more in Unit 1), saw " + JSON.stringify(perUnit));
-ok(perUnit[5] === 8, "bridging unit has 8 entries, saw " + perUnit[5]);
+/* Pin update, December 2, 2026 (audit fixes C35 to C40): u3-76-diagram-catalyst moved from Unit 3 to Unit 1 under 5.4 and u2-61-properties moved from Unit 2 to the bridging unit under B.5; content unit counts 38/60/84/42 to 39/59/83/42 and the bridging unit 8 to 9. Verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+ok(perUnit[1] === 39 && perUnit[2] === 59 && perUnit[3] === 83 && perUnit[4] === 42, "content unit counts 39/59/83/42 (38/60/84/42 before the December 2, 2026 audit fixes), saw " + JSON.stringify(perUnit));
+ok(perUnit[5] === 9, "bridging unit has 9 entries, saw " + perUnit[5]);
 const codes = Object.keys(window.__COURSE.indicators);
 const empty = codes.filter(c => (census[c] || 0) < 1 && !/^(9|10|11|12)\./.test(c));
 ok(empty.length === 0, "indicators with no entries (STSE families 9 to 12 exempt, registered for rich-task use November 22, 2026): " + empty.join(", "));

@@ -49,8 +49,12 @@ const ev = (dom, code) => dom.window.eval(code);
   ok(r.dom.window.document.title === "Chemistry 3202 Review: Practice Question Bank", "course: page title, saw " + r.dom.window.document.title);
   ok(d.querySelector("#app h1").textContent === "Chemistry 3202 Review", "course: header, saw " + d.querySelector("#app h1").textContent);
   ok(ev(r.dom, "window.__NOCOURSE === true") === false, "course: picker flag off (an unlisted course still boots by direct link)");
-  ok(ev(r.dom, "BANK.length") === 218, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
-  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 51, "course: CR_MARKS wired from the bank module");
+  /* Pin update, November 20, 2026 (science test lengthening tranche): bank and pool pins updated to the deepened bank; values taken from the gate's own saw output and verified against the assembled bank the same day. No bank content was changed to fit this gate. */
+/* Pin update, November 20, 2026 (CR denomination tranche): pool and census pins updated for the one denomination entry added to Unit 1 (bank 232, CR keys 49, pools 223 and 231); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+ok(ev(r.dom, "BANK.length") === 232, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
+    /* Pin update, November 20, 2026 (reverse bimodal registration): CR_MARKS count updated to 197 after the registration of the 148 entries (83 class a, 65 class b) per Bimodal-Classification-SR-Pools-Science-2026-11-20.md; verified from the assembled bank the same day. */
+    /* Pin update, December 2, 2026 (audit fixes 4 and 6): CR_MARKS count 197 to 198 (u2-65-kb-calc deleted outright; the two pkFlag split entries u2-63-salt-formed-pk and u2-63-predict-products-pk registered); verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 198, "course: CR_MARKS wired from the bank module");
   const labels = Array.prototype.slice.call(d.querySelectorAll("#unitGrid label")).map(l => l.textContent);
   ok(labels.length === 5, "course: five unit checkboxes, saw " + labels.length);
   ["From Kinetics to Equilibrium", "Acids and Bases", "Thermochemistry", "Electrochemistry", "Chemistry 2202 Review (prior learning)"].forEach(n =>
@@ -58,12 +62,13 @@ const ev = (dom, code) => dom.window.eval(code);
   ok(d.getElementById("presetMid").textContent === "Provincial exam review (all units)", "course: provincial preset label, saw " + d.getElementById("presetMid").textContent);
   ok(d.getElementById("presetFinal") && d.getElementById("presetFinal").style.display === "none", "course: Final preset button hidden (no final preset in this course)");
   ev(r.dom, "document.getElementById('presetAll').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("209 question templates"), "course: pool after All preset excludes bridging, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  /* Pin update, December 2, 2026 (audit fixes 4, 5 and 6): the pools exclude pkFlagged entries. All preset: content entries 224 to 223 (catalyst move net zero, properties to the bridging unit, two Kb entries deleted, two pkFlag split entries added) with pkFlagged entries in scope 1 to 2, so 223 to 221. All five units: 232 entries with pkFlagged 1 to 3, so 231 to 229. Values taken from the gate's own saw output and verified against the assembled bank the same day. No bank content was changed to fit this gate. */
+  ok((d.getElementById("poolInfo").textContent || "").includes("221 question templates"), "course: pool after All preset excludes bridging, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ev(r.dom, "setPreset([1,2,3,4,5])");
-  ok((d.getElementById("poolInfo").textContent || "").includes("217 question templates"), "course: pool with all five units, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("229 question templates"), "course: pool with all five units, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ok(d.getElementById("advToolsBtn") && !d.getElementById("advToolsBtn").hidden, "course (student): Advanced tools button visible beside Copy link at the builder's foot");
   ok(!d.getElementById("advBox") && !d.getElementById("lv1") && !d.getElementById("timerChk"), "course (student): no Advanced options section or level/timer inputs in the builder");
-  ok(d.getElementById("mcCountIn") === null, "course (student): teacher-gated controls removed by tGateStudentUI");
+  ok(d.getElementById("mcCountIn") !== null && d.getElementById("ncCountIn") !== null && d.getElementById("lv1") === null, "course (student): sheet count boxes stay for everyone (Nov 25, 2026) while the level mix stays teacher-gated by tGateStudentUI");
   ok(r.errors.length === 0, "course: no page errors" + (r.errors.length ? " | " + r.errors.slice(0, 3).join(" ;; ") : ""));
   r.dom.window.close();
 
@@ -111,7 +116,8 @@ const ev = (dom, code) => dom.window.eval(code);
   const logo = d.querySelector("#coursePicker img.pklogo");
   ok(!!logo && logo.getAttribute("src") === "cdli-logo.svg" && logo.getAttribute("alt") === "CDLI", "picker: the CDLI logo sits at the head of the page");
   const faqHeads = Array.prototype.slice.call(d.querySelectorAll(".pkfaq summary")).map(x => x.textContent);
-  ok(faqHeads.join() === ["What are the Review Apps?", "Who are they for?", "When should I use them?", "Where can I use them?", "Why does practice work?", "How should I practise?"].join(), "picker: the About card carries the five Ws plus How, saw " + faqHeads.join(" | "));
+  /* Pin update, November 25, 2026 (level basis labels): the About card gained a seventh entry, "How are questions levelled?", carrying the three level definitions and the four boundary tests from the adopted criteria card; the expected list below follows. */
+  ok(faqHeads.join() === ["What are the Review Apps?", "Who are they for?", "When should I use them?", "Where can I use them?", "Why does practice work?", "How should I practise?", "How are questions levelled?"].join(), "picker: the About card carries the five Ws plus How and the levelling entry, saw " + faqHeads.join(" | "));
   ok((d.querySelector("#coursePicker .card h2") || { textContent: "" }).textContent === "Choose your course", "picker: the courses card heads Choose your course");
   ok(r.errors.length === 0, "picker: no page errors" + (r.errors.length ? " | " + r.errors.slice(0, 3).join(" ;; ") : ""));
   r.dom.window.close();

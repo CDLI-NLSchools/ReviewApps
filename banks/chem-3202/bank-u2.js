@@ -19,7 +19,6 @@
 // CRMARKS: u2-65-ka-from-ph=3
 // CRMARKS: u2-65-weak-acid-ph=4
 // CRMARKS: u2-65-weak-base-ph=4
-// CRMARKS: u2-65-kb-calc=2
 // CRMARKS: u2-68-titration-calc=3
 // CRMARKS: u2-68-titration-diprotic=4
 // CRMARKS: u2-68-aliquot-concentration=4
@@ -27,7 +26,6 @@
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // CRMARKS: u2-61-arrhenius-ions=2
 // CRMARKS: u2-61-bronsted-role=3
-// CRMARKS: u2-61-properties=2
 // CRMARKS: u2-61-amphiprotic=2
 // CRMARKS: u2-61-conjugate-pair=2
 // CRMARKS: u2-61-identify-roles=2
@@ -44,6 +42,8 @@
 // CRMARKS: u2-63-spectators=2
 // CRMARKS: u2-63-salt-formed=2
 // CRMARKS: u2-63-predict-products=3
+// CRMARKS: u2-63-salt-formed-pk=2
+// CRMARKS: u2-63-predict-products-pk=3
 // CRMARKS: u2-64-scale-compare=2
 // CRMARKS: u2-64-neutral-water=2
 // CRMARKS: u2-65-compare-ph=3
@@ -67,7 +67,6 @@
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // BIMODAL: u2-61-arrhenius-ions=a
 // BIMODAL: u2-61-bronsted-role=b
-// BIMODAL: u2-61-properties=a
 // BIMODAL: u2-61-amphiprotic=a
 // BIMODAL: u2-61-conjugate-pair=a
 // BIMODAL: u2-61-identify-roles=a
@@ -84,6 +83,8 @@
 // BIMODAL: u2-63-spectators=a
 // BIMODAL: u2-63-salt-formed=a
 // BIMODAL: u2-63-predict-products=b
+// BIMODAL: u2-63-salt-formed-pk=a
+// BIMODAL: u2-63-predict-products-pk=b
 // BIMODAL: u2-64-scale-compare=a
 // BIMODAL: u2-64-neutral-water=b
 // BIMODAL: u2-65-compare-ph=b
@@ -184,31 +185,6 @@ E("u2-61-bronsted-role",2,["6.1"],2,"var",varset([
       "NH\u2083, because it accepts the proton from the acetic acid",
       ["CH\u2083COOH, because it accepts a proton","CH\u2083COO\u207B, because it is formed from an acid","NH\u2084\u207A, because it carries a positive charge"],
       "Follow the proton: the acid donates it and the base accepts it. Here <b>NH\u2083, because it accepts the proton from the acetic acid</b>.",{});
-  }
-]));
-
-E("u2-61-properties",2,["6.1"],1,"var",varset([
-  function(){
-    return mcq("Which set of properties belongs to aqueous solutions of acids?",
-      "Sour taste, turn blue litmus red, react with active metals to produce hydrogen gas",
-      ["Slippery feel, turn red litmus blue, taste bitter",
-       "Sour taste, turn red litmus blue, feel slippery",
-       "No reaction with metals, turn blue litmus red, feel slippery"],
-      "Acids taste sour, turn blue litmus red, and react with active metals to release hydrogen gas. The slippery feel and bitter taste belong to bases. <b>Sour taste, blue litmus turns red, hydrogen gas with active metals</b>.",{});
-  },
-  function(){
-    return mcq("Which set of properties belongs to aqueous solutions of bases?",
-      "Bitter taste, slippery feel, turn red litmus blue",
-      ["Sour taste, slippery feel, turn blue litmus red",
-       "Bitter taste, turn red litmus blue, react with metals to produce hydrogen",
-       "Slippery feel, sour taste, no effect on litmus"],
-      "Bases taste bitter, feel slippery, and turn red litmus blue. The sour taste and the hydrogen gas reaction belong to acids. <b>Bitter taste, slippery feel, red litmus turns blue</b>.",{});
-  },
-  function(){
-    return mcq("A drop of an unknown solution turns blue litmus red but does not feel slippery. The solution is most likely",
-      "An acid",
-      ["A base","A neutral salt solution","Pure water"],
-      "Blue litmus turning red is the acid test, and acids do not feel slippery (that is a base property). The solution is an acid.",{});
   }
 ]));
 
@@ -386,19 +362,20 @@ var EQJCASES=[
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. Compare the two Ka values in the Reference Information and apply the taught rule that the equilibrium favours the weaker-acid side; one comparison and one rule on every deal.
 // LEVELBASIS: u2-62-equilibrium-judgement=compare two Ka values and apply the taught weaker-acid-side rule
-E("u2-62-equilibrium-judgement",2,["6.2"],2,"var",varset(EQJCASES.map(function(r){return function(){
+// Dec 2, 2026 (audit fix C39): retagged 6.2 to 6.3. Predicting which side of an acid-base equilibrium is favoured is 6.3's stated work, not 6.2's theoretical comparison.
+E("u2-62-equilibrium-judgement",2,["6.3"],2,"var",varset(EQJCASES.map(function(r){return function(){
   return mcq("Use the Ka values in the Reference Information to predict the position of this acid-base equilibrium: "+r.eq+".",
     r.ans,r.w,
     "In an acid-base equilibrium, the position favours the side with the weaker acid (and weaker base): the proton ends up on the stronger base. Comparing the Ka values gives the answer. <b>"+r.ans.split(":")[0]+"</b>.",{});
 };})));
 
+// Dec 2, 2026 (audit fix C23): the iron(III) chloride deals left the table. Fe3+ charge-density hydrolysis sits outside 6.2's conjugate acid-base strength framework, and no Fe3+ Ka is supplied in the Reference Information.
 E("u2-62-salt-predict",2,["6.2"],2,"gen",function(){
   var salts=[
     {s:"sodium chloride",v:"neutral (pH = 7)",why:"Na\u207A and Cl\u207B come from a strong base and a strong acid, so neither ion hydrolyzes"},
     {s:"potassium nitrate",v:"neutral (pH = 7)",why:"K\u207A and NO\u2083\u207B come from a strong base and a strong acid, so neither ion hydrolyzes"},
     {s:"ammonium chloride",v:"acidic (pH < 7)",why:"NH\u2084\u207A is the conjugate acid of a weak base and donates a proton to water, producing H\u2083O\u207A"},
     {s:"ammonium sulfate",v:"acidic (pH < 7)",why:"NH\u2084\u207A is the conjugate acid of a weak base and donates a proton to water, producing H\u2083O\u207A"},
-    {s:"iron(III) chloride",v:"acidic (pH < 7)",why:"the small, highly charged Fe\u00B3\u207A ion pulls electron density from water and releases H\u2083O\u207A"},
     {s:"sodium acetate",v:"basic (pH > 7)",why:"CH\u2083COO\u207B is the conjugate base of a weak acid and accepts a proton from water, producing OH\u207B"},
     {s:"sodium cyanide",v:"basic (pH > 7)",why:"CN\u207B is the conjugate base of a weak acid and accepts a proton from water, producing OH\u207B"},
     {s:"sodium fluoride",v:"basic (pH > 7)",why:"F\u207B is the conjugate base of a weak acid and accepts a proton from water, producing OH\u207B"},
@@ -578,11 +555,11 @@ E("u2-63-write-net",2,["6.3"],2,"var",varset(NETCASES.map(function(r){return fun
     "Identify the actual reacting species and cancel the spectators. Weak electrolytes (HF, NH\u2083, CH\u2083COOH) and the ion NH\u2084\u207A are written as they exist in solution. The net ionic equation is <b>"+r.show+"</b>.",{});
 };})));
 
-// LEVEL: 2 - Predicting the named product set of a reaction across acid-base, acid-metal, and acid-carbonate families requires identifying the reaction pattern and pairing the correct salt anion and secondary products.
-// VARIANTS: 3 reaction families (acid + base, acid + metal, acid + carbonate) dealt at equal thirds (1/3 each), with 3 acids and 3-4 partners per family.
+// LEVEL: 2 - Predicting the named product set of a neutralization requires identifying the reaction pattern and pairing the correct salt anion and secondary products.
+// VARIANTS: the acid + base (neutralization) family only since December 2, 2026 (audit fix C24): the acid + metal and acid + carbonate families are prior-course reaction types and now deal from u2-63-salt-formed-pk under the prior-knowledge flag. 3 acids and 4 base partners.
 // LENGTHS: key=22, distractors=24,25,22
 E("u2-63-salt-formed",2,["6.3"],2,"gen",function(){
-  var family = pick(["base","metal","carbonate"]);
+  var family = "base";
   var acids = [
     {name:"hydrochloric acid", formula:"HCl", anion:"chloride", anionSym:"Cl", charge:1},
     {name:"nitric acid", formula:"HNO₃", anion:"nitrate", anionSym:"NO₃", charge:1, poly:true},
@@ -719,12 +696,175 @@ E("u2-63-salt-formed",2,["6.3"],2,"gen",function(){
   }
 });
 
-// LEVEL: 2 - Predicting both the chemical products and the confirming experimental observation across the three standard acid reaction families requires chaining product prediction with gas test identification.
-// VARIANTS: 3 fixed variants ((a) acid + carbonate with limewater test, (b) acid + metal with lighted splint pop test, (c) acid + base neutralization with no gas and warming), equal 1/3 mix.
-// LENGTHS: key=74, distractors=74,72,71
-// LENGTHS: key=68, distractors=73,67,63
+// Prior-knowledge companion to u2-63-salt-formed (December 2, 2026, audit fix C24): the acid + metal and acid + carbonate
+// families are Science 1206 reaction types, carried here under the bank's pkFlag (applied at the foot of this file)
+// rather than in the 6.3 pool proper. Level and marks mirror the parent entry.
+E("u2-63-salt-formed-pk",2,["6.3"],2,"gen",function(){
+  var family = pick(["metal","carbonate"]);
+  var acids = [
+    {name:"hydrochloric acid", formula:"HCl", anion:"chloride", anionSym:"Cl", charge:1},
+    {name:"nitric acid", formula:"HNO₃", anion:"nitrate", anionSym:"NO₃", charge:1, poly:true},
+    {name:"sulfuric acid", formula:"H₂SO₄", anion:"sulfate", anionSym:"SO₄", charge:2, poly:true}
+  ];
+  var acid = pick(acids);
+  var otherAcids = acids.filter(function(a){ return a.name !== acid.name; });
+  var wrongAcid1 = otherAcids[0];
+  var wrongAcid2 = otherAcids[1];
+
+  function saltFormula(cationSym, cationCharge, an) {
+    if (cationSym === "NH₄") {
+      return an.charge === 1 ? "NH₄" + an.anionSym : "(NH₄)₂" + an.anionSym;
+    }
+    if (cationCharge === 1 && an.charge === 1) return cationSym + an.anionSym;
+    if (cationCharge === 2 && an.charge === 2) return cationSym + an.anionSym;
+    if (cationCharge === 2 && an.charge === 1) {
+      return cationSym + (an.poly ? "(" + an.anionSym + ")₂" : an.anionSym + "₂");
+    }
+    if (cationCharge === 1 && an.charge === 2) {
+      return cationSym + "₂" + an.anionSym;
+    }
+    return cationSym + an.anionSym;
+  }
+
+  var partner, key, ds, prompt, eqStr, saltName;
+  if (family === "base") {
+    var bases = [
+      {name:"sodium hydroxide", formula:"NaOH", cation:"sodium", sym:"Na", charge:1},
+      {name:"potassium hydroxide", formula:"KOH", cation:"potassium", sym:"K", charge:1},
+      {name:"calcium hydroxide", formula:"Ca(OH)₂", cation:"calcium", sym:"Ca", charge:2},
+      {name:"ammonia solution", formula:"NH₃", cation:"ammonium", sym:"NH₄", charge:1, isAmmonia:true}
+    ];
+    partner = pick(bases);
+    saltName = partner.cation + " " + acid.anion;
+    var wrongSalt1 = partner.cation + " " + wrongAcid1.anion;
+    var sForm = saltFormula(partner.sym, partner.charge, acid);
+    if (partner.isAmmonia) {
+      key = saltName + " only (in aqueous solution)";
+      ds = [
+        wrongSalt1 + " only (in aqueous solution)",
+        saltName + " and hydrogen gas",
+        saltName + " and carbon dioxide gas"
+      ];
+      eqStr = acid.charge === 1
+        ? acid.formula + " + NH₃ → " + sForm
+        : acid.formula + " + 2 NH₃ → " + sForm;
+      prompt = "An aqueous solution of " + acid.name + " reacts with " + partner.name + ". Which product or set of products forms?";
+    } else {
+      key = saltName + " and water";
+      ds = [
+        wrongSalt1 + " and water",
+        saltName + " and hydrogen gas",
+        saltName + " only, with no water"
+      ];
+      if (partner.charge === 1 && acid.charge === 1) {
+        eqStr = acid.formula + " + " + partner.formula + " → " + sForm + " + H₂O";
+      } else if (partner.charge === 1 && acid.charge === 2) {
+        eqStr = acid.formula + " + 2 " + partner.formula + " → " + sForm + " + 2 H₂O";
+      } else if (partner.charge === 2 && acid.charge === 1) {
+        eqStr = "2 " + acid.formula + " + " + partner.formula + " → " + sForm + " + 2 H₂O";
+      } else {
+        eqStr = acid.formula + " + " + partner.formula + " → " + sForm + " + 2 H₂O";
+      }
+      prompt = "Aqueous " + acid.name + " reacts with aqueous " + partner.name + ". Which set of products forms?";
+    }
+    return mcq(
+      prompt,
+      key,
+      ds,
+      "An acid-base neutralization pairs the cation from the base (" + partner.cation + ") with the anion from " + acid.name + " (" + acid.anion + ") to form " + saltName + (partner.isAmmonia ? " in solution, without forming a gas" : ", together with water") + ". The balanced molecular equation is " + eqStr + ". The products formed are <b>" + key + "</b>.",
+      {family:family, acid:acid.name, partner:partner.name, productSet:key}
+    );
+  } else if (family === "metal") {
+    var metals = [
+      {name:"magnesium", sym:"Mg", charge:2},
+      {name:"zinc", sym:"Zn", charge:2},
+      {name:"iron", sym:"Fe", charge:2}
+    ];
+    partner = pick(metals);
+    saltName = partner.name + " " + acid.anion;
+    var wrongSaltM = partner.name + " " + wrongAcid1.anion;
+    var sFormM = saltFormula(partner.sym, partner.charge, acid);
+    key = saltName + " and hydrogen";
+    ds = [
+      wrongSaltM + " and hydrogen",
+      saltName + " and carbon dioxide",
+      saltName + ", water and hydrogen"
+    ];
+    eqStr = acid.charge === 1
+      ? partner.sym + " + 2 " + acid.formula + " → " + sFormM + " + H₂"
+      : partner.sym + " + " + acid.formula + " → " + sFormM + " + H₂";
+    prompt = "Solid " + partner.name + " reacts with dilute " + acid.name + ". Which set of products forms?";
+    return mcq(
+      prompt,
+      key,
+      ds,
+      "A reactive metal displaces hydrogen from a dilute acid to produce a salt and hydrogen gas, with no water formed. Pairing " + partner.name + " with the " + acid.anion + " ion from " + acid.name + " gives " + saltName + ". The balanced molecular equation is " + eqStr + ". The products formed are <b>" + key + "</b>.",
+      {family:family, acid:acid.name, partner:partner.name, productSet:key}
+    );
+  } else {
+    var carbonates = [
+      {name:"sodium carbonate", formula:"Na₂CO₃", cation:"sodium", sym:"Na", charge:1},
+      {name:"potassium carbonate", formula:"K₂CO₃", cation:"potassium", sym:"K", charge:1},
+      {name:"calcium carbonate", formula:"CaCO₃", cation:"calcium", sym:"Ca", charge:2}
+    ];
+    partner = pick(carbonates);
+    saltName = partner.cation + " " + acid.anion;
+    var wrongSaltC = partner.cation + " " + wrongAcid2.anion;
+    var sFormC = saltFormula(partner.sym, partner.charge, acid);
+    key = saltName + ", water and carbon dioxide";
+    ds = [
+      wrongSaltC + ", water and carbon dioxide",
+      saltName + ", water and hydrogen",
+      saltName + " and carbon dioxide only"
+    ];
+    if (partner.charge === 1 && acid.charge === 1) {
+      eqStr = partner.formula + " + 2 " + acid.formula + " → 2 " + sFormC + " + H₂O + CO₂";
+    } else if (partner.charge === 1 && acid.charge === 2) {
+      eqStr = partner.formula + " + " + acid.formula + " → " + sFormC + " + H₂O + CO₂";
+    } else if (partner.charge === 2 && acid.charge === 1) {
+      eqStr = partner.formula + " + 2 " + acid.formula + " → " + sFormC + " + H₂O + CO₂";
+    } else {
+      eqStr = partner.formula + " + " + acid.formula + " → " + sFormC + " + H₂O + CO₂";
+    }
+    prompt = "Solid " + partner.name + " reacts with dilute " + acid.name + ". Which set of products forms?";
+    return mcq(
+      prompt,
+      key,
+      ds,
+      "An acid reacting with a metal carbonate produces a salt, water, and carbon dioxide gas. Pairing the " + partner.cation + " ion with the " + acid.anion + " ion from " + acid.name + " forms " + saltName + ". The balanced molecular equation is " + eqStr + ". The products formed are <b>" + key + "</b>.",
+      {family:family, acid:acid.name, partner:partner.name, productSet:key}
+    );
+  }
+});
+
+// LEVEL: 2 - Predicting both the chemical products and the accompanying observation for a neutralization requires chaining product prediction with the reaction's observable effect.
+// VARIANTS: the neutralization variant only since December 2, 2026 (audit fix C25): the acid + carbonate (limewater test) and acid + metal (splint pop test) variants rest on prior-course gas diagnostic tests and now deal from u2-63-predict-products-pk under the prior-knowledge flag.
 // LENGTHS: key=77, distractors=78,76,77
 E("u2-63-predict-products",2,["6.3"],2,"var",varset([
+  function(){
+    var reaction = "nitric acid + potassium hydroxide";
+    var key = "potassium nitrate and water form, and no gas; the mixture warms as it reacts";
+    var ds = [
+      "potassium nitrate and hydrogen form; a lighted splint in the gas gives a pop",
+      "potassium sulfate and water form, and no gas; the mixture warms as it reacts",
+      "potassium nitrate, water and carbon dioxide form; the gas turns limewater milky"
+    ];
+    return mcq(
+      "Aqueous nitric acid is neutralized by aqueous potassium hydroxide in a beaker. What products form, and what observation accompanies the reaction?",
+      key,
+      ds,
+      "Nitric acid and potassium hydroxide undergo an exothermic neutralization reaction according to HNO₃ + KOH → KNO₃ + H₂O, producing aqueous potassium nitrate and water with no gas evolved, while releasing heat that warms the mixture. Thus, <b>" + key + "</b>.",
+      {variant:3, reaction:reaction}
+    );
+  }
+]));
+
+// Prior-knowledge companion to u2-63-predict-products (December 2, 2026, audit fix C25): the acid + carbonate and acid + metal
+// variants, whose confirming observations are the Science 1206 gas tests (limewater turns milky; a lighted splint pops),
+// carried here under the bank's pkFlag (applied at the foot of this file) rather than in the 6.3 pool proper.
+// LENGTHS: key=74, distractors=74,72,71
+// LENGTHS: key=68, distractors=73,67,63
+E("u2-63-predict-products-pk",2,["6.3"],2,"var",varset([
   function(){
     var reaction = "hydrochloric acid + calcium carbonate";
     var key = "calcium chloride, water and carbon dioxide form; the gas turns limewater milky";
@@ -755,22 +895,6 @@ E("u2-63-predict-products",2,["6.3"],2,"var",varset([
       ds,
       "Zinc displaces hydrogen from sulfuric acid according to Zn + H₂SO₄ → ZnSO₄ + H₂, forming zinc sulfate and hydrogen gas. Hydrogen ignites rapidly when tested with a lighted splint, producing a characteristic pop. Thus, <b>" + key + "</b>.",
       {variant:2, reaction:reaction}
-    );
-  },
-  function(){
-    var reaction = "nitric acid + potassium hydroxide";
-    var key = "potassium nitrate and water form, and no gas; the mixture warms as it reacts";
-    var ds = [
-      "potassium nitrate and hydrogen form; a lighted splint in the gas gives a pop",
-      "potassium sulfate and water form, and no gas; the mixture warms as it reacts",
-      "potassium nitrate, water and carbon dioxide form; the gas turns limewater milky"
-    ];
-    return mcq(
-      "Aqueous nitric acid is neutralized by aqueous potassium hydroxide in a beaker. What products form, and what observation accompanies the reaction?",
-      key,
-      ds,
-      "Nitric acid and potassium hydroxide undergo an exothermic neutralization reaction according to HNO₃ + KOH → KNO₃ + H₂O, producing aqueous potassium nitrate and water with no gas evolved, while releasing heat that warms the mixture. Thus, <b>" + key + "</b>.",
-      {variant:3, reaction:reaction}
     );
   }
 ]));
@@ -1141,60 +1265,27 @@ E("u2-65-approx-validity",2,["6.5"],2,"gen",function(){
     "Test the approximation: [H\u2083O\u207A] \u2248 \u221A("+sciF(c.ka,2)+" \u00D7 "+gF(c.C)+") = "+sciF(x,4)+" mol/L, and "+sciF(x,4)+" / "+gF(c.C)+" \u00D7 100% = "+F3(pct)+"%. The rule is that the ionized amount must be under about 5% of the initial concentration. <b>"+(ok?"Yes":"No")+"</b>: the value is "+F3(pct)+"% of C.",{});
 });
 
-E("u2-65-kb-calc",2,["6.5"],2,"gen",function(){
-  var mant=pick([1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.5]);
-  var expo=pick([-4,-5,-6,-7,-8,-9,-10]);
-  var ka=mant*Math.pow(10,expo);
-  var kb=1.0e-14/ka;
-  var ans=sfR(kb,3);
-  return numq("A weak acid HA has Ka = "+sciF(ka,2)+" at 25 \u00B0C. Calculate Kb for its conjugate base, A\u207B. Give your answer as a decimal or in scientific notation (for example 5.56e-10).",
-    ans,0.03*ans,
-    "For a conjugate acid-base pair, Ka \u00D7 Kb = Kw = 1.0 \u00D7 10\u207B\u00B9\u2074 at 25 \u00B0C. Kb = Kw / Ka = 1.0 \u00D7 10\u207B\u00B9\u2074 / "+sciF(ka,2)+" = "+sciF(kb,3)+". The Kb of A\u207B is <b>"+sciF(ans,3)+"</b>.",{});
-});
-
-E("u2-65-kb-from-ka",2,["6.5"],2,"gen",function(){
-  var pairs=[
-    {acid:"HF",ka:3.5e-4,base:"F\u207B"},
-    {acid:"acetic acid",ka:1.8e-5,base:"CH\u2083COO\u207B"},
-    {acid:"HCN",ka:6.2e-10,base:"CN\u207B"},
-    {acid:"benzoic acid",ka:6.3e-5,base:"C\u2086H\u2085COO\u207B"},
-    {acid:"the ammonium ion, NH\u2084\u207A",ka:5.6e-10,base:"NH\u2083"},
-    {acid:"carbonic acid",ka:4.3e-7,base:"HCO\u2083\u207B"}
-  ];
-  var named=Math.random()<0.45;
-  if(named){
-    var p=pick(pairs);
-    var Kb=1.0e-14/p.ka;
-    var ans=sfR(Kb,3);
-    return numq("At 25 \u00B0C, the Ka of "+p.acid+" is "+sciF(p.ka,2)+". Calculate the Kb of its conjugate base, "+p.base+". Give your answer as a decimal or in scientific notation (for example 5.56e-10).",
-      ans,Math.max(0.03*ans,1e-13),
-      "For a conjugate acid-base pair, Ka \u00D7 Kb = Kw = 1.0 \u00D7 10\u207B\u00B9\u2074 at 25 \u00B0C. Kb = 1.0 \u00D7 10\u207B\u00B9\u2074 / "+sciF(p.ka,2)+" = "+sciF(Kb,4)+". So Kb = <b>"+sciF(ans,3)+"</b>.",{named:1});
-  }
-  var mant=pick([1.0,1.8,2.5,3.5,4.3,5.6,6.2,6.3,7.9,9.0]),ex=pick([-3,-4,-5,-6,-7,-8,-9,-10]);
-  var Ka=mant*Math.pow(10,ex);
-  var Kb2=1.0e-14/Ka;
-  var ans2=sfR(Kb2,3);
-  return numq("A weak acid HA has Ka = "+sciF(Ka,2)+" at 25 \u00B0C. Calculate the Kb of its conjugate base, A\u207B. Give your answer as a decimal or in scientific notation (for example 5.56e-10).",
-    ans2,Math.max(0.03*ans2,1e-13),
-    "For a conjugate acid-base pair, Ka \u00D7 Kb = Kw = 1.0 \u00D7 10\u207B\u00B9\u2074 at 25 \u00B0C. Kb = 1.0 \u00D7 10\u207B\u00B9\u2074 / "+sciF(Ka,2)+" = "+sciF(Kb2,4)+". So Kb = <b>"+sciF(ans2,3)+"</b>.",{named:0});
-});
-
-// Level 3 audit Nov 29, 2026: Retagged 3 to 2. One taught fact (at half-equivalence pH equals pKa) and one antilog; the volume and concentration in the stem are decoration.
-// LEVELBASIS: u2-65-half-equivalence=one taught fact (pH equals pKa at half-equivalence) and one antilog
+// Dec 2, 2026 (audit fix C20): rebuilt in scope. The old entry's key rested entirely on pH = pKa at the half-equivalence point, a buffer relation that appears nowhere in 6.5's enumerated Ka and pH calculations; the entry now calculates Ka from a measured pH and the initial concentration through the equilibrium expression. The id is retained.
+// LEVELBASIS: u2-65-half-equivalence=calculate Ka from a measured pH and the initial concentration through the equilibrium expression
 E("u2-65-half-equivalence",2,["6.5"],2,"gen",function(){
   var acids=[
-    {name:"acetic acid",ka:1.8e-5,pka:"4.74"},
-    {name:"benzoic acid",ka:6.3e-5,pka:"4.20"},
-    {name:"hydrofluoric acid",ka:3.5e-4,pka:"3.46"},
-    {name:"carbonic acid",ka:4.3e-7,pka:"6.37"},
-    {name:"hydrocyanic acid",ka:6.2e-10,pka:"9.21"}
+    {name:"acetic acid",ka:1.8e-5,C:0.100},
+    {name:"benzoic acid",ka:6.3e-5,C:0.0500},
+    {name:"hydrofluoric acid",ka:3.5e-4,C:0.200},
+    {name:"carbonic acid",ka:4.3e-7,C:0.100},
+    {name:"hydrocyanic acid",ka:6.2e-10,C:0.100}
   ];
   var a=pick(acids);
-  var vol=pick([25.0,50.0]),conc=pick([0.0500,0.100,0.200]),base=pick(["sodium hydroxide","potassium hydroxide"]);
-  return mcq("A "+gF(vol)+" mL sample of "+gF(conc)+" mol/L "+a.name+" is titrated with "+base+". Halfway to the equivalence point, the pH meter reads "+a.pka+". What is the Ka of the acid?",
+  var tp=pick([18,20,25,30]);
+  var x=(-a.ka+Math.sqrt(a.ka*a.ka+4*a.ka*a.C))/2;
+  var pH=-Math.log10(x);
+  var pHs=fmt(pH,2);
+  var xr=Math.pow(10,-parseFloat(pHs));
+  var kaCalc=xr*xr/(a.C-xr);
+  return mcq("A "+gF(a.C)+" mol/L solution of "+a.name+" has a pH of "+pHs+" at "+tp+" \u00B0C. What is the Ka of the acid?",
     sciF(a.ka,2),
     [sciF(1.0e-14/a.ka,2),sciF(a.ka*10,2),sciF(a.ka/10,2)],
-    "At the half-equivalence point, exactly half the acid has been converted, so [HA] = [A\u207B] and the equilibrium expression collapses to [H\u2083O\u207A] = Ka: the pH equals the pKa. Ka = 10^-pKa = 10^("+"-"+a.pka+") = <b>"+sciF(a.ka,2)+"</b>.",{});
+    "From the pH, [H\u2083O\u207A] = 10^-pH = 10\u207B"+pHs+" = "+sciF(xr,3)+" mol/L. In the equilibrium expression Ka = [H\u2083O\u207A]\u00B2 / (C \u2212 [H\u2083O\u207A]), with C = "+gF(a.C)+" mol/L: Ka = ("+sciF(xr,3)+")\u00B2 / ("+gF(a.C)+" \u2212 "+sciF(xr,3)+") = "+sciF(kaCalc,3)+". The Ka of the acid is <b>"+sciF(a.ka,2)+"</b>.",{acid:a.name});
 });
 
 /* ---------- 6.6 Explain how acid-base indicators function ---------- */
@@ -1947,7 +2038,10 @@ E("u2-68-aliquot-concentration",2,["6.8"],2,"gen",function(){
    when a teacher turns prior knowledge off in Advanced
    tools. */
 
-BANK.forEach(function(e){if(["u2-61-properties"].indexOf(e.id)>=0)e.pkFlag=true;});
+/* December 2, 2026 (audit fixes C24, C25, C40): u2-61-properties, the entry this list used to name, moved to bank-br.js under the
+   prior-knowledge code B.5 and its flag is applied there. The entries flagged here are the prior-course reaction-family companions
+   split out of u2-63-salt-formed and u2-63-predict-products (fixes C24 and C25). */
+BANK.forEach(function(e){if(["u2-63-salt-formed-pk","u2-63-predict-products-pk"].indexOf(e.id)>=0)e.pkFlag=true;});
 
 
 

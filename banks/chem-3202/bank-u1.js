@@ -11,6 +11,7 @@
 // Unit 4, all attach-only with no stem, answer, or solution changes.
 // CRMARKS: u1-53-ea-reverse=3
 // CRMARKS: u1-54-mechanism-analysis=4
+// CRMARKS: u3-76-diagram-catalyst=3
 // CRMARKS: u1-56-k-calc=3
 // CRMARKS: u1-56-ice-k=4
 // CRMARKS: u1-57-shift-predict=2
@@ -35,6 +36,7 @@
 // CRMARKS: u1-56-omit-solids=2
 // CRMARKS: u1-57-temperature-k=3
 // BIMODAL: u1-54-mechanism-analysis=b
+// BIMODAL: u3-76-diagram-catalyst=b
 // BIMODAL: u1-57-shift-predict=a
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // BIMODAL: u1-51-collision-conditions=b
@@ -864,17 +866,10 @@ E("u1-54-overall-reaction",1,["5.4"],2,"gen",function(){
     "Add the steps together, then cancel any species that appears on both sides. The intermediate cancels completely, leaving the overall reaction: <b>"+m.overall+"</b>.",{});
 });
 
-// Level 3 audit Nov 29, 2026: Mixed, retagged 3 to 2. Most deals bundle two taught identifications (the intermediate; the slow step as rate-determining); the claim variant judges rate-law membership by the taught rate-determining-step rule, so no deal needs a path found fresh.
-// LEVELBASIS: u1-54-mechanism-analysis=two taught identifications bundled in most deals; the claim variant applies the taught rate-determining-step rule
+// Level 3 audit Nov 29, 2026: Mixed, retagged 3 to 2. Deals bundle two taught identifications (the intermediate; the slow step as rate-determining).
+// Dec 2, 2026 (audit fix C21): the two claim variants left the entry. They judged rate-law membership (species that appear only in fast steps do not appear in the rate law), which 5.4's Focus for Learning does not include; it requires identifying intermediates, catalysts and the rate-determining step, and writing the overall reaction.
+// LEVELBASIS: u1-54-mechanism-analysis=two taught identifications bundled: the intermediate, and the slow step as rate-determining
 E("u1-54-mechanism-analysis",1,["5.4"],2,"var",varset([
-  function(){
-    return mcq("A reaction proceeds by the mechanism:\nStep 1: A + B \u2192 C + D (fast)\nStep 2: C + E \u2192 F + G (slow)\nStep 3: D + H \u2192 F + A (fast)\nA student claims that doubling the concentration of B will noticeably speed up the overall reaction, because B is a reactant in the first step. Is the claim correct?",
-      "No. The first step is fast, and the overall rate is set by the slow second step, in which B does not appear",
-      ["Yes. Every reactant in the mechanism appears in the rate law",
-       "Yes. Doubling any reactant concentration always doubles the overall rate",
-       "No. Changing any concentration has no effect once a mechanism has more than one step"],
-      "The overall rate is governed by the rate-determining step, here the slow second step. Species that appear only in fast steps do not appear in the rate law, so changing [B] has a negligible effect on the overall rate. The claim is not correct.",{});
-  },
   function(){
     return mcq("A reaction proceeds by the mechanism:\nStep 1: A + B \u2192 C + D (fast)\nStep 2: C + E \u2192 F + G (slow)\nStep 3: D + H \u2192 F + A (fast)\nWhich species is an intermediate, and which step is rate-determining?",
       "C is the intermediate, and step 2 is rate-determining",
@@ -882,14 +877,6 @@ E("u1-54-mechanism-analysis",1,["5.4"],2,"var",varset([
        "E is the intermediate, and step 2 is rate-determining",
        "B is the catalyst, and step 3 is rate-determining"],
       "An intermediate is made in one step and consumed in another: C is produced in step 1 and consumed in step 2. (A appears as a reactant in step 1 and a product in step 3, which makes A the catalyst, not B.) The rate-determining step is the slow step, step 2. <b>C is the intermediate, and step 2 is rate-determining</b>.",{});
-  },
-  function(){
-    return mcq("A reaction proceeds by the mechanism:\nStep 1: P + Q \u2192 R + S (fast)\nStep 2: R + T \u2192 U + V (slow)\nStep 3: S + W \u2192 U + P (fast)\nA student claims that doubling the concentration of Q will noticeably speed up the overall reaction, because Q is a reactant in the first step. Is the claim correct?",
-      "No. The first step is fast, and the overall rate is set by the slow second step, in which Q does not appear",
-      ["Yes. Every reactant in the mechanism appears in the rate law",
-       "Yes. Doubling any reactant concentration always doubles the overall rate",
-       "No. A three-step mechanism has no rate-determining step"],
-      "The overall rate is governed by the rate-determining step, here the slow second step. Species that appear only in fast steps do not appear in the rate law, so changing [Q] has a negligible effect on the overall rate. The claim is not correct.",{});
   },
   function(){
     return mcq("A reaction proceeds by the mechanism:\nStep 1: P + Q \u2192 R + S (fast)\nStep 2: R + T \u2192 U + V (slow)\nStep 3: S + W \u2192 U + P (fast)\nWhich species is an intermediate, and which step is rate-determining?",
@@ -900,6 +887,30 @@ E("u1-54-mechanism-analysis",1,["5.4"],2,"var",varset([
       "An intermediate is made in one step and consumed in another: R is produced in step 1 and consumed in step 2. (P appears as a reactant in step 1 and a product in step 3, which makes P the catalyst, not Q.) The rate-determining step is the slow step, step 2. <b>R is the intermediate, and step 2 is rate-determining</b>.",{});
   }
 ]));
+
+// Dec 2, 2026 (audit fix C38): moved here from bank-u3.js and retagged 7.6 to 5.4. The key assesses a catalyst's effect on rate and barrier; a catalyst's role is 5.4's statement and is not in 7.6's Focus for Learning. The entry id is retained.
+// LEVEL: 3 - Distinguishing kinetics (activation energy lowering) from thermodynamics (unchanged \u0394H and endpoint levels) on a catalyst diagram.
+// VARIANTS: Uncatalyzed activation energy (90, 110, 130, 150 kJ) paired with catalyst drop (30, 45, 60 kJ).
+// LENGTHS: key=113, distractors=107,104,100
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The taught reading of a catalyzed potential energy curve (Ea falls, \u0394H and both plateau levels unchanged), with both Ea values stated in the stem.
+// LEVELBASIS: u3-76-diagram-catalyst=the taught reading of a catalyzed curve; both Ea values stated in the stem
+E("u3-76-diagram-catalyst",1,["5.4"],2,"gen",function(){
+  var peak=pick([90,110,130,150]);
+  var drop=pick([30,45,60]);
+  var catPeak=peak-drop;
+  var key="The catalyst lowers Ea from "+peak+" kJ to "+catPeak+" kJ and speeds the reaction, while ΔH and both levels stay unchanged.";
+  var ds=[
+    "The catalyst lowers Ea from "+peak+" kJ to "+catPeak+" kJ and makes ΔH more negative by "+drop+" kJ at the products.",
+    "The catalyst keeps Ea at "+peak+" kJ while lowering the product plateau by "+drop+" kJ to release extra heat.",
+    "The catalyst raises Ea from "+catPeak+" kJ to "+peak+" kJ, slowing the reaction while leaving ΔH unchanged."
+  ];
+  var q=mcq("The diagram compares the same exothermic reaction without a catalyst (solid curve, Ea = "+peak+" kJ) and with a catalyst (dashed curve, Ea = "+catPeak+" kJ). What does adding the catalyst change, and what does it leave unchanged?",
+    key,ds,
+    "A catalyst provides an alternative pathway with a lower transition-state barrier, reducing Ea from "+peak+" kJ to "+catPeak+" kJ (a drop of "+drop+" kJ) so the reaction proceeds faster. Because the reactant and product plateaus do not move, ΔH is unchanged. Therefore, <b>"+key+"</b>.",
+    {peak:peak,drop:drop,catPeak:catPeak});
+  q.figure=c32catSVG(peak,drop);
+  return q;
+});
 
 /* ---------- 5.5 Dynamic equilibrium ---------- */
 
@@ -937,9 +948,9 @@ E("u1-55-not-equilibrium",1,["5.5"],2,"var",varset([
   },
   function(){
     return mcq("Which statement about a system at equilibrium is FALSE?",
-      "Adding a catalyst shifts the equilibrium toward the products",
-      ["A catalyst does not change the value of K","A catalyst speeds up the forward and reverse reactions equally","A catalyst helps the system reach equilibrium sooner"],
-      "A catalyst speeds both directions equally, so it cannot shift the position of equilibrium or change K. The false statement is the claim that it shifts the equilibrium toward the products.",{});
+      "Equilibrium can be reached only by starting with reactants; starting with products alone can never produce an equilibrium",
+      ["At equilibrium, the forward and reverse reactions occur at equal rates","A closed system can reach the same equilibrium starting from the product side","At equilibrium, concentrations remain constant unless the conditions change"],
+      "Equilibrium is a balance of rates, not a direction of approach: in a closed system the same equilibrium state can be reached starting from reactants, from products, or from a mixture of the two. The false statement is the claim that only a reactant start can reach it.",{});
   }
 ]));
 
@@ -1200,10 +1211,10 @@ E("u1-57-catalyst-equilibrium",1,["5.7"],1,"var",varset([
   }
 ]));
 
-// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Both scenario families are the unit's standard pressure cautions (inert gas at constant volume; equal moles of gas on both sides), recognized rather than diagnosed fresh.
-// LEVELBASIS: u1-57-pressure-nuance=the unit's two standard pressure cautions, recognized in option form
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Dec 2, 2026 (audit fix C18): the inert-gas family left the entry (the guide states that the effect of the addition of inert gases is not an expectation of this course) and was replaced by the unequal-moles volume-change family; both remaining families are pressure effects 5.7 carries, recognized rather than diagnosed fresh.
+// LEVELBASIS: u1-57-pressure-nuance=the guide's pressure effects for 5.7, recognized in option form: a volume change shifts an equilibrium with unequal gas moles toward the side with fewer molecules; equal gas moles on both sides means no shift
 E("u1-57-pressure-nuance",1,["5.7"],2,"gen",function(){
-  var fam=pick(["equal","inert"]);
+  var fam=pick(["equal","moles"]);
   var t=pick([350,400,450,500]);
   if(fam==="equal"){
     var p0=pick([100,150,200,250,300,400,500,600]),frac=pick(["half","a third","a quarter"]);
@@ -1214,13 +1225,22 @@ E("u1-57-pressure-nuance",1,["5.7"],2,"gen",function(){
        "The student is right: compression always favours the side with more molecules"],
       "Pressure changes shift an equilibrium only when the two sides have different numbers of gas molecules. Here both sides have 2 mol of gas, so no side is favoured and there is no shift, even though the pressure rose sharply. The student is wrong.",{fam:fam,p0:p0});
   }
-  var vol=pick([1.00,2.00,5.00,10.0]),add=pick([50,80,100,150,200,250,300,400]);
-  return mcq("The equilibrium N\u2082(g) + 3 H\u2082(g) \u21CC 2 NH\u2083(g) is established in a "+gF(vol)+" L container at "+t+" \u00B0C. Argon gas is pumped in, raising the total pressure by "+add+" kPa, while the volume is kept constant. Which statement is correct?",
-    "There is no shift: the concentrations of N\u2082, H\u2082 and NH\u2083 are unchanged, because the volume did not change",
-    ["The equilibrium shifts right, because the total pressure increased",
-     "The equilibrium shifts left, because argon dilutes the reacting gases",
-     "The equilibrium shifts right, because argon acts as a catalyst"],
-    "What matters for the equilibrium is the concentrations (partial pressures) of the reacting gases, not the total pressure. At constant volume the argon changes none of them, so there is no shift. A pressure shift requires a volume change. There is no shift.",{fam:fam,vol:vol});
+  var dir=Math.random()<0.5;
+  var p0=pick([100,150,200,250,300,400,500,600]);
+  if(dir){
+    return mcq("The equilibrium N\u2082(g) + 3 H\u2082(g) \u21CC 2 NH\u2083(g) is established in a container at "+t+" \u00B0C and "+p0+" kPa. The mixture is compressed into a smaller volume, raising the pressure. Which judgement is correct?",
+      "The equilibrium shifts toward the products: the reactant side has 4 mol of gas and the product side has 2 mol, so forming NH\u2083 reduces the number of gas molecules and partly relieves the added pressure",
+      ["The equilibrium shifts toward the reactants, because higher pressure always favours the side with more molecules",
+       "There is no shift, because a pressure change never affects an equilibrium",
+       "The equilibrium shifts toward the products, because compression increases the value of K"],
+      "A volume change shifts an equilibrium when the two sides have different numbers of gas molecules: compression favours the side with fewer. Here 4 mol of reactant gas form 2 mol of product gas, so compression shifts the equilibrium toward NH\u2083. Temperature alone changes K; compression does not. The equilibrium shifts toward the products.",{fam:fam,p0:p0});
+  }
+  return mcq("The equilibrium N\u2082(g) + 3 H\u2082(g) \u21CC 2 NH\u2083(g) is established in a container at "+t+" \u00B0C and "+p0+" kPa. The mixture is allowed to expand into a larger volume, lowering the pressure. Which judgement is correct?",
+    "The equilibrium shifts toward the reactants: expansion favours the side with more gas molecules, and the reactant side has 4 mol of gas against 2 mol on the product side",
+    ["The equilibrium shifts toward the products, because lower pressure always favours the products",
+     "There is no shift, because a pressure change never affects an equilibrium",
+     "The equilibrium shifts toward the reactants, because expansion decreases the value of K"],
+    "Expansion lowers the pressure, and the system partly counteracts it by favouring the side with more gas molecules. Here that is the reactant side, 4 mol of gas against 2 mol of NH\u2083, so the equilibrium shifts toward N\u2082 and H\u2082. Temperature alone changes K; expansion does not. The equilibrium shifts toward the reactants.",{fam:fam,p0:p0});
 });
 
 /* Bimodal build additions (Nov 19, 2026): written-form entries closing the Chemistry 3202 Unit 1 Test 1 and Unit 4 Test 2 fillability gaps. SME-flagged for the specialist pass. */

@@ -92,6 +92,61 @@ function eF(x){return (x>0?"+":"")+fmtF(x,2);}
 
 /* ---------- 8.1 Oxidation and reduction ---------- */
 
+E("u4-81-identify-redox",4,["8.1"],2,"gen",function(){
+  var rxns=[
+    {eq:"Zn(s) + Cu\u00B2\u207A(aq) \u2192 Zn\u00B2\u207A(aq) + Cu(s)",ox:"Zn",red:"Cu\u00B2\u207A",pool:["Zn","Cu\u00B2\u207A","Zn\u00B2\u207A","Cu"]},
+    {eq:"Mg(s) + 2 H\u207A(aq) \u2192 Mg\u00B2\u207A(aq) + H\u2082(g)",ox:"Mg",red:"H\u207A",pool:["Mg","H\u207A","Mg\u00B2\u207A","H\u2082"]},
+    {eq:"2 Fe\u00B2\u207A(aq) + Cl\u2082(g) \u2192 2 Fe\u00B3\u207A(aq) + 2 Cl\u207B(aq)",ox:"Fe\u00B2\u207A",red:"Cl\u2082",pool:["Fe\u00B2\u207A","Cl\u2082","Fe\u00B3\u207A","Cl\u207B"]},
+    {eq:"Cu(s) + 2 Ag\u207A(aq) \u2192 Cu\u00B2\u207A(aq) + 2 Ag(s)",ox:"Cu",red:"Ag\u207A",pool:["Cu","Ag\u207A","Cu\u00B2\u207A","Ag"]},
+    {eq:"Fe\u2082O\u2083(s) + 3 CO(g) \u2192 2 Fe(s) + 3 CO\u2082(g)",ox:"CO",red:"Fe\u2082O\u2083",pool:["CO","Fe\u2082O\u2083","Fe","CO\u2082"]},
+    {eq:"CH\u2084(g) + 2 O\u2082(g) \u2192 CO\u2082(g) + 2 H\u2082O(l)",ox:"CH\u2084",red:"O\u2082",pool:["CH\u2084","O\u2082","CO\u2082","H\u2082O"]}
+  ];
+  var r=pick(rxns);
+  var ask=pick(["oxidized","reduced","oxidizing","reducing"]);
+  var t=ri(15,35),vol=pick([100,250,500]);
+  var ans,explain;
+  if(ask==="oxidized"){ ans=r.ox; explain="Oxidation is loss of electrons (an increase in oxidation number)."; }
+  if(ask==="reduced"){ ans=r.red; explain="Reduction is gain of electrons (a decrease in oxidation number)."; }
+  if(ask==="oxidizing"){ ans=r.red; explain="The oxidizing agent is the species that gets reduced: it takes electrons from the other reactant."; }
+  if(ask==="reducing"){ ans=r.ox; explain="The reducing agent is the species that gets oxidized: it gives electrons to the other reactant."; }
+  var ds=r.pool.filter(function(x){return x!==ans;});
+  var askText={"oxidized":"which species is oxidized","reduced":"which species is reduced","oxidizing":"which species is the oxidizing agent","reducing":"which species is the reducing agent"}[ask];
+  return mcq("In the reaction "+r.eq+" (carried out at "+t+" \u00B0C, in "+vol+" mL of solution where a solution is involved), "+askText+"?",
+    ans,ds,
+    explain+" Tracking the electrons and oxidation numbers in this reaction gives <b>"+ans+"</b>.",{ask:ask});
+});
+
+E("u4-81-definition",4,["8.1"],1,"var",varset([
+  function(){
+    return mcq("Oxidation is best defined as",
+      "The loss of electrons by a species, shown by an increase in its oxidation number",
+      ["The gain of electrons by a species",
+       "Any reaction with oxygen gas",
+       "The loss of oxygen by a species in every case"],
+      "The modern definition is electron transfer: oxidation is loss of electrons, and the oxidation number rises. Reduction is the matching gain of electrons.",{});
+  },
+  function(){
+    return mcq("A species that is reduced in a reaction",
+      "Gains electrons, and its oxidation number decreases",
+      ["Loses electrons, and its oxidation number increases",
+       "Gains oxygen atoms in every case",
+       "Is always a metal"],
+      "Reduction is gain of electrons. With more electrons counted on the species, its oxidation number goes down, which is why it is called a reduction.",{});
+  },
+  function(){
+    return mcq("The phrases OIL RIG and LEO the lion summarize redox by stating that",
+      "Oxidation Is Loss (of electrons) and Reduction Is Gain; Loss of Electrons is Oxidation",
+      ["Oxidation Involves Light and Reduction Involves Gas",
+       "Oxygen Is Lost in every Reduction In General",
+       "Oxidation Is Limited to Reactions Involving Gases"],
+      "OIL RIG: Oxidation Is Loss, Reduction Is Gain (of electrons). LEO: Loss of Electrons = Oxidation. Both mnemonics track the electrons, which is the reliable definition.",{});
+  }
+]));
+
+/* ---------- 8.2 Oxidation numbers ---------- */
+
+// Dec 2, 2026 (audit fixes C28 to C30): the three entries in this section were retagged 8.1 to 8.2 and moved here.
+// Oxidation-number work is 8.2's Focus for Learning, not 8.1's define-oxidation-and-reduction statement.
 var ONCASES=[
     {q:"the oxidation number of Mn in KMnO\u2084",setup:"K is +1 and each O is -2. +1 + Mn + 4(-2) = 0, so Mn = +7",a:"+7",w:["+2","+5","+6"]},
     {q:"the oxidation number of Cr in K\u2082Cr\u2082O\u2087",setup:"Each K is +1 and each O is -2. 2(+1) + 2Cr + 7(-2) = 0, so 2Cr = +12 and Cr = +6",a:"+6",w:["+3","+7","+12"]},
@@ -110,7 +165,7 @@ var ONCASES=[
     {q:"the oxidation number of Cu in CuSO\u2084",setup:"The sulfate ion is -2 overall, so Cu balances it at +2",a:"+2",w:["+1","0","+4"]},
     {q:"the oxidation number of O in H\u2082O\u2082 (hydrogen peroxide)",setup:"Peroxides are the exception: O is -1 here (each H is +1 and 2(+1) + 2O = 0)",a:"-1",w:["-2","0","+1"]}
 ];
-E("u4-81-oxidation-number",4,["8.1"],1,"var",varset(ONCASES.map(function(c){
+E("u4-81-oxidation-number",4,["8.2"],1,"var",varset(ONCASES.map(function(c){
   return function(){
     return mcq("Determine "+c.q+":",
       c.a,c.w,
@@ -118,7 +173,7 @@ E("u4-81-oxidation-number",4,["8.1"],1,"var",varset(ONCASES.map(function(c){
   };
 })));
 
-E("u4-81-rules",4,["8.1"],1,"var",varset([
+E("u4-81-rules",4,["8.2"],1,"var",varset([
   function(){
     return mcq("The oxidation number of a free, uncombined element (such as Zn(s) or Cl\u2082(g)) is",
       "0",
@@ -151,31 +206,7 @@ E("u4-81-rules",4,["8.1"],1,"var",varset([
   }
 ]));
 
-E("u4-81-identify-redox",4,["8.1"],2,"gen",function(){
-  var rxns=[
-    {eq:"Zn(s) + Cu\u00B2\u207A(aq) \u2192 Zn\u00B2\u207A(aq) + Cu(s)",ox:"Zn",red:"Cu\u00B2\u207A",pool:["Zn","Cu\u00B2\u207A","Zn\u00B2\u207A","Cu"]},
-    {eq:"Mg(s) + 2 H\u207A(aq) \u2192 Mg\u00B2\u207A(aq) + H\u2082(g)",ox:"Mg",red:"H\u207A",pool:["Mg","H\u207A","Mg\u00B2\u207A","H\u2082"]},
-    {eq:"2 Fe\u00B2\u207A(aq) + Cl\u2082(g) \u2192 2 Fe\u00B3\u207A(aq) + 2 Cl\u207B(aq)",ox:"Fe\u00B2\u207A",red:"Cl\u2082",pool:["Fe\u00B2\u207A","Cl\u2082","Fe\u00B3\u207A","Cl\u207B"]},
-    {eq:"Cu(s) + 2 Ag\u207A(aq) \u2192 Cu\u00B2\u207A(aq) + 2 Ag(s)",ox:"Cu",red:"Ag\u207A",pool:["Cu","Ag\u207A","Cu\u00B2\u207A","Ag"]},
-    {eq:"Fe\u2082O\u2083(s) + 3 CO(g) \u2192 2 Fe(s) + 3 CO\u2082(g)",ox:"CO",red:"Fe\u2082O\u2083",pool:["CO","Fe\u2082O\u2083","Fe","CO\u2082"]},
-    {eq:"CH\u2084(g) + 2 O\u2082(g) \u2192 CO\u2082(g) + 2 H\u2082O(l)",ox:"CH\u2084",red:"O\u2082",pool:["CH\u2084","O\u2082","CO\u2082","H\u2082O"]}
-  ];
-  var r=pick(rxns);
-  var ask=pick(["oxidized","reduced","oxidizing","reducing"]);
-  var t=ri(15,35),vol=pick([100,250,500]);
-  var ans,explain;
-  if(ask==="oxidized"){ ans=r.ox; explain="Oxidation is loss of electrons (an increase in oxidation number)."; }
-  if(ask==="reduced"){ ans=r.red; explain="Reduction is gain of electrons (a decrease in oxidation number)."; }
-  if(ask==="oxidizing"){ ans=r.red; explain="The oxidizing agent is the species that gets reduced: it takes electrons from the other reactant."; }
-  if(ask==="reducing"){ ans=r.ox; explain="The reducing agent is the species that gets oxidized: it gives electrons to the other reactant."; }
-  var ds=r.pool.filter(function(x){return x!==ans;});
-  var askText={"oxidized":"which species is oxidized","reduced":"which species is reduced","oxidizing":"which species is the oxidizing agent","reducing":"which species is the reducing agent"}[ask];
-  return mcq("In the reaction "+r.eq+" (carried out at "+t+" \u00B0C, in "+vol+" mL of solution where a solution is involved), "+askText+"?",
-    ans,ds,
-    explain+" Tracking the electrons and oxidation numbers in this reaction gives <b>"+ans+"</b>.",{ask:ask});
-});
-
-E("u4-81-not-redox",4,["8.1"],2,"gen",function(){
+E("u4-81-not-redox",4,["8.2"],2,"gen",function(){
   var sets=[
     {nr:"AgNO\u2083(aq) + NaCl(aq) \u2192 AgCl(s) + NaNO\u2083(aq)",r:["Zn(s) + CuSO\u2084(aq) \u2192 ZnSO\u2084(aq) + Cu(s)","Mg(s) + 2 HCl(aq) \u2192 MgCl\u2082(aq) + H\u2082(g)","C(s) + O\u2082(g) \u2192 CO\u2082(g)"]},
     {nr:"HCl(aq) + NaOH(aq) \u2192 NaCl(aq) + H\u2082O(l)",r:["2 Mg(s) + O\u2082(g) \u2192 2 MgO(s)","Fe(s) + Cu\u00B2\u207A(aq) \u2192 Fe\u00B2\u207A(aq) + Cu(s)","2 H\u2082O\u2082(aq) \u2192 2 H\u2082O(l) + O\u2082(g)"]},
@@ -189,36 +220,12 @@ E("u4-81-not-redox",4,["8.1"],2,"gen",function(){
     "A redox reaction has changes in oxidation numbers. In the correct answer, every element keeps the same oxidation number from reactants to products: it is an exchange (or simple decomposition) with no electron transfer. <b>The reaction that is NOT redox here</b>: "+s.nr+".",{});
 });
 
-E("u4-81-definition",4,["8.1"],1,"var",varset([
-  function(){
-    return mcq("Oxidation is best defined as",
-      "The loss of electrons by a species, shown by an increase in its oxidation number",
-      ["The gain of electrons by a species",
-       "Any reaction with oxygen gas",
-       "The loss of oxygen by a species in every case"],
-      "The modern definition is electron transfer: oxidation is loss of electrons, and the oxidation number rises. Reduction is the matching gain of electrons.",{});
-  },
-  function(){
-    return mcq("A species that is reduced in a reaction",
-      "Gains electrons, and its oxidation number decreases",
-      ["Loses electrons, and its oxidation number increases",
-       "Gains oxygen atoms in every case",
-       "Is always a metal"],
-      "Reduction is gain of electrons. With more electrons counted on the species, its oxidation number goes down, which is why it is called a reduction.",{});
-  },
-  function(){
-    return mcq("The phrases OIL RIG and LEO the lion summarize redox by stating that",
-      "Oxidation Is Loss (of electrons) and Reduction Is Gain; Loss of Electrons is Oxidation",
-      ["Oxidation Involves Light and Reduction Involves Gas",
-       "Oxygen Is Lost in every Reduction In General",
-       "Oxidation Is Limited to Reactions Involving Gases"],
-      "OIL RIG: Oxidation Is Loss, Reduction Is Gain (of electrons). LEO: Loss of Electrons = Oxidation. Both mnemonics track the electrons, which is the reliable definition.",{});
-  }
-]));
+/* ---------- 8.3 Balancing redox equations ---------- */
 
-/* ---------- 8.2 Half-reactions ---------- */
 
-E("u4-82-concept",4,["8.2"],1,"var",varset([
+// Dec 2, 2026 (audit fixes C31 to C33): the first three entries in this section were retagged 8.2 to 8.3 and moved here.
+// Half-reaction work is 8.3's statement; the section header above previously named it for 8.2.
+E("u4-82-concept",4,["8.3"],1,"var",varset([
   function(){
     return mcq("A half-reaction is",
       "An equation that shows only the oxidation or only the reduction part of a redox reaction, with the electrons written explicitly",
@@ -245,7 +252,7 @@ E("u4-82-concept",4,["8.2"],1,"var",varset([
   }
 ]));
 
-E("u4-82-split-equation",4,["8.2"],2,"gen",function(){
+E("u4-82-split-equation",4,["8.3"],2,"gen",function(){
   var rxns=[
     {full:"Zn(s) + Cu\u00B2\u207A(aq) \u2192 Zn\u00B2\u207A(aq) + Cu(s)",ox:"Zn(s) \u2192 Zn\u00B2\u207A(aq) + 2 e\u207B",red:"Cu\u00B2\u207A(aq) + 2 e\u207B \u2192 Cu(s)",wox:"Zn(s) + 2 e\u207B \u2192 Zn\u00B2\u207A(aq)",wred:"Cu\u00B2\u207A(aq) \u2192 Cu(s) + 2 e\u207B"},
     {full:"Mg(s) + 2 H\u207A(aq) \u2192 Mg\u00B2\u207A(aq) + H\u2082(g)",ox:"Mg(s) \u2192 Mg\u00B2\u207A(aq) + 2 e\u207B",red:"2 H\u207A(aq) + 2 e\u207B \u2192 H\u2082(g)",wox:"Mg(s) + 2 e\u207B \u2192 Mg\u00B2\u207A(aq)",wred:"2 H\u207A(aq) \u2192 H\u2082(g) + 2 e\u207B"},
@@ -274,7 +281,7 @@ var ECCASES=[
     {half:"Cr\u2082O\u2087\u00B2\u207B + 14 H\u207A + 6 e\u207B \u2192 2 Cr\u00B3\u207A + 7 H\u2082O",e:6,sub:"Cr\u2082O\u2087\u00B2\u207B"},
     {half:"O\u2082 + 4 H\u207A + 4 e\u207B \u2192 2 H\u2082O",e:4,sub:"O\u2082"}
 ];
-E("u4-82-electron-count",4,["8.2"],2,"var",varset(ECCASES.map(function(c){
+E("u4-82-electron-count",4,["8.3"],2,"var",varset(ECCASES.map(function(c){
   return function(){
     var cands=[Math.max(1,c.e-1),c.e+1,c.e+2,c.e*2,Math.round(c.e*1.5),c.e+3].filter(function(x,i,arr){return x!==c.e&&x>0&&arr.indexOf(x)===i;});
     var ds=cands.slice(0,3);
@@ -284,8 +291,6 @@ E("u4-82-electron-count",4,["8.2"],2,"var",varset(ECCASES.map(function(c){
       "The electrons appear explicitly in the balanced half-reaction: <b>"+c.e+" electrons</b> for "+c.sub+".",{});
   };
 })));
-
-/* ---------- 8.3 Balancing redox equations ---------- */
 
 var HALFWRITE=[
   {ask:"the oxidation half-reaction when zinc metal reacts to form zinc ions",ctx:"Zn(s) \u2192 Zn\u00B2\u207A(aq)",
@@ -399,19 +404,19 @@ E("u4-83-balance-steps",4,["8.3"],2,"var",varset(BSCASES.map(function(c){
   };
 })));
 
-var BASICCASES=[
-    {h:"MnO\u2084\u207B(aq) \u2192 MnO\u2082(s)",acid:"MnO\u2084\u207B + 4 H\u207A + 3 e\u207B \u2192 MnO\u2082 + 2 H\u2082O",base:"MnO\u2084\u207B + 2 H\u2082O + 3 e\u207B \u2192 MnO\u2082 + 4 OH\u207B"},
-    {h:"ClO\u207B(aq) \u2192 Cl\u207B(aq)",acid:"ClO\u207B + 2 H\u207A + 2 e\u207B \u2192 Cl\u207B + H\u2082O",base:"ClO\u207B + H\u2082O + 2 e\u207B \u2192 Cl\u207B + 2 OH\u207B"},
-    {h:"NO\u2082\u207B(aq) \u2192 NH\u2083(g)",acid:"NO\u2082\u207B + 8 H\u207A + 6 e\u207B \u2192 NH\u2084\u207A + 2 H\u2082O",base:"NO\u2082\u207B + 5 H\u2082O + 6 e\u207B \u2192 NH\u2083 + 7 OH\u207B"}
+var ACIDCASES=[
+    {h:"MnO\u2084\u207B(aq) \u2192 MnO\u2082(s)",key:"MnO\u2084\u207B + 4 H\u207A + 3 e\u207B \u2192 MnO\u2082 + 2 H\u2082O",w:["MnO\u2084\u207B + 2 H\u2082O + 3 e\u207B \u2192 MnO\u2082 + 4 OH\u207B","MnO\u2084\u207B + 4 H\u207A + e\u207B \u2192 MnO\u2082 + 2 H\u2082O","MnO\u2084\u207B + 2 H\u207A + 3 e\u207B \u2192 MnO\u2082 + H\u2082O"]},
+    {h:"ClO\u207B(aq) \u2192 Cl\u207B(aq)",key:"ClO\u207B + 2 H\u207A + 2 e\u207B \u2192 Cl\u207B + H\u2082O",w:["ClO\u207B + H\u2082O + 2 e\u207B \u2192 Cl\u207B + 2 OH\u207B","ClO\u207B + 2 H\u207A + e\u207B \u2192 Cl\u207B + H\u2082O","ClO\u207B + 4 H\u207A + 2 e\u207B \u2192 Cl\u207B + 2 H\u2082O"]},
+    {h:"NO\u2082\u207B(aq) \u2192 NH\u2084\u207A(aq)",key:"NO\u2082\u207B + 8 H\u207A + 6 e\u207B \u2192 NH\u2084\u207A + 2 H\u2082O",w:["NO\u2082\u207B + 5 H\u2082O + 6 e\u207B \u2192 NH\u2083 + 7 OH\u207B","NO\u2082\u207B + 8 H\u207A + 4 e\u207B \u2192 NH\u2084\u207A + 2 H\u2082O","NO\u2082\u207B + 6 H\u207A + 6 e\u207B \u2192 NH\u2084\u207A + 2 H\u2082O"]}
 ];
-// Level 3 audit Nov 29, 2026: Retagged 3 to 2. The acid-balanced form is given, and the conversion is the taught algorithm (add OH- to both sides, combine H+ + OH- to water, cancel water).
-// LEVELBASIS: u4-83-basic-solution=the taught basic-solution conversion: add OH- to both sides and cancel
-E("u4-83-basic-solution",4,["8.3"],2,"var",varset(BASICCASES.map(function(c){
+// Dec 2, 2026 (audit fix C19): rebuilt in scope. The old entry required balancing half-reactions in basic solution; the 8.3 Focus for Learning states that students balance under neutral and acidic conditions and are not expected to balance under basic conditions. The entry now asks for the balanced form in acidic solution, with the basic-solution form retained only as a distractor. The id is retained.
+// LEVELBASIS: u4-83-basic-solution=balance a half-reaction in acidic solution by the taught sequence: atoms, O with H2O, H with H+, charge with electrons
+E("u4-83-basic-solution",4,["8.3"],2,"var",varset(ACIDCASES.map(function(c){
   return function(){
-    return mcq("The half-reaction "+c.h+" is balanced in acidic solution as "+c.acid+". Converted to BASIC solution, the correctly balanced half-reaction is",
-      c.base,
-      [c.acid,"Add H\u207A to both sides until the OH\u207B is removed","Subtract OH\u207B from both sides of the acid-balanced equation"],
-      "Add the same number of OH\u207B to both sides as there are H\u207A: each H\u207A + OH\u207B becomes H\u2082O, then cancel any water appearing on both sides. For this half-reaction the result is <b>"+c.base+"</b>.",{});
+    return mcq("Balance the half-reaction "+c.h+" in ACIDIC solution. The correctly balanced half-reaction is",
+      c.key,
+      c.w,
+      "Balance in the standard order: atoms other than O and H first, then O by adding H\u2082O, then H by adding H\u207A, then charge by adding electrons. In acidic solution no OH\u207B is added and none appears in the result. The correctly balanced half-reaction is <b>"+c.key+"</b>.",{});
   };
 })));
 
@@ -591,32 +596,6 @@ E("u4-85-features",4,["8.5"],1,"var",varset([
       "Electrolysis stores energy in chemical form by forcing a nonspontaneous reaction (one whose cell potential as a galvanic cell would be negative). The energy books always balance: in from the supply, stored in the products.",{});
   }
 ]));
-
-E("u4-85-molten-products",4,["8.5"],2,"gen",function(){
-  var salts=[
-    {name:"sodium chloride",cat:"Sodium metal forms at the cathode",an:"Chlorine gas forms at the anode",wc:["Chlorine gas forms at the cathode","Sodium metal forms at the anode","Hydrogen gas forms at the cathode"]},
-    {name:"lead(II) bromide",cat:"Lead metal forms at the cathode",an:"Bromine forms at the anode",wc:["Bromine forms at the cathode","Lead metal forms at the anode","Oxygen gas forms at the cathode"]},
-    {name:"magnesium chloride",cat:"Magnesium metal forms at the cathode",an:"Chlorine gas forms at the anode",wc:["Chlorine gas forms at the cathode","Magnesium metal forms at the anode","Hydrogen gas forms at the anode"]},
-    {name:"calcium chloride",cat:"Calcium metal forms at the cathode",an:"Chlorine gas forms at the anode",wc:["Chlorine gas forms at the cathode","Calcium metal forms at the anode","Sodium metal forms at the cathode"]},
-    {name:"aluminium oxide (with cryolite, in the Hall process)",cat:"Aluminium metal forms at the cathode",an:"Oxygen gas forms at the anode (which slowly burns away)",wc:["Oxygen gas forms at the cathode","Aluminium metal forms at the anode","Carbon dioxide forms at the cathode"]}
-  ];
-  var s=pick(salts);
-  var cur=pick([2.00,4.00,5.00,10.0,25.0,50.0,100.0]);
-  var mins=pick([30,60,120,240]);
-  var askAnode=Math.random()<0.5;
-  if(askAnode){
-    var q=mcq("Molten "+s.name+" is electrolyzed with a current of "+gF(cur)+" A for "+mins+" minutes. What forms at the anode?",
-      s.an,[s.cat,s.wc[0],s.wc[2]],
-      "At the anode, oxidation: the negative ions give up electrons. For molten "+s.name+", <b>"+s.an.toLowerCase()+"</b>.",{cur:cur,mins:mins});
-    q.figure=c32electroSVG(s.name);
-    return q;
-  }
-  var q=mcq("Molten "+s.name+" is electrolyzed with a current of "+gF(cur)+" A for "+mins+" minutes. What forms at the cathode?",
-    s.cat,[s.an,s.wc[0],s.wc[1]],
-    "At the cathode, reduction: the positive metal ions gain electrons. For molten "+s.name+", <b>"+s.cat.toLowerCase()+"</b>.",{cur:cur,mins:mins});
-  q.figure=c32electroSVG(s.name);
-  return q;
-});
 
 // Level 3 audit Nov 29, 2026: Mixed, retagged 3 to 2. The plating variant chains taught facts (negative terminal, cathode, reduction deposits), but the battery and fuel-cell variants are the canonical illustrations of the 8.5 comparison itself.
 // LEVELBASIS: u4-85-scenario-judgement=the battery and fuel-cell variants are the canonical 8.5 illustrations; the plating variant chains taught facts
@@ -838,6 +817,34 @@ E("u4-87-voltage-compare",4,["8.7"],2,"gen",function(){
 });
 
 /* ---------- 8.8 Electrolysis calculations (Faraday's law) ---------- */
+
+// Dec 2, 2026 (audit fix C34): u4-85-molten-products was retagged 8.5 to 8.8 and moved here from the 8.5 section.
+// Predicting electrolytic cell products is 8.8's Focus for Learning, not 8.5's galvanic-versus-electrolytic comparison.
+E("u4-85-molten-products",4,["8.8"],2,"gen",function(){
+  var salts=[
+    {name:"sodium chloride",cat:"Sodium metal forms at the cathode",an:"Chlorine gas forms at the anode",wc:["Chlorine gas forms at the cathode","Sodium metal forms at the anode","Hydrogen gas forms at the cathode"]},
+    {name:"lead(II) bromide",cat:"Lead metal forms at the cathode",an:"Bromine forms at the anode",wc:["Bromine forms at the cathode","Lead metal forms at the anode","Oxygen gas forms at the cathode"]},
+    {name:"magnesium chloride",cat:"Magnesium metal forms at the cathode",an:"Chlorine gas forms at the anode",wc:["Chlorine gas forms at the cathode","Magnesium metal forms at the anode","Hydrogen gas forms at the anode"]},
+    {name:"calcium chloride",cat:"Calcium metal forms at the cathode",an:"Chlorine gas forms at the anode",wc:["Chlorine gas forms at the cathode","Calcium metal forms at the anode","Sodium metal forms at the cathode"]},
+    {name:"aluminium oxide (with cryolite, in the Hall process)",cat:"Aluminium metal forms at the cathode",an:"Oxygen gas forms at the anode (which slowly burns away)",wc:["Oxygen gas forms at the cathode","Aluminium metal forms at the anode","Carbon dioxide forms at the cathode"]}
+  ];
+  var s=pick(salts);
+  var cur=pick([2.00,4.00,5.00,10.0,25.0,50.0,100.0]);
+  var mins=pick([30,60,120,240]);
+  var askAnode=Math.random()<0.5;
+  if(askAnode){
+    var q=mcq("Molten "+s.name+" is electrolyzed with a current of "+gF(cur)+" A for "+mins+" minutes. What forms at the anode?",
+      s.an,[s.cat,s.wc[0],s.wc[2]],
+      "At the anode, oxidation: the negative ions give up electrons. For molten "+s.name+", <b>"+s.an.toLowerCase()+"</b>.",{cur:cur,mins:mins});
+    q.figure=c32electroSVG(s.name);
+    return q;
+  }
+  var q=mcq("Molten "+s.name+" is electrolyzed with a current of "+gF(cur)+" A for "+mins+" minutes. What forms at the cathode?",
+    s.cat,[s.an,s.wc[0],s.wc[1]],
+    "At the cathode, reduction: the positive metal ions gain electrons. For molten "+s.name+", <b>"+s.cat.toLowerCase()+"</b>.",{cur:cur,mins:mins});
+  q.figure=c32electroSVG(s.name);
+  return q;
+});
 
 var PLATING=[
   {ion:"Ag\u207A",metal:"silver",z:1,M:107.87},

@@ -135,6 +135,11 @@ for (const u of [1, 2, 3, 4]) runUnit(u, 200);
 
 // bridging unit alone: no CR entries exist for it, so a unit test must
 // come back flagged short rather than inventing CR (standalone parity)
+// Amendment, December 2, 2026 (audit fix C40): u2-61-properties moved
+// into the bridging unit under B.5 carrying its CR registration (2
+// marks), so the report below now shows CR 2 for the bridging unit;
+// it still comes back flagged short, which is what is asserted
+// nowhere and reported here, unchanged.
 {
   const res = composeExam([5], []);
   const s = res ? stats(res) : null;
