@@ -245,9 +245,9 @@ E("bio-u2-61-q04",2,["6.1"],2,"var",varset([
   }
 ]),["In the F1, the recessive trait seems to vanish completely. What did the F2 generation show that the F1 never could?"]);
 
-/* ---------- 6.1 DNA Discovery (from the final review book) ---------- */
+/* ---------- 9.5 DNA Discovery (from the final review book; tagged 9.5 per the guide's Focus for Learning and Jason's ruling, Dec 2, 2026) ---------- */
 
-E("bio-u2-61-q05",2,["6.1"],1,"var",varset([
+E("bio-u2-61-q05",2,["9.5"],1,"var",varset([
   function(){
     return mcq("What contribution did Friedrich Miescher make to the understanding of heredity?",
       "He discovered a substance called nuclein in cell nuclei.",
@@ -257,7 +257,7 @@ E("bio-u2-61-q05",2,["6.1"],1,"var",varset([
   }
 ]),["Miescher found a substance inside cell nuclei that was not protein."]);
 
-E("bio-u2-61-q06",2,["6.1"],1,"var",varset([
+E("bio-u2-61-q06",2,["9.5"],1,"var",varset([
   function(){
     return mcq("How did Phoebus Levene contribute to the understanding of DNA structure?",
       "He identified the basic components of nucleotides.",
@@ -267,7 +267,7 @@ E("bio-u2-61-q06",2,["6.1"],1,"var",varset([
   }
 ]),["Levene broke nucleotides down into their three parts. What are the three chemical components that make up a single nucleotide?"]);
 
-E("bio-u2-61-q07",2,["6.1"],1,"var",varset([
+E("bio-u2-61-q07",2,["9.5"],1,"var",varset([
   function(){
     return mcq("What conclusion can be drawn from Griffith's transformation experiment?",
       "Genetic information can be transferred between cells.",
@@ -277,7 +277,7 @@ E("bio-u2-61-q07",2,["6.1"],1,"var",varset([
   }
 ]),["Griffith mixed heat-killed bacteria with live harmless bacteria and something changed. What does it tell us when a trait can 'pass' from dead cells to living ones?"]);
 
-E("bio-u2-61-q08",2,["6.1"],2,"var",varset([
+E("bio-u2-61-q08",2,["9.5"],2,"var",varset([
   function(){
     return mcq("Why were Avery, MacLeod, and McCarty able to conclude that DNA was the transforming principle?",
       "DNA was the only molecule that remained functional after proteins were destroyed.",
@@ -287,7 +287,7 @@ E("bio-u2-61-q08",2,["6.1"],2,"var",varset([
   }
 ]),["They destroyed proteins first, then RNA, then carbohydrates, transformation kept happening. What was the only thing left that could still cause transformation?"]);
 
-E("bio-u2-61-q09",2,["6.1"],1,"var",varset([
+E("bio-u2-61-q09",2,["9.5"],1,"var",varset([
   function(){
     var q=mcq("Which two scientists determined this structure?",
       "Watson and Crick",
@@ -299,7 +299,7 @@ E("bio-u2-61-q09",2,["6.1"],1,"var",varset([
   }
 ]),["This question is about the famous 1953 double helix model. Whose X-ray images were used as key evidence to build it?"]);
 
-E("bio-u2-61-q10",2,["6.1"],2,"var",varset([
+E("bio-u2-61-q10",2,["9.5"],2,"var",varset([
   function(){
     return mcq("DNA sample contains 28% adenine. According to Chargaff's rules, what percentage of cytosine should be present?",
       "22%",
@@ -309,7 +309,7 @@ E("bio-u2-61-q10",2,["6.1"],2,"var",varset([
   }
 ]),["Chargaff's rule: A always pairs with T, and C always pairs with G. If A = 28%, then T = 28%. What percentage is left for G and C together?"]);
 
-E("bio-u2-61-q11",2,["6.1"],1,"var",varset([
+E("bio-u2-61-q11",2,["9.5"],1,"var",varset([
   function(){
     return mcq("How did Rosalind Franklin's X-ray diffraction images contribute to the discovery of DNA structure?",
       "They provided evidence that DNA has a helical shape.",
