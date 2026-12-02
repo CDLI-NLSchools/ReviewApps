@@ -294,6 +294,83 @@ function setQuestionsToDealt(qs) {
   return dealt;
 }
 
+/* Fireworks on the host final screen (December 1, 2026,
+   Jason's ask): three bursts in the sky over the podium,
+   timed to the winners tune's firework pops in rally-core
+   (the pops sound at steps 1, 7 and 12 of a 250 ms eighth
+   plus the audio clock's 60 ms head start, so the bursts
+   land at about 0.31, 1.81 and 3.06 seconds). Square
+   particles, in keeping with the 8-bit sound. The canvas
+   sits over the page, takes no clicks, and removes itself
+   when the show ends. Skipped when the user prefers
+   reduced motion, and guarded throughout: a missing
+   canvas context can never break the final screen. The
+   show runs whether or not the sound is on; the timing
+   is the pops' timing either way. */
+var RallyFX = (function () {
+  var timers = [], raf = 0, parts = [], canvas = null, g = null;
+  var COLOURS = ["#f2c14e", "#ffffff", "#7ec8e3", "#ff8a66", "#9be15d"];
+  function burst(fx, fy, big) {
+    if (!canvas) return;
+    var cx = canvas.width * fx, cy = canvas.height * fy;
+    var n = big ? 130 : 85, colour = COLOURS[Math.floor(Math.random() * COLOURS.length)];
+    for (var i = 0; i < n; i++) {
+      var a = Math.random() * Math.PI * 2, sp = (0.25 + Math.random() * 0.75) * (big ? 7.2 : 5.8);
+      parts.push({
+        x: cx, y: cy,
+        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 1.2,
+        life: 0, ttl: 46 + Math.random() * 42,
+        size: 2 + Math.random() * 2.5,
+        colour: Math.random() < 0.22 ? "#ffffff" : colour
+      });
+    }
+  }
+  function frame() {
+    try {
+      g.clearRect(0, 0, canvas.width, canvas.height);
+      parts = parts.filter(function (p) { return p.life < p.ttl; });
+      parts.forEach(function (p) {
+        p.life++;
+        p.vy += 0.045; p.vx *= 0.986; p.vy *= 0.986;
+        p.x += p.vx; p.y += p.vy;
+        g.globalAlpha = Math.max(0, 1 - p.life / p.ttl);
+        g.fillStyle = p.colour;
+        g.fillRect(p.x, p.y, p.size, p.size);
+      });
+      g.globalAlpha = 1;
+      if (parts.length) { raf = requestAnimationFrame(frame); return; }
+      if (timers.length) { raf = requestAnimationFrame(frame); return; }
+      stop();
+    } catch (e) { stop(); }
+  }
+  function stop() {
+    timers.forEach(clearTimeout); timers = [];
+    if (raf) cancelAnimationFrame(raf); raf = 0;
+    parts = [];
+    if (canvas && canvas.parentNode) canvas.parentNode.removeChild(canvas);
+    canvas = null; g = null;
+  }
+  function start() {
+    try {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      stop();
+      canvas = document.createElement("canvas");
+      canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+      canvas.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:60;";
+      document.body.appendChild(canvas);
+      g = canvas.getContext && canvas.getContext("2d");
+      if (!g) { stop(); return; }
+      timers.push(setTimeout(function () { burst(0.28, 0.30, false); }, 310));
+      timers.push(setTimeout(function () { burst(0.70, 0.24, false); }, 1810));
+      timers.push(setTimeout(function () { burst(0.50, 0.28, true); }, 3060));
+      timers.push(setTimeout(function () { timers = []; }, 3400));
+      timers.push(setTimeout(stop, 8000));
+      raf = requestAnimationFrame(frame);
+    } catch (e) { stop(); }
+  }
+  return { start: start, stop: stop };
+})();
+
 /* =====================================================================
    HOST (the teacher's screen is also the board)
    ===================================================================== */
@@ -1055,6 +1132,7 @@ var Host = {
     var el = $("hostFinal");
     el.classList.remove("hidden");
     RallySound.startMusic("winners"); /* the podium screen's tune */
+    RallyFX.start(); /* bursts synced to the tune's firework pops */
     var s = this.settings;
     var missedQs = this.perQ.filter(function (r) { return r.answered && r.right < r.answered; })
       .sort(function (a, b) { return (a.right / a.answered) - (b.right / b.answered); }).slice(0, 3);

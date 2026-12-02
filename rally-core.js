@@ -478,6 +478,14 @@ var RallySound = (function () {
       o.start(at); o.stop(at + dur + 0.05);
     } catch (e) {}
   }
+  function getNoiseBuf() {
+    if (!noiseBuf) {
+      noiseBuf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.1), ctx.sampleRate);
+      var d = noiseBuf.getChannelData(0);
+      for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    return noiseBuf;
+  }
   /* The percussion is a bodhrán stroke, not a drum kit
      (December 1, 2026: Jason asked for a low bodhrán beat,
      "ticketa-ticketa", in place of the high noise hats,
@@ -502,18 +510,61 @@ var RallySound = (function () {
       g.gain.exponentialRampToValueAtTime(0.0001, at + (accent ? 0.13 : 0.085));
       o.connect(g); g.connect(master);
       o.start(at); o.stop(at + 0.16);
-      if (!noiseBuf) {
-        noiseBuf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.1), ctx.sampleRate);
-        var d = noiseBuf.getChannelData(0);
-        for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-      }
-      var src = ctx.createBufferSource(); src.buffer = noiseBuf;
+      var src = ctx.createBufferSource(); src.buffer = getNoiseBuf();
       var f = ctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 2100; f.Q.value = 0.9;
       var ng = ctx.createGain();
       ng.gain.setValueAtTime(accent ? 0.055 : 0.028, at);
       ng.gain.exponentialRampToValueAtTime(0.0001, at + 0.03);
       src.connect(f); f.connect(ng); ng.connect(master);
       src.start(at); src.stop(at + 0.04);
+    } catch (e) {}
+  }
+  /* Celebration layer for the winners tune only
+     (December 1, 2026, Jason's ask): three firework pops
+     across the first two bars, on the downbeats of bars
+     one and two and a slightly bigger one closing bar
+     two, each a low burst with a decaying crackle after
+     it; then the tune carries on clean. A synthesized
+     applause bed was tried first and dropped the same
+     evening: Jason's ear said it did not sound right,
+     and the pops alone read as celebration without
+     pretending to be a crowd. Synthesized like
+     everything else here; no audio files. */
+  function celebrate(at0, stepDur) {
+    if (!ctx || !master) return;
+    try {
+      [1, 7, 12].forEach(function (step) {
+        var big = step === 12;
+        var at = at0 + step * stepDur;
+        var o = ctx.createOscillator(), og = ctx.createGain();
+        o.type = "sine";
+        o.frequency.setValueAtTime(130, at);
+        o.frequency.exponentialRampToValueAtTime(48, at + 0.16);
+        og.gain.setValueAtTime(0.0001, at);
+        og.gain.exponentialRampToValueAtTime(big ? 0.36 : 0.30, at + 0.01);
+        og.gain.exponentialRampToValueAtTime(0.0001, at + 0.22);
+        o.connect(og); og.connect(master);
+        o.start(at); o.stop(at + 0.25);
+        var bs = ctx.createBufferSource(); bs.buffer = getNoiseBuf();
+        var bf = ctx.createBiquadFilter(); bf.type = "lowpass"; bf.frequency.value = 900;
+        var bg = ctx.createGain();
+        bg.gain.setValueAtTime(0.22, at);
+        bg.gain.exponentialRampToValueAtTime(0.0001, at + 0.12);
+        bs.connect(bf); bf.connect(bg); bg.connect(master);
+        bs.start(at); bs.stop(at + 0.14);
+        for (var k = 0; k < (big ? 24 : 16); k++) {
+          var ct = at + 0.15 + Math.random() * 0.85;
+          var cv = (0.018 + Math.random() * 0.03) * (1 - (ct - at) / 1.05);
+          if (cv <= 0.001) continue;
+          var cs = ctx.createBufferSource(); cs.buffer = getNoiseBuf();
+          var cf = ctx.createBiquadFilter(); cf.type = "highpass"; cf.frequency.value = 4500;
+          var cg = ctx.createGain();
+          cg.gain.setValueAtTime(cv, ct);
+          cg.gain.exponentialRampToValueAtTime(0.0001, ct + 0.015);
+          cs.connect(cf); cf.connect(cg); cg.connect(master);
+          cs.start(ct); cs.stop(ct + 0.02);
+        }
+      });
     } catch (e) {}
   }
   function scheduleStep(S, step, at) {
@@ -547,6 +598,10 @@ var RallySound = (function () {
     if (!ctx) return;
     music.kind = kind; music.step = 0;
     music.nextTime = ctx.currentTime + 0.06;
+    /* The winners screen opens with a short celebration
+       (firework pops over the first two bars); the lobby
+       tune gets none. */
+    if (kind === "winners") celebrate(music.nextTime, S.stepDur);
     music.timer = setInterval(function () {
       if (!ctx || music.kind !== kind) return;
       try {
