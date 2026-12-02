@@ -625,7 +625,7 @@ E("u2-19", 2, ["6.4"], 2, "gen", function () {
   return mcq("Which solid would be harder to scratch than " + s + ", and why?", correct1, ds1, "Hardness reflects how strongly the particles in a solid are held together. In " + s + " only weak forces act between molecules, so it is easily marked. In an ionic solid, strong attractions between ions act throughout the lattice and resist damage much more strongly.", { substance: s });
 });
 
-E("u2-20", 2, ["6.4"], 2, "gen", function () {
+E("u2-20", 2, ["6.10"], 2, "gen", function () {
   var polars = ["sugar", "ethanol", "glucose", "acetone", "methanol", "urea", "ethylene glycol", "glycerol"];
   var nonpolars = ["cooking oil", "hexane", "iodine", "wax", "gasoline", "naphthalene", "benzene", "kerosene"];
   var polarSolvents = ["water", "ethanol", "methanol"];
@@ -1174,7 +1174,7 @@ E("u2-39", 2, ["6.8"], 2, "gen", function () {
   return mcq("Which word and reason correctly describe the mechanical behaviour of solid " + c + " when it is " + a + "?", correct1, ds1, "The lattice of " + c + " holds each ion with attractions in every direction. Layers cannot slide to a new stable position, because a shift of one spacing puts like charges together and they repel. The solid is therefore brittle and breaks rather than bending.", { compound: c });
 });
 
-E("u2-40", 2, ["6.8"], 2, "gen", function () {
+E("u2-40", 2, ["6.10"], 2, "gen", function () {
   var comps = ["sodium chloride", "potassium nitrate", "sodium nitrate", "potassium chloride", "ammonium chloride", "magnesium sulfate", "calcium chloride", "potassium bromide", "sodium bromide", "lithium chloride"];
   var solvents = [
     { sv: "water", good: true, why: "water molecules are polar and attract the ions strongly, pulling them out of the lattice and surrounding them" },

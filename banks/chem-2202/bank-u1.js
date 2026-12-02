@@ -627,6 +627,7 @@ E("u1-58-mass-to-gas-volume",1,["5.8"],2,"gen",function(){
   return numq("For the reaction "+r.eq+", what volume of "+r.G.f+" gas at STP is produced from "+gF(massA)+" g of "+r.A.f+"? Give your answer in L.",ans,Math.max(0.05,ans*0.02),"Change the given mass to moles: "+gF(massA)+" g / "+fmtF(r.A.m,2)+" g/mol = "+iF(nA)+" mol of "+r.A.f+". Apply the mole ratio: "+iF(nA)+" \u00D7 ("+r.G.c+" / "+r.A.c+") = "+iF(nG)+" mol of "+r.G.f+". Change moles of gas to volume at STP: "+iF(nG)+" \u00D7 22.7 L/mol = <b>"+F3(ans)+" L</b>.",{eq:r.eq,massA:massA});
 });
 
+// Placement ruling, Dec 2, 2026 (Jason): concentration stays under 5.8. The guide elaborates c = n/V only in the Focus for Learning of 8.4, but 8.4's statement concerns society's influence on scientific and technological endeavours, which this calculation item does not assess. The tag follows the assessed performance (stoichiometric calculation, 5.8); the placement is a ruling, not an oversight.
 E("u1-58-concentration",1,["5.8"],2,"gen",function(){
   if(pick(["moles","mass"])==="moles"){
     var n=ri(5,400)/100,v=ri(100,1000),c=sfR(n/(v/1000),3);
@@ -637,6 +638,7 @@ E("u1-58-concentration",1,["5.8"],2,"gen",function(){
   return numq("A solution is made by dissolving "+gF(mass)+" g of "+cp.f+" and making the volume up to "+v2+" mL. Calculate the amount concentration of the solution. Give your answer in mol/L (the molar mass of "+cp.f+" is "+fmtF(cp.m,2)+" g/mol).",c2,Math.max(0.01,c2*0.02),"First change mass to moles: "+gF(mass)+" g / "+fmtF(cp.m,2)+" g/mol = "+iF(n2)+" mol. Convert the volume: "+v2+" mL = "+F3(v2/1000)+" L. Then c = n / V = "+iF(n2)+" mol / "+F3(v2/1000)+" L = <b>"+F3(c2)+" mol/L</b>.",{cp:cp.f,mass:mass,v:v2});
 });
 
+// Placement ruling, Dec 2, 2026 (Jason): dilution stays under 5.8. The guide elaborates c1V1 = c2V2 only in the Focus for Learning of 8.4, but 8.4's statement concerns society's influence on scientific and technological endeavours, which this calculation item does not assess. The tag follows the assessed performance (stoichiometric calculation, 5.8); the placement is a ruling, not an oversight.
 E("u1-58-dilution",1,["5.8"],2,"gen",function(){
   var stock=pick(["hydrochloric acid","sodium hydroxide solution","copper(II) sulfate solution","potassium nitrate solution","ammonia solution"]);
   if(pick(["volume","conc"])==="volume"){
@@ -1390,7 +1392,7 @@ var T2_RXN=[
  {eq:"2KClO\u2083 \u2192 2KCl + 3O\u2082",sp:[["potassium chlorate",2,122.55],["potassium chloride",2,74.55],["oxygen",3,32.00]]}
 ];
 
-E("u1-58-mc-mole-ratio",1,["5.8"],2,"gen",function(){
+E("u1-58-mc-mole-ratio",1,["5.7"],2,"gen",function(){
   var r=pick(T2_RXN);
   var ai=ri(0,r.sp.length-1),bi=(ai+ri(1,r.sp.length-1))%r.sp.length;
   var A=r.sp[ai],B=r.sp[bi];

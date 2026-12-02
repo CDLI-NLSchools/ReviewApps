@@ -242,7 +242,7 @@ E("u3-72-classify-pair",3,["7.2"],2,"gen",function(){
   var f=chemPairFigure(a[1],b[1]); if(f)q.figure=f;
   return q;
 });
-E("u3-72-saturation",3,["7.2"],2,"gen",function(){
+E("u3-72-saturation",3,["7.3"],2,"gen",function(){
   var SAT=[["propane","CH\u2083CH\u2082CH\u2083","C\u2083H\u2088"],["butane","CH\u2083CH\u2082CH\u2082CH\u2083","C\u2084H\u2081\u2080"],["pentane","CH\u2083CH\u2082CH\u2082CH\u2082CH\u2083","C\u2085H\u2081\u2082"],["hexane","CH\u2083CH\u2082CH\u2082CH\u2082CH\u2082CH\u2083","C\u2086H\u2081\u2084"],["heptane","CH\u2083CH\u2082CH\u2082CH\u2082CH\u2082CH\u2082CH\u2083","C\u2087H\u2081\u2086"],["octane","CH\u2083CH\u2082CH\u2082CH\u2082CH\u2082CH\u2082CH\u2082CH\u2083","C\u2088H\u2081\u2088"],["2-methylpropane","CH\u2083CH(CH\u2083)CH\u2083","C\u2084H\u2081\u2080"],["cyclohexane","(CH\u2082)\u2086 ring","C\u2086H\u2081\u2082"],["cyclopentane","(CH\u2082)\u2085 ring","C\u2085H\u2081\u2080"],["cyclobutane","(CH\u2082)\u2084 ring","C\u2084H\u2088"]];
   var UNS=[["ethene","CH\u2082=CH\u2082","C\u2082H\u2084"],["propene","CH\u2082=CHCH\u2083","C\u2083H\u2086"],["but-1-ene","CH\u2082=CHCH\u2082CH\u2083","C\u2084H\u2088"],["pent-2-ene","CH\u2083CH=CHCH\u2082CH\u2083","C\u2085H\u2081\u2080"],["hex-1-ene","CH\u2082=CHCH\u2082CH\u2082CH\u2082CH\u2083","C\u2086H\u2081\u2082"],["ethyne","HC\u2261CH","C\u2082H\u2082"],["propyne","CH\u2083C\u2261CH","C\u2083H\u2084"],["but-2-yne","CH\u2083C\u2261CCH\u2083","C\u2084H\u2086"],["pent-1-yne","HC\u2261CCH\u2082CH\u2082CH\u2083","C\u2085H\u2088"],["hex-2-yne","CH\u2083C\u2261CCH\u2082CH\u2082CH\u2083","C\u2086H\u2081\u2080"]];
   var sat=(ri(0,1)===0); var it=pick(sat?SAT:UNS); var rep=ri(0,2);
