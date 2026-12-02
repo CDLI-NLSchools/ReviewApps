@@ -24,7 +24,6 @@
 // CRMARKS: u1-54-angled-components=2
 // CRMARKS: u1-54-launch-speed=3
 // CRMARKS: u1-55-perp-direction=3
-// CRMARKS: u1-55-rebound=3
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // BIMODAL: u1-51-components=a
 // BIMODAL: u1-51-direction-from-components=a
@@ -39,7 +38,6 @@
 // BIMODAL: u1-54-angled-components=a
 // BIMODAL: u1-54-launch-speed=a
 // BIMODAL: u1-55-perp-direction=a
-// BIMODAL: u1-55-rebound=a
 
 /* Units and significant figures discipline: givens are fixed at 3 sf and
    printed with gF(); intermediates are chained at 4 sf with iF() so every
@@ -408,18 +406,6 @@ E("u1-55-unknown-mass",1,["PH12.5.5"],2,"gen",function(){
     ans, Math.max(0.02*Math.abs(ans),1e-9),
     "Momentum is conserved. The incoming momentum is "+gF(m1)+" × "+gF(v1)+" = "+iF(p4)+" kg·m/s. This equals the combined mass multiplied by the final speed, so the combined mass is "+iF(p4)+" / "+gF(vfP)+" = "+iF(mtot4)+" kg. The second cart's mass is "+iF(mtot4)+" - "+gF(m1)+" = "+iF(m2_4)+" kg. The mass of the second cart is "+F3(ans)+" kg.",
     {m1:m1,v1:v1});
-});
-
-E("u1-55-rebound",1,["PH12.5.5"],2,"gen",function(){
-  var m=pick([0.15,0.20,0.25,0.40,0.45,0.50,0.60]);
-  var vi=ri(5,16), vf=ri(4,14), tr=0;
-  while((vf===vi||vi===2*vf||vf===2*vi)&&tr<80){vf=ri(4,14);tr++;}
-  var pi4=sfR(m*vi,4), pf4=sfR(m*vf,4), dp4=sfR(pi4+pf4,4);
-  return mcq("Take the direction away from the wall as positive. A ball of mass "+gF(m)+" kg strikes a wall at "+gF(vi)+" m/s and rebounds at "+gF(vf)+" m/s. What is the magnitude of the change in momentum of the ball?",
-    F3(dp4)+" kg·m/s",
-    [F3(sfR(Math.abs(pi4-pf4),4))+" kg·m/s", F3(pi4)+" kg·m/s", F3(pf4)+" kg·m/s"],
-    "The incoming momentum has magnitude "+gF(m)+" × "+gF(vi)+" = "+iF(pi4)+" kg·m/s and the rebound momentum has magnitude "+gF(m)+" × "+gF(vf)+" = "+iF(pf4)+" kg·m/s. Because the rebound reverses the direction, the momentum changes from negative to positive in this convention, and the change is the sum of the two magnitudes: "+iF(pi4)+" + "+iF(pf4)+" = "+iF(dp4)+" kg·m/s. The magnitude of the change in momentum is "+F3(dp4)+" kg·m/s.",
-    {m:m,vi:vi,vf:vf});
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. Momentum conserved separately in each direction, the components combined by Pythagoras, divided by the total mass: the taught routine for a two-dimensional sticking collision.

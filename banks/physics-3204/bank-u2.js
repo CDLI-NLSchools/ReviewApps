@@ -183,7 +183,8 @@ E("u2-61-scaling-cr",2,["PH12.6.1"],2,"gen",function(){
     {k:k,F1:F1});
 });
 
-// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Each claim is decided by one taught relationship (frequency is the reciprocal of period, acceleration goes with speed squared over radius, force with speed squared, mass cancels on a banked curve); the claims are the unit's standard misconceptions.
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Each claim is decided by one taught relationship (frequency is the reciprocal of period, acceleration goes with speed squared over radius, force with speed squared); the claims are the unit's standard misconceptions.
+// Alignment audit fix, December 2, 2026 (finding 3, ruling D5): the banked-curve variant (mass cancels on a banked curve) was removed from this set; that result belongs to PH12.6.2 and is carried there by u2-62-banked-cr.
 // LEVELBASIS: u2-61-claim-judge=claim judgements each decided by one taught circular-motion relationship
 E("u2-61-claim-judge",2,["PH12.6.1"],2,"var",varset([
   function(){
@@ -197,16 +198,6 @@ E("u2-61-claim-judge",2,["PH12.6.1"],2,"var",varset([
        "The claim is wrong: the force stays the same, because the radius does not change",
        "The claim is wrong: the force is halved, because the car spends less time on the curve"],
       "Check the claim with numbers. For a "+gF(m)+" kg object on a "+gF(r)+" m radius curve at "+gF(v1)+" m/s, the speed squared is "+iF(s1)+" m^2/s^2, and the force is "+gF(m)+" × "+iF(s1)+" = "+iF(p1)+" N, then "+iF(p1)+" / "+gF(r)+" = "+iF(F1)+" N. At double the speed, "+gF(v2)+" m/s, the speed squared is "+iF(s2)+" m^2/s^2, and the force is "+gF(m)+" × "+iF(s2)+" = "+iF(p2)+" N, then "+iF(p2)+" / "+gF(r)+" = "+iF(F2)+" N. Comparing: "+iF(F2)+" / "+iF(F1)+" = "+iF(ratio)+". The force quadruples, so the claim is wrong.",{});
-  },
-  function(){
-    var r=50.0, tanR=sfR(Math.tan(20*Math.PI/180),3);
-    var p1=sfR(r*9.8,4), p2=sfR(p1*tanR,4), v=sfR(Math.sqrt(p2),3);
-    return mcq("A student claims that on a curve banked for no friction, a heavier car must travel faster than a lighter car to stay on the curve without friction. Which judgement of the claim is correct?",
-      "The claim is wrong: the no-friction speed depends on the radius, the banking angle and g only, so it is the same for every mass",
-      ["The claim is correct: a heavier car needs more centripetal force, so it must go faster",
-       "The claim is wrong: the heavier car must travel slower, because its weight holds it down",
-       "The claim is correct for trucks but wrong for cars"],
-      "For a banked curve with no friction, the condition is tan of the banking angle equals v^2 / (r g). The mass cancels out of the derivation, so the design speed cannot depend on the mass. As a check, for a radius of "+gF(r)+" m banked at 20 degrees, v^2 is "+gF(r)+" × 9.8 = "+iF(p1)+" m^2/s^2, then "+iF(p1)+" × "+fmt(tanR,3)+" = "+iF(p2)+" m^2/s^2, giving a speed of "+F3(v)+" m/s for any vehicle, heavy or light. The claim is wrong.",{});
   },
   function(){
     var v1=6.00, r1=3.00, v2=12.0, r2=6.00;
@@ -471,27 +462,36 @@ E("u2-63-push-up",2,["PH12.6.3"],2,"gen",function(){
     {m:m,ang:ang,mu:mu}); qq3204.figure = p32figIncline(ang,gF(m)+" kg","push"); return qq3204;
 });
 
+// Alignment audit fix, December 2, 2026 (finding 1, ruling D2): this entry formerly dealt connected masses on a horizontal table, which the guide assigns to Physics 2204; PH12.6.3 in this course is inclined planes. The entry now deals the same system method on a frictionless incline, keeping its id, tag, level and numeric format.
 E("u2-63-pulley-horizontal",2,["PH12.6.3"],2,"gen",function(){
-  var mt=sfR(rf(2.0,9.0),3), mh=sfR(rf(1.0,8.0),3);
-  var Wh4=sfR(mh*9.8,4), tot4=sfR(mt+mh,4), a4=sfR(Wh4/tot4,4), ans=sfR(a4,3);
-  var qq3204 = numq("A block of mass "+gF(mt)+" kg on a frictionless horizontal table is connected by a string over a pulley at the edge of the table to a hanging mass of "+gF(mh)+" kg. What is the acceleration of the system? Give your answer in m/s^2.",
+  var mi,mh,ang,rad,sinR,Wh4,Wi4,par4,net4,tot4,a4,ans;
+  do {
+    mi=sfR(rf(2.0,9.0),3); mh=sfR(rf(1.0,8.0),3); ang=pick([20,25,30,35,40]); rad=ang*Math.PI/180;
+    sinR=sfR(Math.sin(rad),3);
+    Wh4=sfR(mh*9.8,4); Wi4=sfR(mi*9.8,4); par4=sfR(Wi4*sinR,4); net4=sfR(Wh4-par4,4); tot4=sfR(mi+mh,4); a4=sfR(net4/tot4,4);
+  } while (net4<6 || a4<0.5 || a4>6.5);
+  ans=sfR(a4,3);
+  var qq3204 = numq("A block of mass "+gF(mi)+" kg sits on a frictionless slope inclined at "+ang+" degrees above the horizontal. A string attached to the block runs up the slope and over a pulley at the top of the slope, and a mass of "+gF(mh)+" kg hangs from the other end of the string. The hanging mass falls, pulling the block up the slope. What is the acceleration of the system? Give your answer in m/s^2.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
-    "The only external force driving the system is the weight of the hanging mass: "+gF(mh)+" × 9.8 = "+iF(Wh4)+" N. Both masses accelerate together, so the total mass being accelerated is "+gF(mt)+" + "+gF(mh)+" = "+iF(tot4)+" kg. Newton's second law for the whole system gives the acceleration: "+iF(Wh4)+" / "+iF(tot4)+" = "+iF(a4)+" m/s^2. The acceleration of the system is "+F3(ans)+" m/s^2, with the table block moving toward the pulley and the hanging mass moving down.",
-    {mt:mt,mh:mh}); qq3204.figure = p32figPulleyH(mt,mh); return qq3204;
+    "Treat the two masses as one system and take the direction of motion as positive. The driving force is the weight of the hanging mass: "+gF(mh)+" × 9.8 = "+iF(Wh4)+" N. The block's weight is "+gF(mi)+" × 9.8 = "+iF(Wi4)+" N, and the component of that weight parallel to the slope, acting down the slope against the motion, is "+iF(Wi4)+" × "+fmt(sinR,3)+" = "+iF(par4)+" N. The slope is frictionless, so no other force acts along the slope. The net force is "+iF(Wh4)+" - "+iF(par4)+" = "+iF(net4)+" N. Both masses accelerate together, so the total mass being accelerated is "+gF(mi)+" + "+gF(mh)+" = "+iF(tot4)+" kg. Newton's second law for the whole system gives the acceleration: "+iF(net4)+" / "+iF(tot4)+" = "+iF(a4)+" m/s^2. The acceleration of the system is "+F3(ans)+" m/s^2, with the block sliding up the slope and the hanging mass moving down.",
+    {mi:mi,mh:mh,ang:ang}); qq3204.figure = p32figPulleyIncline(mi,mh,ang,0); return qq3204;
 });
 
+// Alignment audit fix, December 2, 2026 (finding 1, ruling D2): as with u2-63-pulley-horizontal above, the horizontal table setup was replaced with the frictionless incline setup, keeping the entry's id, tag, level and multiple choice format.
 E("u2-63-pulley-tension-mc",2,["PH12.6.3"],2,"gen",function(){
-  var mt,mh,Wh4,tot4,a4,T4,T,opts;
+  var mi,mh,ang,rad,sinR,Wh4,Wi4,par4,net4,tot4,a4,gma4,T4,T,opts;
   do {
-    mt=sfR(rf(2.0,9.0),3); mh=sfR(rf(1.0,8.0),3);
-    Wh4=sfR(mh*9.8,4); tot4=sfR(mt+mh,4); a4=sfR(Wh4/tot4,4); T4=sfR(mt*a4,4); T=sfR(T4,3);
-    opts=[T,sfR(Wh4,3),sfR(mh*a4,3),sfR(mt*9.8,3)].map(function(x){return F3(x);});
-  } while (new Set(opts).size<4);
-  var qq3204 = mcq("A block of mass "+gF(mt)+" kg on a frictionless horizontal table is connected by a string over a pulley at the edge of the table to a hanging mass of "+gF(mh)+" kg. What is the tension in the string?",
+    mi=sfR(rf(2.0,9.0),3); mh=sfR(rf(1.0,8.0),3); ang=pick([20,25,30,35,40]); rad=ang*Math.PI/180;
+    sinR=sfR(Math.sin(rad),3);
+    Wh4=sfR(mh*9.8,4); Wi4=sfR(mi*9.8,4); par4=sfR(Wi4*sinR,4); net4=sfR(Wh4-par4,4); tot4=sfR(mi+mh,4); a4=sfR(net4/tot4,4);
+    gma4=sfR(9.8-a4,4); T4=sfR(mh*gma4,4); T=sfR(T4,3);
+    opts=[T,sfR(Wh4,3),sfR(mh*a4,3),sfR(Wi4,3)].map(function(x){return F3(x);});
+  } while (net4<6 || a4<0.5 || a4>6.5 || new Set(opts).size<4);
+  var qq3204 = mcq("A block of mass "+gF(mi)+" kg sits on a frictionless slope inclined at "+ang+" degrees above the horizontal. A string attached to the block runs up the slope and over a pulley at the top of the slope, and a mass of "+gF(mh)+" kg hangs from the other end of the string. The hanging mass falls, pulling the block up the slope. What is the tension in the string?",
     F3(T)+" N",
-    [F3(sfR(Wh4,3))+" N", F3(sfR(mh*a4,3))+" N", F3(sfR(mt*9.8,3))+" N"],
-    "First find the acceleration of the system. The hanging weight is "+gF(mh)+" × 9.8 = "+iF(Wh4)+" N, and the total mass is "+gF(mt)+" + "+gF(mh)+" = "+iF(tot4)+" kg, so the acceleration is "+iF(Wh4)+" / "+iF(tot4)+" = "+iF(a4)+" m/s^2. The tension is the only horizontal force on the table block, so for that block alone, T = m a: "+gF(mt)+" × "+iF(a4)+" = "+iF(T4)+" N. The tension in the string is "+F3(T)+" N, less than the hanging weight, because the hanging mass is accelerating downward.",
-    {mt:mt,mh:mh}); qq3204.figure = p32figPulleyH(mt,mh); return qq3204;
+    [F3(sfR(Wh4,3))+" N", F3(sfR(mh*a4,3))+" N", F3(sfR(Wi4,3))+" N"],
+    "First find the acceleration of the system. The hanging weight is "+gF(mh)+" × 9.8 = "+iF(Wh4)+" N. The block's weight is "+gF(mi)+" × 9.8 = "+iF(Wi4)+" N, and its component parallel to the slope, opposing the motion, is "+iF(Wi4)+" × "+fmt(sinR,3)+" = "+iF(par4)+" N, so the net force is "+iF(Wh4)+" - "+iF(par4)+" = "+iF(net4)+" N. The total mass is "+gF(mi)+" + "+gF(mh)+" = "+iF(tot4)+" kg, so the acceleration is "+iF(net4)+" / "+iF(tot4)+" = "+iF(a4)+" m/s^2. Now take the hanging mass alone: its weight pulls it down and the tension pulls it up, so the tension is T = m (g - a): "+gF(mh)+" × (9.8 - "+iF(a4)+") = "+gF(mh)+" × "+iF(gma4)+" = "+iF(T4)+" N. The tension in the string is "+F3(T)+" N, less than the hanging weight, because the hanging mass is accelerating downward.",
+    {mi:mi,mh:mh,ang:ang}); qq3204.figure = p32figPulleyIncline(mi,mh,ang,0); return qq3204;
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. The two masses treated as one system, with the slope component and kinetic friction opposing: the taught connected-masses routine.

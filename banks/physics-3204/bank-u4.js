@@ -882,3 +882,19 @@ E("u4-83-compton-cr",4,["PH12.8.3"],2,"gen",function(){
     "Step 1: the Compton shift is \u0394\u03BB = (h / (m_e c)) (1 - cos \u03B8), and the Compton wavelength h / (m_e c) is 2.43 pm, so at this angle the shift is \u0394\u03BB = "+iF(shiftP)+" pm. Step 2: the scattered wavelength is \u03BB' = "+gF(lam)+" pm + "+iF(shiftP)+" pm = "+iF(lamP)+" pm. Step 3: photon energy is E = hc / \u03BB', with hc = 1.240 \u00D7 10\u2076 eV\u00B7pm, so E = "+F3(ekeV)+" keV. The photon leaves with less energy than it brought; the difference is the kinetic energy handed to the electron, which is the particle behaviour Compton set out to prove.",
     {lam:lam, th:th}); qq3204.figure = p32figCompton(gF(lam)+" pm",th); return qq3204;
 });
+
+/* Enrichment flag (December 2, 2026, Physics 3204 alignment audit
+   fixes, ruling D4 on finding 4): u4-84-shell-capacity assesses the
+   2n squared shell-capacity rule, which the PH12.8.4 Focus for
+   Learning does not carry (it covers Bohr's postulates, emission
+   and absorption spectra, and the de Broglie standing-wave
+   justification), so on Jason's ruling the entry is kept but held
+   as enrichment on the house mechanism of November 13, 2026. The
+   flag is a property on the entry, set here in the bank module the
+   way the enrich flags are set in the math and Chemistry 2202
+   banks; the entry stays out of practice draws and composed
+   papers unless enrichment is deliberately included, and it no
+   longer counts toward 8.4 coverage in general draws. This pass
+   sits in the last unit file so the whole bank is registered
+   before it runs. */
+BANK.forEach(function(e){if(e.id==="u4-84-shell-capacity")e.enrich=true;});

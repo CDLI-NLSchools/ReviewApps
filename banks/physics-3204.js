@@ -803,7 +803,6 @@ function p32figTwoWires(I1,I2,d,midway,x){
 // CRMARKS: u1-54-angled-components=2
 // CRMARKS: u1-54-launch-speed=3
 // CRMARKS: u1-55-perp-direction=3
-// CRMARKS: u1-55-rebound=3
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // BIMODAL: u1-51-components=a
 // BIMODAL: u1-51-direction-from-components=a
@@ -818,7 +817,6 @@ function p32figTwoWires(I1,I2,d,midway,x){
 // BIMODAL: u1-54-angled-components=a
 // BIMODAL: u1-54-launch-speed=a
 // BIMODAL: u1-55-perp-direction=a
-// BIMODAL: u1-55-rebound=a
 
 /* Units and significant figures discipline: givens are fixed at 3 sf and
    printed with gF(); intermediates are chained at 4 sf with iF() so every
@@ -1189,18 +1187,6 @@ E("u1-55-unknown-mass",1,["PH12.5.5"],2,"gen",function(){
     {m1:m1,v1:v1});
 });
 
-E("u1-55-rebound",1,["PH12.5.5"],2,"gen",function(){
-  var m=pick([0.15,0.20,0.25,0.40,0.45,0.50,0.60]);
-  var vi=ri(5,16), vf=ri(4,14), tr=0;
-  while((vf===vi||vi===2*vf||vf===2*vi)&&tr<80){vf=ri(4,14);tr++;}
-  var pi4=sfR(m*vi,4), pf4=sfR(m*vf,4), dp4=sfR(pi4+pf4,4);
-  return mcq("Take the direction away from the wall as positive. A ball of mass "+gF(m)+" kg strikes a wall at "+gF(vi)+" m/s and rebounds at "+gF(vf)+" m/s. What is the magnitude of the change in momentum of the ball?",
-    F3(dp4)+" kg·m/s",
-    [F3(sfR(Math.abs(pi4-pf4),4))+" kg·m/s", F3(pi4)+" kg·m/s", F3(pf4)+" kg·m/s"],
-    "The incoming momentum has magnitude "+gF(m)+" × "+gF(vi)+" = "+iF(pi4)+" kg·m/s and the rebound momentum has magnitude "+gF(m)+" × "+gF(vf)+" = "+iF(pf4)+" kg·m/s. Because the rebound reverses the direction, the momentum changes from negative to positive in this convention, and the change is the sum of the two magnitudes: "+iF(pi4)+" + "+iF(pf4)+" = "+iF(dp4)+" kg·m/s. The magnitude of the change in momentum is "+F3(dp4)+" kg·m/s.",
-    {m:m,vi:vi,vf:vf});
-});
-
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. Momentum conserved separately in each direction, the components combined by Pythagoras, divided by the total mass: the taught routine for a two-dimensional sticking collision.
 // LEVELBASIS: u1-55-stick-2d-cr=the taught component-wise momentum routine for a 2D sticking collision
 E("u1-55-stick-2d-cr",1,["PH12.5.5"],2,"gen",function(){
@@ -1415,7 +1401,8 @@ E("u2-61-scaling-cr",2,["PH12.6.1"],2,"gen",function(){
     {k:k,F1:F1});
 });
 
-// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Each claim is decided by one taught relationship (frequency is the reciprocal of period, acceleration goes with speed squared over radius, force with speed squared, mass cancels on a banked curve); the claims are the unit's standard misconceptions.
+// Level 3 audit Nov 29, 2026: Retagged 3 to 2. Each claim is decided by one taught relationship (frequency is the reciprocal of period, acceleration goes with speed squared over radius, force with speed squared); the claims are the unit's standard misconceptions.
+// Alignment audit fix, December 2, 2026 (finding 3, ruling D5): the banked-curve variant (mass cancels on a banked curve) was removed from this set; that result belongs to PH12.6.2 and is carried there by u2-62-banked-cr.
 // LEVELBASIS: u2-61-claim-judge=claim judgements each decided by one taught circular-motion relationship
 E("u2-61-claim-judge",2,["PH12.6.1"],2,"var",varset([
   function(){
@@ -1429,16 +1416,6 @@ E("u2-61-claim-judge",2,["PH12.6.1"],2,"var",varset([
        "The claim is wrong: the force stays the same, because the radius does not change",
        "The claim is wrong: the force is halved, because the car spends less time on the curve"],
       "Check the claim with numbers. For a "+gF(m)+" kg object on a "+gF(r)+" m radius curve at "+gF(v1)+" m/s, the speed squared is "+iF(s1)+" m^2/s^2, and the force is "+gF(m)+" × "+iF(s1)+" = "+iF(p1)+" N, then "+iF(p1)+" / "+gF(r)+" = "+iF(F1)+" N. At double the speed, "+gF(v2)+" m/s, the speed squared is "+iF(s2)+" m^2/s^2, and the force is "+gF(m)+" × "+iF(s2)+" = "+iF(p2)+" N, then "+iF(p2)+" / "+gF(r)+" = "+iF(F2)+" N. Comparing: "+iF(F2)+" / "+iF(F1)+" = "+iF(ratio)+". The force quadruples, so the claim is wrong.",{});
-  },
-  function(){
-    var r=50.0, tanR=sfR(Math.tan(20*Math.PI/180),3);
-    var p1=sfR(r*9.8,4), p2=sfR(p1*tanR,4), v=sfR(Math.sqrt(p2),3);
-    return mcq("A student claims that on a curve banked for no friction, a heavier car must travel faster than a lighter car to stay on the curve without friction. Which judgement of the claim is correct?",
-      "The claim is wrong: the no-friction speed depends on the radius, the banking angle and g only, so it is the same for every mass",
-      ["The claim is correct: a heavier car needs more centripetal force, so it must go faster",
-       "The claim is wrong: the heavier car must travel slower, because its weight holds it down",
-       "The claim is correct for trucks but wrong for cars"],
-      "For a banked curve with no friction, the condition is tan of the banking angle equals v^2 / (r g). The mass cancels out of the derivation, so the design speed cannot depend on the mass. As a check, for a radius of "+gF(r)+" m banked at 20 degrees, v^2 is "+gF(r)+" × 9.8 = "+iF(p1)+" m^2/s^2, then "+iF(p1)+" × "+fmt(tanR,3)+" = "+iF(p2)+" m^2/s^2, giving a speed of "+F3(v)+" m/s for any vehicle, heavy or light. The claim is wrong.",{});
   },
   function(){
     var v1=6.00, r1=3.00, v2=12.0, r2=6.00;
@@ -1703,27 +1680,36 @@ E("u2-63-push-up",2,["PH12.6.3"],2,"gen",function(){
     {m:m,ang:ang,mu:mu}); qq3204.figure = p32figIncline(ang,gF(m)+" kg","push"); return qq3204;
 });
 
+// Alignment audit fix, December 2, 2026 (finding 1, ruling D2): this entry formerly dealt connected masses on a horizontal table, which the guide assigns to Physics 2204; PH12.6.3 in this course is inclined planes. The entry now deals the same system method on a frictionless incline, keeping its id, tag, level and numeric format.
 E("u2-63-pulley-horizontal",2,["PH12.6.3"],2,"gen",function(){
-  var mt=sfR(rf(2.0,9.0),3), mh=sfR(rf(1.0,8.0),3);
-  var Wh4=sfR(mh*9.8,4), tot4=sfR(mt+mh,4), a4=sfR(Wh4/tot4,4), ans=sfR(a4,3);
-  var qq3204 = numq("A block of mass "+gF(mt)+" kg on a frictionless horizontal table is connected by a string over a pulley at the edge of the table to a hanging mass of "+gF(mh)+" kg. What is the acceleration of the system? Give your answer in m/s^2.",
+  var mi,mh,ang,rad,sinR,Wh4,Wi4,par4,net4,tot4,a4,ans;
+  do {
+    mi=sfR(rf(2.0,9.0),3); mh=sfR(rf(1.0,8.0),3); ang=pick([20,25,30,35,40]); rad=ang*Math.PI/180;
+    sinR=sfR(Math.sin(rad),3);
+    Wh4=sfR(mh*9.8,4); Wi4=sfR(mi*9.8,4); par4=sfR(Wi4*sinR,4); net4=sfR(Wh4-par4,4); tot4=sfR(mi+mh,4); a4=sfR(net4/tot4,4);
+  } while (net4<6 || a4<0.5 || a4>6.5);
+  ans=sfR(a4,3);
+  var qq3204 = numq("A block of mass "+gF(mi)+" kg sits on a frictionless slope inclined at "+ang+" degrees above the horizontal. A string attached to the block runs up the slope and over a pulley at the top of the slope, and a mass of "+gF(mh)+" kg hangs from the other end of the string. The hanging mass falls, pulling the block up the slope. What is the acceleration of the system? Give your answer in m/s^2.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
-    "The only external force driving the system is the weight of the hanging mass: "+gF(mh)+" × 9.8 = "+iF(Wh4)+" N. Both masses accelerate together, so the total mass being accelerated is "+gF(mt)+" + "+gF(mh)+" = "+iF(tot4)+" kg. Newton's second law for the whole system gives the acceleration: "+iF(Wh4)+" / "+iF(tot4)+" = "+iF(a4)+" m/s^2. The acceleration of the system is "+F3(ans)+" m/s^2, with the table block moving toward the pulley and the hanging mass moving down.",
-    {mt:mt,mh:mh}); qq3204.figure = p32figPulleyH(mt,mh); return qq3204;
+    "Treat the two masses as one system and take the direction of motion as positive. The driving force is the weight of the hanging mass: "+gF(mh)+" × 9.8 = "+iF(Wh4)+" N. The block's weight is "+gF(mi)+" × 9.8 = "+iF(Wi4)+" N, and the component of that weight parallel to the slope, acting down the slope against the motion, is "+iF(Wi4)+" × "+fmt(sinR,3)+" = "+iF(par4)+" N. The slope is frictionless, so no other force acts along the slope. The net force is "+iF(Wh4)+" - "+iF(par4)+" = "+iF(net4)+" N. Both masses accelerate together, so the total mass being accelerated is "+gF(mi)+" + "+gF(mh)+" = "+iF(tot4)+" kg. Newton's second law for the whole system gives the acceleration: "+iF(net4)+" / "+iF(tot4)+" = "+iF(a4)+" m/s^2. The acceleration of the system is "+F3(ans)+" m/s^2, with the block sliding up the slope and the hanging mass moving down.",
+    {mi:mi,mh:mh,ang:ang}); qq3204.figure = p32figPulleyIncline(mi,mh,ang,0); return qq3204;
 });
 
+// Alignment audit fix, December 2, 2026 (finding 1, ruling D2): as with u2-63-pulley-horizontal above, the horizontal table setup was replaced with the frictionless incline setup, keeping the entry's id, tag, level and multiple choice format.
 E("u2-63-pulley-tension-mc",2,["PH12.6.3"],2,"gen",function(){
-  var mt,mh,Wh4,tot4,a4,T4,T,opts;
+  var mi,mh,ang,rad,sinR,Wh4,Wi4,par4,net4,tot4,a4,gma4,T4,T,opts;
   do {
-    mt=sfR(rf(2.0,9.0),3); mh=sfR(rf(1.0,8.0),3);
-    Wh4=sfR(mh*9.8,4); tot4=sfR(mt+mh,4); a4=sfR(Wh4/tot4,4); T4=sfR(mt*a4,4); T=sfR(T4,3);
-    opts=[T,sfR(Wh4,3),sfR(mh*a4,3),sfR(mt*9.8,3)].map(function(x){return F3(x);});
-  } while (new Set(opts).size<4);
-  var qq3204 = mcq("A block of mass "+gF(mt)+" kg on a frictionless horizontal table is connected by a string over a pulley at the edge of the table to a hanging mass of "+gF(mh)+" kg. What is the tension in the string?",
+    mi=sfR(rf(2.0,9.0),3); mh=sfR(rf(1.0,8.0),3); ang=pick([20,25,30,35,40]); rad=ang*Math.PI/180;
+    sinR=sfR(Math.sin(rad),3);
+    Wh4=sfR(mh*9.8,4); Wi4=sfR(mi*9.8,4); par4=sfR(Wi4*sinR,4); net4=sfR(Wh4-par4,4); tot4=sfR(mi+mh,4); a4=sfR(net4/tot4,4);
+    gma4=sfR(9.8-a4,4); T4=sfR(mh*gma4,4); T=sfR(T4,3);
+    opts=[T,sfR(Wh4,3),sfR(mh*a4,3),sfR(Wi4,3)].map(function(x){return F3(x);});
+  } while (net4<6 || a4<0.5 || a4>6.5 || new Set(opts).size<4);
+  var qq3204 = mcq("A block of mass "+gF(mi)+" kg sits on a frictionless slope inclined at "+ang+" degrees above the horizontal. A string attached to the block runs up the slope and over a pulley at the top of the slope, and a mass of "+gF(mh)+" kg hangs from the other end of the string. The hanging mass falls, pulling the block up the slope. What is the tension in the string?",
     F3(T)+" N",
-    [F3(sfR(Wh4,3))+" N", F3(sfR(mh*a4,3))+" N", F3(sfR(mt*9.8,3))+" N"],
-    "First find the acceleration of the system. The hanging weight is "+gF(mh)+" × 9.8 = "+iF(Wh4)+" N, and the total mass is "+gF(mt)+" + "+gF(mh)+" = "+iF(tot4)+" kg, so the acceleration is "+iF(Wh4)+" / "+iF(tot4)+" = "+iF(a4)+" m/s^2. The tension is the only horizontal force on the table block, so for that block alone, T = m a: "+gF(mt)+" × "+iF(a4)+" = "+iF(T4)+" N. The tension in the string is "+F3(T)+" N, less than the hanging weight, because the hanging mass is accelerating downward.",
-    {mt:mt,mh:mh}); qq3204.figure = p32figPulleyH(mt,mh); return qq3204;
+    [F3(sfR(Wh4,3))+" N", F3(sfR(mh*a4,3))+" N", F3(sfR(Wi4,3))+" N"],
+    "First find the acceleration of the system. The hanging weight is "+gF(mh)+" × 9.8 = "+iF(Wh4)+" N. The block's weight is "+gF(mi)+" × 9.8 = "+iF(Wi4)+" N, and its component parallel to the slope, opposing the motion, is "+iF(Wi4)+" × "+fmt(sinR,3)+" = "+iF(par4)+" N, so the net force is "+iF(Wh4)+" - "+iF(par4)+" = "+iF(net4)+" N. The total mass is "+gF(mi)+" + "+gF(mh)+" = "+iF(tot4)+" kg, so the acceleration is "+iF(net4)+" / "+iF(tot4)+" = "+iF(a4)+" m/s^2. Now take the hanging mass alone: its weight pulls it down and the tension pulls it up, so the tension is T = m (g - a): "+gF(mh)+" × (9.8 - "+iF(a4)+") = "+gF(mh)+" × "+iF(gma4)+" = "+iF(T4)+" N. The tension in the string is "+F3(T)+" N, less than the hanging weight, because the hanging mass is accelerating downward.",
+    {mi:mi,mh:mh,ang:ang}); qq3204.figure = p32figPulleyIncline(mi,mh,ang,0); return qq3204;
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. The two masses treated as one system, with the slope component and kinetic friction opposing: the taught connected-masses routine.
@@ -4407,16 +4393,32 @@ E("u4-83-compton-cr",4,["PH12.8.3"],2,"gen",function(){
     {lam:lam, th:th}); qq3204.figure = p32figCompton(gF(lam)+" pm",th); return qq3204;
 });
 
+/* Enrichment flag (December 2, 2026, Physics 3204 alignment audit
+   fixes, ruling D4 on finding 4): u4-84-shell-capacity assesses the
+   2n squared shell-capacity rule, which the PH12.8.4 Focus for
+   Learning does not carry (it covers Bohr's postulates, emission
+   and absorption spectra, and the de Broglie standing-wave
+   justification), so on Jason's ruling the entry is kept but held
+   as enrichment on the house mechanism of November 13, 2026. The
+   flag is a property on the entry, set here in the bank module the
+   way the enrich flags are set in the math and Chemistry 2202
+   banks; the entry stays out of practice draws and composed
+   papers unless enrichment is deliberately included, and it no
+   longer counts toward 8.4 coverage in general draws. This pass
+   sits in the last unit file so the whole bank is registered
+   before it runs. */
+BANK.forEach(function(e){if(e.id==="u4-84-shell-capacity")e.enrich=true;});
+
 /* ============ Constructed-response marks (generated) ============ */
 /* Built by assemble-bank.py from the CRMARKS manifests at the top of
    each unit file. Exam Section B draws only from these entries. */
-window.__BANK_CRMARKS={"u1-51-avg-vel-vs-speed":3,"u1-51-claims":4,"u1-51-components":2,"u1-51-direction-from-components":2,"u1-51-resultant-cr":3,"u1-52-invariants":2,"u1-52-largest-speed":2,"u1-52-two-frames":3,"u1-52-who-is-right":4,"u1-53-aircraft-ground":3,"u1-53-aircraft-heading-cr":4,"u1-53-drift-cr":3,"u1-53-heading-cr":3,"u1-53-river-resultant":3,"u1-54-angled-components":2,"u1-54-cliff-height-cr":3,"u1-54-hit-or-miss-cr":4,"u1-54-launch-speed":3,"u1-55-perp-direction":3,"u1-55-rebound":3,"u1-55-stick-2d-cr":5,"u1-55-third-piece-cr":4,"u2-61-centripetal-accel-mc":3,"u2-61-claim-judge":4,"u2-61-direction":2,"u2-61-period-frequency":2,"u2-61-scaling-concept":2,"u2-61-scaling-cr":2,"u2-61-speed-accel-cr":3,"u2-62-banked-cr":4,"u2-62-claim-judge":4,"u2-62-dip-cr":4,"u2-62-effective-weight":2,"u2-62-loop-bottom":3,"u2-62-minspeed-cr":3,"u2-62-tension-horizontal":3,"u2-63-components-mc":2,"u2-63-incline-friction-cr":4,"u2-63-judge":4,"u2-63-pulley-cr":5,"u2-63-pulley-tension-mc":3,"u2-63-slip-angle":3,"u2-64-beam-cr":4,"u2-64-bridge-mc":3,"u2-64-ladder-cr":4,"u2-64-metre-stick":3,"u2-64-wires-cr":2,"u3-71-field-altitude":3,"u3-71-field-equation":2,"u3-71-field-radii":3,"u3-71-weight-moon":3,"u3-710-armature":3,"u3-710-commutator":3,"u3-710-device-job":3,"u3-710-lift-motor":3,"u3-72-compare-fields":4,"u3-72-force-altitude-ratio":3,"u3-72-force-ratio-distance":3,"u3-72-orbit-period":3,"u3-72-planet-mass-moon":4,"u3-72-scaling-mass":2,"u3-72-separation-from-force":3,"u3-73-field-triangle":3,"u3-73-field-two-charges-point":3,"u3-73-net-field-midway":3,"u3-74-attract-repel":2,"u3-74-charge-from-force":3,"u3-74-force-ratio-distance":3,"u3-74-net-force-collinear":4,"u3-74-net-force-triangle":3,"u3-74-scaling":2,"u3-74-separation-from-force":3,"u3-75-circuit-table":4,"u3-75-combination-circuit":4,"u3-75-energy-cost":3,"u3-75-kirchhoff-junction":2,"u3-75-kirchhoff-loop":3,"u3-75-parallel-branches":3,"u3-75-series-voltage":3,"u3-76-compass-wire":3,"u3-76-domains":2,"u3-76-field-direction":3,"u3-76-field-lines-magnet":2,"u3-76-field-wire-lines":2,"u3-77-compass-solenoid":2,"u3-77-current-from-field":3,"u3-77-field-scaling":3,"u3-77-hand-rule":2,"u3-78-circular-speed":4,"u3-78-field-from-orbit":3,"u3-78-force-angle":3,"u3-78-force-direction":3,"u3-78-parallel-wires":3,"u3-78-particle-id":4,"u3-79-coil-polarity":3,"u3-79-eddy-braking":3,"u3-79-lenz-direction":3,"u3-79-transformer":3,"u3-79-transmission":4,"u4-81-energy-from-wavelength":3,"u4-81-joules-to-ev":2,"u4-81-order-photons":2,"u4-82-intensity-frequency":3,"u4-82-max-ke":3,"u4-82-photoelectric-cr":4,"u4-82-threshold-cr":3,"u4-83-compton-cr":3,"u4-83-what-it-showed":2,"u4-84-bohr-accounts":3,"u4-84-debroglie-orbits":3,"u4-84-model-descriptions":2,"u4-84-shell-capacity":2,"u4-85-absorption-cr":2,"u4-85-transition-cr":5,"u4-86-energy-account":4,"u4-86-fluor-phos":3,"u4-86-glow-applications":3,"u4-86-identify-phenomenon":2,"u4-87-duality-judgement":4,"u4-87-match-model":2,"u4-87-single-photon-doubleslit":4,"u4-87-wave-model-fails":3,"u4-88-accelerating-cr":3,"u4-88-compare-particles":4,"u4-88-proton-wavelength":3};
+window.__BANK_CRMARKS={"u1-51-avg-vel-vs-speed":3,"u1-51-claims":4,"u1-51-components":2,"u1-51-direction-from-components":2,"u1-51-resultant-cr":3,"u1-52-invariants":2,"u1-52-largest-speed":2,"u1-52-two-frames":3,"u1-52-who-is-right":4,"u1-53-aircraft-ground":3,"u1-53-aircraft-heading-cr":4,"u1-53-drift-cr":3,"u1-53-heading-cr":3,"u1-53-river-resultant":3,"u1-54-angled-components":2,"u1-54-cliff-height-cr":3,"u1-54-hit-or-miss-cr":4,"u1-54-launch-speed":3,"u1-55-perp-direction":3,"u1-55-stick-2d-cr":5,"u1-55-third-piece-cr":4,"u2-61-centripetal-accel-mc":3,"u2-61-claim-judge":4,"u2-61-direction":2,"u2-61-period-frequency":2,"u2-61-scaling-concept":2,"u2-61-scaling-cr":2,"u2-61-speed-accel-cr":3,"u2-62-banked-cr":4,"u2-62-claim-judge":4,"u2-62-dip-cr":4,"u2-62-effective-weight":2,"u2-62-loop-bottom":3,"u2-62-minspeed-cr":3,"u2-62-tension-horizontal":3,"u2-63-components-mc":2,"u2-63-incline-friction-cr":4,"u2-63-judge":4,"u2-63-pulley-cr":5,"u2-63-pulley-tension-mc":3,"u2-63-slip-angle":3,"u2-64-beam-cr":4,"u2-64-bridge-mc":3,"u2-64-ladder-cr":4,"u2-64-metre-stick":3,"u2-64-wires-cr":2,"u3-71-field-altitude":3,"u3-71-field-equation":2,"u3-71-field-radii":3,"u3-71-weight-moon":3,"u3-710-armature":3,"u3-710-commutator":3,"u3-710-device-job":3,"u3-710-lift-motor":3,"u3-72-compare-fields":4,"u3-72-force-altitude-ratio":3,"u3-72-force-ratio-distance":3,"u3-72-orbit-period":3,"u3-72-planet-mass-moon":4,"u3-72-scaling-mass":2,"u3-72-separation-from-force":3,"u3-73-field-triangle":3,"u3-73-field-two-charges-point":3,"u3-73-net-field-midway":3,"u3-74-attract-repel":2,"u3-74-charge-from-force":3,"u3-74-force-ratio-distance":3,"u3-74-net-force-collinear":4,"u3-74-net-force-triangle":3,"u3-74-scaling":2,"u3-74-separation-from-force":3,"u3-75-circuit-table":4,"u3-75-combination-circuit":4,"u3-75-energy-cost":3,"u3-75-kirchhoff-junction":2,"u3-75-kirchhoff-loop":3,"u3-75-parallel-branches":3,"u3-75-series-voltage":3,"u3-76-compass-wire":3,"u3-76-domains":2,"u3-76-field-direction":3,"u3-76-field-lines-magnet":2,"u3-76-field-wire-lines":2,"u3-77-compass-solenoid":2,"u3-77-current-from-field":3,"u3-77-field-scaling":3,"u3-77-hand-rule":2,"u3-78-circular-speed":4,"u3-78-field-from-orbit":3,"u3-78-force-angle":3,"u3-78-force-direction":3,"u3-78-parallel-wires":3,"u3-78-particle-id":4,"u3-79-coil-polarity":3,"u3-79-eddy-braking":3,"u3-79-lenz-direction":3,"u3-79-transformer":3,"u3-79-transmission":4,"u4-81-energy-from-wavelength":3,"u4-81-joules-to-ev":2,"u4-81-order-photons":2,"u4-82-intensity-frequency":3,"u4-82-max-ke":3,"u4-82-photoelectric-cr":4,"u4-82-threshold-cr":3,"u4-83-compton-cr":3,"u4-83-what-it-showed":2,"u4-84-bohr-accounts":3,"u4-84-debroglie-orbits":3,"u4-84-model-descriptions":2,"u4-84-shell-capacity":2,"u4-85-absorption-cr":2,"u4-85-transition-cr":5,"u4-86-energy-account":4,"u4-86-fluor-phos":3,"u4-86-glow-applications":3,"u4-86-identify-phenomenon":2,"u4-87-duality-judgement":4,"u4-87-match-model":2,"u4-87-single-photon-doubleslit":4,"u4-87-wave-model-fails":3,"u4-88-accelerating-cr":3,"u4-88-compare-particles":4,"u4-88-proton-wavelength":3};
 /* ============ Bimodal entries (generated) ============ */
 /* Built by assemble-bank.py from the BIMODAL manifests in the unit
    files (Spec-Bimodal-Questions-2026-11-19.md): entries whose
    multiple-choice questions may be stripped to constructed
    response, class a (online-checkable) or b (print/self-check). */
-window.__BANK_BIMODAL={"u1-51-avg-vel-vs-speed":"a","u1-51-claims":"b","u1-51-components":"a","u1-51-direction-from-components":"a","u1-52-invariants":"a","u1-52-largest-speed":"a","u1-52-two-frames":"a","u1-52-who-is-right":"b","u1-53-aircraft-ground":"a","u1-53-river-resultant":"a","u1-54-angled-components":"a","u1-54-launch-speed":"a","u1-55-perp-direction":"a","u1-55-rebound":"a","u2-61-centripetal-accel-mc":"a","u2-61-claim-judge":"b","u2-61-direction":"a","u2-61-period-frequency":"a","u2-61-scaling-concept":"a","u2-62-claim-judge":"b","u2-62-effective-weight":"b","u2-62-loop-bottom":"a","u2-62-tension-horizontal":"a","u2-63-components-mc":"a","u2-63-judge":"b","u2-63-pulley-tension-mc":"a","u2-63-slip-angle":"a","u2-64-bridge-mc":"a","u2-64-metre-stick":"a","u3-71-field-altitude":"a","u3-71-field-equation":"b","u3-71-weight-moon":"a","u3-710-armature":"b","u3-710-commutator":"b","u3-710-device-job":"b","u3-72-compare-fields":"a","u3-72-force-altitude-ratio":"a","u3-72-force-ratio-distance":"a","u3-72-scaling-mass":"a","u3-73-field-triangle":"a","u3-73-net-field-midway":"a","u3-74-attract-repel":"b","u3-74-force-ratio-distance":"a","u3-74-net-force-triangle":"a","u3-74-scaling":"a","u3-75-kirchhoff-junction":"a","u3-75-kirchhoff-loop":"a","u3-76-compass-wire":"b","u3-76-domains":"b","u3-76-field-direction":"b","u3-76-field-lines-magnet":"b","u3-76-field-wire-lines":"b","u3-77-compass-solenoid":"a","u3-77-field-scaling":"a","u3-77-hand-rule":"a","u3-78-force-direction":"a","u3-78-parallel-wires":"a","u3-78-particle-id":"a","u3-79-coil-polarity":"b","u3-79-eddy-braking":"b","u3-79-lenz-direction":"b","u3-79-transmission":"b","u4-81-energy-from-wavelength":"a","u4-81-joules-to-ev":"a","u4-81-order-photons":"a","u4-82-intensity-frequency":"b","u4-82-max-ke":"a","u4-83-what-it-showed":"b","u4-84-bohr-accounts":"b","u4-84-debroglie-orbits":"b","u4-84-model-descriptions":"a","u4-84-shell-capacity":"a","u4-86-energy-account":"a","u4-86-fluor-phos":"b","u4-86-glow-applications":"b","u4-86-identify-phenomenon":"a","u4-87-duality-judgement":"b","u4-87-match-model":"a","u4-87-single-photon-doubleslit":"b","u4-87-wave-model-fails":"b","u4-88-compare-particles":"b","u4-88-proton-wavelength":"a"};
+window.__BANK_BIMODAL={"u1-51-avg-vel-vs-speed":"a","u1-51-claims":"b","u1-51-components":"a","u1-51-direction-from-components":"a","u1-52-invariants":"a","u1-52-largest-speed":"a","u1-52-two-frames":"a","u1-52-who-is-right":"b","u1-53-aircraft-ground":"a","u1-53-river-resultant":"a","u1-54-angled-components":"a","u1-54-launch-speed":"a","u1-55-perp-direction":"a","u2-61-centripetal-accel-mc":"a","u2-61-claim-judge":"b","u2-61-direction":"a","u2-61-period-frequency":"a","u2-61-scaling-concept":"a","u2-62-claim-judge":"b","u2-62-effective-weight":"b","u2-62-loop-bottom":"a","u2-62-tension-horizontal":"a","u2-63-components-mc":"a","u2-63-judge":"b","u2-63-pulley-tension-mc":"a","u2-63-slip-angle":"a","u2-64-bridge-mc":"a","u2-64-metre-stick":"a","u3-71-field-altitude":"a","u3-71-field-equation":"b","u3-71-weight-moon":"a","u3-710-armature":"b","u3-710-commutator":"b","u3-710-device-job":"b","u3-72-compare-fields":"a","u3-72-force-altitude-ratio":"a","u3-72-force-ratio-distance":"a","u3-72-scaling-mass":"a","u3-73-field-triangle":"a","u3-73-net-field-midway":"a","u3-74-attract-repel":"b","u3-74-force-ratio-distance":"a","u3-74-net-force-triangle":"a","u3-74-scaling":"a","u3-75-kirchhoff-junction":"a","u3-75-kirchhoff-loop":"a","u3-76-compass-wire":"b","u3-76-domains":"b","u3-76-field-direction":"b","u3-76-field-lines-magnet":"b","u3-76-field-wire-lines":"b","u3-77-compass-solenoid":"a","u3-77-field-scaling":"a","u3-77-hand-rule":"a","u3-78-force-direction":"a","u3-78-parallel-wires":"a","u3-78-particle-id":"a","u3-79-coil-polarity":"b","u3-79-eddy-braking":"b","u3-79-lenz-direction":"b","u3-79-transmission":"b","u4-81-energy-from-wavelength":"a","u4-81-joules-to-ev":"a","u4-81-order-photons":"a","u4-82-intensity-frequency":"b","u4-82-max-ke":"a","u4-83-what-it-showed":"b","u4-84-bohr-accounts":"b","u4-84-debroglie-orbits":"b","u4-84-model-descriptions":"a","u4-84-shell-capacity":"a","u4-86-energy-account":"a","u4-86-fluor-phos":"b","u4-86-glow-applications":"b","u4-86-identify-phenomenon":"a","u4-87-duality-judgement":"b","u4-87-match-model":"a","u4-87-single-photon-doubleslit":"b","u4-87-wave-model-fails":"b","u4-88-compare-particles":"b","u4-88-proton-wavelength":"a"};
 /* ============ Level basis labels (generated) ============ */
 /* Built by assemble-bank.py from the LEVELBASIS comments at each
    audited entry (November 25, 2026): the criterion that decided
