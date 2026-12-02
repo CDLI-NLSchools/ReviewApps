@@ -4106,7 +4106,8 @@ function renderExample(i,exq){
 function setExLabel(i,open){var b=document.querySelector('[data-ex="'+i+'"]');if(b)b.textContent=open?L9("Hide similar example","Masquer l'exemple similaire"):L9("See a similar example","Voir un exemple similaire");}
 function setSolLabel(i,open){var b=document.querySelector('[data-sol="'+i+'"]');if(b)b.textContent=open?L9("Hide worked solution","Masquer la solution détaillée"):L9("Show worked solution","Voir la solution détaillée");}
 function closeScaffolding(i){var hb=$("hint"+i);if(hb){hb.hidden=true;hb.innerHTML="";hb.dataset.stage="0";}var xb=$("ex"+i);if(xb&&!xb.hidden){xb.hidden=true;setExLabel(i,false);}}
-function toggleSolution(i){var sol=$("sol"+i);if(!sol)return;var open=sol.classList.toggle("show");setSolLabel(i,open);if(open){closeScaffolding(i);noteHelp(i,"sol");}}
+function toggleSolution(i){var sol=$("sol"+i);if(!sol)return;if(!TEACHER){var sb=document.querySelector('[data-sol="'+i+'"]');if(sb&&sb.disabled)return;}var open=sol.classList.toggle("show");setSolLabel(i,open);if(open){closeScaffolding(i);noteHelp(i,"sol");}}
+function unlockSol(i){var b=document.querySelector('[data-sol="'+i+'"]');if(b)b.disabled=false;}
 function toggleExample(i){
   var q=current[i];if(!q||!q._entry)return;
   var box=$("ex"+i);if(!box)return;
@@ -5605,12 +5606,13 @@ function advRestoreOnlineState(P){
     var fb=$("fb"+i);if(fb){if(o.fbShown)fb.classList.add("show");if(o.done)fb.dataset.done="1";if(o.fb)fb.innerHTML=o.fb;}
     var fbt=$("fbt"+i);if(fbt&&o.fbt)fbt.innerHTML=o.fbt;
     if(o.sol){var sl=$("sol"+i);if(sl){sl.classList.add("show");setSolLabel(i,true);}}
+    if(o.done||o.sol)unlockSol(i);
     var hb=$("hint"+i);if(hb&&o.hintStage&&hintsAllowed()){hb.dataset.stage=String(o.hintStage);if(o.hintShown){hb.innerHTML=o.hintHtml;hb.hidden=false;}}
     if(o.selfRate||o.srShown)applyRateVisual(i,o.selfRate||"");
     if(o.exOpen&&o.exq&&!exSuppressed()){var xb=$("ex"+i);var exq=advQDes(o.exq);if(xb&&exq){xb.dataset.exn=String(o.exn||0);renderExample(i,exq);setExLabel(i,true);}}
     if(o.repOpen){var rp=$("rep"+i);if(rp)rp.classList.add("show");var rt=$("reptype"+i);if(rt&&o.repType)rt.value=o.repType;var rn=$("repnote"+i);if(rn)rn.value=o.repNote||"";}
   });
-  if(endGraded){for(var j=0;j<current.length;j++){var s2=$("sol"+j);if(s2){s2.classList.add("show");setSolLabel(j,true);}}var gb=$("gradeBtn");if(gb){gb.disabled=true;gb.textContent=L9("Answers checked","Réponses vérifiées");}revealExamples();}
+  if(endGraded){for(var j=0;j<current.length;j++){var s2=$("sol"+j);if(s2){s2.classList.add("show");setSolLabel(j,true);}unlockSol(j);}var gb=$("gradeBtn");if(gb){gb.disabled=true;gb.textContent=L9("Answers checked","Réponses vérifiées");}revealExamples();}
   updateScore();maybeSummary();
 }
 function advSetRestore(){
@@ -6046,11 +6048,12 @@ function tRestoreOnline(){
     else if(o.given!==null){var inp=$("ans"+i);if(inp)inp.value=o.given;}
     if(o.done){var fb=$("fb"+i);if(fb){fb.classList.add("show");fb.dataset.done="1";fb.innerHTML=o.fb;}setResults[i]={ok:o.ok,inds:q._entry.indicators.slice()};checkedCount++;if(o.ok)correctCount++;}
     if(o.sol){var sl=$("sol"+i);if(sl)sl.classList.add("show");}
+    if(o.done||o.sol)unlockSol(i);
     if(o.help)helpUsed[i]=o.help;
     if(o.selfRate||o.srShown)applyRateVisual(i,o.selfRate||"");
     if(o.exOpen&&o.exq){var exb=$("ex"+i);if(exb){exb.dataset.exn=String(o.exn);renderExample(i,o.exq);setExLabel(i,true);}}
   });
-  if(T.endGraded){endGraded=true;for(var j=0;j<current.length;j++){var s2=$("sol"+j);if(s2)s2.classList.add("show");}var gb=$("gradeBtn");if(gb){gb.disabled=true;gb.textContent=L9("Answers checked","Réponses vérifiées");}revealExamples();}
+  if(T.endGraded){endGraded=true;for(var j=0;j<current.length;j++){var s2=$("sol"+j);if(s2)s2.classList.add("show");unlockSol(j);}var gb=$("gradeBtn");if(gb){gb.disabled=true;gb.textContent=L9("Answers checked","Réponses vérifiées");}revealExamples();}
   updateScore();maybeSummary();
 }
 function tAfterOnlineEdit(){renderOnline(false);tRestoreOnline();}
@@ -6509,7 +6512,7 @@ function renderOnline(scroll){
       html+='<p>'+L9("Your answer: ","Ta réponse : ")+'<input type="text" class="ans" id="ans'+i+'" autocomplete="off"></p>';
       if(q.type==="num"&&!FR9)html+='<p class="hint">Very small or large answers can be typed like 7.94e-9.</p>';
     }
-    html+='<p><button type="button" data-check="'+i+'">'+L9("Check","Vérifier")+'</button> '+(hintsAllowed()?'<button type="button" class="alt" data-hint="'+i+'">'+L9("Hint","Indice")+'</button> ':'')+(exAllowedQ(q)?'<button type="button" class="alt" data-ex="'+i+'">'+L9("See a similar example","Voir un exemple similaire")+'</button> ':'')+'<button type="button" class="alt" data-sol="'+i+'">'+L9("Show worked solution","Voir la solution détaillée")+'</button></p><div class="fb" id="fb'+i+'"></div><div class="fbtext" id="fbt'+i+'"></div>'+(hintsAllowed()?'<div class="hintbox" id="hint'+i+'" hidden></div>':'')+'<div class="exbox" id="ex'+i+'" hidden></div><div class="sol" id="sol'+i+'"><b>'+L9("Worked solution:","Solution détaillée :")+'</b> '+stepHTML(q.solution)+'</div>'
+    html+='<p><button type="button" data-check="'+i+'">'+L9("Check","Vérifier")+'</button> '+(hintsAllowed()?'<button type="button" class="alt" data-hint="'+i+'">'+L9("Hint","Indice")+'</button> ':'')+(exAllowedQ(q)?'<button type="button" class="alt" data-ex="'+i+'">'+L9("See a similar example","Voir un exemple similaire")+'</button> ':'')+'<button type="button" class="alt" data-sol="'+i+'"'+(TEACHER?'':' disabled')+'>'+L9("Show worked solution","Voir la solution détaillée")+'</button></p><div class="fb" id="fb'+i+'"></div><div class="fbtext" id="fbt'+i+'"></div>'+(hintsAllowed()?'<div class="hintbox" id="hint'+i+'" hidden></div>':'')+'<div class="exbox" id="ex'+i+'" hidden></div><div class="sol" id="sol'+i+'"><b>'+L9("Worked solution:","Solution détaillée :")+'</b> '+stepHTML(q.solution)+'</div>'
       +(q.type==="text"?'<div class="selfrate" id="sr'+i+'" hidden><p class="srlead">'+L9("Compare your answer with the model answer and the marking points. How did you do?","Compare ta réponse avec la réponse modèle et les points de notation. Comment t'en es-tu sorti ?")+'</p><p class="srbtns"><button type="button" class="alt" data-rate="got" data-rateq="'+i+'">'+L9("I got it","Je l'ai réussie")+'</button> <button type="button" class="alt" data-rate="part" data-rateq="'+i+'">'+L9("I got part of it","Je l'ai réussie en partie")+'</button> <button type="button" class="alt" data-rate="missed" data-rateq="'+i+'">'+L9("I missed it","Je l'ai manquée")+'</button></p></div>':'')
       +'<p class="reprow"><button type="button" class="alt repbtn" data-rep="'+i+'">'+L9("Report a problem","Signaler un problème")+'</button></p>'
       +'<div class="rep" id="rep'+i+'"><label>'+L9("What is the problem?","Quel est le problème ?")+'<select id="reptype'+i+'"><option>'+L9("The question looks wrong or unclear","La question semble fausse ou peu claire")+'</option><option>'+L9("The worked solution doesn't work out","La solution détaillée ne fonctionne pas")+'</option><option>'+L9("My answer was marked wrong but should be right","Ma réponse a été marquée fausse, mais elle devrait être bonne")+'</option><option>'+L9("Something else is out of place","Quelque chose d'autre ne va pas")+'</option></select></label>'
@@ -6595,7 +6598,7 @@ function checkQ(i){
   else{var t=($("ans"+i).value||"").trim().toLowerCase().replace(/\s+/g," ");ok=q.answers.some(function(a){return t===a.replace(/\s+/g," ");});}
   if(q.type==="text"&&!ok){textSelfAssess(i,t);return;}
   var fb=$("fb"+i);fb.classList.add("show");
-  if(!fb.dataset.done){checkedCount++;if(ok)correctCount++;fb.dataset.done="1";setResults[i]={ok:ok,inds:(q._entry?q._entry.indicators.slice():[])};updateScore();maybeSummary();}
+  if(!fb.dataset.done){checkedCount++;if(ok)correctCount++;fb.dataset.done="1";setResults[i]={ok:ok,inds:(q._entry?q._entry.indicators.slice():[])};updateScore();maybeSummary();unlockSol(i);}
   fb.innerHTML=ok?('<span class="ok">'+L9("Correct.","Exact.")+'</span> '+L9("Nice work.","Beau travail.")):(checkMode==="end"?('<span class="notyet">'+L9("Not quite.","Pas tout à fait.")+'</span> '+L9("The worked solution is open below.","La solution détaillée est ouverte ci-dessous.")):('<span class="notyet">'+L9("Not quite.","Pas tout à fait.")+'</span> '+L9("Try again, or open the worked solution.","Essaie encore, ou ouvre la solution détaillée.")));
   var fbt=$("fbt"+i);if(fbt)fbt.innerHTML=(q.type==="mc"&&q.fb&&given!==null&&q.fb[given])?("<b>"+L9("About your answer:","À propos de ta réponse :")+"</b> "+stepHTML(q.fb[given])):"";
   if(ok)$("sol"+i).classList.remove("show");
@@ -6623,6 +6626,7 @@ var PROSE_TEXT_MIN=36;
 function isProseText(q){return !!q&&q.type==="text"&&((q.selfCheck===true)||(!!q.answers&&q.answers.length>0&&Math.min.apply(null,q.answers.map(function(a){return String(a).length;}))>PROSE_TEXT_MIN));}
 function proseReveal(i){
   var sol=$("sol"+i);if(sol&&!sol.classList.contains("show")){sol.classList.add("show");setSolLabel(i,true);}
+  unlockSol(i);
   closeScaffolding(i);
   var sr=$("sr"+i);if(sr)sr.hidden=false;
 }
@@ -6654,6 +6658,7 @@ function rateProse(i,rate){
     correctCount+=ok?1:-1;
   }
   setResults[i]={ok:ok,inds:(q._entry?q._entry.indicators.slice():[])};
+  unlockSol(i);
   applyRateVisual(i,rate);
   fb.classList.add("show");
   fb.innerHTML=(rate==="got"?('<span class="ok">'+L9("You marked this: I got it.","Tu as noté : je l'ai réussie.")+'</span> '+L9("Nice work.","Beau travail.")):rate==="part"?('<span class="notyet">'+L9("You marked this: I got part of it.","Tu as noté : je l'ai réussie en partie.")+'</span> '+L9("Look at the marking points to see what was missing.","Regarde les points de notation pour voir ce qui manquait.")):('<span class="notyet">'+L9("You marked this: I missed it.","Tu as noté : je l'ai manquée.")+'</span> '+L9("Read the model answer and the marking points, then practise this idea again soon.","Lis la réponse modèle et les points de notation, puis pratique cette idée de nouveau bientôt.")));
@@ -6695,7 +6700,7 @@ function gradeAll(){
       fb.innerHTML='<span class="notyet">'+L9("No answer given.","Aucune réponse donnée.")+'</span> '+L9("The worked solution is open below.","La solution détaillée est ouverte ci-dessous.");
     }else checkQ(i);
   }
-  for(var j=0;j<current.length;j++)$("sol"+j).classList.add("show");
+  for(var j=0;j<current.length;j++){$("sol"+j).classList.add("show");unlockSol(j);}
   revealExamples();
   maybeSummary();
   updateScore();
