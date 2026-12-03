@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Challenge Cycle</title>
+<link rel="icon" href="favicon.jpg">
+<link rel="stylesheet" href="rally.css">
+<style>
+  /* Challenge Cycle page styles (December 3, 2026). Base look comes
+     from rally.css, shared with Review Rally and the Tidal Sort;
+     only the pack editors, the compare surfaces and the print
+     rules live here. */
+  .badge{display:inline-block;font-size:.8rem;vertical-align:middle;background:#a86a00;color:#fff;border-radius:6px;padding:2px 8px;margin-left:8px;}
+  .stim{background:#eef2f7;border-radius:12px;padding:14px 16px;line-height:1.55;}
+  .kv{color:#52617a;}
+  .bigcode{font-size:3.2rem;font-weight:800;letter-spacing:.18em;text-align:center;margin:6px 0;}
+  textarea{font:inherit;padding:10px 12px;border:1px solid #aeb9c9;border-radius:10px;background:#fff;width:100%;min-height:96px;}
+  textarea.small{min-height:52px;}
+  input[type="text"],input[type="number"]{font:inherit;padding:9px 11px;border:1px solid #aeb9c9;border-radius:10px;background:#fff;width:100%;}
+  select{font:inherit;padding:8px 10px;border:1px solid #aeb9c9;border-radius:10px;background:#fff;max-width:100%;}
+  .rubric{background:#f4f7fb;border:1px solid #d5dce6;border-radius:10px;padding:10px 14px;margin:10px 0;}
+  .rubric h3{margin:2px 0 6px;font-size:1rem;}
+  .rubric ul{margin:0;padding-left:20px;}
+  .rubric li{margin:3px 0;line-height:1.45;}
+  .misprompt{border:2px solid #b3261e;background:#fff7f5;border-radius:12px;padding:12px 14px;margin:10px 0;}
+  .misprompt p{margin:0 0 8px;line-height:1.5;}
+  .fixprompt{border:2px solid #a86a00;background:#fff7e6;border-radius:12px;padding:12px 14px;margin:10px 0;}
+  .fixprompt p{margin:0 0 8px;line-height:1.5;}
+  .flagnote{font-size:.95rem;background:#fff7e6;border:1px solid #c9a86a;border-radius:8px;padding:8px 10px;margin:6px 0;line-height:1.5;}
+  .vtag{display:inline-block;font-size:.78rem;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle;}
+  .vtag.ok{background:#eafaf0;color:#1e7d46;border:1px solid #1e7d46;}
+  .vtag.bad{background:#fdecea;color:#b3261e;border:1px solid #b3261e;}
+  .vtag.judge{background:#fff7e6;color:#8a5a00;border:1px solid #a86a00;}
+  table.matrix{border-collapse:collapse;width:100%;margin:12px 0;}
+  table.matrix th,table.matrix td{border:1px solid #c4cedd;padding:8px;vertical-align:top;text-align:left;}
+  table.matrix th{background:#eef2f7;}
+  table.matrix td select{width:100%;margin-bottom:6px;}
+  table.art{border-collapse:collapse;width:100%;margin:12px 0;}
+  table.art th,table.art td{border:1px solid #c4cedd;padding:8px;vertical-align:top;text-align:left;}
+  table.art th{background:#eef2f7;}
+  .choices{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px;}
+  .choices label{border:2px solid #c4cedd;border-radius:10px;padding:8px 14px;cursor:pointer;background:#fff;line-height:1.35;}
+  .choices label:has(input:checked){border-color:#31435f;background:#dbe7ff;}
+  .choices input{margin-right:6px;}
+  .stephead{margin:18px 0 4px;}
+  .tally{display:flex;align-items:center;gap:10px;margin:6px 0;}
+  .tally .tname{width:170px;font-weight:600;}
+  .tally .tbar{flex:1;height:20px;background:#eef2f7;border:1px solid #c4cedd;border-radius:999px;overflow:hidden;}
+  .tally .tfill{height:100%;background:#7fb08c;}
+  .distcell{font-size:.92rem;line-height:1.5;}
+  .galleryitem{border:1px solid #d5dce6;border-radius:10px;padding:10px 12px;margin:0 0 10px;background:#fff;}
+  .galleryitem p{margin:4px 0;line-height:1.5;}
+  .offeritem{border:1px solid #d5dce6;border-radius:10px;padding:10px 12px;margin:0 0 10px;background:#fff;}
+  .offeritem p{margin:4px 0;line-height:1.5;}
+  .presentcard{border:2px solid #31435f;background:#fbfcfe;}
+  .presentcard .pkind{font-size:1rem;font-weight:700;color:#52617a;text-transform:uppercase;letter-spacing:.08em;margin:0;}
+  .presentcard .pq{font-size:1.35rem;font-weight:600;line-height:1.45;margin:10px 0;}
+  .presentcard .ptext{font-size:1.55rem;line-height:1.55;margin:10px 0;white-space:pre-wrap;}
+  .presentcard .pdir{font-size:1.15rem;font-weight:600;color:#31435f;margin:10px 0 0;}
+  .changed{font-size:.95rem;line-height:1.5;margin:2px 0;}
+  .headline{font-size:1.5rem;font-weight:800;line-height:1.35;}
+  @media print{
+    main > *:not(#summarySection){display:none !important;}
+    #summarySection{display:block !important;}
+    .noprint{display:none !important;}
+    body{background:#fff;}
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Challenge Cycle <span class="badge">PILOT</span></h1>
+  <p class="sub">Rich tasks in five steps: make a first attempt as a group, compare it with the whole class, re-work it, write about it, and present the best of it. Pick a task below. Work on your own, or run it as a class in teams.</p>
+
+  <!-- ============ HOME ============ -->
+  <section id="homeView">
+    <div id="packCards"></div>
+    <div class="card">
+      <h2>Join a class room (teams)</h2>
+      <p>Enter the room code your teacher has on the board. Your team gets a generated name; no accounts, no real names. Joining as a team is for the entry step: one device per team works for the whole group.</p>
+      <div class="rowflex">
+        <input type="text" id="joinCodeInput" placeholder="Room code" maxlength="6" style="text-transform:uppercase;font-size:1.3rem;letter-spacing:.15em;width:220px;">
+        <button type="button" class="big" id="joinBtn">Join</button>
+      </div>
+      <p id="joinMsg"></p>
+    </div>
+    <div class="card">
+      <h2>Write your own after the release</h2>
+      <p>If your group worked on one shared device, for example with one student recording for the group in a breakout room, you can still do the writing step on your own device. After your teacher releases the writing step, enter the room code here, pick your team, and your team's final work loads for you. This path is only for the writing step: it does not join the room, and it changes nothing in the room. It only reads your team's work.</p>
+      <div class="rowflex">
+        <input type="text" id="woCodeInput" placeholder="Room code" maxlength="6" style="text-transform:uppercase;font-size:1.3rem;letter-spacing:.15em;width:220px;">
+        <button type="button" class="big" id="woBtn">Load my team's work</button>
+      </div>
+      <p id="woMsg"></p>
+    </div>
+    <div class="card">
+      <h2>Host a class room (teachers)</h2>
+      <p>Pick the task, open a room, project your screen, and let teams join with the code. Your screen runs the five steps and shows the class comparison.</p>
+      <div class="rowflex">
+        <label class="f" for="hostPackSel">Task</label>
+        <select id="hostPackSel"></select>
+      </div>
+      <div id="preflight" class="note hidden">Checking the connection to the class service...</div>
+      <div class="rowflex" style="margin-top:10px;"><button type="button" class="big" id="hostBtn">Open a room</button></div>
+      <p id="hostMsg"></p>
+    </div>
+    <p class="sub">Anonymous usage counts help us see which courses and features are used. No student information is collected.</p>
+  </section>
+
+  <!-- ============ SOLO ============ -->
+  <section id="soloView" class="hidden">
+    <div id="soloMain"></div>
+  </section>
+
+  <!-- ============ HOST ============ -->
+  <section id="hostView" class="hidden">
+    <div id="hostMain"></div>
+  </section>
+
+  <!-- ============ TEAM ============ -->
+  <section id="teamView" class="hidden">
+    <div id="teamMain"></div>
+  </section>
+
+  <!-- ============ WRITE YOUR OWN (after the release) ============ -->
+  <section id="writeView" class="hidden">
+    <div id="writeMain"></div>
+  </section>
+
+  <!-- ============ SUMMARY (shared, printable) ============ -->
+  <section id="summarySection" class="hidden">
+    <div class="card">
+      <h2 id="summaryTitle">My work: summary</h2>
+      <div id="summaryMain"></div>
+      <div id="shareMain" class="noprint"></div>
+      <div class="rowflex noprint" style="margin-top:14px;">
+        <button type="button" class="big" id="printBtn">Print this summary</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    The Challenge Cycle is a pilot built from the CDLI Rich Tasks collection. Solo work stays on your device: nothing is stored or sent. Class rooms are temporary, teams play under generated names, no student accounts are created and no real names are entered, and the teacher deletes the room at the end.
+  </footer>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="rally-core.js"></script>
+<script>
+"use strict";
+/* =====================================================================
+   Challenge Cycle (pilot, December 3, 2026). The general engine
+   from the sibling-apps design note: a group entry task, a compare
+   stage, a re-work stage, a write phase and a present phase, with
+   a solo route through the same arc. The machinery (relay, host
+   phases, teacher-gated offers, samples, write-your-own) follows
+   the Tidal Sort pilot's proven patterns, under its own namespace,
+   rooms/cycle/<code>: the database rules only open rooms/ and
+   probes/, and Rally room codes are six characters under their own
+   keys, so the four-letter key "cycle" cannot collide with a Rally
+   room or a sort room. Solo mode runs entirely on the device.
+   ===================================================================== */
+
+function show(id) {
+  ["homeView", "soloView", "hostView", "teamView", "writeView"].forEach(function (v) {
+    $(v).classList.toggle("hidden", v !== id);
+  });
+  window.scrollTo(0, 0);
+}
+function rubricBlock(title, items) {
+  return '<div class="rubric"><h3>' + esc(title) + "</h3><ul>" +
+    items.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></div>";
+}
+
+/* =====================================================================
+   PACK 1: Which Tires for the School Bus? (Science 1206, SC10.7.13)
+   Entry type: Generate, in matrix form. Rows are the three designs,
+   columns the four criteria; each cell is a judgement (Strong,
+   Mixed, Weak) plus a one-line reason, and the artefact ends with
+   a recommendation and the condition that would change it.
+   The reference below is the pack's settled position for the solo
+   check and the host reveal. Two cells are flagged judgement
+   calls: either judgement can be defended, so they never score,
+   and the reveal gives both sides.
+   ===================================================================== */
+var TIRES = {
+  id: "tires", type: "matrix",
+  title: "Which Tires for the School Bus?",
+  course: "Science 1206, indicator SC10.7.13: Evaluating the Design of a Technology",
+  blurb: "Judge three winter tire designs against four criteria, cell by cell, then recommend one to the district and say what would change your mind.",
+  stimulus: "A school district in Newfoundland and Labrador must choose winter tires for its bus fleet. Three designs are available: a standard winter tire with deep tread blocks; a studded winter tire, with metal studs set into the tread; and an all-weather tire, rated for winter use but also used through the rest of the year. Friction between the tire and the road is what lets a bus start moving, stop, and turn. Ice, packed snow, slush and bare pavement each grip a tire differently, and a single morning bus route in this province can include all four.",
+  designs: [
+    { id: "std", name: "Standard winter", desc: "deep tread blocks" },
+    { id: "stud", name: "Studded winter", desc: "metal studs set into the tread" },
+    { id: "allw", name: "All-weather", desc: "rated for winter, used all year" }
+  ],
+  criteria: [
+    { id: "safety", name: "Safety" },
+    { id: "cost", name: "Cost" },
+    { id: "avail", name: "Availability" },
+    { id: "impact", name: "Impact on everyday life and the environment" }
+  ],
+  judges: ["Strong", "Mixed", "Weak"],
+  ref: {
+    "std:safety": { j: "Strong", reason: "Soft rubber and deep tread grip snow and cold pavement well in all the route's conditions." },
+    "stud:safety": { j: "Mixed", reason: "Studs bite glare ice better than anything else here, but on bare pavement the tire grips less and takes longer to stop." },
+    "allw:safety": { j: "Weak", reason: "The rubber hardens in deep cold, so it grips least on ice and in deep snow, exactly when a bus needs grip most." },
+    "std:cost": { j: "Mixed", reason: "Mid-priced, but the fleet also pays for a second set of wheels, storage, and changeovers twice a year; a set lasts several winters." },
+    "stud:cost": { j: "Mixed", reason: "Costs more to buy and wears faster; the reason has to count how long a set lasts, not just the sticker price." },
+    "allw:cost": { j: "Strong", reason: "One set all year: no changeovers, no storage, and no second set to buy." },
+    "std:avail": { j: "Strong", reason: "Stocked everywhere in the province in bus sizes." },
+    "stud:avail": { j: "Mixed", reason: "Carried by most dealers, but sizes and stock run short in the fall rush, and rules limit when studded tires may be used." },
+    "allw:avail": { j: "Strong", reason: "The easiest of the three to get at any time of year." },
+    "std:impact": { j: "Mixed", reason: "No road damage, but a second set for every bus means more tires made, stored and eventually thrown away." },
+    "stud:impact": { j: "Weak", reason: "Worn studs chew pavement, raise road dust and noise, and the damage is paid for by everyone who uses the road." },
+    "allw:impact": { j: "Mixed", reason: "Fewer tires and no changeover trips, but a fleet running them accepts the weakest winter grip, which is its own kind of impact." }
+  },
+  flagged: { "stud:safety": true, "allw:impact": true },
+  flaggedWhy: {
+    "stud:safety": "Judgement call. For Mixed: studs are unmatched on glare ice but give up grip on bare pavement. For Strong: on the iciest routes nothing else keeps a bus moving and stopping. Either judgement can be defended; the reasoning is what counts.",
+    "allw:impact": "Judgement call. For Mixed: fewer tires and no changeover trips, set against the weakest winter grip. For Weak: a fleet that accepts the weakest grip has made safety itself the impact. Either judgement can be defended; the reasoning is what counts."
+  },
+  refRec: "std",
+  refRecWhy: "It is the only design that is never the weakest where it matters across a whole season of mixed routes.",
+  refChange: "If a route were mostly glare ice (coastal freezing rain), studded tires for that route.",
+  writeTitle: "Write your recommendation to the district",
+  writePrompt: "Write a short letter to the district. State your recommendation. Name the two criteria that mattered most and give the friction reasoning behind them. End with the condition under which you would change your recommendation.",
+  offerLabel: "Recommendation letter",
+  rubricTitle: "A good recommendation",
+  rubric: [
+    "It judges every design against every criterion, and every judgement has a friction reason attached.",
+    "It notices that the best design on glare ice is not automatically the best across a whole season, and prices that in.",
+    "It ends with the condition that would change the recommendation."
+  ],
+  samples: [
+    { tag: "Light a path", kind: "letter",
+      text: "We recommend the standard winter tire for the fleet. Safety and cost did the most work in our decision. On safety, friction decides: the studded tire grips glare ice best, but a morning route is mostly snow and cold pavement, where the standard winter tire grips nearly as well and never gives up grip on bare pavement the way studs do. On cost, the all-weather set is cheaper to run, but its grip in deep cold is the weakest of the three, and a bus cannot trade grip for savings. We would change our recommendation for any route that is mostly glare ice, where studded tires earn their cost." },
+    { tag: "Reinforce", kind: "cell", cell: "stud:impact",
+      text: "Weak. Worn studs chew the pavement surface, which raises dust and noise and leaves damage every road user pays to repair." }
+  ]
+};
+
+/* =====================================================================
+   PACK 2: Headline Check: Is That Survey Believable?
+   (Mathematics 2201, outcomes 8.20 to 8.22)
+   Entry type: a fixed sequence. A gut verdict (Choose, never
+   scored), identifications, a computed interval, three claim
+   verdicts, and a rewritten headline. The claim verdicts are
+   settled and score in solo; the interval checks exactly and a
+   miss earns a recompute prompt, not a flag; the two text
+   identifications are self-checked against the reference.
+   ===================================================================== */
+var HEADLINE = {
+  id: "headline", type: "story",
+  title: "Headline Check: Is That Survey Believable?",
+  course: "Mathematics 2201, outcomes 8.20 to 8.22: interpreting confidence intervals and margin of error in media examples, and supporting a position from media statistics",
+  blurb: "Read one news story about a survey. Give your gut verdict first, then work the numbers and judge what the data actually supports.",
+  headline: "Most residents want ferry fares cut, poll finds",
+  story: "A new survey suggests most Newfoundland and Labrador residents want the province to cut ferry fares. The survey, conducted online last month, asked 800 adults who had taken a ferry in the past two years whether they supported a fare cut; 54 percent said yes. The pollster reports a margin of error of 5 percentage points, 19 times out of 20. Support was strongest among younger residents: 70 percent of respondents aged 18 to 24 backed a cut. The results show the province's ferry users are demanding change, the survey's sponsor said.",
+  verdicts: [
+    { id: "supported", name: "Supported" },
+    { id: "beyond", name: "Goes beyond the data" }
+  ],
+  claims: [
+    { id: "c1", text: "Most residents want ferry fares cut.", ref: "beyond",
+      reason: "The interval runs from 49 to 59 percent, so it includes values below half." },
+    { id: "c2", text: "The province's ferry users are demanding change.", ref: "beyond",
+      reason: "The survey asked about supporting a fare cut; it did not ask whether people are demanding change, and 54 percent with this interval is not a demand." },
+    { id: "c3", text: "Younger residents back the cut by 70 percent.", ref: "beyond",
+      reason: "Only a small share of the 800 respondents were 18 to 24, so that subgroup's margin of error is far larger than 5 points and the 70 percent is much less certain than it sounds." }
+  ],
+  refLow: 49, refHigh: 59,
+  refWorking: "54 percent, plus or minus the margin of error of 5 points",
+  refClaimPop: "Newfoundland and Labrador residents: the headline says most residents, meaning the province as a whole.",
+  refActual: "800 adults who had taken a ferry in the past two years, surveyed online.",
+  refN: 800, refResult: 54,
+  modelRewrite: "About half of residents back a ferry fare cut, survey suggests",
+  writeTitle: "Defend your rewrite in a paragraph",
+  writePrompt: "Defend your rewritten headline in one paragraph: what the interval allows, which claims went beyond it and why, and why your rewrite says only what the data supports.",
+  offerLabel: "Defence paragraph",
+  rubricTitle: "A good defence",
+  rubric: [
+    "It works from the interval actually computed, not from the reported percentage alone.",
+    "It separates the population claimed from the people actually surveyed.",
+    "The rewritten headline is weaker than the original exactly where the data is weaker, and no weaker anywhere else."
+  ],
+  samples: [
+    { tag: "Light a path", kind: "rewrite",
+      rewrite: "About half of residents back a ferry fare cut, survey suggests",
+      text: "The survey found 54 percent in favour, but the margin of error is 5 points, so the interval runs from 49 to 59 percent. Because 49 is below half, the data cannot support 'most residents', so the rewrite says 'about half'. The survey also only asked people who had taken a ferry in the past two years, so claims about all residents go beyond who was actually surveyed. The rewrite keeps what the data earned, a real lean toward a cut, and drops what it did not." }
+  ]
+};
+var PACKS = { tires: TIRES, headline: HEADLINE };
+function designOf(pack, id) { return pack.designs.filter(function (d) { return d.id === id; })[0]; }
+function critOf(pack, id) { return pack.criteria.filter(function (c) { return c.id === id; })[0]; }
+function claimOf(pack, id) { return pack.claims.filter(function (c) { return c.id === id; })[0]; }
+function verdictName(pack, id) {
+  var v = pack.verdicts.filter(function (x) { return x.id === id; })[0];
+  return v ? v.name : id;
+}
+function cellKey(designId, critId) { return designId + ":" + critId; }
+
+/* =====================================================================
+   Entry editors. One editor per pack type, used by solo mode, by
+   team devices (entry and re-work) and prefilled from a stored
+   artefact. opts: {prefix, locked, lockGut, verdicts, showRefIds}.
+   All reads are scoped to the editor's container, so several
+   editors can exist on the page at once.
+   ===================================================================== */
+function vtag(v) {
+  if (v === "ok") return '<span class="vtag ok">Match</span>';
+  if (v === "bad") return '<span class="vtag bad">Different</span>';
+  if (v === "judge") return '<span class="vtag judge">Judgement call</span>';
+  return "";
+}
+function matrixEditorHtml(pack, art, opts) {
+  art = art || { cells: {}, rec: "", change: "" };
+  var dis = opts.locked ? " disabled" : "";
+  var head = "<tr><th></th>" + pack.criteria.map(function (c) { return "<th>" + esc(c.name) + "</th>"; }).join("") + "</tr>";
+  var rows = pack.designs.map(function (d) {
+    var tds = pack.criteria.map(function (c) {
+      var key = cellKey(d.id, c.id), cell = (art.cells || {})[key] || {};
+      var v = opts.verdicts && opts.verdicts.cells ? opts.verdicts.cells[key] : null;
+      var sel = '<select data-cell="' + key + '"' + dis + '><option value="">Judge...</option>' +
+        pack.judges.map(function (j) { return '<option value="' + j + '"' + (cell.j === j ? " selected" : "") + ">" + j + "</option>"; }).join("") + "</select>";
+      return "<td>" + sel + vtag(v) +
+        '<input type="text" data-cellreason="' + key + '" placeholder="Reason, one line" value="' + esc(cell.r || "") + '"' + dis + "></td>";
+    }).join("");
+    return "<tr><th>" + esc(d.name) + '<br><span class="kv">' + esc(d.desc) + "</span></th>" + tds + "</tr>";
+  }).join("");
+  var recOpts = '<option value="">Choose a design...</option>' + pack.designs.map(function (d) {
+    return '<option value="' + d.id + '"' + (art.rec === d.id ? " selected" : "") + ">" + esc(d.name) + "</option>";
+  }).join("");
+  var recV = opts.verdicts ? opts.verdicts.rec : null;
+  return '<p class="stim">' + esc(pack.stimulus) + "</p>" +
+    '<h3 class="stephead">Judge every design against every criterion</h3>' +
+    '<p class="kv">Give each cell a judgement and a one-line reason. The reason should be about friction: how this design grips, wears, costs or affects people on real NL routes.</p>' +
+    '<table class="matrix">' + head + rows + "</table>" +
+    '<h3 class="stephead">Your recommendation</h3>' +
+    '<label class="f">We recommend</label><select class="recSel"' + dis + ">" + recOpts + "</select>" + vtag(recV) +
+    '<label class="f">We would change our recommendation if...</label>' +
+    '<textarea class="small changeText" placeholder="One or two lines: the condition that would change your recommendation"' + dis + ">" + esc(art.change || "") + "</textarea>";
+}
+function radioChoices(pack, field, current, dis, prefix) {
+  return '<div class="choices">' + pack.verdicts.map(function (v) {
+    return '<label><input type="radio" name="' + prefix + "-" + field + '" data-f="' + field + '" value="' + v.id + '"' +
+      (current === v.id ? " checked" : "") + dis + ">" + esc(v.name) + "</label>";
+  }).join("") + "</div>";
+}
+function storyEditorHtml(pack, art, opts) {
+  art = art || { gut: "", idClaim: "", idActual: "", idN: "", idResult: "", low: "", high: "", claims: {}, rewrite: "" };
+  var dis = opts.locked ? " disabled" : "";
+  var gutDis = (opts.locked || opts.lockGut) ? " disabled" : "";
+  var intDis = opts.fixInterval ? "" : dis;
+  var V = opts.verdicts || null;
+  var out = '<p class="headline">' + esc(pack.headline) + '</p><p class="stim">' + esc(pack.story) + "</p>";
+  out += '<h3 class="stephead">Step 1: your gut verdict, before any computing</h3>' +
+    '<label class="f">Does the headline stay inside what the data supports?</label>' +
+    radioChoices(pack, "gut", art.gut, gutDis, opts.prefix) +
+    '<p class="kv">This verdict is never scored. It is kept so the class can see whether the computing changed minds.</p>';
+  out += '<h3 class="stephead">Step 2: identify what the story says</h3>' +
+    '<label class="f">The population the story claims to describe</label>' +
+    '<input type="text" data-f="idClaim" value="' + esc(art.idClaim || "") + '"' + dis + ">" +
+    (opts.showRefIds ? '<p class="flagnote">Reference: ' + esc(pack.refClaimPop) + " Compare with yours; this one is self-checked, not scored.</p>" : "") +
+    '<label class="f">Who was actually surveyed</label>' +
+    '<input type="text" data-f="idActual" value="' + esc(art.idActual || "") + '"' + dis + ">" +
+    (opts.showRefIds ? '<p class="flagnote">Reference: ' + esc(pack.refActual) + " Compare with yours; this one is self-checked, not scored.</p>" : "") +
+    '<label class="f">Sample size (a number)</label>' +
+    '<input type="number" data-f="idN" value="' + esc(art.idN === undefined ? "" : art.idN) + '"' + dis + ">" + vtag(V ? V.idN : null) +
+    '<label class="f">Reported result, in percent (a number)</label>' +
+    '<input type="number" data-f="idResult" value="' + esc(art.idResult === undefined ? "" : art.idResult) + '"' + dis + ">" + vtag(V ? V.idResult : null);
+  out += '<h3 class="stephead">Step 3: compute the interval the result supports</h3>' +
+    '<p class="kv">The reported result, plus or minus the margin of error, gives the interval of values the data supports.</p>' +
+    '<div class="rowflex"><span>From <input type="number" data-f="low" style="width:110px;" value="' + esc(art.low === undefined ? "" : art.low) + '"' + intDis + '> percent</span>' +
+    '<span>to <input type="number" data-f="high" style="width:110px;" value="' + esc(art.high === undefined ? "" : art.high) + '"' + intDis + '> percent</span>' + vtag(V ? V.interval : null) + "</div>";
+  out += '<h3 class="stephead">Step 4: judge three claims from the story</h3>' + pack.claims.map(function (c) {
+    var v = V && V.claims ? V.claims[c.id] : null;
+    return '<label class="f">&ldquo;' + esc(c.text) + '&rdquo;</label>' + radioChoices(pack, "claim-" + c.id, (art.claims || {})[c.id], dis, opts.prefix) + vtag(v);
+  }).join("");
+  out += '<h3 class="stephead">Step 5: rewrite the headline</h3>' +
+    '<label class="f">Your headline, saying only what the data supports</label>' +
+    '<input type="text" data-f="rewrite" value="' + esc(art.rewrite || "") + '"' + dis + ">";
+  return out;
+}
+function editorHtml(pack, art, opts) {
+  return pack.type === "matrix" ? matrixEditorHtml(pack, art, opts) : storyEditorHtml(pack, art, opts);
+}
+function readEditor(container, pack) {
+  function val(sel) { var n = container.querySelector(sel); return n ? n.value : ""; }
+  if (pack.type === "matrix") {
+    var cells = {};
+    container.querySelectorAll("[data-cell]").forEach(function (sel) {
+      var key = sel.getAttribute("data-cell");
+      var r = container.querySelector('[data-cellreason="' + key + '"]');
+      cells[key] = { j: sel.value, r: r ? r.value : "" };
+    });
+    return { cells: cells, rec: val(".recSel"), change: val(".changeText") };
+  }
+  function radio(field) {
+    var picked = "";
+    container.querySelectorAll('[data-f="' + field + '"]').forEach(function (n) { if (n.checked) picked = n.value; });
+    return picked;
+  }
+  var claims = {};
+  pack.claims.forEach(function (c) { claims[c.id] = radio("claim-" + c.id); });
+  return {
+    gut: radio("gut"),
+    idClaim: val('[data-f="idClaim"]'), idActual: val('[data-f="idActual"]'),
+    idN: val('[data-f="idN"]'), idResult: val('[data-f="idResult"]'),
+    low: val('[data-f="low"]'), high: val('[data-f="high"]'),
+    claims: claims, rewrite: val('[data-f="rewrite"]')
+  };
+}
+function num(v) { var n = parseFloat(v); return isNaN(n) ? null : n; }
+function editorComplete(pack, art) {
+  var missing = [];
+  if (pack.type === "matrix") {
+    pack.designs.forEach(function (d) {
+      pack.criteria.forEach(function (c) {
+        var cell = (art.cells || {})[cellKey(d.id, c.id)] || {};
+        if (!cell.j) missing.push(d.name + " on " + c.name + " has no judgement");
+        else if (!String(cell.r || "").trim()) missing.push(d.name + " on " + c.name + " has no reason");
+      });
+    });
+    if (!art.rec) missing.push("no recommendation chosen");
+    if (!String(art.change || "").trim()) missing.push("no change condition written");
+  } else {
+    if (!art.gut) missing.push("no gut verdict");
+    if (!String(art.idClaim || "").trim()) missing.push("the claimed population is blank");
+    if (!String(art.idActual || "").trim()) missing.push("who was surveyed is blank");
+    if (num(art.idN) === null) missing.push("no sample size");
+    if (num(art.idResult) === null) missing.push("no reported result");
+    if (num(art.low) === null || num(art.high) === null) missing.push("the interval is not computed");
+    pack.claims.forEach(function (c) { if (!(art.claims || {})[c.id]) missing.push("no verdict on: " + c.text); });
+    if (!String(art.rewrite || "").trim()) missing.push("no rewritten headline");
+  }
+  return missing;
+}
+
+/* ---------- read-only artefact and reference displays ---------- */
+function artefactHtml(pack, art) {
+  if (!art) return '<p class="kv">Nothing submitted yet.</p>';
+  if (pack.type === "matrix") {
+    var head = "<tr><th></th>" + pack.criteria.map(function (c) { return "<th>" + esc(c.name) + "</th>"; }).join("") + "</tr>";
+    var rows = pack.designs.map(function (d) {
+      var tds = pack.criteria.map(function (c) {
+        var cell = (art.cells || {})[cellKey(d.id, c.id)] || {};
+        return "<td><strong>" + esc(cell.j || "Not judged") + "</strong><br>" + esc(cell.r || "") + "</td>";
+      }).join("");
+      return "<tr><th>" + esc(d.name) + "</th>" + tds + "</tr>";
+    }).join("");
+    var rec = art.rec ? designOf(pack, art.rec) : null;
+    return '<table class="art">' + head + rows + "</table>" +
+      "<p><strong>Recommendation:</strong> " + (rec ? esc(rec.name) : "none") + "</p>" +
+      "<p><strong>We would change our recommendation if:</strong> " + esc(art.change || "") + "</p>";
+  }
+  var claims = pack.claims.map(function (c) {
+    return "<tr><td>&ldquo;" + esc(c.text) + "&rdquo;</td><td>" + esc(verdictName(pack, (art.claims || {})[c.id] || "")) + "</td></tr>";
+  }).join("");
+  return "<p><strong>Gut verdict:</strong> " + esc(verdictName(pack, art.gut || "")) + "</p>" +
+    "<p><strong>Population claimed:</strong> " + esc(art.idClaim || "") + "<br><strong>Actually surveyed:</strong> " + esc(art.idActual || "") +
+    "<br><strong>Sample size:</strong> " + esc(art.idN === undefined ? "" : art.idN) + "<br><strong>Reported result:</strong> " + esc(art.idResult === undefined ? "" : art.idResult) + " percent</p>" +
+    "<p><strong>Computed interval:</strong> " + esc(art.low === undefined ? "" : art.low) + " to " + esc(art.high === undefined ? "" : art.high) + " percent</p>" +
+    '<table class="art"><tr><th>Claim</th><th>Verdict</th></tr>' + claims + "</table>" +
+    "<p><strong>Rewritten headline:</strong> &ldquo;" + esc(art.rewrite || "") + "&rdquo;</p>";
+}
+function referenceHtml(pack) {
+  if (pack.type === "matrix") {
+    var head = "<tr><th></th>" + pack.criteria.map(function (c) { return "<th>" + esc(c.name) + "</th>"; }).join("") + "</tr>";
+    var rows = pack.designs.map(function (d) {
+      var tds = pack.criteria.map(function (c) {
+        var key = cellKey(d.id, c.id), r = pack.ref[key];
+        return "<td><strong>" + esc(r.j) + "</strong>" + (pack.flagged[key] ? ' <span class="vtag judge">Judgement call</span>' : "") + "<br>" + esc(pack.flagged[key] ? pack.flaggedWhy[key] : r.reason) + "</td>";
+      }).join("");
+      return "<tr><th>" + esc(d.name) + "</th>" + tds + "</tr>";
+    }).join("");
+    return '<table class="art">' + head + rows + "</table>" +
+      "<p><strong>Reference recommendation:</strong> " + esc(designOf(pack, pack.refRec).name) + ". " + esc(pack.refRecWhy) + "</p>" +
+      "<p><strong>Reference change condition:</strong> " + esc(pack.refChange) + "</p>";
+  }
+  var claims = pack.claims.map(function (c) {
+    return "<tr><td>&ldquo;" + esc(c.text) + "&rdquo;</td><td>" + esc(verdictName(pack, c.ref)) + "</td><td>" + esc(c.reason) + "</td></tr>";
+  }).join("");
+  return "<p><strong>Interval the data supports:</strong> " + pack.refLow + " to " + pack.refHigh + " percent (" + esc(pack.refWorking) + ").</p>" +
+    "<p><strong>Population claimed:</strong> " + esc(pack.refClaimPop) + "<br><strong>Actually surveyed:</strong> " + esc(pack.refActual) + "</p>" +
+    '<table class="art"><tr><th>Claim</th><th>Reference verdict</th><th>Why</th></tr>' + claims + "</table>" +
+    "<p><strong>Model rewrite:</strong> &ldquo;" + esc(pack.modelRewrite) + "&rdquo;</p>";
+}
+
+/* =====================================================================
+   The write step. One piece of writing per pack, with the pack's
+   rubric above it and again on the summary. Shared by solo mode,
+   class teams after the release, and the write-your-own path.
+   opts: {flagNotes: [html], showRef: bool, onFinish: fn}
+   ===================================================================== */
+function createWrite(el, pack, art, opts) {
+  opts = opts || {};
+  el.innerHTML = '<div class="card"><h2>' + esc(pack.writeTitle) + "</h2>" +
+    "<p>" + esc(pack.writePrompt) + "</p>" +
+    rubricBlock(pack.rubricTitle, pack.rubric) +
+    (opts.flagNotes && opts.flagNotes.length ? opts.flagNotes.join("") : "") +
+    '<label class="f">Your writing</label>' +
+    '<textarea class="writeText" style="min-height:150px;" placeholder="Write here..."></textarea>' +
+    '<p class="writeMsg"></p>' +
+    '<div class="rowflex"><button type="button" class="big good writeDone">See my summary</button></div></div>';
+  var btn = el.querySelector(".writeDone");
+  btn.addEventListener("click", function () {
+    var text = el.querySelector(".writeText").value.trim();
+    if (!text) { el.querySelector(".writeMsg").textContent = "Write something before the summary. Use the rubric above as your guide."; return; }
+    el.innerHTML = "";
+    renderSummary(pack, art, { text: text }, { showRef: !!opts.showRef });
+    if (opts.onFinish) opts.onFinish({ text: text });
+  });
+}
+function renderSummary(pack, art, work, opts) {
+  opts = opts || {};
+  $("shareMain").innerHTML = "";
+  $("summaryTitle").textContent = pack.title + ": summary";
+  $("summaryMain").innerHTML =
+    "<h3>Your entry</h3>" + artefactHtml(pack, art) +
+    (opts.showRef ? "<h3>The reference</h3>" + referenceHtml(pack) : "") +
+    "<h3>Judging this work</h3>" + rubricBlock(pack.rubricTitle, pack.rubric) +
+    "<h3>" + esc(pack.writeTitle) + "</h3><p>" + esc(work.text) + "</p>";
+  $("summarySection").classList.remove("hidden");
+  $("summarySection").scrollIntoView();
+}
+
+/* =====================================================================
+   Solo mode. Everything runs on the device. The check is two-tier:
+   settled items score against the reference; flagged judgement
+   calls never score. A settled miss earns a defend-or-move prompt
+   (Move it adopts the reference value; Keep it flags the item, and
+   the write step shows the reference position to answer), except
+   the headline interval, where a miss earns a recompute prompt.
+   ===================================================================== */
+var Solo = {
+  pack: null, art: null, verdicts: null, flags: {}, finished: false,
+  settled: 0, right: 0, fixingInterval: false,
+  start: function (packId) {
+    this.pack = PACKS[packId];
+    this.art = null; this.verdicts = null; this.flags = {};
+    this.finished = false; this.fixingInterval = false;
+    $("summarySection").classList.add("hidden");
+    show("soloView");
+    this.render();
+  },
+  render: function () {
+    var pack = this.pack, self = this;
+    var checked = !!this.verdicts;
+    $("soloMain").innerHTML =
+      '<div class="card" id="soloEntryCard"><h2>' + esc(pack.title) + '</h2><p class="kv">' + esc(pack.course) + "</p>" +
+      '<div id="soloEntry">' + editorHtml(pack, this.art, {
+        prefix: "s", locked: checked, fixInterval: this.fixingInterval,
+        verdicts: this.verdicts, showRefIds: checked && pack.type === "story"
+      }) + "</div>" +
+      '<p id="soloScore" class="bigstat' + (checked ? "" : " hidden") + '">' + (checked ? esc(this.scoreText()) : "") + "</p>" +
+      '<div id="soloPrompts"></div>' +
+      '<div class="rowflex">' +
+      '<button type="button" class="big" id="soloCheckBtn"' + (checked ? ' style="display:none;"' : "") + ">Check my work</button>" +
+      '<button type="button" class="alt" id="soloAdjustBtn"' + (checked ? "" : ' style="display:none;"') + ">Adjust my work</button>" +
+      '<button type="button" class="good" id="soloWriteBtn"' + (checked ? "" : ' style="display:none;"') + ">Continue to the writing step</button>" +
+      '<button type="button" class="alt" id="soloBackBtn">Back</button></div></div>' +
+      '<div id="soloWrite"></div>';
+    $("soloBackBtn").addEventListener("click", function () { show("homeView"); });
+    $("soloCheckBtn").addEventListener("click", function () { self.check(); });
+    $("soloAdjustBtn").addEventListener("click", function () { self.adjust(); });
+    $("soloWriteBtn").addEventListener("click", function () { self.toWrite(); });
+    if (checked) this.renderPrompts();
+  },
+  scoreText: function () {
+    if (this.pack.type === "matrix") {
+      return "You matched the reference on " + this.right + " of the " + this.settled +
+        " settled judgements. Two cells are judgement calls: either judgement can be defended there, so they do not score. What counts is the reasoning in your writing.";
+    }
+    return "You matched the reference on " + this.right + " of the " + this.settled +
+      " settled checks. Your gut verdict is not scored, and the two written identifications are self-checked against the reference shown with them.";
+  },
+  check: function () {
+    var pack = this.pack;
+    var art = readEditor($("soloEntry"), pack);
+    var missing = editorComplete(pack, art);
+    if (missing.length) {
+      $("soloPrompts").innerHTML = '<div class="fixprompt"><p>Not ready to check yet: ' + esc(missing[0]) + ".</p></div>";
+      return;
+    }
+    this.art = art;
+    this.flags = {};
+    this.fixingInterval = false;
+    var V = { cells: {}, claims: {} }, settled = 0, right = 0, self = this;
+    if (pack.type === "matrix") {
+      pack.designs.forEach(function (d) {
+        pack.criteria.forEach(function (c) {
+          var key = cellKey(d.id, c.id);
+          if (pack.flagged[key]) { V.cells[key] = "judge"; return; }
+          settled++;
+          V.cells[key] = art.cells[key].j === pack.ref[key].j ? "ok" : "bad";
+          if (V.cells[key] === "ok") right++;
+        });
+      });
+      settled++;
+      V.rec = art.rec === pack.refRec ? "ok" : "bad";
+      if (V.rec === "ok") right++;
+    } else {
+      V.idN = num(art.idN) === pack.refN ? "ok" : "bad";
+      V.idResult = num(art.idResult) === pack.refResult ? "ok" : "bad";
+      V.interval = (num(art.low) === pack.refLow && num(art.high) === pack.refHigh) ? "ok" : "bad";
+      ["idN", "idResult", "interval"].forEach(function (k) { settled++; if (V[k] === "ok") right++; });
+      pack.claims.forEach(function (c) {
+        settled++;
+        V.claims[c.id] = art.claims[c.id] === c.ref ? "ok" : "bad";
+        if (V.claims[c.id] === "ok") right++;
+      });
+    }
+    this.verdicts = V; this.settled = settled; this.right = right;
+    this.render();
+  },
+  renderPrompts: function () {
+    var pack = this.pack, art = this.art, V = this.verdicts, self = this;
+    var wrap = $("soloPrompts");
+    if (!wrap) return;
+    var html = "";
+    if (pack.type === "matrix") {
+      pack.designs.forEach(function (d) {
+        pack.criteria.forEach(function (c) {
+          var key = cellKey(d.id, c.id);
+          if (V.cells[key] !== "bad" || self.flags[key]) return;
+          html += '<div class="misprompt" data-prompt="' + key + '"><p>You judged ' + esc(d.name) + " on " + esc(c.name) +
+            " as " + esc(art.cells[key].j) + ". The reference judges it " + esc(pack.ref[key].j) + ": " + esc(pack.ref[key].reason) + "</p>" +
+            '<div class="rowflex"><button type="button" data-move="' + key + '">Move it</button>' +
+            '<button type="button" data-keep="' + key + '">Keep it and defend it</button></div></div>';
+        });
+      });
+      if (V.rec === "bad" && !self.flags.rec) {
+        html += '<div class="misprompt" data-prompt="rec"><p>You recommended ' + esc(designOf(pack, art.rec).name) +
+          ". The reference recommends " + esc(designOf(pack, pack.refRec).name) + ": " + esc(pack.refRecWhy) + "</p>" +
+          '<div class="rowflex"><button type="button" data-move="rec">Move it</button>' +
+          '<button type="button" data-keep="rec">Keep it and defend it</button></div></div>';
+      }
+    } else {
+      if (V.interval === "bad" && !this.fixingInterval) {
+        html += '<div class="fixprompt" data-prompt="interval"><p>Your interval runs from ' + esc(art.low) + " to " + esc(art.high) +
+          " percent. The interval is the reported result plus or minus the margin of error: " + esc(pack.refWorking) +
+          ". Work it again and fix the two numbers.</p>" +
+          '<div class="rowflex"><button type="button" data-fix="interval">Fix the interval</button></div></div>';
+      }
+      if (V.interval === "bad" && this.fixingInterval) {
+        html += '<div class="fixprompt" data-prompt="intervalfix"><p>Change the two interval numbers above, then re-check.</p>' +
+          '<div class="rowflex"><button type="button" data-recheck="interval">Re-check the interval</button></div></div>';
+      }
+      pack.claims.forEach(function (c) {
+        if (V.claims[c.id] !== "bad" || self.flags[c.id]) return;
+        html += '<div class="misprompt" data-prompt="' + c.id + '"><p>You judged the claim &ldquo;' + esc(c.text) + '&rdquo; as ' +
+          esc(verdictName(pack, art.claims[c.id])) + ". The reference judges it " + esc(verdictName(pack, c.ref)) + ": " + esc(c.reason) + "</p>" +
+          '<div class="rowflex"><button type="button" data-move="' + c.id + '">Move it</button>' +
+          '<button type="button" data-keep="' + c.id + '">Keep it and defend it</button></div></div>';
+      });
+    }
+    wrap.innerHTML = html;
+    wrap.querySelectorAll("[data-move]").forEach(function (btn) {
+      btn.addEventListener("click", function () { self.moveItem(btn.getAttribute("data-move")); });
+    });
+    wrap.querySelectorAll("[data-keep]").forEach(function (btn) {
+      btn.addEventListener("click", function () { self.keepItem(btn.getAttribute("data-keep")); });
+    });
+    wrap.querySelectorAll("[data-fix]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        self.art = readEditor($("soloEntry"), self.pack);
+        self.fixingInterval = true;
+        self.render();
+      });
+    });
+    wrap.querySelectorAll("[data-recheck]").forEach(function (btn) {
+      btn.addEventListener("click", function () { self.recheckInterval(); });
+    });
+  },
+  moveItem: function (key) {
+    var pack = this.pack;
+    if (pack.type === "matrix") {
+      if (key === "rec") { this.art.rec = pack.refRec; this.verdicts.rec = "ok"; }
+      else { this.art.cells[key].j = pack.ref[key].j; this.verdicts.cells[key] = "ok"; }
+    } else {
+      var c = claimOf(pack, key);
+      this.art.claims[key] = c.ref; this.verdicts.claims[key] = "ok";
+    }
+    this.right++;
+    this.render();
+  },
+  keepItem: function (key) {
+    this.flags[key] = true;
+    this.render();
+  },
+  recheckInterval: function () {
+    var art = readEditor($("soloEntry"), this.pack);
+    this.art.low = art.low; this.art.high = art.high;
+    if (num(art.low) === this.pack.refLow && num(art.high) === this.pack.refHigh) {
+      this.verdicts.interval = "ok";
+      this.right++;
+      this.fixingInterval = false;
+    }
+    this.render();
+  },
+  adjust: function () {
+    this.art = this.verdicts ? readEditor($("soloEntry"), this.pack) : this.art;
+    this.verdicts = null; this.flags = {}; this.fixingInterval = false;
+    this.render();
+  },
+  flagNotes: function () {
+    var pack = this.pack, art = this.art, notes = [], self = this;
+    Object.keys(this.flags).forEach(function (key) {
+      if (pack.type === "matrix") {
+        if (key === "rec") {
+          notes.push('<p class="flagnote">You recommended ' + esc(designOf(pack, art.rec).name) + ". The reference recommends " +
+            esc(designOf(pack, pack.refRec).name) + ": " + esc(pack.refRecWhy) + " Your writing has to answer that.</p>");
+        } else {
+          var parts = key.split(":"), d = designOf(pack, parts[0]), c = critOf(pack, parts[1]);
+          notes.push('<p class="flagnote">You judged ' + esc(d.name) + " on " + esc(c.name) + " as " + esc(art.cells[key].j) +
+            ". The reference judges it " + esc(pack.ref[key].j) + ": " + esc(pack.ref[key].reason) + " Your writing has to answer that.</p>");
+        }
+      } else {
+        var cl = claimOf(pack, key);
+        notes.push('<p class="flagnote">You judged the claim &ldquo;' + esc(cl.text) + '&rdquo; as ' + esc(verdictName(pack, art.claims[key])) +
+          ". The reference judges it " + esc(verdictName(pack, cl.ref)) + ": " + esc(cl.reason) + " Your writing has to answer that.</p>");
+      }
+    });
+    return notes;
+  },
+  toWrite: function () {
+    var self = this;
+    $("soloEntryCard").classList.add("hidden");
+    createWrite($("soloWrite"), this.pack, this.art, {
+      flagNotes: this.flagNotes(), showRef: true,
+      onFinish: function () {
+        if (!self.finished) { self.finished = true; countEvent("cycle_solo_finish"); }
+      }
+    });
+  }
+};
+
+/* =====================================================================
+   Class mode: shared helpers. A team's final artefact is its
+   re-worked entry where one exists, otherwise its first entry;
+   the first entry is never overwritten, so before and after both
+   survive for the host's changed view.
+   ===================================================================== */
+var CYCLE_PREFIX = "rooms/cycle/";
+function teamCount(room) { return Object.keys((room && room.teams) || {}).length; }
+function enteredIds(room) { return Object.keys((room && room.entries) || {}); }
+function finalArt(room, tid) {
+  var rw = (room.reworked || {})[tid];
+  if (rw) return rw;
+  return (room.entries || {})[tid] || null;
+}
+function diffArt(pack, a, b) {
+  var out = [];
+  if (!a || !b) return out;
+  if (pack.type === "matrix") {
+    pack.designs.forEach(function (d) {
+      pack.criteria.forEach(function (c) {
+        var key = cellKey(d.id, c.id);
+        var ja = (a.cells || {})[key] ? a.cells[key].j : "", jb = (b.cells || {})[key] ? b.cells[key].j : "";
+        if (ja !== jb) out.push(d.name + ", " + c.name + ": " + (ja || "blank") + " to " + (jb || "blank"));
+      });
+    });
+    if (a.rec !== b.rec) out.push("Recommendation: " + (a.rec ? designOf(pack, a.rec).name : "none") + " to " + (b.rec ? designOf(pack, b.rec).name : "none"));
+  } else {
+    if (String(a.idN) !== String(b.idN)) out.push("Sample size: " + a.idN + " to " + b.idN);
+    if (String(a.idResult) !== String(b.idResult)) out.push("Reported result: " + a.idResult + " to " + b.idResult);
+    if (String(a.low) !== String(b.low) || String(a.high) !== String(b.high)) out.push("Interval: " + a.low + " to " + a.high + " became " + b.low + " to " + b.high);
+    pack.claims.forEach(function (c) {
+      var va = (a.claims || {})[c.id], vb = (b.claims || {})[c.id];
+      if (va !== vb) out.push("Claim &ldquo;" + esc(c.text) + "&rdquo;: " + verdictName(pack, va || "") + " to " + verdictName(pack, vb || ""));
+    });
+    if (String(a.rewrite || "") !== String(b.rewrite || "")) out.push("Headline rewrite changed: &ldquo;" + esc(b.rewrite || "") + "&rdquo;");
+  }
+  return out;
+}
+
+/* ---------------- class mode: host ---------------- */
+var Host = {
+  code: null, room: null, unlisten: null, presenting: null, presentingSample: null, showRef: false,
+  open: function () {
+    var self = this;
+    $("hostBtn").disabled = true;
+    $("hostMsg").textContent = "";
+    var pf = $("preflight");
+    pf.classList.remove("hidden"); pf.className = "note";
+    pf.textContent = "Checking the connection to the class service...";
+    Relay.test().then(function () {
+      pf.className = "ok";
+      pf.textContent = "Connected to the class service. This network can host a room.";
+      self.create();
+    }).catch(function (e) {
+      pf.className = "err";
+      pf.textContent = "This network cannot reach the class service, so a room cannot be opened from here. (" +
+        (e.message || e) + ") Plan B for today: project the solo version of this page (Work on your own, on the task cards above) " +
+        "and run the entry task on paper or mini-whiteboards, then compare as a class.";
+      $("hostBtn").disabled = false;
+    });
+  },
+  create: function () {
+    var self = this;
+    var code = randStr(6);
+    this.code = code;
+    this.presenting = null; this.presentingSample = null; this.showRef = false;
+    var packId = $("hostPackSel").value;
+    Relay.create(CYCLE_PREFIX + code, {
+      kind: "cycle", pack: packId, created: Relay.TIMESTAMP(), phase: "lobby",
+      teams: {}, entries: {}, reworked: {}, offers: {}
+    }).then(function () {
+      countEvent("cycle_room_open");
+      show("hostView");
+      self.unlisten = Relay.listen(CYCLE_PREFIX + code, function (room) { self.room = room; self.render(); });
+    }).catch(function (e) {
+      $("hostMsg").textContent = "The room could not be created: " + (e.message || e);
+      $("hostBtn").disabled = false;
+    });
+  },
+  update: function (data) { return Relay.update(CYCLE_PREFIX + this.code, data); },
+  end: function () {
+    if (this.unlisten) this.unlisten();
+    /* Removing the room root deletes the whole record, including
+       every team's offer under offers/: offers live nowhere else. */
+    if (this.code) Relay.remove(CYCLE_PREFIX + this.code);
+    this.code = null; this.room = null; this.presenting = null; this.presentingSample = null;
+    $("hostBtn").disabled = false;
+    show("homeView");
+  },
+  render: function () {
+    var room = this.room, el = $("hostMain");
+    if (!room) { el.innerHTML = '<div class="card"><p>The room has ended.</p></div>'; return; }
+    var pack = PACKS[room.pack], phase = room.phase || "lobby";
+    var head = '<div class="card"><p class="joinline">Teams join at this page with the room code</p>' +
+      '<div class="bigcode">' + esc(this.code) + "</div>" +
+      '<p class="joinline"><strong>' + esc(pack.title) + "</strong> &middot; " + teamCount(room) + " team" + (teamCount(room) === 1 ? "" : "s") + " in the room</p></div>";
+    var body = "";
+    if (phase === "lobby") {
+      var names = Object.keys(room.teams || {}).map(function (tid) {
+        return '<span class="chip">' + esc((room.teams[tid] || {}).name || "Team") + "</span>";
+      }).join("");
+      body = '<div class="card"><h2>Waiting for teams</h2><div>' + (names || '<span class="kv">No teams yet.</span>') + "</div>" +
+        '<div class="rowflex" style="margin-top:12px;"><button type="button" class="big good" id="hStartEntry" ' +
+        (teamCount(room) ? "" : "disabled") + ">Start the entry task</button></div></div>";
+    } else if (phase === "entry") {
+      var n = enteredIds(room).length;
+      body = '<div class="card"><h2>Teams are working on the entry task</h2><p class="bigstat">' + n + " of " + teamCount(room) +
+        ' teams have submitted.</p><div class="rowflex"><button type="button" class="big good" id="hToCompare" ' +
+        (n ? "" : "disabled") + ">Show the comparison</button></div></div>";
+    } else if (phase === "compare") {
+      body = this.compareHtml(pack, room) +
+        '<div class="card"><div class="rowflex">' +
+        '<button type="button" class="big good" id="hToRework">Open re-work</button>' +
+        '<button type="button" class="big" id="hToWrite2">Skip re-work: release the writing step</button>' +
+        '<button type="button" class="alt" id="hToggleRef">' + (this.showRef ? "Hide the reference" : "Show the reference") + "</button></div>" +
+        (this.showRef ? "<h3>The reference</h3>" + referenceHtml(pack) : "") + "</div>";
+    } else if (phase === "rework") {
+      body = this.reworkHtml(pack, room);
+    } else if (phase === "write") {
+      body = '<div class="card"><h2>Teams are writing</h2><p>Teams are doing the writing step on their own devices, starting from their final work. ' +
+        "Students who shared a device can write their own from the home page with the room code. Walk the room: the writing is where the learning shows.</p></div>" +
+        this.offersHtml(pack, room) + this.samplesHtml(pack);
+    }
+    el.innerHTML = head + body +
+      '<div class="rowflex"><button type="button" class="danger" id="hEnd">End the room</button></div>';
+    this.wire(phase);
+  },
+  compareHtml: function (pack, room) {
+    var tids = enteredIds(room), teams = room.teams || {};
+    function tname(tid) { return esc((teams[tid] || {}).name || "Team"); }
+    if (pack.type === "matrix") {
+      var tally = {};
+      pack.designs.forEach(function (d) { tally[d.id] = 0; });
+      tids.forEach(function (tid) { var a = room.entries[tid]; if (a && tally[a.rec] !== undefined) tally[a.rec]++; });
+      var tallyHtml = pack.designs.map(function (d) {
+        var n = tally[d.id], pct = tids.length ? Math.round(100 * n / tids.length) : 0;
+        return '<div class="tally"><span class="tname">' + esc(d.name) + '</span><span class="tbar"><span class="tfill" style="display:block;width:' + pct + '%"></span></span><span>' + n + " of " + tids.length + "</span></div>";
+      }).join("");
+      var head = "<tr><th></th>" + pack.criteria.map(function (c) { return "<th>" + esc(c.name) + "</th>"; }).join("") + "</tr>";
+      var rows = pack.designs.map(function (d) {
+        var tds = pack.criteria.map(function (c) {
+          var counts = { Strong: 0, Mixed: 0, Weak: 0 };
+          tids.forEach(function (tid) {
+            var cell = (room.entries[tid].cells || {})[cellKey(d.id, c.id)] || {};
+            if (counts[cell.j] !== undefined) counts[cell.j]++;
+          });
+          return '<td class="distcell">Strong ' + counts.Strong + " &middot; Mixed " + counts.Mixed + " &middot; Weak " + counts.Weak + "</td>";
+        }).join("");
+        return "<tr><th>" + esc(d.name) + "</th>" + tds + "</tr>";
+      }).join("");
+      var split = pack.criteria.map(function (c) {
+        var minority = 0, total = 0;
+        pack.designs.forEach(function (d) {
+          var counts = [0, 0, 0];
+          tids.forEach(function (tid) {
+            var cell = (room.entries[tid].cells || {})[cellKey(d.id, c.id)] || {};
+            var idx = pack.judges.indexOf(cell.j);
+            if (idx >= 0) { counts[idx]++; total++; }
+          });
+          minority += (tids.length - Math.max(counts[0], counts[1], counts[2]));
+        });
+        return { name: c.name, minority: minority, total: total };
+      }).sort(function (a, b) { return b.minority - a.minority; });
+      var splitHtml = split.map(function (s) {
+        return "<li><strong>" + esc(s.name) + ":</strong> " + s.minority + " of " + s.total + " judgements away from the majority view on that criterion</li>";
+      }).join("");
+      return '<div class="card"><h2>Compare: recommendations</h2>' + tallyHtml +
+        "<h3>How the judgements fell, cell by cell</h3>" + '<table class="art">' + head + rows + "</table>" +
+        "<h3>Which criterion did the most work</h3><p class='kv'>The criterion at the top split the class hardest; it is the one worth featuring in discussion.</p><ul>" + splitHtml + "</ul></div>";
+    }
+    var gut = { supported: 0, beyond: 0 };
+    tids.forEach(function (tid) { var g = room.entries[tid].gut; if (gut[g] !== undefined) gut[g]++; });
+    var claimRows = pack.claims.map(function (c) {
+      var s = 0, b = 0;
+      tids.forEach(function (tid) {
+        var v = (room.entries[tid].claims || {})[c.id];
+        if (v === "supported") s++; else if (v === "beyond") b++;
+      });
+      return "<tr><td>&ldquo;" + esc(c.text) + "&rdquo;</td><td>Supported " + s + " &middot; Goes beyond " + b + "</td></tr>";
+    }).join("");
+    var intervals = tids.map(function (tid) {
+      var a = room.entries[tid];
+      return "<li><strong>" + tname(tid) + ":</strong> " + esc(a.low) + " to " + esc(a.high) + " percent</li>";
+    }).join("");
+    var gallery = tids.map(function (tid) {
+      return '<div class="galleryitem"><p><strong>' + tname(tid) + ':</strong></p><p class="headline" style="font-size:1.15rem;">&ldquo;' + esc(room.entries[tid].rewrite || "") + "&rdquo;</p></div>";
+    }).join("");
+    return '<div class="card"><h2>Compare: gut first, then the numbers</h2>' +
+      "<p><strong>Gut verdicts, before computing:</strong> Supported " + gut.supported + " &middot; Goes beyond the data " + gut.beyond + "</p>" +
+      "<h3>Claim verdicts, after computing</h3>" + '<table class="art"><tr><th>Claim</th><th>Class split</th></tr>' + claimRows + "</table>" +
+      "<h3>The intervals groups computed</h3><ul>" + intervals + "</ul>" +
+      "<h3>Rewritten headlines</h3>" + gallery + "</div>";
+  },
+  reworkHtml: function (pack, room) {
+    var teams = room.teams || {}, rw = room.reworked || {};
+    var doneIds = Object.keys(rw);
+    var changes = enteredIds(room).map(function (tid) {
+      var name = esc((teams[tid] || {}).name || "Team");
+      if (!rw[tid]) return '<p class="changed"><strong>' + name + ":</strong> still re-working, or keeping the first version.</p>";
+      var d = diffArt(pack, room.entries[tid], rw[tid]);
+      return '<p class="changed"><strong>' + name + ":</strong> " + (d.length ? d.join("<br>") : "submitted again with no changes") + "</p>";
+    }).join("");
+    return '<div class="card"><h2>Re-work is open</h2><p class="bigstat">' + doneIds.length + " of " + teamCount(room) + " teams have submitted a re-worked version.</p>" +
+      "<p class='kv'>First versions are kept. This is what changed:</p>" + changes +
+      '<div class="rowflex" style="margin-top:10px;"><button type="button" class="big good" id="hToWrite">Release the writing step</button></div></div>';
+  },
+  /* Offers for the board (write phase). A team may offer its one
+     written piece from its summary screen; the offer lands in the
+     room record under offers/<teamId> and is listed here, on the
+     host screen only. Presenting is host-local state: nothing
+     about offers is ever pushed to team devices. */
+  offersHtml: function (pack, room) {
+    var offers = room.offers || {}, teams = room.teams || {};
+    if (this.presenting && !offers[this.presenting]) this.presenting = null;
+    var out = "";
+    if (this.presenting) {
+      var po = offers[this.presenting];
+      out += '<div class="card presentcard"><p class="pkind">On the board: ' + esc(pack.offerLabel.toLowerCase()) + " from " +
+        esc((teams[this.presenting] || {}).name || "Team") + '</p>' +
+        '<p class="ptext">' + esc(po.text) + '</p>' +
+        '<div class="rowflex"><button type="button" class="alt" id="hStopPresent">Stop presenting</button></div></div>';
+    }
+    var tids = Object.keys(offers);
+    var items = tids.map(function (tid) {
+      var o = offers[tid];
+      return '<div class="offeritem"><p><strong>' + esc((teams[tid] || {}).name || "Team") + ": " + esc(pack.offerLabel) + '</strong></p><p>' + esc(o.text) + "</p>" +
+        '<div class="rowflex"><button type="button" data-present="' + esc(tid) + '">Present this piece</button></div></div>';
+    }).join("");
+    out += '<div class="card"><h2>Offers for the board</h2>' +
+      (tids.length ? items : '<p class="kv">No team has sent writing yet. When a team finishes its writing and sends an offer, it appears here, on this screen only. Nothing reaches the class until you present it.</p>') +
+      "</div>";
+    return out;
+  },
+  /* Samples (write phase, host screen only). Built-in model
+     pieces with teacher-only purpose tags, from the pack.
+     Presenting one renders it large on this screen. Samples are
+     static page content: never written to a room, never shown
+     on a student device. */
+  samplesHtml: function (pack) {
+    var out = "";
+    var s = (this.presentingSample != null) ? pack.samples[this.presentingSample] : null;
+    if (s) {
+      var inner = "";
+      if (s.kind === "letter") {
+        inner = '<p class="pkind">On the board: a sample recommendation</p><p class="ptext">' + esc(s.text) + "</p>";
+      } else if (s.kind === "cell") {
+        var parts = s.cell.split(":"), d = designOf(pack, parts[0]), c = critOf(pack, parts[1]);
+        inner = '<p class="pkind">On the board: a sample cell reason</p>' +
+          '<p class="pq">' + esc(d.name) + ", " + esc(c.name) + ": judged " + esc(pack.ref[s.cell].j) + '</p><p class="ptext">' + esc(s.text) + "</p>";
+      } else if (s.kind === "rewrite") {
+        inner = '<p class="pkind">On the board: a model rewrite and its defence</p>' +
+          '<p class="pq">&ldquo;' + esc(pack.headline) + '&rdquo;</p>' +
+          '<p class="pdir">Model rewrite: &ldquo;' + esc(s.rewrite) + '&rdquo;</p><p class="ptext">' + esc(s.text) + "</p>";
+      }
+      out += '<div class="card presentcard">' + inner +
+        '<div class="rowflex"><button type="button" class="alt" id="hStopPresentSample">Stop presenting</button></div></div>';
+    }
+    var items = pack.samples.map(function (sm, i) {
+      var label = sm.kind === "letter" ? "Sample recommendation letter"
+        : sm.kind === "cell" ? "Sample cell reason"
+        : "Model rewrite and its defence";
+      return '<div class="offeritem"><p><strong>' + esc(sm.tag) + ": " + label + '.</strong></p><p>' + esc(sm.text) + "</p>" +
+        '<div class="rowflex"><button type="button" data-sample="' + i + '">Present this sample</button></div></div>';
+    }).join("");
+    out += '<div class="card"><h2>Samples</h2>' +
+      '<p class="kv">Model pieces for you to share when the class needs one: to reinforce what it knows, or to light a path for a class that is stuck. They appear only on this screen until you present one.</p>' +
+      items + "</div>";
+    return out;
+  },
+  wire: function (phase) {
+    var self = this;
+    var end = $("hEnd");
+    if (end) end.addEventListener("click", function () { self.end(); });
+    document.querySelectorAll("[data-present]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        self.presenting = btn.getAttribute("data-present");
+        self.presentingSample = null;
+        self.render();
+      });
+    });
+    var sp = $("hStopPresent");
+    if (sp) sp.addEventListener("click", function () { self.presenting = null; self.render(); });
+    document.querySelectorAll("[data-sample]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        self.presentingSample = +btn.getAttribute("data-sample");
+        self.presenting = null;
+        self.render();
+      });
+    });
+    var sps = $("hStopPresentSample");
+    if (sps) sps.addEventListener("click", function () { self.presentingSample = null; self.render(); });
+    if (phase === "lobby") {
+      var b = $("hStartEntry");
+      if (b) b.addEventListener("click", function () { self.update({ phase: "entry" }); });
+    } else if (phase === "entry") {
+      var m = $("hToCompare");
+      if (m) m.addEventListener("click", function () { self.update({ phase: "compare" }); });
+    } else if (phase === "compare") {
+      var r = $("hToRework");
+      if (r) r.addEventListener("click", function () { self.update({ phase: "rework" }); });
+      var w2 = $("hToWrite2");
+      if (w2) w2.addEventListener("click", function () { self.update({ phase: "write" }); });
+      var tr = $("hToggleRef");
+      if (tr) tr.addEventListener("click", function () { self.showRef = !self.showRef; self.render(); });
+    } else if (phase === "rework") {
+      var w = $("hToWrite");
+      if (w) w.addEventListener("click", function () { self.update({ phase: "write" }); });
+    }
+  }
+};
+
+/* ---------------- class mode: team ---------------- */
+function stimulusHtml(pack) {
+  if (pack.type === "matrix") return '<p class="stim">' + esc(pack.stimulus) + "</p>";
+  return '<p class="headline">' + esc(pack.headline) + '</p><p class="stim">' + esc(pack.story) + "</p>";
+}
+var Team = {
+  code: null, tid: null, name: "", room: null, unlisten: null,
+  followStarted: false, ended: false, lastPhase: "", builtFor: "", work: null,
+  join: function (code) {
+    var self = this;
+    $("joinMsg").textContent = "Joining...";
+    Relay.read(CYCLE_PREFIX + code).then(function (room) {
+      if (!room || room.kind !== "cycle") {
+        $("joinMsg").textContent = "That room does not exist. Check the code on the board.";
+        return;
+      }
+      self.code = code;
+      var saved = null;
+      try { saved = JSON.parse(sessionStorage.getItem("cycleJoin:" + code) || "null"); } catch (e) {}
+      var taken = {};
+      Object.keys(room.teams || {}).forEach(function (tid) { taken[(room.teams[tid] || {}).name] = 1; });
+      self.tid = (saved && saved.tid) || ("t" + randStr(10, "abcdefghijklmnopqrstuvwxyz0123456789"));
+      self.name = (saved && saved.name) || genName(taken);
+      try { sessionStorage.setItem("cycleJoin:" + code, JSON.stringify({ tid: self.tid, name: self.name })); } catch (e) {}
+      Relay.write(CYCLE_PREFIX + code + "/teams/" + self.tid, { name: self.name, joined: Relay.TIMESTAMP() })
+        .then(function () {
+          show("teamView");
+          $("teamMain").innerHTML = '<div id="teamHead"></div><div id="teamBody"></div>';
+          self.unlisten = Relay.listen(CYCLE_PREFIX + code, function (r) {
+            if (!r && !self.ended) { self.ended = true; self.renderEnded(); return; }
+            self.room = r; self.render();
+          });
+        })
+        .catch(function (e) { $("joinMsg").textContent = "Could not join the room: " + (e.message || e); });
+    }).catch(function (e) {
+      $("joinMsg").textContent = "Could not reach the class service from this network. (" + (e.message || e) + ") Tell your teacher; the solo version of this page still works.";
+    });
+  },
+  renderEnded: function () {
+    $("teamMain").innerHTML = '<div class="card"><h2>The room has ended</h2><p>Your teacher has closed the room. You can still do the whole activity on your own from the home page.</p></div>';
+  },
+  renderHead: function () {
+    var self = this;
+    $("teamHead").innerHTML = '<div class="card"><p class="kv">Room ' + esc(this.code) + " &middot; your team name: <strong>" + esc(this.name) + '</strong> ' +
+      '<button type="button" class="alt" id="tShuffle" style="padding:2px 10px;">Shuffle name</button></p></div>';
+    $("tShuffle").addEventListener("click", function () {
+      var taken = {};
+      Object.keys((self.room.teams) || {}).forEach(function (tid) { taken[(self.room.teams[tid] || {}).name] = 1; });
+      self.name = genName(taken);
+      try { sessionStorage.setItem("cycleJoin:" + self.code, JSON.stringify({ tid: self.tid, name: self.name })); } catch (e) {}
+      Relay.update(CYCLE_PREFIX + self.code + "/teams/" + self.tid, { name: self.name });
+      self.renderHead();
+    });
+  },
+  render: function () {
+    var room = this.room;
+    if (!room || !$("teamBody")) return;
+    var pack = PACKS[room.pack], phase = room.phase || "lobby", self = this;
+    var el = $("teamBody");
+    this.renderHead();
+    if (phase === "lobby") {
+      el.innerHTML = '<div class="card"><h2>Waiting for your teacher to start</h2><p>When the entry task opens, it will appear here. The task:</p>' + stimulusHtml(pack) + "</div>";
+      this.builtFor = "lobby";
+    } else if (phase === "entry") {
+      if (this.builtFor !== "entry") {
+        this.builtFor = "entry";
+        var mine = (room.entries || {})[this.tid];
+        el.innerHTML = '<div class="card"><h2>' + esc(pack.title) + '</h2><div id="teamEntry">' +
+          editorHtml(pack, mine || null, { prefix: "t", locked: false }) + "</div>" +
+          '<p id="teamEntryMsg">' + (mine ? "Your earlier entry is loaded. You can adjust it and submit again while the entry step is open." : "") + "</p>" +
+          '<div class="rowflex"><button type="button" class="big good" id="tSubmitEntry">Submit our entry</button></div></div>';
+        $("tSubmitEntry").addEventListener("click", function () {
+          var art = readEditor($("teamEntry"), pack);
+          var missing = editorComplete(pack, art);
+          if (missing.length) { $("teamEntryMsg").textContent = "Not ready yet: " + missing[0] + "."; return; }
+          Relay.write(CYCLE_PREFIX + self.code + "/entries/" + self.tid, art).then(function () {
+            countEvent("cycle_team_submit");
+            $("teamEntryMsg").textContent = "Submitted. Watch the board: the class comparison is coming. You can still adjust and submit again while the entry step is open.";
+          });
+        });
+      }
+    } else if (phase === "compare") {
+      el.innerHTML = '<div class="card"><h2>Compare on the board</h2><p>The class comparison is on your teacher\'s screen. Look for where the class split, and talk about what might change your work.</p>' +
+        "<h3>Your entry</h3>" + artefactHtml(pack, (room.entries || {})[this.tid]) + "</div>";
+      this.builtFor = "compare";
+    } else if (phase === "rework") {
+      if (this.builtFor !== "rework") {
+        this.builtFor = "rework";
+        var base = (room.entries || {})[this.tid];
+        var rw = (room.reworked || {})[this.tid];
+        el.innerHTML = '<div class="card"><h2>Re-work your entry</h2><p>Your first version is kept, and the board can show what changed. ' +
+          "Change anything the class discussion moved you on" + (pack.type === "story" ? "; your gut verdict stays as it was, because it records what you thought before the computing" : "") + '.</p><div id="teamEntry">' +
+          editorHtml(pack, rw || base || null, { prefix: "t", locked: false, lockGut: true }) + "</div>" +
+          '<p id="teamReworkMsg">' + (rw ? "Your re-worked version is loaded. You can adjust it and submit again while re-work is open." : "") + "</p>" +
+          '<div class="rowflex"><button type="button" class="big good" id="tSubmitRework">Submit our re-work</button></div></div>';
+        $("tSubmitRework").addEventListener("click", function () {
+          var art = readEditor($("teamEntry"), pack);
+          if (pack.type === "story" && base) art.gut = base.gut;
+          var missing = editorComplete(pack, art);
+          if (missing.length) { $("teamReworkMsg").textContent = "Not ready yet: " + missing[0] + "."; return; }
+          Relay.write(CYCLE_PREFIX + self.code + "/reworked/" + self.tid, art).then(function () {
+            countEvent("cycle_team_submit");
+            $("teamReworkMsg").textContent = "Re-work submitted. Watch the board to see what changed across the class.";
+          });
+        });
+      }
+    } else if (phase === "write") {
+      if (!this.followStarted) {
+        this.followStarted = true;
+        this.builtFor = "write";
+        var fin = finalArt(room, this.tid);
+        el.innerHTML = '<div class="card"><h2>Now the writing</h2><p>' +
+          (fin ? "Your team's final work is carried into this step." : "You joined after the entry step, so there is no team work to carry in; write from the task itself.") +
+          "</p>" + (fin ? artefactHtml(pack, fin) : stimulusHtml(pack)) + '</div><div id="teamWrite"></div>';
+        createWrite($("teamWrite"), pack, fin, {
+          showRef: false,
+          onFinish: function (work) { self.shareSetup(work); }
+        });
+      }
+    }
+    this.lastPhase = phase;
+  },
+  /* Share with the class (teacher-gated). Runs once, when this
+     team's writing finishes and its summary is on screen. The
+     team offers its ONE written piece; the offer goes only into
+     this room's record, where the host screen lists it privately.
+     Nothing is shown to the class unless the teacher presents it. */
+  shareSetup: function (work) {
+    this.work = work;
+    var el = $("shareMain");
+    if (!el || !work) return;
+    var pack = PACKS[this.room.pack];
+    var self = this;
+    el.innerHTML = '<div style="margin-top:14px;border-top:1px solid #d5dce6;padding-top:12px;"><h3>Share with the class</h3>' +
+      "<p>Your teacher can put one strong piece of writing from each team on the board. Offer your " + esc(pack.offerLabel.toLowerCase()) + " if your team is proud of it. " +
+      "Your teacher sees your offer first, and nothing is shown to the class unless your teacher chooses it.</p>" +
+      '<p id="shareMsg"></p>' +
+      '<div class="rowflex"><button type="button" class="big good" id="shareSendBtn">Send to the board</button></div></div>';
+    $("shareSendBtn").addEventListener("click", function () { self.sendOffer(); });
+  },
+  sendOffer: function () {
+    var work = this.work;
+    if (!work || !this.code || !this.tid) return;
+    var offer = { text: String(work.text).slice(0, 2000), ts: Relay.TIMESTAMP() };
+    Relay.write(CYCLE_PREFIX + this.code + "/offers/" + this.tid, offer).then(function () {
+      countEvent("cycle_offer_sent");
+      $("shareMsg").textContent = "Sent to your teacher's board. If you send again, the new offer replaces this one.";
+    }).catch(function (e) {
+      $("shareMsg").textContent = "The offer could not be sent: " + (e.message || e);
+    });
+  }
+};
+
+/* ---------------- write your own (after the release) ----------------
+   For distance classes, where one student per group holds the
+   joined team device (the recorder in a breakout room), the rest
+   of the group still needs to write on their own devices. This
+   path never joins the room: it only READS the room. It watches
+   the phase until the teacher releases the writing step, lists
+   the teams that have a final artefact, and loads the picked
+   team's final artefact (after any re-work) read-only into the
+   writing step, ending in the student's own summary. Nothing is
+   written to the room record. */
+var WriteOwn = {
+  code: null, room: null, unlisten: null, started: false, counted: false,
+  enter: function (code) {
+    var self = this;
+    this.leave();
+    this.code = code;
+    this.started = false;
+    this.counted = false;
+    $("woMsg").textContent = "Checking the room...";
+    Relay.read(CYCLE_PREFIX + code).then(function (room) {
+      if (!room || room.kind !== "cycle") {
+        $("woMsg").textContent = "That room does not exist. Check the code on the board.";
+        return;
+      }
+      $("woMsg").textContent = "";
+      self.room = room;
+      show("writeView");
+      self.render();
+      self.unlisten = Relay.listen(CYCLE_PREFIX + code, function (r) {
+        self.room = r;
+        self.render();
+      });
+    }).catch(function (e) {
+      $("woMsg").textContent = "Could not reach the class service from this network. (" + (e.message || e) + ") Tell your teacher; the solo version of this page still works.";
+    });
+  },
+  leave: function () {
+    if (this.unlisten) { this.unlisten(); this.unlisten = null; }
+    this.room = null;
+  },
+  back: function () {
+    this.leave();
+    show("homeView");
+  },
+  render: function () {
+    if (this.started) return;
+    var el = $("writeMain"), self = this;
+    var room = this.room;
+    if (!room) {
+      el.innerHTML = '<div class="card"><h2>The room has ended</h2><p>Your teacher has closed the room. You can still do the whole activity on your own from the home page.</p>' +
+        '<div class="rowflex"><button type="button" class="alt" id="woBack">Back</button></div></div>';
+    } else if ((room.phase || "lobby") !== "write") {
+      el.innerHTML = '<div class="card"><h2>The writing step is not released yet</h2>' +
+        "<p>Your teacher releases the writing step after the class has compared and re-worked its entries. Keep this page open and your team's name will appear here as soon as it is released, or go back and come in again later.</p>" +
+        '<div class="rowflex"><button type="button" class="alt" id="woBack">Back</button></div></div>';
+    } else {
+      var pack = PACKS[room.pack], teams = room.teams || {};
+      var tids = enteredIds(room).filter(function (tid) { return !!finalArt(room, tid); });
+      if (!tids.length) {
+        el.innerHTML = '<div class="card"><h2>No team work is in yet</h2>' +
+          "<p>The writing step is released, but no team in this room has work to load. Check with your teacher that you have the right room code.</p>" +
+          '<div class="rowflex"><button type="button" class="alt" id="woBack">Back</button></div></div>';
+      } else {
+        var btns = tids.map(function (tid) {
+          return '<button type="button" class="big" data-wteam="' + esc(tid) + '">' + esc((teams[tid] || {}).name || "Team") + "</button>";
+        }).join("");
+        el.innerHTML = '<div class="card"><h2>Pick your team</h2>' +
+          "<p>Picking your team loads its final work on this device, after any re-work from the class discussion. Your writing stays on this device and is not sent anywhere.</p>" +
+          '<div class="rowflex">' + btns + "</div>" +
+          '<div class="rowflex" style="margin-top:10px;"><button type="button" class="alt" id="woBack">Back</button></div></div>';
+        el.querySelectorAll("[data-wteam]").forEach(function (btn) {
+          btn.addEventListener("click", function () { self.pick(btn.getAttribute("data-wteam")); });
+        });
+      }
+    }
+    var back = $("woBack");
+    if (back) back.addEventListener("click", function () { self.back(); });
+  },
+  pick: function (tid) {
+    var room = this.room;
+    if (!room) return;
+    var pack = PACKS[room.pack];
+    var art = finalArt(room, tid);
+    var name = ((room.teams || {})[tid] || {}).name || "Team";
+    this.leave();
+    this.started = true;
+    var self = this;
+    $("writeMain").innerHTML = '<div class="card"><h2>Now the writing</h2><p>You are writing on your own, starting from <strong>' +
+      esc(name) + "</strong>'s final work. It is loaded read-only: nothing you write here changes the room or your team's work.</p>" +
+      artefactHtml(pack, art) + '</div><div id="writeFollow"></div>';
+    createWrite($("writeFollow"), pack, art, {
+      showRef: false,
+      onFinish: function () {
+        if (!self.counted) { self.counted = true; countEvent("cycle_writeown_finish"); }
+      }
+    });
+  }
+};
+
+/* ---------------- page wiring ---------------- */
+(function buildHome() {
+  var cards = Object.keys(PACKS).map(function (id) {
+    var p = PACKS[id];
+    return '<div class="card"><h2>' + esc(p.title) + '</h2><p class="kv">' + esc(p.course) + "</p><p>" + esc(p.blurb) + "</p>" +
+      '<div class="rowflex"><button type="button" class="big" data-solo="' + id + '">Work on your own</button></div></div>';
+  }).join("");
+  $("packCards").innerHTML = cards;
+  document.querySelectorAll("[data-solo]").forEach(function (btn) {
+    btn.addEventListener("click", function () { Solo.start(btn.getAttribute("data-solo")); });
+  });
+  $("hostPackSel").innerHTML = Object.keys(PACKS).map(function (id) {
+    return '<option value="' + id + '">' + esc(PACKS[id].title) + "</option>";
+  }).join("");
+})();
+$("hostBtn").addEventListener("click", function () { Host.open(); });
+$("joinBtn").addEventListener("click", function () {
+  var code = $("joinCodeInput").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (code.length !== 6) { $("joinMsg").textContent = "Enter the six-character room code from the board."; return; }
+  Team.join(code);
+});
+$("joinCodeInput").addEventListener("keydown", function (ev) { if (ev.key === "Enter") $("joinBtn").click(); });
+$("woBtn").addEventListener("click", function () {
+  var code = $("woCodeInput").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (code.length !== 6) { $("woMsg").textContent = "Enter the six-character room code from the board."; return; }
+  WriteOwn.enter(code);
+});
+$("woCodeInput").addEventListener("keydown", function (ev) { if (ev.key === "Enter") $("woBtn").click(); });
+$("printBtn").addEventListener("click", function () { window.print(); });
+/* Anonymous usage counting: one page count for this page, in the
+   same closed vocabulary as the rest of the Review Apps. */
+analyticsSend("/cycle", false);
+</script>
+</body>
+</html>
