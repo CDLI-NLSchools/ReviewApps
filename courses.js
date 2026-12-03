@@ -3005,6 +3005,77 @@ window.COURSES = {
     ]
   },
 
+  /* Topic map, 2026-12-03 (Topic-Map-Math-3200-DRAFT-2026-12-03.md,
+     landed the same day on Jason's commission). Sources: the
+     registry in this record (units, indicators), the Advanced
+     Mathematics 3200 curriculum guide (its section pairings are
+     the placement evidence; its code set was verified identical
+     to the registry's, 137 codes each way) and Pre-Calculus 12
+     (McGraw-Hill Ryerson; topic names and sequence). Within-unit
+     order follows the textbook throughout, on Jason's ruling of
+     Dec 2, 2026. A bank question's topic derives from its
+     indicator, so no bank entry needs retagging. Many-to-many
+     follows the registry's own multi-unit registrations: 7.34,
+     7.35 and 7.36 sit in Units 4, 5 and 6, 7.37 in Units 4 and
+     6, and 4.28 to 4.31 in Units 7 and 8. The map carries all
+     137 registered codes in 148 placements across 34 topics,
+     matching the registry's 148 unit placements exactly. The
+     practice picker's topic view reads this map. */
+  topicMap: {
+    "1": [
+      { title: "Characteristics of polynomial functions", indicators: ["3.6", "3.7", "3.8"] },
+      { title: "The remainder theorem", indicators: ["3.1", "3.2", "3.3"] },
+      { title: "The factor theorem", indicators: ["3.4", "3.5"] },
+      { title: "Equations and graphs of polynomial functions", indicators: ["3.9", "3.10", "3.11", "3.12", "3.13"] }
+    ],
+    "2": [
+      { title: "Horizontal and vertical translations", indicators: ["4.13", "4.14", "4.15", "4.16", "4.17"] },
+      { title: "Reflections", indicators: ["4.40", "4.41", "4.42", "4.43", "4.44"] },
+      { title: "Stretches", indicators: ["4.18", "4.19", "4.20", "4.21", "4.22"] },
+      { title: "Combining transformations", indicators: ["4.23", "4.24"] },
+      { title: "Inverse of a relation", indicators: ["4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8", "4.45", "4.46", "4.47"] }
+    ],
+    "3": [
+      { title: "Radical functions and transformations", indicators: ["4.10", "4.11"] },
+      { title: "Square root of a function", indicators: ["4.9", "4.12"] },
+      { title: "Solving radical equations graphically", indicators: ["4.25", "4.26"] }
+    ],
+    "4": [
+      { title: "Angles and angle measure", indicators: ["7.1", "7.2", "7.3", "7.4", "7.5", "7.6", "7.7", "7.8", "7.9"] },
+      { title: "The unit circle", indicators: ["7.10", "7.11"] },
+      { title: "Trigonometric ratios", indicators: ["7.12", "7.13", "7.14", "7.15", "7.16", "7.17", "7.18", "7.19"] },
+      { title: "Introduction to trigonometric equations", indicators: ["7.34", "7.35", "7.36", "7.37"] }
+    ],
+    "5": [
+      { title: "Graphing sine and cosine functions", indicators: ["7.20", "7.21", "7.22", "7.23"] },
+      { title: "Transformations of sinusoidal functions", indicators: ["7.24", "7.25", "7.26", "7.27", "7.28", "7.29", "7.30", "7.31"] },
+      { title: "The tangent function", indicators: ["7.32", "7.33"] },
+      { title: "Equations and graphs of trigonometric functions", indicators: ["7.34", "7.35", "7.36", "7.38"] }
+    ],
+    "6": [
+      { title: "Reciprocal, quotient, and Pythagorean identities", indicators: ["7.39", "7.40", "7.41", "7.42", "7.43", "7.44"] },
+      { title: "Sum, difference, and double-angle identities", indicators: ["7.45"] },
+      { title: "Proving identities", indicators: ["7.46"] },
+      { title: "Solving trigonometric equations using identities", indicators: ["7.34", "7.35", "7.36", "7.37"] }
+    ],
+    "7": [
+      { title: "Characteristics of exponential functions", indicators: ["4.35", "4.48"] },
+      { title: "Transformations of exponential functions", indicators: ["4.36"] },
+      { title: "Solving exponential equations", indicators: ["4.27", "4.28", "4.29", "4.30", "4.31"] }
+    ],
+    "8": [
+      { title: "Understanding logarithms", indicators: ["1.1", "1.2", "1.3", "1.4", "4.37"] },
+      { title: "Transformations of logarithmic functions", indicators: ["4.38", "4.39", "4.49"] },
+      { title: "Laws of logarithms", indicators: ["1.5", "1.6", "1.7", "1.8"] },
+      { title: "Logarithmic and exponential equations", indicators: ["4.28", "4.29", "4.30", "4.31", "4.32", "4.33", "4.34"] }
+    ],
+    "9": [
+      { title: "Permutations", indicators: ["9.1", "9.2", "9.3", "9.4", "9.5", "9.6", "9.7", "9.8", "9.9", "9.10"] },
+      { title: "Combinations", indicators: ["9.11", "9.12", "9.13", "9.14", "9.15"] },
+      { title: "The binomial theorem", indicators: ["3.14", "3.15", "3.16", "3.17", "3.18", "3.19"] }
+    ]
+  },
+
   /* The two presets, labels and unit scopes verbatim from the
      standalone app. Each preset also sets the level mix, as the
      standalone's preset buttons do: the mid-course preset uses
