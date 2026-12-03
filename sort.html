@@ -345,7 +345,7 @@ function createFollow(el, sortMap, onFinish, flags) {
   }
   function options(list, sel) {
     return list.map(function (c) {
-      return '<option value="' + c.id + '"' + (c.id === sel ? " selected" : "") + ">Q" + c.id + ": " + esc(c.text) + "</option>";
+      return '<option value="' + c.id + '"' + (c.id === sel ? " selected" : "") + ">Q" + c.id + ": " + esc(c.text) + (c.contested ? " (arguable)" : "") + "</option>";
     }).join("");
   }
   function flaggedIn(bin) {
