@@ -3886,6 +3886,25 @@ function examPresetName(units){
   return "custom";
 }
 var ANALYTICS_RETRY_KIND=null,ANALYTICS_FINISHED=false,ANALYTICS_TEACHER_SENT=false,ANALYTICS_OPEN_SENT=false;
+/* Set code open log (Dec 3, 2026, Jason's explicit approval): the one deliberate exception to the analytics spec above, and it does not go to GoatCounter. When a teacher set code actually opens, logCodeOpen posts four fields (code, course, via, opener) to the "CDLI Review Apps: Set Code Opens" form on Jason's account, so he can see whether students click through to shared sets. Nothing else is sent: no page URL, no answer, no score, no identifier of any kind. One log per code per browser session (a sessionStorage guard), so refreshes and restores do not inflate the count. The send is fire-and-forget inside guards, on the mint post's pattern; a blocked or failed post changes nothing in the app. */
+var CODE_OPEN_LOG={formUrl:"https://docs.google.com/forms/d/e/1FAIpQLSftRI_uIP09q10sMqMS2pxNOG1FRxRyKiQA5qqicC43iQDSfg/formResponse",codeEntry:"entry.894457613",courseEntry:"entry.670835729",viaEntry:"entry.1440701505",openerEntry:"entry.310214879"};
+function logCodeOpen(code,course,via,opener){
+  try{
+    if(!code)return;
+    code=String(code).toUpperCase().replace(/[^A-Z0-9]/g,"");
+    if(code.length!==6)return;
+    var key="raCodeOpenLogged:"+code;
+    try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,"1");}catch(e){}
+    var body=new URLSearchParams();
+    body.set(CODE_OPEN_LOG.codeEntry,code);
+    body.set(CODE_OPEN_LOG.courseEntry,course||"");
+    body.set(CODE_OPEN_LOG.viaEntry,via);
+    body.set(CODE_OPEN_LOG.openerEntry,opener);
+    var sent=false;
+    try{if(typeof navigator!=="undefined"&&navigator.sendBeacon)sent=navigator.sendBeacon(CODE_OPEN_LOG.formUrl,body);}catch(e){}
+    if(!sent){try{fetch(CODE_OPEN_LOG.formUrl,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body.toString()}).catch(function(){});}catch(e){}}
+  }catch(e){}
+}
 function unitCheckboxes(){
   $("unitGrid").innerHTML=Object.keys(UNITS).map(function(u){
     return '<label class="chk"><input type="checkbox" class="unitChk" value="'+u+'"'+(state.units.indexOf(+u)>=0?" checked":"")+'> '+L9("Unit ","Unité ")+u+L9(": "," : ")+UNITS[u]+"</label>";
@@ -4326,7 +4345,7 @@ function tCodeOpenFetch(){
   var code=window.__QCODE;if(!code||window.__QPAYLOAD)return;
   tCodeOpenBanner("load");
   var sp=new URLSearchParams(window.__QPAYLOAD||location.search);
-  function hit(q){if(!q)return;var q2=tCodeOpenVia(q,sp);try{var p=new URLSearchParams(q2);if(!p.get("via")&&!p.get("teacher")){p.set("via","code");q2=p.toString();}}catch(e){}window.__QPAYLOAD=q2;window.__QOPENED=code;window.__QCODE=null;tCodeOpenBoot();}
+  function hit(q){if(!q)return;var q2=tCodeOpenVia(q,sp);try{var p=new URLSearchParams(q2);if(!p.get("via")&&!p.get("teacher")){p.set("via","code");q2=p.toString();}}catch(e){}window.__QPAYLOAD=q2;window.__QOPENED=code;window.__QCODE=null;try{if(typeof logCodeOpen==="function"&&!(window.PACK_CODES&&window.PACK_CODES[code])){var lp=new URLSearchParams(q2);logCodeOpen(code,lp.get("course")||"","link",lp.get("teacher")==="1"?"teacher":"student");}}catch(e){}tCodeOpenBoot();}
   try{var reg=window.PACK_CODES;if(reg&&reg[code]&&reg[code].q){hit(reg[code].q);return;}}catch(e){}
   var settled=0,hitDone=false;
   function fin(){settled++;if(settled>=2&&!hitDone&&!window.__QPAYLOAD)tCodeOpenBanner("miss",code);}
@@ -9979,6 +9998,7 @@ if(window.__NOCOURSE){(function(){
   function pkMsg(en,fr){return window.__PKFR?fr:en;}
   function openSet(q,teacher,code){
     try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:teacher?"teacher_code_open":"pack_code_open",event:true});}catch(e){}
+    try{if(teacher&&code&&typeof logCodeOpen==="function")logCodeOpen(code,new URLSearchParams(q).get("course")||"","typed","teacher");}catch(e){}
     var base=location.pathname.substring(0,location.pathname.lastIndexOf("/")+1);
     var p=new URLSearchParams(q);
     p.set("via","code");
