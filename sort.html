@@ -32,6 +32,13 @@
   .v-ok .vnote{color:#1e7d46;}
   .v-bad .vnote{color:#b3261e;}
   .v-arg .vnote{color:#8a5a00;}
+  .misprompt{border:2px solid #b3261e;background:#fff7f5;border-radius:12px;padding:12px 14px;margin:10px 0;}
+  .misprompt p{margin:0 0 8px;line-height:1.5;}
+  .flagnote{font-size:.95rem;background:#fff7e6;border:1px solid #c9a86a;border-radius:8px;padding:8px 10px;margin:6px 0;line-height:1.5;}
+  .rubric{background:#f4f7fb;border:1px solid #d5dce6;border-radius:10px;padding:10px 14px;margin:10px 0;}
+  .rubric h3{margin:2px 0 6px;font-size:1rem;}
+  .rubric ul{margin:0;padding-left:20px;}
+  .rubric li{margin:3px 0;line-height:1.45;}
   textarea{font:inherit;padding:10px 12px;border:1px solid #aeb9c9;border-radius:10px;background:#fff;width:100%;min-height:96px;}
   select{max-width:100%;}
   .maprow{border:1px solid #d5dce6;border-radius:12px;padding:12px 14px;margin:0 0 10px;background:#fff;}
@@ -92,6 +99,7 @@
         <p><strong>Your job:</strong> sort each question into one of the two bins. Drag a card, or tap a card and then tap a bin. Tap a sorted card and then tap the deck to bring it back.</p>
         <div id="soloBoard"></div>
         <p id="soloScore" class="bigstat hidden"></p>
+        <div id="soloPrompts"></div>
         <div class="rowflex">
           <button type="button" class="big" id="checkBtn" disabled>Check my sort</button>
           <button type="button" class="alt hidden" id="adjustBtn">Adjust my sort</button>
@@ -151,9 +159,10 @@
 
 /* ---------------- the deck ----------------
    expert: the expert sort. contested: arguable either way; the
-   expert value is the lean, and the reason says why it leans and
-   why it can be argued. Reasons are written for students and are
-   shown on the summary and on the host's reveal screen. */
+   expert value is kept for the record only, never shown as an
+   answer, and the reason gives both sides of the argument, since
+   either bin can be defended. Reasons are written for students
+   and are shown on the summary and on the host's reveal screen. */
 var STIMULUS = "A company has proposed a tidal power project for a narrow channel near a community in Newfoundland and Labrador. The moving water would turn turbines and generate electricity. At a public meeting, residents raised these eight questions:";
 var CARDS = [
   { id: 1, expert: "sci", contested: false,
@@ -164,10 +173,10 @@ var CARDS = [
     reason: "It asks for something to be built. The answer is a design that meets a need (generating power) within a limit (fish pass through unharmed), not a measurement." },
   { id: 3, expert: "sci", contested: true,
     text: "What effect would slowing the current have on sediment building up near the wharf?",
-    reason: "Expert lean: scientific question. It sounds like design, but it asks what would happen, and that is answered by investigation: measuring and modelling sediment before and after. Nothing has to be built to answer it. It is arguable because its answer would feed design decisions." },
+    reason: "For science: it asks what would happen, and that is settled by investigation, measuring and modelling sediment before and after. For technology: the slowing would be caused by a design, and the answer feeds straight into design decisions about the turbines and the wharf." },
   { id: 4, expert: "tech", contested: true,
     text: "What is the cheapest way to connect the project to the provincial electricity grid?",
-    reason: "Expert lean: technological problem. It sounds like research, but the word cheapest sets a limit, and finding a way to meet a need within limits such as cost and safety is design work. It is arguable because prices, distances and routes still have to be investigated." },
+    reason: "For technology: the word cheapest sets a limit, and finding a way to meet a need within limits such as cost and safety is design work. For science: prices, distances, seabed conditions and power losses all have to be investigated and measured before any way can be compared." },
   { id: 5, expert: "sci", contested: false,
     text: "How much energy is transferred from the moving water to a turbine blade each second?",
     reason: "It asks for a quantity, energy per second, that can be measured and calculated from evidence. Investigation answers it." },
@@ -179,7 +188,7 @@ var CARDS = [
     reason: "It asks for an explanation of something that happens in nature. Evidence and reasoning answer it; nothing needs to be designed." },
   { id: 8, expert: "tech", contested: true,
     text: "How can the community be sure the lights stay on when the tide is slack?",
-    reason: "Expert lean: technological problem. It is phrased as a question, but it names a need: reliable power. Meeting that need calls for a designed solution, such as storage or a backup supply, within cost and safety limits. It is arguable because the size of the gap at slack tide is a scientific measurement." }
+    reason: "For science: how long the slack lasts and how much power is missing are measurements, settled by investigating the tide. For technology: it names a need, reliable power, and meeting that need calls for a designed solution, such as storage or a backup supply, within cost and safety limits." }
 ];
 var CARD = {};
 CARDS.forEach(function (c) { CARD[c.id] = c; });
@@ -283,13 +292,38 @@ function createBoard(el, onChange) {
   };
 }
 
+/* ---------------- the rubric ----------------
+   Shown above the work in each follow-through step, and again on
+   the printable summary, so the student writing and anyone reading
+   the printout judge the work by the same standard. */
+var RUBRIC_DEFENCE = [
+  "It says what would settle the question: the investigation or evidence for a scientific question; the need to meet and the limits to respect for a technological problem.",
+  "It points to the words of this question, not just its topic.",
+  "On an arguable question, it names the strongest reason for the other side, and says why yours still holds."
+];
+var RUBRIC_REWRITE = [
+  "It changes the kind of question, not just the wording.",
+  "The scientific version asks something investigation and evidence could answer.",
+  "The technological version names a need and at least one limit a solution has to respect.",
+  "The topic stays the same; only the question changes."
+];
+function rubricBlock(title, items) {
+  return '<div class="rubric"><h3>' + title + "</h3><ul>" +
+    items.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></div>";
+}
+
 /* ---------------- the follow-through (defence and rewrites) ----------------
    Shared by solo mode and by class teams after release. sortMap is
    the student's or team's own final sort ({cardId: "sci"|"tech"});
    the pickers offer their own lists first, falling back to the
    expert list for a category they left empty. onFinish(work) runs
-   once, when the summary has been rendered. */
-function createFollow(el, sortMap, onFinish) {
+   once, when the summary has been rendered. flags (solo mode only)
+   names cards the student kept against the expert sort at the
+   check: a flagged card is pre-selected in the defence picker for
+   the bin the student placed it in, with the expert's reason shown
+   as the position the defence has to answer. */
+function createFollow(el, sortMap, onFinish, flags) {
+  flags = flags || {};
   function ownList(bin) { return CARDS.filter(function (c) { return sortMap[c.id] === bin; }); }
   function pickerList(bin) {
     var own = ownList(bin);
@@ -300,17 +334,34 @@ function createFollow(el, sortMap, onFinish) {
       return '<option value="' + c.id + '"' + (c.id === sel ? " selected" : "") + ">Q" + c.id + ": " + esc(c.text) + "</option>";
     }).join("");
   }
+  function flaggedIn(bin) {
+    return CARDS.filter(function (c) { return flags[c.id] && sortMap[c.id] === bin; });
+  }
+  function preSel(bin) {
+    var f = flaggedIn(bin);
+    return f.length ? f[0].id : undefined;
+  }
+  function flagNotes(bin) {
+    return flaggedIn(bin).map(function (c) {
+      var other = c.expert === "tech" ? "technological problems" : "scientific questions";
+      return '<p class="flagnote">Q' + c.id + ": The expert sort puts this one with the " + other + ": " +
+        esc(c.reason) + " Your defence has to answer that.</p>";
+    }).join("");
+  }
   var work = { defSci: null, defTech: null, rwSci: null, rwTech: null };
 
   function stepDefence() {
     el.innerHTML = '<div class="card"><h2>Defend two of your choices</h2>' +
       '<p class="kv">The sorting decisions are the learning; now put two of them into words.</p>' +
+      rubricBlock("A good defence", RUBRIC_DEFENCE) +
       '<label class="f" for="defSciPick">One question from the scientific questions</label>' +
-      '<select id="defSciPick">' + options(pickerList("sci")) + "</select>" +
+      '<select id="defSciPick">' + options(pickerList("sci"), preSel("sci")) + "</select>" +
+      flagNotes("sci") +
       '<label class="f" for="defSciText">What makes it answerable by science? Say what investigation and evidence could settle.</label>' +
       '<textarea id="defSciText" placeholder="This is a scientific question because..."></textarea>' +
       '<label class="f" for="defTechPick">One question from the technological problems</label>' +
-      '<select id="defTechPick">' + options(pickerList("tech")) + "</select>" +
+      '<select id="defTechPick">' + options(pickerList("tech"), preSel("tech")) + "</select>" +
+      flagNotes("tech") +
       '<label class="f" for="defTechText">What makes it a problem for design? Say what need it names, and the limits a solution has to respect.</label>' +
       '<textarea id="defTechText" placeholder="This is a technological problem because..."></textarea>' +
       '<p id="defMsg"></p>' +
@@ -326,6 +377,7 @@ function createFollow(el, sortMap, onFinish) {
   function stepRewrite() {
     el.innerHTML = '<div class="card"><h2>Rewrite two questions, one in each direction</h2>' +
       '<p class="kv">Changing the kind of question being asked is the real test of the distinction.</p>' +
+      rubricBlock("A good rewrite", RUBRIC_REWRITE) +
       '<label class="f" for="rwSciPick">Pick one of the scientific questions and rewrite it as a technological problem</label>' +
       '<select id="rwSciPick">' + options(pickerList("sci"), work.defSci.card) + "</select>" +
       '<label class="f" for="rwSciText">Your rewrite: a need to meet, calling for a designed solution within limits</label>' +
@@ -358,7 +410,7 @@ function renderSummary(sortMap, work) {
   var rows = CARDS.map(function (c) {
     var mine = sortMap[c.id] ? BINS[sortMap[c.id]].name : "Not sorted";
     return "<tr><td><strong>Q" + c.id + ".</strong> " + esc(c.text) + "</td><td>" + mine + "</td><td>" +
-      BINS[c.expert].name + (c.contested ? " (lean)" : "") + "</td><td>" + verdict(c) + "</td><td>" + esc(c.reason) + "</td></tr>";
+      (c.contested ? "Arguable: either bin, with a defence" : BINS[c.expert].name) + "</td><td>" + verdict(c) + "</td><td>" + esc(c.reason) + "</td></tr>";
   }).join("");
   function workBlock(title, item, label) {
     if (!item) return "";
@@ -368,6 +420,9 @@ function renderSummary(sortMap, work) {
     "<h3>Your sort beside the expert sort</h3>" +
     "<table><tr><th>Question</th><th>Your sort</th><th>Expert sort</th><th></th><th>Why</th></tr>" + rows + "</table>" +
     "<p class='kv'>The three arguable questions (Q3, Q4 and Q8) have no single right bin. What counts is whether the defence holds up.</p>" +
+    "<h3>Judging this work</h3>" +
+    rubricBlock("A good defence", RUBRIC_DEFENCE) +
+    rubricBlock("A good rewrite", RUBRIC_REWRITE) +
     workBlock("Defence: a scientific question", work.defSci, "You defended") +
     workBlock("Defence: a technological problem", work.defTech, "You defended") +
     workBlock("Rewrite: science into technology", work.rwSci, "Original") +
@@ -380,21 +435,29 @@ function renderSummary(sortMap, work) {
    Everything runs on the device: no relay, no storage, nothing
    sent anywhere beyond the anonymous counts. */
 var Solo = {
-  board: null, finished: false,
+  board: null, finished: false, flags: {}, verdictMap: null, clean: 0, cleanRight: 0,
   start: function () {
     show("soloView");
     $("soloStim").textContent = STIMULUS;
     $("soloFollow").innerHTML = "";
     $("summarySection").classList.add("hidden");
     this.finished = false;
+    this.flags = {};
+    this.verdictMap = null;
+    $("soloPrompts").innerHTML = "";
     this.board = createBoard($("soloBoard"), function () {
       $("checkBtn").disabled = !Solo.board.allPlaced();
     });
     $("checkBtn").disabled = true;
+    $("checkBtn").classList.remove("hidden");
     $("soloScore").classList.add("hidden");
     $("adjustBtn").classList.add("hidden");
     $("toFollowBtn").classList.add("hidden");
     $("soloSortWrap").classList.remove("hidden");
+  },
+  scoreText: function () {
+    return "You matched the expert sort on " + this.cleanRight + " of the " + this.clean +
+      " clear questions. The other three are arguable either way: what counts is the defence you are about to write.";
   },
   check: function () {
     var p = this.board.getPlacement(), v = {}, clean = 0, cleanRight = 0;
@@ -404,16 +467,59 @@ var Solo = {
       if (p[c.id] === c.expert) { v[c.id] = "ok"; cleanRight++; }
       else v[c.id] = "bad";
     });
+    this.verdictMap = v;
+    this.clean = clean;
+    this.cleanRight = cleanRight;
+    this.flags = {};
     this.board.setVerdicts(v);
     this.board.setLocked(true);
-    $("soloScore").textContent = "You matched the expert sort on " + cleanRight + " of the " + clean +
-      " clear questions. The other three are arguable either way: what counts is the defence you are about to write.";
+    $("soloScore").textContent = this.scoreText();
     $("soloScore").classList.remove("hidden");
     $("checkBtn").classList.add("hidden");
     $("adjustBtn").classList.remove("hidden");
     $("toFollowBtn").classList.remove("hidden");
+    this.renderPrompts();
+  },
+  /* One defend-or-move prompt per clean card placed in the wrong
+     bin. Contested cards never get one: either bin can be defended,
+     so there is nothing to move toward. */
+  renderPrompts: function () {
+    var self = this, wrap = $("soloPrompts"), p = this.board.getPlacement();
+    var bad = CARDS.filter(function (c) { return !c.contested && p[c.id] !== c.expert; });
+    wrap.innerHTML = bad.map(function (c) {
+      var mine = p[c.id] === "tech" ? "technological problems" : "scientific questions";
+      var theirs = c.expert === "tech" ? "technological problems" : "scientific questions";
+      return '<div class="misprompt" data-prompt="' + c.id + '"><p>You put Q' + c.id + " with the " + mine +
+        ". The expert sort puts it with the " + theirs + ": " + esc(c.reason) + "</p>" +
+        '<div class="rowflex"><button type="button" data-move="' + c.id + '">Move it</button>' +
+        '<button type="button" data-keep="' + c.id + '">Keep it and defend it</button></div></div>';
+    }).join("");
+    wrap.querySelectorAll("[data-move]").forEach(function (btn) {
+      btn.addEventListener("click", function () { self.moveCard(+btn.getAttribute("data-move")); });
+    });
+    wrap.querySelectorAll("[data-keep]").forEach(function (btn) {
+      btn.addEventListener("click", function () { self.keepCard(+btn.getAttribute("data-keep")); });
+    });
+  },
+  moveCard: function (id) {
+    var p = this.board.getPlacement();
+    p[id] = CARD[id].expert;
+    this.board.setPlacement(p);
+    this.verdictMap[id] = "ok";
+    this.board.setVerdicts(this.verdictMap);
+    this.cleanRight++;
+    $("soloScore").textContent = this.scoreText();
+    var node = $("soloPrompts").querySelector('[data-prompt="' + id + '"]');
+    if (node) node.remove();
+  },
+  keepCard: function (id) {
+    this.flags[id] = true;
+    var node = $("soloPrompts").querySelector('[data-prompt="' + id + '"]');
+    if (node) node.remove();
   },
   adjust: function () {
+    this.flags = {};
+    $("soloPrompts").innerHTML = "";
     this.board.clearVerdicts();
     this.board.setLocked(false);
     $("soloScore").classList.add("hidden");
@@ -427,7 +533,7 @@ var Solo = {
     $("soloSortWrap").classList.add("hidden");
     createFollow($("soloFollow"), p, function () {
       if (!Solo.finished) { Solo.finished = true; countEvent("sort_solo_finish"); }
-    });
+    }, this.flags);
   }
 };
 
@@ -633,7 +739,7 @@ var Host = {
 function expertTableHtml() {
   var rows = CARDS.map(function (c) {
     return "<tr><td><strong>Q" + c.id + ".</strong> " + esc(c.text) + "</td><td>" +
-      BINS[c.expert].name + (c.contested ? " (lean)" : "") + "</td><td>" + esc(c.reason) + "</td></tr>";
+      (c.contested ? "Arguable: either bin, with a defence" : BINS[c.expert].name) + "</td><td>" + esc(c.reason) + "</td></tr>";
   }).join("");
   return "<table><tr><th>Question</th><th>Expert sort</th><th>Why</th></tr>" + rows + "</table>";
 }
