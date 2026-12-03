@@ -4907,6 +4907,83 @@ window.COURSES = {
     "7": ["7.1", "7.2", "7.3", "7.4", "7.5", "7.6", "7.7"]
   },
 
+  /* Topic map, 2026-12-02 (Topic-Map-Math-1201-DRAFT-2026-12-02.md,
+     v3 as amended by Jason's rulings of Dec 2, 2026, and landed
+     the same day on his approval). Sources: the registry in this
+     record (units, indicators), the CDLI course shell
+     (Mathematics 1201 - CDLI, org unit 174613; within-unit
+     sequence) and Foundations and Pre-Calculus Mathematics 10
+     (topic names and sequence). The curriculum guide's Course
+     Sequence sets the unit order and hours only, so it is not a
+     within-unit sequence source. Within-unit order follows the
+     shell and the textbook throughout, except Unit 3, which
+     keeps a blocked order (multiplying first, then the factoring
+     strand) on Jason's ruling. A bank question's topic derives
+     from its indicator, so no bank entry needs retagging.
+     Many-to-many is allowed: 1.15 and 3.11 each sit in two
+     topics and 7.4 sits in three. The map carries all 118
+     registered codes in 122 placements across 43 topics. The
+     practice picker's topic view reads this map. */
+  topicMap: {
+    "1": [
+      { title: "Imperial measures of length", indicators: ["5.10", "5.11"] },
+      { title: "Measuring length and distance", indicators: ["5.12", "5.13", "5.14", "5.15"] },
+      { title: "Relating SI and imperial units: converting measurements", indicators: ["6.1", "6.2", "6.3", "6.4"] },
+      { title: "Surface area of 3-D objects", indicators: ["5.1", "5.2", "5.3"] },
+      { title: "Volume of 3-D objects", indicators: ["5.4", "5.5", "5.6"] },
+      { title: "Surface area and volume of a sphere", indicators: ["5.7", "5.8"] },
+      { title: "Solving problems involving objects: composite 3-D objects", indicators: ["5.9"] }
+    ],
+    "2": [
+      { title: "Factors and multiples of whole numbers: prime factors, greatest common factors and least common multiples", indicators: ["1.12", "1.13", "1.14", "1.15"] },
+      { title: "Estimating roots: perfect squares, perfect cubes and their roots", indicators: ["1.8", "1.9", "1.10", "1.15"] },
+      { title: "Irrational numbers and the real number system", indicators: ["1.18", "1.19", "1.20", "1.21", "1.22"] },
+      { title: "Mixed and entire radicals", indicators: ["1.1", "1.16", "1.17"] },
+      { title: "Fractional exponents and radicals", indicators: ["1.2", "1.3"] },
+      { title: "Negative exponents and reciprocals", indicators: ["1.5"] },
+      { title: "Applying the exponent laws", indicators: ["1.4", "1.6", "1.7"] }
+    ],
+    "3": [
+      { title: "Multiplying polynomials", indicators: ["3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7"] },
+      { title: "Common factors of a polynomial", indicators: ["3.8", "3.9", "3.10"] },
+      { title: "Factoring trinomials of the form x² + bx + c", indicators: ["3.11", "3.12"] },
+      { title: "Factoring trinomials of the form ax² + bx + c", indicators: ["3.11", "3.13"] },
+      { title: "Factoring special polynomials: difference of squares", indicators: ["3.14"] }
+    ],
+    "4": [
+      { title: "Representing relations", indicators: ["4.4"] },
+      { title: "Properties of functions", indicators: ["4.5", "4.6", "4.7", "4.8"] },
+      { title: "Function notation", indicators: ["4.45", "4.46", "4.47", "4.48", "4.49"] },
+      { title: "Interpreting and sketching graphs", indicators: ["4.1", "4.2", "4.3"] },
+      { title: "Domain and range: graphing data and graphs of relations and functions", indicators: ["4.9", "4.10", "4.11", "4.12"] },
+      { title: "Properties of linear relations", indicators: ["4.13", "4.14", "4.15", "4.16", "4.37"] },
+      { title: "Interpreting graphs of linear functions: rate of change and intercepts", indicators: ["4.19", "4.28", "4.29", "4.30", "4.31", "4.32"] }
+    ],
+    "5": [
+      { title: "Slope of a line", indicators: ["4.18", "4.20", "4.21", "4.22", "4.23", "4.24", "4.25", "4.27"] },
+      { title: "Slopes of parallel and perpendicular lines", indicators: ["4.26"] },
+      { title: "Slope-intercept form of the equation for a linear function", indicators: ["4.17", "4.33", "4.41"] },
+      { title: "Slope-point form: writing equations of linear relations", indicators: ["4.42", "4.43", "4.44"] },
+      { title: "General form and graphing linear relations", indicators: ["4.34", "4.35", "4.36", "4.38", "4.39", "4.40"] }
+    ],
+    "6": [
+      { title: "Developing systems of linear equations", indicators: ["4.50", "4.51", "4.52"] },
+      { title: "Solving a system of linear equations graphically", indicators: ["4.53"] },
+      { title: "Solving a system of linear equations algebraically: substitution and elimination", indicators: ["4.55", "4.56"] },
+      { title: "Properties of systems of linear equations", indicators: ["4.57"] },
+      { title: "Solving problems involving systems of linear equations", indicators: ["4.54"] }
+    ],
+    "7": [
+      { title: "The tangent ratio", indicators: ["7.1", "7.2"] },
+      { title: "Using the tangent ratio to calculate lengths", indicators: ["7.4"] },
+      { title: "Measuring an inaccessible height", indicators: ["7.5"] },
+      { title: "The sine and cosine ratios", indicators: ["7.4"] },
+      { title: "Using the sine and cosine ratios to calculate lengths and angles", indicators: ["7.3", "7.4"] },
+      { title: "Applying the trigonometric ratios: solving right triangles", indicators: ["7.6"] },
+      { title: "Solving problems involving more than one right triangle", indicators: ["7.7"] }
+    ]
+  },
+
   /* Presets, from the standalone builder markup (the preset
      buttons, lines 286 to 288) and their handlers (lines 8127
      to 8129): the mid preset selects Units 1 to 3 and the final
