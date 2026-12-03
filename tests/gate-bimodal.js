@@ -146,7 +146,7 @@ const EXPECT_BIMODAL = { /* course: [class a count, class b count] */
   "math-9": [125, 38] /* Nov 26, 2026: u2-gap-cylinder-sa-mc removed (ruling 2 duplicate), class a count 126 to 125; ruling 5 the same day removed u9-self-assessment (indicators 11.7 to 11.10 out of scope), class b count 39 to 38 */, "math-9-fr": [69, 39] /* Nov 26, 2026: French port of ruling 5 removed u9-self-assessment (class b), 40 to 39; see the math-9 note */, "math-1201": [69, 60], "math-1202": [115, 43],
   "math-8": [136, 19], "math-8-fr": [64, 34],
   "math-7": [249, 23], "math-7-fr": [99, 27] /* Nov 26, 2026: French port of the Math 7 audit removals took out u2-gap-order-ops-sr (class a), 100 to 99 */,
-  "math-2200": [54, 62], "math-2201": [121, 112], "math-3200": [46, 62], /* 61 to 62 on Nov 25, 2026: u6-why-insufficient registered class b under Route 1 of the Math 3200 written Level 3 strengthening plan */
+  "math-2200": [54, 62], "math-2201": [121, 112], "math-3200": [46, 64], /* 61 to 62 on Nov 25, 2026: u6-why-insufficient registered class b under Route 1 of the Math 3200 written Level 3 strengthening plan; 62 to 64 on Dec 3, 2026: u4-conversion-error and u4-point-ratio-error registered class b in the trig equation fix batch split of u4-error-analysis */
   "math-3201": [39, 47], "math-3208": [51, 67], "chem-3202": [85, 70],
   "bio-2201": [268, 79], "bio-3201": [209, 52],
   "sci-7": [55, 146], "sci-8": [67, 147], "sci-8-fr": [78, 142],
@@ -172,7 +172,9 @@ function extractFn(src, name) {
   for (let j = i; j < src.length; j++) { if (src[j] === "{") depth++; else if (src[j] === "}") { depth--; if (depth === 0) return src.slice(start, j + 1); } }
   throw new Error("unbalanced " + name);
 }
-for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "bimodalClass", "stripQ", "composeExam", "testMapList", "testPlanFor", "isPK", "drawSet", "drawSheetSet"]) eval(extractFn(html, n));
+/* December 2, 2026: drawSet now ends in the ramp ordering, so its
+   helpers are extracted too. */
+for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "bimodalClass", "stripQ", "composeExam", "testMapList", "testPlanFor", "isPK", "drawSet", "drawSheetSet", "spreadOrder", "grainIndexFor", "rampSortItems", "topicGrainList", "topicMapOf", "topicInds"]) eval(extractFn(html, n));
 var BANK = [];
 function E(id, unit, indicators, level, kind, gen, hints) { var e = { id, unit, indicators, level, kind, gen }; if (hints) { e.hint1 = hints[0] || ""; e.hint2 = hints[1] || ""; } BANK.push(e); }
 var CR_MARKS = {}, BIMODAL = {};
@@ -329,7 +331,10 @@ ok(testCount >= 95, "mapped tests swept: " + testCount);
 for (const cid of ["math-2201", "math-9", "chem-3202"]) {
   loadBank(cid);
   const units = [...new Set(BANK.map(e => e.unit))].sort((a, b) => a - b).slice(0, 3);
-  const base = { units, inds: [], mix: [20, 60, 20], order: "unit", midCap: false, finalCap: false };
+  /* December 2, 2026: these are legacy-shape sheet settings (the
+     two-count form old links restore), flagged as applyURL flags
+     them; the cases keep verifying the legacy draw's discipline. */
+  const base = { units, inds: [], mix: [20, 60, 20], order: "unit", midCap: false, finalCap: false, sheetLegacy: true };
   let s = Object.assign({}, base, { mcCount: 0, ncCount: 10, bimodal: false });
   let r = drawSheetSet(s);
   ok(r.items.every(q => q.type !== "mc"), cid + ": choices-off constructed sheet carries no multiple-choice item");

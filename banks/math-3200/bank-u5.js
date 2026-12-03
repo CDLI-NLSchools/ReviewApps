@@ -24,6 +24,10 @@
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // BIMODAL: u5-eq-from-graph=a
 // BIMODAL: u5-tan-graph=a
+// Trig equation fix batch, December 3, 2026: u6-approx-solutions
+// moved in from Unit 6 (audit M2); its marks registration moves
+// with it.
+// CRMARKS: u6-approx-solutions=2
 /* ================= Unit 5: Trigonometric Functions and Graphs ================= */
 /* ================= Unit 5: Trigonometric Functions and Graphs ================= */
 /* Helpers are prefixed u5. Angles are in degrees unless a question says radians. */
@@ -79,6 +83,7 @@ function u5SetStr(xs){
   return "\\(\\{"+xs.map(function(x){return fmt(x)+"^\\circ";}).join(", ")+"\\}\\)";
 }
 
+// LEVELBASIS: u5-base-graph=direct recall
 E("u5-base-graph",5,["7.20","7.21"],1,"var",varset([
   function(){
     var q=mcq("What is the <b>period</b> of the function shown?",
@@ -114,6 +119,7 @@ E("u5-base-graph",5,["7.20","7.21"],1,"var",varset([
     q.figure=u5Plot(u5Fn(1,"cos",1,0,0),0,720,-1.6,1.6,{gx:90,gy:1,labelX:true,labelY:true});
     return q;}
 ]));
+// LEVELBASIS: u5-amplitude-a=direct recall
 E("u5-amplitude-a",5,["7.22"],1,"gen",function(){
   var trig=pick(["sin","cos"]),aS=pick([-9,-8,-7,-6,-5,-4,-3,-2,2,3,4,5,6,7,8,9]),b=pick([1,2,3]);
   var A=Math.abs(aS),bLab=(b===1?"":""+b);
@@ -123,6 +129,7 @@ E("u5-amplitude-a",5,["7.22"],1,"gen",function(){
     "The amplitude is the absolute value of the coefficient of the trigonometric function: \\(|"+aS+"| = "+A+"\\). The sign only reflects the graph, and the "+b+" inside the argument affects the period, not the amplitude. The amplitude is <b>"+A+"</b>.",
     {trig:trig,aS:aS,b:b});
 });
+// LEVELBASIS: u5-shift-k=one cued step
 E("u5-shift-k",5,["7.24"],1,"gen",function(){
   var trig=pick(["sin","cos"]),k=pick([-5,-4,-3,-2,-1,1,2,3,4,5]),ask=pick(["midline","max","min","range"]);
   var eq=u5Eq(1,trig,"",0,k);
@@ -155,6 +162,7 @@ E("u5-shift-k",5,["7.24"],1,"gen",function(){
     "The base function takes values from -1 to 1. Shifting "+(k>0?"up":"down")+" by "+Math.abs(k)+" moves the whole band: the lowest value is \\(-1 + ("+k+") = "+(k-1)+"\\) and the highest is \\(1 + ("+k+") = "+(k+1)+"\\). The range is <b>\\(["+(k-1)+", "+(k+1)+"]\\)</b>.",
     {trig:trig,k:k,ask:ask});
 });
+// LEVELBASIS: u5-period-b=one cued step
 E("u5-period-b",5,["7.23"],1,"gen",function(){
   var trig=pick(["sin","cos"]);
   if(Math.random()<0.25){
@@ -179,6 +187,7 @@ E("u5-period-b",5,["7.23"],1,"gen",function(){
     "The period is set by the coefficient of \\(x\\): \\[ \\begin{aligned} \\text{period} &= \\frac{360^\\circ}{b} \\\\ &= \\frac{360^\\circ}{"+(b===0.5?"\\frac{1}{2}":(b===1/3?"\\frac{1}{3}":b))+"} \\\\ &= "+P+"^\\circ \\end{aligned} \\] The amplitude and the vertical shift do not change the period. The period is <b>"+P+"°</b>.",
     {trig:trig,b:b,a:a,k:k,mode:"deg"});
 });
+// LEVELBASIS: u5-phase-h=direct recall
 E("u5-phase-h",5,["7.25"],1,"gen",function(){
   var trig=pick(["sin","cos"]),h=pick([15,30,45,60,90,-15,-30,-45,-60,-90]),b=pick([1,2,3]);
   var bLab=(b===1?"":""+b),A=Math.abs(h);
@@ -190,6 +199,7 @@ E("u5-phase-h",5,["7.25"],1,"gen",function(){
     "In the form \\(\\"+trig+" "+(b===1?"":b)+"(x - h)\\), the value \\(h = "+h+"^\\circ\\) is the phase shift. A positive \\(h\\) moves the graph to the right, and a negative \\(h\\) moves it to the left. Here the graph is <b>shifted "+A+"° to the "+dir+"</b>.",
     {trig:trig,h:h,b:b});
 });
+// LEVELBASIS: u5-characteristics=direct recall
 E("u5-characteristics",5,["7.27"],1,"gen",function(){
   var trig=pick(["sin","cos"]),a=pick([2,3,4]),b=pick([1,2]),h=pick([-60,-30,0,30,60]),k=pick([-2,-1,0,1,2,3]);
   var ask=pick(["amplitude","period","midline","range","phase"]);
@@ -226,6 +236,7 @@ E("u5-characteristics",5,["7.27"],1,"gen",function(){
   q.figure=u5Plot(fn,0,540,Math.min(k-a-1,-2),Math.max(k+a+1,2),{gx:90,gy:1,labelX:true,labelY:true});
   return q;
 });
+// LEVELBASIS: u5-eq-from-graph=taught procedure, multi-step
 E("u5-eq-from-graph",5,["7.28"],2,"gen",function(){
   var trig=pick(["sin","cos"]),a=pick([2,3,4]),b=pick([1,2]);
   var k=pick([-3,-2,-1,1,2,3]);var tries=0;
@@ -242,6 +253,7 @@ E("u5-eq-from-graph",5,["7.28"],2,"gen",function(){
   q.figure=u5Plot(u5Fn(a,trig,b,0,k),0,720,Math.min(k-a-1,-2),Math.max(k+a+1,2),{gx:90,gy:1,labelX:true,labelY:true});
   return q;
 });
+// LEVELBASIS: u5-key-points=one cued step
 E("u5-key-points",5,["7.26"],1,"gen",function(){
   var trig=pick(["sin","cos"]),a=pick([2,3,4,5]),b=pick([1,2,3]),h=pick([-30,0,30,60]),k=pick([-3,-2,-1,0,1,2,3]);
   var eq=u5Eq(a,trig,(b===1?"":""+b),h,k),ask=pick(["max","min","firstmax"]);
@@ -265,6 +277,7 @@ E("u5-key-points",5,["7.26"],1,"gen",function(){
     "The maximum occurs where the argument of the "+(trig==="sin"?"sine":"cosine")+" equals "+(trig==="sin"?"\\(90^\\circ\\)":"\\(0^\\circ\\)")+" (or a full cycle later): \\[ \\begin{aligned} "+b+"(x "+(h>=0?"- "+h:"+ "+(-h))+") &= "+(trig==="sin"?"90":"0")+"^\\circ \\\\ x &= "+x+"^\\circ \\end{aligned} \\] The smallest such value with \\(x \\ge 0^\\circ\\) is <b>"+x+"°</b>.",
     {trig:trig,a:a,b:b,h:h,k:k,ask:ask});
 });
+// LEVELBASIS: u5-tan-features=taught procedure, multi-step
 E("u5-tan-features",5,["7.32","7.33"],2,"gen",function(){
   var b=pick([1,2]),s=pick([1,-1]),h=pick([0,30]),L=pick([360,540,720,900]);
   var ask=pick(["period","asymcount","zerocount","range","domain"]);
@@ -311,6 +324,7 @@ E("u5-tan-features",5,["7.32","7.33"],2,"gen",function(){
     "Tangent is undefined where its argument equals \\(90^\\circ + 180^\\circ n\\). Solving \\("+b+"(x - "+h+"^\\circ) = 90^\\circ + 180^\\circ n\\) gives \\(x = "+fmt(st)+"^\\circ + "+fmt(step)+"^\\circ n\\), and these values are excluded from the domain: <b>"+corr+"</b>.",
     {b:b,s:s,h:h,ask:ask});
 });
+// LEVELBASIS: u5-which-solution=shortcut test
 E("u5-which-solution",5,["7.36","7.35"],1,"gen",function(){
   var trig=pick(["sin","cos"]);
   if(Math.random()<0.55){
@@ -350,6 +364,7 @@ E("u5-which-solution",5,["7.36","7.35"],1,"gen",function(){
     "Using the inverse function, one solution is \\(x = \\"+trig+"^{-1}("+c2+") \\approx "+fmt(chosen2,1)+"^\\circ\\), which rounds to <b>"+corr2+"°</b>. (A calculator or a graph gives this approximate value; the equation has no exact special-angle solution.)",
     {trig:trig,c:c2,fam:"approx"});
 });
+// LEVELBASIS: u5-solve-set=taught procedure, multi-step
 E("u5-solve-set",5,["7.34"],2,"gen",function(){
   var trig,b,sgn,c,D,S,candSets,tries=0;
   function sStr(arr){return u5SetStr(arr);}
@@ -387,6 +402,53 @@ E("u5-solve-set",5,["7.34"],2,"gen",function(){
     "First solve on one cycle, then account for the coefficient of \\(x\\): \\[ \\begin{aligned} \\"+trig+" "+(b===1?"":b)+"x &= "+(sgn===1?c.lab:negLab)+" \\\\ x &= "+S.map(function(v){return fmt(v)+"^\\circ";}).join(", ")+" \\end{aligned} \\] Checking each listed value in the original equation confirms the solution set <b>"+sStr(S)+"</b>.",
     {trig:trig,b:b,sgn:sgn,c:c.lab,D:D});
 });
+/* Moved from Unit 6, December 3, 2026 (trig equation fix batch, audit
+   M2): 7.35 is registered in Unit 5, and the entry's graphical first
+   degree solving takes the Unit 5 treatment. Mathematics unchanged. */
+/* ---- 7.35: approximate solutions from a graphed intersection ---- */
+// LEVELBASIS: u6-approx-solutions=one cued step
+E("u6-approx-solutions", 5, ["7.35"], 1, "gen", function () {
+  var rad = Math.random() < 0.45;
+  var fam = pick(["sinP", "sinN", "cos", "tanP", "tanN", "sin2"]);
+  function r1(x) { return Math.round(x * 10) / 10; }
+  function r2(x) { return Math.round(x * 100) / 100; }
+  var fnName, c, x1, partner, solWhy, askTail;
+  if (!rad) {
+    if (fam === "sinP") { x1 = r1(rf(8, 82)); fnName = "\\sin\\theta"; c = Math.sin(x1 * Math.PI / 180); partner = 180 - x1;
+      solWhy = "The sine graph reaches the same height again in the second quadrant, at the supplement of the first angle: \\(180^\\circ - " + fmt(x1, 1) + "^\\circ = " + fmt(partner, 1) + "^\\circ\\)."; }
+    else if (fam === "sinN") { x1 = r1(rf(190, 262)); fnName = "\\sin\\theta"; c = Math.sin(x1 * Math.PI / 180); partner = 540 - x1;
+      solWhy = "For a negative height, the two crossings of the sine graph are symmetric about \\(270^\\circ\\), so they add to \\(540^\\circ\\): \\(540^\\circ - " + fmt(x1, 1) + "^\\circ = " + fmt(partner, 1) + "^\\circ\\)."; }
+    else if (fam === "cos") { x1 = Math.random() < 0.5 ? r1(rf(8, 80)) : r1(rf(100, 172)); fnName = "\\cos\\theta"; c = Math.cos(x1 * Math.PI / 180); partner = 360 - x1;
+      solWhy = "The cosine graph is symmetric about \\(180^\\circ\\), so its two crossings of a horizontal line add to \\(360^\\circ\\): \\(360^\\circ - " + fmt(x1, 1) + "^\\circ = " + fmt(partner, 1) + "^\\circ\\)."; }
+    else if (fam === "tanP") { x1 = r1(rf(8, 80)); fnName = "\\tan\\theta"; c = Math.tan(x1 * Math.PI / 180); partner = x1 + 180;
+      solWhy = "Tangent repeats every \\(180^\\circ\\), so the other crossing is \\(180^\\circ\\) later: \\(" + fmt(x1, 1) + "^\\circ + 180^\\circ = " + fmt(partner, 1) + "^\\circ\\)."; }
+    else if (fam === "tanN") { x1 = r1(rf(100, 172)); fnName = "\\tan\\theta"; c = Math.tan(x1 * Math.PI / 180); partner = x1 + 180;
+      solWhy = "Tangent repeats every \\(180^\\circ\\), so the other crossing is \\(180^\\circ\\) later: \\(" + fmt(x1, 1) + "^\\circ + 180^\\circ = " + fmt(partner, 1) + "^\\circ\\)."; }
+    else { x1 = r1(rf(4, 44)); fnName = "\\sin 2\\theta"; c = Math.sin(2 * x1 * Math.PI / 180); partner = 90 - x1;
+      solWhy = "For \\(\\sin 2\\theta\\), the first two crossings come from \\(2\\theta\\) values that are supplementary, so the \\(\\theta\\) values add to \\(90^\\circ\\): \\(90^\\circ - " + fmt(x1, 1) + "^\\circ = " + fmt(partner, 1) + "^\\circ\\)."; }
+    askTail = fam === "sin2" ? "the next larger intersection point" : "the other intersection point";
+    return numq("A graphing utility shows that the graphs of \\(y = " + fnName + "\\) and \\(y = " + fmt(c, 2) + "\\) intersect at \\(\\theta \\approx " + fmt(x1, 1) + "^\\circ\\). What is " + askTail + " in \\([0^\\circ, 360^\\circ)\\), in degrees?",
+      Math.round(partner * 10) / 10, 0.15,
+      solWhy + " The value is <b>" + fmt(partner, 1) + "°</b>.",
+      { fam: fam, x1: x1, rad: false });
+  }
+  if (fam === "sin2") { x1 = r2(rf(0.08, 0.7)); fnName = "\\sin 2\\theta"; c = Math.sin(2 * x1); partner = Math.PI / 2 - x1;
+    solWhy = "For \\(\\sin 2\\theta\\), the first two crossings come from \\(2\\theta\\) values that are supplementary, so the \\(\\theta\\) values add to \\(\\frac{\\pi}{2}\\): \\(\\frac{\\pi}{2} - " + fmt(x1, 2) + " \\approx " + fmt(partner, 2) + "\\)."; }
+  else if (fam === "sinP") { x1 = r2(rf(0.15, 1.35)); fnName = "\\sin\\theta"; c = Math.sin(x1); partner = Math.PI - x1;
+    solWhy = "The sine graph reaches the same height again in the second quadrant, at the supplement of the first angle: \\(\\pi - " + fmt(x1, 2) + " \\approx " + fmt(partner, 2) + "\\)."; }
+  else if (fam === "sinN") { x1 = r2(rf(3.35, 4.55)); fnName = "\\sin\\theta"; c = Math.sin(x1); partner = 3 * Math.PI - x1;
+    solWhy = "For a negative height, the two crossings of the sine graph are symmetric about \\(\\frac{3\\pi}{2}\\), so they add to \\(3\\pi\\): \\(3\\pi - " + fmt(x1, 2) + " \\approx " + fmt(partner, 2) + "\\)."; }
+  else if (fam === "cos") { x1 = Math.random() < 0.5 ? r2(rf(0.15, 1.35)) : r2(rf(1.8, 2.95)); fnName = "\\cos\\theta"; c = Math.cos(x1); partner = 2 * Math.PI - x1;
+    solWhy = "The cosine graph is symmetric about \\(\\pi\\), so its two crossings of a horizontal line add to \\(2\\pi\\): \\(2\\pi - " + fmt(x1, 2) + " \\approx " + fmt(partner, 2) + "\\)."; }
+  else { x1 = Math.random() < 0.5 ? r2(rf(0.15, 1.35)) : r2(rf(1.8, 2.95)); fnName = "\\tan\\theta"; c = Math.tan(x1); partner = x1 + Math.PI;
+    solWhy = "Tangent repeats every \\(\\pi\\), so the other crossing is \\(\\pi\\) later: \\(" + fmt(x1, 2) + " + \\pi \\approx " + fmt(partner, 2) + "\\)."; }
+  return numq("A graphing utility shows that the graphs of \\(y = " + fnName + "\\) and \\(y = " + fmt(c, 2) + "\\) intersect at \\(\\theta \\approx " + fmt(x1, 2) + "\\). What is " + (fam === "sin2" ? "the next larger intersection point" : "the other intersection point") + " in \\([0, 2\\pi)\\), in radians?",
+    Math.round(partner * 100) / 100, 0.02,
+    solWhy + " The value is <b>" + fmt(partner, 2) + "</b>.",
+    { fam: fam, x1: x1, rad: true });
+});
+
+// LEVELBASIS: u5-general-solution=taught procedure, multi-step
 E("u5-general-solution",5,["7.38"],2,"gen",function(){
   var trig=pick(["sin","cos"]),b=pick([1,2,3]),a=pick([2,3]),ask=pick(["general","zeroslist","zeroscount"]);
   var eq=u5Eq(a,trig,(b===1?"":""+b),0,0);
@@ -423,7 +485,8 @@ E("u5-general-solution",5,["7.38"],2,"gen",function(){
 function u5ModEq(fnName,D,A,trig,bDeg,sign){
   return "\\("+fnName+"(t) = "+D+(sign<0?" - ":" + ")+(A===1?"":A)+"\\"+trig+"("+bDeg+"^\\circ t)\\)";
 }
-E("u5-model-build",5,["7.31"],3,"gen",function(){
+// LEVELBASIS: u5-model-build=taught procedure, multi-step
+E("u5-model-build",5,["7.31"],2,"gen",function(){
   var ctx=pick(["tide","wheel","buoy","temp"]),ask=pick(["equation","value"]);
   var A,D,P,b,fnName,unit,thing,startMax,stemEq,stemVal,tVal,tLab;
   if(ctx==="tide"){
@@ -461,7 +524,8 @@ E("u5-model-build",5,["7.31"],3,"gen",function(){
     "Build the model first: midline "+D+", amplitude "+A+", starting at a "+(startMax?"maximum":"minimum")+", so \\("+fnName+"(t) = "+D+" "+(sign<0?"-":"+")+" "+A+"\\cos("+b+"^\\circ t)\\). Then \\[ \\begin{aligned} "+fnName+"("+fmt(tv)+") &= "+D+" "+(sign<0?"-":"+")+" "+A+"\\cos("+(360*tFrac)+"^\\circ) \\\\ &= "+D+" "+(sign<0?"-":"+")+" "+A+"("+fmt(cosv)+") \\\\ &= "+fmt(val)+" \\end{aligned} \\] The "+tLab+" is <b>"+fmt(val)+" "+unit+"</b>.",
     {ctx:ctx,A:A,D:D,P:P,ask:ask,tv:tv});
 });
-E("u5-model-conditions",5,["7.29","7.30"],3,"gen",function(){
+// LEVELBASIS: u5-model-conditions=taught procedure, multi-step
+E("u5-model-conditions",5,["7.29","7.30"],2,"gen",function(){
   var frame=pick([
     {what:"the height, in centimetres, of a piston in an engine as it pumps",per:"seconds"},
     {what:"the depth of water, in metres, at a dock as the tide comes and goes",per:"hours"},
@@ -476,7 +540,8 @@ E("u5-model-conditions",5,["7.29","7.30"],3,"gen",function(){
     "A period of "+P+" forces \\(b = \\frac{360}{"+P+"} = "+b+"\\), which rules out the options with \\("+(2*b)+"x\\). A range of "+lo+" to "+hi+" forces amplitude \\(\\frac{"+hi+" - "+lo+"}{2} = "+A+"\\) and midline \\(\\frac{"+hi+" + "+lo+"}{2} = "+D+"\\), which rules out the option with amplitude "+(A+1)+". The function that satisfies both conditions is <b>"+corr+"</b>.",
     {P:P,A:A,lo:lo,trig:trig});
 });
-E("u5-graph-problem",5,["7.29"],3,"gen",function(){
+// LEVELBASIS: u5-graph-problem=taught procedure, multi-step
+E("u5-graph-problem",5,["7.29"],2,"gen",function(){
   var scen=pick(["tide","wheel","temp"]);
   var A=pick([2,3,4]),D=pick([6,8,10]),form=pick([1,-1,0]);
   var P,unit,thing,fn,xLab;
@@ -520,7 +585,9 @@ E("u5-graph-problem",5,["7.29"],3,"gen",function(){
   q.figure=fig;
   return q;
 });
-E("u5-tan-graph",5,["7.32"],2,"var",varset([
+// LEVEL AUDIT 2026-11-25: retagged 2 to 1 (read, count, or recognize one feature on a shown tangent graph). See Level-Audit-Math-3200-2026-11-25.md.
+// LEVELBASIS: u5-tan-graph=direct recall
+E("u5-tan-graph",5,["7.32"],1,"var",varset([
   function(){
     var q=mcq("Which function is shown in the graph?",
       "\\(y = \\tan x\\)",
@@ -552,6 +619,7 @@ E("u5-tan-graph",5,["7.32"],2,"var",varset([
 
 /* ---------- Unit-test pool fix, Nov 9, 2026: three Level 2 CR entries (3, 2 and 2 marks). The Level 2 CR pool held only two 2-mark entries, so no remainder behind any Level 3 pick could form. ---------- */
 /* Math span fix (Nov 21, 2026): bold answer restatements in this file's solutions moved outside the TeX spans (a tag inside a span defeats KaTeX auto-render and shows raw TeX); guarded by tests/gate-mathspan.js. */
+// LEVELBASIS: u5-equation-evaluate-cr=taught procedure, multi-step
 E("u5-equation-evaluate-cr",5,["7.28","7.26"],2,"gen",function(){
   var P=pick([12,24,8]), A=pick([2,3,4,5]), h=pick([0,1,2,3]), k=pick([-3,-2,-1,1,2,3]);
   var phis;
@@ -566,6 +634,7 @@ E("u5-equation-evaluate-cr",5,["7.28","7.26"],2,"gen",function(){
     "The equation is \\(y = "+A+"\\sin "+bstr+arg+" "+ks+"\\), since \\(b = \\frac{2\\pi}{"+P+"} = "+bstr+"\\). At \\(x = "+t+"\\), the argument is \\("+bstr+" \\times "+(t-h)+" = "+ph[1]+"\\), and \\(\\sin "+ph[1]+" = "+ph[2]+"\\). So the value is \\("+A+" \\times "+ph[2]+" "+ks+" = \\)<b>"+fmt(ans,2)+"</b>.",
     {P:P,A:A,h:h,k:k,t:t});
 });
+// LEVELBASIS: u5-first-maximum-cr=taught procedure, multi-step
 E("u5-first-maximum-cr",5,["7.29"],2,"gen",function(){
   var o=pick([[12,"\\frac{\\pi}{6}"],[24,"\\frac{\\pi}{12}"],[8,"\\frac{\\pi}{4}"],[6,"\\frac{\\pi}{3}"],[16,"\\frac{\\pi}{8}"]]);
   var P=o[0], bstr=o[1], A=pick([2,3,4,5,6]), h=pick([0,1,2,3]), k=pick([5,8,10,12]);
@@ -576,7 +645,9 @@ E("u5-first-maximum-cr",5,["7.29"],2,"gen",function(){
     "The height is greatest when the sine factor equals 1, which first happens when its argument equals \\(\\frac{\\pi}{2}\\). The argument "+bstr+arg+" increases from 0, and it reaches \\(\\frac{\\pi}{2}\\) after one quarter of the period. The period is "+P+" minutes, so the first maximum occurs at \\(t = "+h+" + \\frac{"+P+"}{4} = \\)<b>"+fmt(t,2)+"</b> minutes.",
     {P:P,h:h});
 });
-E("u5-tan-asymptote-cr",5,["7.32","7.33"],2,"gen",function(){
+// LEVEL AUDIT 2026-11-25: retagged 2 to 1 (recall the first asymptote location, then one rearrangement). See Level-Audit-Math-3200-2026-11-25.md.
+// LEVELBASIS: u5-tan-asymptote-cr=one cued step
+E("u5-tan-asymptote-cr",5,["7.32","7.33"],1,"gen",function(){
   var o=pick([[2,"2x",Math.PI/4],[3,"3x",Math.PI/6],[4,"4x",Math.PI/8],[0.5,"\\frac{x}{2}",Math.PI]]);
   var b=o[0], bx=o[1], ans=o[2];
   return numq("What is the smallest positive value of \\(x\\) at which the graph of \\(y = \\tan "+bx+"\\) has a vertical asymptote? Give your answer in radians, to three decimal places.",

@@ -1,5 +1,4 @@
 // Math 3200 Unit 6 Trigonometric Identities question bank
-// CRMARKS: u6-approx-solutions=2
 // CRMARKS: u6-coincidence-check-cr=2
 // CRMARKS: u6-exact-values=2
 // CRMARKS: u6-lost-solutions-cr=3
@@ -12,14 +11,12 @@
 // CRMARKS: u6-simplify-expression=2
 // CRMARKS: u6-solve-double-angle=2
 // CRMARKS: u6-solve-identity-sub=3
-// CRMARKS: u6-solve-quadratic=2
 // CRMARKS: u6-verify-solution=1
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // CRMARKS: u6-identity-or-equation=2
 // CRMARKS: u6-graphical-validity=2
 // CRMARKS: u6-proof-next-step=2
 // CRMARKS: u6-error-analysis=3
-// BIMODAL: u6-solve-quadratic=a
 // BIMODAL: u6-solve-identity-sub=a
 // BIMODAL: u6-solve-double-angle=a
 // BIMODAL: u6-simplify-expression=b
@@ -42,7 +39,7 @@
 /* ================= Unit 6: Trigonometric Identities ================= */
 /* ================= Unit 6: Trigonometric Identities =================
    Helpers are prefixed u6; the only other top-level statements are E(...) calls.
-   22 entries: L1 6, L2 10, L3 6. Codes: MA3200.7.34 to 7.37, 7.39 to 7.46. */
+   21 entries: L1 5, L2 13, L3 3. Codes: MA3200.7.34 to 7.37, 7.39 to 7.46. */
 
 function u6gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
 
@@ -342,54 +339,6 @@ function u6radBig(deg) { /* radian string body for any integer degree total, no 
 
 var u6FACTORS = [[1, 0], [1, 1], [1, -1], [2, 1], [2, -1], [1, 2], [1, -2]]; /* (a f - b), root b/a */
 
-/* ---- 7.34: solve a quadratic trigonometric equation ---- */
-// LEVELBASIS: u6-solve-quadratic=taught procedure, multi-step
-E("u6-solve-quadratic", 6, ["7.34"], 2, "gen", function () {
-  var v = pick(["\\theta", "\\theta", "x"]);
-  var rad = Math.random() < 0.5;
-  if (Math.random() < 0.6) {
-    var kind = pick(["sin", "cos"]);
-    var f = "\\" + kind, f1 = f + " " + v, f2 = f + "^2 " + v;
-    var facs = null, sols = null, tries = 0;
-    while (tries++ < 80) {
-      var ij = shuffle([0, 1, 2, 3, 4, 5, 6]).slice(0, 2);
-      facs = [u6FACTORS[ij[0]], u6FACTORS[ij[1]]];
-      var set = {};
-      facs.forEach(function (fc) {
-        var r = fc[1] / fc[0];
-        if (Math.abs(r) <= 1) u6sols(kind, r).forEach(function (d) { set[d] = 1; });
-      });
-      sols = Object.keys(set).map(Number).sort(function (a, b) { return a - b; });
-      if (sols.length >= 2) break;
-    }
-    var A = facs[0][0] * facs[1][0], B = -(facs[0][0] * facs[1][1] + facs[1][0] * facs[0][1]), C = facs[0][1] * facs[1][1];
-    var poly = u6poly([{ c: [A, 1], s: f2 }, { c: [B, 1], s: f1 }, { c: [C, 1], s: "" }]);
-    var facProd = u6facStr(facs[0][0], facs[0][1], f1) + u6facStr(facs[1][0], facs[1][1], f1);
-    var corr = u6setStr(sols, rad);
-    var dis = u6dist3(corr, u6setDist(sols).map(function (s) { return u6setStr(s, rad); }));
-    var rej = facs.filter(function (fc) { return Math.abs(fc[1] / fc[0]) > 1; });
-    var rejTxt = rej.length ? " The root \\(" + f1 + " = " + u6fr(rej[0][1], rej[0][0]) + "\\) has no solution, since \\(|" + f1 + "| \\le 1\\)." : "";
-    return mcq("Solve the equation \\(" + poly + " = 0\\) for " + u6dom(v, rad) + ".",
-      corr, dis,
-      "Factor and set each factor to zero: \\[ \\begin{aligned} " + poly + " &= 0 \\\\ " + facProd + " &= 0 \\\\ " + f1 + " = " + u6fr(facs[0][1], facs[0][0]) + " \\text{ or } " + f1 + " &= " + u6fr(facs[1][1], facs[1][0]) + " \\end{aligned} \\] Solving each part on the domain" + rejTxt + " The solutions are <b>" + corr + "</b>.",
-      { mode: "factor", kind: kind, sols: sols, rad: rad });
-  }
-  var kind2 = pick(["sin", "cos", "tan"]);
-  var AB = kind2 === "tan" ? pick([[1, 1], [2, 2], [1, 3], [3, 1]]) : pick([[4, 1], [2, 1], [4, 2], [4, 3], [1, 1], [2, 2]]);
-  var g = u6gcd(AB[0], AB[1]), val = Math.sqrt(AB[1] / AB[0]);
-  var set2 = {};
-  u6sols(kind2, val).forEach(function (d) { set2[d] = 1; });
-  u6sols(kind2, -val).forEach(function (d) { set2[d] = 1; });
-  var sols2 = Object.keys(set2).map(Number).sort(function (a, b) { return a - b; });
-  var fB = "\\" + kind2, eqL = u6poly([{ c: [AB[0], 1], s: fB + "^2 " + v }]);
-  var corr2 = u6setStr(sols2, rad);
-  var dis2 = u6dist3(corr2, u6setDist(sols2).map(function (s) { return u6setStr(s, rad); }));
-  return mcq("Solve the equation \\(" + eqL + " = " + AB[1] + "\\) for " + u6dom(v, rad) + ".",
-    corr2, dis2,
-    "Isolate the squared ratio and take square roots: \\[ \\begin{aligned} " + eqL + " &= " + AB[1] + " \\\\ " + fB + "^2 " + v + " &= " + u6fr(AB[1], AB[0]) + " \\\\ " + fB + " " + v + " &= \\pm " + u6mag(kind2 === "tan" ? "tan" : "sin", val) + " \\end{aligned} \\] Both signs give solutions on the domain. The solutions are <b>" + corr2 + "</b>.",
-    { mode: "square", kind: kind2, sols: sols2, rad: rad });
-});
-
 /* ---- 7.34: solve an equation with a double angle ---- */
 // LEVELBASIS: u6-solve-double-angle=taught procedure, multi-step
 E("u6-solve-double-angle", 6, ["7.34"], 2, "gen", function () {
@@ -462,46 +411,14 @@ E("u6-solve-double-angle", 6, ["7.34"], 2, "gen", function () {
     { mode: "factor", fam: fam, sols: sols, rad: rad });
 });
 
-/* ---- 7.34: solve using a reciprocal ratio or a Pythagorean substitution ---- */
+/* ---- 7.34: solve using a Pythagorean substitution ---- */
+/* December 3, 2026 (trig equation fix batch, Ruling 3): the reciprocal
+   mode moved to Unit 4 as u4-solve-reciprocal-quadratic; this entry now
+   deals only its Pythagorean mode. */
 // LEVELBASIS: u6-solve-identity-sub=taught procedure, multi-step
 E("u6-solve-identity-sub", 6, ["7.34"], 2, "gen", function () {
   var v = pick(["\\theta", "\\theta", "x"]);
   var rad = Math.random() < 0.5;
-  if (Math.random() < 0.5) {
-    var kind = pick(["sec", "csc", "cot"]);
-    var prim = { sec: "cos", csc: "sin", cot: "tan" }[kind];
-    var f = "\\" + kind, f1 = f + " " + v, f2 = f + "^2 " + v;
-    var valid = [[1, 1], [1, -1], [1, 2], [1, -2]];
-    var facs = null, sols = null, tries = 0;
-    while (tries++ < 80) {
-      var f1c = pick(valid);
-      var f2c = pick(u6FACTORS);
-      if (f2c[0] === f1c[0] && f2c[1] === f1c[1]) continue;
-      facs = [f1c, f2c];
-      var set = {};
-      facs.forEach(function (fc) {
-        var r = fc[1] / fc[0];
-        if (Math.abs(r) >= 1) u6sols(prim, 1 / r).forEach(function (d) { set[d] = 1; });
-      });
-      sols = Object.keys(set).map(Number).sort(function (a, b) { return a - b; });
-      if (sols.length >= 2) break;
-    }
-    var A = facs[0][0] * facs[1][0], B = -(facs[0][0] * facs[1][1] + facs[1][0] * facs[0][1]), C = facs[0][1] * facs[1][1];
-    var poly = u6poly([{ c: [A, 1], s: f2 }, { c: [B, 1], s: f1 }, { c: [C, 1], s: "" }]);
-    var facProd = u6facStr(facs[0][0], facs[0][1], f1) + u6facStr(facs[1][0], facs[1][1], f1);
-    var corr = u6setStr(sols, rad);
-    var dis = u6dist3(corr, u6setDist(sols).map(function (s) { return u6setStr(s, rad); }));
-    var rej = facs.filter(function (fc) { return Math.abs(fc[1] / fc[0]) < 1; });
-    var rejTxt = rej.length ? " The root \\(" + f1 + " = " + u6fr(rej[0][1], rej[0][0]) + "\\) is impossible, since \\(|" + f1 + "| \\ge 1\\) for every angle." : "";
-    var br = facs.filter(function (fc) { return Math.abs(fc[1] / fc[0]) >= 1; }).map(function (fc) {
-      var r = fc[1] / fc[0];
-      return "\\(" + f1 + " = " + u6fr(fc[1], fc[0]) + "\\) gives \\(\\" + prim + " " + v + " = " + u6fr(fc[0], fc[1]) + "\\)";
-    }).join("; ");
-    return mcq("Solve the equation \\(" + poly + " = 0\\) for " + u6dom(v, rad) + ".",
-      corr, dis,
-      "Factor: \\[ \\begin{aligned} " + poly + " &= 0 \\\\ " + facProd + " &= 0 \\end{aligned} \\] " + br + "." + rejTxt + " The solutions are <b>" + corr + "</b>.",
-      { mode: "recip", kind: kind, sols: sols, rad: rad });
-  }
   var base = pick(["sin", "cos"]);
   var other = base === "sin" ? "cos" : "sin";
   var ns = shuffle([-2, -1, 0, 1, 2]).slice(0, 2);
@@ -520,49 +437,6 @@ E("u6-solve-identity-sub", 6, ["7.34"], 2, "gen", function () {
     corrB, disB,
     "Replace \\(" + oF + "^2 " + v + "\\) with \\(1 - " + bF + "^2 " + v + "\\) and simplify: \\[ \\begin{aligned} " + sub + " &= 0 \\\\ " + facProdB + " &= 0 \\end{aligned} \\] So \\(" + bF + " " + v + " = " + u6fr(n1, 2) + "\\) or \\(" + bF + " " + v + " = " + u6fr(n2, 2) + "\\). Solving each part on the domain gives the solutions <b>" + corrB + "</b>.",
     { mode: "pyth", base: base, sols: solsB, rad: rad });
-});
-
-/* ---- 7.35: approximate solutions from a graphed intersection ---- */
-// LEVELBASIS: u6-approx-solutions=one cued step
-E("u6-approx-solutions", 6, ["7.35"], 1, "gen", function () {
-  var rad = Math.random() < 0.45;
-  var fam = pick(["sinP", "sinN", "cos", "tanP", "tanN", "sin2"]);
-  function r1(x) { return Math.round(x * 10) / 10; }
-  function r2(x) { return Math.round(x * 100) / 100; }
-  var fnName, c, x1, partner, solWhy, askTail;
-  if (!rad) {
-    if (fam === "sinP") { x1 = r1(rf(8, 82)); fnName = "\\sin\\theta"; c = Math.sin(x1 * Math.PI / 180); partner = 180 - x1;
-      solWhy = "The sine graph reaches the same height again in the second quadrant, at the supplement of the first angle: \\(180^\\circ - " + fmt(x1, 1) + "^\\circ = " + fmt(partner, 1) + "^\\circ\\)."; }
-    else if (fam === "sinN") { x1 = r1(rf(190, 262)); fnName = "\\sin\\theta"; c = Math.sin(x1 * Math.PI / 180); partner = 540 - x1;
-      solWhy = "For a negative height, the two crossings of the sine graph are symmetric about \\(270^\\circ\\), so they add to \\(540^\\circ\\): \\(540^\\circ - " + fmt(x1, 1) + "^\\circ = " + fmt(partner, 1) + "^\\circ\\)."; }
-    else if (fam === "cos") { x1 = Math.random() < 0.5 ? r1(rf(8, 80)) : r1(rf(100, 172)); fnName = "\\cos\\theta"; c = Math.cos(x1 * Math.PI / 180); partner = 360 - x1;
-      solWhy = "The cosine graph is symmetric about \\(180^\\circ\\), so its two crossings of a horizontal line add to \\(360^\\circ\\): \\(360^\\circ - " + fmt(x1, 1) + "^\\circ = " + fmt(partner, 1) + "^\\circ\\)."; }
-    else if (fam === "tanP") { x1 = r1(rf(8, 80)); fnName = "\\tan\\theta"; c = Math.tan(x1 * Math.PI / 180); partner = x1 + 180;
-      solWhy = "Tangent repeats every \\(180^\\circ\\), so the other crossing is \\(180^\\circ\\) later: \\(" + fmt(x1, 1) + "^\\circ + 180^\\circ = " + fmt(partner, 1) + "^\\circ\\)."; }
-    else if (fam === "tanN") { x1 = r1(rf(100, 172)); fnName = "\\tan\\theta"; c = Math.tan(x1 * Math.PI / 180); partner = x1 + 180;
-      solWhy = "Tangent repeats every \\(180^\\circ\\), so the other crossing is \\(180^\\circ\\) later: \\(" + fmt(x1, 1) + "^\\circ + 180^\\circ = " + fmt(partner, 1) + "^\\circ\\)."; }
-    else { x1 = r1(rf(4, 44)); fnName = "\\sin 2\\theta"; c = Math.sin(2 * x1 * Math.PI / 180); partner = 90 - x1;
-      solWhy = "For \\(\\sin 2\\theta\\), the first two crossings come from \\(2\\theta\\) values that are supplementary, so the \\(\\theta\\) values add to \\(90^\\circ\\): \\(90^\\circ - " + fmt(x1, 1) + "^\\circ = " + fmt(partner, 1) + "^\\circ\\)."; }
-    askTail = fam === "sin2" ? "the next larger intersection point" : "the other intersection point";
-    return numq("A graphing utility shows that the graphs of \\(y = " + fnName + "\\) and \\(y = " + fmt(c, 2) + "\\) intersect at \\(\\theta \\approx " + fmt(x1, 1) + "^\\circ\\). What is " + askTail + " in \\([0^\\circ, 360^\\circ)\\), in degrees?",
-      Math.round(partner * 10) / 10, 0.15,
-      solWhy + " The value is <b>" + fmt(partner, 1) + "°</b>.",
-      { fam: fam, x1: x1, rad: false });
-  }
-  if (fam === "sin2") { x1 = r2(rf(0.08, 0.7)); fnName = "\\sin 2\\theta"; c = Math.sin(2 * x1); partner = Math.PI / 2 - x1;
-    solWhy = "For \\(\\sin 2\\theta\\), the first two crossings come from \\(2\\theta\\) values that are supplementary, so the \\(\\theta\\) values add to \\(\\frac{\\pi}{2}\\): \\(\\frac{\\pi}{2} - " + fmt(x1, 2) + " \\approx " + fmt(partner, 2) + "\\)."; }
-  else if (fam === "sinP") { x1 = r2(rf(0.15, 1.35)); fnName = "\\sin\\theta"; c = Math.sin(x1); partner = Math.PI - x1;
-    solWhy = "The sine graph reaches the same height again in the second quadrant, at the supplement of the first angle: \\(\\pi - " + fmt(x1, 2) + " \\approx " + fmt(partner, 2) + "\\)."; }
-  else if (fam === "sinN") { x1 = r2(rf(3.35, 4.55)); fnName = "\\sin\\theta"; c = Math.sin(x1); partner = 3 * Math.PI - x1;
-    solWhy = "For a negative height, the two crossings of the sine graph are symmetric about \\(\\frac{3\\pi}{2}\\), so they add to \\(3\\pi\\): \\(3\\pi - " + fmt(x1, 2) + " \\approx " + fmt(partner, 2) + "\\)."; }
-  else if (fam === "cos") { x1 = Math.random() < 0.5 ? r2(rf(0.15, 1.35)) : r2(rf(1.8, 2.95)); fnName = "\\cos\\theta"; c = Math.cos(x1); partner = 2 * Math.PI - x1;
-    solWhy = "The cosine graph is symmetric about \\(\\pi\\), so its two crossings of a horizontal line add to \\(2\\pi\\): \\(2\\pi - " + fmt(x1, 2) + " \\approx " + fmt(partner, 2) + "\\)."; }
-  else { x1 = Math.random() < 0.5 ? r2(rf(0.15, 1.35)) : r2(rf(1.8, 2.95)); fnName = "\\tan\\theta"; c = Math.tan(x1); partner = x1 + Math.PI;
-    solWhy = "Tangent repeats every \\(\\pi\\), so the other crossing is \\(\\pi\\) later: \\(" + fmt(x1, 2) + " + \\pi \\approx " + fmt(partner, 2) + "\\)."; }
-  return numq("A graphing utility shows that the graphs of \\(y = " + fnName + "\\) and \\(y = " + fmt(c, 2) + "\\) intersect at \\(\\theta \\approx " + fmt(x1, 2) + "\\). What is " + (fam === "sin2" ? "the next larger intersection point" : "the other intersection point") + " in \\([0, 2\\pi)\\), in radians?",
-    Math.round(partner * 100) / 100, 0.02,
-    solWhy + " The value is <b>" + fmt(partner, 2) + "</b>.",
-    { fam: fam, x1: x1, rad: true });
 });
 
 /* ---- 7.42: verify an identity numerically for a given value ---- */

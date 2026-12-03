@@ -50,19 +50,20 @@ eval(fs.readFileSync(ROOT + "/banks/math-3200.js", "utf8"));
 
 /* Pin update, November 25, 2026 (written companion entry): bank 227 to 228 and Unit 6 count 27 to 28 for u6-proof-invalid-step-cr, the three-part written companion to u6-proof-invalid-step built on Jason's ruling; CR manifest pin below updated the same day. */
 /* Pin update, November 29, 2026 (Route 2 pilot): bank 230 to 234 and Unit 4 count 27 to 31 for the four written Level 3 entries of the Route 2 pilot (u4-equation-from-solutions, u4-exactly-one-solution, u4-domain-check-solution, u4-sector-all-pairs); CR manifest pin below updated the same day. Values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-ok(BANK.length === 234, "BANK has 234 entries (230 plus the four Route 2 pilot entries of November 29, 2026), saw " + BANK.length);
+/* Pin update, December 3, 2026 (trig equation fix batch): bank 234 to 237 (the reciprocal split out of u6-solve-identity-sub and the two-way split of u4-error-analysis add three entries; u6-solve-quadratic moved to Unit 4 and u6-approx-solutions to Unit 5), Unit 4 count 31 to 35, Unit 5 count 24 to 25, Unit 6 count 28 to 26; CR manifest pin below updated the same day. Values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+ok(BANK.length === 237, "BANK has 237 entries (234 plus the three net entries of the December 3, 2026 trig equation fix batch), saw " + BANK.length);
 const crKeys = Object.keys(window.__BANK_CRMARKS || {});
 /* Pin update, November 20, 2026 (reverse bimodal registration, Level 3): census pins updated to the bank after the registration of the 66 strippable entries (24 class a, 42 class b, 141 marks) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathematics 3200: CR manifest 202 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
 /* Pin update, November 25, 2026 (Route 1 written-eligibility registration): CR manifest 202 to 203 keys for u6-why-insufficient (3 marks, class b), registered under the Math 3200 Units 6 to 9 written Level 3 strengthening plan; verified from the assembled bank the same day. Raised to 204 later the same day for u6-proof-invalid-step-cr (4 marks). */
-ok(crKeys.length === 208, "__BANK_CRMARKS has 208 keys (204 plus the four Route 2 pilot entries of November 29, 2026), saw " + crKeys.length);
+ok(crKeys.length === 211, "__BANK_CRMARKS has 211 keys (208 plus the three new entries of the December 3, 2026 trig equation fix batch), saw " + crKeys.length);
 const bankIds = new Set(BANK.map(e => e.id));
 ok(crKeys.every(k => bankIds.has(k)), "every CR key is a bank entry id");
 ok(bankIds.size === BANK.length, "entry ids are unique");
 
 const census = {}, perUnit = {};
 BANK.forEach(e => { perUnit[e.unit] = (perUnit[e.unit] || 0) + 1; e.indicators.forEach(c => { census[c] = (census[c] || 0) + 1; }); });
-const wantPerUnit = { 1: 26, 2: 24, 3: 23, 4: 31, 5: 24, 6: 28, 7: 22, 8: 25, 9: 31 };
-ok(JSON.stringify(perUnit) === JSON.stringify(wantPerUnit), "per-unit counts (26/24/23/31/24/28/22/25/31; Unit 4 at 31 since November 29, 2026, when the Route 2 pilot added four written Level 3 entries), saw " + JSON.stringify(perUnit));
+const wantPerUnit = { 1: 26, 2: 24, 3: 23, 4: 35, 5: 25, 6: 26, 7: 22, 8: 25, 9: 31 };
+ok(JSON.stringify(perUnit) === JSON.stringify(wantPerUnit), "per-unit counts (26/24/23/35/25/26/22/25/31; Units 4, 5 and 6 restated December 3, 2026 by the trig equation fix batch: Unit 4 gained the reciprocal split entry, u6-solve-quadratic and the two error-analysis splits, Unit 5 gained u6-approx-solutions, Unit 6 lost both moved entries and the reciprocal mode), saw " + JSON.stringify(perUnit));
 const codes = Object.keys(window.__COURSE.indicators);
 const empty = codes.filter(c => (census[c] || 0) < 1);
 ok(empty.length === 0, "indicators with no entries: " + empty.join(", "));

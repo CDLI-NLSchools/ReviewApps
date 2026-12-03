@@ -46,14 +46,15 @@ const ev = (dom, code) => dom.window.eval(code);
   ok(d.querySelector("#app h1").textContent === "Math 3200 Review", "course: header, saw " + d.querySelector("#app h1").textContent);
   ok(ev(r.dom, "window.__NOCOURSE === true") === false, "course: picker flag off (an unlisted course still boots by direct link)");
 /* Pin update, November 29, 2026 (Route 2 pilot): census pins updated for the four written Level 3 entries added to Unit 4 (bank 234, CR manifest 208, LEVELBASIS 234, All pool 185, Mid pool 101); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-  ok(ev(r.dom, "BANK.length") === 234, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length") + " (230 since Nov 27, 2026: the u9-comb-basic and u9-comb-symmetry-solve splits; 234 since Nov 29, 2026: the Route 2 pilot entries)");
+/* Pin update, December 3, 2026 (trig equation fix batch): census pins updated for the three net new entries (bank 237, CR manifest 211, LEVELBASIS 237, All pool 188, Mid pool 106, Final pool 82); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+  ok(ev(r.dom, "BANK.length") === 237, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length") + " (234 since Nov 29, 2026: the Route 2 pilot entries; 237 since Dec 3, 2026: the trig equation fix batch)");
 /* Pin update, November 20, 2026 (reverse bimodal registration, Level 3): census pins updated to the bank after the registration of the 66 strippable entries (24 class a, 42 class b, 141 marks) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathematics 3200: CR manifest 202 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 208, "course: CR_MARKS wired from the bank module (208 since Nov 29, 2026: the four Route 2 pilot entries registered)");
+  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 211, "course: CR_MARKS wired from the bank module (211 since Dec 3, 2026: the trig equation fix batch registered its three new entries and carried the two moved entries' registrations to their new unit files)");
   /* Level basis labels (November 25, 2026): the bank module carries a
      LEVELBASIS phrase for every audited entry (all 228 here); the
      manifest loads for everyone, but tags() renders the basis only in
      teacher mode (asserted in the teacher boot below). */
-  ok(ev(r.dom, "Object.keys(LEVELBASIS).length") === 234, "course: LEVELBASIS wired from the bank module, all 234 entries audited (the 230 of November 27, 2026 plus the four Route 2 pilot entries of November 29, 2026, each with its deciding test recorded), saw " + ev(r.dom, "Object.keys(LEVELBASIS).length"));
+  ok(ev(r.dom, "Object.keys(LEVELBASIS).length") === 237, "course: LEVELBASIS wired from the bank module, all 237 entries audited (the 234 of November 29, 2026 plus the three new entries of the December 3, 2026 trig equation fix batch, each with its deciding test recorded), saw " + ev(r.dom, "Object.keys(LEVELBASIS).length"));
   ok(ev(r.dom, "tags({_entry:BANK.filter(function(e){return e.id==='u6-proof-strategy';})[0]})").indexOf("path test") === -1, "course (student): no basis label on an audited entry's card");
   ok(ev(r.dom, "tags({_entry:BANK.filter(function(e){return e.id==='u9-comb-basic';})[0]})").indexOf("ruling pending") === -1, "course (student): no basis label on the split evaluation entry either");
   const labels = Array.prototype.slice.call(d.querySelectorAll("#unitGrid label")).map(l => l.textContent);
@@ -67,12 +68,12 @@ const ev = (dom, code) => dom.window.eval(code);
   ok(d.getElementById("presetFinal").style.display !== "none", "course: Final preset button visible (this course has a final preset)");
   ok(ev(r.dom, "settings().mix.join()") === "20,62,18", "course: default level mix is the course default 20/62/18, saw " + ev(r.dom, "settings().mix.join()"));
   ev(r.dom, "document.getElementById('presetAll').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("185 question templates"), "course: pool after All preset is the whole bank (181 before the Route 2 pilot of November 29, 2026), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("188 question templates"), "course: pool after All preset is the whole bank (185 before the trig equation fix batch of December 3, 2026), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ev(r.dom, "document.getElementById('presetMid').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("101 question templates"), "course: pool after Mid preset is Units 1 to 5 (97 before the Route 2 pilot of November 29, 2026), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("106 question templates"), "course: pool after Mid preset is Units 1 to 5 (101 before the trig equation fix batch of December 3, 2026, which moved two entries into Units 4 and 5 and split two entries there), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ok(ev(r.dom, "settings().mix.join()") === "20,62,18", "course: mid preset mix 20/62/18, saw " + ev(r.dom, "settings().mix.join()"));
   ev(r.dom, "document.getElementById('presetFinal').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("84 question templates"), "course: pool after Final preset is Units 6 to 9 (82 before the two Unit 9 splits of November 27, 2026), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("82 question templates"), "course: pool after Final preset is Units 6 to 9 (84 before the trig equation fix batch of December 3, 2026, which moved two entries out of Unit 6), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ok(ev(r.dom, "settings().mix.join()") === "20,60,20", "course: final preset mix switches to 20/60/20, saw " + ev(r.dom, "settings().mix.join()"));
   ok(ev(r.dom, "Object.keys(REF_HTML).length") === 4, "course: per-unit reference panels for Units 6 to 9 only, saw " + ev(r.dom, "Object.keys(REF_HTML).length"));
   ok(ev(r.dom, "refPanelsHtml([1])").includes("Quadratic Formula") && !ev(r.dom, "refPanelsHtml([1])").includes("Formulas and facts"),
@@ -81,7 +82,8 @@ const ev = (dom, code) => dom.window.eval(code);
      "course: a Unit 6 selection shows the Quadratic Formula panel plus the Unit 6 panel");
   ok(d.getElementById("advToolsBtn") && !d.getElementById("advToolsBtn").hidden, "course (student): Advanced tools button visible beside Copy link at the builder's foot");
   ok(!d.getElementById("advBox") && !d.getElementById("lv1") && !d.getElementById("timerChk"), "course (student): no Advanced options section or level/timer inputs in the builder");
-  ok(d.getElementById("mcCountIn") !== null && d.getElementById("ncCountIn") !== null && d.getElementById("lv1") === null, "course (student): sheet count boxes stay for everyone (Nov 25, 2026) while the level mix stays teacher-gated by tGateStudentUI");
+  /* Pin update, December 2, 2026: the practice package split the sheet count box into numeric (ncNumIn) and written (ncWrIn) boxes, and moved the practice default level mix from 20/60/20 to 20/70/10. Preset mixes are unchanged and their pins below stand. */
+  ok(d.getElementById("mcCountIn") !== null && d.getElementById("ncNumIn") !== null && d.getElementById("ncWrIn") !== null && d.getElementById("lv1") === null, "course (student): sheet count boxes stay for everyone (Nov 25, 2026; split boxes Dec 2, 2026) while the level mix stays teacher-gated by tGateStudentUI");
   ok(r.errors.length === 0, "course: no page errors" + (r.errors.length ? " | " + r.errors.slice(0, 3).join(" ;; ") : ""));
   r.dom.window.close();
 

@@ -31,10 +31,23 @@
 // BIMODAL: u4-arc-compare=b
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // BIMODAL: u4-error-analysis=b
+// Trig equation fix batch, December 3, 2026 (Trig-Equation-Tag-Audit-Math-3200-2026-12-03.md):
+// u6-solve-quadratic moved in from Unit 6 (audit M1; its marks and bimodal
+// registration move with it); u4-solve-reciprocal-quadratic added (Ruling 3,
+// split out of u6-solve-identity-sub); u4-conversion-error and
+// u4-point-ratio-error split out of u4-error-analysis (audit M3) and
+// registered like their parent entry.
+// CRMARKS: u6-solve-quadratic=2
+// CRMARKS: u4-solve-reciprocal-quadratic=3
+// CRMARKS: u4-conversion-error=3
+// CRMARKS: u4-point-ratio-error=3
+// BIMODAL: u6-solve-quadratic=a
+// BIMODAL: u4-conversion-error=b
+// BIMODAL: u4-point-ratio-error=b
 /* ================= Unit 4: Trigonometry and the Unit Circle ================= */
 /* ================= Unit 4: Trigonometry and the Unit Circle =================
    Helpers are prefixed u4; the only other top-level statements are E(...) calls.
-   25 entries: L1 10, L2 10, L3 5. Codes: MA3200.7.1 to 7.19, 7.34 to 7.37.
+   29 entries: L1 10, L2 15, L3 4. Codes: MA3200.7.1 to 7.19, 7.34 to 7.37.
    The November 25, 2026 audit left one Level 3 entry (u4-error-analysis,
    selected response); the Route 2 pilot of November 29, 2026 added the
    four written Level 3 entries at the end of this file. */
@@ -706,6 +719,102 @@ E("u4-solve-equation-approx", 4, ["7.35"], 2, "gen", function () {
     { mode: "deg", kind: kind, v: v, which: which });
 });
 
+/* Moved from Unit 6, December 3, 2026 (trig equation fix batch, audit
+   M1): the entry factors a quadratic in one ratio or isolates and
+   takes square roots, with no identity used, so it sits with the
+   Unit 4 treatment of 7.34. Mathematics unchanged. */
+/* ---- 7.34: solve a quadratic trigonometric equation ---- */
+// LEVELBASIS: u6-solve-quadratic=taught procedure, multi-step
+E("u6-solve-quadratic", 4, ["7.34"], 2, "gen", function () {
+  var v = pick(["\\theta", "\\theta", "x"]);
+  var rad = Math.random() < 0.5;
+  if (Math.random() < 0.6) {
+    var kind = pick(["sin", "cos"]);
+    var f = "\\" + kind, f1 = f + " " + v, f2 = f + "^2 " + v;
+    var facs = null, sols = null, tries = 0;
+    while (tries++ < 80) {
+      var ij = shuffle([0, 1, 2, 3, 4, 5, 6]).slice(0, 2);
+      facs = [u6FACTORS[ij[0]], u6FACTORS[ij[1]]];
+      var set = {};
+      facs.forEach(function (fc) {
+        var r = fc[1] / fc[0];
+        if (Math.abs(r) <= 1) u6sols(kind, r).forEach(function (d) { set[d] = 1; });
+      });
+      sols = Object.keys(set).map(Number).sort(function (a, b) { return a - b; });
+      if (sols.length >= 2) break;
+    }
+    var A = facs[0][0] * facs[1][0], B = -(facs[0][0] * facs[1][1] + facs[1][0] * facs[0][1]), C = facs[0][1] * facs[1][1];
+    var poly = u6poly([{ c: [A, 1], s: f2 }, { c: [B, 1], s: f1 }, { c: [C, 1], s: "" }]);
+    var facProd = u6facStr(facs[0][0], facs[0][1], f1) + u6facStr(facs[1][0], facs[1][1], f1);
+    var corr = u6setStr(sols, rad);
+    var dis = u6dist3(corr, u6setDist(sols).map(function (s) { return u6setStr(s, rad); }));
+    var rej = facs.filter(function (fc) { return Math.abs(fc[1] / fc[0]) > 1; });
+    var rejTxt = rej.length ? " The root \\(" + f1 + " = " + u6fr(rej[0][1], rej[0][0]) + "\\) has no solution, since \\(|" + f1 + "| \\le 1\\)." : "";
+    return mcq("Solve the equation \\(" + poly + " = 0\\) for " + u6dom(v, rad) + ".",
+      corr, dis,
+      "Factor and set each factor to zero: \\[ \\begin{aligned} " + poly + " &= 0 \\\\ " + facProd + " &= 0 \\\\ " + f1 + " = " + u6fr(facs[0][1], facs[0][0]) + " \\text{ or } " + f1 + " &= " + u6fr(facs[1][1], facs[1][0]) + " \\end{aligned} \\] Solving each part on the domain" + rejTxt + " The solutions are <b>" + corr + "</b>.",
+      { mode: "factor", kind: kind, sols: sols, rad: rad });
+  }
+  var kind2 = pick(["sin", "cos", "tan"]);
+  var AB = kind2 === "tan" ? pick([[1, 1], [2, 2], [1, 3], [3, 1]]) : pick([[4, 1], [2, 1], [4, 2], [4, 3], [1, 1], [2, 2]]);
+  var g = u6gcd(AB[0], AB[1]), val = Math.sqrt(AB[1] / AB[0]);
+  var set2 = {};
+  u6sols(kind2, val).forEach(function (d) { set2[d] = 1; });
+  u6sols(kind2, -val).forEach(function (d) { set2[d] = 1; });
+  var sols2 = Object.keys(set2).map(Number).sort(function (a, b) { return a - b; });
+  var fB = "\\" + kind2, eqL = u6poly([{ c: [AB[0], 1], s: fB + "^2 " + v }]);
+  var corr2 = u6setStr(sols2, rad);
+  var dis2 = u6dist3(corr2, u6setDist(sols2).map(function (s) { return u6setStr(s, rad); }));
+  return mcq("Solve the equation \\(" + eqL + " = " + AB[1] + "\\) for " + u6dom(v, rad) + ".",
+    corr2, dis2,
+    "Isolate the squared ratio and take square roots: \\[ \\begin{aligned} " + eqL + " &= " + AB[1] + " \\\\ " + fB + "^2 " + v + " &= " + u6fr(AB[1], AB[0]) + " \\\\ " + fB + " " + v + " &= \\pm " + u6mag(kind2 === "tan" ? "tan" : "sin", val) + " \\end{aligned} \\] Both signs give solutions on the domain. The solutions are <b>" + corr2 + "</b>.",
+    { mode: "square", kind: kind2, sols: sols2, rad: rad });
+});
+
+/* ---- 7.34: solve a quadratic equation in a reciprocal ratio ---- */
+/* Split out of u6-solve-identity-sub, December 3, 2026 (trig equation
+   fix batch, Ruling 3): the reciprocal branch of the original entry,
+   unchanged; Section 4.4 carries this mathematics, so it sits with
+   the Unit 4 treatment of 7.34. */
+// LEVELBASIS: u4-solve-reciprocal-quadratic=taught procedure, multi-step
+E("u4-solve-reciprocal-quadratic", 4, ["7.34"], 2, "gen", function () {
+  var v = pick(["\\theta", "\\theta", "x"]);
+  var rad = Math.random() < 0.5;
+  var kind = pick(["sec", "csc", "cot"]);
+  var prim = { sec: "cos", csc: "sin", cot: "tan" }[kind];
+  var f = "\\" + kind, f1 = f + " " + v, f2 = f + "^2 " + v;
+  var valid = [[1, 1], [1, -1], [1, 2], [1, -2]];
+  var facs = null, sols = null, tries = 0;
+  while (tries++ < 80) {
+    var f1c = pick(valid);
+    var f2c = pick(u6FACTORS);
+    if (f2c[0] === f1c[0] && f2c[1] === f1c[1]) continue;
+    facs = [f1c, f2c];
+    var set = {};
+    facs.forEach(function (fc) {
+      var r = fc[1] / fc[0];
+      if (Math.abs(r) >= 1) u6sols(prim, 1 / r).forEach(function (d) { set[d] = 1; });
+    });
+    sols = Object.keys(set).map(Number).sort(function (a, b) { return a - b; });
+    if (sols.length >= 2) break;
+  }
+  var A = facs[0][0] * facs[1][0], B = -(facs[0][0] * facs[1][1] + facs[1][0] * facs[0][1]), C = facs[0][1] * facs[1][1];
+  var poly = u6poly([{ c: [A, 1], s: f2 }, { c: [B, 1], s: f1 }, { c: [C, 1], s: "" }]);
+  var facProd = u6facStr(facs[0][0], facs[0][1], f1) + u6facStr(facs[1][0], facs[1][1], f1);
+  var corr = u6setStr(sols, rad);
+  var dis = u6dist3(corr, u6setDist(sols).map(function (s) { return u6setStr(s, rad); }));
+  var rej = facs.filter(function (fc) { return Math.abs(fc[1] / fc[0]) < 1; });
+  var rejTxt = rej.length ? " The root \\(" + f1 + " = " + u6fr(rej[0][1], rej[0][0]) + "\\) is impossible, since \\(|" + f1 + "| \\ge 1\\) for every angle." : "";
+  var br = facs.filter(function (fc) { return Math.abs(fc[1] / fc[0]) >= 1; }).map(function (fc) {
+    var r = fc[1] / fc[0];
+    return "\\(" + f1 + " = " + u6fr(fc[1], fc[0]) + "\\) gives \\(\\" + prim + " " + v + " = " + u6fr(fc[0], fc[1]) + "\\)";
+  }).join("; ");
+  return mcq("Solve the equation \\(" + poly + " = 0\\) for " + u6dom(v, rad) + ".",
+    corr, dis,
+    "Factor: \\[ \\begin{aligned} " + poly + " &= 0 \\\\ " + facProd + " &= 0 \\end{aligned} \\] " + br + "." + rejTxt + " The solutions are <b>" + corr + "</b>.",
+    { mode: "recip", kind: kind, sols: sols, rad: rad });
+});
+
 /* ---- 7.37: identify and correct errors in a worked solution ---- */
 // LEVEL AUDIT 2026-11-30: retagged 3 to 2 (7.37 names this performance, identify errors in a solution for a trigonometric equation; as delivered each variant plants one canonical flaw and the diagnosis is selected, not produced). See Level-3-Review-Math-3200-2026-11-30.md.
 // LEVELBASIS: u4-error-analysis=indicator-named taught performance (7.37), recognition form
@@ -720,15 +829,6 @@ E("u4-error-analysis", 4, ["7.37"], 2, "var", varset([
       { v: 1 });
   },
   function () {
-    return mcq("A student converts 150° to radians as shown: \\(150 \\times \\frac{180}{\\pi} \\approx 8594\\) rad. What is the error in this conversion?",
-      "The conversion factor was inverted; degrees must be multiplied by \\(\\frac{\\pi}{180}\\)",
-      ["The student should have divided 150 by 360 before converting to radians",
-        "A radian measure can never exceed \\(2\\pi\\), so a full rotation should be subtracted first",
-        "The value 150 should have been replaced by its reference angle, 30"],
-      "To convert degrees to radians, multiply by \\(\\frac{\\pi}{180}\\), not by its reciprocal: \\[ \\begin{aligned} 150^\\circ &= 150 \\times \\frac{\\pi}{180} \\\\ &= \\frac{5\\pi}{6} \\\\ &\\approx 2.62 \\text{ rad} \\end{aligned} \\] The error is the inverted conversion factor.",
-      { v: 2 });
-  },
-  function () {
     return mcq("A student solves \\(\\cos\\theta = -\\frac{\\sqrt{3}}{2}\\) for \\(0^\\circ \\le \\theta < 360^\\circ\\) and gives \\(\\theta = 150^\\circ\\) and \\(\\theta = 330^\\circ\\). Which statement about this solution is <b>NOT</b> correct?",
       "\\(330^\\circ\\) is a solution, because cosine is negative in Quadrant IV",
       ["The value \\(\\theta = 150^\\circ\\) is a correct solution of the equation",
@@ -736,7 +836,33 @@ E("u4-error-analysis", 4, ["7.37"], 2, "var", varset([
         "\\(210^\\circ\\) is also a solution, because cosine is negative in Quadrant III"],
       "Cosine is negative in Quadrants II and III only, so the solutions are \\(150^\\circ\\) and \\(210^\\circ\\). At \\(330^\\circ\\), in Quadrant IV, cosine is positive: \\(\\cos 330^\\circ = \\frac{\\sqrt{3}}{2}\\). The statement claiming \\(330^\\circ\\) is a solution with a negative cosine in Quadrant IV is the one that is NOT correct.",
       { v: 3 });
-  },
+  }
+]));
+
+/* ---- 7.5: identify an error in a degree-to-radian conversion ---- */
+/* Split out of u4-error-analysis, December 3, 2026 (trig equation fix
+   batch, audit M3): the variant performs the 7.5 conversion, not 7.37
+   error analysis on an equation solution. Content unchanged. */
+// LEVELBASIS: u4-conversion-error=indicator-named taught performance (7.5), recognition form
+E("u4-conversion-error", 4, ["7.5"], 2, "var", varset([
+  function () {
+    return mcq("A student converts 150° to radians as shown: \\(150 \\times \\frac{180}{\\pi} \\approx 8594\\) rad. What is the error in this conversion?",
+      "The conversion factor was inverted; degrees must be multiplied by \\(\\frac{\\pi}{180}\\)",
+      ["The student should have divided 150 by 360 before converting to radians",
+        "A radian measure can never exceed \\(2\\pi\\), so a full rotation should be subtracted first",
+        "The value 150 should have been replaced by its reference angle, 30"],
+      "To convert degrees to radians, multiply by \\(\\frac{\\pi}{180}\\), not by its reciprocal: \\[ \\begin{aligned} 150^\\circ &= 150 \\times \\frac{\\pi}{180} \\\\ &= \\frac{5\\pi}{6} \\\\ &\\approx 2.62 \\text{ rad} \\end{aligned} \\] The error is the inverted conversion factor.",
+      { v: 2 });
+  }
+]));
+
+/* ---- 7.12: identify an error in a ratio taken from a point ---- */
+/* Split out of u4-error-analysis, December 3, 2026 (trig equation fix
+   batch, audit M3): the variant performs the 7.12 ratio computation
+   for a point on the terminal arm, not 7.37 error analysis on an
+   equation solution. Content unchanged. */
+// LEVELBASIS: u4-point-ratio-error=indicator-named taught performance (7.12), recognition form
+E("u4-point-ratio-error", 4, ["7.12"], 2, "var", varset([
   function () {
     return mcq("The point P(-3, 4) lies on the terminal arm of an angle \\(\\theta\\) in standard position. A student writes \\(\\sin\\theta = \\frac{4}{3}\\). What is the error in this value?",
       "The student divided by the x-coordinate instead of by r; since \\(r = 5\\), \\(\\sin\\theta = \\frac{4}{5}\\)",
@@ -993,7 +1119,7 @@ function u4solsOf(kind, v) { /* every special degree in [0, 360) whose ratio val
    which is both a sine and a tangent solution set, can never deal. */
 // LEVEL AUDIT 2026-11-30: re-judged as delivered; holds at Level 3 (path test: the equation must be reverse-constructed from its solution set and each unchosen ratio ruled out in writing; built under the card in the Route 2 pilot, November 29, 2026, and the dealt item confirms the build standard). See Level-3-Review-Math-3200-2026-11-30.md.
 // LEVELBASIS: u4-equation-from-solutions=path test
-E("u4-equation-from-solutions", 4, ["7.34", "7.16"], 3, "gen", function () {
+E("u4-equation-from-solutions", 4, ["7.34"], 3, "gen", function () {
   function partner(kind, a) { if (kind === "sin") return (180 - a + 360) % 360; if (kind === "cos") return (360 - a) % 360; return (a + 180) % 360; }
   var cls = pick(["sin", "sin", "cos", "cos", "tan", "tan", "none"]);
   var a = 0, b = 0, fam = null, tries = 0;
@@ -1038,7 +1164,7 @@ E("u4-equation-from-solutions", 4, ["7.34", "7.16"], 3, "gen", function () {
    numbers. Endpoint inclusion is load-bearing in several cases. */
 // LEVEL AUDIT 2026-11-30: re-judged as delivered; holds at Level 3 (judgement test: the student characterizes every k giving the stated solution count over a dealt domain and must account for the whole range in writing; built under the card in the Route 2 pilot, November 29, 2026). See Level-3-Review-Math-3200-2026-11-30.md.
 // LEVELBASIS: u4-exactly-one-solution=judgement test
-E("u4-exactly-one-solution", 4, ["7.34", "7.16"], 3, "gen", function () {
+E("u4-exactly-one-solution", 4, ["7.34"], 3, "gen", function () {
   var CASES = [
     { ratio: "cos", lo: 0, hi: 360, loC: true, hiC: false, count: 1, kLo: -1, kHi: 1, ans: "endpoints", exc: [[1, [0]], [-1, [180]]],
       bText: "The equation \\(\\cos\\theta = k\\) picks out the points on the unit circle with x-coordinate \\(k\\). For \\(-1 < k < 1\\) the vertical line \\(x = k\\) cuts the circle at two points, one above and one below the x-axis, giving two solutions. At \\(k = 1\\) the line is tangent to the circle at \\((1, 0)\\): the only solution in the domain is \\(\\theta = 0\\), since \\(2\\pi\\) is excluded. At \\(k = -1\\) the line is tangent at \\((-1, 0)\\): the only solution is \\(\\theta = \\pi\\)." },
