@@ -28,7 +28,11 @@ anyone. A row earns a place in the snapshot only if
   * the code is not on the demotion list
     (tools/registry-demoted-codes.txt, stage 1, November 27, 2026)
     and was not minted inside a burst (BURST_MIN or more mints
-    within BURST_WINDOW_SEC seconds), the flood guard.
+    within BURST_WINDOW_SEC seconds), the flood guard. Codes on
+    the restored list (tools/registry-restored-codes.txt,
+    December 3, 2026) are exempt from both exclusions: the
+    November 25, 2026 bursts were classroom sharing, and Jason
+    restored those codes by name.
 
 Nothing here deletes or blocks a code outright: rows that fail
 validation or land in a burst simply stay out of the snapshot, and
@@ -209,17 +213,27 @@ def burst_codes(stamps):
     return hot
 
 
-def load_demoted():
-    """Codes kept out of the snapshot by the stage 1 demotion list."""
-    path = Path(__file__).resolve().parent / "registry-demoted-codes.txt"
+def load_code_list(filename):
+    """Codes named one per line in a tools/ list file (# comments ok)."""
+    path = Path(__file__).resolve().parent / filename
     if not path.exists():
         return set()
-    demoted = set()
+    codes = set()
     for line in path.read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if line and not line.startswith("#"):
-            demoted.add(line.upper())
-    return demoted
+            codes.add(line.upper())
+    return codes
+
+
+def load_demoted():
+    """Codes kept out of the snapshot by the stage 1 demotion list."""
+    return load_code_list("registry-demoted-codes.txt")
+
+
+def load_restored():
+    """Codes Jason restored by name; exempt from demotion and burst."""
+    return load_code_list("registry-restored-codes.txt")
 
 
 def build_codes(text):
@@ -233,17 +247,20 @@ def build_codes(text):
             codes[code] = q
         else:
             invalid += 1
-    demoted = load_demoted()
+    restored = load_restored()
+    demoted = load_demoted() - restored
     dropped_demoted = sorted(c for c in codes if c in demoted)
     codes = {c: q for c, q in codes.items() if c not in demoted}
     hot = burst_codes([(ts, re.sub(r"[^A-Z0-9]", "", rc.upper()))
                         for ts, rc, _q in rows])
-    dropped_burst = sorted(c for c in codes if c in hot)
-    codes = {c: q for c, q in codes.items() if c not in hot}
+    dropped_burst = sorted(c for c in codes if c in hot and c not in restored)
+    codes = {c: q for c, q in codes.items() if c not in hot or c in restored}
+    kept_restored = sorted(c for c in codes if c in restored)
     print(
         f"rows: {len(rows)}, invalid dropped: {invalid}, "
         f"demoted excluded: {len(dropped_demoted)}, "
-        f"burst excluded: {len(dropped_burst)}"
+        f"burst excluded: {len(dropped_burst)}, "
+        f"restored kept: {len(kept_restored)}"
     )
     return codes
 
