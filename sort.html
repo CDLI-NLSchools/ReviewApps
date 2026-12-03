@@ -35,6 +35,12 @@
   .misprompt{border:2px solid #b3261e;background:#fff7f5;border-radius:12px;padding:12px 14px;margin:10px 0;}
   .misprompt p{margin:0 0 8px;line-height:1.5;}
   .flagnote{font-size:.95rem;background:#fff7e6;border:1px solid #c9a86a;border-radius:8px;padding:8px 10px;margin:6px 0;line-height:1.5;}
+  .offeritem{border:1px solid #d5dce6;border-radius:10px;padding:10px 12px;margin:0 0 10px;background:#fff;}
+  .offeritem p{margin:4px 0;line-height:1.5;}
+  .presentcard{border:2px solid #31435f;background:#fbfcfe;}
+  .presentcard .pkind{font-size:1rem;font-weight:700;color:#52617a;text-transform:uppercase;letter-spacing:.08em;margin:0;}
+  .presentcard .pq{font-size:1.35rem;font-weight:600;line-height:1.45;margin:10px 0;}
+  .presentcard .ptext{font-size:1.7rem;line-height:1.55;margin:10px 0;}
   .rubric{background:#f4f7fb;border:1px solid #d5dce6;border-radius:10px;padding:10px 14px;margin:10px 0;}
   .rubric h3{margin:2px 0 6px;font-size:1rem;}
   .rubric ul{margin:0;padding-left:20px;}
@@ -140,6 +146,7 @@
     <div class="card">
       <h2>My tidal sort: summary</h2>
       <div id="summaryMain"></div>
+      <div id="shareMain" class="noprint"></div>
       <div class="rowflex noprint" style="margin-top:14px;">
         <button type="button" class="big" id="printBtn">Print this summary</button>
       </div>
@@ -431,6 +438,11 @@ function renderSummary(sortMap, work) {
     if (!item) return "";
     return "<h3>" + title + '</h3><p><span class="kv">' + label + " Q" + item.card + ":</span> " + esc(CARD[item.card].text) + "</p><p>" + esc(item.text) + "</p>";
   }
+  /* The share-with-the-class section lives beside the summary and
+     is filled only by a joined team device after its follow-through
+     (see Team.shareSetup). Every summary render starts it empty, so
+     solo and write-your-own summaries never show it. */
+  $("shareMain").innerHTML = "";
   $("summaryMain").innerHTML =
     "<h3>Your sort beside the expert sort</h3>" +
     "<table><tr><th>Question</th><th>Your sort</th><th>Expert sort</th><th></th><th>Why</th></tr>" + rows + "</table>" +
@@ -579,7 +591,7 @@ function finalSortFor(room, tid) {
 
 /* ---------------- class mode: host ---------------- */
 var Host = {
-  code: null, room: null, unlisten: null,
+  code: null, room: null, unlisten: null, presenting: null,
   open: function () {
     var self = this;
     $("hostBtn").disabled = true;
@@ -603,9 +615,10 @@ var Host = {
     var self = this;
     var code = randStr(6);
     this.code = code;
+    this.presenting = null;
     Relay.create(SORT_PREFIX + code, {
       kind: "sort", created: Relay.TIMESTAMP(), phase: "lobby",
-      featured: null, resortCard: null, teams: {}, sorts: {}, resorts: {}, resorted: {}
+      featured: null, resortCard: null, teams: {}, sorts: {}, resorts: {}, resorted: {}, offers: {}
     }).then(function () {
       countEvent("sort_room_open");
       show("hostView");
@@ -618,8 +631,10 @@ var Host = {
   update: function (data) { return Relay.update(SORT_PREFIX + this.code, data); },
   end: function () {
     if (this.unlisten) this.unlisten();
+    /* Removing the room root deletes the whole record, including
+       every team's offer under offers/: offers live nowhere else. */
     if (this.code) Relay.remove(SORT_PREFIX + this.code);
-    this.code = null; this.room = null;
+    this.code = null; this.room = null; this.presenting = null;
     $("hostBtn").disabled = false;
     show("homeView");
   },
@@ -653,7 +668,8 @@ var Host = {
         '<button type="button" class="alt" id="hBackMap2">Back to the agreement map</button></div></div>';
     } else if (phase === "released") {
       body = '<div class="card"><h2>Teams are writing</h2><p>Teams are doing the defence and rewrite steps on their own devices, ' +
-        'starting from their own sorts. Walk the room: the defences of the arguable questions (Q3, Q4 and Q8) are where the learning shows.</p></div>';
+        'starting from their own sorts. Walk the room: the defences of the arguable questions (Q3, Q4 and Q8) are where the learning shows.</p></div>' +
+        this.offersHtml(room);
     }
     el.innerHTML = head + body +
       '<div class="rowflex"><button type="button" class="danger" id="hEnd">End the room</button></div>';
@@ -715,10 +731,59 @@ var Host = {
       "As teams re-sort: " + after.sci + " scientific / " + after.tech + " technological.</p>" +
       '<div class="rowflex"><button type="button" class="big good" id="hBackMap">Back to the agreement map</button></div></div>';
   },
+  /* Offers for the board (release phase). Teams may offer one
+     defence and one rewrite from their summary screens; the offers
+     land in the room record under offers/<teamId> and are listed
+     here, on the host screen only. Presenting is host-local state:
+     nothing about offers or the presented item is ever pushed to
+     team devices, so no team ever sees another team's writing. */
+  offersHtml: function (room) {
+    var offers = room.offers || {}, teams = room.teams || {};
+    if (this.presenting && !(offers[this.presenting.tid] && offers[this.presenting.tid][this.presenting.kind])) {
+      this.presenting = null;
+    }
+    var out = "";
+    if (this.presenting) {
+      var po = offers[this.presenting.tid], pitem = po[this.presenting.kind];
+      var pcard = CARD[pitem.card];
+      out += '<div class="card presentcard"><p class="pkind">On the board: ' +
+        (this.presenting.kind === "defence" ? "a model defence" : "a model rewrite") + " from " +
+        esc((teams[this.presenting.tid] || {}).name || "Team") + '</p>' +
+        '<p class="pq">Q' + pitem.card + ". " + esc(pcard ? pcard.text : "") + '</p>' +
+        '<p class="ptext">' + esc(pitem.text) + '</p>' +
+        '<div class="rowflex"><button type="button" class="alt" id="hStopPresent">Stop presenting</button></div></div>';
+    }
+    var tids = Object.keys(offers);
+    var items = tids.map(function (tid) {
+      var o = offers[tid], name = esc((teams[tid] || {}).name || "Team");
+      function block(kind, label) {
+        var it = o[kind];
+        if (!it) return "";
+        return '<div class="offeritem"><p><strong>' + name + ": " + label + ", Q" + it.card + ".</strong> " +
+          esc(CARD[it.card] ? CARD[it.card].text : "") + "</p><p>" + esc(it.text) + "</p>" +
+          '<div class="rowflex"><button type="button" data-present="' + esc(tid) + ":" + kind + '">Present this ' +
+          (kind === "defence" ? "defence" : "rewrite") + "</button></div></div>";
+      }
+      return block("defence", "Defence") + block("rewrite", "Rewrite");
+    }).join("");
+    out += '<div class="card"><h2>Offers for the board</h2>' +
+      (tids.length ? items : '<p class="kv">No team has sent writing yet. When a team finishes its writing and sends an offer, it appears here, on this screen only. Nothing reaches the class until you present it.</p>') +
+      "</div>";
+    return out;
+  },
   wire: function (phase) {
     var self = this;
     var end = $("hEnd");
     if (end) end.addEventListener("click", function () { self.end(); });
+    document.querySelectorAll("[data-present]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var parts = btn.getAttribute("data-present").split(":");
+        self.presenting = { tid: parts[0], kind: parts[1] };
+        self.render();
+      });
+    });
+    var sp = $("hStopPresent");
+    if (sp) sp.addEventListener("click", function () { self.presenting = null; self.render(); });
     if (phase === "lobby") {
       var b = $("hStartSort");
       if (b) b.addEventListener("click", function () { self.update({ phase: "sort" }); });
@@ -762,7 +827,7 @@ function expertTableHtml() {
 /* ---------------- class mode: team ---------------- */
 var Team = {
   code: null, tid: null, name: "", room: null, unlisten: null,
-  board: null, followStarted: false, ended: false, lastPhase: "",
+  board: null, followStarted: false, ended: false, lastPhase: "", work: null,
   join: function (code) {
     var self = this;
     $("joinMsg").textContent = "Joining...";
@@ -855,7 +920,7 @@ var Team = {
         el.innerHTML = head + '<div class="card"><h2>Now the writing</h2><p>' +
           (mine ? "Your team's final sort is carried into these steps." : "You joined after the class sort, so the pickers below start from the full set of questions.") +
           '</p></div><div id="teamFollow"></div>';
-        createFollow($("teamFollow"), finalSortFor(room, this.tid), null);
+        createFollow($("teamFollow"), finalSortFor(room, this.tid), function (work) { self.shareSetup(work); });
       }
     }
     var sh = $("tShuffle");
@@ -868,6 +933,55 @@ var Team = {
       self.render();
     });
     this.lastPhase = phase;
+  },
+  /* Share with the class (teacher-gated). Runs once, when this
+     team's follow-through finishes and its summary is on screen.
+     The team offers ONE of its defences and ONE of its rewrites;
+     the offer is the first student writing to leave a device, and
+     it goes only into this room's record, where the host screen
+     lists it privately. Nothing is shown to the class unless the
+     teacher presents it from the host screen. */
+  shareSetup: function (work) {
+    this.work = work;
+    var el = $("shareMain");
+    if (!el || !work) return;
+    function opening(t) {
+      var words = String(t || "").split(/\s+/).filter(Boolean);
+      return words.slice(0, 8).join(" ") + (words.length > 8 ? "..." : "");
+    }
+    function opts(items, prefix) {
+      return items.filter(function (x) { return x.item; }).map(function (x) {
+        return '<option value="' + x.key + '">' + prefix + " Q" + x.item.card + ": " + esc(opening(x.item.text)) + "</option>";
+      }).join("");
+    }
+    var self = this;
+    el.innerHTML = '<div style="margin-top:14px;border-top:1px solid #d5dce6;padding-top:12px;"><h3>Share with the class</h3>' +
+      "<p>Your teacher can put one strong piece of writing from each team on the board. Pick one of your defences and one of your rewrites to offer. " +
+      "Your teacher sees your offer first, and nothing is shown to the class unless your teacher chooses it.</p>" +
+      '<label class="f" for="shareDefPick">Defence to offer</label>' +
+      '<select id="shareDefPick">' + opts([{ key: "defSci", item: work.defSci }, { key: "defTech", item: work.defTech }], "Defence,") + "</select>" +
+      '<label class="f" for="shareRwPick">Rewrite to offer</label>' +
+      '<select id="shareRwPick">' + opts([{ key: "rwSci", item: work.rwSci }, { key: "rwTech", item: work.rwTech }], "Rewrite,") + "</select>" +
+      '<p id="shareMsg"></p>' +
+      '<div class="rowflex"><button type="button" class="big good" id="shareSendBtn">Send to the board</button></div></div>';
+    $("shareSendBtn").addEventListener("click", function () { self.sendOffer(); });
+  },
+  sendOffer: function () {
+    var work = this.work;
+    if (!work || !this.code || !this.tid) return;
+    var d = work[$("shareDefPick").value], r = work[$("shareRwPick").value];
+    if (!d || !r) return;
+    var offer = {
+      defence: { card: d.card, text: String(d.text).slice(0, 1000) },
+      rewrite: { card: r.card, text: String(r.text).slice(0, 1000) },
+      ts: Relay.TIMESTAMP()
+    };
+    Relay.write(SORT_PREFIX + this.code + "/offers/" + this.tid, offer).then(function () {
+      countEvent("sort_offer_sent");
+      $("shareMsg").textContent = "Sent to your teacher's board. If you pick different writing and send again, the new offer replaces this one.";
+    }).catch(function (e) {
+      $("shareMsg").textContent = "The offer could not be sent: " + (e.message || e);
+    });
   }
 };
 
