@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Science or Technology? The Tidal Sort</title>
+<link rel="icon" href="favicon.jpg">
+<link rel="stylesheet" href="rally.css">
+<style>
+  /* Tidal Sort page styles (December 3, 2026). Base look comes from
+     rally.css, shared with Review Rally; only the sort board, the
+     verdict badges, the agreement map and the print rules live here. */
+  .badge{display:inline-block;font-size:.8rem;vertical-align:middle;background:#a86a00;color:#fff;border-radius:6px;padding:2px 8px;margin-left:8px;}
+  .board{display:flex;flex-direction:column;gap:14px;margin:14px 0;}
+  .bins{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media (max-width:640px){.bins{grid-template-columns:1fr;}}
+  .zone{border:2px dashed #aeb9c9;border-radius:12px;padding:12px;background:#fbfcfe;min-height:90px;}
+  .zone h3{margin:2px 0 4px;font-size:1.05rem;}
+  .zone .bindef{color:#52617a;font-size:.92rem;margin:0 0 10px;}
+  .zone.over{border-color:#31435f;background:#eef4ff;}
+  .zone.sci{border-color:#7fb08c;}
+  .zone.tech{border-color:#c9a86a;}
+  .cardlist{display:flex;flex-direction:column;gap:8px;min-height:10px;}
+  .scard{background:#fff;border:2px solid #c4cedd;border-radius:10px;padding:10px 12px;cursor:pointer;line-height:1.4;}
+  .scard .cnum{display:inline-block;font-weight:800;color:#31435f;background:#eef2f7;border-radius:999px;min-width:1.7em;text-align:center;padding:1px 6px;margin-right:8px;}
+  .scard.sel{border-color:#31435f;background:#dbe7ff;}
+  .scard[draggable="true"]{cursor:grab;}
+  .scard.v-ok{border-color:#1e7d46;background:#eafaf0;}
+  .scard.v-bad{border-color:#b3261e;background:#fdecea;}
+  .scard.v-arg{border-color:#a86a00;background:#fff7e6;}
+  .vnote{margin-top:6px;font-size:.92rem;font-weight:600;}
+  .v-ok .vnote{color:#1e7d46;}
+  .v-bad .vnote{color:#b3261e;}
+  .v-arg .vnote{color:#8a5a00;}
+  textarea{font:inherit;padding:10px 12px;border:1px solid #aeb9c9;border-radius:10px;background:#fff;width:100%;min-height:96px;}
+  select{max-width:100%;}
+  .maprow{border:1px solid #d5dce6;border-radius:12px;padding:12px 14px;margin:0 0 10px;background:#fff;}
+  .maprow.featured{border-color:#a86a00;background:#fff7e6;}
+  .maprow .q{font-weight:600;line-height:1.4;}
+  .mapbar{display:flex;height:22px;border-radius:999px;overflow:hidden;margin:8px 0 4px;border:1px solid #c4cedd;}
+  .mapbar .sci{background:#7fb08c;}
+  .mapbar .tech{background:#e0b45c;}
+  .mapleg{font-size:.92rem;color:#52617a;display:flex;gap:16px;flex-wrap:wrap;}
+  .bigcode{font-size:3.2rem;font-weight:800;letter-spacing:.18em;text-align:center;margin:6px 0;}
+  .stim{background:#eef2f7;border-radius:12px;padding:14px 16px;line-height:1.55;}
+  .kv{color:#52617a;}
+  @media print{
+    main > *:not(#summarySection){display:none !important;}
+    #summarySection{display:block !important;}
+    .noprint{display:none !important;}
+    body{background:#fff;}
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Science or Technology? The Tidal Sort <span class="badge">PILOT</span></h1>
+  <p class="sub">Physics 2204, indicator PH11.10.2. Eight questions from a public meeting about a tidal power project: which ones can science answer, and which ones are problems for design? Work on your own, or sort as a class in teams.</p>
+
+  <!-- ============ HOME ============ -->
+  <section id="homeView">
+    <div class="card">
+      <h2>Work on your own</h2>
+      <p>Sort the eight questions, check your sort, then defend two of your choices and rewrite two questions, one in each direction. Nothing you type is stored or sent anywhere.</p>
+      <div class="rowflex"><button type="button" class="big" id="soloBtn">Start the solo sort</button></div>
+    </div>
+    <div class="card">
+      <h2>Join a class room (teams)</h2>
+      <p>Enter the room code your teacher has on the board. Your team gets a generated name; no accounts, no real names.</p>
+      <div class="rowflex">
+        <input type="text" id="joinCodeInput" placeholder="Room code" maxlength="6" style="text-transform:uppercase;font-size:1.3rem;letter-spacing:.15em;width:220px;">
+        <button type="button" class="big" id="joinBtn">Join</button>
+      </div>
+      <p id="joinMsg"></p>
+    </div>
+    <div class="card">
+      <h2>Host a class room (teachers)</h2>
+      <p>Open a room, project your screen, and let teams join with the code. Your screen shows the agreement map: the questions the class sorted differently are the ones worth discussing.</p>
+      <div id="preflight" class="note hidden">Checking the connection to the class service...</div>
+      <div class="rowflex" style="margin-top:10px;"><button type="button" class="big" id="hostBtn">Open a room</button></div>
+      <p id="hostMsg"></p>
+    </div>
+    <p class="sub">Anonymous usage counts help us see which courses and features are used. No student information is collected.</p>
+  </section>
+
+  <!-- ============ SOLO ============ -->
+  <section id="soloView" class="hidden">
+    <div id="soloSortWrap">
+      <div class="card">
+        <h2>The meeting</h2>
+        <p class="stim" id="soloStim"></p>
+        <p><strong>Your job:</strong> sort each question into one of the two bins. Drag a card, or tap a card and then tap a bin. Tap a sorted card and then tap the deck to bring it back.</p>
+        <div id="soloBoard"></div>
+        <p id="soloScore" class="bigstat hidden"></p>
+        <div class="rowflex">
+          <button type="button" class="big" id="checkBtn" disabled>Check my sort</button>
+          <button type="button" class="alt hidden" id="adjustBtn">Adjust my sort</button>
+          <button type="button" class="good hidden" id="toFollowBtn">Continue to the defence step</button>
+          <button type="button" class="alt" id="soloBackBtn">Back</button>
+        </div>
+      </div>
+    </div>
+    <div id="soloFollow"></div>
+  </section>
+
+  <!-- ============ HOST ============ -->
+  <section id="hostView" class="hidden">
+    <div id="hostMain"></div>
+  </section>
+
+  <!-- ============ TEAM ============ -->
+  <section id="teamView" class="hidden">
+    <div id="teamMain"></div>
+  </section>
+
+  <!-- ============ SUMMARY (shared, printable) ============ -->
+  <section id="summarySection" class="hidden">
+    <div class="card">
+      <h2>My tidal sort: summary</h2>
+      <div id="summaryMain"></div>
+      <div class="rowflex noprint" style="margin-top:14px;">
+        <button type="button" class="big" id="printBtn">Print this summary</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    The Tidal Sort is a pilot activity built from the CDLI Rich Tasks collection (Physics 2204, PH11.10.2). Solo work stays on your device: nothing is stored or sent. Class rooms are temporary, teams play under generated names, no student accounts are created and no real names are entered, and the teacher deletes the room at the end.
+  </footer>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="rally-core.js"></script>
+<script>
+"use strict";
+/* =====================================================================
+   Science or Technology? The Tidal Sort (pilot, December 3, 2026).
+   The worked example from the sibling-apps design note: the Class
+   Challenge loop in miniature (submit, wall, discuss, revise) on
+   one Rich Tasks record, "Science Question or Technology Problem?
+   Sorting a Community's Questions" (Physics 2204, PH11.10.2).
+   The stimulus and the eight questions are the record's, verbatim.
+   Solo mode runs entirely on the device. Class mode rides the
+   Review Rally relay (rally-core.js) under its own namespace,
+   rooms/sort/<code>: the database rules only open rooms/ and
+   probes/, and Rally room codes are six characters, so the
+   four-letter key "sort" can never collide with a Rally room.
+   Rally rooms are never read or written by this page.
+   ===================================================================== */
+
+/* ---------------- the deck ----------------
+   expert: the expert sort. contested: arguable either way; the
+   expert value is the lean, and the reason says why it leans and
+   why it can be argued. Reasons are written for students and are
+   shown on the summary and on the host's reveal screen. */
+var STIMULUS = "A company has proposed a tidal power project for a narrow channel near a community in Newfoundland and Labrador. The moving water would turn turbines and generate electricity. At a public meeting, residents raised these eight questions:";
+var CARDS = [
+  { id: 1, expert: "sci", contested: false,
+    text: "How fast does the current flow through the channel at different stages of the tide?",
+    reason: "It asks for a measurement. Current speeds can be observed and recorded at each stage of the tide, so investigation and evidence answer it." },
+  { id: 2, expert: "tech", contested: false,
+    text: "How can the turbines be built so that fish can pass through the channel unharmed?",
+    reason: "It asks for something to be built. The answer is a design that meets a need (generating power) within a limit (fish pass through unharmed), not a measurement." },
+  { id: 3, expert: "sci", contested: true,
+    text: "What effect would slowing the current have on sediment building up near the wharf?",
+    reason: "Expert lean: scientific question. It sounds like design, but it asks what would happen, and that is answered by investigation: measuring and modelling sediment before and after. Nothing has to be built to answer it. It is arguable because its answer would feed design decisions." },
+  { id: 4, expert: "tech", contested: true,
+    text: "What is the cheapest way to connect the project to the provincial electricity grid?",
+    reason: "Expert lean: technological problem. It sounds like research, but the word cheapest sets a limit, and finding a way to meet a need within limits such as cost and safety is design work. It is arguable because prices, distances and routes still have to be investigated." },
+  { id: 5, expert: "sci", contested: false,
+    text: "How much energy is transferred from the moving water to a turbine blade each second?",
+    reason: "It asks for a quantity, energy per second, that can be measured and calculated from evidence. Investigation answers it." },
+  { id: 6, expert: "tech", contested: false,
+    text: "How can the equipment be protected from salt water corrosion and winter ice?",
+    reason: "It asks for a way to protect something. The answer is a designed solution, such as materials, coatings or placement, that meets a need within limits." },
+  { id: 7, expert: "sci", contested: false,
+    text: "Why does the tide rise and fall twice each day in this channel?",
+    reason: "It asks for an explanation of something that happens in nature. Evidence and reasoning answer it; nothing needs to be designed." },
+  { id: 8, expert: "tech", contested: true,
+    text: "How can the community be sure the lights stay on when the tide is slack?",
+    reason: "Expert lean: technological problem. It is phrased as a question, but it names a need: reliable power. Meeting that need calls for a designed solution, such as storage or a backup supply, within cost and safety limits. It is arguable because the size of the gap at slack tide is a scientific measurement." }
+];
+var CARD = {};
+CARDS.forEach(function (c) { CARD[c.id] = c; });
+var BINS = {
+  sci: { name: "Scientific question", def: "Can be answered by investigation and evidence." },
+  tech: { name: "Technological problem", def: "Calls for a designed solution that meets a need within limits such as cost and safety." }
+};
+var CONTESTED_IDS = CARDS.filter(function (c) { return c.contested; }).map(function (c) { return c.id; });
+
+function show(id) {
+  ["homeView", "soloView", "hostView", "teamView"].forEach(function (v) {
+    $(v).classList.toggle("hidden", v !== id);
+  });
+  window.scrollTo(0, 0);
+}
+
+/* ---------------- the sort board ----------------
+   One board component, used by the solo sort and by team sorts.
+   Drag and drop and tap-to-place both work: tap a card to select
+   it, then tap a bin (or the deck) to move it there. */
+function createBoard(el, onChange) {
+  var placement = {};
+  CARDS.forEach(function (c) { placement[c.id] = "deck"; });
+  var selected = null, locked = false, verdicts = null;
+
+  function verdictText(c, v) {
+    if (v === "ok") return "Matches the expert sort.";
+    if (v === "bad") return "The expert sort puts this one in the other bin.";
+    return "Arguable: teachers disagree on this one. Be ready to defend your choice.";
+  }
+  function cardHtml(c) {
+    var v = verdicts ? verdicts[c.id] : null;
+    return '<div class="scard' + (selected === c.id ? " sel" : "") + (v ? " v-" + v : "") +
+      '" draggable="' + (!locked) + '" data-card="' + c.id + '" tabindex="0" role="button">' +
+      '<span class="cnum">' + c.id + "</span>" + esc(c.text) +
+      (v ? '<div class="vnote">' + verdictText(c, v) + "</div>" : "") + "</div>";
+  }
+  function zoneHtml(zone, list) {
+    if (zone === "deck") {
+      return '<div class="zone" data-zone="deck"><h3>Questions to sort (' + list.length + ')</h3>' +
+        '<div class="cardlist">' + list.map(cardHtml).join("") + "</div></div>";
+    }
+    var b = BINS[zone];
+    return '<div class="zone ' + zone + '" data-zone="' + zone + '"><h3>' + b.name + " (" + list.length + ')</h3>' +
+      '<p class="bindef">' + b.def + '</p><div class="cardlist">' + list.map(cardHtml).join("") + "</div></div>";
+  }
+  function render() {
+    var by = { deck: [], sci: [], tech: [] };
+    CARDS.forEach(function (c) { by[placement[c.id]].push(c); });
+    el.innerHTML = '<div class="board">' + zoneHtml("deck", by.deck) +
+      '<div class="bins">' + zoneHtml("sci", by.sci) + zoneHtml("tech", by.tech) + "</div></div>";
+    wire();
+  }
+  function move(id, zone) {
+    if (locked || placement[id] === zone) return;
+    placement[id] = zone; selected = null;
+    render();
+    if (onChange) onChange();
+  }
+  function wire() {
+    el.querySelectorAll(".scard").forEach(function (node) {
+      var id = +node.getAttribute("data-card");
+      node.addEventListener("click", function () {
+        if (locked) return;
+        selected = (selected === id) ? null : id;
+        render();
+      });
+      node.addEventListener("dragstart", function (ev) {
+        if (locked) { ev.preventDefault(); return; }
+        try { ev.dataTransfer.setData("text/plain", String(id)); } catch (e) {}
+        selected = id;
+      });
+      node.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); node.click(); }
+      });
+    });
+    el.querySelectorAll(".zone").forEach(function (zone) {
+      var z = zone.getAttribute("data-zone");
+      zone.addEventListener("click", function (ev) {
+        if (selected !== null && !ev.target.closest(".scard")) move(selected, z);
+      });
+      zone.addEventListener("dragover", function (ev) { ev.preventDefault(); zone.classList.add("over"); });
+      zone.addEventListener("dragleave", function () { zone.classList.remove("over"); });
+      zone.addEventListener("drop", function (ev) {
+        ev.preventDefault(); zone.classList.remove("over");
+        var id = null;
+        try { id = +ev.dataTransfer.getData("text/plain"); } catch (e) {}
+        if (!id || !CARD[id]) id = selected;
+        if (id) move(id, z);
+      });
+    });
+  }
+  render();
+  return {
+    getPlacement: function () { var p = {}; CARDS.forEach(function (c) { p[c.id] = placement[c.id]; }); return p; },
+    setPlacement: function (p) { CARDS.forEach(function (c) { if (p[c.id]) placement[c.id] = p[c.id]; }); render(); },
+    allPlaced: function () { return CARDS.every(function (c) { return placement[c.id] !== "deck"; }); },
+    setVerdicts: function (v) { verdicts = v; render(); },
+    clearVerdicts: function () { verdicts = null; render(); },
+    setLocked: function (b) { locked = !!b; render(); }
+  };
+}
+
+/* ---------------- the follow-through (defence and rewrites) ----------------
+   Shared by solo mode and by class teams after release. sortMap is
+   the student's or team's own final sort ({cardId: "sci"|"tech"});
+   the pickers offer their own lists first, falling back to the
+   expert list for a category they left empty. onFinish(work) runs
+   once, when the summary has been rendered. */
+function createFollow(el, sortMap, onFinish) {
+  function ownList(bin) { return CARDS.filter(function (c) { return sortMap[c.id] === bin; }); }
+  function pickerList(bin) {
+    var own = ownList(bin);
+    return own.length ? own : CARDS.filter(function (c) { return c.expert === bin; });
+  }
+  function options(list, sel) {
+    return list.map(function (c) {
+      return '<option value="' + c.id + '"' + (c.id === sel ? " selected" : "") + ">Q" + c.id + ": " + esc(c.text) + "</option>";
+    }).join("");
+  }
+  var work = { defSci: null, defTech: null, rwSci: null, rwTech: null };
+
+  function stepDefence() {
+    el.innerHTML = '<div class="card"><h2>Defend two of your choices</h2>' +
+      '<p class="kv">The sorting decisions are the learning; now put two of them into words.</p>' +
+      '<label class="f" for="defSciPick">One question from the scientific questions</label>' +
+      '<select id="defSciPick">' + options(pickerList("sci")) + "</select>" +
+      '<label class="f" for="defSciText">What makes it answerable by science? Say what investigation and evidence could settle.</label>' +
+      '<textarea id="defSciText" placeholder="This is a scientific question because..."></textarea>' +
+      '<label class="f" for="defTechPick">One question from the technological problems</label>' +
+      '<select id="defTechPick">' + options(pickerList("tech")) + "</select>" +
+      '<label class="f" for="defTechText">What makes it a problem for design? Say what need it names, and the limits a solution has to respect.</label>' +
+      '<textarea id="defTechText" placeholder="This is a technological problem because..."></textarea>' +
+      '<p id="defMsg"></p>' +
+      '<div class="rowflex"><button type="button" class="big" id="defNext">Continue to the rewrites</button></div></div>';
+    $("defNext").addEventListener("click", function () {
+      var st = $("defSciText").value.trim(), tt = $("defTechText").value.trim();
+      if (!st || !tt) { $("defMsg").textContent = "Write both defences before continuing. A sentence or two each is enough."; return; }
+      work.defSci = { card: +$("defSciPick").value, text: st };
+      work.defTech = { card: +$("defTechPick").value, text: tt };
+      stepRewrite();
+    });
+  }
+  function stepRewrite() {
+    el.innerHTML = '<div class="card"><h2>Rewrite two questions, one in each direction</h2>' +
+      '<p class="kv">Changing the kind of question being asked is the real test of the distinction.</p>' +
+      '<label class="f" for="rwSciPick">Pick one of the scientific questions and rewrite it as a technological problem</label>' +
+      '<select id="rwSciPick">' + options(pickerList("sci"), work.defSci.card) + "</select>" +
+      '<label class="f" for="rwSciText">Your rewrite: a need to meet, calling for a designed solution within limits</label>' +
+      '<textarea id="rwSciText" placeholder="How could we design..."></textarea>' +
+      '<label class="f" for="rwTechPick">Pick one of the technological problems and rewrite it as a scientific question</label>' +
+      '<select id="rwTechPick">' + options(pickerList("tech"), work.defTech.card) + "</select>" +
+      '<label class="f" for="rwTechText">Your rewrite: something investigation and evidence could answer</label>' +
+      '<textarea id="rwTechText" placeholder="What would happen if... / How much..."></textarea>' +
+      '<p id="rwMsg"></p>' +
+      '<div class="rowflex"><button type="button" class="big good" id="rwDone">See my summary</button></div></div>';
+    $("rwDone").addEventListener("click", function () {
+      var st = $("rwSciText").value.trim(), tt = $("rwTechText").value.trim();
+      if (!st || !tt) { $("rwMsg").textContent = "Write both rewrites before the summary. A sentence each is enough."; return; }
+      work.rwSci = { card: +$("rwSciPick").value, text: st };
+      work.rwTech = { card: +$("rwTechPick").value, text: tt };
+      el.innerHTML = "";
+      renderSummary(sortMap, work);
+      if (onFinish) onFinish(work);
+    });
+  }
+  stepDefence();
+}
+
+/* ---------------- the summary ---------------- */
+function renderSummary(sortMap, work) {
+  function verdict(c) {
+    if (c.contested) return "Arguable";
+    return sortMap[c.id] === c.expert ? "Match" : "Different";
+  }
+  var rows = CARDS.map(function (c) {
+    var mine = sortMap[c.id] ? BINS[sortMap[c.id]].name : "Not sorted";
+    return "<tr><td><strong>Q" + c.id + ".</strong> " + esc(c.text) + "</td><td>" + mine + "</td><td>" +
+      BINS[c.expert].name + (c.contested ? " (lean)" : "") + "</td><td>" + verdict(c) + "</td><td>" + esc(c.reason) + "</td></tr>";
+  }).join("");
+  function workBlock(title, item, label) {
+    if (!item) return "";
+    return "<h3>" + title + '</h3><p><span class="kv">' + label + " Q" + item.card + ":</span> " + esc(CARD[item.card].text) + "</p><p>" + esc(item.text) + "</p>";
+  }
+  $("summaryMain").innerHTML =
+    "<h3>Your sort beside the expert sort</h3>" +
+    "<table><tr><th>Question</th><th>Your sort</th><th>Expert sort</th><th></th><th>Why</th></tr>" + rows + "</table>" +
+    "<p class='kv'>The three arguable questions (Q3, Q4 and Q8) have no single right bin. What counts is whether the defence holds up.</p>" +
+    workBlock("Defence: a scientific question", work.defSci, "You defended") +
+    workBlock("Defence: a technological problem", work.defTech, "You defended") +
+    workBlock("Rewrite: science into technology", work.rwSci, "Original") +
+    workBlock("Rewrite: technology into science", work.rwTech, "Original");
+  $("summarySection").classList.remove("hidden");
+  $("summarySection").scrollIntoView();
+}
+
+/* ---------------- solo mode ----------------
+   Everything runs on the device: no relay, no storage, nothing
+   sent anywhere beyond the anonymous counts. */
+var Solo = {
+  board: null, finished: false,
+  start: function () {
+    show("soloView");
+    $("soloStim").textContent = STIMULUS;
+    $("soloFollow").innerHTML = "";
+    $("summarySection").classList.add("hidden");
+    this.finished = false;
+    this.board = createBoard($("soloBoard"), function () {
+      $("checkBtn").disabled = !Solo.board.allPlaced();
+    });
+    $("checkBtn").disabled = true;
+    $("soloScore").classList.add("hidden");
+    $("adjustBtn").classList.add("hidden");
+    $("toFollowBtn").classList.add("hidden");
+    $("soloSortWrap").classList.remove("hidden");
+  },
+  check: function () {
+    var p = this.board.getPlacement(), v = {}, clean = 0, cleanRight = 0;
+    CARDS.forEach(function (c) {
+      if (c.contested) { v[c.id] = "arg"; return; }
+      clean++;
+      if (p[c.id] === c.expert) { v[c.id] = "ok"; cleanRight++; }
+      else v[c.id] = "bad";
+    });
+    this.board.setVerdicts(v);
+    this.board.setLocked(true);
+    $("soloScore").textContent = "You matched the expert sort on " + cleanRight + " of the " + clean +
+      " clear questions. The other three are arguable either way: what counts is the defence you are about to write.";
+    $("soloScore").classList.remove("hidden");
+    $("checkBtn").classList.add("hidden");
+    $("adjustBtn").classList.remove("hidden");
+    $("toFollowBtn").classList.remove("hidden");
+  },
+  adjust: function () {
+    this.board.clearVerdicts();
+    this.board.setLocked(false);
+    $("soloScore").classList.add("hidden");
+    $("checkBtn").classList.remove("hidden");
+    $("checkBtn").disabled = !this.board.allPlaced();
+    $("adjustBtn").classList.add("hidden");
+    $("toFollowBtn").classList.add("hidden");
+  },
+  follow: function () {
+    var p = this.board.getPlacement();
+    $("soloSortWrap").classList.add("hidden");
+    createFollow($("soloFollow"), p, function () {
+      if (!Solo.finished) { Solo.finished = true; countEvent("sort_solo_finish"); }
+    });
+  }
+};
+
+/* ---------------- class mode: shared helpers ---------------- */
+var SORT_PREFIX = "rooms/sort/";
+function teamCount(room) { return Object.keys((room && room.teams) || {}).length; }
+function submittedSorts(room) { return (room && room.sorts) || {}; }
+function sortStats(room) {
+  var sorts = submittedSorts(room), tids = Object.keys(sorts), per = {};
+  CARDS.forEach(function (c) {
+    var s = 0, t = 0;
+    tids.forEach(function (tid) {
+      var v = (sorts[tid] || {})[c.id];
+      if (v === "sci") s++; else if (v === "tech") t++;
+    });
+    per[c.id] = { sci: s, tech: t, total: s + t };
+  });
+  return { per: per, teams: tids.length };
+}
+function finalSortFor(room, tid) {
+  var base = (submittedSorts(room)[tid]) || {}, resorts = (room && room.resorts) || {}, out = {};
+  CARDS.forEach(function (c) {
+    var r = (resorts[c.id] || {})[tid];
+    out[c.id] = r || base[c.id] || null;
+  });
+  return out;
+}
+
+/* ---------------- class mode: host ---------------- */
+var Host = {
+  code: null, room: null, unlisten: null,
+  open: function () {
+    var self = this;
+    $("hostBtn").disabled = true;
+    $("hostMsg").textContent = "";
+    var pf = $("preflight");
+    pf.classList.remove("hidden"); pf.className = "note";
+    pf.textContent = "Checking the connection to the class service...";
+    Relay.test().then(function () {
+      pf.className = "ok";
+      pf.textContent = "Connected to the class service. This network can host a room.";
+      self.create();
+    }).catch(function (e) {
+      pf.className = "err";
+      pf.textContent = "This network cannot reach the class service, so a room cannot be opened from here. (" +
+        (e.message || e) + ") Plan B for today: project the solo version of this page (Work on your own, above) " +
+        "and have students sort on mini-whiteboards, then discuss the questions the class disagrees on.";
+      $("hostBtn").disabled = false;
+    });
+  },
+  create: function () {
+    var self = this;
+    var code = randStr(6);
+    this.code = code;
+    Relay.create(SORT_PREFIX + code, {
+      kind: "sort", created: Relay.TIMESTAMP(), phase: "lobby",
+      featured: null, resortCard: null, teams: {}, sorts: {}, resorts: {}, resorted: {}
+    }).then(function () {
+      countEvent("sort_room_open");
+      show("hostView");
+      self.unlisten = Relay.listen(SORT_PREFIX + code, function (room) { self.room = room; self.render(); });
+    }).catch(function (e) {
+      $("hostMsg").textContent = "The room could not be created: " + (e.message || e);
+      $("hostBtn").disabled = false;
+    });
+  },
+  update: function (data) { return Relay.update(SORT_PREFIX + this.code, data); },
+  end: function () {
+    if (this.unlisten) this.unlisten();
+    if (this.code) Relay.remove(SORT_PREFIX + this.code);
+    this.code = null; this.room = null;
+    $("hostBtn").disabled = false;
+    show("homeView");
+  },
+  render: function () {
+    var room = this.room, el = $("hostMain");
+    if (!room) { el.innerHTML = '<div class="card"><p>The room has ended.</p></div>'; return; }
+    var self = this, phase = room.phase || "lobby";
+    var head = '<div class="card"><p class="joinline">Teams join at this page with the room code</p>' +
+      '<div class="bigcode">' + esc(this.code) + "</div>" +
+      '<p class="joinline">' + teamCount(room) + " team" + (teamCount(room) === 1 ? "" : "s") + " in the room</p></div>";
+    var body = "";
+    if (phase === "lobby") {
+      var names = Object.keys(room.teams || {}).map(function (tid) {
+        return '<span class="chip">' + esc((room.teams[tid] || {}).name || "Team") + "</span>";
+      }).join("");
+      body = '<div class="card"><h2>Waiting for teams</h2><div>' + (names || '<span class="kv">No teams yet.</span>') + "</div>" +
+        '<div class="rowflex" style="margin-top:12px;"><button type="button" class="big good" id="hStartSort" ' +
+        (teamCount(room) ? "" : "disabled") + ">Start the sort</button></div></div>";
+    } else if (phase === "sort") {
+      var st = sortStats(room);
+      body = '<div class="card"><h2>Teams are sorting</h2><p class="bigstat">' + st.teams + " of " + teamCount(room) +
+        ' teams have submitted their sort.</p><div class="rowflex"><button type="button" class="big good" id="hToMap" ' +
+        (st.teams ? "" : "disabled") + ">Show the agreement map</button></div></div>";
+    } else if (phase === "map") {
+      body = this.mapHtml(room, false);
+    } else if (phase === "resort") {
+      body = this.resortHtml(room);
+    } else if (phase === "reveal") {
+      body = '<div class="card"><h2>The expert sort</h2>' + expertTableHtml() +
+        '<div class="rowflex" style="margin-top:12px;"><button type="button" class="big good" id="hRelease">Release teams to the defence and rewrites</button>' +
+        '<button type="button" class="alt" id="hBackMap2">Back to the agreement map</button></div></div>';
+    } else if (phase === "released") {
+      body = '<div class="card"><h2>Teams are writing</h2><p>Teams are doing the defence and rewrite steps on their own devices, ' +
+        'starting from their own sorts. Walk the room: the defences of the arguable questions (Q3, Q4 and Q8) are where the learning shows.</p></div>';
+    }
+    el.innerHTML = head + body +
+      '<div class="rowflex"><button type="button" class="danger" id="hEnd">End the room</button></div>';
+    this.wire(phase);
+  },
+  mapHtml: function (room, afterResort) {
+    var st = sortStats(room);
+    var order = CARDS.slice().sort(function (a, b) {
+      var ma = Math.min(st.per[a.id].sci, st.per[a.id].tech);
+      var mb = Math.min(st.per[b.id].sci, st.per[b.id].tech);
+      return mb - ma || a.id - b.id;
+    });
+    var done = room.resorted || {};
+    var rows = order.map(function (c) {
+      var p = st.per[c.id];
+      var sciPct = p.total ? Math.round(100 * p.sci / p.total) : 0;
+      var featured = +room.featured === c.id;
+      var split = '<div class="mapbar"><div class="sci" style="width:' + sciPct + '%"></div><div class="tech" style="width:' + (100 - sciPct) + '%"></div></div>' +
+        '<div class="mapleg"><span>Scientific: ' + p.sci + " of " + p.total + " (" + sciPct + '%)</span><span>Technological: ' + p.tech + " of " + p.total + " (" + (100 - sciPct) + '%)</span>' +
+        (c.contested ? "<span><strong>Arguable by design</strong></span>" : "") +
+        (done[c.id] ? "<span><strong>Re-sorted</strong></span>" : "") + "</div>";
+      var beforeAfter = "";
+      if (done[c.id]) {
+        var after = { sci: 0, tech: 0, total: 0 };
+        Object.keys(room.sorts || {}).forEach(function (tid) {
+          var v = finalSortFor(room, tid)[c.id];
+          if (v === "sci") after.sci++; else if (v === "tech") after.tech++;
+          if (v) after.total++;
+        });
+        beforeAfter = '<p class="kv">Before discussion: ' + p.sci + " scientific / " + p.tech + " technological. After the re-sort: " +
+          after.sci + " scientific / " + after.tech + " technological.</p>";
+      }
+      return '<div class="maprow' + (featured ? " featured" : "") + '"><div class="q">Q' + c.id + ". " + esc(c.text) + "</div>" +
+        split + beforeAfter +
+        '<div class="rowflex" style="margin-top:8px;"><button type="button" data-feature="' + c.id + '">' +
+        (featured ? "Featured on the board" : "Feature this question") + "</button></div></div>";
+    }).join("");
+    var feat = room.featured ? CARD[room.featured] : null;
+    return '<div class="card"><h2>The agreement map</h2><p class="kv">The questions at the top split the class most. Feature one, let teams defend it, then re-sort just that question.</p>' +
+      rows +
+      '<div class="rowflex" style="margin-top:10px;">' +
+      (feat ? '<button type="button" class="big good" id="hResort">Re-sort Q' + feat.id + " as a class</button>" : "") +
+      '<button type="button" class="big" id="hReveal">Reveal the expert sort</button></div></div>';
+  },
+  resortHtml: function (room) {
+    var c = CARD[room.resortCard];
+    if (!c) return '<div class="card"><p>No question is being re-sorted.</p></div>';
+    var resorts = (room.resorts || {})[c.id] || {};
+    var n = Object.keys(resorts).length;
+    var before = sortStats(room).per[c.id];
+    var after = { sci: 0, tech: 0 };
+    Object.keys(room.sorts || {}).forEach(function (tid) {
+      var v = finalSortFor(room, tid)[c.id];
+      if (v === "sci") after.sci++; else if (v === "tech") after.tech++;
+    });
+    return '<div class="card"><h2>Re-sorting Q' + c.id + '</h2><p class="qprompt">' + esc(c.text) + "</p>" +
+      '<p class="bigstat">' + n + " of " + teamCount(room) + " teams have re-sorted.</p>" +
+      '<p>Before discussion: ' + before.sci + " scientific / " + before.tech + " technological.<br>" +
+      "As teams re-sort: " + after.sci + " scientific / " + after.tech + " technological.</p>" +
+      '<div class="rowflex"><button type="button" class="big good" id="hBackMap">Back to the agreement map</button></div></div>';
+  },
+  wire: function (phase) {
+    var self = this;
+    var end = $("hEnd");
+    if (end) end.addEventListener("click", function () { self.end(); });
+    if (phase === "lobby") {
+      var b = $("hStartSort");
+      if (b) b.addEventListener("click", function () { self.update({ phase: "sort" }); });
+    } else if (phase === "sort") {
+      var m = $("hToMap");
+      if (m) m.addEventListener("click", function () { self.update({ phase: "map" }); });
+    } else if (phase === "map") {
+      document.querySelectorAll("[data-feature]").forEach(function (btn) {
+        btn.addEventListener("click", function () { self.update({ featured: +btn.getAttribute("data-feature") }); });
+      });
+      var r = $("hResort");
+      if (r) r.addEventListener("click", function () {
+        self.update({ phase: "resort", resortCard: self.room.featured });
+      });
+      var rv = $("hReveal");
+      if (rv) rv.addEventListener("click", function () { self.update({ phase: "reveal" }); });
+    } else if (phase === "resort") {
+      var bk = $("hBackMap");
+      if (bk) bk.addEventListener("click", function () {
+        var id = self.room.resortCard;
+        var done = function () { self.update({ phase: "map", resortCard: null }); };
+        if (id) Relay.write(SORT_PREFIX + self.code + "/resorted/" + id, true).then(done, done);
+        else done();
+      });
+    } else if (phase === "reveal") {
+      var rel = $("hRelease");
+      if (rel) rel.addEventListener("click", function () { self.update({ phase: "released" }); });
+      var bm = $("hBackMap2");
+      if (bm) bm.addEventListener("click", function () { self.update({ phase: "map" }); });
+    }
+  }
+};
+function expertTableHtml() {
+  var rows = CARDS.map(function (c) {
+    return "<tr><td><strong>Q" + c.id + ".</strong> " + esc(c.text) + "</td><td>" +
+      BINS[c.expert].name + (c.contested ? " (lean)" : "") + "</td><td>" + esc(c.reason) + "</td></tr>";
+  }).join("");
+  return "<table><tr><th>Question</th><th>Expert sort</th><th>Why</th></tr>" + rows + "</table>";
+}
+
+/* ---------------- class mode: team ---------------- */
+var Team = {
+  code: null, tid: null, name: "", room: null, unlisten: null,
+  board: null, followStarted: false, ended: false, lastPhase: "",
+  join: function (code) {
+    var self = this;
+    $("joinMsg").textContent = "Joining...";
+    Relay.read(SORT_PREFIX + code).then(function (room) {
+      if (!room || room.kind !== "sort") {
+        $("joinMsg").textContent = "That room does not exist. Check the code on the board.";
+        return;
+      }
+      self.code = code;
+      var saved = null;
+      try { saved = JSON.parse(sessionStorage.getItem("sortJoin:" + code) || "null"); } catch (e) {}
+      var taken = {};
+      Object.keys(room.teams || {}).forEach(function (tid) { taken[(room.teams[tid] || {}).name] = 1; });
+      self.tid = (saved && saved.tid) || ("t" + randStr(10, "abcdefghijklmnopqrstuvwxyz0123456789"));
+      self.name = (saved && saved.name) || genName(taken);
+      try { sessionStorage.setItem("sortJoin:" + code, JSON.stringify({ tid: self.tid, name: self.name })); } catch (e) {}
+      Relay.write(SORT_PREFIX + code + "/teams/" + self.tid, { name: self.name, joined: Relay.TIMESTAMP() })
+        .then(function () {
+          show("teamView");
+          self.unlisten = Relay.listen(SORT_PREFIX + code, function (r) {
+            if (!r && !self.ended) { self.ended = true; self.renderEnded(); return; }
+            self.room = r; self.render();
+          });
+        })
+        .catch(function (e) { $("joinMsg").textContent = "Could not join the room: " + (e.message || e); });
+    }).catch(function (e) {
+      $("joinMsg").textContent = "Could not reach the class service from this network. (" + (e.message || e) + ") Tell your teacher; the solo version of this page still works.";
+    });
+  },
+  renderEnded: function () {
+    $("teamMain").innerHTML = '<div class="card"><h2>The room has ended</h2><p>Your teacher has closed the room. You can still do the whole activity on your own from the home page.</p></div>';
+  },
+  render: function () {
+    var room = this.room, el = $("teamMain");
+    if (!room) return;
+    var phase = room.phase || "lobby", self = this;
+    var head = '<div class="card"><p class="kv">Room ' + esc(this.code) + " &middot; your team name: <strong>" + esc(this.name) + '</strong> ' +
+      '<button type="button" class="alt" id="tShuffle" style="padding:2px 10px;">Shuffle name</button></p></div>';
+    if (phase === "lobby") {
+      el.innerHTML = head + '<div class="card"><h2>Waiting for your teacher to start</h2><p>When the sort opens, the eight questions from the meeting will appear here.</p><p class="stim">' + esc(STIMULUS) + "</p></div>";
+    } else if (phase === "sort") {
+      if (this.lastPhase !== "sort" || !this.board) {
+        el.innerHTML = head + '<div class="card"><h2>Sort the eight questions</h2><p class="stim">' + esc(STIMULUS) + "</p>" +
+          '<p>Drag each question into a bin, or tap a question and then tap a bin.</p><div id="teamBoard"></div>' +
+          '<p id="teamSortMsg"></p><div class="rowflex"><button type="button" class="big good" id="tSubmitSort" disabled>Submit our sort</button></div></div>';
+        this.board = createBoard($("teamBoard"), function () {
+          $("tSubmitSort").disabled = !self.board.allPlaced();
+        });
+        var mine = (room.sorts || {})[this.tid];
+        if (mine) { this.board.setPlacement(mine); $("tSubmitSort").disabled = false; $("teamSortMsg").textContent = "Your earlier sort is loaded. You can adjust it and submit again while sorting is open."; }
+        $("tSubmitSort").addEventListener("click", function () {
+          var p = self.board.getPlacement();
+          Relay.write(SORT_PREFIX + self.code + "/sorts/" + self.tid, p).then(function () {
+            countEvent("sort_team_submit");
+            $("teamSortMsg").textContent = "Submitted. Watch the board: the class agreement map is coming. You can still adjust and submit again while sorting is open.";
+          });
+        });
+      }
+    } else if (phase === "map") {
+      var feat = room.featured ? CARD[room.featured] : null;
+      el.innerHTML = head + '<div class="card"><h2>Compare on the board</h2><p>The class agreement map is on your teacher\'s screen. ' +
+        "Look for the questions the class split on.</p>" +
+        (feat ? '<p class="stim">Your teacher is featuring <strong>Q' + feat.id + ":</strong> " + esc(feat.text) + "<br>Talk it over as a team: where did you put it, and would you defend that or move it?</p>" : "") + "</div>";
+      this.board = null;
+    } else if (phase === "resort") {
+      var c = CARD[room.resortCard];
+      var cur = finalSortFor(room, this.tid)[room.resortCard];
+      var already = ((room.resorts || {})[room.resortCard] || {})[this.tid];
+      el.innerHTML = head + '<div class="card"><h2>Re-sort one question</h2><p class="qprompt">Q' + c.id + ". " + esc(c.text) + "</p>" +
+        "<p>Your team put this in: <strong>" + (cur ? BINS[cur].name : "not sorted") + '</strong>. After the discussion, keep it there or move it, then submit.</p>' +
+        '<div class="rowflex"><button type="button" class="big" id="tKeepSci">Scientific question</button>' +
+        '<button type="button" class="big" id="tKeepTech">Technological problem</button></div>' +
+        '<p id="teamResortMsg">' + (already ? "Your re-sort is in. You can change it until your teacher goes back to the map." : "") + "</p></div>";
+      var submitResort = function (bin) {
+        Relay.write(SORT_PREFIX + self.code + "/resorts/" + c.id + "/" + self.tid, bin).then(function () {
+          countEvent("sort_team_submit");
+          $("teamResortMsg").textContent = "Re-sort submitted: " + BINS[bin].name + ". Watch the board to see whether the argument moved the class.";
+        });
+      };
+      $("tKeepSci").addEventListener("click", function () { submitResort("sci"); });
+      $("tKeepTech").addEventListener("click", function () { submitResort("tech"); });
+      this.board = null;
+    } else if (phase === "reveal") {
+      el.innerHTML = head + '<div class="card"><h2>The expert sort is on the board</h2><p>Compare it with your team\'s sort. Where you differ on the arguable questions, be ready to say why.</p></div>';
+      this.board = null;
+    } else if (phase === "released") {
+      if (!this.followStarted) {
+        this.followStarted = true;
+        var mine = (room.sorts || {})[this.tid];
+        el.innerHTML = head + '<div class="card"><h2>Now the writing</h2><p>' +
+          (mine ? "Your team's final sort is carried into these steps." : "You joined after the class sort, so the pickers below start from the full set of questions.") +
+          '</p></div><div id="teamFollow"></div>';
+        createFollow($("teamFollow"), finalSortFor(room, this.tid), null);
+      }
+    }
+    var sh = $("tShuffle");
+    if (sh) sh.addEventListener("click", function () {
+      var taken = {};
+      Object.keys((self.room.teams) || {}).forEach(function (tid) { taken[(self.room.teams[tid] || {}).name] = 1; });
+      self.name = genName(taken);
+      try { sessionStorage.setItem("sortJoin:" + self.code, JSON.stringify({ tid: self.tid, name: self.name })); } catch (e) {}
+      Relay.update(SORT_PREFIX + self.code + "/teams/" + self.tid, { name: self.name });
+      self.render();
+    });
+    this.lastPhase = phase;
+  }
+};
+
+/* ---------------- page wiring ---------------- */
+$("soloBtn").addEventListener("click", function () { Solo.start(); });
+$("soloBackBtn").addEventListener("click", function () { show("homeView"); });
+$("checkBtn").addEventListener("click", function () { Solo.check(); });
+$("adjustBtn").addEventListener("click", function () { Solo.adjust(); });
+$("toFollowBtn").addEventListener("click", function () { Solo.follow(); });
+$("hostBtn").addEventListener("click", function () { Host.open(); });
+$("joinBtn").addEventListener("click", function () {
+  var code = $("joinCodeInput").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (code.length !== 6) { $("joinMsg").textContent = "Enter the six-character room code from the board."; return; }
+  Team.join(code);
+});
+$("joinCodeInput").addEventListener("keydown", function (ev) { if (ev.key === "Enter") $("joinBtn").click(); });
+$("printBtn").addEventListener("click", function () { window.print(); });
+/* Anonymous usage counting: one page count for this page, in the
+   same closed vocabulary as the rest of the Review Apps. */
+analyticsSend("/sort", false);
+</script>
+</body>
+</html>
