@@ -367,6 +367,7 @@ function createFollow(el, sortMap, onFinish, flags) {
   function stepDefence() {
     el.innerHTML = '<div class="card"><h2>Defend two of your choices</h2>' +
       '<p class="kv">The sorting decisions are the learning; now put two of them into words.</p>' +
+      '<p class="kv">A clear question is the surer ground. An arguable one is the challenge: your defence has to answer the other side.</p>' +
       rubricBlock("A good defence", RUBRIC_DEFENCE) +
       '<label class="f" for="defSciPick">One question from the scientific questions</label>' +
       '<select id="defSciPick">' + options(pickerList("sci"), preSel("sci")) + "</select>" +
