@@ -73,12 +73,21 @@
     </div>
     <div class="card">
       <h2>Join a class room (teams)</h2>
-      <p>Enter the room code your teacher has on the board. Your team gets a generated name; no accounts, no real names.</p>
+      <p>Enter the room code your teacher has on the board. Your team gets a generated name; no accounts, no real names. Joining as a team is for the sorting step: one device per team sorts and submits for the whole group.</p>
       <div class="rowflex">
         <input type="text" id="joinCodeInput" placeholder="Room code" maxlength="6" style="text-transform:uppercase;font-size:1.3rem;letter-spacing:.15em;width:220px;">
         <button type="button" class="big" id="joinBtn">Join</button>
       </div>
       <p id="joinMsg"></p>
+    </div>
+    <div class="card">
+      <h2>Write your own after the release</h2>
+      <p>If your group sorted on one shared device, for example with one student recording for the group in a breakout room, you can still write your own defences and rewrites on your own device. After your teacher releases the writing step, enter the room code here, pick your team, and your team's final sort loads for you. This path is only for the writing step: it does not join the room, and it changes nothing in the room. It only reads your team's sort.</p>
+      <div class="rowflex">
+        <input type="text" id="woCodeInput" placeholder="Room code" maxlength="6" style="text-transform:uppercase;font-size:1.3rem;letter-spacing:.15em;width:220px;">
+        <button type="button" class="big" id="woBtn">Load my team's sort</button>
+      </div>
+      <p id="woMsg"></p>
     </div>
     <div class="card">
       <h2>Host a class room (teachers)</h2>
@@ -119,6 +128,11 @@
   <!-- ============ TEAM ============ -->
   <section id="teamView" class="hidden">
     <div id="teamMain"></div>
+  </section>
+
+  <!-- ============ WRITE YOUR OWN (after the release) ============ -->
+  <section id="writeView" class="hidden">
+    <div id="writeMain"></div>
   </section>
 
   <!-- ============ SUMMARY (shared, printable) ============ -->
@@ -199,7 +213,7 @@ var BINS = {
 var CONTESTED_IDS = CARDS.filter(function (c) { return c.contested; }).map(function (c) { return c.id; });
 
 function show(id) {
-  ["homeView", "soloView", "hostView", "teamView"].forEach(function (v) {
+  ["homeView", "soloView", "hostView", "teamView", "writeView"].forEach(function (v) {
     $(v).classList.toggle("hidden", v !== id);
   });
   window.scrollTo(0, 0);
@@ -856,6 +870,104 @@ var Team = {
   }
 };
 
+/* ---------------- write your own (after the release) ----------------
+   For distance classes, where one student per group holds the
+   joined team device (the recorder in a breakout room), the rest
+   of the group still needs to write on their own devices. This
+   path never joins the room: it only READS the room. It watches
+   the phase until the teacher releases the writing step, lists
+   the teams that have a final sort, and loads the picked team's
+   final sort (after any featured re-sorts) read-only into the
+   ordinary follow-through, ending in the student's own summary.
+   Nothing is written to the room record: no team is registered,
+   the agreement map and the stored sorts are untouched. */
+var WriteOwn = {
+  code: null, room: null, unlisten: null, started: false, counted: false,
+  enter: function (code) {
+    var self = this;
+    this.leave();
+    this.code = code;
+    this.started = false;
+    this.counted = false;
+    $("woMsg").textContent = "Checking the room...";
+    Relay.read(SORT_PREFIX + code).then(function (room) {
+      if (!room || room.kind !== "sort") {
+        $("woMsg").textContent = "That room does not exist. Check the code on the board.";
+        return;
+      }
+      $("woMsg").textContent = "";
+      self.room = room;
+      show("writeView");
+      self.render();
+      self.unlisten = Relay.listen(SORT_PREFIX + code, function (r) {
+        self.room = r;
+        self.render();
+      });
+    }).catch(function (e) {
+      $("woMsg").textContent = "Could not reach the class service from this network. (" + (e.message || e) + ") Tell your teacher; the solo version of this page still works.";
+    });
+  },
+  leave: function () {
+    if (this.unlisten) { this.unlisten(); this.unlisten = null; }
+    this.room = null;
+  },
+  back: function () {
+    this.leave();
+    show("homeView");
+  },
+  render: function () {
+    if (this.started) return;
+    var el = $("writeMain"), self = this;
+    var room = this.room;
+    if (!room) {
+      el.innerHTML = '<div class="card"><h2>The room has ended</h2><p>Your teacher has closed the room. You can still do the whole activity on your own from the home page.</p>' +
+        '<div class="rowflex"><button type="button" class="alt" id="woBack">Back</button></div></div>';
+    } else if ((room.phase || "lobby") !== "released") {
+      el.innerHTML = '<div class="card"><h2>The writing step is not released yet</h2>' +
+        "<p>Your teacher releases the writing step after the class has seen the expert sort. Keep this page open and your team's name will appear here as soon as it is released, or go back and come in again later.</p>" +
+        '<div class="rowflex"><button type="button" class="alt" id="woBack">Back</button></div></div>';
+    } else {
+      var sorts = submittedSorts(room), teams = room.teams || {};
+      var tids = Object.keys(sorts).filter(function (tid) {
+        return CARDS.some(function (c) { return (sorts[tid] || {})[c.id]; });
+      });
+      if (!tids.length) {
+        el.innerHTML = '<div class="card"><h2>No team sorts are in yet</h2>' +
+          "<p>The writing step is released, but no team in this room has a final sort to load. Check with your teacher that you have the right room code.</p>" +
+          '<div class="rowflex"><button type="button" class="alt" id="woBack">Back</button></div></div>';
+      } else {
+        var btns = tids.map(function (tid) {
+          return '<button type="button" class="big" data-wteam="' + esc(tid) + '">' + esc((teams[tid] || {}).name || "Team") + "</button>";
+        }).join("");
+        el.innerHTML = '<div class="card"><h2>Pick your team</h2>' +
+          "<p>Picking your team loads its final sort on this device, after any re-sorts from the class discussion. Your writing stays on this device and is not sent anywhere.</p>" +
+          '<div class="rowflex">' + btns + "</div>" +
+          '<div class="rowflex" style="margin-top:10px;"><button type="button" class="alt" id="woBack">Back</button></div></div>';
+        el.querySelectorAll("[data-wteam]").forEach(function (btn) {
+          btn.addEventListener("click", function () { self.pick(btn.getAttribute("data-wteam")); });
+        });
+      }
+    }
+    var back = $("woBack");
+    if (back) back.addEventListener("click", function () { self.back(); });
+  },
+  pick: function (tid) {
+    var room = this.room;
+    if (!room) return;
+    var sortMap = finalSortFor(room, tid);
+    var name = ((room.teams || {})[tid] || {}).name || "Team";
+    this.leave();
+    this.started = true;
+    var self = this;
+    $("writeMain").innerHTML = '<div class="card"><h2>Now the writing</h2><p>You are writing on your own, starting from <strong>' +
+      esc(name) + "</strong>'s final sort. The sort is loaded read-only: nothing you write here changes the room or your team's sort.</p></div>" +
+      '<div id="writeFollow"></div>';
+    createFollow($("writeFollow"), sortMap, function () {
+      if (!self.counted) { self.counted = true; countEvent("sort_writeown_finish"); }
+    });
+  }
+};
+
 /* ---------------- page wiring ---------------- */
 $("soloBtn").addEventListener("click", function () { Solo.start(); });
 $("soloBackBtn").addEventListener("click", function () { show("homeView"); });
@@ -869,6 +981,12 @@ $("joinBtn").addEventListener("click", function () {
   Team.join(code);
 });
 $("joinCodeInput").addEventListener("keydown", function (ev) { if (ev.key === "Enter") $("joinBtn").click(); });
+$("woBtn").addEventListener("click", function () {
+  var code = $("woCodeInput").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (code.length !== 6) { $("woMsg").textContent = "Enter the six-character room code from the board."; return; }
+  WriteOwn.enter(code);
+});
+$("woCodeInput").addEventListener("keydown", function (ev) { if (ev.key === "Enter") $("woBtn").click(); });
 $("printBtn").addEventListener("click", function () { window.print(); });
 /* Anonymous usage counting: one page count for this page, in the
    same closed vocabulary as the rest of the Review Apps. */
