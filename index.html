@@ -2727,8 +2727,11 @@ var qrcode = function() {
       <button type="button" id="presetAll" class="alt">All units</button>
     </div>
     <div class="grid" id="unitGrid"></div>
-    <p class="hint" style="margin:10px 0 4px;">By indicator (optional, leave all unchecked to use every indicator in the units you picked):</p>
+    <div id="viewRow" style="margin:10px 0 2px;" hidden></div>
+    <p class="hint" id="indHint" style="margin:10px 0 4px;">By indicator (optional, leave all unchecked to use every indicator in the units you picked):</p>
     <div class="indbox" id="indBox"></div>
+    <p class="hint" id="topicHint" style="margin:10px 0 4px;" hidden></p>
+    <div class="indbox" id="topicBox" hidden></div>
     <div class="adv" id="pkInRow" hidden>
       <label class="chk"><input type="checkbox" id="pkInChk"> Include prior knowledge questions</label>
     </div>
@@ -2758,10 +2761,13 @@ var qrcode = function() {
       <h3>Practice online</h3>
       <div class="adv">
         <label>Multiple choice
-          <input type="number" id="oMcIn" min="0" max="60" value="7">
+          <input type="number" id="oMcIn" min="0" max="60" value="10">
         </label>
-        <label>Fill-in
-          <input type="number" id="oFiIn" min="0" max="60" value="3">
+        <label>Numeric
+          <input type="number" id="oNumIn" min="0" max="60" value="3">
+        </label>
+        <label>Written
+          <input type="number" id="oWrIn" min="0" max="60" value="0">
         </label>
         <label>Checking (online practice)
           <select id="chkIn">
@@ -2820,8 +2826,11 @@ var qrcode = function() {
         <label>Multiple choice
           <input type="number" id="mcCountIn" min="0" max="60" value="10">
         </label>
-        <label>Constructed Response
-          <input type="number" id="ncCountIn" min="0" max="60" value="5">
+        <label>Numeric
+          <input type="number" id="ncNumIn" min="0" max="60" value="2">
+        </label>
+        <label>Written
+          <input type="number" id="ncWrIn" min="0" max="60" value="3">
         </label>
       </div>
       <div class="adv">
@@ -3500,7 +3509,7 @@ function scopeCap(units){
   return false;
 }
 function levelTargets(n,mix){
-  var tot=mix[0]+mix[1]+mix[2];if(tot<=0)mix=[20,60,20],tot=100;
+  var tot=mix[0]+mix[1]+mix[2];if(tot<=0)mix=[20,70,10],tot=100;
   var raw=mix.map(function(p){return n*p/tot;});
   var base=raw.map(Math.floor);var left=n-sum(base);
   var order=[0,1,2].sort(function(a,b){return (raw[b]-base[b])-(raw[a]-base[a]);});
@@ -3693,6 +3702,17 @@ function drawSet(units,inds,n,mix,orderMode,cap,pred,floorCodes){
   var missing=0;
   for(var L=1;L<=3;L++){missing+=take(L,targets[L-1]);}
   var short=0;
+  if(missing>0){ // loose backfill (Dec 2, 2026): fill the shortfall from
+    // unused entries in the other bands, the flex band (Level 2) first,
+    // before any entry is reused, so a thin band deals fresh questions
+    // from the neighbouring bands instead of repeating its own few.
+    // The indicator floor reservations above already ran, so coverage
+    // still wins over the mix, as the floor build established.
+    var bfPri={2:0,1:1,3:2};
+    var bfRest=shuffle(pool.filter(function(e){return !used[e.id];}));
+    bfRest.sort(function(a,b){return bfPri[a.level]-bfPri[b.level];});
+    var bj=0;while(missing>0&&bj<bfRest.length){chosen.push(bfRest[bj]);used[bfRest[bj].id]=1;bj++;missing--;}
+  }
   while(missing>0){ // first, reuse generators at levels still short of target (fresh numbers every draw)
     var gens=pool.filter(function(e){return e.kind==="gen";});
     if(!gens.length)break;
@@ -3725,20 +3745,13 @@ function drawSet(units,inds,n,mix,orderMode,cap,pred,floorCodes){
     while(seenC[c]&&tries<25){q=e.gen();c=canonQ(q);tries++;}
     seenC[c]=1;q._entry=e;items.push(q);
   });
-  if(orderMode==="unit"){items.sort(function(a,b){return a._entry.unit-b._entry.unit;});}
-  else{items=shuffle(items);
-    // keep repeats of the same question shape from landing side by side:
-    // place the most-repeated remaining shape first whenever it can go in
-    var spread=[],rest=items.slice();
-    while(rest.length){
-      var lastE=spread.length?spread[spread.length-1]._entry.id:null;
-      var rc={};rest.forEach(function(q){rc[q._entry.id]=(rc[q._entry.id]||0)+1;});
-      var ix=-1,best=-1;
-      rest.forEach(function(q,i){if(q._entry.id!==lastE&&rc[q._entry.id]>best){best=rc[q._entry.id];ix=i;}});
-      if(ix<0)ix=0;
-      spread.push(rest.splice(ix,1)[0]);
-    }
-    items=spread;}
+  /* Ramp ordering (Dec 2, 2026): the set presents grouped by
+     grain (units in registry order here), levels ascending
+     inside the group, shuffled inside a level band. The
+     orderMode argument no longer chooses the presentation in
+     this draw; the split draws re-ramp by topic grain when the
+     set was built in topic view. */
+  items=rampSortItems(items,null);
   var dup=false,seen2={};
   items.forEach(function(q){var c=canonQ(q);if(seen2[c])dup=true;seen2[c]=1;});
   return {items:items,reused:short,pool:pool.length,thin:(dup||items.length<n||short>0)};
@@ -3829,7 +3842,7 @@ function detexClone(node){
   });
   return c;
 }
-var state={units:[],inds:[],midCap:false,finalCap:false,testSel:null};
+var state={units:[],inds:[],midCap:false,finalCap:false,testSel:null,view:"ind",topics:[]};
 /* Report-a-problem: one Google Form, "CDLI Review Apps: Report a Problem", serves
    every review app. The app name, the unit and indicators, and the full report text
    are pre-filled through the entry IDs below, which are the form's pre-filled-link
@@ -3892,8 +3905,10 @@ function renderIndicators(){
   Array.prototype.forEach.call(document.querySelectorAll(".indChk"),function(cb){
     cb.addEventListener("change",function(){state.midCap=false;state.finalCap=false;state.testSel=null;tTestSelSync();tMathTestSync();readInds();updatePoolInfo();});
   });
+  renderTopicToggle();applyViewVisibility();renderTopics();
 }
 function readInds(){
+  if(state.view==="topic"){state.inds=state.topics.length?topicInds():[];return;}
   state.inds=Array.prototype.map.call(document.querySelectorAll(".indChk:checked"),function(cb){return cb.value;});
 }
 function refreshPkCheckBtn(){
@@ -3942,7 +3957,7 @@ function updatePoolInfo(){refreshFace();refreshPkCheckBtn();refreshPkToggle();re
    identical set for a student. The prior knowledge switch left
    this group on Nov 18, 2026: it renders in the main builder for
    everyone (see refreshPkToggle), and its stash default is off. */
-var hidCtl={mc:10,nc:5,mix:(window.__COURSE&&window.__COURSE.defaultMix?window.__COURSE.defaultMix.slice():[20,60,20]),pk:false,enr:false,pkIn:false,pkOnly:false,cptOnly:false,pkGroups:null,bm:"on",txmc:0,txcr:0,omc:7,ofi:3};
+var hidCtl={mc:10,nc:5,mix:(window.__COURSE&&window.__COURSE.defaultMix&&window.__COURSE.defaultMix.join()!=="20,60,20"?window.__COURSE.defaultMix.slice():[20,70,10]),pk:false,enr:false,pkIn:false,pkOnly:false,cptOnly:false,pkGroups:null,bm:"on",txmc:0,txcr:0,omc:10,ofi:3,onum:3,owr:0,ncnum:2,ncwr:3};
 /* Builder restructure state (Nov 20, 2026): ONLINE_SPLIT says
    the Practice online section's two counts govern the next
    online draw. It starts engaged on a fresh visit, is engaged
@@ -3956,15 +3971,21 @@ var hidCtl={mc:10,nc:5,mix:(window.__COURSE&&window.__COURSE.defaultMix?window._
    {kind:"unit",unit} or {kind:"test",unit,test}; it scopes
    one online set and never touches the shared scope. */
 var ONLINE_SPLIT=true;
+var OFI_LEGACY=false;
+var SHEET_LEGACY=false;
 var oTestSel=null;
 function tCtlVal(id,fb){var el=$(id);return el?el.value:fb;}
 function tPkOn(){var el=$("pkChk");return el?!!el.checked:!!hidCtl.pk;}
 function tGateStudentUI(){
-  var mc=$("mcCountIn"),nc=$("ncCountIn"),l1=$("lv1"),l2=$("lv2"),l3=$("lv3"),pk=$("pkChk"),en=$("enrChk"),pi=$("pkInChk"),bm=$("bmIn"),xm=$("testXMcIn"),xc=$("testXCrIn"),om=$("oMcIn"),of=$("oFiIn"),ct=$("cptChk");
+  var mc=$("mcCountIn"),nc=$("ncCountIn"),l1=$("lv1"),l2=$("lv2"),l3=$("lv3"),pk=$("pkChk"),en=$("enrChk"),pi=$("pkInChk"),bm=$("bmIn"),xm=$("testXMcIn"),xc=$("testXCrIn"),om=$("oMcIn"),of=$("oFiIn"),on=$("oNumIn"),ow=$("oWrIn"),nn=$("ncNumIn"),nw=$("ncWrIn"),ct=$("cptChk");
   if(mc)hidCtl.mc=mc.value;
   if(nc)hidCtl.nc=nc.value;
   if(om)hidCtl.omc=om.value;
   if(of)hidCtl.ofi=of.value;
+  if(on)hidCtl.onum=on.value;
+  if(ow)hidCtl.owr=ow.value;
+  if(nn)hidCtl.ncnum=nn.value;
+  if(nw)hidCtl.ncwr=nw.value;
   if(l1&&l2&&l3)hidCtl.mix=[l1.value,l2.value,l3.value];
   if(pk)hidCtl.pk=!!pk.checked;
   if(en)hidCtl.enr=!!en.checked;
@@ -3982,14 +4003,22 @@ function tGateStudentUI(){
 }
 function settings(){
   readUnits();readInds();
-  if(ONLINE_SPLIT&&!pkOnlyActive()){var _om0=$("oMcIn"),_of0=$("oFiIn"),_ci0=$("countIn");if(_om0&&_of0&&_ci0)_ci0.value=(Math.max(0,Math.min(60,+_om0.value||0)))+(Math.max(0,Math.min(60,+_of0.value||0)));}
+  if(ONLINE_SPLIT&&!pkOnlyActive()){var _ci0=$("countIn");if(_ci0)_ci0.value=(Math.max(0,Math.min(60,+tCtlVal("oMcIn",hidCtl.omc)||0)))+(OFI_LEGACY?(Math.max(0,Math.min(60,+hidCtl.ofi||0))):(Math.max(0,Math.min(60,+tCtlVal("oNumIn",hidCtl.onum)||0)))+(Math.max(0,Math.min(60,+tCtlVal("oWrIn",hidCtl.owr)||0))));}
   return {units:state.units.slice(),inds:state.inds.slice(),midCap:state.midCap,finalCap:state.finalCap,testSel:state.testSel?{unit:state.testSel.unit,test:state.testSel.test}:null,
     count:Math.max(1,Math.min(60,+$("countIn").value||10)),
     oMc:Math.max(0,Math.min(60,+tCtlVal("oMcIn",hidCtl.omc)||0)),
-    oFi:Math.max(0,Math.min(60,+tCtlVal("oFiIn",hidCtl.ofi)||0)),
+    oNum:Math.max(0,Math.min(60,+tCtlVal("oNumIn",hidCtl.onum)||0)),
+    oWr:Math.max(0,Math.min(60,+tCtlVal("oWrIn",hidCtl.owr)||0)),
+    oFi:OFI_LEGACY?Math.max(0,Math.min(60,+hidCtl.ofi||0)):(Math.max(0,Math.min(60,+tCtlVal("oNumIn",hidCtl.onum)||0)))+(Math.max(0,Math.min(60,+tCtlVal("oWrIn",hidCtl.owr)||0))),
+    oFiLegacy:OFI_LEGACY,
     oSplit:ONLINE_SPLIT,
     mcCount:Math.max(0,Math.min(60,+tCtlVal("mcCountIn",hidCtl.mc)||0)),
-    ncCount:Math.max(0,Math.min(60,+tCtlVal("ncCountIn",hidCtl.nc)||0)),
+    ncNum:Math.max(0,Math.min(60,+tCtlVal("ncNumIn",hidCtl.ncnum)||0)),
+    ncWr:Math.max(0,Math.min(60,+tCtlVal("ncWrIn",hidCtl.ncwr)||0)),
+    ncCount:SHEET_LEGACY?Math.max(0,Math.min(60,+hidCtl.nc||0)):(Math.max(0,Math.min(60,+tCtlVal("ncNumIn",hidCtl.ncnum)||0)))+(Math.max(0,Math.min(60,+tCtlVal("ncWrIn",hidCtl.ncwr)||0))),
+    sheetLegacy:SHEET_LEGACY,
+    view:state.view,
+    topics:state.topics.slice(),
     testXMc:Math.max(0,Math.min(30,+tCtlVal("testXMcIn",hidCtl.txmc)||0)),
     testXCr:Math.max(0,Math.min(20,+tCtlVal("testXCrIn",hidCtl.txcr)||0)),
     bimodal:tCtlVal("bmIn",hidCtl.bm)!=="off",
@@ -5997,7 +6026,7 @@ function tctlHtml(i){
 }
 function tBarHtml(){
   if(!TEACHER||!T||T.view!=="online")return "";
-  return '<div class="tbar"><div class="trow"><b>Teacher tools:</b><button type="button" class="alt" id="tAddBtn">Add question</button><button type="button" class="alt" id="tAddBankBtn">Add from bank</button><button type="button" class="alt" id="tCopyStudentBtn">Copy link for students</button><button type="button" class="alt" id="tCopyTeacherBtn">Copy teacher link (teacher only)</button><button type="button" class="alt" id="tCopyRecipeBtn">'+L9("Copy link: different questions for everyone","Copier le lien : des questions différentes pour tout le monde")+'</button>'+(tSetHasMc()?'<button type="button" class="alt" id="tRallyBtn">'+L9("Play this set in Review Rally","Jouer cet ensemble dans Review Rally")+'</button> '+tRallyNoteHtml("span"):'')+'</div><div class="trow tlinkopts">'+tShufSelHtml()+tScafSelHtml()+'</div><span class="hint" id="tStatus" role="status"></span><div class="texports"><button type="button" class="alt" data-kahoot="1">Download for Kahoot</button><button type="button" class="alt" data-blooket="1">Download for Blooket</button><button type="button" class="alt" data-brightspace="1">Download for Brightspace</button> <label class="hint">Variants per question <select id="bsVarSel"><option value="5">5</option><option value="10" selected>10</option><option value="20">20</option></select></label> <span class="hint" id="gameStatus" role="status"></span></div><div style="margin-top:10px;"><b>Advanced options:</b> <span class="hint">Levels follow the course Table of Specifications. The default mix matches the exams: about 20% Level 1 (quick, one or two steps), 60% Level 2 (application: carry out the prescribed method), 20% Level 3 (higher-end thinking: analyse, justify, evaluate, transfer).</span><div class="adv"><label>Level 1 %<input type="number" id="lv1" min="0" max="100" value="'+settings().mix[0]+'"></label><label>Level 2 %<input type="number" id="lv2" min="0" max="100" value="'+settings().mix[1]+'"></label><label>Level 3 %<input type="number" id="lv3" min="0" max="100" value="'+settings().mix[2]+'"></label><label><input type="checkbox" id="timerChk"'+(settings().timer?" checked":"")+'> Show the exam timer on practice exams (it counts up; '+(window.__COURSE&&window.__COURSE.timerNote?("the real exam allows "+window.__COURSE.timerNote):"it is a guide only and never locks you out")+')</label>'+(BANK.some(function(e){return !!e.enrich;})?'<label><input type="checkbox" id="enrChk"'+(settings().enr?" checked":"")+'> Include enrichment questions (beyond the named indicators; practice draws only, never in composed tests or exams)</label>':"")+'</div></div><div id="tPicker" hidden></div></div>';
+  return '<div class="tbar"><div class="trow"><b>Teacher tools:</b><button type="button" class="alt" id="tAddBtn">Add question</button><button type="button" class="alt" id="tAddBankBtn">Add from bank</button><button type="button" class="alt" id="tCopyStudentBtn">Copy link for students</button><button type="button" class="alt" id="tCopyTeacherBtn">Copy teacher link (teacher only)</button><button type="button" class="alt" id="tCopyRecipeBtn">'+L9("Copy link: different questions for everyone","Copier le lien : des questions différentes pour tout le monde")+'</button>'+(tSetHasMc()?'<button type="button" class="alt" id="tRallyBtn">'+L9("Play this set in Review Rally","Jouer cet ensemble dans Review Rally")+'</button> '+tRallyNoteHtml("span"):'')+'</div><div class="trow tlinkopts">'+tShufSelHtml()+tScafSelHtml()+'</div><span class="hint" id="tStatus" role="status"></span><div class="texports"><button type="button" class="alt" data-kahoot="1">Download for Kahoot</button><button type="button" class="alt" data-blooket="1">Download for Blooket</button><button type="button" class="alt" data-brightspace="1">Download for Brightspace</button> <label class="hint">Variants per question <select id="bsVarSel"><option value="5">5</option><option value="10" selected>10</option><option value="20">20</option></select></label> <span class="hint" id="gameStatus" role="status"></span></div><div style="margin-top:10px;"><b>Advanced options:</b> <span class="hint">Levels follow the course Table of Specifications. The default practice mix is about 20% Level 1 (quick, one or two steps), 70% Level 2 (application: carry out the prescribed method), 10% Level 3 (higher-end thinking: analyse, justify, evaluate, transfer).</span><div class="adv"><label>Level 1 %<input type="number" id="lv1" min="0" max="100" value="'+settings().mix[0]+'"></label><label>Level 2 %<input type="number" id="lv2" min="0" max="100" value="'+settings().mix[1]+'"></label><label>Level 3 %<input type="number" id="lv3" min="0" max="100" value="'+settings().mix[2]+'"></label><label><input type="checkbox" id="timerChk"'+(settings().timer?" checked":"")+'> Show the exam timer on practice exams (it counts up; '+(window.__COURSE&&window.__COURSE.timerNote?("the real exam allows "+window.__COURSE.timerNote):"it is a guide only and never locks you out")+')</label>'+(BANK.some(function(e){return !!e.enrich;})?'<label><input type="checkbox" id="enrChk"'+(settings().enr?" checked":"")+'> Include enrichment questions (beyond the named indicators; practice draws only, never in composed tests or exams)</label>':"")+'</div></div><div id="tPicker" hidden></div></div>';
 }
 function tOnlineStatus(m){var st=$("tStatus");if(st)st.textContent=m;}
 function tWireOnline(){
@@ -6310,7 +6339,262 @@ var lastSettings=null,onlineThin=false,onlineNote=null,onlineEffUnits=null;
    shortfall (shortMc and shortFi), following the papers'
    short-flag pattern: the other part is never topped up to
    hide it. */
+/* ============ Practice package (Dec 2, 2026, Jason's commission) ============
+   Four changes to the practice and sheet paths only; the test and
+   exam composer, course presets and Rally are untouched.
+   (1) Topic view: for a course whose registry record carries a
+   topicMap (Math 2201 today), the practice picker gains an
+   Indicator view / Topic view toggle. Topic membership is derived
+   from the map at run time (an entry belongs to a topic when one
+   of its indicators is in the topic's list; the map is
+   many-to-many), so no bank entry is retagged. The map's
+   prior-knowledge opener topic carries an empty indicator list:
+   it renders in the picker with its note, disabled, and deals
+   nothing, since no entry can derive membership in it.
+   (2) Three counts: the online and sheet draws split the old
+   fill-in / constructed-response count into numeric and written
+   counts, classified by the dealt question type (q.type "num" or
+   "text"). Mixed entries are pinned to the part they were drawn
+   for with the composer's retry pattern; a question whose type
+   cannot be pinned is dropped from that part and the shortfall
+   is reported, as the papers' short flags report theirs.
+   (3) The practice level mix default is 20/70/10 with loose
+   backfill (the backfill itself lives in drawSet).
+   (4) Ramp ordering: practice and sheet sets present grouped by
+   grain (topics in teaching order in topic view, otherwise units
+   in registry order), levels ascending inside the group, shuffled
+   inside a level band. */
+var _probeSetCache={};
+function probeTypeSet(e){
+  /* The set of question types an entry can deal, probed the way
+     probeType probes a single type and cached per entry. */
+  if(_probeSetCache[e.id])return _probeSetCache[e.id];
+  var set={};
+  for(var i=0;i<6;i++){try{var q=e.gen();if(q&&q.type)set[q.type]=1;}catch(err){}}
+  if(!Object.keys(set).length)set.mc=1;
+  _probeSetCache[e.id]=set;
+  return set;
+}
+function topicMapOf(){var C=window.__COURSE;return (C&&C.topicMap)?C.topicMap:null;}
+function topicGrainList(s){
+  /* The selected topics in teaching order: units in ascending
+     (registry) order, topics in map order within each unit. */
+  var map=topicMapOf();if(!map||!s||!s.topics||!s.topics.length)return [];
+  var units=s.units.slice().sort(function(a,b){return a-b;});
+  var out=[];
+  units.forEach(function(u){
+    (map[u]||[]).forEach(function(t,i){
+      if(s.topics.indexOf(u+":"+i)>=0)out.push({key:u+":"+i,inds:(t.indicators||[]).slice()});
+    });
+  });
+  return out;
+}
+function grainIndexFor(q,s){
+  if(s&&s.view==="topic"){
+    var gl=topicGrainList(s);
+    for(var i=0;i<gl.length;i++){
+      var inds=gl[i].inds;
+      for(var j=0;j<inds.length;j++)if(q._entry.indicators.indexOf(inds[j])>=0)return i;
+    }
+    return 1000+q._entry.unit;
+  }
+  return q._entry.unit;
+}
+function spreadOrder(qs){
+  /* Shuffle, then keep repeats of the same entry from landing
+     side by side (the discipline the old shuffle presentation
+     applied to the whole set, applied here inside one cell). */
+  var rest=shuffle(qs),out=[];
+  while(rest.length){
+    var lastE=out.length?out[out.length-1]._entry.id:null;
+    var rc={};rest.forEach(function(q){rc[q._entry.id]=(rc[q._entry.id]||0)+1;});
+    var ix=-1,best=-1;
+    rest.forEach(function(q,i){if(q._entry.id!==lastE&&rc[q._entry.id]>best){best=rc[q._entry.id];ix=i;}});
+    if(ix<0)ix=0;
+    out.push(rest.splice(ix,1)[0]);
+  }
+  return out;
+}
+function rampSortItems(items,s){
+  var cells={},order=[];
+  items.forEach(function(q){
+    var g=grainIndexFor(q,s),k=g+"|"+q._entry.level;
+    if(!cells[k]){cells[k]={g:g,l:q._entry.level,qs:[]};order.push(cells[k]);}
+    cells[k].qs.push(q);
+  });
+  order.sort(function(a,b){return (a.g-b.g)||(a.l-b.l);});
+  var out=[];
+  order.forEach(function(c){spreadOrder(c.qs).forEach(function(q){out.push(q);});});
+  return out;
+}
+/* Three-part floor coordination, generalizing the two-count
+   pattern: the floor codes are the selected indicators with
+   entries in the union pool; each part is offered the codes no
+   earlier part covered, the codes only it can cover first. */
+function floorListFor(uPool,fCodes,covered,pred,allPreds){
+  var only=[],rest=[];
+  fCodes.forEach(function(c){
+    if(covered[c])return;
+    var inP=false,inOther=false;
+    for(var i=0;i<uPool.length;i++){
+      var e=uPool[i];
+      if(e.indicators.indexOf(c)<0)continue;
+      if(pred(e))inP=true;
+      for(var j=0;j<allPreds.length;j++){if(allPreds[j]!==pred&&allPreds[j](e))inOther=true;}
+      if(inP&&inOther)break;
+    }
+    if(!inP)return;
+    if(inOther)rest.push(c);else only.push(c);
+  });
+  return shuffle(only).concat(shuffle(rest));
+}
+function floorCodesFor(uPool,units,inds){
+  var allow=null;
+  if(!inds||!inds.length){var reg=(typeof window!=="undefined"&&window.__COURSE&&window.__COURSE.unitInd)||null;
+    if(reg){allow={};units.forEach(function(u){(reg[u]||[]).forEach(function(c){allow[c]=1;});});}}
+  var codes=[],seen={};
+  uPool.forEach(function(e){e.indicators.forEach(function(c){if(!seen[c]&&(!allow||allow[c])&&(!inds||!inds.length||inds.indexOf(c)>=0)){seen[c]=1;codes.push(c);}});});
+  return codes;
+}
+function drawOnlineSet3(s,units,inds,cap){
+  var mcPredS=function(e){return probeType(e)==="mc"&&(!bimodalClass(e)||s.bimodal);};
+  var numBaseS=function(e){var ts=probeTypeSet(e);return !!ts.num;};
+  var wrBaseS=function(e){var ts=probeTypeSet(e);return !!ts.text;};
+  var uPoolS=poolFor(units,inds,cap);
+  if(typeof pkIncluded==="function"&&!pkIncluded())uPoolS=uPoolS.filter(function(e){return !(typeof isPK==="function"&&isPK(e));});
+  var fCodesS=floorCodesFor(uPoolS,units,inds);
+  var partsS=[mcPredS,numBaseS,wrBaseS];
+  var coveredS={};
+  function markCov(items){items.forEach(function(q){q._entry.indicators.forEach(function(c){coveredS[c]=1;});});}
+  var mc=drawSet(units,inds,s.oMc,s.mix,s.order,cap,mcPredS,floorListFor(uPoolS,fCodesS,coveredS,mcPredS,partsS));
+  markCov(mc.items);
+  var usedMc={};mc.items.forEach(function(q){usedMc[q._entry.id]=1;});
+  var num=drawSet(units,inds,s.oNum,s.mix,s.order,cap,function(e){return !usedMc[e.id]&&numBaseS(e);},floorListFor(uPoolS,fCodesS,coveredS,numBaseS,partsS));
+  markCov(num.items);
+  var usedMN={};Object.keys(usedMc).forEach(function(k){usedMN[k]=1;});num.items.forEach(function(q){usedMN[q._entry.id]=1;});
+  var wr=drawSet(units,inds,s.oWr,s.mix,s.order,cap,function(e){return !usedMN[e.id]&&wrBaseS(e);},floorListFor(uPoolS,fCodesS,coveredS,wrBaseS,partsS));
+  function fixMc(q){var tries=0;while(q.type!=="mc"&&tries<40){var nq=q._entry.gen();nq._entry=q._entry;q=nq;tries++;}return q;}
+  function fixPin(q,want){
+    var tries=0;
+    while(q.type!==want&&tries<40){
+      if(q.type==="mc"&&bimodalClass(q._entry)){var sq=stripQ(q);if(sq.type===want)return sq;}
+      var nq=q._entry.gen();nq._entry=q._entry;q=nq;tries++;
+    }
+    if(q.type==="mc"&&bimodalClass(q._entry)){var sq2=stripQ(q);if(sq2.type===want)return sq2;}
+    return q.type===want?q:null;
+  }
+  var mcItems=mc.items.map(fixMc);
+  var numItems=num.items.map(function(q){return fixPin(q,"num");}).filter(function(q){return !!q;});
+  var wrItems=wr.items.map(function(q){return fixPin(q,"text");}).filter(function(q){return !!q;});
+  var items=rampSortItems(mcItems.concat(numItems,wrItems),s);
+  function distinct(list){var seen={};list.forEach(function(q){seen[q._entry.id]=1;});return Object.keys(seen).length;}
+  var mcD=distinct(mcItems),numD=distinct(numItems),wrD=distinct(wrItems);
+  return {items:items,thin:mc.thin||num.thin||wr.thin||items.length<(s.oMc+s.oNum+s.oWr),pool:mc.pool+num.pool+wr.pool,shortMc:mcD<s.oMc,shortNum:numD<s.oNum,shortWr:wrD<s.oWr,mcDistinct:mcD,numDistinct:numD,wrDistinct:wrD};
+}
+function drawSheetSet3(s){
+  var capSh=s.finalCap?"final":s.midCap;
+  var mcPredH=function(e){return probeType(e)==="mc"&&(!bimodalClass(e)||s.bimodal);};
+  var numBaseH=function(e){var ts=probeTypeSet(e);return !!ts.num;};
+  var wrBaseH=function(e){var ts=probeTypeSet(e);return !!ts.text;};
+  var uPoolH=poolFor(s.units,s.inds,capSh);
+  if(typeof pkIncluded==="function"&&!pkIncluded())uPoolH=uPoolH.filter(function(e){return !(typeof isPK==="function"&&isPK(e));});
+  var fCodesH=floorCodesFor(uPoolH,s.units,s.inds);
+  var partsH=[mcPredH,numBaseH,wrBaseH];
+  var coveredH={};
+  function markCovH(items){items.forEach(function(q){q._entry.indicators.forEach(function(c){coveredH[c]=1;});});}
+  var mc=drawSet(s.units,s.inds,s.mcCount,s.mix,s.order,capSh,mcPredH,floorListFor(uPoolH,fCodesH,coveredH,mcPredH,partsH));
+  markCovH(mc.items);
+  var usedH={};mc.items.forEach(function(q){usedH[q._entry.id]=1;});
+  var num=drawSet(s.units,s.inds,s.ncNum,s.mix,s.order,capSh,function(e){return !usedH[e.id]&&numBaseH(e);},floorListFor(uPoolH,fCodesH,coveredH,numBaseH,partsH));
+  markCovH(num.items);
+  num.items.forEach(function(q){usedH[q._entry.id]=1;});
+  var wr=drawSet(s.units,s.inds,s.ncWr,s.mix,s.order,capSh,function(e){return !usedH[e.id]&&wrBaseH(e);},floorListFor(uPoolH,fCodesH,coveredH,wrBaseH,partsH));
+  function fixMcH(q){
+    var tries=0;
+    while(q.type!=="mc"&&tries<40){var nq=q._entry.gen();nq._entry=q._entry;q=nq;tries++;}
+    return q;
+  }
+  function fixPinH(q,want){
+    var tries=0;
+    while(q.type!==want&&tries<40){
+      if(!s.bimodal&&q.type==="mc"&&bimodalClass(q._entry)){var sq=stripQ(q);if(sq.type===want)return sq;q=sq;}
+      else{var nq=q._entry.gen();nq._entry=q._entry;q=nq;}
+      tries++;
+    }
+    if(!s.bimodal&&q.type==="mc"&&bimodalClass(q._entry)){var sq2=stripQ(q);if(sq2.type===want)return sq2;}
+    return q.type===want?q:null;
+  }
+  var items=mc.items.map(fixMcH)
+    .concat(num.items.map(function(q){return fixPinH(q,"num");}).filter(function(q){return !!q;}))
+    .concat(wr.items.map(function(q){return fixPinH(q,"text");}).filter(function(q){return !!q;}));
+  items=rampSortItems(items,s);
+  return {items:items,thin:mc.thin||num.thin||wr.thin||items.length<(s.mcCount+s.ncNum+s.ncWr),pool:mc.pool+num.pool+wr.pool};
+}
+/* ============ Topic view picker ============ */
+function renderTopicToggle(){
+  var row=$("viewRow");if(!row)return;
+  if(!topicMapOf()){row.hidden=true;if(state.view==="topic")state.view="ind";return;}
+  row.hidden=false;
+  row.innerHTML='<span class="hint" style="margin-right:8px;">'+L9("View:","Affichage :")+'</span>'
+    +'<button type="button" class="'+(state.view==="ind"?"":"alt")+'" id="viewIndBtn">'+L9("Indicator view","Vue par indicateur")+'</button> '
+    +'<button type="button" class="'+(state.view==="topic"?"":"alt")+'" id="viewTopicBtn">'+L9("Topic view","Vue par sujet")+'</button>';
+  $("viewIndBtn").addEventListener("click",function(){setView("ind");});
+  $("viewTopicBtn").addEventListener("click",function(){setView("topic");});
+}
+function applyViewVisibility(){
+  var topic=state.view==="topic"&&!!topicMapOf();
+  var ih=$("indHint"),ib=$("indBox"),th=$("topicHint"),tb=$("topicBox");
+  if(ih)ih.hidden=topic;if(ib)ib.hidden=topic;
+  if(th)th.hidden=!topic;if(tb)tb.hidden=!topic;
+}
+function setView(v){
+  if(!topicMapOf())v="ind";
+  state.view=v;
+  renderTopicToggle();applyViewVisibility();renderTopics();readInds();updatePoolInfo();
+}
+function renderTopics(){
+  var box=$("topicBox");if(!box)return;
+  var hint=$("topicHint");
+  if(hint)hint.textContent=L9("By topic (optional, leave all unchecked to use every topic in the units you picked):","Par sujet (facultatif : laisse tout décoché pour utiliser tous les sujets des unités choisies) :");
+  if(state.view!=="topic"||!topicMapOf())return;
+  var map=topicMapOf();
+  var units=state.units.slice().sort(function(a,b){return a-b;});
+  if(!units.length){box.innerHTML='<span class="hint">'+L9("Pick at least one unit above.","Choisis au moins une unité ci-dessus.")+'</span>';return;}
+  var h="";
+  units.forEach(function(u){
+    (map[u]||[]).forEach(function(t,i){
+      var key=u+":"+i,inds=t.indicators||[];
+      var dis=!inds.length;
+      h+='<label'+(dis?' style="opacity:.65;"':"")+'><input type="checkbox" class="topicChk" value="'+key+'"'+(state.topics.indexOf(key)>=0?" checked":"")+(dis?" disabled":"")+"> <b>"+esc(t.title)+"</b>"+(inds.length?L9(" (indicators: "," (notions : ")+inds.join(", ")+")":(t.note?" "+esc(t.note):""))+"</label>";
+    });
+  });
+  box.innerHTML=h||'<span class="hint">'+L9("No topics are mapped for those units yet.","Aucun sujet n'est encore associé à ces unités.")+'</span>';
+  Array.prototype.forEach.call(box.querySelectorAll(".topicChk"),function(cb){
+    cb.addEventListener("change",function(){state.midCap=false;state.finalCap=false;state.testSel=null;tTestSelSync();tMathTestSync();readTopics();readInds();updatePoolInfo();});
+  });
+}
+function readTopics(){
+  state.topics=Array.prototype.map.call(document.querySelectorAll(".topicChk:checked"),function(cb){return cb.value;});
+}
+function topicInds(){
+  var map=topicMapOf(),out=[];
+  if(!map)return out;
+  var units=state.units.slice().sort(function(a,b){return a-b;});
+  units.forEach(function(u){
+    (map[u]||[]).forEach(function(t,i){
+      if(state.topics.indexOf(u+":"+i)>=0)(t.indicators||[]).forEach(function(c){if(out.indexOf(c)<0)out.push(c);});
+    });
+  });
+  return out;
+}
 function drawOnlineSet(s,units,inds,cap){
+  /* Three-count split (Dec 2, 2026): unless the settings carry
+     the legacy two-count shape (a pre-change link's omc/ofi),
+     the draw runs as three parts in drawOnlineSet3
+     (snippets/practice3.js.txt). The body below is the legacy
+     two-count draw, kept verbatim so an old link composes
+     exactly the set it always composed. */
+  if(!s.oFiLegacy)return drawOnlineSet3(s,units,inds,cap);
   /* Floor coordination for the two-count split (Ruling 12,
      November 21, 2026): the set floor is the selected
      indicators with entries in the union of the two parts
@@ -6348,9 +6632,7 @@ function drawOnlineSet(s,units,inds,cap){
     return q;
   }
   var mcItems=mc.items.map(fixMc),fiItems=fi.items.map(fixFi);
-  var items=mcItems.concat(fiItems);
-  if(s.order==="unit"){items.sort(function(a,b){return a._entry.unit-b._entry.unit;});}
-  else{items=shuffle(items);}
+  var items=rampSortItems(mcItems.concat(fiItems),s);
   function distinct(list){var seen={};list.forEach(function(q){seen[q._entry.id]=1;});return Object.keys(seen).length;}
   var mcD=distinct(mcItems),fiD=distinct(fiItems);
   return {items:items,thin:mc.thin||fi.thin||items.length<(s.oMc+s.oFi),pool:mc.pool+fi.pool,shortMc:mcD<s.oMc,shortFi:fiD<s.oFi,mcDistinct:mcD,fiDistinct:fiD};
@@ -6363,7 +6645,7 @@ function startOnline(){
   PKONLY_GROUPS=(PKONLY_DRAW&&typeof PKRETRY_GROUPS!=="undefined"&&PKRETRY_GROUPS&&PKRETRY_GROUPS.length)?PKRETRY_GROUPS:(PKONLY_DRAW&&s.pkGroups&&s.pkGroups.length?s.pkGroups:null);
   PKRETRY_GROUPS=null;
   var _osplit=s.oSplit&&!s.pkOnly;
-  if(_osplit&&(s.oMc+s.oFi)<1){$("session").innerHTML='<div class="card"><p>'+L9("Set the Multiple choice and Fill-in counts to at least one question in total, then start again.","Règle les nombres de questions à choix multiple et à réponse courte à au moins une question au total, puis recommence.")+'</p></div>';return;}
+  if(_osplit&&(s.oMc+s.oFi)<1){$("session").innerHTML='<div class="card"><p>'+L9("Set the Multiple choice, Numeric and Written counts to at least one question in total, then start again.","Règle les nombres de questions à choix multiple, numériques et à réponse écrite à au moins une question au total, puis recommence.")+'</p></div>';return;}
   var _ou=s.units,_oi=s.inds,_ocap=s.finalCap?"final":s.midCap;
   if(_osplit&&oTestSel){
     if(oTestSel.kind==="preset"){var _pc=(window.__COURSE&&window.__COURSE.presets)?window.__COURSE.presets[oTestSel.which]:null;if(_pc){_ou=_pc.units.slice();_oi=[];_ocap=oTestSel.which==="final"?"final":(_pc.cap?true:false);}}
@@ -6372,9 +6654,11 @@ function startOnline(){
   }
   onlineEffUnits=_ou;onlineNote=null;
   var res=withSeed(_sd,function(){return _osplit?drawOnlineSet(s,_ou,_oi,_ocap):drawSet(s.units,s.inds,s.count,s.mix,s.order,s.finalCap?"final":s.midCap);});
-  if(_osplit&&(res.shortMc||res.shortFi)){
+  if(_osplit&&(res.shortMc||res.shortFi||res.shortNum||res.shortWr)){
     var _sp=[];
     if(res.shortMc)_sp.push(L9("only "+res.mcDistinct+" different multiple choice questions are available yet, of the "+s.oMc+" you asked for","seulement "+res.mcDistinct+" questions à choix multiple différentes sont disponibles pour le moment, sur les "+s.oMc+" demandées"));
+    if(res.shortNum)_sp.push(L9("only "+res.numDistinct+" different numeric questions are available yet, of the "+s.oNum+" you asked for","seulement "+res.numDistinct+" questions numériques différentes sont disponibles pour le moment, sur les "+s.oNum+" demandées"));
+    if(res.shortWr)_sp.push(L9("only "+res.wrDistinct+" different written questions are available yet, of the "+s.oWr+" you asked for","seulement "+res.wrDistinct+" questions à réponse écrite différentes sont disponibles pour le moment, sur les "+s.oWr+" demandées"));
     if(res.shortFi)_sp.push(L9("only "+res.fiDistinct+" different fill-in questions are available yet, of the "+s.oFi+" you asked for","seulement "+res.fiDistinct+" questions à réponse courte différentes sont disponibles pour le moment, sur les "+s.oFi+" demandées"));
     onlineNote=L9("Heads up: ","Attention : ")+_sp.join(L9(" and "," et "))+L9(", so this set repeats some question shapes with new numbers.",", alors cette série répète certaines formes de questions avec de nouveaux nombres.");
   }
@@ -6714,6 +6998,12 @@ function probeType(e){if(_probeCache[e.id])return _probeCache[e.id];var t="mc",s
    no-choices questions (numerical and text answers print identically, so
    they share one count), each part honouring the level mix on its own pool. */
 function drawSheetSet(s){
+  /* Three-count split (Dec 2, 2026): unless the settings carry
+     the legacy combined constructed-response count (a
+     pre-change link's nc), the sheet draw runs as three parts
+     in drawSheetSet3 (snippets/practice3.js.txt). The body
+     below is the legacy two-part draw, kept verbatim. */
+  if(!s.sheetLegacy)return drawSheetSet3(s);
   /* Floor coordination for the sheet two parts (Ruling 12,
      November 21, 2026): as in the online split, the multiple
      choice part is offered the indicators only it can cover
@@ -6752,8 +7042,7 @@ function drawSheetSet(s){
     return q;
   }
   var items=mc.items.map(function(q){return fixType(q,true);}).concat(nc.items.map(function(q){return fixType(q,false);}));
-  if(s.order==="unit"){items.sort(function(a,b){return a._entry.unit-b._entry.unit;});}
-  else{items=shuffle(items);}
+  items=rampSortItems(items,s);
   return {items:items,thin:mc.thin||nc.thin||items.length<(s.mcCount+s.ncCount),pool:mc.pool+nc.pool};
 }
 function subsetSumMarks(entries,target){
@@ -8000,7 +8289,7 @@ function startSheet(){
   tRestoreTitle();
   stopExamTimer();
   var s=settings();var _sd=activeSeed(s);sessionSeed=_sd;
-  if(s.mcCount+s.ncCount<1){$("session").innerHTML='<div class="card"><p>'+L9("Set the Multiple choice and Constructed Response counts to at least one question in total, then make the sheet again.","Règle les nombres de questions à choix multiple et à réponse construite à au moins une question au total, puis refais la feuille.")+'</p></div>';return;}
+  if(s.mcCount+s.ncCount<1){$("session").innerHTML='<div class="card"><p>'+L9("Set the Multiple choice, Numeric and Written counts to at least one question in total, then make the sheet again.","Règle les nombres de questions à choix multiple, numériques et à réponse écrite à au moins une question au total, puis refais la feuille.")+'</p></div>';return;}
   var res=withSeed(_sd,function(){return drawSheetSet(s);});
   if(!res.items.length){$("session").innerHTML='<div class="card"><p>'+(s.units.length?L9("No questions match that selection yet.","Aucune question ne correspond encore à cette sélection."):L9("Choose at least one unit above ,  or use the Mid-course review or Final review button ,  then start again.","Choisis au moins une unité ci-dessus, ou utilise le bouton Révision de mi-parcours ou Révision finale, puis recommence."))+'</p></div>';return;}
   wordName=(window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Practice Sheet.docx"," - Feuille de pratique.docx");
@@ -9174,10 +9463,12 @@ function settingsToURL(){
   else if(window.__COURSE&&s.units.slice().sort().join()===(window.__COURSE.presets.final?window.__COURSE.presets.final.units.slice().sort(function(a,b){return a-b;}).join():"none")&&(!(window.__COURSE.presets.final&&window.__COURSE.presets.final.cap)||s.finalCap))p.set("preset","final");
   else if(s.units.length)p.set("unit",s.units.join(","));
   if(s.inds.length)p.set("indicator",s.inds.join(","));
+  if(s.view==="topic"&&s.topics&&s.topics.length)p.set("topics",s.topics.join(","));
   p.set("count",s.count);p.set("order",s.order);
-  if(s.oSplit){p.set("omc",s.oMc);p.set("ofi",s.oFi);}
+  if(s.oSplit){p.set("omc",s.oMc);if(s.oFiLegacy)p.set("ofi",s.oFi);else{p.set("onum",s.oNum);p.set("owr",s.oWr);}}
   if(s.mcCount!==10)p.set("mc",s.mcCount);
-  if(s.ncCount!==5)p.set("nc",s.ncCount);
+  if(s.sheetLegacy){if(s.ncCount!==5)p.set("nc",s.ncCount);}
+  else{if(s.ncNum!==2)p.set("nnum",s.ncNum);if(s.ncWr!==3)p.set("nwr",s.ncWr);}
   if(s.testXMc)p.set("txmc",s.testXMc);
   if(s.testXCr)p.set("txcr",s.testXCr);
   if(!s.bimodal)p.set("bm","0");
@@ -9193,7 +9484,7 @@ function settingsToURL(){
   if(s.cptOnly)p.set("cpt","1");
   if(s.pkOnly&&s.pkGroups&&s.pkGroups.length)p.set("grp",s.pkGroups.join(","));
   if(s.seed)p.set("seed",s.seed);
-  if(s.mix.join()!==((window.__COURSE&&window.__COURSE.defaultMix)?window.__COURSE.defaultMix.join(","):"20,60,20"))p.set("levels",s.mix.join(","));
+  if(s.mix.join()!==((window.__COURSE&&window.__COURSE.defaultMix&&window.__COURSE.defaultMix.join()!=="20,60,20")?window.__COURSE.defaultMix.join(","):"20,70,10"))p.set("levels",s.mix.join(","));
   return location.pathname+"?"+p.toString();
 }
 function applyURL(){
@@ -9202,11 +9493,14 @@ function applyURL(){
   else if(p.get("preset")==="final"){state.units=(window.__COURSE&&window.__COURSE.presets.final)?window.__COURSE.presets.final.units.slice():[];touched=true;state.midCap=false;state.finalCap=!!(window.__COURSE&&window.__COURSE.presets.final&&window.__COURSE.presets.final.cap);if(window.__COURSE&&window.__COURSE.presets.final&&window.__COURSE.presets.final.mix)hidCtl.mix=window.__COURSE.presets.final.mix.slice();}
   else if(p.get("unit")){state.units=p.get("unit").split(",").map(Number).filter(function(u){return UNITS[u];});touched=true;}
   if(p.get("indicator")){state.inds=p.get("indicator").split(",").map(function(x){return x.trim();});touched=true;}
+  if(p.get("topics")&&typeof topicMapOf==="function"&&topicMapOf()){state.view="topic";state.topics=p.get("topics").split(",").map(function(x){return x.trim();}).filter(function(x){return x;});touched=true;}
   if(p.get("count")&&$("countIn"))$("countIn").value=p.get("count");
-  if(p.get("omc")!==null||p.get("ofi")!==null){ONLINE_SPLIT=true;if(p.get("omc")!==null&&$("oMcIn"))$("oMcIn").value=p.get("omc");if(p.get("ofi")!==null&&$("oFiIn"))$("oFiIn").value=p.get("ofi");if($("countIn")&&$("oMcIn")&&$("oFiIn"))$("countIn").value=(Math.max(0,Math.min(60,+$("oMcIn").value||0)))+(Math.max(0,Math.min(60,+$("oFiIn").value||0)));}
+  if(p.get("onum")!==null||p.get("owr")!==null){ONLINE_SPLIT=true;OFI_LEGACY=false;if(p.get("omc")!==null&&$("oMcIn"))$("oMcIn").value=p.get("omc");if(p.get("onum")!==null&&$("oNumIn"))$("oNumIn").value=p.get("onum");if(p.get("owr")!==null&&$("oWrIn"))$("oWrIn").value=p.get("owr");if($("countIn")&&$("oMcIn")&&$("oNumIn")&&$("oWrIn"))$("countIn").value=(Math.max(0,Math.min(60,+$("oMcIn").value||0)))+(Math.max(0,Math.min(60,+$("oNumIn").value||0)))+(Math.max(0,Math.min(60,+$("oWrIn").value||0)));}
+  else if(p.get("omc")!==null||p.get("ofi")!==null){ONLINE_SPLIT=true;OFI_LEGACY=true;if(p.get("omc")!==null){hidCtl.omc=p.get("omc");if($("oMcIn"))$("oMcIn").value=p.get("omc");}if(p.get("ofi")!==null)hidCtl.ofi=p.get("ofi");if($("countIn"))$("countIn").value=(Math.max(0,Math.min(60,+hidCtl.omc||0)))+(Math.max(0,Math.min(60,+hidCtl.ofi||0)));}
   else if(p.get("count")!==null)ONLINE_SPLIT=false;
   if(p.get("mc")!==null&&$("mcCountIn"))$("mcCountIn").value=p.get("mc");
-  if(p.get("nc")!==null&&$("ncCountIn"))$("ncCountIn").value=p.get("nc");
+  if(p.get("nnum")!==null||p.get("nwr")!==null){SHEET_LEGACY=false;if(p.get("nnum")!==null&&$("ncNumIn"))$("ncNumIn").value=p.get("nnum");if(p.get("nwr")!==null&&$("ncWrIn"))$("ncWrIn").value=p.get("nwr");}
+  else if(p.get("nc")!==null){SHEET_LEGACY=true;hidCtl.nc=p.get("nc");}
   if(p.get("txmc")!==null&&$("testXMcIn"))$("testXMcIn").value=p.get("txmc");
   if(p.get("txcr")!==null&&$("testXCrIn"))$("testXCrIn").value=p.get("txcr");
   if(p.get("bm")==="0"){hidCtl.bm="off";if($("bmIn"))$("bmIn").value="off";}
@@ -9268,6 +9562,8 @@ if(window.__COURSE&&window.__COURSE.language==="fr"){
     "Make one up":"En inventer un",
     "Practice online":"Pratique en ligne",
     "Fill-in":"Réponse courte",
+    "Numeric":"Numérique",
+    "Written":"Réponse écrite",
     "Practise for a test (optional)":"Pratiquer pour un test (facultatif)",
     "Build a Practice Test":"Créer un test de pratique",
     "Build a Practice Sheet":"Créer une feuille d'entraînement",
@@ -9383,7 +9679,7 @@ function tTestSelSync(){
   ["testXMcIn","testXCrIn"].forEach(function(id){var el=$(id);if(el)el.addEventListener("change",function(){tTestSelSync();});});
   tTestSelSync();
 })();
-["oMcIn","oFiIn"].forEach(function(id){var el=$(id);if(el)el.addEventListener("input",function(){ONLINE_SPLIT=true;var ci=$("countIn"),a=$("oMcIn"),b=$("oFiIn");if(ci&&a&&b)ci.value=(Math.max(0,Math.min(60,+a.value||0)))+(Math.max(0,Math.min(60,+b.value||0)));refreshFace();});});
+["oMcIn","oNumIn","oWrIn"].forEach(function(id){var el=$(id);if(el)el.addEventListener("input",function(){ONLINE_SPLIT=true;OFI_LEGACY=false;var ci=$("countIn"),a=$("oMcIn"),b=$("oNumIn"),c=$("oWrIn");if(ci&&a&&b&&c)ci.value=(Math.max(0,Math.min(60,+a.value||0)))+(Math.max(0,Math.min(60,+b.value||0)))+(Math.max(0,Math.min(60,+c.value||0)));refreshFace();});});
 (function(){var bm=$("bmIn");if(!bm)return;bm.addEventListener("change",function(){
   /* The dual-form control at the Advanced tools door: on a
      composed exam paper the change is also the select all
