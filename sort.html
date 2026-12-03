@@ -41,6 +41,7 @@
   .presentcard .pkind{font-size:1rem;font-weight:700;color:#52617a;text-transform:uppercase;letter-spacing:.08em;margin:0;}
   .presentcard .pq{font-size:1.35rem;font-weight:600;line-height:1.45;margin:10px 0;}
   .presentcard .ptext{font-size:1.7rem;line-height:1.55;margin:10px 0;}
+  .presentcard .pdir{font-size:1.15rem;font-weight:600;color:#31435f;margin:10px 0 0;}
   .rubric{background:#f4f7fb;border:1px solid #d5dce6;border-radius:10px;padding:10px 14px;margin:10px 0;}
   .rubric h3{margin:2px 0 6px;font-size:1rem;}
   .rubric ul{margin:0;padding-left:20px;}
@@ -218,6 +219,29 @@ var BINS = {
   tech: { name: "Technological problem", def: "Calls for a designed solution that meets a need within limits such as cost and safety." }
 };
 var CONTESTED_IDS = CARDS.filter(function (c) { return c.contested; }).map(function (c) { return c.id; });
+
+/* ---------------- teacher samples ----------------
+   Five model pieces the teacher can present from the host
+   screen during the release phase: two defences that reinforce
+   the distinction, one defence that argues the less common
+   side of an arguable question, and one rewrite in each
+   direction. They are static page content for the host only:
+   never written to a room, never sent to a student device, and
+   never part of solo mode. The purpose tags are for the
+   teacher's list; the presented view shows only the model. */
+var SAMPLES = [
+  { tag: "Reinforce", kind: "defence", card: 5, as: "sci",
+    text: "This is a scientific question because it asks for an amount: energy per second. You can measure the speed of the water and work out the energy from evidence, and anyone who repeats the measurement should get the same answer. Nothing has to be built or decided to answer it." },
+  { tag: "Reinforce", kind: "defence", card: 2, as: "tech",
+    text: "This is a technological problem because it asks how something can be built. It names a need, making power from the current, and a limit the design has to respect, fish passing through unharmed. No single measurement answers it; different designs could meet the need in different ways." },
+  { tag: "Another way to see it", kind: "defence", card: 8, as: "sci",
+    text: "I put this with the scientific questions. 'Be sure' gives it away: before anyone designs anything, the community needs to know how long the slack lasts and how far the power drops, and those are things you can measure over many tides. I can see the other side, because it names a need, reliable power, which sounds like design. But the need cannot even be sized until the measuring is done, so the question itself is asking for evidence first." },
+  { tag: "Light a path", kind: "rewrite", card: 7, as: "tech",
+    text: "How could the project design a warning system that tells small boats when the channel current is too strong to cross, and that keeps working through winter ice?" },
+  { tag: "Light a path", kind: "rewrite", card: 2, as: "sci",
+    text: "How does the speed of the current affect how many fish pass through the channel unharmed?" }
+];
+function kindWord(k) { return k === "sci" ? "scientific question" : "technological problem"; }
 
 function show(id) {
   ["homeView", "soloView", "hostView", "teamView", "writeView"].forEach(function (v) {
@@ -591,7 +615,7 @@ function finalSortFor(room, tid) {
 
 /* ---------------- class mode: host ---------------- */
 var Host = {
-  code: null, room: null, unlisten: null, presenting: null,
+  code: null, room: null, unlisten: null, presenting: null, presentingSample: null,
   open: function () {
     var self = this;
     $("hostBtn").disabled = true;
@@ -616,6 +640,7 @@ var Host = {
     var code = randStr(6);
     this.code = code;
     this.presenting = null;
+    this.presentingSample = null;
     Relay.create(SORT_PREFIX + code, {
       kind: "sort", created: Relay.TIMESTAMP(), phase: "lobby",
       featured: null, resortCard: null, teams: {}, sorts: {}, resorts: {}, resorted: {}, offers: {}
@@ -634,7 +659,7 @@ var Host = {
     /* Removing the room root deletes the whole record, including
        every team's offer under offers/: offers live nowhere else. */
     if (this.code) Relay.remove(SORT_PREFIX + this.code);
-    this.code = null; this.room = null; this.presenting = null;
+    this.code = null; this.room = null; this.presenting = null; this.presentingSample = null;
     $("hostBtn").disabled = false;
     show("homeView");
   },
@@ -669,7 +694,7 @@ var Host = {
     } else if (phase === "released") {
       body = '<div class="card"><h2>Teams are writing</h2><p>Teams are doing the defence and rewrite steps on their own devices, ' +
         'starting from their own sorts. Walk the room: the defences of the arguable questions (Q3, Q4 and Q8) are where the learning shows.</p></div>' +
-        this.offersHtml(room);
+        this.offersHtml(room) + this.samplesHtml();
     }
     el.innerHTML = head + body +
       '<div class="rowflex"><button type="button" class="danger" id="hEnd">End the room</button></div>';
@@ -771,6 +796,38 @@ var Host = {
       "</div>";
     return out;
   },
+  /* Samples (release phase, host screen only). Five built-in
+     model pieces with teacher-only purpose tags. Presenting one
+     renders it large on this screen, the same board mechanism
+     as an offer. Samples are static page content: nothing about
+     them is ever written to the room record, and they never
+     appear on a student device. */
+  samplesHtml: function () {
+    var out = "";
+    var s = (this.presentingSample != null) ? SAMPLES[this.presentingSample] : null;
+    if (s) {
+      var card = CARD[s.card];
+      out += '<div class="card presentcard"><p class="pkind">On the board: ' +
+        (s.kind === "defence" ? "a model defence" : "a model rewrite") + '</p>' +
+        '<p class="pq">Q' + s.card + ". " + esc(card ? card.text : "") + '</p>' +
+        (s.kind === "rewrite" ? '<p class="pdir">Q' + s.card + " rewritten as a " + kindWord(s.as) + ":</p>" : "") +
+        '<p class="ptext">' + esc(s.text) + '</p>' +
+        '<div class="rowflex"><button type="button" class="alt" id="hStopPresentSample">Stop presenting</button></div></div>';
+    }
+    var items = SAMPLES.map(function (sm, i) {
+      var label = sm.kind === "defence"
+        ? "Defence, Q" + sm.card + " (as a " + kindWord(sm.as) + ")"
+        : "Rewrite, Q" + sm.card + " as a " + kindWord(sm.as);
+      return '<div class="offeritem"><p><strong>' + esc(sm.tag) + ": " + label + ".</strong> " +
+        esc(CARD[sm.card] ? CARD[sm.card].text : "") + "</p><p>" + esc(sm.text) + "</p>" +
+        '<div class="rowflex"><button type="button" data-sample="' + i + '">Present this ' +
+        (sm.kind === "defence" ? "defence" : "rewrite") + "</button></div></div>";
+    }).join("");
+    out += '<div class="card"><h2>Samples</h2>' +
+      '<p class="kv">Model pieces for you to share when the class needs one: to reinforce what it knows, to offer another way of seeing a question, or to light a path for a class that is stuck. They appear only on this screen until you present one.</p>' +
+      items + "</div>";
+    return out;
+  },
   wire: function (phase) {
     var self = this;
     var end = $("hEnd");
@@ -779,11 +836,21 @@ var Host = {
       btn.addEventListener("click", function () {
         var parts = btn.getAttribute("data-present").split(":");
         self.presenting = { tid: parts[0], kind: parts[1] };
+        self.presentingSample = null;
         self.render();
       });
     });
     var sp = $("hStopPresent");
     if (sp) sp.addEventListener("click", function () { self.presenting = null; self.render(); });
+    document.querySelectorAll("[data-sample]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        self.presentingSample = +btn.getAttribute("data-sample");
+        self.presenting = null;
+        self.render();
+      });
+    });
+    var sps = $("hStopPresentSample");
+    if (sps) sps.addEventListener("click", function () { self.presentingSample = null; self.render(); });
     if (phase === "lobby") {
       var b = $("hStartSort");
       if (b) b.addEventListener("click", function () { self.update({ phase: "sort" }); });
