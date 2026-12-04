@@ -46,6 +46,32 @@
 // BIMODAL: u8-transform-image=a
 // BIMODAL: u8-design-shape=a
 // BIMODAL: u8-construct-verify=b
+// Level 2 depth build, December 4, 2026 (post-midterm queue): ten new
+// entries mirroring the English bank, one for each Unit 8 code that was
+// fragile in this bank (10.1, 10.2, 10.3, 10.4, 10.5) or had no Level 2
+// carrier (10.6, 10.7, 10.10, 10.11, 10.19). Unit 8 has no coverage
+// gaps, and none of the November 27, 2026 prior knowledge exception
+// codes sits in this unit.
+// CRMARKS: u8-relate-chain=2
+// CRMARKS: u8-parallel-env-judge=2
+// CRMARKS: u8-perp-env-judge=2
+// CRMARKS: u8-bisector-scene=2
+// CRMARKS: u8-angle-scene=2
+// CRMARKS: u8-axis-locate=2
+// CRMARKS: u8-route-locate=2
+// CRMARKS: u8-move-net=2
+// CRMARKS: u8-distance-two=2
+// CRMARKS: u8-image-vertices=2
+// BIMODAL: u8-relate-chain=a
+// BIMODAL: u8-parallel-env-judge=b
+// BIMODAL: u8-perp-env-judge=b
+// BIMODAL: u8-bisector-scene=a
+// BIMODAL: u8-angle-scene=a
+// BIMODAL: u8-axis-locate=b
+// BIMODAL: u8-route-locate=a
+// BIMODAL: u8-move-net=a
+// BIMODAL: u8-distance-two=a
+// BIMODAL: u8-image-vertices=b
 /*
  * TRANSLATOR NOTES
  * Chunk: Unit 8 (La géométrie), Math 7 FR. Entries translated: 23 (all
@@ -595,3 +621,313 @@ E("u8-construct-verify",8,["10.13","10.14","10.15"],2,"var",varset([
 
 
 
+
+// Level 2 depth build, December 4, 2026 (post-midterm queue).
+// LEVELBASIS: u8-relate-chain=enchaîner deux relations de direction par le segment commun pour relier la paire restante (10.1)
+E("u8-relate-chain",8,["10.1"],2,"gen",function(){
+  var cdDir=pick(["H","V"]);
+  var roll=Math.random();var efDir;
+  if(roll<0.4)efDir=cdDir;else if(roll<0.8)efDir=(cdDir==="H"?"V":"H");else efDir="D";
+  function rel(d1,d2){if(d1===d2)return "parallel";if((d1==="H"&&d2==="V")||(d1==="V"&&d2==="H"))return "perpendicular";return "neither";}
+  function dirWord(d){return d==="H"?"horizontalement":(d==="V"?"verticalement":"en angle incliné");}
+  function relWord(r){return r==="parallel"?"parallèle":(r==="perpendicular"?"perpendiculaire":"ni parallèle ni perpendiculaire");}
+  var r1=rel("H",cdDir),r2=rel(cdDir,efDir),concl=rel("H",efDir);
+  var segs=[{x1:-4,y1:2,x2:1,y2:2,l1:"A",l2:"B"}];
+  if(cdDir==="H")segs.push({x1:-4,y1:-1,x2:1,y2:-1,l1:"C",l2:"D"});
+  else segs.push({x1:3,y1:3,x2:3,y2:-2,l1:"C",l2:"D"});
+  if(efDir==="H")segs.push({x1:-4,y1:-3,x2:0,y2:-3,l1:"E",l2:"F"});
+  else if(efDir==="V")segs.push({x1:-2,y1:3,x2:-2,y2:-2,l1:"E",l2:"F"});
+  else segs.push({x1:-3,y1:-3,x2:1,y2:1,l1:"E",l2:"F"});
+  var optText={
+    parallel:"AB et EF vont dans la même direction, donc ce sont des segments parallèles",
+    perpendicular:"AB et EF sont à angle droit, donc ce sont des segments perpendiculaires",
+    neither:"AB et EF sont en angle incliné, donc ils ne sont ni parallèles ni perpendiculaires",
+    both:"AB et EF sont à la fois parallèles et perpendiculaires l'un à l'autre"
+  };
+  var keys=["parallel","perpendicular","neither","both"];
+  var ds=keys.filter(function(k){return k!==concl;}).map(function(k){
+    var fb;
+    if(k==="both")fb="Deux segments ne peuvent pas être les deux : les segments parallèles ne se rencontrent jamais, et les segments perpendiculaires se rencontrent à 90 degrés.";
+    else fb="Suis l'enchaînement par CD : AB est "+relWord(r1)+" à CD, et CD est "+relWord(r2)+" à EF, ce qui rend AB "+relWord(concl)+" à EF.";
+    return {t:optText[k],fb:fb};
+  });
+  var q=mcq("Le diagramme montre les segments AB, CD et EF. À l'aide du diagramme, quelle est la relation entre AB et EF ?",
+    {t:optText[concl],fb:"Oui : AB est "+relWord(r1)+" à CD, et CD est "+relWord(r2)+" à EF, donc AB est "+relWord(concl)+" à EF."},ds,
+    "Lis les directions dans le diagramme. AB va horizontalement. CD va "+dirWord(cdDir)+", donc AB est "+relWord(r1)+" à CD. EF va "+dirWord(efDir)+", donc CD est "+relWord(r2)+" à EF. En enchaînant les deux relations, AB est "+relWord(concl)+" à EF. La réponse est <b>"+optText[concl]+"</b>.",
+    {mode:"chain",dCD:cdDir,dEF:efDir});
+  q.figure=u8segFigure(segs,pick([-1,0,1]),0);
+  return q;
+},["Travaille par le segment commun : relie d'abord AB à CD, puis CD à EF, puis enchaîne les deux.","Commence par nommer la direction de chaque segment dans le diagramme."]);
+
+// LEVELBASIS: u8-parallel-env-judge=juger une affirmation de parallélisme dans l'environnement selon la définition de distance constante (10.2)
+E("u8-parallel-env-judge",8,["10.2"],2,"var",varset([
+  function(){return mcq("Deux cordes descendent tout droit d'une poutre au plafond pour tenir un siège de balançoire. Les deux cordes sont verticales, de la même longueur, et le siège reste horizontal. Un élève dit que les deux cordes sont des segments parallèles. Quel énoncé est correct ?",
+    {t:"L'élève a raison : les cordes vont dans la même direction et gardent toujours le même écart, donc elles ne se rencontrent jamais.",fb:"Oui : la même direction et un écart constant, c'est exactement ce que parallèle veut dire."},
+    [{t:"L'élève a tort : les cordes descendent tout droit d'une poutre, donc elles sont perpendiculaires à la poutre et l'une à l'autre.",fb:"Descendre rend chaque corde perpendiculaire à la poutre, mais les deux cordes vont dans le même sens l'une par rapport à l'autre."},{t:"L'élève a tort : deux segments suspendus côte à côte penchent toujours un peu l'un vers l'autre et finissent par se rencontrer en bas.",fb:"Rien dans la description ne penche : les deux cordes sont verticales, donc l'écart entre elles reste le même."},{t:"L'élève a raison : deux segments qui apparaissent dans la même image sont parallèles l'un à l'autre, quelle que soit leur direction.",fb:"Le verdict est juste, mais pas la raison : des segments dans une même image peuvent se croiser ou être inclinés; ceux-ci sont parallèles à cause de leur direction et de leur écart."}],
+    "Les segments parallèles vont dans la même direction et restent à la même distance. Les deux cordes sont verticales et également espacées, donc elles sont parallèles. La réponse est <b>L'élève a raison : les cordes vont dans la même direction et gardent toujours le même écart, donc elles ne se rencontrent jamais</b>.",{mode:"ropes"});},
+  function(){return mcq("Les rangées de revêtement extérieur d'une maison sont des planches droites. Chaque rangée se trouve à la même distance de celle d'en dessous, tout le long du mur. Un élève dit que les rangées voisines sont des segments parallèles. Quel énoncé est correct ?",
+    {t:"L'élève a raison : des rangées droites qui restent à la même distance sur toute leur longueur ne se rencontrent jamais.",fb:"Oui : un écart constant sur toute la longueur est le critère des segments parallèles."},
+    [{t:"L'élève a tort : les rangées sont horizontales, et les segments horizontaux ne peuvent pas être parallèles entre eux.",fb:"La direction ne change rien : les segments horizontaux peuvent être parallèles, comme ces rangées."},{t:"L'élève a tort : les rangées se rencontreraient si le mur était plus long, donc ce ne sont pas de vrais segments parallèles.",fb:"Le parallélisme se juge sur les rangées telles qu'elles sont : droites, avec un écart constant, elles ne se rencontrent jamais."},{t:"L'élève a raison : les rangées sont parallèles parce qu'elles sont toutes clouées au même mur plat de la maison.",fb:"Le verdict est juste, mais pas la raison : partager un mur ne rend pas des segments parallèles; c'est l'écart constant qui le fait."}],
+    "Les rangées sont droites et l'écart entre les rangées voisines est le même partout, donc elles ne se rencontrent jamais : elles sont parallèles. La réponse est <b>L'élève a raison : des rangées droites qui restent à la même distance sur toute leur longueur ne se rencontrent jamais</b>.",{mode:"siding"});},
+  function(){return mcq("À un aiguillage de chemin de fer, une voie se divise en deux voies. Après la division, les deux voies s'écartent en courbant. Un élève dit que les rails les plus proches des deux voies restent parallèles après la division. Quel énoncé est correct ?",
+    {t:"L'élève a tort : les voies s'écartent en courbant, donc l'écart entre les rails grandit au lieu de rester égal.",fb:"Oui : les segments parallèles gardent un écart égal; un écart qui grandit veut dire que les rails ne sont pas parallèles."},
+    [{t:"L'élève a raison : les rails sont en acier, et les rails d'acier sont toujours parallèles, où qu'on les installe.",fb:"Le matériau ne change rien : ce qui compte, c'est la direction et l'écart, et ici l'écart grandit."},{t:"L'élève a raison : les rails commencent ensemble à l'aiguillage, et les segments qui commencent ensemble restent parallèles.",fb:"Commencer ensemble ne dit rien sur rester ensemble; ces voies s'écartent en courbant."},{t:"L'élève a tort : les deux voies sont perpendiculaires après la division, parce qu'elles pointent dans des directions différentes.",fb:"Pointer dans des directions différentes ne suffit pas pour perpendiculaire, qui exige une rencontre à 90 degrés; ces rails ne se rencontrent pas du tout."}],
+    "Après la division, les voies s'écartent en courbant, donc la distance entre les rails les plus proches change au lieu de rester égale. Ils ne sont pas parallèles. La réponse est <b>L'élève a tort : les voies s'écartent en courbant, donc l'écart entre les rails grandit au lieu de rester égal</b>.",{mode:"switch"});},
+  function(){return mcq("Deux lignes électriques droites courent sur des poteaux le long d'une route droite et plate. Au loin, les lignes ont l'air de se rencontrer à l'horizon. Un élève dit que les lignes ne sont pas parallèles, parce qu'elles se rencontrent au loin. Quel énoncé est correct ?",
+    {t:"L'élève a tort : les lignes restent à la même distance tout le long de la route, et elles ont seulement l'air de se rencontrer au loin.",fb:"Oui : avoir l'air de se rencontrer, c'est la perspective; l'écart réel entre les lignes ne change jamais."},
+    [{t:"L'élève a raison : les segments qui semblent se rencontrer à l'horizon ne sont pas parallèles, même s'ils ont l'air droits.",fb:"L'apparence n'est pas le critère : le parallélisme se décide par la direction et la distance, et les deux restent constantes ici."},{t:"L'élève a raison : les lignes pendent entre les poteaux, donc elles s'affaissent et ne peuvent pas rester à la même distance.",fb:"Les lignes sont décrites comme droites; jugées comme décrites, leur direction et leur écart ne changent pas."},{t:"L'élève a tort : les lignes sont perpendiculaires, parce que chacune rencontre à angle droit les poteaux qui la portent.",fb:"Chaque ligne peut rencontrer ses poteaux à angle droit, mais la question compare les deux lignes entre elles, et elles vont dans le même sens."}],
+    "Les deux lignes vont dans la même direction et restent à la même distance tout le long de la route. Avoir l'air de se rencontrer à l'horizon, c'est la perspective, pas une rencontre. La réponse est <b>L'élève a tort : les lignes restent à la même distance tout le long de la route, et elles ont seulement l'air de se rencontrer au loin</b>.",{mode:"power"});},
+  function(){return mcq("Les deux montants d'une échelle droite sont droits. Une vérification montre que les montants sont à la même distance l'un de l'autre en haut de l'échelle et en bas. Un élève dit que les montants sont des segments parallèles. Quel énoncé est correct ?",
+    {t:"L'élève a raison : des montants droits qui gardent la même distance du haut jusqu'au bas vont dans la même direction.",fb:"Oui : un écart égal en haut et en bas, avec des montants droits, veut dire que la direction ne change jamais."},
+    [{t:"L'élève a tort : les barreaux joignent les deux montants, et des segments joints ne peuvent pas être parallèles entre eux.",fb:"Être joints par des barreaux n'empêche pas les montants eux-mêmes d'être parallèles l'un à l'autre."},{t:"L'élève a tort : les montants sont parallèles seulement si l'échelle est couchée à plat, pas quand elle est appuyée au mur.",fb:"Le parallélisme dépend de la direction et de l'écart des montants, qui ne changent pas quand on redresse l'échelle."},{t:"L'élève a raison : les deux montants sont parallèles parce qu'ils sont faits du même morceau de matériau droit.",fb:"Le verdict est juste, mais pas la raison : le matériau ne compte pas; c'est la distance égale qui les rend parallèles."}],
+    "Des montants droits avec la même distance entre eux en haut et en bas gardent cette distance partout, donc ils sont parallèles. La réponse est <b>L'élève a raison : des montants droits qui gardent la même distance du haut jusqu'au bas vont dans la même direction</b>.",{mode:"ladder"});}
+]),["Parallèle veut dire la même direction et la même distance partout; vérifie l'affirmation contre les deux parties.","Commence par te demander : les segments gardent-ils un écart égal sur toute leur longueur ?"]);
+
+// LEVELBASIS: u8-perp-env-judge=juger une affirmation de perpendicularité dans l'environnement selon la définition exacte de 90 degrés (10.3)
+E("u8-perp-env-judge",8,["10.3"],2,"var",varset([
+  function(){return mcq("Un mât de drapeau a été planté légèrement penché d'un côté, et le sol autour est horizontal. Un élève dit que le mât est encore perpendiculaire au sol, parce qu'il se tient presque droit. Quel énoncé est correct ?",
+    {t:"L'élève a tort : perpendiculaire veut dire exactement 90 degrés, et le mât penché rencontre le sol horizontal en angle incliné.",fb:"Oui : presque droit, ce n'est pas 90 degrés; d'un côté, l'angle est plus petit que 90."},
+    [{t:"L'élève a raison : presque droit, c'est assez proche pour que deux segments comptent comme des segments perpendiculaires.",fb:"Perpendiculaire est exact : l'angle doit être de 90 degrés, pas proche de 90 degrés."},{t:"L'élève a raison : le mât et le sol se rencontrent, et deux segments qui se rencontrent sont des segments perpendiculaires.",fb:"Se rencontrer ne suffit pas : des segments peuvent se rencontrer à n'importe quel angle, et seulement 90 degrés est perpendiculaire."},{t:"L'élève a tort : le mât est parallèle au sol, parce que le mât et le sol sont tous les deux longs et droits.",fb:"Le mât rencontre le sol, donc il ne peut pas lui être parallèle; le problème est l'inclinaison, pas la rectitude."}],
+    "Les segments perpendiculaires se rencontrent à exactement 90 degrés. Un mât penché rencontre le sol horizontal à un angle incliné à la place. La réponse est <b>L'élève a tort : perpendiculaire veut dire exactement 90 degrés, et le mât penché rencontre le sol horizontal en angle incliné</b>.",{mode:"pole"});},
+  function(){return mcq("Un mur est construit tout droit à partir d'un plancher horizontal. Un constructeur vérifie le coin avec une équerre et le mur s'y ajuste exactement, sans écart. Un élève dit que le mur et la ligne du plancher sont perpendiculaires. Quel énoncé est correct ?",
+    {t:"L'élève a raison : l'équerre montre que le mur rencontre le plancher à exactement 90 degrés, ce qui est perpendiculaire.",fb:"Oui : le coin d'une équerre est un vrai 90 degrés, et le mur s'y ajuste sans écart."},
+    [{t:"L'élève a tort : les murs et les planchers sont parallèles, parce que les deux courent sur toute la longueur de la pièce.",fb:"Le mur rencontre le plancher le long du coin, donc ils ne sont pas parallèles; courir sur une longueur semblable ne change rien."},{t:"L'élève a tort : une équerre vérifie seulement si quelque chose est droit, donc l'angle entre le mur et le plancher est inconnu.",fb:"Le coin d'une équerre est exactement 90 degrés, donc l'ajuster vérifie l'angle, pas seulement la rectitude."},{t:"L'élève a raison : le mur est perpendiculaire au plancher parce qu'il est beaucoup plus haut que le plancher est large.",fb:"Le verdict est juste, mais pas la raison : les hauteurs et les largeurs ne décident pas la perpendicularité; l'angle de 90 degrés, oui."}],
+    "Le coin de l'équerre est un vrai angle droit, et le mur s'y ajuste exactement, donc le mur rencontre le plancher à 90 degrés : perpendiculaire. La réponse est <b>L'élève a raison : l'équerre montre que le mur rencontre le plancher à exactement 90 degrés, ce qui est perpendiculaire</b>.",{mode:"wall"});},
+  function(){return mcq("Une rampe pour fauteuil roulant monte en angle incliné d'un trottoir horizontal jusqu'à une porte. Un élève dit que la rampe est perpendiculaire au trottoir, parce que la rampe touche le trottoir le long de son bord du bas. Quel énoncé est correct ?",
+    {t:"L'élève a tort : toucher ne suffit pas, et la rampe rencontre le trottoir à un angle incliné, pas à 90 degrés.",fb:"Oui : la rampe monte en pente, donc son angle avec le trottoir horizontal est bien plus petit que 90 degrés."},
+    [{t:"L'élève a raison : deux segments qui se touchent le long d'un bord sont perpendiculaires l'un à l'autre.",fb:"Toucher dit seulement que les segments se rencontrent; c'est l'angle à la rencontre qui décide, et ici il est incliné."},{t:"L'élève a raison : la rampe est droite et le trottoir est droit, donc les deux doivent se rencontrer à 90 degrés.",fb:"Deux segments droits peuvent se rencontrer à n'importe quel angle; être droit ne force pas 90 degrés."},{t:"L'élève a tort : la rampe est parallèle au trottoir, parce que les deux sont plats et mènent tous les deux à la porte.",fb:"La rampe s'élève au-dessus du niveau du trottoir, donc elle ne lui est pas parallèle; elle le rencontre en angle incliné."}],
+    "La rampe rencontre le trottoir horizontal à un angle incliné, pas à 90 degrés, donc les deux ne sont pas perpendiculaires. La réponse est <b>L'élève a tort : toucher ne suffit pas, et la rampe rencontre le trottoir à un angle incliné, pas à 90 degrés</b>.",{mode:"ramp"});},
+  function(){return mcq("Une échelle s'appuie contre un mur. Ses pieds sont sur un sol horizontal, loin du mur, et l'échelle est inclinée en montant. Un élève dit que l'échelle est perpendiculaire au sol, parce que l'échelle est droite. Quel énoncé est correct ?",
+    {t:"L'élève a tort : un segment droit peut rencontrer le sol à n'importe quel angle, et l'échelle penchée le rencontre en angle incliné.",fb:"Oui : les pieds de l'échelle sont loin du mur, donc l'échelle est inclinée et son angle avec le sol n'est pas 90."},
+    [{t:"L'élève a raison : un segment droit qui se tient sur le sol est toujours perpendiculaire au sol sur lequel il se tient.",fb:"Se tenir sur le sol ne dit rien sur l'angle; un segment peut se tenir en pente, comme cette échelle."},{t:"L'élève a raison : l'échelle est perpendiculaire au sol parce qu'elle est perpendiculaire au mur contre lequel elle s'appuie.",fb:"L'échelle n'est pas perpendiculaire au mur non plus; elle est inclinée contre le mur et contre le sol."},{t:"L'élève a tort : l'échelle est parallèle au sol, parce qu'elle monte de la même quantité sur toute sa longueur.",fb:"L'échelle rencontre le sol à ses pieds, donc elle ne peut pas lui être parallèle; elle le rencontre en angle incliné."}],
+    "L'échelle est inclinée, donc elle rencontre le sol horizontal à un angle plus petit que 90 degrés : pas perpendiculaire, même si elle est droite. La réponse est <b>L'élève a tort : un segment droit peut rencontrer le sol à n'importe quel angle, et l'échelle penchée le rencontre en angle incliné</b>.",{mode:"ladder"});},
+  function(){return mcq("Deux routes droites se rencontrent à une intersection en T sur un terrain plat. Le coin où elles se rencontrent est un coin droit, mesuré à exactement 90 degrés. Un élève dit que les deux routes sont perpendiculaires là où elles se rencontrent. Quel énoncé est correct ?",
+    {t:"L'élève a raison : les routes se rencontrent à exactement 90 degrés, et les segments qui se rencontrent à 90 degrés sont perpendiculaires.",fb:"Oui : le coin droit mesuré est exactement la condition de perpendicularité."},
+    [{t:"L'élève a tort : les routes ne peuvent pas être perpendiculaires, parce que les segments perpendiculaires doivent être dessinés sur papier.",fb:"Perpendiculaire parle de l'angle entre les segments, où qu'ils soient; des routes peuvent se rencontrer à 90 degrés."},{t:"L'élève a tort : les routes sont parallèles, parce que les deux routes sont droites et plates sur le sol toutes les deux.",fb:"Les routes se rencontrent à l'intersection, donc elles ne peuvent pas être parallèles; et elles se rencontrent à un coin droit."},{t:"L'élève a raison : les routes sont perpendiculaires parce qu'une route se termine là où l'autre route la croise.",fb:"Le verdict est juste, mais pas la raison : se terminer ou se croiser n'est pas le critère; l'angle de 90 degrés, oui."}],
+    "Les routes se rencontrent à 90 degrés mesurés, ce qui est exactement ce que perpendiculaire veut dire. La réponse est <b>L'élève a raison : les routes se rencontrent à exactement 90 degrés, et les segments qui se rencontrent à 90 degrés sont perpendiculaires</b>.",{mode:"junction"});}
+]),["Perpendiculaire veut dire se rencontrer à exactement 90 degrés; presque droit, toucher, ou être droit seul ne suffit pas.","Commence par te demander quel angle les deux segments font vraiment là où ils se rencontrent."]);
+
+// LEVELBASIS: u8-bisector-scene=reconnaître une médiatrice dans une scène de l'environnement par son milieu et son angle droit (10.4)
+E("u8-bisector-scene",8,["10.4"],2,"var",varset([
+  function(){return mcq("Sur un terrain de soccer, la ligne médiane traverse le terrain tout droit. Elle croise chaque ligne de touche exactement en son milieu, et elle rencontre les lignes de touche à 90 degrés. La ligne médiane est un exemple de :",
+    {t:"Une médiatrice d'un segment",fb:"Oui : elle croise la ligne de touche en son milieu et à 90 degrés, ce qui fait une médiatrice."},
+    [{t:"La bissectrice d'un angle",fb:"Une bissectrice partage un angle en deux angles égaux; cette ligne partage plutôt la longueur d'un segment."},{t:"Une paire de segments parallèles",fb:"Les segments parallèles ne se rencontrent jamais; cette ligne croise les lignes de touche."},{t:"Une paire de segments perpendiculaires",fb:"La ligne et une ligne de touche sont bien perpendiculaires, mais la condition du milieu en fait précisément une médiatrice."}],
+    "La ligne médiane croise au milieu et à 90 degrés, les deux marques d'une médiatrice. La réponse est <b>Une médiatrice d'un segment</b>.",{mode:"soccer"});},
+  function(){return mcq("Un filet de tennis traverse un terrain. La ligne du filet croise chaque ligne de côté exactement en son milieu, et elle rencontre les lignes de côté à 90 degrés. La ligne du filet est un exemple de :",
+    {t:"Une médiatrice d'un segment",fb:"Oui : le milieu plus un croisement à 90 degrés, c'est exactement une médiatrice."},
+    [{t:"La bissectrice d'un angle",fb:"Une bissectrice partage un angle en deux angles égaux; cette ligne partage plutôt la longueur d'un segment."},{t:"Une paire de segments parallèles",fb:"Les segments parallèles ne se rencontrent jamais; cette ligne croise les lignes de côté."},{t:"Une paire de segments perpendiculaires",fb:"La ligne et une ligne de côté sont bien perpendiculaires, mais la condition du milieu en fait précisément une médiatrice."}],
+    "La ligne du filet croise au milieu et à 90 degrés, les deux marques d'une médiatrice. La réponse est <b>Une médiatrice d'un segment</b>.",{mode:"tennis"});},
+  function(){return mcq("Un menuisier mesure une longue planche, marque le milieu exact de sa longueur, et trace une ligne à travers la planche à 90 degrés par rapport à sa longueur, pour centrer un support. La ligne tracée est un exemple de :",
+    {t:"Une médiatrice d'un segment",fb:"Oui : la ligne croise la longueur de la planche en son milieu et à 90 degrés."},
+    [{t:"La bissectrice d'un angle",fb:"Une bissectrice partage un angle en deux angles égaux; cette ligne partage plutôt la longueur d'un segment."},{t:"Une paire de segments parallèles",fb:"Les segments parallèles ne se rencontrent jamais; cette ligne croise la longueur de la planche."},{t:"Une paire de segments perpendiculaires",fb:"La ligne est perpendiculaire à la longueur, mais la marque du milieu en fait précisément une médiatrice."}],
+    "La ligne tracée croise la longueur en son milieu et à 90 degrés, les deux marques d'une médiatrice. La réponse est <b>Une médiatrice d'un segment</b>.",{mode:"carpenter"});},
+  function(){return mcq("Une clôture droite est construite à travers une longue ligne de propriété droite. La clôture part du milieu exact de la ligne de propriété et la rencontre à 90 degrés. La clôture est un exemple de :",
+    {t:"Une médiatrice d'un segment",fb:"Oui : elle rencontre la ligne de propriété en son milieu et à 90 degrés."},
+    [{t:"La bissectrice d'un angle",fb:"Une bissectrice partage un angle en deux angles égaux; cette clôture partage plutôt la longueur d'un segment."},{t:"Une paire de segments parallèles",fb:"Les segments parallèles ne se rencontrent jamais; cette clôture rencontre la ligne de propriété."},{t:"Une paire de segments perpendiculaires",fb:"La clôture et la ligne sont bien perpendiculaires, mais la condition du milieu en fait précisément une médiatrice."}],
+    "La clôture rencontre la ligne de propriété en son milieu et à 90 degrés, les deux marques d'une médiatrice. La réponse est <b>Une médiatrice d'un segment</b>.",{mode:"fence"});}
+]),["Une médiatrice exige les deux marques : le milieu d'un segment, et un croisement à 90 degrés.","Commence par vérifier ce que la ligne partage : la longueur d'un segment, ou un angle."]);
+
+// LEVELBASIS: u8-angle-scene=reconnaître la bissectrice d'un angle dans une scène de l'environnement par ses deux angles égaux (10.5)
+E("u8-angle-scene",8,["10.5"],2,"var",varset([
+  function(){return mcq("Un menuisier installe deux morceaux de moulure dans le coin d'une pièce. Chaque morceau est coupé à exactement la moitié de l'angle du coin, pour que les deux morceaux se joignent étroitement le long d'une ligne qui part du coin. Cette ligne est un exemple de :",
+    {t:"La bissectrice d'un angle",fb:"Oui : la ligne partage l'angle du coin en deux angles égaux, un pour chaque morceau."},
+    [{t:"Une médiatrice d'un segment",fb:"Une médiatrice partage un segment en son milieu à 90 degrés; cette ligne partage plutôt un angle."},{t:"Une paire de segments parallèles",fb:"Les segments parallèles ne se rencontrent jamais; cette ligne part du coin où les morceaux se joignent."},{t:"Une paire de segments perpendiculaires",fb:"Le coin n'a pas besoin d'être de 90 degrés du tout; l'important est que son angle est partagé en deux parties égales."}],
+    "La ligne partage l'angle du coin en deux angles égaux, ce qui est une bissectrice. La réponse est <b>La bissectrice d'un angle</b>.",{mode:"moulding"});},
+  function(){return mcq("Une pointe de pizza en forme de coin a un bout pointu. Un élève coupe à partir du bout, tout droit jusqu'à la croûte, pour partager l'angle au bout en deux angles égaux. La coupe est un exemple de :",
+    {t:"La bissectrice d'un angle",fb:"Oui : la coupe partage l'angle au bout en deux angles égaux."},
+    [{t:"Une médiatrice d'un segment",fb:"Une médiatrice partage un segment en son milieu à 90 degrés; cette coupe partage plutôt un angle."},{t:"Une paire de segments parallèles",fb:"Les segments parallèles ne se rencontrent jamais; cette coupe part du bout où les bords de la pointe se rencontrent."},{t:"Une paire de segments perpendiculaires",fb:"Rien ici n'exige un angle de 90 degrés; l'important est les deux angles égaux au bout."}],
+    "La coupe partage l'angle au bout en deux angles égaux, ce qui est une bissectrice. La réponse est <b>La bissectrice d'un angle</b>.",{mode:"pizza"});},
+  function(){return mcq("Une serviette carrée est pliée pour qu'un coin arrive sur le coin opposé. Le pli part du coin et partage l'angle droit du coin en deux angles égaux. Le pli est un exemple de :",
+    {t:"La bissectrice d'un angle",fb:"Oui : le pli partage l'angle du coin en deux angles égaux de 45 degrés."},
+    [{t:"Une médiatrice d'un segment",fb:"Une médiatrice partage un segment en son milieu à 90 degrés; ce pli partage plutôt un angle."},{t:"Une paire de segments parallèles",fb:"Les segments parallèles ne se rencontrent jamais; ce pli part du coin de la serviette."},{t:"Une paire de segments perpendiculaires",fb:"Le pli rencontre les bords du coin à 45 degrés, pas à 90; l'important est les deux angles égaux qu'il forme."}],
+    "Le pli partage l'angle du coin en deux angles égaux, ce qui est une bissectrice. La réponse est <b>La bissectrice d'un angle</b>.",{mode:"napkin"});},
+  function(){return mcq("Un terrain de jardin en forme de coin a son coin à une barrière. Un sentier droit part de la barrière et traverse le terrain, partageant l'angle du coin en deux angles égaux pour que les deux plates-bandes correspondent. Le sentier est un exemple de :",
+    {t:"La bissectrice d'un angle",fb:"Oui : le sentier partage l'angle du coin en deux angles égaux."},
+    [{t:"Une médiatrice d'un segment",fb:"Une médiatrice partage un segment en son milieu à 90 degrés; ce sentier partage plutôt un angle."},{t:"Une paire de segments parallèles",fb:"Les segments parallèles ne se rencontrent jamais; ce sentier part du coin à la barrière."},{t:"Une paire de segments perpendiculaires",fb:"L'angle du coin est partagé en deux parties égales; aucune rencontre à 90 degrés n'est en jeu."}],
+    "Le sentier partage l'angle du coin en deux angles égaux, ce qui est une bissectrice. La réponse est <b>La bissectrice d'un angle</b>.",{mode:"garden"});}
+]),["Une bissectrice partage un angle en deux angles égaux; vérifie ce qui est partagé dans la scène.","Commence par te demander : la ligne coupe-t-elle une longueur en deux, ou un angle en deux ?"]);
+
+// LEVELBASIS: u8-axis-locate=identifier l'axe d'un point avec sa distance et sa direction par rapport à l'origine (10.6)
+E("u8-axis-locate",8,["10.6"],2,"gen",function(){
+  var mode=pick(["onx","ony","origin"]);
+  if(mode==="origin"){
+    var q=mcq("Le point P "+u8pair(0,0)+" est placé dans un plan cartésien. Quel énoncé au sujet de P est vrai ?",
+      {t:"Le point P est l'origine, le point où les deux axes se croisent.",fb:"Oui : (0, 0) est l'origine, le point de croisement des axes."},
+      [{t:"Le point P se trouve sur l'axe des x, mais pas sur l'axe des y.",fb:"L'origine se trouve sur les deux axes à la fois; c'est leur point de croisement."},{t:"Le point P se trouve sur l'axe des y, mais pas sur l'axe des x.",fb:"L'origine se trouve sur les deux axes à la fois; c'est leur point de croisement."},{t:"Le point P se trouve dans le quadrant I, près de là où les axes se croisent.",fb:"Les points sur les axes, y compris l'origine, n'appartiennent à aucun quadrant."}],
+      "Les deux coordonnées sont 0, donc P est le point de croisement des axes. La réponse est <b>Le point P est l'origine, le point où les deux axes se croisent</b>.",{mode:"origin",a:0,b:0});
+    q.figure=u8gridSVG([{x:0,y:0,label:"P"}],null,null);
+    return q;
+  }
+  if(mode==="onx"){
+    var a=pick([-6,-5,-4,-3,-2,2,3,4,5,6]);
+    var q=mcq("Le point P "+u8pair(a,0)+" est placé dans un plan cartésien. Quel énoncé au sujet de P est vrai ?",
+      {t:"Le point P se trouve sur l'axe des x, à "+Math.abs(a)+" unités "+(a>0?"à droite":"à gauche")+" de l'origine.",fb:"Oui : la coordonnée y est 0, ce qui place P sur l'axe des x."},
+      [{t:"Le point P se trouve sur l'axe des y, à "+Math.abs(a)+" unités "+(a>0?"au-dessus":"au-dessous")+" de l'origine.",fb:"Les points sur l'axe des y ont une coordonnée x de 0; ici la coordonnée x est "+a+" et la coordonnée y est 0."},{t:"Le point P est l'origine, le point où les deux axes se croisent.",fb:"L'origine est (0, 0); P est à "+Math.abs(a)+" unités d'elle le long de l'axe."},{t:"Le point P se trouve dans un quadrant, à "+Math.abs(a)+" unités de chaque axe.",fb:"P est sur l'axe des x lui-même, et les points sur un axe ne se trouvent dans aucun quadrant."}],
+      "La coordonnée y de P est 0, donc P se trouve sur l'axe des x. Sa coordonnée x est "+a+", ce qui le place à "+Math.abs(a)+" unités "+(a>0?"à droite":"à gauche")+" de l'origine. La réponse est <b>Le point P se trouve sur l'axe des x, à "+Math.abs(a)+" unités "+(a>0?"à droite":"à gauche")+" de l'origine</b>.",{mode:"onx",a:a,b:0});
+    q.figure=u8gridSVG([{x:a,y:0,label:"P"}],null,null);
+    return q;
+  }
+  var b=pick([-6,-5,-4,-3,-2,2,3,4,5,6]);
+  var q=mcq("Le point P "+u8pair(0,b)+" est placé dans un plan cartésien. Quel énoncé au sujet de P est vrai ?",
+    {t:"Le point P se trouve sur l'axe des y, à "+Math.abs(b)+" unités "+(b>0?"au-dessus":"au-dessous")+" de l'origine.",fb:"Oui : la coordonnée x est 0, ce qui place P sur l'axe des y."},
+    [{t:"Le point P se trouve sur l'axe des x, à "+Math.abs(b)+" unités "+(b>0?"à droite":"à gauche")+" de l'origine.",fb:"Les points sur l'axe des x ont une coordonnée y de 0; ici la coordonnée y est "+b+" et la coordonnée x est 0."},{t:"Le point P est l'origine, le point où les deux axes se croisent.",fb:"L'origine est (0, 0); P est à "+Math.abs(b)+" unités d'elle le long de l'axe."},{t:"Le point P se trouve dans un quadrant, à "+Math.abs(b)+" unités de chaque axe.",fb:"P est sur l'axe des y lui-même, et les points sur un axe ne se trouvent dans aucun quadrant."}],
+    "La coordonnée x de P est 0, donc P se trouve sur l'axe des y. Sa coordonnée y est "+b+", ce qui le place à "+Math.abs(b)+" unités "+(b>0?"au-dessus":"au-dessous")+" de l'origine. La réponse est <b>Le point P se trouve sur l'axe des y, à "+Math.abs(b)+" unités "+(b>0?"au-dessus":"au-dessous")+" de l'origine</b>.",{mode:"ony",a:0,b:b});
+  q.figure=u8gridSVG([{x:0,y:b,label:"P"}],null,null);
+  return q;
+},["Une coordonnée de 0 place un point sur un axe : y égal à 0 veut dire l'axe des x, x égal à 0 veut dire l'axe des y.","Commence par vérifier quelle coordonnée est 0, puis mesure à partir de l'origine."]);
+
+// LEVELBASIS: u8-route-locate=suivre une suite de déplacements horizontaux et verticaux à partir de l'origine jusqu'au point d'arrivée (10.7)
+E("u8-route-locate",8,["10.7"],2,"gen",function(){
+  var moves,x,y,guard=0;
+  do{
+    var horizFirst=Math.random()<0.5;
+    var dx1=pick([-6,-5,-4,-3,-2,2,3,4,5,6]),dx2=pick([-5,-4,-3,-2,-1,1,2,3,4,5]);
+    var dy1=pick([-6,-5,-4,-3,-2,2,3,4,5,6]),dy2=pick([-5,-4,-3,-2,-1,1,2,3,4,5]);
+    if(horizFirst)moves=[["x",dx1],["y",dy1],["x",dx2]];
+    else moves=[["y",dy1],["x",dx1],["y",dy2]];
+    x=0;y=0;
+    moves.forEach(function(m){if(m[0]==="x")x+=m[1];else y+=m[1];});
+    guard++;
+  }while((x===0||y===0||Math.abs(x)===Math.abs(y)||Math.abs(x)>6||Math.abs(y)>6)&&guard<200);
+  function movePhrase(m){
+    var horiz=m[0]==="x";
+    return Math.abs(m[1])+(Math.abs(m[1])===1?" unité ":" unités ")+(horiz?(m[1]>0?"vers la droite":"vers la gauche"):(m[1]>0?"vers le haut":"vers le bas"));
+  }
+  var seqText=moves.map(function(m){return movePhrase(m);}).join(", puis de ");
+  var correct=u8pair(x,y);
+  var raw=[u8pair(y,x),u8pair(-x,y),u8pair(x,-y)];
+  var seen={};seen[correct]=1;var ds=[];
+  raw.forEach(function(t,i){if(!seen[t]){seen[t]=1;ds.push({t:t,fb:i===0?"Cela échange les coordonnées : le premier nombre est le déplacement horizontal total, le deuxième est le déplacement vertical total.":(i===1?"Vérifie le total horizontal : les déplacements vers la gauche et vers la droite se combinent pour donner "+x+", pas "+(-x)+".":"Vérifie le total vertical : les déplacements vers le haut et vers le bas se combinent pour donner "+y+", pas "+(-y)+".")});}});
+  var off=1;while(ds.length<3){var t=u8pair(x+off,y);if(!seen[t]){seen[t]=1;ds.push({t:t,fb:"Additionne les déplacements horizontaux ensemble, puis les déplacements verticaux, en gardant leurs signes."});}off++;}
+  var cx=0,cy=0;var steps=["Départ : "+u8pair(0,0)+"."];
+  moves.forEach(function(m){if(m[0]==="x")cx+=m[1];else cy+=m[1];steps.push("Après un déplacement de "+movePhrase(m)+" : "+u8pair(cx,cy)+".");});
+  var q=mcq("Un marqueur commence à l'origine d'un plan cartésien. Il se déplace de "+seqText+". À quel point le marqueur termine-t-il ?",
+    {t:correct,fb:"Oui : les déplacements horizontaux totalisent "+x+" et les déplacements verticaux totalisent "+y+"."},ds,
+    steps.join(" ")+" Le marqueur termine en <b>"+correct+"</b>.",{mode:"route",moves:moves});
+  q.figure=u8gridSVG([],null,null);
+  return q;
+},["Additionne les déplacements horizontaux ensemble et les déplacements verticaux ensemble, en gardant la gauche et le bas négatifs.","Commence par suivre la position après chaque déplacement."]);
+
+// LEVELBASIS: u8-move-net=inverser un déplacement entre deux points, ou composer deux déplacements en un seul déplacement direct (10.10)
+E("u8-move-net",8,["10.10"],2,"gen",function(){
+  var mode=pick(["reverse","net"]);
+  if(mode==="reverse"){
+    var ax=ri(-4,3),ay=ri(-4,3);
+    var dx=pick([-3,-2,-1,1,2,3]),dy=pick([-3,-2,-1,1,2,3]);var guard=0;
+    while(Math.abs(dx)===Math.abs(dy)&&guard<20){dy=pick([-3,-2,-1,1,2,3]);guard++;}
+    if(Math.abs(dx)===Math.abs(dy))dy=dx>0?1:-1;
+    var bx=ax+dx,by=ay+dy;
+    var correct=u8moveText(-dx,-dy);
+    var ds=[{t:u8moveText(dx,dy),fb:"C'est le déplacement de A à B. La question demande le retour, donc les deux directions s'inversent."},
+            {t:u8moveText(-dy,-dx),fb:"Cela inverse les directions, mais échange aussi les quantités horizontale et verticale."},
+            {t:u8moveText(dy,dx),fb:"Cela échange les quantités horizontale et verticale et garde les directions d'origine."}];
+    var seen={};seen[correct]=1;var dsd=[];
+    ds.forEach(function(d){if(!seen[d.t]){seen[d.t]=1;dsd.push(d);}});
+    var q=mcq("Le point A se trouve en "+u8pair(ax,ay)+" et le point B en "+u8pair(bx,by)+" dans un plan cartésien. Quel déplacement mène du point B au point A ?",
+      {t:correct,fb:"Oui : de B à A, x change de "+(-dx)+" et y change de "+(-dy)+"."},dsd,
+      "De B à A, la coordonnée x passe de "+bx+" à "+ax+", un changement de "+(-dx)+", donc un déplacement de "+Math.abs(dx)+" "+(dx>0?"vers la gauche":"vers la droite")+". La coordonnée y passe de "+by+" à "+ay+", un changement de "+(-dy)+", donc un déplacement de "+Math.abs(dy)+" "+(dy>0?"vers le bas":"vers le haut")+". Le déplacement est <b>"+correct+"</b>.",{mode:"reverse",ax:ax,ay:ay,bx:bx,by:by});
+    q.figure=figWideGrid([{x:ax,y:ay,label:"A"},{x:bx,y:by,label:"B"}],null,null);
+    return q;
+  }
+  var ax2=ri(-3,2),ay2=ri(-3,2);
+  var dx1=pick([-3,-2,2,3]),dy1=pick([-3,-2,-1,1,2,3]);
+  var dx2=pick([-2,-1,1,2]),dy2=pick([-3,-2,2,3]);
+  var ndx=dx1+dx2,ndy=dy1+dy2;var guard2=0;
+  while((ndx===0||ndy===0||Math.abs(ndx)===Math.abs(ndy)||(ndx===dx1&&ndy===dy1)||(ndx===dx2&&ndy===dy2))&&guard2<20){
+    dx2=pick([-2,-1,1,2]);dy2=pick([-3,-2,2,3]);ndx=dx1+dx2;ndy=dy1+dy2;guard2++;
+  }
+  var bx2=ax2+ndx,by2=ay2+ndy;
+  var correct2=u8moveText(ndx,ndy);
+  var cand=[{t:u8moveText(dx1,dy1),fb:"C'est seulement le premier déplacement; le deuxième doit encore s'y combiner."},
+            {t:u8moveText(dx2,dy2),fb:"C'est seulement le deuxième déplacement; le premier doit encore s'y combiner."},
+            {t:u8moveText(ndy,ndx),fb:"Cela échange les totaux : les déplacements horizontaux se combinent pour donner "+ndx+", et les verticaux pour donner "+ndy+"."}];
+  var seen2={};seen2[correct2]=1;var ds2=[];
+  cand.forEach(function(d){if(!seen2[d.t]){seen2[d.t]=1;ds2.push(d);}});
+  var extra=[u8moveText(dx1+dx2,dy1),u8moveText(dx1,dy1+dy2),u8moveText(-ndx,ndy)];var ei=0;
+  while(ds2.length<3&&ei<extra.length){if(!seen2[extra[ei]]){seen2[extra[ei]]=1;ds2.push({t:extra[ei],fb:"Combine les deux déplacements horizontaux, puis les deux déplacements verticaux."});}ei++;}
+  var q=mcq("Un point commence en A "+u8pair(ax2,ay2)+". Il se déplace de "+u8moveText(dx1,dy1)+", puis il se déplace de "+u8moveText(dx2,dy2)+", et termine au point B. Quel déplacement unique mène le point directement de A à B ?",
+    {t:correct2,fb:"Oui : les déplacements horizontaux totalisent "+ndx+" et les déplacements verticaux totalisent "+ndy+"."},ds2,
+    "Combine les déplacements par direction. Horizontal : "+dx1+" + ("+dx2+") = "+ndx+", donc un déplacement de "+Math.abs(ndx)+" "+(ndx>0?"vers la droite":"vers la gauche")+". Vertical : "+dy1+" + ("+dy2+") = "+ndy+", donc un déplacement de "+Math.abs(ndy)+" "+(ndy>0?"vers le haut":"vers le bas")+". Le déplacement direct est <b>"+correct2+"</b>.",{mode:"net",ax:ax2,ay:ay2,dx1:dx1,dy1:dy1,dx2:dx2,dy2:dy2});
+  q.figure=figWideGrid([{x:ax2,y:ay2,label:"A"},{x:bx2,y:by2,label:"B"}],null,null);
+  return q;
+},["Pour inverser un déplacement, inverse les deux directions et garde les quantités; pour composer des déplacements, additionne chaque direction séparément.","Commence par écrire le changement en x et le changement en y."]);
+
+// LEVELBASIS: u8-distance-two=additionner un côté horizontal et un côté vertical, ou calculer et comparer les distances de plusieurs paires de points (10.19)
+E("u8-distance-two",8,["10.19"],2,"gen",function(){
+  var mode=pick(["leg","widest"]);
+  if(mode==="leg"){
+    var ax=ri(-5,0),ay=ri(-4,3);
+    var dxl=pick([-6,-5,-4,-3,-2,2,3,4,5,6]);var bx=ax+dxl;var guard=0;
+    while((bx>6||bx<-6)&&guard<20){dxl=pick([-6,-5,-4,-3,-2,2,3,4,5,6]);bx=ax+dxl;guard++;}
+    var dyl=pick([-6,-5,-4,-3,-2,2,3,4,5,6]);var cy=ay+dyl;guard=0;
+    while((cy>6||cy<-6||Math.abs(dyl)===Math.abs(dxl))&&guard<20){dyl=pick([-6,-5,-4,-3,-2,2,3,4,5,6]);cy=ay+dyl;guard++;}
+    var legH=Math.abs(dxl),legV=Math.abs(dyl),total=legH+legV;
+    var cand=u8numOpts(total,[legH,legV,total+2]);
+    var ds=cand.map(function(v){
+      var fb=v===legH?"C'est seulement le côté horizontal AB; le côté vertical BC doit encore s'ajouter.":
+             v===legV?"C'est seulement le côté vertical BC; le côté horizontal AB doit encore s'ajouter.":
+             "Cela ajoute 2 unités de trop; les côtés sont "+legH+" et "+legV+", qui totalisent "+total+".";
+      return {t:String(v),fb:fb};
+    });
+    var q=mcq("Les points A "+u8pair(ax,ay)+", B "+u8pair(bx,ay)+" et C "+u8pair(bx,cy)+" sont joints par des lignes de grille, avec AB horizontal et BC vertical. En voyageant le long des lignes de grille de A à C en passant par B, quelle est la distance totale, en unités ?",
+      {t:String(total),fb:"Oui : les côtés sont "+legH+" et "+legV+", et "+legH+" + "+legV+" = "+total+"."},ds,
+      "Le côté horizontal AB va de x = "+ax+" à x = "+bx+" : \\("+legH+"\\) unités. Le côté vertical BC va de y = "+ay+" à y = "+cy+" : \\("+legV+"\\) unités. \\[ \\begin{aligned} \\text{distance totale} &= "+legH+" + "+legV+" \\\\ &= "+total+" \\end{aligned} \\] La distance totale est <b>"+total+" unités</b>.",{mode:"leg",ax:ax,ay:ay,bx:bx,cy:cy});
+    q.figure=figWideGrid([{x:ax,y:ay,label:"A"},{x:bx,y:ay,label:"B"},{x:bx,y:cy,label:"C"}],[[[ax,ay],[bx,ay]],[[bx,ay],[bx,cy]]],null);
+    return q;
+  }
+  var lens=[2,3,4,5,6,7,8,9].sort(function(){return Math.random()-0.5;}).slice(0,4);
+  var pairs=[],labels=[["A","B"],["C","D"],["E","F"],["G","H"]];
+  for(var i=0;i<4;i++){
+    var L=lens[i];
+    if(i%2===0){var y0=ri(-5,5);var x1=ri(-6,6-L);pairs.push([[x1,y0],[x1+L,y0]]);}
+    else {var x0=ri(-6,6);var y1=ri(-6,6-L);pairs.push([[x0,y1],[x0,y1+L]]);}
+  }
+  var maxI=0;for(var j=1;j<4;j++)if(lens[j]>lens[maxI])maxI=j;
+  var ds2=pairs.map(function(p,i){
+    return {t:labels[i][0]+" et "+labels[i][1],fb:"La distance entre "+labels[i][0]+" et "+labels[i][1]+" est de "+lens[i]+" unités; compare-la aux autres paires."};
+  }).filter(function(d,i){return i!==maxI;});
+  var listText=pairs.map(function(p,i){return labels[i][0]+" "+u8pair(p[0][0],p[0][1])+" et "+labels[i][1]+" "+u8pair(p[1][0],p[1][1]);}).join("; ");
+  var solParts=pairs.map(function(p,i){return labels[i][0]+labels[i][1]+" = "+lens[i];}).join(", ");
+  var q=mcq("Quatre paires de points se trouvent sur des droites horizontales ou verticales d'un plan cartésien : "+listText+". Quelle paire de points est la plus éloignée ?",
+    {t:labels[maxI][0]+" et "+labels[maxI][1],fb:"Oui : la distance de cette paire est de "+lens[maxI]+" unités, la plus grande des quatre."},ds2,
+    "Mesure chaque paire le long de sa droite : "+solParts+". La plus grande distance est de "+lens[maxI]+" unités. La paire la plus éloignée est <b>"+labels[maxI][0]+" et "+labels[maxI][1]+"</b>.",{mode:"widest",pairs:pairs});
+  q.figure=figWideGrid(pairs.reduce(function(acc,p,i){acc.push({x:p[0][0],y:p[0][1],label:labels[i][0]});acc.push({x:p[1][0],y:p[1][1],label:labels[i][1]});return acc;},[]),null,null);
+  return q;
+},["Les distances le long des lignes de grille viennent de la coordonnée qui change; un trajet à deux côtés additionne ses côtés.","Commence par trouver la distance d'un côté ou d'une paire à la fois."]);
+
+// LEVELBASIS: u8-image-vertices=suivre les trois sommets d'un triangle à travers deux transformations successives (10.11)
+E("u8-image-vertices",8,["10.11"],2,"gen",function(){
+  var base=[[ri(-5,-3),ri(-3,0)],[ri(0,2),ri(-3,0)],[ri(-2,0),ri(2,4)]];
+  var labels=["A","B","C"];
+  var seq=pick(["TR","RT"]);var axis=pick(["x","y"]);
+  var dx=pick([-3,-2,2,3]),dy=pick([-3,-2,2,3]);
+  function doTrans(p){return [p[0]+dx,p[1]+dy];}
+  function doRefl(p){return axis==="x"?[p[0],-p[1]]:[-p[0],p[1]];}
+  function step1(p){return seq==="TR"?doTrans(p):doRefl(p);}
+  function step2(p){return seq==="TR"?doRefl(p):doTrans(p);}
+  function otherOrder(p){return step1(step2(p));}
+  function listText(pts){return pts.map(function(p,i){return labels[i]+"' "+u8pair(p[0],p[1]);}).join(", ");}
+  var finalPts=base.map(function(p){return step2(step1(p));});
+  var key=listText(finalPts);
+  var guard=0;
+  while(guard<12){
+    var c1=listText(base.map(step1)),c2=listText(base.map(step2)),c3=listText(base.map(otherOrder));
+    var all=[key,c1,c2,c3];
+    var dup=false;for(var i=0;i<4;i++)for(var j=i+1;j<4;j++)if(all[i]===all[j])dup=true;
+    if(!dup)break;
+    dx=dx>0?dx+1:dx-1;finalPts=base.map(function(p){return step2(step1(p));});key=listText(finalPts);guard++;
+  }
+  var step1Text=seq==="TR"?("une translation de "+u8moveText(dx,dy)):("une réflexion par rapport à l'axe des "+axis);
+  var step2Text=seq==="TR"?("une réflexion par rapport à l'axe des "+axis):("une translation de "+u8moveText(dx,dy));
+  var ds=[{t:listText(base.map(step1)),fb:"Cela applique seulement la première transformation; la deuxième doit encore s'appliquer à chaque sommet."},
+          {t:listText(base.map(step2)),fb:"Cela applique seulement la deuxième transformation au triangle d'origine; la première transformation vient avant elle."},
+          {t:listText(base.map(otherOrder)),fb:"Cela applique les deux transformations dans le mauvais ordre; l'ordre donné dans la question compte."}];
+  var seen={};seen[key]=1;var dsd=[];
+  ds.forEach(function(d){if(!seen[d.t]){seen[d.t]=1;dsd.push(d);}});
+  var trace=base.map(function(p,i){var s1=step1(p),s2=step2(s1);return labels[i]+" "+u8pair(p[0],p[1])+" devient "+u8pair(s1[0],s1[1])+", puis "+u8pair(s2[0],s2[1])+".";}).join(" ");
+  var q=mcq("Le triangle ABC a pour sommets A "+u8pair(base[0][0],base[0][1])+", B "+u8pair(base[1][0],base[1][1])+" et C "+u8pair(base[2][0],base[2][1])+". Le triangle subit "+step1Text+", et son image subit ensuite "+step2Text+". Quelle liste donne les coordonnées des sommets de l'image finale ?",
+    {t:key,fb:"Oui : les deux transformations ont été appliquées, dans l'ordre, aux trois sommets."},dsd,
+    "Applique les transformations une à la fois à chaque sommet. "+trace+" Les sommets de l'image finale sont <b>"+key+"</b>.",{mode:"seq",base:base,seq:seq,axis:axis,dx:dx,dy:dy});
+  q.figure=u8gridSVG(base.map(function(p,i){return {x:p[0],y:p[1],label:labels[i]};}),[base],null);
+  return q;
+},["Applique les transformations dans l'ordre donné, à chaque sommet, en mettant à jour toutes les coordonnées après chaque étape.","Commence par appliquer la première transformation au sommet A, puis vérifie le motif sur B et C."]);

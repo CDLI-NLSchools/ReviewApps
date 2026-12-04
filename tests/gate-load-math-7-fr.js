@@ -78,20 +78,21 @@ ok(placements === 130, "UNIT_IND has 130 placements, saw " + placements);
 /* Pin update, November 26, 2026 (French port of the English Math 7 guide-audit rulings of the same day): ten entries removed from bank-fix.js (Unit 2: u2-gap-order-ops-cr, u2-gap-order-ops-sr; Unit 3: u3-gap-tickets-left-cr, u3-gap-decimal-fraction-cr; Unit 5: u5-gap-recipe-total-cr, u5-gap-grams-cr, u5-gap-frac-of-frac-cr; Unit 8: u8-gap-angle-chain-cr, u8-gap-pythagoras-cr, u8-gap-parallel-angle-cr), so the bank is 199 entries, the CR manifest is 191 keys, and the marks split is 119 at 2 and 72 at 3 (five 2-mark and five 3-mark keys removed). The two B3 enrichment flags (u6-gap-both-sides-cr, u6-gap-divide-form-cr) do not change this gate's counts. Values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
 /* Pin update, December 4, 2026 (Level 2 depth build, post-midterm queue; French mirrors of the English build of the same day): four new Unit 6 entries (u6-balance-two-moves, u6-equivalent-chain, u6-steps-sequence, u6-numberline-equation), so the bank is 203 entries, Unit 6 has 28, the CR manifest is 195 keys, and the marks split is 123 at 2 and 72 at 3 (four new 2-mark keys). Values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
 /* Pin update, December 4, 2026 (Level 2 depth build, post-midterm queue, Unit 5): two new Unit 5 entries (u5-add-write-equation, the mirror of the English entry of the same day, and u5-sub-write-equation, the port of the English entry of November 19, 2026), so the bank is 205 entries, Unit 5 has 21, the CR manifest is 197 keys, and the marks split is 125 at 2 and 72 at 3 (two new 2-mark keys). Values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-ok(BANK.length === 205, "bank registers 205 entries, saw " + BANK.length);
+/* Pin update, December 4, 2026 (Level 2 depth build, post-midterm queue, Unit 8): ten new Unit 8 entries mirroring the English build of the same day (u8-relate-chain, u8-parallel-env-judge, u8-perp-env-judge, u8-bisector-scene, u8-angle-scene, u8-axis-locate, u8-route-locate, u8-move-net, u8-distance-two, u8-image-vertices) for the fragile codes 10.1 to 10.5 and the no-Level-2 codes 10.6, 10.7, 10.10, 10.11 and 10.19, so the bank is 215 entries, Unit 8 has 35, the CR manifest is 207 keys, and the marks split is 135 at 2 and 72 at 3 (ten new 2-mark keys). Values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+ok(BANK.length === 215, "bank registers 215 entries, saw " + BANK.length);
 const perUnit = {};
 BANK.forEach(e => { perUnit[e.unit] = (perUnit[e.unit] || 0) + 1; });
-const wantPerUnit = { 1: 30, 2: 19, 3: 31, 4: 26, 5: 21, 6: 28, 7: 25, 8: 25 };
+const wantPerUnit = { 1: 30, 2: 19, 3: 31, 4: 26, 5: 21, 6: 28, 7: 25, 8: 35 };
 Object.keys(wantPerUnit).forEach(u =>
   ok(perUnit[u] === wantPerUnit[u], "Unit " + u + " has " + wantPerUnit[u] + " entries, saw " + perUnit[u]));
 
 /* Pin update, November 20, 2026 (reverse bimodal registration, Grade 7): census pins updated to the bank after the registration of the 127 strippable entries (100 class a, 27 class b, 282 marks) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathématiques 7: CR manifest 201 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-ok(Object.keys(CR).length === 197, "CR_MARKS manifest has 197 keys, saw " + Object.keys(CR).length);
+ok(Object.keys(CR).length === 207, "CR_MARKS manifest has 207 keys, saw " + Object.keys(CR).length);
 const ids = new Set(BANK.map(e => e.id));
 ok(Object.keys(CR).every(k => ids.has(k)), "every CR key is a bank entry id");
 const at2 = Object.values(CR).filter(v => v === 2).length;
 const at3 = Object.values(CR).filter(v => v === 3).length;
-ok(at2 === 125 && at3 === 72, "CR marks split 125 at 2 and 72 at 3, saw " + at2 + "/" + at3);
+ok(at2 === 135 && at3 === 72, "CR marks split 135 at 2 and 72 at 3, saw " + at2 + "/" + at3);
 
 const noHint = BANK.filter(e => !e.hint1 || e.hint1.length <= 3 || !e.hint2 || e.hint2.length <= 3).length;
 ok(noHint === 0, "every entry carries a non-empty hint1 and hint2, saw " + noHint + " without");

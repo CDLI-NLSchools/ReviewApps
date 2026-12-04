@@ -40,6 +40,31 @@
 // BIMODAL: u8-grid-scale=a
 // BIMODAL: u8-transform-image=a
 // BIMODAL: u8-construct-verify=b
+// Level 2 depth build, December 4, 2026 (post-midterm queue): ten new
+// entries, one for each Unit 8 code that was fragile (10.1, 10.2, 10.3,
+// 10.4, 10.5, 10.6) or had no Level 2 carrier (10.7, 10.10, 10.11,
+// 10.19). Unit 8 has no coverage gaps, and none of the November 27,
+// 2026 prior knowledge exception codes sits in this unit.
+// CRMARKS: u8-relate-chain=2
+// CRMARKS: u8-parallel-env-judge=2
+// CRMARKS: u8-perp-env-judge=2
+// CRMARKS: u8-bisector-scene=2
+// CRMARKS: u8-angle-scene=2
+// CRMARKS: u8-axis-locate=2
+// CRMARKS: u8-route-locate=2
+// CRMARKS: u8-move-net=2
+// CRMARKS: u8-distance-two=2
+// CRMARKS: u8-image-vertices=2
+// BIMODAL: u8-relate-chain=a
+// BIMODAL: u8-parallel-env-judge=b
+// BIMODAL: u8-perp-env-judge=b
+// BIMODAL: u8-bisector-scene=a
+// BIMODAL: u8-angle-scene=a
+// BIMODAL: u8-axis-locate=b
+// BIMODAL: u8-route-locate=a
+// BIMODAL: u8-move-net=a
+// BIMODAL: u8-distance-two=a
+// BIMODAL: u8-image-vertices=b
 /* ===== Unit 8 ===== */
 /* Math 7 Unit 8: Geometry (target 10: constructions and Cartesian plane) */
 function u8gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a||1;}
@@ -548,3 +573,313 @@ E("u8-construct-verify",8,["10.13","10.14","10.15"],2,"var",varset([
     [{t:"The line is perpendicular, because small gaps do not matter in constructions when the line is drawn by hand with a ruler",fb:"Verification exists to catch exactly this kind of error; the claim fails the check."},{t:"The set square is at fault, because drawn lines are always exact for this kind of check",fb:"The set square corner is manufactured as a right angle; the drawn line is the part under test."},{t:"The line is parallel instead of perpendicular, because it runs in the same direction",fb:"A near-right angle is neither perpendicular nor evidence of parallel."}],
     "The gap shows the angle is not exactly 90 degrees, so the line fails verification as perpendicular. The answer is <b>The line is not exactly perpendicular</b>.",{mode:"gap"});}
 ]),["Verification measures the defining property: equal halves and 90 degrees, equal angles, or equal distances.","Start by stating the property the construction must satisfy, then choose the check that measures it."]);
+
+// Level 2 depth build, December 4, 2026 (post-midterm queue).
+// LEVELBASIS: u8-relate-chain=chain two direction relationships through a shared segment to relate the remaining pair (10.1)
+E("u8-relate-chain",8,["10.1"],2,"gen",function(){
+  var cdDir=pick(["H","V"]);
+  var roll=Math.random();var efDir;
+  if(roll<0.4)efDir=cdDir;else if(roll<0.8)efDir=(cdDir==="H"?"V":"H");else efDir="D";
+  function rel(d1,d2){if(d1===d2)return "parallel";if((d1==="H"&&d2==="V")||(d1==="V"&&d2==="H"))return "perpendicular";return "neither";}
+  function dirWord(d){return d==="H"?"horizontally":(d==="V"?"vertically":"on a slant");}
+  function relWord(r){return r==="parallel"?"parallel":(r==="perpendicular"?"perpendicular":"neither parallel nor perpendicular");}
+  var r1=rel("H",cdDir),r2=rel(cdDir,efDir),concl=rel("H",efDir);
+  var segs=[{x1:-4,y1:2,x2:1,y2:2,l1:"A",l2:"B"}];
+  if(cdDir==="H")segs.push({x1:-4,y1:-1,x2:1,y2:-1,l1:"C",l2:"D"});
+  else segs.push({x1:3,y1:3,x2:3,y2:-2,l1:"C",l2:"D"});
+  if(efDir==="H")segs.push({x1:-4,y1:-3,x2:0,y2:-3,l1:"E",l2:"F"});
+  else if(efDir==="V")segs.push({x1:-2,y1:3,x2:-2,y2:-2,l1:"E",l2:"F"});
+  else segs.push({x1:-3,y1:-3,x2:1,y2:1,l1:"E",l2:"F"});
+  var optText={
+    parallel:"AB and EF have the same direction, so they are parallel segments",
+    perpendicular:"AB and EF are at right angles, so they are perpendicular segments",
+    neither:"AB and EF are slanted, so they are neither parallel nor perpendicular",
+    both:"AB and EF are both parallel and perpendicular to each other at once"
+  };
+  var keys=["parallel","perpendicular","neither","both"];
+  var ds=keys.filter(function(k){return k!==concl;}).map(function(k){
+    var fb;
+    if(k==="both")fb="Two segments cannot be both: parallel segments never meet, and perpendicular segments meet at 90 degrees.";
+    else fb="Follow the chain through CD: AB is "+relWord(r1)+" to CD, and CD is "+relWord(r2)+" to EF, which makes AB "+relWord(concl)+" to EF.";
+    return {t:optText[k],fb:fb};
+  });
+  var q=mcq("The diagram shows segments AB, CD and EF. Using the diagram, what is the relationship between AB and EF?",
+    {t:optText[concl],fb:"Yes: AB is "+relWord(r1)+" to CD, and CD is "+relWord(r2)+" to EF, so AB is "+relWord(concl)+" to EF."},ds,
+    "Read the directions from the diagram. AB runs horizontally. CD runs "+dirWord(cdDir)+", so AB is "+relWord(r1)+" to CD. EF runs "+dirWord(efDir)+", so CD is "+relWord(r2)+" to EF. Chaining the two relationships, AB is "+relWord(concl)+" to EF. The answer is <b>"+optText[concl]+"</b>.",
+    {mode:"chain",dCD:cdDir,dEF:efDir});
+  q.figure=u8segFigure(segs,pick([-1,0,1]),0);
+  return q;
+},["Work through the shared segment: relate AB to CD first, then CD to EF, then chain the two.","Start by naming the direction of each segment in the diagram."]);
+
+// LEVELBASIS: u8-parallel-env-judge=judge a parallel claim about an environment example against the same-distance definition (10.2)
+E("u8-parallel-env-judge",8,["10.2"],2,"var",varset([
+  function(){return mcq("Two ropes hang straight down from a ceiling beam to hold a swing seat. Both ropes are vertical, the same length, and the seat stays level. A student says the two ropes are parallel segments. Which statement is correct?",
+    {t:"The student is right: the ropes run in the same direction and stay the same distance apart, so they never meet.",fb:"Yes: same direction and a steady distance apart is exactly what parallel means."},
+    [{t:"The student is wrong: the ropes hang straight down, so they are perpendicular to the beam and to each other.",fb:"Hanging down makes each rope perpendicular to the beam, but the two ropes run the same way as each other."},{t:"The student is wrong: two segments hanging side by side always lean toward each other and meet at the bottom.",fb:"Nothing in the description leans: both ropes are vertical, so the gap between them stays the same."},{t:"The student is right: any two segments in the same picture are parallel to each other whatever their direction.",fb:"The verdict is right but the reason is not: segments in one picture can cross or slant; these two are parallel because of their direction and spacing."}],
+    "Parallel segments run in the same direction and stay the same distance apart. Both ropes are vertical and evenly spaced, so they are parallel. The answer is <b>The student is right: the ropes run in the same direction and stay the same distance apart, so they never meet</b>.",{mode:"ropes"});},
+  function(){return mcq("The rows of siding on a house are straight boards. Each row sits the same distance from the row below it, all along the wall. A student says neighbouring rows of siding are parallel segments. Which statement is correct?",
+    {t:"The student is right: straight rows that stay the same distance apart along their whole length never meet.",fb:"Yes: a steady distance along the whole length is the test for parallel segments."},
+    [{t:"The student is wrong: the rows are horizontal, and horizontal segments cannot be parallel to each other.",fb:"Direction does not matter: horizontal segments can be parallel, as these rows are."},{t:"The student is wrong: the rows would meet if the wall were longer, so they are not truly parallel segments.",fb:"Parallel is about the rows as they are: straight, with a steady gap, they never meet however far they run."},{t:"The student is right: the rows are parallel because they are all nailed to the same flat wall of the house.",fb:"The verdict is right but the reason is not: sharing a wall does not make segments parallel; the steady distance apart does."}],
+    "The rows are straight and the gap between neighbouring rows is the same everywhere, so the rows never meet: they are parallel. The answer is <b>The student is right: straight rows that stay the same distance apart along their whole length never meet</b>.",{mode:"siding"});},
+  function(){return mcq("At a railway switch, one track splits into two routes. Past the split, the two routes curve away from each other. A student says the nearest rails of the two routes stay parallel after the split. Which statement is correct?",
+    {t:"The student is wrong: the routes curve apart, so the gap between the rails keeps growing instead of staying equal.",fb:"Yes: parallel segments keep an equal gap; a growing gap means the rails are not parallel."},
+    [{t:"The student is right: rails are made of steel, and steel rails are always parallel wherever they are laid down.",fb:"The material makes no difference: what matters is the direction and the gap, and here the gap grows."},{t:"The student is right: the rails start together at the switch, and segments that start together stay parallel.",fb:"Starting together says nothing about staying together; these routes curve away from each other."},{t:"The student is wrong: the two routes are perpendicular after the split, because they point in different directions.",fb:"Pointing in different directions is not enough for perpendicular, which needs a 90 degree meeting; these rails do not meet at all."}],
+    "After the split the routes curve apart, so the distance between the nearest rails keeps changing instead of staying equal. They are not parallel. The answer is <b>The student is wrong: the routes curve apart, so the gap between the rails keeps growing instead of staying equal</b>.",{mode:"switch"});},
+  function(){return mcq("Two straight power lines run on poles along a straight, flat road. Far down the road the lines look as if they meet at the horizon. A student says the lines are not parallel, because they meet far away. Which statement is correct?",
+    {t:"The student is wrong: the lines stay the same distance apart along the road, and only look as if they meet far away.",fb:"Yes: looking as if they meet is perspective; the actual gap between the lines never changes."},
+    [{t:"The student is right: segments that appear to meet at the horizon are not parallel, even if they look straight.",fb:"Appearance is not the test: parallel is decided by direction and distance, and both stay constant here."},{t:"The student is right: the lines hang between poles, so they sag and cannot stay the same distance apart anywhere.",fb:"The lines are described as straight; judged as described, their direction and spacing do not change."},{t:"The student is wrong: the lines are perpendicular, because each one runs at a right angle to the poles it hangs from.",fb:"Each line may meet its poles at a right angle, but the question compares the two lines with each other, and they run the same way."}],
+    "The two lines run in the same direction and stay the same distance apart all along the road. Looking as if they meet at the horizon is perspective, not meeting. The answer is <b>The student is wrong: the lines stay the same distance apart along the road, and only look as if they meet far away</b>.",{mode:"power"});},
+  function(){return mcq("The two side rails of a straight ladder are straight. A check shows the rails are the same distance apart at the top of the ladder and at the bottom. A student says the side rails are parallel segments. Which statement is correct?",
+    {t:"The student is right: straight rails that keep the same distance apart from top to bottom run in the same direction.",fb:"Yes: equal spacing at the top and the bottom, with straight rails, means the direction never changes."},
+    [{t:"The student is wrong: the rungs join the two rails, and joined segments cannot be parallel to each other at all.",fb:"Being joined by rungs does not stop the rails themselves from running parallel to each other."},{t:"The student is wrong: the rails are parallel only if the ladder is lying flat, not while it stands against a wall.",fb:"Parallel is about the rails' direction and spacing, which do not change when the ladder is stood up."},{t:"The student is right: the two rails are parallel because they are made from the same straight piece of material.",fb:"The verdict is right but the reason is not: the material is irrelevant; the equal distance apart is what makes them parallel."}],
+    "Straight rails with the same distance between them at the top and at the bottom keep that distance everywhere, so they are parallel. The answer is <b>The student is right: straight rails that keep the same distance apart from top to bottom run in the same direction</b>.",{mode:"ladder"});}
+]),["Parallel means the same direction and the same distance apart everywhere; test the claim against both parts.","Start by asking: do the segments keep an equal gap along their whole length?"]);
+
+// LEVELBASIS: u8-perp-env-judge=judge a perpendicular claim about an environment example against the exact 90 degree definition (10.3)
+E("u8-perp-env-judge",8,["10.3"],2,"var",varset([
+  function(){return mcq("A flagpole was planted leaning slightly to one side, and the ground around it is level. A student says the pole is still perpendicular to the ground, because it stands almost straight up. Which statement is correct?",
+    {t:"The student is wrong: perpendicular means exactly 90 degrees, and the leaning pole meets the level ground at a slant.",fb:"Yes: almost straight up is not 90 degrees; on one side the angle is less than 90."},
+    [{t:"The student is right: almost straight up is close enough for two segments to count as perpendicular segments.",fb:"Perpendicular is exact: the angle must be 90 degrees, not close to it."},{t:"The student is right: the pole and the ground meet, and any two segments that meet are perpendicular segments.",fb:"Meeting is not enough: segments can meet at any angle, and only a 90 degree meeting is perpendicular."},{t:"The student is wrong: the pole is parallel to the ground, because both the pole and the ground are long and straight.",fb:"The pole meets the ground, so it cannot be parallel to it; the fault is the slant, not the straightness."}],
+    "Perpendicular segments meet at exactly 90 degrees. A leaning pole meets level ground at a slant angle instead. The answer is <b>The student is wrong: perpendicular means exactly 90 degrees, and the leaning pole meets the level ground at a slant</b>.",{mode:"pole"});},
+  function(){return mcq("A wall is built straight up from a level floor. A builder checks the corner with a set square and the wall fits it exactly, with no gap. A student says the wall and the floor line are perpendicular. Which statement is correct?",
+    {t:"The student is right: the set square shows the wall meets the floor at exactly 90 degrees, which is perpendicular.",fb:"Yes: a set square corner is a true 90 degrees, and the wall matches it with no gap."},
+    [{t:"The student is wrong: walls and floors are parallel, because both run the full length of the room they are in.",fb:"The wall meets the floor along the corner, so they are not parallel; running a similar length changes nothing."},{t:"The student is wrong: a set square can only check straightness, so the angle between wall and floor is unknown.",fb:"A set square's corner is exactly 90 degrees, so fitting it checks the angle, not just straightness."},{t:"The student is right: the wall is perpendicular to the floor because it is much taller than the floor is wide.",fb:"The verdict is right but the reason is not: heights and widths do not decide perpendicular; the 90 degree angle does."}],
+    "The set square's corner is a true right angle, and the wall fits it exactly, so the wall meets the floor at 90 degrees: perpendicular. The answer is <b>The student is right: the set square shows the wall meets the floor at exactly 90 degrees, which is perpendicular</b>.",{mode:"wall"});},
+  function(){return mcq("A wheelchair ramp rises on a slant from a level sidewalk up to a doorway. A student says the ramp is perpendicular to the sidewalk, because the ramp touches the sidewalk along its bottom edge. Which statement is correct?",
+    {t:"The student is wrong: touching is not enough, and the ramp meets the sidewalk at a slant angle, not at 90 degrees.",fb:"Yes: the ramp rises on a slant, so its angle with the level sidewalk is well under 90 degrees."},
+    [{t:"The student is right: any two segments that touch each other along an edge are perpendicular to each other.",fb:"Touching only says the segments meet; the angle at the meeting decides perpendicular, and here it is a slant."},{t:"The student is right: the ramp is straight and the sidewalk is straight, so the two must meet at 90 degrees.",fb:"Two straight segments can meet at any angle at all; straightness does not force 90 degrees."},{t:"The student is wrong: the ramp is parallel to the sidewalk, because both are flat and both lead to the doorway.",fb:"The ramp rises away from the sidewalk's level, so it is not parallel to it; it meets it at a slant."}],
+    "The ramp meets the level sidewalk at a slant angle, not at 90 degrees, so the two are not perpendicular. The answer is <b>The student is wrong: touching is not enough, and the ramp meets the sidewalk at a slant angle, not at 90 degrees</b>.",{mode:"ramp"});},
+  function(){return mcq("A ladder leans against a wall. Its feet stand on level ground, away from the wall, and the ladder slants as it rises. A student says the ladder is perpendicular to the ground, because the ladder is straight. Which statement is correct?",
+    {t:"The student is wrong: a straight segment can meet the ground at any angle, and the leaning ladder meets it at a slant.",fb:"Yes: the ladder's feet are away from the wall, so the ladder slants and its angle with the ground is not 90."},
+    [{t:"The student is right: a straight segment standing on the ground is always perpendicular to the ground it stands on.",fb:"Standing on the ground says nothing about the angle; a segment can stand at a slant, as this ladder does."},{t:"The student is right: the ladder is perpendicular to the ground because it is perpendicular to the wall it leans on.",fb:"The ladder is not perpendicular to the wall either; it leans at a slant against both the wall and the ground."},{t:"The student is wrong: the ladder is parallel to the ground, because it rises the same amount along its whole length.",fb:"The ladder meets the ground at its feet, so it cannot be parallel to the ground; it meets it at a slant angle."}],
+    "The ladder slants, so it meets the level ground at an angle smaller than 90 degrees: not perpendicular, however straight it is. The answer is <b>The student is wrong: a straight segment can meet the ground at any angle, and the leaning ladder meets it at a slant</b>.",{mode:"ladder"});},
+  function(){return mcq("Two straight roads meet at a T junction on flat ground. The corner where they meet is a square corner, measured at exactly 90 degrees. A student says the two roads are perpendicular where they meet. Which statement is correct?",
+    {t:"The student is right: the roads meet at exactly 90 degrees, and segments that meet at 90 degrees are perpendicular.",fb:"Yes: the measured square corner is exactly the perpendicular condition."},
+    [{t:"The student is wrong: roads cannot be perpendicular, because perpendicular segments must be drawn on paper.",fb:"Perpendicular is about the angle between the segments, wherever they are; roads can meet at 90 degrees."},{t:"The student is wrong: the roads are parallel, because both roads are straight and both are flat on the ground.",fb:"The roads meet at the junction, so they cannot be parallel; and they meet at a square corner."},{t:"The student is right: the roads are perpendicular because one road ends where the other road crosses it there.",fb:"The verdict is right but the reason is not: ending or crossing is not the test; the 90 degree angle is."}],
+    "The roads meet at a measured 90 degrees, which is exactly what perpendicular means. The answer is <b>The student is right: the roads meet at exactly 90 degrees, and segments that meet at 90 degrees are perpendicular</b>.",{mode:"junction"});}
+]),["Perpendicular means meeting at exactly 90 degrees; close to straight, touching, or straight alone is not enough.","Start by asking what angle the two segments actually make where they meet."]);
+
+// LEVELBASIS: u8-bisector-scene=identify a perpendicular bisector in an environment scene by its midpoint and right angle (10.4)
+E("u8-bisector-scene",8,["10.4"],2,"var",varset([
+  function(){return mcq("On a soccer field, the halfway line runs straight across the field. It crosses each sideline exactly at its midpoint, and it meets the sidelines at 90 degrees. The halfway line is an example of:",
+    {t:"A perpendicular bisector of a segment",fb:"Yes: it crosses the sideline at its midpoint and at 90 degrees, which is a perpendicular bisector."},
+    [{t:"An angle bisector of an angle",fb:"An angle bisector splits an angle into two equal angles; this line splits a segment's length instead."},{t:"A pair of parallel line segments",fb:"Parallel segments never meet; this line crosses the sidelines."},{t:"A pair of perpendicular line segments",fb:"The line and a sideline are indeed perpendicular, but the midpoint condition makes it specifically a perpendicular bisector."}],
+    "The halfway line crosses at the midpoint and at 90 degrees, the two marks of a perpendicular bisector. The answer is <b>A perpendicular bisector of a segment</b>.",{mode:"soccer"});},
+  function(){return mcq("A tennis net stretches across a court. The net line crosses each sideline exactly at its midpoint, and it meets the sidelines at 90 degrees. The net line is an example of:",
+    {t:"A perpendicular bisector of a segment",fb:"Yes: midpoint plus a 90 degree crossing is exactly a perpendicular bisector."},
+    [{t:"An angle bisector of an angle",fb:"An angle bisector splits an angle into two equal angles; this line splits a segment's length instead."},{t:"A pair of parallel line segments",fb:"Parallel segments never meet; this line crosses the sidelines."},{t:"A pair of perpendicular line segments",fb:"The line and a sideline are indeed perpendicular, but the midpoint condition makes it specifically a perpendicular bisector."}],
+    "The net line crosses at the midpoint and at 90 degrees, the two marks of a perpendicular bisector. The answer is <b>A perpendicular bisector of a segment</b>.",{mode:"tennis"});},
+  function(){return mcq("A carpenter measures a long board, marks the exact midpoint of its length, and draws a line across the board at 90 degrees to its length, to centre a bracket. The drawn line is an example of:",
+    {t:"A perpendicular bisector of a segment",fb:"Yes: the line crosses the board's length at its midpoint and at 90 degrees."},
+    [{t:"An angle bisector of an angle",fb:"An angle bisector splits an angle into two equal angles; this line splits a segment's length instead."},{t:"A pair of parallel line segments",fb:"Parallel segments never meet; this line crosses the board's length."},{t:"A pair of perpendicular line segments",fb:"The line is perpendicular to the length, but the midpoint mark makes it specifically a perpendicular bisector."}],
+    "The drawn line crosses the length at its midpoint and at 90 degrees, the two marks of a perpendicular bisector. The answer is <b>A perpendicular bisector of a segment</b>.",{mode:"carpenter"});},
+  function(){return mcq("A straight fence is built across a long, straight property line. The fence starts at the exact midpoint of the property line and meets it at 90 degrees. The fence is an example of:",
+    {t:"A perpendicular bisector of a segment",fb:"Yes: it meets the property line at its midpoint and at 90 degrees."},
+    [{t:"An angle bisector of an angle",fb:"An angle bisector splits an angle into two equal angles; this fence splits a segment's length instead."},{t:"A pair of parallel line segments",fb:"Parallel segments never meet; this fence meets the property line."},{t:"A pair of perpendicular line segments",fb:"The fence and the line are indeed perpendicular, but the midpoint condition makes it specifically a perpendicular bisector."}],
+    "The fence meets the property line at its midpoint and at 90 degrees, the two marks of a perpendicular bisector. The answer is <b>A perpendicular bisector of a segment</b>.",{mode:"fence"});}
+]),["A perpendicular bisector needs both marks: the midpoint of a segment, and a 90 degree crossing.","Start by checking what the line splits: a segment's length, or an angle."]);
+
+// LEVELBASIS: u8-angle-scene=identify an angle bisector in an environment scene by the two equal angles it makes (10.5)
+E("u8-angle-scene",8,["10.5"],2,"var",varset([
+  function(){return mcq("A carpenter fits two moulding pieces into the corner of a room. Each piece is cut at exactly half of the corner's angle, so the two pieces meet tightly along a line running out from the corner. That line is an example of:",
+    {t:"An angle bisector of an angle",fb:"Yes: the line splits the corner's angle into two equal angles, one for each piece."},
+    [{t:"A perpendicular bisector of a segment",fb:"A perpendicular bisector splits a segment at its midpoint at 90 degrees; this line splits an angle instead."},{t:"A pair of parallel line segments",fb:"Parallel segments never meet; this line runs out from the corner where the pieces meet."},{t:"A pair of perpendicular line segments",fb:"The corner need not be 90 degrees at all; the point is that its angle is split into two equal parts."}],
+    "The line splits the corner's angle into two equal angles, which is an angle bisector. The answer is <b>An angle bisector of an angle</b>.",{mode:"moulding"});},
+  function(){return mcq("A wedge-shaped pizza slice has a pointed tip. A student cuts from the tip straight to the crust so that the angle at the tip is split into two equal angles. The cut is an example of:",
+    {t:"An angle bisector of an angle",fb:"Yes: the cut splits the tip's angle into two equal angles."},
+    [{t:"A perpendicular bisector of a segment",fb:"A perpendicular bisector splits a segment at its midpoint at 90 degrees; this cut splits an angle instead."},{t:"A pair of parallel line segments",fb:"Parallel segments never meet; this cut starts at the tip where the slice's edges meet."},{t:"A pair of perpendicular line segments",fb:"Nothing here needs a 90 degree angle; the point is the two equal angles at the tip."}],
+    "The cut splits the angle at the tip into two equal angles, which is an angle bisector. The answer is <b>An angle bisector of an angle</b>.",{mode:"pizza"});},
+  function(){return mcq("A square napkin is folded so that one corner lands on the opposite corner. The crease runs out from the corner and splits the corner's right angle into two equal angles. The crease is an example of:",
+    {t:"An angle bisector of an angle",fb:"Yes: the crease splits the corner angle into two equal angles of 45 degrees."},
+    [{t:"A perpendicular bisector of a segment",fb:"A perpendicular bisector splits a segment at its midpoint at 90 degrees; this crease splits an angle instead."},{t:"A pair of parallel line segments",fb:"Parallel segments never meet; this crease runs out from the corner of the napkin."},{t:"A pair of perpendicular line segments",fb:"The crease meets the corner's edges at 45 degrees, not 90; the point is the two equal angles it makes."}],
+    "The crease splits the corner's angle into two equal angles, which is an angle bisector. The answer is <b>An angle bisector of an angle</b>.",{mode:"napkin"});},
+  function(){return mcq("A wedge-shaped garden plot has its corner at a gate. A straight path runs from the gate across the plot, splitting the corner angle into two equal angles so the two beds match. The path is an example of:",
+    {t:"An angle bisector of an angle",fb:"Yes: the path splits the corner angle into two equal angles."},
+    [{t:"A perpendicular bisector of a segment",fb:"A perpendicular bisector splits a segment at its midpoint at 90 degrees; this path splits an angle instead."},{t:"A pair of parallel line segments",fb:"Parallel segments never meet; this path runs out from the corner at the gate."},{t:"A pair of perpendicular line segments",fb:"The corner angle is split into two equal parts; no 90 degree meeting is involved."}],
+    "The path splits the corner angle into two equal angles, which is an angle bisector. The answer is <b>An angle bisector of an angle</b>.",{mode:"garden"});}
+]),["An angle bisector splits an angle into two equal angles; check what is being split in the scene.","Start by asking: does the line halve a length, or halve an angle?"]);
+
+// LEVELBASIS: u8-axis-locate=identify a point's axis together with its distance and direction from the origin (10.6)
+E("u8-axis-locate",8,["10.6"],2,"gen",function(){
+  var mode=pick(["onx","ony","origin"]);
+  if(mode==="origin"){
+    var q=mcq("Point P "+u8pair(0,0)+" is plotted on a Cartesian plane. Which statement about P is true?",
+      {t:"Point P is the origin, the point where the two axes cross.",fb:"Yes: (0, 0) is the origin, the crossing point of the axes."},
+      [{t:"Point P lies on the x-axis, but not on the y-axis.",fb:"The origin lies on both axes at once; it is their crossing point."},{t:"Point P lies on the y-axis, but not on the x-axis.",fb:"The origin lies on both axes at once; it is their crossing point."},{t:"Point P lies in Quadrant I, close to where the axes cross.",fb:"Points on the axes, including the origin, do not belong to any quadrant."}],
+      "Both coordinates are 0, so P is the crossing point of the axes. The answer is <b>Point P is the origin, the point where the two axes cross</b>.",{mode:"origin",a:0,b:0});
+    q.figure=u8gridSVG([{x:0,y:0,label:"P"}],null,null);
+    return q;
+  }
+  if(mode==="onx"){
+    var a=pick([-6,-5,-4,-3,-2,2,3,4,5,6]);
+    var q=mcq("Point P "+u8pair(a,0)+" is plotted on a Cartesian plane. Which statement about P is true?",
+      {t:"Point P lies on the x-axis, "+Math.abs(a)+" units "+(a>0?"to the right of":"to the left of")+" the origin.",fb:"Yes: the y-coordinate is 0, which places P on the x-axis."},
+      [{t:"Point P lies on the y-axis, "+Math.abs(a)+" units "+(a>0?"above":"below")+" the origin.",fb:"Points on the y-axis have an x-coordinate of 0; here the x-coordinate is "+a+" and the y-coordinate is 0."},{t:"Point P is the origin, the point where the two axes cross.",fb:"The origin is (0, 0); P is "+Math.abs(a)+" units away from it along the axis."},{t:"Point P lies in a quadrant, "+Math.abs(a)+" units away from each axis.",fb:"P sits on the x-axis itself, and points on an axis do not lie in any quadrant."}],
+      "The y-coordinate of P is 0, so P lies on the x-axis. Its x-coordinate is "+a+", placing it "+Math.abs(a)+" units "+(a>0?"to the right of":"to the left of")+" the origin. The answer is <b>Point P lies on the x-axis, "+Math.abs(a)+" units "+(a>0?"to the right of":"to the left of")+" the origin</b>.",{mode:"onx",a:a,b:0});
+    q.figure=u8gridSVG([{x:a,y:0,label:"P"}],null,null);
+    return q;
+  }
+  var b=pick([-6,-5,-4,-3,-2,2,3,4,5,6]);
+  var q=mcq("Point P "+u8pair(0,b)+" is plotted on a Cartesian plane. Which statement about P is true?",
+    {t:"Point P lies on the y-axis, "+Math.abs(b)+" units "+(b>0?"above":"below")+" the origin.",fb:"Yes: the x-coordinate is 0, which places P on the y-axis."},
+    [{t:"Point P lies on the x-axis, "+Math.abs(b)+" units "+(b>0?"to the right of":"to the left of")+" the origin.",fb:"Points on the x-axis have a y-coordinate of 0; here the y-coordinate is "+b+" and the x-coordinate is 0."},{t:"Point P is the origin, the point where the two axes cross.",fb:"The origin is (0, 0); P is "+Math.abs(b)+" units away from it along the axis."},{t:"Point P lies in a quadrant, "+Math.abs(b)+" units away from each axis.",fb:"P sits on the y-axis itself, and points on an axis do not lie in any quadrant."}],
+    "The x-coordinate of P is 0, so P lies on the y-axis. Its y-coordinate is "+b+", placing it "+Math.abs(b)+" units "+(b>0?"above":"below")+" the origin. The answer is <b>Point P lies on the y-axis, "+Math.abs(b)+" units "+(b>0?"above":"below")+" the origin</b>.",{mode:"ony",a:0,b:b});
+  q.figure=u8gridSVG([{x:0,y:b,label:"P"}],null,null);
+  return q;
+},["A coordinate of 0 places a point on an axis: y equal to 0 means the x-axis, x equal to 0 means the y-axis.","Start by checking which coordinate is 0, then measure from the origin."]);
+
+// LEVELBASIS: u8-route-locate=track a sequence of horizontal and vertical moves from the origin to the finishing point (10.7)
+E("u8-route-locate",8,["10.7"],2,"gen",function(){
+  var moves,x,y,guard=0;
+  do{
+    var horizFirst=Math.random()<0.5;
+    var dx1=pick([-6,-5,-4,-3,-2,2,3,4,5,6]),dx2=pick([-5,-4,-3,-2,-1,1,2,3,4,5]);
+    var dy1=pick([-6,-5,-4,-3,-2,2,3,4,5,6]),dy2=pick([-5,-4,-3,-2,-1,1,2,3,4,5]);
+    if(horizFirst)moves=[["x",dx1],["y",dy1],["x",dx2]];
+    else moves=[["y",dy1],["x",dx1],["y",dy2]];
+    x=0;y=0;
+    moves.forEach(function(m){if(m[0]==="x")x+=m[1];else y+=m[1];});
+    guard++;
+  }while((x===0||y===0||Math.abs(x)===Math.abs(y)||Math.abs(x)>6||Math.abs(y)>6)&&guard<200);
+  function movePhrase(m){
+    var horiz=m[0]==="x";
+    return Math.abs(m[1])+(Math.abs(m[1])===1?" unit ":" units ")+(horiz?(m[1]>0?"right":"left"):(m[1]>0?"up":"down"));
+  }
+  var seqText=moves.map(movePhrase).join(", then ");
+  var correct=u8pair(x,y);
+  var raw=[u8pair(y,x),u8pair(-x,y),u8pair(x,-y)];
+  var seen={};seen[correct]=1;var ds=[];
+  raw.forEach(function(t,i){if(!seen[t]){seen[t]=1;ds.push({t:t,fb:i===0?"That swaps the coordinates: the first number is the total horizontal move, the second is the total vertical move.":(i===1?"Check the horizontal total: the left and right moves combine to "+x+", not "+(-x)+".":"Check the vertical total: the up and down moves combine to "+y+", not "+(-y)+".")});}});
+  var off=1;while(ds.length<3){var t=u8pair(x+off,y);if(!seen[t]){seen[t]=1;ds.push({t:t,fb:"Add the horizontal moves together, then the vertical moves, keeping their signs."});}off++;}
+  var cx=0,cy=0;var steps=["Start: "+u8pair(0,0)+"."];
+  moves.forEach(function(m){if(m[0]==="x")cx+=m[1];else cy+=m[1];steps.push("After moving "+movePhrase(m)+": "+u8pair(cx,cy)+".");});
+  var q=mcq("A marker starts at the origin of a Cartesian plane. It moves "+seqText+". At which point does the marker finish?",
+    {t:correct,fb:"Yes: the horizontal moves total "+x+" and the vertical moves total "+y+"."},ds,
+    steps.join(" ")+" The marker finishes at <b>"+correct+"</b>.",{mode:"route",moves:moves});
+  q.figure=u8gridSVG([],null,null);
+  return q;
+},["Add the horizontal moves together and the vertical moves together, keeping left and down negative.","Start by tracking the position after each single move."]);
+
+// LEVELBASIS: u8-move-net=reverse a move between two points, or compose two moves into the single direct move (10.10)
+E("u8-move-net",8,["10.10"],2,"gen",function(){
+  var mode=pick(["reverse","net"]);
+  if(mode==="reverse"){
+    var ax=ri(-4,3),ay=ri(-4,3);
+    var dx=pick([-3,-2,-1,1,2,3]),dy=pick([-3,-2,-1,1,2,3]);var guard=0;
+    while(Math.abs(dx)===Math.abs(dy)&&guard<20){dy=pick([-3,-2,-1,1,2,3]);guard++;}
+    if(Math.abs(dx)===Math.abs(dy))dy=dx>0?1:-1;
+    var bx=ax+dx,by=ay+dy;
+    var correct=u8moveText(-dx,-dy);
+    var ds=[{t:u8moveText(dx,dy),fb:"That is the move from A to B. The question asks for the way back, so both directions reverse."},
+            {t:u8moveText(-dy,-dx),fb:"That reverses the directions but also swaps the horizontal and vertical amounts."},
+            {t:u8moveText(dy,dx),fb:"That swaps the horizontal and vertical amounts and keeps the original directions."}];
+    var seen={};seen[correct]=1;var dsd=[];
+    ds.forEach(function(d){if(!seen[d.t]){seen[d.t]=1;dsd.push(d);}});
+    var q=mcq("Point A is "+u8pair(ax,ay)+" and point B is "+u8pair(bx,by)+" on a Cartesian plane. How do you move to get from point B back to point A?",
+      {t:correct,fb:"Yes: from B to A, x changes by "+(-dx)+" and y changes by "+(-dy)+"."},dsd,
+      "From B to A, the x-coordinate goes from "+bx+" to "+ax+", a change of "+(-dx)+", so move "+Math.abs(dx)+" "+(dx>0?"left":"right")+". The y-coordinate goes from "+by+" to "+ay+", a change of "+(-dy)+", so move "+Math.abs(dy)+" "+(dy>0?"down":"up")+". The move is <b>"+correct+"</b>.",{mode:"reverse",ax:ax,ay:ay,bx:bx,by:by});
+    q.figure=figWideGrid([{x:ax,y:ay,label:"A"},{x:bx,y:by,label:"B"}],null,null);
+    return q;
+  }
+  var ax2=ri(-3,2),ay2=ri(-3,2);
+  var dx1=pick([-3,-2,2,3]),dy1=pick([-3,-2,-1,1,2,3]);
+  var dx2=pick([-2,-1,1,2]),dy2=pick([-3,-2,2,3]);
+  var ndx=dx1+dx2,ndy=dy1+dy2;var guard2=0;
+  while((ndx===0||ndy===0||Math.abs(ndx)===Math.abs(ndy)||(ndx===dx1&&ndy===dy1)||(ndx===dx2&&ndy===dy2))&&guard2<20){
+    dx2=pick([-2,-1,1,2]);dy2=pick([-3,-2,2,3]);ndx=dx1+dx2;ndy=dy1+dy2;guard2++;
+  }
+  var bx2=ax2+ndx,by2=ay2+ndy;
+  var correct2=u8moveText(ndx,ndy);
+  var cand=[{t:u8moveText(dx1,dy1),fb:"That is only the first move; the second move still has to be combined with it."},
+            {t:u8moveText(dx2,dy2),fb:"That is only the second move; the first move still has to be combined with it."},
+            {t:u8moveText(ndy,ndx),fb:"That swaps the totals: the horizontal moves combine to "+ndx+", and the vertical moves combine to "+ndy+"."}];
+  var seen2={};seen2[correct2]=1;var ds2=[];
+  cand.forEach(function(d){if(!seen2[d.t]){seen2[d.t]=1;ds2.push(d);}});
+  var extra=[u8moveText(dx1+dx2,dy1),u8moveText(dx1,dy1+dy2),u8moveText(-ndx,ndy)];var ei=0;
+  while(ds2.length<3&&ei<extra.length){if(!seen2[extra[ei]]){seen2[extra[ei]]=1;ds2.push({t:extra[ei],fb:"Combine the two horizontal moves, then the two vertical moves."});}ei++;}
+  var q=mcq("A point starts at A "+u8pair(ax2,ay2)+". It moves "+u8moveText(dx1,dy1)+", then it moves "+u8moveText(dx2,dy2)+", ending at point B. Which single move takes the point directly from A to B?",
+    {t:correct2,fb:"Yes: the horizontal moves total "+ndx+" and the vertical moves total "+ndy+"."},ds2,
+    "Combine the moves by direction. Horizontal: "+dx1+" + ("+dx2+") = "+ndx+", so move "+Math.abs(ndx)+" "+(ndx>0?"right":"left")+". Vertical: "+dy1+" + ("+dy2+") = "+ndy+", so move "+Math.abs(ndy)+" "+(ndy>0?"up":"down")+". The direct move is <b>"+correct2+"</b>.",{mode:"net",ax:ax2,ay:ay2,dx1:dx1,dy1:dy1,dx2:dx2,dy2:dy2});
+  q.figure=figWideGrid([{x:ax2,y:ay2,label:"A"},{x:bx2,y:by2,label:"B"}],null,null);
+  return q;
+},["To reverse a move, flip both directions and keep the amounts; to compose moves, add each direction separately.","Start by writing the change in x and the change in y."]);
+
+// LEVELBASIS: u8-distance-two=add a horizontal and a vertical leg, or compute and compare the distances of several point pairs (10.19)
+E("u8-distance-two",8,["10.19"],2,"gen",function(){
+  var mode=pick(["leg","widest"]);
+  if(mode==="leg"){
+    var ax=ri(-5,0),ay=ri(-4,3);
+    var dxl=pick([-6,-5,-4,-3,-2,2,3,4,5,6]);var bx=ax+dxl;var guard=0;
+    while((bx>6||bx<-6)&&guard<20){dxl=pick([-6,-5,-4,-3,-2,2,3,4,5,6]);bx=ax+dxl;guard++;}
+    var dyl=pick([-6,-5,-4,-3,-2,2,3,4,5,6]);var cy=ay+dyl;guard=0;
+    while((cy>6||cy<-6||Math.abs(dyl)===Math.abs(dxl))&&guard<20){dyl=pick([-6,-5,-4,-3,-2,2,3,4,5,6]);cy=ay+dyl;guard++;}
+    var legH=Math.abs(dxl),legV=Math.abs(dyl),total=legH+legV;
+    var cand=u8numOpts(total,[legH,legV,total+2]);
+    var ds=cand.map(function(v){
+      var fb=v===legH?"That is only the horizontal leg AB; the vertical leg BC still has to be added.":
+             v===legV?"That is only the vertical leg BC; the horizontal leg AB still has to be added.":
+             "That adds an extra 2 units; the legs are "+legH+" and "+legV+", which total "+total+".";
+      return {t:String(v),fb:fb};
+    });
+    var q=mcq("Points A "+u8pair(ax,ay)+", B "+u8pair(bx,ay)+" and C "+u8pair(bx,cy)+" are joined by grid lines, with AB horizontal and BC vertical. Travelling along the grid lines from A through B to C, what is the total distance, in units?",
+      {t:String(total),fb:"Yes: the legs are "+legH+" and "+legV+", and "+legH+" + "+legV+" = "+total+"."},ds,
+      "The horizontal leg AB runs from x = "+ax+" to x = "+bx+": \\("+legH+"\\) units. The vertical leg BC runs from y = "+ay+" to y = "+cy+": \\("+legV+"\\) units. \\[ \\begin{aligned} \\text{total} &= "+legH+" + "+legV+" \\\\ &= "+total+" \\end{aligned} \\] The total distance is <b>"+total+" units</b>.",{mode:"leg",ax:ax,ay:ay,bx:bx,cy:cy});
+    q.figure=figWideGrid([{x:ax,y:ay,label:"A"},{x:bx,y:ay,label:"B"},{x:bx,y:cy,label:"C"}],[[[ax,ay],[bx,ay]],[[bx,ay],[bx,cy]]],null);
+    return q;
+  }
+  var lens=[2,3,4,5,6,7,8,9].sort(function(){return Math.random()-0.5;}).slice(0,4);
+  var pairs=[],labels=[["A","B"],["C","D"],["E","F"],["G","H"]];
+  for(var i=0;i<4;i++){
+    var L=lens[i];
+    if(i%2===0){var y0=ri(-5,5);var x1=ri(-6,6-L);pairs.push([[x1,y0],[x1+L,y0]]);}
+    else {var x0=ri(-6,6);var y1=ri(-6,6-L);pairs.push([[x0,y1],[x0,y1+L]]);}
+  }
+  var maxI=0;for(var j=1;j<4;j++)if(lens[j]>lens[maxI])maxI=j;
+  var ds2=pairs.map(function(p,i){
+    return {t:labels[i][0]+" and "+labels[i][1],fb:"The distance between "+labels[i][0]+" and "+labels[i][1]+" is "+lens[i]+" units; compare it with the other pairs."};
+  }).filter(function(d,i){return i!==maxI;});
+  var listText=pairs.map(function(p,i){return labels[i][0]+" "+u8pair(p[0][0],p[0][1])+" and "+labels[i][1]+" "+u8pair(p[1][0],p[1][1]);}).join("; ");
+  var solParts=pairs.map(function(p,i){return labels[i][0]+labels[i][1]+" = "+lens[i];}).join(", ");
+  var q=mcq("Four pairs of points lie on horizontal or vertical lines of a Cartesian plane: "+listText+". Which pair of points is farthest apart?",
+    {t:labels[maxI][0]+" and "+labels[maxI][1],fb:"Yes: that pair's distance is "+lens[maxI]+" units, the largest of the four."},ds2,
+    "Measure each pair along its line: "+solParts+". The largest distance is "+lens[maxI]+" units. The farthest pair is <b>"+labels[maxI][0]+" and "+labels[maxI][1]+"</b>.",{mode:"widest",pairs:pairs});
+  q.figure=figWideGrid(pairs.reduce(function(acc,p,i){acc.push({x:p[0][0],y:p[0][1],label:labels[i][0]});acc.push({x:p[1][0],y:p[1][1],label:labels[i][1]});return acc;},[]),null,null);
+  return q;
+},["Distances along grid lines come from the coordinate that changes; a two-leg trip adds its legs.","Start by finding the distance for one leg or one pair at a time."]);
+
+// LEVELBASIS: u8-image-vertices=track all three vertices of a triangle through two successive transformations (10.11)
+E("u8-image-vertices",8,["10.11"],2,"gen",function(){
+  var base=[[ri(-5,-3),ri(-3,0)],[ri(0,2),ri(-3,0)],[ri(-2,0),ri(2,4)]];
+  var labels=["A","B","C"];
+  var seq=pick(["TR","RT"]);var axis=pick(["x","y"]);
+  var dx=pick([-3,-2,2,3]),dy=pick([-3,-2,2,3]);
+  function doTrans(p){return [p[0]+dx,p[1]+dy];}
+  function doRefl(p){return axis==="x"?[p[0],-p[1]]:[-p[0],p[1]];}
+  function step1(p){return seq==="TR"?doTrans(p):doRefl(p);}
+  function step2(p){return seq==="TR"?doRefl(p):doTrans(p);}
+  function otherOrder(p){return step1(step2(p));}
+  function listText(pts){return pts.map(function(p,i){return labels[i]+"' "+u8pair(p[0],p[1]);}).join(", ");}
+  var finalPts=base.map(function(p){return step2(step1(p));});
+  var key=listText(finalPts);
+  var guard=0;
+  while(guard<12){
+    var c1=listText(base.map(step1)),c2=listText(base.map(step2)),c3=listText(base.map(otherOrder));
+    var all=[key,c1,c2,c3];
+    var dup=false;for(var i=0;i<4;i++)for(var j=i+1;j<4;j++)if(all[i]===all[j])dup=true;
+    if(!dup)break;
+    dx=dx>0?dx+1:dx-1;finalPts=base.map(function(p){return step2(step1(p));});key=listText(finalPts);guard++;
+  }
+  var step1Text=seq==="TR"?("translated "+u8moveText(dx,dy)):("reflected across the "+axis+"-axis");
+  var step2Text=seq==="TR"?("reflected across the "+axis+"-axis"):("translated "+u8moveText(dx,dy));
+  var ds=[{t:listText(base.map(step1)),fb:"That applies only the first transformation; the second still has to be applied to every vertex."},
+          {t:listText(base.map(step2)),fb:"That applies only the second transformation to the original triangle; the first transformation comes before it."},
+          {t:listText(base.map(otherOrder)),fb:"That applies the two transformations in the wrong order; the order given in the question matters."}];
+  var seen={};seen[key]=1;var dsd=[];
+  ds.forEach(function(d){if(!seen[d.t]){seen[d.t]=1;dsd.push(d);}});
+  var trace=base.map(function(p,i){var s1=step1(p),s2=step2(s1);return labels[i]+" "+u8pair(p[0],p[1])+" becomes "+u8pair(s1[0],s1[1])+", then "+u8pair(s2[0],s2[1])+".";}).join(" ");
+  var q=mcq("Triangle ABC has vertices A "+u8pair(base[0][0],base[0][1])+", B "+u8pair(base[1][0],base[1][1])+" and C "+u8pair(base[2][0],base[2][1])+". The triangle is "+step1Text+", and its image is then "+step2Text+". Which list gives the coordinates of the vertices of the final image?",
+    {t:key,fb:"Yes: both transformations were applied, in order, to all three vertices."},dsd,
+    "Apply the transformations one at a time to every vertex. "+trace+" The final image vertices are <b>"+key+"</b>.",{mode:"seq",base:base,seq:seq,axis:axis,dx:dx,dy:dy});
+  q.figure=u8gridSVG(base.map(function(p,i){return {x:p[0],y:p[1],label:labels[i]};}),[base],null);
+  return q;
+},["Apply the transformations in the order given, to every vertex, updating all coordinates after each step.","Start by applying the first transformation to vertex A, then check the pattern on B and C."]);
