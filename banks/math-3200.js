@@ -2761,6 +2761,15 @@ E("u6-solve-quadratic", 4, ["7.34"], 2, "gen", function () {
    fix batch, Ruling 3): the reciprocal branch of the original entry,
    unchanged; Section 4.4 carries this mathematics, so it sits with
    the Unit 4 treatment of 7.34. */
+/* Cot fix, December 3, 2026 (Jason's commission, after the fix batch's
+   deal sweep caught it in the carried-over mode): the root cot = 0 was
+   dropped (cot is 0 at 90 and 270 degrees, where tan is undefined, so
+   the primary-ratio route cannot reach those solutions), and the
+   sec/csc impossibility sentence was printed for cot roots under 1,
+   which is false for cot. The cot zero root now contributes 90 and
+   270 with its own branch text, and a nonzero cot root under 1 is
+   described truthfully (its tangent value has no special-angle
+   solutions on the domain). Sec and csc behaviour is unchanged. */
 // LEVELBASIS: u4-solve-reciprocal-quadratic=taught procedure, multi-step
 E("u4-solve-reciprocal-quadratic", 4, ["7.34"], 2, "gen", function () {
   var v = pick(["\\theta", "\\theta", "x"]);
@@ -2779,6 +2788,7 @@ E("u4-solve-reciprocal-quadratic", 4, ["7.34"], 2, "gen", function () {
     facs.forEach(function (fc) {
       var r = fc[1] / fc[0];
       if (Math.abs(r) >= 1) u6sols(prim, 1 / r).forEach(function (d) { set[d] = 1; });
+      else if (kind === "cot" && r === 0) { set[90] = 1; set[270] = 1; }
     });
     sols = Object.keys(set).map(Number).sort(function (a, b) { return a - b; });
     if (sols.length >= 2) break;
@@ -2788,10 +2798,16 @@ E("u4-solve-reciprocal-quadratic", 4, ["7.34"], 2, "gen", function () {
   var facProd = u6facStr(facs[0][0], facs[0][1], f1) + u6facStr(facs[1][0], facs[1][1], f1);
   var corr = u6setStr(sols, rad);
   var dis = u6dist3(corr, u6setDist(sols).map(function (s) { return u6setStr(s, rad); }));
-  var rej = facs.filter(function (fc) { return Math.abs(fc[1] / fc[0]) < 1; });
-  var rejTxt = rej.length ? " The root \\(" + f1 + " = " + u6fr(rej[0][1], rej[0][0]) + "\\) is impossible, since \\(|" + f1 + "| \\ge 1\\) for every angle." : "";
-  var br = facs.filter(function (fc) { return Math.abs(fc[1] / fc[0]) >= 1; }).map(function (fc) {
+  var rej = facs.filter(function (fc) { var r = fc[1] / fc[0]; return Math.abs(r) < 1 && !(kind === "cot" && r === 0); });
+  var rejTxt = "";
+  if (rej.length) {
+    rejTxt = kind === "cot"
+      ? " The root \\(" + f1 + " = " + u6fr(rej[0][1], rej[0][0]) + "\\) gives \\(\\tan " + v + " = " + u6fr(rej[0][0], rej[0][1]) + "\\), which has no special-angle solutions on the domain, so it contributes no solutions."
+      : " The root \\(" + f1 + " = " + u6fr(rej[0][1], rej[0][0]) + "\\) is impossible, since \\(|" + f1 + "| \\ge 1\\) for every angle.";
+  }
+  var br = facs.filter(function (fc) { var r = fc[1] / fc[0]; return Math.abs(r) >= 1 || (kind === "cot" && r === 0); }).map(function (fc) {
     var r = fc[1] / fc[0];
+    if (kind === "cot" && r === 0) return "\\(" + f1 + " = 0\\) gives \\(" + v + " = " + u6angM(90, rad) + "\\) or \\(" + v + " = " + u6angM(270, rad) + "\\)";
     return "\\(" + f1 + " = " + u6fr(fc[1], fc[0]) + "\\) gives \\(\\" + prim + " " + v + " = " + u6fr(fc[0], fc[1]) + "\\)";
   }).join("; ");
   return mcq("Solve the equation \\(" + poly + " = 0\\) for " + u6dom(v, rad) + ".",
