@@ -27,6 +27,40 @@
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // BIMODAL: u2-inv-which=a
 // BIMODAL: u2-refl-yx=b
+// Level 2 depth build, December 3, 2026: fourteen entries (u2-inv-line,
+// u2-inv-verify, u2-inv-quad, u2-inv-domran-steps, u2-inv-restrict-gen,
+// u2-trans-rule, u2-trans-sketch-point, u2-stretch-rule, u2-stretch-find-ab,
+// u2-stretch-graph-eq, u2-refl-coord-rule, u2-refl-graph-points,
+// u2-refl-yx-coord, u2-refl-yx-graph) lifting every fragile Unit 2 code to
+// depth at least 2 with a Level 2 carrier, and giving 4.15 a Level 2 carrier.
+// CRMARKS: u2-inv-line=2
+// CRMARKS: u2-inv-verify=2
+// CRMARKS: u2-inv-quad=2
+// CRMARKS: u2-inv-domran-steps=2
+// CRMARKS: u2-inv-restrict-gen=2
+// CRMARKS: u2-trans-rule=2
+// CRMARKS: u2-trans-sketch-point=2
+// CRMARKS: u2-stretch-rule=2
+// CRMARKS: u2-stretch-find-ab=2
+// CRMARKS: u2-stretch-graph-eq=2
+// CRMARKS: u2-refl-coord-rule=2
+// CRMARKS: u2-refl-graph-points=2
+// CRMARKS: u2-refl-yx-coord=2
+// CRMARKS: u2-refl-yx-graph=2
+// BIMODAL: u2-inv-line=b
+// BIMODAL: u2-inv-verify=b
+// BIMODAL: u2-inv-quad=b
+// BIMODAL: u2-inv-domran-steps=b
+// BIMODAL: u2-inv-restrict-gen=a
+// BIMODAL: u2-trans-rule=b
+// BIMODAL: u2-trans-sketch-point=a
+// BIMODAL: u2-stretch-rule=b
+// BIMODAL: u2-stretch-find-ab=b
+// BIMODAL: u2-stretch-graph-eq=b
+// BIMODAL: u2-refl-coord-rule=b
+// BIMODAL: u2-refl-graph-points=b
+// BIMODAL: u2-refl-yx-coord=b
+// BIMODAL: u2-refl-yx-graph=b
 /* ================= Unit 2: Function Transformations ================= */
 /* ================= Unit 2: Function Transformations =================
    Bank source chunk for the Math 3200 Review app. Helpers are prefixed u2.
@@ -658,3 +692,373 @@ E("u2-reflection-equation-cr",2,["4.43","4.44"],2,"var",varset([
     return q;
   }
 ]));
+
+/* ---------- Level 2 depth build, December 3, 2026 ----------
+   Fourteen entries lifting the fragile Unit 2 codes (4.3, 4.5, 4.6, 4.7,
+   4.8, 4.13, 4.14, 4.16, 4.18, 4.19, 4.20, 4.22, 4.40, 4.41, 4.42, 4.45,
+   4.46, 4.47) to depth at least 2 with a Level 2 carrier, and giving 4.15
+   (depth 2, no Level 2 carrier) a Level 2 carrier. */
+// LEVELBASIS: u2-inv-line=taught procedure, multi-step
+E("u2-inv-line",2,["4.3"],2,"gen",function(){
+  var pts,opts,tries=0;
+  do{
+    tries++;
+    var xs=shuffle([-5,-4,-3,-2,-1,1,2,3,4,5]).slice(0,3);
+    var ys=shuffle([-5,-4,-3,-2,-1,1,2,3,4,5]).slice(0,3);
+    pts=[[xs[0],ys[0]],[xs[1],ys[1]],[xs[2],ys[2]]];
+    var swapped=pts.map(function(p){return [p[1],p[0]];});
+    var negX=pts.map(function(p){return [-p[0],p[1]];});
+    var negY=pts.map(function(p){return [p[0],-p[1]];});
+    opts=[u2setStr(swapped),u2setStr(pts),u2setStr(negX),u2setStr(negY)];
+  }while((new Set(opts)).size<4&&tries<60);
+  var q=mcq("The diagram shows the plotted points of a relation, together with the line \\(y = x\\). The inverse relation is sketched by reflecting the graph in the line \\(y = x\\). Which set of points lies on the graph of the inverse relation?",
+    opts[0],[opts[1],opts[2],opts[3]],
+    "The line \\(y = x\\) is the mirror line between a relation and its inverse: reflecting a point in the line \\(y = x\\) swaps its coordinates. Here "+pts.map(function(p){return "\\("+u2pt(p[0],p[1])+"\\) maps to \\("+u2pt(p[1],p[0])+"\\)";}).join(", ")+". So the inverse relation contains the points <b>"+opts[0]+"</b>.",
+    {pts:pts});
+  q.figure=fnPlotSVG(null,-7,7,-7,7,{gx:1,gy:1,labelX:true,labelY:true,extraFns:[{fn:function(x){return x;},color:FIG_ALT}],points:pts});
+  return q;
+});
+// LEVELBASIS: u2-inv-verify=taught procedure, multi-step
+E("u2-inv-verify",2,["4.6"],2,"gen",function(){
+  if(ri(0,1)===0){
+    var m=pick([2,3,4,-2,-3]),b=ri(-9,9);
+    while(b===0)b=ri(-9,9);
+    var fS=u2lin(m,b);
+    var correct="\\(f(x) = "+fS+"\\) and \\(g(x) = \\frac{x"+u2pm(-b)+"}{"+m+"}\\)";
+    var dis=[
+      "\\(f(x) = "+fS+"\\) and \\(g(x) = \\frac{x"+u2pm(b)+"}{"+m+"}\\)",
+      "\\(f(x) = "+fS+"\\) and \\(g(x) = \\frac{1}{"+fS+"}\\)",
+      "\\(f(x) = "+fS+"\\) and \\(g(x) = "+u2lin(m,-b)+"\\)"
+    ];
+    return mcq("Which pair of functions are inverses of each other?",
+      correct,dis,
+      "Two functions are inverses exactly when each one undoes the other: \\(f(g(x)) = x\\) and \\(g(f(x)) = x\\). Substitute into the first pair: \\[ g(f(x)) = \\frac{("+fS+")"+u2pm(-b)+"}{"+m+"} = \\frac{"+m+"x}{"+m+"} = x \\] and \\[ f(g(x)) = "+m+"\\left(\\frac{x"+u2pm(-b)+"}{"+m+"}\\right)"+u2pm(b)+" = x"+u2pm(-b)+u2pm(b)+" = x \\] Both compositions give \\(x\\), so <b>"+correct+"</b>. Each other pair fails at least one of the two compositions, and the reciprocal \\(\\frac{1}{f(x)}\\) is never the inverse function.",
+      {shape:"lin",m:m,b:b});
+  }
+  var h=ri(-5,5),k=ri(-6,6);
+  while(k===0||k===h){k=ri(-6,6);}
+  var fS2="("+u2xarg(h)+")^2"+u2pm0(k);
+  var sq="\\sqrt{x"+u2pm0(-k)+"}";
+  var correct2="\\(f(x) = "+fS2+",\\ x \\geq "+h+"\\) and \\(g(x) = "+h+" + "+sq+"\\)";
+  var dis2=[
+    "\\(f(x) = "+fS2+",\\ x \\geq "+h+"\\) and \\(g(x) = "+h+" - "+sq+"\\)",
+    "\\(f(x) = "+fS2+",\\ x \\geq "+h+"\\) and \\(g(x) = \\sqrt{"+u2xarg(h)+"}"+u2pm0(k)+"\\)",
+    "\\(f(x) = "+fS2+",\\ x \\geq "+h+"\\) and \\(g(x) = (x"+u2pm0(-k)+")^2"+u2pm0(h)+"\\)"
+  ];
+  return mcq("Which pair of functions are inverses of each other?",
+    correct2,dis2,
+    "Two functions are inverses exactly when each one undoes the other: \\(f(g(x)) = x\\) and \\(g(f(x)) = x\\). Substitute into the first pair: for \\(x \\geq "+h+"\\), \\[ g(f(x)) = "+h+" + \\sqrt{("+u2xarg(h)+")^2} = "+h+" + ("+u2xarg(h)+") = x \\] and \\[ f(g(x)) = \\left("+h+" + "+sq+" - "+h+"\\right)^2"+u2pm0(k)+" = \\left("+sq+"\\right)^2"+u2pm0(k)+" = x \\] Both compositions give \\(x\\), so <b>"+correct2+"</b>. Each other pair fails at least one of the two compositions.",
+    {shape:"quad",h:h,k:k});
+});
+// LEVELBASIS: u2-inv-quad=taught procedure, multi-step
+E("u2-inv-quad",2,["4.5"],2,"gen",function(){
+  var h=pick([-5,-4,-3,-2,-1,1,2,3,4,5]),k=pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]);
+  while(k===h)k=pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]);
+  var fS="("+u2xarg(h)+")^2"+u2pm0(k);
+  var rad="\\sqrt{x"+u2pm0(-k)+"}";
+  var correct="\\(y = "+h+" \\pm "+rad+"\\)";
+  var dis=[
+    "\\(y = "+h+" + "+rad+"\\)",
+    "\\(y = "+k+" \\pm \\sqrt{x"+u2pm0(-h)+"}\\)",
+    "\\(y = "+h+" \\pm \\sqrt{x"+u2pm0(k)+"}\\)"
+  ];
+  var q=mcq("What is the equation of the inverse relation of \\(f(x) = "+fS+"\\)?",
+    correct,dis,
+    "Swap \\(x\\) and \\(y\\), then solve for \\(y\\): \\[ \\begin{aligned} x &= ("+u2xarg(h).replace("x","y")+")^2"+u2pm0(k)+" \\\\ x"+u2pm0(-k)+" &= ("+u2xarg(h).replace("x","y")+")^2 \\\\ \\pm\\sqrt{x"+u2pm0(-k)+"} &= "+u2xarg(h).replace("x","y")+" \\\\ y &= "+h+" \\pm "+rad+" \\end{aligned} \\] Both signs are needed: \\(f\\) is not one-to-one, so its inverse is a relation, not a function. The equation of the inverse relation is <b>"+correct+"</b>.",
+    {h:h,k:k});
+  q.figure=fnPlotSVG(function(x){return (x-h)*(x-h)+k;},h-4,h+4,undefined,undefined,{gx:1,gy:2,labelX:true,labelY:true,points:[[h,k]]});
+  return q;
+});
+// LEVELBASIS: u2-inv-domran-steps=taught procedure, multi-step
+E("u2-inv-domran-steps",2,["4.7"],2,"gen",function(){
+  var h=pick([-5,-4,-3,-2,-1,1,2,3,4,5]),k=pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]);
+  while(k===h)k=pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]);
+  function dr(D,R){return "Domain: \\(x \\geq "+D+"\\); range: \\(y \\geq "+R+"\\)";}
+  var correct=dr(k,h);
+  var dis=[dr(h,k),dr(k,k),dr(h,h)];
+  if(ri(0,1)===0){
+    return mcq("The function \\(f(x) = ("+u2xarg(h)+")^2"+u2pm0(k)+"\\) has domain \\(x \\geq "+h+"\\). What are the domain and range of its inverse function?",
+      correct,dis,
+      "First find the range of \\(f\\): its least value occurs at the vertex, \\(f("+h+") = "+k+"\\), and on the domain \\(x \\geq "+h+"\\) the values increase from there, so the range of \\(f\\) is \\(y \\geq "+k+"\\). Forming the inverse swaps the domain and the range, so the inverse function has <b>"+correct+"</b>.",
+      {shape:"quad",h:h,k:k});
+  }
+  return mcq("The function \\(f(x) = \\sqrt{"+u2xarg(h)+"}"+u2pm0(k)+"\\). What are the domain and range of its inverse function?",
+    correct,dis,
+    "First find the range of \\(f\\): its least value occurs at the left endpoint, \\(f("+h+") = "+k+"\\), and the values increase from there, so the range of \\(f\\) is \\(y \\geq "+k+"\\), while its domain is \\(x \\geq "+h+"\\). Forming the inverse swaps the domain and the range, so the inverse function has <b>"+correct+"</b>.",
+    {shape:"sqrt",h:h,k:k});
+});
+// LEVELBASIS: u2-inv-restrict-gen=taught procedure, multi-step
+E("u2-inv-restrict-gen",2,["4.8"],2,"gen",function(){
+  var shape=ri(0,1);
+  var h=pick([-3,-2,-1,1,2,3,4,5]);
+  var kopts=[];for(var kk=-6;kk<h;kk++)kopts.push(kk);
+  var k=pick(kopts);
+  var fS,fn;
+  if(shape===0){fS="("+u2xarg(h)+")^2"+u2pm0(k);fn=function(x){return (x-h)*(x-h)+k;};}
+  else{fS="|"+u2xarg(h)+"|"+u2pm0(k);fn=function(x){return Math.abs(x-h)+k;};}
+  var side=ri(0,1);
+  var correct="\\(x "+(side===0?"\\geq":"\\leq")+" "+h+"\\)";
+  var dis=[
+    "\\(x \\geq "+k+"\\)",
+    side===0?"\\(x \\leq "+(h+1)+"\\)":(k===h-1?"\\(x \\leq "+(h+1)+"\\)":"\\(x \\geq "+(h-1)+"\\)"),
+    "No restriction is needed"
+  ];
+  var q=mcq("The function \\(f(x) = "+fS+"\\) has an inverse that is not a function. Which restriction on the domain of \\(f\\) makes its inverse a function?",
+    correct,dis,
+    "The graph of \\(f\\) has its vertex at \\(("+h+", "+k+")\\). It fails the horizontal line test because points on the left and right of \\(x = "+h+"\\) share the same \\(y\\)-value. Restricting the domain to one side of the vertex, such as <b>"+correct+"</b>, makes \\(f\\) one-to-one, so its inverse is a function. The restriction \\(x \\geq "+k+"\\) is built from the minimum value "+k+", not the vertex \\(x\\)-coordinate, and it keeps points from both sides of the vertex.",
+    {shape:shape===0?"quad":"abs",h:h,k:k,side:side});
+  var wv=u2autoWin([fn],h-5,h+5);
+  q.figure=fnPlotSVG(fn,h-5,h+5,wv[0],wv[1],{gx:1,gy:wv[2],labelX:true,labelY:true,points:[[h,k]]});
+  return q;
+});
+// LEVELBASIS: u2-trans-rule=taught procedure, multi-step
+E("u2-trans-rule",2,["4.13","4.14"],2,"var",varset([
+  function(){
+    var k=pick([-4,-3,-2,2,3,4]);
+    var f=function(x){return x*x;};
+    var g=function(x){return x*x+k;};
+    var wv=u2autoWin([f,g],-4,4);
+    var fig=fnPanelsSVG([
+      {fn:f,x0:-4,x1:4,y0:wv[0],y1:wv[1],gx:1,gy:wv[2],title:"Original graph",points:[[0,0]]},
+      {fn:g,x0:-4,x1:4,y0:wv[0],y1:wv[1],gx:1,gy:wv[2],title:"Image graph",points:[[0,k]]}
+    ]);
+    var eq="\\(y"+(k>0?" - "+k:" + "+(-k))+" = f(x)\\)";
+    var q=mcq("The panels show the graph of \\(y = f(x)\\) and the graph of "+eq+". Which statement generalizes the effect of \\(k\\) in the form \\(y - k = f(x)\\)?",
+      "The graph is translated \\(k\\) units up when \\(k\\) is positive, and \\(k\\) units down when \\(k\\) is negative",
+      ["The graph is translated \\(k\\) units down when \\(k\\) is positive, and \\(k\\) units up when \\(k\\) is negative",
+       "The graph is translated \\(k\\) units right when \\(k\\) is positive, and \\(k\\) units left when \\(k\\) is negative",
+       "The graph is translated \\(k\\) units left when \\(k\\) is positive, and \\(k\\) units right when \\(k\\) is negative"],
+      "Compare the two panels: the vertex moves from \\((0, 0)\\) to \\((0, "+k+")\\), and every other point moves the same way, so each \\(y\\)-coordinate increases by "+k+". In general, in \\(y - k = f(x)\\) a positive \\(k\\) translates the graph up and a negative \\(k\\) translates it down: <b>the graph is translated \\(k\\) units up when \\(k\\) is positive, and \\(k\\) units down when \\(k\\) is negative</b>.",
+      {v:1,k:k});
+    q.figure=fig;
+    return q;
+  },
+  function(){
+    var h=pick([-4,-3,-2,2,3,4]);
+    var f=function(x){return x*x;};
+    var g=function(x){return (x-h)*(x-h);};
+    var wv=u2autoWin([f,g],-6,6);
+    var fig=fnPanelsSVG([
+      {fn:f,x0:-6,x1:6,y0:wv[0],y1:wv[1],gx:2,gy:wv[2],title:"Original graph",points:[[0,0]]},
+      {fn:g,x0:-6,x1:6,y0:wv[0],y1:wv[1],gx:2,gy:wv[2],title:"Image graph",points:[[h,0]]}
+    ]);
+    var eq="\\(y = f("+u2xarg(h)+")\\)";
+    var q=mcq("The panels show the graph of \\(y = f(x)\\) and the graph of "+eq+". Which statement generalizes the effect of \\(h\\) in the form \\(y = f(x - h)\\)?",
+      "The graph is translated \\(h\\) units right when \\(h\\) is positive, and \\(h\\) units left when \\(h\\) is negative",
+      ["The graph is translated \\(h\\) units left when \\(h\\) is positive, and \\(h\\) units right when \\(h\\) is negative",
+       "The graph is translated \\(h\\) units up when \\(h\\) is positive, and \\(h\\) units down when \\(h\\) is negative",
+       "The graph is translated \\(h\\) units down when \\(h\\) is positive, and \\(h\\) units up when \\(h\\) is negative"],
+      "Compare the two panels: the vertex moves from \\((0, 0)\\) to \\(("+h+", 0)\\)), and every other point moves the same way, so each \\(x\\)-coordinate increases by "+h+" while the \\(y\\)-coordinates stay the same. In general, in \\(y = f(x - h)\\) a positive \\(h\\) translates the graph right and a negative \\(h\\) translates it left: <b>the graph is translated \\(h\\) units right when \\(h\\) is positive, and \\(h\\) units left when \\(h\\) is negative</b>. The sign is the opposite of the direction many students first expect, because each input must be \\(h\\) larger to produce the same output.",
+      {v:2,h:h});
+    q.figure=fig;
+    return q;
+  }
+]));
+// LEVELBASIS: u2-trans-sketch-point=taught procedure, multi-step
+E("u2-trans-sketch-point",2,["4.15","4.16"],2,"gen",function(){
+  var shape=ri(0,1);
+  var vx=pick([-2,-1,1,2]),vy=pick([-3,-2,-1,1,2]);
+  var fn=shape===0?function(x){return (x-vx)*(x-vx)+vy;}:function(x){return Math.abs(x-vx)+vy;};
+  var h=pick([-5,-4,-3,-2,2,3,4,5]),k=pick([-5,-4,-3,-2,2,3,4,5]);
+  var eq="\\(y"+(k>0?" - "+k:" + "+(-k))+" = f("+u2xarg(h)+")\\)";
+  var correct="\\("+u2pt(vx+h,vy+k)+"\\)";
+  var dis=[
+    "\\("+u2pt(vx-h,vy+k)+"\\)",
+    "\\("+u2pt(vx+h,vy-k)+"\\)",
+    "\\("+u2pt(vx-h,vy-k)+"\\)"
+  ];
+  var q=mcq("The diagram shows the graph of \\(y = f(x)\\), with point \\(A\\) marked at its vertex. The graph of \\(f\\) is transformed to give the graph of "+eq+". What is the image of point \\(A\\)?",
+    correct,dis,
+    "Point \\(A\\) is \\("+u2pt(vx,vy)+"\\) on the diagram. For the combined form \\(y - k = f(x - h)\\), every point \\((x, y)\\) maps to \\((x + h, y + k)\\): the \\(h\\) inside the function shifts each point horizontally by \\(h\\), and the \\(k\\) outside shifts it vertically by \\(k\\). Applying the mapping to \\(A\\) gives <b>"+correct+"</b>.",
+    {shape:shape===0?"sq":"abs",vx:vx,vy:vy,h:h,k:k});
+  var wv=u2autoWin([fn],vx-4,vx+4);
+  q.figure=fnPlotSVG(fn,vx-4,vx+4,wv[0],wv[1],{gx:1,gy:wv[2],labelX:true,labelY:true,points:[[vx,vy]],pointLabels:["A"]});
+  return q;
+});
+// LEVELBASIS: u2-stretch-rule=taught procedure, multi-step
+E("u2-stretch-rule",2,["4.18","4.19"],2,"var",varset([
+  function(){
+    var A=pick([[2,1],[3,1],[1,2]]);
+    var a=A[0]/A[1];
+    var f=function(x){return x*x;};
+    var g=function(x){return a*x*x;};
+    var wv=u2autoWin([f,g],-3,3);
+    var fig=fnPanelsSVG([
+      {fn:f,x0:-3,x1:3,y0:wv[0],y1:wv[1],gx:1,gy:wv[2],title:"Original graph",points:[[1,1]]},
+      {fn:g,x0:-3,x1:3,y0:wv[0],y1:wv[1],gx:1,gy:wv[2],title:"Image graph",points:[[1,a]]}
+    ]);
+    var q=mcq("The panels show the graph of \\(y = f(x)\\) and the graph of \\(y = "+u2coefStr(A[0],A[1])+"f(x)\\). Which statement generalizes the effect of \\(a\\) in the form \\(y = a f(x)\\)?",
+      "Every \\(y\\)-coordinate is multiplied by \\(a\\); the \\(x\\)-coordinates do not change",
+      ["Every \\(x\\)-coordinate is multiplied by \\(a\\); the \\(y\\)-coordinates do not change",
+       "Every \\(y\\)-coordinate is divided by \\(a\\); the \\(x\\)-coordinates do not change",
+       "Every \\(x\\)-coordinate is divided by \\(a\\); the \\(y\\)-coordinates do not change"],
+      "Compare the marked points: \\((1, 1)\\) on the original graph moves to \\((1, "+fmt(a)+")\\) on the image graph. The \\(x\\)-coordinate is unchanged and the \\(y\\)-coordinate is multiplied by "+u2coefStr(A[0],A[1])+". In general, in \\(y = a f(x)\\) the factor outside the function multiplies every \\(y\\)-coordinate: <b>every \\(y\\)-coordinate is multiplied by \\(a\\); the \\(x\\)-coordinates do not change</b>.",
+      {v:1,A:A});
+    q.figure=fig;
+    return q;
+  },
+  function(){
+    var B=pick([[2,1],[1,2]]);
+    var b=B[0]/B[1];
+    var f=function(x){return x*x;};
+    var g=function(x){return (b*x)*(b*x);};
+    var wv=u2autoWin([f,g],-5,5);
+    var fig=fnPanelsSVG([
+      {fn:f,x0:-5,x1:5,y0:wv[0],y1:wv[1],gx:1,gy:wv[2],title:"Original graph",points:[[2,4]]},
+      {fn:g,x0:-5,x1:5,y0:wv[0],y1:wv[1],gx:1,gy:wv[2],title:"Image graph",points:[[2/b,4]]}
+    ]);
+    var q=mcq("The panels show the graph of \\(y = f(x)\\) and the graph of \\(y = f("+u2coefStr(B[0],B[1])+"x)\\). Which statement generalizes the effect of \\(b\\) in the form \\(y = f(bx)\\)?",
+      "Every \\(x\\)-coordinate is divided by \\(b\\); the \\(y\\)-coordinates do not change",
+      ["Every \\(x\\)-coordinate is multiplied by \\(b\\); the \\(y\\)-coordinates do not change",
+       "Every \\(y\\)-coordinate is multiplied by \\(b\\); the \\(x\\)-coordinates do not change",
+       "Every \\(y\\)-coordinate is divided by \\(b\\); the \\(x\\)-coordinates do not change"],
+      "Compare the marked points: \\((2, 4)\\) on the original graph moves to \\(("+fmt(2/b)+", 4)\\) on the image graph. The \\(y\\)-coordinate is unchanged and the \\(x\\)-coordinate is divided by "+u2coefStr(B[0],B[1])+". In general, in \\(y = f(bx)\\) each \\(x\\)-coordinate is divided by \\(b\\), because the input must be divided by \\(b\\) to produce the same output: <b>every \\(x\\)-coordinate is divided by \\(b\\); the \\(y\\)-coordinates do not change</b>.",
+      {v:2,B:B});
+    q.figure=fig;
+    return q;
+  }
+]));
+// LEVELBASIS: u2-stretch-find-ab=taught procedure, multi-step
+E("u2-stretch-find-ab",2,["4.20"],2,"gen",function(){
+  function fracS(p,q){
+    if(q<0){p=-p;q=-q;}
+    var g=u2gcd(p,q);p/=g;q/=g;
+    if(q===1)return ""+p;
+    if(p===1)return "\\frac{1}{"+q+"}";
+    if(p===-1)return "-\\frac{1}{"+q+"}";
+    return (p<0?"-":"")+"\\frac{"+Math.abs(p)+"}{"+q+"}";
+  }
+  var A=pick([[2,1],[3,1],[1,2],[-2,1],[-3,1]]);
+  var B=pick([[2,1],[3,1],[1,2],[1,3]]);
+  var X=pick([-3,-2,-1,1,2,3]),Y=pick([-3,-2,-1,1,2,3]);
+  var x0=B[0]*X,y0=2*Y;
+  var x1=x0*B[1]/B[0],y1=y0*A[0]/A[1];
+  function pair(pa,pb){return "\\(a = "+fracS(pa[0],pa[1])+",\\ b = "+fracS(pb[0],pb[1])+"\\)";}
+  var correct=pair(A,B);
+  var dis=[
+    pair(A,[B[1],B[0]]),
+    pair([A[1],A[0]],B),
+    pair([A[1],A[0]],[B[1],B[0]])
+  ];
+  var q=mcq("The point \\("+u2pt(x0,y0)+"\\) lies on the graph of \\(y = f(x)\\). When the graph is transformed to give the graph of \\(y = a f(bx)\\), this point maps to \\("+u2pt(x1,y1)+"\\). What are the values of \\(a\\) and \\(b\\)?",
+    correct,dis,
+    "Under \\(y = a f(bx)\\), the \\(y\\)-coordinate of each point is multiplied by \\(a\\) and the \\(x\\)-coordinate is divided by \\(b\\). From the \\(y\\)-coordinates, \\(a \\times "+y0+" = "+y1+"\\), so \\(a = "+y1+" \\div "+y0+" = "+fracS(A[0],A[1])+"\\). From the \\(x\\)-coordinates, \\("+x0+" \\div b = "+x1+"\\), so \\(b = "+x0+" \\div "+x1+" = "+fracS(B[0],B[1])+"\\). The values are <b>"+correct+"</b>.",
+    {A:A,B:B,x0:x0,y0:y0,x1:x1,y1:y1});
+  var lo=Math.min(x0,x1,0)-2,hi=Math.max(x0,x1,0)+2,loy=Math.min(y0,y1,0)-2,hiy=Math.max(y0,y1,0)+2;
+  q.figure=fnPlotSVG(null,lo,hi,loy,hiy,{gx:2,gy:2,labelX:true,labelY:true,points:[[x0,y0],[x1,y1]],pointLabels:["P","P'"]});
+  return q;
+});
+// LEVELBASIS: u2-stretch-graph-eq=taught procedure, multi-step
+E("u2-stretch-graph-eq",2,["4.22"],2,"gen",function(){
+  if(ri(0,1)===0){
+    var a=pick([2,3]);
+    var M=4*a;
+    var correct="\\(g(x) = "+a+"x^2\\)";
+    var dis=[
+      "\\(g(x) = "+M+"x^2\\)",
+      "\\(g(x) = "+(2*a)+"x^2\\)",
+      "\\(g(x) = \\frac{x^2}{"+a+"}\\)"
+    ];
+    var qv=mcq("The diagram shows the graph of \\(g\\), which is a vertical stretch of the graph of \\(y = x^2\\). The graph of \\(g\\) passes through the marked point \\((2, "+M+")\\). What is the equation of \\(g\\)?",
+      correct,dis,
+      "A vertical stretch of \\(y = x^2\\) has the form \\(g(x) = a x^2\\). Substitute the marked point \\((2, "+M+")\\) into the form: \\("+M+" = a(2)^2 = "+(4)+"a\\), so \\(a = "+M+" \\div 4 = "+a+"\\). The equation is <b>"+correct+"</b>. The value "+M+" itself is the point's \\(y\\)-coordinate, not the stretch factor.",
+      {shape:"v",a:a});
+    qv.figure=fnPlotSVG(function(x){return a*x*x;},-3,3,undefined,undefined,{gx:1,gy:2,labelX:true,labelY:true,points:[[2,M]]});
+    return qv;
+  }
+  var s=pick([2,3]);
+  var P=4*s;
+  var correct2="\\(g(x) = \\sqrt{\\frac{x}{"+s+"}}\\)";
+  var dis2=[
+    "\\(g(x) = \\sqrt{"+s+"x}\\)",
+    "\\(g(x) = \\frac{\\sqrt{x}}{"+s+"}\\)",
+    "\\(g(x) = "+s+"\\sqrt{x}\\)"
+  ];
+  var qh=mcq("The diagram shows the graph of \\(g\\), which is a horizontal stretch of the graph of \\(y = \\sqrt{x}\\). The graph of \\(g\\) passes through the marked point \\(("+P+", 2)\\). What is the equation of \\(g\\)?",
+    correct2,dis2,
+    "A horizontal stretch of \\(y = \\sqrt{x}\\) by a factor of \\(s\\) has the form \\(g(x) = \\sqrt{\\frac{x}{s}}\\). Substitute the marked point \\(("+P+", 2)\\) into the form: \\(2 = \\sqrt{\\frac{"+P+"}{s}}\\), so \\(4 = \\frac{"+P+"}{s}\\) and \\(s = "+P+" \\div 4 = "+s+"\\). The equation is <b>"+correct2+"</b>.",
+    {shape:"h",s:s});
+  qh.figure=fnPlotSVG(function(x){return Math.sqrt(x/s);},0,P+4,undefined,undefined,{gx:2,gy:1,labelX:true,labelY:true,points:[[P,2]]});
+  return qh;
+});
+// LEVELBASIS: u2-refl-coord-rule=taught procedure, multi-step
+E("u2-refl-coord-rule",2,["4.40"],2,"gen",function(){
+  var axis=pick(["x","y"]);
+  var x=pick([-5,-4,-3,-2,-1,1,2,3,4,5]),y=pick([-5,-4,-3,-2,-1,1,2,3,4,5]);
+  while(Math.abs(x)===Math.abs(y))y=pick([-5,-4,-3,-2,-1,1,2,3,4,5]);
+  var img=axis==="x"?[x,-y]:[-x,y];
+  var correct="\\((x, y) \\to "+(axis==="x"?"(x, -y)":"(-x, y)")+"\\)";
+  var dis=[
+    "\\((x, y) \\to (y, x)\\)",
+    "\\((x, y) \\to (-x, -y)\\)",
+    axis==="x"?"\\((x, y) \\to (-x, y)\\)":"\\((x, y) \\to (x, -y)\\)"
+  ];
+  var axisName=axis==="x"?"\\(x\\)-axis":"\\(y\\)-axis";
+  var q=mcq("The diagram shows the point \\(P"+u2pt(x,y)+"\\) and its reflection \\(P'\\) in the "+axisName+". Which mapping describes the reflection of <b>every</b> point \\((x, y)\\) in the "+axisName+"?",
+    correct,dis,
+    "Compare the two points in the diagram: \\(P"+u2pt(x,y)+"\\) maps to \\(P'"+u2pt(img[0],img[1])+"\\). The "+(axis==="x"?"\\(x\\)-coordinate stays the same and the \\(y\\)-coordinate changes sign":"\\(y\\)-coordinate stays the same and the \\(x\\)-coordinate changes sign")+". The same change happens for every point, so the reflection in the "+axisName+" is described by the mapping <b>"+correct+"</b>.",
+    {x:x,y:y,axis:axis});
+  q.figure=u2pointsSVG([[x,y],img]);
+  return q;
+});
+// LEVELBASIS: u2-refl-graph-points=taught procedure, multi-step
+E("u2-refl-graph-points",2,["4.41","4.42"],2,"gen",function(){
+  var axis,pts,opts,tries=0;
+  do{
+    tries++;
+    axis=pick(["x","y"]);
+    var vx=pick([-2,-1,0,1,2]),vy=pick([-3,-2,-1,0,1]);
+    var fn=function(x){return (x-vx)*(x-vx)+vy;};
+    pts=[[vx-2,vy+4],[vx,vy],[vx+2,vy+4]];
+    var img=pts.map(function(p){return axis==="x"?[p[0],-p[1]]:[-p[0],p[1]];});
+    var swap=pts.map(function(p){return [p[1],p[0]];});
+    var both=pts.map(function(p){return [-p[0],-p[1]];});
+    opts=[u2setStr(img),u2setStr(pts),u2setStr(swap),u2setStr(both)];
+  }while((new Set(opts)).size<4&&tries<60);
+  var axisName=axis==="x"?"\\(x\\)-axis":"\\(y\\)-axis";
+  var q=mcq("The diagram shows the graph of \\(y = f(x)\\), with three points marked on it. The graph of \\(f\\) is reflected in the "+axisName+". Which set of points lies on the image graph?",
+    opts[0],[opts[1],opts[2],opts[3]],
+    "A reflection in the "+axisName+" sends each point "+(axis==="x"?"\\((x, y)\\) to \\((x, -y)\\)":"\\((x, y)\\) to \\((-x, y)\\)")+", which is the rule behind the equation of the image, "+(axis==="x"?"\\(y = -f(x)\\)":"\\(y = f(-x)\\)")+". Applying the rule to the marked points "+pts.map(function(p){return "\\("+u2pt(p[0],p[1])+"\\)";}).join(", ")+" gives the image points <b>"+opts[0]+"</b>.",
+    {axis:axis,pts:pts});
+  var wv=u2autoWin([fn],vx-4,vx+4);
+  q.figure=fnPlotSVG(fn,vx-4,vx+4,wv[0],wv[1],{gx:1,gy:wv[2],labelX:true,labelY:true,points:pts});
+  return q;
+});
+// LEVELBASIS: u2-refl-yx-coord=taught procedure, multi-step
+E("u2-refl-yx-coord",2,["4.45"],2,"gen",function(){
+  var x=pick([-5,-4,-3,-2,-1,1,2,3,4,5]),y=pick([-5,-4,-3,-2,-1,1,2,3,4,5]);
+  while(x===y)y=pick([-5,-4,-3,-2,-1,1,2,3,4,5]);
+  var correct="\\((x, y) \\to (y, x)\\)";
+  var dis=[
+    "\\((x, y) \\to (x, -y)\\)",
+    "\\((x, y) \\to (-x, y)\\)",
+    "\\((x, y) \\to (-y, -x)\\)"
+  ];
+  var q=mcq("The diagram shows the point \\(P"+u2pt(x,y)+"\\) and its reflection \\(P'\\) in the line \\(y = x\\). Which mapping describes the reflection of <b>every</b> point \\((x, y)\\) in the line \\(y = x\\)?",
+    correct,dis,
+    "Compare the two points in the diagram: \\(P"+u2pt(x,y)+"\\) maps to \\(P'"+u2pt(y,x)+"\\). Neither coordinate simply changes sign; the two coordinates trade places. The same trade happens for every point, so the reflection in the line \\(y = x\\) is described by the mapping <b>"+correct+"</b>.",
+    {x:x,y:y});
+  q.figure=fnPlotSVG(null,-7,7,-7,7,{gx:1,gy:1,labelX:true,labelY:true,extraFns:[{fn:function(t){return t;},color:FIG_ALT}],points:[[x,y],[y,x]]});
+  return q;
+});
+// LEVELBASIS: u2-refl-yx-graph=taught procedure, multi-step
+E("u2-refl-yx-graph",2,["4.46","4.47"],2,"gen",function(){
+  var combo,pts,opts,tries=0;
+  do{
+    tries++;
+    combo=pick([[2,-3],[2,-1],[2,1],[3,-4],[3,-5]]);
+    var m=combo[0],b0=combo[1];
+    pts=[[0,b0],[1,m+b0],[2,2*m+b0]];
+    var swap=pts.map(function(p){return [p[1],p[0]];});
+    var negX=pts.map(function(p){return [-p[0],p[1]];});
+    var negY=pts.map(function(p){return [p[0],-p[1]];});
+    opts=[u2setStr(swap),u2setStr(pts),u2setStr(negX),u2setStr(negY)];
+  }while((new Set(opts)).size<4&&tries<60);
+  var fn=function(x){return combo[0]*x+combo[1];};
+  var q=mcq("The diagram shows the graph of \\(y = f(x)\\), with three points marked on it. The graph of \\(f\\) is reflected in the line \\(y = x\\). Which set of points lies on the image graph?",
+    opts[0],[opts[1],opts[2],opts[3]],
+    "Reflecting in the line \\(y = x\\) swaps the coordinates of every point: \\((x, y)\\) maps to \\((y, x)\\). Applying the rule to the marked points "+pts.map(function(p){return "\\("+u2pt(p[0],p[1])+"\\)";}).join(", ")+" gives the image points <b>"+opts[0]+"</b>, and the image graph is the reflection of the graph of \\(f\\) in the line \\(y = x\\).",
+    {m:combo[0],b0:combo[1],pts:pts});
+  q.figure=fnPlotSVG(fn,-7,7,-7,7,{gx:1,gy:1,labelX:true,labelY:true,extraFns:[{fn:function(t){return t;},color:FIG_SHADE}],points:pts});
+  return q;
+});
