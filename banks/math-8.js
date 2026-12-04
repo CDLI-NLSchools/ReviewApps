@@ -147,30 +147,31 @@ function m8PrismBaseSVG(kind,labBase,labH){
   return g+'</svg>';
 }
 function m8NetAreaSVG(top,front,side){
-  var s='<svg viewBox="0 0 300 190" width="300" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram: the net of a right rectangular prism with the area of each face marked">';
+  var s='<svg viewBox="0 0 300 212" width="300" height="212" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram: the net of a right rectangular prism with the area of each face marked">';
   s+='<rect x="110" y="60" width="70" height="46" fill="'+FIG_SHADE+'" stroke="'+FIG_INK+'" stroke-width="2"/>';
   s+='<rect x="40" y="60" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
   s+='<rect x="180" y="60" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
   s+='<rect x="110" y="14" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
   s+='<rect x="110" y="106" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  s+='<rect x="180" y="106" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  s+='<rect x="110" y="152" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
   s+=_txt(145,83,top+" cm²",11,true);
   s+=_txt(145,37,front+" cm²",11,false);
   s+=_txt(145,129,front+" cm²",11,false);
   s+=_txt(75,83,side+" cm²",11,false);
   s+=_txt(215,83,side+" cm²",11,false);
-  s+=_txt(215,129,top+" cm²",11,false);
+  s+=_txt(145,175,top+" cm²",11,false);
   return s+'</svg>';
 }
 function m8NetPlainSVG(kind,labR){
-  var s='<svg viewBox="0 0 300 190" width="300" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram: a net laid flat">';
+  var HH=(kind==="rect")?212:190;
+  var s='<svg viewBox="0 0 300 '+HH+'" width="300" height="'+HH+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram: a net laid flat">';
   if(kind==="rect"){
     s+='<rect x="110" y="60" width="70" height="46" fill="'+FIG_SHADE+'" stroke="'+FIG_INK+'" stroke-width="2"/>';
     s+='<rect x="40" y="60" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
     s+='<rect x="180" y="60" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
     s+='<rect x="110" y="14" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
     s+='<rect x="110" y="106" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-    s+='<rect x="180" y="106" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
+    s+='<rect x="110" y="152" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
   } else if(kind==="tri"){
     s+='<rect x="30" y="70" width="66" height="44" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
     s+='<rect x="96" y="70" width="66" height="44" fill="'+FIG_SHADE+'" stroke="'+FIG_INK+'" stroke-width="2"/>';
@@ -1972,16 +1973,16 @@ function u4cylSVG(r,h,useD){
   return s+"</svg>";
 }
 function u4netSVG(kind,v1,v2,v3){
-  var s='<svg viewBox="0 0 300 190" xmlns="http://www.w3.org/2000/svg">';
+  var s='<svg viewBox="0 0 300 '+(kind==="rect"?224:190)+'" xmlns="http://www.w3.org/2000/svg">';
   if(kind==="rect"){
     s+='<rect x="110" y="60" width="70" height="46" fill="'+FIG_SHADE+'" stroke="'+FIG_INK+'" stroke-width="2"/>';
     s+='<rect x="40" y="60" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
     s+='<rect x="180" y="60" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
     s+='<rect x="110" y="14" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
     s+='<rect x="110" y="106" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-    s+='<rect x="180" y="106" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
+    s+='<rect x="110" y="152" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
     s+=_txt(145,50,v1+" cm",12,false);
-    s+=_txt(145,170,v2+" cm",12,false);
+    s+=_txt(145,216,v2+" cm",12,false);
     s+=_txt(268,86,v3+" cm",12,false);
   } else if(kind==="tri"){
     s+='<rect x="30" y="70" width="66" height="44" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';

@@ -92,16 +92,16 @@ function u4cylSVG(r,h,useD){
   return s+"</svg>";
 }
 function u4netSVG(kind,v1,v2,v3){
-  var s='<svg viewBox="0 0 300 190" xmlns="http://www.w3.org/2000/svg">';
+  var s='<svg viewBox="0 0 300 '+(kind==="rect"?224:190)+'" xmlns="http://www.w3.org/2000/svg">';
   if(kind==="rect"){
     s+='<rect x="110" y="60" width="70" height="46" fill="'+FIG_SHADE+'" stroke="'+FIG_INK+'" stroke-width="2"/>';
     s+='<rect x="40" y="60" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
     s+='<rect x="180" y="60" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
     s+='<rect x="110" y="14" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
     s+='<rect x="110" y="106" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-    s+='<rect x="180" y="106" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
+    s+='<rect x="110" y="152" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
     s+=_txt(145,50,v1+" cm",12,false);
-    s+=_txt(145,170,v2+" cm",12,false);
+    s+=_txt(145,216,v2+" cm",12,false);
     s+=_txt(268,86,v3+" cm",12,false);
   } else if(kind==="tri"){
     s+='<rect x="30" y="70" width="66" height="44" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
