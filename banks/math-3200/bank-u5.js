@@ -34,6 +34,32 @@
 // entry's.
 // CRMARKS: u5-solve-double-angle=2
 // BIMODAL: u5-solve-double-angle=a
+// Level 2 depth build, December 4, 2026: ten entries (u5-sketch-keypoints,
+// u5-base-characteristics, u5-amplitude-effect, u5-period-effect,
+// u5-shift-effect, u5-phase-effect, u5-characteristics-full,
+// u5-model-explain, u5-model-determine, u5-general-solution-equation)
+// lifting every fragile Unit 5 code (7.20, 7.21, 7.22, 7.23, 7.24, 7.25,
+// 7.27, 7.30, 7.31, 7.38) to depth at least 2 with a Level 2 carrier.
+// CRMARKS: u5-sketch-keypoints=2
+// CRMARKS: u5-base-characteristics=2
+// CRMARKS: u5-amplitude-effect=2
+// CRMARKS: u5-period-effect=2
+// CRMARKS: u5-shift-effect=2
+// CRMARKS: u5-phase-effect=2
+// CRMARKS: u5-characteristics-full=2
+// CRMARKS: u5-model-explain=2
+// CRMARKS: u5-model-determine=2
+// CRMARKS: u5-general-solution-equation=2
+// BIMODAL: u5-sketch-keypoints=a
+// BIMODAL: u5-base-characteristics=b
+// BIMODAL: u5-amplitude-effect=a
+// BIMODAL: u5-period-effect=a
+// BIMODAL: u5-shift-effect=a
+// BIMODAL: u5-phase-effect=a
+// BIMODAL: u5-characteristics-full=b
+// BIMODAL: u5-model-explain=b
+// BIMODAL: u5-model-determine=b
+// BIMODAL: u5-general-solution-equation=a
 /* ================= Unit 5: Trigonometric Functions and Graphs ================= */
 /* ================= Unit 5: Trigonometric Functions and Graphs ================= */
 /* Helpers are prefixed u5. Angles are in degrees unless a question says radians. */
@@ -690,4 +716,252 @@ E("u5-tan-asymptote-cr",5,["7.32","7.33"],1,"gen",function(){
     Math.round(ans*1000)/1000,0.002,
     "The tangent function has a vertical asymptote where its argument equals \\(\\frac{\\pi}{2}\\). Setting \\("+bx+" = \\frac{\\pi}{2}\\) and solving gives \\(x = "+fmt(ans,3)+"\\).",
     {b:b});
+});
+
+/* ---------- Level 2 depth build, December 4, 2026 ----------
+   Ten entries lifting the fragile Unit 5 codes (7.20, 7.21, 7.22, 7.23,
+   7.24, 7.25, 7.27, 7.30, 7.31, 7.38) to depth at least 2 with a
+   Level 2 carrier. */
+// LEVELBASIS: u5-sketch-keypoints=taught procedure, multi-step
+E("u5-sketch-keypoints",5,["7.20"],2,"gen",function(){
+  var trig=pick(["sin","cos"]);
+  function ptsStr(pts){return "\\(\\{"+pts.map(function(p){return "("+p[0]+"^\\circ, "+p[1]+")";}).join(", ")+"\\}\\)";}
+  var keySin=[[0,0],[90,1],[180,0],[270,-1],[360,0]];
+  var keyCos=[[0,1],[90,0],[180,-1],[270,0],[360,1]];
+  var key=(trig==="sin"?keySin:keyCos);
+  var other=(trig==="sin"?keyCos:keySin);
+  var flip=key.map(function(p){return [p[0],-p[1]];});
+  var open=key.slice();open[4]=[360,(trig==="sin"?1:0)];
+  var corr=ptsStr(key);
+  var dis=[ptsStr(other),ptsStr(flip),ptsStr(open)];
+  var walk=(trig==="sin"
+    ?"Starting at \\(0^\\circ\\), the sine graph starts on the midline, rises to its maximum at \\(90^\\circ\\), returns through the midline at \\(180^\\circ\\), falls to its minimum at \\(270^\\circ\\), and is back on the midline at \\(360^\\circ\\)"
+    :"Starting at \\(0^\\circ\\), the cosine graph starts at its maximum, falls through the midline at \\(90^\\circ\\), reaches its minimum at \\(180^\\circ\\), returns through the midline at \\(270^\\circ\\), and is back at its maximum at \\(360^\\circ\\)");
+  return mcq("The graph of \\(y = \\"+trig+" x\\) on \\([0^\\circ, 360^\\circ]\\) is sketched from its <b>five key points</b>, which are spaced a quarter-period apart. Which list gives the five key points in order?",
+    corr,dis,
+    "The period of \\(y = \\"+trig+" x\\) is \\(360^\\circ\\), so its five key points sit a quarter-period, \\(90^\\circ\\), apart. "+walk+". The five key points are <b>"+corr+"</b>.",
+    {trig:trig});
+});
+// LEVELBASIS: u5-base-characteristics=taught procedure, multi-step
+E("u5-base-characteristics",5,["7.21"],2,"gen",function(){
+  var trig=pick(["sin","cos"]);
+  var zeros=(trig==="sin"?"0^\\circ, 180^\\circ, 360^\\circ":"90^\\circ, 270^\\circ");
+  var zerosWrong=(trig==="sin"?"90^\\circ, 270^\\circ":"0^\\circ, 180^\\circ, 360^\\circ");
+  function stmt(amp,per,rng,zr){return "Amplitude \\("+amp+"\\); period \\("+per+"^\\circ\\); range \\("+rng+"\\); zeros at \\("+zr+"\\) on \\([0^\\circ, 360^\\circ]\\)";}
+  var corr=stmt(1,360,"[-1, 1]",zeros);
+  var variants=[stmt(2,360,"[-1, 1]",zeros),
+                stmt(1,180,"[-1, 1]",zeros),
+                stmt(1,360,"[0, 1]",zeros),
+                stmt(1,360,"[-1, 1]",zerosWrong)];
+  var dis=shuffle(variants).slice(0,3);
+  return mcq("Which statement gives <b>all</b> of the characteristics of the graph of \\(y = \\"+trig+" x\\)?",
+    corr,dis,
+    "Read the characteristics from the five key points of \\(y = \\"+trig+" x\\). The graph peaks at \\(y = 1\\) and bottoms out at \\(y = -1\\) about the midline \\(y = 0\\), so the amplitude is \\(1\\) and the range is \\([-1, 1]\\). One complete cycle runs from \\(0^\\circ\\) to \\(360^\\circ\\), so the period is \\(360^\\circ\\). The graph crosses the x-axis where \\(\\"+trig+" x = 0\\), at \\("+zeros+"\\) on the interval. The characteristics are <b>amplitude \\(1\\), period \\(360^\\circ\\), range \\([-1, 1]\\), zeros at \\("+zeros+"\\)</b>.",
+    {trig:trig});
+});
+// LEVELBASIS: u5-amplitude-effect=taught procedure, multi-step
+E("u5-amplitude-effect",5,["7.22"],2,"gen",function(){
+  var trig=pick(["sin","cos"]);
+  var a=pick([2.5,-2.5,3.5,-1.5,0.5,-0.5]);
+  var A=Math.abs(a);
+  var stretchWord=(A>1?"stretched":"compressed");
+  var flipWord=(A>1?"compressed":"stretched");
+  var refl=(a<0?", and it is reflected in the x-axis":", with no reflection in the x-axis");
+  var reflFlip=(a<0?", with no reflection in the x-axis":", and it is reflected in the x-axis");
+  function opt(amp,word,rp){return "Amplitude "+amp+"; the graph is "+word+" vertically"+rp;}
+  var corr=opt(fmt(A),stretchWord,refl);
+  var dis=[opt(fmt(A),stretchWord,reflFlip),
+           opt(fmt(A),flipWord,refl),
+           opt(fmt(A+1),stretchWord,refl)];
+  return mcq("How does the graph of \\(y = "+fmt(a)+"\\"+trig+" x\\) differ from the graph of \\(y = \\"+trig+" x\\)?",
+    corr,dis,
+    "The coefficient of the trigonometric function is \\(a = "+fmt(a)+"\\). The amplitude is \\(|a| = |"+fmt(a)+"| = "+fmt(A)+"\\). Since \\(|a| "+(A>1?">":"<")+" 1\\), every y-value is "+(A>1?"stretched away from":"compressed toward")+" the midline, and since \\(a\\) is "+(a<0?"negative, the graph is also reflected in the x-axis":"positive, there is no reflection in the x-axis")+". The description is <b>"+corr+"</b>.",
+    {trig:trig,a:a});
+});
+// LEVELBASIS: u5-period-effect=taught procedure, multi-step
+E("u5-period-effect",5,["7.23"],2,"gen",function(){
+  var trig=pick(["sin","cos"]);
+  var mode=pick(["deg","rad"]);
+  var kind=pick(["stretch","compress"]);
+  var f=pick(mode==="rad"?[2,3]:[2,3,4]);
+  var bLab=(kind==="stretch"?"\\frac{1}{"+f+"}":""+f);
+  var bInvLab=(kind==="stretch"?(""+f):("\\frac{1}{"+f+"}"));
+  var stepTxt=(kind==="stretch"
+    ?"replaces \\(x\\) by \\(\\frac{x}{"+f+"}\\), so \\(b = \\frac{1}{"+f+"}\\)"
+    :"replaces \\(x\\) by \\("+f+"x\\), so \\(b = "+f+"\\)");
+  var prompt="The graph of \\(y = \\"+trig+" x\\) (with \\(x\\) in "+(mode==="rad"?"radians":"degrees")+") is "+(kind==="stretch"?"stretched":"compressed")+" horizontally by a factor of "+f+". What are the value of \\(b\\) and the period of the resulting function \\(y = \\"+trig+" bx\\)?";
+  if(mode==="deg"){
+    var per=Math.round(kind==="stretch"?360*f:360/f);
+    var perInv=Math.round(kind==="stretch"?360/f:360*f);
+    var optD=function(bb,pp){return "\\(b = "+bb+"\\) and a period of \\("+pp+"^\\circ\\)";};
+    return mcq(prompt,optD(bLab,per),[optD(bInvLab,perInv),optD(bLab,perInv),optD(bInvLab,per)],
+      "A horizontal "+(kind==="stretch"?"stretch":"compression")+" by a factor of "+f+" "+stepTxt+". The period is \\(\\frac{360^\\circ}{b} = "+per+"^\\circ\\). The values are <b>"+optD(bLab,per)+"</b>.",
+      {trig:trig,mode:mode,kind:kind,f:f});
+  }
+  var perLab,perInvLab;
+  if(kind==="stretch"){perLab=(2*f)+"\\pi";perInvLab=(f===2?"\\pi":"\\frac{2\\pi}{"+f+"}");}
+  else{perLab=(f===2?"\\pi":"\\frac{2\\pi}{"+f+"}");perInvLab=(2*f)+"\\pi";}
+  var optR=function(bb,pp){return "\\(b = "+bb+"\\) and a period of \\("+pp+"\\) radians";};
+  return mcq(prompt,optR(bLab,perLab),[optR(bInvLab,perInvLab),optR(bLab,perInvLab),optR(bInvLab,perLab)],
+    "A horizontal "+(kind==="stretch"?"stretch":"compression")+" by a factor of "+f+" "+stepTxt+". The period is \\(\\frac{2\\pi}{b} = "+perLab+"\\). The values are <b>"+optR(bLab,perLab)+"</b>.",
+    {trig:trig,mode:mode,kind:kind,f:f});
+});
+// LEVELBASIS: u5-shift-effect=taught procedure, multi-step
+E("u5-shift-effect",5,["7.24"],2,"gen",function(){
+  var trig=pick(["sin","cos"]);
+  var k=pick([-3.5,-2.5,-1.5,-0.5,0.5,1.5,2.5,3.5]);
+  var givenKind=pick(["minimum","maximum"]);
+  var given=(givenKind==="minimum"?k-1:k+1);
+  var otherKind=(givenKind==="minimum"?"maximum":"minimum");
+  var other=(givenKind==="minimum"?k+1:k-1);
+  var baseVal=(givenKind==="minimum"?"-1":"1");
+  var otherVal=(otherKind==="maximum"?"1":"-1");
+  function opt(kv,ov){return "\\(k = "+fmt(kv)+"\\), and the "+otherKind+" value is \\("+fmt(ov)+"\\)";}
+  var corr=opt(k,other);
+  var dis=[opt(given,other),
+           opt(k,given),
+           opt(givenKind==="minimum"?given-1:given+1,given)];
+  return mcq("The graph of \\(y = \\"+trig+" x + k\\) has "+givenKind+" value \\("+fmt(given)+"\\). What are the value of \\(k\\) and the "+otherKind+" value of the function?",
+    corr,dis,
+    "The base function \\(\\"+trig+" x\\) has "+givenKind+" value \\("+baseVal+"\\). Adding \\(k\\) shifts every point of the graph vertically, so the "+givenKind+" value of the shifted graph is \\("+baseVal+" + k\\). Setting \\("+baseVal+" + k = "+fmt(given)+"\\) gives \\(k = "+fmt(k)+"\\). The "+otherKind+" value is then \\("+otherVal+" + ("+fmt(k)+") = "+fmt(other)+"\\). The values are <b>"+corr+"</b>.",
+    {trig:trig,k:k,givenKind:givenKind,given:given});
+});
+// LEVELBASIS: u5-phase-effect=taught procedure, multi-step
+E("u5-phase-effect",5,["7.25"],2,"gen",function(){
+  var trig=pick(["sin","cos"]);
+  var b=pick([2,3]);
+  var h=pick(b===2?[15,30,45,60]:[10,20,30,40]);
+  var dir=pick(["right","left"]);
+  var odir=(dir==="right"?"left":"right");
+  var c=b*h;
+  var argStr=b+"x "+(dir==="right"?"- ":"+ ")+c+"^\\circ";
+  var factStr=b+"(x "+(dir==="right"?"- ":"+ ")+h+"^\\circ)";
+  var corr=h+"° to the "+dir;
+  var dis=[c+"° to the "+dir,h+"° to the "+odir,c+"° to the "+odir];
+  return mcq("What is the <b>phase shift</b> of \\(y = \\"+trig+"("+argStr+")\\)?",
+    corr,dis,
+    "Factor the coefficient of \\(x\\) out of the argument: \\("+argStr+" = "+factStr+"\\). In the form \\(\\"+trig+" b(x - h)\\), the value \\(h = "+(dir==="right"?h:-h)+"^\\circ\\) is the phase shift, and its sign sets the direction: the graph of \\(y = \\"+trig+" "+b+"x\\) is shifted "+h+"° to the "+dir+". The phase shift is <b>"+corr+"</b>.",
+    {trig:trig,b:b,h:h,dir:dir});
+});
+// LEVELBASIS: u5-characteristics-full=taught procedure, multi-step
+E("u5-characteristics-full",5,["7.27"],2,"gen",function(){
+  var trig=pick(["sin","cos"]);
+  var a=pick([2,3,2.5,0.5]),b=pick([2,0.5]),h=pick([-60,-45,-30,30,45,60]),k=pick([-3,-2,-1,1,2,3]);
+  var A=Math.abs(a),P=Math.round(360/b);
+  var bLab=(b===0.5?"\\frac{1}{2}":""+b);
+  var eq=u5Eq(a,trig,bLab,h,k);
+  function stmt(amp,per,phDeg,phDir,mid,rng){return "Amplitude \\("+amp+"\\); period \\("+per+"^\\circ\\); phase shift \\("+phDeg+"^\\circ\\) to the "+phDir+"; midline \\(y = "+mid+"\\); range \\("+rng+"\\)";}
+  var rngCorr="["+fmt(k-A)+", "+fmt(k+A)+"]";
+  var dirWord=(h>0?"right":"left"),odirWord=(h>0?"left":"right");
+  var corr=stmt(fmt(A),P,Math.abs(h),dirWord,k,rngCorr);
+  var variants=[stmt(fmt(2*A),P,Math.abs(h),dirWord,k,rngCorr),
+                stmt(fmt(A),Math.round(360*b),Math.abs(h),dirWord,k,rngCorr),
+                stmt(fmt(A),P,Math.abs(h),odirWord,k,rngCorr),
+                stmt(fmt(A),P,Math.abs(h),dirWord,-k,rngCorr),
+                stmt(fmt(A),P,Math.abs(h),dirWord,k,"["+fmt(-A)+", "+fmt(A)+"]")];
+  var dis=shuffle(variants).slice(0,3);
+  return mcq("Which list gives the <b>amplitude, period, phase shift, midline and range</b> of \\("+eq+"\\)?",
+    corr,dis,
+    "Read the parameters from the form \\(y = a\\"+trig+" b(x - h) + k\\): here \\(a = "+fmt(a)+"\\), \\(b = "+bLab+"\\), \\(h = "+h+"^\\circ\\) and \\(k = "+k+"\\). The amplitude is \\(|a| = "+fmt(A)+"\\). The period is \\(\\frac{360^\\circ}{b} = "+P+"^\\circ\\). The phase shift is \\("+Math.abs(h)+"^\\circ\\) to the "+dirWord+". The midline is \\(y = "+k+"\\), and the graph runs from \\("+k+" - "+fmt(A)+" = "+fmt(k-A)+"\\) up to \\("+k+" + "+fmt(A)+" = "+fmt(k+A)+"\\), so the range is \\("+rngCorr+"\\). The list is <b>"+corr+"</b>.",
+    {trig:trig,a:a,b:b,h:h,k:k});
+});
+// LEVELBASIS: u5-model-explain=taught procedure, multi-step
+E("u5-model-explain",5,["7.30"],2,"gen",function(){
+  var frames=[
+    {pairs:[[16.4,8.2],[15.8,7.4],[17.0,9.0]],per:"365 days",timing:"the day on which the longest day falls",
+     stem:"The number of hours of daylight in a northern community varies sinusoidally over the year. The longest day of the year has MAX hours of daylight and the shortest day has MIN hours. The cycle repeats every 365 days, and the longest day falls on day 172 of the year."},
+    {pairs:[[5.8,2.2],[6.4,2.4],[5.2,1.8]],per:"12 hours",timing:"the time of the first high tide",
+     stem:"The depth of water at a harbour varies sinusoidally as the tides come and go. The depth reaches a maximum of MAX m at high tide and a minimum of MIN m at low tide. The cycle repeats every 12 hours, and the first high tide of the day occurs 3 hours after midnight."},
+    {pairs:[[24.5,10.5],[26.4,12.2],[23.8,9.8]],per:"24 hours",timing:"the time at which the maximum occurs",
+     stem:"The temperature in a greenhouse varies sinusoidally over the course of a day. The temperature reaches a maximum of MAX degrees Celsius and a minimum of MIN degrees Celsius. The cycle repeats every 24 hours, and the maximum occurs at 3:00 PM."}
+  ];
+  var fr=pick(frames);
+  var pair=pick(fr.pairs);
+  var MAX=pair[0],MIN=pair[1],M=(MAX+MIN)/2,AV=(MAX-MIN)/2;
+  var stem=fr.stem.replace("MAX",fmt(MAX)).replace("MIN",fmt(MIN));
+  var midAmp="The greatest and least values fix the midline, \\(\\frac{"+fmt(MAX)+" + "+fmt(MIN)+"}{2} = "+fmt(M)+"\\) and the amplitude, \\(\\frac{"+fmt(MAX)+" - "+fmt(MIN)+"}{2} = "+fmt(AV)+"\\)";
+  var corr=midAmp+"; the length of the cycle fixes the period at "+fr.per+"; and "+fr.timing+" fixes the phase shift.";
+  var dis=[
+    "The greatest and least values fix the amplitude, \\(\\frac{"+fmt(MAX)+" + "+fmt(MIN)+"}{2} = "+fmt(M)+"\\) and the midline, \\(\\frac{"+fmt(MAX)+" - "+fmt(MIN)+"}{2} = "+fmt(AV)+"\\)"+"; the length of the cycle fixes the period at "+fr.per+"; and "+fr.timing+" fixes the phase shift.",
+    "The greatest value is itself the amplitude, "+fmt(MAX)+", and the least value is itself the midline, "+fmt(MIN)+"; the length of the cycle fixes the period at "+fr.per+"; and "+fr.timing+" fixes the phase shift.",
+    midAmp+"; "+fr.timing+" fixes the period, and the length of the cycle fixes the phase shift at "+fr.per+"."
+  ];
+  return mcq(stem+" Which statement correctly explains how the conditions in the situation determine the characteristics of the sinusoidal model?",
+    corr,dis,
+    "The midline sits halfway between the extremes: \\(\\frac{"+fmt(MAX)+" + "+fmt(MIN)+"}{2} = "+fmt(M)+"\\), and the amplitude is half the distance between them: \\(\\frac{"+fmt(MAX)+" - "+fmt(MIN)+"}{2} = "+fmt(AV)+"\\). The repeating cycle sets the period at "+fr.per+", and the phase shift is fixed by when the maximum occurs, here "+fr.timing+". The correct explanation gives <b>midline "+fmt(M)+" and amplitude "+fmt(AV)+" from the extremes, period "+fr.per+" from the cycle, and the phase shift from "+fr.timing+"</b>.",
+    {MAX:MAX,MIN:MIN,per:fr.per,timing:fr.timing});
+});
+// LEVELBASIS: u5-model-determine=taught procedure, multi-step
+E("u5-model-determine",5,["7.31"],2,"gen",function(){
+  var frame=pick(["rising","falling","minimum"]);
+  var D,AV,P,b,stem,fnLab;
+  if(frame==="rising"){
+    var pr=pick([[5.7,2.1],[6.4,1.6],[6.0,2.8]]);D=(pr[0]+pr[1])/2;AV=(pr[0]-pr[1])/2;P=pick([8,12]);b=360/P;fnLab="d";
+    stem="The depth of water at a pier varies sinusoidally with time. The depth ranges from "+fmt(pr[1])+" m at low tide to "+fmt(pr[0])+" m at high tide. At \\(t = 0\\) the depth is "+fmt(D)+" m and rising, and the pattern repeats every "+P+" hours.";
+  }else if(frame==="falling"){
+    var pr2=pick([[4.6,1.4],[5.2,2.0],[4.2,1.8]]);D=(pr2[0]+pr2[1])/2;AV=(pr2[0]-pr2[1])/2;P=pick([6,10]);b=360/P;fnLab="h";
+    stem="A buoy bobs up and down as waves pass, and its height above the seabed varies sinusoidally with time. The height ranges from "+fmt(pr2[1])+" m to "+fmt(pr2[0])+" m. At \\(t = 0\\) the height is "+fmt(D)+" m and falling, and the pattern repeats every "+P+" seconds.";
+  }else{
+    var pr3=pick([[26,2],[22,2],[30,4]]);D=(pr3[0]+pr3[1])/2;AV=(pr3[0]-pr3[1])/2;P=pick([20,24]);b=360/P;fnLab="h";
+    stem="A rider boards a Ferris wheel at its lowest point when \\(t = 0\\). The rider's height above the ground ranges from "+fmt(pr3[1])+" m to "+fmt(pr3[0])+" m, and the wheel completes one revolution every "+P+" minutes.";
+  }
+  function eqStr(sign,trig,bb,hh){
+    var arg=bb+"^\\circ t";
+    if(hh!==0)arg=bb+"^\\circ(t "+(hh>0?"- ":"+ ")+Math.abs(hh)+")";
+    return "\\("+fnLab+"(t) = "+fmt(D)+" "+(sign<0?"- ":"+ ")+fmt(AV)+"\\"+trig+"("+arg+")\\)";
+  }
+  var corr,dis,sol;
+  if(frame==="rising"){
+    corr=eqStr(1,"sin",b,0);
+    dis=[eqStr(1,"cos",b,0),eqStr(-1,"sin",b,0),eqStr(1,"sin",2*b,0)];
+    sol="The midline is the average of the extremes: \\(\\frac{"+fmt(pr[0])+" + "+fmt(pr[1])+"}{2} = "+fmt(D)+"\\), and the amplitude is \\(\\frac{"+fmt(pr[0])+" - "+fmt(pr[1])+"}{2} = "+fmt(AV)+"\\). One cycle takes "+P+" hours, so \\(b = \\frac{360^\\circ}{"+P+"} = "+b+"^\\circ\\) per hour. At \\(t = 0\\) the depth sits on the midline and is rising, which is exactly how a positive sine function starts, so no phase shift is needed. The model is <b>"+corr+"</b>.";
+  }else if(frame==="falling"){
+    corr=eqStr(-1,"sin",b,0);
+    dis=[eqStr(1,"sin",b,0),eqStr(-1,"cos",b,0),eqStr(-1,"sin",2*b,0)];
+    sol="The midline is the average of the extremes: \\(\\frac{"+fmt(pr2[0])+" + "+fmt(pr2[1])+"}{2} = "+fmt(D)+"\\), and the amplitude is \\(\\frac{"+fmt(pr2[0])+" - "+fmt(pr2[1])+"}{2} = "+fmt(AV)+"\\). One cycle takes "+P+" seconds, so \\(b = \\frac{360^\\circ}{"+P+"} = "+b+"^\\circ\\) per second. At \\(t = 0\\) the height sits on the midline and is falling, which is how a negative sine function starts, so the sine carries a negative sign and no phase shift is needed. The model is <b>"+corr+"</b>.";
+  }else{
+    corr=eqStr(1,"sin",b,P/4);
+    dis=[eqStr(1,"sin",b,-P/4),eqStr(1,"sin",b,0),eqStr(-1,"cos",b,0)];
+    sol="The midline is the average of the extremes: \\(\\frac{"+fmt(pr3[0])+" + "+fmt(pr3[1])+"}{2} = "+fmt(D)+"\\), and the amplitude is \\(\\frac{"+fmt(pr3[0])+" - "+fmt(pr3[1])+"}{2} = "+fmt(AV)+"\\). One revolution takes "+P+" minutes, so \\(b = \\frac{360^\\circ}{"+P+"} = "+b+"^\\circ\\) per minute. A sine function starts on its midline, and its minimum comes a quarter of a cycle earlier, so starting at the lowest point shifts the sine graph to the right by a quarter period, \\(\\frac{"+P+"}{4} = "+(P/4)+"\\) minutes. The model is <b>"+corr+"</b>.";
+  }
+  return mcq(stem+" Which <b>sine</b> function models the situation?",
+    corr,dis,sol,
+    {frame:frame,D:D,A:AV,P:P,b:b});
+});
+// LEVELBASIS: u5-general-solution-equation=taught procedure, multi-step
+E("u5-general-solution-equation",5,["7.38"],2,"gen",function(){
+  var SOLS={
+    "sin":{"1/2":[30,150],"-1/2":[210,330],"s32":[60,120],"-s32":[240,300],"s22":[45,135],"-s22":[225,315]},
+    "cos":{"1/2":[60,300],"-1/2":[120,240],"s32":[30,330],"-s32":[150,210],"s22":[45,315],"-s22":[135,225]}
+  };
+  var CLAB={"1/2":"\\frac{1}{2}","-1/2":"-\\frac{1}{2}","s32":"\\frac{\\sqrt{3}}{2}","-s32":"-\\frac{\\sqrt{3}}{2}","s22":"\\frac{\\sqrt{2}}{2}","-s22":"-\\frac{\\sqrt{2}}{2}"};
+  var trig=pick(["sin","cos"]),other=(trig==="sin"?"cos":"sin");
+  var b=pick([1,2]);
+  var ckey=pick(b===2?["1/2","-1/2","s32","-s32"]:["1/2","-1/2","s32","-s32","s22","-s22"]);
+  var th=SOLS[trig][ckey],step=Math.round(360/b);
+  var f1=th[0]/b,f2=th[1]/b;
+  function fam(v,s){return "\\(x = "+fmt(v)+"^\\circ + "+s+"^\\circ n\\)";}
+  function optStr(v1,v2,s){return fam(v1,s)+" or "+fam(v2,s);}
+  var corr=optStr(f1,f2,step);
+  var stepWrong=(b===1?180:360);
+  var g2=SOLS[other][ckey][1]/b;
+  var negkey=(ckey.charAt(0)==="-"?ckey.slice(1):("-"+ckey));
+  var nth=SOLS[trig][negkey];
+  var dis=[optStr(f1,f2,stepWrong),
+           optStr(f1,g2,step),
+           optStr(nth[0]/b,nth[1]/b,step)];
+  var sols=[f1,f2];
+  if(b===2)sols=sols.concat([f1+180,f2+180]);
+  sols.sort(function(p,q){return p-q;});
+  var eqLab="\\"+trig+" "+(b===1?"":b)+"x";
+  var onTurn;
+  if(b===1){
+    onTurn="\\("+eqLab+" = "+CLAB[ckey]+"\\) when \\(x = "+th[0]+"^\\circ\\) or \\("+th[1]+"^\\circ\\)";
+  }else{
+    onTurn="\\("+eqLab+" = "+CLAB[ckey]+"\\) when \\("+b+"x = "+th[0]+"^\\circ, "+th[1]+"^\\circ, "+(th[0]+360)+"^\\circ\\) or \\("+(th[1]+360)+"^\\circ\\), that is, when \\(x = "+sols.map(function(v){return fmt(v);}).join("^\\circ, ")+"^\\circ\\)";
+  }
+  return mcq("What is the <b>general solution</b>, in degrees, of \\("+eqLab+" = "+CLAB[ckey]+"\\)?",
+    corr,dis,
+    "The solutions of \\("+eqLab+" = "+CLAB[ckey]+"\\) are exactly the zeros of the corresponding function \\(y = "+eqLab+" - "+CLAB[ckey]+"\\). On \\([0^\\circ, 360^\\circ)\\), "+onTurn+". The zeros repeat every \\("+step+"^\\circ\\), the period of the function, so two families generate all of them: <b>"+corr+"</b>, where \\(n\\) is any integer.",
+    {trig:trig,b:b,ckey:ckey});
 });
