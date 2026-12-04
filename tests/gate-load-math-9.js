@@ -29,10 +29,13 @@
      taking the unit's Level 3 MC pool from 2 entries to 3
      against its 2-item Level 3 band and closing the
      structural repeat of u2-best-estimate-side: 335 entries
-     in per-unit counts 51/43/41/35/44/27/34/22/38. Its CR_MARKS manifest equals
-     the standalone bank source's own CR_MARKS literal plus the
-     two Option 1 additions (111 keys; 45 at 2 marks and 66
-     at 3).
+     in per-unit counts 51/43/41/35/44/27/34/22/38; the November
+     19, 2026 bimodal build then added three Unit 8 entries and
+     moved three entries out of the CR manifest, for 338 entries
+     in per-unit counts 51/43/41/35/44/27/34/25/38. Its CR_MARKS
+     manifest equals the standalone bank source's own CR_MARKS
+     literal plus the two Option 1 additions, less the build's
+     three removals (108 keys; 42 at 2 marks and 66 at 3).
    - Every entry carries both staged hints (the bank's E is
      called with the hint pair; the shell's E stores them as
      hint1/hint2, as the standalone's does).
@@ -41,6 +44,7 @@
      entry uses an unregistered code.
    - Every entry generates 25 clean questions; a multiple-choice
      draw carries exactly 4 options and full per-answer feedback. */
+/* Pin update, November 20, 2026 (Phase B written backfill): census pins updated for the one written entry added to Unit 9 (bank 339, CR manifest 109 keys, 43 entries at 2 marks, Unit 9 count 39); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
 const fs = require("fs");
 const ROOT = process.env.HOME + "/workspace/review-app-unified";
 let pass = 0, fail = 0;
@@ -95,40 +99,65 @@ const CR = window.__BANK_CRMARKS || {};
 if (typeof globalThis.CR_MARKS === "undefined") globalThis.CR_MARKS = CR;
 
 ok(Object.keys(C.units).length === 9, "UNITS has 9 units, saw " + Object.keys(C.units).length);
-ok(Object.keys(C.indicators).length === 108, "INDICATORS has 108 codes, saw " + Object.keys(C.indicators).length);
+/* Pin update, November 26, 2026 (Math 9 guide audit, Jason's ruling 5): indicators
+   11.7 to 11.10 ruled out of scope as project outcomes (assessed through the data
+   project, not on any test; the Math 2201 Unit 9 call). Registry 108 to 104 codes
+   and placements; the four recognition entries serving them removed (bank 337 to
+   333, Unit 9 39 to 35, CR manifest 263 to 260, split 174/89 to 171/89). The PK
+   centre-measures and graphing-data entries keep their skills with no indicator
+   tag. No bank content was changed to fit this gate. */
+ok(Object.keys(C.indicators).length === 104, "INDICATORS has 104 codes, saw " + Object.keys(C.indicators).length);
 ok(C.units[1] === "Rational Numbers", "Unit 1 is Rational Numbers, saw " + C.units[1]);
 ok(C.units[9] === "Probability and Statistics", "Unit 9 is Probability and Statistics, saw " + C.units[9]);
 const placements = Object.values(C.unitInd).reduce((n, a) => n + a.length, 0);
-ok(placements === 108, "UNIT_IND has 108 placements, saw " + placements);
+ok(placements === 104, "UNIT_IND has 104 placements, saw " + placements);
 
-ok(BANK.length === 335, "bank registers 335 entries, saw " + BANK.length);
+/* Pin update, November 26, 2026 (Math 9 guide audit, Jason's ruling 2): two Unit 2
+   single-solid surface area entries removed as duplicates of existing PK entries
+   (bank 339 to 337, CR manifest 265 to 263, split 175/90 to 174/89, Unit 2 43 to 41);
+   u1-gap-mean-target-cr and u9-gap-complement-pct-cr PK-flagged in place. No bank
+   content was changed to fit this gate. */
+/* Pin update, December 3, 2026 (Level 2 lane, Math 9 Unit 3 deepening): six new
+   Level 2 entries, one for each Unit 3 code that had no Level 2 carrier (3.4, 3.6,
+   3.7, 3.9, 3.10, 3.11): bank 333 to 339, Unit 3 41 to 47, CR manifest 260 to 266,
+   split 171/89 to 175/91. No bank content was changed to fit this gate. */
+ok(BANK.length === 339, "bank registers 339 entries, saw " + BANK.length);
 const perUnit = {};
 BANK.forEach(e => { perUnit[e.unit] = (perUnit[e.unit] || 0) + 1; });
-const wantPerUnit = { 1: 51, 2: 43, 3: 41, 4: 35, 5: 44, 6: 27, 7: 34, 8: 22, 9: 38 };
+const wantPerUnit = { 1: 51, 2: 41, 3: 47, 4: 35, 5: 44, 6: 27, 7: 34, 8: 25, 9: 35 };
 Object.keys(wantPerUnit).forEach(u =>
   ok(perUnit[u] === wantPerUnit[u], "Unit " + u + " has " + wantPerUnit[u] + " entries, saw " + perUnit[u]));
 
-ok(Object.keys(CR).length === 111, "CR_MARKS manifest has 111 keys, saw " + Object.keys(CR).length);
+/* Pin update, November 20, 2026 (reverse bimodal registration, Grade 9): census pins updated to the bank after the registration of the 156 strippable entries (122 class a, 34 class b, 336 marks) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathematics 9: CR manifest 265 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+ok(Object.keys(CR).length === 266, "CR_MARKS manifest has 266 keys, saw " + Object.keys(CR).length);
 const ids = new Set(BANK.map(e => e.id));
 ok(Object.keys(CR).every(k => ids.has(k)), "every CR key is a bank entry id");
 const at2 = Object.values(CR).filter(v => v === 2).length;
 const at3 = Object.values(CR).filter(v => v === 3).length;
-ok(at2 === 45 && at3 === 66, "CR marks split 45 at 2 and 66 at 3 (the standalone literal's own split plus the Option 1 pair at 3 each), saw " + at2 + "/" + at3);
+ok(at2 === 175 && at3 === 91, "CR marks split 175 at 2 and 91 at 3 (the standalone literal's own split plus the Option 1 pair at 3 each, less the three entries the bimodal build moved out of the manifest at 2 marks each, plus the Phase B backfill entry at 2 marks, plus the Level 2 lane's four 2-mark and two 3-mark Unit 3 entries of December 3, 2026), saw " + at2 + "/" + at3);
 
 const noHint = BANK.filter(e => !e.hint1 || e.hint1.length <= 3 || !e.hint2 || e.hint2.length <= 3).length;
 ok(noHint === 0, "every entry carries a non-empty hint1 and hint2, saw " + noHint + " without");
 
+/* Coverage counting rule, November 26, 2026 (Jason's ruling: prior
+   knowledge must not count toward indicator coverage): coverage and
+   placements count regular entries only, as in gate-load-math-8.js
+   since the D5 tightening. An entry is prior knowledge if it carries
+   pkFlag. The unregistered-code check below still counts every entry.
+   Measured the same day: no indicator or placement in this bank rests
+   only on PK entries, so this gate's outcome is unchanged. */
 const covered = new Set();
-BANK.forEach(e => e.indicators.forEach(c => covered.add(c)));
-ok(Object.keys(C.indicators).every(c => covered.has(c)), "every indicator code has at least one entry");
+BANK.forEach(e => { if (!e.pkFlag) e.indicators.forEach(c => covered.add(c)); });
+const uncoveredCodes = Object.keys(C.indicators).filter(c => !covered.has(c));
+ok(uncoveredCodes.length === 0, "every indicator code has at least one regular (non-PK) entry, uncovered: " + uncoveredCodes.join(","));
 const unregistered = new Set();
 BANK.forEach(e => e.indicators.forEach(c => { if (!C.indicators[c]) unregistered.add(c); }));
 ok(unregistered.size === 0, "no entry uses an unregistered indicator code, saw " + [...unregistered].join(","));
-let barePlacements = 0;
+const bareList = [];
 Object.keys(C.unitInd).forEach(u => C.unitInd[u].forEach(c => {
-  if (!BANK.some(e => e.unit === +u && e.indicators.includes(c))) barePlacements++;
+  if (!BANK.some(e => !e.pkFlag && e.unit === +u && e.indicators.includes(c))) bareList.push(u + ":" + c);
 }));
-ok(barePlacements === 0, "every UNIT_IND placement has an entry in its unit, saw " + barePlacements + " bare");
+ok(bareList.length === 0, "every UNIT_IND placement has a regular (non-PK) entry in its unit, bare: " + bareList.join(","));
 
 let genFail = 0, optFail = 0, fbFail = 0, draws = 0;
 for (const e of BANK) {

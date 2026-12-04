@@ -4,12 +4,28 @@
 // CRMARKS: u3-zero-pattern=2
 // CRMARKS: u3-paren-powers-set=2
 // CRMARKS: u3-error-two-laws=3
+// Level 2 lane build, December 3, 2026 (Unit 3 deepening: one new
+// Level 2 entry for each Unit 3 code that had no Level 2 carrier).
+// CRMARKS: u3-cube-volume-face=2
+// CRMARKS: u3-expansion-value=2
+// CRMARKS: u3-repeated-to-value=2
+// CRMARKS: u3-pattern-then-sum=2
+// CRMARKS: u3-evaluate-two-bases=3
+// CRMARKS: u3-test-the-claim=3
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // BIMODAL: u3-evaluate-power-neg=a
 // BIMODAL: u3-power-model-var=b
 // BIMODAL: u3-zero-pattern=a
 // BIMODAL: u3-paren-powers-set=a
 // BIMODAL: u3-error-two-laws=a
+// Level 2 lane build, December 3, 2026: bimodal classes for the same
+// six entries (u3-evaluate-two-bases is numeric response and carries
+// CR marks only, like u3-two-laws-evaluate).
+// BIMODAL: u3-cube-volume-face=b
+// BIMODAL: u3-expansion-value=b
+// BIMODAL: u3-repeated-to-value=b
+// BIMODAL: u3-pattern-then-sum=a
+// BIMODAL: u3-test-the-claim=b
 // Math 9 Unit 3 top-up tranche (November 7, 2026) question bank
 // Cut verbatim from the standalone bank source
 // (math-9-review/bank-src.js, lines 1847 to 2327).
@@ -511,3 +527,152 @@ E("u3-error-two-laws", 3, ["3.15"], 2, "gen", function () {
     { mode: "topup-error-" + fam + "-" + err, a: a, m: m, n: n, p: p });
 }, ["Redo the simplification yourself, one law at a time, before you look at the choices.", "Start with the power of a power, then apply the second law to your own result."]);
 
+
+/* Level 2 lane build, December 3, 2026 (Unit 3 deepening): one new
+   Level 2 entry for each Unit 3 code that had no Level 2 carrier
+   (3.4, 3.6, 3.7, 3.9, 3.10, 3.11). Each entry works the code's
+   taught treatment in two steps, at Level 2. */
+// LEVELBASIS: u3-cube-volume-face=read one power model two ways (the cube power for the volume, the square power for one face) and evaluate both readings (3.4)
+E("u3-cube-volume-face", 3, ["3.4"], 2, "gen", function () {
+  var b = ri(2, 4);
+  var vol = b * b * b, face = b * b;
+  var volFirst = Math.random() < 0.5;
+  function pair(v, f) { return volFirst ? v + " cubic units and " + f + " square units" : f + " square units and " + v + " cubic units"; }
+  var prompt = "The model shows a cube with edge " + b + " units. " + (volFirst ? "What is the volume of the cube, and what is the area of one face?" : "What is the area of one face of the cube, and what is the volume of the cube?");
+  var q = mcq(prompt,
+    { t: pair(vol, face), fb: "Correct. The edge is the base: three dimensions give the volume and two give the area of one face." },
+    [
+      { t: pair(face, vol), fb: "That swaps the two values. The volume uses the edge three times, and the area of one face uses it twice." },
+      { t: pair(3 * b, face), fb: "That adds the edge three times for the volume. Volume multiplies the edge by itself three times." },
+      { t: pair(vol, b * (b - 1)), fb: "That works out the area of one face wrongly. One face is a square region, so multiply the edge by itself." }
+    ],
+    "Read the base from the edge and the exponent from the dimensions: \\[ \\begin{aligned} \\text{volume} &= " + b + "\\times " + b + "\\times " + b + " = " + vol + " \\\\ \\text{area of one face} &= " + b + "\\times " + b + " = " + face + " \\end{aligned} \\] The volume is the cube power \\(" + b + "^{3}\\) and the area of one face is the square power \\(" + b + "^{2}\\). So the two values are <b>" + pair(vol, face) + "</b>.",
+    { mode: "cube-volume-face", b: b, volFirst: volFirst });
+  return u3tFig(q, u3tCube(b, "units"));
+}, ["Read the edge of the cube first. That edge is the base for both powers.", "Count the dimensions: three for the volume of the cube, two for the area of one face."]);
+
+// LEVELBASIS: u3-expansion-value=express a power as repeated multiplication, then evaluate the expansion (3.6)
+E("u3-expansion-value", 3, ["3.6"], 2, "gen", function () {
+  var neg = Math.random() < 0.5;
+  var b = neg ? ri(2, 5) : ri(2, 9), e = ri(2, 4);
+  var base = neg ? -b : b, val = Math.pow(base, e);
+  var factor = neg ? "(-" + b + ")" : "" + b;
+  var powerInner = factor + "^{" + e + "}";
+  function expOf(count) { var parts = []; for (var i = 0; i < count; i++) parts.push(factor); return parts.join("\\times "); }
+  function opt(count, v) { return "\\(" + expOf(count) + " = " + fmt(v) + "\\)"; }
+  return mcq("What is \\(" + powerInner + "\\) written as repeated multiplication, and what is its value?",
+    { t: opt(e, val), fb: "Correct. The base repeats as many times as the exponent says, and the expansion multiplies to the value shown." },
+    [
+      { t: opt(e - 1, val), fb: "That uses one factor too few. Count the exponent." },
+      { t: opt(e + 1, val), fb: "That uses one factor too many. Count the exponent." },
+      { t: opt(e, -val), fb: "That has the wrong sign for the value. Multiply the factors in the expansion to check." }
+    ],
+    "The base is \\(" + factor + "\\) and the exponent is \\(" + e + "\\), so write the base as a factor \\(" + e + "\\) times and multiply: \\[ \\begin{aligned} " + powerInner + " &= " + expOf(e) + " \\\\ &= " + fmt(val) + " \\end{aligned} \\] So the repeated multiplication and its value are <b>" + opt(e, val) + "</b>.",
+    { mode: "expansion-value-" + (neg ? "neg" : "pos"), b: b, e: e });
+}, ["Write the base as a factor the number of times the exponent says.", "Multiply the factors in your expansion one pair at a time to get the value."]);
+
+// LEVELBASIS: u3-repeated-to-value=express repeated multiplication as a single power, then evaluate the power (3.7)
+E("u3-repeated-to-value", 3, ["3.7"], 2, "gen", function () {
+  var neg = Math.random() < 0.5;
+  var b = neg ? ri(2, 6) : ri(2, 7), c = ri(2, 4);
+  while (b === c) { b = neg ? ri(2, 6) : ri(2, 7); }
+  var base = neg ? -b : b, val = Math.pow(base, c);
+  var factor = neg ? "(-" + b + ")" : "" + b;
+  var shown = u3tMult(factor, c);
+  var powerInner = factor + "^{" + c + "}";
+  var swapFactor = neg ? "(-" + c + ")" : "" + c;
+  var swapInner = swapFactor + "^{" + b + "}";
+  var swapVal = Math.pow(neg ? -c : c, b);
+  var upInner = factor + "^{" + (c + 1) + "}";
+  return mcq("What is " + shown + " written as a single power, and what is its value?",
+    { t: "\\(" + powerInner + " = " + fmt(val) + "\\)", fb: "Correct. The repeated factor is the base, the count is the exponent, and the power multiplies to the value shown." },
+    [
+      { t: "\\(" + swapInner + " = " + fmt(swapVal) + "\\)", fb: "That swaps the base and the count of factors." },
+      { t: "\\(" + powerInner + " = " + fmt(-val) + "\\)", fb: "That has the wrong sign for the value. Multiply the factors shown to check." },
+      { t: "\\(" + upInner + " = " + fmt(Math.pow(base, c + 1)) + "\\)", fb: "That adds one to the exponent. Count the factors shown." }
+    ],
+    "There are \\(" + c + "\\) factors, and each factor is \\(" + factor + "\\), so the power is \\(" + powerInner + "\\). Multiply it out: \\[ \\begin{aligned} " + shown.replace("\\(", "").replace("\\)", "") + " &= " + fmt(val) + " \\end{aligned} \\] So the single power and its value are <b>\\(" + powerInner + " = " + fmt(val) + "\\)</b>.",
+    { mode: "repeated-to-value-" + (neg ? "neg" : "pos"), b: b, c: c });
+}, ["Count the factors first. That count becomes the exponent.", "Write the repeated factor as the base, then multiply the factors to get the value."]);
+
+// LEVELBASIS: u3-pattern-then-sum=continue the division pattern to show a0 = 1, then combine with the square value from the pattern (3.9)
+E("u3-pattern-then-sum", 3, ["3.9"], 2, "gen", function () {
+  var neg = Math.random() < 0.5;
+  var a = neg ? ri(2, 6) : ri(2, 9);
+  var base = neg ? -a : a;
+  var baseTxt = neg ? "(-" + a + ")" : "" + a;
+  var v3 = Math.pow(base, 3), v2 = Math.pow(base, 2), v1 = base;
+  var key = 1 + v2;
+  var ds = u3Pick3(key, [
+    { v: v2, fb: "That leaves out the zero power. The pattern gives \\(" + baseTxt + "^{0}=1\\), and it still counts." },
+    { v: v2 + a, fb: "That uses the base for the zero power. Continue the pattern: the first power divided by the base gives 1." },
+    { v: v2 - 1, fb: "That subtracts the value of the zero power. The pattern gives 1, and the question adds the two values." },
+    { v: 2 * v2, fb: "That uses the square value for both powers. The zero power is 1, not the square value." }
+  ]);
+  return mcq("A pattern shows \\(" + baseTxt + "^{3}=" + fmt(v3) + "\\), \\(" + baseTxt + "^{2}=" + fmt(v2) + "\\) and \\(" + baseTxt + "^{1}=" + fmt(v1) + "\\). Each step down divides by \\(" + baseTxt + "\\). What is \\(" + baseTxt + "^{0}+" + baseTxt + "^{2}\\)?",
+    { t: fmt(key), fb: "Correct. The pattern gives the zero power as 1, and adding the square value gives the total." }, ds,
+    "Continue the pattern one more step: \\[ \\begin{aligned} " + baseTxt + "^{1}\\div " + baseTxt + " &= " + fmt(v1) + "\\div " + baseTxt + " \\\\ &= 1 \\end{aligned} \\] So \\(" + baseTxt + "^{0}=1\\). Add the square value from the pattern: \\[ \\begin{aligned} " + baseTxt + "^{0}+" + baseTxt + "^{2} &= 1+" + fmt(v2) + " \\\\ &= " + fmt(key) + " \\end{aligned} \\] So the sum is <b>" + fmt(key) + "</b>.",
+    { mode: "pattern-then-sum-" + (neg ? "neg" : "pos"), a: a });
+}, ["Continue the pattern one step past the first power to find the zero power.", "Find the zero power first, then add the square value shown in the pattern."]);
+
+// LEVELBASIS: u3-evaluate-two-bases=evaluate two powers with different bases, then multiply their values (3.10)
+E("u3-evaluate-two-bases", 3, ["3.10"], 2, "gen", function () {
+  var tuples = [];
+  for (var a = 2; a <= 6; a++) for (var m = 2; m <= 3; m++) for (var b = 2; b <= 6; b++) for (var n = 2; n <= 3; n++) {
+    if (a === b) continue;
+    if (Math.pow(a, m) * Math.pow(b, n) <= 20000) { tuples.push([a, m, b, n, 1]); tuples.push([a, m, b, n, -1]); }
+  }
+  var t = pick(tuples), a2 = t[0], mm = t[1], b2 = t[2], nn = t[3], sgn = t[4];
+  var A = sgn * a2, v1 = Math.pow(A, mm), v2 = Math.pow(b2, nn), val = v1 * v2;
+  var aTxt = sgn < 0 ? "(-" + a2 + ")" : "" + a2;
+  function expOf(f, c) { var parts = []; for (var i = 0; i < c; i++) parts.push(f); return parts.join("\\times "); }
+  return numq("Evaluate \\(" + aTxt + "^{" + mm + "}\\times " + b2 + "^{" + nn + "}\\).", val, 0,
+    "The bases are different, so no exponent law combines them. Evaluate each power on its own first: \\[ \\begin{aligned} " + aTxt + "^{" + mm + "} &= " + expOf(aTxt, mm) + " = " + fmt(v1) + " \\\\ " + b2 + "^{" + nn + "} &= " + expOf("" + b2, nn) + " = " + fmt(v2) + " \\\\ " + fmt(v1) + "\\times " + fmt(v2) + " &= " + fmt(val) + " \\end{aligned} \\] So the value is <b>" + fmt(val) + "</b>.",
+    { mode: "evaluate-two-bases", a: A, m: mm, b: b2, n: nn });
+}, ["The bases are different, so work out each power on its own.", "Expand the first power, then the second, then multiply the two values."]);
+
+// LEVELBASIS: u3-test-the-claim=explain an exponent law from the count of factors in its repeated multiplication expansion (3.11)
+E("u3-test-the-claim", 3, ["3.11"], 2, "gen", function () {
+  var law = pick(["product", "quotient", "power"]);
+  var a = ri(2, 9), m, n, count, exprInner, prompt, solBody, ds;
+  function expOf(c) { var parts = []; for (var i = 0; i < c; i++) parts.push("" + a); return parts.join("\\times "); }
+  function opt(c, e) { return c + " factors, \\(" + a + "^{" + e + "}\\)"; }
+  if (law === "product") {
+    m = ri(2, 5); n = ri(2, 5); if (m === 2 && n === 2) n = 3; count = m + n;
+    exprInner = a + "^{" + m + "}\\times " + a + "^{" + n + "}";
+    prompt = "To explain the product law, a student expands \\(" + exprInner + "\\) as repeated multiplication. How many factors of \\(" + a + "\\) does the expansion have, and what single power is equal to \\(" + exprInner + "\\)?";
+    solBody = "Expand both powers and count every factor: \\[ \\begin{aligned} " + exprInner + " &= " + expOf(m) + "\\times " + expOf(n) + " \\\\ &= " + a + "^{" + count + "} \\end{aligned} \\] There are \\(" + count + "\\) factors of \\(" + a + "\\) in the expansion. This is the product law: multiplying powers with the same base adds the exponents.";
+    ds = [
+      { t: opt(m * n, m * n), fb: "That multiplies the exponents. Count the factors in the expansion instead." },
+      { t: opt(count, m * n), fb: "The count is right, but the single power does not multiply the exponents. The count itself is the new exponent." },
+      { t: opt(m * n, count), fb: "The single power is right, but its exponent comes from counting the factors, not from multiplying." }
+    ];
+  } else if (law === "quotient") {
+    m = ri(3, 6); n = ri(2, 4); if (n >= m - 1) n = m - 2;
+    count = m - n;
+    exprInner = a + "^{" + m + "}\\div " + a + "^{" + n + "}";
+    prompt = "To explain the quotient law, a student expands \\(" + exprInner + "\\) as repeated multiplication and cancels the factors that appear in both the top and the bottom. How many factors of \\(" + a + "\\) are left, and what single power is equal to \\(" + exprInner + "\\)?";
+    solBody = "Expand the top and the bottom, then cancel the \\(" + n + "\\) factors that appear in both: \\[ \\begin{aligned} " + exprInner + " &= \\frac{" + expOf(m) + "}{" + expOf(n) + "} \\\\ &= " + a + "^{" + count + "} \\end{aligned} \\] There are \\(" + count + "\\) factors of \\(" + a + "\\) left. This is the quotient law: dividing powers with the same base subtracts the exponents.";
+    ds = [
+      { t: opt(m + n, m + n), fb: "That adds the exponents. Cancel the matching factors, then count what is left." },
+      { t: opt(count, m + n), fb: "The count left over is right, but the single power subtracts the exponents instead of adding them." },
+      { t: opt(m * n, m * n), fb: "That multiplies the exponents. Expand the top and the bottom, then cancel." }
+    ];
+  } else {
+    m = ri(2, 4); n = ri(2, 3); if (m === 2 && n === 2) n = 3; count = m * n;
+    exprInner = "(" + a + "^{" + m + "})^{" + n + "}";
+    var groups = [];
+    for (var g = 0; g < n; g++) groups.push("(" + expOf(m) + ")");
+    prompt = "To explain the power of a power law, a student expands \\(" + exprInner + "\\) as repeated multiplication. How many factors of \\(" + a + "\\) does the expansion have, and what single power is equal to \\(" + exprInner + "\\)?";
+    solBody = "The outer exponent gives \\(" + n + "\\) groups of \\(" + m + "\\) factors: \\[ \\begin{aligned} " + exprInner + " &= " + groups.join("\\times ") + " \\\\ &= " + a + "^{" + count + "} \\end{aligned} \\] There are \\(" + count + "\\) factors of \\(" + a + "\\) in the expansion. This is the power of a power law: a power of a power multiplies the exponents.";
+    ds = [
+      { t: opt(m + n, m + n), fb: "That adds the exponents. The expansion has repeated groups of factors, so multiply to count them." },
+      { t: opt(count, m + n), fb: "The count is right, but the single power multiplies the exponents instead of adding them." },
+      { t: opt(m + n, count), fb: "The single power is right, but its exponent comes from the groups of factors, not from adding." }
+    ];
+  }
+  return mcq(prompt,
+    { t: opt(count, count), fb: "Correct. Counting the factors in the expansion gives the exponent of the single power." }, ds,
+    solBody + " So the answer is <b>" + opt(count, count) + "</b>.",
+    { mode: "claim-" + law, a: a, m: m, n: n });
+}, ["Expand each power fully as repeated multiplication before you count anything.", "Count the factors of the base in the expansion. That count is the exponent of the single power."]);

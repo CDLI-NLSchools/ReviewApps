@@ -6,6 +6,14 @@
 // CRMARKS: u3-zero-pattern=2
 // CRMARKS: u3-paren-powers-set=2
 // CRMARKS: u3-error-two-laws=3
+// Level 2 lane build, December 3, 2026 (Unit 3 deepening: one new
+// Level 2 entry for each Unit 3 code that had no Level 2 carrier).
+// CRMARKS: u3-cube-volume-face=2
+// CRMARKS: u3-expansion-value=2
+// CRMARKS: u3-repeated-to-value=2
+// CRMARKS: u3-pattern-then-sum=2
+// CRMARKS: u3-evaluate-two-bases=3
+// CRMARKS: u3-test-the-claim=3
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // BIMODAL: u3-repeated-product-form=b
 // BIMODAL: u3-power-from-product=a
@@ -14,6 +22,14 @@
 // BIMODAL: u3-zero-pattern=a
 // BIMODAL: u3-paren-powers-set=a
 // BIMODAL: u3-error-two-laws=a
+// Level 2 lane build, December 3, 2026: bimodal classes for the same
+// six entries (u3-evaluate-two-bases is numeric response and carries
+// CR marks only, like u3-two-laws-evaluate).
+// BIMODAL: u3-cube-volume-face=b
+// BIMODAL: u3-expansion-value=b
+// BIMODAL: u3-repeated-to-value=b
+// BIMODAL: u3-pattern-then-sum=a
+// BIMODAL: u3-test-the-claim=b
 // Math 9 (French) Unit 3 top-up question bank
 // Cut verbatim from the standalone bank source
 // (math-9-review-fr/bank-src.js, lines 1991 to 2471).
@@ -516,3 +532,152 @@ E("u3-error-two-laws", 3, ["3.15"], 2, "gen", function () {
     { mode: "topup-error-" + fam + "-" + err, a: a, m: m, n: n, p: p });
 }, ["Refais la simplification toi-même, une loi à la fois, avant de regarder les choix.", "Commence par la puissance d'une puissance, puis applique la deuxième loi à ton propre résultat."]);
 
+
+/* Level 2 lane build, December 3, 2026 (Unit 3 deepening): one new
+   Level 2 entry for each Unit 3 code that had no Level 2 carrier
+   (3.4, 3.6, 3.7, 3.9, 3.10, 3.11). Each entry works the code's
+   taught treatment in two steps, at Level 2. */
+// LEVELBASIS: u3-cube-volume-face=read one power model two ways (the cube power for the volume, the square power for one face) and evaluate both readings (3.4)
+E("u3-cube-volume-face", 3, ["3.4"], 2, "gen", function () {
+  var b = ri(2, 4);
+  var vol = b * b * b, face = b * b;
+  var volFirst = Math.random() < 0.5;
+  function pair(v, f) { return volFirst ? v + " unités cubes et " + f + " unités carrées" : f + " unités carrées et " + v + " unités cubes"; }
+  var prompt = "Le modèle montre un cube d'arête " + b + " unités. " + (volFirst ? "Quel est le volume du cube, et quelle est l'aire d'une face ?" : "Quelle est l'aire d'une face du cube, et quel est le volume du cube ?");
+  var q = mcq(prompt,
+    { t: pair(vol, face), fb: "Exact. L'arête est la base : trois dimensions donnent le volume et deux donnent l'aire d'une face." },
+    [
+      { t: pair(face, vol), fb: "Cela échange les deux valeurs. Le volume utilise l'arête trois fois, et l'aire d'une face l'utilise deux fois." },
+      { t: pair(3 * b, face), fb: "Cela additionne l'arête trois fois pour le volume. Le volume multiplie l'arête par elle-même trois fois." },
+      { t: pair(vol, b * (b - 1)), fb: "Cela calcule mal l'aire d'une face. Une face est une région carrée, donc multiplie l'arête par elle-même." }
+    ],
+    "Lis la base à partir de l'arête et l'exposant à partir des dimensions : \\[ \\begin{aligned} \\text{volume} &= " + b + "\\times " + b + "\\times " + b + " = " + vol + " \\\\ \\text{aire d'une face} &= " + b + "\\times " + b + " = " + face + " \\end{aligned} \\] Le volume est la puissance cube \\(" + b + "^{3}\\) et l'aire d'une face est la puissance carrée \\(" + b + "^{2}\\). Donc les deux valeurs sont <b>" + pair(vol, face) + "</b>.",
+    { mode: "cube-volume-face", b: b, volFirst: volFirst });
+  return u3tFig(q, u3tCube(b, "unités"));
+}, ["Lis d'abord l'arête du cube. Cette arête est la base des deux puissances.", "Compte les dimensions : trois pour le volume du cube, deux pour l'aire d'une face."]);
+
+// LEVELBASIS: u3-expansion-value=express a power as repeated multiplication, then evaluate the expansion (3.6)
+E("u3-expansion-value", 3, ["3.6"], 2, "gen", function () {
+  var neg = Math.random() < 0.5;
+  var b = neg ? ri(2, 5) : ri(2, 9), e = ri(2, 4);
+  var base = neg ? -b : b, val = Math.pow(base, e);
+  var factor = neg ? "(-" + b + ")" : "" + b;
+  var powerInner = factor + "^{" + e + "}";
+  function expOf(count) { var parts = []; for (var i = 0; i < count; i++) parts.push(factor); return parts.join("\\times "); }
+  function opt(count, v) { return "\\(" + expOf(count) + " = " + fmtD(v) + "\\)"; }
+  return mcq("Comment écrit-on \\(" + powerInner + "\\) comme multiplication répétée, et quelle est sa valeur ?",
+    { t: opt(e, val), fb: "Exact. La base se répète autant de fois que l'exposant l'indique, et la multiplication donne la valeur montrée." },
+    [
+      { t: opt(e - 1, val), fb: "Cela utilise un facteur de moins. Compte l'exposant." },
+      { t: opt(e + 1, val), fb: "Cela utilise un facteur de trop. Compte l'exposant." },
+      { t: opt(e, -val), fb: "Cela donne le mauvais signe pour la valeur. Multiplie les facteurs de la multiplication pour vérifier." }
+    ],
+    "La base est \\(" + factor + "\\) et l'exposant est \\(" + e + "\\), donc écris la base comme facteur \\(" + e + "\\) fois et multiplie : \\[ \\begin{aligned} " + powerInner + " &= " + expOf(e) + " \\\\ &= " + fmtD(val) + " \\end{aligned} \\] Donc la multiplication répétée et sa valeur sont <b>" + opt(e, val) + "</b>.",
+    { mode: "expansion-value-" + (neg ? "neg" : "pos"), b: b, e: e });
+}, ["Écris la base comme facteur autant de fois que l'exposant l'indique.", "Multiplie les facteurs de ta multiplication deux à la fois pour obtenir la valeur."]);
+
+// LEVELBASIS: u3-repeated-to-value=express repeated multiplication as a single power, then evaluate the power (3.7)
+E("u3-repeated-to-value", 3, ["3.7"], 2, "gen", function () {
+  var neg = Math.random() < 0.5;
+  var b = neg ? ri(2, 6) : ri(2, 7), c = ri(2, 4);
+  while (b === c) { b = neg ? ri(2, 6) : ri(2, 7); }
+  var base = neg ? -b : b, val = Math.pow(base, c);
+  var factor = neg ? "(-" + b + ")" : "" + b;
+  var shown = u3tMult(factor, c);
+  var powerInner = factor + "^{" + c + "}";
+  var swapFactor = neg ? "(-" + c + ")" : "" + c;
+  var swapInner = swapFactor + "^{" + b + "}";
+  var swapVal = Math.pow(neg ? -c : c, b);
+  var upInner = factor + "^{" + (c + 1) + "}";
+  return mcq("Comment écrit-on " + shown + " comme une seule puissance, et quelle est sa valeur ?",
+    { t: "\\(" + powerInner + " = " + fmtD(val) + "\\)", fb: "Exact. Le facteur répété est la base, le nombre de facteurs est l'exposant, et la puissance donne la valeur montrée." },
+    [
+      { t: "\\(" + swapInner + " = " + fmtD(swapVal) + "\\)", fb: "Cela échange la base et le nombre de facteurs." },
+      { t: "\\(" + powerInner + " = " + fmtD(-val) + "\\)", fb: "Cela donne le mauvais signe pour la valeur. Multiplie les facteurs montrés pour vérifier." },
+      { t: "\\(" + upInner + " = " + fmtD(Math.pow(base, c + 1)) + "\\)", fb: "Cela ajoute un à l'exposant. Compte les facteurs montrés." }
+    ],
+    "Il y a \\(" + c + "\\) facteurs, et chaque facteur est \\(" + factor + "\\), donc la puissance est \\(" + powerInner + "\\). Multiplie-la : \\[ \\begin{aligned} " + shown.replace("\\(", "").replace("\\)", "") + " &= " + fmtD(val) + " \\end{aligned} \\] Donc la puissance unique et sa valeur sont <b>\\(" + powerInner + " = " + fmtD(val) + "\\)</b>.",
+    { mode: "repeated-to-value-" + (neg ? "neg" : "pos"), b: b, c: c });
+}, ["Compte d'abord les facteurs. Ce nombre devient l'exposant.", "Écris le facteur répété comme base, puis multiplie les facteurs pour obtenir la valeur."]);
+
+// LEVELBASIS: u3-pattern-then-sum=continue the division pattern to show a0 = 1, then combine with the square value from the pattern (3.9)
+E("u3-pattern-then-sum", 3, ["3.9"], 2, "gen", function () {
+  var neg = Math.random() < 0.5;
+  var a = neg ? ri(2, 6) : ri(2, 9);
+  var base = neg ? -a : a;
+  var baseTxt = neg ? "(-" + a + ")" : "" + a;
+  var v3 = Math.pow(base, 3), v2 = Math.pow(base, 2), v1 = base;
+  var key = 1 + v2;
+  var ds = u3Pick3(key, [
+    { v: v2, fb: "Cela oublie la puissance d'exposant zéro. La régularité donne \\(" + baseTxt + "^{0}=1\\), et elle compte quand même." },
+    { v: v2 + a, fb: "Cela utilise la base pour la puissance d'exposant zéro. Continue la régularité : la puissance d'exposant 1 divisée par la base donne 1." },
+    { v: v2 - 1, fb: "Cela soustrait la valeur de la puissance d'exposant zéro. La régularité donne 1, et la question additionne les deux valeurs." },
+    { v: 2 * v2, fb: "Cela utilise la valeur au carré pour les deux puissances. La puissance d'exposant zéro vaut 1, pas la valeur au carré." }
+  ]);
+  return mcq("Une régularité montre \\(" + baseTxt + "^{3}=" + fmtD(v3) + "\\), \\(" + baseTxt + "^{2}=" + fmtD(v2) + "\\) et \\(" + baseTxt + "^{1}=" + fmtD(v1) + "\\). Chaque étape vers le bas divise par \\(" + baseTxt + "\\). Quelle est la valeur de \\(" + baseTxt + "^{0}+" + baseTxt + "^{2}\\) ?",
+    { t: fmtD(key), fb: "Exact. La régularité donne la puissance d'exposant zéro comme 1, et l'addition de la valeur au carré donne le total." }, ds,
+    "Continue la régularité une étape de plus : \\[ \\begin{aligned} " + baseTxt + "^{1}\\div " + baseTxt + " &= " + fmtD(v1) + "\\div " + baseTxt + " \\\\ &= 1 \\end{aligned} \\] Donc \\(" + baseTxt + "^{0}=1\\). Additionne la valeur au carré de la régularité : \\[ \\begin{aligned} " + baseTxt + "^{0}+" + baseTxt + "^{2} &= 1+" + fmtD(v2) + " \\\\ &= " + fmtD(key) + " \\end{aligned} \\] Donc la somme est <b>" + fmtD(key) + "</b>.",
+    { mode: "pattern-then-sum-" + (neg ? "neg" : "pos"), a: a });
+}, ["Continue la régularité une étape après la puissance d'exposant 1 pour trouver la puissance d'exposant zéro.", "Trouve d'abord la puissance d'exposant zéro, puis additionne la valeur au carré montrée dans la régularité."]);
+
+// LEVELBASIS: u3-evaluate-two-bases=evaluate two powers with different bases, then multiply their values (3.10)
+E("u3-evaluate-two-bases", 3, ["3.10"], 2, "gen", function () {
+  var tuples = [];
+  for (var a = 2; a <= 6; a++) for (var m = 2; m <= 3; m++) for (var b = 2; b <= 6; b++) for (var n = 2; n <= 3; n++) {
+    if (a === b) continue;
+    if (Math.pow(a, m) * Math.pow(b, n) <= 20000) { tuples.push([a, m, b, n, 1]); tuples.push([a, m, b, n, -1]); }
+  }
+  var t = pick(tuples), a2 = t[0], mm = t[1], b2 = t[2], nn = t[3], sgn = t[4];
+  var A = sgn * a2, v1 = Math.pow(A, mm), v2 = Math.pow(b2, nn), val = v1 * v2;
+  var aTxt = sgn < 0 ? "(-" + a2 + ")" : "" + a2;
+  function expOf(f, c) { var parts = []; for (var i = 0; i < c; i++) parts.push(f); return parts.join("\\times "); }
+  return numq("Calcule \\(" + aTxt + "^{" + mm + "}\\times " + b2 + "^{" + nn + "}\\).", val, 0,
+    "Les bases sont différentes, donc aucune loi des exposants ne les combine. Calcule chaque puissance séparément d'abord : \\[ \\begin{aligned} " + aTxt + "^{" + mm + "} &= " + expOf(aTxt, mm) + " = " + fmtD(v1) + " \\\\ " + b2 + "^{" + nn + "} &= " + expOf("" + b2, nn) + " = " + fmtD(v2) + " \\\\ " + fmtD(v1) + "\\times " + fmtD(v2) + " &= " + fmtD(val) + " \\end{aligned} \\] Donc la valeur est <b>" + fmtD(val) + "</b>.",
+    { mode: "evaluate-two-bases", a: A, m: mm, b: b2, n: nn });
+}, ["Les bases sont différentes, donc calcule chaque puissance séparément.", "Développe la première puissance, puis la deuxième, puis multiplie les deux valeurs."]);
+
+// LEVELBASIS: u3-test-the-claim=explain an exponent law from the count of factors in its repeated multiplication expansion (3.11)
+E("u3-test-the-claim", 3, ["3.11"], 2, "gen", function () {
+  var law = pick(["product", "quotient", "power"]);
+  var a = ri(2, 9), m, n, count, exprInner, prompt, solBody, ds;
+  function expOf(c) { var parts = []; for (var i = 0; i < c; i++) parts.push("" + a); return parts.join("\\times "); }
+  function opt(c, e) { return c + " facteurs, \\(" + a + "^{" + e + "}\\)"; }
+  if (law === "product") {
+    m = ri(2, 5); n = ri(2, 5); if (m === 2 && n === 2) n = 3; count = m + n;
+    exprInner = a + "^{" + m + "}\\times " + a + "^{" + n + "}";
+    prompt = "Pour expliquer la loi du produit, un élève développe \\(" + exprInner + "\\) comme multiplication répétée. Combien de facteurs de \\(" + a + "\\) la multiplication contient-elle, et quelle puissance unique est égale à \\(" + exprInner + "\\) ?";
+    solBody = "Développe les deux puissances et compte chaque facteur : \\[ \\begin{aligned} " + exprInner + " &= " + expOf(m) + "\\times " + expOf(n) + " \\\\ &= " + a + "^{" + count + "} \\end{aligned} \\] La multiplication contient \\(" + count + "\\) facteurs de \\(" + a + "\\). C'est la loi du produit : multiplier des puissances de même base additionne les exposants.";
+    ds = [
+      { t: opt(m * n, m * n), fb: "Cela multiplie les exposants. Compte plutôt les facteurs de la multiplication." },
+      { t: opt(count, m * n), fb: "Le nombre de facteurs est exact, mais la puissance unique ne multiplie pas les exposants. Le nombre de facteurs est lui-même le nouvel exposant." },
+      { t: opt(m * n, count), fb: "La puissance unique est exacte, mais son exposant vient du nombre de facteurs, pas d'une multiplication." }
+    ];
+  } else if (law === "quotient") {
+    m = ri(3, 6); n = ri(2, 4); if (n >= m - 1) n = m - 2;
+    count = m - n;
+    exprInner = a + "^{" + m + "}\\div " + a + "^{" + n + "}";
+    prompt = "Pour expliquer la loi du quotient, un élève développe \\(" + exprInner + "\\) comme multiplication répétée et simplifie les facteurs qui apparaissent en haut et en bas. Combien de facteurs de \\(" + a + "\\) reste-t-il, et quelle puissance unique est égale à \\(" + exprInner + "\\) ?";
+    solBody = "Développe le haut et le bas, puis simplifie les \\(" + n + "\\) facteurs qui apparaissent dans les deux : \\[ \\begin{aligned} " + exprInner + " &= \\frac{" + expOf(m) + "}{" + expOf(n) + "} \\\\ &= " + a + "^{" + count + "} \\end{aligned} \\] Il reste \\(" + count + "\\) facteurs de \\(" + a + "\\). C'est la loi du quotient : diviser des puissances de même base soustrait les exposants.";
+    ds = [
+      { t: opt(m + n, m + n), fb: "Cela additionne les exposants. Simplifie les facteurs communs, puis compte ceux qui restent." },
+      { t: opt(count, m + n), fb: "Le nombre de facteurs restants est exact, mais la puissance unique soustrait les exposants au lieu de les additionner." },
+      { t: opt(m * n, m * n), fb: "Cela multiplie les exposants. Développe le haut et le bas, puis simplifie." }
+    ];
+  } else {
+    m = ri(2, 4); n = ri(2, 3); if (m === 2 && n === 2) n = 3; count = m * n;
+    exprInner = "(" + a + "^{" + m + "})^{" + n + "}";
+    var groups = [];
+    for (var g = 0; g < n; g++) groups.push("(" + expOf(m) + ")");
+    prompt = "Pour expliquer la loi de la puissance d'une puissance, un élève développe \\(" + exprInner + "\\) comme multiplication répétée. Combien de facteurs de \\(" + a + "\\) la multiplication contient-elle, et quelle puissance unique est égale à \\(" + exprInner + "\\) ?";
+    solBody = "L'exposant extérieur donne \\(" + n + "\\) groupes de \\(" + m + "\\) facteurs : \\[ \\begin{aligned} " + exprInner + " &= " + groups.join("\\times ") + " \\\\ &= " + a + "^{" + count + "} \\end{aligned} \\] La multiplication contient \\(" + count + "\\) facteurs de \\(" + a + "\\). C'est la loi de la puissance d'une puissance : une puissance d'une puissance multiplie les exposants.";
+    ds = [
+      { t: opt(m + n, m + n), fb: "Cela additionne les exposants. La multiplication contient des groupes répétés : multiplie pour compter les facteurs." },
+      { t: opt(count, m + n), fb: "Le nombre de facteurs est exact, mais la puissance unique multiplie les exposants au lieu de les additionner." },
+      { t: opt(m + n, count), fb: "La puissance unique est exacte, mais son exposant vient du produit des groupes, pas d'une addition." }
+    ];
+  }
+  return mcq(prompt,
+    { t: opt(count, count), fb: "Exact. Compter les facteurs de la multiplication donne l'exposant de la puissance unique." }, ds,
+    solBody + " Donc la réponse est <b>" + opt(count, count) + "</b>.",
+    { mode: "claim-" + law, a: a, m: m, n: n });
+}, ["Développe chaque puissance comme multiplication répétée avant de compter quoi que ce soit.", "Compte les facteurs de la base dans la multiplication. Ce nombre est l'exposant de la puissance unique."]);
