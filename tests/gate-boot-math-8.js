@@ -113,9 +113,10 @@ function checkFeedback(dom, d, tag) {
      counts). No bank content was changed to fit this gate. */
   /* Pin update, November 27, 2026: u8-irregular-tessellate authored for indicator 10.5 on Jason's ruling. BANK 289 to 290, Final preset pool 95 to 96, All preset pool 189 to 190 (the new entry is SR only, so the CR_MARKS count is unchanged). */
   /* Pin update, December 4, 2026 (Level 2 depth build, Unit 5, post-midterm queue): fifteen new Level 2 entries, one for each Unit 5 code a single Level 1 entry carried. BANK 297 to 312, CR_MARKS 247 to 262, Final preset pool 96 to 111, All preset pool 197 to 212 (Unit 5 sits in the Final and All pools only, so the Mid pool is unchanged). No bank content was changed to fit this gate. */
-  ok(ev(r.dom, "BANK.length") === 312, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
+  /* Pin update, December 4, 2026 (Level 2 depth build, Unit 4, remaining pre-midterm units): seven new Level 2 entries, one for each Unit 4 code that was fragile or had no Level 2 carrier. BANK 312 to 319, CR_MARKS 262 to 269, Mid preset pool 101 to 108, All preset pool 212 to 219 (Unit 4 sits in the Mid and All pools only, so the Final pool is unchanged). No bank content was changed to fit this gate. */
+  ok(ev(r.dom, "BANK.length") === 319, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
 /* Pin update, November 20, 2026 (reverse bimodal registration, Grade 8): census pins updated to the bank after the registration of the 155 strippable entries (136 class a, 19 class b, 332 marks) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathematics 8: CR manifest 245 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 262, "course: CR_MARKS wired from the bank module (262 keys since the December 4, 2026 Unit 5 Level 2 build)");
+  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 269, "course: CR_MARKS wired from the bank module (269 keys since the December 4, 2026 Unit 4 Level 2 build)");
   ok(ev(r.dom, "BANK.every(function(e){return !!e.hint1 && !!e.hint2;})") === true, "course: every bank entry carries both hint stages in the shell");
   const labels = Array.prototype.slice.call(d.querySelectorAll("#unitGrid label")).map(l => l.textContent);
   ok(labels.length === 8, "course: eight unit checkboxes, saw " + labels.length);
@@ -132,7 +133,7 @@ function checkFeedback(dom, d, tag) {
   ok(ev(r.dom, "settings().mix.join()") === "20,70,10", "course: default level mix is 20/70/10, saw " + ev(r.dom, "settings().mix.join()"));
   ev(r.dom, "document.getElementById('presetMid').click()");
   /* Pin amendment, November 26, 2026 (enrichment flags, Math 8 guide audit rulings B1, B2, C1): Mid 95 to 94 (the Unit 2 entry), Final 97 to 95 (the two Unit 6 entries), All 192 to 189 (all three flagged). */
-  ok((d.getElementById("poolInfo").textContent || "").includes("101 question templates"), "course: pool after Mid preset is 101 (94 before the December 3, 2026 Unit 1 Level 2 build), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("108 question templates"), "course: pool after Mid preset is 108 (101 before the December 4, 2026 Unit 4 Level 2 build), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ev(r.dom, "refreshFace()");
   ok(d.getElementById("faceScope").textContent === "Mid-course review: Units 1 to 4",
      "course: face scope for the mid selection matches the standalone, saw: " + d.getElementById("faceScope").textContent);
@@ -147,7 +148,7 @@ function checkFeedback(dom, d, tag) {
   ok(d.getElementById("faceScope").textContent === "End-of-course review: Units 5 to 8",
      "course: face scope for the final selection matches the standalone, saw: " + d.getElementById("faceScope").textContent);
   ev(r.dom, "document.getElementById('presetAll').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("212 question templates"), "course: pool after All preset is 212 with prior knowledge off (197 before the December 4, 2026 Unit 5 Level 2 build), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("219 question templates"), "course: pool after All preset is 219 with prior knowledge off (212 before the December 4, 2026 Unit 4 Level 2 build), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ok(ev(r.dom, "Object.keys(REF_HTML).length") === 8, "course: per-unit reference panels for all eight units, saw " + ev(r.dom, "Object.keys(REF_HTML).length"));
   ok(ev(r.dom, "refPanelsHtml([1])").includes("Formulas and facts for Unit 1: Square Roots and the Pythagorean Theorem") && ev(r.dom, "refPanelsHtml([1])").includes("a perfect square is a whole number times itself"),
      "course: a Unit 1 selection shows its panel with the standalone's content");

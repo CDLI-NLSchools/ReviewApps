@@ -2040,6 +2040,21 @@ E("u3-estimate-reasoning-var", 3, ["6.7", "6.11"], 2, "var", varset([
 // BIMODAL: u4-holds-most=a
 // BIMODAL: u4-position-volume=a
 // BIMODAL: u4-sa-missing-edge=a
+// Level 2 depth build, December 4, 2026 (remaining pre-midterm units): seven new Level 2 entries, one for each Unit 4 code that was fragile or had no Level 2 carrier (9.7, 9.8, 9.10, 10.1, 10.2, 10.11, 10.12). Full mirrors of the English bank's build of the same date.
+// CRMARKS: u4-vol-fill-added=2
+// CRMARKS: u4-vol-scale-change=2
+// CRMARKS: u4-position-claim=2
+// CRMARKS: u4-net-fold-check=2
+// CRMARKS: u4-net-opposite-face=2
+// CRMARKS: u4-net-draw-dims=2
+// CRMARKS: u4-net-missing-dims=2
+// BIMODAL: u4-vol-fill-added=a
+// BIMODAL: u4-vol-scale-change=a
+// BIMODAL: u4-position-claim=b
+// BIMODAL: u4-net-fold-check=a
+// BIMODAL: u4-net-opposite-face=a
+// BIMODAL: u4-net-draw-dims=a
+// BIMODAL: u4-net-missing-dims=a
 /* TRANSLATOR NOTES
    Chunk: Math 8, Unit 4 (Measuring Prisms and Cylinders), entries u4-*.
    Translated per RULES.md and GLOSSARY.md (grade 8 specifics).
@@ -2543,6 +2558,240 @@ E("u4-sa-missing-edge", 4, ["9.5"], 2, "gen", function(){
     "Construis l'aire totale à partir de ses faces et résous pour la hauteur. Avec une hauteur \\(h\\) : \\[ \\begin{aligned} 2("+fmtD(l*w)+") + 2("+l+"+"+w+")h &= "+sa+" \\\\ "+(2*l*w)+" + "+(2*(l+w))+"h &= "+sa+" \\\\ h &= "+h+" \\end{aligned} \\] La hauteur est <b>"+h+" cm</b>.",
     {mode:"missing-edge", l:l, w:w, h:h}); q.figure=m8BoxLabSVG(l+" cm",w+" cm","?",false); return q;
 }, ["Écris l'aire totale face par face, avec une lettre pour la hauteur inconnue.", "Calcule d'abord les aires des faces connues, puis vois ce qui reste pour les faces qui utilisent la hauteur."]);
+
+// Level 2 depth build, December 4, 2026: one new Level 2 entry for each Unit 4 code that was fragile or had no Level 2 carrier (9.7, 9.8, 9.10, 10.1, 10.2, 10.11, 10.12), under Jason's parallel Level 2 lane (remaining pre-midterm units). Full mirrors of the English bank's build of the same date.
+function u4arrNetSVG(nets){
+  var s='<svg viewBox="0 0 300 268" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagramme : quatre développements de six rectangles dans des arrangements différents">';
+  for(var n=0;n<nets.length;n++){
+    var top=n*67;
+    s+=_txt(14,top+34,"ABCD"[n],15,true);
+    var cells=nets[n].cells, sh=nets[n].shade, maxC=0, maxR=0, i, c;
+    for(i=0;i<cells.length;i++){ if(cells[i][0]>maxC)maxC=cells[i][0]; if(cells[i][1]>maxR)maxR=cells[i][1]; }
+    var ox=36+Math.round((258-(maxC+1)*23)/2), oy=top+Math.round((67-(maxR+1)*15)/2);
+    for(i=0;i<cells.length;i++){
+      c=cells[i];
+      s+='<rect x="'+(ox+c[0]*23)+'" y="'+(oy+c[1]*15)+'" width="21" height="13" fill="'+((c[0]===sh[0]&&c[1]===sh[1])?FIG_SHADE:"none")+'" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
+    }
+  }
+  return s+"</svg>";
+}
+function u4oppNetSVG(labels, shadePos){
+  var P=[{x:110,y:60},{x:40,y:60},{x:180,y:60},{x:110,y:14},{x:110,y:106},{x:110,y:152}];
+  var s='<svg viewBox="0 0 300 212" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagramme : un développement d\u2019un prisme rectangulaire avec des faces étiquetées par des lettres">';
+  for(var i=0;i<6;i++){
+    s+='<rect x="'+P[i].x+'" y="'+P[i].y+'" width="70" height="46" fill="'+(i===shadePos?FIG_SHADE:"none")+'" stroke="'+FIG_INK+'" stroke-width="2"/>';
+    s+=_txt(P[i].x+35,P[i].y+23,labels[i],16,true);
+  }
+  return s+"</svg>";
+}
+function u4missNetSVG(){
+  var s='<svg viewBox="0 0 300 212" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagramme : un développement d\u2019un prisme rectangulaire avec une face manquante">';
+  s+='<rect x="110" y="60" width="70" height="46" fill="'+FIG_SHADE+'" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  s+='<rect x="40" y="60" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  s+='<rect x="180" y="60" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  s+='<rect x="110" y="14" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  s+='<rect x="110" y="106" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  s+='<rect x="110" y="152" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2" stroke-dasharray="5 4"/>';
+  s+=_txt(145,175,"?",16,true);
+  return s+"</svg>";
+}
+
+// 22. L2, 9.7, gen: le volume ajouté à partir de l'aire de la base et de la montée de la hauteur.
+// LEVELBASIS: u4-vol-fill-added=find the added volume from the base area and the change in height (9.7)
+E("u4-vol-fill-added", 4, ["9.7"], 2, "gen", function(){
+  var B=pick([12,15,18,20,24,25,30,36,40,45,48,50,54,60]);
+  var h1=ri(2,8), dh=ri(2,7), h2=h1+dh;
+  var added=B*dh;
+  var ds=u4d3(added,[B*h2,B*h1,B*(h1+h2),B*(dh+1),B*(h2+2)]);
+  var opts=ds.map(function(d){
+    var fb;
+    if(d===B*h2){ fb="C'est le volume total de l'eau dans le contenant à la fin, et non seulement l'eau qui a été ajoutée."; }
+    else if(d===B*h1){ fb="C'est le volume de l'eau qui était dans le contenant au début, avant qu'on en ajoute."; }
+    else { fb="Cela multiplie l'aire de la base par la mauvaise hauteur : seulement la montée de "+h1+" cm à "+h2+" cm a été ajoutée."; }
+    return {t:String(d), fb:fb};
+  });
+  var q=mcq("Un contenant de rangement a la forme d'un prisme droit dont la base a une aire de "+B+" cm\\(^{2}\\). Il est rempli d'eau jusqu'à une hauteur de "+h1+" cm. On ajoute de l'eau jusqu'à ce que la hauteur de l'eau soit de "+h2+" cm. Combien de centimètres cubes d'eau ont été ajoutés ?",
+    {t:String(added), fb:"Oui : l'eau ajoutée forme une couche de la base pour chaque centimètre de montée de l'eau."}, opts,
+    "Seule la couche ajoutée compte. L'eau est montée de \\("+h2+" - "+h1+" = "+dh+"\\) cm, et chaque couche de 1 cm d'épaisseur au-dessus de la base contient "+B+" cm\\(^{3}\\) : \\[ \\begin{aligned} V &= B \\times ("+h2+" - "+h1+") \\\\ &= "+B+" \\times "+dh+" \\\\ &= "+added+" \\end{aligned} \\] L'eau ajoutée est <b>"+added+" cm\\(^{3}\\)</b>.",
+    {mode:"fill-added", B:B, h1:h1, h2:h2}); q.figure=m8PrismBaseSVG("generic", B+" cm\u00B2", h2+" cm"); return q;
+}, ["L'aire de la base ne change pas quand l'eau monte; seule la hauteur de l'eau change.", "Trouve d'abord la montée de la hauteur, puis multiplie par l'aire de la base."]);
+
+// 23. L2, 9.8, gen: multiplier l'aire de la base et la hauteur, et suivre l'effet sur le volume par V = B x h.
+// LEVELBASIS: u4-vol-scale-change=scale the base area and the height and track the effect on the volume through V = B x h (9.8)
+E("u4-vol-scale-change", 4, ["9.8"], 2, "gen", function(){
+  var B=pick([12,15,18,20,24,30,36,40]);
+  var h=ri(3,9), V=B*h;
+  var fb2=pick([2,3]), fh2=pick([2,3]);
+  var key=V*fb2*fh2;
+  var ds=u4d3(key,[V*fb2,V*fh2,V,V*(fb2+fh2),V*(fb2*fh2+1),2*V*Math.max(fb2,fh2)]);
+  var opts=ds.map(function(d){
+    var fb;
+    if(d===V){ fb="C'est le volume du premier prisme : l'aire de la base et la hauteur ont toutes les deux changé."; }
+    else if(d===V*fb2||d===V*fh2){ fb="Cela compte un seul des deux changements : l'aire de la base et la hauteur ont toutes les deux été multipliées."; }
+    else if(d===V*(fb2+fh2)){ fb="Cela additionne les deux facteurs de changement : le volume est multiplié par chaque changement à tour de rôle, donc les facteurs se multiplient."; }
+    else { fb="Ce n'est pas le produit des deux changements : applique chaque facteur une seule fois, en multipliant."; }
+    return {t:String(d), fb:fb};
+  });
+  var q=mcq("Un prisme droit a une base d'aire "+B+" cm\\(^{2}\\) et une hauteur de "+h+" cm. On construit un deuxième prisme droit en multipliant l'aire de sa base par "+fb2+" et sa hauteur par "+fh2+". Quel est le volume du deuxième prisme, en centimètres cubes ?",
+    {t:String(key), fb:"Oui : le volume est multiplié par le changement de la base, puis par le changement de la hauteur."}, opts,
+    "Le volume est l'aire de la base multipliée par la hauteur, donc un changement à l'un ou l'autre multiplie le volume. Applique les deux changements : \\[ \\begin{aligned} V &= ("+B+" \\times "+fb2+") \\times ("+h+" \\times "+fh2+") \\\\ &= "+(B*fb2)+" \\times "+(h*fh2)+" \\\\ &= "+key+" \\end{aligned} \\] Le volume du deuxième prisme est <b>"+key+" cm\\(^{3}\\)</b>.",
+    {mode:"scale-change", B:B, h:h, fb2:fb2, fh2:fh2}); q.figure=m8PrismBaseSVG("generic", B+" cm\u00B2", h+" cm"); return q;
+}, ["Le volume est l'aire de la base multipliée par la hauteur, donc un changement à l'un ou l'autre multiplie le volume.", "Calcule la nouvelle aire de la base et la nouvelle hauteur, puis multiplie-les."]);
+
+// 24. L2, 9.10, var: juger une affirmation sur le basculement d'un objet 3-D, en montrant que le volume est le même dans les deux positions.
+// LEVELBASIS: u4-position-claim=judge a claim about tipping a 3-D object, showing the volume is the same in both positions (9.10)
+E("u4-position-claim", 4, ["9.10"], 2, "var", varset([
+  function(){
+    var tr=pick([[8,5,3],[9,6,4],[10,6,3],[12,5,4],[9,5,2],[11,6,5],[10,8,4],[12,7,3]]);
+    var l=tr[0], w=tr[1], h=tr[2], V=l*w*h;
+    var q=mcq("Une boîte de rangement en forme de prisme droit à base rectangulaire mesure "+l+" cm de long, "+w+" cm de large et "+h+" cm de haut. Elle repose sur sa plus grande face. On la tourne sur une plus petite face, de sorte qu'elle mesure maintenant "+l+" cm de haut. Un élève dit : « Le volume est plus grand maintenant, parce que la boîte est plus haute. » Quelle affirmation est correcte ?",
+      {t:"L'élève a tort : le volume est toujours "+V+" cm\\(^{3}\\), parce que l'aire de la base a diminué à mesure que la hauteur a augmenté.", fb:"Oui : la position ne change pas le volume, et la base plus petite compense la plus grande hauteur."},
+      [{t:"L'élève a raison : le volume est maintenant "+(l*l*w)+" cm\\(^{3}\\), parce que la hauteur est passée de "+h+" cm à "+l+" cm.", fb:"Cela garde l'ancienne aire de la base avec la nouvelle hauteur : tourner la boîte change la base autant que la hauteur."},
+       {t:"L'élève a tort : le volume a baissé à "+(w*h*h)+" cm\\(^{3}\\), parce que la boîte repose maintenant sur une plus petite face.", fb:"Cela combine la nouvelle base avec l'ancienne hauteur : dans la nouvelle position, la hauteur est de "+l+" cm, et non de "+h+" cm."},
+       {t:"L'élève a tort : le volume est toujours "+V+" cm\\(^{3}\\), parce que la hauteur de la boîte n'a pas changé.", fb:"Le volume est juste, mais la hauteur a changé : c'est l'aire de la base qui s'est ajustée pour garder le même volume."}],
+      "La position ne change pas le volume. Dans la première position, le volume est \\("+l+" \\times "+w+" \\times "+h+" = "+V+"\\), et dans la deuxième position, les trois mêmes dimensions se multiplient dans un autre ordre : \\("+w+" \\times "+h+" \\times "+l+" = "+V+"\\). Le volume est <b>"+V+" cm\\(^{3}\\)</b> dans les deux positions.",
+      {mode:"claim-taller", l:l, w:w, h:h}); q.figure=u4boxSVG(l,w,h); return q;
+  },
+  function(){
+    var r=ri(3,5), h=ri(9,14); if(h===2*r){ h=h+1; }
+    var V=u4r1(3.14*r*r*h), Y1=u4r1(3.14*r*r*(2*r)), Y2=u4r1(3.14*h*h*r), Y3=u4r1(V/2);
+    var q=mcq("Une boîte de soupe a la forme d'un cylindre droit de rayon "+r+" cm et de hauteur "+h+" cm. On couche la boîte sur son côté. Un élève dit : « Le volume a changé, parce que la hauteur est maintenant le diamètre. » Quelle affirmation est correcte ?",
+      {t:"L'élève a tort : le volume est toujours environ "+fmtD(V)+" cm\\(^{3}\\), parce que le rayon et la boîte elle-même n'ont pas changé.", fb:"Oui : coucher la boîte change la mesure qui pointe vers le haut, et non la taille de la boîte."},
+      [{t:"L'élève a raison : le volume est maintenant environ "+fmtD(Y1)+" cm\\(^{3}\\), calculé en utilisant le diamètre comme hauteur.", fb:"Le diamètre est la hauteur à travers l'extrémité ronde, et non la distance entre les deux extrémités : le volume utilise cette distance, qui est toujours de "+h+" cm."},
+       {t:"L'élève a raison : le volume est maintenant environ "+fmtD(Y2)+" cm\\(^{3}\\), parce que le rayon et la hauteur échangent leurs places.", fb:"Le rayon est une propriété de l'extrémité circulaire et n'échange pas sa place avec la hauteur quand la boîte se couche."},
+       {t:"L'élève a tort : le volume est maintenant environ "+fmtD(Y3)+" cm\\(^{3}\\), parce qu'une boîte couchée contient moins qu'une boîte debout.", fb:"Une boîte fermée contient la même quantité dans n'importe quelle position : la coucher ne réduit pas son volume de moitié."}],
+      "Coucher la boîte change la mesure qui pointe vers le haut, mais la boîte ne change pas : le rayon est toujours de "+r+" cm et la distance entre les deux extrémités circulaires est toujours de "+h+" cm. \\[ \\begin{aligned} V &= 3,14 \\times "+r+"^{2} \\times "+h+" \\\\ &= "+fmtD(V)+" \\end{aligned} \\] Le volume est <b>"+fmtD(V)+" cm\\(^{3}\\)</b>, le même que lorsque la boîte est debout.",
+      {mode:"claim-can", r:r, h:h}); q.figure=u4cylSVG(r,h,false); return q;
+  },
+  function(){
+    var V=pick([120,144,180,240,200,168]);
+    var pairs=[];
+    for(var d=2;d<=12;d++){ if(V%d===0 && V/d>=12 && V/d<=60){ pairs.push([V/d,d]); } }
+    var p1=pick(pairs);
+    var bigger=pairs.filter(function(p){return p[0]>p1[0];});
+    if(!bigger.length){ bigger=pairs.filter(function(p){return p[0]<p1[0];}); var tmp=p1; p1=bigger[0]; bigger=[tmp]; }
+    var p2=pick(bigger);
+    var B1=p1[0], h1=p1[1], B2=p2[0], h2=p2[1];
+    if(B2<B1){ var tB=B1,tH=h1; B1=B2; h1=h2; B2=tB; h2=tH; }
+    var q=mcq("Un prisme droit est placé sur une face, où l'aire de sa base est de "+B1+" cm\\(^{2}\\) et sa hauteur de "+h1+" cm. On le tourne ensuite sur une autre face, où l'aire de sa base est de "+B2+" cm\\(^{2}\\) et sa hauteur de "+h2+" cm. Quelle affirmation démontre que le volume n'a pas changé ?",
+      {t:"Les deux positions donnent le même produit : "+B1+" \\times "+h1+" = "+V+" et "+B2+" \\times "+h2+" = "+V+", donc le volume est exactement le même dans les deux positions.", fb:"Oui : des produits égaux signifient des volumes égaux, peu importe la position du prisme."},
+      [{t:"La deuxième position a le plus grand volume, parce que son aire de base, "+B2+" cm\\(^{2}\\), est la plus grande des deux.", fb:"Une plus grande base ne suffit pas à trancher : la hauteur est devenue plus petite par le facteur correspondant."},
+       {t:"La première position a le plus grand volume, parce que sa hauteur, "+h1+" cm, est la plus grande des deux hauteurs.", fb:"Une plus grande hauteur ne suffit pas à trancher : l'aire de la base est devenue plus petite par le facteur correspondant."},
+       {t:"Les volumes ne peuvent pas être égaux, parce que l'aire de la base et la hauteur sont différentes dans la deuxième position.", fb:"C'est justement parce que les deux changent que le produit peut rester le même : vérifie les deux produits."}],
+      "Le volume est l'aire de la base multipliée par la hauteur dans l'une ou l'autre position : \\[ \\begin{aligned} "+B1+" \\times "+h1+" &= "+V+" \\\\ "+B2+" \\times "+h2+" &= "+V+" \\end{aligned} \\] Les produits sont égaux, donc <b>le volume est de "+V+" cm\\(^{3}\\) dans les deux positions</b>.",
+      {mode:"claim-two-bases", B1:B1, h1:h1, B2:B2, h2:h2});
+    return q;
+  }
+]), ["La position change la face qui sert de base et la mesure qui sert de hauteur, mais elle ne change pas le solide lui-même.", "Calcule le volume dans les deux positions et compare les deux résultats."]);
+
+// 25. L2, 10.1, gen: vérifier quatre arrangements de 6 rectangles et choisir celui qui se plie en prisme droit à base rectangulaire.
+// LEVELBASIS: u4-net-fold-check=test four 6-rectangle arrangements and pick the one that folds to a right rectangular prism (10.1)
+E("u4-net-fold-check", 4, ["10.1"], 2, "gen", function(){
+  var defs=[
+    {kind:"cross", cells:[[1,0],[0,1],[1,1],[2,1],[1,2],[1,3]], shade:[1,1]},
+    {kind:"row6", cells:[[0,1],[1,1],[2,1],[3,1],[4,1],[5,1]], shade:[2,1]},
+    {kind:"block", cells:[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1]], shade:[1,0]},
+    {kind:"row5", cells:[[0,1],[1,1],[2,1],[3,1],[4,1],[2,0]], shade:[2,1]}
+  ];
+  var order=shuffle(defs);
+  var good=-1, i;
+  for(i=0;i<4;i++){ if(order[i].kind==="cross"){ good=i; } }
+  var letter="ABCD"[good];
+  var flaw={
+    row6:"Six rectangles en une seule rangée droite s'enroulent autour du prisme, et le dernier rectangle tombe sur la première face, laissant une extrémité ouverte.",
+    block:"Dans un bloc plein de 2 par 3, le pliage amène deux rectangles sur la même face et laisse une autre face sans rien pour la couvrir.",
+    row5:"Cinq rectangles en une rangée s'enroulent autour du prisme et se chevauchent, donc une face est couverte deux fois et une face reste ouverte."
+  };
+  var opts=[];
+  for(i=0;i<4;i++){ if(i!==good){ opts.push({t:"Développement "+"ABCD"[i], fb:flaw[order[i].kind]}); } }
+  var q=mcq("Quatre développements sont montrés, étiquetés A, B, C et D. Chaque développement est formé de 6 rectangles joints bord à bord. Quel développement se plie pour former un prisme droit à base rectangulaire, avec chaque face couverte exactement une fois ?",
+    {t:"Développement "+letter, fb:"Oui : ses 6 rectangles se plient chacun sur une face différente du prisme."}, opts,
+    "Les quatre développements ont 6 rectangles, donc ce n'est pas le compte qui diffère : c'est l'arrangement. Un seul arrangement permet à chaque rectangle de se plier sur une face différente, sans chevauchement et sans face laissée ouverte. C'est le <b>développement "+letter+"</b>.",
+    {mode:"fold-check", letter:letter});
+  q.figure=u4arrNetSVG(order);
+  return q;
+}, ["Les quatre développements ont le bon nombre de rectangles, alors compare la façon dont les rectangles sont disposés.", "Plie chaque développement dans ta tête et vérifie si deux rectangles tombent sur la même face."]);
+
+// 26. L2, 10.2, gen: prédire quelle face du prisme plié se trouve en face d'une face donnée du développement.
+// LEVELBASIS: u4-net-opposite-face=predict which face of the folded prism sits opposite a given face of the net (10.2)
+E("u4-net-opposite-face", 4, ["10.2"], 2, "gen", function(){
+  var opp=[5,2,1,4,3,0];
+  var labels=shuffle(["A","B","C","D","E","F"]);
+  var tp=ri(0,5);
+  var correct=labels[opp[tp]];
+  var pool=labels.filter(function(x){return x!==labels[tp]&&x!==correct;});
+  var ds=shuffle(pool).slice(0,3).map(function(x){return {t:x, fb:"Cette face se plie à côté de la face ombrée comme l'une de ses voisines, et non en face d'elle."};});
+  var q=mcq("Le diagramme montre le développement d'un prisme droit à base rectangulaire, dont les faces sont étiquetées par des lettres. La face marquée "+labels[tp]+" est ombrée. Quand le développement est plié pour former le prisme, quelle face est opposée à la face ombrée ?",
+    {t:correct, fb:"Oui : c'est la seule face qui se retrouve de l'autre côté du prisme par rapport à la face ombrée."}, ds,
+    "Plie le développement dans ta tête : les faces autour de la face ombrée deviennent ses voisines sur le prisme. La face marquée "+correct+" se retrouve de l'autre côté du prisme par rapport à la face ombrée, sans la toucher par aucun bord. La face opposée à la face ombrée est <b>"+correct+"</b>.",
+    {mode:"opposite", target:labels[tp], correct:correct});
+  q.figure=u4oppNetSVG(labels,tp);
+  return q;
+}, ["Les faces qui touchent la face ombrée dans le développement deviennent ses voisines sur le prisme.", "Plie le développement dans ta tête et cherche la face qui ne touche jamais la face ombrée."]);
+
+// 27. L2, 10.11, gen: donner les dimensions qu'un développement dessiné doit avoir (la longueur du rectangle égale la circonférence; la rangée de rectangles correspond aux trois côtés de l'extrémité triangulaire).
+// LEVELBASIS: u4-net-draw-dims=state the dimensions a drawn net must have: rectangle length equals circumference, or the rectangle row matches the three sides (10.11)
+E("u4-net-draw-dims", 4, ["10.11"], 2, "gen", function(){
+  if(pick(["cyl","tri"])==="cyl"){
+    var r=ri(2,9), h=ri(3,14);
+    while(h===2*r||h===r){ h=ri(3,14); }
+    var C=u4r1(2*3.14*r), half=u4r1(3.14*r);
+    var key="longueur "+fmtD(C)+" cm, largeur "+h+" cm";
+    var opts=[
+      {t:"longueur "+(2*r)+" cm, largeur "+h+" cm", fb:"Cela utilise le diamètre comme longueur : le rectangle doit s'enrouler autour du cercle au complet, ce qui est la circonférence."},
+      {t:"longueur "+fmtD(half)+" cm, largeur "+h+" cm", fb:"C'est seulement la moitié de la circonférence : le rectangle s'enroule autour du cercle au complet, et non à moitié."},
+      {t:"longueur "+fmtD(C)+" cm, largeur "+(2*r)+" cm", fb:"La largeur du rectangle est la hauteur du cylindre, et non son diamètre : le diamètre appartient aux cercles."}
+    ];
+    var q=mcq("Priya dessine un développement pour un cylindre droit de rayon "+r+" cm et de hauteur "+h+" cm. Dans le développement, le côté courbé est dessiné comme un rectangle. Utilise \\(\\pi = 3,14\\). Quelles sont la longueur et la largeur de ce rectangle ?",
+      {t:key, fb:"Oui : la longueur s'enroule une fois autour du cercle, donc c'est la circonférence, et la largeur est la hauteur."}, opts,
+      "Le rectangle s'enroule une fois autour du côté courbé, donc sa longueur est la circonférence de l'extrémité circulaire : \\[ \\begin{aligned} C &= 2 \\times 3,14 \\times "+r+" \\\\ &= "+fmtD(C)+" \\end{aligned} \\] Sa largeur est la hauteur du cylindre. Le rectangle mesure <b>longueur "+fmtD(C)+" cm, largeur "+h+" cm</b>.",
+      {mode:"draw-cyl", r:r, h:h}); q.figure=u4cylSVG(r,h,false); return q;
+  }
+  var tr=pick([[3,4,5],[5,12,13],[6,8,10],[8,15,17],[9,12,15],[12,16,20]]);
+  var a=tr[0], b=tr[1], c=tr[2], L=ri(4,16);
+  var key=a+b+c;
+  var ds=u4d3(key,[a+b,a+c,b+c,key+L,2*(a+b)]);
+  var opts=ds.map(function(d){return {t:String(d), fb:"Ce total laisse de côté au moins un côté de l'extrémité triangulaire : la rangée contient un rectangle pour chacun des trois côtés."};});
+  var q=mcq("Liam dessine un développement pour un prisme droit à base triangulaire. Les extrémités triangulaires ont des côtés de "+a+" cm, "+b+" cm et "+c+" cm, et le prisme mesure "+L+" cm de long. Dans son développement, les 3 rectangles sont dessinés en une rangée, joints le long de leurs longs bords. Quelle est la largeur totale de la rangée, en centimètres ?",
+    {t:String(key), fb:"Oui : les largeurs des trois rectangles sont les trois longueurs de côtés de l'extrémité triangulaire."}, opts,
+    "Chaque rectangle de la rangée a la largeur d'un côté de l'extrémité triangulaire, et les trois côtés apparaissent dans la rangée : \\[ "+a+" + "+b+" + "+c+" = "+key+" \\] La largeur totale de la rangée est <b>"+key+" cm</b>.",
+    {mode:"draw-tri", a:a, b:b, c:c, L:L}); q.figure=m8NetPlainSVG("tri",null); return q;
+}, ["Pense à la mesure du solide à laquelle chaque partie du développement doit correspondre.", "Pour un cylindre, le rectangle s'enroule autour de l'extrémité circulaire; pour un prisme triangulaire, la rangée de rectangles correspond aux côtés de l'extrémité triangulaire."]);
+
+// 28. L2, 10.12, gen: trouver la taille de la pièce encore nécessaire pour compléter un développement.
+// LEVELBASIS: u4-net-missing-dims=work out the size of the piece still needed to complete a net (10.12)
+E("u4-net-missing-dims", 4, ["10.12"], 2, "gen", function(){
+  if(pick(["cyl","rect"])==="cyl"){
+    var r=pick([3,4,5,6,10]);
+    var Cl=u4r1(2*3.14*r), h=ri(4,14);
+    var half=u4r1(3.14*r);
+    var ds=u4d3(r,[2*r,half,Cl,r+3]);
+    var opts=ds.map(function(d){
+      var fb;
+      if(d===2*r){ fb="C'est le diamètre du cercle : le rayon est la moitié du diamètre."; }
+      else if(d===half){ fb="C'est la moitié de la longueur du rectangle : la longueur au complet s'enroule une fois autour du cercle au complet."; }
+      else if(d===Cl){ fb="C'est la longueur du rectangle elle-même : c'est la circonférence, et le rayon est beaucoup plus petit."; }
+      else { fb="Vérifie l'enroulement : la longueur du rectangle est la circonférence du cercle qu'elle doit fermer."; }
+      return {t:String(d), fb:fb};
+    });
+    var q=mcq("On découpe un développement pour un cylindre droit. Le rectangle est déjà découpé : il mesure "+fmtD(Cl)+" cm de long et "+h+" cm de haut. Un cercle est déjà découpé, et le deuxième cercle doit encore être dessiné avec le bon rayon. Utilise \\(\\pi = 3,14\\). Quel rayon le deuxième cercle doit-il avoir, en centimètres ?",
+      {t:String(r), fb:"Oui : les deux cercles d'un cylindre correspondent, et la longueur du rectangle fixe leur taille."}, opts,
+      "La longueur du rectangle s'enroule exactement une fois autour du cercle, donc elle est égale à la circonférence : \\[ \\begin{aligned} 2 \\times 3,14 \\times r &= "+fmtD(Cl)+" \\\\ r &= "+fmtD(Cl)+" \\div 6,28 \\\\ &= "+r+" \\end{aligned} \\] Le rayon doit être de <b>"+r+" cm</b>.",
+      {mode:"missing-cyl", r:r, h:h}); q.figure=m8NetPlainSVG("inccyl",null); return q;
+  }
+  var l=ri(6,14), w=ri(3,11), h=ri(2,9), tries=0;
+  while((w===l||h===l||h===w)&&tries<60){ l=ri(6,14); w=ri(3,11); h=ri(2,9); tries++; }
+  var key=l+" cm par "+w+" cm";
+  var opts=[
+    {t:l+" cm par "+h+" cm", fb:"C'est la taille d'une face latérale : la face manquante est opposée à la face ombrée, donc elle correspond à la face ombrée."},
+    {t:w+" cm par "+h+" cm", fb:"C'est la taille d'une face d'extrémité : la face manquante est opposée à la face ombrée, donc elle correspond à la face ombrée."},
+    {t:(2*l)+" cm par "+w+" cm", fb:"Les faces opposées correspondent exactement : aucune mesure n'est doublée."}
+  ];
+  var q=mcq("Le diagramme montre un développement pour un prisme droit à base rectangulaire qui mesure "+l+" cm de long, "+w+" cm de large et "+h+" cm de haut. Une face, montrée en pointillés, manque encore au développement. La face manquante est opposée à la face ombrée, et la face ombrée mesure "+l+" cm par "+w+" cm. Quelles sont les mesures de la face manquante ?",
+    {t:key, fb:"Oui : les faces opposées d'un prisme rectangulaire sont identiques."}, opts,
+    "Les faces opposées d'un prisme droit à base rectangulaire sont identiques. La face manquante est située en face de la face ombrée, donc elle a les mêmes mesures que la face ombrée : <b>"+l+" cm par "+w+" cm</b>.",
+    {mode:"missing-rect", l:l, w:w, h:h}); q.figure=u4missNetSVG(); return q;
+}, ["La pièce qui manque est déterminée par les pièces déjà là : fais-la correspondre à la face à laquelle elle doit s'ajuster.", "Pour un cylindre, la longueur du rectangle est la circonférence du cercle manquant; pour un prisme, une face manquante correspond à la face qui lui est opposée."]);
 
 /* ----- bank-u5.js ----- */
 // Math 8 (French) Unit 5 Percent, Ratio and Rate question bank
@@ -6516,17 +6765,17 @@ BANK.forEach(function(e){if(ENRICH8FR.indexOf(e.id)>=0)e.enrich=true;});
 /* ============ Constructed-response marks (generated) ============ */
 /* Built by assemble-bank.py from the CRMARKS manifests at the top of
    each unit file. Exam Section B draws only from these entries. */
-window.__BANK_CRMARKS={"u1-best-estimate":3,"u1-calc-approx":3,"u1-diagonal-mc-gap":2,"u1-diagonal-square":3,"u1-estimate-between":2,"u1-factor-count":2,"u1-factors-root":2,"u1-fence-perimeter-gap":3,"u1-garden-diagonal-gap":2,"u1-grid-distance-gap":2,"u1-hypotenuse":3,"u1-is-perfect-square":2,"u1-is-right":2,"u1-ladder-context":2,"u1-missing-leg":3,"u1-not-right-check":3,"u1-perfect-square-region":2,"u1-prime-factor-square":3,"u1-pythag-model":2,"u1-right-test-decide":3,"u1-root-between-conditions":2,"u1-root-between-numbers":2,"u1-rounded-root-check":2,"u1-shortcut-saving-gap":3,"u1-sqrt-perfect":2,"u1-square-of-number":2,"u1-square-plot-perimeter":2,"u1-square-side-perimeter-gap":3,"u1-squares-on-sides":3,"u1-triple-find":2,"u1-two-ladders-gap":3,"u1-two-squares-area":2,"u1-why-approx":2,"u2-chain-negative-divisor-gap":3,"u2-context-reasoning-var":3,"u2-div-2by1":3,"u2-div-2by2":3,"u2-div-context-match":2,"u2-div-model-groups":2,"u2-div-partage-changement":2,"u2-fifth-day-temp-gap":3,"u2-identify-operation":2,"u2-missing-factor-follow-gap":3,"u2-mixed-problem":2,"u2-mult-context-match":2,"u2-mult-model-chips":2,"u2-mult-problem":3,"u2-ooo-brackets-num":3,"u2-ooo-evaluate-mc":2,"u2-ooo-num":2,"u2-product-sign-apply":2,"u2-quotient-sign-apply":2,"u2-sign-product-problem":2,"u2-square-minus-product-gap":2,"u2-two-divers-gap":3,"u3-area-decimal-gap":2,"u3-area-model-product":2,"u3-bottles-roundup-gap":3,"u3-chain-mc-gap":2,"u3-chain-subtract-product-gap":3,"u3-context-divide-expression":2,"u3-context-multiply-expression":2,"u3-divide-frac-by-frac":2,"u3-divide-mixed-cr":3,"u3-divide-word-cr":2,"u3-estimate-product-benchmark":2,"u3-estimate-quotient-benchmark":2,"u3-estimate-reasoning-var":3,"u3-identify-operation":2,"u3-mixed-multistep-cr":3,"u3-model-division-bar":3,"u3-model-frac-times-whole":2,"u3-model-whole-div-frac":2,"u3-mult-div-chain-cr":2,"u3-multiply-mixed-cr":3,"u3-multiply-two-fractions":2,"u3-order-of-ops-fractions":2,"u3-successive-fractions":3,"u4-base-volume-link":2,"u4-faces-identify":2,"u4-holds-most":2,"u4-net-build-parts":2,"u4-net-match":2,"u4-net-predict":2,"u4-open-box-sa-gap":3,"u4-position-volume":3,"u4-sa-cylinder":3,"u4-sa-from-net":2,"u4-sa-missing-edge":3,"u4-sa-open-tank":3,"u4-sa-problem-wrap":2,"u4-sa-rect-prism":3,"u4-sa-tri-prism":3,"u4-tank-litres-gap":2,"u4-vol-cylinder-diam":2,"u4-vol-missing-height":2,"u4-vol-rect-prism":2,"u4-vol-tri-prism":2,"u5-better-buy":3,"u5-context-extreme-percent":2,"u5-context-for-rate-ab":2,"u5-context-for-ratio-ab":2,"u5-decimal-convert":2,"u5-decimal-forms-pair":2,"u5-discount-then-tax":3,"u5-down-then-up-gap":3,"u5-express-rate":2,"u5-express-rate-pair":2,"u5-find-the-whole":3,"u5-find-whole-mc-gap":2,"u5-fraction-convert":2,"u5-grid-forms-pair":2,"u5-grid-fractional-percent":2,"u5-grid-over-100":2,"u5-grid-partial-read":2,"u5-grid-two-grids-read":2,"u5-identify-describe-ratio":2,"u5-identify-rate-example":2,"u5-identify-rate-record":2,"u5-identify-ratio-simplest":2,"u5-meaning-of-ratio-ab":2,"u5-meaning-scaled-batch":2,"u5-mixed-forms-order":3,"u5-part-to-whole-fraction":2,"u5-part-whole-pair":2,"u5-percent-change":3,"u5-percent-check-context":2,"u5-percent-convert":2,"u5-percent-of-number":3,"u5-percent-of-percent":2,"u5-percent-of-percent-quantity":2,"u5-rate-context-unit":2,"u5-rate-percent-meaning":2,"u5-rate-problem-solve":2,"u5-ratio-as-percent":2,"u5-ratio-context-equivalent":2,"u5-ratio-part-percent-gap":3,"u5-ratio-problem-solve":2,"u5-shaded-grid-read":2,"u5-successive-percents":3,"u5-three-term-ratio":2,"u5-three-term-simplest":2,"u5-two-term-forms-pair":2,"u5-two-term-ratio":2,"u5-unit-rate-cost-gap":3,"u5-why-rate-not-percent":2,"u6-add-premiere-etape":3,"u6-add-tableau-relation":3,"u6-construct-graph-points":2,"u6-decimal-coefficient-gap":2,"u6-describe-graph":3,"u6-graph-extend-pair":2,"u6-identify-error":3,"u6-missing-ordered-pair":2,"u6-missing-ordered-pair-backward":2,"u6-model-equation":3,"u6-solve-context-problem":3,"u6-solve-distributive":3,"u6-solve-div-plus":2,"u6-solve-group-problem":3,"u6-solve-one-step":2,"u6-solve-two-step":3,"u6-two-points-evaluate-gap":3,"u6-verify-conclusion":3,"u6-verify-left-side":2,"u6-visual-step":2,"u7-add-choisir-diagramme":3,"u7-advantages-disadvantages":2,"u7-apparent-height-ratio":2,"u7-apply-rule-percent":2,"u7-choose-graph-basic":2,"u7-context-for-probability":3,"u7-deep-critique":3,"u7-fix-the-graph":2,"u7-misleading-format":2,"u7-name-the-trick":3,"u7-product-rule-intro":2,"u7-same-colour-twice":3,"u7-two-colours-twice-gap":3,"u7-two-draws-percent":3,"u7-two-events-mc-gap":2,"u7-two-spinners-decimal":3,"u8-around-point-num":3,"u8-build-from-views":3,"u8-build-max-num":3,"u8-changed-side-view-gap":3,"u8-combo-transform":3,"u8-create-tess-var":2,"u8-cube-volume-gap":3,"u8-cubes-total-num":3,"u8-env-tess-var":2,"u8-env-views-var":2,"u8-front-squares-num":3,"u8-hidden-cubes-gap":2,"u8-irregular-angle-num":2,"u8-match-object":3,"u8-mixed-point-num":2,"u8-new-shape-var":3,"u8-regular-tessellates-var":2,"u8-rotate-front-num":2,"u8-rotate-predict":2,"u8-rotated-side-view-gap":3,"u8-tess-transform":2,"u8-tiles-at-point-gap":3};
+window.__BANK_CRMARKS={"u1-best-estimate":3,"u1-calc-approx":3,"u1-diagonal-mc-gap":2,"u1-diagonal-square":3,"u1-estimate-between":2,"u1-factor-count":2,"u1-factors-root":2,"u1-fence-perimeter-gap":3,"u1-garden-diagonal-gap":2,"u1-grid-distance-gap":2,"u1-hypotenuse":3,"u1-is-perfect-square":2,"u1-is-right":2,"u1-ladder-context":2,"u1-missing-leg":3,"u1-not-right-check":3,"u1-perfect-square-region":2,"u1-prime-factor-square":3,"u1-pythag-model":2,"u1-right-test-decide":3,"u1-root-between-conditions":2,"u1-root-between-numbers":2,"u1-rounded-root-check":2,"u1-shortcut-saving-gap":3,"u1-sqrt-perfect":2,"u1-square-of-number":2,"u1-square-plot-perimeter":2,"u1-square-side-perimeter-gap":3,"u1-squares-on-sides":3,"u1-triple-find":2,"u1-two-ladders-gap":3,"u1-two-squares-area":2,"u1-why-approx":2,"u2-chain-negative-divisor-gap":3,"u2-context-reasoning-var":3,"u2-div-2by1":3,"u2-div-2by2":3,"u2-div-context-match":2,"u2-div-model-groups":2,"u2-div-partage-changement":2,"u2-fifth-day-temp-gap":3,"u2-identify-operation":2,"u2-missing-factor-follow-gap":3,"u2-mixed-problem":2,"u2-mult-context-match":2,"u2-mult-model-chips":2,"u2-mult-problem":3,"u2-ooo-brackets-num":3,"u2-ooo-evaluate-mc":2,"u2-ooo-num":2,"u2-product-sign-apply":2,"u2-quotient-sign-apply":2,"u2-sign-product-problem":2,"u2-square-minus-product-gap":2,"u2-two-divers-gap":3,"u3-area-decimal-gap":2,"u3-area-model-product":2,"u3-bottles-roundup-gap":3,"u3-chain-mc-gap":2,"u3-chain-subtract-product-gap":3,"u3-context-divide-expression":2,"u3-context-multiply-expression":2,"u3-divide-frac-by-frac":2,"u3-divide-mixed-cr":3,"u3-divide-word-cr":2,"u3-estimate-product-benchmark":2,"u3-estimate-quotient-benchmark":2,"u3-estimate-reasoning-var":3,"u3-identify-operation":2,"u3-mixed-multistep-cr":3,"u3-model-division-bar":3,"u3-model-frac-times-whole":2,"u3-model-whole-div-frac":2,"u3-mult-div-chain-cr":2,"u3-multiply-mixed-cr":3,"u3-multiply-two-fractions":2,"u3-order-of-ops-fractions":2,"u3-successive-fractions":3,"u4-base-volume-link":2,"u4-faces-identify":2,"u4-holds-most":2,"u4-net-build-parts":2,"u4-net-draw-dims":2,"u4-net-fold-check":2,"u4-net-match":2,"u4-net-missing-dims":2,"u4-net-opposite-face":2,"u4-net-predict":2,"u4-open-box-sa-gap":3,"u4-position-claim":2,"u4-position-volume":3,"u4-sa-cylinder":3,"u4-sa-from-net":2,"u4-sa-missing-edge":3,"u4-sa-open-tank":3,"u4-sa-problem-wrap":2,"u4-sa-rect-prism":3,"u4-sa-tri-prism":3,"u4-tank-litres-gap":2,"u4-vol-cylinder-diam":2,"u4-vol-fill-added":2,"u4-vol-missing-height":2,"u4-vol-rect-prism":2,"u4-vol-scale-change":2,"u4-vol-tri-prism":2,"u5-better-buy":3,"u5-context-extreme-percent":2,"u5-context-for-rate-ab":2,"u5-context-for-ratio-ab":2,"u5-decimal-convert":2,"u5-decimal-forms-pair":2,"u5-discount-then-tax":3,"u5-down-then-up-gap":3,"u5-express-rate":2,"u5-express-rate-pair":2,"u5-find-the-whole":3,"u5-find-whole-mc-gap":2,"u5-fraction-convert":2,"u5-grid-forms-pair":2,"u5-grid-fractional-percent":2,"u5-grid-over-100":2,"u5-grid-partial-read":2,"u5-grid-two-grids-read":2,"u5-identify-describe-ratio":2,"u5-identify-rate-example":2,"u5-identify-rate-record":2,"u5-identify-ratio-simplest":2,"u5-meaning-of-ratio-ab":2,"u5-meaning-scaled-batch":2,"u5-mixed-forms-order":3,"u5-part-to-whole-fraction":2,"u5-part-whole-pair":2,"u5-percent-change":3,"u5-percent-check-context":2,"u5-percent-convert":2,"u5-percent-of-number":3,"u5-percent-of-percent":2,"u5-percent-of-percent-quantity":2,"u5-rate-context-unit":2,"u5-rate-percent-meaning":2,"u5-rate-problem-solve":2,"u5-ratio-as-percent":2,"u5-ratio-context-equivalent":2,"u5-ratio-part-percent-gap":3,"u5-ratio-problem-solve":2,"u5-shaded-grid-read":2,"u5-successive-percents":3,"u5-three-term-ratio":2,"u5-three-term-simplest":2,"u5-two-term-forms-pair":2,"u5-two-term-ratio":2,"u5-unit-rate-cost-gap":3,"u5-why-rate-not-percent":2,"u6-add-premiere-etape":3,"u6-add-tableau-relation":3,"u6-construct-graph-points":2,"u6-decimal-coefficient-gap":2,"u6-describe-graph":3,"u6-graph-extend-pair":2,"u6-identify-error":3,"u6-missing-ordered-pair":2,"u6-missing-ordered-pair-backward":2,"u6-model-equation":3,"u6-solve-context-problem":3,"u6-solve-distributive":3,"u6-solve-div-plus":2,"u6-solve-group-problem":3,"u6-solve-one-step":2,"u6-solve-two-step":3,"u6-two-points-evaluate-gap":3,"u6-verify-conclusion":3,"u6-verify-left-side":2,"u6-visual-step":2,"u7-add-choisir-diagramme":3,"u7-advantages-disadvantages":2,"u7-apparent-height-ratio":2,"u7-apply-rule-percent":2,"u7-choose-graph-basic":2,"u7-context-for-probability":3,"u7-deep-critique":3,"u7-fix-the-graph":2,"u7-misleading-format":2,"u7-name-the-trick":3,"u7-product-rule-intro":2,"u7-same-colour-twice":3,"u7-two-colours-twice-gap":3,"u7-two-draws-percent":3,"u7-two-events-mc-gap":2,"u7-two-spinners-decimal":3,"u8-around-point-num":3,"u8-build-from-views":3,"u8-build-max-num":3,"u8-changed-side-view-gap":3,"u8-combo-transform":3,"u8-create-tess-var":2,"u8-cube-volume-gap":3,"u8-cubes-total-num":3,"u8-env-tess-var":2,"u8-env-views-var":2,"u8-front-squares-num":3,"u8-hidden-cubes-gap":2,"u8-irregular-angle-num":2,"u8-match-object":3,"u8-mixed-point-num":2,"u8-new-shape-var":3,"u8-regular-tessellates-var":2,"u8-rotate-front-num":2,"u8-rotate-predict":2,"u8-rotated-side-view-gap":3,"u8-tess-transform":2,"u8-tiles-at-point-gap":3};
 /* ============ Bimodal entries (generated) ============ */
 /* Built by assemble-bank.py from the BIMODAL manifests in the unit
    files (Spec-Bimodal-Questions-2026-11-19.md): entries whose
    multiple-choice questions may be stripped to constructed
    response, class a (online-checkable) or b (print/self-check). */
-window.__BANK_BIMODAL={"u1-best-estimate":"a","u1-diagonal-mc-gap":"a","u1-estimate-between":"a","u1-factors-root":"a","u1-is-perfect-square":"b","u1-is-right":"a","u1-not-right-check":"b","u1-perfect-square-region":"a","u1-prime-factor-square":"b","u1-pythag-model":"b","u1-right-test-decide":"b","u1-root-between-conditions":"a","u1-root-between-numbers":"a","u1-rounded-root-check":"b","u1-sqrt-perfect":"a","u1-square-of-number":"a","u1-why-approx":"b","u2-context-reasoning-var":"b","u2-div-context-match":"b","u2-div-model-groups":"a","u2-div-partage-changement":"a","u2-identify-operation":"b","u2-mult-context-match":"b","u2-mult-model-chips":"a","u2-ooo-evaluate-mc":"a","u2-product-sign-apply":"a","u2-quotient-sign-apply":"a","u3-area-model-product":"a","u3-chain-mc-gap":"a","u3-context-divide-expression":"b","u3-context-multiply-expression":"b","u3-divide-frac-by-frac":"a","u3-estimate-product-benchmark":"a","u3-estimate-quotient-benchmark":"a","u3-estimate-reasoning-var":"a","u3-identify-operation":"a","u3-model-frac-times-whole":"a","u3-model-whole-div-frac":"a","u3-multiply-two-fractions":"a","u3-successive-fractions":"a","u4-base-volume-link":"b","u4-faces-identify":"a","u4-holds-most":"a","u4-net-build-parts":"a","u4-net-match":"a","u4-net-predict":"a","u4-position-volume":"a","u4-sa-from-net":"a","u4-sa-missing-edge":"a","u4-vol-missing-height":"a","u4-vol-rect-prism":"a","u5-better-buy":"a","u5-context-extreme-percent":"b","u5-context-for-rate-ab":"b","u5-context-for-ratio-ab":"b","u5-decimal-convert":"a","u5-decimal-forms-pair":"a","u5-express-rate":"a","u5-express-rate-pair":"b","u5-find-whole-mc-gap":"a","u5-fraction-convert":"a","u5-grid-forms-pair":"a","u5-grid-fractional-percent":"b","u5-grid-over-100":"b","u5-grid-partial-read":"a","u5-grid-two-grids-read":"a","u5-identify-describe-ratio":"b","u5-identify-rate-example":"a","u5-identify-rate-record":"b","u5-identify-ratio-simplest":"a","u5-meaning-of-ratio-ab":"a","u5-meaning-scaled-batch":"b","u5-mixed-forms-order":"a","u5-part-to-whole-fraction":"a","u5-part-whole-pair":"a","u5-percent-check-context":"b","u5-percent-convert":"a","u5-percent-of-percent":"a","u5-rate-context-unit":"b","u5-rate-percent-meaning":"b","u5-ratio-as-percent":"a","u5-ratio-context-equivalent":"b","u5-shaded-grid-read":"a","u5-successive-percents":"a","u5-three-term-ratio":"a","u5-three-term-simplest":"a","u5-two-term-forms-pair":"a","u5-two-term-ratio":"a","u5-why-rate-not-percent":"b","u6-add-premiere-etape":"b","u6-add-tableau-relation":"b","u6-construct-graph-points":"a","u6-describe-graph":"b","u6-identify-error":"b","u6-model-equation":"b","u6-solve-one-step":"a","u6-verify-conclusion":"b","u6-verify-left-side":"a","u6-visual-step":"a","u7-add-choisir-diagramme":"b","u7-advantages-disadvantages":"b","u7-choose-graph-basic":"b","u7-context-for-probability":"b","u7-deep-critique":"b","u7-misleading-format":"b","u7-product-rule-intro":"a","u7-two-events-mc-gap":"a","u8-build-from-views":"b","u8-combo-transform":"a","u8-create-tess-var":"b","u8-env-tess-var":"b","u8-env-views-var":"a","u8-match-object":"b","u8-new-shape-var":"b","u8-regular-tessellates-var":"a","u8-rotate-predict":"a","u8-tess-transform":"a"};
+window.__BANK_BIMODAL={"u1-best-estimate":"a","u1-diagonal-mc-gap":"a","u1-estimate-between":"a","u1-factors-root":"a","u1-is-perfect-square":"b","u1-is-right":"a","u1-not-right-check":"b","u1-perfect-square-region":"a","u1-prime-factor-square":"b","u1-pythag-model":"b","u1-right-test-decide":"b","u1-root-between-conditions":"a","u1-root-between-numbers":"a","u1-rounded-root-check":"b","u1-sqrt-perfect":"a","u1-square-of-number":"a","u1-why-approx":"b","u2-context-reasoning-var":"b","u2-div-context-match":"b","u2-div-model-groups":"a","u2-div-partage-changement":"a","u2-identify-operation":"b","u2-mult-context-match":"b","u2-mult-model-chips":"a","u2-ooo-evaluate-mc":"a","u2-product-sign-apply":"a","u2-quotient-sign-apply":"a","u3-area-model-product":"a","u3-chain-mc-gap":"a","u3-context-divide-expression":"b","u3-context-multiply-expression":"b","u3-divide-frac-by-frac":"a","u3-estimate-product-benchmark":"a","u3-estimate-quotient-benchmark":"a","u3-estimate-reasoning-var":"a","u3-identify-operation":"a","u3-model-frac-times-whole":"a","u3-model-whole-div-frac":"a","u3-multiply-two-fractions":"a","u3-successive-fractions":"a","u4-base-volume-link":"b","u4-faces-identify":"a","u4-holds-most":"a","u4-net-build-parts":"a","u4-net-draw-dims":"a","u4-net-fold-check":"a","u4-net-match":"a","u4-net-missing-dims":"a","u4-net-opposite-face":"a","u4-net-predict":"a","u4-position-claim":"b","u4-position-volume":"a","u4-sa-from-net":"a","u4-sa-missing-edge":"a","u4-vol-fill-added":"a","u4-vol-missing-height":"a","u4-vol-rect-prism":"a","u4-vol-scale-change":"a","u5-better-buy":"a","u5-context-extreme-percent":"b","u5-context-for-rate-ab":"b","u5-context-for-ratio-ab":"b","u5-decimal-convert":"a","u5-decimal-forms-pair":"a","u5-express-rate":"a","u5-express-rate-pair":"b","u5-find-whole-mc-gap":"a","u5-fraction-convert":"a","u5-grid-forms-pair":"a","u5-grid-fractional-percent":"b","u5-grid-over-100":"b","u5-grid-partial-read":"a","u5-grid-two-grids-read":"a","u5-identify-describe-ratio":"b","u5-identify-rate-example":"a","u5-identify-rate-record":"b","u5-identify-ratio-simplest":"a","u5-meaning-of-ratio-ab":"a","u5-meaning-scaled-batch":"b","u5-mixed-forms-order":"a","u5-part-to-whole-fraction":"a","u5-part-whole-pair":"a","u5-percent-check-context":"b","u5-percent-convert":"a","u5-percent-of-percent":"a","u5-rate-context-unit":"b","u5-rate-percent-meaning":"b","u5-ratio-as-percent":"a","u5-ratio-context-equivalent":"b","u5-shaded-grid-read":"a","u5-successive-percents":"a","u5-three-term-ratio":"a","u5-three-term-simplest":"a","u5-two-term-forms-pair":"a","u5-two-term-ratio":"a","u5-why-rate-not-percent":"b","u6-add-premiere-etape":"b","u6-add-tableau-relation":"b","u6-construct-graph-points":"a","u6-describe-graph":"b","u6-identify-error":"b","u6-model-equation":"b","u6-solve-one-step":"a","u6-verify-conclusion":"b","u6-verify-left-side":"a","u6-visual-step":"a","u7-add-choisir-diagramme":"b","u7-advantages-disadvantages":"b","u7-choose-graph-basic":"b","u7-context-for-probability":"b","u7-deep-critique":"b","u7-misleading-format":"b","u7-product-rule-intro":"a","u7-two-events-mc-gap":"a","u8-build-from-views":"b","u8-combo-transform":"a","u8-create-tess-var":"b","u8-env-tess-var":"b","u8-env-views-var":"a","u8-match-object":"b","u8-new-shape-var":"b","u8-regular-tessellates-var":"a","u8-rotate-predict":"a","u8-tess-transform":"a"};
 /* ============ Level basis labels (generated) ============ */
 /* Built by assemble-bank.py from the LEVELBASIS comments at each
    audited entry (November 25, 2026): the criterion that decided
    the entry's level under the adopted criteria card, shown in
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
-window.__BANK_LEVELBASIS={"u1-best-estimate":"estimate a square root to one decimal place using perfect square benchmarks (6.30)","u1-diagonal-square":"find the diagonal of a square with the Pythagorean theorem (9.12)","u1-factor-count":"count the factor pairs of a perfect square, the self-pair counted once (5.1)","u1-not-right-check":"apply the square test to show the theorem does not apply (9.2)","u1-prime-factor-square":"prime factorization with even exponents decides a perfect square (3.20)","u1-right-test-decide":"apply the converse Pythagorean test, or recognize why a partial check proves nothing (9.13)","u1-root-between-conditions":"square the endpoints, then test the two stated conditions (6.31)","u1-rounded-root-check":"square the rounded value and compare it with the number under the root (6.33)","u1-square-plot-perimeter":"take the square root of the area, then multiply by four for the perimeter (5.2)","u1-squares-on-sides":"add the areas of the squares on the legs, then take the square root (9.1)","u1-two-squares-area":"square both side lengths, then subtract the areas (5.3)","u2-context-reasoning-var":"match an integer product or quotient to the context it represents (6.19, 6.23)","u2-mixed-problem":"model a short integer problem as one product inside additions and evaluate (6.26, 6.27)","u2-ooo-brackets-num":"evaluate an integer expression with brackets using order of operations (6.27)","u3-estimate-reasoning-var":"estimate a fraction product or quotient against whole number benchmarks (6.7, 6.11)","u3-mixed-multistep-cr":"work a three-step fraction problem: part used, subtract, add (6.15, 6.16)","u3-mult-div-chain-cr":"evaluate a bracketed fraction chain using order of operations (6.16)","u3-successive-fractions":"take a fraction of an amount, then a fraction of the remainder (6.15, 6.16)","u4-position-volume":"compute the volume of a right rectangular prism from its three dimensions (9.10)","u4-sa-missing-edge":"build the surface area expression from the faces and solve for the missing dimension (9.5)","u4-sa-open-tank":"find the surface area of an open-topped right cylinder from its net (9.5, 9.6)","u4-vol-cylinder-diam":"halve the diameter, then apply the cylinder volume formula (9.9, 9.11)","u5-better-buy":"compare two packs by their unit rates (6.29)","u5-decimal-forms-pair":"express a decimal in percent and fraction form together (3.6)","u5-express-rate-pair":"express a rate with symbols and state the amount for one unit (3.16)","u5-grid-forms-pair":"record a shaded grid part in decimal and fraction form (3.4)","u5-grid-partial-read":"read a fractional percent from full squares and part of one more square (3.2)","u5-grid-two-grids-read":"read a percent over 100 from two hundred grids (3.3)","u5-identify-describe-ratio":"identify a ratio in a real-life example, record it in simplest form and describe it (3.12)","u5-identify-rate-record":"identify a rate in a real-life example, record it with symbols and state the amount for one unit (3.17)","u5-meaning-scaled-batch":"explain the meaning of a/b for a scaled batch in a context (3.13)","u5-mixed-forms-order":"convert a percent, a fraction and a decimal to one form and order them (3.5, 3.7)","u5-part-whole-pair":"express both parts of a part-to-part ratio as part-to-whole fractions (3.10)","u5-percent-change":"find a percent increase or decrease as change over the original amount (6.1)","u5-percent-check-context":"judge whether a stated percent over 100 or under 1 fits its context, with the reason (3.1)","u5-percent-of-percent-quantity":"take a percent of a quantity, then a percent of the result (6.3)","u5-rate-context-unit":"provide a context for a/b as a rate and state the amount for one unit (3.14)","u5-rate-percent-meaning":"explain why writing a rate as a percent changes its meaning (3.18)","u5-ratio-context-equivalent":"provide a context for a/b as a ratio and give the same comparison in smaller numbers (3.15)","u5-ratio-problem-advanced":"solve a ratio problem by the value of one part or an equivalent ratio scale (6.28)","u5-successive-percents":"apply two percents in sequence, each to the running amount (6.2)","u5-three-term-simplest":"express a three-term ratio in simplest form from counted amounts (3.9)","u5-two-term-forms-pair":"record a two-term ratio in colon form and in word form (3.8)","u6-graph-extend-pair":"extend a graphed linear pattern to a missing ordered pair value (7.3)","u6-solve-group-problem":"model a groups problem as a(x + b) = c and solve (8.7)","u6-verify-conclusion":"verify a claimed solution by substitution and state the correct solution (8.3)","u7-apparent-height-ratio":"measure two bar heights from a truncated axis start and take their ratio (11.4)","u7-deep-critique":"critique a data claim on both its numbers and its graph format (11.6, 11.5)","u7-same-colour-twice":"add the two-draw probabilities for each matching colour (12.4, 12.1)","u8-build-max-num":"greatest possible cube count consistent with the three views (10.17)","u8-combo-transform":"identify a glide reflection in a tessellation (10.8)","u8-mixed-point-num":"use angles around a point to complete a tessellation vertex (10.13)","u8-new-shape-var":"apply the cut-and-move construction and conservation of area to a modified tessellating shape (10.14)"};
+window.__BANK_LEVELBASIS={"u1-best-estimate":"estimate a square root to one decimal place using perfect square benchmarks (6.30)","u1-diagonal-square":"find the diagonal of a square with the Pythagorean theorem (9.12)","u1-factor-count":"count the factor pairs of a perfect square, the self-pair counted once (5.1)","u1-not-right-check":"apply the square test to show the theorem does not apply (9.2)","u1-prime-factor-square":"prime factorization with even exponents decides a perfect square (3.20)","u1-right-test-decide":"apply the converse Pythagorean test, or recognize why a partial check proves nothing (9.13)","u1-root-between-conditions":"square the endpoints, then test the two stated conditions (6.31)","u1-rounded-root-check":"square the rounded value and compare it with the number under the root (6.33)","u1-square-plot-perimeter":"take the square root of the area, then multiply by four for the perimeter (5.2)","u1-squares-on-sides":"add the areas of the squares on the legs, then take the square root (9.1)","u1-two-squares-area":"square both side lengths, then subtract the areas (5.3)","u2-context-reasoning-var":"match an integer product or quotient to the context it represents (6.19, 6.23)","u2-mixed-problem":"model a short integer problem as one product inside additions and evaluate (6.26, 6.27)","u2-ooo-brackets-num":"evaluate an integer expression with brackets using order of operations (6.27)","u3-estimate-reasoning-var":"estimate a fraction product or quotient against whole number benchmarks (6.7, 6.11)","u3-mixed-multistep-cr":"work a three-step fraction problem: part used, subtract, add (6.15, 6.16)","u3-mult-div-chain-cr":"evaluate a bracketed fraction chain using order of operations (6.16)","u3-successive-fractions":"take a fraction of an amount, then a fraction of the remainder (6.15, 6.16)","u4-net-draw-dims":"state the dimensions a drawn net must have: rectangle length equals circumference, or the rectangle row matches the three sides (10.11)","u4-net-fold-check":"test four 6-rectangle arrangements and pick the one that folds to a right rectangular prism (10.1)","u4-net-missing-dims":"work out the size of the piece still needed to complete a net (10.12)","u4-net-opposite-face":"predict which face of the folded prism sits opposite a given face of the net (10.2)","u4-position-claim":"judge a claim about tipping a 3-D object, showing the volume is the same in both positions (9.10)","u4-position-volume":"compute the volume of a right rectangular prism from its three dimensions (9.10)","u4-sa-missing-edge":"build the surface area expression from the faces and solve for the missing dimension (9.5)","u4-sa-open-tank":"find the surface area of an open-topped right cylinder from its net (9.5, 9.6)","u4-vol-cylinder-diam":"halve the diameter, then apply the cylinder volume formula (9.9, 9.11)","u4-vol-fill-added":"find the added volume from the base area and the change in height (9.7)","u4-vol-scale-change":"scale the base area and the height and track the effect on the volume through V = B x h (9.8)","u5-better-buy":"compare two packs by their unit rates (6.29)","u5-decimal-forms-pair":"express a decimal in percent and fraction form together (3.6)","u5-express-rate-pair":"express a rate with symbols and state the amount for one unit (3.16)","u5-grid-forms-pair":"record a shaded grid part in decimal and fraction form (3.4)","u5-grid-partial-read":"read a fractional percent from full squares and part of one more square (3.2)","u5-grid-two-grids-read":"read a percent over 100 from two hundred grids (3.3)","u5-identify-describe-ratio":"identify a ratio in a real-life example, record it in simplest form and describe it (3.12)","u5-identify-rate-record":"identify a rate in a real-life example, record it with symbols and state the amount for one unit (3.17)","u5-meaning-scaled-batch":"explain the meaning of a/b for a scaled batch in a context (3.13)","u5-mixed-forms-order":"convert a percent, a fraction and a decimal to one form and order them (3.5, 3.7)","u5-part-whole-pair":"express both parts of a part-to-part ratio as part-to-whole fractions (3.10)","u5-percent-change":"find a percent increase or decrease as change over the original amount (6.1)","u5-percent-check-context":"judge whether a stated percent over 100 or under 1 fits its context, with the reason (3.1)","u5-percent-of-percent-quantity":"take a percent of a quantity, then a percent of the result (6.3)","u5-rate-context-unit":"provide a context for a/b as a rate and state the amount for one unit (3.14)","u5-rate-percent-meaning":"explain why writing a rate as a percent changes its meaning (3.18)","u5-ratio-context-equivalent":"provide a context for a/b as a ratio and give the same comparison in smaller numbers (3.15)","u5-ratio-problem-advanced":"solve a ratio problem by the value of one part or an equivalent ratio scale (6.28)","u5-successive-percents":"apply two percents in sequence, each to the running amount (6.2)","u5-three-term-simplest":"express a three-term ratio in simplest form from counted amounts (3.9)","u5-two-term-forms-pair":"record a two-term ratio in colon form and in word form (3.8)","u6-graph-extend-pair":"extend a graphed linear pattern to a missing ordered pair value (7.3)","u6-solve-group-problem":"model a groups problem as a(x + b) = c and solve (8.7)","u6-verify-conclusion":"verify a claimed solution by substitution and state the correct solution (8.3)","u7-apparent-height-ratio":"measure two bar heights from a truncated axis start and take their ratio (11.4)","u7-deep-critique":"critique a data claim on both its numbers and its graph format (11.6, 11.5)","u7-same-colour-twice":"add the two-draw probabilities for each matching colour (12.4, 12.1)","u8-build-max-num":"greatest possible cube count consistent with the three views (10.17)","u8-combo-transform":"identify a glide reflection in a tessellation (10.8)","u8-mixed-point-num":"use angles around a point to complete a tessellation vertex (10.13)","u8-new-shape-var":"apply the cut-and-move construction and conservation of area to a modified tessellating shape (10.14)"};

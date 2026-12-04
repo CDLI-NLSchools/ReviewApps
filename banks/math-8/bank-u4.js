@@ -34,6 +34,21 @@
 // BIMODAL: u4-holds-most=a
 // BIMODAL: u4-position-volume=a
 // BIMODAL: u4-sa-missing-edge=a
+// Level 2 depth build, December 4, 2026 (remaining pre-midterm units): seven new Level 2 entries, one for each Unit 4 code that was fragile or had no Level 2 carrier (9.7, 9.8, 9.10, 10.1, 10.2, 10.11, 10.12).
+// CRMARKS: u4-vol-fill-added=2
+// CRMARKS: u4-vol-scale-change=2
+// CRMARKS: u4-position-claim=2
+// CRMARKS: u4-net-fold-check=2
+// CRMARKS: u4-net-opposite-face=2
+// CRMARKS: u4-net-draw-dims=2
+// CRMARKS: u4-net-missing-dims=2
+// BIMODAL: u4-vol-fill-added=a
+// BIMODAL: u4-vol-scale-change=a
+// BIMODAL: u4-position-claim=b
+// BIMODAL: u4-net-fold-check=a
+// BIMODAL: u4-net-opposite-face=a
+// BIMODAL: u4-net-draw-dims=a
+// BIMODAL: u4-net-missing-dims=a
 /* Unit 4: Measuring Prisms and Cylinders */
 function u4r1(x){return Math.round(x*10)/10;}
 function u4r2(x){return Math.round(x*100)/100;}
@@ -505,3 +520,237 @@ E("u4-sa-missing-edge", 4, ["9.5"], 2, "gen", function(){
     "Build the surface area from its faces and solve for the height. With height \\(h\\): \\[ \\begin{aligned} 2("+fmt(l*w)+") + 2("+l+"+"+w+")h &= "+sa+" \\\\ "+(2*l*w)+" + "+(2*(l+w))+"h &= "+sa+" \\\\ h &= "+h+" \\end{aligned} \\] The height is <b>"+h+" cm</b>.",
     {mode:"missing-edge", l:l, w:w, h:h}); q.figure=m8BoxLabSVG(l+" cm",w+" cm","?",false); return q;
 }, ["Write the surface area face by face, using a letter for the unknown height.", "Work out the known face areas first, then see what is left for the faces that use the height."]);
+
+// Level 2 depth build, December 4, 2026: one new Level 2 entry for each Unit 4 code that was fragile or had no Level 2 carrier (9.7, 9.8, 9.10, 10.1, 10.2, 10.11, 10.12), under Jason's parallel Level 2 lane (remaining pre-midterm units).
+function u4arrNetSVG(nets){
+  var s='<svg viewBox="0 0 300 268" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram: four nets of six rectangles in different arrangements">';
+  for(var n=0;n<nets.length;n++){
+    var top=n*67;
+    s+=_txt(14,top+34,"ABCD"[n],15,true);
+    var cells=nets[n].cells, sh=nets[n].shade, maxC=0, maxR=0, i, c;
+    for(i=0;i<cells.length;i++){ if(cells[i][0]>maxC)maxC=cells[i][0]; if(cells[i][1]>maxR)maxR=cells[i][1]; }
+    var ox=36+Math.round((258-(maxC+1)*23)/2), oy=top+Math.round((67-(maxR+1)*15)/2);
+    for(i=0;i<cells.length;i++){
+      c=cells[i];
+      s+='<rect x="'+(ox+c[0]*23)+'" y="'+(oy+c[1]*15)+'" width="21" height="13" fill="'+((c[0]===sh[0]&&c[1]===sh[1])?FIG_SHADE:"none")+'" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
+    }
+  }
+  return s+"</svg>";
+}
+function u4oppNetSVG(labels, shadePos){
+  var P=[{x:110,y:60},{x:40,y:60},{x:180,y:60},{x:110,y:14},{x:110,y:106},{x:110,y:152}];
+  var s='<svg viewBox="0 0 300 212" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram: a net of a rectangular prism with lettered faces">';
+  for(var i=0;i<6;i++){
+    s+='<rect x="'+P[i].x+'" y="'+P[i].y+'" width="70" height="46" fill="'+(i===shadePos?FIG_SHADE:"none")+'" stroke="'+FIG_INK+'" stroke-width="2"/>';
+    s+=_txt(P[i].x+35,P[i].y+23,labels[i],16,true);
+  }
+  return s+"</svg>";
+}
+function u4missNetSVG(){
+  var s='<svg viewBox="0 0 300 212" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram: a net of a rectangular prism with one face missing">';
+  s+='<rect x="110" y="60" width="70" height="46" fill="'+FIG_SHADE+'" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  s+='<rect x="40" y="60" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  s+='<rect x="180" y="60" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  s+='<rect x="110" y="14" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  s+='<rect x="110" y="106" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  s+='<rect x="110" y="152" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2" stroke-dasharray="5 4"/>';
+  s+=_txt(145,175,"?",16,true);
+  return s+"</svg>";
+}
+
+// 22. L2, 9.7, gen: added volume from the base area and the rise in height.
+// LEVELBASIS: u4-vol-fill-added=find the added volume from the base area and the change in height (9.7)
+E("u4-vol-fill-added", 4, ["9.7"], 2, "gen", function(){
+  var B=pick([12,15,18,20,24,25,30,36,40,45,48,50,54,60]);
+  var h1=ri(2,8), dh=ri(2,7), h2=h1+dh;
+  var added=B*dh;
+  var ds=u4d3(added,[B*h2,B*h1,B*(h1+h2),B*(dh+1),B*(h2+2)]);
+  var opts=ds.map(function(d){
+    var fb;
+    if(d===B*h2){ fb="That is the total volume of water in the container at the end, not just the water that was added."; }
+    else if(d===B*h1){ fb="That is the volume of water that was in the container at the start, before any more was added."; }
+    else { fb="That multiplies the base area by the wrong height: only the rise from "+h1+" cm to "+h2+" cm was added."; }
+    return {t:String(d), fb:fb};
+  });
+  var q=mcq("A storage container is shaped like a right prism with a base area of "+B+" cm\\(^{2}\\). It is partly filled with water to a height of "+h1+" cm. More water is poured in until the water height is "+h2+" cm. How many cubic centimetres of water were added?",
+    {t:String(added), fb:"Yes: the added water is one layer of the base for each centimetre the water rose."}, opts,
+    "Only the added layer counts. The water rose by \\("+h2+" - "+h1+" = "+dh+"\\) cm, and each layer 1 cm thick over the base holds "+B+" cm\\(^{3}\\): \\[ \\begin{aligned} V &= B \\times ("+h2+" - "+h1+") \\\\ &= "+B+" \\times "+dh+" \\\\ &= "+added+" \\end{aligned} \\] The water added is <b>"+added+" cm\\(^{3}\\)</b>.",
+    {mode:"fill-added", B:B, h1:h1, h2:h2}); q.figure=m8PrismBaseSVG("generic", B+" cm\u00B2", h2+" cm"); return q;
+}, ["The base area does not change as the water rises; only the height of the water changes.", "Find the rise in height first, then multiply by the base area."]);
+
+// 23. L2, 9.8, gen: scale the base area and the height, track the volume through V = B x h.
+// LEVELBASIS: u4-vol-scale-change=scale the base area and the height and track the effect on the volume through V = B x h (9.8)
+E("u4-vol-scale-change", 4, ["9.8"], 2, "gen", function(){
+  var B=pick([12,15,18,20,24,30,36,40]);
+  var h=ri(3,9), V=B*h;
+  var fb2=pick([2,3]), fh2=pick([2,3]);
+  var key=V*fb2*fh2;
+  var ds=u4d3(key,[V*fb2,V*fh2,V,V*(fb2+fh2),V*(fb2*fh2+1),2*V*Math.max(fb2,fh2)]);
+  var opts=ds.map(function(d){
+    var fb;
+    if(d===V){ fb="That is the volume of the first prism: both the base area and the height changed."; }
+    else if(d===V*fb2||d===V*fh2){ fb="That counts only one of the two changes: both the base area and the height were multiplied."; }
+    else if(d===V*(fb2+fh2)){ fb="That adds the two scale factors: the volume is multiplied by each change in turn, so the factors multiply."; }
+    else { fb="That is not the product of the two changes: apply each scale factor once, by multiplying."; }
+    return {t:String(d), fb:fb};
+  });
+  var q=mcq("A right prism has a base area of "+B+" cm\\(^{2}\\) and a height of "+h+" cm. A second right prism is built with its base area multiplied by "+fb2+" and its height multiplied by "+fh2+". What is the volume of the second prism, in cubic centimetres?",
+    {t:String(key), fb:"Yes: the volume is multiplied by the base change and then by the height change."}, opts,
+    "Volume is base area times height, so a change to either one multiplies the volume. Apply both changes: \\[ \\begin{aligned} V &= ("+B+" \\times "+fb2+") \\times ("+h+" \\times "+fh2+") \\\\ &= "+(B*fb2)+" \\times "+(h*fh2)+" \\\\ &= "+key+" \\end{aligned} \\] The volume of the second prism is <b>"+key+" cm\\(^{3}\\)</b>.",
+    {mode:"scale-change", B:B, h:h, fb2:fb2, fh2:fh2}); q.figure=m8PrismBaseSVG("generic", B+" cm\u00B2", h+" cm"); return q;
+}, ["Volume is base area times height, so a change to either one multiplies the volume.", "Work out the new base area and the new height, then multiply them."]);
+
+// 24. L2, 9.10, var: judge a claim about tipping a 3-D object, showing the volume is the same in both positions.
+// LEVELBASIS: u4-position-claim=judge a claim about tipping a 3-D object, showing the volume is the same in both positions (9.10)
+E("u4-position-claim", 4, ["9.10"], 2, "var", varset([
+  function(){
+    var tr=pick([[8,5,3],[9,6,4],[10,6,3],[12,5,4],[9,5,2],[11,6,5],[10,8,4],[12,7,3]]);
+    var l=tr[0], w=tr[1], h=tr[2], V=l*w*h;
+    var q=mcq("A storage box shaped like a right rectangular prism is "+l+" cm long, "+w+" cm wide and "+h+" cm high. It rests on its largest face. The box is turned onto a smaller face, so it now stands "+l+" cm tall. A student says: \"The volume is bigger now, because the box is taller.\" Which statement is correct?",
+      {t:"The student is wrong: the volume is still "+V+" cm\\(^{3}\\), because the base area shrank as the height grew.", fb:"Yes: position does not affect volume, and the smaller base balances the greater height."},
+      [{t:"The student is right: the volume is now "+(l*l*w)+" cm\\(^{3}\\), because the height grew from "+h+" cm to "+l+" cm.", fb:"That keeps the old base area with the new height: turning the box changes the base as well as the height."},
+       {t:"The student is wrong: the volume dropped to "+(w*h*h)+" cm\\(^{3}\\), because the box now rests on a smaller face.", fb:"That pairs the new base with the old height: in the new position the height is "+l+" cm, not "+h+" cm."},
+       {t:"The student is wrong: the volume is still "+V+" cm\\(^{3}\\), because the height of the box did not change.", fb:"The volume is right, but the height did change: it is the base area that adjusted to keep the volume the same."}],
+      "Position does not affect volume. In the first position the volume is \\("+l+" \\times "+w+" \\times "+h+" = "+V+"\\), and in the second position the same three dimensions multiply in a different order: \\("+w+" \\times "+h+" \\times "+l+" = "+V+"\\). The volume is <b>"+V+" cm\\(^{3}\\)</b> in both positions.",
+      {mode:"claim-taller", l:l, w:w, h:h}); q.figure=u4boxSVG(l,w,h); return q;
+  },
+  function(){
+    var r=ri(3,5), h=ri(9,14); if(h===2*r){ h=h+1; }
+    var V=u4r1(3.14*r*r*h), Y1=u4r1(3.14*r*r*(2*r)), Y2=u4r1(3.14*h*h*r), Y3=u4r1(V/2);
+    var q=mcq("A soup can is shaped like a right cylinder with radius "+r+" cm and height "+h+" cm. The can is tipped onto its side. A student says: \"The volume changed, because the height is now the diameter.\" Which statement is correct?",
+      {t:"The student is wrong: the volume is still about "+fmt(V)+" cm\\(^{3}\\), because the radius and the can itself did not change.", fb:"Yes: tipping changes which measurement points upward, not the size of the can."},
+      [{t:"The student is right: the volume is now about "+fmt(Y1)+" cm\\(^{3}\\), found by using the diameter as the height.", fb:"The diameter is the height across the round end, not the distance between the two ends: the volume uses that distance, which is still "+h+" cm."},
+       {t:"The student is right: the volume is now about "+fmt(Y2)+" cm\\(^{3}\\), because the radius and the height trade places.", fb:"The radius is a property of the circular end and does not trade places with the height when the can tips."},
+       {t:"The student is wrong: the volume is now about "+fmt(Y3)+" cm\\(^{3}\\), because a tipped can holds less than a standing can.", fb:"A sealed can holds the same amount in any position: tipping does not halve its volume."}],
+      "Tipping the can changes which measurement points upward, but the can is unchanged: the radius is still "+r+" cm and the distance between the two circular ends is still "+h+" cm. \\[ \\begin{aligned} V &= 3.14 \\times "+r+"^{2} \\times "+h+" \\\\ &= "+fmt(V)+" \\end{aligned} \\] The volume is <b>"+fmt(V)+" cm\\(^{3}\\)</b>, the same as when the can stands upright.",
+      {mode:"claim-can", r:r, h:h}); q.figure=u4cylSVG(r,h,false); return q;
+  },
+  function(){
+    var V=pick([120,144,180,240,200,168]);
+    var pairs=[];
+    for(var d=2;d<=12;d++){ if(V%d===0 && V/d>=12 && V/d<=60){ pairs.push([V/d,d]); } }
+    var p1=pick(pairs);
+    var bigger=pairs.filter(function(p){return p[0]>p1[0];});
+    if(!bigger.length){ bigger=pairs.filter(function(p){return p[0]<p1[0];}); var tmp=p1; p1=bigger[0]; bigger=[tmp]; }
+    var p2=pick(bigger);
+    var B1=p1[0], h1=p1[1], B2=p2[0], h2=p2[1];
+    if(B2<B1){ var tB=B1,tH=h1; B1=B2; h1=h2; B2=tB; h2=tH; }
+    var q=mcq("A right prism is placed on one face, where its base area is "+B1+" cm\\(^{2}\\) and its height is "+h1+" cm. It is then turned onto another face, where its base area is "+B2+" cm\\(^{2}\\) and its height is "+h2+" cm. Which statement demonstrates that the volume did not change?",
+      {t:"Both positions give the same product: "+B1+" \\times "+h1+" = "+V+" and "+B2+" \\times "+h2+" = "+V+", so the volume is exactly the same in the two positions.", fb:"Yes: equal products mean equal volumes, however the prism is placed."},
+      [{t:"The second position has the larger volume, because its base area, "+B2+" cm\\(^{2}\\), is the larger base area.", fb:"A larger base alone does not settle it: the height became smaller by the matching factor."},
+       {t:"The first position has the larger volume, because its height, "+h1+" cm, is the greater height of the two.", fb:"A greater height alone does not settle it: the base area became smaller by the matching factor."},
+       {t:"The volumes cannot be equal, because the base area and the height are both different in the second position.", fb:"Both changing is exactly what can keep the product the same: check the two products."}],
+      "Volume is base area times height in either position: \\[ \\begin{aligned} "+B1+" \\times "+h1+" &= "+V+" \\\\ "+B2+" \\times "+h2+" &= "+V+" \\end{aligned} \\] The products are equal, so <b>the volume is "+V+" cm\\(^{3}\\) in both positions</b>.",
+      {mode:"claim-two-bases", B1:B1, h1:h1, B2:B2, h2:h2});
+    return q;
+  }
+]), ["Position changes which face is the base and which measurement is the height, but it does not change the solid itself.", "Compute the volume in both positions and compare the two results."]);
+
+// 25. L2, 10.1, gen: test four 6-rectangle arrangements and pick the one that folds to a right rectangular prism.
+// LEVELBASIS: u4-net-fold-check=test four 6-rectangle arrangements and pick the one that folds to a right rectangular prism (10.1)
+E("u4-net-fold-check", 4, ["10.1"], 2, "gen", function(){
+  var defs=[
+    {kind:"cross", cells:[[1,0],[0,1],[1,1],[2,1],[1,2],[1,3]], shade:[1,1]},
+    {kind:"row6", cells:[[0,1],[1,1],[2,1],[3,1],[4,1],[5,1]], shade:[2,1]},
+    {kind:"block", cells:[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1]], shade:[1,0]},
+    {kind:"row5", cells:[[0,1],[1,1],[2,1],[3,1],[4,1],[2,0]], shade:[2,1]}
+  ];
+  var order=shuffle(defs);
+  var good=-1, i;
+  for(i=0;i<4;i++){ if(order[i].kind==="cross"){ good=i; } }
+  var letter="ABCD"[good];
+  var flaw={
+    row6:"Six rectangles in one straight row wrap around the prism, and the last rectangle lands on top of the first face, leaving one end open.",
+    block:"In a solid 2 by 3 block, folding brings two rectangles onto the same face and leaves another face with nothing to cover it.",
+    row5:"Five rectangles in one row wrap around the prism and overlap, so one face is covered twice and one face is left open."
+  };
+  var opts=[];
+  for(i=0;i<4;i++){ if(i!==good){ opts.push({t:"Net "+"ABCD"[i], fb:flaw[order[i].kind]}); } }
+  var q=mcq("Four nets are shown, labelled A, B, C and D. Each net is made of 6 rectangles joined edge to edge. Which net folds to make a right rectangular prism, with every face covered exactly once?",
+    {t:"Net "+letter, fb:"Yes: its 6 rectangles each fold onto a different face of the prism."}, opts,
+    "All four nets have 6 rectangles, so the count is not the difference: the arrangement is. Only one arrangement lets each rectangle fold onto a different face, with no overlap and no face left open. That net is <b>Net "+letter+"</b>.",
+    {mode:"fold-check", letter:letter});
+  q.figure=u4arrNetSVG(order);
+  return q;
+}, ["All four nets have the right number of rectangles, so compare how the rectangles are arranged.", "Fold each net in your mind and check whether two rectangles would ever land on the same face."]);
+
+// 26. L2, 10.2, gen: predict which face of the folded prism sits opposite a given face of the net.
+// LEVELBASIS: u4-net-opposite-face=predict which face of the folded prism sits opposite a given face of the net (10.2)
+E("u4-net-opposite-face", 4, ["10.2"], 2, "gen", function(){
+  var opp=[5,2,1,4,3,0];
+  var labels=shuffle(["A","B","C","D","E","F"]);
+  var tp=ri(0,5);
+  var correct=labels[opp[tp]];
+  var pool=labels.filter(function(x){return x!==labels[tp]&&x!==correct;});
+  var ds=shuffle(pool).slice(0,3).map(function(x){return {t:x, fb:"That face folds up beside the shaded face as one of its neighbours, not across from it."};});
+  var q=mcq("The diagram shows the net of a right rectangular prism, with its faces labelled by letters. The face marked "+labels[tp]+" is shaded. When the net is folded to make the prism, which face is opposite the shaded face?",
+    {t:correct, fb:"Yes: it is the one face that ends up across the prism from the shaded face."}, ds,
+    "Fold the net up in your mind: the faces around the shaded face become its neighbours on the prism. The face marked "+correct+" ends up across the prism from the shaded face, touching it at no edge. The face opposite the shaded face is <b>"+correct+"</b>.",
+    {mode:"opposite", target:labels[tp], correct:correct});
+  q.figure=u4oppNetSVG(labels,tp);
+  return q;
+}, ["Faces that touch the shaded face in the net become its neighbours on the prism.", "Fold the net up in your mind and look for the face that never touches the shaded face."]);
+
+// 27. L2, 10.11, gen: state the dimensions a drawn net must have (rectangle length equals the circumference; the rectangle row matches the three sides of the triangular end).
+// LEVELBASIS: u4-net-draw-dims=state the dimensions a drawn net must have: rectangle length equals circumference, or the rectangle row matches the three sides (10.11)
+E("u4-net-draw-dims", 4, ["10.11"], 2, "gen", function(){
+  if(pick(["cyl","tri"])==="cyl"){
+    var r=ri(2,9), h=ri(3,14);
+    while(h===2*r||h===r){ h=ri(3,14); }
+    var C=u4r1(2*3.14*r), half=u4r1(3.14*r);
+    var key="length "+fmt(C)+" cm, width "+h+" cm";
+    var opts=[
+      {t:"length "+(2*r)+" cm, width "+h+" cm", fb:"That uses the diameter as the length: the rectangle must wrap all the way around the circle, which is the circumference."},
+      {t:"length "+fmt(half)+" cm, width "+h+" cm", fb:"That is only half the circumference: the rectangle wraps around the whole circle, not half of it."},
+      {t:"length "+fmt(C)+" cm, width "+(2*r)+" cm", fb:"The width of the rectangle is the height of the cylinder, not its diameter: the diameter belongs to the circles."}
+    ];
+    var q=mcq("Priya is drawing a net for a right cylinder with radius "+r+" cm and height "+h+" cm. In the net, the curved side is drawn as a rectangle. Use \\(\\pi = 3.14\\). What are the length and width of that rectangle?",
+      {t:key, fb:"Yes: the length wraps once around the circle, so it is the circumference, and the width is the height."}, opts,
+      "The rectangle wraps once around the curved side, so its length is the circumference of the circular end: \\[ \\begin{aligned} C &= 2 \\times 3.14 \\times "+r+" \\\\ &= "+fmt(C)+" \\end{aligned} \\] Its width is the height of the cylinder. The rectangle measures <b>length "+fmt(C)+" cm, width "+h+" cm</b>.",
+      {mode:"draw-cyl", r:r, h:h}); q.figure=u4cylSVG(r,h,false); return q;
+  }
+  var tr=pick([[3,4,5],[5,12,13],[6,8,10],[8,15,17],[9,12,15],[12,16,20]]);
+  var a=tr[0], b=tr[1], c=tr[2], L=ri(4,16);
+  var key=a+b+c;
+  var ds=u4d3(key,[a+b,a+c,b+c,key+L,2*(a+b)]);
+  var opts=ds.map(function(d){return {t:String(d), fb:"That total leaves out at least one side of the triangular end: the row holds one rectangle for each of the three sides."};});
+  var q=mcq("Liam is drawing a net for a right triangular prism. The triangular ends have sides of "+a+" cm, "+b+" cm and "+c+" cm, and the prism is "+L+" cm long. In his net, the 3 rectangles are drawn in a row, joined along their long edges. What is the total width of the row, in centimetres?",
+    {t:String(key), fb:"Yes: the widths of the three rectangles are the three side lengths of the triangular end."}, opts,
+    "Each rectangle in the row has the width of one side of the triangular end, and all three sides appear in the row: \\[ "+a+" + "+b+" + "+c+" = "+key+" \\] The total width of the row is <b>"+key+" cm</b>.",
+    {mode:"draw-tri", a:a, b:b, c:c, L:L}); q.figure=m8NetPlainSVG("tri",null); return q;
+}, ["Think about which measurement of the solid each part of the net has to match.", "For a cylinder, the rectangle wraps the circular end; for a triangular prism, the row of rectangles matches the sides of the triangular end."]);
+
+// 28. L2, 10.12, gen: work out the size of the piece still needed to complete a net.
+// LEVELBASIS: u4-net-missing-dims=work out the size of the piece still needed to complete a net (10.12)
+E("u4-net-missing-dims", 4, ["10.12"], 2, "gen", function(){
+  if(pick(["cyl","rect"])==="cyl"){
+    var r=pick([3,4,5,6,10]);
+    var Cl=u4r1(2*3.14*r), h=ri(4,14);
+    var half=u4r1(3.14*r);
+    var ds=u4d3(r,[2*r,half,Cl,r+3]);
+    var opts=ds.map(function(d){
+      var fb;
+      if(d===2*r){ fb="That is the diameter of the circle: the radius is half of the diameter."; }
+      else if(d===half){ fb="That is half the length of the rectangle: the full length wraps once around the whole circle."; }
+      else if(d===Cl){ fb="That is the length of the rectangle itself: it is the circumference, and the radius is much smaller."; }
+      else { fb="Check the wrap: the length of the rectangle is the circumference of the circle it must close."; }
+      return {t:String(d), fb:fb};
+    });
+    var q=mcq("A net for a right cylinder is being cut out. The rectangle is already cut: it is "+fmt(Cl)+" cm long and "+h+" cm high. One circle is already cut, and the second circle still has to be drawn with the correct radius. Use \\(\\pi = 3.14\\). What radius must the second circle have, in centimetres?",
+      {t:String(r), fb:"Yes: both circles of a cylinder match, and the rectangle's length fixes their size."}, opts,
+      "The length of the rectangle wraps exactly once around the circle, so it equals the circumference: \\[ \\begin{aligned} 2 \\times 3.14 \\times r &= "+fmt(Cl)+" \\\\ r &= "+fmt(Cl)+" \\div 6.28 \\\\ &= "+r+" \\end{aligned} \\] The radius must be <b>"+r+" cm</b>.",
+      {mode:"missing-cyl", r:r, h:h}); q.figure=m8NetPlainSVG("inccyl",null); return q;
+  }
+  var l=ri(6,14), w=ri(3,11), h=ri(2,9), tries=0;
+  while((w===l||h===l||h===w)&&tries<60){ l=ri(6,14); w=ri(3,11); h=ri(2,9); tries++; }
+  var key=l+" cm by "+w+" cm";
+  var opts=[
+    {t:l+" cm by "+h+" cm", fb:"That is the size of a side face: the missing face sits opposite the shaded face, so it matches the shaded face instead."},
+    {t:w+" cm by "+h+" cm", fb:"That is the size of an end face: the missing face sits opposite the shaded face, so it matches the shaded face instead."},
+    {t:(2*l)+" cm by "+w+" cm", fb:"Opposite faces match exactly: no measurement is doubled."}
+  ];
+  var q=mcq("The diagram shows a net for a right rectangular prism that is "+l+" cm long, "+w+" cm wide and "+h+" cm high. One face, shown dashed, is still missing from the net. The missing face is opposite the shaded face, and the shaded face measures "+l+" cm by "+w+" cm. What are the measurements of the missing face?",
+    {t:key, fb:"Yes: opposite faces of a rectangular prism are identical."}, opts,
+    "Opposite faces of a right rectangular prism are identical. The missing face sits opposite the shaded face, so it has the same measurements as the shaded face: <b>"+l+" cm by "+w+" cm</b>.",
+    {mode:"missing-rect", l:l, w:w, h:h}); q.figure=u4missNetSVG(); return q;
+}, ["The piece still needed is fixed by the pieces already there: match it to the face it has to fit.", "For a cylinder, the rectangle's length is the circumference of the missing circle; for a prism, a missing face matches the face opposite it."]);
