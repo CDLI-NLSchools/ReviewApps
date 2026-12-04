@@ -34,6 +34,18 @@
 // BIMODAL: u1-is-right=a
 // BIMODAL: u1-right-test-decide=b
 // BIMODAL: u1-best-estimate=a
+// Approfondissement de niveau 2, le 3 décembre 2026 (voie parallèle de niveau 2) : sept nouvelles entrées de niveau 2, une pour chaque code de l'unité 1 porté par une seule entrée de niveau 1 (3.20, 5.1, 5.3, 6.31, 6.33, 9.1, 9.2).
+// CRMARKS: u1-prime-factor-square=3
+// CRMARKS: u1-factor-count=2
+// CRMARKS: u1-two-squares-area=2
+// CRMARKS: u1-root-between-conditions=2
+// CRMARKS: u1-rounded-root-check=2
+// CRMARKS: u1-squares-on-sides=3
+// CRMARKS: u1-not-right-check=3
+// BIMODAL: u1-prime-factor-square=b
+// BIMODAL: u1-root-between-conditions=a
+// BIMODAL: u1-rounded-root-check=b
+// BIMODAL: u1-not-right-check=b
 /* Unit 1: Square Roots and the Pythagorean Theorem */
 function u1d3(val,cands){var out=[];for(var i=0;i<cands.length;i++){var c=cands[i];if(c!==val&&c>0&&out.indexOf(c)<0){out.push(c);}if(out.length===3){break;}}return out;}
 function u1nonSquare(lo,hi){var n=ri(lo,hi);var t=0;while(Math.floor(Math.sqrt(n))*Math.floor(Math.sqrt(n))===n&&t<80){n=ri(lo,hi);t++;}if(Math.floor(Math.sqrt(n))*Math.floor(Math.sqrt(n))===n){n=lo+1;while(Math.floor(Math.sqrt(n))*Math.floor(Math.sqrt(n))===n){n++;}}return n;}
@@ -411,3 +423,149 @@ E("u1-square-plot-perimeter", 1, ["5.2"], 2, "gen", function(){
     "Trouve d'abord la longueur du côté à partir de l'aire, puis le périmètre : \\[ \\begin{aligned} \\text{côté} &= \\sqrt{"+area+"} = "+r+" \\\\ \\text{périmètre} &= 4 \\times "+r+" \\\\ &= "+per+" \\end{aligned} \\] La longueur nécessaire est <b>"+per+" m</b>.",
     {r:r, area:area}); q.figure=m8SquareAreaSVG(area+" m\u00B2"); return q;
 }, ["Le côté d'un carré est la racine carrée de son aire.", "Trouve d'abord la longueur du côté, puis multiplie par 4 pour les quatre côtés."]);
+
+// Approfondissement de niveau 2, le 3 décembre 2026 : une nouvelle entrée de niveau 2 pour chaque code de l'unité 1 porté par une seule entrée de niveau 1 (3.20, 5.1, 5.3, 6.31, 6.33, 9.1, 9.2), dans la voie parallèle de niveau 2 de Jason.
+// LEVELBASIS: u1-prime-factor-square=prime factorization with even exponents decides a perfect square (3.20)
+E("u1-prime-factor-square", 1, ["3.20"], 2, "gen", function(){
+  var primes=[2,3,5];
+  var exps=null, n=0, tries=0;
+  while(tries++<300){
+    var e2=ri(1,4), e3=ri(0,3), e5=ri(0,2);
+    var nn=Math.pow(2,e2)*Math.pow(3,e3)*Math.pow(5,e5);
+    var distinct=1+(e3>0?1:0)+(e5>0?1:0);
+    if(nn<24||nn>1000||distinct<2){ continue; }
+    exps=[e2,e3,e5]; n=nn; break;
+  }
+  var isSq=exps.every(function(e){return e%2===0;});
+  var parts=[];
+  for(var i=0;i<3;i++){ if(exps[i]>0){ parts.push(exps[i]===1?String(primes[i]):(primes[i]+"^{"+exps[i]+"}")); } }
+  var fac=parts.join(" \\times ");
+  var prompt="La décomposition de \\("+n+"\\) en facteurs premiers est \\("+fac+"\\). Quelle affirmation sur \\("+n+"\\) est correcte ?";
+  if(isSq){
+    var half=1; for(var k2=0;k2<3;k2++){ half*=Math.pow(primes[k2],exps[k2]/2); }
+    return mcq(prompt,
+      {t:n+" est un carré parfait, car chaque exposant dans sa décomposition est pair", fb:"Oui : les exposants pairs veulent dire que les facteurs forment deux groupes égaux."},
+      [{t:n+" n'est pas un carré parfait, car chaque exposant dans sa décomposition est pair", fb:"Relis la raison : les exposants pairs sont exactement ce qui fait un carré."},
+       {t:n+" est un carré parfait, car il se termine par un chiffre que les carrés parfaits peuvent avoir", fb:"Le dernier chiffre ne peut pas le décider : les exposants sont le test."},
+       {t:n+" n'est pas un carré parfait, car un carré parfait doit avoir exactement deux facteurs premiers", fb:"Un carré parfait peut avoir n'importe quel nombre de facteurs premiers : leurs exposants doivent être pairs."}],
+      "Dans la décomposition \\("+n+" = "+fac+"\\), chaque exposant est pair, donc les facteurs premiers se divisent en deux groupes identiques, chacun donnant "+half+" : \\("+n+" = "+half+" \\times "+half+"\\). Le nombre <b>"+n+" est un carré parfait</b>.",
+      {n:n, exps:exps, isSq:isSq});
+  }
+  var oddPrime=0; for(var j=0;j<3;j++){ if(exps[j]%2===1){ oddPrime=primes[j]; break; } }
+  return mcq(prompt,
+    {t:n+" n'est pas un carré parfait, car l'exposant de "+oddPrime+" dans sa décomposition est impair", fb:"Oui : un exposant impair veut dire qu'un facteur premier ne peut pas former de paire."},
+    [{t:n+" est un carré parfait, car l'exposant de "+oddPrime+" dans sa décomposition est impair", fb:"Un exposant impair laisse un facteur sans paire, donc le nombre ne peut pas être un carré."},
+     {t:n+" est un carré parfait, car ses facteurs peuvent être écrits en paires qui se multiplient pour donner "+n, fb:"Les facteurs de tout nombre forment des paires qui donnent le nombre : un carré exige que les deux groupes de facteurs soient identiques."},
+     {t:n+" n'est pas un carré parfait, car un carré parfait doit être un nombre pair", fb:n+" est pair, donc ce test ne dit rien ici : vérifie les exposants."}],
+    "Dans la décomposition \\("+n+" = "+fac+"\\), l'exposant de "+oddPrime+" est impair. En divisant les facteurs premiers en deux groupes identiques, il reste toujours un "+oddPrime+" sans paire, donc \\("+n+"\\) n'est pas un nombre entier fois lui-même. Le nombre <b>"+n+" n'est pas un carré parfait</b>.",
+    {n:n, exps:exps, isSq:isSq});
+}, ["Un carré parfait a chaque facteur premier qui apparaît un nombre pair de fois.", "Vérifie chaque exposant dans la décomposition : tous pairs, ou un impair ?"]);
+
+// LEVELBASIS: u1-factor-count=count the factor pairs of a perfect square, the self-pair counted once (5.1)
+E("u1-factor-count", 1, ["5.1"], 2, "gen", function(){
+  var r=ri(6,20); var n=r*r;
+  var pairs=[]; for(var d=1;d<=r;d++){ if(n%d===0){ pairs.push([d,n/d]); } }
+  var ans=0; pairs.forEach(function(p){ ans+=(p[0]===p[1])?1:2; });
+  var pairStr=pairs.map(function(p){return "("+p[0]+", "+p[1]+")";}).join(", ");
+  return numq("Le nombre "+n+" est un carré parfait. Ses facteurs peuvent être écrits en paires qui se multiplient pour donner "+n+", et un des facteurs forme une paire avec lui-même. Combien de facteurs le nombre "+n+" a-t-il en tout ?", ans, 0.01,
+    "Écris les paires de facteurs de "+n+" : \\("+pairStr+"\\). Chaque paire donne deux facteurs différents, sauf la paire \\("+r+" \\times "+r+"\\), qui donne un seul facteur compté une fois. En les comptant, on obtient <b>"+ans+" facteurs</b>.",
+    {r:r, n:n, ans:ans});
+}, ["Écris les paires de facteurs dans l'ordre, en commençant par 1 fois le nombre.", "La paire où les deux facteurs sont égaux ajoute un facteur, pas deux."]);
+
+// LEVELBASIS: u1-two-squares-area=square both side lengths, then subtract the areas (5.3)
+E("u1-two-squares-area", 1, ["5.3"], 2, "gen", function(){
+  var s1=ri(11,25); var s2=ri(5,s1-3);
+  var a1=s1*s1, a2=s2*s2, ans=a1-a2;
+  var ctx=pick(["carreau carré","parterre de jardin carré","carré de courtepointe","tapis carré"]);
+  return numq("Un "+ctx+" a des côtés de "+s1+" cm. Un plus petit "+ctx+" a des côtés de "+s2+" cm. De combien l'aire du grand carré dépasse-t-elle l'aire du petit carré, en centimètres carrés ?", ans, 0.01,
+    "Mets chaque longueur de côté au carré pour obtenir les deux aires, puis soustrais : \\[ \\begin{aligned} "+s1+"^{2} &= "+s1+" \\times "+s1+" = "+a1+" \\\\ "+s2+"^{2} &= "+s2+" \\times "+s2+" = "+a2+" \\\\ "+a1+" - "+a2+" &= "+ans+" \\end{aligned} \\] L'aire du grand dépasse l'autre de <b>"+ans+" centimètres carrés</b>.",
+    {s1:s1, s2:s2, ans:ans});
+}, ["L'aire d'un carré est sa longueur de côté au carré.", "Trouve les deux aires d'abord, puis soustrais la plus petite de la plus grande."]);
+
+// LEVELBASIS: u1-root-between-conditions=square the endpoints, then test the two stated conditions (6.31)
+E("u1-root-between-conditions", 1, ["6.31"], 2, "gen", function(){
+  var PROPS=[
+    {phrase:"un multiple de 3", test:function(m){return m%3===0;}, show:function(m){return "3 \\times "+(m/3);}},
+    {phrase:"un multiple de 4", test:function(m){return m%4===0;}, show:function(m){return "4 \\times "+(m/4);}},
+    {phrase:"un multiple de 5", test:function(m){return m%5===0;}, show:function(m){return "5 \\times "+(m/5);}},
+    {phrase:"un multiple de 7", test:function(m){return m%7===0;}, show:function(m){return "7 \\times "+(m/7);}},
+    {phrase:"un nombre pair", test:function(m){return m%2===0;}, show:function(m){return "2 \\times "+(m/2);}},
+    {phrase:"un multiple de 9", test:function(m){return m%9===0;}, show:function(m){return "9 \\times "+(m/9);}}
+  ];
+  var deal=null, tries=0;
+  while(tries++<400 && !deal){
+    var a=ri(3,13); var lo=a*a, hi=(a+1)*(a+1);
+    var cands=[]; for(var m=lo+1;m<hi;m++){ cands.push(m); }
+    for(var pi=0;pi<PROPS.length && !deal;pi++){
+      for(var pj=pi+1;pj<PROPS.length && !deal;pj++){
+        var P=PROPS[pi], Q=PROPS[pj];
+        var both=cands.filter(function(m){return P.test(m)&&Q.test(m);});
+        var onlyP=cands.filter(function(m){return P.test(m)&&!Q.test(m);});
+        var onlyQ=cands.filter(function(m){return Q.test(m)&&!P.test(m);});
+        var neither=cands.filter(function(m){return !P.test(m)&&!Q.test(m);});
+        if(both.length===1&&onlyP.length>=1&&onlyQ.length>=1&&neither.length>=1){
+          deal={a:a, lo:lo, hi:hi, P:P, Q:Q, key:both[0], dP:onlyP[0], dQ:onlyQ[ri(0,onlyQ.length-1)], dN:neither[ri(0,neither.length-1)]};
+        }
+      }
+    }
+  }
+  function fbFor(m){
+    if(m===deal.key){ return "Oui : "+m+" est "+deal.P.phrase+" et "+deal.Q.phrase+"."; }
+    var fails=[]; if(!deal.P.test(m)){ fails.push(deal.P.phrase); } if(!deal.Q.test(m)){ fails.push(deal.Q.phrase); }
+    return m+" est dans l'intervalle, mais il n'est pas "+fails.join(" ni ")+", donc il ne remplit pas toutes les conditions.";
+  }
+  var vals=[deal.key, deal.dP, deal.dQ, deal.dN].sort(function(x,y){return x-y;});
+  var opts=vals.filter(function(m){return m!==deal.key;}).map(function(m){return {t:String(m), fb:fbFor(m)};});
+  return mcq("Un nombre entier a une racine carrée entre "+deal.a+" et "+(deal.a+1)+". Le nombre est "+deal.P.phrase+" et "+deal.Q.phrase+". Quel est ce nombre ?",
+    {t:String(deal.key), fb:fbFor(deal.key)}, opts,
+    "Mets les bornes au carré pour obtenir l'intervalle du nombre : \\[ \\begin{aligned} "+deal.a+"^{2} &= "+deal.lo+" \\\\ "+(deal.a+1)+"^{2} &= "+deal.hi+" \\end{aligned} \\] Le nombre se trouve entre "+deal.lo+" et "+deal.hi+". Dans cet intervalle, seul "+deal.key+" remplit les deux conditions : \\("+deal.key+" = "+deal.P.show(deal.key)+" = "+deal.Q.show(deal.key)+"\\). Le nombre est <b>"+deal.key+"</b>.",
+    {a:deal.a, key:deal.key});
+}, ["Mets les deux nombres donnés au carré pour obtenir l'intervalle où le nombre doit se trouver.", "Teste chaque candidat dans l'intervalle avec les deux conditions."]);
+
+// LEVELBASIS: u1-rounded-root-check=square the rounded value and compare it with the number under the root (6.33)
+E("u1-rounded-root-check", 1, ["6.33"], 2, "gen", function(){
+  var n=u1nonSquare(10,99);
+  var root=Math.sqrt(n);
+  var r2=Math.round(root*100)/100;
+  var sq=r2*r2;
+  var r2s=frNum(r2.toFixed(2));
+  var sqs=frNum(String(parseFloat(sq.toFixed(4))));
+  var full=frNum(String(Math.round(root*10000000)/10000000));
+  var more=sq>n;
+  return mcq("Une calculatrice montre \\(\\sqrt{"+n+"} \\approx "+full+"\\). Arrondie à deux décimales, la valeur est "+r2s+". Quelle affirmation sur "+r2s+" est correcte ?",
+    {t:"\\("+r2s+"^{2} = "+sqs+"\\), donc "+r2s+" est un peu "+(more?"plus grande":"plus petite")+" que la vraie racine : c'est une approximation", fb:"Oui : mettre la valeur arrondie au carré manque "+n+" de peu, du côté "+(more?"haut":"bas")+"."},
+    [{t:"\\("+r2s+"^{2} = "+sqs+"\\), donc "+r2s+" est un peu "+(more?"plus petite":"plus grande")+" que la vraie racine : c'est une approximation", fb:"Compare "+sqs+" avec "+n+" : le carré est "+(more?"plus grand":"plus petit")+", donc la valeur arrondie est de l'autre côté."},
+     {t:"\\("+r2s+"^{2} = "+n+"\\) exactement, donc "+r2s+" est la valeur exacte de la racine carrée", fb:"Mets-la au carré et vérifie : "+r2s+" au carré donne "+sqs+", pas "+n+"."},
+     {t:r2s+" est la valeur exacte, car arrondir à deux décimales ne change rien", fb:"Arrondir change toujours un peu la valeur : c'est ce qui en fait une approximation."}],
+    "Mets la valeur arrondie au carré : \\("+r2s+"^{2} = "+sqs+"\\). C'est "+(more?"plus grand":"plus petit")+" que "+n+", donc la valeur arrondie doit être un peu "+(more?"plus grande":"plus petite")+" que la vraie racine, et c'est <b>une approximation</b>.",
+    {n:n, r2:r2});
+}, ["Mets la valeur arrondie au carré : redonne-t-elle exactement le nombre sous le signe de racine ?", "Compare le carré de la valeur arrondie avec le nombre de départ."]);
+
+// LEVELBASIS: u1-squares-on-sides=add the areas of the squares on the legs, then take the square root (9.1)
+E("u1-squares-on-sides", 1, ["9.1"], 2, "gen", function(){
+  var base=pick([[3,4,5],[5,12,13],[8,15,17],[6,8,10],[9,12,15]]);
+  var kk=ri(1,3); var a=base[0]*kk, b=base[1]*kk, c=base[2]*kk;
+  var A1=a*a, A2=b*b, sum=A1+A2;
+  return numq("Des carrés sont construits sur les trois côtés d'un triangle rectangle. Le carré sur une cathète a une aire de "+A1+" centimètres carrés, et le carré sur l'autre cathète a une aire de "+A2+" centimètres carrés. Quelle est la longueur de l'hypoténuse, en centimètres ?", c, 0.01,
+    "Le théorème, montré avec les aires : l'aire du carré sur l'hypoténuse égale la somme des aires des carrés sur les cathètes. \\[ \\begin{aligned} \\text{aire sur l'hypoténuse} &= "+A1+" + "+A2+" \\\\ &= "+sum+" \\\\ \\text{hypoténuse} &= \\sqrt{"+sum+"} \\\\ &= "+c+" \\end{aligned} \\] L'hypoténuse est <b>"+c+" cm</b>.",
+    {a:a, b:b, c:c});
+}, ["Les aires des carrés sur les cathètes s'additionnent pour donner l'aire du carré sur l'hypoténuse.", "Additionne les deux aires, puis prends la racine carrée de la somme."]);
+
+// LEVELBASIS: u1-not-right-check=apply the square test to show the theorem does not apply (9.2)
+E("u1-not-right-check", 1, ["9.2"], 2, "gen", function(){
+  var deal=null, tries=0;
+  while(tries++<200 && !deal){
+    var base=pick([[3,4,5],[5,12,13],[8,15,17],[6,8,10],[9,12,15],[12,16,20]]);
+    var z=base[2]+pick([-2,-1,1,2]);
+    if(z>base[1]){ deal={a:base[0], b:base[1], c:base[2], z:z}; }
+  }
+  var a=deal.a, b=deal.b, c=deal.c, z=deal.z;
+  var S=a*a+b*b, Z=z*z;
+  return mcq("Un triangle a des côtés de "+a+" cm, "+b+" cm et "+z+" cm. Un élève dit que le théorème de Pythagore peut être utilisé pour trouver un côté manquant de ce triangle. Quelle affirmation est correcte ?",
+    {t:"Il ne peut pas être utilisé : \\("+a+"^{2} + "+b+"^{2} = "+S+"\\), mais \\("+z+"^{2} = "+Z+"\\), donc le triangle n'a pas d'angle droit", fb:"Oui : le test des carrés échoue, donc il n'y a pas d'angle droit pour le théorème."},
+    [{t:"Il peut être utilisé : les côtés approchent le triplet "+a+", "+b+", "+c+", qui est rectangle", fb:"Approcher un triplet n'est pas un triplet : les carrés doivent correspondre exactement."},
+     {t:"Il ne peut pas être utilisé : le théorème fonctionne seulement quand les trois côtés ont des longueurs différentes", fb:"Les côtés peuvent se répéter dans un triangle rectangle : le test des carrés est ce qui décide."},
+     {t:"Il peut être utilisé : le théorème fonctionne pour tout triangle dont on connaît le plus long côté", fb:"Le théorème exige un angle droit : connaître le plus long côté ne suffit pas."}],
+    "Applique le test des carrés aux deux côtés les plus courts : \\[ \\begin{aligned} "+a+"^{2} + "+b+"^{2} &= "+(a*a)+" + "+(b*b)+" \\\\ &= "+S+" \\\\ "+z+"^{2} &= "+Z+" \\end{aligned} \\] Les valeurs ne correspondent pas, donc le triangle n'a pas d'angle droit. Le théorème <b>ne peut pas être utilisé sur ce triangle</b>.",
+    {a:a, b:b, z:z});
+}, ["Le théorème exige un angle droit : teste si les carrés correspondent avant de l'utiliser.", "Mets les deux côtés les plus courts au carré et compare leur somme avec le carré du côté le plus long."]);

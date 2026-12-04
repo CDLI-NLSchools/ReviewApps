@@ -4,8 +4,8 @@
    - courses.js carries a math-8 entry (Mathematics, grade 8,
      listed:false, longName "Mathematics 8") beside the untouched
      math-9 entry.
-   - The bank module registers 290 entries in per-unit counts
-     40/45/36/30/44/33/30/32: the standalone's 193
+   - The bank module registers 294 entries in per-unit counts
+     40/46/36/30/44/35/31/32: the standalone's 193
      (27/21/23/23/34/19/22/24) plus the Math 8 PK tranche's 56
      flagged entries (November 15, 2026; banks/math-8/bank-pk.js)
      plus the Band 3 Piece 1 fluency strand's 34 flagged entries
@@ -17,7 +17,9 @@
      plus one ordinary Unit 7 entry (u7-critique-the-claim) added
      the same day under Jason's Option 1 ruling on the tranche,
      because pkPracticeOnly left Unit 7's exam-eligible CR pool
-     short of its unit test target. Its CR_MARKS manifest equals
+     short of its unit test target; plus the November 19, 2026
+     bimodal build's four entries (Unit 2 one, Unit 6 two,
+     Unit 7 one), taking the bank to 294. Its CR_MARKS manifest equals
      the standalone bank source's own CR_MARKS literal plus that
      entry (90 keys; 34 at 2 marks and 56 at 3; the tranche
      carries no CR marks over).
@@ -89,34 +91,51 @@ ok(C.units[8] === "Geometry", "Unit 8 is Geometry, saw " + C.units[8]);
 const placements = Object.values(C.unitInd).reduce((n, a) => n + a.length, 0);
 ok(placements === 109, "UNIT_IND has 109 placements, saw " + placements);
 
-ok(BANK.length === 290, "bank registers 290 entries, saw " + BANK.length);
+/* Pin update, November 26, 2026 (Math 8 guide audit finding D1, Jason's
+   ruling): the three Math 7 mean entries filed under Math 8 code 11.1
+   (u7-missing-mean-value-gap =2, u7-mean-difference-gap =3,
+   u7-combined-mean-gap =3) were removed from the bank. Bank 294 to 291,
+   Unit 7 31 to 26, CR_MARKS 245 to 240, split 167/78 to 165/75 (the D1 note above, plus the same day's D2/D3 removals: u7-survey-scale-gap =3 and u7-expected-count-gap =2, bank 291 to 289).
+   No bank content was changed to fit this gate. */
+/* Pin update, November 27, 2026 (Jason's ruling on the D5 gap): u8-irregular-tessellate authored for indicator 10.5, which had no regular entry. Bank 289 to 290, Unit 8 32 to 33. The entry is SR only (no CRMARKS: its verdict options cannot be stripped to a written form). The coverage assertions below pass on 10.5 again. No bank content was changed to fit this gate. */
+/* Pin update, December 3, 2026 (Level 2 depth build, Unit 1): seven new Level 2 entries (u1-prime-factor-square, u1-factor-count, u1-two-squares-area, u1-root-between-conditions, u1-rounded-root-check, u1-squares-on-sides, u1-not-right-check), one for each Unit 1 code a single Level 1 entry carried (3.20, 5.1, 5.3, 6.31, 6.33, 9.1, 9.2). Bank 290 to 297, Unit 1 40 to 47, CR_MARKS 240 to 247, split 165/75 to 169/78. Values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+ok(BANK.length === 297, "bank registers 297 entries, saw " + BANK.length);
 const perUnit = {};
 BANK.forEach(e => { perUnit[e.unit] = (perUnit[e.unit] || 0) + 1; });
-const wantPerUnit = { 1: 40, 2: 45, 3: 36, 4: 30, 5: 44, 6: 33, 7: 30, 8: 32 };
+const wantPerUnit = { 1: 47, 2: 46, 3: 36, 4: 30, 5: 44, 6: 35, 7: 26, 8: 33 };
 Object.keys(wantPerUnit).forEach(u =>
   ok(perUnit[u] === wantPerUnit[u], "Unit " + u + " has " + wantPerUnit[u] + " entries, saw " + perUnit[u]));
 
-ok(Object.keys(CR).length === 90, "CR_MARKS manifest has 90 keys, saw " + Object.keys(CR).length);
+/* Pin update, November 20, 2026 (reverse bimodal registration, Grade 8): census pins updated to the bank after the registration of the 155 strippable entries (136 class a, 19 class b, 332 marks) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathematics 8: CR manifest 245 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+ok(Object.keys(CR).length === 247, "CR_MARKS manifest has 247 keys, saw " + Object.keys(CR).length);
 const ids = new Set(BANK.map(e => e.id));
 ok(Object.keys(CR).every(k => ids.has(k)), "every CR key is a bank entry id");
 const at2 = Object.values(CR).filter(v => v === 2).length;
 const at3 = Object.values(CR).filter(v => v === 3).length;
-ok(at2 === 34 && at3 === 56, "CR marks split 34 at 2 and 56 at 3 (the standalone literal's own split plus the Option 1 entry at 3), saw " + at2 + "/" + at3);
+ok(at2 === 169 && at3 === 78, "CR marks split 169 at 2 and 78 at 3 (169/78 since the December 3, 2026 Unit 1 Level 2 build), saw " + at2 + "/" + at3);
 
 const noHint = BANK.filter(e => !e.hint1 || e.hint1.length <= 3 || !e.hint2 || e.hint2.length <= 3).length;
 ok(noHint === 0, "every entry carries a non-empty hint1 and hint2, saw " + noHint + " without");
 
+/* D5 tightening, November 26, 2026 (Jason's ruling on the Math 8 guide
+   audit, finding D5): coverage counts regular entries only. An entry is
+   prior knowledge if it carries pkFlag (the bank's marker; the shell's
+   isPK also treats "PK"-prefixed codes as PK, and no Math 8 entry uses
+   those). PK entries' tags are now feeds-into tags and must not make an
+   indicator or a placement count as covered. The unregistered-code check
+   below still counts every entry. */
 const covered = new Set();
-BANK.forEach(e => e.indicators.forEach(c => covered.add(c)));
-ok(Object.keys(C.indicators).every(c => covered.has(c)), "every indicator code has at least one entry");
+BANK.forEach(e => { if (!e.pkFlag) e.indicators.forEach(c => covered.add(c)); });
+const uncoveredCodes = Object.keys(C.indicators).filter(c => !covered.has(c));
+ok(uncoveredCodes.length === 0, "every indicator code has at least one regular (non-PK) entry, uncovered: " + uncoveredCodes.join(","));
 const unregistered = new Set();
 BANK.forEach(e => e.indicators.forEach(c => { if (!C.indicators[c]) unregistered.add(c); }));
 ok(unregistered.size === 0, "no entry uses an unregistered indicator code, saw " + [...unregistered].join(","));
-let barePlacements = 0;
+const bareList = [];
 Object.keys(C.unitInd).forEach(u => C.unitInd[u].forEach(c => {
-  if (!BANK.some(e => e.unit === +u && e.indicators.includes(c))) barePlacements++;
+  if (!BANK.some(e => !e.pkFlag && e.unit === +u && e.indicators.includes(c))) bareList.push(u + ":" + c);
 }));
-ok(barePlacements === 0, "every UNIT_IND placement has an entry in its unit, saw " + barePlacements + " bare");
+ok(bareList.length === 0, "every UNIT_IND placement has a regular (non-PK) entry in its unit, bare: " + bareList.join(","));
 
 let genFail = 0, optFail = 0, fbFail = 0, draws = 0;
 for (const e of BANK) {

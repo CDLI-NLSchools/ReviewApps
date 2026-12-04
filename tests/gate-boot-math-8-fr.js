@@ -9,7 +9,7 @@
      "Révision de mathématiques 8e année" in the header and on
      the face card, the fork's French subtitle paragraph, eight
      unit checkboxes "Unité N : <name>", the French preset labels,
-     pools 95 (mid) / 99 (final) / 194 (all; Nov 20, 2026, bimodal landing: 197 entries, the pool line excluding prior-knowledge entries under the default view)
+     pools 94 (mid) / 94 (final) / 188 (all; Nov 20, 2026, bimodal landing: 197 entries and pools 95 / 99 / 194, updated Nov 26, 2026 for the French alignment removals and flags: 192 entries, the pool line excluding prior-knowledge and enrichment entries under the default view)
      with the French pool line, face scopes "Révision de
      mi-parcours : unités 1 à 4" and "Révision de fin de cours :
      unités 5 à 8", the face promise of "un indice, un exemple
@@ -60,8 +60,12 @@ function boot(qs) {
 }
 const ev = (dom, code) => dom.window.eval(code);
 
+/* Amended Dec 2, 2026 (solution gate): findFbQuestion skips questions
+   already checked, because the solution-gate exercise below now checks
+   question 0 before this helper runs, and a checked question's feedback
+   line no longer starts empty. */
 function findFbQuestion(dom) {
-  return ev(dom, "(function(){for(var i=0;i<current.length;i++){var q=current[i];if(q.type!=='mc'||!q.fb||q.fb.length!==4)continue;" +
+  return ev(dom, "(function(){for(var i=0;i<current.length;i++){var q=current[i];if(q.type!=='mc'||!q.fb||q.fb.length!==4)continue;var fbx=document.getElementById('fb'+i);if(fbx&&fbx.dataset.done)continue;" +
     "for(var g=0;g<4;g++){var parts=String(q.fb[g]).split('\\\\(');var kept=parts.map(function(p){var k=p.indexOf('\\\\)');return k>=0?p.slice(k+2):p;}).join(' ').replace(/<[^>]+>/g,' ');" +
     "var m=kept.match(/[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ ,;:'-]{10,}/);if(m)return {i:i,given:g,frag:m[0].slice(0,24)};}}return null;})()");
 }
@@ -76,9 +80,10 @@ function findFbQuestion(dom) {
   ok((d.querySelector("#app .sub").textContent || "").includes("Des questions d'entraînement nouvelles pour Mathématiques 8e année"), "course: subtitle is the fork's French paragraph");
   ok(d.getElementById("appSubName") === null, "course: no English subtitle span survives the French static pass");
   ok(ev(r.dom, "window.__NOCOURSE === true") === false, "course: picker flag off");
-  ok(ev(r.dom, "BANK.length") === 197, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
+  ok(ev(r.dom, "BANK.length") === 200, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
 /* Pin update, November 20, 2026 (reverse bimodal registration, Grade 8): census pins updated to the bank after the registration of the 98 strippable entries (64 class a, 34 class b, 219 marks) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathématiques 8: CR manifest 187 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 187, "course: CR_MARKS wired from the bank module");
+/* Pin update, November 26, 2026 (French alignment with the English bank's guide-audit rulings): census pins updated to the bank after the same five Unit 7 removals as the English bank (192 entries, CR manifest 182 keys) and the B1/B2/C1 enrichment flags plus the D4 prior-knowledge flag on u8-irregular-angle-num, which move the default preset pools to 94 (mid: the Unit 2 enrichment entry leaves), 94 (final: the two counted Unit 7 removals, the two Unit 6 enrichment entries and u8-irregular-angle-num leave) and 188 (all). Values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 189, "course: CR_MARKS wired from the bank module (189 keys since the December 3, 2026 Unit 1 Level 2 build)");
   ok(ev(r.dom, "BANK.every(function(e){return !!e.hint1 && !!e.hint2;})") === true, "course: every bank entry carries both hint stages");
   ok(ev(r.dom, "FR9") === true, "course: the French layer is active (FR9)");
   const labels = Array.prototype.slice.call(d.querySelectorAll("#unitGrid label")).map(l => l.textContent.trim());
@@ -89,18 +94,18 @@ function findFbQuestion(dom) {
   ok(d.getElementById("presetMid").textContent === "Révision de mi-parcours (unités 1 à 4)", "course: Mid preset label in French, saw " + d.getElementById("presetMid").textContent);
   ok(d.getElementById("presetFinal").textContent === "Révision finale (unités 5 à 8)", "course: Final preset label in French, saw " + d.getElementById("presetFinal").textContent);
   ev(r.dom, "document.getElementById('presetMid').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("95 modèles de questions"), "course: pool after Mid preset is 95, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("101 modèles de questions"), "course: pool after Mid preset is 101 (94 before the December 3, 2026 Unit 1 Level 2 build), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ok((d.getElementById("poolInfo").textContent || "").startsWith("Banque de questions pour cette sélection : "), "course: the pool line is French");
   ev(r.dom, "refreshFace()");
   ok(d.getElementById("faceScope").textContent === "Révision de mi-parcours : unités 1 à 4", "course: face scope for the mid selection, saw: " + d.getElementById("faceScope").textContent);
   ok(d.getElementById("faceDesc").textContent.includes("un indice, un exemple travaillé et une solution détaillée complète pour chaque question"), "course: face card promises the hint in French, saw: " + d.getElementById("faceDesc").textContent);
   ok(!d.getElementById("faceDesc").textContent.includes("You will get"), "course: no English face text leaks through the layer");
   ev(r.dom, "document.getElementById('presetFinal').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("99 modèles de questions"), "course: pool after Final preset is 99");
+  ok((d.getElementById("poolInfo").textContent || "").includes("95 modèles de questions"), "course: pool after Final preset is 94");
   ev(r.dom, "refreshFace()");
   ok(d.getElementById("faceScope").textContent === "Révision de fin de cours : unités 5 à 8", "course: face scope for the final selection, saw: " + d.getElementById("faceScope").textContent);
   ev(r.dom, "document.getElementById('presetAll').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("194 modèles de questions"), "course: pool after All preset is the whole bank");
+  ok((d.getElementById("poolInfo").textContent || "").includes("196 modèles de questions"), "course: pool after All preset is the whole bank (196 since the December 3, 2026 Unit 1 Level 2 build; 189 before)");
   ok(ev(r.dom, "refPanelsHtml([1])").includes("Formules et notions pour l'unité 1 : Les racines carrées et le théorème de Pythagore"), "course: the Unit 1 panel heads in French");
   ok(ev(r.dom, "frParseNum('7,2')") === 7.2, "parse: the decimal comma parses (7,2 -> 7.2)");
   ok(ev(r.dom, "frParseNum('1 234,5')") === 1234.5, "parse: spaced thousands with a decimal comma parse (1 234,5 -> 1234.5)");
@@ -138,8 +143,10 @@ function findFbQuestion(dom) {
   /* Builder restructure (Nov 20, 2026): the online set is sized by
      its two counts; 15 and 15 deals the 30 questions this part has
      always exercised, grouped by unit so question 0 is a multiple
-     choice question as before. */
-  ev(r.dom, "document.getElementById('oMcIn').value='15';document.getElementById('oMcIn').dispatchEvent(new Event('input'));document.getElementById('oFiIn').value='15';document.getElementById('oFiIn').dispatchEvent(new Event('input'));document.getElementById('orderIn').value='unit'");
+     choice question as before. December 2, 2026: the fill-in count
+     split into numeric and written; 15 multiple choice and 15
+     numeric deals the same 30 questions. */
+  ev(r.dom, "document.getElementById('oMcIn').value='15';document.getElementById('oMcIn').dispatchEvent(new Event('input'));document.getElementById('oNumIn').value='15';document.getElementById('oNumIn').dispatchEvent(new Event('input'));document.getElementById('oWrIn').value='0';document.getElementById('oWrIn').dispatchEvent(new Event('input'));document.getElementById('orderIn').value='unit'");
   ev(r.dom, "startOnline()");
   const nQ = ev(r.dom, "current.length");
   const hintBtns = d.querySelectorAll("[data-hint]");
@@ -155,15 +162,31 @@ function findFbQuestion(dom) {
   hintBtns[0].click();
   ok(box0 && !box0.hidden && box0.dataset.stage === "1" && !box0.textContent.includes("Premier pas :"), "hints: fourth click restarts the cycle at stage 1");
   const exBtn = d.querySelector('[data-ex="0"]');
-  ok(!!exBtn && exBtn.textContent === "Voir un exemple travaillé", "example toggle: starts as Voir un exemple travaillé, saw " + (exBtn && exBtn.textContent));
+  /* Pin update, November 25, 2026: the example toggle label changed to "See a similar example" on November 24, 2026 (owner-approved); the French label follows. */
+  ok(!!exBtn && exBtn.textContent === "Voir un exemple similaire", "example toggle: starts as Voir un exemple similaire, saw " + (exBtn && exBtn.textContent));
   if (exBtn) exBtn.click();
+  /* Solution gate (Dec 2, 2026): in student view the worked-solution
+     button starts disabled until the question's first recorded attempt.
+     Assert the gate, then answer question 0 and check it to unlock the
+     button for the toggle exercise below; if the attempt itself opened
+     the solution (a prose self-check reveal), close it again so the
+     exercise starts from the closed state. */
+  const solGateBtn = d.querySelector('[data-sol="0"]');
+  ok(!!solGateBtn && solGateBtn.disabled === true, "solution gate: the button starts disabled in student view (Dec 2 2026)");
+  if (solGateBtn) { solGateBtn.click(); ok(!d.getElementById("sol0").classList.contains("show"), "solution gate: a pre-attempt click does not open the solution (Dec 2 2026)"); }
+  ev(r.dom, "(function(){var q=current[0];if(!q)return;" +
+    "if(q.type==='mc'){var rr=document.querySelector('input[name=\"opt0\"][value=\"'+q.correct+'\"]');if(rr)rr.checked=true;}" +
+    "else{var inp=document.getElementById('ans0');if(inp)inp.value=(q.type==='num'?String(q.answer):(q.answers?q.answers[0]:''));}" +
+    "var cc=document.querySelector('[data-check=\"0\"]');if(cc)cc.click();})()");
+  ok(!!solGateBtn && solGateBtn.disabled === false, "solution gate: the first recorded attempt unlocks the button (Dec 2 2026)");
+  if (solGateBtn && d.getElementById("sol0").classList.contains("show")) solGateBtn.click();
   const solBtn = d.querySelector('[data-sol="0"]');
   ok(!!solBtn && solBtn.textContent === "Voir la solution détaillée", "solution toggle: starts as Voir la solution détaillée, saw " + (solBtn && solBtn.textContent));
   if (solBtn) {
     solBtn.click();
     ok(solBtn.textContent === "Masquer la solution détaillée", "solution toggle: flips to Masquer while open, saw " + solBtn.textContent);
     ok(box0.hidden && box0.dataset.stage === "0", "solution toggle: opening the solution hides the hint and resets its stage");
-    ok(d.getElementById("ex0").hidden && exBtn.textContent === "Voir un exemple travaillé", "solution toggle: opening the solution closes the worked example");
+    ok(d.getElementById("ex0").hidden && exBtn.textContent === "Voir un exemple similaire", "solution toggle: opening the solution closes the worked example");
     solBtn.click();
     ok(solBtn.textContent === "Voir la solution détaillée", "solution toggle: flips back on close");
   }
@@ -246,7 +269,8 @@ function findFbQuestion(dom) {
   const logo = d.querySelector("#coursePicker img.pklogo");
   ok(!!logo && logo.getAttribute("src") === "cdli-logo.svg" && logo.getAttribute("alt") === "CDLI", "picker: the CDLI logo sits at the head of the page");
   const faqHeads = Array.prototype.slice.call(d.querySelectorAll(".pkfaq summary")).map(x => x.textContent);
-  ok(faqHeads.join() === ["What are the Review Apps?", "Who are they for?", "When should I use them?", "Where can I use them?", "Why does practice work?", "How should I practise?"].join(), "picker: the About card carries the five Ws plus How, saw " + faqHeads.join(" | "));
+  /* Pin update, November 25, 2026 (level basis labels): the About card gained a seventh entry, "How are questions levelled?", carrying the three level definitions and the four boundary tests from the adopted criteria card; the expected list below follows. */
+  ok(faqHeads.join() === ["What are the Review Apps?", "Who are they for?", "When should I use them?", "Where can I use them?", "Why does practice work?", "How should I practise?", "How are questions levelled?"].join(), "picker: the About card carries the five Ws plus How and the levelling entry, saw " + faqHeads.join(" | "));
   ok((d.querySelector("#coursePicker .card h2") || { textContent: "" }).textContent === "Choose your course", "picker: the courses card heads Choose your course");
   ok(r.errors.length === 0, "picker: no page errors" + (r.errors.length ? " | " + r.errors.slice(0, 3).join(" ;; ") : ""));
   r.dom.window.close();

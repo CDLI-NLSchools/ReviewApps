@@ -12,7 +12,12 @@
      ordinary Unit 7 entry added the same day under Jason's
      Option 1 ruling on the tranche, plus the Band 3 Piece 1
      fluency strand's 34 flagged entries, November 16, 2026,
-     plus the strand's 6 Decision 7 completion entries), face scopes "Mid-course review:
+     plus the strand's 6 Decision 7 completion entries;
+     Nov 20, 2026, at the bimodal build's landing the pins move
+     to pools 95 (mid) / 100 (final) / 195 (all) of 294 entries:
+     the pool line now excludes prior-knowledge entries under
+     the default view, and the bank carries the build's four
+     added entries), face scopes "Mid-course review:
      Units 1 to 4" and "End-of-course review: Units 5 to 8"
      (refreshFace, lines 5698 to 5699), the face card promising
      "a hint, a worked example and a full worked solution", and
@@ -62,8 +67,12 @@ const ev = (dom, code) => dom.window.eval(code);
 /* Find a rendered MC question whose chosen option's feedback
    has a plain-text fragment (outside any math segment) long
    enough to recognise after stepHTML renders it. */
+/* Amended Dec 2, 2026 (solution gate): findFbQuestion skips questions
+   already checked, because the solution-gate exercise below now checks
+   question 0 before this helper runs, and a checked question's feedback
+   line no longer starts empty. */
 function findFbQuestion(dom) {
-  return ev(dom, "(function(){for(var i=0;i<current.length;i++){var q=current[i];if(q.type!=='mc'||!q.fb||q.fb.length!==4)continue;" +
+  return ev(dom, "(function(){for(var i=0;i<current.length;i++){var q=current[i];if(q.type!=='mc'||!q.fb||q.fb.length!==4)continue;var fbx=document.getElementById('fb'+i);if(fbx&&fbx.dataset.done)continue;" +
     "for(var g=0;g<4;g++){var parts=String(q.fb[g]).split('\\\\(');var kept=parts.map(function(p){var k=p.indexOf('\\\\)');return k>=0?p.slice(k+2):p;}).join(' ').replace(/<[^>]+>/g,' ');" +
     "var m=kept.match(/[A-Za-z][A-Za-z ,;:'-]{10,}/);if(m)return {i:i,given:g,frag:m[0].slice(0,24)};}}return null;})()");
 }
@@ -96,8 +105,16 @@ function checkFeedback(dom, d, tag) {
   ok(d.getElementById("faceTitle").textContent === "Mathematics 8 Review",
      "course: face card heading uses the long name (ruling 5), saw " + d.getElementById("faceTitle").textContent);
   ok(ev(r.dom, "window.__NOCOURSE === true") === false, "course: picker flag off (an unlisted course still boots by direct link)");
-  ok(ev(r.dom, "BANK.length") === 290, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
-  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 90, "course: CR_MARKS wired from the bank module (90 keys since the Option 1 Unit 7 addition of November 15, 2026)");
+  /* Pin update, November 26, 2026 (Math 8 guide audit D1/D2/D3, Jason's rulings):
+     five Unit 7 entries removed (three Math 7 mean entries under code 11.1,
+     survey prediction, expected counts). BANK 294 to 289, CR_MARKS 245 to 240,
+     Final preset pool 100 to 98, All preset pool 195 to 193 (the two regular
+     removals; the three mean entries were already PK-flagged out of these
+     counts). No bank content was changed to fit this gate. */
+  /* Pin update, November 27, 2026: u8-irregular-tessellate authored for indicator 10.5 on Jason's ruling. BANK 289 to 290, Final preset pool 95 to 96, All preset pool 189 to 190 (the new entry is SR only, so the CR_MARKS count is unchanged). */
+  ok(ev(r.dom, "BANK.length") === 297, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
+/* Pin update, November 20, 2026 (reverse bimodal registration, Grade 8): census pins updated to the bank after the registration of the 155 strippable entries (136 class a, 19 class b, 332 marks) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathematics 8: CR manifest 245 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 247, "course: CR_MARKS wired from the bank module (247 keys since the December 3, 2026 Unit 1 Level 2 build)");
   ok(ev(r.dom, "BANK.every(function(e){return !!e.hint1 && !!e.hint2;})") === true, "course: every bank entry carries both hint stages in the shell");
   const labels = Array.prototype.slice.call(d.querySelectorAll("#unitGrid label")).map(l => l.textContent);
   ok(labels.length === 8, "course: eight unit checkboxes, saw " + labels.length);
@@ -110,21 +127,26 @@ function checkFeedback(dom, d, tag) {
   ok(d.getElementById("presetAll").textContent === "All units", "course: All preset label, saw " + d.getElementById("presetAll").textContent);
   ok(d.getElementById("presetMid").style.display !== "none" && d.getElementById("presetFinal").style.display !== "none",
      "course: Mid and Final preset buttons both visible (Math 8 has both presets)");
-  ok(ev(r.dom, "settings().mix.join()") === "20,60,20", "course: default level mix is 20/60/20, saw " + ev(r.dom, "settings().mix.join()"));
+  /* Pin update, December 2, 2026: the practice package split the sheet count box into numeric (ncNumIn) and written (ncWrIn) boxes, and moved the practice default level mix from 20/60/20 to 20/70/10. Preset mixes are unchanged and their pins below stand. */
+  ok(ev(r.dom, "settings().mix.join()") === "20,70,10", "course: default level mix is 20/70/10, saw " + ev(r.dom, "settings().mix.join()"));
   ev(r.dom, "document.getElementById('presetMid').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("151 question templates"), "course: pool after Mid preset is 151, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  /* Pin amendment, November 26, 2026 (enrichment flags, Math 8 guide audit rulings B1, B2, C1): Mid 95 to 94 (the Unit 2 entry), Final 97 to 95 (the two Unit 6 entries), All 192 to 189 (all three flagged). */
+  ok((d.getElementById("poolInfo").textContent || "").includes("101 question templates"), "course: pool after Mid preset is 101 (94 before the December 3, 2026 Unit 1 Level 2 build), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ev(r.dom, "refreshFace()");
   ok(d.getElementById("faceScope").textContent === "Mid-course review: Units 1 to 4",
      "course: face scope for the mid selection matches the standalone, saw: " + d.getElementById("faceScope").textContent);
   ok(d.getElementById("faceDesc").textContent.includes("a hint, a worked example and a full worked solution."),
      "course: face card promises the hint, saw: " + d.getElementById("faceDesc").textContent);
   ev(r.dom, "document.getElementById('presetFinal').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("139 question templates"), "course: pool after Final preset is 139, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  /* Pin update, November 26, 2026 (D4, Jason's ruling): u8-irregular-angle-num
+     is prior knowledge (Math 7 guide, MA7.9.13) and is now PK-flagged, so it
+     leaves the default pools: Final preset 98 to 97, All preset 193 to 192. */
+  ok((d.getElementById("poolInfo").textContent || "").includes("96 question templates"), "course: pool after Final preset is 95, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ev(r.dom, "refreshFace()");
   ok(d.getElementById("faceScope").textContent === "End-of-course review: Units 5 to 8",
      "course: face scope for the final selection matches the standalone, saw: " + d.getElementById("faceScope").textContent);
   ev(r.dom, "document.getElementById('presetAll').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("290 question templates"), "course: pool after All preset is the whole bank, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("197 question templates"), "course: pool after All preset is 197 with prior knowledge off (190 before the December 3, 2026 Unit 1 Level 2 build), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ok(ev(r.dom, "Object.keys(REF_HTML).length") === 8, "course: per-unit reference panels for all eight units, saw " + ev(r.dom, "Object.keys(REF_HTML).length"));
   ok(ev(r.dom, "refPanelsHtml([1])").includes("Formulas and facts for Unit 1: Square Roots and the Pythagorean Theorem") && ev(r.dom, "refPanelsHtml([1])").includes("a perfect square is a whole number times itself"),
      "course: a Unit 1 selection shows its panel with the standalone's content");
@@ -132,7 +154,7 @@ function checkFeedback(dom, d, tag) {
      "course: a Unit 8 selection shows its panel");
   ok(d.getElementById("advToolsBtn") && !d.getElementById("advToolsBtn").hidden, "course (student): Advanced tools button visible beside Copy link at the builder's foot");
   ok(!d.getElementById("advBox") && !d.getElementById("lv1") && !d.getElementById("timerChk"), "course (student): no Advanced options section or level/timer inputs in the builder");
-  ok(d.getElementById("mcCountIn") === null, "course (student): teacher-gated controls removed by tGateStudentUI");
+  ok(d.getElementById("mcCountIn") !== null && d.getElementById("ncNumIn") !== null && d.getElementById("ncWrIn") !== null && d.getElementById("lv1") === null, "course (student): sheet count boxes stay for everyone (Nov 25, 2026; split boxes Dec 2, 2026) while the level mix stays teacher-gated by tGateStudentUI");
   ok(r.errors.length === 0, "course: no page errors" + (r.errors.length ? " | " + r.errors.slice(0, 3).join(" ;; ") : ""));
   r.dom.window.close();
 
@@ -154,7 +176,7 @@ function checkFeedback(dom, d, tag) {
   d = r.dom.window.document;
   ev(r.dom, "startExam()");
   const examText = d.getElementById("session").textContent || "";
-  ok(examText.includes("Math 8: Practice Unit Test"), "exam: single-unit paper renders with its title, saw: " + examText.slice(0, 90));
+  ok(examText.includes("Math 8: Practice Test"), "exam: single-unit paper renders with its title, saw: " + examText.slice(0, 90));
   ok(examText.includes("Total marks: 25"), "exam: the paper totals 25 marks, saw: " + examText.slice(0, 200));
   ok(examText.includes("Section B"), "exam: the paper carries a constructed-response section");
   ok(r.errors.length === 0, "exam: no page errors" + (r.errors.length ? " | " + r.errors.slice(0, 3).join(" ;; ") : ""));
@@ -175,6 +197,21 @@ function checkFeedback(dom, d, tag) {
   ok(box0 && box0.textContent.includes(entry0.hint1.replace(/<[^>]+>/g, "").slice(0, 24)), "hints: first stage shows the entry's own strategy hint");
   hintBtns[0].click();
   ok(box0 && box0.innerHTML.includes("<b>First step:</b>"), "hints: second click adds the First step stage");
+  /* Solution gate (Dec 2, 2026): in student view the worked-solution
+     button starts disabled until the question's first recorded attempt.
+     Assert the gate, then answer question 0 and check it to unlock the
+     button for the toggle exercise below; if the attempt itself opened
+     the solution (a prose self-check reveal), close it again so the
+     exercise starts from the closed state. */
+  const solGateBtn = d.querySelector('[data-sol="0"]');
+  ok(!!solGateBtn && solGateBtn.disabled === true, "solution gate: the button starts disabled in student view (Dec 2 2026)");
+  if (solGateBtn) { solGateBtn.click(); ok(!d.getElementById("sol0").classList.contains("show"), "solution gate: a pre-attempt click does not open the solution (Dec 2 2026)"); }
+  ev(r.dom, "(function(){var q=current[0];if(!q)return;" +
+    "if(q.type==='mc'){var rr=document.querySelector('input[name=\"opt0\"][value=\"'+q.correct+'\"]');if(rr)rr.checked=true;}" +
+    "else{var inp=document.getElementById('ans0');if(inp)inp.value=(q.type==='num'?String(q.answer):(q.answers?q.answers[0]:''));}" +
+    "var cc=document.querySelector('[data-check=\"0\"]');if(cc)cc.click();})()");
+  ok(!!solGateBtn && solGateBtn.disabled === false, "solution gate: the first recorded attempt unlocks the button (Dec 2 2026)");
+  if (solGateBtn && d.getElementById("sol0").classList.contains("show")) solGateBtn.click();
   const solBtn = d.querySelector('[data-sol="0"]');
   ok(!!solBtn && solBtn.textContent === "Show worked solution", "solution toggle: starts as 'Show worked solution'");
   if (solBtn) {
@@ -256,7 +293,8 @@ function checkFeedback(dom, d, tag) {
   const logo = d.querySelector("#coursePicker img.pklogo");
   ok(!!logo && logo.getAttribute("src") === "cdli-logo.svg" && logo.getAttribute("alt") === "CDLI", "picker: the CDLI logo sits at the head of the page");
   const faqHeads = Array.prototype.slice.call(d.querySelectorAll(".pkfaq summary")).map(x => x.textContent);
-  ok(faqHeads.join() === ["What are the Review Apps?", "Who are they for?", "When should I use them?", "Where can I use them?", "Why does practice work?", "How should I practise?"].join(), "picker: the About card carries the five Ws plus How, saw " + faqHeads.join(" | "));
+  /* Pin update, November 25, 2026 (level basis labels): the About card gained a seventh entry, "How are questions levelled?", carrying the three level definitions and the four boundary tests from the adopted criteria card; the expected list below follows. */
+  ok(faqHeads.join() === ["What are the Review Apps?", "Who are they for?", "When should I use them?", "Where can I use them?", "Why does practice work?", "How should I practise?", "How are questions levelled?"].join(), "picker: the About card carries the five Ws plus How and the levelling entry, saw " + faqHeads.join(" | "));
   ok((d.querySelector("#coursePicker .card h2") || { textContent: "" }).textContent === "Choose your course", "picker: the courses card heads Choose your course");
   ok(r.errors.length === 0, "picker: no page errors" + (r.errors.length ? " | " + r.errors.slice(0, 3).join(" ;; ") : ""));
   r.dom.window.close();
