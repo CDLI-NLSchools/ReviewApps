@@ -3351,6 +3351,12 @@ E("u4-sector-all-pairs", 4, ["7.9"], 3, "gen", function () {
 // moved in from Unit 6 (audit M2); its marks registration moves
 // with it.
 // CRMARKS: u6-approx-solutions=2
+// Trig equation audit batch, December 3, 2026 (Ruling 7):
+// u5-solve-double-angle split out of u6-solve-double-angle (its
+// family H); its marks and bimodal registrations match the parent
+// entry's.
+// CRMARKS: u5-solve-double-angle=2
+// BIMODAL: u5-solve-double-angle=a
 /* ================= Unit 5: Trigonometric Functions and Graphs ================= */
 /* ================= Unit 5: Trigonometric Functions and Graphs ================= */
 /* Helpers are prefixed u5. Angles are in degrees unless a question says radians. */
@@ -3724,6 +3730,36 @@ E("u5-solve-set",5,["7.34"],2,"gen",function(){
     sStr(S),dis,
     "First solve on one cycle, then account for the coefficient of \\(x\\): \\[ \\begin{aligned} \\"+trig+" "+(b===1?"":b)+"x &= "+(sgn===1?c.lab:negLab)+" \\\\ x &= "+S.map(function(v){return fmt(v)+"^\\circ";}).join(", ")+" \\end{aligned} \\] Checking each listed value in the original equation confirms the solution set <b>"+sStr(S)+"</b>.",
     {trig:trig,b:b,sgn:sgn,c:c.lab,D:D});
+});
+/* ---- 7.34: solve an equation with a doubled argument ---- */
+/* December 3, 2026 (trig equation audit, Ruling 7): split out of
+   u6-solve-double-angle (its family H) on Jason's ruling. Placement
+   follows the worked solution: no identity is used, the argument is
+   simply stretched, so the entry takes the Unit 5 treatment. The
+   generator is the family H branch unchanged; it calls the u6
+   helpers, which the assembled bank shares in one script scope. */
+// LEVELBASIS: u5-solve-double-angle=taught procedure, multi-step (stretched-argument family H split from u6-solve-double-angle on Jason's Dec 3, 2026 ruling)
+E("u5-solve-double-angle", 5, ["7.34"], 2, "gen", function () {
+  var v = pick(["\\theta", "\\theta", "x"]);
+  var rad = Math.random() < 0.5;
+  var kind = pick(["sin", "cos"]);
+  var cvals = [[0.5, "\\frac{1}{2}"], [-0.5, "-\\frac{1}{2}"], [Math.sqrt(3) / 2, "\\frac{\\sqrt{3}}{2}"], [-Math.sqrt(3) / 2, "-\\frac{\\sqrt{3}}{2}"], [1, "1"], [-1, "-1"], [0, "0"]];
+  var cv = pick(cvals);
+  var eqn = "\\" + kind + " 2" + v + " = " + cv[1];
+  var fn = function (d) { return u6val(kind, 2 * d) - cv[0]; };
+  var solsH = u6scan(fn);
+  var phis = [];
+  for (var ph = 0; ph < 720; ph += 15) { if (Math.abs(u6val(kind, ph) - cv[0]) < 1e-6) phis.push(ph); }
+  var phiStr = rad ? phis.map(function (p) { return u6radBig(p); }).join(", ") : phis.map(function (p) { return p + "^\\circ"; }).join(", ");
+  var corrH = u6setStr(solsH, rad);
+  var candH = u6setDist(solsH);
+  var first = solsH.filter(function (d) { return d < 180; });
+  if (first.length >= 2 && first.length < solsH.length) candH.unshift(first);
+  var disH = u6dist3(corrH, candH.map(function (s) { return u6setStr(s, rad); }));
+  return mcq("Solve the equation \\(" + eqn + "\\) for " + u6dom(v, rad) + ".",
+    corrH, disH,
+    "Since \\(2" + v + "\\) runs over twice the domain, solve on \\(" + (rad ? "0 \\le 2" + v + " < 4\\pi" : "0^\\circ \\le 2" + v + " < 720^\\circ") + "\\): \\(" + "2" + v + " = " + phiStr + "\\). Halving each value gives the solutions <b>" + corrH + "</b>. Stopping at \\(2" + v + " < " + (rad ? "2\\pi" : "360^\\circ") + "\\) would miss half of them.",
+    { mode: "halved", kind: kind, sols: solsH, rad: rad });
 });
 /* Moved from Unit 6, December 3, 2026 (trig equation fix batch, audit
    M2): 7.35 is registered in Unit 5, and the entry's graphical first
@@ -4322,32 +4358,17 @@ function u6radBig(deg) { /* radian string body for any integer degree total, no 
 var u6FACTORS = [[1, 0], [1, 1], [1, -1], [2, 1], [2, -1], [1, 2], [1, -2]]; /* (a f - b), root b/a */
 
 /* ---- 7.34: solve an equation with a double angle ---- */
+/* December 3, 2026 (trig equation audit, Ruling 7): family H moved to
+   Unit 5 as u5-solve-double-angle. Placement follows the worked
+   solution: family H uses no identity, only a stretched argument, so
+   it takes the Unit 5 treatment; this entry now deals only families
+   A to G, each solved through a double-angle identity. */
 // LEVELBASIS: u6-solve-double-angle=taught procedure, multi-step
 E("u6-solve-double-angle", 6, ["7.34"], 2, "gen", function () {
   var v = pick(["\\theta", "\\theta", "x"]);
   var rad = Math.random() < 0.5;
-  var fam = pick(["A", "B", "C", "D", "E", "F", "G", "H", "H"]);
+  var fam = pick(["A", "B", "C", "D", "E", "F", "G"]);
   var eqn, fn, sol;
-  if (fam === "H") {
-    var kind = pick(["sin", "cos"]);
-    var cvals = [[0.5, "\\frac{1}{2}"], [-0.5, "-\\frac{1}{2}"], [Math.sqrt(3) / 2, "\\frac{\\sqrt{3}}{2}"], [-Math.sqrt(3) / 2, "-\\frac{\\sqrt{3}}{2}"], [1, "1"], [-1, "-1"], [0, "0"]];
-    var cv = pick(cvals);
-    eqn = "\\" + kind + " 2" + v + " = " + cv[1];
-    fn = function (d) { return u6val(kind, 2 * d) - cv[0]; };
-    var solsH = u6scan(fn);
-    var phis = [];
-    for (var ph = 0; ph < 720; ph += 15) { if (Math.abs(u6val(kind, ph) - cv[0]) < 1e-6) phis.push(ph); }
-    var phiStr = rad ? phis.map(function (p) { return u6radBig(p); }).join(", ") : phis.map(function (p) { return p + "^\\circ"; }).join(", ");
-    var corrH = u6setStr(solsH, rad);
-    var candH = u6setDist(solsH);
-    var first = solsH.filter(function (d) { return d < 180; });
-    if (first.length >= 2 && first.length < solsH.length) candH.unshift(first);
-    var disH = u6dist3(corrH, candH.map(function (s) { return u6setStr(s, rad); }));
-    return mcq("Solve the equation \\(" + eqn + "\\) for " + u6dom(v, rad) + ".",
-      corrH, disH,
-      "Since \\(2" + v + "\\) runs over twice the domain, solve on \\(" + (rad ? "0 \\le 2" + v + " < 4\\pi" : "0^\\circ \\le 2" + v + " < 720^\\circ") + "\\): \\(" + "2" + v + " = " + phiStr + "\\). Halving each value gives the solutions <b>" + corrH + "</b>. Stopping at \\(2" + v + " < " + (rad ? "2\\pi" : "360^\\circ") + "\\) would miss half of them.",
-      { mode: "halved", kind: kind, sols: solsH, rad: rad });
-  }
   var F = {
     A: { e: "\\sin 2V = \\sin V", fn: function (d) { return u6val("sin", 2 * d) - u6val("sin", d); },
          pre: "Replace \\(\\sin 2V\\) with \\(2\\sin V \\cos V\\), then factor:",
@@ -8144,15 +8165,6 @@ E("u9-pathways-context",9,["9.12"],2,"gen",function(){
 // CRMARKS: u4-pk-point-ratios=2
 // CRMARKS: u4-pk-exact-values=2
 // CRMARKS: u4-pk-solve-equation=2
-// CRMARKS: u5-pk-effect-of-a=2
-// CRMARKS: u5-pk-translations=2
-// CRMARKS: u5-pk-simplify-basic=2
-// CRMARKS: u5-pk-lcd-choose=2
-// CRMARKS: u5-pk-complex-fraction=2
-// CRMARKS: u6-pk-simplify-trinomial=2
-// CRMARKS: u6-pk-multiply=2
-// CRMARKS: u6-pk-divide=2
-// CRMARKS: u6-pk-add-subtract=2
 // CRMARKS: u6-pk-sign-statements=2
 // CRMARKS: u7-pk-laws-integral=2
 // CRMARKS: u7-pk-laws-rational=2
@@ -8184,15 +8196,6 @@ E("u9-pathways-context",9,["9.12"],2,"gen",function(){
 // BIMODAL: u4-pk-point-ratios=a
 // BIMODAL: u4-pk-exact-values=a
 // BIMODAL: u4-pk-solve-equation=b
-// BIMODAL: u5-pk-effect-of-a=b
-// BIMODAL: u5-pk-translations=b
-// BIMODAL: u5-pk-simplify-basic=b
-// BIMODAL: u5-pk-lcd-choose=b
-// BIMODAL: u5-pk-complex-fraction=b
-// BIMODAL: u6-pk-simplify-trinomial=b
-// BIMODAL: u6-pk-multiply=b
-// BIMODAL: u6-pk-divide=b
-// BIMODAL: u6-pk-add-subtract=b
 // BIMODAL: u6-pk-sign-statements=a
 // BIMODAL: u7-pk-laws-integral=b
 // BIMODAL: u7-pk-laws-rational=b
@@ -9216,7 +9219,7 @@ E("u4-pk-same-reference",4,["7.1"], 1, "gen", function () {
     { mode: "reflect", deg: deg });
 });
 // LEVELBASIS: u4-pk-point-distance=one cued step
-E("u4-pk-point-distance",4,["7.1"], 1, "gen", function () {
+E("u4-pk-point-distance",4,["7.12"], 1, "gen", function () {
   var bases = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [20, 21, 29], [9, 40, 41]];
   var bs = pick(bases), s = ri(1, 3);
   var lx = bs[0] * s, ly = bs[1] * s, r = bs[2] * s;
@@ -9228,7 +9231,7 @@ E("u4-pk-point-distance",4,["7.1"], 1, "gen", function () {
     { x: x, y: y });
 });
 // LEVELBASIS: u4-pk-point-ratios=taught procedure, multi-step
-E("u4-pk-point-ratios",4,["7.1"], 2, "gen", function () {
+E("u4-pk-point-ratios",4,["7.12"], 2, "gen", function () {
   var bases = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [20, 21, 29]];
   var bs = pick(bases);
   var lx = bs[0], ly = bs[1], r = bs[2];
@@ -9248,7 +9251,7 @@ E("u4-pk-point-ratios",4,["7.1"], 2, "gen", function () {
     { x: x, y: y, kind: kind });
 });
 // LEVELBASIS: u4-pk-exact-values=taught procedure, multi-step
-E("u4-pk-exact-values",4,["7.1"], 2, "gen", function () {
+E("u4-pk-exact-values",4,["7.14"], 2, "gen", function () {
   var degs = [120, 135, 150, 210, 225, 240, 300, 315, 330, 30, 45, 60];
   var deg = pick(degs), kind = pick(["sin", "cos", "tan"]);
   var kd = "\\" + kind;
@@ -9274,7 +9277,7 @@ E("u4-pk-exact-values",4,["7.1"], 2, "gen", function () {
     { deg: deg, pres: pres, kind: kind });
 });
 // LEVELBASIS: u4-pk-solve-equation=taught procedure, multi-step
-E("u4-pk-solve-equation",4,["7.1"], 2, "gen", function () {
+E("u4-pk-solve-equation",4,["7.34"], 2, "gen", function () {
   function pairFmt(p) { return "\\(\\theta = " + p[0] + "^\\circ\\) or \\(\\theta = " + p[1] + "^\\circ\\)"; }
   function pairFor(ratio, ref, sign) {
     if (ratio === "sin") { if (ref === 0) return [0, 180]; return sign > 0 ? [ref, 180 - ref] : [180 + ref, 360 - ref]; }
@@ -9346,367 +9349,6 @@ E("u4-pk-solve-equation",4,["7.1"], 2, "gen", function () {
     corr2, distPairs(corrP2, candPs2),
     "The reference angle is \\(" + rd2 + "^{-1}(" + fmt(av) + ") \\approx " + ref + "^\\circ\\). The ratio \\(" + rd2 + "\\) is " + (sign > 0 ? "positive" : "negative") + " in the quadrants that give the solutions \\(\\theta = " + corrP2[0] + "^\\circ\\) and \\(\\theta = " + corrP2[1] + "^\\circ\\). The solutions are <b>" + corr2 + "</b>.",
     { mode: "dec", ratio: ratio, a: aStr });
-});
-// LEVELBASIS: u5-pk-effect-of-a=direct recall
-E("u5-pk-effect-of-a",5,["7.20"],1,"gen",function(){
-  var pool=[{d:"2",v:2},{d:"3",v:3},{d:"4",v:4},{d:"5",v:5},{d:"-2",v:-2},{d:"-3",v:-3},
-            {d:"\\frac{1}{2}",v:0.5},{d:"\\frac{1}{3}",v:1/3},{d:"\\frac{1}{4}",v:0.25},
-            {d:"\\frac{2}{3}",v:2/3},{d:"\\frac{3}{4}",v:0.75},{d:"\\frac{1}{5}",v:0.2}];
-  if(ri(0,2)<2){ /* compare a set of three parabolas */
-    var att=0, it1, it2;
-    while(att<200){
-      att++;
-      it1=pick(pool); it2=pick(pool);
-      if(Math.abs(it1.v)!==Math.abs(it2.v)) break;
-    }
-    var askWide=ri(0,1)===0;
-    var items=[{d:"",v:1},{d:it1.d,v:it1.v},{d:it2.d,v:it2.v}];
-    function eqOf(it){ return "\\(y = "+(it.d===""?"":it.d)+"x^2\\)"; }
-    var target=items.slice().sort(function(m,n){ return askWide ? Math.abs(m.v)-Math.abs(n.v) : Math.abs(n.v)-Math.abs(m.v); })[0];
-    var keyEq=eqOf(target);
-    var dis=items.filter(function(it){ return eqOf(it)!==keyEq; }).map(eqOf);
-    dis.push("All three parabolas are equally wide.");
-    var absList=items.map(function(it){ var av=Math.abs(it.v); return "\\(\\left|"+(it.d===""?"1":it.d)+"\\right| "+(Number.isInteger(av*4)?"=":"\\approx")+" "+fmt(av,2)+"\\)"; }).join(", ");
-    var qe1=mcq("The graphs of \\(y = x^2\\), \\(y = "+it1.d+"x^2\\) and \\(y = "+it2.d+"x^2\\) are drawn on the same axes. Which parabola is the <b>"+(askWide?"widest":"narrowest")+"</b>?",
-      keyEq, dis,
-      "Comparing parabolas of the form \\(y = ax^2\\), the width is decided by \\(\\left|a\\right|\\): the larger \\(\\left|a\\right|\\) is, the faster the values grow and the narrower the parabola; the smaller \\(\\left|a\\right|\\), the wider it is. Here the absolute values are "+absList+". So the "+(askWide?"widest":"narrowest")+" parabola is "+keyEq+". A negative value of \\(a\\) reflects a parabola in the x-axis but does not change its width.",
-      {askWide:askWide, v1:it1.v, v2:it2.v});
-    qe1.figure=u2EffectPanels(items);
-    return qe1;
-  }
-  var it=pick(pool);
-  var W=Math.abs(it.v)>1?"narrower":"wider", O=it.v>0?"opens upward":"opens downward";
-  var W2=Math.abs(it.v)>1?"wider":"narrower", O2=it.v>0?"opens downward":"opens upward";
-  function stmt(w,o){ return "It is "+w+" and "+o+"."; }
-  var qe2=mcq("Compared with the graph of \\(y = x^2\\), how does the graph of \\(y = "+it.d+"x^2\\) differ?",
-    stmt(W,O), [stmt(W2,O), stmt(W,O2), stmt(W2,O2)],
-    "For \\(y = ax^2\\), compare \\(\\left|a\\right|\\) with 1 and check the sign of \\(a\\). Here \\(\\left|a\\right| = "+fmt(Math.abs(it.v),2)+"\\), which is "+(Math.abs(it.v)>1?"greater":"less")+" than 1, so the values of \\(y\\) change "+(Math.abs(it.v)>1?"faster":"more slowly")+" than for \\(y = x^2\\) and the parabola is "+W+". The coefficient is "+(it.v>0?"positive, so the parabola still opens upward.":"negative, so the parabola is reflected in the x-axis and opens downward."),
-    {v:it.v});
-  qe2.figure=u2EffectPanels([{d:"",v:1},it]);
-  return qe2;
-});
-// LEVELBASIS: u5-pk-translations=direct recall
-E("u5-pk-translations",5,["7.20"],1,"var",varset([
-  function(){
-  var fam=pick(["p","q","both"]);
-  if(fam==="p"){
-    var p=ri(2,8), sgn=pick([1,-1]);
-    var form=sgn>0?"(x - "+p+")^2":"(x + "+p+")^2";
-    var keyDir=sgn>0?"to the right":"to the left", altDir=sgn>0?"to the left":"to the right";
-    return mcq("The graph of \\(y = x^2\\) is transformed to the graph of \\(y = "+form+"\\). How does the graph change?",
-      "It shifts "+p+" units "+keyDir+".",
-      ["It shifts "+p+" units "+altDir+".", "It shifts "+p+" units up.", "It shifts "+p+" units down."],
-      "Replacing \\(x\\) by \\("+(sgn>0?"(x - "+p+")":"(x + "+p+")")+"\\) shifts every point of the graph "+p+" units "+keyDir+": the value in the brackets must reach the same size as before, so each point moves "+keyDir+" by "+p+". The sign inside the brackets points opposite to the direction of the shift.",
-      {fam:fam, p:p, sgn:sgn});
-  }
-  if(fam==="q"){
-    var q=ri(2,9), up=ri(0,1)===0;
-    var form2=up?"x^2 + "+q:"x^2 - "+q;
-    return mcq("The graph of \\(y = x^2\\) is transformed to the graph of \\(y = "+form2+"\\). How does the graph change?",
-      "It shifts "+q+" units "+(up?"up":"down")+".",
-      ["It shifts "+q+" units "+(up?"down":"up")+".", "It shifts "+q+" units to the right.", "It shifts "+q+" units to the left."],
-      "Adding a constant to the whole function moves every point straight up or down by that amount. Here "+(up?"\\(+"+q+"\\) is added, so each y-value grows by "+q+" and the graph shifts "+q+" units up.":"\\("+q+"\\) is subtracted, so each y-value drops by "+q+" and the graph shifts "+q+" units down."),
-      {fam:fam, q:q, up:up});
-  }
-  var p2=ri(2,8), q2=ri(2,8), sp=pick([1,-1]), sq=pick([1,-1]);
-  var H=sp>0?"to the right":"to the left", H2=sp>0?"to the left":"to the right";
-  var V=sq>0?"up":"down", V2=sq>0?"down":"up";
-  function st(h,v){ return "It shifts "+p2+" units "+h+" and "+q2+" units "+v+"."; }
-  return mcq("The graph of \\(y = x^2\\) is transformed to the graph of \\(y = "+u2VS(1,sp*p2,sq*q2)+"\\). How does the graph change?",
-    st(H,V), [st(H2,V), st(H,V2), st(H2,V2)],
-    "The two changes act independently. Inside the brackets, \\((x "+(sp>0?"- ":"+ ")+p2+")\\) shifts the graph "+p2+" units "+H+" (the sign inside points opposite to the shift). The constant "+(sq>0?"+ "+q2:"- "+q2)+" added to the whole function shifts it "+q2+" units "+V+".",
-    {fam:fam, p:p2, q:q2, sp:sp, sq:sq});
-},
-  function(){
-    var fam=pick(["p","q","both"]);
-    var P=0, Q=0;
-    if(fam==="p"){ P=ri(2,8)*pick([1,-1]); }
-    else if(fam==="q"){ Q=ri(2,9)*pick([1,-1]); }
-    else { P=ri(2,8)*pick([1,-1]); Q=ri(2,8)*pick([1,-1]); }
-    var H=P>0?"to the right":"to the left", H2=P>0?"to the left":"to the right";
-    var V=Q>0?"up":"down", V2=Q>0?"down":"up";
-    function st(h,v){ return "It shifts "+Math.abs(P)+" units "+h+" and "+Math.abs(Q)+" units "+v+"."; }
-    var key, dis;
-    if(fam==="p"){ key="It shifts "+Math.abs(P)+" units "+H+"."; dis=["It shifts "+Math.abs(P)+" units "+H2+".", "It shifts "+Math.abs(P)+" units up.", "It shifts "+Math.abs(P)+" units down."]; }
-    else if(fam==="q"){ key="It shifts "+Math.abs(Q)+" units "+V+"."; dis=["It shifts "+Math.abs(Q)+" units "+V2+".", "It shifts "+Math.abs(Q)+" units to the right.", "It shifts "+Math.abs(Q)+" units to the left."]; }
-    else { key=st(H,V); dis=[st(H2,V), st(H,V2), st(H2,V2)]; }
-    var move=(P!==0?Math.abs(P)+" units "+H:"")+((P!==0&&Q!==0)?" and ":"")+(Q!==0?Math.abs(Q)+" units "+V:"");
-    var qfig=mcq("The graph shows the parabola obtained by transforming the graph of \\(y = x^2\\). How has the graph changed?",
-      key, dis,
-      "The graph of \\(y = x^2\\) has its vertex at \\((0, 0)\\). The marked vertex of the shown graph is \\(("+P+", "+Q+")\\), so the graph has shifted "+move+".",
-      {fam:fam, P:P, Q:Q});
-    qfig.figure=parSVG(1,-2*P,P*P+Q,{labels:"values",marks:[{x:P,y:Q}]});
-    return qfig;
-  }
-]));
-// LEVELBASIS: u5-pk-simplify-basic=one cued step
-E("u5-pk-simplify-basic",5,["7.20"],1,"gen",function(){
-  var mode=pick(["mono","binom"]);
-  if(mode==="mono"){
-    var g0=pick([2,3]),a1=ri(2,7),b1=ri(2,7),t=0;
-    while((a1===b1||u5gcd(a1,b1)!==1)&&t<80){a1=ri(2,7);b1=ri(2,7);t++;}
-    var a=g0*a1,b=g0*b1,m=ri(3,6),n=ri(1,m-1),e=m-n;
-    var expr=u5frac(u5cp(a,m),u5cp(b,n));
-    var cor=(b1===1)?u5cp(a1,e):u5frac(u5cp(a1,e),""+b1);
-    var cands=[u5frac(u5cp(a1,e),""+b),
-      (b1===1)?u5cp(a1,m+n):u5frac(u5cp(a1,m+n),""+b1),
-      u5frac(u5cp(b1,e),""+a1),
-      u5frac(u5cp(a,e),""+b1)];
-    return mcq("Simplify \\("+expr+"\\) to lowest terms.",
-      u5wrap(cor),u5dis(cor,cands,3).map(u5wrap),
-      "Divide the numerator and denominator by their common factors: the coefficients share a factor of \\("+g0+"\\), and the powers combine by subtracting exponents, \\(x^{"+m+"} \\div x^{"+n+"} = x^{"+e+"}\\): \\[ \\begin{aligned} "+expr+" &= \\frac{"+a1+"x^{"+m+"}}{"+b1+"x^{"+n+"}} \\\\ &= "+cor+" \\end{aligned} \\] The simplified form is <b>\\("+cor+"\\)</b>, for \\(x \\ne 0\\).",
-      {mode:mode,a:a,b:b,m:m,n:n});
-  }
-  var k=ri(2,6),rs=u5twoRoots(),r=rs[0],s=rs[1];
-  var expr2=u5frac(""+k+u5par(1,-r),u5par(1,-r)+u5par(1,-s));
-  var cor2=u5frac(""+k,u5lin(1,-s));
-  var cands2=[u5frac(""+k,u5lin(1,-r)),
-    u5frac("1",u5lin(1,-s)),
-    u5frac(u5par(1,-r),u5lin(1,-s)),
-    u5frac(""+k,u5lin(1,-r)+u5par(1,-s))];
-  return mcq("Simplify \\("+expr2+"\\) to lowest terms.",
-    u5wrap(cor2),u5dis(cor2,cands2,3).map(u5wrap),
-    "The factor \\("+u5par(1,-r)+"\\) appears in both the numerator and the denominator, so it divides out: \\[ \\begin{aligned} "+expr2+" &= "+cor2+" \\end{aligned} \\] The simplified form is <b>\\("+cor2+"\\)</b>, for \\("+u5npvStr([r,s])+"\\).",
-    {mode:mode,k:k,r:r,s:s});
-});
-// LEVELBASIS: u5-pk-lcd-choose=one cued step
-E("u5-pk-lcd-choose",5,["7.20"],1,"gen",function(){
-  var mode=pick(["shared","shared","power","coeff","triple"]);
-  function threeRoots(){var rs=u5twoRoots(),r=rs[0],s=rs[1],t=pick(U5NZ),g=0;while((t===r||t===s)&&g<60){t=pick(U5NZ);g++;}return [r,s,t];}
-  if(mode==="shared"){
-    var R=threeRoots(),r=R[0],s=R[1],t=R[2],p=ri(2,9),q=ri(2,9);
-    var d1=u5fac(r,1)+u5fac(s,1),d2=u5fac(r,1)+u5fac(t,1);
-    var cor=u5fac(r,1)+u5fac(s,1)+u5fac(t,1);
-    var cands=[u5fac(r,2)+u5fac(s,1)+u5fac(t,1),
-      pick([d1,d2]),
-      u5fac(s,1)+u5fac(t,1),
-      u5fac(-r,1)+u5fac(s,1)+u5fac(t,1),
-      u5quad(2,-(2*r+s+t),r*s+r*t)];
-    return mcq("What is the lowest common denominator of \\("+u5frac(p,d1)+"\\) and \\("+u5frac(q,d2)+"\\)?",
-      u5wrap(cor),u5dis(cor,cands,3).map(u5wrap),
-      "Both denominators are already in factored form: \\("+d1+"\\) and \\("+d2+"\\). Build the LCD factor by factor, taking each different factor the greatest number of times it appears in any one denominator. The factor \\("+u5fac(r,1)+"\\) appears in both denominators, but it is needed only once; \\("+u5fac(s,1)+"\\) and \\("+u5fac(t,1)+"\\) each appear once. So the LCD is \\["+cor+"\\] The lowest common denominator is <b>\\("+cor+"\\)</b>. Multiplying the two denominators together would use the shared factor \\("+u5fac(r,1)+"\\) twice, which gives a common denominator, but not the lowest one.",
-      {mode:mode,dens:[{c:1,f:[[r,1],[s,1]]},{c:1,f:[[r,1],[t,1]]}],lcd:{c:1,f:[[r,1],[s,1],[t,1]]}});
-  }
-  if(mode==="power"){
-    var R2=threeRoots(),r2=R2[0],s2=R2[1],t2=R2[2],p2=ri(2,9),q2=ri(2,9);
-    var e1=u5fac(r2,2)+u5fac(s2,1),e2=u5fac(r2,1)+u5fac(t2,1);
-    var cor2=u5fac(r2,2)+u5fac(s2,1)+u5fac(t2,1);
-    var cands2=[u5fac(r2,1)+u5fac(s2,1)+u5fac(t2,1),
-      u5fac(r2,3)+u5fac(s2,1)+u5fac(t2,1),
-      pick([e1,u5fac(r2,2)+u5fac(t2,1)]),
-      u5fac(-r2,2)+u5fac(s2,1)+u5fac(t2,1)];
-    return mcq("What is the lowest common denominator of \\("+u5frac(p2,e1)+"\\) and \\("+u5frac(q2,e2)+"\\)?",
-      u5wrap(cor2),u5dis(cor2,cands2,3).map(u5wrap),
-      "Both denominators are already in factored form: \\("+e1+"\\) and \\("+e2+"\\). The LCD takes each factor at the highest power it has in any one denominator. The factor \\("+u5fac(r2,1)+"\\) appears squared in the first denominator and only once in the second, so the LCD uses \\("+u5fac(r2,2)+"\\) for it, and takes \\("+u5fac(s2,1)+"\\) and \\("+u5fac(t2,1)+"\\) once each: \\["+cor2+"\\] The lowest common denominator is <b>\\("+cor2+"\\)</b>. Using only the first power of \\("+u5fac(r2,1)+"\\) would leave the first denominator unable to divide the result evenly.",
-      {mode:mode,dens:[{c:1,f:[[r2,2],[s2,1]]},{c:1,f:[[r2,1],[t2,1]]}],lcd:{c:1,f:[[r2,2],[s2,1],[t2,1]]}});
-  }
-  if(mode==="coeff"){
-    var a=ri(2,9),b=ri(2,9),g0=0;while(b===a&&g0<40){b=ri(2,9);g0++;}
-    var L=a*b/u5gcd(a,b),r3=pick(U5NZ),p3=ri(2,9),q3=ri(2,9);
-    var f1=u5fac(r3,1),dA=a+f1,dB=b+f1,cor3=L+f1;
-    var cands3=[(a*b)+f1,""+a+f1,(a+b)+f1,""+b+f1,L+u5fac(-r3,1)];
-    var remark=(u5gcd(a,b)>1)?("The coefficients "+a+" and "+b+" share a common factor, so their least common multiple is "+L+", not their product "+(a*b)+"."):("The coefficients "+a+" and "+b+" have no common factor, so their least common multiple is their product, "+L+".");
-    return mcq("What is the lowest common denominator of \\("+u5frac(p3,dA)+"\\) and \\("+u5frac(q3,dB)+"\\)?",
-      u5wrap(cor3),u5dis(cor3,cands3,3).map(u5wrap),
-      "Both denominators contain the factor \\("+f1+"\\), so that factor is needed only once in the LCD. "+remark+" So the LCD is \\["+cor3+"\\] The lowest common denominator is <b>\\("+cor3+"\\)</b>.",
-      {mode:mode,dens:[{c:a,f:[[r3,1]]},{c:b,f:[[r3,1]]}],lcd:{c:L,f:[[r3,1]]}});
-  }
-  var R4=threeRoots(),r4=R4[0],s4=R4[1],t4=R4[2],p4=ri(2,9),q4=ri(2,9),w4=ri(2,9);
-  var g1=u5fac(r4,1)+u5fac(s4,1),g2=u5fac(s4,1)+u5fac(t4,1),g3=u5fac(r4,1)+u5fac(t4,1);
-  var cor4=u5fac(r4,1)+u5fac(s4,1)+u5fac(t4,1);
-  var cands4=[u5fac(r4,2)+u5fac(s4,2)+u5fac(t4,2),
-    pick([g1,g2,g3]),
-    u5quad(3,-2*(r4+s4+t4),r4*s4+s4*t4+r4*t4),
-    u5fac(-r4,1)+u5fac(s4,1)+u5fac(t4,1)];
-  return mcq("What is the lowest common denominator of \\("+u5frac(p4,g1)+"\\), \\("+u5frac(q4,g2)+"\\) and \\("+u5frac(w4,g3)+"\\)?",
-    u5wrap(cor4),u5dis(cor4,cands4,3).map(u5wrap),
-    "Write out the factors of the three denominators: \\("+g1+"\\), \\("+g2+"\\) and \\("+g3+"\\). Across the three denominators, the different factors are \\("+u5fac(r4,1)+"\\), \\("+u5fac(s4,1)+"\\) and \\("+u5fac(t4,1)+"\\), and each one appears at most once in any single denominator, so the LCD takes each of them once: \\["+cor4+"\\] The lowest common denominator is <b>\\("+cor4+"\\)</b>. Multiplying all three denominators together would use every factor twice.",
-    {mode:mode,dens:[{c:1,f:[[r4,1],[s4,1]]},{c:1,f:[[s4,1],[t4,1]]},{c:1,f:[[r4,1],[t4,1]]}],lcd:{c:1,f:[[r4,1],[s4,1],[t4,1]]}});
-});
-// LEVELBASIS: u5-pk-complex-fraction=one cued step
-E("u5-pk-complex-fraction",5,["7.20"],1,"gen",function(){
-  var mode=pick(["numeric","singleVar","binomial"]);
-  if(mode==="numeric"){
-    var a=ri(2,9),b=ri(2,9),c=ri(2,9),d=ri(2,9),t=0;
-    while((a===b||c===d)&&t<60){a=ri(2,9);b=ri(2,9);c=ri(2,9);d=ri(2,9);t++;}
-    var expr=u5frac(u5frac(a,b),u5frac(c,d));
-    var cor=u5fr(a*d,b*c);
-    var cands=[u5fr(b*c,a*d),u5fr(a*c,b*d),u5fr(a+c,b+d),u5fr(a*d+1,b*c)];
-    return mcq("Simplify the complex fraction \\("+expr+"\\).",
-      u5wrap(cor),u5dis(cor,cands,3).map(u5wrap),
-      "A complex fraction is a division in disguise: divide the numerator by the denominator, which means multiplying by its reciprocal. \\[ \\begin{aligned} "+expr+" &= "+u5frac(a,b)+" \\div "+u5frac(c,d)+" \\\\ &= "+u5frac(a,b)+" \\times "+u5frac(d,c)+" \\\\ &= "+u5frac(a*d,b*c)+" \\\\ &= "+cor+" \\end{aligned} \\] The simplified fraction is <b>\\("+cor+"\\)</b>.",
-      {mode:mode,a:a,b:b,c:c,d:d});
-  }
-  if(mode==="singleVar"){
-    var a2=ri(2,7),b2=ri(2,7),t2=0;while(a2===b2&&t2<60){b2=ri(2,7);t2++;}
-    var expr2=u5frac(u5frac("x",""+a2),u5frac("x",""+b2));
-    var cor2=u5fr(b2,a2);
-    var cands2=[u5fr(a2,b2),"1",u5fr(a2+b2,a2)];
-    return mcq("Simplify the complex fraction \\("+expr2+"\\).",
-      u5wrap(cor2),u5dis(cor2,cands2,3).map(u5wrap),
-      "Divide the numerator by the denominator: multiply by the reciprocal of \\("+u5frac("x",""+b2)+"\\). \\[ \\begin{aligned} "+expr2+" &= "+u5frac("x",""+a2)+" \\div "+u5frac("x",""+b2)+" \\\\ &= "+u5frac("x",""+a2)+" \\times "+u5frac(""+b2,"x")+" \\\\ &= "+cor2+" \\end{aligned} \\] The \\(x\\) factors divide out (for \\(x \\ne 0\\)), leaving <b>\\("+cor2+"\\)</b>.",
-      {mode:mode,a:a2,b:b2});
-  }
-  var a3=pick(U5NZ);
-  var expr3=u5frac(u5frac("1",u5lin(1,-a3)),u5frac("1",u5lin(1,a3)));
-  var cor3=u5frac(u5lin(1,a3),u5lin(1,-a3));
-  var cands3=[u5frac(u5lin(1,-a3),u5lin(1,a3)),"1",u5frac(u5quad(1,0,-(a3*a3)),"1")];
-  return mcq("Simplify the complex fraction \\("+expr3+"\\).",
-    u5wrap(cor3),u5dis(cor3,cands3,3).map(u5wrap),
-    "Divide the numerator by the denominator: multiply by the reciprocal of \\("+u5frac("1",u5lin(1,a3))+"\\). \\[ \\begin{aligned} "+expr3+" &= "+u5frac("1",u5lin(1,-a3))+" \\div "+u5frac("1",u5lin(1,a3))+" \\\\ &= "+u5frac("1",u5lin(1,-a3))+" \\times "+u5frac(u5lin(1,a3),"1")+" \\\\ &= "+cor3+" \\end{aligned} \\] The simplified fraction is <b>\\("+cor3+"\\)</b>, for \\("+u5npvStr([-a3,a3])+"\\).",
-    {mode:mode,a:a3});
-});
-// LEVELBASIS: u6-pk-simplify-trinomial=taught procedure, multi-step
-E("u6-pk-simplify-trinomial",6,["7.34"],2,"gen",function(){
-  var mode=pick(["both","binomialDen"]);
-  var r=pick(U5NZ),s=pick(U5NZ),tt=pick(U5NZ),t=0;
-  while((s===r||tt===r||tt===s)&&t<80){s=pick(U5NZ);tt=pick(U5NZ);t++;}
-  var numQ=u5quad(1,-(r+s),r*s);
-  if(mode==="both"){
-    var denQ=u5quad(1,-(r+tt),r*tt);
-    var cor=u5frac(u5lin(1,-s),u5lin(1,-tt));
-    var cands=[u5frac(u5lin(1,-tt),u5lin(1,-s)),
-      u5frac(u5lin(1,-r),u5lin(1,-tt)),
-      u5fr(s,tt),
-      u5frac(u5lin(1,-s),u5lin(1,-r))];
-    return mcq("Simplify \\("+u5frac(numQ,denQ)+"\\) to lowest terms.",
-      u5wrap(cor),u5dis(cor,cands,3).map(u5wrap),
-      "Factor both polynomials. The numerator is \\("+u5par(1,-r)+u5par(1,-s)+"\\) and the denominator is \\("+u5par(1,-r)+u5par(1,-tt)+"\\), so the common factor \\("+u5par(1,-r)+"\\) divides out: \\[ \\begin{aligned} "+u5frac(numQ,denQ)+" &= "+u5frac(u5par(1,-r)+u5par(1,-s),u5par(1,-r)+u5par(1,-tt))+" \\\\ &= "+cor+" \\end{aligned} \\] The simplified form is <b>\\("+cor+"\\)</b>, for \\("+u5npvStr([r,tt])+"\\). Only factors divide out; the terms of the trinomials cannot be cancelled.",
-      {mode:mode,r:r,s:s,t:tt});
-  }
-  var k=pick([2,3,4]);
-  var cor2=u5frac(u5lin(1,-s),""+k);
-  var cands2=[u5frac(u5lin(1,-tt),""+k),
-    u5frac(u5lin(1,-s),u5lin(1,-r)),
-    u5fr(s,k),
-    u5frac(u5lin(1,-r),""+k)];
-  return mcq("Simplify \\("+u5frac(numQ,""+k+u5par(1,-r))+"\\) to lowest terms.",
-    u5wrap(cor2),u5dis(cor2,cands2,3).map(u5wrap),
-    "Factor the numerator: \\("+numQ+" = "+u5par(1,-r)+u5par(1,-s)+"\\). The factor \\("+u5par(1,-r)+"\\) also appears in the denominator, so it divides out: \\[ \\begin{aligned} "+u5frac(numQ,""+k+u5par(1,-r))+" &= "+u5frac(u5par(1,-r)+u5par(1,-s),""+k+u5par(1,-r))+" \\\\ &= "+cor2+" \\end{aligned} \\] The simplified form is <b>\\("+cor2+"\\)</b>, for \\(x \\ne "+r+"\\).",
-    {mode:mode,r:r,s:s,t:tt,k:k});
-});
-// LEVELBASIS: u6-pk-multiply=taught procedure, multi-step
-E("u6-pk-multiply",6,["7.34"],2,"gen",function(){
-  var mode=pick(["poly","poly","mono"]);
-  if(mode==="mono"){
-    var a=ri(2,9),b=ri(2,9),c=ri(2,9),d=ri(2,9),m=ri(2,5),n=ri(1,4);
-    var g=u5gcd(a*c,b*d),cn=(a*c)/g,cd=(b*d)/g,e=m-n;
-    var expr=u5frac(u5cp(a,m),""+b)+" \\times "+u5frac(""+c,u5cp(d,n));
-    var cor=u5monoVal(cn,cd,e);
-    var gd=u5gcd(a*d,b*c);
-    var cands=[u5monoVal(cn,cd,m+n),
-      u5monoVal((a*d)/gd,(b*c)/gd,e),
-      u5monoVal(cd,cn,e),
-      u5monoVal(cn,cd,-e),
-      u5monoVal(cn,cd,e+2),
-      u5monoVal(cd+1,cn,e)];
-    return mcq("Multiply and simplify: \\("+expr+"\\).",
-      u5wrap(cor),u5dis(cor,cands,3).map(u5wrap),
-      "Multiply the numerators and the denominators, then reduce: the coefficients give \\("+a+" \\times "+c+" = "+(a*c)+"\\) over \\("+b+" \\times "+d+" = "+(b*d)+"\\), which reduces to \\("+u5fr(a*c,b*d)+"\\), and \\(x^{"+m+"} \\div x^{"+n+"} = x^{"+e+"}\\) (with the power moving to the denominator if the exponent is negative). The product is <b>\\("+cor+"\\)</b>, for \\(x \\ne 0\\).",
-      {mode:mode,a:a,b:b,c:c,d:d,m:m,n:n});
-  }
-  var r=pick(U5NZ),u=pick(U5NZ),s=pick(U5NZ),tt=pick(U5NZ),t=0;
-  while((u===r||s===r||s===u||tt===r||tt===u||tt===s)&&t<100){u=pick(U5NZ);s=pick(U5NZ);tt=pick(U5NZ);t++;}
-  var numQ=u5quad(1,-(r+u),r*u);
-  var expr2=u5frac(numQ,u5lin(1,-s))+" \\times "+u5frac(u5lin(1,-s),u5lin(1,-tt));
-  var cor2=u5frac(u5par(1,-r)+u5par(1,-u),u5lin(1,-tt));
-  var cands2=[u5frac(u5lin(1,-tt),u5par(1,-r)+u5par(1,-u)),
-    u5frac(u5par(1,-s)+u5par(1,-u),u5lin(1,-tt)),
-    u5frac(u5par(1,-r)+u5par(1,-u),u5par(1,-s)+u5par(1,-tt)),
-    u5frac(u5par(1,-r)+u5par(1,-tt),u5lin(1,-u))];
-  return mcq("Multiply and simplify: \\("+expr2+"\\).",
-    u5wrap(cor2),u5dis(cor2,cands2,3).map(u5wrap),
-    "Factor first, then divide out the common factors before multiplying. The trinomial factors as \\("+u5par(1,-r)+u5par(1,-u)+"\\), and the factor \\("+u5par(1,-s)+"\\) appears in a numerator and a denominator: \\[ \\begin{aligned} "+expr2+" &= "+u5frac(u5par(1,-r)+u5par(1,-u),u5lin(1,-tt))+" \\end{aligned} \\] The product is <b>\\("+cor2+"\\)</b>, for \\("+u5npvStr([s,tt])+"\\).",
-    {mode:mode,r:r,u:u,s:s,t:tt});
-});
-// LEVELBASIS: u6-pk-divide=taught procedure, multi-step
-E("u6-pk-divide",6,["7.34"],2,"gen",function(){
-  var mode=pick(["poly","poly2","mono"]);
-  if(mode==="mono"){
-    var a=ri(2,9),b=ri(2,9),c=ri(2,9),d=ri(2,9),m=ri(2,5),n=ri(1,4),p=ri(1,4),q=ri(1,4);
-    var cn0=a*d,cd0=b*c,e=(m-n)-(p-q),g=u5gcd(cn0,cd0),cn=cn0/g,cd=cd0/g;
-    var expr=u5frac(u5cp(a,m),u5cp(b,n))+" \\div "+u5frac(u5cp(c,p),u5cp(d,q));
-    var cor=u5monoVal(cn,cd,e);
-    var gm=u5gcd(a*c,b*d);
-    var cands=[u5monoVal(cn,cd,(m-n)+(p-q)),
-      u5monoVal((a*c)/gm,(b*d)/gm,e),
-      u5monoVal(cd,cn,e),
-      u5monoVal(cn,cd,-e),
-      u5monoVal(cn,cd,(m-n)-(p+q)),
-      u5monoVal(cn,cd,e+2),
-      u5monoVal(cd+1,cn,e)];
-    return mcq("Divide and simplify: \\("+expr+"\\).",
-      u5wrap(cor),u5dis(cor,cands,3).map(u5wrap),
-      "To divide, multiply by the reciprocal of the second expression: \\[ \\begin{aligned} "+expr+" &= \\frac{"+u5cp(a,m)+"}{"+u5cp(b,n)+"} \\times \\frac{"+u5cp(d,q)+"}{"+u5cp(c,p)+"} \\\\ &= "+cor+" \\end{aligned} \\] The coefficients combine to \\("+u5fr(cn0,cd0)+"\\), and the exponent of \\(x\\) is \\(("+m+" - "+n+") - ("+p+" - "+q+") = "+e+"\\); a negative exponent places the power in the denominator. The quotient is <b>\\("+cor+"\\)</b>, for \\(x \\ne 0\\).",
-      {mode:mode,a:a,b:b,c:c,d:d,m:m,n:n,p:p,q:q});
-  }
-  if(mode==="poly"){
-    var r=pick(U5NZ),s=pick(U5NZ),tt=pick(U5NZ),t=0;
-    while((s===r||tt===r||tt===s)&&t<80){s=pick(U5NZ);tt=pick(U5NZ);t++;}
-    var expr2=u5frac(u5lin(1,-r),u5lin(1,-s))+" \\div "+u5frac(u5lin(1,-tt),u5lin(1,-s));
-    var cor2=u5frac(u5lin(1,-r),u5lin(1,-tt));
-    var cands2=[u5frac(u5lin(1,-tt),u5lin(1,-r)),
-      u5frac(u5par(1,-r)+u5par(1,-tt),u5par(1,-s)+u5par(1,-s)),
-      u5frac(u5lin(1,-r),u5lin(1,-s)),
-      u5frac(u5lin(1,-s),u5lin(1,-tt))];
-    return mcq("Divide and simplify: \\("+expr2+"\\).",
-      u5wrap(cor2),u5dis(cor2,cands2,3).map(u5wrap),
-      "Dividing by a rational expression means multiplying by its reciprocal. The divisor's reciprocal is \\("+u5frac(u5lin(1,-s),u5lin(1,-tt))+"\\), and the factor \\("+u5par(1,-s)+"\\) then divides out: \\[ \\begin{aligned} "+expr2+" &= "+u5frac(u5lin(1,-r),u5lin(1,-s))+" \\times "+u5frac(u5lin(1,-s),u5lin(1,-tt))+" \\\\ &= "+cor2+" \\end{aligned} \\] The quotient is <b>\\("+cor2+"\\)</b>, for \\("+u5npvStr([s,tt])+"\\). Note the extra restriction \\(x \\ne "+tt+"\\): it comes from the numerator of the divisor, which becomes a denominator after the flip.",
-      {mode:mode,r:r,s:s,t:tt});
-  }
-  var r2=pick(U5NZ),u2=pick(U5NZ),s2=pick(U5NZ),t2=0;
-  while((u2===r2||s2===r2||s2===u2)&&t2<80){u2=pick(U5NZ);s2=pick(U5NZ);t2++;}
-  var numQ=u5quad(1,-(r2+u2),r2*u2);
-  var expr3=u5frac(numQ,u5lin(1,-s2))+" \\div "+u5frac(u5lin(1,-u2),u5lin(1,-s2));
-  var cor3=u5lin(1,-r2);
-  var cands3=[u5frac(u5lin(1,-r2),u5lin(1,-u2)),
-    u5frac(u5par(1,-r2)+u5par(1,-u2),u5lin(1,-s2)),
-    u5lin(1,-u2),
-    u5frac(u5lin(1,-r2),u5lin(1,-s2))];
-  return mcq("Divide and simplify: \\("+expr3+"\\).",
-    u5wrap(cor3),u5dis(cor3,cands3,3).map(u5wrap),
-    "Factor the numerator of the first expression: \\("+numQ+" = "+u5par(1,-r2)+u5par(1,-u2)+"\\). Then multiply by the reciprocal of the divisor: \\[ \\begin{aligned} "+expr3+" &= "+u5frac(numQ,u5lin(1,-s2))+" \\times "+u5frac(u5lin(1,-s2),u5lin(1,-u2))+" \\\\ &= "+cor3+" \\end{aligned} \\] The factors \\("+u5par(1,-s2)+"\\) and \\("+u5par(1,-u2)+"\\) both divide out, leaving just \\("+cor3+"\\). The quotient is <b>\\("+cor3+"\\)</b>, for \\("+u5npvStr([s2,u2])+"\\).",
-    {mode:mode,r:r2,u:u2,s:s2});
-});
-// LEVELBASIS: u6-pk-add-subtract=taught procedure, multi-step
-E("u6-pk-add-subtract",6,["7.34"],2,"gen",function(){
-  var mode=pick(["mono","binom","binom"]);
-  if(mode==="mono"){
-    var op=pick(["+","-"]),b=ri(2,6),d=ri(2,6),t=0;
-    while(b===d&&t<40){d=ri(2,6);t++;}
-    var L=b*d/u5gcd(b,d);
-    var a=ri(2,9),c=ri(2,9);
-    while((op==="-"&&a/b<=c/d)||(op==="+"&&(a/b===c/d))){a=ri(2,9);c=ri(2,9);}
-    var num=a*(L/b)+(op==="+"?c*(L/d):-c*(L/d));
-    var g=u5gcd(num,L),numR=num/g,LR=L/g;
-    var expr=u5frac(a,""+b+"x")+" "+op+" "+u5frac(c,""+d+"x");
-    var cor=(LR===1)?u5frac(numR,"x"):u5frac(numR,""+LR+"x");
-    var numErr=a*(L/b)+(op==="+"?-c*(L/d):c*(L/d));
-    var cands=[(LR===1)?u5frac(numErr,"x"):u5frac(numErr,""+LR+"x"),
-      u5frac(a+c,""+(b+d)+"x"),
-      u5frac(num,""+(L+b+d)+"x"),
-      (LR===1)?u5frac(numR,"x"):(u5frac(numR,""+(LR+1)+"x"))];
-    return mcq("Add or subtract and simplify: \\("+expr+"\\).",
-      u5wrap(cor),u5dis(cor,cands,3).map(u5wrap),
-      "The denominators are \\("+b+"x\\) and \\("+d+"x\\), so their lowest common denominator is \\("+L+"x\\). Rewrite each fraction with that denominator and combine the numerators: \\[ \\begin{aligned} "+expr+" &= "+u5frac(a*(L/b),""+L+"x")+" "+op+" "+u5frac(c*(L/d),""+L+"x")+" \\\\ &= "+u5frac(num,""+L+"x")+" \\\\ &= "+cor+" \\end{aligned} \\] The sum is <b>\\("+cor+"\\)</b>, for \\(x \\ne 0\\). The numerators are combined only after both fractions share the same denominator.",
-      {mode:mode,op:op,a:a,b:b,c:c,d:d});
-  }
-  var op2=pick(["+","-"]),p=ri(2,7),q=ri(2,7),rs=u5twoRoots(),r=rs[0],s=rs[1];
-  var A=p+q,B=-(p*s+q*r);
-  if(op2==="-"){A=p-q;B=-p*s+q*r;}
-  var numBody=u5lin(A,B);
-  var expr2=u5frac(p,u5lin(1,-r))+" "+op2+" "+u5frac(q,u5lin(1,-s));
-  var cor2=u5frac(numBody,u5par(1,-r)+u5par(1,-s));
-  var numErr2=u5lin(A,-(p*s-q*r));
-  if(op2==="-")numErr2=u5lin(A,-(p*s+q*r));
-  var cands2=[u5frac(numErr2,u5par(1,-r)+u5par(1,-s)),
-    u5frac(numBody,u5lin(2,-(r+s))),
-    u5frac(""+(p+q),u5par(1,-r)+u5par(1,-s)),
-    u5frac(numBody,u5par(1,-r))];
-  return mcq("Add or subtract and simplify: \\("+expr2+"\\).",
-    u5wrap(cor2),u5dis(cor2,cands2,3).map(u5wrap),
-    "The denominators share no factor, so the lowest common denominator is \\("+u5par(1,-r)+u5par(1,-s)+"\\). Give each fraction that denominator, then combine the numerators: \\[ \\begin{aligned} "+expr2+" &= "+u5frac(p+u5par(1,-s),u5par(1,-r)+u5par(1,-s))+" "+op2+" "+u5frac(q+u5par(1,-r),u5par(1,-r)+u5par(1,-s))+" \\\\ &= "+u5frac(numBody,u5par(1,-r)+u5par(1,-s))+" \\end{aligned} \\] The numerator is \\("+numBody+"\\); it shares no factor with the denominator, so nothing cancels. The result is <b>\\("+cor2+"\\)</b>, for \\("+u5npvStr([r,s])+"\\).",
-    {mode:mode,op:op2,p:p,q:q,r:r,s:s});
 });
 // LEVELBASIS: u6-pk-sign-statements=direct recall
 E("u6-pk-sign-statements",6,["7.34"], 1, "gen", function () {
@@ -10243,15 +9885,6 @@ var PKT3200={
   "u4-pk-point-ratios":{src:"Math 2200 indicator 7.15",group:"trig-ratios",for:PK3200_FOR_C6},
   "u4-pk-exact-values":{src:"Math 2200 indicator 7.20",group:"trig-ratios",for:PK3200_FOR_C6},
   "u4-pk-solve-equation":{src:"Math 2200 indicator 7.19",group:"trig-ratios",for:PK3200_FOR_C6},
-  "u5-pk-effect-of-a":{src:"Math 2200 indicator 4.29",group:"transformations",for:PK3200_FOR_C7},
-  "u5-pk-translations":{src:"Math 2200 indicators 4.30 and 4.31",group:"transformations",for:PK3200_FOR_C7},
-  "u5-pk-simplify-basic":{src:"Math 2200 indicator 3.5",group:"rational-expressions",for:PK3200_FOR_C7},
-  "u5-pk-lcd-choose":{src:"Math 2200 indicator 3.11",group:"rational-expressions",for:PK3200_FOR_C7},
-  "u5-pk-complex-fraction":{src:"Math 2200 indicator 3.13",group:"rational-expressions",for:PK3200_FOR_C7},
-  "u6-pk-simplify-trinomial":{src:"Math 2200 indicators 3.5 and 3.6",group:"rational-expressions",for:PK3200_FOR_C7},
-  "u6-pk-multiply":{src:"Math 2200 indicator 3.8",group:"rational-expressions",for:PK3200_FOR_C7},
-  "u6-pk-divide":{src:"Math 2200 indicator 3.9",group:"rational-expressions",for:PK3200_FOR_C7},
-  "u6-pk-add-subtract":{src:"Math 2200 indicators 3.11 and 3.12",group:"rational-expressions",for:PK3200_FOR_C7},
   "u6-pk-sign-statements":{src:"Math 2200 indicator 7.16",group:"trig-ratios",for:PK3200_FOR_C7},
   "u7-pk-laws-integral":{src:"Math 1201 indicator 1.6",group:"exponent-laws",for:PK3200_FOR_C5},
   "u7-pk-laws-rational":{src:"Math 1201 indicator 1.6",group:"exponent-laws",for:PK3200_FOR_C5},
@@ -10276,17 +9909,17 @@ BANK.forEach(function(e){var t=PKT3200[e.id];if(t){e.pkFlag=true;e.pkSrc=t.src;e
 /* ============ Constructed-response marks (generated) ============ */
 /* Built by assemble-bank.py from the CRMARKS manifests at the top of
    each unit file. Exam Section B draws only from these entries. */
-window.__BANK_CRMARKS={"u1-constant-leading":2,"u1-divide-quotient":2,"u1-divide-result":2,"u1-end-behaviour":1,"u1-equation-from-graph":3,"u1-error-synthetic":2,"u1-find-coefficient":2,"u1-identify-polynomial":2,"u1-largest-zero-cr":3,"u1-multiplicity-graph":1,"u1-multiplicity-statements":3,"u1-pk-factor-common":2,"u1-pk-factor-nonmonic":2,"u1-pk-factor-test":2,"u1-pk-factor-trinomial":2,"u1-pk-solve-strategies":2,"u1-remainder-point":1,"u1-remainder-value":1,"u1-sketch-features":2,"u1-synthetic-relation":2,"u1-tableau-step-cr":2,"u1-which-factor":2,"u1-zeros-from-factors":1,"u1-zeros-roots-intercepts":2,"u2-find-stretch-cr":3,"u2-full-equation":2,"u2-inv-domran":1,"u2-inv-equation":2,"u2-inv-figure":1,"u2-inv-restrict":2,"u2-inv-which":2,"u2-inverse-points-cr":3,"u2-pk-complete-square":2,"u2-pk-npv-basic":2,"u2-pk-npv-quadratic":2,"u2-pk-vertex-read":2,"u2-pk-vertex-standard":2,"u2-refl-equation":1,"u2-refl-point":1,"u2-refl-yx":3,"u2-reflection-equation-cr":2,"u2-stretch-equation":2,"u2-stretch-identify":1,"u2-stretch-point":2,"u2-trans-describe":1,"u2-trans-equation":2,"u2-trans-point":1,"u2-trans-zeros":3,"u3-add-graphical-solve-mc":2,"u3-add-sqrtx-point-sets":2,"u3-compare-domains":2,"u3-domain-from-quadratic-cr":2,"u3-evaluate-transformed-cr":3,"u3-graphical-solve":1,"u3-intercept-solution":2,"u3-intercept-statement":2,"u3-pk-defined-values":2,"u3-pk-extraneous-why":3,"u3-pk-which-is-solution":2,"u3-radical-equation-critique-cr":2,"u3-recover-coefficient-cr":3,"u3-recover-f-value":3,"u3-shift-from-intercept-cr":2,"u3-sqrtf-multistep-cr":5,"u3-sqrtx-table":1,"u3-start-point":1,"u3-transform-domain-range":2,"u3-two-methods":3,"u4-angle-from-ratio":2,"u4-angle-measures-cr":3,"u4-approx-ratio":1,"u4-arc-compare":2,"u4-arc-length":2,"u4-circle-equation":1,"u4-circle-point-reasoning":3,"u4-conversion-error":3,"u4-coterminal":1,"u4-deg-to-rad":1,"u4-domain-check-solution":4,"u4-equation-from-solutions":4,"u4-error-analysis":3,"u4-exact-special":1,"u4-exactly-one-solution":4,"u4-one-radian":1,"u4-other-ratios":2,"u4-pk-exact-values":2,"u4-pk-point-ratios":2,"u4-pk-read-sketch":2,"u4-pk-same-reference":2,"u4-pk-solve-equation":2,"u4-point-ratio-error":3,"u4-point-ratios-angle":2,"u4-rad-to-deg":1,"u4-repair-solution-cr":3,"u4-sector-all-pairs":3,"u4-sketch-standard-position":1,"u4-solve-equation-approx":2,"u4-solve-equation-exact":2,"u4-solve-reciprocal-quadratic":3,"u5-amplitude-a":1,"u5-base-graph":1,"u5-characteristics":1,"u5-eq-from-graph":2,"u5-equation-evaluate-cr":3,"u5-first-maximum-cr":2,"u5-general-solution":2,"u5-graph-problem":2,"u5-key-points":2,"u5-model-conditions":3,"u5-period-b":1,"u5-phase-h":1,"u5-pk-complex-fraction":2,"u5-pk-effect-of-a":2,"u5-pk-lcd-choose":2,"u5-pk-simplify-basic":2,"u5-pk-translations":2,"u5-shift-k":1,"u5-solve-set":2,"u5-tan-asymptote-cr":2,"u5-tan-features":1,"u5-tan-graph":2,"u5-which-solution":1,"u6-approx-solutions":2,"u6-coincidence-check-cr":2,"u6-error-analysis":3,"u6-exact-values":2,"u6-graphical-validity":2,"u6-identity-or-equation":2,"u6-lost-solutions-cr":3,"u6-nonpermissible-basic":2,"u6-nonpermissible-identity":2,"u6-numeric-verify":1,"u6-pk-add-subtract":2,"u6-pk-divide":2,"u6-pk-multiply":2,"u6-pk-sign-statements":2,"u6-pk-simplify-trinomial":2,"u6-proof-direct":3,"u6-proof-invalid-step-cr":4,"u6-proof-next-step":2,"u6-proof-strategy":3,"u6-simplify-expression":2,"u6-solve-double-angle":2,"u6-solve-identity-sub":3,"u6-solve-quadratic":2,"u6-verify-solution":1,"u6-why-insufficient":3,"u7-characteristics":2,"u7-common-base-linear":2,"u7-common-base-radical":2,"u7-compare-models":3,"u7-compound-amount":2,"u7-compound-setup":1,"u7-graph-point-value-cr":3,"u7-growth-decay-amount":1,"u7-growth-decay-time":2,"u7-identify-growth-decay":2,"u7-model-equation":2,"u7-pk-laws-integral":2,"u7-pk-laws-rational":2,"u7-pk-recip-features":2,"u7-pk-reciprocal-values":2,"u7-sketch-key-points":1,"u7-solve-nocommon-base":2,"u7-traits-match-cr":2,"u7-transformed-graph":2,"u7-wcr-log-time":4,"u8-add-exact-log-value":2,"u8-convert-form":1,"u8-estimate-approx":1,"u8-exact-value":1,"u8-extraneous":3,"u8-finance-periods":2,"u8-growth-time":2,"u8-inverse-graph":1,"u8-laws-equivalent":2,"u8-laws-error":3,"u8-laws-illustrate":2,"u8-log-scales":2,"u8-model-log":3,"u8-pk-product-law":2,"u8-pk-rational-exp":2,"u8-pk-sqrt-eval":2,"u8-sketch-log":1,"u8-solve-exp-logs":2,"u8-solve-log-eq":2,"u8-transformed-log":1,"u8-transformed-log-features":1,"u8-wcr-laws-evaluate":5,"u8-wcr-log-difference":5,"u9-binomial-expand":2,"u9-bridge-tree":2,"u9-counting-organizers":1,"u9-factorial-notation":1,"u9-fcp-apply":1,"u9-fcp-meal-mc":1,"u9-identical-elements":2,"u9-not-adjacent-cr":3,"u9-pascal-next-row":1,"u9-pathways":2,"u9-pathways-context":3,"u9-perm-basic":2,"u9-perm-or-comb":2,"u9-perm-solve":2,"u9-pk-binom-expand":2,"u9-pk-binomial-expand":2,"u9-pk-monomial-expand":2,"u9-two-group-cr":3,"u9-why-multiply":3,"u9-why-n-ge-r":3,"u9-word-arrange-mc":1};
+window.__BANK_CRMARKS={"u1-constant-leading":2,"u1-divide-quotient":2,"u1-divide-result":2,"u1-end-behaviour":1,"u1-equation-from-graph":3,"u1-error-synthetic":2,"u1-find-coefficient":2,"u1-identify-polynomial":2,"u1-largest-zero-cr":3,"u1-multiplicity-graph":1,"u1-multiplicity-statements":3,"u1-pk-factor-common":2,"u1-pk-factor-nonmonic":2,"u1-pk-factor-test":2,"u1-pk-factor-trinomial":2,"u1-pk-solve-strategies":2,"u1-remainder-point":1,"u1-remainder-value":1,"u1-sketch-features":2,"u1-synthetic-relation":2,"u1-tableau-step-cr":2,"u1-which-factor":2,"u1-zeros-from-factors":1,"u1-zeros-roots-intercepts":2,"u2-find-stretch-cr":3,"u2-full-equation":2,"u2-inv-domran":1,"u2-inv-equation":2,"u2-inv-figure":1,"u2-inv-restrict":2,"u2-inv-which":2,"u2-inverse-points-cr":3,"u2-pk-complete-square":2,"u2-pk-npv-basic":2,"u2-pk-npv-quadratic":2,"u2-pk-vertex-read":2,"u2-pk-vertex-standard":2,"u2-refl-equation":1,"u2-refl-point":1,"u2-refl-yx":3,"u2-reflection-equation-cr":2,"u2-stretch-equation":2,"u2-stretch-identify":1,"u2-stretch-point":2,"u2-trans-describe":1,"u2-trans-equation":2,"u2-trans-point":1,"u2-trans-zeros":3,"u3-add-graphical-solve-mc":2,"u3-add-sqrtx-point-sets":2,"u3-compare-domains":2,"u3-domain-from-quadratic-cr":2,"u3-evaluate-transformed-cr":3,"u3-graphical-solve":1,"u3-intercept-solution":2,"u3-intercept-statement":2,"u3-pk-defined-values":2,"u3-pk-extraneous-why":3,"u3-pk-which-is-solution":2,"u3-radical-equation-critique-cr":2,"u3-recover-coefficient-cr":3,"u3-recover-f-value":3,"u3-shift-from-intercept-cr":2,"u3-sqrtf-multistep-cr":5,"u3-sqrtx-table":1,"u3-start-point":1,"u3-transform-domain-range":2,"u3-two-methods":3,"u4-angle-from-ratio":2,"u4-angle-measures-cr":3,"u4-approx-ratio":1,"u4-arc-compare":2,"u4-arc-length":2,"u4-circle-equation":1,"u4-circle-point-reasoning":3,"u4-conversion-error":3,"u4-coterminal":1,"u4-deg-to-rad":1,"u4-domain-check-solution":4,"u4-equation-from-solutions":4,"u4-error-analysis":3,"u4-exact-special":1,"u4-exactly-one-solution":4,"u4-one-radian":1,"u4-other-ratios":2,"u4-pk-exact-values":2,"u4-pk-point-ratios":2,"u4-pk-read-sketch":2,"u4-pk-same-reference":2,"u4-pk-solve-equation":2,"u4-point-ratio-error":3,"u4-point-ratios-angle":2,"u4-rad-to-deg":1,"u4-repair-solution-cr":3,"u4-sector-all-pairs":3,"u4-sketch-standard-position":1,"u4-solve-equation-approx":2,"u4-solve-equation-exact":2,"u4-solve-reciprocal-quadratic":3,"u5-amplitude-a":1,"u5-base-graph":1,"u5-characteristics":1,"u5-eq-from-graph":2,"u5-equation-evaluate-cr":3,"u5-first-maximum-cr":2,"u5-general-solution":2,"u5-graph-problem":2,"u5-key-points":2,"u5-model-conditions":3,"u5-period-b":1,"u5-phase-h":1,"u5-shift-k":1,"u5-solve-double-angle":2,"u5-solve-set":2,"u5-tan-asymptote-cr":2,"u5-tan-features":1,"u5-tan-graph":2,"u5-which-solution":1,"u6-approx-solutions":2,"u6-coincidence-check-cr":2,"u6-error-analysis":3,"u6-exact-values":2,"u6-graphical-validity":2,"u6-identity-or-equation":2,"u6-lost-solutions-cr":3,"u6-nonpermissible-basic":2,"u6-nonpermissible-identity":2,"u6-numeric-verify":1,"u6-pk-sign-statements":2,"u6-proof-direct":3,"u6-proof-invalid-step-cr":4,"u6-proof-next-step":2,"u6-proof-strategy":3,"u6-simplify-expression":2,"u6-solve-double-angle":2,"u6-solve-identity-sub":3,"u6-solve-quadratic":2,"u6-verify-solution":1,"u6-why-insufficient":3,"u7-characteristics":2,"u7-common-base-linear":2,"u7-common-base-radical":2,"u7-compare-models":3,"u7-compound-amount":2,"u7-compound-setup":1,"u7-graph-point-value-cr":3,"u7-growth-decay-amount":1,"u7-growth-decay-time":2,"u7-identify-growth-decay":2,"u7-model-equation":2,"u7-pk-laws-integral":2,"u7-pk-laws-rational":2,"u7-pk-recip-features":2,"u7-pk-reciprocal-values":2,"u7-sketch-key-points":1,"u7-solve-nocommon-base":2,"u7-traits-match-cr":2,"u7-transformed-graph":2,"u7-wcr-log-time":4,"u8-add-exact-log-value":2,"u8-convert-form":1,"u8-estimate-approx":1,"u8-exact-value":1,"u8-extraneous":3,"u8-finance-periods":2,"u8-growth-time":2,"u8-inverse-graph":1,"u8-laws-equivalent":2,"u8-laws-error":3,"u8-laws-illustrate":2,"u8-log-scales":2,"u8-model-log":3,"u8-pk-product-law":2,"u8-pk-rational-exp":2,"u8-pk-sqrt-eval":2,"u8-sketch-log":1,"u8-solve-exp-logs":2,"u8-solve-log-eq":2,"u8-transformed-log":1,"u8-transformed-log-features":1,"u8-wcr-laws-evaluate":5,"u8-wcr-log-difference":5,"u9-binomial-expand":2,"u9-bridge-tree":2,"u9-counting-organizers":1,"u9-factorial-notation":1,"u9-fcp-apply":1,"u9-fcp-meal-mc":1,"u9-identical-elements":2,"u9-not-adjacent-cr":3,"u9-pascal-next-row":1,"u9-pathways":2,"u9-pathways-context":3,"u9-perm-basic":2,"u9-perm-or-comb":2,"u9-perm-solve":2,"u9-pk-binom-expand":2,"u9-pk-binomial-expand":2,"u9-pk-monomial-expand":2,"u9-two-group-cr":3,"u9-why-multiply":3,"u9-why-n-ge-r":3,"u9-word-arrange-mc":1};
 /* ============ Bimodal entries (generated) ============ */
 /* Built by assemble-bank.py from the BIMODAL manifests in the unit
    files (Spec-Bimodal-Questions-2026-11-19.md): entries whose
    multiple-choice questions may be stripped to constructed
    response, class a (online-checkable) or b (print/self-check). */
-window.__BANK_BIMODAL={"u1-constant-leading":"b","u1-divide-quotient":"b","u1-divide-result":"b","u1-equation-from-graph":"b","u1-error-synthetic":"a","u1-identify-polynomial":"b","u1-multiplicity-statements":"b","u1-pk-factor-common":"b","u1-pk-factor-nonmonic":"b","u1-pk-factor-test":"b","u1-pk-factor-trinomial":"b","u1-pk-solve-strategies":"b","u1-sketch-features":"b","u1-synthetic-relation":"b","u1-which-factor":"b","u1-zeros-roots-intercepts":"a","u2-full-equation":"b","u2-inv-equation":"b","u2-inv-restrict":"a","u2-inv-which":"a","u2-pk-complete-square":"a","u2-pk-npv-basic":"b","u2-pk-npv-quadratic":"a","u2-pk-vertex-read":"a","u2-pk-vertex-standard":"a","u2-refl-yx":"b","u2-reflection-equation-cr":"b","u2-trans-zeros":"a","u3-add-graphical-solve-mc":"a","u3-add-sqrtx-point-sets":"a","u3-compare-domains":"a","u3-domain-from-quadratic-cr":"b","u3-intercept-statement":"b","u3-pk-defined-values":"b","u3-pk-extraneous-why":"b","u3-pk-which-is-solution":"a","u3-recover-f-value":"a","u3-two-methods":"b","u4-arc-compare":"b","u4-circle-point-reasoning":"a","u4-conversion-error":"b","u4-error-analysis":"b","u4-other-ratios":"a","u4-pk-exact-values":"a","u4-pk-point-ratios":"a","u4-pk-read-sketch":"a","u4-pk-same-reference":"a","u4-pk-solve-equation":"b","u4-point-ratio-error":"b","u4-point-ratios-angle":"a","u4-repair-solution-cr":"a","u4-solve-equation-exact":"a","u4-solve-reciprocal-quadratic":"a","u5-eq-from-graph":"a","u5-general-solution":"b","u5-model-conditions":"b","u5-pk-complex-fraction":"b","u5-pk-effect-of-a":"b","u5-pk-lcd-choose":"b","u5-pk-simplify-basic":"b","u5-pk-translations":"b","u5-solve-set":"a","u5-tan-graph":"a","u6-coincidence-check-cr":"b","u6-error-analysis":"b","u6-exact-values":"a","u6-graphical-validity":"b","u6-identity-or-equation":"a","u6-lost-solutions-cr":"a","u6-nonpermissible-identity":"a","u6-pk-add-subtract":"b","u6-pk-divide":"b","u6-pk-multiply":"b","u6-pk-sign-statements":"a","u6-pk-simplify-trinomial":"b","u6-proof-next-step":"b","u6-simplify-expression":"b","u6-solve-double-angle":"a","u6-solve-identity-sub":"a","u6-solve-quadratic":"a","u6-why-insufficient":"b","u7-characteristics":"b","u7-common-base-linear":"a","u7-common-base-radical":"a","u7-compare-models":"a","u7-identify-growth-decay":"b","u7-pk-laws-integral":"b","u7-pk-laws-rational":"b","u7-pk-recip-features":"b","u7-pk-reciprocal-values":"a","u7-solve-nocommon-base":"a","u7-traits-match-cr":"b","u7-transformed-graph":"b","u8-add-exact-log-value":"a","u8-extraneous":"b","u8-laws-equivalent":"b","u8-laws-error":"b","u8-laws-illustrate":"b","u8-model-log":"b","u8-pk-product-law":"a","u8-pk-rational-exp":"a","u8-pk-sqrt-eval":"a","u9-binomial-expand":"b","u9-bridge-tree":"a","u9-perm-or-comb":"a","u9-perm-solve":"a","u9-pk-binom-expand":"b","u9-pk-binomial-expand":"b","u9-pk-monomial-expand":"b","u9-why-multiply":"b","u9-why-n-ge-r":"b"};
+window.__BANK_BIMODAL={"u1-constant-leading":"b","u1-divide-quotient":"b","u1-divide-result":"b","u1-equation-from-graph":"b","u1-error-synthetic":"a","u1-identify-polynomial":"b","u1-multiplicity-statements":"b","u1-pk-factor-common":"b","u1-pk-factor-nonmonic":"b","u1-pk-factor-test":"b","u1-pk-factor-trinomial":"b","u1-pk-solve-strategies":"b","u1-sketch-features":"b","u1-synthetic-relation":"b","u1-which-factor":"b","u1-zeros-roots-intercepts":"a","u2-full-equation":"b","u2-inv-equation":"b","u2-inv-restrict":"a","u2-inv-which":"a","u2-pk-complete-square":"a","u2-pk-npv-basic":"b","u2-pk-npv-quadratic":"a","u2-pk-vertex-read":"a","u2-pk-vertex-standard":"a","u2-refl-yx":"b","u2-reflection-equation-cr":"b","u2-trans-zeros":"a","u3-add-graphical-solve-mc":"a","u3-add-sqrtx-point-sets":"a","u3-compare-domains":"a","u3-domain-from-quadratic-cr":"b","u3-intercept-statement":"b","u3-pk-defined-values":"b","u3-pk-extraneous-why":"b","u3-pk-which-is-solution":"a","u3-recover-f-value":"a","u3-two-methods":"b","u4-arc-compare":"b","u4-circle-point-reasoning":"a","u4-conversion-error":"b","u4-error-analysis":"b","u4-other-ratios":"a","u4-pk-exact-values":"a","u4-pk-point-ratios":"a","u4-pk-read-sketch":"a","u4-pk-same-reference":"a","u4-pk-solve-equation":"b","u4-point-ratio-error":"b","u4-point-ratios-angle":"a","u4-repair-solution-cr":"a","u4-solve-equation-exact":"a","u4-solve-reciprocal-quadratic":"a","u5-eq-from-graph":"a","u5-general-solution":"b","u5-model-conditions":"b","u5-solve-double-angle":"a","u5-solve-set":"a","u5-tan-graph":"a","u6-coincidence-check-cr":"b","u6-error-analysis":"b","u6-exact-values":"a","u6-graphical-validity":"b","u6-identity-or-equation":"a","u6-lost-solutions-cr":"a","u6-nonpermissible-identity":"a","u6-pk-sign-statements":"a","u6-proof-next-step":"b","u6-simplify-expression":"b","u6-solve-double-angle":"a","u6-solve-identity-sub":"a","u6-solve-quadratic":"a","u6-why-insufficient":"b","u7-characteristics":"b","u7-common-base-linear":"a","u7-common-base-radical":"a","u7-compare-models":"a","u7-identify-growth-decay":"b","u7-pk-laws-integral":"b","u7-pk-laws-rational":"b","u7-pk-recip-features":"b","u7-pk-reciprocal-values":"a","u7-solve-nocommon-base":"a","u7-traits-match-cr":"b","u7-transformed-graph":"b","u8-add-exact-log-value":"a","u8-extraneous":"b","u8-laws-equivalent":"b","u8-laws-error":"b","u8-laws-illustrate":"b","u8-model-log":"b","u8-pk-product-law":"a","u8-pk-rational-exp":"a","u8-pk-sqrt-eval":"a","u9-binomial-expand":"b","u9-bridge-tree":"a","u9-perm-or-comb":"a","u9-perm-solve":"a","u9-pk-binom-expand":"b","u9-pk-binomial-expand":"b","u9-pk-monomial-expand":"b","u9-why-multiply":"b","u9-why-n-ge-r":"b"};
 /* ============ Level basis labels (generated) ============ */
 /* Built by assemble-bank.py from the LEVELBASIS comments at each
    audited entry (November 25, 2026): the criterion that decided
    the entry's level under the adopted criteria card, shown in
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
-window.__BANK_LEVELBASIS={"u1-constant-leading":"direct recall","u1-divide-quotient":"taught procedure, multi-step","u1-divide-result":"taught procedure, multi-step","u1-end-behaviour":"direct recall","u1-equation-from-graph":"indicator-named taught procedure","u1-error-synthetic":"taught procedure, multi-step","u1-find-coefficient":"taught procedure, multi-step","u1-identify-polynomial":"direct recall","u1-largest-zero-cr":"taught procedure, multi-step","u1-modelling":"taught procedure, multi-step","u1-multiplicity-graph":"one cued step","u1-multiplicity-statements":"taught procedure, multi-step","u1-pk-discriminant-k":"taught procedure, multi-step","u1-pk-factor-common":"one cued step","u1-pk-factor-nonmonic":"taught procedure, multi-step","u1-pk-factor-test":"one cued step","u1-pk-factor-trinomial":"one cued step","u1-pk-solve-strategies":"taught procedure, multi-step","u1-remainder-point":"one cued step","u1-remainder-value":"one cued step","u1-sketch-features":"taught procedure, multi-step","u1-synthetic-relation":"recognition test","u1-tableau-step-cr":"one cued step","u1-which-factor":"taught procedure, multi-step","u1-zeros-from-factors":"one cued step","u1-zeros-roots-intercepts":"direct recall","u2-find-stretch-cr":"taught procedure, multi-step","u2-full-equation":"taught procedure, multi-step","u2-inv-domran":"direct recall","u2-inv-equation":"taught procedure, multi-step","u2-inv-figure":"taught procedure, multi-step","u2-inv-restrict":"taught procedure, multi-step","u2-inv-which":"direct recall","u2-inverse-points-cr":"taught procedure, multi-step","u2-pk-complete-square":"taught procedure, multi-step","u2-pk-npv-basic":"one cued step","u2-pk-npv-quadratic":"taught procedure, multi-step","u2-pk-vertex-read":"direct recall","u2-pk-vertex-standard":"taught procedure, multi-step","u2-refl-equation":"one cued step","u2-refl-point":"one cued step","u2-refl-yx":"recognition of the taught reflection generalization (4.47)","u2-reflection-equation-cr":"taught procedure, multi-step","u2-stretch-equation":"one cued step","u2-stretch-identify":"direct recall","u2-stretch-point":"one cued step","u2-trans-describe":"direct recall","u2-trans-equation":"one cued step","u2-trans-point":"one cued step","u2-trans-zeros":"taught procedure, multi-step (mapping rule)","u3-add-graphical-solve-mc":"taught procedure, multi-step","u3-add-sqrtx-point-sets":"taught procedure, multi-step","u3-compare-domains":"taught procedure, multi-step","u3-domain-from-quadratic-cr":"taught procedure, multi-step","u3-evaluate-transformed-cr":"taught procedure, multi-step","u3-graphical-solve":"taught procedure, multi-step","u3-intercept-solution":"taught procedure, multi-step","u3-intercept-statement":"direct recall","u3-pk-defined-values":"one cued step","u3-pk-extraneous-why":"recognition test; one sign check and substitution","u3-pk-solve-radical":"taught procedure, multi-step","u3-pk-verify-roots":"one cued step","u3-pk-which-is-solution":"one cued step","u3-radical-equation-critique-cr":"judgement test","u3-recover-coefficient-cr":"path test","u3-recover-f-value":"one cued step","u3-shift-from-intercept-cr":"taught procedure, multi-step","u3-sqrtf-evaluate":"taught procedure, multi-step","u3-sqrtf-multistep-cr":"taught procedure, multi-step","u3-sqrtx-table":"one cued step","u3-start-point":"direct recall","u3-transform-domain-range":"direct recall","u3-two-methods":"recognition test","u4-angle-from-ratio":"recognition test","u4-angle-measures-cr":"taught procedure, multi-step","u4-approx-ratio":"one cued step","u4-arc-compare":"taught procedure, multi-step","u4-arc-length":"one cued step","u4-circle-equation":"direct recall","u4-circle-point-reasoning":"taught procedure, multi-step","u4-conversion-error":"indicator-named taught performance (7.5), recognition form","u4-coterminal":"one cued step","u4-deg-to-rad":"one cued step","u4-domain-check-solution":"constraint test","u4-equation-from-solutions":"path test","u4-error-analysis":"indicator-named taught performance (7.37), recognition form","u4-exact-special":"direct recall","u4-exactly-one-solution":"judgement test","u4-nr-exact-code":"taught procedure, multi-step","u4-one-radian":"direct recall","u4-other-ratios":"taught procedure, multi-step","u4-pk-exact-values":"taught procedure, multi-step","u4-pk-point-distance":"one cued step","u4-pk-point-ratios":"taught procedure, multi-step","u4-pk-read-sketch":"direct recall","u4-pk-same-reference":"direct recall","u4-pk-solve-equation":"taught procedure, multi-step","u4-point-ratio-error":"indicator-named taught performance (7.12), recognition form","u4-point-ratios-angle":"taught procedure, multi-step","u4-rad-to-deg":"one cued step","u4-ratio-problem":"taught procedure, multi-step","u4-repair-solution-cr":"recognition test","u4-sector-all-pairs":"constraint test","u4-sketch-standard-position":"direct recall","u4-solve-equation-approx":"taught procedure, multi-step","u4-solve-equation-exact":"taught procedure, multi-step","u4-solve-reciprocal-quadratic":"taught procedure, multi-step","u5-amplitude-a":"direct recall","u5-base-graph":"direct recall","u5-characteristics":"direct recall","u5-eq-from-graph":"taught procedure, multi-step","u5-equation-evaluate-cr":"taught procedure, multi-step","u5-first-maximum-cr":"taught procedure, multi-step","u5-general-solution":"taught procedure, multi-step","u5-graph-problem":"taught procedure, multi-step","u5-key-points":"one cued step","u5-model-build":"taught procedure, multi-step","u5-model-conditions":"taught procedure, multi-step","u5-period-b":"one cued step","u5-phase-h":"direct recall","u5-pk-complex-fraction":"one cued step","u5-pk-effect-of-a":"direct recall","u5-pk-lcd-choose":"one cued step","u5-pk-simplify-basic":"one cued step","u5-pk-translations":"direct recall","u5-shift-k":"one cued step","u5-solve-set":"taught procedure, multi-step","u5-tan-asymptote-cr":"one cued step","u5-tan-features":"taught procedure, multi-step","u5-tan-graph":"direct recall","u5-which-solution":"shortcut test","u6-approx-solutions":"one cued step","u6-coincidence-check-cr":"recognition test in MC form; counterexample production in written form","u6-error-analysis":"indicator-named taught performance (7.37), recognition form","u6-exact-values":"taught procedure, multi-step","u6-graphical-validity":"recognition test","u6-identity-or-equation":"recognition test","u6-lost-solutions-cr":"recognition test","u6-nonpermissible-basic":"direct recall","u6-nonpermissible-identity":"taught procedure, multi-step","u6-nr-exact-code":"taught procedure, multi-step","u6-nr-matching":"taught procedure, multi-step","u6-numeric-verify":"one cued step","u6-pk-add-subtract":"taught procedure, multi-step","u6-pk-divide":"taught procedure, multi-step","u6-pk-multiply":"taught procedure, multi-step","u6-pk-sign-statements":"direct recall","u6-pk-simplify-trinomial":"taught procedure, multi-step","u6-proof-direct":"taught procedure, multi-step","u6-proof-invalid-step":"judgement test","u6-proof-invalid-step-cr":"judgement test","u6-proof-next-step":"recognition test","u6-proof-strategy":"path test","u6-simplify-expression":"taught procedure, multi-step","u6-solve-double-angle":"taught procedure, multi-step","u6-solve-identity-sub":"taught procedure, multi-step","u6-solve-quadratic":"taught procedure, multi-step","u6-verify-solution":"shortcut test","u6-why-insufficient":"indicator-named explanation (7.46)","u7-characteristics":"direct recall","u7-common-base-linear":"taught procedure, multi-step","u7-common-base-radical":"taught procedure, multi-step","u7-compare-models":"taught procedure, multi-step","u7-compound-amount":"one cued step","u7-compound-setup":"one cued step","u7-graph-point-value-cr":"taught procedure, multi-step","u7-growth-decay-amount":"one cued step","u7-growth-decay-time":"recognition test","u7-identify-growth-decay":"direct recall","u7-model-equation":"recognition test","u7-model-from-data":"taught procedure, multi-step","u7-pk-laws-integral":"taught procedure, multi-step","u7-pk-laws-rational":"taught procedure, multi-step","u7-pk-negative-exp":"one cued step","u7-pk-recip-features":"taught procedure, multi-step","u7-pk-reciprocal-values":"one cued step","u7-sketch-key-points":"direct recall","u7-solve-nocommon-base":"taught procedure, multi-step","u7-traits-match-cr":"taught procedure, multi-step","u7-transformed-graph":"direct recall","u7-wcr-log-time":"taught procedure, multi-step","u8-add-exact-log-value":"taught procedure, multi-step","u8-convert-form":"direct recall","u8-estimate-approx":"one cued step","u8-exact-value":"direct recall","u8-extraneous":"indicator-named explanation (4.33)","u8-finance-periods":"taught procedure, multi-step","u8-growth-time":"recognition test","u8-inverse-graph":"direct recall","u8-laws-equivalent":"taught procedure, multi-step","u8-laws-error":"taught procedure, multi-step","u8-laws-illustrate":"direct recall","u8-log-scales":"one cued step","u8-model-log":"taught procedure, multi-step","u8-pk-evaluate-exp":"one cued step","u8-pk-product-law":"one cued step","u8-pk-rational-exp":"one cued step","u8-pk-rational-pattern":"recognition test","u8-pk-sqrt-eval":"one cued step","u8-sketch-log":"direct recall","u8-solve-exp-logs":"taught procedure, multi-step","u8-solve-log-eq":"taught procedure, multi-step","u8-transformed-log":"taught procedure, multi-step","u8-transformed-log-features":"direct recall","u8-wcr-laws-evaluate":"taught procedure, multi-step","u8-wcr-log-difference":"taught procedure, multi-step","u9-binomial-expand":"taught procedure, multi-step","u9-binomial-term":"taught procedure, multi-step","u9-bridge-codes":"one cued step","u9-bridge-lineup":"one cued step","u9-bridge-places":"one cued step","u9-bridge-tree":"one cued step","u9-comb-basic":"one cued step","u9-comb-solve":"formula inversion","u9-comb-symmetry-solve":"one cued step","u9-comb-two-group":"taught procedure, multi-step","u9-counting-organizers":"direct recall","u9-factorial-notation":"direct recall","u9-fcp-apply":"one cued step","u9-fcp-meal-mc":"one cued step","u9-identical-elements":"one cued step","u9-not-adjacent-cr":"taught procedure, multi-step","u9-pascal-next-row":"one cued step","u9-pathways":"taught procedure, multi-step","u9-pathways-context":"taught procedure, multi-step","u9-patterns-coefficients":"taught procedure, multi-step","u9-perm-basic":"one cued step","u9-perm-constraints":"taught procedure, multi-step","u9-perm-or-comb":"taught procedure, multi-step","u9-perm-solve":"taught procedure, multi-step","u9-pk-binom-expand":"taught procedure, multi-step","u9-pk-binomial-expand":"taught procedure, multi-step","u9-pk-monomial-expand":"direct recall","u9-two-group-cr":"taught procedure, multi-step","u9-why-multiply":"indicator-named explanation (9.2)","u9-why-n-ge-r":"indicator-named explanation (9.7, 9.13)","u9-word-arrange-mc":"one cued step"};
+window.__BANK_LEVELBASIS={"u1-constant-leading":"direct recall","u1-divide-quotient":"taught procedure, multi-step","u1-divide-result":"taught procedure, multi-step","u1-end-behaviour":"direct recall","u1-equation-from-graph":"indicator-named taught procedure","u1-error-synthetic":"taught procedure, multi-step","u1-find-coefficient":"taught procedure, multi-step","u1-identify-polynomial":"direct recall","u1-largest-zero-cr":"taught procedure, multi-step","u1-modelling":"taught procedure, multi-step","u1-multiplicity-graph":"one cued step","u1-multiplicity-statements":"taught procedure, multi-step","u1-pk-discriminant-k":"taught procedure, multi-step","u1-pk-factor-common":"one cued step","u1-pk-factor-nonmonic":"taught procedure, multi-step","u1-pk-factor-test":"one cued step","u1-pk-factor-trinomial":"one cued step","u1-pk-solve-strategies":"taught procedure, multi-step","u1-remainder-point":"one cued step","u1-remainder-value":"one cued step","u1-sketch-features":"taught procedure, multi-step","u1-synthetic-relation":"recognition test","u1-tableau-step-cr":"one cued step","u1-which-factor":"taught procedure, multi-step","u1-zeros-from-factors":"one cued step","u1-zeros-roots-intercepts":"direct recall","u2-find-stretch-cr":"taught procedure, multi-step","u2-full-equation":"taught procedure, multi-step","u2-inv-domran":"direct recall","u2-inv-equation":"taught procedure, multi-step","u2-inv-figure":"taught procedure, multi-step","u2-inv-restrict":"taught procedure, multi-step","u2-inv-which":"direct recall","u2-inverse-points-cr":"taught procedure, multi-step","u2-pk-complete-square":"taught procedure, multi-step","u2-pk-npv-basic":"one cued step","u2-pk-npv-quadratic":"taught procedure, multi-step","u2-pk-vertex-read":"direct recall","u2-pk-vertex-standard":"taught procedure, multi-step","u2-refl-equation":"one cued step","u2-refl-point":"one cued step","u2-refl-yx":"recognition of the taught reflection generalization (4.47)","u2-reflection-equation-cr":"taught procedure, multi-step","u2-stretch-equation":"one cued step","u2-stretch-identify":"direct recall","u2-stretch-point":"one cued step","u2-trans-describe":"direct recall","u2-trans-equation":"one cued step","u2-trans-point":"one cued step","u2-trans-zeros":"taught procedure, multi-step (mapping rule)","u3-add-graphical-solve-mc":"taught procedure, multi-step","u3-add-sqrtx-point-sets":"taught procedure, multi-step","u3-compare-domains":"taught procedure, multi-step","u3-domain-from-quadratic-cr":"taught procedure, multi-step","u3-evaluate-transformed-cr":"taught procedure, multi-step","u3-graphical-solve":"taught procedure, multi-step","u3-intercept-solution":"taught procedure, multi-step","u3-intercept-statement":"direct recall","u3-pk-defined-values":"one cued step","u3-pk-extraneous-why":"recognition test; one sign check and substitution","u3-pk-solve-radical":"taught procedure, multi-step","u3-pk-verify-roots":"one cued step","u3-pk-which-is-solution":"one cued step","u3-radical-equation-critique-cr":"judgement test","u3-recover-coefficient-cr":"path test","u3-recover-f-value":"one cued step","u3-shift-from-intercept-cr":"taught procedure, multi-step","u3-sqrtf-evaluate":"taught procedure, multi-step","u3-sqrtf-multistep-cr":"taught procedure, multi-step","u3-sqrtx-table":"one cued step","u3-start-point":"direct recall","u3-transform-domain-range":"direct recall","u3-two-methods":"recognition test","u4-angle-from-ratio":"recognition test","u4-angle-measures-cr":"taught procedure, multi-step","u4-approx-ratio":"one cued step","u4-arc-compare":"taught procedure, multi-step","u4-arc-length":"one cued step","u4-circle-equation":"direct recall","u4-circle-point-reasoning":"taught procedure, multi-step","u4-conversion-error":"indicator-named taught performance (7.5), recognition form","u4-coterminal":"one cued step","u4-deg-to-rad":"one cued step","u4-domain-check-solution":"constraint test","u4-equation-from-solutions":"path test","u4-error-analysis":"indicator-named taught performance (7.37), recognition form","u4-exact-special":"direct recall","u4-exactly-one-solution":"judgement test","u4-nr-exact-code":"taught procedure, multi-step","u4-one-radian":"direct recall","u4-other-ratios":"taught procedure, multi-step","u4-pk-exact-values":"taught procedure, multi-step","u4-pk-point-distance":"one cued step","u4-pk-point-ratios":"taught procedure, multi-step","u4-pk-read-sketch":"direct recall","u4-pk-same-reference":"direct recall","u4-pk-solve-equation":"taught procedure, multi-step","u4-point-ratio-error":"indicator-named taught performance (7.12), recognition form","u4-point-ratios-angle":"taught procedure, multi-step","u4-rad-to-deg":"one cued step","u4-ratio-problem":"taught procedure, multi-step","u4-repair-solution-cr":"recognition test","u4-sector-all-pairs":"constraint test","u4-sketch-standard-position":"direct recall","u4-solve-equation-approx":"taught procedure, multi-step","u4-solve-equation-exact":"taught procedure, multi-step","u4-solve-reciprocal-quadratic":"taught procedure, multi-step","u5-amplitude-a":"direct recall","u5-base-graph":"direct recall","u5-characteristics":"direct recall","u5-eq-from-graph":"taught procedure, multi-step","u5-equation-evaluate-cr":"taught procedure, multi-step","u5-first-maximum-cr":"taught procedure, multi-step","u5-general-solution":"taught procedure, multi-step","u5-graph-problem":"taught procedure, multi-step","u5-key-points":"one cued step","u5-model-build":"taught procedure, multi-step","u5-model-conditions":"taught procedure, multi-step","u5-period-b":"one cued step","u5-phase-h":"direct recall","u5-shift-k":"one cued step","u5-solve-double-angle":"taught procedure, multi-step (stretched-argument family H split from u6-solve-double-angle on Jason's Dec 3, 2026 ruling)","u5-solve-set":"taught procedure, multi-step","u5-tan-asymptote-cr":"one cued step","u5-tan-features":"taught procedure, multi-step","u5-tan-graph":"direct recall","u5-which-solution":"shortcut test","u6-approx-solutions":"one cued step","u6-coincidence-check-cr":"recognition test in MC form; counterexample production in written form","u6-error-analysis":"indicator-named taught performance (7.37), recognition form","u6-exact-values":"taught procedure, multi-step","u6-graphical-validity":"recognition test","u6-identity-or-equation":"recognition test","u6-lost-solutions-cr":"recognition test","u6-nonpermissible-basic":"direct recall","u6-nonpermissible-identity":"taught procedure, multi-step","u6-nr-exact-code":"taught procedure, multi-step","u6-nr-matching":"taught procedure, multi-step","u6-numeric-verify":"one cued step","u6-pk-sign-statements":"direct recall","u6-proof-direct":"taught procedure, multi-step","u6-proof-invalid-step":"judgement test","u6-proof-invalid-step-cr":"judgement test","u6-proof-next-step":"recognition test","u6-proof-strategy":"path test","u6-simplify-expression":"taught procedure, multi-step","u6-solve-double-angle":"taught procedure, multi-step","u6-solve-identity-sub":"taught procedure, multi-step","u6-solve-quadratic":"taught procedure, multi-step","u6-verify-solution":"shortcut test","u6-why-insufficient":"indicator-named explanation (7.46)","u7-characteristics":"direct recall","u7-common-base-linear":"taught procedure, multi-step","u7-common-base-radical":"taught procedure, multi-step","u7-compare-models":"taught procedure, multi-step","u7-compound-amount":"one cued step","u7-compound-setup":"one cued step","u7-graph-point-value-cr":"taught procedure, multi-step","u7-growth-decay-amount":"one cued step","u7-growth-decay-time":"recognition test","u7-identify-growth-decay":"direct recall","u7-model-equation":"recognition test","u7-model-from-data":"taught procedure, multi-step","u7-pk-laws-integral":"taught procedure, multi-step","u7-pk-laws-rational":"taught procedure, multi-step","u7-pk-negative-exp":"one cued step","u7-pk-recip-features":"taught procedure, multi-step","u7-pk-reciprocal-values":"one cued step","u7-sketch-key-points":"direct recall","u7-solve-nocommon-base":"taught procedure, multi-step","u7-traits-match-cr":"taught procedure, multi-step","u7-transformed-graph":"direct recall","u7-wcr-log-time":"taught procedure, multi-step","u8-add-exact-log-value":"taught procedure, multi-step","u8-convert-form":"direct recall","u8-estimate-approx":"one cued step","u8-exact-value":"direct recall","u8-extraneous":"indicator-named explanation (4.33)","u8-finance-periods":"taught procedure, multi-step","u8-growth-time":"recognition test","u8-inverse-graph":"direct recall","u8-laws-equivalent":"taught procedure, multi-step","u8-laws-error":"taught procedure, multi-step","u8-laws-illustrate":"direct recall","u8-log-scales":"one cued step","u8-model-log":"taught procedure, multi-step","u8-pk-evaluate-exp":"one cued step","u8-pk-product-law":"one cued step","u8-pk-rational-exp":"one cued step","u8-pk-rational-pattern":"recognition test","u8-pk-sqrt-eval":"one cued step","u8-sketch-log":"direct recall","u8-solve-exp-logs":"taught procedure, multi-step","u8-solve-log-eq":"taught procedure, multi-step","u8-transformed-log":"taught procedure, multi-step","u8-transformed-log-features":"direct recall","u8-wcr-laws-evaluate":"taught procedure, multi-step","u8-wcr-log-difference":"taught procedure, multi-step","u9-binomial-expand":"taught procedure, multi-step","u9-binomial-term":"taught procedure, multi-step","u9-bridge-codes":"one cued step","u9-bridge-lineup":"one cued step","u9-bridge-places":"one cued step","u9-bridge-tree":"one cued step","u9-comb-basic":"one cued step","u9-comb-solve":"formula inversion","u9-comb-symmetry-solve":"one cued step","u9-comb-two-group":"taught procedure, multi-step","u9-counting-organizers":"direct recall","u9-factorial-notation":"direct recall","u9-fcp-apply":"one cued step","u9-fcp-meal-mc":"one cued step","u9-identical-elements":"one cued step","u9-not-adjacent-cr":"taught procedure, multi-step","u9-pascal-next-row":"one cued step","u9-pathways":"taught procedure, multi-step","u9-pathways-context":"taught procedure, multi-step","u9-patterns-coefficients":"taught procedure, multi-step","u9-perm-basic":"one cued step","u9-perm-constraints":"taught procedure, multi-step","u9-perm-or-comb":"taught procedure, multi-step","u9-perm-solve":"taught procedure, multi-step","u9-pk-binom-expand":"taught procedure, multi-step","u9-pk-binomial-expand":"taught procedure, multi-step","u9-pk-monomial-expand":"direct recall","u9-two-group-cr":"taught procedure, multi-step","u9-why-multiply":"indicator-named explanation (9.2)","u9-why-n-ge-r":"indicator-named explanation (9.7, 9.13)","u9-word-arrange-mc":"one cued step"};

@@ -28,6 +28,12 @@
 // moved in from Unit 6 (audit M2); its marks registration moves
 // with it.
 // CRMARKS: u6-approx-solutions=2
+// Trig equation audit batch, December 3, 2026 (Ruling 7):
+// u5-solve-double-angle split out of u6-solve-double-angle (its
+// family H); its marks and bimodal registrations match the parent
+// entry's.
+// CRMARKS: u5-solve-double-angle=2
+// BIMODAL: u5-solve-double-angle=a
 /* ================= Unit 5: Trigonometric Functions and Graphs ================= */
 /* ================= Unit 5: Trigonometric Functions and Graphs ================= */
 /* Helpers are prefixed u5. Angles are in degrees unless a question says radians. */
@@ -401,6 +407,36 @@ E("u5-solve-set",5,["7.34"],2,"gen",function(){
     sStr(S),dis,
     "First solve on one cycle, then account for the coefficient of \\(x\\): \\[ \\begin{aligned} \\"+trig+" "+(b===1?"":b)+"x &= "+(sgn===1?c.lab:negLab)+" \\\\ x &= "+S.map(function(v){return fmt(v)+"^\\circ";}).join(", ")+" \\end{aligned} \\] Checking each listed value in the original equation confirms the solution set <b>"+sStr(S)+"</b>.",
     {trig:trig,b:b,sgn:sgn,c:c.lab,D:D});
+});
+/* ---- 7.34: solve an equation with a doubled argument ---- */
+/* December 3, 2026 (trig equation audit, Ruling 7): split out of
+   u6-solve-double-angle (its family H) on Jason's ruling. Placement
+   follows the worked solution: no identity is used, the argument is
+   simply stretched, so the entry takes the Unit 5 treatment. The
+   generator is the family H branch unchanged; it calls the u6
+   helpers, which the assembled bank shares in one script scope. */
+// LEVELBASIS: u5-solve-double-angle=taught procedure, multi-step (stretched-argument family H split from u6-solve-double-angle on Jason's Dec 3, 2026 ruling)
+E("u5-solve-double-angle", 5, ["7.34"], 2, "gen", function () {
+  var v = pick(["\\theta", "\\theta", "x"]);
+  var rad = Math.random() < 0.5;
+  var kind = pick(["sin", "cos"]);
+  var cvals = [[0.5, "\\frac{1}{2}"], [-0.5, "-\\frac{1}{2}"], [Math.sqrt(3) / 2, "\\frac{\\sqrt{3}}{2}"], [-Math.sqrt(3) / 2, "-\\frac{\\sqrt{3}}{2}"], [1, "1"], [-1, "-1"], [0, "0"]];
+  var cv = pick(cvals);
+  var eqn = "\\" + kind + " 2" + v + " = " + cv[1];
+  var fn = function (d) { return u6val(kind, 2 * d) - cv[0]; };
+  var solsH = u6scan(fn);
+  var phis = [];
+  for (var ph = 0; ph < 720; ph += 15) { if (Math.abs(u6val(kind, ph) - cv[0]) < 1e-6) phis.push(ph); }
+  var phiStr = rad ? phis.map(function (p) { return u6radBig(p); }).join(", ") : phis.map(function (p) { return p + "^\\circ"; }).join(", ");
+  var corrH = u6setStr(solsH, rad);
+  var candH = u6setDist(solsH);
+  var first = solsH.filter(function (d) { return d < 180; });
+  if (first.length >= 2 && first.length < solsH.length) candH.unshift(first);
+  var disH = u6dist3(corrH, candH.map(function (s) { return u6setStr(s, rad); }));
+  return mcq("Solve the equation \\(" + eqn + "\\) for " + u6dom(v, rad) + ".",
+    corrH, disH,
+    "Since \\(2" + v + "\\) runs over twice the domain, solve on \\(" + (rad ? "0 \\le 2" + v + " < 4\\pi" : "0^\\circ \\le 2" + v + " < 720^\\circ") + "\\): \\(" + "2" + v + " = " + phiStr + "\\). Halving each value gives the solutions <b>" + corrH + "</b>. Stopping at \\(2" + v + " < " + (rad ? "2\\pi" : "360^\\circ") + "\\) would miss half of them.",
+    { mode: "halved", kind: kind, sols: solsH, rad: rad });
 });
 /* Moved from Unit 6, December 3, 2026 (trig equation fix batch, audit
    M2): 7.35 is registered in Unit 5, and the entry's graphical first

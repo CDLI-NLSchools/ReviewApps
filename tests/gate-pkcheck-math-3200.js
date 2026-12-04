@@ -63,7 +63,7 @@ function makeSandbox(bankFile) {
   vm.runInContext('var BANK=[]; function E(id,unit,indicators,level,kind,gen,hints){var e={id:id,unit:unit,indicators:indicators,level:level,kind:kind,gen:gen}; if(hints){e.hint1=hints[0]||"";e.hint2=hints[1]||"";} BANK.push(e);}', sb);
   vm.runInContext(fs.readFileSync(bankFile, "utf8"), sb);
   vm.runInContext('var CR_MARKS=window.__BANK_CRMARKS||{}; var _probeCache={};', sb);
-  for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "isPK", "pkGroupOf", "drawSet", "drawSheetSet", "composeExam"])
+  for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "isPK", "pkGroupOf", "drawSet", "drawSheetSet", "bimodalClass", "stripQ", "composeExam"])
     vm.runInContext(extractFn(html, n), sb);
   vm.runInContext('var PKONLY_DRAW=false,PKONLY_GROUPS=null; var __PK=true; function pkIncluded(){return __PK;} function enrichIncluded(){return false;}', sb);
   vm.runInContext('function __reseed(n){var s=n>>>0; Math.random=function(){s|=0;s=(s+0x6D2B79F5)|0;var t=Math.imul(s^(s>>>15),1|s);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};}', sb);
@@ -71,20 +71,21 @@ function makeSandbox(bankFile) {
 }
 const sb = makeSandbox(ROOT + "/banks/math-3200.js");
 const run = (code) => vm.runInContext(code, sb);
-const POOLS = { 1: 6, 2: 5, 3: 5, 4: 6, 5: 5, 6: 5, 7: 5, 8: 5, 9: 7 };
+/* Pin update, December 3, 2026 (trig equation audit batch, Ruling 6): the nine Unit 5 and 6 PK entries were deleted on Jason's ruling (the Unit 5 parabola and rational-expression entries and the Unit 6 rational-expression entries), so the flagged total is 40, the Unit 5 pool is empty and the Unit 6 pool is u6-pk-sign-statements alone; values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+const POOLS = { 1: 6, 2: 5, 3: 5, 4: 6, 5: 0, 6: 1, 7: 5, 8: 5, 9: 7 };
 const POOL_IDS = {
   1: ["u1-pk-factor-common", "u1-pk-factor-trinomial", "u1-pk-factor-nonmonic", "u1-pk-factor-test", "u1-pk-solve-strategies", "u1-pk-discriminant-k"],
   2: ["u2-pk-vertex-read", "u2-pk-vertex-standard", "u2-pk-complete-square", "u2-pk-npv-basic", "u2-pk-npv-quadratic"],
   3: ["u3-pk-defined-values", "u3-pk-solve-radical", "u3-pk-verify-roots", "u3-pk-extraneous-why", "u3-pk-which-is-solution"],
   4: ["u4-pk-read-sketch", "u4-pk-same-reference", "u4-pk-point-distance", "u4-pk-point-ratios", "u4-pk-exact-values", "u4-pk-solve-equation"],
-  5: ["u5-pk-effect-of-a", "u5-pk-translations", "u5-pk-simplify-basic", "u5-pk-lcd-choose", "u5-pk-complex-fraction"],
-  6: ["u6-pk-simplify-trinomial", "u6-pk-multiply", "u6-pk-divide", "u6-pk-add-subtract", "u6-pk-sign-statements"],
+  5: [],
+  6: ["u6-pk-sign-statements"],
   7: ["u7-pk-laws-integral", "u7-pk-laws-rational", "u7-pk-negative-exp", "u7-pk-recip-features", "u7-pk-reciprocal-values"],
   8: ["u8-pk-rational-exp", "u8-pk-rational-pattern", "u8-pk-evaluate-exp", "u8-pk-product-law", "u8-pk-sqrt-eval"],
   9: ["u9-pk-binom-expand", "u9-pk-monomial-expand", "u9-pk-binomial-expand", "u9-bridge-codes", "u9-bridge-lineup", "u9-bridge-tree", "u9-bridge-places"]
 };
-ok(run("BANK.filter(function(e){return e.pkFlag;}).length") === 49,
-   "bank carries 49 flagged entries, saw " + run("BANK.filter(function(e){return e.pkFlag;}).length"));
+ok(run("BANK.filter(function(e){return e.pkFlag;}).length") === 40,
+   "bank carries 40 flagged entries, saw " + run("BANK.filter(function(e){return e.pkFlag;}).length"));
 ok(run("window.__COURSE.pkPracticeOnly===true"), "math-3200 config sets pkPracticeOnly");
 for (let u = 1; u <= 9; u++) {
   const ids = run("BANK.filter(function(e){return e.unit===" + u + "&&isPK(e);}).map(function(e){return e.id;}).sort()");
