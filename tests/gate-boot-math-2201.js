@@ -72,7 +72,8 @@ const MID_NOTE = "Mid-course scope: Unit 4 stops at Section 4.3, so the Radical 
   ok(d.getElementById("presetMid").textContent === MID_LABEL, "course: mid preset label, saw " + d.getElementById("presetMid").textContent);
   ok(d.getElementById("presetFinal").textContent === FINAL_LABEL, "course: final preset label, saw " + d.getElementById("presetFinal").textContent);
   ok(d.getElementById("presetFinal").style.display !== "none", "course: Final preset button visible (this course has a final preset)");
-  ok(ev(r.dom, "settings().mix.join()") === "20,60,20", "course: default level mix is the chassis default 20/60/20, saw " + ev(r.dom, "settings().mix.join()"));
+  /* Pin update, December 2, 2026: the practice package split the sheet count box into numeric (ncNumIn) and written (ncWrIn) boxes, and moved the practice default level mix from 20/60/20 to 20/70/10. Preset mixes are unchanged and their pins below stand. */
+  ok(ev(r.dom, "settings().mix.join()") === "20,70,10", "course: default level mix is the chassis default 20/70/10, saw " + ev(r.dom, "settings().mix.join()"));
   ev(r.dom, "document.getElementById('presetAll').click()");
   // Pool figures amended Nov 18, 2026: the prior knowledge switch moved
   // into the builder, defaults off, and the pool line counts the pool
@@ -104,13 +105,13 @@ const MID_NOTE = "Mid-course scope: Unit 4 stops at Section 4.3, so the Radical 
   // discriminant ruling. The All figure drops to 467, the Mid and
   // capped preset-link pools to 259, and the manual Units 1 to 4
   // pool to 264.
-  ok((d.getElementById("poolInfo").textContent || "").includes("469 question templates"), "course: pool after All preset is the whole bank with the PK switch off (469 since the December 1, 2026 Route 2 extension build), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("466 question templates"), "course: pool after All preset is the whole bank with the PK switch off (466 since the December 3, 2026 ambiguous-case enrichment flags; 469 before that), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ok(ev(r.dom, "settings().midCap") === false, "course: All preset leaves the mid-course cap off");
 
   // mid preset: cap on, capped pool, the note, preset serialization
   ev(r.dom, "document.getElementById('presetMid').click()");
   ok(ev(r.dom, "settings().midCap") === true, "course: Mid preset switches the mid-course cap on");
-  ok((d.getElementById("poolInfo").textContent || "").includes("260 question templates"), "course: pool after Mid preset is Units 1 to 4 minus the six held-out entries, with the PK switch off (260 since the December 1, 2026 Route 2 extension build), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("257 question templates"), "course: pool after Mid preset is Units 1 to 4 minus the six held-out entries, with the PK switch off (257 since the December 3, 2026 ambiguous-case enrichment flags; 260 before that), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ok((d.getElementById("poolInfo").textContent || "").includes(MID_NOTE), "course: pool line carries the standalone's held-out note while the cap is on");
   ok(ev(r.dom, "settingsToURL()").includes("preset=mid"), "course: settings link serializes preset=mid while the cap is on, saw " + ev(r.dom, "settingsToURL()"));
   ev(r.dom, "refreshFace()");
@@ -134,7 +135,7 @@ const MID_NOTE = "Mid-course scope: Unit 4 stops at Section 4.3, so the Radical 
      "course: a Unit 5 selection shows its unit panel");
   ok(d.getElementById("advToolsBtn") && !d.getElementById("advToolsBtn").hidden, "course (student): Advanced tools button visible at the builder's foot (label amended Nov 26, 2026: the Copy link button it sat beside was removed)");
   ok(!d.getElementById("advBox") && !d.getElementById("lv1") && !d.getElementById("timerChk"), "course (student): no Advanced options section or level/timer inputs in the builder");
-  ok(d.getElementById("mcCountIn") !== null && d.getElementById("ncCountIn") !== null && d.getElementById("lv1") === null, "course (student): sheet count boxes stay for everyone (Nov 25, 2026) while the level mix stays teacher-gated by tGateStudentUI");
+  ok(d.getElementById("mcCountIn") !== null && d.getElementById("ncNumIn") !== null && d.getElementById("ncWrIn") !== null && d.getElementById("lv1") === null, "course (student): sheet count boxes stay for everyone (Nov 25, 2026; split boxes Dec 2, 2026) while the level mix stays teacher-gated by tGateStudentUI");
   ok(r.errors.length === 0, "course: no page errors" + (r.errors.length ? " | " + r.errors.slice(0, 3).join(" ;; ") : ""));
   r.dom.window.close();
 
@@ -149,7 +150,7 @@ const MID_NOTE = "Mid-course scope: Unit 4 stops at Section 4.3, so the Radical 
   d = r.dom.window.document;
   ev(r.dom, "updatePoolInfo()");
   ok(ev(r.dom, "settings().midCap") === false, "manual: a unit=1,2,3,4 link boots uncapped");
-  ok((d.getElementById("poolInfo").textContent || "").includes("266 question templates"), "manual: pool is all of Units 1 to 4 with the PK switch off (266 since the December 1, 2026 Route 2 extension build), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("263 question templates"), "manual: pool is all of Units 1 to 4 with the PK switch off (263 since the December 3, 2026 ambiguous-case enrichment flags; 266 before that), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ok(!(d.getElementById("poolInfo").textContent || "").includes(MID_NOTE), "manual: no held-out note while uncapped");
   ok(!ev(r.dom, "settingsToURL()").includes("preset=mid") && ev(r.dom, "settingsToURL()").includes("unit=1%2C2%2C3%2C4"),
      "manual: settings link serializes plain units, not preset=mid, saw " + ev(r.dom, "settingsToURL()"));
@@ -161,7 +162,7 @@ const MID_NOTE = "Mid-course scope: Unit 4 stops at Section 4.3, so the Radical 
   d = r.dom.window.document;
   ev(r.dom, "updatePoolInfo()");
   ok(ev(r.dom, "settings().midCap") === true, "preset link: a preset=mid link boots with the cap on");
-  ok((d.getElementById("poolInfo").textContent || "").includes("260 question templates"), "preset link: capped pool with the PK switch off (260 since the December 1, 2026 Route 2 extension build), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("257 question templates"), "preset link: capped pool with the PK switch off (257 since the December 3, 2026 ambiguous-case enrichment flags; 260 before that), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ok(r.errors.length === 0, "preset link: no page errors" + (r.errors.length ? " | " + r.errors.slice(0, 3).join(" ;; ") : ""));
   r.dom.window.close();
 

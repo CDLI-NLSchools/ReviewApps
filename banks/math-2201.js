@@ -5804,6 +5804,15 @@ var PKT_U1={
  "u1-pk-tree-distance":{src:"math-1201:7.7",group:"trig-context"},
  "u1-pk-slide-angle":{src:"math-1201:7.3, 7.7",group:"trig-context"}};
 BANK.forEach(function(e){var t=PKT_U1[e.id];if(t){e.pkFlag=true;e.pkSrc=t.src;e.pkFor=PKT_U1_FOR.slice();e.pkGroup=t.group;}});
+/* Enrichment flags (Jason's ruling, December 3, 2026): the ambiguous
+   case is excluded from Math 2201 by the guide itself. Indicator 7.2
+   names the sine law "excluding the ambiguous case", and the
+   elaboration states that students will not be expected to cover it.
+   These two entries do ambiguous-case work (counting triangles across
+   the branches of the case, and fitting a triangle to SSA data), so
+   they are enrichment: kept, and held out of general draws unless a
+   teacher deliberately includes enrichment. */
+BANK.forEach(function(e){if(e.id==="u1-ambiguous-design"||e.id==="u1-diagram-ambiguous-fit")e.enrich=true;});
 
 /* ----- bank-u2.js ----- */
 // Math 2201 Unit 2: Quadratic Functions question bank
@@ -13789,6 +13798,14 @@ E("u7-figure-pattern",7,["2.1"],1,"gen",function(){
    the Route 2 entry u4-radical-error-analysis (Section 4.4, identify the error)
    is flagged the same way, taking the held-out set to six entries. */
 BANK.forEach(function(e){if(e.id==="u4-radical-equation"||e.id==="u4-extraneous"||e.id==="u4-model-equation"||e.id==="u4-model-evaluate"||e.id==="u4-cube-equation"||e.id==="u4-radical-error-analysis")e.postMid=true;});
+/* Enrichment flag (Jason's ruling, December 3, 2026): the ambiguous
+   case is excluded from Math 2201 by the guide itself. Indicator 7.2
+   names the sine law "excluding the ambiguous case", and the
+   elaboration states that students will not be expected to cover it.
+   This entry counts triangles across all four branches of the case,
+   so it is enrichment: kept, and held out of general draws unless a
+   teacher deliberately includes enrichment. */
+BANK.forEach(function(e){if(e.id==="u1-ambiguous-count")e.enrich=true;});
 
 /* ============ Constructed-response marks (generated) ============ */
 /* Built by assemble-bank.py from the CRMARKS manifests at the top of

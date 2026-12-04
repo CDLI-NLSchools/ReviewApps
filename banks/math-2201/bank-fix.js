@@ -1971,3 +1971,11 @@ E("u7-figure-pattern",7,["2.1"],1,"gen",function(){
    the Route 2 entry u4-radical-error-analysis (Section 4.4, identify the error)
    is flagged the same way, taking the held-out set to six entries. */
 BANK.forEach(function(e){if(e.id==="u4-radical-equation"||e.id==="u4-extraneous"||e.id==="u4-model-equation"||e.id==="u4-model-evaluate"||e.id==="u4-cube-equation"||e.id==="u4-radical-error-analysis")e.postMid=true;});
+/* Enrichment flag (Jason's ruling, December 3, 2026): the ambiguous
+   case is excluded from Math 2201 by the guide itself. Indicator 7.2
+   names the sine law "excluding the ambiguous case", and the
+   elaboration states that students will not be expected to cover it.
+   This entry counts triangles across all four branches of the case,
+   so it is enrichment: kept, and held out of general draws unless a
+   teacher deliberately includes enrichment. */
+BANK.forEach(function(e){if(e.id==="u1-ambiguous-count")e.enrich=true;});

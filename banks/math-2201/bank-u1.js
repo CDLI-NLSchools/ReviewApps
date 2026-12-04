@@ -2879,3 +2879,12 @@ var PKT_U1={
  "u1-pk-tree-distance":{src:"math-1201:7.7",group:"trig-context"},
  "u1-pk-slide-angle":{src:"math-1201:7.3, 7.7",group:"trig-context"}};
 BANK.forEach(function(e){var t=PKT_U1[e.id];if(t){e.pkFlag=true;e.pkSrc=t.src;e.pkFor=PKT_U1_FOR.slice();e.pkGroup=t.group;}});
+/* Enrichment flags (Jason's ruling, December 3, 2026): the ambiguous
+   case is excluded from Math 2201 by the guide itself. Indicator 7.2
+   names the sine law "excluding the ambiguous case", and the
+   elaboration states that students will not be expected to cover it.
+   These two entries do ambiguous-case work (counting triangles across
+   the branches of the case, and fitting a triangle to SSA data), so
+   they are enrichment: kept, and held out of general draws unless a
+   teacher deliberately includes enrichment. */
+BANK.forEach(function(e){if(e.id==="u1-ambiguous-design"||e.id==="u1-diagram-ambiguous-fit")e.enrich=true;});

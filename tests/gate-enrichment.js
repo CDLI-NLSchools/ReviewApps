@@ -75,7 +75,8 @@ function extractFn(src, name) {
   }
   throw new Error("unbalanced " + name);
 }
-const SHELL_FNS = ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "isPK", "drawSet", "bimodalClass", "stripQ", "composeExam"];
+/* December 2, 2026: drawSet ends in the ramp ordering; its helpers join the list. */
+const SHELL_FNS = ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "isPK", "drawSet", "bimodalClass", "stripQ", "composeExam", "spreadOrder", "grainIndexFor", "rampSortItems", "topicGrainList", "topicMapOf", "topicInds"];
 
 function loadCourse(id) {
   const sb = { console };
@@ -130,9 +131,10 @@ for (const id of COURSE_IDS) {
 /* Pin update, November 26, 2026 (French ports of the guide-audit enrichment flags, landed the same day): the programme total grows from 19 to 32 as math-9-fr gains the eight flags of rulings 1a, 1c and 6 (the English Math 9 set less u6-pk-two-points-evaluate, which has no French counterpart), math-8-fr gains its three (ENRICH8FR, mirroring Math 8) and math-7-fr gains its two (ENRICH7, mirroring Math 7). Values verified from the assembled banks the same day. No bank content was changed to fit this gate. */
 /* Pin update, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 2): u1-58-excess-remaining is flagged enrichment (the 5.8 Focus carries excess-reactant-remaining calculations only as an Extension), so Chemistry 2202 joins the flagged set below and the Part A and Part B blocks. The same run repairs this gate's staleness from two earlier landings it had not been re-run against: Math 3201's u2-reverse-intercepts enrichment flag of November 30, 2026 (programme total 32 to 33 at that landing; the Math 3201 flagged set and pool pins below move with it) and the December 1, 2026 Route 2 builds (Math 2201 bank 579 to 581, Math 3201 bank 257 to 259 net of the November 30 finite-differences removals; the whole-bank and draw pool pins below move by the same counts). With the Chemistry 2202 flag the programme total is 34. Values verified from the assembled banks the same day. No bank content was changed to fit this gate. */
 /* Pin update, December 2, 2026 (Physics 3204 alignment audit decisions build): u4-84-shell-capacity is flagged enrichment on ruling D4 (the PH12.8.4 Focus does not carry the 2n squared shell-capacity rule), so Physics 3204 joins the flagged set below and gains a Part B block, and the programme total moves 34 to 35. Values verified from the assembled banks the same day. No bank content was changed to fit this gate. */
-ok(totalFlagged === 35, "programme carries exactly 35 enrichment entries, saw " + totalFlagged);
-ok(JSON.stringify((flaggedByCourse["math-2201"] || []).slice().sort()) === JSON.stringify(["u7-converse-contrapositive", "u7-converse-truth"]),
-   "the Math 2201 flagged entries are its two Unit 7 entries, saw " + JSON.stringify(flaggedByCourse["math-2201"]));
+/* Pin update, December 3, 2026 (Math 2201 ambiguous-case flags): on Jason's ruling, u1-ambiguous-count, u1-ambiguous-design and u1-diagram-ambiguous-fit are flagged enrichment (the Math 2201 guide excludes the ambiguous case: indicator 7.2 names the sine law "excluding the ambiguous case"), so the programme total moves 35 to 38, the Math 2201 flagged set grows to five, and the Math 2201 enrichment-off pool pins below move by three (whole-bank and PK-on draw pool 579 to 576, PK-off draw pool 469 to 466). Toggle-on pools are unchanged. Values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+ok(totalFlagged === 38, "programme carries exactly 38 enrichment entries, saw " + totalFlagged);
+ok(JSON.stringify((flaggedByCourse["math-2201"] || []).slice().sort()) === JSON.stringify(["u1-ambiguous-count", "u1-ambiguous-design", "u1-diagram-ambiguous-fit", "u7-converse-contrapositive", "u7-converse-truth"]),
+   "the Math 2201 flagged entries are its three Unit 1 ambiguous-case entries and its two Unit 7 entries, saw " + JSON.stringify(flaggedByCourse["math-2201"]));
 ok(JSON.stringify((flaggedByCourse["math-3201"] || []).slice().sort()) === JSON.stringify(["u2-reverse-intercepts", "u9-binomial-expected", "u9-binomial-identify", "u9-binomial-prob"]),
    "the Math 3201 flagged entries are its three Unit 9 binomial entries plus u2-reverse-intercepts (flagged November 30, 2026), saw " + JSON.stringify(flaggedByCourse["math-3201"]));
 ok(JSON.stringify((flaggedByCourse["math-9"] || []).slice().sort()) === JSON.stringify(["u3-gap-laws-mc", "u3-gap-sci-product-cr", "u3-gap-simplify-sub-cr", "u3-gap-solve-exponent-cr", "u6-pk-two-points-evaluate", "u8-gap-cyclic-diag-cr", "u8-gap-reflex-arc-cr", "u8-gap-two-theorems-mc", "u8-inscribed-reflex"]),
@@ -408,14 +410,14 @@ for (const id of ["math-9", "math-9-fr", "math-8", "math-8-fr", "math-3202", "ma
      "toggle on: both enrichment entries appear in the Unit 7 practice pool (pool " + u7on.length + ")");
   ok(run(sb, "poolFor(" + JSON.stringify(ALL) + ",[])").length === 581, "toggle on: whole-bank pool is 581 (579 before the December 1, 2026 Route 2 build)");
   run(sb, "__ENR=false;");
-  ok(run(sb, "poolFor(" + JSON.stringify(ALL) + ",[])").length === 579, "toggle off again: whole-bank pool is 579");
+  ok(run(sb, "poolFor(" + JSON.stringify(ALL) + ",[])").length === 576, "toggle off again: whole-bank pool is 576");
 
   // practice draws through drawSet: PK switch
   const drawPool = (enr, pk) => { run(sb, "__ENR=" + enr + ";__PK=" + pk + ";"); return run(sb, "drawSet(" + JSON.stringify(ALL) + ",[],10,[20,60,20],'unit',false)"); };
   let r = drawPool(false, true);
-  ok(r.pool === 579, "draws, enrichment off and PK on: draw pool 579, saw " + r.pool);
+  ok(r.pool === 576, "draws, enrichment off and PK on: draw pool 576, saw " + r.pool);
   r = drawPool(false, false);
-  ok(r.pool === 469, "draws, PK off: draw pool drops by the 110 PK entries to 469, saw " + r.pool);
+  ok(r.pool === 466, "draws, PK off: draw pool drops by the 110 PK entries to 466, saw " + r.pool);
   let pkLeak = 0, enrLeak = 0;
   for (let i = 0; i < 25; i++) {
     const rr = drawPool(false, false);
