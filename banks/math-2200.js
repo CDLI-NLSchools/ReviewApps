@@ -881,12 +881,43 @@ function clipCurveSVG(fn,X,Y,x0,x1,y0,y1){
 // BIMODAL: u1-pk-ratio-def=a
 // BIMODAL: u1-pk-ratio-similar=b
 // BIMODAL: u1-pk-pythagoras=a
+// Level 2 depth build, December 3, 2026: one new Level 2 entry for each
+// Unit 1 code at depth 1 or without a Level 2 carrier in the December 3,
+// 2026 depth picture (20 codes, 17 entries; the pairs 7.2/7.22,
+// 7.10/7.11 and 7.12/7.17 share an entry, as their existing carriers do).
+// The assertion-selection entries (u1-law-proof-steps-2, u1-sign-tan,
+// u1-pattern-compare) are selected-response only, like u1-law-proof-steps
+// and u1-sign-statements, and carry no CR registration.
+// CRMARKS: u1-diagram-derive=2
+// CRMARKS: u1-perimeter-asa=3
+// CRMARKS: u1-sine-law-second=3
+// CRMARKS: u1-cosine-law-chain=3
+// CRMARKS: u1-sketch-describe=2
+// CRMARKS: u1-quadrant-coterminal=2
+// CRMARKS: u1-reference-coterminal=2
+// CRMARKS: u1-reference-transfer=2
+// CRMARKS: u1-point-describe=2
+// CRMARKS: u1-point-distance-scale=2
+// CRMARKS: u1-point-ratios-radical=2
+// CRMARKS: u1-axis-ratio-pair=2
+// CRMARKS: u1-solve-equation-dec=2
+// CRMARKS: u1-exact-values-pair=3
+// BIMODAL: u1-diagram-derive=a
+// BIMODAL: u1-sketch-describe=a
+// BIMODAL: u1-quadrant-coterminal=a
+// BIMODAL: u1-point-describe=a
+// BIMODAL: u1-point-ratios-radical=a
+// BIMODAL: u1-axis-ratio-pair=a
+// BIMODAL: u1-solve-equation-dec=a
+// BIMODAL: u1-exact-values-pair=b
 /* ================= Unit 1: Trigonometry ================= */
 /* ================= Unit 1: Trigonometry =================
    Helpers are prefixed u1; the only other top-level statements are E(...) calls.
-   18 entries: L1 5, L2 13, L3 0. Codes: MA2200.7.1 to 7.22 (all degrees; this
-   course has no radians). Cluster A: the sine and cosine laws (7.1 to 7.6).
-   Cluster B: angles in standard position (7.7 to 7.22). */
+   37 entries outside the prior knowledge tranche: L1 11, L2 25, L3 1 (the
+   December 3, 2026 Level 2 depth build added 17 Level 2 entries). Codes:
+   MA2200.7.1 to 7.22 (all degrees; this course has no radians). Cluster A:
+   the sine and cosine laws (7.1 to 7.6). Cluster B: angles in standard
+   position (7.7 to 7.22). */
 
 function u1gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
 
@@ -1582,6 +1613,498 @@ E("u1-reflection-points", 1, ["7.13", "7.21"], 1, "gen", function () {
   ];
   var p = pick(pats);
   return mcq(p.prompt, p.correct, p.dis, p.sol + " The true statement is <b>" + p.correct + "</b>.", { mode: "pattern" });
+});
+
+/* ---- 7.1: label a diagram where one given angle must be derived first (Level 2 depth build, December 3, 2026) ---- */
+// LEVELBASIS: u1-diagram-derive=taught procedure, multi-step: derive the interior angle from its supplement, then place each label
+E("u1-diagram-derive", 1, ["7.1"], 2, "gen", function () {
+  var ctxs = [
+    { name: "plot", open: "A surveyor is mapping a triangular plot of land with corners " },
+    { name: "sail", open: "A sailmaker is cutting a triangular sail with corners " },
+    { name: "brace", open: "An engineer is designing a triangular brace with corners " }
+  ];
+  var ctx = pick(ctxs);
+  var L = pick([["P", "Q", "R"], ["A", "B", "C"], ["D", "E", "F"]]);
+  var len = pick([24, 30, 36, 45, 52, 68]);
+  var A = ri(32, 68);
+  var ext = ri(105, 155), B = 180 - ext, tries = 0;
+  while ((B === A || B < 22) && tries++ < 40) { ext = ri(105, 155); B = 180 - ext; }
+  var side = L[0] + L[1], side2 = L[1] + L[2];
+  function opt(s, a1, a2) { return s + " = " + len + " m, angle " + L[0] + " = " + a1 + "°, angle " + L[1] + " = " + a2 + "°"; }
+  var corr = opt(side, A, B);
+  var dis = [opt(side, A, ext), opt(side, B, A), opt(side2, A, B)];
+  return mcq(ctx.open + L[0] + ", " + L[1] + " and " + L[2] + ". The distance between " + L[0] + " and " + L[1] + " is " + len + " m. The angle at " + L[0] + " is " + A + "°. At " + L[1] + ", the angle inside the triangle is supplementary to an angle of " + ext + "° measured outside the triangle. Which set of labels belongs on a diagram of this situation?",
+    corr, dis,
+    "The angle inside the triangle at " + L[1] + " is supplementary to " + ext + "°, so it measures \\(180^\\circ - " + ext + "^\\circ = " + B + "^\\circ\\). The measured distance joins " + L[0] + " and " + L[1] + ", so the side " + side + " carries the label " + len + ". The matching labels are <b>" + corr + "</b>.",
+    { ctx: ctx.name, len: len, A: A, ext: ext });
+});
+
+/* ---- 7.2, 7.22: perimeter of a triangular plot from two angles and the included side (Level 2 depth build, December 3, 2026) ---- */
+// LEVELBASIS: u1-perimeter-asa=taught procedure, multi-step: angle sum, then two sine law applications, then the perimeter
+E("u1-perimeter-asa", 1, ["7.2", "7.22"], 2, "gen", function () {
+  var ctxs = [
+    { name: "garden", thing: "triangular garden bed", fence: "fencing" },
+    { name: "pen", thing: "triangular animal pen", fence: "fencing" },
+    { name: "sail", thing: "triangular sail", fence: "edging tape" }
+  ];
+  var ctx = pick(ctxs);
+  var A = ri(35, 75), B = ri(35, 140 - A);
+  var C = 180 - A - B;
+  var c = ri(8, 40);
+  var a = c * Math.sin(A * Math.PI / 180) / Math.sin(C * Math.PI / 180);
+  var b = c * Math.sin(B * Math.PI / 180) / Math.sin(C * Math.PI / 180);
+  var per = a + b + c;
+  var q = numq("A " + ctx.thing + " has corners A, B and C. The side between A and B is " + c + " m. The angle at A is " + A + "° and the angle at B is " + B + "°. How much " + ctx.fence + " is needed to go all the way around the plot, to the nearest tenth of a metre?",
+    per, 0.11,
+    "The third angle is \\(C = 180^\\circ - " + A + "^\\circ - " + B + "^\\circ = " + C + "^\\circ\\). The side of length " + c + " is opposite angle C. The sine law gives the other two sides: \\[ \\begin{aligned} a &= \\frac{" + c + " \\sin " + A + "^\\circ}{\\sin " + C + "^\\circ} \\approx " + fmt(a, 1) + " \\\\ b &= \\frac{" + c + " \\sin " + B + "^\\circ}{\\sin " + C + "^\\circ} \\approx " + fmt(b, 1) + " \\end{aligned} \\] The perimeter is \\(" + fmt(a, 1) + " + " + fmt(b, 1) + " + " + c + " \\approx " + fmt(per, 1) + "\\). The amount of " + ctx.fence + " needed is <b>" + fmt(per, 1) + " m</b>.",
+    { ctx: ctx.name, A: A, B: B, c: c });
+  q.figure = triAngSVG(A, B, C, { L: ["A", "B", "C"], ang: [A + "°", B + "°", ""], side: ["?", "?", "" + c] });
+  return q;
+});
+
+/* ---- 7.3: further steps in the proofs of the sine law and cosine law (Level 2 depth build, December 3, 2026) ---- */
+// LEVELBASIS: u1-law-proof-steps-2=steps and facts of the taught derivations of the sine law and cosine law
+E("u1-law-proof-steps-2", 1, ["7.3"], 2, "var", varset([
+  function () {
+    return mcq("A proof of the sine law draws the altitude from vertex C of triangle ABC to side AB, meeting it at D. The altitude has length h. In the right triangle ACD, which expression gives h?",
+      "\\(h = b\\sin A\\)",
+      ["\\(h = b\\cos A\\)", "\\(h = a\\sin A\\)", "\\(h = c\\sin A\\)"],
+      "In triangle ACD the hypotenuse is side AC, which is side b, and h is the side opposite angle A. So \\(\\sin A = \\frac{h}{b}\\), which gives <b>\\(h = b\\sin A\\)</b>.",
+      { v: 1 });
+  },
+  function () {
+    return mcq("A proof of the cosine law for side a draws the altitude from C to side AB, meeting it at D, with AD = x and DB = \\(c - x\\). Applying the Pythagorean theorem in the right triangle CDB gives which equation?",
+      "\\(a^2 = h^2 + (c - x)^2\\)",
+      ["\\(a^2 = h^2 + x^2\\)", "\\(b^2 = h^2 + (c - x)^2\\)", "\\(a^2 = h^2 - (c - x)^2\\)"],
+      "In triangle CDB the hypotenuse is side CB, which is side a, and the two legs are the altitude h and the segment DB of length \\(c - x\\). The Pythagorean theorem gives <b>\\(a^2 = h^2 + (c - x)^2\\)</b>.",
+      { v: 2 });
+  },
+  function () {
+    return mcq("In a proof of the cosine law, the final step uses the fact \\(x = b\\cos A\\), where x is the segment of AB next to vertex A in the right triangle ACD. Which statement justifies this fact?",
+      "In triangle ACD, \\(\\cos A = \\frac{x}{b}\\), since x is adjacent to angle A and b is the hypotenuse",
+      ["In triangle CDB, \\(\\cos A = \\frac{x}{a}\\), since x is adjacent to angle A and a is the hypotenuse",
+       "In triangle ACD, \\(\\cos A = \\frac{b}{x}\\), since b is adjacent to angle A and x is the hypotenuse",
+       "In triangle CDB, \\(\\sin A = \\frac{x}{b}\\), since x is opposite angle A and b is the hypotenuse"],
+      "The segment x sits in triangle ACD, where it is adjacent to angle A and the hypotenuse is side AC, which is side b. So \\(\\cos A = \\frac{x}{b}\\), and multiplying by b gives \\(x = b\\cos A\\). The justifying statement is: <b>in triangle ACD, \\(\\cos A = \\frac{x}{b}\\), since x is adjacent to angle A and b is the hypotenuse</b>.",
+      { v: 3 });
+  },
+  function () {
+    return mcq("A proof of the sine law reaches the equation \\(b\\sin A = a\\sin B\\). The student then divides both sides by \\(ab\\). Which form of the sine law results?",
+      "\\(\\frac{\\sin A}{a} = \\frac{\\sin B}{b}\\)",
+      ["\\(\\frac{\\sin A}{b} = \\frac{\\sin B}{a}\\)", "\\(\\frac{a}{\\sin A} = \\frac{b}{\\sin B}\\)", "\\(\\frac{\\sin B}{a} = \\frac{\\sin A}{b}\\)"],
+      "Dividing \\(b\\sin A\\) by \\(ab\\) leaves \\(\\frac{\\sin A}{a}\\), and dividing \\(a\\sin B\\) by \\(ab\\) leaves \\(\\frac{\\sin B}{b}\\). The resulting form is <b>\\(\\frac{\\sin A}{a} = \\frac{\\sin B}{b}\\)</b>.",
+      { v: 4 });
+  }
+]));
+
+/* ---- 7.4: sine law for an angle, rejecting the supplement by the angle sum (Level 2 depth build, December 3, 2026) ---- */
+// LEVELBASIS: u1-sine-law-second=taught procedure, multi-step: sine law, then rejection of the supplement by the angle sum
+E("u1-sine-law-second", 1, ["7.4"], 2, "gen", function () {
+  var A = ri(58, 78), B1 = ri(45, A - 8), b = ri(14, 30), tries = 0;
+  var a = Math.round(b * Math.sin(A * Math.PI / 180) / Math.sin(B1 * Math.PI / 180) * 10) / 10;
+  var sinB = b * Math.sin(A * Math.PI / 180) / a;
+  while ((sinB >= 1 || Math.asin(sinB) * 180 / Math.PI > A - 3) && tries++ < 60) {
+    B1 = ri(45, A - 8);
+    a = Math.round(b * Math.sin(A * Math.PI / 180) / Math.sin(B1 * Math.PI / 180) * 10) / 10;
+    sinB = b * Math.sin(A * Math.PI / 180) / a;
+  }
+  var Bans = Math.asin(Math.min(1, sinB)) * 180 / Math.PI;
+  var Bsup = 180 - Bans;
+  var C = 180 - A - Bans;
+  var q = numq("In triangle ABC, angle A is " + A + "°, side a is " + fmt(a, 1) + " cm, and side b is " + b + " cm. Determine the measure of angle B, to the nearest degree.",
+    Bans, 0.6,
+    "Side a is opposite angle A and side b is opposite angle B, so the sine law gives: \\[ \\begin{aligned} \\frac{\\sin B}{b} &= \\frac{\\sin A}{a} \\\\ \\sin B &= \\frac{" + b + " \\sin " + A + "^\\circ}{" + fmt(a, 1) + "} \\\\ &\\approx " + fmt(sinB, 3) + " \\end{aligned} \\] This gives \\(B \\approx " + Math.round(Bans) + "^\\circ\\) or \\(B \\approx " + Math.round(Bsup) + "^\\circ\\). The second value is impossible, because \\(" + A + "^\\circ + " + Math.round(Bsup) + "^\\circ = " + (A + Math.round(Bsup)) + "^\\circ\\) is more than \\(180^\\circ\\). The measure of angle B is <b>" + Math.round(Bans) + "°</b>.",
+    { A: A, a: a, b: b });
+  q.figure = triAngSVG(A, Bans, C, { L: ["A", "B", "C"], ang: [A + "°", "?", ""], side: ["" + fmt(a, 1), "" + b, ""] });
+  return q;
+});
+
+/* ---- 7.6: cosine law twice, a side first and then an angle (Level 2 depth build, December 3, 2026) ---- */
+// LEVELBASIS: u1-cosine-law-chain=taught procedure, multi-step: cosine law for a side, then the rearranged cosine law for an angle
+E("u1-cosine-law-chain", 1, ["7.6"], 2, "gen", function () {
+  var A = ri(35, 140), b = ri(7, 30), c = ri(7, 30);
+  var aEx = Math.sqrt(b * b + c * c - 2 * b * c * Math.cos(A * Math.PI / 180));
+  var a = Math.round(aEx * 10) / 10;
+  var cosB = (a * a + c * c - b * b) / (2 * a * c);
+  var B = Math.acos(Math.max(-1, Math.min(1, cosB))) * 180 / Math.PI;
+  var C = 180 - A - B;
+  var q = numq("In triangle ABC, side b is " + b + " cm, side c is " + c + " cm, and the included angle A is " + A + "°. Determine the measure of angle B, to the nearest degree.",
+    B, 0.6,
+    "First find side a with the cosine law: \\[ \\begin{aligned} a^2 &= b^2 + c^2 - 2bc \\cos A \\\\ &= " + b + "^2 + " + c + "^2 - 2(" + b + ")(" + c + ") \\cos " + A + "^\\circ \\\\ a &\\approx " + fmt(a, 1) + " \\end{aligned} \\] Then the cosine law, rearranged for angle B, gives: \\[ \\begin{aligned} \\cos B &= \\frac{a^2 + c^2 - b^2}{2ac} \\\\ &\\approx \\frac{" + fmt(a * a, 1) + " + " + (c * c) + " - " + (b * b) + "}{2(" + fmt(a, 1) + ")(" + c + ")} \\\\ &\\approx " + fmt(cosB, 3) + " \\\\ B &\\approx " + Math.round(B) + "^\\circ \\end{aligned} \\] The measure of angle B is <b>" + Math.round(B) + "°</b>.",
+    { A: A, b: b, c: c });
+  q.figure = triAngSVG(A, B, C, { L: ["A", "B", "C"], ang: [A + "°", "?", ""], side: ["", "" + b, "" + c] });
+  return q;
+});
+
+/* ---- 7.7: describe the terminal arm of a sketched angle, coterminal angles included (Level 2 depth build, December 3, 2026) ---- */
+// LEVELBASIS: u1-sketch-describe=taught procedure, multi-step: coterminal reduction, then quadrant and reference angle
+E("u1-sketch-describe", 1, ["7.7"], 2, "gen", function () {
+  var pool = [];
+  for (var d = 95; d <= 350; d += 5) if (d % 90 !== 0 && u1refOf(d) !== 45) pool.push(d);
+  var deg = pick(pool);
+  var cot = Math.random() < 0.4;
+  var pres = cot ? deg + 360 : deg;
+  var q = u1quadOf(deg), ref = u1refOf(deg);
+  function desc(qq, rr) { return "Quadrant " + ["I", "II", "III", "IV"][qq - 1] + ", with a reference angle of " + rr + "°"; }
+  var corr = desc(q, ref);
+  var qAlt = q === 2 ? 3 : q === 3 ? 2 : 1;
+  var dis = [desc(qAlt, ref), desc(q, 90 - ref), desc(qAlt, 90 - ref)];
+  var cotNote = cot ? "The angle " + pres + "° is coterminal with " + deg + "°, so the two angles have the same terminal arm. " : "";
+  return mcq("An angle of " + pres + "° is drawn in standard position. Which description of its terminal arm is correct?",
+    corr, dis,
+    cotNote + "The terminal arm of the " + deg + "° angle lies in Quadrant " + ["I", "II", "III", "IV"][q - 1] + ", and its reference angle is " + ref + "°. The correct description is: <b>" + corr + "</b>.",
+    { deg: deg, pres: pres });
+});
+
+/* ---- 7.8: quadrant of a coterminal angle (Level 2 depth build, December 3, 2026) ---- */
+// LEVELBASIS: u1-quadrant-coterminal=taught procedure, multi-step: coterminal reduction, then the quadrant range
+E("u1-quadrant-coterminal", 1, ["7.8"], 2, "gen", function () {
+  var deg = ri(8, 352);
+  while (deg % 90 < 4 || deg % 90 > 86) deg = ri(8, 352);
+  var neg = Math.random() < 0.5;
+  var pres = neg ? deg - 360 : deg + 360;
+  var q = u1quadOf(deg), names = ["Quadrant I", "Quadrant II", "Quadrant III", "Quadrant IV"];
+  var corr = names[q - 1];
+  var dis = names.filter(function (n) { return n !== corr; });
+  var lo = (q - 1) * 90, hi = q * 90;
+  return mcq("An angle of " + pres + "° is drawn in standard position. In which quadrant does its terminal arm lie?",
+    corr, dis,
+    "Adding or subtracting a full turn does not move the terminal arm, so " + pres + "° is coterminal with " + deg + "°. Since \\(" + lo + "^\\circ < " + deg + "^\\circ < " + hi + "^\\circ\\), the terminal arm lies in <b>" + corr + "</b>.",
+    { deg: deg, pres: pres });
+});
+
+/* ---- 7.9: reference angle of a coterminal angle (Level 2 depth build, December 3, 2026) ---- */
+// LEVELBASIS: u1-reference-coterminal=taught procedure, multi-step: coterminal reduction, then the reference angle formula
+E("u1-reference-coterminal", 1, ["7.9"], 2, "gen", function () {
+  var deg = ri(95, 355);
+  while (deg % 90 === 0) deg = ri(95, 355);
+  var pres = Math.random() < 0.5 ? deg + 360 : deg - 360;
+  var ref = u1refOf(deg), q = u1quadOf(deg);
+  var step = q === 2 ? "180^\\circ - " + deg + "^\\circ" : q === 3 ? deg + "^\\circ - 180^\\circ" : "360^\\circ - " + deg + "^\\circ";
+  return numq("Determine the reference angle for an angle of " + pres + "° in standard position. Give the answer in degrees.",
+    ref, 0.5,
+    "The angle " + pres + "° is coterminal with " + deg + "°, and coterminal angles have the same reference angle. The angle " + deg + "° terminates in Quadrant " + ["I", "II", "III", "IV"][q - 1] + ": \\[ \\begin{aligned} \\text{reference angle} &= " + step + " \\\\ &= " + ref + "^\\circ \\end{aligned} \\] The reference angle is <b>" + ref + "°</b>.",
+    { deg: deg, pres: pres });
+});
+
+/* ---- 7.10, 7.11: carry a reference angle into another quadrant by reflection (Level 2 depth build, December 3, 2026) ---- */
+// LEVELBASIS: u1-reference-transfer=taught procedure, multi-step: reference angle of the given angle, then construction in the target quadrant by reflection
+E("u1-reference-transfer", 1, ["7.10", "7.11"], 2, "gen", function () {
+  var q0 = pick([2, 3, 4]);
+  var g = q0 === 2 ? ri(100, 170) : q0 === 3 ? ri(190, 260) : ri(280, 350);
+  var ref = u1refOf(g);
+  var t = pick([1, 2, 3, 4].filter(function (x) { return x !== q0; }));
+  var ans = t === 1 ? ref : t === 2 ? 180 - ref : t === 3 ? 180 + ref : 360 - ref;
+  var sx = [1, -1, -1, 1][q0 - 1], sy = [1, 1, -1, -1][q0 - 1];
+  var tx = [1, -1, -1, 1][t - 1], ty = [1, 1, -1, -1][t - 1];
+  var refl = (sx !== tx && sy !== ty) ? "reflecting the terminal arm in both axes" : (sx !== tx ? "reflecting the terminal arm in the y-axis" : "reflecting the terminal arm in the x-axis");
+  var build = t === 1 ? ref + "^\\circ" : t === 2 ? "180^\\circ - " + ref + "^\\circ" : t === 3 ? "180^\\circ + " + ref + "^\\circ" : "360^\\circ - " + ref + "^\\circ";
+  return numq("An angle of " + g + "° has the same reference angle as an angle \\(\\theta\\) that terminates in Quadrant " + ["I", "II", "III", "IV"][t - 1] + ". Determine the measure of \\(\\theta\\), in degrees.",
+    ans, 0.5,
+    "The reference angle of " + g + "° is " + ref + "°. Angles with the same reference angle have terminal arms that are reflections of one another across the axes; " + refl + " places the arm in Quadrant " + ["I", "II", "III", "IV"][t - 1] + ", at \\(" + build + " = " + ans + "^\\circ\\). The measure of \\(\\theta\\) is <b>" + ans + "°</b>.",
+    { g: g, t: t });
+});
+
+/* ---- 7.12, 7.17: distance and reference angle from a sketched terminal-arm point (Level 2 depth build, December 3, 2026) ---- */
+// LEVELBASIS: u1-point-describe=taught procedure, multi-step: distance from the origin, then the reference angle from the point
+E("u1-point-describe", 1, ["7.12", "7.17"], 2, "gen", function () {
+  var bases = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [20, 21, 29]];
+  var bs = pick(bases);
+  var lx = bs[0], ly = bs[1], r = bs[2];
+  if (Math.random() < 0.5) { var t = lx; lx = ly; ly = t; }
+  var x = lx * pick([1, -1]), y = ly * pick([1, -1]);
+  var f = Math.round(Math.atan(Math.abs(y / x)) * 180 / Math.PI);
+  var s = lx + ly;
+  function stmt(rr, ff) { return "The distance from the origin to P is " + rr + ", and the reference angle of \\(\\theta\\) is about " + ff + "°"; }
+  var corr = stmt(r, f);
+  var dis = [stmt(r, 90 - f), stmt(s, f), stmt(s, 90 - f)];
+  var q = mcq("The diagram shows the point P(" + x + ", " + y + ") on the terminal arm of an angle \\(\\theta\\) in standard position. Which statement about \\(\\theta\\) is correct?",
+    corr, dis,
+    "The distance from the origin is \\(r = \\sqrt{(" + x + ")^2 + (" + y + ")^2} = " + r + "\\). The reference angle satisfies \\(\\tan\\theta' = \\left|\\frac{" + y + "}{" + x + "}\\right|\\), so \\(\\theta' \\approx " + f + "^\\circ\\). The correct statement is: <b>" + corr + "</b>.",
+    { x: x, y: y });
+  q.figure = u1ptSVG(x, y);
+  return q;
+});
+
+/* ---- 7.14: distance from the origin on a scaled map (Level 2 depth build, December 3, 2026) ---- */
+// LEVELBASIS: u1-point-distance-scale=taught procedure, multi-step: Pythagorean theorem in grid units, then the scale conversion
+E("u1-point-distance-scale", 1, ["7.14"], 2, "gen", function () {
+  var x = 0, y = 0, m = 0, tries = 0;
+  while (tries++ < 60) {
+    x = ri(3, 12) * pick([1, -1]); y = ri(3, 12) * pick([1, -1]);
+    m = x * x + y * y;
+    var sq = Math.round(Math.sqrt(m));
+    if (sq * sq !== m) break;
+  }
+  var s = pick([2, 3, 5]);
+  var r = Math.sqrt(m);
+  var dist = s * r;
+  return numq("On a park map drawn on a grid, a water fountain is at the origin and a picnic shelter is at the point P(" + x + ", " + y + "). Each grid unit represents " + s + " m. Determine the straight-line distance from the fountain to the shelter, to the nearest tenth of a metre.",
+    dist, 0.06,
+    "In grid units, the distance from the origin to P is the hypotenuse of a right triangle with legs \\(|" + x + "|\\) and \\(|" + y + "|\\). The Pythagorean theorem gives: \\[ \\begin{aligned} r &= \\sqrt{(" + x + ")^2 + (" + y + ")^2} \\\\ &= \\sqrt{" + m + "} \\\\ &\\approx " + fmt(r) + " \\text{ grid units} \\end{aligned} \\] Each grid unit represents " + s + " m, so the distance is \\(" + fmt(r) + " \\times " + s + " \\approx " + fmt(dist, 1) + "\\) m. The distance is <b>" + fmt(dist, 1) + " m</b>.",
+    { x: x, y: y, s: s });
+});
+
+/* ---- 7.15: a ratio from a point whose distance is irrational, in exact form (Level 2 depth build, December 3, 2026) ---- */
+// LEVELBASIS: u1-point-ratios-radical=taught procedure, multi-step: distance from the origin, the ratio, then rationalizing the denominator
+E("u1-point-ratios-radical", 1, ["7.15"], 2, "gen", function () {
+  var x = 0, y = 0, m = 0, tries = 0;
+  while (tries++ < 80) {
+    x = ri(1, 5) * pick([1, -1]); y = ri(1, 5) * pick([1, -1]);
+    if (Math.abs(x) === Math.abs(y)) continue;
+    m = x * x + y * y;
+    var sq = Math.round(Math.sqrt(m));
+    if (sq * sq !== m) break;
+  }
+  var kind = pick(["sin", "cos"]);
+  var kd = "\\" + kind;
+  var num = kind === "sin" ? y : x;
+  var w = 1, m0 = m; /* m = w^2 * m0 with m0 squarefree */
+  for (var f = 2; f * f <= m0; f++) while (m0 % (f * f) === 0) { m0 /= f * f; w *= f; }
+  function radForm(n) { /* n / sqrt(m), rationalized and in simplest form, as a KaTeX body */
+    var den0 = w * m0;
+    var g = u1gcd(Math.abs(n), den0);
+    var coef = n / g, den = den0 / g;
+    var cs = coef === 1 ? "" : coef === -1 ? "-" : "" + coef;
+    if (den === 1) return cs + "\\sqrt{" + m0 + "}";
+    return "\\frac{" + cs + "\\sqrt{" + m0 + "}}{" + den + "}";
+  }
+  var keyBody = radForm(num);
+  var otherBody = radForm(kind === "sin" ? x : y);
+  var flipBody = radForm(-num);
+  var fracBody = u1fr(num, Math.abs(x) + Math.abs(y));
+  var corr = "\\(" + keyBody + "\\)";
+  var dis = u1dist3(keyBody, [otherBody, flipBody, fracBody]).map(function (s2) { return "\\(" + s2 + "\\)"; });
+  var defn = kind === "sin" ? "\\sin\\theta = \\frac{y}{r}" : "\\cos\\theta = \\frac{x}{r}";
+  var midStep = w > 1 ? " \\\\ &= \\frac{" + num + "\\sqrt{" + m + "}}{" + m + "} = \\frac{" + (num * w) + "\\sqrt{" + m0 + "}}{" + m + "}" : " \\\\ &= \\frac{" + num + "\\sqrt{" + m + "}}{" + m + "}";
+  var q = mcq("The point P(" + x + ", " + y + ") lies on the terminal arm of an angle \\(\\theta\\) in standard position. What is the exact value of \\(" + kd + " \\theta\\)?",
+    corr, dis,
+    "First find the distance from the origin: \\(r = \\sqrt{(" + x + ")^2 + (" + y + ")^2} = \\sqrt{" + m + "}\\). Using \\(" + defn + "\\): \\[ \\begin{aligned} \\" + kind + " \\theta &= \\frac{" + num + "}{\\sqrt{" + m + "}}" + midStep + " \\\\ &= " + keyBody + " \\end{aligned} \\] The exact value is <b>" + corr + "</b>.",
+    { x: x, y: y, kind: kind });
+  q.figure = u1ptSVG(x, y);
+  return q;
+});
+
+/* ---- 7.16: signs of tangent and cosine for a given angle (Level 2 depth build, December 3, 2026) ---- */
+// LEVELBASIS: u1-sign-tan=taught procedure, multi-step: coordinate signs, then the signs of cosine and tangent
+E("u1-sign-tan", 1, ["7.16"], 2, "gen", function () {
+  var q = pick([2, 3, 4]);
+  var deg = q === 2 ? ri(98, 172) : q === 3 ? ri(188, 262) : ri(278, 352);
+  var stmts = {
+    pp: "\\(\\tan\\theta\\) is positive and \\(\\cos\\theta\\) is positive",
+    mm: "\\(\\tan\\theta\\) is negative and \\(\\cos\\theta\\) is negative",
+    pm: "\\(\\tan\\theta\\) is positive and \\(\\cos\\theta\\) is negative",
+    mp: "\\(\\tan\\theta\\) is negative and \\(\\cos\\theta\\) is positive"
+  };
+  var key = q === 2 ? "mm" : q === 3 ? "pm" : "mp";
+  var corr = stmts[key];
+  var dis = ["pp", "mm", "pm", "mp"].filter(function (k) { return k !== key; }).map(function (k) { return stmts[k]; });
+  var signs = q === 2 ? "x is negative and y is positive on the terminal arm, so \\(\\cos\\theta = \\frac{x}{r}\\) is negative and \\(\\tan\\theta = \\frac{y}{x}\\) is negative"
+    : q === 3 ? "both x and y are negative on the terminal arm, so \\(\\cos\\theta = \\frac{x}{r}\\) is negative and \\(\\tan\\theta = \\frac{y}{x}\\) is positive"
+    : "x is positive and y is negative on the terminal arm, so \\(\\cos\\theta = \\frac{x}{r}\\) is positive and \\(\\tan\\theta = \\frac{y}{x}\\) is negative";
+  return mcq("For \\(\\theta = " + deg + "^\\circ\\), which statement is true?",
+    corr, dis,
+    "The angle " + deg + "° terminates in Quadrant " + ["I", "II", "III", "IV"][q - 1] + ", where " + signs + ". The true statement is <b>" + corr + "</b>.",
+    { deg: deg });
+});
+
+/* ---- 7.18: two ratio values at an axis angle, from a point on the terminal arm (Level 2 depth build, December 3, 2026) ---- */
+// LEVELBASIS: u1-axis-ratio-pair=taught procedure, multi-step: both axis ratio values from the point's coordinates
+E("u1-axis-ratio-pair", 1, ["7.18"], 2, "gen", function () {
+  var dirs = [
+    { deg: 0, dx: 1, dy: 0 }, { deg: 90, dx: 0, dy: 1 }, { deg: 180, dx: -1, dy: 0 },
+    { deg: 270, dx: 0, dy: -1 }, { deg: 360, dx: 1, dy: 0 }
+  ];
+  var d = pick(dirs), m = ri(2, 9);
+  var x = d.dx * m, y = d.dy * m;
+  var vals = {
+    sin: "" + d.dy,
+    cos: "" + d.dx,
+    tan: d.dx === 0 ? "undefined" : "0"
+  };
+  var alt = {
+    sin: d.dy === 0 ? "1" : "" + (-d.dy),
+    cos: d.dx === 0 ? "1" : "" + (-d.dx),
+    tan: d.dx === 0 ? "0" : "undefined"
+  };
+  var pr = pick([["sin", "cos"], ["sin", "tan"], ["cos", "tan"]]);
+  var k1 = pr[0], k2 = pr[1];
+  function clause(k, v) { return v === "undefined" ? "\\(\\" + k + "\\theta\\) is undefined" : "\\(\\" + k + "\\theta = " + v + "\\)"; }
+  function stmt(va, vb) { return clause(k1, va) + " and " + clause(k2, vb); }
+  var corr = stmt(vals[k1], vals[k2]);
+  var candS = [stmt(alt[k1], vals[k2]), stmt(vals[k1], alt[k2]), stmt(alt[k1], alt[k2])];
+  var dis = [];
+  for (var i = 0; i < candS.length; i++) if (candS[i] !== corr && dis.indexOf(candS[i]) < 0) dis.push(candS[i]);
+  var defn = { sin: "\\sin\\theta = \\frac{y}{r} = \\frac{" + y + "}{" + m + "}", cos: "\\cos\\theta = \\frac{x}{r} = \\frac{" + x + "}{" + m + "}", tan: "\\tan\\theta = \\frac{y}{x} = \\frac{" + y + "}{" + x + "}" };
+  var tanNote = (k1 === "tan" || k2 === "tan") && d.dx === 0 ? " Division by zero is undefined." : "";
+  return mcq("The point P(" + x + ", " + y + ") lies on the terminal arm of an angle \\(\\theta\\) in standard position. Without using technology, determine the exact values of \\(\\" + k1 + "\\theta\\) and \\(\\" + k2 + "\\theta\\).",
+    corr, dis,
+    "The point is on the terminal arm of the " + d.deg + "° angle, and \\(r = " + m + "\\). From the definitions, \\(" + defn[k1] + "\\) and \\(" + defn[k2] + "\\)." + tanNote + " The exact values are <b>" + corr + "</b>.",
+    { deg: d.deg, k1: k1, k2: k2, m: m });
+});
+
+/* ---- 7.19: solve a decimal ratio equation, tangent included (Level 2 depth build, December 3, 2026) ---- */
+// LEVELBASIS: u1-solve-equation-dec=taught procedure, multi-step: reference angle from the inverse ratio, then the quadrant pair (decimal form, tangent included)
+E("u1-solve-equation-dec", 1, ["7.19"], 2, "gen", function () {
+  function pairFmt(p) { return "\\(\\theta = " + p[0] + "^\\circ\\) or \\(\\theta = " + p[1] + "^\\circ\\)"; }
+  function pairFor(ratio, ref, sign) {
+    if (ratio === "sin") { if (ref === 0) return [0, 180]; return sign > 0 ? [ref, 180 - ref] : [180 + ref, 360 - ref]; }
+    if (ratio === "cos") { if (ref === 0) return [90, 270]; return sign > 0 ? [ref, 360 - ref] : [180 - ref, 180 + ref]; }
+    if (ref === 0) return [0, 180];
+    return sign > 0 ? [ref, 180 + ref] : [180 - ref, 360 - ref];
+  }
+  function validPair(p) { return p[0] !== p[1] && p[0] >= 0 && p[0] < 360 && p[1] >= 0 && p[1] < 360; }
+  function samePair(p, q) { return (p[0] === q[0] && p[1] === q[1]) || (p[0] === q[1] && p[1] === q[0]); }
+  function distPairs(corrP, candPs) {
+    var out = [];
+    for (var i = 0; i < candPs.length; i++) {
+      var p = candPs[i];
+      if (!validPair(p) || samePair(p, corrP)) continue;
+      var s = pairFmt(p);
+      if (out.indexOf(s) < 0) out.push(s);
+      if (out.length === 3) break;
+    }
+    return out;
+  }
+  var ratio = pick(["tan", "tan", "sin", "cos"]);
+  var sign = pick([1, -1]);
+  var av = ratio === "tan" ? ri(20, 240) / 100 : ri(15, 95) / 100;
+  var ref = Math.round((ratio === "sin" ? Math.asin(av) : ratio === "cos" ? Math.acos(av) : Math.atan(av)) * 180 / Math.PI);
+  var corrP = pairFor(ratio, ref, sign);
+  var others = ratio === "sin" ? ["cos", "tan"] : ratio === "cos" ? ["sin", "tan"] : ["sin", "cos"];
+  var candPs = [
+    pairFor(ratio, ref, -sign),
+    pairFor(ratio, 90 - ref, sign),
+    pairFor(others[0], ref, sign),
+    pairFor(others[1], ref, sign),
+    pairFor(ratio, Math.max(5, ref - 15), sign),
+    pairFor(ratio, Math.min(85, ref + 15), sign)
+  ];
+  var corr = pairFmt(corrP);
+  var aStr = (sign < 0 ? "-" : "") + fmt(av);
+  var rd = "\\" + ratio;
+  return mcq("Solve \\(" + rd + " \\theta = " + aStr + "\\) for \\(0^\\circ \\le \\theta < 360^\\circ\\), to the nearest degree.",
+    corr, distPairs(corrP, candPs),
+    "The reference angle is \\(" + rd + "^{-1}(" + fmt(av) + ") \\approx " + ref + "^\\circ\\). The ratio \\(" + rd + "\\) is " + (sign > 0 ? "positive" : "negative") + " in the quadrants that give the solutions \\(\\theta = " + corrP[0] + "^\\circ\\) and \\(\\theta = " + corrP[1] + "^\\circ\\). The solutions are <b>" + corr + "</b>.",
+    { mode: "dec", ratio: ratio, a: aStr });
+});
+
+/* ---- 7.20: exact value of a sum or difference of two special-angle ratios (Level 2 depth build, December 3, 2026) ---- */
+// LEVELBASIS: u1-exact-values-pair=taught procedure, multi-step: exact values at two angles, then combining them
+E("u1-exact-values-pair", 1, ["7.20"], 2, "gen", function () {
+  function rep(kind, deg) { /* the value as [A, B, C] meaning (A + B sqrt(2) + C sqrt(3)) / 2 */
+    var ex = u1exact(kind, deg);
+    if (!ex) return null;
+    var sgn = ex.v < 0 ? -1 : 1, av = Math.abs(ex.v);
+    if (av < 0.01) return [0, 0, 0];
+    if (Math.abs(av - 0.5) < 0.01) return [sgn, 0, 0];
+    if (Math.abs(av - Math.SQRT1_2) < 0.01) return [0, sgn, 0];
+    if (Math.abs(av - Math.sqrt(3) / 2) < 0.01) return [0, 0, sgn];
+    if (Math.abs(av - 1) < 0.01) return [2 * sgn, 0, 0];
+    return null;
+  }
+  function fmtABC(A, B, C) {
+    var parts = [[A, ""], [B, "\\sqrt{2}"], [C, "\\sqrt{3}"]].filter(function (p) { return p[0] !== 0; });
+    if (!parts.length) return "0";
+    if (parts.length === 1) {
+      var co = parts[0][0], rad = parts[0][1];
+      var g = u1gcd(Math.abs(co), 2), n = co / g, d = 2 / g;
+      var cs = rad === "" ? "" + Math.abs(n) : (Math.abs(n) === 1 ? "" : "" + Math.abs(n)) + rad;
+      var body = (n < 0 ? "-" : "") + cs;
+      return d === 1 ? body : "\\frac{" + body + "}{" + d + "}";
+    }
+    var den = 2;
+    if (A % 2 === 0 && B % 2 === 0 && C % 2 === 0) {
+      A /= 2; B /= 2; C /= 2; den = 1;
+      parts = [[A, ""], [B, "\\sqrt{2}"], [C, "\\sqrt{3}"]].filter(function (p) { return p[0] !== 0; });
+    }
+    var s = "";
+    parts.forEach(function (p, i) {
+      var term = p[1] === "" ? "" + Math.abs(p[0]) : (Math.abs(p[0]) === 1 ? "" : "" + Math.abs(p[0])) + p[1];
+      s += (i === 0 ? (p[0] < 0 ? "-" : "") : (p[0] < 0 ? " - " : " + ")) + term;
+    });
+    return den === 1 ? s : "\\frac{" + s + "}{" + den + "}";
+  }
+  var degs = [30, 45, 60, 120, 135, 150, 210, 225, 240, 300, 315, 330];
+  var k1 = pick(["sin", "cos"]), k2 = pick(["sin", "cos"]);
+  var d1 = pick(degs), d2 = pick(degs);
+  var op = pick(["+", "-"]);
+  var r1 = rep(k1, d1), r2 = rep(k2, d2);
+  var sgn2 = op === "+" ? 1 : -1;
+  var A = r1[0] + sgn2 * r2[0], B = r1[1] + sgn2 * r2[1], C = r1[2] + sgn2 * r2[2];
+  var keyBody = fmtABC(A, B, C);
+  var corr = "\\(" + keyBody + "\\)";
+  function texW(body) { /* rendered-width proxy: a fraction is as wide as its wider part, plus padding */
+    function sumW(s) {
+      s = s.replace(/\s+/g, "");
+      var terms = s.match(/[+-]?[^+-]+/g) || [], wsum = 0;
+      terms.forEach(function (t, ix) {
+        if (ix > 0) wsum += 1;
+        var mm = t.match(/^[+-]?(\d*)\\sqrt\{(\d+)\}$/);
+        if (mm) wsum += (mm[1] ? mm[1].length : 0) + 1 + mm[2].length * 0.8;
+        else wsum += t.replace(/^[+-]/, "").length;
+      });
+      return wsum;
+    }
+    var sg = 0;
+    if (body.charAt(0) === "-" && body.slice(1).indexOf("\\frac{") === 0) { sg = 0.6; body = body.slice(1); }
+    if (body.indexOf("\\frac{") === 0) {
+      var depth = 0, i2 = 5;
+      for (; i2 < body.length; i2++) { if (body[i2] === "{") depth++; else if (body[i2] === "}") { depth--; if (depth === 0) break; } }
+      return sg + Math.max(sumW(body.slice(6, i2)), sumW(body.slice(i2 + 2, body.length - 1))) + 1.2;
+    }
+    return sumW(body);
+  }
+  var keyW = texW(keyBody);
+  var candT = [[A, -B, C], [A, B, -C], [-A, B, C], [A, C, B], [-A, -B, -C], [A, -B, -C], [-A, B, -C], [-A, -B, C],
+               [A, 0, 0], [0, B, 0], [0, 0, C], [A, B, 0], [A, 0, C], [0, B, C]];
+  var poolD = [];
+  function pushD(s2) {
+    if (s2 === keyBody) return;
+    if (poolD.some(function (d) { return d.s === s2; })) return;
+    poolD.push({ s: s2, w: texW(s2) });
+  }
+  candT.forEach(function (t) {
+    if (t[0] === A && t[1] === B && t[2] === C) return;
+    pushD(fmtABC(t[0], t[1], t[2]));
+  });
+  ["\\frac{1}{2}", "-\\frac{1}{2}", "\\frac{\\sqrt{2}}{2}", "\\frac{\\sqrt{3}}{2}", "1", "-1", "0"].forEach(pushD);
+  poolD.sort(function (p, q2) { return Math.abs(p.w - keyW) - Math.abs(q2.w - keyW); });
+  var dis = poolD.slice(0, 3).map(function (d) { return "\\(" + d.s + "\\)"; });
+  var e1 = u1exact(k1, d1), e2 = u1exact(k2, d2);
+  var e2disp = e2.s.charAt(0) === "-" ? "(" + e2.s + ")" : e2.s;
+  return mcq("Determine the exact value of \\(\\" + k1 + " " + d1 + "^\\circ " + op + " \\" + k2 + " " + d2 + "^\\circ\\).",
+    corr, dis,
+    "The reference angle of " + d1 + "° is " + u1refOf(d1) + "° and the angle terminates in Quadrant " + ["I", "II", "III", "IV"][u1quadOf(d1) - 1] + ", so \\(\\" + k1 + " " + d1 + "^\\circ = " + e1.s + "\\). The reference angle of " + d2 + "° is " + u1refOf(d2) + "° and the angle terminates in Quadrant " + ["I", "II", "III", "IV"][u1quadOf(d2) - 1] + ", so \\(\\" + k2 + " " + d2 + "^\\circ = " + e2.s + "\\). Combining: \\[ \\begin{aligned} \\" + k1 + " " + d1 + "^\\circ " + op + " \\" + k2 + " " + d2 + "^\\circ &= " + e1.s + " " + op + " " + e2disp + " \\\\ &= " + keyBody + " \\end{aligned} \\] The exact value is <b>" + corr + "</b>.",
+    { k1: k1, d1: d1, k2: k2, d2: d2, op: op });
+});
+
+/* ---- 7.21: compare two ratio values related by a half turn, a supplement or a reflection (Level 2 depth build, December 3, 2026) ---- */
+// LEVELBASIS: u1-pattern-compare=patterns in the values of the ratios under a half turn, a supplement and a reflection
+E("u1-pattern-compare", 1, ["7.21"], 2, "gen", function () {
+  var A0 = ri(12, 78);
+  var modes = [
+    { mode: "sin180", k: "sin", d2: A0 + 180, key: 0, why: "The terminal arm of " + (A0 + 180) + "° is the terminal arm of " + A0 + "° rotated through a half turn, so both coordinates change sign and the sine ratio changes sign. Since \\(\\sin " + A0 + "^\\circ\\) is positive, \\(\\sin " + (A0 + 180) + "^\\circ\\) is its opposite, a negative value." },
+    { mode: "cos180", k: "cos", d2: A0 + 180, key: 0, why: "The terminal arm of " + (A0 + 180) + "° is the terminal arm of " + A0 + "° rotated through a half turn, so both coordinates change sign and the cosine ratio changes sign. Since \\(\\cos " + A0 + "^\\circ\\) is positive, \\(\\cos " + (A0 + 180) + "^\\circ\\) is its opposite, a negative value." },
+    { mode: "tan180", k: "tan", d2: A0 + 180, key: 2, why: "The terminal arm of " + (A0 + 180) + "° is the terminal arm of " + A0 + "° rotated through a half turn, so both coordinates change sign. Their ratio \\(\\frac{y}{x}\\) is unchanged, so the tangent values are the same." },
+    { mode: "sinsupp", k: "sin", d2: 180 - A0, key: 2, why: "The angle " + (180 - A0) + "° has the same reference angle as " + A0 + "°, and its terminal arm is the reflection of the first arm in the y-axis, so the y-coordinates agree and the sine values are the same." },
+    { mode: "cossupp", k: "cos", d2: 180 - A0, key: 0, why: "The angle " + (180 - A0) + "° has the same reference angle as " + A0 + "°, and its terminal arm is the reflection of the first arm in the y-axis, so the x-coordinate changes sign and the cosine changes sign. Since \\(\\cos " + A0 + "^\\circ\\) is positive, \\(\\cos " + (180 - A0) + "^\\circ\\) is negative." },
+    { mode: "sin360", k: "sin", d2: 360 - A0, key: 0, why: "The angle " + (360 - A0) + "° has the same reference angle as " + A0 + "°, and its terminal arm is the reflection of the first arm in the x-axis, so the y-coordinate changes sign and the sine changes sign. Since \\(\\sin " + A0 + "^\\circ\\) is positive, \\(\\sin " + (360 - A0) + "^\\circ\\) is negative." }
+  ];
+  var md = pick(modes);
+  var kd = "\\" + md.k;
+  var opts = [
+    "\\(" + kd + " " + A0 + "^\\circ\\) is greater",
+    "\\(" + kd + " " + md.d2 + "^\\circ\\) is greater",
+    "The two values are equal",
+    "One of the two values is undefined"
+  ];
+  var corr = opts[md.key];
+  var dis = opts.filter(function (o) { return o !== corr; });
+  return mcq("Which statement about \\(" + kd + " " + A0 + "^\\circ\\) and \\(" + kd + " " + md.d2 + "^\\circ\\) is true?",
+    corr, dis,
+    md.why + " The true statement is <b>" + corr + "</b>.",
+    { mode: md.mode, A0: A0 });
 });
 
 /* ============ Prior knowledge tranche (Nov 15, 2026) ============ */
@@ -10934,17 +11457,17 @@ E("u7-context-roots-cr",7,["4.53","4.54"], 2,"gen",function(){
 /* ============ Constructed-response marks (generated) ============ */
 /* Built by assemble-bank.py from the CRMARKS manifests at the top of
    each unit file. Exam Section B draws only from these entries. */
-window.__BANK_CRMARKS={"u1-ambiguous-case":3,"u1-ambiguous-limit":4,"u1-ambiguous-range":3,"u1-axis-ratios":2,"u1-context-distance":3,"u1-cosine-law":2,"u1-diagram-choice":2,"u1-exact-values":2,"u1-pk-label-sides":2,"u1-pk-pythagoras":2,"u1-pk-ratio-def":2,"u1-pk-ratio-similar":2,"u1-point-angle":2,"u1-point-distance":2,"u1-point-ratios":2,"u1-quadrant":1,"u1-read-sketch":1,"u1-reference-angle":1,"u1-same-reference":2,"u1-sine-law":2,"u1-solve-equation":2,"u1-terminal-point-cr":3,"u2-analyze-problem":3,"u2-complete-square":2,"u2-cts-reasoning":2,"u2-effect-of-a":2,"u2-error-complete-square":3,"u2-graph-features":2,"u2-intercepts-count":2,"u2-model-situation":3,"u2-model-situation-evaluate":3,"u2-pk-binom-expand":3,"u2-pk-dr-linear":2,"u2-pk-graph-data":2,"u2-translations":1,"u2-vertex-read":1,"u2-vertex-rule":3,"u2-vertex-standard":2,"u2-write-from-characteristics":3,"u3-derive-apply":3,"u3-derive-cts-number":1,"u3-derive-first-step":2,"u3-derive-late-steps":3,"u3-discriminant-compute":1,"u3-discriminant-k":3,"u3-discriminant-param":3,"u3-discriminant-range":2,"u3-error-expand":2,"u3-factor-common":1,"u3-factor-completely":2,"u3-factor-func-diff":2,"u3-factor-negative":2,"u3-factor-pst":2,"u3-factor-test":2,"u3-factor-test-evaluate":1,"u3-factor-test-find-k":2,"u3-factor-test-remainder":2,"u3-factor-trinomial":2,"u3-factor-trinomial-nonmonic":2,"u3-factor-trinomial-two-var":2,"u3-factor-two-var":2,"u3-func-diff-completely":3,"u3-func-diff-expand":1,"u3-func-diff-functions":2,"u3-func-diff-quad-inner":2,"u3-func-diff-simple":2,"u3-intercepts-find-a":3,"u3-method-choice":3,"u3-method-verify-check":2,"u3-pk-diff-squares":2,"u3-pk-gcf":2,"u3-pk-graph-form":2,"u3-pk-graph-strategy":2,"u3-pk-monomial-expand":2,"u3-pk-sqrt-eval":2,"u3-problem-designs":4,"u3-problem-model":3,"u3-problem-path":3,"u3-problem-projectile-height":3,"u3-problem-revenue":3,"u3-problem-sum-squares":3,"u3-problem-triangle":3,"u3-roots-from-graph":2,"u3-roots-zeros":1,"u3-solve-formula-radical":2,"u3-solve-fraction-roots":2,"u3-solve-nature-roots":2,"u3-solve-strategies":2,"u3-zeros-count":1,"u4-conjugate-why":3,"u4-convert-numeric":1,"u4-defined-values":2,"u4-extraneous-why":3,"u4-model-radical":3,"u4-order-radicals":2,"u4-pk-laws-integral":3,"u4-pk-laws-rational":3,"u4-pk-radical-entire":2,"u4-pk-radical-mixed":2,"u4-pk-sort-numbers":2,"u4-pk-which-is-solution":2,"u4-rationalize-binomial":3,"u4-rationalize-mono":1,"u4-root-of-square":1,"u4-roots-survive":3,"u4-simplify-ops":2,"u4-solve-radical":2,"u4-var-to-entire":1,"u4-var-to-mixed":2,"u4-verify-roots":2,"u5-add-subtract":2,"u5-complex-fraction":2,"u5-divide":2,"u5-equivalent-form":1,"u5-equivalent-restrictions":2,"u5-error-cancel":2,"u5-lcd":1,"u5-lcd-choose":2,"u5-meeting-problem":3,"u5-multiply":2,"u5-npv-basic":1,"u5-npv-quadratic":2,"u5-pk-equiv-fractions":2,"u5-pk-factor-product":3,"u5-pk-gcf":3,"u5-pk-npv-numerical":2,"u5-simplify-basic":1,"u5-simplify-evaluate":2,"u5-simplify-trinomial":2,"u5-solve-linear":2,"u5-word-problem":3,"u6-abs-context":2,"u6-distance":1,"u6-equation-from-graph":2,"u6-evaluate-abs":1,"u6-graph-features":2,"u6-invariant-points":2,"u6-no-solution":2,"u6-order-abs":1,"u6-original-from-reciprocal":3,"u6-piecewise":2,"u6-pk-fn-notation":2,"u6-pk-graph-data":2,"u6-pk-reciprocal-values":2,"u6-pk-sort-numbers":2,"u6-recip-features":2,"u6-simplify-expr":2,"u6-solve-graphical":2,"u6-solve-linear":2,"u6-solve-quadratic":3,"u6-wcr-abs-error-correction":4,"u6-wcr-drone-height":5,"u7-add-model-tickets":3,"u7-add-solution-count":2,"u7-classify-algebraic":2,"u7-context-area":2,"u7-context-projectile":3,"u7-context-roots-cr":2,"u7-graph-count":1,"u7-graph-solutions":2,"u7-inadmissible-root":3,"u7-intersection-meaning":1,"u7-model-two-numbers":3,"u7-pk-intersection":2,"u7-pk-relate":2,"u7-pk-strategy":2,"u7-pk-verify":2,"u7-solve-linquad":2,"u7-solve-quadquad":2,"u7-tangent-param":4,"u8-add-boundary-shading":3,"u8-both-hold":3,"u8-graph-linear-desc":3,"u8-inequality-design":3,"u8-model-context":3,"u8-numberline-quad":2,"u8-numberline-read":1,"u8-pk-context-graph":2,"u8-pk-graph-to-ineq":2,"u8-pk-solve-ineq-pos-div":2,"u8-pk-solve-ineq-two-step":2,"u8-point-test":2,"u8-quad-graph-id":2,"u8-quad-solve-inside":2,"u8-quad-solve-special":3,"u8-scenario-solve":2,"u8-sign-analysis-cr":2,"u8-solve-linear-basic":1,"u8-solve-linear-flip":2,"u8-wcr-ticket-fundraiser":5,"u9-add-bounce-total":3,"u9-arith-diff":1,"u9-arith-find-missing":2,"u9-arith-general-term":2,"u9-arith-graph-link":2,"u9-arith-nth-count":2,"u9-arith-series-context":2,"u9-arith-sum-formula":2,"u9-converge-check":2,"u9-crossover":3,"u9-evaluate-offers":3,"u9-geo-find-index":2,"u9-geo-nth-term":2,"u9-geo-ratio":1,"u9-geo-sum-finite":2,"u9-infinite-sum":2,"u9-pk-context-equation":2,"u9-pk-fn-notation":2,"u9-pk-laws-integral":3,"u9-pk-pattern-figure":2,"u9-pk-table-equation":2,"u9-wcr-geo-series-views":5,"u9-wcr-geo-two-terms":4};
+window.__BANK_CRMARKS={"u1-ambiguous-case":3,"u1-ambiguous-limit":4,"u1-ambiguous-range":3,"u1-axis-ratio-pair":2,"u1-axis-ratios":2,"u1-context-distance":3,"u1-cosine-law":2,"u1-cosine-law-chain":3,"u1-diagram-choice":2,"u1-diagram-derive":2,"u1-exact-values":2,"u1-exact-values-pair":3,"u1-perimeter-asa":3,"u1-pk-label-sides":2,"u1-pk-pythagoras":2,"u1-pk-ratio-def":2,"u1-pk-ratio-similar":2,"u1-point-angle":2,"u1-point-describe":2,"u1-point-distance":2,"u1-point-distance-scale":2,"u1-point-ratios":2,"u1-point-ratios-radical":2,"u1-quadrant":1,"u1-quadrant-coterminal":2,"u1-read-sketch":1,"u1-reference-angle":1,"u1-reference-coterminal":2,"u1-reference-transfer":2,"u1-same-reference":2,"u1-sine-law":2,"u1-sine-law-second":3,"u1-sketch-describe":2,"u1-solve-equation":2,"u1-solve-equation-dec":2,"u1-terminal-point-cr":3,"u2-analyze-problem":3,"u2-complete-square":2,"u2-cts-reasoning":2,"u2-effect-of-a":2,"u2-error-complete-square":3,"u2-graph-features":2,"u2-intercepts-count":2,"u2-model-situation":3,"u2-model-situation-evaluate":3,"u2-pk-binom-expand":3,"u2-pk-dr-linear":2,"u2-pk-graph-data":2,"u2-translations":1,"u2-vertex-read":1,"u2-vertex-rule":3,"u2-vertex-standard":2,"u2-write-from-characteristics":3,"u3-derive-apply":3,"u3-derive-cts-number":1,"u3-derive-first-step":2,"u3-derive-late-steps":3,"u3-discriminant-compute":1,"u3-discriminant-k":3,"u3-discriminant-param":3,"u3-discriminant-range":2,"u3-error-expand":2,"u3-factor-common":1,"u3-factor-completely":2,"u3-factor-func-diff":2,"u3-factor-negative":2,"u3-factor-pst":2,"u3-factor-test":2,"u3-factor-test-evaluate":1,"u3-factor-test-find-k":2,"u3-factor-test-remainder":2,"u3-factor-trinomial":2,"u3-factor-trinomial-nonmonic":2,"u3-factor-trinomial-two-var":2,"u3-factor-two-var":2,"u3-func-diff-completely":3,"u3-func-diff-expand":1,"u3-func-diff-functions":2,"u3-func-diff-quad-inner":2,"u3-func-diff-simple":2,"u3-intercepts-find-a":3,"u3-method-choice":3,"u3-method-verify-check":2,"u3-pk-diff-squares":2,"u3-pk-gcf":2,"u3-pk-graph-form":2,"u3-pk-graph-strategy":2,"u3-pk-monomial-expand":2,"u3-pk-sqrt-eval":2,"u3-problem-designs":4,"u3-problem-model":3,"u3-problem-path":3,"u3-problem-projectile-height":3,"u3-problem-revenue":3,"u3-problem-sum-squares":3,"u3-problem-triangle":3,"u3-roots-from-graph":2,"u3-roots-zeros":1,"u3-solve-formula-radical":2,"u3-solve-fraction-roots":2,"u3-solve-nature-roots":2,"u3-solve-strategies":2,"u3-zeros-count":1,"u4-conjugate-why":3,"u4-convert-numeric":1,"u4-defined-values":2,"u4-extraneous-why":3,"u4-model-radical":3,"u4-order-radicals":2,"u4-pk-laws-integral":3,"u4-pk-laws-rational":3,"u4-pk-radical-entire":2,"u4-pk-radical-mixed":2,"u4-pk-sort-numbers":2,"u4-pk-which-is-solution":2,"u4-rationalize-binomial":3,"u4-rationalize-mono":1,"u4-root-of-square":1,"u4-roots-survive":3,"u4-simplify-ops":2,"u4-solve-radical":2,"u4-var-to-entire":1,"u4-var-to-mixed":2,"u4-verify-roots":2,"u5-add-subtract":2,"u5-complex-fraction":2,"u5-divide":2,"u5-equivalent-form":1,"u5-equivalent-restrictions":2,"u5-error-cancel":2,"u5-lcd":1,"u5-lcd-choose":2,"u5-meeting-problem":3,"u5-multiply":2,"u5-npv-basic":1,"u5-npv-quadratic":2,"u5-pk-equiv-fractions":2,"u5-pk-factor-product":3,"u5-pk-gcf":3,"u5-pk-npv-numerical":2,"u5-simplify-basic":1,"u5-simplify-evaluate":2,"u5-simplify-trinomial":2,"u5-solve-linear":2,"u5-word-problem":3,"u6-abs-context":2,"u6-distance":1,"u6-equation-from-graph":2,"u6-evaluate-abs":1,"u6-graph-features":2,"u6-invariant-points":2,"u6-no-solution":2,"u6-order-abs":1,"u6-original-from-reciprocal":3,"u6-piecewise":2,"u6-pk-fn-notation":2,"u6-pk-graph-data":2,"u6-pk-reciprocal-values":2,"u6-pk-sort-numbers":2,"u6-recip-features":2,"u6-simplify-expr":2,"u6-solve-graphical":2,"u6-solve-linear":2,"u6-solve-quadratic":3,"u6-wcr-abs-error-correction":4,"u6-wcr-drone-height":5,"u7-add-model-tickets":3,"u7-add-solution-count":2,"u7-classify-algebraic":2,"u7-context-area":2,"u7-context-projectile":3,"u7-context-roots-cr":2,"u7-graph-count":1,"u7-graph-solutions":2,"u7-inadmissible-root":3,"u7-intersection-meaning":1,"u7-model-two-numbers":3,"u7-pk-intersection":2,"u7-pk-relate":2,"u7-pk-strategy":2,"u7-pk-verify":2,"u7-solve-linquad":2,"u7-solve-quadquad":2,"u7-tangent-param":4,"u8-add-boundary-shading":3,"u8-both-hold":3,"u8-graph-linear-desc":3,"u8-inequality-design":3,"u8-model-context":3,"u8-numberline-quad":2,"u8-numberline-read":1,"u8-pk-context-graph":2,"u8-pk-graph-to-ineq":2,"u8-pk-solve-ineq-pos-div":2,"u8-pk-solve-ineq-two-step":2,"u8-point-test":2,"u8-quad-graph-id":2,"u8-quad-solve-inside":2,"u8-quad-solve-special":3,"u8-scenario-solve":2,"u8-sign-analysis-cr":2,"u8-solve-linear-basic":1,"u8-solve-linear-flip":2,"u8-wcr-ticket-fundraiser":5,"u9-add-bounce-total":3,"u9-arith-diff":1,"u9-arith-find-missing":2,"u9-arith-general-term":2,"u9-arith-graph-link":2,"u9-arith-nth-count":2,"u9-arith-series-context":2,"u9-arith-sum-formula":2,"u9-converge-check":2,"u9-crossover":3,"u9-evaluate-offers":3,"u9-geo-find-index":2,"u9-geo-nth-term":2,"u9-geo-ratio":1,"u9-geo-sum-finite":2,"u9-infinite-sum":2,"u9-pk-context-equation":2,"u9-pk-fn-notation":2,"u9-pk-laws-integral":3,"u9-pk-pattern-figure":2,"u9-pk-table-equation":2,"u9-wcr-geo-series-views":5,"u9-wcr-geo-two-terms":4};
 /* ============ Bimodal entries (generated) ============ */
 /* Built by assemble-bank.py from the BIMODAL manifests in the unit
    files (Spec-Bimodal-Questions-2026-11-19.md): entries whose
    multiple-choice questions may be stripped to constructed
    response, class a (online-checkable) or b (print/self-check). */
-window.__BANK_BIMODAL={"u1-ambiguous-case":"a","u1-diagram-choice":"a","u1-exact-values":"a","u1-pk-label-sides":"a","u1-pk-pythagoras":"a","u1-pk-ratio-def":"a","u1-pk-ratio-similar":"b","u1-point-ratios":"a","u1-solve-equation":"a","u2-complete-square":"b","u2-effect-of-a":"b","u2-error-complete-square":"b","u2-graph-features":"b","u2-model-situation":"b","u2-pk-binom-expand":"b","u2-pk-dr-linear":"a","u2-pk-graph-data":"a","u2-vertex-rule":"a","u2-vertex-standard":"a","u2-write-from-characteristics":"b","u3-derive-apply":"b","u3-derive-late-steps":"b","u3-discriminant-range":"b","u3-factor-completely":"b","u3-factor-func-diff":"b","u3-factor-negative":"b","u3-factor-pst":"b","u3-factor-trinomial-nonmonic":"b","u3-factor-trinomial-two-var":"b","u3-factor-two-var":"b","u3-func-diff-completely":"b","u3-func-diff-functions":"b","u3-func-diff-quad-inner":"b","u3-method-choice":"b","u3-pk-diff-squares":"b","u3-pk-gcf":"a","u3-pk-graph-form":"a","u3-pk-graph-strategy":"b","u3-pk-monomial-expand":"b","u3-pk-sqrt-eval":"a","u3-roots-from-graph":"a","u3-solve-formula-radical":"b","u3-solve-fraction-roots":"a","u3-solve-nature-roots":"a","u3-solve-strategies":"b","u4-conjugate-why":"b","u4-extraneous-why":"b","u4-order-radicals":"a","u4-pk-laws-integral":"b","u4-pk-laws-rational":"b","u4-pk-radical-entire":"a","u4-pk-radical-mixed":"a","u4-pk-sort-numbers":"a","u4-pk-which-is-solution":"a","u4-rationalize-binomial":"b","u4-simplify-ops":"b","u4-var-to-mixed":"b","u5-add-subtract":"b","u5-divide":"b","u5-equivalent-restrictions":"b","u5-error-cancel":"b","u5-multiply":"b","u5-npv-quadratic":"a","u5-pk-equiv-fractions":"a","u5-pk-factor-product":"b","u5-pk-gcf":"b","u5-pk-npv-numerical":"a","u5-simplify-trinomial":"b","u6-equation-from-graph":"b","u6-graph-features":"b","u6-invariant-points":"a","u6-no-solution":"a","u6-original-from-reciprocal":"b","u6-piecewise":"b","u6-pk-fn-notation":"b","u6-pk-graph-data":"a","u6-pk-reciprocal-values":"a","u6-pk-sort-numbers":"a","u6-recip-features":"b","u6-solve-linear":"a","u6-solve-quadratic":"a","u7-add-model-tickets":"b","u7-add-solution-count":"a","u7-classify-algebraic":"a","u7-context-area":"b","u7-context-projectile":"a","u7-inadmissible-root":"b","u7-model-two-numbers":"a","u7-pk-intersection":"b","u7-pk-relate":"b","u7-pk-strategy":"b","u7-pk-verify":"b","u7-solve-linquad":"a","u7-solve-quadquad":"a","u7-tangent-param":"a","u8-add-boundary-shading":"b","u8-both-hold":"a","u8-graph-linear-desc":"b","u8-numberline-quad":"b","u8-pk-context-graph":"a","u8-pk-graph-to-ineq":"a","u8-pk-solve-ineq-pos-div":"a","u8-pk-solve-ineq-two-step":"a","u8-point-test":"a","u8-quad-solve-inside":"a","u8-solve-linear-flip":"a","u9-add-bounce-total":"a","u9-arith-general-term":"b","u9-arith-graph-link":"b","u9-converge-check":"a","u9-infinite-sum":"a","u9-pk-context-equation":"a","u9-pk-fn-notation":"b","u9-pk-laws-integral":"b","u9-pk-pattern-figure":"a","u9-pk-table-equation":"a"};
+window.__BANK_BIMODAL={"u1-ambiguous-case":"a","u1-axis-ratio-pair":"a","u1-diagram-choice":"a","u1-diagram-derive":"a","u1-exact-values":"a","u1-exact-values-pair":"b","u1-pk-label-sides":"a","u1-pk-pythagoras":"a","u1-pk-ratio-def":"a","u1-pk-ratio-similar":"b","u1-point-describe":"a","u1-point-ratios":"a","u1-point-ratios-radical":"a","u1-quadrant-coterminal":"a","u1-sketch-describe":"a","u1-solve-equation":"a","u1-solve-equation-dec":"a","u2-complete-square":"b","u2-effect-of-a":"b","u2-error-complete-square":"b","u2-graph-features":"b","u2-model-situation":"b","u2-pk-binom-expand":"b","u2-pk-dr-linear":"a","u2-pk-graph-data":"a","u2-vertex-rule":"a","u2-vertex-standard":"a","u2-write-from-characteristics":"b","u3-derive-apply":"b","u3-derive-late-steps":"b","u3-discriminant-range":"b","u3-factor-completely":"b","u3-factor-func-diff":"b","u3-factor-negative":"b","u3-factor-pst":"b","u3-factor-trinomial-nonmonic":"b","u3-factor-trinomial-two-var":"b","u3-factor-two-var":"b","u3-func-diff-completely":"b","u3-func-diff-functions":"b","u3-func-diff-quad-inner":"b","u3-method-choice":"b","u3-pk-diff-squares":"b","u3-pk-gcf":"a","u3-pk-graph-form":"a","u3-pk-graph-strategy":"b","u3-pk-monomial-expand":"b","u3-pk-sqrt-eval":"a","u3-roots-from-graph":"a","u3-solve-formula-radical":"b","u3-solve-fraction-roots":"a","u3-solve-nature-roots":"a","u3-solve-strategies":"b","u4-conjugate-why":"b","u4-extraneous-why":"b","u4-order-radicals":"a","u4-pk-laws-integral":"b","u4-pk-laws-rational":"b","u4-pk-radical-entire":"a","u4-pk-radical-mixed":"a","u4-pk-sort-numbers":"a","u4-pk-which-is-solution":"a","u4-rationalize-binomial":"b","u4-simplify-ops":"b","u4-var-to-mixed":"b","u5-add-subtract":"b","u5-divide":"b","u5-equivalent-restrictions":"b","u5-error-cancel":"b","u5-multiply":"b","u5-npv-quadratic":"a","u5-pk-equiv-fractions":"a","u5-pk-factor-product":"b","u5-pk-gcf":"b","u5-pk-npv-numerical":"a","u5-simplify-trinomial":"b","u6-equation-from-graph":"b","u6-graph-features":"b","u6-invariant-points":"a","u6-no-solution":"a","u6-original-from-reciprocal":"b","u6-piecewise":"b","u6-pk-fn-notation":"b","u6-pk-graph-data":"a","u6-pk-reciprocal-values":"a","u6-pk-sort-numbers":"a","u6-recip-features":"b","u6-solve-linear":"a","u6-solve-quadratic":"a","u7-add-model-tickets":"b","u7-add-solution-count":"a","u7-classify-algebraic":"a","u7-context-area":"b","u7-context-projectile":"a","u7-inadmissible-root":"b","u7-model-two-numbers":"a","u7-pk-intersection":"b","u7-pk-relate":"b","u7-pk-strategy":"b","u7-pk-verify":"b","u7-solve-linquad":"a","u7-solve-quadquad":"a","u7-tangent-param":"a","u8-add-boundary-shading":"b","u8-both-hold":"a","u8-graph-linear-desc":"b","u8-numberline-quad":"b","u8-pk-context-graph":"a","u8-pk-graph-to-ineq":"a","u8-pk-solve-ineq-pos-div":"a","u8-pk-solve-ineq-two-step":"a","u8-point-test":"a","u8-quad-solve-inside":"a","u8-solve-linear-flip":"a","u9-add-bounce-total":"a","u9-arith-general-term":"b","u9-arith-graph-link":"b","u9-converge-check":"a","u9-infinite-sum":"a","u9-pk-context-equation":"a","u9-pk-fn-notation":"b","u9-pk-laws-integral":"b","u9-pk-pattern-figure":"a","u9-pk-table-equation":"a"};
 /* ============ Level basis labels (generated) ============ */
 /* Built by assemble-bank.py from the LEVELBASIS comments at each
    audited entry (November 25, 2026): the criterion that decided
    the entry's level under the adopted criteria card, shown in
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
-window.__BANK_LEVELBASIS={"u1-ambiguous-case":"the taught height comparison: b sin A against a and b","u1-ambiguous-limit":"the taught table says two triangles exist but does not decide between them; the deciding step is testing each completed sine-law solution against the limit stated in the situation","u1-ambiguous-range":"the taught height comparison: b sin A against a and b, asked in the inverse (range) form in writing","u1-law-proof-steps":"explain the steps of the given proof of the sine or cosine law (7.3)","u1-reflection-points":"one recalled fact per deal: the quadrant sign pattern for the same reference angle","u2-error-complete-square":"complete the square to vertex form; the error framing does not have to be identified","u2-evaluate-claim":"compute the vertex of a revenue quadratic and compare it with the claim","u2-vertex-rule":"read the vertex from vertex form; the rule is stated by the stem's examples and applied once","u3-derive-discriminant-origin":"recall the scope and conditions of the quadratic formula's derivation (4.11)","u3-derive-formula":"the steps and reasons of the taught derivation of the quadratic formula (4.11)","u3-error-cts-nonmonic":"audit three lines of nonmonic completing the square against its standard error menu","u3-error-graph-read":"one taught graph distinction per variant (intercepts, vertex, zeros as values)","u3-factor-pst":"recognize and factor a perfect square trinomial (3.15)","u3-factor-test-explain":"apply the factor and remainder theorems to a claimed factor (3.16)","u3-factor-two-var":"extract the monomial common factor from a two-variable polynomial (3.14)","u3-func-diff-completely":"factor a^2(f(x))^2 - b^2(g(y))^2 completely: difference of squares twice, with the GCF (3.17)","u3-intercepts-find-a":"substitute a known point into the given factored form and solve for a","u3-method-choice":"select the method 4.13 names, by the equation's form","u3-method-flawed-why":"assess a method claim against the one taught criterion it turns on (4.13)","u3-problem-designs":"setting up and solving the quadratic is taught; the untaught step is adjudicating both designs against the wall length the situation allows, including the verdict that none can be built","u3-problem-path":"assemble the path-area model (outer dimensions minus the garden) and solve; the canonical template","u3-problem-sum-squares":"model two numbers differing by d with a sum of squares; reject the negative root","u3-solve-fraction-roots":"solve a nonmonic quadratic by factoring (4.10)","u3-verify-methods":"recognize the correct statement of the verification doctrine (4.13)","u4-conjugate-why":"the difference-of-squares relationship behind rationalizing with the conjugate (1.15)","u4-extraneous-why":"the standard extraneous-root explanation, checked against the specific candidate","u4-model-radical":"substitute into the given radical model and evaluate, or solve it for the other variable","u4-roots-survive":"solving a given radical equation is taught; determining the parameter values for which both candidate roots survive is a family analysis over the two boundary conditions","u5-error-cancel":"simplify by the factors-not-terms check; the error does not have to be identified","u5-meeting-problem":"the combined-speed meeting and separation template","u5-pk-multistep-rational":"prior knowledge: multi-step addition and subtraction of rationals and decimals in context","u5-solve-first-error":"audit four lines of a rational-equation solution in order for the first error","u5-word-problem":"model with a rational equation from the standard templates (cost-share, work rate, reciprocal)","u6-error-analysis":"name the standard absolute-value caution a summarized solution violates","u6-no-solution":"one recalled fact: an absolute value is never negative","u6-original-from-reciprocal":"assemble f from the reciprocal graph: asymptotes give the zeros, a marked point gives the coefficient","u7-context-roots-cr":"solve the context quadratic and apply the standard closing interpretation of the roots","u7-inadmissible-root":"solve the context system and reject the root that is negative on its face","u8-both-hold":"solve two quadratic inequalities by sign analysis and intersect the intervals","u8-error-analysis":"name the standard caution a one-line inequality solution violates","u8-inequality-design":"solve the projectile-above-a-height problem: inequality, boundary roots, span","u8-sign-analysis-cr":"sign analysis of a quadratic inequality, then count the integers in the interval (4.24)","u9-add-bounce-total":"total distance of a bouncing ball: two infinite geometric series, the first drop counted once","u9-crossover":"first strict crossing of two arithmetic sequences, with the boundary month checked","u9-derive-formulas":"the taught derivation steps, and the sum of two arithmetic general terms","u9-evaluate-offers":"apply the arithmetic series sum to two offers and subtract"};
+window.__BANK_LEVELBASIS={"u1-ambiguous-case":"the taught height comparison: b sin A against a and b","u1-ambiguous-limit":"the taught table says two triangles exist but does not decide between them; the deciding step is testing each completed sine-law solution against the limit stated in the situation","u1-ambiguous-range":"the taught height comparison: b sin A against a and b, asked in the inverse (range) form in writing","u1-axis-ratio-pair":"taught procedure, multi-step: both axis ratio values from the point's coordinates","u1-cosine-law-chain":"taught procedure, multi-step: cosine law for a side, then the rearranged cosine law for an angle","u1-diagram-derive":"taught procedure, multi-step: derive the interior angle from its supplement, then place each label","u1-exact-values-pair":"taught procedure, multi-step: exact values at two angles, then combining them","u1-law-proof-steps":"explain the steps of the given proof of the sine or cosine law (7.3)","u1-law-proof-steps-2":"steps and facts of the taught derivations of the sine law and cosine law","u1-pattern-compare":"patterns in the values of the ratios under a half turn, a supplement and a reflection","u1-perimeter-asa":"taught procedure, multi-step: angle sum, then two sine law applications, then the perimeter","u1-point-describe":"taught procedure, multi-step: distance from the origin, then the reference angle from the point","u1-point-distance-scale":"taught procedure, multi-step: Pythagorean theorem in grid units, then the scale conversion","u1-point-ratios-radical":"taught procedure, multi-step: distance from the origin, the ratio, then rationalizing the denominator","u1-quadrant-coterminal":"taught procedure, multi-step: coterminal reduction, then the quadrant range","u1-reference-coterminal":"taught procedure, multi-step: coterminal reduction, then the reference angle formula","u1-reference-transfer":"taught procedure, multi-step: reference angle of the given angle, then construction in the target quadrant by reflection","u1-reflection-points":"one recalled fact per deal: the quadrant sign pattern for the same reference angle","u1-sign-tan":"taught procedure, multi-step: coordinate signs, then the signs of cosine and tangent","u1-sine-law-second":"taught procedure, multi-step: sine law, then rejection of the supplement by the angle sum","u1-sketch-describe":"taught procedure, multi-step: coterminal reduction, then quadrant and reference angle","u1-solve-equation-dec":"taught procedure, multi-step: reference angle from the inverse ratio, then the quadrant pair (decimal form, tangent included)","u2-error-complete-square":"complete the square to vertex form; the error framing does not have to be identified","u2-evaluate-claim":"compute the vertex of a revenue quadratic and compare it with the claim","u2-vertex-rule":"read the vertex from vertex form; the rule is stated by the stem's examples and applied once","u3-derive-discriminant-origin":"recall the scope and conditions of the quadratic formula's derivation (4.11)","u3-derive-formula":"the steps and reasons of the taught derivation of the quadratic formula (4.11)","u3-error-cts-nonmonic":"audit three lines of nonmonic completing the square against its standard error menu","u3-error-graph-read":"one taught graph distinction per variant (intercepts, vertex, zeros as values)","u3-factor-pst":"recognize and factor a perfect square trinomial (3.15)","u3-factor-test-explain":"apply the factor and remainder theorems to a claimed factor (3.16)","u3-factor-two-var":"extract the monomial common factor from a two-variable polynomial (3.14)","u3-func-diff-completely":"factor a^2(f(x))^2 - b^2(g(y))^2 completely: difference of squares twice, with the GCF (3.17)","u3-intercepts-find-a":"substitute a known point into the given factored form and solve for a","u3-method-choice":"select the method 4.13 names, by the equation's form","u3-method-flawed-why":"assess a method claim against the one taught criterion it turns on (4.13)","u3-problem-designs":"setting up and solving the quadratic is taught; the untaught step is adjudicating both designs against the wall length the situation allows, including the verdict that none can be built","u3-problem-path":"assemble the path-area model (outer dimensions minus the garden) and solve; the canonical template","u3-problem-sum-squares":"model two numbers differing by d with a sum of squares; reject the negative root","u3-solve-fraction-roots":"solve a nonmonic quadratic by factoring (4.10)","u3-verify-methods":"recognize the correct statement of the verification doctrine (4.13)","u4-conjugate-why":"the difference-of-squares relationship behind rationalizing with the conjugate (1.15)","u4-extraneous-why":"the standard extraneous-root explanation, checked against the specific candidate","u4-model-radical":"substitute into the given radical model and evaluate, or solve it for the other variable","u4-roots-survive":"solving a given radical equation is taught; determining the parameter values for which both candidate roots survive is a family analysis over the two boundary conditions","u5-error-cancel":"simplify by the factors-not-terms check; the error does not have to be identified","u5-meeting-problem":"the combined-speed meeting and separation template","u5-pk-multistep-rational":"prior knowledge: multi-step addition and subtraction of rationals and decimals in context","u5-solve-first-error":"audit four lines of a rational-equation solution in order for the first error","u5-word-problem":"model with a rational equation from the standard templates (cost-share, work rate, reciprocal)","u6-error-analysis":"name the standard absolute-value caution a summarized solution violates","u6-no-solution":"one recalled fact: an absolute value is never negative","u6-original-from-reciprocal":"assemble f from the reciprocal graph: asymptotes give the zeros, a marked point gives the coefficient","u7-context-roots-cr":"solve the context quadratic and apply the standard closing interpretation of the roots","u7-inadmissible-root":"solve the context system and reject the root that is negative on its face","u8-both-hold":"solve two quadratic inequalities by sign analysis and intersect the intervals","u8-error-analysis":"name the standard caution a one-line inequality solution violates","u8-inequality-design":"solve the projectile-above-a-height problem: inequality, boundary roots, span","u8-sign-analysis-cr":"sign analysis of a quadratic inequality, then count the integers in the interval (4.24)","u9-add-bounce-total":"total distance of a bouncing ball: two infinite geometric series, the first drop counted once","u9-crossover":"first strict crossing of two arithmetic sequences, with the boundary month checked","u9-derive-formulas":"the taught derivation steps, and the sum of two arithmetic general terms","u9-evaluate-offers":"apply the arithmetic series sum to two offers and subtract"};
