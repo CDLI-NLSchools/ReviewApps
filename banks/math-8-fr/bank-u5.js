@@ -54,6 +54,37 @@
 // BIMODAL: u5-successive-percents=a
 // BIMODAL: u5-better-buy=a
 // BIMODAL: u5-mixed-forms-order=a
+// Level 2 depth build, December 4, 2026 (post-midterm queue): fifteen new Level 2 entries, one for each Unit 5 code that a single Level 1 entry carried (3.1, 3.2, 3.3, 3.4, 3.6, 3.8, 3.9, 3.10, 3.12, 3.13, 3.14, 3.15, 3.16, 3.17, 3.18). Full mirrors of the English bank's build of the same date.
+// CRMARKS: u5-percent-check-context=2
+// CRMARKS: u5-grid-partial-read=2
+// CRMARKS: u5-grid-two-grids-read=2
+// CRMARKS: u5-grid-forms-pair=2
+// CRMARKS: u5-decimal-forms-pair=2
+// CRMARKS: u5-two-term-forms-pair=2
+// CRMARKS: u5-three-term-simplest=2
+// CRMARKS: u5-part-whole-pair=2
+// CRMARKS: u5-identify-describe-ratio=2
+// CRMARKS: u5-meaning-scaled-batch=2
+// CRMARKS: u5-rate-context-unit=2
+// CRMARKS: u5-ratio-context-equivalent=2
+// CRMARKS: u5-express-rate-pair=2
+// CRMARKS: u5-identify-rate-record=2
+// CRMARKS: u5-rate-percent-meaning=2
+// BIMODAL: u5-percent-check-context=b
+// BIMODAL: u5-grid-partial-read=a
+// BIMODAL: u5-grid-two-grids-read=a
+// BIMODAL: u5-grid-forms-pair=a
+// BIMODAL: u5-decimal-forms-pair=a
+// BIMODAL: u5-two-term-forms-pair=a
+// BIMODAL: u5-three-term-simplest=a
+// BIMODAL: u5-part-whole-pair=a
+// BIMODAL: u5-identify-describe-ratio=b
+// BIMODAL: u5-meaning-scaled-batch=b
+// BIMODAL: u5-rate-context-unit=b
+// BIMODAL: u5-ratio-context-equivalent=b
+// BIMODAL: u5-express-rate-pair=b
+// BIMODAL: u5-identify-rate-record=b
+// BIMODAL: u5-rate-percent-meaning=b
 /* TRANSLATOR NOTES
    Chunk: Math 8, Unit 5 first half (Percent, Ratio and Rate), entries
    u5-context-extreme-percent to u5-three-term-ratio (14 entries).
@@ -962,3 +993,441 @@ E("u5-mixed-forms-order", 5, ["3.5", "3.7"], 2, "gen", function () {
   var sol = "Convertis chaque valeur en décimale avant de classer : \\[ \\begin{aligned} " + sorted.map(function (x) { return fmtD(x.v, 2); }).join(" &< ") + " \\end{aligned} \\] Donc l'ordre de la plus petite à la plus grande est <b>" + corr + "</b>.";
   return mcq("Quelle liste classe les valeurs de la plus petite à la plus grande ? Les valeurs sont " + listOf(labelled) + ".", { t: corr, fb: "Exact : après conversion en décimales, les valeurs augmentent régulièrement dans cet ordre." }, ds, sol, { mode: "mixed-order", vals: sorted.map(function (x) { return x.v; }).join(",") });
 }, ["Des valeurs sous des formes différentes ne peuvent pas être comparées avant d'avoir une même forme.", "Convertis d'abord le pourcentage et la fraction en décimales, puis classe les trois décimales."]);
+
+// Level 2 depth build, December 4, 2026: one new Level 2 entry for each Unit 5 code that a single Level 1 entry carried (3.1, 3.2, 3.3, 3.4, 3.6, 3.8, 3.9, 3.10, 3.12, 3.13, 3.14, 3.15, 3.16, 3.17, 3.18), under Jason's parallel Level 2 lane (post-midterm queue). Full mirrors of the English bank's build of the same date.
+function u5gridPartialSVG(full, sn, sd) {
+  var cell = 17, s = '<svg xmlns="http://www.w3.org/2000/svg" width="262" height="196" viewBox="0 0 262 196" role="img" aria-label="Grille de 100 avec ' + full + ' carrés ombragés, et un autre carré divisé en ' + sd + ' bandes égales dont ' + sn + ' sont ombragées">';
+  for (var r = 0; r < 10; r++) { for (var c = 0; c < 10; c++) { var idx = r * 10 + c; s += '<rect x="' + (1 + c * cell) + '" y="' + (1 + r * cell) + '" width="' + cell + '" height="' + cell + '" fill="' + (idx < full ? FIG_SHADE : "#ffffff") + '" stroke="' + FIG_INK + '" stroke-width="1"/>'; } }
+  var px = 186, py = 1, side = 68, sw = side / sd;
+  s += '<g data-strips="' + sd + '" data-shaded="' + sn + '">';
+  for (var i = 0; i < sd; i++) { s += '<rect x="' + (px + i * sw) + '" y="' + py + '" width="' + sw + '" height="' + side + '" fill="' + (i < sn ? FIG_SHADE : "#ffffff") + '" stroke="' + FIG_INK + '" stroke-width="1"/>'; }
+  s += '</g>';
+  s += _txt(px + side / 2, py + side + 16, "un autre carré", 11, false);
+  return s + '</svg>';
+}
+
+// 31. L2, 3.1, var: judge a stated extreme percent in context, with the reason.
+// LEVELBASIS: u5-percent-check-context=judge whether a stated percent over 100 or under 1 fits its context, with the reason (3.1)
+E("u5-percent-check-context", 5, ["3.1"], 2, "var", varset([
+  function () {
+    var sol = "Un pourcentage de plus de 100 % compare une nouvelle quantité à un entier antérieur, et la nouvelle quantité peut être plus grande : \\[ \\begin{aligned} 135\\ \\% &> 100\\ \\% \\end{aligned} \\] L'affirmation <b>peut donc être exacte, car la nouvelle population est comparée à un entier antérieur</b>.";
+    return mcq("Un rapport municipal affirme : « La population de la ville cette année représente 135 % de sa population d'il y a dix ans. » Quel énoncé au sujet de cette affirmation est exact ?", { t: "L'affirmation peut être exacte, car la nouvelle population est comparée à un entier antérieur et un pourcentage peut dépasser cet entier.", fb: "Exact : la comparaison se fait avec une quantité antérieure, et la croissance au-delà de cette quantité dépasse 100 %." }, [
+      { t: "L'affirmation ne peut pas être exacte, car un pourcentage ne peut jamais dépasser 100 % dans une situation où l'on compare des quantités.", fb: "Les pourcentages de plus de 100 % existent : ils comparent une nouvelle quantité à un entier antérieur qu'elle a dépassé." },
+      { t: "L'affirmation peut être exacte, car la nouvelle population est une partie de la population entière de la ville et les parties peuvent dépasser 100 %.", fb: "Une partie d'un seul entier ne peut pas dépasser 100 % ; cette affirmation fonctionne parce que la comparaison se fait avec un entier antérieur." },
+      { t: "L'affirmation ne peut pas être exacte, car la population de cette année fait partie d'un seul entier et une partie reste sous 100 %.", fb: "L'affirmation ne prend pas une partie de la ville actuelle ; elle compare la population de cette année à la population antérieure." }
+    ], sol, { mode: "check-growth" });
+  },
+  function () {
+    var sol = "Les arrêts font partie des tirs affrontés, un seul entier, donc leur part ne peut pas dépasser 100 % : \\[ \\begin{aligned} \\text{arrêts} &\\leq \\text{tirs affrontés} \\end{aligned} \\] L'affirmation <b>ne peut donc pas être exacte, car une partie ne peut pas dépasser 100 % de son entier</b>.";
+    return mcq("Un résumé de partie affirme : « Le gardien a arrêté 104 % des tirs qu'il a affrontés pendant la partie. » Quel énoncé au sujet de cette affirmation est exact ?", { t: "L'affirmation ne peut pas être exacte, car les arrêts font partie des tirs affrontés, et une partie ne peut pas dépasser 100 % de son entier.", fb: "Exact : chaque arrêt est un des tirs affrontés, donc la part des tirs arrêtés est d'au plus 100 %." }, [
+      { t: "L'affirmation peut être exacte, car un pourcentage de plus de 100 % est permis chaque fois que deux quantités d'une partie sont comparées.", fb: "Un pourcentage de plus de 100 % demande une comparaison avec un entier antérieur ou distinct ; ici, les arrêts font partie de l'entier même qui est nommé." },
+      { t: "L'affirmation ne peut pas être exacte, car un pourcentage ne peut jamais dépasser 100 % dans aucune situation.", fb: "Les pourcentages peuvent dépasser 100 % quand une nouvelle quantité est comparée à un entier antérieur ; la raison ici est que les arrêts font partie des tirs." },
+      { t: "L'affirmation peut être exacte, car les tirs affrontés sont comparés à une partie antérieure et peuvent la dépasser.", fb: "L'affirmation compare les arrêts aux tirs de la même partie, pas à une partie antérieure." }
+    ], sol, { mode: "check-goalie" });
+  },
+  function () {
+    var sol = "Un pourcentage de moins de 1 % décrit une très petite partie d'un grand entier : \\[ \\begin{aligned} 0\\ \\% < 0{,}6\\ \\% &< 1\\ \\% \\end{aligned} \\] L'affirmation <b>peut donc être exacte, car 0,6 % est une très petite part d'un très grand entier</b>.";
+    return mcq("Un rapport de tirage affirme : « Environ 0,6 % des 50 000 billets vendus dans la province ont été vendus dans une petite ville. » Quel énoncé au sujet de cette affirmation est exact ?", { t: "L'affirmation peut être exacte, car 0,6 % est une très petite part d'un très grand entier, donc une part de moins de 1 % peut se produire.", fb: "Exact : une petite ville peut représenter bien moins de 1 % d'un total à l'échelle de la province." }, [
+      { t: "L'affirmation ne peut pas être exacte, car un pourcentage ne peut jamais être plus petit que 1 % dans une situation où l'on compare des quantités.", fb: "Les pourcentages de moins de 1 % existent : ils décrivent de très petites parts de grands entiers, comme celle-ci." },
+      { t: "L'affirmation peut être exacte, car les billets de la ville sont comparés à un entier antérieur et peuvent le dépasser.", fb: "Dépasser un entier antérieur explique les pourcentages de plus de 100 %, pas une toute petite part comme celle-ci." },
+      { t: "L'affirmation ne peut pas être exacte, car une part d'un entier doit être d'au moins 1 % chaque fois que l'entier est compté en billets.", fb: "Une part peut être de n'importe quelle taille ; avec 50 000 billets, même quelques centaines de billets donnent moins de 1 %." }
+    ], sol, { mode: "check-draw" });
+  },
+  function () {
+    var sol = "Avec seulement 20 élèves, un élève représente déjà 5 % du groupe : \\[ \\begin{aligned} \\frac{1}{20} &= 5\\ \\% \\end{aligned} \\] L'affirmation <b>ne peut donc pas être exacte, car aucune part de moins de 1 % ne peut se produire dans un groupe de 20</b>.";
+    return mcq("Un sondage auprès de 20 élèves rapporte : « 0,5 % des élèves ont choisi l'hiver comme saison préférée. » Quel énoncé au sujet de cette affirmation est exact ?", { t: "L'affirmation ne peut pas être exacte, car un élève sur 20 représente déjà 5 %, donc aucune part de moins de 1 % ne peut se produire.", fb: "Exact : la plus petite part possible dans un groupe de 20 est un élève, ce qui donne 5 %." }, [
+      { t: "L'affirmation peut être exacte, car un pourcentage de moins de 1 % décrit une petite part et les petites parts peuvent se produire dans n'importe quel groupe.", fb: "Une petite part demande quand même assez de membres ; dans un groupe de 20, la plus petite part qu'un élève peut former est 5 %." },
+      { t: "L'affirmation ne peut pas être exacte, car un pourcentage ne peut jamais être plus petit que 1 % dans aucune situation.", fb: "Les pourcentages de moins de 1 % existent pour de très petites parts de grands entiers ; la raison ici est la petite taille du groupe." },
+      { t: "L'affirmation peut être exacte, car les élèves qui ont choisi l'hiver sont comparés à un entier antérieur et peuvent le dépasser.", fb: "L'affirmation prend une part des 20 élèves sondés, pas une comparaison avec un entier antérieur." }
+    ], sol, { mode: "check-survey" });
+  }
+]), ["Demande-toi si le pourcentage compare à une quantité antérieure, qui peut être dépassée, ou s'il prend une partie d'un seul entier, et quelle est la taille de cet entier.", "Décide d'abord si le pourcentage dépasse 100 % ou est sous 1 %, puis vérifie l'affirmation par rapport à l'entier qu'elle utilise."]);
+
+// 32. L2, 3.2: read a fractional percent from full squares and part of one more square.
+// LEVELBASIS: u5-grid-partial-read=read a fractional percent from full squares and part of one more square (3.2)
+E("u5-grid-partial-read", 5, ["3.2"], 2, "gen", function () {
+  var fracs = [{ sn: 1, sd: 4, v: 0.25 }, { sn: 1, sd: 2, v: 0.5 }, { sn: 3, sd: 4, v: 0.75 }];
+  var f = pick(fracs), base = pick([0, 2, 5, 9, 14, 18, 23, 27, 32, 36, 41, 45, 53, 58, 64, 69, 73, 78, 84, 89]);
+  var p = base + f.v, pStr = fmtD(p, 2);
+  var d3v = f.v === 0.5 ? base + 0.25 : base + (1 - f.v);
+  var corr = pStr + " %";
+  var cands = [
+    { t: fmtD(base, 0) + " %", fb: "Cela compte seulement les carrés entiers ; une partie d'un autre carré est aussi ombragée." },
+    { t: fmtD(base + 1, 0) + " %", fb: "Cela arrondit la partie d'un carré à un carré entier ; seulement une partie en est ombragée." },
+    { t: fmtD(d3v, 2) + " %", fb: "Cela prend la mauvaise partie du carré supplémentaire ; compte les bandes ombragées par rapport à toutes les bandes de ce carré." }
+  ];
+  var ds = u5pick3(corr, cands);
+  var sol = "Chaque carré entier vaut 1 %, et l'autre carré est divisé en " + f.sd + " bandes égales dont " + f.sn + " sont ombragées : \\[ \\begin{aligned} \\text{pourcentage} &= " + base + "\\ \\% + " + FR(f.sn, f.sd) + " \\text{ de } 1\\ \\% \\\\ &= " + base + "\\ \\% + " + fmtD(f.v, 2) + "\\ \\% \\\\ &= " + pStr + "\\ \\% \\end{aligned} \\] Le pourcentage représenté est donc <b>" + corr + "</b>.";
+  var q = mcq("Le diagramme montre une grille de 100 carrés dont des carrés entiers sont ombragés, et un autre carré, montré plus grand, divisé en bandes égales dont certaines sont ombragées. Chaque carré entier vaut 1 %. Quel pourcentage est représenté ?", { t: corr, fb: "Exact : les carrés entiers donnent la partie entière et les bandes ombragées donnent la partie fractionnaire." }, ds, sol, { mode: "grid-partial", base: base, sn: f.sn, sd: f.sd });
+  q.figure = u5gridPartialSVG(base, f.sn, f.sd);
+  return q;
+}, ["Sépare le pourcentage en les carrés entiers et la partie d'un autre carré.", "Compte d'abord les carrés entiers ombragés ; chacun vaut 1 %."]);
+
+// 33. L2, 3.3: read a percent over 100 from two hundred grids.
+// LEVELBASIS: u5-grid-two-grids-read=read a percent over 100 from two hundred grids (3.3)
+E("u5-grid-two-grids-read", 5, ["3.3"], 2, "gen", function () {
+  var extra = ri(5, 95); if (extra === 50) extra = 54;
+  var p = 100 + extra;
+  var corr = fmtD(p, 0) + " %";
+  var cands = [
+    { t: fmtD(extra, 0) + " %", fb: "Cela compte seulement la deuxième grille ; la première grille est entièrement ombragée et compte pour 100 %." },
+    { t: fmtD(200, 0) + " %", fb: "Cela traite les deux grilles comme entièrement ombragées ; la deuxième grille n'est ombragée qu'en partie." },
+    { t: fmtD(100 + (100 - extra), 0) + " %", fb: "Cela ajoute la partie non ombragée de la deuxième grille ; compte plutôt les carrés ombragés de cette grille." }
+  ];
+  var ds = u5pick3(corr, cands);
+  var sol = "La première grille apporte 100 carrés ombragés et la deuxième grille en apporte " + extra + " : \\[ \\begin{aligned} \\text{pourcentage} &= 100\\ \\% + " + extra + "\\ \\% \\\\ &= " + p + "\\ \\% \\end{aligned} \\] Le pourcentage représenté est donc <b>" + corr + "</b>.";
+  var q = mcq("Le diagramme montre deux grilles de 100 carrés. La première grille est entièrement ombragée et la deuxième est ombragée en partie. Chaque grille vaut 100 %. Quel pourcentage les deux grilles représentent-elles ensemble ?", { t: corr, fb: "Exact : une grille pleine donne 100 % et les carrés ombragés de la deuxième grille ajoutent le reste." }, ds, sol, { mode: "grid-two", extra: extra });
+  q.figure = u5gridSVG(100) + u5gridSVG(extra);
+  return q;
+}, ["Compte d'abord les centaines entières, car chaque grille contient exactement 100 carrés.", "Détermine d'abord ce qu'apporte la grille entièrement ombragée."]);
+
+// 34. L2, 3.4: give a shaded grid part in decimal and fraction form as a pair.
+// LEVELBASIS: u5-grid-forms-pair=record a shaded grid part in decimal and fraction form (3.4)
+E("u5-grid-forms-pair", 5, ["3.4"], 2, "gen", function () {
+  var k = ri(4, 96); if (k === 50) k = 54;
+  var g = u5gcd(k, 100), fn = k / g, fd = 100 / g;
+  var u = 100 - k, gu = u5gcd(u, 100);
+  function pair(dec, frn, frd) { return fmtDF(dec, 2) + ", \\(" + FR(frn, frd) + "\\)"; }
+  var corr = pair(k / 100, fn, fd);
+  var cands = [
+    { t: pair(u / 100, u / gu, 100 / gu), fb: "Cette paire décrit les carrés non ombragés ; la question porte sur la partie ombragée." },
+    { t: pair(k / 100, 2 * k, 200), fb: "La fraction n'y est pas irréductible ; divise son numérateur et son dénominateur par leur facteur commun." },
+    { t: pair(k / 10, fn, fd), fb: "Le nombre décimal y est dix fois trop grand ; un comptage sur 100 se divise par 100 pour donner son nombre décimal." }
+  ];
+  var ds = u5pick3(corr, cands);
+  var sol = "Compte les carrés ombragés sur les 100 de la grille, puis convertis ce comptage : \\[ \\begin{aligned} \\text{nombre décimal} &= " + k + " \\div 100 = " + fmtDF(k / 100, 2) + " \\\\ \\text{fraction} &= " + FR(k, 100) + " = " + FR(fn, fd) + " \\end{aligned} \\] La partie ombragée sous forme décimale et sous forme de fraction est donc <b>" + corr + "</b>.";
+  var q = mcq("Le diagramme montre une grille de 100 carrés dont certains sont ombragés. Quelle paire donne la partie ombragée sous forme décimale et sous forme de fraction irréductible, dans cet ordre ?", { t: corr, fb: "Exact : le comptage sur 100 donne le nombre décimal, et la fraction se réduit à partir du même comptage." }, ds, sol, { mode: "grid-pair", k: k });
+  q.figure = u5gridSVG(k);
+  return q;
+}, ["Compte d'abord les carrés ombragés ; sur 100, ce comptage mène aux deux formes.", "Compte d'abord les carrés ombragés, puis divise par 100 pour le nombre décimal et réduis pour la fraction."]);
+
+// 35. L2, 3.6: express a decimal in percent and fraction form as a pair.
+// LEVELBASIS: u5-decimal-forms-pair=express a decimal in percent and fraction form together (3.6)
+E("u5-decimal-forms-pair", 5, ["3.6"], 2, "gen", function () {
+  var d = pick([8, 20, 25, 40, 50]), n = ri(1, 2 * d), att = 0;
+  while ((n % d === 0 || (n * 1000) % d !== 0) && att < 200) { n = ri(1, 2 * d); att++; }
+  if (n % d === 0 || (n * 1000) % d !== 0) { n = 3; d = 8; }
+  var v = n / d, pct = v * 100;
+  var g = u5gcd(n, d), fn = n / g, fd = d / g;
+  var vStr = fmtD(v, 3);
+  function pair(p, frn, frd) { return fmtD(p, 2) + " %, \\(" + FR(frn, frd) + "\\)"; }
+  var corr = pair(pct, fn, fd);
+  var cands = [
+    { t: pair(pct / 10, fn, fd), fb: "Le pourcentage y déplace la virgule d'une seule position ; un nombre décimal se multiplie par 100 pour donner son pourcentage." },
+    { t: pair(pct, fd, fn), fb: "La fraction y est renversée ; la valeur du nombre décimal va au numérateur, sur sa valeur de position." },
+    { t: pair(pct, 2 * n, 2 * d), fb: "La fraction n'y est pas irréductible ; divise son numérateur et son dénominateur par leur facteur commun." }
+  ];
+  var ds = u5pick3(corr, cands);
+  var sol = "Multiplie par 100 pour le pourcentage, et écris le nombre décimal comme fraction puis réduis-la : \\[ \\begin{aligned} " + vStr + " \\times 100 &= " + fmtD(pct, 2) + "\\ \\% \\\\ " + vStr + " &= " + FR(n, d) + " = " + FR(fn, fd) + " \\end{aligned} \\] La paire est donc <b>" + corr + "</b>.";
+  return mcq("Un rapport affirme que \\(" + vStr + "\\) des élèves d'une école prennent l'autobus. Quelle paire exprime cette quantité en pourcentage et sous forme de fraction irréductible, dans cet ordre ?", { t: corr, fb: "Exact : le pourcentage multiplie le nombre décimal par 100, et la fraction est la même valeur réduite." }, ds, sol, { mode: "decimal-pair", v: vStr });
+}, ["Un nombre décimal, un pourcentage et une fraction peuvent nommer la même quantité ; convertis dans chaque sens à partir du nombre décimal.", "Multiplie d'abord le nombre décimal par 100 pour le pourcentage, puis écris-le comme fraction et réduis."]);
+
+// 36. L2, 3.8: record a two-term ratio in colon form and in word form as a pair.
+// LEVELBASIS: u5-two-term-forms-pair=record a two-term ratio in colon form and in word form (3.8)
+E("u5-two-term-forms-pair", 5, ["3.8"], 2, "gen", function () {
+  var ctxs = [
+    { a: "compteurs rouges", b: "compteurs bleus" }, { a: "filles", b: "garçons" }, { a: "victoires", b: "défaites" },
+    { a: "pommes", b: "oranges" }, { a: "chiens", b: "chats" }, { a: "voitures", b: "camions" },
+    { a: "avants", b: "défenseurs" }, { a: "romans", b: "magazines" }
+  ];
+  var cx = pick(ctxs), a = ri(2, 15), b = ri(2, 15), att = 0;
+  while (u5gcd(a, b) !== 1 && att < 60) { a = ri(2, 15); b = ri(2, 15); att++; }
+  if (u5gcd(a, b) !== 1) { a = 3; b = 5; }
+  function pair(c1, c2, w1, w2) { return c1 + ":" + c2 + " et " + w1 + " à " + w2; }
+  var corr = pair(a, b, a, b);
+  var cands = [
+    { t: pair(b, a, b, a), fb: "Les deux formes y inversent l'ordre ; le rapport est demandé des " + cx.a + " aux " + cx.b + "." },
+    { t: pair(a, b, b, a), fb: "La forme avec deux-points est exacte, mais la forme avec des mots inverse l'ordre des deux groupes." },
+    { t: pair(a, a + b, a, a + b), fb: "Les deux formes y comparent le premier groupe au total ; la question demande les deux groupes l'un par rapport à l'autre." }
+  ];
+  var ds = u5pick3(corr, cands);
+  var sol = "Fais correspondre les comptages dans l'ordre nommé, dans les deux notations : \\[ \\begin{aligned} " + cx.a + " : " + cx.b + " &= " + a + " : " + b + " \\end{aligned} \\] La paire de formes est donc <b>" + corr + "</b>.";
+  return mcq("Un groupe compte " + a + " " + cx.a + " et " + b + " " + cx.b + ". Quelle paire note le rapport des " + cx.a + " aux " + cx.b + " avec deux-points et avec des mots, dans cet ordre ?", { t: corr, fb: "Exact : les deux formes gardent les comptages dans l'ordre où les groupes sont nommés." }, ds, sol, { mode: "two-term-pair", a: a, b: b });
+}, ["Un rapport garde l'ordre des groupes exactement comme ils sont nommés, dans chaque forme où il s'écrit.", "Écris d'abord le comptage du groupe nommé en premier, puis celui du groupe nommé en deuxième, dans les deux formes."]);
+
+// 37. L2, 3.9: express a three-term ratio in simplest form from counted amounts.
+// LEVELBASIS: u5-three-term-simplest=express a three-term ratio in simplest form from counted amounts (3.9)
+E("u5-three-term-simplest", 5, ["3.9"], 2, "gen", function () {
+  var ctxs = [
+    { n: ["peinture rouge", "peinture jaune", "peinture blanche"] }, { n: ["pièces de 5 cents", "pièces de 10 cents", "pièces de 25 cents"] },
+    { n: ["pommes", "poires", "prunes"] }, { n: ["tambours", "guitares", "violons"] },
+    { n: ["élèves de 7e année", "élèves de 8e année", "élèves de 9e année"] }, { n: ["sable", "gravier", "ciment"] }
+  ];
+  var cx = pick(ctxs);
+  var triples = [[2, 3, 5], [3, 4, 2], [4, 5, 3], [5, 3, 4], [2, 5, 3], [3, 5, 4], [5, 2, 3], [4, 3, 5]];
+  var tp = pick(triples), m = ri(2, 5);
+  var a = tp[0], b = tp[1], c = tp[2], A = a * m, B = b * m, C = c * m;
+  var corr = a + ":" + b + ":" + c;
+  var cands = [
+    { t: A + ":" + B + ":" + C, fb: "C'est le rapport avec les quantités comptées ; la question demande la forme irréductible, donc divise chaque terme par " + m + "." },
+    { t: c + ":" + b + ":" + a, fb: "Cela inverse l'ordre des groupes ; les termes doivent suivre l'ordre où les groupes sont nommés." },
+    { t: a + ":" + b + ":" + (a + b + c), fb: "Cela met le total des parties à la place du troisième groupe ; le troisième terme est le comptage du troisième groupe, réduit." }
+  ];
+  var ds = u5pick3(corr, cands);
+  var sol = "Note les comptages comme un rapport, puis divise chaque terme par leur facteur commun : \\[ \\begin{aligned} " + cx.n[0] + " : " + cx.n[1] + " : " + cx.n[2] + " &= " + A + " : " + B + " : " + C + " \\\\ &= " + corr.replace(/:/g, " : ") + " \\end{aligned} \\] Le rapport sous forme irréductible est donc <b>" + corr + "</b>.";
+  return mcq("Une collection compte " + A + " " + cx.n[0] + ", " + B + " " + cx.n[1] + " et " + C + " " + cx.n[2] + ". Quel est le rapport des " + cx.n[0] + " aux " + cx.n[1] + " aux " + cx.n[2] + ", sous forme irréductible ?", { t: corr, fb: "Exact : les trois termes sont divisés par le même facteur commun et gardent leur ordre." }, ds, sol, { mode: "three-term-simplest", a: A, b: B, c: C });
+}, ["Un rapport à trois termes sous forme irréductible divise les trois termes par le même facteur commun.", "Écris d'abord le rapport avec les quantités comptées, dans l'ordre nommé."]);
+
+// 38. L2, 3.10: express both parts of a part-to-part ratio as part-to-whole fractions.
+// LEVELBASIS: u5-part-whole-pair=express both parts of a part-to-part ratio as part-to-whole fractions (3.10)
+E("u5-part-whole-pair", 5, ["3.10"], 2, "gen", function () {
+  var ctxs = [
+    { a: "compteurs rouges", b: "compteurs bleus" }, { a: "garçons", b: "filles" },
+    { a: "victoires", b: "défaites" }, { a: "livres de fiction", b: "livres documentaires" }
+  ];
+  var cx = pick(ctxs), a = ri(2, 14), b = ri(2, 14), att2 = 0;
+  while (a === b && att2 < 60) { b = ri(2, 14); att2++; }
+  if (a === b) b = a + 1;
+  var tot = a + b;
+  var ga = u5gcd(a, tot), gb = u5gcd(b, tot), gab = u5gcd(a, b);
+  var fa = "\\(" + FR(a / ga, tot / ga) + "\\)", fbk = "\\(" + FR(b / gb, tot / gb) + "\\)";
+  var corr = fa + " et " + fbk;
+  var cands = [
+    { t: fbk + " et " + fa, fb: "Cette paire donne d'abord la fraction du deuxième groupe ; la question demande les " + cx.a + " d'abord, puis les " + cx.b + "." },
+    { t: "\\(" + FR(a / gab, b / gab) + "\\) et " + fbk, fb: "La première fraction y est le rapport partie à partie écrit comme fraction ; une fraction partie à entier utilise le total comme dénominateur." },
+    { t: "\\(" + FR(2 * a, 2 * tot) + "\\) et \\(" + FR(2 * b, 2 * tot) + "\\)", fb: "Ces fractions ont les bonnes valeurs mais ne sont pas irréductibles ; divise chaque numérateur et dénominateur par leur facteur commun." }
+  ];
+  var ds = u5pick3(corr, cands);
+  var sol = "L'entier est la somme des deux parties, et chaque partie va sur cet entier : \\[ \\begin{aligned} \\text{entier} &= " + a + " + " + b + " = " + tot + " \\\\ " + cx.a + " &= " + FR(a, tot) + " = " + FR(a / ga, tot / ga) + " \\\\ " + cx.b + " &= " + FR(b, tot) + " = " + FR(b / gb, tot / gb) + " \\end{aligned} \\] Les fractions sont donc <b>" + corr + "</b>.";
+  return mcq("Le rapport des " + cx.a + " aux " + cx.b + " dans un ensemble est de " + a + ":" + b + ". Quelle fraction de l'ensemble entier forment les " + cx.a + ", et quelle fraction forment les " + cx.b + " ? Donne les deux fractions sous forme irréductible, dans cet ordre.", { t: corr, fb: "Exact : chaque partie est placée sur le total des deux parties et réduite." }, ds, sol, { mode: "part-whole-pair", a: a, b: b });
+}, ["Partie à entier veut dire que le dénominateur est la somme des deux parties, pour chaque partie séparément.", "Additionne d'abord les deux termes du rapport pour obtenir l'entier."]);
+
+// 39. L2, 3.12: identify a ratio in a real-life example, record it in simplest form and describe it.
+// LEVELBASIS: u5-identify-describe-ratio=identify a ratio in a real-life example, record it in simplest form and describe it (3.12)
+E("u5-identify-describe-ratio", 5, ["3.12"], 2, "gen", function () {
+  var ctxs = [
+    { s: "Un comptage à la cafétéria trouve {A} boîtes de jus et {B} cartons de lait sur la ligne du dîner.", a: "boîtes de jus", b: "cartons de lait" },
+    { s: "Un sondage sur les animaux compte {A} chiens et {B} chats dans un quartier.", a: "chiens", b: "chats" },
+    { s: "Un comptage dans un stationnement trouve {A} voitures et {B} camionnettes avant une partie.", a: "voitures", b: "camionnettes" },
+    { s: "Un inventaire de la bibliothèque de classe compte {A} albums et {B} romans sur une étagère.", a: "albums", b: "romans" },
+    { s: "Une cantine d'aréna vend {A} chocolats chauds et {B} thés pendant l'entracte.", a: "chocolats chauds", b: "thés" },
+    { s: "Un groupe de randonnée compte {A} adultes et {B} jeunes lors d'une sortie du samedi.", a: "adultes", b: "jeunes" }
+  ];
+  var cx = pick(ctxs);
+  var basePairs = [[2, 3], [3, 4], [4, 5], [5, 6], [3, 5], [5, 7], [2, 5], [4, 7], [5, 3], [7, 4], [3, 2], [5, 4]];
+  var bp = pick(basePairs), m = ri(2, 6), A = bp[0] * m, B = bp[1] * m;
+  function stmt(r1, r2, e1, e2) { return "Le rapport des " + cx.a + " aux " + cx.b + " est de " + r1 + ":" + r2 + ", ce qui veut dire que pour chaque " + e1 + " " + cx.a + ", il y a " + e2 + " " + cx.b + "."; }
+  var corr = stmt(bp[0], bp[1], bp[0], bp[1]);
+  var cands = [
+    { t: stmt(bp[0], bp[1], bp[1], bp[0]), fb: "Le rapport noté est exact, mais la description échange les deux groupes ; le premier nombre du rapport va avec le premier groupe." },
+    { t: stmt(A, B, A, B), fb: "Cet énoncé utilise les quantités comptées ; la question demande le rapport noté sous forme irréductible." },
+    { t: "Le rapport des " + cx.a + " aux " + cx.b + " est de " + bp[0] + ":" + (bp[0] + bp[1]) + ", ce qui veut dire que " + bp[0] + " articles sur chaque " + (bp[0] + bp[1]) + " comptés sont des " + cx.a + ".", fb: "Cela compare le premier groupe au total ; un rapport ici compare les deux groupes l'un à l'autre." }
+  ];
+  var ds = u5pick3(corr, cands);
+  var sol = "Note les comptages comme un rapport, divise les deux termes par leur facteur commun, et décris le résultat dans le même ordre : \\[ \\begin{aligned} " + cx.a + " : " + cx.b + " &= " + A + " : " + B + " \\\\ &= " + bp[0] + " : " + bp[1] + " \\end{aligned} \\] L'énoncé exact est donc : <b>" + corr + "</b>";
+  return mcq(cx.s.replace("{A}", A).replace("{B}", B) + " Quel énoncé note le rapport sous forme irréductible et le décrit exactement ?", { t: corr, fb: "Exact : le rapport est réduit, et la description garde les deux groupes dans le même ordre." }, ds, sol, { mode: "identify-describe", a: A, b: B });
+}, ["Les comptages de la vie réelle deviennent d'abord un rapport ; la forme irréductible divise les deux termes par le même nombre, et la description suit le même ordre.", "Écris d'abord le rapport avec les quantités comptées, dans l'ordre nommé."]);
+
+// 40. L2, 3.13, var: explain the meaning of a/b for a scaled batch in a context.
+// LEVELBASIS: u5-meaning-scaled-batch=explain the meaning of a/b for a scaled batch in a context (3.13)
+E("u5-meaning-scaled-batch", 5, ["3.13"], 2, "var", varset([
+  function () {
+    var sol = "Sous forme de rapport, les deux nombres comparent deux quantités distinctes, et un lot garde la comparaison quand les deux quantités sont multipliées par le même facteur : \\[ \\begin{aligned} " + FR(2, 3) + " &\\text{ veut dire } 2 \\text{ pour } 3, \\text{ et } 6 \\text{ pour } 9 \\text{ est cela multiplié par } 3 \\end{aligned} \\] L'explication est donc : <b>pour chaque 2 tasses de sirop, il y a 3 tasses d'eau, et 6 pour 9 garde cette comparaison</b>.";
+    return mcq("Dans un mélange de jus, le rapport du sirop à l'eau s'écrit \\(" + FR(2, 3) + "\\). Un grand lot du mélange utilise 6 tasses de sirop et 9 tasses d'eau. Quel énoncé explique ce que le rapport veut dire pour ce lot ?", { t: "Le rapport veut dire que pour chaque 2 tasses de sirop, il y a 3 tasses d'eau, et le lot garde cette comparaison : 6 pour 9, c'est 2 pour 3 multiplié par 3.", fb: "Exact : les quantités du lot sont les quantités du rapport multipliées par le même facteur, 3." }, [
+      { t: "Le rapport veut dire que le sirop forme 2 tasses sur chaque 5 tasses du lot entier, et le lot le montre parce que ses deux quantités donnent 15 tasses au total.", fb: "Cela lit la fraction comme partie à entier ; ici, les deux nombres comparent le sirop à l'eau directement." },
+      { t: "Le rapport veut dire que pour chaque 3 tasses de sirop, il y a 2 tasses d'eau, et le lot garde cette comparaison : 6 pour 9, c'est 3 pour 2 multiplié par 3.", fb: "Cela inverse les deux quantités ; le sirop est nommé en premier, donc sa quantité vient en premier dans la comparaison." },
+      { t: "Le rapport veut dire que pour chaque 2 tasses de sirop, il y a 3 tasses d'eau, donc un lot de 6 tasses de sirop demanderait 12 tasses d'eau pour le garder.", fb: "Multiplier par un facteur multiplie les deux quantités : 6 tasses de sirop vont avec 9 tasses d'eau, pas 12." }
+    ], sol, { mode: "meaning-batch-23" });
+  },
+  function () {
+    var sol = "La fraction compare le premier groupe au deuxième groupe, et le groupe d'entraînement multiplie les deux nombres par 3 : \\[ \\begin{aligned} " + FR(4, 5) + " &\\text{ veut dire } 4 \\text{ pour } 5, \\text{ et } 12 \\text{ pour } 15 \\text{ est cela multiplié par } 3 \\end{aligned} \\] L'explication est donc : <b>pour chaque 4 garçons, il y a 5 filles, et 12 pour 15 garde cette comparaison</b>.";
+    return mcq("À un entraînement, le rapport des garçons aux filles s'écrit \\(" + FR(4, 5) + "\\). Un groupe d'entraînement compte 12 garçons et 15 filles. Quel énoncé explique ce que le rapport veut dire pour ce groupe ?", { t: "Le rapport veut dire que pour chaque 4 garçons à l'entraînement, il y a 5 filles à l'entraînement, et le groupe garde cette comparaison : 12 pour 15, c'est 4 pour 5 multiplié par 3.", fb: "Exact : les quantités du groupe sont les quantités du rapport multipliées par le même facteur, 3." }, [
+      { t: "Le rapport veut dire que les garçons forment 4 élèves sur chaque 9 élèves du groupe entier, et le groupe le montre parce que ses deux quantités donnent 27 élèves au total.", fb: "Cela lit la fraction comme partie à entier ; ici, les nombres comparent les deux groupes l'un à l'autre." },
+      { t: "Le rapport veut dire que pour chaque 5 garçons à l'entraînement, il y a 4 filles à l'entraînement, et le groupe garde cette comparaison : 12 pour 15, c'est 5 pour 4 multiplié par 3.", fb: "Cela inverse les groupes ; les garçons sont nommés en premier, donc leur nombre vient en premier dans la comparaison." },
+      { t: "Le rapport veut dire que pour chaque 4 garçons à l'entraînement, il y a 5 filles à l'entraînement, donc un groupe de 12 garçons demanderait 20 filles pour le garder.", fb: "Multiplier par un facteur multiplie les deux quantités : 12 garçons vont avec 15 filles, pas 20." }
+    ], sol, { mode: "meaning-batch-45" });
+  },
+  function () {
+    var sol = "Une fraction de rapport garde les deux quantités et l'ordre où elles sont nommées, et le lot multiplie les deux par 3 : \\[ \\begin{aligned} " + FR(5, 2) + " &\\text{ veut dire } 5 \\text{ pour } 2, \\text{ et } 15 \\text{ pour } 6 \\text{ est cela multiplié par } 3 \\end{aligned} \\] L'explication est donc : <b>pour chaque 5 tasses de farine, il y a 2 tasses de sucre, et 15 pour 6 garde cette comparaison</b>.";
+    return mcq("Dans une recette, le rapport de la farine au sucre s'écrit \\(" + FR(5, 2) + "\\). Un grand lot utilise 15 tasses de farine et 6 tasses de sucre. Quel énoncé explique ce que le rapport veut dire pour ce lot ?", { t: "Le rapport veut dire que pour chaque 5 tasses de farine, il y a 2 tasses de sucre, et le lot garde cette comparaison : 15 pour 6, c'est 5 pour 2 multiplié par 3.", fb: "Exact : les quantités du lot sont les quantités du rapport multipliées par le même facteur, 3." }, [
+      { t: "Le rapport veut dire que la farine forme 5 tasses sur chaque 7 tasses du lot entier, et le lot le montre parce que ses deux quantités donnent 21 tasses au total.", fb: "Cela lit la fraction comme partie à entier ; ici, les nombres comparent les deux ingrédients l'un à l'autre." },
+      { t: "Le rapport veut dire que pour chaque 2 tasses de farine, il y a 5 tasses de sucre, et le lot garde cette comparaison : 15 pour 6, c'est 2 pour 5 multiplié par 3.", fb: "Cela inverse les ingrédients ; la farine est nommée en premier dans le rapport, donc sa quantité vient en premier." },
+      { t: "Le rapport veut dire que pour chaque 5 tasses de farine, il y a 2 tasses de sucre, donc un lot de 15 tasses de farine demanderait 8 tasses de sucre pour le garder.", fb: "Multiplier par un facteur multiplie les deux quantités : 15 tasses de farine vont avec 6 tasses de sucre, pas 8." }
+    ], sol, { mode: "meaning-batch-52" });
+  },
+  function () {
+    var sol = "Chaque nombre du rapport appartient à une des deux couleurs comparées, et le bac multiplie les deux nombres par 4 : \\[ \\begin{aligned} " + FR(3, 4) + " &\\text{ veut dire } 3 \\text{ pour } 4, \\text{ et } 12 \\text{ pour } 16 \\text{ est cela multiplié par } 4 \\end{aligned} \\] L'explication est donc : <b>pour chaque 3 compteurs rouges, il y a 4 compteurs bleus, et 12 pour 16 garde cette comparaison</b>.";
+    return mcq("Dans un bac, le rapport des compteurs rouges aux compteurs bleus s'écrit \\(" + FR(3, 4) + "\\). Un plus grand bac compte 12 compteurs rouges et 16 compteurs bleus. Quel énoncé explique ce que le rapport veut dire pour ce bac ?", { t: "Le rapport veut dire que pour chaque 3 compteurs rouges, il y a 4 compteurs bleus, et le bac garde cette comparaison : 12 pour 16, c'est 3 pour 4 multiplié par 4.", fb: "Exact : les quantités du bac sont les quantités du rapport multipliées par le même facteur, 4." }, [
+      { t: "Le rapport veut dire que les compteurs rouges forment 3 compteurs sur chaque 7 compteurs du bac entier, et le bac le montre parce que ses deux quantités donnent 28 compteurs au total.", fb: "Cela lit la fraction comme partie à entier ; le 4 ici est le comptage des bleus, pas une partie d'un total de 7." },
+      { t: "Le rapport veut dire que pour chaque 4 compteurs rouges, il y a 3 compteurs bleus, et le bac garde cette comparaison : 12 pour 16, c'est 4 pour 3 multiplié par 4.", fb: "Cela inverse les couleurs ; le rouge est nommé en premier, donc son comptage vient en premier dans la comparaison." },
+      { t: "Le rapport veut dire que pour chaque 3 compteurs rouges, il y a 4 compteurs bleus, donc un bac de 12 compteurs rouges demanderait 20 compteurs bleus pour le garder.", fb: "Multiplier par un facteur multiplie les deux quantités : 12 compteurs rouges vont avec 16 compteurs bleus, pas 20." }
+    ], sol, { mode: "meaning-batch-34" });
+  }
+]), ["Dans un rapport, une fraction compare deux quantités l'une à l'autre, et un plus grand lot garde la comparaison quand les deux quantités sont multipliées par le même facteur.", "Nomme d'abord à quelle quantité chaque nombre du rapport appartient, puis vérifie le lot par rapport à cette comparaison."]);
+
+// 41. L2, 3.14, var: provide a context where a/b represents a rate, with the amount for one unit.
+// LEVELBASIS: u5-rate-context-unit=provide a context for a/b as a rate and state the amount for one unit (3.14)
+E("u5-rate-context-unit", 5, ["3.14"], 2, "var", varset([
+  function () {
+    var sol = "Un taux compare des quantités dans deux unités différentes, et la quantité pour une unité vient d'une division : \\[ \\begin{aligned} " + FR(5, 2) + " &\\text{ comme taux lie } 5 \\text{ cm à } 2 \\text{ semaines, et } 5 \\div 2 = 2{,}5 \\text{ cm pour une semaine} \\end{aligned} \\] La réponse est donc : <b>une plante qui pousse de 5 cm en 2 semaines, à 2,5 cm pour une semaine</b>.";
+    return mcq("Dans quel contexte \\(" + FR(5, 2) + "\\) représente-t-il un taux, et quelle est la quantité pour une unité dans ce contexte ?", { t: "Une plante pousse de 5 cm en 2 semaines. La quantité pour une semaine est de 2,5 cm.", fb: "Exact : les centimètres et les semaines sont des unités différentes, et 5 divisé par 2 donne la croissance pour une semaine." }, [
+      { t: "Une plante pousse de 5 cm en 2 semaines. La quantité pour une semaine est de 7 cm.", fb: "Le contexte est un taux, mais la quantité pour une semaine vient de 5 divisé par 2, pas de leur addition." },
+      { t: "Une étagère contient 5 jeux de société pour chaque 2 jeux de cartes. La quantité pour une semaine est de 2,5 cm.", fb: "Les deux quantités y comptent des jeux, le même genre, donc cette comparaison est un rapport, pas un taux." },
+      { t: "Cinq des 2 pains cuits ont été vendus à midi. La quantité pour une semaine est de 2,5 cm.", fb: "Une partie ne peut pas être 5 de 2 pains de cette façon ; les nombres n'y forment pas un taux." }
+    ], sol, { mode: "rate-unit-52" });
+  },
+  function () {
+    var sol = "La distance comparée au temps est l'appariement de taux classique, et la quantité pour une unité vient d'une division : \\[ \\begin{aligned} " + FR(90, 2) + " &\\text{ comme taux lie } 90 \\text{ km à } 2 \\text{ h, et } 90 \\div 2 = 45 \\text{ km pour une heure} \\end{aligned} \\] La réponse est donc : <b>un autobus qui parcourt 90 km en 2 h, à 45 km pour une heure</b>.";
+    return mcq("Dans quel contexte \\(" + FR(90, 2) + "\\) représente-t-il un taux, et quelle est la quantité pour une unité dans ce contexte ?", { t: "Un autobus parcourt 90 km en 2 h. La quantité pour une heure est de 45 km.", fb: "Exact : les kilomètres et les heures sont des unités différentes, et 90 divisé par 2 donne la distance pour une heure." }, [
+      { t: "Un autobus parcourt 90 km en 2 h. La quantité pour une heure est de 92 km.", fb: "Le contexte est un taux, mais la quantité pour une heure vient de 90 divisé par 2, pas de leur addition." },
+      { t: "Un stationnement contient 90 voitures pour chaque 2 camions. La quantité pour une heure est de 45 km.", fb: "Les deux quantités y comptent des véhicules, le même genre, donc cette comparaison est un rapport, pas un taux." },
+      { t: "Quatre-vingt-dix des 2 traversiers étaient à l'heure aujourd'hui. La quantité pour une heure est de 45 km.", fb: "Une partie ne peut pas être 90 de 2 traversiers de cette façon ; les nombres n'y forment pas un taux." }
+    ], sol, { mode: "rate-unit-902" });
+  },
+  function () {
+    var sol = "L'argent gagné comparé au temps de travail forme un taux, et la quantité pour une unité vient d'une division : \\[ \\begin{aligned} " + FR(36, 3) + " &\\text{ comme taux lie } 36 \\text{ dollars à } 3 \\text{ h, et } 36 \\div 3 = 12 \\text{ dollars pour une heure} \\end{aligned} \\] La réponse est donc : <b>un travailleur qui gagne 36 $ en 3 h, à 12 dollars pour une heure</b>.";
+    return mcq("Dans quel contexte \\(" + FR(36, 3) + "\\) représente-t-il un taux, et quelle est la quantité pour une unité dans ce contexte ?", { t: "Un travailleur gagne 36 $ en 3 h de travail. La quantité pour une heure est de 12 dollars.", fb: "Exact : les dollars et les heures sont des unités différentes, et 36 divisé par 3 donne les gains pour une heure." }, [
+      { t: "Un travailleur gagne 36 $ en 3 h de travail. La quantité pour une heure est de 39 dollars.", fb: "Le contexte est un taux, mais la quantité pour une heure vient de 36 divisé par 3, pas de leur addition." },
+      { t: "Une étagère contient 36 romans pour chaque 3 biographies. La quantité pour une heure est de 12 dollars.", fb: "Les deux quantités y comptent des livres, le même genre, donc cette comparaison est un rapport, pas un taux." },
+      { t: "Trente-six des 3 quarts de travail d'un magasin sont des quarts de jour. La quantité pour une heure est de 12 dollars.", fb: "Une partie ne peut pas être 36 de 3 quarts de travail de cette façon ; les nombres n'y forment pas un taux." }
+    ], sol, { mode: "rate-unit-363" });
+  },
+  function () {
+    var sol = "Le volume comparé au temps forme un taux pour l'eau qui coule, et la quantité pour une unité vient d'une division : \\[ \\begin{aligned} " + FR(48, 4) + " &\\text{ comme taux lie } 48 \\text{ L à } 4 \\text{ min, et } 48 \\div 4 = 12 \\text{ L pour une minute} \\end{aligned} \\] La réponse est donc : <b>un boyau qui fournit 48 L en 4 min, à 12 L pour une minute</b>.";
+    return mcq("Dans quel contexte \\(" + FR(48, 4) + "\\) représente-t-il un taux, et quelle est la quantité pour une unité dans ce contexte ?", { t: "Un boyau fournit 48 L d'eau en 4 min. La quantité pour une minute est de 12 L.", fb: "Exact : les litres et les minutes sont des unités différentes, et 48 divisé par 4 donne le volume pour une minute." }, [
+      { t: "Un boyau fournit 48 L d'eau en 4 min. La quantité pour une minute est de 52 L.", fb: "Le contexte est un taux, mais la quantité pour une minute vient de 48 divisé par 4, pas de leur addition." },
+      { t: "Un parc de réservoirs compte 48 grands réservoirs pour chaque 4 petits réservoirs. La quantité pour une minute est de 12 L.", fb: "Les deux quantités y comptent des réservoirs, le même genre, donc cette comparaison est un rapport, pas un taux." },
+      { t: "Quarante-huit des 4 valves d'un tuyau sont ouvertes. La quantité pour une minute est de 12 L.", fb: "Une partie ne peut pas être 48 de 4 valves de cette façon ; les nombres n'y forment pas un taux." }
+    ], sol, { mode: "rate-unit-484" });
+  },
+  function () {
+    var sol = "Les pages comparées au temps forment un taux pour la vitesse de lecture, et la quantité pour une unité vient d'une division : \\[ \\begin{aligned} " + FR(15, 5) + " &\\text{ comme taux lie } 15 \\text{ pages à } 5 \\text{ min, et } 15 \\div 5 = 3 \\text{ pages pour une minute} \\end{aligned} \\] La réponse est donc : <b>un élève qui lit 15 pages en 5 min, à 3 pages pour une minute</b>.";
+    return mcq("Dans quel contexte \\(" + FR(15, 5) + "\\) représente-t-il un taux, et quelle est la quantité pour une unité dans ce contexte ?", { t: "Un élève lit 15 pages en 5 min. La quantité pour une minute est de 3 pages.", fb: "Exact : les pages et les minutes sont des unités différentes, et 15 divisé par 5 donne les pages pour une minute." }, [
+      { t: "Un élève lit 15 pages en 5 min. La quantité pour une minute est de 20 pages.", fb: "Le contexte est un taux, mais la quantité pour une minute vient de 15 divisé par 5, pas de leur addition." },
+      { t: "Un présentoir contient 15 livres à couverture rigide pour chaque 5 livres de poche. La quantité pour une minute est de 3 pages.", fb: "Les deux quantités y comptent des livres, le même genre, donc cette comparaison est un rapport, pas un taux." },
+      { t: "Quinze des 5 chapitres assignés étaient terminés. La quantité pour une minute est de 3 pages.", fb: "Une partie ne peut pas être 15 de 5 chapitres de cette façon ; les nombres n'y forment pas un taux." }
+    ], sol, { mode: "rate-unit-155" });
+  }
+]), ["Un contexte de taux apparie deux unités différentes, et la quantité pour une unité est la première quantité divisée par la deuxième.", "Vérifie d'abord les unités des deux nombres : des unités différentes pointent vers un taux."]);
+
+// 42. L2, 3.15, var: provide a context where a/b represents a ratio, with the same comparison in smaller numbers.
+// LEVELBASIS: u5-ratio-context-equivalent=provide a context for a/b as a ratio and give the same comparison in smaller numbers (3.15)
+E("u5-ratio-context-equivalent", 5, ["3.15"], 2, "var", varset([
+  function () {
+    var sol = "Un rapport compare deux quantités distinctes du même genre, et diviser les deux termes par leur facteur commun donne la même comparaison en plus petits nombres : \\[ \\begin{aligned} " + FR(6, 4) + " &\\text{ comme rapport veut dire } 6 \\text{ pour } 4, \\text{ la même chose que } 3 \\text{ pour } 2 \\end{aligned} \\] La réponse est donc : <b>un bac avec 6 stylos rouges pour chaque 4 stylos bleus, la même comparaison que 3 pour 2</b>.";
+    return mcq("Dans quel contexte \\(" + FR(6, 4) + "\\) représente-t-il un rapport, et quelle comparaison en plus petits nombres est le même rapport ?", { t: "Un bac contient 6 stylos rouges pour chaque 4 stylos bleus. La même comparaison en plus petits nombres est 3 stylos rouges pour chaque 2 stylos bleus.", fb: "Exact : deux groupes sont comparés, et diviser les deux termes par 2 garde la même comparaison." }, [
+      { t: "Un bac contient 6 stylos rouges pour chaque 4 stylos bleus. La même comparaison en plus petits nombres est 2 stylos rouges pour chaque 3 stylos bleus.", fb: "Le contexte est un rapport, mais la comparaison en plus petits nombres inverse les deux groupes ; divise les deux termes par 2 dans le même ordre." },
+      { t: "Six des 10 stylos d'un tiroir sont des stylos rouges. La même comparaison en plus petits nombres est 3 stylos rouges pour chaque 2 stylos bleus.", fb: "C'est une partie d'un seul entier de stylos dans un tiroir, une fraction partie à entier, pas une comparaison de deux groupes." },
+      { t: "Une voiture parcourt 6 km en 4 minutes sur une route vers la ville. La même comparaison en plus petits nombres est 3 stylos rouges pour chaque 2 stylos bleus.", fb: "Cela compare deux unités différentes, la distance et le temps, donc c'est une situation de taux, pas de rapport." }
+    ], sol, { mode: "ratio-equiv-64" });
+  },
+  function () {
+    var sol = "Les deux nombres doivent nommer deux groupes comparés, et diviser les deux termes par 2 donne la même comparaison : \\[ \\begin{aligned} " + FR(10, 6) + " &\\text{ comme rapport veut dire } 10 \\text{ pour } 6, \\text{ la même chose que } 5 \\text{ pour } 3 \\end{aligned} \\] La réponse est donc : <b>une étagère avec 10 romans pour chaque 6 bandes dessinées, la même comparaison que 5 pour 3</b>.";
+    return mcq("Dans quel contexte \\(" + FR(10, 6) + "\\) représente-t-il un rapport, et quelle comparaison en plus petits nombres est le même rapport ?", { t: "Une étagère contient 10 romans pour chaque 6 bandes dessinées. La même comparaison en plus petits nombres est 5 romans pour chaque 3 bandes dessinées.", fb: "Exact : les romans et les bandes dessinées sont deux groupes comparés, et diviser les deux termes par 2 garde la comparaison." }, [
+      { t: "Une étagère contient 10 romans pour chaque 6 bandes dessinées. La même comparaison en plus petits nombres est 3 romans pour chaque 5 bandes dessinées.", fb: "Le contexte est un rapport, mais la comparaison en plus petits nombres inverse les deux groupes ; divise les deux termes par 2 dans le même ordre." },
+      { t: "Dix des 16 livres de l'étagère sont des romans. La même comparaison en plus petits nombres est 5 romans pour chaque 3 bandes dessinées.", fb: "C'est une partie d'une seule étagère entière de livres, une fraction partie à entier, pas une comparaison de deux groupes." },
+      { t: "Un boyau remplit 10 L en 6 minutes dans le jardin. La même comparaison en plus petits nombres est 5 romans pour chaque 3 bandes dessinées.", fb: "Cela compare des litres à des minutes, deux unités différentes, donc c'est une situation de taux, pas de rapport." }
+    ], sol, { mode: "ratio-equiv-106" });
+  },
+  function () {
+    var sol = "Les victoires et les défaites sont deux résultats distincts comparés, et diviser les deux termes par 3 donne la même comparaison : \\[ \\begin{aligned} " + FR(9, 6) + " &\\text{ comme rapport veut dire } 9 \\text{ pour } 6, \\text{ la même chose que } 3 \\text{ pour } 2 \\end{aligned} \\] La réponse est donc : <b>une équipe avec 9 victoires pour chaque 6 défaites, la même comparaison que 3 pour 2</b>.";
+    return mcq("Dans quel contexte \\(" + FR(9, 6) + "\\) représente-t-il un rapport, et quelle comparaison en plus petits nombres est le même rapport ?", { t: "Une équipe compte 9 victoires pour chaque 6 défaites cette saison. La même comparaison en plus petits nombres est 3 victoires pour chaque 2 défaites.", fb: "Exact : les victoires et les défaites sont deux comptages comparés, et diviser les deux termes par 3 garde la comparaison." }, [
+      { t: "Une équipe compte 9 victoires pour chaque 6 défaites cette saison. La même comparaison en plus petits nombres est 2 victoires pour chaque 3 défaites.", fb: "Le contexte est un rapport, mais la comparaison en plus petits nombres inverse les deux résultats ; divise les deux termes par 3 dans le même ordre." },
+      { t: "Neuf des 15 parties jouées par l'équipe étaient des victoires. La même comparaison en plus petits nombres est 3 victoires pour chaque 2 défaites.", fb: "C'est une partie d'une seule saison entière de parties, une fraction partie à entier, pas une comparaison de deux groupes." },
+      { t: "Une surfaceuse couvre 9 m en 6 secondes sur la glace. La même comparaison en plus petits nombres est 3 victoires pour chaque 2 défaites.", fb: "Cela compare des mètres à des secondes, deux unités différentes, donc c'est une situation de taux, pas de rapport." }
+    ], sol, { mode: "ratio-equiv-96" });
+  },
+  function () {
+    var sol = "Deux types de plantes dans le même jardin sont comparés directement, et diviser les deux termes par 4 donne la même comparaison : \\[ \\begin{aligned} " + FR(8, 4) + " &\\text{ comme rapport veut dire } 8 \\text{ pour } 4, \\text{ la même chose que } 2 \\text{ pour } 1 \\end{aligned} \\] La réponse est donc : <b>un jardin avec 8 rosiers pour chaque 4 plaques de tulipes, la même comparaison que 2 pour 1</b>.";
+    return mcq("Dans quel contexte \\(" + FR(8, 4) + "\\) représente-t-il un rapport, et quelle comparaison en plus petits nombres est le même rapport ?", { t: "Un jardin compte 8 rosiers pour chaque 4 plaques de tulipes. La même comparaison en plus petits nombres est 2 rosiers pour chaque 1 plaque de tulipes.", fb: "Exact : deux groupes de plantes sont comparés, et diviser les deux termes par 4 garde la comparaison." }, [
+      { t: "Un jardin compte 8 rosiers pour chaque 4 plaques de tulipes. La même comparaison en plus petits nombres est 1 rosier pour chaque 2 plaques de tulipes.", fb: "Le contexte est un rapport, mais la comparaison en plus petits nombres inverse les deux groupes ; divise les deux termes par 4 dans le même ordre." },
+      { t: "Huit des 12 plantations du jardin sont des rosiers. La même comparaison en plus petits nombres est 2 rosiers pour chaque 1 plaque de tulipes.", fb: "C'est une partie d'un seul jardin entier, une fraction partie à entier, pas une comparaison de deux groupes." },
+      { t: "Il tombe 8 cm de pluie en 4 heures pendant une tempête. La même comparaison en plus petits nombres est 2 rosiers pour chaque 1 plaque de tulipes.", fb: "Cela compare des centimètres à des heures, deux unités différentes, donc c'est une situation de taux, pas de rapport." }
+    ], sol, { mode: "ratio-equiv-84" });
+  },
+  function () {
+    var sol = "Deux types de chansons dans la même liste sont comparés l'un à l'autre, et diviser les deux termes par 3 donne la même comparaison : \\[ \\begin{aligned} " + FR(12, 9) + " &\\text{ comme rapport veut dire } 12 \\text{ pour } 9, \\text{ la même chose que } 4 \\text{ pour } 3 \\end{aligned} \\] La réponse est donc : <b>une liste de lecture avec 12 chansons rock pour chaque 9 chansons pop, la même comparaison que 4 pour 3</b>.";
+    return mcq("Dans quel contexte \\(" + FR(12, 9) + "\\) représente-t-il un rapport, et quelle comparaison en plus petits nombres est le même rapport ?", { t: "Une liste de lecture compte 12 chansons rock pour chaque 9 chansons pop. La même comparaison en plus petits nombres est 4 chansons rock pour chaque 3 chansons pop.", fb: "Exact : les chansons rock et pop sont deux groupes comparés, et diviser les deux termes par 3 garde la comparaison." }, [
+      { t: "Une liste de lecture compte 12 chansons rock pour chaque 9 chansons pop. La même comparaison en plus petits nombres est 3 chansons rock pour chaque 4 chansons pop.", fb: "Le contexte est un rapport, mais la comparaison en plus petits nombres inverse les deux groupes ; divise les deux termes par 3 dans le même ordre." },
+      { t: "Douze des 21 chansons d'un album sont des chansons rock. La même comparaison en plus petits nombres est 4 chansons rock pour chaque 3 chansons pop.", fb: "C'est une partie d'un seul album entier, une fraction partie à entier, pas une comparaison de deux groupes." },
+      { t: "Un haut-parleur joue 12 chansons en 9 minutes lors d'une danse à l'école. La même comparaison en plus petits nombres est 4 chansons rock pour chaque 3 chansons pop.", fb: "Cela compare des chansons à des minutes, deux unités différentes, donc c'est une situation de taux, pas de rapport." }
+    ], sol, { mode: "ratio-equiv-129" });
+  }
+]), ["Un contexte de rapport compare deux quantités distinctes, et le même rapport en plus petits nombres divise les deux termes par leur facteur commun.", "Vérifie d'abord ce que les deux nombres décrivent : deux groupes, un seul entier, ou deux unités différentes."]);
+
+// 43. L2, 3.16: express a rate with symbols and state the amount for one unit.
+// LEVELBASIS: u5-express-rate-pair=express a rate with symbols and state the amount for one unit (3.16)
+E("u5-express-rate-pair", 5, ["3.16"], 2, "gen", function () {
+  var tmpls = [
+    { desc: "Un autobus parcourt {A} km en {B} h", u1: "km", u2: "h", w1: "kilomètres", w2: "heure", ur: [15, 40], br: [2, 3, 4, 5, 6, 8, 10] },
+    { desc: "Un robinet remplit {A} L en {B} min", u1: "L", u2: "min", w1: "litres", w2: "minute", ur: [5, 25], br: [2, 3, 4, 5, 6, 8, 10] },
+    { desc: "Un travailleur gagne {A} $ en {B} h", u1: "$", u2: "h", w1: "dollars", w2: "heure", ur: [8, 20], br: [2, 3, 4, 5, 6, 8, 10] },
+    { desc: "Une imprimante imprime {A} pages en {B} min", u1: "pages", u2: "min", w1: "pages", w2: "minute", ur: [10, 40], br: [2, 3, 4, 5, 6, 8, 10] },
+    { desc: "Un traversier transporte {A} passagers en {B} courses", u1: "passagers", u2: "courses", w1: "passagers", w2: "course", ur: [20, 45], br: [2, 3, 4, 5, 6, 8, 10] },
+    { desc: "Un cœur bat {A} fois en {B} min", u1: "battements", u2: "min", w1: "battements", w2: "minute", ur: [40, 80], br: [2, 3, 4, 5] },
+    { desc: "La neige tombe de {A} cm en {B} h", u1: "cm", u2: "h", w1: "centimètres", w2: "heure", ur: [2, 6], br: [2, 3, 4, 5, 6] }
+  ];
+  var t = pick(tmpls), B = pick(t.br), u = ri(t.ur[0], t.ur[1]), A = u * B;
+  var desc = t.desc.replace("{A}", A).replace("{B}", B);
+  var sym = A + " " + t.u1 + "/" + B + " " + t.u2;
+  var unitStmt = u + " " + t.w1 + " par " + t.w2;
+  var corr = sym + "; " + unitStmt;
+  var cands = [
+    { t: sym + "; " + (u + B) + " " + t.w1 + " par " + t.w2, fb: "Les symboles sont exacts, mais la quantité pour une " + t.w2 + " vient de " + A + " divisé par " + B + ", ce qui donne " + u + "." },
+    { t: B + " " + t.u2 + "/" + A + " " + t.u1 + "; " + unitStmt, fb: "Cela inverse le taux dans ses symboles ; la quantité mesurée va en premier et l'unité par rapport à laquelle elle est mesurée va en deuxième." },
+    { t: A + ":" + B + "; " + unitStmt, fb: "C'est la notation de rapport pour deux quantités du même genre ; un taux garde ses deux unités écrites dans ses symboles." }
+  ];
+  var ds = u5pick3(corr, cands);
+  var sol = "Un taux joint une quantité à l'unité par rapport à laquelle elle est mesurée, et la division donne la quantité pour une unité : \\[ \\begin{aligned} \\text{taux} &= " + A + " \\text{ " + t.w1 + " par } " + B + " \\text{ " + t.w2 + "} \\\\ \\text{pour une " + t.w2 + "} &= " + A + " \\div " + B + " = " + u + " \\text{ " + t.w1 + "} \\end{aligned} \\] La paire est donc <b>" + corr + "</b>.";
+  return mcq(desc + ". Quelle paire note ce taux avec des symboles et donne la quantité pour une " + t.w2 + " ?", { t: corr, fb: "Exact : les symboles gardent les deux unités dans l'ordre, et la quantité pour une unité vient de la division." }, ds, sol, { mode: "express-rate-pair", a: A, b: B });
+}, ["Un taux compare deux unités différentes, et les deux unités restent dans le taux écrit ; la quantité pour une unité est la première quantité divisée par la deuxième.", "Écris d'abord la quantité mesurée avec son unité, puis une barre oblique, puis la deuxième quantité avec son unité."]);
+
+// 44. L2, 3.17: identify a rate in a real-life example, record it with symbols and state the amount for one unit.
+// LEVELBASIS: u5-identify-rate-record=identify a rate in a real-life example, record it with symbols and state the amount for one unit (3.17)
+E("u5-identify-rate-record", 5, ["3.17"], 2, "gen", function () {
+  var tmpls = [
+    { s: "Maya a parcouru {A} km en {B} h sur un sentier côtier et a payé des droits de sentier de 12 $.", u1: "km", u2: "h", w1: "kilomètres", w2: "heure", ur: [6, 15], br: [2, 5] },
+    { s: "Une pompe a déplacé {A} L d'eau en {B} min pendant qu'une équipe de 6 travailleurs observait.", u1: "L", u2: "min", w1: "litres", w2: "minute", ur: [8, 30], br: [2, 6] },
+    { s: "Jonah a gagné {A} $ pour {B} h de travaux de jardinage et a acheté une collation de 9 $ par la suite.", u1: "$", u2: "h", w1: "dollars", w2: "heure", ur: [8, 20], br: [2, 6] },
+    { s: "Une imprimante a produit {A} pages en {B} min en utilisant 2 cartouches d'encre.", u1: "pages", u2: "min", w1: "pages", w2: "minute", ur: [10, 40], br: [2, 6] }
+  ];
+  var t = pick(tmpls), B = ri(t.br[0], t.br[1]), u = ri(t.ur[0], t.ur[1]), A = u * B;
+  var sym = A + " " + t.u1 + "/" + B + " " + t.u2;
+  var unitStmt = u + " " + t.w1 + " par " + t.w2;
+  var corr = sym + "; " + unitStmt;
+  var cands = [
+    { t: sym + "; " + (u + B) + " " + t.w1 + " par " + t.w2, fb: "Les symboles notent la bonne paire de quantités, mais la quantité pour une " + t.w2 + " est " + A + " divisé par " + B + ", ce qui donne " + u + "." },
+    { t: B + " " + t.u2 + "/" + A + " " + t.u1 + "; " + u + " " + t.w2 + " par " + t.w1, fb: "Cela inverse la comparaison ; la quantité gagnée, déplacée ou produite se décrit par rapport au temps qu'elle a pris." },
+    { t: A + " pour " + B + " comme rapport du même genre; " + unitStmt, fb: "Les deux quantités ici ont des unités différentes, donc ensemble elles forment un taux, pas un rapport du même genre." }
+  ];
+  var ds = u5pick3(corr, cands);
+  var sol = "Un taux est la paire de quantités aux unités différentes qui vont ensemble dans l'exemple ; note-le avec des symboles, puis divise pour la quantité pour une unité : \\[ \\begin{aligned} \\text{taux} &= " + sym + " \\\\ \\text{pour une " + t.w2 + "} &= " + A + " \\div " + B + " = " + u + " \\text{ " + t.w1 + "} \\end{aligned} \\] La ligne exacte est donc <b>" + corr + "</b>.";
+  return mcq(t.s.replace("{A}", A).replace("{B}", B) + " Quelle ligne note le taux avec des symboles et donne la quantité pour une " + t.w2 + " ?", { t: corr, fb: "Exact : ces deux quantités, aux unités différentes, forment le taux, et la quantité unitaire vient de leur division." }, ds, sol, { mode: "identify-rate-record", a: A, b: B });
+}, ["Un taux dans un exemple est une paire de quantités aux unités différentes qui vont ensemble ; une quantité seule n'est pas un taux.", "Cherche d'abord deux quantités mesurées dans des unités différentes qui décrivent la même activité."]);
+
+// 45. L2, 3.18, var: explain why writing a rate as a percent changes its meaning.
+// LEVELBASIS: u5-rate-percent-meaning=explain why writing a rate as a percent changes its meaning (3.18)
+E("u5-rate-percent-meaning", 5, ["3.18"], 2, "var", varset([
+  function () {
+    var sol = "Un pourcentage compare une partie à un entier mesuré dans la même unité, tandis que le taux de consommation garde deux unités différentes : \\[ \\begin{aligned} 8 \\text{ L}/100 \\text{ km} &\\text{ compare des L à des km} \\end{aligned} \\] L'écrire comme 8 % change donc son sens, car <b>8 % serait une partie d'un seul entier mesuré en litres, pas une comparaison de litres à des kilomètres</b>.";
+    return mcq("Une voiture consomme de l'essence à un taux de 8 L/100 km. Un élève note la consommation comme 8 %. Pourquoi l'écrire comme pourcentage change-t-il son sens ?", { t: "Comme pourcentage, 8 % voudrait dire 8 litres sur chaque 100 litres, une partie d'un seul entier ; le taux compare plutôt 8 litres à 100 kilomètres, deux unités différentes.", fb: "Exact : le pourcentage prendrait des litres comme partie de litres, tandis que le taux compare des litres à des kilomètres." }, [
+      { t: "Comme pourcentage, 8 % voudrait dire 8 kilomètres sur chaque 100 kilomètres, une partie d'un seul entier ; le taux compare plutôt 8 litres à 100 kilomètres, deux unités différentes.", fb: "Cela garde la deuxième unité du taux comme entier ; un pourcentage écrit à partir de ce taux se lirait sur la première quantité, les litres, et le changement de sens est la perte de la comparaison à deux unités." },
+      { t: "Cela ne change pas le sens, car le nombre 8 reste le même dans les deux formes et les unités peuvent être omises de la note.", fb: "Les unités font partie du sens : les enlever transforme une comparaison de deux unités en une part d'un seul entier." },
+      { t: "Un pourcentage avec le nombre 8 est toujours une quantité plus petite que le taux avec le même nombre, donc la valeur diminuerait.", fb: "La taille de la valeur n'est pas le problème ; un pourcentage et un taux comparent des genres de quantités différents." }
+    ], sol, { mode: "rate-pct-fuel" });
+  },
+  function () {
+    var sol = "Un pourcentage compare une partie à un entier mesuré dans la même unité, tandis qu'une vitesse garde deux unités différentes : \\[ \\begin{aligned} 60 \\text{ km/h} &\\text{ compare des km à des h} \\end{aligned} \\] L'écrire comme 60 % change donc son sens, car <b>60 % serait une partie d'un seul entier mesuré en kilomètres, pas une comparaison de kilomètres à des heures</b>.";
+    return mcq("Une vitesse est notée 60 km/h. Un élève note la vitesse comme 60 %. Pourquoi l'écrire comme pourcentage change-t-il son sens ?", { t: "Comme pourcentage, 60 % voudrait dire 60 kilomètres sur chaque 100 kilomètres, une partie d'un seul entier ; le taux compare plutôt 60 kilomètres à 1 heure, deux unités différentes.", fb: "Exact : le pourcentage prendrait des kilomètres comme partie de kilomètres, tandis que le taux compare des kilomètres à des heures." }, [
+      { t: "Comme pourcentage, 60 % voudrait dire 60 heures sur chaque 100 heures, une partie d'un seul entier ; le taux compare plutôt 60 kilomètres à 1 heure, deux unités différentes.", fb: "Cela garde la deuxième unité du taux comme entier ; un pourcentage écrit à partir de ce taux se lirait sur la première quantité, les kilomètres, et le changement de sens est la perte de la comparaison à deux unités." },
+      { t: "Cela ne change pas le sens, car le nombre 60 reste le même dans les deux formes et les unités peuvent être omises de la note.", fb: "Les unités font partie du sens : les enlever transforme une comparaison de deux unités en une part d'un seul entier." },
+      { t: "Un pourcentage avec le nombre 60 est toujours une quantité plus petite que le taux avec le même nombre, donc la valeur diminuerait.", fb: "La taille de la valeur n'est pas le problème ; un pourcentage et un taux comparent des genres de quantités différents." }
+    ], sol, { mode: "rate-pct-speed" });
+  },
+  function () {
+    var sol = "Les dollars et les heures mesurent des choses différentes, donc aucun entier unique n'existe pour un pourcentage : \\[ \\begin{aligned} 15 \\text{ dollars/h} &\\text{ compare des dollars à des heures} \\end{aligned} \\] L'écrire comme 15 % change donc son sens, car <b>15 % serait une partie d'un seul entier mesuré en dollars, pas une comparaison de dollars à des heures</b>.";
+    return mcq("Un salaire est noté 15 $/h. Un élève note le salaire comme 15 %. Pourquoi l'écrire comme pourcentage change-t-il son sens ?", { t: "Comme pourcentage, 15 % voudrait dire 15 dollars sur chaque 100 dollars, une partie d'un seul entier ; le salaire compare plutôt 15 dollars à 1 heure, deux unités différentes.", fb: "Exact : le pourcentage prendrait des dollars comme partie de dollars, tandis que le salaire compare des dollars à des heures." }, [
+      { t: "Comme pourcentage, 15 % voudrait dire 15 heures sur chaque 100 heures, une partie d'un seul entier ; le salaire compare plutôt 15 dollars à 1 heure, deux unités différentes.", fb: "Cela garde la deuxième unité du taux comme entier ; un pourcentage écrit à partir de ce taux se lirait sur la première quantité, les dollars, et le changement de sens est la perte de la comparaison à deux unités." },
+      { t: "Cela ne change pas le sens, car le nombre 15 reste le même dans les deux formes et les unités peuvent être omises de la note.", fb: "Les unités font partie du sens : les enlever transforme une comparaison de deux unités en une part d'un seul entier." },
+      { t: "Un pourcentage avec le nombre 15 est toujours une quantité plus petite que le taux avec le même nombre, donc la valeur diminuerait.", fb: "La taille de la valeur n'est pas le problème ; un pourcentage et un taux comparent des genres de quantités différents." }
+    ], sol, { mode: "rate-pct-wage" });
+  },
+  function () {
+    var sol = "Un prix par kilogramme lie l'argent à la masse, deux mesures différentes : \\[ \\begin{aligned} 4 \\text{ dollars/kg} &\\text{ compare des dollars à des kilogrammes} \\end{aligned} \\] L'écrire comme 4 % change donc son sens, car <b>4 % serait une partie d'un seul entier mesuré en dollars, pas une comparaison de dollars à des kilogrammes</b>.";
+    return mcq("Le fromage se vend 4 $/kg. Un élève note le prix comme 4 %. Pourquoi l'écrire comme pourcentage change-t-il son sens ?", { t: "Comme pourcentage, 4 % voudrait dire 4 dollars sur chaque 100 dollars, une partie d'un seul entier ; le prix compare plutôt 4 dollars à 1 kilogramme, deux unités différentes.", fb: "Exact : le pourcentage prendrait des dollars comme partie de dollars, tandis que le prix compare des dollars à des kilogrammes." }, [
+      { t: "Comme pourcentage, 4 % voudrait dire 4 kilogrammes sur chaque 100 kilogrammes, une partie d'un seul entier ; le prix compare plutôt 4 dollars à 1 kilogramme, deux unités différentes.", fb: "Cela garde la deuxième unité du taux comme entier ; un pourcentage écrit à partir de ce taux se lirait sur la première quantité, les dollars, et le changement de sens est la perte de la comparaison à deux unités." },
+      { t: "Cela ne change pas le sens, car le nombre 4 reste le même dans les deux formes et les unités peuvent être omises de la note.", fb: "Les unités font partie du sens : les enlever transforme une comparaison de deux unités en une part d'un seul entier." },
+      { t: "Un pourcentage avec le nombre 4 est toujours une quantité plus petite que le taux avec le même nombre, donc la valeur diminuerait.", fb: "La taille de la valeur n'est pas le problème ; un pourcentage et un taux comparent des genres de quantités différents." }
+    ], sol, { mode: "rate-pct-cheese" });
+  }
+]), ["Compare ce que chaque idée lie : un pourcentage lie une partie à un entier du même genre, un taux lie deux unités différentes.", "Énumère d'abord les deux unités du taux, puis demande-toi ce qu'un pourcentage avec le même nombre décrirait vraiment."]);

@@ -99,20 +99,21 @@ ok(placements === 109, "UNIT_IND has 109 placements, saw " + placements);
    No bank content was changed to fit this gate. */
 /* Pin update, November 27, 2026 (Jason's ruling on the D5 gap): u8-irregular-tessellate authored for indicator 10.5, which had no regular entry. Bank 289 to 290, Unit 8 32 to 33. The entry is SR only (no CRMARKS: its verdict options cannot be stripped to a written form). The coverage assertions below pass on 10.5 again. No bank content was changed to fit this gate. */
 /* Pin update, December 3, 2026 (Level 2 depth build, Unit 1): seven new Level 2 entries (u1-prime-factor-square, u1-factor-count, u1-two-squares-area, u1-root-between-conditions, u1-rounded-root-check, u1-squares-on-sides, u1-not-right-check), one for each Unit 1 code a single Level 1 entry carried (3.20, 5.1, 5.3, 6.31, 6.33, 9.1, 9.2). Bank 290 to 297, Unit 1 40 to 47, CR_MARKS 240 to 247, split 165/75 to 169/78. Values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-ok(BANK.length === 297, "bank registers 297 entries, saw " + BANK.length);
+/* Pin update, December 4, 2026 (Level 2 depth build, Unit 5, post-midterm queue): fifteen new Level 2 entries (u5-percent-check-context, u5-grid-partial-read, u5-grid-two-grids-read, u5-grid-forms-pair, u5-decimal-forms-pair, u5-two-term-forms-pair, u5-three-term-simplest, u5-part-whole-pair, u5-identify-describe-ratio, u5-meaning-scaled-batch, u5-rate-context-unit, u5-ratio-context-equivalent, u5-express-rate-pair, u5-identify-rate-record, u5-rate-percent-meaning), one for each Unit 5 code a single Level 1 entry carried (3.1, 3.2, 3.3, 3.4, 3.6, 3.8, 3.9, 3.10, 3.12, 3.13, 3.14, 3.15, 3.16, 3.17, 3.18). Bank 297 to 312, Unit 5 44 to 59, CR_MARKS 247 to 262, split 169/78 to 184/78. Values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+ok(BANK.length === 312, "bank registers 312 entries, saw " + BANK.length);
 const perUnit = {};
 BANK.forEach(e => { perUnit[e.unit] = (perUnit[e.unit] || 0) + 1; });
-const wantPerUnit = { 1: 47, 2: 46, 3: 36, 4: 30, 5: 44, 6: 35, 7: 26, 8: 33 };
+const wantPerUnit = { 1: 47, 2: 46, 3: 36, 4: 30, 5: 59, 6: 35, 7: 26, 8: 33 };
 Object.keys(wantPerUnit).forEach(u =>
   ok(perUnit[u] === wantPerUnit[u], "Unit " + u + " has " + wantPerUnit[u] + " entries, saw " + perUnit[u]));
 
 /* Pin update, November 20, 2026 (reverse bimodal registration, Grade 8): census pins updated to the bank after the registration of the 155 strippable entries (136 class a, 19 class b, 332 marks) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathematics 8: CR manifest 245 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-ok(Object.keys(CR).length === 247, "CR_MARKS manifest has 247 keys, saw " + Object.keys(CR).length);
+ok(Object.keys(CR).length === 262, "CR_MARKS manifest has 262 keys, saw " + Object.keys(CR).length);
 const ids = new Set(BANK.map(e => e.id));
 ok(Object.keys(CR).every(k => ids.has(k)), "every CR key is a bank entry id");
 const at2 = Object.values(CR).filter(v => v === 2).length;
 const at3 = Object.values(CR).filter(v => v === 3).length;
-ok(at2 === 169 && at3 === 78, "CR marks split 169 at 2 and 78 at 3 (169/78 since the December 3, 2026 Unit 1 Level 2 build), saw " + at2 + "/" + at3);
+ok(at2 === 184 && at3 === 78, "CR marks split 184 at 2 and 78 at 3 (184/78 since the December 4, 2026 Unit 5 Level 2 build), saw " + at2 + "/" + at3);
 
 const noHint = BANK.filter(e => !e.hint1 || e.hint1.length <= 3 || !e.hint2 || e.hint2.length <= 3).length;
 ok(noHint === 0, "every entry carries a non-empty hint1 and hint2, saw " + noHint + " without");

@@ -112,9 +112,10 @@ function checkFeedback(dom, d, tag) {
      removals; the three mean entries were already PK-flagged out of these
      counts). No bank content was changed to fit this gate. */
   /* Pin update, November 27, 2026: u8-irregular-tessellate authored for indicator 10.5 on Jason's ruling. BANK 289 to 290, Final preset pool 95 to 96, All preset pool 189 to 190 (the new entry is SR only, so the CR_MARKS count is unchanged). */
-  ok(ev(r.dom, "BANK.length") === 297, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
+  /* Pin update, December 4, 2026 (Level 2 depth build, Unit 5, post-midterm queue): fifteen new Level 2 entries, one for each Unit 5 code a single Level 1 entry carried. BANK 297 to 312, CR_MARKS 247 to 262, Final preset pool 96 to 111, All preset pool 197 to 212 (Unit 5 sits in the Final and All pools only, so the Mid pool is unchanged). No bank content was changed to fit this gate. */
+  ok(ev(r.dom, "BANK.length") === 312, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
 /* Pin update, November 20, 2026 (reverse bimodal registration, Grade 8): census pins updated to the bank after the registration of the 155 strippable entries (136 class a, 19 class b, 332 marks) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathematics 8: CR manifest 245 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 247, "course: CR_MARKS wired from the bank module (247 keys since the December 3, 2026 Unit 1 Level 2 build)");
+  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 262, "course: CR_MARKS wired from the bank module (262 keys since the December 4, 2026 Unit 5 Level 2 build)");
   ok(ev(r.dom, "BANK.every(function(e){return !!e.hint1 && !!e.hint2;})") === true, "course: every bank entry carries both hint stages in the shell");
   const labels = Array.prototype.slice.call(d.querySelectorAll("#unitGrid label")).map(l => l.textContent);
   ok(labels.length === 8, "course: eight unit checkboxes, saw " + labels.length);
@@ -141,12 +142,12 @@ function checkFeedback(dom, d, tag) {
   /* Pin update, November 26, 2026 (D4, Jason's ruling): u8-irregular-angle-num
      is prior knowledge (Math 7 guide, MA7.9.13) and is now PK-flagged, so it
      leaves the default pools: Final preset 98 to 97, All preset 193 to 192. */
-  ok((d.getElementById("poolInfo").textContent || "").includes("96 question templates"), "course: pool after Final preset is 95, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("111 question templates"), "course: pool after Final preset is 111, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ev(r.dom, "refreshFace()");
   ok(d.getElementById("faceScope").textContent === "End-of-course review: Units 5 to 8",
      "course: face scope for the final selection matches the standalone, saw: " + d.getElementById("faceScope").textContent);
   ev(r.dom, "document.getElementById('presetAll').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("197 question templates"), "course: pool after All preset is 197 with prior knowledge off (190 before the December 3, 2026 Unit 1 Level 2 build), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("212 question templates"), "course: pool after All preset is 212 with prior knowledge off (197 before the December 4, 2026 Unit 5 Level 2 build), saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ok(ev(r.dom, "Object.keys(REF_HTML).length") === 8, "course: per-unit reference panels for all eight units, saw " + ev(r.dom, "Object.keys(REF_HTML).length"));
   ok(ev(r.dom, "refPanelsHtml([1])").includes("Formulas and facts for Unit 1: Square Roots and the Pythagorean Theorem") && ev(r.dom, "refPanelsHtml([1])").includes("a perfect square is a whole number times itself"),
      "course: a Unit 1 selection shows its panel with the standalone's content");

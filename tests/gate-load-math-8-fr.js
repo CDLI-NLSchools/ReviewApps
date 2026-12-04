@@ -80,20 +80,21 @@ ok(placements === 109, "UNIT_IND has 109 placements, saw " + placements);
 
 /* Pin update, November 26, 2026 (French alignment with the English bank's guide-audit rulings): the five Unit 7 entries removed from the English bank the same day (D1 mean work: u7-missing-mean-value-gap, u7-mean-difference-gap, u7-combined-mean-gap; D2: u7-survey-scale-gap; D3: u7-expected-count-gap) are removed here too, so the bank registers 192 entries, Unit 7 has 18, and the CR manifest has 182 keys split 107 at 2 and 75 at 3. Values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
 /* Pin update, December 3, 2026 (Level 2 depth build, Unit 1, French mirror of the English build): the same seven new Level 2 entries (u1-prime-factor-square, u1-factor-count, u1-two-squares-area, u1-root-between-conditions, u1-rounded-root-check, u1-squares-on-sides, u1-not-right-check). Bank 193 to 200, Unit 1 27 to 34, CR_MARKS 182 to 189, split 107/75 to 111/78. Values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-ok(BANK.length === 200, "bank registers 200 entries, saw " + BANK.length);
+/* Pin update, December 4, 2026 (Level 2 depth build, Unit 5, French mirror of the English build): the same fifteen new Level 2 entries (u5-percent-check-context, u5-grid-partial-read, u5-grid-two-grids-read, u5-grid-forms-pair, u5-decimal-forms-pair, u5-two-term-forms-pair, u5-three-term-simplest, u5-part-whole-pair, u5-identify-describe-ratio, u5-meaning-scaled-batch, u5-rate-context-unit, u5-ratio-context-equivalent, u5-express-rate-pair, u5-identify-rate-record, u5-rate-percent-meaning). Bank 200 to 215, Unit 5 34 to 49, CR_MARKS 189 to 204, split 111/78 to 126/78. Values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+ok(BANK.length === 215, "bank registers 215 entries, saw " + BANK.length);
 const perUnit = {};
 BANK.forEach(e => { perUnit[e.unit] = (perUnit[e.unit] || 0) + 1; });
-const wantPerUnit = { 1: 34, 2: 22, 3: 23, 4: 23, 5: 34, 6: 21, 7: 18, 8: 25 };
+const wantPerUnit = { 1: 34, 2: 22, 3: 23, 4: 23, 5: 49, 6: 21, 7: 18, 8: 25 };
 Object.keys(wantPerUnit).forEach(u =>
   ok(perUnit[u] === wantPerUnit[u], "Unit " + u + " has " + wantPerUnit[u] + " entries, saw " + perUnit[u]));
 
 /* Pin update, November 20, 2026 (reverse bimodal registration, Grade 8): census pins updated to the bank after the registration of the 98 strippable entries (64 class a, 34 class b, 219 marks) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathématiques 8: CR manifest 187 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-ok(Object.keys(CR).length === 189, "CR_MARKS manifest has 189 keys, saw " + Object.keys(CR).length);
+ok(Object.keys(CR).length === 204, "CR_MARKS manifest has 204 keys, saw " + Object.keys(CR).length);
 const ids = new Set(BANK.map(e => e.id));
 ok(Object.keys(CR).every(k => ids.has(k)), "every CR key is a bank entry id");
 const at2 = Object.values(CR).filter(v => v === 2).length;
 const at3 = Object.values(CR).filter(v => v === 3).length;
-ok(at2 === 111 && at3 === 78, "CR marks split 111 at 2 and 78 at 3 (111/78 since the December 3, 2026 Unit 1 Level 2 build), saw " + at2 + "/" + at3);
+ok(at2 === 126 && at3 === 78, "CR marks split 126 at 2 and 78 at 3 (126/78 since the December 4, 2026 Unit 5 Level 2 build), saw " + at2 + "/" + at3);
 
 const noHint = BANK.filter(e => !e.hint1 || e.hint1.length <= 3 || !e.hint2 || e.hint2.length <= 3).length;
 ok(noHint === 0, "every entry carries a non-empty hint1 and hint2, saw " + noHint + " without");

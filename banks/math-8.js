@@ -2437,6 +2437,37 @@ E("u4-sa-missing-edge", 4, ["9.5"], 2, "gen", function(){
 // BIMODAL: u5-successive-percents=a
 // BIMODAL: u5-better-buy=a
 // BIMODAL: u5-mixed-forms-order=a
+// Level 2 depth build, December 4, 2026 (post-midterm queue): fifteen new Level 2 entries, one for each Unit 5 code that a single Level 1 entry carried (3.1, 3.2, 3.3, 3.4, 3.6, 3.8, 3.9, 3.10, 3.12, 3.13, 3.14, 3.15, 3.16, 3.17, 3.18).
+// CRMARKS: u5-percent-check-context=2
+// CRMARKS: u5-grid-partial-read=2
+// CRMARKS: u5-grid-two-grids-read=2
+// CRMARKS: u5-grid-forms-pair=2
+// CRMARKS: u5-decimal-forms-pair=2
+// CRMARKS: u5-two-term-forms-pair=2
+// CRMARKS: u5-three-term-simplest=2
+// CRMARKS: u5-part-whole-pair=2
+// CRMARKS: u5-identify-describe-ratio=2
+// CRMARKS: u5-meaning-scaled-batch=2
+// CRMARKS: u5-rate-context-unit=2
+// CRMARKS: u5-ratio-context-equivalent=2
+// CRMARKS: u5-express-rate-pair=2
+// CRMARKS: u5-identify-rate-record=2
+// CRMARKS: u5-rate-percent-meaning=2
+// BIMODAL: u5-percent-check-context=b
+// BIMODAL: u5-grid-partial-read=a
+// BIMODAL: u5-grid-two-grids-read=a
+// BIMODAL: u5-grid-forms-pair=a
+// BIMODAL: u5-decimal-forms-pair=a
+// BIMODAL: u5-two-term-forms-pair=a
+// BIMODAL: u5-three-term-simplest=a
+// BIMODAL: u5-part-whole-pair=a
+// BIMODAL: u5-identify-describe-ratio=b
+// BIMODAL: u5-meaning-scaled-batch=b
+// BIMODAL: u5-rate-context-unit=b
+// BIMODAL: u5-ratio-context-equivalent=b
+// BIMODAL: u5-express-rate-pair=b
+// BIMODAL: u5-identify-rate-record=b
+// BIMODAL: u5-rate-percent-meaning=b
 /* Unit 5: Percent, Ratio and Rate */
 // Unit 5: Percent, Ratio and Rate (Math 8, NL). Entries only; helpers prefixed u5.
 function u5gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
@@ -3268,6 +3299,444 @@ E("u5-mixed-forms-order", 5, ["3.5", "3.7"], 2, "gen", function () {
   var sol = "Convert every value to a decimal before ordering: \\[ \\begin{aligned} " + sorted.map(function (x) { return fmt(x.v, 2); }).join(" &< ") + " \\end{aligned} \\] So the order from least to greatest is <b>" + corr + "</b>.";
   return mcq("Which list orders the values from least to greatest? The values are " + listOf(labelled) + ".", { t: corr, fb: "Correct: after conversion to decimals, the values rise steadily in that order." }, ds, sol, { mode: "mixed-order", vals: sorted.map(function (x) { return x.v; }).join(",") });
 }, ["Values in different forms cannot be compared until they share one form.", "First convert the percent and the fraction into decimals, then sort all three decimals."]);
+
+// Level 2 depth build, December 4, 2026: one new Level 2 entry for each Unit 5 code that a single Level 1 entry carried (3.1, 3.2, 3.3, 3.4, 3.6, 3.8, 3.9, 3.10, 3.12, 3.13, 3.14, 3.15, 3.16, 3.17, 3.18), under Jason's parallel Level 2 lane (post-midterm queue).
+function u5gridPartialSVG(full, sn, sd) {
+  var cell = 17, s = '<svg xmlns="http://www.w3.org/2000/svg" width="262" height="196" viewBox="0 0 262 196" role="img" aria-label="Hundred grid with ' + full + ' squares shaded, and one more square split into ' + sd + ' equal strips with ' + sn + ' of them shaded">';
+  for (var r = 0; r < 10; r++) { for (var c = 0; c < 10; c++) { var idx = r * 10 + c; s += '<rect x="' + (1 + c * cell) + '" y="' + (1 + r * cell) + '" width="' + cell + '" height="' + cell + '" fill="' + (idx < full ? FIG_SHADE : "#ffffff") + '" stroke="' + FIG_INK + '" stroke-width="1"/>'; } }
+  var px = 186, py = 1, side = 68, sw = side / sd;
+  s += '<g data-strips="' + sd + '" data-shaded="' + sn + '">';
+  for (var i = 0; i < sd; i++) { s += '<rect x="' + (px + i * sw) + '" y="' + py + '" width="' + sw + '" height="' + side + '" fill="' + (i < sn ? FIG_SHADE : "#ffffff") + '" stroke="' + FIG_INK + '" stroke-width="1"/>'; }
+  s += '</g>';
+  s += _txt(px + side / 2, py + side + 16, "one more square", 11, false);
+  return s + '</svg>';
+}
+
+// 31. L2, 3.1, var: judge a stated extreme percent in context, with the reason.
+// LEVELBASIS: u5-percent-check-context=judge whether a stated percent over 100 or under 1 fits its context, with the reason (3.1)
+E("u5-percent-check-context", 5, ["3.1"], 2, "var", varset([
+  function () {
+    var sol = "A percent over 100% compares a new amount with an earlier whole, and the new amount can be larger: \\[ \\begin{aligned} 135\\% &> 100\\% \\end{aligned} \\] So the claim <b>can be correct, because the new population is compared with an earlier whole</b>.";
+    return mcq("A town report states: \"The population of the town this year is 135% of its population ten years ago.\" Which statement about this claim is correct?", { t: "The claim can be correct, because the new population is compared with an earlier whole and a percent can grow past that whole.", fb: "Correct: the comparison is with an earlier amount, and growth past that amount passes 100%." }, [
+      { t: "The claim cannot be correct, because a percent can never be greater than 100% in any situation where amounts are compared.", fb: "Percents over 100% do occur: they compare a new amount with an earlier whole it has grown past." },
+      { t: "The claim can be correct, because the new population is a part of the town's whole population and parts can pass 100%.", fb: "A part of one whole cannot pass 100%; this claim works because the comparison is with an earlier whole, not a part." },
+      { t: "The claim cannot be correct, because the population this year is part of one whole town and a part stays under 100%.", fb: "The claim does not take a part of the present town; it compares this year's population with the earlier population." }
+    ], sol, { mode: "check-growth" });
+  },
+  function () {
+    var sol = "The stops are part of the shots faced, one whole, so their share cannot pass 100%: \\[ \\begin{aligned} \\text{stops} &\\leq \\text{shots faced} \\end{aligned} \\] So the claim <b>cannot be correct, because a part cannot pass 100% of its whole</b>.";
+    return mcq("A game summary states: \"The goalie stopped 104% of the shots he faced in the game.\" Which statement about this claim is correct?", { t: "The claim cannot be correct, because the stops are part of the shots faced, and a part cannot pass 100% of its whole.", fb: "Correct: every stop is one of the shots faced, so the share of shots stopped is at most 100%." }, [
+      { t: "The claim can be correct, because a percent over 100% is allowed whenever two amounts in a game are compared.", fb: "A percent over 100% needs a comparison with an earlier or separate whole; here the stops are part of the very whole named." },
+      { t: "The claim cannot be correct, because a percent can never be greater than 100% in any situation at all.", fb: "Percents can pass 100% when a new amount is compared with an earlier whole; the reason here is that the stops are part of the shots." },
+      { t: "The claim can be correct, because the shots faced are compared with an earlier game and can grow past it.", fb: "The claim compares the stops with the shots in the same game, not with an earlier game." }
+    ], sol, { mode: "check-goalie" });
+  },
+  function () {
+    var sol = "A percent under 1% describes a very small part of a large whole: \\[ \\begin{aligned} 0\\% < 0.6\\% &< 1\\% \\end{aligned} \\] So the claim <b>can be correct, because 0.6% is a tiny share of a very large whole</b>.";
+    return mcq("A draw report states: \"About 0.6% of the 50 000 tickets sold across the province were sold in one small town.\" Which statement about this claim is correct?", { t: "The claim can be correct, because 0.6% is a tiny share of a very large whole, so a share under 1% can occur.", fb: "Correct: one small town can account for well under 1% of a province-wide total." }, [
+      { t: "The claim cannot be correct, because a percent can never be smaller than 1% in any situation where amounts are compared.", fb: "Percents under 1% do occur: they describe tiny shares of large wholes, like this one." },
+      { t: "The claim can be correct, because the tickets in the town are compared with an earlier whole and can grow past it.", fb: "Growing past an earlier whole explains percents over 100%, not a tiny share like this one." },
+      { t: "The claim cannot be correct, because a share of a whole must be at least 1% whenever the whole is counted in tickets.", fb: "A share can be any size; with 50 000 tickets, even a few hundred tickets are under 1%." }
+    ], sol, { mode: "check-draw" });
+  },
+  function () {
+    var sol = "With only 20 students, one student is already 5% of the group: \\[ \\begin{aligned} \\frac{1}{20} &= 5\\% \\end{aligned} \\] So the claim <b>cannot be correct, because no share under 1% can occur in a group of 20</b>.";
+    return mcq("A survey of 20 students reports: \"0.5% of the students chose winter as their favourite season.\" Which statement about this claim is correct?", { t: "The claim cannot be correct, because one student out of 20 is already 5%, so no share under 1% can occur.", fb: "Correct: the smallest possible share in a group of 20 is one student, which is 5%." }, [
+      { t: "The claim can be correct, because a percent under 1% describes a tiny share and tiny shares can occur in any group.", fb: "A tiny share still needs enough members; in a group of 20 the smallest share one student can make is 5%." },
+      { t: "The claim cannot be correct, because a percent can never be smaller than 1% in any situation at all.", fb: "Percents under 1% do occur for tiny shares of large wholes; the reason here is the small group size." },
+      { t: "The claim can be correct, because the students who chose winter are compared with an earlier whole and can grow past it.", fb: "The claim takes a share of the 20 students surveyed, not a comparison with an earlier whole." }
+    ], sol, { mode: "check-survey" });
+  }
+]), ["Ask whether the percent compares with an earlier amount, which can be passed, or takes part of one whole, and how large that whole is.", "First decide if the percent is over 100% or under 1%, then check the claim against the whole it uses."]);
+
+// 32. L2, 3.2: read a fractional percent from full squares and part of one more square.
+// LEVELBASIS: u5-grid-partial-read=read a fractional percent from full squares and part of one more square (3.2)
+E("u5-grid-partial-read", 5, ["3.2"], 2, "gen", function () {
+  var fracs = [{ sn: 1, sd: 4, v: 0.25 }, { sn: 1, sd: 2, v: 0.5 }, { sn: 3, sd: 4, v: 0.75 }];
+  var f = pick(fracs), base = pick([0, 2, 5, 9, 14, 18, 23, 27, 32, 36, 41, 45, 53, 58, 64, 69, 73, 78, 84, 89]);
+  var p = base + f.v, pStr = fmt(p, 2);
+  var d3v = f.v === 0.5 ? base + 0.25 : base + (1 - f.v);
+  var corr = pStr + "%";
+  var cands = [
+    { t: fmt(base, 0) + "%", fb: "That counts only the full squares; part of one more square is shaded too." },
+    { t: fmt(base + 1, 0) + "%", fb: "That rounds the part of a square up to a whole square; only part of it is shaded." },
+    { t: fmt(d3v, 2) + "%", fb: "That takes the wrong part of the extra square; count the shaded strips out of all the strips in that square." }
+  ];
+  var ds = u5pick3(corr, cands);
+  var sol = "Each full square is 1%, and the extra square is split into " + f.sd + " equal strips with " + f.sn + " of them shaded: \\[ \\begin{aligned} \\text{percent} &= " + base + "\\% + " + FR(f.sn, f.sd) + " \\text{ of } 1\\% \\\\ &= " + base + "\\% + " + fmt(f.v, 2) + "\\% \\\\ &= " + pStr + "\\% \\end{aligned} \\] So the percent represented is <b>" + corr + "</b>.";
+  var q = mcq("The diagram shows a 100-square grid with full squares shaded, and one more square, shown larger, split into equal strips with some strips shaded. Each full square stands for 1%. What percent is represented?", { t: corr, fb: "Correct: the full squares give the whole part and the shaded strips give the fractional part." }, ds, sol, { mode: "grid-partial", base: base, sn: f.sn, sd: f.sd });
+  q.figure = u5gridPartialSVG(base, f.sn, f.sd);
+  return q;
+}, ["Split the percent into the full squares and the part of one more square.", "First count the full shaded squares; each one is 1%."]);
+
+// 33. L2, 3.3: read a percent over 100 from two hundred grids.
+// LEVELBASIS: u5-grid-two-grids-read=read a percent over 100 from two hundred grids (3.3)
+E("u5-grid-two-grids-read", 5, ["3.3"], 2, "gen", function () {
+  var extra = ri(5, 95); if (extra === 50) extra = 54;
+  var p = 100 + extra;
+  var corr = p + "%";
+  var cands = [
+    { t: extra + "%", fb: "That counts only the second grid; the first grid is completely shaded and counts as 100%." },
+    { t: "200%", fb: "That treats both grids as completely shaded; the second grid is only partly shaded." },
+    { t: (100 + (100 - extra)) + "%", fb: "That adds the unshaded part of the second grid; count the shaded squares on that grid instead." }
+  ];
+  var ds = u5pick3(corr, cands);
+  var sol = "The first grid contributes 100 shaded squares and the second grid contributes " + extra + " shaded squares: \\[ \\begin{aligned} \\text{percent} &= 100\\% + " + extra + "\\% \\\\ &= " + p + "\\% \\end{aligned} \\] So the percent represented is <b>" + corr + "</b>.";
+  var q = mcq("The diagram shows two 100-square grids. The first grid is completely shaded and the second grid is partly shaded. Each grid stands for 100%. What percent do the two grids represent together?", { t: corr, fb: "Correct: a full grid gives 100% and the shaded squares on the second grid add the rest." }, ds, sol, { mode: "grid-two", extra: extra });
+  q.figure = u5gridSVG(100) + u5gridSVG(extra);
+  return q;
+}, ["Count off full hundreds first, because each grid holds exactly 100 squares.", "First work out what the completely shaded grid contributes."]);
+
+// 34. L2, 3.4: give a shaded grid part in decimal and fraction form as a pair.
+// LEVELBASIS: u5-grid-forms-pair=record a shaded grid part in decimal and fraction form (3.4)
+E("u5-grid-forms-pair", 5, ["3.4"], 2, "gen", function () {
+  var k = ri(4, 96); if (k === 50) k = 54;
+  var g = u5gcd(k, 100), fn = k / g, fd = 100 / g;
+  var u = 100 - k, gu = u5gcd(u, 100);
+  function pair(dec, frn, frd) { return fmtF(dec, 2) + ", \\(" + FR(frn, frd) + "\\)"; }
+  var corr = pair(k / 100, fn, fd);
+  var cands = [
+    { t: pair(u / 100, u / gu, 100 / gu), fb: "That pair describes the unshaded squares; the question asks about the shaded part." },
+    { t: pair(k / 100, 2 * k, 200), fb: "The fraction there is not in lowest terms; divide its numerator and denominator by their common factor." },
+    { t: pair(k / 10, fn, fd), fb: "The decimal there is ten times too large; a count out of 100 is divided by 100 to get its decimal." }
+  ];
+  var ds = u5pick3(corr, cands);
+  var sol = "Count the shaded squares out of the 100 on the grid, then convert that count: \\[ \\begin{aligned} \\text{decimal} &= " + k + " \\div 100 = " + fmtF(k / 100, 2) + " \\\\ \\text{fraction} &= " + FR(k, 100) + " = " + FR(fn, fd) + " \\end{aligned} \\] So the shaded part in decimal and fraction form is <b>" + corr + "</b>.";
+  var q = mcq("The diagram shows a 100-square grid with some squares shaded. Which pair gives the shaded part in decimal form and in fraction form in lowest terms, in that order?", { t: corr, fb: "Correct: the count out of 100 gives the decimal, and the fraction reduces from the same count." }, ds, sol, { mode: "grid-pair", k: k });
+  q.figure = u5gridSVG(k);
+  return q;
+}, ["Count the shaded squares first; out of 100, that count drives both forms.", "First count the shaded squares, then divide by 100 for the decimal and reduce for the fraction."]);
+
+// 35. L2, 3.6: express a decimal in percent and fraction form as a pair.
+// LEVELBASIS: u5-decimal-forms-pair=express a decimal in percent and fraction form together (3.6)
+E("u5-decimal-forms-pair", 5, ["3.6"], 2, "gen", function () {
+  var d = pick([8, 20, 25, 40, 50]), n = ri(1, 2 * d), att = 0;
+  while ((n % d === 0 || (n * 1000) % d !== 0) && att < 200) { n = ri(1, 2 * d); att++; }
+  if (n % d === 0 || (n * 1000) % d !== 0) { n = 3; d = 8; }
+  var v = n / d, pct = v * 100;
+  var g = u5gcd(n, d), fn = n / g, fd = d / g;
+  var vStr = fmt(v, 3);
+  function pair(p, frn, frd) { return fmt(p, 2) + "%, \\(" + FR(frn, frd) + "\\)"; }
+  var corr = pair(pct, fn, fd);
+  var cands = [
+    { t: pair(pct / 10, fn, fd), fb: "The percent there moves the decimal point one place only; a decimal is multiplied by 100 to get its percent." },
+    { t: pair(pct, fd, fn), fb: "The fraction there is flipped over; the decimal value belongs in the numerator over its place value." },
+    { t: pair(pct, 2 * n, 2 * d), fb: "The fraction there is not in lowest terms; divide its numerator and denominator by their common factor." }
+  ];
+  var ds = u5pick3(corr, cands);
+  var sol = "Multiply by 100 for the percent, and write the decimal as a fraction and reduce it: \\[ \\begin{aligned} " + vStr + " \\times 100 &= " + fmt(pct, 2) + "\\% \\\\ " + vStr + " &= " + FR(n, d) + " = " + FR(fn, fd) + " \\end{aligned} \\] So the pair is <b>" + corr + "</b>.";
+  return mcq("A report states that \\(" + vStr + "\\) of the students at a school ride the bus. Which pair expresses this amount in percent form and in fraction form in lowest terms, in that order?", { t: corr, fb: "Correct: the percent multiplies the decimal by 100, and the fraction is the same value reduced." }, ds, sol, { mode: "decimal-pair", v: vStr });
+}, ["A decimal, a percent and a fraction can all name the same amount; convert each way from the decimal.", "First multiply the decimal by 100 for the percent, then write it as a fraction and reduce."]);
+
+// 36. L2, 3.8: record a two-term ratio in colon form and in word form as a pair.
+// LEVELBASIS: u5-two-term-forms-pair=record a two-term ratio in colon form and in word form (3.8)
+E("u5-two-term-forms-pair", 5, ["3.8"], 2, "gen", function () {
+  var ctxs = [
+    { a: "red counters", b: "blue counters" }, { a: "girls", b: "boys" }, { a: "wins", b: "losses" },
+    { a: "apples", b: "oranges" }, { a: "dogs", b: "cats" }, { a: "cars", b: "trucks" },
+    { a: "forwards", b: "defenders" }, { a: "novels", b: "magazines" }
+  ];
+  var cx = pick(ctxs), a = ri(2, 15), b = ri(2, 15), att = 0;
+  while (u5gcd(a, b) !== 1 && att < 60) { a = ri(2, 15); b = ri(2, 15); att++; }
+  if (u5gcd(a, b) !== 1) { a = 3; b = 5; }
+  function pair(c1, c2, w1, w2) { return c1 + ":" + c2 + " and " + w1 + " to " + w2; }
+  var corr = pair(a, b, a, b);
+  var cands = [
+    { t: pair(b, a, b, a), fb: "Both forms there reverse the order; the ratio is asked as " + cx.a + " to " + cx.b + "." },
+    { t: pair(a, b, b, a), fb: "The colon form is right, but the word form reverses the order of the two groups." },
+    { t: pair(a, a + b, a, a + b), fb: "Both forms there compare the first group with the total; the question asks for the two groups with each other." }
+  ];
+  var ds = u5pick3(corr, cands);
+  var sol = "Match the counts in the order named, in both notations: \\[ \\begin{aligned} " + cx.a + " : " + cx.b + " &= " + a + " : " + b + " \\end{aligned} \\] So the pair of forms is <b>" + corr + "</b>.";
+  return mcq("A group has " + a + " " + cx.a + " and " + b + " " + cx.b + ". Which pair records the ratio of " + cx.a + " to " + cx.b + " in colon form and in word form, in that order?", { t: corr, fb: "Correct: both forms keep the counts in the order the groups are named." }, ds, sol, { mode: "two-term-pair", a: a, b: b });
+}, ["A ratio keeps the order of the groups exactly as they are named, in every form it is written.", "First write the count for the group named first, then the count for the group named second, in both forms."]);
+
+// 37. L2, 3.9: express a three-term ratio in simplest form from counted amounts.
+// LEVELBASIS: u5-three-term-simplest=express a three-term ratio in simplest form from counted amounts (3.9)
+E("u5-three-term-simplest", 5, ["3.9"], 2, "gen", function () {
+  var ctxs = [
+    { n: ["red paint", "yellow paint", "white paint"] }, { n: ["nickels", "dimes", "quarters"] },
+    { n: ["apples", "pears", "plums"] }, { n: ["drums", "guitars", "fiddles"] },
+    { n: ["junior", "intermediate", "senior"] }, { n: ["sand", "gravel", "cement"] }
+  ];
+  var cx = pick(ctxs);
+  var triples = [[2, 3, 5], [3, 4, 2], [4, 5, 3], [5, 3, 4], [2, 5, 3], [3, 5, 4], [5, 2, 3], [4, 3, 5]];
+  var tp = pick(triples), m = ri(2, 5);
+  var a = tp[0], b = tp[1], c = tp[2], A = a * m, B = b * m, C = c * m;
+  var corr = a + ":" + b + ":" + c;
+  var cands = [
+    { t: A + ":" + B + ":" + C, fb: "That is the ratio with the counted amounts; the question asks for simplest form, so divide every term by " + m + "." },
+    { t: c + ":" + b + ":" + a, fb: "That reverses the order of the groups; the terms must follow the order the groups are named." },
+    { t: a + ":" + b + ":" + (a + b + c), fb: "That puts the total of the parts in place of the third group; the third term is the third group count, reduced." }
+  ];
+  var ds = u5pick3(corr, cands);
+  var sol = "Record the counts as a ratio, then divide every term by their common factor: \\[ \\begin{aligned} " + cx.n[0] + " : " + cx.n[1] + " : " + cx.n[2] + " &= " + A + " : " + B + " : " + C + " \\\\ &= " + corr.replace(/:/g, " : ") + " \\end{aligned} \\] So the ratio in simplest form is <b>" + corr + "</b>.";
+  return mcq("A collection has " + A + " " + cx.n[0] + ", " + B + " " + cx.n[1] + " and " + C + " " + cx.n[2] + ". What is the ratio of " + cx.n[0] + " to " + cx.n[1] + " to " + cx.n[2] + ", in simplest form?", { t: corr, fb: "Correct: all three terms are divided by the same common factor and keep their order." }, ds, sol, { mode: "three-term-simplest", a: A, b: B, c: C });
+}, ["A three-term ratio in simplest form divides all three terms by the same common factor.", "First write the ratio with the counted amounts, in the order named."]);
+
+// 38. L2, 3.10: express both parts of a part-to-part ratio as part-to-whole fractions.
+// LEVELBASIS: u5-part-whole-pair=express both parts of a part-to-part ratio as part-to-whole fractions (3.10)
+E("u5-part-whole-pair", 5, ["3.10"], 2, "gen", function () {
+  var ctxs = [
+    { a: "red counters", b: "blue counters" }, { a: "boys", b: "girls" },
+    { a: "wins", b: "losses" }, { a: "fiction books", b: "nonfiction books" }
+  ];
+  var cx = pick(ctxs), a = ri(2, 14), b = ri(2, 14), att2 = 0;
+  while (a === b && att2 < 60) { b = ri(2, 14); att2++; }
+  if (a === b) b = a + 1;
+  var tot = a + b;
+  var ga = u5gcd(a, tot), gb = u5gcd(b, tot), gab = u5gcd(a, b);
+  var fa = "\\(" + FR(a / ga, tot / ga) + "\\)", fbk = "\\(" + FR(b / gb, tot / gb) + "\\)";
+  var corr = fa + " and " + fbk;
+  var cands = [
+    { t: fbk + " and " + fa, fb: "That pair gives the second group's fraction first; the question asks for " + cx.a + " first, then " + cx.b + "." },
+    { t: "\\(" + FR(a / gab, b / gab) + "\\) and " + fbk, fb: "The first fraction there is the part-to-part ratio written as a fraction; a part-to-whole fraction uses the total as its denominator." },
+    { t: "\\(" + FR(2 * a, 2 * tot) + "\\) and \\(" + FR(2 * b, 2 * tot) + "\\)", fb: "Those fractions have the right values but are not in lowest terms; divide each numerator and denominator by their common factor." }
+  ];
+  var ds = u5pick3(corr, cands);
+  var sol = "The whole is the two parts added together, and each part goes over that whole: \\[ \\begin{aligned} \\text{whole} &= " + a + " + " + b + " = " + tot + " \\\\ " + cx.a + " &= " + FR(a, tot) + " = " + FR(a / ga, tot / ga) + " \\\\ " + cx.b + " &= " + FR(b, tot) + " = " + FR(b / gb, tot / gb) + " \\end{aligned} \\] So the fractions are <b>" + corr + "</b>.";
+  return mcq("The ratio of " + cx.a + " to " + cx.b + " in a set is " + a + ":" + b + ". What fraction of the whole set is made up of " + cx.a + ", and what fraction is made up of " + cx.b + "? Give both fractions in lowest terms, in that order.", { t: corr, fb: "Correct: each part is placed over the total of both parts and reduced." }, ds, sol, { mode: "part-whole-pair", a: a, b: b });
+}, ["Part-to-whole means the denominator is both parts added together, for each part separately.", "First add the two ratio terms to get the whole."]);
+
+// 39. L2, 3.12: identify a ratio in a real-life example, record it in simplest form and describe it.
+// LEVELBASIS: u5-identify-describe-ratio=identify a ratio in a real-life example, record it in simplest form and describe it (3.12)
+E("u5-identify-describe-ratio", 5, ["3.12"], 2, "gen", function () {
+  var ctxs = [
+    { s: "A cafeteria tray count finds {A} juice boxes and {B} milk cartons on the lunch line.", a: "juice boxes", b: "milk cartons" },
+    { s: "A pet survey counts {A} dogs and {B} cats in one neighbourhood.", a: "dogs", b: "cats" },
+    { s: "A parking lot count finds {A} cars and {B} pickup trucks before a game.", a: "cars", b: "pickup trucks" },
+    { s: "A class library audit counts {A} picture books and {B} chapter books on one shelf.", a: "picture books", b: "chapter books" },
+    { s: "A rink canteen sells {A} hot chocolates and {B} teas during intermission.", a: "hot chocolates", b: "teas" },
+    { s: "A trail group counts {A} adults and {B} youth on a Saturday hike.", a: "adults", b: "youth" }
+  ];
+  var cx = pick(ctxs);
+  var basePairs = [[2, 3], [3, 4], [4, 5], [5, 6], [3, 5], [5, 7], [2, 5], [4, 7], [5, 3], [7, 4], [3, 2], [5, 4]];
+  var bp = pick(basePairs), m = ri(2, 6), A = bp[0] * m, B = bp[1] * m;
+  function stmt(r1, r2, e1, e2) { return "The ratio of " + cx.a + " to " + cx.b + " is " + r1 + ":" + r2 + ", which means for every " + e1 + " " + cx.a + " there are " + e2 + " " + cx.b + "."; }
+  var corr = stmt(bp[0], bp[1], bp[0], bp[1]);
+  var cands = [
+    { t: stmt(bp[0], bp[1], bp[1], bp[0]), fb: "The recorded ratio is right, but the description swaps the two groups; the first number of the ratio goes with the first group." },
+    { t: stmt(A, B, A, B), fb: "That statement uses the counted amounts; the question asks for the ratio recorded in simplest form." },
+    { t: "The ratio of " + cx.a + " to " + cx.b + " is " + bp[0] + ":" + (bp[0] + bp[1]) + ", which means " + bp[0] + " of every " + (bp[0] + bp[1]) + " items counted are " + cx.a + ".", fb: "That compares the first group with the total; a ratio here compares the two groups with each other." }
+  ];
+  var ds = u5pick3(corr, cands);
+  var sol = "Record the counts as a ratio, divide both terms by their common factor, and describe the result in the same order: \\[ \\begin{aligned} " + cx.a + " : " + cx.b + " &= " + A + " : " + B + " \\\\ &= " + bp[0] + " : " + bp[1] + " \\end{aligned} \\] So the correct statement is: <b>" + corr + "</b>";
+  return mcq(cx.s.replace("{A}", A).replace("{B}", B) + " Which statement records the ratio in simplest form and describes it correctly?", { t: corr, fb: "Correct: the ratio is reduced, and the description keeps the two groups in the same order." }, ds, sol, { mode: "identify-describe", a: A, b: B });
+}, ["Real-life counts become a ratio first; simplest form divides both terms by the same number, and the description follows the same order.", "First write the ratio with the counted amounts, in the order named."]);
+
+// 40. L2, 3.13, var: explain the meaning of a/b for a scaled batch in a context.
+// LEVELBASIS: u5-meaning-scaled-batch=explain the meaning of a/b for a scaled batch in a context (3.13)
+E("u5-meaning-scaled-batch", 5, ["3.13"], 2, "var", varset([
+  function () {
+    var sol = "In ratio form, the two numbers compare two separate amounts, and a batch keeps the comparison when both amounts are scaled by the same factor: \\[ \\begin{aligned} " + FR(2, 3) + " &\\text{ means } 2 \\text{ to } 3, \\text{ and } 6 \\text{ to } 9 \\text{ is that scaled by } 3 \\end{aligned} \\] So the explanation is: <b>for every 2 cups of syrup there are 3 cups of water, and 6 to 9 keeps that comparison</b>.";
+    return mcq("In a juice mix, the ratio of syrup to water is written as \\(" + FR(2, 3) + "\\). A large batch of the mix uses 6 cups of syrup and 9 cups of water. Which statement explains what the ratio means for this batch?", { t: "The ratio means that for every 2 cups of syrup there are 3 cups of water, and the batch keeps that comparison: 6 to 9 is 2 to 3 scaled by 3.", fb: "Correct: the batch amounts are the ratio amounts multiplied by the same factor, 3." }, [
+      { t: "The ratio means that syrup makes up 2 of every 5 cups in the whole batch, and the batch shows this because its two amounts add to 15 cups.", fb: "That reads the fraction as part to whole; here the two numbers compare syrup with water directly." },
+      { t: "The ratio means that for every 3 cups of syrup there are 2 cups of water, and the batch keeps that comparison: 6 to 9 is 3 to 2 scaled by 3.", fb: "That reverses the two amounts; syrup is named first, so its amount comes first in the comparison." },
+      { t: "The ratio means that for every 2 cups of syrup there are 3 cups of water, so a batch with 6 cups of syrup would need 12 cups of water to keep it.", fb: "Scaling multiplies both amounts by the same factor: 6 cups of syrup pairs with 9 cups of water, not 12." }
+    ], sol, { mode: "meaning-batch-23" });
+  },
+  function () {
+    var sol = "The fraction compares the first group with the second group, and the practice group scales both numbers by 3: \\[ \\begin{aligned} " + FR(4, 5) + " &\\text{ means } 4 \\text{ to } 5, \\text{ and } 12 \\text{ to } 15 \\text{ is that scaled by } 3 \\end{aligned} \\] So the explanation is: <b>for every 4 boys there are 5 girls, and 12 to 15 keeps that comparison</b>.";
+    return mcq("At a practice, the ratio of boys to girls is written as \\(" + FR(4, 5) + "\\). One practice group has 12 boys and 15 girls. Which statement explains what the ratio means for this group?", { t: "The ratio means that for every 4 boys at practice there are 5 girls at practice, and the group keeps that comparison: 12 to 15 is 4 to 5 scaled by 3.", fb: "Correct: the group amounts are the ratio amounts multiplied by the same factor, 3." }, [
+      { t: "The ratio means that boys make up 4 of every 9 students in the whole group, and the group shows this because its two amounts add to 27 students.", fb: "That reads the fraction as part to whole; here the numbers compare the two groups with each other." },
+      { t: "The ratio means that for every 5 boys at practice there are 4 girls at practice, and the group keeps that comparison: 12 to 15 is 5 to 4 scaled by 3.", fb: "That reverses the groups; boys are named first, so their number comes first in the comparison." },
+      { t: "The ratio means that for every 4 boys at practice there are 5 girls at practice, so a group with 12 boys would need 20 girls to keep it.", fb: "Scaling multiplies both amounts by the same factor: 12 boys pair with 15 girls, not 20." }
+    ], sol, { mode: "meaning-batch-45" });
+  },
+  function () {
+    var sol = "A ratio fraction keeps both amounts and the order they are named in, and the batch scales both by 3: \\[ \\begin{aligned} " + FR(5, 2) + " &\\text{ means } 5 \\text{ to } 2, \\text{ and } 15 \\text{ to } 6 \\text{ is that scaled by } 3 \\end{aligned} \\] So the explanation is: <b>for every 5 cups of flour there are 2 cups of sugar, and 15 to 6 keeps that comparison</b>.";
+    return mcq("In a recipe, the ratio of flour to sugar is written as \\(" + FR(5, 2) + "\\). A large batch uses 15 cups of flour and 6 cups of sugar. Which statement explains what the ratio means for this batch?", { t: "The ratio means that for every 5 cups of flour there are 2 cups of sugar, and the batch keeps that comparison: 15 to 6 is 5 to 2 scaled by 3.", fb: "Correct: the batch amounts are the ratio amounts multiplied by the same factor, 3." }, [
+      { t: "The ratio means that flour makes up 5 of every 7 cups in the whole batch, and the batch shows this because its two amounts add to 21 cups.", fb: "That reads the fraction as part to whole; here the numbers compare two ingredients with each other." },
+      { t: "The ratio means that for every 2 cups of flour there are 5 cups of sugar, and the batch keeps that comparison: 15 to 6 is 2 to 5 scaled by 3.", fb: "That reverses the ingredients; flour is named first in the ratio, so its amount comes first." },
+      { t: "The ratio means that for every 5 cups of flour there are 2 cups of sugar, so a batch with 15 cups of flour would need 8 cups of sugar to keep it.", fb: "Scaling multiplies both amounts by the same factor: 15 cups of flour pair with 6 cups of sugar, not 8." }
+    ], sol, { mode: "meaning-batch-52" });
+  },
+  function () {
+    var sol = "Each number in the ratio belongs to one of the two colours being compared, and the bin scales both numbers by 4: \\[ \\begin{aligned} " + FR(3, 4) + " &\\text{ means } 3 \\text{ to } 4, \\text{ and } 12 \\text{ to } 16 \\text{ is that scaled by } 4 \\end{aligned} \\] So the explanation is: <b>for every 3 red counters there are 4 blue counters, and 12 to 16 keeps that comparison</b>.";
+    return mcq("In a bin, the ratio of red counters to blue counters is written as \\(" + FR(3, 4) + "\\). A larger bin has 12 red counters and 16 blue counters. Which statement explains what the ratio means for this bin?", { t: "The ratio means that for every 3 red counters there are 4 blue counters, and the bin keeps that comparison: 12 to 16 is 3 to 4 scaled by 4.", fb: "Correct: the bin amounts are the ratio amounts multiplied by the same factor, 4." }, [
+      { t: "The ratio means that red counters make up 3 of every 7 counters in the whole bin, and the bin shows this because its two amounts add to 28 counters.", fb: "That reads the fraction as part to whole; the 4 here is the blue count, not part of a total of 7." },
+      { t: "The ratio means that for every 4 red counters there are 3 blue counters, and the bin keeps that comparison: 12 to 16 is 4 to 3 scaled by 4.", fb: "That reverses the colours; red is named first, so its count comes first in the comparison." },
+      { t: "The ratio means that for every 3 red counters there are 4 blue counters, so a bin with 12 red counters would need 20 blue counters to keep it.", fb: "Scaling multiplies both amounts by the same factor: 12 red counters pair with 16 blue counters, not 20." }
+    ], sol, { mode: "meaning-batch-34" });
+  }
+]), ["In a ratio, a fraction compares two amounts with each other, and a larger batch keeps the comparison when both amounts are scaled by the same factor.", "First name which amount each number in the ratio belongs to, then check the batch against that comparison."]);
+
+// 41. L2, 3.14, var: provide a context where a/b represents a rate, with the amount for one unit.
+// LEVELBASIS: u5-rate-context-unit=provide a context for a/b as a rate and state the amount for one unit (3.14)
+E("u5-rate-context-unit", 5, ["3.14"], 2, "var", varset([
+  function () {
+    var sol = "A rate compares amounts in two different units, and the amount for one unit comes from dividing: \\[ \\begin{aligned} " + FR(5, 2) + " &\\text{ as a rate links } 5 \\text{ cm with } 2 \\text{ weeks, and } 5 \\div 2 = 2.5 \\text{ cm for one week} \\end{aligned} \\] So the answer is: <b>a plant that grows 5 cm in 2 weeks, at 2.5 cm for one week</b>.";
+    return mcq("In which context does \\(" + FR(5, 2) + "\\) represent a rate, and what is the amount for one unit in that context?", { t: "A plant grows 5 cm in 2 weeks. The amount for one week is 2.5 cm.", fb: "Correct: centimetres and weeks are different units, and 5 divided by 2 gives the growth for one week." }, [
+      { t: "A plant grows 5 cm in 2 weeks. The amount for one week is 7 cm.", fb: "The context is a rate, but the amount for one week comes from dividing 5 by 2, not from adding them." },
+      { t: "A shelf holds 5 board games for every 2 card games. The amount for one week is 2.5 cm.", fb: "Both amounts there count games, the same kind, so that comparison is a ratio, not a rate." },
+      { t: "Five of the 2 loaves baked were sold at noon. The amount for one week is 2.5 cm.", fb: "A part cannot be 5 of 2 loaves this way; the numbers do not form a rate there." }
+    ], sol, { mode: "rate-unit-52" });
+  },
+  function () {
+    var sol = "Distance compared with time is the classic rate pairing, and the amount for one unit comes from dividing: \\[ \\begin{aligned} " + FR(90, 2) + " &\\text{ as a rate links } 90 \\text{ km with } 2 \\text{ h, and } 90 \\div 2 = 45 \\text{ km for one hour} \\end{aligned} \\] So the answer is: <b>a bus that travels 90 km in 2 h, at 45 km for one hour</b>.";
+    return mcq("In which context does \\(" + FR(90, 2) + "\\) represent a rate, and what is the amount for one unit in that context?", { t: "A bus travels 90 km in 2 h. The amount for one hour is 45 km.", fb: "Correct: kilometres and hours are different units, and 90 divided by 2 gives the distance for one hour." }, [
+      { t: "A bus travels 90 km in 2 h. The amount for one hour is 92 km.", fb: "The context is a rate, but the amount for one hour comes from dividing 90 by 2, not from adding them." },
+      { t: "A lot holds 90 cars for every 2 trucks. The amount for one hour is 45 km.", fb: "Both amounts there count vehicles, the same kind, so that comparison is a ratio, not a rate." },
+      { t: "Ninety of the 2 ferries were on time today. The amount for one hour is 45 km.", fb: "A part cannot be 90 of 2 ferries this way; the numbers do not form a rate there." }
+    ], sol, { mode: "rate-unit-902" });
+  },
+  function () {
+    var sol = "Money earned compared with time worked forms a rate, and the amount for one unit comes from dividing: \\[ \\begin{aligned} " + FR(36, 3) + " &\\text{ as a rate links } 36 \\text{ dollars with } 3 \\text{ h, and } 36 \\div 3 = 12 \\text{ dollars for one hour} \\end{aligned} \\] So the answer is: <b>a worker who earns $36 in 3 h, at 12 dollars for one hour</b>.";
+    return mcq("In which context does \\(" + FR(36, 3) + "\\) represent a rate, and what is the amount for one unit in that context?", { t: "A worker earns $36 in 3 h of work. The amount for one hour is 12 dollars.", fb: "Correct: dollars and hours are different units, and 36 divided by 3 gives the earnings for one hour." }, [
+      { t: "A worker earns $36 in 3 h of work. The amount for one hour is 39 dollars.", fb: "The context is a rate, but the amount for one hour comes from dividing 36 by 3, not from adding them." },
+      { t: "A shelf holds 36 novels for every 3 biographies. The amount for one hour is 12 dollars.", fb: "Both amounts there count books, the same kind, so that comparison is a ratio, not a rate." },
+      { t: "Thirty-six of the 3 shifts at a shop are day shifts. The amount for one hour is 12 dollars.", fb: "A part cannot be 36 of 3 shifts this way; the numbers do not form a rate there." }
+    ], sol, { mode: "rate-unit-363" });
+  },
+  function () {
+    var sol = "Volume compared with time forms a rate for flowing water, and the amount for one unit comes from dividing: \\[ \\begin{aligned} " + FR(48, 4) + " &\\text{ as a rate links } 48 \\text{ L with } 4 \\text{ min, and } 48 \\div 4 = 12 \\text{ L for one minute} \\end{aligned} \\] So the answer is: <b>a hose that delivers 48 L in 4 min, at 12 L for one minute</b>.";
+    return mcq("In which context does \\(" + FR(48, 4) + "\\) represent a rate, and what is the amount for one unit in that context?", { t: "A hose delivers 48 L of water in 4 min. The amount for one minute is 12 L.", fb: "Correct: litres and minutes are different units, and 48 divided by 4 gives the volume for one minute." }, [
+      { t: "A hose delivers 48 L of water in 4 min. The amount for one minute is 52 L.", fb: "The context is a rate, but the amount for one minute comes from dividing 48 by 4, not from adding them." },
+      { t: "A tank farm holds 48 large tanks for every 4 small tanks. The amount for one minute is 12 L.", fb: "Both amounts there count tanks, the same kind, so that comparison is a ratio, not a rate." },
+      { t: "Forty-eight of the 4 valves on a pipe are open. The amount for one minute is 12 L.", fb: "A part cannot be 48 of 4 valves this way; the numbers do not form a rate there." }
+    ], sol, { mode: "rate-unit-484" });
+  },
+  function () {
+    var sol = "Pages compared with time forms a rate for reading speed, and the amount for one unit comes from dividing: \\[ \\begin{aligned} " + FR(15, 5) + " &\\text{ as a rate links } 15 \\text{ pages with } 5 \\text{ min, and } 15 \\div 5 = 3 \\text{ pages for one minute} \\end{aligned} \\] So the answer is: <b>a student who reads 15 pages in 5 min, at 3 pages for one minute</b>.";
+    return mcq("In which context does \\(" + FR(15, 5) + "\\) represent a rate, and what is the amount for one unit in that context?", { t: "A student reads 15 pages in 5 min. The amount for one minute is 3 pages.", fb: "Correct: pages and minutes are different units, and 15 divided by 5 gives the pages for one minute." }, [
+      { t: "A student reads 15 pages in 5 min. The amount for one minute is 20 pages.", fb: "The context is a rate, but the amount for one minute comes from dividing 15 by 5, not from adding them." },
+      { t: "A display holds 15 hardcover books for every 5 paperback books. The amount for one minute is 3 pages.", fb: "Both amounts there count books, the same kind, so that comparison is a ratio, not a rate." },
+      { t: "Fifteen of the 5 chapters assigned were finished. The amount for one minute is 3 pages.", fb: "A part cannot be 15 of 5 chapters this way; the numbers do not form a rate there." }
+    ], sol, { mode: "rate-unit-155" });
+  }
+]), ["A rate context pairs two different units, and the amount for one unit is the first amount divided by the second.", "First check the units on the two numbers: different units points to a rate."]);
+
+// 42. L2, 3.15, var: provide a context where a/b represents a ratio, with the same comparison in smaller numbers.
+// LEVELBASIS: u5-ratio-context-equivalent=provide a context for a/b as a ratio and give the same comparison in smaller numbers (3.15)
+E("u5-ratio-context-equivalent", 5, ["3.15"], 2, "var", varset([
+  function () {
+    var sol = "A ratio compares two separate amounts of the same kind, and dividing both terms by their common factor gives the same comparison in smaller numbers: \\[ \\begin{aligned} " + FR(6, 4) + " &\\text{ as a ratio means } 6 \\text{ to } 4, \\text{ the same as } 3 \\text{ to } 2 \\end{aligned} \\] So the answer is: <b>a bin with 6 red pens for every 4 blue pens, the same comparison as 3 to 2</b>.";
+    return mcq("In which context does \\(" + FR(6, 4) + "\\) represent a ratio, and which smaller comparison is the same ratio?", { t: "A bin holds 6 red pens for every 4 blue pens. The same comparison in smaller numbers is 3 red pens for every 2 blue pens.", fb: "Correct: two groups are compared, and dividing both terms by 2 keeps the same comparison." }, [
+      { t: "A bin holds 6 red pens for every 4 blue pens. The same comparison in smaller numbers is 2 red pens for every 3 blue pens.", fb: "The context is a ratio, but the smaller comparison reverses the two groups; divide both terms by 2 in the same order." },
+      { t: "Six of the 10 pens in a drawer are red pens. The same comparison in smaller numbers is 3 red pens for every 2 blue pens.", fb: "That is a part of one whole drawer of pens, a part-to-whole fraction, not a comparison of two groups." },
+      { t: "A car travels 6 km in 4 minutes on a road into town. The same comparison in smaller numbers is 3 red pens for every 2 blue pens.", fb: "That compares two different units, distance and time, so it is a rate situation, not a ratio." }
+    ], sol, { mode: "ratio-equiv-64" });
+  },
+  function () {
+    var sol = "The two numbers must name two groups being compared, and dividing both terms by 2 gives the same comparison: \\[ \\begin{aligned} " + FR(10, 6) + " &\\text{ as a ratio means } 10 \\text{ to } 6, \\text{ the same as } 5 \\text{ to } 3 \\end{aligned} \\] So the answer is: <b>a shelf with 10 novels for every 6 comic books, the same comparison as 5 to 3</b>.";
+    return mcq("In which context does \\(" + FR(10, 6) + "\\) represent a ratio, and which smaller comparison is the same ratio?", { t: "A shelf holds 10 novels for every 6 comic books. The same comparison in smaller numbers is 5 novels for every 3 comic books.", fb: "Correct: novels and comic books are two groups compared, and dividing both terms by 2 keeps the comparison." }, [
+      { t: "A shelf holds 10 novels for every 6 comic books. The same comparison in smaller numbers is 3 novels for every 5 comic books.", fb: "The context is a ratio, but the smaller comparison reverses the two groups; divide both terms by 2 in the same order." },
+      { t: "Ten of the 16 books on the shelf are novels. The same comparison in smaller numbers is 5 novels for every 3 comic books.", fb: "That is a part of one whole shelf of books, a part-to-whole fraction, not a comparison of two groups." },
+      { t: "A hose fills 10 L in 6 minutes in the garden. The same comparison in smaller numbers is 5 novels for every 3 comic books.", fb: "That compares litres with minutes, two different units, so it is a rate situation, not a ratio." }
+    ], sol, { mode: "ratio-equiv-106" });
+  },
+  function () {
+    var sol = "Wins and losses are two separate results being compared, and dividing both terms by 3 gives the same comparison: \\[ \\begin{aligned} " + FR(9, 6) + " &\\text{ as a ratio means } 9 \\text{ to } 6, \\text{ the same as } 3 \\text{ to } 2 \\end{aligned} \\] So the answer is: <b>a team with 9 wins for every 6 losses, the same comparison as 3 to 2</b>.";
+    return mcq("In which context does \\(" + FR(9, 6) + "\\) represent a ratio, and which smaller comparison is the same ratio?", { t: "A team has 9 wins for every 6 losses this season. The same comparison in smaller numbers is 3 wins for every 2 losses.", fb: "Correct: wins and losses are two counts compared, and dividing both terms by 3 keeps the comparison." }, [
+      { t: "A team has 9 wins for every 6 losses this season. The same comparison in smaller numbers is 2 wins for every 3 losses.", fb: "The context is a ratio, but the smaller comparison reverses the two results; divide both terms by 3 in the same order." },
+      { t: "Nine of the 15 games the team played were wins. The same comparison in smaller numbers is 3 wins for every 2 losses.", fb: "That is a part of one whole season of games, a part-to-whole fraction, not a comparison of two groups." },
+      { t: "A Zamboni covers 9 m in 6 seconds on the ice. The same comparison in smaller numbers is 3 wins for every 2 losses.", fb: "That compares metres with seconds, two different units, so it is a rate situation, not a ratio." }
+    ], sol, { mode: "ratio-equiv-96" });
+  },
+  function () {
+    var sol = "Two plant types in the same garden are compared directly, and dividing both terms by 4 gives the same comparison: \\[ \\begin{aligned} " + FR(8, 4) + " &\\text{ as a ratio means } 8 \\text{ to } 4, \\text{ the same as } 2 \\text{ to } 1 \\end{aligned} \\] So the answer is: <b>a garden with 8 rose bushes for every 4 tulip patches, the same comparison as 2 to 1</b>.";
+    return mcq("In which context does \\(" + FR(8, 4) + "\\) represent a ratio, and which smaller comparison is the same ratio?", { t: "A garden has 8 rose bushes for every 4 tulip patches. The same comparison in smaller numbers is 2 rose bushes for every 1 tulip patch.", fb: "Correct: two groups of plants are compared, and dividing both terms by 4 keeps the comparison." }, [
+      { t: "A garden has 8 rose bushes for every 4 tulip patches. The same comparison in smaller numbers is 1 rose bush for every 2 tulip patches.", fb: "The context is a ratio, but the smaller comparison reverses the two groups; divide both terms by 4 in the same order." },
+      { t: "Eight of the 12 plantings in the garden are rose bushes. The same comparison in smaller numbers is 2 rose bushes for every 1 tulip patch.", fb: "That is a part of one whole garden, a part-to-whole fraction, not a comparison of two groups." },
+      { t: "Rain falls 8 cm in 4 hours during a storm overnight. The same comparison in smaller numbers is 2 rose bushes for every 1 tulip patch.", fb: "That compares centimetres with hours, two different units, so it is a rate situation, not a ratio." }
+    ], sol, { mode: "ratio-equiv-84" });
+  },
+  function () {
+    var sol = "Two song types in the same playlist are compared with each other, and dividing both terms by 3 gives the same comparison: \\[ \\begin{aligned} " + FR(12, 9) + " &\\text{ as a ratio means } 12 \\text{ to } 9, \\text{ the same as } 4 \\text{ to } 3 \\end{aligned} \\] So the answer is: <b>a playlist with 12 rock songs for every 9 pop songs, the same comparison as 4 to 3</b>.";
+    return mcq("In which context does \\(" + FR(12, 9) + "\\) represent a ratio, and which smaller comparison is the same ratio?", { t: "A playlist has 12 rock songs for every 9 pop songs. The same comparison in smaller numbers is 4 rock songs for every 3 pop songs.", fb: "Correct: rock and pop songs are two groups compared, and dividing both terms by 3 keeps the comparison." }, [
+      { t: "A playlist has 12 rock songs for every 9 pop songs. The same comparison in smaller numbers is 3 rock songs for every 4 pop songs.", fb: "The context is a ratio, but the smaller comparison reverses the two groups; divide both terms by 3 in the same order." },
+      { t: "Twelve of the 21 songs on an album are rock songs. The same comparison in smaller numbers is 4 rock songs for every 3 pop songs.", fb: "That is a part of one whole album, a part-to-whole fraction, not a comparison of two groups." },
+      { t: "A speaker plays 12 songs in 9 minutes at the school dance. The same comparison in smaller numbers is 4 rock songs for every 3 pop songs.", fb: "That compares songs with minutes, two different units, so it is a rate situation, not a ratio." }
+    ], sol, { mode: "ratio-equiv-129" });
+  }
+]), ["A ratio context compares two separate amounts, and the same ratio in smaller numbers divides both terms by their common factor.", "First check what the two numbers describe: two groups, one whole, or two different units."]);
+
+// 43. L2, 3.16: express a rate with symbols and state the amount for one unit.
+// LEVELBASIS: u5-express-rate-pair=express a rate with symbols and state the amount for one unit (3.16)
+E("u5-express-rate-pair", 5, ["3.16"], 2, "gen", function () {
+  var tmpls = [
+    { desc: "A bus travels {A} km in {B} h", u1: "km", u2: "h", w1: "kilometres", w2: "hour", ur: [15, 40], br: [2, 3, 4, 5, 6, 8, 10] },
+    { desc: "A tap fills {A} L in {B} min", u1: "L", u2: "min", w1: "litres", w2: "minute", ur: [5, 25], br: [2, 3, 4, 5, 6, 8, 10] },
+    { desc: "A worker earns ${A} in {B} h", u1: "$", u2: "h", w1: "dollars", w2: "hour", ur: [8, 20], br: [2, 3, 4, 5, 6, 8, 10] },
+    { desc: "A printer prints {A} pages in {B} min", u1: "pages", u2: "min", w1: "pages", w2: "minute", ur: [10, 40], br: [2, 3, 4, 5, 6, 8, 10] },
+    { desc: "A ferry carries {A} passengers in {B} trips", u1: "passengers", u2: "trips", w1: "passengers", w2: "trip", ur: [20, 45], br: [2, 3, 4, 5, 6, 8, 10] },
+    { desc: "A heart beats {A} times in {B} min", u1: "beats", u2: "min", w1: "beats", w2: "minute", ur: [40, 80], br: [2, 3, 4, 5] },
+    { desc: "Snow falls {A} cm in {B} h", u1: "cm", u2: "h", w1: "centimetres", w2: "hour", ur: [2, 6], br: [2, 3, 4, 5, 6] }
+  ];
+  var t = pick(tmpls), B = pick(t.br), u = ri(t.ur[0], t.ur[1]), A = u * B;
+  var desc = t.desc.replace("{A}", A).replace("{B}", B);
+  var sym = A + " " + t.u1 + "/" + B + " " + t.u2;
+  var unitStmt = u + " " + t.w1 + " per " + t.w2;
+  var corr = sym + "; " + unitStmt;
+  var cands = [
+    { t: sym + "; " + (u + B) + " " + t.w1 + " per " + t.w2, fb: "The symbols are right, but the amount for one " + t.w2 + " comes from dividing " + A + " by " + B + ", which gives " + u + "." },
+    { t: B + " " + t.u2 + "/" + A + " " + t.u1 + "; " + unitStmt, fb: "That reverses the rate in its symbols; the measured amount goes first and the unit it is measured against goes second." },
+    { t: A + ":" + B + "; " + unitStmt, fb: "That is ratio notation for two amounts of the same kind; a rate keeps both units written in its symbols." }
+  ];
+  var ds = u5pick3(corr, cands);
+  var sol = "A rate joins an amount to the unit it is measured against, and dividing gives the amount for one unit: \\[ \\begin{aligned} \\text{rate} &= " + A + " \\text{ " + t.w1 + " per } " + B + " \\text{ " + t.w2 + "} \\\\ \\text{for one " + t.w2 + "} &= " + A + " \\div " + B + " = " + u + " \\text{ " + t.w1 + "} \\end{aligned} \\] So the pair is <b>" + corr + "</b>.";
+  return mcq(desc + ". Which pair records this rate with symbols and states the amount for one " + t.w2 + "?", { t: corr, fb: "Correct: the symbols keep both units in order, and the amount for one unit comes from dividing." }, ds, sol, { mode: "express-rate-pair", a: A, b: B });
+}, ["A rate compares two different units, and both units stay in the written rate; the amount for one unit is the first amount divided by the second.", "First write the measured amount with its unit, then a slash, then the second amount with its unit."]);
+
+// 44. L2, 3.17: identify a rate in a real-life example, record it with symbols and state the amount for one unit.
+// LEVELBASIS: u5-identify-rate-record=identify a rate in a real-life example, record it with symbols and state the amount for one unit (3.17)
+E("u5-identify-rate-record", 5, ["3.17"], 2, "gen", function () {
+  var tmpls = [
+    { s: "Maya rode {A} km in {B} h on a coastal trail and paid a $12 trail fee.", u1: "km", u2: "h", w1: "kilometres", w2: "hour", ur: [6, 15], br: [2, 5] },
+    { s: "A pump moved {A} L of water in {B} min while a crew of 6 workers watched.", u1: "L", u2: "min", w1: "litres", w2: "minute", ur: [8, 30], br: [2, 6] },
+    { s: "Jonah earned ${A} for {B} h of yard work and bought a $9 snack afterward.", u1: "$", u2: "h", w1: "dollars", w2: "hour", ur: [8, 20], br: [2, 6] },
+    { s: "A printer produced {A} pages in {B} min using 2 ink cartridges.", u1: "pages", u2: "min", w1: "pages", w2: "minute", ur: [10, 40], br: [2, 6] }
+  ];
+  var t = pick(tmpls), B = ri(t.br[0], t.br[1]), u = ri(t.ur[0], t.ur[1]), A = u * B;
+  var sym = A + " " + t.u1 + "/" + B + " " + t.u2;
+  var unitStmt = u + " " + t.w1 + " per " + t.w2;
+  var corr = sym + "; " + unitStmt;
+  var cands = [
+    { t: sym + "; " + (u + B) + " " + t.w1 + " per " + t.w2, fb: "The symbols record the right pair of amounts, but the amount for one " + t.w2 + " is " + A + " divided by " + B + ", which is " + u + "." },
+    { t: B + " " + t.u2 + "/" + A + " " + t.u1 + "; " + u + " " + t.w2 + " per " + t.w1, fb: "That reverses the comparison; the amount earned, moved or produced is described over the time it took." },
+    { t: A + " to " + B + " as a ratio of the same kind; " + unitStmt, fb: "The two amounts here have different units, so together they form a rate, not a same-kind ratio." }
+  ];
+  var ds = u5pick3(corr, cands);
+  var sol = "A rate is the pair of amounts with different units that go together in the example; record it with symbols, then divide for the amount for one unit: \\[ \\begin{aligned} \\text{rate} &= " + sym + " \\\\ \\text{for one " + t.w2 + "} &= " + A + " \\div " + B + " = " + u + " \\text{ " + t.w1 + "} \\end{aligned} \\] So the correct row is <b>" + corr + "</b>.";
+  return mcq(t.s.replace("{A}", A).replace("{B}", B) + " Which row records the rate with symbols and gives the amount for one " + t.w2 + "?", { t: corr, fb: "Correct: those two amounts, with different units, are the rate, and the unit amount comes from dividing them." }, ds, sol, { mode: "identify-rate-record", a: A, b: B });
+}, ["A rate in an example is a pair of amounts with different units that belong together; a single amount on its own is not a rate.", "First look for two amounts measured in different units that describe the same activity."]);
+
+// 45. L2, 3.18, var: explain why writing a rate as a percent changes its meaning.
+// LEVELBASIS: u5-rate-percent-meaning=explain why writing a rate as a percent changes its meaning (3.18)
+E("u5-rate-percent-meaning", 5, ["3.18"], 2, "var", varset([
+  function () {
+    var sol = "A percent compares a part with a whole measured in the same unit, while the fuel rate keeps two different units: \\[ \\begin{aligned} 8 \\text{ L}/100 \\text{ km} &\\text{ compares L with km} \\end{aligned} \\] So writing it as 8% changes its meaning, because <b>8% would be a part of one whole measured in litres, not a comparison of litres with kilometres</b>.";
+    return mcq("A car uses fuel at 8 L/100 km. A student records the fuel use as 8%. Why does writing it as a percent change its meaning?", { t: "As a percent, 8% would mean 8 litres out of every 100 litres, a part of one whole; the rate instead compares 8 litres with 100 kilometres, two different units.", fb: "Correct: the percent would take litres as a part of litres, while the rate compares litres with kilometres." }, [
+      { t: "As a percent, 8% would mean 8 kilometres out of every 100 kilometres, a part of one whole; the rate instead compares 8 litres with 100 kilometres, two different units.", fb: "That keeps the rate's second unit as the whole; a percent written from this rate would be read on the first amount, the litres, and the change of meaning is the loss of the two-unit comparison." },
+      { t: "It does not change the meaning, because the number 8 stays the same in both forms and the units can be left off the record.", fb: "The units are part of the meaning: dropping them turns a comparison of two units into a share of one whole." },
+      { t: "A percent with the number 8 is always a smaller amount than the rate with the same number, so the value would shrink.", fb: "The size of the value is not the issue; a percent and a rate compare different kinds of quantities." }
+    ], sol, { mode: "rate-pct-fuel" });
+  },
+  function () {
+    var sol = "A percent compares a part with a whole measured in the same unit, while a speed keeps two different units: \\[ \\begin{aligned} 60 \\text{ km/h} &\\text{ compares km with h} \\end{aligned} \\] So writing it as 60% changes its meaning, because <b>60% would be a part of one whole measured in kilometres, not a comparison of kilometres with hours</b>.";
+    return mcq("A speed is recorded as 60 km/h. A student records the speed as 60%. Why does writing it as a percent change its meaning?", { t: "As a percent, 60% would mean 60 kilometres out of every 100 kilometres, a part of one whole; the rate instead compares 60 kilometres with 1 hour, two different units.", fb: "Correct: the percent would take kilometres as a part of kilometres, while the rate compares kilometres with hours." }, [
+      { t: "As a percent, 60% would mean 60 hours out of every 100 hours, a part of one whole; the rate instead compares 60 kilometres with 1 hour, two different units.", fb: "That keeps the rate's second unit as the whole; a percent written from this rate would be read on the first amount, the kilometres, and the change of meaning is the loss of the two-unit comparison." },
+      { t: "It does not change the meaning, because the number 60 stays the same in both forms and the units can be left off the record.", fb: "The units are part of the meaning: dropping them turns a comparison of two units into a share of one whole." },
+      { t: "A percent with the number 60 is always a smaller amount than the rate with the same number, so the value would shrink.", fb: "The size of the value is not the issue; a percent and a rate compare different kinds of quantities." }
+    ], sol, { mode: "rate-pct-speed" });
+  },
+  function () {
+    var sol = "Dollars and hours measure different things, so no single whole exists for a percent: \\[ \\begin{aligned} 15 \\text{ dollars/h} &\\text{ compares dollars with hours} \\end{aligned} \\] So writing it as 15% changes its meaning, because <b>15% would be a part of one whole measured in dollars, not a comparison of dollars with hours</b>.";
+    return mcq("A wage is recorded as $15/h. A student records the wage as 15%. Why does writing it as a percent change its meaning?", { t: "As a percent, 15% would mean 15 dollars out of every 100 dollars, a part of one whole; the wage instead compares 15 dollars with 1 hour, two different units.", fb: "Correct: the percent would take dollars as a part of dollars, while the wage compares dollars with hours." }, [
+      { t: "As a percent, 15% would mean 15 hours out of every 100 hours, a part of one whole; the wage instead compares 15 dollars with 1 hour, two different units.", fb: "That keeps the rate's second unit as the whole; a percent written from this rate would be read on the first amount, the dollars, and the change of meaning is the loss of the two-unit comparison." },
+      { t: "It does not change the meaning, because the number 15 stays the same in both forms and the units can be left off the record.", fb: "The units are part of the meaning: dropping them turns a comparison of two units into a share of one whole." },
+      { t: "A percent with the number 15 is always a smaller amount than the rate with the same number, so the value would shrink.", fb: "The size of the value is not the issue; a percent and a rate compare different kinds of quantities." }
+    ], sol, { mode: "rate-pct-wage" });
+  },
+  function () {
+    var sol = "A price per kilogram links money with mass, two different measures: \\[ \\begin{aligned} 4 \\text{ dollars/kg} &\\text{ compares dollars with kilograms} \\end{aligned} \\] So writing it as 4% changes its meaning, because <b>4% would be a part of one whole measured in dollars, not a comparison of dollars with kilograms</b>.";
+    return mcq("Cheese is priced at $4/kg. A student records the price as 4%. Why does writing it as a percent change its meaning?", { t: "As a percent, 4% would mean 4 dollars out of every 100 dollars, a part of one whole; the price instead compares 4 dollars with 1 kilogram, two different units.", fb: "Correct: the percent would take dollars as a part of dollars, while the price compares dollars with kilograms." }, [
+      { t: "As a percent, 4% would mean 4 kilograms out of every 100 kilograms, a part of one whole; the price instead compares 4 dollars with 1 kilogram, two different units.", fb: "That keeps the rate's second unit as the whole; a percent written from this rate would be read on the first amount, the dollars, and the change of meaning is the loss of the two-unit comparison." },
+      { t: "It does not change the meaning, because the number 4 stays the same in both forms and the units can be left off the record.", fb: "The units are part of the meaning: dropping them turns a comparison of two units into a share of one whole." },
+      { t: "A percent with the number 4 is always a smaller amount than the rate with the same number, so the value would shrink.", fb: "The size of the value is not the issue; a percent and a rate compare different kinds of quantities." }
+    ], sol, { mode: "rate-pct-cheese" });
+  }
+]), ["Compare what each idea links: a percent links a part to a whole of the same kind, a rate links two different units.", "First list the two units in the rate, then ask what a percent with the same number would actually describe."]);
 
 /* ----- bank-u6.js ----- */
 // Math 8 Unit 6 Linear Equations and Graphing question bank
@@ -7921,17 +8390,17 @@ BANK.forEach(function(e){if(ENRICH8.indexOf(e.id)>=0)e.enrich=true;});
 /* ============ Constructed-response marks (generated) ============ */
 /* Built by assemble-bank.py from the CRMARKS manifests at the top of
    each unit file. Exam Section B draws only from these entries. */
-window.__BANK_CRMARKS={"u1-best-estimate":3,"u1-calc-approx":3,"u1-diagonal-mc-gap":2,"u1-diagonal-square":3,"u1-estimate-between":2,"u1-factor-count":2,"u1-factors-root":2,"u1-fence-perimeter-gap":3,"u1-garden-diagonal-gap":2,"u1-grid-distance-gap":2,"u1-hypotenuse":3,"u1-is-right":2,"u1-ladder-context":2,"u1-missing-leg":3,"u1-not-right-check":3,"u1-perfect-square-region":2,"u1-pk-carroll-cell":2,"u1-pk-divisibility-why":2,"u1-pk-factor-list":2,"u1-pk-square-area":2,"u1-pkf-order-below":2,"u1-pkf-order-line":2,"u1-pkf-square-between":2,"u1-prime-factor-square":3,"u1-pythag-model":2,"u1-right-test-decide":3,"u1-root-between-conditions":2,"u1-rounded-root-check":2,"u1-shortcut-saving-gap":3,"u1-sqrt-perfect":2,"u1-square-of-number":2,"u1-square-plot-perimeter":2,"u1-square-side-perimeter-gap":3,"u1-squares-on-sides":3,"u1-triple-find":2,"u1-two-ladders-gap":3,"u1-two-squares-area":2,"u1-why-approx":2,"u2-chain-negative-divisor-gap":3,"u2-div-2by1":3,"u2-div-2by2":3,"u2-div-model-groups":2,"u2-div-share-change":2,"u2-fifth-day-temp-gap":3,"u2-identify-operation":2,"u2-missing-factor-follow-gap":3,"u2-mixed-problem":2,"u2-mult-model-chips":2,"u2-mult-problem":3,"u2-ooo-brackets-num":3,"u2-ooo-evaluate-mc":2,"u2-ooo-num":2,"u2-pk-add-basic":2,"u2-pk-add-context":2,"u2-pk-mixed-chain":2,"u2-pk-order-ops-dec":3,"u2-pk-sub-basic":2,"u2-pkf-add-regroup":2,"u2-pkf-add-three":2,"u2-pkf-below-line":2,"u2-pkf-below-temp":2,"u2-pkf-div-2digit":2,"u2-pkf-div-exact":2,"u2-pkf-div-remainder":2,"u2-pkf-fact-halving":2,"u2-pkf-fact-recall":2,"u2-pkf-fact-skip":2,"u2-pkf-mult-2by1":2,"u2-pkf-mult-2by2":2,"u2-pkf-mult-zeros":2,"u2-pkf-ooo-basic":2,"u2-pkf-ooo-brackets":2,"u2-pkf-ooo-chain":2,"u2-pkf-sub-regroup":2,"u2-product-sign-apply":2,"u2-quotient-sign-apply":2,"u2-sign-product-problem":2,"u2-square-minus-product-gap":2,"u2-two-divers-gap":3,"u3-area-decimal-gap":2,"u3-area-model-product":2,"u3-bottles-roundup-gap":3,"u3-chain-mc-gap":2,"u3-chain-subtract-product-gap":3,"u3-context-divide-expression":2,"u3-context-multiply-expression":2,"u3-divide-frac-by-frac":2,"u3-divide-mixed-cr":3,"u3-divide-word-cr":2,"u3-estimate-product-benchmark":2,"u3-estimate-quotient-benchmark":2,"u3-estimate-reasoning-var":3,"u3-identify-operation":2,"u3-mixed-multistep-cr":3,"u3-model-division-bar":3,"u3-model-frac-times-whole":2,"u3-model-whole-div-frac":2,"u3-mult-div-chain-cr":2,"u3-multiply-mixed-cr":3,"u3-multiply-two-fractions":2,"u3-order-of-ops-fractions":2,"u3-pk-add-mixed":2,"u3-pk-add-unlike":2,"u3-pk-common-denominator":2,"u3-pk-simplify-fraction":2,"u3-pk-sub-mixed":2,"u3-pk-sub-unlike":2,"u3-pkf-add-like":2,"u3-pkf-equiv-divide":2,"u3-pkf-equiv-target":2,"u3-pkf-sub-like":2,"u3-successive-fractions":3,"u4-base-volume-link":2,"u4-faces-identify":2,"u4-holds-most":2,"u4-net-build-parts":2,"u4-net-choose":2,"u4-net-match":2,"u4-net-predict":2,"u4-open-box-sa-gap":3,"u4-pk-add-sub-decimals":2,"u4-pk-area-circle":2,"u4-pk-area-parallelogram":2,"u4-pk-area-triangle":2,"u4-pk-mult-decimals":2,"u4-position-volume":3,"u4-sa-cylinder":3,"u4-sa-from-net":2,"u4-sa-missing-edge":3,"u4-sa-open-tank":3,"u4-sa-problem-wrap":2,"u4-sa-rect-prism":3,"u4-sa-tri-prism":3,"u4-tank-litres-gap":2,"u4-vol-cylinder-diam":2,"u4-vol-missing-height":2,"u4-vol-rect-prism":2,"u4-vol-tri-prism":2,"u5-better-buy":3,"u5-decimal-convert":2,"u5-discount-then-tax":3,"u5-down-then-up-gap":3,"u5-express-rate":2,"u5-find-the-whole":3,"u5-find-whole-mc-gap":2,"u5-fraction-convert":2,"u5-grid-fractional-percent":2,"u5-grid-over-100":2,"u5-identify-rate-example":2,"u5-identify-ratio-simplest":2,"u5-meaning-of-ratio-ab":2,"u5-mixed-forms-order":3,"u5-part-to-whole-fraction":2,"u5-percent-change":3,"u5-percent-convert":2,"u5-percent-of-number":3,"u5-percent-of-percent":2,"u5-percent-of-percent-quantity":2,"u5-pk-div-decimals":2,"u5-pk-frac-to-decimal":2,"u5-pk-percent-convert":2,"u5-pk-percent-of":2,"u5-pk-simplify-fraction":2,"u5-pkf-write-percent":2,"u5-rate-problem-solve":2,"u5-ratio-as-percent":2,"u5-ratio-part-percent-gap":3,"u5-ratio-problem-solve":2,"u5-shaded-grid-read":2,"u5-successive-percents":3,"u5-three-term-ratio":2,"u5-two-term-ratio":2,"u5-unit-rate-cost-gap":3,"u5-why-rate-not-percent":2,"u6-add-correct-first-step":3,"u6-add-table-describe":3,"u6-construct-graph-points":2,"u6-decimal-coefficient-gap":2,"u6-describe-graph":3,"u6-graph-extend-pair":2,"u6-identify-error":3,"u6-missing-ordered-pair":2,"u6-missing-ordered-pair-backward":2,"u6-model-equation":3,"u6-pk-evaluate-expression":2,"u6-pk-graph-relation":3,"u6-pk-inspection-trial":2,"u6-pk-read-point":2,"u6-pk-solve-other-forms":2,"u6-pk-solve-two-step":2,"u6-pk-table-missing":2,"u6-pk-verify-two-step":3,"u6-pkf-model-problem":3,"u6-pkf-substitute-check":2,"u6-solve-context-problem":3,"u6-solve-distributive":3,"u6-solve-div-plus":2,"u6-solve-group-problem":3,"u6-solve-one-step":2,"u6-solve-two-step":3,"u6-two-points-evaluate-gap":3,"u6-verify-conclusion":3,"u6-verify-left-side":2,"u6-visual-step":2,"u7-add-choose-graph-gen":2,"u7-apparent-height-ratio":2,"u7-apply-rule-percent":2,"u7-choose-graph-basic":2,"u7-critique-the-claim":3,"u7-deep-critique":3,"u7-fix-the-graph":2,"u7-misleading-format":2,"u7-name-the-trick":3,"u7-pk-exp-vs-theor":2,"u7-pk-graph-quantities":2,"u7-pk-outlier-find":2,"u7-pk-range-basic":2,"u7-pk-sample-space":2,"u7-product-rule-intro":2,"u7-same-colour-twice":3,"u7-two-colours-twice-gap":3,"u7-two-draws-percent":3,"u7-two-events-mc-gap":2,"u7-two-spinners-decimal":3,"u8-around-point-num":3,"u8-build-from-views":2,"u8-build-max-num":3,"u8-changed-side-view-gap":3,"u8-combo-transform":3,"u8-cube-volume-gap":3,"u8-cubes-total-num":3,"u8-env-views-var":2,"u8-front-squares-num":3,"u8-front-view-choice":2,"u8-hidden-cubes-gap":2,"u8-irregular-angle-num":2,"u8-match-object":3,"u8-mixed-point-num":2,"u8-pk-protractor-read":2,"u8-pk-reflect-point":2,"u8-pk-transform-describe":2,"u8-rotate-front-num":2,"u8-rotate-predict":2,"u8-rotated-side-view-gap":3,"u8-tess-transform":2,"u8-tiles-at-point-gap":3,"u8-top-view-choice":2};
+window.__BANK_CRMARKS={"u1-best-estimate":3,"u1-calc-approx":3,"u1-diagonal-mc-gap":2,"u1-diagonal-square":3,"u1-estimate-between":2,"u1-factor-count":2,"u1-factors-root":2,"u1-fence-perimeter-gap":3,"u1-garden-diagonal-gap":2,"u1-grid-distance-gap":2,"u1-hypotenuse":3,"u1-is-right":2,"u1-ladder-context":2,"u1-missing-leg":3,"u1-not-right-check":3,"u1-perfect-square-region":2,"u1-pk-carroll-cell":2,"u1-pk-divisibility-why":2,"u1-pk-factor-list":2,"u1-pk-square-area":2,"u1-pkf-order-below":2,"u1-pkf-order-line":2,"u1-pkf-square-between":2,"u1-prime-factor-square":3,"u1-pythag-model":2,"u1-right-test-decide":3,"u1-root-between-conditions":2,"u1-rounded-root-check":2,"u1-shortcut-saving-gap":3,"u1-sqrt-perfect":2,"u1-square-of-number":2,"u1-square-plot-perimeter":2,"u1-square-side-perimeter-gap":3,"u1-squares-on-sides":3,"u1-triple-find":2,"u1-two-ladders-gap":3,"u1-two-squares-area":2,"u1-why-approx":2,"u2-chain-negative-divisor-gap":3,"u2-div-2by1":3,"u2-div-2by2":3,"u2-div-model-groups":2,"u2-div-share-change":2,"u2-fifth-day-temp-gap":3,"u2-identify-operation":2,"u2-missing-factor-follow-gap":3,"u2-mixed-problem":2,"u2-mult-model-chips":2,"u2-mult-problem":3,"u2-ooo-brackets-num":3,"u2-ooo-evaluate-mc":2,"u2-ooo-num":2,"u2-pk-add-basic":2,"u2-pk-add-context":2,"u2-pk-mixed-chain":2,"u2-pk-order-ops-dec":3,"u2-pk-sub-basic":2,"u2-pkf-add-regroup":2,"u2-pkf-add-three":2,"u2-pkf-below-line":2,"u2-pkf-below-temp":2,"u2-pkf-div-2digit":2,"u2-pkf-div-exact":2,"u2-pkf-div-remainder":2,"u2-pkf-fact-halving":2,"u2-pkf-fact-recall":2,"u2-pkf-fact-skip":2,"u2-pkf-mult-2by1":2,"u2-pkf-mult-2by2":2,"u2-pkf-mult-zeros":2,"u2-pkf-ooo-basic":2,"u2-pkf-ooo-brackets":2,"u2-pkf-ooo-chain":2,"u2-pkf-sub-regroup":2,"u2-product-sign-apply":2,"u2-quotient-sign-apply":2,"u2-sign-product-problem":2,"u2-square-minus-product-gap":2,"u2-two-divers-gap":3,"u3-area-decimal-gap":2,"u3-area-model-product":2,"u3-bottles-roundup-gap":3,"u3-chain-mc-gap":2,"u3-chain-subtract-product-gap":3,"u3-context-divide-expression":2,"u3-context-multiply-expression":2,"u3-divide-frac-by-frac":2,"u3-divide-mixed-cr":3,"u3-divide-word-cr":2,"u3-estimate-product-benchmark":2,"u3-estimate-quotient-benchmark":2,"u3-estimate-reasoning-var":3,"u3-identify-operation":2,"u3-mixed-multistep-cr":3,"u3-model-division-bar":3,"u3-model-frac-times-whole":2,"u3-model-whole-div-frac":2,"u3-mult-div-chain-cr":2,"u3-multiply-mixed-cr":3,"u3-multiply-two-fractions":2,"u3-order-of-ops-fractions":2,"u3-pk-add-mixed":2,"u3-pk-add-unlike":2,"u3-pk-common-denominator":2,"u3-pk-simplify-fraction":2,"u3-pk-sub-mixed":2,"u3-pk-sub-unlike":2,"u3-pkf-add-like":2,"u3-pkf-equiv-divide":2,"u3-pkf-equiv-target":2,"u3-pkf-sub-like":2,"u3-successive-fractions":3,"u4-base-volume-link":2,"u4-faces-identify":2,"u4-holds-most":2,"u4-net-build-parts":2,"u4-net-choose":2,"u4-net-match":2,"u4-net-predict":2,"u4-open-box-sa-gap":3,"u4-pk-add-sub-decimals":2,"u4-pk-area-circle":2,"u4-pk-area-parallelogram":2,"u4-pk-area-triangle":2,"u4-pk-mult-decimals":2,"u4-position-volume":3,"u4-sa-cylinder":3,"u4-sa-from-net":2,"u4-sa-missing-edge":3,"u4-sa-open-tank":3,"u4-sa-problem-wrap":2,"u4-sa-rect-prism":3,"u4-sa-tri-prism":3,"u4-tank-litres-gap":2,"u4-vol-cylinder-diam":2,"u4-vol-missing-height":2,"u4-vol-rect-prism":2,"u4-vol-tri-prism":2,"u5-better-buy":3,"u5-decimal-convert":2,"u5-decimal-forms-pair":2,"u5-discount-then-tax":3,"u5-down-then-up-gap":3,"u5-express-rate":2,"u5-express-rate-pair":2,"u5-find-the-whole":3,"u5-find-whole-mc-gap":2,"u5-fraction-convert":2,"u5-grid-forms-pair":2,"u5-grid-fractional-percent":2,"u5-grid-over-100":2,"u5-grid-partial-read":2,"u5-grid-two-grids-read":2,"u5-identify-describe-ratio":2,"u5-identify-rate-example":2,"u5-identify-rate-record":2,"u5-identify-ratio-simplest":2,"u5-meaning-of-ratio-ab":2,"u5-meaning-scaled-batch":2,"u5-mixed-forms-order":3,"u5-part-to-whole-fraction":2,"u5-part-whole-pair":2,"u5-percent-change":3,"u5-percent-check-context":2,"u5-percent-convert":2,"u5-percent-of-number":3,"u5-percent-of-percent":2,"u5-percent-of-percent-quantity":2,"u5-pk-div-decimals":2,"u5-pk-frac-to-decimal":2,"u5-pk-percent-convert":2,"u5-pk-percent-of":2,"u5-pk-simplify-fraction":2,"u5-pkf-write-percent":2,"u5-rate-context-unit":2,"u5-rate-percent-meaning":2,"u5-rate-problem-solve":2,"u5-ratio-as-percent":2,"u5-ratio-context-equivalent":2,"u5-ratio-part-percent-gap":3,"u5-ratio-problem-solve":2,"u5-shaded-grid-read":2,"u5-successive-percents":3,"u5-three-term-ratio":2,"u5-three-term-simplest":2,"u5-two-term-forms-pair":2,"u5-two-term-ratio":2,"u5-unit-rate-cost-gap":3,"u5-why-rate-not-percent":2,"u6-add-correct-first-step":3,"u6-add-table-describe":3,"u6-construct-graph-points":2,"u6-decimal-coefficient-gap":2,"u6-describe-graph":3,"u6-graph-extend-pair":2,"u6-identify-error":3,"u6-missing-ordered-pair":2,"u6-missing-ordered-pair-backward":2,"u6-model-equation":3,"u6-pk-evaluate-expression":2,"u6-pk-graph-relation":3,"u6-pk-inspection-trial":2,"u6-pk-read-point":2,"u6-pk-solve-other-forms":2,"u6-pk-solve-two-step":2,"u6-pk-table-missing":2,"u6-pk-verify-two-step":3,"u6-pkf-model-problem":3,"u6-pkf-substitute-check":2,"u6-solve-context-problem":3,"u6-solve-distributive":3,"u6-solve-div-plus":2,"u6-solve-group-problem":3,"u6-solve-one-step":2,"u6-solve-two-step":3,"u6-two-points-evaluate-gap":3,"u6-verify-conclusion":3,"u6-verify-left-side":2,"u6-visual-step":2,"u7-add-choose-graph-gen":2,"u7-apparent-height-ratio":2,"u7-apply-rule-percent":2,"u7-choose-graph-basic":2,"u7-critique-the-claim":3,"u7-deep-critique":3,"u7-fix-the-graph":2,"u7-misleading-format":2,"u7-name-the-trick":3,"u7-pk-exp-vs-theor":2,"u7-pk-graph-quantities":2,"u7-pk-outlier-find":2,"u7-pk-range-basic":2,"u7-pk-sample-space":2,"u7-product-rule-intro":2,"u7-same-colour-twice":3,"u7-two-colours-twice-gap":3,"u7-two-draws-percent":3,"u7-two-events-mc-gap":2,"u7-two-spinners-decimal":3,"u8-around-point-num":3,"u8-build-from-views":2,"u8-build-max-num":3,"u8-changed-side-view-gap":3,"u8-combo-transform":3,"u8-cube-volume-gap":3,"u8-cubes-total-num":3,"u8-env-views-var":2,"u8-front-squares-num":3,"u8-front-view-choice":2,"u8-hidden-cubes-gap":2,"u8-irregular-angle-num":2,"u8-match-object":3,"u8-mixed-point-num":2,"u8-pk-protractor-read":2,"u8-pk-reflect-point":2,"u8-pk-transform-describe":2,"u8-rotate-front-num":2,"u8-rotate-predict":2,"u8-rotated-side-view-gap":3,"u8-tess-transform":2,"u8-tiles-at-point-gap":3,"u8-top-view-choice":2};
 /* ============ Bimodal entries (generated) ============ */
 /* Built by assemble-bank.py from the BIMODAL manifests in the unit
    files (Spec-Bimodal-Questions-2026-11-19.md): entries whose
    multiple-choice questions may be stripped to constructed
    response, class a (online-checkable) or b (print/self-check). */
-window.__BANK_BIMODAL={"u1-best-estimate":"a","u1-diagonal-mc-gap":"a","u1-estimate-between":"a","u1-factors-root":"a","u1-is-right":"a","u1-not-right-check":"b","u1-perfect-square-region":"a","u1-pk-carroll-cell":"a","u1-pk-divisibility-why":"b","u1-pk-factor-list":"a","u1-pk-square-area":"a","u1-pkf-order-below":"a","u1-pkf-order-line":"a","u1-pkf-square-between":"a","u1-prime-factor-square":"b","u1-pythag-model":"a","u1-right-test-decide":"b","u1-root-between-conditions":"a","u1-rounded-root-check":"b","u1-sqrt-perfect":"a","u1-square-of-number":"a","u1-why-approx":"b","u2-div-model-groups":"a","u2-div-share-change":"a","u2-identify-operation":"a","u2-mult-model-chips":"a","u2-ooo-evaluate-mc":"a","u2-pk-add-basic":"a","u2-pk-add-context":"a","u2-pk-mixed-chain":"a","u2-pk-order-ops-dec":"a","u2-pk-sub-basic":"a","u2-pkf-add-regroup":"a","u2-pkf-add-three":"a","u2-pkf-below-line":"a","u2-pkf-below-temp":"a","u2-pkf-div-2digit":"a","u2-pkf-div-exact":"a","u2-pkf-div-remainder":"a","u2-pkf-fact-halving":"a","u2-pkf-fact-recall":"a","u2-pkf-fact-skip":"a","u2-pkf-mult-2by1":"a","u2-pkf-mult-2by2":"a","u2-pkf-mult-zeros":"a","u2-pkf-ooo-basic":"a","u2-pkf-ooo-brackets":"a","u2-pkf-ooo-chain":"a","u2-pkf-sub-regroup":"a","u2-product-sign-apply":"a","u2-quotient-sign-apply":"a","u3-area-model-product":"a","u3-chain-mc-gap":"a","u3-context-divide-expression":"a","u3-context-multiply-expression":"a","u3-divide-frac-by-frac":"a","u3-estimate-product-benchmark":"a","u3-estimate-quotient-benchmark":"a","u3-estimate-reasoning-var":"a","u3-identify-operation":"a","u3-model-frac-times-whole":"a","u3-model-whole-div-frac":"a","u3-multiply-two-fractions":"a","u3-pk-add-mixed":"a","u3-pk-add-unlike":"a","u3-pk-common-denominator":"a","u3-pk-simplify-fraction":"a","u3-pk-sub-mixed":"a","u3-pk-sub-unlike":"a","u3-pkf-add-like":"a","u3-pkf-equiv-divide":"a","u3-pkf-equiv-target":"a","u3-pkf-sub-like":"a","u3-successive-fractions":"a","u4-base-volume-link":"b","u4-faces-identify":"a","u4-holds-most":"a","u4-net-build-parts":"a","u4-net-choose":"a","u4-net-match":"a","u4-net-predict":"a","u4-pk-add-sub-decimals":"a","u4-pk-area-circle":"a","u4-pk-area-parallelogram":"a","u4-pk-area-triangle":"a","u4-pk-mult-decimals":"a","u4-position-volume":"a","u4-sa-from-net":"a","u4-sa-missing-edge":"a","u4-vol-missing-height":"a","u4-vol-rect-prism":"a","u5-better-buy":"a","u5-decimal-convert":"a","u5-express-rate":"a","u5-find-whole-mc-gap":"a","u5-fraction-convert":"a","u5-grid-fractional-percent":"a","u5-grid-over-100":"a","u5-identify-rate-example":"a","u5-identify-ratio-simplest":"a","u5-meaning-of-ratio-ab":"b","u5-mixed-forms-order":"a","u5-part-to-whole-fraction":"a","u5-percent-convert":"a","u5-percent-of-percent":"a","u5-pk-div-decimals":"a","u5-pk-frac-to-decimal":"a","u5-pk-percent-convert":"a","u5-pk-percent-of":"a","u5-pk-simplify-fraction":"a","u5-pkf-write-percent":"a","u5-ratio-as-percent":"a","u5-shaded-grid-read":"a","u5-successive-percents":"a","u5-three-term-ratio":"a","u5-two-term-ratio":"a","u5-why-rate-not-percent":"b","u6-add-correct-first-step":"b","u6-add-table-describe":"b","u6-construct-graph-points":"a","u6-describe-graph":"b","u6-identify-error":"b","u6-model-equation":"b","u6-pk-evaluate-expression":"a","u6-pk-graph-relation":"b","u6-pk-inspection-trial":"a","u6-pk-read-point":"a","u6-pk-solve-other-forms":"a","u6-pk-solve-two-step":"a","u6-pk-table-missing":"a","u6-pk-verify-two-step":"b","u6-pkf-model-problem":"b","u6-pkf-substitute-check":"a","u6-solve-one-step":"a","u6-verify-conclusion":"b","u6-verify-left-side":"a","u6-visual-step":"a","u7-add-choose-graph-gen":"a","u7-choose-graph-basic":"a","u7-deep-critique":"b","u7-misleading-format":"b","u7-pk-exp-vs-theor":"a","u7-pk-graph-quantities":"a","u7-pk-outlier-find":"a","u7-pk-range-basic":"a","u7-pk-sample-space":"a","u7-product-rule-intro":"a","u7-two-events-mc-gap":"a","u8-build-from-views":"a","u8-combo-transform":"a","u8-env-views-var":"b","u8-front-view-choice":"a","u8-match-object":"b","u8-pk-protractor-read":"a","u8-pk-reflect-point":"a","u8-pk-transform-describe":"a","u8-rotate-predict":"a","u8-tess-transform":"a","u8-top-view-choice":"a"};
+window.__BANK_BIMODAL={"u1-best-estimate":"a","u1-diagonal-mc-gap":"a","u1-estimate-between":"a","u1-factors-root":"a","u1-is-right":"a","u1-not-right-check":"b","u1-perfect-square-region":"a","u1-pk-carroll-cell":"a","u1-pk-divisibility-why":"b","u1-pk-factor-list":"a","u1-pk-square-area":"a","u1-pkf-order-below":"a","u1-pkf-order-line":"a","u1-pkf-square-between":"a","u1-prime-factor-square":"b","u1-pythag-model":"a","u1-right-test-decide":"b","u1-root-between-conditions":"a","u1-rounded-root-check":"b","u1-sqrt-perfect":"a","u1-square-of-number":"a","u1-why-approx":"b","u2-div-model-groups":"a","u2-div-share-change":"a","u2-identify-operation":"a","u2-mult-model-chips":"a","u2-ooo-evaluate-mc":"a","u2-pk-add-basic":"a","u2-pk-add-context":"a","u2-pk-mixed-chain":"a","u2-pk-order-ops-dec":"a","u2-pk-sub-basic":"a","u2-pkf-add-regroup":"a","u2-pkf-add-three":"a","u2-pkf-below-line":"a","u2-pkf-below-temp":"a","u2-pkf-div-2digit":"a","u2-pkf-div-exact":"a","u2-pkf-div-remainder":"a","u2-pkf-fact-halving":"a","u2-pkf-fact-recall":"a","u2-pkf-fact-skip":"a","u2-pkf-mult-2by1":"a","u2-pkf-mult-2by2":"a","u2-pkf-mult-zeros":"a","u2-pkf-ooo-basic":"a","u2-pkf-ooo-brackets":"a","u2-pkf-ooo-chain":"a","u2-pkf-sub-regroup":"a","u2-product-sign-apply":"a","u2-quotient-sign-apply":"a","u3-area-model-product":"a","u3-chain-mc-gap":"a","u3-context-divide-expression":"a","u3-context-multiply-expression":"a","u3-divide-frac-by-frac":"a","u3-estimate-product-benchmark":"a","u3-estimate-quotient-benchmark":"a","u3-estimate-reasoning-var":"a","u3-identify-operation":"a","u3-model-frac-times-whole":"a","u3-model-whole-div-frac":"a","u3-multiply-two-fractions":"a","u3-pk-add-mixed":"a","u3-pk-add-unlike":"a","u3-pk-common-denominator":"a","u3-pk-simplify-fraction":"a","u3-pk-sub-mixed":"a","u3-pk-sub-unlike":"a","u3-pkf-add-like":"a","u3-pkf-equiv-divide":"a","u3-pkf-equiv-target":"a","u3-pkf-sub-like":"a","u3-successive-fractions":"a","u4-base-volume-link":"b","u4-faces-identify":"a","u4-holds-most":"a","u4-net-build-parts":"a","u4-net-choose":"a","u4-net-match":"a","u4-net-predict":"a","u4-pk-add-sub-decimals":"a","u4-pk-area-circle":"a","u4-pk-area-parallelogram":"a","u4-pk-area-triangle":"a","u4-pk-mult-decimals":"a","u4-position-volume":"a","u4-sa-from-net":"a","u4-sa-missing-edge":"a","u4-vol-missing-height":"a","u4-vol-rect-prism":"a","u5-better-buy":"a","u5-decimal-convert":"a","u5-decimal-forms-pair":"a","u5-express-rate":"a","u5-express-rate-pair":"b","u5-find-whole-mc-gap":"a","u5-fraction-convert":"a","u5-grid-forms-pair":"a","u5-grid-fractional-percent":"a","u5-grid-over-100":"a","u5-grid-partial-read":"a","u5-grid-two-grids-read":"a","u5-identify-describe-ratio":"b","u5-identify-rate-example":"a","u5-identify-rate-record":"b","u5-identify-ratio-simplest":"a","u5-meaning-of-ratio-ab":"b","u5-meaning-scaled-batch":"b","u5-mixed-forms-order":"a","u5-part-to-whole-fraction":"a","u5-part-whole-pair":"a","u5-percent-check-context":"b","u5-percent-convert":"a","u5-percent-of-percent":"a","u5-pk-div-decimals":"a","u5-pk-frac-to-decimal":"a","u5-pk-percent-convert":"a","u5-pk-percent-of":"a","u5-pk-simplify-fraction":"a","u5-pkf-write-percent":"a","u5-rate-context-unit":"b","u5-rate-percent-meaning":"b","u5-ratio-as-percent":"a","u5-ratio-context-equivalent":"b","u5-shaded-grid-read":"a","u5-successive-percents":"a","u5-three-term-ratio":"a","u5-three-term-simplest":"a","u5-two-term-forms-pair":"a","u5-two-term-ratio":"a","u5-why-rate-not-percent":"b","u6-add-correct-first-step":"b","u6-add-table-describe":"b","u6-construct-graph-points":"a","u6-describe-graph":"b","u6-identify-error":"b","u6-model-equation":"b","u6-pk-evaluate-expression":"a","u6-pk-graph-relation":"b","u6-pk-inspection-trial":"a","u6-pk-read-point":"a","u6-pk-solve-other-forms":"a","u6-pk-solve-two-step":"a","u6-pk-table-missing":"a","u6-pk-verify-two-step":"b","u6-pkf-model-problem":"b","u6-pkf-substitute-check":"a","u6-solve-one-step":"a","u6-verify-conclusion":"b","u6-verify-left-side":"a","u6-visual-step":"a","u7-add-choose-graph-gen":"a","u7-choose-graph-basic":"a","u7-deep-critique":"b","u7-misleading-format":"b","u7-pk-exp-vs-theor":"a","u7-pk-graph-quantities":"a","u7-pk-outlier-find":"a","u7-pk-range-basic":"a","u7-pk-sample-space":"a","u7-product-rule-intro":"a","u7-two-events-mc-gap":"a","u8-build-from-views":"a","u8-combo-transform":"a","u8-env-views-var":"b","u8-front-view-choice":"a","u8-match-object":"b","u8-pk-protractor-read":"a","u8-pk-reflect-point":"a","u8-pk-transform-describe":"a","u8-rotate-predict":"a","u8-tess-transform":"a","u8-top-view-choice":"a"};
 /* ============ Level basis labels (generated) ============ */
 /* Built by assemble-bank.py from the LEVELBASIS comments at each
    audited entry (November 25, 2026): the criterion that decided
    the entry's level under the adopted criteria card, shown in
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
-window.__BANK_LEVELBASIS={"u1-best-estimate":"estimate a square root to one decimal place using perfect square benchmarks (6.30)","u1-diagonal-square":"find the diagonal of a square with the Pythagorean theorem (9.12)","u1-factor-count":"count the factor pairs of a perfect square, the self-pair counted once (5.1)","u1-not-right-check":"apply the square test to show the theorem does not apply (9.2)","u1-prime-factor-square":"prime factorization with even exponents decides a perfect square (3.20)","u1-right-test-decide":"apply the converse Pythagorean test, or recognize why a partial check proves nothing (9.13)","u1-root-between-conditions":"square the endpoints, then test the two stated conditions (6.31)","u1-rounded-root-check":"square the rounded value and compare it with the number under the root (6.33)","u1-square-plot-perimeter":"take the square root of the area, then multiply by four for the perimeter (5.2)","u1-squares-on-sides":"add the areas of the squares on the legs, then take the square root (9.1)","u1-two-squares-area":"square both side lengths, then subtract the areas (5.3)","u2-context-reasoning-var":"match an integer product or quotient to the context it represents (6.19, 6.23)","u2-mixed-problem":"model a short integer problem as one product inside additions and evaluate (6.26, 6.27)","u2-ooo-brackets-num":"evaluate an integer expression with brackets using order of operations (6.27)","u2-pk-order-ops-dec":"evaluate a decimal expression in two operations using order of operations (6.27)","u3-estimate-reasoning-var":"estimate a fraction product or quotient against whole number benchmarks (6.7, 6.11)","u3-mixed-multistep-cr":"work a three-step fraction problem: part used, subtract, add (6.15, 6.16)","u3-mult-div-chain-cr":"evaluate a bracketed fraction chain using order of operations (6.16)","u3-successive-fractions":"take a fraction of an amount, then a fraction of the remainder (6.15, 6.16)","u4-position-volume":"compute the volume of a right rectangular prism from its three dimensions (9.10)","u4-sa-missing-edge":"build the surface area expression from the faces and solve for the missing dimension (9.5)","u4-sa-open-tank":"find the surface area of an open-topped right cylinder from its net (9.5, 9.6)","u4-vol-cylinder-diam":"halve the diameter, then apply the cylinder volume formula (9.9, 9.11)","u5-better-buy":"compare two packs by their unit rates (6.29)","u5-mixed-forms-order":"convert a percent, a fraction and a decimal to one form and order them (3.5, 3.7)","u5-percent-change":"find a percent increase or decrease as change over the original amount (6.1)","u5-percent-of-percent-quantity":"take a percent of a quantity, then a percent of the result (6.3)","u5-ratio-problem-advanced":"solve a ratio problem by the value of one part or an equivalent ratio scale (6.28)","u5-successive-percents":"apply two percents in sequence, each to the running amount (6.2)","u6-graph-extend-pair":"extend a graphed linear pattern to a missing ordered pair value (7.3)","u6-solve-group-problem":"model a groups problem as a(x + b) = c and solve (8.7)","u6-verify-conclusion":"verify a claimed solution by substitution and state the correct solution (8.3)","u7-apparent-height-ratio":"measure two bar heights from a truncated axis start and take their ratio (11.4)","u7-deep-critique":"critique a data claim on both its numbers and its graph format (11.6, 11.5)","u7-same-colour-twice":"add the two-draw probabilities for each matching colour (12.4, 12.1)","u8-build-max-num":"greatest possible cube count consistent with the three views (10.17)","u8-combo-transform":"identify a glide reflection in a tessellation (10.8)","u8-mixed-point-num":"use angles around a point to complete a tessellation vertex (10.13)","u8-new-shape-var":"apply the cut-and-move construction and conservation of area to a modified tessellating shape (10.14)"};
+window.__BANK_LEVELBASIS={"u1-best-estimate":"estimate a square root to one decimal place using perfect square benchmarks (6.30)","u1-diagonal-square":"find the diagonal of a square with the Pythagorean theorem (9.12)","u1-factor-count":"count the factor pairs of a perfect square, the self-pair counted once (5.1)","u1-not-right-check":"apply the square test to show the theorem does not apply (9.2)","u1-prime-factor-square":"prime factorization with even exponents decides a perfect square (3.20)","u1-right-test-decide":"apply the converse Pythagorean test, or recognize why a partial check proves nothing (9.13)","u1-root-between-conditions":"square the endpoints, then test the two stated conditions (6.31)","u1-rounded-root-check":"square the rounded value and compare it with the number under the root (6.33)","u1-square-plot-perimeter":"take the square root of the area, then multiply by four for the perimeter (5.2)","u1-squares-on-sides":"add the areas of the squares on the legs, then take the square root (9.1)","u1-two-squares-area":"square both side lengths, then subtract the areas (5.3)","u2-context-reasoning-var":"match an integer product or quotient to the context it represents (6.19, 6.23)","u2-mixed-problem":"model a short integer problem as one product inside additions and evaluate (6.26, 6.27)","u2-ooo-brackets-num":"evaluate an integer expression with brackets using order of operations (6.27)","u2-pk-order-ops-dec":"evaluate a decimal expression in two operations using order of operations (6.27)","u3-estimate-reasoning-var":"estimate a fraction product or quotient against whole number benchmarks (6.7, 6.11)","u3-mixed-multistep-cr":"work a three-step fraction problem: part used, subtract, add (6.15, 6.16)","u3-mult-div-chain-cr":"evaluate a bracketed fraction chain using order of operations (6.16)","u3-successive-fractions":"take a fraction of an amount, then a fraction of the remainder (6.15, 6.16)","u4-position-volume":"compute the volume of a right rectangular prism from its three dimensions (9.10)","u4-sa-missing-edge":"build the surface area expression from the faces and solve for the missing dimension (9.5)","u4-sa-open-tank":"find the surface area of an open-topped right cylinder from its net (9.5, 9.6)","u4-vol-cylinder-diam":"halve the diameter, then apply the cylinder volume formula (9.9, 9.11)","u5-better-buy":"compare two packs by their unit rates (6.29)","u5-decimal-forms-pair":"express a decimal in percent and fraction form together (3.6)","u5-express-rate-pair":"express a rate with symbols and state the amount for one unit (3.16)","u5-grid-forms-pair":"record a shaded grid part in decimal and fraction form (3.4)","u5-grid-partial-read":"read a fractional percent from full squares and part of one more square (3.2)","u5-grid-two-grids-read":"read a percent over 100 from two hundred grids (3.3)","u5-identify-describe-ratio":"identify a ratio in a real-life example, record it in simplest form and describe it (3.12)","u5-identify-rate-record":"identify a rate in a real-life example, record it with symbols and state the amount for one unit (3.17)","u5-meaning-scaled-batch":"explain the meaning of a/b for a scaled batch in a context (3.13)","u5-mixed-forms-order":"convert a percent, a fraction and a decimal to one form and order them (3.5, 3.7)","u5-part-whole-pair":"express both parts of a part-to-part ratio as part-to-whole fractions (3.10)","u5-percent-change":"find a percent increase or decrease as change over the original amount (6.1)","u5-percent-check-context":"judge whether a stated percent over 100 or under 1 fits its context, with the reason (3.1)","u5-percent-of-percent-quantity":"take a percent of a quantity, then a percent of the result (6.3)","u5-rate-context-unit":"provide a context for a/b as a rate and state the amount for one unit (3.14)","u5-rate-percent-meaning":"explain why writing a rate as a percent changes its meaning (3.18)","u5-ratio-context-equivalent":"provide a context for a/b as a ratio and give the same comparison in smaller numbers (3.15)","u5-ratio-problem-advanced":"solve a ratio problem by the value of one part or an equivalent ratio scale (6.28)","u5-successive-percents":"apply two percents in sequence, each to the running amount (6.2)","u5-three-term-simplest":"express a three-term ratio in simplest form from counted amounts (3.9)","u5-two-term-forms-pair":"record a two-term ratio in colon form and in word form (3.8)","u6-graph-extend-pair":"extend a graphed linear pattern to a missing ordered pair value (7.3)","u6-solve-group-problem":"model a groups problem as a(x + b) = c and solve (8.7)","u6-verify-conclusion":"verify a claimed solution by substitution and state the correct solution (8.3)","u7-apparent-height-ratio":"measure two bar heights from a truncated axis start and take their ratio (11.4)","u7-deep-critique":"critique a data claim on both its numbers and its graph format (11.6, 11.5)","u7-same-colour-twice":"add the two-draw probabilities for each matching colour (12.4, 12.1)","u8-build-max-num":"greatest possible cube count consistent with the three views (10.17)","u8-combo-transform":"identify a glide reflection in a tessellation (10.8)","u8-mixed-point-num":"use angles around a point to complete a tessellation vertex (10.13)","u8-new-shape-var":"apply the cut-and-move construction and conservation of area to a modified tessellating shape (10.14)"};
