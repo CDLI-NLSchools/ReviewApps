@@ -57,9 +57,10 @@ const ev = (dom, code) => dom.window.eval(code);
   ok(d.querySelector("#app h1").textContent === "Math 1201 Review", "course: header, saw " + d.querySelector("#app h1").textContent);
   ok(ev(r.dom, "window.__NOCOURSE === true") === false, "course: picker flag off (an unlisted course still boots by direct link)");
 /* Pin update, December 2, 2026 (Route 2 mid-course build): bank 237 to 241 entries and CR_MARKS 190 to 194 keys; the default-view pools rise with the four new ordinary entries in Units 1 to 3 (mid 65 to 69, all 165 to 169; final unchanged at 100). Values verified from the assembled bank the same day. */
-  ok(ev(r.dom, "BANK.length") === 241, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
+/* Pin update, December 3, 2026 (Level 2 lane, Unit 3 deepening): bank 241 to 250 entries and CR_MARKS 194 to 203 keys; the nine new ordinary Unit 3 entries lift the Mid pool 69 to 78 and the All pool 169 to 178; Final unchanged at 100 (Unit 3 is outside the Final preset scope). Values verified from the assembled bank the same day. */
+  ok(ev(r.dom, "BANK.length") === 250, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
 /* Pin update, November 20, 2026 (reverse bimodal registration, Level 1): census pins updated to the bank after the registration of the 113 strippable entries (66 class a, 47 class b, 242 marks; the disputed u2-error excluded, pending the owner's ruling) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathematics 1201: CR manifest 189 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 194, "course: CR_MARKS wired from the bank module");
+  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 203, "course: CR_MARKS wired from the bank module");
   const labels = Array.prototype.slice.call(d.querySelectorAll("#unitGrid label")).map(l => l.textContent);
   ok(labels.length === 7, "course: seven unit checkboxes, saw " + labels.length);
   ["Measurement", "Roots and Powers", "Factors and Products", "Relations and Functions",
@@ -70,9 +71,10 @@ const ev = (dom, code) => dom.window.eval(code);
   ok(d.getElementById("presetAll").textContent === "All units", "course: All preset label, saw " + d.getElementById("presetAll").textContent);
   ok(d.getElementById("presetMid").style.display !== "none" && d.getElementById("presetFinal").style.display !== "none",
      "course: Mid and Final preset buttons both visible (Math 1201 has both presets)");
-  ok(ev(r.dom, "settings().mix.join()") === "20,60,20", "course: default level mix is 20/60/20, saw " + ev(r.dom, "settings().mix.join()"));
+  /* Pin update, December 2, 2026: the practice package split the sheet count box into numeric (ncNumIn) and written (ncWrIn) boxes, and moved the practice default level mix from 20/60/20 to 20/70/10. Preset mixes are unchanged and their pins below stand. */
+  ok(ev(r.dom, "settings().mix.join()") === "20,70,10", "course: default level mix is 20/70/10, saw " + ev(r.dom, "settings().mix.join()"));
   ev(r.dom, "document.getElementById('presetMid').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("69 question templates"), "course: pool after Mid preset is 69, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("78 question templates"), "course: pool after Mid preset is 78, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ev(r.dom, "refreshFace()");
   ok(d.getElementById("faceScope").textContent === "Mid-course review: Units 1 to 3",
      "course: face scope for the mid selection matches the standalone, saw: " + d.getElementById("faceScope").textContent);
@@ -86,14 +88,14 @@ const ev = (dom, code) => dom.window.eval(code);
   ok(d.getElementById("faceScope").textContent === "Final review: Units 4 to 7",
      "course: face scope for the final selection matches the standalone, saw: " + d.getElementById("faceScope").textContent);
   ev(r.dom, "document.getElementById('presetAll').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("169 question templates"), "course: pool after All preset is the whole bank, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("178 question templates"), "course: pool after All preset is the whole bank, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ok(ev(r.dom, "Object.keys(REF_HTML).length") === 1, "course: a per-unit reference panel for Unit 1 only, saw " + ev(r.dom, "Object.keys(REF_HTML).length"));
   ok(ev(r.dom, "refPanelsHtml([1])").includes("Formulas and facts for Unit 1: Measurement") && ev(r.dom, "refPanelsHtml([1])").includes("Surface Area: Sphere"),
      "course: a Unit 1 selection shows its panel with the standalone's content");
   ok(ev(r.dom, "refPanelsHtml([2])") === "", "course: a Unit 2 selection shows no reference panel (no unit panel, no always-on panel)");
   ok(d.getElementById("advToolsBtn") && !d.getElementById("advToolsBtn").hidden, "course (student): Advanced tools button visible at the builder's foot (label amended Nov 26, 2026: the Copy link button it sat beside was removed)");
   ok(!d.getElementById("advBox") && !d.getElementById("lv1") && !d.getElementById("timerChk"), "course (student): no Advanced options section or level/timer inputs in the builder");
-  ok(d.getElementById("mcCountIn") !== null && d.getElementById("ncCountIn") !== null && d.getElementById("lv1") === null, "course (student): sheet count boxes stay for everyone (Nov 25, 2026) while the level mix stays teacher-gated by tGateStudentUI");
+  ok(d.getElementById("mcCountIn") !== null && d.getElementById("ncNumIn") !== null && d.getElementById("ncWrIn") !== null && d.getElementById("lv1") === null, "course (student): sheet count boxes stay for everyone (Nov 25, 2026; split boxes Dec 2, 2026) while the level mix stays teacher-gated by tGateStudentUI");
   ok(r.errors.length === 0, "course: no page errors" + (r.errors.length ? " | " + r.errors.slice(0, 3).join(" ;; ") : ""));
   r.dom.window.close();
 

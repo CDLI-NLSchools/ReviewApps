@@ -85,10 +85,11 @@ ok(typeof composeExam === "function", "built shell carries composeExam");
 
 /* Pool shapes the config implies (standalone pools: mid covers
    Units 1 to 3 whole, final Units 4 to 7 whole, no caps). */
-ok(poolFor([1, 2, 3, 4, 5, 6, 7], [], false).length === 241,
-   "All-units pool is the whole bank (241), saw " + poolFor([1, 2, 3, 4, 5, 6, 7], [], false).length);
-ok(poolFor([1, 2, 3], [], false).length === 112,
-   "Mid pool is 112, saw " + poolFor([1, 2, 3], [], false).length);
+/* Pin update, December 3, 2026 (Level 2 lane, Unit 3 deepening): the nine new ordinary Unit 3 entries lift the all-units pool 241 to 250 and the Mid pool 112 to 121; the Final pool is unchanged at 129. Values verified from the assembled bank the same day. */
+ok(poolFor([1, 2, 3, 4, 5, 6, 7], [], false).length === 250,
+   "All-units pool is the whole bank (250), saw " + poolFor([1, 2, 3, 4, 5, 6, 7], [], false).length);
+ok(poolFor([1, 2, 3], [], false).length === 121,
+   "Mid pool is 121, saw " + poolFor([1, 2, 3], [], false).length);
 ok(poolFor([4, 5, 6, 7], [], false).length === 129,
    "Final pool is 129, saw " + poolFor([4, 5, 6, 7], [], false).length);
 

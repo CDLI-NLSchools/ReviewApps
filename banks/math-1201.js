@@ -3337,6 +3337,28 @@ BANK.forEach(function(e){var t=PKT_U2[e.id];if(t){e.pkFlag=true;e.pkSrc=t.src;e.
 // BIMODAL: u3-pk-addsub-xy=b
 // BIMODAL: u3-pk-multiply-monomial=b
 // BIMODAL: u3-pk-divide-monomial=b
+// Level 2 depth build, December 3, 2026 (pre-midterm priority
+// round): nine new Level 2 entries lifting the fragile Unit 3
+// codes 3.1, 3.2, 3.3, 3.5, 3.6, 3.7, 3.8, 3.13 and 3.14 to
+// depth 2, each with a Level 2 carrier.
+// CRMARKS: u3-two-digit-missing=2
+// CRMARKS: u3-area-model-record=2
+// CRMARKS: u3-area-model-factors=2
+// CRMARKS: u3-verify-verdict=2
+// CRMARKS: u3-strategy-coefficient=2
+// CRMARKS: u3-mult-error-identify=2
+// CRMARKS: u3-factor-expand-check=2
+// CRMARKS: u3-factor-error-identify=3
+// CRMARKS: u3-diff-squares-gcf=2
+// BIMODAL: u3-two-digit-missing=b
+// BIMODAL: u3-area-model-record=b
+// BIMODAL: u3-area-model-factors=b
+// BIMODAL: u3-verify-verdict=b
+// BIMODAL: u3-strategy-coefficient=b
+// BIMODAL: u3-mult-error-identify=b
+// BIMODAL: u3-factor-expand-check=b
+// BIMODAL: u3-factor-error-identify=b
+// BIMODAL: u3-diff-squares-gcf=b
 /* Math 1201 Review, Unit 3 (Factors and Products) bank entries.
    Authored November 2026 from the tranche 1 briefs. All scenarios and
    values are original. Polynomials are rendered by the u3 helpers below:
@@ -3484,6 +3506,31 @@ function u3SetArr(a) {
   return out.sort(function (x, y) { return x - y; });
 }
 function u3SetRaw(a) { return "\\{" + u3SetArr(a).join(", ") + "\\}"; }
+/* Area model figure for the 3.2 and 3.3 entries (December 2026):
+   a rectangle split into four cells by the side pieces x and a
+   along the top and x and b down the side, drawn from the same a
+   and b the stem and solution use. Cell areas are labelled x^2,
+   ax, bx and the number ab. When sides is false the side labels
+   are omitted, for the entry that asks which product the model
+   represents. */
+function u3figArea(a, b, sides) {
+  var x0 = 62, y0 = 36, x1 = 232, x2 = 302, y1 = 126, y2 = 186;
+  var body = "";
+  body += '<rect x="' + x0 + '" y="' + y0 + '" width="' + (x2 - x0) + '" height="' + (y2 - y0) + '" fill="' + FIG_SHADE + '" fill-opacity="0.45" stroke="none"/>';
+  body += '<rect x="' + x0 + '" y="' + y0 + '" width="' + (x2 - x0) + '" height="' + (y2 - y0) + '" fill="none" stroke="' + FIG_INK + '" stroke-width="2"/>';
+  body += u1figLine(x1, y0, x1, y2, 1.6) + u1figLine(x0, y1, x2, y1, 1.6);
+  body += _txt((x0 + x1) / 2, (y0 + y1) / 2 + 5, "x\u00B2", 14, false);
+  body += _txt((x1 + x2) / 2, (y0 + y1) / 2 + 5, a + "x", 13, false);
+  body += _txt((x0 + x1) / 2, (y1 + y2) / 2 + 5, b + "x", 13, false);
+  body += _txt((x1 + x2) / 2, (y1 + y2) / 2 + 5, String(a * b), 13, false);
+  if (sides) {
+    body += _txt((x0 + x1) / 2, y0 - 10, "x", 13, false);
+    body += _txt((x1 + x2) / 2, y0 - 10, String(a), 13, false);
+    body += _txt(x0 - 10, (y0 + y1) / 2 + 5, "x", 13, false, "end");
+    body += _txt(x0 - 10, (y1 + y2) / 2 + 5, String(b), 13, false, "end");
+  }
+  return u1figSvg(330, 215, body, "Area model for a product of two binomials");
+}
 
 /* ============ 1. monomial times a binomial or trinomial (3.4, L1) ============ */
 E("u3-monomial-expand", 3, ["3.4"], 1, "gen", function () {
@@ -4370,6 +4417,310 @@ E("u3-factorable-k-cr",3,["3.9","3.11"],3,"gen",function(){
   var asc=ks.join(", "),desc=ks.slice().reverse().join(", ");
   var answers=[asc,desc,"k = "+asc,"k="+asc,ks.join(","),ks.join(" ")];
   return textq(prompt,answers,sol,{c:c,ks:ks,pairs:P.length});
+});
+
+/* ============ 21. two-digit product, the missing partial product (3.1, L2) ============ */
+// LEVELBASIS: u3-two-digit-missing=complete the four partial products of the tens-and-ones split, the numeric form of the binomial multiplication strategy (3.1)
+E("u3-two-digit-missing", 3, ["3.1"], 2, "gen", function () {
+  var p = 0, q = 0, a = 0, b = 0, parts = null, tries = 0;
+  while (tries++ < 300) {
+    p = ri(2, 6); q = ri(2, 6); a = ri(2, 9); b = ri(2, 9);
+    parts = [100 * p * q, 10 * p * b, 10 * a * q, a * b];
+    var seen = {}, ok = true;
+    parts.forEach(function (v) { if (seen[v]) ok = false; seen[v] = 1; });
+    if (ok) break;
+  }
+  var miss = ri(1, 2); /* one of the two cross partial products */
+  var keyVal = parts[miss];
+  var shown = parts.map(function (v, i) { return i === miss ? "?" : String(v); });
+  var A = 10 * p + a, B = 10 * q + b, total = A * B;
+  var candNums = [parts[3 - miss], miss === 1 ? p * b : a * q, a * b * 10, keyVal + 10, keyVal - 10, keyVal + 100, keyVal + 20, keyVal - 20, keyVal + 200, keyVal - 200, keyVal + 300, keyVal + 40];
+  var seenD = {}, distr = [];
+  /* Distractors keep the key's digit count, so no option stands
+     out by length. */
+  shuffle(candNums).forEach(function (n) { if (n !== keyVal && n > 0 && String(n).length === String(keyVal).length && !seenD[n]) { seenD[n] = 1; distr.push(n); } });
+  for (var f2 = 30; distr.length < 3 && f2 < 900; f2 += 10) {
+    [keyVal + f2, keyVal - f2].forEach(function (n) { if (distr.length < 3 && n !== keyVal && n > 0 && String(n).length === String(keyVal).length && !seenD[n]) { seenD[n] = 1; distr.push(n); } });
+  }
+  var opts = distr.slice(0, 3).concat([keyVal]).sort(function (x, y) { return x - y; });
+  var prompt = "A student multiplies \\(" + A + "\\) by \\(" + B + "\\) by splitting each number into tens and ones: \\((" + (10 * p) + " + " + a + ")(" + (10 * q) + " + " + b + ")\\). The four partial products are " + shown.join(", ") + ", with one missing. What is the missing partial product?";
+  var sol = "Splitting gives \\(" + A + " = " + (10 * p) + " + " + a + "\\) and \\(" + B + " = " + (10 * q) + " + " + b + "\\). Each part of one split multiplies each part of the other, the same four products that appear when two binomials are multiplied." +
+    u3Alg(["(" + (10 * p) + " + " + a + ")(" + (10 * q) + " + " + b + ") &= " + parts.join(" + "), "&= " + total]) +
+    "This matches \\(" + A + " \\times " + B + " = " + total + "\\). The missing partial product is <b>" + keyVal + "</b>.";
+  return mcq(prompt, String(keyVal), opts.filter(function (n) { return n !== keyVal; }).map(String), sol,
+    { t: "missing", p: p, q: q, a: a, b: b, miss: miss, ans: keyVal });
+});
+
+/* ============ 22. area model, record the multiplication symbolically (3.2, L2) ============ */
+// LEVELBASIS: u3-area-model-record=read the pictured area model and record the multiplication of the two binomials symbolically (3.2)
+E("u3-area-model-record", 3, ["3.2"], 2, "gen", function () {
+  var a = ri(2, 6), b = ri(2, 7);
+  while (b === a) b = ri(2, 7);
+  var coeffs = [1, a + b, a * b];
+  var keyRaw = u3PC(coeffs, "x");
+  var prompt = "The pictured area model shows the multiplication of \\((x + " + a + ")(x + " + b + ")\\). Which expression records the total area of the model symbolically?";
+  var sol = "Each cell of the model is one partial product: \\(x \\times x = x^2\\), \\(x \\times " + a + " = " + a + "x\\), \\(" + b + " \\times x = " + b + "x\\) and \\(" + b + " \\times " + a + " = " + (a * b) + "\\). Adding the four cell areas and combining the like terms records the multiplication symbolically." +
+    u3Alg(["(x + " + a + ")(x + " + b + ") &= x^2 + " + a + "x + " + b + "x + " + (a * b), "&= " + keyRaw]) +
+    "The symbolic record is <b>" + u3M(keyRaw) + "</b>.";
+  var qq = mcq(prompt, u3M(keyRaw), u3DistrCoeffs(coeffs, "x", 3), sol, { t: "arearec", a: a, b: b });
+  qq.figure = u3figArea(a, b, true);
+  return qq;
+});
+
+/* ============ 23. area model, the product it represents (3.3, L2) ============ */
+// LEVELBASIS: u3-area-model-factors=relate the four regions of an area model back to the two binomials being multiplied (3.3)
+E("u3-area-model-factors", 3, ["3.3"], 2, "gen", function () {
+  var a = ri(2, 6), b = ri(2, 7);
+  while (b === a) b = ri(2, 7);
+  var facs = [[1, a], [1, b]];
+  var keyRaw = u3FacRaw("", facs, "x");
+  var prompt = "The four regions of the pictured area model have areas \\(x^2\\), \\(" + a + "x\\), \\(" + b + "x\\) and \\(" + (a * b) + "\\). Which multiplication of two binomials does the model represent?";
+  var sol = "The \\(x^2\\) region sits where an \\(x\\) piece of one side meets an \\(x\\) piece of the other side, so each side begins with \\(x\\). The \\(" + a + "x\\) region pairs the \\(x\\) piece of one side with a piece of length \\(" + a + "\\) on the other side, and the \\(" + b + "x\\) region pairs it with a piece of length \\(" + b + "\\); the corner region checks, since \\(" + a + " \\times " + b + " = " + (a * b) + "\\). One side is \\(x + " + a + "\\) and the other is \\(x + " + b + "\\), so the model represents the multiplication <b>" + u3M(keyRaw) + "</b>.";
+  var qq = mcq(prompt, u3M(keyRaw), u3FacDistr("", facs, "x", [1, a + b, a * b], 3), sol, { t: "areafac", a: a, b: b });
+  qq.figure = u3figArea(a, b, false);
+  return qq;
+});
+
+/* ============ 24. verify by substitution, the verdict (3.5, L2) ============ */
+// LEVELBASIS: u3-verify-verdict=carry out the substitution on both sides of a claimed identity and judge the claim from the two values (3.5)
+E("u3-verify-verdict", 3, ["3.5"], 2, "gen", function () {
+  var b = u3Nz(-8, 8), c = u3Nz(-8, 8);
+  var B = b + c, C = b * c;
+  var bad = Math.random() < 0.5, Bp = B, Cp = C;
+  if (bad) { if (Math.random() < 0.5) Bp = B + pick([-2, -1, 1, 2]); else Cp = C + pick([-3, -1, 1, 3]); }
+  var v = ri(-3, 5);
+  var L = (v + b) * (v + c), R = v * v + Bp * v + Cp;
+  var fac1 = u3Par([1, b], "x"), fac2 = u3Par([1, c], "x");
+  var claim = u3PC([1, Bp, Cp], "x");
+  function stmt(lv, rv, concl) {
+    return "When \\(x = " + v + "\\), the left side is \\(" + lv + "\\) and the right side is \\(" + rv + "\\), so " + concl + ".";
+  }
+  var key, distr;
+  if (L === R) {
+    key = stmt(L, R, "the substitution supports the claim");
+    distr = [stmt(L, R, "the claim is proven true for every value of \\(x\\)"),
+             stmt(L + pick([-2, 2]), R, "the substitution supports the claim"),
+             stmt(L, R + pick([-3, 3]), "the claim is false")];
+  } else {
+    key = stmt(L, R, "the claim is false");
+    distr = [stmt(R, L, "the claim is false"),
+             stmt(L, R, "the substitution supports the claim"),
+             stmt(L + pick([-2, 2]), R, "the claim is false")];
+  }
+  function sgnT(n, s) { return (n < 0 ? " - " + (-n) : " + " + n) + s; }
+  var prompt = "A student claims that \\(" + fac1 + fac2 + " = " + claim + "\\). The claim is tested by substituting \\(x = " + v + "\\). Which statement gives the correct result of the test?";
+  var sub1 = "(" + v + (b < 0 ? " - " + (-b) : " + " + b) + ")(" + v + (c < 0 ? " - " + (-c) : " + " + c) + ")";
+  var sol = "Substitute \\(x = " + v + "\\) into each side of the claim separately." +
+    u3Alg(["\\text{left side} &= " + sub1 + " = " + L,
+           "\\text{right side} &= (" + v + ")^2" + sgnT(Bp, "(" + v + ")") + sgnT(Cp, "") + " = " + R]) +
+    (L === R
+      ? "The two sides give the same value, so this substitution supports the claim; a single value checks a claim but does not prove it for every \\(x\\). "
+      : "The two sides give different values, so the claim is false. ") +
+    "The correct statement is <b>" + key + "</b>";
+  return mcq(prompt, key, distr, sol, { t: "verifyv", b: b, c: c, v: v, L: L, R: R });
+});
+
+/* ============ 25. the multiplication strategy, one coefficient (3.6, L2) ============ */
+// LEVELBASIS: u3-strategy-coefficient=apply the each-term-by-each-term strategy to a binomial by a trinomial and collect the pairings that build one chosen term (3.6)
+E("u3-strategy-coefficient", 3, ["3.6"], 2, "gen", function () {
+  var a1 = ri(1, 3), a0 = u3Nz(-6, 6);
+  var b2 = ri(1, 3), b1 = u3Nz(-6, 6), b0 = u3Nz(-7, 7);
+  var A = [a1, a0], B = [b2, b1, b0];
+  /* The x^2 coefficient collects the x-by-x pairing and the
+     constant-by-x^2 pairing: a1*b1 + a0*b2. */
+  var keyVal = a1 * b1 + a0 * b2;
+  var candNums = [a1 * b0 + a0 * b1, a1 * b1, a0 * b2, a1 * b0, a0 * b1, a1 * b0 + a0 * b1 + a1 * b1, a0 * b0, keyVal + 1, keyVal - 1, keyVal + 2, keyVal - 2, keyVal + 11, keyVal - 11];
+  var seenD = {}, distr = [];
+  /* Distractors keep the key's character count, so no option
+     stands out by length. */
+  shuffle(candNums).forEach(function (n) { if (n !== keyVal && String(n).length === String(keyVal).length && !seenD[n]) { seenD[n] = 1; distr.push(n); } });
+  for (var f3 = 3; distr.length < 3 && f3 < 90; f3++) {
+    [keyVal + f3, keyVal - f3].forEach(function (n) { if (distr.length < 3 && n !== keyVal && String(n).length === String(keyVal).length && !seenD[n]) { seenD[n] = 1; distr.push(n); } });
+  }
+  var opts = distr.slice(0, 3).concat([keyVal]).sort(function (x, y) { return x - y; });
+  function sgnN(n) { return n < 0 ? "(" + n + ")" : String(n); }
+  var prompt = "The product \\(" + u3Par(A, "x") + u3Par(B, "x") + "\\) is multiplied out using the strategy of multiplying each term of one factor by each term of the other. What is the coefficient of \\(x^2\\) in the product?";
+  var partials = u3Mul(u3TermsOf(A, "x"), u3TermsOf(B, "x"));
+  var sol = "The strategy gives six partial products, one for each pairing of a term of the first factor with a term of the second." +
+    u3Alg([u3Par(A, "x") + u3Par(B, "x") + " &= " + u3StrSeq(partials), "&= " + u3PC(u3Conv(A, B), "x")]) +
+    "The \\(x^2\\) term is built from exactly two of the pairings: \\(" + a1 + "x \\times " + sgnN(b1) + "x = " + (a1 * b1) + "x^2\\) and \\(" + sgnN(a0) + " \\times " + b2 + "x^2 = " + (a0 * b2) + "x^2\\). Adding the two, the coefficient of \\(x^2\\) is <b>" + keyVal + "</b>.";
+  return mcq(prompt, String(keyVal), opts.filter(function (n) { return n !== keyVal; }).map(String), sol,
+    { t: "coef2", A: A, B: B, ans: keyVal });
+});
+
+/* ============ 26. identify the error in a multiplication (3.7, L2) ============ */
+// LEVELBASIS: u3-mult-error-identify=name the specific flaw in a shown expansion, judged against the correct product (3.7)
+E("u3-mult-error-identify", 3, ["3.7"], 2, "gen", function () {
+  var etype = pick(["omit", "coeff", "sign", "square"]);
+  var a = 0, b = 0, S = 0, P = 0, shown = null, tries = 0;
+  while (tries++ < 300) {
+    a = u3Nz(-7, 7); if (Math.abs(a) < 2) continue;
+    if (etype === "square") b = a;
+    else { b = u3Nz(-7, 7); if (Math.abs(b) < 2 || b === a) continue; }
+    S = a + b; P = a * b;
+    if (S === 0) continue;
+    var sh;
+    if (etype === "omit") sh = [1, 0, P];
+    else if (etype === "coeff") sh = [1, S + a, P];
+    else if (etype === "sign") sh = [1, S, -P];
+    else sh = [1, 0, a * a];
+    if (sh[1] === S && sh[2] === P) continue;        /* the shown work would be correct */
+    if (etype === "coeff" && sh[1] === 0) continue; /* would read as the omit case */
+    if (etype === "omit" && S + a === 0) continue;  /* would read as the coeff case */
+    shown = sh; break;
+  }
+  var facStr = etype === "square" ? u3Par([1, a], "x") + "^2" : u3Par([1, a], "x") + u3Par([1, b], "x");
+  var shownStr = u3PC(shown, "x");
+  var omitStmt = "Only the first and last terms were multiplied: the cross products \\(" + a + "x\\) and \\(" + b + "x\\) are missing from the work.";
+  var coeffStmt = "The cross product \\(" + a + "x\\) was counted twice, so the middle term came out as \\(" + (S + a) + "x\\) instead of \\(" + S + "x\\).";
+  var signStmt = "The constant term has the wrong sign: \\((" + a + ")(" + b + ") = " + P + "\\), not \\(" + (-P) + "\\), and every other term in the work is correct.";
+  var squareStmt = "The binomial was squared term by term, giving the sum of the squares of its terms, as if \\(" + u3Par([1, a], "x") + "^2\\) meant \\(" + u3PC([1, 0, a * a], "x") + "\\).";
+  var addedStmt = "The student added the terms of the binomial instead of multiplying the binomial by itself.";
+  var stmts = { omit: omitStmt, coeff: coeffStmt, sign: signStmt, square: squareStmt };
+  var key = stmts[etype];
+  var distr = etype === "square"
+    ? [signStmt, coeffStmt, addedStmt]
+    : ["omit", "coeff", "sign", "square"].filter(function (t) { return t !== etype; }).map(function (t) { return stmts[t]; });
+  var prose = {
+    omit: "only the first and last terms were multiplied, so the cross products \\(" + a + "x\\) and \\(" + b + "x\\) never appear",
+    coeff: "the cross product \\(" + a + "x\\) was counted twice, giving a middle term of \\(" + (S + a) + "x\\) instead of \\(" + S + "x\\)",
+    sign: "the constant term took the wrong sign: \\((" + a + ")(" + b + ") = " + P + "\\), not \\(" + (-P) + "\\)",
+    square: "the binomial was squared term by term; squaring a binomial means multiplying it by itself, which produces a cross term"
+  }[etype];
+  var partials = u3Mul(u3TermsOf([1, a], "x"), u3TermsOf([1, b], "x"));
+  var prompt = "A student expands \\(" + facStr + "\\) as shown. The work contains one error. \\[ " + facStr + " = " + shownStr + " \\] Which statement identifies the error?";
+  var sol = "The error: " + prose + ". Correct work:" +
+    u3Alg([facStr + " &= " + u3StrSeq(partials), "&= " + u3PC([1, S, P], "x")]) +
+    "The statement that identifies the error is <b>" + key + "</b>";
+  return mcq(prompt, key, distr, sol, { t: "multerr", etype: etype, a: a, b: b });
+});
+
+/* ============ 27. check a factoring by expanding it (3.8, L2) ============ */
+// LEVELBASIS: u3-factor-expand-check=expand given factors and compare with the polynomial, using multiplication as the inverse of factoring (3.8)
+E("u3-factor-expand-check", 3, ["3.8"], 2, "gen", function () {
+  var p = u3Nz(-8, 8), q = u3Nz(-8, 8), tries = 0;
+  while ((q === p || p + q === 0) && tries++ < 60) { q = u3Nz(-8, 8); }
+  var B = p + q, C = p * q;
+  var flaw = pick(["none", "sum", "prod", "sign"]);
+  var Bp = B, Cp = C;
+  if (flaw === "sum") Bp = B + pick([-3, -2, -1, 1, 2, 3]);
+  if (flaw === "prod") Cp = C + pick([-4, -2, -1, 1, 2, 4]);
+  if (flaw === "sign") Bp = -B;
+  var poly = u3PC([1, Bp, Cp], "x");
+  var facs = [[1, p], [1, q]];
+  var facRaw = u3FacRaw("", facs, "x");
+  var keyRaw = u3PC([1, B, C], "x");
+  var seenD = {}, distr = [];
+  function addD(s) { if (s !== u3M(keyRaw) && !seenD[s]) { seenD[s] = 1; distr.push(s); } }
+  if (flaw !== "none") addD(u3M(poly));
+  u3DistrCoeffs([1, B, C], "x", 4).forEach(addD);
+  var partials = u3Mul(u3TermsOf([1, p], "x"), u3TermsOf([1, q], "x"));
+  var prompt = "A student claims that \\(" + poly + " = " + facRaw + "\\). Factoring and multiplying are inverse processes, so expanding the factors checks the claim. Which expression is the expansion of \\(" + facRaw + "\\)?";
+  var verdict = flaw === "none"
+    ? "The expansion is identical to the given polynomial, so the claim is correct. "
+    : "The expansion differs from the given polynomial in the " + { sum: "middle term", prod: "constant term", sign: "sign of the middle term" }[flaw] + ", so the claim is not correct. ";
+  var sol = "Multiply each term of the first factor by each term of the second." +
+    u3Alg([facRaw + " &= " + u3StrSeq(partials), "&= " + keyRaw]) +
+    verdict +
+    "The expansion is <b>" + u3M(keyRaw) + "</b>.";
+  return mcq(prompt, u3M(keyRaw), distr.slice(0, 3), sol, { t: "expcheck", p: p, q: q, flaw: flaw });
+});
+
+/* ============ 28. identify the error in a factorization (3.13, L2) ============ */
+// LEVELBASIS: u3-factor-error-identify=name the specific flaw in a shown factorization, judged against the pair that satisfies both the sum and the product (3.13)
+E("u3-factor-error-identify", 3, ["3.13"], 2, "gen", function () {
+  var etype = pick(["sum", "prod", "sign", "square"]);
+  if (etype === "square") {
+    var r = ri(3, 9);
+    var polyS = u3PC([1, 0, -r * r], "x");
+    var shownS = u3FacRaw("", [[1, -r], [1, -r]], "x");
+    var keyS = "The factors are identical, but a difference of squares needs two factors that differ only in sign.";
+    var distrS = [
+      "The factors use a pair that multiplies to \\(" + (-r * r) + "\\) but adds to \\(" + (-2 * r) + "\\), not \\(0\\), so the middle term does not cancel.",
+      "The factors use a pair that adds to \\(0\\) but multiplies to \\(" + (r * r) + "\\), not \\(" + (-r * r) + "\\), so the constant term comes out positive.",
+      "The polynomial is a perfect-square trinomial, so its two factors should be identical, as in a squared binomial."];
+    var promptSq = "A student factors \\(" + polyS + "\\) as shown. The work contains one error. \\[ " + polyS + " = " + shownS + " \\] Which statement identifies the error?";
+    var solSq = "The error: \\(" + shownS + "\\) expands to \\(" + u3PC([1, -2 * r, r * r], "x") + "\\), which has a middle term and a positive constant. A difference of squares is the case where the middle coefficient is \\(0\\), so the factors must be opposites and their middle terms must cancel." +
+      u3Alg([polyS + " &= " + u3FacRaw("", [[1, r], [1, -r]], "x")]) +
+      "The statement that identifies the error is <b>" + keyS + "</b>";
+    return mcq(promptSq, keyS, distrS, solSq, { t: "facerr", etype: "square", r: r });
+  }
+  var p = 0, q = 0, B = 0, C = 0, wrongSum = null, dUse = 0, tries = 0;
+  while (tries++ < 400) {
+    p = u3Nz(-11, 11); q = u3Nz(-11, 11);
+    if (Math.abs(p) < 2 || Math.abs(q) < 2 || p === q) continue;
+    B = p + q; C = p * q;
+    if (B === 0) continue;
+    var sumsSeen = {}, alt = null;
+    for (var dv = 1; dv <= Math.abs(C); dv++) {
+      if (C % dv !== 0) continue;
+      [[dv, C / dv], [-dv, -C / dv]].forEach(function (pr) {
+        sumsSeen[pr[0] + pr[1]] = pr;
+        /* The wrong-sum pair must not be the correct pair, nor the
+           sign-reversed pair (that deal belongs to the sign type,
+           and its statement would also be true here). */
+        if (pr[0] + pr[1] !== B && !(pr[0] === p && pr[1] === q) && !(pr[0] === q && pr[1] === p)
+          && !(pr[0] === -p && pr[1] === -q) && !(pr[0] === -q && pr[1] === -p)) alt = pr;
+      });
+    }
+    if (!alt) continue;
+    var dOk = 0;
+    [1, -1, 2, -2].forEach(function (d) {
+      if (d !== q - p && p + d !== 0 && q - d !== 0 && !dOk) dOk = d;
+    });
+    if (!dOk) continue;
+    wrongSum = alt; dUse = dOk; break;
+  }
+  var poly = u3PC([1, B, C], "x");
+  var facRaw = u3FacRaw("", [[1, p], [1, q]], "x");
+  var sumStmt = "The factors use a pair that multiplies to \\(" + C + "\\) but adds to \\(" + (wrongSum[0] + wrongSum[1]) + "\\), not \\(" + B + "\\), so the middle term is wrong.";
+  var prodStmt = "The factors use a pair that adds to \\(" + B + "\\) but multiplies to \\(" + ((p + dUse) * (q - dUse)) + "\\), not \\(" + C + "\\), so the constant term is wrong.";
+  var signStmt = "Both signs in the factors are reversed, which flips the sign of the middle term.";
+  var squareStmt = "The polynomial is a perfect-square trinomial, so the factors should be identical.";
+  var shownFac, key, prose;
+  if (etype === "sum") {
+    shownFac = u3FacRaw("", [[1, wrongSum[0]], [1, wrongSum[1]]], "x");
+    key = sumStmt;
+    prose = "the pair \\(" + wrongSum[0] + "\\) and \\(" + wrongSum[1] + "\\) multiplies to \\(" + C + "\\) but adds to \\(" + (wrongSum[0] + wrongSum[1]) + "\\), not \\(" + B + "\\); the pair that does both is \\(" + p + "\\) and \\(" + q + "\\)";
+  } else if (etype === "prod") {
+    shownFac = u3FacRaw("", [[1, p + dUse], [1, q - dUse]], "x");
+    key = prodStmt;
+    prose = "the pair \\(" + (p + dUse) + "\\) and \\(" + (q - dUse) + "\\) adds to \\(" + B + "\\) but multiplies to \\(" + ((p + dUse) * (q - dUse)) + "\\), not \\(" + C + "\\); the pair that does both is \\(" + p + "\\) and \\(" + q + "\\)";
+  } else {
+    shownFac = u3FacRaw("", [[1, -p], [1, -q]], "x");
+    key = signStmt;
+    prose = "the numbers \\(" + p + "\\) and \\(" + q + "\\) are right but both signs are reversed: \\(" + shownFac + "\\) expands to a middle term of \\(" + (-B) + "x\\), not \\(" + B + "x\\)";
+  }
+  var stmts = { sum: sumStmt, prod: prodStmt, sign: signStmt };
+  var distr = ["sum", "prod", "sign"].filter(function (t) { return t !== etype; }).map(function (t) { return stmts[t]; });
+  distr.push(squareStmt);
+  var prompt = "A student factors \\(" + poly + "\\) as shown. The work contains one error. \\[ " + poly + " = " + shownFac + " \\] Which statement identifies the error?";
+  var sol = "The error: " + prose + ". Correct work:" +
+    u3Alg([poly + " &= " + facRaw]) +
+    "The statement that identifies the error is <b>" + key + "</b>";
+  return mcq(prompt, key, distr, sol, { t: "facerr", etype: etype, p: p, q: q });
+});
+
+/* ============ 29. difference of squares after a common factor (3.14, L2) ============ */
+// LEVELBASIS: u3-diff-squares-gcf=extract a common factor, then factor the difference of squares as the b = 0 case of trinomial factoring (3.14)
+E("u3-diff-squares-gcf", 3, ["3.14"], 2, "gen", function () {
+  var v = pick(["x", "y"]);
+  var g = ri(2, 7), a = ri(2, 6);
+  var coeffs = [g, 0, -g * a * a];
+  var poly = u3PC(coeffs, v);
+  var facs = [[1, a], [1, -a]];
+  var keyRaw = g + u3FacRaw("", facs, v);
+  var noG = u3M(u3FacRaw("", facs, v));
+  var seenD = {}, distr = [noG];
+  seenD[noG] = 1;
+  u3FacDistr(String(g), facs, v, [1, 0, -a * a], 4).forEach(function (s) {
+    if (s !== u3M(keyRaw) && !seenD[s] && distr.length < 3) { seenD[s] = 1; distr.push(s); }
+  });
+  var prompt = "Factor the polynomial \\(" + poly + "\\) completely.";
+  var sol = "The two terms share a common factor of \\(" + g + "\\). Taking it out leaves a difference of squares." +
+    u3Alg([poly + " &= " + g + "(" + v + "^2 - " + (a * a) + ")", "&= " + keyRaw]) +
+    "Inside the brackets, the trinomial \\(" + v + "^2 + 0" + v + " - " + (a * a) + "\\) has middle coefficient \\(0\\): a pair of numbers multiplying to \\(-" + (a * a) + "\\) and adding to \\(0\\) must be opposites, \\(" + a + "\\) and \\(-" + a + "\\), which is why a difference of squares is the \\(b = 0\\) case of trinomial factoring. The factored form is <b>" + u3M(keyRaw) + "</b>.";
+  return mcq(prompt, u3M(keyRaw), distr, sol, { t: "facg", g: g, a: a, v: v });
 });
 
 /* PK tranche metadata pass for Unit 3. The tranche's own entries are flagged here.  */
@@ -8892,17 +9243,17 @@ E("u5-line-point-cr",5,["4.24"],2,"gen",function(){
 /* ============ Constructed-response marks (generated) ============ */
 /* Built by assemble-bank.py from the CRMARKS manifests at the top of
    each unit file. Exam Section B draws only from these entries. */
-window.__BANK_CRMARKS={"u1-composite":3,"u1-composite-sa":2,"u1-cone-shortcut":4,"u1-convert-between":2,"u1-convert-choice":2,"u1-convert-multistep":2,"u1-convert-si":2,"u1-estimate":2,"u1-justify-unit":3,"u1-linear-problem":2,"u1-pk-area-circle":2,"u1-pk-circumference":2,"u1-pk-estimate-count":2,"u1-pk-estimate-reasonable":2,"u1-pk-pythag-model":2,"u1-pk-sa-from-net":2,"u1-pk-vol-rect-prism":2,"u1-planter-claim":4,"u1-read-instrument":2,"u1-reasonable":3,"u1-referent":2,"u1-sa-basic":3,"u1-sa-choice":2,"u1-sa-unknown":2,"u1-sphere":3,"u1-strategy":3,"u1-unit-analysis":2,"u1-vol-basic":2,"u1-vol-choice":2,"u1-vol-relation":2,"u1-vol-unknown":2,"u2-entire-radical-cr":3,"u2-evaluate-exp":2,"u2-gcf-lcm":2,"u2-gcf-lcm-problem":3,"u2-index":2,"u2-laws-integral":3,"u2-laws-rational":2,"u2-order-irrational":3,"u2-perfect":2,"u2-pk-between-two":2,"u2-pk-decimal-to-fraction":2,"u2-pk-divisible-by":2,"u2-pk-estimate-between":2,"u2-pk-factor-list":2,"u2-pk-factors-root":2,"u2-pk-frac-to-decimal":2,"u2-pk-order-four":2,"u2-pk-parentheses-sign":2,"u2-pk-product-law":2,"u2-pk-repeated-mult":2,"u2-pk-root-between":2,"u2-pk-sqrt-perfect":2,"u2-pk-square-of-number":2,"u2-prime-factor":2,"u2-prime-factor-cr":2,"u2-problem":3,"u2-radical-entire":2,"u2-radical-mixed":2,"u2-rational-exp":2,"u2-rational-pattern":2,"u2-root-context":2,"u2-sort-numbers":2,"u2-square-diagonal":3,"u2-which-two-same":3,"u2-zero-one":2,"u3-area-model":2,"u3-binom-tri-expand":3,"u3-binomial-expand":2,"u3-diff-squares":2,"u3-factor-error":3,"u3-factor-gcf-first":2,"u3-factor-hard":3,"u3-factor-monic":2,"u3-factor-product":2,"u3-factorable-k":3,"u3-factorable-k-cr":3,"u3-gcf":2,"u3-monomial-expand":2,"u3-mult-error":2,"u3-mult-factor-rel":2,"u3-pk-add":2,"u3-pk-addsub-xy":3,"u3-pk-degree":2,"u3-pk-divide-monomial":2,"u3-pk-multiply-monomial":2,"u3-pk-parts":2,"u3-pk-subtract":3,"u3-special-products":2,"u3-strategy":3,"u3-two-digit":2,"u3-verify-sub":1,"u4-connect-points":3,"u4-domain-range":3,"u4-dr-linear":2,"u4-eval-function":2,"u4-fn-convert":2,"u4-fn-notation":2,"u4-graph-data":2,"u4-graph-read-cr":2,"u4-indep-dep":2,"u4-intercept-count":2,"u4-intercepts":2,"u4-intercepts-solve":2,"u4-match-representations":3,"u4-match-slope-intercept":2,"u4-pair-intercept-cr":2,"u4-pk-evaluate-expression":2,"u4-pk-graph-describe":3,"u4-pk-pattern-figure":2,"u4-pk-point-on-graph":2,"u4-pk-table-equation":2,"u4-rate-of-change":3,"u4-represent":2,"u4-situation-graph":2,"u4-sketch-fn":2,"u4-sketch-situation":2,"u4-solve-input":2,"u4-sort-graphs":2,"u4-table-extend-cr":3,"u4-wcr-context-domain":3,"u5-another-point":2,"u5-compare-forms":3,"u5-context-line":2,"u5-draw-line":2,"u5-eq-from-graph":3,"u5-eq-parallel-perp":2,"u5-eq-slope-point":2,"u5-eq-two-points":3,"u5-equivalent":3,"u5-graph-form":2,"u5-graph-strategy":2,"u5-identify-form":2,"u5-line-point-cr":2,"u5-match-graphs":2,"u5-parallel-perp":2,"u5-pk-construct-graph":2,"u5-pk-express-rate":2,"u5-pk-graph-equation":2,"u5-pk-two-term-ratio":2,"u5-pk-which-is-solution":2,"u5-point-from-slope-cr":3,"u5-problem-equation":2,"u5-problem-equation-solve":2,"u5-rewrite-form":2,"u5-slope-any-two":3,"u5-slope-context":3,"u5-slope-error":2,"u5-slope-from-form-cr":2,"u5-slope-hv":2,"u5-slope-rate":3,"u5-slope-rise-run":2,"u5-slope-sign":2,"u6-add-count-standard":2,"u6-add-strategy-choice":3,"u6-add-term-meaning":3,"u6-break-even":2,"u6-intersection":2,"u6-mixture":2,"u6-model":3,"u6-pk-balance-model":2,"u6-pk-context-equation":2,"u6-pk-table-equation":2,"u6-pk-which-is-solution":2,"u6-problem":3,"u6-relate":2,"u6-solution-count":2,"u6-solve-algebra":3,"u6-solve-elimination":4,"u6-solve-graph":3,"u6-strategy":2,"u6-travel":2,"u6-verify":2,"u6-word-problem":2,"u7-add-identify-side":2,"u7-add-ramp-angle":2,"u7-add-ratio-345":2,"u7-add-solve-hypotenuse":2,"u7-brace-leftover":2,"u7-choose-ratio":2,"u7-clinometer":3,"u7-find-angle":2,"u7-find-hypotenuse":2,"u7-find-side":3,"u7-label-sides":2,"u7-pk-is-right":2,"u7-pythagoras":2,"u7-ramp-run":3,"u7-ratio-def":2,"u7-ratio-similar":2,"u7-rope-angle":2,"u7-solve-triangle":3,"u7-two-triangles":2,"u7-wcr-two-observation-height":5};
+window.__BANK_CRMARKS={"u1-composite":3,"u1-composite-sa":2,"u1-cone-shortcut":4,"u1-convert-between":2,"u1-convert-choice":2,"u1-convert-multistep":2,"u1-convert-si":2,"u1-estimate":2,"u1-justify-unit":3,"u1-linear-problem":2,"u1-pk-area-circle":2,"u1-pk-circumference":2,"u1-pk-estimate-count":2,"u1-pk-estimate-reasonable":2,"u1-pk-pythag-model":2,"u1-pk-sa-from-net":2,"u1-pk-vol-rect-prism":2,"u1-planter-claim":4,"u1-read-instrument":2,"u1-reasonable":3,"u1-referent":2,"u1-sa-basic":3,"u1-sa-choice":2,"u1-sa-unknown":2,"u1-sphere":3,"u1-strategy":3,"u1-unit-analysis":2,"u1-vol-basic":2,"u1-vol-choice":2,"u1-vol-relation":2,"u1-vol-unknown":2,"u2-entire-radical-cr":3,"u2-evaluate-exp":2,"u2-gcf-lcm":2,"u2-gcf-lcm-problem":3,"u2-index":2,"u2-laws-integral":3,"u2-laws-rational":2,"u2-order-irrational":3,"u2-perfect":2,"u2-pk-between-two":2,"u2-pk-decimal-to-fraction":2,"u2-pk-divisible-by":2,"u2-pk-estimate-between":2,"u2-pk-factor-list":2,"u2-pk-factors-root":2,"u2-pk-frac-to-decimal":2,"u2-pk-order-four":2,"u2-pk-parentheses-sign":2,"u2-pk-product-law":2,"u2-pk-repeated-mult":2,"u2-pk-root-between":2,"u2-pk-sqrt-perfect":2,"u2-pk-square-of-number":2,"u2-prime-factor":2,"u2-prime-factor-cr":2,"u2-problem":3,"u2-radical-entire":2,"u2-radical-mixed":2,"u2-rational-exp":2,"u2-rational-pattern":2,"u2-root-context":2,"u2-sort-numbers":2,"u2-square-diagonal":3,"u2-which-two-same":3,"u2-zero-one":2,"u3-area-model":2,"u3-area-model-factors":2,"u3-area-model-record":2,"u3-binom-tri-expand":3,"u3-binomial-expand":2,"u3-diff-squares":2,"u3-diff-squares-gcf":2,"u3-factor-error":3,"u3-factor-error-identify":3,"u3-factor-expand-check":2,"u3-factor-gcf-first":2,"u3-factor-hard":3,"u3-factor-monic":2,"u3-factor-product":2,"u3-factorable-k":3,"u3-factorable-k-cr":3,"u3-gcf":2,"u3-monomial-expand":2,"u3-mult-error":2,"u3-mult-error-identify":2,"u3-mult-factor-rel":2,"u3-pk-add":2,"u3-pk-addsub-xy":3,"u3-pk-degree":2,"u3-pk-divide-monomial":2,"u3-pk-multiply-monomial":2,"u3-pk-parts":2,"u3-pk-subtract":3,"u3-special-products":2,"u3-strategy":3,"u3-strategy-coefficient":2,"u3-two-digit":2,"u3-two-digit-missing":2,"u3-verify-sub":1,"u3-verify-verdict":2,"u4-connect-points":3,"u4-domain-range":3,"u4-dr-linear":2,"u4-eval-function":2,"u4-fn-convert":2,"u4-fn-notation":2,"u4-graph-data":2,"u4-graph-read-cr":2,"u4-indep-dep":2,"u4-intercept-count":2,"u4-intercepts":2,"u4-intercepts-solve":2,"u4-match-representations":3,"u4-match-slope-intercept":2,"u4-pair-intercept-cr":2,"u4-pk-evaluate-expression":2,"u4-pk-graph-describe":3,"u4-pk-pattern-figure":2,"u4-pk-point-on-graph":2,"u4-pk-table-equation":2,"u4-rate-of-change":3,"u4-represent":2,"u4-situation-graph":2,"u4-sketch-fn":2,"u4-sketch-situation":2,"u4-solve-input":2,"u4-sort-graphs":2,"u4-table-extend-cr":3,"u4-wcr-context-domain":3,"u5-another-point":2,"u5-compare-forms":3,"u5-context-line":2,"u5-draw-line":2,"u5-eq-from-graph":3,"u5-eq-parallel-perp":2,"u5-eq-slope-point":2,"u5-eq-two-points":3,"u5-equivalent":3,"u5-graph-form":2,"u5-graph-strategy":2,"u5-identify-form":2,"u5-line-point-cr":2,"u5-match-graphs":2,"u5-parallel-perp":2,"u5-pk-construct-graph":2,"u5-pk-express-rate":2,"u5-pk-graph-equation":2,"u5-pk-two-term-ratio":2,"u5-pk-which-is-solution":2,"u5-point-from-slope-cr":3,"u5-problem-equation":2,"u5-problem-equation-solve":2,"u5-rewrite-form":2,"u5-slope-any-two":3,"u5-slope-context":3,"u5-slope-error":2,"u5-slope-from-form-cr":2,"u5-slope-hv":2,"u5-slope-rate":3,"u5-slope-rise-run":2,"u5-slope-sign":2,"u6-add-count-standard":2,"u6-add-strategy-choice":3,"u6-add-term-meaning":3,"u6-break-even":2,"u6-intersection":2,"u6-mixture":2,"u6-model":3,"u6-pk-balance-model":2,"u6-pk-context-equation":2,"u6-pk-table-equation":2,"u6-pk-which-is-solution":2,"u6-problem":3,"u6-relate":2,"u6-solution-count":2,"u6-solve-algebra":3,"u6-solve-elimination":4,"u6-solve-graph":3,"u6-strategy":2,"u6-travel":2,"u6-verify":2,"u6-word-problem":2,"u7-add-identify-side":2,"u7-add-ramp-angle":2,"u7-add-ratio-345":2,"u7-add-solve-hypotenuse":2,"u7-brace-leftover":2,"u7-choose-ratio":2,"u7-clinometer":3,"u7-find-angle":2,"u7-find-hypotenuse":2,"u7-find-side":3,"u7-label-sides":2,"u7-pk-is-right":2,"u7-pythagoras":2,"u7-ramp-run":3,"u7-ratio-def":2,"u7-ratio-similar":2,"u7-rope-angle":2,"u7-solve-triangle":3,"u7-two-triangles":2,"u7-wcr-two-observation-height":5};
 /* ============ Bimodal entries (generated) ============ */
 /* Built by assemble-bank.py from the BIMODAL manifests in the unit
    files (Spec-Bimodal-Questions-2026-11-19.md): entries whose
    multiple-choice questions may be stripped to constructed
    response, class a (online-checkable) or b (print/self-check). */
-window.__BANK_BIMODAL={"u1-convert-between":"a","u1-convert-choice":"a","u1-convert-si":"a","u1-estimate":"a","u1-justify-unit":"b","u1-linear-problem":"a","u1-pk-area-circle":"a","u1-pk-circumference":"a","u1-pk-estimate-count":"a","u1-pk-estimate-reasonable":"a","u1-pk-pythag-model":"b","u1-pk-sa-from-net":"a","u1-pk-vol-rect-prism":"a","u1-read-instrument":"a","u1-reasonable":"b","u1-referent":"a","u1-sa-choice":"a","u1-strategy":"b","u1-unit-analysis":"b","u1-vol-choice":"a","u1-vol-relation":"a","u2-index":"b","u2-laws-integral":"b","u2-laws-rational":"b","u2-order-irrational":"b","u2-perfect":"a","u2-pk-between-two":"a","u2-pk-decimal-to-fraction":"a","u2-pk-divisible-by":"a","u2-pk-estimate-between":"a","u2-pk-factor-list":"b","u2-pk-factors-root":"a","u2-pk-frac-to-decimal":"a","u2-pk-order-four":"a","u2-pk-parentheses-sign":"a","u2-pk-product-law":"a","u2-pk-repeated-mult":"a","u2-pk-root-between":"a","u2-pk-sqrt-perfect":"a","u2-pk-square-of-number":"a","u2-prime-factor":"a","u2-radical-entire":"a","u2-rational-exp":"a","u2-rational-pattern":"b","u2-sort-numbers":"a","u2-zero-one":"b","u3-area-model":"b","u3-binom-tri-expand":"b","u3-binomial-expand":"b","u3-factor-error":"b","u3-factor-gcf-first":"b","u3-factor-hard":"b","u3-factor-product":"b","u3-factorable-k":"a","u3-gcf":"b","u3-monomial-expand":"b","u3-mult-error":"b","u3-mult-factor-rel":"b","u3-pk-add":"b","u3-pk-addsub-xy":"b","u3-pk-degree":"a","u3-pk-divide-monomial":"b","u3-pk-multiply-monomial":"b","u3-pk-parts":"a","u3-pk-subtract":"b","u3-strategy":"b","u3-two-digit":"b","u4-connect-points":"b","u4-dr-linear":"a","u4-fn-convert":"b","u4-fn-notation":"b","u4-graph-data":"a","u4-indep-dep":"a","u4-intercept-count":"b","u4-match-representations":"b","u4-match-slope-intercept":"b","u4-pk-evaluate-expression":"a","u4-pk-graph-describe":"b","u4-pk-pattern-figure":"a","u4-pk-point-on-graph":"a","u4-pk-table-equation":"a","u4-represent":"b","u4-situation-graph":"b","u4-sketch-fn":"b","u4-sketch-situation":"b","u4-sort-graphs":"a","u5-another-point":"a","u5-compare-forms":"b","u5-draw-line":"b","u5-eq-parallel-perp":"b","u5-eq-two-points":"b","u5-equivalent":"b","u5-graph-form":"a","u5-graph-strategy":"b","u5-identify-form":"a","u5-match-graphs":"b","u5-pk-construct-graph":"a","u5-pk-express-rate":"a","u5-pk-graph-equation":"a","u5-pk-two-term-ratio":"a","u5-pk-which-is-solution":"a","u5-rewrite-form":"b","u5-slope-any-two":"b","u5-slope-hv":"b","u5-slope-rise-run":"a","u5-slope-sign":"b","u6-add-count-standard":"a","u6-add-strategy-choice":"b","u6-add-term-meaning":"b","u6-intersection":"b","u6-model":"b","u6-pk-balance-model":"a","u6-pk-context-equation":"a","u6-pk-table-equation":"a","u6-pk-which-is-solution":"a","u6-relate":"b","u6-solution-count":"a","u6-strategy":"b","u6-verify":"b","u6-word-problem":"a","u7-add-identify-side":"a","u7-add-ramp-angle":"a","u7-add-ratio-345":"a","u7-add-solve-hypotenuse":"a","u7-choose-ratio":"a","u7-label-sides":"a","u7-pk-is-right":"a","u7-ratio-def":"a","u7-ratio-similar":"b"};
+window.__BANK_BIMODAL={"u1-convert-between":"a","u1-convert-choice":"a","u1-convert-si":"a","u1-estimate":"a","u1-justify-unit":"b","u1-linear-problem":"a","u1-pk-area-circle":"a","u1-pk-circumference":"a","u1-pk-estimate-count":"a","u1-pk-estimate-reasonable":"a","u1-pk-pythag-model":"b","u1-pk-sa-from-net":"a","u1-pk-vol-rect-prism":"a","u1-read-instrument":"a","u1-reasonable":"b","u1-referent":"a","u1-sa-choice":"a","u1-strategy":"b","u1-unit-analysis":"b","u1-vol-choice":"a","u1-vol-relation":"a","u2-index":"b","u2-laws-integral":"b","u2-laws-rational":"b","u2-order-irrational":"b","u2-perfect":"a","u2-pk-between-two":"a","u2-pk-decimal-to-fraction":"a","u2-pk-divisible-by":"a","u2-pk-estimate-between":"a","u2-pk-factor-list":"b","u2-pk-factors-root":"a","u2-pk-frac-to-decimal":"a","u2-pk-order-four":"a","u2-pk-parentheses-sign":"a","u2-pk-product-law":"a","u2-pk-repeated-mult":"a","u2-pk-root-between":"a","u2-pk-sqrt-perfect":"a","u2-pk-square-of-number":"a","u2-prime-factor":"a","u2-radical-entire":"a","u2-rational-exp":"a","u2-rational-pattern":"b","u2-sort-numbers":"a","u2-zero-one":"b","u3-area-model":"b","u3-area-model-factors":"b","u3-area-model-record":"b","u3-binom-tri-expand":"b","u3-binomial-expand":"b","u3-diff-squares-gcf":"b","u3-factor-error":"b","u3-factor-error-identify":"b","u3-factor-expand-check":"b","u3-factor-gcf-first":"b","u3-factor-hard":"b","u3-factor-product":"b","u3-factorable-k":"a","u3-gcf":"b","u3-monomial-expand":"b","u3-mult-error":"b","u3-mult-error-identify":"b","u3-mult-factor-rel":"b","u3-pk-add":"b","u3-pk-addsub-xy":"b","u3-pk-degree":"a","u3-pk-divide-monomial":"b","u3-pk-multiply-monomial":"b","u3-pk-parts":"a","u3-pk-subtract":"b","u3-strategy":"b","u3-strategy-coefficient":"b","u3-two-digit":"b","u3-two-digit-missing":"b","u3-verify-verdict":"b","u4-connect-points":"b","u4-dr-linear":"a","u4-fn-convert":"b","u4-fn-notation":"b","u4-graph-data":"a","u4-indep-dep":"a","u4-intercept-count":"b","u4-match-representations":"b","u4-match-slope-intercept":"b","u4-pk-evaluate-expression":"a","u4-pk-graph-describe":"b","u4-pk-pattern-figure":"a","u4-pk-point-on-graph":"a","u4-pk-table-equation":"a","u4-represent":"b","u4-situation-graph":"b","u4-sketch-fn":"b","u4-sketch-situation":"b","u4-sort-graphs":"a","u5-another-point":"a","u5-compare-forms":"b","u5-draw-line":"b","u5-eq-parallel-perp":"b","u5-eq-two-points":"b","u5-equivalent":"b","u5-graph-form":"a","u5-graph-strategy":"b","u5-identify-form":"a","u5-match-graphs":"b","u5-pk-construct-graph":"a","u5-pk-express-rate":"a","u5-pk-graph-equation":"a","u5-pk-two-term-ratio":"a","u5-pk-which-is-solution":"a","u5-rewrite-form":"b","u5-slope-any-two":"b","u5-slope-hv":"b","u5-slope-rise-run":"a","u5-slope-sign":"b","u6-add-count-standard":"a","u6-add-strategy-choice":"b","u6-add-term-meaning":"b","u6-intersection":"b","u6-model":"b","u6-pk-balance-model":"a","u6-pk-context-equation":"a","u6-pk-table-equation":"a","u6-pk-which-is-solution":"a","u6-relate":"b","u6-solution-count":"a","u6-strategy":"b","u6-verify":"b","u6-word-problem":"a","u7-add-identify-side":"a","u7-add-ramp-angle":"a","u7-add-ratio-345":"a","u7-add-solve-hypotenuse":"a","u7-choose-ratio":"a","u7-label-sides":"a","u7-pk-is-right":"a","u7-ratio-def":"a","u7-ratio-similar":"b"};
 /* ============ Level basis labels (generated) ============ */
 /* Built by assemble-bank.py from the LEVELBASIS comments at each
    audited entry (November 25, 2026): the criterion that decided
    the entry's level under the adopted criteria card, shown in
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
-window.__BANK_LEVELBASIS={"u1-composite":"decompose a composite solid and add or subtract the part volumes (5.9)","u1-composite-sa":"surface area of a composite solid over its exposed faces (5.9)","u1-cone-shortcut":"the one-third relationship for a cone and a cylinder with the same base and height is taught; judging a carried use of it, including a case where it lands on the right number for the wrong reason, is not","u1-justify-unit":"recognize the unit matched to the size of the measure (5.13)","u1-planter-claim":"computing a composite volume is taught; judging a purchase claim against both the capacity total and the whole-bag rounding the situation forces is not","u1-reasonable":"judge a stated conversion against one recalled conversion fact, or estimate with one referent multiplication (6.4)","u1-strategy":"select the taught measurement strategy for a hard-to-measure length (5.15)","u2-error":"identify the first wrong step in a power simplification and give the correct value (1.7)","u2-order-irrational":"estimate each irrational between integers and order the set (1.22)","u2-problem":"apply one exponent or radical model in context (1.4)","u2-square-diagonal":"area of a square from its diagonal, by Pythagoras (1.9, 1.20)","u2-which-two-same":"simplify each expression with the exponent laws, then recognize the two identical results; the separating evaluation confirms what the simplified forms already show (ruled down from Level 3, December 2, 2026)","u3-factor-error":"factor the polynomial a flawed attempt was attempting (3.13)","u3-factorable-k-cr":"factoring a given trinomial is taught; determining every coefficient value for which factoring over the integers is possible, and proving the list complete, inverts the task","u3-mult-error":"expand the product a flawed attempt was attempting (3.7)","u3-strategy":"recognize the taught generalization for multiplying polynomials (3.6)","u4-connect-points":"decide from the scenario whether intermediate values are meaningful (4.3)","u4-context-problem":"interpret the intercept, rate of change, or sensible domain and range of a stated linear model (4.32)","u4-domain-decision":"state the domain and range of a graphed linear relation (4.10, 4.12)","u4-function-error":"correct the canonical wrong claims about functions (4.5, 4.8)","u4-function-repair":"correct the canonical wrong claims about functions (4.6, 4.8)","u4-function-rule":"state and apply the taught function tests (4.8)","u4-relation-not-function":"apply the function definition to the canonical relation examples (4.6)","u4-wcr-context-domain":"find where a stated linear model reaches a stated limit (4.10)","u5-context-line":"build a line from two contextual data points and evaluate it (4.36)","u5-eq-parallel-perp":"equation of a line through a point, parallel or perpendicular to a given line (4.44)","u5-slope-any-two":"recognize why the slope is the same for any two points on a line (4.20)","u5-slope-context":"compare or apply slopes in a measurement context (4.27)","u5-slope-error":"compute the slope a flawed attempt was attempting (4.18, 4.43)","u6-break-even":"break-even point of two cost plans (4.54)","u6-problem":"build and solve the two-purchase system (4.54)","u6-solution-count":"classify a system by comparing slopes and intercepts (4.57)","u7-clinometer":"height from a clinometer angle, tangent ratio plus instrument height (7.5)","u7-elevation-decision":"compute a reach or length and judge it against the stated requirement (7.5, 7.7)","u7-two-triangles":"solve the two-right-triangle measurement problem (7.7)","u7-wcr-two-observation-height":"height from two angles of elevation at a known separation (7.7)"};
+window.__BANK_LEVELBASIS={"u1-composite":"decompose a composite solid and add or subtract the part volumes (5.9)","u1-composite-sa":"surface area of a composite solid over its exposed faces (5.9)","u1-cone-shortcut":"the one-third relationship for a cone and a cylinder with the same base and height is taught; judging a carried use of it, including a case where it lands on the right number for the wrong reason, is not","u1-justify-unit":"recognize the unit matched to the size of the measure (5.13)","u1-planter-claim":"computing a composite volume is taught; judging a purchase claim against both the capacity total and the whole-bag rounding the situation forces is not","u1-reasonable":"judge a stated conversion against one recalled conversion fact, or estimate with one referent multiplication (6.4)","u1-strategy":"select the taught measurement strategy for a hard-to-measure length (5.15)","u2-error":"identify the first wrong step in a power simplification and give the correct value (1.7)","u2-order-irrational":"estimate each irrational between integers and order the set (1.22)","u2-problem":"apply one exponent or radical model in context (1.4)","u2-square-diagonal":"area of a square from its diagonal, by Pythagoras (1.9, 1.20)","u2-which-two-same":"simplify each expression with the exponent laws, then recognize the two identical results; the separating evaluation confirms what the simplified forms already show (ruled down from Level 3, December 2, 2026)","u3-area-model-factors":"relate the four regions of an area model back to the two binomials being multiplied (3.3)","u3-area-model-record":"read the pictured area model and record the multiplication of the two binomials symbolically (3.2)","u3-diff-squares-gcf":"extract a common factor, then factor the difference of squares as the b = 0 case of trinomial factoring (3.14)","u3-factor-error":"factor the polynomial a flawed attempt was attempting (3.13)","u3-factor-error-identify":"name the specific flaw in a shown factorization, judged against the pair that satisfies both the sum and the product (3.13)","u3-factor-expand-check":"expand given factors and compare with the polynomial, using multiplication as the inverse of factoring (3.8)","u3-factorable-k-cr":"factoring a given trinomial is taught; determining every coefficient value for which factoring over the integers is possible, and proving the list complete, inverts the task","u3-mult-error":"expand the product a flawed attempt was attempting (3.7)","u3-mult-error-identify":"name the specific flaw in a shown expansion, judged against the correct product (3.7)","u3-strategy":"recognize the taught generalization for multiplying polynomials (3.6)","u3-strategy-coefficient":"apply the each-term-by-each-term strategy to a binomial by a trinomial and collect the pairings that build one chosen term (3.6)","u3-two-digit-missing":"complete the four partial products of the tens-and-ones split, the numeric form of the binomial multiplication strategy (3.1)","u3-verify-verdict":"carry out the substitution on both sides of a claimed identity and judge the claim from the two values (3.5)","u4-connect-points":"decide from the scenario whether intermediate values are meaningful (4.3)","u4-context-problem":"interpret the intercept, rate of change, or sensible domain and range of a stated linear model (4.32)","u4-domain-decision":"state the domain and range of a graphed linear relation (4.10, 4.12)","u4-function-error":"correct the canonical wrong claims about functions (4.5, 4.8)","u4-function-repair":"correct the canonical wrong claims about functions (4.6, 4.8)","u4-function-rule":"state and apply the taught function tests (4.8)","u4-relation-not-function":"apply the function definition to the canonical relation examples (4.6)","u4-wcr-context-domain":"find where a stated linear model reaches a stated limit (4.10)","u5-context-line":"build a line from two contextual data points and evaluate it (4.36)","u5-eq-parallel-perp":"equation of a line through a point, parallel or perpendicular to a given line (4.44)","u5-slope-any-two":"recognize why the slope is the same for any two points on a line (4.20)","u5-slope-context":"compare or apply slopes in a measurement context (4.27)","u5-slope-error":"compute the slope a flawed attempt was attempting (4.18, 4.43)","u6-break-even":"break-even point of two cost plans (4.54)","u6-problem":"build and solve the two-purchase system (4.54)","u6-solution-count":"classify a system by comparing slopes and intercepts (4.57)","u7-clinometer":"height from a clinometer angle, tangent ratio plus instrument height (7.5)","u7-elevation-decision":"compute a reach or length and judge it against the stated requirement (7.5, 7.7)","u7-two-triangles":"solve the two-right-triangle measurement problem (7.7)","u7-wcr-two-observation-height":"height from two angles of elevation at a known separation (7.7)"};
