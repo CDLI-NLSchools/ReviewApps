@@ -86,19 +86,19 @@ function u5pick3(c, cands) { var out = [], seen = [c]; for (var i = 0; i < cands
 function u5gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
 function u4d3(val,cands){var out=[];for(var i=0;i<cands.length;i++){var c=cands[i];if(c!==val&&c>0&&out.indexOf(c)<0){out.push(c);}if(out.length===3){break;}}return out;}
 function m8NetAreaSVG(top,front,side){
-  var s='<svg viewBox="0 0 300 190" width="300" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram: the net of a right rectangular prism with the area of each face marked">';
+  var s='<svg viewBox="0 0 300 212" width="300" height="212" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram: the net of a right rectangular prism with the area of each face marked">';
   s+='<rect x="110" y="60" width="70" height="46" fill="'+FIG_SHADE+'" stroke="'+FIG_INK+'" stroke-width="2"/>';
   s+='<rect x="40" y="60" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
   s+='<rect x="180" y="60" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
   s+='<rect x="110" y="14" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
   s+='<rect x="110" y="106" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  s+='<rect x="180" y="106" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  s+='<rect x="110" y="152" width="70" height="46" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
   s+=_txt(145,83,top+" cm²",11,true);
   s+=_txt(145,37,front+" cm²",11,false);
   s+=_txt(145,129,front+" cm²",11,false);
   s+=_txt(75,83,side+" cm²",11,false);
   s+=_txt(215,83,side+" cm²",11,false);
-  s+=_txt(215,129,top+" cm²",11,false);
+  s+=_txt(145,175,top+" cm²",11,false);
   return s+'</svg>';
 }
 function u4boxSVG(l,w,h){
