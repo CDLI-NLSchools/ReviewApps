@@ -61,6 +61,7 @@
 // BIMODAL: u2-rational-why=b
 // BIMODAL: u2-perfect-factorization=a
 // BIMODAL: u2-zero-one-why=b
+// BIMODAL: u2-gcf-lcm-pair=b
 // BIMODAL: u2-radical-mixed-check=a
 // BIMODAL: u2-subsets-gen=b
 // BIMODAL: u2-approx-locate=b
