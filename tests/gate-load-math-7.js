@@ -97,10 +97,11 @@ ok(placements === 130, "UNIT_IND has 130 placements, saw " + placements);
 /* Pin update, December 4, 2026 (Level 2 depth build, post-midterm queue): four new Unit 6 entries (u6-balance-two-moves, u6-equivalent-chain, u6-steps-sequence, u6-numberline-equation) for codes 8.1, 8.3, 8.13 and 8.8, so the bank is 370 entries, Unit 6 has 34, the CR manifest is 341 keys, and the marks split is 272 at 2 and 69 at 3 (four new 2-mark keys). Values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
 /* Pin update, December 4, 2026 (Level 2 depth build, post-midterm queue, Unit 5): one new Unit 5 entry (u5-add-write-equation) for the fragile codes 6.13 and 6.14, so the bank is 371 entries, Unit 5 has 29, the CR manifest is 342 keys, and the marks split is 273 at 2 and 69 at 3 (one new 2-mark key). Values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
 /* Pin update, December 4, 2026 (Level 2 depth build, post-midterm queue, Unit 8): ten new Unit 8 entries (u8-relate-chain, u8-parallel-env-judge, u8-perp-env-judge, u8-bisector-scene, u8-angle-scene, u8-axis-locate, u8-route-locate, u8-move-net, u8-distance-two, u8-image-vertices) for the fragile codes 10.1 to 10.6 and the no-Level-2 codes 10.7, 10.10, 10.11 and 10.19, so the bank is 381 entries, Unit 8 has 53, the CR manifest is 352 keys, and the marks split is 283 at 2 and 69 at 3 (ten new 2-mark keys). Values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-ok(BANK.length === 381, "bank registers 381 entries (371 plus the ten Unit 8 Level 2 entries of December 4, 2026), saw " + BANK.length);
+/* Pin update, December 4, 2026 (Level 2 depth build, remaining pre-midterm units, Unit 4): eleven new Unit 4 entries (u4-para-height, u4-tri-double, u4-area-triangle-side, u4-estimate-squares, u4-pi-check, u4-draw-string, u4-media-percent-check, u4-missing-angle, u4-create-percent, u4-graph-combine, u4-graph-difference) for the fragile codes 9.2, 9.4, 9.5, 9.6, 9.12, 11.1 and 11.3 and the no-Level-2 codes 9.8, 11.2, 11.4 and 11.5, so the bank is 392 entries, Unit 4 has 69, the CR manifest is 363 keys, and the marks split is 294 at 2 and 69 at 3 (eleven new 2-mark keys). Values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+ok(BANK.length === 392, "bank registers 392 entries (381 plus the eleven Unit 4 Level 2 entries of December 4, 2026), saw " + BANK.length);
 const perUnit = {};
 BANK.forEach(e => { perUnit[e.unit] = (perUnit[e.unit] || 0) + 1; });
-const wantPerUnit = { 1: 73, 2: 33, 3: 58, 4: 58, 5: 29, 6: 34, 7: 43, 8: 53 };
+const wantPerUnit = { 1: 73, 2: 33, 3: 58, 4: 69, 5: 29, 6: 34, 7: 43, 8: 53 };
 Object.keys(wantPerUnit).forEach(u =>
   ok(perUnit[u] === wantPerUnit[u], "Unit " + u + " has " + wantPerUnit[u] + " entries, saw " + perUnit[u]));
 
@@ -118,12 +119,12 @@ ok(JSON.stringify(flagged7) === JSON.stringify(PK_PIN_7.slice().sort()),
 
 /* Pin update, November 20, 2026 (reverse bimodal registration, Grade 7): census pins updated to the bank after the registration of the 273 strippable entries (250 class a, 23 class b, 571 marks) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathematics 7: CR manifest 347 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
 /* Pin update, November 26, 2026 (same removals as above): the ten removed entries carried ten CR_MARKS lines (five at 2 marks, five at 3), so the manifest drops to 337 keys split 268 at 2 and 69 at 3; verified from the assembled bank the same day. */
-ok(Object.keys(CR).length === 352, "CR_MARKS manifest has 352 keys, saw " + Object.keys(CR).length);
+ok(Object.keys(CR).length === 363, "CR_MARKS manifest has 363 keys, saw " + Object.keys(CR).length);
 const ids = new Set(BANK.map(e => e.id));
 ok(Object.keys(CR).every(k => ids.has(k)), "every CR key is a bank entry id");
 const at2 = Object.values(CR).filter(v => v === 2).length;
 const at3 = Object.values(CR).filter(v => v === 3).length;
-ok(at2 === 283 && at3 === 69, "CR marks split 283 at 2 and 69 at 3 (273/69 plus the ten new 2-mark Unit 8 keys of December 4, 2026), saw " + at2 + "/" + at3);
+ok(at2 === 294 && at3 === 69, "CR marks split 294 at 2 and 69 at 3 (283/69 plus the eleven new 2-mark Unit 4 keys of December 4, 2026), saw " + at2 + "/" + at3);
 
 const noHint = BANK.filter(e => !e.hint1 || e.hint1.length <= 3 || !e.hint2 || e.hint2.length <= 3).length;
 ok(noHint === 0, "every entry carries a non-empty hint1 and hint2, saw " + noHint + " without");

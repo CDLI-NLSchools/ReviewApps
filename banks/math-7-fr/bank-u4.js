@@ -44,6 +44,34 @@
 // BIMODAL: u4-graph-read=a
 // BIMODAL: u4-graph-quantities=a
 // BIMODAL: u4-graph-create=a
+// Level 2 depth build, December 4, 2026 (remaining pre-midterm units):
+// eleven new entries mirroring the English bank, one for each Unit 4
+// code that was fragile in this bank (9.2, 9.4, 9.5, 9.6, 9.12, 11.1,
+// 11.3) or had no Level 2 carrier (9.8, 11.2, 11.4, 11.5). Unit 4 has
+// no coverage gaps, and none of the November 27, 2026 prior knowledge
+// exception codes sits in this unit.
+// CRMARKS: u4-para-height=2
+// CRMARKS: u4-tri-double=2
+// CRMARKS: u4-area-triangle-side=2
+// CRMARKS: u4-estimate-squares=2
+// CRMARKS: u4-pi-check=2
+// CRMARKS: u4-draw-string=2
+// CRMARKS: u4-media-percent-check=2
+// CRMARKS: u4-missing-angle=2
+// CRMARKS: u4-create-percent=2
+// CRMARKS: u4-graph-combine=2
+// CRMARKS: u4-graph-difference=2
+// BIMODAL: u4-para-height=a
+// BIMODAL: u4-tri-double=a
+// BIMODAL: u4-area-triangle-side=a
+// BIMODAL: u4-estimate-squares=a
+// BIMODAL: u4-pi-check=b
+// BIMODAL: u4-draw-string=a
+// BIMODAL: u4-media-percent-check=b
+// BIMODAL: u4-missing-angle=a
+// BIMODAL: u4-create-percent=a
+// BIMODAL: u4-graph-combine=a
+// BIMODAL: u4-graph-difference=a
 /* TRANSLATOR NOTES
    Chunk: Math 7, Unit 4 (Le cercle et l'aire), entries u4-* (23 entries).
    Translated per RULES.md, GLOSSARY.md and the Grade 7 guide section
@@ -111,6 +139,26 @@ function u4pieFig(cats, angleLabels){
       out+='<text x="214" y="'+(y+1)+'" font-size="12.5" fill="'+FIG_INK+'">'+letters[i]+" = "+c.name+" "+c.pct+" %</text>";
     });
   }
+  return out+'</svg>';
+}
+function u4estFig(r){
+  var out='<svg viewBox="0 0 240 200" width="240" height="200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cercle avec un carré dessiné à l\u2019extérieur et un carré dessiné à l\u2019intérieur">';
+  out+='<rect x="50" y="25" width="140" height="140" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  out+='<polygon points="120,25 190,95 120,165 50,95" fill="'+FIG_SHADE+'" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
+  out+='<circle cx="120" cy="95" r="70" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  out+='<line x1="50" y1="95" x2="190" y2="95" stroke="'+FIG_ALT+'" stroke-width="1.4" stroke-dasharray="5 4"/>';
+  out+='<line x1="120" y1="25" x2="120" y2="165" stroke="'+FIG_ALT+'" stroke-width="1.4" stroke-dasharray="5 4"/>';
+  out+='<line x1="120" y1="95" x2="120" y2="25" stroke="'+FIG_ACC+'" stroke-width="2.2"/>';
+  out+=_txt(133,58,"r = "+r+" cm",12,false);
+  return out+'</svg>';
+}
+function u4paraFig(bLabel,hLabel,area){
+  var out='<svg viewBox="0 0 300 190" width="300" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Parallélogramme avec son aire, sa base et sa hauteur montrées">';
+  out+='<polygon points="55,140 215,140 245,60 85,60" fill="'+FIG_SHADE+'" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  out+='<line x1="110" y1="60" x2="110" y2="140" stroke="'+FIG_ALT+'" stroke-width="1.8" stroke-dasharray="5 4"/>';
+  out+=_txt(150,24,"aire = "+area+" cm²",12.5,false);
+  out+=_txt(135,158,bLabel,12.5,false);
+  out+=_txt(94,102,hLabel,12,false);
   return out+'</svg>';
 }
 function u4graphData(){
@@ -709,3 +757,286 @@ E("u4-cr-composite", 4, ["9.3","9.10"], 2, "gen", function(){
     {w:w, L:L}); q.figure=figSign(w+" m",L+" m"); return q;
 }, ["Divise le panneau en un rectangle et un demi-cercle, trouve chaque aire, puis additionne.", "Commence par le rectangle, puis trouve le demi-cercle : son rayon est la moitié de la largeur du panneau."]);
 
+
+// Level 2 depth build, December 4, 2026 (remaining pre-midterm units).
+// LEVELBASIS: u4-para-height=solve for a missing dimension of a parallelogram from its area and the other dimension (9.2)
+E("u4-para-height", 4, ["9.2"], 2, "gen", function(){
+  var b=ri(6,15), h=ri(4,11), A=b*h;
+  if(ri(0,1)===0){
+    var poolH=[h+2,h-2,2*h,A-b], seenH={}; seenH[h]=1; var dsH=[];
+    for(var i=0;i<poolH.length&&dsH.length<3;i++){
+      if(poolH[i]<=0||seenH[poolH[i]])continue; seenH[poolH[i]]=1;
+      dsH.push({t:poolH[i]+" cm", fb:"Travaille la formule de l'aire à rebours : la hauteur est l'aire divisée par la base, "+A+" / "+b+"."});
+    }
+    var qH=mcq("Le parallélogramme du diagramme a une aire de "+A+" cm² et une base de "+b+" cm. Quelle est sa hauteur ?",
+      {t:h+" cm", fb:"Oui : h = "+A+" / "+b+" = "+h+" cm."},
+      dsH,
+      "\\[ \\begin{aligned} A &= b \\times h \\\\ "+A+" &= "+b+" \\times h \\\\ h &= "+A+" \\div "+b+" = "+h+" \\text{ cm} \\end{aligned} \\] La réponse est <b>"+h+" cm</b>.",
+      {mode:"h", A:A, b:b});
+    qH.figure=u4paraFig("base = "+b+" cm","h = ?",A);
+    return qH;
+  }
+  var poolB=[b+2,b-2,2*b,A-h], seenB={}; seenB[b]=1; var dsB=[];
+  for(var j=0;j<poolB.length&&dsB.length<3;j++){
+    if(poolB[j]<=0||seenB[poolB[j]])continue; seenB[poolB[j]]=1;
+    dsB.push({t:poolB[j]+" cm", fb:"Travaille la formule de l'aire à rebours : la base est l'aire divisée par la hauteur, "+A+" / "+h+"."});
+  }
+  var qB=mcq("Le parallélogramme du diagramme a une aire de "+A+" cm² et une hauteur de "+h+" cm. Quelle est sa base ?",
+    {t:b+" cm", fb:"Oui : b = "+A+" / "+h+" = "+b+" cm."},
+    dsB,
+    "\\[ \\begin{aligned} A &= b \\times h \\\\ "+A+" &= b \\times "+h+" \\\\ b &= "+A+" \\div "+h+" = "+b+" \\text{ cm} \\end{aligned} \\] La réponse est <b>"+b+" cm</b>.",
+    {mode:"b", A:A, h:h});
+  qB.figure=u4paraFig("base = ?","h = "+h+" cm",A);
+  return qB;
+}, ["La formule de l'aire peut se travailler à rebours pour trouver une dimension manquante.", "Commence par écrire A = b × h avec les deux valeurs que tu connais, puis divise."]);
+
+// LEVELBASIS: u4-tri-double=build the area of a parallelogram from two identical triangles (9.4)
+E("u4-tri-double", 4, ["9.4"], 2, "gen", function(){
+  var b=ri(6,15), h=ri(4,12);
+  if((b*h)%2===1)b+=1;
+  var T=b*h/2, W=b*h;
+  var q=mcq("Le diagramme montre un parallélogramme divisé en deux triangles identiques par une diagonale. Le triangle ombré a une aire de "+T+" cm². Quelle est l'aire du parallélogramme entier ?",
+    {t:W+" cm²", fb:"Oui : le parallélogramme contient deux copies du triangle, donc son aire est 2 × "+T+"."},
+    [{t:T+" cm²", fb:"C'est seulement le triangle ombré : le parallélogramme entier en contient deux."},
+     {t:(2*W)+" cm²", fb:"Cela double encore le parallélogramme entier : il est formé d'exactement deux triangles."},
+     {t:(b+h)+" cm²", fb:"Cela additionne la base et la hauteur : l'aire les multiplie, ou double l'aire du triangle."}],
+    "Deux copies identiques du triangle ombré forment le parallélogramme entier, donc son aire est \\(2 \\times "+T+" = "+W+"\\) cm². La réponse est <b>"+W+" cm²</b>.",
+    {b:b, h:h});
+  q.figure=figTriHalf("para","base = "+b+" cm","h = "+h+" cm");
+  return q;
+}, ["Le parallélogramme est formé de deux copies du triangle mises ensemble.", "Commence par doubler l'aire du triangle ombré."]);
+
+// LEVELBASIS: u4-area-triangle-side=apply the triangle area formula choosing the perpendicular height over a labelled slanted side (9.5)
+E("u4-area-triangle-side", 4, ["9.5"], 2, "gen", function(){
+  var b=2*ri(3,8), h=ri(4,12), s=h+ri(2,5);
+  if(s===2*h)s+=1;
+  var A=b*h/2;
+  var fig='<svg viewBox="0 0 300 190" width="300" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Triangle avec la base, la hauteur et le côté oblique étiquetés">'
+    +'<polygon points="55,145 245,145 120,50" fill="'+FIG_SHADE+'" stroke="'+FIG_INK+'" stroke-width="2"/>'
+    +'<line x1="120" y1="50" x2="120" y2="145" stroke="'+FIG_ALT+'" stroke-width="1.8" stroke-dasharray="5 4"/>'
+    +_txt(150,163,"base = "+b+" cm",12.5,false)
+    +_txt(104,100,"h = "+h+" cm",12,false)
+    +_txt(198,92,s+" cm",12,false)
+    +'</svg>';
+  var pool=[b*s/2,b*h,b*s];
+  var seen={}; seen[fmtD(A)]=1; var ds=[];
+  for(var i=0;i<pool.length&&ds.length<3;i++){
+    var k=fmtD(pool[i]);
+    if(seen[k])continue; seen[k]=1;
+    ds.push({t:k+" cm²", fb:i===0?"Cela utilise le côté oblique comme hauteur : la hauteur est la ligne pointillée perpendiculaire à la base.":"Vérifie la formule : l'aire d'un triangle est la base fois la hauteur perpendiculaire, divisée par 2."});
+  }
+  var q=mcq("Quelle est l'aire du triangle dans le diagramme ?",
+    {t:fmtD(A)+" cm²", fb:"Oui : A = ("+b+" × "+h+") / 2 = "+fmtD(A)+" cm²."},
+    ds,
+    "\\[ \\begin{aligned} A &= "+FR("b \\times h","2")+" \\\\ &= "+FR(b+" \\times "+h,"2")+" \\\\ &= "+fmtD(A)+" \\text{ cm}^2 \\end{aligned} \\] La longueur du côté oblique n'est pas utilisée. La réponse est <b>"+fmtD(A)+" cm²</b>.",
+    {b:b, h:h, s:s});
+  q.figure=fig;
+  return q;
+}, ["L'aire d'un triangle utilise la hauteur perpendiculaire à la base.", "Commence par trouver la ligne de hauteur en pointillés, pas le côté oblique."]);
+
+// LEVELBASIS: u4-estimate-squares=estimate the area of a circle by averaging the areas of the squares drawn inside and outside it (9.6)
+E("u4-estimate-squares", 4, ["9.6"], 2, "gen", function(){
+  var r=ri(2,9), outer=4*r*r, inner=2*r*r, est=3*r*r;
+  var q=mcq("Le diagramme montre un cercle de rayon "+r+" cm, un carré dessiné à l'extérieur du cercle et un carré dessiné à l'intérieur. En estimant l'aire du cercle par la moyenne des aires des deux carrés, quelle est l'estimation ?",
+    {t:est+" cm²", fb:"Oui : la moyenne de "+outer+" cm² et de "+inner+" cm² est "+est+" cm²."},
+    [{t:outer+" cm²", fb:"C'est seulement le carré extérieur : le cercle est plus petit que ce carré, donc fais la moyenne des deux carrés."},
+     {t:inner+" cm²", fb:"C'est seulement le carré intérieur : le cercle est plus grand que ce carré, donc fais la moyenne des deux carrés."},
+     {t:(outer+inner)+" cm²", fb:"Cela additionne les deux carrés : une moyenne divise leur total par 2."}],
+    "\\[ \\begin{aligned} \\text{carré extérieur} &= "+(2*r)+" \\times "+(2*r)+" = "+outer+" \\text{ cm}^2 \\\\ \\text{carré intérieur} &= 4 \\times "+FR(r+" \\times "+r,"2")+" = "+inner+" \\text{ cm}^2 \\\\ \\text{estimation} &= "+FR(outer+" + "+inner,"2")+" = "+est+" \\text{ cm}^2 \\end{aligned} \\] Le carré intérieur est formé de quatre triangles, chacun la moitié d'un carré de \\(r \\times r\\). La réponse est <b>"+est+" cm²</b>.",
+    {r:r});
+  q.figure=u4estFig(r);
+  return q;
+}, ["L'aire du cercle se trouve entre les aires des deux carrés ; fais leur moyenne.", "Commence par le carré extérieur : son côté est le diamètre du cercle."]);
+
+// LEVELBASIS: u4-pi-check=test measured diameters and circumferences against the constant ratio C/d (9.8)
+E("u4-pi-check", 4, ["9.8"], 2, "gen", function(){
+  var dd=[ri(12,20),ri(22,30),ri(32,40)], odd=ri(0,2), bad=pick([2.85,2.95,3.35,3.45]);
+  var pairs=dd.map(function(d,i){
+    var C=(i===odd)?Math.round(bad*d*10)/10:Math.round(3.14*d*10)/10;
+    return [d,C];
+  });
+  var letters=["A","B","C"];
+  var stem=pairs.map(function(p,i){return "Le cercle "+letters[i]+" a un diamètre de "+p[0]+" cm et une circonférence de "+fmtD(p[1],1)+" cm.";}).join(" ");
+  var opts=pairs.map(function(p,i){
+    return {t:"La mesure du cercle "+letters[i], fb:i===odd?"Oui : son rapport est "+fmtD(p[1]/p[0],2)+", loin de 3,14.":"Son rapport C/d est "+fmtD(p[1]/p[0],2)+", ce qui est environ 3,14 comme il se doit."};
+  });
+  var key=opts[odd];
+  var ds=opts.filter(function(o,i){return i!==odd;});
+  ds.push({t:"Les trois mesures conviennent", fb:"Un rapport est loin de 3,14 : vérifie chaque circonférence divisée par son diamètre."});
+  var solParts=pairs.map(function(p,i){return fmtD(p[1],1)+" \\div "+p[0]+" = "+fmtD(p[1]/p[0],2);}).join(" ; ");
+  return mcq("Une classe a mesuré trois cercles. Pour chaque cercle, la circonférence divisée par le diamètre devrait être environ 3,14. "+stem+" Quelle mesure ne peut pas être correcte ?",
+    key, ds,
+    "\\[ C \\div d : \\quad "+solParts+" \\] Deux rapports sont environ 3,14, mais le rapport du cercle "+letters[odd]+" est "+fmtD(pairs[odd][1]/pairs[odd][0],2)+", donc sa mesure ne peut pas être correcte. La réponse est <b>La mesure du cercle "+letters[odd]+"</b>.",
+    {pairs:pairs, odd:odd});
+}, ["Pi est le même rapport pour chaque cercle : vérifie chaque C divisé par d.", "Commence par diviser chaque circonférence par son diamètre et compare avec 3,14."]);
+
+// LEVELBASIS: u4-draw-string=relate the radius set by a string or a compass opening to the diameter of the circle drawn (9.12)
+E("u4-draw-string", 4, ["9.12"], 2, "gen", function(){
+  var mode=ri(0,2);
+  if(mode===0){
+    var L=pick([2,4,6,8]), D=2*L;
+    var qS=mcq("Un jardinier attache une ficelle de "+L+" m de long à un piquet et marche autour du piquet en gardant la ficelle tendue, en marquant un cercle sur le sol. Quel est le diamètre du cercle marqué ?",
+      {t:D+" m", fb:"Oui : la ficelle est le rayon, donc le diamètre est le double de "+L+" m."},
+      [{t:L+" m", fb:"C'est la longueur de la ficelle elle-même : la ficelle est le rayon, et le diamètre vaut deux rayons."},
+       {t:(L/2)+" m", fb:"Cela divise la ficelle par deux : le diamètre est plus long que le rayon, pas plus court."},
+       {t:(4*L)+" m", fb:"Cela double encore le diamètre : le diamètre vaut exactement deux longueurs de ficelle."}],
+      "La ficelle tendue garde chaque point marqué à la même distance du piquet, donc la ficelle est le rayon. Diamètre = \\(2 \\times "+L+" = "+D+"\\) m. La réponse est <b>"+D+" m</b>.",
+      {mode:"string", v:L});
+    qS.figure=u4circleFig("r = "+L+" m","r");
+    return qS;
+  }
+  if(mode===1){
+    var Dd=4*ri(2,10), open=Dd/2;
+    var qD=mcq("Pour tracer un cercle de diamètre "+Dd+" cm avec un compas, à quelle distance, en centimètres, la pointe et le crayon doivent-ils être quand le compas est ouvert ?",
+      {t:String(open), fb:"Oui : l'ouverture est le rayon, la moitié de "+Dd+" cm."},
+      [{t:String(Dd), fb:"C'est le diamètre : l'ouverture doit être le rayon, la moitié de cela."},
+       {t:String(2*Dd), fb:"Cela double le diamètre : divise-le par deux pour obtenir le rayon."},
+       {t:fmtD(Dd/4), fb:"C'est le quart du diamètre : le rayon est la moitié de cela, "+open+" cm."}],
+      "L'ouverture du compas est le rayon du cercle qu'il trace. Rayon = \\("+Dd+" \\div 2 = "+open+"\\) cm, donc ouvre-le à <b>"+open+" cm</b>.",
+      {mode:"compassD", v:Dd});
+    qD.figure=u4circleFig("d = "+Dd+" cm","d");
+    return qD;
+  }
+  var x=ri(3,10), D2=2*x;
+  var qR=mcq("Un élève trace un cercle avec un compas ouvert à "+x+" cm. Quel est le diamètre du cercle tracé, en centimètres ?",
+    {t:String(D2), fb:"Oui : l'ouverture est le rayon, "+x+" cm, donc le diamètre est le double."},
+    [{t:String(x), fb:"C'est le rayon (l'ouverture du compas) : double-le pour le diamètre."},
+     {t:String(4*x), fb:"Cela double deux fois : le diamètre vaut deux rayons, "+D2+" cm."},
+     {t:String(3*x), fb:"C'est trois fois l'ouverture : le diamètre vaut exactement deux rayons."}],
+    "L'ouverture du compas est le rayon, "+x+" cm. Diamètre = \\(2 \\times "+x+" = "+D2+"\\) cm. La réponse est <b>"+D2+" cm</b>.",
+    {mode:"compassR", v:x});
+  qR.figure=u4circleFig("r = "+x+" cm","r");
+  return qR;
+}, ["Peu importe comment un cercle est tracé, l'outil règle le rayon ; le diamètre vaut deux rayons.", "Commence par nommer le rayon auquel l'outil est réglé."]);
+
+// LEVELBASIS: u4-media-percent-check=judge circle graphs in media against the 100 percent total and the meaning of a percent share (11.1)
+E("u4-media-percent-check", 4, ["11.1"], 2, "var", varset([
+  function(){ return mcq("Un diagramme circulaire sur un site Web montre les animaux de compagnie préférés avec quatre secteurs étiquetés 45 %, 30 %, 15 % et 20 %. Qu'est-ce qui ne va pas avec ce diagramme ?",
+    {t:"Les pourcentages s'additionnent pour donner 110 %, mais les pourcentages d'un diagramme circulaire doivent donner 100 %", fb:"Oui : une enquête entière vaut 100 %, donc les secteurs ne peuvent pas totaliser 110 %."},
+    [{t:"Il n'y a rien d'anormal : un diagramme circulaire peut montrer tous les pourcentages qu'une enquête produit", fb:"Les pourcentages sont des parts d'un seul tout : ils doivent totaliser exactement 100 %."},
+     {t:"Le plus grand secteur devrait être 50 %, parce que le plus grand groupe est toujours la moitié du tout entier", fb:"La plus grande part peut avoir n'importe quelle taille : le problème est le total, 110 %."},
+     {t:"Il y a quatre secteurs, mais un diagramme circulaire n'a le droit d'en avoir que trois en tout", fb:"Un diagramme circulaire peut avoir beaucoup de secteurs : le problème est le total, 110 %."}],
+    "Les secteurs sont des parts d'une seule enquête entière, donc leurs pourcentages doivent s'additionner pour donner 100 %. Ici, 45 + 30 + 15 + 20 = 110, donc <b>les pourcentages donnent 110 %, mais ils doivent donner 100 %</b>.", {s:1}); },
+  function(){ return mcq("Un site de nouvelles affiche le titre « La plupart des élèves marchent pour aller à l'école ! » au-dessus d'un diagramme circulaire où Marche vaut 35 %, Autobus 25 %, Voiture 22 % et Vélo 18 %. Quelle affirmation au sujet du titre est correcte ?",
+    {t:"Il est trompeur : la marche a la plus grande part, mais 35 % est moins que la moitié, donc ce n'est pas la plupart des élèves", fb:"Oui : « la plupart » veut dire plus que la moitié ; 35 % est seulement la plus grande part unique."},
+    [{t:"Il est correct : la marche a le plus grand secteur, et la plus grande part compte toujours comme la plupart des élèves", fb:"La plus grande part n'est pas automatiquement la plupart : la plupart veut dire plus de 50 %."},
+     {t:"Il est trompeur : 35 % est la plus petite part du diagramme, donc la marche est en fait le choix le moins populaire", fb:"35 % est la plus grande part ici, pas la plus petite : le problème du titre est le mot « plupart »."},
+     {t:"On ne peut pas en juger : un diagramme circulaire ne montre jamais comment les élèves voyagent de façon utile", fb:"Le diagramme montre clairement les parts : juge le titre par rapport aux 35 %."}],
+    "La marche a la plus grande part à 35 %, mais « la plupart » veut dire plus que la moitié des élèves. La réponse est <b>Il est trompeur : la marche a la plus grande part, mais 35 % est moins que la moitié</b>.", {s:2}); },
+  function(){ return mcq("Le diagramme circulaire d'un magazine a interrogé 400 lecteurs et celui d'un journal en a interrogé 80. Dans les deux diagrammes, 25 % ont choisi le hockey. Quelle affirmation est vraie ?",
+    {t:"Plus de lecteurs ont choisi le hockey dans l'enquête du magazine : 25 % de 400 donne 100, contre 25 % de 80, qui donne 20", fb:"Oui : des pourcentages égaux de totaux différents donnent des nombres différents."},
+    [{t:"Le même nombre de lecteurs a choisi le hockey dans les deux enquêtes, parce que 25 % est 25 % partout où on le mesure", fb:"Les pourcentages correspondent, mais les totaux diffèrent : 25 % de 400 n'est pas 25 % de 80."},
+     {t:"Plus de lecteurs ont choisi le hockey dans l'enquête du journal, parce qu'une petite enquête fait compter chaque lecteur davantage", fb:"Chaque lecteur compte une fois dans les deux cas : calcule 25 % de chaque total."},
+     {t:"Aucune des deux enquêtes ne peut se comparer à l'autre, parce que les diagrammes ont paru dans des publications différentes", fb:"Elles peuvent se comparer : transforme chaque pourcentage en nombre avec son propre total."}],
+    "25 % de 400 = 100 lecteurs et 25 % de 80 = 20 lecteurs, donc <b>plus de lecteurs ont choisi le hockey dans l'enquête du magazine</b>.", {s:3}); },
+  function(){ return mcq("Un blogue redessine le diagramme circulaire d'une enquête et dessine le secteur de 10 % de la même taille que le secteur de 40 %. Quel est le problème avec le diagramme redessiné ?",
+    {t:"Il est trompeur : la taille d'un secteur doit correspondre à son pourcentage, donc le secteur de 10 % devrait être beaucoup plus petit", fb:"Oui : dans un diagramme circulaire, la taille du secteur rend le pourcentage visible."},
+    [{t:"Il est correct tel quel : les étiquettes donnent les pourcentages, donc les tailles dessinées des secteurs n'ont pas d'importance", fb:"Les lecteurs jugent les secteurs d'abord par leur taille : une mauvaise taille raconte une mauvaise histoire."},
+     {t:"Il est correct : des secteurs de taille égale sont plus faciles à lire, et les deux pourcentages sont assez proches l'un de l'autre", fb:"10 % et 40 % diffèrent d'un facteur quatre : leurs secteurs ne peuvent honnêtement pas correspondre."},
+     {t:"Il est trompeur : le secteur de 40 % devrait être dessiné plus petit jusqu'à correspondre exactement au secteur de 10 %", fb:"Les deux secteurs sont faux quand ils correspondent : chacun doit être dimensionné selon son propre pourcentage."}],
+    "Un diagramme circulaire montre les pourcentages par la taille des secteurs, donc un secteur de 10 % dessiné aussi grand qu'un secteur de 40 % trompe le lecteur. La réponse est <b>Il est trompeur : la taille d'un secteur doit correspondre à son pourcentage</b>.", {s:4}); }
+]), ["Vérifie les diagrammes circulaires des médias par rapport aux totaux et aux pourcentages qu'ils annoncent.", "Commence par te demander si les pourcentages et les tailles des secteurs racontent la même histoire."]);
+
+// LEVELBASIS: u4-missing-angle=find the central angle of the sector whose percent is missing from a circle graph (11.2, 9.13)
+E("u4-missing-angle", 4, ["11.2","9.13"], 2, "gen", function(){
+  var m=pick([10,15,20,25,30,35,40]), rest=100-m, ps=null, guard=0;
+  while(guard++<300){
+    var p1=5*ri(2,12), p2=5*ri(2,12), p3=rest-p1-p2;
+    if(p3<10||p3%5!==0)continue;
+    var arr=[p1,p2,p3];
+    if(arr.indexOf(m)>=0)continue;
+    if(arr[0]===arr[1]||arr[0]===arr[2]||arr[1]===arr[2])continue;
+    ps=arr; break;
+  }
+  if(!ps){m=25; ps=[45,20,10];}
+  var ang=m*3.6, maxP=Math.max(ps[0],ps[1],ps[2]);
+  var pool=[m, maxP*3.6, 360-ang];
+  var seen={}; seen[fmtD(ang)+"°"]=1; var ds=[];
+  for(var i=0;i<pool.length&&ds.length<3;i++){
+    var k=fmtD(pool[i])+"°";
+    if(seen[k])continue; seen[k]=1;
+    ds.push({t:k, fb:i===0?"C'est le pourcentage manquant lui-même : un angle est ce pourcentage du tour complet de 360°.":"L'angle du secteur manquant est son pourcentage de 360° : trouve d'abord le pourcentage."});
+  }
+  return mcq("Un diagramme circulaire a quatre secteurs. Trois secteurs sont étiquetés "+ps[0]+" %, "+ps[1]+" % et "+ps[2]+" %. Quel est l'angle au centre du quatrième secteur ?",
+    {t:fmtD(ang)+"°", fb:"Oui : le quatrième secteur vaut "+m+" % du diagramme, et "+m+" % de 360° est "+fmtD(ang)+"°."},
+    ds,
+    "\\[ \\begin{aligned} \\text{quatrième pourcentage} &= 100 - ("+ps[0]+" + "+ps[1]+" + "+ps[2]+") = "+m+" \\% \\\\ \\text{angle} &= "+FR(m,"100")+" \\times 360° = "+fmtD(ang)+"° \\end{aligned} \\] Les pourcentages d'un diagramme circulaire s'additionnent pour donner 100 %, et les angles au centre pour donner 360°. La réponse est <b>"+fmtD(ang)+"°</b>.",
+    {ps:ps, m:m});
+}, ["Deux totaux gouvernent chaque diagramme circulaire : les pourcentages s'additionnent pour donner 100 et les angles au centre pour donner 360.", "Commence par trouver le pourcentage manquant, puis prends ce pourcentage de 360 degrés."]);
+
+// LEVELBASIS: u4-create-percent=calculate the percent for a sector from survey counts when creating a circle graph (11.3)
+E("u4-create-percent", 4, ["11.3"], 2, "gen", function(){
+  var topics=[
+    {t:"la saison préférée", cats:["Printemps","Été","Automne","Hiver"]},
+    {t:"l'animal de compagnie préféré", cats:["Chien","Chat","Poisson","Oiseau"]},
+    {t:"le choix de repas du midi", cats:["Pizza","Pâtes","Salade","Soupe"]}
+  ];
+  var tp=pick(topics);
+  var ps=pick([[40,25,20,15],[50,20,20,10],[30,30,25,15],[45,25,20,10],[35,30,20,15],[60,20,10,10]]);
+  var T=pick([20,40,50,60,100]);
+  var counts=ps.map(function(p){return p*T/100;});
+  if(counts.some(function(x){return x!==Math.round(x);})){T=100; counts=ps.slice();}
+  var idx=ri(0,3), pct=ps[idx];
+  var dataStr=tp.cats.map(function(name,i){return name+" : "+counts[i];}).join(", ");
+  var pool=[ps[(idx+1)%4],ps[(idx+2)%4],ps[(idx+3)%4],100-pct,pct+10,pct-10];
+  var seen={}; seen[pct+" %"]=1; var ds=[];
+  for(var i=0;i<pool.length&&ds.length<3;i++){
+    if(pool[i]<=0||pool[i]>=100)continue;
+    var k=pool[i]+" %";
+    if(seen[k])continue; seen[k]=1;
+    ds.push({t:k, fb:"Divise le nombre pour "+tp.cats[idx]+" par le total, puis écris la part en pourcentage."});
+  }
+  return mcq("On a interrogé une classe de "+T+" élèves au sujet de "+tp.t+" : "+dataStr+". Pour créer un diagramme circulaire, quel pourcentage de la classe le secteur pour "+tp.cats[idx]+" devrait-il montrer ?",
+    {t:pct+" %", fb:"Oui : "+counts[idx]+" sur "+T+" donne "+pct+" %."},
+    ds,
+    "\\[ \\begin{aligned} \\text{part} &= "+FR(counts[idx],T)+" \\\\ &= "+pct+" \\% \\end{aligned} \\] La réponse est <b>"+pct+" %</b>.",
+    {topic:tp.t, idx:idx, ps:ps, T:T, counts:counts});
+}, ["Le pourcentage d'un secteur est son nombre divisé par le total interrogé.", "Commence par écrire le nombre de la catégorie comme une fraction du total."]);
+
+// LEVELBASIS: u4-graph-combine=interpret a circle graph by combining the percents of two sectors (11.4)
+E("u4-graph-combine", 4, ["11.4"], 2, "gen", function(){
+  var g=u4graphData(), i1=ri(0,3), i2=ri(0,3);
+  if(i2===i1)i2=(i1+1)%4;
+  var A=g.cats[i1], B=g.cats[i2], sum=A.pct+B.pct, diff=Math.abs(A.pct-B.pct);
+  var pool=[A.pct,B.pct,diff,100-sum,sum+5];
+  var seen={}; seen[sum+" %"]=1; var ds=[];
+  for(var i=0;i<pool.length&&ds.length<3;i++){
+    var k=pool[i]+" %";
+    if(seen[k])continue; seen[k]=1;
+    ds.push({t:k, fb:pool[i]===diff?"C'est la différence entre les deux pourcentages : choisir l'une ou l'autre catégorie veut dire les additionner.":"C'est seulement une partie du diagramme : additionne les pourcentages des deux catégories."});
+  }
+  var q=mcq("Le diagramme circulaire montre les résultats pour « "+g.topic+" ». Quel pourcentage des élèves ont choisi "+A.name+" ou "+B.name+" ?",
+    {t:sum+" %", fb:"Oui : "+A.pct+" % + "+B.pct+" % = "+sum+" %."},
+    ds,
+    "Lis les deux pourcentages dans la légende et additionne-les : \\("+A.pct+" \\% + "+B.pct+" \\% = "+sum+" \\%\\). La réponse est <b>"+sum+" %</b>.",
+    {pcts:g.cats.map(function(c){return c.pct;}), i:i1, j:i2});
+  q.figure=u4pieFig(g.cats,false);
+  return q;
+}, ["Choisir l'une ou l'autre de deux catégories veut dire additionner leurs pourcentages.", "Commence par lire les pourcentages des deux catégories dans la légende."]);
+
+// LEVELBASIS: u4-graph-difference=translate two sectors' percents into quantities and compare the quantities (11.5, 11.4)
+E("u4-graph-difference", 4, ["11.5","11.4"], 2, "gen", function(){
+  var g=u4graphData();
+  var prs=[];
+  for(var a=0;a<4;a++)for(var c=0;c<4;c++){
+    if(a===c)continue;
+    if(g.cats[a].pct>g.cats[c].pct&&g.cats[a].pct!==2*g.cats[c].pct)prs.push([a,c]);
+  }
+  var pr=pick(prs), i1=pr[0], i2=pr[1];
+  var A=g.cats[i1], B=g.cats[i2];
+  var T=pick([100,200,300,400]), qa=A.pct*T/100, qb=B.pct*T/100, diff=qa-qb;
+  var pool=[qa,qb,qa+qb];
+  var seen={}; seen[String(diff)]=1; var ds=[];
+  for(var i=0;i<pool.length&&ds.length<3;i++){
+    var k=String(pool[i]);
+    if(seen[k])continue; seen[k]=1;
+    ds.push({t:k, fb:i===2?"C'est les deux nombres additionnés : la question demande combien d'élèves DE PLUS ont choisi "+A.name+".":"C'est le nombre pour une seule catégorie : trouve les deux nombres, puis soustrais."});
+  }
+  var q=mcq("Le diagramme circulaire montre les résultats pour « "+g.topic+" » auprès de "+T+" élèves. Combien d'élèves de plus ont choisi "+A.name+" plutôt que "+B.name+" ?",
+    {t:String(diff), fb:"Oui : "+qa+" - "+qb+" = "+diff+"."},
+    ds,
+    "\\[ \\begin{aligned} "+A.name+" &= "+FR(A.pct,"100")+" \\times "+T+" = "+qa+" \\\\ "+B.name+" &= "+FR(B.pct,"100")+" \\times "+T+" = "+qb+" \\\\ \\text{différence} &= "+qa+" - "+qb+" = "+diff+" \\end{aligned} \\] La réponse est <b>"+diff+"</b>.",
+    {pcts:g.cats.map(function(c){return c.pct;}), i:i1, j:i2, T:T});
+  q.figure=u4pieFig(g.cats,false);
+  return q;
+}, ["Transforme chaque pourcentage en nombre d'abord, puis compare les nombres.", "Commence par lire les deux pourcentages dans la légende et multiplie chacun par le total."]);

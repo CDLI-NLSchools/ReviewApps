@@ -84,9 +84,10 @@ function findFbQuestion(dom) {
 /* Pin update, December 4, 2026 (Level 2 depth build, post-midterm queue; French mirrors of the English build of the same day): four new Unit 6 entries, so BANK.length is 203, the CR manifest is 195 keys, and the pools move to Final 95 (the four new regular Unit 6 entries) / All 201 (the whole bank less the two enrichment-flagged entries); the Mid pool is unchanged. Values verified from the booted shell the same day. No bank content was changed to fit this gate. */
 /* Pin update, December 4, 2026 (Level 2 depth build, post-midterm queue, Unit 5): two new Unit 5 entries (u5-add-write-equation and u5-sub-write-equation), so BANK.length is 205, the CR manifest is 197 keys, and the pools move to Final 97 / All 203 (both new entries are regular Unit 5 entries); the Mid pool is unchanged. Values verified from the booted shell the same day. No bank content was changed to fit this gate. */
 /* Pin update, December 4, 2026 (Level 2 depth build, post-midterm queue, Unit 8): ten new Unit 8 entries mirroring the English build, so BANK.length is 215, the CR manifest is 207 keys, and the pools move to Final 107 / All 213 (Unit 8 is in the final scope; all ten entries are regular); the Mid pool is unchanged. Values verified from the booted shell the same day. No bank content was changed to fit this gate. */
-  ok(ev(r.dom, "BANK.length") === 215, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
+/* Pin update, December 4, 2026 (Level 2 depth build, remaining pre-midterm units, Unit 4): eleven new Unit 4 entries mirroring the English build of the same day, so BANK.length is 226, the CR manifest is 218 keys, and the pools move to Mid 117 (Unit 4 is in the mid scope; all eleven entries are regular) / All 224 (the whole bank less the two enrichment-flagged entries); the Final pool is unchanged. Values verified from the booted shell the same day. No bank content was changed to fit this gate. */
+  ok(ev(r.dom, "BANK.length") === 226, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
 /* Pin update, November 20, 2026 (reverse bimodal registration, Grade 7): census pins updated to the bank after the registration of the 127 strippable entries (100 class a, 27 class b, 282 marks) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathématiques 7: CR manifest 201 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 207, "course: CR_MARKS wired from the bank module");
+  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 218, "course: CR_MARKS wired from the bank module");
   ok(ev(r.dom, "BANK.every(function(e){return !!e.hint1 && !!e.hint2;})") === true, "course: every bank entry carries both hint stages");
   ok(ev(r.dom, "FR9") === true, "course: the French layer is active (FR9)");
   const labels = Array.prototype.slice.call(d.querySelectorAll("#unitGrid label")).map(l => l.textContent.trim());
@@ -97,7 +98,7 @@ function findFbQuestion(dom) {
   ok(d.getElementById("presetMid").textContent === "Révision de mi-parcours (unités 1 à 4)", "course: Mid preset label in French, saw " + d.getElementById("presetMid").textContent);
   ok(d.getElementById("presetFinal").textContent === "Révision finale (unités 5 à 8)", "course: Final preset label in French, saw " + d.getElementById("presetFinal").textContent);
   ev(r.dom, "document.getElementById('presetMid').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("106 modèles de questions"), "course: pool after Mid preset is 106, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("117 modèles de questions"), "course: pool after Mid preset is 117, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ok((d.getElementById("poolInfo").textContent || "").startsWith("Banque de questions pour cette sélection : "), "course: the pool line is French");
   ev(r.dom, "refreshFace()");
   ok(d.getElementById("faceScope").textContent === "Révision de mi-parcours : unités 1 à 4", "course: face scope for the mid selection, saw: " + d.getElementById("faceScope").textContent);
@@ -108,7 +109,7 @@ function findFbQuestion(dom) {
   ev(r.dom, "refreshFace()");
   ok(d.getElementById("faceScope").textContent === "Révision de fin de cours : unités 5 à 8", "course: face scope for the final selection, saw: " + d.getElementById("faceScope").textContent);
   ev(r.dom, "document.getElementById('presetAll').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("213 modèles de questions"), "course: pool after All preset is the whole bank less removals and enrichment flags");
+  ok((d.getElementById("poolInfo").textContent || "").includes("224 modèles de questions"), "course: pool after All preset is the whole bank less removals and enrichment flags");
   ok(ev(r.dom, "refPanelsHtml([1])").includes("Formules et notions pour l'unité 1 : Les régularités et les relations"), "course: the Unit 1 panel heads in French");
   ok(ev(r.dom, "frParseNum('7,2')") === 7.2, "parse: the decimal comma parses (7,2 -> 7.2)");
   ok(ev(r.dom, "frParseNum('1 234,5')") === 1234.5, "parse: spaced thousands with a decimal comma parse (1 234,5 -> 1234.5)");

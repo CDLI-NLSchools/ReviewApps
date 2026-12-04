@@ -122,10 +122,11 @@ function checkFeedback(dom, d, tag) {
 /* Pin update, December 4, 2026 (Level 2 depth build, post-midterm queue): four new Unit 6 entries, so BANK.length is 370, the CR manifest is 341 keys, and the pools move to 85 (final: Unit 6 is in the final scope) / 185 (all); the Mid pool is unchanged (Unit 6 is outside the mid scope). Values verified from the booted shell the same day. No bank content was changed to fit this gate. */
 /* Pin update, December 4, 2026 (Level 2 depth build, post-midterm queue, Unit 5): one new Unit 5 entry (u5-add-write-equation), so BANK.length is 371, the CR manifest is 342 keys, and the pools move to 86 (final: Unit 5 is in the final scope) / 186 (all); the Mid pool is unchanged (Unit 5 is outside the mid scope). Values verified from the booted shell the same day. No bank content was changed to fit this gate. */
 /* Pin update, December 4, 2026 (Level 2 depth build, post-midterm queue, Unit 8): ten new Unit 8 entries, so BANK.length is 381, the CR manifest is 352 keys, and the pools move to 96 (final: Unit 8 is in the final scope) / 196 (all); the Mid pool is unchanged (Unit 8 is outside the mid scope). Values verified from the booted shell the same day. No bank content was changed to fit this gate. */
-  ok(ev(r.dom, "BANK.length") === 381, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
+/* Pin update, December 4, 2026 (Level 2 depth build, remaining pre-midterm units, Unit 4): eleven new Unit 4 entries, so BANK.length is 392, the CR manifest is 363 keys, and the pools move to 111 (mid: Unit 4 is in the mid scope; all eleven entries are regular) / 207 (all); the Final pool is unchanged (Unit 4 is outside the final scope). Values verified from the booted shell the same day. No bank content was changed to fit this gate. */
+  ok(ev(r.dom, "BANK.length") === 392, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
 /* Pin update, November 20, 2026 (reverse bimodal registration, Grade 7): census pins updated to the bank after the registration of the 273 strippable entries (250 class a, 23 class b, 571 marks) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathematics 7: CR manifest 347 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
 /* Pin update, November 26, 2026 (Jason's rulings on the Math 7 guide audit): ten entries removed from bank-fix.js (rulings 1, 2, 4 and 5), so the census moves to 366 entries and a 337-key CR manifest, and the pools move to 100 (mid: the two Unit 2 and two Unit 3 removals) / 83 (final: the three Unit 5 and three Unit 8 removals) / 183 (all); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 352, "course: CR_MARKS wired from the bank module");
+  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 363, "course: CR_MARKS wired from the bank module");
   ok(ev(r.dom, "BANK.every(function(e){return !!e.hint1 && !!e.hint2;})") === true, "course: every bank entry carries both hint stages in the shell");
   const labels = Array.prototype.slice.call(d.querySelectorAll("#unitGrid label")).map(l => l.textContent);
   ok(labels.length === 8, "course: eight unit checkboxes, saw " + labels.length);
@@ -140,7 +141,7 @@ function checkFeedback(dom, d, tag) {
   /* Pin update, December 2, 2026: the practice package split the sheet count box into numeric (ncNumIn) and written (ncWrIn) boxes, and moved the practice default level mix from 20/60/20 to 20/70/10. Preset mixes are unchanged and their pins below stand. */
   ok(ev(r.dom, "settings().mix.join()") === "20,70,10", "course: default level mix is 20/70/10, saw " + ev(r.dom, "settings().mix.join()"));
   ev(r.dom, "document.getElementById('presetMid').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("100 question templates"), "course: pool after Mid preset is 100, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("111 question templates"), "course: pool after Mid preset is 111, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ev(r.dom, "refreshFace()");
   ok(d.getElementById("faceScope").textContent === "Mid-course review: Units 1 to 4",
      "course: face scope for the mid selection matches the standalone, saw: " + d.getElementById("faceScope").textContent);
@@ -153,7 +154,7 @@ function checkFeedback(dom, d, tag) {
   ok(d.getElementById("faceScope").textContent === "End-of-course review: Units 5 to 8",
      "course: face scope for the final selection matches the standalone, saw: " + d.getElementById("faceScope").textContent);
   ev(r.dom, "document.getElementById('presetAll').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("196 question templates"), "course: pool after All preset is 196 with prior knowledge off, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("207 question templates"), "course: pool after All preset is 207 with prior knowledge off, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ok(ev(r.dom, "Object.keys(REF_HTML).length") === 8, "course: per-unit reference panels for all eight units, saw " + ev(r.dom, "Object.keys(REF_HTML).length"));
   ok(ev(r.dom, "refPanelsHtml([1])").includes("Formulas and facts for Unit 1: Patterns and Relations") && ev(r.dom, "refPanelsHtml([1])").includes("Divisibility tests:"),
      "course: a Unit 1 selection shows its panel with the standalone's content");
