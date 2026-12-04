@@ -13,6 +13,23 @@
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // BIMODAL: u9-same-number-two-sides=b
 // BIMODAL: u9-population-limitation=b
+// Level 2 lane build, December 4, 2026 (post-midterm queue, Unit 9
+// deepening: one new Level 2 entry for each Unit 9 code that was
+// fragile or had no Level 2 carrier).
+// CRMARKS: u9-media-convert=2
+// CRMARKS: u9-assumption-check=2
+// CRMARKS: u9-two-sides-percent=3
+// CRMARKS: u9-influence-pair=3
+// CRMARKS: u9-sample-share=2
+// CRMARKS: u9-population-plan=2
+// CRMARKS: u9-limitation-cost=2
+// BIMODAL: u9-media-convert=b
+// BIMODAL: u9-assumption-check=b
+// BIMODAL: u9-two-sides-percent=b
+// BIMODAL: u9-influence-pair=b
+// BIMODAL: u9-sample-share=b
+// BIMODAL: u9-population-plan=b
+// BIMODAL: u9-limitation-cost=b
 E("u9-prob-in-media", 9, ["12.1"], 1, "var", varset([
   function(){
     return mcq("Four short items appear in a school newsletter. Which item uses probability?",
@@ -693,3 +710,245 @@ E("u9-generalization-written-cr", 9, ["11.6"], 2, "var", varset([
       {mode:"generalization-random-residents"});
   }
 ]), ["Check the sample against the group named in the claim: who was actually surveyed, and who does the claim speak for?", "Name who is missing from the sample, or, if no group is missing, explain what makes the sample match the whole group. Then judge whether a sample like that can carry the claim."]);
+
+/* Level 2 lane build, December 4, 2026 (post-midterm queue): seven
+   new Level 2 entries for Unit 9, one for each code that was fragile
+   (regular depth 1) or had no Level 2 carrier: 12.1, 12.2, 12.3,
+   11.2, 11.3, 11.4 and 11.5. Registrations are in the file header. */
+
+// LEVELBASIS: u9-media-convert=restate a probability given in one form in the media as a percent and apply it to a stated number of cases (12.1)
+E("u9-media-convert", 9, ["12.1"], 2, "gen", function(){
+  var ctxs = [
+    {lead:"A weather report says there is a %A% in %B% chance of rain for Saturday.", total:"days with this same forecast", hit:"see rain"},
+    {lead:"A sports page says a hockey team has a %A% in %B% chance of winning its next game.", total:"games just like this one", hit:"end in a win"},
+    {lead:"A clinic poster says %A% in %B% teens will catch a cold this winter.", total:"teens", hit:"catch a cold"},
+    {lead:"A sign at a school fair says players have a %A% in %B% chance of winning a prize at the ring toss.", total:"plays of the ring toss", hit:"win a prize"},
+    {lead:"A radio report says there is a %A% in %B% chance the ferry will be cancelled on Friday.", total:"Fridays in the same conditions", hit:"have the ferry cancelled"},
+    {lead:"A school newsletter says students have a %A% in %B% chance of winning the weekly book draw.", total:"students who enter the draw", hit:"win a book"}
+  ];
+  var fracs = [[3,5],[7,10],[1,4],[3,4],[2,5],[4,5],[1,5],[9,10],[3,10],[7,20],[13,20],[9,20],[11,20],[17,20]];
+  var c = pick(ctxs), f = pick(fracs), a = f[0], b = f[1];
+  var N = pick([100, 200]);
+  var P = Math.round(100 * a / b), E = P * N / 100;
+  var lead = c.lead.replace("%A%", a).replace("%B%", b);
+  function opt(p, e){ return "The chance is " + p + "%, so about " + e + " of the " + N + " " + c.total + " would " + c.hit; }
+  return mcq(lead + " Over " + N + " similar cases, which option restates this probability correctly?",
+    {t:opt(P, E), fb:"Right: " + a + " in " + b + " is " + P + "%, and " + P + "% of " + N + " is " + E + "."},
+    [{t:opt(100 - P, N - E), fb:"That pair restates the opposite event: " + (100 - P) + "% is the chance of the event not happening."},
+     {t:opt(P, N - E), fb:"The percent is right, but " + P + "% of " + N + " is " + E + ", not " + (N - E) + "."},
+     {t:opt(100 - P, E), fb:"The count is right, but " + a + " in " + b + " converts to " + P + "%, not " + (100 - P) + "%."}],
+    "The statement gives the probability as a fraction: \\(\\frac{" + a + "}{" + b + "} = " + P + "\\%\\). Apply the percent to the " + N + " cases: " + P + "\\% of " + N + " = " + E + ". The correct restatement is <b>a " + P + "% chance, so about " + E + " of the " + N + " would " + c.hit + "</b>.",
+    {mode:"media-convert", a:a, b:b, n:N});
+}, ["Change the 'a in b' chance into a percent first.", "Then take that percent of the total number of cases to get the expected count."]);
+
+// LEVELBASIS: u9-assumption-check=identify the assumption behind a stated probability in an applied setting and the limitation that breaks it (12.2)
+E("u9-assumption-check", 9, ["12.2"], 2, "var", varset([
+  function(){
+    return mcq("A board game sheet says the probability of landing on blue is \\(\\frac{1}{4}\\) because its spinner has 4 sections. On the actual spinner, the blue section is drawn twice as wide as each of the other three sections. Which option states the assumption behind this probability and its limitation?",
+      {t:"It assumes all four sections are the same size; it fails because the wider blue section is landed on more often", fb:"Right: the count of four sections gives equal chances only when the sections are equal, and the wide section breaks that."},
+      [{t:"It assumes the spinner is brand new and stiff; it fails if the pointer loosens with use over time", fb:"Wear on the pointer is not the flaw described; the sections themselves are drawn unequal sizes."},
+       {t:"It assumes blue came up once in the last four spins; it fails if the next spin is also blue", fb:"Past spins describe experimental results, but the stated value comes from counting the four sections."},
+       {t:"It assumes players want to land on blue; it fails if a player hopes for a different colour", fb:"Wanting a colour is a personal feeling, but the stated value comes from the sections of the spinner."}],
+      "The value \\(\\frac{1}{4}\\) rests on the four sections being equally likely, which needs them to be the same size. The correct statement is <b>it assumes all four sections are the same size; it fails because the wider blue section is landed on more often</b>.",
+      {mode:"assume-unequal-spinner"});
+  },
+  function(){
+    return mcq("Each of 24 students puts one slip with their name into a hat, and the teacher says the probability of drawing Ana's name is \\(\\frac{1}{24}\\). Two students each secretly added a second slip with their own name. Which option states the assumption behind this probability and its limitation?",
+      {t:"It assumes every name appears exactly once; it fails because the extra slips make those two names more likely", fb:"Right: the count of 24 slips gives equal chances only when each name appears once, and the extra slips change the count."},
+      [{t:"It assumes the hat is shaken well before the draw; it fails if the slips settle in a clump at the bottom", fb:"Mixing matters for a blind draw, but the stated count itself is broken by the two extra slips in the hat."},
+       {t:"It assumes Ana's name was drawn in an earlier round; it fails if her name is drawn twice in a row today", fb:"Earlier draws describe past results, but the stated value comes from counting the slips in the hat."},
+       {t:"It assumes the teacher wants Ana's name to be picked; it fails if the teacher hopes for another name", fb:"Wanting a name is a personal feeling, but the stated value comes from the count of slips."}],
+      "The value \\(\\frac{1}{24}\\) rests on 24 slips with each name appearing once, so every name is equally likely. The correct statement is <b>it assumes every name appears exactly once; it fails because the extra slips make those two names more likely</b>.",
+      {mode:"assume-extra-slips"});
+  },
+  function(){
+    return mcq("A trail guide says the probability of seeing a moose on a hike is \\(\\frac{3}{5}\\), because tours saw a moose on 3 of 5 days last summer. This summer, loud construction near the trail has scared the wildlife away. Which option states the assumption behind this probability and its limitation?",
+      {t:"It assumes this summer matches last summer; it fails because construction has changed the trail conditions", fb:"Right: a rate from last summer carries to this summer only when conditions stay the same, and the construction changed them."},
+      [{t:"It assumes the guide counted the moose days correctly; it fails if one of the days was counted twice", fb:"No counting error is described; the stated change is the construction scaring the wildlife away this summer."},
+       {t:"It assumes hikers hope to see a moose on the trail; it fails if the hikers hope to see birds instead", fb:"Hoping is a personal feeling, but the stated value comes from last summer's recorded tour days."},
+       {t:"It assumes a moose is seen on most hikes each year; it fails if the summer turns rainy for a whole week", fb:"A week of rain is not the change described; the construction near the trail is what breaks the match."}],
+      "The value \\(\\frac{3}{5}\\) comes from last summer's tours, so it carries to this summer only if the trail conditions match. The correct statement is <b>it assumes this summer matches last summer; it fails because construction has changed the trail conditions</b>.",
+      {mode:"assume-last-summer"});
+  },
+  function(){
+    return mcq("A cafeteria posts that students have a 90% chance of liking the new soup, because 9 of the first 10 students in the lunch line said they liked it. Which option states the assumption behind this probability and its limitation?",
+      {t:"It assumes the first students in line speak for all students; it fails if their tastes differ from the rest", fb:"Right: the percent speaks for the whole school only when the first students in line match everyone else."},
+      [{t:"It assumes every student eats in the cafeteria at lunch; it fails if some students bring lunch from home", fb:"Where students eat is not the basis here; the percent rests on the first 10 students standing for the rest."},
+       {t:"It assumes the soup is served hot every day at lunch; it fails if the soup is served cold at lunch instead", fb:"Serving temperature does not set the percent; the first students in line and how they match others do."},
+       {t:"It assumes 9 of 10 students liked the soup last term; it fails if the recipe changed at the start of term", fb:"Last term is never mentioned; the percent comes from the first 10 students in this term's lunch line."}],
+      "The 90% rests on the first 10 students in line standing for all students in the school. The correct statement is <b>it assumes the first students in line speak for all students; it fails if their tastes differ from the rest</b>.",
+      {mode:"assume-first-in-line"});
+  },
+  function(){
+    return mcq("In a card game, drawn cards are kept out of the deck until the game ends. A rule sheet still says the probability of drawing a king on every draw is \\(\\frac{4}{52}\\). Which option states the assumption behind this probability and its limitation?",
+      {t:"It assumes the deck stays complete at 52 cards; it fails as kept cards shrink the deck and change the count", fb:"Right: the count of 52 holds only while no cards are removed, and this game keeps drawn cards out."},
+      [{t:"It assumes the cards are shuffled well before the game; it fails if the deck is not shuffled enough at the start", fb:"Shuffling is about mixing, but the stated count itself changes as cards are kept out of the deck."},
+       {t:"It assumes a king was drawn 4 times in 52 draws in past games; it fails if kings come up less often than that", fb:"Past games describe experimental results, but the stated value comes from counting a full deck."},
+       {t:"It assumes players believe a king is due soon in the game; it fails if the players stop believing it is due", fb:"A belief about being due is subjective, but the stated value comes from the cards in the deck."}],
+      "The value \\(\\frac{4}{52}\\) rests on counting a complete deck of 52 cards with 4 kings. The correct statement is <b>it assumes the deck stays complete at 52 cards; it fails as kept cards shrink the deck and change the count</b>.",
+      {mode:"assume-kept-cards"});
+  }
+]), ["Every stated probability rests on an assumption: ask what must be true for the number to hold in this setting.", "Name what the number counts or is based on first, then match it to the change that breaks that basis."]);
+
+// LEVELBASIS: u9-two-sides-percent=compute the complementary count and percent of a reported result to frame the opposing position (12.3)
+E("u9-two-sides-percent", 9, ["12.3"], 2, "gen", function(){
+  var ctxs = [
+    {lead:"A clinic reports that a treatment helped %K% out of %N% patients. Supporters say most patients improved.", grp:"patients", neg:"were not helped"},
+    {lead:"A report says %K% out of %N% students passed a safety course at school. Leaders say the course works well.", grp:"students", neg:"did not pass"},
+    {lead:"A store reports that %K% out of %N% customers were happy with a new self checkout. Managers say customers love the change.", grp:"customers", neg:"were not happy"},
+    {lead:"A school team won %K% out of %N% games this season. Fans say the team had a strong season.", grp:"games", neg:"were not won by the team"},
+    {lead:"A transit report says %K% out of %N% morning buses arrived on time this month. Managers say the service is reliable.", grp:"morning buses", neg:"arrived late"},
+    {lead:"At a taste test, %K% out of %N% students liked a new cafeteria drink. The cafeteria says the drink is a hit.", grp:"students", neg:"did not like the drink"}
+  ];
+  var pairs = [[7,10],[8,10],[9,10],[3,10],[2,10],[17,20],[13,20],[19,20],[3,20],[3,4],[1,4],[19,25],[22,25],[7,25],[38,50],[41,50],[9,50],[44,50]];
+  var c = pick(ctxs), pr = pick(pairs), k = pr[0], n = pr[1];
+  var C = n - k, P = Math.round(100 * k / n), Q = 100 - P;
+  function opt(cnt, pct){ return "They can say " + cnt + " out of " + n + " " + c.grp + ", or " + pct + "%, " + c.neg; }
+  return mcq(c.lead.replace("%K%", k).replace("%N%", n) + " Which option gives the opposing side's use of the same result, stated as a count and as a percent?",
+    {t:opt(C, Q), fb:"Right: the same total leaves " + C + " on the other side, and " + C + " out of " + n + " is " + Q + "%."},
+    [{t:opt(C, P), fb:"The count is the opposing one, but " + C + " out of " + n + " is " + Q + "%, not the supporters' " + P + "%."},
+     {t:opt(k, Q), fb:"The percent is the opposing one, but it belongs to the count " + C + ", not the supporters' count " + k + "."},
+     {t:opt(k, P), fb:"Those are the supporters' own numbers restated; the opposing side must use the opposite outcome."}],
+    "The result uses one total, so the opposite outcome has count \\(" + n + " - " + k + " = " + C + "\\), and \\(\\frac{" + C + "}{" + n + "} = " + Q + "\\%\\). The opposing use is <b>" + C + " out of " + n + " " + c.grp + ", or " + Q + "%, " + c.neg + "</b>.",
+    {mode:"two-sides-percent", k:k, n:n});
+}, ["Subtract the stated count from the total to find the count the other side will stress.", "Turn that new count into a percent of the same total."]);
+
+// LEVELBASIS: u9-influence-pair=identify the two influences acting on one data collection from a single scenario (11.2)
+E("u9-influence-pair", 9, ["11.2"], 2, "var", varset([
+  function(){
+    return mcq("To learn what a whole town thinks about building a new arena, a reporter asks only fans leaving a hockey game: 'Do you agree our fantastic team deserves a brand new arena?' Which pair of influences is acting on this data?",
+      {t:"Bias and use of language, because only fans were asked and the wording praises the team", fb:"Right: the group asked is one sided, and the praise in the wording pushes fans toward agreeing."},
+      [{t:"Bias and cost, because only fans were asked and the survey was printed for the whole town", fb:"Printing cost is never raised here; the second influence is the praise loaded into the wording."},
+       {t:"Use of language and privacy, because the wording praises the team and fans gave their names", fb:"Names are never mentioned here; the second influence is the one sided group of fans who were asked."},
+       {t:"Ethics and time and timing, because fans were pressured and the survey ran late at night", fb:"Neither pressure nor a late hour is described; the influences are who was asked and how it was worded."}],
+      "Two influences act together here: the fans asked do not represent the town, and the wording leads their answers. The pair is <b>bias and use of language</b>.",
+      {mode:"pair-arena"});
+  },
+  function(){
+    return mcq("A town mails a long survey about snow clearing to every one of its 4000 households. The mailing uses most of the town's survey budget, and the council needs the results in three days for a vote, though mailed replies take weeks to come back. Which pair of influences is acting on this data?",
+      {t:"Cost and time and timing, because the mailing spends most of the budget and the deadline is too short", fb:"Right: full coverage spends the budget, and the three day deadline closes before replies can return."},
+      [{t:"Cost and bias, because the mailing spends most of the budget and only households were surveyed", fb:"Households are the whole group being studied here, so covering them is not a one sided group."},
+       {t:"Time and timing and use of language, because the deadline is too short and the survey is long", fb:"A long survey is not loaded wording; the second influence is the money the full mailing spends."},
+       {t:"Ethics and cultural sensitivity, because households were pressured and winter customs were ignored", fb:"Neither pressure nor customs is described; the influences are the budget spent and the short deadline."}],
+      "Two influences act together here: reaching everyone spends the budget, and the results are needed before replies can return. The pair is <b>cost and time and timing</b>.",
+      {mode:"pair-mailout"});
+  },
+  function(){
+    return mcq("A school health survey asks students to write their name beside questions about the medicines they take. Students may enter a prize draw only if they answer every question on the form. Which pair of influences is acting on this data?",
+      {t:"Privacy and ethics, because names expose sensitive answers and the prize pressures students to answer", fb:"Right: names tie medicine answers to each student, and the draw entry pushes students to answer all of it."},
+      [{t:"Privacy and bias, because names expose sensitive answers and only some students were surveyed", fb:"The survey is for the students generally; the second influence is the pressure of the prize condition."},
+       {t:"Ethics and cost, because the prize pressures students to answer and the draw costs the school money", fb:"The draw's price is not raised here; the second influence is names exposing sensitive answers."},
+       {t:"Use of language and time and timing, because the questions are worded and the survey runs at lunch", fb:"Neither wording nor a lunch hour is described as a flaw; the influences are exposure and pressure."}],
+      "Two influences act together here: names expose private health answers, and the prize condition pressures students to complete them. The pair is <b>privacy and ethics</b>.",
+      {mode:"pair-healthform"});
+  },
+  function(){
+    return mcq("A store wants to learn how families in town spend on holidays. It surveys only shoppers leaving its own mall, and its list of example gifts names goods for one holiday tradition only. Which pair of influences is acting on this data?",
+      {t:"Bias and cultural sensitivity, because only its own shoppers were asked and one tradition fills the list", fb:"Right: the group asked is the store's own shoppers, and the examples leave out other traditions in town."},
+      [{t:"Bias and cost, because only its own shoppers were asked and printing the list used the survey budget", fb:"Printing cost is never raised here; the second influence is the single tradition in the examples."},
+       {t:"Cultural sensitivity and privacy, because one tradition fills the list and shoppers gave their names", fb:"Names are never mentioned here; the second influence is the one sided group of shoppers asked."},
+       {t:"Ethics and use of language, because shoppers were pressured and the gift list praises the store", fb:"Neither pressure nor praise is described; the influences are who was asked and whose tradition is listed."}],
+      "Two influences act together here: the shoppers asked are the store's own, and the gift examples cover one tradition only. The pair is <b>bias and cultural sensitivity</b>.",
+      {mode:"pair-holiday"});
+  },
+  function(){
+    return mcq("In July, a town mails a survey to every household asking: 'How well did our excellent snow crews clear your street last winter?' Which pair of influences is acting on this data?",
+      {t:"Use of language and time and timing, because the wording praises the crews and winter is months past", fb:"Right: the praise word leads answers, and asking in July means winter memories have faded."},
+      [{t:"Use of language and bias, because the wording praises the crews and only households were surveyed", fb:"Households are the whole group being studied here; the second influence is the July timing of the asking."},
+       {t:"Time and timing and privacy, because winter is months past and streets identify each household", fb:"A street address for mailing does not expose private answers; the second influence is the praise in the wording."},
+       {t:"Ethics and cultural sensitivity, because residents were pressured and winter customs were ignored", fb:"Neither pressure nor customs is described; the influences are the loaded wording and the late timing."}],
+      "Two influences act together here: the wording praises one answer, and the survey asks about winter long after it ended. The pair is <b>use of language and time and timing</b>.",
+      {mode:"pair-july"});
+  }
+]), ["Some collections carry two influences at once: check who is asked, how it is worded, and what else the story stresses.", "Underline each damaging detail in the story, then name the influence each detail belongs to."]);
+
+// LEVELBASIS: u9-sample-share=classify a study as a sample or a population and compute the share of the group that took part (11.3)
+E("u9-sample-share", 9, ["11.3"], 2, "gen", function(){
+  if (pick([true, false])) {
+    var ctxs = [
+      "A researcher asks %n% of the %N% students in a school about lunch choices for the cafeteria.",
+      "A factory tests %n% of the %N% batteries in a shipment to check battery life.",
+      "A grocer checks %n% of the %N% apples in a shipment for bruises.",
+      "A town surveys %n% of the %N% households in the town about road repairs.",
+      "A librarian asks %n% of the %N% members of a book club about meeting times."
+    ];
+    var tuples = [[45,300],[60,240],[90,450],[36,180],[75,300],[120,600],[28,140],[52,260],[85,340],[33,220],[105,420],[64,320]];
+    var t = pick(tuples), n = t[0], N = t[1], P = Math.round(100 * n / N);
+    return mcq(pick(ctxs).replace("%n%", n).replace("%N%", N) + " Which option classifies this correctly and gives the share of the group that took part?",
+      {t:"A sample, because only part of the group took part: " + n + " of the " + N + ", which is " + P + "% of the group", fb:"Right: " + n + " out of " + N + " is part of the group, and that share is " + P + "%."},
+      [{t:"A population, because only part of the group took part: " + n + " of the " + N + ", which is " + P + "% of the group", fb:"The reason describes only part taking part, which is a sample, so the label and reason clash."},
+       {t:"A sample, because everyone in the group took part: " + N + " of the " + N + ", which is 100% of the group", fb:"Only " + n + " of the " + N + " took part here, not everyone in the group."},
+       {t:"A sample, because only part of the group took part: " + n + " of the " + N + ", which is " + (100 - P) + "% of the group", fb:"The label is right, but the share is " + n + " out of " + N + ", which is " + P + "%, not " + (100 - P) + "%."}],
+      "Only part of the group took part, so the study uses a sample. The share that took part is \\(\\frac{" + n + "}{" + N + "} = " + P + "\\%\\). The correct classification is <b>a sample: " + n + " of the " + N + ", or " + P + "% of the group</b>.",
+      {mode:"share-sample", n:n, N:N});
+  }
+  var pctxs = [
+    "A principal asks every one of the %N% students in a small school about lunch choices for the cafeteria.",
+    "A club president asks every one of the %N% members of a chess club about a new meeting day.",
+    "A swim coach times every one of the %N% swimmers on a team during a practice.",
+    "A teacher asks every one of the %N% students in a class which field trip visit they prefer."
+  ];
+  var N2 = pick([18, 24, 28, 30, 36, 40]);
+  return mcq(pick(pctxs).replace("%N%", N2) + " Which option classifies this correctly and gives the share of the group that took part?",
+    {t:"A population, because everyone in the group took part: " + N2 + " of the " + N2 + ", which is 100% of the group", fb:"Right: every one of the " + N2 + " in the group took part, so the whole group is covered."},
+    [{t:"A sample, because everyone in the group took part: " + N2 + " of the " + N2 + ", which is 100% of the group", fb:"The reason describes everyone taking part, which is a population, so the label and reason clash."},
+     {t:"A population, because only part of the group took part: " + N2 + " of the " + N2 + ", which is 100% of the group", fb:"The numbers describe everyone taking part, so the reason's claim of only part is wrong."},
+     {t:"A sample, because the people who took part were chosen by drawing names at random", fb:"No names were drawn here; every one of the group took part directly."}],
+    "Everyone in the group took part, so the study uses a population, and the share is \\(\\frac{" + N2 + "}{" + N2 + "} = 100\\%\\). The correct classification is <b>a population: " + N2 + " of the " + N2 + ", or 100% of the group</b>.",
+    {mode:"share-population", n:N2, N:N2});
+}, ["First name the whole group being studied, then compare how many of them actually took part.", "Divide the number who took part by the size of the whole group to get the share."]);
+
+// LEVELBASIS: u9-population-plan=choose a whole-population plan for a small reachable group and justify the choice (11.4)
+E("u9-population-plan", 9, ["11.4"], 2, "gen", function(){
+  var ctxs = [
+    {g:"curling team", d:"which evening to hold its weekly practice"},
+    {g:"hiking club", d:"which trail to hike next month"},
+    {g:"school band", d:"which piece to perform at the spring concert"},
+    {g:"volleyball team", d:"which colour to choose for new team shirts"},
+    {g:"science club", d:"which project to enter in the regional science fair"}
+  ];
+  var sizes = { "curling team":16, "hiking club":14, "school band":22, "volleyball team":12, "science club":18 };
+  var c = pick(ctxs), N = sizes[c.g];
+  return mcq("A " + c.g + " with " + N + " members is choosing " + c.d + ". The choice belongs to the whole group. Which option gives the best plan for hearing from the group, with a sound reason?",
+    {t:"Ask all " + N + " members, because the group is small and every member can be reached, so the whole population can answer", fb:"Right: with " + N + " members, all easy to reach, asking everyone is quick and covers the whole group."},
+    [{t:"Ask all " + N + " members, because a population must be used whenever a group has more than ten members", fb:"There is no ten member rule; the plan works here because this group is small and reachable, not its size alone."},
+     {t:"Ask " + (N / 2) + " of the " + N + " members, because a sample half the size always speaks for the whole group", fb:"Half the group can easily lean one way; a sample does not always speak for the whole group."},
+     {t:"Ask one member to answer for the group, because one member of a small group represents all the others", fb:"One member speaks only for themselves; the choice belongs to all " + N + " members of the group."}],
+    "The group has only " + N + " members, every member can be reached, and the decision belongs to all of them, so using the whole population is practical and gives the full picture. The best plan is <b>ask all " + N + " members, because the group is small and every member can be reached</b>.",
+    {mode:"population-plan", n:N});
+}, ["Check the size of the group and whether everyone in it can be reached.", "A whole population is practical when the group is small and the decision belongs to everyone in it."]);
+
+// LEVELBASIS: u9-limitation-cost=compute the total cost or time of testing a whole population to name the limitation that rules it out (11.5)
+E("u9-limitation-cost", 9, ["11.5"], 2, "gen", function(){
+  if (pick([true, false])) {
+    var cctxs = [
+      {lead:"A candle maker wants to test the burning time of every candle in a batch of %N%. Each candle costs $%C% in wax and wick to make, and burning a candle to test it uses the candle up completely.", item:"candles", batch:"batch"},
+      {lead:"A paint maker wants to check the colour of every can in a batch of %N%. Each can costs $%C% to fill and seal, and opening a can to test it means the can cannot be sold.", item:"cans", batch:"batch"},
+      {lead:"A seed company wants to test the germination of every packet in a lot of %N%. Each packet costs $%C% to fill, and planting the seeds to test them uses the packet up completely.", item:"packets", batch:"lot"}
+    ];
+    var c = pick(cctxs), N = pick([120, 150, 200, 240, 300, 400]), C = pick([2, 3, 4, 5, 6, 8]);
+    var T = N * C, T1 = (N - 10) * C, T2 = N * (C + 1);
+    function copt(lim, tot){ return lim + ": testing all " + N + " " + c.item + " at $" + C + " each would use up $" + tot + " worth of " + c.item + ", so it rules out testing the whole " + c.batch; }
+    return mcq(c.lead.replace("%N%", N).replace("%C%", C) + " Which option best explains why a sample is used instead of the whole population?",
+      {t:copt("Cost", T), fb:"Right: " + N + " at $" + C + " each totals $" + T + " of stock used up, which is more than testing can spare."},
+      [{t:copt("Cost", T1), fb:"The limitation is cost, but the total is " + N + " times $" + C + ", which is $" + T + ", not $" + T1 + "."},
+       {t:copt("Cost", T2), fb:"The limitation is cost, but each test costs $" + C + ", so the total is $" + T + ", not $" + T2 + "."},
+       {t:copt("Time", T), fb:"The dollars here measure money spent, not time; the total cost is what rules out the whole " + c.batch + "."}],
+      "Testing the whole " + c.batch + " means paying for every item: \\(" + N + " \\times " + C + " = " + T + "\\) dollars of " + c.item + " used up. That cost rules out using the whole population. The best explanation is <b>cost: testing all " + N + " would use up $" + T + " worth of " + c.item + "</b>.",
+      {mode:"limitation-cost", n:N, per:C});
+  }
+  var tctxs = [
+    {lead:"A factory wants to run every battery in a shipment of %N% until it is empty, to measure battery life. Each test ties up a testing machine for %t% minutes.", item:"batteries", whole:"shipment"},
+    {lead:"A lab wants to test every water sample in a set of %N% samples taken from a lake. Each test takes %t% minutes of lab time.", item:"samples", whole:"set"}
+  ];
+  var tc = pick(tctxs), N2 = pick([120, 150, 200, 240, 300]), t = pick([3, 4, 5, 6, 10, 12]);
+  var TT = N2 * t, TT1 = (N2 - 10) * t, TT2 = N2 * (t + 1);
+  function topt(lim, tot){ return lim + ": testing all " + N2 + " " + tc.item + " at " + t + " minutes each would take " + tot + " minutes in total, so it rules out testing the whole " + tc.whole; }
+  return mcq(tc.lead.replace("%N%", N2).replace("%t%", t) + " Which option best explains why a sample is used instead of the whole population?",
+    {t:topt("Time", TT), fb:"Right: " + N2 + " tests at " + t + " minutes each total " + TT + " minutes, more testing time than is available."},
+    [{t:topt("Time", TT1), fb:"The limitation is time, but the total is " + N2 + " times " + t + " minutes, which is " + TT + ", not " + TT1 + "."},
+     {t:topt("Time", TT2), fb:"The limitation is time, but each test takes " + t + " minutes, so the total is " + TT + ", not " + TT2 + "."},
+     {t:topt("Cost", TT), fb:"The minutes here measure time used, not money spent; the total time is what rules out the whole " + tc.whole + "."}],
+    "Testing the whole " + tc.whole + " means running every test: \\(" + N2 + " \\times " + t + " = " + TT + "\\) minutes in total. That time rules out using the whole population. The best explanation is <b>time: testing all " + N2 + " would take " + TT + " minutes</b>.",
+    {mode:"limitation-time", n:N2, per:t});
+}, ["Multiply the number of items by the cost or time of testing each one.", "Match the size of that total to the limitation it creates: money used up, or time used up."]);

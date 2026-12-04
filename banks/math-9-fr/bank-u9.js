@@ -16,6 +16,22 @@
 // BIMODAL: u9-same-number-two-sides=b
 // BIMODAL: u9-use-whole-population=b
 // BIMODAL: u9-population-limitation=b
+// Level 2 lane build, December 4, 2026 (post-midterm queue, Unit 9
+// deepening: French mirrors of the seven new Level 2 entries).
+// CRMARKS: u9-media-convert=2
+// CRMARKS: u9-assumption-check=2
+// CRMARKS: u9-two-sides-percent=3
+// CRMARKS: u9-influence-pair=3
+// CRMARKS: u9-sample-share=2
+// CRMARKS: u9-population-plan=2
+// CRMARKS: u9-limitation-cost=2
+// BIMODAL: u9-media-convert=b
+// BIMODAL: u9-assumption-check=b
+// BIMODAL: u9-two-sides-percent=b
+// BIMODAL: u9-influence-pair=b
+// BIMODAL: u9-sample-share=b
+// BIMODAL: u9-population-plan=b
+// BIMODAL: u9-limitation-cost=b
 // Unit 9: Probability and Statistics (Math 9, NL). Entries only; helpers prefixed u9.
 
 E("u9-prob-in-media", 9, ["12.1"], 1, "var", varset([
@@ -664,3 +680,246 @@ E("u9-generalization-critique", 9, ["11.6"], 2, "var", varset([
    entries that served them in recognition form (u9-rubric-missing-part,
    u9-plan-element, u9-supported-conclusion, u9-self-assessment) are
    removed, with their CRMARKS and BIMODAL registrations. */
+
+/* Level 2 lane build, December 4, 2026 (post-midterm queue): French
+   mirrors of the seven new Level 2 entries for Unit 9, one for each
+   code that was fragile (regular depth 1) or had no Level 2 carrier:
+   12.1, 12.2, 12.3, 11.2, 11.3, 11.4 and 11.5. Registrations are in
+   the file header. */
+
+// LEVELBASIS: u9-media-convert=restate a probability given in one form in the media as a percent and apply it to a stated number of cases (12.1)
+E("u9-media-convert", 9, ["12.1"], 2, "gen", function(){
+  var ctxs = [
+    {lead:"Un bulletin météo dit qu'il y a %A% chances sur %B% de pluie pour samedi.", total:"jours avec les mêmes prévisions", hit:"auraient de la pluie"},
+    {lead:"Une page sportive dit qu'une équipe de hockey a %A% chances sur %B% de gagner son prochain match.", total:"matchs du même genre", hit:"se termineraient par une victoire"},
+    {lead:"Une affiche de clinique dit qu'il y a %A% chances sur %B% qu'un adolescent attrape un rhume cet hiver.", total:"adolescents", hit:"attraperaient un rhume"},
+    {lead:"Une affiche à une foire scolaire dit que les joueurs ont %A% chances sur %B% de gagner un prix au jeu d'anneaux.", total:"parties au jeu d'anneaux", hit:"gagneraient un prix"},
+    {lead:"Un reportage à la radio dit qu'il y a %A% chances sur %B% que le traversier soit annulé vendredi.", total:"vendredis dans les mêmes conditions", hit:"verraient le traversier annulé"},
+    {lead:"Un bulletin scolaire dit que les élèves ont %A% chances sur %B% de gagner le tirage de livres hebdomadaire.", total:"élèves qui participent au tirage", hit:"gagneraient un livre"}
+  ];
+  var fracs = [[3,5],[7,10],[1,4],[3,4],[2,5],[4,5],[1,5],[9,10],[3,10],[7,20],[13,20],[9,20],[11,20],[17,20]];
+  var c = pick(ctxs), f = pick(fracs), a = f[0], b = f[1];
+  var N = pick([100, 200]);
+  var P = Math.round(100 * a / b), E = P * N / 100;
+  var lead = c.lead.replace("%A%", a).replace("%B%", b);
+  function opt(p, e){ return "La probabilité est de " + p + " %, donc environ " + e + " des " + N + " " + c.total + " " + c.hit; }
+  return mcq(lead + " Sur " + N + " cas semblables, quelle option reformule correctement cette probabilité ?",
+    {t:opt(P, E), fb:"Exact : " + a + " chances sur " + b + ", c'est " + P + " %, et " + P + " % de " + N + " donne " + E + "."},
+    [{t:opt(100 - P, N - E), fb:"Cette paire reformule l'événement contraire : " + (100 - P) + " %, c'est la probabilité que l'événement n'arrive pas."},
+     {t:opt(P, N - E), fb:"Le pourcentage est bon, mais " + P + " % de " + N + " donne " + E + ", et non " + (N - E) + "."},
+     {t:opt(100 - P, E), fb:"Le nombre est bon, mais " + a + " chances sur " + b + " se convertit en " + P + " %, et non en " + (100 - P) + " %."}],
+    "L'énoncé donne la probabilité sous forme de fraction : \\(\\frac{" + a + "}{" + b + "} = " + P + "\\,\\%\\). Applique le pourcentage aux " + N + " cas : " + P + " % de " + N + " donne " + E + ". La bonne reformulation est <b>une probabilité de " + P + " %, donc environ " + E + " des " + N + " " + c.hit + "</b>.",
+    {mode:"media-convert", a:a, b:b, n:N});
+}, ["Convertis d'abord les « a chances sur b » en pourcentage.", "Prends ensuite ce pourcentage du nombre total de cas pour obtenir le nombre attendu."]);
+
+// LEVELBASIS: u9-assumption-check=identify the assumption behind a stated probability in an applied setting and the limitation that breaks it (12.2)
+E("u9-assumption-check", 9, ["12.2"], 2, "var", varset([
+  function(){
+    return mcq("Une feuille de jeu dit que la probabilité de tomber sur le bleu est de \\(\\frac{1}{4}\\) parce que son plateau tournant a 4 sections. Sur le vrai plateau, la section bleue est dessinée deux fois plus large que chacune des trois autres sections. Quelle option énonce l'hypothèse derrière cette probabilité et sa limite ?",
+      {t:"Elle suppose que les sections ont la même taille; elle échoue parce que la section bleue, plus large, sort plus souvent", fb:"Exact : le compte de quatre sections donne des chances égales seulement si les sections sont égales, et la section large brise cela."},
+      [{t:"Elle suppose que le plateau est neuf et raide; elle échoue si le pointeur se relâche avec l'usage", fb:"L'usure du pointeur n'est pas le défaut décrit; les sections elles-mêmes sont dessinées de tailles inégales."},
+       {t:"Elle suppose que le bleu est sorti une fois aux quatre derniers tours; elle échoue si le prochain tour est aussi bleu", fb:"Les tours passés décrivent des résultats expérimentaux, mais la valeur énoncée vient du compte des quatre sections."},
+       {t:"Elle suppose que les joueurs veulent tomber sur le bleu; elle échoue si un joueur espère une autre couleur du plateau", fb:"Vouloir une couleur est un sentiment personnel, mais la valeur énoncée vient des sections du plateau."}],
+      "La valeur \\(\\frac{1}{4}\\) repose sur quatre sections également probables, ce qui exige qu'elles aient la même taille. Le bon énoncé est <b>elle suppose que les sections ont la même taille; elle échoue parce que la section bleue, plus large, sort plus souvent</b>.",
+      {mode:"assume-unequal-spinner"});
+  },
+  function(){
+    return mcq("Chacun des 24 élèves d'une classe met un billet avec son nom dans un chapeau, et l'enseignant dit que la probabilité de tirer le nom d'Ana est de \\(\\frac{1}{24}\\). Deux élèves ont secrètement ajouté un deuxième billet avec leur propre nom. Quelle option énonce l'hypothèse derrière cette probabilité et sa limite ?",
+      {t:"Elle suppose que chaque nom paraît une seule fois dans le chapeau; elle échoue parce que les billets doubles favorisent deux noms", fb:"Exact : le compte de 24 billets donne des chances égales seulement si chaque nom paraît une fois, et les billets en double changent le compte."},
+      [{t:"Elle suppose que le chapeau est secoué avant le tirage; elle échoue si les billets se déposent au fond du chapeau", fb:"Le mélange compte pour un tirage à l'aveugle, mais le compte énoncé lui-même est brisé par les deux billets en double."},
+       {t:"Elle suppose que le nom d'Ana a été tiré lors d'un tirage passé; elle échoue si son nom est tiré deux fois de suite", fb:"Les tirages passés décrivent des résultats antérieurs, mais la valeur énoncée vient du compte des billets dans le chapeau."},
+       {t:"Elle suppose que l'enseignant veut que le nom d'Ana soit choisi; elle échoue si l'enseignant espère un autre nom", fb:"Vouloir un nom est un sentiment personnel, mais la valeur énoncée vient du compte des billets."}],
+      "La valeur \\(\\frac{1}{24}\\) repose sur 24 billets où chaque nom paraît une fois, donc chaque nom est également probable. Le bon énoncé est <b>elle suppose que chaque nom paraît une seule fois dans le chapeau; elle échoue parce que les billets doubles favorisent deux noms</b>.",
+      {mode:"assume-extra-slips"});
+  },
+  function(){
+    return mcq("Un guide de sentier dit que la probabilité de voir un orignal en randonnée est de \\(\\frac{3}{5}\\), parce que les excursions ont vu un orignal 3 jours sur 5 l'été dernier. Cet été, des travaux bruyants près du sentier ont fait fuir les animaux. Quelle option énonce l'hypothèse derrière cette probabilité et sa limite ?",
+      {t:"Elle suppose que cet été ressemble à l'été dernier sur le sentier; elle échoue parce que les travaux ont changé les conditions", fb:"Exact : un taux de l'été dernier se transporte à cet été seulement si les conditions restent les mêmes, et les travaux les ont changées."},
+      [{t:"Elle suppose que le guide a bien compté les jours d'orignal; elle échoue si un jour a été compté deux fois l'été dernier", fb:"Aucune erreur de compte n'est décrite; le changement énoncé est les travaux qui font fuir les animaux cet été."},
+       {t:"Elle suppose que les randonneurs espèrent voir un orignal; elle échoue si les randonneurs espèrent voir des oiseaux", fb:"Espérer est un sentiment personnel, mais la valeur énoncée vient des jours d'excursion enregistrés l'été dernier."},
+       {t:"Elle suppose qu'on voit un orignal la plupart des randonnées; elle échoue si le temps d'été tourne à la pluie pour une semaine", fb:"Une semaine de pluie n'est pas le changement décrit; les travaux près du sentier sont ce qui brise la ressemblance."}],
+      "La valeur \\(\\frac{3}{5}\\) vient des excursions de l'été dernier, donc elle se transporte à cet été seulement si les conditions du sentier se ressemblent. Le bon énoncé est <b>elle suppose que cet été ressemble à l'été dernier sur le sentier; elle échoue parce que les travaux ont changé les conditions</b>.",
+      {mode:"assume-last-summer"});
+  },
+  function(){
+    return mcq("Une cafétéria affiche que les élèves ont 90 % de chances d'aimer la nouvelle soupe, parce que 9 des 10 premiers élèves de la file du dîner ont dit l'aimer. Quelle option énonce l'hypothèse derrière cette probabilité et sa limite ?",
+      {t:"Elle suppose que les 10 premiers élèves parlent pour toute l'école; elle échoue si leurs goûts diffèrent des autres élèves", fb:"Exact : le pourcentage parle pour toute l'école seulement si les premiers élèves de la file ressemblent à tous les autres."},
+      [{t:"Elle suppose que chaque élève mange à la cafétéria; elle échoue si certains élèves apportent un dîner de la maison", fb:"L'endroit où les élèves mangent n'est pas la base ici; le pourcentage repose sur les 10 premiers élèves qui représentent les autres."},
+       {t:"Elle suppose que la soupe est servie chaude chaque jour; elle échoue si la soupe est servie froide au dîner", fb:"La température de service ne fixe pas le pourcentage; les premiers élèves de la file et leur ressemblance aux autres le font."},
+       {t:"Elle suppose que 9 élèves sur 10 ont aimé la soupe le trimestre dernier; elle échoue si la recette a changé ce trimestre", fb:"Le trimestre dernier n'est jamais mentionné; le pourcentage vient des 10 premiers élèves de la file de ce trimestre."}],
+      "Le 90 % repose sur les 10 premiers élèves de la file qui représentent tous les élèves de l'école. Le bon énoncé est <b>elle suppose que les 10 premiers élèves parlent pour toute l'école; elle échoue si leurs goûts diffèrent des autres élèves</b>.",
+      {mode:"assume-first-in-line"});
+  },
+  function(){
+    return mcq("Dans un jeu de cartes, les cartes tirées sont gardées hors du paquet jusqu'à la fin de la partie. Une feuille de règles dit encore que la probabilité de tirer un roi à chaque tirage est de \\(\\frac{4}{52}\\). Quelle option énonce l'hypothèse derrière cette probabilité et sa limite ?",
+      {t:"Elle suppose que le paquet reste complet à 52 cartes; elle échoue quand les cartes gardées réduisent le paquet et changent le compte", fb:"Exact : le compte de 52 tient seulement tant qu'aucune carte n'est retirée, et ce jeu garde les cartes tirées à l'écart."},
+      [{t:"Elle suppose que les cartes sont brassées avant la partie; elle échoue si le paquet n'est pas assez brassé au départ", fb:"Le brassage concerne le mélange, mais le compte énoncé lui-même change à mesure que les cartes sont gardées hors du paquet."},
+       {t:"Elle suppose qu'un roi a été tiré 4 fois en 52 tirages dans des parties passées; elle échoue si les rois sortent moins souvent que cela", fb:"Les parties passées décrivent des résultats expérimentaux, mais la valeur énoncée vient du compte d'un paquet complet."},
+       {t:"Elle suppose que les joueurs croient qu'un roi est dû bientôt dans la partie; elle échoue si les joueurs cessent d'y croire", fb:"Une croyance sur un roi dû est subjective, mais la valeur énoncée vient des cartes dans le paquet."}],
+      "La valeur \\(\\frac{4}{52}\\) repose sur le compte d'un paquet complet de 52 cartes avec 4 rois. Le bon énoncé est <b>elle suppose que le paquet reste complet à 52 cartes; elle échoue quand les cartes gardées réduisent le paquet et changent le compte</b>.",
+      {mode:"assume-kept-cards"});
+  }
+]), ["Chaque probabilité énoncée repose sur une hypothèse : demande-toi ce qui doit être vrai pour que le nombre tienne dans ce contexte.", "Nomme d'abord ce que le nombre compte ou sur quoi il repose, puis associe-le au changement qui brise cette base."]);
+
+// LEVELBASIS: u9-two-sides-percent=compute the complementary count and percent of a reported result to frame the opposing position (12.3)
+E("u9-two-sides-percent", 9, ["12.3"], 2, "gen", function(){
+  var ctxs = [
+    {lead:"Une clinique rapporte qu'un traitement a aidé %K% patients sur %N%. Les partisans disent que la plupart des patients se sont améliorés.", grp:"patients", neg:"n'ont pas été aidés"},
+    {lead:"Un rapport dit que %K% élèves sur %N% ont réussi un cours de sécurité à l'école. Les dirigeants disent que le cours fonctionne bien.", grp:"élèves", neg:"n'ont pas réussi"},
+    {lead:"Un magasin rapporte que %K% clients sur %N% étaient satisfaits d'un nouveau comptoir libre-service. Les gérants disent que les clients adorent le changement.", grp:"clients", neg:"n'étaient pas satisfaits"},
+    {lead:"Une équipe scolaire a gagné %K% matchs sur %N% cette saison. Les partisans disent que l'équipe a connu une forte saison.", grp:"matchs", neg:"n'ont pas été gagnés par l'équipe"},
+    {lead:"Un rapport de transport dit que %K% autobus du matin sur %N% sont arrivés à l'heure ce mois-ci. Les gérants disent que le service est fiable.", grp:"autobus du matin", neg:"sont arrivés en retard"},
+    {lead:"À un test de goût, %K% élèves sur %N% ont aimé une nouvelle boisson de la cafétéria. La cafétéria dit que la boisson est un succès.", grp:"élèves", neg:"n'ont pas aimé la boisson"}
+  ];
+  var pairs = [[7,10],[8,10],[9,10],[3,10],[2,10],[17,20],[13,20],[19,20],[3,20],[3,4],[1,4],[19,25],[22,25],[7,25],[38,50],[41,50],[9,50],[44,50]];
+  var c = pick(ctxs), pr = pick(pairs), k = pr[0], n = pr[1];
+  var C = n - k, P = Math.round(100 * k / n), Q = 100 - P;
+  function opt(cnt, pct){ return "Ils peuvent dire que " + cnt + " " + c.grp + " sur " + n + ", soit " + pct + " %, " + c.neg; }
+  return mcq(c.lead.replace("%K%", k).replace("%N%", n) + " Quelle option donne l'usage que le camp opposé peut faire du même résultat, énoncé en nombre et en pourcentage ?",
+    {t:opt(C, Q), fb:"Exact : le même total laisse " + C + " de l'autre côté, et " + C + " sur " + n + " donne " + Q + " %."},
+    [{t:opt(C, P), fb:"Le nombre est celui du camp opposé, mais " + C + " sur " + n + " donne " + Q + " %, et non les " + P + " % des partisans."},
+     {t:opt(k, Q), fb:"Le pourcentage est celui du camp opposé, mais il appartient au nombre " + C + ", et non au nombre " + k + " des partisans."},
+     {t:opt(k, P), fb:"Ce sont les propres nombres des partisans répétés; le camp opposé doit utiliser le résultat contraire."}],
+    "Le résultat utilise un seul total, donc le résultat contraire a pour nombre \\(" + n + " - " + k + " = " + C + "\\), et \\(\\frac{" + C + "}{" + n + "} = " + Q + "\\,\\%\\). L'usage opposé est <b>" + C + " " + c.grp + " sur " + n + ", soit " + Q + " %, " + c.neg + "</b>.",
+    {mode:"two-sides-percent", k:k, n:n});
+}, ["Soustrais le nombre énoncé du total pour trouver le nombre que l'autre camp soulignera.", "Convertis ce nouveau nombre en pourcentage du même total."]);
+
+// LEVELBASIS: u9-influence-pair=identify the two influences acting on one data collection from a single scenario (11.2)
+E("u9-influence-pair", 9, ["11.2"], 2, "var", varset([
+  function(){
+    return mcq("Pour savoir ce que toute une ville pense de la construction d'un nouvel aréna, un journaliste interroge seulement les partisans qui sortent d'un match de hockey : « Êtes-vous d'accord que notre fantastique équipe mérite un tout nouvel aréna ? » Quelle paire d'influences agit sur ces données ?",
+      {t:"Biais et le langage, parce que seuls les partisans ont été interrogés et le libellé loue l'équipe", fb:"Exact : le groupe interrogé penche d'un seul côté, et les louanges dans le libellé poussent les partisans à être d'accord."},
+      [{t:"Biais et coût, parce que seuls les partisans ont été interrogés et le sondage a été imprimé pour toute la ville", fb:"Le coût d'impression n'est jamais soulevé ici; la deuxième influence est les louanges chargées dans le libellé."},
+       {t:"Le langage et vie privée, parce que le libellé loue l'équipe et les partisans ont donné leur nom", fb:"Les noms ne sont jamais mentionnés ici; la deuxième influence est le groupe de partisans d'un seul côté qui a été interrogé."},
+       {t:"Éthique et le temps et le moment, parce que les partisans subissaient de la pression et le sondage se déroulait tard le soir", fb:"Ni la pression ni une heure tardive n'est décrite; les influences sont qui a été interrogé et comment c'était libellé."}],
+      "Deux influences agissent ensemble ici : les partisans interrogés ne représentent pas la ville, et le libellé guide leurs réponses. La paire est <b>biais et le langage</b>.",
+      {mode:"pair-arena"});
+  },
+  function(){
+    return mcq("Une ville poste un long sondage sur le déneigement à chacun de ses 4000 ménages. L'envoi utilise la plus grande part du budget de sondage de la ville, et le conseil a besoin des résultats dans trois jours pour un vote, alors que les réponses postées prennent des semaines à revenir. Quelle paire d'influences agit sur ces données ?",
+      {t:"Coût et le temps et le moment, parce que l'envoi dépense la plus grande part du budget et l'échéance est trop courte", fb:"Exact : la couverture complète dépense le budget, et l'échéance de trois jours se ferme avant que les réponses puissent revenir."},
+      [{t:"Coût et biais, parce que l'envoi dépense la plus grande part du budget et seuls les ménages ont été sondés", fb:"Les ménages sont tout le groupe étudié ici, donc les couvrir n'est pas un groupe d'un seul côté."},
+       {t:"Le temps et le moment et le langage, parce que l'échéance est trop courte et le sondage est long", fb:"Un long sondage n'est pas un libellé chargé; la deuxième influence est l'argent que l'envoi complet dépense."},
+       {t:"Éthique et sensibilité culturelle, parce que les ménages subissaient de la pression et les coutumes d'hiver ont été ignorées", fb:"Ni la pression ni les coutumes ne sont décrites; les influences sont le budget dépensé et la courte échéance."}],
+      "Deux influences agissent ensemble ici : joindre tout le monde dépense le budget, et les résultats sont requis avant que les réponses puissent revenir. La paire est <b>coût et le temps et le moment</b>.",
+      {mode:"pair-mailout"});
+  },
+  function(){
+    return mcq("Un sondage sur la santé à l'école demande aux élèves d'écrire leur nom à côté de questions sur les médicaments qu'ils prennent. Les élèves peuvent participer à un tirage seulement s'ils répondent à chaque question du formulaire. Quelle paire d'influences agit sur ces données ?",
+      {t:"Vie privée et éthique, parce que les noms exposent des réponses sensibles et le tirage met de la pression pour répondre", fb:"Exact : les noms lient les réponses sur les médicaments à chaque élève, et la condition du tirage pousse les élèves à tout répondre."},
+      [{t:"Vie privée et biais, parce que les noms exposent des réponses sensibles et seulement certains élèves ont été sondés", fb:"Le sondage s'adresse aux élèves en général; la deuxième influence est la pression de la condition du tirage."},
+       {t:"Éthique et coût, parce que le tirage met de la pression pour répondre et le tirage coûte de l'argent à l'école", fb:"Le prix du tirage n'est pas soulevé ici; la deuxième influence est les noms qui exposent des réponses sensibles."},
+       {t:"Le langage et le temps et le moment, parce que les questions sont libellées et le sondage se déroule au dîner", fb:"Ni le libellé ni une heure de dîner n'est décrit comme un défaut; les influences sont l'exposition et la pression."}],
+      "Deux influences agissent ensemble ici : les noms exposent des réponses de santé privées, et la condition du tirage met de la pression pour les remplir. La paire est <b>vie privée et éthique</b>.",
+      {mode:"pair-healthform"});
+  },
+  function(){
+    return mcq("Un magasin veut savoir comment les familles de la ville dépensent pour les fêtes. Il sonde seulement les clients qui sortent de son propre centre commercial, et sa liste d'exemples de cadeaux nomme des articles pour une seule tradition de fête. Quelle paire d'influences agit sur ces données ?",
+      {t:"Biais et sensibilité culturelle, parce que seuls ses propres clients ont été sondés et une seule tradition remplit la liste", fb:"Exact : le groupe sondé est les propres clients du magasin, et les exemples laissent de côté les autres traditions de la ville."},
+      [{t:"Biais et coût, parce que seuls ses propres clients ont été sondés et l'impression de la liste a utilisé le budget du sondage", fb:"Le coût d'impression n'est jamais soulevé ici; la deuxième influence est la tradition unique dans les exemples."},
+       {t:"Sensibilité culturelle et vie privée, parce qu'une seule tradition remplit la liste et les clients ont donné leur nom", fb:"Les noms ne sont jamais mentionnés ici; la deuxième influence est le groupe de clients d'un seul côté qui a été sondé."},
+       {t:"Éthique et le langage, parce que les clients subissaient de la pression et la liste de cadeaux loue le magasin", fb:"Ni la pression ni les louanges ne sont décrites; les influences sont qui a été sondé et quelle tradition est listée."}],
+      "Deux influences agissent ensemble ici : les clients sondés sont ceux du magasin, et les exemples de cadeaux couvrent une seule tradition. La paire est <b>biais et sensibilité culturelle</b>.",
+      {mode:"pair-holiday"});
+  },
+  function(){
+    return mcq("En juillet, une ville poste un sondage à chaque ménage : « Comment nos excellentes équipes de déneigement ont-elles dégagé votre rue l'hiver dernier ? » Quelle paire d'influences agit sur ces données ?",
+      {t:"Le langage et le temps et le moment, parce que le libellé loue les équipes et l'hiver est passé depuis des mois", fb:"Exact : le mot de louange guide les réponses, et poser la question en juillet signifie que les souvenirs d'hiver se sont estompés."},
+      [{t:"Le langage et biais, parce que le libellé loue les équipes et seuls les ménages ont été sondés", fb:"Les ménages sont tout le groupe étudié ici; la deuxième influence est le moment de juillet où la question est posée."},
+       {t:"Le temps et le moment et vie privée, parce que l'hiver est passé depuis des mois et les rues identifient chaque ménage", fb:"Une adresse de rue pour l'envoi n'expose pas des réponses privées; la deuxième influence est les louanges dans le libellé."},
+       {t:"Éthique et sensibilité culturelle, parce que les résidents subissaient de la pression et les coutumes d'hiver ont été ignorées", fb:"Ni la pression ni les coutumes ne sont décrites; les influences sont le libellé chargé et le moment tardif."}],
+      "Deux influences agissent ensemble ici : le libellé loue une réponse, et le sondage pose des questions sur l'hiver longtemps après sa fin. La paire est <b>le langage et le temps et le moment</b>.",
+      {mode:"pair-july"});
+  }
+]), ["Certaines collectes portent deux influences à la fois : vérifie qui est interrogé, comment c'est libellé, et ce que l'histoire souligne d'autre.", "Souligne chaque détail dommageable dans l'histoire, puis nomme l'influence à laquelle chaque détail appartient."]);
+
+// LEVELBASIS: u9-sample-share=classify a study as a sample or a population and compute the share of the group that took part (11.3)
+E("u9-sample-share", 9, ["11.3"], 2, "gen", function(){
+  if (pick([true, false])) {
+    var ctxs = [
+      "Un chercheur interroge %n% des %N% élèves d'une école au sujet des choix de dîner pour la cafétéria.",
+      "Une usine teste %n% des %N% piles d'un envoi pour vérifier la durée de vie des piles.",
+      "Un épicier vérifie %n% des %N% pommes d'un envoi pour des meurtrissures.",
+      "Une ville sonde %n% des %N% ménages de la ville au sujet des réparations de rues.",
+      "Une bibliothécaire interroge %n% des %N% membres d'un club de lecture au sujet des heures de rencontre."
+    ];
+    var tuples = [[45,300],[60,240],[90,450],[36,180],[75,300],[120,600],[28,140],[52,260],[85,340],[33,220],[105,420],[64,320]];
+    var t = pick(tuples), n = t[0], N = t[1], P = Math.round(100 * n / N);
+    return mcq(pick(ctxs).replace("%n%", n).replace("%N%", N) + " Quelle option classe cela correctement et donne la part du groupe qui a participé ?",
+      {t:"Un échantillon, parce que seulement une partie du groupe a participé : " + n + " des " + N + ", soit " + P + " % du groupe", fb:"Exact : " + n + " sur " + N + ", c'est une partie du groupe, et cette part donne " + P + " %."},
+      [{t:"Une population, parce que seulement une partie du groupe a participé : " + n + " des " + N + ", soit " + P + " % du groupe", fb:"La raison décrit seulement une partie qui participe, ce qui est un échantillon, donc l'étiquette et la raison se contredisent."},
+       {t:"Un échantillon, parce que tout le groupe a participé : " + N + " des " + N + ", soit 100 % du groupe", fb:"Seulement " + n + " des " + N + " ont participé ici, et non tout le groupe."},
+       {t:"Un échantillon, parce que seulement une partie du groupe a participé : " + n + " des " + N + ", soit " + (100 - P) + " % du groupe", fb:"L'étiquette est bonne, mais la part est " + n + " sur " + N + ", ce qui donne " + P + " %, et non " + (100 - P) + " %."}],
+      "Seulement une partie du groupe a participé, donc l'étude utilise un échantillon. La part qui a participé est \\(\\frac{" + n + "}{" + N + "} = " + P + "\\,\\%\\). La bonne classification est <b>un échantillon : " + n + " des " + N + ", soit " + P + " % du groupe</b>.",
+      {mode:"share-sample", n:n, N:N});
+  }
+  var pctxs = [
+    "Un directeur interroge chacun des %N% élèves d'une petite école au sujet des choix de dîner pour la cafétéria.",
+    "Le président d'un club interroge chacun des %N% membres d'un club d'échecs au sujet d'un nouveau jour de rencontre.",
+    "Un entraîneur de natation chronomètre chacun des %N% nageurs d'une équipe pendant un entraînement.",
+    "Un enseignant interroge chacun des %N% élèves d'une classe au sujet d'une sortie scolaire."
+  ];
+  var N2 = pick([18, 24, 28, 30, 36, 40]);
+  return mcq(pick(pctxs).replace("%N%", N2) + " Quelle option classe cela correctement et donne la part du groupe qui a participé ?",
+    {t:"Une population, parce que tout le groupe a participé : " + N2 + " des " + N2 + ", soit 100 % du groupe", fb:"Exact : chacun des " + N2 + " du groupe a participé, donc tout le groupe est couvert."},
+    [{t:"Un échantillon, parce que tout le groupe a participé : " + N2 + " des " + N2 + ", soit 100 % du groupe", fb:"La raison décrit tout le monde qui participe, ce qui est une population, donc l'étiquette et la raison se contredisent."},
+     {t:"Une population, parce que seulement une partie du groupe a participé : " + N2 + " des " + N2 + ", soit 100 % du groupe", fb:"Les nombres décrivent tout le monde qui participe, donc l'affirmation de la raison sur une partie seulement est fausse."},
+     {t:"Un échantillon, parce que les personnes qui ont participé ont été choisies en tirant des noms au hasard", fb:"Aucun nom n'a été tiré ici; chaque personne du groupe a participé directement."}],
+    "Tout le monde dans le groupe a participé, donc l'étude utilise une population, et la part est \\(\\frac{" + N2 + "}{" + N2 + "} = 100\\,\\%\\). La bonne classification est <b>une population : " + N2 + " des " + N2 + ", soit 100 % du groupe</b>.",
+    {mode:"share-population", n:N2, N:N2});
+}, ["Nomme d'abord tout le groupe étudié, puis compare combien d'entre eux ont vraiment participé.", "Divise le nombre de participants par la taille de tout le groupe pour obtenir la part."]);
+
+// LEVELBASIS: u9-population-plan=choose a whole-population plan for a small reachable group and justify the choice (11.4)
+E("u9-population-plan", 9, ["11.4"], 2, "gen", function(){
+  var ctxs = [
+    {g:"équipe de curling", d:"quel soir tenir son entraînement hebdomadaire"},
+    {g:"club de randonnée", d:"quel sentier faire le mois prochain"},
+    {g:"harmonie scolaire", d:"quelle pièce jouer au concert du printemps"},
+    {g:"équipe de volleyball", d:"quelle couleur choisir pour les nouveaux chandails"},
+    {g:"club de sciences", d:"quel projet présenter à l'expo-sciences régionale"}
+  ];
+  var sizes = { "équipe de curling":16, "club de randonnée":14, "harmonie scolaire":22, "équipe de volleyball":12, "club de sciences":18 };
+  var c = pick(ctxs), N = sizes[c.g];
+  return mcq("Un groupe, " + c.g + ", compte " + N + " membres et doit choisir " + c.d + ". Le choix appartient à tout le groupe. Quelle option donne le meilleur plan pour consulter le groupe, avec une raison solide ?",
+    {t:"Interroger les " + N + " membres, parce que le groupe est petit et que chaque membre peut être joint, donc toute la population peut répondre", fb:"Exact : avec " + N + " membres, tous faciles à joindre, interroger tout le monde est rapide et couvre tout le groupe."},
+    [{t:"Interroger les " + N + " membres, parce qu'une population doit être utilisée chaque fois qu'un groupe compte plus de dix membres", fb:"Il n'y a pas de règle des dix membres; le plan fonctionne ici parce que ce groupe est petit et joignable, et non par sa taille seule."},
+     {t:"Interroger " + (N / 2) + " des " + N + " membres, parce qu'un échantillon de la moitié parle toujours pour tout le groupe", fb:"La moitié du groupe peut facilement pencher d'un côté; un échantillon ne parle pas toujours pour tout le groupe."},
+     {t:"Demander à un membre de répondre pour le groupe, parce qu'un membre d'un petit groupe représente tous les autres", fb:"Un membre parle seulement pour lui-même; le choix appartient aux " + N + " membres du groupe."}],
+    "Le groupe compte seulement " + N + " membres, chaque membre peut être joint, et la décision appartient à tous, donc utiliser toute la population est pratique et donne le portrait complet. Le meilleur plan est <b>interroger les " + N + " membres, parce que le groupe est petit et que chaque membre peut être joint</b>.",
+    {mode:"population-plan", n:N});
+}, ["Vérifie la taille du groupe et si tout le monde dans le groupe peut être joint.", "Une population entière est pratique quand le groupe est petit et que la décision appartient à tout le monde dans le groupe."]);
+
+// LEVELBASIS: u9-limitation-cost=compute the total cost or time of testing a whole population to name the limitation that rules it out (11.5)
+E("u9-limitation-cost", 9, ["11.5"], 2, "gen", function(){
+  if (pick([true, false])) {
+    var cctxs = [
+      {lead:"Un fabricant de chandelles veut tester le temps de combustion de chaque chandelle d'un lot de %N%. Chaque chandelle coûte %C% dollars à fabriquer, et brûler une chandelle pour la tester l'utilise au complet.", item:"chandelles", batch:"lot"},
+      {lead:"Un fabricant de peinture veut vérifier la couleur de chaque pot d'un lot de %N%. Chaque pot coûte %C% dollars à remplir et à sceller, et ouvrir un pot pour le tester l'empêche d'être vendu.", item:"pots", batch:"lot"},
+      {lead:"Une entreprise de semences veut tester la germination de chaque sachet d'un lot de %N%. Chaque sachet coûte %C% dollars à remplir, et planter les graines pour les tester utilise le sachet au complet.", item:"sachets", batch:"lot"}
+    ];
+    var c = pick(cctxs), N = pick([120, 150, 200, 240, 300, 400]), C = pick([2, 3, 4, 5, 6, 8]);
+    var T = N * C, T1 = (N - 10) * C, T2 = N * (C + 1);
+    function copt(lim, tot){ return lim + " : tester les " + N + " " + c.item + " à " + C + " dollars chacun utiliserait pour " + fmtD(tot) + " dollars de " + c.item + ", donc cela écarte le test de tout le " + c.batch; }
+    return mcq(c.lead.replace("%N%", N).replace("%C%", C) + " Quelle option explique le mieux pourquoi on utilise un échantillon au lieu de toute la population ?",
+      {t:copt("Le coût", T), fb:"Exact : " + N + " à " + C + " dollars chacun donne un total de " + fmtD(T) + " dollars de stock utilisé, plus que ce que les tests peuvent se permettre."},
+      [{t:copt("Le coût", T1), fb:"La limite est le coût, mais le total est " + N + " fois " + C + " dollars, ce qui donne " + fmtD(T) + " dollars, et non " + fmtD(T1) + " dollars."},
+       {t:copt("Le coût", T2), fb:"La limite est le coût, mais chaque test coûte " + C + " dollars, donc le total est " + fmtD(T) + " dollars, et non " + fmtD(T2) + " dollars."},
+       {t:copt("Le temps", T), fb:"Les dollars ici mesurent l'argent dépensé, et non le temps; le coût total est ce qui écarte tout le " + c.batch + "."}],
+      "Tester tout le " + c.batch + " signifie payer pour chaque article : \\(" + N + " \\times " + C + " = " + fmtD(T) + "\\) dollars de " + c.item + " utilisés. Ce coût écarte l'usage de toute la population. La meilleure explication est <b>le coût : tester les " + N + " utiliserait pour " + fmtD(T) + " dollars de " + c.item + "</b>.",
+      {mode:"limitation-cost", n:N, per:C});
+  }
+  var tctxs = [
+    {lead:"Une usine veut faire fonctionner chaque pile d'un envoi de %N% jusqu'à ce qu'elle soit vide, pour mesurer la durée de vie des piles. Chaque test occupe une machine pendant %t% minutes.", item:"piles", whole:"envoi"},
+    {lead:"Un laboratoire veut tester chacun des %N% échantillons d'eau pris dans un lac. Chaque test prend %t% minutes de temps de laboratoire.", item:"échantillons", whole:"ensemble"}
+  ];
+  var tc = pick(tctxs), N2 = pick([120, 150, 200, 240, 300]), t = pick([3, 4, 5, 6, 10, 12]);
+  var TT = N2 * t, TT1 = (N2 - 10) * t, TT2 = N2 * (t + 1);
+  function topt(lim, tot){ return lim + " : tester les " + N2 + " " + tc.item + " à " + t + " minutes chacun prendrait " + fmtD(tot) + " minutes en tout, donc cela écarte le test de tout l'" + tc.whole; }
+  return mcq(tc.lead.replace("%N%", N2).replace("%t%", t) + " Quelle option explique le mieux pourquoi on utilise un échantillon au lieu de toute la population ?",
+    {t:topt("Le temps", TT), fb:"Exact : " + N2 + " tests à " + t + " minutes chacun donnent un total de " + fmtD(TT) + " minutes, plus de temps de test que ce qui est disponible."},
+    [{t:topt("Le temps", TT1), fb:"La limite est le temps, mais le total est " + N2 + " fois " + t + " minutes, ce qui donne " + fmtD(TT) + " minutes, et non " + fmtD(TT1) + " minutes."},
+     {t:topt("Le temps", TT2), fb:"La limite est le temps, mais chaque test prend " + t + " minutes, donc le total est " + fmtD(TT) + " minutes, et non " + fmtD(TT2) + " minutes."},
+     {t:topt("Le coût", TT), fb:"Les minutes ici mesurent le temps utilisé, et non l'argent dépensé; le temps total est ce qui écarte tout l'" + tc.whole + "."}],
+    "Tester tout l'" + tc.whole + " signifie faire chaque test : \\(" + N2 + " \\times " + t + " = " + fmtD(TT) + "\\) minutes en tout. Ce temps écarte l'usage de toute la population. La meilleure explication est <b>le temps : tester les " + N2 + " prendrait " + fmtD(TT) + " minutes</b>.",
+    {mode:"limitation-time", n:N2, per:t});
+}, ["Multiplie le nombre d'articles par le coût ou le temps de tester chacun d'eux.", "Associe la taille de ce total à la limite qu'il crée : l'argent utilisé, ou le temps utilisé."]);

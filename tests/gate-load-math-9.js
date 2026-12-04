@@ -121,20 +121,25 @@ ok(placements === 104, "UNIT_IND has 104 placements, saw " + placements);
    Level 2 entries, one for each Unit 3 code that had no Level 2 carrier (3.4, 3.6,
    3.7, 3.9, 3.10, 3.11): bank 333 to 339, Unit 3 41 to 47, CR manifest 260 to 266,
    split 171/89 to 175/91. No bank content was changed to fit this gate. */
-ok(BANK.length === 339, "bank registers 339 entries, saw " + BANK.length);
+/* Pin update, December 4, 2026 (Level 2 lane, post-midterm queue, Math 9 Unit 9
+   deepening): seven new Level 2 entries, one for each Unit 9 code that was fragile
+   or had no Level 2 carrier (12.1, 12.2, 12.3, 11.2, 11.3, 11.4, 11.5): bank 339
+   to 346, Unit 9 35 to 42, CR manifest 266 to 273, split 175/91 to 180/93. No bank
+   content was changed to fit this gate. */
+ok(BANK.length === 346, "bank registers 346 entries, saw " + BANK.length);
 const perUnit = {};
 BANK.forEach(e => { perUnit[e.unit] = (perUnit[e.unit] || 0) + 1; });
-const wantPerUnit = { 1: 51, 2: 41, 3: 47, 4: 35, 5: 44, 6: 27, 7: 34, 8: 25, 9: 35 };
+const wantPerUnit = { 1: 51, 2: 41, 3: 47, 4: 35, 5: 44, 6: 27, 7: 34, 8: 25, 9: 42 };
 Object.keys(wantPerUnit).forEach(u =>
   ok(perUnit[u] === wantPerUnit[u], "Unit " + u + " has " + wantPerUnit[u] + " entries, saw " + perUnit[u]));
 
 /* Pin update, November 20, 2026 (reverse bimodal registration, Grade 9): census pins updated to the bank after the registration of the 156 strippable entries (122 class a, 34 class b, 336 marks) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathematics 9: CR manifest 265 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-ok(Object.keys(CR).length === 266, "CR_MARKS manifest has 266 keys, saw " + Object.keys(CR).length);
+ok(Object.keys(CR).length === 273, "CR_MARKS manifest has 273 keys, saw " + Object.keys(CR).length);
 const ids = new Set(BANK.map(e => e.id));
 ok(Object.keys(CR).every(k => ids.has(k)), "every CR key is a bank entry id");
 const at2 = Object.values(CR).filter(v => v === 2).length;
 const at3 = Object.values(CR).filter(v => v === 3).length;
-ok(at2 === 175 && at3 === 91, "CR marks split 175 at 2 and 91 at 3 (the standalone literal's own split plus the Option 1 pair at 3 each, less the three entries the bimodal build moved out of the manifest at 2 marks each, plus the Phase B backfill entry at 2 marks, plus the Level 2 lane's four 2-mark and two 3-mark Unit 3 entries of December 3, 2026), saw " + at2 + "/" + at3);
+ok(at2 === 180 && at3 === 93, "CR marks split 180 at 2 and 93 at 3 (the standalone literal's own split plus the Option 1 pair at 3 each, less the three entries the bimodal build moved out of the manifest at 2 marks each, plus the Phase B backfill entry at 2 marks, plus the Level 2 lane's four 2-mark and two 3-mark Unit 3 entries of December 3, 2026, plus its five 2-mark and two 3-mark Unit 9 entries of December 4, 2026), saw " + at2 + "/" + at3);
 
 const noHint = BANK.filter(e => !e.hint1 || e.hint1.length <= 3 || !e.hint2 || e.hint2.length <= 3).length;
 ok(noHint === 0, "every entry carries a non-empty hint1 and hint2, saw " + noHint + " without");
