@@ -2039,6 +2039,35 @@ BANK.forEach(function(e){var t=PKT_U1[e.id];if(t){e.pkFlag=true;e.pkSrc=t.src;e.
 // plan, ruled down to Level 2 by Jason December 2, 2026 and built
 // at Level 2).
 // CRMARKS: u2-which-two-same=3
+// Level 2 depth build, December 3, 2026 (pre-midterm priority
+// round): fifteen new Level 2 entries lifting the fragile Unit 2
+// codes 1.1, 1.2, 1.4, 1.5, 1.7, 1.8, 1.10, 1.13, 1.14, 1.15,
+// 1.16, 1.18, 1.19, 1.21 and 1.22 to depth 2, each with a
+// Level 2 carrier. u2-error-powers carries no CR marks and no
+// bimodal registration, on the u2-error precedent (its stem is
+// choice-dependent).
+// CRMARKS: u2-index-match=2
+// CRMARKS: u2-rational-why=2
+// CRMARKS: u2-problem-powers=3
+// CRMARKS: u2-negative-pattern=2
+// CRMARKS: u2-perfect-factorization=2
+// CRMARKS: u2-cube-root-strategy=2
+// CRMARKS: u2-zero-one-why=2
+// CRMARKS: u2-gcf-lcm-pair=2
+// CRMARKS: u2-gcf-lcm-problem-2=3
+// CRMARKS: u2-radical-mixed-check=2
+// CRMARKS: u2-sort-count=2
+// CRMARKS: u2-subsets-gen=2
+// CRMARKS: u2-approx-locate=2
+// CRMARKS: u2-order-negative=3
+// BIMODAL: u2-index-match=a
+// BIMODAL: u2-rational-why=b
+// BIMODAL: u2-perfect-factorization=a
+// BIMODAL: u2-zero-one-why=b
+// BIMODAL: u2-radical-mixed-check=a
+// BIMODAL: u2-subsets-gen=b
+// BIMODAL: u2-approx-locate=b
+// BIMODAL: u2-order-negative=b
 // BIMODAL: u2-laws-rational=b
 // BIMODAL: u2-laws-integral=b
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
@@ -3257,6 +3286,465 @@ E("u2-which-two-same",2,["1.3","1.6"],2,"gen",function(){
     (L1+L2).toLowerCase(),L1.toLowerCase()+" and "+L2.toLowerCase()+" are equivalent"];
   return textq(prompt,answers,sol,{pair:[L1,L2],odd:LO,a:[p1.n,p1.d],b:[od.n,od.d],x:t.x,
     forms:forms.map(function(f){return {n:f.n,d:f.d,dress:f.dress,tex:f.tex};})});
+});
+
+/* ---------- Level 2 depth build, December 3, 2026 ----------
+   Fifteen new Level 2 entries, one per fragile Unit 2 code,
+   lifting 1.1, 1.2, 1.4, 1.5, 1.7, 1.8, 1.10, 1.13, 1.14,
+   1.15, 1.16, 1.18, 1.19, 1.21 and 1.22 to depth 2, each with
+   a Level 2 carrier. Registrations are in the header block. */
+
+/* ================= 21. matching an index and radicand (1.1, L2) ================= */
+// LEVELBASIS: u2-index-match=match a stated index and radicand to the radical that carries them, including the unwritten index 2 (1.1)
+E("u2-index-match",2,["1.1"],2,"gen",function(){
+  var idx=pick([3,4,5]),rad=ri(17,400);
+  var word={3:"cube root",4:"fourth root",5:"fifth root"}[idx];
+  var key="\\("+u2radS(idx,rad)+"\\)";
+  var radAlt=rad+pick([-3,-2,-1,1,2,3,10]);if(radAlt<2)radAlt=rad+7;
+  var idxAlt=(idx===3)?4:idx-1;
+  var ds=u2pickS3(key,["\\("+u2radS(2,rad)+"\\)","\\("+u2radS(idx,radAlt)+"\\)","\\("+u2radS(idxAlt,rad)+"\\)"]);
+  var mode=ri(1,2);
+  var prompt=(mode===1)?
+    "Which radical is the <b>"+word+"</b> of \\("+rad+"\\)?":
+    "A radical has index \\("+idx+"\\) and radicand \\("+rad+"\\). Which radical is it?";
+  return mcq(prompt,key,ds,
+    "The index is the small number written in the notch of the radical sign, and the radicand is the number under the sign. The "+word+" of \\("+rad+"\\) is written with index \\("+idx+"\\) and radicand \\("+rad+"\\). A radical with no index written has index \\(2\\), and changing either the index or the radicand changes the radical. The radical is <b>\\("+u2radS(idx,rad)+"\\)</b>.",
+    {mode:mode,idx:idx,rad:rad,keyStr:key});
+});
+
+/* ================= 22. why a^(m/n) is a root then a power, generated (1.2, L2) ================= */
+// LEVELBASIS: u2-rational-why=explain, from the pattern in the exponent laws, why a rational exponent is a root then a power, with a numeric check (1.2)
+E("u2-rational-why",2,["1.2"],2,"gen",function(){
+  var n=pick([2,3]),r=ri(2,7),m=ri(2,6),B=Math.pow(r,n),V=Math.pow(r,m),t=0;
+  while((u2gcd(m,n)!==1||m===n||V>3000||B>2000)&&t<300){
+    n=pick([2,3]);r=(n===2)?ri(2,12):ri(2,7);m=ri(2,6);B=Math.pow(r,n);V=Math.pow(r,m);t++;
+  }
+  if(u2gcd(m,n)!==1||m===n){n=3;r=2;m=2;B=8;V=4;}
+  var key="The denominator \\("+n+"\\) names the root and the numerator \\("+m+"\\) names the power: \\(\\left("+u2radS(n,B)+"\\right)^{"+m+"} = "+r+"^{"+m+"} = "+V+"\\)";
+  var d1="The numerator \\("+m+"\\) names the root and the denominator \\("+n+"\\) names the power: \\(\\left("+u2radS(m,B)+"\\right)^{"+n+"}\\) is the value of the power";
+  var d2="The fraction \\("+FR(m,n)+"\\) means multiply \\("+B+"\\) by itself \\("+m+"\\) times and then divide the result by the number \\("+n+"\\), with no root taken at any step";
+  var d3="The denominator \\("+n+"\\) names the power and the numerator \\("+m+"\\) names the root: \\(\\left("+u2radS(m,B)+"\\right)^{"+n+"} = "+V+"\\)";
+  var ds=u2pickS3(key,[d1,d2,d3]);
+  return mcq("Which explanation correctly shows why \\("+B+"^{"+FR(m,n)+"}\\) equals \\("+V+"\\)?",
+    key,ds,
+    "Use the pattern from the exponent laws: \\(\\left("+B+"^{"+FR(1,n)+"}\\right)^{"+n+"} = "+B+"\\), so \\("+B+"^{"+FR(1,n)+"} = "+u2radS(n,B)+" = "+r+"\\). Raising that root to the numerator power gives \\("+r+"^{"+m+"} = "+V+"\\), which matches \\("+B+"^{"+FR(m,n)+"}\\). The denominator names the root and the numerator names the power, giving <b>\\("+V+"\\)</b>.",
+    {b:B,m:m,n:n,r:r,ans:V,stmt:true,keyText:key});
+});
+
+/* ================= 23. problems with areas and volumes as powers (1.4, L2, num) ================= */
+// LEVELBASIS: u2-problem-powers=apply one exponent or radical model in context, with the area or volume given or asked as a power (1.4)
+E("u2-problem-powers",2,["1.4"],2,"gen",function(){
+  var mode=ri(1,3);
+  if(mode===1){
+    var a=ri(2,9),k=pick([2,3]),e=2*k,ans=Math.pow(a,k),area=Math.pow(a,e);
+    return numq("A square tile has an area of \\("+a+"^{"+e+"}\\) square centimetres. What is the side length, in centimetres, of the tile?",
+      ans,0.001,
+      "For a square, the area is the side length multiplied by itself. Substitute the given area into the area formula and solve: \\["+
+      "\\begin{aligned} s^2 &= "+a+"^{"+e+"} = "+area+" \\\\ s &= \\sqrt{"+area+"} = "+ans+" \\end{aligned} \\]"+
+      " The side length is <b>\\("+ans+"\\) cm</b>.",
+      {mode:mode,a:a,k:k,ans:ans});
+  }
+  if(mode===2){
+    var a2=ri(2,6),k2=pick([2,3]),e2=3*k2,ans2=Math.pow(a2,k2),vol=Math.pow(a2,e2);
+    return numq("A cube-shaped box has a volume of \\("+a2+"^{"+e2+"}\\) cubic centimetres. What is the edge length, in centimetres, of the box?",
+      ans2,0.001,
+      "For a cube, the volume is the edge length used as a factor three times. Substitute the given volume into the volume formula and solve: \\["+
+      "\\begin{aligned} s^3 &= "+a2+"^{"+e2+"} = "+vol+" \\\\ s &= \\sqrt[3]{"+vol+"} = "+ans2+" \\end{aligned} \\]"+
+      " The edge length is <b>\\("+ans2+"\\) cm</b>.",
+      {mode:mode,a:a2,k:k2,ans:ans2});
+  }
+  var a3=ri(2,6),k3=pick([2,3]),ans3=Math.pow(a3,2*k3);
+  return numq("A square garden plot has sides of length \\("+a3+"^{"+k3+"}\\) metres. What is the area of the plot, in square metres?",
+    ans3,0.001,
+    "For a square, the area is the side length multiplied by itself. Substitute the side length into the area formula: \\["+
+    "\\begin{aligned} A &= \\left("+a3+"^{"+k3+"}\\right)^2 \\\\ &= "+a3+"^{"+(2*k3)+"} \\\\ &= "+ans3+" \\end{aligned} \\]"+
+    " The area is <b>\\("+ans3+"\\) square metres</b>.",
+    {mode:mode,a:a3,k:k3,ans:ans3});
+});
+
+/* ================= 24. negative exponents from the pattern (1.5, L2, num) ================= */
+// LEVELBASIS: u2-negative-pattern=evaluate negative exponents from the dividing pattern, including fraction bases and sums of powers (1.5)
+E("u2-negative-pattern",2,["1.5"],2,"gen",function(){
+  var pattern="The pattern behind negative exponents comes from dividing by the base at each step: as the exponent drops by \\(1\\), the value is divided by the base. Continuing the pattern past zero gives reciprocals, so \\(a^{-n} = "+FR(1,"a^n")+"\\) for \\(a \\ne 0\\). ";
+  var mode=ri(1,3);
+  if(mode===1){
+    var pairs=[[1,2],[2,5],[4,5],[5,2],[1,4],[1,5],[5,4],[1,10]];
+    var pr=pick(pairs),p=pr[0],q=pr[1],e=pick([2,3]);
+    var ans=Math.round(Math.pow(q/p,e)*1e10)/1e10;
+    return numq("Evaluate \\(\\left("+FR(p,q)+"\\right)^{-"+e+"}\\). Give the exact decimal value.",
+      ans,0.001,
+      pattern+"A negative exponent on a fraction flips the fraction first: \\["+
+      "\\begin{aligned} \\left("+FR(p,q)+"\\right)^{-"+e+"} &= \\left("+FR(q,p)+"\\right)^{"+e+"} \\\\ &= "+ans+" \\end{aligned} \\]"+
+      " The value is <b>\\("+ans+"\\)</b>.",
+      {mode:mode,p:p,q:q,e:e,ans:ans});
+  }
+  if(mode===2){
+    var a=pick([2,5,10]),m=ri(1,3),n=ri(1,3),t=0;
+    while(n===m&&t<50){n=ri(1,3);t++;}
+    var v1=Math.round((1/Math.pow(a,m))*1e10)/1e10,v2=Math.round((1/Math.pow(a,n))*1e10)/1e10;
+    var ans2=Math.round((v1+v2)*1e10)/1e10;
+    return numq("Evaluate \\("+a+"^{-"+m+"} + "+a+"^{-"+n+"}\\). Give the exact decimal value.",
+      ans2,0.001,
+      pattern+"Write each power as a reciprocal first, then add: \\["+
+      "\\begin{aligned} "+a+"^{-"+m+"} + "+a+"^{-"+n+"} &= "+FR(1,Math.pow(a,m)+"")+" + "+FR(1,Math.pow(a,n)+"")+" \\\\ &= "+v1+" + "+v2+" \\\\ &= "+ans2+" \\end{aligned} \\]"+
+      " The value is <b>\\("+ans2+"\\)</b>.",
+      {mode:mode,a:a,m:m,n:n,ans:ans2});
+  }
+  var a3=ri(2,9),m3=ri(1,4),k3=ri(1,3),ans3=Math.pow(a3,k3);
+  return numq("Evaluate \\("+a3+"^{-"+m3+"} \\times "+a3+"^{"+(m3+k3)+"}\\).",
+    ans3,0.001,
+    pattern+"The bases are the same, so add the exponents (the negative exponent subtracts): \\["+
+    "\\begin{aligned} "+a3+"^{-"+m3+"} \\times "+a3+"^{"+(m3+k3)+"} &= "+a3+"^{"+k3+"} \\\\ &= "+ans3+" \\end{aligned} \\]"+
+    " The value is <b>\\("+ans3+"\\)</b>.",
+    {mode:mode,a:a3,m:m3,k:k3,ans:ans3});
+});
+
+/* ================= 25. error analysis, second set (1.7, L2, var) ================= */
+// On the u2-error precedent (Level 3 audit, November 30, 2026): identifying and correcting an error in a power simplification is the named performance of 1.7 and is Level 2 work. Like u2-error, this entry is choice-dependent, so it carries no CR marks and no bimodal registration.
+// LEVELBASIS: u2-error-powers=identify the first wrong step in a power simplification and give the correct simplification (1.7)
+E("u2-error-powers",2,["1.7"],2,"var",varset([
+  function(){var key="The student raised only the variable part to the power; the power applies to the whole base, so the correct simplification is \\(4x^6\\)";
+    return mcq("A student simplifies \\(\\left(2x^3\\right)^2\\) and gets \\(2x^6\\). Which statement identifies the error and gives the correct simplification?",
+    key,
+    ["The student squared the coefficient as well; the power applies only to the variable part, so the correct simplification is \\(2x^6\\)",
+     "The student raised only the variable part to the power; the power applies to the whole base, so the correct simplification is \\(8x^6\\)",
+     "There is no error in the work; a coefficient is never raised to a power, and the correct simplification is \\(2x^6\\), exactly as the student wrote"],
+    "In \\(\\left(2x^3\\right)^2\\), the exponent \\(2\\) applies to every factor inside the brackets: \\(2^2 \\times \\left(x^3\\right)^2 = 4x^6\\). The student raised only the variable part to the power. The error is <b>leaving the coefficient unchanged</b>, and the correct simplification is <b>\\(4x^6\\)</b>.",
+    {stmt:true,keyText:key});},
+  function(){var key="The student treated an exponent of \\(0\\) as a value of \\(0\\); any nonzero base to the exponent \\(0\\) equals \\(1\\), so the correct value is \\(1\\)";
+    return mcq("A student evaluates \\(6^0\\) and gets \\(0\\). Which statement identifies the error and gives the correct value?",
+    key,
+    ["The student treated an exponent of \\(0\\) as a value of \\(0\\); an exponent of \\(0\\) leaves the base unchanged, so the correct value is \\(6\\)",
+     "The student should have multiplied the base by the exponent; following that rule here, the correct value of the power is \\(0\\)",
+     "There is no error in the work; an exponent of \\(0\\) makes the value \\(0\\), and the correct value of the power is \\(0\\)"],
+    "Continue the pattern of dividing by the base: \\(6^3 = 216\\), \\(6^2 = 36\\), \\(6^1 = 6\\), and dividing by \\(6\\) once more gives \\(6^0 = 1\\). An exponent of \\(0\\) never makes a nonzero base equal \\(0\\). The error is <b>treating the exponent \\(0\\) as a value of \\(0\\)</b>, and the correct value is <b>\\(1\\)</b>.",
+    {stmt:true,keyText:key});},
+  function(){var key="The student read the negative exponent as a negative sign on the answer; a negative exponent gives a reciprocal, so the correct simplification is \\("+FR(1,"x^3")+"\\)";
+    return mcq("A student simplifies \\(x^{-3}\\) and gets \\(-x^3\\). Which statement identifies the error and gives the correct simplification?",
+    key,
+    ["The student dropped the negative sign from the exponent; a negative exponent moves the power down and keeps its sign, so the correct simplification is \\(-"+FR(1,"x^3")+"\\)",
+     "The student should have multiplied the base by the exponent; following that rule here, the correct simplification is \\(-3x\\)",
+     "There is no error in the work; a negative exponent makes the expression negative, and the correct simplification is \\(-x^3\\)"],
+    "A negative exponent means take the reciprocal, not a negative result: \\(x^{-3} = "+FR(1,"x^3")+"\\). The sign of an exponent tells where the power sits, in the numerator or the denominator; it is not a sign on the value. The error is <b>reading the negative exponent as a negative answer</b>, and the correct simplification is <b>\\("+FR(1,"x^3")+"\\)</b>.",
+    {stmt:true,keyText:key});},
+  function(){var key="The student added the exponents; a power raised to a power multiplies the exponents, so the correct simplification is \\(x^8\\)";
+    return mcq("A student simplifies \\(\\left(x^4\\right)^2\\) and gets \\(x^6\\). Which statement identifies the error and gives the correct simplification?",
+    key,
+    ["The student multiplied the exponents; a power raised to a power adds the exponents, so the correct simplification is \\(x^6\\)",
+     "The student added the exponents; a power raised to a power multiplies them, so the correct simplification is \\(x^{16}\\)",
+     "There is no error in the work; adding exponents is the rule for a power of a power, and the correct simplification is \\(x^6\\), exactly as the student wrote"],
+    "A power raised to a power keeps the base and multiplies the exponents: \\(\\left(x^4\\right)^2 = x^{4 \\times 2} = x^8\\). The student added \\(4 + 2\\) instead, which is the rule for multiplying powers with the same base. The error is <b>adding the exponents</b>, and the correct simplification is <b>\\(x^8\\)</b>.",
+    {stmt:true,keyText:key});}
+]));
+
+/* ================= 26. classifying from the prime factorization (1.8, L2) ================= */
+// LEVELBASIS: u2-perfect-factorization=classify a whole number as a perfect square, a perfect cube, both or neither from the exponents in its prime factorization (1.8)
+E("u2-perfect-factorization",2,["1.8"],2,"gen",function(){
+  var cat=pick(["square","cube","both","neither"]);
+  var primes,exps;
+  if(cat==="both"){
+    primes=shuffle([2,3]).slice(0,ri(1,2));exps=primes.map(function(){return 6;});
+  }else if(cat==="square"){
+    primes=shuffle([2,3,5,7]).slice(0,ri(2,3));exps=primes.map(function(){return pick([2,4]);});
+  }else if(cat==="cube"){
+    primes=shuffle([2,3,5,7]).slice(0,ri(2,3));exps=primes.map(function(){return pick([3,6]);});exps[0]=3;
+  }else{
+    primes=shuffle([2,3,5]).slice(0,2);exps=pick([[1,2],[2,3],[3,4],[1,3],[2,1],[4,3]]).slice();
+  }
+  function buildN(){var nn=1;primes.forEach(function(p,i){nn*=Math.pow(p,exps[i]);});return nn;}
+  var n=buildN();
+  if(n>120000){
+    exps=primes.map(function(){return cat==="cube"?3:2;});
+    if(cat==="both")exps=primes.map(function(){return 6;});
+    n=buildN();
+  }
+  var fm={};primes.forEach(function(p,i){fm[p]=exps[i];});
+  var ansText={square:"Perfect square only",cube:"Perfect cube only",both:"Both a perfect square and a perfect cube",neither:"Neither a perfect square nor a perfect cube"}[cat];
+  var ds=["Perfect square only","Perfect cube only","Both a perfect square and a perfect cube","Neither a perfect square nor a perfect cube"].filter(function(s){return s!==ansText;});
+  var verdict={square:"every exponent is even, but not every exponent is a multiple of \\(3\\)",
+    cube:"every exponent is a multiple of \\(3\\), but not every exponent is even",
+    both:"every exponent is even, and every exponent is also a multiple of \\(3\\)",
+    neither:"the exponents are not all even, and they are not all multiples of \\(3\\)"}[cat];
+  var extra="";
+  if(cat==="square"||cat==="both"){var sqR=1;primes.forEach(function(p,i){sqR*=Math.pow(p,exps[i]/2);});extra+=" Indeed, \\(\\sqrt{"+n+"} = "+sqR+"\\).";}
+  if(cat==="cube"||cat==="both"){var cuR=1;primes.forEach(function(p,i){cuR*=Math.pow(p,exps[i]/3);});extra+=" Indeed, \\(\\sqrt[3]{"+n+"} = "+cuR+"\\).";}
+  return mcq("The prime factorization of \\("+n+"\\) is \\("+u2mapStr(fm)+"\\). How is \\("+n+"\\) best classified?",
+    ansText,ds,
+    "A whole number is a perfect square exactly when every exponent in its prime factorization is even, and a perfect cube exactly when every exponent is a multiple of \\(3\\). Here the exponents are \\("+exps.join(", ")+"\\): "+verdict+"."+extra+
+    " So \\("+n+"\\) is classified as: <b>"+ansText.toLowerCase()+"</b>.",
+    {n:n,cat:cat,ansText:ansText});
+});
+
+/* ================= 27. cube root by bracketing and units digit (1.10, L2, num) ================= */
+// LEVELBASIS: u2-cube-root-strategy=find the cube root of a perfect cube by bracketing between cubes of tens and matching the units digit (1.10)
+E("u2-cube-root-strategy",2,["1.10"],2,"gen",function(){
+  var r=ri(11,46),t=0;
+  while(r%10===0&&t<50){r=ri(11,46);t++;}
+  var N=r*r*r;
+  var a=Math.floor(r/10)*10,b=a+10;
+  var d=N%10;
+  var unitFor={0:0,1:1,2:8,3:7,4:4,5:5,6:6,7:3,8:2,9:9};
+  var u=unitFor[d];
+  return numq("What is \\(\\sqrt[3]{"+N+"}\\)?",
+    r,0.001,
+    "Bracket the cube between cubes of tens: \\["+
+    "\\begin{aligned} "+a+"^3 &= "+(a*a*a)+" \\\\ "+b+"^3 &= "+(b*b*b)+" \\end{aligned} \\]"+
+    " Since \\("+(a*a*a)+" < "+N+" < "+(b*b*b)+"\\), the cube root lies between \\("+a+"\\) and \\("+b+"\\), so its tens digit is \\("+(a/10)+"\\). The units digit of \\("+N+"\\) is \\("+d+"\\), and the only digit whose cube ends in \\("+d+"\\) is \\("+u+"\\), since \\("+u+"^3 = "+(u*u*u)+"\\). The cube root is <b>\\("+r+"\\)</b>.",
+    {r:r,N:N});
+});
+
+/* ================= 28. why 0 and 1 have no prime factors, second set (1.13, L2, var) ================= */
+// LEVELBASIS: u2-zero-one-why=explain why 0 and 1 have no prime factors, from the definition of a prime number (1.13)
+E("u2-zero-one-why",2,["1.13"],2,"var",varset([
+  function(){var key="A prime factorization uses only prime numbers, and \\(1\\) is not prime; multiplying by \\(1\\) changes nothing, so the writing could go on forever";
+    return mcq("A student writes the prime factorization of \\(1\\) as \\(1 \\times 1 \\times 1\\). Which statement explains the mistake?",
+    key,
+    ["A prime factorization must have exactly two factors, and this writing has three factors, so it cannot be a prime factorization of any number",
+     "A prime factorization uses only even numbers, and \\(1\\) is an odd number, so it can never appear as a factor in one",
+     "The writing is correct as it stands; \\(1\\) is the smallest prime number, so it may be used as a prime factor as often as needed"],
+    "A prime factorization is a product in which every factor is prime. The number \\(1\\) is not prime: it has only one positive divisor, while a prime has exactly two. Multiplying by \\(1\\) also leaves a number unchanged, so ones could be added forever and the factorization would never be unique. So the writing is <b>not a prime factorization</b>, because \\(1\\) is not prime.",
+    {stmt:true,keyText:key});},
+  function(){var key="Every product of primes is at least \\(2\\), and every prime divides \\(0\\), so no single product of primes can be the factorization of \\(0\\)";
+    return mcq("Which statement correctly explains why \\(0\\) cannot be written as a product of primes?",
+    key,
+    ["Zero has no divisors at all, and a number without any divisors cannot be written as a product of primes in any form, however the factors are chosen",
+     "Zero is an even number, and even numbers are written as products of primes only when they are larger than the number two",
+     "Zero can be written as a product of primes, but the product has too many factors to write down in full on one line"],
+    "For any prime \\(p\\), \\(0 = p \\times 0\\), so every prime divides \\(0\\); there is no one set of prime factors to name. A product of primes is also at least \\(2\\), never \\(0\\). So \\(0\\) has <b>no prime factorization</b>.",
+    {stmt:true,keyText:key});},
+  function(){var key="A prime number has exactly two positive divisors, and \\(1\\) has only one positive divisor, namely itself";
+    return mcq("Which statement correctly explains why \\(1\\) is not a prime number?",
+    key,
+    ["A prime number must be an even number, and \\(1\\) is an odd number, so it cannot be prime",
+     "A prime number must be greater than \\(2\\), and \\(1\\) is less than \\(2\\), so it cannot be prime",
+     "A prime number must have a prime factor, and \\(1\\) has no factors of any kind, so it cannot be prime"],
+    "A prime number is defined by its divisors: exactly two positive divisors, \\(1\\) and itself. The number \\(1\\) has only one positive divisor, itself, so it fails the definition. The number \\(1\\) is <b>not prime</b>, and it is not composite either.",
+    {stmt:true,keyText:key});},
+  function(){var key="Dividing a number is not enough: a prime factor must itself be prime, and \\(1\\) is not prime, so \\(1\\) is never a prime factor";
+    return mcq("A student says: since \\(1\\) divides every whole number, \\(1\\) must be a prime factor of every whole number. Which statement corrects the student?",
+    key,
+    ["A prime factor must be larger than the number it divides, and \\(1\\) is smaller than every whole number it divides",
+     "A prime factor must be an even divisor of the number, and \\(1\\) is an odd divisor of every whole number",
+     "The student is right: \\(1\\) is a prime factor of every whole number, but it is left out of the lists to save space"],
+    "It is true that \\(1\\) divides every whole number, but a prime factor has to be a prime number as well as a divisor. Since \\(1\\) is not prime, it is never listed as a prime factor. The correction is: <b>\\(1\\) divides every number but is not prime, so it is never a prime factor</b>.",
+    {stmt:true,keyText:key});}
+]));
+
+/* ================= 29. GCF and LCM together (1.14, L2) ================= */
+// LEVELBASIS: u2-gcf-lcm-pair=determine both the greatest common factor and the least common multiple of a pair of whole numbers from their prime factorizations (1.14)
+E("u2-gcf-lcm-pair",2,["1.14"],2,"gen",function(){
+  var g=ri(3,12),u=ri(2,9),v=ri(2,9),t=0;
+  while((u2gcd(u,v)!==1||u===v)&&t<100){u=ri(2,9);v=ri(2,9);t++;}
+  var a=g*u,b=g*v,l=g*u*v;
+  var key="GCF \\("+g+"\\), LCM \\("+l+"\\)";
+  var ds=u2pickS3(key,["GCF \\("+l+"\\), LCM \\("+g+"\\)","GCF \\("+g+"\\), LCM \\("+(a*b)+"\\)","GCF \\(1\\), LCM \\("+l+"\\)","GCF \\("+g+"\\), LCM \\("+(l+g)+"\\)"]);
+  return mcq("What are the <b>greatest common factor</b> and the <b>least common multiple</b> of \\("+a+"\\) and \\("+b+"\\)?",
+    key,ds,
+    "Write each number as a product of primes: \\[ \\begin{aligned} "+a+" &= "+u2facStr(a)+" \\\\ "+b+" &= "+u2facStr(b)+" \\end{aligned} \\]"+
+    " The greatest common factor keeps the shared primes at the lower exponent, giving \\("+g+"\\). The least common multiple keeps each prime at the higher exponent, giving \\("+l+"\\). The pair is <b>GCF \\("+g+"\\), LCM \\("+l+"\\)</b>.",
+    {a:a,b:b,g:g,l:l,keyStr:key});
+});
+
+/* ================= 30. GCF and LCM problems, second set (1.15, L2, num) ================= */
+// LEVELBASIS: u2-gcf-lcm-problem-2=solve a two-step problem that turns on a greatest common factor or a least common multiple (1.15)
+E("u2-gcf-lcm-problem-2",2,["1.15"],2,"gen",function(){
+  var mode=ri(1,3);
+  if(mode===1){
+    var g=ri(6,24),u=ri(2,8),v=ri(2,8),t=0;
+    while((u2gcd(u,v)!==1||u===v)&&t<100){u=ri(2,8);v=ri(2,8);t++;}
+    var A=g*u,B=g*v,ans=u+v;
+    return numq("Two ropes are \\("+A+"\\) cm and \\("+B+"\\) cm long. Both ropes are cut into pieces of the same length, the longest possible whole-number length, with nothing left over. How many pieces are there in total?",
+      ans,0.001,
+      "The piece length must divide evenly into both \\("+A+"\\) and \\("+B+"\\), and it must be as large as possible, so this is a common divisor question. \\["+
+      "\\begin{aligned} "+A+" &= "+u2facStr(A)+" \\\\ "+B+" &= "+u2facStr(B)+" \\end{aligned} \\]"+
+      " The longest piece length is \\("+g+"\\) cm. The first rope gives \\("+A+" \\div "+g+" = "+u+"\\) pieces and the second gives \\("+B+" \\div "+g+" = "+v+"\\) pieces. The total number of pieces is <b>\\("+ans+"\\)</b>.",
+      {mode:mode,A:A,B:B,g:g,ans:ans,kind:"gcf"});
+  }
+  if(mode===2){
+    var p=ri(4,12),q=ri(4,12),t2=0;
+    while((p===q||u2lcm(p,q)<=Math.max(p,q))&&t2<100){p=ri(4,12);q=ri(4,12);t2++;}
+    var L=u2lcm(p,q),ans2=L/p;
+    return numq("Hot dogs are sold in packs of \\("+p+"\\) and hot dog buns are sold in packs of \\("+q+"\\). What is the smallest number of packs of hot dogs that must be bought so that there are exactly as many hot dogs as buns?",
+      ans2,0.001,
+      "The numbers of hot dogs and buns must match, so the common total must be a multiple of both \\("+p+"\\) and \\("+q+"\\), and the smallest such total is the least common multiple. \\["+
+      "\\begin{aligned} "+p+" &= "+u2facStr(p)+" \\\\ "+q+" &= "+u2facStr(q)+" \\end{aligned} \\]"+
+      " The smallest common total is \\("+L+"\\), which takes \\("+L+" \\div "+p+" = "+ans2+"\\) packs of hot dogs. The smallest number of packs is <b>\\("+ans2+"\\)</b>.",
+      {mode:mode,p:p,q:q,ans:ans2,kind:"lcm"});
+  }
+  var g3=ri(4,15),u3=ri(2,9),v3=ri(2,9),t3=0;
+  while((u2gcd(u3,v3)!==1||u3===v3)&&t3<100){u3=ri(2,9);v3=ri(2,9);t3++;}
+  var W=g3*u3,H=g3*v3,ans3=u3*v3;
+  return numq("A rectangular wall is \\("+W+"\\) cm wide and \\("+H+"\\) cm high. It is to be covered exactly by the largest possible square tiles, with no cutting and no gaps. How many tiles are used?",
+    ans3,0.001,
+    "The tile side must divide evenly into both \\("+W+"\\) and \\("+H+"\\), and it must be as large as possible, so this is a common divisor question. \\["+
+    "\\begin{aligned} "+W+" &= "+u2facStr(W)+" \\\\ "+H+" &= "+u2facStr(H)+" \\end{aligned} \\]"+
+    " The largest tile side is \\("+g3+"\\) cm. There are \\("+W+" \\div "+g3+" = "+u3+"\\) tiles across and \\("+H+" \\div "+g3+" = "+v3+"\\) tiles down. The number of tiles is <b>\\("+ans3+"\\)</b>.",
+    {mode:mode,W:W,H:H,g:g3,ans:ans3,kind:"gcf"});
+});
+
+/* ================= 31. mixed radical in simplest form (1.16, L2) ================= */
+// LEVELBASIS: u2-radical-mixed-check=express an entire radical as a mixed radical in simplest form, rejecting forms that still hide a perfect-power factor under the radical (1.16)
+E("u2-radical-mixed-check",2,["1.16"],2,"gen",function(){
+  var idx=pick([2,2,3]),k,m,mlist;
+  if(idx===2){k=ri(3,12);mlist=[2,3,5,6,7,10,11,13,14,15,17,19,21,22,23,26,29,30];}
+  else{k=ri(2,5);mlist=[2,3,4,5,6,7,9,10,11,12,13,14,15,17,18,19,20,21,22,23,25,26];}
+  m=pick(mlist);
+  var N=Math.pow(k,idx)*m;
+  var key="\\("+k+u2radS(idx,m)+"\\)";
+  var cands=[];
+  var divs=[];for(var d=2;d<k;d++){if(k%d===0)divs.push(d);}
+  if(divs.length){var dd=pick(divs);cands.push("\\("+(k/dd)+u2radS(idx,Math.pow(dd,idx)*m)+"\\)");}
+  var mAlt=pick(mlist.filter(function(x){return x!==m;}));
+  cands.push("\\("+(k+1)+u2radS(idx,m)+"\\)");
+  cands.push("\\("+k+u2radS(idx,mAlt)+"\\)");
+  cands.push("\\("+(k*k)+u2radS(idx,m)+"\\)");
+  if(k>3)cands.push("\\("+(k-1)+u2radS(idx,m)+"\\)");
+  cands.push("\\("+k+u2radS(idx,m*2)+"\\)");
+  var ds=u2pickS3(key,cands);
+  return mcq("Which mixed radical is \\("+u2radS(idx,N)+"\\) expressed in <b>simplest form</b>?",
+    key,ds,
+    "Pull out the largest perfect "+(idx===2?"square":"cube")+" factor of \\("+N+"\\): \\["+
+    "\\begin{aligned} "+u2radS(idx,N)+" &= "+u2radS(idx,Math.pow(k,idx)+" \\times "+m)+" \\\\ &= "+k+u2radS(idx,m)+" \\end{aligned} \\]"+
+    " A mixed radical is in simplest form only when the radicand has no perfect "+(idx===2?"square":"cube")+" factor left in it. The simplest form is <b>\\("+k+u2radS(idx,m)+"\\)</b>.",
+    {idx:idx,k:k,m:m,N:N,keyStr:key});
+});
+
+/* ================= 32. counting the irrationals in a set (1.18, L2, num) ================= */
+// LEVELBASIS: u2-sort-count=sort a set of numbers into rational and irrational numbers and count the irrational members (1.18)
+E("u2-sort-count",2,["1.18"],2,"gen",function(){
+  function ratItem(){
+    var kind=ri(1,5);
+    if(kind===1){var p=ri(1,15),q=pick([2,3,4,5,6,7,8,9]),tg=0;while(u2gcd(p,q)!==1&&tg<60){p=ri(1,15);q=pick([2,3,4,5,6,7,8,9]);tg++;}
+      return {str:"\\("+FR(p,q)+"\\)",rat:true,why:"a ratio of two integers"};}
+    if(kind===2){var dec=pick([0.5,1.25,2.75,3.4,0.125,5.6,7.05,0.9,2.5,4.75]);return {str:""+dec,rat:true,why:"a terminating decimal"};}
+    if(kind===3){var r=ri(2,12);return {str:"\\(\\sqrt{"+(r*r)+"}\\)",rat:true,why:"the root of a perfect square, equal to \\("+r+"\\)"};}
+    if(kind===4){return {str:"\\(0.\\overline{"+ri(2,9)+"}\\)",rat:true,why:"a repeating decimal"};}
+    var r5=ri(2,6);return {str:"\\(\\sqrt[3]{"+(r5*r5*r5)+"}\\)",rat:true,why:"the root of a perfect cube, equal to \\("+r5+"\\)"};
+  }
+  function irrItem(){
+    var kind=ri(1,4);
+    if(kind===1){var n=ri(2,60),t=0;while(u2isSq(n)&&t<100){n=ri(2,60);t++;}return {str:"\\(\\sqrt{"+n+"}\\)",rat:false,why:"\\("+n+"\\) is not a perfect square, so its root never terminates or repeats"};}
+    if(kind===2){var n2=ri(2,80),t2=0;while(u2isCu(n2)&&t2<100){n2=ri(2,80);t2++;}return {str:"\\(\\sqrt[3]{"+n2+"}\\)",rat:false,why:"\\("+n2+"\\) is not a perfect cube, so its root never terminates or repeats"};}
+    if(kind===3){return {str:"\\(\\pi\\)",rat:false,why:"\\(\\pi\\) cannot be written as a ratio of two integers"};}
+    return {str:pick(["1.01001000100001...","2.12112111211112...","0.123456789101112...","3.23223222322223..."]),rat:false,why:"its decimal goes on without repeating"};
+  }
+  var nIrr=ri(1,4),items=[],seen={},guard=0;
+  while(items.length<5&&guard<500){
+    guard++;
+    var haveIrr=items.filter(function(x){return !x.rat;}).length;
+    var it=(haveIrr<nIrr)?irrItem():ratItem();
+    if(seen[it.str])continue;seen[it.str]=1;items.push(it);
+  }
+  items=shuffle(items);
+  var listStr=items.map(function(x){return x.str;}).join(", ");
+  var reasons=items.map(function(x){return x.str+" is "+(x.rat?"rational":"irrational")+" because it is "+x.why;}).join("; ");
+  return numq("The numbers "+listStr+" are shown. How many of them are <b>irrational</b>?",
+    nIrr,0.001,
+    "Sort each number into rational and irrational. "+reasons+". "+
+    "So \\("+nIrr+"\\) of the five numbers are irrational. The number of irrational numbers is <b>\\("+nIrr+"\\)</b>.",
+    {nIrr:nIrr,items:items.map(function(x){return x.str;})});
+});
+
+/* ================= 33. most specific subset, generated (1.19, L2) ================= */
+// LEVELBASIS: u2-subsets-gen=name the most specific subset of the real numbers for a generated value, including roots that come out whole (1.19)
+E("u2-subsets-gen",2,["1.19"],2,"gen",function(){
+  var SETS={
+    N:"Natural numbers: the counting numbers, starting from one, going on",
+    W:"Whole numbers: the counting numbers together with the number zero",
+    Z:"Integers: the whole numbers and their negatives, together with zero",
+    Q:"Rational numbers: ratios of two integers, with a nonzero denominator",
+    I:"Irrational numbers: real numbers that are not ratios of integers"
+  };
+  var fam=ri(1,8),shown,set,note;
+  if(fam===1){var v=-ri(2,30);shown="\\("+v+"\\)";set="Z";
+    note="The number \\("+v+"\\) is a negative whole value. It is not a natural number or a whole number, since those sets contain no negative values.";}
+  else if(fam===2){shown="\\(0\\)";set="W";
+    note="The number \\(0\\) is not a natural number, because the natural numbers are the counting numbers \\(1, 2, 3, \\ldots\\). The whole numbers are the counting numbers together with \\(0\\).";}
+  else if(fam===3){var v2=ri(2,50);shown="\\("+v2+"\\)";set="N";
+    note="The number \\("+v2+"\\) is a counting number.";}
+  else if(fam===4){var p=ri(1,9),q=pick([2,3,4,5,6,7,8]),tg=0;while(p%q===0&&tg<60){p=ri(1,9);q=pick([2,3,4,5,6,7,8]);tg++;}
+    shown="\\("+FR(p,q)+"\\)";set="Q";
+    note="The value \\("+FR(p,q)+"\\) is a ratio of two integers that is not itself a whole number, so it is not an integer, a whole number or a natural number.";}
+  else if(fam===5){var r=ri(2,15);shown="\\(\\sqrt{"+(r*r)+"}\\)";set="N";
+    note="Although it is written as a root, \\(\\sqrt{"+(r*r)+"} = "+r+"\\), which is a counting number.";}
+  else if(fam===6){var n=ri(2,60),t6=0;while(u2isSq(n)&&t6<100){n=ri(2,60);t6++;}
+    shown="\\(\\sqrt{"+n+"}\\)";set="I";
+    note="The value \\(\\sqrt{"+n+"}\\) cannot be written as a ratio of two integers, because \\("+n+"\\) is not a perfect square and its root is a non-terminating, non-repeating decimal.";}
+  else if(fam===7){var d=ri(2,9);shown="\\(0.\\overline{"+d+"}\\)";set="Q";
+    note="The value \\(0.\\overline{"+d+"}\\) is a repeating decimal, and every repeating decimal can be written as a ratio of two integers.";}
+  else{var r8=ri(2,6);shown="\\(\\sqrt[3]{"+(r8*r8*r8)+"}\\)";set="N";
+    note="Although it is written as a root, \\(\\sqrt[3]{"+(r8*r8*r8)+"} = "+r8+"\\), which is a counting number.";}
+  var nestNote={N:"Every natural number is also a whole number, an integer and a rational number, since the sets nest inside each other, but the most specific set that fits is the smallest one containing it.",
+    W:"It is also an integer and a rational number, but the most specific set that fits is the smallest one containing it.",
+    Z:"Although every integer is also a rational number, the most specific set that fits is the integers.",
+    Q:"It belongs to no smaller subset in the organizer.",
+    I:"Numbers that are real but not rational form the irrational numbers, which sit outside the rational set in the organizer."}[set];
+  var key=SETS[set];
+  var ds=shuffle(Object.keys(SETS).filter(function(k){return k!==set;})).slice(0,3).map(function(k){return SETS[k];});
+  return mcq("What is the <b>most specific</b> subset of the real numbers that "+shown+" belongs to?",
+    key,ds,
+    note+" "+nestNote+" The most specific subset is <b>"+SETS[set].split(":")[0].toLowerCase()+"</b>.",
+    {shown:shown,set:set,stmt:true,keyText:key});
+});
+
+/* ================= 34. locating an irrational on a number line (1.21, L2) ================= */
+// LEVELBASIS: u2-approx-locate=approximate the location of an irrational number on a number line by bracketing it between consecutive integers and judging which end it is closer to (1.21)
+E("u2-approx-locate",2,["1.21"],2,"gen",function(){
+  var mode=pick([2,3]),n,lo;
+  if(mode===2){n=ri(3,200);var t=0;while(u2isSq(n)&&t<100){n=ri(3,200);t++;}lo=Math.floor(Math.sqrt(n));}
+  else{n=ri(3,300);var t3=0;while(u2isCu(n)&&t3<100){n=ri(3,300);t3++;}lo=Math.floor(Math.cbrt(n));}
+  var hi=lo+1;
+  var loP=Math.pow(lo,mode),hiP=Math.pow(hi,mode);
+  var closer=(n-loP<hiP-n)?lo:hi;
+  var other=(closer===lo)?hi:lo;
+  var rad=u2radS(mode,n);
+  var key="Between \\("+lo+"\\) and \\("+hi+"\\), closer to \\("+closer+"\\)";
+  var ds=u2pickS3(key,[
+    "Between \\("+lo+"\\) and \\("+hi+"\\), closer to \\("+other+"\\)",
+    "Between \\("+hi+"\\) and \\("+(hi+1)+"\\), closer to \\("+hi+"\\)",
+    "Between \\("+(lo-1)+"\\) and \\("+lo+"\\), closer to \\("+lo+"\\)"]);
+  return mcq("Which statement best describes where \\("+rad+"\\) sits on a number line?",
+    key,ds,
+    "Bracket the number between consecutive perfect "+(mode===2?"squares":"cubes")+": \\["+
+    "\\begin{aligned} "+lo+"^{"+mode+"} &= "+loP+" \\\\ "+hi+"^{"+mode+"} &= "+hiP+" \\end{aligned} \\]"+
+    " Since \\("+loP+" < "+n+" < "+hiP+"\\), the root \\("+rad+"\\) sits between \\("+lo+"\\) and \\("+hi+"\\) on the number line. The number \\("+n+"\\) is closer to \\("+((closer===lo)?loP:hiP)+"\\), so the root is closer to \\("+closer+"\\). It sits <b>between \\("+lo+"\\) and \\("+hi+"\\), closer to \\("+closer+"\\)</b>.",
+    {mode:mode,n:n,lo:lo,hi:hi,closer:closer,keyStr:key});
+});
+
+/* ================= 35. ordering irrationals with negatives (1.22, L2) ================= */
+// LEVELBASIS: u2-order-negative=order a set of irrational numbers that includes negative values by approximating each one (1.22)
+E("u2-order-negative",2,["1.22"],2,"gen",function(){
+  var pool=[];
+  for(var n=2;n<=30;n++){if(!u2isSq(n)){pool.push({frag:"-\\sqrt{"+n+"}",val:-Math.sqrt(n)});pool.push({frag:"\\sqrt{"+n+"}",val:Math.sqrt(n)});}}
+  for(var c=2;c<=40;c++){if(!u2isCu(c)){pool.push({frag:"-\\sqrt[3]{"+c+"}",val:-Math.cbrt(c)});pool.push({frag:"\\sqrt[3]{"+c+"}",val:Math.cbrt(c)});}}
+  pool.push({frag:"-\\pi",val:-Math.PI});
+  pool.push({frag:"\\pi",val:Math.PI});
+  var items=null,guard=0;
+  while(!items&&guard<800){
+    guard++;
+    var cand=shuffle(pool).slice(0,4);
+    var negs=0;cand.forEach(function(x){if(x.val<0)negs++;});
+    if(negs<1||negs>2)continue;
+    var ok=true;
+    for(var i=0;i<4;i++)for(var j=i+1;j<4;j++){if(Math.abs(cand[i].val-cand[j].val)<0.35)ok=false;}
+    var strs=cand.map(function(x){return x.frag;});
+    if(new Set(strs).size<4)ok=false;
+    if(ok)items=cand;
+  }
+  if(!items)items=[{frag:"-\\pi",val:-Math.PI},{frag:"-\\sqrt{5}",val:-Math.sqrt(5)},{frag:"\\sqrt{3}",val:Math.sqrt(3)},{frag:"\\sqrt[3]{10}",val:Math.cbrt(10)}];
+  var sortedItems=items.slice().sort(function(x,y){return x.val-y.val;});
+  function ordStr(arr){return arr.map(function(x){return "\\("+x.frag+"\\)";}).join(", ");}
+  var key=ordStr(sortedItems);
+  var rev=ordStr(sortedItems.slice().reverse());
+  var sw1=sortedItems.slice();var tmp=sw1[0];sw1[0]=sw1[1];sw1[1]=tmp;
+  var sw2=sortedItems.slice();var tmp2=sw2[2];sw2[2]=sw2[3];sw2[3]=tmp2;
+  var ds=u2pickS3(key,[rev,ordStr(sw1),ordStr(sw2)]);
+  var approxLines=sortedItems.map(function(x){return x.frag+" &\\approx "+(Math.round(x.val*100)/100);}).join(" \\\\ ");
+  return mcq("The numbers "+ordStr(items)+" are to be placed on a number line. Which list orders them from <b>least to greatest</b>?",
+    key,ds,
+    "Approximate each number by comparing it with perfect squares and cubes, remembering that a negative number with the larger absolute value sits further left: \\[ \\begin{aligned} "+approxLines+" \\end{aligned} \\]"+
+    " Reading the approximations in increasing order gives the placement on the number line. From least to greatest: <b>"+key+"</b>.",
+    {items:items.map(function(x){return {frag:x.frag,val:x.val};}),keyStr:key});
 });
 
 /* PK tranche metadata pass for Unit 2. The tranche's own entries are flagged here.  */
@@ -9243,17 +9731,17 @@ E("u5-line-point-cr",5,["4.24"],2,"gen",function(){
 /* ============ Constructed-response marks (generated) ============ */
 /* Built by assemble-bank.py from the CRMARKS manifests at the top of
    each unit file. Exam Section B draws only from these entries. */
-window.__BANK_CRMARKS={"u1-composite":3,"u1-composite-sa":2,"u1-cone-shortcut":4,"u1-convert-between":2,"u1-convert-choice":2,"u1-convert-multistep":2,"u1-convert-si":2,"u1-estimate":2,"u1-justify-unit":3,"u1-linear-problem":2,"u1-pk-area-circle":2,"u1-pk-circumference":2,"u1-pk-estimate-count":2,"u1-pk-estimate-reasonable":2,"u1-pk-pythag-model":2,"u1-pk-sa-from-net":2,"u1-pk-vol-rect-prism":2,"u1-planter-claim":4,"u1-read-instrument":2,"u1-reasonable":3,"u1-referent":2,"u1-sa-basic":3,"u1-sa-choice":2,"u1-sa-unknown":2,"u1-sphere":3,"u1-strategy":3,"u1-unit-analysis":2,"u1-vol-basic":2,"u1-vol-choice":2,"u1-vol-relation":2,"u1-vol-unknown":2,"u2-entire-radical-cr":3,"u2-evaluate-exp":2,"u2-gcf-lcm":2,"u2-gcf-lcm-problem":3,"u2-index":2,"u2-laws-integral":3,"u2-laws-rational":2,"u2-order-irrational":3,"u2-perfect":2,"u2-pk-between-two":2,"u2-pk-decimal-to-fraction":2,"u2-pk-divisible-by":2,"u2-pk-estimate-between":2,"u2-pk-factor-list":2,"u2-pk-factors-root":2,"u2-pk-frac-to-decimal":2,"u2-pk-order-four":2,"u2-pk-parentheses-sign":2,"u2-pk-product-law":2,"u2-pk-repeated-mult":2,"u2-pk-root-between":2,"u2-pk-sqrt-perfect":2,"u2-pk-square-of-number":2,"u2-prime-factor":2,"u2-prime-factor-cr":2,"u2-problem":3,"u2-radical-entire":2,"u2-radical-mixed":2,"u2-rational-exp":2,"u2-rational-pattern":2,"u2-root-context":2,"u2-sort-numbers":2,"u2-square-diagonal":3,"u2-which-two-same":3,"u2-zero-one":2,"u3-area-model":2,"u3-area-model-factors":2,"u3-area-model-record":2,"u3-binom-tri-expand":3,"u3-binomial-expand":2,"u3-diff-squares":2,"u3-diff-squares-gcf":2,"u3-factor-error":3,"u3-factor-error-identify":3,"u3-factor-expand-check":2,"u3-factor-gcf-first":2,"u3-factor-hard":3,"u3-factor-monic":2,"u3-factor-product":2,"u3-factorable-k":3,"u3-factorable-k-cr":3,"u3-gcf":2,"u3-monomial-expand":2,"u3-mult-error":2,"u3-mult-error-identify":2,"u3-mult-factor-rel":2,"u3-pk-add":2,"u3-pk-addsub-xy":3,"u3-pk-degree":2,"u3-pk-divide-monomial":2,"u3-pk-multiply-monomial":2,"u3-pk-parts":2,"u3-pk-subtract":3,"u3-special-products":2,"u3-strategy":3,"u3-strategy-coefficient":2,"u3-two-digit":2,"u3-two-digit-missing":2,"u3-verify-sub":1,"u3-verify-verdict":2,"u4-connect-points":3,"u4-domain-range":3,"u4-dr-linear":2,"u4-eval-function":2,"u4-fn-convert":2,"u4-fn-notation":2,"u4-graph-data":2,"u4-graph-read-cr":2,"u4-indep-dep":2,"u4-intercept-count":2,"u4-intercepts":2,"u4-intercepts-solve":2,"u4-match-representations":3,"u4-match-slope-intercept":2,"u4-pair-intercept-cr":2,"u4-pk-evaluate-expression":2,"u4-pk-graph-describe":3,"u4-pk-pattern-figure":2,"u4-pk-point-on-graph":2,"u4-pk-table-equation":2,"u4-rate-of-change":3,"u4-represent":2,"u4-situation-graph":2,"u4-sketch-fn":2,"u4-sketch-situation":2,"u4-solve-input":2,"u4-sort-graphs":2,"u4-table-extend-cr":3,"u4-wcr-context-domain":3,"u5-another-point":2,"u5-compare-forms":3,"u5-context-line":2,"u5-draw-line":2,"u5-eq-from-graph":3,"u5-eq-parallel-perp":2,"u5-eq-slope-point":2,"u5-eq-two-points":3,"u5-equivalent":3,"u5-graph-form":2,"u5-graph-strategy":2,"u5-identify-form":2,"u5-line-point-cr":2,"u5-match-graphs":2,"u5-parallel-perp":2,"u5-pk-construct-graph":2,"u5-pk-express-rate":2,"u5-pk-graph-equation":2,"u5-pk-two-term-ratio":2,"u5-pk-which-is-solution":2,"u5-point-from-slope-cr":3,"u5-problem-equation":2,"u5-problem-equation-solve":2,"u5-rewrite-form":2,"u5-slope-any-two":3,"u5-slope-context":3,"u5-slope-error":2,"u5-slope-from-form-cr":2,"u5-slope-hv":2,"u5-slope-rate":3,"u5-slope-rise-run":2,"u5-slope-sign":2,"u6-add-count-standard":2,"u6-add-strategy-choice":3,"u6-add-term-meaning":3,"u6-break-even":2,"u6-intersection":2,"u6-mixture":2,"u6-model":3,"u6-pk-balance-model":2,"u6-pk-context-equation":2,"u6-pk-table-equation":2,"u6-pk-which-is-solution":2,"u6-problem":3,"u6-relate":2,"u6-solution-count":2,"u6-solve-algebra":3,"u6-solve-elimination":4,"u6-solve-graph":3,"u6-strategy":2,"u6-travel":2,"u6-verify":2,"u6-word-problem":2,"u7-add-identify-side":2,"u7-add-ramp-angle":2,"u7-add-ratio-345":2,"u7-add-solve-hypotenuse":2,"u7-brace-leftover":2,"u7-choose-ratio":2,"u7-clinometer":3,"u7-find-angle":2,"u7-find-hypotenuse":2,"u7-find-side":3,"u7-label-sides":2,"u7-pk-is-right":2,"u7-pythagoras":2,"u7-ramp-run":3,"u7-ratio-def":2,"u7-ratio-similar":2,"u7-rope-angle":2,"u7-solve-triangle":3,"u7-two-triangles":2,"u7-wcr-two-observation-height":5};
+window.__BANK_CRMARKS={"u1-composite":3,"u1-composite-sa":2,"u1-cone-shortcut":4,"u1-convert-between":2,"u1-convert-choice":2,"u1-convert-multistep":2,"u1-convert-si":2,"u1-estimate":2,"u1-justify-unit":3,"u1-linear-problem":2,"u1-pk-area-circle":2,"u1-pk-circumference":2,"u1-pk-estimate-count":2,"u1-pk-estimate-reasonable":2,"u1-pk-pythag-model":2,"u1-pk-sa-from-net":2,"u1-pk-vol-rect-prism":2,"u1-planter-claim":4,"u1-read-instrument":2,"u1-reasonable":3,"u1-referent":2,"u1-sa-basic":3,"u1-sa-choice":2,"u1-sa-unknown":2,"u1-sphere":3,"u1-strategy":3,"u1-unit-analysis":2,"u1-vol-basic":2,"u1-vol-choice":2,"u1-vol-relation":2,"u1-vol-unknown":2,"u2-approx-locate":2,"u2-cube-root-strategy":2,"u2-entire-radical-cr":3,"u2-evaluate-exp":2,"u2-gcf-lcm":2,"u2-gcf-lcm-pair":2,"u2-gcf-lcm-problem":3,"u2-gcf-lcm-problem-2":3,"u2-index":2,"u2-index-match":2,"u2-laws-integral":3,"u2-laws-rational":2,"u2-negative-pattern":2,"u2-order-irrational":3,"u2-order-negative":3,"u2-perfect":2,"u2-perfect-factorization":2,"u2-pk-between-two":2,"u2-pk-decimal-to-fraction":2,"u2-pk-divisible-by":2,"u2-pk-estimate-between":2,"u2-pk-factor-list":2,"u2-pk-factors-root":2,"u2-pk-frac-to-decimal":2,"u2-pk-order-four":2,"u2-pk-parentheses-sign":2,"u2-pk-product-law":2,"u2-pk-repeated-mult":2,"u2-pk-root-between":2,"u2-pk-sqrt-perfect":2,"u2-pk-square-of-number":2,"u2-prime-factor":2,"u2-prime-factor-cr":2,"u2-problem":3,"u2-problem-powers":3,"u2-radical-entire":2,"u2-radical-mixed":2,"u2-radical-mixed-check":2,"u2-rational-exp":2,"u2-rational-pattern":2,"u2-rational-why":2,"u2-root-context":2,"u2-sort-count":2,"u2-sort-numbers":2,"u2-square-diagonal":3,"u2-subsets-gen":2,"u2-which-two-same":3,"u2-zero-one":2,"u2-zero-one-why":2,"u3-area-model":2,"u3-area-model-factors":2,"u3-area-model-record":2,"u3-binom-tri-expand":3,"u3-binomial-expand":2,"u3-diff-squares":2,"u3-diff-squares-gcf":2,"u3-factor-error":3,"u3-factor-error-identify":3,"u3-factor-expand-check":2,"u3-factor-gcf-first":2,"u3-factor-hard":3,"u3-factor-monic":2,"u3-factor-product":2,"u3-factorable-k":3,"u3-factorable-k-cr":3,"u3-gcf":2,"u3-monomial-expand":2,"u3-mult-error":2,"u3-mult-error-identify":2,"u3-mult-factor-rel":2,"u3-pk-add":2,"u3-pk-addsub-xy":3,"u3-pk-degree":2,"u3-pk-divide-monomial":2,"u3-pk-multiply-monomial":2,"u3-pk-parts":2,"u3-pk-subtract":3,"u3-special-products":2,"u3-strategy":3,"u3-strategy-coefficient":2,"u3-two-digit":2,"u3-two-digit-missing":2,"u3-verify-sub":1,"u3-verify-verdict":2,"u4-connect-points":3,"u4-domain-range":3,"u4-dr-linear":2,"u4-eval-function":2,"u4-fn-convert":2,"u4-fn-notation":2,"u4-graph-data":2,"u4-graph-read-cr":2,"u4-indep-dep":2,"u4-intercept-count":2,"u4-intercepts":2,"u4-intercepts-solve":2,"u4-match-representations":3,"u4-match-slope-intercept":2,"u4-pair-intercept-cr":2,"u4-pk-evaluate-expression":2,"u4-pk-graph-describe":3,"u4-pk-pattern-figure":2,"u4-pk-point-on-graph":2,"u4-pk-table-equation":2,"u4-rate-of-change":3,"u4-represent":2,"u4-situation-graph":2,"u4-sketch-fn":2,"u4-sketch-situation":2,"u4-solve-input":2,"u4-sort-graphs":2,"u4-table-extend-cr":3,"u4-wcr-context-domain":3,"u5-another-point":2,"u5-compare-forms":3,"u5-context-line":2,"u5-draw-line":2,"u5-eq-from-graph":3,"u5-eq-parallel-perp":2,"u5-eq-slope-point":2,"u5-eq-two-points":3,"u5-equivalent":3,"u5-graph-form":2,"u5-graph-strategy":2,"u5-identify-form":2,"u5-line-point-cr":2,"u5-match-graphs":2,"u5-parallel-perp":2,"u5-pk-construct-graph":2,"u5-pk-express-rate":2,"u5-pk-graph-equation":2,"u5-pk-two-term-ratio":2,"u5-pk-which-is-solution":2,"u5-point-from-slope-cr":3,"u5-problem-equation":2,"u5-problem-equation-solve":2,"u5-rewrite-form":2,"u5-slope-any-two":3,"u5-slope-context":3,"u5-slope-error":2,"u5-slope-from-form-cr":2,"u5-slope-hv":2,"u5-slope-rate":3,"u5-slope-rise-run":2,"u5-slope-sign":2,"u6-add-count-standard":2,"u6-add-strategy-choice":3,"u6-add-term-meaning":3,"u6-break-even":2,"u6-intersection":2,"u6-mixture":2,"u6-model":3,"u6-pk-balance-model":2,"u6-pk-context-equation":2,"u6-pk-table-equation":2,"u6-pk-which-is-solution":2,"u6-problem":3,"u6-relate":2,"u6-solution-count":2,"u6-solve-algebra":3,"u6-solve-elimination":4,"u6-solve-graph":3,"u6-strategy":2,"u6-travel":2,"u6-verify":2,"u6-word-problem":2,"u7-add-identify-side":2,"u7-add-ramp-angle":2,"u7-add-ratio-345":2,"u7-add-solve-hypotenuse":2,"u7-brace-leftover":2,"u7-choose-ratio":2,"u7-clinometer":3,"u7-find-angle":2,"u7-find-hypotenuse":2,"u7-find-side":3,"u7-label-sides":2,"u7-pk-is-right":2,"u7-pythagoras":2,"u7-ramp-run":3,"u7-ratio-def":2,"u7-ratio-similar":2,"u7-rope-angle":2,"u7-solve-triangle":3,"u7-two-triangles":2,"u7-wcr-two-observation-height":5};
 /* ============ Bimodal entries (generated) ============ */
 /* Built by assemble-bank.py from the BIMODAL manifests in the unit
    files (Spec-Bimodal-Questions-2026-11-19.md): entries whose
    multiple-choice questions may be stripped to constructed
    response, class a (online-checkable) or b (print/self-check). */
-window.__BANK_BIMODAL={"u1-convert-between":"a","u1-convert-choice":"a","u1-convert-si":"a","u1-estimate":"a","u1-justify-unit":"b","u1-linear-problem":"a","u1-pk-area-circle":"a","u1-pk-circumference":"a","u1-pk-estimate-count":"a","u1-pk-estimate-reasonable":"a","u1-pk-pythag-model":"b","u1-pk-sa-from-net":"a","u1-pk-vol-rect-prism":"a","u1-read-instrument":"a","u1-reasonable":"b","u1-referent":"a","u1-sa-choice":"a","u1-strategy":"b","u1-unit-analysis":"b","u1-vol-choice":"a","u1-vol-relation":"a","u2-index":"b","u2-laws-integral":"b","u2-laws-rational":"b","u2-order-irrational":"b","u2-perfect":"a","u2-pk-between-two":"a","u2-pk-decimal-to-fraction":"a","u2-pk-divisible-by":"a","u2-pk-estimate-between":"a","u2-pk-factor-list":"b","u2-pk-factors-root":"a","u2-pk-frac-to-decimal":"a","u2-pk-order-four":"a","u2-pk-parentheses-sign":"a","u2-pk-product-law":"a","u2-pk-repeated-mult":"a","u2-pk-root-between":"a","u2-pk-sqrt-perfect":"a","u2-pk-square-of-number":"a","u2-prime-factor":"a","u2-radical-entire":"a","u2-rational-exp":"a","u2-rational-pattern":"b","u2-sort-numbers":"a","u2-zero-one":"b","u3-area-model":"b","u3-area-model-factors":"b","u3-area-model-record":"b","u3-binom-tri-expand":"b","u3-binomial-expand":"b","u3-diff-squares-gcf":"b","u3-factor-error":"b","u3-factor-error-identify":"b","u3-factor-expand-check":"b","u3-factor-gcf-first":"b","u3-factor-hard":"b","u3-factor-product":"b","u3-factorable-k":"a","u3-gcf":"b","u3-monomial-expand":"b","u3-mult-error":"b","u3-mult-error-identify":"b","u3-mult-factor-rel":"b","u3-pk-add":"b","u3-pk-addsub-xy":"b","u3-pk-degree":"a","u3-pk-divide-monomial":"b","u3-pk-multiply-monomial":"b","u3-pk-parts":"a","u3-pk-subtract":"b","u3-strategy":"b","u3-strategy-coefficient":"b","u3-two-digit":"b","u3-two-digit-missing":"b","u3-verify-verdict":"b","u4-connect-points":"b","u4-dr-linear":"a","u4-fn-convert":"b","u4-fn-notation":"b","u4-graph-data":"a","u4-indep-dep":"a","u4-intercept-count":"b","u4-match-representations":"b","u4-match-slope-intercept":"b","u4-pk-evaluate-expression":"a","u4-pk-graph-describe":"b","u4-pk-pattern-figure":"a","u4-pk-point-on-graph":"a","u4-pk-table-equation":"a","u4-represent":"b","u4-situation-graph":"b","u4-sketch-fn":"b","u4-sketch-situation":"b","u4-sort-graphs":"a","u5-another-point":"a","u5-compare-forms":"b","u5-draw-line":"b","u5-eq-parallel-perp":"b","u5-eq-two-points":"b","u5-equivalent":"b","u5-graph-form":"a","u5-graph-strategy":"b","u5-identify-form":"a","u5-match-graphs":"b","u5-pk-construct-graph":"a","u5-pk-express-rate":"a","u5-pk-graph-equation":"a","u5-pk-two-term-ratio":"a","u5-pk-which-is-solution":"a","u5-rewrite-form":"b","u5-slope-any-two":"b","u5-slope-hv":"b","u5-slope-rise-run":"a","u5-slope-sign":"b","u6-add-count-standard":"a","u6-add-strategy-choice":"b","u6-add-term-meaning":"b","u6-intersection":"b","u6-model":"b","u6-pk-balance-model":"a","u6-pk-context-equation":"a","u6-pk-table-equation":"a","u6-pk-which-is-solution":"a","u6-relate":"b","u6-solution-count":"a","u6-strategy":"b","u6-verify":"b","u6-word-problem":"a","u7-add-identify-side":"a","u7-add-ramp-angle":"a","u7-add-ratio-345":"a","u7-add-solve-hypotenuse":"a","u7-choose-ratio":"a","u7-label-sides":"a","u7-pk-is-right":"a","u7-ratio-def":"a","u7-ratio-similar":"b"};
+window.__BANK_BIMODAL={"u1-convert-between":"a","u1-convert-choice":"a","u1-convert-si":"a","u1-estimate":"a","u1-justify-unit":"b","u1-linear-problem":"a","u1-pk-area-circle":"a","u1-pk-circumference":"a","u1-pk-estimate-count":"a","u1-pk-estimate-reasonable":"a","u1-pk-pythag-model":"b","u1-pk-sa-from-net":"a","u1-pk-vol-rect-prism":"a","u1-read-instrument":"a","u1-reasonable":"b","u1-referent":"a","u1-sa-choice":"a","u1-strategy":"b","u1-unit-analysis":"b","u1-vol-choice":"a","u1-vol-relation":"a","u2-approx-locate":"b","u2-index":"b","u2-index-match":"a","u2-laws-integral":"b","u2-laws-rational":"b","u2-order-irrational":"b","u2-order-negative":"b","u2-perfect":"a","u2-perfect-factorization":"a","u2-pk-between-two":"a","u2-pk-decimal-to-fraction":"a","u2-pk-divisible-by":"a","u2-pk-estimate-between":"a","u2-pk-factor-list":"b","u2-pk-factors-root":"a","u2-pk-frac-to-decimal":"a","u2-pk-order-four":"a","u2-pk-parentheses-sign":"a","u2-pk-product-law":"a","u2-pk-repeated-mult":"a","u2-pk-root-between":"a","u2-pk-sqrt-perfect":"a","u2-pk-square-of-number":"a","u2-prime-factor":"a","u2-radical-entire":"a","u2-radical-mixed-check":"a","u2-rational-exp":"a","u2-rational-pattern":"b","u2-rational-why":"b","u2-sort-numbers":"a","u2-subsets-gen":"b","u2-zero-one":"b","u2-zero-one-why":"b","u3-area-model":"b","u3-area-model-factors":"b","u3-area-model-record":"b","u3-binom-tri-expand":"b","u3-binomial-expand":"b","u3-diff-squares-gcf":"b","u3-factor-error":"b","u3-factor-error-identify":"b","u3-factor-expand-check":"b","u3-factor-gcf-first":"b","u3-factor-hard":"b","u3-factor-product":"b","u3-factorable-k":"a","u3-gcf":"b","u3-monomial-expand":"b","u3-mult-error":"b","u3-mult-error-identify":"b","u3-mult-factor-rel":"b","u3-pk-add":"b","u3-pk-addsub-xy":"b","u3-pk-degree":"a","u3-pk-divide-monomial":"b","u3-pk-multiply-monomial":"b","u3-pk-parts":"a","u3-pk-subtract":"b","u3-strategy":"b","u3-strategy-coefficient":"b","u3-two-digit":"b","u3-two-digit-missing":"b","u3-verify-verdict":"b","u4-connect-points":"b","u4-dr-linear":"a","u4-fn-convert":"b","u4-fn-notation":"b","u4-graph-data":"a","u4-indep-dep":"a","u4-intercept-count":"b","u4-match-representations":"b","u4-match-slope-intercept":"b","u4-pk-evaluate-expression":"a","u4-pk-graph-describe":"b","u4-pk-pattern-figure":"a","u4-pk-point-on-graph":"a","u4-pk-table-equation":"a","u4-represent":"b","u4-situation-graph":"b","u4-sketch-fn":"b","u4-sketch-situation":"b","u4-sort-graphs":"a","u5-another-point":"a","u5-compare-forms":"b","u5-draw-line":"b","u5-eq-parallel-perp":"b","u5-eq-two-points":"b","u5-equivalent":"b","u5-graph-form":"a","u5-graph-strategy":"b","u5-identify-form":"a","u5-match-graphs":"b","u5-pk-construct-graph":"a","u5-pk-express-rate":"a","u5-pk-graph-equation":"a","u5-pk-two-term-ratio":"a","u5-pk-which-is-solution":"a","u5-rewrite-form":"b","u5-slope-any-two":"b","u5-slope-hv":"b","u5-slope-rise-run":"a","u5-slope-sign":"b","u6-add-count-standard":"a","u6-add-strategy-choice":"b","u6-add-term-meaning":"b","u6-intersection":"b","u6-model":"b","u6-pk-balance-model":"a","u6-pk-context-equation":"a","u6-pk-table-equation":"a","u6-pk-which-is-solution":"a","u6-relate":"b","u6-solution-count":"a","u6-strategy":"b","u6-verify":"b","u6-word-problem":"a","u7-add-identify-side":"a","u7-add-ramp-angle":"a","u7-add-ratio-345":"a","u7-add-solve-hypotenuse":"a","u7-choose-ratio":"a","u7-label-sides":"a","u7-pk-is-right":"a","u7-ratio-def":"a","u7-ratio-similar":"b"};
 /* ============ Level basis labels (generated) ============ */
 /* Built by assemble-bank.py from the LEVELBASIS comments at each
    audited entry (November 25, 2026): the criterion that decided
    the entry's level under the adopted criteria card, shown in
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
-window.__BANK_LEVELBASIS={"u1-composite":"decompose a composite solid and add or subtract the part volumes (5.9)","u1-composite-sa":"surface area of a composite solid over its exposed faces (5.9)","u1-cone-shortcut":"the one-third relationship for a cone and a cylinder with the same base and height is taught; judging a carried use of it, including a case where it lands on the right number for the wrong reason, is not","u1-justify-unit":"recognize the unit matched to the size of the measure (5.13)","u1-planter-claim":"computing a composite volume is taught; judging a purchase claim against both the capacity total and the whole-bag rounding the situation forces is not","u1-reasonable":"judge a stated conversion against one recalled conversion fact, or estimate with one referent multiplication (6.4)","u1-strategy":"select the taught measurement strategy for a hard-to-measure length (5.15)","u2-error":"identify the first wrong step in a power simplification and give the correct value (1.7)","u2-order-irrational":"estimate each irrational between integers and order the set (1.22)","u2-problem":"apply one exponent or radical model in context (1.4)","u2-square-diagonal":"area of a square from its diagonal, by Pythagoras (1.9, 1.20)","u2-which-two-same":"simplify each expression with the exponent laws, then recognize the two identical results; the separating evaluation confirms what the simplified forms already show (ruled down from Level 3, December 2, 2026)","u3-area-model-factors":"relate the four regions of an area model back to the two binomials being multiplied (3.3)","u3-area-model-record":"read the pictured area model and record the multiplication of the two binomials symbolically (3.2)","u3-diff-squares-gcf":"extract a common factor, then factor the difference of squares as the b = 0 case of trinomial factoring (3.14)","u3-factor-error":"factor the polynomial a flawed attempt was attempting (3.13)","u3-factor-error-identify":"name the specific flaw in a shown factorization, judged against the pair that satisfies both the sum and the product (3.13)","u3-factor-expand-check":"expand given factors and compare with the polynomial, using multiplication as the inverse of factoring (3.8)","u3-factorable-k-cr":"factoring a given trinomial is taught; determining every coefficient value for which factoring over the integers is possible, and proving the list complete, inverts the task","u3-mult-error":"expand the product a flawed attempt was attempting (3.7)","u3-mult-error-identify":"name the specific flaw in a shown expansion, judged against the correct product (3.7)","u3-strategy":"recognize the taught generalization for multiplying polynomials (3.6)","u3-strategy-coefficient":"apply the each-term-by-each-term strategy to a binomial by a trinomial and collect the pairings that build one chosen term (3.6)","u3-two-digit-missing":"complete the four partial products of the tens-and-ones split, the numeric form of the binomial multiplication strategy (3.1)","u3-verify-verdict":"carry out the substitution on both sides of a claimed identity and judge the claim from the two values (3.5)","u4-connect-points":"decide from the scenario whether intermediate values are meaningful (4.3)","u4-context-problem":"interpret the intercept, rate of change, or sensible domain and range of a stated linear model (4.32)","u4-domain-decision":"state the domain and range of a graphed linear relation (4.10, 4.12)","u4-function-error":"correct the canonical wrong claims about functions (4.5, 4.8)","u4-function-repair":"correct the canonical wrong claims about functions (4.6, 4.8)","u4-function-rule":"state and apply the taught function tests (4.8)","u4-relation-not-function":"apply the function definition to the canonical relation examples (4.6)","u4-wcr-context-domain":"find where a stated linear model reaches a stated limit (4.10)","u5-context-line":"build a line from two contextual data points and evaluate it (4.36)","u5-eq-parallel-perp":"equation of a line through a point, parallel or perpendicular to a given line (4.44)","u5-slope-any-two":"recognize why the slope is the same for any two points on a line (4.20)","u5-slope-context":"compare or apply slopes in a measurement context (4.27)","u5-slope-error":"compute the slope a flawed attempt was attempting (4.18, 4.43)","u6-break-even":"break-even point of two cost plans (4.54)","u6-problem":"build and solve the two-purchase system (4.54)","u6-solution-count":"classify a system by comparing slopes and intercepts (4.57)","u7-clinometer":"height from a clinometer angle, tangent ratio plus instrument height (7.5)","u7-elevation-decision":"compute a reach or length and judge it against the stated requirement (7.5, 7.7)","u7-two-triangles":"solve the two-right-triangle measurement problem (7.7)","u7-wcr-two-observation-height":"height from two angles of elevation at a known separation (7.7)"};
+window.__BANK_LEVELBASIS={"u1-composite":"decompose a composite solid and add or subtract the part volumes (5.9)","u1-composite-sa":"surface area of a composite solid over its exposed faces (5.9)","u1-cone-shortcut":"the one-third relationship for a cone and a cylinder with the same base and height is taught; judging a carried use of it, including a case where it lands on the right number for the wrong reason, is not","u1-justify-unit":"recognize the unit matched to the size of the measure (5.13)","u1-planter-claim":"computing a composite volume is taught; judging a purchase claim against both the capacity total and the whole-bag rounding the situation forces is not","u1-reasonable":"judge a stated conversion against one recalled conversion fact, or estimate with one referent multiplication (6.4)","u1-strategy":"select the taught measurement strategy for a hard-to-measure length (5.15)","u2-approx-locate":"approximate the location of an irrational number on a number line by bracketing it between consecutive integers and judging which end it is closer to (1.21)","u2-cube-root-strategy":"find the cube root of a perfect cube by bracketing between cubes of tens and matching the units digit (1.10)","u2-error":"identify the first wrong step in a power simplification and give the correct value (1.7)","u2-error-powers":"identify the first wrong step in a power simplification and give the correct simplification (1.7)","u2-gcf-lcm-pair":"determine both the greatest common factor and the least common multiple of a pair of whole numbers from their prime factorizations (1.14)","u2-gcf-lcm-problem-2":"solve a two-step problem that turns on a greatest common factor or a least common multiple (1.15)","u2-index-match":"match a stated index and radicand to the radical that carries them, including the unwritten index 2 (1.1)","u2-negative-pattern":"evaluate negative exponents from the dividing pattern, including fraction bases and sums of powers (1.5)","u2-order-irrational":"estimate each irrational between integers and order the set (1.22)","u2-order-negative":"order a set of irrational numbers that includes negative values by approximating each one (1.22)","u2-perfect-factorization":"classify a whole number as a perfect square, a perfect cube, both or neither from the exponents in its prime factorization (1.8)","u2-problem":"apply one exponent or radical model in context (1.4)","u2-problem-powers":"apply one exponent or radical model in context, with the area or volume given or asked as a power (1.4)","u2-radical-mixed-check":"express an entire radical as a mixed radical in simplest form, rejecting forms that still hide a perfect-power factor under the radical (1.16)","u2-rational-why":"explain, from the pattern in the exponent laws, why a rational exponent is a root then a power, with a numeric check (1.2)","u2-sort-count":"sort a set of numbers into rational and irrational numbers and count the irrational members (1.18)","u2-square-diagonal":"area of a square from its diagonal, by Pythagoras (1.9, 1.20)","u2-subsets-gen":"name the most specific subset of the real numbers for a generated value, including roots that come out whole (1.19)","u2-which-two-same":"simplify each expression with the exponent laws, then recognize the two identical results; the separating evaluation confirms what the simplified forms already show (ruled down from Level 3, December 2, 2026)","u2-zero-one-why":"explain why 0 and 1 have no prime factors, from the definition of a prime number (1.13)","u3-area-model-factors":"relate the four regions of an area model back to the two binomials being multiplied (3.3)","u3-area-model-record":"read the pictured area model and record the multiplication of the two binomials symbolically (3.2)","u3-diff-squares-gcf":"extract a common factor, then factor the difference of squares as the b = 0 case of trinomial factoring (3.14)","u3-factor-error":"factor the polynomial a flawed attempt was attempting (3.13)","u3-factor-error-identify":"name the specific flaw in a shown factorization, judged against the pair that satisfies both the sum and the product (3.13)","u3-factor-expand-check":"expand given factors and compare with the polynomial, using multiplication as the inverse of factoring (3.8)","u3-factorable-k-cr":"factoring a given trinomial is taught; determining every coefficient value for which factoring over the integers is possible, and proving the list complete, inverts the task","u3-mult-error":"expand the product a flawed attempt was attempting (3.7)","u3-mult-error-identify":"name the specific flaw in a shown expansion, judged against the correct product (3.7)","u3-strategy":"recognize the taught generalization for multiplying polynomials (3.6)","u3-strategy-coefficient":"apply the each-term-by-each-term strategy to a binomial by a trinomial and collect the pairings that build one chosen term (3.6)","u3-two-digit-missing":"complete the four partial products of the tens-and-ones split, the numeric form of the binomial multiplication strategy (3.1)","u3-verify-verdict":"carry out the substitution on both sides of a claimed identity and judge the claim from the two values (3.5)","u4-connect-points":"decide from the scenario whether intermediate values are meaningful (4.3)","u4-context-problem":"interpret the intercept, rate of change, or sensible domain and range of a stated linear model (4.32)","u4-domain-decision":"state the domain and range of a graphed linear relation (4.10, 4.12)","u4-function-error":"correct the canonical wrong claims about functions (4.5, 4.8)","u4-function-repair":"correct the canonical wrong claims about functions (4.6, 4.8)","u4-function-rule":"state and apply the taught function tests (4.8)","u4-relation-not-function":"apply the function definition to the canonical relation examples (4.6)","u4-wcr-context-domain":"find where a stated linear model reaches a stated limit (4.10)","u5-context-line":"build a line from two contextual data points and evaluate it (4.36)","u5-eq-parallel-perp":"equation of a line through a point, parallel or perpendicular to a given line (4.44)","u5-slope-any-two":"recognize why the slope is the same for any two points on a line (4.20)","u5-slope-context":"compare or apply slopes in a measurement context (4.27)","u5-slope-error":"compute the slope a flawed attempt was attempting (4.18, 4.43)","u6-break-even":"break-even point of two cost plans (4.54)","u6-problem":"build and solve the two-purchase system (4.54)","u6-solution-count":"classify a system by comparing slopes and intercepts (4.57)","u7-clinometer":"height from a clinometer angle, tangent ratio plus instrument height (7.5)","u7-elevation-decision":"compute a reach or length and judge it against the stated requirement (7.5, 7.7)","u7-two-triangles":"solve the two-right-triangle measurement problem (7.7)","u7-wcr-two-observation-height":"height from two angles of elevation at a known separation (7.7)"};
