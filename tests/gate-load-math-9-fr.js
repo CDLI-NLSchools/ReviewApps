@@ -97,15 +97,16 @@ ok(placements === 104, "UNIT_IND has 104 placements, saw " + placements);
 
 /* Pin update, December 3, 2026 (Level 2 lane, Math 9 Unit 3 deepening, French mirror of the English build): six new Level 2 entries, one for each Unit 3 code that had no Level 2 carrier (3.4, 3.6, 3.7, 3.9, 3.10, 3.11): bank 226 to 232, Unit 3 33 to 39, CR manifest 203 to 209; the parity allowances below carry the same date. No bank content was changed to fit this gate. */
 /* Pin update, December 4, 2026 (Level 2 lane, post-midterm queue, Math 9 Unit 9 deepening, French mirror of the English build): seven new Level 2 entries, one for each Unit 9 code that was fragile or had no Level 2 carrier (12.1, 12.2, 12.3, 11.2, 11.3, 11.4, 11.5): bank 232 to 239, Unit 9 19 to 26, CR manifest 209 to 216; the parity allowances below carry the same date. No bank content was changed to fit this gate. */
-ok(BANK.length === 239, "bank registers 239 entries, saw " + BANK.length);
+/* Pin update, December 4, 2026 (Level 2 lane, post-midterm queue, Math 9 Unit 7 deepening, French mirror of the English build): fourteen new Level 2 entries, one for each Unit 7 code that was fragile or had no Level 2 carrier (10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.9, 10.10, 10.11, 10.12, 10.13, 10.14, 10.16, 10.18): bank 239 to 253, Unit 7 26 to 40, CR manifest 216 to 230; the parity allowances below carry the same date. No bank content was changed to fit this gate. */
+ok(BANK.length === 253, "bank registers 253 entries, saw " + BANK.length);
 const perUnit = {};
 BANK.forEach(e => { perUnit[e.unit] = (perUnit[e.unit] || 0) + 1; });
-const wantPerUnit = { 1: 20, 2: 25, 3: 39, 4: 29, 5: 32, 6: 21, 7: 26, 8: 21, 9: 26 };
+const wantPerUnit = { 1: 20, 2: 25, 3: 39, 4: 29, 5: 32, 6: 21, 7: 40, 8: 21, 9: 26 };
 Object.keys(wantPerUnit).forEach(u =>
   ok(perUnit[u] === wantPerUnit[u], "Unit " + u + " has " + wantPerUnit[u] + " entries, saw " + perUnit[u]));
 
 /* Pin update, November 20, 2026 (reverse bimodal registration, Grade 9): census pins updated to the bank after the registration of the 100 strippable entries (65 class a, 35 class b, 223 marks) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathématiques 9: CR manifest 206 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-ok(Object.keys(CR).length === 216, "CR_MARKS manifest has 216 keys, saw " + Object.keys(CR).length);
+ok(Object.keys(CR).length === 230, "CR_MARKS manifest has 230 keys, saw " + Object.keys(CR).length);
 const ids = new Set(BANK.map(e => e.id));
 ok(Object.keys(CR).every(k => ids.has(k)), "every CR key is a bank entry id");
 
@@ -143,19 +144,20 @@ forkBank.forEach(f => { if (SIG_DIFF_9FR.indexOf(f.id) >= 0) return; const a = a
 ok(sigDiffs === 0, "every fork entry is carried with an identical (id, unit, indicators, level, kind, hints) signature, diffs: " + sigDiffs);
 /* Level 2 lane, December 3, 2026: the six Unit 3 deepening entries are assembled-only additions like the bimodal build's nine, so they join this list. */
 /* Level 2 lane, December 4, 2026: the seven Unit 9 deepening entries join the list the same way. */
-const ADDED_9FR = ["u1-add-solde-argent", "u1-add-calculatrice-arrondi", "u6-add-interpolation-choix", "u6-add-seuil-rentabilite", "u8-add-angles-meme-arc", "u8-add-tangente-angle-centre", "u8-add-demi-cercle-angle", "u8-add-corde-longueur-choix", "u8-add-angle-inscrit-centre-choix", "u3-cube-volume-face", "u3-expansion-value", "u3-repeated-to-value", "u3-pattern-then-sum", "u3-evaluate-two-bases", "u3-test-the-claim", "u9-media-convert", "u9-assumption-check", "u9-two-sides-percent", "u9-influence-pair", "u9-sample-share", "u9-population-plan", "u9-limitation-cost"];
+/* Level 2 lane, December 4, 2026: the fourteen Unit 7 deepening entries join the list the same way. */
+const ADDED_9FR = ["u1-add-solde-argent", "u1-add-calculatrice-arrondi", "u6-add-interpolation-choix", "u6-add-seuil-rentabilite", "u8-add-angles-meme-arc", "u8-add-tangente-angle-centre", "u8-add-demi-cercle-angle", "u8-add-corde-longueur-choix", "u8-add-angle-inscrit-centre-choix", "u3-cube-volume-face", "u3-expansion-value", "u3-repeated-to-value", "u3-pattern-then-sum", "u3-evaluate-two-bases", "u3-test-the-claim", "u9-media-convert", "u9-assumption-check", "u9-two-sides-percent", "u9-influence-pair", "u9-sample-share", "u9-population-plan", "u9-limitation-cost", "u7-classify-lines", "u7-blades-rotation", "u7-tessellation-turns-var", "u7-artwork-types-var", "u7-mirror-line", "u7-arising-symmetry", "u7-complete-pair", "u7-rotate-pair", "u7-medallion-symmetry", "u7-complete-new-rules", "u7-translation-set", "u7-choose-similar-drawing", "u7-plan-dimensions", "u7-proportional-triangles"];
 const forkIds = new Set(forkBank.map(f => f.id));
 const extras9fr = assembled.filter(e => !forkIds.has(e.id)).map(e => e.id).sort();
 ok(JSON.stringify(extras9fr) === JSON.stringify(ADDED_9FR.slice().sort()),
-   "entries beyond the fork are exactly the bimodal build's nine additions plus the Level 2 lane's six Unit 3 entries of December 3, 2026 and seven Unit 9 entries of December 4, 2026, saw " + extras9fr.join(", "));
+   "entries beyond the fork are exactly the bimodal build's nine additions plus the Level 2 lane's six Unit 3 entries of December 3, 2026, seven Unit 9 entries of December 4, 2026 and fourteen Unit 7 entries of December 4, 2026, saw " + extras9fr.join(", "));
 ok(!!forkCR && Object.keys(forkCR).length === 109, "the standalone's CR_MARKS literal has 109 keys");
 const CR_DROPPED_9FR = ["u1-ooo-first-error", "u3-find-the-error", "u9-generalization-critique"];
 /* Ruling 5 (November 26, 2026): two of the removed entries carried keys in the standalone's CR_MARKS literal, so they join the must-be-absent set; the third removed key, u9-self-assessment, existed only in the assembled manifest, so the reverse registration's contribution drops from 100 to 99. */
 const CR_REMOVED_9FR = ["u9-rubric-missing-part", "u9-plan-element"];
 let crDiffs = 0;
 if (forkCR) Object.keys(forkCR).forEach(k => { if (CR_DROPPED_9FR.indexOf(k) >= 0 || CR_REMOVED_9FR.indexOf(k) >= 0) { if (CR[k] !== undefined) crDiffs++; } else if (CR[k] !== forkCR[k]) crDiffs++; });
-ok(crDiffs === 0 && Object.keys(CR).length === Object.keys(forkCR || {}).length - CR_DROPPED_9FR.length - CR_REMOVED_9FR.length + 112,
-   "CR map equals the standalone's CR_MARKS literal less the bimodal build's three removals and ruling 5's two fork keys, plus the reverse registration's remaining 99 entries of November 20, 2026, the Level 2 lane's six Unit 3 registrations of December 3, 2026 and its seven Unit 9 registrations of December 4, 2026, diffs: " + crDiffs);
+ok(crDiffs === 0 && Object.keys(CR).length === Object.keys(forkCR || {}).length - CR_DROPPED_9FR.length - CR_REMOVED_9FR.length + 126,
+   "CR map equals the standalone's CR_MARKS literal less the bimodal build's three removals and ruling 5's two fork keys, plus the reverse registration's remaining 99 entries of November 20, 2026, the Level 2 lane's six Unit 3 registrations of December 3, 2026, its seven Unit 9 registrations of December 4, 2026 and its fourteen Unit 7 registrations of December 4, 2026, diffs: " + crDiffs);
 
 const noHint = BANK.filter(e => !e.hint1 || e.hint1.length <= 3 || !e.hint2 || e.hint2.length <= 3).length;
 ok(noHint === 0, "every entry carries a non-empty hint1 and hint2, saw " + noHint + " without");

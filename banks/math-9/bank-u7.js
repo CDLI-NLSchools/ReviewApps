@@ -34,6 +34,38 @@
 // BIMODAL: u7-related-shapes=a
 // BIMODAL: u7-transformation-symmetry=a
 // BIMODAL: u7-complete-transformation=b
+// Level 2 lane build, December 4, 2026 (post-midterm queue, Unit 7 deepening):
+// fourteen new Level 2 entries, one for each Unit 7 code that was fragile
+// (regular depth 1) or had no Level 2 carrier: 10.1, 10.2, 10.3, 10.4, 10.5,
+// 10.6, 10.9, 10.10, 10.11, 10.12, 10.13, 10.14, 10.16 and 10.18.
+// CRMARKS: u7-classify-lines=2
+// CRMARKS: u7-blades-rotation=2
+// CRMARKS: u7-tessellation-turns-var=2
+// CRMARKS: u7-artwork-types-var=2
+// CRMARKS: u7-mirror-line=2
+// CRMARKS: u7-arising-symmetry=2
+// CRMARKS: u7-complete-pair=3
+// CRMARKS: u7-rotate-pair=3
+// CRMARKS: u7-medallion-symmetry=3
+// CRMARKS: u7-complete-new-rules=3
+// CRMARKS: u7-translation-set=2
+// CRMARKS: u7-choose-similar-drawing=3
+// CRMARKS: u7-plan-dimensions=2
+// CRMARKS: u7-proportional-triangles=3
+// BIMODAL: u7-classify-lines=b
+// BIMODAL: u7-blades-rotation=a
+// BIMODAL: u7-tessellation-turns-var=a
+// BIMODAL: u7-artwork-types-var=a
+// BIMODAL: u7-mirror-line=a
+// BIMODAL: u7-arising-symmetry=a
+// BIMODAL: u7-complete-pair=b
+// BIMODAL: u7-rotate-pair=b
+// BIMODAL: u7-medallion-symmetry=b
+// BIMODAL: u7-complete-new-rules=b
+// BIMODAL: u7-translation-set=b
+// BIMODAL: u7-choose-similar-drawing=b
+// BIMODAL: u7-plan-dimensions=b
+// BIMODAL: u7-proportional-triangles=b
 E("u7-scale-media-var", 7, ["10.8"], 1, "var", varset([
   function () {
     return mcq("A trail map in a park guide uses the scale 1 cm represents 5 km. What does this scale mean?",
@@ -999,6 +1031,788 @@ E("u7-translation-rule", 7, ["10.13"], 1, "gen", function () {
     aria: "A triangle on a grid" });
   return q;
 }, ["In the rule, the letter tells the direction and the number tells how far, first sideways then up or down.", "Add the sideways slide to the x coordinate and the vertical slide to the y coordinate (subtracting for left or down)."]);
+
+/* Level 2 lane build, December 4, 2026 (post-midterm queue): fourteen
+   new Level 2 entries for Unit 7, one for each code that was fragile
+   (regular depth 1) or had no Level 2 carrier: 10.1, 10.2, 10.3,
+   10.4, 10.5, 10.6, 10.9, 10.10, 10.11, 10.12, 10.13, 10.14, 10.16
+   and 10.18. Registrations are in the file header. */
+
+// LEVELBASIS: u7-classify-lines=classify three pictured designs by their numbers of lines of symmetry (10.1)
+E("u7-classify-lines", 7, ["10.1"], 2, "gen", function () {
+  var SPECS = [
+    { kind: "square", name: "square", n: 4, pts: [[-0.72, -0.72], [0.72, -0.72], [0.72, 0.72], [-0.72, 0.72]] },
+    { kind: "pentagon", name: "regular pentagon", n: 5, pts: null },
+    { kind: "equilateral", name: "equilateral triangle", n: 3, pts: [[0, -0.82], [-0.78, 0.55], [0.78, 0.55]] },
+    { kind: "rectangle", name: "rectangle", n: 2, pts: [[-0.95, -0.52], [0.95, -0.52], [0.95, 0.52], [-0.95, 0.52]] },
+    { kind: "rhombus", name: "rhombus", n: 2, pts: [[0, -0.88], [0.55, 0], [0, 0.88], [-0.55, 0]] },
+    { kind: "isosceles", name: "isosceles triangle", n: 1, pts: [[-0.85, 0.62], [0.85, 0.62], [0, -0.82]] },
+    { kind: "kite", name: "kite", n: 1, pts: [[0, -0.92], [0.48, -0.22], [0, 0.92], [-0.48, -0.22]] },
+    { kind: "arrow", name: "arrow", n: 1, pts: [[-0.95, -0.24], [-0.22, -0.24], [-0.22, -0.55], [0.88, 0], [-0.22, 0.55], [-0.22, 0.24], [-0.95, 0.24]] },
+    { kind: "scalene", name: "scalene triangle", n: 0, pts: [[-0.9, 0.66], [0.95, 0.66], [-0.5, -0.72]] },
+    { kind: "parallelogram", name: "parallelogram", n: 0, pts: [[-0.82, 0.5], [1.02, 0.5], [0.82, -0.5], [-1.02, -0.5]] }
+  ];
+  SPECS.forEach(function (s) {
+    if (s.kind === "pentagon") {
+      s.pts = [];
+      for (var i = 0; i < 5; i++) { var a = (-90 + i * 72) * Math.PI / 180; s.pts.push([0.8 * Math.cos(a), 0.8 * Math.sin(a)]); }
+    }
+  });
+  function countPhrase(n) { return n === 0 ? "no lines of symmetry" : n === 1 ? "1 line of symmetry" : fmt(n) + " lines of symmetry"; }
+  for (var att = 0; att < 300; att++) {
+    var chosen = shuffle(SPECS.slice()).slice(0, 3);
+    var counts = chosen.map(function (s) { return s.n; });
+    if (new Set(counts).size < 3) continue;
+    var body = "";
+    chosen.forEach(function (s, i) {
+      var cx = 60 + i * 112, cy = 70, sc = 46;
+      var pts = s.pts.map(function (p) { return [cx + p[0] * sc, cy + p[1] * sc]; });
+      body += u7Poly(pts, FIG_SHADE);
+      body += u7T(cx, 138, ["A", "B", "C"][i], 14, true);
+    });
+    var fig = u7Svg(345, 152, body, "Three designs labelled A, B and C");
+    function stmt(x, y, z) { return "A has " + countPhrase(x) + ", B has " + countPhrase(y) + ", and C has " + countPhrase(z) + "."; }
+    var corrT = stmt(counts[0], counts[1], counts[2]);
+    var d1 = stmt(counts[1], counts[0], counts[2]);
+    var d2 = stmt(counts[0], counts[2], counts[1]);
+    var d3 = stmt(counts[0] + 1, counts[1], counts[2]);
+    if (new Set([corrT, d1, d2, d3]).size < 4) continue;
+    var sol = chosen.map(function (s, i) {
+      return "Design " + ["A", "B", "C"][i] + " is a " + s.name + ", which folds onto itself along " + countPhrase(s.n) + ".";
+    }).join(" ") + " So the correct classification is: <b>" + corrT + "</b>";
+    var q = mcq("The diagram shows three designs, A, B and C. Which statement classifies the three designs correctly according to their lines of symmetry?",
+      { t: corrT, fb: "Correct. Count the fold lines of each design in turn." },
+      [
+        { t: d1, fb: "That swaps the counts of designs A and B; fold design A on its own first." },
+        { t: d2, fb: "That swaps the counts of designs B and C; fold design C on its own first." },
+        { t: d3, fb: "That gives design A one fold line too many; check every fold of design A, including slanted ones." }
+      ], sol, { mode: "classify-lines", kinds: chosen.map(function (s) { return s.kind; }).join(","), counts: counts.join(",") });
+    q.figure = fig;
+    return q;
+  }
+  return mcq("The diagram shows three designs, A, B and C. Which statement classifies the three designs correctly according to their lines of symmetry?",
+    { t: "A has 4 lines of symmetry, B has 1 line of symmetry, and C has no lines of symmetry.", fb: "Correct." },
+    [{ t: "A has 1 line of symmetry, B has 4 lines of symmetry, and C has no lines of symmetry.", fb: "That swaps the counts of designs A and B." }, { t: "A has 4 lines of symmetry, B has no lines of symmetry, and C has 1 line of symmetry.", fb: "That swaps the counts of designs B and C." }, { t: "A has 5 lines of symmetry, B has 1 line of symmetry, and C has no lines of symmetry.", fb: "That gives design A one fold line too many." }],
+    "Design A is a square with 4 fold lines, design B is a kite with 1, and design C is a scalene triangle with none. So the correct classification is: <b>A has 4 lines of symmetry, B has 1 line of symmetry, and C has no lines of symmetry.</b>", { mode: "classify-lines", kinds: "square,kite,scalene", counts: "4,1,0" });
+}, ["Work through the designs one at a time, folding each in your mind every way it might fold.", "A fold counts only when the two halves match exactly, edge for edge."]);
+
+// LEVELBASIS: u7-blades-rotation=state the order and angle of rotation symmetry of a pictured pinwheel design (10.2)
+E("u7-blades-rotation", 7, ["10.2"], 2, "gen", function () {
+  var n = pick([3, 4, 5, 6]), ang = 360 / n, half = 360 / (2 * n);
+  var cx = 115, cy = 96, blade = [[0, -56], [21, -16], [1, -25]];
+  var body = "";
+  for (var i = 0; i < n; i++) {
+    var th = i * 2 * Math.PI / n, co = Math.cos(th), si = Math.sin(th);
+    var pts = blade.map(function (p) { return [cx + p[0] * co - p[1] * si, cy + p[0] * si + p[1] * co]; });
+    body += u7Poly(pts, FIG_SHADE);
+  }
+  body += '<circle cx="' + cx + '" cy="' + cy + '" r="4" fill="' + FIG_INK + '"/>';
+  var fig = u7Svg(230, 190, body, "A pinwheel design with identical blades around a centre");
+  var q = mcq("The diagram shows a pinwheel design made of " + fmt(n) + " identical blades arranged evenly around its centre. The design is turned about its centre. What are its order and angle of rotation symmetry? The order is how many times it matches itself in a full turn, and the angle is 360 degrees divided by the order.",
+    { t: "Order " + fmt(n) + ", angle " + fmt(ang) + "°", fb: "Correct. Each blade moves to the next blade's place, and 360 divided by " + fmt(n) + " is " + fmt(ang) + "." },
+    [
+      { t: "Order " + fmt(n) + ", angle " + fmt(half) + "°", fb: "The angle is 360 divided by the order, and 360 divided by " + fmt(n) + " is " + fmt(ang) + ", not " + fmt(half) + "." },
+      { t: "Order " + fmt(2 * n) + ", angle " + fmt(half) + "°", fb: "The design has " + fmt(n) + " blades, so it matches " + fmt(n) + " times in a full turn, not " + fmt(2 * n) + "." },
+      { t: "It has no rotation symmetry", fb: "Turning by one blade step lands every blade where the next one was." }
+    ],
+    "There are " + fmt(n) + " identical blades, so the design matches itself " + fmt(n) + " times in a full turn: \\[ \\begin{aligned} 360° \\div " + fmt(n) + " &= " + fmt(ang) + "° \\end{aligned} \\] So the pinwheel has <b>order " + fmt(n) + ", angle " + fmt(ang) + "°</b>.",
+    { mode: "blades-rotation", n: n, ang: ang });
+  q.figure = fig;
+  return q;
+}, ["Count the identical blades: the design matches once for each blade step in a full turn.", "The order is the number of matching turns; divide 360 degrees by the order to get the angle."]);
+
+// LEVELBASIS: u7-tessellation-turns-var=identify a line of symmetry or the order and angle of rotation symmetry in a described tessellation (10.3)
+E("u7-tessellation-turns-var", 7, ["10.3"], 2, "var", varset([
+  function () {
+    return mcq("A tessellation is made of squares only, with 4 squares meeting at each point. About a point where 4 squares meet, the pattern first matches itself after a turn of what angle?",
+      { t: "90°", fb: "Correct. Four matching positions fit in a full turn, and 360 divided by 4 is 90." },
+      [{ t: "45°", fb: "That is half a square step; the squares would not line up with the pattern yet." }, { t: "60°", fb: "That would be order 6; here 4 squares meet, giving order 4." }, { t: "180°", fb: "That is a half turn, but the pattern already matches after a smaller turn." }],
+      "Four squares around the point give order 4: \\[ \\begin{aligned} 360° \\div 4 &= 90° \\end{aligned} \\] So the pattern first matches after a turn of <b>90°</b>.",
+      { mode: "tess-squares-point" });
+  },
+  function () {
+    return mcq("A wall is covered in a brick tessellation: rectangles in rows, with each row offset by half a brick from the rows beside it. Which line is a line of symmetry of the whole pattern?",
+      { t: "A horizontal line through the centres of one row of bricks", fb: "Correct. Rows the same distance above and below it have the same offset, so they match." },
+      [{ t: "A horizontal line along the top edge of one row of bricks", fb: "Folding there swaps a row with the row above it, and those two rows have different offsets." }, { t: "A vertical line along the left edge of one brick", fb: "Folding there lands bricks on the gaps of the offset rows beside them." }, { t: "A slanted line at 45° through the centre of one brick", fb: "A slanted fold does not land the rows of rectangles back on the pattern." }],
+      "Rows two apart share the same offset, so folding on <b>a horizontal line through the centres of one row of bricks</b> maps every row onto a matching row. No other listed line does this.",
+      { mode: "tess-brick-line" });
+  },
+  function () {
+    return mcq("A tessellation is made of identical parallelograms, all slanted the same way, fitted in rows with no gaps. About the centre of one parallelogram, what are the order and angle of rotation symmetry of the pattern?",
+      { t: "Order 2, angle 180°", fb: "Correct. A half turn about the centre of one parallelogram lands every parallelogram on another one." },
+      [{ t: "Order 4, angle 90°", fb: "A quarter turn would stand the slanted parallelograms on end, so the pattern would not match." }, { t: "Order 2, angle 90°", fb: "The angle is 360 divided by the order, and 360 divided by 2 is 180, not 90." }, { t: "The pattern has no rotation symmetry", fb: "A half turn about the centre of any one parallelogram makes the pattern match." }],
+      "A half turn about the centre of one parallelogram maps the whole tessellation onto itself, and no smaller turn works: \\[ \\begin{aligned} 360° \\div 2 &= 180° \\end{aligned} \\] So the pattern has <b>order 2, angle 180°</b> about that centre.",
+      { mode: "tess-parallelogram" });
+  },
+  function () {
+    return mcq("A honeycomb tessellation is made of regular hexagons that fit together with no gaps. Which line is a line of symmetry of the whole pattern?",
+      { t: "A line through two opposite vertices of one hexagon", fb: "Correct. That line runs through centre after centre, and the hexagons fold onto hexagons along it." },
+      [{ t: "A line along one edge of one hexagon, extended", fb: "Folding there shifts the rows of hexagons by half a step, so they land between the pattern's hexagons." }, { t: "A line through one vertex of a hexagon, parallel to one of its edges", fb: "That line does not pass through the centres in the pattern's mirror directions, so hexagons land off the pattern." }, { t: "The pattern has no line of symmetry", fb: "The honeycomb does have mirror lines; picture folding it through opposite corners of one hexagon." }],
+      "Folding along <b>a line through two opposite vertices of one hexagon</b> maps every hexagon onto a hexagon of the pattern. The other listed lines shift the pattern off itself.",
+      { mode: "tess-honeycomb-line" });
+  }
+]), ["Look for the smallest turn or fold that makes the whole repeating pattern land back on itself.", "For rotation, count how many matching positions fit in a full turn, then divide 360 degrees by that count."]);
+
+// LEVELBASIS: u7-artwork-types-var=identify the types of symmetry in described artwork: both, line only, rotation only, or neither (10.4)
+E("u7-artwork-types-var", 7, ["10.4"], 2, "var", varset([
+  function () {
+    var opts = [
+      { t: "It shows both line symmetry and rotation symmetry.", fb: "Correct. It folds along lines through its centre and matches itself under part turns." },
+      { t: "It shows line symmetry only, and no rotation symmetry.", fb: "It also matches itself when turned by part of a full turn about its centre." },
+      { t: "It shows rotation symmetry only, and no line symmetry.", fb: "It also folds exactly onto itself along lines through its centre." },
+      { t: "It shows neither line symmetry nor rotation symmetry.", fb: "A round window with 8 identical sections has both kinds of symmetry." }
+    ];
+    return mcq("A round stained-glass window is divided into 8 identical wedge sections arranged evenly around its centre, all in the same colour of glass, with a small plain circle at the exact centre. Which types of symmetry does the window show?",
+      opts[0], [opts[1], opts[2], opts[3]],
+      "The 8 even sections give fold lines through the centre and matching turns of one eighth of a full turn. So the window shows <b>both line symmetry and rotation symmetry</b>.",
+      { mode: "art-window" });
+  },
+  function () {
+    var opts = [
+      { t: "It shows rotation symmetry only, and no line symmetry.", fb: "Correct. The tilted blades match under third turns but no fold makes the halves match." },
+      { t: "It shows both line symmetry and rotation symmetry.", fb: "The blades all tilt the same way, so every fold line fails to make the halves match." },
+      { t: "It shows line symmetry only, and no rotation symmetry.", fb: "There is no fold line, but a third of a turn about the centre makes it match." },
+      { t: "It shows neither line symmetry nor rotation symmetry.", fb: "A third of a turn about the centre does make it match itself." }
+    ];
+    return mcq("A ceiling fan has 3 identical blades, and each blade is tilted the same way around the centre hub. Which types of symmetry does the fan show from directly below?",
+      opts[0], [opts[1], opts[2], opts[3]],
+      "Turning by a third of a full turn lands each blade where the next one was, but the one-way tilt defeats every fold. So the fan shows <b>rotation symmetry only</b>.",
+      { mode: "art-fan" });
+  },
+  function () {
+    var opts = [
+      { t: "It shows line symmetry only, and no rotation symmetry.", fb: "Correct. The face mirrors across one vertical line, and no part turn makes it match." },
+      { t: "It shows both line symmetry and rotation symmetry.", fb: "Turning it by any part turn moves the eyes and mouth out of place." },
+      { t: "It shows rotation symmetry only, and no line symmetry.", fb: "It does have a fold line: the vertical line down its middle." },
+      { t: "It shows neither line symmetry nor rotation symmetry.", fb: "The two sides of the face are mirror images, so it has line symmetry." }
+    ];
+    return mcq("A theatre mask is drawn facing forward, with two matching eye holes, a straight nose ridge down the middle, and one wide smiling mouth. Which types of symmetry does the mask show?",
+      opts[0], [opts[1], opts[2], opts[3]],
+      "The two sides fold onto each other along the vertical middle line, and no turn smaller than a full turn works. So the mask shows <b>line symmetry only</b>.",
+      { mode: "art-mask" });
+  },
+  function () {
+    var opts = [
+      { t: "It shows neither line symmetry nor rotation symmetry.", fb: "Correct. The spiral winds one way and grows as it winds, defeating every fold and every part turn." },
+      { t: "It shows both line symmetry and rotation symmetry.", fb: "A spiral that grows as it winds matches under no fold and no part turn." },
+      { t: "It shows line symmetry only, and no rotation symmetry.", fb: "There is no fold line that makes the shell match; follow the spiral as it winds inward." },
+      { t: "It shows rotation symmetry only, and no line symmetry.", fb: "There is no part turn that makes the shell match; the spiral keeps growing as it turns." }
+    ];
+    return mcq("A photograph shows a snail shell from the side, with a spiral that winds inward and grows wider as it winds. Which types of symmetry does the shell show?",
+      opts[0], [opts[1], opts[2], opts[3]],
+      "Every fold or part turn would move the growing spiral to a place where the shell has a different width. So the shell shows <b>neither line symmetry nor rotation symmetry</b>.",
+      { mode: "art-snail" });
+  }
+]), ["Test the piece both ways: try folds first, then try part turns about the centre.", "Line symmetry needs a fold that matches exactly; rotation symmetry needs a part turn that matches exactly."]);
+
+// LEVELBASIS: u7-mirror-line=identify the mirror line relating two shapes on a grid from a vertex and its image (10.5)
+E("u7-mirror-line", 7, ["10.5"], 2, "gen", function () {
+  function setKey(pts) { return pts.map(function (p) { return p[0] + "," + p[1]; }).sort().join(";"); }
+  for (var att = 0; att < 300; att++) {
+    var vert = Math.random() < 0.5;
+    var m = pick([-2, -1, 0, 1, 2]);
+    var A, B;
+    if (vert) {
+      A = [[m - ri(2, 4), ri(-3, 2)], [m - ri(1, 2), ri(-2, 4)], [m - ri(2, 3), ri(1, 4)]];
+      B = A.map(function (p) { return [2 * m - p[0], p[1]]; });
+    } else {
+      A = [[ri(-3, 2), m - ri(2, 4)], [ri(-2, 4), m - ri(1, 2)], [ri(1, 4), m - ri(2, 3)]];
+      B = A.map(function (p) { return [p[0], 2 * m - p[1]]; });
+    }
+    if (new Set(A.map(function (p) { return p[0] + "," + p[1]; })).size < 3) continue;
+    var area = Math.abs((A[1][0] - A[0][0]) * (A[2][1] - A[0][1]) - (A[2][0] - A[0][0]) * (A[1][1] - A[0][1]));
+    if (area < 4) continue;
+    if (setKey(A) === setKey(B)) continue;
+    var inGrid = A.concat(B).every(function (p) { return p[0] >= -6 && p[0] <= 6 && p[1] >= -6 && p[1] <= 6; });
+    if (!inGrid) continue;
+    var corrT = vert ? "The line x = " + fmt(m) : "The line y = " + fmt(m);
+    var swapT = vert ? "The line y = " + fmt(m) : "The line x = " + fmt(m);
+    var negT = vert ? "The line x = " + fmt(-m) : "The line y = " + fmt(-m);
+    var offT = vert ? "The line x = " + fmt(m + 1) : "The line y = " + fmt(m + 1);
+    if (negT === corrT) negT = vert ? "The line x = " + fmt(m - 1) : "The line y = " + fmt(m - 1);
+    if (new Set([corrT, swapT, negT, offT]).size < 4) continue;
+    var cenA = [(A[0][0] + A[1][0] + A[2][0]) / 3, (A[0][1] + A[1][1] + A[2][1]) / 3];
+    var cenB = [(B[0][0] + B[1][0] + B[2][0]) / 3, (B[0][1] + B[1][1] + B[2][1]) / 3];
+    var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+      lines: vert ? [{ a: [m, -6], b: [m, 6], dash: true, w: 2 }] : [{ a: [-6, m], b: [6, m], dash: true, w: 2 }],
+      shapes: [{ pts: A, fill: FIG_SHADE }, { pts: B, fill: "#ffffff" }],
+      labels: [{ p: cenA, str: "A", size: 14, bold: true }, { p: cenB, str: "B", size: 14, bold: true }],
+      aria: "Two triangles A and B on a grid with a dashed line" });
+    var P = A[0], Pp = B[0];
+    var sol = vert
+      ? "The mirror line lies halfway between a vertex and its image. Vertex A" + u7Coord(P) + " has its image at " + u7Coord(Pp) + ", and halfway between their x-coordinates is \\[ \\begin{aligned} \\frac{" + fmt(P[0]) + " + " + fmt(Pp[0]) + "}{2} &= " + fmt(m) + " \\end{aligned} \\] The two vertices share their y-coordinate, so the mirror line is vertical: <b>the line x = " + fmt(m) + "</b>."
+      : "The mirror line lies halfway between a vertex and its image. Vertex A" + u7Coord(P) + " has its image at " + u7Coord(Pp) + ", and halfway between their y-coordinates is \\[ \\begin{aligned} \\frac{" + fmt(P[1]) + " + " + fmt(Pp[1]) + "}{2} &= " + fmt(m) + " \\end{aligned} \\] The two vertices share their x-coordinate, so the mirror line is horizontal: <b>the line y = " + fmt(m) + "</b>.";
+    var q = mcq("Shape A and shape B are shown on the grid, with the mirror line dashed. Shape B is the mirror image of shape A. Which line is the mirror line?",
+      { t: corrT, fb: "Correct. It runs halfway between each vertex and its image." },
+      [
+        { t: swapT, fb: "That line runs the other way; check whether matching vertices line up side to side or top to bottom." },
+        { t: negT, fb: "That line is the same distance from the axis but on the wrong side; average a vertex with its image instead." },
+        { t: offT, fb: "That line is one unit off; it must pass exactly halfway between a vertex and its image." }
+      ], sol, { mode: vert ? "mirror-vert" : "mirror-horiz", m: m, A: A.join(";"), B: B.join(";") });
+    q.figure = grid;
+    return q;
+  }
+  var qf = mcq("Shape A and shape B are shown on the grid, with the mirror line dashed. Shape B is the mirror image of shape A. Which line is the mirror line?",
+    { t: "The line x = 0", fb: "Correct." },
+    [{ t: "The line y = 0", fb: "That line runs the other way." }, { t: "The line x = 1", fb: "That line is one unit off." }, { t: "The line x = -1", fb: "That line is one unit off." }],
+    "A vertex at (-2, 1) has its image at (2, 1), and halfway between them is x = 0, so the mirror line is <b>the line x = 0</b>.", { mode: "mirror-vert", m: 0, A: "-2,1;-1,3;-3,-1" });
+  qf.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, lines: [{ a: [0, -6], b: [0, 6], dash: true, w: 2 }], shapes: [{ pts: [[-2, 1], [-1, 3], [-3, -1]], fill: FIG_SHADE }, { pts: [[2, 1], [1, 3], [3, -1]], fill: "#ffffff" }], labels: [{ p: [-2, 1], str: "A", size: 14, bold: true }, { p: [2, 1], str: "B", size: 14, bold: true }], aria: "Two triangles A and B on a grid with a dashed line" });
+  return qf;
+}, ["The mirror line runs exactly halfway between each vertex and its image.", "Take one vertex and its image, and average the coordinates that change."]);
+
+// LEVELBASIS: u7-arising-symmetry=identify the symmetry of a shape combined with its image under a reflection in y = x, a reflection in a vertical line, a half turn about a point, or a quarter turn (10.6)
+E("u7-arising-symmetry", 7, ["10.6"], 2, "gen", function () {
+  var AOPTS = [
+    [[1, 1], [4, 1], [1, 3]],
+    [[1, 2], [4, 1], [2, 4]],
+    [[1, 1], [3, 2], [2, 5]],
+    [[2, 2], [5, 1], [1, 4]]
+  ];
+  function key(pts) { return pts.map(function (p) { return p[0] + "," + p[1]; }).sort().join(";"); }
+  function sqLens(pts) {
+    var out = [];
+    for (var i = 0; i < pts.length; i++) { var a = pts[i], b = pts[(i + 1) % pts.length]; out.push((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1])); }
+    return out.sort(function (x, y) { return x - y; }).join(",");
+  }
+  function pairKept(f, A, B) {
+    var fA = key(A.map(f)), fB = key(B.map(f));
+    return (fA === key(A) && fB === key(B)) || (fA === key(B) && fB === key(A));
+  }
+  var FOILMAPS = [
+    function (p) { return [-p[0], p[1]]; },
+    function (p) { return [p[0], -p[1]]; },
+    function (p) { return [p[1], p[0]]; },
+    function (p) { return [-p[1], -p[0]]; },
+    function (p) { return [-p[0], -p[1]]; }
+  ];
+  for (var att = 0; att < 300; att++) {
+    var A = pick(AOPTS).map(function (p) { return p.slice(); });
+    if (new Set(sqLens(A).split(",")).size < 3) continue;
+    var mode = pick(["diag", "vert", "pt", "qtr"]);
+    var B, corrT, foils, expl;
+    var noneT = "The shape and its image have no line or rotation symmetry.";
+    if (mode === "diag") {
+      B = A.map(function (p) { return [p[1], p[0]]; });
+      corrT = "The shape and its image have line symmetry across the line y = x.";
+      foils = [
+        { t: "The shape and its image have line symmetry across the y-axis.", fb: "Folding there would send the shape to the left side; the image sits across the slanted line y = x instead." },
+        { t: "The shape and its image have rotation symmetry of order 2 about the origin.", fb: "A half turn would put the image in the opposite corner from where it is drawn." },
+        { t: noneT, fb: "The combined picture does have a symmetry; picture folding it along the slanted line through the origin." }
+      ];
+      expl = "The image is the mirror image of the shape across the slanted line y = x, so the combined picture folds exactly onto itself along that line.";
+    } else if (mode === "vert") {
+      if (Math.max(A[0][0], A[1][0], A[2][0]) > 4) continue;
+      B = A.map(function (p) { return [-2 - p[0], p[1]]; });
+      corrT = "The shape and its image have line symmetry across the line x = -1.";
+      foils = [
+        { t: "The shape and its image have line symmetry across the y-axis.", fb: "The y-axis is one unit to the right of the true mirror line; average a vertex with its image." },
+        { t: "The shape and its image have rotation symmetry of order 2 about the origin.", fb: "A half turn would flip the image top to bottom as well; here it sits at the same heights as the shape." },
+        { t: noneT, fb: "The combined picture does have a symmetry; picture folding it along the vertical line between the two shapes." }
+      ];
+      expl = "The image is the mirror image of the shape across the vertical line x = -1, which runs halfway between them, so the combined picture folds exactly onto itself along that line.";
+    } else if (mode === "pt") {
+      B = A.map(function (p) { return [2 - p[0], 2 - p[1]]; });
+      corrT = "The shape and its image have rotation symmetry of order 2 about the point (1, 1).";
+      foils = [
+        { t: "The shape and its image have rotation symmetry of order 2 about the origin.", fb: "The centre of the half turn is the point halfway between the shape and its image, which is (1, 1), not the origin." },
+        { t: "The shape and its image have line symmetry across the line y = x.", fb: "Folding there would flip the shape's handedness; the image is a turned copy, not a flipped one." },
+        { t: noneT, fb: "The combined picture does have a symmetry; picture turning it a half turn about the point between the two shapes." }
+      ];
+      expl = "The image is the shape turned a half turn about the point (1, 1), so the combined picture matches itself after a half turn about that point, which is rotation symmetry of order 2.";
+    } else {
+      B = A.map(function (p) { return [-p[1], p[0]]; });
+      corrT = noneT;
+      foils = [
+        { t: "The shape and its image have rotation symmetry of order 4 about the origin.", fb: "A quarter turn moves the shape to the image, but the next quarter turn would need two more copies that are not shown." },
+        { t: "The shape and its image have line symmetry across the line y = x.", fb: "Folding there would flip the shape's handedness; the image is a turned copy, not a flipped one." },
+        { t: "The shape and its image have rotation symmetry of order 2 about the origin.", fb: "A half turn about the origin would put the image in the opposite corner from where it is drawn." }
+      ];
+      expl = "The image is the shape turned a quarter turn about the origin. With only one image shown, the combined picture does not fold onto itself, and no turn smaller than a full turn maps it onto itself.";
+    }
+    var inGrid = A.concat(B).every(function (p) { return p[0] >= -6 && p[0] <= 6 && p[1] >= -6 && p[1] <= 6; });
+    if (!inGrid) continue;
+    if (key(A) === key(B)) continue;
+    var foilBad = FOILMAPS.some(function (f) { return pairKept(f, A, B); });
+    if (mode === "qtr" && foilBad) continue;
+    if (mode !== "qtr") {
+      var corrMap = mode === "diag" ? FOILMAPS[2] : mode === "vert" ? function (p) { return [-2 - p[0], p[1]]; } : function (p) { return [2 - p[0], 2 - p[1]]; };
+      if (!pairKept(corrMap, A, B)) continue;
+    }
+    var cenA = [(A[0][0] + A[1][0] + A[2][0]) / 3, (A[0][1] + A[1][1] + A[2][1]) / 3];
+    var cenB = [(B[0][0] + B[1][0] + B[2][0]) / 3, (B[0][1] + B[1][1] + B[2][1]) / 3];
+    var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+      shapes: [{ pts: A, fill: FIG_SHADE }, { pts: B, fill: "#ffffff" }],
+      labels: [{ p: cenA, str: "Shape", size: 12, bold: true }, { p: cenB, str: "Image", size: 12, bold: true }],
+      aria: "A shape and its image on a grid" });
+    var q = mcq("A shape and its image after a transformation are shown on the grid. Which statement describes the symmetry of the combined picture (the shape and its image together)?",
+      { t: corrT, fb: "Correct. " + expl }, foils,
+      expl + " So the statement is: <b>" + corrT + "</b>",
+      { mode: "arising-" + mode, A: A.join(";"), B: B.join(";") });
+    q.figure = grid;
+    return q;
+  }
+  var qf = mcq("A shape and its image after a transformation are shown on the grid. Which statement describes the symmetry of the combined picture (the shape and its image together)?",
+    { t: "The shape and its image have line symmetry across the line y = x.", fb: "Correct." },
+    [{ t: "The shape and its image have line symmetry across the y-axis.", fb: "The image sits across the slanted line y = x." }, { t: "The shape and its image have rotation symmetry of order 2 about the origin.", fb: "A half turn would put the image in the opposite corner." }, { t: "The shape and its image have no line or rotation symmetry.", fb: "The combined picture does fold onto itself along y = x." }],
+    "The image is the mirror image of the shape across the slanted line y = x. So the statement is: <b>The shape and its image have line symmetry across the line y = x.</b>", { mode: "arising-diag", A: "1,1;4,1;1,3" });
+  qf.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[1, 1], [4, 1], [1, 3]], fill: FIG_SHADE }, { pts: [[1, 1], [1, 4], [3, 1]], fill: "#ffffff" }], labels: [{ p: [2, 1.7], str: "Shape", size: 12, bold: true }, { p: [1.7, 2], str: "Image", size: 12, bold: true }], aria: "A shape and its image on a grid" });
+  return qf;
+}, ["Treat the shape and its image as one picture, then test folds and turns on the whole picture.", "Look at where the image sits compared with the shape: mirrored sideways, mirrored across a slanted line, or turned."]);
+
+// LEVELBASIS: u7-complete-pair=complete a shape across a line of symmetry by giving the mirror images of two vertices (10.9)
+E("u7-complete-pair", 7, ["10.9"], 2, "gen", function () {
+  for (var att = 0; att < 300; att++) {
+    var vert = Math.random() < 0.6;
+    var m = ri(-1, 2);
+    var d1 = ri(1, 3), d2 = ri(1, 3);
+    if (d1 === d2) continue;
+    var y1 = ri(-3, 3), y2 = ri(-3, 3);
+    if (Math.abs(y1 - y2) < 2) continue;
+    var P, Q, Pp, Qp, half;
+    if (vert) {
+      P = [m - d1, y1]; Q = [m - d2, y2];
+      Pp = [2 * m - P[0], P[1]]; Qp = [2 * m - Q[0], Q[1]];
+      var yTop = Math.max(y1, y2) + ri(1, 2), yBot = Math.min(y1, y2) - ri(1, 2);
+      if (yTop > 6 || yBot < -6) continue;
+      half = [[m, yTop], P, Q, [m, yBot]];
+    } else {
+      P = [y1, m - d1]; Q = [y2, m - d2];
+      Pp = [P[0], 2 * m - P[1]]; Qp = [Q[0], 2 * m - Q[1]];
+      var xTop = Math.max(y1, y2) + ri(1, 2), xBot = Math.min(y1, y2) - ri(1, 2);
+      if (xTop > 6 || xBot < -6) continue;
+      half = [[xTop, m], P, Q, [xBot, m]];
+    }
+    function stmt(p, q2) { return "P' is at " + u7Coord(p) + " and Q' is at " + u7Coord(q2) + "."; }
+    var corrT = stmt(Pp, Qp);
+    var swapT = stmt(Qp, Pp);
+    var shiftP = vert ? [Pp[0], Pp[1] + 1] : [Pp[0] + 1, Pp[1]];
+    var shiftT = stmt(shiftP, Qp);
+    var axisP = vert ? [-P[0], P[1]] : [P[0], -P[1]];
+    var axisT = stmt(axisP, Qp);
+    if (m === 0) axisT = stmt(Pp, vert ? [Qp[0], Qp[1] - 1] : [Qp[0] - 1, Qp[1]]);
+    if (new Set([corrT, swapT, shiftT, axisT]).size < 4) continue;
+    var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+      lines: vert ? [{ a: [m, -6], b: [m, 6], dash: true, w: 2 }] : [{ a: [-6, m], b: [6, m], dash: true, w: 2 }],
+      shapes: [{ pts: half, fill: FIG_SHADE }],
+      marks: [{ p: P, label: "P", dx: -12, dy: 0 }, { p: Q, label: "Q", dx: -12, dy: 0 }],
+      aria: "Half of a shape on a grid with a dashed line of symmetry" });
+    var sol = vert
+      ? "P" + u7Coord(P) + " is " + fmt(d1) + " units to the left of the line \\(x = " + fmt(m) + "\\), so P' is " + fmt(d1) + " units to the right at the same height: \\[ \\begin{aligned} P' &= " + u7Coord(Pp) + " \\end{aligned} \\] Q" + u7Coord(Q) + " is " + fmt(d2) + " units to the left of the line, so Q' is " + fmt(d2) + " units to the right: \\[ \\begin{aligned} Q' &= " + u7Coord(Qp) + " \\end{aligned} \\] So the mirror images are: <b>" + corrT + "</b>"
+      : "P" + u7Coord(P) + " is " + fmt(d1) + " units below the line \\(y = " + fmt(m) + "\\), so P' is " + fmt(d1) + " units above in the same column: \\[ \\begin{aligned} P' &= " + u7Coord(Pp) + " \\end{aligned} \\] Q" + u7Coord(Q) + " is " + fmt(d2) + " units below the line, so Q' is " + fmt(d2) + " units above: \\[ \\begin{aligned} Q' &= " + u7Coord(Qp) + " \\end{aligned} \\] So the mirror images are: <b>" + corrT + "</b>";
+    var q = mcq("The diagram shows half of a shape on a grid, with a dashed line of symmetry. Vertices P and Q of the half shape are marked. Which statement gives the mirror images P' and Q' that complete the shape?",
+      { t: corrT, fb: "Correct. Each point sits the same distance on the other side of the dashed line." },
+      [
+        { t: swapT, fb: "Those are the right two points, but they are assigned to the wrong vertices; P' belongs with P." },
+        { t: shiftT, fb: "P' is shifted one unit along the line; its distance across the line is right but its height must match P." },
+        { t: axisT, fb: m === 0 ? "Q' is shifted one unit along the line; its distance across the line is right but its position must match Q." : "P' there is mirrored across the axis instead of across the dashed line; use the dashed line's position." }
+      ], sol, { mode: vert ? "complete-pair-vert" : "complete-pair-horiz", P: P.join(","), Q: Q.join(","), Pp: Pp.join(","), Qp: Qp.join(","), m: m });
+    q.figure = grid;
+    return q;
+  }
+  var qf = mcq("The diagram shows half of a shape on a grid, with a dashed line of symmetry. Vertices P and Q of the half shape are marked. Which statement gives the mirror images P' and Q' that complete the shape?",
+    { t: "P' is at (2, 1) and Q' is at (3, -2).", fb: "Correct." },
+    [{ t: "P' is at (3, -2) and Q' is at (2, 1).", fb: "The points are assigned to the wrong vertices." }, { t: "P' is at (2, 2) and Q' is at (3, -2).", fb: "P' is shifted one unit along the line." }, { t: "P' is at (2, 1) and Q' is at (3, -1).", fb: "Q' is shifted one unit along the line." }],
+    "P is 2 units left of the y-axis, so P' is (2, 1); Q is 3 units left, so Q' is (3, -2). So the mirror images are: <b>P' is at (2, 1) and Q' is at (3, -2).</b>", { mode: "complete-pair-vert", P: "-2,1", Q: "-3,-2", Pp: "2,1", Qp: "3,-2", m: 0 });
+  qf.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, lines: [{ a: [0, -6], b: [0, 6], dash: true, w: 2 }], shapes: [{ pts: [[0, 3], [-2, 1], [-3, -2], [0, -4]], fill: FIG_SHADE }], marks: [{ p: [-2, 1], label: "P", dx: -12, dy: 0 }, { p: [-3, -2], label: "Q", dx: -12, dy: 0 }], aria: "Half of a shape on a grid with a dashed line of symmetry" });
+  return qf;
+}, ["Count how far each marked vertex is from the dashed line; each mirror point is the same distance on the other side.", "Mirror the two vertices one at a time, keeping each one's position along the line."]);
+
+// LEVELBASIS: u7-rotate-pair=rotate a triangle 90 degrees about a vertex and give the images of both other vertices (10.10)
+E("u7-rotate-pair", 7, ["10.10"], 2, "gen", function () {
+  var NAMES = ["A", "B", "C"];
+  for (var att = 0; att < 300; att++) {
+    var V = [ri(-3, 3), ri(-3, 3)];
+    var pts = [V];
+    var ok = true;
+    for (var i = 0; i < 2 && ok; i++) {
+      var cand = null;
+      for (var t = 0; t < 60 && !cand; t++) {
+        var p = [V[0] + ri(-4, 4), V[1] + ri(-4, 4)];
+        var dist = Math.abs(p[0] - V[0]) + Math.abs(p[1] - V[1]);
+        if (dist < 3) continue;
+        if (pts.some(function (q2) { return q2[0] === p[0] && q2[1] === p[1]; })) continue;
+        cand = p;
+      }
+      if (!cand) { ok = false; break; }
+      pts.push(cand);
+    }
+    if (!ok) continue;
+    var area = Math.abs((pts[1][0] - pts[0][0]) * (pts[2][1] - pts[0][1]) - (pts[2][0] - pts[0][0]) * (pts[1][1] - pts[0][1]));
+    if (area < 4) continue;
+    var cw = Math.random() < 0.5;
+    function rot(p) {
+      var dx = p[0] - V[0], dy = p[1] - V[1];
+      return cw ? [V[0] + dy, V[1] - dx] : [V[0] - dy, V[1] + dx];
+    }
+    function rotW(p) {
+      var dx = p[0] - V[0], dy = p[1] - V[1];
+      return cw ? [V[0] - dy, V[1] + dx] : [V[0] + dy, V[1] - dx];
+    }
+    var imgs = pts.map(rot), wrongs = pts.map(rotW);
+    var allIn = imgs.concat(wrongs).every(function (p) { return p[0] >= -6 && p[0] <= 6 && p[1] >= -6 && p[1] <= 6; });
+    if (!allIn) continue;
+    var others = [0, 1, 2].filter(function (i) { return pts[i] !== V; });
+    var iX = others[0], iY = others[1];
+    function stmt(px, py) { return NAMES[iX] + "' is at " + u7Coord(px) + " and " + NAMES[iY] + "' is at " + u7Coord(py) + "."; }
+    var corrT = stmt(imgs[iX], imgs[iY]);
+    var dBoth = stmt(wrongs[iX], wrongs[iY]);
+    var dMix1 = stmt(imgs[iX], wrongs[iY]);
+    var dMix2 = stmt(wrongs[iX], imgs[iY]);
+    if (new Set([corrT, dBoth, dMix1, dMix2]).size < 4) continue;
+    var dirW = cw ? "clockwise" : "counterclockwise";
+    function step(i) {
+      var dx = pts[i][0] - V[0], dy = pts[i][1] - V[1];
+      var parts = [];
+      if (dx !== 0) parts.push(fmt(Math.abs(dx)) + (dx > 0 ? " to the right" : " to the left"));
+      if (dy !== 0) parts.push(fmt(Math.abs(dy)) + (dy > 0 ? " up" : " down"));
+      return NAMES[i] + " sits " + parts.join(" and ") + " from " + NAMES[0] + "; the 90° " + dirW + " turn about " + NAMES[0] + " sends it to " + NAMES[i] + "' at " + u7Coord(imgs[i]) + ".";
+    }
+    var sol = "Rotate each vertex about " + NAMES[0] + ". " + step(iX) + " " + step(iY) + " So the images are: <b>" + corrT + "</b>";
+    var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+      shapes: [{ pts: pts, fill: FIG_SHADE }],
+      marks: pts.map(function (p, i) { return { p: p, label: NAMES[i] }; }),
+      aria: "A triangle ABC on a grid" });
+    var q = mcq("Triangle ABC has vertices A" + u7Coord(pts[0]) + ", B" + u7Coord(pts[1]) + " and C" + u7Coord(pts[2]) + ". The triangle is rotated 90° " + dirW + " about vertex " + NAMES[pts.indexOf(V)] + ". Which statement gives the images of vertices " + NAMES[iX] + " and " + NAMES[iY] + "?",
+      { t: corrT, fb: "Correct. Each vertex turns a quarter turn about " + NAMES[pts.indexOf(V)] + ", staying the same distance from it." },
+      [
+        { t: dBoth, fb: "Both vertices there are turned the wrong way; a " + dirW + " turn swaps the run and the rise and flips one sign." },
+        { t: dMix1, fb: NAMES[iX] + "' is right, but " + NAMES[iY] + "' is turned the wrong way; use the same turning direction for both." },
+        { t: dMix2, fb: NAMES[iY] + "' is right, but " + NAMES[iX] + "' is turned the wrong way; use the same turning direction for both." }
+      ], sol, { mode: "rotate-pair", cw: cw, pivot: NAMES[pts.indexOf(V)], pts: pts.join(";"), imgs: imgs.join(";") });
+    q.figure = grid;
+    return q;
+  }
+  var qf = mcq("Triangle ABC has vertices A(-2, 1), B(1, 1) and C(1, 3). The triangle is rotated 90° clockwise about vertex B. Which statement gives the images of vertices A and C?",
+    { t: "A' is at (1, 4) and C' is at (3, 1).", fb: "Correct." },
+    [{ t: "A' is at (1, -2) and C' is at (-1, 1).", fb: "Both vertices are turned the wrong way." }, { t: "A' is at (1, 4) and C' is at (-1, 1).", fb: "C' is turned the wrong way." }, { t: "A' is at (1, -2) and C' is at (3, 1).", fb: "A' is turned the wrong way." }],
+    "A is 3 left of B; a clockwise quarter turn about B sends that step to 3 up, so A' is (1, 4). C is 2 up from B, which becomes 2 right, so C' is (3, 1). So the images are: <b>A' is at (1, 4) and C' is at (3, 1).</b>", { mode: "rotate-pair", cw: true, pivot: "B", pts: "-2,1;1,1;1,3", imgs: "1,4;1,1;3,1" });
+  qf.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[-2, 1], [1, 1], [1, 3]], fill: FIG_SHADE }], marks: [{ p: [-2, 1], label: "A" }, { p: [1, 1], label: "B" }, { p: [1, 3], label: "C" }], aria: "A triangle ABC on a grid" });
+  return qf;
+}, ["The pivot vertex stays fixed; work out each other vertex's step from the pivot and turn that step a quarter turn.", "A clockwise quarter turn sends a step (right a, up b) to (right b, down a); counterclockwise sends it to (left b, up a)."]);
+
+// LEVELBASIS: u7-medallion-symmetry=state the lines of symmetry and the order and angle of rotation symmetry of a regular polygon medallion (10.11)
+E("u7-medallion-symmetry", 7, ["10.11"], 2, "gen", function () {
+  var n = pick([4, 5, 6, 8]);
+  var names = { 4: "square", 5: "pentagon", 6: "hexagon", 8: "octagon" };
+  var ang = 360 / n, dbl = 720 / n;
+  var cx = 115, cy = 95, R = 68, pts = [];
+  for (var i = 0; i < n; i++) { var a = (-90 + i * 360 / n) * Math.PI / 180; pts.push([cx + R * Math.cos(a), cy + R * Math.sin(a)]); }
+  var body = u7Poly(pts, FIG_SHADE);
+  pts.forEach(function (p) { body += '<circle cx="' + (Math.round(p[0] * 10) / 10) + '" cy="' + (Math.round(p[1] * 10) / 10) + '" r="4" fill="' + FIG_INK + '"/>'; });
+  body += '<circle cx="' + cx + '" cy="' + cy + '" r="4" fill="' + FIG_INK + '"/>';
+  var fig = u7Svg(230, 190, body, "A regular polygon medallion with a dot at each corner");
+  var corrT = "It has " + fmt(n) + " lines of symmetry, and rotation symmetry of order " + fmt(n) + " with angle " + fmt(ang) + "°.";
+  var q = mcq("A medallion design is based on a regular " + names[n] + ": identical sections meet at the centre, with a dot at each corner of the " + names[n] + ", as shown. Which statement describes the symmetry of the design correctly?",
+    { t: corrT, fb: "Correct. A regular shape with " + fmt(n) + " corners has " + fmt(n) + " fold lines and turns in " + fmt(n) + " equal steps." },
+    [
+      { t: "It has " + fmt(n) + " lines of symmetry, and rotation symmetry of order " + fmt(n) + " with angle " + fmt(dbl) + "°.", fb: "The angle is 360 divided by the order, and 360 divided by " + fmt(n) + " is " + fmt(ang) + "; " + fmt(dbl) + " is the corner angle doubled or two steps at once." },
+      { t: "It has " + fmt(2 * n) + " lines of symmetry, and rotation symmetry of order " + fmt(n) + " with angle " + fmt(ang) + "°.", fb: "A regular " + names[n] + " has exactly " + fmt(n) + " fold lines: one through each corner and one through each side's midpoint, counted once each." },
+      { t: "It has " + fmt(n) + " lines of symmetry, but no rotation symmetry.", fb: "It also turns onto itself; one section moving to the next section's place is a matching turn." }
+    ],
+    "A regular " + names[n] + " has " + fmt(n) + " corners, giving " + fmt(n) + " lines of symmetry, and it matches itself " + fmt(n) + " times in a full turn: \\[ \\begin{aligned} 360° \\div " + fmt(n) + " &= " + fmt(ang) + "° \\end{aligned} \\] So the design has <b>" + fmt(n) + " lines of symmetry, and rotation symmetry of order " + fmt(n) + " with angle " + fmt(ang) + "°</b>.",
+    { mode: "medallion", n: n, ang: ang });
+  q.figure = fig;
+  return q;
+}, ["For a regular shape, the number of corners gives both the number of fold lines and the order of rotation.", "Divide 360 degrees by the order to get the angle of rotation."]);
+
+// LEVELBASIS: u7-complete-new-rules=complete a transformation under the rule (x, y) to (y, x), a half turn about a point, or a quarter turn about the origin, and state the symmetry of the combined picture (10.12)
+E("u7-complete-new-rules", 7, ["10.12"], 2, "gen", function () {
+  var AOPTS = [
+    [[1, 1], [4, 1], [1, 3]],
+    [[1, 2], [4, 1], [2, 4]],
+    [[1, 1], [3, 2], [2, 5]],
+    [[2, 2], [5, 1], [1, 4]]
+  ];
+  function key(pts) { return pts.map(function (p) { return p[0] + "," + p[1]; }).sort().join(";"); }
+  function pairKept(f, A, B) {
+    var fA = key(A.map(f)), fB = key(B.map(f));
+    return (fA === key(A) && fB === key(B)) || (fA === key(B) && fB === key(A));
+  }
+  var FOILMAPS = [
+    function (p) { return [-p[0], p[1]]; },
+    function (p) { return [p[0], -p[1]]; },
+    function (p) { return [p[1], p[0]]; },
+    function (p) { return [-p[1], -p[0]]; },
+    function (p) { return [-p[0], -p[1]]; }
+  ];
+  for (var att = 0; att < 300; att++) {
+    var A = pick(AOPTS).map(function (p) { return p.slice(); });
+    var mode = pick(["diag", "pt", "qtr"]);
+    var tr, trAlt, transWord, ruleTxt, endCorr, endWrong, ruleWords, symNote;
+    if (mode === "diag") {
+      tr = function (p) { return [p[1], p[0]]; };
+      trAlt = function (p) { return [-p[0], p[1]]; };
+      transWord = "reflected across the line y = x";
+      ruleTxt = "\\((x, y) \\to (y, x)\\)";
+      ruleWords = "swap the coordinates";
+      endCorr = "and the combined picture has line symmetry across the line y = x";
+      endWrong = "and the combined picture has rotation symmetry of order 2 about the origin";
+      symNote = "The image is the mirror image of the triangle across the line y = x, so the combined picture folds onto itself along that line.";
+    } else if (mode === "pt") {
+      tr = function (p) { return [2 - p[0], 2 - p[1]]; };
+      trAlt = function (p) { return [-p[0], -p[1]]; };
+      transWord = "rotated 180° about the point (1, 1)";
+      ruleTxt = "\\((x, y) \\to (2 - x, 2 - y)\\)";
+      ruleWords = "subtract each coordinate from 2";
+      endCorr = "and the combined picture has rotation symmetry of order 2 about the point (1, 1)";
+      endWrong = "and the combined picture has line symmetry across the line y = x";
+      symNote = "The image is the triangle turned a half turn about (1, 1), so the combined picture has rotation symmetry of order 2 about that point.";
+    } else {
+      tr = function (p) { return [-p[1], p[0]]; };
+      trAlt = function (p) { return [p[1], -p[0]]; };
+      transWord = "rotated 90° counterclockwise about the origin";
+      ruleTxt = "\\((x, y) \\to (-y, x)\\)";
+      ruleWords = "swap the coordinates and negate the new x-coordinate";
+      endCorr = "and the combined picture has no line or rotation symmetry";
+      endWrong = "and the combined picture has rotation symmetry of order 4 about the origin";
+      symNote = "With only one image shown, the combined picture does not fold onto itself, and no turn smaller than a full turn maps it onto itself.";
+    }
+    var img = A.map(tr), alt = A.map(trAlt);
+    var inGrid = img.concat(alt).every(function (p) { return p[0] >= -6 && p[0] <= 6 && p[1] >= -6 && p[1] <= 6; });
+    if (!inGrid) continue;
+    if (img[0][0] === A[0][0] && img[0][1] === A[0][1]) continue;
+    if (mode === "qtr" && FOILMAPS.some(function (f) { return pairKept(f, A, img); })) continue;
+    var Bv = A[1], Bimg = img[1], Balt = alt[1];
+    function stmt(p, end) { return "B' is at " + u7Coord(p) + ", " + end + "."; }
+    var corrT = stmt(Bimg, endCorr);
+    var d1 = stmt(Balt, endCorr);
+    var d2 = stmt(Bimg, endWrong);
+    var d3 = stmt(Balt, endWrong);
+    if (new Set([corrT, d1, d2, d3]).size < 4) continue;
+    var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+      shapes: [{ pts: A, fill: FIG_SHADE }],
+      marks: [{ p: A[0], label: "A" }, { p: A[1], label: "B" }, { p: A[2], label: "C" }, { p: img[0], label: "A'" }],
+      aria: "A triangle ABC and the image of vertex A on a grid" });
+    var sol = "The rule is " + ruleTxt + ": " + ruleWords + ". Applying it to B" + u7Coord(Bv) + " gives \\[ \\begin{aligned} B' &= " + u7Coord(Bimg) + " \\end{aligned} \\] " + symNote + " So the statement is: <b>" + corrT + "</b>";
+    var q = mcq("Triangle ABC has vertices A" + u7Coord(A[0]) + ", B" + u7Coord(A[1]) + " and C" + u7Coord(A[2]) + ". It is " + transWord + ". The image of A is A' at " + u7Coord(img[0]) + ", as shown. Which statement correctly completes the transformation and describes the symmetry of the combined picture?",
+      { t: corrT, fb: "Correct. The rule sends B to " + u7Coord(Bimg) + ", and the combined picture has the stated symmetry." },
+      [
+        { t: d1, fb: "That point comes from the wrong rule; check it against the given image A' at " + u7Coord(img[0]) + "." },
+        { t: d2, fb: "B' is right, but the symmetry claim is not; test the combined picture with folds and turns." },
+        { t: d3, fb: "Both parts are off: the point comes from the wrong rule, and the symmetry claim does not fit the picture." }
+      ], sol, { mode: "complete-new-" + mode, A: A.join(";"), Bimg: Bimg.join(",") });
+    q.figure = grid;
+    return q;
+  }
+  var qf = mcq("Triangle ABC has vertices A(1, 1), B(4, 1) and C(1, 3). It is reflected across the line y = x. The image of A is A' at (1, 1), as shown. Which statement correctly completes the transformation and describes the symmetry of the combined picture?",
+    { t: "B' is at (1, 4), and the combined picture has line symmetry across the line y = x.", fb: "Correct." },
+    [{ t: "B' is at (-4, 1), and the combined picture has line symmetry across the line y = x.", fb: "That point comes from the wrong rule." }, { t: "B' is at (1, 4), and the combined picture has rotation symmetry of order 2 about the origin.", fb: "The symmetry claim is not right." }, { t: "B' is at (-4, 1), and the combined picture has rotation symmetry of order 2 about the origin.", fb: "Both parts are off." }],
+    "The rule is \\((x, y) \\to (y, x)\\): swap the coordinates. Applying it to B(4, 1) gives B' at (1, 4). The combined picture folds onto itself along y = x. So the statement is: <b>B' is at (1, 4), and the combined picture has line symmetry across the line y = x.</b>", { mode: "complete-new-diag", A: "1,1;4,1;1,3", Bimg: "1,4" });
+  qf.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[1, 1], [4, 1], [1, 3]], fill: FIG_SHADE }], marks: [{ p: [1, 1], label: "A" }, { p: [4, 1], label: "B" }, { p: [1, 3], label: "C" }, { p: [1, 1], label: "A'" }], aria: "A triangle ABC and the image of vertex A on a grid" });
+  return qf;
+}, ["Use the given image A' to confirm the rule, then apply the same rule to B.", "After completing the image, treat the triangle and its image as one picture and test its folds and turns."]);
+
+// LEVELBASIS: u7-translation-set=translate a shape by an arrow rule and give the full set of image vertices (10.13)
+E("u7-translation-set", 7, ["10.13"], 2, "gen", function () {
+  for (var att = 0; att < 300; att++) {
+    var dx = ri(1, 3) * pick([-1, 1]), dy = ri(1, 3) * pick([-1, 1]);
+    if (Math.abs(dx) === Math.abs(dy)) continue;
+    var pts = [];
+    var ok = true;
+    for (var i = 0; i < 3; i++) {
+      var p = [ri(-3, 2), ri(-3, 2)];
+      if (pts.some(function (q2) { return q2[0] === p[0] && q2[1] === p[1]; })) { ok = false; break; }
+      pts.push(p);
+    }
+    if (!ok) continue;
+    var area = Math.abs((pts[1][0] - pts[0][0]) * (pts[2][1] - pts[0][1]) - (pts[2][0] - pts[0][0]) * (pts[1][1] - pts[0][1]));
+    if (area < 2) continue;
+    function shift(sx, sy) { return pts.map(function (p) { return [p[0] + sx, p[1] + sy]; }); }
+    var img = shift(dx, dy), flipX = shift(-dx, dy), flipY = shift(dx, -dy), swap = shift(dy, dx);
+    var allIn = img.concat(flipX, flipY, swap).every(function (p) { return p[0] >= -6 && p[0] <= 6 && p[1] >= -6 && p[1] <= 6; });
+    if (!allIn) continue;
+    function stmt(im) { return "A' is at " + u7Coord(im[0]) + ", B' is at " + u7Coord(im[1]) + ", and C' is at " + u7Coord(im[2]) + "."; }
+    var corrT = stmt(img), d1 = stmt(flipX), d2 = stmt(flipY), d3 = stmt(swap);
+    if (new Set([corrT, d1, d2, d3]).size < 4) continue;
+    var hArrow = "", vArrow = "", i;
+    for (i = 0; i < Math.abs(dx); i++) hArrow += dx > 0 ? "→" : "←";
+    for (i = 0; i < Math.abs(dy); i++) vArrow += dy > 0 ? "↑" : "↓";
+    var rule = hArrow + ", " + vArrow;
+    var words = (dx > 0 ? "right " : "left ") + fmt(Math.abs(dx)) + " and " + (dy > 0 ? "up " : "down ") + fmt(Math.abs(dy));
+    var sol = "The rule is \\((x, y) \\to (x + (" + fmt(dx) + "), y + (" + fmt(dy) + "))\\), so: \\[ \\begin{aligned} A' &= (" + fmt(pts[0][0]) + (dx >= 0 ? " + " : " - ") + fmt(Math.abs(dx)) + ", " + fmt(pts[0][1]) + (dy >= 0 ? " + " : " - ") + fmt(Math.abs(dy)) + ") = " + u7Coord(img[0]) + " \\\\ B' &= " + u7Coord(img[1]) + " \\\\ C' &= " + u7Coord(img[2]) + " \\end{aligned} \\] So the image vertices are: <b>" + corrT + "</b>";
+    var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+      shapes: [{ pts: pts, fill: FIG_SHADE }],
+      marks: [{ p: pts[0], label: "A" }, { p: pts[1], label: "B" }, { p: pts[2], label: "C" }],
+      aria: "A triangle ABC on a grid" });
+    var q = mcq("A shape has vertices A" + u7Coord(pts[0]) + ", B" + u7Coord(pts[1]) + " and C" + u7Coord(pts[2]) + ". It is translated by the rule " + rule + ", which means slide " + words + ". Which statement gives the coordinates of all three image vertices?",
+      { t: corrT, fb: "Correct. Every vertex slides " + words + "." },
+      [
+        { t: d1, fb: "Those images slide the wrong way left to right; the arrows point " + (dx > 0 ? "right" : "left") + "." },
+        { t: d2, fb: "Those images slide the wrong way up and down; the arrows point " + (dy > 0 ? "up" : "down") + "." },
+        { t: d3, fb: "Those images swap the two slide amounts; the sideways slide is " + fmt(Math.abs(dx)) + " and the vertical slide is " + fmt(Math.abs(dy)) + "." }
+      ], sol, { mode: "translation-set", dx: dx, dy: dy, pts: pts.join(";"), img: img.join(";") });
+    q.figure = grid;
+    return q;
+  }
+  var qf = mcq("A shape has vertices A(-2, 1), B(1, 1) and C(0, 3). It is translated by the rule →→, ↑, which means slide right 2 and up 1. Which statement gives the coordinates of all three image vertices?",
+    { t: "A' is at (0, 2), B' is at (3, 2), and C' is at (2, 4).", fb: "Correct." },
+    [{ t: "A' is at (-4, 2), B' is at (-1, 2), and C' is at (-2, 4).", fb: "Those images slide the wrong way left to right." }, { t: "A' is at (0, 0), B' is at (3, 0), and C' is at (2, 2).", fb: "Those images slide the wrong way up and down." }, { t: "A' is at (-1, 3), B' is at (2, 3), and C' is at (1, 5).", fb: "Those images swap the two slide amounts." }],
+    "Add 2 to each x-coordinate and 1 to each y-coordinate. So the image vertices are: <b>A' is at (0, 2), B' is at (3, 2), and C' is at (2, 4).</b>", { mode: "translation-set", dx: 2, dy: 1, pts: "-2,1;1,1;0,3", img: "0,2;3,2;2,4" });
+  qf.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[-2, 1], [1, 1], [0, 3]], fill: FIG_SHADE }], marks: [{ p: [-2, 1], label: "A" }, { p: [1, 1], label: "B" }, { p: [0, 3], label: "C" }], aria: "A triangle ABC on a grid" });
+  return qf;
+}, ["Count the arrows each way: right or left arrows change x, up or down arrows change y.", "Apply the same slide to every vertex; the shape does not turn or flip."]);
+
+// LEVELBASIS: u7-choose-similar-drawing=choose which of four pictured triangles is similar to the original and state its scale factor (10.14)
+E("u7-choose-similar-drawing", 7, ["10.14"], 2, "gen", function () {
+  function triOK(s) {
+    return s[0] < s[1] + s[2] && s[1] < s[0] + s[2] && s[2] < s[0] + s[1];
+  }
+  for (var att = 0; att < 400; att++) {
+    var base = pick([[3, 4, 5], [5, 5, 6], [5, 5, 8], [6, 8, 10]]);
+    var sc = pick([1, 2]);
+    var orig = base.map(function (s) { return s * sc; });
+    var k = pick([1.5, 2, 2.5]);
+    var good = orig.map(function (s) { return Math.round(s * k * 10) / 10; });
+    if (Math.max.apply(null, good) > 45) continue;
+    var cands = [{ sides: good, good: true }];
+    var usedMods = {};
+    var built = true;
+    for (var j = 0; j < 3; j++) {
+      var idx = j % 3, delta = pick([-2, -1, 1, 2]);
+      var mod = good.slice(); mod[idx] = Math.round((mod[idx] + delta) * 10) / 10;
+      var mk = mod.join(",");
+      if (mod[idx] <= 0 || !triOK(mod) || usedMods[mk] || mk === good.join(",")) { built = false; break; }
+      usedMods[mk] = true;
+      cands.push({ sides: mod, good: false });
+    }
+    if (!built) continue;
+    cands = shuffle(cands);
+    var goodIdx = cands.findIndex(function (c) { return c.good; });
+    var letters = ["A", "B", "C", "D"];
+    function drawTri(sides, x0, y0, w, h) {
+      var P = u7FitTri(sides, x0, y0, w, h);
+      return u7Poly(P, "#ffffff") + solSideLabels(P, [sides[2], sides[0], sides[1]], " cm");
+    }
+    var body = drawTri(orig, 97, 12, 150, 74) + u7T(172, 100, "Original", 12, true);
+    cands.forEach(function (c, i) {
+      body += u7T(46 + i * 84, 112, letters[i], 13, true);
+      body += drawTri(c.sides, 6 + i * 84, 118, 76, 58);
+    });
+    var fig = u7Svg(345, 186, body, "An original triangle and four candidate triangles labelled A to D");
+    var corrT = "Drawing " + letters[goodIdx] + ", with scale factor " + fmt(k) + ".";
+    var inv = Math.round(100 / k) / 100;
+    var otherIdx = [0, 1, 2, 3].filter(function (i) { return i !== goodIdx; });
+    var d1 = "Drawing " + letters[goodIdx] + ", with scale factor " + fmt(inv) + ".";
+    var d2 = "Drawing " + letters[otherIdx[0]] + ", with scale factor " + fmt(k) + ".";
+    var d3 = "Drawing " + letters[otherIdx[1]] + ", with scale factor " + fmt(k) + ".";
+    var q = mcq("The diagram shows a triangle and four drawings of triangles, A, B, C and D. Exactly one drawing shows a triangle similar to the original. Which drawing is it, and what is its scale factor?",
+      { t: corrT, fb: "Correct. Every side of drawing " + letters[goodIdx] + " is the original side multiplied by " + fmt(k) + "." },
+      [
+        { t: d1, fb: "The drawing is right, but the scale factor is image divided by original, not the other way around." },
+        { t: d2, fb: "That drawing has a side that breaks the ratio; check each of its sides against the original." },
+        { t: d3, fb: "That drawing has a side that breaks the ratio; check each of its sides against the original." }
+      ],
+      "For drawing " + letters[goodIdx] + ": \\[ \\begin{aligned} " + fmt(good[0]) + " \\div " + fmt(orig[0]) + " &= " + fmt(k) + " \\\\ " + fmt(good[1]) + " \\div " + fmt(orig[1]) + " &= " + fmt(k) + " \\\\ " + fmt(good[2]) + " \\div " + fmt(orig[2]) + " &= " + fmt(k) + " \\end{aligned} \\] All three ratios match, so it is similar with that scale factor. Each other drawing has one side that breaks the ratio. The similar drawing is: <b>" + corrT + "</b>",
+      { mode: "choose-similar", orig: orig.join(","), k: k, goodLetter: letters[goodIdx], candSides: cands.map(function (c) { return c.sides.join(","); }).join(";") });
+    q.figure = fig;
+    return q;
+  }
+  var qf = mcq("The diagram shows a triangle and four drawings of triangles, A, B, C and D. Exactly one drawing shows a triangle similar to the original. Which drawing is it, and what is its scale factor?",
+    { t: "Drawing B, with scale factor 2.", fb: "Correct." },
+    [{ t: "Drawing B, with scale factor 0.5.", fb: "The scale factor is image divided by original." }, { t: "Drawing A, with scale factor 2.", fb: "That drawing has a side that breaks the ratio." }, { t: "Drawing C, with scale factor 2.", fb: "That drawing has a side that breaks the ratio." }],
+    "For drawing B, the ratios are 6 ÷ 3 = 2, 8 ÷ 4 = 2 and 10 ÷ 5 = 2. The similar drawing is: <b>Drawing B, with scale factor 2.</b>", { mode: "choose-similar", orig: "3,4,5", k: 2, goodLetter: "B", candSides: "6,8,11;6,8,10;6,9,10;7,8,10" });
+  qf.figure = (function () {
+    function dt(sides, x0, y0, w, h) { var P = u7FitTri(sides, x0, y0, w, h); return u7Poly(P, "#ffffff") + solSideLabels(P, [sides[2], sides[0], sides[1]], " cm"); }
+    var body = dt([3, 4, 5], 97, 12, 150, 74) + u7T(172, 100, "Original", 12, true);
+    [[6, 8, 11], [6, 8, 10], [6, 9, 10], [7, 8, 10]].forEach(function (c, i) {
+      body += u7T(46 + i * 84, 112, ["A", "B", "C", "D"][i], 13, true) + dt(c, 6 + i * 84, 118, 76, 58);
+    });
+    return u7Svg(345, 186, body, "An original triangle and four candidate triangles labelled A to D");
+  })();
+  return qf;
+}, ["Divide each drawing's sides by the matching sides of the original; a similar drawing gives the same ratio three times.", "The scale factor is image side divided by original side."]);
+
+// LEVELBASIS: u7-plan-dimensions=use a stated scale to give both real dimensions of a rectangular room or garden from its scale diagram (10.16)
+E("u7-plan-dimensions", 7, ["10.16"], 2, "gen", function () {
+  var CTX = [
+    { place: "school garden", article: "a" },
+    { place: "classroom", article: "a" },
+    { place: "library reading room", article: "a" }
+  ];
+  var ctx = pick(CTX);
+  var per = pick([2, 3, 4, 5]);
+  var a = ri(6, 17) / 2, b = ri(6, 17) / 2;
+  if (a === b) b = b + 0.5;
+  var L = Math.round(a * per * 100) / 100, W = Math.round(b * per * 100) / 100;
+  var L2 = Math.round(a * (per + 1) * 100) / 100, W2 = Math.round(b * (per + 1) * 100) / 100;
+  var Ld = Math.round(a / per * 100) / 100, Wd = Math.round(b / per * 100) / 100;
+  function stmt(l, w) { return "The real length is " + fmt(l) + " m and the real width is " + fmt(w) + " m."; }
+  var corrT = stmt(L, W);
+  var body = u7Poly([[60, 42], [285, 42], [285, 128], [60, 128]], "#ffffff")
+    + u7T(172, 32, fmt(a) + " cm", 13, true)
+    + u7T(300, 89, fmt(b) + " cm", 13, true)
+    + u7T(172, 148, "Diagram (not to full size)", 11, false);
+  var fig = u7Svg(345, 158, body, "A rectangle on a scale diagram with its length and width labelled in centimetres");
+  var q = mcq("A scale diagram of " + ctx.article + " " + ctx.place + " uses the scale 1 cm represents " + fmt(per) + " m. On the diagram, the " + ctx.place + " is a rectangle measuring " + fmt(a) + " cm by " + fmt(b) + " cm. Which statement gives the real measurements of the " + ctx.place + "?",
+    { t: corrT, fb: "Correct. Each diagram centimetre stands for " + fmt(per) + " real metres, so multiply both measurements by " + fmt(per) + "." },
+    [
+      { t: stmt(W, L), fb: "Those are the right two numbers, but length and width are swapped; the length comes from the " + fmt(a) + " cm side." },
+      { t: stmt(L2, W2), fb: "That multiplies by " + fmt(per + 1) + "; the scale says 1 cm represents " + fmt(per) + " m." },
+      { t: stmt(Ld, Wd), fb: "That divides by the scale; a real measurement is bigger than its diagram measurement here, so multiply." }
+    ],
+    "Each centimetre on the diagram represents " + fmt(per) + " m, so multiply both diagram measurements by " + fmt(per) + ": \\[ \\begin{aligned} " + fmt(a) + " \\text{ cm} \\times " + fmt(per) + " &= " + fmt(L) + " \\text{ m} \\\\ " + fmt(b) + " \\text{ cm} \\times " + fmt(per) + " &= " + fmt(W) + " \\text{ m} \\end{aligned} \\] So the real measurements are: <b>" + corrT + "</b>",
+    { mode: "plan-dimensions", per: per, a: a, b: b, L: L, W: W });
+  q.figure = fig;
+  return q;
+}, ["The scale tells how many real metres each diagram centimetre stands for; multiply, do not divide.", "Work the length and the width separately, and keep them in the same order as the diagram."]);
+
+// LEVELBASIS: u7-proportional-triangles=decide whether a second triangle is proportional to the original and state the scale factor (10.18)
+E("u7-proportional-triangles", 7, ["10.18"], 2, "gen", function () {
+  function drawTri(sides, x0, y0, w, h) {
+    var P = u7FitTri(sides, x0, y0, w, h);
+    return u7Poly(P, "#ffffff") + solSideLabels(P, [sides[2], sides[0], sides[1]], " cm");
+  }
+  for (var att = 0; att < 300; att++) {
+    var orig = pick([[3, 4, 5], [5, 12, 13], [6, 8, 10], [5, 5, 6], [8, 15, 17]]);
+    var k = pick([1.5, 2, 2.5, 3]);
+    var img = orig.map(function (s) { return Math.round(s * k * 10) / 10; });
+    var prop = Math.random() < 0.5;
+    if (!prop) {
+      var adj = img.slice();
+      adj[2] = Math.round((adj[2] + pick([-2, -1, 1, 2])) * 10) / 10;
+      if (adj[2] <= 0) continue;
+      var tri = adj[0] < adj[1] + adj[2] && adj[1] < adj[0] + adj[2] && adj[2] < adj[0] + adj[1];
+      if (!tri) continue;
+      img = adj;
+    }
+    var ratios = img.map(function (s, i) { return Math.round(s / orig[i] * 100) / 100; });
+    var isProp = ratios[0] === ratios[1] && ratios[1] === ratios[2];
+    if (isProp !== prop) continue;
+    var body = drawTri(orig, 10, 16, 148, 132) + drawTri(img, 186, 16, 148, 132)
+      + u7T(84, 168, "Original", 12, true) + u7T(260, 168, "Second triangle", 12, true);
+    var fig = u7Svg(345, 180, body, "An original triangle and a second triangle with their side lengths labelled");
+    var corrT, distr, solBody;
+    if (prop) {
+      corrT = "It is proportional to the original, with scale factor " + fmt(k) + ".";
+      distr = [
+        { t: "It is proportional to the original, with scale factor " + fmt(Math.round(100 / k) / 100) + ".", fb: "That is the ratio the other way around; the scale factor is image divided by original." },
+        { t: "It is proportional to the original, with scale factor " + fmt(k + 1) + ".", fb: "Divide a pair of matching sides: " + fmt(img[0]) + " divided by " + fmt(orig[0]) + " is " + fmt(k) + ", not " + fmt(k + 1) + "." },
+        { t: "It is not proportional, because the side ratios do not match.", fb: "Check all three ratios before deciding; here they do match." }
+      ];
+      solBody = "The side lengths are in proportion, so the second triangle is an enlargement of the original.";
+    } else {
+      corrT = "It is not proportional, because the side ratios do not match.";
+      distr = [
+        { t: "It is proportional to the original, with scale factor " + fmt(ratios[0]) + ".", fb: "That ratio works for the first pair of sides only; check the third side as well." },
+        { t: "It is proportional to the original, with scale factor " + fmt(ratios[2]) + ".", fb: "That ratio works for the third pair of sides only; check the first side as well." },
+        { t: "It is not proportional, because the triangles have different angles.", fb: "The side ratios are the check here, and one ratio differs from the other two." }
+      ];
+      solBody = "Since the ratios are not all equal, the side lengths are not in proportion.";
+    }
+    var sol = "Divide each side of the second triangle by the matching side of the original: \\[ \\begin{aligned} " + fmt(img[0]) + " \\div " + fmt(orig[0]) + " &= " + fmt(ratios[0]) + " \\\\ " + fmt(img[1]) + " \\div " + fmt(orig[1]) + " &= " + fmt(ratios[1]) + " \\\\ " + fmt(img[2]) + " \\div " + fmt(orig[2]) + " &= " + fmt(ratios[2]) + " \\end{aligned} \\] " + solBody + " So the statement is: <b>" + corrT + "</b>";
+    var q = mcq("The diagram shows an original triangle and a second triangle. Which statement about the second triangle is true?",
+      { t: corrT, fb: prop ? "Correct. All three ratios are " + fmt(k) + "." : "Correct. The ratios are " + fmt(ratios[0]) + ", " + fmt(ratios[1]) + " and " + fmt(ratios[2]) + ", which are not all equal." },
+      distr, sol, { mode: prop ? "prop-tri" : "nonprop-tri", orig: orig.join(","), img: img.join(","), k: k, ratios: ratios.join(",") });
+    q.figure = fig;
+    return q;
+  }
+  var qf = mcq("The diagram shows an original triangle and a second triangle. Which statement about the second triangle is true?",
+    { t: "It is proportional to the original, with scale factor 2.", fb: "Correct." },
+    [{ t: "It is proportional to the original, with scale factor 0.5.", fb: "That is the ratio the other way around." }, { t: "It is proportional to the original, with scale factor 3.", fb: "Divide a pair of matching sides." }, { t: "It is not proportional, because the side ratios do not match.", fb: "Check all three ratios; here they match." }],
+    "The ratios are 6 ÷ 3 = 2, 8 ÷ 4 = 2 and 10 ÷ 5 = 2. So the statement is: <b>It is proportional to the original, with scale factor 2.</b>", { mode: "prop-tri", orig: "3,4,5", img: "6,8,10", k: 2, ratios: "2,2,2" });
+  qf.figure = u7Svg(345, 180, drawTri([3, 4, 5], 10, 16, 148, 132) + drawTri([6, 8, 10], 186, 16, 148, 132) + u7T(84, 168, "Original", 12, true) + u7T(260, 168, "Second triangle", 12, true), "An original triangle and a second triangle with their side lengths labelled");
+  return qf;
+}, ["Divide each side of the second triangle by the matching side of the original; proportional means all three ratios are equal.", "The scale factor is image side divided by original side, never the other way around."]);
 
 // Unit 8: Circle Geometry (Math 9, NL). Entries only; helpers prefixed u8.
 function u8P(deg) { var a = deg * Math.PI / 180; return [Math.cos(a), Math.sin(a)]; }

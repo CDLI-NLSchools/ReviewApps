@@ -130,9 +130,10 @@ function checkFeedback(dom, d, tag) {
   /* Pin update, November 26, 2026 (ruling 5, as in gate-load): bank 337 to 333, CR 263 to 260; Final pool 116 to 112 and All pool 227 to 223 (the four removed entries were regular Unit 9 entries in the final scope); Mid unchanged. */
   /* Pin update, December 3, 2026 (Level 2 lane, Math 9 Unit 3 deepening): bank 333 to 339, CR manifest 260 to 266, Mid pool 107 to 113, All pool 215 to 221. No bank content was changed to fit this gate. */
   /* Pin update, December 4, 2026 (Level 2 lane, post-midterm queue, Math 9 Unit 9 deepening): bank 339 to 346, CR manifest 266 to 273, Final pool 108 to 115, All pool 221 to 228 (Unit 9 is post-midterm, so the Mid pool is unchanged at 113). No bank content was changed to fit this gate. */
-  ok(ev(r.dom, "BANK.length") === 346, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
+  /* Pin update, December 4, 2026 (Level 2 lane, post-midterm queue, Math 9 Unit 7 deepening): bank 346 to 360, CR manifest 273 to 287, Final pool 115 to 129, All pool 228 to 242 (Unit 7 is post-midterm, so the Mid pool is unchanged at 113). No bank content was changed to fit this gate. */
+  ok(ev(r.dom, "BANK.length") === 360, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
 /* Pin update, November 20, 2026 (reverse bimodal registration, Grade 9): census pins updated to the bank after the registration of the 156 strippable entries (122 class a, 34 class b, 336 marks) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathematics 9: CR manifest 265 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 273, "course: CR_MARKS wired from the bank module (109 keys after the Phase B written backfill of November 20, 2026)");
+  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 287, "course: CR_MARKS wired from the bank module (109 keys after the Phase B written backfill of November 20, 2026)");
   ok(ev(r.dom, "BANK.every(function(e){return !!e.hint1 && !!e.hint2;})") === true, "course: every bank entry carries both hint stages in the shell");
   const labels = Array.prototype.slice.call(d.querySelectorAll("#unitGrid label")).map(l => l.textContent);
   ok(labels.length === 9, "course: nine unit checkboxes, saw " + labels.length);
@@ -156,12 +157,12 @@ function checkFeedback(dom, d, tag) {
   ok(d.getElementById("faceDesc").textContent.includes("a hint, a worked example and a full worked solution."),
      "course: face card promises the hint, saw: " + d.getElementById("faceDesc").textContent);
   ev(r.dom, "document.getElementById('presetFinal').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("115 question templates"), "course: pool after Final preset is 115, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("129 question templates"), "course: pool after Final preset is 129, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ev(r.dom, "refreshFace()");
   ok(d.getElementById("faceScope").textContent === "End-of-course review: Units 5 to 9",
      "course: face scope for the final selection matches the standalone, saw: " + d.getElementById("faceScope").textContent);
   ev(r.dom, "document.getElementById('presetAll').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("228 question templates"), "course: pool after All preset is 228 with prior knowledge off, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("242 question templates"), "course: pool after All preset is 242 with prior knowledge off, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ok(ev(r.dom, "Object.keys(REF_HTML).length") === 9, "course: per-unit reference panels for all nine units, saw " + ev(r.dom, "Object.keys(REF_HTML).length"));
   ok(ev(r.dom, "refPanelsHtml([1])").includes("Formulas and facts for Unit 1: Rational Numbers") && ev(r.dom, "refPanelsHtml([1])").includes("can be written as a fraction"),
      "course: a Unit 1 selection shows its panel with the standalone's content");

@@ -4890,6 +4890,39 @@ E("u6-add-seuil-rentabilite", 6, ["7.10"], 2, "gen", function () {
 // BIMODAL: u7-related-shapes=a
 // BIMODAL: u7-transformation-symmetry=a
 // BIMODAL: u7-complete-transformation=b
+// Level 2 lane build, December 4, 2026 (post-midterm queue, Unit 7 deepening):
+// French mirrors of the fourteen new Level 2 entries, one for each Unit 7
+// code that was fragile (regular depth 1) or had no Level 2 carrier: 10.1,
+// 10.2, 10.3, 10.4, 10.5, 10.6, 10.9, 10.10, 10.11, 10.12, 10.13, 10.14,
+// 10.16 and 10.18.
+// CRMARKS: u7-classify-lines=2
+// CRMARKS: u7-blades-rotation=2
+// CRMARKS: u7-tessellation-turns-var=2
+// CRMARKS: u7-artwork-types-var=2
+// CRMARKS: u7-mirror-line=2
+// CRMARKS: u7-arising-symmetry=2
+// CRMARKS: u7-complete-pair=3
+// CRMARKS: u7-rotate-pair=3
+// CRMARKS: u7-medallion-symmetry=3
+// CRMARKS: u7-complete-new-rules=3
+// CRMARKS: u7-translation-set=2
+// CRMARKS: u7-choose-similar-drawing=3
+// CRMARKS: u7-plan-dimensions=2
+// CRMARKS: u7-proportional-triangles=3
+// BIMODAL: u7-classify-lines=b
+// BIMODAL: u7-blades-rotation=a
+// BIMODAL: u7-tessellation-turns-var=a
+// BIMODAL: u7-artwork-types-var=a
+// BIMODAL: u7-mirror-line=a
+// BIMODAL: u7-arising-symmetry=a
+// BIMODAL: u7-complete-pair=b
+// BIMODAL: u7-rotate-pair=b
+// BIMODAL: u7-medallion-symmetry=b
+// BIMODAL: u7-complete-new-rules=b
+// BIMODAL: u7-translation-set=b
+// BIMODAL: u7-choose-similar-drawing=b
+// BIMODAL: u7-plan-dimensions=b
+// BIMODAL: u7-proportional-triangles=b
 // Unit 7: Similarity and Transformations (Math 9, NL). Entries only; helpers prefixed u7.
 function u7T(x, y, str, size, bold, anchor) {
   return '<text x="' + fmt(x, 1) + '" y="' + fmt(y, 1) + '" font-size="' + (size || 13) + '" fill="' + FIG_INK + '" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="' + (anchor || "middle") + '" dominant-baseline="central"' + (bold ? ' font-weight="bold"' : "") + '>' + str + '</text>'; /* FMT-GEOM */
@@ -5958,6 +5991,788 @@ E("u7-translation-rule", 7, ["10.13"], 1, "gen", function () {
     aria: "Un triangle sur une grille" });
   return q;
 }, ["Dans la règle, la lettre indique la direction et le nombre indique la distance, d'abord latéralement, puis vers le haut ou le bas.", "Ajoute le glissement latéral à la coordonnée x et le glissement vertical à la coordonnée y (soustrais pour la gauche ou le bas)."]);
+/* Level 2 lane build, December 4, 2026 (post-midterm queue): French
+   mirrors of the fourteen new Level 2 entries for Unit 7, one for each
+   code that was fragile (regular depth 1) or had no Level 2 carrier:
+   10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.9, 10.10, 10.11, 10.12,
+   10.13, 10.14, 10.16 and 10.18. Registrations are in the file header. */
+
+// LEVELBASIS: u7-classify-lines=classer trois motifs illustrés selon leurs nombres d'axes de symétrie (10.1)
+E("u7-classify-lines", 7, ["10.1"], 2, "gen", function () {
+  var SPECS = [
+    { kind: "square", art: "un", name: "carré", n: 4, pts: [[-0.72, -0.72], [0.72, -0.72], [0.72, 0.72], [-0.72, 0.72]] },
+    { kind: "pentagon", art: "un", name: "pentagone régulier", n: 5, pts: null },
+    { kind: "equilateral", art: "un", name: "triangle équilatéral", n: 3, pts: [[0, -0.82], [-0.78, 0.55], [0.78, 0.55]] },
+    { kind: "rectangle", art: "un", name: "rectangle", n: 2, pts: [[-0.95, -0.52], [0.95, -0.52], [0.95, 0.52], [-0.95, 0.52]] },
+    { kind: "rhombus", art: "un", name: "losange", n: 2, pts: [[0, -0.88], [0.55, 0], [0, 0.88], [-0.55, 0]] },
+    { kind: "isosceles", art: "un", name: "triangle isocèle", n: 1, pts: [[-0.85, 0.62], [0.85, 0.62], [0, -0.82]] },
+    { kind: "kite", art: "un", name: "cerf-volant", n: 1, pts: [[0, -0.92], [0.48, -0.22], [0, 0.92], [-0.48, -0.22]] },
+    { kind: "arrow", art: "une", name: "flèche", n: 1, pts: [[-0.95, -0.24], [-0.22, -0.24], [-0.22, -0.55], [0.88, 0], [-0.22, 0.55], [-0.22, 0.24], [-0.95, 0.24]] },
+    { kind: "scalene", art: "un", name: "triangle scalène", n: 0, pts: [[-0.9, 0.66], [0.95, 0.66], [-0.5, -0.72]] },
+    { kind: "parallelogram", art: "un", name: "parallélogramme", n: 0, pts: [[-0.82, 0.5], [1.02, 0.5], [0.82, -0.5], [-1.02, -0.5]] }
+  ];
+  SPECS.forEach(function (s) {
+    if (s.kind === "pentagon") {
+      s.pts = [];
+      for (var i = 0; i < 5; i++) { var a = (-90 + i * 72) * Math.PI / 180; s.pts.push([0.8 * Math.cos(a), 0.8 * Math.sin(a)]); }
+    }
+  });
+  function vp(n) { return n === 0 ? "n'a aucun axe de symétrie" : n === 1 ? "a 1 axe de symétrie" : "a " + fmtD(n) + " axes de symétrie"; }
+  for (var att = 0; att < 300; att++) {
+    var chosen = shuffle(SPECS.slice()).slice(0, 3);
+    var counts = chosen.map(function (s) { return s.n; });
+    if (new Set(counts).size < 3) continue;
+    var body = "";
+    chosen.forEach(function (s, i) {
+      var cx = 60 + i * 112, cy = 70, sc = 46;
+      var pts = s.pts.map(function (p) { return [cx + p[0] * sc, cy + p[1] * sc]; });
+      body += u7Poly(pts, FIG_SHADE);
+      body += u7T(cx, 138, ["A", "B", "C"][i], 14, true);
+    });
+    var fig = u7Svg(345, 152, body, "Trois motifs étiquetés A, B et C");
+    function stmt(x, y, z) { return "A " + vp(x) + ", B " + vp(y) + ", et C " + vp(z) + "."; }
+    var corrT = stmt(counts[0], counts[1], counts[2]);
+    var d1 = stmt(counts[1], counts[0], counts[2]);
+    var d2 = stmt(counts[0], counts[2], counts[1]);
+    var d3 = stmt(counts[0] + 1, counts[1], counts[2]);
+    if (new Set([corrT, d1, d2, d3]).size < 4) continue;
+    var sol = chosen.map(function (s, i) {
+      return "Le motif " + ["A", "B", "C"][i] + " est " + s.art + " " + s.name + " : il " + vp(s.n) + ".";
+    }).join(" ") + " Le classement correct est donc : <b>" + corrT + "</b>";
+    var q = mcq("Le diagramme montre trois motifs, A, B et C. Quel énoncé classe correctement les trois motifs selon leurs axes de symétrie ?",
+      { t: corrT, fb: "Exact. Compte les axes de pliage de chaque motif à tour de rôle." },
+      [
+        { t: d1, fb: "Cela échange les comptes des motifs A et B; plie d'abord le motif A tout seul." },
+        { t: d2, fb: "Cela échange les comptes des motifs B et C; plie d'abord le motif C tout seul." },
+        { t: d3, fb: "Cela donne un axe de trop au motif A; vérifie chaque pli du motif A, y compris les plis obliques." }
+      ], sol, { mode: "classify-lines", kinds: chosen.map(function (s) { return s.kind; }).join(","), counts: counts.join(",") });
+    q.figure = fig;
+    return q;
+  }
+  return mcq("Le diagramme montre trois motifs, A, B et C. Quel énoncé classe correctement les trois motifs selon leurs axes de symétrie ?",
+    { t: "A a 4 axes de symétrie, B a 1 axe de symétrie, et C n'a aucun axe de symétrie.", fb: "Exact." },
+    [{ t: "A a 1 axe de symétrie, B a 4 axes de symétrie, et C n'a aucun axe de symétrie.", fb: "Cela échange les comptes des motifs A et B." }, { t: "A a 4 axes de symétrie, B n'a aucun axe de symétrie, et C a 1 axe de symétrie.", fb: "Cela échange les comptes des motifs B et C." }, { t: "A a 5 axes de symétrie, B a 1 axe de symétrie, et C n'a aucun axe de symétrie.", fb: "Cela donne un axe de trop au motif A." }],
+    "Le motif A est un carré avec 4 axes, le motif B est un cerf-volant avec 1 axe, et le motif C est un triangle scalène sans axe. Le classement correct est donc : <b>A a 4 axes de symétrie, B a 1 axe de symétrie, et C n'a aucun axe de symétrie.</b>", { mode: "classify-lines", kinds: "square,kite,scalene", counts: "4,1,0" });
+}, ["Travaille les motifs un à la fois, en pliant chacun dans ta tête de toutes les façons possibles.", "Un pli compte seulement si les deux moitiés correspondent exactement, bord à bord."]);
+
+// LEVELBASIS: u7-blades-rotation=énoncer l'ordre et l'angle de symétrie de rotation d'un moulinet illustré (10.2)
+E("u7-blades-rotation", 7, ["10.2"], 2, "gen", function () {
+  var n = pick([3, 4, 5, 6]), ang = 360 / n, half = 360 / (2 * n);
+  var cx = 115, cy = 96, blade = [[0, -56], [21, -16], [1, -25]];
+  var body = "";
+  for (var i = 0; i < n; i++) {
+    var th = i * 2 * Math.PI / n, co = Math.cos(th), si = Math.sin(th);
+    var pts = blade.map(function (p) { return [cx + p[0] * co - p[1] * si, cy + p[0] * si + p[1] * co]; });
+    body += u7Poly(pts, FIG_SHADE);
+  }
+  body += '<circle cx="' + cx + '" cy="' + cy + '" r="4" fill="' + FIG_INK + '"/>';
+  var fig = u7Svg(230, 190, body, "Un moulinet avec des pales identiques autour d'un centre");
+  var q = mcq("Le diagramme montre un moulinet formé de " + fmtD(n) + " pales identiques disposées également autour de son centre. On tourne le motif autour de son centre. Quels sont son ordre et son angle de symétrie de rotation ? L'ordre est le nombre de fois qu'il correspond à lui-même dans un tour complet, et l'angle est 360 degrés divisé par l'ordre.",
+    { t: "Ordre " + fmtD(n) + ", angle " + fmtD(ang) + "°", fb: "Exact. Chaque pale se déplace à la place de la suivante, et 360 divisé par " + fmtD(n) + " donne " + fmtD(ang) + "." },
+    [
+      { t: "Ordre " + fmtD(n) + ", angle " + fmtD(half) + "°", fb: "L'angle est 360 divisé par l'ordre, et 360 divisé par " + fmtD(n) + " donne " + fmtD(ang) + ", et non " + fmtD(half) + "." },
+      { t: "Ordre " + fmtD(2 * n) + ", angle " + fmtD(half) + "°", fb: "Le motif a " + fmtD(n) + " pales, donc il correspond à lui-même " + fmtD(n) + " fois dans un tour complet, et non " + fmtD(2 * n) + " fois." },
+      { t: "Il n'a aucune symétrie de rotation", fb: "Un tour d'un pas de pale place chaque pale là où se trouvait la suivante." }
+    ],
+    "Il y a " + fmtD(n) + " pales identiques, donc le motif correspond à lui-même " + fmtD(n) + " fois dans un tour complet : \\[ \\begin{aligned} 360° \\div " + fmtD(n) + " &= " + fmtD(ang) + "° \\end{aligned} \\] Le moulinet a donc <b>ordre " + fmtD(n) + ", angle " + fmtD(ang) + "°</b>.",
+    { mode: "blades-rotation", n: n, ang: ang });
+  q.figure = fig;
+  return q;
+}, ["Compte les pales identiques : le motif correspond une fois par pas de pale dans un tour complet.", "L'ordre est le nombre de positions correspondantes; divise 360 degrés par l'ordre pour obtenir l'angle."]);
+
+// LEVELBASIS: u7-tessellation-turns-var=identifier un axe de symétrie ou l'ordre et l'angle de symétrie de rotation dans un dallage décrit (10.3)
+E("u7-tessellation-turns-var", 7, ["10.3"], 2, "var", varset([
+  function () {
+    return mcq("Un dallage est formé de carrés seulement, avec 4 carrés qui se rencontrent à chaque point. Autour d'un point où 4 carrés se rencontrent, le motif correspond d'abord à lui-même après un tour de quel angle ?",
+      { t: "90°", fb: "Exact. Quatre positions correspondantes tiennent dans un tour complet, et 360 divisé par 4 donne 90." },
+      [{ t: "45°", fb: "C'est un demi-pas de carré; les carrés ne s'aligneraient pas encore avec le motif." }, { t: "60°", fb: "Ce serait l'ordre 6; ici 4 carrés se rencontrent, ce qui donne l'ordre 4." }, { t: "180°", fb: "C'est un demi-tour, mais le motif correspond déjà après un tour plus petit." }],
+      "Quatre carrés autour du point donnent l'ordre 4 : \\[ \\begin{aligned} 360° \\div 4 &= 90° \\end{aligned} \\] Le motif correspond donc d'abord après un tour de <b>90°</b>.",
+      { mode: "tess-squares-point" });
+  },
+  function () {
+    return mcq("Un mur est couvert d'un dallage de briques : des rectangles en rangées, chaque rangée étant décalée d'une demi-brique par rapport aux rangées voisines. Quelle droite est un axe de symétrie de l'ensemble du motif ?",
+      { t: "Une droite horizontale passant par les centres d'une rangée de briques", fb: "Exact. Les rangées à la même distance au-dessus et au-dessous ont le même décalage, donc elles correspondent." },
+      [{ t: "Une droite horizontale le long du bord supérieur d'une rangée de briques", fb: "Un pli là échangerait une rangée avec celle du dessus, et ces deux rangées ont des décalages différents." }, { t: "Une droite verticale le long du bord gauche d'une brique", fb: "Un pli là placerait les briques sur les espaces des rangées décalées voisines." }, { t: "Une droite oblique à 45° passant par le centre d'une brique", fb: "Un pli oblique ne replace pas les rangées de rectangles sur le motif." }],
+      "Les rangées à deux d'intervalle partagent le même décalage, donc un pli sur <b>une droite horizontale passant par les centres d'une rangée de briques</b> envoie chaque rangée sur une rangée correspondante. Aucune autre droite nommée ne fait cela.",
+      { mode: "tess-brick-line" });
+  },
+  function () {
+    return mcq("Un dallage est formé de parallélogrammes identiques, tous inclinés de la même façon, ajustés en rangées sans espaces. Autour du centre d'un parallélogramme, quels sont l'ordre et l'angle de symétrie de rotation du motif ?",
+      { t: "Ordre 2, angle 180°", fb: "Exact. Un demi-tour autour du centre d'un parallélogramme place chaque parallélogramme sur un autre." },
+      [{ t: "Ordre 4, angle 90°", fb: "Un quart de tour mettrait les parallélogrammes inclinés debout, donc le motif ne correspondrait pas." }, { t: "Ordre 2, angle 90°", fb: "L'angle est 360 divisé par l'ordre, et 360 divisé par 2 donne 180, et non 90." }, { t: "Le motif n'a aucune symétrie de rotation", fb: "Un demi-tour autour du centre de n'importe quel parallélogramme fait correspondre le motif." }],
+      "Un demi-tour autour du centre d'un parallélogramme envoie tout le dallage sur lui-même, et aucun tour plus petit ne fonctionne : \\[ \\begin{aligned} 360° \\div 2 &= 180° \\end{aligned} \\] Le motif a donc <b>ordre 2, angle 180°</b> autour de ce centre.",
+      { mode: "tess-parallelogram" });
+  },
+  function () {
+    return mcq("Un dallage en nid d'abeilles est formé d'hexagones réguliers qui s'ajustent sans espaces. Quelle droite est un axe de symétrie de l'ensemble du motif ?",
+      { t: "Une droite passant par deux sommets opposés d'un hexagone", fb: "Exact. Cette droite passe de centre en centre, et les hexagones se replient sur des hexagones le long d'elle." },
+      [{ t: "Une droite le long d'un côté d'un hexagone, prolongée", fb: "Un pli là décale les rangées d'hexagones d'un demi-pas, donc elles tombent entre les hexagones du motif." }, { t: "Une droite passant par un sommet d'un hexagone, parallèle à l'un de ses côtés", fb: "Cette droite ne passe pas par les centres dans les directions miroirs du motif, donc les hexagones tombent hors du motif." }, { t: "Le motif n'a aucun axe de symétrie", fb: "Le nid d'abeilles a des axes miroirs; imagine-le plié par les coins opposés d'un hexagone." }],
+      "Un pli le long d'<b>une droite passant par deux sommets opposés d'un hexagone</b> envoie chaque hexagone sur un hexagone du motif. Les autres droites nommées décalent le motif hors de lui-même.",
+      { mode: "tess-honeycomb-line" });
+  }
+]), ["Cherche le plus petit tour ou pli qui fait correspondre tout le motif répété à lui-même.", "Pour la rotation, compte combien de positions correspondantes tiennent dans un tour complet, puis divise 360 degrés par ce nombre."]);
+
+// LEVELBASIS: u7-artwork-types-var=identifier les types de symétrie dans une œuvre décrite : les deux, linéaire seulement, rotation seulement, ou ni l'un ni l'autre (10.4)
+E("u7-artwork-types-var", 7, ["10.4"], 2, "var", varset([
+  function () {
+    var opts = [
+      { t: "Il montre une symétrie linéaire et une symétrie de rotation.", fb: "Exact. Il se replie le long de droites passant par son centre et correspond à lui-même sous des tours partiels." },
+      { t: "Il montre une symétrie linéaire seulement, et aucune symétrie de rotation.", fb: "Il correspond aussi à lui-même quand on le tourne d'une partie d'un tour complet autour de son centre." },
+      { t: "Il montre une symétrie de rotation seulement, et aucune symétrie linéaire.", fb: "Il se replie aussi exactement sur lui-même le long de droites passant par son centre." },
+      { t: "Il ne montre ni symétrie linéaire ni symétrie de rotation.", fb: "Une fenêtre ronde avec 8 sections identiques a les deux types de symétrie." }
+    ];
+    return mcq("Une fenêtre ronde en vitrail est divisée en 8 sections identiques en forme de coin, disposées également autour de son centre, toutes dans la même couleur de verre, avec un petit cercle uni exactement au centre. Quels types de symétrie la fenêtre montre-t-elle ?",
+      opts[0], [opts[1], opts[2], opts[3]],
+      "Les 8 sections égales donnent des axes de pliage passant par le centre et des tours correspondants d'un huitième de tour complet. La fenêtre montre donc <b>une symétrie linéaire et une symétrie de rotation</b>.",
+      { mode: "art-window" });
+  },
+  function () {
+    var opts = [
+      { t: "Il montre une symétrie de rotation seulement, et aucune symétrie linéaire.", fb: "Exact. Les pales inclinées correspondent sous des tours d'un tiers, mais aucun pli ne fait correspondre les moitiés." },
+      { t: "Il montre une symétrie linéaire et une symétrie de rotation.", fb: "Les pales sont toutes inclinées de la même façon, donc chaque axe de pliage échoue." },
+      { t: "Il montre une symétrie linéaire seulement, et aucune symétrie de rotation.", fb: "Il n'y a aucun axe de pliage, mais un tiers de tour autour du centre le fait correspondre." },
+      { t: "Il ne montre ni symétrie linéaire ni symétrie de rotation.", fb: "Un tiers de tour autour du centre le fait correspondre à lui-même." }
+    ];
+    return mcq("Un ventilateur de plafond a 3 pales identiques, et chaque pale est inclinée de la même façon autour du moyeu central. Quels types de symétrie le ventilateur montre-t-il vu directement d'en dessous ?",
+      opts[0], [opts[1], opts[2], opts[3]],
+      "Un tour d'un tiers de tour complet place chaque pale là où se trouvait la suivante, mais l'inclinaison dans un seul sens défait chaque pli. Le ventilateur montre donc <b>une symétrie de rotation seulement</b>.",
+      { mode: "art-fan" });
+  },
+  function () {
+    var opts = [
+      { t: "Il montre une symétrie linéaire seulement, et aucune symétrie de rotation.", fb: "Exact. Le visage se reflète par rapport à une droite verticale, et aucun tour partiel ne le fait correspondre." },
+      { t: "Il montre une symétrie linéaire et une symétrie de rotation.", fb: "Le tourner d'un tour partiel déplacerait les yeux et la bouche." },
+      { t: "Il montre une symétrie de rotation seulement, et aucune symétrie linéaire.", fb: "Il a un axe de pliage : la droite verticale en son milieu." },
+      { t: "Il ne montre ni symétrie linéaire ni symétrie de rotation.", fb: "Les deux côtés du visage sont des images miroirs, donc il a une symétrie linéaire." }
+    ];
+    return mcq("Un masque de théâtre est dessiné de face, avec deux trous pour les yeux qui correspondent, une arête de nez droite au milieu, et une large bouche souriante. Quels types de symétrie le masque montre-t-il ?",
+      opts[0], [opts[1], opts[2], opts[3]],
+      "Les deux côtés se replient l'un sur l'autre le long de la droite verticale du milieu, et aucun tour plus petit qu'un tour complet ne fonctionne. Le masque montre donc <b>une symétrie linéaire seulement</b>.",
+      { mode: "art-mask" });
+  },
+  function () {
+    var opts = [
+      { t: "Il ne montre ni symétrie linéaire ni symétrie de rotation.", fb: "Exact. La spirale s'enroule dans un sens et grandit en s'enroulant, ce qui défait chaque pli et chaque tour partiel." },
+      { t: "Il montre une symétrie linéaire et une symétrie de rotation.", fb: "Une spirale qui grandit en s'enroulant ne correspond sous aucun pli et aucun tour partiel." },
+      { t: "Il montre une symétrie linéaire seulement, et aucune symétrie de rotation.", fb: "Il n'y a aucun axe de pliage qui fasse correspondre la coquille; suis la spirale pendant qu'elle s'enroule vers l'intérieur." },
+      { t: "Il montre une symétrie de rotation seulement, et aucune symétrie linéaire.", fb: "Il n'y a aucun tour partiel qui fasse correspondre la coquille; la spirale continue de grandir en tournant." }
+    ];
+    return mcq("Une photographie montre une coquille d'escargot de côté, avec une spirale qui s'enroule vers l'intérieur et s'élargit en s'enroulant. Quels types de symétrie la coquille montre-t-elle ?",
+      opts[0], [opts[1], opts[2], opts[3]],
+      "Chaque pli ou tour partiel déplacerait la spirale grandissante à un endroit où la coquille a une largeur différente. La coquille ne montre donc <b>ni symétrie linéaire ni symétrie de rotation</b>.",
+      { mode: "art-snail" });
+  }
+]), ["Teste l'objet des deux façons : essaie d'abord les plis, puis les tours partiels autour du centre.", "La symétrie linéaire demande un pli qui correspond exactement; la symétrie de rotation demande un tour partiel qui correspond exactement."]);
+
+// LEVELBASIS: u7-mirror-line=identifier la droite miroir reliant deux formes sur une grille à partir d'un sommet et de son image (10.5)
+E("u7-mirror-line", 7, ["10.5"], 2, "gen", function () {
+  function setKey(pts) { return pts.map(function (p) { return p[0] + "," + p[1]; }).sort().join(";"); }
+  for (var att = 0; att < 300; att++) {
+    var vert = Math.random() < 0.5;
+    var m = pick([-2, -1, 0, 1, 2]);
+    var A, B;
+    if (vert) {
+      A = [[m - ri(2, 4), ri(-3, 2)], [m - ri(1, 2), ri(-2, 4)], [m - ri(2, 3), ri(1, 4)]];
+      B = A.map(function (p) { return [2 * m - p[0], p[1]]; });
+    } else {
+      A = [[ri(-3, 2), m - ri(2, 4)], [ri(-2, 4), m - ri(1, 2)], [ri(1, 4), m - ri(2, 3)]];
+      B = A.map(function (p) { return [p[0], 2 * m - p[1]]; });
+    }
+    if (new Set(A.map(function (p) { return p[0] + "," + p[1]; })).size < 3) continue;
+    var area = Math.abs((A[1][0] - A[0][0]) * (A[2][1] - A[0][1]) - (A[2][0] - A[0][0]) * (A[1][1] - A[0][1]));
+    if (area < 4) continue;
+    if (setKey(A) === setKey(B)) continue;
+    var inGrid = A.concat(B).every(function (p) { return p[0] >= -6 && p[0] <= 6 && p[1] >= -6 && p[1] <= 6; });
+    if (!inGrid) continue;
+    var corrT = vert ? "La droite x = " + fmtD(m) : "La droite y = " + fmtD(m);
+    var swapT = vert ? "La droite y = " + fmtD(m) : "La droite x = " + fmtD(m);
+    var negT = vert ? "La droite x = " + fmtD(-m) : "La droite y = " + fmtD(-m);
+    var offT = vert ? "La droite x = " + fmtD(m + 1) : "La droite y = " + fmtD(m + 1);
+    if (negT === corrT) negT = vert ? "La droite x = " + fmtD(m - 1) : "La droite y = " + fmtD(m - 1);
+    if (new Set([corrT, swapT, negT, offT]).size < 4) continue;
+    var cenA = [(A[0][0] + A[1][0] + A[2][0]) / 3, (A[0][1] + A[1][1] + A[2][1]) / 3];
+    var cenB = [(B[0][0] + B[1][0] + B[2][0]) / 3, (B[0][1] + B[1][1] + B[2][1]) / 3];
+    var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+      lines: vert ? [{ a: [m, -6], b: [m, 6], dash: true, w: 2 }] : [{ a: [-6, m], b: [6, m], dash: true, w: 2 }],
+      shapes: [{ pts: A, fill: FIG_SHADE }, { pts: B, fill: "#ffffff" }],
+      labels: [{ p: cenA, str: "A", size: 14, bold: true }, { p: cenB, str: "B", size: 14, bold: true }],
+      aria: "Deux triangles A et B sur une grille avec une droite en tirets" });
+    var P = A[0], Pp = B[0];
+    var sol = vert
+      ? "L'axe de symétrie passe à mi-chemin entre un sommet et son image. Un sommet de A à " + u7Coord(P) + " a son image à " + u7Coord(Pp) + ", et le mi-chemin entre leurs abscisses est \\[ \\begin{aligned} \\frac{" + fmtD(P[0]) + " + " + fmtD(Pp[0]) + "}{2} &= " + fmtD(m) + " \\end{aligned} \\] Les deux sommets partagent leur ordonnée, donc l'axe de symétrie est vertical : <b>la droite x = " + fmtD(m) + "</b>."
+      : "L'axe de symétrie passe à mi-chemin entre un sommet et son image. Un sommet de A à " + u7Coord(P) + " a son image à " + u7Coord(Pp) + ", et le mi-chemin entre leurs ordonnées est \\[ \\begin{aligned} \\frac{" + fmtD(P[1]) + " + " + fmtD(Pp[1]) + "}{2} &= " + fmtD(m) + " \\end{aligned} \\] Les deux sommets partagent leur abscisse, donc l'axe de symétrie est horizontal : <b>la droite y = " + fmtD(m) + "</b>.";
+    var q = mcq("La forme A et la forme B sont montrées sur la grille, avec l'axe de symétrie en tirets. La forme B est l'image miroir de la forme A. Quelle droite est l'axe de symétrie ?",
+      { t: corrT, fb: "Exact. Elle passe à mi-chemin entre chaque sommet et son image." },
+      [
+        { t: swapT, fb: "Cette droite va dans l'autre sens; vérifie si les sommets correspondants s'alignent côte à côte ou l'un au-dessus de l'autre." },
+        { t: negT, fb: "Cette droite est à la même distance de l'axe mais du mauvais côté; fais plutôt la moyenne d'un sommet et de son image." },
+        { t: offT, fb: "Cette droite est décalée d'une unité; elle doit passer exactement à mi-chemin entre un sommet et son image." }
+      ], sol, { mode: vert ? "mirror-vert" : "mirror-horiz", m: m, A: A.join(";"), B: B.join(";") });
+    q.figure = grid;
+    return q;
+  }
+  var qf = mcq("La forme A et la forme B sont montrées sur la grille, avec l'axe de symétrie en tirets. La forme B est l'image miroir de la forme A. Quelle droite est l'axe de symétrie ?",
+    { t: "La droite x = 0", fb: "Exact." },
+    [{ t: "La droite y = 0", fb: "Cette droite va dans l'autre sens." }, { t: "La droite x = 1", fb: "Cette droite est décalée d'une unité." }, { t: "La droite x = -1", fb: "Cette droite est décalée d'une unité." }],
+    "Un sommet à (-2, 1) a son image à (2, 1), et le mi-chemin entre les deux est x = 0, donc l'axe de symétrie est <b>la droite x = 0</b>.", { mode: "mirror-vert", m: 0, A: "-2,1;-1,3;-3,-1", B: "2,1;1,3;3,-1" });
+  qf.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, lines: [{ a: [0, -6], b: [0, 6], dash: true, w: 2 }], shapes: [{ pts: [[-2, 1], [-1, 3], [-3, -1]], fill: FIG_SHADE }, { pts: [[2, 1], [1, 3], [3, -1]], fill: "#ffffff" }], labels: [{ p: [-2, 1], str: "A", size: 14, bold: true }, { p: [2, 1], str: "B", size: 14, bold: true }], aria: "Deux triangles A et B sur une grille avec une droite en tirets" });
+  return qf;
+}, ["L'axe de symétrie passe exactement à mi-chemin entre chaque sommet et son image.", "Prends un sommet et son image, et fais la moyenne des coordonnées qui changent."]);
+
+// LEVELBASIS: u7-arising-symmetry=identifier la symétrie d'une forme combinée à son image sous une réflexion par rapport à y = x, une réflexion par rapport à une droite verticale, un demi-tour autour d'un point, ou un quart de tour (10.6)
+E("u7-arising-symmetry", 7, ["10.6"], 2, "gen", function () {
+  var AOPTS = [
+    [[1, 1], [4, 1], [1, 3]],
+    [[1, 2], [4, 1], [2, 4]],
+    [[1, 1], [3, 2], [2, 5]],
+    [[2, 2], [5, 1], [1, 4]]
+  ];
+  function key(pts) { return pts.map(function (p) { return p[0] + "," + p[1]; }).sort().join(";"); }
+  function sqLens(pts) {
+    var out = [];
+    for (var i = 0; i < pts.length; i++) { var a = pts[i], b = pts[(i + 1) % pts.length]; out.push((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1])); }
+    return out.sort(function (x, y) { return x - y; }).join(",");
+  }
+  function pairKept(f, A, B) {
+    var fA = key(A.map(f)), fB = key(B.map(f));
+    return (fA === key(A) && fB === key(B)) || (fA === key(B) && fB === key(A));
+  }
+  var FOILMAPS = [
+    function (p) { return [-p[0], p[1]]; },
+    function (p) { return [p[0], -p[1]]; },
+    function (p) { return [p[1], p[0]]; },
+    function (p) { return [-p[1], -p[0]]; },
+    function (p) { return [-p[0], -p[1]]; }
+  ];
+  for (var att = 0; att < 300; att++) {
+    var A = pick(AOPTS).map(function (p) { return p.slice(); });
+    if (new Set(sqLens(A).split(",")).size < 3) continue;
+    var mode = pick(["diag", "vert", "pt", "qtr"]);
+    var B, corrT, foils, expl;
+    var noneT = "La forme et son image n'ont ni symétrie linéaire ni symétrie de rotation.";
+    if (mode === "diag") {
+      B = A.map(function (p) { return [p[1], p[0]]; });
+      corrT = "La forme et son image ont une symétrie linéaire par rapport à la droite y = x.";
+      foils = [
+        { t: "La forme et son image ont une symétrie linéaire par rapport à l'axe des ordonnées.", fb: "Un pli là enverrait la forme du côté gauche; l'image se trouve plutôt de l'autre côté de la droite oblique y = x." },
+        { t: "La forme et son image ont une symétrie de rotation d'ordre 2 autour de l'origine.", fb: "Un demi-tour placerait l'image dans le coin opposé à celui où elle est dessinée." },
+        { t: noneT, fb: "L'ensemble a bien une symétrie; imagine-le plié le long de la droite oblique passant par l'origine." }
+      ];
+      expl = "L'image est l'image miroir de la forme par rapport à la droite oblique y = x, donc l'ensemble se replie exactement sur lui-même le long de cette droite.";
+    } else if (mode === "vert") {
+      if (Math.max(A[0][0], A[1][0], A[2][0]) > 4) continue;
+      B = A.map(function (p) { return [-2 - p[0], p[1]]; });
+      corrT = "La forme et son image ont une symétrie linéaire par rapport à la droite x = -1.";
+      foils = [
+        { t: "La forme et son image ont une symétrie linéaire par rapport à l'axe des ordonnées.", fb: "L'axe des ordonnées est une unité à droite du vrai axe miroir; fais la moyenne d'un sommet et de son image." },
+        { t: "La forme et son image ont une symétrie de rotation d'ordre 2 autour de l'origine.", fb: "Un demi-tour retournerait aussi l'image de haut en bas; ici elle se trouve aux mêmes hauteurs que la forme." },
+        { t: noneT, fb: "L'ensemble a bien une symétrie; imagine-le plié le long de la droite verticale entre les deux formes." }
+      ];
+      expl = "L'image est l'image miroir de la forme par rapport à la droite verticale x = -1, qui passe à mi-chemin entre les deux, donc l'ensemble se replie exactement sur lui-même le long de cette droite.";
+    } else if (mode === "pt") {
+      B = A.map(function (p) { return [2 - p[0], 2 - p[1]]; });
+      corrT = "La forme et son image ont une symétrie de rotation d'ordre 2 autour du point (1, 1).";
+      foils = [
+        { t: "La forme et son image ont une symétrie de rotation d'ordre 2 autour de l'origine.", fb: "Le centre du demi-tour est le point à mi-chemin entre la forme et son image, soit (1, 1), et non l'origine." },
+        { t: "La forme et son image ont une symétrie linéaire par rapport à la droite y = x.", fb: "Un pli là renverserait la forme; l'image est une copie tournée, et non renversée." },
+        { t: noneT, fb: "L'ensemble a bien une symétrie; imagine-le tourné d'un demi-tour autour du point entre les deux formes." }
+      ];
+      expl = "L'image est la forme tournée d'un demi-tour autour du point (1, 1), donc l'ensemble correspond à lui-même après un demi-tour autour de ce point, ce qui est une symétrie de rotation d'ordre 2.";
+    } else {
+      B = A.map(function (p) { return [-p[1], p[0]]; });
+      corrT = noneT;
+      foils = [
+        { t: "La forme et son image ont une symétrie de rotation d'ordre 4 autour de l'origine.", fb: "Un quart de tour déplace la forme vers l'image, mais le quart de tour suivant demanderait deux autres copies qui ne sont pas montrées." },
+        { t: "La forme et son image ont une symétrie linéaire par rapport à la droite y = x.", fb: "Un pli là renverserait la forme; l'image est une copie tournée, et non renversée." },
+        { t: "La forme et son image ont une symétrie de rotation d'ordre 2 autour de l'origine.", fb: "Un demi-tour autour de l'origine placerait l'image dans le coin opposé à celui où elle est dessinée." }
+      ];
+      expl = "L'image est la forme tournée d'un quart de tour autour de l'origine. Avec une seule image montrée, l'ensemble ne se replie pas sur lui-même, et aucun tour plus petit qu'un tour complet ne le fait correspondre à lui-même.";
+    }
+    var inGrid = A.concat(B).every(function (p) { return p[0] >= -6 && p[0] <= 6 && p[1] >= -6 && p[1] <= 6; });
+    if (!inGrid) continue;
+    if (key(A) === key(B)) continue;
+    var foilBad = FOILMAPS.some(function (f) { return pairKept(f, A, B); });
+    if (mode === "qtr" && foilBad) continue;
+    if (mode !== "qtr") {
+      var corrMap = mode === "diag" ? FOILMAPS[2] : mode === "vert" ? function (p) { return [-2 - p[0], p[1]]; } : function (p) { return [2 - p[0], 2 - p[1]]; };
+      if (!pairKept(corrMap, A, B)) continue;
+    }
+    var cenA = [(A[0][0] + A[1][0] + A[2][0]) / 3, (A[0][1] + A[1][1] + A[2][1]) / 3];
+    var cenB = [(B[0][0] + B[1][0] + B[2][0]) / 3, (B[0][1] + B[1][1] + B[2][1]) / 3];
+    var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+      shapes: [{ pts: A, fill: FIG_SHADE }, { pts: B, fill: "#ffffff" }],
+      labels: [{ p: cenA, str: "Forme", size: 12, bold: true }, { p: cenB, str: "Image", size: 12, bold: true }],
+      aria: "Une forme et son image sur une grille" });
+    var q = mcq("Une forme et son image après une transformation sont montrées sur la grille. Quel énoncé décrit la symétrie de l'ensemble (la forme et son image ensemble) ?",
+      { t: corrT, fb: "Exact. " + expl }, foils,
+      expl + " L'énoncé est donc : <b>" + corrT + "</b>",
+      { mode: "arising-" + mode, A: A.join(";"), B: B.join(";") });
+    q.figure = grid;
+    return q;
+  }
+  var qf = mcq("Une forme et son image après une transformation sont montrées sur la grille. Quel énoncé décrit la symétrie de l'ensemble (la forme et son image ensemble) ?",
+    { t: "La forme et son image ont une symétrie linéaire par rapport à la droite y = x.", fb: "Exact." },
+    [{ t: "La forme et son image ont une symétrie linéaire par rapport à l'axe des ordonnées.", fb: "L'image se trouve de l'autre côté de la droite oblique y = x." }, { t: "La forme et son image ont une symétrie de rotation d'ordre 2 autour de l'origine.", fb: "Un demi-tour placerait l'image dans le coin opposé." }, { t: "La forme et son image n'ont ni symétrie linéaire ni symétrie de rotation.", fb: "L'ensemble se replie sur lui-même le long de y = x." }],
+    "L'image est l'image miroir de la forme par rapport à la droite oblique y = x. L'énoncé est donc : <b>La forme et son image ont une symétrie linéaire par rapport à la droite y = x.</b>", { mode: "arising-diag", A: "1,1;4,1;1,3", B: "1,1;1,4;3,1" });
+  qf.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[1, 1], [4, 1], [1, 3]], fill: FIG_SHADE }, { pts: [[1, 1], [1, 4], [3, 1]], fill: "#ffffff" }], labels: [{ p: [2, 1.7], str: "Forme", size: 12, bold: true }, { p: [1.7, 2], str: "Image", size: 12, bold: true }], aria: "Une forme et son image sur une grille" });
+  return qf;
+}, ["Traite la forme et son image comme un seul ensemble, puis teste les plis et les tours sur tout l'ensemble.", "Regarde où se trouve l'image par rapport à la forme : reflétée latéralement, reflétée par rapport à une droite oblique, ou tournée."]);
+
+// LEVELBASIS: u7-complete-pair=compléter une forme par rapport à un axe de symétrie en donnant les images miroirs de deux sommets (10.9)
+E("u7-complete-pair", 7, ["10.9"], 2, "gen", function () {
+  for (var att = 0; att < 300; att++) {
+    var vert = Math.random() < 0.6;
+    var m = ri(-1, 2);
+    var d1 = ri(1, 3), d2 = ri(1, 3);
+    if (d1 === d2) continue;
+    var y1 = ri(-3, 3), y2 = ri(-3, 3);
+    if (Math.abs(y1 - y2) < 2) continue;
+    var P, Q, Pp, Qp, half;
+    if (vert) {
+      P = [m - d1, y1]; Q = [m - d2, y2];
+      Pp = [2 * m - P[0], P[1]]; Qp = [2 * m - Q[0], Q[1]];
+      var yTop = Math.max(y1, y2) + ri(1, 2), yBot = Math.min(y1, y2) - ri(1, 2);
+      if (yTop > 6 || yBot < -6) continue;
+      half = [[m, yTop], P, Q, [m, yBot]];
+    } else {
+      P = [y1, m - d1]; Q = [y2, m - d2];
+      Pp = [P[0], 2 * m - P[1]]; Qp = [Q[0], 2 * m - Q[1]];
+      var xTop = Math.max(y1, y2) + ri(1, 2), xBot = Math.min(y1, y2) - ri(1, 2);
+      if (xTop > 6 || xBot < -6) continue;
+      half = [[xTop, m], P, Q, [xBot, m]];
+    }
+    function stmt(p, q2) { return "P' est à " + u7Coord(p) + " et Q' est à " + u7Coord(q2) + "."; }
+    var corrT = stmt(Pp, Qp);
+    var swapT = stmt(Qp, Pp);
+    var shiftP = vert ? [Pp[0], Pp[1] + 1] : [Pp[0] + 1, Pp[1]];
+    var shiftT = stmt(shiftP, Qp);
+    var axisP = vert ? [-P[0], P[1]] : [P[0], -P[1]];
+    var axisT = stmt(axisP, Qp);
+    if (m === 0) axisT = stmt(Pp, vert ? [Qp[0], Qp[1] - 1] : [Qp[0] - 1, Qp[1]]);
+    if (new Set([corrT, swapT, shiftT, axisT]).size < 4) continue;
+    var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+      lines: vert ? [{ a: [m, -6], b: [m, 6], dash: true, w: 2 }] : [{ a: [-6, m], b: [6, m], dash: true, w: 2 }],
+      shapes: [{ pts: half, fill: FIG_SHADE }],
+      marks: [{ p: P, label: "P", dx: -12, dy: 0 }, { p: Q, label: "Q", dx: -12, dy: 0 }],
+      aria: "La moitié d'une forme sur une grille avec un axe de symétrie en tirets" });
+    var sol = vert
+      ? "P" + u7Coord(P) + " est à " + fmtD(d1) + " unités à gauche de la droite \\(x = " + fmtD(m) + "\\), donc P' est à " + fmtD(d1) + " unités à droite à la même hauteur : \\[ \\begin{aligned} P' &= " + u7Coord(Pp) + " \\end{aligned} \\] Q" + u7Coord(Q) + " est à " + fmtD(d2) + " unités à gauche de la droite, donc Q' est à " + fmtD(d2) + " unités à droite : \\[ \\begin{aligned} Q' &= " + u7Coord(Qp) + " \\end{aligned} \\] Les images miroirs sont donc : <b>" + corrT + "</b>"
+      : "P" + u7Coord(P) + " est à " + fmtD(d1) + " unités au-dessous de la droite \\(y = " + fmtD(m) + "\\), donc P' est à " + fmtD(d1) + " unités au-dessus dans la même colonne : \\[ \\begin{aligned} P' &= " + u7Coord(Pp) + " \\end{aligned} \\] Q" + u7Coord(Q) + " est à " + fmtD(d2) + " unités au-dessous de la droite, donc Q' est à " + fmtD(d2) + " unités au-dessus : \\[ \\begin{aligned} Q' &= " + u7Coord(Qp) + " \\end{aligned} \\] Les images miroirs sont donc : <b>" + corrT + "</b>";
+    var q = mcq("Le diagramme montre la moitié d'une forme sur une grille, avec un axe de symétrie en tirets. Les sommets P et Q de la moitié sont marqués. Quel énoncé donne les images miroirs P' et Q' qui complètent la forme ?",
+      { t: corrT, fb: "Exact. Chaque point se trouve à la même distance de l'autre côté de la droite en tirets." },
+      [
+        { t: swapT, fb: "Ce sont les deux bons points, mais ils sont attribués aux mauvais sommets; P' va avec P." },
+        { t: shiftT, fb: "P' est décalé d'une unité le long de la droite; sa distance à travers la droite est bonne, mais sa hauteur doit correspondre à P." },
+        { t: axisT, fb: m === 0 ? "Q' est décalé d'une unité le long de la droite; sa distance à travers la droite est bonne, mais sa position doit correspondre à Q." : "P' y est reflété par rapport à l'axe au lieu de la droite en tirets; utilise la position de la droite en tirets." }
+      ], sol, { mode: vert ? "complete-pair-vert" : "complete-pair-horiz", P: P.join(","), Q: Q.join(","), Pp: Pp.join(","), Qp: Qp.join(","), m: m });
+    q.figure = grid;
+    return q;
+  }
+  var qf = mcq("Le diagramme montre la moitié d'une forme sur une grille, avec un axe de symétrie en tirets. Les sommets P et Q de la moitié sont marqués. Quel énoncé donne les images miroirs P' et Q' qui complètent la forme ?",
+    { t: "P' est à (2, 1) et Q' est à (3, -2).", fb: "Exact." },
+    [{ t: "P' est à (3, -2) et Q' est à (2, 1).", fb: "Les points sont attribués aux mauvais sommets." }, { t: "P' est à (2, 2) et Q' est à (3, -2).", fb: "P' est décalé d'une unité le long de la droite." }, { t: "P' est à (2, 1) et Q' est à (3, -1).", fb: "Q' est décalé d'une unité le long de la droite." }],
+    "P est à 2 unités à gauche de l'axe des ordonnées, donc P' est (2, 1); Q est à 3 unités à gauche, donc Q' est (3, -2). Les images miroirs sont donc : <b>P' est à (2, 1) et Q' est à (3, -2).</b>", { mode: "complete-pair-vert", P: "-2,1", Q: "-3,-2", Pp: "2,1", Qp: "3,-2", m: 0 });
+  qf.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, lines: [{ a: [0, -6], b: [0, 6], dash: true, w: 2 }], shapes: [{ pts: [[0, 3], [-2, 1], [-3, -2], [0, -4]], fill: FIG_SHADE }], marks: [{ p: [-2, 1], label: "P", dx: -12, dy: 0 }, { p: [-3, -2], label: "Q", dx: -12, dy: 0 }], aria: "La moitié d'une forme sur une grille avec un axe de symétrie en tirets" });
+  return qf;
+}, ["Compte la distance de chaque sommet marqué à la droite en tirets; chaque point miroir est à la même distance de l'autre côté.", "Reflète les deux sommets un à la fois, en gardant la position de chacun le long de la droite."]);
+
+// LEVELBASIS: u7-rotate-pair=tourner un triangle de 90 degrés autour d'un sommet et donner les images des deux autres sommets (10.10)
+E("u7-rotate-pair", 7, ["10.10"], 2, "gen", function () {
+  var NAMES = ["A", "B", "C"];
+  for (var att = 0; att < 300; att++) {
+    var V = [ri(-3, 3), ri(-3, 3)];
+    var pts = [V];
+    var ok = true;
+    for (var i = 0; i < 2 && ok; i++) {
+      var cand = null;
+      for (var t = 0; t < 60 && !cand; t++) {
+        var p = [V[0] + ri(-4, 4), V[1] + ri(-4, 4)];
+        var dist = Math.abs(p[0] - V[0]) + Math.abs(p[1] - V[1]);
+        if (dist < 3) continue;
+        if (pts.some(function (q2) { return q2[0] === p[0] && q2[1] === p[1]; })) continue;
+        cand = p;
+      }
+      if (!cand) { ok = false; break; }
+      pts.push(cand);
+    }
+    if (!ok) continue;
+    var area = Math.abs((pts[1][0] - pts[0][0]) * (pts[2][1] - pts[0][1]) - (pts[2][0] - pts[0][0]) * (pts[1][1] - pts[0][1]));
+    if (area < 4) continue;
+    var cw = Math.random() < 0.5;
+    function rot(p) {
+      var dx = p[0] - V[0], dy = p[1] - V[1];
+      return cw ? [V[0] + dy, V[1] - dx] : [V[0] - dy, V[1] + dx];
+    }
+    function rotW(p) {
+      var dx = p[0] - V[0], dy = p[1] - V[1];
+      return cw ? [V[0] - dy, V[1] + dx] : [V[0] + dy, V[1] - dx];
+    }
+    var imgs = pts.map(rot), wrongs = pts.map(rotW);
+    var allIn = imgs.concat(wrongs).every(function (p) { return p[0] >= -6 && p[0] <= 6 && p[1] >= -6 && p[1] <= 6; });
+    if (!allIn) continue;
+    var others = [0, 1, 2].filter(function (i) { return pts[i] !== V; });
+    var iX = others[0], iY = others[1];
+    function stmt(px, py) { return NAMES[iX] + "' est à " + u7Coord(px) + " et " + NAMES[iY] + "' est à " + u7Coord(py) + "."; }
+    var corrT = stmt(imgs[iX], imgs[iY]);
+    var dBoth = stmt(wrongs[iX], wrongs[iY]);
+    var dMix1 = stmt(imgs[iX], wrongs[iY]);
+    var dMix2 = stmt(wrongs[iX], imgs[iY]);
+    if (new Set([corrT, dBoth, dMix1, dMix2]).size < 4) continue;
+    var dirW = cw ? "dans le sens horaire" : "dans le sens antihoraire";
+    function step(i) {
+      var dx = pts[i][0] - V[0], dy = pts[i][1] - V[1];
+      var parts = [];
+      if (dx !== 0) parts.push(fmtD(Math.abs(dx)) + (dx > 0 ? " à droite" : " à gauche"));
+      if (dy !== 0) parts.push(fmtD(Math.abs(dy)) + (dy > 0 ? " vers le haut" : " vers le bas"));
+      return NAMES[i] + " se trouve à " + parts.join(" et ") + " de " + NAMES[0] + "; le quart de tour " + dirW + " autour de " + NAMES[0] + " l'envoie à " + NAMES[i] + "' à " + u7Coord(imgs[i]) + ".";
+    }
+    var sol = "Tourne chaque sommet autour de " + NAMES[0] + ". " + step(iX) + " " + step(iY) + " Les images sont donc : <b>" + corrT + "</b>";
+    var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+      shapes: [{ pts: pts, fill: FIG_SHADE }],
+      marks: pts.map(function (p, i) { return { p: p, label: NAMES[i] }; }),
+      aria: "Un triangle ABC sur une grille" });
+    var q = mcq("Le triangle ABC a pour sommets A" + u7Coord(pts[0]) + ", B" + u7Coord(pts[1]) + " et C" + u7Coord(pts[2]) + ". Le triangle est tourné de 90° " + dirW + " autour du sommet " + NAMES[pts.indexOf(V)] + ". Quel énoncé donne les images des sommets " + NAMES[iX] + " et " + NAMES[iY] + " ?",
+      { t: corrT, fb: "Exact. Chaque sommet tourne d'un quart de tour autour de " + NAMES[pts.indexOf(V)] + ", en restant à la même distance de lui." },
+      [
+        { t: dBoth, fb: "Les deux sommets y sont tournés dans le mauvais sens; un tour " + dirW + " échange le pas horizontal et le pas vertical et inverse un signe." },
+        { t: dMix1, fb: NAMES[iX] + "' est correct, mais " + NAMES[iY] + "' est tourné dans le mauvais sens; utilise le même sens de tour pour les deux." },
+        { t: dMix2, fb: NAMES[iY] + "' est correct, mais " + NAMES[iX] + "' est tourné dans le mauvais sens; utilise le même sens de tour pour les deux." }
+      ], sol, { mode: "rotate-pair", cw: cw, pivot: NAMES[pts.indexOf(V)], pts: pts.join(";"), imgs: imgs.join(";") });
+    q.figure = grid;
+    return q;
+  }
+  var qf = mcq("Le triangle ABC a pour sommets A(-2, 1), B(1, 1) et C(1, 3). Le triangle est tourné de 90° dans le sens horaire autour du sommet B. Quel énoncé donne les images des sommets A et C ?",
+    { t: "A' est à (1, 4) et C' est à (3, 1).", fb: "Exact." },
+    [{ t: "A' est à (1, -2) et C' est à (-1, 1).", fb: "Les deux sommets sont tournés dans le mauvais sens." }, { t: "A' est à (1, 4) et C' est à (-1, 1).", fb: "C' est tourné dans le mauvais sens." }, { t: "A' est à (1, -2) et C' est à (3, 1).", fb: "A' est tourné dans le mauvais sens." }],
+    "A est à 3 à gauche de B; un quart de tour dans le sens horaire autour de B envoie ce pas à 3 vers le haut, donc A' est (1, 4). C est à 2 vers le haut de B, ce qui devient 2 à droite, donc C' est (3, 1). Les images sont donc : <b>A' est à (1, 4) et C' est à (3, 1).</b>", { mode: "rotate-pair", cw: true, pivot: "B", pts: "-2,1;1,1;1,3", imgs: "1,4;1,1;3,1" });
+  qf.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[-2, 1], [1, 1], [1, 3]], fill: FIG_SHADE }], marks: [{ p: [-2, 1], label: "A" }, { p: [1, 1], label: "B" }, { p: [1, 3], label: "C" }], aria: "Un triangle ABC sur une grille" });
+  return qf;
+}, ["Le sommet pivot reste fixe; trouve le pas de chaque autre sommet à partir du pivot et tourne ce pas d'un quart de tour.", "Un quart de tour dans le sens horaire envoie un pas (à droite a, vers le haut b) à (à droite b, vers le bas a); dans le sens antihoraire, il l'envoie à (à gauche b, vers le haut a)."]);
+
+// LEVELBASIS: u7-medallion-symmetry=énoncer les axes de symétrie et l'ordre et l'angle de symétrie de rotation d'un médaillon en polygone régulier (10.11)
+E("u7-medallion-symmetry", 7, ["10.11"], 2, "gen", function () {
+  var n = pick([4, 5, 6, 8]);
+  var names = { 4: "carré", 5: "pentagone régulier", 6: "hexagone régulier", 8: "octogone régulier" };
+  var ang = 360 / n, dbl = 720 / n;
+  var cx = 115, cy = 95, R = 68, pts = [];
+  for (var i = 0; i < n; i++) { var a = (-90 + i * 360 / n) * Math.PI / 180; pts.push([cx + R * Math.cos(a), cy + R * Math.sin(a)]); }
+  var body = u7Poly(pts, FIG_SHADE);
+  pts.forEach(function (p) { body += '<circle cx="' + (Math.round(p[0] * 10) / 10) + '" cy="' + (Math.round(p[1] * 10) / 10) + '" r="4" fill="' + FIG_INK + '"/>'; });
+  body += '<circle cx="' + cx + '" cy="' + cy + '" r="4" fill="' + FIG_INK + '"/>';
+  var fig = u7Svg(230, 190, body, "Un médaillon en polygone régulier avec un point à chaque sommet");
+  var corrT = "Il a " + fmtD(n) + " axes de symétrie, et une symétrie de rotation d'ordre " + fmtD(n) + " avec un angle de " + fmtD(ang) + "°.";
+  var q = mcq("Un médaillon est basé sur un " + names[n] + " : des sections identiques se rencontrent au centre, avec un point à chaque sommet du " + names[n] + ", comme montré. Quel énoncé décrit correctement la symétrie du motif ?",
+    { t: corrT, fb: "Exact. Une forme régulière avec " + fmtD(n) + " sommets a " + fmtD(n) + " axes de pliage et tourne en " + fmtD(n) + " pas égaux." },
+    [
+      { t: "Il a " + fmtD(n) + " axes de symétrie, et une symétrie de rotation d'ordre " + fmtD(n) + " avec un angle de " + fmtD(dbl) + "°.", fb: "L'angle est 360 divisé par l'ordre, et 360 divisé par " + fmtD(n) + " donne " + fmtD(ang) + "; " + fmtD(dbl) + " est deux pas à la fois." },
+      { t: "Il a " + fmtD(2 * n) + " axes de symétrie, et une symétrie de rotation d'ordre " + fmtD(n) + " avec un angle de " + fmtD(ang) + "°.", fb: "Un " + names[n] + " a exactement " + fmtD(n) + " axes de pliage : un par chaque sommet et un par le milieu de chaque côté, comptés une fois chacun." },
+      { t: "Il a " + fmtD(n) + " axes de symétrie, mais aucune symétrie de rotation.", fb: "Il tourne aussi sur lui-même; une section qui se déplace à la place de la suivante est un tour correspondant." }
+    ],
+    "Un " + names[n] + " a " + fmtD(n) + " sommets, ce qui donne " + fmtD(n) + " axes de symétrie, et il correspond à lui-même " + fmtD(n) + " fois dans un tour complet : \\[ \\begin{aligned} 360° \\div " + fmtD(n) + " &= " + fmtD(ang) + "° \\end{aligned} \\] Le motif a donc <b>" + fmtD(n) + " axes de symétrie, et une symétrie de rotation d'ordre " + fmtD(n) + " avec un angle de " + fmtD(ang) + "°</b>.",
+    { mode: "medallion", n: n, ang: ang });
+  q.figure = fig;
+  return q;
+}, ["Pour une forme régulière, le nombre de sommets donne à la fois le nombre d'axes de pliage et l'ordre de rotation.", "Divise 360 degrés par l'ordre pour obtenir l'angle de rotation."]);
+
+// LEVELBASIS: u7-complete-new-rules=compléter une transformation selon la règle (x, y) à (y, x), un demi-tour autour d'un point, ou un quart de tour autour de l'origine, et énoncer la symétrie de l'ensemble (10.12)
+E("u7-complete-new-rules", 7, ["10.12"], 2, "gen", function () {
+  var AOPTS = [
+    [[1, 1], [4, 1], [1, 3]],
+    [[1, 2], [4, 1], [2, 4]],
+    [[1, 1], [3, 2], [2, 5]],
+    [[2, 2], [5, 1], [1, 4]]
+  ];
+  function key(pts) { return pts.map(function (p) { return p[0] + "," + p[1]; }).sort().join(";"); }
+  function pairKept(f, A, B) {
+    var fA = key(A.map(f)), fB = key(B.map(f));
+    return (fA === key(A) && fB === key(B)) || (fA === key(B) && fB === key(A));
+  }
+  var FOILMAPS = [
+    function (p) { return [-p[0], p[1]]; },
+    function (p) { return [p[0], -p[1]]; },
+    function (p) { return [p[1], p[0]]; },
+    function (p) { return [-p[1], -p[0]]; },
+    function (p) { return [-p[0], -p[1]]; }
+  ];
+  for (var att = 0; att < 300; att++) {
+    var A = pick(AOPTS).map(function (p) { return p.slice(); });
+    var mode = pick(["diag", "pt", "qtr"]);
+    var tr, trAlt, transWord, ruleTxt, endCorr, endWrong, ruleWords, symNote;
+    if (mode === "diag") {
+      tr = function (p) { return [p[1], p[0]]; };
+      trAlt = function (p) { return [-p[0], p[1]]; };
+      transWord = "reflété par rapport à la droite y = x";
+      ruleTxt = "\\((x, y) \\to (y, x)\\)";
+      ruleWords = "échange les coordonnées";
+      endCorr = "et l'ensemble a une symétrie linéaire par rapport à la droite y = x";
+      endWrong = "et l'ensemble a une symétrie de rotation d'ordre 2 autour de l'origine";
+      symNote = "L'image est l'image miroir du triangle par rapport à la droite y = x, donc l'ensemble se replie sur lui-même le long de cette droite.";
+    } else if (mode === "pt") {
+      tr = function (p) { return [2 - p[0], 2 - p[1]]; };
+      trAlt = function (p) { return [-p[0], -p[1]]; };
+      transWord = "tourné de 180° autour du point (1, 1)";
+      ruleTxt = "\\((x, y) \\to (2 - x, 2 - y)\\)";
+      ruleWords = "soustrais chaque coordonnée de 2";
+      endCorr = "et l'ensemble a une symétrie de rotation d'ordre 2 autour du point (1, 1)";
+      endWrong = "et l'ensemble a une symétrie linéaire par rapport à la droite y = x";
+      symNote = "L'image est le triangle tourné d'un demi-tour autour de (1, 1), donc l'ensemble a une symétrie de rotation d'ordre 2 autour de ce point.";
+    } else {
+      tr = function (p) { return [-p[1], p[0]]; };
+      trAlt = function (p) { return [p[1], -p[0]]; };
+      transWord = "tourné de 90° dans le sens antihoraire autour de l'origine";
+      ruleTxt = "\\((x, y) \\to (-y, x)\\)";
+      ruleWords = "échange les coordonnées et prends l'opposé de la nouvelle abscisse";
+      endCorr = "et l'ensemble n'a ni symétrie linéaire ni symétrie de rotation";
+      endWrong = "et l'ensemble a une symétrie de rotation d'ordre 4 autour de l'origine";
+      symNote = "Avec une seule image montrée, l'ensemble ne se replie pas sur lui-même, et aucun tour plus petit qu'un tour complet ne le fait correspondre à lui-même.";
+    }
+    var img = A.map(tr), alt = A.map(trAlt);
+    var inGrid = img.concat(alt).every(function (p) { return p[0] >= -6 && p[0] <= 6 && p[1] >= -6 && p[1] <= 6; });
+    if (!inGrid) continue;
+    if (img[0][0] === A[0][0] && img[0][1] === A[0][1]) continue;
+    if (mode === "qtr" && FOILMAPS.some(function (f) { return pairKept(f, A, img); })) continue;
+    var Bv = A[1], Bimg = img[1], Balt = alt[1];
+    function stmt(p, end) { return "B' est à " + u7Coord(p) + ", " + end + "."; }
+    var corrT = stmt(Bimg, endCorr);
+    var d1 = stmt(Balt, endCorr);
+    var d2 = stmt(Bimg, endWrong);
+    var d3 = stmt(Balt, endWrong);
+    if (new Set([corrT, d1, d2, d3]).size < 4) continue;
+    var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+      shapes: [{ pts: A, fill: FIG_SHADE }],
+      marks: [{ p: A[0], label: "A" }, { p: A[1], label: "B" }, { p: A[2], label: "C" }, { p: img[0], label: "A'" }],
+      aria: "Un triangle ABC et l'image du sommet A sur une grille" });
+    var sol = "La règle est " + ruleTxt + " : " + ruleWords + ". En l'appliquant à B" + u7Coord(Bv) + ", on obtient \\[ \\begin{aligned} B' &= " + u7Coord(Bimg) + " \\end{aligned} \\] " + symNote + " L'énoncé est donc : <b>" + corrT + "</b>";
+    var q = mcq("Le triangle ABC a pour sommets A" + u7Coord(A[0]) + ", B" + u7Coord(A[1]) + " et C" + u7Coord(A[2]) + ". Il est " + transWord + ". L'image de A est A' à " + u7Coord(img[0]) + ", comme montré. Quel énoncé complète correctement la transformation et décrit la symétrie de l'ensemble ?",
+      { t: corrT, fb: "Exact. La règle envoie B à " + u7Coord(Bimg) + ", et l'ensemble a la symétrie énoncée." },
+      [
+        { t: d1, fb: "Ce point vient de la mauvaise règle; vérifie-le par rapport à l'image donnée A' à " + u7Coord(img[0]) + "." },
+        { t: d2, fb: "B' est correct, mais l'affirmation de symétrie ne l'est pas; teste l'ensemble avec des plis et des tours." },
+        { t: d3, fb: "Les deux parties sont fausses : le point vient de la mauvaise règle, et l'affirmation de symétrie ne correspond pas à l'ensemble." }
+      ], sol, { mode: "complete-new-" + mode, A: A.join(";"), Bimg: Bimg.join(",") });
+    q.figure = grid;
+    return q;
+  }
+  var qf = mcq("Le triangle ABC a pour sommets A(1, 1), B(4, 1) et C(1, 3). Il est reflété par rapport à la droite y = x. L'image de A est A' à (1, 1), comme montré. Quel énoncé complète correctement la transformation et décrit la symétrie de l'ensemble ?",
+    { t: "B' est à (1, 4), et l'ensemble a une symétrie linéaire par rapport à la droite y = x.", fb: "Exact." },
+    [{ t: "B' est à (-4, 1), et l'ensemble a une symétrie linéaire par rapport à la droite y = x.", fb: "Ce point vient de la mauvaise règle." }, { t: "B' est à (1, 4), et l'ensemble a une symétrie de rotation d'ordre 2 autour de l'origine.", fb: "L'affirmation de symétrie n'est pas correcte." }, { t: "B' est à (-4, 1), et l'ensemble a une symétrie de rotation d'ordre 2 autour de l'origine.", fb: "Les deux parties sont fausses." }],
+    "La règle est \\((x, y) \\to (y, x)\\) : échange les coordonnées. En l'appliquant à B(4, 1), on obtient B' à (1, 4). L'ensemble se replie sur lui-même le long de y = x. L'énoncé est donc : <b>B' est à (1, 4), et l'ensemble a une symétrie linéaire par rapport à la droite y = x.</b>", { mode: "complete-new-diag", A: "1,1;4,1;1,3", Bimg: "1,4" });
+  qf.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[1, 1], [4, 1], [1, 3]], fill: FIG_SHADE }], marks: [{ p: [1, 1], label: "A" }, { p: [4, 1], label: "B" }, { p: [1, 3], label: "C" }, { p: [1, 1], label: "A'" }], aria: "Un triangle ABC et l'image du sommet A sur une grille" });
+  return qf;
+}, ["Utilise l'image donnée A' pour confirmer la règle, puis applique la même règle à B.", "Après avoir complété l'image, traite le triangle et son image comme un seul ensemble et teste ses plis et ses tours."]);
+
+// LEVELBASIS: u7-translation-set=translater une forme selon une règle en flèches et donner l'ensemble complet des sommets images (10.13)
+E("u7-translation-set", 7, ["10.13"], 2, "gen", function () {
+  for (var att = 0; att < 300; att++) {
+    var dx = ri(1, 3) * pick([-1, 1]), dy = ri(1, 3) * pick([-1, 1]);
+    if (Math.abs(dx) === Math.abs(dy)) continue;
+    var pts = [];
+    var ok = true;
+    for (var i = 0; i < 3; i++) {
+      var p = [ri(-3, 2), ri(-3, 2)];
+      if (pts.some(function (q2) { return q2[0] === p[0] && q2[1] === p[1]; })) { ok = false; break; }
+      pts.push(p);
+    }
+    if (!ok) continue;
+    var area = Math.abs((pts[1][0] - pts[0][0]) * (pts[2][1] - pts[0][1]) - (pts[2][0] - pts[0][0]) * (pts[1][1] - pts[0][1]));
+    if (area < 2) continue;
+    function shift(sx, sy) { return pts.map(function (p) { return [p[0] + sx, p[1] + sy]; }); }
+    var img = shift(dx, dy), flipX = shift(-dx, dy), flipY = shift(dx, -dy), swap = shift(dy, dx);
+    var allIn = img.concat(flipX, flipY, swap).every(function (p) { return p[0] >= -6 && p[0] <= 6 && p[1] >= -6 && p[1] <= 6; });
+    if (!allIn) continue;
+    function stmt(im) { return "A' est à " + u7Coord(im[0]) + ", B' est à " + u7Coord(im[1]) + ", et C' est à " + u7Coord(im[2]) + "."; }
+    var corrT = stmt(img), d1 = stmt(flipX), d2 = stmt(flipY), d3 = stmt(swap);
+    if (new Set([corrT, d1, d2, d3]).size < 4) continue;
+    var hArrow = "", vArrow = "", i;
+    for (i = 0; i < Math.abs(dx); i++) hArrow += dx > 0 ? "→" : "←";
+    for (i = 0; i < Math.abs(dy); i++) vArrow += dy > 0 ? "↑" : "↓";
+    var rule = hArrow + ", " + vArrow;
+    var words = (dx > 0 ? "vers la droite " : "vers la gauche ") + fmtD(Math.abs(dx)) + " et " + (dy > 0 ? "vers le haut " : "vers le bas ") + fmtD(Math.abs(dy));
+    var sol = "La règle est \\((x, y) \\to (x + (" + fmtD(dx) + "), y + (" + fmtD(dy) + "))\\), donc : \\[ \\begin{aligned} A' &= (" + fmtD(pts[0][0]) + (dx >= 0 ? " + " : " - ") + fmtD(Math.abs(dx)) + ", " + fmtD(pts[0][1]) + (dy >= 0 ? " + " : " - ") + fmtD(Math.abs(dy)) + ") = " + u7Coord(img[0]) + " \\\\ B' &= " + u7Coord(img[1]) + " \\\\ C' &= " + u7Coord(img[2]) + " \\end{aligned} \\] Les sommets images sont donc : <b>" + corrT + "</b>";
+    var grid = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22,
+      shapes: [{ pts: pts, fill: FIG_SHADE }],
+      marks: [{ p: pts[0], label: "A" }, { p: pts[1], label: "B" }, { p: pts[2], label: "C" }],
+      aria: "Un triangle ABC sur une grille" });
+    var q = mcq("Une forme a pour sommets A" + u7Coord(pts[0]) + ", B" + u7Coord(pts[1]) + " et C" + u7Coord(pts[2]) + ". Elle est translatée selon la règle " + rule + ", ce qui veut dire glisser " + words + ". Quel énoncé donne les coordonnées des trois sommets images ?",
+      { t: corrT, fb: "Exact. Chaque sommet glisse " + words + "." },
+      [
+        { t: d1, fb: "Ces images glissent dans le mauvais sens de gauche à droite; les flèches pointent " + (dx > 0 ? "vers la droite" : "vers la gauche") + "." },
+        { t: d2, fb: "Ces images glissent dans le mauvais sens vers le haut ou le bas; les flèches pointent " + (dy > 0 ? "vers le haut" : "vers le bas") + "." },
+        { t: d3, fb: "Ces images échangent les deux quantités de glissement; le glissement latéral est " + fmtD(Math.abs(dx)) + " et le glissement vertical est " + fmtD(Math.abs(dy)) + "." }
+      ], sol, { mode: "translation-set", dx: dx, dy: dy, pts: pts.join(";"), img: img.join(";") });
+    q.figure = grid;
+    return q;
+  }
+  var qf = mcq("Une forme a pour sommets A(-2, 1), B(1, 1) et C(0, 3). Elle est translatée selon la règle →→, ↑, ce qui veut dire glisser vers la droite 2 et vers le haut 1. Quel énoncé donne les coordonnées des trois sommets images ?",
+    { t: "A' est à (0, 2), B' est à (3, 2), et C' est à (2, 4).", fb: "Exact." },
+    [{ t: "A' est à (-4, 2), B' est à (-1, 2), et C' est à (-2, 4).", fb: "Ces images glissent dans le mauvais sens de gauche à droite." }, { t: "A' est à (0, 0), B' est à (3, 0), et C' est à (2, 2).", fb: "Ces images glissent dans le mauvais sens vers le haut ou le bas." }, { t: "A' est à (-1, 3), B' est à (2, 3), et C' est à (1, 5).", fb: "Ces images échangent les deux quantités de glissement." }],
+    "Ajoute 2 à chaque abscisse et 1 à chaque ordonnée. Les sommets images sont donc : <b>A' est à (0, 2), B' est à (3, 2), et C' est à (2, 4).</b>", { mode: "translation-set", dx: 2, dy: 1, pts: "-2,1;1,1;0,3", img: "0,2;3,2;2,4" });
+  qf.figure = u7Grid({ xMin: -6, xMax: 6, yMin: -6, yMax: 6, cell: 22, shapes: [{ pts: [[-2, 1], [1, 1], [0, 3]], fill: FIG_SHADE }], marks: [{ p: [-2, 1], label: "A" }, { p: [1, 1], label: "B" }, { p: [0, 3], label: "C" }], aria: "Un triangle ABC sur une grille" });
+  return qf;
+}, ["Compte les flèches dans chaque sens : les flèches vers la droite ou la gauche changent x, celles vers le haut ou le bas changent y.", "Applique le même glissement à chaque sommet; la forme ne tourne pas et ne se reflète pas."]);
+
+// LEVELBASIS: u7-choose-similar-drawing=choisir lequel de quatre triangles illustrés est semblable à l'original et énoncer son facteur d'échelle (10.14)
+E("u7-choose-similar-drawing", 7, ["10.14"], 2, "gen", function () {
+  function triOK(s) {
+    return s[0] < s[1] + s[2] && s[1] < s[0] + s[2] && s[2] < s[0] + s[1];
+  }
+  for (var att = 0; att < 400; att++) {
+    var base = pick([[3, 4, 5], [5, 5, 6], [5, 5, 8], [6, 8, 10]]);
+    var sc = pick([1, 2]);
+    var orig = base.map(function (s) { return s * sc; });
+    var k = pick([1.5, 2, 2.5]);
+    var good = orig.map(function (s) { return Math.round(s * k * 10) / 10; });
+    if (Math.max.apply(null, good) > 45) continue;
+    var cands = [{ sides: good, good: true }];
+    var usedMods = {};
+    var built = true;
+    for (var j = 0; j < 3; j++) {
+      var idx = j % 3, delta = pick([-2, -1, 1, 2]);
+      var mod = good.slice(); mod[idx] = Math.round((mod[idx] + delta) * 10) / 10;
+      var mk = mod.join(",");
+      if (mod[idx] <= 0 || !triOK(mod) || usedMods[mk] || mk === good.join(",")) { built = false; break; }
+      usedMods[mk] = true;
+      cands.push({ sides: mod, good: false });
+    }
+    if (!built) continue;
+    cands = shuffle(cands);
+    var goodIdx = cands.findIndex(function (c) { return c.good; });
+    var letters = ["A", "B", "C", "D"];
+    function drawTri(sides, x0, y0, w, h) {
+      var P = u7FitTri(sides, x0, y0, w, h);
+      return u7Poly(P, "#ffffff") + solSideLabels(P, [sides[2], sides[0], sides[1]], " cm");
+    }
+    var body = drawTri(orig, 97, 12, 150, 74) + u7T(172, 100, "Original", 12, true);
+    cands.forEach(function (c, i) {
+      body += u7T(46 + i * 84, 112, letters[i], 13, true);
+      body += drawTri(c.sides, 6 + i * 84, 118, 76, 58);
+    });
+    var fig = u7Svg(345, 186, body, "Un triangle original et quatre triangles candidats étiquetés de A à D");
+    var corrT = "Le dessin " + letters[goodIdx] + ", avec un facteur d'échelle de " + fmtD(k) + ".";
+    var inv = Math.round(100 / k) / 100;
+    var otherIdx = [0, 1, 2, 3].filter(function (i) { return i !== goodIdx; });
+    var d1 = "Le dessin " + letters[goodIdx] + ", avec un facteur d'échelle de " + fmtD(inv) + ".";
+    var d2 = "Le dessin " + letters[otherIdx[0]] + ", avec un facteur d'échelle de " + fmtD(k) + ".";
+    var d3 = "Le dessin " + letters[otherIdx[1]] + ", avec un facteur d'échelle de " + fmtD(k) + ".";
+    var q = mcq("Le diagramme montre un triangle et quatre dessins de triangles, A, B, C et D. Un seul dessin montre un triangle semblable à l'original. Quel dessin est-ce, et quel est son facteur d'échelle ?",
+      { t: corrT, fb: "Exact. Chaque côté du dessin " + letters[goodIdx] + " est le côté original multiplié par " + fmtD(k) + "." },
+      [
+        { t: d1, fb: "Le dessin est correct, mais le facteur d'échelle est l'image divisée par l'original, et non l'inverse." },
+        { t: d2, fb: "Ce dessin a un côté qui brise le rapport; vérifie chacun de ses côtés par rapport à l'original." },
+        { t: d3, fb: "Ce dessin a un côté qui brise le rapport; vérifie chacun de ses côtés par rapport à l'original." }
+      ],
+      "Pour le dessin " + letters[goodIdx] + " : \\[ \\begin{aligned} " + fmtD(good[0]) + " \\div " + fmtD(orig[0]) + " &= " + fmtD(k) + " \\\\ " + fmtD(good[1]) + " \\div " + fmtD(orig[1]) + " &= " + fmtD(k) + " \\\\ " + fmtD(good[2]) + " \\div " + fmtD(orig[2]) + " &= " + fmtD(k) + " \\end{aligned} \\] Les trois rapports correspondent, donc il est semblable avec ce facteur d'échelle. Chaque autre dessin a un côté qui brise le rapport. Le dessin semblable est : <b>" + corrT + "</b>",
+      { mode: "choose-similar", orig: orig.join(","), k: k, goodLetter: letters[goodIdx], candSides: cands.map(function (c) { return c.sides.join(","); }).join(";") });
+    q.figure = fig;
+    return q;
+  }
+  var qf = mcq("Le diagramme montre un triangle et quatre dessins de triangles, A, B, C et D. Un seul dessin montre un triangle semblable à l'original. Quel dessin est-ce, et quel est son facteur d'échelle ?",
+    { t: "Le dessin B, avec un facteur d'échelle de 2.", fb: "Exact." },
+    [{ t: "Le dessin B, avec un facteur d'échelle de 0,5.", fb: "Le facteur d'échelle est l'image divisée par l'original." }, { t: "Le dessin A, avec un facteur d'échelle de 2.", fb: "Ce dessin a un côté qui brise le rapport." }, { t: "Le dessin C, avec un facteur d'échelle de 2.", fb: "Ce dessin a un côté qui brise le rapport." }],
+    "Pour le dessin B, les rapports sont 6 ÷ 3 = 2, 8 ÷ 4 = 2 et 10 ÷ 5 = 2. Le dessin semblable est : <b>Le dessin B, avec un facteur d'échelle de 2.</b>", { mode: "choose-similar", orig: "3,4,5", k: 2, goodLetter: "B", candSides: "6,8,11;6,8,10;6,9,10;7,8,10" });
+  qf.figure = (function () {
+    function dt(sides, x0, y0, w, h) { var P = u7FitTri(sides, x0, y0, w, h); return u7Poly(P, "#ffffff") + solSideLabels(P, [sides[2], sides[0], sides[1]], " cm"); }
+    var body = dt([3, 4, 5], 97, 12, 150, 74) + u7T(172, 100, "Original", 12, true);
+    [[6, 8, 11], [6, 8, 10], [6, 9, 10], [7, 8, 10]].forEach(function (c, i) {
+      body += u7T(46 + i * 84, 112, ["A", "B", "C", "D"][i], 13, true) + dt(c, 6 + i * 84, 118, 76, 58);
+    });
+    return u7Svg(345, 186, body, "Un triangle original et quatre triangles candidats étiquetés de A à D");
+  })();
+  return qf;
+}, ["Divise les côtés de chaque dessin par les côtés correspondants de l'original; un dessin semblable donne le même rapport trois fois.", "Le facteur d'échelle est le côté image divisé par le côté original."]);
+
+// LEVELBASIS: u7-plan-dimensions=utiliser une échelle énoncée pour donner les deux dimensions réelles d'un rectangle à partir de son diagramme à l'échelle (10.16)
+E("u7-plan-dimensions", 7, ["10.16"], 2, "gen", function () {
+  var CTX = [
+    { place: "jardin scolaire" },
+    { place: "terrain de jeu" },
+    { place: "gymnase" }
+  ];
+  var ctx = pick(CTX);
+  var per = pick([2, 3, 4, 5]);
+  var a = ri(6, 17) / 2, b = ri(6, 17) / 2;
+  if (a === b) b = b + 0.5;
+  var L = Math.round(a * per * 100) / 100, W = Math.round(b * per * 100) / 100;
+  var L2 = Math.round(a * (per + 1) * 100) / 100, W2 = Math.round(b * (per + 1) * 100) / 100;
+  var Ld = Math.round(a / per * 100) / 100, Wd = Math.round(b / per * 100) / 100;
+  function stmt(l, w) { return "La longueur réelle est " + fmtD(l) + " m et la largeur réelle est " + fmtD(w) + " m."; }
+  var corrT = stmt(L, W);
+  var body = u7Poly([[60, 42], [285, 42], [285, 128], [60, 128]], "#ffffff")
+    + u7T(172, 32, fmtD(a) + " cm", 13, true)
+    + u7T(300, 89, fmtD(b) + " cm", 13, true)
+    + u7T(172, 148, "Diagramme (réduit)", 11, false);
+  var fig = u7Svg(345, 158, body, "Un rectangle sur un diagramme à l'échelle avec sa longueur et sa largeur étiquetées en centimètres");
+  var q = mcq("Un diagramme à l'échelle utilise l'échelle 1 cm représente " + fmtD(per) + " m pour un " + ctx.place + ". Sur le diagramme, le rectangle mesure " + fmtD(a) + " cm sur " + fmtD(b) + " cm. Quel énoncé donne les mesures réelles du rectangle ?",
+    { t: corrT, fb: "Exact. Chaque centimètre du diagramme vaut " + fmtD(per) + " mètres réels, donc multiplie les deux mesures par " + fmtD(per) + "." },
+    [
+      { t: stmt(W, L), fb: "Ce sont les deux bons nombres, mais la longueur et la largeur sont échangées; la longueur vient du côté de " + fmtD(a) + " cm." },
+      { t: stmt(L2, W2), fb: "Cela multiplie par " + fmtD(per + 1) + "; l'échelle dit que 1 cm représente " + fmtD(per) + " m." },
+      { t: stmt(Ld, Wd), fb: "Cela divise par l'échelle; une mesure réelle est plus grande que sa mesure sur le diagramme ici, donc multiplie." }
+    ],
+    "Chaque centimètre du diagramme représente " + fmtD(per) + " m, donc multiplie les deux mesures du diagramme par " + fmtD(per) + " : \\[ \\begin{aligned} " + fmtD(a) + " \\text{ cm} \\times " + fmtD(per) + " &= " + fmtD(L) + " \\text{ m} \\\\ " + fmtD(b) + " \\text{ cm} \\times " + fmtD(per) + " &= " + fmtD(W) + " \\text{ m} \\end{aligned} \\] Les mesures réelles sont donc : <b>" + corrT + "</b>",
+    { mode: "plan-dimensions", per: per, a: a, b: b, L: L, W: W });
+  q.figure = fig;
+  return q;
+}, ["L'échelle dit combien de mètres réels chaque centimètre du diagramme représente; multiplie, ne divise pas.", "Travaille la longueur et la largeur séparément, et garde-les dans le même ordre que sur le diagramme."]);
+
+// LEVELBASIS: u7-proportional-triangles=décider si un deuxième triangle est proportionnel à l'original et énoncer le facteur d'échelle (10.18)
+E("u7-proportional-triangles", 7, ["10.18"], 2, "gen", function () {
+  function drawTri(sides, x0, y0, w, h) {
+    var P = u7FitTri(sides, x0, y0, w, h);
+    return u7Poly(P, "#ffffff") + solSideLabels(P, [sides[2], sides[0], sides[1]], " cm");
+  }
+  for (var att = 0; att < 300; att++) {
+    var orig = pick([[3, 4, 5], [5, 12, 13], [6, 8, 10], [5, 5, 6], [8, 15, 17]]);
+    var k = pick([1.5, 2, 2.5, 3]);
+    var img = orig.map(function (s) { return Math.round(s * k * 10) / 10; });
+    var prop = Math.random() < 0.5;
+    if (!prop) {
+      var adj = img.slice();
+      adj[2] = Math.round((adj[2] + pick([-2, -1, 1, 2])) * 10) / 10;
+      if (adj[2] <= 0) continue;
+      var tri = adj[0] < adj[1] + adj[2] && adj[1] < adj[0] + adj[2] && adj[2] < adj[0] + adj[1];
+      if (!tri) continue;
+      img = adj;
+    }
+    var ratios = img.map(function (s, i) { return Math.round(s / orig[i] * 100) / 100; });
+    var isProp = ratios[0] === ratios[1] && ratios[1] === ratios[2];
+    if (isProp !== prop) continue;
+    var body = drawTri(orig, 10, 16, 148, 132) + drawTri(img, 186, 16, 148, 132)
+      + u7T(84, 168, "Original", 12, true) + u7T(260, 168, "Deuxième triangle", 12, true);
+    var fig = u7Svg(345, 180, body, "Un triangle original et un deuxième triangle avec leurs longueurs de côtés étiquetées");
+    var corrT, distr, solBody;
+    if (prop) {
+      corrT = "Il est proportionnel à l'original, avec un facteur d'échelle de " + fmtD(k) + ".";
+      distr = [
+        { t: "Il est proportionnel à l'original, avec un facteur d'échelle de " + fmtD(Math.round(100 / k) / 100) + ".", fb: "C'est le rapport dans l'autre sens; le facteur d'échelle est l'image divisée par l'original." },
+        { t: "Il est proportionnel à l'original, avec un facteur d'échelle de " + fmtD(k + 1) + ".", fb: "Divise une paire de côtés correspondants : " + fmtD(img[0]) + " divisé par " + fmtD(orig[0]) + " donne " + fmtD(k) + ", et non " + fmtD(k + 1) + "." },
+        { t: "Il n'est pas proportionnel, parce que les rapports des côtés ne correspondent pas.", fb: "Vérifie les trois rapports avant de décider; ici ils correspondent." }
+      ];
+      solBody = "Les longueurs des côtés sont en proportion, donc le deuxième triangle est un agrandissement de l'original.";
+    } else {
+      corrT = "Il n'est pas proportionnel, parce que les rapports des côtés ne correspondent pas.";
+      distr = [
+        { t: "Il est proportionnel à l'original, avec un facteur d'échelle de " + fmtD(ratios[0]) + ".", fb: "Ce rapport fonctionne pour la première paire de côtés seulement; vérifie aussi le troisième côté." },
+        { t: "Il est proportionnel à l'original, avec un facteur d'échelle de " + fmtD(ratios[2]) + ".", fb: "Ce rapport fonctionne pour la troisième paire de côtés seulement; vérifie aussi le premier côté." },
+        { t: "Il n'est pas proportionnel, parce que les triangles ont des angles différents.", fb: "Les rapports des côtés sont la vérification ici, et un rapport diffère des deux autres." }
+      ];
+      solBody = "Puisque les rapports ne sont pas tous égaux, les longueurs des côtés ne sont pas en proportion.";
+    }
+    var sol = "Divise chaque côté du deuxième triangle par le côté correspondant de l'original : \\[ \\begin{aligned} " + fmtD(img[0]) + " \\div " + fmtD(orig[0]) + " &= " + fmtD(ratios[0]) + " \\\\ " + fmtD(img[1]) + " \\div " + fmtD(orig[1]) + " &= " + fmtD(ratios[1]) + " \\\\ " + fmtD(img[2]) + " \\div " + fmtD(orig[2]) + " &= " + fmtD(ratios[2]) + " \\end{aligned} \\] " + solBody + " L'énoncé est donc : <b>" + corrT + "</b>";
+    var q = mcq("Le diagramme montre un triangle original et un deuxième triangle. Quel énoncé au sujet du deuxième triangle est vrai ?",
+      { t: corrT, fb: prop ? "Exact. Les trois rapports sont " + fmtD(k) + "." : "Exact. Les rapports sont " + fmtD(ratios[0]) + ", " + fmtD(ratios[1]) + " et " + fmtD(ratios[2]) + ", qui ne sont pas tous égaux." },
+      distr, sol, { mode: prop ? "prop-tri" : "nonprop-tri", orig: orig.join(","), img: img.join(","), k: k, ratios: ratios.join(",") });
+    q.figure = fig;
+    return q;
+  }
+  var qf = mcq("Le diagramme montre un triangle original et un deuxième triangle. Quel énoncé au sujet du deuxième triangle est vrai ?",
+    { t: "Il est proportionnel à l'original, avec un facteur d'échelle de 2.", fb: "Exact." },
+    [{ t: "Il est proportionnel à l'original, avec un facteur d'échelle de 0,5.", fb: "C'est le rapport dans l'autre sens." }, { t: "Il est proportionnel à l'original, avec un facteur d'échelle de 3.", fb: "Divise une paire de côtés correspondants." }, { t: "Il n'est pas proportionnel, parce que les rapports des côtés ne correspondent pas.", fb: "Vérifie les trois rapports; ici ils correspondent." }],
+    "Les rapports sont 6 ÷ 3 = 2, 8 ÷ 4 = 2 et 10 ÷ 5 = 2. L'énoncé est donc : <b>Il est proportionnel à l'original, avec un facteur d'échelle de 2.</b>", { mode: "prop-tri", orig: "3,4,5", img: "6,8,10", k: 2, ratios: "2,2,2" });
+  qf.figure = u7Svg(345, 180, drawTri([3, 4, 5], 10, 16, 148, 132) + drawTri([6, 8, 10], 186, 16, 148, 132) + u7T(84, 168, "Original", 12, true) + u7T(260, 168, "Deuxième triangle", 12, true), "Un triangle original et un deuxième triangle avec leurs longueurs de côtés étiquetées");
+  return qf;
+}, ["Divise chaque côté du deuxième triangle par le côté correspondant de l'original; proportionnel veut dire que les trois rapports sont égaux.", "Le facteur d'échelle est le côté image divisé par le côté original, jamais l'inverse."]);
+
 /*
 TRANSLATOR NOTES
 - Judgement calls (glossary silent): major arc = arc majeur, minor arc = arc mineur; reflex angle = angle réflexe, and \text{reflex } rendered as \text{réflexe }; subtend / stand on an arc rendered as intercepter un arc; bisect a chord rendered as couper la corde en deux parties égales, midpoint = milieu; supplement / supplementary rendered as angle supplémentaire / supplémentaires; diagram = diagramme; right-angled triangle = triangle rectangle en [point]; aria-label "Circle diagram" translated to "Diagramme du cercle" (accessible label, not a code comment).
@@ -8264,17 +9079,17 @@ BANK.forEach(function(e){if(ENRICH9FR.indexOf(e.id)>=0)e.enrich=true;});
 /* ============ Constructed-response marks (generated) ============ */
 /* Built by assemble-bank.py from the CRMARKS manifests at the top of
    each unit file. Exam Section B draws only from these entries. */
-window.__BANK_CRMARKS={"u1-add-calculatrice-arrondi":2,"u1-add-solde-argent":2,"u1-between-two":2,"u1-frac-context":3,"u1-gap-brackets-cr":3,"u1-gap-div-add-cr":3,"u1-gap-mean-target-cr":3,"u1-gap-order-ops-cr":2,"u1-gap-total-change-cr":3,"u1-gap-two-expr-diff-cr":2,"u1-money-decimals":3,"u1-multistep-rational":3,"u1-ooo-brackets-mc":2,"u1-ooo-calc-display":2,"u1-ooo-calculator":2,"u1-ooo-error-value":3,"u1-ooo-evaluate-mc":3,"u1-ordering-reasoning-var":2,"u2-approx-explain-gen":2,"u2-best-estimate-side":2,"u2-calc-root-round":2,"u2-estimate-between":2,"u2-gap-composite-sa-mc":2,"u2-gap-estimate-gap-cr":2,"u2-gap-pyramid-slant-cr":3,"u2-identify-square":2,"u2-number-from-root":2,"u2-overlap":2,"u2-overlap-hidden":2,"u2-root-between":2,"u2-sa-composite-rect":3,"u2-sa-cyl-on-prism":3,"u2-sa-problem":2,"u2-sa-single":3,"u2-sa-tri-context":3,"u2-spot-error":3,"u2-sqrt-fraction":2,"u2-sqrt-perfect":2,"u2-square-from-root":2,"u2-why-approx":2,"u3-cube-volume-face":2,"u3-difference-of-powers":2,"u3-error-two-laws":3,"u3-evaluate-power-neg":2,"u3-evaluate-two-bases":3,"u3-expansion-value":2,"u3-explanations-var":3,"u3-gap-growth-excess-cr":3,"u3-gap-laws-eval-cr":2,"u3-gap-laws-mc":3,"u3-gap-power-diff-cr":3,"u3-gap-sci-product-cr":3,"u3-gap-simplify-sub-cr":2,"u3-gap-solve-exponent-cr":3,"u3-interchanged-base-exponent":2,"u3-law-then-sum-difference":2,"u3-paren-powers-set":2,"u3-parentheses-sign":2,"u3-pattern-then-sum":2,"u3-power-from-product":2,"u3-power-from-repeated":2,"u3-power-model-var":2,"u3-power-of-power-law":2,"u3-power-of-product-quotient":3,"u3-product-law":2,"u3-quotient-law":2,"u3-repeated-multiplication":2,"u3-repeated-product-form":2,"u3-repeated-to-value":2,"u3-sum-of-powers":3,"u3-test-the-claim":3,"u3-three-laws-evaluate":3,"u3-two-laws-evaluate":3,"u3-zero-exponent":2,"u3-zero-pattern":2,"u4-add":3,"u4-addsub-xy":3,"u4-area-monomial":2,"u4-degree":2,"u4-divide-missing-term":3,"u4-divide-monomial":2,"u4-equiv-var":3,"u4-equivalent":2,"u4-error-var":3,"u4-expr-to-tiles":2,"u4-gap-add-eval-cr":2,"u4-gap-area-eval-cr":3,"u4-gap-div-eval-cr":3,"u4-gap-mono-coeff-cr":2,"u4-gap-perimeter-eval-cr":3,"u4-gap-sub-eval-neg-cr":3,"u4-match-equivalent":3,"u4-missing":3,"u4-mult-div-mixed":2,"u4-mult-monomial-area":3,"u4-multiply-monomial":3,"u4-parts":2,"u4-subtract":3,"u4-tiles-addsub":2,"u4-tiles-figure-build":2,"u4-tiles-figure-expr":2,"u4-tiles-to-expr":2,"u5-balance-model":2,"u5-compare-eq-ineq-process":3,"u5-compare-eq-ineq-solutions":2,"u5-context-graph":2,"u5-gap-both-sides-cr":2,"u5-gap-ineq-boundary-cr":2,"u5-gap-min-items-cr":3,"u5-gap-solve-eval-cr":3,"u5-graph-to-ineq":2,"u5-ineq-substitution-check":3,"u5-ineq-to-words":2,"u5-inspection-basic":2,"u5-list-satisfies":2,"u5-meaning-of-solution":2,"u5-possible-solution":2,"u5-solve-brackets-both":3,"u5-solve-ineq-addsub":3,"u5-solve-ineq-addsub-choose":2,"u5-solve-ineq-neg-flip":3,"u5-solve-ineq-pos-div":2,"u5-solve-ineq-two-step-choose":2,"u5-solve-two-step":3,"u5-translate-inequality":2,"u5-trial-table":2,"u5-verify-error":2,"u5-which-is-solution":2,"u5-word-brackets":2,"u5-word-two-step":3,"u6-add-interpolation-choix":2,"u6-add-seuil-rentabilite":3,"u6-context-equation":2,"u6-equation-context":2,"u6-extrapolate-graph":3,"u6-gap-break-even-cr":3,"u6-gap-inverse-cr":3,"u6-gap-missing-coord-cr":2,"u6-gap-pattern-far-cr":3,"u6-gap-slope-table-cr":2,"u6-graph-describe":3,"u6-graph-equation":3,"u6-interpolate-graph":3,"u6-pattern-figure-expr":3,"u6-pattern-large":2,"u6-pattern-solve-n":3,"u6-pattern-word-total":2,"u6-point-on-graph":2,"u6-table-equation":3,"u6-table-extend":3,"u6-two-plans-graph":3,"u7-artwork-symmetry-var":2,"u7-both-symmetry-var":2,"u7-complete-half":2,"u7-complete-transformation":3,"u7-draw-similar-num":3,"u7-gap-area-scale-cr":3,"u7-gap-map-time-cr":2,"u7-gap-perimeter-scale-cr":3,"u7-gap-scale-apply-cr":2,"u7-gap-shadow-diff-cr":3,"u7-indirect-measure-num":2,"u7-lines-symmetry":2,"u7-related-shapes":2,"u7-rotate-vertex":2,"u7-rotation-symmetry-var":2,"u7-scale-draw-num":3,"u7-scale-media-var":2,"u7-similar-context-num":3,"u7-similar-pair":3,"u7-similar-two-step-num":3,"u7-tessellation-var":2,"u7-transformation-symmetry":2,"u7-translation-rule":2,"u8-add-angle-inscrit-centre-choix":2,"u8-add-angles-meme-arc":2,"u8-add-corde-longueur-choix":2,"u8-add-demi-cercle-angle":2,"u8-add-tangente-angle-centre":2,"u8-chord-length":3,"u8-chord-perp-bisects":2,"u8-chord-two-step":3,"u8-gap-chord-bisect-cr":3,"u8-gap-cyclic-diag-cr":2,"u8-gap-reflex-arc-cr":2,"u8-gap-semicircle-pyth-cr":3,"u8-gap-tangent-central-cr":3,"u8-gap-two-theorems-mc":2,"u8-inscribed-reflex":3,"u8-same-arc-angles":2,"u8-semicircle-angle":2,"u8-tangent-central-inscribed":2,"u8-tangent-length":3,"u8-tangent-right-angle":2,"u9-assumption-check":2,"u9-collection-biggest-threat":3,"u9-collection-problem":3,"u9-combined-decision":3,"u9-gap-complement-pct-cr":3,"u9-gap-expected-freq-cr":2,"u9-gap-freq-mean-cr":2,"u9-gap-freq-mean-mc":2,"u9-gap-mean-diff-cr":3,"u9-gap-sample-scale-cr":3,"u9-gap-win-points-cr":3,"u9-influence-pair":3,"u9-limitation-cost":2,"u9-match-influence":3,"u9-media-convert":2,"u9-population-limitation":2,"u9-population-plan":2,"u9-prob-in-media":2,"u9-same-number-two-sides":3,"u9-sample-share":2,"u9-two-sides-percent":3,"u9-use-whole-population":2};
+window.__BANK_CRMARKS={"u1-add-calculatrice-arrondi":2,"u1-add-solde-argent":2,"u1-between-two":2,"u1-frac-context":3,"u1-gap-brackets-cr":3,"u1-gap-div-add-cr":3,"u1-gap-mean-target-cr":3,"u1-gap-order-ops-cr":2,"u1-gap-total-change-cr":3,"u1-gap-two-expr-diff-cr":2,"u1-money-decimals":3,"u1-multistep-rational":3,"u1-ooo-brackets-mc":2,"u1-ooo-calc-display":2,"u1-ooo-calculator":2,"u1-ooo-error-value":3,"u1-ooo-evaluate-mc":3,"u1-ordering-reasoning-var":2,"u2-approx-explain-gen":2,"u2-best-estimate-side":2,"u2-calc-root-round":2,"u2-estimate-between":2,"u2-gap-composite-sa-mc":2,"u2-gap-estimate-gap-cr":2,"u2-gap-pyramid-slant-cr":3,"u2-identify-square":2,"u2-number-from-root":2,"u2-overlap":2,"u2-overlap-hidden":2,"u2-root-between":2,"u2-sa-composite-rect":3,"u2-sa-cyl-on-prism":3,"u2-sa-problem":2,"u2-sa-single":3,"u2-sa-tri-context":3,"u2-spot-error":3,"u2-sqrt-fraction":2,"u2-sqrt-perfect":2,"u2-square-from-root":2,"u2-why-approx":2,"u3-cube-volume-face":2,"u3-difference-of-powers":2,"u3-error-two-laws":3,"u3-evaluate-power-neg":2,"u3-evaluate-two-bases":3,"u3-expansion-value":2,"u3-explanations-var":3,"u3-gap-growth-excess-cr":3,"u3-gap-laws-eval-cr":2,"u3-gap-laws-mc":3,"u3-gap-power-diff-cr":3,"u3-gap-sci-product-cr":3,"u3-gap-simplify-sub-cr":2,"u3-gap-solve-exponent-cr":3,"u3-interchanged-base-exponent":2,"u3-law-then-sum-difference":2,"u3-paren-powers-set":2,"u3-parentheses-sign":2,"u3-pattern-then-sum":2,"u3-power-from-product":2,"u3-power-from-repeated":2,"u3-power-model-var":2,"u3-power-of-power-law":2,"u3-power-of-product-quotient":3,"u3-product-law":2,"u3-quotient-law":2,"u3-repeated-multiplication":2,"u3-repeated-product-form":2,"u3-repeated-to-value":2,"u3-sum-of-powers":3,"u3-test-the-claim":3,"u3-three-laws-evaluate":3,"u3-two-laws-evaluate":3,"u3-zero-exponent":2,"u3-zero-pattern":2,"u4-add":3,"u4-addsub-xy":3,"u4-area-monomial":2,"u4-degree":2,"u4-divide-missing-term":3,"u4-divide-monomial":2,"u4-equiv-var":3,"u4-equivalent":2,"u4-error-var":3,"u4-expr-to-tiles":2,"u4-gap-add-eval-cr":2,"u4-gap-area-eval-cr":3,"u4-gap-div-eval-cr":3,"u4-gap-mono-coeff-cr":2,"u4-gap-perimeter-eval-cr":3,"u4-gap-sub-eval-neg-cr":3,"u4-match-equivalent":3,"u4-missing":3,"u4-mult-div-mixed":2,"u4-mult-monomial-area":3,"u4-multiply-monomial":3,"u4-parts":2,"u4-subtract":3,"u4-tiles-addsub":2,"u4-tiles-figure-build":2,"u4-tiles-figure-expr":2,"u4-tiles-to-expr":2,"u5-balance-model":2,"u5-compare-eq-ineq-process":3,"u5-compare-eq-ineq-solutions":2,"u5-context-graph":2,"u5-gap-both-sides-cr":2,"u5-gap-ineq-boundary-cr":2,"u5-gap-min-items-cr":3,"u5-gap-solve-eval-cr":3,"u5-graph-to-ineq":2,"u5-ineq-substitution-check":3,"u5-ineq-to-words":2,"u5-inspection-basic":2,"u5-list-satisfies":2,"u5-meaning-of-solution":2,"u5-possible-solution":2,"u5-solve-brackets-both":3,"u5-solve-ineq-addsub":3,"u5-solve-ineq-addsub-choose":2,"u5-solve-ineq-neg-flip":3,"u5-solve-ineq-pos-div":2,"u5-solve-ineq-two-step-choose":2,"u5-solve-two-step":3,"u5-translate-inequality":2,"u5-trial-table":2,"u5-verify-error":2,"u5-which-is-solution":2,"u5-word-brackets":2,"u5-word-two-step":3,"u6-add-interpolation-choix":2,"u6-add-seuil-rentabilite":3,"u6-context-equation":2,"u6-equation-context":2,"u6-extrapolate-graph":3,"u6-gap-break-even-cr":3,"u6-gap-inverse-cr":3,"u6-gap-missing-coord-cr":2,"u6-gap-pattern-far-cr":3,"u6-gap-slope-table-cr":2,"u6-graph-describe":3,"u6-graph-equation":3,"u6-interpolate-graph":3,"u6-pattern-figure-expr":3,"u6-pattern-large":2,"u6-pattern-solve-n":3,"u6-pattern-word-total":2,"u6-point-on-graph":2,"u6-table-equation":3,"u6-table-extend":3,"u6-two-plans-graph":3,"u7-arising-symmetry":2,"u7-artwork-symmetry-var":2,"u7-artwork-types-var":2,"u7-blades-rotation":2,"u7-both-symmetry-var":2,"u7-choose-similar-drawing":3,"u7-classify-lines":2,"u7-complete-half":2,"u7-complete-new-rules":3,"u7-complete-pair":3,"u7-complete-transformation":3,"u7-draw-similar-num":3,"u7-gap-area-scale-cr":3,"u7-gap-map-time-cr":2,"u7-gap-perimeter-scale-cr":3,"u7-gap-scale-apply-cr":2,"u7-gap-shadow-diff-cr":3,"u7-indirect-measure-num":2,"u7-lines-symmetry":2,"u7-medallion-symmetry":3,"u7-mirror-line":2,"u7-plan-dimensions":2,"u7-proportional-triangles":3,"u7-related-shapes":2,"u7-rotate-pair":3,"u7-rotate-vertex":2,"u7-rotation-symmetry-var":2,"u7-scale-draw-num":3,"u7-scale-media-var":2,"u7-similar-context-num":3,"u7-similar-pair":3,"u7-similar-two-step-num":3,"u7-tessellation-turns-var":2,"u7-tessellation-var":2,"u7-transformation-symmetry":2,"u7-translation-rule":2,"u7-translation-set":2,"u8-add-angle-inscrit-centre-choix":2,"u8-add-angles-meme-arc":2,"u8-add-corde-longueur-choix":2,"u8-add-demi-cercle-angle":2,"u8-add-tangente-angle-centre":2,"u8-chord-length":3,"u8-chord-perp-bisects":2,"u8-chord-two-step":3,"u8-gap-chord-bisect-cr":3,"u8-gap-cyclic-diag-cr":2,"u8-gap-reflex-arc-cr":2,"u8-gap-semicircle-pyth-cr":3,"u8-gap-tangent-central-cr":3,"u8-gap-two-theorems-mc":2,"u8-inscribed-reflex":3,"u8-same-arc-angles":2,"u8-semicircle-angle":2,"u8-tangent-central-inscribed":2,"u8-tangent-length":3,"u8-tangent-right-angle":2,"u9-assumption-check":2,"u9-collection-biggest-threat":3,"u9-collection-problem":3,"u9-combined-decision":3,"u9-gap-complement-pct-cr":3,"u9-gap-expected-freq-cr":2,"u9-gap-freq-mean-cr":2,"u9-gap-freq-mean-mc":2,"u9-gap-mean-diff-cr":3,"u9-gap-sample-scale-cr":3,"u9-gap-win-points-cr":3,"u9-influence-pair":3,"u9-limitation-cost":2,"u9-match-influence":3,"u9-media-convert":2,"u9-population-limitation":2,"u9-population-plan":2,"u9-prob-in-media":2,"u9-same-number-two-sides":3,"u9-sample-share":2,"u9-two-sides-percent":3,"u9-use-whole-population":2};
 /* ============ Bimodal entries (generated) ============ */
 /* Built by assemble-bank.py from the BIMODAL manifests in the unit
    files (Spec-Bimodal-Questions-2026-11-19.md): entries whose
    multiple-choice questions may be stripped to constructed
    response, class a (online-checkable) or b (print/self-check). */
-window.__BANK_BIMODAL={"u1-add-calculatrice-arrondi":"a","u1-add-solde-argent":"a","u1-between-two":"a","u1-ooo-brackets-mc":"a","u1-ooo-calc-display":"a","u1-ooo-error-value":"a","u1-ooo-evaluate-mc":"a","u1-ordering-reasoning-var":"a","u2-approx-explain-gen":"b","u2-best-estimate-side":"a","u2-calc-root-round":"a","u2-estimate-between":"a","u2-gap-composite-sa-mc":"a","u2-identify-square":"a","u2-number-from-root":"a","u2-root-between":"a","u2-spot-error":"b","u2-sqrt-fraction":"a","u2-sqrt-perfect":"a","u2-square-from-root":"a","u2-why-approx":"b","u3-cube-volume-face":"b","u3-error-two-laws":"a","u3-evaluate-power-neg":"a","u3-expansion-value":"b","u3-explanations-var":"b","u3-gap-laws-mc":"b","u3-interchanged-base-exponent":"a","u3-paren-powers-set":"a","u3-parentheses-sign":"a","u3-pattern-then-sum":"a","u3-power-from-product":"a","u3-power-from-repeated":"a","u3-power-model-var":"b","u3-power-of-power-law":"a","u3-product-law":"a","u3-quotient-law":"a","u3-repeated-multiplication":"b","u3-repeated-product-form":"b","u3-repeated-to-value":"b","u3-test-the-claim":"b","u3-zero-exponent":"a","u3-zero-pattern":"a","u4-addsub-xy":"b","u4-area-monomial":"b","u4-degree":"a","u4-divide-missing-term":"b","u4-equiv-var":"b","u4-equivalent":"b","u4-error-var":"b","u4-expr-to-tiles":"b","u4-match-equivalent":"b","u4-missing":"b","u4-mult-monomial-area":"b","u4-parts":"a","u4-subtract":"b","u4-tiles-addsub":"b","u4-tiles-figure-build":"a","u4-tiles-figure-expr":"b","u4-tiles-to-expr":"b","u5-balance-model":"b","u5-compare-eq-ineq-process":"b","u5-compare-eq-ineq-solutions":"a","u5-context-graph":"a","u5-graph-to-ineq":"a","u5-ineq-substitution-check":"b","u5-ineq-to-words":"a","u5-inspection-basic":"a","u5-meaning-of-solution":"a","u5-possible-solution":"a","u5-solve-ineq-addsub-choose":"a","u5-solve-ineq-neg-flip":"a","u5-solve-ineq-pos-div":"a","u5-solve-ineq-two-step-choose":"a","u5-translate-inequality":"a","u5-trial-table":"a","u5-verify-error":"b","u5-which-is-solution":"a","u6-add-interpolation-choix":"a","u6-add-seuil-rentabilite":"a","u6-context-equation":"b","u6-equation-context":"b","u6-extrapolate-graph":"a","u6-graph-describe":"b","u6-graph-equation":"b","u6-pattern-figure-expr":"b","u6-table-equation":"b","u7-artwork-symmetry-var":"a","u7-both-symmetry-var":"b","u7-complete-transformation":"b","u7-lines-symmetry":"a","u7-related-shapes":"a","u7-rotate-vertex":"a","u7-rotation-symmetry-var":"a","u7-scale-media-var":"a","u7-similar-pair":"a","u7-tessellation-var":"a","u7-transformation-symmetry":"a","u8-add-angle-inscrit-centre-choix":"a","u8-add-angles-meme-arc":"a","u8-add-corde-longueur-choix":"a","u8-add-demi-cercle-angle":"a","u8-add-tangente-angle-centre":"a","u8-chord-perp-bisects":"a","u8-gap-two-theorems-mc":"a","u8-tangent-central-inscribed":"a","u8-tangent-right-angle":"a","u9-assumption-check":"b","u9-collection-biggest-threat":"b","u9-gap-freq-mean-mc":"a","u9-influence-pair":"b","u9-limitation-cost":"b","u9-media-convert":"b","u9-population-limitation":"b","u9-population-plan":"b","u9-prob-in-media":"b","u9-same-number-two-sides":"b","u9-sample-share":"b","u9-two-sides-percent":"b","u9-use-whole-population":"b"};
+window.__BANK_BIMODAL={"u1-add-calculatrice-arrondi":"a","u1-add-solde-argent":"a","u1-between-two":"a","u1-ooo-brackets-mc":"a","u1-ooo-calc-display":"a","u1-ooo-error-value":"a","u1-ooo-evaluate-mc":"a","u1-ordering-reasoning-var":"a","u2-approx-explain-gen":"b","u2-best-estimate-side":"a","u2-calc-root-round":"a","u2-estimate-between":"a","u2-gap-composite-sa-mc":"a","u2-identify-square":"a","u2-number-from-root":"a","u2-root-between":"a","u2-spot-error":"b","u2-sqrt-fraction":"a","u2-sqrt-perfect":"a","u2-square-from-root":"a","u2-why-approx":"b","u3-cube-volume-face":"b","u3-error-two-laws":"a","u3-evaluate-power-neg":"a","u3-expansion-value":"b","u3-explanations-var":"b","u3-gap-laws-mc":"b","u3-interchanged-base-exponent":"a","u3-paren-powers-set":"a","u3-parentheses-sign":"a","u3-pattern-then-sum":"a","u3-power-from-product":"a","u3-power-from-repeated":"a","u3-power-model-var":"b","u3-power-of-power-law":"a","u3-product-law":"a","u3-quotient-law":"a","u3-repeated-multiplication":"b","u3-repeated-product-form":"b","u3-repeated-to-value":"b","u3-test-the-claim":"b","u3-zero-exponent":"a","u3-zero-pattern":"a","u4-addsub-xy":"b","u4-area-monomial":"b","u4-degree":"a","u4-divide-missing-term":"b","u4-equiv-var":"b","u4-equivalent":"b","u4-error-var":"b","u4-expr-to-tiles":"b","u4-match-equivalent":"b","u4-missing":"b","u4-mult-monomial-area":"b","u4-parts":"a","u4-subtract":"b","u4-tiles-addsub":"b","u4-tiles-figure-build":"a","u4-tiles-figure-expr":"b","u4-tiles-to-expr":"b","u5-balance-model":"b","u5-compare-eq-ineq-process":"b","u5-compare-eq-ineq-solutions":"a","u5-context-graph":"a","u5-graph-to-ineq":"a","u5-ineq-substitution-check":"b","u5-ineq-to-words":"a","u5-inspection-basic":"a","u5-meaning-of-solution":"a","u5-possible-solution":"a","u5-solve-ineq-addsub-choose":"a","u5-solve-ineq-neg-flip":"a","u5-solve-ineq-pos-div":"a","u5-solve-ineq-two-step-choose":"a","u5-translate-inequality":"a","u5-trial-table":"a","u5-verify-error":"b","u5-which-is-solution":"a","u6-add-interpolation-choix":"a","u6-add-seuil-rentabilite":"a","u6-context-equation":"b","u6-equation-context":"b","u6-extrapolate-graph":"a","u6-graph-describe":"b","u6-graph-equation":"b","u6-pattern-figure-expr":"b","u6-table-equation":"b","u7-arising-symmetry":"a","u7-artwork-symmetry-var":"a","u7-artwork-types-var":"a","u7-blades-rotation":"a","u7-both-symmetry-var":"b","u7-choose-similar-drawing":"b","u7-classify-lines":"b","u7-complete-new-rules":"b","u7-complete-pair":"b","u7-complete-transformation":"b","u7-lines-symmetry":"a","u7-medallion-symmetry":"b","u7-mirror-line":"a","u7-plan-dimensions":"b","u7-proportional-triangles":"b","u7-related-shapes":"a","u7-rotate-pair":"b","u7-rotate-vertex":"a","u7-rotation-symmetry-var":"a","u7-scale-media-var":"a","u7-similar-pair":"a","u7-tessellation-turns-var":"a","u7-tessellation-var":"a","u7-transformation-symmetry":"a","u7-translation-set":"b","u8-add-angle-inscrit-centre-choix":"a","u8-add-angles-meme-arc":"a","u8-add-corde-longueur-choix":"a","u8-add-demi-cercle-angle":"a","u8-add-tangente-angle-centre":"a","u8-chord-perp-bisects":"a","u8-gap-two-theorems-mc":"a","u8-tangent-central-inscribed":"a","u8-tangent-right-angle":"a","u9-assumption-check":"b","u9-collection-biggest-threat":"b","u9-gap-freq-mean-mc":"a","u9-influence-pair":"b","u9-limitation-cost":"b","u9-media-convert":"b","u9-population-limitation":"b","u9-population-plan":"b","u9-prob-in-media":"b","u9-same-number-two-sides":"b","u9-sample-share":"b","u9-two-sides-percent":"b","u9-use-whole-population":"b"};
 /* ============ Level basis labels (generated) ============ */
 /* Built by assemble-bank.py from the LEVELBASIS comments at each
    audited entry (November 25, 2026): the criterion that decided
    the entry's level under the adopted criteria card, shown in
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
-window.__BANK_LEVELBASIS={"u1-multistep-rational":"apply a sequence of signed rational additions and subtractions in order (6.1)","u1-ooo-error-value":"evaluate the expression by the taught order of operations; the shown error is not the question (6.4)","u1-ordering-reasoning-var":"order or compare rationals, then add, average or step the equal spacing (3.1, 3.2)","u2-best-estimate-side":"estimate a square root from perfect square benchmarks (6.5, 6.8)","u2-overlap-pair":"composite surface area from the faces, overlap subtracted twice (9.1)","u2-reasoning-var":"judge a square number or square root claim by the taught check (3.3, 6.10)","u2-sa-cyl-on-prism":"composite surface area: each solid in full, overlap subtracted twice (9.3)","u3-cube-volume-face":"read one power model two ways (the cube power for the volume, the square power for one face) and evaluate both readings (3.4)","u3-evaluate-two-bases":"evaluate two powers with different bases, then multiply their values (3.10)","u3-expansion-value":"express a power as repeated multiplication, then evaluate the expansion (3.6)","u3-law-then-sum-difference":"simplify a power of a power, evaluate, then add or subtract the powers (3.13, 3.14)","u3-laws-mixed-eval":"evaluate by chaining the product, quotient and power laws (3.12)","u3-pattern-then-sum":"continue the division pattern to show a0 = 1, then combine with the square value from the pattern (3.9)","u3-repeated-to-value":"express repeated multiplication as a single power, then evaluate the power (3.7)","u3-test-the-claim":"explain an exponent law from the count of factors in its repeated multiplication expansion (3.11)","u3-three-laws-evaluate":"evaluate an expression by applying the exponent laws in sequence (3.12)","u4-area-monomial":"multiply or divide a binomial by a monomial in one step (8.12)","u4-divide-missing-term":"find a missing dividend term by multiplying the paired quotient term by the divisor (8.9)","u4-error-var":"recognize an equivalent expression, or carry out the correct simplification (8.13, 8.10)","u4-missing":"find a missing addend polynomial by subtracting the known part from the total (8.11)","u4-mult-monomial-area":"area model for a monomial times a binomial, recorded symbolically (8.8)","u5-compare-eq-ineq-process":"recognize the taught comparison of the equation and inequality processes (8.28)","u5-solve-brackets-both":"solve a bracket equation with variables on both sides (8.18)","u5-solve-ineq-multistep-neg":"solve a multistep inequality with a negative coefficient and give the boundary value (8.27)","u5-solve-ineq-neg-flip":"solve a two-step inequality with a negative coefficient, flipping the sign (8.26)","u5-word-brackets":"model a two-plan or grouped-rows problem with a linear equation and solve (8.22)","u6-add-seuil-rentabilite":"break-even of two plans whose fees and rates are stated: equate the costs and solve (7.10)","u6-extrapolate-graph":"extrapolate a linear graph beyond its drawn range (7.9)","u6-pattern-large":"solve a linear pattern at a large stage, or for the stage reaching a value (8.23)","u6-two-plans-graph":"analyze two graphed plans: difference at a point or the break-even value (7.10)","u7-complete-transformation":"complete a reflection or half turn and name the resulting symmetry (10.12)","u7-indirect-measure-num":"indirect measurement by similar triangles, or one scale conversion (10.19)","u7-similar-pair":"determine the similar pair by the equal-ratio check (10.7)","u7-similar-two-step-num":"solve with similar polygons: chained scale factors or a scaled perimeter (10.15)","u8-chord-two-step":"chord length from the radius and sagitta by Pythagoras (9.5)","u8-tangent-central-inscribed":"inscribed angle from a tangent configuration: right angle, central angle, halve (9.5)","u9-assumption-check":"identify the assumption behind a stated probability in an applied setting and the limitation that breaks it (12.2)","u9-collection-biggest-threat":"identify the data collection problem that most threatens validity (11.1)","u9-generalization-critique":"recognize the sound critique of a generalization from a sample (11.6)","u9-influence-pair":"identify the two influences acting on one data collection from a single scenario (11.2)","u9-limitation-cost":"compute the total cost or time of testing a whole population to name the limitation that rules it out (11.5)","u9-media-convert":"restate a probability given in one form in the media as a percent and apply it to a stated number of cases (12.1)","u9-population-plan":"choose a whole-population plan for a small reachable group and justify the choice (11.4)","u9-sample-share":"classify a study as a sample or a population and compute the share of the group that took part (11.3)","u9-two-sides-percent":"compute the complementary count and percent of a reported result to frame the opposing position (12.3)"};
+window.__BANK_LEVELBASIS={"u1-multistep-rational":"apply a sequence of signed rational additions and subtractions in order (6.1)","u1-ooo-error-value":"evaluate the expression by the taught order of operations; the shown error is not the question (6.4)","u1-ordering-reasoning-var":"order or compare rationals, then add, average or step the equal spacing (3.1, 3.2)","u2-best-estimate-side":"estimate a square root from perfect square benchmarks (6.5, 6.8)","u2-overlap-pair":"composite surface area from the faces, overlap subtracted twice (9.1)","u2-reasoning-var":"judge a square number or square root claim by the taught check (3.3, 6.10)","u2-sa-cyl-on-prism":"composite surface area: each solid in full, overlap subtracted twice (9.3)","u3-cube-volume-face":"read one power model two ways (the cube power for the volume, the square power for one face) and evaluate both readings (3.4)","u3-evaluate-two-bases":"evaluate two powers with different bases, then multiply their values (3.10)","u3-expansion-value":"express a power as repeated multiplication, then evaluate the expansion (3.6)","u3-law-then-sum-difference":"simplify a power of a power, evaluate, then add or subtract the powers (3.13, 3.14)","u3-laws-mixed-eval":"evaluate by chaining the product, quotient and power laws (3.12)","u3-pattern-then-sum":"continue the division pattern to show a0 = 1, then combine with the square value from the pattern (3.9)","u3-repeated-to-value":"express repeated multiplication as a single power, then evaluate the power (3.7)","u3-test-the-claim":"explain an exponent law from the count of factors in its repeated multiplication expansion (3.11)","u3-three-laws-evaluate":"evaluate an expression by applying the exponent laws in sequence (3.12)","u4-area-monomial":"multiply or divide a binomial by a monomial in one step (8.12)","u4-divide-missing-term":"find a missing dividend term by multiplying the paired quotient term by the divisor (8.9)","u4-error-var":"recognize an equivalent expression, or carry out the correct simplification (8.13, 8.10)","u4-missing":"find a missing addend polynomial by subtracting the known part from the total (8.11)","u4-mult-monomial-area":"area model for a monomial times a binomial, recorded symbolically (8.8)","u5-compare-eq-ineq-process":"recognize the taught comparison of the equation and inequality processes (8.28)","u5-solve-brackets-both":"solve a bracket equation with variables on both sides (8.18)","u5-solve-ineq-multistep-neg":"solve a multistep inequality with a negative coefficient and give the boundary value (8.27)","u5-solve-ineq-neg-flip":"solve a two-step inequality with a negative coefficient, flipping the sign (8.26)","u5-word-brackets":"model a two-plan or grouped-rows problem with a linear equation and solve (8.22)","u6-add-seuil-rentabilite":"break-even of two plans whose fees and rates are stated: equate the costs and solve (7.10)","u6-extrapolate-graph":"extrapolate a linear graph beyond its drawn range (7.9)","u6-pattern-large":"solve a linear pattern at a large stage, or for the stage reaching a value (8.23)","u6-two-plans-graph":"analyze two graphed plans: difference at a point or the break-even value (7.10)","u7-arising-symmetry":"identifier la symétrie d'une forme combinée à son image sous une réflexion par rapport à y = x, une réflexion par rapport à une droite verticale, un demi-tour autour d'un point, ou un quart de tour (10.6)","u7-artwork-types-var":"identifier les types de symétrie dans une œuvre décrite : les deux, linéaire seulement, rotation seulement, ou ni l'un ni l'autre (10.4)","u7-blades-rotation":"énoncer l'ordre et l'angle de symétrie de rotation d'un moulinet illustré (10.2)","u7-choose-similar-drawing":"choisir lequel de quatre triangles illustrés est semblable à l'original et énoncer son facteur d'échelle (10.14)","u7-classify-lines":"classer trois motifs illustrés selon leurs nombres d'axes de symétrie (10.1)","u7-complete-new-rules":"compléter une transformation selon la règle (x, y) à (y, x), un demi-tour autour d'un point, ou un quart de tour autour de l'origine, et énoncer la symétrie de l'ensemble (10.12)","u7-complete-pair":"compléter une forme par rapport à un axe de symétrie en donnant les images miroirs de deux sommets (10.9)","u7-complete-transformation":"complete a reflection or half turn and name the resulting symmetry (10.12)","u7-indirect-measure-num":"indirect measurement by similar triangles, or one scale conversion (10.19)","u7-medallion-symmetry":"énoncer les axes de symétrie et l'ordre et l'angle de symétrie de rotation d'un médaillon en polygone régulier (10.11)","u7-mirror-line":"identifier la droite miroir reliant deux formes sur une grille à partir d'un sommet et de son image (10.5)","u7-plan-dimensions":"utiliser une échelle énoncée pour donner les deux dimensions réelles d'un rectangle à partir de son diagramme à l'échelle (10.16)","u7-proportional-triangles":"décider si un deuxième triangle est proportionnel à l'original et énoncer le facteur d'échelle (10.18)","u7-rotate-pair":"tourner un triangle de 90 degrés autour d'un sommet et donner les images des deux autres sommets (10.10)","u7-similar-pair":"determine the similar pair by the equal-ratio check (10.7)","u7-similar-two-step-num":"solve with similar polygons: chained scale factors or a scaled perimeter (10.15)","u7-tessellation-turns-var":"identifier un axe de symétrie ou l'ordre et l'angle de symétrie de rotation dans un dallage décrit (10.3)","u7-translation-set":"translater une forme selon une règle en flèches et donner l'ensemble complet des sommets images (10.13)","u8-chord-two-step":"chord length from the radius and sagitta by Pythagoras (9.5)","u8-tangent-central-inscribed":"inscribed angle from a tangent configuration: right angle, central angle, halve (9.5)","u9-assumption-check":"identify the assumption behind a stated probability in an applied setting and the limitation that breaks it (12.2)","u9-collection-biggest-threat":"identify the data collection problem that most threatens validity (11.1)","u9-generalization-critique":"recognize the sound critique of a generalization from a sample (11.6)","u9-influence-pair":"identify the two influences acting on one data collection from a single scenario (11.2)","u9-limitation-cost":"compute the total cost or time of testing a whole population to name the limitation that rules it out (11.5)","u9-media-convert":"restate a probability given in one form in the media as a percent and apply it to a stated number of cases (12.1)","u9-population-plan":"choose a whole-population plan for a small reachable group and justify the choice (11.4)","u9-sample-share":"classify a study as a sample or a population and compute the share of the group that took part (11.3)","u9-two-sides-percent":"compute the complementary count and percent of a reported result to frame the opposing position (12.3)"};

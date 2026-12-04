@@ -82,10 +82,11 @@ function findFbQuestion(dom) {
   ok(ev(r.dom, "window.__NOCOURSE === true") === false, "course: picker flag off");
   /* Pin update, December 3, 2026 (Level 2 lane, Math 9 Unit 3 deepening, French mirror): bank 226 to 232, CR manifest 203 to 209, Mid pool 102 to 108, All pool 213 to 219. No bank content was changed to fit this gate. */
   /* Pin update, December 4, 2026 (Level 2 lane, post-midterm queue, Math 9 Unit 9 deepening, French mirror): bank 232 to 239, CR manifest 209 to 216, Final pool 111 to 118, All pool 219 to 226 (Unit 9 is post-midterm, so the Mid pool is unchanged at 108). No bank content was changed to fit this gate. */
-  ok(ev(r.dom, "BANK.length") === 239, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
+  /* Pin update, December 4, 2026 (Level 2 lane, post-midterm queue, Math 9 Unit 7 deepening, French mirror): bank 239 to 253, CR manifest 216 to 230, Final pool 118 to 132, All pool 226 to 240 (Unit 7 is post-midterm, so the Mid pool is unchanged at 108). No bank content was changed to fit this gate. */
+  ok(ev(r.dom, "BANK.length") === 253, "course: bank loaded via the loader, BANK.length = " + ev(r.dom, "BANK.length"));
 /* Pin update, November 20, 2026 (reverse bimodal registration, Grade 9): census pins updated to the bank after the registration of the 100 strippable entries (65 class a, 35 class b, 223 marks) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathématiques 9: CR manifest 206 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
 /* Pin update, November 26, 2026 (Math 9 guide audit rulings ported from the English bank the same day): census and pool pins updated to the bank after ruling 5 removed the four project-spine entries (226 entries, CR manifest 203 keys) and the enrichment and PK flags landed: Mid 107 to 102 (four Unit 3 enrichment flags, one new Unit 1 PK flag), Final 120 to 111 (four Unit 8 enrichment flags, one new Unit 9 PK flag, the four removed entries), All 227 to 213. Values verified from the booted page the same day. No bank content was changed to fit this gate. */
-  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 216, "course: CR_MARKS wired from the bank module");
+  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 230, "course: CR_MARKS wired from the bank module");
   ok(ev(r.dom, "BANK.every(function(e){return !!e.hint1 && !!e.hint2;})") === true, "course: every bank entry carries both hint stages");
   ok(ev(r.dom, "FR9") === true, "course: the French layer is active (FR9)");
   const labels = Array.prototype.slice.call(d.querySelectorAll("#unitGrid label")).map(l => l.textContent.trim());
@@ -107,11 +108,11 @@ function findFbQuestion(dom) {
   ok(d.getElementById("faceDesc").textContent.includes("un indice, un exemple travaillé et une solution détaillée complète pour chaque question"), "course: face card promises the hint in French, saw: " + d.getElementById("faceDesc").textContent);
   ok(!d.getElementById("faceDesc").textContent.includes("You will get"), "course: no English face text leaks through the layer");
   ev(r.dom, "document.getElementById('presetFinal').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("118 modèles de questions"), "course: pool after Final preset is 118");
+  ok((d.getElementById("poolInfo").textContent || "").includes("132 modèles de questions"), "course: pool after Final preset is 132");
   ev(r.dom, "refreshFace()");
   ok(d.getElementById("faceScope").textContent === "Révision de fin de cours : unités 5 à 9", "course: face scope for the final selection, saw: " + d.getElementById("faceScope").textContent);
   ev(r.dom, "document.getElementById('presetAll').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("226 modèles de questions"), "course: pool after All preset is the whole bank");
+  ok((d.getElementById("poolInfo").textContent || "").includes("240 modèles de questions"), "course: pool after All preset is the whole bank");
   ok(ev(r.dom, "refPanelsHtml([1])").includes("Formules et notions pour l'unité 1 : Les nombres rationnels"), "course: the Unit 1 panel heads in French");
   ok(ev(r.dom, "frParseNum('7,2')") === 7.2, "parse: the decimal comma parses (7,2 -> 7.2)");
   ok(ev(r.dom, "frParseNum('1 234,5')") === 1234.5, "parse: spaced thousands with a decimal comma parse (1 234,5 -> 1234.5)");
