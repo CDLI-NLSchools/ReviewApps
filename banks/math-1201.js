@@ -5708,6 +5708,44 @@ BANK.forEach(function(e){var t=PKT_U3[e.id];if(t){e.pkFlag=true;e.pkSrc=t.src;e.
 // BIMODAL: u4-pk-point-on-graph=a
 // BIMODAL: u4-pk-graph-describe=b
 // BIMODAL: u4-pk-evaluate-expression=a
+// Level 2 depth build, December 4, 2026: nineteen new Level 2
+// entries, one per fragile Unit 4 code (4.1, 4.2, 4.3, 4.4, 4.7,
+// 4.9, 4.11, 4.14, 4.15, 4.19, 4.29, 4.30, 4.32, 4.37, 4.45,
+// 4.46, 4.47, 4.48, 4.49), each lifting its code to depth 2.
+// CRMARKS: u4-graph-story=2
+// CRMARKS: u4-sketch-points=2
+// CRMARKS: u4-connect-decide=2
+// CRMARKS: u4-table-to-equation=2
+// CRMARKS: u4-sort-points=2
+// CRMARKS: u4-plot-domain-range=2
+// CRMARKS: u4-indep-dep-pair=2
+// CRMARKS: u4-points-linear=2
+// CRMARKS: u4-equation-linear-forms=2
+// CRMARKS: u4-rate-context=3
+// CRMARKS: u4-intercept-describe=2
+// CRMARKS: u4-table-match=2
+// CRMARKS: u4-model-solve=3
+// CRMARKS: u4-desc-table=2
+// CRMARKS: u4-fn-notation-context=2
+// CRMARKS: u4-fn-convert-var=2
+// CRMARKS: u4-eval-rep=2
+// CRMARKS: u4-solve-output=2
+// CRMARKS: u4-fn-graph-pair=2
+// BIMODAL: u4-graph-story=b
+// BIMODAL: u4-sketch-points=b
+// BIMODAL: u4-connect-decide=b
+// BIMODAL: u4-table-to-equation=b
+// BIMODAL: u4-sort-points=a
+// BIMODAL: u4-plot-domain-range=a
+// BIMODAL: u4-indep-dep-pair=b
+// BIMODAL: u4-points-linear=b
+// BIMODAL: u4-equation-linear-forms=b
+// BIMODAL: u4-intercept-describe=b
+// BIMODAL: u4-table-match=b
+// BIMODAL: u4-desc-table=b
+// BIMODAL: u4-fn-notation-context=b
+// BIMODAL: u4-fn-convert-var=b
+// BIMODAL: u4-fn-graph-pair=b
 /* Math 1201 Review, Unit 4: Relations and Functions (tranche 2).
    All scenarios and numbers are original to this bank; sources gave types only.
    Helper prefix: u4. Every entry returns the same question type on every draw. */
@@ -6626,6 +6664,570 @@ E("u4-domain-decision",4,["4.10","4.12"],2,"gen",function(){
   return mcq(prompt,key,ds,
     "Decide two things: the values "+(prof.discrete?"are whole numbers, since the quantity is counted in whole units":"vary continuously, since the quantity can take any value in between")+", and the span runs from the starting value to the stated limit: \\[ \\begin{aligned} \\text{"+(askRange?"Range":"Domain")+"} &: "+(askRange?prof.outBase:0)+" \\text{ to } "+(askRange?outMax:cap)+" \\end{aligned} \\] The sensible "+(askRange?"range":"domain")+" is <b>"+key+"</b>.",
     {profName:prof.name,discrete:prof.discrete,cap:cap,outBase:prof.outBase,outMax:outMax,asked:askRange?"range":"domain",keyText:key,stmt:true});
+});
+
+/* ---------- Level 2 depth build, December 4, 2026 ----------
+   Nineteen new Level 2 entries, one per fragile Unit 4 code,
+   lifting 4.1, 4.2, 4.3, 4.4, 4.7, 4.9, 4.11, 4.14, 4.15, 4.19,
+   4.29, 4.30, 4.32, 4.37, 4.45, 4.46, 4.47, 4.48 and 4.49 to
+   depth 2, each with a Level 2 carrier. Registrations are in
+   the header block. */
+
+function u4linV(m,b,v){
+  var s;
+  if(m===1)s=v; else if(m===-1)s="-"+v; else s=u4num(m)+v;
+  if(b>0)s+=" + "+b; else if(b<0)s+=" - "+Math.abs(b);
+  return s;
+}
+function u4seqS(pts){return pts.map(function(p){return u4pairS(p[0],p[1]);}).join(", ");}
+
+/* ================= 31. situation for a graphed journey (4.1, L2, gen) ================= */
+// LEVELBASIS: u4-graph-story=describe a possible situation for a graphed journey given by its plotted points (4.1)
+E("u4-graph-story",4,["4.1"],2,"gen",function(){
+  var CTX=[
+    {name:"cyclist",xlab:"time (hours)",ylab:"distance from home (km)",y0:0,mag:function(){return ri(6,15);},
+     stmts:{
+      "UFD":"A cyclist rides away from home at a steady pace, rests for a while at a café, then rides back home at a steady pace",
+      "DFU":"A cyclist rides back toward home at a steady pace, rests for a while at a café, then rides away from home once more",
+      "FUF":"A cyclist waits at home for a while, then rides away from home at a steady pace, then rests at a café for a while",
+      "UD":"A cyclist rides away from home at a steady pace, then turns around at once and rides straight back home again"}},
+    {name:"tank",xlab:"time (minutes)",ylab:"volume of water in the tank (litres)",y0:0,mag:function(){return ri(20,60);},
+     stmts:{
+      "UFD":"A tank is filled at a steady rate, left full for a while, then drained at a steady rate until it is empty again",
+      "DFU":"A tank is drained at a steady rate until it is empty, left empty for a while, then filled at a steady rate again",
+      "FUF":"A tank sits empty for a while, then is filled at a steady rate, then sits full for the rest of the time shown",
+      "UD":"A tank is filled at a steady rate, then drained at a steady rate right away until it is empty once more"}},
+    {name:"greenhouse",xlab:"time (hours)",ylab:"temperature of the greenhouse (degrees)",y0:12,mag:function(){return ri(4,8);},
+     stmts:{
+      "UFD":"The greenhouse warms steadily through the morning, holds its temperature around midday, then cools steadily later on",
+      "DFU":"The greenhouse cools steadily through the morning, holds its temperature around midday, then warms steadily later on",
+      "FUF":"The greenhouse holds its temperature early in the day, then warms steadily, then holds its new temperature after that",
+      "UD":"The greenhouse warms steadily through the morning, then cools steadily right away with no level part in between"}}
+  ];
+  var ctx=pick(CTX);
+  var pat=pick(["UFD","DFU","FUF","UD"]);
+  var A=ctx.mag(), y0=ctx.y0;
+  var ysByPat={
+    "UFD":[y0,y0+A,y0+A,y0],
+    "DFU":[y0+A,y0,y0,y0+A],
+    "FUF":[y0,y0,y0+A,y0+A],
+    "UD":[y0,y0+A,y0]
+  };
+  var ys=ysByPat[pat];
+  var xs=[0],t=0;
+  for(var i=1;i<ys.length;i++){t+=ri(1,3);xs.push(t);}
+  var pts=xs.map(function(x,i){return [x,ys[i]];});
+  var key=ctx.stmts[pat];
+  var others=Object.keys(ctx.stmts).filter(function(k){return k!==pat;}).map(function(k){return ctx.stmts[k];});
+  var ds=u4pickS3(key,others);
+  var maxY=Math.max.apply(null,ys), maxX=xs[xs.length-1];
+  var q=mcq("A graph plots the "+ctx.ylab+" against the "+ctx.xlab+". The graph passes through the points \\("+u4seqS(pts)+"\\), in that order. Which situation could this graph represent?",
+    key,ds,
+    "Read the plotted points in order. The second coordinate "+(pat==="UFD"?"rises, then stays level, then falls back to its starting value":pat==="DFU"?"falls, then stays level, then rises back to its starting value":pat==="FUF"?"stays level, then rises, then stays level again":"rises, then falls straight back to its starting value with no level part")+", and the situation has to follow that same pattern. The situation is: <b>"+key+"</b>.",
+    {ctx:ctx.name,pat:pat,pts:pts,keyText:key,stmt:true});
+  q.figure=u6graph({xmax:maxX+1,ymax:maxY+Math.max(2,Math.round(maxY*0.2)),xlab:ctx.xlab,ylab:ctx.ylab,lines:[{pts:pts}],points:pts.map(function(p){return {x:p[0],y:p[1]};})});
+  return q;
+});
+
+/* ================= 32. points of a graph for a told situation (4.2, L2, gen) ================= */
+// LEVELBASIS: u4-sketch-points=work out the plotted points of a graph for a situation told in words and numbers (4.2)
+E("u4-sketch-points",4,["4.2"],2,"gen",function(){
+  var mode=pick(["drainfill","savedrain"]);
+  var S,phases,story;
+  if(mode==="drainfill"){
+    var r1=pick([3,4,5,6]),t1=ri(2,5),t2=ri(1,3),r2=pick([2,3,4,5]),t3=ri(2,4);
+    var mid=ri(10,40); S=mid+r1*t1;
+    phases=[{dt:t1,rate:-r1},{dt:t2,rate:0},{dt:t3,rate:r2}];
+    story="A tank holds "+S+" litres of water. It is drained at "+r1+" litres per minute for "+t1+" minutes, left alone for "+t2+" minutes, then filled at "+r2+" litres per minute for "+t3+" minutes. A graph plots the volume of water in the tank against time.";
+  }else{
+    var a1=pick([4,5,6,8]),u1=ri(2,5),u2=ri(1,3),a2=pick([2,3,4,5]),u3=ri(2,4);
+    S=ri(10,30);
+    phases=[{dt:u1,rate:a1},{dt:u2,rate:0},{dt:u3,rate:-a2}];
+    story="A savings jar holds "+S+" dollars. Its owner adds "+a1+" dollars each week for "+u1+" weeks, adds nothing for "+u2+" weeks, then spends "+a2+" dollars each week for "+u3+" weeks. A graph plots the amount in the jar against time in weeks.";
+  }
+  var pts=[[0,S]],cx=0,cy=S;
+  phases.forEach(function(ph){cx+=ph.dt;cy+=ph.rate*ph.dt;pts.push([cx,cy]);});
+  function seqStr(pp){return "Points in order: "+pp.map(function(p){return u4pairS(p[0],p[1]);}).join(", ");}
+  var key=seqStr(pts);
+  // distractor 1: first phase applied with the wrong sign
+  var alt1=[[0,S]],ax=0,ay=S;
+  phases.forEach(function(ph,i){ax+=ph.dt;ay+=(i===0?-ph.rate:ph.rate)*ph.dt;alt1.push([ax,ay]);});
+  // distractor 2: the resting phase treated as if the first rate kept going
+  var alt2=[[0,S]],bx=0,by=S;
+  phases.forEach(function(ph,i){bx+=ph.dt;by+=(i===1?phases[0].rate:ph.rate)*ph.dt;alt2.push([bx,by]);});
+  // distractor 3: the last phase dropped, ending at the resting value with the total time
+  var alt3=pts.slice(0,3).concat([[pts[3][0],pts[2][1]]]);
+  var ds=u4pickS3(key,[seqStr(alt1),seqStr(alt2),seqStr(alt3)]);
+  return mcq(story+" Which list gives the points the graph passes through, in order?",
+    key,ds,
+    "Work through the story one phase at a time, starting from \\("+u4pairS(0,S)+"\\): "+phases.map(function(ph,i){
+      var from=pts[i],to=pts[i+1];
+      return (ph.rate===0?("the value holds at "+to[1]+" until time "+to[0]):("the value changes by "+ph.rate+" each step for "+ph.dt+" steps, reaching "+to[1]+" at time "+to[0]));
+    }).join("; ")+". The points in order are <b>"+key+"</b>.",
+    {mode:mode,S:S,phases:phases,pts:pts,keyStr:key});
+});
+
+/* ================= 33. connect the points, generated profiles (4.3, L2, gen) ================= */
+// LEVELBASIS: u4-connect-decide=decide from the scenario whether intermediate values are meaningful (4.3)
+E("u4-connect-decide",4,["4.3"],2,"gen",function(){
+  var PROFS=[
+    {name:"tickets",discrete:true,kw:"whole numbers",
+     stem:"A graph plots the number of concert tickets a box office sells each day against the day number, over two weeks. Should the plotted points be connected?",
+     reason:"tickets are sold in whole numbers only, so a part of a ticket between one day and the next has no meaning"},
+    {name:"reservoir",discrete:false,kw:"all day long",
+     stem:"A graph plots the depth of water in a reservoir, measured each morning, against the day. Should the plotted points be connected?",
+     reason:"the depth changes a little at a time all day long, so depths between the morning readings are real values"},
+    {name:"emails",discrete:true,kw:"one whole message",
+     stem:"A graph plots the number of unread emails in an inbox, counted at the end of each hour, against the time. Should the plotted points be connected?",
+     reason:"emails arrive one whole message at a time, so a fraction of an email between counts has no meaning"},
+    {name:"pie",discrete:false,kw:"gradually",
+     stem:"A graph plots the temperature of a pie cooling on a counter, read every ten minutes, against the time. Should the plotted points be connected?",
+     reason:"the temperature falls gradually between readings, so temperatures between the readings are real values"},
+    {name:"passengers",discrete:true,kw:"whole numbers",
+     stem:"A graph plots the number of passengers on a bus after each stop against the stop number. Should the plotted points be connected?",
+     reason:"passengers are counted in whole numbers only, so a part of a passenger between stops has no meaning"},
+    {name:"van",discrete:false,kw:"keeps moving",
+     stem:"A graph plots the distance a delivery van has travelled, recorded at the end of each hour, against the time. Should the plotted points be connected?",
+     reason:"the van keeps moving between recordings, so distances between the hourly values are real values"},
+    {name:"laps",discrete:true,kw:"one whole lap",
+     stem:"A graph plots the total laps a swimmer has finished, counted at the end of each minute, against the time. Should the plotted points be connected?",
+     reason:"laps are finished one whole lap at a time, so a part of a lap between counts has no meaning"},
+    {name:"plant",discrete:false,kw:"a little every day",
+     stem:"A graph plots the height of a bean plant, measured each Friday, against the week. Should the plotted points be connected?",
+     reason:"the plant grows a little every day, so heights between the Friday measurements are real values"}
+  ];
+  var prof=pick(PROFS);
+  var yesHead="Yes, connect the points: ", noHead="No, do not connect the points: ";
+  var key=(prof.discrete?noHead:yesHead)+prof.reason;
+  var opp=(prof.discrete?yesHead:noHead)+prof.reason;
+  var wrong1=(prof.discrete?noHead:yesHead)+"the plotted points happen to line up in a straight row on the graph paper";
+  var wrong2=(prof.discrete?noHead:yesHead)+"a graph is always drawn with its points joined together, whatever the values mean";
+  var ds=u4pickS3(key,[opp,wrong1,wrong2]);
+  return mcq(prof.stem,key,ds,
+    (prof.discrete
+      ?"The values between the plotted points cannot occur, because "+prof.reason+". Joining the points would claim those in-between values happen, so the points are left unconnected."
+      :"The quantity changes continuously, because "+prof.reason+". The points between the plotted values stand for real values of the quantity, so the points are joined.")
+    +" The correct decision is: <b>"+key+"</b>.",
+    {prof:prof.name,discrete:prof.discrete,keyText:key,stmt:true});
+});
+
+/* ================= 34. a table represented by its equation (4.4, L2, gen) ================= */
+// LEVELBASIS: u4-table-to-equation=represent a table of values by its equation (4.4)
+E("u4-table-to-equation",4,["4.4"],2,"gen",function(){
+  var x0=pick([0,0,1]), m=pick([-3,-2,-1,1,2,3,4]), b=ri(-6,9);
+  var xs=[0,1,2,3].map(function(i){return x0+i;});
+  var ys=xs.map(function(x){return m*x+b;});
+  var key="\\(y = "+u4lin(m,b)+"\\)";
+  var cands=["\\(y = "+u4lin(m,-b)+"\\)","\\(y = "+u4lin(-m,b)+"\\)","\\(y = "+u4lin(m+1,b)+"\\)","\\(y = "+u4lin(m,b+2)+"\\)"];
+  if(b!==0&&b!==m)cands.push("\\(y = "+u4lin(b,m)+"\\)");
+  var ds=u4pickS3(key,cands);
+  var bAt0=ys[0]-m*xs[0];
+  return mcq("A table of values has \\(x\\) values \\("+xs.join(", ")+"\\) and matching \\(y\\) values, in the same order, \\("+ys.join(", ")+"\\). Which equation represents this relation?",
+    key,ds,
+    "The \\(y\\) values change by \\("+m+"\\) each time \\(x\\) grows by \\(1\\), so the coefficient of \\(x\\) is \\("+m+"\\). Extending the pattern back to \\(x = 0\\) gives \\(y = "+bAt0+"\\), the constant term: \\[ \\begin{aligned} y &= "+u4lin(m,b)+" \\end{aligned} \\] Check with a table value: when \\(x = "+xs[1]+"\\), \\(y = "+u4num(m)+"("+xs[1]+") + ("+b+") = "+ys[1]+"\\), which matches the table. The equation is <b>\\(y = "+u4lin(m,b)+"\\)</b>.",
+    {xs:xs,ys:ys,m:m,b:b,keyStr:key});
+});
+
+/* ================= 35. sort point sets as functions (4.7, L2, gen) ================= */
+// LEVELBASIS: u4-sort-points=sort sets of plotted points as functions or non-functions by the repeated input test (4.7)
+E("u4-sort-points",4,["4.7"],2,"gen",function(){
+  var labels=["A","B","C","D"];
+  var nf=pick([1,2,3]);
+  var funcFlags=[true,true,true,true];
+  var idxs=shuffle([0,1,2,3]);
+  for(var i=0;i<4-nf;i++)funcFlags[idxs[i]]=false;
+  var sets={};
+  labels.forEach(function(L,i){
+    var xsBase=shuffle([1,2,3,4,5,6]).slice(0,4);
+    var pts;
+    if(funcFlags[i]){
+      var xsF=xsBase.slice().sort(function(a,b){return a-b;});
+      pts=xsF.map(function(x){return [x,ri(1,9)];});
+    }else{
+      var xr=xsBase[0];
+      var rest=xsBase.slice(1,3);
+      var y1=ri(1,9),y2=y1+pick([1,2,3]);if(y2>12)y2=y1-pick([1,2]);
+      pts=[[xr,y1],[xr,y2]].concat(rest.map(function(x){return [x,ri(1,9)];}));
+      pts.sort(function(a,b){return a[0]-b[0];});
+    }
+    sets[L]=pts;
+  });
+  function combo(labs){
+    if(labs.length===1)return labs[0]+" only";
+    if(labs.length===2)return labs[0]+" and "+labs[1]+" only";
+    return labs.slice(0,labs.length-1).join(", ")+" and "+labs[labs.length-1]+" only";
+  }
+  var funcLabs=labels.filter(function(L,i){return funcFlags[i];});
+  var key=combo(funcLabs);
+  var candCombos=[];
+  labels.forEach(function(L){
+    var withL=funcLabs.concat([L]).filter(function(v,ix,arr){return arr.indexOf(v)===ix;}).sort();
+    if(JSON.stringify(withL)!==JSON.stringify(funcLabs)&&withL.length>=1&&withL.length<=3)candCombos.push(combo(withL));
+    var withoutL=funcLabs.filter(function(x){return x!==L;});
+    if(withoutL.length>=1)candCombos.push(combo(withoutL));
+  });
+  candCombos.push(combo(labels.filter(function(L,i){return !funcFlags[i];})));
+  var ds=u4pickS3(key,candCombos);
+  var prompt="Four relations are given as sets of plotted points. "+
+    labels.map(function(L){return "Relation "+L+": \\("+u4pairsS(sets[L])+"\\)";}).join(". ")+
+    ". Which of these relations are functions?";
+  var nonFunc=labels.filter(function(L,i){return !funcFlags[i];});
+  return mcq(prompt,key,ds,
+    "A relation is a function when no input value repeats with a different output. "+
+    (nonFunc.length?("Relation"+(nonFunc.length>1?"s ":" ")+nonFunc.join(" and ")+" each repeat an input with two different outputs, so "+(nonFunc.length>1?"they are":"it is")+" not a function. "):"")+
+    "Every other relation has each input paired with exactly one output. The functions are <b>"+key+"</b>.",
+    {sets:sets,funcLabs:funcLabs,keyText:key});
+});
+
+/* ================= 36. domain or range of plotted data (4.9, L2, gen) ================= */
+// LEVELBASIS: u4-plot-domain-range=state the domain or range of a graphed set of data, listing each value once (4.9)
+E("u4-plot-domain-range",4,["4.9"],2,"gen",function(){
+  var profs=[
+    {name:"A gardener records the week number of the season and the number of tomatoes picked that week",xlab:"week",ylab:"tomatoes"},
+    {name:"A librarian records the day number of a book fair and the number of visitors that day",xlab:"day",ylab:"visitors"},
+    {name:"A farmer records the month number of the year and the number of eggs collected that month",xlab:"month",ylab:"eggs"},
+    {name:"A coach records the practice number of the month and the number of laps the team completed",xlab:"practice",ylab:"laps"}
+  ];
+  var prof=pick(profs);
+  var xs=shuffle([1,2,3,4,5,6,7]).slice(0,4).sort(function(a,b){return a-b;});
+  var ybase=shuffle([3,5,6,8,9,11,12,14,15,17,18,20]).slice(0,3);
+  var ys=[ybase[0],ybase[1],ybase[2],ybase[pick([0,1,2])]];
+  var pairs=xs.map(function(x,i){return [x,ys[i]];});
+  var askRange=Math.random()<0.5;
+  function uniqSorted(a){return a.filter(function(v,i){return a.indexOf(v)===i;}).sort(function(p,q){return p-q;});}
+  var dom=uniqSorted(xs), rng=uniqSorted(ys);
+  var vals=askRange?rng:dom, other=askRange?dom:rng;
+  var key="\\("+u4setS(vals)+"\\)";
+  var dupArr=(askRange?ys:xs).slice().sort(function(a,b){return a-b;});
+  var short=vals.slice(0,vals.length-1);
+  var ds=u4pickS3(key,["\\("+u4setS(other)+"\\)","\\("+u4setS(dupArr)+"\\)","\\("+u4setS(short)+"\\)"]);
+  var q=mcq(prof.name+". The data points are \\("+u4pairsS(pairs)+"\\), where the first coordinate is the "+prof.xlab+" value and the second is the "+prof.ylab+" value. What is the <b>"+(askRange?"range":"domain")+"</b> of this relation?",
+    key,ds,
+    "The domain is the set of first coordinates and the range is the set of second coordinates, with each value listed once even when it occurs more than once. From \\("+u4pairsS(pairs)+"\\), the "+(askRange?"second":"first")+" coordinates are \\("+(askRange?ys:xs).join(", ")+"\\), which as a set is \\("+u4setS(vals)+"\\). The <b>"+(askRange?"range":"domain")+" is \\("+u4setS(vals)+"\\)</b>.",
+    {profName:prof.name,asked:askRange?"range":"domain",pairs:pairs,keyStr:key});
+  var maxY=Math.max.apply(null,ys);
+  q.figure=u6graph({xmax:Math.max.apply(null,xs)+1,ymax:maxY+Math.max(2,Math.round(maxY*0.2)),xlab:prof.xlab,ylab:prof.ylab,points:pairs.map(function(p){return {x:p[0],y:p[1]};})});
+  return q;
+});
+
+/* ================= 37. independent and dependent as a pair (4.11, L2, gen) ================= */
+// LEVELBASIS: u4-indep-dep-pair=name the independent and dependent variables of a context as a pair (4.11)
+E("u4-indep-dep-pair",4,["4.11"],2,"gen",function(){
+  var profs=[
+    {ctx:"A food truck sells sandwiches at a market",indep:"the number of sandwiches sold",dep:"the money taken in from sandwich sales",extra:"the colour of the food truck awning"},
+    {ctx:"A print shop prints programs for a school play",indep:"the number of programs printed",dep:"the number of sheets of paper used",extra:"the title of the school play"},
+    {ctx:"A snowplow clears driveways after a storm",indep:"the number of driveways cleared",dep:"the amount of fuel the plow uses",extra:"the name of the plow driver"},
+    {ctx:"A beekeeper checks hives through the summer",indep:"the number of hives checked",dep:"the number of jars of honey filled",extra:"the colour of the beekeeper suit"},
+    {ctx:"A tour bus drives a coastal route",indep:"the number of hours the bus travels",dep:"the distance the bus covers on the route",extra:"the name painted on the bus side"},
+    {ctx:"A candle maker pours candles for a craft fair",indep:"the number of candles poured",dep:"the amount of wax the maker uses",extra:"the scent chosen for the candles"},
+    {ctx:"A class plants rows in a school garden",indep:"the number of rows planted",dep:"the number of seedlings the class uses",extra:"the day of the week the class plants"},
+    {ctx:"A rink floods its ice surface each night",indep:"the number of times the ice is flooded",dep:"the amount of water the rink uses",extra:"the colour of the rink boards"}
+  ];
+  var prof=pick(profs);
+  function pairStr(i,d){return "Independent variable: "+i+"; dependent variable: "+d;}
+  var key=pairStr(prof.indep,prof.dep);
+  var ds=u4pickS3(key,[pairStr(prof.dep,prof.indep),pairStr(prof.indep,prof.extra),pairStr(prof.extra,prof.dep)]);
+  return mcq(prof.ctx+". Which choice correctly names the independent and dependent variables in this relation?",
+    key,ds,
+    "The independent variable is the quantity that is chosen or counted first, and the dependent variable is the quantity that results from it. Here "+prof.dep+" results from "+prof.indep+", and not the other way around. The correct choice is: <b>"+key+"</b>.",
+    {profCtx:prof.ctx,indep:prof.indep,dep:prof.dep,keyText:key,stmt:true});
+});
+
+/* ================= 38. is a graphed relation linear, from its points (4.14, L2, gen) ================= */
+// LEVELBASIS: u4-points-linear=decide whether a graphed relation is linear from the rates between its plotted points (4.14)
+E("u4-points-linear",4,["4.14"],2,"gen",function(){
+  var step=pick([1,2]), x0=pick([0,1]);
+  var xs=[0,1,2,3].map(function(i){return x0+i*step;});
+  var isLin=Math.random()<0.5;
+  var y0=ri(1,10), r1=pick([-3,-2,-1,1,2,3,4]), r2=r1+pick([1,2,-1,-2]); if(r2===r1)r2=r1+2;
+  var rates=isLin?[r1,r1,r1]:[r1,r2,r2];
+  var ys=[y0];
+  for(var i=0;i<3;i++)ys.push(ys[i]+rates[i]*step);
+  var pairs=xs.map(function(x,i){return [x,ys[i]];});
+  function yesOpt(v){return "Yes, it is a linear relation: the rate of change between consecutive points is "+v+" at every step";}
+  function noOpt(a,b){return "No, it is not a linear relation: the rate of change between consecutive points moves from "+a+" to "+b;}
+  var key=isLin?yesOpt(r1):noOpt(r1,r2);
+  var ds=isLin?[yesOpt(r1+1),noOpt(r1,r1+1),"No, it is not a linear relation: the rate of change between consecutive points is "+r1+" at every step"]
+              :[noOpt(r2,r1),yesOpt(r1),yesOpt(r2)];
+  var dsF=u4pickS3(key,ds);
+  var q=mcq("A graph passes through the points \\("+u4seqS(pairs)+"\\), in that order. Which statement correctly decides whether this relation is linear?",
+    key,dsF,
+    "Divide the change in the second coordinates by the change in the first coordinates between consecutive points: \\[ \\begin{aligned} \\text{rates} &= "+rates.join(", ")+" \\end{aligned} \\] "+(isLin?"The rate of change is the same at every step, so the points lie on one straight line and the relation is linear.":"The rate of change is not the same at every step, so the points do not lie on one straight line and the relation is not linear.")+" The correct statement is: <b>"+key+"</b>.",
+    {pts:pairs,isLin:isLin,rates:rates,keyText:key,stmt:true});
+  var maxY=Math.max.apply(null,ys),minY=Math.min.apply(null,ys);
+  q.figure=u6graph({xmax:xs[3]+1,ymax:Math.max(maxY,1)+2,xlab:"x",ylab:"y",points:pairs.map(function(p){return {x:p[0],y:p[1]};})});
+  return q;
+});
+
+/* ================= 39. is an equation linear, less familiar forms (4.15, L2, gen) ================= */
+// LEVELBASIS: u4-equation-linear-forms=decide whether an equation in a less familiar form represents a linear relation (4.15)
+E("u4-equation-linear-forms",4,["4.15"],2,"gen",function(){
+  var kind=pick(["slopePoint","expandLin","expandQuad","fracStd","prod","recip","vert","sqrt","ysq","std"]);
+  var A=ri(2,6),B=ri(1,9),C=ri(3,15),M=pick([-3,-2,2,3,4]);
+  var eqStr,isLin;
+  if(kind==="slopePoint"){var bb=ri(-6,8);while(bb===0)bb=ri(-6,8);
+    eqStr="y "+(bb>0?"- "+bb:"+ "+(-bb))+" = "+u4num(M)+"(x - "+A+")"; isLin=true;}
+  else if(kind==="expandLin"){eqStr="y = "+M+"(x + "+A+") - "+(M-1)+"x"; isLin=true;}
+  else if(kind==="expandQuad"){eqStr="y = (x + "+A+")(x - "+B+")"; isLin=false;}
+  else if(kind==="fracStd"){eqStr=FR("x",2)+" + "+FR("y",3)+" = "+C; isLin=true;}
+  else if(kind==="prod"){eqStr="xy = "+C; isLin=false;}
+  else if(kind==="recip"){eqStr="y = "+FR(C,"x"); isLin=false;}
+  else if(kind==="vert"){eqStr="x = "+pick([-5,-3,-2,2,3,4,6]); isLin=true;}
+  else if(kind==="sqrt"){eqStr="y = \\sqrt{x} + "+B; isLin=false;}
+  else if(kind==="ysq"){eqStr="y^2 = "+A+"x + "+B; isLin=false;}
+  else{eqStr=A+"x + "+B+"y = "+C; isLin=true;}
+  var yesR="written with each variable only to the first power, it matches the form of a straight line relation";
+  var noR="a variable is squared, multiplied by the other variable, or placed under a root or in a denominator";
+  var yesKey="Yes, it is linear: "+yesR, noKey="No, it is not linear: "+noR;
+  var key=isLin?yesKey:noKey;
+  var ds=isLin?[noKey,"Yes, it is linear: "+noR,"No, it is not linear: "+yesR]
+              :[yesKey,"No, it is not linear: "+yesR,"Yes, it is linear: "+noR];
+  var dsF=u4pickS3(key,ds);
+  return mcq("Consider the equation \\("+eqStr+"\\). Which statement correctly decides whether this equation represents a linear relation?",
+    key,dsF,
+    (isLin
+      ?"Work with the form of the equation: every variable in it appears only to the first power, there is no product of the variables, and no variable sits under a root or in a denominator, so its graph is a straight line."
+      :"Look for what breaks the pattern of a linear equation: a squared variable, a product of the two variables, a variable in a denominator, or a variable under a root. This equation has one of those features, so its graph is not a straight line.")
+    +" The correct statement is: <b>"+key+"</b>.",
+    {kind:kind,isLin:isLin,keyText:key,stmt:true});
+});
+
+/* ================= 40. rate of change in a context (4.19, L2, gen, num, CR 3) ================= */
+// LEVELBASIS: u4-rate-context=determine the rate of change of a graphed linear relation in a context, with units (4.19)
+E("u4-rate-context",4,["4.19"],2,"gen",function(){
+  var profs=[
+    {ctx:"The distance a cyclist has travelled, in kilometres, is graphed against the time, in hours",ask:"kilometres per hour",rates:[2,3,4,5,6,8,10]},
+    {ctx:"The total cost, in dollars, of printing posters is graphed against the number of posters printed",ask:"dollars per poster",rates:[2,3,4,5,6,8]},
+    {ctx:"The volume of water left in a draining tank, in litres, is graphed against the time, in minutes",ask:"litres per minute",rates:[-2,-3,-4,-5,-6,-8]},
+    {ctx:"The height of a sunflower, in centimetres, is graphed against the time, in weeks",ask:"centimetres per week",rates:[2,3,4,5,6,7]}
+  ];
+  var prof=pick(profs);
+  var r=pick(prof.rates);
+  var x1=ri(0,4), dx=pick([2,3,4]), x2=x1+dx;
+  var y1=ri(10,50), y2=y1+r*dx, t=0;
+  while(y2<=0&&t<40){y1=ri(30,80);y2=y1+r*dx;t++;}
+  return numq(prof.ctx+". The graph passes through the points \\("+u4pairS(x1,y1)+"\\) and \\("+u4pairS(x2,y2)+"\\). What is the rate of change of this relation, in "+prof.ask+"?",
+    r,0.011,
+    "The rate of change is the change in the second coordinates divided by the change in the first coordinates, using the two points on the graph: \\[ \\begin{aligned} \\text{rate of change} &= "+FR(u4num(y2-y1),u4num(x2-x1))+" \\\\ &= "+u4num(r)+" \\end{aligned} \\] The rate of change is <b>\\("+u4num(r)+"\\) "+prof.ask+"</b>.",
+    {x1:x1,y1:y1,x2:x2,y2:y2,rate:r});
+});
+
+/* ================= 41. describe the intercepts of a line (4.29, L2, gen) ================= */
+// LEVELBASIS: u4-intercept-describe=describe the intercepts of a line given by its equation (4.29)
+E("u4-intercept-describe",4,["4.29"],2,"gen",function(){
+  var S={
+    twoDiff:"Two intercepts: one on the horizontal axis and one on the vertical axis, at two different points",
+    origin:"Two intercepts: one on each axis, but the two intercepts are both at the same point, the origin",
+    vertOnly:"One intercept only: the graph crosses the vertical axis and never crosses the horizontal axis",
+    horizOnly:"One intercept only: the graph crosses the horizontal axis and never crosses the vertical axis",
+    infinite:"An infinite number of intercepts: the graph lies along one of the axes and meets it everywhere"
+  };
+  var form=pick(["twoDiff","origin","horiz","vert","xaxis","yaxis"]);
+  var m=pick([-4,-3,-2,-1,1,2,3,4]), b=ri(-8,9); while(b===0)b=ri(-8,9);
+  var a=pick([-6,-4,-3,-2,2,3,4,6]);
+  var eq, expectKey;
+  if(form==="twoDiff"){eq="y = "+u4lin(m,b); expectKey="twoDiff";}
+  else if(form==="origin"){eq="y = "+u4term(m); expectKey="origin";}
+  else if(form==="horiz"){eq="y = "+b; expectKey="vertOnly";}
+  else if(form==="vert"){eq="x = "+a; expectKey="horizOnly";}
+  else if(form==="xaxis"){eq="y = 0"; expectKey="infinite";}
+  else{eq="x = 0"; expectKey="infinite";}
+  var key=S[expectKey];
+  var others=Object.keys(S).filter(function(k){return k!==expectKey;}).map(function(k){return S[k];});
+  var ds=u4pickS3(key,others);
+  return mcq("Consider the linear relation given by \\("+eq+"\\). Which statement describes the intercepts of its graph?",
+    key,ds,
+    "An intercept is a point where the graph meets an axis. Read the form of the equation and picture where the line sits: the intercepts of this graph are described by: <b>"+key+"</b>.",
+    {form:form,keyText:key,stmt:true});
+});
+
+/* ================= 42. table for a given rate and intercept (4.30, L2, gen) ================= */
+// LEVELBASIS: u4-table-match=identify the table of values that corresponds to a given rate of change and vertical intercept (4.30)
+E("u4-table-match",4,["4.30"],2,"gen",function(){
+  var m=pick([-4,-3,-2,-1,1,2,3,4,5]), b=ri(-8,9); while(b===0)b=ri(-8,9);
+  var x0=pick([0,1]);
+  var xs=[0,1,2].map(function(i){return x0+i;});
+  function tableStr(mm,bb){return "\\("+u4pairsS(xs.map(function(x){return [x,mm*x+bb];}))+"\\)";}
+  var key=tableStr(m,b);
+  var cands=[tableStr(-m,b),tableStr(m,-b),tableStr(m+1,b),tableStr(m,b+2)];
+  if(b!==m)cands.push(tableStr(b,m));
+  var ds=u4pickS3(key,cands);
+  return mcq("A linear relation has a rate of change of \\("+m+"\\) and a vertical intercept of \\("+b+"\\). Which set of ordered pairs could be a table of values for this relation?",
+    key,ds,
+    "The rate of change is the coefficient of the input and the vertical intercept is the value at an input of zero, so the relation is \\(y = "+u4lin(m,b)+"\\). Evaluate it at each input: \\[ \\begin{aligned} "+xs.map(function(x){return "x = "+x+" &\\Rightarrow y = "+(m*x+b);}).join(" \\\\ ")+" \\end{aligned} \\] The matching table is <b>"+key+"</b>.",
+    {m:m,b:b,xs:xs,keyStr:key});
+});
+
+/* ================= 43. solve with a stated linear model (4.32, L2, gen, num, CR 3) ================= */
+// LEVELBASIS: u4-model-solve=solve a contextual problem that involves the rate of change and intercept of a stated linear model (4.32)
+E("u4-model-solve",4,["4.32"],2,"gen",function(){
+  var mode=pick(["drain","candle","save","rental"]);
+  var r=pick([2,3,4,5,6,8,10]), t0=ri(2,12);
+  var S,T,prompt,solSteps,ans=t0;
+  if(mode==="drain"||mode==="candle"){
+    T=pick([0,1,2,3])*r; if(mode==="candle"&&T===0)T=r;
+    S=T+r*t0;
+    if(mode==="drain"){
+      prompt="A tank holds "+S+" litres of water and drains at "+r+" litres per minute, so the volume left after \\(t\\) minutes is \\(V(t) = "+S+" - "+r+"t\\). After how many minutes does the tank hold "+T+" litres?";
+      solSteps="Set the model equal to the target volume and solve for the input: \\[ \\begin{aligned} "+S+" - "+r+"t &= "+T+" \\\\ "+r+"t &= "+(S-T)+" \\\\ t &= "+t0+" \\end{aligned} \\]";
+    }else{
+      prompt="A candle is "+S+" centimetres tall and burns down at "+r+" centimetres per hour, so its height after \\(t\\) hours is \\(H(t) = "+S+" - "+r+"t\\). After how many hours is the candle "+T+" centimetres tall?";
+      solSteps="Set the model equal to the target height and solve for the input: \\[ \\begin{aligned} "+S+" - "+r+"t &= "+T+" \\\\ "+r+"t &= "+(S-T)+" \\\\ t &= "+t0+" \\end{aligned} \\]";
+    }
+  }else if(mode==="save"){
+    S=pick([10,15,20,25,30,40]); T=S+r*t0;
+    prompt="A student has "+S+" dollars saved and adds "+r+" dollars each week, so the amount saved after \\(w\\) weeks is \\(A(w) = "+S+" + "+r+"w\\). After how many weeks does the student have "+T+" dollars saved?";
+    solSteps="Set the model equal to the target amount and solve for the input: \\[ \\begin{aligned} "+S+" + "+r+"w &= "+T+" \\\\ "+r+"w &= "+(T-S)+" \\\\ w &= "+t0+" \\end{aligned} \\]";
+  }else{
+    S=pick([10,12,15,20,25]); T=S+r*t0;
+    prompt="Renting a kayak costs a flat fee of "+S+" dollars plus "+r+" dollars per hour, so the cost of an \\(h\\)-hour rental is \\(C(h) = "+S+" + "+r+"h\\) dollars. How many hours can be rented for exactly "+T+" dollars?";
+    solSteps="Set the model equal to the target cost and solve for the input: \\[ \\begin{aligned} "+S+" + "+r+"h &= "+T+" \\\\ "+r+"h &= "+(T-S)+" \\\\ h &= "+t0+" \\end{aligned} \\]";
+  }
+  return numq(prompt,ans,0.011,
+    solSteps+" The answer is <b>\\("+ans+"\\)</b>.",
+    {mode:mode,S:S,r:r,T:T,ans:ans});
+});
+
+/* ================= 44. match a verbal description to a table (4.37, L2, gen) ================= */
+// LEVELBASIS: u4-desc-table=match a verbal description of a linear relation to its table of values (4.37)
+E("u4-desc-table",4,["4.37"],2,"gen",function(){
+  var m=pick([-4,-3,-2,-1,1,2,3,4]), b=pick([2,3,4,5,6,7,8]);
+  var xs=[0,1,2,3];
+  function tableStr(mm,bb){return "\\("+u4pairsS(xs.map(function(x){return [x,mm*x+bb];}))+"\\)";}
+  var key=tableStr(m,b);
+  var cands=[tableStr(-m,b),tableStr(m,-b),tableStr(m+1,b),tableStr(m,b+3)];
+  if(b!==m)cands.push(tableStr(b,m));
+  var ds=u4pickS3(key,cands);
+  return mcq("A linear relation is described in words: it starts at \\("+b+"\\) when the input is zero, and it "+(m>0?"increases":"decreases")+" by \\("+Math.abs(m)+"\\) for each increase of one in the input. Which set of ordered pairs matches this relation?",
+    key,ds,
+    "The starting value is the value at an input of zero, and the step is the rate of change, so the relation is \\(y = "+u4lin(m,b)+"\\). Its values are: \\[ \\begin{aligned} "+xs.map(function(x){return "x = "+x+" &\\Rightarrow y = "+(m*x+b);}).join(" \\\\ ")+" \\end{aligned} \\] The matching set is <b>"+key+"</b>.",
+    {m:m,b:b,xs:xs,keyStr:key});
+});
+
+/* ================= 45. function notation for a context (4.45, L2, gen) ================= */
+// LEVELBASIS: u4-fn-notation-context=express a contextual two-variable relation using function notation (4.45)
+E("u4-fn-notation-context",4,["4.45"],2,"gen",function(){
+  var profs=[
+    {out:"C",v:"n",ctx:"The total cost, in dollars, of printing n programs for a school play is given by"},
+    {out:"h",v:"t",ctx:"The height, in centimetres, of a bean plant t weeks after it was planted is given by"},
+    {out:"P",v:"h",ctx:"The pay, in dollars, of a rink attendant for h hours of work is given by"},
+    {out:"V",v:"t",ctx:"The volume, in litres, of water in a tank t minutes after a tap is opened is given by"}
+  ];
+  var prof=pick(profs);
+  var m=pick([-5,-4,-3,-2,-1,1,2,3,4,5,6]), b=ri(-12,15);
+  var key="\\("+prof.out+"("+prof.v+") = "+u4linV(m,b,prof.v)+"\\)";
+  var cands=["\\("+prof.v+"("+prof.out+") = "+u4linV(m,b,prof.v)+"\\)",
+             "\\("+prof.out+"("+prof.v+") = "+u4linV(-m,b,prof.v)+"\\)",
+             "\\("+prof.out+"("+prof.v+") = "+u4linV(m,b+3,prof.v)+"\\)"];
+  if(b!==0)cands.push("\\("+prof.out+"("+prof.v+") = "+u4linV(m,-b,prof.v)+"\\)");
+  if(b!==0&&b!==m)cands.push("\\("+prof.out+"("+prof.v+") = "+u4linV(b,m,prof.v)+"\\)");
+  var ds=u4pickS3(key,cands);
+  return mcq(prof.ctx+" \\("+prof.out+" = "+u4linV(m,b,prof.v)+"\\). Which equation rewrites this relation using function notation?",
+    key,ds,
+    "Function notation names the output by the function and its input: the output \\("+prof.out+"\\) becomes \\("+prof.out+"("+prof.v+")\\), and the rule on the right side stays unchanged: \\[ \\begin{aligned} "+prof.out+" &= "+u4linV(m,b,prof.v)+" \\\\ "+prof.out+"("+prof.v+") &= "+u4linV(m,b,prof.v)+" \\end{aligned} \\] In function notation, the relation is <b>\\("+prof.out+"("+prof.v+") = "+u4linV(m,b,prof.v)+"\\)</b>.",
+    {out:prof.out,v:prof.v,m:m,b:b,keyStr:key});
+});
+
+/* ================= 46. from function notation with another variable (4.46, L2, gen) ================= */
+// LEVELBASIS: u4-fn-convert-var=express a function given in function notation as a two-variable equation (4.46)
+E("u4-fn-convert-var",4,["4.46"],2,"gen",function(){
+  var fn=pick(["g","h","p"]), v=pick(["t","n","w"]);
+  var m=pick([-4,-3,-2,-1,1,2,3,4,5]), b=ri(-10,12);
+  var key="\\(y = "+u4linV(m,b,v)+"\\)";
+  var cands=["\\("+v+" = "+u4linV(m,b,"y")+"\\)",
+             "\\(y = "+u4linV(-m,b,v)+"\\)",
+             "\\(y = "+u4linV(m,b+2,v)+"\\)"];
+  if(b!==0)cands.push("\\(y = "+u4linV(m,-b,v)+"\\)");
+  var ds=u4pickS3(key,cands);
+  return mcq("Rewrite the function \\("+fn+"("+v+") = "+u4linV(m,b,v)+"\\) as a linear equation in two variables.",
+    key,ds,
+    "The value \\("+fn+"("+v+")\\) is the output of the function, which is written as \\(y\\) in a two variable equation; the input variable \\("+v+"\\) and the rule stay unchanged: \\[ \\begin{aligned} "+fn+"("+v+") &= "+u4linV(m,b,v)+" \\\\ y &= "+u4linV(m,b,v)+" \\end{aligned} \\] As a two variable equation, it is <b>\\(y = "+u4linV(m,b,v)+"\\)</b>.",
+    {fn:fn,v:v,m:m,b:b,keyStr:key});
+});
+
+/* ================= 47. evaluate from a representation (4.47, L2, gen, num, CR 2) ================= */
+// LEVELBASIS: u4-eval-rep=determine a range value from a table, from two points on a graph, or from an equation (4.47)
+E("u4-eval-rep",4,["4.47"],2,"gen",function(){
+  var mode=pick(["table","points","frac"]);
+  if(mode==="table"){
+    var m=pick([-3,-2,-1,1,2,3,4]), b=ri(-6,10);
+    var xs=[0,1,2,3,4], ys=xs.map(function(x){return m*x+b;});
+    var x0=pick(xs), ans=m*x0+b;
+    return numq("A function \\(f\\) is given by a table of values: the inputs are \\("+xs.join(", ")+"\\) and the matching outputs, in the same order, are \\("+ys.join(", ")+"\\). What is the value of \\(f("+x0+")\\)?",
+      ans,0.011,
+      "The value \\(f("+x0+")\\) is the output paired with the input \\("+x0+"\\) in the table. Reading across the table, the input \\("+x0+"\\) is paired with the output \\("+ans+"\\). The value is <b>\\("+ans+"\\)</b>.",
+      {mode:mode,xs:xs,ys:ys,x0:x0,ans:ans});
+  }
+  if(mode==="points"){
+    var m2=pick([-3,-2,-1,1,2,3]), b2=ri(-6,9);
+    var x1=pick([0,1,2]), x2=x1+pick([2,3]), x0=x2+pick([1,2,3]);
+    var y1=m2*x1+b2, y2=m2*x2+b2, ans2=m2*x0+b2;
+    return numq("The graph of a linear function \\(f\\) passes through the points \\("+u4pairS(x1,y1)+"\\) and \\("+u4pairS(x2,y2)+"\\). What is the value of \\(f("+x0+")\\)?",
+      ans2,0.011,
+      "First find the rate of change from the two points, then work out the rule of the function: \\[ \\begin{aligned} \\text{rate} &= "+FR(u4num(y2-y1),u4num(x2-x1))+" = "+u4num(m2)+" \\\\ f(x) &= "+u4lin(m2,b2)+" \\\\ f("+x0+") &= "+u4num(m2)+"("+x0+") + ("+b2+") = "+ans2+" \\end{aligned} \\] The value is <b>\\("+ans2+"\\)</b>.",
+      {mode:mode,x1:x1,y1:y1,x2:x2,y2:y2,x0:x0,ans:ans2});
+  }
+  var q=pick([2,3,4]), p=pick([1,2,3,4,5]), k=ri(-3,5); if(k===0)k=2;
+  var bb=ri(-8,10), x0f=q*k, ansF=p*k+bb;
+  return numq("A linear function is given by \\(f(x) = "+FR(p,q)+"x"+(bb>0?" + "+bb:bb<0?" - "+Math.abs(bb):"")+"\\). What is the value of \\(f("+x0f+")\\)?",
+    ansF,0.011,
+    "Substitute the given domain value into the function and simplify: \\[ \\begin{aligned} f("+x0f+") &= "+FR(p,q)+"("+x0f+") + ("+bb+") \\\\ &= "+(p*k)+" + ("+bb+") \\\\ &= "+ansF+" \\end{aligned} \\] The value is <b>\\("+ansF+"\\)</b>.",
+    {mode:mode,p:p,q:q,k:k,b:bb,x0:x0f,ans:ansF});
+});
+
+/* ================= 48. find the input for a given output, representations (4.48, L2, gen, num, CR 2) ================= */
+// LEVELBASIS: u4-solve-output=find the domain value that produces a given range value, from a table, an equation or a context (4.48)
+E("u4-solve-output",4,["4.48"],2,"gen",function(){
+  var mode=pick(["table","eqneg","context"]);
+  if(mode==="table"){
+    var m=pick([-3,-2,-1,2,3,4]), b=ri(-6,10);
+    var xs=[0,1,2,3,4,5], ys=xs.map(function(x){return m*x+b;});
+    var xi=pick([1,2,3,4]), target=ys[xi], ans=xs[xi];
+    return numq("A function \\(f\\) is given by a table of values: the inputs are \\("+xs.join(", ")+"\\) and the matching outputs, in the same order, are \\("+ys.join(", ")+"\\). For what input value is \\(f(x) = "+target+"\\)?",
+      ans,0.011,
+      "Look for the given output in the table and read back the input paired with it. The output \\("+target+"\\) appears in the table paired with the input \\("+ans+"\\). The input value is <b>\\("+ans+"\\)</b>.",
+      {mode:mode,xs:xs,ys:ys,target:target,ans:ans});
+  }
+  if(mode==="eqneg"){
+    var m2=pick([-4,-3,-2,-1]), b2=ri(-6,12), xA=ri(-5,8), tgt=m2*xA+b2;
+    return numq("A linear function is given by \\(g(x) = "+u4lin(m2,b2)+"\\). For what domain value is \\(g(x) = "+tgt+"\\)?",
+      xA,0.011,
+      "Set the function equal to the given range value and solve for the input: \\[ \\begin{aligned} "+u4lin(m2,b2)+" &= "+tgt+" \\\\ "+u4num(m2)+"x &= "+(tgt-b2)+" \\\\ x &= "+xA+" \\end{aligned} \\] The domain value is <b>\\("+xA+"\\)</b>.",
+      {mode:mode,m:m2,b:b2,target:tgt,ans:xA});
+  }
+  var a=ri(15,40), bw=pick([3,4,5,6,7,8]), w0=ri(2,10), H=a+bw*w0;
+  return numq("The height of a tomato plant is modelled by \\(h(w) = "+a+" + "+bw+"w\\) centimetres, where \\(w\\) is the number of weeks since the plant was measured first. After how many weeks does the model give the plant a height of "+H+" centimetres?",
+    w0,0.011,
+    "Set the model equal to the given height and solve for the number of weeks: \\[ \\begin{aligned} "+a+" + "+bw+"w &= "+H+" \\\\ "+bw+"w &= "+(H-a)+" \\\\ w &= "+w0+" \\end{aligned} \\] The number of weeks is <b>\\("+w0+"\\)</b>.",
+    {mode:mode,a:a,b:bw,target:H,ans:w0});
+});
+
+/* ================= 49. describe the graph of a function, both intercepts (4.49, L2, gen) ================= */
+// LEVELBASIS: u4-fn-graph-pair=describe the graph of a function in function notation by its direction and both intercepts (4.49)
+E("u4-fn-graph-pair",4,["4.49"],2,"gen",function(){
+  var horiz=Math.random()<0.25;
+  if(horiz){
+    var b0=pick([-6,-4,-3,3,4,5,6]);
+    var keyH="It is a horizontal line; it crosses the vertical axis at "+b0+"; it never crosses the horizontal axis";
+    var dsH=u4pickS3(keyH,[
+      "It is a horizontal line; it crosses the vertical axis at "+(-b0)+"; it never crosses the horizontal axis",
+      "It rises to the right; it crosses the vertical axis at "+b0+"; it crosses the horizontal axis at 0",
+      "It falls to the right; it crosses the vertical axis at "+b0+"; it never crosses the horizontal axis"]);
+    return mcq("A linear function is given by \\(f(x) = "+b0+"\\). Which description matches the graph of this function?",
+      keyH,dsH,
+      "There is no \\(x\\) term, so the output is always \\("+b0+"\\) and the graph is a horizontal line at that height. It crosses the vertical axis at \\("+b0+"\\) and, being parallel to the horizontal axis, never crosses it. The matching description is: <b>"+keyH+"</b>.",
+      {m:0,b:b0,xint:null,keyText:keyH,stmt:true});
+  }
+  var m=pick([-4,-3,-2,-1,1,2,3,4]);
+  var xint=pick([-5,-4,-3,-2,-1,1,2,3,4,5]);
+  var b=-m*xint;
+  function desc(mm,bb,xx){return "It "+(mm>0?"rises":"falls")+" to the right; it crosses the vertical axis at "+bb+"; it crosses the horizontal axis at "+xx;}
+  var key=desc(m,b,xint);
+  var ds=u4pickS3(key,[desc(-m,b,xint),desc(m,-b,xint),desc(m,b,-xint)]);
+  return mcq("A linear function is given by \\(f(x) = "+u4lin(m,b)+"\\). Which description matches the graph of this function?",
+    key,ds,
+    "The coefficient of \\(x\\) is \\("+m+"\\), so the graph "+(m>0?"rises":"falls")+" to the right. The constant \\("+b+"\\) is where it crosses the vertical axis. For the horizontal axis, set the output to zero and solve: \\[ \\begin{aligned} "+u4lin(m,b)+" &= 0 \\\\ "+u4num(m)+"x &= "+(-b)+" \\\\ x &= "+xint+" \\end{aligned} \\] The matching description is: <b>"+key+"</b>.",
+    {m:m,b:b,xint:xint,keyText:key,stmt:true});
 });
 
 /* ---- Prior knowledge tranche entries (Nov 15, 2026) ----
@@ -10164,17 +10766,17 @@ E("u5-line-point-cr",5,["4.24"],2,"gen",function(){
 /* ============ Constructed-response marks (generated) ============ */
 /* Built by assemble-bank.py from the CRMARKS manifests at the top of
    each unit file. Exam Section B draws only from these entries. */
-window.__BANK_CRMARKS={"u1-composite":3,"u1-composite-sa":2,"u1-cone-shortcut":4,"u1-convert-between":2,"u1-convert-chain":2,"u1-convert-choice":2,"u1-convert-multistep":2,"u1-convert-si":2,"u1-estimate":2,"u1-estimate-chain":2,"u1-instrument-problem":2,"u1-justify-measure":3,"u1-justify-unit":3,"u1-linear-problem":2,"u1-pk-area-circle":2,"u1-pk-circumference":2,"u1-pk-estimate-count":2,"u1-pk-estimate-reasonable":2,"u1-pk-pythag-model":2,"u1-pk-sa-from-net":2,"u1-pk-vol-rect-prism":2,"u1-planter-claim":4,"u1-read-instrument":2,"u1-reasonable":3,"u1-reasonable-2":3,"u1-referent":2,"u1-referent-measure":2,"u1-relation-compare":2,"u1-sa-basic":3,"u1-sa-choice":2,"u1-sa-unknown":2,"u1-sketch-solid":3,"u1-sphere":3,"u1-sphere-pair":3,"u1-strategy":3,"u1-strategy-measure":3,"u1-unit-analysis":2,"u1-unit-analysis-2":2,"u1-vol-basic":2,"u1-vol-choice":2,"u1-vol-relation":2,"u1-vol-unknown":2,"u1-vol-unknown-2":2,"u2-approx-locate":2,"u2-cube-root-strategy":2,"u2-entire-radical-cr":3,"u2-evaluate-exp":2,"u2-gcf-lcm":2,"u2-gcf-lcm-pair":2,"u2-gcf-lcm-problem":3,"u2-gcf-lcm-problem-2":3,"u2-index":2,"u2-index-match":2,"u2-laws-integral":3,"u2-laws-rational":2,"u2-negative-pattern":2,"u2-order-irrational":3,"u2-order-negative":3,"u2-perfect":2,"u2-perfect-factorization":2,"u2-pk-between-two":2,"u2-pk-decimal-to-fraction":2,"u2-pk-divisible-by":2,"u2-pk-estimate-between":2,"u2-pk-factor-list":2,"u2-pk-factors-root":2,"u2-pk-frac-to-decimal":2,"u2-pk-order-four":2,"u2-pk-parentheses-sign":2,"u2-pk-product-law":2,"u2-pk-repeated-mult":2,"u2-pk-root-between":2,"u2-pk-sqrt-perfect":2,"u2-pk-square-of-number":2,"u2-prime-factor":2,"u2-prime-factor-cr":2,"u2-problem":3,"u2-problem-powers":3,"u2-radical-entire":2,"u2-radical-mixed":2,"u2-radical-mixed-check":2,"u2-rational-exp":2,"u2-rational-pattern":2,"u2-rational-why":2,"u2-root-context":2,"u2-sort-count":2,"u2-sort-numbers":2,"u2-square-diagonal":3,"u2-subsets-gen":2,"u2-which-two-same":3,"u2-zero-one":2,"u2-zero-one-why":2,"u3-area-model":2,"u3-area-model-factors":2,"u3-area-model-record":2,"u3-binom-tri-expand":3,"u3-binomial-expand":2,"u3-diff-squares":2,"u3-diff-squares-gcf":2,"u3-factor-error":3,"u3-factor-error-identify":3,"u3-factor-expand-check":2,"u3-factor-gcf-first":2,"u3-factor-hard":3,"u3-factor-monic":2,"u3-factor-product":2,"u3-factorable-k":3,"u3-factorable-k-cr":3,"u3-gcf":2,"u3-monomial-expand":2,"u3-mult-error":2,"u3-mult-error-identify":2,"u3-mult-factor-rel":2,"u3-pk-add":2,"u3-pk-addsub-xy":3,"u3-pk-degree":2,"u3-pk-divide-monomial":2,"u3-pk-multiply-monomial":2,"u3-pk-parts":2,"u3-pk-subtract":3,"u3-special-products":2,"u3-strategy":3,"u3-strategy-coefficient":2,"u3-two-digit":2,"u3-two-digit-missing":2,"u3-verify-sub":1,"u3-verify-verdict":2,"u4-connect-points":3,"u4-domain-range":3,"u4-dr-linear":2,"u4-eval-function":2,"u4-fn-convert":2,"u4-fn-notation":2,"u4-graph-data":2,"u4-graph-read-cr":2,"u4-indep-dep":2,"u4-intercept-count":2,"u4-intercepts":2,"u4-intercepts-solve":2,"u4-match-representations":3,"u4-match-slope-intercept":2,"u4-pair-intercept-cr":2,"u4-pk-evaluate-expression":2,"u4-pk-graph-describe":3,"u4-pk-pattern-figure":2,"u4-pk-point-on-graph":2,"u4-pk-table-equation":2,"u4-rate-of-change":3,"u4-represent":2,"u4-situation-graph":2,"u4-sketch-fn":2,"u4-sketch-situation":2,"u4-solve-input":2,"u4-sort-graphs":2,"u4-table-extend-cr":3,"u4-wcr-context-domain":3,"u5-another-point":2,"u5-compare-forms":3,"u5-context-line":2,"u5-draw-line":2,"u5-eq-from-graph":3,"u5-eq-parallel-perp":2,"u5-eq-slope-point":2,"u5-eq-two-points":3,"u5-equivalent":3,"u5-graph-form":2,"u5-graph-strategy":2,"u5-identify-form":2,"u5-line-point-cr":2,"u5-match-graphs":2,"u5-parallel-perp":2,"u5-pk-construct-graph":2,"u5-pk-express-rate":2,"u5-pk-graph-equation":2,"u5-pk-two-term-ratio":2,"u5-pk-which-is-solution":2,"u5-point-from-slope-cr":3,"u5-problem-equation":2,"u5-problem-equation-solve":2,"u5-rewrite-form":2,"u5-slope-any-two":3,"u5-slope-context":3,"u5-slope-error":2,"u5-slope-from-form-cr":2,"u5-slope-hv":2,"u5-slope-rate":3,"u5-slope-rise-run":2,"u5-slope-sign":2,"u6-add-count-standard":2,"u6-add-strategy-choice":3,"u6-add-term-meaning":3,"u6-break-even":2,"u6-intersection":2,"u6-mixture":2,"u6-model":3,"u6-pk-balance-model":2,"u6-pk-context-equation":2,"u6-pk-table-equation":2,"u6-pk-which-is-solution":2,"u6-problem":3,"u6-relate":2,"u6-solution-count":2,"u6-solve-algebra":3,"u6-solve-elimination":4,"u6-solve-graph":3,"u6-strategy":2,"u6-travel":2,"u6-verify":2,"u6-word-problem":2,"u7-add-identify-side":2,"u7-add-ramp-angle":2,"u7-add-ratio-345":2,"u7-add-solve-hypotenuse":2,"u7-brace-leftover":2,"u7-choose-ratio":2,"u7-clinometer":3,"u7-find-angle":2,"u7-find-hypotenuse":2,"u7-find-side":3,"u7-label-sides":2,"u7-pk-is-right":2,"u7-pythagoras":2,"u7-ramp-run":3,"u7-ratio-def":2,"u7-ratio-similar":2,"u7-rope-angle":2,"u7-solve-triangle":3,"u7-two-triangles":2,"u7-wcr-two-observation-height":5};
+window.__BANK_CRMARKS={"u1-composite":3,"u1-composite-sa":2,"u1-cone-shortcut":4,"u1-convert-between":2,"u1-convert-chain":2,"u1-convert-choice":2,"u1-convert-multistep":2,"u1-convert-si":2,"u1-estimate":2,"u1-estimate-chain":2,"u1-instrument-problem":2,"u1-justify-measure":3,"u1-justify-unit":3,"u1-linear-problem":2,"u1-pk-area-circle":2,"u1-pk-circumference":2,"u1-pk-estimate-count":2,"u1-pk-estimate-reasonable":2,"u1-pk-pythag-model":2,"u1-pk-sa-from-net":2,"u1-pk-vol-rect-prism":2,"u1-planter-claim":4,"u1-read-instrument":2,"u1-reasonable":3,"u1-reasonable-2":3,"u1-referent":2,"u1-referent-measure":2,"u1-relation-compare":2,"u1-sa-basic":3,"u1-sa-choice":2,"u1-sa-unknown":2,"u1-sketch-solid":3,"u1-sphere":3,"u1-sphere-pair":3,"u1-strategy":3,"u1-strategy-measure":3,"u1-unit-analysis":2,"u1-unit-analysis-2":2,"u1-vol-basic":2,"u1-vol-choice":2,"u1-vol-relation":2,"u1-vol-unknown":2,"u1-vol-unknown-2":2,"u2-approx-locate":2,"u2-cube-root-strategy":2,"u2-entire-radical-cr":3,"u2-evaluate-exp":2,"u2-gcf-lcm":2,"u2-gcf-lcm-pair":2,"u2-gcf-lcm-problem":3,"u2-gcf-lcm-problem-2":3,"u2-index":2,"u2-index-match":2,"u2-laws-integral":3,"u2-laws-rational":2,"u2-negative-pattern":2,"u2-order-irrational":3,"u2-order-negative":3,"u2-perfect":2,"u2-perfect-factorization":2,"u2-pk-between-two":2,"u2-pk-decimal-to-fraction":2,"u2-pk-divisible-by":2,"u2-pk-estimate-between":2,"u2-pk-factor-list":2,"u2-pk-factors-root":2,"u2-pk-frac-to-decimal":2,"u2-pk-order-four":2,"u2-pk-parentheses-sign":2,"u2-pk-product-law":2,"u2-pk-repeated-mult":2,"u2-pk-root-between":2,"u2-pk-sqrt-perfect":2,"u2-pk-square-of-number":2,"u2-prime-factor":2,"u2-prime-factor-cr":2,"u2-problem":3,"u2-problem-powers":3,"u2-radical-entire":2,"u2-radical-mixed":2,"u2-radical-mixed-check":2,"u2-rational-exp":2,"u2-rational-pattern":2,"u2-rational-why":2,"u2-root-context":2,"u2-sort-count":2,"u2-sort-numbers":2,"u2-square-diagonal":3,"u2-subsets-gen":2,"u2-which-two-same":3,"u2-zero-one":2,"u2-zero-one-why":2,"u3-area-model":2,"u3-area-model-factors":2,"u3-area-model-record":2,"u3-binom-tri-expand":3,"u3-binomial-expand":2,"u3-diff-squares":2,"u3-diff-squares-gcf":2,"u3-factor-error":3,"u3-factor-error-identify":3,"u3-factor-expand-check":2,"u3-factor-gcf-first":2,"u3-factor-hard":3,"u3-factor-monic":2,"u3-factor-product":2,"u3-factorable-k":3,"u3-factorable-k-cr":3,"u3-gcf":2,"u3-monomial-expand":2,"u3-mult-error":2,"u3-mult-error-identify":2,"u3-mult-factor-rel":2,"u3-pk-add":2,"u3-pk-addsub-xy":3,"u3-pk-degree":2,"u3-pk-divide-monomial":2,"u3-pk-multiply-monomial":2,"u3-pk-parts":2,"u3-pk-subtract":3,"u3-special-products":2,"u3-strategy":3,"u3-strategy-coefficient":2,"u3-two-digit":2,"u3-two-digit-missing":2,"u3-verify-sub":1,"u3-verify-verdict":2,"u4-connect-decide":2,"u4-connect-points":3,"u4-desc-table":2,"u4-domain-range":3,"u4-dr-linear":2,"u4-equation-linear-forms":2,"u4-eval-function":2,"u4-eval-rep":2,"u4-fn-convert":2,"u4-fn-convert-var":2,"u4-fn-graph-pair":2,"u4-fn-notation":2,"u4-fn-notation-context":2,"u4-graph-data":2,"u4-graph-read-cr":2,"u4-graph-story":2,"u4-indep-dep":2,"u4-indep-dep-pair":2,"u4-intercept-count":2,"u4-intercept-describe":2,"u4-intercepts":2,"u4-intercepts-solve":2,"u4-match-representations":3,"u4-match-slope-intercept":2,"u4-model-solve":3,"u4-pair-intercept-cr":2,"u4-pk-evaluate-expression":2,"u4-pk-graph-describe":3,"u4-pk-pattern-figure":2,"u4-pk-point-on-graph":2,"u4-pk-table-equation":2,"u4-plot-domain-range":2,"u4-points-linear":2,"u4-rate-context":3,"u4-rate-of-change":3,"u4-represent":2,"u4-situation-graph":2,"u4-sketch-fn":2,"u4-sketch-points":2,"u4-sketch-situation":2,"u4-solve-input":2,"u4-solve-output":2,"u4-sort-graphs":2,"u4-sort-points":2,"u4-table-extend-cr":3,"u4-table-match":2,"u4-table-to-equation":2,"u4-wcr-context-domain":3,"u5-another-point":2,"u5-compare-forms":3,"u5-context-line":2,"u5-draw-line":2,"u5-eq-from-graph":3,"u5-eq-parallel-perp":2,"u5-eq-slope-point":2,"u5-eq-two-points":3,"u5-equivalent":3,"u5-graph-form":2,"u5-graph-strategy":2,"u5-identify-form":2,"u5-line-point-cr":2,"u5-match-graphs":2,"u5-parallel-perp":2,"u5-pk-construct-graph":2,"u5-pk-express-rate":2,"u5-pk-graph-equation":2,"u5-pk-two-term-ratio":2,"u5-pk-which-is-solution":2,"u5-point-from-slope-cr":3,"u5-problem-equation":2,"u5-problem-equation-solve":2,"u5-rewrite-form":2,"u5-slope-any-two":3,"u5-slope-context":3,"u5-slope-error":2,"u5-slope-from-form-cr":2,"u5-slope-hv":2,"u5-slope-rate":3,"u5-slope-rise-run":2,"u5-slope-sign":2,"u6-add-count-standard":2,"u6-add-strategy-choice":3,"u6-add-term-meaning":3,"u6-break-even":2,"u6-intersection":2,"u6-mixture":2,"u6-model":3,"u6-pk-balance-model":2,"u6-pk-context-equation":2,"u6-pk-table-equation":2,"u6-pk-which-is-solution":2,"u6-problem":3,"u6-relate":2,"u6-solution-count":2,"u6-solve-algebra":3,"u6-solve-elimination":4,"u6-solve-graph":3,"u6-strategy":2,"u6-travel":2,"u6-verify":2,"u6-word-problem":2,"u7-add-identify-side":2,"u7-add-ramp-angle":2,"u7-add-ratio-345":2,"u7-add-solve-hypotenuse":2,"u7-brace-leftover":2,"u7-choose-ratio":2,"u7-clinometer":3,"u7-find-angle":2,"u7-find-hypotenuse":2,"u7-find-side":3,"u7-label-sides":2,"u7-pk-is-right":2,"u7-pythagoras":2,"u7-ramp-run":3,"u7-ratio-def":2,"u7-ratio-similar":2,"u7-rope-angle":2,"u7-solve-triangle":3,"u7-two-triangles":2,"u7-wcr-two-observation-height":5};
 /* ============ Bimodal entries (generated) ============ */
 /* Built by assemble-bank.py from the BIMODAL manifests in the unit
    files (Spec-Bimodal-Questions-2026-11-19.md): entries whose
    multiple-choice questions may be stripped to constructed
    response, class a (online-checkable) or b (print/self-check). */
-window.__BANK_BIMODAL={"u1-convert-between":"a","u1-convert-choice":"a","u1-convert-si":"a","u1-estimate":"a","u1-estimate-chain":"a","u1-justify-measure":"b","u1-justify-unit":"b","u1-linear-problem":"a","u1-pk-area-circle":"a","u1-pk-circumference":"a","u1-pk-estimate-count":"a","u1-pk-estimate-reasonable":"a","u1-pk-pythag-model":"b","u1-pk-sa-from-net":"a","u1-pk-vol-rect-prism":"a","u1-read-instrument":"a","u1-reasonable":"b","u1-reasonable-2":"b","u1-referent":"a","u1-referent-measure":"a","u1-relation-compare":"a","u1-sa-choice":"a","u1-strategy":"b","u1-strategy-measure":"b","u1-unit-analysis":"b","u1-unit-analysis-2":"b","u1-vol-choice":"a","u1-vol-relation":"a","u2-approx-locate":"b","u2-gcf-lcm-pair":"b","u2-index":"b","u2-index-match":"a","u2-laws-integral":"b","u2-laws-rational":"b","u2-order-irrational":"b","u2-order-negative":"b","u2-perfect":"a","u2-perfect-factorization":"a","u2-pk-between-two":"a","u2-pk-decimal-to-fraction":"a","u2-pk-divisible-by":"a","u2-pk-estimate-between":"a","u2-pk-factor-list":"b","u2-pk-factors-root":"a","u2-pk-frac-to-decimal":"a","u2-pk-order-four":"a","u2-pk-parentheses-sign":"a","u2-pk-product-law":"a","u2-pk-repeated-mult":"a","u2-pk-root-between":"a","u2-pk-sqrt-perfect":"a","u2-pk-square-of-number":"a","u2-prime-factor":"a","u2-radical-entire":"a","u2-radical-mixed-check":"a","u2-rational-exp":"a","u2-rational-pattern":"b","u2-rational-why":"b","u2-sort-numbers":"a","u2-subsets-gen":"b","u2-zero-one":"b","u2-zero-one-why":"b","u3-area-model":"b","u3-area-model-factors":"b","u3-area-model-record":"b","u3-binom-tri-expand":"b","u3-binomial-expand":"b","u3-diff-squares-gcf":"b","u3-factor-error":"b","u3-factor-error-identify":"b","u3-factor-expand-check":"b","u3-factor-gcf-first":"b","u3-factor-hard":"b","u3-factor-product":"b","u3-factorable-k":"a","u3-gcf":"b","u3-monomial-expand":"b","u3-mult-error":"b","u3-mult-error-identify":"b","u3-mult-factor-rel":"b","u3-pk-add":"b","u3-pk-addsub-xy":"b","u3-pk-degree":"a","u3-pk-divide-monomial":"b","u3-pk-multiply-monomial":"b","u3-pk-parts":"a","u3-pk-subtract":"b","u3-strategy":"b","u3-strategy-coefficient":"b","u3-two-digit":"b","u3-two-digit-missing":"b","u3-verify-verdict":"b","u4-connect-points":"b","u4-dr-linear":"a","u4-fn-convert":"b","u4-fn-notation":"b","u4-graph-data":"a","u4-indep-dep":"a","u4-intercept-count":"b","u4-match-representations":"b","u4-match-slope-intercept":"b","u4-pk-evaluate-expression":"a","u4-pk-graph-describe":"b","u4-pk-pattern-figure":"a","u4-pk-point-on-graph":"a","u4-pk-table-equation":"a","u4-represent":"b","u4-situation-graph":"b","u4-sketch-fn":"b","u4-sketch-situation":"b","u4-sort-graphs":"a","u5-another-point":"a","u5-compare-forms":"b","u5-draw-line":"b","u5-eq-parallel-perp":"b","u5-eq-two-points":"b","u5-equivalent":"b","u5-graph-form":"a","u5-graph-strategy":"b","u5-identify-form":"a","u5-match-graphs":"b","u5-pk-construct-graph":"a","u5-pk-express-rate":"a","u5-pk-graph-equation":"a","u5-pk-two-term-ratio":"a","u5-pk-which-is-solution":"a","u5-rewrite-form":"b","u5-slope-any-two":"b","u5-slope-hv":"b","u5-slope-rise-run":"a","u5-slope-sign":"b","u6-add-count-standard":"a","u6-add-strategy-choice":"b","u6-add-term-meaning":"b","u6-intersection":"b","u6-model":"b","u6-pk-balance-model":"a","u6-pk-context-equation":"a","u6-pk-table-equation":"a","u6-pk-which-is-solution":"a","u6-relate":"b","u6-solution-count":"a","u6-strategy":"b","u6-verify":"b","u6-word-problem":"a","u7-add-identify-side":"a","u7-add-ramp-angle":"a","u7-add-ratio-345":"a","u7-add-solve-hypotenuse":"a","u7-choose-ratio":"a","u7-label-sides":"a","u7-pk-is-right":"a","u7-ratio-def":"a","u7-ratio-similar":"b"};
+window.__BANK_BIMODAL={"u1-convert-between":"a","u1-convert-choice":"a","u1-convert-si":"a","u1-estimate":"a","u1-estimate-chain":"a","u1-justify-measure":"b","u1-justify-unit":"b","u1-linear-problem":"a","u1-pk-area-circle":"a","u1-pk-circumference":"a","u1-pk-estimate-count":"a","u1-pk-estimate-reasonable":"a","u1-pk-pythag-model":"b","u1-pk-sa-from-net":"a","u1-pk-vol-rect-prism":"a","u1-read-instrument":"a","u1-reasonable":"b","u1-reasonable-2":"b","u1-referent":"a","u1-referent-measure":"a","u1-relation-compare":"a","u1-sa-choice":"a","u1-strategy":"b","u1-strategy-measure":"b","u1-unit-analysis":"b","u1-unit-analysis-2":"b","u1-vol-choice":"a","u1-vol-relation":"a","u2-approx-locate":"b","u2-gcf-lcm-pair":"b","u2-index":"b","u2-index-match":"a","u2-laws-integral":"b","u2-laws-rational":"b","u2-order-irrational":"b","u2-order-negative":"b","u2-perfect":"a","u2-perfect-factorization":"a","u2-pk-between-two":"a","u2-pk-decimal-to-fraction":"a","u2-pk-divisible-by":"a","u2-pk-estimate-between":"a","u2-pk-factor-list":"b","u2-pk-factors-root":"a","u2-pk-frac-to-decimal":"a","u2-pk-order-four":"a","u2-pk-parentheses-sign":"a","u2-pk-product-law":"a","u2-pk-repeated-mult":"a","u2-pk-root-between":"a","u2-pk-sqrt-perfect":"a","u2-pk-square-of-number":"a","u2-prime-factor":"a","u2-radical-entire":"a","u2-radical-mixed-check":"a","u2-rational-exp":"a","u2-rational-pattern":"b","u2-rational-why":"b","u2-sort-numbers":"a","u2-subsets-gen":"b","u2-zero-one":"b","u2-zero-one-why":"b","u3-area-model":"b","u3-area-model-factors":"b","u3-area-model-record":"b","u3-binom-tri-expand":"b","u3-binomial-expand":"b","u3-diff-squares-gcf":"b","u3-factor-error":"b","u3-factor-error-identify":"b","u3-factor-expand-check":"b","u3-factor-gcf-first":"b","u3-factor-hard":"b","u3-factor-product":"b","u3-factorable-k":"a","u3-gcf":"b","u3-monomial-expand":"b","u3-mult-error":"b","u3-mult-error-identify":"b","u3-mult-factor-rel":"b","u3-pk-add":"b","u3-pk-addsub-xy":"b","u3-pk-degree":"a","u3-pk-divide-monomial":"b","u3-pk-multiply-monomial":"b","u3-pk-parts":"a","u3-pk-subtract":"b","u3-strategy":"b","u3-strategy-coefficient":"b","u3-two-digit":"b","u3-two-digit-missing":"b","u3-verify-verdict":"b","u4-connect-decide":"b","u4-connect-points":"b","u4-desc-table":"b","u4-dr-linear":"a","u4-equation-linear-forms":"b","u4-fn-convert":"b","u4-fn-convert-var":"b","u4-fn-graph-pair":"b","u4-fn-notation":"b","u4-fn-notation-context":"b","u4-graph-data":"a","u4-graph-story":"b","u4-indep-dep":"a","u4-indep-dep-pair":"b","u4-intercept-count":"b","u4-intercept-describe":"b","u4-match-representations":"b","u4-match-slope-intercept":"b","u4-pk-evaluate-expression":"a","u4-pk-graph-describe":"b","u4-pk-pattern-figure":"a","u4-pk-point-on-graph":"a","u4-pk-table-equation":"a","u4-plot-domain-range":"a","u4-points-linear":"b","u4-represent":"b","u4-situation-graph":"b","u4-sketch-fn":"b","u4-sketch-points":"b","u4-sketch-situation":"b","u4-sort-graphs":"a","u4-sort-points":"a","u4-table-match":"b","u4-table-to-equation":"b","u5-another-point":"a","u5-compare-forms":"b","u5-draw-line":"b","u5-eq-parallel-perp":"b","u5-eq-two-points":"b","u5-equivalent":"b","u5-graph-form":"a","u5-graph-strategy":"b","u5-identify-form":"a","u5-match-graphs":"b","u5-pk-construct-graph":"a","u5-pk-express-rate":"a","u5-pk-graph-equation":"a","u5-pk-two-term-ratio":"a","u5-pk-which-is-solution":"a","u5-rewrite-form":"b","u5-slope-any-two":"b","u5-slope-hv":"b","u5-slope-rise-run":"a","u5-slope-sign":"b","u6-add-count-standard":"a","u6-add-strategy-choice":"b","u6-add-term-meaning":"b","u6-intersection":"b","u6-model":"b","u6-pk-balance-model":"a","u6-pk-context-equation":"a","u6-pk-table-equation":"a","u6-pk-which-is-solution":"a","u6-relate":"b","u6-solution-count":"a","u6-strategy":"b","u6-verify":"b","u6-word-problem":"a","u7-add-identify-side":"a","u7-add-ramp-angle":"a","u7-add-ratio-345":"a","u7-add-solve-hypotenuse":"a","u7-choose-ratio":"a","u7-label-sides":"a","u7-pk-is-right":"a","u7-ratio-def":"a","u7-ratio-similar":"b"};
 /* ============ Level basis labels (generated) ============ */
 /* Built by assemble-bank.py from the LEVELBASIS comments at each
    audited entry (November 25, 2026): the criterion that decided
    the entry's level under the adopted criteria card, shown in
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
-window.__BANK_LEVELBASIS={"u1-composite":"decompose a composite solid and add or subtract the part volumes (5.9)","u1-composite-sa":"surface area of a composite solid over its exposed faces (5.9)","u1-cone-shortcut":"the one-third relationship for a cone and a cylinder with the same base and height is taught; judging a carried use of it, including a case where it lands on the right number for the wrong reason, is not","u1-convert-chain":"convert within or between systems through a chain of two or three proportional steps (6.1)","u1-estimate-chain":"estimate a linear measure with a referent and carry the estimate through a second step, a unit change or a comparison (5.12)","u1-instrument-problem":"solve a two-step problem involving a linear measure taken with a tape, ruler or caliper (5.14)","u1-justify-measure":"recognize the unit matched to the size of the measure in a problem context (5.13)","u1-justify-unit":"recognize the unit matched to the size of the measure (5.13)","u1-planter-claim":"computing a composite volume is taught; judging a purchase claim against both the capacity total and the whole-bag rounding the situation forces is not","u1-reasonable":"judge a stated conversion against one recalled conversion fact, or estimate with one referent multiplication (6.4)","u1-reasonable-2":"judge a stated conversion against one recalled conversion fact, or estimate with one referent multiplication (6.4)","u1-referent-measure":"provide referents for SI and imperial units and compare the two systems through them (5.10, 5.11)","u1-relation-compare":"apply the one-third volume relationship and then combine or compare the two volumes (5.5)","u1-sketch-solid":"read a described net or sketch, name the solid it folds to, and determine its surface area face by face (5.1, 5.2)","u1-sphere-pair":"work between two sphere measures in two steps, with the given measure stated in exact form in terms of pi: circumference to surface area, surface area to volume, or volume to surface area (5.7, 5.8)","u1-strategy":"select the taught measurement strategy for a hard-to-measure length (5.15)","u1-strategy-measure":"select the taught measurement strategy for a hard-to-measure length (5.15)","u1-unit-analysis-2":"verify a conversion by unit analysis, including two-factor setups and worked conversions (6.3)","u1-vol-unknown-2":"determine an unknown dimension of a cone, triangular prism or square pyramid from its volume in two steps (5.6)","u2-approx-locate":"approximate the location of an irrational number on a number line by bracketing it between consecutive integers and judging which end it is closer to (1.21)","u2-cube-root-strategy":"find the cube root of a perfect cube by bracketing between cubes of tens and matching the units digit (1.10)","u2-error":"identify the first wrong step in a power simplification and give the correct value (1.7)","u2-error-powers":"identify the first wrong step in a power simplification and give the correct simplification (1.7)","u2-gcf-lcm-pair":"determine both the greatest common factor and the least common multiple of a pair of whole numbers from their prime factorizations (1.14)","u2-gcf-lcm-problem-2":"solve a two-step problem that turns on a greatest common factor or a least common multiple (1.15)","u2-index-match":"match a stated index and radicand to the radical that carries them, including the unwritten index 2 (1.1)","u2-negative-pattern":"evaluate negative exponents from the dividing pattern, including fraction bases and sums of powers (1.5)","u2-order-irrational":"estimate each irrational between integers and order the set (1.22)","u2-order-negative":"order a set of irrational numbers that includes negative values by approximating each one (1.22)","u2-perfect-factorization":"classify a whole number as a perfect square, a perfect cube, both or neither from the exponents in its prime factorization (1.8)","u2-problem":"apply one exponent or radical model in context (1.4)","u2-problem-powers":"apply one exponent or radical model in context, with the area or volume given or asked as a power (1.4)","u2-radical-mixed-check":"express an entire radical as a mixed radical in simplest form, rejecting forms that still hide a perfect-power factor under the radical (1.16)","u2-rational-why":"explain, from the pattern in the exponent laws, why a rational exponent is a root then a power, with a numeric check (1.2)","u2-sort-count":"sort a set of numbers into rational and irrational numbers and count the irrational members (1.18)","u2-square-diagonal":"area of a square from its diagonal, by Pythagoras (1.9, 1.20)","u2-subsets-gen":"name the most specific subset of the real numbers for a generated value, including roots that come out whole (1.19)","u2-which-two-same":"simplify each expression with the exponent laws, then recognize the two identical results; the separating evaluation confirms what the simplified forms already show (ruled down from Level 3, December 2, 2026)","u2-zero-one-why":"explain why 0 and 1 have no prime factors, from the definition of a prime number (1.13)","u3-area-model-factors":"relate the four regions of an area model back to the two binomials being multiplied (3.3)","u3-area-model-record":"read the pictured area model and record the multiplication of the two binomials symbolically (3.2)","u3-diff-squares-gcf":"extract a common factor, then factor the difference of squares as the b = 0 case of trinomial factoring (3.14)","u3-factor-error":"factor the polynomial a flawed attempt was attempting (3.13)","u3-factor-error-identify":"name the specific flaw in a shown factorization, judged against the pair that satisfies both the sum and the product (3.13)","u3-factor-expand-check":"expand given factors and compare with the polynomial, using multiplication as the inverse of factoring (3.8)","u3-factorable-k-cr":"factoring a given trinomial is taught; determining every coefficient value for which factoring over the integers is possible, and proving the list complete, inverts the task","u3-mult-error":"expand the product a flawed attempt was attempting (3.7)","u3-mult-error-identify":"name the specific flaw in a shown expansion, judged against the correct product (3.7)","u3-strategy":"recognize the taught generalization for multiplying polynomials (3.6)","u3-strategy-coefficient":"apply the each-term-by-each-term strategy to a binomial by a trinomial and collect the pairings that build one chosen term (3.6)","u3-two-digit-missing":"complete the four partial products of the tens-and-ones split, the numeric form of the binomial multiplication strategy (3.1)","u3-verify-verdict":"carry out the substitution on both sides of a claimed identity and judge the claim from the two values (3.5)","u4-connect-points":"decide from the scenario whether intermediate values are meaningful (4.3)","u4-context-problem":"interpret the intercept, rate of change, or sensible domain and range of a stated linear model (4.32)","u4-domain-decision":"state the domain and range of a graphed linear relation (4.10, 4.12)","u4-function-error":"correct the canonical wrong claims about functions (4.5, 4.8)","u4-function-repair":"correct the canonical wrong claims about functions (4.6, 4.8)","u4-function-rule":"state and apply the taught function tests (4.8)","u4-relation-not-function":"apply the function definition to the canonical relation examples (4.6)","u4-wcr-context-domain":"find where a stated linear model reaches a stated limit (4.10)","u5-context-line":"build a line from two contextual data points and evaluate it (4.36)","u5-eq-parallel-perp":"equation of a line through a point, parallel or perpendicular to a given line (4.44)","u5-slope-any-two":"recognize why the slope is the same for any two points on a line (4.20)","u5-slope-context":"compare or apply slopes in a measurement context (4.27)","u5-slope-error":"compute the slope a flawed attempt was attempting (4.18, 4.43)","u6-break-even":"break-even point of two cost plans (4.54)","u6-problem":"build and solve the two-purchase system (4.54)","u6-solution-count":"classify a system by comparing slopes and intercepts (4.57)","u7-clinometer":"height from a clinometer angle, tangent ratio plus instrument height (7.5)","u7-elevation-decision":"compute a reach or length and judge it against the stated requirement (7.5, 7.7)","u7-two-triangles":"solve the two-right-triangle measurement problem (7.7)","u7-wcr-two-observation-height":"height from two angles of elevation at a known separation (7.7)"};
+window.__BANK_LEVELBASIS={"u1-composite":"decompose a composite solid and add or subtract the part volumes (5.9)","u1-composite-sa":"surface area of a composite solid over its exposed faces (5.9)","u1-cone-shortcut":"the one-third relationship for a cone and a cylinder with the same base and height is taught; judging a carried use of it, including a case where it lands on the right number for the wrong reason, is not","u1-convert-chain":"convert within or between systems through a chain of two or three proportional steps (6.1)","u1-estimate-chain":"estimate a linear measure with a referent and carry the estimate through a second step, a unit change or a comparison (5.12)","u1-instrument-problem":"solve a two-step problem involving a linear measure taken with a tape, ruler or caliper (5.14)","u1-justify-measure":"recognize the unit matched to the size of the measure in a problem context (5.13)","u1-justify-unit":"recognize the unit matched to the size of the measure (5.13)","u1-planter-claim":"computing a composite volume is taught; judging a purchase claim against both the capacity total and the whole-bag rounding the situation forces is not","u1-reasonable":"judge a stated conversion against one recalled conversion fact, or estimate with one referent multiplication (6.4)","u1-reasonable-2":"judge a stated conversion against one recalled conversion fact, or estimate with one referent multiplication (6.4)","u1-referent-measure":"provide referents for SI and imperial units and compare the two systems through them (5.10, 5.11)","u1-relation-compare":"apply the one-third volume relationship and then combine or compare the two volumes (5.5)","u1-sketch-solid":"read a described net or sketch, name the solid it folds to, and determine its surface area face by face (5.1, 5.2)","u1-sphere-pair":"work between two sphere measures in two steps, with the given measure stated in exact form in terms of pi: circumference to surface area, surface area to volume, or volume to surface area (5.7, 5.8)","u1-strategy":"select the taught measurement strategy for a hard-to-measure length (5.15)","u1-strategy-measure":"select the taught measurement strategy for a hard-to-measure length (5.15)","u1-unit-analysis-2":"verify a conversion by unit analysis, including two-factor setups and worked conversions (6.3)","u1-vol-unknown-2":"determine an unknown dimension of a cone, triangular prism or square pyramid from its volume in two steps (5.6)","u2-approx-locate":"approximate the location of an irrational number on a number line by bracketing it between consecutive integers and judging which end it is closer to (1.21)","u2-cube-root-strategy":"find the cube root of a perfect cube by bracketing between cubes of tens and matching the units digit (1.10)","u2-error":"identify the first wrong step in a power simplification and give the correct value (1.7)","u2-error-powers":"identify the first wrong step in a power simplification and give the correct simplification (1.7)","u2-gcf-lcm-pair":"determine both the greatest common factor and the least common multiple of a pair of whole numbers from their prime factorizations (1.14)","u2-gcf-lcm-problem-2":"solve a two-step problem that turns on a greatest common factor or a least common multiple (1.15)","u2-index-match":"match a stated index and radicand to the radical that carries them, including the unwritten index 2 (1.1)","u2-negative-pattern":"evaluate negative exponents from the dividing pattern, including fraction bases and sums of powers (1.5)","u2-order-irrational":"estimate each irrational between integers and order the set (1.22)","u2-order-negative":"order a set of irrational numbers that includes negative values by approximating each one (1.22)","u2-perfect-factorization":"classify a whole number as a perfect square, a perfect cube, both or neither from the exponents in its prime factorization (1.8)","u2-problem":"apply one exponent or radical model in context (1.4)","u2-problem-powers":"apply one exponent or radical model in context, with the area or volume given or asked as a power (1.4)","u2-radical-mixed-check":"express an entire radical as a mixed radical in simplest form, rejecting forms that still hide a perfect-power factor under the radical (1.16)","u2-rational-why":"explain, from the pattern in the exponent laws, why a rational exponent is a root then a power, with a numeric check (1.2)","u2-sort-count":"sort a set of numbers into rational and irrational numbers and count the irrational members (1.18)","u2-square-diagonal":"area of a square from its diagonal, by Pythagoras (1.9, 1.20)","u2-subsets-gen":"name the most specific subset of the real numbers for a generated value, including roots that come out whole (1.19)","u2-which-two-same":"simplify each expression with the exponent laws, then recognize the two identical results; the separating evaluation confirms what the simplified forms already show (ruled down from Level 3, December 2, 2026)","u2-zero-one-why":"explain why 0 and 1 have no prime factors, from the definition of a prime number (1.13)","u3-area-model-factors":"relate the four regions of an area model back to the two binomials being multiplied (3.3)","u3-area-model-record":"read the pictured area model and record the multiplication of the two binomials symbolically (3.2)","u3-diff-squares-gcf":"extract a common factor, then factor the difference of squares as the b = 0 case of trinomial factoring (3.14)","u3-factor-error":"factor the polynomial a flawed attempt was attempting (3.13)","u3-factor-error-identify":"name the specific flaw in a shown factorization, judged against the pair that satisfies both the sum and the product (3.13)","u3-factor-expand-check":"expand given factors and compare with the polynomial, using multiplication as the inverse of factoring (3.8)","u3-factorable-k-cr":"factoring a given trinomial is taught; determining every coefficient value for which factoring over the integers is possible, and proving the list complete, inverts the task","u3-mult-error":"expand the product a flawed attempt was attempting (3.7)","u3-mult-error-identify":"name the specific flaw in a shown expansion, judged against the correct product (3.7)","u3-strategy":"recognize the taught generalization for multiplying polynomials (3.6)","u3-strategy-coefficient":"apply the each-term-by-each-term strategy to a binomial by a trinomial and collect the pairings that build one chosen term (3.6)","u3-two-digit-missing":"complete the four partial products of the tens-and-ones split, the numeric form of the binomial multiplication strategy (3.1)","u3-verify-verdict":"carry out the substitution on both sides of a claimed identity and judge the claim from the two values (3.5)","u4-connect-decide":"decide from the scenario whether intermediate values are meaningful (4.3)","u4-connect-points":"decide from the scenario whether intermediate values are meaningful (4.3)","u4-context-problem":"interpret the intercept, rate of change, or sensible domain and range of a stated linear model (4.32)","u4-desc-table":"match a verbal description of a linear relation to its table of values (4.37)","u4-domain-decision":"state the domain and range of a graphed linear relation (4.10, 4.12)","u4-equation-linear-forms":"decide whether an equation in a less familiar form represents a linear relation (4.15)","u4-eval-rep":"determine a range value from a table, from two points on a graph, or from an equation (4.47)","u4-fn-convert-var":"express a function given in function notation as a two-variable equation (4.46)","u4-fn-graph-pair":"describe the graph of a function in function notation by its direction and both intercepts (4.49)","u4-fn-notation-context":"express a contextual two-variable relation using function notation (4.45)","u4-function-error":"correct the canonical wrong claims about functions (4.5, 4.8)","u4-function-repair":"correct the canonical wrong claims about functions (4.6, 4.8)","u4-function-rule":"state and apply the taught function tests (4.8)","u4-graph-story":"describe a possible situation for a graphed journey given by its plotted points (4.1)","u4-indep-dep-pair":"name the independent and dependent variables of a context as a pair (4.11)","u4-intercept-describe":"describe the intercepts of a line given by its equation (4.29)","u4-model-solve":"solve a contextual problem that involves the rate of change and intercept of a stated linear model (4.32)","u4-plot-domain-range":"state the domain or range of a graphed set of data, listing each value once (4.9)","u4-points-linear":"decide whether a graphed relation is linear from the rates between its plotted points (4.14)","u4-rate-context":"determine the rate of change of a graphed linear relation in a context, with units (4.19)","u4-relation-not-function":"apply the function definition to the canonical relation examples (4.6)","u4-sketch-points":"work out the plotted points of a graph for a situation told in words and numbers (4.2)","u4-solve-output":"find the domain value that produces a given range value, from a table, an equation or a context (4.48)","u4-sort-points":"sort sets of plotted points as functions or non-functions by the repeated input test (4.7)","u4-table-match":"identify the table of values that corresponds to a given rate of change and vertical intercept (4.30)","u4-table-to-equation":"represent a table of values by its equation (4.4)","u4-wcr-context-domain":"find where a stated linear model reaches a stated limit (4.10)","u5-context-line":"build a line from two contextual data points and evaluate it (4.36)","u5-eq-parallel-perp":"equation of a line through a point, parallel or perpendicular to a given line (4.44)","u5-slope-any-two":"recognize why the slope is the same for any two points on a line (4.20)","u5-slope-context":"compare or apply slopes in a measurement context (4.27)","u5-slope-error":"compute the slope a flawed attempt was attempting (4.18, 4.43)","u6-break-even":"break-even point of two cost plans (4.54)","u6-problem":"build and solve the two-purchase system (4.54)","u6-solution-count":"classify a system by comparing slopes and intercepts (4.57)","u7-clinometer":"height from a clinometer angle, tangent ratio plus instrument height (7.5)","u7-elevation-decision":"compute a reach or length and judge it against the stated requirement (7.5, 7.7)","u7-two-triangles":"solve the two-right-triangle measurement problem (7.7)","u7-wcr-two-observation-height":"height from two angles of elevation at a known separation (7.7)"};

@@ -88,12 +88,13 @@ ok(typeof composeExam === "function", "built shell carries composeExam");
 /* Pin update, December 3, 2026 (Level 2 lane, Unit 3 deepening): the nine new ordinary Unit 3 entries lift the all-units pool 241 to 250 and the Mid pool 112 to 121; the Final pool is unchanged at 129. Values verified from the assembled bank the same day. */
 /* Pin update, December 3, 2026 (Level 2 lane, Unit 2 deepening): the fifteen new ordinary Unit 2 entries lift the all-units pool 250 to 265 and the Mid pool 121 to 136; the Final pool is unchanged at 129. Values verified from the assembled bank the same day. */
 /* Pin update, December 3, 2026 (Level 2 lane, Unit 1 deepening): the twelve new ordinary Unit 1 entries lift the all-units pool 265 to 277 and the Mid pool 136 to 148; the Final pool is unchanged at 129. Values verified from the assembled bank the same day. */
-ok(poolFor([1, 2, 3, 4, 5, 6, 7], [], false).length === 277,
-   "All-units pool is the whole bank (277), saw " + poolFor([1, 2, 3, 4, 5, 6, 7], [], false).length);
+ok(poolFor([1, 2, 3, 4, 5, 6, 7], [], false).length === 296,
+/* Pin update, December 4, 2026 (Level 2 lane, Unit 4 deepening): the nineteen new ordinary Unit 4 entries lift the all-units pool 277 to 296 and the Final pool 129 to 148; the Mid pool is unchanged at 148 (Unit 4 is outside the Mid preset scope). Values verified from the assembled bank the same day. */
+   "All-units pool is the whole bank (296), saw " + poolFor([1, 2, 3, 4, 5, 6, 7], [], false).length);
 ok(poolFor([1, 2, 3], [], false).length === 148,
    "Mid pool is 148, saw " + poolFor([1, 2, 3], [], false).length);
-ok(poolFor([4, 5, 6, 7], [], false).length === 129,
-   "Final pool is 129, saw " + poolFor([4, 5, 6, 7], [], false).length);
+ok(poolFor([4, 5, 6, 7], [], false).length === 148,
+   "Final pool is 148, saw " + poolFor([4, 5, 6, 7], [], false).length);
 
 function stats(res) {
   const s = { total: res.total, sr: res.srMarks, cr: res.crMarks, short: res.short, levels: [0, 0, 0], crL3: 0 };
