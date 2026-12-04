@@ -48,9 +48,9 @@ const ev = (dom, code) => dom.window.eval(code);
   ok(r.dom.window.document.title === "Math 2200 Review: Practice Question Bank", "course: page title, saw " + r.dom.window.document.title);
   ok(d.querySelector("#app h1").textContent === "Math 2200 Review", "course: header, saw " + d.querySelector("#app h1").textContent);
   ok(ev(r.dom, "window.__NOCOURSE === true") === false, "course: picker flag off (an unlisted course still boots by direct link)");
-  ok(ev(r.dom, "BANK.length") === 290, "course: bank loaded via the loader (290 since the Level 2 depth build in Unit 1, Dec 3, 2026; 273 since the Route 2 mid-course build, Dec 2, 2026; 269 before it back to the November 25, 2026 unflagging), BANK.length = " + ev(r.dom, "BANK.length"));
+  ok(ev(r.dom, "BANK.length") === 304, "course: bank loaded via the loader (304 since the Level 2 depth build in Unit 2, Dec 3, 2026; 290 since the Level 2 depth build in Unit 1, Dec 3, 2026; 273 since the Route 2 mid-course build, Dec 2, 2026; 269 before it back to the November 25, 2026 unflagging), BANK.length = " + ev(r.dom, "BANK.length"));
 /* Pin update, November 20, 2026 (reverse bimodal registration, Level 2): census pins updated to the bank after the registration of the 52 strippable entries (29 class a, 23 class b, 115 marks) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathematics 2200: CR manifest 210 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
-  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 227, "course: CR_MARKS wired from the bank module (227 since the Level 2 depth build in Unit 1, Dec 3, 2026; 213 since the Route 2 mid-course build, Dec 2, 2026; 209 since the November 25, 2026 unflagging of u3-derive-formula)");
+  ok(ev(r.dom, "Object.keys(CR_MARKS).length") === 239, "course: CR_MARKS wired from the bank module (239 since the Level 2 depth build in Unit 2, Dec 3, 2026; 227 since the Level 2 depth build in Unit 1, Dec 3, 2026; 213 since the Route 2 mid-course build, Dec 2, 2026; 209 since the November 25, 2026 unflagging of u3-derive-formula)");
   const labels = Array.prototype.slice.call(d.querySelectorAll("#unitGrid label")).map(l => l.textContent);
   ok(labels.length === 9, "course: nine unit checkboxes, saw " + labels.length);
   ["Trigonometry", "Quadratic Functions", "Quadratic Equations",
@@ -78,9 +78,13 @@ const ev = (dom, code) => dom.window.eval(code);
      seventeen new Unit 1 entries are all regular entries, so the All
      pool rises 198 to 215 and the Mid pool 113 to 130; the Final pool
      is unchanged. */
-  ok((d.getElementById("poolInfo").textContent || "").includes("215 question templates"), "course: pool after All preset is the whole bank with the PK switch off, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  /* Pin update, December 3, 2026 (Level 2 depth build, Unit 2): the
+     fourteen new Unit 2 entries are all regular entries, so the All
+     pool rises 215 to 229 and the Mid pool 130 to 144; the Final pool
+     is unchanged. */
+  ok((d.getElementById("poolInfo").textContent || "").includes("229 question templates"), "course: pool after All preset is the whole bank with the PK switch off, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ev(r.dom, "document.getElementById('presetMid').click()");
-  ok((d.getElementById("poolInfo").textContent || "").includes("130 question templates"), "course: pool after Mid preset is Units 1 to 4 with the PK switch off, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
+  ok((d.getElementById("poolInfo").textContent || "").includes("144 question templates"), "course: pool after Mid preset is Units 1 to 4 with the PK switch off, saw: " + d.getElementById("poolInfo").textContent.slice(0, 90));
   ok(ev(r.dom, "settings().mix.join()") === "20,60,20", "course: mid preset mix 20/60/20, saw " + ev(r.dom, "settings().mix.join()"));
   ev(r.dom, "refreshFace()");
   ok(d.getElementById("faceScope").textContent === "Mid-course review: Units 1 to 4",

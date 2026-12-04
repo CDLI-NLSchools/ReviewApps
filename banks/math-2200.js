@@ -2557,6 +2557,31 @@ BANK.forEach(function(e){var t=PKT_U1[e.id];if(t){e.pkFlag=true;e.pkSrc=t.src;e.
 // BIMODAL: u2-pk-graph-data=a
 // BIMODAL: u2-pk-dr-linear=a
 // BIMODAL: u2-pk-binom-expand=b
+// Level 2 depth build, December 3, 2026: one new Level 2 entry for each
+// Unit 2 code at depth 1 in the December 3, 2026 depth picture (15 codes,
+// 14 entries; 4.30 and 4.31 share an entry, as their existing carrier
+// u2-translations does). The assertion-selection entries
+// (u2-not-quadratic, u2-verify-evaluate) are selected-response only,
+// like u2-why-quadratic, and carry no CR registration.
+// CRMARKS: u2-intercepts-count-num=2
+// CRMARKS: u2-graph-range=2
+// CRMARKS: u2-effect-point=2
+// CRMARKS: u2-translations-reverse=2
+// CRMARKS: u2-sketch-mirror=2
+// CRMARKS: u2-vertex-table=2
+// CRMARKS: u2-vertex-rule-a=3
+// CRMARKS: u2-write-from-xint=3
+// CRMARKS: u2-range-standard=2
+// CRMARKS: u2-cts-balance=2
+// CRMARKS: u2-cts-extremum=2
+// CRMARKS: u2-error-cts-new=3
+// BIMODAL: u2-graph-range=a
+// BIMODAL: u2-translations-reverse=b
+// BIMODAL: u2-vertex-table=a
+// BIMODAL: u2-vertex-rule-a=a
+// BIMODAL: u2-write-from-xint=b
+// BIMODAL: u2-range-standard=a
+// BIMODAL: u2-error-cts-new=b
 /* ================= Unit 2: Quadratic Functions ================= */
 /* ================= Unit 2: Quadratic Functions (MA2200.4.27 to 4.32, 4.37 to 4.47) =================
    Tranche 1, mid scope. All stems, contexts and values are original.
@@ -3210,6 +3235,333 @@ E("u2-evaluate-claim",2,["4.47"], 2,"gen",function(){
     {ctx:ctx.n, a:a, xs:xs, xc:xc});
   qe.figure=parSVG(-a,b,c,{xLab:"x",yLab:"R(x)",aria:"Revenue parabola"});
   return qe;
+});
+
+/* ============ Level 2 depth build, December 3, 2026 ============
+   One new Level 2 entry for each Unit 2 code at regular depth 1 in
+   the December 3, 2026 depth picture. */
+
+/* ---- 4.27: count the x-intercepts of a vertex-form graph, numeric answer (Level 2 depth build, December 3, 2026) ---- */
+// LEVELBASIS: u2-intercepts-count-num=taught procedure, multi-step: vertex and opening direction from a and q, then the crossing count
+E("u2-intercepts-count-num",2,["4.27"],2,"gen",function(){
+  var mode=pick(["two","two","one","none","none"]);
+  var a=pick([1,2,3,-1,-2,-3]), p=0, q;
+  while(p===0) p=ri(-6,6);
+  if(mode==="one") q=0;
+  else if(mode==="two"){ q=ri(1,9)*(a>0?-1:1); }
+  else { q=ri(1,9)*(a>0?1:-1); }
+  var cnt=mode==="two"?2:mode==="one"?1:0;
+  var extrem=a>0?"minimum":"maximum";
+  var sol;
+  if(mode==="two"){
+    sol="The vertex of the graph is \\(("+p+", "+q+")\\), so \\("+q+"\\) is the "+extrem+" value of the function. Since \\(a = "+a+"\\), the graph opens "+(a>0?"upward":"downward")+" from a "+extrem+" that lies on the opposite side of the x-axis from the ends of the graph, so the graph must cross the x-axis on both sides of the vertex. The graph has <b>2</b> x-intercepts.";
+  } else if(mode==="one"){
+    sol="The vertex of the graph is \\(("+p+", "+q+")\\), and since \\(q = 0\\) the vertex sits exactly on the x-axis. The rest of the graph lies entirely on one side of the axis, so the graph touches the axis at the vertex and nowhere else. The graph has <b>1</b> x-intercept.";
+  } else {
+    sol="The vertex of the graph is \\(("+p+", "+q+")\\), so \\("+q+"\\) is the "+extrem+" value of the function. Since \\(a = "+a+"\\), the graph opens "+(a>0?"upward":"downward")+" from a "+extrem+" that is already on the same side of the x-axis as the rest of the graph, so the graph never reaches the x-axis. The graph has <b>0</b> x-intercepts.";
+  }
+  var qn=numq("How many <b>x-intercepts</b> does the graph of \\(y = "+u2VS(a,p,q)+"\\) have?",
+    cnt, 0.01, sol, {a:a, p:p, q:q, mode:mode});
+  qn.figure=parSVG(a,-2*a*p,a*p*p+q,{marks:[{x:p,y:q}]});
+  return qn;
+});
+
+/* ---- 4.28: read the range from a graphed parabola (Level 2 depth build, December 3, 2026) ---- */
+// LEVELBASIS: u2-graph-range=taught procedure, multi-step: vertex read from the graph, opening direction, then the range
+E("u2-graph-range",2,["4.28"],2,"gen",function(){
+  var a=pick([1,2,-1,-2]);
+  var p=0, q=0;
+  while(p===0) p=ri(-4,4);
+  while(q===0) q=ri(-4,4);
+  var fn=function(x){ return a*(x-p)*(x-p)+q; };
+  var up=a>0;
+  var key="\\(y "+(up?"\\geq":"\\leq")+" "+q+"\\)";
+  var dis=["\\(y "+(up?"\\leq":"\\geq")+" "+q+"\\)",
+           "\\(y "+(up?"\\geq":"\\leq")+" "+(-q)+"\\)",
+           "All real numbers"];
+  var qq=mcq("The graph of a quadratic function is shown. What is the <b>range</b> of the function?",
+    key, dis,
+    "The marked point is the vertex of the graph, \\(("+p+", "+q+")\\), and the graph opens "+(up?"upward, so the smallest value of \\(y\\) is the vertex value \\("+q+"\\) and every larger value is reached":"downward, so the largest value of \\(y\\) is the vertex value \\("+q+"\\) and every smaller value is reached")+". (The domain is all real numbers, but the range is limited by the vertex.) The range is <b>"+key+"</b>.",
+    {a:a, p:p, q:q});
+  qq.figure=u2Plot(fn, p-5, p+5, {points:[[p,q]]});
+  return qq;
+});
+
+/* ---- 4.29: track a point through the vertical stretch by a (Level 2 depth build, December 3, 2026) ---- */
+// LEVELBASIS: u2-effect-point=taught procedure, multi-step: track a point through the vertical stretch by a
+E("u2-effect-point",2,["4.29"],2,"gen",function(){
+  var pool=[{d:"2",v:2},{d:"3",v:3},{d:"4",v:4},{d:"-2",v:-2},{d:"-3",v:-3},
+            {d:"\\frac{1}{2}",v:0.5},{d:"\\frac{1}{3}",v:1/3},{d:"\\frac{1}{4}",v:0.25}];
+  var it=pick(pool);
+  var t;
+  if(it.v===0.5||it.v===0.25) t=pick([2,4,6]);
+  else if(it.v===1/3) t=pick([3,6]);
+  else t=pick([2,3,4,5]);
+  var y0=t*t, y1=it.v*y0;
+  var qn=numq("The point \\(("+t+", "+y0+")\\) lies on the graph of \\(y = x^2\\). What is the y-coordinate of the point on the graph of \\(y = "+it.d+"x^2\\) that has the same x-coordinate?",
+    y1, 0.01,
+    "Passing from \\(y = x^2\\) to \\(y = "+it.d+"x^2\\) multiplies every y-value by \\("+it.d+"\\) at the same x-value. Substituting \\(x = "+t+"\\):"+
+    "\\[ y = "+it.d+"("+t+")^2 = "+it.d+" \\times "+y0+" = "+fmt(y1,2)+" \\]"+
+    "So the point is \\(("+t+", "+fmt(y1,2)+")\\) and the y-coordinate is <b>"+fmt(y1,2)+"</b>.",
+    {v:it.v, t:t});
+  qn.figure=u2EffectPanels([{d:"",v:1},it]);
+  return qn;
+});
+
+/* ---- 4.30 and 4.31: reverse the shifts, from a described transformation to the equation (Level 2 depth build, December 3, 2026) ---- */
+// LEVELBASIS: u2-translations-reverse=taught procedure, multi-step: reverse the shift description into the signs of p and q
+E("u2-translations-reverse",2,["4.30","4.31"],2,"gen",function(){
+  var P=ri(2,7)*pick([1,-1]), Q=ri(2,7)*pick([1,-1]);
+  var H=P>0?P+" units to the right":(-P)+" units to the left";
+  var V=Q>0?Q+" units up":(-Q)+" units down";
+  var key="\\(y = "+u2VS(1,P,Q)+"\\)";
+  var dis=["\\(y = "+u2VS(1,-P,Q)+"\\)", "\\(y = "+u2VS(1,P,-Q)+"\\)", "\\(y = "+u2VS(1,-P,-Q)+"\\)"];
+  return mcq("The graph of \\(y = x^2\\) is shifted "+H+" and "+V+". What is the equation of the resulting graph?",
+    key, dis,
+    "Work with one shift at a time. Shifting "+H+" replaces \\(x\\) by \\((x - "+P+")\\): the sign inside the brackets points opposite to the direction of the shift. Shifting "+V+" "+(Q>0?"adds \\("+Q+"\\) to":"subtracts \\("+(-Q)+"\\) from")+" the whole function. Combining the two shifts, the resulting equation is <b>"+key+"</b>.",
+    {P:P, Q:Q});
+});
+
+/* ---- 4.32: the mirror point across the axis of symmetry of a standard-form graph (Level 2 depth build, December 3, 2026) ---- */
+// LEVELBASIS: u2-sketch-mirror=taught procedure, multi-step: axis of symmetry from standard form, then the mirror point at the same distance
+E("u2-sketch-mirror",2,["4.32"],2,"gen",function(){
+  var a=pick([1,2,-1,-2]);
+  var p=0; while(p===0) p=ri(-5,5);
+  var q=ri(-6,6);
+  var b=-2*a*p, c=a*p*p+q;
+  var d=pick([1,2,3]), sgn=pick([1,-1]);
+  var x1=p+sgn*d, y1=a*d*d+q, x2=p-sgn*d;
+  var qn=numq("The graph of \\(y = "+u2Std(a,b,c)+"\\) passes through the point \\(("+x1+", "+y1+")\\). Using the symmetry of the graph, determine the x-coordinate of the <b>other point</b> on the graph that has the same y-coordinate.",
+    x2, 0.01,
+    "To sketch the graph, first find its axis of symmetry, \\(x = \\frac{-b}{2a}\\):"+
+    "\\[ x = \\frac{-b}{2a} = \\frac{"+(-b)+"}{"+(2*a)+"} = "+p+" \\]"+
+    "Points on a parabola with the same y-coordinate sit the same distance from the axis of symmetry, on opposite sides. The given point is "+d+" unit"+(d>1?"s":"")+" from the axis, so the other point with y-coordinate "+y1+" is "+d+" unit"+(d>1?"s":"")+" on the other side, at \\(x = "+x2+"\\). The x-coordinate is <b>"+x2+"</b>.",
+    {a:a, p:p, x1:x1, x2:x2});
+  qn.figure=parSVG(a,b,c,{labels:"values",marks:[{x:x1,y:y1},{x:x2,y:y1}]});
+  return qn;
+});
+
+/* ---- 4.37: the function that is not quadratic, with the x^2 term cancelling (Level 2 depth build, December 3, 2026; selected-response only, like u2-why-quadratic) ---- */
+// LEVELBASIS: u2-not-quadratic=expand each candidate and check for an x^2 term with a nonzero coefficient
+E("u2-not-quadratic",2,["4.37"],2,"gen",function(){
+  var k=pick([3,4,5,6]);
+  var a=pick([2,3,-2]), p=0, q=0;
+  while(p===0) p=ri(-4,4);
+  while(q===0) q=ri(-5,5);
+  var r=pick([2,3,4]), s=pick([1,2,3]);
+  var a2=pick([1,2,-1,-2]), p2=0; while(p2===0) p2=ri(-4,4);
+  var q2=ri(-5,5); if(q2===0) q2=2;
+  var key="\\(y = x(x + "+k+") - x^2\\)";
+  var dis=["\\(y = "+u2VS(a,p,q)+"\\)",
+           "\\(y = (x + "+r+")(x - "+s+")\\)",
+           "\\(y = "+u2Std(a2,-2*a2*p2,a2*p2*p2+q2)+"\\)"];
+  return mcq("Which function is <b>not</b> a quadratic function?",
+    key, dis,
+    "Expand each function and look for an \\(x^2\\) term with a nonzero coefficient. Expanding \\(x(x + "+k+") - x^2\\) gives \\(x^2 + "+k+"x - x^2 = "+k+"x\\): the \\(x^2\\) terms cancel, leaving a linear function. Each of the other three functions expands to a polynomial whose \\(x^2\\) coefficient is not zero (\\("+a+"\\), \\(1\\) and \\("+a2+"\\) respectively), so each of them is quadratic. The function that is not quadratic is <b>"+key+"</b>.",
+    {k:k, a:a, p:p, q:q});
+});
+
+/* ---- 4.38: the vertex from a table of values, by symmetry (Level 2 depth build, December 3, 2026) ---- */
+// LEVELBASIS: u2-vertex-table=taught procedure, multi-step: symmetry of the table values, then the unpaired value at the vertex
+E("u2-vertex-table",2,["4.38"],2,"gen",function(){
+  var a=pick([1,2,-1,-2]);
+  var p=0, q=0;
+  while(p===0) p=ri(-3,3);
+  while(q===0) q=ri(-5,5);
+  var xs=[p-2,p-1,p,p+1,p+2];
+  var pairs=xs.map(function(x){ return u2Pair(x, a*(x-p)*(x-p)+q); }).join(", ");
+  return mcq("A table of values for a quadratic function gives the points "+pairs+". What are the coordinates of the <b>vertex</b> of the function?",
+    u2Pair(p,q), [u2Pair(-p,q), u2Pair(p,-q), u2Pair(-p,-q)],
+    "In a table of values the y-values of a parabola are symmetric about the vertex: equal y-values occur at x-values the same distance on either side of it. Here the y-value at \\(x = "+(p-1)+"\\) and at \\(x = "+(p+1)+"\\) is the same, \\("+(a+q)+"\\), and the y-value at \\(x = "+(p-2)+"\\) and at \\(x = "+(p+2)+"\\) is the same, \\("+(4*a+q)+"\\), while the y-value \\("+q+"\\) at \\(x = "+p+"\\) stands alone: it is the turning point. The vertex is <b>"+u2Pair(p,q)+"</b>.",
+    {a:a, p:p, q:q});
+});
+
+/* ---- 4.39: generalize the vertex rule from examples with a not equal to 1 (Level 2 depth build, December 3, 2026) ---- */
+// LEVELBASIS: u2-vertex-rule-a=generalize the vertex rule from examples with a not equal to 1, then apply it
+E("u2-vertex-rule-a",2,["4.39"],2,"gen",function(){
+  var exs=[], att=0;
+  while(exs.length<3 && att<400){
+    att++;
+    var ea=pick([2,3,-2,-3]), ep=ri(-6,6), eq=ri(-6,6);
+    if(ep===0||eq===0) continue;
+    if(exs.some(function(e){ return e.p===ep && e.q===eq; })) continue;
+    exs.push({a:ea, p:ep, q:eq});
+  }
+  var A=pick([2,3,4,-2,-3]), P=0, Q=0; att=0;
+  while(att<400){
+    att++;
+    P=ri(-7,7); Q=ri(-7,7);
+    if(P===0||Q===0) continue;
+    if(exs.some(function(e){ return e.p===P && e.q===Q; })) continue;
+    break;
+  }
+  var list=exs.map(function(e){ return "\\(y = "+u2VS(e.a,e.p,e.q)+"\\) has vertex \\(("+e.p+", "+e.q+")\\)"; }).join("; ");
+  return mcq("Three quadratic functions are listed with their vertices: "+list+". Following the pattern in these examples, what is the <b>vertex</b> of \\(y = "+u2VS(A,P,Q)+"\\)?",
+    u2Pair(P,Q), [u2Pair(-P,Q), u2Pair(P,-Q), u2Pair(-P,-Q)],
+    "Read the pattern across the examples. In each one, the x-coordinate of the vertex is the value that makes the squared part zero, the number subtracted from \\(x\\) inside the brackets, and the y-coordinate is the constant added at the end. The value of \\(a\\) changes the width and the direction of opening but never moves the vertex. Applying the same rule to \\(y = "+u2VS(A,P,Q)+"\\): the vertex is <b>"+u2Pair(P,Q)+"</b>.",
+    {A:A, P:P, Q:Q});
+});
+
+/* ---- 4.40: write the function from a vertex and an x-intercept (Level 2 depth build, December 3, 2026) ---- */
+// LEVELBASIS: u2-write-from-xint=taught procedure, multi-step: substitute the intercept point into vertex form and solve for a
+E("u2-write-from-xint",2,["4.40"],2,"gen",function(){
+  var a=pick([1,2,3,-1,-2,-3]);
+  var p=0; while(p===0) p=ri(-4,4);
+  var d=pick([1,2,3]), sgn=pick([1,-1]);
+  var r=p+sgn*d, q=-a*d*d, dx=sgn*d;
+  var key="\\(y = "+u2VS(a,p,q)+"\\)";
+  var pool=["\\(y = "+u2VS(-a,p,q)+"\\)", "\\(y = "+u2VS(a,-p,q)+"\\)", "\\(y = "+u2VS(a,p,-q)+"\\)", "\\(y = "+u2VS(a,-p,-q)+"\\)", "\\(y = "+u2VS(a+(a>0?1:-1),p,q)+"\\)"];
+  var dis=[], seen={};
+  pool.forEach(function(s2){ if(s2!==key && !seen[s2]){ seen[s2]=1; dis.push(s2); } });
+  dis=dis.slice(0,3);
+  var qw=mcq("A parabola has vertex \\(("+p+", "+q+")\\) and an x-intercept of \\("+r+"\\). Which function, in vertex form, describes the parabola?",
+    key, dis,
+    "Use the vertex form \\(y = a(x - p)^2 + q\\) with the given vertex. An x-intercept of \\("+r+"\\) means the graph passes through the point \\(("+r+", 0)\\), so substitute that point to find \\(a\\):"+
+    "\\[ \\begin{aligned} 0 &= a("+dx+")^2 "+(q>0?"+ "+q:" - "+(-q))+" \\\\ 0 &= "+(d*d)+"a "+(q>0?"+ "+q:" - "+(-q))+" \\\\ a &= \\frac{"+(-q)+"}{"+(d*d)+"} = "+a+" \\end{aligned} \\]"+
+    "So the function is <b>"+key+"</b>.",
+    {a:a, p:p, q:q, r:r});
+  qw.figure=parSVG(a,-2*a*p,a*p*p+q,{marks:[{x:p,y:q},{x:r,y:0}]});
+  return qw;
+});
+
+/* ---- 4.41: the range of a standard-form quadratic, through its vertex (Level 2 depth build, December 3, 2026) ---- */
+// LEVELBASIS: u2-range-standard=taught procedure, multi-step: vertex from the axis of symmetry and substitution, opening direction, then the range
+E("u2-range-standard",2,["4.41"],2,"gen",function(){
+  var a=pick([1,2,-1,-2]);
+  var p=0, q=0, att=0, b, c;
+  while(att<200){
+    att++;
+    p=0; while(p===0) p=ri(-5,5);
+    q=ri(-6,6); if(q===0) continue;
+    b=-2*a*p; c=a*p*p+q;
+    if(c!==q) break;
+  }
+  b=-2*a*p; c=a*p*p+q;
+  var up=a>0;
+  var key="\\(y "+(up?"\\geq":"\\leq")+" "+q+"\\)";
+  var dis=["\\(y "+(up?"\\leq":"\\geq")+" "+q+"\\)",
+           "\\(y "+(up?"\\geq":"\\leq")+" "+c+"\\)",
+           "All real numbers"];
+  var sub=(a===1?"":a===-1?"-":""+a)+"("+p+")^2"+(b>0?" + "+b+"("+p+")":b<0?" - "+(-b)+"("+p+")":"")+(c>0?" + "+c:c<0?" - "+(-c):"");
+  var qc=mcq("What is the <b>range</b> of the function \\(y = "+u2Std(a,b,c)+"\\)?",
+    key, dis,
+    "Determine the characteristics of the graph, starting with its vertex. The vertex sits on the axis of symmetry, \\(x = \\frac{-b}{2a}\\):"+
+    "\\[ \\begin{aligned} x &= \\frac{-b}{2a} = \\frac{"+(-b)+"}{"+(2*a)+"} = "+p+" \\\\ y &= "+sub+" \\\\ &= "+u2JoinSigned([a*p*p, b*p, c])+" \\\\ &= "+q+" \\end{aligned} \\]"+
+    "The vertex is \\(("+p+", "+q+")\\) and, since \\(a = "+a+"\\), the parabola opens "+(up?"upward, so \\("+q+"\\) is the smallest value the function takes":"downward, so \\("+q+"\\) is the largest value the function takes")+". The range is <b>"+key+"</b>.",
+    {a:a, p:p, q:q, c:c});
+  qc.figure=parSVG(a,b,c,{marks:[{x:p,y:q}]});
+  return qc;
+});
+
+/* ---- 4.42: the balancing amount when a is factored out first (Level 2 depth build, December 3, 2026) ---- */
+// LEVELBASIS: u2-cts-balance=taught procedure, multi-step: the amount added inside the brackets is scaled by the factored-out coefficient
+E("u2-cts-balance",2,["4.42"],2,"var",varset([
+  function(){
+    var a=pick([2,3]), B=pick([4,6,8]), h=B/2, h2=h*h, c=pick([1,2,5,7,-3]);
+    var ans=a*h2;
+    var cTail=c>0?" + "+c:" - "+(-c);
+    return numq("To complete the square on \\(y = "+u2Std(a,a*B,c)+"\\), a student first factors out \\("+a+"\\), writing \\(y = "+a+"\\left("+u2QuadB(B)+"\\right)"+cTail+"\\), and then adds \\("+h2+"\\) inside the brackets. By how much does adding \\("+h2+"\\) inside the brackets <b>increase</b> the value of the expression?",
+      ans, 0.01,
+      "The brackets are multiplied by \\("+a+"\\), so anything added inside them is added \\("+a+"\\) times over. The increase is \\("+a+" \\times "+h2+" = "+ans+"\\). That is why this same total, \\("+ans+"\\), is what must be subtracted outside the brackets to keep the function unchanged. The increase is <b>"+ans+"</b>.",
+      {a:a, B:B});
+  },
+  function(){
+    var a=pick([2,3,4]), B=pick([4,6,8,10]), h=B/2, h2=h*h, c=pick([1,3,4,6,-2]);
+    var ans=a*h2;
+    var cTail=c>0?" + "+c:" - "+(-c);
+    return numq("To complete the square on \\(y = "+u2Std(a,a*B,c)+"\\), the first step gives \\(y = "+a+"\\left("+u2QuadB(B)+"\\right)"+cTail+"\\). A student then adds \\("+h2+"\\) inside the brackets. What number must be <b>subtracted outside</b> the brackets so that the function is unchanged?",
+      ans, 0.01,
+      "Inside the brackets, the added \\("+h2+"\\) is multiplied by the factored-out \\("+a+"\\) when the brackets are expanded, so the expression has grown by \\("+a+" \\times "+h2+" = "+ans+"\\). Subtracting that same total outside the brackets restores the original function. The number to subtract is <b>"+ans+"</b>.",
+      {a:a, B:B});
+  }
+]));
+
+/* ---- 4.43: the extreme value, found by completing the square (Level 2 depth build, December 3, 2026) ---- */
+// LEVELBASIS: u2-cts-extremum=taught procedure, multi-step: complete the square, then read the extreme value from the vertex form
+E("u2-cts-extremum",2,["4.43"],2,"gen",function(){
+  var a=pick([1,2,-1,-2]);
+  var p=0; while(p===0) p=ri(-5,5);
+  var q=0; while(q===0) q=ri(-7,7);
+  var b=-2*a*p, c=a*p*p+q;
+  var B=b/a, h2=p*p;
+  var aPre=(a===1?"":a===-1?"-":""+a);
+  var cTail=(c>0?" + "+c:c<0?" - "+(-c):"");
+  var lines="\\[ \\begin{aligned} y &= "+u2Std(a,b,c)+" \\\\ ";
+  if(a===1){
+    lines+="&= \\left("+u2QuadB(B)+" + "+h2+"\\right) + \\left("+u2JoinSigned([c,-h2])+"\\right) \\\\ &= "+u2VS(a,p,q)+" \\end{aligned} \\]";
+  } else {
+    lines+="&= "+aPre+"\\left("+u2QuadB(B)+"\\right)"+cTail+" \\\\ &= "+aPre+"\\left("+u2QuadB(B)+" + "+h2+"\\right) + \\left("+u2JoinSigned([c,-a*h2])+"\\right) \\\\ &= "+u2VS(a,p,q)+" \\end{aligned} \\]";
+  }
+  var isMin=a>0;
+  return numq("By completing the square, determine the <b>"+(isMin?"minimum":"maximum")+" value</b> of the function \\(y = "+u2Std(a,b,c)+"\\).",
+    q, 0.01,
+    "Complete the square on the x-terms. Half of the coefficient of \\(x\\) inside the brackets is \\("+(B/2)+"\\), and \\(\\left("+(B/2)+"\\right)^2 = "+h2+"\\); that amount is added inside the brackets and balanced outside them:"+
+    lines+
+    "In this form, the squared part is "+(isMin?"never negative and \\(a = "+a+"\\) is positive, so the function is smallest when the squared part is 0, at \\(x = "+p+"\\)":"never negative and \\(a = "+a+"\\) is negative, so the function is largest when the squared part is 0, at \\(x = "+p+"\\)")+". The "+(isMin?"minimum":"maximum")+" value is <b>"+q+"</b>.",
+    {a:a, p:p, q:q});
+});
+
+/* ---- 4.44: correct a completing-the-square error of a new type (Level 2 depth build, December 3, 2026) ---- */
+// LEVELBASIS: u2-error-cts-new=complete the square to vertex form; the error framing does not have to be identified
+E("u2-error-cts-new",2,["4.44"],2,"gen",function(){
+  var att=0, b=0, c=0, h=0, h2=0, q=0, type="";
+  while(att<200){
+    att++;
+    b=pick([4,8,-4,-8]); h=b/2; h2=h*h;
+    c=ri(-9,12); if(c===0) continue;
+    q=c-h2; if(q===0) continue;
+    type=pick(["addhalf","plussub","quarter"]);
+    break;
+  }
+  var hq=b/4, hq2=hq*hq;
+  var correct="\\(y = "+u2VS(1,-h,q)+"\\)";
+  var forms={
+    addhalf:"\\(y = "+u2VS(1,-h,c-h)+"\\)",
+    plussub:"\\(y = "+u2VS(1,-h,c+h2)+"\\)",
+    quarter:"\\(y = "+u2VS(1,-hq,c-hq2)+"\\)"
+  };
+  var flawNote;
+  if(type==="addhalf"){
+    flawNote="The student added \\("+h+"\\) inside the brackets, half of the coefficient of \\(x\\) itself, instead of the square of that half. The pattern \\((x + k)^2 = x^2 + 2kx + k^2\\) needs \\(k^2\\): with \\(k = "+h+"\\), the amount to add is \\(\\left("+h+"\\right)^2 = "+h2+"\\), not \\("+h+"\\).";
+  } else if(type==="plussub"){
+    flawNote="The student completed the square correctly inside the brackets but then added \\("+h2+"\\) outside the brackets as well, instead of subtracting it. Adding \\("+h2+"\\) inside the brackets changes the value of the expression, so the balance outside it must be \\(-"+h2+"\\): the constant becomes \\("+c+" - "+h2+" = "+q+"\\).";
+  } else {
+    flawNote="The student halved the coefficient of \\(x\\) twice over, working with \\("+hq+"\\) where the pattern needs half of \\("+b+"\\), taken once. Half of \\("+b+"\\) is \\("+h+"\\), and the amount to add is the square of that half, \\("+h2+"\\).";
+  }
+  var dis=[forms[type]].concat(["addhalf","plussub","quarter"].filter(function(t){ return t!==type; }).map(function(t){ return forms[t]; }));
+  return mcq("A student rewrote \\(y = "+u2Std(1,b,c)+"\\) in vertex form. Their final answer was \\("+forms[type].slice(2,-2)+"\\), but it contains exactly one error. What is the <b>correct</b> vertex form?",
+    correct, dis,
+    flawNote+" Correct work:"+
+    "\\[ \\begin{aligned} y &= "+u2Std(1,b,c)+" \\\\ &= \\left("+u2QuadB(b)+" + "+h2+"\\right) + \\left("+u2JoinSigned([c,-h2])+"\\right) \\\\ &= "+u2VS(1,-h,q)+" \\end{aligned} \\]"+
+    "The correct vertex form is <b>"+correct+"</b>.",
+    {b:b, c:c, type:type});
+});
+
+/* ---- 4.45: verify two forms by evaluating both at one value (Level 2 depth build, December 3, 2026; selected-response only) ---- */
+// LEVELBASIS: u2-verify-evaluate=evaluate both forms at one value of x and compare
+E("u2-verify-evaluate",2,["4.45"],2,"gen",function(){
+  var a=pick([1,2,-1,-2]);
+  var p=0, q=0;
+  while(p===0) p=ri(-4,4);
+  while(q===0) q=ri(-5,5);
+  var b=-2*a*p, c=a*p*p+q;
+  var pert=pick(["q","p"]);
+  var pp=p, qq=q;
+  if(pert==="q"){ qq=q+pick([2,3,-2,-3]); } else { pp=-p; }
+  var t=pick([1,2,3,-1]);
+  var v1=a*t*t+b*t+c;
+  var d=t-pp, v2=a*d*d+qq;
+  var aPre=(a===1?"":a===-1?"-":""+a);
+  var qTail=(qq>0?" + "+qq:qq<0?" - "+(-qq):"");
+  var key="The claim is incorrect. At \\(x = "+t+"\\), the standard form gives \\("+v1+"\\) while the vertex form gives \\("+v2+"\\).";
+  var dis=[
+    "The claim is correct. At \\(x = "+t+"\\), both forms give \\("+v1+"\\).",
+    "The claim is incorrect. At \\(x = "+t+"\\), the standard form gives \\("+v2+"\\) while the vertex form gives \\("+v1+"\\).",
+    "The claim is correct. At \\(x = "+t+"\\), both forms give \\("+v2+"\\)."];
+  return mcq("A student claims that \\(y = "+u2Std(a,b,c)+"\\) represents the same function as \\(y = "+u2VS(a,pp,qq)+"\\). Which statement correctly evaluates the claim?",
+    key, dis,
+    "Evaluate both forms at the same value, \\(x = "+t+"\\). Substituting into the standard form gives \\("+u2JoinSigned([a*t*t, b*t, c])+" = "+v1+"\\). Substituting into the claimed vertex form gives \\("+aPre+"("+d+")^2"+qTail+" = "+v2+"\\). The two forms give different values at \\(x = "+t+"\\), so they cannot represent the same function. The claim is <b>incorrect</b>: at \\(x = "+t+"\\) the standard form gives <b>"+v1+"</b> while the vertex form gives <b>"+v2+"</b>.",
+    {a:a, p:p, q:q, pert:pert, t:t});
 });
 
 /* ============ Prior knowledge tranche (Nov 15, 2026) ============ */
@@ -11457,17 +11809,17 @@ E("u7-context-roots-cr",7,["4.53","4.54"], 2,"gen",function(){
 /* ============ Constructed-response marks (generated) ============ */
 /* Built by assemble-bank.py from the CRMARKS manifests at the top of
    each unit file. Exam Section B draws only from these entries. */
-window.__BANK_CRMARKS={"u1-ambiguous-case":3,"u1-ambiguous-limit":4,"u1-ambiguous-range":3,"u1-axis-ratio-pair":2,"u1-axis-ratios":2,"u1-context-distance":3,"u1-cosine-law":2,"u1-cosine-law-chain":3,"u1-diagram-choice":2,"u1-diagram-derive":2,"u1-exact-values":2,"u1-exact-values-pair":3,"u1-perimeter-asa":3,"u1-pk-label-sides":2,"u1-pk-pythagoras":2,"u1-pk-ratio-def":2,"u1-pk-ratio-similar":2,"u1-point-angle":2,"u1-point-describe":2,"u1-point-distance":2,"u1-point-distance-scale":2,"u1-point-ratios":2,"u1-point-ratios-radical":2,"u1-quadrant":1,"u1-quadrant-coterminal":2,"u1-read-sketch":1,"u1-reference-angle":1,"u1-reference-coterminal":2,"u1-reference-transfer":2,"u1-same-reference":2,"u1-sine-law":2,"u1-sine-law-second":3,"u1-sketch-describe":2,"u1-solve-equation":2,"u1-solve-equation-dec":2,"u1-terminal-point-cr":3,"u2-analyze-problem":3,"u2-complete-square":2,"u2-cts-reasoning":2,"u2-effect-of-a":2,"u2-error-complete-square":3,"u2-graph-features":2,"u2-intercepts-count":2,"u2-model-situation":3,"u2-model-situation-evaluate":3,"u2-pk-binom-expand":3,"u2-pk-dr-linear":2,"u2-pk-graph-data":2,"u2-translations":1,"u2-vertex-read":1,"u2-vertex-rule":3,"u2-vertex-standard":2,"u2-write-from-characteristics":3,"u3-derive-apply":3,"u3-derive-cts-number":1,"u3-derive-first-step":2,"u3-derive-late-steps":3,"u3-discriminant-compute":1,"u3-discriminant-k":3,"u3-discriminant-param":3,"u3-discriminant-range":2,"u3-error-expand":2,"u3-factor-common":1,"u3-factor-completely":2,"u3-factor-func-diff":2,"u3-factor-negative":2,"u3-factor-pst":2,"u3-factor-test":2,"u3-factor-test-evaluate":1,"u3-factor-test-find-k":2,"u3-factor-test-remainder":2,"u3-factor-trinomial":2,"u3-factor-trinomial-nonmonic":2,"u3-factor-trinomial-two-var":2,"u3-factor-two-var":2,"u3-func-diff-completely":3,"u3-func-diff-expand":1,"u3-func-diff-functions":2,"u3-func-diff-quad-inner":2,"u3-func-diff-simple":2,"u3-intercepts-find-a":3,"u3-method-choice":3,"u3-method-verify-check":2,"u3-pk-diff-squares":2,"u3-pk-gcf":2,"u3-pk-graph-form":2,"u3-pk-graph-strategy":2,"u3-pk-monomial-expand":2,"u3-pk-sqrt-eval":2,"u3-problem-designs":4,"u3-problem-model":3,"u3-problem-path":3,"u3-problem-projectile-height":3,"u3-problem-revenue":3,"u3-problem-sum-squares":3,"u3-problem-triangle":3,"u3-roots-from-graph":2,"u3-roots-zeros":1,"u3-solve-formula-radical":2,"u3-solve-fraction-roots":2,"u3-solve-nature-roots":2,"u3-solve-strategies":2,"u3-zeros-count":1,"u4-conjugate-why":3,"u4-convert-numeric":1,"u4-defined-values":2,"u4-extraneous-why":3,"u4-model-radical":3,"u4-order-radicals":2,"u4-pk-laws-integral":3,"u4-pk-laws-rational":3,"u4-pk-radical-entire":2,"u4-pk-radical-mixed":2,"u4-pk-sort-numbers":2,"u4-pk-which-is-solution":2,"u4-rationalize-binomial":3,"u4-rationalize-mono":1,"u4-root-of-square":1,"u4-roots-survive":3,"u4-simplify-ops":2,"u4-solve-radical":2,"u4-var-to-entire":1,"u4-var-to-mixed":2,"u4-verify-roots":2,"u5-add-subtract":2,"u5-complex-fraction":2,"u5-divide":2,"u5-equivalent-form":1,"u5-equivalent-restrictions":2,"u5-error-cancel":2,"u5-lcd":1,"u5-lcd-choose":2,"u5-meeting-problem":3,"u5-multiply":2,"u5-npv-basic":1,"u5-npv-quadratic":2,"u5-pk-equiv-fractions":2,"u5-pk-factor-product":3,"u5-pk-gcf":3,"u5-pk-npv-numerical":2,"u5-simplify-basic":1,"u5-simplify-evaluate":2,"u5-simplify-trinomial":2,"u5-solve-linear":2,"u5-word-problem":3,"u6-abs-context":2,"u6-distance":1,"u6-equation-from-graph":2,"u6-evaluate-abs":1,"u6-graph-features":2,"u6-invariant-points":2,"u6-no-solution":2,"u6-order-abs":1,"u6-original-from-reciprocal":3,"u6-piecewise":2,"u6-pk-fn-notation":2,"u6-pk-graph-data":2,"u6-pk-reciprocal-values":2,"u6-pk-sort-numbers":2,"u6-recip-features":2,"u6-simplify-expr":2,"u6-solve-graphical":2,"u6-solve-linear":2,"u6-solve-quadratic":3,"u6-wcr-abs-error-correction":4,"u6-wcr-drone-height":5,"u7-add-model-tickets":3,"u7-add-solution-count":2,"u7-classify-algebraic":2,"u7-context-area":2,"u7-context-projectile":3,"u7-context-roots-cr":2,"u7-graph-count":1,"u7-graph-solutions":2,"u7-inadmissible-root":3,"u7-intersection-meaning":1,"u7-model-two-numbers":3,"u7-pk-intersection":2,"u7-pk-relate":2,"u7-pk-strategy":2,"u7-pk-verify":2,"u7-solve-linquad":2,"u7-solve-quadquad":2,"u7-tangent-param":4,"u8-add-boundary-shading":3,"u8-both-hold":3,"u8-graph-linear-desc":3,"u8-inequality-design":3,"u8-model-context":3,"u8-numberline-quad":2,"u8-numberline-read":1,"u8-pk-context-graph":2,"u8-pk-graph-to-ineq":2,"u8-pk-solve-ineq-pos-div":2,"u8-pk-solve-ineq-two-step":2,"u8-point-test":2,"u8-quad-graph-id":2,"u8-quad-solve-inside":2,"u8-quad-solve-special":3,"u8-scenario-solve":2,"u8-sign-analysis-cr":2,"u8-solve-linear-basic":1,"u8-solve-linear-flip":2,"u8-wcr-ticket-fundraiser":5,"u9-add-bounce-total":3,"u9-arith-diff":1,"u9-arith-find-missing":2,"u9-arith-general-term":2,"u9-arith-graph-link":2,"u9-arith-nth-count":2,"u9-arith-series-context":2,"u9-arith-sum-formula":2,"u9-converge-check":2,"u9-crossover":3,"u9-evaluate-offers":3,"u9-geo-find-index":2,"u9-geo-nth-term":2,"u9-geo-ratio":1,"u9-geo-sum-finite":2,"u9-infinite-sum":2,"u9-pk-context-equation":2,"u9-pk-fn-notation":2,"u9-pk-laws-integral":3,"u9-pk-pattern-figure":2,"u9-pk-table-equation":2,"u9-wcr-geo-series-views":5,"u9-wcr-geo-two-terms":4};
+window.__BANK_CRMARKS={"u1-ambiguous-case":3,"u1-ambiguous-limit":4,"u1-ambiguous-range":3,"u1-axis-ratio-pair":2,"u1-axis-ratios":2,"u1-context-distance":3,"u1-cosine-law":2,"u1-cosine-law-chain":3,"u1-diagram-choice":2,"u1-diagram-derive":2,"u1-exact-values":2,"u1-exact-values-pair":3,"u1-perimeter-asa":3,"u1-pk-label-sides":2,"u1-pk-pythagoras":2,"u1-pk-ratio-def":2,"u1-pk-ratio-similar":2,"u1-point-angle":2,"u1-point-describe":2,"u1-point-distance":2,"u1-point-distance-scale":2,"u1-point-ratios":2,"u1-point-ratios-radical":2,"u1-quadrant":1,"u1-quadrant-coterminal":2,"u1-read-sketch":1,"u1-reference-angle":1,"u1-reference-coterminal":2,"u1-reference-transfer":2,"u1-same-reference":2,"u1-sine-law":2,"u1-sine-law-second":3,"u1-sketch-describe":2,"u1-solve-equation":2,"u1-solve-equation-dec":2,"u1-terminal-point-cr":3,"u2-analyze-problem":3,"u2-complete-square":2,"u2-cts-balance":2,"u2-cts-extremum":2,"u2-cts-reasoning":2,"u2-effect-of-a":2,"u2-effect-point":2,"u2-error-complete-square":3,"u2-error-cts-new":3,"u2-graph-features":2,"u2-graph-range":2,"u2-intercepts-count":2,"u2-intercepts-count-num":2,"u2-model-situation":3,"u2-model-situation-evaluate":3,"u2-pk-binom-expand":3,"u2-pk-dr-linear":2,"u2-pk-graph-data":2,"u2-range-standard":2,"u2-sketch-mirror":2,"u2-translations":1,"u2-translations-reverse":2,"u2-vertex-read":1,"u2-vertex-rule":3,"u2-vertex-rule-a":3,"u2-vertex-standard":2,"u2-vertex-table":2,"u2-write-from-characteristics":3,"u2-write-from-xint":3,"u3-derive-apply":3,"u3-derive-cts-number":1,"u3-derive-first-step":2,"u3-derive-late-steps":3,"u3-discriminant-compute":1,"u3-discriminant-k":3,"u3-discriminant-param":3,"u3-discriminant-range":2,"u3-error-expand":2,"u3-factor-common":1,"u3-factor-completely":2,"u3-factor-func-diff":2,"u3-factor-negative":2,"u3-factor-pst":2,"u3-factor-test":2,"u3-factor-test-evaluate":1,"u3-factor-test-find-k":2,"u3-factor-test-remainder":2,"u3-factor-trinomial":2,"u3-factor-trinomial-nonmonic":2,"u3-factor-trinomial-two-var":2,"u3-factor-two-var":2,"u3-func-diff-completely":3,"u3-func-diff-expand":1,"u3-func-diff-functions":2,"u3-func-diff-quad-inner":2,"u3-func-diff-simple":2,"u3-intercepts-find-a":3,"u3-method-choice":3,"u3-method-verify-check":2,"u3-pk-diff-squares":2,"u3-pk-gcf":2,"u3-pk-graph-form":2,"u3-pk-graph-strategy":2,"u3-pk-monomial-expand":2,"u3-pk-sqrt-eval":2,"u3-problem-designs":4,"u3-problem-model":3,"u3-problem-path":3,"u3-problem-projectile-height":3,"u3-problem-revenue":3,"u3-problem-sum-squares":3,"u3-problem-triangle":3,"u3-roots-from-graph":2,"u3-roots-zeros":1,"u3-solve-formula-radical":2,"u3-solve-fraction-roots":2,"u3-solve-nature-roots":2,"u3-solve-strategies":2,"u3-zeros-count":1,"u4-conjugate-why":3,"u4-convert-numeric":1,"u4-defined-values":2,"u4-extraneous-why":3,"u4-model-radical":3,"u4-order-radicals":2,"u4-pk-laws-integral":3,"u4-pk-laws-rational":3,"u4-pk-radical-entire":2,"u4-pk-radical-mixed":2,"u4-pk-sort-numbers":2,"u4-pk-which-is-solution":2,"u4-rationalize-binomial":3,"u4-rationalize-mono":1,"u4-root-of-square":1,"u4-roots-survive":3,"u4-simplify-ops":2,"u4-solve-radical":2,"u4-var-to-entire":1,"u4-var-to-mixed":2,"u4-verify-roots":2,"u5-add-subtract":2,"u5-complex-fraction":2,"u5-divide":2,"u5-equivalent-form":1,"u5-equivalent-restrictions":2,"u5-error-cancel":2,"u5-lcd":1,"u5-lcd-choose":2,"u5-meeting-problem":3,"u5-multiply":2,"u5-npv-basic":1,"u5-npv-quadratic":2,"u5-pk-equiv-fractions":2,"u5-pk-factor-product":3,"u5-pk-gcf":3,"u5-pk-npv-numerical":2,"u5-simplify-basic":1,"u5-simplify-evaluate":2,"u5-simplify-trinomial":2,"u5-solve-linear":2,"u5-word-problem":3,"u6-abs-context":2,"u6-distance":1,"u6-equation-from-graph":2,"u6-evaluate-abs":1,"u6-graph-features":2,"u6-invariant-points":2,"u6-no-solution":2,"u6-order-abs":1,"u6-original-from-reciprocal":3,"u6-piecewise":2,"u6-pk-fn-notation":2,"u6-pk-graph-data":2,"u6-pk-reciprocal-values":2,"u6-pk-sort-numbers":2,"u6-recip-features":2,"u6-simplify-expr":2,"u6-solve-graphical":2,"u6-solve-linear":2,"u6-solve-quadratic":3,"u6-wcr-abs-error-correction":4,"u6-wcr-drone-height":5,"u7-add-model-tickets":3,"u7-add-solution-count":2,"u7-classify-algebraic":2,"u7-context-area":2,"u7-context-projectile":3,"u7-context-roots-cr":2,"u7-graph-count":1,"u7-graph-solutions":2,"u7-inadmissible-root":3,"u7-intersection-meaning":1,"u7-model-two-numbers":3,"u7-pk-intersection":2,"u7-pk-relate":2,"u7-pk-strategy":2,"u7-pk-verify":2,"u7-solve-linquad":2,"u7-solve-quadquad":2,"u7-tangent-param":4,"u8-add-boundary-shading":3,"u8-both-hold":3,"u8-graph-linear-desc":3,"u8-inequality-design":3,"u8-model-context":3,"u8-numberline-quad":2,"u8-numberline-read":1,"u8-pk-context-graph":2,"u8-pk-graph-to-ineq":2,"u8-pk-solve-ineq-pos-div":2,"u8-pk-solve-ineq-two-step":2,"u8-point-test":2,"u8-quad-graph-id":2,"u8-quad-solve-inside":2,"u8-quad-solve-special":3,"u8-scenario-solve":2,"u8-sign-analysis-cr":2,"u8-solve-linear-basic":1,"u8-solve-linear-flip":2,"u8-wcr-ticket-fundraiser":5,"u9-add-bounce-total":3,"u9-arith-diff":1,"u9-arith-find-missing":2,"u9-arith-general-term":2,"u9-arith-graph-link":2,"u9-arith-nth-count":2,"u9-arith-series-context":2,"u9-arith-sum-formula":2,"u9-converge-check":2,"u9-crossover":3,"u9-evaluate-offers":3,"u9-geo-find-index":2,"u9-geo-nth-term":2,"u9-geo-ratio":1,"u9-geo-sum-finite":2,"u9-infinite-sum":2,"u9-pk-context-equation":2,"u9-pk-fn-notation":2,"u9-pk-laws-integral":3,"u9-pk-pattern-figure":2,"u9-pk-table-equation":2,"u9-wcr-geo-series-views":5,"u9-wcr-geo-two-terms":4};
 /* ============ Bimodal entries (generated) ============ */
 /* Built by assemble-bank.py from the BIMODAL manifests in the unit
    files (Spec-Bimodal-Questions-2026-11-19.md): entries whose
    multiple-choice questions may be stripped to constructed
    response, class a (online-checkable) or b (print/self-check). */
-window.__BANK_BIMODAL={"u1-ambiguous-case":"a","u1-axis-ratio-pair":"a","u1-diagram-choice":"a","u1-diagram-derive":"a","u1-exact-values":"a","u1-exact-values-pair":"b","u1-pk-label-sides":"a","u1-pk-pythagoras":"a","u1-pk-ratio-def":"a","u1-pk-ratio-similar":"b","u1-point-describe":"a","u1-point-ratios":"a","u1-point-ratios-radical":"a","u1-quadrant-coterminal":"a","u1-sketch-describe":"a","u1-solve-equation":"a","u1-solve-equation-dec":"a","u2-complete-square":"b","u2-effect-of-a":"b","u2-error-complete-square":"b","u2-graph-features":"b","u2-model-situation":"b","u2-pk-binom-expand":"b","u2-pk-dr-linear":"a","u2-pk-graph-data":"a","u2-vertex-rule":"a","u2-vertex-standard":"a","u2-write-from-characteristics":"b","u3-derive-apply":"b","u3-derive-late-steps":"b","u3-discriminant-range":"b","u3-factor-completely":"b","u3-factor-func-diff":"b","u3-factor-negative":"b","u3-factor-pst":"b","u3-factor-trinomial-nonmonic":"b","u3-factor-trinomial-two-var":"b","u3-factor-two-var":"b","u3-func-diff-completely":"b","u3-func-diff-functions":"b","u3-func-diff-quad-inner":"b","u3-method-choice":"b","u3-pk-diff-squares":"b","u3-pk-gcf":"a","u3-pk-graph-form":"a","u3-pk-graph-strategy":"b","u3-pk-monomial-expand":"b","u3-pk-sqrt-eval":"a","u3-roots-from-graph":"a","u3-solve-formula-radical":"b","u3-solve-fraction-roots":"a","u3-solve-nature-roots":"a","u3-solve-strategies":"b","u4-conjugate-why":"b","u4-extraneous-why":"b","u4-order-radicals":"a","u4-pk-laws-integral":"b","u4-pk-laws-rational":"b","u4-pk-radical-entire":"a","u4-pk-radical-mixed":"a","u4-pk-sort-numbers":"a","u4-pk-which-is-solution":"a","u4-rationalize-binomial":"b","u4-simplify-ops":"b","u4-var-to-mixed":"b","u5-add-subtract":"b","u5-divide":"b","u5-equivalent-restrictions":"b","u5-error-cancel":"b","u5-multiply":"b","u5-npv-quadratic":"a","u5-pk-equiv-fractions":"a","u5-pk-factor-product":"b","u5-pk-gcf":"b","u5-pk-npv-numerical":"a","u5-simplify-trinomial":"b","u6-equation-from-graph":"b","u6-graph-features":"b","u6-invariant-points":"a","u6-no-solution":"a","u6-original-from-reciprocal":"b","u6-piecewise":"b","u6-pk-fn-notation":"b","u6-pk-graph-data":"a","u6-pk-reciprocal-values":"a","u6-pk-sort-numbers":"a","u6-recip-features":"b","u6-solve-linear":"a","u6-solve-quadratic":"a","u7-add-model-tickets":"b","u7-add-solution-count":"a","u7-classify-algebraic":"a","u7-context-area":"b","u7-context-projectile":"a","u7-inadmissible-root":"b","u7-model-two-numbers":"a","u7-pk-intersection":"b","u7-pk-relate":"b","u7-pk-strategy":"b","u7-pk-verify":"b","u7-solve-linquad":"a","u7-solve-quadquad":"a","u7-tangent-param":"a","u8-add-boundary-shading":"b","u8-both-hold":"a","u8-graph-linear-desc":"b","u8-numberline-quad":"b","u8-pk-context-graph":"a","u8-pk-graph-to-ineq":"a","u8-pk-solve-ineq-pos-div":"a","u8-pk-solve-ineq-two-step":"a","u8-point-test":"a","u8-quad-solve-inside":"a","u8-solve-linear-flip":"a","u9-add-bounce-total":"a","u9-arith-general-term":"b","u9-arith-graph-link":"b","u9-converge-check":"a","u9-infinite-sum":"a","u9-pk-context-equation":"a","u9-pk-fn-notation":"b","u9-pk-laws-integral":"b","u9-pk-pattern-figure":"a","u9-pk-table-equation":"a"};
+window.__BANK_BIMODAL={"u1-ambiguous-case":"a","u1-axis-ratio-pair":"a","u1-diagram-choice":"a","u1-diagram-derive":"a","u1-exact-values":"a","u1-exact-values-pair":"b","u1-pk-label-sides":"a","u1-pk-pythagoras":"a","u1-pk-ratio-def":"a","u1-pk-ratio-similar":"b","u1-point-describe":"a","u1-point-ratios":"a","u1-point-ratios-radical":"a","u1-quadrant-coterminal":"a","u1-sketch-describe":"a","u1-solve-equation":"a","u1-solve-equation-dec":"a","u2-complete-square":"b","u2-effect-of-a":"b","u2-error-complete-square":"b","u2-error-cts-new":"b","u2-graph-features":"b","u2-graph-range":"a","u2-model-situation":"b","u2-pk-binom-expand":"b","u2-pk-dr-linear":"a","u2-pk-graph-data":"a","u2-range-standard":"a","u2-translations-reverse":"b","u2-vertex-rule":"a","u2-vertex-rule-a":"a","u2-vertex-standard":"a","u2-vertex-table":"a","u2-write-from-characteristics":"b","u2-write-from-xint":"b","u3-derive-apply":"b","u3-derive-late-steps":"b","u3-discriminant-range":"b","u3-factor-completely":"b","u3-factor-func-diff":"b","u3-factor-negative":"b","u3-factor-pst":"b","u3-factor-trinomial-nonmonic":"b","u3-factor-trinomial-two-var":"b","u3-factor-two-var":"b","u3-func-diff-completely":"b","u3-func-diff-functions":"b","u3-func-diff-quad-inner":"b","u3-method-choice":"b","u3-pk-diff-squares":"b","u3-pk-gcf":"a","u3-pk-graph-form":"a","u3-pk-graph-strategy":"b","u3-pk-monomial-expand":"b","u3-pk-sqrt-eval":"a","u3-roots-from-graph":"a","u3-solve-formula-radical":"b","u3-solve-fraction-roots":"a","u3-solve-nature-roots":"a","u3-solve-strategies":"b","u4-conjugate-why":"b","u4-extraneous-why":"b","u4-order-radicals":"a","u4-pk-laws-integral":"b","u4-pk-laws-rational":"b","u4-pk-radical-entire":"a","u4-pk-radical-mixed":"a","u4-pk-sort-numbers":"a","u4-pk-which-is-solution":"a","u4-rationalize-binomial":"b","u4-simplify-ops":"b","u4-var-to-mixed":"b","u5-add-subtract":"b","u5-divide":"b","u5-equivalent-restrictions":"b","u5-error-cancel":"b","u5-multiply":"b","u5-npv-quadratic":"a","u5-pk-equiv-fractions":"a","u5-pk-factor-product":"b","u5-pk-gcf":"b","u5-pk-npv-numerical":"a","u5-simplify-trinomial":"b","u6-equation-from-graph":"b","u6-graph-features":"b","u6-invariant-points":"a","u6-no-solution":"a","u6-original-from-reciprocal":"b","u6-piecewise":"b","u6-pk-fn-notation":"b","u6-pk-graph-data":"a","u6-pk-reciprocal-values":"a","u6-pk-sort-numbers":"a","u6-recip-features":"b","u6-solve-linear":"a","u6-solve-quadratic":"a","u7-add-model-tickets":"b","u7-add-solution-count":"a","u7-classify-algebraic":"a","u7-context-area":"b","u7-context-projectile":"a","u7-inadmissible-root":"b","u7-model-two-numbers":"a","u7-pk-intersection":"b","u7-pk-relate":"b","u7-pk-strategy":"b","u7-pk-verify":"b","u7-solve-linquad":"a","u7-solve-quadquad":"a","u7-tangent-param":"a","u8-add-boundary-shading":"b","u8-both-hold":"a","u8-graph-linear-desc":"b","u8-numberline-quad":"b","u8-pk-context-graph":"a","u8-pk-graph-to-ineq":"a","u8-pk-solve-ineq-pos-div":"a","u8-pk-solve-ineq-two-step":"a","u8-point-test":"a","u8-quad-solve-inside":"a","u8-solve-linear-flip":"a","u9-add-bounce-total":"a","u9-arith-general-term":"b","u9-arith-graph-link":"b","u9-converge-check":"a","u9-infinite-sum":"a","u9-pk-context-equation":"a","u9-pk-fn-notation":"b","u9-pk-laws-integral":"b","u9-pk-pattern-figure":"a","u9-pk-table-equation":"a"};
 /* ============ Level basis labels (generated) ============ */
 /* Built by assemble-bank.py from the LEVELBASIS comments at each
    audited entry (November 25, 2026): the criterion that decided
    the entry's level under the adopted criteria card, shown in
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
-window.__BANK_LEVELBASIS={"u1-ambiguous-case":"the taught height comparison: b sin A against a and b","u1-ambiguous-limit":"the taught table says two triangles exist but does not decide between them; the deciding step is testing each completed sine-law solution against the limit stated in the situation","u1-ambiguous-range":"the taught height comparison: b sin A against a and b, asked in the inverse (range) form in writing","u1-axis-ratio-pair":"taught procedure, multi-step: both axis ratio values from the point's coordinates","u1-cosine-law-chain":"taught procedure, multi-step: cosine law for a side, then the rearranged cosine law for an angle","u1-diagram-derive":"taught procedure, multi-step: derive the interior angle from its supplement, then place each label","u1-exact-values-pair":"taught procedure, multi-step: exact values at two angles, then combining them","u1-law-proof-steps":"explain the steps of the given proof of the sine or cosine law (7.3)","u1-law-proof-steps-2":"steps and facts of the taught derivations of the sine law and cosine law","u1-pattern-compare":"patterns in the values of the ratios under a half turn, a supplement and a reflection","u1-perimeter-asa":"taught procedure, multi-step: angle sum, then two sine law applications, then the perimeter","u1-point-describe":"taught procedure, multi-step: distance from the origin, then the reference angle from the point","u1-point-distance-scale":"taught procedure, multi-step: Pythagorean theorem in grid units, then the scale conversion","u1-point-ratios-radical":"taught procedure, multi-step: distance from the origin, the ratio, then rationalizing the denominator","u1-quadrant-coterminal":"taught procedure, multi-step: coterminal reduction, then the quadrant range","u1-reference-coterminal":"taught procedure, multi-step: coterminal reduction, then the reference angle formula","u1-reference-transfer":"taught procedure, multi-step: reference angle of the given angle, then construction in the target quadrant by reflection","u1-reflection-points":"one recalled fact per deal: the quadrant sign pattern for the same reference angle","u1-sign-tan":"taught procedure, multi-step: coordinate signs, then the signs of cosine and tangent","u1-sine-law-second":"taught procedure, multi-step: sine law, then rejection of the supplement by the angle sum","u1-sketch-describe":"taught procedure, multi-step: coterminal reduction, then quadrant and reference angle","u1-solve-equation-dec":"taught procedure, multi-step: reference angle from the inverse ratio, then the quadrant pair (decimal form, tangent included)","u2-error-complete-square":"complete the square to vertex form; the error framing does not have to be identified","u2-evaluate-claim":"compute the vertex of a revenue quadratic and compare it with the claim","u2-vertex-rule":"read the vertex from vertex form; the rule is stated by the stem's examples and applied once","u3-derive-discriminant-origin":"recall the scope and conditions of the quadratic formula's derivation (4.11)","u3-derive-formula":"the steps and reasons of the taught derivation of the quadratic formula (4.11)","u3-error-cts-nonmonic":"audit three lines of nonmonic completing the square against its standard error menu","u3-error-graph-read":"one taught graph distinction per variant (intercepts, vertex, zeros as values)","u3-factor-pst":"recognize and factor a perfect square trinomial (3.15)","u3-factor-test-explain":"apply the factor and remainder theorems to a claimed factor (3.16)","u3-factor-two-var":"extract the monomial common factor from a two-variable polynomial (3.14)","u3-func-diff-completely":"factor a^2(f(x))^2 - b^2(g(y))^2 completely: difference of squares twice, with the GCF (3.17)","u3-intercepts-find-a":"substitute a known point into the given factored form and solve for a","u3-method-choice":"select the method 4.13 names, by the equation's form","u3-method-flawed-why":"assess a method claim against the one taught criterion it turns on (4.13)","u3-problem-designs":"setting up and solving the quadratic is taught; the untaught step is adjudicating both designs against the wall length the situation allows, including the verdict that none can be built","u3-problem-path":"assemble the path-area model (outer dimensions minus the garden) and solve; the canonical template","u3-problem-sum-squares":"model two numbers differing by d with a sum of squares; reject the negative root","u3-solve-fraction-roots":"solve a nonmonic quadratic by factoring (4.10)","u3-verify-methods":"recognize the correct statement of the verification doctrine (4.13)","u4-conjugate-why":"the difference-of-squares relationship behind rationalizing with the conjugate (1.15)","u4-extraneous-why":"the standard extraneous-root explanation, checked against the specific candidate","u4-model-radical":"substitute into the given radical model and evaluate, or solve it for the other variable","u4-roots-survive":"solving a given radical equation is taught; determining the parameter values for which both candidate roots survive is a family analysis over the two boundary conditions","u5-error-cancel":"simplify by the factors-not-terms check; the error does not have to be identified","u5-meeting-problem":"the combined-speed meeting and separation template","u5-pk-multistep-rational":"prior knowledge: multi-step addition and subtraction of rationals and decimals in context","u5-solve-first-error":"audit four lines of a rational-equation solution in order for the first error","u5-word-problem":"model with a rational equation from the standard templates (cost-share, work rate, reciprocal)","u6-error-analysis":"name the standard absolute-value caution a summarized solution violates","u6-no-solution":"one recalled fact: an absolute value is never negative","u6-original-from-reciprocal":"assemble f from the reciprocal graph: asymptotes give the zeros, a marked point gives the coefficient","u7-context-roots-cr":"solve the context quadratic and apply the standard closing interpretation of the roots","u7-inadmissible-root":"solve the context system and reject the root that is negative on its face","u8-both-hold":"solve two quadratic inequalities by sign analysis and intersect the intervals","u8-error-analysis":"name the standard caution a one-line inequality solution violates","u8-inequality-design":"solve the projectile-above-a-height problem: inequality, boundary roots, span","u8-sign-analysis-cr":"sign analysis of a quadratic inequality, then count the integers in the interval (4.24)","u9-add-bounce-total":"total distance of a bouncing ball: two infinite geometric series, the first drop counted once","u9-crossover":"first strict crossing of two arithmetic sequences, with the boundary month checked","u9-derive-formulas":"the taught derivation steps, and the sum of two arithmetic general terms","u9-evaluate-offers":"apply the arithmetic series sum to two offers and subtract"};
+window.__BANK_LEVELBASIS={"u1-ambiguous-case":"the taught height comparison: b sin A against a and b","u1-ambiguous-limit":"the taught table says two triangles exist but does not decide between them; the deciding step is testing each completed sine-law solution against the limit stated in the situation","u1-ambiguous-range":"the taught height comparison: b sin A against a and b, asked in the inverse (range) form in writing","u1-axis-ratio-pair":"taught procedure, multi-step: both axis ratio values from the point's coordinates","u1-cosine-law-chain":"taught procedure, multi-step: cosine law for a side, then the rearranged cosine law for an angle","u1-diagram-derive":"taught procedure, multi-step: derive the interior angle from its supplement, then place each label","u1-exact-values-pair":"taught procedure, multi-step: exact values at two angles, then combining them","u1-law-proof-steps":"explain the steps of the given proof of the sine or cosine law (7.3)","u1-law-proof-steps-2":"steps and facts of the taught derivations of the sine law and cosine law","u1-pattern-compare":"patterns in the values of the ratios under a half turn, a supplement and a reflection","u1-perimeter-asa":"taught procedure, multi-step: angle sum, then two sine law applications, then the perimeter","u1-point-describe":"taught procedure, multi-step: distance from the origin, then the reference angle from the point","u1-point-distance-scale":"taught procedure, multi-step: Pythagorean theorem in grid units, then the scale conversion","u1-point-ratios-radical":"taught procedure, multi-step: distance from the origin, the ratio, then rationalizing the denominator","u1-quadrant-coterminal":"taught procedure, multi-step: coterminal reduction, then the quadrant range","u1-reference-coterminal":"taught procedure, multi-step: coterminal reduction, then the reference angle formula","u1-reference-transfer":"taught procedure, multi-step: reference angle of the given angle, then construction in the target quadrant by reflection","u1-reflection-points":"one recalled fact per deal: the quadrant sign pattern for the same reference angle","u1-sign-tan":"taught procedure, multi-step: coordinate signs, then the signs of cosine and tangent","u1-sine-law-second":"taught procedure, multi-step: sine law, then rejection of the supplement by the angle sum","u1-sketch-describe":"taught procedure, multi-step: coterminal reduction, then quadrant and reference angle","u1-solve-equation-dec":"taught procedure, multi-step: reference angle from the inverse ratio, then the quadrant pair (decimal form, tangent included)","u2-cts-balance":"taught procedure, multi-step: the amount added inside the brackets is scaled by the factored-out coefficient","u2-cts-extremum":"taught procedure, multi-step: complete the square, then read the extreme value from the vertex form","u2-effect-point":"taught procedure, multi-step: track a point through the vertical stretch by a","u2-error-complete-square":"complete the square to vertex form; the error framing does not have to be identified","u2-error-cts-new":"complete the square to vertex form; the error framing does not have to be identified","u2-evaluate-claim":"compute the vertex of a revenue quadratic and compare it with the claim","u2-graph-range":"taught procedure, multi-step: vertex read from the graph, opening direction, then the range","u2-intercepts-count-num":"taught procedure, multi-step: vertex and opening direction from a and q, then the crossing count","u2-not-quadratic":"expand each candidate and check for an x^2 term with a nonzero coefficient","u2-range-standard":"taught procedure, multi-step: vertex from the axis of symmetry and substitution, opening direction, then the range","u2-sketch-mirror":"taught procedure, multi-step: axis of symmetry from standard form, then the mirror point at the same distance","u2-translations-reverse":"taught procedure, multi-step: reverse the shift description into the signs of p and q","u2-verify-evaluate":"evaluate both forms at one value of x and compare","u2-vertex-rule":"read the vertex from vertex form; the rule is stated by the stem's examples and applied once","u2-vertex-rule-a":"generalize the vertex rule from examples with a not equal to 1, then apply it","u2-vertex-table":"taught procedure, multi-step: symmetry of the table values, then the unpaired value at the vertex","u2-write-from-xint":"taught procedure, multi-step: substitute the intercept point into vertex form and solve for a","u3-derive-discriminant-origin":"recall the scope and conditions of the quadratic formula's derivation (4.11)","u3-derive-formula":"the steps and reasons of the taught derivation of the quadratic formula (4.11)","u3-error-cts-nonmonic":"audit three lines of nonmonic completing the square against its standard error menu","u3-error-graph-read":"one taught graph distinction per variant (intercepts, vertex, zeros as values)","u3-factor-pst":"recognize and factor a perfect square trinomial (3.15)","u3-factor-test-explain":"apply the factor and remainder theorems to a claimed factor (3.16)","u3-factor-two-var":"extract the monomial common factor from a two-variable polynomial (3.14)","u3-func-diff-completely":"factor a^2(f(x))^2 - b^2(g(y))^2 completely: difference of squares twice, with the GCF (3.17)","u3-intercepts-find-a":"substitute a known point into the given factored form and solve for a","u3-method-choice":"select the method 4.13 names, by the equation's form","u3-method-flawed-why":"assess a method claim against the one taught criterion it turns on (4.13)","u3-problem-designs":"setting up and solving the quadratic is taught; the untaught step is adjudicating both designs against the wall length the situation allows, including the verdict that none can be built","u3-problem-path":"assemble the path-area model (outer dimensions minus the garden) and solve; the canonical template","u3-problem-sum-squares":"model two numbers differing by d with a sum of squares; reject the negative root","u3-solve-fraction-roots":"solve a nonmonic quadratic by factoring (4.10)","u3-verify-methods":"recognize the correct statement of the verification doctrine (4.13)","u4-conjugate-why":"the difference-of-squares relationship behind rationalizing with the conjugate (1.15)","u4-extraneous-why":"the standard extraneous-root explanation, checked against the specific candidate","u4-model-radical":"substitute into the given radical model and evaluate, or solve it for the other variable","u4-roots-survive":"solving a given radical equation is taught; determining the parameter values for which both candidate roots survive is a family analysis over the two boundary conditions","u5-error-cancel":"simplify by the factors-not-terms check; the error does not have to be identified","u5-meeting-problem":"the combined-speed meeting and separation template","u5-pk-multistep-rational":"prior knowledge: multi-step addition and subtraction of rationals and decimals in context","u5-solve-first-error":"audit four lines of a rational-equation solution in order for the first error","u5-word-problem":"model with a rational equation from the standard templates (cost-share, work rate, reciprocal)","u6-error-analysis":"name the standard absolute-value caution a summarized solution violates","u6-no-solution":"one recalled fact: an absolute value is never negative","u6-original-from-reciprocal":"assemble f from the reciprocal graph: asymptotes give the zeros, a marked point gives the coefficient","u7-context-roots-cr":"solve the context quadratic and apply the standard closing interpretation of the roots","u7-inadmissible-root":"solve the context system and reject the root that is negative on its face","u8-both-hold":"solve two quadratic inequalities by sign analysis and intersect the intervals","u8-error-analysis":"name the standard caution a one-line inequality solution violates","u8-inequality-design":"solve the projectile-above-a-height problem: inequality, boundary roots, span","u8-sign-analysis-cr":"sign analysis of a quadratic inequality, then count the integers in the interval (4.24)","u9-add-bounce-total":"total distance of a bouncing ball: two infinite geometric series, the first drop counted once","u9-crossover":"first strict crossing of two arithmetic sequences, with the boundary month checked","u9-derive-formulas":"the taught derivation steps, and the sum of two arithmetic general terms","u9-evaluate-offers":"apply the arithmetic series sum to two offers and subtract"};
