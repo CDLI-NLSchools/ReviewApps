@@ -55,12 +55,46 @@
 // extension plan, both approved by Jason December 2, 2026).
 // CRMARKS: u1-planter-claim=4
 // CRMARKS: u1-cone-shortcut=4
+// Level 2 depth build, December 3, 2026 (pre-midterm priority
+// round): twelve new Level 2 entries lifting the fragile Unit 1
+// codes 5.1, 5.6, 5.7, 5.8, 5.10, 5.11, 5.12, 5.13, 5.15, 6.3
+// and 6.4 to depth 2, and giving the Level 2-less codes 5.5,
+// 5.14 and 6.1 a Level 2 carrier.
+// CRMARKS: u1-sketch-solid=3
+// CRMARKS: u1-relation-compare=2
+// CRMARKS: u1-vol-unknown-2=2
+// CRMARKS: u1-sphere-pair=3
+// CRMARKS: u1-referent-measure=2
+// CRMARKS: u1-estimate-chain=2
+// CRMARKS: u1-justify-measure=3
+// CRMARKS: u1-instrument-problem=2
+// CRMARKS: u1-strategy-measure=3
+// CRMARKS: u1-convert-chain=2
+// CRMARKS: u1-unit-analysis-2=2
+// CRMARKS: u1-reasonable-2=3
+// BIMODAL: u1-relation-compare=a
+// BIMODAL: u1-referent-measure=a
+// BIMODAL: u1-estimate-chain=a
+// BIMODAL: u1-justify-measure=b
+// BIMODAL: u1-strategy-measure=b
+// BIMODAL: u1-unit-analysis-2=b
+// BIMODAL: u1-reasonable-2=b
 /* Unit 1: Measurement (indicators 5.1 to 5.15, 6.1 to 6.4).
    All scenarios and values are original. Helper prefix: u1. */
 
 function u1r1(n){return Math.round(n*10)/10;}
 function u1r2(n){return Math.round(n*100)/100;}
 function u1setOk(a){return (new Set(a.map(function(x){return String(x);})).size===a.length);}
+/* Rendered-length discipline for a multiple-choice set: the key
+   must not be the unique longest option beyond 15 percent of the
+   runner-up, nor the unique shortest beyond 15 percent. */
+function u1keyLenOk(keyStr,ds){
+  var k=String(keyStr).length,ls=ds.map(function(d){return String(d).length;});
+  var mx=Math.max.apply(null,ls),mn=Math.min.apply(null,ls);
+  if(k>mx&&k>1.15*mx)return false;
+  if(k<mn&&k*1.15<mn)return false;
+  return true;
+}
 
 /* Rule 7 (balanced precision, pairs criterion, Nov 8 2026): pad distractor
    strings with trailing zeros so no option stands alone at a unique number
@@ -759,6 +793,404 @@ E("u1-composite-sa",1,["5.9"],2,"gen",function(){
   q.figure=u1figTower(r4,h4,l4,fmt(r4)+" cm",fmt(h4)+" cm",fmt(l4)+" cm");
   return q;
 });
+
+/* 20. Read a described net or sketch and determine the surface area (5.1, 5.2) */
+// LEVELBASIS: u1-sketch-solid=read a described net or sketch, name the solid it folds to, and determine its surface area face by face (5.1, 5.2)
+E("u1-sketch-solid",1,["5.1","5.2"],2,"gen",function(){
+  var mode=ri(1,3);
+  if(mode===1){
+    var r=ri(3,10),h=ri(5,15),ans=u1r1(2*Math.PI*r*(r+h));
+    var q=numq("A sketch shows the net of a solid: two congruent circles of radius "+r+" cm and one rectangle. The rectangle has height "+h+" cm, and its long side wraps exactly around each circle. Determine the total surface area of the solid the net folds into. Give your answer to the nearest tenth, in square centimetres.",ans,0.11,
+      "The sketch folds into a closed cylinder: the two circles are its ends and the rectangle wraps around to form the curved wall, its long side being the circumference \\(2\\pi r\\). Work through the model, then the algebra: the surface area is the two circles plus the curved rectangle: \\[ \\begin{aligned} SA &= 2\\pi r^2 + 2\\pi r h \\\\ &= 2\\pi("+r+")^2 + 2\\pi("+r+")("+h+") \\\\ &\\approx "+fmt(ans)+" \\end{aligned} \\] So the total surface area is <b>"+fmt(ans)+" square centimetres</b>.",{mode:mode,r:r,h:h,shape:"cylinder"});
+    q.figure=u1figCyl(r,h,fmt(r)+" cm",fmt(h)+" cm");
+    return q;
+  }
+  if(mode===2){
+    var a=ri(3,12),b=ri(3,12),c=ri(3,12),ans2=2*(a*b+a*c+b*c);
+    var q=numq("A sketch shows the net of a solid: six rectangles in three congruent pairs. The pairs measure "+a+" cm by "+b+" cm, "+a+" cm by "+c+" cm, and "+b+" cm by "+c+" cm. Determine the total surface area of the solid the net folds into. Give your answer to the nearest tenth, in square centimetres.",ans2,0.11,
+      "The sketch folds into a closed rectangular prism. Work through the model face by face, grouping the congruent faces, then add. The two "+a+" by "+b+" faces have area \\[ 2 \\times ("+a+" \\times "+b+") = "+(2*a*b)+" \\] The two "+a+" by "+c+" faces have area \\[ 2 \\times ("+a+" \\times "+c+") = "+(2*a*c)+" \\] The two "+b+" by "+c+" faces have area \\[ 2 \\times ("+b+" \\times "+c+") = "+(2*b*c)+" \\] Adding the faces: \\[ SA = "+(2*a*b)+" + "+(2*a*c)+" + "+(2*b*c)+" = "+ans2+" \\] So the total surface area is <b>"+ans2+" square centimetres</b>.",{mode:mode,a:a,b:b,c:c,shape:"prism"});
+    q.figure=u1figPrism(a,b,c,fmt(a)+" cm",fmt(b)+" cm",fmt(c)+" cm");
+    return q;
+  }
+  var s=ri(4,12),l=ri(5,14); if(l<=s/2)l=s+2;
+  var ans3=s*s+2*s*l;
+  var q=numq("A sketch shows the net of a solid: one square of side "+s+" cm with a triangle attached to each of its four sides. Each triangle has base "+s+" cm and height "+l+" cm. Determine the total surface area of the solid the net folds into. Give your answer to the nearest tenth, in square centimetres.",ans3,0.11,
+    "The sketch folds into a square based pyramid: the square is its base and the four triangles fold up to meet at the apex, each triangle's height becoming the slant height. Work through the model face by face, then the algebra. The square base has area \\[ "+s+"^2 = "+(s*s)+" \\] The four congruent triangles have area \\[ 4 \\times \\frac{1}{2}("+s+")("+l+") = "+(2*s*l)+" \\] Adding the faces: \\[ SA = "+(s*s)+" + "+(2*s*l)+" = "+ans3+" \\] So the total surface area is <b>"+ans3+" square centimetres</b>.",{mode:mode,s:s,l:l,shape:"pyramid"});
+  q.figure=u1figPyr(s,Math.sqrt(Math.max(l*l-(s/2)*(s/2),0.25)),{sLab:fmt(s)+" cm",lLab:fmt(l)+" cm"});
+  return q;
+});
+
+/* 21. The one-third relation carried into a comparison or a total (5.5) */
+// LEVELBASIS: u1-relation-compare=apply the one-third volume relationship and then combine or compare the two volumes (5.5)
+E("u1-relation-compare",1,["5.5"],2,"gen",function(){
+  var mode=ri(1,4);
+  /* In the total modes the key is 4s, the largest option: keep s
+     where 3s and 4s share a digit count, so the key never stands
+     alone as the only longer number. The difference modes are
+     safe at any s, since 3s and 4s flank the key 2s in length. */
+  var small=(mode===2||mode===4)?(ri(1,2)===1?ri(8,24):ri(34,120)):ri(8,120);
+  var big=small*3,ans,ds,prompt,sol;
+  if(mode===1){
+    ans=big-small; ds=[fmt(big),fmt(small),fmt(big+small)];
+    prompt="A right cylinder has volume "+big+" cubic centimetres. A right cone has the same base and the same height as the cylinder. How much greater is the volume of the cylinder than the volume of the cone, in cubic centimetres?";
+    sol="The model shows the cone and cylinder sharing a base and a height, so the cone holds one third of the cylinder's volume: \\[ \\begin{aligned} V_{\\text{cone}} &= \\frac{1}{3} \\times "+big+" = "+small+" \\\\ \\text{Difference} &= "+big+" - "+small+" \\\\ &= "+ans+" \\end{aligned} \\] So the cylinder's volume is greater by <b>"+ans+" cubic centimetres</b>.";
+  }else if(mode===2){
+    ans=big+small; ds=[fmt(big),fmt(small),fmt(big-small)];
+    prompt="A right cone has volume "+small+" cubic centimetres. A right cylinder has the same base and the same height as the cone. Determine the total volume of the two solids together, in cubic centimetres.";
+    sol="The model shows the cone and cylinder sharing a base and a height, so the cylinder holds three times the cone's volume: \\[ \\begin{aligned} V_{\\text{cylinder}} &= 3 \\times "+small+" = "+big+" \\\\ \\text{Total} &= "+big+" + "+small+" \\\\ &= "+ans+" \\end{aligned} \\] So the total volume is <b>"+ans+" cubic centimetres</b>.";
+  }else if(mode===3){
+    ans=big-small; ds=[fmt(big),fmt(small),fmt(big+small)];
+    prompt="A right prism has volume "+big+" cubic centimetres. A right pyramid has the same base and the same height as the prism. How much greater is the volume of the prism than the volume of the pyramid, in cubic centimetres?";
+    sol="The model shows the pyramid and prism sharing a base and a height, so the pyramid holds one third of the prism's volume: \\[ \\begin{aligned} V_{\\text{pyramid}} &= \\frac{1}{3} \\times "+big+" = "+small+" \\\\ \\text{Difference} &= "+big+" - "+small+" \\\\ &= "+ans+" \\end{aligned} \\] So the prism's volume is greater by <b>"+ans+" cubic centimetres</b>.";
+  }else{
+    ans=big+small; ds=[fmt(big),fmt(small),fmt(big-small)];
+    prompt="A right pyramid has volume "+small+" cubic centimetres. A right prism has the same base and the same height as the pyramid. Determine the total volume of the two solids together, in cubic centimetres.";
+    sol="The model shows the pyramid and prism sharing a base and a height, so the prism holds three times the pyramid's volume: \\[ \\begin{aligned} V_{\\text{prism}} &= 3 \\times "+small+" = "+big+" \\\\ \\text{Total} &= "+big+" + "+small+" \\\\ &= "+ans+" \\end{aligned} \\] So the total volume is <b>"+ans+" cubic centimetres</b>.";
+  }
+  var q=mcq(prompt,fmt(ans),balDp(fmt(ans),ds),sol,{mode:mode,small:small,shape:(mode===1||mode===2)?"cylinder and cone":"prism and pyramid"});
+  if(mode===1)q.figure=u1figPair("cyl","cone",fmt(big)+" cm³","?");
+  else if(mode===2)q.figure=u1figPair("cone","cyl",fmt(small)+" cm³","?");
+  else if(mode===3)q.figure=u1figPair("prism","pyr",fmt(big)+" cm³","?");
+  else q.figure=u1figPair("pyr","prism",fmt(small)+" cm³","?");
+  return q;
+});
+
+/* 22. Unknown dimension from a volume, two steps (5.6) */
+// LEVELBASIS: u1-vol-unknown-2=determine an unknown dimension of a cone, triangular prism or square pyramid from its volume in two steps (5.6)
+E("u1-vol-unknown-2",1,["5.6"],2,"gen",function(){
+  var mode=ri(1,3);
+  if(mode===1){
+    var r=ri(3,9),h=pick([3,6,9,12]),V=u1r1(Math.PI*r*r*h/3);
+    var q=numq("A cone has height "+h+" cm and volume "+fmt(V)+" cubic centimetres. Determine its radius. Give your answer to the nearest tenth, in centimetres.",r,0.11,
+      "Substitute the known values into \\(V = \\frac{1}{3} A_b \\times h\\), where the base area is \\(A_b = \\pi r^2\\), and solve for the radius: \\[ \\begin{aligned} "+fmt(V)+" &= \\frac{1}{3} \\times \\pi r^2 \\times "+h+" \\\\ r^2 &\\approx \\frac{3 \\times "+fmt(V)+"}{\\pi \\times "+h+"} \\\\ r &\\approx "+r+" \\end{aligned} \\] So the radius is <b>"+r+" centimetres</b>.",{mode:mode,h:h,shape:"cone"});
+    q.figure=u1figCone(r,h,{rLab:"?",hLab:fmt(h)+" cm"});
+    return q;
+  }
+  if(mode===2){
+    var tb=pick([4,6,8,10]),L=ri(5,12),th=ri(3,8),V2=(tb*th/2)*L;
+    var q=numq("A triangular prism has volume "+fmt(V2)+" cubic centimetres. Its triangular end has base "+tb+" cm, and the prism is "+L+" cm long. Determine the height of the triangular end. Give your answer to the nearest tenth, in centimetres.",th,0.11,
+      "The volume of a prism is the area of its base times its length, so first recover the area of the triangular end: \\[ \\begin{aligned} A_b &= \\frac{"+fmt(V2)+"}{"+L+"} = "+fmt(tb*th/2)+" \\\\ \\frac{1}{2} \\times "+tb+" \\times h &= "+fmt(tb*th/2)+" \\\\ h &= "+th+" \\end{aligned} \\] So the height of the triangular end is <b>"+th+" centimetres</b>.",{mode:mode,tb:tb,L:L,shape:"triangular prism"});
+    q.figure=u1figTriPrism(tb,th,L,fmt(tb)+" cm","?",fmt(L)+" cm");
+    return q;
+  }
+  var s=ri(3,10),h3=pick([3,6,9]),V3=s*s*h3/3;
+  var q=numq("A square based pyramid has height "+h3+" cm and volume "+V3+" cubic centimetres. Determine the side length of its base. Give your answer to the nearest tenth, in centimetres.",s,0.11,
+    "Substitute the known values into \\(V = \\frac{1}{3} A_b \\times h\\) and solve first for the base area, then for the side: \\[ \\begin{aligned} "+V3+" &= \\frac{1}{3} \\times A_b \\times "+h3+" \\\\ A_b &= \\frac{3 \\times "+V3+"}{"+h3+"} = "+(s*s)+" \\\\ s &= \\sqrt{"+(s*s)+"} = "+s+" \\end{aligned} \\] So the base side is <b>"+s+" centimetres</b>.",{mode:mode,h:h3,shape:"pyramid"});
+  q.figure=u1figPyr(s,h3,{sLab:"?",hLab:fmt(h3)+" cm"});
+  return q;
+});
+
+/* 23. Between two sphere measures in two steps, the given stated in exact form (5.7, 5.8) */
+// LEVELBASIS: u1-sphere-pair=work between two sphere measures in two steps, with the given measure stated in exact form in terms of pi: circumference to surface area, surface area to volume, or volume to surface area (5.7, 5.8)
+E("u1-sphere-pair",1,["5.7","5.8"],2,"gen",function(){
+  var mode=ri(1,3),prof=pick([
+    {name:"spherical garden ornament",lo:3,hi:12},
+    {name:"globe",lo:10,hi:20},
+    {name:"spherical water tank",lo:8,hi:18},
+    {name:"spherical exercise ball",lo:15,hi:35},
+    {name:"beach ball",lo:12,hi:24}
+  ]);
+  var r=ri(prof.lo,prof.hi);
+  if(mode===1){
+    var ans=u1r1(4*Math.PI*r*r);
+    var q=numq("The circumference of the great circle of a "+prof.name+" is \\("+(2*r)+"\\pi\\) cm. Determine the surface area of the sphere. Give your answer to the nearest tenth, in square centimetres.",ans,0.11,
+      "The great circle has the same radius as the sphere, so first recover the radius from its circumference: \\[ \\begin{aligned} 2\\pi r &= "+(2*r)+"\\pi \\\\ r &= "+r+" \\\\ SA &= 4\\pi("+r+")^2 \\\\ &\\approx "+fmt(ans)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans)+" square centimetres</b>.",{mode:mode,r:r,prof:prof.name});
+    q.figure=u1figSphere("?",null);
+    return q;
+  }
+  if(mode===2){
+    var ans2=u1r1(4*Math.PI*r*r*r/3);
+    var q=numq("A "+prof.name+" has surface area \\("+(4*r*r)+"\\pi\\) square centimetres. Determine its volume. Give your answer to the nearest tenth, in cubic centimetres.",ans2,0.11,
+      "Substitute the known value into the surface area formula \\(SA = 4\\pi r^2\\) and solve for the radius first: \\[ \\begin{aligned} 4\\pi r^2 &= "+(4*r*r)+"\\pi \\\\ r^2 &= "+(r*r)+" \\\\ r &= "+r+" \\\\ V &= \\frac{4}{3}\\pi("+r+")^3 \\\\ &\\approx "+fmt(ans2)+" \\end{aligned} \\] So the volume is <b>"+fmt(ans2)+" cubic centimetres</b>.",{mode:mode,r:r,prof:prof.name});
+    q.figure=u1figSphere("?",null);
+    return q;
+  }
+  var r3=3*ri(Math.ceil(prof.lo/3),Math.floor(prof.hi/3)),Vc=4*r3*r3*r3/3,ans3=u1r1(4*Math.PI*r3*r3);
+  var q=numq("A "+prof.name+" has volume \\("+Vc+"\\pi\\) cubic centimetres. Determine its surface area. Give your answer to the nearest tenth, in square centimetres.",ans3,0.11,
+    "Substitute the known value into the volume formula \\(V = \\frac{4}{3}\\pi r^3\\) and solve for the radius first: \\[ \\begin{aligned} \\frac{4}{3}\\pi r^3 &= "+Vc+"\\pi \\\\ r^3 &= "+(r3*r3*r3)+" \\\\ r &= "+r3+" \\\\ SA &= 4\\pi("+r3+")^2 \\\\ &\\approx "+fmt(ans3)+" \\end{aligned} \\] So the surface area is <b>"+fmt(ans3)+" square centimetres</b>.",{mode:mode,r:r3,prof:prof.name});
+  q.figure=u1figSphere("?",null);
+  return q;
+});
+
+/* 24. Referents for SI and imperial units, and comparing the two systems (5.10, 5.11) */
+// LEVELBASIS: u1-referent-measure=provide referents for SI and imperial units and compare the two systems through them (5.10, 5.11)
+E("u1-referent-measure",1,["5.10","5.11"],2,"var",varset([
+  function(){return mcq("Which referent is closest to 1 yard?",
+    "the length of a baseball bat",["the height of a doorway","the width of an adult thumb","the length of a school bus"],
+    "A baseball bat is about 0.9 m long, close to 1 yard at 0.91 m. A doorway is about 2 m high, a thumb is about 1 inch wide, and a school bus is many metres long. The closest referent is <b>the length of a baseball bat</b>.",{});},
+  function(){return mcq("Which referent is closest to 1 mile?",
+    "about 4 laps of a 400 metre track",["about 1 lap of a 400 metre track","about 40 laps of a 400 metre track","about 400 laps of a 400 metre track"],
+    "Four laps of a 400 m track total 1600 m, and 1 mile is about 1609 m. One lap is only 400 m, and 40 or 400 laps are far beyond a mile. The closest referent is <b>about 4 laps of a 400 metre track</b>.",{});},
+  function(){return mcq("Which referent is closest to 1 metre?",
+    "the height of a doorknob from the floor",["the height of a two storey house","the width of an adult's outstretched arms","the length of a full size school bus"],
+    "A doorknob sits about 1 m above the floor. A two storey house and a school bus are many metres, and outstretched arms span well over a metre and a half. The closest referent is <b>the height of a doorknob from the floor</b>.",{});},
+  function(){return mcq("Which statement correctly compares an inch and a centimetre using referents?",
+    "An inch is about a thumb width, longer than a centimetre at about a fingernail width",
+    ["A centimetre is about a thumb width, longer than an inch at about a fingernail width","An inch is about a fingernail width, the same as a centimetre at about a thumb width","A centimetre is about a thumb width, the same as an inch at about a fingernail width"],
+    "An adult thumb is about an inch wide and a fingernail is about a centimetre wide, and 1 inch is 2.54 centimetres, so the inch is longer. The correct statement is <b>an inch is about a thumb width, longer than a centimetre at about a fingernail width</b>.",{});},
+  function(){return mcq("Which statement correctly compares 1 metre and 1 foot?",
+    "A metre is a little longer than 3 feet",["A foot is a little longer than 3 metres","A metre is exactly the same as 3 feet","A foot is a little less than 3 metres"],
+    "One foot is about 0.3 m, so 3 feet are about 0.9 m, a little less than a full metre. The correct statement is <b>a metre is a little longer than 3 feet</b>.",{});},
+  function(){return mcq("Which pair of measures is correctly matched to the same referent?",
+    "A standard ruler: about 1 foot long and about 30 centimetres long",
+    ["A standard ruler: about 1 yard long and about 30 centimetres long","A standard ruler: about 1 foot long and about 3 centimetres long","A standard ruler: about 1 metre long and about 300 centimetres long"],
+    "A standard ruler is 12 inches, which is 1 foot, and 12 inches is about 30 centimetres. The correctly matched pair is <b>a standard ruler: about 1 foot long and about 30 centimetres long</b>.",{});},
+  function(){return mcq("Which statement correctly relates a centimetre and a millimetre using referents?",
+    "A centimetre is about a fingernail width and a millimetre about a dime's thickness, so 1 centimetre is 10 millimetres",
+    ["A millimetre is about a fingernail width and a centimetre about a dime's thickness, so 1 centimetre is 10 millimetres","A centimetre is about a fingernail width and a millimetre about a dime's thickness, so 1 centimetre is 100 millimetres","A centimetre is about a dime's thickness and a millimetre about a fingernail width, so 1 centimetre is 100 millimetres"],
+    "A fingernail is about 1 cm wide and a dime is about 1 mm thick, and the SI units step by tens, so 1 centimetre is 10 millimetres. The correct statement is <b>a centimetre is about a fingernail width and a millimetre about a dime's thickness, so 1 centimetre is 10 millimetres</b>.",{});},
+  function(){return mcq("Which referent is closest to 1 kilometre?",
+    "about ten football fields laid end to end",["about one football field laid end to end","about one hundred football fields end to end","about ten laps of a 400 metre track"],
+    "A football field is about 100 m long, so ten of them laid end to end total about 1000 m, which is 1 kilometre. Ten laps of a 400 m track would be 4 kilometres. The closest referent is <b>about ten football fields laid end to end</b>.",{});}
+]));
+
+/* 25. Estimate with a referent, then carry the estimate through a second step (5.12) */
+// LEVELBASIS: u1-estimate-chain=estimate a linear measure with a referent and carry the estimate through a second step, a unit change or a comparison (5.12)
+E("u1-estimate-chain",1,["5.12"],2,"gen",function(){
+  var mode=ri(1,3),ans,ds,prompt,sol,tries=0;
+  do{
+    tries++;
+    if(mode===1){
+      var ref=pick([{name:"floor tile",len:30,unit:"centimetres"},{name:"paperclip",len:3,unit:"centimetres"},{name:"thumb width",len:2,unit:"centimetres"},{name:"notebook length",len:25,unit:"centimetres"}]);
+      var n=ri(6,20),tot=n*ref.len; ans=tot/100;
+      /* Distractors near the key, mostly at the key's own decimal
+         precision, chosen so the set passes u1keyLenOk below.
+         balDp is not applied to this entry: its decimal padding
+         can itself leave the key standing alone in length. */
+      var cand=[ans+1,ans+2,ans*2,ans-1,ans*10,ans/2,ans+10,tot];
+      ds=[];
+      for(var ci=0;ci<cand.length&&ds.length<3;ci++){
+        var cs=fmt(u1r2(cand[ci]));
+        if(cand[ci]>0&&cs!==fmt(ans)&&ds.indexOf(cs)<0)ds.push(cs);
+      }
+      prompt="A "+ref.name+" is about "+ref.len+" centimetres long. A counter is about "+n+" "+ref.name+" lengths long. Estimate the length of the counter, in metres.";
+      sol="Use the "+ref.name+" as the referent and multiply the count by its length, then change the estimate to metres: \\[ \\begin{aligned} "+n+" \\times "+ref.len+" &= "+tot+" \\text{ centimetres} \\\\ "+tot+" \\div 100 &= "+fmt(ans)+" \\end{aligned} \\] The best estimate is <b>"+fmt(ans)+" metres</b>.";
+    }else if(mode===2){
+      var ref2=pick([{name:"doorway height",len:2,unit:"metres"},{name:"car length",len:4,unit:"metres"}]);
+      var n1=ri(5,9),n2=ri(2,n1-1),ans2=(n1-n2)*ref2.len;
+      ds=[fmt((n1+n2)*ref2.len),fmt(n1*ref2.len),fmt(n1-n2)];
+      prompt="A "+ref2.name+" is about "+ref2.len+" metres. A gym is about "+n1+" of these units long, and a classroom is about "+n2+" of these units long. Estimate how much longer the gym is than the classroom, in metres.";
+      sol="Estimate each length with the referent, then subtract: \\[ \\begin{aligned} \\text{Gym} &\\approx "+n1+" \\times "+ref2.len+" = "+(n1*ref2.len)+" \\\\ \\text{Classroom} &\\approx "+n2+" \\times "+ref2.len+" = "+(n2*ref2.len)+" \\\\ \\text{Difference} &\\approx "+(n1*ref2.len)+" - "+(n2*ref2.len)+" = "+ans2+" \\end{aligned} \\] The best estimate is <b>"+ans2+" metres</b> longer.";
+      ans=ans2;
+    }else{
+      var n3=ri(3,12); ans=36*n3;
+      var cand3=[ans+36,ans-36,ans+72,ans-72,24*n3,12*n3];
+      ds=[];
+      for(var cj=0;cj<cand3.length&&ds.length<3;cj++){
+        var cs3=fmt(cand3[cj]);
+        if(cand3[cj]>0&&cs3!==fmt(ans)&&ds.indexOf(cs3)<0)ds.push(cs3);
+      }
+      prompt="A garden bed is about "+n3+" yard lengths long. One yard is 3 feet, and one foot is 12 inches. Estimate the length of the garden bed, in inches.";
+      sol="Use the yard as the referent and work through feet to inches: \\[ \\begin{aligned} "+n3+" \\times 3 &= "+(3*n3)+" \\text{ feet} \\\\ "+(3*n3)+" \\times 12 &= "+ans+" \\end{aligned} \\] The best estimate is <b>"+ans+" inches</b>.";
+    }
+  }while((!u1setOk([fmt(ans)].concat(ds))||!u1keyLenOk(fmt(ans),ds))&&tries<80);
+  return mcq(prompt,fmt(ans),ds,sol,{mode:mode,ans:ans});
+});
+
+/* 26. Justify the choice of unit in a problem context, second set (5.13) */
+// LEVELBASIS: u1-justify-measure=recognize the unit matched to the size of the measure in a problem context (5.13)
+E("u1-justify-measure",1,["5.13"],2,"var",varset([
+  function(){return mcq("A surveyor must record the length of a football field for a site plan. Which choice of unit is best justified?",
+    "Metres, because the field is a long measure and the count stays manageable",
+    ["Kilometres, because the field is a long measure and the count stays manageable","Centimetres, because the field is short and the count stays manageable","Metres only, because the field is long and no other unit can be used"],
+    "A football field is about a hundred metres long, so metres give a manageable count that a site plan can use directly. The best justified choice is <b>metres, because the field is a long measure and the count stays manageable</b>.",{});},
+  function(){return mcq("A jeweller must record the width of a ring band for a sizing chart. Which choice of unit is best justified?",
+    "Millimetres, because the band is narrow and small units show the detail",
+    ["Centimetres, because the band is narrow and small units show the detail","Metres only, because the band is wide and large units show the detail","Kilometres, because the band is narrow and no other unit can be used"],
+    "A ring band is only a few millimetres wide, so millimetres give a whole number count that shows the detail a sizing chart needs. The best justified choice is <b>millimetres, because the band is narrow and small units show the detail</b>.",{});},
+  function(){return mcq("A hiker must record the length of a trail for a park guide. Which choice of unit is best justified?",
+    "Kilometres, because the trail is long and the count stays manageable",
+    ["Millimetres, because the trail is long and the count stays small","Metres, because the trail is short and the count stays manageable","Kilometres only, because the trail is long and no other unit can be used"],
+    "A hiking trail runs to several kilometres, so kilometres keep the count manageable in a park guide. The best justified choice is <b>kilometres, because the trail is long and the count stays manageable</b>.",{});},
+  function(){return mcq("A pool attendant must record the depth of a swimming pool for a safety sign. Which choice of unit is best justified?",
+    "Metres, because the depth is moderate and the count is easy to read",
+    ["Kilometres, because the depth is moderate and the count is easy to read","Millimetres, because the depth is very large and the count is easy to read","Centimetres only, because the depth is moderate and decimals are never allowed"],
+    "A pool depth is a moderate measure of a few metres, and metres give a short count that swimmers can read at a glance. The best justified choice is <b>metres, because the depth is moderate and the count is easy to read</b>.",{});},
+  function(){return mcq("A homeowner must record the length of a driveway for a paving quote. Which choice of unit is best justified?",
+    "Metres, because the driveway is moderate and the count is easy to handle",
+    ["Millimetres, because the driveway is moderate and the count is easy to handle","Kilometres, because the driveway is very small and the count is easy to handle","Inches only, because the driveway is moderate and no other unit can be used"],
+    "A driveway is a moderate measure of some metres, so metres keep the count easy to handle when comparing paving quotes. The best justified choice is <b>metres, because the driveway is moderate and the count is easy to handle</b>.",{});},
+  function(){return mcq("A nurse must record the length of a newborn baby for a health chart. Which choice of unit is best justified?",
+    "Centimetres, because a baby's length is moderate and the count is easy to read",
+    ["Kilometres, because a baby's length is moderate and the count is easy to read","Millimetres, because a baby's length is very large and the count is easy to read","Metres only, because a baby's length is moderate and decimals are never allowed"],
+    "A newborn's length is a moderate measure, and centimetres give a whole number count that is easy to read and compare on a chart. The best justified choice is <b>centimetres, because a baby's length is moderate and the count is easy to read</b>.",{});},
+  function(){return mcq("A tiler must record the width of the grout gap between tiles for a job sheet. Which choice of unit is best justified?",
+    "Millimetres, because the gap is tiny and small units show the detail",
+    ["Centimetres, because the gap is tiny and small units show the detail","Metres only, because the gap is wide and large units show the detail","Kilometres, because the gap is tiny and no other unit can be used"],
+    "A grout gap is only a few millimetres wide, so millimetres give a whole number count that shows the detail a job sheet needs. The best justified choice is <b>millimetres, because the gap is tiny and small units show the detail</b>.",{});},
+  function(){return mcq("A travel agent must record the distance between two cities for a flight plan. Which choice of unit is best justified?",
+    "Kilometres, because the distance is long and the count stays manageable",
+    ["Centimetres, because the distance is long and the count stays manageable","Millimetres, because the distance is short and the count stays manageable","Metres only, because the distance is long and no other unit can be used"],
+    "The distance between cities runs to hundreds of kilometres, so kilometres keep the count manageable in a flight plan. The best justified choice is <b>kilometres, because the distance is long and the count stays manageable</b>.",{});}
+]));
+
+/* 27. Two-step problems from measures taken with instruments (5.14) */
+// LEVELBASIS: u1-instrument-problem=solve a two-step problem involving a linear measure taken with a tape, ruler or caliper (5.14)
+E("u1-instrument-problem",1,["5.14"],2,"gen",function(){
+  var mode=ri(1,4);
+  if(mode===1){
+    var a=ri(4,9),b=ri(3,7),door=pick([0.8,0.9,1.0]),per=a+b+a+b,ans=u1r2(per-door);
+    var q=numq("A tape measure gives the length of a rectangular room as "+a+" metres and the width as "+b+" metres. Baseboard is fitted along all four walls except across a doorway "+fmt(door)+" metres wide. Determine the total length of baseboard needed, in metres.",ans,0.011,
+      "Add the four sides first. The two lengths are each "+a+" metres and the two widths are each "+b+" metres: \\[ \\begin{aligned} "+a+" + "+b+" + "+a+" + "+b+" &= "+per+" \\\\ "+per+" - "+fmt(door)+" &= "+fmt(ans)+" \\end{aligned} \\] So the baseboard needed is <b>"+fmt(ans)+" metres</b>.",{mode:mode,a:a,b:b,shape:"rectangle"});
+    q.figure=u1figRect(a,b,fmt(a)+" m",fmt(b)+" m");
+    return q;
+  }
+  if(mode===2){
+    var T=ri(2,6),P=pick([25,40,55,70,85,120,150]),ans2=T*100-P;
+    return numq("A measuring tape shows that a board is "+T+" metres long. A piece "+P+" centimetres long is cut off one end. Determine the length of the board that remains, in centimetres.",ans2,0.011,
+      "Change the tape reading to centimetres first, then subtract the piece cut off: \\[ \\begin{aligned} "+T+" \\times 100 &= "+(T*100)+" \\\\ "+(T*100)+" - "+P+" &= "+ans2+" \\end{aligned} \\] So the length remaining is <b>"+ans2+" centimetres</b>.",{mode:mode,T:T,P:P});
+  }
+  if(mode===3){
+    var s=ri(6,15),P3=4*s;
+    return numq("A tape measure wrapped around a square fence post reads "+P3+" centimetres. The reading is the perimeter of the square cross-section of the post. Determine the width of one face of the post, in centimetres.",s,0.011,
+      "The tape reading covers the four equal faces of the square cross-section, so divide by four: \\[ \\begin{aligned} "+P3+" \\div 4 &= "+s+" \\end{aligned} \\] So one face is <b>"+s+" centimetres</b> wide.",{mode:mode,s:s});
+  }
+  var start=pick([1.5,2.5,3.2,4.6]),len=ri(5,9)+pick([0,0.5]),end=u1r1(start+len);
+  var q=numq("On a centimetre ruler, a strip of card starts at the "+fmt(start)+" centimetre mark and ends at the "+fmt(end)+" centimetre mark. Determine the length of the strip, in centimetres.",len,0.011,
+    "Subtract the starting mark from the ending mark, since the strip does not start at zero: \\[ "+fmt(end)+" - "+fmt(start)+" = "+fmt(len)+" \\] The length is <b>"+fmt(len)+" centimetres</b>.",{mode:mode,start:start});
+  q.figure=u1figRuler({min:0,max:Math.ceil(end)+1,major:1,minorPer:10,from:start,to:end,unit:"cm"});
+  return q;
+});
+
+/* 28. Personal strategy for a hard-to-measure length, second set (5.15) */
+// LEVELBASIS: u1-strategy-measure=select the taught measurement strategy for a hard-to-measure length (5.15)
+E("u1-strategy-measure",1,["5.15"],2,"var",varset([
+  function(){return mcq("Which strategy best determines the circumference of a bicycle wheel?",
+    "Roll the wheel one full turn along the ground and measure the distance travelled",
+    ["Measure straight across the wheel, then report that as the distance around it","Roll the wheel one full turn along the ground and count the spokes that pass","Estimate the distance around by eye, then report that as the circumference"],
+    "One full turn lays the circumference out along the ground, so the distance travelled in exactly one turn is the circumference. The best strategy is to <b>roll the wheel one full turn along the ground and measure the distance travelled</b>.",{});},
+  function(){return mcq("Which strategy best determines the diameter of a round rug?",
+    "Fold the rug in half and measure straight across the fold from edge to edge",
+    ["Fold the rug in half and measure along the curved edge from end to end","Measure the distance around the rug, then report that as the diameter","Estimate the width by eye, then report that guess as the diameter"],
+    "Folding the rug in half puts the fold across the centre, so the straight measure along the fold from edge to edge is the diameter. The best strategy is to <b>fold the rug in half and measure straight across the fold from edge to edge</b>.",{});},
+  function(){return mcq("Which strategy best determines the length of a curved design on a poster?",
+    "Lay a thread along the curve, then straighten the thread and measure it",
+    ["Draw a straight line between the ends of the curve and measure that line","Lay a thread along the curve, then count the colours the thread crosses","Estimate the curve length by eye and report the guess as the length"],
+    "A thread can follow the curve. Straightening it and measuring it gives the length of the curve itself, not the shortcut across it. The best strategy is to <b>lay a thread along the curve, then straighten the thread and measure it</b>.",{});},
+  function(){return mcq("Which strategy best determines the perimeter of an irregular garden bed?",
+    "Wrap a rope around the bed, mark where it meets, then measure the rope laid straight",
+    ["Measure the longest side of the bed, then multiply that length by four","Wrap a rope around the bed, mark where it meets, then measure only half the rope","Estimate each side by eye, then add the guesses and report the total"],
+    "A rope can follow the irregular edge all the way around. Measuring the marked rope laid straight gives the full perimeter. The best strategy is to <b>wrap a rope around the bed, mark where it meets, then measure the rope laid straight</b>.",{});},
+  function(){return mcq("Which strategy best determines the distance around a round garden?",
+    "Wrap a tape around the garden edge, mark the join, then read the full tape length",
+    ["Measure straight across the centre of the garden and report that as the distance","Wrap a tape around the garden edge, mark the join, then read a quarter of the length","Estimate the distance by eye and report that as the measured distance"],
+    "A flexible tape follows the round edge all the way around, so the full reading at the join is the distance around. The best strategy is to <b>wrap a tape around the garden edge, mark the join, then read the full tape length</b>.",{});},
+  function(){return mcq("Which strategy best determines the length of a winding driveway?",
+    "Lay a tape along the drive in straight sections and add the section lengths",
+    ["Measure the straight distance from the start to the end of the drive","Lay a tape along the drive in straight sections and multiply the lengths","Estimate the length by pacing beside it and report the pace count alone"],
+    "Short straight tape sections can follow the winding drive piece by piece, and adding the sections gives its full length. The best strategy is to <b>lay a tape along the drive in straight sections and add the section lengths</b>.",{});},
+  function(){return mcq("Which strategy best determines the circumference of a basketball rim?",
+    "Wrap a string around the rim, mark where it meets, then measure the string flat",
+    ["Measure straight across the rim and report that as the distance around it","Wrap a string around the rim, mark where it meets, then weigh the string","Estimate the distance by eye and report that as the measured distance"],
+    "A string can follow the rim all the way around. Marking the join and measuring the string flat gives the circumference. The best strategy is to <b>wrap a string around the rim, mark where it meets, then measure the string flat</b>.",{});},
+  function(){return mcq("Which strategy best determines the length of a wall run that turns a corner?",
+    "Measure each straight section of wall with a tape and add the section lengths",
+    ["Measure the straight distance between the two ends of the run","Measure each straight section of wall with a tape and multiply the lengths","Estimate each section by eye and add the guesses for the total"],
+    "Each straight section can be taped directly, and the run's total length is the sum of its sections. The best strategy is to <b>measure each straight section of wall with a tape and add the section lengths</b>.",{});}
+]));
+
+/* 29. Conversion chains of two or three proportional steps (6.1) */
+// LEVELBASIS: u1-convert-chain=convert within or between systems through a chain of two or three proportional steps (6.1)
+E("u1-convert-chain",1,["6.1"],2,"gen",function(){
+  var mode=ri(1,5);
+  if(mode===1){
+    var v=ri(2,15),km=fmt(v*1.6),ans=v*1600;
+    return numq("Convert "+v+" miles to metres. Use 1 mile = 1.6 kilometres.",ans,0.011,
+      "Work through kilometres as the middle step, multiplying by the conversion factor at each step: \\[ \\begin{aligned} "+v+" \\times 1.6 &= "+km+" \\text{ kilometres} \\\\ "+km+" \\times 1000 &= "+ans+" \\end{aligned} \\] So the measure is <b>"+ans+" metres</b>.",{mode:mode,v:v});
+  }
+  if(mode===2){
+    var v2=ri(2,20),inch=v2*12,ans2=u1r2(inch*2.54);
+    return numq("Convert "+v2+" feet to centimetres. Use 1 foot = 12 inches and 1 inch = 2.54 centimetres.",ans2,0.011,
+      "Work through inches as the middle step, multiplying by the conversion factor at each step: \\[ \\begin{aligned} "+v2+" \\times 12 &= "+inch+" \\text{ inches} \\\\ "+inch+" \\times 2.54 &= "+fmt(ans2)+" \\end{aligned} \\] So the measure is <b>"+fmt(ans2)+" centimetres</b>.",{mode:mode,v:v2});
+  }
+  if(mode===3){
+    var v3=ri(1,9)+0.5,m3=v3*1000,ans3=v3*100000;
+    return numq("Convert "+fmt(v3)+" kilometres to centimetres.",ans3,0.011,
+      "Work through metres as the middle step, multiplying by the conversion factor at each step: \\[ \\begin{aligned} "+fmt(v3)+" \\times 1000 &= "+fmt(m3)+" \\text{ metres} \\\\ "+fmt(m3)+" \\times 100 &= "+fmt(ans3)+" \\end{aligned} \\] So the measure is <b>"+fmt(ans3)+" centimetres</b>.",{mode:mode,v:v3});
+  }
+  if(mode===4){
+    var inch4=pick([24,36,48,60]),cm4=u1r1(inch4*2.54),ans4=inch4/12;
+    return numq("A board is "+fmt(cm4)+" centimetres long. Convert this length to feet. Use 1 inch = 2.54 centimetres and 1 foot = 12 inches.",ans4,0.011,
+      "Work through inches as the middle step, dividing by the conversion factor at each step: \\[ \\begin{aligned} "+fmt(cm4)+" \\div 2.54 &\\approx "+inch4+" \\text{ inches} \\\\ "+inch4+" \\div 12 &= "+ans4+" \\end{aligned} \\] So the board is <b>"+ans4+" feet</b> long.",{mode:mode,inch:inch4});
+  }
+  var v5=ri(2,12),ft5=v5*3,inch5=ft5*12,ans5=u1r2(inch5*2.54);
+  return numq("Convert "+v5+" yards to centimetres. Use 1 yard = 3 feet, 1 foot = 12 inches and 1 inch = 2.54 centimetres.",ans5,0.011,
+    "Work through feet and then inches as the middle steps, multiplying by the conversion factor at each step: \\[ \\begin{aligned} "+v5+" \\times 3 &= "+ft5+" \\text{ feet} \\\\ "+ft5+" \\times 12 &= "+inch5+" \\text{ inches} \\\\ "+inch5+" \\times 2.54 &= "+fmt(ans5)+" \\end{aligned} \\] So the measure is <b>"+fmt(ans5)+" centimetres</b>.",{mode:mode,v:v5});
+});
+
+/* 30. Unit analysis, two-factor setups and worked conversions (6.3) */
+// LEVELBASIS: u1-unit-analysis-2=verify a conversion by unit analysis, including two-factor setups and worked conversions (6.3)
+E("u1-unit-analysis-2",1,["6.3"],2,"var",varset([
+  function(){return mcq("Which setup correctly converts 2.5 miles to metres? Use 1 mile = 1.6 kilometres.",
+    "2.5 mi x (1.6 km / 1 mi) x (1000 m / 1 km)",
+    ["2.5 mi x (1 mi / 1.6 km) x (1000 m / 1 km)","2.5 mi x (1.6 km / 1 mi) x (1 km / 1000 m)","2.5 mi x (1000 m / 1 mi) x (1.6 km / 1 m)"],
+    "In the correct setup the miles cancel in the first factor and the kilometres cancel in the second, leaving only metres, and each factor is a true conversion. The correct setup is <b>2.5 mi x (1.6 km / 1 mi) x (1000 m / 1 km)</b>.",{});},
+  function(){return mcq("A student converts 450 centimetres to metres with 450 cm x (1 m / 100 cm) = 4.5 m. Which statement describes this work?",
+    "The setup is correct: centimetres cancel and the result is in metres",
+    ["The setup is wrong: the factor should be (100 cm / 1 m) to cancel","The setup is correct, but the result should be 45000 m, not 4.5 m","The setup is wrong: centimetres cancel only if the factor is inverted"],
+    "The centimetres in the given measure cancel the centimetres in the factor's denominator, leaving metres, and 450 divided by 100 is 4.5. The statement is <b>the setup is correct: centimetres cancel and the result is in metres</b>.",{});},
+  function(){return mcq("Which setup correctly converts 72 inches to yards?",
+    "72 in x (1 ft / 12 in) x (1 yd / 3 ft)",
+    ["72 in x (12 in / 1 ft) x (1 yd / 3 ft)","72 in x (1 ft / 12 in) x (3 ft / 1 yd)","72 in x (36 in / 1 yd) x (1 yd / 3 ft)"],
+    "In the correct setup the inches cancel in the first factor and the feet cancel in the second, leaving only yards, and each factor is a true conversion. The correct setup is <b>72 in x (1 ft / 12 in) x (1 yd / 3 ft)</b>.",{});},
+  function(){return mcq("Which setup correctly converts 0.75 kilometres to centimetres?",
+    "0.75 km x (1000 m / 1 km) x (100 cm / 1 m)",
+    ["0.75 km x (1 km / 1000 m) x (100 cm / 1 m)","0.75 km x (1000 m / 1 km) x (1 m / 100 cm)","0.75 km x (100 cm / 1 km) x (1000 m / 1 cm)"],
+    "In the correct setup the kilometres cancel in the first factor and the metres cancel in the second, leaving only centimetres, and each factor is a true conversion. The correct setup is <b>0.75 km x (1000 m / 1 km) x (100 cm / 1 m)</b>.",{});},
+  function(){return mcq("A student writes 3 ft x (12 in / 1 ft) x (2.54 cm / 1 in) to convert 3 feet to centimetres. Which statement describes this setup?",
+    "The setup is correct: feet and inches cancel in turn, leaving centimetres",
+    ["The setup is wrong: the second factor is upside down for cancelling inches","The setup is wrong: the first factor is upside down for cancelling feet","The setup is correct, but it converts 3 feet to inches, not to centimetres"],
+    "The feet cancel in the first factor and the inches cancel in the second, leaving centimetres, which is the unit asked for. The statement is <b>the setup is correct: feet and inches cancel in turn, leaving centimetres</b>.",{});},
+  function(){return mcq("Which setup correctly converts 2500 millimetres to metres?",
+    "2500 mm x (1 cm / 10 mm) x (1 m / 100 cm)",
+    ["2500 mm x (10 mm / 1 cm) x (1 m / 100 cm)","2500 mm x (1 cm / 10 mm) x (100 cm / 1 m)","2500 mm x (1 m / 10 mm) x (1 cm / 100 mm)"],
+    "In the correct setup the millimetres cancel in the first factor and the centimetres cancel in the second, leaving only metres, and each factor is a true conversion. The correct setup is <b>2500 mm x (1 cm / 10 mm) x (1 m / 100 cm)</b>.",{});},
+  function(){return mcq("Which setup correctly converts 1.4 metres to millimetres?",
+    "1.4 m x (100 cm / 1 m) x (10 mm / 1 cm)",
+    ["1.4 m x (1 m / 100 cm) x (10 mm / 1 cm)","1.4 m x (100 cm / 1 m) x (1 cm / 10 mm)","1.4 m x (10 mm / 1 m) x (100 cm / 1 mm)"],
+    "In the correct setup the metres cancel in the first factor and the centimetres cancel in the second, leaving only millimetres, and each factor is a true conversion. The correct setup is <b>1.4 m x (100 cm / 1 m) x (10 mm / 1 cm)</b>.",{});},
+  function(){return mcq("A student converts 8 yards to inches with 8 yd x (3 ft / 1 yd) x (12 in / 1 ft) = 288 in. Which statement describes this work?",
+    "The setup is correct: yards and feet cancel in turn, and 288 in is right",
+    ["The setup is correct, but the result should be 96 in, not 288 in","The setup is wrong: the first factor should be (1 yd / 3 ft) instead","The setup is wrong: inches do not cancel, so the result is not in inches"],
+    "The yards cancel in the first factor and the feet cancel in the second, leaving inches, and 8 times 3 times 12 is 288. The statement is <b>the setup is correct: yards and feet cancel in turn, and 288 in is right</b>.",{});}
+]));
+
+/* 31. Reasonableness of a conversion, mental mathematics, second set (6.4) */
+// LEVELBASIS: u1-reasonable-2=judge a stated conversion against one recalled conversion fact, or estimate with one referent multiplication (6.4)
+E("u1-reasonable-2",1,["6.4"],2,"var",varset([
+  function(){return mcq("A cyclist says a 12 kilometre ride is 1200 metres long. Judge this conversion.",
+    "Not reasonable: 1 km is 1000 m, so 12 km should be 12000 m",
+    ["Reasonable: 1 km is 100 m, so 12 km should be 1200 m","Not reasonable: 1 km is 100 m, so 12 km should be 120000 m","Reasonable: 1 km is 1000 m, so 12 km should be 1200 m"],
+    "Mentally, 1 km = 1000 m, so 12 km = 12000 m. The claim of 1200 m is ten times too small. It is <b>not reasonable: 1 km is 1000 m, so 12 km should be 12000 m</b>.",{});},
+  function(){return mcq("A garden hose 15 metres long is described as 1500 centimetres long. Judge this conversion.",
+    "Reasonable: 1 m is 100 cm, so 15 m should be 1500 cm",
+    ["Not reasonable: 1 m is 100 cm, so 15 m should be 1500 cm","Reasonable: 1 m is 10 cm, so 15 m should be 1500 cm","Not reasonable: 1 m is 10 cm, so 15 m should be 150 cm"],
+    "Mentally, 1 m = 100 cm, so 15 m = 1500 cm, which matches the claim. It is <b>reasonable: 1 m is 100 cm, so 15 m should be 1500 cm</b>.",{});},
+  function(){return mcq("A fence 6 feet high is described as about 1.8 metres high. Judge this conversion.",
+    "Reasonable: 1 ft is about 0.3 m, so 6 ft is about 1.8 m",
+    ["Not reasonable: 1 ft is about 0.3 m, so 6 ft is about 1.8 m","Reasonable: 1 ft is about 3 m, so 6 ft is about 1.8 m","Not reasonable: 1 ft is about 3 m, so 6 ft is about 18 m"],
+    "Mentally, 1 ft is about 0.3 m, so 6 ft is about 1.8 m, which matches the claim. It is <b>reasonable: 1 ft is about 0.3 m, so 6 ft is about 1.8 m</b>.",{});},
+  function(){return mcq("A photograph 10 inches wide is described as about 25 centimetres wide. Judge this conversion. Use 1 inch = 2.54 centimetres.",
+    "Reasonable: 10 times about 2.5 is about 25",
+    ["Not reasonable: 10 times about 2.5 is about 25","Reasonable: 10 divided by about 2.5 is about 25","Not reasonable: 10 divided by about 2.5 is about 4"],
+    "Mentally, multiply 10 by about 2.5 to get about 25, which matches the claim. It is <b>reasonable: 10 times about 2.5 is about 25</b>.",{});},
+  function(){return mcq("A ribbon 3 yards long is described as about 30 metres long. Judge this conversion.",
+    "Not reasonable: 3 yd is 9 ft, and 9 ft is only about 2.7 m",
+    ["Reasonable: 3 yd is 9 ft, and 9 ft is only about 2.7 m","Not reasonable: 3 yd is 30 ft, and 30 ft is about 9 m in total","Reasonable: 3 yd is 30 ft, and 30 ft is about 30 m in total"],
+    "Mentally, 3 yd is 9 ft, and at about 0.3 m per foot that is only about 2.7 m. The claim of 30 m is far too large. It is <b>not reasonable: 3 yd is 9 ft, and 9 ft is only about 2.7 m</b>.",{});},
+  function(){return mcq("A doorway 80 centimetres wide is described as 8 metres wide. Judge this conversion.",
+    "Not reasonable: 80 cm is 0.8 m, since 100 cm make 1 m",
+    ["Reasonable: 80 cm is 0.8 m, since 100 cm make 1 m","Not reasonable: 80 cm is 8 m, since 10 cm make 1 m","Reasonable: 80 cm is 80 m, since 100 cm make up one metre"],
+    "Mentally, 80 cm is most of the way to 100 cm, so it is 0.8 m, not 8 m. It is <b>not reasonable: 80 cm is 0.8 m, since 100 cm make 1 m</b>.",{});},
+  function(){return mcq("A marathon course of 42 kilometres is described as about 26 miles long. Judge this conversion. Use 1 mile = 1.6 kilometres.",
+    "Reasonable: 42 divided by 1.6 is about 26",
+    ["Not reasonable: 42 divided by 1.6 is about 26","Reasonable: 42 times 1.6 is about 26","Not reasonable: 42 times 1.6 is about 67"],
+    "Mentally, divide 42 by 1.6 to get about 26, which matches the claim. It is <b>reasonable: 42 divided by 1.6 is about 26</b>.",{});},
+  function(){return mcq("A pencil 18 centimetres long is described as 1800 millimetres long. Judge this conversion.",
+    "Not reasonable: 1 cm is 10 mm, so 18 cm should be 180 mm",
+    ["Reasonable: 1 cm is 10 mm, so 18 cm should be 1800 mm","Not reasonable: 1 cm is 100 mm, so 18 cm should be 1800 mm","Reasonable: 1 cm is 100 mm, so 18 cm should be 180 mm"],
+    "Mentally, 1 cm = 10 mm, so 18 cm = 180 mm. The claim of 1800 mm is ten times too large. It is <b>not reasonable: 1 cm is 10 mm, so 18 cm should be 180 mm</b>.",{});}
+]));
 
 /* ---- Prior knowledge tranche entries (Nov 15, 2026) ----
    Borrowed verbatim from the feeder banks named in each entry's

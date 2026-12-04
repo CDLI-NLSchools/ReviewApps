@@ -85,19 +85,19 @@ ok(C.units[7] === "Trigonometry", "Unit 7 is Trigonometry, saw " + C.units[7]);
 const placements = Object.values(C.unitInd).reduce((n, a) => n + a.length, 0);
 ok(placements === 118, "UNIT_IND has 118 placements, saw " + placements);
 
-ok(BANK.length === 265, "bank registers 265 entries, saw " + BANK.length);
+ok(BANK.length === 277, "bank registers 277 entries, saw " + BANK.length);
 const perUnit = {};
 BANK.forEach(e => { perUnit[e.unit] = (perUnit[e.unit] || 0) + 1; });
-const wantPerUnit = { 1: 43, 2: 57, 3: 36, 4: 44, 5: 35, 6: 23, 7: 27 };
+const wantPerUnit = { 1: 55, 2: 57, 3: 36, 4: 44, 5: 35, 6: 23, 7: 27 };
 Object.keys(wantPerUnit).forEach(u =>
   ok(perUnit[u] === wantPerUnit[u], "Unit " + u + " has " + wantPerUnit[u] + " entries, saw " + perUnit[u]));
 const kinds = {};
 BANK.forEach(e => { kinds[e.kind] = (kinds[e.kind] || 0) + 1; });
-ok(kinds.gen === 222 && kinds.var === 43, "kind census gen 222 / var 43, saw " + JSON.stringify(kinds));
+ok(kinds.gen === 229 && kinds.var === 48, "kind census gen 229 / var 48, saw " + JSON.stringify(kinds));
 const levels = {};
 BANK.forEach(e => { levels[e.level] = (levels[e.level] || 0) + 1; });
-ok(levels[1] === 126 && levels[2] === 136 && levels[3] === 3,
-   "level census 126/136/3, saw " + JSON.stringify(levels));
+ok(levels[1] === 126 && levels[2] === 148 && levels[3] === 3,
+   "level census 126/148/3, saw " + JSON.stringify(levels));
 
 /* The Nov 15, 2026 prior knowledge tranche: exactly the pinned
    72 IDs are flagged, each with provenance metadata, and the
@@ -112,7 +112,7 @@ ok(flagged.every(e => typeof e.pkSrc === "string" && e.pkSrc.length > 0 &&
    "every flagged entry carries pkSrc, pkFor and pkGroup");
 ok(flagged.every(e => e.pkFor.every(c => !!C.indicators[c])),
    "every pkFor code is a registered indicator of this course");
-const wantOrdinary = { 1: 24, 2: 40, 3: 29, 4: 36, 5: 27, 6: 17, 7: 20 };
+const wantOrdinary = { 1: 36, 2: 40, 3: 29, 4: 36, 5: 27, 6: 17, 7: 20 };
 Object.keys(wantOrdinary).forEach(u => {
   const n = BANK.filter(e => e.unit === +u && !e.pkFlag).length;
   ok(n === wantOrdinary[u], "Unit " + u + " ordinary count reproduces the pre-tranche bank (" + wantOrdinary[u] + "), saw " + n);
@@ -124,15 +124,16 @@ Object.keys(wantOrdinary).forEach(u => {
 /* Pin update, December 2, 2026 (Route 2 mid-course build): four written entries added (u1-planter-claim and u1-cone-shortcut, Level 3, 4 marks each; u2-which-two-same, Level 2, 3 marks; u3-factorable-k-cr, Level 3, 3 marks); bank 237 to 241 entries, per-unit counts Units 1 to 3 up by 2/1/1, CR manifest 190 to 194 keys, denominations 3x44 to 3x46 and 4x1 to 4x3, marks sum 428 to 442, level census 126/111/0 to 126/112/3. Values verified from the assembled bank the same day. */
 /* Pin update, December 3, 2026 (Level 2 lane, Unit 3 deepening): nine Level 2 entries added to Unit 3 (u3-two-digit-missing, u3-area-model-record, u3-area-model-factors, u3-verify-verdict, u3-strategy-coefficient, u3-mult-error-identify, u3-factor-expand-check at 2 marks; u3-factor-error-identify at 3 marks; u3-diff-squares-gcf at 2 marks), lifting codes 3.1, 3.2, 3.3, 3.5, 3.6, 3.7, 3.8, 3.13 and 3.14 to regular depth 2; bank 241 to 250 entries, Unit 3 27 to 36 (29 ordinary), gen 200 to 209, level census 126/112/3 to 126/121/3, CR manifest 194 to 203 keys, denominations 2x143 to 2x151 and 3x46 to 3x47, marks sum 442 to 461. Values verified from the assembled bank the same day. */
 /* Pin update, December 3, 2026 (Level 2 lane, Unit 2 deepening): fifteen Level 2 entries added to Unit 2 (u2-index-match, u2-rational-why, u2-negative-pattern, u2-perfect-factorization, u2-cube-root-strategy, u2-zero-one-why, u2-gcf-lcm-pair, u2-radical-mixed-check, u2-sort-count, u2-subsets-gen and u2-approx-locate at 2 marks; u2-problem-powers, u2-gcf-lcm-problem-2 and u2-order-negative at 3 marks; u2-error-powers unregistered on the u2-error precedent), lifting codes 1.1, 1.2, 1.4, 1.5, 1.7, 1.8, 1.10, 1.13, 1.14, 1.15, 1.16, 1.18, 1.19, 1.21 and 1.22 to regular depth 2; bank 250 to 265 entries, Unit 2 42 to 57 (40 ordinary), gen 209 to 222, var 41 to 43, level census 126/121/3 to 126/136/3, CR manifest 203 to 217 keys, denominations 2x151 to 2x162 and 3x47 to 3x50, marks sum 461 to 492. Values verified from the assembled bank the same day. */
-ok(Object.keys(CR).length === 217, "CR_MARKS manifest has 217 keys, saw " + Object.keys(CR).length);
+/* Pin update, December 3, 2026 (Level 2 lane, Unit 1 deepening): twelve Level 2 entries added to Unit 1 (u1-relation-compare, u1-vol-unknown-2, u1-referent-measure, u1-estimate-chain, u1-instrument-problem, u1-convert-chain and u1-unit-analysis-2 at 2 marks; u1-sketch-solid, u1-sphere-pair, u1-justify-measure, u1-strategy-measure and u1-reasonable-2 at 3 marks), lifting the fragile codes 5.1, 5.6, 5.7, 5.8, 5.10, 5.11, 5.12, 5.13, 5.15, 6.3 and 6.4 to regular depth 2 and giving codes 5.5, 5.14 and 6.1 a Level 2 carrier; bank 265 to 277 entries, Unit 1 43 to 55 (36 ordinary), gen 222 to 229, var 43 to 48, level census 126/136/3 to 126/148/3, CR manifest 217 to 229 keys, denominations 2x162 to 2x169 and 3x50 to 3x55, marks sum 492 to 521. Values verified from the assembled bank the same day. */
+ok(Object.keys(CR).length === 229, "CR_MARKS manifest has 229 keys, saw " + Object.keys(CR).length);
 const ids = new Set(BANK.map(e => e.id));
 ok(ids.size === BANK.length, "entry ids are unique");
 ok(Object.keys(CR).every(k => ids.has(k)), "every CR key is a bank entry id");
 const den = {};
 Object.values(CR).forEach(v => { den[v] = (den[v] || 0) + 1; });
-ok(den[1] === 1 && den[2] === 162 && den[3] === 50 && den[4] === 3 && den[5] === 1,
-   "CR denominations 1x1, 2x162, 3x50, 4x3, 5x1, saw " + JSON.stringify(den));
-ok(Object.values(CR).reduce((a, b) => a + b, 0) === 492, "CR marks sum to 492");
+ok(den[1] === 1 && den[2] === 169 && den[3] === 55 && den[4] === 3 && den[5] === 1,
+   "CR denominations 1x1, 2x169, 3x55, 4x3, 5x1, saw " + JSON.stringify(den));
+ok(Object.values(CR).reduce((a, b) => a + b, 0) === 521, "CR marks sum to 521");
 /* Per unit, the exam-eligible CR pool (marks 2+, Level 2+) must
    be able to carry the 14-mark unit-test Section B. */
 for (let u = 1; u <= 7; u++) {
