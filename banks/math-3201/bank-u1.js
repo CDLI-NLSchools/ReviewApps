@@ -38,6 +38,26 @@
 // BIMODAL: u1-npv-why=b
 // BIMODAL: u1-extraneous=b
 // BIMODAL: u1-npv-quadratic=a
+// Level 2 depth build, December 4, 2026: one new regular Level 2
+// entry for each of Unit 1's seven fragile indicators (3.1, 3.3,
+// 3.4, 3.7, 3.8, 3.9, 3.10); 3.1, 3.3, 3.4, 3.7, 3.8 and 3.9 also
+// had no Level 2 carrier. Each new entry lifts its indicator to
+// regular depth at least 2 with a Level 2 carrier; for the six
+// indicators with no Level 2 carrier it is the first one.
+// CRMARKS: u1-npv-why-pair=2
+// CRMARKS: u1-equiv-restrictions=2
+// CRMARKS: u1-create-equiv-check=2
+// CRMARKS: u1-error-simplify-gen=2
+// CRMARKS: u1-strategy-divide=2
+// CRMARKS: u1-npv-product=2
+// CRMARKS: u1-sub-cancel=2
+// BIMODAL: u1-npv-why-pair=b
+// BIMODAL: u1-equiv-restrictions=b
+// BIMODAL: u1-create-equiv-check=b
+// BIMODAL: u1-error-simplify-gen=b
+// BIMODAL: u1-strategy-divide=b
+// BIMODAL: u1-npv-product=a
+// BIMODAL: u1-sub-cancel=b
 /* ================= Unit 1: Rational Expressions and Equations ================= */
 /* --- non-permissible values and equivalence (3.1, 3.2, 3.3, 3.4, 3.6, 3.7) --- */
 // LEVELBASIS: u1-npv-linear=one cued step
@@ -501,4 +521,154 @@ E("u1-build-reject-equation",1,["3.13","3.14","3.15"],2,"gen",function(){
     ["{"+s+"}","x = "+s,""+s],
     sol,
     {s:s,r:r,c:c,B:B,C0:C0});
+});
+
+/* --- Level 2 depth build, December 4, 2026: seven entries, one for
+   each fragile Unit 1 indicator (3.1, 3.3, 3.4, 3.7, 3.8, 3.9, 3.10) --- */
+// LEVELBASIS: u1-npv-why-pair=taught procedure, multi-step
+E("u1-npv-why-pair",1,["3.1"],2,"gen",function(){
+  var a=ri(2,5),r=ri(2,6),s=ri(-7,7),t=0;
+  while((s===r||s===-r||s===0)&&t<60){s=ri(-7,7);t++;}
+  var den=quadS(a,0,-a*r*r),num=linF(s);
+  return mcq("For the rational expression \\("+FR(num,den)+"\\), which statement correctly explains why \\(x = "+(-r)+"\\) is a non-permissible value?",
+    "Substituting \\(x = "+(-r)+"\\) in the denominator gives \\("+a+"("+(-r)+")^2 - "+(a*r*r)+" = "+(a*r*r)+" - "+(a*r*r)+" = 0\\), and division by zero is undefined",
+    ["Substituting \\(x = "+(-r)+"\\) in the numerator gives 0, and a numerator of 0 makes a value non-permissible",
+     "It is not a non-permissible value, because the denominator equals 0 only for the positive value \\(x = "+r+"\\)",
+     "Substituting \\(x = "+(-r)+"\\) makes the whole expression equal to 0, and a value of 0 makes it non-permissible"],
+    "Set the denominator equal to zero and solve: \\("+den+" = "+a+"(x - "+r+")(x + "+r+") = 0\\), so \\(x = "+r+"\\) or \\(x = "+(-r)+"\\). Substituting \\(x = "+(-r)+"\\) in the denominator gives \\("+a+"("+(-r)+")^2 - "+(a*r*r)+" = 0\\). A denominator of 0 makes the expression undefined, so the non-permissible values are \\(x = "+r+"\\) and <b>\\(x = "+(-r)+"\\)</b>.",
+    {a:a,r:r,s:s});
+});
+// LEVELBASIS: u1-equiv-restrictions=taught procedure, multi-step
+E("u1-equiv-restrictions",1,["3.3"],2,"gen",function(){
+  var c=ri(2,9),k=ri(2,7);
+  var fac=linF(-k);
+  var orig=FR(""+c,"x"),nw=FR(c+fac,"x"+fac);
+  return mcq("The rational expression \\("+orig+"\\), where \\(x \\ne 0\\), is compared with the expression \\("+nw+"\\). Which statement about the two expressions is correct?",
+    "They are not equivalent: the second expression is also undefined at \\(x = "+(-k)+"\\), so the two expressions do not have the same restrictions",
+    ["They are equivalent: the second was made by multiplying the numerator and denominator by the same expression, which is multiplying by 1",
+     "They are not equivalent: multiplying changed the numerator from a constant to a binomial, so the two expressions have different values",
+     "They are equivalent: the two expressions give the same value at every value of \\(x\\) where both of them are defined"],
+    "Substitute \\(x = "+(-k)+"\\) in each expression. The first gives \\(\\frac{"+c+"}{"+(-k)+"} = "+frN(c,-k)+"\\), a defined value. In the second expression the denominator is \\(("+(-k)+")(0) = 0\\), so the second expression is undefined at \\(x = "+(-k)+"\\). Equivalent expressions must agree wherever either is defined and must share the same restrictions; these do not, so the two expressions are <b>not equivalent</b>.",
+    {c:c,k:k});
+});
+// LEVELBASIS: u1-create-equiv-check=taught procedure, multi-step
+E("u1-create-equiv-check",1,["3.4"],2,"gen",function(){
+  var mode=pick(["new","const","same"]);
+  var r=ri(-7,7),t0=0;
+  while(r===0&&t0<40){r=ri(-7,7);t0++;}
+  var linNum=Math.random()<0.5;
+  var num=linNum?linS(ri(1,3),ri(-6,6)):(""+ri(2,9));
+  var fac,mNew=null,f=null,w=-r;
+  if(mode==="new"){var m=ri(-7,7),t=0;while((m===0||m===r)&&t<60){m=ri(-7,7);t++;}fac=linF(m);mNew=m;}
+  else if(mode==="const"){f=ri(2,6);fac=""+f;}
+  else{fac=linF(r);}
+  var newNum,newDen;
+  if(mode==="const"){newNum=linNum?(f+"("+num+")"):(""+(parseInt(num,10)*f));newDen=f+linF(r);}
+  else{newNum=linNum?("("+num+")"+fac):(num+fac);newDen=linF(r)+fac;}
+  function lst(vals){return vals.slice().sort(function(x,y){return x-y;}).map(function(x){return "\\(x = "+x+"\\)";}).join(" and ");}
+  var origSet=[r],newSet=(mode==="new")?[r,mNew]:[r];
+  var keyTxt,d1,d2,d3;
+  if(mode==="new"){
+    keyTxt="Not equivalent: the original is non-permissible only at "+lst(origSet)+", but the new expression is non-permissible at "+lst(newSet);
+    d1="Equivalent: the original and the new expression are both non-permissible only at "+lst(origSet)+", so their restrictions are the same";
+    d2="Not equivalent: the original is non-permissible at "+lst(newSet)+", but the new expression is non-permissible only at "+lst(origSet);
+    d3="Not equivalent: the original is non-permissible only at "+lst(origSet)+", but the new expression is non-permissible only at "+lst([w]);
+  }else{
+    keyTxt="Equivalent: the original and the new expression are both non-permissible only at "+lst(origSet)+", so their restrictions are the same";
+    d1="Not equivalent: the original is non-permissible only at "+lst(origSet)+", but the new expression is also non-permissible at "+lst([w]);
+    d2="Not equivalent: the original is non-permissible only at "+lst(origSet)+", but the new expression has no non-permissible values at all";
+    d3="Not equivalent: the original is non-permissible only at "+lst(origSet)+", but the new expression is non-permissible only at "+lst([w]);
+  }
+  var solSteps="The original denominator is \\("+linF(r)+"\\), which is zero when \\(x = "+r+"\\). ";
+  if(mode==="new"){solSteps+="The new denominator is \\("+newDen+"\\): setting each factor to zero gives \\(x = "+r+"\\) and \\(x = "+mNew+"\\). The new expression has a restriction the original does not have, so the restrictions differ and the two expressions are <b>not equivalent</b>.";}
+  else if(mode==="const"){solSteps+="The new denominator is \\("+newDen+"\\). The factor "+f+" is a nonzero constant, so the denominator is zero only when \\(x = "+r+"\\), exactly as for the original. The restrictions are the same, so the two expressions are <b>equivalent</b>.";}
+  else{solSteps+="The new denominator is \\("+newDen+"\\): setting the factor to zero gives \\(x = "+r+"\\) in both factors, so the only restriction is still \\(x = "+r+"\\), exactly as for the original. The restrictions are the same, so the two expressions are <b>equivalent</b>.";}
+  return mcq("The numerator and denominator of \\("+FR(num,linF(r))+"\\) are both multiplied by \\("+fac+"\\), giving \\("+FR(newNum,newDen)+"\\). By examining the non-permissible values, determine whether the two expressions are equivalent. Which statement is correct?",
+    keyTxt,[d1,d2,d3],solSteps,
+    {mode:mode,r:r,m:mNew,f:f,w:w});
+});
+// LEVELBASIS: u1-error-simplify-gen=taught procedure, multi-step
+E("u1-error-simplify-gen",1,["3.7"],2,"gen",function(){
+  var fam=pick(["terms","one","factor"]);
+  if(fam==="terms"){
+    var a=ri(2,6),t=ri(2,9),b=a*t;
+    var expr=FR(linS(a,b),""+a),stu=linS(1,b),key=linS(1,t);
+    return mcq("A student simplifies \\("+expr+"\\) and gets \\("+stu+"\\). What is the <b>correct</b> simplified form?",
+      MV(key),[MV(stu),MV(linS(a,t)),MV(linS(a,b))],
+      "Every term in the numerator must be divided by "+a+": \\(\\frac{"+a+"x}{"+a+"} + \\frac{"+b+"}{"+a+"} = x + "+t+"\\). The student divided only the first term by "+a+" and left the second term unchanged. The correct simplified form is <b>\\("+key+"\\)</b>.",
+      {fam:fam,a:a,t:t,b:b});
+  }
+  if(fam==="one"){
+    var bb=ri(2,6),m=ri(2,9),a2=bb*m;
+    var expr2=FR(linS(a2,0),linS(bb,0)),stu2=linS(m,0);
+    return mcq("A student simplifies \\("+expr2+"\\) and gets \\("+stu2+"\\). What is the <b>correct</b> simplified form?",
+      MV(""+m),[MV(stu2),MV(FR(""+a2,""+bb)),MV(linS(1,0))],
+      "Divide the numerator and the denominator by \\("+bb+"x\\): \\(\\frac{"+a2+"x}{"+bb+"x} = \\frac{"+a2+"}{"+bb+"} = "+m+"\\). The \\(x\\) in the numerator cancels with the \\(x\\) in the denominator, leaving 1 in the numerator where the student kept an \\(x\\). The correct simplified form is <b>\\("+m+"\\)</b>.",
+      {fam:fam,a:a2,bb:bb,m:m});
+  }
+  var r=ri(3,9);
+  var expr3=FR(quadR(r,-r),linF(-r));
+  var key3="\\("+linS(1,-r)+"\\), where \\(x \\ne "+(-r)+"\\)";
+  var stu3="\\("+linS(1,r)+"\\), where \\(x \\ne "+(-r)+"\\)";
+  return mcq("A student simplifies \\("+expr3+"\\) and gets "+stu3+". What is the <b>correct</b> simplified form?",
+    key3,[stu3,"\\("+linS(1,-r)+"\\), where \\(x \\ne "+r+"\\)","\\("+linS(1,r)+"\\), where \\(x \\ne "+r+"\\)"],
+    "Factor the numerator first: \\("+quadR(r,-r)+" = (x - "+r+")(x + "+r+")\\), a difference of squares. Cancelling the common factor \\((x + "+r+")\\) with the denominator leaves \\(x - "+r+"\\); the student kept the wrong factor. The restriction comes from the original denominator, which is zero when \\(x = "+(-r)+"\\). The correct simplified form is <b>"+key3+"</b>.",
+    {fam:fam,r:r});
+});
+// LEVELBASIS: u1-strategy-divide=taught procedure, multi-step
+E("u1-strategy-divide",1,["3.8"],2,"var",varset([
+  function(){return mcq("Dividing rational expressions uses the same strategy as dividing rational numbers. Which statement explains the shared strategy, and the extra step rational expressions require?",
+    "Both are done by multiplying by the reciprocal of the divisor; with rational expressions, the non-permissible values must also be recorded, including values that make the divisor itself zero",
+    ["Both are done by first finding a common denominator and then dividing the numerators; with rational expressions, the denominators must also be added before the division can be carried out",
+     "Both are done by inverting the first fraction and then multiplying; with rational expressions, only the denominators in the first expression give rise to non-permissible values that matter",
+     "Both are done by dividing the numerators and dividing the denominators straight across; with rational expressions, each denominator must be factored completely before the division is done"],
+    "Dividing by a rational number means multiplying by its reciprocal, as in \\(\\frac{3}{4} \\div \\frac{2}{5} = \\frac{3}{4} \\times \\frac{5}{2}\\), and rational expressions are divided the same way. The extra step is the restrictions: every denominator in the original statement must be nonzero, and so must the numerator of the divisor, which becomes a denominator after the flip. The shared strategy is <b>multiply by the reciprocal of the divisor, with the non-permissible values recorded for rational expressions</b>.",{});},
+  function(){return mcq("Which statement correctly compares subtracting rational expressions with subtracting rational numbers?",
+    "Both need a common denominator, and the subtraction sign must be distributed over every term of the second numerator; rational expressions also require the non-permissible values to be stated",
+    ["Both are done by subtracting the numerators and subtracting the denominators; rational expressions also require the numerator of the result to be factored before the answer is complete",
+     "Rational numbers need a common denominator, but rational expressions can be subtracted straight across, because their denominators contain variables rather than fixed numerical values",
+     "Both need a common denominator, and the subtraction sign changes only the first term of the second numerator; the remaining terms of that numerator keep the signs they started with"],
+    "Subtracting \\(\\frac{5}{6} - \\frac{1}{4}\\) needs the common denominator 12, and the whole of the second numerator is subtracted. Rational expressions follow the same pattern: brackets around the second numerator make the negative sign reach every term, and the non-permissible values are stated. The shared strategy is <b>a common denominator, with the subtraction distributed over the whole second numerator</b>.",{});},
+  function(){return mcq("Which statement correctly compares finding the lowest common denominator of rational expressions with finding it for rational numbers?",
+    "In both cases the denominators are broken into factors, prime factors for numbers and polynomial factors for expressions, and each factor is taken the greatest number of times it appears in any one denominator",
+    ["In both cases the lowest common denominator is always the product of the two denominators being combined, with no factor ever repeated in one denominator or shared between the two of them",
+     "For rational numbers the lowest common denominator is built from prime factors, but for rational expressions it is found by adding the denominators together and then simplifying that sum",
+     "For rational expressions the lowest common denominator is the smaller of the two denominators whenever one denominator divides the other, which is the opposite of the rule used for numbers"],
+    "For \\(\\frac{1}{6}\\) and \\(\\frac{1}{10}\\), the prime factors are \\(6 = 2 \\cdot 3\\) and \\(10 = 2 \\cdot 5\\), and the lowest common denominator takes each prime the greatest number of times it appears in either denominator: \\(2 \\cdot 3 \\cdot 5 = 30\\). Polynomial denominators work in exactly the same way, with irreducible factors in place of primes. The shared strategy is <b>build the lowest common denominator from the factors of the denominators, each taken its greatest number of occurrences</b>.",{});}
+]));
+// LEVELBASIS: u1-npv-product=taught procedure, multi-step
+E("u1-npv-product",1,["3.9"],2,"gen",function(){
+  function draw(excl){var v=ri(-8,8),t=0;while(excl.indexOf(v)>=0&&t<80){v=ri(-8,8);t++;}return v;}
+  function lst(vals){return vals.slice().sort(function(x,y){return x-y;}).map(function(x){return "\\(x \\ne "+x+"\\)";}).join(", ");}
+  var mode=pick(["lin","quad"]);
+  if(mode==="lin"){
+    var p=draw([]),q=draw([p]),s=draw([p,q]),tt=draw([p,q,s]);
+    var expr=FR(linF(s),linF(p))+" \\times "+FR(linF(tt),linF(q));
+    return mcq("When the product \\("+expr+"\\) is performed, which values are <b>non-permissible</b>?",
+      lst([p,q]),
+      [lst([p,q,s]),lst([p]),lst([s,tt])],
+      "Only the denominators of the original product matter, and they are read before any cancelling: \\("+linF(p)+"\\) is zero when \\(x = "+p+"\\) and \\("+linF(q)+"\\) is zero when \\(x = "+q+"\\). The numerator factors \\("+linF(s)+"\\) and \\("+linF(tt)+"\\) may be zero without making the product undefined. The non-permissible values are <b>"+lst([p,q])+"</b>.",
+      {mode:mode,p:p,q:q,s:s,t:tt});
+  }
+  var p2=draw([]),r1=draw([p2]),r2=draw([p2,r1]),s2=draw([p2,r1,r2]),c=ri(2,9);
+  var expr2=FR(linF(s2),linF(p2))+" \\times "+FR(""+c,quadR(r1,r2));
+  return mcq("When the product \\("+expr2+"\\) is performed, which values are <b>non-permissible</b>?",
+    lst([p2,r1,r2]),
+    [lst([p2,r1,r2,s2]),lst([r1,r2]),lst([p2,r1])],
+    "Only the denominators of the original product matter, and they are read before any cancelling. The denominators are \\("+linF(p2)+"\\) and \\("+quadR(r1,r2)+" = "+linF(r1)+linF(r2)+"\\). Setting each factor equal to zero gives \\(x = "+p2+"\\), \\(x = "+r1+"\\) and \\(x = "+r2+"\\). The numerator factor \\("+linF(s2)+"\\) does not restrict the product. The non-permissible values are <b>"+lst([p2,r1,r2])+"</b>.",
+    {mode:mode,p:p2,r1:r1,r2:r2,s:s2,c:c});
+});
+// LEVELBASIS: u1-sub-cancel=taught procedure, multi-step
+E("u1-sub-cancel",1,["3.10"],2,"gen",function(){
+  var r1=ri(-6,6),r2=ri(-6,6),t=0;
+  while((r1===0||r2===0||r1===r2)&&t<60){r1=ri(-6,6);r2=ri(-6,6);t++;}
+  var m=ri(2,4),a1=ri(3,7),b1=ri(-6,6),t2=0;
+  while(a1===m&&t2<40){a1=ri(3,7);t2++;}
+  var D=quadR(r1,r2),P=linS(a1,b1),Q=linS(a1-m,b1+m*r1);
+  var diff=linS(m,-m*r1),wrongSum=linS(2*a1-m,2*b1+m*r1);
+  return mcq("Determine, in simplified form: \\("+FR(P,D)+" - "+FR(Q,D)+"\\)",
+    MV(FR(""+m,linF(r2))),
+    [MV(FR(wrongSum,D)),MV(""+m),MV(FR(diff,D))],
+    "The denominators are already the same, so subtract the numerators, distributing the negative sign over every term of the second numerator: \\(("+P+") - ("+Q+") = "+diff+" = "+m+linF(r1)+"\\). The result is \\(\\frac{"+m+linF(r1)+"}{"+linF(r1)+linF(r2)+"}\\), and cancelling the common factor \\("+linF(r1)+"\\) gives <b>\\("+FR(""+m,linF(r2))+"\\)</b>, with \\(x \\ne "+r1+"\\) and \\(x \\ne "+r2+"\\).",
+    {r1:r1,r2:r2,m:m,a1:a1,b1:b1});
 });

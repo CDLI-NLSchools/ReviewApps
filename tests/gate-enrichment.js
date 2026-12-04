@@ -481,9 +481,10 @@ for (const id of ["math-9", "math-9-fr", "math-8", "math-8-fr", "math-3202", "ma
   const u9on = run(sb, "poolFor([9],[])");
   ok(u9on.length === 47 && BINOMIAL.every(id => u9on.some(e => e.id === id)),
      "3201 toggle on: the three binomial entries appear in the Unit 9 practice pool (pool " + u9on.length + ")");
-  ok(run(sb, "poolFor(" + JSON.stringify(ALL) + ",[])").length === 291, "3201 toggle on: whole-bank pool is 291 (280 before the Unit 8 Level 2 depth build of December 4, 2026; 271 before the Unit 5 Level 2 depth build of December 4, 2026; 261 before the Unit 9 Level 2 depth build of December 4, 2026; 259 before the 9.6 coverage build of December 3, 2026; 257 before the November 30, 2026 removals and December 1, 2026 Route 2 build)");
+  /* Pin update, December 4, 2026 (Unit 1 Level 2 depth build): seven regular Level 2 entries added to Math 3201 Unit 1; the Math 3201 whole-bank and draw pins in this gate move by seven (whole-bank off 287 to 294, on 291 to 298; PK-off draw pool 242 to 249; live-shell bank 291 to 298). The Unit 9 pool pins are unchanged. No other course's pins are touched. */
+  ok(run(sb, "poolFor(" + JSON.stringify(ALL) + ",[])").length === 298, "3201 toggle on: whole-bank pool is 298 (291 before the Unit 1 Level 2 depth build of December 4, 2026; 280 before the Unit 8 Level 2 depth build of December 4, 2026; 271 before the Unit 5 Level 2 depth build of December 4, 2026; 261 before the Unit 9 Level 2 depth build of December 4, 2026; 259 before the 9.6 coverage build of December 3, 2026; 257 before the November 30, 2026 removals and December 1, 2026 Route 2 build)");
   run(sb, "__ENR=false;");
-  ok(run(sb, "poolFor(" + JSON.stringify(ALL) + ",[])").length === 287, "3201 toggle off again: whole-bank pool is 287 (four enrichment entries out)");
+  ok(run(sb, "poolFor(" + JSON.stringify(ALL) + ",[])").length === 294, "3201 toggle off again: whole-bank pool is 294 (four enrichment entries out)");
 
   // practice draws through drawSet; the PK switch drops the
   // course's 45 flagged prior knowledge entries (one audit flag
@@ -491,11 +492,11 @@ for (const id of ["math-9", "math-9-fr", "math-8", "math-8-fr", "math-3202", "ma
   // after the November 18, 2026 sine law and cosine law additions).
   const drawPool = (enr, pk) => { run(sb, "__ENR=" + enr + ";__PK=" + pk + ";"); return run(sb, "drawSet(" + JSON.stringify(ALL) + ",[],10,[20,60,20],'unit',false)"); };
   let r = drawPool(false, true);
-  ok(r.pool === 287, "3201 draws, enrichment off: draw pool 287, saw " + r.pool);
+  ok(r.pool === 294, "3201 draws, enrichment off: draw pool 294, saw " + r.pool);
   r = drawPool(true, true);
-  ok(r.pool === 291, "3201 draws, enrichment on: draw pool 291, saw " + r.pool);
+  ok(r.pool === 298, "3201 draws, enrichment on: draw pool 298, saw " + r.pool);
   r = drawPool(false, false);
-  ok(r.pool === 242, "3201 draws, PK switch off: draw pool drops the 45 flagged prior knowledge entries to 242, saw " + r.pool);
+  ok(r.pool === 249, "3201 draws, PK switch off: draw pool drops the 45 flagged prior knowledge entries to 249, saw " + r.pool);
   let enrLeak = 0;
   for (let i = 0; i < 25; i++) {
     const rr = drawPool(false, true);
@@ -649,7 +650,7 @@ const ev = (dom, code) => dom.window.eval(code);
   ok(!!d.querySelector("#pkInChk"), "visibility: Math 3201 (45 flagged prior knowledge entries) renders the prior knowledge switch");
   ok(d.querySelector("#pkInChk") && !d.querySelector("#pkInChk").checked, "visibility: Math 3201 prior knowledge switch starts unchecked (default off since Nov 18, 2026)");
   ok(d.querySelector("#enrChk") && !d.querySelector("#enrChk").checked, "visibility: Math 3201 enrichment toggle starts unchecked (default out)");
-  ok(ev(r.dom, "BANK.length") === 291 && ev(r.dom, "poolFor([9],[]).length") === 44, "live shell: Math 3201 bank 291, default Unit 9 pool 44");
+  ok(ev(r.dom, "BANK.length") === 298 && ev(r.dom, "poolFor([9],[]).length") === 44, "live shell: Math 3201 bank 298, default Unit 9 pool 44");
   ok(ev(r.dom, "current.every(function(q){return !q._entry.enrich;})"), "live shell: the auto-started Math 3201 default set holds no enrichment question");
   ok(ev(r.dom, "tags({ _entry: BANK.find(function(e){return e.enrich;}) })").includes("Enrichment"), "marking: a drawn Math 3201 enrichment question's card tags carry the word Enrichment");
   r.dom.window.close();
