@@ -132,6 +132,7 @@ for (const id of COURSE_IDS) {
 /* Pin update, December 2, 2026 (Chemistry 2202 alignment audit fixes, Group 2): u1-58-excess-remaining is flagged enrichment (the 5.8 Focus carries excess-reactant-remaining calculations only as an Extension), so Chemistry 2202 joins the flagged set below and the Part A and Part B blocks. The same run repairs this gate's staleness from two earlier landings it had not been re-run against: Math 3201's u2-reverse-intercepts enrichment flag of November 30, 2026 (programme total 32 to 33 at that landing; the Math 3201 flagged set and pool pins below move with it) and the December 1, 2026 Route 2 builds (Math 2201 bank 579 to 581, Math 3201 bank 257 to 259 net of the November 30 finite-differences removals; the whole-bank and draw pool pins below move by the same counts). With the Chemistry 2202 flag the programme total is 34. Values verified from the assembled banks the same day. No bank content was changed to fit this gate. */
 /* Pin update, December 2, 2026 (Physics 3204 alignment audit decisions build): u4-84-shell-capacity is flagged enrichment on ruling D4 (the PH12.8.4 Focus does not carry the 2n squared shell-capacity rule), so Physics 3204 joins the flagged set below and gains a Part B block, and the programme total moves 34 to 35. Values verified from the assembled banks the same day. No bank content was changed to fit this gate. */
 /* Pin update, December 3, 2026 (Math 2201 ambiguous-case flags): on Jason's ruling, u1-ambiguous-count, u1-ambiguous-design and u1-diagram-ambiguous-fit are flagged enrichment (the Math 2201 guide excludes the ambiguous case: indicator 7.2 names the sine law "excluding the ambiguous case"), so the programme total moves 35 to 38, the Math 2201 flagged set grows to five, and the Math 2201 enrichment-off pool pins below move by three (whole-bank and PK-on draw pool 579 to 576, PK-off draw pool 469 to 466). Toggle-on pools are unchanged. Values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+/* Pin update, December 3, 2026 (Math 3201 9.6 coverage build): two regular (unflagged) Level 2 decision entries, u9-decision-odds and u9-decision-record, are added to Unit 9 to close the indicator 9.6 gap, so every Math 3201 pool pin below moves by two (Unit 9 practice pool 32 to 34, toggle-on and enr=1 Unit 9 pool 35 to 37, whole-bank pools 255 to 257 and 259 to 261, draw pools likewise, PK-off draw pool 210 to 212, live-shell bank 259 to 261); the programme enrichment total is unchanged at 38. Values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
 ok(totalFlagged === 38, "programme carries exactly 38 enrichment entries, saw " + totalFlagged);
 ok(JSON.stringify((flaggedByCourse["math-2201"] || []).slice().sort()) === JSON.stringify(["u1-ambiguous-count", "u1-ambiguous-design", "u1-diagram-ambiguous-fit", "u7-converse-contrapositive", "u7-converse-truth"]),
    "the Math 2201 flagged entries are its three Unit 1 ambiguous-case entries and its two Unit 7 entries, saw " + JSON.stringify(flaggedByCourse["math-2201"]));
@@ -472,14 +473,14 @@ for (const id of ["math-9", "math-9-fr", "math-8", "math-8-fr", "math-3202", "ma
   run(sb, 'var __ENR=false,__PK=true; function enrichIncluded(){return __ENR;} function pkIncluded(){return __PK;}');
   run(sb, 'function __reseed(n){var s=n>>>0; Math.random=function(){s|=0;s=(s+0x6D2B79F5)|0;var t=Math.imul(s^(s>>>15),1|s);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};}');
 
-  ok(run(sb, "poolFor([9],[])").length === 32, "3201 toggle off: Unit 9 practice pool is 32");
+  ok(run(sb, "poolFor([9],[])").length === 34, "3201 toggle off: Unit 9 practice pool is 34");
   run(sb, "__ENR=true;");
   const u9on = run(sb, "poolFor([9],[])");
-  ok(u9on.length === 35 && BINOMIAL.every(id => u9on.some(e => e.id === id)),
+  ok(u9on.length === 37 && BINOMIAL.every(id => u9on.some(e => e.id === id)),
      "3201 toggle on: the three binomial entries appear in the Unit 9 practice pool (pool " + u9on.length + ")");
-  ok(run(sb, "poolFor(" + JSON.stringify(ALL) + ",[])").length === 259, "3201 toggle on: whole-bank pool is 259 (257 before the November 30, 2026 removals and December 1, 2026 Route 2 build)");
+  ok(run(sb, "poolFor(" + JSON.stringify(ALL) + ",[])").length === 261, "3201 toggle on: whole-bank pool is 261 (259 before the 9.6 coverage build of December 3, 2026; 257 before the November 30, 2026 removals and December 1, 2026 Route 2 build)");
   run(sb, "__ENR=false;");
-  ok(run(sb, "poolFor(" + JSON.stringify(ALL) + ",[])").length === 255, "3201 toggle off again: whole-bank pool is 255 (four enrichment entries out)");
+  ok(run(sb, "poolFor(" + JSON.stringify(ALL) + ",[])").length === 257, "3201 toggle off again: whole-bank pool is 257 (four enrichment entries out)");
 
   // practice draws through drawSet; the PK switch drops the
   // course's 45 flagged prior knowledge entries (one audit flag
@@ -487,11 +488,11 @@ for (const id of ["math-9", "math-9-fr", "math-8", "math-8-fr", "math-3202", "ma
   // after the November 18, 2026 sine law and cosine law additions).
   const drawPool = (enr, pk) => { run(sb, "__ENR=" + enr + ";__PK=" + pk + ";"); return run(sb, "drawSet(" + JSON.stringify(ALL) + ",[],10,[20,60,20],'unit',false)"); };
   let r = drawPool(false, true);
-  ok(r.pool === 255, "3201 draws, enrichment off: draw pool 255, saw " + r.pool);
+  ok(r.pool === 257, "3201 draws, enrichment off: draw pool 257, saw " + r.pool);
   r = drawPool(true, true);
-  ok(r.pool === 259, "3201 draws, enrichment on: draw pool 259, saw " + r.pool);
+  ok(r.pool === 261, "3201 draws, enrichment on: draw pool 261, saw " + r.pool);
   r = drawPool(false, false);
-  ok(r.pool === 210, "3201 draws, PK switch off: draw pool drops the 45 flagged prior knowledge entries to 210, saw " + r.pool);
+  ok(r.pool === 212, "3201 draws, PK switch off: draw pool drops the 45 flagged prior knowledge entries to 212, saw " + r.pool);
   let enrLeak = 0;
   for (let i = 0; i < 25; i++) {
     const rr = drawPool(false, true);
@@ -645,7 +646,7 @@ const ev = (dom, code) => dom.window.eval(code);
   ok(!!d.querySelector("#pkInChk"), "visibility: Math 3201 (45 flagged prior knowledge entries) renders the prior knowledge switch");
   ok(d.querySelector("#pkInChk") && !d.querySelector("#pkInChk").checked, "visibility: Math 3201 prior knowledge switch starts unchecked (default off since Nov 18, 2026)");
   ok(d.querySelector("#enrChk") && !d.querySelector("#enrChk").checked, "visibility: Math 3201 enrichment toggle starts unchecked (default out)");
-  ok(ev(r.dom, "BANK.length") === 259 && ev(r.dom, "poolFor([9],[]).length") === 32, "live shell: Math 3201 bank 259, default Unit 9 pool 32");
+  ok(ev(r.dom, "BANK.length") === 261 && ev(r.dom, "poolFor([9],[]).length") === 34, "live shell: Math 3201 bank 261, default Unit 9 pool 34");
   ok(ev(r.dom, "current.every(function(q){return !q._entry.enrich;})"), "live shell: the auto-started Math 3201 default set holds no enrichment question");
   ok(ev(r.dom, "tags({ _entry: BANK.find(function(e){return e.enrich;}) })").includes("Enrichment"), "marking: a drawn Math 3201 enrichment question's card tags carry the word Enrichment");
   r.dom.window.close();
@@ -654,7 +655,7 @@ const ev = (dom, code) => dom.window.eval(code);
   d = r.dom.window.document;
   ev(r.dom, "startOnline()");
   ok(ev(r.dom, "settings().enr") === true && ev(r.dom, "enrichIncluded()") === true, "link state: enr=1 lands in Math 3201 settings and the accessor");
-  ok(ev(r.dom, "poolFor([9],[]).length") === 35, "link state: enr=1 opens the Math 3201 Unit 9 pool to 35");
+  ok(ev(r.dom, "poolFor([9],[]).length") === 37, "link state: enr=1 opens the Math 3201 Unit 9 pool to 37");
   ok(d.querySelector("#enrChk") && d.querySelector("#enrChk").checked, "visibility: with enr=1 the rendered Math 3201 toggle is checked");
   r.dom.window.close();
 

@@ -28,6 +28,8 @@
 // CRMARKS: u9-classify-events=2
 // CRMARKS: u9-binomial-expected=2
 // CRMARKS: u9-binomial-identify=2
+// CRMARKS: u9-decision-odds=2
+// CRMARKS: u9-decision-record=2
 // BIMODAL: u9-represent-events=a
 // BIMODAL: u9-prob-perm-context=a
 // BIMODAL: u9-prob-comb-context=a
@@ -44,6 +46,8 @@
 // BIMODAL: u9-classify-events=b
 // BIMODAL: u9-binomial-expected=b
 // BIMODAL: u9-binomial-identify=b
+// BIMODAL: u9-decision-odds=b
+// BIMODAL: u9-decision-record=b
 /* ================= Unit 9: Probability ================= */
 function ratioStr(a,b){var g=gcd2(a,b);return (a/g)+" : "+(b/g);}
 function pick3Frac(corr,pool){
@@ -168,6 +172,93 @@ E("u9-decisions",9,["9.6"],2,"var",varset([
     ["Conclude it will definitely not rain, because 80 days were dry and dry days outnumber wet days","Conclude it will rain, because rain is possible and any possible outcome should be planned as certain","Ignore the record, since past weather has no connection to probability or to future festival days"],
     "The record gives an experimental probability of about 1/5 for rain. A sound decision uses that estimate together with the stakes (how bad is a washout, how costly is a tent) rather than treating the outcome as certain either way.",{});}
 ]));
+/* --- decisions from quoted odds and from records (9.6), December 3, 2026 ---
+   Indicator 9.6's only other carriers are u9-decisions above (prior
+   knowledge tranche, flagged in bank-pk.js) and u9-binomial-expected
+   (enrichment, flagged at the foot of this file), so the indicator
+   had no regular entry. The two entries here are the regular Level 2
+   builds: each presents two options in a form that must be converted
+   before it can be compared (quoted odds in the first, records in
+   the second), and the decision follows the comparison, in the
+   pattern of the guide's own course-choice example. */
+// LEVELBASIS: u9-decision-odds=taught procedure, multi-step
+E("u9-decision-odds",9,["9.6"],2,"gen",function(){
+  var CTX=[
+    {n:["Chemistry","Biology"],s:"earning an A",intro:"A student is choosing one of two courses for next semester and wants the better chance of a top grade. Based on past results, the odds for the two courses are as follows."},
+    {n:["the ring toss","the duck pond"],s:"winning a prize",intro:"At a school fair, a player can spend one token on either of two games and wants the better chance of a prize. The odds posted for the two games are as follows."},
+    {n:["Route 6","Route 3"],s:"arriving on time",intro:"A courier must choose one of two bus routes for a morning delivery and wants the better chance of arriving on time. The odds reported for the two routes are as follows."},
+    {n:["the morning shift","the evening shift"],s:"finishing early",intro:"A worker can sign up for one of two shifts and wants the better chance of finishing early. From last month's schedule, the odds for the two shifts are as follows."}
+  ];
+  var cx=pick(CTX);
+  var favFirst=Math.random()<0.5;
+  var nameF=favFirst?cx.n[0]:cx.n[1], nameA=favFirst?cx.n[1]:cx.n[0];
+  // One option is quoted with odds in favour f : u (probability
+  // f/(f+u)); the other with odds against g : v (probability
+  // v/(g+v)). Reading the against odds as if they were in favour
+  // gives the trap value g/(g+v). A draw is accepted only when the
+  // two probabilities are clearly separated and the trap value
+  // reverses the ranking, so the misreading is a live error.
+  var D=null,tries=0;
+  while(!D&&tries++<2000){
+    var f=ri(1,8),u=ri(1,8),g=ri(1,8),v=ri(1,8);
+    if(f+u>12||g+v>12)continue;
+    var pF=f/(f+u),pA=v/(g+v),tp=g/(g+v);
+    if(Math.abs(pF-pA)<0.08)continue;
+    if(pF>pA&&tp>pF)D={f:f,u:u,g:g,v:v,pF:pF,pA:pA,tp:tp};
+    else if(pA>pF&&tp<pF)D={f:f,u:u,g:g,v:v,pF:pF,pA:pA,tp:tp};
+  }
+  if(!D)D={f:3,u:2,g:5,v:3,pF:0.6,pA:0.375,tp:0.625};
+  var pairF=[D.f,D.f+D.u],pairA=[D.v,D.g+D.v],pairT=[D.g,D.g+D.v];
+  var W=D.pF>D.pA?nameF:nameA, L=D.pF>D.pA?nameA:nameF;
+  var pairW=D.pF>D.pA?pairF:pairA, pairL=D.pF>D.pA?pairA:pairF;
+  function pairOf(nm,trap){if(trap&&nm===nameA)return pairT;return nm===nameF?pairF:pairA;}
+  function stmt(ch,op,on,oq){return "Choose "+ch+": the probability of "+cx.s+" is "+MV(frN(op[0],op[1]))+", compared with "+MV(frN(oq[0],oq[1]))+" for "+on;}
+  var key=stmt(W,pairOf(W,false),L,pairOf(L,false));
+  var d1=stmt(L,pairOf(L,false),W,pairOf(W,false));
+  var d2=stmt(L,pairOf(L,true),W,pairOf(W,true));
+  var d3=stmt(W,pairOf(W,true),L,pairOf(L,true));
+  var sF="For "+nameF+", the odds in favour of "+cx.s+" are "+D.f+" : "+D.u+".";
+  var sA="For "+nameA+", the odds against "+cx.s+" are "+D.g+" : "+D.v+".";
+  var stem=cx.intro+" "+(Math.random()<0.5?sF+" "+sA:sA+" "+sF)+" Which statement gives the decision the numbers support?";
+  var sol="Convert each set of odds to a probability, which compares favourable outcomes with the total number of outcomes. For "+nameF+", odds in favour "+D.f+" : "+D.u+" mean "+D.f+" favourable outcomes out of "+(D.f+D.u)+" in total, so the probability of "+cx.s+" is \\("+frN(pairF[0],pairF[1])+"\\). For "+nameA+", odds against "+D.g+" : "+D.v+" mean "+D.g+" unfavourable outcomes for every "+D.v+" favourable one"+(D.v===1?"":"s")+", so the probability is \\("+frN(pairA[0],pairA[1])+"\\). Comparing the two probabilities, \\("+frN(pairW[0],pairW[1])+" > "+frN(pairL[0],pairL[1])+"\\), so the decision the numbers support is <b>choose "+W+"</b>.";
+  return mcq(stem,key,[d1,d2,d3],sol,{mode:"odds",f:D.f,u:D.u,g:D.g,v:D.v,fav:nameF,win:W});
+});
+// LEVELBASIS: u9-decision-record=taught procedure, multi-step
+E("u9-decision-record",9,["9.6"],2,"gen",function(){
+  var CTX=[
+    {n:["Mia","Zoe"],s:"making a free throw",intro:"A coach must pick one of two players to take a free throw with the game tied, and wants the player more likely to score. Their records this season are as follows.",rec:function(nm,s,n){return nm+" made "+s+" of "+n+" free throws.";}},
+    {n:["Route 6","Route 3"],s:"arriving on time",intro:"A student must pick one of two bus routes to reach a morning exam, and wants the better chance of arriving on time. The routes' records last month are as follows.",rec:function(nm,s,n){return nm+" was on time on "+s+" of "+n+" morning runs.";}},
+    {n:["Variety A","Variety B"],s:"a seed germinating",intro:"A gardener must choose one of two seed varieties for a bed and wants the better chance that a seed germinates. Trial results for the two varieties are as follows.",rec:function(nm,s,n){return nm+" germinated "+s+" of "+n+" seeds in the trial.";}},
+    {n:["Alex","Sam"],s:"hitting the target",intro:"A captain must pick one of two archers for the last shot of a match, and wants the archer more likely to hit. Their records at practice are as follows.",rec:function(nm,s,n){return nm+" hit the target with "+s+" of "+n+" arrows.";}}
+  ];
+  var cx=pick(CTX);
+  // The X record holds the better rate but fewer raw successes; the
+  // Y record holds more successes from more trials. Y's odds form
+  // sY/(nY-sY), successes over failures, exceeds X's probability,
+  // so quoting it as a probability is a live error, and choosing by
+  // the raw success counts alone picks the wrong option.
+  var D=null,tries=0;
+  while(!D&&tries++<2000){
+    var nX=ri(10,20),sX=ri(Math.ceil(0.42*nX),Math.floor(0.68*nX));
+    var nY=nX+ri(4,16),sY=ri(sX+1,Math.floor(0.49*nY));
+    if(sY<=sX)continue;
+    var pX=sX/nX,pY=sY/nY,oY=sY/(nY-sY);
+    if(pX-pY<0.06)continue;
+    if(oY<pX+0.02)continue;
+    D={sX:sX,nX:nX,sY:sY,nY:nY,pX:pX,pY:pY,oY:oY};
+  }
+  if(!D)D={sX:7,nX:14,sY:10,nY:24,pX:0.5,pY:10/24,oY:10/14};
+  var xFirst=Math.random()<0.5;
+  var nameX=xFirst?cx.n[0]:cx.n[1], nameY=xFirst?cx.n[1]:cx.n[0];
+  function stmtP(ch,op,on,oq){return "Choose "+ch+": its record gives a probability of "+MV(frN(op[0],op[1]))+" of "+cx.s+", compared with "+MV(frN(oq[0],oq[1]))+" for "+on;}
+  var key=stmtP(nameX,[D.sX,D.nX],nameY,[D.sY,D.nY]);
+  var d1=stmtP(nameY,[D.sY,D.nY],nameX,[D.sX,D.nX]);
+  var d2="Choose "+nameY+": it did better more often, succeeding "+D.sY+" times to "+nameX+"'s "+D.sX+", so it gives the better chance of "+cx.s;
+  var d3=stmtP(nameX,[D.sX,D.nX],nameY,[D.sY,D.nY-D.sY]);
+  var stem=cx.intro+" "+cx.rec(cx.n[0],xFirst?D.sX:D.sY,xFirst?D.nX:D.nY)+" "+cx.rec(cx.n[1],xFirst?D.sY:D.sX,xFirst?D.nY:D.nX)+" Which statement gives the decision the numbers support?";
+  var sol="A record gives an experimental probability: successes over trials, not successes alone. For "+nameX+", the probability of "+cx.s+" is \\(\\frac{"+D.sX+"}{"+D.nX+"} = "+frN(D.sX,D.nX)+"\\). For "+nameY+", it is \\(\\frac{"+D.sY+"}{"+D.nY+"} = "+frN(D.sY,D.nY)+"\\). "+nameY+" succeeded more often, but those successes came from more trials, and a single future attempt depends on the rate. (The figure \\("+frN(D.sY,D.nY-D.sY)+"\\) for "+nameY+" is successes over failures, its odds form, not its probability.) Since \\("+frN(D.sX,D.nX)+" > "+frN(D.sY,D.nY)+"\\), the decision the numbers support is <b>choose "+nameX+"</b>.";
+  return mcq(stem,key,[d1,d2,d3],sol,{mode:"record",sX:D.sX,nX:D.nX,sY:D.sY,nY:D.nY,win:nameX});
+});
 /* --- complementary events (9.8) --- */
 // Split on Jason's ruling, November 27, 2026: the deals divide by demand. The numeric deals (P(B) = 1 - P(A) from a fraction or a decimal) stay here at Level 1. The are-they-complementary deals, which test both conditions (mutually exclusive and exhaustive) against a scenario, moved to u9-complementary-check at Level 2. Before the split the whole entry sat at Level 1 under the level audit's interim rule (November 25, 2026).
 // LEVELBASIS: u9-complementary=one cued step
