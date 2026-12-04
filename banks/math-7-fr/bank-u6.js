@@ -38,6 +38,19 @@
 // BIMODAL: u6-verify-one-step=b
 // BIMODAL: u6-two-step-context=a
 // BIMODAL: u6-verify-error=a
+// Level 2 depth build, December 4, 2026 (post-midterm queue): four new
+// entries for the Unit 6 codes with no Level 2 carrier (8.1, 8.3, 8.13,
+// and 8.8). Codes 8.7 and 8.9 also lack a Level 2 carrier in this bank,
+// but nothing is authored for them, matching the English bank and
+// Jason's November 27, 2026 prior knowledge ruling.
+// CRMARKS: u6-balance-two-moves=2
+// CRMARKS: u6-equivalent-chain=2
+// CRMARKS: u6-steps-sequence=2
+// CRMARKS: u6-numberline-equation=2
+// BIMODAL: u6-balance-two-moves=a
+// BIMODAL: u6-equivalent-chain=b
+// BIMODAL: u6-steps-sequence=b
+// BIMODAL: u6-numberline-equation=b
 /* TRANSLATOR NOTES
    - Termes du guide 7e appliqués: préservation de l'égalité, équation
      linéaire, inspection et essai systématique, carreaux algébriques,
@@ -617,3 +630,62 @@ E("u6-solve-challenge-cr", 6, ["8.2","8.14"], 2, "gen", function(){
   return numq(prompt,x,0,sol,{mode:mode,a:a2,b:b2});
 }, ["Défais les opérations dans l'ordre inverse, en gardant les deux côtés en équilibre à chaque étape.", "Commence par l'opération qui a été appliquée en dernier à la variable."]);
 
+
+// Level 2 depth build, December 4, 2026 (post-midterm queue). Miroirs des
+// quatre nouvelles entrées anglaises du même jour.
+// LEVELBASIS: u6-balance-two-moves=interpret a balance diagram through two preservation-of-equality moves and record the steps symbolically (8.1)
+E("u6-balance-two-moves", 6, ["8.1"], 2, "gen", function(){
+  var v=pick(["x","n","m"]);var a=ri(2,5),x=ri(2,10),b=ri(2,9),c=a*x+b;
+  var q=mcq("La balance du diagramme modélise \\("+a+v+" + "+b+" = "+c+"\\). Les "+b+" unités libres sont enlevées des deux plateaux, puis les deux plateaux sont divisés en "+a+" groupes égaux. Quelle est la valeur de \\("+v+"\\) ?",
+    {t:String(x),fb:"Oui : en enlevant "+b+" des deux plateaux, il reste "+a+v+" = "+(c-b)+", et diviser en "+a+" groupes égaux laisse "+v+" = "+x+"."},
+    u6iopts(x,[{v:c-b,fb:"C'est la quantité qui reste en équilibre avec "+a+v+" après l'enlèvement des unités libres. Il faut encore diviser les plateaux en "+a+" groupes égaux."},
+               {v:Math.round((c+b)/a),fb:"Cela rajoute les unités libres avant de diviser. Les unités sont enlevées des deux plateaux, et non ajoutées."},
+               {v:x+1,fb:"Vérifie : "+a+"("+(x+1)+") + "+b+" = "+(a*(x+1)+b)+", ce qui dépasse "+c+"."}]),
+    "Chaque mouvement est fait sur les deux plateaux, alors l'équilibre est préservé et le processus peut être noté de façon symbolique.\\[ \\begin{aligned} "+a+v+" + "+b+" &= "+c+" \\\\ "+a+v+" &= "+(c-b)+" \\\\ "+v+" &= "+x+" \\end{aligned} \\] La réponse est <b>\\("+v+" = "+x+"\\)</b>. Vérifie : "+a+"("+x+") + "+b+" = "+c+".",
+    {mode:"balance-two-moves",a:a,b:b});
+  q.figure=u6balanceSVG(a+v+" + "+b,String(c));
+  return q;
+}, ["Les deux mouvements agissent sur les deux plateaux : d'abord les unités libres sont enlevées, puis ce qui reste est divisé en groupes égaux.", "Commence par enlever les unités libres des deux plateaux et par écrire l'équation obtenue."]);
+
+// LEVELBASIS: u6-equivalent-chain=apply two preservation-of-equality operations in order to write an equivalent form of an equation (8.3)
+E("u6-equivalent-chain", 6, ["8.3"], 2, "gen", function(){
+  var v=pick(["x","n","m","y","b","r"]);
+  var a=ri(2,6),x=ri(2,9),rhs=a*x,k=ri(2,4),m=ri(2,15);
+  var prompt="En partant de \\("+a+v+" = "+rhs+"\\), un élève multiplie d'abord les deux côtés par "+k+", puis additionne "+m+" aux deux côtés. Quelle équation obtient-on ?";
+  var corr={t:"\\("+(a*k)+v+" + "+m+" = "+(rhs*k+m)+"\\)",fb:"Oui : multiplier les deux côtés par "+k+" donne "+(a*k)+v+" = "+(rhs*k)+", et additionner "+m+" aux deux côtés donne le résultat montré."};
+  var distr=[
+    {t:"\\("+(a*k)+v+" + "+m+" = "+(rhs+m)+"\\)",fb:"Cela multiplie le côté gauche par "+k+" à la première étape, mais laisse le côté droit inchangé. Les deux côtés doivent être multipliés."},
+    {t:"\\("+(a*k)+v+" + "+(k*m)+" = "+((rhs+m)*k)+"\\)",fb:"Cela additionne "+m+" d'abord et multiplie ensuite, alors le "+m+" ajouté est lui aussi multiplié par "+k+". Les étapes sont faites dans l'ordre donné : multiplier d'abord, additionner ensuite."},
+    {t:"\\("+(a*k)+v+" = "+(rhs*k+m)+"\\)",fb:"Cela additionne "+m+" au côté droit seulement à la deuxième étape. Le "+m+" doit être additionné aux deux côtés."}];
+  var sol="Une équation équivalente vient de faire exactement la même chose aux deux côtés, une étape à la fois.\\[ \\begin{aligned} "+a+v+" &= "+rhs+" \\\\ "+(a*k)+v+" &= "+(rhs*k)+" \\\\ "+(a*k)+v+" + "+m+" &= "+(rhs*k+m)+" \\end{aligned} \\] Les deux formes ont la même solution, \\("+v+" = "+x+"\\) : substituer "+x+" dans le résultat donne "+(a*k)+"("+x+") + "+m+" = "+(rhs*k+m)+". La réponse est <b>\\("+(a*k)+v+" + "+m+" = "+(rhs*k+m)+"\\)</b>.";
+  return mcq(prompt,corr,distr,sol,{mode:"equivalent-chain",a:a,k:k});
+}, ["Les équations équivalentes viennent de faire exactement la même opération aux deux côtés, une étape à la fois.", "Commence par appliquer la première étape, la multiplication, aux deux côtés avant toute autre chose."]);
+
+// LEVELBASIS: u6-steps-sequence=read the complete sequence of balance steps that solves a two-step equation from its diagram (8.13)
+E("u6-steps-sequence", 6, ["8.13"], 2, "gen", function(){
+  var v=pick(["x","n","m"]);var a=ri(2,5),x=ri(2,10),b=ri(2,9),c=a*x+b;
+  var q=mcq("La balance du diagramme modélise \\("+a+v+" + "+b+" = "+c+"\\). Quelle suite d'étapes résout l'équation selon la méthode de la balance ?",
+    {t:"Enlever "+b+" unités des deux plateaux, ce qui laisse \\("+a+v+" = "+(c-b)+"\\), puis diviser les deux plateaux en "+a+" groupes égaux, ce qui laisse \\("+v+" = "+x+"\\).",fb:"Oui : les unités libres sont d'abord enlevées des deux plateaux, et diviser ce qui reste en "+a+" groupes égaux isole "+v+"."},
+    [{t:"Enlever "+b+" unités du plateau gauche seulement, ce qui laisse \\("+a+v+" = "+(c-b)+"\\), puis diviser les deux plateaux en "+a+" groupes égaux, ce qui laisse \\("+v+" = "+x+"\\).",fb:"Enlever des unités d'un seul plateau brise l'équilibre. Chaque mouvement doit changer les deux plateaux de la même façon."},
+     {t:"Diviser les deux plateaux en "+a+" groupes égaux, ce qui laisse \\("+v+" = "+x+"\\), puis enlever "+b+" unités des deux plateaux.",fb:"Diviser d'abord n'isole pas "+v+" : les "+b+" unités libres sont encore sur le plateau gauche, mélangées aux groupes. Les unités libres sont enlevées d'abord."},
+     {t:"Ajouter "+b+" unités aux deux plateaux, ce qui laisse \\("+a+v+" + "+(2*b)+" = "+(c+b)+"\\), puis diviser les deux plateaux en "+a+" groupes égaux.",fb:"Cela ajoute des unités aux plateaux. La première étape de la balance enlève les unités libres à côté de "+a+v+"."}],
+    "Les étapes de résolution suivent le diagramme dans l'ordre : les unités libres sont d'abord enlevées des deux plateaux, puis les groupes restants sont divisés également.\\[ \\begin{aligned} "+a+v+" + "+b+" &= "+c+" \\\\ "+a+v+" &= "+(c-b)+" \\\\ "+v+" &= "+x+" \\end{aligned} \\] Les étapes sont <b>enlever "+b+" unités des deux plateaux, puis diviser les deux plateaux en "+a+" groupes égaux</b>.",
+    {mode:"steps-sequence",a:a,b:b});
+  q.figure=u6balanceSVG(a+v+" + "+b,String(c));
+  return q;
+}, ["Une suite de résolution défait les opérations dans l'ordre : les unités libres d'abord, puis le regroupement.", "Commence par te demander ce qui doit arriver aux unités libres à côté de la variable avant que les groupes puissent être divisés."]);
+
+// LEVELBASIS: u6-numberline-equation=read both the equation and its solution from a number line representation of the solving step (8.8)
+E("u6-numberline-equation", 6, ["8.8"], 2, "gen", function(){
+  var a=ri(3,8),b=ri(-4,9),x=b-a;
+  var lo=Math.min(x,b)-2,hi=Math.max(x,b)+2;
+  var q=mcq("La droite numérique montre l'étape utilisée pour résoudre une équation à une étape. Quelle équation résout-elle, et quelle est la solution ?",
+    {t:"\\(x + "+a+" = "+b+"\\), donc \\(x = "+x+"\\)",fb:"Oui : le saut part de "+b+" et soustrait "+a+", ce qui défait l'addition de "+a+" dans l'équation et arrive à "+x+"."},
+    [{t:"\\(x - "+a+" = "+b+"\\), donc \\(x = "+x+"\\)",fb:"Le point d'arrivée est juste, mais pas l'équation : soustraire "+a+" défait une addition de "+a+". L'équation x - "+a+" = "+b+" se résout en additionnant "+a+", ce qui arrive à "+(b+a)+"."},
+     {t:"\\(x + "+a+" = "+b+"\\), donc \\(x = "+(b+a)+"\\)",fb:"Cela additionne "+a+" à "+b+". Le saut descend de "+a+" à partir de "+b+" et arrive à "+x+"."},
+     {t:"\\(x + "+a+" = "+x+"\\), donc \\(x = "+b+"\\)",fb:"Cela échange le point de départ et le point d'arrivée. Le saut part de "+b+", le côté droit de l'équation, et arrive à la solution "+x+"."}],
+    "Le point marqué est le côté droit de l'équation, et le saut défait l'opération à côté de x : il soustrait "+a+" à partir de "+b+" et arrive à "+x+".\\[ \\begin{aligned} x + "+a+" &= "+b+" \\\\ x &= "+b+" - "+a+" \\\\ x &= "+x+" \\end{aligned} \\] L'équation est <b>\\(x + "+a+" = "+b+"\\)</b>, et la solution est <b>\\(x = "+x+"\\)</b>.",
+    {mode:"numberline-equation",a:a,b:b});
+  q.figure=u6numLineSVG(lo,hi,[{v:b,label:"départ"}],b,x,"-"+a);
+  return q;
+}, ["Le saut défait l'opération de l'équation : lis d'abord sa direction et sa taille, et remarque où il commence.", "Commence au point marqué : c'est le côté droit de l'équation, et le saut arrive à la solution."]);

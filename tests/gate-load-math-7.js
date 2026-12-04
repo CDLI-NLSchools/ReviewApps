@@ -17,8 +17,10 @@
      per-unit counts 54/35/33/51/22/24/32/28; the pin change is
      deliberate and recorded in the Piece 2 build report), plus,
      since November 16, 2026, the Band 3 Piece 3 remaining
-     clusters' 95 new entries in the same file (for 374 entries
-     in per-unit counts 73/35/60/58/29/30/43/46; the 18 support
+     clusters' 95 new entries in the same file (for 376 entries
+     in per-unit counts 73/35/60/58/31/30/43/46 after the
+     November 19, 2026 bimodal build added two Unit 5 entries;
+     the 18 support
      flags add no entries; the pin change is deliberate and
      recorded in the Piece 3 build report), and its CR_MARKS manifest
      equals the standalone bank source's own CR_MARKS literal
@@ -91,10 +93,12 @@ ok(C.units[8] === "Geometry", "Unit 8 is Geometry, saw " + C.units[8]);
 const placements = Object.values(C.unitInd).reduce((n, a) => n + a.length, 0);
 ok(placements === 130, "UNIT_IND has 130 placements, saw " + placements);
 
-ok(BANK.length === 374, "bank registers 374 entries (209 + the Piece 1 strand's 45 + Piece 2's 25 + Piece 3's 95), saw " + BANK.length);
+/* Pin update, November 26, 2026 (Jason's rulings on the Math 7 guide audit): ten entries removed from bank-fix.js (rulings 1, 2, 4 and 5: u8-gap-pythagoras-cr; u2-gap-order-ops-cr and u2-gap-order-ops-sr; the B5 fraction multiplication family u3-gap-tickets-left-cr, u3-gap-decimal-fraction-cr, u5-gap-recipe-total-cr, u5-gap-grams-cr, u5-gap-frac-of-frac-cr; u8-gap-angle-chain-cr and u8-gap-parallel-angle-cr). The bank registers 366 entries in per-unit counts 73/33/58/58/28/30/43/43; values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+/* Pin update, December 4, 2026 (Level 2 depth build, post-midterm queue): four new Unit 6 entries (u6-balance-two-moves, u6-equivalent-chain, u6-steps-sequence, u6-numberline-equation) for codes 8.1, 8.3, 8.13 and 8.8, so the bank is 370 entries, Unit 6 has 34, the CR manifest is 341 keys, and the marks split is 272 at 2 and 69 at 3 (four new 2-mark keys). Values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+ok(BANK.length === 370, "bank registers 370 entries (366 plus the four Unit 6 Level 2 entries of December 4, 2026), saw " + BANK.length);
 const perUnit = {};
 BANK.forEach(e => { perUnit[e.unit] = (perUnit[e.unit] || 0) + 1; });
-const wantPerUnit = { 1: 73, 2: 35, 3: 60, 4: 58, 5: 29, 6: 30, 7: 43, 8: 46 };
+const wantPerUnit = { 1: 73, 2: 33, 3: 58, 4: 58, 5: 28, 6: 34, 7: 43, 8: 43 };
 Object.keys(wantPerUnit).forEach(u =>
   ok(perUnit[u] === wantPerUnit[u], "Unit " + u + " has " + wantPerUnit[u] + " entries, saw " + perUnit[u]));
 
@@ -110,27 +114,48 @@ const flagged7 = BANK.filter(e => e.pkFlag).map(e => e.id).sort();
 ok(JSON.stringify(flagged7) === JSON.stringify(PK_PIN_7.slice().sort()),
    "the flagged set is exactly the pinned 183 entries (Piece 1's 45 plus Piece 2's 25 plus Piece 3's 113), saw " + JSON.stringify(flagged7));
 
-ok(Object.keys(CR).length === 74, "CR_MARKS manifest has 74 keys, saw " + Object.keys(CR).length);
+/* Pin update, November 20, 2026 (reverse bimodal registration, Grade 7): census pins updated to the bank after the registration of the 273 strippable entries (250 class a, 23 class b, 571 marks) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathematics 7: CR manifest 347 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+/* Pin update, November 26, 2026 (same removals as above): the ten removed entries carried ten CR_MARKS lines (five at 2 marks, five at 3), so the manifest drops to 337 keys split 268 at 2 and 69 at 3; verified from the assembled bank the same day. */
+ok(Object.keys(CR).length === 341, "CR_MARKS manifest has 341 keys, saw " + Object.keys(CR).length);
 const ids = new Set(BANK.map(e => e.id));
 ok(Object.keys(CR).every(k => ids.has(k)), "every CR key is a bank entry id");
 const at2 = Object.values(CR).filter(v => v === 2).length;
 const at3 = Object.values(CR).filter(v => v === 3).length;
-ok(at2 === 25 && at3 === 49, "CR marks split 25 at 2 and 49 at 3 (the standalone literal's own split), saw " + at2 + "/" + at3);
+ok(at2 === 272 && at3 === 69, "CR marks split 272 at 2 and 69 at 3 (268/69 plus the four new 2-mark Unit 6 keys of December 4, 2026), saw " + at2 + "/" + at3);
 
 const noHint = BANK.filter(e => !e.hint1 || e.hint1.length <= 3 || !e.hint2 || e.hint2.length <= 3).length;
 ok(noHint === 0, "every entry carries a non-empty hint1 and hint2, saw " + noHint + " without");
 
+/* Coverage counting rule, November 26, 2026 (Jason's ruling: prior
+   knowledge must not count toward indicator coverage), with a named
+   exception ruled by Jason on November 27, 2026: coverage and
+   placements count regular entries only, EXCEPT the seven codes in
+   PK_COVERAGE_EXCEPTION_7, where PK entries count. Those seven are
+   the foundational restatements at the base of their strands: their
+   own indicator wording is pitched at the prior-grade skill (decimal
+   operations at Grade 6 parameters, 6.5 to 6.8; simplifying a
+   fraction by identifying the common factor, 6.15; one-step
+   equations x + a = b, with concrete models named in the indicator,
+   8.7 and 8.9), so the PK entries carrying them are honest coverage,
+   not a gap. Measured November 27, 2026: regular-only counting
+   leaves exactly those seven codes uncovered and no others, and
+   counting PK for exactly those seven restores full coverage and
+   placements. An entry is prior knowledge if it carries pkFlag. The
+   unregistered-code check below still counts every entry. */
+const PK_COVERAGE_EXCEPTION_7 = ["6.5", "6.6", "6.7", "6.8", "6.15", "8.7", "8.9"];
+const countsFor7 = (e, c) => !e.pkFlag || PK_COVERAGE_EXCEPTION_7.includes(c);
 const covered = new Set();
-BANK.forEach(e => e.indicators.forEach(c => covered.add(c)));
-ok(Object.keys(C.indicators).every(c => covered.has(c)), "every indicator code has at least one entry");
+BANK.forEach(e => e.indicators.forEach(c => { if (countsFor7(e, c)) covered.add(c); }));
+const uncoveredCodes = Object.keys(C.indicators).filter(c => !covered.has(c));
+ok(uncoveredCodes.length === 0, "every indicator code has at least one regular entry (or a named-exception PK entry), uncovered: " + uncoveredCodes.join(","));
 const unregistered = new Set();
 BANK.forEach(e => e.indicators.forEach(c => { if (!C.indicators[c]) unregistered.add(c); }));
 ok(unregistered.size === 0, "no entry uses an unregistered indicator code, saw " + [...unregistered].join(","));
-let barePlacements = 0;
+const bareList = [];
 Object.keys(C.unitInd).forEach(u => C.unitInd[u].forEach(c => {
-  if (!BANK.some(e => e.unit === +u && e.indicators.includes(c))) barePlacements++;
+  if (!BANK.some(e => e.unit === +u && e.indicators.includes(c) && countsFor7(e, c))) bareList.push(u + ":" + c);
 }));
-ok(barePlacements === 0, "every UNIT_IND placement has an entry in its unit, saw " + barePlacements + " bare");
+ok(bareList.length === 0, "every UNIT_IND placement has a regular entry in its unit (or a named-exception PK entry), bare: " + bareList.join(","));
 
 let genFail = 0, optFail = 0, fbFail = 0, draws = 0;
 for (const e of BANK) {

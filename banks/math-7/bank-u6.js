@@ -36,6 +36,19 @@
 // BIMODAL: u6-verify-one-step=b
 // BIMODAL: u6-two-step-context=a
 // BIMODAL: u6-verify-error=a
+// Level 2 depth build, December 4, 2026 (post-midterm queue): four new
+// entries for the Unit 6 codes with no Level 2 carrier (8.1, 8.3, 8.13,
+// and 8.8, the unit's one fragile code). Codes 8.7 and 8.9 stay carried
+// by prior knowledge entries only under Jason's November 27, 2026
+// ruling; nothing is authored for them.
+// CRMARKS: u6-balance-two-moves=2
+// CRMARKS: u6-equivalent-chain=2
+// CRMARKS: u6-steps-sequence=2
+// CRMARKS: u6-numberline-equation=2
+// BIMODAL: u6-balance-two-moves=a
+// BIMODAL: u6-equivalent-chain=b
+// BIMODAL: u6-steps-sequence=b
+// BIMODAL: u6-numberline-equation=b
 /* ===== Unit 6 ===== */
 /* Unit 6: Equations (codes 8.1-8.17 as placed in the Unit 6 slice) */
 function u6iopts(corr,errs){
@@ -582,3 +595,61 @@ E("u6-solve-challenge-cr", 6, ["8.2","8.14"], 2, "gen", function(){
   sol="The variable is on the right side, but the same balanced steps apply: subtract "+b2+" from both sides, then divide both sides by "+a2+".\\[ \\begin{aligned} "+c2+" &= "+a2+v+" + "+b2+" \\\\ "+(c2-b2)+" &= "+a2+v+" \\\\ "+x+" &= "+v+" \\end{aligned} \\] The answer is <b>\\("+v+" = "+x+"\\)</b>. Verify by substitution: "+a2+"("+x+") + "+b2+" = "+c2+".";
   return numq(prompt,x,0,sol,{mode:mode,a:a2,b:b2});
 }, ["Undo the operations in reverse order, keeping both sides balanced at every step.", "Start with the operation that was applied last to the variable."]);
+
+// Level 2 depth build, December 4, 2026 (post-midterm queue).
+// LEVELBASIS: u6-balance-two-moves=interpret a balance diagram through two preservation-of-equality moves and record the steps symbolically (8.1)
+E("u6-balance-two-moves", 6, ["8.1"], 2, "gen", function(){
+  var v=pick(["x","n","m"]);var a=ri(2,5),x=ri(2,10),b=ri(2,9),c=a*x+b;
+  var q=mcq("The balance in the diagram models \\("+a+v+" + "+b+" = "+c+"\\). The "+b+" loose units are removed from both pans, and then both pans are split into "+a+" equal groups. What is the value of \\("+v+"\\)?",
+    {t:String(x),fb:"Yes: removing "+b+" from both pans leaves "+a+v+" = "+(c-b)+", and splitting into "+a+" equal groups leaves "+v+" = "+x+"."},
+    u6iopts(x,[{v:c-b,fb:"That is the amount left balancing "+a+v+" after the loose units are removed. The split into "+a+" equal groups still has to happen."},
+               {v:Math.round((c+b)/a),fb:"That adds the loose units back before splitting. The units are removed from both pans, not added."},
+               {v:x+1,fb:"Check it: "+a+"("+(x+1)+") + "+b+" = "+(a*(x+1)+b)+", which is more than "+c+"."}]),
+    "Each move is done to both pans, so the balance is preserved and the process can be recorded symbolically.\\[ \\begin{aligned} "+a+v+" + "+b+" &= "+c+" \\\\ "+a+v+" &= "+(c-b)+" \\\\ "+v+" &= "+x+" \\end{aligned} \\] The answer is <b>\\("+v+" = "+x+"\\)</b>. Check: "+a+"("+x+") + "+b+" = "+c+".",
+    {mode:"balance-two-moves",a:a,b:b});
+  q.figure=u6balanceSVG(a+v+" + "+b,String(c));
+  return q;
+}, ["Both moves act on both pans: first the loose units come off, then what remains is split into equal groups.", "Start by removing the loose units from both pans and writing the equation that results."]);
+
+// LEVELBASIS: u6-equivalent-chain=apply two preservation-of-equality operations in order to write an equivalent form of an equation (8.3)
+E("u6-equivalent-chain", 6, ["8.3"], 2, "gen", function(){
+  var v=pick(["x","n","m","y","b","r"]);
+  var a=ri(2,6),x=ri(2,9),rhs=a*x,k=ri(2,4),m=ri(2,15);
+  var prompt="Starting with \\("+a+v+" = "+rhs+"\\), a student first multiplies both sides by "+k+", then adds "+m+" to both sides. Which equation is the result?";
+  var corr={t:"\\("+(a*k)+v+" + "+m+" = "+(rhs*k+m)+"\\)",fb:"Yes: multiplying both sides by "+k+" gives "+(a*k)+v+" = "+(rhs*k)+", and adding "+m+" to both sides gives the result shown."};
+  var distr=[
+    {t:"\\("+(a*k)+v+" + "+m+" = "+(rhs+m)+"\\)",fb:"That multiplies the left side by "+k+" in the first step but leaves the right side unchanged. Both sides must be multiplied."},
+    {t:"\\("+(a*k)+v+" + "+(k*m)+" = "+((rhs+m)*k)+"\\)",fb:"That adds "+m+" first and then multiplies, so the added "+m+" is multiplied by "+k+" too. The steps are done in the order given: multiply first, then add."},
+    {t:"\\("+(a*k)+v+" = "+(rhs*k+m)+"\\)",fb:"That adds "+m+" to the right side only in the second step. The "+m+" must be added to both sides."}];
+  var sol="An equivalent equation comes from doing exactly the same thing to both sides, one step at a time.\\[ \\begin{aligned} "+a+v+" &= "+rhs+" \\\\ "+(a*k)+v+" &= "+(rhs*k)+" \\\\ "+(a*k)+v+" + "+m+" &= "+(rhs*k+m)+" \\end{aligned} \\] Both forms have the same solution, \\("+v+" = "+x+"\\): substituting "+x+" in the result gives "+(a*k)+"("+x+") + "+m+" = "+(rhs*k+m)+". The answer is <b>\\("+(a*k)+v+" + "+m+" = "+(rhs*k+m)+"\\)</b>.";
+  return mcq(prompt,corr,distr,sol,{mode:"equivalent-chain",a:a,k:k});
+}, ["Equivalent equations come from doing exactly the same operation to both sides, one step at a time.", "Start by applying the first step, multiplication, to both sides before doing anything else."]);
+
+// LEVELBASIS: u6-steps-sequence=read the complete sequence of balance steps that solves a two-step equation from its diagram (8.13)
+E("u6-steps-sequence", 6, ["8.13"], 2, "gen", function(){
+  var v=pick(["x","n","m"]);var a=ri(2,5),x=ri(2,10),b=ri(2,9),c=a*x+b;
+  var q=mcq("The balance in the diagram models \\("+a+v+" + "+b+" = "+c+"\\). Which sequence of steps solves the equation by the balance method?",
+    {t:"Remove "+b+" units from both pans, leaving \\("+a+v+" = "+(c-b)+"\\), then split both pans into "+a+" equal groups, leaving \\("+v+" = "+x+"\\).",fb:"Yes: the loose units come off both pans first, and splitting what remains into "+a+" equal groups isolates "+v+"."},
+    [{t:"Remove "+b+" units from the left pan only, leaving \\("+a+v+" = "+(c-b)+"\\), then split both pans into "+a+" equal groups, leaving \\("+v+" = "+x+"\\).",fb:"Removing units from one pan only breaks the balance. Every move must change both pans in the same way."},
+     {t:"Split both pans into "+a+" equal groups, leaving \\("+v+" = "+x+"\\), then remove "+b+" units from both pans.",fb:"Splitting first does not isolate "+v+": the "+b+" loose units are still on the left pan, mixed in with the groups. The loose units come off first."},
+     {t:"Add "+b+" units to both pans, leaving \\("+a+v+" + "+(2*b)+" = "+(c+b)+"\\), then split both pans into "+a+" equal groups.",fb:"That adds units to the pans. The first balance step removes the loose units beside "+a+v+"."}],
+    "The solving steps follow the diagram in order: the loose units are removed from both pans first, then the remaining groups are split evenly.\\[ \\begin{aligned} "+a+v+" + "+b+" &= "+c+" \\\\ "+a+v+" &= "+(c-b)+" \\\\ "+v+" &= "+x+" \\end{aligned} \\] The steps are <b>remove "+b+" units from both pans, then split both pans into "+a+" equal groups</b>.",
+    {mode:"steps-sequence",a:a,b:b});
+  q.figure=u6balanceSVG(a+v+" + "+b,String(c));
+  return q;
+}, ["A solving sequence undoes the operations in order: the loose units first, then the grouping.", "Start by asking what must happen to the loose units beside the variable before the groups can be split."]);
+
+// LEVELBASIS: u6-numberline-equation=read both the equation and its solution from a number line representation of the solving step (8.8)
+E("u6-numberline-equation", 6, ["8.8"], 2, "gen", function(){
+  var a=ri(3,8),b=ri(-4,9),x=b-a;
+  var lo=Math.min(x,b)-2,hi=Math.max(x,b)+2;
+  var q=mcq("The number line shows the step used to solve a one-step equation. Which equation does it solve, and what is the solution?",
+    {t:"\\(x + "+a+" = "+b+"\\), so \\(x = "+x+"\\)",fb:"Yes: the jump starts at "+b+" and subtracts "+a+", which undoes adding "+a+" in the equation and lands on "+x+"."},
+    [{t:"\\(x - "+a+" = "+b+"\\), so \\(x = "+x+"\\)",fb:"The landing point is right, but the equation is not: subtracting "+a+" undoes adding "+a+". The equation x - "+a+" = "+b+" is solved by adding "+a+", which lands on "+(b+a)+"."},
+     {t:"\\(x + "+a+" = "+b+"\\), so \\(x = "+(b+a)+"\\)",fb:"That adds "+a+" to "+b+". The jump goes down by "+a+" from "+b+", landing on "+x+"."},
+     {t:"\\(x + "+a+" = "+x+"\\), so \\(x = "+b+"\\)",fb:"That swaps the start and the landing point. The jump starts at "+b+", the right side of the equation, and lands on the solution "+x+"."}],
+    "The marked point is the right side of the equation, and the jump undoes the operation beside x: it subtracts "+a+" starting from "+b+", landing on "+x+".\\[ \\begin{aligned} x + "+a+" &= "+b+" \\\\ x &= "+b+" - "+a+" \\\\ x &= "+x+" \\end{aligned} \\] The equation is <b>\\(x + "+a+" = "+b+"\\)</b>, with solution <b>\\(x = "+x+"\\)</b>.",
+    {mode:"numberline-equation",a:a,b:b});
+  q.figure=u6numLineSVG(lo,hi,[{v:b,label:"start"}],b,x,"-"+a);
+  return q;
+}, ["The jump undoes the operation in the equation: read its direction and size, and note where it starts.", "Start at the marked point: it is the right side of the equation, and the jump lands on the solution."]);
