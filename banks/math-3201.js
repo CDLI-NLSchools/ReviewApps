@@ -4900,11 +4900,13 @@ E("u9-represent-events",9,["9.9"],2,"gen",function(){
     var target=pick(["aonly","both","neither","either"]);
     var T={aonly:[r.aO,"A only ("+c.lA+" but not "+c.lB+")"],both:[r.both,"both activities"],neither:[r.none,"neither activity"],either:[r.aO+r.both+r.bO,"at least one activity"]}[target];
     var pool=[[r.both,total],[r.none,total],[r.aO+r.both,total],[T[0],total-r.aO]];
-    return mcq("Students were surveyed about two activities (A: "+c.lA+", B: "+c.lB+"). One student is chosen at random from the "+total+" surveyed. What is the probability the student does "+T[1]+"?",
+    var q=mcq("Students were surveyed about two activities (A: "+c.lA+", B: "+c.lB+"). One student is chosen at random from the "+total+" surveyed. What is the probability the student does "+T[1]+"?",
       MV(frN(T[0],total)),
       pick3Frac([T[0],total],pool),
       "Read the matching region(s) of the Venn diagram: "+T[0]+" of the "+total+" students fall in the region for "+T[1]+", so the probability is \\("+frN(T[0],total)+"\\). The diagram is a graphic organizer for the events: each region is one combination of A and B.",
-      {ctx:c.lA,target:target},fig);
+      {ctx:c.lA,target:target});
+    q.figure=fig;
+    return q;
   }
   var nA=pick([12,14,15,18,20]),nB=pick([10,12,14,16]),inter=pick([3,4,5,6]);
   var offs=[0,2,4,6,9].filter(function(o){return o!==inter;});
