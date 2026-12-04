@@ -42,6 +42,7 @@
 // CRMARKS: u4-conversion-error=3
 // CRMARKS: u4-point-ratio-error=3
 // BIMODAL: u6-solve-quadratic=a
+// BIMODAL: u4-solve-reciprocal-quadratic=a
 // BIMODAL: u4-conversion-error=b
 // BIMODAL: u4-point-ratio-error=b
 /* ================= Unit 4: Trigonometry and the Unit Circle ================= */

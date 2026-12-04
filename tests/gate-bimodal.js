@@ -146,7 +146,7 @@ const EXPECT_BIMODAL = { /* course: [class a count, class b count] */
   "math-9": [125, 38] /* Nov 26, 2026: u2-gap-cylinder-sa-mc removed (ruling 2 duplicate), class a count 126 to 125; ruling 5 the same day removed u9-self-assessment (indicators 11.7 to 11.10 out of scope), class b count 39 to 38 */, "math-9-fr": [69, 39] /* Nov 26, 2026: French port of ruling 5 removed u9-self-assessment (class b), 40 to 39; see the math-9 note */, "math-1201": [69, 60], "math-1202": [115, 43],
   "math-8": [136, 19], "math-8-fr": [64, 34],
   "math-7": [249, 23], "math-7-fr": [99, 27] /* Nov 26, 2026: French port of the Math 7 audit removals took out u2-gap-order-ops-sr (class a), 100 to 99 */,
-  "math-2200": [54, 62], "math-2201": [121, 112], "math-3200": [46, 64], /* 61 to 62 on Nov 25, 2026: u6-why-insufficient registered class b under Route 1 of the Math 3200 written Level 3 strengthening plan; 62 to 64 on Dec 3, 2026: u4-conversion-error and u4-point-ratio-error registered class b in the trig equation fix batch split of u4-error-analysis */
+  "math-2200": [54, 62], "math-2201": [121, 112], "math-3200": [47, 64], /* 61 to 62 on Nov 25, 2026: u6-why-insufficient registered class b under Route 1 of the Math 3200 written Level 3 strengthening plan; 62 to 64 on Dec 3, 2026: u4-conversion-error and u4-point-ratio-error registered class b in the trig equation fix batch split of u4-error-analysis; class a 46 to 47 on Dec 3, 2026: u4-solve-reciprocal-quadratic registered class a, completing its split from u6-solve-identity-sub (itself class a) in the same batch */
   "math-3201": [39, 47], "math-3208": [51, 67], "chem-3202": [85, 70],
   "bio-2201": [268, 79], "bio-3201": [209, 52],
   "sci-7": [55, 146], "sci-8": [67, 147], "sci-8-fr": [78, 142],
