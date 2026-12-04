@@ -36,6 +36,13 @@
 // BIMODAL: u5-sub-mixed-borrow=a
 // BIMODAL: u5-add-model-total=a
 // BIMODAL: u5-sub-write-equation=a
+// Level 2 depth build, December 4, 2026 (post-midterm queue): one new
+// entry for the unit's two fragile codes, 6.13 and 6.14, whose only
+// regular carrier was u5-add-model-total. Code 6.15 remains carried by
+// prior knowledge entries only under Jason's November 27, 2026 ruling;
+// nothing is authored for it.
+// CRMARKS: u5-add-write-equation=2
+// BIMODAL: u5-add-write-equation=a
 /* ===== Unit 5 ===== */
 /* Unit 5: Operations with Fractions (addition and subtraction, codes 6.13-6.23) */
 function u5gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a||1;}
@@ -503,3 +510,35 @@ E("u5-sub-write-equation", 5, ["6.18","6.19"], 2, "gen", function(){
   qf.figure=u5barsSVG([{n:5, d:8, label:"5/8 shaded, 2 crossed out", cross:2}]);
   return qf;
 }, ["The shaded parts are the starting amount, and the crossed out parts are taken away.", "Start by writing the starting fraction, then subtract the crossed out fraction."]);
+
+// Level 2 depth build, December 4, 2026 (post-midterm queue): the addition
+// analogue of u5-sub-write-equation, for the unit's two fragile codes.
+// LEVELBASIS: u5-add-write-equation=record the addition modelled by two shaded strips as an equation, reading each strip's fraction and combining like-denominator parts (6.13, 6.14)
+E("u5-add-write-equation", 5, ["6.13","6.14"], 2, "gen", function(){
+  for(var att=0; att<200; att++){
+    var d=pick([6,7,8,9]); var a=ri(2,d-2); var b=ri(1,d-1-a); var s=a+b; var diff=a-b;
+    if(u5gcd(a,d)!==1||u5gcd(b,d)!==1) continue;
+    if(diff<1) continue;
+    var keyEq="\\("+FR(a,d)+" + "+FR(b,d)+" = "+FR(s,d)+"\\)";
+    var prompt="Two strips are shown side by side. Each strip is one whole split into "+d+" equal parts. The first strip has "+a+" part"+(a===1?"":"s")+" shaded and the second strip has "+b+" part"+(b===1?"":"s")+" shaded. Which equation records the total shaded amount modelled by the two strips?";
+    var sol="The first strip shows \\("+FR(a,d)+"\\), and the second strip shows \\("+FR(b,d)+ "\\). Combining the shaded parts of the two strips models adding the fractions. The parts are the same size, so add the numerators and keep the denominator.\\[ \\begin{aligned} "+FR(a,d)+" + "+FR(b,d)+" &= "+FR(s,d)+" \\end{aligned} \\] The equation is <b>"+keyEq+"</b>.";
+    var q=mcq(prompt,
+      {t:keyEq, fb:"Yes: the strips model "+a+"/"+d+" combined with "+b+"/"+d+", which is "+s+"/"+d+" in all."},
+      [{t:"\\("+FR(a,d)+" - "+FR(b,d)+" = "+FR(diff,d)+"\\)", fb:"That is the difference of the two strips. The strips are combined, not compared, so the model is an addition."},
+       {t:"\\("+FR(a,d)+" + "+FR(b,d)+" = "+FR(s,2*d)+"\\)", fb:"The numerators are right, but the denominator stays "+d+": the size of the parts does not change when parts are combined."},
+       {t:"\\("+FR(a,d)+" + "+FR(a,d)+" = "+FR(2*a,d)+"\\)", fb:"That uses the first strip twice. The second strip shades "+b+" part"+(b===1?"":"s")+", not "+a+"."}],
+      sol, {mode:"add-write-equation", a:a, b:b, d:d});
+    q.figure=u5barsSVG([{n:a, d:d, label:a+"/"+d},{n:b, d:d, label:b+"/"+d}]);
+    return q;
+  }
+  var keyF="\\("+FR(3,8)+" + "+FR(2,8)+" = "+FR(5,8)+"\\)";
+  var qf=mcq("Two strips are shown side by side. Each strip is one whole split into 8 equal parts. The first strip has 3 parts shaded and the second strip has 2 parts shaded. Which equation records the total shaded amount modelled by the two strips?",
+    {t:keyF, fb:"Yes: the strips model 3/8 combined with 2/8, which is 5/8 in all."},
+    [{t:"\\("+FR(3,8)+" - "+FR(2,8)+" = "+FR(1,8)+"\\)", fb:"That is the difference of the two strips. The strips are combined, so the model is an addition."},
+     {t:"\\("+FR(3,8)+" + "+FR(2,8)+" = "+FR(5,16)+"\\)", fb:"The numerators are right, but the denominator stays 8."},
+     {t:"\\("+FR(3,8)+" + "+FR(3,8)+" = "+FR(6,8)+"\\)", fb:"That uses the first strip twice. The second strip shades 2 parts, not 3."}],
+    "The first strip shows "+u5M(3,8)+", and the second strip shows "+u5M(2,8)+". Combining the shaded parts models adding the fractions.\\[ \\begin{aligned} "+FR(3,8)+" + "+FR(2,8)+" &= "+FR(5,8)+" \\end{aligned} \\] The equation is <b>"+keyF+"</b>.",
+    {mode:"add-write-equation-fallback"});
+  qf.figure=u5barsSVG([{n:3, d:8, label:"3/8"},{n:2, d:8, label:"2/8"}]);
+  return qf;
+}, ["Each strip is one whole, and the two shaded amounts are combined.", "Start by reading the fraction shown by each strip, then write the addition they model."]);

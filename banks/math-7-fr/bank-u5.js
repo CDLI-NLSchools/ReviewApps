@@ -34,6 +34,17 @@
 // BIMODAL: u5-model-sub-equation=b
 // BIMODAL: u5-sub-mixed-borrow=a
 // BIMODAL: u5-reasonable=b
+// Level 2 depth build, December 4, 2026 (post-midterm queue): two new
+// entries. u5-add-write-equation mirrors the English bank's new entry of
+// the same day (codes 6.13 and 6.14 had no Level 2 carrier in this bank);
+// u5-sub-write-equation ports the English bank's entry of November 19,
+// 2026 (code 6.18 had no Level 2 carrier in this bank). Code 6.15 also
+// has no Level 2 carrier here, but nothing is authored for it, matching
+// the English bank and Jason's November 27, 2026 prior knowledge ruling.
+// CRMARKS: u5-add-write-equation=2
+// CRMARKS: u5-sub-write-equation=2
+// BIMODAL: u5-add-write-equation=a
+// BIMODAL: u5-sub-write-equation=a
 /* TRANSLATOR NOTES
    Chunk: Math 7, Unit 5 (Les opérations sur les fractions), 18 entries u5-*.
    Translated per RULES.md and GLOSSARY.md; Grade 7 guide terms win (7N5:
@@ -484,4 +495,69 @@ E("u5-mixed-multistep", 5, ["6.23","6.21"], 2, "gen", function(){
   }
   return textq(prompt,u5accept(N,d),sol,{mode:"mixed-multistep-"+mode,d:d});
 }, ["Ce problème a deux étapes : combine d'abord les quantités, ou additionne les quantités utilisées avant de soustraire.", "Commence par décider quelle opération la première étape de l'histoire demande."]);
+
+// Level 2 depth build, December 4, 2026 (post-midterm queue). Miroir de
+// l'entrée anglaise du même jour.
+// LEVELBASIS: u5-add-write-equation=représenter l'addition modélisée par deux bandes ombrées par une équation, en lisant la fraction de chaque bande et en combinant des parties de même dénominateur (6.13, 6.14)
+E("u5-add-write-equation", 5, ["6.13","6.14"], 2, "gen", function(){
+  for(var att=0; att<200; att++){
+    var d=pick([6,7,8,9]); var a=ri(2,d-2); var b=ri(1,d-1-a); var s=a+b; var diff=a-b;
+    if(u5gcd(a,d)!==1||u5gcd(b,d)!==1) continue;
+    if(diff<1) continue;
+    var keyEq="\\("+FR(a,d)+" + "+FR(b,d)+" = "+FR(s,d)+"\\)";
+    var prompt="Deux bandes sont illustrées côte à côte. Chaque bande représente un tout divisé en "+d+" parties égales. La première bande a "+a+(a===1?" partie ombrée":" parties ombrées")+" et la deuxième bande a "+b+(b===1?" partie ombrée":" parties ombrées")+". Quelle équation représente la quantité totale ombrée que modélisent les deux bandes ?";
+    var sol="La première bande montre \\("+FR(a,d)+"\\), et la deuxième bande montre \\("+FR(b,d)+ "\\). Le fait de réunir les parties ombrées des deux bandes modélise l'addition des fractions. Les parties ont la même taille, donc on additionne les numérateurs et on garde le dénominateur.\\[ \\begin{aligned} "+FR(a,d)+" + "+FR(b,d)+" &= "+FR(s,d)+" \\end{aligned} \\] L'équation est <b>"+keyEq+"</b>.";
+    var q=mcq(prompt,
+      {t:keyEq, fb:"Oui : les bandes modélisent "+a+"/"+d+" combiné à "+b+"/"+d+", ce qui donne "+s+"/"+d+" en tout."},
+      [{t:"\\("+FR(a,d)+" - "+FR(b,d)+" = "+FR(diff,d)+"\\)", fb:"C'est la différence des deux bandes. Les bandes sont réunies, pas comparées, donc le modèle est une addition."},
+       {t:"\\("+FR(a,d)+" + "+FR(b,d)+" = "+FR(s,2*d)+"\\)", fb:"Les numérateurs sont bons, mais le dénominateur reste "+d+" : la taille des parties ne change pas quand on réunit des parties."},
+       {t:"\\("+FR(a,d)+" + "+FR(a,d)+" = "+FR(2*a,d)+"\\)", fb:"Cela utilise la première bande deux fois. La deuxième bande a "+b+(b===1?" partie ombrée":" parties ombrées")+", pas "+a+"."}],
+      sol, {mode:"add-write-equation", a:a, b:b, d:d});
+    q.figure=u5barsSVG([{n:a, d:d, label:a+"/"+d},{n:b, d:d, label:b+"/"+d}]);
+    return q;
+  }
+  var keyF="\\("+FR(3,8)+" + "+FR(2,8)+" = "+FR(5,8)+"\\)";
+  var qf=mcq("Deux bandes sont illustrées côte à côte. Chaque bande représente un tout divisé en 8 parties égales. La première bande a 3 parties ombrées et la deuxième bande a 2 parties ombrées. Quelle équation représente la quantité totale ombrée que modélisent les deux bandes ?",
+    {t:keyF, fb:"Oui : les bandes modélisent 3/8 combiné à 2/8, ce qui donne 5/8 en tout."},
+    [{t:"\\("+FR(3,8)+" - "+FR(2,8)+" = "+FR(1,8)+"\\)", fb:"C'est la différence des deux bandes. Les bandes sont réunies, donc le modèle est une addition."},
+     {t:"\\("+FR(3,8)+" + "+FR(2,8)+" = "+FR(5,16)+"\\)", fb:"Les numérateurs sont bons, mais le dénominateur reste 8."},
+     {t:"\\("+FR(3,8)+" + "+FR(3,8)+" = "+FR(6,8)+"\\)", fb:"Cela utilise la première bande deux fois. La deuxième bande a 2 parties ombrées, pas 3."}],
+    "La première bande montre "+u5M(3,8)+", et la deuxième bande montre "+u5M(2,8)+". Le fait de réunir les parties ombrées modélise l'addition des fractions.\\[ \\begin{aligned} "+FR(3,8)+" + "+FR(2,8)+" &= "+FR(5,8)+" \\end{aligned} \\] L'équation est <b>"+keyF+"</b>.",
+    {mode:"add-write-equation-fallback"});
+  qf.figure=u5barsSVG([{n:3, d:8, label:"3/8"},{n:2, d:8, label:"2/8"}]);
+  return qf;
+}, ["Chaque bande représente un tout, et les deux quantités ombrées sont réunies.", "Commence par lire la fraction que montre chaque bande, puis écris l'addition qu'elles modélisent."]);
+
+// Level 2 depth build, December 4, 2026 (post-midterm queue). Port de
+// l'entrée anglaise du 19 novembre 2026, absente de cette banque.
+// LEVELBASIS: u5-sub-write-equation=représenter la soustraction modélisée par une bande dont des parties ombrées sont barrées par une équation (6.18, 6.19)
+E("u5-sub-write-equation", 5, ["6.18","6.19"], 2, "gen", function(){
+  for(var att=0; att<200; att++){
+    var d=pick([6,7,8,9]); var n=ri(4,d-1); var c=ri(1,n-2); var s=n-c;
+    if(n+c>9) continue;
+    if(c===s) continue;
+    var sh=pick([{art:"Une",nom:"bande",part:"divisée"},{art:"Un",nom:"cercle de fractions",part:"divisé"},{art:"Une",nom:"barre",part:"divisée"}]);
+    var keyEq="\\("+FR(n,d)+" - "+FR(c,d)+" = "+FR(s,d)+"\\)";
+    var prompt=sh.art+" "+sh.nom+" est "+sh.part+" en "+d+" parties égales. Au départ, "+n+" parties sont ombrées. Ensuite, "+c+" des parties ombrées "+(c===1?"est barrée":"sont barrées")+". Quelle équation représente ce modèle ?";
+    var sol="Les parties ombrées donnent la quantité de départ, \\("+FR(n,d)+"\\). Le fait de barrer "+c+" partie"+(c===1?"":"s")+" représente le retrait de \\("+FR(c,d)+"\\), et il reste "+s+" parties. L'équation est <b>"+keyEq+"</b>.";
+    var q=mcq(prompt,
+      {t:keyEq, fb:"Oui : le modèle commence à "+n+"/"+d+", retire "+c+"/"+d+" et laisse "+s+"/"+d+"."},
+      [{t:"\\("+FR(n,d)+" + "+FR(c,d)+" = "+FR(n+c,d)+"\\)", fb:"Cela additionne les parties barrées. Les parties barrées sont retirées, donc le modèle est une soustraction."},
+       {t:"\\("+FR(d,d)+" - "+FR(c,d)+" = "+FR(d-c,d)+"\\)", fb:"Cela part du tout entier. Le modèle part des "+n+" parties ombrées."},
+       {t:"\\("+FR(n,d)+" - "+FR(s,d)+" = "+FR(c,d)+"\\)", fb:"Cela soustrait la quantité restante au lieu de la quantité barrée."}],
+      sol, {mode:"sub-write-equation", n:n, c:c, d:d});
+    q.figure=u5barsSVG([{n:n, d:d, label:n+"/"+d+" ombré, retrait de "+c, cross:c}]);
+    return q;
+  }
+  var keyF="\\("+FR(5,8)+" - "+FR(2,8)+" = "+FR(3,8)+"\\)";
+  var qf=mcq("Une bande est divisée en 8 parties égales. Au départ, 5 parties sont ombrées. Ensuite, 2 des parties ombrées sont barrées. Quelle équation représente ce modèle ?",
+    {t:keyF, fb:"Oui : le modèle commence à 5/8, retire 2/8 et laisse 3/8."},
+    [{t:"\\("+FR(5,8)+" + "+FR(2,8)+" = "+FR(7,8)+"\\)", fb:"Cela additionne les parties barrées."},
+     {t:"\\("+FR(8,8)+" - "+FR(2,8)+" = "+FR(6,8)+"\\)", fb:"Cela part de la bande entière."},
+     {t:"\\("+FR(5,8)+" - "+FR(3,8)+" = "+FR(2,8)+"\\)", fb:"Cela soustrait la quantité restante au lieu de la quantité barrée."}],
+    "Les parties ombrées donnent la quantité de départ, "+u5M(5,8)+". Le fait de barrer 2 parties représente le retrait de "+u5M(2,8)+", et il reste 3 parties. L'équation est <b>"+keyF+"</b>.",
+    {mode:"sub-write-equation-fallback"});
+  qf.figure=u5barsSVG([{n:5, d:8, label:"5/8 ombré, 2 parties barrées", cross:2}]);
+  return qf;
+}, ["Les parties ombrées sont la quantité de départ, et les parties barrées sont retirées.", "Commence par écrire la fraction de départ, puis soustrais la fraction barrée."]);
 
