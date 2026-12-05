@@ -522,7 +522,10 @@ window.COURSES = {
     1: [ { test: 1, inds: ["5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7", "5.8", "8.1", "8.2", "8.7"], label: "Mitosis, meiosis and human reproduction" },
       { test: 2, inds: ["5.9", "5.10", "8.3", "8.4", "8.5", "8.6", "8.8"], label: "Development and reproductive technologies" } ],
     2: [ { test: 1, inds: ["6.1", "6.2", "6.3", "6.4", "9.1", "9.2"], label: "Classical genetics: Mendel, crosses and pedigrees" },
-      { test: 2, inds: ["6.5", "6.6", "6.7", "6.8", "6.9", "6.10"], label: "Molecular genetics: DNA, protein synthesis and mutations" } ],
+      /* 9.5 sits in Test 2 (Jason's ruling, December 4, 2026): the DNA
+         Discovery entries retagged to 9.5 on December 2, 2026 belong
+         with the molecular half, not with Test 1's classical half. */
+      { test: 2, inds: ["6.5", "6.6", "6.7", "6.8", "6.9", "6.10", "9.5"], label: "Molecular genetics: DNA, protein synthesis and mutations" } ],
     3: [ { test: 1, inds: ["7.1", "7.2", "7.3", "7.4"], label: "Evidence and history of evolutionary thought" },
       { test: 2, inds: ["7.5", "7.6", "7.7", "7.8", "7.9", "7.10"], label: "Mechanisms of evolution, taxonomy and vertebrate anatomy" } ]
   },
