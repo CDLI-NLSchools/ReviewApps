@@ -19,6 +19,16 @@ function sfF(x,sf){var r=sfR(x,sf);if(r===0)return "0."+"000".slice(0,Math.max(0
 function F3(x){return sfF(x,3);}
 function iF(x){return sfF(x,4);}
 function gF(x){for(var sf=3;sf<=5;sf++){if(Math.abs(sfR(x,sf)-x)<=Math.abs(x)*1e-9+1e-12)return sfF(x,sf);}return fmt(x);}
+// Sig-fig pass, Dec 7, 2026: sfStr counts the significant figures of a
+// printed given string under the guide's rules (trailing zeros are
+// significant only when the number shows a decimal point); sfK prints a
+// key at exactly sf figures, marking a significant trailing zero with the
+// guide's decimal-point convention ("240.") where the plain print would
+// strip it; sfTol is a grading tolerance wide enough to accept any value
+// that rounds to the printed key.
+function sfStr(s){s=String(s).replace(/[\s,]/g,"").replace(/^[+-]/,"");var mt=s.split("×")[0];var dot=mt.indexOf(".")>=0;var digs=mt.replace(".","").replace(/^0+/,"");if(!digs)return 0;if(dot)return digs.length;var tr=digs.replace(/0+$/,"");return tr.length?tr.length:1;}
+function sfK(x,sf){var r=sfR(x,sf);if(isFinite(r)&&Math.abs(r)>=10&&Math.abs(r)===Math.round(Math.abs(r))){var p=String(Math.round(Math.abs(r)));if(sfStr(p)>=sf)return (r<0?"-":"")+p;if(p.length===sf)return (r<0?"-":"")+p+".";}return sfF(x,sf);}
+function sfTol(x,sf){if(!isFinite(x)||x===0)return 0;return 0.6*Math.pow(10,Math.ceil(Math.log10(Math.abs(x)))-sf);}
 // Physics 2204 diagram figures (Phase C, Nov 2026): original code generated
 // SVG drawings, each built inside a generator from that question's own
 // drawn values, so labels always match the stem. Unknowns are marked "?"
@@ -685,27 +695,27 @@ E("u1-52-time-find",1,["PH11.5.2"],2,"gen",function(){
 E("u1-52-freefall-distance",1,["PH11.5.2"],2,"gen",function(){
   var t=pick([1.2,1.5,1.8,2,2.2,2.5,2.8,3,3.2,3.5,4]),m=pick([0.40,0.55,0.70,0.85,1.10,1.30,1.60,2.00]);
   var ctx=pick(["A wrench is dropped from a scaffold","A buoy is dropped from a bridge deck","A stone is dropped from a cliff top","A tool bag is dropped from a lift platform"]);
-  var t2=sfR(t*t,4),half=sfR(0.5*9.8,4),d=sfR(half*t2,4),ans=sfR(d,3);
-  var sol="The object starts from rest and falls under gravity, so use displacement is one half times g times time squared, working with magnitudes and the word down. First the time squared: "+iF(t)+" × "+iF(t)+" = "+iF(t2)+" s^2. Half of g is "+iF(0.5)+" × "+iF(9.8)+" = "+iF(half)+" m/s^2. Then the distance: "+iF(half)+" × "+iF(t2)+" = "+iF(d)+" m. The mass does not enter the calculation, because in free fall all objects accelerate at g. The distance fallen is <b>"+F3(ans)+" m</b> down.";
+  var t2=sfR(t*t,4),half=sfR(0.5*9.8,4),d=sfR(half*t2,4),ans=sfR(d,2);
+  var sol="The object starts from rest and falls under gravity, so use displacement is one half times g times time squared, working with magnitudes and the word down. First the time squared: "+sfF(t,3)+" × "+sfF(t,3)+" = "+sfF(t2,3)+" s^2. Half of g is "+sfF(0.5,3)+" × "+sfF(9.8,3)+" = "+sfF(half,3)+" m/s^2. Then the distance: "+sfF(half,3)+" × "+sfF(t2,3)+" = "+sfF(d,3)+" m. The mass does not enter the calculation, because in free fall all objects accelerate at g. The distance fallen is <b>"+sfK(d,2)+" m</b> down.";
   return numq(ctx+" and falls freely for "+gF(t)+" s before landing. The object has mass "+gF(m)+" kg and air resistance is negligible. Take g = 9.8 m/s^2. Calculate the distance it falls. Give your answer in m.",
-    ans,Math.max(0.02*Math.abs(ans),0.05),sol,{t:t,m:m});
+    ans,Math.max(0.02*Math.abs(ans),0.05,sfTol(ans,2)),sol,{t:t,m:m});
 });
 
 E("u1-52-freefall-speed",1,["PH11.5.2"],1,"gen",function(){
   var t=pick([0.8,1.1,1.4,1.7,2,2.3,2.6,2.9,3.2,3.5]),ctx=pick(["A dropped hammer","A dropped rope coil","A dropped marker buoy","A dropped ice chunk","A dropped wrench"]);
   var m=pick([0.30,0.45,0.60,0.90,1.20]);
-  var vf=sfR(9.8*t,4),ans=sfR(vf,3);
+  var vf=sfR(9.8*t,4),ans=sfR(vf,2);
   return numq(ctx+" of mass "+gF(m)+" kg falls freely from rest for "+gF(t)+" s. Air resistance is negligible and g = 9.8 m/s^2. Calculate its speed at the end of this time. Give your answer in m/s.",
-    ans,Math.max(0.02*Math.abs(ans),0.05),
-    "Starting from rest, the speed grows by g every second, so final speed is g times time: "+iF(9.8)+" × "+iF(t)+" = "+iF(vf)+" m/s. The speed is <b>"+F3(ans)+" m/s</b>, directed down.",{t:t});
+    ans,Math.max(0.02*Math.abs(ans),0.05,sfTol(ans,2)),
+    "Starting from rest, the speed grows by g every second, so final speed is g times time: "+sfF(9.8,3)+" × "+sfF(t,3)+" = "+sfF(vf,3)+" m/s. The speed is <b>"+sfK(vf,2)+" m/s</b>, directed down.",{t:t});
 });
 
 E("u1-52-thrown-down",1,["PH11.5.2"],2,"gen",function(){
   var vi=pick([3,4,5,6,7,8]),t=pick([1.2,1.6,2,2.4,2.8,3.2]),m=pick([0.20,0.35,0.50,0.65,0.80,1.00]);
-  var term1=sfR(vi*t,4),t2=sfR(t*t,4),half=sfR(0.5*9.8,4),term2=sfR(half*t2,4),d=sfR(term1+term2,4),ans=sfR(d,3);
-  var sol="Take down as positive. The stone already has a starting velocity, so the displacement has two parts. The part from the starting velocity: "+iF(vi)+" × "+iF(t)+" = "+iF(term1)+" m. The time squared is "+iF(t)+" × "+iF(t)+" = "+iF(t2)+" s^2. Half of g is "+iF(0.5)+" × "+iF(9.8)+" = "+iF(half)+" m/s^2, so the part from gravity is "+iF(half)+" × "+iF(t2)+" = "+iF(term2)+" m. Add the parts: "+iF(term1)+" + "+iF(term2)+" = "+iF(d)+" m. The distance fallen is <b>"+F3(ans)+" m</b>.";
+  var term1=sfR(vi*t,4),t2=sfR(t*t,4),half=sfR(0.5*9.8,4),term2=sfR(half*t2,4),d=sfR(term1+term2,4),ans=sfR(d,2);
+  var sol="Take down as positive. The stone already has a starting velocity, so the displacement has two parts. The part from the starting velocity: "+sfF(vi,3)+" × "+sfF(t,3)+" = "+sfF(term1,3)+" m. The time squared is "+sfF(t,3)+" × "+sfF(t,3)+" = "+sfF(t2,3)+" s^2. Half of g is "+sfF(0.5,3)+" × "+sfF(9.8,3)+" = "+sfF(half,3)+" m/s^2, so the part from gravity is "+sfF(half,3)+" × "+sfF(t2,3)+" = "+sfF(term2,3)+" m. Add the parts: "+sfF(term1,3)+" + "+sfF(term2,3)+" = "+sfF(d,3)+" m. The distance fallen is <b>"+sfK(d,2)+" m</b>.";
   return numq("A stone of mass "+gF(m)+" kg is thrown straight down from a coastal cliff with an initial velocity of "+gF(vi)+" m/s. It falls freely for "+gF(t)+" s, with air resistance negligible and g = 9.8 m/s^2. Calculate the distance it falls in this time. Give your answer in m.",
-    ans,Math.max(0.02*Math.abs(ans),0.05),sol,{vi:vi,t:t});
+    ans,Math.max(0.02*Math.abs(ans),0.05,sfTol(ans,2)),sol,{vi:vi,t:t});
 });
 
 E("u1-52-vt-graph-area",1,["PH11.5.2"],2,"gen",function(){
@@ -742,10 +752,10 @@ E("u1-52-pt-graph",1,["PH11.5.2"],1,"gen",function(){
 // LEVELBASIS: u1-52-stopping-cr=the taught two-stage stopping routine: reaction distance plus v squared over 2 mu g
 E("u1-52-stopping-cr",1,["PH11.5.2"],2,"gen",function(){
   var v=pick([12,14,16,18,20,22,25]),tr=pick([0.6,0.8,1,1.2,1.5]),mu=pick([0.3,0.4,0.5,0.6,0.7,0.8]);
-  var acc=sfR(mu*9.8,4),dr=sfR(v*tr,4),v2=v*v,den=sfR(2*acc,4),dbP=sfR(v2/den,4),totP=sfR(dr+dbP,4),ans=sfR(totP,3);
-  var sol="The stopping distance has two parts. During the reaction time the car keeps its full speed, so the reaction distance is speed times reaction time: "+iF(v)+" × "+iF(tr)+" = "+iF(dr)+" m. For the braking part, the friction gives an acceleration of mu times g: "+iF(mu)+" × "+iF(9.8)+" = "+iF(acc)+" m/s^2. The speed squared is "+iF(v)+" × "+iF(v)+" = "+iF(v2)+" m^2/s^2, and twice the braking acceleration is "+iF(2)+" × "+iF(acc)+" = "+iF(den)+" m/s^2. The braking distance is the speed squared divided by twice the braking acceleration: "+iF(v2)+" / "+iF(den)+" = "+iF(dbP)+" m. Add the two parts: "+iF(dr)+" + "+iF(dbP)+" = "+iF(totP)+" m. The total stopping distance is <b>"+F3(ans)+" m</b>.";
+  var acc=sfR(mu*9.8,4),dr=sfR(v*tr,4),v2=v*v,den=sfR(2*acc,4),dbP=sfR(v2/den,4),totP=sfR(dr+dbP,4),ans=sfR(totP,2);
+  var sol="The stopping distance has two parts. During the reaction time the car keeps its full speed, so the reaction distance is speed times reaction time: "+sfF(v,3)+" × "+sfF(tr,3)+" = "+sfF(dr,3)+" m. For the braking part, the friction gives an acceleration of mu times g: "+sfF(mu,3)+" × "+sfF(9.8,3)+" = "+sfF(acc,3)+" m/s^2. The speed squared is "+sfF(v,3)+" × "+sfF(v,3)+" = "+sfF(v2,3)+" m^2/s^2, and twice the braking acceleration is "+sfF(2,3)+" × "+sfF(acc,3)+" = "+sfF(den,3)+" m/s^2. The braking distance is the speed squared divided by twice the braking acceleration: "+sfF(v2,3)+" / "+sfF(den,3)+" = "+sfF(dbP,3)+" m. Add the two parts: "+sfF(dr,3)+" + "+sfF(dbP,3)+" = "+sfF(totP,3)+" m. The total stopping distance is <b>"+sfK(totP,2)+" m</b>.";
   return numq("A car is travelling at "+gF(v)+" m/s on a dry road where the coefficient of friction between the tires and the road is "+gF(mu)+". The driver's reaction time is "+gF(tr)+" s, and once the brakes are applied the car decelerates at mu times g, with g = 9.8 m/s^2. Calculate the total stopping distance of the car. Give your answer in m.",
-    ans,Math.max(0.02*Math.abs(ans),0.05),sol,{v:v,tr:tr,mu:mu});
+    ans,Math.max(0.02*Math.abs(ans),0.05,sfTol(ans,2)),sol,{v:v,tr:tr,mu:mu});
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. One application of the timeless velocity equation, final velocity squared equals initial squared plus 2 g h.
@@ -754,10 +764,10 @@ E("u1-52-freefall-cr",1,["PH11.5.2"],2,"gen",function(){
   var vi=pick([4,5,6,8,10]),vfT=pick([22,26,30,34,38]);
   var ctx=pick(["from a coastal cliff","from a harbour crane platform","from a lighthouse gallery","from a bridge over a gorge"]);
   var hRaw=(vfT*vfT-vi*vi)/(2*9.8),h=sfR(hRaw,3);
-  var vi2=vi*vi,g2=sfR(2*9.8,4),prod=sfR(g2*h,4),under=sfR(vi2+prod,4),vfRaw=Math.sqrt(under),ans=sfR(vfRaw,3);
-  var sol="Take down as positive and use the velocity equation that does not involve time: final velocity squared is initial velocity squared plus two times g times the height. The initial velocity squared: "+iF(vi)+" × "+iF(vi)+" = "+iF(vi2)+" m^2/s^2. Twice g is "+iF(2)+" × "+iF(9.8)+" = "+iF(g2)+" m/s^2. That times the height: "+iF(g2)+" × "+iF(h)+" = "+iF(prod)+" m^2/s^2. Add the two parts: "+iF(vi2)+" + "+iF(prod)+" = "+iF(under)+" m^2/s^2. Taking the square root of that total gives the final speed. The final speed is <b>"+F3(ans)+" m/s</b>, directed down. This route avoids any quadratic in time.";
+  var vi2=vi*vi,g2=sfR(2*9.8,4),prod=sfR(g2*h,4),under=sfR(vi2+prod,4),vfRaw=Math.sqrt(under),ans=sfR(vfRaw,2);
+  var sol="Take down as positive and use the velocity equation that does not involve time: final velocity squared is initial velocity squared plus two times g times the height. The initial velocity squared: "+sfF(vi,3)+" × "+sfF(vi,3)+" = "+sfF(vi2,3)+" m^2/s^2. Twice g is "+sfF(2,3)+" × "+sfF(9.8,3)+" = "+sfF(g2,3)+" m/s^2. That times the height: "+sfF(g2,3)+" × "+sfF(h,3)+" = "+sfF(prod,3)+" m^2/s^2. Add the two parts: "+sfF(vi2,3)+" + "+sfF(prod,3)+" = "+sfF(under,3)+" m^2/s^2. Taking the square root of that total gives the final speed. The final speed is <b>"+sfK(vfRaw,2)+" m/s</b>, directed down. This route avoids any quadratic in time.";
   return numq("A rock is projected straight down "+ctx+" with an initial speed of "+gF(vi)+" m/s. It falls a vertical distance of "+gF(h)+" m before striking the water, with air resistance negligible and g = 9.8 m/s^2. Calculate its final speed just before it strikes the water. Give your answer in m/s.",
-    ans,Math.max(0.02*Math.abs(ans),0.05),sol,{vi:vi,h:h});
+    ans,Math.max(0.02*Math.abs(ans),0.05,sfTol(ans,2)),sol,{vi:vi,h:h});
 });
 
 E("u1-52-graph-cr",1,["PH11.5.2"],2,"gen",function(){
@@ -765,7 +775,7 @@ E("u1-52-graph-cr",1,["PH11.5.2"],2,"gen",function(){
   if(v2<=v1)v2=v1+8;
   var A1=v1*t1,sum=v1+v2,avg=sfR(sum/2,4),A2=sfR(avg*t2,4),A3=v2*t3,delta=v2-v1,accP=sfR(delta/t2,4);
   var sub=sfR(A1+A2,4),tot=sfR(sub+A3,4),ans=sfR(tot,3);
-  var sol="On a velocity-time graph, displacement is the total area under the graph, so find the area of each segment. Segment one is a rectangle: "+iF(v1)+" × "+iF(t1)+" = "+iF(A1)+" m. Segment two rises steadily, so its area uses the average velocity on that segment. The velocities add: "+iF(v1)+" + "+iF(v2)+" = "+iF(sum)+" m/s, and half of that is "+iF(sum)+" / "+iF(2)+" = "+iF(avg)+" m/s. The area of segment two: "+iF(avg)+" × "+iF(t2)+" = "+iF(A2)+" m. The slope of segment two also gives its acceleration: the velocity change is "+iF(v2)+" - "+iF(v1)+" = "+iF(delta)+" m/s, and "+iF(delta)+" / "+iF(t2)+" = "+iF(accP)+" m/s^2. Segment three is a rectangle: "+iF(v2)+" × "+iF(t3)+" = "+iF(A3)+" m. Add the areas in stages: "+iF(A1)+" + "+iF(A2)+" = "+iF(sub)+" m, then "+iF(sub)+" + "+iF(A3)+" = "+iF(tot)+" m. The displacement is <b>"+F3(ans)+" m</b>.";
+  var sol="On a velocity-time graph, displacement is the total area under the graph, so find the area of each segment. Segment one is a rectangle: "+iF(v1)+" × "+iF(t1)+" = "+iF(A1)+" m. Segment two rises steadily, so its area uses the average velocity on that segment. The velocities add: "+iF(v1)+" + "+iF(v2)+" = "+iF(sum)+" m/s, and half of that is "+iF(sum)+" / "+iF(2)+" = "+iF(avg)+" m/s. The area of segment two: "+iF(avg)+" × "+iF(t2)+" = "+iF(A2)+" m. The slope of segment two also gives its acceleration: the velocity change is "+iF(v2)+" - "+iF(v1)+" = "+iF(delta)+" m/s, and "+iF(delta)+" / "+iF(t2)+" = "+iF(accP)+" m/s^2. Segment three is a rectangle: "+iF(v2)+" × "+iF(t3)+" = "+iF(A3)+" m. Add the areas in stages: "+iF(A1)+" + "+iF(A2)+" = "+iF(sub)+" m, then "+iF(sub)+" + "+iF(A3)+" = "+iF(tot)+" m. The displacement is <b>"+sfK(tot,3)+" m</b>.";
   var q=numq("A velocity-time graph for a ferry leaving the dock has three segments. Segment one: the ferry holds a steady velocity of "+gF(v1)+" m/s for "+gF(t1)+" s. Segment two: the velocity rises steadily from "+gF(v1)+" m/s to "+gF(v2)+" m/s over "+gF(t2)+" s. Segment three: the ferry holds a steady velocity of "+gF(v2)+" m/s for "+gF(t3)+" s. Calculate the ferry's displacement over the whole graph. Give your answer in m.",
     ans,Math.max(0.02*Math.abs(ans),0.05),sol,{v1:v1,v2:v2,t1:t1,t2:t2,t3:t3});
     q.figure=p22Plot({series:[{pts:[[0,v1],[t1,v1],[t1+t2,v2],[t1+t2+t3,v2]],shade:true}],xt:[[0,"0"],[t1,gF(t1)],[t1+t2,gF(t1+t2)],[t1+t2+t3,gF(t1+t2+t3)]],yt:[[v1,gF(v1)],[v2,gF(v2)]],xmax:(t1+t2+t3)*1.05,ymax:v2*1.18,xl:"time (s)",yl:"velocity (m/s)"});return q;
@@ -850,10 +860,11 @@ E("u1-53-relative-concept",1,["PH11.5.3"],1,"gen",function(){
 
 E("u1-53-same-direction",1,["PH11.5.3"],2,"gen",function(){
   var closing=pick([2,3,4,5]),t=ri(8,25),vs=ri(6,14);
-  var vf=vs+closing,gap=closing*t,ans=sfR(t,3);
+  var vf=vs+closing,gap=closing*t,ans=t;
+  var leastSf=Math.min(sfStr(gF(vf)),sfStr(gF(vs)),sfStr(gF(gap))),keyStr=(sfR(t,leastSf)===t?sfK(t,leastSf):String(t));
   var q=numq("Two delivery vans travel east on the same straight highway. The van behind is moving at "+gF(vf)+" m/s and the van ahead is moving at "+gF(vs)+" m/s, and the gap between them is "+gF(gap)+" m. Calculate how long it takes the van behind to catch up to the van ahead, assuming both hold their speeds. Give your answer in s.",
     ans,Math.max(0.02*Math.abs(ans),0.05),
-    "Because the vans move in the same direction, the gap closes at the difference of their speeds: "+iF(vf)+" - "+iF(vs)+" = "+iF(closing)+" m/s. The time to close the gap is the gap divided by the closing speed: "+iF(gap)+" / "+iF(closing)+" = "+iF(t)+" s. The time to catch up is <b>"+F3(ans)+" s</b>.",{vf:vf,vs:vs,gap:gap});
+    "Because the vans move in the same direction, the gap closes at the difference of their speeds: "+sfF(vf,leastSf+1)+" - "+sfF(vs,leastSf+1)+" = "+sfF(closing,leastSf+1)+" m/s. The time to close the gap is the gap divided by the closing speed: "+sfF(gap,leastSf+1)+" / "+sfF(closing,leastSf+1)+" = "+sfF(t,leastSf+1)+" s. The time to catch up is <b>"+keyStr+" s</b>.",{vf:vf,vs:vs,gap:gap});
     q.figure=p22VecLanes([{v:vf,east:true,t:"van behind: "+gF(vf)+" m/s east, gap "+gF(gap)+" m"},{v:vs,east:true,t:"van ahead: "+gF(vs)+" m/s east"}]);return q;
 });
 
@@ -883,9 +894,10 @@ E("u1-53-boat-speed",1,["PH11.5.3"],2,"gen",function(){
 
 E("u1-53-plane-wind",1,["PH11.5.3"],2,"gen",function(){
   var ground=pick([42,45,48,50,54,56,60]),t=ri(2,6),w=pick([8,10,12,15]),head=Math.random()<0.5;
-  var va=head?ground+w:ground-w,dist=ground*t,ans=sfR(t,3);
+  var va=head?ground+w:ground-w,dist=ground*t,ans=t;
+  var leastSf=Math.min(sfStr(gF(va)),sfStr(gF(dist)),sfStr(gF(w)));
   var windWord=head?"a headwind, blowing against the plane":"a tailwind, blowing from behind the plane";
-  var sol=head?("A headwind reduces the ground speed: "+iF(va)+" - "+iF(w)+" = "+iF(ground)+" km/h. The flight time is the distance divided by the ground speed: "+iF(dist)+" / "+iF(ground)+" = "+iF(t)+" h. The flight time is <b>"+F3(ans)+" hours</b>."):("A tailwind adds to the ground speed: "+iF(va)+" + "+iF(w)+" = "+iF(ground)+" km/h. The flight time is the distance divided by the ground speed: "+iF(dist)+" / "+iF(ground)+" = "+iF(t)+" h. The flight time is <b>"+F3(ans)+" hours</b>.");
+  var sol=head?("A headwind reduces the ground speed: "+sfF(va,leastSf+1)+" - "+sfF(w,leastSf+1)+" = "+sfF(ground,leastSf+1)+" km/h. The flight time is the distance divided by the ground speed: "+sfF(dist,leastSf+1)+" / "+sfF(ground,leastSf+1)+" = "+sfF(t,leastSf+1)+" h. The flight time is <b>"+sfK(t,leastSf)+" hours</b>."):("A tailwind adds to the ground speed: "+sfF(va,leastSf+1)+" + "+sfF(w,leastSf+1)+" = "+sfF(ground,leastSf+1)+" km/h. The flight time is the distance divided by the ground speed: "+sfF(dist,leastSf+1)+" / "+sfF(ground,leastSf+1)+" = "+sfF(t,leastSf+1)+" h. The flight time is <b>"+sfK(t,leastSf)+" hours</b>.");
   var q=numq("A plane flies at "+gF(va)+" km/h relative to the air on a route of "+gF(dist)+" km. There is "+windWord+" of "+gF(w)+" km/h. Calculate the flight time for the trip. Give your answer in hours.",
     ans,Math.max(0.02*Math.abs(ans),0.05),sol,{va:va,w:w,dist:dist,head:head});
     q.figure=p22VecLanes([{v:va,east:true,t:"plane relative to air: "+gF(va)+" km/h"},{v:w,east:!head,t:"wind: "+gF(w)+" km/h"}]);return q;
@@ -893,8 +905,9 @@ E("u1-53-plane-wind",1,["PH11.5.3"],2,"gen",function(){
 
 E("u1-53-meet-cr",1,["PH11.5.3"],2,"gen",function(){
   var v1=pick([4.5,5,5.5,6]),v2=pick([3.5,4,4.5]),t=ri(10,30);
-  var closing=sfR(v1+v2,4),sep=sfR(closing*t,4),d1=sfR(v1*t,4),ans=sfR(t,3);
-  var sol="The two cyclists move toward each other, so the separation shrinks at the sum of their speeds: "+iF(v1)+" + "+iF(v2)+" = "+iF(closing)+" m/s. The time to meet is the separation divided by this closing speed: "+iF(sep)+" / "+iF(closing)+" = "+iF(t)+" s. As a check, in that time the first cyclist covers "+iF(v1)+" × "+iF(t)+" = "+iF(d1)+" m, and the second cyclist covers the rest of the separation. The time to meet is <b>"+F3(ans)+" s</b>.";
+  var closing=sfR(v1+v2,4),sep=sfR(closing*t,4),d1=sfR(v1*t,4),ans=t;
+  var leastSf=Math.min(sfStr(gF(v1)),sfStr(gF(v2)),sfStr(gF(sep))),keyStr=(sfR(t,leastSf)===t?sfK(t,leastSf):String(t));
+  var sol="The two cyclists move toward each other, so the separation shrinks at the sum of their speeds: "+sfF(v1,leastSf+1)+" + "+sfF(v2,leastSf+1)+" = "+sfF(closing,leastSf+1)+" m/s. The time to meet is the separation divided by this closing speed: "+sfF(sep,leastSf+1)+" / "+sfF(closing,leastSf+1)+" = "+sfF(t,leastSf+1)+" s. As a check, in that time the first cyclist covers "+sfF(v1,leastSf+1)+" × "+sfF(t,leastSf+1)+" = "+sfF(d1,leastSf+1)+" m, and the second cyclist covers the rest of the separation. The time to meet is <b>"+keyStr+" s</b>.";
   var q=numq("Two cyclists start "+gF(sep)+" m apart on a straight section of the T'Railway and ride directly toward each other. One rides at "+gF(v1)+" m/s and the other at "+gF(v2)+" m/s, and both hold their speeds. Calculate the time until they meet. Give your answer in s.",
     ans,Math.max(0.02*Math.abs(ans),0.05),sol,{v1:v1,v2:v2,sep:sep});
     q.figure=p22VecLanes([{v:v1,east:true,t:"cyclist 1: "+gF(v1)+" m/s, separation "+gF(sep)+" m"},{v:v2,east:false,t:"cyclist 2: "+gF(v2)+" m/s, toward cyclist 1"}]);return q;
@@ -902,10 +915,11 @@ E("u1-53-meet-cr",1,["PH11.5.3"],2,"gen",function(){
 
 E("u1-53-relative-cr",1,["PH11.5.3"],2,"gen",function(){
   var vb=pick([18,20,24,30]),vc=pick([4,5,6]),L=pick([48,60,72,84,96,120]);
-  var gd=vb+vc,gu=vb-vc,tdP=sfR(L/gd,4),tuP=sfR(L/gu,4),totP=sfR(tdP+tuP,4),ans=sfR(totP,3);
-  var sol="Work each leg with the ground speed for that leg, measured from the shore. Downstream the current helps, so the ground speed is "+iF(vb)+" + "+iF(vc)+" = "+iF(gd)+" km/h, and the downstream time is "+iF(L)+" / "+iF(gd)+" = "+iF(tdP)+" h. Upstream the current opposes the boat, so the ground speed is "+iF(vb)+" - "+iF(vc)+" = "+iF(gu)+" km/h, and the upstream time is "+iF(L)+" / "+iF(gu)+" = "+iF(tuP)+" h. Add the two leg times: "+iF(tdP)+" + "+iF(tuP)+" = "+iF(totP)+" h. The total time for the round trip is <b>"+F3(ans)+" hours</b>. The upstream leg takes longer, which is why the current does not cancel out over the round trip.";
+  var gd=vb+vc,gu=vb-vc,tdP=sfR(L/gd,4),tuP=sfR(L/gu,4),totP=sfR(tdP+tuP,4);
+  var leastSf=Math.min(sfStr(gF(vb)),sfStr(gF(vc)),sfStr(gF(L))),ans=sfR(totP,leastSf);
+  var sol="Work each leg with the ground speed for that leg, measured from the shore. Downstream the current helps, so the ground speed is "+sfF(vb,leastSf+1)+" + "+sfF(vc,leastSf+1)+" = "+sfF(gd,leastSf+1)+" km/h, and the downstream time is "+sfF(L,leastSf+1)+" / "+sfF(gd,leastSf+1)+" = "+sfF(tdP,leastSf+1)+" h. Upstream the current opposes the boat, so the ground speed is "+sfF(vb,leastSf+1)+" - "+sfF(vc,leastSf+1)+" = "+sfF(gu,leastSf+1)+" km/h, and the upstream time is "+sfF(L,leastSf+1)+" / "+sfF(gu,leastSf+1)+" = "+sfF(tuP,leastSf+1)+" h. Add the two leg times: "+sfF(tdP,leastSf+1)+" + "+sfF(tuP,leastSf+1)+" = "+sfF(totP,leastSf+1)+" h. The total time for the round trip is <b>"+sfK(totP,leastSf)+" hours</b>. The upstream leg takes longer, which is why the current does not cancel out over the round trip.";
   var q=numq("A tour boat moves at "+gF(vb)+" km/h relative to the water of a river whose current flows at "+gF(vc)+" km/h. The boat travels "+gF(L)+" km downstream from a wharf and then returns the same "+gF(L)+" km upstream to the wharf. Calculate the total time for the round trip. Give your answer in hours.",
-    ans,Math.max(0.02*Math.abs(ans),0.05),sol,{vb:vb,vc:vc,L:L});
+    ans,Math.max(0.02*Math.abs(ans),0.05,sfTol(ans,leastSf)),sol,{vb:vb,vc:vc,L:L});
     q.figure=p22VecLanes([{v:vb,east:true,t:"downstream leg, boat: "+gF(vb)+" km/h"},{v:vc,east:true,t:"downstream leg, current: "+gF(vc)+" km/h"},{v:vb,east:false,t:"upstream leg, boat: "+gF(vb)+" km/h"},{v:vc,east:true,t:"upstream leg, current: "+gF(vc)+" km/h"}]);return q;
 });
 
@@ -913,10 +927,11 @@ E("u1-53-relative-cr",1,["PH11.5.3"],2,"gen",function(){
 // LEVELBASIS: u1-53-pass-separation=relative speed for the meeting time, then separation after passing
 E("u1-53-pass-separation",1,["PH11.5.3"],2,"gen",function(){
   var v1=ri(8,14),v2=ri(8,14),tMeet=ri(5,12),extra=ri(3,10);
-  var closing=v1+v2,sep0=closing*tMeet,total=tMeet+extra,sep=closing*extra,ans=sfR(sep,3);
-  var sol="First find when the cars meet. Moving toward each other, they close the gap at "+iF(v1)+" + "+iF(v2)+" = "+iF(closing)+" m/s, so the meeting time is "+iF(sep0)+" / "+iF(closing)+" = "+iF(tMeet)+" s. The clock time asked about is later than that: "+iF(total)+" - "+iF(tMeet)+" = "+iF(extra)+" s after they pass each other. After passing, the same closing speed becomes a separating speed, so the separation then is "+iF(closing)+" × "+iF(extra)+" = "+iF(sep)+" m. The separation is <b>"+F3(ans)+" m</b>.";
+  var closing=v1+v2,sep0=closing*tMeet,total=tMeet+extra,sep=closing*extra;
+  var leastSf=Math.min(sfStr(gF(v1)),sfStr(gF(v2)),sfStr(gF(sep0)),sfStr(gF(total))),ans=sfR(sep,leastSf);
+  var sol="First find when the cars meet. Moving toward each other, they close the gap at "+sfF(v1,leastSf+1)+" + "+sfF(v2,leastSf+1)+" = "+sfF(closing,leastSf+1)+" m/s, so the meeting time is "+sfF(sep0,leastSf+1)+" / "+sfF(closing,leastSf+1)+" = "+sfF(tMeet,leastSf+1)+" s. The clock time asked about is later than that: "+sfF(total,leastSf+1)+" - "+sfF(tMeet,leastSf+1)+" = "+sfF(extra,leastSf+1)+" s after they pass each other. After passing, the same closing speed becomes a separating speed, so the separation then is "+sfF(closing,leastSf+1)+" × "+sfF(extra,leastSf+1)+" = "+sfF(sep,leastSf+1)+" m. The separation is <b>"+sfK(sep,leastSf)+" m</b>.";
   var q=numq("Two cars start "+gF(sep0)+" m apart on a straight highway and drive directly toward each other, one at "+gF(v1)+" m/s and the other at "+gF(v2)+" m/s. Both hold their speeds, pass each other, and keep going. Calculate the separation between the cars "+gF(total)+" s after they start. Give your answer in m.",
-    ans,Math.max(0.02*Math.abs(ans),0.05),sol,{v1:v1,v2:v2,sep0:sep0,total:total});
+    ans,Math.max(0.02*Math.abs(ans),0.05,sfTol(ans,leastSf)),sol,{v1:v1,v2:v2,sep0:sep0,total:total});
     q.figure=p22VecLanes([{v:v1,east:true,t:"car 1: "+gF(v1)+" m/s, starting separation "+gF(sep0)+" m"},{v:v2,east:false,t:"car 2: "+gF(v2)+" m/s, toward car 1"}]);return q;
 });
 
@@ -5092,26 +5107,28 @@ E("u4-89-angle-to-speed",4,["PH11.8.9"],2,"gen",function(){
 E("br-b1-avg-speed",5,["B.1"],1,"gen",function(){
   var d=ri(60,480),t=pick([4,5,6,8,10,12,15,16,20,24]);
   var ctx=pick(["A school bus travels","A cyclist rides","A ferry crosses a harbour sailing","A hiker walks","A delivery van drives","A runner covers"]);
-  var vRaw=d/t,vP=sfR(vRaw,4),ans=sfR(vP,3);
+  var vRaw=d/t,vP=sfR(vRaw,4);
+  var leastSf=Math.min(sfStr(gF(d)),sfStr(gF(t))),ans=sfR(vP,leastSf);
   return numq(ctx+" a distance of "+gF(d)+" m in "+gF(t)+" s at a steady speed. Calculate the speed. Give your answer in m/s.",
-    ans,Math.max(0.02*Math.abs(ans),0.05),
-    "Speed is distance divided by time: "+iF(d)+" / "+iF(t)+" = "+iF(vP)+" m/s. The speed is <b>"+F3(ans)+" m/s</b>.",{d:d,t:t});
+    ans,Math.max(0.02*Math.abs(ans),0.05,sfTol(ans,leastSf)),
+    "Speed is distance divided by time: "+sfF(d,leastSf+1)+" / "+sfF(t,leastSf+1)+" = "+sfF(vP,leastSf+1)+" m/s. The speed is <b>"+sfK(vRaw,leastSf)+" m/s</b>.",{d:d,t:t});
 });
 
 E("br-b1-time-distance",5,["B.1"],2,"gen",function(){
   var f=pick(["time","distance"]);
   if(f==="time"){
-    var v=pick([3,4,5,6,8,10,12]),t=ri(6,40),d=v*t,ans=sfR(t,3);
+    var v=pick([3,4,5,6,8,10,12]),t=ri(6,40),d=v*t,ans=t;
+    var leastSfT=Math.min(sfStr(gF(v)),sfStr(gF(d))),keyStrT=(sfR(t,leastSfT)===t?sfK(t,leastSfT):String(t));
     var ctx=pick(["A cyclist rides at a steady","A hiker walks at a steady","A boat moves at a steady","A runner keeps a steady"]);
     return numq(ctx+" speed of "+gF(v)+" m/s for a trip of "+gF(d)+" m. Calculate the time the trip takes. Give your answer in s.",
       ans,Math.max(0.02*Math.abs(ans),0.05),
-      "Rearrange the speed relation to solve for time: time is distance divided by speed: "+iF(d)+" / "+iF(v)+" = "+iF(t)+" s. The trip takes <b>"+F3(ans)+" s</b>.",{v:v,t:t,d:d});
+      "Rearrange the speed relation to solve for time: time is distance divided by speed: "+sfF(d,leastSfT+1)+" / "+sfF(v,leastSfT+1)+" = "+sfF(t,leastSfT+1)+" s. The trip takes <b>"+keyStrT+" s</b>.",{v:v,t:t,d:d});
   }
   var v2=pick([2.5,3,4,5,6,7.5,8,10]),t2=ri(5,45),dRaw=v2*t2,dP=sfR(dRaw,4),ans=sfR(dP,3);
   var ctx2=pick(["A swimmer swims at a steady","A snowmobile travels at a steady","A kayaker paddles at a steady","A skater glides at a steady"]);
   return numq(ctx2+" speed of "+gF(v2)+" m/s for "+gF(t2)+" s. Calculate the distance travelled. Give your answer in m.",
     ans,Math.max(0.02*Math.abs(ans),0.05),
-    "Rearrange the speed relation to solve for distance: distance is speed times time: "+iF(v2)+" × "+iF(t2)+" = "+iF(dP)+" m. The distance travelled is <b>"+F3(ans)+" m</b>.",{v2:v2,t2:t2});
+    "Rearrange the speed relation to solve for distance: distance is speed times time: "+iF(v2)+" × "+iF(t2)+" = "+iF(dP)+" m. The distance travelled is <b>"+sfK(dRaw,3)+" m</b>.",{v2:v2,t2:t2});
 });
 
 E("br-b1-speed-compare",5,["B.1"],1,"gen",function(){

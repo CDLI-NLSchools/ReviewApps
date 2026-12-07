@@ -1,3 +1,11 @@
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: br-b1-speed-compare=2
+// CRMARKS: br-b2-slope-meaning=2
+// CRMARKS: br-b2-motion-description=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: br-b1-speed-compare=a
+// BIMODAL: br-b2-slope-meaning=a
+// BIMODAL: br-b2-motion-description=b
 // Diagram figures (Phase C, Nov 2026): distance time graphs added for the B.2 motion graph entries; see bank-helpers.js p22 helpers.
 // Physics 2204 Bridging bank: Science 1206 review (speed, motion graphs, scalars and vectors)
 // No CRMARKS entries in this file.
@@ -7,26 +15,28 @@
 E("br-b1-avg-speed",5,["B.1"],1,"gen",function(){
   var d=ri(60,480),t=pick([4,5,6,8,10,12,15,16,20,24]);
   var ctx=pick(["A school bus travels","A cyclist rides","A ferry crosses a harbour sailing","A hiker walks","A delivery van drives","A runner covers"]);
-  var vRaw=d/t,vP=sfR(vRaw,4),ans=sfR(vP,3);
+  var vRaw=d/t,vP=sfR(vRaw,4);
+  var leastSf=Math.min(sfStr(gF(d)),sfStr(gF(t))),ans=sfR(vP,leastSf);
   return numq(ctx+" a distance of "+gF(d)+" m in "+gF(t)+" s at a steady speed. Calculate the speed. Give your answer in m/s.",
-    ans,Math.max(0.02*Math.abs(ans),0.05),
-    "Speed is distance divided by time: "+iF(d)+" / "+iF(t)+" = "+iF(vP)+" m/s. The speed is <b>"+F3(ans)+" m/s</b>.",{d:d,t:t});
+    ans,Math.max(0.02*Math.abs(ans),0.05,sfTol(ans,leastSf)),
+    "Speed is distance divided by time: "+sfF(d,leastSf+1)+" / "+sfF(t,leastSf+1)+" = "+sfF(vP,leastSf+1)+" m/s. The speed is <b>"+sfK(vRaw,leastSf)+" m/s</b>.",{d:d,t:t});
 });
 
 E("br-b1-time-distance",5,["B.1"],2,"gen",function(){
   var f=pick(["time","distance"]);
   if(f==="time"){
-    var v=pick([3,4,5,6,8,10,12]),t=ri(6,40),d=v*t,ans=sfR(t,3);
+    var v=pick([3,4,5,6,8,10,12]),t=ri(6,40),d=v*t,ans=t;
+    var leastSfT=Math.min(sfStr(gF(v)),sfStr(gF(d))),keyStrT=(sfR(t,leastSfT)===t?sfK(t,leastSfT):String(t));
     var ctx=pick(["A cyclist rides at a steady","A hiker walks at a steady","A boat moves at a steady","A runner keeps a steady"]);
     return numq(ctx+" speed of "+gF(v)+" m/s for a trip of "+gF(d)+" m. Calculate the time the trip takes. Give your answer in s.",
       ans,Math.max(0.02*Math.abs(ans),0.05),
-      "Rearrange the speed relation to solve for time: time is distance divided by speed: "+iF(d)+" / "+iF(v)+" = "+iF(t)+" s. The trip takes <b>"+F3(ans)+" s</b>.",{v:v,t:t,d:d});
+      "Rearrange the speed relation to solve for time: time is distance divided by speed: "+sfF(d,leastSfT+1)+" / "+sfF(v,leastSfT+1)+" = "+sfF(t,leastSfT+1)+" s. The trip takes <b>"+keyStrT+" s</b>.",{v:v,t:t,d:d});
   }
   var v2=pick([2.5,3,4,5,6,7.5,8,10]),t2=ri(5,45),dRaw=v2*t2,dP=sfR(dRaw,4),ans=sfR(dP,3);
   var ctx2=pick(["A swimmer swims at a steady","A snowmobile travels at a steady","A kayaker paddles at a steady","A skater glides at a steady"]);
   return numq(ctx2+" speed of "+gF(v2)+" m/s for "+gF(t2)+" s. Calculate the distance travelled. Give your answer in m.",
     ans,Math.max(0.02*Math.abs(ans),0.05),
-    "Rearrange the speed relation to solve for distance: distance is speed times time: "+iF(v2)+" × "+iF(t2)+" = "+iF(dP)+" m. The distance travelled is <b>"+F3(ans)+" m</b>.",{v2:v2,t2:t2});
+    "Rearrange the speed relation to solve for distance: distance is speed times time: "+iF(v2)+" × "+iF(t2)+" = "+iF(dP)+" m. The distance travelled is <b>"+sfK(dRaw,3)+" m</b>.",{v2:v2,t2:t2});
 });
 
 E("br-b1-speed-compare",5,["B.1"],1,"gen",function(){

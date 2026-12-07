@@ -13,6 +13,16 @@ function sfF(x,sf){var r=sfR(x,sf);if(r===0)return "0."+"000".slice(0,Math.max(0
 function F3(x){return sfF(x,3);}
 function iF(x){return sfF(x,4);}
 function gF(x){for(var sf=3;sf<=5;sf++){if(Math.abs(sfR(x,sf)-x)<=Math.abs(x)*1e-9+1e-12)return sfF(x,sf);}return fmt(x);}
+// Sig-fig pass, Dec 7, 2026: sfStr counts the significant figures of a
+// printed given string under the guide's rules (trailing zeros are
+// significant only when the number shows a decimal point); sfK prints a
+// key at exactly sf figures, marking a significant trailing zero with the
+// guide's decimal-point convention ("240.") where the plain print would
+// strip it; sfTol is a grading tolerance wide enough to accept any value
+// that rounds to the printed key.
+function sfStr(s){s=String(s).replace(/[\s,]/g,"").replace(/^[+-]/,"");var mt=s.split("×")[0];var dot=mt.indexOf(".")>=0;var digs=mt.replace(".","").replace(/^0+/,"");if(!digs)return 0;if(dot)return digs.length;var tr=digs.replace(/0+$/,"");return tr.length?tr.length:1;}
+function sfK(x,sf){var r=sfR(x,sf);if(isFinite(r)&&Math.abs(r)>=10&&Math.abs(r)===Math.round(Math.abs(r))){var p=String(Math.round(Math.abs(r)));if(sfStr(p)>=sf)return (r<0?"-":"")+p;if(p.length===sf)return (r<0?"-":"")+p+".";}return sfF(x,sf);}
+function sfTol(x,sf){if(!isFinite(x)||x===0)return 0;return 0.6*Math.pow(10,Math.ceil(Math.log10(Math.abs(x)))-sf);}
 // Physics 2204 diagram figures (Phase C, Nov 2026): original code generated
 // SVG drawings, each built inside a generator from that question's own
 // drawn values, so labels always match the stem. Unknowns are marked "?"
@@ -366,11 +376,16 @@ function p22Refract(med1,med2,th1label,th1,th2label,th2){
   var r1=th1*Math.PI/180,L1=86;
   var ix=CX-L1*Math.sin(r1),iy=CY-L1*Math.cos(r1);
   o+=p22Arrow(ix,iy,CX,CY,2.6);
-  o+=p22Txt((ix+CX)/2-8,(iy+CY)/2-8,th1label,12,true,"end");
+  /* Angle arcs from the normal to each ray, November 24, 2026 (Report a Problem,
+     u4-89-snell-angle): the arcs and the labels on the bisectors make it visually
+     explicit that both angles are measured from the normal, not from the surface. */
+  o+='<path d="M '+p22n(CX)+' '+p22n(CY-34)+' A 34 34 0 0 0 '+p22n(CX-34*Math.sin(r1))+' '+p22n(CY-34*Math.cos(r1))+'" fill="none" stroke="'+P22_INK+'" stroke-width="1.2"/>';
+  o+=p22Txt(CX-52*Math.sin(r1/2),CY-52*Math.cos(r1/2)+4,th1label,12,true,"middle");
   var r2=th2*Math.PI/180,L2=80;
   var ex=CX+L2*Math.sin(r2),ey=CY+L2*Math.cos(r2);
   o+=p22Arrow(CX,CY,ex,ey,2.6,P22_ALT);
-  o+=p22Txt((CX+ex)/2+10,(CY+ey)/2+6,th2label,12,true,"start");
+  o+='<path d="M '+p22n(CX)+' '+p22n(CY+30)+' A 30 30 0 0 0 '+p22n(CX+30*Math.sin(r2))+' '+p22n(CY+30*Math.cos(r2))+'" fill="none" stroke="'+P22_INK+'" stroke-width="1.2"/>';
+  o+=p22Txt(CX+52*Math.sin(r2/2),CY+52*Math.cos(r2/2)+4,th2label,12,true,"middle");
   return p22Svg(W,H,o,"Refraction diagram");
 }
 /* Motion graph shapes for the bridging description entry. */
@@ -387,6 +402,64 @@ function p22Shape(kind,note){
   o+='<path d="'+path+'" fill="none" stroke="'+P22_ACC+'" stroke-width="2.4"/>';
   if(note)o+=p22Txt((L+R)/2,20,note,11,false);
   return p22Svg(W,H,o,"Distance time graph diagram");
+}
+/* Energy bar chart (Tranche 6, Nov 2026). bars: [{t (category label),
+   v (numeric value, sets the height), vl (value label printed above the
+   bar)}]. Heights are proportional to the values. Callers pass only
+   values the stem itself states, so the chart never displays a computed
+   answer or a computed remainder as a bar. */
+function p22Bars(bars){
+  var W=340,H=212,BASE=164,MAXH=112,mx=0;
+  bars.forEach(function(b){mx=Math.max(mx,b.v);});
+  var cols=[P22_ACC,P22_ALT,"#476b8a"];
+  var o=p22Txt(22,18,"energy (J)",11,true,"start");
+  var slot=(W-76)/bars.length,bw=Math.min(88,slot*0.52);
+  bars.forEach(function(b,i){
+    var cx=48+slot*i+slot/2,bh=MAXH*b.v/mx;
+    o+='<rect x="'+p22n(cx-bw/2)+'" y="'+p22n(BASE-bh)+'" width="'+p22n(bw)+'" height="'+p22n(bh)+'" fill="'+cols[i%3]+'" stroke="'+P22_INK+'" stroke-width="1.6"/>';
+    o+=p22Txt(cx,BASE-bh-12,b.vl,12,true);
+    o+=p22Txt(cx,BASE+17,b.t,11,false);
+  });
+  o+=p22Line(30,BASE,324,BASE,2);
+  return p22Svg(W,H,o,"Energy bar chart: bar heights are proportional to the energy values labelled, which are the values stated in the question");
+}
+/* Ramp and incline diagram (Tranche 6, Nov 2026). cfg: hLabel (label for
+   the full height bracket), h and h2 with h2Label (a second, lower point
+   on the slope, its height bracket drawn at the right), sLabel (label
+   along the slope), ref (mark the bottom as the reference level).
+   When cfg.s is given and longer than cfg.h, the slope is drawn to
+   scale from the draw's own height and slope length; otherwise the
+   slope shape is the bank's standard schematic (as in p22Incline) and
+   only the labels carry the draw's values. The unknown a question asks
+   for is never encoded: a caller asking for a height passes "?" as its
+   label and no s, so the shape stays schematic. */
+function p22Ramp(cfg){
+  var W=340,H=200,GY=168,TX=66,Hpx=110,RUN=222,toScale=false;
+  if(cfg.h&&cfg.s&&cfg.s>cfg.h){
+    var run=Math.sqrt(cfg.s*cfg.s-cfg.h*cfg.h),k=Math.min(110/cfg.h,222/run);
+    Hpx=cfg.h*k; RUN=run*k; toScale=true;
+  }
+  var Tx=TX,Ty=GY-Hpx,Bx=TX+RUN;
+  var o=p22Line(26,GY,322,GY,2.4);
+  o+=p22Line(Tx,Ty,Tx,GY,1.4,true);
+  o+=p22Line(Tx,Ty,Bx,GY,2.6);
+  var fx=Tx+0.10*RUN,fy=Ty+0.10*Hpx;
+  o+=p22Rect(fx-2,fy-17,32,17,"#ffffff");
+  o+=p22Line(46,Ty,46,GY,1.6)+p22Line(41,Ty,51,Ty,1.6)+p22Line(41,GY,51,GY,1.6);
+  o+=p22Txt(40,(Ty+GY)/2,cfg.hLabel,12,true,"end");
+  if(cfg.h2Label&&cfg.h&&cfg.h2){
+    var f=(cfg.h-cfg.h2)/cfg.h,Px=Tx+RUN*f,Py=Ty+Hpx*f;
+    o+='<circle cx="'+p22n(Px)+'" cy="'+p22n(Py)+'" r="3.4" fill="'+P22_INK+'"/>';
+    o+=p22Line(Px,Py,304,Py,1.2,true);
+    o+=p22Line(304,Py,304,GY,1.6)+p22Line(299,Py,309,Py,1.6)+p22Line(299,GY,309,GY,1.6);
+    o+=p22Txt(Px-8,Py-12,cfg.h2Label,11,true,"end");
+  }
+  if(cfg.sLabel){
+    var mxp=(Tx+Bx)/2,myp=(Ty+GY)/2,len=Math.sqrt(RUN*RUN+Hpx*Hpx);
+    o+=p22Txt(mxp+Hpx/len*17,myp-RUN/len*17,cfg.sLabel,12,true);
+  }
+  if(cfg.ref)o+=p22Txt(318,190,"bottom (reference level)",10,false,"end");
+  return p22Svg(W,H,o,"Ramp diagram: a block at the top of a slope, with the heights and slope length labelled as in the question"+(toScale?"; the slope is drawn to scale from those values":""));
 }
 /* Half life decay curve through the three points the stem states. */
 function p22Decay(M0,T,unit){
