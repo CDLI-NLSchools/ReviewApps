@@ -26,6 +26,11 @@
 // CRMARKS: u3-frontend-prod-quot=2
 // CRMARKS: u3-div-decimals=2
 // CRMARKS: u3-tech-multdiv=3
+// Approfondissement de niveau 2, 7 décembre 2026.
+// CRMARKS: u3-predict-compare=2
+// CRMARKS: u3-mixed-to-fraction=2
+// CRMARKS: u3-approx-identify=2
+// CRMARKS: u3-tech-two-step=3
 // CRMARKS: u3-order-ops-dec=3
 // CRMARKS: u3-percent-of=2
 // CRMARKS: u3-tax-total=3
@@ -49,6 +54,11 @@
 // BIMODAL: u3-frontend-prod-quot=a
 // BIMODAL: u3-div-decimals=a
 // BIMODAL: u3-tech-multdiv=a
+// Approfondissement de niveau 2, 7 décembre 2026.
+// BIMODAL: u3-predict-compare=b
+// BIMODAL: u3-mixed-to-fraction=a
+// BIMODAL: u3-approx-identify=b
+// BIMODAL: u3-tech-two-step=a
 // BIMODAL: u3-order-ops-dec=a
 // BIMODAL: u3-percent-of=a
 // BIMODAL: u3-tax-total=a
@@ -911,3 +921,97 @@ E("u3-cr-order-ops", 3, ["6.10"], 2, "gen", function(){
     {a:a, b:b, c:c, e:e});
 }, ["Les parenthèses d'abord, puis la multiplication, puis la soustraction.", "Commence par additionner à l'intérieur des parenthèses."]);
 
+
+// Approfondissement de niveau 2, 7 décembre 2026 : une nouvelle entrée de
+// niveau 2 pour chaque code fragile de l'unité 3 dont le seul élément
+// régulier était de niveau 1 dans le recensement du 3 décembre 2026
+// (3.8, 3.12, 3.14, 6.9). Miroir de la construction anglaise.
+// LEVELBASIS: u3-predict-compare=predict a repeating decimal from the elevenths pattern, then compare it with a given decimal (3.8)
+E("u3-predict-compare", 3, ["3.8"], 2, "gen", function(){
+  var k=ri(4,10), block=9*k, bs=(block<10?"0":"")+block;
+  var rep="0,"+bs+bs+"...", up=ri(0,1)===0;
+  var cmp=(up?block+3:block-3)/100, cmpS=fmtD(cmp,2);
+  var fracName="\\("+FR(k,11)+"\\)";
+  var keyClaim=up?cmpS+" est plus grand":fracName+" est plus grand";
+  var otherClaim=up?fracName+" est plus grand":cmpS+" est plus grand";
+  return mcq("Régularités : \\("+FR(1,11)+"\\) = 0,0909..., \\("+FR(2,11)+"\\) = 0,1818.... Selon la régularité, compare \\("+FR(k,11)+"\\) avec "+cmpS+". Quel énoncé est correct ?",
+    {t:keyClaim+" : la régularité donne "+fracName+" = "+rep, fb:"Oui : le bloc périodique est 9 fois "+k+", et la comparaison des chiffres décide lequel est plus grand."},
+    [{t:otherClaim+" : la régularité donne "+fracName+" = "+rep, fb:"Compare chiffre par chiffre : "+rep+" contre "+cmpS+"."},
+     {t:"Ils sont égaux : la régularité donne "+fracName+" = "+rep, fb:rep+" continue au-delà de deux chiffres après la virgule, donc il ne peut pas égaler "+cmpS+"."},
+     {t:"La régularité ne peut pas être utilisée : elle fonctionne seulement pour les deux fractions montrées", fb:"La régularité fonctionne pour chaque numérateur : le bloc périodique est 9 fois le numérateur."}],
+    "Le bloc périodique des onzièmes est 9 fois le numérateur : \\[ 9 \\times "+k+" = "+block+" \\] Donc \\("+FR(k,11)+" = "+rep+"\\). En comparant "+rep+" avec "+cmpS+" chiffre par chiffre, la réponse est <b>"+keyClaim+"</b>.",
+    {k:k, cmp:cmpS});
+}, ["Utilise d'abord la régularité : le bloc périodique est 9 fois le numérateur.", "Commence par prédire le nombre décimal de la fraction, puis compare les deux nombres décimaux."]);
+
+// LEVELBASIS: u3-mixed-to-fraction=express a decimal greater than 1 as a fraction in lowest terms (3.12)
+E("u3-mixed-to-fraction", 3, ["3.12"], 2, "gen", function(){
+  var w=ri(1,6), m=ri(12,98); while(m%10===0)m=ri(12,98);
+  var num=w*100+m, val=w+m/100, s=u3simp(num,100);
+  var thing=pick([["planche","m"],["ruban","m"],["corde","m"],["tronçon de sentier","km"]]);
+  var pool=[[num,1000],[m,100],[num+100,100],[num,10]];
+  var seen={}; seen[fmtD(val,6)]=1; var seenT={}; seenT[s[0]+"/"+s[1]]=1; var ds=[];
+  for(var i=0;i<pool.length&&ds.length<3;i++){
+    var cv=pool[i][0]/pool[i][1], ss=u3simp(pool[i][0],pool[i][1]), tk=ss[0]+"/"+ss[1];
+    if(seen[fmtD(cv,6)]||seenT[tk])continue;
+    seen[fmtD(cv,6)]=1; seenT[tk]=1;
+    ds.push({t:"\\("+FR(ss[0],ss[1])+"\\)", fb:"Cette fraction a une autre valeur : garde la partie entière et utilise les deux chiffres après la virgule."});
+  }
+  return mcq("Une "+thing[0]+" mesure "+fmtD(val,2)+" "+thing[1]+". Écris cette mesure sous forme de fraction irréductible.",
+    {t:"\\("+FR(s[0],s[1])+"\\)", fb:"Oui : les deux chiffres après la virgule donnent des centièmes, et la fraction se réduit."},
+    ds,
+    "\\[ \\begin{aligned} "+fmtD(val,2)+" &= "+FR(num,100)+" \\\\ &= "+FR(s[0],s[1])+" \\end{aligned} \\] La réponse est <b>\\("+FR(s[0],s[1])+"\\)</b>.",
+    {w:w, m:m});
+}, ["Les deux chiffres après la virgule signifient des centièmes : écris d'abord toute la mesure sur 100.", "Commence par écrire le nombre décimal comme une fraction de dénominateur 100, puis réduis."]);
+
+// LEVELBASIS: u3-approx-identify=identify the statement where a decimal is an approximation of a fraction's exact value (3.14)
+E("u3-approx-identify", 3, ["3.14"], 2, "gen", function(){
+  var sc=pick([
+    {key:"Une jauge à essence indique \\("+FR(7,12)+"\\) d'un réservoir comme environ 0,58, puisque le nombre décimal exact continue",
+     kfb:"Oui : 7/12 = 0,58333..., donc 0,58 est une approximation arrondie.",
+     ds:[["Une jauge à essence indique \\("+FR(3,8)+"\\) d'un réservoir comme 0,375 quand le réservoir est rempli au dépôt le matin","0,375 vaut exactement 3/8, donc rien n'est approximé."],
+         ["Une jauge à essence indique \\("+FR(7,10)+"\\) d'un réservoir comme 0,7 quand le réservoir est rempli au dépôt le matin","0,7 vaut exactement 7/10, donc rien n'est approximé."],
+         ["Une jauge à essence indique \\("+FR(9,20)+"\\) d'un réservoir comme 0,45 quand le réservoir est rempli au dépôt le matin","0,45 vaut exactement 9/20, donc rien n'est approximé."]],
+     sol:"Seule \\("+FR(7,12)+"\\) a un nombre décimal qui ne se termine jamais (0,58333...), donc écrire 0,58 l'arrondit. Les autres sont exacts. La réponse est <b>l'énoncé de la jauge utilisant 0,58</b>."},
+    {key:"Un affichage de batterie indique \\("+FR(5,6)+"\\) d'une charge comme environ 0,83, puisque le nombre décimal exact continue",
+     kfb:"Oui : 5/6 = 0,8333..., donc 0,83 est une approximation arrondie.",
+     ds:[["Un affichage de batterie indique \\("+FR(5,8)+"\\) d'une charge comme 0,625 après l'utilisation de l'appareil toute la journée","0,625 vaut exactement 5/8, donc rien n'est approximé."],
+         ["Un affichage de batterie indique \\("+FR(3,4)+"\\) d'une charge comme 0,75 après l'utilisation de l'appareil toute la journée","0,75 vaut exactement 3/4, donc rien n'est approximé."],
+         ["Un affichage de batterie indique \\("+FR(11,20)+"\\) d'une charge comme 0,55 après l'utilisation de l'appareil toute la journée","0,55 vaut exactement 11/20, donc rien n'est approximé."]],
+     sol:"Seule \\("+FR(5,6)+"\\) a un nombre décimal qui ne se termine jamais (0,8333...), donc écrire 0,83 l'arrondit. Les autres sont exacts. La réponse est <b>l'énoncé de la batterie utilisant 0,83</b>."},
+    {key:"Un rapport de sondage indique \\("+FR(4,9)+"\\) des élèves comme environ 0,44, puisque le nombre décimal exact continue",
+     kfb:"Oui : 4/9 = 0,444..., donc 0,44 est une approximation arrondie.",
+     ds:[["Un rapport de sondage indique \\("+FR(2,5)+"\\) des élèves comme 0,4 dans le rapport du sondage mené ce printemps à l'école","0,4 vaut exactement 2/5, donc rien n'est approximé."],
+         ["Un rapport de sondage indique \\("+FR(13,20)+"\\) des élèves comme 0,65 dans le rapport du sondage mené ce printemps à l'école","0,65 vaut exactement 13/20, donc rien n'est approximé."],
+         ["Un rapport de sondage indique \\("+FR(7,8)+"\\) des élèves comme 0,875 dans le rapport du sondage mené ce printemps à l'école","0,875 vaut exactement 7/8, donc rien n'est approximé."]],
+     sol:"Seule \\("+FR(4,9)+"\\) a un nombre décimal qui ne se termine jamais (0,444...), donc écrire 0,44 l'arrondit. Les autres sont exacts. La réponse est <b>l'énoncé du sondage utilisant 0,44</b>."},
+    {key:"Une fiche de recette indique \\("+FR(5,11)+"\\) d'un litre comme environ 0,45, puisque le nombre décimal exact continue",
+     kfb:"Oui : 5/11 = 0,4545..., donc 0,45 est une approximation arrondie.",
+     ds:[["Une fiche de recette indique \\("+FR(1,4)+"\\) d'un litre comme 0,25 pour la soupe que la classe prépare pour le dîner aujourd'hui","0,25 vaut exactement 1/4, donc rien n'est approximé."],
+         ["Une fiche de recette indique \\("+FR(3,10)+"\\) d'un litre comme 0,3 pour la soupe que la classe prépare pour le dîner aujourd'hui","0,3 vaut exactement 3/10, donc rien n'est approximé."],
+         ["Une fiche de recette indique \\("+FR(17,20)+"\\) d'un litre comme 0,85 pour la soupe que la classe prépare pour le dîner aujourd'hui","0,85 vaut exactement 17/20, donc rien n'est approximé."]],
+     sol:"Seule \\("+FR(5,11)+"\\) a un nombre décimal qui ne se termine jamais (0,4545...), donc écrire 0,45 l'arrondit. Les autres sont exacts. La réponse est <b>l'énoncé de la recette utilisant 0,45</b>."}
+  ]);
+  return mcq("Dans quel énoncé un nombre décimal sert-il d'approximation de la valeur exacte d'une fraction ?",
+    {t:sc.key, fb:sc.kfb},
+    sc.ds.map(function(d){return {t:d[0], fb:d[1]};}),
+    sc.sol,
+    {sc:sc.key.slice(0,24)});
+}, ["Une approximation se produit quand le nombre décimal exact ne se termine jamais, alors on utilise un nombre décimal arrondi.", "Commence par vérifier quelle fraction a un nombre décimal périodique."]);
+
+// LEVELBASIS: u3-tech-two-step=solve a two-step problem with a three-digit multiplication and a one-digit division using technology (6.9)
+E("u3-tech-two-step", 3, ["6.9"], 2, "gen", function(){
+  var n=ri(105,390), p=ri(125,975)/100, total=n*p, m=ri(3,8);
+  var each=Math.round(total/m*100)/100;
+  var pool=[total, Math.round(total/(m+1)*100)/100, each*2, total/10];
+  var seen={}; seen[fmtDF(each,2)]=1; var ds=[];
+  for(var i=0;i<pool.length&&ds.length<3;i++){
+    var kk=fmtDF(pool[i],2);
+    if(seen[kk])continue; seen[kk]=1;
+    ds.push({t:kk, fb:"Il faut deux étapes : trouve d'abord le coût total, puis partage-le également entre les "+m+" classes."});
+  }
+  return mcq("Une école commande "+n+" cahiers d'exercices à "+fmtDF(p,2)+" $ chacun et partage le coût total également entre "+m+" classes. En utilisant la technologie, combien chaque classe paie-t-elle, en dollars, au cent le plus près ?",
+    {t:fmtDF(each,2), fb:"Oui : le total est partagé également entre les "+m+" classes."},
+    ds,
+    "\\[ \\begin{aligned} "+n+" \\times "+fmtDF(p,2)+" &= "+fmtDF(total,2)+" \\\\ "+fmtDF(total,2)+" \\div "+m+" &\\approx "+fmtDF(each,2)+" \\end{aligned} \\] La réponse est <b>"+fmtDF(each,2)+" $</b>.",
+    {n:n, p:p, m:m});
+}, ["Décompose le problème en ses deux calculs avant d'utiliser la technologie pour l'arithmétique.", "Commence par trouver le coût total de la commande, puis divise-le en parts égales."]);

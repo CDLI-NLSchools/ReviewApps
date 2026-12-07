@@ -23,6 +23,11 @@
 // CRMARKS: u3-frontend-prod-quot=2
 // CRMARKS: u3-div-decimals=2
 // CRMARKS: u3-tech-multdiv=3
+// Level 2 depth build, December 7, 2026.
+// CRMARKS: u3-predict-compare=2
+// CRMARKS: u3-mixed-to-fraction=2
+// CRMARKS: u3-approx-identify=2
+// CRMARKS: u3-tech-two-step=3
 // CRMARKS: u3-order-ops-dec=3
 // CRMARKS: u3-percent-of=2
 // CRMARKS: u3-tax-total=3
@@ -43,6 +48,11 @@
 // BIMODAL: u3-frontend-prod-quot=a
 // BIMODAL: u3-div-decimals=a
 // BIMODAL: u3-tech-multdiv=a
+// Level 2 depth build, December 7, 2026.
+// BIMODAL: u3-predict-compare=b
+// BIMODAL: u3-mixed-to-fraction=a
+// BIMODAL: u3-approx-identify=b
+// BIMODAL: u3-tech-two-step=a
 // BIMODAL: u3-order-ops-dec=a
 // BIMODAL: u3-percent-of=a
 // BIMODAL: u3-tax-total=a
@@ -854,3 +864,98 @@ E("u3-cr-order-ops", 3, ["6.10"], 2, "gen", function(){
     "\\[ \\begin{aligned} "+fmt(a,1)+" \\times ("+fmt(b,1)+" + "+c+") - "+fmt(e,1)+" &= "+fmt(a,1)+" \\times "+fmt(b+c,1)+" - "+fmt(e,1)+" \\\\ &= "+fmt(a*(b+c),2)+" - "+fmt(e,1)+" \\\\ &= "+fmt(ans,2)+" \\end{aligned} \\] The answer is <b>"+fmt(ans,2)+"</b>.",
     {a:a, b:b, c:c, e:e});
 }, ["Brackets first, then multiply, then subtract.", "Start by adding inside the brackets."]);
+
+// Level 2 depth build, December 7, 2026: one new Level 2 entry for each
+// fragile Unit 3 code whose only regular carrier was Level 1 in the
+// December 3, 2026 depth census (3.8, 3.12, 3.14, 6.9). The Unit 3 gap
+// codes 6.5, 6.6, 6.7 and 6.8 are the settled November 27, 2026
+// prior-knowledge ruling and are not targets.
+// LEVELBASIS: u3-predict-compare=predict a repeating decimal from the elevenths pattern, then compare it with a given decimal (3.8)
+E("u3-predict-compare", 3, ["3.8"], 2, "gen", function(){
+  var k=ri(4,10), block=9*k, bs=(block<10?"0":"")+block;
+  var rep="0."+bs+bs+"...", up=ri(0,1)===0;
+  var cmp=(up?block+3:block-3)/100, cmpS=fmt(cmp,2);
+  var fracName="\\("+FR(k,11)+"\\)";
+  var keyClaim=up?cmpS+" is larger":fracName+" is larger";
+  var otherClaim=up?fracName+" is larger":cmpS+" is larger";
+  return mcq("Patterns: \\("+FR(1,11)+"\\) = 0.0909..., \\("+FR(2,11)+"\\) = 0.1818.... Using the pattern, compare \\("+FR(k,11)+"\\) with "+cmpS+". Which statement is correct?",
+    {t:keyClaim+": the pattern gives "+fracName+" = "+rep, fb:"Yes: the repeating block is 9 times "+k+", and comparing the digits settles which is larger."},
+    [{t:otherClaim+": the pattern gives "+fracName+" = "+rep, fb:"Compare digit by digit: "+rep+" against "+cmpS+"."},
+     {t:"They are equal: the pattern gives "+fracName+" = "+rep, fb:rep+" keeps going past two decimal places, so it cannot equal "+cmpS+"."},
+     {t:"The pattern cannot be used: it works only for the two fractions shown above", fb:"The pattern works for every numerator: the repeating block is 9 times the numerator."}],
+    "The repeating block for elevenths is 9 times the numerator: \\[ 9 \\times "+k+" = "+block+" \\] So \\("+FR(k,11)+" = "+rep+"\\). Comparing "+rep+" with "+cmpS+" digit by digit, the answer is <b>"+keyClaim+"</b>.",
+    {k:k, cmp:cmpS});
+}, ["Use the pattern first: the repeating block is 9 times the numerator.", "Start by predicting the decimal for the fraction, then compare the two decimals."]);
+
+// LEVELBASIS: u3-mixed-to-fraction=express a decimal greater than 1 as a fraction in lowest terms (3.12)
+E("u3-mixed-to-fraction", 3, ["3.12"], 2, "gen", function(){
+  var w=ri(1,6), m=ri(12,98); while(m%10===0)m=ri(12,98);
+  var num=w*100+m, val=w+m/100, s=u3simp(num,100);
+  var thing=pick([["board","m"],["ribbon","m"],["rope","m"],["trail section","km"]]);
+  var pool=[[num,1000],[m,100],[num+100,100],[num,10]];
+  var seen={}; seen[fmt(val,6)]=1; var seenT={}; seenT[s[0]+"/"+s[1]]=1; var ds=[];
+  for(var i=0;i<pool.length&&ds.length<3;i++){
+    var cv=pool[i][0]/pool[i][1], ss=u3simp(pool[i][0],pool[i][1]), tk=ss[0]+"/"+ss[1];
+    if(seen[fmt(cv,6)]||seenT[tk])continue;
+    seen[fmt(cv,6)]=1; seenT[tk]=1;
+    ds.push({t:"\\("+FR(ss[0],ss[1])+"\\)", fb:"That fraction has a different value: keep the whole-number part and use both decimal places."});
+  }
+  return mcq("A "+thing[0]+" measures "+fmt(val,2)+" "+thing[1]+". Write this measurement as a fraction in lowest terms.",
+    {t:"\\("+FR(s[0],s[1])+"\\)", fb:"Yes: the two decimal places give hundredths, and the fraction simplifies."},
+    ds,
+    "\\[ \\begin{aligned} "+fmt(val,2)+" &= "+FR(num,100)+" \\\\ &= "+FR(s[0],s[1])+" \\end{aligned} \\] The answer is <b>\\("+FR(s[0],s[1])+"\\)</b>.",
+    {w:w, m:m});
+}, ["The two decimal places mean hundredths: write the whole measurement over 100 first.", "Start by writing the decimal as a fraction with denominator 100, then simplify."]);
+
+// LEVELBASIS: u3-approx-identify=identify the statement where a decimal is an approximation of a fraction's exact value (3.14)
+E("u3-approx-identify", 3, ["3.14"], 2, "gen", function(){
+  var sc=pick([
+    {key:"A fuel gauge records \\("+FR(7,12)+"\\) of a tank as about 0.58, since the exact decimal keeps going",
+     kfb:"Yes: 7/12 = 0.58333..., so 0.58 is a rounded approximation.",
+     ds:[["A fuel gauge records \\("+FR(3,8)+"\\) of a tank as 0.375 when the tank is filled at the depot in the morning","0.375 is exactly 3/8, so nothing is approximated."],
+         ["A fuel gauge records \\("+FR(7,10)+"\\) of a tank as 0.7 when the tank is filled at the depot in the morning","0.7 is exactly 7/10, so nothing is approximated."],
+         ["A fuel gauge records \\("+FR(9,20)+"\\) of a tank as 0.45 when the tank is filled at the depot in the morning","0.45 is exactly 9/20, so nothing is approximated."]],
+     sol:"Only \\("+FR(7,12)+"\\) has a decimal that never ends (0.58333...), so writing 0.58 rounds it. The others are exact. The answer is <b>the fuel gauge statement using 0.58</b>."},
+    {key:"A battery display records \\("+FR(5,6)+"\\) of a charge as about 0.83, since the exact decimal keeps going",
+     kfb:"Yes: 5/6 = 0.8333..., so 0.83 is a rounded approximation.",
+     ds:[["A battery display records \\("+FR(5,8)+"\\) of a charge as 0.625 after the device is used for the whole school day","0.625 is exactly 5/8, so nothing is approximated."],
+         ["A battery display records \\("+FR(3,4)+"\\) of a charge as 0.75 after the device is used for the whole school day","0.75 is exactly 3/4, so nothing is approximated."],
+         ["A battery display records \\("+FR(11,20)+"\\) of a charge as 0.55 after the device is used for the school day","0.55 is exactly 11/20, so nothing is approximated."]],
+     sol:"Only \\("+FR(5,6)+"\\) has a decimal that never ends (0.8333...), so writing 0.83 rounds it. The others are exact. The answer is <b>the battery statement using 0.83</b>."},
+    {key:"A survey report records \\("+FR(4,9)+"\\) of the students as about 0.44, since the exact decimal keeps going",
+     kfb:"Yes: 4/9 = 0.444..., so 0.44 is a rounded approximation.",
+     ds:[["A survey report records \\("+FR(2,5)+"\\) of the students as 0.4 in the report on the school survey this spring","0.4 is exactly 2/5, so nothing is approximated."],
+         ["A survey report records \\("+FR(13,20)+"\\) of the students as 0.65 in the report on the school survey this spring","0.65 is exactly 13/20, so nothing is approximated."],
+         ["A survey report records \\("+FR(7,8)+"\\) of the students as 0.875 in the report on the school survey this spring","0.875 is exactly 7/8, so nothing is approximated."]],
+     sol:"Only \\("+FR(4,9)+"\\) has a decimal that never ends (0.444...), so writing 0.44 rounds it. The others are exact. The answer is <b>the survey statement using 0.44</b>."},
+    {key:"A recipe card records \\("+FR(5,11)+"\\) of a litre as about 0.45, since the exact decimal keeps going",
+     kfb:"Yes: 5/11 = 0.4545..., so 0.45 is a rounded approximation.",
+     ds:[["A recipe card records \\("+FR(1,4)+"\\) of a litre as 0.25 for the soup that the class is making for lunch today","0.25 is exactly 1/4, so nothing is approximated."],
+         ["A recipe card records \\("+FR(3,10)+"\\) of a litre as 0.3 for the soup that the class is making for lunch today","0.3 is exactly 3/10, so nothing is approximated."],
+         ["A recipe card records \\("+FR(17,20)+"\\) of a litre as 0.85 for the soup that the class is making for lunch today","0.85 is exactly 17/20, so nothing is approximated."]],
+     sol:"Only \\("+FR(5,11)+"\\) has a decimal that never ends (0.4545...), so writing 0.45 rounds it. The others are exact. The answer is <b>the recipe statement using 0.45</b>."}
+  ]);
+  return mcq("In which statement is a decimal used as an approximation of the exact value of a fraction?",
+    {t:sc.key, fb:sc.kfb},
+    sc.ds.map(function(d){return {t:d[0], fb:d[1]};}),
+    sc.sol,
+    {sc:sc.key.slice(0,24)});
+}, ["An approximation happens when the exact decimal never ends, so a rounded decimal is used.", "Start by checking which fraction has a repeating decimal."]);
+
+// LEVELBASIS: u3-tech-two-step=solve a two-step problem with a three-digit multiplication and a one-digit division using technology (6.9)
+E("u3-tech-two-step", 3, ["6.9"], 2, "gen", function(){
+  var n=ri(105,390), p=ri(125,975)/100, total=n*p, m=ri(3,8);
+  var each=Math.round(total/m*100)/100;
+  var pool=[total, Math.round(total/(m+1)*100)/100, each*2, total/10];
+  var seen={}; seen[fmtF(each,2)]=1; var ds=[];
+  for(var i=0;i<pool.length&&ds.length<3;i++){
+    var kk=fmtF(pool[i],2);
+    if(seen[kk])continue; seen[kk]=1;
+    ds.push({t:"$"+kk, fb:"Two steps are needed: find the total cost first, then split it equally among the "+m+" classes."});
+  }
+  return mcq("A school orders "+n+" workbooks at $"+fmtF(p,2)+" each and splits the total cost equally among "+m+" classes. Using technology, how much does each class pay, to the nearest cent?",
+    {t:"$"+fmtF(each,2), fb:"Yes: the total is split equally among the "+m+" classes."},
+    ds,
+    "\\[ \\begin{aligned} "+n+" \\times "+fmtF(p,2)+" &= "+fmtF(total,2)+" \\\\ "+fmtF(total,2)+" \\div "+m+" &\\approx "+fmtF(each,2)+" \\end{aligned} \\] The answer is <b>$"+fmtF(each,2)+"</b>.",
+    {n:n, p:p, m:m});
+}, ["Break the problem into its two calculations before using technology for the arithmetic.", "Start by finding the total cost of the order, then divide it into equal shares."]);
