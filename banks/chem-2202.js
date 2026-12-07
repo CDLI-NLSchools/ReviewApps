@@ -5735,25 +5735,33 @@ E("br-b1-ion-electrons", 4, ["B.1"], 2, "gen", function () {
 
 /* --- B.2: average atomic mass --- */
 E("br-b2-avg-mass", 4, ["B.2"], 2, "gen", function () {
+  // Rebuilt at textbook precision, December 7, 2026 (Jason's ruling): the
+  // abundances are the standard two-decimal table values (four figures),
+  // jittered only in the last place, and the key carries four figures.
   var pairs = [
-    { name: "chlorine", m1: 35, m2: 37, base: 75.8, note: "" },
-    { name: "boron", m1: 10, m2: 11, base: 19.9, note: "" },
-    { name: "magnesium", m1: 24, m2: 26, base: 79.0, note: " (simplified to two isotopes)" },
-    { name: "copper", m1: 63, m2: 65, base: 69.2, note: "" },
-    { name: "bromine", m1: 79, m2: 81, base: 50.7, note: "" },
-    { name: "lithium", m1: 6, m2: 7, base: 7.6, note: "" },
-    { name: "neon", m1: 20, m2: 22, base: 90.5, note: "" },
-    { name: "carbon", m1: 12, m2: 13, base: 98.9, note: "" }
+    { name: "chlorine", m1: 35, m2: 37, base: 75.76, note: "" },
+    { name: "boron", m1: 10, m2: 11, base: 19.90, note: "" },
+    { name: "magnesium", m1: 24, m2: 26, base: 78.99, note: " (simplified to two isotopes)" },
+    { name: "copper", m1: 63, m2: 65, base: 69.17, note: "" },
+    { name: "bromine", m1: 79, m2: 81, base: 50.69, note: "" },
+    { name: "lithium", m1: 6, m2: 7, base: 7.59, note: "" },
+    { name: "neon", m1: 20, m2: 22, base: 90.48, note: "" },
+    { name: "carbon", m1: 12, m2: 13, base: 98.93, note: "" }
   ];
   var pr = pick(pairs);
-  var p1 = Math.round((pr.base + ri(-10, 10) * 0.1) * 10) / 10;
-  var p2 = Math.round((100 - p1) * 10) / 10;
+  var p1 = Math.round((pr.base + ri(-10, 10) * 0.01) * 100) / 100;
+  var p2 = Math.round((100 - p1) * 100) / 100;
   var avg = (pr.m1 * p1 + pr.m2 * p2) / 100;
-  var ans = sfR(avg, 3);
+  // The key is taken from the printed intermediates (each at five figures),
+  // so the worked solution's chain always reproduces its own key, the same
+  // convention the sig-fig pass applied to the chem-3202 Hess entries. It
+  // never differs from the exact average's four-figure rounding by more
+  // than one unit in the last place, well inside the grading tolerance.
+  var ans = sfR(sfR(pr.m1 * p1 / 100, 5) + sfR(pr.m2 * p2 / 100, 5), 4);
   return numq(
-    cap(pr.name) + " has two isotopes" + pr.note + ": " + pr.name + "-" + pr.m1 + " with an abundance of " + gF(p1) + " percent and " + pr.name + "-" + pr.m2 + " with an abundance of " + gF(p2) + " percent. Calculate the average atomic mass, in atomic mass units (u).",
-    ans, 0.05,
-    "Multiply each isotope mass by its abundance as a decimal. (" + pr.m1 + " x " + sfF(p1 / 100, 3) + ") + (" + pr.m2 + " x " + sfF(p2 / 100, 3) + ") = " + iF(pr.m1 * p1 / 100) + " + " + iF(pr.m2 * p2 / 100) + " = <b>" + F3(ans) + " u</b>.",
+    cap(pr.name) + " has two isotopes" + pr.note + ": " + pr.name + "-" + pr.m1 + " with an abundance of " + p1.toFixed(2) + " percent and " + pr.name + "-" + pr.m2 + " with an abundance of " + p2.toFixed(2) + " percent. Calculate the average atomic mass, in atomic mass units (u).",
+    ans, Math.max(0.05, sfTol(ans, 4)),
+    "Multiply each isotope mass by its abundance as a decimal. (" + pr.m1 + " x " + sfF(p1 / 100, 4) + ") + (" + pr.m2 + " x " + sfF(p2 / 100, 4) + ") = " + sfF(pr.m1 * p1 / 100, 5) + " + " + sfF(pr.m2 * p2 / 100, 5) + " = <b>" + sfK(ans, 4) + " u</b>.",
     { el: pr.name, m1: pr.m1, m2: pr.m2, p1: p1 });
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 });
