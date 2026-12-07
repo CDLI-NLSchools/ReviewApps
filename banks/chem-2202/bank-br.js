@@ -121,6 +121,12 @@ E("br-b2-avg-mass", 4, ["B.2"], 2, "gen", function () {
   // Rebuilt at textbook precision, December 7, 2026 (Jason's ruling): the
   // abundances are the standard two-decimal table values (four figures),
   // jittered only in the last place, and the key carries four figures.
+  // The calculation uses the mass numbers, so its result sits near the
+  // periodic table value rather than on it (chlorine 35.48 against the
+  // table's 35.45, copper and bromine further out); Jason ruled the same
+  // day against switching to exact isotopic masses, and the prompt instead
+  // frames the task as self-contained: "Given these values, calculate...",
+  // with the solution opening "Using the given values,..." to match.
   var pairs = [
     { name: "chlorine", m1: 35, m2: 37, base: 75.76, note: "" },
     { name: "boron", m1: 10, m2: 11, base: 19.90, note: "" },
@@ -142,9 +148,9 @@ E("br-b2-avg-mass", 4, ["B.2"], 2, "gen", function () {
   // than one unit in the last place, well inside the grading tolerance.
   var ans = sfR(sfR(pr.m1 * p1 / 100, 5) + sfR(pr.m2 * p2 / 100, 5), 4);
   return numq(
-    cap(pr.name) + " has two isotopes" + pr.note + ": " + pr.name + "-" + pr.m1 + " with an abundance of " + p1.toFixed(2) + " percent and " + pr.name + "-" + pr.m2 + " with an abundance of " + p2.toFixed(2) + " percent. Calculate the average atomic mass, in atomic mass units (u).",
+    cap(pr.name) + " has two isotopes" + pr.note + ": " + pr.name + "-" + pr.m1 + " with an abundance of " + p1.toFixed(2) + " percent and " + pr.name + "-" + pr.m2 + " with an abundance of " + p2.toFixed(2) + " percent. Given these values, calculate the average atomic mass, in atomic mass units (u).",
     ans, Math.max(0.05, sfTol(ans, 4)),
-    "Multiply each isotope mass by its abundance as a decimal. (" + pr.m1 + " x " + sfF(p1 / 100, 4) + ") + (" + pr.m2 + " x " + sfF(p2 / 100, 4) + ") = " + sfF(pr.m1 * p1 / 100, 5) + " + " + sfF(pr.m2 * p2 / 100, 5) + " = <b>" + sfK(ans, 4) + " u</b>.",
+    "Using the given values, multiply each isotope mass by its abundance as a decimal. (" + pr.m1 + " x " + sfF(p1 / 100, 4) + ") + (" + pr.m2 + " x " + sfF(p2 / 100, 4) + ") = " + sfF(pr.m1 * p1 / 100, 5) + " + " + sfF(pr.m2 * p2 / 100, 5) + " = <b>" + sfK(ans, 4) + " u</b>.",
     { el: pr.name, m1: pr.m1, m2: pr.m2, p1: p1 });
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 });
