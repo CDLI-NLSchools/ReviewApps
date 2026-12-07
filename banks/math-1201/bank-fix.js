@@ -246,7 +246,7 @@ E("u4-pair-intercept-cr",4,["4.16"],2,"gen",function(){
   var pairs=xs.map(function(x){return "("+x+", "+(m*x+b)+")";}).join(", ");
   return numq("A linear relation contains the points "+pairs+". What is the vertical intercept of the relation?",
     b,0.01,
-    "Consecutive points change y by "+m+" for each step of 1 in x, so the rate of change is "+m+". Work back from the first point ("+xs[0]+", "+(m*xs[0]+b)+") to x = 0, subtracting "+m+" a total of "+xs[0]+" times: \\[ "+(m*xs[0]+b)+" - "+xs[0]+" \\times "+m+" = "+b+" \\] The vertical intercept is <b>"+b+"</b>.",
+    "Use the first two points ("+xs[0]+", "+(m*xs[0]+b)+") and ("+xs[1]+", "+(m*xs[1]+b)+") to find the rate of change: \\[ \\frac{"+(m*xs[1]+b)+" - ("+(m*xs[0]+b)+")}{"+xs[1]+" - "+xs[0]+"} = \\frac{"+((xs[1]-xs[0])*m)+"}{"+(xs[1]-xs[0])+"} = "+m+" \\] Substitute the first point and the rate of change into y = mx + b: \\[ "+(m*xs[0]+b)+" = "+m+" \\times "+xs[0]+" + b \\quad\\Rightarrow\\quad b = "+(m*xs[0]+b)+" - ("+(m*xs[0])+") = "+b+" \\] The vertical intercept is <b>"+b+"</b>.",
     {m:m,b:b,ans:b});
 });
 
