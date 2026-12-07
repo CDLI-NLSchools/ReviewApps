@@ -1442,6 +1442,7 @@ var PKT8={
   "u8-pk-protractor-read":{src:"Mathematics 6 outcome MA6.9.13 (authored for this tranche; no banked source exists)",group:"instrument-reading",for:PK8_FOR_C13},
   "u8-pk-triangle-third-angle":{src:"Mathematics 6 outcome MA6.9.15 (authored for this tranche; no banked source exists)",group:"triangle-angles",for:PK8_FOR_C13},
   "u8-pk-quadrilateral-angle":{src:"Mathematics 6 outcome MA6.9.16 (authored for this tranche; no banked source exists)",group:"polygon-angles",for:PK8_FOR_C13},
+  "u8-irregular-angle-num":{src:"Math 7 indicator 9.13",group:"polygon-angles",for:PK8_FOR_C13},
   "u7-missing-mean-value-gap":{src:"Math 7 indicators 11.6 and 11.9",group:"centre-measures",for:PK8_FOR_C11},
   "u7-mean-difference-gap":{src:"Math 7 indicators 11.6 and 11.9",group:"centre-measures",for:PK8_FOR_C11},
   "u7-combined-mean-gap":{src:"Math 7 indicators 11.6 and 11.9",group:"centre-measures",for:PK8_FOR_C11}
