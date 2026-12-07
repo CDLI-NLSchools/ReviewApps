@@ -19,6 +19,12 @@ function sfF(x,sf){var r=sfR(x,sf);if(r===0)return "0."+"000".slice(0,Math.max(0
 function F3(x){return sfF(x,3);}
 function iF(x){return sfF(x,4);}
 function gF(x){for(var sf=3;sf<=5;sf++){if(Math.abs(sfR(x,sf)-x)<=Math.abs(x)*1e-9+1e-12)return sfF(x,sf);}return fmt(x);}
+/* Item 3 fix, Dec 7, 2026 (Jason's ruling): a given whose value is a whole
+   multiple of 10 from 100 to 990 prints in scientific notation at 3
+   figures (100 prints as 1.00 × 10²), so the print carries the 3 figures
+   the entry is built at instead of reading at 1 or 2 under the guide's
+   trailing-zero rule. Any other value prints exactly as gF prints it. */
+function gR(x){if(isFinite(x)&&x===Math.round(x)&&Math.abs(x)>=100&&Math.abs(x)<1000&&x%10===0)return sfF(x/100,3)+" \u00D7 10"+sfSup(2);return gF(x);}
 
 // Physics 3204 constants (data-sheet values, 3 sf house style)
 var PHYS_GRAV = 6.67e-11;   // N m^2/kg^2
@@ -860,7 +866,7 @@ E("u1-51-collinear-net",1,["PH12.5.1"],1,"gen",function(){
 E("u1-51-resultant-magnitude",1,["PH12.5.1"],2,"gen",function(){
   var a=ri(20,120), b=ri(20,120);
   var sum=a*a+b*b, R=Math.sqrt(sum), ans=sfR(R,3);
-  var qq3204 = numq("A hiker walks "+gF(a)+" m east and then "+gF(b)+" m north. What is the magnitude of the hiker's total displacement? Give your answer in m.",
+  var qq3204 = numq("A hiker walks "+gR(a)+" m east and then "+gR(b)+" m north. What is the magnitude of the hiker's total displacement? Give your answer in m.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
     "The two legs are perpendicular, so the displacement is the hypotenuse of a right triangle. Squaring the legs: "+(a*a)+" + "+(b*b)+" = "+sum+". Taking the square root of "+sum+" gives "+F3(R)+" m. The magnitude of the displacement is "+F3(ans)+" m.",
     {a:a,b:b}); qq3204.figure = p32figResultant2(a,b,"m"); return qq3204;
@@ -875,7 +881,7 @@ E("u1-51-avg-vel-vs-speed",1,["PH12.5.1"],2,"gen",function(){
   var seen={}; seen[key]=1;
   var raw=[meanSpeed,avgVel,s1];
   var opts=raw.map(function(d){var s=F3(d)+" km/h",k=0;while(seen[s]&&k<50){d=d*1.17+0.4;s=F3(d)+" km/h";k++;}seen[s]=1;return s;});
-  return mcq("A delivery van drives "+gF(d1)+" km east in "+t1+" min, then turns and drives "+gF(d2)+" km west in "+t2+" min. What is the average speed of the van for the whole trip?",
+  return mcq("A delivery van drives "+gR(d1)+" km east in "+t1+" min, then turns and drives "+gR(d2)+" km west in "+t2+" min. What is the average speed of the van for the whole trip?",
     key, opts,
     "Average speed uses the total distance travelled, not the displacement. Total distance: "+d1+" + "+d2+" = "+(d1+d2)+" km. Total time: "+(t1+t2)+" min, which is "+iF(T4)+" h. Average speed = "+(d1+d2)+" / "+iF(T4)+" = "+F3(avgSpeed)+" km/h. (The average velocity is smaller, "+F3(avgVel)+" km/h east, because the displacement is only "+(d1-d2)+" km.)",
     {d1:d1,t1:t1,d2:d2,t2:t2});
@@ -983,18 +989,18 @@ E("u1-53-river-resultant",1,["PH12.5.3"],2,"gen",function(){
 E("u1-53-crossing-time",1,["PH12.5.3"],2,"gen",function(){
   var w=ri(60,240), vb=ri(6,15)/2, vc=ri(2,8)/2;
   var t4=sfR(w/vb,4), ans=sfR(t4,3);
-  var qq3204 = numq("A river is "+gF(w)+" m wide and flows at "+gF(vc)+" m/s. A boat that travels at "+gF(vb)+" m/s in still water is pointed straight across the river. How long does the boat take to cross? Give your answer in s.",
+  var qq3204 = numq("A river is "+gR(w)+" m wide and flows at "+gF(vc)+" m/s. A boat that travels at "+gF(vb)+" m/s in still water is pointed straight across the river. How long does the boat take to cross? Give your answer in s.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
-    "Only the across-river component of the velocity shortens the crossing, and that component is the boat's full still-water speed of "+gF(vb)+" m/s. The current pushes the boat downstream but does not change the crossing time. t = "+gF(w)+" / "+gF(vb)+" = "+iF(t4)+" s. The crossing time is "+F3(ans)+" s.",
+    "Only the across-river component of the velocity shortens the crossing, and that component is the boat's full still-water speed of "+gF(vb)+" m/s. The current pushes the boat downstream but does not change the crossing time. t = "+gR(w)+" / "+gF(vb)+" = "+iF(t4)+" s. The crossing time is "+F3(ans)+" s.",
     {w:w,vb:vb,vc:vc}); qq3204.figure = p32figRiver(vb,vc,w,"time"); return qq3204;
 });
 
 E("u1-53-drift-cr",1,["PH12.5.3"],2,"gen",function(){
   var w=ri(70,260), vb=ri(6,15)/2, vc=ri(2,8)/2;
   var t4=sfR(w/vb,4), drift4=sfR(vc*t4,4), ans=sfR(drift4,3);
-  var qq3204 = numq("A boat that travels at "+gF(vb)+" m/s in still water is pointed straight across a river "+gF(w)+" m wide. The current flows at "+gF(vc)+" m/s. How far downstream from the point directly opposite the launch does the boat land? Give your answer in m.",
+  var qq3204 = numq("A boat that travels at "+gF(vb)+" m/s in still water is pointed straight across a river "+gR(w)+" m wide. The current flows at "+gF(vc)+" m/s. How far downstream from the point directly opposite the launch does the boat land? Give your answer in m.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
-    "First find the crossing time from the across-river motion: t = "+gF(w)+" / "+gF(vb)+" = "+iF(t4)+" s. During that whole time the current carries the boat downstream at "+gF(vc)+" m/s. Drift = "+gF(vc)+" × "+iF(t4)+" = "+iF(drift4)+" m. The boat lands "+F3(ans)+" m downstream.",
+    "First find the crossing time from the across-river motion: t = "+gR(w)+" / "+gF(vb)+" = "+iF(t4)+" s. During that whole time the current carries the boat downstream at "+gF(vc)+" m/s. Drift = "+gF(vc)+" × "+iF(t4)+" = "+iF(drift4)+" m. The boat lands "+F3(ans)+" m downstream.",
     {w:w,vb:vb,vc:vc}); qq3204.figure = p32figRiver(vb,vc,w,"drift"); return qq3204;
 });
 
@@ -1013,7 +1019,7 @@ E("u1-53-heading-cr",1,["PH12.5.3"],2,"gen",function(){
 E("u1-53-aircraft-ground",1,["PH12.5.3"],2,"gen",function(){
   var va=ri(150,260), vw=ri(20,70);
   var sum=va*va+vw*vw, R=Math.sqrt(sum);
-  var qq3204 = mcq("A plane flies with an airspeed of "+gF(va)+" km/h pointed due north. A wind blows toward the east at "+gF(vw)+" km/h. What is the plane's ground speed?",
+  var qq3204 = mcq("A plane flies with an airspeed of "+gR(va)+" km/h pointed due north. A wind blows toward the east at "+gF(vw)+" km/h. What is the plane's ground speed?",
     F3(R)+" km/h",
     [F3(va+vw)+" km/h", F3(va-vw)+" km/h", F3(Math.sqrt(va*va-vw*vw))+" km/h"],
     "The plane's velocity through the air and the wind's velocity are perpendicular, so the ground velocity is the hypotenuse of the velocity triangle. Squaring and adding: "+(va*va)+" + "+(vw*vw)+" = "+sum+", and the square root of "+sum+" is "+F3(R)+" km/h. The ground speed is "+F3(R)+" km/h.",
@@ -1026,7 +1032,7 @@ E("u1-53-aircraft-heading-cr",1,["PH12.5.3"],2,"gen",function(){
   var va=ri(160,280), vw=ri(25,85);
   var ratio4=sfR(vw/va,4), th=Math.asin(vw/va)*180/Math.PI, ans=sfR(th,3);
   var diff=va*va-vw*vw, vg=Math.sqrt(diff);
-  var qq3204 = numq("A pilot must fly due north over the ground. The plane's airspeed is "+gF(va)+" km/h and a wind blows toward the east at "+gF(vw)+" km/h. At what angle west of north must the plane be pointed? Give your answer in degrees.",
+  var qq3204 = numq("A pilot must fly due north over the ground. The plane's airspeed is "+gR(va)+" km/h and a wind blows toward the east at "+gF(vw)+" km/h. At what angle west of north must the plane be pointed? Give your answer in degrees.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
     "The plane must be pointed partly into the wind so that the westward component of its velocity through the air cancels the eastward wind. That component is va sin θ, so sin θ = "+vw+" / "+va+" = "+iF(ratio4)+". Taking the inverse sine gives θ = "+F3(th)+"°. The ground speed follows from Pythagoras: "+(va*va)+" - "+(vw*vw)+" = "+diff+", and the square root of "+diff+" is "+F3(vg)+" km/h. The plane must be pointed "+F3(ans)+"° west of north.",
     {va:va,vw:vw}); qq3204.figure = p32figAircraft(va,vw,"heading"); return qq3204;
@@ -1036,7 +1042,7 @@ E("u1-53-round-trip",1,["PH12.5.3"],2,"gen",function(){
   var d=ri(300,950), vb=ri(10,18)/2, vc=ri(2,6)/2;
   var down=sfR(vb+vc,4), up=sfR(vb-vc,4);
   var td=sfR(d/down,4), tu=sfR(d/up,4), tot=sfR(td+tu,4), ans=sfR(tot,3);
-  var qq3204 = numq("A patrol boat travels "+gF(d)+" m downstream and then returns "+gF(d)+" m upstream to its start. The boat's speed in still water is "+gF(vb)+" m/s and the current flows at "+gF(vc)+" m/s. What is the total time for the round trip? Give your answer in s.",
+  var qq3204 = numq("A patrol boat travels "+gR(d)+" m downstream and then returns "+gR(d)+" m upstream to its start. The boat's speed in still water is "+gF(vb)+" m/s and the current flows at "+gF(vc)+" m/s. What is the total time for the round trip? Give your answer in s.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
     "Downstream the current helps: "+gF(vb)+" + "+gF(vc)+" = "+gF(down)+" m/s, so the downstream leg takes "+fmt(d,0)+" / "+gF(down)+" = "+iF(td)+" s. Upstream the current opposes: "+gF(vb)+" - "+gF(vc)+" = "+gF(up)+" m/s, so the return leg takes "+fmt(d,0)+" / "+gF(up)+" = "+iF(tu)+" s. Total time: "+iF(td)+" + "+iF(tu)+" = "+iF(tot)+" s. The round trip takes "+F3(ans)+" s.",
     {d:d,vb:vb,vc:vc}); qq3204.figure = p32figRoundTrip(d,vb,vc); return qq3204;
@@ -1171,9 +1177,9 @@ E("u1-55-recoil",1,["PH12.5.5"],2,"gen",function(){
   if(sc==="rifle"){ mp=pick([0.020,0.025,0.030,0.040,0.050]); vp=ri(220,420); mg=ri(6,12)/2; thing="rifle"; proj="bullet"; }
   else { mp=ri(4,12); vp=ri(90,160); mg=ri(600,980); thing="cannon"; proj="shell"; }
   var p4=sfR(mp*vp,4), v4=sfR(p4/mg,4), ans=sfR(v4,3);
-  return numq("A "+thing+" of mass "+gF(mg)+" kg fires a "+proj+" of mass "+gF(mp)+" kg at "+gF(vp)+" m/s. The "+thing+" is free to recoil and starts from rest. What is the recoil speed of the "+thing+"? Give your answer in m/s.",
+  return numq("A "+thing+" of mass "+gR(mg)+" kg fires a "+proj+" of mass "+gR(mp)+" kg at "+gR(vp)+" m/s. The "+thing+" is free to recoil and starts from rest. What is the recoil speed of the "+thing+"? Give your answer in m/s.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
-    "The total momentum starts at zero, so the "+thing+"'s recoil momentum must equal the "+proj+"'s momentum in size. The "+proj+"'s momentum is "+gF(mp)+" × "+gF(vp)+" = "+iF(p4)+" kg·m/s. Recoil speed = "+iF(p4)+" / "+gF(mg)+" = "+iF(v4)+" m/s. The "+thing+" recoils at "+F3(ans)+" m/s, in the direction opposite to the "+proj+".",
+    "The total momentum starts at zero, so the "+thing+"'s recoil momentum must equal the "+proj+"'s momentum in size. The "+proj+"'s momentum is "+gR(mp)+" × "+gR(vp)+" = "+iF(p4)+" kg·m/s. Recoil speed = "+iF(p4)+" / "+gR(mg)+" = "+iF(v4)+" m/s. The "+thing+" recoils at "+F3(ans)+" m/s, in the direction opposite to the "+proj+".",
     {mp:mp,vp:vp,mg:mg});
 });
 
@@ -1395,9 +1401,9 @@ E("u2-61-scaling-cr",2,["PH12.6.1"],2,"gen",function(){
   var k=pick([2,3]);
   var F1=k===2?sfR(rf(40.0,220.0),3):sfR(rf(30.0,95.0),3);
   var ratio=k*k, F2_4=sfR(F1*ratio,4), ans=sfR(F2_4,3);
-  return numq("A car rounds a flat curve of fixed radius, and the road exerts a centripetal force of "+gF(F1)+" N on the car. The car then goes around the same curve at "+k+" times the speed. What centripetal force is required now? Give your answer in N.",
+  return numq("A car rounds a flat curve of fixed radius, and the road exerts a centripetal force of "+gR(F1)+" N on the car. The car then goes around the same curve at "+k+" times the speed. What centripetal force is required now? Give your answer in N.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
-    "Centripetal force is F = m v^2 / r, so with the mass and radius unchanged it varies with the square of the speed. The speed multiplier is "+k+", and the force multiplier is "+k+" × "+k+" = "+ratio+". The new force is "+gF(F1)+" × "+ratio+" = "+iF(F2_4)+" N. The required centripetal force is "+F3(ans)+" N.",
+    "Centripetal force is F = m v^2 / r, so with the mass and radius unchanged it varies with the square of the speed. The speed multiplier is "+k+", and the force multiplier is "+k+" × "+k+" = "+ratio+". The new force is "+gR(F1)+" × "+ratio+" = "+iF(F2_4)+" N. The required centripetal force is "+F3(ans)+" N.",
     {k:k,F1:F1});
 });
 
@@ -1782,9 +1788,9 @@ E("u2-63-judge",2,["PH12.6.3"],2,"var",varset([
 E("u2-64-torque-basic",2,["PH12.6.4"],1,"gen",function(){
   var F=sfR(rf(25.0,180.0),3), d=sfR(rf(0.15,0.55),3);
   var tau4=sfR(F*d,4), ans=sfR(tau4,3);
-  var qq3204 = numq("A mechanic pulls perpendicular to a wrench handle at a point "+gF(d)+" m from the centre of a bolt, with a force of "+gF(F)+" N. What torque does the mechanic apply to the bolt? Give your answer in N·m.",
+  var qq3204 = numq("A mechanic pulls perpendicular to a wrench handle at a point "+gF(d)+" m from the centre of a bolt, with a force of "+gR(F)+" N. What torque does the mechanic apply to the bolt? Give your answer in N·m.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
-    "Torque is the force multiplied by the lever arm when the force is applied perpendicular to the handle: "+gF(F)+" × "+gF(d)+" = "+iF(tau4)+" N·m. The torque applied to the bolt is "+F3(ans)+" N·m.",
+    "Torque is the force multiplied by the lever arm when the force is applied perpendicular to the handle: "+gR(F)+" × "+gF(d)+" = "+iF(tau4)+" N·m. The torque applied to the bolt is "+F3(ans)+" N·m.",
     {F:F,d:d}); qq3204.figure = p32figWrench(F,d,null); return qq3204;
 });
 
@@ -1874,9 +1880,9 @@ E("u2-64-angled-torque",2,["PH12.6.4"],2,"gen",function(){
   var F=sfR(rf(30.0,110.0),3), d=sfR(rf(0.25,0.60),3), phi=pick([35,40,50,55,65]), rad=phi*Math.PI/180;
   var sinR=sfR(Math.sin(rad),3);
   var prod4=sfR(F*d,4), tau4=sfR(prod4*sinR,4), ans=sfR(tau4,3);
-  var qq3204 = numq("A gardener pulls on a wrench handle of length "+gF(d)+" m with a force of "+gF(F)+" N. The force is applied at the end of the handle, at an angle of "+phi+" degrees to the handle. What is the torque about the bolt? Give your answer in N·m.",
+  var qq3204 = numq("A gardener pulls on a wrench handle of length "+gF(d)+" m with a force of "+gR(F)+" N. The force is applied at the end of the handle, at an angle of "+phi+" degrees to the handle. What is the torque about the bolt? Give your answer in N·m.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
-    "Only the component of the force perpendicular to the handle produces torque; the component along the handle just pulls along the wrench. The perpendicular component carries the sine of the angle to the handle. First, force times lever arm: "+gF(F)+" × "+gF(d)+" = "+iF(prod4)+" N·m. Then apply the sine factor: "+iF(prod4)+" × "+fmt(sinR,3)+" = "+iF(tau4)+" N·m. The torque about the bolt is "+F3(ans)+" N·m, less than it would be for a perpendicular pull at the same force.",
+    "Only the component of the force perpendicular to the handle produces torque; the component along the handle just pulls along the wrench. The perpendicular component carries the sine of the angle to the handle. First, force times lever arm: "+gR(F)+" × "+gF(d)+" = "+iF(prod4)+" N·m. Then apply the sine factor: "+iF(prod4)+" × "+fmt(sinR,3)+" = "+iF(tau4)+" N·m. The torque about the bolt is "+F3(ans)+" N·m, less than it would be for a perpendicular pull at the same force.",
     {F:F,d:d,phi:phi}); qq3204.figure = p32figWrench(F,d,phi); return qq3204;
 });
 
@@ -2059,10 +2065,10 @@ E("u3-71-field-altitude", 3, ["PH12.7.1"], 2, "gen", function(){
   var gSurf = F3(PHYS_GRAV * Me / (Re * Re)) + " N/kg";
   var gHalf = F3(g / 2) + " N/kg";
   var gNoSq = F3(PHYS_GRAV * Me / r) + " N/kg";
-  var qq3204 = mcq("Earth has mass " + gF(Me) + " kg and radius " + gF(Re) + " m. A satellite orbits " + hKm + " km above the surface. What is the gravitational field strength at the satellite?",
+  var qq3204 = mcq("Earth has mass " + gF(Me) + " kg and radius " + gF(Re) + " m. A satellite orbits " + gR(hKm) + " km above the surface. What is the gravitational field strength at the satellite?",
     key, [gSurf, gHalf, gNoSq],
     "Field strength is measured from the centre of Earth, so the distance is the radius plus the altitude: r = " + gF(Re) + " m + " + gF(h) + " m = " + iF(r) + " m. Then g = GM/r\u00B2 gives " + key + ". Using the surface radius alone would give the surface value " + gSurf + ", which ignores the altitude. The field strength at the satellite is " + key + ".",
-    {hKm: hKm}); qq3204.figure = p32figOrbit("altitude "+hKm+" km","Earth"); return qq3204;
+    {hKm: hKm}); qq3204.figure = p32figOrbit("altitude "+gR(hKm)+" km","Earth"); return qq3204;
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. g = G M over r squared rearranged once for r, then the answer expressed in Earth radii: one inversion of the taught field formula.
@@ -2187,7 +2193,7 @@ E("u3-72-satellite-speed", 3, ["PH12.7.2"], 2, "gen", function(){
   var r = Re + altKm * 1000;
   var v = Math.sqrt(PHYS_GRAV * Me / r);
   var ans = sfR(v, 3);
-  var qq3204 = numq("A satellite is in a circular orbit " + altKm + " km above Earth's surface. Earth has mass " + gF(Me) + " kg and radius " + gF(Re) + " m. Calculate the satellite's orbital speed. Give your answer in m/s.",
+  var qq3204 = numq("A satellite is in a circular orbit " + gR(altKm) + " km above Earth's surface. Earth has mass " + gF(Me) + " kg and radius " + gF(Re) + " m. Calculate the satellite's orbital speed. Give your answer in m/s.",
     ans, Math.max(0.02 * Math.abs(ans), 1e-9),
     "Gravity provides the centripetal force, which gives v = \u221A(GM/r) for a circular orbit. The orbit radius is measured from Earth's centre: r = " + gF(Re) + " m + " + gF(altKm * 1000) + " m = " + iF(r) + " m. Dividing GM by this radius and taking the square root gives v = " + F3(ans) + " m/s. The orbital speed is " + F3(ans) + " m/s.",
     {altKm: altKm}); qq3204.figure = p32figOrbit("altitude "+altKm+" km","Earth"); return qq3204;
@@ -2199,7 +2205,7 @@ E("u3-72-orbit-period", 3, ["PH12.7.2"], 2, "gen", function(){
   var r = Re + altKm * 1000;
   var T = 2 * Math.PI * Math.sqrt(r * r * r / (PHYS_GRAV * Me));
   var ans = sfR(T, 3);
-  var qq3204 = numq("A weather satellite is in a circular orbit " + altKm + " km above Earth's surface. Earth has mass " + gF(Me) + " kg and radius " + gF(Re) + " m. Calculate the satellite's orbital period. Give your answer in s.",
+  var qq3204 = numq("A weather satellite is in a circular orbit " + gR(altKm) + " km above Earth's surface. Earth has mass " + gF(Me) + " kg and radius " + gF(Re) + " m. Calculate the satellite's orbital period. Give your answer in s.",
     ans, Math.max(0.02 * Math.abs(ans), 1e-9),
     "For a circular orbit, T = 2\u03C0\u221A(r\u00B3/GM). Step 1: the orbit radius from Earth's centre is r = " + gF(Re) + " m + " + gF(altKm * 1000) + " m = " + iF(r) + " m. Step 2: cube the radius to get r\u00B3 and divide by GM, keeping the powers of ten in words to avoid errors. Step 3: take the square root and multiply by 2\u03C0. The period is T = " + F3(ans) + " s, about " + F3(T / 60) + " min. The orbital period is " + F3(ans) + " s.",
     {altKm: altKm}); qq3204.figure = p32figOrbit("altitude "+altKm+" km","Earth"); return qq3204;
@@ -2236,9 +2242,9 @@ E("u3-72-force-altitude-ratio", 3, ["PH12.7.2"], 2, "gen", function(){
   var altKm = pick([1000, 2000, 3180, 6380]);
   var ratio = Math.pow(Re / (Re + altKm * 1000), 2);
   var key = F3(w * ratio) + " N";
-  return mcq("A supply capsule weighs " + gF(w) + " N at Earth's surface. It is raised to an altitude of " + altKm + " km, which is " + fmt(altKm * 1000 / Re, 2) + " Earth radii above the surface (Earth's radius is " + gF(Re) + " m). What is the gravitational force on the capsule at that altitude?",
+  return mcq("A supply capsule weighs " + gR(w) + " N at Earth's surface. It is raised to an altitude of " + altKm + " km, which is " + fmt(altKm * 1000 / Re, 2) + " Earth radii above the surface (Earth's radius is " + gF(Re) + " m). What is the gravitational force on the capsule at that altitude?",
     key, [F3(w) + " N", F3(w * Re / (Re + altKm * 1000)) + " N", F3(w * ratio / 2) + " N"],
-    "The force falls with the square of the distance from Earth's centre. At the surface the distance is one radius; at altitude it is " + gF(Re) + " m + " + gF(altKm * 1000) + " m = " + iF(Re + altKm * 1000) + " m. The ratio of forces is (R/(R + h))\u00B2 = " + iF(ratio) + ", so the force is " + gF(w) + " N \u00D7 " + iF(ratio) + " = " + F3(w * ratio) + " N. Using the unsquared ratio is the common error. The gravitational force at altitude is " + key + ".",
+    "The force falls with the square of the distance from Earth's centre. At the surface the distance is one radius; at altitude it is " + gF(Re) + " m + " + gF(altKm * 1000) + " m = " + iF(Re + altKm * 1000) + " m. The ratio of forces is (R/(R + h))\u00B2 = " + iF(ratio) + ", so the force is " + gR(w) + " N \u00D7 " + iF(ratio) + " = " + F3(w * ratio) + " N. Using the unsquared ratio is the common error. The gravitational force at altitude is " + key + ".",
     {w: w, altKm: altKm});
 });
 
@@ -2577,9 +2583,9 @@ E("u3-75-work-potential", 3, ["PH12.7.5"], 2, "gen", function(){
   var Q = sfR(rf(0.500, 8.00), 3);
   var V = W / Q;
   var ans = sfR(V, 3);
-  return numq("A battery does " + gF(W) + " J of work moving " + gF(Q) + " C of charge from one terminal to the other. Calculate the potential difference between the terminals. Give your answer in V.",
+  return numq("A battery does " + gR(W) + " J of work moving " + gF(Q) + " C of charge from one terminal to the other. Calculate the potential difference between the terminals. Give your answer in V.",
     ans, Math.max(0.02 * Math.abs(ans), 1e-9),
-    "Potential difference is work per unit charge: V = W/Q. So V = " + gF(W) + " J \u00F7 " + gF(Q) + " C = " + F3(ans) + " V. Each coulomb of charge gains " + F3(ans) + " J of energy crossing this battery. The potential difference is " + F3(ans) + " V.",
+    "Potential difference is work per unit charge: V = W/Q. So V = " + gR(W) + " J \u00F7 " + gF(Q) + " C = " + F3(ans) + " V. Each coulomb of charge gains " + F3(ans) + " J of energy crossing this battery. The potential difference is " + F3(ans) + " V.",
     {W: W, Q: Q});
 });
 
@@ -3501,9 +3507,9 @@ E("u3-710-lift-motor", 3, ["PH12.7.10"], 2, "gen", function(){
   var Pmech = m * PHYS_G * v;
   var I = Pmech / V;
   var ans = sfR(I, 3);
-  return numq("An electric hoist motor connected to a " + V + " V supply lifts a crate of mass " + gF(m) + " kg at a steady " + gF(v) + " m/s. Treat the motor as ideal, so all the electrical power becomes lifting power. Calculate the current the motor draws. Give your answer in A.",
+  return numq("An electric hoist motor connected to a " + V + " V supply lifts a crate of mass " + gR(m) + " kg at a steady " + gF(v) + " m/s. Treat the motor as ideal, so all the electrical power becomes lifting power. Calculate the current the motor draws. Give your answer in A.",
     ans, Math.max(0.02 * Math.abs(ans), 1e-9),
-    "Equate the mechanical power needed to the electrical power supplied. Step 1: the lifting power is the rate of gain of potential energy: P = mgv = " + gF(m) + " kg \u00D7 9.8 m/s\u00B2 \u00D7 " + gF(v) + " m/s = " + iF(Pmech) + " W. Step 2: electrical power is P = VI, so I = P/V = " + iF(Pmech) + " W \u00F7 " + V + " V = " + F3(ans) + " A. A real motor would draw more, because some power is lost as heat. The current drawn is " + F3(ans) + " A.",
+    "Equate the mechanical power needed to the electrical power supplied. Step 1: the lifting power is the rate of gain of potential energy: P = mgv = " + gR(m) + " kg \u00D7 9.8 m/s\u00B2 \u00D7 " + gF(v) + " m/s = " + iF(Pmech) + " W. Step 2: electrical power is P = VI, so I = P/V = " + iF(Pmech) + " W \u00F7 " + V + " V = " + F3(ans) + " A. A real motor would draw more, because some power is lost as heat. The current drawn is " + F3(ans) + " A.",
     {V: V, m: m, v: v});
 });
 
@@ -3593,7 +3599,7 @@ E("u4-81-energy-from-frequency",4,["PH12.8.1"],2,"gen",function(){
 E("u4-81-energy-from-wavelength",4,["PH12.8.1"],2,"gen",function(){
   var lam=sfR(rf(380,720),3);
   var E=PHYS_H*PHYS_C/(lam*1e-9);
-  return mcq("A photon has a wavelength of "+gF(lam)+" nm. What is the energy of the photon?",
+  return mcq("A photon has a wavelength of "+gR(lam)+" nm. What is the energy of the photon?",
     F3(E)+" J",
     [F3(2*E)+" J",F3(E/2)+" J",F3(PHYS_H*(lam*1e-9))+" J"],
     "The energy of a photon is E = hc / \u03BB. Convert the wavelength to metres first, then divide hc by it. The energy is "+F3(E)+" J. Doubling or halving the wavelength would halve or double the energy, and multiplying h by \u03BB instead of dividing hc by \u03BB gives a far smaller value, so those options are wrong.",
@@ -3655,10 +3661,10 @@ E("u4-82-work-function",4,["PH12.8.2"],2,"gen",function(){
   var phiJ=PHYS_H*PHYS_C/(lam0*1e-9);
   var phi=phiJ/PHYS_E;
   var ans=sfR(phi,3);
-  var qq3204 = numq("The threshold wavelength of a metal surface is "+gF(lam0)+" nm. Calculate the work function of the metal. Give your answer in electron volts (eV).",
+  var qq3204 = numq("The threshold wavelength of a metal surface is "+gR(lam0)+" nm. Calculate the work function of the metal. Give your answer in electron volts (eV).",
     ans,Math.max(0.02*Math.abs(ans),0.001),
     "The work function equals the energy of a photon at the threshold wavelength, \u03C6 = hc / \u03BB\u2080. Dividing hc by the threshold wavelength gives "+F3(phiJ)+" J, and dividing by 1.60 \u00D7 10\u207B\u00B9\u2079 J per eV converts this to electron volts. \u03C6 = "+F3(phi)+" eV.",
-    {lam0:lam0}); qq3204.figure = p32figPhoto("threshold "+gF(lam0)+" nm","work function ?",false); return qq3204;
+    {lam0:lam0}); qq3204.figure = p32figPhoto("threshold "+gR(lam0)+" nm","work function ?",false); return qq3204;
 });
 
 E("u4-82-max-ke",4,["PH12.8.2"],2,"gen",function(){
@@ -3667,11 +3673,11 @@ E("u4-82-max-ke",4,["PH12.8.2"],2,"gen",function(){
   var Ep=sfR(E,3);
   var phi=sfR(E*rf(0.45,0.72),3);
   var ke=Ep-phi;
-  var qq3204 = mcq("Light of wavelength "+gF(lam)+" nm shines on a metal whose work function is "+gF(phi)+" eV. What is the maximum kinetic energy of the emitted electrons?",
+  var qq3204 = mcq("Light of wavelength "+gR(lam)+" nm shines on a metal whose work function is "+gF(phi)+" eV. What is the maximum kinetic energy of the emitted electrons?",
     F3(ke)+" eV",
     [F3(Ep+phi)+" eV",F3(Ep)+" eV",F3(Ep-phi/2)+" eV"],
     "The photon energy is E = hc / \u03BB, which is "+F3(Ep)+" eV once the joules are divided by 1.60 \u00D7 10\u207B\u00B9\u2079 J per eV. Each electron must spend the work function escaping, so the maximum kinetic energy is "+gF(Ep)+" - "+gF(phi)+" = "+F3(ke)+" eV.",
-    {lam:lam,phi:phi}); qq3204.figure = p32figPhoto(gF(lam)+" nm","work function "+gF(phi)+" eV",true); return qq3204;
+    {lam:lam,phi:phi}); qq3204.figure = p32figPhoto(gR(lam)+" nm","work function "+gF(phi)+" eV",true); return qq3204;
 });
 
 E("u4-82-stopping-potential",4,["PH12.8.2"],2,"gen",function(){
@@ -3681,10 +3687,10 @@ E("u4-82-stopping-potential",4,["PH12.8.2"],2,"gen",function(){
   var phi=sfR(E*rf(0.40,0.70),3);
   var ke=Ep-phi;
   var ans=sfR(ke,3);
-  var qq3204 = numq("Light of wavelength "+gF(lam)+" nm shines on a metal whose work function is "+gF(phi)+" eV. What stopping potential is needed to halt the most energetic emitted electrons? Give your answer in volts (V).",
+  var qq3204 = numq("Light of wavelength "+gR(lam)+" nm shines on a metal whose work function is "+gF(phi)+" eV. What stopping potential is needed to halt the most energetic emitted electrons? Give your answer in volts (V).",
     ans,Math.max(0.02*Math.abs(ans),0.001),
     "The photon energy is E = hc / \u03BB = "+F3(Ep)+" eV. The maximum kinetic energy of the electrons is "+gF(Ep)+" - "+gF(phi)+" = "+F3(ke)+" eV. A stopping potential of V volts removes V eV of energy from each electron, so the stopping potential in volts has the same value as the maximum kinetic energy in electron volts. V = "+F3(ke)+" V.",
-    {lam:lam,phi:phi}); qq3204.figure = p32figPhoto(gF(lam)+" nm","work function "+gF(phi)+" eV",true); return qq3204;
+    {lam:lam,phi:phi}); qq3204.figure = p32figPhoto(gR(lam)+" nm","work function "+gF(phi)+" eV",true); return qq3204;
 });
 
 E("u4-82-threshold-frequency",4,["PH12.8.2"],2,"gen",function(){
@@ -3739,10 +3745,10 @@ E("u4-82-photoelectric-cr",4,["PH12.8.2"],2,"gen",function(){
   var phi=sfR((EJ/PHYS_E)*rf(0.55,0.80),3);
   var ke=Ep-phi;
   var ans=sfR(ke,3);
-  var qq3204 = numq("Ultraviolet light of wavelength "+gF(lam)+" nm falls on a metal surface whose work function is "+gF(phi)+" eV, and electrons are emitted. Calculate the stopping potential that would halt the most energetic of these electrons. Give your answer in volts (V).",
+  var qq3204 = numq("Ultraviolet light of wavelength "+gR(lam)+" nm falls on a metal surface whose work function is "+gF(phi)+" eV, and electrons are emitted. Calculate the stopping potential that would halt the most energetic of these electrons. Give your answer in volts (V).",
     ans,Math.max(0.02*Math.abs(ans),0.001),
     "Step 1: photon energy. E = hc / \u03BB gives "+F3(EJ)+" J. Step 2: convert to electron volts by dividing by 1.60 \u00D7 10\u207B\u00B9\u2079 J per eV: E = "+F3(Ep)+" eV. Step 3: the most energetic electron keeps whatever photon energy is left after paying the work function: "+gF(Ep)+" - "+gF(phi)+" = "+F3(ke)+" eV. Step 4: a stopping potential of V volts removes V eV from each electron, so the stopping potential is "+F3(ke)+" V.",
-    {lam:lam,phi:phi}); qq3204.figure = p32figPhoto(gF(lam)+" nm","work function "+gF(phi)+" eV",true); return qq3204;
+    {lam:lam,phi:phi}); qq3204.figure = p32figPhoto(gR(lam)+" nm","work function "+gF(phi)+" eV",true); return qq3204;
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. Threshold wavelength from h c over the work function, converted to joules first: one taught formula; the two-lamp story in the stem is never asked about.
@@ -3753,10 +3759,10 @@ E("u4-82-threshold-cr",4,["PH12.8.2"],2,"gen",function(){
   var lamA=sfR(lam0*rf(0.75,0.90),3);
   var lamB=sfR(lam0*rf(1.10,1.30),3);
   var ans=sfR(lam0,3);
-  var qq3204 = numq("A metal has a work function of "+gF(phi)+" eV. A technician tests two lamps on it: lamp A, emitting light of wavelength "+gF(lamA)+" nm, and lamp B, emitting light of wavelength "+gF(lamB)+" nm. Only one of the lamps produces a photocurrent. Calculate the threshold wavelength of the metal. Give your answer in nanometres (nm).",
+  var qq3204 = numq("A metal has a work function of "+gF(phi)+" eV. A technician tests two lamps on it: lamp A, emitting light of wavelength "+gR(lamA)+" nm, and lamp B, emitting light of wavelength "+gR(lamB)+" nm. Only one of the lamps produces a photocurrent. Calculate the threshold wavelength of the metal. Give your answer in nanometres (nm).",
     ans,Math.max(0.02*Math.abs(ans),0.01),
-    "At the threshold wavelength the photon energy exactly equals the work function, so \u03BB\u2080 = hc / \u03C6, with \u03C6 first converted to joules. This gives \u03BB\u2080 = "+F3(lam0)+" nm. Lamp A emits at "+gF(lamA)+" nm, which is shorter than the threshold wavelength, so its photons carry more than the work function and it produces the photocurrent. Lamp B emits at "+gF(lamB)+" nm, longer than the threshold wavelength, so its photons cannot free electrons at any intensity.",
-    {phi:phi}); qq3204.figure = p32figPhoto("lamp A "+gF(lamA)+" nm, lamp B "+gF(lamB)+" nm","threshold wavelength ?",false); return qq3204;
+    "At the threshold wavelength the photon energy exactly equals the work function, so \u03BB\u2080 = hc / \u03C6, with \u03C6 first converted to joules. This gives \u03BB\u2080 = "+F3(lam0)+" nm. Lamp A emits at "+gR(lamA)+" nm, which is shorter than the threshold wavelength, so its photons carry more than the work function and it produces the photocurrent. Lamp B emits at "+gR(lamB)+" nm, longer than the threshold wavelength, so its photons cannot free electrons at any intensity.",
+    {phi:phi}); qq3204.figure = p32figPhoto("lamp A "+gR(lamA)+" nm, lamp B "+gR(lamB)+" nm","threshold wavelength ?",false); return qq3204;
 });
 
 /* ---------- PH12.8.3 Compton effect ---------- */
@@ -4172,10 +4178,10 @@ E("u4-86-energy-account",4,["PH12.8.6"],2,"gen",function(){
   var le=sfR(la*rf(2.05,2.75),3);
   var ratio=sfR(la/le,4);
   var pct=ratio*100;
-  return mcq("A fluorescent dye absorbs photons of wavelength "+gF(la)+" nm and re-emits photons of wavelength "+gF(le)+" nm. What percentage of each absorbed photon's energy is re-emitted as light?",
+  return mcq("A fluorescent dye absorbs photons of wavelength "+gR(la)+" nm and re-emits photons of wavelength "+gR(le)+" nm. What percentage of each absorbed photon's energy is re-emitted as light?",
     F3(pct)+"%",
     [F3(100-pct)+"%",F3(le/la*100)+"%",F3((le-la)/la*100)+"%"],
-    "Photon energy is inversely proportional to wavelength, so the fraction of energy re-emitted is the absorbed wavelength divided by the emitted wavelength: "+gF(la)+" / "+gF(le)+" = "+iF(ratio)+". As a percentage: "+iF(ratio)+" \u00D7 100 = "+fmt(pct,2)+"%, which is "+F3(pct)+"% at three significant figures. The rest of the energy is lost as heat in the dye.",
+    "Photon energy is inversely proportional to wavelength, so the fraction of energy re-emitted is the absorbed wavelength divided by the emitted wavelength: "+gR(la)+" / "+gR(le)+" = "+iF(ratio)+". As a percentage: "+iF(ratio)+" \u00D7 100 = "+fmt(pct,2)+"%, which is "+F3(pct)+"% at three significant figures. The rest of the energy is lost as heat in the dye.",
     {la:la,le:le});
 });
 
@@ -4330,10 +4336,10 @@ E("u4-88-electron-wavelength",4,["PH12.8.8"],2,"gen",function(){
 E("u4-88-proton-wavelength",4,["PH12.8.8"],2,"gen",function(){
   var vk=sfR(rf(150,900),3);
   var lam=PHYS_H/(PHYS_MP*vk*1000);
-  return mcq("A proton travels at "+gF(vk)+" km/s. What is its de Broglie wavelength?",
+  return mcq("A proton travels at "+gR(vk)+" km/s. What is its de Broglie wavelength?",
     F3(lam)+" m",
     [F3(PHYS_H/(PHYS_ME*vk*1000))+" m",F3(PHYS_H/(PHYS_MP*vk))+" m",F3(lam/2)+" m"],
-    "Use \u03BB = h / (mv) with the proton mass, 1.67 \u00D7 10\u207B\u00B2\u2077 kg, and the speed converted to metres per second: "+gF(vk)+" km/s is "+fmt(vk*1000,0)+" m/s. The wavelength is "+F3(lam)+" m. Using the electron's much smaller mass, or forgetting the km/s conversion, each inflates the answer by a large factor.",
+    "Use \u03BB = h / (mv) with the proton mass, 1.67 \u00D7 10\u207B\u00B2\u2077 kg, and the speed converted to metres per second: "+gR(vk)+" km/s is "+fmt(vk*1000,0)+" m/s. The wavelength is "+F3(lam)+" m. Using the electron's much smaller mass, or forgetting the km/s conversion, each inflates the answer by a large factor.",
     {vk:vk});
 });
 
@@ -4345,7 +4351,7 @@ E("u4-88-accelerating-cr",4,["PH12.8.8"],2,"gen",function(){
   var vP=sfR(Math.sqrt(2*KE/PHYS_ME),4);
   var lam=PHYS_H/(PHYS_ME*vP)/1e-9;
   var ans=sfR(lam,3);
-  return numq("An electron is accelerated from rest through a potential difference of "+gF(V)+" V. Calculate its de Broglie wavelength after acceleration. Give your answer in nanometres (nm).",
+  return numq("An electron is accelerated from rest through a potential difference of "+gR(V)+" V. Calculate its de Broglie wavelength after acceleration. Give your answer in nanometres (nm).",
     ans,Math.max(0.02*Math.abs(ans),0.0005),
     "Step 1: the field hands the electron a kinetic energy of one electron charge times the voltage, which in joules is "+F3(KE)+" J. Step 2: from the kinetic energy, the speed is v = \u221A(2 \u00D7 KE / m), using the electron mass 9.11 \u00D7 10\u207B\u00B3\u00B9 kg; this gives v = "+iF(vP)+" m/s. Step 3: the de Broglie wavelength is \u03BB = h / (mv), computed from that speed: \u03BB = "+F3(lam)+" nm. Wavelengths this small, comparable to atomic spacings, are what make electron microscopes possible.",
     {V:V});

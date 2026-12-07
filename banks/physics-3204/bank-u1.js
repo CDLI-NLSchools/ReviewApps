@@ -81,7 +81,7 @@ E("u1-51-collinear-net",1,["PH12.5.1"],1,"gen",function(){
 E("u1-51-resultant-magnitude",1,["PH12.5.1"],2,"gen",function(){
   var a=ri(20,120), b=ri(20,120);
   var sum=a*a+b*b, R=Math.sqrt(sum), ans=sfR(R,3);
-  var qq3204 = numq("A hiker walks "+gF(a)+" m east and then "+gF(b)+" m north. What is the magnitude of the hiker's total displacement? Give your answer in m.",
+  var qq3204 = numq("A hiker walks "+gR(a)+" m east and then "+gR(b)+" m north. What is the magnitude of the hiker's total displacement? Give your answer in m.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
     "The two legs are perpendicular, so the displacement is the hypotenuse of a right triangle. Squaring the legs: "+(a*a)+" + "+(b*b)+" = "+sum+". Taking the square root of "+sum+" gives "+F3(R)+" m. The magnitude of the displacement is "+F3(ans)+" m.",
     {a:a,b:b}); qq3204.figure = p32figResultant2(a,b,"m"); return qq3204;
@@ -96,7 +96,7 @@ E("u1-51-avg-vel-vs-speed",1,["PH12.5.1"],2,"gen",function(){
   var seen={}; seen[key]=1;
   var raw=[meanSpeed,avgVel,s1];
   var opts=raw.map(function(d){var s=F3(d)+" km/h",k=0;while(seen[s]&&k<50){d=d*1.17+0.4;s=F3(d)+" km/h";k++;}seen[s]=1;return s;});
-  return mcq("A delivery van drives "+gF(d1)+" km east in "+t1+" min, then turns and drives "+gF(d2)+" km west in "+t2+" min. What is the average speed of the van for the whole trip?",
+  return mcq("A delivery van drives "+gR(d1)+" km east in "+t1+" min, then turns and drives "+gR(d2)+" km west in "+t2+" min. What is the average speed of the van for the whole trip?",
     key, opts,
     "Average speed uses the total distance travelled, not the displacement. Total distance: "+d1+" + "+d2+" = "+(d1+d2)+" km. Total time: "+(t1+t2)+" min, which is "+iF(T4)+" h. Average speed = "+(d1+d2)+" / "+iF(T4)+" = "+F3(avgSpeed)+" km/h. (The average velocity is smaller, "+F3(avgVel)+" km/h east, because the displacement is only "+(d1-d2)+" km.)",
     {d1:d1,t1:t1,d2:d2,t2:t2});
@@ -204,18 +204,18 @@ E("u1-53-river-resultant",1,["PH12.5.3"],2,"gen",function(){
 E("u1-53-crossing-time",1,["PH12.5.3"],2,"gen",function(){
   var w=ri(60,240), vb=ri(6,15)/2, vc=ri(2,8)/2;
   var t4=sfR(w/vb,4), ans=sfR(t4,3);
-  var qq3204 = numq("A river is "+gF(w)+" m wide and flows at "+gF(vc)+" m/s. A boat that travels at "+gF(vb)+" m/s in still water is pointed straight across the river. How long does the boat take to cross? Give your answer in s.",
+  var qq3204 = numq("A river is "+gR(w)+" m wide and flows at "+gF(vc)+" m/s. A boat that travels at "+gF(vb)+" m/s in still water is pointed straight across the river. How long does the boat take to cross? Give your answer in s.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
-    "Only the across-river component of the velocity shortens the crossing, and that component is the boat's full still-water speed of "+gF(vb)+" m/s. The current pushes the boat downstream but does not change the crossing time. t = "+gF(w)+" / "+gF(vb)+" = "+iF(t4)+" s. The crossing time is "+F3(ans)+" s.",
+    "Only the across-river component of the velocity shortens the crossing, and that component is the boat's full still-water speed of "+gF(vb)+" m/s. The current pushes the boat downstream but does not change the crossing time. t = "+gR(w)+" / "+gF(vb)+" = "+iF(t4)+" s. The crossing time is "+F3(ans)+" s.",
     {w:w,vb:vb,vc:vc}); qq3204.figure = p32figRiver(vb,vc,w,"time"); return qq3204;
 });
 
 E("u1-53-drift-cr",1,["PH12.5.3"],2,"gen",function(){
   var w=ri(70,260), vb=ri(6,15)/2, vc=ri(2,8)/2;
   var t4=sfR(w/vb,4), drift4=sfR(vc*t4,4), ans=sfR(drift4,3);
-  var qq3204 = numq("A boat that travels at "+gF(vb)+" m/s in still water is pointed straight across a river "+gF(w)+" m wide. The current flows at "+gF(vc)+" m/s. How far downstream from the point directly opposite the launch does the boat land? Give your answer in m.",
+  var qq3204 = numq("A boat that travels at "+gF(vb)+" m/s in still water is pointed straight across a river "+gR(w)+" m wide. The current flows at "+gF(vc)+" m/s. How far downstream from the point directly opposite the launch does the boat land? Give your answer in m.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
-    "First find the crossing time from the across-river motion: t = "+gF(w)+" / "+gF(vb)+" = "+iF(t4)+" s. During that whole time the current carries the boat downstream at "+gF(vc)+" m/s. Drift = "+gF(vc)+" × "+iF(t4)+" = "+iF(drift4)+" m. The boat lands "+F3(ans)+" m downstream.",
+    "First find the crossing time from the across-river motion: t = "+gR(w)+" / "+gF(vb)+" = "+iF(t4)+" s. During that whole time the current carries the boat downstream at "+gF(vc)+" m/s. Drift = "+gF(vc)+" × "+iF(t4)+" = "+iF(drift4)+" m. The boat lands "+F3(ans)+" m downstream.",
     {w:w,vb:vb,vc:vc}); qq3204.figure = p32figRiver(vb,vc,w,"drift"); return qq3204;
 });
 
@@ -234,7 +234,7 @@ E("u1-53-heading-cr",1,["PH12.5.3"],2,"gen",function(){
 E("u1-53-aircraft-ground",1,["PH12.5.3"],2,"gen",function(){
   var va=ri(150,260), vw=ri(20,70);
   var sum=va*va+vw*vw, R=Math.sqrt(sum);
-  var qq3204 = mcq("A plane flies with an airspeed of "+gF(va)+" km/h pointed due north. A wind blows toward the east at "+gF(vw)+" km/h. What is the plane's ground speed?",
+  var qq3204 = mcq("A plane flies with an airspeed of "+gR(va)+" km/h pointed due north. A wind blows toward the east at "+gF(vw)+" km/h. What is the plane's ground speed?",
     F3(R)+" km/h",
     [F3(va+vw)+" km/h", F3(va-vw)+" km/h", F3(Math.sqrt(va*va-vw*vw))+" km/h"],
     "The plane's velocity through the air and the wind's velocity are perpendicular, so the ground velocity is the hypotenuse of the velocity triangle. Squaring and adding: "+(va*va)+" + "+(vw*vw)+" = "+sum+", and the square root of "+sum+" is "+F3(R)+" km/h. The ground speed is "+F3(R)+" km/h.",
@@ -247,7 +247,7 @@ E("u1-53-aircraft-heading-cr",1,["PH12.5.3"],2,"gen",function(){
   var va=ri(160,280), vw=ri(25,85);
   var ratio4=sfR(vw/va,4), th=Math.asin(vw/va)*180/Math.PI, ans=sfR(th,3);
   var diff=va*va-vw*vw, vg=Math.sqrt(diff);
-  var qq3204 = numq("A pilot must fly due north over the ground. The plane's airspeed is "+gF(va)+" km/h and a wind blows toward the east at "+gF(vw)+" km/h. At what angle west of north must the plane be pointed? Give your answer in degrees.",
+  var qq3204 = numq("A pilot must fly due north over the ground. The plane's airspeed is "+gR(va)+" km/h and a wind blows toward the east at "+gF(vw)+" km/h. At what angle west of north must the plane be pointed? Give your answer in degrees.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
     "The plane must be pointed partly into the wind so that the westward component of its velocity through the air cancels the eastward wind. That component is va sin θ, so sin θ = "+vw+" / "+va+" = "+iF(ratio4)+". Taking the inverse sine gives θ = "+F3(th)+"°. The ground speed follows from Pythagoras: "+(va*va)+" - "+(vw*vw)+" = "+diff+", and the square root of "+diff+" is "+F3(vg)+" km/h. The plane must be pointed "+F3(ans)+"° west of north.",
     {va:va,vw:vw}); qq3204.figure = p32figAircraft(va,vw,"heading"); return qq3204;
@@ -257,7 +257,7 @@ E("u1-53-round-trip",1,["PH12.5.3"],2,"gen",function(){
   var d=ri(300,950), vb=ri(10,18)/2, vc=ri(2,6)/2;
   var down=sfR(vb+vc,4), up=sfR(vb-vc,4);
   var td=sfR(d/down,4), tu=sfR(d/up,4), tot=sfR(td+tu,4), ans=sfR(tot,3);
-  var qq3204 = numq("A patrol boat travels "+gF(d)+" m downstream and then returns "+gF(d)+" m upstream to its start. The boat's speed in still water is "+gF(vb)+" m/s and the current flows at "+gF(vc)+" m/s. What is the total time for the round trip? Give your answer in s.",
+  var qq3204 = numq("A patrol boat travels "+gR(d)+" m downstream and then returns "+gR(d)+" m upstream to its start. The boat's speed in still water is "+gF(vb)+" m/s and the current flows at "+gF(vc)+" m/s. What is the total time for the round trip? Give your answer in s.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
     "Downstream the current helps: "+gF(vb)+" + "+gF(vc)+" = "+gF(down)+" m/s, so the downstream leg takes "+fmt(d,0)+" / "+gF(down)+" = "+iF(td)+" s. Upstream the current opposes: "+gF(vb)+" - "+gF(vc)+" = "+gF(up)+" m/s, so the return leg takes "+fmt(d,0)+" / "+gF(up)+" = "+iF(tu)+" s. Total time: "+iF(td)+" + "+iF(tu)+" = "+iF(tot)+" s. The round trip takes "+F3(ans)+" s.",
     {d:d,vb:vb,vc:vc}); qq3204.figure = p32figRoundTrip(d,vb,vc); return qq3204;
@@ -392,9 +392,9 @@ E("u1-55-recoil",1,["PH12.5.5"],2,"gen",function(){
   if(sc==="rifle"){ mp=pick([0.020,0.025,0.030,0.040,0.050]); vp=ri(220,420); mg=ri(6,12)/2; thing="rifle"; proj="bullet"; }
   else { mp=ri(4,12); vp=ri(90,160); mg=ri(600,980); thing="cannon"; proj="shell"; }
   var p4=sfR(mp*vp,4), v4=sfR(p4/mg,4), ans=sfR(v4,3);
-  return numq("A "+thing+" of mass "+gF(mg)+" kg fires a "+proj+" of mass "+gF(mp)+" kg at "+gF(vp)+" m/s. The "+thing+" is free to recoil and starts from rest. What is the recoil speed of the "+thing+"? Give your answer in m/s.",
+  return numq("A "+thing+" of mass "+gR(mg)+" kg fires a "+proj+" of mass "+gR(mp)+" kg at "+gR(vp)+" m/s. The "+thing+" is free to recoil and starts from rest. What is the recoil speed of the "+thing+"? Give your answer in m/s.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
-    "The total momentum starts at zero, so the "+thing+"'s recoil momentum must equal the "+proj+"'s momentum in size. The "+proj+"'s momentum is "+gF(mp)+" × "+gF(vp)+" = "+iF(p4)+" kg·m/s. Recoil speed = "+iF(p4)+" / "+gF(mg)+" = "+iF(v4)+" m/s. The "+thing+" recoils at "+F3(ans)+" m/s, in the direction opposite to the "+proj+".",
+    "The total momentum starts at zero, so the "+thing+"'s recoil momentum must equal the "+proj+"'s momentum in size. The "+proj+"'s momentum is "+gR(mp)+" × "+gR(vp)+" = "+iF(p4)+" kg·m/s. Recoil speed = "+iF(p4)+" / "+gR(mg)+" = "+iF(v4)+" m/s. The "+thing+" recoils at "+F3(ans)+" m/s, in the direction opposite to the "+proj+".",
     {mp:mp,vp:vp,mg:mg});
 });
 

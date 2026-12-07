@@ -13,6 +13,12 @@ function sfF(x,sf){var r=sfR(x,sf);if(r===0)return "0."+"000".slice(0,Math.max(0
 function F3(x){return sfF(x,3);}
 function iF(x){return sfF(x,4);}
 function gF(x){for(var sf=3;sf<=5;sf++){if(Math.abs(sfR(x,sf)-x)<=Math.abs(x)*1e-9+1e-12)return sfF(x,sf);}return fmt(x);}
+/* Item 3 fix, Dec 7, 2026 (Jason's ruling): a given whose value is a whole
+   multiple of 10 from 100 to 990 prints in scientific notation at 3
+   figures (100 prints as 1.00 × 10²), so the print carries the 3 figures
+   the entry is built at instead of reading at 1 or 2 under the guide's
+   trailing-zero rule. Any other value prints exactly as gF prints it. */
+function gR(x){if(isFinite(x)&&x===Math.round(x)&&Math.abs(x)>=100&&Math.abs(x)<1000&&x%10===0)return sfF(x/100,3)+" \u00D7 10"+sfSup(2);return gF(x);}
 
 // Physics 3204 constants (data-sheet values, 3 sf house style)
 var PHYS_GRAV = 6.67e-11;   // N m^2/kg^2
@@ -722,6 +728,27 @@ function p32figPhoto(lamLabel,subLabel,showElectron){
   if(showElectron){s+=p32dot(206,128,5,FIG_ALT)+p32arrow(206,128,232,92,FIG_ALT,2.2)+p32t(240,84,"electron, ?",10,false,"start");}
   if(subLabel)s+=p32t(180,196,subLabel,10,false);
   return p32svg(340,206,s,"Photoelectric diagram: light of the drawn wavelength falls on a metal surface and electrons are emitted");
+}
+/* Photoelectric graph (Tranche 6, Nov 2026): maximum kinetic energy
+   against frequency for a metal of work function phi (eV, from the
+   draw). The line is KEmax = hf - phi: its intercept on the energy axis
+   is -phi, labelled with the draw's value because the stem states phi.
+   The threshold frequency, where the line crosses zero, is what the
+   attached questions ask for, so it is marked "?" and the axes carry no
+   scale: the crossing is drawn schematically and cannot be read off. */
+function p32figPhotoGraph(phi){
+  var OX=74,OY=140,s="";
+  s+=p32arrow(OX,196,OX,28,FIG_INK,1.8)+p32arrow(OX,OY,314,OY,FIG_INK,1.8);
+  s+=p32t(80,16,"maximum kinetic energy (eV)",11,true,"start");
+  s+=p32t(310,158,"frequency f",11,true,"end");
+  s+=p32line(OX,192,292,42,FIG_ACC,2.6);
+  s+=p32dot(150,OY,4,FIG_ALT);
+  s+=p32line(150,OY,150,166,FIG_INK,1.3,true);
+  s+=p32t(150,180,"f\u2080 = ?",11,true);
+  s+=p32t(OX-6,196,"-"+gF(phi)+" eV",10,false,"end");
+  s+=p32t(202,58,"KEmax = hf - \u03C6",11,false);
+  s+=p32t(314,214,"threshold marked ?, drawn schematically",9,false,"end");
+  return p32svg(340,222,s,"Photoelectric graph: maximum kinetic energy against frequency is a straight line whose intercept is minus the work function of the metal; the threshold frequency where the line crosses zero is marked as the unknown and is not drawn to scale");
 }
 function p32figStandingWave(n,label){
   var cx=168, cy=102, R=62, pts=[];

@@ -177,9 +177,9 @@ E("u2-61-scaling-cr",2,["PH12.6.1"],2,"gen",function(){
   var k=pick([2,3]);
   var F1=k===2?sfR(rf(40.0,220.0),3):sfR(rf(30.0,95.0),3);
   var ratio=k*k, F2_4=sfR(F1*ratio,4), ans=sfR(F2_4,3);
-  return numq("A car rounds a flat curve of fixed radius, and the road exerts a centripetal force of "+gF(F1)+" N on the car. The car then goes around the same curve at "+k+" times the speed. What centripetal force is required now? Give your answer in N.",
+  return numq("A car rounds a flat curve of fixed radius, and the road exerts a centripetal force of "+gR(F1)+" N on the car. The car then goes around the same curve at "+k+" times the speed. What centripetal force is required now? Give your answer in N.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
-    "Centripetal force is F = m v^2 / r, so with the mass and radius unchanged it varies with the square of the speed. The speed multiplier is "+k+", and the force multiplier is "+k+" × "+k+" = "+ratio+". The new force is "+gF(F1)+" × "+ratio+" = "+iF(F2_4)+" N. The required centripetal force is "+F3(ans)+" N.",
+    "Centripetal force is F = m v^2 / r, so with the mass and radius unchanged it varies with the square of the speed. The speed multiplier is "+k+", and the force multiplier is "+k+" × "+k+" = "+ratio+". The new force is "+gR(F1)+" × "+ratio+" = "+iF(F2_4)+" N. The required centripetal force is "+F3(ans)+" N.",
     {k:k,F1:F1});
 });
 
@@ -564,9 +564,9 @@ E("u2-63-judge",2,["PH12.6.3"],2,"var",varset([
 E("u2-64-torque-basic",2,["PH12.6.4"],1,"gen",function(){
   var F=sfR(rf(25.0,180.0),3), d=sfR(rf(0.15,0.55),3);
   var tau4=sfR(F*d,4), ans=sfR(tau4,3);
-  var qq3204 = numq("A mechanic pulls perpendicular to a wrench handle at a point "+gF(d)+" m from the centre of a bolt, with a force of "+gF(F)+" N. What torque does the mechanic apply to the bolt? Give your answer in N·m.",
+  var qq3204 = numq("A mechanic pulls perpendicular to a wrench handle at a point "+gF(d)+" m from the centre of a bolt, with a force of "+gR(F)+" N. What torque does the mechanic apply to the bolt? Give your answer in N·m.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
-    "Torque is the force multiplied by the lever arm when the force is applied perpendicular to the handle: "+gF(F)+" × "+gF(d)+" = "+iF(tau4)+" N·m. The torque applied to the bolt is "+F3(ans)+" N·m.",
+    "Torque is the force multiplied by the lever arm when the force is applied perpendicular to the handle: "+gR(F)+" × "+gF(d)+" = "+iF(tau4)+" N·m. The torque applied to the bolt is "+F3(ans)+" N·m.",
     {F:F,d:d}); qq3204.figure = p32figWrench(F,d,null); return qq3204;
 });
 
@@ -656,9 +656,9 @@ E("u2-64-angled-torque",2,["PH12.6.4"],2,"gen",function(){
   var F=sfR(rf(30.0,110.0),3), d=sfR(rf(0.25,0.60),3), phi=pick([35,40,50,55,65]), rad=phi*Math.PI/180;
   var sinR=sfR(Math.sin(rad),3);
   var prod4=sfR(F*d,4), tau4=sfR(prod4*sinR,4), ans=sfR(tau4,3);
-  var qq3204 = numq("A gardener pulls on a wrench handle of length "+gF(d)+" m with a force of "+gF(F)+" N. The force is applied at the end of the handle, at an angle of "+phi+" degrees to the handle. What is the torque about the bolt? Give your answer in N·m.",
+  var qq3204 = numq("A gardener pulls on a wrench handle of length "+gF(d)+" m with a force of "+gR(F)+" N. The force is applied at the end of the handle, at an angle of "+phi+" degrees to the handle. What is the torque about the bolt? Give your answer in N·m.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
-    "Only the component of the force perpendicular to the handle produces torque; the component along the handle just pulls along the wrench. The perpendicular component carries the sine of the angle to the handle. First, force times lever arm: "+gF(F)+" × "+gF(d)+" = "+iF(prod4)+" N·m. Then apply the sine factor: "+iF(prod4)+" × "+fmt(sinR,3)+" = "+iF(tau4)+" N·m. The torque about the bolt is "+F3(ans)+" N·m, less than it would be for a perpendicular pull at the same force.",
+    "Only the component of the force perpendicular to the handle produces torque; the component along the handle just pulls along the wrench. The perpendicular component carries the sine of the angle to the handle. First, force times lever arm: "+gR(F)+" × "+gF(d)+" = "+iF(prod4)+" N·m. Then apply the sine factor: "+iF(prod4)+" × "+fmt(sinR,3)+" = "+iF(tau4)+" N·m. The torque about the bolt is "+F3(ans)+" N·m, less than it would be for a perpendicular pull at the same force.",
     {F:F,d:d,phi:phi}); qq3204.figure = p32figWrench(F,d,phi); return qq3204;
 });
 

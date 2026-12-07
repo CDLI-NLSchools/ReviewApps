@@ -83,7 +83,7 @@ E("u4-81-energy-from-frequency",4,["PH12.8.1"],2,"gen",function(){
 E("u4-81-energy-from-wavelength",4,["PH12.8.1"],2,"gen",function(){
   var lam=sfR(rf(380,720),3);
   var E=PHYS_H*PHYS_C/(lam*1e-9);
-  return mcq("A photon has a wavelength of "+gF(lam)+" nm. What is the energy of the photon?",
+  return mcq("A photon has a wavelength of "+gR(lam)+" nm. What is the energy of the photon?",
     F3(E)+" J",
     [F3(2*E)+" J",F3(E/2)+" J",F3(PHYS_H*(lam*1e-9))+" J"],
     "The energy of a photon is E = hc / \u03BB. Convert the wavelength to metres first, then divide hc by it. The energy is "+F3(E)+" J. Doubling or halving the wavelength would halve or double the energy, and multiplying h by \u03BB instead of dividing hc by \u03BB gives a far smaller value, so those options are wrong.",
@@ -145,10 +145,10 @@ E("u4-82-work-function",4,["PH12.8.2"],2,"gen",function(){
   var phiJ=PHYS_H*PHYS_C/(lam0*1e-9);
   var phi=phiJ/PHYS_E;
   var ans=sfR(phi,3);
-  var qq3204 = numq("The threshold wavelength of a metal surface is "+gF(lam0)+" nm. Calculate the work function of the metal. Give your answer in electron volts (eV).",
+  var qq3204 = numq("The threshold wavelength of a metal surface is "+gR(lam0)+" nm. Calculate the work function of the metal. Give your answer in electron volts (eV).",
     ans,Math.max(0.02*Math.abs(ans),0.001),
     "The work function equals the energy of a photon at the threshold wavelength, \u03C6 = hc / \u03BB\u2080. Dividing hc by the threshold wavelength gives "+F3(phiJ)+" J, and dividing by 1.60 \u00D7 10\u207B\u00B9\u2079 J per eV converts this to electron volts. \u03C6 = "+F3(phi)+" eV.",
-    {lam0:lam0}); qq3204.figure = p32figPhoto("threshold "+gF(lam0)+" nm","work function ?",false); return qq3204;
+    {lam0:lam0}); qq3204.figure = p32figPhoto("threshold "+gR(lam0)+" nm","work function ?",false); return qq3204;
 });
 
 E("u4-82-max-ke",4,["PH12.8.2"],2,"gen",function(){
@@ -157,11 +157,11 @@ E("u4-82-max-ke",4,["PH12.8.2"],2,"gen",function(){
   var Ep=sfR(E,3);
   var phi=sfR(E*rf(0.45,0.72),3);
   var ke=Ep-phi;
-  var qq3204 = mcq("Light of wavelength "+gF(lam)+" nm shines on a metal whose work function is "+gF(phi)+" eV. What is the maximum kinetic energy of the emitted electrons?",
+  var qq3204 = mcq("Light of wavelength "+gR(lam)+" nm shines on a metal whose work function is "+gF(phi)+" eV. What is the maximum kinetic energy of the emitted electrons?",
     F3(ke)+" eV",
     [F3(Ep+phi)+" eV",F3(Ep)+" eV",F3(Ep-phi/2)+" eV"],
     "The photon energy is E = hc / \u03BB, which is "+F3(Ep)+" eV once the joules are divided by 1.60 \u00D7 10\u207B\u00B9\u2079 J per eV. Each electron must spend the work function escaping, so the maximum kinetic energy is "+gF(Ep)+" - "+gF(phi)+" = "+F3(ke)+" eV.",
-    {lam:lam,phi:phi}); qq3204.figure = p32figPhoto(gF(lam)+" nm","work function "+gF(phi)+" eV",true); return qq3204;
+    {lam:lam,phi:phi}); qq3204.figure = p32figPhoto(gR(lam)+" nm","work function "+gF(phi)+" eV",true); return qq3204;
 });
 
 E("u4-82-stopping-potential",4,["PH12.8.2"],2,"gen",function(){
@@ -171,10 +171,10 @@ E("u4-82-stopping-potential",4,["PH12.8.2"],2,"gen",function(){
   var phi=sfR(E*rf(0.40,0.70),3);
   var ke=Ep-phi;
   var ans=sfR(ke,3);
-  var qq3204 = numq("Light of wavelength "+gF(lam)+" nm shines on a metal whose work function is "+gF(phi)+" eV. What stopping potential is needed to halt the most energetic emitted electrons? Give your answer in volts (V).",
+  var qq3204 = numq("Light of wavelength "+gR(lam)+" nm shines on a metal whose work function is "+gF(phi)+" eV. What stopping potential is needed to halt the most energetic emitted electrons? Give your answer in volts (V).",
     ans,Math.max(0.02*Math.abs(ans),0.001),
     "The photon energy is E = hc / \u03BB = "+F3(Ep)+" eV. The maximum kinetic energy of the electrons is "+gF(Ep)+" - "+gF(phi)+" = "+F3(ke)+" eV. A stopping potential of V volts removes V eV of energy from each electron, so the stopping potential in volts has the same value as the maximum kinetic energy in electron volts. V = "+F3(ke)+" V.",
-    {lam:lam,phi:phi}); qq3204.figure = p32figPhoto(gF(lam)+" nm","work function "+gF(phi)+" eV",true); return qq3204;
+    {lam:lam,phi:phi}); qq3204.figure = p32figPhoto(gR(lam)+" nm","work function "+gF(phi)+" eV",true); return qq3204;
 });
 
 E("u4-82-threshold-frequency",4,["PH12.8.2"],2,"gen",function(){
@@ -229,10 +229,10 @@ E("u4-82-photoelectric-cr",4,["PH12.8.2"],2,"gen",function(){
   var phi=sfR((EJ/PHYS_E)*rf(0.55,0.80),3);
   var ke=Ep-phi;
   var ans=sfR(ke,3);
-  var qq3204 = numq("Ultraviolet light of wavelength "+gF(lam)+" nm falls on a metal surface whose work function is "+gF(phi)+" eV, and electrons are emitted. Calculate the stopping potential that would halt the most energetic of these electrons. Give your answer in volts (V).",
+  var qq3204 = numq("Ultraviolet light of wavelength "+gR(lam)+" nm falls on a metal surface whose work function is "+gF(phi)+" eV, and electrons are emitted. Calculate the stopping potential that would halt the most energetic of these electrons. Give your answer in volts (V).",
     ans,Math.max(0.02*Math.abs(ans),0.001),
     "Step 1: photon energy. E = hc / \u03BB gives "+F3(EJ)+" J. Step 2: convert to electron volts by dividing by 1.60 \u00D7 10\u207B\u00B9\u2079 J per eV: E = "+F3(Ep)+" eV. Step 3: the most energetic electron keeps whatever photon energy is left after paying the work function: "+gF(Ep)+" - "+gF(phi)+" = "+F3(ke)+" eV. Step 4: a stopping potential of V volts removes V eV from each electron, so the stopping potential is "+F3(ke)+" V.",
-    {lam:lam,phi:phi}); qq3204.figure = p32figPhoto(gF(lam)+" nm","work function "+gF(phi)+" eV",true); return qq3204;
+    {lam:lam,phi:phi}); qq3204.figure = p32figPhoto(gR(lam)+" nm","work function "+gF(phi)+" eV",true); return qq3204;
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. Threshold wavelength from h c over the work function, converted to joules first: one taught formula; the two-lamp story in the stem is never asked about.
@@ -243,10 +243,10 @@ E("u4-82-threshold-cr",4,["PH12.8.2"],2,"gen",function(){
   var lamA=sfR(lam0*rf(0.75,0.90),3);
   var lamB=sfR(lam0*rf(1.10,1.30),3);
   var ans=sfR(lam0,3);
-  var qq3204 = numq("A metal has a work function of "+gF(phi)+" eV. A technician tests two lamps on it: lamp A, emitting light of wavelength "+gF(lamA)+" nm, and lamp B, emitting light of wavelength "+gF(lamB)+" nm. Only one of the lamps produces a photocurrent. Calculate the threshold wavelength of the metal. Give your answer in nanometres (nm).",
+  var qq3204 = numq("A metal has a work function of "+gF(phi)+" eV. A technician tests two lamps on it: lamp A, emitting light of wavelength "+gR(lamA)+" nm, and lamp B, emitting light of wavelength "+gR(lamB)+" nm. Only one of the lamps produces a photocurrent. Calculate the threshold wavelength of the metal. Give your answer in nanometres (nm).",
     ans,Math.max(0.02*Math.abs(ans),0.01),
-    "At the threshold wavelength the photon energy exactly equals the work function, so \u03BB\u2080 = hc / \u03C6, with \u03C6 first converted to joules. This gives \u03BB\u2080 = "+F3(lam0)+" nm. Lamp A emits at "+gF(lamA)+" nm, which is shorter than the threshold wavelength, so its photons carry more than the work function and it produces the photocurrent. Lamp B emits at "+gF(lamB)+" nm, longer than the threshold wavelength, so its photons cannot free electrons at any intensity.",
-    {phi:phi}); qq3204.figure = p32figPhoto("lamp A "+gF(lamA)+" nm, lamp B "+gF(lamB)+" nm","threshold wavelength ?",false); return qq3204;
+    "At the threshold wavelength the photon energy exactly equals the work function, so \u03BB\u2080 = hc / \u03C6, with \u03C6 first converted to joules. This gives \u03BB\u2080 = "+F3(lam0)+" nm. Lamp A emits at "+gR(lamA)+" nm, which is shorter than the threshold wavelength, so its photons carry more than the work function and it produces the photocurrent. Lamp B emits at "+gR(lamB)+" nm, longer than the threshold wavelength, so its photons cannot free electrons at any intensity.",
+    {phi:phi}); qq3204.figure = p32figPhoto("lamp A "+gR(lamA)+" nm, lamp B "+gR(lamB)+" nm","threshold wavelength ?",false); return qq3204;
 });
 
 /* ---------- PH12.8.3 Compton effect ---------- */
@@ -662,10 +662,10 @@ E("u4-86-energy-account",4,["PH12.8.6"],2,"gen",function(){
   var le=sfR(la*rf(2.05,2.75),3);
   var ratio=sfR(la/le,4);
   var pct=ratio*100;
-  return mcq("A fluorescent dye absorbs photons of wavelength "+gF(la)+" nm and re-emits photons of wavelength "+gF(le)+" nm. What percentage of each absorbed photon's energy is re-emitted as light?",
+  return mcq("A fluorescent dye absorbs photons of wavelength "+gR(la)+" nm and re-emits photons of wavelength "+gR(le)+" nm. What percentage of each absorbed photon's energy is re-emitted as light?",
     F3(pct)+"%",
     [F3(100-pct)+"%",F3(le/la*100)+"%",F3((le-la)/la*100)+"%"],
-    "Photon energy is inversely proportional to wavelength, so the fraction of energy re-emitted is the absorbed wavelength divided by the emitted wavelength: "+gF(la)+" / "+gF(le)+" = "+iF(ratio)+". As a percentage: "+iF(ratio)+" \u00D7 100 = "+fmt(pct,2)+"%, which is "+F3(pct)+"% at three significant figures. The rest of the energy is lost as heat in the dye.",
+    "Photon energy is inversely proportional to wavelength, so the fraction of energy re-emitted is the absorbed wavelength divided by the emitted wavelength: "+gR(la)+" / "+gR(le)+" = "+iF(ratio)+". As a percentage: "+iF(ratio)+" \u00D7 100 = "+fmt(pct,2)+"%, which is "+F3(pct)+"% at three significant figures. The rest of the energy is lost as heat in the dye.",
     {la:la,le:le});
 });
 
@@ -820,10 +820,10 @@ E("u4-88-electron-wavelength",4,["PH12.8.8"],2,"gen",function(){
 E("u4-88-proton-wavelength",4,["PH12.8.8"],2,"gen",function(){
   var vk=sfR(rf(150,900),3);
   var lam=PHYS_H/(PHYS_MP*vk*1000);
-  return mcq("A proton travels at "+gF(vk)+" km/s. What is its de Broglie wavelength?",
+  return mcq("A proton travels at "+gR(vk)+" km/s. What is its de Broglie wavelength?",
     F3(lam)+" m",
     [F3(PHYS_H/(PHYS_ME*vk*1000))+" m",F3(PHYS_H/(PHYS_MP*vk))+" m",F3(lam/2)+" m"],
-    "Use \u03BB = h / (mv) with the proton mass, 1.67 \u00D7 10\u207B\u00B2\u2077 kg, and the speed converted to metres per second: "+gF(vk)+" km/s is "+fmt(vk*1000,0)+" m/s. The wavelength is "+F3(lam)+" m. Using the electron's much smaller mass, or forgetting the km/s conversion, each inflates the answer by a large factor.",
+    "Use \u03BB = h / (mv) with the proton mass, 1.67 \u00D7 10\u207B\u00B2\u2077 kg, and the speed converted to metres per second: "+gR(vk)+" km/s is "+fmt(vk*1000,0)+" m/s. The wavelength is "+F3(lam)+" m. Using the electron's much smaller mass, or forgetting the km/s conversion, each inflates the answer by a large factor.",
     {vk:vk});
 });
 
@@ -835,7 +835,7 @@ E("u4-88-accelerating-cr",4,["PH12.8.8"],2,"gen",function(){
   var vP=sfR(Math.sqrt(2*KE/PHYS_ME),4);
   var lam=PHYS_H/(PHYS_ME*vP)/1e-9;
   var ans=sfR(lam,3);
-  return numq("An electron is accelerated from rest through a potential difference of "+gF(V)+" V. Calculate its de Broglie wavelength after acceleration. Give your answer in nanometres (nm).",
+  return numq("An electron is accelerated from rest through a potential difference of "+gR(V)+" V. Calculate its de Broglie wavelength after acceleration. Give your answer in nanometres (nm).",
     ans,Math.max(0.02*Math.abs(ans),0.0005),
     "Step 1: the field hands the electron a kinetic energy of one electron charge times the voltage, which in joules is "+F3(KE)+" J. Step 2: from the kinetic energy, the speed is v = \u221A(2 \u00D7 KE / m), using the electron mass 9.11 \u00D7 10\u207B\u00B3\u00B9 kg; this gives v = "+iF(vP)+" m/s. Step 3: the de Broglie wavelength is \u03BB = h / (mv), computed from that speed: \u03BB = "+F3(lam)+" nm. Wavelengths this small, comparable to atomic spacings, are what make electron microscopes possible.",
     {V:V});

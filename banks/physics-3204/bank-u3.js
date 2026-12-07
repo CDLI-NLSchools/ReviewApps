@@ -150,10 +150,10 @@ E("u3-71-field-altitude", 3, ["PH12.7.1"], 2, "gen", function(){
   var gSurf = F3(PHYS_GRAV * Me / (Re * Re)) + " N/kg";
   var gHalf = F3(g / 2) + " N/kg";
   var gNoSq = F3(PHYS_GRAV * Me / r) + " N/kg";
-  var qq3204 = mcq("Earth has mass " + gF(Me) + " kg and radius " + gF(Re) + " m. A satellite orbits " + hKm + " km above the surface. What is the gravitational field strength at the satellite?",
+  var qq3204 = mcq("Earth has mass " + gF(Me) + " kg and radius " + gF(Re) + " m. A satellite orbits " + gR(hKm) + " km above the surface. What is the gravitational field strength at the satellite?",
     key, [gSurf, gHalf, gNoSq],
     "Field strength is measured from the centre of Earth, so the distance is the radius plus the altitude: r = " + gF(Re) + " m + " + gF(h) + " m = " + iF(r) + " m. Then g = GM/r\u00B2 gives " + key + ". Using the surface radius alone would give the surface value " + gSurf + ", which ignores the altitude. The field strength at the satellite is " + key + ".",
-    {hKm: hKm}); qq3204.figure = p32figOrbit("altitude "+hKm+" km","Earth"); return qq3204;
+    {hKm: hKm}); qq3204.figure = p32figOrbit("altitude "+gR(hKm)+" km","Earth"); return qq3204;
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. g = G M over r squared rearranged once for r, then the answer expressed in Earth radii: one inversion of the taught field formula.
@@ -278,7 +278,7 @@ E("u3-72-satellite-speed", 3, ["PH12.7.2"], 2, "gen", function(){
   var r = Re + altKm * 1000;
   var v = Math.sqrt(PHYS_GRAV * Me / r);
   var ans = sfR(v, 3);
-  var qq3204 = numq("A satellite is in a circular orbit " + altKm + " km above Earth's surface. Earth has mass " + gF(Me) + " kg and radius " + gF(Re) + " m. Calculate the satellite's orbital speed. Give your answer in m/s.",
+  var qq3204 = numq("A satellite is in a circular orbit " + gR(altKm) + " km above Earth's surface. Earth has mass " + gF(Me) + " kg and radius " + gF(Re) + " m. Calculate the satellite's orbital speed. Give your answer in m/s.",
     ans, Math.max(0.02 * Math.abs(ans), 1e-9),
     "Gravity provides the centripetal force, which gives v = \u221A(GM/r) for a circular orbit. The orbit radius is measured from Earth's centre: r = " + gF(Re) + " m + " + gF(altKm * 1000) + " m = " + iF(r) + " m. Dividing GM by this radius and taking the square root gives v = " + F3(ans) + " m/s. The orbital speed is " + F3(ans) + " m/s.",
     {altKm: altKm}); qq3204.figure = p32figOrbit("altitude "+altKm+" km","Earth"); return qq3204;
@@ -290,7 +290,7 @@ E("u3-72-orbit-period", 3, ["PH12.7.2"], 2, "gen", function(){
   var r = Re + altKm * 1000;
   var T = 2 * Math.PI * Math.sqrt(r * r * r / (PHYS_GRAV * Me));
   var ans = sfR(T, 3);
-  var qq3204 = numq("A weather satellite is in a circular orbit " + altKm + " km above Earth's surface. Earth has mass " + gF(Me) + " kg and radius " + gF(Re) + " m. Calculate the satellite's orbital period. Give your answer in s.",
+  var qq3204 = numq("A weather satellite is in a circular orbit " + gR(altKm) + " km above Earth's surface. Earth has mass " + gF(Me) + " kg and radius " + gF(Re) + " m. Calculate the satellite's orbital period. Give your answer in s.",
     ans, Math.max(0.02 * Math.abs(ans), 1e-9),
     "For a circular orbit, T = 2\u03C0\u221A(r\u00B3/GM). Step 1: the orbit radius from Earth's centre is r = " + gF(Re) + " m + " + gF(altKm * 1000) + " m = " + iF(r) + " m. Step 2: cube the radius to get r\u00B3 and divide by GM, keeping the powers of ten in words to avoid errors. Step 3: take the square root and multiply by 2\u03C0. The period is T = " + F3(ans) + " s, about " + F3(T / 60) + " min. The orbital period is " + F3(ans) + " s.",
     {altKm: altKm}); qq3204.figure = p32figOrbit("altitude "+altKm+" km","Earth"); return qq3204;
@@ -327,9 +327,9 @@ E("u3-72-force-altitude-ratio", 3, ["PH12.7.2"], 2, "gen", function(){
   var altKm = pick([1000, 2000, 3180, 6380]);
   var ratio = Math.pow(Re / (Re + altKm * 1000), 2);
   var key = F3(w * ratio) + " N";
-  return mcq("A supply capsule weighs " + gF(w) + " N at Earth's surface. It is raised to an altitude of " + altKm + " km, which is " + fmt(altKm * 1000 / Re, 2) + " Earth radii above the surface (Earth's radius is " + gF(Re) + " m). What is the gravitational force on the capsule at that altitude?",
+  return mcq("A supply capsule weighs " + gR(w) + " N at Earth's surface. It is raised to an altitude of " + altKm + " km, which is " + fmt(altKm * 1000 / Re, 2) + " Earth radii above the surface (Earth's radius is " + gF(Re) + " m). What is the gravitational force on the capsule at that altitude?",
     key, [F3(w) + " N", F3(w * Re / (Re + altKm * 1000)) + " N", F3(w * ratio / 2) + " N"],
-    "The force falls with the square of the distance from Earth's centre. At the surface the distance is one radius; at altitude it is " + gF(Re) + " m + " + gF(altKm * 1000) + " m = " + iF(Re + altKm * 1000) + " m. The ratio of forces is (R/(R + h))\u00B2 = " + iF(ratio) + ", so the force is " + gF(w) + " N \u00D7 " + iF(ratio) + " = " + F3(w * ratio) + " N. Using the unsquared ratio is the common error. The gravitational force at altitude is " + key + ".",
+    "The force falls with the square of the distance from Earth's centre. At the surface the distance is one radius; at altitude it is " + gF(Re) + " m + " + gF(altKm * 1000) + " m = " + iF(Re + altKm * 1000) + " m. The ratio of forces is (R/(R + h))\u00B2 = " + iF(ratio) + ", so the force is " + gR(w) + " N \u00D7 " + iF(ratio) + " = " + F3(w * ratio) + " N. Using the unsquared ratio is the common error. The gravitational force at altitude is " + key + ".",
     {w: w, altKm: altKm});
 });
 
@@ -668,9 +668,9 @@ E("u3-75-work-potential", 3, ["PH12.7.5"], 2, "gen", function(){
   var Q = sfR(rf(0.500, 8.00), 3);
   var V = W / Q;
   var ans = sfR(V, 3);
-  return numq("A battery does " + gF(W) + " J of work moving " + gF(Q) + " C of charge from one terminal to the other. Calculate the potential difference between the terminals. Give your answer in V.",
+  return numq("A battery does " + gR(W) + " J of work moving " + gF(Q) + " C of charge from one terminal to the other. Calculate the potential difference between the terminals. Give your answer in V.",
     ans, Math.max(0.02 * Math.abs(ans), 1e-9),
-    "Potential difference is work per unit charge: V = W/Q. So V = " + gF(W) + " J \u00F7 " + gF(Q) + " C = " + F3(ans) + " V. Each coulomb of charge gains " + F3(ans) + " J of energy crossing this battery. The potential difference is " + F3(ans) + " V.",
+    "Potential difference is work per unit charge: V = W/Q. So V = " + gR(W) + " J \u00F7 " + gF(Q) + " C = " + F3(ans) + " V. Each coulomb of charge gains " + F3(ans) + " J of energy crossing this battery. The potential difference is " + F3(ans) + " V.",
     {W: W, Q: Q});
 });
 
@@ -1592,8 +1592,8 @@ E("u3-710-lift-motor", 3, ["PH12.7.10"], 2, "gen", function(){
   var Pmech = m * PHYS_G * v;
   var I = Pmech / V;
   var ans = sfR(I, 3);
-  return numq("An electric hoist motor connected to a " + V + " V supply lifts a crate of mass " + gF(m) + " kg at a steady " + gF(v) + " m/s. Treat the motor as ideal, so all the electrical power becomes lifting power. Calculate the current the motor draws. Give your answer in A.",
+  return numq("An electric hoist motor connected to a " + V + " V supply lifts a crate of mass " + gR(m) + " kg at a steady " + gF(v) + " m/s. Treat the motor as ideal, so all the electrical power becomes lifting power. Calculate the current the motor draws. Give your answer in A.",
     ans, Math.max(0.02 * Math.abs(ans), 1e-9),
-    "Equate the mechanical power needed to the electrical power supplied. Step 1: the lifting power is the rate of gain of potential energy: P = mgv = " + gF(m) + " kg \u00D7 9.8 m/s\u00B2 \u00D7 " + gF(v) + " m/s = " + iF(Pmech) + " W. Step 2: electrical power is P = VI, so I = P/V = " + iF(Pmech) + " W \u00F7 " + V + " V = " + F3(ans) + " A. A real motor would draw more, because some power is lost as heat. The current drawn is " + F3(ans) + " A.",
+    "Equate the mechanical power needed to the electrical power supplied. Step 1: the lifting power is the rate of gain of potential energy: P = mgv = " + gR(m) + " kg \u00D7 9.8 m/s\u00B2 \u00D7 " + gF(v) + " m/s = " + iF(Pmech) + " W. Step 2: electrical power is P = VI, so I = P/V = " + iF(Pmech) + " W \u00F7 " + V + " V = " + F3(ans) + " A. A real motor would draw more, because some power is lost as heat. The current drawn is " + F3(ans) + " A.",
     {V: V, m: m, v: v});
 });
