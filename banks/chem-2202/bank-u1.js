@@ -646,7 +646,8 @@ E("u1-58-mass-to-gas-volume",1,["5.8"],2,"gen",function(){
     {eq:"2NaHCO\u2083 \u2192 Na\u2082CO\u2083 + H\u2082O + CO\u2082",A:{f:"NaHCO\u2083",m:CHEM_AM.Na+CHEM_AM.H+CHEM_AM.C+3*CHEM_AM.O,c:2},G:{f:"CO\u2082",c:1}}
   ];
   var r=pick(rxns),massA=ri(10,1500)/10,nA=sfR(massA/r.A.m,4),nG=sfR(nA*r.G.c/r.A.c,4),rawAns=nG*22.7;
-  var leastSf=sfStr(gR(massA)),ans=sfR(rawAns,leastSf);
+  /* Jason, Dec 7, 2026 (Avogadro ruling reversed): data-sheet values count at their printed figures, so the 22.7 L/mol molar volume (3 figures) caps this key at 3. */
+  var leastSf=Math.min(sfStr(gR(massA)),3),ans=sfR(rawAns,leastSf);
   return numq("For the reaction "+r.eq+", what volume of "+r.G.f+" gas at STP is produced from "+gR(massA)+" g of "+r.A.f+"? Give your answer in L.",ans,Math.max(0.05,ans*0.02,sfTol(ans,leastSf)),"Change the given mass to moles: "+gR(massA)+" g / "+fmtF(r.A.m,2)+" g/mol = "+sfF(nA,leastSf+1)+" mol of "+r.A.f+". Apply the mole ratio: "+sfF(nA,leastSf+1)+" \u00D7 ("+r.G.c+" / "+r.A.c+") = "+sfF(nG,leastSf+1)+" mol of "+r.G.f+". Change moles of gas to volume at STP: "+sfF(nG,leastSf+1)+" \u00D7 22.7 L/mol = <b>"+sfK(rawAns,leastSf)+" L</b>.",{eq:r.eq,massA:massA});
 });
 
