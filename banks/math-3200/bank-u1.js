@@ -31,6 +31,28 @@
 // BIMODAL: u1-constant-leading=b
 // BIMODAL: u1-sketch-features=b
 // BIMODAL: u1-multiplicity-statements=b
+// Level 2 depth build, December 4, 2026: eight entries
+// (u1-divide-missing-term, u1-zeros-to-function, u1-polynomial-sets,
+// u1-graph-roles, u1-end-rules-pair, u1-features-from-equation,
+// u1-model-return-level, u1-equation-quartic-graph) lifting the
+// fragile Unit 1 codes 3.5, 3.6, 3.7, 3.8, 3.11, 3.12 and 3.13 and
+// the Level 2 gap code 3.1 to depth at least 2 with a Level 2 carrier.
+// CRMARKS: u1-divide-missing-term=2
+// CRMARKS: u1-zeros-to-function=2
+// CRMARKS: u1-polynomial-sets=2
+// CRMARKS: u1-graph-roles=2
+// CRMARKS: u1-end-rules-pair=2
+// CRMARKS: u1-features-from-equation=2
+// CRMARKS: u1-model-return-level=2
+// CRMARKS: u1-equation-quartic-graph=2
+// BIMODAL: u1-divide-missing-term=b
+// BIMODAL: u1-zeros-to-function=b
+// BIMODAL: u1-polynomial-sets=b
+// BIMODAL: u1-graph-roles=b
+// BIMODAL: u1-end-rules-pair=b
+// BIMODAL: u1-features-from-equation=b
+// BIMODAL: u1-model-return-level=a
+// BIMODAL: u1-equation-quartic-graph=b
 /* ================= Unit 1: Polynomial Functions ================= */
 /* ================= Unit 1: Polynomial Functions (MA3200.3.1 to 3.13) =================
    Tranche 1, mid scope. All stems, contexts and values are original.
@@ -132,6 +154,7 @@ function balDp(keyStr,ds){
   return ds.map(function(s,i){return padTo(s,best[i]);});
 }
 
+// LEVELBASIS: u1-divide-quotient=taught procedure, multi-step
 E("u1-divide-quotient",1,["3.2"],2,"gen",function(){
   var att=0, cf, a, sy;
   while(att<200){
@@ -156,6 +179,7 @@ E("u1-divide-quotient",1,["3.2"],2,"gen",function(){
 });
 
 /* ---------- 3.3: remainder from the remainder theorem (L1) ---------- */
+// LEVELBASIS: u1-remainder-value=one cued step
 E("u1-remainder-value",1,["3.3"],1,"gen",function(){
   var deg=pick([3,3,4]), cf=[], i;
   cf.push(pick([1,2,3,4,-2,-3]));
@@ -171,6 +195,7 @@ E("u1-remainder-value",1,["3.3"],1,"gen",function(){
 });
 
 /* ---------- 3.6: identify a polynomial function (L1) ---------- */
+// LEVELBASIS: u1-identify-polynomial=direct recall
 E("u1-identify-polynomial",1,["3.6"],1,"gen",function(){
   var form=ri(1,4), correct, why;
   if(form===1){ var cf=[pick([1,2,3,-2]), ri(-8,8), ri(-8,8), ri(-9,9)]; if(ri(0,1)) cf.push(ri(-9,9));
@@ -198,6 +223,7 @@ E("u1-identify-polynomial",1,["3.6"],1,"gen",function(){
 });
 
 /* ---------- 3.8: end behaviour from an equation (L1) ---------- */
+// LEVELBASIS: u1-end-behaviour=direct recall
 E("u1-end-behaviour",1,["3.8"],1,"gen",function(){
   var deg=ri(1,6), cf=[pick([-5,-4,-3,-2,-1,1,2,3,4,5])], i;
   for(i=1;i<=deg;i++) cf.push(ri(-9,9));
@@ -220,6 +246,7 @@ E("u1-end-behaviour",1,["3.8"],1,"gen",function(){
 });
 
 /* ---------- 3.1: how synthetic division relates to long division (L2, var) ---------- */
+// LEVELBASIS: u1-synthetic-relation=recognition test
 E("u1-synthetic-relation",1,["3.1"],1,"var",varset([
   function(){
     var a=pick([-3,-2,2,3]);
@@ -271,6 +298,7 @@ E("u1-synthetic-relation",1,["3.1"],1,"var",varset([
 ]));
 
 /* ---------- 3.2: full division result for a quartic (L2) ---------- */
+// LEVELBASIS: u1-divide-result=taught procedure, multi-step
 E("u1-divide-result",1,["3.2"],2,"gen",function(){
   var att=0, cf, a, sy;
   while(att<200){
@@ -296,6 +324,7 @@ E("u1-divide-result",1,["3.2"],2,"gen",function(){
 });
 
 /* ---------- 3.3: remainder theorem gives a point on the graph (L2) ---------- */
+// LEVELBASIS: u1-remainder-point=one cued step
 E("u1-remainder-point",1,["3.3"],1,"gen",function(){
   var att=0, cf, a, R;
   while(att<200){
@@ -314,6 +343,7 @@ E("u1-remainder-point",1,["3.3"],1,"gen",function(){
 });
 
 /* ---------- 3.4: which binomial is a factor (L2) ---------- */
+// LEVELBASIS: u1-which-factor=taught procedure, multi-step
 E("u1-which-factor",1,["3.4"],2,"gen",function(){
   var att=0, roots, rk, s, t, lead;
   while(att<200){
@@ -344,6 +374,7 @@ E("u1-which-factor",1,["3.4"],2,"gen",function(){
 });
 
 /* ---------- 3.4: find a coefficient from a known factor (L2) ---------- */
+// LEVELBASIS: u1-find-coefficient=taught procedure, multi-step
 E("u1-find-coefficient",1,["3.4"],2,"gen",function(){
   var vals=[-5,-4,-3,-2,-1,1,2,3,4,5];
   var trip=shuffle(vals).slice(0,3), a=trip[0], s=trip[1], t=trip[2];
@@ -363,6 +394,7 @@ E("u1-find-coefficient",1,["3.4"],2,"gen",function(){
 });
 
 /* ---------- 3.5: zeros from factored form (L2) ---------- */
+// LEVELBASIS: u1-zeros-from-factors=one cued step
 E("u1-zeros-from-factors",1,["3.5"],1,"gen",function(){
   var att=0, roots, lead, S0, S1, S2, S3;
   function setS(arr){ var c=arr.slice().sort(function(x,y){ return x-y; }); return "\\(\\{"+c.join(", ")+"\\}\\)"; }
@@ -392,6 +424,7 @@ E("u1-zeros-from-factors",1,["3.5"],1,"gen",function(){
 });
 
 /* ---------- 3.9: zeros, roots and intercepts are the same values (L2) ---------- */
+// LEVELBASIS: u1-zeros-roots-intercepts=direct recall
 E("u1-zeros-roots-intercepts",1,["3.9"],1,"gen",function(){
   var roots=shuffle([-5,-4,-3,-2,-1,1,2,3,4,5]).slice(0,3).sort(function(x,y){ return x-y; });
   var list=roots.join(", "), nlist=roots.map(function(r){ return -r; }).join(", ");
@@ -406,6 +439,7 @@ E("u1-zeros-roots-intercepts",1,["3.9"],1,"gen",function(){
 });
 
 /* ---------- 3.7: roles of the constant term and leading coefficient (L2) ---------- */
+// LEVELBASIS: u1-constant-leading=direct recall
 E("u1-constant-leading",1,["3.7"],1,"gen",function(){
   var att=0, deg, cf, a, d0, m;
   while(att<200){
@@ -427,6 +461,7 @@ E("u1-constant-leading",1,["3.7"],1,"gen",function(){
 });
 
 /* ---------- 3.10: multiplicity behaviour read from a graph (L2) ---------- */
+// LEVELBASIS: u1-multiplicity-graph=one cued step
 E("u1-multiplicity-graph",1,["3.10"],1,"gen",function(){
   var pair=shuffle([-4,-3,-2,-1,1,2,3,4]).slice(0,2), rd=pair[0], rs=pair[1];
   var a=pick([1,-1]);
@@ -446,6 +481,7 @@ E("u1-multiplicity-graph",1,["3.10"],1,"gen",function(){
 });
 
 /* ---------- 3.11: match a feature list to a graph (L2) ---------- */
+// LEVELBASIS: u1-sketch-features=taught procedure, multi-step
 E("u1-sketch-features",1,["3.11"],2,"gen",function(){
   var roots=shuffle([-4,-3,-2,-1,1,2,3,4]).slice(0,3).sort(function(x,y){ return x-y; });
   var a=pick([1,2,-1,-2]);
@@ -467,7 +503,8 @@ E("u1-sketch-features",1,["3.11"],2,"gen",function(){
 });
 
 /* ---------- 3.10: multiplicity statements from factored form (L3) ---------- */
-E("u1-multiplicity-statements",1,["3.10"],3,"gen",function(){
+// LEVELBASIS: u1-multiplicity-statements=taught procedure, multi-step
+E("u1-multiplicity-statements",1,["3.10"],2,"gen",function(){
   var pair=shuffle([-5,-4,-3,-2,-1,1,2,3,4,5]).slice(0,2), p=pair[0], qq=pair[1];
   var a=pick([1,-1]);
   var TOUCH="touches the x-axis and turns around", FLAT="flattens out and then crosses the x-axis", CROSS="crosses the x-axis";
@@ -480,7 +517,8 @@ E("u1-multiplicity-statements",1,["3.10"],3,"gen",function(){
 });
 
 /* ---------- 3.2 and 3.3: diagnose a synthetic division sign error (L3) ---------- */
-E("u1-error-synthetic",1,["3.2","3.3"],3,"gen",function(){
+// LEVELBASIS: u1-error-synthetic=taught procedure, multi-step
+E("u1-error-synthetic",1,["3.2","3.3"],2,"gen",function(){
   var att=0, cf, a, R, SR, c0;
   while(att<200){
     att++;
@@ -501,7 +539,8 @@ E("u1-error-synthetic",1,["3.2","3.3"],3,"gen",function(){
 });
 
 /* ---------- 3.12: modelling with polynomial functions (L3, var) ---------- */
-E("u1-modelling",1,["3.12"],3,"var",varset([
+// LEVELBASIS: u1-modelling=taught procedure, multi-step
+E("u1-modelling",1,["3.12"],2,"var",varset([
   function(){
     return mcq("An open-top box is made from a rectangular sheet of cardboard that is 36 cm long and 24 cm wide. A square of side \\(x\\) cm is cut from each corner and the sides are folded up. Which expression gives the <b>volume</b>, in cubic centimetres, of the box?",
       "\\(x(36 - 2x)(24 - 2x)\\)",
@@ -530,7 +569,8 @@ E("u1-modelling",1,["3.12"],3,"var",varset([
 ]));
 
 /* ---------- 3.13: equation of a cubic from its graph (L3) ---------- */
-E("u1-equation-from-graph",1,["3.13"],3,"gen",function(){
+// LEVELBASIS: u1-equation-from-graph=indicator-named taught procedure
+E("u1-equation-from-graph",1,["3.13"],2,"gen",function(){
   var att=0, roots, a, cf, y0, flipRoot;
   while(att<200){
     att++;
@@ -561,6 +601,7 @@ E("u1-equation-from-graph",1,["3.13"],3,"gen",function(){
 });
 
 /* ---------- Unit-test pool fix, Nov 9, 2026: two Level 2 CR entries (3 and 2 marks). The Unit 1 Level 2 CR pool held only 2-mark entries, so the 9-mark and 8-mark remainders behind the 5 and 6 Level 3 picks could not form. ---------- */
+// LEVELBASIS: u1-largest-zero-cr=taught procedure, multi-step
 E("u1-largest-zero-cr",1,["3.4","3.9"],2,"gen",function(){
   var roots=shuffle([-5,-4,-3,-2,-1,1,2,3,4,5]).slice(0,3);
   var given=roots[0], cf=u1FromRoots(1,roots.map(function(r){return [r,1];}));
@@ -573,7 +614,9 @@ E("u1-largest-zero-cr",1,["3.4","3.9"],2,"gen",function(){
     {roots:roots});
 });
 /* Math span fix (Nov 21, 2026): bold answer restatements in this file's solutions moved outside the TeX spans (a tag inside a span defeats KaTeX auto-render and shows raw TeX); guarded by tests/gate-mathspan.js. */
-E("u1-tableau-step-cr",1,["3.1"],2,"gen",function(){
+// LEVEL AUDIT 2026-11-25: retagged 2 to 1 (one cued multiply-and-add step inside a started tableau). See Level-Audit-Math-3200-2026-11-25.md.
+// LEVELBASIS: u1-tableau-step-cr=one cued step
+E("u1-tableau-step-cr",1,["3.1"],1,"gen",function(){
   var cf=[1,ri(-6,6),ri(-9,9),ri(-9,9)], a=pick([-4,-3,-2,-1,1,2,3,4]);
   var b1=cf[1]+a*cf[0], b2=cf[2]+a*b1;
   return numq("When \\(P(x) = "+u1PolyS(cf)+"\\) is divided by \\("+u1FacS(a)+"\\) using synthetic division, the bottom row of the setup starts \\("+cf[0]+", "+b1+", \\ldots\\) What is the <b>next entry</b> in the bottom row?",
@@ -581,4 +624,245 @@ E("u1-tableau-step-cr",1,["3.1"],2,"gen",function(){
     "In synthetic division, each bottom-row entry is multiplied by \\("+a+"\\) and added to the next coefficient. The full setup is:"+u1Tableau(cf,a)+
     "The second entry is \\("+cf[1]+" + ("+a+")("+cf[0]+") = "+b1+"\\). Multiplying it by \\("+a+"\\) and adding the next coefficient gives \\("+cf[2]+" + ("+a+")("+b1+") = \\)<b>"+b2+"</b>.",
     {cf:cf,a:a});
+});
+
+/* ================= Level 2 depth build, December 4, 2026 =================
+   Eight entries, one per targeted code: 3.1 (no Level 2 carrier at
+   depth 2) and the fragile codes 3.5, 3.6, 3.7, 3.8, 3.11, 3.12, 3.13.
+   u1OptLen and u1LenOK support the option length discipline for the
+   two entries whose option lengths vary structurally (the quotient
+   entry, where one distractor is a degree lower, and the sets entry,
+   where members vary in size): generation retries until the key is
+   not uniquely longest or shortest beyond 15 percent rendered length,
+   the same balancing intent as balDp above. */
+function u1OptLen(s){
+  var t=s.replace(/\\\(|\\\)/g," ");
+  t=t.replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g,"$1/$2");
+  t=t.replace(/\\sqrt\{([^{}]*)\}/g,"R$1");
+  t=t.replace(/\\sin/g,"sin").replace(/\\left/g,"").replace(/\\right/g,"");
+  t=t.replace(/\\[a-zA-Z]+/g,"");
+  t=t.replace(/[{}$^]/g,"");
+  return t.replace(/\s+/g," ").trim().length;
+}
+function u1LenOK(keyS, disS){
+  var kl=u1OptLen(keyS), others=disS.map(u1OptLen);
+  if(others.every(function(o){ return o<kl; }) && kl>1.15*Math.max.apply(null,others)) return false;
+  if(others.every(function(o){ return o>kl; }) && Math.min.apply(null,others)>1.15*kl) return false;
+  return true;
+}
+
+/* ---------- 3.1: synthetic division when a term is missing (L2) ---------- */
+// LEVELBASIS: u1-divide-missing-term=taught procedure, multi-step
+E("u1-divide-missing-term",1,["3.1"],2,"gen",function(){
+  var att=0, cf, a, sy, key, dMiss, dSign, dFold, missIdx=1;
+  while(att<300){
+    att++;
+    cf=[pick([1,1,2,-1]), ri(-8,8), ri(-8,8), ri(-8,8), ri(-8,8)];
+    missIdx=pick([1,2]);
+    cf[missIdx]=0;
+    if(cf.some(function(c,i){ return i!==0 && i!==missIdx && c===0; })) continue;
+    a=pick([-3,-2,-1,1,2,3]);
+    sy=u1Synth(cf,a);
+    key=u1PolyS(sy.q);
+    var short=cf.filter(function(c,i){ return i!==missIdx; });
+    dMiss=u1PolyS(u1Synth(short,a).q);
+    dSign=u1PolyS(u1Synth(cf,-a).q);
+    var q2=sy.q.slice(); q2[3]+=sy.r;
+    dFold=u1PolyS(q2);
+    if(key!==dMiss && key!==dSign && key!==dFold && dMiss!==dSign && dMiss!==dFold && dSign!==dFold &&
+       u1LenOK("\\("+key+"\\)", ["\\("+dMiss+"\\)", "\\("+dSign+"\\)", "\\("+dFold+"\\)"])) break;
+  }
+  var termName=(missIdx===1?"\\(x^3\\)":"\\(x^2\\)");
+  return mcq("When \\(P(x) = "+u1PolyS(cf)+"\\) is divided by \\("+u1FacS(a)+"\\) using synthetic division, what is the <b>quotient</b>?",
+    "\\("+key+"\\)",
+    ["\\("+dMiss+"\\)", "\\("+dSign+"\\)", "\\("+dFold+"\\)"],
+    "Synthetic division is long division written with the coefficients alone, so every power of \\(x\\) must keep its place: the missing "+termName+" term is entered as a coefficient of 0, just as long division leaves a gap for it. With \\("+a+"\\) at the left:"+
+    u1Tableau(cf,a)+
+    "The bottom row, before the remainder \\("+sy.r+"\\), gives the quotient coefficients \\("+sy.q.join(", ")+"\\). So the quotient is <b>\\("+key+"\\)</b>.",
+    {cf:cf, a:a, miss:missIdx});
+});
+
+/* ---------- 3.5: build the function from its zeros (L2) ---------- */
+// LEVELBASIS: u1-zeros-to-function=taught procedure, multi-step
+E("u1-zeros-to-function",1,["3.5"],2,"gen",function(){
+  var roots=shuffle([-5,-4,-3,-2,-1,1,2,3,4,5]).slice(0,3).sort(function(x,y){ return x-y; });
+  var a=pick([2,3,-2]);
+  function form(lead, rs){ return "\\(f(x) = "+u1FactoredS(lead, rs.map(function(r){ return [r,1]; }))+"\\)"; }
+  var key=form(a, roots);
+  var neg=roots.map(function(r){ return -r; });
+  var flipIdx=roots.findIndex(function(r){ return roots.indexOf(-r)<0; });
+  var flipped=roots.slice(); flipped[flipIdx]=-flipped[flipIdx];
+  return mcq("A polynomial function has zeros "+roots.join(", ")+" and leading coefficient "+a+". Which function is it?",
+    key,
+    [form(a, neg), form(1, roots), form(a, flipped)],
+    "A zero \\(r\\) of a polynomial function corresponds to a linear factor \\((x - r)\\): the factor takes the value zero exactly where the function does. So the zeros "+roots.join(", ")+" give the factors "+roots.map(function(r){ return u1FacS(r); }).join(", ")+", and the leading coefficient \\("+a+"\\) multiplies the whole product. So the function is <b>"+key+"</b>.",
+    {roots:roots, a:a});
+});
+
+/* ---------- 3.6: the set containing only polynomial functions (L2) ---------- */
+// LEVELBASIS: u1-polynomial-sets=taught procedure, multi-step
+E("u1-polynomial-sets",1,["3.6"],2,"gen",function(){
+  function polyOf(kind){
+    if(kind===1){ return u1PolyS([pick([1,2,3,-2]), ri(-8,8), ri(-9,9)]); }
+    if(kind===2){ return u1PolyS([pick([1,2,-1]), ri(-7,7), ri(-8,8), ri(-9,9)]); }
+    if(kind===3){ var r1=ri(-4,4), r2=ri(-4,4); while(r2===r1) r2=ri(-4,4); return u1FactoredS(pick([1,2,-1]),[[r1,1],[r2,1]]); }
+    if(kind===4){ return "\\frac{1}{2}x + "+ri(2,9); }
+    if(kind===5){ return ""+ri(3,20); }
+    if(kind===6){ return "x^2 - "+ri(2,9)+"x + "+ri(1,9); }
+    return pick([2,3,4])+"x^3 - "+ri(2,9);
+  }
+  function impOf(kind){
+    var b=ri(2,9);
+    if(kind===1) return {s:ri(2,6)+"\\sqrt{x} - "+b, r:"a square root of the variable"};
+    if(kind===2) return {s:"\\frac{"+ri(2,9)+"}{x} + "+b, r:"the variable in a denominator"};
+    if(kind===3) return {s:ri(2,6)+"^x", r:"the variable in an exponent"};
+    if(kind===4) return {s:"x^{-2} + "+b+"x", r:"a negative exponent on the variable"};
+    if(kind===5) return {s:"\\left|x - "+b+"\\right|", r:"an absolute value, which no polynomial can reproduce"};
+    if(kind===6) return {s:"\\sin x + "+b, r:"a trigonometric function of the variable"};
+    return {s:"\\frac{x + "+b+"}{x - "+ri(1,6)+"}", r:"a ratio of two polynomials, not a single polynomial"};
+  }
+  var used={}, keyMembers=null, fillers=null, ims=null;
+  function fresh(kind){ for(var t=0;t<80;t++){ var s=polyOf(kind); if(!used[s]){ used[s]=1; return s; } } return null; }
+  keyMembers=[fresh(3), fresh(2), fresh(1)];
+  fillers=[]; var fk=[1,2,4,5,6,7];
+  for(var k=0;k<6;k++){ var f=fresh(fk[k]); if(f===null){ fillers=null; break; } fillers.push(f); }
+  ims=[]; var usedI={}, ik=shuffle([1,2,3,4,5,6,7]).slice(0,3);
+  for(var k2=0;k2<3;k2++){ var o=null; for(var t2=0;t2<80;t2++){ var cand=impOf(ik[k2]); if(!usedI[cand.s]){ usedI[cand.s]=1; o=cand; break; } } if(o===null){ ims=null; break; } ims.push(o); }
+  if(keyMembers.some(function(s){ return s===null; }) || fillers===null || ims===null){
+    keyMembers=["(x - 2)(x + 3)", "2x^3 - x + 5", "x^2 - 4x + 3"];
+    fillers=["3x + 7", "\\frac{1}{2}x + 4", "11", "x^2 - 6x + 2", "4x^3 - 5", "2x^2 + x - 8"];
+    ims=[{s:"3\\sqrt{x} - 2", r:"a square root of the variable"}, {s:"5^x", r:"the variable in an exponent"}, {s:"\\frac{4}{x} + 3", r:"the variable in a denominator"}];
+  }
+  function setStr(m){ return "\\(f(x) = "+m[0]+"\\), \\(g(x) = "+m[1]+"\\), \\(h(x) = "+m[2]+"\\)"; }
+  var polyAll=keyMembers.concat(fillers);
+  var keySet=null, disSets=null;
+  for(var att2=0; att2<80; att2++){
+    var pool=shuffle(polyAll.slice());
+    var ks=setStr(shuffle(pool.slice(0,3)));
+    var ds=[];
+    for(var k3=0;k3<3;k3++){
+      ds.push(setStr(shuffle([pool[3+2*k3], pool[4+2*k3], ims[k3].s])));
+    }
+    keySet=ks; disSets=ds;
+    if(u1LenOK(ks, ds)) break;
+  }
+  return mcq("Which set contains <b>only</b> polynomial functions?",
+    keySet, disSets,
+    "A polynomial function is built from terms where the variable appears only with whole-number exponents: no roots of the variable, no variable in a denominator, and no variable in an exponent. Three of the sets each contain one function that fails this test: \\("+ims[0].s+"\\) has "+ims[0].r+"; \\("+ims[1].s+"\\) has "+ims[1].r+"; and \\("+ims[2].s+"\\) has "+ims[2].r+". In the remaining set, every function is a sum of terms with whole-number exponents on the variable (a function written in factored form expands to such a sum), so all three are polynomial functions. So the set containing only polynomial functions is <b>"+keySet+"</b>.",
+    {poly:polyAll, imp:ims.map(function(o){ return o.s; })});
+});
+
+/* ---------- 3.7: constant term and leading coefficient read from a graph (L2) ---------- */
+// LEVELBASIS: u1-graph-roles=taught procedure, multi-step
+E("u1-graph-roles",1,["3.7"],2,"gen",function(){
+  var att=0, roots, a, cf, y0;
+  while(att<300){
+    att++;
+    roots=shuffle([-4,-3,-2,-1,1,2,3,4]).slice(0,3).sort(function(x,y){ return x-y; });
+    a=pick([1,2,-1,-2]);
+    cf=u1FromRoots(a, roots.map(function(r){ return [r,1]; }));
+    y0=u1EvalC(cf,0);
+    if(y0!==roots[2] && -y0!==roots[2]) break;
+  }
+  var signWord=(a>0?"positive":"negative"), wsign=(a>0?"negative":"positive");
+  function stmt(ct, sw){ return "The constant term is "+ct+", and the leading coefficient is "+sw+"."; }
+  var key=stmt(y0, signWord);
+  var fn=function(x){ return u1EvalC(cf,x); };
+  var q=mcq("The graph of a cubic function \\(f\\) is shown. Which statement about the equation of \\(f\\) is <b>correct</b>?",
+    key,
+    [stmt(-y0, signWord), stmt(y0, wsign), stmt(roots[2], signWord)],
+    "The constant term of the equation is the value of the function at \\(x = 0\\), which is where the graph crosses the y-axis. The marked point shows the graph crossing there at \\((0, "+y0+")\\), so the constant term is \\("+y0+"\\). The leading coefficient is read from the end behaviour of the graph: "+u1EndClause(3,a)+", and for a cubic that happens exactly when the leading coefficient is "+signWord+". So the correct statement is: <b>"+key+"</b>",
+    {roots:roots, a:a, y0:y0});
+  q.figure=u1Plot(fn, roots[0]-3, roots[2]+3, {points:[[0,y0],[roots[0],0],[roots[1],0],[roots[2],0]]});
+  return q;
+});
+
+/* ---------- 3.8: the general end behaviour rules applied to a pair (L2) ---------- */
+// LEVELBASIS: u1-end-rules-pair=taught procedure, multi-step
+E("u1-end-rules-pair",1,["3.8"],2,"gen",function(){
+  function clause(deg, s){
+    if(deg%2===1) return s>0 ? "the left end falls and the right end rises" : "the left end rises and the right end falls";
+    return s>0 ? "the left end rises and the right end rises" : "the left end falls and the right end falls";
+  }
+  var sigs=shuffle([[1,1],[1,-1],[0,1],[0,-1]]).slice(0,2);
+  var d1=sigs[0][0]===1 ? pick([3,5]) : pick([4,6]);
+  var d2=sigs[1][0]===1 ? pick([3,5]) : pick([4,6]);
+  var s1=sigs[0][1], s2=sigs[1][1];
+  var c1=clause(d1,s1), c2=clause(d2,s2), c1f=clause(d1,-s1), c2f=clause(d2,-s2);
+  function stmt(x, y){ return "For \\(f\\): "+x+"; for \\(g\\): "+y+"."; }
+  var key=stmt(c1, c2);
+  return mcq("Function \\(f\\) has degree "+d1+" and a "+(s1>0?"positive":"negative")+" leading coefficient. Function \\(g\\) has degree "+d2+" and a "+(s2>0?"positive":"negative")+" leading coefficient. Which statement describes the <b>end behaviour</b> of both functions?",
+    key,
+    [stmt(c1f, c2), stmt(c1, c2f), stmt(c1f, c2f)],
+    "The general rule: the degree decides whether the two ends agree or disagree (an odd degree sends them in opposite directions, an even degree sends them the same way), and the sign of the leading coefficient decides which way they go. For \\(f\\) (degree "+d1+", "+(s1>0?"positive":"negative")+" leading coefficient), "+c1+". For \\(g\\) (degree "+d2+", "+(s2>0?"positive":"negative")+" leading coefficient), "+c2+". So the correct statement is: <b>"+key+"</b>",
+    {d1:d1, s1:s1, d2:d2, s2:s2});
+});
+
+/* ---------- 3.11: features of the sketch read from the equation (L2) ---------- */
+// LEVELBASIS: u1-features-from-equation=taught procedure, multi-step
+E("u1-features-from-equation",1,["3.11"],2,"gen",function(){
+  var roots=shuffle([-4,-3,-2,-1,1,2,3,4]).slice(0,3).sort(function(x,y){ return x-y; });
+  var a=pick([1,2,-1,-2]);
+  var cf=u1FromRoots(a, roots.map(function(r){ return [r,1]; }));
+  var y0=u1EvalC(cf,0);
+  var clause=u1EndClause(3,a), wclause=u1EndClause(3,-a);
+  function feat(rs, yv, cl){ return "x-intercepts: "+rs.join(", ")+"; y-intercept: "+yv+"; end behaviour: "+cl; }
+  var flipIdx=roots.findIndex(function(r){ return roots.indexOf(-r)<0; });
+  var flipped=roots.slice(); flipped[flipIdx]=-flipped[flipIdx];
+  flipped.sort(function(x,y){ return x-y; });
+  var key=feat(roots, y0, clause);
+  return mcq("A student is about to sketch the graph of \\(f(x) = "+u1FactoredS(a, roots.map(function(r){ return [r,1]; }))+"\\). Which list of <b>features</b> will the sketch have?",
+    key,
+    [feat(roots, -y0, clause), feat(roots, y0, wclause), feat(flipped, y0, clause)],
+    "The x-intercepts come from the factors: setting each factor equal to zero gives \\(x = "+roots.join(", ")+"\\) in turn. The y-intercept is the value at \\(x = 0\\): substituting, \\(f(0) = "+a+"("+roots.map(function(r){ return -r; }).join(")(")+") = "+y0+"\\). The degree is 3, which is odd, and the leading coefficient \\("+a+"\\) is "+(a>0?"positive":"negative")+", so "+clause+". So the features are <b>"+key+"</b>.",
+    {roots:roots, a:a, y0:y0});
+});
+
+/* ---------- 3.12: a model returning to its starting level (L2) ---------- */
+// LEVELBASIS: u1-model-return-level=taught procedure, multi-step
+E("u1-model-return-level",1,["3.12"],2,"gen",function(){
+  var skins=[
+    {intro:"The population of a town, in hundreds,", time:"years after 2020", levelRef:"the 2020 level", qty:"population"},
+    {intro:"The membership of a recreation club,", time:"years after the club opened", levelRef:"the opening level", qty:"membership"},
+    {intro:"The number of visitors to a provincial park, in thousands,", time:"years after 2020", levelRef:"the 2020 level", qty:"number of visitors"}
+  ];
+  var att=0, r, s, C;
+  while(att<300){
+    att++;
+    r=ri(2,8); s=ri(2,8);
+    if(r!==s && s!==2*r && r!==2*s) break;
+  }
+  C=pick([24,30,36,40,48,60]);
+  var sk=pick(skins);
+  var cf=[1, s-r, -r*s, C];
+  return mcq(sk.intro+" is modelled by \\(P(x) = "+u1PolyS(cf)+"\\) where \\(x\\) is the number of "+sk.time+". After how many years does the "+sk.qty+" first return to "+sk.levelRef+"?",
+    ""+r,
+    [""+s, ""+(r+s), ""+Math.abs(r-s)],
+    "The "+sk.levelRef+" is the value of the model at \\(x = 0\\), its constant term: \\("+C+"\\). The "+sk.qty+" returns to that level when \\(P(x) = "+C+"\\):"+
+    "\\[ \\begin{aligned} "+u1PolyS(cf)+" &= "+C+" \\\\ "+u1PolyS([1, s-r, -r*s, 0])+" &= 0 \\\\ "+u1FactoredS(1,[[0,1],[r,1],[-s,1]])+" &= 0 \\end{aligned} \\]"+
+    "So \\(x = 0\\), \\(x = "+r+"\\) or \\(x = "+(-s)+"\\). The root \\(x = 0\\) is the start itself, and \\(x = "+(-s)+"\\) falls before the start, outside the time the model describes. The first return is at \\(x = "+r+"\\), so the "+sk.qty+" first returns to "+sk.levelRef+" after <b>"+r+" years</b>.",
+    {r:r, s:s, C:C});
+});
+
+/* ---------- 3.13: equation of a quartic from its graph, one zero repeated (L2) ---------- */
+// LEVELBASIS: u1-equation-quartic-graph=taught procedure, multi-step
+E("u1-equation-quartic-graph",1,["3.13"],2,"gen",function(){
+  var trip=shuffle([-4,-3,-2,-1,1,2,3,4]).slice(0,3);
+  var rd=trip[0], rs=trip[1], rt=trip[2];
+  var a=pick([1,2,-1,-2]);
+  var cf=u1FromRoots(a, [[rd,2],[rs,1],[rt,1]]);
+  var y0=u1EvalC(cf,0);
+  var fn=function(x){ return u1EvalC(cf,x); };
+  function form(lead, list){ return "\\(f(x) = "+u1FactoredS(lead, list)+"\\)"; }
+  var key=form(a, [[rd,2],[rs,1],[rt,1]]);
+  var lo=Math.min(rd,rs,rt), hi=Math.max(rd,rs,rt);
+  var q=mcq("The graph of a polynomial function is shown. It touches the x-axis at \\(x = "+rd+"\\), crosses the x-axis at \\(x = "+rs+"\\) and \\(x = "+rt+"\\), and passes through the marked point \\((0, "+y0+")\\). Which <b>equation</b> defines the function?",
+    key,
+    [form(a, [[rd,1],[rs,1],[rt,1]]), form(-a, [[rd,2],[rs,1],[rt,1]]), form(a, [[rs,2],[rd,1],[rt,1]])],
+    "Each x-intercept gives a linear factor. The graph touches the x-axis at \\(x = "+rd+"\\) and turns around there, so the factor "+u1FacS(rd)+" is repeated: it appears with multiplicity 2. The graph crosses at \\(x = "+rs+"\\) and \\(x = "+rt+"\\), so "+u1FacS(rs)+" and "+u1FacS(rt)+" each appear once. The equation has the form \\(f(x) = a"+u1FactoredS(1,[[rd,2],[rs,1],[rt,1]])+"\\). Use the marked point \\((0, "+y0+")\\) to find \\(a\\):"+
+    "\\[ \\begin{aligned} "+y0+" &= a("+(-rd)+")^2("+(-rs)+")("+(-rt)+") \\\\ &= "+(rd*rd*(-rs)*(-rt))+"a \\\\ a &= "+a+" \\end{aligned} \\]"+
+    "So the equation is <b>"+key+"</b>.",
+    {rd:rd, rs:rs, rt:rt, a:a, y0:y0});
+  q.figure=u1Plot(fn, lo-3, hi+3, {points:[[0,y0],[rd,0],[rs,0],[rt,0]]});
+  return q;
 });
