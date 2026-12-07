@@ -16,8 +16,8 @@ E("br-b1-avg-speed",5,["B.1"],1,"gen",function(){
   var d=ri(60,480),t=pick([4,5,6,8,10,12,15,16,20,24]);
   var ctx=pick(["A school bus travels","A cyclist rides","A ferry crosses a harbour sailing","A hiker walks","A delivery van drives","A runner covers"]);
   var vRaw=d/t,vP=sfR(vRaw,4);
-  var leastSf=Math.min(sfStr(gF(d)),sfStr(gF(t))),ans=sfR(vP,leastSf);
-  return numq(ctx+" a distance of "+gF(d)+" m in "+gF(t)+" s at a steady speed. Calculate the speed. Give your answer in m/s.",
+  var leastSf=Math.min(sfStr(gR(d)),sfStr(gF(t))),ans=sfR(vP,leastSf);
+  return numq(ctx+" a distance of "+gR(d)+" m in "+gF(t)+" s at a steady speed. Calculate the speed. Give your answer in m/s.",
     ans,Math.max(0.02*Math.abs(ans),0.05,sfTol(ans,leastSf)),
     "Speed is distance divided by time: "+sfF(d,leastSf+1)+" / "+sfF(t,leastSf+1)+" = "+sfF(vP,leastSf+1)+" m/s. The speed is <b>"+sfK(vRaw,leastSf)+" m/s</b>.",{d:d,t:t});
 });
@@ -26,9 +26,9 @@ E("br-b1-time-distance",5,["B.1"],2,"gen",function(){
   var f=pick(["time","distance"]);
   if(f==="time"){
     var v=pick([3,4,5,6,8,10,12]),t=ri(6,40),d=v*t,ans=t;
-    var leastSfT=Math.min(sfStr(gF(v)),sfStr(gF(d))),keyStrT=(sfR(t,leastSfT)===t?sfK(t,leastSfT):String(t));
+    var leastSfT=Math.min(sfStr(gF(v)),sfStr(gR(d))),keyStrT=(sfR(t,leastSfT)===t?sfK(t,leastSfT):String(t));
     var ctx=pick(["A cyclist rides at a steady","A hiker walks at a steady","A boat moves at a steady","A runner keeps a steady"]);
-    return numq(ctx+" speed of "+gF(v)+" m/s for a trip of "+gF(d)+" m. Calculate the time the trip takes. Give your answer in s.",
+    return numq(ctx+" speed of "+gF(v)+" m/s for a trip of "+gR(d)+" m. Calculate the time the trip takes. Give your answer in s.",
       ans,Math.max(0.02*Math.abs(ans),0.05),
       "Rearrange the speed relation to solve for time: time is distance divided by speed: "+sfF(d,leastSfT+1)+" / "+sfF(v,leastSfT+1)+" = "+sfF(t,leastSfT+1)+" s. The trip takes <b>"+keyStrT+" s</b>.",{v:v,t:t,d:d});
   }

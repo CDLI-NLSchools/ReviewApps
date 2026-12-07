@@ -19,6 +19,12 @@ function sfF(x,sf){var r=sfR(x,sf);if(r===0)return "0."+"000".slice(0,Math.max(0
 function F3(x){return sfF(x,3);}
 function iF(x){return sfF(x,4);}
 function gF(x){for(var sf=3;sf<=5;sf++){if(Math.abs(sfR(x,sf)-x)<=Math.abs(x)*1e-9+1e-12)return sfF(x,sf);}return fmt(x);}
+/* Item 3 fix, Dec 7, 2026 (Jason's ruling): a given whose value is a whole
+   multiple of 10 from 100 to 990 prints in scientific notation at 3
+   figures (100 prints as 1.00 × 10²), so the print carries the 3 figures
+   the entry is built at instead of reading at 1 or 2 under the guide's
+   trailing-zero rule. Any other value prints exactly as gF prints it. */
+function gR(x){if(isFinite(x)&&x===Math.round(x)&&Math.abs(x)>=100&&Math.abs(x)<1000&&x%10===0)return sfF(x/100,3)+" \u00D7 10"+sfSup(2);return gF(x);}
 // Sig-fig pass, Dec 7, 2026: sfStr counts the significant figures of a
 // printed given string under the guide's rules (trailing zeros are
 // significant only when the number shows a decimal point); sfK prints a
@@ -563,11 +569,11 @@ E("u1-51-avg-velocity",1,["PH11.5.1"],2,"gen",function(){
   var d=pick([48,60,72,84,96,108,120]),t=pick([6,8,10,12]);
   var subj=pick(["A snowmobile","A delivery van","A ferry in a narrow channel","A cyclist","A tour boat","A school bus"]);
   var v=sfR(d/t,4);
-  var q=mcq("Take east as positive. "+subj+" travels in a straight line and its displacement is "+gF(d)+" m east in "+gF(t)+" s. What is its average velocity?",
+  var q=mcq("Take east as positive. "+subj+" travels in a straight line and its displacement is "+gR(d)+" m east in "+gF(t)+" s. What is its average velocity?",
     F3(v)+" m/s east",
     [F3(d*t)+" m/s east",F3(v)+" m/s west",F3(sfR(v/2,4))+" m/s east"],
     "Average velocity is displacement divided by time, and it keeps the direction of the displacement: "+iF(d)+" / "+iF(t)+" = "+iF(v)+" m/s. The average velocity is <b>"+F3(v)+" m/s east</b>. Multiplying instead of dividing, halving the value, or pointing it west are the errors in the other options.",{d:d,t:t});
-    q.figure=p22Collinear([{v:d,t:gF(d)+" m east"}],"east","west");return q;
+    q.figure=p22Collinear([{v:d,t:gR(d)+" m east"}],"east","west");return q;
 });
 
 E("u1-51-convert-speed",1,["PH11.5.1"],1,"gen",function(){
@@ -861,21 +867,21 @@ E("u1-53-relative-concept",1,["PH11.5.3"],1,"gen",function(){
 E("u1-53-same-direction",1,["PH11.5.3"],2,"gen",function(){
   var closing=pick([2,3,4,5]),t=ri(8,25),vs=ri(6,14);
   var vf=vs+closing,gap=closing*t,ans=t;
-  var leastSf=Math.min(sfStr(gF(vf)),sfStr(gF(vs)),sfStr(gF(gap))),keyStr=(sfR(t,leastSf)===t?sfK(t,leastSf):String(t));
-  var q=numq("Two delivery vans travel east on the same straight highway. The van behind is moving at "+gF(vf)+" m/s and the van ahead is moving at "+gF(vs)+" m/s, and the gap between them is "+gF(gap)+" m. Calculate how long it takes the van behind to catch up to the van ahead, assuming both hold their speeds. Give your answer in s.",
+  var leastSf=Math.min(sfStr(gF(vf)),sfStr(gF(vs)),sfStr(gR(gap))),keyStr=(sfR(t,leastSf)===t?sfK(t,leastSf):String(t));
+  var q=numq("Two delivery vans travel east on the same straight highway. The van behind is moving at "+gF(vf)+" m/s and the van ahead is moving at "+gF(vs)+" m/s, and the gap between them is "+gR(gap)+" m. Calculate how long it takes the van behind to catch up to the van ahead, assuming both hold their speeds. Give your answer in s.",
     ans,Math.max(0.02*Math.abs(ans),0.05),
     "Because the vans move in the same direction, the gap closes at the difference of their speeds: "+sfF(vf,leastSf+1)+" - "+sfF(vs,leastSf+1)+" = "+sfF(closing,leastSf+1)+" m/s. The time to close the gap is the gap divided by the closing speed: "+sfF(gap,leastSf+1)+" / "+sfF(closing,leastSf+1)+" = "+sfF(t,leastSf+1)+" s. The time to catch up is <b>"+keyStr+" s</b>.",{vf:vf,vs:vs,gap:gap});
-    q.figure=p22VecLanes([{v:vf,east:true,t:"van behind: "+gF(vf)+" m/s east, gap "+gF(gap)+" m"},{v:vs,east:true,t:"van ahead: "+gF(vs)+" m/s east"}]);return q;
+    q.figure=p22VecLanes([{v:vf,east:true,t:"van behind: "+gF(vf)+" m/s east, gap "+gR(gap)+" m"},{v:vs,east:true,t:"van ahead: "+gF(vs)+" m/s east"}]);return q;
 });
 
 E("u1-53-opposite",1,["PH11.5.3"],2,"gen",function(){
   var v1=ri(3,8),v2=ri(3,8); if(v2===v1)v2=v1+1;
   var tMeet=ri(6,20),closing=v1+v2,sep=closing*tMeet,mx=Math.max(v1,v2),diff=Math.abs(v1-v2);
-  var q=mcq("Two hikers start "+gF(sep)+" m apart on a straight trail and walk directly toward each other, one at "+gF(v1)+" m/s and the other at "+gF(v2)+" m/s. How long before they meet?",
+  var q=mcq("Two hikers start "+gR(sep)+" m apart on a straight trail and walk directly toward each other, one at "+gF(v1)+" m/s and the other at "+gF(v2)+" m/s. How long before they meet?",
     F3(tMeet)+" s",
     [F3(sfR(sep/mx,4))+" s",F3(sfR(sep/diff,4))+" s",F3(tMeet)+" min"],
     "Because the hikers move toward each other, the gap closes at the sum of their speeds: "+iF(v1)+" + "+iF(v2)+" = "+iF(closing)+" m/s. The time to meet is the separation divided by the closing speed: "+iF(sep)+" / "+iF(closing)+" = "+iF(tMeet)+" s. They meet after <b>"+F3(tMeet)+" s</b>. Using only one speed, or the difference of the speeds, would be the right method for other setups, not for motion toward each other.",{v1:v1,v2:v2,sep:sep});
-    q.figure=p22VecLanes([{v:v1,east:true,t:"hiker 1: "+gF(v1)+" m/s, separation "+gF(sep)+" m"},{v:v2,east:false,t:"hiker 2: "+gF(v2)+" m/s, toward hiker 1"}]);return q;
+    q.figure=p22VecLanes([{v:v1,east:true,t:"hiker 1: "+gF(v1)+" m/s, separation "+gR(sep)+" m"},{v:v2,east:false,t:"hiker 2: "+gF(v2)+" m/s, toward hiker 1"}]);return q;
 });
 
 E("u1-53-boat-speed",1,["PH11.5.3"],2,"gen",function(){
@@ -895,10 +901,10 @@ E("u1-53-boat-speed",1,["PH11.5.3"],2,"gen",function(){
 E("u1-53-plane-wind",1,["PH11.5.3"],2,"gen",function(){
   var ground=pick([42,45,48,50,54,56,60]),t=ri(2,6),w=pick([8,10,12,15]),head=Math.random()<0.5;
   var va=head?ground+w:ground-w,dist=ground*t,ans=t;
-  var leastSf=Math.min(sfStr(gF(va)),sfStr(gF(dist)),sfStr(gF(w)));
+  var leastSf=Math.min(sfStr(gF(va)),sfStr(gR(dist)),sfStr(gF(w)));
   var windWord=head?"a headwind, blowing against the plane":"a tailwind, blowing from behind the plane";
   var sol=head?("A headwind reduces the ground speed: "+sfF(va,leastSf+1)+" - "+sfF(w,leastSf+1)+" = "+sfF(ground,leastSf+1)+" km/h. The flight time is the distance divided by the ground speed: "+sfF(dist,leastSf+1)+" / "+sfF(ground,leastSf+1)+" = "+sfF(t,leastSf+1)+" h. The flight time is <b>"+sfK(t,leastSf)+" hours</b>."):("A tailwind adds to the ground speed: "+sfF(va,leastSf+1)+" + "+sfF(w,leastSf+1)+" = "+sfF(ground,leastSf+1)+" km/h. The flight time is the distance divided by the ground speed: "+sfF(dist,leastSf+1)+" / "+sfF(ground,leastSf+1)+" = "+sfF(t,leastSf+1)+" h. The flight time is <b>"+sfK(t,leastSf)+" hours</b>.");
-  var q=numq("A plane flies at "+gF(va)+" km/h relative to the air on a route of "+gF(dist)+" km. There is "+windWord+" of "+gF(w)+" km/h. Calculate the flight time for the trip. Give your answer in hours.",
+  var q=numq("A plane flies at "+gF(va)+" km/h relative to the air on a route of "+gR(dist)+" km. There is "+windWord+" of "+gF(w)+" km/h. Calculate the flight time for the trip. Give your answer in hours.",
     ans,Math.max(0.02*Math.abs(ans),0.05),sol,{va:va,w:w,dist:dist,head:head});
     q.figure=p22VecLanes([{v:va,east:true,t:"plane relative to air: "+gF(va)+" km/h"},{v:w,east:!head,t:"wind: "+gF(w)+" km/h"}]);return q;
 });
@@ -906,19 +912,19 @@ E("u1-53-plane-wind",1,["PH11.5.3"],2,"gen",function(){
 E("u1-53-meet-cr",1,["PH11.5.3"],2,"gen",function(){
   var v1=pick([4.5,5,5.5,6]),v2=pick([3.5,4,4.5]),t=ri(10,30);
   var closing=sfR(v1+v2,4),sep=sfR(closing*t,4),d1=sfR(v1*t,4),ans=t;
-  var leastSf=Math.min(sfStr(gF(v1)),sfStr(gF(v2)),sfStr(gF(sep))),keyStr=(sfR(t,leastSf)===t?sfK(t,leastSf):String(t));
+  var leastSf=Math.min(sfStr(gF(v1)),sfStr(gF(v2)),sfStr(gR(sep))),keyStr=(sfR(t,leastSf)===t?sfK(t,leastSf):String(t));
   var sol="The two cyclists move toward each other, so the separation shrinks at the sum of their speeds: "+sfF(v1,leastSf+1)+" + "+sfF(v2,leastSf+1)+" = "+sfF(closing,leastSf+1)+" m/s. The time to meet is the separation divided by this closing speed: "+sfF(sep,leastSf+1)+" / "+sfF(closing,leastSf+1)+" = "+sfF(t,leastSf+1)+" s. As a check, in that time the first cyclist covers "+sfF(v1,leastSf+1)+" × "+sfF(t,leastSf+1)+" = "+sfF(d1,leastSf+1)+" m, and the second cyclist covers the rest of the separation. The time to meet is <b>"+keyStr+" s</b>.";
-  var q=numq("Two cyclists start "+gF(sep)+" m apart on a straight section of the T'Railway and ride directly toward each other. One rides at "+gF(v1)+" m/s and the other at "+gF(v2)+" m/s, and both hold their speeds. Calculate the time until they meet. Give your answer in s.",
+  var q=numq("Two cyclists start "+gR(sep)+" m apart on a straight section of the T'Railway and ride directly toward each other. One rides at "+gF(v1)+" m/s and the other at "+gF(v2)+" m/s, and both hold their speeds. Calculate the time until they meet. Give your answer in s.",
     ans,Math.max(0.02*Math.abs(ans),0.05),sol,{v1:v1,v2:v2,sep:sep});
-    q.figure=p22VecLanes([{v:v1,east:true,t:"cyclist 1: "+gF(v1)+" m/s, separation "+gF(sep)+" m"},{v:v2,east:false,t:"cyclist 2: "+gF(v2)+" m/s, toward cyclist 1"}]);return q;
+    q.figure=p22VecLanes([{v:v1,east:true,t:"cyclist 1: "+gF(v1)+" m/s, separation "+gR(sep)+" m"},{v:v2,east:false,t:"cyclist 2: "+gF(v2)+" m/s, toward cyclist 1"}]);return q;
 });
 
 E("u1-53-relative-cr",1,["PH11.5.3"],2,"gen",function(){
   var vb=pick([18,20,24,30]),vc=pick([4,5,6]),L=pick([48,60,72,84,96,120]);
   var gd=vb+vc,gu=vb-vc,tdP=sfR(L/gd,4),tuP=sfR(L/gu,4),totP=sfR(tdP+tuP,4);
-  var leastSf=Math.min(sfStr(gF(vb)),sfStr(gF(vc)),sfStr(gF(L))),ans=sfR(totP,leastSf);
+  var leastSf=Math.min(sfStr(gF(vb)),sfStr(gF(vc)),sfStr(gR(L))),ans=sfR(totP,leastSf);
   var sol="Work each leg with the ground speed for that leg, measured from the shore. Downstream the current helps, so the ground speed is "+sfF(vb,leastSf+1)+" + "+sfF(vc,leastSf+1)+" = "+sfF(gd,leastSf+1)+" km/h, and the downstream time is "+sfF(L,leastSf+1)+" / "+sfF(gd,leastSf+1)+" = "+sfF(tdP,leastSf+1)+" h. Upstream the current opposes the boat, so the ground speed is "+sfF(vb,leastSf+1)+" - "+sfF(vc,leastSf+1)+" = "+sfF(gu,leastSf+1)+" km/h, and the upstream time is "+sfF(L,leastSf+1)+" / "+sfF(gu,leastSf+1)+" = "+sfF(tuP,leastSf+1)+" h. Add the two leg times: "+sfF(tdP,leastSf+1)+" + "+sfF(tuP,leastSf+1)+" = "+sfF(totP,leastSf+1)+" h. The total time for the round trip is <b>"+sfK(totP,leastSf)+" hours</b>. The upstream leg takes longer, which is why the current does not cancel out over the round trip.";
-  var q=numq("A tour boat moves at "+gF(vb)+" km/h relative to the water of a river whose current flows at "+gF(vc)+" km/h. The boat travels "+gF(L)+" km downstream from a wharf and then returns the same "+gF(L)+" km upstream to the wharf. Calculate the total time for the round trip. Give your answer in hours.",
+  var q=numq("A tour boat moves at "+gF(vb)+" km/h relative to the water of a river whose current flows at "+gF(vc)+" km/h. The boat travels "+gR(L)+" km downstream from a wharf and then returns the same "+gR(L)+" km upstream to the wharf. Calculate the total time for the round trip. Give your answer in hours.",
     ans,Math.max(0.02*Math.abs(ans),0.05,sfTol(ans,leastSf)),sol,{vb:vb,vc:vc,L:L});
     q.figure=p22VecLanes([{v:vb,east:true,t:"downstream leg, boat: "+gF(vb)+" km/h"},{v:vc,east:true,t:"downstream leg, current: "+gF(vc)+" km/h"},{v:vb,east:false,t:"upstream leg, boat: "+gF(vb)+" km/h"},{v:vc,east:true,t:"upstream leg, current: "+gF(vc)+" km/h"}]);return q;
 });
@@ -928,11 +934,11 @@ E("u1-53-relative-cr",1,["PH11.5.3"],2,"gen",function(){
 E("u1-53-pass-separation",1,["PH11.5.3"],2,"gen",function(){
   var v1=ri(8,14),v2=ri(8,14),tMeet=ri(5,12),extra=ri(3,10);
   var closing=v1+v2,sep0=closing*tMeet,total=tMeet+extra,sep=closing*extra;
-  var leastSf=Math.min(sfStr(gF(v1)),sfStr(gF(v2)),sfStr(gF(sep0)),sfStr(gF(total))),ans=sfR(sep,leastSf);
+  var leastSf=Math.min(sfStr(gF(v1)),sfStr(gF(v2)),sfStr(gR(sep0)),sfStr(gF(total))),ans=sfR(sep,leastSf);
   var sol="First find when the cars meet. Moving toward each other, they close the gap at "+sfF(v1,leastSf+1)+" + "+sfF(v2,leastSf+1)+" = "+sfF(closing,leastSf+1)+" m/s, so the meeting time is "+sfF(sep0,leastSf+1)+" / "+sfF(closing,leastSf+1)+" = "+sfF(tMeet,leastSf+1)+" s. The clock time asked about is later than that: "+sfF(total,leastSf+1)+" - "+sfF(tMeet,leastSf+1)+" = "+sfF(extra,leastSf+1)+" s after they pass each other. After passing, the same closing speed becomes a separating speed, so the separation then is "+sfF(closing,leastSf+1)+" × "+sfF(extra,leastSf+1)+" = "+sfF(sep,leastSf+1)+" m. The separation is <b>"+sfK(sep,leastSf)+" m</b>.";
-  var q=numq("Two cars start "+gF(sep0)+" m apart on a straight highway and drive directly toward each other, one at "+gF(v1)+" m/s and the other at "+gF(v2)+" m/s. Both hold their speeds, pass each other, and keep going. Calculate the separation between the cars "+gF(total)+" s after they start. Give your answer in m.",
+  var q=numq("Two cars start "+gR(sep0)+" m apart on a straight highway and drive directly toward each other, one at "+gF(v1)+" m/s and the other at "+gF(v2)+" m/s. Both hold their speeds, pass each other, and keep going. Calculate the separation between the cars "+gF(total)+" s after they start. Give your answer in m.",
     ans,Math.max(0.02*Math.abs(ans),0.05,sfTol(ans,leastSf)),sol,{v1:v1,v2:v2,sep0:sep0,total:total});
-    q.figure=p22VecLanes([{v:v1,east:true,t:"car 1: "+gF(v1)+" m/s, starting separation "+gF(sep0)+" m"},{v:v2,east:false,t:"car 2: "+gF(v2)+" m/s, toward car 1"}]);return q;
+    q.figure=p22VecLanes([{v:v1,east:true,t:"car 1: "+gF(v1)+" m/s, starting separation "+gR(sep0)+" m"},{v:v2,east:false,t:"car 2: "+gF(v2)+" m/s, toward car 1"}]);return q;
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. Each leg is timed at its own ground speed and the times are added: the taught round-trip routine, run the same way on every deal.
@@ -941,7 +947,7 @@ E("u1-53-wind-roundtrip",1,["PH11.5.3"],2,"gen",function(){
   var va=ri(52,68),w=ri(6,14),D=ri(220,380);
   var go=va+w,gb=va-w,toP=sfR(D/go,4),tbP=sfR(D/gb,4),totP=sfR(toP+tbP,4),ans=sfR(totP,3);
   var bothTail=sfR(2*toP,4),oneWay=sfR(toP+sfR(D/va,4),4),bothHead=sfR(2*tbP,4);
-  var q=mcq("A plane whose speed relative to the air is "+gF(va)+" km/h makes a round trip between two airports "+gF(D)+" km apart. A steady wind of "+gF(w)+" km/h blows along the route, acting as a tailwind on the way out and a headwind on the way back. What is the total flight time for the round trip?",
+  var q=mcq("A plane whose speed relative to the air is "+gF(va)+" km/h makes a round trip between two airports "+gR(D)+" km apart. A steady wind of "+gF(w)+" km/h blows along the route, acting as a tailwind on the way out and a headwind on the way back. What is the total flight time for the round trip?",
     F3(ans)+" hours",
     [F3(bothTail)+" hours",F3(oneWay)+" hours",F3(bothHead)+" hours"],
     "The wind changes the ground speed on each leg, so the legs must be timed separately. Outbound, with the tailwind: "+iF(va)+" + "+iF(w)+" = "+iF(go)+" km/h, and the time is "+iF(D)+" / "+iF(go)+" = "+iF(toP)+" h. Returning, against the headwind: "+iF(va)+" - "+iF(w)+" = "+iF(gb)+" km/h, and the time is "+iF(D)+" / "+iF(gb)+" = "+iF(tbP)+" h. Add the leg times: "+iF(toP)+" + "+iF(tbP)+" = "+iF(totP)+" h. The total flight time is <b>"+F3(ans)+" hours</b>. The wind does not cancel out, because the plane spends longer in the headwind leg than in the tailwind leg.",{va:va,w:w,D:D});
@@ -1088,11 +1094,11 @@ E("u2-61-resolve-component",2,["PH11.6.1"],2,"gen",function(){
   var trigR=horiz?sfR(Math.cos(rad),3):sfR(Math.sin(rad),3);
   var comp=sfR(F*trigR,4), ans=sfR(comp,3);
   var compName=horiz?"horizontal":"vertical", trigName=horiz?"cosine":"sine";
-  var q=numq("A rope pulls a toboggan with a force of "+gF(F)+" N at an angle of "+ang+" degrees above the horizontal. What is the "+compName+" component of the pull? Give your answer in N.",
+  var q=numq("A rope pulls a toboggan with a force of "+gR(F)+" N at an angle of "+ang+" degrees above the horizontal. What is the "+compName+" component of the pull? Give your answer in N.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
-    "Resolve the angled pull into components. The "+compName+" component uses the "+trigName+" of the angle: "+gF(F)+" × "+fmt(trigR,3)+" = "+iF(comp)+" N. The "+compName+" component of the pull is "+F3(ans)+" N.",
+    "Resolve the angled pull into components. The "+compName+" component uses the "+trigName+" of the angle: "+gR(F)+" × "+fmt(trigR,3)+" = "+iF(comp)+" N. The "+compName+" component of the pull is "+F3(ans)+" N.",
     {F:F,ang:ang,horiz:horiz});
-    q.figure=p22VecAng(gF(F)+" N",ang);return q;
+    q.figure=p22VecAng(gR(F)+" N",ang);return q;
 });
 
 E("u2-61-netforce-components-mc",2,["PH11.6.1"],2,"gen",function(){
@@ -1131,14 +1137,14 @@ E("u2-61-netforce-cr",2,["PH11.6.1"],2,"gen",function(){
 E("u2-61-accel-diagram",2,["PH11.6.1"],2,"gen",function(){
   var m=sfR(rf(3.0,20.0),3), A=ri(52,112), B=ri(10,44);
   var Fnet=sfR(A-B,4), ans=sfR(Fnet/m,3), asum=sfR((A+B)/m,3), aonly=sfR(A/m,3);
-  var q=mcq("A free-body diagram for a cart of mass "+gF(m)+" kg shows one force of "+gF(A)+" N pointing east and friction of "+gF(B)+" N pointing west. Take east as positive. What is the acceleration of the cart?",
+  var q=mcq("A free-body diagram for a cart of mass "+gF(m)+" kg shows one force of "+gR(A)+" N pointing east and friction of "+gF(B)+" N pointing west. Take east as positive. What is the acceleration of the cart?",
     F3(ans)+" m/s^2 east",
     [F3(asum)+" m/s^2 east",
      F3(ans)+" m/s^2 west",
      F3(aonly)+" m/s^2 east"],
-    "The net force is found from the diagram by subtracting the westward friction: "+gF(A)+" - "+gF(B)+" = "+iF(Fnet)+" N. Newton's second law then gives the acceleration: "+iF(Fnet)+" / "+gF(m)+" = "+F3(ans)+" m/s^2. The acceleration is "+F3(ans)+" m/s^2 east, in the same direction as the net force.",
+    "The net force is found from the diagram by subtracting the westward friction: "+gR(A)+" - "+gF(B)+" = "+iF(Fnet)+" N. Newton's second law then gives the acceleration: "+iF(Fnet)+" / "+gF(m)+" = "+F3(ans)+" m/s^2. The acceleration is "+F3(ans)+" m/s^2 east, in the same direction as the net force.",
     {m:m,A:A,B:B});
-    q.figure=p22FBD([{dx:1,dy:0,len:A,t:"force "+gF(A)+" N"},{dx:-1,dy:0,len:B,t:"friction "+gF(B)+" N"}],"cart "+gF(m)+" kg");return q;
+    q.figure=p22FBD([{dx:1,dy:0,len:A,t:"force "+gR(A)+" N"},{dx:-1,dy:0,len:B,t:"friction "+gF(B)+" N"}],"cart "+gF(m)+" kg");return q;
 });
 
 E("u2-61-vector-direction",2,["PH11.6.1"],1,"var",varset([
@@ -1363,18 +1369,18 @@ E("u2-62-fma-mc",2,["PH11.6.2"],2,"gen",function(){
   if(mode===2){
     var F2=sfR(rf(30.0,240),3), a2=sfR(rf(1.5,8.0),3);
     var mm=sfR(F2/a2,4), ans2=sfR(mm,3);
-    return mcq("A net force of "+gF(F2)+" N gives an unknown mass an acceleration of "+gF(a2)+" m/s^2. What is the mass?",
+    return mcq("A net force of "+gR(F2)+" N gives an unknown mass an acceleration of "+gF(a2)+" m/s^2. What is the mass?",
       F3(ans2)+" kg",
       [F3(sfR(F2*a2,3))+" kg", F3(sfR(F2+a2,3))+" kg", F3(sfR(a2/F2,3))+" kg"],
-      "Rearrange Newton's second law to solve for mass: mass is net force divided by acceleration: "+gF(F2)+" / "+gF(a2)+" = "+iF(mm)+" kg. The mass is "+F3(ans2)+" kg.",
+      "Rearrange Newton's second law to solve for mass: mass is net force divided by acceleration: "+gR(F2)+" / "+gF(a2)+" = "+iF(mm)+" kg. The mass is "+F3(ans2)+" kg.",
       {mode:mode,F:F2,a:a2});
   }
   var F3v=sfR(rf(25.0,220),3), m3=sfR(rf(2.0,28.0),3);
   var av=sfR(F3v/m3,4), ans3=sfR(av,3);
-  return mcq("A net force of "+gF(F3v)+" N acts on a "+gF(m3)+" kg snowmobile. What is its acceleration?",
+  return mcq("A net force of "+gR(F3v)+" N acts on a "+gF(m3)+" kg snowmobile. What is its acceleration?",
     F3(ans3)+" m/s^2",
     [F3(sfR(F3v*m3,3))+" m/s^2", F3(sfR(m3/F3v,3))+" m/s^2", F3(sfR(F3v+m3,3))+" m/s^2"],
-    "Newton's second law gives acceleration as net force divided by mass: "+gF(F3v)+" / "+gF(m3)+" = "+iF(av)+" m/s^2. The acceleration is "+F3(ans3)+" m/s^2.",
+    "Newton's second law gives acceleration as net force divided by mass: "+gR(F3v)+" / "+gF(m3)+" = "+iF(av)+" m/s^2. The acceleration is "+F3(ans3)+" m/s^2.",
     {mode:mode,F:F3v,m:m3});
 });
 
@@ -1382,17 +1388,17 @@ E("u2-62-weight-mass-mc",2,["PH11.6.2"],2,"gen",function(){
   var mode=ri(0,1)===0;
   if(mode){
     var m=sfR(rf(5.0,120),3), wt=sfR(m*9.8,4), ans=sfR(wt,3);
-    return mcq("A student has a mass of "+gF(m)+" kg. What is the student's weight near Earth's surface?",
+    return mcq("A student has a mass of "+gR(m)+" kg. What is the student's weight near Earth's surface?",
       F3(ans)+" N",
       [F3(sfR(m/9.8,3))+" N", F3(sfR(m+9.8,3))+" N", F3(sfR(wt/2,3))+" N"],
-      "Weight is mass times the acceleration due to gravity: "+gF(m)+" × 9.8 = "+iF(wt)+" N. The weight is "+F3(ans)+" N. Mass and weight are different quantities: mass is measured in kilograms and weight, a force, in newtons.",
+      "Weight is mass times the acceleration due to gravity: "+gR(m)+" × 9.8 = "+iF(wt)+" N. The weight is "+F3(ans)+" N. Mass and weight are different quantities: mass is measured in kilograms and weight, a force, in newtons.",
       {mode:mode,m:m});
   }
   var W=sfR(rf(85.0,880),3), mm=sfR(W/9.8,4), ans2=sfR(mm,3);
-  return mcq("A crate weighs "+gF(W)+" N near Earth's surface. What is its mass?",
+  return mcq("A crate weighs "+gR(W)+" N near Earth's surface. What is its mass?",
     F3(ans2)+" kg",
     [F3(sfR(W*9.8,3))+" kg", F3(sfR(W+9.8,3))+" kg", F3(sfR(9.8/W,3))+" kg"],
-    "Mass is weight divided by the acceleration due to gravity: "+gF(W)+" / 9.8 = "+iF(mm)+" kg. The mass is "+F3(ans2)+" kg.",
+    "Mass is weight divided by the acceleration due to gravity: "+gR(W)+" / 9.8 = "+iF(mm)+" kg. The mass is "+F3(ans2)+" kg.",
     {mode:mode,W:W});
 });
 
@@ -1427,12 +1433,12 @@ E("u2-62-normal-angled",2,["PH11.6.2"],2,"gen",function(){
 E("u2-62-connected-blocks-mc",2,["PH11.6.2"],2,"gen",function(){
   var m1=sfR(rf(2.0,15.0),3), m2=sfR(rf(2.0,15.0),3); if(Math.abs(m1-m2)<1.0){m2=sfR(m2+2.5,3);}
   var F=sfR(rf(20.0,120),3), total=sfR(m1+m2,4), a=sfR(F/total,4), ans=sfR(a,3);
-  var q=mcq("Two crates of masses "+gF(m1)+" kg and "+gF(m2)+" kg are connected by a light rope on a frictionless horizontal surface. A horizontal pull of "+gF(F)+" N is applied to the second crate. What is the acceleration of the connected crates?",
+  var q=mcq("Two crates of masses "+gF(m1)+" kg and "+gF(m2)+" kg are connected by a light rope on a frictionless horizontal surface. A horizontal pull of "+gR(F)+" N is applied to the second crate. What is the acceleration of the connected crates?",
     F3(ans)+" m/s^2",
     [F3(sfR(F/m1,3))+" m/s^2", F3(sfR(F/m2,3))+" m/s^2", F3(sfR(F*total,3))+" m/s^2"],
-    "Treat the two crates as one system. The total mass is "+gF(m1)+" + "+gF(m2)+" = "+iF(total)+" kg. Newton's second law gives the acceleration: "+gF(F)+" / "+iF(total)+" = "+iF(a)+" m/s^2. The acceleration of the connected crates is "+F3(ans)+" m/s^2.",
+    "Treat the two crates as one system. The total mass is "+gF(m1)+" + "+gF(m2)+" = "+iF(total)+" kg. Newton's second law gives the acceleration: "+gR(F)+" / "+iF(total)+" = "+iF(a)+" m/s^2. The acceleration of the connected crates is "+F3(ans)+" m/s^2.",
     {m1:m1,m2:m2,F:F});
-    q.figure=p22Connected(gF(m1)+" kg",gF(m2)+" kg",gF(F)+" N");return q;
+    q.figure=p22Connected(gF(m1)+" kg",gF(m2)+" kg",gR(F)+" N");return q;
 });
 
 E("u2-62-atwood",2,["PH11.6.2"],2,"gen",function(){
@@ -1463,9 +1469,9 @@ E("u2-62-elevator-mc",2,["PH11.6.2"],2,"gen",function(){
 E("u2-62-friction-cr",2,["PH11.6.2"],2,"gen",function(){
   var m=sfR(rf(4.0,20.0),3), F=sfR(rf(90.0,180),3), mu=pick([0.150,0.200,0.250,0.300,0.350]);
   var FN=sfR(m*9.8,4), fr=sfR(mu*FN,4), Fnet=sfR(F-fr,4), ans=sfR(Fnet/m,3);
-  return numq("A horizontal force of "+gF(F)+" N is applied to a block of mass "+gF(m)+" kg on a horizontal floor. The coefficient of kinetic friction between the block and the floor is "+gF(mu)+". What is the acceleration of the block? Give your answer in m/s^2.",
+  return numq("A horizontal force of "+gR(F)+" N is applied to a block of mass "+gF(m)+" kg on a horizontal floor. The coefficient of kinetic friction between the block and the floor is "+gF(mu)+". What is the acceleration of the block? Give your answer in m/s^2.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
-    "The normal force equals the weight on this horizontal surface: "+gF(m)+" × 9.8 = "+iF(FN)+" N. Kinetic friction is "+gF(mu)+" × "+iF(FN)+" = "+iF(fr)+" N. The net force is the applied force minus friction: "+gF(F)+" - "+iF(fr)+" = "+iF(Fnet)+" N. Newton's second law gives the acceleration: "+iF(Fnet)+" / "+gF(m)+" = "+F3(ans)+" m/s^2. The acceleration is "+F3(ans)+" m/s^2 in the direction of the applied force.",
+    "The normal force equals the weight on this horizontal surface: "+gF(m)+" × 9.8 = "+iF(FN)+" N. Kinetic friction is "+gF(mu)+" × "+iF(FN)+" = "+iF(fr)+" N. The net force is the applied force minus friction: "+gR(F)+" - "+iF(fr)+" = "+iF(Fnet)+" N. Newton's second law gives the acceleration: "+iF(Fnet)+" / "+gF(m)+" = "+F3(ans)+" m/s^2. The acceleration is "+F3(ans)+" m/s^2 in the direction of the applied force.",
     {m:m,F:F,mu:mu});
 });
 
@@ -1533,11 +1539,11 @@ E("u2-62-angled-pull-friction",2,["PH11.6.2"],2,"gen",function(){
     Fx=sfR(F*cosR,4); Fy=sfR(F*sinR,4); wt=sfR(m*9.8,4); FN=sfR(wt-Fy,4); fr=sfR(mu*FN,4); Fnet=sfR(Fx-fr,4);
   } while (Fnet<6);
   var ans=sfR(Fnet/m,3);
-  var q=numq("A sled of mass "+gF(m)+" kg is pulled across a level snowfield by a rope at "+ang+" degrees above the horizontal. The rope pulls with "+gF(F)+" N, and the coefficient of kinetic friction between the sled and the snow is "+gF(mu)+". What is the acceleration of the sled? Give your answer in m/s^2.",
+  var q=numq("A sled of mass "+gF(m)+" kg is pulled across a level snowfield by a rope at "+ang+" degrees above the horizontal. The rope pulls with "+gR(F)+" N, and the coefficient of kinetic friction between the sled and the snow is "+gF(mu)+". What is the acceleration of the sled? Give your answer in m/s^2.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
-    "Work out the forces in turn. The horizontal component of the pull is "+gF(F)+" × "+fmt(cosR,3)+" = "+iF(Fx)+" N, and the vertical component is "+gF(F)+" × "+fmt(sinR,3)+" = "+iF(Fy)+" N. The weight is "+gF(m)+" × 9.8 = "+iF(wt)+" N, so the normal force is "+iF(wt)+" - "+iF(Fy)+" = "+iF(FN)+" N. Kinetic friction is "+gF(mu)+" × "+iF(FN)+" = "+iF(fr)+" N, and the net horizontal force is "+iF(Fx)+" - "+iF(fr)+" = "+iF(Fnet)+" N. The acceleration is "+iF(Fnet)+" / "+gF(m)+" = "+F3(ans)+" m/s^2 in the direction of the pull.",
+    "Work out the forces in turn. The horizontal component of the pull is "+gR(F)+" × "+fmt(cosR,3)+" = "+iF(Fx)+" N, and the vertical component is "+gR(F)+" × "+fmt(sinR,3)+" = "+iF(Fy)+" N. The weight is "+gF(m)+" × 9.8 = "+iF(wt)+" N, so the normal force is "+iF(wt)+" - "+iF(Fy)+" = "+iF(FN)+" N. Kinetic friction is "+gF(mu)+" × "+iF(FN)+" = "+iF(fr)+" N, and the net horizontal force is "+iF(Fx)+" - "+iF(fr)+" = "+iF(Fnet)+" N. The acceleration is "+iF(Fnet)+" / "+gF(m)+" = "+F3(ans)+" m/s^2 in the direction of the pull.",
     {m:m,F:F,ang:ang,mu:mu});
-    q.figure=p22AngScene(gF(F)+" N",ang,"pull","friction");return q;
+    q.figure=p22AngScene(gR(F)+" N",ang,"pull","friction");return q;
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. The angled-pull routine carried one step further, to the distance travelled from rest; the added step is itself taught.
@@ -1547,9 +1553,9 @@ E("u2-62-multistep-cr",2,["PH11.6.2"],2,"gen",function(){
   var rad=ang*Math.PI/180, cosR=sfR(Math.cos(rad),3), sinR=sfR(Math.sin(rad),3);
   var Fx=sfR(F*cosR,4), Fy=sfR(F*sinR,4), wt=sfR(m*9.8,4), FN=sfR(wt-Fy,4), fr=sfR(mu*FN,4), Fnet=sfR(Fx-fr,4);
   var a4=sfR(Fnet/m,4), tt=sfR(t*t,4), prod=sfR(a4*tt,4), ans=sfR(prod/2,3);
-  return numq("A crate of mass "+gF(m)+" kg starts from rest on a horizontal floor. A rope pulls it with a force of "+gF(F)+" N at an angle of "+ang+" degrees above the horizontal, and the coefficient of kinetic friction between the crate and the floor is "+gF(mu)+". How far does the crate travel in the first "+t+" s? Give your answer in m.",
+  return numq("A crate of mass "+gF(m)+" kg starts from rest on a horizontal floor. A rope pulls it with a force of "+gR(F)+" N at an angle of "+ang+" degrees above the horizontal, and the coefficient of kinetic friction between the crate and the floor is "+gF(mu)+". How far does the crate travel in the first "+t+" s? Give your answer in m.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
-    "Resolve the pull first. The horizontal component is "+gF(F)+" × "+fmt(cosR,3)+" = "+iF(Fx)+" N. The vertical component is "+gF(F)+" × "+fmt(sinR,3)+" = "+iF(Fy)+" N. The weight is "+gF(m)+" × 9.8 = "+iF(wt)+" N. The upward component reduces the normal force: "+iF(wt)+" - "+iF(Fy)+" = "+iF(FN)+" N. Kinetic friction is "+gF(mu)+" × "+iF(FN)+" = "+iF(fr)+" N. The net horizontal force is "+iF(Fx)+" - "+iF(fr)+" = "+iF(Fnet)+" N. The acceleration is "+iF(Fnet)+" / "+gF(m)+" = "+iF(a4)+" m/s^2. From rest, the distance is one half times the acceleration times the square of the time. The time squared is "+t+" × "+t+" = "+iF(tt)+" s^2. The acceleration times the time squared is "+iF(a4)+" × "+iF(tt)+" = "+iF(prod)+" m. Halving that gives "+iF(prod)+" / 2 = "+F3(ans)+" m. The crate travels "+F3(ans)+" m in the first "+t+" s.",
+    "Resolve the pull first. The horizontal component is "+gR(F)+" × "+fmt(cosR,3)+" = "+iF(Fx)+" N. The vertical component is "+gR(F)+" × "+fmt(sinR,3)+" = "+iF(Fy)+" N. The weight is "+gF(m)+" × 9.8 = "+iF(wt)+" N. The upward component reduces the normal force: "+iF(wt)+" - "+iF(Fy)+" = "+iF(FN)+" N. Kinetic friction is "+gF(mu)+" × "+iF(FN)+" = "+iF(fr)+" N. The net horizontal force is "+iF(Fx)+" - "+iF(fr)+" = "+iF(Fnet)+" N. The acceleration is "+iF(Fnet)+" / "+gF(m)+" = "+iF(a4)+" m/s^2. From rest, the distance is one half times the acceleration times the square of the time. The time squared is "+t+" × "+t+" = "+iF(tt)+" s^2. The acceleration times the time squared is "+iF(a4)+" × "+iF(tt)+" = "+iF(prod)+" m. Halving that gives "+iF(prod)+" / 2 = "+F3(ans)+" m. The crate travels "+F3(ans)+" m in the first "+t+" s.",
     {m:m,F:F,ang:ang,mu:mu,t:t});
 });
 
@@ -1625,10 +1631,10 @@ E("u2-63-impulse-force-time-mc",2,["PH11.6.3"],2,"gen",function(){
 
 E("u2-63-avg-force-mc",2,["PH11.6.3"],2,"gen",function(){
   var dp=sfR(rf(20.0,180),3), t=pick([0.250,0.400,0.500,0.800,1.60,2.00,2.40]), F=sfR(dp/t,4), ans=sfR(F,3);
-  return mcq("A goalie stops a puck, and the puck's momentum changes by "+gF(dp)+" kg·m/s during a contact time of "+gF(t)+" s. What average force acted on the puck during the stop?",
+  return mcq("A goalie stops a puck, and the puck's momentum changes by "+gR(dp)+" kg·m/s during a contact time of "+gF(t)+" s. What average force acted on the puck during the stop?",
     F3(ans)+" N",
     [F3(sfR(dp*t,3))+" N", F3(sfR(dp+t,3))+" N", F3(sfR(t/dp,3))+" N"],
-    "By the impulse-momentum theorem, average force times time equals the change in momentum, so the average force is the change in momentum divided by the time: "+gF(dp)+" / "+gF(t)+" = "+iF(F)+" N. The average force is "+F3(ans)+" N.",
+    "By the impulse-momentum theorem, average force times time equals the change in momentum, so the average force is the change in momentum divided by the time: "+gR(dp)+" / "+gF(t)+" = "+iF(F)+" N. The average force is "+F3(ans)+" N.",
     {dp:dp,t:t});
 });
 
@@ -2285,8 +2291,8 @@ E("u3-72-reference-level",3,["PH11.7.2"],1,"var",varset([
 E("u3-72-speed-from-ke",3,["PH11.7.2"],2,"gen",function(){
   var Ek=sfR(rf(30,250),3),m=sfR(rf(3,9),3);
   var twoEk=sfR(2*Ek,4),v2=sfR(twoEk/m,4),v=sfR(Math.sqrt(v2),3);
-  return numq("A "+gF(m)+" kg object has a kinetic energy of "+gF(Ek)+" J. What is its speed? Give your answer in m/s.",v,Math.max(0.02*Math.abs(v),1e-9),
-  "From Ek = 1/2 m v^2, the speed squared is twice the kinetic energy divided by the mass. Twice the kinetic energy is 2 × "+gF(Ek)+" J = "+iF(twoEk)+" J. Then "+iF(twoEk)+" J / "+gF(m)+" kg = "+iF(v2)+" m^2/s^2. The speed is the square root of "+iF(v2)+" m^2/s^2, which is "+F3(v)+" m/s.",{Ek:Ek,m:m});
+  return numq("A "+gF(m)+" kg object has a kinetic energy of "+gR(Ek)+" J. What is its speed? Give your answer in m/s.",v,Math.max(0.02*Math.abs(v),1e-9),
+  "From Ek = 1/2 m v^2, the speed squared is twice the kinetic energy divided by the mass. Twice the kinetic energy is 2 × "+gR(Ek)+" J = "+iF(twoEk)+" J. Then "+iF(twoEk)+" J / "+gF(m)+" kg = "+iF(v2)+" m^2/s^2. The speed is the square root of "+iF(v2)+" m^2/s^2, which is "+F3(v)+" m/s.",{Ek:Ek,m:m});
 });
 
 E("u3-72-eg-mcq",3,["PH11.7.2"],2,"gen",function(){
@@ -2369,8 +2375,8 @@ E("u3-73-final-speed",3,["PH11.7.3"],2,"gen",function(){
   var m=sfR(rf(3,8),3),vi=sfR(rf(2,5),3),W=sfR(rf(60,200),3);
   var hm=sfR(0.5*m,4),v2i=sfR(vi*vi,4),eki=sfR(hm*v2i,3);
   var ekf=sfR(eki+W,4),twoEk=sfR(2*ekf,4),v2=sfR(twoEk/m,4),vf=sfR(Math.sqrt(v2),3);
-  return numq("A "+gF(m)+" kg object moving at "+gF(vi)+" m/s has "+gF(W)+" J of net work done on it. Use the work-energy theorem to find its final speed. Give your answer in m/s.",vf,Math.max(0.02*Math.abs(vf),1e-9),
-  "The work-energy theorem says net work equals the change in kinetic energy. Half the mass is 0.500 × "+gF(m)+" kg = "+iF(hm)+" kg. The initial speed squared is "+gF(vi)+" m/s × "+gF(vi)+" m/s = "+iF(v2i)+" m^2/s^2, so the initial kinetic energy is "+iF(hm)+" kg × "+iF(v2i)+" m^2/s^2 = "+F3(eki)+" J. Adding the net work gives a final kinetic energy of "+F3(eki)+" J + "+gF(W)+" J = "+iF(ekf)+" J. Twice the final kinetic energy is 2 × "+iF(ekf)+" J = "+iF(twoEk)+" J. Then "+iF(twoEk)+" J / "+gF(m)+" kg = "+iF(v2)+" m^2/s^2. The final speed is the square root of "+iF(v2)+" m^2/s^2, which is "+F3(vf)+" m/s.",{m:m,vi:vi,W:W});
+  return numq("A "+gF(m)+" kg object moving at "+gF(vi)+" m/s has "+gR(W)+" J of net work done on it. Use the work-energy theorem to find its final speed. Give your answer in m/s.",vf,Math.max(0.02*Math.abs(vf),1e-9),
+  "The work-energy theorem says net work equals the change in kinetic energy. Half the mass is 0.500 × "+gF(m)+" kg = "+iF(hm)+" kg. The initial speed squared is "+gF(vi)+" m/s × "+gF(vi)+" m/s = "+iF(v2i)+" m^2/s^2, so the initial kinetic energy is "+iF(hm)+" kg × "+iF(v2i)+" m^2/s^2 = "+F3(eki)+" J. Adding the net work gives a final kinetic energy of "+F3(eki)+" J + "+gR(W)+" J = "+iF(ekf)+" J. Twice the final kinetic energy is 2 × "+iF(ekf)+" J = "+iF(twoEk)+" J. Then "+iF(twoEk)+" J / "+gF(m)+" kg = "+iF(v2)+" m^2/s^2. The final speed is the square root of "+iF(v2)+" m^2/s^2, which is "+F3(vf)+" m/s.",{m:m,vi:vi,W:W});
 });
 
 E("u3-73-net-work-mcq",3,["PH11.7.3"],2,"gen",function(){
@@ -2454,11 +2460,11 @@ E("u3-73-start-speed",3,["PH11.7.3"],2,"gen",function(){
   var Eki=sfR(Ekf-Wsigned,4);
   var promptTxt,solTxt;
   if(Wsigned>=0){
-    promptTxt="A "+gF(m)+" kg object speeds up while "+gF(Wmag)+" J of net work is done on it, reaching a final speed of "+gF(vf)+" m/s. What was the object's initial speed? Give your answer in m/s.";
-    solTxt="The final kinetic energy is Ek_f = 0.5 × "+gF(m)+" kg × ("+gF(vf)+" m/s)^2 = "+iF(Ekf)+" J. By the work-energy theorem, W_net = Ek_f - Ek_i, so Ek_i = "+iF(Ekf)+" J - "+gF(Wmag)+" J = "+iF(Eki)+" J. Solving 0.5 × "+gF(m)+" kg × v_i^2 = "+iF(Eki)+" J gives v_i = sqrt(2 × "+iF(Eki)+" J / "+gF(m)+" kg) = "+F3(vi)+" m/s. The initial speed was "+F3(vi)+" m/s.";
+    promptTxt="A "+gF(m)+" kg object speeds up while "+gR(Wmag)+" J of net work is done on it, reaching a final speed of "+gF(vf)+" m/s. What was the object's initial speed? Give your answer in m/s.";
+    solTxt="The final kinetic energy is Ek_f = 0.5 × "+gF(m)+" kg × ("+gF(vf)+" m/s)^2 = "+iF(Ekf)+" J. By the work-energy theorem, W_net = Ek_f - Ek_i, so Ek_i = "+iF(Ekf)+" J - "+gR(Wmag)+" J = "+iF(Eki)+" J. Solving 0.5 × "+gF(m)+" kg × v_i^2 = "+iF(Eki)+" J gives v_i = sqrt(2 × "+iF(Eki)+" J / "+gF(m)+" kg) = "+F3(vi)+" m/s. The initial speed was "+F3(vi)+" m/s.";
   }else{
-    promptTxt="A "+gF(m)+" kg object slows down as "+gF(Wmag)+" J of net work is done against its motion, reaching a final speed of "+gF(vf)+" m/s. What was the object's initial speed? Give your answer in m/s.";
-    solTxt="The final kinetic energy is Ek_f = 0.5 × "+gF(m)+" kg × ("+gF(vf)+" m/s)^2 = "+iF(Ekf)+" J. Because work is done against the motion, W_net = -"+gF(Wmag)+" J. By the work-energy theorem, Ek_i = Ek_f - W_net = "+iF(Ekf)+" J - (-"+gF(Wmag)+" J) = "+iF(Eki)+" J. Solving 0.5 × "+gF(m)+" kg × v_i^2 = "+iF(Eki)+" J gives v_i = sqrt(2 × "+iF(Eki)+" J / "+gF(m)+" kg) = "+F3(vi)+" m/s. The initial speed was "+F3(vi)+" m/s.";
+    promptTxt="A "+gF(m)+" kg object slows down as "+gR(Wmag)+" J of net work is done against its motion, reaching a final speed of "+gF(vf)+" m/s. What was the object's initial speed? Give your answer in m/s.";
+    solTxt="The final kinetic energy is Ek_f = 0.5 × "+gF(m)+" kg × ("+gF(vf)+" m/s)^2 = "+iF(Ekf)+" J. Because work is done against the motion, W_net = -"+gR(Wmag)+" J. By the work-energy theorem, Ek_i = Ek_f - W_net = "+iF(Ekf)+" J - (-"+gR(Wmag)+" J) = "+iF(Eki)+" J. Solving 0.5 × "+gF(m)+" kg × v_i^2 = "+iF(Eki)+" J gives v_i = sqrt(2 × "+iF(Eki)+" J / "+gF(m)+" kg) = "+F3(vi)+" m/s. The initial speed was "+F3(vi)+" m/s.";
   }
   return numq(promptTxt,vi,Math.max(0.02*Math.abs(vi),1e-9),solTxt,{m:m,vi:vi,vf:vf,W:Wsigned});
 });
@@ -2466,8 +2472,8 @@ E("u3-73-start-speed",3,["PH11.7.3"],2,"gen",function(){
 
 E("u3-74-mechanical-sum",3,["PH11.7.4"],1,"gen",function(){
   var ek=sfR(rf(20,300),3),eg=sfR(rf(20,300),3),em=sfR(ek+eg,3);
-  var q=numq("At one point in its motion an object has a kinetic energy of "+gF(ek)+" J and a gravitational potential energy of "+gF(eg)+" J, measured from the stated reference level. What is its mechanical energy at that point? Give your answer in J.",em,Math.max(0.02*Math.abs(em),1e-9),
-  "Mechanical energy is the sum of the kinetic and potential energies: Em = Ek + Eg. "+gF(ek)+" J + "+gF(eg)+" J = "+F3(em)+" J. The mechanical energy is "+F3(em)+" J.",{ek:ek,eg:eg});
+  var q=numq("At one point in its motion an object has a kinetic energy of "+gR(ek)+" J and a gravitational potential energy of "+gR(eg)+" J, measured from the stated reference level. What is its mechanical energy at that point? Give your answer in J.",em,Math.max(0.02*Math.abs(em),1e-9),
+  "Mechanical energy is the sum of the kinetic and potential energies: Em = Ek + Eg. "+gR(ek)+" J + "+gR(eg)+" J = "+F3(em)+" J. The mechanical energy is "+F3(em)+" J.",{ek:ek,eg:eg});
   q.figure=p22Bars([{t:"kinetic",v:ek,vl:F3(ek)+" J"},{t:"gravitational",v:eg,vl:F3(eg)+" J"}]);return q;
 });
 
@@ -2507,8 +2513,8 @@ E("u3-74-mechanical-concept",3,["PH11.7.4"],1,"var",varset([
 
 E("u3-74-find-ek",3,["PH11.7.4"],2,"gen",function(){
   var eg=sfR(rf(50,200),3),em=sfR(eg+rf(50,250),3),ek=sfR(em-eg,3);
-  var q=numq("An object has a mechanical energy of "+gF(em)+" J. At the point of interest its gravitational potential energy, measured from the stated reference level, is "+gF(eg)+" J. What is its kinetic energy at that point? Give your answer in J.",ek,Math.max(0.02*Math.abs(ek),1e-9),
-  "Mechanical energy is the sum: Em = Ek + Eg, so Ek = Em - Eg. "+gF(em)+" J - "+gF(eg)+" J = "+F3(ek)+" J. The kinetic energy is "+F3(ek)+" J.",{em:em,eg:eg});
+  var q=numq("An object has a mechanical energy of "+gR(em)+" J. At the point of interest its gravitational potential energy, measured from the stated reference level, is "+gR(eg)+" J. What is its kinetic energy at that point? Give your answer in J.",ek,Math.max(0.02*Math.abs(ek),1e-9),
+  "Mechanical energy is the sum: Em = Ek + Eg, so Ek = Em - Eg. "+gR(em)+" J - "+gR(eg)+" J = "+F3(ek)+" J. The kinetic energy is "+F3(ek)+" J.",{em:em,eg:eg});
   q.figure=p22Bars([{t:"mechanical",v:em,vl:F3(em)+" J"},{t:"gravitational",v:eg,vl:F3(eg)+" J"}]);return q;
 });
 
@@ -2518,8 +2524,8 @@ E("u3-74-find-height",3,["PH11.7.4"],2,"gen",function(){
   var m=sfR(rf(2,6),3),v=sfR(rf(2,6),3),em=sfR(rf(150,400),3);
   var v2=sfR(v*v,4),hm=sfR(0.5*m,4),ek=sfR(hm*v2,3);
   var eg=sfR(em-ek,3),w=sfR(m*9.8,4),h=sfR(eg/w,3);
-  return numq("A "+gF(m)+" kg object moving at "+gF(v)+" m/s has a mechanical energy of "+gF(em)+" J. How high is the object above the reference level? Give your answer in m.",h,Math.max(0.02*Math.abs(h),1e-9),
-  "First find the kinetic energy. The speed squared is "+gF(v)+" m/s × "+gF(v)+" m/s = "+iF(v2)+" m^2/s^2. Half the mass is 0.500 × "+gF(m)+" kg = "+iF(hm)+" kg. The kinetic energy is "+iF(hm)+" kg × "+iF(v2)+" m^2/s^2 = "+F3(ek)+" J. The rest of the mechanical energy is gravitational: "+gF(em)+" J - "+F3(ek)+" J = "+F3(eg)+" J. The weight is "+gF(m)+" kg × 9.8 m/s^2 = "+iF(w)+" N. The height is "+F3(eg)+" J / "+iF(w)+" N = "+F3(h)+" m. The object is "+F3(h)+" m above the reference level.",{m:m,v:v,em:em});
+  return numq("A "+gF(m)+" kg object moving at "+gF(v)+" m/s has a mechanical energy of "+gR(em)+" J. How high is the object above the reference level? Give your answer in m.",h,Math.max(0.02*Math.abs(h),1e-9),
+  "First find the kinetic energy. The speed squared is "+gF(v)+" m/s × "+gF(v)+" m/s = "+iF(v2)+" m^2/s^2. Half the mass is 0.500 × "+gF(m)+" kg = "+iF(hm)+" kg. The kinetic energy is "+iF(hm)+" kg × "+iF(v2)+" m^2/s^2 = "+F3(ek)+" J. The rest of the mechanical energy is gravitational: "+gR(em)+" J - "+F3(ek)+" J = "+F3(eg)+" J. The weight is "+gF(m)+" kg × 9.8 m/s^2 = "+iF(w)+" N. The height is "+F3(eg)+" J / "+iF(w)+" N = "+F3(h)+" m. The object is "+F3(h)+" m above the reference level.",{m:m,v:v,em:em});
 });
 
 
@@ -2709,10 +2715,10 @@ E("u3-76-final-speed-heat",3,["PH11.7.6"],2,"gen",function(){
 E("u3-76-energy-account",3,["PH11.7.6"],1,"gen",function(){
   var ef=sfR(rf(90,200),3),Q0=sfR(rf(30,70),3),ei=sfR(ef+Q0,3),Q=sfR(ei-ef,3);
   var ctx=pick(["A block slides down a slope and friction acts.","A sled comes down a hill and friction acts.","A cart rolls down a ramp and friction acts."]);
-  var q=mcq(ctx+" The total mechanical energy at the top is "+gF(ei)+" J and the kinetic energy at the bottom is "+gF(ef)+" J. How much heat was produced by friction?",
+  var q=mcq(ctx+" The total mechanical energy at the top is "+gR(ei)+" J and the kinetic energy at the bottom is "+gR(ef)+" J. How much heat was produced by friction?",
     F3(Q)+" J",
     [F3(ef)+" J",F3(ei)+" J",F3(ei+ef)+" J"],
-    "The energy account must balance. The starting total is split between the kinetic energy at the bottom and the heat produced, so the heat is "+gF(ei)+" J - "+gF(ef)+" J = "+F3(Q)+" J.",{ei:ei,ef:ef});
+    "The energy account must balance. The starting total is split between the kinetic energy at the bottom and the heat produced, so the heat is "+gR(ei)+" J - "+gR(ef)+" J = "+F3(Q)+" J.",{ei:ei,ef:ef});
   q.figure=p22Bars([{t:"total at top",v:ei,vl:F3(ei)+" J"},{t:"kinetic at bottom",v:ef,vl:F3(ef)+" J"}]);return q;
 });
 
@@ -2742,21 +2748,21 @@ E("u3-77-efficiency-basic",3,["PH11.7.7"],2,"gen",function(){
   var use=sfR(rf(40,300),3),tot=sfR(use*rf(1.3,3),3);
   var ratio=sfR(use/tot,4),eff=sfR(ratio*100,3);
   var dev=pick(["A motor","A winch","A light bulb","A small heater"]);
-  return numq(dev+" takes in "+gF(tot)+" J of energy and produces "+gF(use)+" J of useful output energy. What is its percent efficiency? Give your answer as a decimal.",eff,Math.max(0.02*Math.abs(eff),1e-9),
-  "Percent efficiency is useful output divided by total input, times 100 percent. "+gF(use)+" J / "+gF(tot)+" J = "+iF(ratio)+". Then "+iF(ratio)+" × 100 = "+F3(eff)+". The percent efficiency is "+F3(eff)+" percent.",{use:use,tot:tot});
+  return numq(dev+" takes in "+gR(tot)+" J of energy and produces "+gR(use)+" J of useful output energy. What is its percent efficiency? Give your answer as a decimal.",eff,Math.max(0.02*Math.abs(eff),1e-9),
+  "Percent efficiency is useful output divided by total input, times 100 percent. "+gR(use)+" J / "+gR(tot)+" J = "+iF(ratio)+". Then "+iF(ratio)+" × 100 = "+F3(eff)+". The percent efficiency is "+F3(eff)+" percent.",{use:use,tot:tot});
 });
 
 E("u3-77-useful-output",3,["PH11.7.7"],2,"gen",function(){
   var tot=sfR(rf(200,900),3),effp=pick([20,25,30,40,45,50,60,75,80]);
   var dec=sfR(effp/100,4),use=sfR(tot*dec,3);
-  return numq("A machine is "+effp+" percent efficient and takes in "+gF(tot)+" J of energy. How much useful output energy does it produce? Give your answer in J.",use,Math.max(0.02*Math.abs(use),1e-9),
-  "The efficiency as a decimal is "+effp+" / 100 = "+iF(dec)+". The useful output is the input times that decimal: "+gF(tot)+" J × "+iF(dec)+" = "+F3(use)+" J. The machine produces "+F3(use)+" J of useful output.",{tot:tot,effp:effp});
+  return numq("A machine is "+effp+" percent efficient and takes in "+gR(tot)+" J of energy. How much useful output energy does it produce? Give your answer in J.",use,Math.max(0.02*Math.abs(use),1e-9),
+  "The efficiency as a decimal is "+effp+" / 100 = "+iF(dec)+". The useful output is the input times that decimal: "+gR(tot)+" J × "+iF(dec)+" = "+F3(use)+" J. The machine produces "+F3(use)+" J of useful output.",{tot:tot,effp:effp});
 });
 
 E("u3-77-electrical-mcq",3,["PH11.7.7"],2,"gen",function(){
   var tot=sfR(rf(300,900),3),effp=pick([25,30,40,60,70,80]);
   var use=sfR(tot*effp/100,3);
-  return mcq("An electric motor takes in "+gF(tot)+" J of electrical energy and produces "+gF(use)+" J of useful mechanical energy. What is the percent efficiency of the motor?",
+  return mcq("An electric motor takes in "+gR(tot)+" J of electrical energy and produces "+gR(use)+" J of useful mechanical energy. What is the percent efficiency of the motor?",
     F3(effp)+" percent",
     [F3(10000/effp)+" percent",F3(100-effp)+" percent",F3(effp/2)+" percent"],
     "Percent efficiency is useful output divided by total input, times 100 percent. Dividing the useful mechanical energy by the electrical input and multiplying by 100 gives "+F3(effp)+" percent. The motor is "+F3(effp)+" percent efficient.",{tot:tot,effp:effp});
@@ -2765,8 +2771,8 @@ E("u3-77-electrical-mcq",3,["PH11.7.7"],2,"gen",function(){
 E("u3-77-input-needed",3,["PH11.7.7"],2,"gen",function(){
   var use=sfR(rf(100,240),3),effp=pick([25,40,50,60,75,80]);
   var dec=sfR(effp/100,4),tot=sfR(use/dec,3);
-  return numq("A device is "+effp+" percent efficient. How much input energy is needed for it to produce "+gF(use)+" J of useful output energy? Give your answer in J.",tot,Math.max(0.02*Math.abs(tot),1e-9),
-  "The efficiency as a decimal is "+effp+" / 100 = "+iF(dec)+". The input is the required output divided by that decimal: "+gF(use)+" J / "+iF(dec)+" = "+F3(tot)+" J. It needs "+F3(tot)+" J of input energy.",{use:use,effp:effp});
+  return numq("A device is "+effp+" percent efficient. How much input energy is needed for it to produce "+gR(use)+" J of useful output energy? Give your answer in J.",tot,Math.max(0.02*Math.abs(tot),1e-9),
+  "The efficiency as a decimal is "+effp+" / 100 = "+iF(dec)+". The input is the required output divided by that decimal: "+gR(use)+" J / "+iF(dec)+" = "+F3(tot)+" J. It needs "+F3(tot)+" J of input energy.",{use:use,effp:effp});
 });
 
 
@@ -2780,9 +2786,9 @@ E("u3-77-efficiency-cr",3,["PH11.7.7"],2,"gen",function(){
   var targetEff=sfR(rf(35,85),3);
   var Ein=sfR(Eout/(targetEff/100),3);
   var eff=sfR((Eout/Ein)*100,3);
-  return numq("An electric hoist lifts a "+gF(m)+" kg crate vertically through "+gF(h)+" m while drawing "+gF(Ein)+" J of electrical energy. What is the percent efficiency of the hoist? Give your answer in %.",
+  return numq("An electric hoist lifts a "+gF(m)+" kg crate vertically through "+gF(h)+" m while drawing "+gR(Ein)+" J of electrical energy. What is the percent efficiency of the hoist? Give your answer in %.",
     eff,Math.max(0.02*Math.abs(eff),1e-9),
-    "The useful energy output is the gain in gravitational potential energy: E_out = "+gF(m)+" kg × 9.8 m/s^2 × "+gF(h)+" m = "+iF(Eout)+" J. Percent efficiency is useful output divided by total input times 100%: efficiency = ("+iF(Eout)+" J / "+gF(Ein)+" J) × 100% = "+F3(eff)+"%. The percent efficiency of the hoist is "+F3(eff)+"%.",
+    "The useful energy output is the gain in gravitational potential energy: E_out = "+gF(m)+" kg × 9.8 m/s^2 × "+gF(h)+" m = "+iF(Eout)+" J. Percent efficiency is useful output divided by total input times 100%: efficiency = ("+iF(Eout)+" J / "+gR(Ein)+" J) × 100% = "+F3(eff)+"%. The percent efficiency of the hoist is "+F3(eff)+"%.",
     {m:m,h:h,Ein:Ein});
 });
 
@@ -2832,9 +2838,9 @@ E("u3-77-compare-devices",3,["PH11.7.7"],2,"gen",function(){
   var d1=loserLabel+" is more efficient by "+F3(diff)+" percentage points";
   var d2=winnerLabel+" is more efficient by "+F3(wrongDiff)+" percentage points";
   var d3="Both "+ctx+" are equally efficient because both waste heat";
-  return mcq(labelA+" uses "+gF(inA)+" J of input energy to produce "+gF(outA)+" J of useful output energy, while "+labelB+" uses "+gF(inB)+" J of input energy to produce "+gF(outB)+" J of useful output energy. Which device is more efficient, and by how much?",
+  return mcq(labelA+" uses "+gR(inA)+" J of input energy to produce "+gR(outA)+" J of useful output energy, while "+labelB+" uses "+gR(inB)+" J of input energy to produce "+gR(outB)+" J of useful output energy. Which device is more efficient, and by how much?",
     key,[d1,d2,d3],
-    "Calculate each efficiency: "+labelA+" has efficiency ("+gF(outA)+" J / "+gF(inA)+" J) × 100% = "+F3(effA)+"%, and "+labelB+" has efficiency ("+gF(outB)+" J / "+gF(inB)+" J) × 100% = "+F3(effB)+"%. Comparing the two efficiencies gives a difference of |"+F3(effA)+"% - "+F3(effB)+"%| = "+F3(diff)+" percentage points. "+key+".",
+    "Calculate each efficiency: "+labelA+" has efficiency ("+gR(outA)+" J / "+gR(inA)+" J) × 100% = "+F3(effA)+"%, and "+labelB+" has efficiency ("+gR(outB)+" J / "+gR(inB)+" J) × 100% = "+F3(effB)+"%. Comparing the two efficiencies gives a difference of |"+F3(effA)+"% - "+F3(effB)+"%| = "+F3(diff)+" percentage points. "+key+".",
     {winner:winner,inA:inA,outA:outA,inB:inB,outB:outB,effA:effA,effB:effB});
 });
 /* ---------- 7.8 Work, time and power ---------- */
@@ -2848,8 +2854,8 @@ E("u3-78-power-cr",3,["PH11.7.8"],2,"gen",function(){
     "At a constant speed the lifting force equals the weight. The weight is "+gF(m)+" kg × 9.8 m/s^2 = "+iF(w)+" N. The work is "+iF(w)+" N × "+gF(h)+" m = "+F3(W)+" J. Power is work divided by time: "+F3(W)+" J / "+gF(t)+" s = "+F3(P)+" W. The power output is "+F3(P)+" W.",{m:m,h:h,t:t});
   }
   var P=sfR(rf(50,200),3),t=sfR(W/P,3);
-  return numq("A hoist with a power output of "+gF(P)+" W lifts a "+gF(m)+" kg load at a constant speed through a height of "+gF(h)+" m. How long does the lift take? Give your answer in s.",t,Math.max(0.02*Math.abs(t),1e-9),
-  "At a constant speed the lifting force equals the weight. The weight is "+gF(m)+" kg × 9.8 m/s^2 = "+iF(w)+" N. The work needed is "+iF(w)+" N × "+gF(h)+" m = "+F3(W)+" J. Time is work divided by power: "+F3(W)+" J / "+gF(P)+" W = "+F3(t)+" s. The lift takes "+F3(t)+" s.",{m:m,h:h,P:P});
+  return numq("A hoist with a power output of "+gR(P)+" W lifts a "+gF(m)+" kg load at a constant speed through a height of "+gF(h)+" m. How long does the lift take? Give your answer in s.",t,Math.max(0.02*Math.abs(t),1e-9),
+  "At a constant speed the lifting force equals the weight. The weight is "+gF(m)+" kg × 9.8 m/s^2 = "+iF(w)+" N. The work needed is "+iF(w)+" N × "+gF(h)+" m = "+F3(W)+" J. Time is work divided by power: "+F3(W)+" J / "+gR(P)+" W = "+F3(t)+" s. The lift takes "+F3(t)+" s.",{m:m,h:h,P:P});
 });
 
 E("u3-78-power-basic",3,["PH11.7.8"],2,"gen",function(){
@@ -2867,10 +2873,10 @@ E("u3-78-power-fv",3,["PH11.7.8"],2,"gen",function(){
 
 E("u3-78-time-work",3,["PH11.7.8"],2,"gen",function(){
   var P=sfR(rf(40,120),3),tdraw=sfR(rf(3,8),3),W=sfR(P*tdraw,3),t=sfR(W/P,3);
-  return mcq("A motor with a power output of "+gF(P)+" W does "+gF(W)+" J of work. How long does it take?",
+  return mcq("A motor with a power output of "+gR(P)+" W does "+gR(W)+" J of work. How long does it take?",
     F3(t)+" s",
     [F3(P/W)+" s",F3(W*P)+" s",F3(W/(2*P))+" s"],
-    "Power is work divided by time, so time is work divided by power. "+gF(W)+" J / "+gF(P)+" W = "+F3(t)+" s. It takes "+F3(t)+" s.",{P:P,W:W});
+    "Power is work divided by time, so time is work divided by power. "+gR(W)+" J / "+gR(P)+" W = "+F3(t)+" s. It takes "+F3(t)+" s.",{P:P,W:W});
 });
 
 
@@ -2918,10 +2924,10 @@ E("u3-78-rank-power",3,["PH11.7.8"],2,"gen",function(){
     if(n!==winIdx){ds.push(names[n]+" delivers the greatest power");}
   }
   ds.push("All three "+ctx+" deliver the same power");
-  var tableRows=names[0]+": work = "+gF(wArr[0])+" J, time = "+gF(tArr[0])+" s<br>"+names[1]+": work = "+gF(wArr[1])+" J, time = "+gF(tArr[1])+" s<br>"+names[2]+": work = "+gF(wArr[2])+" J, time = "+gF(tArr[2])+" s";
+  var tableRows=names[0]+": work = "+gR(wArr[0])+" J, time = "+gF(tArr[0])+" s<br>"+names[1]+": work = "+gR(wArr[1])+" J, time = "+gF(tArr[1])+" s<br>"+names[2]+": work = "+gR(wArr[2])+" J, time = "+gF(tArr[2])+" s";
   return mcq("Three "+ctx+" perform the amounts of work in the times listed below:<br>"+tableRows+"<br>Which device delivers the greatest average power?",
     key,ds,
-    "Power is work divided by time (P = W / Δt). Computing each power: "+names[0]+" delivers "+gF(wArr[0])+" J / "+gF(tArr[0])+" s = "+F3(pArr[0])+" W; "+names[1]+" delivers "+gF(wArr[1])+" J / "+gF(tArr[1])+" s = "+F3(pArr[1])+" W; "+names[2]+" delivers "+gF(wArr[2])+" J / "+gF(tArr[2])+" s = "+F3(pArr[2])+" W. "+key+".",
+    "Power is work divided by time (P = W / Δt). Computing each power: "+names[0]+" delivers "+gR(wArr[0])+" J / "+gF(tArr[0])+" s = "+F3(pArr[0])+" W; "+names[1]+" delivers "+gR(wArr[1])+" J / "+gF(tArr[1])+" s = "+F3(pArr[1])+" W; "+names[2]+" delivers "+gR(wArr[2])+" J / "+gF(tArr[2])+" s = "+F3(pArr[2])+" W. "+key+".",
     {winIdx:winIdx,w0:wArr[0],t0:tArr[0],w1:wArr[1],t1:tArr[1],w2:wArr[2],t2:tArr[2],p0:pArr[0],p1:pArr[1],p2:pArr[2]});
 });
 
@@ -2947,11 +2953,11 @@ E("u3-78-ke-rate",3,["PH11.7.8"],2,"gen",function(){
   var P=sfR(dEk/t,3);
   var promptTxt,solTxt;
   if(speedingUp){
-    promptTxt="A "+gF(m)+" kg "+vehicle+" accelerates from "+gF(vi)+" m/s to "+gF(vf)+" m/s in "+gF(t)+" s. What is the average power delivered by the net force during this change? Give your answer in W.";
-    solTxt="The initial kinetic energy is Ek_i = 0.5 × "+gF(m)+" kg × ("+gF(vi)+" m/s)^2 = "+iF(Eki)+" J, and the final kinetic energy is Ek_f = 0.5 × "+gF(m)+" kg × ("+gF(vf)+" m/s)^2 = "+iF(Ekf)+" J. The net work equals the kinetic energy gained: ΔEk = "+iF(Ekf)+" J - "+iF(Eki)+" J = "+iF(dEk)+" J. Dividing by time gives average power: P = "+iF(dEk)+" J / "+gF(t)+" s = "+F3(P)+" W. The average power delivered is "+F3(P)+" W.";
+    promptTxt="A "+gR(m)+" kg "+vehicle+" accelerates from "+gF(vi)+" m/s to "+gF(vf)+" m/s in "+gF(t)+" s. What is the average power delivered by the net force during this change? Give your answer in W.";
+    solTxt="The initial kinetic energy is Ek_i = 0.5 × "+gR(m)+" kg × ("+gF(vi)+" m/s)^2 = "+iF(Eki)+" J, and the final kinetic energy is Ek_f = 0.5 × "+gR(m)+" kg × ("+gF(vf)+" m/s)^2 = "+iF(Ekf)+" J. The net work equals the kinetic energy gained: ΔEk = "+iF(Ekf)+" J - "+iF(Eki)+" J = "+iF(dEk)+" J. Dividing by time gives average power: P = "+iF(dEk)+" J / "+gF(t)+" s = "+F3(P)+" W. The average power delivered is "+F3(P)+" W.";
   }else{
-    promptTxt="A "+gF(m)+" kg "+vehicle+" slows down from "+gF(vi)+" m/s to "+gF(vf)+" m/s in "+gF(t)+" s. Taking the energy dissipated as positive, what is the average power absorbed by the brakes during this stop? Give your answer in W.";
-    solTxt="The initial kinetic energy is Ek_i = 0.5 × "+gF(m)+" kg × ("+gF(vi)+" m/s)^2 = "+iF(Eki)+" J, and the final kinetic energy is Ek_f = 0.5 × "+gF(m)+" kg × ("+gF(vf)+" m/s)^2 = "+iF(Ekf)+" J. Reporting the energy dissipated as a positive amount, ΔEk = "+iF(Eki)+" J - "+iF(Ekf)+" J = "+iF(dEk)+" J. Dividing by time gives average power: P = "+iF(dEk)+" J / "+gF(t)+" s = "+F3(P)+" W. The average power absorbed is "+F3(P)+" W.";
+    promptTxt="A "+gR(m)+" kg "+vehicle+" slows down from "+gF(vi)+" m/s to "+gF(vf)+" m/s in "+gF(t)+" s. Taking the energy dissipated as positive, what is the average power absorbed by the brakes during this stop? Give your answer in W.";
+    solTxt="The initial kinetic energy is Ek_i = 0.5 × "+gR(m)+" kg × ("+gF(vi)+" m/s)^2 = "+iF(Eki)+" J, and the final kinetic energy is Ek_f = 0.5 × "+gR(m)+" kg × ("+gF(vf)+" m/s)^2 = "+iF(Ekf)+" J. Reporting the energy dissipated as a positive amount, ΔEk = "+iF(Eki)+" J - "+iF(Ekf)+" J = "+iF(dEk)+" J. Dividing by time gives average power: P = "+iF(dEk)+" J / "+gF(t)+" s = "+F3(P)+" W. The average power absorbed is "+F3(P)+" W.";
   }
   return numq(promptTxt,P,Math.max(0.02*Math.abs(P),1e-9),solTxt,{m:m,vi:vi,vf:vf,t:t});
 });
@@ -2960,8 +2966,8 @@ E("u3-78-ke-rate",3,["PH11.7.8"],2,"gen",function(){
 E("u3-79-hooke-force",3,["PH11.7.9"],2,"gen",function(){
   var k=sfR(rf(20,200),3),xcm=ri(5,30),x=sfR(xcm/100,3),F=sfR(k*x,3);
   var ctx=pick(["A spring with a spring constant of","A bungee cord with a spring constant of","A spring scale spring with a spring constant of"]);
-  var q=numq(ctx+" "+gF(k)+" N/m is stretched by "+xcm+" cm. How large is the spring force? Give your answer in N.",F,Math.max(0.02*Math.abs(F),1e-9),
-  "Hooke's law needs the stretch in metres: "+xcm+" / 100 = "+iF(x)+" m. Then F = k x gives "+gF(k)+" N/m × "+gF(x)+" m = "+F3(F)+" N. The spring force is "+F3(F)+" N, directed back toward the unstretched position.",{k:k,xcm:xcm});
+  var q=numq(ctx+" "+gR(k)+" N/m is stretched by "+xcm+" cm. How large is the spring force? Give your answer in N.",F,Math.max(0.02*Math.abs(F),1e-9),
+  "Hooke's law needs the stretch in metres: "+xcm+" / 100 = "+iF(x)+" m. Then F = k x gives "+gR(k)+" N/m × "+gF(x)+" m = "+F3(F)+" N. The spring force is "+F3(F)+" N, directed back toward the unstretched position.",{k:k,xcm:xcm});
     q.figure=p22Spring(gF(xcm)+" cm","force = ?");return q;
 });
 
@@ -2974,8 +2980,8 @@ E("u3-79-spring-constant",3,["PH11.7.9"],2,"gen",function(){
 
 E("u3-79-stretch",3,["PH11.7.9"],2,"gen",function(){
   var k=sfR(rf(30,150),3),F=sfR(rf(5,45),3),x=sfR(F/k,3);
-  var q=numq("A spring with a spring constant of "+gF(k)+" N/m has a force of "+gF(F)+" N applied to it. How far does it stretch from its unstretched length? Give your answer in m.",x,Math.max(0.02*Math.abs(x),1e-9),
-  "From Hooke's law, x = F / k. "+gF(F)+" N / "+gF(k)+" N/m = "+F3(x)+" m. The spring stretches "+F3(x)+" m.",{k:k,F:F});
+  var q=numq("A spring with a spring constant of "+gR(k)+" N/m has a force of "+gF(F)+" N applied to it. How far does it stretch from its unstretched length? Give your answer in m.",x,Math.max(0.02*Math.abs(x),1e-9),
+  "From Hooke's law, x = F / k. "+gF(F)+" N / "+gR(k)+" N/m = "+F3(x)+" m. The spring stretches "+F3(x)+" m.",{k:k,F:F});
     q.figure=p22Spring("stretch = ?",gF(F)+" N");return q;
 });
 
@@ -2991,10 +2997,10 @@ E("u3-79-graph-k",3,["PH11.7.9"],2,"gen",function(){
 
 E("u3-79-spring-mcq",3,["PH11.7.9"],2,"gen",function(){
   var k=sfR(rf(20,100),3),x=sfR(rf(0.10,0.30),3),F=sfR(k*x,3);
-  var q=mcq("A spring with a spring constant of "+gF(k)+" N/m is stretched by "+gF(x)+" m. How large is the spring force?",
+  var q=mcq("A spring with a spring constant of "+gR(k)+" N/m is stretched by "+gF(x)+" m. How large is the spring force?",
     F3(F)+" N",
     [F3(k/x)+" N",F3(k+x)+" N",F3(x/k)+" N"],
-    "Hooke's law gives the size of the spring force as F = k x. "+gF(k)+" N/m × "+gF(x)+" m = "+F3(F)+" N. The spring force is "+F3(F)+" N.",{k:k,x:x});
+    "Hooke's law gives the size of the spring force as F = k x. "+gR(k)+" N/m × "+gF(x)+" m = "+F3(F)+" N. The spring force is "+F3(F)+" N.",{k:k,x:x});
     q.figure=p22Spring(gF(x)+" m","force = ?");return q;
 });
 
@@ -3008,9 +3014,9 @@ E("u3-79-spring-launch-cr",3,["PH11.7.9"],2,"gen",function(){
   var m=sfR(rf(0.02,0.5),3);
   var Es=sfR(0.5*k*x*x,4);
   var v=sfR(Math.sqrt((2*Es)/m),3);
-  return numq("A spring launcher with a spring constant of "+gF(k)+" N/m is compressed by "+gF(x)+" m and used to launch a "+gF(m)+" kg ball along a level frictionless track. What is the launch speed of the ball as it leaves the spring? Give your answer in m/s.",
+  return numq("A spring launcher with a spring constant of "+gR(k)+" N/m is compressed by "+gF(x)+" m and used to launch a "+gF(m)+" kg ball along a level frictionless track. What is the launch speed of the ball as it leaves the spring? Give your answer in m/s.",
     v,Math.max(0.02*Math.abs(v),1e-9),
-    "First calculate the elastic potential energy stored in the compressed spring: Es = 0.5 × "+gF(k)+" N/m × ("+gF(x)+" m)^2 = "+iF(Es)+" J. With friction neglected, all of this stored energy becomes the ball's kinetic energy: Ek = 0.5 × "+gF(m)+" kg × v^2 = "+iF(Es)+" J. Solving for speed gives v = sqrt(2 × "+iF(Es)+" J / "+gF(m)+" kg) = "+F3(v)+" m/s. The launch speed of the ball is "+F3(v)+" m/s.",
+    "First calculate the elastic potential energy stored in the compressed spring: Es = 0.5 × "+gR(k)+" N/m × ("+gF(x)+" m)^2 = "+iF(Es)+" J. With friction neglected, all of this stored energy becomes the ball's kinetic energy: Ek = 0.5 × "+gF(m)+" kg × v^2 = "+iF(Es)+" J. Solving for speed gives v = sqrt(2 × "+iF(Es)+" J / "+gF(m)+" kg) = "+F3(v)+" m/s. The launch speed of the ball is "+F3(v)+" m/s.",
     {k:k,x:x,m:m});
 });
 /* ---------- 7.10 Simple harmonic motion, horizontal spring ---------- */
@@ -3116,9 +3122,9 @@ E("u3-710-period-cr",3,["PH11.7.10"],2,"gen",function(){
   var n=ri(5,20);
   var T=sfR(2*Math.PI*Math.sqrt(m/k),4);
   var tTotal=sfR(T*n,3);
-  return numq("A "+gF(m)+" kg block attached to a horizontal spring with a spring constant of "+gF(k)+" N/m oscillates in simple harmonic motion on a frictionless surface. How much time does the block take to complete "+n+" full oscillations? Give your answer in s.",
+  return numq("A "+gF(m)+" kg block attached to a horizontal spring with a spring constant of "+gR(k)+" N/m oscillates in simple harmonic motion on a frictionless surface. How much time does the block take to complete "+n+" full oscillations? Give your answer in s.",
     tTotal,Math.max(0.02*Math.abs(tTotal),1e-9),
-    "The period of a mass oscillating on a spring is T = 2π sqrt(m / k). Substituting the given values gives T = 2π × sqrt("+gF(m)+" kg / "+gF(k)+" N/m) = "+iF(T)+" s. For "+n+" full oscillations, the total elapsed time is t = "+n+" × "+iF(T)+" s = "+F3(tTotal)+" s. The block takes "+F3(tTotal)+" s.",
+    "The period of a mass oscillating on a spring is T = 2π sqrt(m / k). Substituting the given values gives T = 2π × sqrt("+gF(m)+" kg / "+gR(k)+" N/m) = "+iF(T)+" s. For "+n+" full oscillations, the total elapsed time is t = "+n+" × "+iF(T)+" s = "+F3(tTotal)+" s. The block takes "+F3(tTotal)+" s.",
     {m:m,k:k,n:n});
 });
 
@@ -3169,24 +3175,24 @@ E("u3-711-shm-energy-cr",3,["PH11.7.11"],2,"gen",function(){
   var halfk=sfR(0.5*k,4),A2=sfR(A*A,4),x2=sfR(x*x,4);
   var etot=sfR(halfk*A2,3),es=sfR(halfk*x2,3),ke=sfR(etot-es,3);
   var where=branch==="table"?"on a frictionless table":"on a smooth horizontal track";
-  var q=numq("A mass oscillates "+where+" on a horizontal spring with spring constant "+gF(k)+" N/m and amplitude "+gF(A)+" m. What is its kinetic energy when it is "+gF(x)+" m from equilibrium? Give your answer in J.",ke,Math.max(0.02*Math.abs(ke),1e-9),
-  "The total energy is set by the amplitude, where all the energy is elastic potential energy. Half the spring constant is 0.500 × "+gF(k)+" N/m = "+iF(halfk)+" N/m. The amplitude squared is "+gF(A)+" m × "+gF(A)+" m = "+iF(A2)+" m^2, so the total energy is "+iF(halfk)+" N/m × "+iF(A2)+" m^2 = "+F3(etot)+" J. At the stated displacement, the displacement squared is "+gF(x)+" m × "+gF(x)+" m = "+iF(x2)+" m^2, so the elastic potential energy is "+iF(halfk)+" N/m × "+iF(x2)+" m^2 = "+F3(es)+" J. The rest is kinetic: "+F3(etot)+" J - "+F3(es)+" J = "+F3(ke)+" J. The kinetic energy is "+F3(ke)+" J.",{k:k,A:A,x:x});
+  var q=numq("A mass oscillates "+where+" on a horizontal spring with spring constant "+gR(k)+" N/m and amplitude "+gF(A)+" m. What is its kinetic energy when it is "+gF(x)+" m from equilibrium? Give your answer in J.",ke,Math.max(0.02*Math.abs(ke),1e-9),
+  "The total energy is set by the amplitude, where all the energy is elastic potential energy. Half the spring constant is 0.500 × "+gR(k)+" N/m = "+iF(halfk)+" N/m. The amplitude squared is "+gF(A)+" m × "+gF(A)+" m = "+iF(A2)+" m^2, so the total energy is "+iF(halfk)+" N/m × "+iF(A2)+" m^2 = "+F3(etot)+" J. At the stated displacement, the displacement squared is "+gF(x)+" m × "+gF(x)+" m = "+iF(x2)+" m^2, so the elastic potential energy is "+iF(halfk)+" N/m × "+iF(x2)+" m^2 = "+F3(es)+" J. The rest is kinetic: "+F3(etot)+" J - "+F3(es)+" J = "+F3(ke)+" J. The kinetic energy is "+F3(ke)+" J.",{k:k,A:A,x:x});
   q.figure=p22Spring("displacement "+gF(x)+" m",null);return q;
 });
 
 E("u3-711-elastic-pe",3,["PH11.7.11"],2,"gen",function(){
   var k=sfR(rf(20,150),3),x=sfR(rf(0.05,0.35),3);
   var halfk=sfR(0.5*k,4),x2=sfR(x*x,4),es=sfR(halfk*x2,3);
-  var q=numq("A spring with spring constant "+gF(k)+" N/m is stretched by "+gF(x)+" m. What is the elastic potential energy stored in the spring? Give your answer in J.",es,Math.max(0.02*Math.abs(es),1e-9),
-  "Elastic potential energy is Es = 1/2 k x^2. Half the spring constant is 0.500 × "+gF(k)+" N/m = "+iF(halfk)+" N/m. The stretch squared is "+gF(x)+" m × "+gF(x)+" m = "+iF(x2)+" m^2. Then "+iF(halfk)+" N/m × "+iF(x2)+" m^2 = "+F3(es)+" J. The elastic potential energy is "+F3(es)+" J.",{k:k,x:x});
+  var q=numq("A spring with spring constant "+gR(k)+" N/m is stretched by "+gF(x)+" m. What is the elastic potential energy stored in the spring? Give your answer in J.",es,Math.max(0.02*Math.abs(es),1e-9),
+  "Elastic potential energy is Es = 1/2 k x^2. Half the spring constant is 0.500 × "+gR(k)+" N/m = "+iF(halfk)+" N/m. The stretch squared is "+gF(x)+" m × "+gF(x)+" m = "+iF(x2)+" m^2. Then "+iF(halfk)+" N/m × "+iF(x2)+" m^2 = "+F3(es)+" J. The elastic potential energy is "+F3(es)+" J.",{k:k,x:x});
   q.figure=p22Spring(gF(x)+" m",null);return q;
 });
 
 E("u3-711-total-energy",3,["PH11.7.11"],2,"gen",function(){
   var k=sfR(rf(20,150),3),A=sfR(rf(0.08,0.35),3);
   var halfk=sfR(0.5*k,4),A2=sfR(A*A,4),etot=sfR(halfk*A2,3);
-  var q=numq("A mass oscillates on a horizontal spring with spring constant "+gF(k)+" N/m and amplitude "+gF(A)+" m. What is the total mechanical energy of the system? Give your answer in J.",etot,Math.max(0.02*Math.abs(etot),1e-9),
-  "At the amplitude the mass is momentarily at rest, so all the energy is elastic potential energy and that amount is the total. Half the spring constant is 0.500 × "+gF(k)+" N/m = "+iF(halfk)+" N/m. The amplitude squared is "+gF(A)+" m × "+gF(A)+" m = "+iF(A2)+" m^2. Then "+iF(halfk)+" N/m × "+iF(A2)+" m^2 = "+F3(etot)+" J. The total mechanical energy is "+F3(etot)+" J.",{k:k,A:A});
+  var q=numq("A mass oscillates on a horizontal spring with spring constant "+gR(k)+" N/m and amplitude "+gF(A)+" m. What is the total mechanical energy of the system? Give your answer in J.",etot,Math.max(0.02*Math.abs(etot),1e-9),
+  "At the amplitude the mass is momentarily at rest, so all the energy is elastic potential energy and that amount is the total. Half the spring constant is 0.500 × "+gR(k)+" N/m = "+iF(halfk)+" N/m. The amplitude squared is "+gF(A)+" m × "+gF(A)+" m = "+iF(A2)+" m^2. Then "+iF(halfk)+" N/m × "+iF(A2)+" m^2 = "+F3(etot)+" J. The total mechanical energy is "+F3(etot)+" J.",{k:k,A:A});
   q.figure=p22Spring("amplitude "+gF(A)+" m",null);return q;
 });
 
@@ -3197,8 +3203,8 @@ E("u3-711-speed-at-x",3,["PH11.7.11"],2,"gen",function(){
   var halfk=sfR(0.5*k,4),A2=sfR(A*A,4),x2=sfR(x*x,4);
   var etot=sfR(halfk*A2,3),es=sfR(halfk*x2,3),ke=sfR(etot-es,3);
   var twoKe=sfR(2*ke,4),v2=sfR(twoKe/m,4),v=sfR(Math.sqrt(v2),3);
-  var q=numq("A "+gF(m)+" kg mass oscillates on a horizontal spring with spring constant "+gF(k)+" N/m and amplitude "+gF(A)+" m. What is its speed when it is "+gF(x)+" m from equilibrium? Give your answer in m/s.",v,Math.max(0.02*Math.abs(v),1e-9),
-  "Find the kinetic energy at that displacement first. Half the spring constant is 0.500 × "+gF(k)+" N/m = "+iF(halfk)+" N/m. The total energy, from the amplitude, is "+iF(halfk)+" N/m × "+iF(A2)+" m^2 = "+F3(etot)+" J, using the amplitude squared, "+iF(A2)+" m^2. The elastic potential energy at the displacement is "+iF(halfk)+" N/m × "+iF(x2)+" m^2 = "+F3(es)+" J, using the displacement squared, "+iF(x2)+" m^2. The kinetic energy is "+F3(etot)+" J - "+F3(es)+" J = "+F3(ke)+" J. Twice the kinetic energy is 2 × "+F3(ke)+" J = "+iF(twoKe)+" J. Then "+iF(twoKe)+" J / "+gF(m)+" kg = "+iF(v2)+" m^2/s^2. The speed is the square root of "+iF(v2)+" m^2/s^2, which is "+F3(v)+" m/s.",{m:m,k:k,A:A,x:x});
+  var q=numq("A "+gF(m)+" kg mass oscillates on a horizontal spring with spring constant "+gR(k)+" N/m and amplitude "+gF(A)+" m. What is its speed when it is "+gF(x)+" m from equilibrium? Give your answer in m/s.",v,Math.max(0.02*Math.abs(v),1e-9),
+  "Find the kinetic energy at that displacement first. Half the spring constant is 0.500 × "+gR(k)+" N/m = "+iF(halfk)+" N/m. The total energy, from the amplitude, is "+iF(halfk)+" N/m × "+iF(A2)+" m^2 = "+F3(etot)+" J, using the amplitude squared, "+iF(A2)+" m^2. The elastic potential energy at the displacement is "+iF(halfk)+" N/m × "+iF(x2)+" m^2 = "+F3(es)+" J, using the displacement squared, "+iF(x2)+" m^2. The kinetic energy is "+F3(etot)+" J - "+F3(es)+" J = "+F3(ke)+" J. Twice the kinetic energy is 2 × "+F3(ke)+" J = "+iF(twoKe)+" J. Then "+iF(twoKe)+" J / "+gF(m)+" kg = "+iF(v2)+" m^2/s^2. The speed is the square root of "+iF(v2)+" m^2/s^2, which is "+F3(v)+" m/s.",{m:m,k:k,A:A,x:x});
   q.figure=p22Spring("displacement "+gF(x)+" m",null);return q;
 });
 
@@ -3208,8 +3214,8 @@ E("u3-711-speed-equilibrium",3,["PH11.7.11"],2,"gen",function(){
   var m=sfR(rf(0.5,3),3),k=sfR(rf(20,100),3),A=sfR(rf(0.10,0.35),3);
   var halfk=sfR(0.5*k,4),A2=sfR(A*A,4),etot=sfR(halfk*A2,3);
   var twoE=sfR(2*etot,4),v2=sfR(twoE/m,4),v=sfR(Math.sqrt(v2),3);
-  var q=numq("A "+gF(m)+" kg mass oscillates on a horizontal spring with spring constant "+gF(k)+" N/m and amplitude "+gF(A)+" m. What is its speed as it passes through equilibrium? Give your answer in m/s.",v,Math.max(0.02*Math.abs(v),1e-9),
-  "At equilibrium the elastic potential energy is zero, so all the total energy is kinetic there. Half the spring constant is 0.500 × "+gF(k)+" N/m = "+iF(halfk)+" N/m. The amplitude squared is "+gF(A)+" m × "+gF(A)+" m = "+iF(A2)+" m^2, so the total energy is "+iF(halfk)+" N/m × "+iF(A2)+" m^2 = "+F3(etot)+" J. Twice the total energy is 2 × "+F3(etot)+" J = "+iF(twoE)+" J. Then "+iF(twoE)+" J / "+gF(m)+" kg = "+iF(v2)+" m^2/s^2. The speed is the square root of "+iF(v2)+" m^2/s^2, which is "+F3(v)+" m/s.",{m:m,k:k,A:A});
+  var q=numq("A "+gF(m)+" kg mass oscillates on a horizontal spring with spring constant "+gR(k)+" N/m and amplitude "+gF(A)+" m. What is its speed as it passes through equilibrium? Give your answer in m/s.",v,Math.max(0.02*Math.abs(v),1e-9),
+  "At equilibrium the elastic potential energy is zero, so all the total energy is kinetic there. Half the spring constant is 0.500 × "+gR(k)+" N/m = "+iF(halfk)+" N/m. The amplitude squared is "+gF(A)+" m × "+gF(A)+" m = "+iF(A2)+" m^2, so the total energy is "+iF(halfk)+" N/m × "+iF(A2)+" m^2 = "+F3(etot)+" J. Twice the total energy is 2 × "+F3(etot)+" J = "+iF(twoE)+" J. Then "+iF(twoE)+" J / "+gF(m)+" kg = "+iF(v2)+" m^2/s^2. The speed is the square root of "+iF(v2)+" m^2/s^2, which is "+F3(v)+" m/s.",{m:m,k:k,A:A});
   q.figure=p22Spring("amplitude "+gF(A)+" m",null);return q;
 });
 
@@ -3225,9 +3231,9 @@ E("u3-711-ke-at-x",3,["PH11.7.11"],2,"gen",function(){
   var Etot=sfR(0.5*k*A*A,4);
   var Es=sfR(0.5*k*x*x,4);
   var Ek=sfR(Etot-Es,3);
-  return numq("A mass attached to a horizontal spring of spring constant "+gF(k)+" N/m oscillates on a frictionless surface with an amplitude of "+gF(A)+" m. What is the kinetic energy of the mass when its displacement from equilibrium is "+gF(x)+" m? Give your answer in J.",
+  return numq("A mass attached to a horizontal spring of spring constant "+gR(k)+" N/m oscillates on a frictionless surface with an amplitude of "+gF(A)+" m. What is the kinetic energy of the mass when its displacement from equilibrium is "+gF(x)+" m? Give your answer in J.",
     Ek,Math.max(0.02*Math.abs(Ek),1e-9),
-    "First calculate the total mechanical energy from the amplitude: E_total = 0.5 × "+gF(k)+" N/m × ("+gF(A)+" m)^2 = "+iF(Etot)+" J. Next calculate the elastic potential energy at x = "+gF(x)+" m: Es = 0.5 × "+gF(k)+" N/m × ("+gF(x)+" m)^2 = "+iF(Es)+" J. Since E_total = Ek + Es, the kinetic energy is Ek = "+iF(Etot)+" J - "+iF(Es)+" J = "+F3(Ek)+" J. The kinetic energy of the mass is "+F3(Ek)+" J.",
+    "First calculate the total mechanical energy from the amplitude: E_total = 0.5 × "+gR(k)+" N/m × ("+gF(A)+" m)^2 = "+iF(Etot)+" J. Next calculate the elastic potential energy at x = "+gF(x)+" m: Es = 0.5 × "+gR(k)+" N/m × ("+gF(x)+" m)^2 = "+iF(Es)+" J. Since E_total = Ek + Es, the kinetic energy is Ek = "+iF(Etot)+" J - "+iF(Es)+" J = "+F3(Ek)+" J. The kinetic energy of the mass is "+F3(Ek)+" J.",
     {k:k,A:A,x:x});
 });
 /* ---------- 7.12 Elastic and inelastic collisions ---------- */
@@ -3270,8 +3276,8 @@ E("u3-712-classify-mcq",3,["PH11.7.12"],2,"gen",function(){
 
 E("u3-712-ke-lost",3,["PH11.7.12"],2,"gen",function(){
   var kei=sfR(rf(150,600),3),kef=sfR(kei*rf(0.3,0.7),3),lost=sfR(kei-kef,3);
-  var q=numq("In a collision, the total kinetic energy of the objects is "+gF(kei)+" J before the collision and "+gF(kef)+" J after the collision. How much kinetic energy is lost in the collision? Give your answer in J.",lost,Math.max(0.02*Math.abs(lost),1e-9),
-  "The kinetic energy lost is the drop in kinetic energy. "+gF(kei)+" J - "+gF(kef)+" J = "+F3(lost)+" J. The collision loses "+F3(lost)+" J of kinetic energy, so it is not elastic.",{kei:kei,kef:kef});
+  var q=numq("In a collision, the total kinetic energy of the objects is "+gR(kei)+" J before the collision and "+gR(kef)+" J after the collision. How much kinetic energy is lost in the collision? Give your answer in J.",lost,Math.max(0.02*Math.abs(lost),1e-9),
+  "The kinetic energy lost is the drop in kinetic energy. "+gR(kei)+" J - "+gR(kef)+" J = "+F3(lost)+" J. The collision loses "+F3(lost)+" J of kinetic energy, so it is not elastic.",{kei:kei,kef:kef});
   q.figure=p22Bars([{t:"before",v:kei,vl:F3(kei)+" J"},{t:"after",v:kef,vl:F3(kef)+" J"}]);return q;
 });
 
@@ -3628,8 +3634,8 @@ E("u3-714-sources",3,["PH11.7.14"],1,"var",varset([
 E("u3-714-half-life-remaining",3,["PH11.7.14"],2,"gen",function(){
   var init=sfR(rf(10,100),3),n=ri(1,5),div=Math.pow(2,n),rem=sfR(init/div,3);
   var iso=pick(["a radioactive sample","a sample of a medical isotope","a sample of a radioactive tracer","a rock sample containing a radioactive isotope"]);
-  return numq("After "+n+" half-lives, how much of "+iso+" that started at "+gF(init)+" g remains undecayed? Give your answer in g.",rem,Math.max(0.02*Math.abs(rem),1e-9),
-  "Each half-life halves the amount remaining. After "+n+" half-lives the sample has been halved "+n+" times, a factor of "+div+". "+gF(init)+" g / "+div+" = "+F3(rem)+" g. The amount remaining is "+F3(rem)+" g. The count of half-lives is an exact number, so it carries no rounding of its own.",{init:init,n:n});
+  return numq("After "+n+" half-lives, how much of "+iso+" that started at "+gR(init)+" g remains undecayed? Give your answer in g.",rem,Math.max(0.02*Math.abs(rem),1e-9),
+  "Each half-life halves the amount remaining. After "+n+" half-lives the sample has been halved "+n+" times, a factor of "+div+". "+gR(init)+" g / "+div+" = "+F3(rem)+" g. The amount remaining is "+F3(rem)+" g. The count of half-lives is an exact number, so it carries no rounding of its own.",{init:init,n:n});
 });
 
 E("u3-714-half-life-graph",3,["PH11.7.14"],2,"gen",function(){
@@ -3672,10 +3678,10 @@ E("u3-714-initial-amount",3,["PH11.7.14"],2,"gen",function(){
     cur=sfR(cur*2,4);
     steps.push("after "+i+" doubling"+(i>1?"s":"")+": "+iF(cur)+" "+mUnit);
   }
-  var stem=ctx==="medical"?("A hospital technologist measures "+gF(rem)+" "+mUnit+" of a medical radioisotope remaining "+gF(tElapsed)+" "+tUnit+" after preparation."):(ctx==="dating"?("A laboratory sample contains "+gF(rem)+" "+mUnit+" of a radioactive isotope after "+gF(tElapsed)+" "+tUnit+" of decay."):("A storage container holds "+gF(rem)+" "+mUnit+" of a radioactive isotope after "+gF(tElapsed)+" "+tUnit+"."));
+  var stem=ctx==="medical"?("A hospital technologist measures "+gR(rem)+" "+mUnit+" of a medical radioisotope remaining "+gR(tElapsed)+" "+tUnit+" after preparation."):(ctx==="dating"?("A laboratory sample contains "+gR(rem)+" "+mUnit+" of a radioactive isotope after "+gR(tElapsed)+" "+tUnit+" of decay."):("A storage container holds "+gR(rem)+" "+mUnit+" of a radioactive isotope after "+gR(tElapsed)+" "+tUnit+"."));
   return numq(stem+" If the isotope's half-life is "+gF(halfLife)+" "+tUnit+", how much of the isotope was present initially? Give your answer in "+mUnit+".",
     initAmt,Math.max(0.02*Math.abs(initAmt),1e-9),
-    "First find the number of half-lives elapsed: n = "+gF(tElapsed)+" "+tUnit+" / "+gF(halfLife)+" "+tUnit+" = "+n+" half-lives. Working backward from the remaining "+gF(rem)+" "+mUnit+", double the amount "+n+" time"+(n>1?"s":"")+" ("+steps.join("; ")+"), which gives N_0 = "+gF(rem)+" "+mUnit+" × 2^"+n+" = "+F3(initAmt)+" "+mUnit+". The initial amount of the isotope was "+F3(initAmt)+" "+mUnit+".",
+    "First find the number of half-lives elapsed: n = "+gR(tElapsed)+" "+tUnit+" / "+gF(halfLife)+" "+tUnit+" = "+n+" half-lives. Working backward from the remaining "+gR(rem)+" "+mUnit+", double the amount "+n+" time"+(n>1?"s":"")+" ("+steps.join("; ")+"), which gives N_0 = "+gR(rem)+" "+mUnit+" × 2^"+n+" = "+F3(initAmt)+" "+mUnit+". The initial amount of the isotope was "+F3(initAmt)+" "+mUnit+".",
     {halfLife:halfLife,n:n,rem:rem,tUnit:tUnit,mUnit:mUnit});
 });
 /* ---------- 7.15 Mass-energy equivalence ---------- */
@@ -4131,7 +4137,7 @@ E("u4-81-period-mc",4,["PH11.8.1"],1,"gen",function(){
   var f=sfR(rf(2.0,120),3);
   var T=1/f, ans=sfR(T,3);
   var sol="The period is the time for one complete cycle, and it is the reciprocal of the frequency: T = 1 ÷ f. Substituting, 1 ÷ "+iF(f)+" = "+iF(sfR(T,4))+" s, so the period is "+F3(ans)+" s.";
-  return mcq(ctx+" with a frequency of "+gF(f)+" Hz. What is the period of the motion?",
+  return mcq(ctx+" with a frequency of "+gR(f)+" Hz. What is the period of the motion?",
     F3(ans)+" s",
     [F3(sfR(2*T,3))+" s", F3(sfR(T/2,3))+" s", F3(f)+" s"],
     sol,{f:f});
@@ -4164,7 +4170,7 @@ E("u4-82-frequency-mc",4,["PH11.8.2"],1,"gen",function(){
   var lam=sfR(rf(0.200,3.00),3);
   var f=v/lam, ans=sfR(f,3);
   var sol="The wave equation is v = f λ, so f = v ÷ λ. Substituting, "+iF(v)+" m/s ÷ "+iF(lam)+" m = "+iF(sfR(f,4))+" Hz, so the frequency is "+F3(ans)+" Hz.";
-  return mcq("A wave travels at "+gF(v)+" m/s and has a wavelength of "+gF(lam)+" m. What is its frequency?",
+  return mcq("A wave travels at "+gR(v)+" m/s and has a wavelength of "+gF(lam)+" m. What is its frequency?",
     F3(ans)+" Hz",
     [F3(sfR(2*f,3))+" Hz", F3(sfR(f/2,3))+" Hz", F3(sfR(lam/v,3))+" Hz"],
     sol,{v:v,lam:lam});
@@ -4186,7 +4192,7 @@ E("u4-82-wavelength",4,["PH11.8.2"],2,"gen",function(){
   var f=sfR(rf(20.0,200),3);
   var l4=sfR(v/f,4), ans=sfR(l4,3);
   var sol="Rearrange the wave equation: λ = v ÷ f. "+iF(v)+" m/s ÷ "+iF(f)+" Hz = "+iF(l4)+" m, so the wavelength is "+F3(ans)+" m.";
-  return numq(ctx+" at "+gF(v)+" m/s with a frequency of "+gF(f)+" Hz. Find the wavelength. Give your answer in m.",
+  return numq(ctx+" at "+gR(v)+" m/s with a frequency of "+gR(f)+" Hz. Find the wavelength. Give your answer in m.",
     ans, Math.max(0.02*Math.abs(ans),1e-9), sol, {v:v,f:f});
 });
 
@@ -4197,7 +4203,7 @@ E("u4-82-wave-eq-cr",4,["PH11.8.2"],2,"gen",function(){
   var f4=sfR(1/T,4);
   var l4=sfR(v/f4,4), ans=sfR(l4,3);
   var sol="First change the period to a frequency: f = 1 ÷ T. 1 ÷ "+iF(T)+" s = "+iF(f4)+" Hz. Then use the wave equation solved for wavelength: λ = v ÷ f. "+iF(v)+" m/s ÷ "+iF(f4)+" Hz = "+iF(l4)+" m. The wavelength is "+F3(ans)+" m.";
-  return numq(ctx+" where the wave speed is "+gF(v)+" m/s. The period of the vibration is "+gF(T)+" s. Find the wavelength of the wave. Give your answer in m.",
+  return numq(ctx+" where the wave speed is "+gR(v)+" m/s. The period of the vibration is "+gF(T)+" s. Find the wavelength of the wave. Give your answer in m.",
     ans, Math.max(0.02*Math.abs(ans),1e-9), sol, {v:v,T:T});
 });
 
@@ -4209,7 +4215,7 @@ E("u4-82-combined-mc",4,["PH11.8.2"],2,"gen",function(){
   var f=sfR(rf(2.0,60.0),3);
   var v=D/t, lam=v/f, ans=sfR(lam,3);
   var sol="The speed is not given, so find it first from the travel data: v = "+iF(D)+" m ÷ "+iF(t)+" s = "+iF(sfR(v,4))+" m/s. Then the wave equation gives λ = v ÷ f: "+iF(sfR(v,4))+" m/s ÷ "+iF(f)+" Hz = "+iF(sfR(lam,4))+" m. The wavelength is "+F3(ans)+" m.";
-  return mcq("A wave crest travels "+gF(D)+" m in "+gF(t)+" s. The wave has a frequency of "+gF(f)+" Hz. What is its wavelength?",
+  return mcq("A wave crest travels "+gR(D)+" m in "+gF(t)+" s. The wave has a frequency of "+gF(f)+" Hz. What is its wavelength?",
     F3(ans)+" m",
     [F3(sfR(2*lam,3))+" m", F3(sfR(lam/2,3))+" m", F3(sfR(v*f,3))+" m"],
     sol,{D:D,t:t,f:f});
@@ -4410,7 +4416,7 @@ E("u4-84-standing-cr",4,["PH11.8.4"],2,"gen",function(){
   var l4=sfR(twoL/n,4);
   var f4=sfR(v/l4,4), ans=sfR(f4,3);
   var sol="On a string fixed at both ends the n-th harmonic has wavelength 2L ÷ n. First, 2 × "+iF(L)+" m = "+iF(twoL)+" m. Then "+iF(twoL)+" m ÷ "+n+" = "+iF(l4)+" m, so the wavelength is "+iF(l4)+" m. Then use v = f λ: f = v ÷ λ = "+iF(v)+" m/s ÷ "+iF(l4)+" m = "+iF(f4)+" Hz. The frequency of harmonic number "+n+" is "+F3(ans)+" Hz.";
-  var q=numq(ctx+" of length "+gF(L)+" m is fixed at both ends. Waves travel along it at "+gF(v)+" m/s. Find the frequency of harmonic number "+n+" (counting the fundamental as number 1). Give your answer in Hz.",
+  var q=numq(ctx+" of length "+gF(L)+" m is fixed at both ends. Waves travel along it at "+gR(v)+" m/s. Find the frequency of harmonic number "+n+" (counting the fundamental as number 1). Give your answer in Hz.",
     ans, Math.max(0.02*Math.abs(ans),1e-9), sol, {L:L,n:n,v:v});
     q.figure=p22StandString(n,gF(L)+" m");return q;
 });
@@ -4423,8 +4429,8 @@ E("u4-84-open-column",4,["PH11.8.4"],2,"gen",function(){
   var lam2=sfR(2*L/idx,4);
   var f4=sfR(340/lam2,4), ans=sfR(f4,3);
   var word=["first","second","third"][idx-1];
-  var sol="In an open air column the resonant lengths are λ/2, λ, 3λ/2, and so on. The "+word+" resonance has length "+idx+"λ/2, so λ = 2L ÷ "+idx+". 2 × "+iF(L)+" m = "+iF(sfR(2*L,4))+" m, then "+iF(sfR(2*L,4))+" m ÷ "+idx+" = "+iF(lam2)+" m. With the speed of sound in air taken as 340 m/s, f = v ÷ λ = 340 m/s ÷ "+iF(lam2)+" m = "+iF(f4)+" Hz. The frequency is "+F3(ans)+" Hz.";
-  var q=numq(ctx+" has a length of "+gF(L)+" m and is sounding at its "+word+" resonance. Take the speed of sound in air as 340 m/s. Find the frequency of the sound. Give your answer in Hz.",
+  var sol="In an open air column the resonant lengths are λ/2, λ, 3λ/2, and so on. The "+word+" resonance has length "+idx+"λ/2, so λ = 2L ÷ "+idx+". 2 × "+iF(L)+" m = "+iF(sfR(2*L,4))+" m, then "+iF(sfR(2*L,4))+" m ÷ "+idx+" = "+iF(lam2)+" m. With the speed of sound in air taken as 3.40 \u00D7 10\u00B2 m/s, f = v ÷ λ = 3.40 \u00D7 10\u00B2 m/s ÷ "+iF(lam2)+" m = "+iF(f4)+" Hz. The frequency is "+F3(ans)+" Hz.";
+  var q=numq(ctx+" has a length of "+gF(L)+" m and is sounding at its "+word+" resonance. Take the speed of sound in air as 3.40 \u00D7 10\u00B2 m/s. Find the frequency of the sound. Give your answer in Hz.",
     ans, Math.max(0.02*Math.abs(ans),1e-9), sol, {idx:idx,L:L});
     q.figure=p22Column("open",idx,gF(L)+" m",word+" resonance");return q;
 });
@@ -4434,8 +4440,8 @@ E("u4-84-string-mc",4,["PH11.8.4"],2,"gen",function(){
   var n=ri(2,6);
   var v=sfR(rf(100,400),3);
   var f=n*v/(2*L), ans=sfR(f,3);
-  var sol="For a string fixed at both ends, the n-th harmonic has wavelength 2L ÷ n, and f = v ÷ λ = n v ÷ (2L). Substituting n = "+n+", v = "+gF(v)+" m/s and L = "+gF(L)+" m gives f = "+F3(ans)+" Hz. Leaving out the harmonic number would give the fundamental, and using n v ÷ L would double the answer.";
-  var q=mcq("A string "+gF(L)+" m long is fixed at both ends. Waves travel along it at "+gF(v)+" m/s. What is the frequency of harmonic number "+n+" (counting the fundamental as number 1)?",
+  var sol="For a string fixed at both ends, the n-th harmonic has wavelength 2L ÷ n, and f = v ÷ λ = n v ÷ (2L). Substituting n = "+n+", v = "+gR(v)+" m/s and L = "+gF(L)+" m gives f = "+F3(ans)+" Hz. Leaving out the harmonic number would give the fundamental, and using n v ÷ L would double the answer.";
+  var q=mcq("A string "+gF(L)+" m long is fixed at both ends. Waves travel along it at "+gR(v)+" m/s. What is the frequency of harmonic number "+n+" (counting the fundamental as number 1)?",
     F3(ans)+" Hz",
     [F3(sfR(f/n,3))+" Hz", F3(sfR(2*f,3))+" Hz", F3(sfR(f/(n*n),3))+" Hz"],
     sol,{L:L,n:n,v:v});
@@ -4447,8 +4453,8 @@ E("u4-84-closed-fundamental",4,["PH11.8.4"],2,"gen",function(){
   var L=sfR(rf(0.150,0.850),3);
   var fourL=sfR(4*L,4);
   var f4=sfR(340/fourL,4), ans=sfR(f4,3);
-  var sol="The fundamental of a closed air column fits a quarter of a wavelength into the tube, so λ = 4L. 4 × "+iF(L)+" m = "+iF(fourL)+" m. Then f = v ÷ λ = 340 m/s ÷ "+iF(fourL)+" m = "+iF(f4)+" Hz. The fundamental frequency is "+F3(ans)+" Hz.";
-  var q=numq(ctx+" has a length of "+gF(L)+" m. Take the speed of sound in air as 340 m/s. Find its fundamental frequency. Give your answer in Hz.",
+  var sol="The fundamental of a closed air column fits a quarter of a wavelength into the tube, so λ = 4L. 4 × "+iF(L)+" m = "+iF(fourL)+" m. Then f = v ÷ λ = 3.40 \u00D7 10\u00B2 m/s ÷ "+iF(fourL)+" m = "+iF(f4)+" Hz. The fundamental frequency is "+F3(ans)+" Hz.";
+  var q=numq(ctx+" has a length of "+gF(L)+" m. Take the speed of sound in air as 3.40 \u00D7 10\u00B2 m/s. Find its fundamental frequency. Give your answer in Hz.",
     ans, Math.max(0.02*Math.abs(ans),1e-9), sol, {L:L});
     q.figure=p22Column("closed",1,gF(L)+" m","fundamental");return q;
 });
@@ -4468,7 +4474,7 @@ E("u4-84-resonance-cr",4,["PH11.8.4"],2,"gen",function(){
   var v4=sfR(f*lam4,4), ans=sfR(v4,3);
   var word=["first","second","third"][r-1];
   var sol="In a closed air column the resonant lengths are λ/4, 3λ/4, 5λ/4, and so on. The "+word+" resonance is the length "+odd+"λ/4, so λ = 4L ÷ "+odd+". 4 × "+iF(L)+" m = "+iF(fourL)+" m, then "+iF(fourL)+" m ÷ "+odd+" = "+iF(lam4)+" m, so the wavelength is "+iF(lam4)+" m. The speed is v = f λ = "+iF(f)+" Hz × "+iF(lam4)+" m = "+iF(v4)+" m/s. The speed of sound is "+F3(ans)+" m/s.";
-  var q=numq(ctx+" of length "+gF(L)+" m resonates at its "+word+" resonance with a tuning fork of frequency "+gF(f)+" Hz. Find the speed of sound in the air. Give your answer in m/s.",
+  var q=numq(ctx+" of length "+gF(L)+" m resonates at its "+word+" resonance with a tuning fork of frequency "+gR(f)+" Hz. Find the speed of sound in the air. Give your answer in m/s.",
     ans, Math.max(0.02*Math.abs(ans),1e-9), sol, {r:r,L:L,f:f});
     q.figure=p22Column("closed",odd,gF(L)+" m",word+" resonance");return q;
 });
@@ -4485,7 +4491,7 @@ E("u4-84-speed-by-resonance",4,["PH11.8.4"],2,"gen",function(){
   var lam4=sfR(2*d4,4);
   var v4=sfR(f*lam4,4), ans=sfR(v4,3);
   var sol="Successive resonances of a closed column are half a wavelength apart, so the gap between the first and second resonance lengths is λ/2. "+iF(L2)+" m - "+iF(L1)+" m = "+iF(d4)+" m, so λ = 2 × "+iF(d4)+" m = "+iF(lam4)+" m. Then v = f λ = "+iF(f)+" Hz × "+iF(lam4)+" m = "+iF(v4)+" m/s. The speed of sound is "+F3(ans)+" m/s.";
-  var q=numq("In a closed-end resonance experiment, the first resonance for a "+gF(f)+" Hz tuning fork is found with the air column "+gF(L1)+" m long, and the next resonance is found at "+gF(L2)+" m. Find the speed of sound in the air. Give your answer in m/s.",
+  var q=numq("In a closed-end resonance experiment, the first resonance for a "+gR(f)+" Hz tuning fork is found with the air column "+gF(L1)+" m long, and the next resonance is found at "+gF(L2)+" m. Find the speed of sound in the air. Give your answer in m/s.",
     ans, Math.max(0.02*Math.abs(ans),1e-9), sol, {f:f,L1:L1,L2:L2});
     q.figure=p22TwoColumns(gF(L1)+" m",gF(L2)+" m");return q;
 });
@@ -4696,7 +4702,7 @@ E("u4-86-fringe-position",4,["PH11.8.6"],2,"gen",function(){
   var p5=sfR(p4*m,4);
   var xM4=sfR(p5/dM,4), ans=sfR(xM4*1000,3);
   var sol="Bright fringes satisfy m λ = x d ÷ L, so x = m λ L ÷ d. Convert the wavelength and the slit separation to metres in words: λ is "+iF(lamM)+" m and d is "+iF(dM)+" m. First, "+iF(lamM)+" m × "+iF(Lm)+" m = "+iF(p4)+" m². Then "+iF(p4)+" m² × "+m+" = "+iF(p5)+" m². Then "+iF(p5)+" m² ÷ "+iF(dM)+" m = "+iF(xM4)+" m. Converting metres to millimetres in words, the fringe is "+F3(ans)+" mm from the central maximum.";
-  var q=numq("Light of wavelength "+lamNm+" nm shines on two slits "+gF(dMm)+" mm apart. The screen is "+gF(Lm)+" m away. Find the distance from the central maximum to the "+m+(m===1?"st":m===2?"nd":"rd")+" bright fringe. Give your answer in mm.",
+  var q=numq("Light of wavelength "+gR(lamNm)+" nm shines on two slits "+gF(dMm)+" mm apart. The screen is "+gF(Lm)+" m away. Find the distance from the central maximum to the "+m+(m===1?"st":m===2?"nd":"rd")+" bright fringe. Give your answer in mm.",
     ans, Math.max(0.02*Math.abs(ans),1e-9), sol, {lamNm:lamNm,m:m,dMm:dMm,Lm:Lm});
     q.figure=p22Slit(gF(dMm)+" mm",gF(Lm)+" m","?",m);return q;
 });
@@ -4712,7 +4718,7 @@ E("u4-86-slit-separation",4,["PH11.8.6"],2,"gen",function(){
   var p5=sfR(p4*m,4);
   var dM4=sfR(p5/xM,4), ans=sfR(dM4*1000,3);
   var sol="Bright fringes satisfy m λ = x d ÷ L, so d = m λ L ÷ x. Convert the wavelength and the fringe distance to metres in words: λ is "+iF(lamM)+" m and x is "+iF(xM)+" m. First, "+iF(lamM)+" m × "+iF(Lm)+" m = "+iF(p4)+" m². Then "+iF(p4)+" m² × "+m+" = "+iF(p5)+" m². Then "+iF(p5)+" m² ÷ "+iF(xM)+" m = "+iF(dM4)+" m. Converting metres to millimetres in words, the slit separation is "+F3(ans)+" mm.";
-  var q=numq("Light of wavelength "+lamNm+" nm produces a double slit pattern on a screen "+gF(Lm)+" m from the slits. The "+(m===2?"2nd":m===3?"3rd":m+"th")+" bright fringe is "+gF(xMm)+" mm from the central maximum. Find the slit separation. Give your answer in mm.",
+  var q=numq("Light of wavelength "+gR(lamNm)+" nm produces a double slit pattern on a screen "+gF(Lm)+" m from the slits. The "+(m===2?"2nd":m===3?"3rd":m+"th")+" bright fringe is "+gF(xMm)+" mm from the central maximum. Find the slit separation. Give your answer in mm.",
     ans, Math.max(0.02*Math.abs(ans),1e-9), sol, {lamNm:lamNm,m:m,Lm:Lm,xMm:xMm});
     q.figure=p22Slit("?",gF(Lm)+" m",gF(xMm)+" mm",m);return q;
 });
@@ -4722,7 +4728,7 @@ E("u4-86-slit-separation",4,["PH11.8.6"],2,"gen",function(){
 E("u4-86-diffraction-design",4,["PH11.8.6"],2,"var",varset([
   function(){
     var w=pick([520,560,600]);
-    return mcq("A class wants light of wavelength "+w+" nm to spread out as much as possible after passing through a single opening. They can choose an opening of width 0.50 mm, 0.050 mm, or 0.0050 mm. Which choice gives the most spreading, and why?",
+    return mcq("A class wants light of wavelength "+gR(w)+" nm to spread out as much as possible after passing through a single opening. They can choose an opening of width 0.50 mm, 0.050 mm, or 0.0050 mm. Which choice gives the most spreading, and why?",
       "0.0050 mm, because diffraction is greatest when the opening is closest in size to the wavelength",
       ["0.50 mm, because a wider opening lets more light spread",
        "0.050 mm, because it is exactly in the middle",
@@ -4770,10 +4776,10 @@ E("u4-87-doppler-cr",4,["PH11.8.7"],2,"gen",function(){
   var den4=away?sfR(340+vs,4):sfR(340-vs,4);
   var ratio4=sfR(340/den4,4);
   var fp4=sfR(f0*ratio4,4), ans=sfR(fp4,3);
-  var dirWords=away?("away from the observer, so the source motion stretches the wave out and the observed frequency drops. The denominator of f' = f (v + v_o) ÷ (v - v_s) becomes v + v_s because the source is receding: 340 m/s + "+iF(vs)+" m/s = "+iF(den4)+" m/s.")
-                   :("toward the observer, so the source crowds the wave fronts together and the observed frequency rises. The denominator of f' = f (v + v_o) ÷ (v - v_s) subtracts the source speed because the source is approaching: 340 m/s - "+iF(vs)+" m/s = "+iF(den4)+" m/s.");
-  var sol="Take the speed of sound in air as 340 m/s and the observer as stationary, so v_o is zero and the numerator is just 340 m/s. The "+scen.who+" moves "+dirWords+" The ratio is 340 m/s ÷ "+iF(den4)+" m/s = "+iF(ratio4)+". Then f' = "+iF(f0)+" Hz × "+iF(ratio4)+" = "+iF(fp4)+" Hz. The observed frequency is "+F3(ans)+" Hz.";
-  return numq(scen.txt+" "+gF(f0)+" Hz sounds as the "+scen.who+" travels at "+gF(vs)+" m/s directly "+(away?"away from":"toward")+" a stationary observer. Find the frequency the observer hears. Give your answer in Hz.",
+  var dirWords=away?("away from the observer, so the source motion stretches the wave out and the observed frequency drops. The denominator of f' = f (v + v_o) ÷ (v - v_s) becomes v + v_s because the source is receding: 3.40 \u00D7 10\u00B2 m/s + "+iF(vs)+" m/s = "+iF(den4)+" m/s.")
+                   :("toward the observer, so the source crowds the wave fronts together and the observed frequency rises. The denominator of f' = f (v + v_o) ÷ (v - v_s) subtracts the source speed because the source is approaching: 3.40 \u00D7 10\u00B2 m/s - "+iF(vs)+" m/s = "+iF(den4)+" m/s.");
+  var sol="Take the speed of sound in air as 3.40 \u00D7 10\u00B2 m/s and the observer as stationary, so v_o is zero and the numerator is just 3.40 \u00D7 10\u00B2 m/s. The "+scen.who+" moves "+dirWords+" The ratio is 3.40 \u00D7 10\u00B2 m/s ÷ "+iF(den4)+" m/s = "+iF(ratio4)+". Then f' = "+iF(f0)+" Hz × "+iF(ratio4)+" = "+iF(fp4)+" Hz. The observed frequency is "+F3(ans)+" Hz.";
+  return numq(scen.txt+" "+gR(f0)+" Hz sounds as the "+scen.who+" travels at "+gF(vs)+" m/s directly "+(away?"away from":"toward")+" a stationary observer. Find the frequency the observer hears. Give your answer in Hz.",
     ans, Math.max(0.02*Math.abs(ans),1e-9), sol, {f0:f0,vs:vs,away:away});
 });
 
@@ -4784,10 +4790,10 @@ E("u4-87-observer",4,["PH11.8.7"],2,"gen",function(){
   var num4=away?sfR(340-vo,4):sfR(340+vo,4);
   var ratio4=sfR(num4/340,4);
   var fp4=sfR(f0*ratio4,4), ans=sfR(fp4,3);
-  var dirWords=away?("away from the source, so the observer meets the wave fronts less often and hears a lower frequency. The numerator of f' = f (v + v_o) ÷ (v - v_s) becomes v - v_o for motion away: 340 m/s - "+iF(vo)+" m/s = "+iF(num4)+" m/s.")
-                   :("toward the source, so the observer meets the wave fronts more often and hears a higher frequency. The numerator of f' = f (v + v_o) ÷ (v - v_s) takes the plus sign for motion toward: 340 m/s + "+iF(vo)+" m/s = "+iF(num4)+" m/s.");
-  var sol="The source is stationary, so v_s is zero and the denominator is 340 m/s. The observer moves "+dirWords+" The ratio is "+iF(num4)+" m/s ÷ 340 m/s = "+iF(ratio4)+". Then f' = "+iF(f0)+" Hz × "+iF(ratio4)+" = "+iF(fp4)+" Hz. The observed frequency is "+F3(ans)+" Hz.";
-  return numq("A stationary siren emits sound of frequency "+gF(f0)+" Hz. A cyclist travels at "+gF(vo)+" m/s directly "+(away?"away from":"toward")+" the siren. Find the frequency the cyclist hears. Take the speed of sound in air as 340 m/s. Give your answer in Hz.",
+  var dirWords=away?("away from the source, so the observer meets the wave fronts less often and hears a lower frequency. The numerator of f' = f (v + v_o) ÷ (v - v_s) becomes v - v_o for motion away: 3.40 \u00D7 10\u00B2 m/s - "+iF(vo)+" m/s = "+iF(num4)+" m/s.")
+                   :("toward the source, so the observer meets the wave fronts more often and hears a higher frequency. The numerator of f' = f (v + v_o) ÷ (v - v_s) takes the plus sign for motion toward: 3.40 \u00D7 10\u00B2 m/s + "+iF(vo)+" m/s = "+iF(num4)+" m/s.");
+  var sol="The source is stationary, so v_s is zero and the denominator is 3.40 \u00D7 10\u00B2 m/s. The observer moves "+dirWords+" The ratio is "+iF(num4)+" m/s ÷ 3.40 \u00D7 10\u00B2 m/s = "+iF(ratio4)+". Then f' = "+iF(f0)+" Hz × "+iF(ratio4)+" = "+iF(fp4)+" Hz. The observed frequency is "+F3(ans)+" Hz.";
+  return numq("A stationary siren emits sound of frequency "+gR(f0)+" Hz. A cyclist travels at "+gF(vo)+" m/s directly "+(away?"away from":"toward")+" the siren. Find the frequency the cyclist hears. Take the speed of sound in air as 3.40 \u00D7 10\u00B2 m/s. Give your answer in Hz.",
     ans, Math.max(0.02*Math.abs(ans),1e-9), sol, {f0:f0,vo:vo,away:away});
 });
 
@@ -4879,8 +4885,8 @@ E("u4-87-both",4,["PH11.8.7"],2,"gen",function(){
   var den4=sfR(340-vs,4);
   var ratio4=sfR(num4/den4,4);
   var fp4=sfR(f0*ratio4,4), ans=sfR(fp4,3);
-  var sol="Both are moving toward each other, so both motions raise the observed frequency. The observer moving toward the source takes the plus sign in the numerator: 340 m/s + "+iF(vo)+" m/s = "+iF(num4)+" m/s. The source moving toward the observer subtracts in the denominator: 340 m/s - "+iF(vs)+" m/s = "+iF(den4)+" m/s. The ratio is "+iF(num4)+" m/s ÷ "+iF(den4)+" m/s = "+iF(ratio4)+". Then f' = "+iF(f0)+" Hz × "+iF(ratio4)+" = "+iF(fp4)+" Hz. The observed frequency is "+F3(ans)+" Hz.";
-  return numq("A car horn sounds at "+gF(f0)+" Hz as the car travels at "+gF(vs)+" m/s toward a cyclist. The cyclist rides at "+gF(vo)+" m/s straight toward the car. Find the frequency the cyclist hears. Take the speed of sound in air as 340 m/s. Give your answer in Hz.",
+  var sol="Both are moving toward each other, so both motions raise the observed frequency. The observer moving toward the source takes the plus sign in the numerator: 3.40 \u00D7 10\u00B2 m/s + "+iF(vo)+" m/s = "+iF(num4)+" m/s. The source moving toward the observer subtracts in the denominator: 3.40 \u00D7 10\u00B2 m/s - "+iF(vs)+" m/s = "+iF(den4)+" m/s. The ratio is "+iF(num4)+" m/s ÷ "+iF(den4)+" m/s = "+iF(ratio4)+". Then f' = "+iF(f0)+" Hz × "+iF(ratio4)+" = "+iF(fp4)+" Hz. The observed frequency is "+F3(ans)+" Hz.";
+  return numq("A car horn sounds at "+gR(f0)+" Hz as the car travels at "+gF(vs)+" m/s toward a cyclist. The cyclist rides at "+gF(vo)+" m/s straight toward the car. Find the frequency the cyclist hears. Take the speed of sound in air as 3.40 \u00D7 10\u00B2 m/s. Give your answer in Hz.",
     ans, Math.max(0.02*Math.abs(ans),1e-9), sol, {f0:f0,vs:vs,vo:vo});
 });
 
@@ -4952,7 +4958,7 @@ E("u4-88-frequency-boundary",4,["PH11.8.8"],2,"gen",function(){
   var pair=pick([["glass",1.50],["water",1.33],["a clear plastic",1.46],["quartz",1.54],["ice",1.31]]);
   var lam=lam0/pair[1], ans=sfR(lam,3);
   var sol="Across a boundary the frequency never changes. The light slows in "+pair[0]+" by the factor n = "+gF(pair[1])+", and since v = f λ with f fixed, the wavelength shrinks by the same factor: λ = "+iF(lam0)+" nm ÷ "+iF(pair[1])+" = "+iF(sfR(lam,4))+" nm. The wavelength in "+pair[0]+" is "+F3(ans)+" nm.";
-  return mcq("Light of wavelength "+gF(lam0)+" nm in air enters "+pair[0]+" (refractive index "+gF(pair[1])+"). What is the wavelength of the light inside "+pair[0]+"?",
+  return mcq("Light of wavelength "+gR(lam0)+" nm in air enters "+pair[0]+" (refractive index "+gF(pair[1])+"). What is the wavelength of the light inside "+pair[0]+"?",
     F3(ans)+" nm",
     [F3(sfR(lam0*pair[1],3))+" nm", F3(lam0)+" nm", F3(sfR(lam/(2),3))+" nm"],
     sol,{lam0:lam0,n:pair[1]});
@@ -5008,7 +5014,7 @@ E("u4-89-snell-cr",4,["PH11.8.9"],2,"gen",function(){
   var prod4=sfR(lam1*n1,4);
   var lam2_4=sfR(prod4/n2_4,4), ans=sfR(lam2_4,3);
   var sol="First use Snell's law to get the unknown index: n_2 = n_1 sin θ_1 ÷ sin θ_2, with the angles measured from the normal. Substituting n_1 = 1.33, θ_1 = "+th1+"° and θ_2 = "+th2+"° gives n_2 = "+iF(n2_4)+". The frequency is unchanged across the boundary, so the wavelength scales with the speed, which scales as 1 ÷ n: λ_2 = λ_1 n_1 ÷ n_2. First, "+iF(lam1)+" nm × "+iF(n1)+" = "+iF(prod4)+" nm. Then "+iF(prod4)+" nm ÷ "+iF(n2_4)+" = "+iF(lam2_4)+" nm. The wavelength in the solid is "+F3(ans)+" nm.";
-  var q=numq("Light of wavelength "+lam1+" nm in water (n = 1.33) strikes the boundary with a transparent solid at "+th1+"° from the normal and refracts at "+th2+"° from the normal. Find the wavelength of the light in the solid. Give your answer in nm.",
+  var q=numq("Light of wavelength "+gR(lam1)+" nm in water (n = 1.33) strikes the boundary with a transparent solid at "+th1+"° from the normal and refracts at "+th2+"° from the normal. Find the wavelength of the light in the solid. Give your answer in nm.",
     ans, Math.max(0.02*Math.abs(ans),1e-9), sol, {lam1:lam1,th1:th1,th2:th2});
     q.figure=p22Refract("water","transparent solid",th1+"\u00B0",th1,th2+"\u00B0",th2);return q;
 });
@@ -5108,8 +5114,8 @@ E("br-b1-avg-speed",5,["B.1"],1,"gen",function(){
   var d=ri(60,480),t=pick([4,5,6,8,10,12,15,16,20,24]);
   var ctx=pick(["A school bus travels","A cyclist rides","A ferry crosses a harbour sailing","A hiker walks","A delivery van drives","A runner covers"]);
   var vRaw=d/t,vP=sfR(vRaw,4);
-  var leastSf=Math.min(sfStr(gF(d)),sfStr(gF(t))),ans=sfR(vP,leastSf);
-  return numq(ctx+" a distance of "+gF(d)+" m in "+gF(t)+" s at a steady speed. Calculate the speed. Give your answer in m/s.",
+  var leastSf=Math.min(sfStr(gR(d)),sfStr(gF(t))),ans=sfR(vP,leastSf);
+  return numq(ctx+" a distance of "+gR(d)+" m in "+gF(t)+" s at a steady speed. Calculate the speed. Give your answer in m/s.",
     ans,Math.max(0.02*Math.abs(ans),0.05,sfTol(ans,leastSf)),
     "Speed is distance divided by time: "+sfF(d,leastSf+1)+" / "+sfF(t,leastSf+1)+" = "+sfF(vP,leastSf+1)+" m/s. The speed is <b>"+sfK(vRaw,leastSf)+" m/s</b>.",{d:d,t:t});
 });
@@ -5118,9 +5124,9 @@ E("br-b1-time-distance",5,["B.1"],2,"gen",function(){
   var f=pick(["time","distance"]);
   if(f==="time"){
     var v=pick([3,4,5,6,8,10,12]),t=ri(6,40),d=v*t,ans=t;
-    var leastSfT=Math.min(sfStr(gF(v)),sfStr(gF(d))),keyStrT=(sfR(t,leastSfT)===t?sfK(t,leastSfT):String(t));
+    var leastSfT=Math.min(sfStr(gF(v)),sfStr(gR(d))),keyStrT=(sfR(t,leastSfT)===t?sfK(t,leastSfT):String(t));
     var ctx=pick(["A cyclist rides at a steady","A hiker walks at a steady","A boat moves at a steady","A runner keeps a steady"]);
-    return numq(ctx+" speed of "+gF(v)+" m/s for a trip of "+gF(d)+" m. Calculate the time the trip takes. Give your answer in s.",
+    return numq(ctx+" speed of "+gF(v)+" m/s for a trip of "+gR(d)+" m. Calculate the time the trip takes. Give your answer in s.",
       ans,Math.max(0.02*Math.abs(ans),0.05),
       "Rearrange the speed relation to solve for time: time is distance divided by speed: "+sfF(d,leastSfT+1)+" / "+sfF(v,leastSfT+1)+" = "+sfF(t,leastSfT+1)+" s. The trip takes <b>"+keyStrT+" s</b>.",{v:v,t:t,d:d});
   }

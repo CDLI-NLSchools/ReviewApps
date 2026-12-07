@@ -143,7 +143,7 @@ E("u4-81-period-mc",4,["PH11.8.1"],1,"gen",function(){
   var f=sfR(rf(2.0,120),3);
   var T=1/f, ans=sfR(T,3);
   var sol="The period is the time for one complete cycle, and it is the reciprocal of the frequency: T = 1 ÷ f. Substituting, 1 ÷ "+iF(f)+" = "+iF(sfR(T,4))+" s, so the period is "+F3(ans)+" s.";
-  return mcq(ctx+" with a frequency of "+gF(f)+" Hz. What is the period of the motion?",
+  return mcq(ctx+" with a frequency of "+gR(f)+" Hz. What is the period of the motion?",
     F3(ans)+" s",
     [F3(sfR(2*T,3))+" s", F3(sfR(T/2,3))+" s", F3(f)+" s"],
     sol,{f:f});
@@ -176,7 +176,7 @@ E("u4-82-frequency-mc",4,["PH11.8.2"],1,"gen",function(){
   var lam=sfR(rf(0.200,3.00),3);
   var f=v/lam, ans=sfR(f,3);
   var sol="The wave equation is v = f λ, so f = v ÷ λ. Substituting, "+iF(v)+" m/s ÷ "+iF(lam)+" m = "+iF(sfR(f,4))+" Hz, so the frequency is "+F3(ans)+" Hz.";
-  return mcq("A wave travels at "+gF(v)+" m/s and has a wavelength of "+gF(lam)+" m. What is its frequency?",
+  return mcq("A wave travels at "+gR(v)+" m/s and has a wavelength of "+gF(lam)+" m. What is its frequency?",
     F3(ans)+" Hz",
     [F3(sfR(2*f,3))+" Hz", F3(sfR(f/2,3))+" Hz", F3(sfR(lam/v,3))+" Hz"],
     sol,{v:v,lam:lam});
@@ -198,7 +198,7 @@ E("u4-82-wavelength",4,["PH11.8.2"],2,"gen",function(){
   var f=sfR(rf(20.0,200),3);
   var l4=sfR(v/f,4), ans=sfR(l4,3);
   var sol="Rearrange the wave equation: λ = v ÷ f. "+iF(v)+" m/s ÷ "+iF(f)+" Hz = "+iF(l4)+" m, so the wavelength is "+F3(ans)+" m.";
-  return numq(ctx+" at "+gF(v)+" m/s with a frequency of "+gF(f)+" Hz. Find the wavelength. Give your answer in m.",
+  return numq(ctx+" at "+gR(v)+" m/s with a frequency of "+gR(f)+" Hz. Find the wavelength. Give your answer in m.",
     ans, Math.max(0.02*Math.abs(ans),1e-9), sol, {v:v,f:f});
 });
 
@@ -209,7 +209,7 @@ E("u4-82-wave-eq-cr",4,["PH11.8.2"],2,"gen",function(){
   var f4=sfR(1/T,4);
   var l4=sfR(v/f4,4), ans=sfR(l4,3);
   var sol="First change the period to a frequency: f = 1 ÷ T. 1 ÷ "+iF(T)+" s = "+iF(f4)+" Hz. Then use the wave equation solved for wavelength: λ = v ÷ f. "+iF(v)+" m/s ÷ "+iF(f4)+" Hz = "+iF(l4)+" m. The wavelength is "+F3(ans)+" m.";
-  return numq(ctx+" where the wave speed is "+gF(v)+" m/s. The period of the vibration is "+gF(T)+" s. Find the wavelength of the wave. Give your answer in m.",
+  return numq(ctx+" where the wave speed is "+gR(v)+" m/s. The period of the vibration is "+gF(T)+" s. Find the wavelength of the wave. Give your answer in m.",
     ans, Math.max(0.02*Math.abs(ans),1e-9), sol, {v:v,T:T});
 });
 
@@ -221,7 +221,7 @@ E("u4-82-combined-mc",4,["PH11.8.2"],2,"gen",function(){
   var f=sfR(rf(2.0,60.0),3);
   var v=D/t, lam=v/f, ans=sfR(lam,3);
   var sol="The speed is not given, so find it first from the travel data: v = "+iF(D)+" m ÷ "+iF(t)+" s = "+iF(sfR(v,4))+" m/s. Then the wave equation gives λ = v ÷ f: "+iF(sfR(v,4))+" m/s ÷ "+iF(f)+" Hz = "+iF(sfR(lam,4))+" m. The wavelength is "+F3(ans)+" m.";
-  return mcq("A wave crest travels "+gF(D)+" m in "+gF(t)+" s. The wave has a frequency of "+gF(f)+" Hz. What is its wavelength?",
+  return mcq("A wave crest travels "+gR(D)+" m in "+gF(t)+" s. The wave has a frequency of "+gF(f)+" Hz. What is its wavelength?",
     F3(ans)+" m",
     [F3(sfR(2*lam,3))+" m", F3(sfR(lam/2,3))+" m", F3(sfR(v*f,3))+" m"],
     sol,{D:D,t:t,f:f});
@@ -422,7 +422,7 @@ E("u4-84-standing-cr",4,["PH11.8.4"],2,"gen",function(){
   var l4=sfR(twoL/n,4);
   var f4=sfR(v/l4,4), ans=sfR(f4,3);
   var sol="On a string fixed at both ends the n-th harmonic has wavelength 2L ÷ n. First, 2 × "+iF(L)+" m = "+iF(twoL)+" m. Then "+iF(twoL)+" m ÷ "+n+" = "+iF(l4)+" m, so the wavelength is "+iF(l4)+" m. Then use v = f λ: f = v ÷ λ = "+iF(v)+" m/s ÷ "+iF(l4)+" m = "+iF(f4)+" Hz. The frequency of harmonic number "+n+" is "+F3(ans)+" Hz.";
-  var q=numq(ctx+" of length "+gF(L)+" m is fixed at both ends. Waves travel along it at "+gF(v)+" m/s. Find the frequency of harmonic number "+n+" (counting the fundamental as number 1). Give your answer in Hz.",
+  var q=numq(ctx+" of length "+gF(L)+" m is fixed at both ends. Waves travel along it at "+gR(v)+" m/s. Find the frequency of harmonic number "+n+" (counting the fundamental as number 1). Give your answer in Hz.",
     ans, Math.max(0.02*Math.abs(ans),1e-9), sol, {L:L,n:n,v:v});
     q.figure=p22StandString(n,gF(L)+" m");return q;
 });
@@ -435,8 +435,8 @@ E("u4-84-open-column",4,["PH11.8.4"],2,"gen",function(){
   var lam2=sfR(2*L/idx,4);
   var f4=sfR(340/lam2,4), ans=sfR(f4,3);
   var word=["first","second","third"][idx-1];
-  var sol="In an open air column the resonant lengths are λ/2, λ, 3λ/2, and so on. The "+word+" resonance has length "+idx+"λ/2, so λ = 2L ÷ "+idx+". 2 × "+iF(L)+" m = "+iF(sfR(2*L,4))+" m, then "+iF(sfR(2*L,4))+" m ÷ "+idx+" = "+iF(lam2)+" m. With the speed of sound in air taken as 340 m/s, f = v ÷ λ = 340 m/s ÷ "+iF(lam2)+" m = "+iF(f4)+" Hz. The frequency is "+F3(ans)+" Hz.";
-  var q=numq(ctx+" has a length of "+gF(L)+" m and is sounding at its "+word+" resonance. Take the speed of sound in air as 340 m/s. Find the frequency of the sound. Give your answer in Hz.",
+  var sol="In an open air column the resonant lengths are λ/2, λ, 3λ/2, and so on. The "+word+" resonance has length "+idx+"λ/2, so λ = 2L ÷ "+idx+". 2 × "+iF(L)+" m = "+iF(sfR(2*L,4))+" m, then "+iF(sfR(2*L,4))+" m ÷ "+idx+" = "+iF(lam2)+" m. With the speed of sound in air taken as 3.40 \u00D7 10\u00B2 m/s, f = v ÷ λ = 3.40 \u00D7 10\u00B2 m/s ÷ "+iF(lam2)+" m = "+iF(f4)+" Hz. The frequency is "+F3(ans)+" Hz.";
+  var q=numq(ctx+" has a length of "+gF(L)+" m and is sounding at its "+word+" resonance. Take the speed of sound in air as 3.40 \u00D7 10\u00B2 m/s. Find the frequency of the sound. Give your answer in Hz.",
     ans, Math.max(0.02*Math.abs(ans),1e-9), sol, {idx:idx,L:L});
     q.figure=p22Column("open",idx,gF(L)+" m",word+" resonance");return q;
 });
@@ -446,8 +446,8 @@ E("u4-84-string-mc",4,["PH11.8.4"],2,"gen",function(){
   var n=ri(2,6);
   var v=sfR(rf(100,400),3);
   var f=n*v/(2*L), ans=sfR(f,3);
-  var sol="For a string fixed at both ends, the n-th harmonic has wavelength 2L ÷ n, and f = v ÷ λ = n v ÷ (2L). Substituting n = "+n+", v = "+gF(v)+" m/s and L = "+gF(L)+" m gives f = "+F3(ans)+" Hz. Leaving out the harmonic number would give the fundamental, and using n v ÷ L would double the answer.";
-  var q=mcq("A string "+gF(L)+" m long is fixed at both ends. Waves travel along it at "+gF(v)+" m/s. What is the frequency of harmonic number "+n+" (counting the fundamental as number 1)?",
+  var sol="For a string fixed at both ends, the n-th harmonic has wavelength 2L ÷ n, and f = v ÷ λ = n v ÷ (2L). Substituting n = "+n+", v = "+gR(v)+" m/s and L = "+gF(L)+" m gives f = "+F3(ans)+" Hz. Leaving out the harmonic number would give the fundamental, and using n v ÷ L would double the answer.";
+  var q=mcq("A string "+gF(L)+" m long is fixed at both ends. Waves travel along it at "+gR(v)+" m/s. What is the frequency of harmonic number "+n+" (counting the fundamental as number 1)?",
     F3(ans)+" Hz",
     [F3(sfR(f/n,3))+" Hz", F3(sfR(2*f,3))+" Hz", F3(sfR(f/(n*n),3))+" Hz"],
     sol,{L:L,n:n,v:v});
@@ -459,8 +459,8 @@ E("u4-84-closed-fundamental",4,["PH11.8.4"],2,"gen",function(){
   var L=sfR(rf(0.150,0.850),3);
   var fourL=sfR(4*L,4);
   var f4=sfR(340/fourL,4), ans=sfR(f4,3);
-  var sol="The fundamental of a closed air column fits a quarter of a wavelength into the tube, so λ = 4L. 4 × "+iF(L)+" m = "+iF(fourL)+" m. Then f = v ÷ λ = 340 m/s ÷ "+iF(fourL)+" m = "+iF(f4)+" Hz. The fundamental frequency is "+F3(ans)+" Hz.";
-  var q=numq(ctx+" has a length of "+gF(L)+" m. Take the speed of sound in air as 340 m/s. Find its fundamental frequency. Give your answer in Hz.",
+  var sol="The fundamental of a closed air column fits a quarter of a wavelength into the tube, so λ = 4L. 4 × "+iF(L)+" m = "+iF(fourL)+" m. Then f = v ÷ λ = 3.40 \u00D7 10\u00B2 m/s ÷ "+iF(fourL)+" m = "+iF(f4)+" Hz. The fundamental frequency is "+F3(ans)+" Hz.";
+  var q=numq(ctx+" has a length of "+gF(L)+" m. Take the speed of sound in air as 3.40 \u00D7 10\u00B2 m/s. Find its fundamental frequency. Give your answer in Hz.",
     ans, Math.max(0.02*Math.abs(ans),1e-9), sol, {L:L});
     q.figure=p22Column("closed",1,gF(L)+" m","fundamental");return q;
 });
@@ -480,7 +480,7 @@ E("u4-84-resonance-cr",4,["PH11.8.4"],2,"gen",function(){
   var v4=sfR(f*lam4,4), ans=sfR(v4,3);
   var word=["first","second","third"][r-1];
   var sol="In a closed air column the resonant lengths are λ/4, 3λ/4, 5λ/4, and so on. The "+word+" resonance is the length "+odd+"λ/4, so λ = 4L ÷ "+odd+". 4 × "+iF(L)+" m = "+iF(fourL)+" m, then "+iF(fourL)+" m ÷ "+odd+" = "+iF(lam4)+" m, so the wavelength is "+iF(lam4)+" m. The speed is v = f λ = "+iF(f)+" Hz × "+iF(lam4)+" m = "+iF(v4)+" m/s. The speed of sound is "+F3(ans)+" m/s.";
-  var q=numq(ctx+" of length "+gF(L)+" m resonates at its "+word+" resonance with a tuning fork of frequency "+gF(f)+" Hz. Find the speed of sound in the air. Give your answer in m/s.",
+  var q=numq(ctx+" of length "+gF(L)+" m resonates at its "+word+" resonance with a tuning fork of frequency "+gR(f)+" Hz. Find the speed of sound in the air. Give your answer in m/s.",
     ans, Math.max(0.02*Math.abs(ans),1e-9), sol, {r:r,L:L,f:f});
     q.figure=p22Column("closed",odd,gF(L)+" m",word+" resonance");return q;
 });
@@ -497,7 +497,7 @@ E("u4-84-speed-by-resonance",4,["PH11.8.4"],2,"gen",function(){
   var lam4=sfR(2*d4,4);
   var v4=sfR(f*lam4,4), ans=sfR(v4,3);
   var sol="Successive resonances of a closed column are half a wavelength apart, so the gap between the first and second resonance lengths is λ/2. "+iF(L2)+" m - "+iF(L1)+" m = "+iF(d4)+" m, so λ = 2 × "+iF(d4)+" m = "+iF(lam4)+" m. Then v = f λ = "+iF(f)+" Hz × "+iF(lam4)+" m = "+iF(v4)+" m/s. The speed of sound is "+F3(ans)+" m/s.";
-  var q=numq("In a closed-end resonance experiment, the first resonance for a "+gF(f)+" Hz tuning fork is found with the air column "+gF(L1)+" m long, and the next resonance is found at "+gF(L2)+" m. Find the speed of sound in the air. Give your answer in m/s.",
+  var q=numq("In a closed-end resonance experiment, the first resonance for a "+gR(f)+" Hz tuning fork is found with the air column "+gF(L1)+" m long, and the next resonance is found at "+gF(L2)+" m. Find the speed of sound in the air. Give your answer in m/s.",
     ans, Math.max(0.02*Math.abs(ans),1e-9), sol, {f:f,L1:L1,L2:L2});
     q.figure=p22TwoColumns(gF(L1)+" m",gF(L2)+" m");return q;
 });
@@ -708,7 +708,7 @@ E("u4-86-fringe-position",4,["PH11.8.6"],2,"gen",function(){
   var p5=sfR(p4*m,4);
   var xM4=sfR(p5/dM,4), ans=sfR(xM4*1000,3);
   var sol="Bright fringes satisfy m λ = x d ÷ L, so x = m λ L ÷ d. Convert the wavelength and the slit separation to metres in words: λ is "+iF(lamM)+" m and d is "+iF(dM)+" m. First, "+iF(lamM)+" m × "+iF(Lm)+" m = "+iF(p4)+" m². Then "+iF(p4)+" m² × "+m+" = "+iF(p5)+" m². Then "+iF(p5)+" m² ÷ "+iF(dM)+" m = "+iF(xM4)+" m. Converting metres to millimetres in words, the fringe is "+F3(ans)+" mm from the central maximum.";
-  var q=numq("Light of wavelength "+lamNm+" nm shines on two slits "+gF(dMm)+" mm apart. The screen is "+gF(Lm)+" m away. Find the distance from the central maximum to the "+m+(m===1?"st":m===2?"nd":"rd")+" bright fringe. Give your answer in mm.",
+  var q=numq("Light of wavelength "+gR(lamNm)+" nm shines on two slits "+gF(dMm)+" mm apart. The screen is "+gF(Lm)+" m away. Find the distance from the central maximum to the "+m+(m===1?"st":m===2?"nd":"rd")+" bright fringe. Give your answer in mm.",
     ans, Math.max(0.02*Math.abs(ans),1e-9), sol, {lamNm:lamNm,m:m,dMm:dMm,Lm:Lm});
     q.figure=p22Slit(gF(dMm)+" mm",gF(Lm)+" m","?",m);return q;
 });
@@ -724,7 +724,7 @@ E("u4-86-slit-separation",4,["PH11.8.6"],2,"gen",function(){
   var p5=sfR(p4*m,4);
   var dM4=sfR(p5/xM,4), ans=sfR(dM4*1000,3);
   var sol="Bright fringes satisfy m λ = x d ÷ L, so d = m λ L ÷ x. Convert the wavelength and the fringe distance to metres in words: λ is "+iF(lamM)+" m and x is "+iF(xM)+" m. First, "+iF(lamM)+" m × "+iF(Lm)+" m = "+iF(p4)+" m². Then "+iF(p4)+" m² × "+m+" = "+iF(p5)+" m². Then "+iF(p5)+" m² ÷ "+iF(xM)+" m = "+iF(dM4)+" m. Converting metres to millimetres in words, the slit separation is "+F3(ans)+" mm.";
-  var q=numq("Light of wavelength "+lamNm+" nm produces a double slit pattern on a screen "+gF(Lm)+" m from the slits. The "+(m===2?"2nd":m===3?"3rd":m+"th")+" bright fringe is "+gF(xMm)+" mm from the central maximum. Find the slit separation. Give your answer in mm.",
+  var q=numq("Light of wavelength "+gR(lamNm)+" nm produces a double slit pattern on a screen "+gF(Lm)+" m from the slits. The "+(m===2?"2nd":m===3?"3rd":m+"th")+" bright fringe is "+gF(xMm)+" mm from the central maximum. Find the slit separation. Give your answer in mm.",
     ans, Math.max(0.02*Math.abs(ans),1e-9), sol, {lamNm:lamNm,m:m,Lm:Lm,xMm:xMm});
     q.figure=p22Slit("?",gF(Lm)+" m",gF(xMm)+" mm",m);return q;
 });
@@ -734,7 +734,7 @@ E("u4-86-slit-separation",4,["PH11.8.6"],2,"gen",function(){
 E("u4-86-diffraction-design",4,["PH11.8.6"],2,"var",varset([
   function(){
     var w=pick([520,560,600]);
-    return mcq("A class wants light of wavelength "+w+" nm to spread out as much as possible after passing through a single opening. They can choose an opening of width 0.50 mm, 0.050 mm, or 0.0050 mm. Which choice gives the most spreading, and why?",
+    return mcq("A class wants light of wavelength "+gR(w)+" nm to spread out as much as possible after passing through a single opening. They can choose an opening of width 0.50 mm, 0.050 mm, or 0.0050 mm. Which choice gives the most spreading, and why?",
       "0.0050 mm, because diffraction is greatest when the opening is closest in size to the wavelength",
       ["0.50 mm, because a wider opening lets more light spread",
        "0.050 mm, because it is exactly in the middle",
@@ -782,10 +782,10 @@ E("u4-87-doppler-cr",4,["PH11.8.7"],2,"gen",function(){
   var den4=away?sfR(340+vs,4):sfR(340-vs,4);
   var ratio4=sfR(340/den4,4);
   var fp4=sfR(f0*ratio4,4), ans=sfR(fp4,3);
-  var dirWords=away?("away from the observer, so the source motion stretches the wave out and the observed frequency drops. The denominator of f' = f (v + v_o) ÷ (v - v_s) becomes v + v_s because the source is receding: 340 m/s + "+iF(vs)+" m/s = "+iF(den4)+" m/s.")
-                   :("toward the observer, so the source crowds the wave fronts together and the observed frequency rises. The denominator of f' = f (v + v_o) ÷ (v - v_s) subtracts the source speed because the source is approaching: 340 m/s - "+iF(vs)+" m/s = "+iF(den4)+" m/s.");
-  var sol="Take the speed of sound in air as 340 m/s and the observer as stationary, so v_o is zero and the numerator is just 340 m/s. The "+scen.who+" moves "+dirWords+" The ratio is 340 m/s ÷ "+iF(den4)+" m/s = "+iF(ratio4)+". Then f' = "+iF(f0)+" Hz × "+iF(ratio4)+" = "+iF(fp4)+" Hz. The observed frequency is "+F3(ans)+" Hz.";
-  return numq(scen.txt+" "+gF(f0)+" Hz sounds as the "+scen.who+" travels at "+gF(vs)+" m/s directly "+(away?"away from":"toward")+" a stationary observer. Find the frequency the observer hears. Give your answer in Hz.",
+  var dirWords=away?("away from the observer, so the source motion stretches the wave out and the observed frequency drops. The denominator of f' = f (v + v_o) ÷ (v - v_s) becomes v + v_s because the source is receding: 3.40 \u00D7 10\u00B2 m/s + "+iF(vs)+" m/s = "+iF(den4)+" m/s.")
+                   :("toward the observer, so the source crowds the wave fronts together and the observed frequency rises. The denominator of f' = f (v + v_o) ÷ (v - v_s) subtracts the source speed because the source is approaching: 3.40 \u00D7 10\u00B2 m/s - "+iF(vs)+" m/s = "+iF(den4)+" m/s.");
+  var sol="Take the speed of sound in air as 3.40 \u00D7 10\u00B2 m/s and the observer as stationary, so v_o is zero and the numerator is just 3.40 \u00D7 10\u00B2 m/s. The "+scen.who+" moves "+dirWords+" The ratio is 3.40 \u00D7 10\u00B2 m/s ÷ "+iF(den4)+" m/s = "+iF(ratio4)+". Then f' = "+iF(f0)+" Hz × "+iF(ratio4)+" = "+iF(fp4)+" Hz. The observed frequency is "+F3(ans)+" Hz.";
+  return numq(scen.txt+" "+gR(f0)+" Hz sounds as the "+scen.who+" travels at "+gF(vs)+" m/s directly "+(away?"away from":"toward")+" a stationary observer. Find the frequency the observer hears. Give your answer in Hz.",
     ans, Math.max(0.02*Math.abs(ans),1e-9), sol, {f0:f0,vs:vs,away:away});
 });
 
@@ -796,10 +796,10 @@ E("u4-87-observer",4,["PH11.8.7"],2,"gen",function(){
   var num4=away?sfR(340-vo,4):sfR(340+vo,4);
   var ratio4=sfR(num4/340,4);
   var fp4=sfR(f0*ratio4,4), ans=sfR(fp4,3);
-  var dirWords=away?("away from the source, so the observer meets the wave fronts less often and hears a lower frequency. The numerator of f' = f (v + v_o) ÷ (v - v_s) becomes v - v_o for motion away: 340 m/s - "+iF(vo)+" m/s = "+iF(num4)+" m/s.")
-                   :("toward the source, so the observer meets the wave fronts more often and hears a higher frequency. The numerator of f' = f (v + v_o) ÷ (v - v_s) takes the plus sign for motion toward: 340 m/s + "+iF(vo)+" m/s = "+iF(num4)+" m/s.");
-  var sol="The source is stationary, so v_s is zero and the denominator is 340 m/s. The observer moves "+dirWords+" The ratio is "+iF(num4)+" m/s ÷ 340 m/s = "+iF(ratio4)+". Then f' = "+iF(f0)+" Hz × "+iF(ratio4)+" = "+iF(fp4)+" Hz. The observed frequency is "+F3(ans)+" Hz.";
-  return numq("A stationary siren emits sound of frequency "+gF(f0)+" Hz. A cyclist travels at "+gF(vo)+" m/s directly "+(away?"away from":"toward")+" the siren. Find the frequency the cyclist hears. Take the speed of sound in air as 340 m/s. Give your answer in Hz.",
+  var dirWords=away?("away from the source, so the observer meets the wave fronts less often and hears a lower frequency. The numerator of f' = f (v + v_o) ÷ (v - v_s) becomes v - v_o for motion away: 3.40 \u00D7 10\u00B2 m/s - "+iF(vo)+" m/s = "+iF(num4)+" m/s.")
+                   :("toward the source, so the observer meets the wave fronts more often and hears a higher frequency. The numerator of f' = f (v + v_o) ÷ (v - v_s) takes the plus sign for motion toward: 3.40 \u00D7 10\u00B2 m/s + "+iF(vo)+" m/s = "+iF(num4)+" m/s.");
+  var sol="The source is stationary, so v_s is zero and the denominator is 3.40 \u00D7 10\u00B2 m/s. The observer moves "+dirWords+" The ratio is "+iF(num4)+" m/s ÷ 3.40 \u00D7 10\u00B2 m/s = "+iF(ratio4)+". Then f' = "+iF(f0)+" Hz × "+iF(ratio4)+" = "+iF(fp4)+" Hz. The observed frequency is "+F3(ans)+" Hz.";
+  return numq("A stationary siren emits sound of frequency "+gR(f0)+" Hz. A cyclist travels at "+gF(vo)+" m/s directly "+(away?"away from":"toward")+" the siren. Find the frequency the cyclist hears. Take the speed of sound in air as 3.40 \u00D7 10\u00B2 m/s. Give your answer in Hz.",
     ans, Math.max(0.02*Math.abs(ans),1e-9), sol, {f0:f0,vo:vo,away:away});
 });
 
@@ -891,8 +891,8 @@ E("u4-87-both",4,["PH11.8.7"],2,"gen",function(){
   var den4=sfR(340-vs,4);
   var ratio4=sfR(num4/den4,4);
   var fp4=sfR(f0*ratio4,4), ans=sfR(fp4,3);
-  var sol="Both are moving toward each other, so both motions raise the observed frequency. The observer moving toward the source takes the plus sign in the numerator: 340 m/s + "+iF(vo)+" m/s = "+iF(num4)+" m/s. The source moving toward the observer subtracts in the denominator: 340 m/s - "+iF(vs)+" m/s = "+iF(den4)+" m/s. The ratio is "+iF(num4)+" m/s ÷ "+iF(den4)+" m/s = "+iF(ratio4)+". Then f' = "+iF(f0)+" Hz × "+iF(ratio4)+" = "+iF(fp4)+" Hz. The observed frequency is "+F3(ans)+" Hz.";
-  return numq("A car horn sounds at "+gF(f0)+" Hz as the car travels at "+gF(vs)+" m/s toward a cyclist. The cyclist rides at "+gF(vo)+" m/s straight toward the car. Find the frequency the cyclist hears. Take the speed of sound in air as 340 m/s. Give your answer in Hz.",
+  var sol="Both are moving toward each other, so both motions raise the observed frequency. The observer moving toward the source takes the plus sign in the numerator: 3.40 \u00D7 10\u00B2 m/s + "+iF(vo)+" m/s = "+iF(num4)+" m/s. The source moving toward the observer subtracts in the denominator: 3.40 \u00D7 10\u00B2 m/s - "+iF(vs)+" m/s = "+iF(den4)+" m/s. The ratio is "+iF(num4)+" m/s ÷ "+iF(den4)+" m/s = "+iF(ratio4)+". Then f' = "+iF(f0)+" Hz × "+iF(ratio4)+" = "+iF(fp4)+" Hz. The observed frequency is "+F3(ans)+" Hz.";
+  return numq("A car horn sounds at "+gR(f0)+" Hz as the car travels at "+gF(vs)+" m/s toward a cyclist. The cyclist rides at "+gF(vo)+" m/s straight toward the car. Find the frequency the cyclist hears. Take the speed of sound in air as 3.40 \u00D7 10\u00B2 m/s. Give your answer in Hz.",
     ans, Math.max(0.02*Math.abs(ans),1e-9), sol, {f0:f0,vs:vs,vo:vo});
 });
 
@@ -964,7 +964,7 @@ E("u4-88-frequency-boundary",4,["PH11.8.8"],2,"gen",function(){
   var pair=pick([["glass",1.50],["water",1.33],["a clear plastic",1.46],["quartz",1.54],["ice",1.31]]);
   var lam=lam0/pair[1], ans=sfR(lam,3);
   var sol="Across a boundary the frequency never changes. The light slows in "+pair[0]+" by the factor n = "+gF(pair[1])+", and since v = f λ with f fixed, the wavelength shrinks by the same factor: λ = "+iF(lam0)+" nm ÷ "+iF(pair[1])+" = "+iF(sfR(lam,4))+" nm. The wavelength in "+pair[0]+" is "+F3(ans)+" nm.";
-  return mcq("Light of wavelength "+gF(lam0)+" nm in air enters "+pair[0]+" (refractive index "+gF(pair[1])+"). What is the wavelength of the light inside "+pair[0]+"?",
+  return mcq("Light of wavelength "+gR(lam0)+" nm in air enters "+pair[0]+" (refractive index "+gF(pair[1])+"). What is the wavelength of the light inside "+pair[0]+"?",
     F3(ans)+" nm",
     [F3(sfR(lam0*pair[1],3))+" nm", F3(lam0)+" nm", F3(sfR(lam/(2),3))+" nm"],
     sol,{lam0:lam0,n:pair[1]});
@@ -1020,7 +1020,7 @@ E("u4-89-snell-cr",4,["PH11.8.9"],2,"gen",function(){
   var prod4=sfR(lam1*n1,4);
   var lam2_4=sfR(prod4/n2_4,4), ans=sfR(lam2_4,3);
   var sol="First use Snell's law to get the unknown index: n_2 = n_1 sin θ_1 ÷ sin θ_2, with the angles measured from the normal. Substituting n_1 = 1.33, θ_1 = "+th1+"° and θ_2 = "+th2+"° gives n_2 = "+iF(n2_4)+". The frequency is unchanged across the boundary, so the wavelength scales with the speed, which scales as 1 ÷ n: λ_2 = λ_1 n_1 ÷ n_2. First, "+iF(lam1)+" nm × "+iF(n1)+" = "+iF(prod4)+" nm. Then "+iF(prod4)+" nm ÷ "+iF(n2_4)+" = "+iF(lam2_4)+" nm. The wavelength in the solid is "+F3(ans)+" nm.";
-  var q=numq("Light of wavelength "+lam1+" nm in water (n = 1.33) strikes the boundary with a transparent solid at "+th1+"° from the normal and refracts at "+th2+"° from the normal. Find the wavelength of the light in the solid. Give your answer in nm.",
+  var q=numq("Light of wavelength "+gR(lam1)+" nm in water (n = 1.33) strikes the boundary with a transparent solid at "+th1+"° from the normal and refracts at "+th2+"° from the normal. Find the wavelength of the light in the solid. Give your answer in nm.",
     ans, Math.max(0.02*Math.abs(ans),1e-9), sol, {lam1:lam1,th1:th1,th2:th2});
     q.figure=p22Refract("water","transparent solid",th1+"\u00B0",th1,th2+"\u00B0",th2);return q;
 });

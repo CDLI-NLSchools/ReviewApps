@@ -124,11 +124,11 @@ E("u2-61-resolve-component",2,["PH11.6.1"],2,"gen",function(){
   var trigR=horiz?sfR(Math.cos(rad),3):sfR(Math.sin(rad),3);
   var comp=sfR(F*trigR,4), ans=sfR(comp,3);
   var compName=horiz?"horizontal":"vertical", trigName=horiz?"cosine":"sine";
-  var q=numq("A rope pulls a toboggan with a force of "+gF(F)+" N at an angle of "+ang+" degrees above the horizontal. What is the "+compName+" component of the pull? Give your answer in N.",
+  var q=numq("A rope pulls a toboggan with a force of "+gR(F)+" N at an angle of "+ang+" degrees above the horizontal. What is the "+compName+" component of the pull? Give your answer in N.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
-    "Resolve the angled pull into components. The "+compName+" component uses the "+trigName+" of the angle: "+gF(F)+" × "+fmt(trigR,3)+" = "+iF(comp)+" N. The "+compName+" component of the pull is "+F3(ans)+" N.",
+    "Resolve the angled pull into components. The "+compName+" component uses the "+trigName+" of the angle: "+gR(F)+" × "+fmt(trigR,3)+" = "+iF(comp)+" N. The "+compName+" component of the pull is "+F3(ans)+" N.",
     {F:F,ang:ang,horiz:horiz});
-    q.figure=p22VecAng(gF(F)+" N",ang);return q;
+    q.figure=p22VecAng(gR(F)+" N",ang);return q;
 });
 
 E("u2-61-netforce-components-mc",2,["PH11.6.1"],2,"gen",function(){
@@ -167,14 +167,14 @@ E("u2-61-netforce-cr",2,["PH11.6.1"],2,"gen",function(){
 E("u2-61-accel-diagram",2,["PH11.6.1"],2,"gen",function(){
   var m=sfR(rf(3.0,20.0),3), A=ri(52,112), B=ri(10,44);
   var Fnet=sfR(A-B,4), ans=sfR(Fnet/m,3), asum=sfR((A+B)/m,3), aonly=sfR(A/m,3);
-  var q=mcq("A free-body diagram for a cart of mass "+gF(m)+" kg shows one force of "+gF(A)+" N pointing east and friction of "+gF(B)+" N pointing west. Take east as positive. What is the acceleration of the cart?",
+  var q=mcq("A free-body diagram for a cart of mass "+gF(m)+" kg shows one force of "+gR(A)+" N pointing east and friction of "+gF(B)+" N pointing west. Take east as positive. What is the acceleration of the cart?",
     F3(ans)+" m/s^2 east",
     [F3(asum)+" m/s^2 east",
      F3(ans)+" m/s^2 west",
      F3(aonly)+" m/s^2 east"],
-    "The net force is found from the diagram by subtracting the westward friction: "+gF(A)+" - "+gF(B)+" = "+iF(Fnet)+" N. Newton's second law then gives the acceleration: "+iF(Fnet)+" / "+gF(m)+" = "+F3(ans)+" m/s^2. The acceleration is "+F3(ans)+" m/s^2 east, in the same direction as the net force.",
+    "The net force is found from the diagram by subtracting the westward friction: "+gR(A)+" - "+gF(B)+" = "+iF(Fnet)+" N. Newton's second law then gives the acceleration: "+iF(Fnet)+" / "+gF(m)+" = "+F3(ans)+" m/s^2. The acceleration is "+F3(ans)+" m/s^2 east, in the same direction as the net force.",
     {m:m,A:A,B:B});
-    q.figure=p22FBD([{dx:1,dy:0,len:A,t:"force "+gF(A)+" N"},{dx:-1,dy:0,len:B,t:"friction "+gF(B)+" N"}],"cart "+gF(m)+" kg");return q;
+    q.figure=p22FBD([{dx:1,dy:0,len:A,t:"force "+gR(A)+" N"},{dx:-1,dy:0,len:B,t:"friction "+gF(B)+" N"}],"cart "+gF(m)+" kg");return q;
 });
 
 E("u2-61-vector-direction",2,["PH11.6.1"],1,"var",varset([
@@ -399,18 +399,18 @@ E("u2-62-fma-mc",2,["PH11.6.2"],2,"gen",function(){
   if(mode===2){
     var F2=sfR(rf(30.0,240),3), a2=sfR(rf(1.5,8.0),3);
     var mm=sfR(F2/a2,4), ans2=sfR(mm,3);
-    return mcq("A net force of "+gF(F2)+" N gives an unknown mass an acceleration of "+gF(a2)+" m/s^2. What is the mass?",
+    return mcq("A net force of "+gR(F2)+" N gives an unknown mass an acceleration of "+gF(a2)+" m/s^2. What is the mass?",
       F3(ans2)+" kg",
       [F3(sfR(F2*a2,3))+" kg", F3(sfR(F2+a2,3))+" kg", F3(sfR(a2/F2,3))+" kg"],
-      "Rearrange Newton's second law to solve for mass: mass is net force divided by acceleration: "+gF(F2)+" / "+gF(a2)+" = "+iF(mm)+" kg. The mass is "+F3(ans2)+" kg.",
+      "Rearrange Newton's second law to solve for mass: mass is net force divided by acceleration: "+gR(F2)+" / "+gF(a2)+" = "+iF(mm)+" kg. The mass is "+F3(ans2)+" kg.",
       {mode:mode,F:F2,a:a2});
   }
   var F3v=sfR(rf(25.0,220),3), m3=sfR(rf(2.0,28.0),3);
   var av=sfR(F3v/m3,4), ans3=sfR(av,3);
-  return mcq("A net force of "+gF(F3v)+" N acts on a "+gF(m3)+" kg snowmobile. What is its acceleration?",
+  return mcq("A net force of "+gR(F3v)+" N acts on a "+gF(m3)+" kg snowmobile. What is its acceleration?",
     F3(ans3)+" m/s^2",
     [F3(sfR(F3v*m3,3))+" m/s^2", F3(sfR(m3/F3v,3))+" m/s^2", F3(sfR(F3v+m3,3))+" m/s^2"],
-    "Newton's second law gives acceleration as net force divided by mass: "+gF(F3v)+" / "+gF(m3)+" = "+iF(av)+" m/s^2. The acceleration is "+F3(ans3)+" m/s^2.",
+    "Newton's second law gives acceleration as net force divided by mass: "+gR(F3v)+" / "+gF(m3)+" = "+iF(av)+" m/s^2. The acceleration is "+F3(ans3)+" m/s^2.",
     {mode:mode,F:F3v,m:m3});
 });
 
@@ -418,17 +418,17 @@ E("u2-62-weight-mass-mc",2,["PH11.6.2"],2,"gen",function(){
   var mode=ri(0,1)===0;
   if(mode){
     var m=sfR(rf(5.0,120),3), wt=sfR(m*9.8,4), ans=sfR(wt,3);
-    return mcq("A student has a mass of "+gF(m)+" kg. What is the student's weight near Earth's surface?",
+    return mcq("A student has a mass of "+gR(m)+" kg. What is the student's weight near Earth's surface?",
       F3(ans)+" N",
       [F3(sfR(m/9.8,3))+" N", F3(sfR(m+9.8,3))+" N", F3(sfR(wt/2,3))+" N"],
-      "Weight is mass times the acceleration due to gravity: "+gF(m)+" × 9.8 = "+iF(wt)+" N. The weight is "+F3(ans)+" N. Mass and weight are different quantities: mass is measured in kilograms and weight, a force, in newtons.",
+      "Weight is mass times the acceleration due to gravity: "+gR(m)+" × 9.8 = "+iF(wt)+" N. The weight is "+F3(ans)+" N. Mass and weight are different quantities: mass is measured in kilograms and weight, a force, in newtons.",
       {mode:mode,m:m});
   }
   var W=sfR(rf(85.0,880),3), mm=sfR(W/9.8,4), ans2=sfR(mm,3);
-  return mcq("A crate weighs "+gF(W)+" N near Earth's surface. What is its mass?",
+  return mcq("A crate weighs "+gR(W)+" N near Earth's surface. What is its mass?",
     F3(ans2)+" kg",
     [F3(sfR(W*9.8,3))+" kg", F3(sfR(W+9.8,3))+" kg", F3(sfR(9.8/W,3))+" kg"],
-    "Mass is weight divided by the acceleration due to gravity: "+gF(W)+" / 9.8 = "+iF(mm)+" kg. The mass is "+F3(ans2)+" kg.",
+    "Mass is weight divided by the acceleration due to gravity: "+gR(W)+" / 9.8 = "+iF(mm)+" kg. The mass is "+F3(ans2)+" kg.",
     {mode:mode,W:W});
 });
 
@@ -463,12 +463,12 @@ E("u2-62-normal-angled",2,["PH11.6.2"],2,"gen",function(){
 E("u2-62-connected-blocks-mc",2,["PH11.6.2"],2,"gen",function(){
   var m1=sfR(rf(2.0,15.0),3), m2=sfR(rf(2.0,15.0),3); if(Math.abs(m1-m2)<1.0){m2=sfR(m2+2.5,3);}
   var F=sfR(rf(20.0,120),3), total=sfR(m1+m2,4), a=sfR(F/total,4), ans=sfR(a,3);
-  var q=mcq("Two crates of masses "+gF(m1)+" kg and "+gF(m2)+" kg are connected by a light rope on a frictionless horizontal surface. A horizontal pull of "+gF(F)+" N is applied to the second crate. What is the acceleration of the connected crates?",
+  var q=mcq("Two crates of masses "+gF(m1)+" kg and "+gF(m2)+" kg are connected by a light rope on a frictionless horizontal surface. A horizontal pull of "+gR(F)+" N is applied to the second crate. What is the acceleration of the connected crates?",
     F3(ans)+" m/s^2",
     [F3(sfR(F/m1,3))+" m/s^2", F3(sfR(F/m2,3))+" m/s^2", F3(sfR(F*total,3))+" m/s^2"],
-    "Treat the two crates as one system. The total mass is "+gF(m1)+" + "+gF(m2)+" = "+iF(total)+" kg. Newton's second law gives the acceleration: "+gF(F)+" / "+iF(total)+" = "+iF(a)+" m/s^2. The acceleration of the connected crates is "+F3(ans)+" m/s^2.",
+    "Treat the two crates as one system. The total mass is "+gF(m1)+" + "+gF(m2)+" = "+iF(total)+" kg. Newton's second law gives the acceleration: "+gR(F)+" / "+iF(total)+" = "+iF(a)+" m/s^2. The acceleration of the connected crates is "+F3(ans)+" m/s^2.",
     {m1:m1,m2:m2,F:F});
-    q.figure=p22Connected(gF(m1)+" kg",gF(m2)+" kg",gF(F)+" N");return q;
+    q.figure=p22Connected(gF(m1)+" kg",gF(m2)+" kg",gR(F)+" N");return q;
 });
 
 E("u2-62-atwood",2,["PH11.6.2"],2,"gen",function(){
@@ -499,9 +499,9 @@ E("u2-62-elevator-mc",2,["PH11.6.2"],2,"gen",function(){
 E("u2-62-friction-cr",2,["PH11.6.2"],2,"gen",function(){
   var m=sfR(rf(4.0,20.0),3), F=sfR(rf(90.0,180),3), mu=pick([0.150,0.200,0.250,0.300,0.350]);
   var FN=sfR(m*9.8,4), fr=sfR(mu*FN,4), Fnet=sfR(F-fr,4), ans=sfR(Fnet/m,3);
-  return numq("A horizontal force of "+gF(F)+" N is applied to a block of mass "+gF(m)+" kg on a horizontal floor. The coefficient of kinetic friction between the block and the floor is "+gF(mu)+". What is the acceleration of the block? Give your answer in m/s^2.",
+  return numq("A horizontal force of "+gR(F)+" N is applied to a block of mass "+gF(m)+" kg on a horizontal floor. The coefficient of kinetic friction between the block and the floor is "+gF(mu)+". What is the acceleration of the block? Give your answer in m/s^2.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
-    "The normal force equals the weight on this horizontal surface: "+gF(m)+" × 9.8 = "+iF(FN)+" N. Kinetic friction is "+gF(mu)+" × "+iF(FN)+" = "+iF(fr)+" N. The net force is the applied force minus friction: "+gF(F)+" - "+iF(fr)+" = "+iF(Fnet)+" N. Newton's second law gives the acceleration: "+iF(Fnet)+" / "+gF(m)+" = "+F3(ans)+" m/s^2. The acceleration is "+F3(ans)+" m/s^2 in the direction of the applied force.",
+    "The normal force equals the weight on this horizontal surface: "+gF(m)+" × 9.8 = "+iF(FN)+" N. Kinetic friction is "+gF(mu)+" × "+iF(FN)+" = "+iF(fr)+" N. The net force is the applied force minus friction: "+gR(F)+" - "+iF(fr)+" = "+iF(Fnet)+" N. Newton's second law gives the acceleration: "+iF(Fnet)+" / "+gF(m)+" = "+F3(ans)+" m/s^2. The acceleration is "+F3(ans)+" m/s^2 in the direction of the applied force.",
     {m:m,F:F,mu:mu});
 });
 
@@ -569,11 +569,11 @@ E("u2-62-angled-pull-friction",2,["PH11.6.2"],2,"gen",function(){
     Fx=sfR(F*cosR,4); Fy=sfR(F*sinR,4); wt=sfR(m*9.8,4); FN=sfR(wt-Fy,4); fr=sfR(mu*FN,4); Fnet=sfR(Fx-fr,4);
   } while (Fnet<6);
   var ans=sfR(Fnet/m,3);
-  var q=numq("A sled of mass "+gF(m)+" kg is pulled across a level snowfield by a rope at "+ang+" degrees above the horizontal. The rope pulls with "+gF(F)+" N, and the coefficient of kinetic friction between the sled and the snow is "+gF(mu)+". What is the acceleration of the sled? Give your answer in m/s^2.",
+  var q=numq("A sled of mass "+gF(m)+" kg is pulled across a level snowfield by a rope at "+ang+" degrees above the horizontal. The rope pulls with "+gR(F)+" N, and the coefficient of kinetic friction between the sled and the snow is "+gF(mu)+". What is the acceleration of the sled? Give your answer in m/s^2.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
-    "Work out the forces in turn. The horizontal component of the pull is "+gF(F)+" × "+fmt(cosR,3)+" = "+iF(Fx)+" N, and the vertical component is "+gF(F)+" × "+fmt(sinR,3)+" = "+iF(Fy)+" N. The weight is "+gF(m)+" × 9.8 = "+iF(wt)+" N, so the normal force is "+iF(wt)+" - "+iF(Fy)+" = "+iF(FN)+" N. Kinetic friction is "+gF(mu)+" × "+iF(FN)+" = "+iF(fr)+" N, and the net horizontal force is "+iF(Fx)+" - "+iF(fr)+" = "+iF(Fnet)+" N. The acceleration is "+iF(Fnet)+" / "+gF(m)+" = "+F3(ans)+" m/s^2 in the direction of the pull.",
+    "Work out the forces in turn. The horizontal component of the pull is "+gR(F)+" × "+fmt(cosR,3)+" = "+iF(Fx)+" N, and the vertical component is "+gR(F)+" × "+fmt(sinR,3)+" = "+iF(Fy)+" N. The weight is "+gF(m)+" × 9.8 = "+iF(wt)+" N, so the normal force is "+iF(wt)+" - "+iF(Fy)+" = "+iF(FN)+" N. Kinetic friction is "+gF(mu)+" × "+iF(FN)+" = "+iF(fr)+" N, and the net horizontal force is "+iF(Fx)+" - "+iF(fr)+" = "+iF(Fnet)+" N. The acceleration is "+iF(Fnet)+" / "+gF(m)+" = "+F3(ans)+" m/s^2 in the direction of the pull.",
     {m:m,F:F,ang:ang,mu:mu});
-    q.figure=p22AngScene(gF(F)+" N",ang,"pull","friction");return q;
+    q.figure=p22AngScene(gR(F)+" N",ang,"pull","friction");return q;
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. The angled-pull routine carried one step further, to the distance travelled from rest; the added step is itself taught.
@@ -583,9 +583,9 @@ E("u2-62-multistep-cr",2,["PH11.6.2"],2,"gen",function(){
   var rad=ang*Math.PI/180, cosR=sfR(Math.cos(rad),3), sinR=sfR(Math.sin(rad),3);
   var Fx=sfR(F*cosR,4), Fy=sfR(F*sinR,4), wt=sfR(m*9.8,4), FN=sfR(wt-Fy,4), fr=sfR(mu*FN,4), Fnet=sfR(Fx-fr,4);
   var a4=sfR(Fnet/m,4), tt=sfR(t*t,4), prod=sfR(a4*tt,4), ans=sfR(prod/2,3);
-  return numq("A crate of mass "+gF(m)+" kg starts from rest on a horizontal floor. A rope pulls it with a force of "+gF(F)+" N at an angle of "+ang+" degrees above the horizontal, and the coefficient of kinetic friction between the crate and the floor is "+gF(mu)+". How far does the crate travel in the first "+t+" s? Give your answer in m.",
+  return numq("A crate of mass "+gF(m)+" kg starts from rest on a horizontal floor. A rope pulls it with a force of "+gR(F)+" N at an angle of "+ang+" degrees above the horizontal, and the coefficient of kinetic friction between the crate and the floor is "+gF(mu)+". How far does the crate travel in the first "+t+" s? Give your answer in m.",
     ans, Math.max(0.02*Math.abs(ans),1e-9),
-    "Resolve the pull first. The horizontal component is "+gF(F)+" × "+fmt(cosR,3)+" = "+iF(Fx)+" N. The vertical component is "+gF(F)+" × "+fmt(sinR,3)+" = "+iF(Fy)+" N. The weight is "+gF(m)+" × 9.8 = "+iF(wt)+" N. The upward component reduces the normal force: "+iF(wt)+" - "+iF(Fy)+" = "+iF(FN)+" N. Kinetic friction is "+gF(mu)+" × "+iF(FN)+" = "+iF(fr)+" N. The net horizontal force is "+iF(Fx)+" - "+iF(fr)+" = "+iF(Fnet)+" N. The acceleration is "+iF(Fnet)+" / "+gF(m)+" = "+iF(a4)+" m/s^2. From rest, the distance is one half times the acceleration times the square of the time. The time squared is "+t+" × "+t+" = "+iF(tt)+" s^2. The acceleration times the time squared is "+iF(a4)+" × "+iF(tt)+" = "+iF(prod)+" m. Halving that gives "+iF(prod)+" / 2 = "+F3(ans)+" m. The crate travels "+F3(ans)+" m in the first "+t+" s.",
+    "Resolve the pull first. The horizontal component is "+gR(F)+" × "+fmt(cosR,3)+" = "+iF(Fx)+" N. The vertical component is "+gR(F)+" × "+fmt(sinR,3)+" = "+iF(Fy)+" N. The weight is "+gF(m)+" × 9.8 = "+iF(wt)+" N. The upward component reduces the normal force: "+iF(wt)+" - "+iF(Fy)+" = "+iF(FN)+" N. Kinetic friction is "+gF(mu)+" × "+iF(FN)+" = "+iF(fr)+" N. The net horizontal force is "+iF(Fx)+" - "+iF(fr)+" = "+iF(Fnet)+" N. The acceleration is "+iF(Fnet)+" / "+gF(m)+" = "+iF(a4)+" m/s^2. From rest, the distance is one half times the acceleration times the square of the time. The time squared is "+t+" × "+t+" = "+iF(tt)+" s^2. The acceleration times the time squared is "+iF(a4)+" × "+iF(tt)+" = "+iF(prod)+" m. Halving that gives "+iF(prod)+" / 2 = "+F3(ans)+" m. The crate travels "+F3(ans)+" m in the first "+t+" s.",
     {m:m,F:F,ang:ang,mu:mu,t:t});
 });
 
@@ -661,10 +661,10 @@ E("u2-63-impulse-force-time-mc",2,["PH11.6.3"],2,"gen",function(){
 
 E("u2-63-avg-force-mc",2,["PH11.6.3"],2,"gen",function(){
   var dp=sfR(rf(20.0,180),3), t=pick([0.250,0.400,0.500,0.800,1.60,2.00,2.40]), F=sfR(dp/t,4), ans=sfR(F,3);
-  return mcq("A goalie stops a puck, and the puck's momentum changes by "+gF(dp)+" kg·m/s during a contact time of "+gF(t)+" s. What average force acted on the puck during the stop?",
+  return mcq("A goalie stops a puck, and the puck's momentum changes by "+gR(dp)+" kg·m/s during a contact time of "+gF(t)+" s. What average force acted on the puck during the stop?",
     F3(ans)+" N",
     [F3(sfR(dp*t,3))+" N", F3(sfR(dp+t,3))+" N", F3(sfR(t/dp,3))+" N"],
-    "By the impulse-momentum theorem, average force times time equals the change in momentum, so the average force is the change in momentum divided by the time: "+gF(dp)+" / "+gF(t)+" = "+iF(F)+" N. The average force is "+F3(ans)+" N.",
+    "By the impulse-momentum theorem, average force times time equals the change in momentum, so the average force is the change in momentum divided by the time: "+gR(dp)+" / "+gF(t)+" = "+iF(F)+" N. The average force is "+F3(ans)+" N.",
     {dp:dp,t:t});
 });
 
