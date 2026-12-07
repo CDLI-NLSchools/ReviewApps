@@ -110,6 +110,16 @@ function sfF(x,sf){var r=sfR(x,sf);if(r===0)return "0."+"000".slice(0,Math.max(0
 function F3(x){return sfF(x,3);}
 function iF(x){return sfF(x,4);}
 function gF(x){for(var sf=3;sf<=5;sf++){if(Math.abs(sfR(x,sf)-x)<=Math.abs(x)*1e-9+1e-12)return sfF(x,sf);}return fmt(x);}
+/* Sig-fig pass, Dec 7, 2026: sfStr counts the significant figures of a
+   printed given string under the guide's rules (trailing zeros are
+   significant only when the number shows a decimal point); sfK prints a
+   key at exactly sf figures, marking a significant trailing zero with the
+   guide's decimal-point convention ("240.") where the plain print would
+   strip it; sfTol is a grading tolerance wide enough to accept any value
+   that rounds to the printed key. */
+function sfStr(s){s=String(s).replace(/[\s,]/g,"").replace(/^[+-]/,"");var mt=s.split("×")[0];var dot=mt.indexOf(".")>=0;var digs=mt.replace(".","").replace(/^0+/,"");if(!digs)return 0;if(dot)return digs.length;var tr=digs.replace(/0+$/,"");return tr.length?tr.length:1;}
+function sfK(x,sf){var r=sfR(x,sf);if(isFinite(r)&&Math.abs(r)>=10&&Math.abs(r)===Math.round(Math.abs(r))){var p=String(Math.round(Math.abs(r)));if(sfStr(p)>=sf)return (r<0?"-":"")+p;if(p.length===sf)return (r<0?"-":"")+p+".";}return sfF(x,sf);}
+function sfTol(x,sf){if(!isFinite(x)||x===0)return 0;return 0.6*Math.pow(10,Math.ceil(Math.log10(Math.abs(x)))-sf);}
 
 E("u1-51-name-to-formula",1,["5.1"],1,"gen",function(){
   function sb(n){var s=String(n),o="",i;for(i=0;i<s.length;i++){o+=String.fromCharCode(0x2080+parseInt(s.charAt(i),10));}return o;}
@@ -229,13 +239,15 @@ E("u1-52-molar-mass",1,["5.2"],2,"gen",function(){
 E("u1-52-mass-to-moles",1,["5.2"],2,"gen",function(){
   var cps=[{f:"CO\u2082",m:CHEM_AM.C+2*CHEM_AM.O},{f:"H\u2082O",m:2*CHEM_AM.H+CHEM_AM.O},{f:"NH\u2083",m:CHEM_AM.N+3*CHEM_AM.H},{f:"NaCl",m:CHEM_AM.Na+CHEM_AM.Cl},{f:"O\u2082",m:2*CHEM_AM.O},{f:"CH\u2084",m:CHEM_AM.C+4*CHEM_AM.H},{f:"C\u2086H\u2081\u2082O\u2086",m:6*CHEM_AM.C+12*CHEM_AM.H+6*CHEM_AM.O},{f:"CaCO\u2083",m:CHEM_AM.Ca+CHEM_AM.C+3*CHEM_AM.O},{f:"MgO",m:CHEM_AM.Mg+CHEM_AM.O},{f:"H\u2082SO\u2084",m:2*CHEM_AM.H+CHEM_AM.S+4*CHEM_AM.O},{f:"KOH",m:CHEM_AM.K+CHEM_AM.O+CHEM_AM.H},{f:"Fe",m:CHEM_AM.Fe},{f:"Cu",m:CHEM_AM.Cu},{f:"N\u2082",m:2*CHEM_AM.N}];
   var cp=pick(cps),n=ri(15,950)/100,mass=Math.round(n*cp.m*100)/100;
-  return numq("How many moles are in "+gF(mass)+" g of "+cp.f+"? Give your answer in mol (the molar mass of "+cp.f+" is "+fmtF(cp.m,2)+" g/mol).",sfR(n,3),Math.max(0.01,n*0.02),"Amount in moles = mass / molar mass = "+gF(mass)+" g / "+fmtF(cp.m,2)+" g/mol = <b>"+F3(n)+" mol</b>.",{cp:cp.f,n:n});
+  var leastSf=Math.min(sfStr(gF(mass)),sfStr(fmtF(cp.m,2))),ans=sfR(n,leastSf);
+  return numq("How many moles are in "+gF(mass)+" g of "+cp.f+"? Give your answer in mol (the molar mass of "+cp.f+" is "+fmtF(cp.m,2)+" g/mol).",ans,Math.max(0.01,n*0.02,sfTol(ans,leastSf)),"Amount in moles = mass / molar mass = "+gF(mass)+" g / "+fmtF(cp.m,2)+" g/mol = <b>"+sfK(n,leastSf)+" mol</b>.",{cp:cp.f,n:n});
 });
 
 E("u1-52-moles-to-mass",1,["5.2"],2,"gen",function(){
   var cps=[{f:"CO\u2082",m:CHEM_AM.C+2*CHEM_AM.O},{f:"H\u2082O",m:2*CHEM_AM.H+CHEM_AM.O},{f:"NH\u2083",m:CHEM_AM.N+3*CHEM_AM.H},{f:"NaCl",m:CHEM_AM.Na+CHEM_AM.Cl},{f:"O\u2082",m:2*CHEM_AM.O},{f:"CH\u2084",m:CHEM_AM.C+4*CHEM_AM.H},{f:"C\u2086H\u2081\u2082O\u2086",m:6*CHEM_AM.C+12*CHEM_AM.H+6*CHEM_AM.O},{f:"CaCO\u2083",m:CHEM_AM.Ca+CHEM_AM.C+3*CHEM_AM.O},{f:"MgO",m:CHEM_AM.Mg+CHEM_AM.O},{f:"H\u2082SO\u2084",m:2*CHEM_AM.H+CHEM_AM.S+4*CHEM_AM.O},{f:"KOH",m:CHEM_AM.K+CHEM_AM.O+CHEM_AM.H},{f:"Zn",m:CHEM_AM.Zn},{f:"Ag",m:CHEM_AM.Ag},{f:"SO\u2082",m:CHEM_AM.S+2*CHEM_AM.O}];
-  var cp=pick(cps),n=ri(5,800)/100,ans=sfR(n*cp.m,3);
-  return numq("What mass, in grams, is "+gF(n)+" mol of "+cp.f+"? Give your answer in g (the molar mass of "+cp.f+" is "+fmtF(cp.m,2)+" g/mol).",ans,Math.max(0.05,ans*0.02),"Mass = amount in moles \u00D7 molar mass = "+gF(n)+" mol \u00D7 "+fmtF(cp.m,2)+" g/mol = <b>"+F3(ans)+" g</b>.",{cp:cp.f,n:n});
+  var cp=pick(cps),n=ri(5,800)/100,rawAns=n*cp.m;
+  var leastSf=Math.min(sfStr(gF(n)),sfStr(fmtF(cp.m,2))),ans=sfR(rawAns,leastSf);
+  return numq("What mass, in grams, is "+gF(n)+" mol of "+cp.f+"? Give your answer in g (the molar mass of "+cp.f+" is "+fmtF(cp.m,2)+" g/mol).",ans,Math.max(0.05,ans*0.02,sfTol(ans,leastSf)),"Mass = amount in moles \u00D7 molar mass = "+gF(n)+" mol \u00D7 "+fmtF(cp.m,2)+" g/mol = <b>"+sfK(rawAns,leastSf)+" g</b>.",{cp:cp.f,n:n});
 });
 
 E("u1-52-particles-to-moles",1,["5.2"],2,"gen",function(){
@@ -612,8 +624,9 @@ E("u1-58-mass-to-mass",1,["5.8"],2,"gen",function(){
     {eq:"Zn + 2HCl \u2192 ZnCl\u2082 + H\u2082",A:{f:"Zn",m:CHEM_AM.Zn,c:1},B:{f:"ZnCl\u2082",m:CHEM_AM.Zn+2*CHEM_AM.Cl,c:1}},
     {eq:"Fe\u2082O\u2083 + 3CO \u2192 2Fe + 3CO\u2082",A:{f:"Fe\u2082O\u2083",m:2*CHEM_AM.Fe+3*CHEM_AM.O,c:1},B:{f:"Fe",m:CHEM_AM.Fe,c:2}}
   ];
-  var r=pick(rxns),massA=ri(20,2000)/10,nA=sfR(massA/r.A.m,4),nB=sfR(nA*r.B.c/r.A.c,4),ans=sfR(nB*r.B.m,3);
-  return numq("For the reaction "+r.eq+", what mass of "+r.B.f+" is produced from "+gF(massA)+" g of "+r.A.f+"? Give your answer in g.",ans,Math.max(0.05,ans*0.02),"Change the given mass to moles: "+gF(massA)+" g / "+fmtF(r.A.m,2)+" g/mol = "+iF(nA)+" mol of "+r.A.f+". Apply the mole ratio: "+iF(nA)+" \u00D7 ("+r.B.c+" / "+r.A.c+") = "+iF(nB)+" mol of "+r.B.f+". Change back to mass: "+iF(nB)+" \u00D7 "+fmtF(r.B.m,2)+" g/mol = <b>"+F3(ans)+" g</b>.",{eq:r.eq,massA:massA});
+  var r=pick(rxns),massA=ri(20,2000)/10,nA=sfR(massA/r.A.m,4),nB=sfR(nA*r.B.c/r.A.c,4),rawAns=nB*r.B.m;
+  var leastSf=sfStr(gF(massA)),ans=sfR(rawAns,leastSf);
+  return numq("For the reaction "+r.eq+", what mass of "+r.B.f+" is produced from "+gF(massA)+" g of "+r.A.f+"? Give your answer in g.",ans,Math.max(0.05,ans*0.02,sfTol(ans,leastSf)),"Change the given mass to moles: "+gF(massA)+" g / "+fmtF(r.A.m,2)+" g/mol = "+sfF(nA,leastSf+1)+" mol of "+r.A.f+". Apply the mole ratio: "+sfF(nA,leastSf+1)+" \u00D7 ("+r.B.c+" / "+r.A.c+") = "+sfF(nB,leastSf+1)+" mol of "+r.B.f+". Change back to mass: "+sfF(nB,leastSf+1)+" \u00D7 "+fmtF(r.B.m,2)+" g/mol = <b>"+sfK(rawAns,leastSf)+" g</b>.",{eq:r.eq,massA:massA});
 });
 
 E("u1-58-mass-to-gas-volume",1,["5.8"],2,"gen",function(){
@@ -625,30 +638,35 @@ E("u1-58-mass-to-gas-volume",1,["5.8"],2,"gen",function(){
     {eq:"Na\u2082CO\u2083 + 2HCl \u2192 2NaCl + H\u2082O + CO\u2082",A:{f:"Na\u2082CO\u2083",m:2*CHEM_AM.Na+CHEM_AM.C+3*CHEM_AM.O,c:1},G:{f:"CO\u2082",c:1}},
     {eq:"2NaHCO\u2083 \u2192 Na\u2082CO\u2083 + H\u2082O + CO\u2082",A:{f:"NaHCO\u2083",m:CHEM_AM.Na+CHEM_AM.H+CHEM_AM.C+3*CHEM_AM.O,c:2},G:{f:"CO\u2082",c:1}}
   ];
-  var r=pick(rxns),massA=ri(10,1500)/10,nA=sfR(massA/r.A.m,4),nG=sfR(nA*r.G.c/r.A.c,4),ans=sfR(nG*22.7,3);
-  return numq("For the reaction "+r.eq+", what volume of "+r.G.f+" gas at STP is produced from "+gF(massA)+" g of "+r.A.f+"? Give your answer in L.",ans,Math.max(0.05,ans*0.02),"Change the given mass to moles: "+gF(massA)+" g / "+fmtF(r.A.m,2)+" g/mol = "+iF(nA)+" mol of "+r.A.f+". Apply the mole ratio: "+iF(nA)+" \u00D7 ("+r.G.c+" / "+r.A.c+") = "+iF(nG)+" mol of "+r.G.f+". Change moles of gas to volume at STP: "+iF(nG)+" \u00D7 22.7 L/mol = <b>"+F3(ans)+" L</b>.",{eq:r.eq,massA:massA});
+  var r=pick(rxns),massA=ri(10,1500)/10,nA=sfR(massA/r.A.m,4),nG=sfR(nA*r.G.c/r.A.c,4),rawAns=nG*22.7;
+  var leastSf=sfStr(gF(massA)),ans=sfR(rawAns,leastSf);
+  return numq("For the reaction "+r.eq+", what volume of "+r.G.f+" gas at STP is produced from "+gF(massA)+" g of "+r.A.f+"? Give your answer in L.",ans,Math.max(0.05,ans*0.02,sfTol(ans,leastSf)),"Change the given mass to moles: "+gF(massA)+" g / "+fmtF(r.A.m,2)+" g/mol = "+sfF(nA,leastSf+1)+" mol of "+r.A.f+". Apply the mole ratio: "+sfF(nA,leastSf+1)+" \u00D7 ("+r.G.c+" / "+r.A.c+") = "+sfF(nG,leastSf+1)+" mol of "+r.G.f+". Change moles of gas to volume at STP: "+sfF(nG,leastSf+1)+" \u00D7 22.7 L/mol = <b>"+sfK(rawAns,leastSf)+" L</b>.",{eq:r.eq,massA:massA});
 });
 
 // Placement ruling, Dec 2, 2026 (Jason): concentration stays under 5.8. The guide elaborates c = n/V only in the Focus for Learning of 8.4, but 8.4's statement concerns society's influence on scientific and technological endeavours, which this calculation item does not assess. The tag follows the assessed performance (stoichiometric calculation, 5.8); the placement is a ruling, not an oversight.
 E("u1-58-concentration",1,["5.8"],2,"gen",function(){
   if(pick(["moles","mass"])==="moles"){
-    var n=ri(5,400)/100,v=ri(100,1000),c=sfR(n/(v/1000),3);
-    return numq("A solution is made by dissolving "+gF(n)+" mol of solute and making the volume up to "+v+" mL. Calculate the amount concentration of the solution. Give your answer in mol/L.",c,Math.max(0.01,c*0.02),"Amount concentration c = n / V. Convert the volume to litres: "+v+" mL = "+F3(v/1000)+" L. Then c = "+gF(n)+" mol / "+F3(v/1000)+" L = <b>"+F3(c)+" mol/L</b>.",{n:n,v:v});
+    var n=ri(5,400)/100,v=ri(100,1000),rawC=n/(v/1000);
+    var vSf=sfStr(String(v)),leastSf=Math.min(sfStr(gF(n)),vSf),c=sfR(rawC,leastSf);
+    return numq("A solution is made by dissolving "+gF(n)+" mol of solute and making the volume up to "+v+" mL. Calculate the amount concentration of the solution. Give your answer in mol/L.",c,Math.max(0.01,c*0.02,sfTol(c,leastSf)),"Amount concentration c = n / V. Convert the volume to litres: "+v+" mL = "+sfF(v/1000,vSf)+" L. Then c = "+gF(n)+" mol / "+sfF(v/1000,vSf)+" L = <b>"+sfK(rawC,leastSf)+" mol/L</b>.",{n:n,v:v});
   }
   var cps=[{f:"NaCl",m:CHEM_AM.Na+CHEM_AM.Cl},{f:"KNO\u2083",m:CHEM_AM.K+CHEM_AM.N+3*CHEM_AM.O},{f:"C\u2086H\u2081\u2082O\u2086",m:6*CHEM_AM.C+12*CHEM_AM.H+6*CHEM_AM.O},{f:"CuSO\u2084",m:CHEM_AM.Cu+CHEM_AM.S+4*CHEM_AM.O},{f:"NaOH",m:CHEM_AM.Na+CHEM_AM.O+CHEM_AM.H},{f:"CaCl\u2082",m:CHEM_AM.Ca+2*CHEM_AM.Cl}];
-  var cp=pick(cps),mass=ri(10,600)/10,v2=pick([250,500,750,1000]),n2=sfR(mass/cp.m,4),c2=sfR(n2/(v2/1000),3);
-  return numq("A solution is made by dissolving "+gF(mass)+" g of "+cp.f+" and making the volume up to "+v2+" mL. Calculate the amount concentration of the solution. Give your answer in mol/L (the molar mass of "+cp.f+" is "+fmtF(cp.m,2)+" g/mol).",c2,Math.max(0.01,c2*0.02),"First change mass to moles: "+gF(mass)+" g / "+fmtF(cp.m,2)+" g/mol = "+iF(n2)+" mol. Convert the volume: "+v2+" mL = "+F3(v2/1000)+" L. Then c = n / V = "+iF(n2)+" mol / "+F3(v2/1000)+" L = <b>"+F3(c2)+" mol/L</b>.",{cp:cp.f,mass:mass,v:v2});
+  var cp=pick(cps),mass=ri(10,600)/10,v2=pick([250,500,750,1000]),n2=sfR(mass/cp.m,4),rawC2=n2/(v2/1000);
+  var vSf2=sfStr(String(v2)),leastSf2=Math.min(sfStr(gF(mass)),sfStr(fmtF(cp.m,2)),vSf2),c2=sfR(rawC2,leastSf2);
+  return numq("A solution is made by dissolving "+gF(mass)+" g of "+cp.f+" and making the volume up to "+v2+" mL. Calculate the amount concentration of the solution. Give your answer in mol/L (the molar mass of "+cp.f+" is "+fmtF(cp.m,2)+" g/mol).",c2,Math.max(0.01,c2*0.02,sfTol(c2,leastSf2)),"First change mass to moles: "+gF(mass)+" g / "+fmtF(cp.m,2)+" g/mol = "+sfF(n2,leastSf2+1)+" mol. Convert the volume: "+v2+" mL = "+sfF(v2/1000,vSf2)+" L. Then c = n / V = "+sfF(n2,leastSf2+1)+" mol / "+sfF(v2/1000,vSf2)+" L = <b>"+sfK(rawC2,leastSf2)+" mol/L</b>.",{cp:cp.f,mass:mass,v:v2});
 });
 
 // Placement ruling, Dec 2, 2026 (Jason): dilution stays under 5.8. The guide elaborates c1V1 = c2V2 only in the Focus for Learning of 8.4, but 8.4's statement concerns society's influence on scientific and technological endeavours, which this calculation item does not assess. The tag follows the assessed performance (stoichiometric calculation, 5.8); the placement is a ruling, not an oversight.
 E("u1-58-dilution",1,["5.8"],2,"gen",function(){
   var stock=pick(["hydrochloric acid","sodium hydroxide solution","copper(II) sulfate solution","potassium nitrate solution","ammonia solution"]);
   if(pick(["volume","conc"])==="volume"){
-    var c1=pick([0.50,1.00,2.00,3.00,4.00,6.00]),v1=ri(10,250),factor=pick([2,4,5,10]),c2=c1/factor,ans=sfR(c1*v1/c2,3);
-    return numq("A student dilutes "+v1+" mL of "+F3(c1)+" mol/L "+stock+" to prepare a "+F3(c2)+" mol/L solution, using c\u2081V\u2081 = c\u2082V\u2082. What final volume is needed? Give your answer in mL.",ans,Math.max(0.5,ans*0.02),"The amount of solute does not change during dilution, so c\u2081V\u2081 = c\u2082V\u2082. Substitute: "+F3(c1)+" mol/L \u00D7 "+v1+" mL = "+F3(c2)+" mol/L \u00D7 V\u2082. Solving gives V\u2082 = "+iF(c1*v1)+" / "+F3(c2)+" = <b>"+F3(ans)+" mL</b>.",{c1:c1,v1:v1,c2:c2});
+    var c1=pick([0.50,1.00,2.00,3.00,4.00,6.00]),v1=ri(10,250),factor=pick([2,4,5,10]),c2=c1/factor,rawAns=c1*v1/c2;
+    var leastSf=Math.min(3,sfStr(String(v1))),ans=sfR(rawAns,leastSf);
+    return numq("A student dilutes "+v1+" mL of "+F3(c1)+" mol/L "+stock+" to prepare a "+F3(c2)+" mol/L solution, using c\u2081V\u2081 = c\u2082V\u2082. What final volume is needed? Give your answer in mL.",ans,Math.max(0.5,ans*0.02,sfTol(ans,leastSf)),"The amount of solute does not change during dilution, so c\u2081V\u2081 = c\u2082V\u2082. Substitute: "+F3(c1)+" mol/L \u00D7 "+v1+" mL = "+F3(c2)+" mol/L \u00D7 V\u2082. Solving gives V\u2082 = "+sfF(c1*v1,leastSf+1)+" / "+F3(c2)+" = <b>"+sfK(rawAns,leastSf)+" mL</b>.",{c1:c1,v1:v1,c2:c2});
   }
-  var cc1=pick([0.50,1.00,2.00,3.00,4.00,6.00]),vv1=ri(10,200),fac=pick([2,3,4,5]),vv2=vv1*fac,ans2=sfR(cc1*vv1/vv2,3);
-  return numq("A student takes "+vv1+" mL of "+F3(cc1)+" mol/L "+stock+" and dilutes it to a final volume of "+vv2+" mL, using c\u2081V\u2081 = c\u2082V\u2082. What is the concentration of the diluted solution? Give your answer in mol/L.",ans2,Math.max(0.005,ans2*0.02),"The amount of solute does not change during dilution, so c\u2081V\u2081 = c\u2082V\u2082. Substitute: "+F3(cc1)+" mol/L \u00D7 "+vv1+" mL = c\u2082 \u00D7 "+vv2+" mL. Solving gives c\u2082 = "+iF(cc1*vv1)+" / "+vv2+" = <b>"+F3(ans2)+" mol/L</b>.",{c1:cc1,v1:vv1,v2:vv2});
+  var cc1=pick([0.50,1.00,2.00,3.00,4.00,6.00]),vv1=ri(10,200),fac=pick([2,3,4,5]),vv2=vv1*fac,rawAns2=cc1*vv1/vv2;
+  var leastSf2=Math.min(3,sfStr(String(vv1)),sfStr(String(vv2))),ans2=sfR(rawAns2,leastSf2);
+  return numq("A student takes "+vv1+" mL of "+F3(cc1)+" mol/L "+stock+" and dilutes it to a final volume of "+vv2+" mL, using c\u2081V\u2081 = c\u2082V\u2082. What is the concentration of the diluted solution? Give your answer in mol/L.",ans2,Math.max(0.005,ans2*0.02,sfTol(ans2,leastSf2)),"The amount of solute does not change during dilution, so c\u2081V\u2081 = c\u2082V\u2082. Substitute: "+F3(cc1)+" mol/L \u00D7 "+vv1+" mL = c\u2082 \u00D7 "+vv2+" mL. Solving gives c\u2082 = "+sfF(cc1*vv1,leastSf2+1)+" / "+vv2+" = <b>"+sfK(rawAns2,leastSf2)+" mol/L</b>.",{c1:cc1,v1:vv1,v2:vv2});
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. The limiting-reactant and theoretical-yield chain is the stoichiometric routine 5.8 names; testing both reactants is procedure length, not demand.
@@ -665,8 +683,9 @@ E("u1-58-limiting-theoretical-yield",1,["5.8"],2,"gen",function(){
   var massA=Math.round((pA*r.A.c/r.P.c)*r.A.m*10)/10,massB=Math.round((pB*r.B.c/r.P.c)*r.B.m*10)/10;
   var nA=sfR(massA/r.A.m,4),nB=sfR(massB/r.B.m,4);
   var fromA=sfR(nA*r.P.c/r.A.c,4),fromB=sfR(nB*r.P.c/r.B.c,4);
-  var lim=fromA<fromB?r.A.f:r.B.f,nP=Math.min(fromA,fromB),ans=sfR(nP*r.P.m,3);
-  return numq("For the reaction "+r.eq+", a mixture of "+gF(massA)+" g of "+r.A.f+" and "+gF(massB)+" g of "+r.B.f+" reacts. Calculate the theoretical yield of "+r.P.f+". Give your answer in g.",ans,Math.max(0.05,ans*0.02),"Test each reactant. From "+r.A.f+": "+gF(massA)+" g / "+fmtF(r.A.m,2)+" g/mol = "+iF(nA)+" mol, which can make "+iF(nA)+" \u00D7 ("+r.P.c+" / "+r.A.c+") = "+iF(fromA)+" mol of "+r.P.f+". From "+r.B.f+": "+gF(massB)+" g / "+fmtF(r.B.m,2)+" g/mol = "+iF(nB)+" mol, which can make "+iF(nB)+" \u00D7 ("+r.P.c+" / "+r.B.c+") = "+iF(fromB)+" mol of "+r.P.f+". The smaller amount wins, so "+lim+" is the limiting reactant. Theoretical yield = "+iF(nP)+" mol \u00D7 "+fmtF(r.P.m,2)+" g/mol = <b>"+F3(ans)+" g</b>.",{eq:r.eq,massA:massA,massB:massB,lim:lim});
+  var lim=fromA<fromB?r.A.f:r.B.f,nP=Math.min(fromA,fromB),rawAns=nP*r.P.m;
+  var leastSf=Math.min(sfStr(gF(massA)),sfStr(gF(massB))),ans=sfR(rawAns,leastSf);
+  return numq("For the reaction "+r.eq+", a mixture of "+gF(massA)+" g of "+r.A.f+" and "+gF(massB)+" g of "+r.B.f+" reacts. Calculate the theoretical yield of "+r.P.f+". Give your answer in g.",ans,Math.max(0.05,ans*0.02,sfTol(ans,leastSf)),"Test each reactant. From "+r.A.f+": "+gF(massA)+" g / "+fmtF(r.A.m,2)+" g/mol = "+sfF(nA,leastSf+1)+" mol, which can make "+sfF(nA,leastSf+1)+" \u00D7 ("+r.P.c+" / "+r.A.c+") = "+sfF(fromA,leastSf+1)+" mol of "+r.P.f+". From "+r.B.f+": "+gF(massB)+" g / "+fmtF(r.B.m,2)+" g/mol = "+sfF(nB,leastSf+1)+" mol, which can make "+sfF(nB,leastSf+1)+" \u00D7 ("+r.P.c+" / "+r.B.c+") = "+sfF(fromB,leastSf+1)+" mol of "+r.P.f+". The smaller amount wins, so "+lim+" is the limiting reactant. Theoretical yield = "+sfF(nP,leastSf+1)+" mol \u00D7 "+fmtF(r.P.m,2)+" g/mol = <b>"+sfK(rawAns,leastSf)+" g</b>.",{eq:r.eq,massA:massA,massB:massB,lim:lim});
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. The same 5.8 chain carried one step further to the excess remaining; every step is taught and signposted.
@@ -683,8 +702,9 @@ E("u1-58-excess-remaining",1,["5.8"],2,"gen",function(){
   var massA=Math.round((pA*r.A.c/r.P.c)*r.A.m*10)/10,massB=Math.round((pB*r.B.c/r.P.c)*r.B.m*10)/10;
   var nA=sfR(massA/r.A.m,4),nB=sfR(massB/r.B.m,4),fromA=sfR(nA*r.P.c/r.A.c,4),fromB=sfR(nB*r.P.c/r.B.c,4);
   var aLimits=fromA<fromB,L=aLimits?r.A:r.B,X=aLimits?r.B:r.A,nL=aLimits?nA:nB,nX=aLimits?nB:nA,massX=aLimits?massB:massA;
-  var used=sfR(nL*X.c/L.c,4),left=sfR(nX-used,4),ans=sfR(left*X.m,3);
-  return numq("For the reaction "+r.eq+", a mixture of "+gF(massA)+" g of "+r.A.f+" and "+gF(massB)+" g of "+r.B.f+" reacts completely. What mass of the excess reactant remains unreacted? Give your answer in g.",ans,Math.max(0.05,ans*0.02),"First find the limiting reactant. "+r.A.f+" can make "+iF(fromA)+" mol of "+r.P.f+" and "+r.B.f+" can make "+iF(fromB)+" mol, so "+L.f+" is limiting and "+X.f+" is in excess. The limiting reactant uses "+iF(nL)+" mol \u00D7 ("+X.c+" / "+L.c+") = "+iF(used)+" mol of "+X.f+". Excess remaining = "+iF(nX)+" - "+iF(used)+" = "+iF(left)+" mol, which is "+iF(left)+" \u00D7 "+fmtF(X.m,2)+" g/mol = <b>"+F3(ans)+" g</b> of "+X.f+".",{eq:r.eq,massA:massA,massB:massB,excess:X.f});
+  var used=sfR(nL*X.c/L.c,4),left=sfR(nX-used,4),rawAns=left*X.m;
+  var leastSf=Math.min(sfStr(gF(massA)),sfStr(gF(massB))),ans=sfR(rawAns,leastSf);
+  return numq("For the reaction "+r.eq+", a mixture of "+gF(massA)+" g of "+r.A.f+" and "+gF(massB)+" g of "+r.B.f+" reacts completely. What mass of the excess reactant remains unreacted? Give your answer in g.",ans,Math.max(0.05,ans*0.02,sfTol(ans,leastSf)),"First find the limiting reactant. "+r.A.f+" can make "+sfF(fromA,leastSf+1)+" mol of "+r.P.f+" and "+r.B.f+" can make "+sfF(fromB,leastSf+1)+" mol, so "+L.f+" is limiting and "+X.f+" is in excess. The limiting reactant uses "+sfF(nL,leastSf+1)+" mol \u00D7 ("+X.c+" / "+L.c+") = "+sfF(used,leastSf+1)+" mol of "+X.f+". Excess remaining = "+sfF(nX,leastSf+1)+" - "+sfF(used,leastSf+1)+" = "+sfF(left,leastSf+1)+" mol, which is "+sfF(left,leastSf+1)+" \u00D7 "+fmtF(X.m,2)+" g/mol = <b>"+sfK(rawAns,leastSf)+" g</b> of "+X.f+".",{eq:r.eq,massA:massA,massB:massB,excess:X.f});
 });
 
 /* Level 3 build, December 2, 2026 (Chemistry 2202 alignment audit
@@ -764,8 +784,9 @@ E("u1-59-percent-yield-from-reaction",1,["5.9"],2,"gen",function(){
     {eq:"Zn + 2HCl \u2192 ZnCl\u2082 + H\u2082",A:{f:"Zn",m:CHEM_AM.Zn,c:1},B:{f:"ZnCl\u2082",m:CHEM_AM.Zn+2*CHEM_AM.Cl,c:1}}
   ];
   var r=pick(rxns),massA=ri(20,1200)/10,nA=sfR(massA/r.A.m,4),theoFull=(massA/r.A.m)*(r.B.c/r.A.c)*r.B.m,theo=sfR(nA*(r.B.c/r.A.c)*r.B.m,4);
-  var pct=ri(58,97),act=Math.round(theoFull*pct/100*10)/10,ans=sfR(act/theo*100,3);
-  return numq("For the reaction "+r.eq+", "+gF(massA)+" g of "+r.A.f+" reacts and "+gF(act)+" g of "+r.B.f+" is actually collected. Calculate the percent yield of "+r.B.f+". Give your answer in percent.",ans,Math.max(0.5,ans*0.02),"First calculate the theoretical yield: "+gF(massA)+" g / "+fmtF(r.A.m,2)+" g/mol = "+iF(nA)+" mol of "+r.A.f+", then \u00D7 ("+r.B.c+" / "+r.A.c+") \u00D7 "+fmtF(r.B.m,2)+" g/mol = "+iF(theo)+" g of "+r.B.f+". Then percent yield = (actual / theoretical) \u00D7 100 = ("+gF(act)+" g / "+iF(theo)+" g) \u00D7 100 = <b>"+F3(ans)+" %</b>.",{eq:r.eq,massA:massA,act:act});
+  var pct=ri(58,97),act=Math.round(theoFull*pct/100*10)/10,rawAns=act/theo*100;
+  var leastSf=Math.min(sfStr(gF(massA)),sfStr(gF(act))),ans=sfR(rawAns,leastSf);
+  return numq("For the reaction "+r.eq+", "+gF(massA)+" g of "+r.A.f+" reacts and "+gF(act)+" g of "+r.B.f+" is actually collected. Calculate the percent yield of "+r.B.f+". Give your answer in percent.",ans,Math.max(0.5,ans*0.02,sfTol(ans,leastSf)),"First calculate the theoretical yield: "+gF(massA)+" g / "+fmtF(r.A.m,2)+" g/mol = "+sfF(nA,leastSf+1)+" mol of "+r.A.f+", then \u00D7 ("+r.B.c+" / "+r.A.c+") \u00D7 "+fmtF(r.B.m,2)+" g/mol = "+sfF(theo,leastSf+1)+" g of "+r.B.f+". Then percent yield = (actual / theoretical) \u00D7 100 = ("+gF(act)+" g / "+sfF(theo,leastSf+1)+" g) \u00D7 100 = <b>"+sfK(rawAns,leastSf)+" %</b>.",{eq:r.eq,massA:massA,act:act});
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. 5.9 names predicting how the yield of a process can be maximized; each scenario maps to one strategy from the taught yield catalogue, and the distractors largely eliminate themselves.
@@ -849,17 +870,19 @@ E("u1-510-antacid-calculation",1,["5.10"],2,"gen",function(){
   ];
   var b=pick(branches),mass=ri(20,300)/100,conc=pick([0.05,0.10,0.16]);
   var nAnt=sfR(mass/b.m,4),nHCl=sfR(nAnt*b.ratio,4),vL=sfR(nHCl/conc,4),ans=sfR(vL*1000,3);
-  return numq("An antacid tablet contains "+gF(mass)+" g of "+b.f+", which neutralizes stomach acid (HCl) by the reaction "+b.eq+". What volume of "+F3(conc)+" mol/L HCl can the tablet neutralize? Give your answer in mL.",ans,Math.max(1,ans*0.02),"Change the mass of antacid to moles: "+gF(mass)+" g / "+fmtF(b.m,2)+" g/mol = "+iF(nAnt)+" mol. Apply the mole ratio: "+iF(nAnt)+" \u00D7 "+b.ratio+" = "+iF(nHCl)+" mol of HCl. Change moles to volume with V = n / c: "+iF(nHCl)+" mol / "+F3(conc)+" mol/L = "+iF(vL)+" L = <b>"+F3(ans)+" mL</b>.",{cp:b.f,mass:mass,conc:conc});
+  return numq("An antacid tablet contains "+gF(mass)+" g of "+b.f+", which neutralizes stomach acid (HCl) by the reaction "+b.eq+". What volume of "+F3(conc)+" mol/L HCl can the tablet neutralize? Give your answer in mL.",ans,Math.max(1,ans*0.02,sfTol(ans,3)),"Change the mass of antacid to moles: "+gF(mass)+" g / "+fmtF(b.m,2)+" g/mol = "+iF(nAnt)+" mol. Apply the mole ratio: "+iF(nAnt)+" \u00D7 "+b.ratio+" = "+iF(nHCl)+" mol of HCl. Change moles to volume with V = n / c: "+iF(nHCl)+" mol / "+F3(conc)+" mol/L = "+iF(vL)+" L = <b>"+sfK(ans,3)+" mL</b>.",{cp:b.f,mass:mass,conc:conc});
 });
 
 E("u1-510-airbag-and-fertilizer",1,["5.10"],2,"gen",function(){
   if(pick(["airbag","fertilizer"])==="airbag"){
-    var mNaN3=CHEM_AM.Na+3*CHEM_AM.N,mass=ri(20,120),n=sfR(mass/mNaN3,4),nN2=sfR(n*3/2,4),ans=sfR(nN2*22.7,3);
-    return numq("A vehicle airbag contains "+mass+" g of sodium azide, NaN\u2083, which decomposes by the reaction 2NaN\u2083 \u2192 2Na + 3N\u2082. What volume of nitrogen gas at STP does the airbag produce? Give your answer in L (the molar mass of NaN\u2083 is "+fmtF(mNaN3,2)+" g/mol).",ans,Math.max(0.05,ans*0.02),"Change the mass to moles: "+mass+" g / "+fmtF(mNaN3,2)+" g/mol = "+iF(n)+" mol of NaN\u2083. Apply the mole ratio: "+iF(n)+" \u00D7 (3 / 2) = "+iF(nN2)+" mol of N\u2082. Change to volume at STP: "+iF(nN2)+" \u00D7 22.7 L/mol = <b>"+F3(ans)+" L</b>.",{mass:mass});
+    var mNaN3=CHEM_AM.Na+3*CHEM_AM.N,mass=ri(20,120),n=sfR(mass/mNaN3,4),nN2=sfR(n*3/2,4),rawAns=nN2*22.7;
+    var leastSf=Math.min(sfStr(String(mass)),sfStr(fmtF(mNaN3,2))),ans=sfR(rawAns,leastSf);
+    return numq("A vehicle airbag contains "+mass+" g of sodium azide, NaN\u2083, which decomposes by the reaction 2NaN\u2083 \u2192 2Na + 3N\u2082. What volume of nitrogen gas at STP does the airbag produce? Give your answer in L (the molar mass of NaN\u2083 is "+fmtF(mNaN3,2)+" g/mol).",ans,Math.max(0.05,ans*0.02,sfTol(ans,leastSf)),"Change the mass to moles: "+mass+" g / "+fmtF(mNaN3,2)+" g/mol = "+sfF(n,leastSf+1)+" mol of NaN\u2083. Apply the mole ratio: "+sfF(n,leastSf+1)+" \u00D7 (3 / 2) = "+sfF(nN2,leastSf+1)+" mol of N\u2082. Change to volume at STP: "+sfF(nN2,leastSf+1)+" \u00D7 22.7 L/mol = <b>"+sfK(rawAns,leastSf)+" L</b>.",{mass:mass});
   }
   var ferts=[{f:"urea, CO(NH\u2082)\u2082",m:CHEM_AM.C+CHEM_AM.O+2*(CHEM_AM.N+2*CHEM_AM.H),nMass:2*CHEM_AM.N},{f:"ammonium nitrate, NH\u2084NO\u2083",m:2*CHEM_AM.N+4*CHEM_AM.H+3*CHEM_AM.O,nMass:2*CHEM_AM.N},{f:"ammonium sulfate, (NH\u2084)\u2082SO\u2084",m:2*CHEM_AM.N+8*CHEM_AM.H+CHEM_AM.S+4*CHEM_AM.O,nMass:2*CHEM_AM.N}];
-  var f=pick(ferts),bag=pick([10,20,25,40]),frac=sfR(f.nMass/f.m,4),ans=sfR(bag*frac,3);
-  return numq("A "+bag+" kg bag of fertilizer is pure "+f.f+". What mass of nitrogen does the bag contain? Give your answer in kg (the molar mass of the fertilizer is "+fmtF(f.m,2)+" g/mol, and each formula unit contains "+fmtF(f.nMass,2)+" g of nitrogen per mole).",ans,Math.max(0.02,ans*0.02),"The fraction of nitrogen by mass is "+fmtF(f.nMass,2)+" / "+fmtF(f.m,2)+" = "+iF(frac)+". Multiply by the mass of the bag: "+bag+" kg \u00D7 "+iF(frac)+" = <b>"+F3(ans)+" kg</b> of nitrogen.",{fert:f.f,bag:bag});
+  var f=pick(ferts),bag=pick([10,20,25,40]),frac=sfR(f.nMass/f.m,4),rawAns=bag*frac;
+  var leastSf=sfStr(String(bag)),ans=sfR(rawAns,leastSf);
+  return numq("A "+bag+" kg bag of fertilizer is pure "+f.f+". What mass of nitrogen does the bag contain? Give your answer in kg (the molar mass of the fertilizer is "+fmtF(f.m,2)+" g/mol, and each formula unit contains "+fmtF(f.nMass,2)+" g of nitrogen per mole).",ans,Math.max(0.02,ans*0.02,sfTol(ans,leastSf)),"The fraction of nitrogen by mass is "+fmtF(f.nMass,2)+" / "+fmtF(f.m,2)+" = "+sfF(frac,leastSf+1)+". Multiply by the mass of the bag: "+bag+" kg \u00D7 "+sfF(frac,leastSf+1)+" = <b>"+sfK(rawAns,leastSf)+" kg</b> of nitrogen.",{fert:f.f,bag:bag});
 });
 
 E("u1-510-application-reasoning",1,["5.10"],2,"var",varset([
@@ -1341,13 +1364,14 @@ E("u1-510-limestone-lime", 1, ["5.10"], 2, "gen", function() {
   var molCaCO3 = (mCaCO3 * 1000) / M_CaCO3;
   var molCaO = molCaCO3;
   var rawKgCaO = (molCaO * M_CaO) / 1000;
-  var ans = sfR(rawKgCaO, 3);
-  var tol = Math.max(0.05, ans * 0.02);
+  var leastSf = Math.min(sfStr(gF(sampleKg)), sfStr(F3(purityPct)));
+  var ans = sfR(rawKgCaO, leastSf);
+  var tol = Math.max(0.05, ans * 0.02, sfTol(ans, leastSf));
   return numq(
     "In quicklime production for steelmaking and construction, calcium carbonate decomposes when heated: CaCO₃ → CaO + CO₂. A " + gF(sampleKg) + " kg sample of crushed limestone contains " + F3(purityPct) + "% CaCO₃ by mass, with inert impurities. What mass of quicklime (CaO), in kilograms, can be produced from this sample?",
     ans,
     tol,
-    "First find the mass of pure CaCO₃: " + gF(sampleKg) + " kg × " + F3(purityPct) + "% = " + iF(mCaCO3) + " kg. The molar masses are M(CaCO₃) = " + iF(M_CaCO3) + " g/mol and M(CaO) = " + iF(M_CaO) + " g/mol, and the equation ratio is 1 : 1, so the moles of CaO formed equal the moles of CaCO₃ decomposed. Convert the mass of CaCO₃ from kilograms to grams before dividing by the molar mass, and convert the mass of CaO back to kilograms at the end: \\[ \\begin{aligned} m(\\mathrm{CaCO_3}) &= " + iF(mCaCO3) + " \\text{ kg} \\times \\frac{1000 \\text{ g}}{1 \\text{ kg}} = " + fmt(mCaCO3 * 1000, 0) + " \\text{ g} \\\\ n(\\mathrm{CaCO_3}) &= \\frac{" + fmt(mCaCO3 * 1000, 0) + " \\text{ g}}{" + iF(M_CaCO3) + " \\text{ g/mol}} = " + iF(molCaCO3) + " \\text{ mol} \\\\ n(\\mathrm{CaO}) &= " + iF(molCaO) + " \\text{ mol} \\\\ m(\\mathrm{CaO}) &= " + iF(molCaO) + " \\text{ mol} \\times " + iF(M_CaO) + " \\text{ g/mol} = " + fmt(molCaO * M_CaO, 0) + " \\text{ g} \\\\ &= \\frac{" + fmt(molCaO * M_CaO, 0) + " \\text{ g}}{1000 \\text{ g/kg}} = " + iF(rawKgCaO) + " \\text{ kg} \\end{aligned} \\] The mass of quicklime produced is <b>" + F3(ans) + " kg</b>.",
+    "First find the mass of pure CaCO₃: " + gF(sampleKg) + " kg × " + F3(purityPct) + "% = " + sfF(mCaCO3, leastSf + 1) + " kg. The molar masses are M(CaCO₃) = " + iF(M_CaCO3) + " g/mol and M(CaO) = " + iF(M_CaO) + " g/mol, and the equation ratio is 1 : 1, so the moles of CaO formed equal the moles of CaCO₃ decomposed. Convert the mass of CaCO₃ from kilograms to grams before dividing by the molar mass, and convert the mass of CaO back to kilograms at the end: \\[ \\begin{aligned} m(\\mathrm{CaCO_3}) &= " + sfF(mCaCO3, leastSf + 1) + " \\text{ kg} \\times \\frac{1000 \\text{ g}}{1 \\text{ kg}} = " + fmt(sfR(mCaCO3 * 1000, leastSf + 1), 0) + " \\text{ g} \\\\ n(\\mathrm{CaCO_3}) &= \\frac{" + fmt(sfR(mCaCO3 * 1000, leastSf + 1), 0) + " \\text{ g}}{" + iF(M_CaCO3) + " \\text{ g/mol}} = " + sfF(molCaCO3, leastSf + 1) + " \\text{ mol} \\\\ n(\\mathrm{CaO}) &= " + sfF(molCaO, leastSf + 1) + " \\text{ mol} \\\\ m(\\mathrm{CaO}) &= " + sfF(molCaO, leastSf + 1) + " \\text{ mol} \\times " + iF(M_CaO) + " \\text{ g/mol} = " + fmt(sfR(molCaO * M_CaO, leastSf + 1), 0) + " \\text{ g} \\\\ &= \\frac{" + fmt(sfR(molCaO * M_CaO, leastSf + 1), 0) + " \\text{ g}}{1000 \\text{ g/kg}} = " + sfF(rawKgCaO, leastSf + 1) + " \\text{ kg} \\end{aligned} \\] The mass of quicklime produced is <b>" + sfK(rawKgCaO, leastSf) + " kg</b>.",
     { sampleKg: sampleKg, purityPct: purityPct, ans: ans }
   );
 });
@@ -1367,13 +1391,14 @@ E("u1-510-peroxide-oxygen", 1, ["5.10"], 2, "gen", function() {
   var molH2O2 = conc * volL;
   var molO2 = molH2O2 / 2;
   var rawVolO2 = molO2 * 22.7;
-  var ans = sfR(rawVolO2, 3);
-  var tol = Math.max(0.05, ans * 0.02);
+  var leastSf = Math.min(sfStr(gF(volMl)), sfStr(F3(conc)));
+  var ans = sfR(rawVolO2, leastSf);
+  var tol = Math.max(0.05, ans * 0.02, sfTol(ans, leastSf));
   return numq(
     intro + " " + gF(volMl) + " mL of a " + F3(conc) + " mol/L aqueous hydrogen peroxide solution, which decomposes completely according to: 2H₂O₂ → 2H₂O + O₂. What volume of oxygen gas (O₂), in litres, is produced at STP?",
     ans,
     tol,
-    "Converting " + gF(volMl) + " mL to " + iF(volL) + " L gives n(H₂O₂) = " + F3(conc) + " mol/L × " + iF(volL) + " L = " + iF(molH2O2) + " mol. By the 2 : 1 mole ratio, n(O₂) = " + iF(molH2O2) + " mol / 2 = " + iF(molO2) + " mol, and multiplying by 22.7 L/mol at STP gives " + iF(rawVolO2) + " L, which rounds to <b>" + F3(ans) + " L</b>.",
+    "Converting " + gF(volMl) + " mL to " + sfF(volL, sfStr(gF(volMl))) + " L gives n(H₂O₂) = " + F3(conc) + " mol/L × " + sfF(volL, sfStr(gF(volMl))) + " L = " + sfF(molH2O2, leastSf + 1) + " mol. By the 2 : 1 mole ratio, n(O₂) = " + sfF(molH2O2, leastSf + 1) + " mol / 2 = " + sfF(molO2, leastSf + 1) + " mol, and multiplying by 22.7 L/mol at STP gives " + sfF(rawVolO2, leastSf + 1) + " L, which rounds to <b>" + sfK(rawVolO2, leastSf) + " L</b>.",
     { volMl: volMl, conc: conc, ans: ans }
   );
 });
@@ -1427,11 +1452,12 @@ E("u1-52-mc-molar-mass",1,["5.2"],1,"gen",function(){
 E("u1-52-mc-mass-moles",1,["5.2"],2,"gen",function(){
   var c=pick(T2_CPDS),mm=t2mm(c[2]);
   var mass=pick([5.00,10.0,12.5,20.0,25.0,36.0,40.0,50.0,80.0,100.0]);
+  var massStr=(mass===100?"1.00 \u00D7 10\u00B2":t2sf(mass));
   var n=mass/mm;
   var o=t2opts(n,[n*10,n/2,n*2],"mol");
-  return mcq("How many moles are in "+t2sf(mass)+" g of "+c[0]+", "+c[1]+"? The molar mass of "+c[1]+" is "+mm.toFixed(2)+" g/mol.",
+  return mcq("How many moles are in "+massStr+" g of "+c[0]+", "+c[1]+"? The molar mass of "+c[1]+" is "+mm.toFixed(2)+" g/mol.",
     o.c,o.w,
-    "Amount in moles is mass divided by molar mass: n = m / M = "+t2sf(mass)+" g / "+mm.toFixed(2)+" g/mol = <b>"+o.c+"</b>. Multiplying the mass by 10, or halving or doubling the mole value, does not perform that division.",{cpd:c[0],mass:mass});
+    "Amount in moles is mass divided by molar mass: n = m / M = "+massStr+" g / "+mm.toFixed(2)+" g/mol = <b>"+o.c+"</b>. Multiplying the mass by 10, or halving or doubling the mole value, does not perform that division.",{cpd:c[0],mass:mass});
 });
 
 E("u1-52-mc-moles-particles",1,["5.2"],2,"gen",function(){
