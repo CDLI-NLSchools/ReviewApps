@@ -71,10 +71,10 @@ E("br-b2-dilution",5,["B.2"],2,"gen",function(){
   var c1=pick([1.00,2.00,4.00,6.00]),v1=pick([10.0,25.0,50.0]),v2=pick([100.0,250.0,500.0]);
   var stock=pick(["hydrochloric acid","sodium hydroxide","sulfuric acid","acetic acid"]);
   var c2=sfR(c1*v1/v2,4);
-  var ans=sfR(c2,3);
-  return numq("A student pipettes "+gF(v1)+" mL of a "+gF(c1)+" mol/L stock solution of "+stock+" and dilutes it to a final volume of "+gF(v2)+" mL. Calculate the concentration of the diluted solution. Give your answer in mol/L.",
-    ans,Math.max(0.02*ans,0.002),
-    "Dilution keeps the moles of solute the same: c\u2081V\u2081 = c\u2082V\u2082, so c\u2082 = ("+gF(c1)+" \u00D7 "+gF(v1)+") / "+gF(v2)+" = "+iF(c2)+" mol/L. The diluted concentration is <b>"+F3(ans)+" mol/L</b>.",{});
+  var leastSf=Math.min(sfStr(gF(c1)),sfStr(gF(v1)),sfStr(gR(v2))),ans=sfR(c2,leastSf);
+  return numq("A student pipettes "+gF(v1)+" mL of a "+gF(c1)+" mol/L stock solution of "+stock+" and dilutes it to a final volume of "+gR(v2)+" mL. Calculate the concentration of the diluted solution. Give your answer in mol/L.",
+    ans,Math.max(0.02*ans,0.002,sfTol(ans,leastSf)),
+    "Dilution keeps the moles of solute the same: c\u2081V\u2081 = c\u2082V\u2082, so c\u2082 = ("+gF(c1)+" \u00D7 "+gF(v1)+") / "+gR(v2)+" = "+sfF(c2,leastSf+1)+" mol/L. The diluted concentration is <b>"+sfK(c2,leastSf)+" mol/L</b>.",{});
 });
 
 var RXCASES=[

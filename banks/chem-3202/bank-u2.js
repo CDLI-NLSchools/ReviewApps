@@ -1058,17 +1058,17 @@ E("u2-64-dilution-ph",2,["6.4"],2,"gen",function(){
   var c=pick(combos);
   var acid=Math.random()<0.5;
   var c2=sfR(c.c1*c.v1/c.v2,4);
-  var leastSf=Math.min(sfStr(gF(c.c1)),sfStr(gF(c.v1)),sfStr(gF(c.v2))),c2s=sfR(c2,leastSf);
+  var leastSf=Math.min(sfStr(gF(c.c1)),sfStr(gR(c.v1)),sfStr(gR(c.v2))),c2s=sfR(c2,leastSf);
   if(acid){
     var pH=-Math.log10(c2s);
-    return numq("A student takes "+gF(c.v1)+" mL of "+gF(c.c1)+" mol/L hydrochloric acid and dilutes it with water to a final volume of "+gF(c.v2)+" mL. Calculate the pH of the diluted solution.",
+    return numq("A student takes "+gR(c.v1)+" mL of "+gF(c.c1)+" mol/L hydrochloric acid and dilutes it with water to a final volume of "+gR(c.v2)+" mL. Calculate the pH of the diluted solution.",
       pH,0.03,
-      "Dilution: C\u2082 = C\u2081V\u2081 / V\u2082 = ("+gF(c.c1)+" \u00D7 "+gF(c.v1)+") / "+gF(c.v2)+" = "+sciF(c2,leastSf+1)+" mol/L, which is "+sciF(c2s,leastSf)+" mol/L to "+sfFigs(leastSf)+". Hydrochloric acid is strong, so [H\u2083O\u207A] = "+sciF(c2s,leastSf)+" mol/L. pH = -log("+sciF(c2s,leastSf)+") = "+phF(pH,leastSf)+". The pH is <b>"+phF(pH,leastSf)+"</b>.",{});
+      "Dilution: C\u2082 = C\u2081V\u2081 / V\u2082 = ("+gF(c.c1)+" \u00D7 "+gR(c.v1)+") / "+gR(c.v2)+" = "+sciF(c2,leastSf+1)+" mol/L, which is "+sciF(c2s,leastSf)+" mol/L to "+sfFigs(leastSf)+". Hydrochloric acid is strong, so [H\u2083O\u207A] = "+sciF(c2s,leastSf)+" mol/L. pH = -log("+sciF(c2s,leastSf)+") = "+phF(pH,leastSf)+". The pH is <b>"+phF(pH,leastSf)+"</b>.",{});
   }
   var pOH=-Math.log10(c2s),pH=14-pOH;
-  return numq("A student takes "+gF(c.v1)+" mL of "+gF(c.c1)+" mol/L sodium hydroxide solution and dilutes it with water to a final volume of "+gF(c.v2)+" mL. Calculate the pH of the diluted solution at 25 \u00B0C.",
+  return numq("A student takes "+gR(c.v1)+" mL of "+gF(c.c1)+" mol/L sodium hydroxide solution and dilutes it with water to a final volume of "+gR(c.v2)+" mL. Calculate the pH of the diluted solution at 25 \u00B0C.",
     pH,0.03,
-    "Dilution: C\u2082 = C\u2081V\u2081 / V\u2082 = ("+gF(c.c1)+" \u00D7 "+gF(c.v1)+") / "+gF(c.v2)+" = "+sciF(c2,leastSf+1)+" mol/L, which is "+sciF(c2s,leastSf)+" mol/L to "+sfFigs(leastSf)+". Sodium hydroxide is a strong base, so [OH\u207B] = "+sciF(c2s,leastSf)+" mol/L. pOH = -log("+sciF(c2s,leastSf)+") = "+phF(pOH,leastSf)+", and pH = 14.00 - "+phF(pOH,leastSf)+" = "+phF(pH,leastSf)+". The pH is <b>"+phF(pH,leastSf)+"</b>.",{});
+    "Dilution: C\u2082 = C\u2081V\u2081 / V\u2082 = ("+gF(c.c1)+" \u00D7 "+gR(c.v1)+") / "+gR(c.v2)+" = "+sciF(c2,leastSf+1)+" mol/L, which is "+sciF(c2s,leastSf)+" mol/L to "+sfFigs(leastSf)+". Sodium hydroxide is a strong base, so [OH\u207B] = "+sciF(c2s,leastSf)+" mol/L. pOH = -log("+sciF(c2s,leastSf)+") = "+phF(pOH,leastSf)+", and pH = 14.00 - "+phF(pOH,leastSf)+" = "+phF(pH,leastSf)+". The pH is <b>"+phF(pH,leastSf)+"</b>.",{});
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. Moles of each reactant, the excess over the total volume, then pH: the standard mixing chain, with no condition that changes the route.

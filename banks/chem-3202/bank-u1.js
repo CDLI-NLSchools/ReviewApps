@@ -74,6 +74,12 @@ function sfF(x,sf){var r=sfR(x,sf);if(r===0)return "0."+"000".slice(0,Math.max(0
 function F3(x){return sfF(x,3);}
 function iF(x){return sfF(x,4);}
 function gF(x){for(var sf=3;sf<=5;sf++){if(Math.abs(sfR(x,sf)-x)<=Math.abs(x)*1e-9+1e-12)return sfF(x,sf);}return fmt(x);}
+/* Item 3 fix, Dec 7, 2026 (Jason's ruling): a given whose value is a whole
+   multiple of 10 from 100 to 990 prints in scientific notation at 3
+   figures (100 prints as 1.00 × 10²), so the print carries the 3 figures
+   the entry is built at instead of reading at 1 or 2 under the guide's
+   trailing-zero rule. Any other value prints exactly as gF prints it. */
+function gR(x){if(isFinite(x)&&x===Math.round(x)&&Math.abs(x)>=100&&Math.abs(x)<1000&&x%10===0)return sfF(x/100,3)+" \u00D7 10"+sfSup(2);return gF(x);}
 /* Sig-fig pass, Dec 7, 2026: sfStr counts the significant figures of a
    printed given string under the guide's rules (trailing zeros are
    significant only when the number shows a decimal point); sfK prints a
