@@ -74,6 +74,17 @@ function sfF(x,sf){var r=sfR(x,sf);if(r===0)return "0."+"000".slice(0,Math.max(0
 function F3(x){return sfF(x,3);}
 function iF(x){return sfF(x,4);}
 function gF(x){for(var sf=3;sf<=5;sf++){if(Math.abs(sfR(x,sf)-x)<=Math.abs(x)*1e-9+1e-12)return sfF(x,sf);}return fmt(x);}
+/* Sig-fig pass, Dec 7, 2026: sfStr counts the significant figures of a
+   printed given string under the guide's rules (trailing zeros are
+   significant only when the number shows a decimal point); sfK prints a
+   key at exactly sf figures, marking a significant trailing zero with the
+   guide's decimal-point convention ("240.") where the plain print would
+   strip it; sfTol is a grading tolerance wide enough to accept any value
+   that rounds to the printed key. */
+function sfStr(s){s=String(s).replace(/[\s,]/g,"").replace(/^[+-]/,"");var mt=s.split("×")[0];var dot=mt.indexOf(".")>=0;var digs=mt.replace(".","").replace(/^0+/,"");if(!digs)return 0;if(dot)return digs.length;var tr=digs.replace(/0+$/,"");return tr.length?tr.length:1;}
+function sfK(x,sf){var r=sfR(x,sf);if(isFinite(r)&&Math.abs(r)>=10&&Math.abs(r)===Math.round(Math.abs(r))){var p=String(Math.round(Math.abs(r)));if(sfStr(p)>=sf)return (r<0?"-":"")+p;if(p.length===sf)return (r<0?"-":"")+p+".";}return sfF(x,sf);}
+function sfTol(x,sf){if(!isFinite(x)||x===0)return 0;return 0.6*Math.pow(10,Math.ceil(Math.log10(Math.abs(x)))-sf);}
+function sfFigs(sf){return sf+" significant figure"+(sf===1?"":"s");}
 function phF(x,dec){return (Math.round(x*Math.pow(10,dec))/Math.pow(10,dec)).toFixed(dec);}
 
 /* ============ Diagram figures (Phase C, Nov 2026) ============
@@ -709,11 +720,11 @@ E("u1-53-ea-reverse",1,["5.3"],2,"gen",function(){
   var ea=pick([50,64,80,95,120,145,180,210]);
   var dh=pick([-160,-120,-85,-60,-40,-25,30,45,70,110]);
   if(dh>0&&dh>=ea)dh=ea-25;
-  var earev=sfR(ea-dh,4);
-  var ans=sfR(earev,3);
+  var earev=ea-dh;
+  var ans=earev;
   var q=numq("A reaction has an activation energy of "+ea+" kJ for the forward reaction and \u0394H = "+(dh>0?"+":"")+dh+" kJ. Calculate the activation energy of the reverse reaction. Give your answer in kJ.",
     ans,Math.max(1,Math.abs(ans)*0.02),
-    "The reverse barrier is measured from the products. On the diagram, Ea(reverse) = Ea(forward) - \u0394H = "+ea+" kJ - ("+(dh>0?"+":"")+dh+" kJ) = "+iF(earev)+" kJ. The activation energy of the reverse reaction is <b>"+F3(ans)+" kJ</b>.",{ea:ea,dh:dh});
+    "The reverse barrier is measured from the products. On the diagram, Ea(reverse) = Ea(forward) - \u0394H = "+ea+" kJ - ("+(dh>0?"+":"")+dh+" kJ) = "+earev+" kJ. The activation energy of the reverse reaction is <b>"+ans+" kJ</b>.",{ea:ea,dh:dh});
   q.figure=c32peSVG(0,ea,dh,{r:"Reactants",p:"Products",ea:"Ea (forward) = "+ea+" kJ",dh:"\u0394H = "+(dh>0?"+":"")+dh+" kJ"});
   return q;
 });
@@ -722,10 +733,10 @@ E("u1-53-delta-h",1,["5.3"],2,"gen",function(){
   var R=pick([120,150,200,240,300,360]);
   var d=pick([-95,-70,-55,-40,-28,35,50,65,90]);
   var Pr=R+d;
-  var ans=sfR(d,3);
+  var ans=d;
   var q=numq("On a potential energy diagram the reactants of a reaction sit at "+R+" kJ and the products sit at "+Pr+" kJ. Calculate \u0394H for the reaction. Give your answer in kJ.",
     ans,1,
-    "\u0394H = energy of products - energy of reactants = "+Pr+" kJ - "+R+" kJ = "+(d>0?"+":"")+iF(d)+" kJ. So \u0394H = <b>"+(d>0?"+":"")+F3(d)+" kJ</b>"+(d<0?", and the reaction is exothermic.":", and the reaction is endothermic."),{R:R,Pr:Pr});
+    "\u0394H = energy of products - energy of reactants = "+Pr+" kJ - "+R+" kJ = "+(d>0?"+":"")+d+" kJ. So \u0394H = <b>"+(d>0?"+":"")+d+" kJ</b>"+(d<0?", and the reaction is exothermic.":", and the reaction is endothermic."),{R:R,Pr:Pr});
   q.figure=c32peSVG(R,Math.max(R,Pr)+60,Pr,{r:"Reactants: "+R+" kJ",p:"Products: "+Pr+" kJ"});
   return q;
 });

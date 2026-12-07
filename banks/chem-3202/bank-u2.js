@@ -1058,17 +1058,17 @@ E("u2-64-dilution-ph",2,["6.4"],2,"gen",function(){
   var c=pick(combos);
   var acid=Math.random()<0.5;
   var c2=sfR(c.c1*c.v1/c.v2,4);
-  var c2s=sfR(c2,3);
+  var leastSf=Math.min(sfStr(gF(c.c1)),sfStr(gF(c.v1)),sfStr(gF(c.v2))),c2s=sfR(c2,leastSf);
   if(acid){
     var pH=-Math.log10(c2s);
     return numq("A student takes "+gF(c.v1)+" mL of "+gF(c.c1)+" mol/L hydrochloric acid and dilutes it with water to a final volume of "+gF(c.v2)+" mL. Calculate the pH of the diluted solution.",
       pH,0.03,
-      "Dilution: C\u2082 = C\u2081V\u2081 / V\u2082 = ("+gF(c.c1)+" \u00D7 "+gF(c.v1)+") / "+gF(c.v2)+" = "+sciF(c2,4)+" mol/L, which is "+sciF(c2s,3)+" mol/L to three significant figures. Hydrochloric acid is strong, so [H\u2083O\u207A] = "+sciF(c2s,3)+" mol/L. pH = -log("+sciF(c2s,3)+") = "+phF(pH,3)+". The pH is <b>"+phF(pH,3)+"</b>.",{});
+      "Dilution: C\u2082 = C\u2081V\u2081 / V\u2082 = ("+gF(c.c1)+" \u00D7 "+gF(c.v1)+") / "+gF(c.v2)+" = "+sciF(c2,leastSf+1)+" mol/L, which is "+sciF(c2s,leastSf)+" mol/L to "+sfFigs(leastSf)+". Hydrochloric acid is strong, so [H\u2083O\u207A] = "+sciF(c2s,leastSf)+" mol/L. pH = -log("+sciF(c2s,leastSf)+") = "+phF(pH,leastSf)+". The pH is <b>"+phF(pH,leastSf)+"</b>.",{});
   }
   var pOH=-Math.log10(c2s),pH=14-pOH;
   return numq("A student takes "+gF(c.v1)+" mL of "+gF(c.c1)+" mol/L sodium hydroxide solution and dilutes it with water to a final volume of "+gF(c.v2)+" mL. Calculate the pH of the diluted solution at 25 \u00B0C.",
     pH,0.03,
-    "Dilution: C\u2082 = C\u2081V\u2081 / V\u2082 = ("+gF(c.c1)+" \u00D7 "+gF(c.v1)+") / "+gF(c.v2)+" = "+sciF(c2,4)+" mol/L, which is "+sciF(c2s,3)+" mol/L to three significant figures. Sodium hydroxide is a strong base, so [OH\u207B] = "+sciF(c2s,3)+" mol/L. pOH = -log("+sciF(c2s,3)+") = "+phF(pOH,3)+", and pH = 14.00 - "+phF(pOH,3)+" = "+phF(pH,3)+". The pH is <b>"+phF(pH,3)+"</b>.",{});
+    "Dilution: C\u2082 = C\u2081V\u2081 / V\u2082 = ("+gF(c.c1)+" \u00D7 "+gF(c.v1)+") / "+gF(c.v2)+" = "+sciF(c2,leastSf+1)+" mol/L, which is "+sciF(c2s,leastSf)+" mol/L to "+sfFigs(leastSf)+". Sodium hydroxide is a strong base, so [OH\u207B] = "+sciF(c2s,leastSf)+" mol/L. pOH = -log("+sciF(c2s,leastSf)+") = "+phF(pOH,leastSf)+", and pH = 14.00 - "+phF(pOH,leastSf)+" = "+phF(pH,leastSf)+". The pH is <b>"+phF(pH,leastSf)+"</b>.",{});
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. Moles of each reactant, the excess over the total volume, then pH: the standard mixing chain, with no condition that changes the route.
@@ -1799,7 +1799,7 @@ E("u2-68-titration-calc",2,["6.8"],2,"gen",function(){
   var ans=sfR(vb,3);
   var q=numq(gF(va)+" mL of "+gF(ca)+" mol/L "+pr[0]+" is titrated with "+gF(cb)+" mol/L "+pr[1]+" solution. Calculate the volume of base needed to reach the equivalence point. Give your answer in mL.",
     ans,Math.max(0.02*ans,0.05),
-    "Moles of acid: n = C \u00D7 V = "+gF(ca)+" mol/L \u00D7 "+gF(va)+" mL / 1000 = "+iF(n)+" mol. The reaction is 1:1, so the moles of base needed equal "+iF(n)+" mol. Volume of base: V = n / C = "+iF(n)+" / "+gF(cb)+" = "+iF(vb/1000)+" L = <b>"+F3(ans)+" mL</b>.",{});
+    "Moles of acid: n = C \u00D7 V = "+gF(ca)+" mol/L \u00D7 "+gF(va)+" mL / 1000 = "+iF(n)+" mol. The reaction is 1:1, so the moles of base needed equal "+iF(n)+" mol. Volume of base: V = n / C = "+iF(n)+" / "+gF(cb)+" = "+iF(vb/1000)+" L = <b>"+sfK(ans,3)+" mL</b>.",{});
   q.figure=c32titrCalcSVG(va,ca,cb,vb);
   return q;
 });
@@ -1816,7 +1816,7 @@ E("u2-68-titration-diprotic",2,["6.8"],2,"gen",function(){
     var ans=sfR(vb,3);
     var qv=numq(gF(va)+" mL of "+gF(ca)+" mol/L "+a[0]+" ("+a[1]+", a diprotic acid) is titrated with "+gF(cb)+" mol/L sodium hydroxide. Calculate the volume of base needed to reach the second equivalence point, where both protons have reacted. Give your answer in mL.",
       ans,Math.max(0.02*ans,0.05),
-      "Moles of acid: n = "+gF(ca)+" mol/L \u00D7 "+gF(va)+" mL / 1000 = "+iF(na)+" mol. Each acid molecule reacts with two OH\u207B ions, so moles of base = 2 \u00D7 "+iF(na)+" = "+iF(nb)+" mol. Volume of base: V = "+iF(nb)+" / "+gF(cb)+" = "+iF(vb/1000)+" L = <b>"+F3(ans)+" mL</b>. Forgetting the 2:1 ratio is the classic error here.",{mode:"vol"});
+      "Moles of acid: n = "+gF(ca)+" mol/L \u00D7 "+gF(va)+" mL / 1000 = "+iF(na)+" mol. Each acid molecule reacts with two OH\u207B ions, so moles of base = 2 \u00D7 "+iF(na)+" = "+iF(nb)+" mol. Volume of base: V = "+iF(nb)+" / "+gF(cb)+" = "+iF(vb/1000)+" L = <b>"+sfK(ans,3)+" mL</b>. Forgetting the 2:1 ratio is the classic error here.",{mode:"vol"});
     qv.figure=c32titrDiproticSVG(vb);
     return qv;
   }
@@ -1825,7 +1825,7 @@ E("u2-68-titration-diprotic",2,["6.8"],2,"gen",function(){
   var ans2=sfR(ca2,3);
   var qc=numq("A "+gF(va2)+" mL sample of "+a[0]+" ("+a[1]+", a diprotic acid) requires "+gF(vb2)+" mL of "+gF(cb2)+" mol/L sodium hydroxide to reach the second equivalence point. Calculate the concentration of the acid. Give your answer in mol/L.",
     ans2,Math.max(0.02*ans2,0.001),
-    "Moles of base: n = "+gF(cb2)+" mol/L \u00D7 "+gF(vb2)+" mL / 1000 = "+iF(nb2)+" mol. The ratio is 2 mol OH\u207B to 1 mol acid, so moles of acid = "+iF(nb2)+" / 2 = "+iF(na2)+" mol. Concentration: C = "+iF(na2)+" / ("+gF(va2)+" / 1000) L = "+iF(ca2)+" mol/L. The concentration is <b>"+F3(ans2)+" mol/L</b>.",{mode:"conc"});
+    "Moles of base: n = "+gF(cb2)+" mol/L \u00D7 "+gF(vb2)+" mL / 1000 = "+iF(nb2)+" mol. The ratio is 2 mol OH\u207B to 1 mol acid, so moles of acid = "+iF(nb2)+" / 2 = "+iF(na2)+" mol. Concentration: C = "+iF(na2)+" / ("+gF(va2)+" / 1000) L = "+iF(ca2)+" mol/L. The concentration is <b>"+sfK(ans2,3)+" mol/L</b>.",{mode:"conc"});
   qc.figure=c32titrDiproticSVG(vb2);
   return qc;
 });

@@ -868,10 +868,10 @@ E("u3-74-q-temp",3,["7.4"],2,"gen",function(){
   var m=pick([25.0,40.0,50.0,75.0,100,125,150,200,250,300]);
   var dt=pick([3.0,4.5,5.0,6.5,8.0,10.0,12.5,15.0,18.0,20.0,25.0]);
   var q=sfR(m*s.c*dt,4);
-  var ans=sfR(m*s.c*dt,3);
+  var leastSf=Math.min(sfStr(gF(m)),sfStr(gF(s.c)),sfStr(gF(dt))),rawAns=m*s.c*dt,ans=sfR(rawAns,leastSf);
   return numq("A "+gF(m)+" g sample of "+s.n+" (c = "+gF(s.c)+" "+s.unit+") absorbs heat and its temperature rises by "+gF(dt)+" \u00B0C. Calculate the heat absorbed. Give your answer in J.",
-    ans,Math.max(0.02*ans,1),
-    "q = mc\u0394T = "+gF(m)+" g \u00D7 "+gF(s.c)+" J/(g\u00B7\u00B0C) \u00D7 "+gF(dt)+" \u00B0C = "+iF(q)+" J. The heat absorbed is <b>"+F3(ans)+" J</b>.",{});
+    ans,Math.max(0.02*ans,1,sfTol(ans,leastSf)),
+    "q = mc\u0394T = "+gF(m)+" g \u00D7 "+gF(s.c)+" J/(g\u00B7\u00B0C) \u00D7 "+gF(dt)+" \u00B0C = "+sfF(q,leastSf+1)+" J. The heat absorbed is <b>"+sfK(rawAns,leastSf)+" J</b>.",{});
 });
 
 E("u3-74-find-delta-t",3,["7.4"],2,"gen",function(){
@@ -881,11 +881,11 @@ E("u3-74-find-delta-t",3,["7.4"],2,"gen",function(){
   var dtT=pick([4.0,5.0,6.0,7.5,9.0,10.0,12.0,15.0]);
   var q0=sfR(m*s.c*dtT,3);
   var dt=sfR(q0/(m*s.c),4);
-  var ans=sfR(dt,3);
+  var leastSf=Math.min(sfStr(gF(m)),sfStr(gF(s.c)),sfStr(F3(q0))),ans=sfR(dt,leastSf);
   var t1=pick([15.0,18.0,20.0,22.0]);
   return numq("A "+gF(m)+" g sample of "+s.n+" (c = "+gF(s.c)+" J/(g\u00B7\u00B0C)) starts at "+gF(t1)+" \u00B0C and absorbs "+F3(q0)+" J of heat. Calculate the temperature change of the sample. Give your answer in \u00B0C.",
-    ans,Math.max(0.02*ans,0.05),
-    "\u0394T = q / (mc) = "+F3(q0)+" J / ("+gF(m)+" g \u00D7 "+gF(s.c)+" J/(g\u00B7\u00B0C)) = "+iF(dt)+" \u00B0C. The temperature change is <b>"+F3(ans)+" \u00B0C</b>, so the final temperature is "+gF(t1)+" + "+F3(ans)+" = "+F3(sfR(t1+ans,3))+" \u00B0C.",{});
+    ans,Math.max(0.02*ans,0.05,sfTol(ans,leastSf)),
+    "\u0394T = q / (mc) = "+F3(q0)+" J / ("+gF(m)+" g \u00D7 "+gF(s.c)+" J/(g\u00B7\u00B0C)) = "+sfF(dt,leastSf+1)+" \u00B0C. The temperature change is <b>"+sfK(dt,leastSf)+" \u00B0C</b>, so the final temperature is "+gF(t1)+" + "+sfK(dt,leastSf)+" = "+sfK(t1+ans,leastSf)+" \u00B0C.",{});
 });
 
 E("u3-74-find-c",3,["7.4"],2,"gen",function(){
@@ -895,10 +895,10 @@ E("u3-74-find-c",3,["7.4"],2,"gen",function(){
   var dt=pick([10.0,15.0,20.0,25.0,30.0,40.0]);
   var q0=sfR(m*s.c*dt,3);
   var c=sfR(q0/(m*dt),4);
-  var ans=sfR(c,3);
+  var leastSf=Math.min(sfStr(gF(m)),sfStr(F3(q0)),sfStr(gF(dt))),ans=sfR(c,leastSf);
   return numq("A "+gF(m)+" g sample of an unknown metal absorbs "+F3(q0)+" J of heat and its temperature rises by "+gF(dt)+" \u00B0C. Calculate the specific heat capacity of the metal. Give your answer in J/(g\u00B7\u00B0C).",
-    ans,Math.max(0.02*ans,0.004),
-    "c = q / (m\u0394T) = "+F3(q0)+" J / ("+gF(m)+" g \u00D7 "+gF(dt)+" \u00B0C) = "+iF(c)+" J/(g\u00B7\u00B0C). The specific heat capacity is <b>"+F3(ans)+" J/(g\u00B7\u00B0C)</b>.",{});
+    ans,Math.max(0.02*ans,0.004,sfTol(ans,leastSf)),
+    "c = q / (m\u0394T) = "+F3(q0)+" J / ("+gF(m)+" g \u00D7 "+gF(dt)+" \u00B0C) = "+sfF(c,leastSf+1)+" J/(g\u00B7\u00B0C). The specific heat capacity is <b>"+sfK(c,leastSf)+" J/(g\u00B7\u00B0C)</b>.",{});
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. Set heat lost equal to heat gained and solve for the final temperature; the standard mixture routine of the unit.
@@ -912,10 +912,10 @@ E("u3-74-mixture-temp",3,["7.4"],2,"gen",function(){
   var T2=pick([15.0,18.0,20.0,22.0,25.0]);
   var A1=sfR(m1*s.c,4),A2=sfR(m2*4.18,4);
   var Tf=(A1*T1+A2*T2)/(A1+A2);
-  var ans=sfR(Tf,3);
+  var leastSf=Math.min(sfStr(gF(m1)),sfStr(gF(s.c)),sfStr(gF(T1)),sfStr(gF(m2)),sfStr(gF(T2))),ans=sfR(Tf,leastSf);
   return numq("A "+gF(m1)+" g piece of "+s.n+" (c = "+gF(s.c)+" J/(g\u00B7\u00B0C)) at "+gF(T1)+" \u00B0C is dropped into "+gF(m2)+" g of water at "+gF(T2)+" \u00B0C in an insulated container. Calculate the final temperature of the mixture. Give your answer in \u00B0C.",
-    ans,Math.max(0.02*ans,0.2),
-    "Heat lost by the metal = heat gained by the water. m\u2081c\u2081 = "+gF(m1)+" \u00D7 "+gF(s.c)+" = "+iF(A1)+" J/\u00B0C and m\u2082c\u2082 = "+gF(m2)+" \u00D7 4.18 = "+iF(A2)+" J/\u00B0C. Tf = (m\u2081c\u2081T\u2081 + m\u2082c\u2082T\u2082) / (m\u2081c\u2081 + m\u2082c\u2082) = ("+iF(A1)+" \u00D7 "+gF(T1)+" + "+iF(A2)+" \u00D7 "+gF(T2)+") / ("+iF(A1)+" + "+iF(A2)+") = "+iF(Tf)+" \u00B0C. The final temperature is <b>"+F3(ans)+" \u00B0C</b>.",{});
+    ans,Math.max(0.02*ans,0.2,sfTol(ans,leastSf)),
+    "Heat lost by the metal = heat gained by the water. m\u2081c\u2081 = "+gF(m1)+" \u00D7 "+gF(s.c)+" = "+sfF(A1,leastSf+1)+" J/\u00B0C and m\u2082c\u2082 = "+gF(m2)+" \u00D7 4.18 = "+sfF(A2,leastSf+1)+" J/\u00B0C. Tf = (m\u2081c\u2081T\u2081 + m\u2082c\u2082T\u2082) / (m\u2081c\u2081 + m\u2082c\u2082) = ("+sfF(A1,leastSf+1)+" \u00D7 "+gF(T1)+" + "+sfF(A2,leastSf+1)+" \u00D7 "+gF(T2)+") / ("+sfF(A1,leastSf+1)+" + "+sfF(A2,leastSf+1)+") = "+sfF(Tf,leastSf+1)+" \u00B0C. The final temperature is <b>"+sfK(Tf,leastSf)+" \u00B0C</b>.",{});
 });
 
 // LEVEL: 3 - Summing two heat sinks (solution and calorimeter apparatus) in a temperature-change calculation.
@@ -929,11 +929,11 @@ E("u3-74-cup-heat",3,["7.4"],2,"gen",function(){
   var qSol=m*4.18*dT;
   var qApp=C*dT;
   var qTot=qSol+qApp;
-  var ans=sfR(qTot,3);
-  var tol=Math.max(0.02*ans,5);
+  var leastSf=Math.min(sfStr(gF(C)),sfStr(gF(m)),sfStr(fmtF(dT,1))),ans=sfR(qTot,leastSf);
+  var tol=Math.max(0.02*ans,5,sfTol(ans,leastSf));
   return numq("A chemical reaction in solution runs inside a calorimeter whose cup and thermometer together have a heat capacity of "+gF(C)+" J/°C. The solution has a mass of "+gF(m)+" g and a specific heat capacity of 4.18 J/(g·°C), and its temperature rises by "+fmtF(dT,1)+" °C. Calculate the total heat absorbed by the solution and the calorimeter apparatus together, in joules.",
     ans,tol,
-    "Unlike the simplified treatment that considers only the solution, both the solution and the apparatus absorb heat:<br>q(solution) = mcΔT = ("+gF(m)+" g)(4.18 J/(g·°C))("+fmtF(dT,1)+" °C) = "+iF(qSol)+" J<br>q(apparatus) = CΔT = ("+gF(C)+" J/°C)("+fmtF(dT,1)+" °C) = "+iF(qApp)+" J<br>q(total) = "+iF(qSol)+" J + "+iF(qApp)+" J = "+iF(qTot)+" J. Rounded to three significant figures, the total heat absorbed is <b>"+F3(ans)+" J</b>.",
+    "Unlike the simplified treatment that considers only the solution, both the solution and the apparatus absorb heat:<br>q(solution) = mcΔT = ("+gF(m)+" g)(4.18 J/(g·°C))("+fmtF(dT,1)+" °C) = "+sfF(qSol,leastSf+1)+" J<br>q(apparatus) = CΔT = ("+gF(C)+" J/°C)("+fmtF(dT,1)+" °C) = "+sfF(qApp,leastSf+1)+" J<br>q(total) = "+sfF(qSol,leastSf+1)+" J + "+sfF(qApp,leastSf+1)+" J = "+sfF(qTot,leastSf+1)+" J. Rounded to "+sfFigs(leastSf)+", the total heat absorbed is <b>"+sfK(qTot,leastSf)+" J</b>.",
     {m:m,C:C,dT:dT,qSol:sfR(qSol,4),qApp:sfR(qApp,4),ans:ans});
 });
 
@@ -1004,10 +1004,10 @@ E("u3-75-delta-h-numeric",3,["7.5"],2,"gen",function(){
   var Hreact=pick([120,180,240,300,360,420]);
   var d=pick([-140,-95,-70,-45,-30,35,60,85,120]);
   var Hprod=Hreact+d;
-  var ans=sfR(d,3);
+  var ans=d;
   var q=numq("The total enthalpy of the reactants of a chemical system is "+Hreact+" kJ and the total enthalpy of the products is "+Hprod+" kJ. Calculate \u0394H for the reaction. Give your answer in kJ.",
     ans,1,
-    "\u0394H = H(products) - H(reactants) = "+Hprod+" kJ - "+Hreact+" kJ = "+(d>0?"+":"")+iF(d)+" kJ. So \u0394H = <b>"+(d>0?"+":"")+F3(d)+" kJ</b>"+(d<0?", and the reaction is exothermic.":", and the reaction is endothermic."),{});
+    "\u0394H = H(products) - H(reactants) = "+Hprod+" kJ - "+Hreact+" kJ = "+(d>0?"+":"")+d+" kJ. So \u0394H = <b>"+(d>0?"+":"")+d+" kJ</b>"+(d<0?", and the reaction is exothermic.":", and the reaction is endothermic."),{});
   q.figure=c32peSVG(Hreact,Math.max(Hreact,Hprod)+55,Hprod,{r:"Reactants: "+Hreact+" kJ",p:"Products: "+Hprod+" kJ"});
   return q;
 });
@@ -1520,19 +1520,20 @@ E("u3-77-phase-concept",3,["7.7"],1,"var",varset([
 E("u3-77-q-release",3,["7.7"],2,"gen",function(){
   var mode=Math.random()<0.5?"freeze":"condense";
   var m=pick([15.0,25.0,40.0,50.0,75.0,100,125,150,200,250]);
+  var leastSf=sfStr(gF(m));
   var qRaw,ans,tol,prompt,sol;
   if(mode==="freeze"){
     qRaw=m*334;
-    ans=sfR(qRaw,3);
-    tol=Math.max(0.02*ans,5);
+    ans=sfR(qRaw,leastSf);
+    tol=Math.max(0.02*ans,5,sfTol(ans,leastSf));
     prompt="A "+gF(m)+" g sample of liquid water freezes completely into ice at 0 °C. Using the heat of fusion of water from the Reference Information (334 J/g), calculate the amount of heat released, in joules. Enter a positive value in decimal or scientific notation (for example, 2.26e5).";
-    sol="Freezing is the exothermic reverse of melting, so each gram of water releases 334 J at 0 °C:<br>q = mΔHfus = ("+gF(m)+" g)(334 J/g) = "+iF(qRaw)+" J. Rounded to three significant figures, the heat released is <b>"+F3(ans)+" J</b>.";
+    sol="Freezing is the exothermic reverse of melting, so each gram of water releases 334 J at 0 °C:<br>q = mΔHfus = ("+gF(m)+" g)(334 J/g) = "+sfF(qRaw,leastSf+1)+" J. Rounded to "+sfFigs(leastSf)+", the heat released is <b>"+sfK(qRaw,leastSf)+" J</b>.";
   }else{
     qRaw=m*2260;
-    ans=sfR(qRaw,3);
-    tol=Math.max(0.02*ans,5);
+    ans=sfR(qRaw,leastSf);
+    tol=Math.max(0.02*ans,5,sfTol(ans,leastSf));
     prompt="A "+gF(m)+" g sample of steam condenses completely into liquid water at 100 °C. Using the heat of vaporization of water from the Reference Information (2.26 × 10³ J/g), calculate the amount of heat released, in joules. Enter a positive value in decimal or scientific notation (for example, 2.26e5).";
-    sol="Condensation is the exothermic reverse of vaporization, so each gram of steam releases 2.26 × 10³ J at 100 °C:<br>q = mΔHvap = ("+gF(m)+" g)(2.26 × 10³ J/g) = "+iF(qRaw)+" J. Rounded to three significant figures, the heat released is <b>"+sciF(ans,3)+" J</b>.";
+    sol="Condensation is the exothermic reverse of vaporization, so each gram of steam releases 2.26 × 10³ J at 100 °C:<br>q = mΔHvap = ("+gF(m)+" g)(2.26 × 10³ J/g) = "+sfF(qRaw,leastSf+1)+" J. Rounded to "+sfFigs(leastSf)+", the heat released is <b>"+sfK(qRaw,leastSf)+" J</b>.";
   }
   return numq(prompt,ans,tol,sol,{mode:mode,m:m,ans:ans});
 });
@@ -1551,11 +1552,11 @@ E("u3-77-full-range",3,["7.7"],2,"gen",function(){
   var q4=m*2260;
   var qTotJ=q1+q2+q3+q4;
   var qTotKJ=qTotJ/1000;
-  var ans=sfR(qTotKJ,3);
-  var tol=Math.max(0.02*ans,0.05);
+  var leastSf=Math.min(sfStr(gF(m)),sfStr(String(dTIce))),ans=sfR(qTotKJ,leastSf);
+  var tol=Math.max(0.02*ans,0.05,sfTol(ans,leastSf));
   return numq("A "+gF(m)+" g sample of ice at "+tInit+" °C is heated until it turns completely into steam at 100 °C. Using c(ice) = 2.10 J/(g·°C), ΔHfus = 334 J/g, c(water) = 4.18 J/(g·°C), and ΔHvap = 2.26 × 10³ J/g, calculate the total heat absorbed, in kilojoules.",
     ans,tol,
-    "Break the heating process into four stages:<br>1. Warm ice from "+tInit+" °C to 0 °C: q₁ = ("+gF(m)+" g)(2.10 J/(g·°C))("+dTIce+" °C) = "+iF(q1)+" J<br>2. Melt ice at 0 °C: q₂ = ("+gF(m)+" g)(334 J/g) = "+iF(q2)+" J<br>3. Warm liquid water from 0 °C to 100 °C: q₃ = ("+gF(m)+" g)(4.18 J/(g·°C))(100 °C) = "+iF(q3)+" J<br>4. Vaporize water at 100 °C: q₄ = ("+gF(m)+" g)(2.26 × 10³ J/g) = "+iF(q4)+" J<br>Total heat: q = "+iF(q1)+" + "+iF(q2)+" + "+iF(q3)+" + "+iF(q4)+" = "+iF(qTotJ)+" J = "+iF(qTotKJ)+" kJ. Rounded to three significant figures, the total heat absorbed is <b>"+F3(ans)+" kJ</b>.",
+    "Break the heating process into four stages:<br>1. Warm ice from "+tInit+" °C to 0 °C: q₁ = ("+gF(m)+" g)(2.10 J/(g·°C))("+dTIce+" °C) = "+sfF(q1,leastSf+1)+" J<br>2. Melt ice at 0 °C: q₂ = ("+gF(m)+" g)(334 J/g) = "+sfF(q2,leastSf+1)+" J<br>3. Warm liquid water from 0 °C to 100 °C: q₃ = ("+gF(m)+" g)(4.18 J/(g·°C))(100 °C) = "+sfF(q3,leastSf+1)+" J<br>4. Vaporize water at 100 °C: q₄ = ("+gF(m)+" g)(2.26 × 10³ J/g) = "+sfF(q4,leastSf+1)+" J<br>Total heat: q = "+sfF(q1,leastSf+1)+" + "+sfF(q2,leastSf+1)+" + "+sfF(q3,leastSf+1)+" + "+sfF(q4,leastSf+1)+" = "+sfF(qTotJ,leastSf+1)+" J = "+sfF(qTotKJ,leastSf+1)+" kJ. Rounded to "+sfFigs(leastSf)+", the total heat absorbed is <b>"+sfK(qTotKJ,leastSf)+" kJ</b>.",
     {m:m,tInit:tInit,q1:sfR(q1,4),q2:sfR(q2,4),q3:sfR(q3,4),q4:sfR(q4,4),ans:ans});
 });
 
@@ -1568,10 +1569,11 @@ E("u3-78-deltah-from-q",3,["7.8"],2,"gen",function(){
   var mtot=2*vol;
   var q=sfR(mtot*4.18*dt,4),qk=sfR(q/1000,4);
   var n=sfR(conc*vol/1000,4);
-  var dH=sfR(-qk/n,4),ans=sfR(dH,3);
+  var dH=sfR(-qk/n,4);
+  var leastSf=Math.min(sfStr(gF(vol)),sfStr(gF(conc)),sfStr(gF(dt)),sfStr(gF(mtot))),ans=sfR(dH,leastSf);
   return numq(gF(vol)+" mL of "+gF(conc)+" mol/L hydrochloric acid is mixed with "+gF(vol)+" mL of "+gF(conc)+" mol/L sodium hydroxide in a foam-cup calorimeter. The temperature of the mixture rises by "+gF(dt)+" \u00B0C. Taking the total mass of solution as "+gF(mtot)+" g and c = 4.18 J/(g\u00B7\u00B0C), calculate the enthalpy change of neutralization per mole of acid. Give your answer in kJ/mol.",
-    ans,Math.max(0.02*Math.abs(ans),0.5),
-    "Heat released: q = mc\u0394T = "+gF(mtot)+" g \u00D7 4.18 J/(g\u00B7\u00B0C) \u00D7 "+gF(dt)+" \u00B0C = "+iF(q)+" J = "+iF(qk)+" kJ. Amount of acid: n = "+gF(conc)+" mol/L \u00D7 "+gF(vol)+" mL / 1000 = "+iF(n)+" mol. \u0394H = -q / n = -"+iF(qk)+" kJ / "+iF(n)+" mol = "+iF(dH)+" kJ/mol. The enthalpy change of neutralization is <b>"+F3(ans)+" kJ/mol</b>.",{});
+    ans,Math.max(0.02*Math.abs(ans),0.5,sfTol(ans,leastSf)),
+    "Heat released: q = mc\u0394T = "+gF(mtot)+" g \u00D7 4.18 J/(g\u00B7\u00B0C) \u00D7 "+gF(dt)+" \u00B0C = "+sfF(q,leastSf+1)+" J = "+sfF(qk,leastSf+1)+" kJ. Amount of acid: n = "+gF(conc)+" mol/L \u00D7 "+gF(vol)+" mL / 1000 = "+sfF(n,leastSf+1)+" mol. \u0394H = -q / n = -"+sfF(qk,leastSf+1)+" kJ / "+sfF(n,leastSf+1)+" mol = "+sfF(dH,leastSf+1)+" kJ/mol. The enthalpy change of neutralization is <b>"+sfK(dH,leastSf)+" kJ/mol</b>.",{});
 });
 
 E("u3-78-dissolving",3,["7.8"],2,"gen",function(){
@@ -1586,10 +1588,11 @@ E("u3-78-dissolving",3,["7.8"],2,"gen",function(){
   // u3-78-mc-molar-enthalpy.
   var q=sfR(mw*4.18*dt,4),qk=sfR(q/1000,4);
   var n=sfR(mass/s.M,4);
-  var dH=sfR((s.endo?1:-1)*qk/n,4),ans=sfR(dH,3);
+  var dH=sfR((s.endo?1:-1)*qk/n,4);
+  var leastSf=Math.min(sfStr(gF(mass)),sfStr(gF(mw)),sfStr(gF(dt))),ans=sfR(dH,leastSf);
   return numq(gF(mass)+" g of "+s.n+" is dissolved in "+gF(mw)+" g of water in a calorimeter. The temperature of the solution "+(s.endo?"falls":"rises")+" by "+gF(dt)+" \u00B0C. Taking the mass of water as "+gF(mw)+" g (the mass of the solute is not combined with the mass of the water) and c = 4.18 J/(g\u00B7\u00B0C), calculate the molar enthalpy of solution of "+s.n+". Give your answer in kJ/mol.",
-    ans,Math.max(0.02*Math.abs(ans),0.5),
-    "Heat "+(s.endo?"absorbed from":"released into")+" the water: q = mc\u0394T = "+gF(mw)+" g \u00D7 4.18 J/(g\u00B7\u00B0C) \u00D7 "+gF(dt)+" \u00B0C = "+iF(q)+" J = "+iF(qk)+" kJ. Amount dissolved: n = "+gF(mass)+" g / "+gF(s.M)+" g/mol = "+iF(n)+" mol. The temperature "+(s.endo?"fell, so the dissolving took energy in: \u0394H is positive":"rose, so the dissolving released energy: \u0394H is negative")+". \u0394H = "+(s.endo?"+":"-")+"q / n = "+iF(dH)+" kJ/mol. The molar enthalpy of solution is <b>"+F3(ans)+" kJ/mol</b>.",{});
+    ans,Math.max(0.02*Math.abs(ans),0.5,sfTol(ans,leastSf)),
+    "Heat "+(s.endo?"absorbed from":"released into")+" the water: q = mc\u0394T = "+gF(mw)+" g \u00D7 4.18 J/(g\u00B7\u00B0C) \u00D7 "+gF(dt)+" \u00B0C = "+sfF(q,leastSf+1)+" J = "+sfF(qk,leastSf+1)+" kJ. Amount dissolved: n = "+gF(mass)+" g / "+gF(s.M)+" g/mol = "+sfF(n,leastSf+1)+" mol. The temperature "+(s.endo?"fell, so the dissolving took energy in: \u0394H is positive":"rose, so the dissolving released energy: \u0394H is negative")+". \u0394H = "+(s.endo?"+":"-")+"q / n = "+sfF(dH,leastSf+1)+" kJ/mol. The molar enthalpy of solution is <b>"+sfK(dH,leastSf)+" kJ/mol</b>.",{});
 });
 
 E("u3-78-molar-from-data",3,["7.8"],2,"gen",function(){
@@ -1601,7 +1604,7 @@ E("u3-78-molar-from-data",3,["7.8"],2,"gen",function(){
   var dH=sfR(-q/n,4),ans=sfR(dH,3);
   return numq("When "+gF(mass)+" g of "+s.n+" "+s.verb+", "+F3(q)+" kJ of energy is released. Calculate the molar enthalpy change for the reaction. Give your answer in kJ/mol.",
     ans,Math.max(0.02*Math.abs(ans),1),
-    "Amount reacted: n = "+gF(mass)+" g / "+gF(s.M)+" g/mol = "+iF(n)+" mol. \u0394H = -q / n = -"+F3(q)+" kJ / "+iF(n)+" mol = "+iF(dH)+" kJ/mol. The molar enthalpy change is <b>"+F3(ans)+" kJ/mol</b>.",{});
+    "Amount reacted: n = "+gF(mass)+" g / "+gF(s.M)+" g/mol = "+iF(n)+" mol. \u0394H = -q / n = -"+F3(q)+" kJ / "+iF(n)+" mol = "+iF(dH)+" kJ/mol. The molar enthalpy change is <b>"+sfK(ans,3)+" kJ/mol</b>.",{});
 });
 
 // LEVEL: 2 - Computing ΔH = H(products) - H(reactants) for two reactions and comparing their energy exchanges.
@@ -1690,11 +1693,11 @@ E("u3-78-limiting",3,["7.8"],2,"gen",function(){
   var qJ=mTot*4.18*dT;
   var qKJ=qJ/1000;
   var dh=-qKJ/nLim;
-  var ans=sfR(dh,3);
-  var tol=Math.max(0.02*Math.abs(ans),0.5);
+  var leastSf=Math.min(sfStr(gF(vA)),sfStr(gF(vB)),sfStr(gF(mTot)),sfStr(fmtF(dT,1)),3),ans=sfR(dh,leastSf);
+  var tol=Math.max(0.02*Math.abs(ans),0.5,sfTol(ans,leastSf));
   return numq("In a foam-cup calorimeter, "+gF(vA)+" mL of "+F3(cA)+" mol/L HCl(aq) is mixed with "+gF(vB)+" mL of "+F3(cB)+" mol/L NaOH(aq). Assuming the combined solution has a mass of "+gF(mTot)+" g and a specific heat capacity of 4.18 J/(g·°C), the temperature increases by "+fmtF(dT,1)+" °C. Calculate the molar enthalpy of neutralization per mole of limiting reactant, in kJ/mol.",
     ans,tol,
-    "First find the amount of each reactant (1:1 stoichiometry):<br>n(HCl) = ("+F3(vA/1000)+" L)("+F3(cA)+" mol/L) = "+iF(nA)+" mol<br>n(NaOH) = ("+F3(vB/1000)+" L)("+F3(cB)+" mol/L) = "+iF(nB)+" mol<br>The limiting reactant is "+limSide+" with "+iF(nLim)+" mol.<br>Next, find the heat absorbed by the solution:<br>q = mcΔT = ("+gF(mTot)+" g)(4.18 J/(g·°C))("+fmtF(dT,1)+" °C) = "+iF(qJ)+" J = "+iF(qKJ)+" kJ<br>Since the reaction releases heat to the solution, ΔH = −q / n(limiting) = −"+iF(qKJ)+" kJ / "+iF(nLim)+" mol = "+iF(dh)+" kJ/mol. Rounded to three significant figures, ΔH = <b>"+F3(ans)+" kJ/mol</b>.",
+    "First find the amount of each reactant (1:1 stoichiometry):<br>n(HCl) = ("+sfF(vA/1000,sfStr(gF(vA)))+" L)("+F3(cA)+" mol/L) = "+sfF(nA,leastSf+1)+" mol<br>n(NaOH) = ("+sfF(vB/1000,sfStr(gF(vB)))+" L)("+F3(cB)+" mol/L) = "+sfF(nB,leastSf+1)+" mol<br>The limiting reactant is "+limSide+" with "+sfF(nLim,leastSf+1)+" mol.<br>Next, find the heat absorbed by the solution:<br>q = mcΔT = ("+gF(mTot)+" g)(4.18 J/(g·°C))("+fmtF(dT,1)+" °C) = "+sfF(qJ,leastSf+1)+" J = "+sfF(qKJ,leastSf+1)+" kJ<br>Since the reaction releases heat to the solution, ΔH = −q / n(limiting) = −"+sfF(qKJ,leastSf+1)+" kJ / "+sfF(nLim,leastSf+1)+" mol = "+sfF(dh,leastSf+1)+" kJ/mol. Rounded to "+sfFigs(leastSf)+", ΔH = <b>"+sfK(dh,leastSf)+" kJ/mol</b>.",
     {vA:vA,cA:cA,vB:vB,cB:cB,nA:sfR(nA,4),nB:sfR(nB,4),limSide:limSide,dT:dT,qKJ:sfR(qKJ,4),ans:ans});
 });
 
@@ -1717,16 +1720,21 @@ E("u3-78-dh-value",3,["7.8"],2,"gen",function(){
   var wrongSignVal=-sign*dhMag;
   var halfVal=sign*halfMag;
   var unscaledVal=sign*q3;
-  function fmtDH(v){
-    var s=v>0?"+"+F3(v):F3(v);
+  var leastSf=Math.min(sfStr(gF(q)),3);
+  function fmtDH(v,sf){
+    var s=v>0?"+"+sfK(v,sf):sfK(v,sf);
     return "ΔH = "+s+" kJ/mol";
   }
-  var key=fmtDH(keyVal);
-  var ds=[fmtDH(wrongSignVal),fmtDH(halfVal),fmtDH(unscaledVal)];
+  var key=fmtDH(keyVal,leastSf);
+  var ds=[fmtDH(wrongSignVal,leastSf),fmtDH(halfVal,leastSf),fmtDH(unscaledVal,leastSf)];
+  if([key].concat(ds).filter(function(x,i,a){return a.indexOf(x)===i;}).length<4){
+    key=fmtDH(keyVal,3);
+    ds=[fmtDH(wrongSignVal,3),fmtDH(halfVal,3),fmtDH(unscaledVal,3)];
+  }
   var dirWord=isExo?"released":"absorbed";
   return mcq("During a calorimetry experiment, "+gF(q)+" kJ of heat is "+dirWord+" when "+F3(n)+" mol of a reactant reacts completely. What is ΔH for this reaction?",
     key,ds,
-    "Divide the heat exchanged by the amount of reactant: |ΔH| = "+gF(q)+" kJ / "+F3(n)+" mol = "+F3(dhMag)+" kJ/mol. Because heat is "+dirWord+" by the system, ΔH is "+(isExo?"negative":"positive")+". Therefore, <b>"+key+"</b>.",
+    "Divide the heat exchanged by the amount of reactant: |ΔH| = "+gF(q)+" kJ / "+F3(n)+" mol = "+sfK(dhMag,leastSf)+" kJ/mol. Because heat is "+dirWord+" by the system, ΔH is "+(isExo?"negative":"positive")+". Therefore, <b>"+key+"</b>.",
     {isExo:isExo,q:q,n:n,ans:keyVal});
 });
 
@@ -1954,10 +1962,10 @@ E("u3-710-calorimetry-molar",3,["7.10"],2,"gen",function(){
   var qkJ=sfR(q/1000,4);
   var n=sfR(mass/f.M,4);
   var dH=sfR(-qkJ/n,4);
-  var ans=sfR(dH,3);
+  var leastSf=Math.min(sfStr(gF(mass)),sfStr(gF(mw)),sfStr(gF(dt))),ans=sfR(dH,leastSf);
   return numq("A "+gF(mass)+" g sample of "+f.n+" is burned completely in a calorimeter, heating "+gF(mw)+" g of water by "+gF(dt)+" \u00B0C. Calculate the molar enthalpy of combustion of "+f.n+". Give your answer in kJ/mol.",
-    ans,Math.max(0.02*Math.abs(ans),0.5),
-    "Heat absorbed by the water: q = mc\u0394T = "+gF(mw)+" g \u00D7 4.18 J/(g\u00B7\u00B0C) \u00D7 "+gF(dt)+" \u00B0C = "+iF(q)+" J = "+iF(qkJ)+" kJ. Amount of fuel: n = "+gF(mass)+" g / "+gF(f.M)+" g/mol = "+iF(n)+" mol. \u0394H = -q / n = -"+iF(qkJ)+" kJ / "+iF(n)+" mol = "+iF(dH)+" kJ/mol. The molar enthalpy of combustion is <b>"+F3(ans)+" kJ/mol</b>. The negative sign shows the combustion is exothermic.",{});
+    ans,Math.max(0.02*Math.abs(ans),0.5,sfTol(ans,leastSf)),
+    "Heat absorbed by the water: q = mc\u0394T = "+gF(mw)+" g \u00D7 4.18 J/(g\u00B7\u00B0C) \u00D7 "+gF(dt)+" \u00B0C = "+sfF(q,leastSf+1)+" J = "+sfF(qkJ,leastSf+1)+" kJ. Amount of fuel: n = "+gF(mass)+" g / "+gF(f.M)+" g/mol = "+sfF(n,leastSf+1)+" mol. \u0394H = -q / n = -"+sfF(qkJ,leastSf+1)+" kJ / "+sfF(n,leastSf+1)+" mol = "+sfF(dH,leastSf+1)+" kJ/mol. The molar enthalpy of combustion is <b>"+sfK(dH,leastSf)+" kJ/mol</b>. The negative sign shows the combustion is exothermic.",{});
 });
 
 E("u3-710-per-gram",3,["7.10"],2,"gen",function(){
@@ -1969,16 +1977,17 @@ E("u3-710-per-gram",3,["7.10"],2,"gen",function(){
   // energy released), so the stems state the sign convention, as
   // u3-77-q-release does, and the keys carry the positive magnitudes.
   if(Math.random()<0.5){
-    var ans=sfR(Math.abs(per),3);
+    var leastSf1=Math.min(sfStr(String(Math.abs(f.dH))),sfStr(gF(f.M))),ans=sfR(Math.abs(per),leastSf1);
     return numq("At "+tp+" \u00B0C, the molar enthalpy of combustion of "+f.n+" is "+f.dH+" kJ/mol, and its molar mass is "+gF(f.M)+" g/mol. Calculate the energy released per gram of "+f.n+" burned. Give your answer in kJ/g. Enter a positive value.",
-      ans,Math.max(0.02*Math.abs(ans),0.2),
-      "Energy per gram = \u0394H per mole / molar mass = "+f.dH+" kJ/mol / "+gF(f.M)+" g/mol = "+iF(per)+" kJ/g. The negative sign shows the energy leaves the fuel, so the energy released per gram is <b>"+F3(ans)+" kJ/g</b>. Fuels are compared per gram because fuel is bought and carried by mass.",{mode:"pergram"});
+      ans,Math.max(0.02*Math.abs(ans),0.2,sfTol(ans,leastSf1)),
+      "Energy per gram = \u0394H per mole / molar mass = "+f.dH+" kJ/mol / "+gF(f.M)+" g/mol = "+sfF(per,leastSf1+1)+" kJ/g. The negative sign shows the energy leaves the fuel, so the energy released per gram is <b>"+sfK(Math.abs(per),leastSf1)+" kJ/g</b>. Fuels are compared per gram because fuel is bought and carried by mass.",{mode:"pergram"});
   }
   var mass=pick([2.00,5.00,10.0,25.0,50.0,100]);
-  var tot=sfR(per*mass,4),ans2=sfR(Math.abs(tot),3);
+  var tot=sfR(per*mass,4);
+  var leastSf2=Math.min(sfStr(String(Math.abs(f.dH))),sfStr(gF(f.M)),sfStr(gF(mass))),ans2=sfR(Math.abs(tot),leastSf2);
   return numq("At "+tp+" \u00B0C, the molar enthalpy of combustion of "+f.n+" is "+f.dH+" kJ/mol, and its molar mass is "+gF(f.M)+" g/mol. Calculate the total energy released when "+gF(mass)+" g of "+f.n+" burns completely. Give your answer in kJ. Enter a positive value.",
-    ans2,Math.max(0.02*Math.abs(ans2),0.5),
-    "First convert to a per-gram basis: "+f.dH+" kJ/mol / "+gF(f.M)+" g/mol = "+iF(per)+" kJ/g. Then scale by the mass: "+iF(per)+" kJ/g \u00D7 "+gF(mass)+" g = "+iF(tot)+" kJ. The total energy released is <b>"+F3(ans2)+" kJ</b>.",{mode:"total"});
+    ans2,Math.max(0.02*Math.abs(ans2),0.5,sfTol(ans2,leastSf2)),
+    "First convert to a per-gram basis: "+f.dH+" kJ/mol / "+gF(f.M)+" g/mol = "+sfF(per,leastSf2+1)+" kJ/g. Then scale by the mass: "+sfF(per,leastSf2+1)+" kJ/g \u00D7 "+gF(mass)+" g = "+sfF(tot,leastSf2+1)+" kJ. The total energy released is <b>"+sfK(Math.abs(tot),leastSf2)+" kJ</b>.",{mode:"total"});
 });
 
 E("u3-710-combustion-products",3,["7.10"],1,"var",varset([
@@ -2018,10 +2027,11 @@ E("u3-710-molar-combustion",3,["7.10"],2,"gen",function(){
   var qw=sfR(mw*4.18*dt,4);
   var qcomb=sfR(qw/(eff/100),4),qck=sfR(qcomb/1000,4);
   var n=sfR(mass/f.M,4);
-  var dH=sfR(-qck/n,4),ans=sfR(dH,3);
+  var dH=sfR(-qck/n,4);
+  var leastSf=Math.min(sfStr(gF(mass)),sfStr(gF(mw)),sfStr(gF(dt)),sfStr(String(eff))),ans=sfR(dH,leastSf);
   return numq("A "+gF(mass)+" g sample of "+f.n+" is burned in a calorimeter containing "+gF(mw)+" g of water, and the water temperature rises by "+gF(dt)+" \u00B0C. Only "+eff+"% of the heat released by the combustion is captured by the water; the rest is lost to the apparatus and air. Calculate the molar enthalpy of combustion of "+f.n+". Give your answer in kJ/mol.",
-    ans,Math.max(0.025*Math.abs(ans),1),
-    "Heat captured by the water: q = mc\u0394T = "+gF(mw)+" g \u00D7 4.18 J/(g\u00B7\u00B0C) \u00D7 "+gF(dt)+" \u00B0C = "+iF(qw)+" J. That is only "+eff+"% of the combustion heat, so the total heat released is "+iF(qw)+" / 0."+eff+" = "+iF(qcomb)+" J = "+iF(qck)+" kJ. Amount burned: n = "+gF(mass)+" g / "+gF(f.M)+" g/mol = "+iF(n)+" mol. \u0394H = -"+iF(qck)+" kJ / "+iF(n)+" mol = "+iF(dH)+" kJ/mol. The molar enthalpy of combustion is <b>"+F3(ans)+" kJ/mol</b>.",{});
+    ans,Math.max(0.025*Math.abs(ans),1,sfTol(ans,leastSf)),
+    "Heat captured by the water: q = mc\u0394T = "+gF(mw)+" g \u00D7 4.18 J/(g\u00B7\u00B0C) \u00D7 "+gF(dt)+" \u00B0C = "+sfF(qw,leastSf+1)+" J. That is only "+eff+"% of the combustion heat, so the total heat released is "+sfF(qw,leastSf+1)+" / 0."+eff+" = "+sfF(qcomb,leastSf+1)+" J = "+sfF(qck,leastSf+1)+" kJ. Amount burned: n = "+gF(mass)+" g / "+gF(f.M)+" g/mol = "+sfF(n,leastSf+1)+" mol. \u0394H = -"+sfF(qck,leastSf+1)+" kJ / "+sfF(n,leastSf+1)+" mol = "+sfF(dH,leastSf+1)+" kJ/mol. The molar enthalpy of combustion is <b>"+sfK(dH,leastSf)+" kJ/mol</b>.",{});
 });
 
 // LEVEL: 3 - Converting two organic fuels to heat released per gram and computing the difference.
@@ -2046,13 +2056,13 @@ E("u3-710-compare-per-gram",3,["7.10"],2,"gen",function(){
     tries++;
   }while(Math.abs(pg1-pg2)<3.0&&tries<80);
   var diff=Math.abs(pg1-pg2);
-  var ans=sfR(diff,3);
-  var tol=Math.max(0.02*ans,0.2);
+  var leastSf=Math.min(sfStr(String(Math.abs(f1.dh))),sfStr(String(Math.abs(f2.dh)))),ans=sfR(diff,leastSf);
+  var tol=Math.max(0.02*ans,0.2,sfTol(ans,leastSf));
   var hi=pg1>pg2?f1:f2;
   var lo=pg1>pg2?f2:f1;
   return numq("Compare the complete combustion of "+f1.name+" ("+f1.formula+", M = "+fmtF(f1.M,2)+" g/mol, ΔHcomb = "+f1.dh+" kJ/mol) and "+f2.name+" ("+f2.formula+", M = "+fmtF(f2.M,2)+" g/mol, ΔHcomb = "+f2.dh+" kJ/mol). How much more energy is released per gram by the fuel that releases more heat per gram, in kJ/g?",
     ans,tol,
-    "Divide the magnitude of each molar enthalpy of combustion by its molar mass:<br>"+f1.name+": "+Math.abs(f1.dh)+" kJ/mol ÷ "+fmtF(f1.M,2)+" g/mol = "+iF(pg1)+" kJ/g<br>"+f2.name+": "+Math.abs(f2.dh)+" kJ/mol ÷ "+fmtF(f2.M,2)+" g/mol = "+iF(pg2)+" kJ/g<br>"+hi.name[0].toUpperCase()+hi.name.slice(1)+" releases more energy per gram than "+lo.name+". Subtracting gives "+iF(Math.max(pg1,pg2))+" − "+iF(Math.min(pg1,pg2))+" = "+iF(diff)+" kJ/g. Rounded to three significant figures, the difference is <b>"+F3(ans)+" kJ/g</b>.",
+    "Divide the magnitude of each molar enthalpy of combustion by its molar mass:<br>"+f1.name+": "+Math.abs(f1.dh)+" kJ/mol ÷ "+fmtF(f1.M,2)+" g/mol = "+sfF(pg1,leastSf+1)+" kJ/g<br>"+f2.name+": "+Math.abs(f2.dh)+" kJ/mol ÷ "+fmtF(f2.M,2)+" g/mol = "+sfF(pg2,leastSf+1)+" kJ/g<br>"+hi.name[0].toUpperCase()+hi.name.slice(1)+" releases more energy per gram than "+lo.name+". Subtracting gives "+sfF(Math.max(pg1,pg2),leastSf+1)+" − "+sfF(Math.min(pg1,pg2),leastSf+1)+" = "+sfF(diff,leastSf+1)+" kJ/g. Rounded to "+sfFigs(leastSf)+", the difference is <b>"+sfK(diff,leastSf)+" kJ/g</b>.",
     {f1:f1.name,M1:f1.M,dh1:f1.dh,f2:f2.name,M2:f2.M,dh2:f2.dh,pg1:sfR(pg1,4),pg2:sfR(pg2,4),ans:ans});
 });
 
@@ -2071,11 +2081,11 @@ E("u3-710-mass-for-energy",3,["7.10"],2,"gen",function(){
   var qReq=ri(5,50)*100;
   var pg=Math.abs(f.dh)/f.M;
   var mass=qReq/pg;
-  var ans=sfR(mass,3);
-  var tol=Math.max(0.02*ans,0.5);
+  var leastSf=Math.min(sfStr(gF(qReq)),sfStr(String(Math.abs(f.dh)))),ans=sfR(mass,leastSf);
+  var tol=Math.max(0.02*ans,0.5,sfTol(ans,leastSf));
   return numq("A camp heater burns "+f.name+" ("+f.formula+", M = "+fmtF(f.M,2)+" g/mol, ΔHcomb = "+f.dh+" kJ/mol) completely to supply "+gF(qReq)+" kJ of heat. What mass of "+f.name+" must burn, in grams?",
     ans,tol,
-    "First find the energy released per gram of "+f.name+":<br>Energy per gram = "+Math.abs(f.dh)+" kJ/mol ÷ "+fmtF(f.M,2)+" g/mol = "+iF(pg)+" kJ/g<br>Divide the required heat by the energy released per gram:<br>m = "+gF(qReq)+" kJ ÷ "+iF(pg)+" kJ/g = "+iF(mass)+" g. Rounded to three significant figures, the mass required is <b>"+F3(ans)+" g</b>.",
+    "First find the energy released per gram of "+f.name+":<br>Energy per gram = "+Math.abs(f.dh)+" kJ/mol ÷ "+fmtF(f.M,2)+" g/mol = "+sfF(pg,leastSf+1)+" kJ/g<br>Divide the required heat by the energy released per gram:<br>m = "+gF(qReq)+" kJ ÷ "+sfF(pg,leastSf+1)+" kJ/g = "+sfF(mass,leastSf+1)+" g. Rounded to "+sfFigs(leastSf)+", the mass required is <b>"+sfK(mass,leastSf)+" g</b>.",
     {fuel:f.name,M:f.M,dh:f.dh,qReq:qReq,pg:sfR(pg,4),ans:ans});
 });
 
@@ -2397,15 +2407,15 @@ E("u3-712-hess",3,["7.12"],2,"gen",function(){
   var rev=Math.random()<0.5;
   var tp=pick([20,25,30]),pr=pick([95,100,101,105]);
   if(!rev){
-    var ans=sfR(f.val,3);
+    var ans=f.val;
     return numq("At "+tp+" \u00B0C and "+pr+" kPa, use Hess's law to calculate \u0394H for the target reaction:\n"+f.target+"\nGiven:\n"+f.given+"\nGive your answer in kJ.",
       ans,Math.max(0.015*Math.abs(ans),1),
-      f.steps+" \u0394H(target) = "+f.sum+" = "+iF(f.val)+" kJ. So \u0394H = <b>"+F3(ans)+" kJ</b>.",{rev:0});
+      f.steps+" \u0394H(target) = "+f.sum+" = "+fmtF(f.val,1)+" kJ. So \u0394H = <b>"+fmtF(ans,1)+" kJ</b>.",{rev:0});
   }
-  var ansR=sfR(-f.val,3);
+  var ansR=-f.val;
   return numq("At "+tp+" \u00B0C and "+pr+" kPa, use Hess's law to calculate \u0394H for the target reaction:\n"+f.rev+"\nGiven:\n"+f.given+"\nGive your answer in kJ.",
     ansR,Math.max(0.015*Math.abs(ansR),1),
-    "First build the forward direction. "+f.steps+" That sum gives \u0394H = "+f.sum+" = "+iF(f.val)+" kJ for the forward reaction. The target reaction is exactly the reverse of that, and reversing a reaction changes the sign of \u0394H, so \u0394H(target) = -("+iF(f.val)+") = "+iF(-f.val)+" kJ. So \u0394H = <b>"+F3(ansR)+" kJ</b>.",{rev:1});
+    "First build the forward direction. "+f.steps+" That sum gives \u0394H = "+f.sum+" = "+fmtF(f.val,1)+" kJ for the forward reaction. The target reaction is exactly the reverse of that, and reversing a reaction changes the sign of \u0394H, so \u0394H(target) = -("+fmtF(f.val,1)+") = "+fmtF(-f.val,1)+" kJ. So \u0394H = <b>"+fmtF(ansR,1)+" kJ</b>.",{rev:1});
 });
 
 E("u3-712-bond-average",3,["7.12"],1,"var",varset([
@@ -2488,10 +2498,10 @@ E("u3-712-formation-solve",3,["7.12"],2,"gen",function(){
     nH2O=2;
     prodSum=nCO2*(-393.5)+nH2O*(-285.8);
     dhFuel=prodSum-dhComb;
-    ans=sfR(dhFuel,3);
+    ans=Math.round(dhFuel);
     tol=Math.max(0.015*Math.abs(ans),1);
     prompt="The complete combustion of methane follows "+eq+" with ΔH°comb = −890 kJ/mol. Given ΔH°f[CO₂(g)] = −393.5 kJ/mol and ΔH°f[H₂O(l)] = −285.8 kJ/mol (and ΔH°f[O₂(g)] = 0 kJ/mol), calculate the standard enthalpy of formation ΔH°f of methane, in kJ/mol.";
-    sol="Apply ΔH°rxn = ΣnΔH°f(products) − ΣnΔH°f(reactants):<br>−890 kJ/mol = [1(−393.5) + 2(−285.8)] − [ΔH°f(CH₄) + 2(0)]<br>−890 = "+fmtF(prodSum,1)+" − ΔH°f(CH₄)<br>ΔH°f(CH₄) = "+fmtF(prodSum,1)+" − (−890) = "+fmtF(dhFuel,1)+" kJ/mol. Rounded to three significant figures, ΔH°f = <b>"+F3(ans)+" kJ/mol</b>.";
+    sol="Apply ΔH°rxn = ΣnΔH°f(products) − ΣnΔH°f(reactants):<br>−890 kJ/mol = [1(−393.5) + 2(−285.8)] − [ΔH°f(CH₄) + 2(0)]<br>−890 = "+fmtF(prodSum,1)+" − ΔH°f(CH₄)<br>ΔH°f(CH₄) = "+fmtF(prodSum,1)+" − (−890) = "+fmtF(dhFuel,1)+" kJ/mol. Rounded to zero decimal places (the precision of ΔH°comb), ΔH°f = <b>"+ans+" kJ/mol</b>.";
   }else{
     fuel="ethanol";
     eq="C₂H₅OH(l) + 3 O₂(g) → 2 CO₂(g) + 3 H₂O(l)";
@@ -2500,10 +2510,10 @@ E("u3-712-formation-solve",3,["7.12"],2,"gen",function(){
     nH2O=3;
     prodSum=nCO2*(-393.5)+nH2O*(-285.8);
     dhFuel=prodSum-dhComb;
-    ans=sfR(dhFuel,3);
+    ans=Math.round(dhFuel);
     tol=Math.max(0.015*Math.abs(ans),1);
     prompt="The complete combustion of ethanol follows "+eq+" with ΔH°comb = −1367 kJ/mol. Given ΔH°f[CO₂(g)] = −393.5 kJ/mol and ΔH°f[H₂O(l)] = −285.8 kJ/mol (and ΔH°f[O₂(g)] = 0 kJ/mol), calculate the standard enthalpy of formation ΔH°f of liquid ethanol, in kJ/mol.";
-    sol="Apply ΔH°rxn = ΣnΔH°f(products) − ΣnΔH°f(reactants):<br>−1367 kJ/mol = [2(−393.5) + 3(−285.8)] − [ΔH°f(C₂H₅OH) + 3(0)]<br>−1367 = "+fmtF(prodSum,1)+" − ΔH°f(C₂H₅OH)<br>ΔH°f(C₂H₅OH) = "+fmtF(prodSum,1)+" − (−1367) = "+fmtF(dhFuel,1)+" kJ/mol. Rounded to three significant figures, ΔH°f = <b>"+F3(ans)+" kJ/mol</b>.";
+    sol="Apply ΔH°rxn = ΣnΔH°f(products) − ΣnΔH°f(reactants):<br>−1367 kJ/mol = [2(−393.5) + 3(−285.8)] − [ΔH°f(C₂H₅OH) + 3(0)]<br>−1367 = "+fmtF(prodSum,1)+" − ΔH°f(C₂H₅OH)<br>ΔH°f(C₂H₅OH) = "+fmtF(prodSum,1)+" − (−1367) = "+fmtF(dhFuel,1)+" kJ/mol. Rounded to zero decimal places (the precision of ΔH°comb), ΔH°f = <b>"+ans+" kJ/mol</b>.";
   }
   return numq(prompt,ans,tol,sol,{fuel:fuel,dhComb:dhComb,nCO2:nCO2,nH2O:nH2O,ans:ans});
 });
