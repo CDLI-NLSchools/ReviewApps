@@ -259,10 +259,11 @@ E("u1-52-particles-to-moles",1,["5.2"],2,"gen",function(){
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. Mass to moles to particles is the two-step conversion chain taught under 5.2, with the molar mass supplied in the stem; the length of the chain is not demand.
 // LEVELBASIS: u1-52-mass-to-particles=mass-to-moles-to-particles conversion chain; molar mass given in the stem
+// Sig-fig ruling Dec 7, 2026 (Jason): Avogadro's constant is treated as exact (infinite figures) and does not cap the key; the key sits at 4 figures, following the stem givens. The prompt's "for example 1.20e24" is a typing-format example only.
 E("u1-52-mass-to-particles",1,["5.2"],2,"gen",function(){
   var cps=[{f:"H\u2082O",m:2*CHEM_AM.H+CHEM_AM.O,p:"molecules"},{f:"CO\u2082",m:CHEM_AM.C+2*CHEM_AM.O,p:"molecules"},{f:"NH\u2083",m:CHEM_AM.N+3*CHEM_AM.H,p:"molecules"},{f:"CH\u2084",m:CHEM_AM.C+4*CHEM_AM.H,p:"molecules"},{f:"NaCl",m:CHEM_AM.Na+CHEM_AM.Cl,p:"formula units"},{f:"CaCO\u2083",m:CHEM_AM.Ca+CHEM_AM.C+3*CHEM_AM.O,p:"formula units"},{f:"Fe",m:CHEM_AM.Fe,p:"atoms"},{f:"Cu",m:CHEM_AM.Cu,p:"atoms"}];
-  var cp=pick(cps),nDrawn=ri(20,600)/100,mass=Math.round(nDrawn*cp.m*100)/100,n=mass/cp.m,ans=sfR(sfR(n,4)*CHEM_AV,3);
-  return numq("How many "+cp.p+" are in "+gF(mass)+" g of "+cp.f+"? Give your answer as a number in scientific notation, for example 1.20e24 (the molar mass of "+cp.f+" is "+fmtF(cp.m,2)+" g/mol).",ans,ans*0.02,"First change mass to moles: "+gF(mass)+" g / "+fmtF(cp.m,2)+" g/mol = "+iF(n)+" mol. Then multiply by the Avogadro constant: "+iF(n)+" \u00D7 \\(6.02 \\times 10^{23}\\) = <b>"+ans.toExponential(2)+" "+cp.p+"</b>.",{cp:cp.f,n:nDrawn});
+  var cp=pick(cps),nDrawn=ri(20,600)/100,mass=Math.round(nDrawn*cp.m*100)/100,n=mass/cp.m,ans=sfR(sfR(n,4)*CHEM_AV,4);
+  return numq("How many "+cp.p+" are in "+gF(mass)+" g of "+cp.f+"? Give your answer as a number in scientific notation, for example 1.20e24 (the molar mass of "+cp.f+" is "+fmtF(cp.m,2)+" g/mol).",ans,ans*0.02,"First change mass to moles: "+gF(mass)+" g / "+fmtF(cp.m,2)+" g/mol = "+iF(n)+" mol. Then multiply by the Avogadro constant: "+iF(n)+" \u00D7 \\(6.02 \\times 10^{23}\\) = <b>"+ans.toExponential(3)+" "+cp.p+"</b>.",{cp:cp.f,n:nDrawn});
 });
 
 E("u1-52-mass-to-volume-stp",1,["5.2"],2,"gen",function(){
