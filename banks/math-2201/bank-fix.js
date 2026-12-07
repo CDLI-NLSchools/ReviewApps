@@ -713,7 +713,7 @@ E("u3-solve-height",3,["4.3"],2,"gen",function(){
     later?t2:t1,0.011,
     "Set \\(h(t) = "+H+"\\), then divide by \\(-5\\) and factor: \\[\\begin{aligned} -5t^2 + "+b+"t + "+c0+" &= "+H+" \\\\ -5t^2 + "+b+"t + "+(c0-H)+" &= 0 \\\\ t^2 - "+(t1+t2)+"t + "+(t1*t2)+" &= 0 \\\\ (t - "+t1+")(t - "+t2+") &= 0 \\end{aligned}\\] The "+ctx[0]+" is at "+H+" m at \\(t = "+t1+"\\) s and \\(t = "+t2+"\\) s; the "+(later?"later":"earlier")+" time is <b>\\("+(later?t2:t1)+"\\) s</b>.",
     {t1:t1,t2:t2,H:H,later:later});
-  q.figure=trajSVG(-5,b,c0,{hline:H});
+  q.figure=trajSVG(-5,b,c0,{hline:H,grid:false,hlineLabel:true});
   return q;
 });
 E("u3-model-number",3,["4.3"],2,"var",varset([

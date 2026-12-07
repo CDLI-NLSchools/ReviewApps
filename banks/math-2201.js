@@ -65,12 +65,12 @@ function parSVG(a,b,c,o){
   function stepFor(s){return s<=13?1:(s<=32?2:(s<=75?5:10));}
   var out='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+(o.aria||"Graph of a parabola")+'">';
   var sx=stepFor(x1-x0),sy=stepFor(y1-y0),g;
-  for(g=Math.ceil(x0/sx)*sx;g<=x1+1e-9;g+=sx){
+  if(o.grid!==false)for(g=Math.ceil(x0/sx)*sx;g<=x1+1e-9;g+=sx){
     if(Math.abs(g)<1e-9)continue;
     out+='<line x1="'+fmt(X(g),1)+'" y1="'+mT+'" x2="'+fmt(X(g),1)+'" y2="'+(mT+ih)+'" stroke="#d8e2dc" stroke-width="1"/>';
     if(showVals)out+=_txt(X(g),mT+ih+13,_parNum(g),10.5,false);
   }
-  for(g=Math.ceil(y0/sy)*sy;g<=y1+1e-9;g+=sy){
+  if(o.grid!==false)for(g=Math.ceil(y0/sy)*sy;g<=y1+1e-9;g+=sy){
     if(Math.abs(g)<1e-9)continue;
     out+='<line x1="'+mL+'" y1="'+fmt(Y(g),1)+'" x2="'+(mL+iw)+'" y2="'+fmt(Y(g),1)+'" stroke="#d8e2dc" stroke-width="1"/>';
     if(showVals)out+=_txt(mL-5,Y(g),_parNum(g),10.5,false,"end");
@@ -83,8 +83,10 @@ function parSVG(a,b,c,o){
   if(showVals&&(x0<0&&x1>0)&&(y0<0&&y1>0))out+=_txt(X(0)-7,Y(0)+12,"0",10.5,false);
   if(o.vline!==undefined&&o.vline>x0&&o.vline<x1)
     out+='<line x1="'+fmt(X(o.vline),1)+'" y1="'+mT+'" x2="'+fmt(X(o.vline),1)+'" y2="'+(mT+ih)+'" stroke="'+FIG_ALT+'" stroke-width="1.5" stroke-dasharray="6 4"/>';
-  if(o.hline!==undefined&&o.hline>y0&&o.hline<y1)
+  if(o.hline!==undefined&&o.hline>y0&&o.hline<y1){
     out+='<line x1="'+mL+'" y1="'+fmt(Y(o.hline),1)+'" x2="'+(mL+iw)+'" y2="'+fmt(Y(o.hline),1)+'" stroke="'+FIG_ALT+'" stroke-width="1.5" stroke-dasharray="6 4"/>';
+    if(o.hlineLabel)out+=_txt(mL+iw-2,Y(o.hline)-6,"h = "+_parNum(o.hline),11.5,true,"end");
+  }
   var d="",pen=false,i,x,y;
   for(i=0;i<=90;i++){
     x=x0+(x1-x0)*i/90;y=f(x);
@@ -12540,7 +12542,7 @@ E("u3-solve-height",3,["4.3"],2,"gen",function(){
     later?t2:t1,0.011,
     "Set \\(h(t) = "+H+"\\), then divide by \\(-5\\) and factor: \\[\\begin{aligned} -5t^2 + "+b+"t + "+c0+" &= "+H+" \\\\ -5t^2 + "+b+"t + "+(c0-H)+" &= 0 \\\\ t^2 - "+(t1+t2)+"t + "+(t1*t2)+" &= 0 \\\\ (t - "+t1+")(t - "+t2+") &= 0 \\end{aligned}\\] The "+ctx[0]+" is at "+H+" m at \\(t = "+t1+"\\) s and \\(t = "+t2+"\\) s; the "+(later?"later":"earlier")+" time is <b>\\("+(later?t2:t1)+"\\) s</b>.",
     {t1:t1,t2:t2,H:H,later:later});
-  q.figure=trajSVG(-5,b,c0,{hline:H});
+  q.figure=trajSVG(-5,b,c0,{hline:H,grid:false,hlineLabel:true});
   return q;
 });
 E("u3-model-number",3,["4.3"],2,"var",varset([

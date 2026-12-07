@@ -59,12 +59,12 @@ function parSVG(a,b,c,o){
   function stepFor(s){return s<=13?1:(s<=32?2:(s<=75?5:10));}
   var out='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+(o.aria||"Graph of a parabola")+'">';
   var sx=stepFor(x1-x0),sy=stepFor(y1-y0),g;
-  for(g=Math.ceil(x0/sx)*sx;g<=x1+1e-9;g+=sx){
+  if(o.grid!==false)for(g=Math.ceil(x0/sx)*sx;g<=x1+1e-9;g+=sx){
     if(Math.abs(g)<1e-9)continue;
     out+='<line x1="'+fmt(X(g),1)+'" y1="'+mT+'" x2="'+fmt(X(g),1)+'" y2="'+(mT+ih)+'" stroke="#d8e2dc" stroke-width="1"/>';
     if(showVals)out+=_txt(X(g),mT+ih+13,_parNum(g),10.5,false);
   }
-  for(g=Math.ceil(y0/sy)*sy;g<=y1+1e-9;g+=sy){
+  if(o.grid!==false)for(g=Math.ceil(y0/sy)*sy;g<=y1+1e-9;g+=sy){
     if(Math.abs(g)<1e-9)continue;
     out+='<line x1="'+mL+'" y1="'+fmt(Y(g),1)+'" x2="'+(mL+iw)+'" y2="'+fmt(Y(g),1)+'" stroke="#d8e2dc" stroke-width="1"/>';
     if(showVals)out+=_txt(mL-5,Y(g),_parNum(g),10.5,false,"end");
@@ -77,8 +77,10 @@ function parSVG(a,b,c,o){
   if(showVals&&(x0<0&&x1>0)&&(y0<0&&y1>0))out+=_txt(X(0)-7,Y(0)+12,"0",10.5,false);
   if(o.vline!==undefined&&o.vline>x0&&o.vline<x1)
     out+='<line x1="'+fmt(X(o.vline),1)+'" y1="'+mT+'" x2="'+fmt(X(o.vline),1)+'" y2="'+(mT+ih)+'" stroke="'+FIG_ALT+'" stroke-width="1.5" stroke-dasharray="6 4"/>';
-  if(o.hline!==undefined&&o.hline>y0&&o.hline<y1)
+  if(o.hline!==undefined&&o.hline>y0&&o.hline<y1){
     out+='<line x1="'+mL+'" y1="'+fmt(Y(o.hline),1)+'" x2="'+(mL+iw)+'" y2="'+fmt(Y(o.hline),1)+'" stroke="'+FIG_ALT+'" stroke-width="1.5" stroke-dasharray="6 4"/>';
+    if(o.hlineLabel)out+=_txt(mL+iw-2,Y(o.hline)-6,"h = "+_parNum(o.hline),11.5,true,"end");
+  }
   var d="",pen=false,i,x,y;
   for(i=0;i<=90;i++){
     x=x0+(x1-x0)*i/90;y=f(x);
@@ -135,6 +137,40 @@ function parPanelsSVG(panels){
     }
     out+='<path d="'+d+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
     out+=_txt(ox+pw/2,ph+13,p.caption,11,true);
+  });
+  return out+'</svg>';
+}
+/* Class B build (November 22, 2026): comparison panels for rate
+   graphs, first-quadrant straight or curved lines in a row, in the
+   parPanelsSVG style. Each panel is {caption, xLab, yLab, xMax,
+   yMax, pts} and draws the polyline through pts on axes running
+   from 0 to xMax and 0 to yMax, with the two axis titles and the
+   two maximum values labelled. Bank-local to Math 2201. */
+function ratePanelsSVG(panels){
+  var n=panels.length,pw=168,gap=10,W=n*pw+(n-1)*gap,ph=168,H=ph+24;
+  var out='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rate graphs compared side by side">';
+  panels.forEach(function(p,idx){
+    var ox=idx*(pw+gap),mL=30,mR=8,mT=10,iw=pw-mL-mR,ih=ph-mT-30;
+    var axisY=mT+ih;
+    function X(x){return ox+mL+(x/p.xMax)*iw;}
+    function Y(y){return mT+ih-(y/p.yMax)*ih;}
+    out+='<rect x="'+ox+'" y="0" width="'+pw+'" height="'+ph+'" fill="none" stroke="#c9d4cd"/>';
+    out+='<line x1="'+(ox+mL)+'" y1="'+mT+'" x2="'+(ox+mL)+'" y2="'+axisY+'" stroke="'+FIG_INK+'" stroke-width="1.4"/>';
+    out+='<line x1="'+(ox+mL)+'" y1="'+axisY+'" x2="'+(ox+mL+iw)+'" y2="'+axisY+'" stroke="'+FIG_INK+'" stroke-width="1.4"/>';
+    out+='<polygon points="'+(ox+mL+iw)+','+axisY+' '+(ox+mL+iw-7)+','+(axisY-3)+' '+(ox+mL+iw-7)+','+(axisY+3)+'" fill="'+FIG_INK+'"/>';
+    out+='<polygon points="'+(ox+mL)+','+mT+' '+(ox+mL-3)+','+(mT+7)+' '+(ox+mL+3)+','+(mT+7)+'" fill="'+FIG_INK+'"/>';
+    out+=_txt(ox+mL-4,mT+4,""+p.yMax,9.5,false,"end");
+    out+=_txt(ox+mL+iw,axisY+11,""+p.xMax,9.5,false,"end");
+    out+='<text x="'+(ox+11)+'" y="'+fmt(mT+ih/2,1)+'" font-size="9.5" fill="'+FIG_INK+'" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 '+(ox+11)+' '+fmt(mT+ih/2,1)+')">'+p.yLab+'</text>';
+    out+=_txt(ox+mL+iw/2,axisY+22,p.xLab,9.5,false,"middle");
+    var d="",i;
+    for(i=0;i<p.pts.length;i++){
+      d+=(i?"L":"M")+fmt(X(p.pts[i][0]),1)+" "+fmt(Y(p.pts[i][1]),1);
+    }
+    out+='<path d="'+d+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
+    var lp=p.pts[p.pts.length-1];
+    out+='<circle cx="'+fmt(X(lp[0]),1)+'" cy="'+fmt(Y(lp[1]),1)+'" r="3" fill="'+FIG_ACC+'" stroke="#ffffff" stroke-width="1.1"/>';
+    out+=_txt(ox+pw/2,ph+14,p.caption,11,true);
   });
   return out+'</svg>';
 }
