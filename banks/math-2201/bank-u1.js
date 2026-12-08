@@ -50,7 +50,7 @@ E("u1-sine-angle",1,["7.2"],1,"gen",function(){
   var L1=tri.n.charAt(0),L2=tri.n.charAt(1),l1=L1.toLowerCase(),l2=L2.toLowerCase();
   var q = numq("In \\(\\triangle "+tri.n+"\\), \\(\\angle "+L1+" = "+A+"^\\circ\\), side \\("+l1+" = "+a+"\\text{ "+tri.u+"}\\) (opposite \\(\\angle "+L1+"\\)), and side \\("+l2+" = "+fmt(b,1)+"\\text{ "+tri.u+"}\\). Find \\(\\angle "+L2+"\\), to the nearest degree.",
     Brev,1.1,"Sine law: \\(\\sin "+L2+" = \\frac{"+l2+" \\sin "+L1+"}{"+l1+"} = \\frac{"+fmt(b,1)+" \\times \\sin "+A+"^\\circ}{"+a+"} \\approx "+fmt(b*Math.sin(A*Math.PI/180)/a,4)+"\\). So \\(\\angle "+L2+" = \\sin^{-1}("+fmt(b*Math.sin(A*Math.PI/180)/a,4)+") \\approx \\)<b>\\("+Brev+"^\\circ\\)</b> (the triangle is acute).",{A:A,a:a,b:b,Brev:Brev});
-  q.figure = triSVG(a, b, (function(){var Bx=Math.asin(Math.min(1,b*Math.sin(A*Math.PI/180)/a))*180/Math.PI;return a*Math.sin((180-A-Bx)*Math.PI/180)/Math.sin(A*Math.PI/180);})(), {L:[L1,L2,tri.n.charAt(2)], ang:[A+"°","?",null], side:[a+" "+tri.u, fmt(b,1)+" "+tri.u, null]});
+  q.figure = triSVG(a, b, (function(){var Bx=Math.asin(Math.min(1,b*Math.sin(A*Math.PI/180)/a))*180/Math.PI;return a*Math.sin((180-A-Bx)*Math.PI/180)/Math.sin(A*Math.PI/180);})(), {L:[L1,L2,tri.n.charAt(2)], ang:[A+"°","?",null], side:[a+" "+tri.u, fmt(b,1)+" "+tri.u, null],nora:true});
   return q;
 });
 E("u1-cosine-side",1,["7.2"],1,"gen",function(){
@@ -1114,7 +1114,7 @@ E("u1-sail-angle",1,["7.2"],1,"gen",function(){
     Math.round(Brev),0.51,
     "Use the sine law and pair each edge with its opposite angle: \\(\\frac{\\sin B}{"+fmt(b,1)+"} = \\frac{\\sin "+A+"^\\circ}{"+a+"}\\), so \\(\\sin B = \\frac{"+fmt(b,1)+" \\times \\sin "+A+"^\\circ}{"+a+"} \\approx "+fmt(b*Math.sin(rd(A))/a,4)+"\\). Then \\(\\angle B = \\sin^{-1}("+fmt(b*Math.sin(rd(A))/a,4)+") \\approx \\)<b>\\("+Math.round(Brev)+"^\\circ\\)</b>. The sail is drawn with \\(\\angle B\\) acute, so the acute value is the one that fits.",
     {A:A,a:a,b:b,Brev:Brev,rot:rot});
-  q.figure=triRotSVG(a,b,c,{L:["A","B","C"],ang:[A+"°","?",null],side:[a+" m",fmt(b,1)+" m",null],rot:rot});
+  q.figure=triRotSVG(a,b,c,{L:["A","B","C"],ang:[A+"°","?",null],side:[a+" m",fmt(b,1)+" m",null],rot:rot,nora:true});
   return q;
 });
 E("u1-survey-baseline",1,["7.2"],1,"gen",function(){
@@ -1271,7 +1271,7 @@ E("u1-raft-crossing",1,["7.2"],2,"gen",function(){
     Math.round(Brev),0.51,
     "Use the sine law with the known pair \\(a\\) and \\(\\angle A\\): \\(\\frac{\\sin B}{"+b+"} = \\frac{\\sin "+A+"^\\circ}{"+fmt(a,1)+"}\\), so \\(\\sin B = \\frac{"+b+" \\times \\sin "+A+"^\\circ}{"+fmt(a,1)+"} \\approx "+fmt(b*Math.sin(rd(A))/a,4)+"\\). Then \\(\\angle B = \\sin^{-1}("+fmt(b*Math.sin(rd(A))/a,4)+") \\approx \\)<b>\\("+Math.round(Brev)+"^\\circ\\)</b>. Since \\(a > b\\), the supplement of this value cannot fit with \\(\\angle A\\), so this is the only possible value.",
     {A:A,a:a,b:b,Brev:Brev,rot:rot});
-  q.figure=triRotSVG(a,b,c,{L:["A","B","C"],ang:[A+"°","?",null],side:[fmt(a,1)+" m",b+" m",null],rot:rot});
+  q.figure=triRotSVG(a,b,c,{L:["A","B","C"],ang:[A+"°","?",null],side:[fmt(a,1)+" m",b+" m",null],rot:rot,nora:true});
   return q;
 });
 E("u1-harbour-second-side",1,["7.2"],2,"gen",function(){
@@ -1376,7 +1376,7 @@ E("u1-meadow-angle",1,["7.2"],2,"gen",function(){
     Math.round(Brev),0.51,
     "Use the sine law with the known pair \\(a\\) and \\(\\angle A\\): \\(\\frac{\\sin B}{"+b+"} = \\frac{\\sin "+A+"^\\circ}{"+fmt(a,1)+"}\\), so \\(\\sin B = \\frac{"+b+" \\times \\sin "+A+"^\\circ}{"+fmt(a,1)+"} \\approx "+fmt(b*Math.sin(rd(A))/a,4)+"\\). The inverse sine gives an acute value, and the diagram shows \\(\\angle B\\) acute (its supplement would not match the drawn shape), so \\(\\angle B \\approx \\)<b>\\("+Math.round(Brev)+"^\\circ\\)</b>.",
     {A:A,a:a,b:b,Brev:Brev,rot:rot});
-  q.figure=triRotSVG(a,b,c,{L:["A","B","C"],ang:[A+"°","?",null],side:[fmt(a,1)+" m",b+" m",null],rot:rot});
+  q.figure=triRotSVG(a,b,c,{L:["A","B","C"],ang:[A+"°","?",null],side:[fmt(a,1)+" m",b+" m",null],rot:rot,nora:true});
   return q;
 });
 // Level 3 audit Nov 29, 2026: retagged 3 to 2. The stem announces the two positions and names which one to take; what remains is the taught sine-law chain.
@@ -1405,7 +1405,7 @@ E("u1-regatta-choice",1,["7.2"],2,"gen",function(){
     Math.round(csel*10)/10,0.06,
     "Start with the sine law: \\(\\sin B = \\frac{"+b+" \\times \\sin "+A+"^\\circ}{"+fmt(a,1)+"} \\approx "+fmt(b*Math.sin(rd(A))/a,4)+"\\), which gives two candidates, \\(\\angle B \\approx "+fmt(B1,1)+"^\\circ\\) or its supplement \\(\\angle B \\approx "+fmt(B2,1)+"^\\circ\\) (this is the ambiguous case, since the height \\(h = "+b+" \\sin "+A+"^\\circ \\approx "+fmt(b*Math.sin(rd(A)),1)+"\\text{ m}\\) is less than \\(a\\), and \\(a\\) is less than \\(b\\)). The course uses the "+(larger?"larger":"smaller")+" value, \\(\\angle B \\approx "+fmt(selB,1)+"^\\circ\\), so \\(\\angle C = 180^\\circ - "+A+"^\\circ - "+fmt(selB,1)+"^\\circ \\approx "+fmt(Csel,1)+"^\\circ\\). The sine law then gives \\(c = \\frac{"+fmt(a,1)+" \\times \\sin "+fmt(Csel,1)+"^\\circ}{\\sin "+A+"^\\circ} \\approx \\)<b>\\("+fmt(csel,1)+"\\text{ m}\\)</b>.",
     {A:A,a:a,b:b,B1:B1,B2:B2,selB:selB,larger:larger,rot:rot});
-  q.figure=triRotSVG(a,b,csel,{L:["A","B","C"],ang:[A+"°","?",null],side:[fmt(a,1)+" m",b+" m","?"],rot:rot});
+  q.figure=triRotSVG(a,b,csel,{L:["A","B","C"],ang:[A+"°","?",null],side:[fmt(a,1)+" m",b+" m","?"],rot:rot,nora:true});
   return q;
 });
 E("u1-perimeter-angles",1,["7.2"],3,"gen",function(){

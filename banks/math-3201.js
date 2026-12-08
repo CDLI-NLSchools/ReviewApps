@@ -7131,7 +7131,7 @@ E("u3-pk-sine-law-angle",3,["7.1"],2,"gen",function(){
     ans,0.51,
     "Side AC is opposite angle B and side BC is opposite angle A, so the sine law pairs them: \\[ \\begin{aligned} \\sin x &= "+FR(u7f1(b)+" \\sin "+A+"^\\circ",a)+" \\\\ &\\approx "+fmt(sVal,4)+" \\\\ x &= \\sin^{-1}("+fmt(sVal,4)+") \\\\ &\\approx "+ans+"^\\circ \\end{aligned} \\] The measure of angle B is <b>\\("+ans+"^\\circ\\)</b>.",
     {A:A,a:a,b:b,ans:ans});
-  q.figure=triSVG(a,b,cLen,{L:["A","B","C"],ang:[A+"°","?",null],side:[a+" cm",u7f1(b)+" cm",null]});
+  q.figure=triSVG(a,b,cLen,{L:["A","B","C"],ang:[A+"°","?",null],side:[a+" cm",u7f1(b)+" cm",null],nora:true});
   return q;
 });
 // LEVELBASIS: u3-pk-cosine-law-side=one cued step

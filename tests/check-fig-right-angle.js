@@ -36,6 +36,17 @@
         "Is it a right triangle?" entries (the mark, or its absence, is
         the answer), entries asking for the measure of the angle at the
         vertex that would be marked, and the rightness-claim entry.
+        A second follow-up ruling the same day extends suppression to
+        the sine-law family (u1-sine-angle, u1-sail-angle,
+        u1-meadow-angle, u1-raft-crossing and u1-regatta-choice in
+        math-2201, u3-pk-sine-law-angle in math-3201, u1-sine-law in
+        math-2200, and mode 1 of u9-mixed-wide in math-3202): there the
+        mark can land on the unasked third angle, and with one given
+        angle in the stem the asked angle falls out of the angle sum
+        instead of the sine law. The end-to-end section generates 400
+        instances of each of those entries too (mode 1 only for
+        u9-mixed-wide; its other modes keep their standing behaviour)
+        and asserts mark-free figures.
         Unit assertions cover nora true / index / array and its
         interaction with o.ra; the end-to-end section generates 400
         instances of every suppressed entry and asserts no figure
@@ -188,7 +199,9 @@ function isTriDrawFamily(svg) {
     "math-1201:u7-pk-is-right",
     "math-8:u1-is-right", "math-8:u1-right-test-decide", "math-8:u8-pk-angle-chain",
     "math-2201:u8-triangle-sum", "math-2201:u8-exterior", "math-2201:u8-isosceles-angles",
-    "math-2201:u1-cosine-largest-angle"
+    "math-2201:u1-cosine-largest-angle",
+    "math-2201:u1-sine-angle", "math-2201:u1-sail-angle", "math-2201:u1-meadow-angle",
+    "math-2201:u1-raft-crossing", "math-2201:u1-regatta-choice"
   ]);
   const courses = ["math-2201", "math-1201", "math-8", "math-3200", "math-9"];
   let totRight = 0, totNot = 0, totGrey = 0, totExcluded = 0, totSupp = 0, mismatches = 0;
@@ -282,6 +295,26 @@ function isTriDrawFamily(svg) {
     const angleMode = rows.filter(r => /Determine the measure of angle A/.test(r.p));
     ok(angleMode.length >= 50, "suppression: math-2200 u1-cosine-law angle mode sampled (" + angleMode.length + "/400 instances)");
     ok(angleMode.filter(r => hasMark(r.f)).length === 0, "suppression: math-2200 u1-cosine-law angle mode is mark-free (" + angleMode.filter(r => hasMark(r.f)).length + " marked)");
+    d.window.close();
+  }
+  /* Sine-law family (second follow-up ruling, Dec 8, 2026): the mark
+     can land on the unasked third angle, letting the asked angle fall
+     out of the angle sum instead of the sine law. Whole figures are
+     suppressed, so no vertex carries a mark. */
+  await checkZero("math-2201", "u1-sine-angle", dom);
+  await checkZero("math-2201", "u1-sail-angle", dom);
+  await checkZero("math-2201", "u1-meadow-angle", dom);
+  await checkZero("math-2201", "u1-raft-crossing", dom);
+  await checkZero("math-2201", "u1-regatta-choice", dom);
+  await checkZero("math-3201", "u3-pk-sine-law-angle");
+  await checkZero("math-2200", "u1-sine-law");
+  {
+    const d = await boot(FILE, "course=math-3202");
+    const rows = genRows(d, "u9-mixed-wide", 400);
+    const sineMode = rows.filter(r => /What is angle B, to the nearest degree\?/.test(r.p));
+    ok(sineMode.length >= 30, "suppression: math-3202 u9-mixed-wide sine-angle mode (mode 1) sampled (" + sineMode.length + "/400 instances)");
+    ok(sineMode.every(r => r.f.indexOf('<polygon class="tri"') >= 0), "suppression: math-3202 u9-mixed-wide mode 1 still draws triangle figures (" + sineMode.filter(r => r.f.indexOf('<polygon class="tri"') >= 0).length + "/" + sineMode.length + " instances)");
+    ok(sineMode.filter(r => hasMark(r.f)).length === 0, "suppression: math-3202 u9-mixed-wide mode 1 is mark-free (" + sineMode.filter(r => hasMark(r.f)).length + " marked)");
     d.window.close();
   }
 

@@ -393,7 +393,7 @@ E("u9-mixed-wide", 9, ["5.1","5.2","5.3"], 2, "gen", function(){
     var q2=mcq("In triangle ABC, angle A is \\("+A2+"^\\circ\\), side \\(a\\) is "+a2+" m and side \\(b\\) is "+b2+" m. What is angle B, to the nearest degree?",
       {t:String(cv2), fb:"Yes: the sine law with the known pair a and A."}, dists2,
       "Use the sine law. \\[ \\begin{aligned} \\frac{\\sin B}{"+b2+"} &= \\frac{\\sin "+A2+"^\\circ}{"+a2+"} \\\\ B &= "+cv2+"^\\circ \\end{aligned} \\] The answer is <b>"+cv2+" degrees</b>.", {mode:"wide-sine-angle", A:A2, a:a2, b:b2});
-    q2.figure=u9fig(a2,b2,c2,[String(a2),String(b2),""],[""+A2+"°","?",""]);
+    q2.figure=u9fig(a2,b2,c2,[String(a2),String(b2),""],[""+A2+"°","?",""],null,true);
     return q2;
   }
   if(mode===2){
