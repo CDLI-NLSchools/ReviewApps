@@ -289,6 +289,33 @@ function triLayout(a,b,c){var Cx=(b*b+c*c-a*a)/(2*c);return [[0,0],[c,0],[Cx,Mat
 function triDraw(P,o){
   var G=[(P[0][0]+P[1][0]+P[2][0])/3,(P[0][1]+P[1][1]+P[2][1])/3],out="";
   out+='<polygon class="tri" points="'+P.map(function(p){return fmt(p[0],1)+","+fmt(p[1],1);}).join(" ")+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  /* Right-angle marks (Dec 8, 2026, Jason's ruling): a vertex whose two
+     drawn sides are perpendicular gets the standard small square inside
+     the triangle. Detection is geometric, on the drawn points: layout,
+     rotation and _fit are all similarity transforms, so a right angle in
+     the source geometry is still a right angle on screen. The test is
+     the cosine at the vertex (the dot of the two side unit vectors).
+     Exact right triangles land within about 1e-6 of zero even after the
+     angle builders' sine arithmetic, and side lengths rounded to two
+     decimals land within about 0.006, so the 0.01 tolerance (about 0.6
+     degrees) absorbs rounding in the source numbers, while an angle a
+     full degree off right (cosine about 0.017) still reads as not right.
+     A caller may also force a mark with o.ra set to a vertex index (or
+     an array of indices); the geometric test runs regardless, because a
+     spec can lag the sides it describes. The square's leg is about 11
+     units, capped at a fifth of the shorter adjacent side so a small
+     triangle is not overwhelmed. */
+  var raMark={};
+  if(o.ra!==undefined&&o.ra!==null){(Array.isArray(o.ra)?o.ra:[o.ra]).forEach(function(ix){raMark[ix]=1;});}
+  for(var ri=0;ri<3;ri++){
+    var RV=P[ri],r1=_vsub(P[(ri+1)%3],RV),r2=_vsub(P[(ri+2)%3],RV),l1=_vlen(r1),l2=_vlen(r2);
+    if(!(l1>0&&l2>0))continue;
+    if(Math.abs((r1[0]*r2[0]+r1[1]*r2[1])/(l1*l2))<0.01)raMark[ri]=1;
+    if(!raMark[ri])continue;
+    var s=Math.min(11,0.2*Math.min(l1,l2)),u1=[r1[0]/l1,r1[1]/l1],u2=[r2[0]/l2,r2[1]/l2];
+    var q1=[RV[0]+u1[0]*s,RV[1]+u1[1]*s],q2=[RV[0]+(u1[0]+u2[0])*s,RV[1]+(u1[1]+u2[1])*s],q3=[RV[0]+u2[0]*s,RV[1]+u2[1]*s];
+    out+='<polyline class="ra" points="'+fmt(q1[0],1)+","+fmt(q1[1],1)+" "+fmt(q2[0],1)+","+fmt(q2[1],1)+" "+fmt(q3[0],1)+","+fmt(q3[1],1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="1.5"/>';
+  }
   var seg=[[1,2],[2,0],[0,1]];
   for(var i=0;i<3;i++){
     var M=[(P[seg[i][0]][0]+P[seg[i][1]][0])/2,(P[seg[i][0]][1]+P[seg[i][1]][1])/2];
