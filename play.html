@@ -1497,7 +1497,10 @@ function reportCompletion(score) { /* no-op in the pilot */ }
    label, the cluster ids in order, one verdict column per
    cluster, and a detail line. With no class ID nothing posts:
    the independent route never depends on the teacher door. */
-var READY_FORM = { url: "", fields: null };
+var READY_FORM = {
+  url: "https://docs.google.com/forms/d/e/1FAIpQLSfNdWd9gu-5wQxUU-TySiowpgjPAiLyxrexWgnlFQhTa1v8zg/formResponse",
+  fields: { course: "entry.1381704099", unit: "entry.1809846445", set: "entry.56805203", classId: "entry.2013604380", label: "entry.697647427", clusters: "entry.2031968609", v1: "entry.97106349", v2: "entry.1568409048", v3: "entry.593502654", v4: "entry.1063225920", v5: "entry.1333246139", v6: "entry.5653931", detail: "entry.1200333629" }
+};
 var READY_VERDICT_WORD = { solid: "Solid", partly: "Partly", notyet: "Not yet", notenough: "Not enough evidence" };
 function readyInfoFor(items) {
   if (!items || !items.length) return null;
