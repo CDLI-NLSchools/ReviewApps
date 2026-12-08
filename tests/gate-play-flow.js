@@ -89,6 +89,7 @@ function waitFor(fn, ms, label) {
     const E = s => w.eval(s);
     ok(/2201/.test(d.getElementById("pCourse").textContent), "header names the course", d.getElementById("pCourse").textContent);
     ok(d.getElementById("pProgText").textContent === "Question 1 of 17", "progress reads Question 1 of 17", d.getElementById("pProgText").textContent);
+    ok(!!d.getElementById("pSolBtn"), "question 1 solution button is present on a fresh set load, before any attempt");
     ok(d.getElementById("pSolBtn").disabled === true, "solution button disabled before the first attempt");
     E("window.__rc=null; reportCompletion=function(s){window.__rc=s;};");
 

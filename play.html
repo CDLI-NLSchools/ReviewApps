@@ -1809,7 +1809,13 @@ function wireQuestion(q, st) {
   }
   $("pCheck").addEventListener("click", playCheck);
   var hb = $("pHint"); if (hb) hb.addEventListener("click", playHint);
-  $("pSolBtn").addEventListener("click", playToggleSolution);
+  /* The solution button's locked state is set from the question
+     state here, on every render, the first included: present but
+     disabled until the first attempt on the question (December 2,
+     2026 ruling), exactly as recordResult later unlocks it. */
+  var sb = $("pSolBtn");
+  sb.addEventListener("click", playToggleSolution);
+  sb.disabled = !st.solUnlocked;
   Array.prototype.forEach.call(stage.querySelectorAll("[data-rate]"), function (b) {
     b.addEventListener("click", function () { playRate(b.getAttribute("data-rate")); });
   });
