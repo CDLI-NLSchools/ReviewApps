@@ -1,0 +1,2101 @@
+<!DOCTYPE html>
+<!--
+  Review Apps set player (play.html). Hand-maintained standalone
+  page, in the pattern of sort.html, cycle.html and game.html; it
+  is NOT part of build-shell.py and index.html is not touched by
+  it. Built December 8, 2026 for the Retrieval Opener pilot (see
+  Retrieval-Opener-Player-Scope-2026-12-08.md in the Math 2201
+  shell goal).
+
+  What it does: plays one Review Apps set, one question at a
+  time, with the app's own checking, feedback, worked solutions
+  and self-assessment. The set engine (question chassis, bank
+  registration, and the functions marked "ported from index.html"
+  in the source) is the shell's own code carried over verbatim,
+  so a set rebuilds here exactly as it rebuilds in the app: same
+  bank entries, same variant instances, same option order. Only
+  the one bank file for the set's course is loaded.
+
+  Addressing: play.html?set=CODE (or ?codeopen=CODE, the app's
+  short link parameter), where CODE is a six character set code
+  from the Review Apps share box. The code resolves through the
+  set registry (the snapshot code-registry.json beside this page
+  and the registry sheet, in parallel, first hit wins), exactly
+  as a code opened in the app resolves. A full share link pasted
+  into the code box on the landing screen works too. Both
+  address kinds play: exact sets (token addresses) and settings
+  plus seed addresses, which deal their seeded set. Sheet and
+  exam sets open as practice, the same conversion the app makes
+  for a set opened by code.
+
+  Embedding and height: the player is built to sit in an iframe
+  in a Brightspace shell page. After every render it posts its
+  content height to the parent window:
+      { type: "ra-play-height", height: <pixels> }
+  A shell page carries a small listener like this beside the
+  iframe (give the iframe whatever id the page uses):
+      <script>
+      window.addEventListener("message", function (ev) {
+        var d = ev.data;
+        if (!d || d.type !== "ra-play-height") return;
+        var f = document.getElementById("playFrame");
+        if (f) f.style.height = (d.height + 2) + "px";
+      });
+      </script>
+  With no listener the page still works at a fixed iframe
+  height: the frame scrolls and the player scrolls with it.
+
+  Completion: the player reports nothing anywhere in the pilot.
+  reportCompletion(score) in the page script is the single hook
+  a later SCORM wrapper calls; for now it does nothing.
+
+  Privacy: no student data leaves the browser. The only network
+  calls are the registry reads, the one bank file, and the
+  GoatCounter pageview the other standalone pages send.
+-->
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review Apps: Set Player</title>
+<link rel="icon" href="favicon.jpg">
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>
+  :root{--ink:#1c2b26;--accent:#2e7d4f;--accent-dark:#256b43;--line:#d5ddd9;--soft:#f4f7f5;--bad:#b3261e;--ok:#1e7d46;}
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.45;}
+  .wrap{max-width:720px;margin:0 auto;padding:14px 16px 22px;}
+  .pcourse{font-size:1.25rem;font-weight:700;}
+  .pset{color:#52617a;font-size:.92rem;margin-top:2px;min-height:1.2em;}
+  .scoreline{font-weight:600;margin:10px 0 4px;}
+  .track{height:6px;background:#e3eae6;border-radius:3px;overflow:hidden;margin-top:6px;}
+  #pProgBar{height:100%;background:var(--accent);width:0;transition:width .25s ease;}
+  #pProgText{font-size:.92rem;color:#52617a;margin-top:10px;}
+  .qcard{border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px;background:#fff;}
+  .qcard h3{margin:2px 0 8px;}
+  .qhead{margin-bottom:8px;}
+  .tag{display:inline-block;background:#eef2f7;color:#31435f;border-radius:999px;padding:1px 8px;font-size:.78rem;margin-left:4px;vertical-align:middle;}
+  .tag.lvl{background:#e7f2ea;color:#256b43;}
+  .tag.enr{background:#fdf3e0;color:#7a5200;}
+  .tag.cpt{background:#f3e8fd;color:#5b2a86;}
+  .tag.pk{background:#e8f0fe;color:#2b4a7a;}
+  .prompt{font-size:1.05rem;line-height:1.55;}
+  .fig{margin:10px 0;overflow-x:auto;}
+  .fig svg{max-width:100%;height:auto;}
+  .opts label{display:block;border:1px solid #c9d4ce;border-radius:8px;padding:9px 12px;margin:8px 0;cursor:pointer;}
+  .opts label:hover{border-color:var(--accent);}
+  .opts input{margin-right:6px;}
+  .ans{font:inherit;padding:8px 10px;border:1px solid #c9d4ce;border-radius:8px;width:min(340px,100%);}
+  textarea.ans{width:100%;}
+  .hint{color:#52617a;font-size:.9rem;}
+  button{font:inherit;background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:8px;padding:9px 16px;cursor:pointer;min-height:42px;}
+  button:hover{background:var(--accent-dark);}
+  button.alt{background:#fff;color:var(--ink);border-color:#aeb9c9;}
+  button.alt:hover{background:var(--soft);}
+  button:disabled{opacity:.45;cursor:not-allowed;}
+  button.rated{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .qbtns{margin:12px 0 0;}
+  .fb{display:none;margin-top:12px;}
+  .fb.show{display:block;}
+  .fb .ok{color:var(--ok);font-weight:700;}
+  .fb .notyet,.notyet{color:var(--bad);font-weight:700;}
+  .fbtext{margin-top:8px;}
+  .fbtext:empty{display:none;}
+  .hintbox{background:#fdf6e0;border:1px solid #e3d9ae;border-radius:8px;padding:10px 12px;margin-top:12px;}
+  .sol{display:none;background:var(--soft);border-left:4px solid var(--accent);border-radius:6px;padding:10px 12px;margin-top:12px;}
+  .sol.show{display:block;}
+  .selfrate{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;}
+  .srlead{margin:2px 0 8px;}
+  .thinNote{background:#fdf6e0;border:1px solid #e3d9ae;border-radius:8px;padding:10px 12px;}
+  nav#pNav{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px;}
+  nav#pNav[hidden]{display:none;}
+  #pCodeIn{font:inherit;padding:9px 12px;border:1px solid #c9d4ce;border-radius:8px;width:min(280px,100%);text-transform:uppercase;}
+  .summarybox ul{margin:6px 0 10px;padding-left:20px;}
+  .katex{font-size:1.04em;}
+</style>
+</head>
+<body>
+
+<div class="wrap" id="playWrap">
+  <header id="pHead" hidden>
+    <div class="pcourse" id="pCourse"></div>
+    <div class="pset" id="pSetLine"></div>
+    <p class="scoreline" id="pScore" role="status"></p>
+  </header>
+  <div id="pProgWrap" hidden>
+    <div id="pProgText"></div>
+    <div class="track"><div id="pProgBar"></div></div>
+  </div>
+  <main id="pStage"></main>
+  <nav id="pNav" hidden>
+    <button type="button" class="alt" id="pBack">Back</button>
+    <button type="button" id="pNext">Next</button>
+  </nav>
+</div>
+<!--
+  Settings mirror shim: the shell's pkIncluded() reads the prior
+  knowledge row of the picker form. On a cold code open that row
+  is never refreshed after the set address applies, so it stays
+  hidden and prior knowledge stays out of the draw (see
+  playSettings in the page script). This hidden row gives the
+  ported function the same DOM the app presents at deal time.
+-->
+<div id="pkInRow" hidden><label><input type="checkbox" id="pkInChk"> Include prior knowledge questions</label></div>
+<script src="katex/katex.min.js"></script>
+<script src="katex/contrib/auto-render.min.js"></script>
+<script src="courses.js"></script>
+<script>
+
+"use strict";
+/* ============ helpers ============ */
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function rf(a,b){return a+Math.random()*(b-a);}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+/* ===== Seeded randomness =====
+   withSeed(seed, fn) swaps Math.random for a mulberry32 PRNG seeded from a
+   hash of the seed string for the duration of one synchronous draw, so a
+   teacher seed reproduces the identical set (entries, values, order) for
+   every student. With no seed, Math.random is left untouched and behaviour
+   is the usual random draw. */
+function hashSeedStr(str){var h1=0xdeadbeef,h2=0x41c6ce57;for(var i=0;i<str.length;i++){var ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (h2>>>0)*4294967296+(h1>>>0);}
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function withSeed(seed,fn){if(!seed)return fn();var orig=Math.random;Math.random=mulberry32(hashSeedStr(String(seed))%4294967296);try{return fn();}finally{Math.random=orig;}}
+var sessionSeed="";var _suppressSeedOnce=false;
+function activeSeed(s){if(_suppressSeedOnce){_suppressSeedOnce=false;return "";}return (s&&s.seed)?s.seed:"";}
+function sum(a){return a.reduce(function(s,n){return s+n;},0);}
+function mean(a){return sum(a)/a.length;}
+function sorted(a){return a.slice().sort(function(x,y){return x-y;});}
+function median(a){var s=sorted(a),m=Math.floor(s.length/2);return s.length%2?s[m]:(s[m-1]+s[m])/2;}
+function modes(a){var f={},mx=0,i;for(i=0;i<a.length;i++){f[a[i]]=(f[a[i]]||0)+1;if(f[a[i]]>mx)mx=f[a[i]];}if(mx<=1)return[];return Object.keys(f).filter(function(k){return f[k]===mx;}).map(Number).sort(function(x,y){return x-y;});}
+function rngOf(a){return Math.max.apply(null,a)-Math.min.apply(null,a);}
+function pvar(a){var m=mean(a);return mean(a.map(function(x){return (x-m)*(x-m);}));}
+function psd(a){return Math.sqrt(pvar(a));}
+function fmt(n,d){if(d===undefined)d=2;var s=(Math.round(n*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);if(s.indexOf('.')>=0){s=s.replace(/0+$/,'').replace(/\.$/,'');}return s;}
+function fmtF(n,d){return (Math.round(n*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);}
+function normCdf(z){var t=1/(1+0.2316419*Math.abs(z));var d=0.3989422804014327*Math.exp(-z*z/2);var p=d*t*(0.31938153+t*(-0.35656378+t*(1.78147794+t*(-1.82125598+t*1.33027443))));return z>=0?1-p:p;}
+function zTab(z){z=Math.round(z*100)/100;return Math.round(normCdf(z)*10000)/10000;}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+/* ============ French string layer (student side) ============ */
+/* FR9 is true when the active course's language field is "fr".
+   L9(en, fr) returns the French string then and the existing
+   English literal otherwise, so English courses render exactly
+   as before; every French string in the layer is lifted from
+   the French standalone (math-9-review-fr/index.html), not
+   newly translated. Teacher-facing surfaces (the picker, the
+   teacher bar, the advanced tools) are never routed through
+   L9: they stay English, as the French standalone's own
+   teacher chrome does. frParseNum is the French app's
+   parseStudentNum (its chassis lines 421-422), with its
+   normNumStr carried under a prefixed name so no existing
+   global is redefined: it accepts the decimal comma and
+   spaced thousands, and strips spaces, $, % and degree signs.
+   fmtAns formats a numeric answer for display in the answer
+   keys and worked examples: the French bank module's fmtD in
+   French courses, the chassis fmt otherwise. */
+var FR9=(window.__COURSE&&window.__COURSE.language==="fr");
+function L9(en,fr){return FR9?fr:en;}
+function frNormNumStr(raw){var s=String(raw==null?"":raw).replace(/[\s\u00A0\u202F$%°]/g,"");if(!s)return "";var hd=s.indexOf(".")>=0,hc=s.indexOf(",")>=0;if(hd&&hc){if(s.lastIndexOf(",")>s.lastIndexOf(".")){s=s.replace(/\./g,"");var i=s.indexOf(",");s=s.slice(0,i)+"."+s.slice(i+1).replace(/,/g,"");}else{s=s.replace(/,/g,"");}}else if(hc){var parts=s.split(",");if(parts.length>2){s=s.replace(/,/g,"");}else{s=parts[0]+"."+parts[1];}}return s;}
+function frParseNum(raw){var s=frNormNumStr(raw);if(s===""||s==="."||s==="-")return NaN;return parseFloat(s);}
+function fmtAns(n){return FR9?fmtD(n):fmt(n);}
+/* Option order follows the item-writing guide (Sean O'Neill deck, adopted Nov 2026):
+   numeric options ascending, other options alphabetical (natural sort, so numbers
+   inside text still order by value), instead of shuffled. */
+function optPlain(t){
+  var s=String(t).replace(/<[^>]*>/g," ");
+  s=s.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g,"$1/$2");
+  s=s.replace(/\\[a-zA-Z]+/g," ").replace(/[{}$\\]/g," ");
+  return s.replace(/\s+/g," ").trim().toLowerCase();
+}
+function optNum(t){
+  var s=optPlain(t).replace(/[$,]/g,"").replace(/%/g,"").replace(/[()]/g,"").trim();
+  var m=s.match(/^(-?\d+(?:\.\d+)?)(?:\s*\/\s*(\d+(?:\.\d+)?))?\s*[a-z°]*$/);
+  if(!m)return null;
+  var v=parseFloat(m[1]);if(m[2]){var d=parseFloat(m[2]);if(!d)return null;v=v/d;}
+  return v;
+}
+function natChunks(x){
+  function signedAt(j){return x[j]==="-"&&j+1<x.length&&/\d/.test(x[j+1])&&(j===0||!/[\d.]/.test(x[j-1]));}
+  var out=[],i=0;
+  while(i<x.length){
+    if(/\d/.test(x[i])||signedAt(i)){
+      var j=i;if(x[j]==="-")j++;
+      while(j<x.length&&/[\d.]/.test(x[j]))j++;
+      out.push({n:parseFloat(x.slice(i,j))});i=j;
+    }else{
+      var k=i;while(k<x.length&&!/\d/.test(x[k])&&!signedAt(k))k++;
+      out.push({s:x.slice(i,k)});i=k;
+    }
+  }
+  return out;
+}
+function natCmp(x,y){
+  var a=natChunks(x),b=natChunks(y);
+  for(var i=0;i<Math.max(a.length,b.length);i++){
+    if(a[i]===undefined)return -1;if(b[i]===undefined)return 1;
+    if(a[i].n!==undefined&&b[i].n!==undefined){if(a[i].n!==b[i].n)return a[i].n<b[i].n?-1:1;}
+    else if(a[i].n!==undefined)return -1;
+    else if(b[i].n!==undefined)return 1;
+    else if(a[i].s!==b[i].s)return a[i].s<b[i].s?-1:1;
+  }
+  return 0;
+}
+function orderOpts(opts){
+  var dec=opts.map(function(o){return {o:o,n:optNum(o.t),p:optPlain(o.t)};});
+  var allNum=dec.every(function(d){return d.n!==null;});
+  dec.sort(function(a,b){return allNum?a.n-b.n:natCmp(a.p,b.p);});
+  return dec.map(function(d){return d.o;});
+}
+function mcq(prompt,correct,distractors,solution,params){
+  function norm(o){return (o&&typeof o==="object")?{t:String(o.t),fb:o.fb||""}:{t:String(o),fb:""};}
+  var c=norm(correct);
+  var seen={},opts=[{t:c.t,ok:true,fb:c.fb}];
+  distractors.forEach(function(d){var n=norm(d);if(n.t!==c.t&&!seen[n.t]){seen[n.t]=1;opts.push({t:n.t,ok:false,fb:n.fb});}});
+  var fbMap={};opts.forEach(function(o){fbMap[o.t]=o.fb;});
+  var ordered=orderOpts(opts.map(function(o){return {t:o.t,ok:o.ok};}));
+  var ci=ordered.findIndex(function(o){return o.ok;});
+  return {prompt:prompt,type:"mc",options:ordered.map(function(o){return o.t;}),correct:ci,solution:solution,_p:params||{},fb:ordered.map(function(o){return fbMap[o.t]||"";})};
+}
+function numq(prompt,answer,tol,solution,params){return {prompt:prompt,type:"num",answer:answer,tol:tol,solution:solution,_p:params||{}};}
+function textq(prompt,answers,solution,params){return {prompt:prompt,type:"text",answers:answers.map(function(a){return a.toLowerCase();}),solution:solution,_p:params||{}};}
+function varset(list){var g=function(){var f=pick(list);return f();};g.variantCount=list.length;return g;}
+/* ============ diagram figures (parameterized inline SVG, generated with the question) ============
+   A question object may carry q.figure: an SVG string drawn from the SAME values as the
+   question text, so the diagram always matches the numbers. Renderers insert it under the
+   prompt, online and on the print sheet. Conventions: side i of a triangle is OPPOSITE
+   vertex i; vertices are indexed 0,1,2 = A,B,C slots (letters supplied by the caller). */
+var FIG_INK="#17352a",FIG_SHADE="#cfe4d6",FIG_ACC="#2e7d4f",FIG_ALT="#b3541e";
+function _vsub(p,q){return [p[0]-q[0],p[1]-q[1]];}
+function _vlen(v){return Math.sqrt(v[0]*v[0]+v[1]*v[1]);}
+function _vnorm(v){var l=_vlen(v)||1;return [v[0]/l,v[1]/l];}
+function _fit(pts,W,H,pad){
+  var xs=pts.map(function(p){return p[0];}),ys=pts.map(function(p){return p[1];});
+  var mnx=Math.min.apply(null,xs),mxx=Math.max.apply(null,xs),mny=Math.min.apply(null,ys),mxy=Math.max.apply(null,ys);
+  var w=Math.max(mxx-mnx,0.001),h=Math.max(mxy-mny,0.001);
+  var s=Math.min((W-2*pad)/w,(H-2*pad)/h),cx=(mnx+mxx)/2,cy=(mny+mxy)/2;
+  return function(p){return [W/2+(p[0]-cx)*s, H/2-(p[1]-cy)*s];};
+}
+function _txt(x,y,str,size,bold,anchor){
+  return '<text x="'+fmt(x,1)+'" y="'+fmt(y,1)+'" font-size="'+(size||13)+'" fill="'+FIG_INK+'" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="'+(anchor||"middle")+'" dominant-baseline="central"'+(bold?' font-weight="bold"':"")+'>'+str+'</text>';
+}
+function _sideOff(P1,P2,ref,dist){ /* unit perpendicular to segment P1P2, pointing AWAY from ref, times dist */
+  var d=[P2[0]-P1[0],P2[1]-P1[1]],dl=_vlen(d)||1,perp=[-d[1]/dl,d[0]/dl];
+  var M=[(P1[0]+P2[0])/2,(P1[1]+P2[1])/2];
+  if(perp[0]*(ref[0]-M[0])+perp[1]*(ref[1]-M[1])>0)perp=[-perp[0],-perp[1]];
+  return [perp[0]*dist,perp[1]*dist];
+}
+function triLayout(a,b,c){var Cx=(b*b+c*c-a*a)/(2*c);return [[0,0],[c,0],[Cx,Math.sqrt(Math.max(b*b-Cx*Cx,0.0001))]];}
+function triDraw(P,o){
+  var G=[(P[0][0]+P[1][0]+P[2][0])/3,(P[0][1]+P[1][1]+P[2][1])/3],out="";
+  out+='<polygon class="tri" points="'+P.map(function(p){return fmt(p[0],1)+","+fmt(p[1],1);}).join(" ")+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  var seg=[[1,2],[2,0],[0,1]];
+  for(var i=0;i<3;i++){
+    var M=[(P[seg[i][0]][0]+P[seg[i][1]][0])/2,(P[seg[i][0]][1]+P[seg[i][1]][1])/2];
+    var off=_sideOff(P[seg[i][0]],P[seg[i][1]],G,16);
+    if(o.side&&o.side[i])out+=_txt(M[0]+off[0],M[1]+off[1],o.side[i],12,false);
+    var V=P[i],out2=_vnorm(_vsub(V,G));
+    var bis=_vnorm([_vnorm(_vsub(P[(i+1)%3],V))[0]+_vnorm(_vsub(P[(i+2)%3],V))[0],_vnorm(_vsub(P[(i+1)%3],V))[1]+_vnorm(_vsub(P[(i+2)%3],V))[1]]);
+    out+=_txt(V[0]+out2[0]*16,V[1]+out2[1]*16,o.L[i],14,true);
+    if(o.ang&&o.ang[i])out+=_txt(V[0]+bis[0]*25,V[1]+bis[1]*25,o.ang[i],12,false);
+  }
+  return out;
+}
+function bowtieSVG(){ /* AB parallel CD with diagonals AD and BC crossing at E; AE = DE ticked (QE angles test Q19 figure) */
+  var A=[52,126],D=[280,102],E=[166,114],B=[218,32],C=[114,196];
+  function ln(p,q,w){return '<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+FIG_INK+'" stroke-width="'+(w||2)+'"/>';}
+  var out=ln(A,B)+ln(B,C)+ln(C,D)+ln(A,D);
+  var u=[0.994,-0.105],pv=[0.105,0.994];
+  [[109,120],[223,108]].forEach(function(M){
+    [-3.2,3.2].forEach(function(off){
+      var cx=M[0]+off*u[0],cy=M[1]+off*u[1];
+      out+='<line x1="'+fmt(cx-5.5*pv[0],1)+'" y1="'+fmt(cy-5.5*pv[1],1)+'" x2="'+fmt(cx+5.5*pv[0],1)+'" y2="'+fmt(cy+5.5*pv[1],1)+'" stroke="'+FIG_INK+'" stroke-width="1.8"/>';
+    });
+  });
+  out+=_txt(33,128,"A",14,true)+_txt(227,18,"B",14,true)+_txt(105,211,"C",14,true)+_txt(297,100,"D",14,true)+_txt(150,95,"E",13,true);
+  return '<svg viewBox="0 0 330 240" width="330" height="240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram: parallel lines AB and CD with diagonals crossing at E, forming two triangles">'+out+'</svg>';
+}
+function triSVG(a,b,c,o){
+  o=o||{};o.L=o.L||["A","B","C"];
+  var pts=triLayout(a,b,c),W=330,H=215;
+  var T=_fit(pts,W,H,42),P=pts.map(T);
+  var body=triDraw(P,o);
+  if(o.ext!==undefined&&o.ext!==null){ /* exterior angle at vertex o.ext: extend the side from the previous vertex through it */
+    var i=o.ext,to=P[i],from=P[(i+2)%3],other=P[(i+1)%3];
+    var dir=_vnorm(_vsub(to,from)),E=[to[0]+dir[0]*44,to[1]+dir[1]*44];
+    body+='<line x1="'+fmt(to[0],1)+'" y1="'+fmt(to[1],1)+'" x2="'+fmt(E[0],1)+'" y2="'+fmt(E[1],1)+'" stroke="'+FIG_INK+'" stroke-width="1.6" stroke-dasharray="5 4"/>';
+    var bis2=_vnorm([dir[0]+_vnorm(_vsub(other,to))[0],dir[1]+_vnorm(_vsub(other,to))[1]]);
+    body+=_txt(to[0]+bis2[0]*27,to[1]+bis2[1]*27,o.extLabel||"?",12,false);
+  }
+  return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Triangle diagram">'+body+'</svg>';
+}
+function angSides(A,B,C){return [20*Math.sin(A*Math.PI/180),20*Math.sin(B*Math.PI/180),20*Math.sin(C*Math.PI/180)];}
+function triAngSVG(A,B,C,o){var s=angSides(A,B,C);return triSVG(s[0],s[1],s[2],o);}
+function twoTriSVG(AB,BC,angB,AC,CD,AD,angDAC,angD){
+  var A=[0,0],C=[AC,0];
+  var Bx=(AB*AB-BC*BC+AC*AC)/(2*AC),By=Math.sqrt(Math.max(AB*AB-Bx*Bx,0.0001)),B=[Bx,By];
+  var Dx=(AD*AD-CD*CD+AC*AC)/(2*AC),Dy=-Math.sqrt(Math.max(AD*AD-Dx*Dx,0.0001)),D=[Dx,Dy];
+  var W=340,H=230,T=_fit([A,B,C,D],W,H,44);
+  var PA=T(A),PB=T(B),PC=T(C),PD=T(D),pts=[PA,PB,PC,PD];
+  var out='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two triangles sharing a diagonal">';
+  out+='<polygon class="tri" points="'+[PA,PB,PC].map(function(p){return fmt(p[0],1)+","+fmt(p[1],1);}).join(" ")+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  out+='<polygon class="tri2" points="'+[PA,PC,PD].map(function(p){return fmt(p[0],1)+","+fmt(p[1],1);}).join(" ")+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  function mid(p,q){return [(p[0]+q[0])/2,(p[1]+q[1])/2];}
+  var G1=[(PA[0]+PB[0]+PC[0])/3,(PA[1]+PB[1]+PC[1])/3],G2=[(PA[0]+PC[0]+PD[0])/3,(PA[1]+PC[1]+PD[1])/3];
+  function slab(p,q,ref,str){var M=mid(p,q),off=_sideOff(p,q,ref,15);return _txt(M[0]+off[0],M[1]+off[1],str,12,false);}
+  out+=slab(PA,PB,G1,AB+" m")+slab(PB,PC,G1,BC+" m")+slab(PC,PD,G2,"?");
+  out+=_txt(PB[0],PB[1]+18,angB+"°",12,false);
+  out+=_txt(PA[0]+20,PA[1]+16,angDAC+"°",12,false);
+  out+=_txt(PD[0],PD[1]-14,angD+"°",12,false);
+  out+=_txt(PA[0]-13,PA[1]+4,"A",14,true)+_txt(PB[0],PB[1]-16,"B",14,true)+_txt(PC[0]+13,PC[1]+4,"C",14,true)+_txt(PD[0],PD[1]+16,"D",14,true);
+  return out+'</svg>';
+}
+function transversalSVG(givenPos,givenText,askPos,askText){
+  var W=330,H=215,T=[118,64],B=[212,150];
+  var dir=_vnorm(_vsub(B,T)); /* the transversal truly passes through both intersections */
+  var R=[1,0],L=[-1,0],D=dir,U=[-dir[0],-dir[1]];
+  function bisOf(r1,r2){return _vnorm([r1[0]+r2[0],r1[1]+r2[1]]);}
+  var pos={
+    TR:{v:T,bis:bisOf(R,D)},TL:{v:T,bis:bisOf(L,D)},
+    BR:{v:B,bis:bisOf(R,U)},BL:{v:B,bis:bisOf(L,U)}
+  };
+  function wedge(p){
+    var v=p.v,b=p.bis;
+    var p1=[v[0]+b[0]*30-b[1]*13,v[1]+b[1]*30+b[0]*13],p2=[v[0]+b[0]*30+b[1]*13,v[1]+b[1]*30-b[0]*13];
+    return '<polygon class="wedge" points="'+fmt(v[0],1)+","+fmt(v[1],1)+" "+fmt(p1[0],1)+","+fmt(p1[1],1)+" "+fmt(p2[0],1)+","+fmt(p2[1],1)+'" fill="'+FIG_SHADE+'"/>';
+  }
+  var out='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Parallel lines cut by a transversal">';
+  out+=wedge(pos[givenPos])+wedge(pos[askPos]);
+  out+='<line x1="18" y1="'+T[1]+'" x2="312" y2="'+T[1]+'" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  out+='<line x1="18" y1="'+B[1]+'" x2="312" y2="'+B[1]+'" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  out+='<line class="transv" x1="'+fmt(T[0]-dir[0]*55,1)+'" y1="'+fmt(T[1]-dir[1]*55,1)+'" x2="'+fmt(B[0]+dir[0]*55,1)+'" y2="'+fmt(B[1]+dir[1]*55,1)+'" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  out+='<path d="M 158 '+(T[1]-6)+' l 7 6 l -7 6" fill="none" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
+  out+='<path d="M 158 '+(B[1]-6)+' l 7 6 l -7 6" fill="none" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
+  var g=pos[givenPos],a2=pos[askPos];
+  out+=_txt(g.v[0]+g.bis[0]*46,g.v[1]+g.bis[1]*46,givenText,12.5,false);
+  out+=_txt(a2.v[0]+a2.bis[0]*46,a2.v[1]+a2.bis[1]*46,askText,12.5,false);
+  return out+'</svg>';
+}
+function polySVG(n,highlight){
+  var W=210,H=210,cx=105,cy=105,R=76,pts=[];
+  for(var i=0;i<n;i++){var t=-Math.PI/2+i*2*Math.PI/n;pts.push([cx+R*Math.cos(t),cy+R*Math.sin(t)]);}
+  var out='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Polygon with '+n+' sides">';
+  out+='<polygon class="poly" points="'+pts.map(function(p){return fmt(p[0],1)+","+fmt(p[1],1);}).join(" ")+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  pts.forEach(function(p){out+='<circle cx="'+fmt(p[0],1)+'" cy="'+fmt(p[1],1)+'" r="2.4" fill="'+FIG_INK+'"/>';});
+  if(highlight){
+    var V=pts[0],bis=_vnorm(_vsub([cx,cy],V));
+    out+='<polygon points="'+fmt(V[0],1)+","+fmt(V[1],1)+" "+fmt(V[0]+bis[0]*34-(bis[1])*11,1)+","+fmt(V[1]+bis[1]*34+(bis[0])*11,1)+" "+fmt(V[0]+bis[0]*34+(bis[1])*11,1)+","+fmt(V[1]+bis[1]*34-(bis[0])*11,1)+'" fill="'+FIG_SHADE+'"/>';
+    out+=_txt(V[0]+bis[0]*44,V[1]+bis[1]*44,"?",13,false);
+  }
+  return out+'</svg>';
+}
+function normSVG(o){
+  var mu=o.mu,sd=o.sd,W=350,H=178,base=140,pad=18;
+  var sdMax=o.curve2?Math.max(sd,o.curve2.sd):sd;
+  var lo=mu-3.4*sdMax,hi=mu+3.4*sdMax;
+  function X(v){return pad+(v-lo)/(hi-lo)*(W-2*pad);}
+  function pdf(x,s){var z=(x-mu)/s;return Math.exp(-z*z/2)/(s*2.5066283);}
+  var peak=pdf(mu,Math.min(sd,o.curve2?o.curve2.sd:sd));
+  function Y(p){return base-p/peak*(base-26);}
+  function curvePath(s){
+    var d="",i,x;for(i=0;i<=72;i++){x=lo+(hi-lo)*i/72;d+=(i?"L":"M")+fmt(X(x),1)+" "+fmt(Y(pdf(x,s)),1);}
+    return d;
+  }
+  var out='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Normal distribution curve">';
+  if(o.lo!==undefined&&o.hi!==undefined){
+    var slo=Math.max(o.lo,lo),shi=Math.min(o.hi,hi),d="M"+fmt(X(slo),1)+" "+base,i,x;
+    for(i=0;i<=40;i++){x=slo+(shi-slo)*i/40;d+="L"+fmt(X(x),1)+" "+fmt(Y(pdf(x,sd)),1);}
+    d+="L"+fmt(X(shi),1)+" "+base+"Z";
+    out+='<path class="nshade" d="'+d+'" fill="'+FIG_SHADE+'"/>';
+  }
+  out+='<path class="ncurve" d="'+curvePath(sd)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  if(o.curve2){
+    out+='<path class="ncurve2" d="'+curvePath(o.curve2.sd)+'" fill="none" stroke="'+FIG_ALT+'" stroke-width="2"/>';
+    out+='<line x1="'+pad+'" y1="14" x2="'+(pad+16)+'" y2="14" stroke="'+FIG_INK+'" stroke-width="2"/><line x1="'+pad+'" y1="32" x2="'+(pad+16)+'" y2="32" stroke="'+FIG_ALT+'" stroke-width="2"/>';
+    out+='<text x="'+(pad+22)+'" y="18" font-size="12" fill="'+FIG_INK+'" text-anchor="start">'+(o.curve2.tagA||"")+'</text>';
+    out+='<text x="'+(pad+22)+'" y="36" font-size="12" fill="'+FIG_ALT+'" text-anchor="start">'+(o.curve2.tagB||"")+'</text>';
+  }
+  out+='<line x1="'+pad+'" y1="'+base+'" x2="'+(W-pad)+'" y2="'+base+'" stroke="'+FIG_INK+'" stroke-width="1.4"/>';
+  for(var k=-2;k<=2;k++){
+    var v=mu+k*sd,tx=X(v);
+    out+='<line x1="'+fmt(tx,1)+'" y1="'+base+'" x2="'+fmt(tx,1)+'" y2="'+(base+5)+'" stroke="'+FIG_INK+'" stroke-width="1.2"/>';
+    out+=_txt(tx,base+18,fmt(v),11,false);
+  }
+  if(o.cuts)o.cuts.forEach(function(ct){
+    var tx=X(ct.v);
+    out+='<line x1="'+fmt(tx,1)+'" y1="30" x2="'+fmt(tx,1)+'" y2="'+base+'" stroke="'+FIG_ACC+'" stroke-width="1.6"/>';
+    out+=_txt(tx,20,ct.label,12,false);
+  });
+  return out+'</svg>';
+}
+
+/* ============ curriculum map (from the active course configuration) ============ */
+var UNITS=window.__COURSE?window.__COURSE.units:{};
+var INDICATORS=window.__COURSE?window.__COURSE.indicators:{};
+var UNIT_IND=window.__COURSE?window.__COURSE.unitInd:{};
+
+</script>
+<script>
+
+/* ============ THE BANK (loaded per course) ============ */
+/* The bank itself lives in the active course's bank module
+   (banks/ in the shell folder), assembled from that course's
+   per-unit bank sources. The module registers its entries
+   through E below and publishes its constructed-response
+   marks as window.__BANK_CRMARKS, its bimodal manifest
+   as window.__BANK_BIMODAL and its level basis manifest
+   as window.__BANK_LEVELBASIS. */
+var BANK=[];
+function E(id,unit,indicators,level,kind,gen,hints){var e={id:id,unit:unit,indicators:indicators,level:level,kind:kind,gen:gen};if(hints){e.hint1=hints[0]||"";e.hint2=hints[1]||"";}BANK.push(e);}
+
+</script>
+<script>
+/* ================================================================
+   Set engine ported from index.html (the unified shell), verbatim.
+   These are the shell's own functions for scope, pooling, the
+   seeded draws, the exact set token rebuild, the bimodal strip,
+   and the registry row grammar, carried over so a set rebuilds
+   here exactly as it rebuilds in the app. The shell is the
+   source of truth: when it changes one of these functions,
+   re-extract rather than editing here.
+   ================================================================ */
+/* ---------- Shared state (the shell's own declarations, mirrored) ----------
+   The unified shell declares these beside the functions ported
+   below; the player declares the same names with the same
+   starting values so the ported code runs unchanged. Values a
+   set address can steer (ONLINE_SPLIT, OFI_LEGACY, SHEET_LEGACY,
+   SHUFFLE_OPTS, NO_HINT, NO_EX, RETRY_KEEP, state, hidCtl) are
+   reset per address in playSettings, in the player script. */
+var $=function(id){return document.getElementById(id);};
+var CR_MARKS={}, BIMODAL={}, LEVELBASIS=null;
+var _tUid=0;
+var _probeCache={}, _probeSetCache={};
+var PROSE_TEXT_MIN=36;
+var PKONLY_DRAW=false, PKONLY_GROUPS=null, PKRETRY_GROUPS=null;
+var PICKER_SCOPE=false;
+var SHUFFLE_OPTS=false, NO_HINT=false, NO_EX=false, RETRY_KEEP=false, RETRY_AS_EACH=false;
+var ONLINE_SPLIT=true, OFI_LEGACY=false, SHEET_LEGACY=false;
+var TEACHER=false, T=null;
+var state={units:[],inds:[],midCap:false,finalCap:false,testSel:null,view:"ind",topics:[]};
+var hidCtl={mc:10,nc:5,mix:[20,70,10],pk:false,enr:false,pkIn:false,pkOnly:false,cptOnly:false,pkGroups:null,bm:"on",txmc:0,txcr:0,omc:10,ofi:3,onum:3,owr:0,ncnum:2,ncwr:3};
+var current=null, lastSettings=null, onlineThin=false, onlineNote=null, onlineEffUnits=null;
+var PK_GROUP_LABELS={
+ "PK.1":["Measures of central tendency","Mesures de tendance centrale"],
+ "PK.2":["Factoring quadratic expressions","Factorisation d'expressions quadratiques"],
+ "addition-subtraction":["Addition and subtraction fluency","Aisance en addition et en soustraction"],
+ "angle-facts":["Angle facts","Faits sur les angles"],
+ "angle-justification":["Justifying steps with angle facts","Justifier des étapes à l'aide de faits sur les angles"],
+ "angle-measure":["Complementary and supplementary angles","Angles complémentaires et supplémentaires"],
+ "area":["Area of shapes","Aire de figures"],
+ "averaging":["Averaging a set of numbers","Moyenne d'un ensemble de nombres"],
+ "axes-origin":["Axes and the origin","Les axes et l'origine"],
+ "below-zero":["Integers in context","Entiers en contexte"],
+ "break-even":["Setting up and solving equations","Établir et résoudre des équations"],
+ "budget-goals":["Adjusting a budget for a goal","Ajuster un budget pour un objectif"],
+ "budgeting":["Budget totals","Totaux d'un budget"],
+ "business-totals":["Business money totals","Totaux d'argent d'une entreprise"],
+ "centre-backwards":["Working backwards from a mean","Travailler à rebours à partir d'une moyenne"],
+ "centre-measures":["Mean, median and mode","Moyenne, médiane et mode"],
+ "circle-measure":["Circle parts and measures","Parties et mesures du cercle"],
+ "common-factor":["Finding common factors","Trouver les facteurs communs"],
+ "conjecture":["Making and testing conjectures","Formuler et vérifier des conjectures"],
+ "conversion":["Converting units","Convertir des unités"],
+ "counting-bridge":["Getting started with counting","Débuter le dénombrement"],
+ "cosine-law":["The cosine law","La loi des cosinus"],
+ "cost-totals":["Totalling costs over a period","Totaliser des coûts sur une période"],
+ "counterexample":["Counterexamples","Contre-exemples"],
+ "credit-and-loans":["Credit and loan costs","Coûts du crédit et des prêts"],
+ "data-claims":["Judging claims made from data","Évaluer des affirmations tirées de données"],
+ "decimal-multiplication":["Multiplying decimals","Multiplier des nombres décimaux"],
+ "decimal-operations":["Decimal operations and ordering","Opérations sur les décimales et ordre"],
+ "decimal-place-value":["Decimal place value","Valeur de position des décimales"],
+ "definedness":["When a square root is defined","Quand une racine carrée est définie"],
+ "division-fluency":["Dividing multi-digit numbers","Diviser des nombres à plusieurs chiffres"],
+ "domain-range":["Domain and range","Domaine et image"],
+ "elevation-depression":["Angles of elevation and depression","Angles d'élévation et de dépression"],
+ "equality-balance":["Equality as balance","L'égalité comme balance"],
+ "equation-solving":["Solving equations","Résoudre des équations"],
+ "equivalent-fractions":["Equivalent fractions","Fractions équivalentes"],
+ "estimation":["Estimating and judging measurements","Estimer et juger des mesures"],
+ "expected-count":["Expected counts","Effectifs attendus"],
+ "exponent-laws":["Exponent laws","Lois des exposants"],
+ "factoring":["Factoring polynomials","Factorisation de polynômes"],
+ "factors-multiples":["Factors and multiples","Facteurs et multiples"],
+ "find-angle":["Finding an angle in a right triangle","Trouver un angle d'un triangle rectangle"],
+ "find-side":["Finding a side in a right triangle","Trouver un côté d'un triangle rectangle"],
+ "formula-use":["Using formulas","Utiliser des formules"],
+ "first-quadrant":["Points in the first quadrant","Points dans le premier quadrant"],
+ "fraction-as-decimal":["Fractions as decimals","Fractions en décimales"],
+ "fraction-operations":["Operations with fractions","Opérations sur les fractions"],
+ "fraction-representation":["Representing fractions","Représenter des fractions"],
+ "freq-table":["Frequency tables and the mean","Tableaux de fréquences et la moyenne"],
+ "function-notation":["Function notation","Notation des fonctions"],
+ "graph-choice":["Choosing a graph","Choisir un graphique"],
+ "graph-forms":["Graphing lines from their equations","Tracer des droites à partir de leurs équations"],
+ "graph-judgement":["Judging graphs and conclusions","Juger des graphiques et des conclusions"],
+ "graph-reading":["Reading graphs","Lecture de graphiques"],
+ "graph-trends":["Trends in data","Tendances dans les données"],
+ "graphing-data":["Graphing data","Représenter graphiquement des données"],
+ "gross-pay":["Gross pay","Salaire brut"],
+ "growth-percent":["Percent growth and repeated multiplication","Croissance en pourcentage et multiplication répétée"],
+ "inductive-limit":["The limits of inductive reasoning","Les limites du raisonnement inductif"],
+ "inequality-context":["Inequalities in context","Inégalités en contexte"],
+ "inequality-graphing":["Graphing an inequality on a number line","Représenter une inégalité sur une droite numérique"],
+ "inequality-solving":["Solving a linear inequality","Résoudre une inégalité linéaire"],
+ "instrument-reading":["Reading measuring instruments","Lecture d'instruments de mesure"],
+ "integer-operations":["Integer operations","Opérations sur les nombres entiers"],
+ "intercepts":["Finding intercepts","Trouver les coordonnées à l'origine"],
+ "interp-extrap":["Interpolating and extrapolating","Interpolation et extrapolation"],
+ "intersection-meaning":["What the solution of a system means","Ce que signifie la solution d'un système"],
+ "isolate-variable":["Isolating a variable","Isoler une variable"],
+ "linear-equations":["Solving linear equations","Résoudre des équations linéaires"],
+ "listing-outcomes":["Listing outcomes and multiplying counts","Dénombrer les résultats et multiplier les comptes"],
+ "log-functions":["Logarithmic functions","Fonctions logarithmiques"],
+ "log-laws":["Laws of logarithms","Lois des logarithmes"],
+ "measurement":["Surface area and volume","Aire totale et volume"],
+ "mixed-improper":["Mixed numbers and improper fractions","Nombres fractionnaires et fractions impropres"],
+ "multiples":["Multiples","Multiples"],
+ "multiplication-facts":["Multiplication and division facts","Faits de multiplication et de division"],
+ "multiplication-fluency":["Multiplying multi-digit numbers","Multiplier des nombres à plusieurs chiffres"],
+ "number-line-distance":["Distance on a number line","Distance sur une droite numérique"],
+ "order-of-operations":["Order of operations","Ordre des opérations"],
+ "ordering-numbers":["Ordering numbers on a number line","Ordonner des nombres sur une droite numérique"],
+ "patterns":["Patterns and expressions","Régularités et expressions"],
+ "payroll":["Payroll deductions","Retenues sur la paie"],
+ "percent-base":["Percent as part of 100","Le pourcentage comme partie de 100"],
+ "percent-change":["Percent change","Variation en pourcentage"],
+ "percent-of-amount":["Percent of an amount","Pourcentage d'un montant"],
+ "perimeter":["Perimeter","Périmètre"],
+ "polygon-angles":["Angle sums in polygons","Sommes des angles dans les polygones"],
+ "polynomial-language":["Parts of a polynomial","Parties d'un polynôme"],
+ "polynomial-operations":["Polynomial operations","Opérations sur les polynômes"],
+ "powers":["Working with powers","Travailler avec les puissances"],
+ "polynomial-multiply":["Multiplying polynomials","Multiplier des polynômes"],
+ "probability-decisions":["Probability in decisions and media","La probabilité dans les décisions et les médias"],
+ "probability-forms":["Forms of probability","Formes de probabilité"],
+ "protractor":["Measuring angles with a protractor","Mesurer des angles avec un rapporteur"],
+ "proof-error":["Spotting errors in a proof","Repérer les erreurs dans une preuve"],
+ "pythagoras":["The Pythagorean theorem","Le théorème de Pythagore"],
+ "radical-equations":["Solving radical equations","Résoudre des équations avec radicaux"],
+ "radical-forms":["Mixed and entire radicals","Radicaux mixtes et entiers"],
+ "radicals":["Simplifying square roots","Simplifier des racines carrées"],
+ "rate":["Rates and unit rates","Taux et taux unitaires"],
+ "rate-of-change":["Rate of change","Taux de variation"],
+ "ratio-rates":["Ratios and rates","Rapports et taux"],
+ "rational-expressions":["Simplifying rational expressions","Simplifier des expressions rationnelles"],
+ "real-numbers":["Rational and irrational numbers","Nombres rationnels et irrationnels"],
+ "reasonable-result":["Judging whether a trig result is reasonable","Juger si un résultat trigonométrique est raisonnable"],
+ "reciprocal-values":["Reciprocals of numbers","Inverses de nombres"],
+ "rectangle-area":["Area of a rectangle","Aire d'un rectangle"],
+ "repeated-multiplication":["Multiplication facts and repeated multiplication","Faits de multiplication et multiplication répétée"],
+ "rounding":["Rounding measurements","Arrondir des mesures"],
+ "ruler-measurement":["Reading a ruler","Lire une règle"],
+ "sample-population":["Samples and populations","Échantillons et populations"],
+ "sample-scale":["How sample size affects a conclusion","Effet de la taille de l'échantillon sur une conclusion"],
+ "scale":["Scale diagrams","Dessins à l'échelle"],
+ "scale-reading-bridge":["Getting started with reading scales","Débuter la lecture d'échelles"],
+ "sequences":["Sequences and series","Suites et séries"],
+ "similarity":["Similar figures","Figures semblables"],
+ "sign-rules":["Sign rules for integers","Règles de signes des nombres entiers"],
+ "sine-law":["The sine law","La loi des sinus"],
+ "single-event-probability":["Probability of a single event","Probabilité d'un événement simple"],
+ "slope":["Slope","Pente"],
+ "solve-quadratic":["Solving a quadratic equation by factoring","Résoudre une équation quadratique par factorisation"],
+ "solve-triangle":["Solving a right triangle completely","Résoudre complètement un triangle rectangle"],
+ "sorting-diagrams":["Venn and Carroll diagrams","Diagrammes de Venn et de Carroll"],
+ "square-roots":["Squares and square roots","Carrés et racines carrées"],
+ "squares":["Squaring numbers","Élever un nombre au carré"],
+ "substitution":["Evaluating expressions by substitution","Évaluer des expressions par substitution"],
+ "surface-area":["Surface area","Aire de la surface"],
+ "symmetry":["Symmetry","Symétrie"],
+ "systems-algebraic":["Solving a system algebraically","Résoudre un système algébriquement"],
+ "systems-graphical":["Solving a system from its graph","Résoudre un système à partir de son graphique"],
+ "tables-and-graphs":["Tables and graphs of patterns","Tables et graphiques de régularités"],
+ "tolerance-arithmetic":["Working out acceptable ranges","Calculer des intervalles acceptables"],
+ "transformations":["Translations, reflections and rotations","Translations, réflexions et rotations"],
+ "transversal-pairs":["Angle pairs formed by a transversal","Paires d'angles formées par une sécante"],
+ "transversal-use":["Using angle facts with parallel lines","Utiliser les faits sur les angles avec des droites parallèles"],
+ "triangle-angles":["Angle sum in a triangle","Somme des angles d'un triangle"],
+ "trig-context":["Trigonometry word problems","Problèmes de trigonométrie en contexte"],
+ "trig-ratios":["Trigonometric ratios","Rapports trigonométriques"],
+ "trig-sides":["Naming the sides of a right triangle","Nommer les côtés d'un triangle rectangle"],
+ "undefined-values":["When a fraction is undefined","Quand une fraction n'est pas définie"],
+ "unit-rate":["Comparing unit rates","Comparer des taux unitaires"],
+ "valid-chain":["Following a chain of reasoning","Suivre une chaîne de raisonnement"],
+ "verify-solution":["Checking whether a value solves an equation","Vérifier si une valeur résout une équation"],
+ "views":["Object views","Vues d'un objet"],
+ "volume":["Volume","Volume"]
+};
+
+function registryRowOK(code,q){
+  /* Grammar-level registry row validation (Nov 27, 2026), shared
+     by the sheet and snapshot reads. Bank entry existence is the
+     sync script's layer, not this one: banks are not loaded here,
+     and a code whose entries have since left the bank must still
+     resolve and deal its surviving questions. */
+  if(!/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(code))return false;
+  var p;try{p=new URLSearchParams(q);}catch(e){return false;}
+  var course=p.get("course");
+  if(!course)return false;
+  if(typeof window!=="undefined"&&window.COURSES&&!window.COURSES[course])return false;
+  var sv=p.get("set");
+  if(sv){
+    var m=sv.match(/^(s|e|p)(\*)?:([^:]+):([\s\S]+)$/);
+    if(!m)return false;
+    var toks=m[4].split(/[,;]/),i,tok;
+    for(i=0;i<toks.length;i++){
+      tok=toks[i];if(!tok)continue;
+      if(/^[a-z0-9-]+\.\d+\.\d+[MNT]$/.test(tok))continue;
+      var at=tok.indexOf("@");
+      if(at>0&&/^[a-z0-9-]+$/.test(tok.slice(0,at))){
+        try{
+          var b64=tok.slice(at+1).replace(/-/g,"+").replace(/_/g,"/");
+          while(b64.length%4)b64+="=";
+          var raw=JSON.parse(atob(b64));
+          if(raw&&raw.p!==undefined&&raw.t!==undefined&&raw.s!==undefined)continue;
+        }catch(e){}
+      }
+      return false;
+    }
+    return true;
+  }
+  return !!p.get("seed");
+}
+
+function isPK(e){return !!e.pkFlag||e.indicators.some(function(c){return c.indexOf("PK")===0;});}
+
+function pkGroupOf(e){
+  if(e.pkGroup)return e.pkGroup;
+  for(var i=0;i<e.indicators.length;i++){if(e.indicators[i].indexOf("PK")===0)return e.indicators[i];}
+  return e.id;
+}
+
+function enrichIncluded(){
+  if(typeof PICKER_SCOPE!=="undefined"&&PICKER_SCOPE)return true;
+  var el=null;
+  try{el=document.getElementById("enrChk");}catch(err){}
+  if(el)return !!el.checked;
+  return (typeof hidCtl!=="undefined"&&hidCtl)?!!hidCtl.enr:false;
+}
+
+function pkIncluded(){
+  var el=null;
+  try{el=document.getElementById("pkInChk");}catch(err){}
+  if(el){var row=null;try{row=document.getElementById("pkInRow");}catch(err){}
+    if(row&&row.hidden)return false;
+    return !!el.checked;}
+  return (typeof hidCtl!=="undefined"&&hidCtl)?!!hidCtl.pkIn:false;
+}
+
+function cptOnlyActive(){
+  if((typeof hidCtl!=="undefined"&&hidCtl)&&hidCtl.cptOnly)return true;
+  var el=null;
+  try{el=document.getElementById("cptChk");}catch(err){}
+  if(el){var row=null;try{row=document.getElementById("cptRow");}catch(err){}
+    if(row&&row.hidden)return false;
+    return !!el.checked;}
+  return false;
+}
+
+function pkOnlyActive(){
+  return (typeof hidCtl!=="undefined"&&hidCtl)?!!hidCtl.pkOnly:false;
+}
+
+function pkGroupsActive(){
+  return (typeof hidCtl!=="undefined"&&hidCtl&&hidCtl.pkGroups&&hidCtl.pkGroups.length)?hidCtl.pkGroups.slice():null;
+}
+
+function poolFor(units,inds,cap,pred){
+  return BANK.filter(function(e){
+    if(pred&&!pred(e))return false;
+    if(e.enrich&&!(typeof enrichIncluded==="function"&&enrichIncluded()))return false;
+    if(e.cpt&&!(typeof PICKER_SCOPE!=="undefined"&&PICKER_SCOPE)&&!(typeof cptOnlyActive==="function"&&cptOnlyActive()))return false;
+    if(cap==="final"){if(e.preFinal)return false;}
+    else if(cap&&e.postMid)return false;
+    if(units.indexOf(e.unit)<0)return false;
+    if(inds&&inds.length){return e.indicators.some(function(c){return inds.indexOf(c)>=0;});}
+    return true;
+  });
+}
+
+function levelTargets(n,mix){
+  var tot=mix[0]+mix[1]+mix[2];if(tot<=0)mix=[20,70,10],tot=100;
+  var raw=mix.map(function(p){return n*p/tot;});
+  var base=raw.map(Math.floor);var left=n-sum(base);
+  var order=[0,1,2].sort(function(a,b){return (raw[b]-base[b])-(raw[a]-base[a]);});
+  for(var i=0;i<left;i++)base[order[i%3]]++;
+  return base;
+}
+
+function canonQ(q){ // canonical form of a generated question: normalized prompt + correct answer
+  function norm(s){return String(s).replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();}
+  var a;
+  if(q.type==="mc")a="MC:"+norm(q.options[q.correct]);
+  else if(q.type==="num")a="NUM:"+(Math.round(q.answer*10000)/10000);
+  else a="TXT:"+q.answers.slice().sort().join("|");
+  return norm(q.prompt)+" || "+a;
+}
+
+function drawSet(units,inds,n,mix,orderMode,cap,pred,floorCodes){
+  if(typeof PKONLY_DRAW!=="undefined"&&PKONLY_DRAW&&!pred){
+    /* Prerequisite check draw (Nov 15, 2026): the pool is the
+       selected units' prior knowledge entries only, taken with no
+       indicator filter and no cap: pkonly overrides the practice
+       PK switch (pkin=0) and any indicator selection carried on
+       the link. The branch answers only predicate-free draws (the
+       practice funnel): sheet draws always pass a predicate, so a
+       sheet can never enter it, whatever the flag's state. The
+       check deals min(n, pool) questions, at most
+       one entry per pkGroup until every group is sampled, no
+       entry repeated, and at most one Level 3 question, admitted
+       only as filler when the Level 1 and 2 entries cannot fill
+       the check. Dealing the whole pool is a full check, not a
+       thin one; thin reports only a genuine duplicate or a
+       shortfall against the requested count. */
+    var pkPool=poolFor(units,[],false).filter(function(e){return typeof isPK==="function"&&isPK(e);});
+    if(!pkPool.length||n<1)return{items:[],short:0,pool:0,thin:false};
+    if(typeof PKONLY_GROUPS!=="undefined"&&PKONLY_GROUPS&&PKONLY_GROUPS.length){
+      /* Group-keyed retry draw (Nov 15, 2026): the pool narrows
+         to the missed groups only, so mastered groups contribute
+         nothing. Dealing runs round-robin across the missed
+         groups, each turn preferring the group's least-dealt
+         Level 1 or 2 entry, dealt again as a fresh instance when
+         its group is thin, with the check's duplicate discipline
+         (regenerate up to 25 times to avoid an identical
+         canonical question). A group whose entries are all
+         Level 3 takes its turn through a single Level 3 question
+         for the whole set, the check's filler discipline. If the
+         set is still short after the round-robin, the cap then
+         relaxes for those all-Level-3 groups alone (Jason's
+         ruling, Nov 15, 2026): they deal further fresh instances,
+         round-robin among themselves, until the set reaches its
+         size or their variants run out, so a missed data-claims
+         group fills its retry instead of dealing a single
+         question. The relaxation reaches only as far as the
+         shortfall: when the other missed groups fill the set,
+         the cap binds as before, and ordinary checks keep the
+         cap exactly. thin otherwise reports only a genuine
+         duplicate, as the check reports it. */
+      var rPool=pkPool.filter(function(e){return PKONLY_GROUPS.indexOf(pkGroupOf(e))>=0;});
+      if(rPool.length){
+        var byGroupR={},gOrder=[];
+        rPool.forEach(function(e){var g=pkGroupOf(e);if(!byGroupR[g]){byGroupR[g]=[];gOrder.push(g);}byGroupR[g].push(e);});
+        gOrder=shuffle(gOrder);
+        var itemsR=[],seenRC={},useR={},l3R=0;
+        var dealR=function(g,allowL3,fillL3){
+          var cands=byGroupR[g].filter(function(e){return allowL3?(e.level>=3&&(fillL3||l3R<1)):e.level<3;});
+          if(!cands.length)return false;
+          cands=shuffle(cands).sort(function(a,b){return (useR[a.id]||0)-(useR[b.id]||0);});
+          var e=cands[0];
+          var q=e.gen(),c=canonQ(q),tries=0;
+          while(seenRC[c]&&tries<25){q=e.gen();c=canonQ(q);tries++;}
+          seenRC[c]=1;useR[e.id]=(useR[e.id]||0)+1;if(e.level>=3)l3R++;
+          q._entry=e;itemsR.push(q);return true;
+        };
+        var progressR=true;
+        while(itemsR.length<n&&progressR){
+          progressR=false;
+          for(var gi=0;gi<gOrder.length&&itemsR.length<n;gi++){
+            if(dealR(gOrder[gi],false)||dealR(gOrder[gi],true))progressR=true;
+          }
+        }
+        if(itemsR.length<n){
+          var l3OnlyR=gOrder.filter(function(g){return byGroupR[g].every(function(e){return e.level>=3;});});
+          var progressF=true;
+          while(itemsR.length<n&&progressF&&l3OnlyR.length){
+            progressF=false;
+            for(var fi=0;fi<l3OnlyR.length&&itemsR.length<n;fi++){
+              if(dealR(l3OnlyR[fi],true,true))progressF=true;
+            }
+          }
+        }
+        if(orderMode==="unit")itemsR.sort(function(a,b){return a._entry.unit-b._entry.unit;});
+        else itemsR=shuffle(itemsR);
+        var dupR=false,seenR3={},distinctR={};
+        itemsR.forEach(function(q){var c=canonQ(q);if(seenR3[c])dupR=true;seenR3[c]=1;distinctR[q._entry.id]=1;});
+        return {items:itemsR,reused:itemsR.length-Object.keys(distinctR).length,pool:rPool.length,thin:dupR||itemsR.length<n};
+      }
+    }
+    var want=Math.min(n,pkPool.length);
+    var byGroup={},gNames=[];
+    pkPool.forEach(function(e){var g=pkGroupOf(e);if(!byGroup[g]){byGroup[g]=[];gNames.push(g);}byGroup[g].push(e);});
+    var chosenP=[],usedP={};
+    shuffle(gNames.slice()).forEach(function(g){
+      if(chosenP.length>=want)return;
+      var cands=shuffle(byGroup[g].filter(function(e){return e.level<3&&!usedP[e.id];}));
+      if(cands.length){chosenP.push(cands[0]);usedP[cands[0].id]=1;}
+    });
+    if(chosenP.length<want){
+      shuffle(pkPool.filter(function(e){return e.level<3&&!usedP[e.id];})).forEach(function(e){
+        if(chosenP.length<want){chosenP.push(e);usedP[e.id]=1;}
+      });
+    }
+    if(chosenP.length<want){
+      var l3=shuffle(pkPool.filter(function(e){return e.level>=3&&!usedP[e.id];}));
+      if(l3.length){chosenP.push(l3[0]);usedP[l3[0].id]=1;}
+    }
+    var itemsP=[],seenPC={};
+    chosenP.forEach(function(e){
+      var q=e.gen(),c=canonQ(q),tries=0;
+      while(seenPC[c]&&tries<25){q=e.gen();c=canonQ(q);tries++;}
+      seenPC[c]=1;q._entry=e;itemsP.push(q);
+    });
+    if(orderMode==="unit")itemsP.sort(function(a,b){return a._entry.unit-b._entry.unit;});
+    else itemsP=shuffle(itemsP);
+    var dupP=false,seenP3={};
+    itemsP.forEach(function(q){var c=canonQ(q);if(seenP3[c])dupP=true;seenP3[c]=1;});
+    var wholePool=itemsP.length>=pkPool.length;
+    return {items:itemsP,reused:0,pool:pkPool.length,thin:wholePool?false:(dupP||itemsP.length<want)};
+  }
+  var pool=poolFor(units,inds,cap,pred);
+  if(typeof pkIncluded==="function"&&!pkIncluded())pool=pool.filter(function(e){return !(typeof isPK==="function"&&isPK(e));});
+  if(typeof cptOnlyActive==="function"&&cptOnlyActive())pool=pool.filter(function(e){return !!e.cpt;});
+  if(!pool.length||n<1)return{items:[],short:0,pool:0,thin:false};
+  var targets=levelTargets(n,mix);var chosen=[],used={};
+  /* At-least-once indicator floor (Ruling 12, November 21, 2026).
+     Before the level bands fill the set, one slot is reserved
+     for every selected indicator that has at least one entry in
+     this draw pool: an indicator with no entry in the active
+     pool is excepted silently, so the floor follows the pool
+     and the current settings (a prior knowledge code is floored
+     only when the prior knowledge switch lets its entries into
+     the pool). A reservation is a real entry in the set: it
+     occupies its slot in the count and counts toward its level
+     band share, the band targets being reduced by what the
+     reservations dealt, so the set still deals exactly n. The
+     order is the caller list when one is passed (the split
+     draws coordinate their two parts that way); otherwise the
+     selection, or the units registered indicators when no
+     selection is given (falling back to every indicator the
+     pool carries), in seeded shuffle order. A reservation
+     prefers the entry covering the most still-uncovered floor
+     indicators, and among those the entry whose level band
+     still owes the most of its target, so reservations sit in
+     the bands that can absorb them; one multi-indicator entry
+     can satisfy several reservations at once. */
+  var floorWant;
+  if(floorCodes)floorWant=floorCodes.slice();
+  else if(inds&&inds.length)floorWant=inds.slice();
+  else{floorWant=[];var regDW=(typeof window!=="undefined"&&window.__COURSE&&window.__COURSE.unitInd)||null;
+    if(regDW)units.forEach(function(u){(regDW[u]||[]).forEach(function(c){if(floorWant.indexOf(c)<0)floorWant.push(c);});});
+    if(!floorWant.length){var seenFW={};pool.forEach(function(e){e.indicators.forEach(function(c){if(!seenFW[c]){seenFW[c]=1;floorWant.push(c);}});});}}
+  var inPoolF={};pool.forEach(function(e){e.indicators.forEach(function(c){inPoolF[c]=1;});});
+  floorWant=floorWant.filter(function(c){return inPoolF[c];});
+  var orderF=floorCodes?floorWant:shuffle(floorWant);
+  var coveredF={};
+  var resByLF=[0,0,0];
+  for(var fi2=0;fi2<orderF.length&&chosen.length<n;fi2++){
+    var codeF=orderF[fi2];
+    if(coveredF[codeF])continue;
+    var bestCovF=-1,bestRoomF=-999,topF=[];
+    pool.forEach(function(e){
+      if(used[e.id]||e.indicators.indexOf(codeF)<0)return;
+      var kF=0;e.indicators.forEach(function(c){if(!coveredF[c]&&floorWant.indexOf(c)>=0)kF++;});
+      var roomF=targets[e.level-1]-resByLF[e.level-1];
+      if(kF>bestCovF||(kF===bestCovF&&roomF>bestRoomF)){bestCovF=kF;bestRoomF=roomF;topF=[e];}
+      else if(kF===bestCovF&&roomF===bestRoomF)topF.push(e);
+    });
+    if(!topF.length)continue;
+    var pickFE=pick(topF);
+    chosen.push(pickFE);used[pickFE.id]=1;resByLF[pickFE.level-1]++;
+    pickFE.indicators.forEach(function(c){coveredF[c]=1;});
+  }
+  if(chosen.length){
+    for(var rLF=0;rLF<3;rLF++)targets[rLF]=Math.max(0,targets[rLF]-resByLF[rLF]);
+    var tSumF=targets[0]+targets[1]+targets[2],tWantF=n-chosen.length;
+    while(tSumF>tWantF){var bigLF=0;for(var bLF=1;bLF<3;bLF++)if(targets[bLF]>targets[bigLF])bigLF=bLF;if(targets[bigLF]<=0)break;targets[bigLF]--;tSumF--;}
+    while(tSumF<tWantF){targets[1]++;tSumF++;}
+  }
+  function take(level,count){
+    var cands=shuffle(pool.filter(function(e){return e.level===level&&!used[e.id];}));
+    var i=0;while(count>0&&i<cands.length){chosen.push(cands[i]);used[cands[i].id]=1;i++;count--;}
+    return count;
+  }
+  var missing=0;
+  for(var L=1;L<=3;L++){missing+=take(L,targets[L-1]);}
+  var short=0;
+  if(missing>0){ // loose backfill (Dec 2, 2026): fill the shortfall from
+    // unused entries in the other bands, the flex band (Level 2) first,
+    // before any entry is reused, so a thin band deals fresh questions
+    // from the neighbouring bands instead of repeating its own few.
+    // The indicator floor reservations above already ran, so coverage
+    // still wins over the mix, as the floor build established.
+    var bfPri={2:0,1:1,3:2};
+    var bfRest=shuffle(pool.filter(function(e){return !used[e.id];}));
+    bfRest.sort(function(a,b){return bfPri[a.level]-bfPri[b.level];});
+    var bj=0;while(missing>0&&bj<bfRest.length){chosen.push(bfRest[bj]);used[bfRest[bj].id]=1;bj++;missing--;}
+  }
+  while(missing>0){ // first, reuse generators at levels still short of target (fresh numbers every draw)
+    var gens=pool.filter(function(e){return e.kind==="gen";});
+    if(!gens.length)break;
+    var counts={1:0,2:0,3:0};chosen.forEach(function(e){counts[e.level]++;});
+    var shortLevels=[1,2,3].filter(function(L){return counts[L]<targets[L-1];});
+    var pref=shortLevels.length?gens.filter(function(e){return shortLevels.indexOf(e.level)>=0;}):[];
+    if(shortLevels.length&&!pref.length)break; // no generator can serve the short levels; fall through to other entries
+    var src=pref.length?pref:gens;
+    var ec={};chosen.forEach(function(e){ec[e.id]=(ec[e.id]||0)+1;});
+    var minUse=Math.min.apply(null,src.map(function(e){return ec[e.id]||0;}));
+    chosen.push(pick(src.filter(function(e){return (ec[e.id]||0)===minUse;})));missing--;short++;
+  }
+  if(missing>0){ // next, fill from any remaining entries at other levels
+    var rest=shuffle(pool.filter(function(e){return !used[e.id];}));
+    var j=0;while(missing>0&&j<rest.length){chosen.push(rest[j]);used[rest[j].id]=1;j++;missing--;}
+  }
+  while(missing>0){ // last resort: reuse any entries (generators preferred) so the set still reaches the requested count
+    var src=pool.filter(function(e){return e.kind==="gen";});
+    if(!src.length)src=pool.slice(); // no generators in the pool: reuse variant sets (the dedupe guard below prefers unused statics)
+    if(!src.length)break;
+    var ec2={};chosen.forEach(function(e){ec2[e.id]=(ec2[e.id]||0)+1;});
+    var minUse2=Math.min.apply(null,src.map(function(e){return ec2[e.id]||0;}));
+    chosen.push(pick(src.filter(function(e){return (ec2[e.id]||0)===minUse2;})));missing--;short++;
+  }
+  // generate the questions, with a dedupe guard: a reused entry is redrawn (bounded
+  // retries) until its canonical question differs from every question already in the set
+  var items=[],seenC={};
+  chosen.forEach(function(e){
+    var q=e.gen(),c=canonQ(q),tries=0;
+    while(seenC[c]&&tries<25){q=e.gen();c=canonQ(q);tries++;}
+    seenC[c]=1;q._entry=e;items.push(q);
+  });
+  /* Ramp ordering (Dec 2, 2026): the set presents grouped by
+     grain (units in registry order here), levels ascending
+     inside the group, shuffled inside a level band. The
+     orderMode argument no longer chooses the presentation in
+     this draw; the split draws re-ramp by topic grain when the
+     set was built in topic view. */
+  items=rampSortItems(items,null);
+  var dup=false,seen2={};
+  items.forEach(function(q){var c=canonQ(q);if(seen2[c])dup=true;seen2[c]=1;});
+  return {items:items,reused:short,pool:pool.length,thin:(dup||items.length<n||short>0)};
+}
+
+function probeType(e){if(_probeCache[e.id])return _probeCache[e.id];var t="mc",seen=null;for(var i=0;i<4;i++){try{var q=e.gen();if(q&&q.type){if(q.type==="mc"){seen="mc";break;}seen=seen||q.type;}}catch(err){}}if(seen)t=seen;_probeCache[e.id]=t;return t;}
+
+function probeTypeSet(e){
+  /* The set of question types an entry can deal, probed the way
+     probeType probes a single type and cached per entry. */
+  if(_probeSetCache[e.id])return _probeSetCache[e.id];
+  var set={};
+  for(var i=0;i<6;i++){try{var q=e.gen();if(q&&q.type)set[q.type]=1;}catch(err){}}
+  if(!Object.keys(set).length)set.mc=1;
+  _probeSetCache[e.id]=set;
+  return set;
+}
+
+function topicMapOf(){var C=window.__COURSE;return (C&&C.topicMap)?C.topicMap:null;}
+
+function topicGrainList(s){
+  /* The selected topics in teaching order: units in ascending
+     (registry) order, topics in map order within each unit. */
+  var map=topicMapOf();if(!map||!s||!s.topics||!s.topics.length)return [];
+  var units=s.units.slice().sort(function(a,b){return a-b;});
+  var out=[];
+  units.forEach(function(u){
+    (map[u]||[]).forEach(function(t,i){
+      if(s.topics.indexOf(u+":"+i)>=0)out.push({key:u+":"+i,inds:(t.indicators||[]).slice()});
+    });
+  });
+  return out;
+}
+
+function grainIndexFor(q,s){
+  if(s&&s.view==="topic"){
+    var gl=topicGrainList(s);
+    for(var i=0;i<gl.length;i++){
+      var inds=gl[i].inds;
+      for(var j=0;j<inds.length;j++)if(q._entry.indicators.indexOf(inds[j])>=0)return i;
+    }
+    return 1000+q._entry.unit;
+  }
+  return q._entry.unit;
+}
+
+function spreadOrder(qs){
+  /* Shuffle, then keep repeats of the same entry from landing
+     side by side (the discipline the old shuffle presentation
+     applied to the whole set, applied here inside one cell). */
+  var rest=shuffle(qs),out=[];
+  while(rest.length){
+    var lastE=out.length?out[out.length-1]._entry.id:null;
+    var rc={};rest.forEach(function(q){rc[q._entry.id]=(rc[q._entry.id]||0)+1;});
+    var ix=-1,best=-1;
+    rest.forEach(function(q,i){if(q._entry.id!==lastE&&rc[q._entry.id]>best){best=rc[q._entry.id];ix=i;}});
+    if(ix<0)ix=0;
+    out.push(rest.splice(ix,1)[0]);
+  }
+  return out;
+}
+
+function rampSortItems(items,s){
+  var cells={},order=[];
+  items.forEach(function(q){
+    var g=grainIndexFor(q,s),k=g+"|"+q._entry.level;
+    if(!cells[k]){cells[k]={g:g,l:q._entry.level,qs:[]};order.push(cells[k]);}
+    cells[k].qs.push(q);
+  });
+  order.sort(function(a,b){return (a.g-b.g)||(a.l-b.l);});
+  var out=[];
+  order.forEach(function(c){spreadOrder(c.qs).forEach(function(q){out.push(q);});});
+  return out;
+}
+
+function floorListFor(uPool,fCodes,covered,pred,allPreds){
+  var only=[],rest=[];
+  fCodes.forEach(function(c){
+    if(covered[c])return;
+    var inP=false,inOther=false;
+    for(var i=0;i<uPool.length;i++){
+      var e=uPool[i];
+      if(e.indicators.indexOf(c)<0)continue;
+      if(pred(e))inP=true;
+      for(var j=0;j<allPreds.length;j++){if(allPreds[j]!==pred&&allPreds[j](e))inOther=true;}
+      if(inP&&inOther)break;
+    }
+    if(!inP)return;
+    if(inOther)rest.push(c);else only.push(c);
+  });
+  return shuffle(only).concat(shuffle(rest));
+}
+
+function floorCodesFor(uPool,units,inds){
+  var allow=null;
+  if(!inds||!inds.length){var reg=(typeof window!=="undefined"&&window.__COURSE&&window.__COURSE.unitInd)||null;
+    if(reg){allow={};units.forEach(function(u){(reg[u]||[]).forEach(function(c){allow[c]=1;});});}}
+  var codes=[],seen={};
+  uPool.forEach(function(e){e.indicators.forEach(function(c){if(!seen[c]&&(!allow||allow[c])&&(!inds||!inds.length||inds.indexOf(c)>=0)){seen[c]=1;codes.push(c);}});});
+  return codes;
+}
+
+function drawOnlineSet3(s,units,inds,cap){
+  var mcPredS=function(e){return probeType(e)==="mc"&&(!bimodalClass(e)||s.bimodal);};
+  var numBaseS=function(e){var ts=probeTypeSet(e);return !!ts.num;};
+  var wrBaseS=function(e){var ts=probeTypeSet(e);return !!ts.text;};
+  var uPoolS=poolFor(units,inds,cap);
+  if(typeof pkIncluded==="function"&&!pkIncluded())uPoolS=uPoolS.filter(function(e){return !(typeof isPK==="function"&&isPK(e));});
+  var fCodesS=floorCodesFor(uPoolS,units,inds);
+  var partsS=[mcPredS,numBaseS,wrBaseS];
+  var coveredS={};
+  function markCov(items){items.forEach(function(q){q._entry.indicators.forEach(function(c){coveredS[c]=1;});});}
+  var mc=drawSet(units,inds,s.oMc,s.mix,s.order,cap,mcPredS,floorListFor(uPoolS,fCodesS,coveredS,mcPredS,partsS));
+  markCov(mc.items);
+  var usedMc={};mc.items.forEach(function(q){usedMc[q._entry.id]=1;});
+  var num=drawSet(units,inds,s.oNum,s.mix,s.order,cap,function(e){return !usedMc[e.id]&&numBaseS(e);},floorListFor(uPoolS,fCodesS,coveredS,numBaseS,partsS));
+  markCov(num.items);
+  var usedMN={};Object.keys(usedMc).forEach(function(k){usedMN[k]=1;});num.items.forEach(function(q){usedMN[q._entry.id]=1;});
+  var wr=drawSet(units,inds,s.oWr,s.mix,s.order,cap,function(e){return !usedMN[e.id]&&wrBaseS(e);},floorListFor(uPoolS,fCodesS,coveredS,wrBaseS,partsS));
+  function fixMc(q){var tries=0;while(q.type!=="mc"&&tries<40){var nq=q._entry.gen();nq._entry=q._entry;q=nq;tries++;}return q;}
+  function fixPin(q,want){
+    var tries=0;
+    while(q.type!==want&&tries<40){
+      if(q.type==="mc"&&bimodalClass(q._entry)){var sq=stripQ(q);if(sq.type===want)return sq;}
+      var nq=q._entry.gen();nq._entry=q._entry;q=nq;tries++;
+    }
+    if(q.type==="mc"&&bimodalClass(q._entry)){var sq2=stripQ(q);if(sq2.type===want)return sq2;}
+    return q.type===want?q:null;
+  }
+  var mcItems=mc.items.map(fixMc);
+  var numItems=num.items.map(function(q){return fixPin(q,"num");}).filter(function(q){return !!q;});
+  var wrItems=wr.items.map(function(q){return fixPin(q,"text");}).filter(function(q){return !!q;});
+  var items=rampSortItems(mcItems.concat(numItems,wrItems),s);
+  function distinct(list){var seen={};list.forEach(function(q){seen[q._entry.id]=1;});return Object.keys(seen).length;}
+  var mcD=distinct(mcItems),numD=distinct(numItems),wrD=distinct(wrItems);
+  return {items:items,thin:mc.thin||num.thin||wr.thin||items.length<(s.oMc+s.oNum+s.oWr),pool:mc.pool+num.pool+wr.pool,shortMc:mcD<s.oMc,shortNum:numD<s.oNum,shortWr:wrD<s.oWr,mcDistinct:mcD,numDistinct:numD,wrDistinct:wrD};
+}
+
+function drawOnlineSet(s,units,inds,cap){
+  /* Three-count split (Dec 2, 2026): unless the settings carry
+     the legacy two-count shape (a pre-change link's omc/ofi),
+     the draw runs as three parts in drawOnlineSet3
+     (snippets/practice3.js.txt). The body below is the legacy
+     two-count draw, kept verbatim so an old link composes
+     exactly the set it always composed. */
+  if(!s.oFiLegacy)return drawOnlineSet3(s,units,inds,cap);
+  /* Floor coordination for the two-count split (Ruling 12,
+     November 21, 2026): the set floor is the selected
+     indicators with entries in the union of the two parts
+     pools under the current settings. The multiple choice part
+     is offered the indicators only it can cover first, then
+     the rest; the fill-in part is offered whatever the first
+     part left uncovered. Each part reserves inside its own
+     count, so both counts stand exactly. */
+  var mcPredS=function(e){return probeType(e)==="mc"&&(!bimodalClass(e)||s.bimodal);};
+  var fiBaseS=function(e){return probeType(e)!=="mc"||!!bimodalClass(e);};
+  var uPoolS=poolFor(units,inds,cap);
+  if(typeof pkIncluded==="function"&&!pkIncluded())uPoolS=uPoolS.filter(function(e){return !(typeof isPK==="function"&&isPK(e));});
+  var allowS=null;
+  if(!inds||!inds.length){var regOS=(typeof window!=="undefined"&&window.__COURSE&&window.__COURSE.unitInd)||null;
+    if(regOS){allowS={};units.forEach(function(u){(regOS[u]||[]).forEach(function(c){allowS[c]=1;});});}}
+  var fCodesS=[],fSeenS={};
+  uPoolS.forEach(function(e){e.indicators.forEach(function(c){if(!fSeenS[c]&&(!allowS||allowS[c])&&(!inds||!inds.length||inds.indexOf(c)>=0)){fSeenS[c]=1;fCodesS.push(c);}});});
+  var mcOnlyS=[],restS=[];
+  fCodesS.forEach(function(c){
+    var inMcS=uPoolS.some(function(e){return e.indicators.indexOf(c)>=0&&mcPredS(e);});
+    var inFiS=uPoolS.some(function(e){return e.indicators.indexOf(c)>=0&&fiBaseS(e);});
+    if(inMcS&&!inFiS)mcOnlyS.push(c);else if(inMcS||inFiS)restS.push(c);
+  });
+  var mcFloorS=shuffle(mcOnlyS).concat(shuffle(restS));
+  var mc=drawSet(units,inds,s.oMc,s.mix,s.order,cap,mcPredS,mcFloorS);
+  var usedMc={};mc.items.forEach(function(q){usedMc[q._entry.id]=1;});
+  var covMcS={};mc.items.forEach(function(q){q._entry.indicators.forEach(function(c){covMcS[c]=1;});});
+  var fiFloorS=fCodesS.filter(function(c){return !covMcS[c];});
+  var fi=drawSet(units,inds,s.oFi,s.mix,s.order,cap,function(e){return !usedMc[e.id]&&fiBaseS(e);},fiFloorS);
+  function fixMc(q){var tries=0;while(q.type!=="mc"&&tries<40){var nq=q._entry.gen();nq._entry=q._entry;q=nq;tries++;}return q;}
+  function fixFi(q){
+    if(q.type==="mc"&&bimodalClass(q._entry))return stripQ(q);
+    var tries=0;
+    while(q.type==="mc"&&tries<40){var nq=q._entry.gen();nq._entry=q._entry;q=nq;if(q.type==="mc"&&bimodalClass(q._entry))return stripQ(q);tries++;}
+    return q;
+  }
+  var mcItems=mc.items.map(fixMc),fiItems=fi.items.map(fixFi);
+  var items=rampSortItems(mcItems.concat(fiItems),s);
+  function distinct(list){var seen={};list.forEach(function(q){seen[q._entry.id]=1;});return Object.keys(seen).length;}
+  var mcD=distinct(mcItems),fiD=distinct(fiItems);
+  return {items:items,thin:mc.thin||fi.thin||items.length<(s.oMc+s.oFi),pool:mc.pool+fi.pool,shortMc:mcD<s.oMc,shortFi:fiD<s.oFi,mcDistinct:mcD,fiDistinct:fiD};
+}
+
+function tEntryById(id){for(var i=0;i<BANK.length;i++)if(BANK[i].id===id)return BANK[i];return null;}
+
+function tB64(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+
+function tUnB64(s){s=String(s).replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return decodeURIComponent(escape(atob(s)));}
+
+function tRawQ(q){var r={p:q.prompt,t:q.type,s:q.solution};if(q.type==="mc"){r.o=q.options;r.c=q.correct;}else if(q.type==="num"){r.a=q.answer;r.to=q.tol;}else{r.an=q.answers;}if(q.answerText)r.at=q.answerText;if(q.selfCheck)r.sc=1;if(q.figure)r.f=q.figure;return r;}
+
+function tScanStream(e,nonce,wantType,avoid,salt){
+  /* First acceptable candidate in the slot's seeded stream, returned
+     with its absolute index in the stream. The set token stores that
+     index, so a set link redraws the exact same candidate no matter
+     what the avoid set looks like when the link is reopened: edits
+     freeze against the whole current set, rebuilds against the slots
+     before them, and the index keeps the two in agreement. */
+  return withSeed("tset|"+salt+"|"+e.id+"|"+nonce,function(){
+    var k,cand;
+    for(k=0;k<60;k++){cand=e.gen();cand._entry=e;if(wantType&&wantType!=="mc"&&cand.type==="mc"&&bimodalClass(e))cand=stripQ(cand);
+      if(wantType&&cand.type!==wantType)continue;
+      if(avoid&&avoid[canonQ(cand)])continue;
+      return {q:cand,idx:k};}
+    for(k=60;k<120;k++){cand=e.gen();cand._entry=e;if(wantType&&wantType!=="mc"&&cand.type==="mc"&&bimodalClass(e))cand=stripQ(cand);
+      if(wantType&&cand.type!==wantType)continue;
+      return {q:cand,idx:k};}
+    cand=e.gen();cand._entry=e;if(wantType&&wantType!=="mc"&&cand.type==="mc"&&bimodalClass(e))cand=stripQ(cand);return {q:cand,idx:120};
+  });
+}
+
+function tStreamDraw(e,nonce,idx,salt){
+  return withSeed("tset|"+salt+"|"+e.id+"|"+nonce,function(){
+    var cand=null;for(var k=0;k<=idx;k++){cand=e.gen();cand._entry=e;}
+    return cand;
+  });
+}
+
+function bimodalClass(e){
+  /* Bimodal registration (Spec-Bimodal-Questions-2026-11-19.md):
+     the bank module's BIMODAL manifest maps an entry id to its
+     checkability class, "a" (online-checkable stripped answers)
+     or "b" (print/self-check). Anything else is not bimodal. */
+  if(!e||!e.id)return null;
+  var B=(typeof BIMODAL!=="undefined"&&BIMODAL)||(typeof window!=="undefined"&&window.__BANK_BIMODAL)||{};
+  var c=B[e.id];
+  return (c==="a"||c==="b")?c:null;
+}
+
+function stripQ(q){
+  /* The stripped form of a bimodal entry's multiple-choice draw:
+     same stem, figure and worked solution, options removed, the
+     answer carried as the correct option's content. Class (a)
+     deals as a numeric question when the answer parses as a pure
+     number (tolerance 0 for integers, 1 percent otherwise) and
+     otherwise as a short text question checked against accepted
+     forms of the answer; class (b) deals as a text question in
+     the prose self-check flow. Non-multiple-choice questions and
+     questions whose entry is not bimodal pass through unchanged. */
+  function plainT(s){
+    return String(s==null?"":s).replace(/<[^>]*>/g," ").replace(/&nbsp;/g," ").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&amp;/g,"&").replace(/\s+/g," ").trim();
+  }
+  function detexT(s){
+    var t=String(s==null?"":s);
+    t=t.replace(/\\\(|\\\)|\\\[|\\\]/g," ").replace(/\$+/g," ");
+    t=t.replace(/\\sqrt\{((?:[^{}]|\{[^{}]*\})*)\}/g,"sqrt($1)");
+    t=t.replace(/\\d?frac\{((?:[^{}]|\{[^{}]*\})*)\}\{((?:[^{}]|\{[^{}]*\})*)\}/g,"$1/$2");
+    t=t.replace(/\\infty/g,"infinity");
+    t=t.replace(/\\pi/g,"pi").replace(/\\theta/g,"theta").replace(/\\alpha/g,"alpha").replace(/\\beta/g,"beta").replace(/\\gamma/g,"gamma").replace(/\\Delta/g,"Delta").replace(/\\delta/g,"delta");
+    t=t.replace(/\\pm/g,"±").replace(/\\times/g,"×").replace(/\\leq/g,"<=").replace(/\\geq/g,">=").replace(/\\neq/g,"≠");
+    t=t.replace(/\\(?:text|mathrm|mathbf|mathit|operatorname)\{([^{}]*)\}/g,"$1");
+    t=t.replace(/\\%/g,"%").replace(/\\,/g,"");
+    t=t.replace(/\\[a-zA-Z]+/g," ").replace(/[{}]/g," ").replace(/\\/g," ");
+    return plainT(t);
+  }
+  if(!q||q.type!=="mc"||!q._entry)return q;
+  var cls=bimodalClass(q._entry);
+  if(!cls)return q;
+  var rawOpt=String(q.options[q.correct]);
+  var out={};
+  for(var k in q){if(k!=="options"&&k!=="correct"&&k!=="fb")out[k]=q[k];}
+  out.stripped=true;
+  out.answerText=rawOpt;
+  var dt=detexT(rawOpt);
+  if(cls==="a"){
+    var numT=dt.replace(/[$,%°]/g,"").replace(/,/g,"").trim();
+    if(/^[-+]?(\d+\.?\d*|\.\d+)$/.test(numT)){
+      var v=parseFloat(numT);
+      out.type="num";out.answer=v;
+      out.tol=(v===Math.round(v))?0:Math.max(Math.abs(v)*0.01,1e-9);
+      delete out.answers;
+      return out;
+    }
+    var vars={},addV=function(s){s=String(s||"").toLowerCase().replace(/\s+/g," ").trim();if(s)vars[s]=1;};
+    addV(dt);addV(plainT(rawOpt));
+    var xm=dt.match(/^x\s*=\s*(.+)$/);if(xm)addV(xm[1]);
+    Object.keys(vars).slice().forEach(function(s){
+      if(s.indexOf("infinity")>=0)addV(s.replace(/infinity/g,"inf"));
+      addV(s.replace(/±/g,"+/-"));addV(s.replace(/×/g,"x"));addV(s.replace(/≠/g,"!="));addV(s.replace(/\bpi\b/g,"π"));
+    });
+    /* Wording variants, November 24, 2026 (Jason's ruling on the Report a Problem
+       items bio-u1-52-q01 and es-u3-32-q03): the same phrase with or without a
+       leading article, and with the final word's trailing s on or off, is the
+       same answer. Mechanical variants only, like the symbol swaps above. */
+    Object.keys(vars).slice().forEach(function(s){
+      var na=s.replace(/^(a|an|the)\s+/,"");if(na!==s)addV(na);
+      var w=s.split(" "),last=w[w.length-1];
+      if(/^[a-z]{3,}$/.test(last)){
+        if(/s$/.test(last)&&!/ss$/.test(last)){var v1=w.slice();v1[v1.length-1]=last.slice(0,-1);addV(v1.join(" "));}
+        else if(!/s$/.test(last)){var v2=w.slice();v2[v2.length-1]=last+"s";addV(v2.join(" "));}
+      }
+    });
+    /* Count variants, November 24, 2026 (Jason's ruling on Math 2201
+       u3-vertex-intercepts): when the stem asks "how many" and the key is a
+       counting phrase ("Two x-intercepts", "One x-intercept",
+       "No x-intercepts"), the bare count is the same answer in any of its
+       forms: the digit, the number word, and for a zero count also "none".
+       Mechanical variants only, like the passes above; the "of" guard keeps
+       keys like "One of the factors" out. */
+    var cm=dt.toLowerCase().match(/^(no|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d+)\s+(\S+)/);
+    if(cm&&cm[2]!=="of"&&/how many/i.test(q.prompt||"")){
+      var cwords=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"];
+      var cn=cm[1]==="no"?0:(/^\d+$/.test(cm[1])?parseInt(cm[1],10):cwords.indexOf(cm[1]));
+      if(cn>=0){addV(String(cn));if(cn<cwords.length)addV(cwords[cn]);if(cn===0)addV("none");}
+    }
+    out.type="text";out.answers=Object.keys(vars);
+    if(!out.answers.length){out.answers=[dt.toLowerCase()];out.selfCheck=true;}
+    return out;
+  }
+  out.type="text";
+  out.answers=[dt.toLowerCase()];
+  out.selfCheck=true;
+  return out;
+}
+
+function tBuildTok(tok,avoid,salt){
+  var id=null,n=0,idx=0,raw=null,at=tok.indexOf("@");
+  if(at>=0){id=tok.slice(0,at);try{raw=JSON.parse(tUnB64(tok.slice(at+1)));}catch(e){raw=null;}}
+  else{var m=tok.match(/^([a-z0-9-]+)\.(\d+)\.(\d+)([MNT])$/);if(!m)return null;id=m[1];n=+m[2];idx=+m[3];}
+  var e=tEntryById(id);if(!e)return null;
+  var q;
+  if(raw){q={prompt:raw.p,type:raw.t,solution:raw.s,_entry:e};if(raw.o){q.options=raw.o;q.correct=raw.c;}if(raw.t==="num"){q.answer=raw.a;q.tol=raw.to;}else if(raw.an){q.answers=raw.an;}if(raw.at)q.answerText=raw.at;if(raw.sc)q.selfCheck=true;if(raw.f)q.figure=raw.f;}
+  else{q=tStreamDraw(e,n,idx,salt);}
+  var declT=raw?raw.t:(at<0?(tok.slice(-1)==="N"?"num":(tok.slice(-1)==="T"?"text":"mc")):"mc");
+  if(q.type==="mc"&&declT!=="mc"&&bimodalClass(e))q=stripQ(q);
+  if(avoid)avoid[canonQ(q)]=1;
+  q._tuid="u"+(++_tUid);q._ts={n:n,i:idx,t:q.type,raw:raw};
+  return q;
+}
+
+function shufQ(q){
+  if(!q||q.type!=="mc"||!q.options||q.options.length<2)return q;
+  var idx=q.options.map(function(_,j){return j;});
+  for(var i=idx.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=idx[i];idx[i]=idx[j];idx[j]=t;}
+  if(idx.every(function(v,j){return v===j;}))return q;
+  var nq=Object.assign({},q);
+  nq.options=idx.map(function(k){return q.options[k];});
+  nq.correct=idx.indexOf(q.correct);
+  return nq;
+}
+
+function stepHTML(h){
+  var out="",i=0,inTex=false;
+  while(i<h.length){
+    if(h.startsWith("\\(",i)){inTex=true;out+="\\(";i+=2;continue;}
+    if(h.startsWith("\\)",i)){inTex=false;out+="\\)";i+=2;continue;}
+    if(!inTex&&h[i]==="<"){var j=h.indexOf(">",i);if(j<0){out+=h.slice(i);break;}out+=h.slice(i,j+1);i=j+1;continue;}
+    if(!inTex&&(h[i]==="."||h[i]==="?"||h[i]==="!")&&h[i+1]===" "){
+      var n=h[i+2]||"";
+      if(/[A-Z0-9]/.test(n)||h.startsWith("\\(",i+2)||h.startsWith("<b>",i+2)){out+=h[i]+"<br>";i+=2;continue;}
+    }
+    if(!inTex&&h[i]===";"&&h[i+1]===" "){out+=";<br>";i+=2;continue;}
+    out+=h[i];i++;
+  }
+  return out;
+}
+
+function isProseText(q){return !!q&&q.type==="text"&&((q.selfCheck===true)||(!!q.answers&&q.answers.length>0&&Math.min.apply(null,q.answers.map(function(a){return String(a).length;}))>PROSE_TEXT_MIN));}
+
+function typesetMath(el){
+  if(!el)return;
+  if(window.renderMathInElement){
+    try{renderMathInElement(el,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false});}catch(e){}
+  }else if(el.querySelectorAll){
+    var walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+    var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+    nodes.forEach(function(n){if(n.nodeValue.indexOf("\\(")>=0||n.nodeValue.indexOf("\\[")>=0)n.nodeValue=n.nodeValue.replace(/\\\(|\\\)|\\\[|\\\]/g,"");});
+  }
+}
+
+function topicInds(){
+  var map=topicMapOf(),out=[];
+  if(!map)return out;
+  var units=state.units.slice().sort(function(a,b){return a-b;});
+  units.forEach(function(u){
+    (map[u]||[]).forEach(function(t,i){
+      if(state.topics.indexOf(u+":"+i)>=0)(t.indicators||[]).forEach(function(c){if(out.indexOf(c)<0)out.push(c);});
+    });
+  });
+  return out;
+}
+
+function tags(q){
+  var e=q._entry;
+  return '<span class="tag">'+L9("Unit ","Unité ")+e.unit+'</span> '+(TEACHER?'<span class="tag ind">'+e.indicators.join(", ")+'</span> ':"")+'<span class="tag lvl">'+L9("Level ","Niveau ")+e.level+((TEACHER&&typeof LEVELBASIS!=="undefined"&&LEVELBASIS&&LEVELBASIS[e.id])?(" · "+LEVELBASIS[e.id]):"")+'</span>'+(e.enrich?' <span class="tag enr">Enrichment</span>':"")+(e.cpt?' <span class="tag cpt">Placement test</span>':"")+((typeof isPK==="function"&&isPK(e))?' <span class="tag pk">'+L9("Prior knowledge","Connaissances préalables")+'</span>':"");
+}
+
+function pkGroupLabel(g){
+  var p=PK_GROUP_LABELS[g];
+  if(p)return L9(p[0],p[1]);
+  var w=String(g).replace(/-/g," ");
+  return w.charAt(0).toUpperCase()+w.slice(1);
+}
+
+</script>
+<script>
+/* ================================================================
+   Set player: page logic (hand-written for play.html).
+   The set engine above this script (question chassis, bank
+   registration, and the shell functions marked as ported from
+   index.html) is the app's own code, carried over verbatim. What
+   lives here is only what the player adds: resolving a set code
+   through the registry, mirroring the shell's settings for the
+   resolved address, rebuilding the set, and the one question at
+   a time play screen.
+   ================================================================ */
+
+/* ---------- GoatCounter pageview (the shell's own pattern) ----------
+   One pageview per page load, path /play.html, no event data, no
+   student data. A blocked or failed send changes nothing. */
+var PLAY_ANALYTICS_ENDPOINT = "https://cdli.goatcounter.com/count";
+function playAnalyticsPageview() {
+  try {
+    var url = PLAY_ANALYTICS_ENDPOINT + "?p=" + encodeURIComponent("/play.html");
+    if (navigator.sendBeacon && navigator.sendBeacon(url)) return;
+    var img = new Image(); img.src = url;
+  } catch (e) {}
+}
+
+/* ---------- Height reporting to an embedding page ----------
+   After every render the player posts its content height to the
+   parent window; see the note at the top of this file for the
+   message shape and the listener a shell page carries. With no
+   listener (or no parent) the page simply scrolls inside
+   whatever fixed height the iframe was given. */
+function postHeight() {
+  try {
+    if (!window.parent || window.parent === window) return;
+    var h = 0;
+    if (document.documentElement && document.documentElement.scrollHeight) h = document.documentElement.scrollHeight;
+    if (document.body && document.body.scrollHeight > h) h = document.body.scrollHeight;
+    if (h > 0) window.parent.postMessage({ type: "ra-play-height", height: h }, "*");
+  } catch (e) {}
+}
+function postHeightSoon() {
+  postHeight();
+  if (window.requestAnimationFrame) window.requestAnimationFrame(function () { postHeight(); });
+  window.setTimeout(postHeight, 60);
+}
+
+/* ---------- Completion hook ----------
+   reportCompletion(score) is called every time the final screen
+   is shown, with score = {correct, checked, total}: the counts
+   in the app's own terms (correct on first checks, checked so
+   far, questions in the set). For the pilot it does nothing: no
+   completion is tracked and nothing leaves the browser. The
+   SCORM wrapper scoped with the player (a thin loader package
+   per opener, imported into the shell) is the step that will
+   pass these counts to Brightspace; it only has to replace this
+   one function. */
+function reportCompletion(score) { /* no-op in the pilot */ }
+
+/* ---------- Set code registry (ported from the shell) ----------
+   The same registry the app and Review Rally read: the snapshot
+   file beside this page and the registry sheet's gviz feed,
+   queried in parallel, first hit wins. Rows are admitted by the
+   shell's own registryRowOK (ported above with the engine), so
+   exact set addresses and settings plus seed addresses both
+   resolve here, exactly as they do in the app. */
+var PLAY_REGISTRY = {
+  sheetId: "1O1B-_vodjxbgZLKI4DnqiX9anYEcufDWbrSEC8coHDY",
+  sheetTab: "Form Responses 1",
+  snapshotUrl: "code-registry.json"
+};
+var PLAY_CODE_RE = /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/;
+function fetchPlaySnapshotCodes() {
+  var attempt;
+  try {
+    if (typeof fetch !== "function") throw new Error("no fetch");
+    attempt = fetch(PLAY_REGISTRY.snapshotUrl).then(function (r) {
+      if (!r.ok) throw new Error("snapshot read failed");
+      return r.json();
+    }).then(function (data) {
+      var src = (data && data.codes) || {}, codes = {}, n = 0;
+      Object.keys(src).forEach(function (code) {
+        var q = String(src[code]);
+        if (registryRowOK(code, q)) { codes[code] = q; n++; }
+      });
+      return { ok: true, codes: codes, rows: n };
+    });
+  } catch (e) { attempt = Promise.reject(e); }
+  return attempt.then(function (res) { return res; }, function () { return { ok: false, codes: {}, rows: 0 }; });
+}
+function fetchPlaySheetCodes() {
+  var url = "https://docs.google.com/spreadsheets/d/" + PLAY_REGISTRY.sheetId + "/gviz/tq?tqx=out:json&sheet=" + encodeURIComponent(PLAY_REGISTRY.sheetTab);
+  var attempt;
+  try {
+    if (typeof fetch !== "function") throw new Error("no fetch");
+    attempt = fetch(url).then(function (r) { return r.text(); }).then(function (txt) {
+      var a = txt.indexOf("{"), b = txt.lastIndexOf("}");
+      if (a < 0 || b <= a) throw new Error("registry response not understood");
+      var data = JSON.parse(txt.slice(a, b + 1));
+      var rows = (data.table && data.table.rows) || [], codes = {}, n = 0;
+      rows.forEach(function (row) {
+        var c = row.c || [];
+        var code = c[1] && c[1].v ? String(c[1].v).toUpperCase().replace(/[^A-Z0-9]/g, "") : "";
+        var q = c[2] && c[2].v ? String(c[2].v) : "";
+        if (registryRowOK(code, q)) { codes[code] = q; n++; }
+      });
+      return { ok: true, codes: codes, rows: n };
+    });
+  } catch (e) { attempt = Promise.reject(e); }
+  return attempt.then(function (res) { return res; }, function () { return { ok: false, codes: {}, rows: 0 }; });
+}
+function resolvePlayCode(code) {
+  return new Promise(function (resolve) {
+    var settled = 0, done = false;
+    function fin() { settled++; if (settled >= 2 && !done) { done = true; resolve(null); } }
+    function tryHit(q) { if (q && !done) { done = true; resolve(q); } }
+    fetchPlaySnapshotCodes().then(function (s) { tryHit(s && s.codes ? s.codes[code] : null); fin(); }, function () { fin(); });
+    fetchPlaySheetCodes().then(function (s) { tryHit(s && s.codes ? s.codes[code] : null); fin(); }, function () { fin(); });
+  });
+}
+/* What a student (or a shell page link) hands the player: a bare
+   six character code, a short codeopen link (take its code), or a
+   full set link (take its whole set address, as it stands). */
+function parsePlayInput(raw) {
+  var v = String(raw == null ? "" : raw).trim();
+  if (!v) return { error: L9("Type the six character set code, or paste the share link from the Review Apps.", "Tape le code d'ensemble de six caractères, ou colle le lien de partage des Review Apps.") };
+  if (/^https?:\/\//i.test(v) || v.indexOf("?") >= 0) {
+    var qi = v.indexOf("?");
+    var qs = qi >= 0 ? v.slice(qi + 1) : "";
+    var hash = qs.indexOf("#"); if (hash >= 0) qs = qs.slice(0, hash);
+    var p = new URLSearchParams(qs);
+    var co = (p.get("codeopen") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (co) {
+      if (PLAY_CODE_RE.test(co)) return { code: co };
+      return { error: L9("The code in that link is not a set code the player can open. Check the link and try again.", "Le code dans ce lien n'est pas un code d'ensemble que le lecteur peut ouvrir. Vérifie le lien et réessaie.") };
+    }
+    if (p.get("set") || p.get("seed")) return { address: qs };
+    return { error: L9("That link does not carry a set. Copy the share link from the set in the Review Apps and try again.", "Ce lien ne contient pas d'ensemble. Copie le lien de partage de l'ensemble dans les Review Apps et réessaie.") };
+  }
+  var code = v.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (PLAY_CODE_RE.test(code)) return { code: code };
+  return { error: L9("That does not look like a set code or a set link. Type the six character set code, or paste the share link.", "Cela ne ressemble pas à un code d'ensemble ni à un lien d'ensemble. Tape le code de six caractères, ou colle le lien de partage.") };
+}
+
+/* ---------- Settings for a resolved address ----------
+   playSettings mirrors, step for step, what the app computes for
+   the same address on a cold code open: applyURL() writing the
+   picker controls and the captured control values (hidCtl), then
+   settings() reading them back. The picker controls do not exist
+   here, so their values ride in the ctl object below, seeded
+   with the controls' own markup defaults (countIn 10, oMcIn 10,
+   oNumIn 3, oWrIn 0, mcCountIn 10, ncNumIn 2, ncWrIn 3,
+   testXMcIn 0, testXCrIn 0, bmIn on, orderIn unit, chkIn each,
+   key and code boxes ticked). Two code-open facts are part of
+   the mirror, not accidents:
+   - The level mix comes from hidCtl: the lv1 to lv3 inputs live
+     in the teacher bar, which is rendered only after a set is
+     dealt, so settings() reads the captured mix at deal time.
+   - pkIncluded() is the shell's own function, run against the
+     hidden pkInRow shim in this page. On a cold code open the
+     app never refreshes that row after the payload applies, so
+     the row stays hidden and prior knowledge stays out of the
+     draw even when the address carries pkin=1. The session
+     payload route (a code typed on the home page, same tab)
+     refreshes the row and honours pkin; the player is a cold
+     arrival, so the cold route is the one mirrored here. */
+var playCtl = null;
+function playSettings(p) {
+  ONLINE_SPLIT = true; OFI_LEGACY = false; SHEET_LEGACY = false;
+  SHUFFLE_OPTS = false; NO_HINT = false; NO_EX = false; RETRY_KEEP = false;
+  PKONLY_DRAW = false; PKONLY_GROUPS = null; PKRETRY_GROUPS = null;
+  state = { units: [], inds: [], midCap: false, finalCap: false, testSel: null, view: "ind", topics: [] };
+  hidCtl = { mc: 10, nc: 5, mix: (window.__COURSE && window.__COURSE.defaultMix && window.__COURSE.defaultMix.join() !== "20,60,20" ? window.__COURSE.defaultMix.slice() : [20, 70, 10]), pk: false, enr: false, pkIn: false, pkOnly: false, cptOnly: false, pkGroups: null, bm: "on", txmc: 0, txcr: 0, omc: 10, ofi: 3, onum: 3, owr: 0, ncnum: 2, ncwr: 3 };
+  var ctl = playCtl = { countIn: "10", oMcIn: "10", oNumIn: "3", oWrIn: "0", mcCountIn: "10", ncNumIn: "2", ncWrIn: "3", testXMcIn: "0", testXCrIn: "0", bmIn: "on", orderIn: "unit", wsMcIn: "0", wsCrIn: "2.3", chkIn: "each", seedIn: "", keyChk: true, codeChk: true, timerChk: false };
+  var pkInChk = document.getElementById("pkInChk"); if (pkInChk) pkInChk.checked = false;
+  function cl60(v) { return Math.max(0, Math.min(60, +v || 0)); }
+  /* applyURL mirror, in the shell's own order */
+  if (p.get("preset") === "mid") { state.units = (window.__COURSE && window.__COURSE.presets.mid) ? window.__COURSE.presets.mid.units.slice() : []; state.finalCap = false; state.midCap = !!(window.__COURSE && window.__COURSE.presets.mid && window.__COURSE.presets.mid.cap); if (window.__COURSE && window.__COURSE.presets.mid && window.__COURSE.presets.mid.mix) hidCtl.mix = window.__COURSE.presets.mid.mix.slice(); }
+  else if (p.get("preset") === "final") { state.units = (window.__COURSE && window.__COURSE.presets.final) ? window.__COURSE.presets.final.units.slice() : []; state.midCap = false; state.finalCap = !!(window.__COURSE && window.__COURSE.presets.final && window.__COURSE.presets.final.cap); if (window.__COURSE && window.__COURSE.presets.final && window.__COURSE.presets.final.mix) hidCtl.mix = window.__COURSE.presets.final.mix.slice(); }
+  else if (p.get("unit")) { state.units = p.get("unit").split(",").map(Number).filter(function (u) { return UNITS[u]; }); }
+  if (p.get("indicator")) { state.inds = p.get("indicator").split(",").map(function (x) { return x.trim(); }); }
+  if (p.get("topics") && typeof topicMapOf === "function" && topicMapOf()) { state.view = "topic"; state.topics = p.get("topics").split(",").map(function (x) { return x.trim(); }).filter(function (x) { return x; }); }
+  if (p.get("count")) ctl.countIn = p.get("count");
+  if (p.get("onum") !== null || p.get("owr") !== null) { ONLINE_SPLIT = true; OFI_LEGACY = false; if (p.get("omc") !== null) ctl.oMcIn = p.get("omc"); if (p.get("onum") !== null) ctl.oNumIn = p.get("onum"); if (p.get("owr") !== null) ctl.oWrIn = p.get("owr"); ctl.countIn = String(cl60(ctl.oMcIn) + cl60(ctl.oNumIn) + cl60(ctl.oWrIn)); }
+  else if (p.get("omc") !== null || p.get("ofi") !== null) { ONLINE_SPLIT = true; OFI_LEGACY = true; if (p.get("omc") !== null) { hidCtl.omc = p.get("omc"); ctl.oMcIn = p.get("omc"); } if (p.get("ofi") !== null) hidCtl.ofi = p.get("ofi"); ctl.countIn = String(cl60(hidCtl.omc) + cl60(hidCtl.ofi)); }
+  else if (p.get("count") !== null) ONLINE_SPLIT = false;
+  if (p.get("mc") !== null) ctl.mcCountIn = p.get("mc");
+  if (p.get("nnum") !== null || p.get("nwr") !== null) { SHEET_LEGACY = false; if (p.get("nnum") !== null) ctl.ncNumIn = p.get("nnum"); if (p.get("nwr") !== null) ctl.ncWrIn = p.get("nwr"); }
+  else if (p.get("nc") !== null) { SHEET_LEGACY = true; hidCtl.nc = p.get("nc"); }
+  if (p.get("txmc") !== null) ctl.testXMcIn = p.get("txmc");
+  if (p.get("txcr") !== null) ctl.testXCrIn = p.get("txcr");
+  if (p.get("bm") === "0") { hidCtl.bm = "off"; ctl.bmIn = "off"; }
+  if (p.get("key") === "0") ctl.keyChk = false;
+  if (p.get("scode") === "0") ctl.codeChk = false;
+  if (p.get("order")) ctl.orderIn = p.get("order");
+  if (p.get("wsmc") !== null) ctl.wsMcIn = p.get("wsmc");
+  else if (p.get("ws") !== null) ctl.wsMcIn = p.get("ws");
+  if (p.get("wscr") !== null) ctl.wsCrIn = p.get("wscr");
+  else if (p.get("ws") !== null) ctl.wsCrIn = p.get("ws");
+  if (p.get("chk") === "end") ctl.chkIn = "end";
+  if (p.get("tm") === "1") ctl.timerChk = true;
+  if (p.get("enr") === "1") hidCtl.enr = true;
+  if (p.get("pkin") === "1") { hidCtl.pkIn = true; if (pkInChk) pkInChk.checked = true; }
+  if (p.get("pkin") === "0") { hidCtl.pkIn = false; if (pkInChk) pkInChk.checked = false; }
+  if (p.get("pkonly") === "1") hidCtl.pkOnly = true;
+  if (p.get("cpt") === "1") hidCtl.cptOnly = true;
+  if (p.get("grp")) { hidCtl.pkGroups = p.get("grp").split(",").map(function (x) { return x.trim(); }).filter(function (x) { return x; }); }
+  if (p.get("seed")) ctl.seedIn = p.get("seed");
+  if (p.get("levels")) { var lv = p.get("levels").split(",").map(Number); if (lv.length === 3) hidCtl.mix = [lv[0], lv[1], lv[2]]; }
+  if (p.get("shuf") === "1") SHUFFLE_OPTS = true;
+  if (p.get("nohint") === "1") NO_HINT = true;
+  if (p.get("noex") === "1") NO_EX = true;
+  if (p.get("rkeep") === "1") RETRY_KEEP = true;
+  /* readUnits mirror: the unit boxes are built from state.units
+     and read back in unit order, so the list lands ascending. */
+  state.units = state.units.slice().sort(function (a, b) { return a - b; });
+  /* readInds mirror: the indicator boxes are rendered per unit,
+     in registry order, ticked from state.inds, and read back in
+     that order; the topic view reads through topicInds(). */
+  if (state.view === "topic") { state.inds = state.topics.length ? topicInds() : []; }
+  else {
+    var want = state.inds, eff = [];
+    state.units.forEach(function (u) { (UNIT_IND[u] || []).forEach(function (c) { if (want.indexOf(c) >= 0 && eff.indexOf(c) < 0) eff.push(c); }); });
+    state.inds = eff;
+  }
+  /* settings() mirror, value for value */
+  if (ONLINE_SPLIT && !pkOnlyActive()) { ctl.countIn = String(cl60(ctl.oMcIn) + (OFI_LEGACY ? cl60(hidCtl.ofi) : cl60(ctl.oNumIn)) + (OFI_LEGACY ? 0 : cl60(ctl.oWrIn))); }
+  var s = {
+    units: state.units.slice(), inds: state.inds.slice(), midCap: state.midCap, finalCap: state.finalCap,
+    testSel: state.testSel ? { unit: state.testSel.unit, test: state.testSel.test } : null,
+    count: Math.max(1, Math.min(60, +ctl.countIn || 10)),
+    oMc: cl60(ctl.oMcIn), oNum: cl60(ctl.oNumIn), oWr: cl60(ctl.oWrIn),
+    oFi: OFI_LEGACY ? cl60(hidCtl.ofi) : cl60(ctl.oNumIn) + cl60(ctl.oWrIn),
+    oFiLegacy: OFI_LEGACY, oSplit: ONLINE_SPLIT,
+    mcCount: cl60(ctl.mcCountIn), ncNum: cl60(ctl.ncNumIn), ncWr: cl60(ctl.ncWrIn),
+    ncCount: SHEET_LEGACY ? cl60(hidCtl.nc) : cl60(ctl.ncNumIn) + cl60(ctl.ncWrIn),
+    sheetLegacy: SHEET_LEGACY,
+    view: state.view, topics: state.topics.slice(),
+    testXMc: Math.max(0, Math.min(30, +ctl.testXMcIn || 0)),
+    testXCr: Math.max(0, Math.min(20, +ctl.testXCrIn || 0)),
+    bimodal: ctl.bmIn !== "off",
+    wantKey: ctl.keyChk !== false, wantCode: ctl.codeChk !== false,
+    order: ctl.orderIn,
+    wsMc: parseFloat(ctl.wsMcIn), wsCr: parseFloat(ctl.wsCrIn),
+    chk: ctl.chkIn, timer: ctl.timerChk,
+    enr: enrichIncluded(), pkIn: pkIncluded(), pkOnly: pkOnlyActive(), cptOnly: cptOnlyActive(),
+    pkGroups: pkOnlyActive() ? pkGroupsActive() : null,
+    seed: (ctl.seedIn || "").trim(),
+    mix: [+hidCtl.mix[0] || 0, +hidCtl.mix[1] || 0, +hidCtl.mix[2] || 0]
+  };
+  return s;
+}
+
+/* ---------- Rebuilding the set ----------
+   Token sets rebuild through the shell's own tBuildTok, with
+   the practice conversion the app applies to sheet and exam
+   sets opened by code (tCodePracticeFromSet): the same tokens,
+   in the same order (for an exam, selected response first, then
+   constructed response), carried into practice. Seeded sets
+   deal through the student path of startOnline: the seeded
+   draw, the split draw when the address carries one, the
+   bimodal strip when the address turns answer choices off, and
+   the option shuffle when the address asks for it. */
+function rebuildTokenSet(setParam) {
+  var parts = setParam.split(":"); if (parts.length < 3) return null;
+  var view = parts[0].charAt(0), salt = parts[1], body = parts.slice(2).join(":");
+  var avoid = {}, items = [];
+  var push = function (tok) { if (tok) { var q = tBuildTok(tok, avoid, salt); if (q) items.push(q); } };
+  if (view === "p" || view === "s") { body.split(",").forEach(push); }
+  else if (view === "e") { var segs = body.split(";"); (segs[0] ? segs[0].split(",") : []).forEach(push); (segs[1] ? segs[1].split(",") : []).forEach(push); }
+  else return null;
+  if (!items.length) return null;
+  if (SHUFFLE_OPTS) items = items.map(shufQ);
+  return items;
+}
+function rebuildSeededSet(s) {
+  var sd = activeSeed(s); sessionSeed = sd;
+  PKONLY_DRAW = !!s.pkOnly;
+  PKONLY_GROUPS = (PKONLY_DRAW && s.pkGroups && s.pkGroups.length) ? s.pkGroups : null;
+  var osplit = s.oSplit && !s.pkOnly;
+  var cap = s.finalCap ? "final" : s.midCap;
+  var res = withSeed(sd, function () { return osplit ? drawOnlineSet(s, s.units, s.inds, cap) : drawSet(s.units, s.inds, s.count, s.mix, s.order, cap); });
+  PKONLY_DRAW = false; PKONLY_GROUPS = null;
+  var items = res.items;
+  if (!s.bimodal) items = items.map(function (q) { return (q.type === "mc" && bimodalClass(q._entry)) ? stripQ(q) : q; });
+  if (SHUFFLE_OPTS) items = items.map(shufQ);
+  return { items: items, thin: !!res.thin };
+}
+function loadBankFile(course) {
+  return new Promise(function (resolve, reject) {
+    var sc = document.createElement("script");
+    sc.src = "banks/" + course.bankFile;
+    sc.onload = function () {
+      window.CR_MARKS = window.__BANK_CRMARKS || {};
+      window.BIMODAL = window.__BANK_BIMODAL || {};
+      window.LEVELBASIS = window.__BANK_LEVELBASIS || null;
+      resolve();
+    };
+    sc.onerror = function () { reject(new Error("bank load failed")); };
+    document.head.appendChild(sc);
+  });
+}
+/* Resolve an address to a dealt set. Returns a promise of
+   {items, s, thin} or null when the address opens nothing here,
+   the same cases where the app's code open deals nothing: an
+   unknown course, a token set whose entries have all left the
+   bank, a seeded address with no scope, or nostart. */
+function buildFromAddress(qs) {
+  var p = new URLSearchParams(qs);
+  var courseId = p.get("course");
+  var course = (window.COURSES && courseId) ? window.COURSES[courseId] : null;
+  if (!course) return Promise.resolve(null);
+  window.__COURSE = course;
+  document.title = (course.appName || course.shortName) + " - " + L9("Set player", "Lecteur d'ensemble");
+  if (course.language) document.documentElement.lang = course.language;
+  UNITS = course.units || {}; INDICATORS = course.indicators || {}; UNIT_IND = course.unitInd || {};
+  FR9 = !!(course.language === "fr");
+  return loadBankFile(course).then(function () {
+    var s = playSettings(p);
+    lastSettings = s;
+    var setParam = p.get("set");
+    if (setParam) {
+      var items = rebuildTokenSet(setParam);
+      return items ? { items: items, s: s, thin: false } : null;
+    }
+    if (p.get("seed")) {
+      if (p.get("nostart") === "1") return null;
+      if (!p.get("unit") && !p.get("preset") && !p.get("indicator")) return null;
+      var mode = p.get("mode");
+      if (mode && mode !== "sheet" && mode !== "exam") return null;
+      var r = rebuildSeededSet(s);
+      return r.items.length ? { items: r.items, s: s, thin: r.thin } : null;
+    }
+    return null;
+  });
+}
+
+/* ---------- Play state ----------
+   One entry per question, mirroring the state the app keeps in
+   the DOM (fb datasets and the score counters): given is the
+   selected option index or the typed text, done marks the first
+   recorded result, selfAssess marks the self-assessment handover,
+   and the recorded result never changes after it lands (a later
+   self-rating change moves the counters, as rateProse does). */
+var PLAY = null;
+function freshPlayState(n) {
+  var st = [];
+  for (var i = 0; i < n; i++) st.push({ given: null, done: false, ok: false, selfAssess: false, selfRate: "", revealed: false, solShown: false, solUnlocked: false, hintStage: 0, hintShown: false, fbHtml: "", fbShow: false, fbtHtml: "" });
+  return st;
+}
+function startPlay(code, built) {
+  PLAY = {
+    code: code || "", items: built.items, s: built.s, thin: !!built.thin,
+    idx: 0, st: freshPlayState(built.items.length),
+    checked: 0, correct: 0, results: {}, help: {}, finished: false
+  };
+  window.__play = PLAY;
+  renderHead();
+  showQuestion(0);
+}
+function restartPlay() {
+  if (!PLAY) return;
+  PLAY.idx = 0; PLAY.st = freshPlayState(PLAY.items.length);
+  PLAY.checked = 0; PLAY.correct = 0; PLAY.results = {}; PLAY.help = {}; PLAY.finished = false;
+  renderHead();
+  showQuestion(0);
+}
+
+/* ---------- Rendering ---------- */
+function escA(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
+function renderHead() {
+  var c = window.__COURSE;
+  $("pCourse").textContent = c ? (c.appName || (c.shortName + " Review")) : "Review Apps";
+  $("pSetLine").textContent = PLAY && PLAY.code ? (L9("Set code: ", "Code de l'ensemble : ") + PLAY.code) : "";
+  $("pHead").hidden = false;
+  updateScoreLine();
+}
+function updateScoreLine() {
+  var el = $("pScore"); if (!el || !PLAY) return;
+  el.textContent = PLAY.checked ? (FR9 ? ("Pointage jusqu'à présent : " + PLAY.correct + " sur " + PLAY.checked + " vérifiées.") : ("Score so far: " + PLAY.correct + " of " + PLAY.checked + " checked.")) : L9("Check each question as you go, the worked solution is there when you want it.", "Vérifie chaque question au fur et à mesure, la solution détaillée est là quand tu en as besoin.");
+}
+function entryHints(q) {
+  if (!q || !q._entry || NO_HINT) return null;
+  var h1 = q._entry.hint1 || "", h2 = q._entry.hint2 || "";
+  return (h1 || h2) ? { h1: h1, h2: h2 } : null;
+}
+function showQuestion(i) {
+  if (!PLAY) return;
+  PLAY.idx = Math.max(0, Math.min(PLAY.items.length - 1, i));
+  PLAY.finished = false;
+  var q = PLAY.items[PLAY.idx], st = PLAY.st[PLAY.idx], n = PLAY.items.length;
+  $("pProgText").textContent = L9("Question ", "Question ") + (PLAY.idx + 1) + L9(" of ", " sur ") + n;
+  $("pProgBar").style.width = Math.round(100 * (PLAY.idx + 1) / n) + "%";
+  $("pProgWrap").hidden = false;
+  var h = "";
+  if (PLAY.idx === 0 && PLAY.thin) h += '<p class="thinNote">' + L9("Heads up: the question bank is still thin for this selection, so this set repeats practice on the same question shape (with new numbers) because there are not yet enough different questions to fill it.", "Attention : la banque de questions est encore mince pour cette sélection, alors cette série répète la pratique sur la même forme de question (avec de nouveaux nombres), car il n'y a pas encore assez de questions différentes pour la remplir.") + "</p>";
+  h += '<div class="qcard"><div class="qhead"><b>Question ' + (PLAY.idx + 1) + "</b> " + tags(q) + '</div><div class="prompt">' + stepHTML(q.prompt) + "</div>";
+  if (q.figure) h += '<div class="fig">' + q.figure + "</div>";
+  if (q.type === "mc") {
+    h += '<div class="opts">' + q.options.map(function (o, j) {
+      return '<label><input type="radio" name="popt" value="' + j + '"' + (st.given === j ? " checked" : "") + "> <b>" + "ABCD"[j] + ".</b> <span>" + o + "</span></label>";
+    }).join("") + "</div>";
+  } else if (q.type === "text") {
+    h += "<p>" + L9("Your answer: ", "Ta réponse : ") + '<textarea class="ans" id="pAns" rows="4" autocomplete="off"></textarea></p>';
+  } else {
+    h += "<p>" + L9("Your answer: ", "Ta réponse : ") + '<input type="text" class="ans" id="pAns" autocomplete="off"></p>';
+    if (q.type === "num" && !FR9) h += '<p class="hint">Very small or large answers can be typed like 7.94e-9.</p>';
+  }
+  var hints = entryHints(q);
+  h += '<p class="qbtns"><button type="button" id="pCheck">' + L9("Check", "Vérifier") + "</button> "
+    + (hints ? '<button type="button" class="alt" id="pHint">' + L9("Hint", "Indice") + "</button> " : "")
+    + '<button type="button" class="alt" id="pSolBtn"' + (st.solUnlocked ? "" : " disabled") + ">" + (st.solShown ? L9("Hide worked solution", "Masquer la solution détaillée") : L9("Show worked solution", "Voir la solution détaillée")) + "</button></p>"
+    + '<div class="fb' + (st.fbShow ? " show" : "") + '" id="pFb">' + st.fbHtml + "</div>"
+    + '<div class="fbtext" id="pFbt">' + st.fbtHtml + "</div>"
+    + (hints ? '<div class="hintbox" id="pHintBox"' + (st.hintShown ? "" : " hidden") + ">" + hintHtml(q, st.hintStage) + "</div>" : "")
+    + '<div class="sol' + (st.solShown ? " show" : "") + '" id="pSol"><b>' + L9("Worked solution:", "Solution détaillée :") + "</b> " + stepHTML(q.solution) + "</div>"
+    + (q.type === "text" ? '<div class="selfrate" id="pSr"' + (st.revealed ? "" : " hidden") + '><p class="srlead">' + L9("Compare your answer with the model answer and the marking points. How did you do?", "Compare ta réponse avec la réponse modèle et les points de notation. Comment t'en es-tu sorti ?") + '</p><p class="srbtns">'
+      + '<button type="button" class="alt' + (st.selfRate === "got" ? " rated" : "") + '" data-rate="got">' + L9("I got it", "Je l'ai réussie") + "</button> "
+      + '<button type="button" class="alt' + (st.selfRate === "part" ? " rated" : "") + '" data-rate="part">' + L9("I got part of it", "Je l'ai réussie en partie") + "</button> "
+      + '<button type="button" class="alt' + (st.selfRate === "missed" ? " rated" : "") + '" data-rate="missed">' + L9("I missed it", "Je l'ai manquée") + "</button></p></div>" : "")
+    + "</div>";
+  var stage = $("pStage");
+  stage.innerHTML = h;
+  $("pNav").hidden = false;
+  $("pBack").disabled = PLAY.idx === 0;
+  $("pNext").textContent = PLAY.idx === n - 1 ? L9("See my score", "Voir mon résultat") : L9("Next", "Suivant");
+  wireQuestion(q, st);
+  typesetMath(stage);
+  updateScoreLine();
+  postHeightSoon();
+}
+function wireQuestion(q, st) {
+  var stage = $("pStage");
+  if (q.type === "mc") {
+    Array.prototype.forEach.call(stage.querySelectorAll('input[name="popt"]'), function (r) {
+      r.addEventListener("change", function () { st.given = +r.value; });
+    });
+  } else {
+    var inp = $("pAns");
+    if (inp) {
+      if (st.given != null) inp.value = st.given;
+      inp.addEventListener("input", function () { st.given = inp.value; });
+    }
+  }
+  $("pCheck").addEventListener("click", playCheck);
+  var hb = $("pHint"); if (hb) hb.addEventListener("click", playHint);
+  $("pSolBtn").addEventListener("click", playToggleSolution);
+  Array.prototype.forEach.call(stage.querySelectorAll("[data-rate]"), function (b) {
+    b.addEventListener("click", function () { playRate(b.getAttribute("data-rate")); });
+  });
+}
+function setFb(st, html) {
+  st.fbHtml = html; st.fbShow = true;
+  var fb = $("pFb"); if (fb) { fb.innerHTML = html; fb.classList.add("show"); }
+}
+function setFbt(st, html) {
+  st.fbtHtml = html;
+  var fbt = $("pFbt"); if (fbt) fbt.innerHTML = html;
+}
+function noteHelp(st, q, kind) {
+  if (st.done) return;
+  if (kind === "sol" && isProseText(q)) return;
+  var i = PLAY.idx;
+  if (!PLAY.help[i]) PLAY.help[i] = {};
+  PLAY.help[i][kind] = 1;
+}
+function hintHtml(q, stage) {
+  var hints = entryHints(q); if (!hints || stage <= 0) return "";
+  var first = hints.h1 ? stepHTML(hints.h1) : L9("Work out the first step this kind of question calls for, and try just that step here.", "Trouve le premier pas que ce type de question demande, et essaie seulement ce pas ici.");
+  var h = "<b>" + L9("Hint:", "Indice :") + "</b> " + first;
+  if (stage >= 2 && hints.h2) h += "<br><b>" + L9("First step:", "Premier pas :") + "</b> " + stepHTML(hints.h2);
+  return h;
+}
+function playHint() {
+  var q = PLAY.items[PLAY.idx], st = PLAY.st[PLAY.idx];
+  var hints = entryHints(q); if (!hints) return;
+  var last = hints.h2 ? 2 : 1;
+  var box = $("pHintBox"); if (!box) return;
+  if (st.hintStage >= last) { st.hintStage = 0; st.hintShown = false; box.hidden = true; box.innerHTML = ""; }
+  else {
+    st.hintStage++;
+    st.hintShown = true;
+    box.innerHTML = hintHtml(q, st.hintStage);
+    box.hidden = false;
+    noteHelp(st, q, "hint");
+    typesetMath(box);
+  }
+  postHeightSoon();
+}
+function setSolShown(st, show) {
+  st.solShown = show;
+  var sol = $("pSol"); if (sol) sol.classList.toggle("show", show);
+  var b = $("pSolBtn");
+  if (b) b.textContent = show ? L9("Hide worked solution", "Masquer la solution détaillée") : L9("Show worked solution", "Voir la solution détaillée");
+}
+function unlockSol(st) {
+  st.solUnlocked = true;
+  var b = $("pSolBtn"); if (b) b.disabled = false;
+}
+function playToggleSolution() {
+  var q = PLAY.items[PLAY.idx], st = PLAY.st[PLAY.idx];
+  if (!st.solUnlocked) return;
+  var show = !st.solShown;
+  if (show) { st.hintStage = 0; st.hintShown = false; var hb = $("pHintBox"); if (hb) { hb.hidden = true; hb.innerHTML = ""; } noteHelp(st, q, "sol"); }
+  setSolShown(st, show);
+  postHeightSoon();
+}
+function playReveal(st) {
+  /* The designed reveal (prose check, or a short text mismatch
+     handed to self-assessment): the worked solution opens, the
+     hint closes, the solution button unlocks, and the rating
+     row shows. Mirrors proseReveal in the shell. */
+  setSolShown(st, true);
+  unlockSol(st);
+  st.hintStage = 0; st.hintShown = false;
+  var hb = $("pHintBox"); if (hb) { hb.hidden = true; hb.innerHTML = ""; }
+  st.revealed = true;
+  var sr = $("pSr"); if (sr) sr.hidden = false;
+}
+function recordResult(st, q, ok) {
+  st.done = true; st.ok = ok;
+  PLAY.checked++; if (ok) PLAY.correct++;
+  PLAY.results[PLAY.idx] = { ok: ok, inds: (q._entry ? q._entry.indicators.slice() : []) };
+  unlockSol(st);
+  updateScoreLine();
+}
+function playCheck() {
+  if (!PLAY || PLAY.finished) return;
+  var q = PLAY.items[PLAY.idx], st = PLAY.st[PLAY.idx], ok = false, given = null;
+  if (q.type === "mc") {
+    var sel = document.querySelector('input[name="popt"]:checked');
+    if (!sel) { setFb(st, '<span class="notyet">' + L9("Pick an option first.", "Choisis d'abord une option.") + "</span>"); postHeightSoon(); return; }
+    given = +sel.value; st.given = given; ok = (given === q.correct);
+  } else if (q.type === "num") {
+    var raw = ($("pAns") ? $("pAns").value : "") || "";
+    var v = FR9 ? frParseNum(raw) : parseFloat(raw.replace(/[$,%°]/g, ""));
+    if (isNaN(v)) { setFb(st, '<span class="notyet">' + L9("Type a number first.", "Entre d'abord un nombre.") + "</span>"); postHeightSoon(); return; }
+    st.given = raw; ok = Math.abs(v - q.answer) <= q.tol;
+  } else if (isProseText(q)) {
+    playCheckProse(q, st); postHeightSoon(); return;
+  } else {
+    var t = (($("pAns") ? $("pAns").value : "") || "").trim().toLowerCase().replace(/\s+/g, " ");
+    st.given = $("pAns") ? $("pAns").value : "";
+    ok = q.answers.some(function (a) { return t === a.replace(/\s+/g, " "); });
+    if (!ok) { playTextSelfAssess(q, st, t); postHeightSoon(); return; }
+  }
+  if (!st.done) recordResult(st, q, ok);
+  setFb(st, ok ? ('<span class="ok">' + L9("Correct.", "Exact.") + "</span> " + L9("Nice work.", "Beau travail.")) : ('<span class="notyet">' + L9("Not quite.", "Pas tout à fait.") + "</span> " + L9("Try again, or open the worked solution.", "Essaie encore, ou ouvre la solution détaillée.")));
+  setFbt(st, (q.type === "mc" && q.fb && given !== null && q.fb[given]) ? ("<b>" + L9("About your answer:", "À propos de ta réponse :") + "</b> " + stepHTML(q.fb[given])) : "");
+  if (ok) setSolShown(st, false);
+  var stage = $("pStage"); if (stage) typesetMath(stage);
+  postHeightSoon();
+}
+function playCheckProse(q, st) {
+  var txt = (($("pAns") ? $("pAns").value : "") || "").trim();
+  st.given = $("pAns") ? $("pAns").value : "";
+  if (!st.done && txt === "") {
+    setFb(st, '<span class="notyet">' + L9("Write an answer first.", "Écris d'abord une réponse.") + "</span> " + L9("Then compare it with the model answer and rate how you did.", "Compare-la ensuite avec la réponse modèle, puis note comment tu t'en es sorti."));
+    return;
+  }
+  if (!st.done) { st.fbHtml = ""; st.fbShow = false; var fb = $("pFb"); if (fb) { fb.innerHTML = ""; fb.classList.remove("show"); } }
+  playReveal(st);
+}
+function playTextSelfAssess(q, st, t) {
+  /* A short text mismatch is not a verdict (the shell's
+     textSelfAssess, November 24, 2026 ruling): the worked
+     solution opens and the student rates their answer; the
+     rating is the recorded result. Once a question is recorded,
+     or handed over once, later checks change nothing. */
+  if (st.done || st.selfAssess) return;
+  if (t === "") {
+    setFb(st, '<span class="notyet">' + L9("Write an answer first.", "Écris d'abord une réponse.") + "</span> " + L9("Then compare it with the worked solution and rate how you did.", "Compare-la ensuite avec la solution détaillée, puis note comment tu t'en es sorti."));
+    return;
+  }
+  st.selfAssess = true;
+  setFb(st, '<span class="notyet">' + L9("Not an exact match.", "Pas une correspondance exacte.") + "</span> " + L9("Compare your answer with the worked solution below, then rate how you did.", "Compare ta réponse avec la solution détaillée ci-dessous, puis note comment tu t'en es sorti."));
+  playReveal(st);
+}
+function playRate(rate) {
+  if (!PLAY || PLAY.finished) return;
+  var q = PLAY.items[PLAY.idx], st = PLAY.st[PLAY.idx];
+  var prev = st.selfRate || "";
+  var ok = (rate === "got");
+  if (!st.done) {
+    st.done = true; st.ok = ok;
+    PLAY.checked++; if (ok) PLAY.correct++;
+  } else if (prev && (prev === "got") !== ok) {
+    PLAY.correct += ok ? 1 : -1; st.ok = ok;
+  }
+  PLAY.results[PLAY.idx] = { ok: ok, inds: (q._entry ? q._entry.indicators.slice() : []) };
+  unlockSol(st);
+  st.selfRate = rate;
+  var sr = $("pSr");
+  if (sr) Array.prototype.forEach.call(sr.querySelectorAll("[data-rate]"), function (b) {
+    var on = b.getAttribute("data-rate") === rate;
+    b.classList.toggle("rated", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  setFb(st, rate === "got" ? ('<span class="ok">' + L9("You marked this: I got it.", "Tu as noté : je l'ai réussie.") + "</span> " + L9("Nice work.", "Beau travail."))
+    : rate === "part" ? ('<span class="notyet">' + L9("You marked this: I got part of it.", "Tu as noté : je l'ai réussie en partie.") + "</span> " + L9("Look at the marking points to see what was missing.", "Regarde les points de notation pour voir ce qui manquait."))
+    : ('<span class="notyet">' + L9("You marked this: I missed it.", "Tu as noté : je l'ai manquée.") + "</span> " + L9("Read the model answer and the marking points, then practise this idea again soon.", "Lis la réponse modèle et les points de notation, puis pratique cette idée de nouveau bientôt.")));
+  updateScoreLine();
+  postHeightSoon();
+}
+
+/* ---------- Final screen ----------
+   The score in the app's own terms, mirroring maybeSummary:
+   "You scored X of Y on first checks" once every question has a
+   recorded result, with the indicators to practise more (missed
+   indicators, plus the indicators of questions answered
+   correctly only after help), or the score so far while
+   questions remain unchecked. A prerequisite check set reads
+   out by skill group instead, as the app's summary does. */
+function showFinal() {
+  if (!PLAY) return;
+  PLAY.finished = true;
+  var total = PLAY.items.length;
+  var complete = PLAY.checked >= total;
+  var missed = [], helpedInds = [], anyHelped = false;
+  Object.keys(PLAY.results).forEach(function (k) { if (!PLAY.results[k].ok) PLAY.results[k].inds.forEach(function (c) { if (missed.indexOf(c) < 0) missed.push(c); }); });
+  Object.keys(PLAY.help).forEach(function (k) { if (PLAY.results[k] && PLAY.results[k].ok) { anyHelped = true; PLAY.results[k].inds.forEach(function (c) { if (helpedInds.indexOf(c) < 0 && missed.indexOf(c) < 0) helpedInds.push(c); }); } });
+  var practiceInds = missed.concat(helpedInds);
+  var h = '<div class="qcard summarybox">';
+  if (complete) {
+    h += "<h3>" + L9("Set complete", "Série terminée") + "</h3><p>" + (FR9 ? ("Tu as obtenu " + PLAY.correct + " sur " + total + " aux premières vérifications.") : ("You scored " + PLAY.correct + " of " + total + " on first checks.")) + "</p>";
+  } else {
+    h += "<h3>" + L9("Your score so far", "Ton pointage jusqu'à présent") + "</h3><p>" + (FR9 ? ("Pointage jusqu'à présent : " + PLAY.correct + " sur " + PLAY.checked + " vérifiées.") : ("Score so far: " + PLAY.correct + " of " + PLAY.checked + " checked.")) + "</p>"
+      + "<p>" + L9("Questions still to check: ", "Questions encore à vérifier : ") + (total - PLAY.checked) + "</p>";
+  }
+  if (complete && PLAY.s && PLAY.s.pkOnly) {
+    var gStat = {}, gList = [], gBridge = {};
+    PLAY.items.forEach(function (q, i) {
+      if (!q._entry) return;
+      var g = pkGroupOf(q._entry);
+      if (!gStat[g]) { gStat[g] = { missed: false, helped: false }; gList.push(g); }
+      if (q._entry.pkBridge) gBridge[g] = true;
+      if (PLAY.results[i] && !PLAY.results[i].ok) gStat[g].missed = true;
+      else if (PLAY.results[i] && PLAY.help[i]) gStat[g].helped = true;
+    });
+    var anyMissedG = gList.some(function (g) { return !gBridge[g] && (gStat[g].missed || gStat[g].helped); });
+    h += "<p><b>" + L9("Skills in this check:", "Compétences vérifiées :") + "</b></p><ul>" + gList.map(function (g) {
+      return "<li>" + pkGroupLabel(g) + L9(": ", " : ") + (gBridge[g] ? (gStat[g].missed || gStat[g].helped ? L9("a starting point for this unit", "un point de départ pour cette unité") : L9("solid", "solide")) : (gStat[g].missed || gStat[g].helped ? L9("needs more practice", "à pratiquer davantage") : L9("solid", "solide"))) + "</li>";
+    }).join("") + "</ul>";
+    if (!anyMissedG) h += "<p>" + L9("Every skill in this check was answered correctly on its first check. Nice work.", "Chaque compétence de cette vérification a été réussie à la première vérification. Beau travail.") + "</p>";
+  } else if (practiceInds.length) {
+    h += "<p><b>" + L9("Indicators to practise more:", "Notions à pratiquer davantage :") + "</b></p><ul>" + practiceInds.map(function (c) { return "<li>" + c + L9(": ", " : ") + (INDICATORS[c] || "") + "</li>"; }).join("") + "</ul>";
+  } else if (complete) {
+    h += "<p>" + L9("Every indicator in this set was answered correctly on its first check. Nice work.", "Chaque notion de cette série a été réussie à la première vérification. Beau travail.") + "</p>";
+  }
+  h += '<p class="qbtns"><button type="button" id="pAgain">' + L9("Start again", "Recommencer") + "</button>"
+    + (complete ? "" : ' <button type="button" class="alt" id="pResume">' + L9("Back to the questions", "Retour aux questions") + "</button>")
+    + "</p></div>";
+  $("pStage").innerHTML = h;
+  $("pProgText").textContent = L9("Set complete", "Série terminée");
+  $("pProgBar").style.width = "100%";
+  $("pNav").hidden = true;
+  $("pAgain").addEventListener("click", restartPlay);
+  var rs = $("pResume"); if (rs) rs.addEventListener("click", function () { var i = firstUnchecked(); showQuestion(i); });
+  updateScoreLine();
+  reportCompletion({ correct: PLAY.correct, checked: PLAY.checked, total: total });
+  postHeightSoon();
+}
+function firstUnchecked() {
+  if (!PLAY) return 0;
+  for (var i = 0; i < PLAY.items.length; i++) if (!PLAY.st[i].done) return i;
+  return PLAY.items.length - 1;
+}
+
+/* ---------- Landing and error states ---------- */
+function showLanding(msg, codeVal) {
+  PLAY = null;
+  $("pHead").hidden = true;
+  $("pProgWrap").hidden = true;
+  $("pNav").hidden = true;
+  var h = '<div class="qcard"><h3>' + L9("Play a set", "Jouer un ensemble") + "</h3>"
+    + "<p>" + L9("Type the six character set code, or paste the share link from the Review Apps. The set plays here, one question at a time.", "Tape le code d'ensemble de six caractères, ou colle le lien de partage des Review Apps. L'ensemble se joue ici, une question à la fois.") + "</p>"
+    + (msg ? '<p class="notyet" role="alert">' + msg + "</p>" : "")
+    + '<p><input type="text" id="pCodeIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="' + L9("Set code", "Code de l'ensemble") + '" value="' + escA(codeVal || "") + '"> <button type="button" id="pOpen">' + L9("Open set", "Ouvrir l'ensemble") + "</button></p></div>";
+  $("pStage").innerHTML = h;
+  $("pOpen").addEventListener("click", function () { openFromInput($("pCodeIn").value); });
+  $("pCodeIn").addEventListener("keydown", function (ev) { if (ev.key === "Enter") openFromInput($("pCodeIn").value); });
+  postHeightSoon();
+}
+function showNotRecognized(code) {
+  showLanding("<b>" + L9("This set link could not be opened.", "Impossible d'ouvrir ce lien d'ensemble.") + "</b> " + L9("The code may be wrong, or the set may still be registering. Check the code and try again.", "Le code est peut-être erroné, ou l'ensemble est peut-être encore en cours d'enregistrement. Vérifie le code et réessaie."), code || "");
+}
+function showLoading() {
+  $("pHead").hidden = true;
+  $("pProgWrap").hidden = true;
+  $("pNav").hidden = true;
+  $("pStage").innerHTML = '<div class="qcard"><p role="status">' + L9("Opening your set…", "Ouverture de ton ensemble…") + "</p></div>";
+  postHeightSoon();
+}
+function openFromInput(raw) {
+  var parsed = parsePlayInput(raw);
+  if (parsed.error) { showLanding(parsed.error, ""); return; }
+  openParsed(parsed);
+}
+function openParsed(parsed) {
+  showLoading();
+  var addrP = parsed.address ? Promise.resolve(parsed.address) : resolvePlayCode(parsed.code);
+  addrP.then(function (qs) {
+    if (!qs) { showNotRecognized(parsed.code || ""); return; }
+    return buildFromAddress(qs).then(function (built) {
+      if (!built) { showNotRecognized(parsed.code || ""); return; }
+      startPlay(parsed.code || "", built);
+    });
+  }).catch(function () { showNotRecognized(parsed.code || ""); });
+}
+
+/* ---------- Boot ----------
+   The address bar carries the set: ?set=CODE (or ?codeopen=CODE,
+   the app's own short link parameter). With neither, the player
+   shows its code box. */
+function playBoot() {
+  playAnalyticsPageview();
+  $("pBack").addEventListener("click", function () { if (PLAY && PLAY.idx > 0) showQuestion(PLAY.idx - 1); });
+  $("pNext").addEventListener("click", function () {
+    if (!PLAY) return;
+    if (PLAY.idx >= PLAY.items.length - 1) showFinal();
+    else showQuestion(PLAY.idx + 1);
+  });
+  window.addEventListener("resize", postHeight);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { postHeight(); });
+  var sp = new URLSearchParams(location.search);
+  var raw = sp.get("set") || sp.get("codeopen");
+  if (!raw) { showLanding("", ""); return; }
+  var parsed = parsePlayInput(raw);
+  if (parsed.error) { showLanding(parsed.error, ""); return; }
+  openParsed(parsed);
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", playBoot);
+else playBoot();
+
+</script>
+</body>
+</html>
