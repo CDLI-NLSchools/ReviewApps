@@ -112,6 +112,16 @@
   nav#pNav[hidden]{display:none;}
   #pCodeIn{font:inherit;padding:9px 12px;border:1px solid #c9d4ce;border-radius:8px;width:min(280px,100%);text-transform:uppercase;}
   .summarybox ul{margin:6px 0 10px;padding-left:20px;}
+  .rdyrow{border-top:1px solid var(--line);padding:10px 0;}
+  .rdyrow:first-of-type{border-top:none;}
+  .rdyname{font-weight:600;}
+  .rdyv{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.85rem;font-weight:700;margin-left:8px;vertical-align:middle;}
+  .rdyv.solid{background:#e7f2ea;color:#1e7d46;}
+  .rdyv.partly{background:#fdf3e0;color:#7a5200;}
+  .rdyv.notyet{background:#fdecea;color:#b3261e;}
+  .rdyv.notenough{background:#eef2f7;color:#52617a;}
+  .rdylink{display:inline-block;margin-top:6px;}
+  #rdyClassId{font:inherit;padding:8px 10px;border:1px solid #c9d4ce;border-radius:8px;width:min(240px,100%);}
   .katex{font-size:1.04em;}
 </style>
 </head>
@@ -748,6 +758,7 @@ function poolFor(units,inds,cap,pred){
     if(pred&&!pred(e))return false;
     if(e.enrich&&!(typeof enrichIncluded==="function"&&enrichIncluded()))return false;
     if(e.cpt&&!(typeof PICKER_SCOPE!=="undefined"&&PICKER_SCOPE)&&!(typeof cptOnlyActive==="function"&&cptOnlyActive()))return false;
+    if(e.ready)return false;
     if(cap==="final"){if(e.preFinal)return false;}
     else if(cap&&e.postMid)return false;
     if(units.indexOf(e.unit)<0)return false;
@@ -1460,6 +1471,151 @@ function postHeightSoon() {
    one function. */
 function reportCompletion(score) { /* no-op in the pilot */ }
 
+/* ---------- Readiness checks (December 8, 2026 pilot) ----------
+   A readiness set is a fixed token set whose entries all carry
+   readiness metadata (entry.ready: set, cluster, lane, role),
+   authored against the critical prerequisite clusters for a unit
+   (Math 7 Unit 3 pilot). The set definition (cluster names in
+   student language, follow up practice address per cluster)
+   rides in the bank file as READY_SET_DEFS. In readiness mode
+   the player opens on a short introduction (task language, no
+   timer, nothing graded), keeps the running score line neutral,
+   and ends on a report by cluster instead of a score: one of
+   four verdicts per cluster (Solid, Partly, Not yet, Not enough
+   evidence) from the ruled evidence pattern: an auto cluster is
+   Solid when its target item is right, Partly when the simpler
+   item is right and the target is missed, Not yet when both are
+   missed; a self-assessed item reads its rating the same way;
+   a cluster with a lane left unfinished is Not enough evidence,
+   and a Not yet on any lane carries the cluster. Every cluster
+   that is not Solid links to follow up practice on that cluster.
+   A student may type a class ID on the introduction screen
+   (their teacher gave it to them; it identifies the student to
+   that teacher, and no name is ever asked). When a class ID is
+   present, the finished report posts one row to the readiness
+   results form: course, unit, set code, class ID, a generated
+   label, the cluster ids in order, one verdict column per
+   cluster, and a detail line. With no class ID nothing posts:
+   the independent route never depends on the teacher door. */
+var READY_FORM = { url: "", fields: null };
+var READY_VERDICT_WORD = { solid: "Solid", partly: "Partly", notyet: "Not yet", notenough: "Not enough evidence" };
+function readyInfoFor(items) {
+  if (!items || !items.length) return null;
+  if (typeof READY_SET_DEFS === "undefined" || !READY_SET_DEFS) return null;
+  var id = null;
+  for (var i = 0; i < items.length; i++) {
+    var r = items[i]._entry && items[i]._entry.ready;
+    if (!r || !r.set) return null;
+    if (id === null) id = r.set;
+    else if (id !== r.set) return null;
+  }
+  var def = READY_SET_DEFS[id];
+  if (!def || !def.clusters || !def.clusters.length) return null;
+  return { id: id, def: def };
+}
+var READY_NAME_A = ["Swift", "Brave", "Quiet", "Merry", "Bold", "Clever", "Gentle", "Lucky", "Sunny", "Amber", "Velvet", "Rapid", "Noble", "Jolly", "Keen", "Calm", "Bright", "Happy", "Proud", "Golden"];
+var READY_NAME_B = ["Fox", "Otter", "Puffin", "Moose", "Falcon", "Badger", "Lynx", "Heron", "Wolf", "Bear", "Orca", "Raven", "Hare", "Seal", "Goose", "Trout", "Eagle", "Crane", "Finch", "Loon"];
+function readyGenLabel() {
+  return READY_NAME_A[Math.floor(Math.random() * READY_NAME_A.length)] + " " + READY_NAME_B[Math.floor(Math.random() * READY_NAME_B.length)] + " " + (2 + Math.floor(Math.random() * 98));
+}
+function readyVerdicts() {
+  var byC = {};
+  PLAY.items.forEach(function (q, i) {
+    var r = q._entry && q._entry.ready; if (!r) return;
+    var c = byC[r.cluster] || (byC[r.cluster] = { auto: {}, self: null });
+    var st = PLAY.st[i];
+    if (r.lane === "self") c.self = { rate: st.selfRate || "", done: !!st.done };
+    else c.auto[r.role] = { done: !!st.done, ok: !!(PLAY.results[i] && PLAY.results[i].ok) };
+  });
+  return PLAY.ready.def.clusters.map(function (cl) {
+    var c = byC[cl.id] || { auto: {}, self: null };
+    var lanes = [], right = 0, att = 0, selfRate = "";
+    var s = c.auto.simpler, t = c.auto.target;
+    if (s || t) {
+      if (s) { if (s.done) { att++; if (s.ok) right++; } }
+      if (t) { if (t.done) { att++; if (t.ok) right++; } }
+      if (t && t.done && t.ok) lanes.push("solid");
+      else if (s && t && s.done && t.done) lanes.push(s.ok ? "partly" : "notyet");
+      else lanes.push("notenough");
+    }
+    if (c.self) {
+      selfRate = c.self.rate;
+      lanes.push(selfRate === "got" ? "solid" : selfRate === "part" ? "partly" : selfRate === "missed" ? "notyet" : "notenough");
+    }
+    var v = "notenough";
+    if (lanes.length) {
+      if (lanes.indexOf("notyet") >= 0) v = "notyet";
+      else if (lanes.indexOf("notenough") >= 0) v = "notenough";
+      else if (lanes.indexOf("partly") >= 0) v = "partly";
+      else v = "solid";
+    }
+    var detail = "auto " + right + "/" + att + (c.self ? ("; self " + (selfRate || "none")) : "");
+    return { id: cl.id, name: cl.name, follow: cl.follow, verdict: v, word: READY_VERDICT_WORD[v], detail: detail };
+  });
+}
+function showReadyIntro() {
+  if (!PLAY || !PLAY.ready) return;
+  PLAY.finished = false;
+  var def = PLAY.ready.def;
+  $("pProgWrap").hidden = true;
+  $("pNav").hidden = true;
+  var h = '<div class="qcard"><h3>' + L9("Readiness check", "Vérification de préparation") + "</h3>"
+    + "<p><b>" + esc(def.title) + "</b></p>"
+    + "<p>" + L9("A short check of the pieces the next unit builds on. Work from memory first, then check the feedback on each answer as you go. Take your time: nothing here is timed, and nobody is grading this. At the end you will see, piece by piece, what looks solid and what is worth practising before the unit starts.", "Une courte vérification des notions sur lesquelles la prochaine unité s'appuie. Travaille d'abord de mémoire, puis vérifie la rétroaction de chaque réponse au fur et à mesure. Prends ton temps : rien n'est chronométré, et personne ne note ceci. À la fin, tu verras, notion par notion, ce qui semble solide et ce qui vaut la peine d'être pratiqué avant le début de l'unité.") + "</p>"
+    + '<p><label for="rdyClassId">' + L9("Class ID (only if your teacher gave you one)", "Identifiant de classe (seulement si ton enseignant t'en a donné un)") + '</label><br><input type="text" id="rdyClassId" autocomplete="off" value="' + escA(PLAY.classId || "") + '"></p>'
+    + '<p class="qbtns"><button type="button" id="rdyStart">' + L9("Start", "Commencer") + "</button></p></div>";
+  $("pStage").innerHTML = h;
+  $("rdyStart").addEventListener("click", function () {
+    var inp = $("rdyClassId");
+    PLAY.classId = inp ? inp.value.trim() : "";
+    if (!PLAY.label) PLAY.label = readyGenLabel();
+    showQuestion(0);
+  });
+  postHeightSoon();
+}
+function postReadyResults(vlist) {
+  if (!READY_FORM.url || !READY_FORM.fields || !PLAY.classId || PLAY.posted) return;
+  PLAY.posted = true;
+  var f = READY_FORM.fields, body = new URLSearchParams();
+  body.set(f.course, (window.__COURSE && window.__COURSE.id) || "");
+  body.set(f.unit, String(PLAY.ready.def.unit));
+  body.set(f.set, PLAY.code || "");
+  body.set(f.classId, PLAY.classId);
+  body.set(f.label, PLAY.label || "");
+  body.set(f.clusters, vlist.map(function (v) { return v.id; }).join(", "));
+  vlist.forEach(function (v, i) { var fld = f["v" + (i + 1)]; if (fld) body.set(fld, v.word); });
+  body.set(f.detail, vlist.map(function (v) { return v.id + ": " + v.word + " (" + v.detail + ")"; }).join(" | "));
+  try {
+    fetch(READY_FORM.url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body.toString() });
+  } catch (e) {}
+}
+function showReadyFinal() {
+  if (!PLAY || !PLAY.ready) return;
+  PLAY.finished = true;
+  var vlist = readyVerdicts();
+  var vlabel = { solid: L9("Solid", "Solide"), partly: L9("Partly", "En partie"), notyet: L9("Not yet", "Pas encore"), notenough: L9("Not enough evidence", "Information insuffisante") };
+  var h = '<div class="qcard summarybox"><h3>' + L9("Your readiness report", "Ton rapport de préparation") + "</h3>"
+    + "<p>" + L9("Here is how each piece looks after this check. Anything that is not solid yet has a practice link under it: a short set on just that piece.", "Voici l'état de chaque notion après cette vérification. Chaque notion qui n'est pas encore solide a un lien de pratique sous elle : un court ensemble sur cette notion seulement.") + "</p>";
+  vlist.forEach(function (v) {
+    h += '<div class="rdyrow"><span class="rdyname">' + esc(v.name) + '</span><span class="rdyv ' + v.verdict + '">' + vlabel[v.verdict] + "</span>"
+      + (v.verdict !== "solid" ? '<br><a class="rdylink" href="' + escA(v.follow) + '" target="_blank" rel="noopener">' + L9("Practise this piece", "Pratiquer cette notion") + "</a>" : "")
+      + "</div>";
+  });
+  if (PLAY.classId) h += "<p>" + L9("Your teacher will get these results.", "Ton enseignant recevra ces résultats.") + "</p>";
+  h += '<p class="qbtns"><button type="button" id="pAgain">' + L9("Start again", "Recommencer") + "</button></p></div>";
+  $("pStage").innerHTML = h;
+  $("pProgText").textContent = L9("Readiness check complete", "Vérification de préparation terminée");
+  $("pProgBar").style.width = "100%";
+  $("pProgWrap").hidden = false;
+  $("pNav").hidden = true;
+  $("pAgain").addEventListener("click", restartPlay);
+  var vd = {};
+  vlist.forEach(function (v) { vd[v.id] = v.word; });
+  reportCompletion({ ready: PLAY.ready.id, verdicts: vd, correct: PLAY.correct, checked: PLAY.checked, total: PLAY.items.length });
+  postReadyResults(vlist);
+  postHeightSoon();
+}
+
 /* ---------- Set code registry (ported from the shell) ----------
    The same registry the app and Review Rally read: the snapshot
    file beside this page and the registry sheet's gviz feed,
@@ -1755,18 +1911,21 @@ function startPlay(code, built) {
   PLAY = {
     code: code || "", items: built.items, s: built.s, thin: !!built.thin,
     idx: 0, st: freshPlayState(built.items.length),
-    checked: 0, correct: 0, results: {}, help: {}, finished: false
+    checked: 0, correct: 0, results: {}, help: {}, finished: false,
+    ready: readyInfoFor(built.items), classId: "", label: "", posted: false
   };
   window.__play = PLAY;
   renderHead();
-  showQuestion(0);
+  if (PLAY.ready) showReadyIntro();
+  else showQuestion(0);
 }
 function restartPlay() {
   if (!PLAY) return;
   PLAY.idx = 0; PLAY.st = freshPlayState(PLAY.items.length);
-  PLAY.checked = 0; PLAY.correct = 0; PLAY.results = {}; PLAY.help = {}; PLAY.finished = false;
+  PLAY.checked = 0; PLAY.correct = 0; PLAY.results = {}; PLAY.help = {}; PLAY.finished = false; PLAY.posted = false;
   renderHead();
-  showQuestion(0);
+  if (PLAY.ready) showReadyIntro();
+  else showQuestion(0);
 }
 
 /* ---------- Rendering ---------- */
@@ -1780,6 +1939,7 @@ function renderHead() {
 }
 function updateScoreLine() {
   var el = $("pScore"); if (!el || !PLAY) return;
+  if (PLAY.ready) { el.textContent = L9("Check each question as you go, the worked solution is there when you want it.", "Vérifie chaque question au fur et à mesure, la solution détaillée est là quand tu en as besoin."); return; }
   el.textContent = PLAY.checked ? (FR9 ? ("Pointage jusqu'à présent : " + PLAY.correct + " sur " + PLAY.checked + " vérifiées.") : ("Score so far: " + PLAY.correct + " of " + PLAY.checked + " checked.")) : L9("Check each question as you go, the worked solution is there when you want it.", "Vérifie chaque question au fur et à mesure, la solution détaillée est là quand tu en as besoin.");
 }
 function entryHints(q) {
@@ -1826,7 +1986,7 @@ function showQuestion(i) {
   stage.innerHTML = h;
   $("pNav").hidden = false;
   $("pBack").disabled = PLAY.idx === 0;
-  $("pNext").textContent = PLAY.idx === n - 1 ? L9("See my score", "Voir mon résultat") : L9("Next", "Suivant");
+  $("pNext").textContent = PLAY.idx === n - 1 ? (PLAY.ready ? L9("See my results", "Voir mes résultats") : L9("See my score", "Voir mon résultat")) : L9("Next", "Suivant");
   wireQuestion(q, st);
   typesetMath(stage);
   updateScoreLine();
@@ -2125,7 +2285,7 @@ function playBoot() {
   $("pBack").addEventListener("click", function () { if (PLAY && PLAY.idx > 0) showQuestion(PLAY.idx - 1); });
   $("pNext").addEventListener("click", function () {
     if (!PLAY) return;
-    if (PLAY.idx >= PLAY.items.length - 1) showFinal();
+    if (PLAY.idx >= PLAY.items.length - 1) { if (PLAY.ready) showReadyFinal(); else showFinal(); }
     else showQuestion(PLAY.idx + 1);
   });
   window.addEventListener("resize", postHeight);

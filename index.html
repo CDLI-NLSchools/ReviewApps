@@ -2790,6 +2790,7 @@ var qrcode = function() {
       </div>
       <div class="modebar">
         <button type="button" id="goOnline">Practice online</button>
+        <button type="button" id="rdyBtn" hidden>Readiness check</button>
         <button type="button" id="pkCheckBtn" hidden>Start prerequisite check</button>
       </div>
     </div>
@@ -3535,6 +3536,7 @@ function poolFor(units,inds,cap,pred){
     if(pred&&!pred(e))return false;
     if(e.enrich&&!(typeof enrichIncluded==="function"&&enrichIncluded()))return false;
     if(e.cpt&&!(typeof PICKER_SCOPE!=="undefined"&&PICKER_SCOPE)&&!(typeof cptOnlyActive==="function"&&cptOnlyActive()))return false;
+    if(e.ready)return false;
     if(cap==="final"){if(e.preFinal)return false;}
     else if(cap&&e.postMid)return false;
     if(units.indexOf(e.unit)<0)return false;
@@ -3991,7 +3993,15 @@ function refreshCptToggle(){
   var show=BANK.some(function(e){return !!e.cpt&&state.units.indexOf(e.unit)>=0;});
   row.hidden=!show;
 }
-function updatePoolInfo(){refreshFace();refreshPkCheckBtn();refreshPkToggle();refreshCptToggle();
+var READY_SET_CODES={"math-7":{"3":"RDY7U3"},"math-7-fr":{"3":"RDY7F3"}};
+function refreshRdyBtn(){
+  var b=$("rdyBtn");if(!b)return;
+  var show=false;
+  if(state.units.length===1&&window.__COURSE&&READY_SET_CODES[window.__COURSE.id]){show=!!READY_SET_CODES[window.__COURSE.id][String(state.units[0])];}
+  b.hidden=!show;
+  if(show)b.textContent=L9("Readiness check","Vérification de préparation");
+}
+function updatePoolInfo(){refreshFace();refreshPkCheckBtn();refreshPkToggle();refreshCptToggle();refreshRdyBtn();
   if(pkOnlyActive()){
     var pkp=poolFor(state.units,[],false).filter(function(e){return typeof isPK==="function"&&isPK(e);});
     $("poolInfo").textContent=state.units.length===1?
@@ -9840,6 +9850,11 @@ $("seedIn").addEventListener("input",refreshFace);
 $("countIn").addEventListener("input",refreshFace);
 $("chkIn").addEventListener("change",refreshFace);
 $("goOnline").addEventListener("click",function(){hidCtl.pkOnly=false;hidCtl.pkGroups=null;startOnline();});
+(function(){var b=$("rdyBtn");if(!b)return;b.addEventListener("click",function(){
+  if(state.units.length!==1||!window.__COURSE)return;
+  var code=(READY_SET_CODES[window.__COURSE.id]||{})[String(state.units[0])];
+  if(code)window.open("play.html?set="+code,"_blank");
+});})();
 (function(){var b=$("pkCheckBtn");if(!b)return;b.addEventListener("click",function(){
   hidCtl.pkOnly=true;hidCtl.pkGroups=null;
   var pool=poolFor(state.units,[],false).filter(function(e){return isPK(e);});
