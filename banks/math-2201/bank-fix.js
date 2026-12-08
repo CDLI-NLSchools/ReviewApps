@@ -1249,7 +1249,7 @@ E("u8-isosceles-angles",8,["5.3"],1,"gen",function(){
     ans,0.011,
     "The angles of a triangle add to \\(180^\\circ\\), and the base angles of an isosceles triangle are equal. "+(mode===0?"Vertex angle \\(= 180^\\circ - "+base+"^\\circ - "+base+"^\\circ = \\)<b>\\("+vertex+"^\\circ\\)</b>.":"Each base angle \\(= (180^\\circ - "+vertex+"^\\circ) \\div 2 = \\)<b>\\("+base+"^\\circ\\)</b>."),
     {mode:mode,base:base,vertex:vertex,ans:ans});
-  q.figure=triAngSVG(vertex,base,base,{ang:mode===0?["?",base+"°",base+"°"]:[vertex+"°","?","?"]});
+  q.figure=triAngSVG(vertex,base,base,{ang:mode===0?["?",base+"°",base+"°"]:[vertex+"°","?","?"],nora:true});
   return q;
 });
 E("u8-corresponding-algebra",8,["5.8"],2,"gen",function(){

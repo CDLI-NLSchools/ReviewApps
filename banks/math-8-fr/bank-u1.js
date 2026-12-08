@@ -67,8 +67,10 @@ function u1numLineSVG(lo,hi){
   for(var v=lo;v<=hi;v++){out+='<line x1="'+X(v)+'" y1="32" x2="'+X(v)+'" y2="44" stroke="'+FIG_INK+'" stroke-width="1.6"/>';out+=_txt(X(v),58,String(v),12,false);}
   return out+'</svg>';
 }
-function u1triFig(hyp,legV,base,labHyp,labV,labB){
-  return triSVG(hyp,legV,base,{L:["A","B","C"],side:[labHyp,labV,labB]});
+function u1triFig(hyp,legV,base,labHyp,labV,labB,nora){
+  var o={L:["A","B","C"],side:[labHyp,labV,labB]};
+  if(nora!==undefined)o.nora=nora;
+  return triSVG(hyp,legV,base,o);
 }
 
 E("u1-square-of-number", 1, ["5.3"], 1, "gen", function(){
@@ -269,7 +271,7 @@ E("u1-is-right", 1, ["9.13"], 1, "gen", function(){
   var q=mcq("Un triangle a des côtés de "+a+" cm, "+b+" cm et "+c+" cm, comme montré. Est-ce un triangle rectangle ?", {t:ansTxt, fb:isRight?"Oui : "+(a*a)+" + "+(b*b)+" égale "+csq+".":"Exact : "+(a*a)+" + "+(b*b)+" donne "+sum+", pas "+csq+"."}, opts,
     "Teste le côté le plus long contre les deux autres : \\[ \\begin{aligned} "+a+"^{2} + "+b+"^{2} &= "+(a*a)+" + "+(b*b)+" \\\\ &= "+sum+" \\\\ "+c+"^{2} &= "+csq+" \\end{aligned} \\] "+(isRight?"Les deux valeurs sont égales, donc le triangle <b>est un triangle rectangle</b>.":"Les deux valeurs sont différentes, donc le triangle <b>n'est pas un triangle rectangle</b>."),
     {a:a, b:b, c:c, isRight:isRight});
-  q.figure=u1triFig(c,b,a,c+" cm",b+" cm",a+" cm");
+  q.figure=u1triFig(c,b,a,c+" cm",b+" cm",a+" cm",true);
   return q;
 }, ["Mets les deux côtés les plus courts au carré et compare leur somme avec le carré du côté le plus long.", "Additionne d'abord les carrés des deux côtés les plus courts."]);
 
@@ -357,7 +359,7 @@ E("u1-right-test-decide", 1, ["9.13"], 2, "gen", function(){
     var sunit=pick(["cm","m"]);
     var q=mcq("Un triangle a des côtés de "+sa+" "+sunit+", "+sb+" "+sunit+" et "+sc2+" "+sunit+". Un élève le teste en calculant \\("+sb+"^{2} + "+sa+"^{2}\\) et en le comparant avec \\("+sc2+"^{2}\\). Le triangle est-il rectangle ?", {t:"Oui, c'est un triangle rectangle", fb:"Exact : "+(sa*sa)+" + "+(sb*sb)+" égale "+(sc2*sc2)+"."}, optsS,
       "Additionne les carrés des deux côtés les plus courts : \\[ \\begin{aligned} "+sa+"^{2} + "+sb+"^{2} &= "+(sa*sa+sb*sb)+" \\\\ "+sc2+"^{2} &= "+(sc2*sc2)+" \\end{aligned} \\] Les valeurs correspondent, donc le triangle <b>est un triangle rectangle</b>.",
-      {mode:"swap", a:sa, b:sb, c:sc2}); q.figure=triSVG(sc2,sb,sa,{L:["A","B","C"],side:[sc2+" "+sunit,sb+" "+sunit,sa+" "+sunit]}); return q;
+      {mode:"swap", a:sa, b:sb, c:sc2}); q.figure=triSVG(sc2,sb,sa,{L:["A","B","C"],side:[sc2+" "+sunit,sb+" "+sunit,sa+" "+sunit],nora:true}); return q;
   }
   if(mode==="close-call"){
     var tr=pick([[6,8,10],[9,12,15],[12,16,20],[5,12,13],[8,15,17],[20,21,29]]);
@@ -372,7 +374,7 @@ E("u1-right-test-decide", 1, ["9.13"], 2, "gen", function(){
     var cunit=pick(["m","cm"]);
     var q=mcq("Un triangle a des côtés de "+a+" "+cunit+", "+b+" "+cunit+" et "+c+" "+cunit+". Un camarade dit qu'il doit être rectangle parce que ses côtés sont proches d'un triplet connu. Décide si c'est un triangle rectangle.", {t:ansTxt, fb:"Exact : "+(a*a)+" + "+(b*b)+" donne "+(a*a+b*b)+", et "+c+" au carré donne "+(c*c)+"."}, opts,
       "Applique le test exactement : \\[ \\begin{aligned} "+a+"^{2} + "+b+"^{2} &= "+(a*a+b*b)+" \\\\ "+c+"^{2} &= "+(c*c)+" \\end{aligned} \\] "+(isR?"Les valeurs correspondent, donc c'est <b>un triangle rectangle</b>.":"Les valeurs ne correspondent pas, donc ce n'est <b>pas un triangle rectangle</b>, même s'il est proche d'un triplet."),
-      {mode:"close-call", a:a, b:b, c:c}); q.figure=triSVG(c,b,a,{L:["A","B","C"],side:[c+" "+cunit,b+" "+cunit,a+" "+cunit]}); return q;
+      {mode:"close-call", a:a, b:b, c:c}); q.figure=triSVG(c,b,a,{L:["A","B","C"],side:[c+" "+cunit,b+" "+cunit,a+" "+cunit],nora:true}); return q;
   }
   var t2=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]);
   var kk2=ri(1,4); var a2=t2[0]*kk2, b2=t2[1]*kk2, c2=t2[2]*kk2;
@@ -382,7 +384,7 @@ E("u1-right-test-decide", 1, ["9.13"], 2, "gen", function(){
   var q=mcq("Pour tester si un triangle de côtés "+a2+", "+b2+" et "+c2+" est rectangle, un élève vérifie seulement que \\("+b2+"^{2} = "+(b2*b2)+"\\) et affirme que cela prouve un angle droit. Juge l'affirmation.",
     {t:"L'affirmation est fausse : les deux carrés les plus courts doivent s'additionner pour donner le carré le plus long", fb:"Exact : "+(a2*a2)+" + "+(b2*b2)+" égale "+(c2*c2)+", et c'est ce test complet qui le prouve."}, opts2,
     "Le test complet compare une somme avec le carré le plus long : \\[ \\begin{aligned} "+a2+"^{2} + "+b2+"^{2} &= "+(a2*a2)+" + "+(b2*b2)+" \\\\ &= "+(c2*c2)+" = "+c2+"^{2} \\end{aligned} \\] Un seul carré ne prouve rien. L'affirmation est <b>fausse : les deux carrés les plus courts doivent s'additionner pour donner le carré le plus long</b>.",
-    {mode:"claim", a:a2, b:b2, c:c2}); q.figure=triSVG(c2,b2,a2,{L:["A","B","C"],side:[c2+"",b2+"",a2+""]}); return q;
+    {mode:"claim", a:a2, b:b2, c:c2}); q.figure=triSVG(c2,b2,a2,{L:["A","B","C"],side:[c2+"",b2+"",a2+""],nora:true}); return q;
 }, ["Être proche d'un triplet n'est pas une preuve : les carrés doivent correspondre exactement.", "Calcule la somme des deux carrés les plus courts et le carré le plus long, puis compare."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. 6.30 names estimating a square root of a number that is not a perfect square using the roots of perfect squares as benchmarks; refining the bracket to one decimal place is the taught benchmark-and-test-tenths routine, and the options are decided by squaring the candidates. Indicator-wording ceiling.

@@ -280,7 +280,7 @@ E("u1-cosine-law", 1, ["7.6"], 1, "gen", function () {
     Aans, 0.6,
     "The cosine law, rearranged for angle A, gives: \\[ \\begin{aligned} \\cos A &= \\frac{b^2 + c^2 - a^2}{2bc} \\\\ &= \\frac{" + b2 + "^2 + " + c2 + "^2 - " + a2 + "^2}{2(" + b2 + ")(" + c2 + ")} \\\\ &\\approx " + fmt(cosA) + " \\\\ A &\\approx " + Math.round(Aans) + "^\\circ \\end{aligned} \\] The measure of angle A is <b>" + Math.round(Aans) + "°</b>.",
     { mode: "angle", a: a2, b: b2, c: c2 });
-  q2.figure = triSVG(a2, b2, c2, { L: ["A", "B", "C"], side: ["" + a2, "" + b2, "" + c2] });
+  q2.figure = triSVG(a2, b2, c2, { L: ["A", "B", "C"], side: ["" + a2, "" + b2, "" + c2], nora: true });
   return q2;
 });
 
@@ -882,7 +882,7 @@ E("u1-cosine-law-chain", 1, ["7.6"], 2, "gen", function () {
     B, 0.6,
     "First find side a with the cosine law: \\[ \\begin{aligned} a^2 &= b^2 + c^2 - 2bc \\cos A \\\\ &= " + b + "^2 + " + c + "^2 - 2(" + b + ")(" + c + ") \\cos " + A + "^\\circ \\\\ a &\\approx " + fmt(a, 1) + " \\end{aligned} \\] Then the cosine law, rearranged for angle B, gives: \\[ \\begin{aligned} \\cos B &= \\frac{a^2 + c^2 - b^2}{2ac} \\\\ &\\approx \\frac{" + fmt(a * a, 1) + " + " + (c * c) + " - " + (b * b) + "}{2(" + fmt(a, 1) + ")(" + c + ")} \\\\ &\\approx " + fmt(cosB, 3) + " \\\\ B &\\approx " + Math.round(B) + "^\\circ \\end{aligned} \\] The measure of angle B is <b>" + Math.round(B) + "°</b>.",
     { A: A, b: b, c: c });
-  q.figure = triAngSVG(A, B, C, { L: ["A", "B", "C"], ang: [A + "°", "?", ""], side: ["", "" + b, "" + c] });
+  q.figure = triAngSVG(A, B, C, { L: ["A", "B", "C"], ang: [A + "°", "?", ""], side: ["", "" + b, "" + c], nora: true });
   return q;
 });
 

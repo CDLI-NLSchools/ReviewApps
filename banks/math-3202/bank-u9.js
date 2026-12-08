@@ -50,7 +50,7 @@ function u9deg(r){return r*180/Math.PI;}
 function u9sin(d){return Math.sin(u9rad(d));}
 function u9cos(d){return Math.cos(u9rad(d));}
 function u9r1(x){return Math.round(x*10)/10;}
-function u9fig(a,b,c,sideLabs,angLabs,labels){return triSVG(a,b,c,{side:sideLabs,ang:angLabs,L:labels||["A","B","C"]});}
+function u9fig(a,b,c,sideLabs,angLabs,labels,nora){var o={side:sideLabs,ang:angLabs,L:labels||["A","B","C"]};if(nora!==undefined)o.nora=nora;return triSVG(a,b,c,o);}
 function u9mkD(cv,cands){
   var out=[], seen={}; seen[fmtF(cv,1)]=1;
   for(var i=0;i<cands.length && out.length<3;i++){
@@ -238,7 +238,7 @@ E("u9-cosine-angle", 9, ["5.2"], 2, "gen", function(){
     {t:String(cv), fb:"Yes: with all three sides known, the cosine law in angle form gives angle A."}, dists,
     "All three sides are known, so use the cosine law in angle form for the angle opposite side a. \\[ \\begin{aligned} \\cos A &= \\frac{"+fmtF(b,1)+"^2 + "+c+"^2 - "+fmtF(a,1)+"^2}{2("+fmtF(b,1)+")("+c+")} \\\\ A &= "+cv+"^\\circ \\end{aligned} \\] The measure of angle A is <b>"+cv+" degrees</b>.",
     {mode:"cosine-angle", a:a, b:b, c:c});
-  q.figure=u9fig(a,b,c,[fmtF(a,1),fmtF(b,1),String(c)],["?","",""]);
+  q.figure=u9fig(a,b,c,[fmtF(a,1),fmtF(b,1),String(c)],["?","",""],null,true);
   return q;
 }, ["Three known sides point to the cosine law in angle form.", "Start by writing cos A with side a as the side being subtracted."]);
 
@@ -304,7 +304,7 @@ E("u9-applications", 9, ["5.4"], 2, "var", varset([
     [{t:"Use the sine law: the longest side gives the angle directly", fb:"The sine law needs a known angle to pair with a side. No angle is known yet."},
      {t:"Use the cosine law in angle form only for angles over 90 degrees", fb:"The angle form works for acute and obtuse angles alike."},
      {t:"Estimate the angle from a photo of the plate taken earlier", fb:"A photo estimate is not a calculation. The three sides determine the angle exactly."}],
-    "With all three sides known and no angle known, the cosine law in angle form is the starting method. The answer is <b>Use the cosine law in angle form: three sides give the angle</b>.", {mode:"app-plate"}); q.figure=u9fig(30,24,18,["30","24","18"],["?","",""]); return q; },
+    "With all three sides known and no angle known, the cosine law in angle form is the starting method. The answer is <b>Use the cosine law in angle form: three sides give the angle</b>.", {mode:"app-plate"}); q.figure=u9fig(30,24,18,["30","24","18"],["?","",""],null,true); return q; },
   function(){ return mcq("A real estate agent describes a triangular lot to a buyer. Two boundary lines and the angle where they meet at the road are surveyed, and the back boundary length is still needed for a fence quote. Which statement best describes the method?",
     {t:"Use the cosine law: the two boundaries and their contained angle give the back line", fb:"Yes: that is the standard lot measurement use of the cosine law."},
     [{t:"Use the sine law: the back line pairs with the road angle automatically at once here", fb:"The sine law needs a known side paired with its opposite angle. The road angle sits between the two known boundaries."},
@@ -353,7 +353,7 @@ E("u9-cosine-angle-cr", 9, ["5.2"], 2, "gen", function(){
     ans, 1,
     "All three sides are known, so use the cosine law in angle form. \\[ \\begin{aligned} \\cos A &= \\frac{"+fmtF(b,1)+"^2 + "+c+"^2 - "+fmtF(a,1)+"^2}{2("+fmtF(b,1)+")("+c+")} \\\\ A &= "+ans+"^\\circ \\end{aligned} \\] The answer is <b>"+ans+" degrees</b>.",
     {mode:"cosine-angle-cr", a:a, b:b, c:c});
-  q.figure=u9fig(a,b,c,[fmtF(a,1),fmtF(b,1),String(c)],["?","",""]);
+  q.figure=u9fig(a,b,c,[fmtF(a,1),fmtF(b,1),String(c)],["?","",""],null,true);
   return q;
 }, ["Three known sides point to the cosine law in angle form.", "Start by writing cos A with side a as the side being subtracted."]);
 
@@ -416,7 +416,7 @@ E("u9-mixed-wide", 9, ["5.1","5.2","5.3"], 2, "gen", function(){
     var q4=mcq("Triangle ABC has sides \\(a = "+fmtF(a4,1)+"\\) m, \\(b = "+fmtF(b4,1)+"\\) m and \\(c = "+c4+"\\) m. What is angle A, to the nearest degree?",
       {t:String(cv4), fb:"Yes: three sides call for the cosine law in angle form."}, dists4,
       "Use the cosine law in angle form. \\[ \\begin{aligned} \\cos A &= \\frac{"+fmtF(b4,1)+"^2 + "+c4+"^2 - "+fmtF(a4,1)+"^2}{2("+fmtF(b4,1)+")("+c4+")} \\\\ A &= "+cv4+"^\\circ \\end{aligned} \\] The answer is <b>"+cv4+" degrees</b>.", {mode:"wide-cosine-angle", a:a4, b:b4, c:c4});
-    q4.figure=u9fig(a4,b4,c4,[fmtF(a4,1),fmtF(b4,1),String(c4)],["?","",""]);
+    q4.figure=u9fig(a4,b4,c4,[fmtF(a4,1),fmtF(b4,1),String(c4)],["?","",""],null,true);
     return q4;
   }
   var A5=ri(30,50), b5=ri(14,24), kase=ri(0,2), h=b5*u9sin(A5), a5;

@@ -1,3 +1,49 @@
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u1-pk-add-unlike=2
+// CRMARKS: u1-pk-multiply-fractions=2
+// CRMARKS: u1-pk-gcf=2
+// CRMARKS: u1-pk-diff-squares=2
+// CRMARKS: u2-pk-domain-range=2
+// CRMARKS: u2-pk-vertex-form-params=2
+// CRMARKS: u2-pk-graph-description=2
+// CRMARKS: u2-pk-which-quadratic=2
+// CRMARKS: u3-pk-label-sides=2
+// CRMARKS: u3-pk-ratio-def=2
+// CRMARKS: u3-pk-params-characteristics=2
+// CRMARKS: u4-pk-repeated-mult=2
+// CRMARKS: u4-pk-laws-integral=2
+// CRMARKS: u5-pk-laws-rational=2
+// CRMARKS: u5-pk-rational-exp=2
+// CRMARKS: u6-pk-percent-convert=2
+// CRMARKS: u7-pk-sort-numbers=2
+// CRMARKS: u7-pk-subsets=2
+// CRMARKS: u8-pk-sample-space=2
+// CRMARKS: u9-pk-product-rule=2
+// CRMARKS: u9-pk-prob-basic-b=2
+// CRMARKS: u9-pk-exp-vs-theor-b=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u1-pk-add-unlike=a
+// BIMODAL: u1-pk-multiply-fractions=a
+// BIMODAL: u1-pk-gcf=b
+// BIMODAL: u1-pk-diff-squares=b
+// BIMODAL: u2-pk-domain-range=b
+// BIMODAL: u2-pk-vertex-form-params=b
+// BIMODAL: u2-pk-graph-description=a
+// BIMODAL: u2-pk-which-quadratic=a
+// BIMODAL: u3-pk-label-sides=a
+// BIMODAL: u3-pk-ratio-def=a
+// BIMODAL: u3-pk-params-characteristics=a
+// BIMODAL: u4-pk-repeated-mult=b
+// BIMODAL: u4-pk-laws-integral=b
+// BIMODAL: u5-pk-laws-rational=a
+// BIMODAL: u5-pk-rational-exp=a
+// BIMODAL: u6-pk-percent-convert=a
+// BIMODAL: u7-pk-sort-numbers=b
+// BIMODAL: u7-pk-subsets=a
+// BIMODAL: u8-pk-sample-space=a
+// BIMODAL: u9-pk-product-rule=a
+// BIMODAL: u9-pk-prob-basic-b=a
+// BIMODAL: u9-pk-exp-vs-theor-b=a
 /* Math 3201 PK tranche (November 16, 2026). Prior knowledge check entries
    for all nine units, per Math-3201-PK-Tranche-Spec-2026-11-16.md. Borrowed
    generators are verbatim copies from the Mathematics 1201, Mathematics
@@ -281,6 +327,7 @@ function u7tableSVG(rowHead,colHead,rows){
   for(var v=0;v<=colHead.length;v++){var x=v===0?70:70+colW*v;out+='<line x1="'+x+'" y1="10" x2="'+x+'" y2="'+(H-10)+'" stroke="'+FIG_INK+'" stroke-width="1"/>';}
   return out+'</svg>';
 }
+// LEVELBASIS: u1-pk-frac-context=one cued step
 E("u1-pk-frac-context",1,["3.1"], 1, "gen", function () {
   var dens = [2, 4, 5, 8, 10, 20];
   var d1 = pick(dens), d2 = pick(dens);
@@ -301,6 +348,7 @@ E("u1-pk-frac-context",1,["3.1"], 1, "gen", function () {
   var solution = "Use the common denominator \\(" + lcm + "\\): \\[ \\begin{aligned} " + FR(n1, d1) + (sub ? " - " : " + ") + FR(n2, d2) + " &= " + FR(e1, lcm) + (sub ? " - " : " + ") + FR(e2, lcm) + " \\\\ &= " + FR(resN, lcm) + " = " + fmt(ans) + " \\end{aligned} \\] So the answer is <b>" + fmt(ans) + "</b>.";
   return numq(prompt, ans, 0.01, solution, { mode: sub ? "sub-frac-ctx" : "add-frac-ctx", a: n1, b: d1, c: n2, d: d2 });
 }, ["Fractions with different denominators need a common denominator first.", "Rewrite both fractions with the least common denominator, then combine the numerators."]);
+// LEVELBASIS: u1-pk-add-unlike=taught procedure, multi-step
 E("u1-pk-add-unlike",1,["3.1"], 2, "gen", function(){
   var d1=2,d2=3,a=1,c=1,cnt=0,L=6;
   while(cnt<60){d1=pick([2,3,4,5,6,8,9,10,12]);d2=pick([2,3,4,5,6,8,9,10,12]);if(d1===d2){cnt++;continue;}L=u5lcm(d1,d2);if(L>36){cnt++;continue;}a=ri(1,d1-1);c=ri(1,d2-1);break;}
@@ -318,6 +366,7 @@ E("u1-pk-add-unlike",1,["3.1"], 2, "gen", function(){
     u5fopts([N,L],[{p:[a+c,d1+d2],fb:"That adds the tops and the bottoms. Fractions can only be added once they share a denominator."},{p:[a*m1+c,L],fb:"That rewrites only the first fraction over "+L+". The second fraction must be rewritten too."},{p:[a+c*m2,L],fb:"That rewrites only the second fraction over "+L+". The first fraction must be rewritten too."}]),
     sol,{mode:"add-unlike",a:a,d1:d1,c:c,d2:d2});
 }, ["The parts are different sizes, so the fractions need a common denominator first.", "Start by finding the least common multiple of the two denominators."]);
+// LEVELBASIS: u1-pk-multiply-fractions=one cued step
 E("u1-pk-multiply-fractions",1,["3.1"], 1, "gen", function () {
   var P = null;
   for (var t = 0; t < 200 && !P; t++) {
@@ -340,6 +389,7 @@ E("u1-pk-multiply-fractions",1,["3.1"], 1, "gen", function () {
     ],
     solution, { mode: "mult-basic", n1: P.n1, d1: P.d1, n2: P.n2, d2: P.d2 });
 }, ["For multiplication, no common denominator is needed.", "Cancel any numerator with any denominator before you multiply."]);
+// LEVELBASIS: u1-pk-gcf=taught procedure, multi-step
 E("u1-pk-gcf",1,["3.1"], 2, "gen", function () {
   var gp = ri(0, 2), gn, tries = 0;
   if (gp === 0) gn = ri(2, 7); else gn = pick([1, 2, 3, 4, 5, 6]);
@@ -369,10 +419,11 @@ E("u1-pk-gcf",1,["3.1"], 2, "gen", function () {
   var prompt = "Determine the greatest common factor of the terms of \\(" + polyRaw + "\\), and express the polynomial in factored form.";
   var sol = "Every term contains the factor \\(" + gRaw + "\\). Dividing each term by \\(" + gRaw + "\\) leaves \\(" + u3PC(quo, "x") + "\\), whose terms share no further common factor." +
     u3Alg([polyRaw + " &= " + keyRaw]) +
-    "In factored form, the polynomial is **" + u3M(keyRaw) + "**.";
+    "In factored form, the polynomial is <b>" + u3M(keyRaw) + "</b>.";
   return mcq(prompt, u3M(keyRaw), shuffle(cands).slice(0, 3), sol,
     { t: "fac", g: gRaw, parts: [quo], v: "x" });
 });
+// LEVELBASIS: u1-pk-factor-monic=taught procedure, multi-step
 E("u1-pk-factor-monic",1,["3.1"], 2, "gen", function () {
   var v = pick(["x", "y"]);
   var r = u3Nz(-9, 9), s = u3Nz(-9, 9), guard = 0;
@@ -384,9 +435,10 @@ E("u1-pk-factor-monic",1,["3.1"], 2, "gen", function () {
   var prompt = "When the trinomial \\(" + poly + "\\) is factored as a product of two binomials, the two constant terms are two numbers. What is the larger of those two numbers?";
   var sol = "Find two numbers that multiply to \\(" + C + "\\) and add to \\(" + B + "\\): the numbers are \\(" + Math.min(r, s) + "\\) and \\(" + Math.max(r, s) + "\\)." +
     u3Alg([poly + " &= " + u3FacRaw("", facs, v)]) +
-    "The larger of the two constant terms is **" + ans + "**.";
+    "The larger of the two constant terms is <b>" + ans + "</b>.";
   return numq(prompt, ans, 0.01, sol, { t: "pair", r: r, s: s, B: B, C: C });
 });
+// LEVELBASIS: u1-pk-diff-squares=one cued step
 E("u1-pk-diff-squares",1,["3.1"], 1, "gen", function () {
   var mode = pick(["pure", "pure", "twovar"]);
   if (mode === "twovar") {
@@ -406,7 +458,7 @@ E("u1-pk-diff-squares",1,["3.1"], 1, "gen", function () {
     addT("(" + u3Str([[a + 1, 1, 0], [b, 0, 1]]) + ")(" + u3Str([[a + 1, 1, 0], [-b, 0, 1]]) + ")");
     var solT = "Each term is a perfect square: \\(" + poly + " = (" + a + "x)^2 - (" + b + "y)^2\\). A difference of squares factors into a sum and a difference of the two square roots. As a trinomial the middle term is \\(0\\): a pair of numbers multiplying to the negative constant term and adding to \\(0\\) must be opposites, which is why the two factors differ only in sign." +
       u3Alg([poly + " &= " + keyRaw]) +
-      "The factored form is **" + u3M(keyRaw) + "**.";
+      "The factored form is <b>" + u3M(keyRaw) + "</b>.";
     return mcq("Factor the polynomial \\(" + poly + "\\).",
       u3M(keyRaw), shuffle(cands).slice(0, 3), solT, { t: "facT", P: P, Q: Q, poly: poly });
   }
@@ -419,11 +471,12 @@ E("u1-pk-diff-squares",1,["3.1"], 1, "gen", function () {
   var sqTerm = a2 === 1 ? v + "^2" : (a2 * a2) + v + "^2";
   var sol = "Each term is a perfect square: \\(" + poly2 + " = (" + a2 + v + ")^2 - " + b2 + "^2\\). Written as a trinomial, this is \\(" + sqTerm + " + 0" + v + " - " + (b2 * b2) + "\\), the case where the middle coefficient is \\(0\\). A factor pair of \\(-" + (b2 * b2) + "\\) that adds to \\(0\\) must consist of opposites, \\(" + b2 + "\\) and \\(-" + b2 + "\\), so the factors differ only in sign." +
     u3Alg([poly2 + " &= " + keyRaw2]) +
-    "The factored form is **" + u3M(keyRaw2) + "**.";
+    "The factored form is <b>" + u3M(keyRaw2) + "</b>.";
   return mcq("Factor the polynomial \\(" + poly2 + "\\).",
     u3M(keyRaw2), u3FacDistr("", facs, v, prod, 3), sol,
     { t: "fac", g: "", parts: facs, v: v });
 });
+// LEVELBASIS: u2-pk-domain-range=direct recall
 E("u2-pk-domain-range",2,["3.17"],1,"gen",function(){
   var a=pick([1,-1,2]),h=ri(-4,4),k=ri(-6,10);
   var correct=a>0?"Domain: all real numbers; Range: \\(y \\geq "+k+"\\)":"Domain: all real numbers; Range: \\(y \\leq "+k+"\\)";
@@ -434,6 +487,7 @@ E("u2-pk-domain-range",2,["3.17"],1,"gen",function(){
   q.figure=parSVG(a,-2*a*h,a*h*h+k,{marks:[{x:h,y:k}]});
   return q;
 });
+// LEVELBASIS: u2-pk-vertex-form-params=direct recall
 E("u2-pk-vertex-form-params",2,["3.17"],1,"var",varset([
   figArm(function(){return mcq("In \\(y = (x - 3)^2 + 5\\), what is the vertex?",
     "\\((3, 5)\\) — the graph of \\(y = x^2\\) shifted right \\(3\\) and up \\(5\\)",
@@ -448,6 +502,7 @@ E("u2-pk-vertex-form-params",2,["3.17"],1,"var",varset([
     ["\\(y = (x - 4)^2 + 2\\)","\\(y = (x + 4)^2 + 2\\)","\\(y = (x - 4)^2 - 2\\)"],
     "Left \\(4\\) means \\(h = -4\\), written \\((x - (-4)) = (x + 4)\\); down \\(2\\) means \\(k = -2\\).",{});},figVPParams3)
 ]));
+// LEVELBASIS: u2-pk-axis-from-intercepts=one cued step
 E("u2-pk-axis-from-intercepts",2,["3.17"],1,"gen",function(){
   var p=ri(-10,-1),q=ri(1,10);var mid=(p+q)/2;
   var frame=pick([
@@ -457,6 +512,7 @@ E("u2-pk-axis-from-intercepts",2,["3.17"],1,"gen",function(){
   qfig.figure=parSVG(1,-(p+q),p*q,{marks:[{x:p,y:0},{x:q,y:0}]});
   return qfig;
 });
+// LEVELBASIS: u2-pk-graph-description=taught procedure, multi-step
 E("u2-pk-graph-description",2,["3.17"],2,"gen",function(){
   var a=pick([1,-1,2,-2]),r1=pick([-5,-4,-3,-2,-1,1,2,3]),r2=pick([2,3,4,5,6]);
   if(r1===r2)r2=r2+1;
@@ -472,6 +528,7 @@ E("u2-pk-graph-description",2,["3.17"],2,"gen",function(){
   q.figure=parSVG(a,-a*(r1+r2),a*r1*r2,{marks:[{x:r1,y:0},{x:r2,y:0},{x:0,y:a*r1*r2}]});
   return q;
 });
+// LEVELBASIS: u2-pk-which-quadratic=direct recall
 E("u2-pk-which-quadratic",2,["3.17"],1,"var",varset([
   function(){return mcq("Which relation is quadratic?",
     "\\(y = (x + 2)(x - 5)\\)",["\\(y = 3x - 7\\)","\\(y = x^3 - x\\)","\\(y = \\sqrt{x + 1}\\)"],
@@ -486,6 +543,7 @@ E("u2-pk-which-quadratic",2,["3.17"],1,"var",varset([
     "\\(y = x^2 - 3x\\)",["\\(y = 7 - x\\)","\\(y = 2x^3\\)","\\(y = \\sqrt{x}\\)"],
     "\\(y = x^2 - 3x\\) has degree \\(2\\). The others are linear (degree \\(1\\)), cubic (degree \\(3\\)) and a square-root relation.");}
 ]));
+// LEVELBASIS: u3-pk-label-sides=direct recall
 E("u3-pk-label-sides",3,["7.1"], 1, "gen",function(){
   var ns=u7names(),X=ns[0],Y=ns[1],R=ns[2];
   var marked=pick([X,Y]),other=(marked===X?Y:X);
@@ -527,6 +585,7 @@ E("u3-pk-label-sides",3,["7.1"], 1, "gen",function(){
   q.figure=triSVG(4,3,5,{L:[X,Y,R],ang:angLab,side:[Y+R,X+R,X+Y]});
   return q;
 });
+// LEVELBASIS: u3-pk-ratio-def=one cued step
 E("u3-pk-ratio-def",3,["7.1"], 1, "gen",function(){
   var ns=u7names(),X=ns[0],Y=ns[1],R=ns[2];
   var t=pick(U7_TRIPLES),k=ri(1,5);
@@ -553,6 +612,7 @@ E("u3-pk-ratio-def",3,["7.1"], 1, "gen",function(){
   q.figure=triSVG(legYR,legXR,hyp,{L:[X,Y,R],side:[legYR+" "+unit,legXR+" "+unit,hyp+" "+unit]});
   return q;
 });
+// LEVELBASIS: u3-pk-find-side=one cued step
 E("u3-pk-find-side",3,["7.1"],1,"gen",function(){
   var V=pick(["A","B"]);
   var oppName=(V==="A"?"BC":"AC"),adjName=(V==="A"?"AC":"BC");
@@ -596,6 +656,7 @@ E("u3-pk-find-side",3,["7.1"],1,"gen",function(){
   q.figure=triSVG(V==="A"?oppV:adjV,V==="A"?adjV:oppV,hypV,{L:["A","B","C"],side:sLab,ang:aLab});
   return q;
 });
+// LEVELBASIS: u3-pk-solve-triangle=taught procedure, multi-step
 E("u3-pk-solve-triangle",3,["7.1"],2,"gen",function(){
   var fam=ri(1,4),facts,tasks=[];
   var P={fam:fam};
@@ -695,6 +756,7 @@ E("u3-pk-solve-triangle",3,["7.1"],2,"gen",function(){
    item, sides and angles only. No ambiguous case (see the guard inside
    u3-pk-sine-law-angle) and no multi-step problems. No CR marks, on the
    sibling entries' convention. */
+// LEVELBASIS: u3-pk-sine-law-side=one cued step
 E("u3-pk-sine-law-side",3,["7.1"],1,"gen",function(){
   var mode=ri(1,2),A=0,B=0,given=0,raw=0,C=0,aLen=0,bLen=0,cLen=0,tries=0;
   function deal(){
@@ -724,6 +786,7 @@ E("u3-pk-sine-law-side",3,["7.1"],1,"gen",function(){
   q.figure=fig;
   return q;
 });
+// LEVELBASIS: u3-pk-sine-law-angle=taught procedure, multi-step
 E("u3-pk-sine-law-angle",3,["7.1"],2,"gen",function(){
   /* Ambiguous-case guard: the target angle is dealt at least 8 degrees
      below the given angle A, so side b (opposite the target) stays below
@@ -745,6 +808,7 @@ E("u3-pk-sine-law-angle",3,["7.1"],2,"gen",function(){
   q.figure=triSVG(a,b,cLen,{L:["A","B","C"],ang:[A+"°","?",null],side:[a+" cm",u7f1(b)+" cm",null]});
   return q;
 });
+// LEVELBASIS: u3-pk-cosine-law-side=one cued step
 E("u3-pk-cosine-law-side",3,["7.1"],1,"gen",function(){
   var a=0,b=0,C=0,raw=0,tries=0;
   do{
@@ -761,6 +825,7 @@ E("u3-pk-cosine-law-side",3,["7.1"],1,"gen",function(){
   q.figure=triSVG(a,b,raw,{L:["A","B","C"],ang:[null,null,C+"°"],side:[a+" cm",b+" cm","?"]});
   return q;
 });
+// LEVELBASIS: u3-pk-cosine-law-angle=taught procedure, multi-step
 E("u3-pk-cosine-law-angle",3,["7.1"],2,"gen",function(){
   var Atar=0,b=0,c=0,a=0,tries=0;
   do{
@@ -776,9 +841,10 @@ E("u3-pk-cosine-law-angle",3,["7.1"],2,"gen",function(){
     ans,0.51,
     "Angle A is opposite side BC, so rearrange the cosine law to solve for the angle: \\[ \\begin{aligned} \\cos A &= "+FR(b+"^2 + "+c+"^2 - "+u7f1(a)+"^2","2("+b+")("+c+")")+" \\\\ &= "+FR((b*b)+" + "+(c*c)+" - "+fmt(a*a,1),(2*b*c))+" \\\\ &\\approx "+fmt(cosA,4)+" \\\\ A &\\approx "+ans+"^\\circ \\end{aligned} \\] The measure of angle A is <b>\\("+ans+"^\\circ\\)</b>.",
     {a:a,b:b,c:c,ans:ans});
-  q.figure=triSVG(a,b,c,{L:["A","B","C"],ang:["?",null,null],side:[u7f1(a)+" cm",b+" cm",c+" cm"]});
+  q.figure=triSVG(a,b,c,{L:["A","B","C"],ang:["?",null,null],side:[u7f1(a)+" cm",b+" cm",c+" cm"],nora:true});
   return q;
 });
+// LEVELBASIS: u3-pk-params-characteristics=direct recall
 E("u3-pk-params-characteristics",3,["7.1"],1,"gen",function(){
   var mode=ri(0,2),a=pick([-3,-2,-1,1,2,3]),b=ri(-8,8)||3,c=ri(-9,9)||4;
   var eq="\\(y = "+(a<0?"-"+Math.abs(a):a)+"x^2"+(b>0?" + "+b+"x":" - "+Math.abs(b)+"x")+(c>0?" + "+c:" - "+Math.abs(c))+"\\)";
@@ -809,6 +875,7 @@ E("u3-pk-params-characteristics",3,["7.1"],1,"gen",function(){
   q.figure=parSVG(a,b,c,{});
   return q;
 });
+// LEVELBASIS: u4-pk-repeated-mult=direct recall
 E("u4-pk-repeated-mult",4,["4.1"], 1, "gen", function () {
   var b = ri(2, 12), e = ri(2, 6);
   var correct = u3MultStr(b, e);
@@ -826,6 +893,7 @@ E("u4-pk-repeated-mult",4,["4.1"], 1, "gen", function () {
     "The base is \\(" + b + "\\) and the exponent is \\(" + e + "\\), so write \\(" + b + "\\) as a factor \\(" + e + "\\) times: \\[ " + correct.replace("\\(", "").replace("\\)", "") + " \\] So the repeated multiplication is <b>" + correct + "</b>.",
     { mode: "power-to-repeated", b: b, e: e });
 }, ["The exponent tells you how many times the base appears as a factor.", "Write the base down, then keep multiplying by it until you have used the exponent count."]);
+// LEVELBASIS: u4-pk-two-laws=one cued step
 E("u4-pk-two-laws",4,["4.1"], 1, "gen", function () {
   var mode = pick(["prod", "quot", "powpow"]);
   var a, expr, val, steps;
@@ -849,7 +917,9 @@ E("u4-pk-two-laws",4,["4.1"], 1, "gen", function () {
     "Apply the exponent law first, then evaluate: \\[ \\begin{aligned} " + steps + " \\end{aligned} \\] So the value is <b>" + fmt(val) + "</b>.",
     { mode: "two-laws-" + mode, a: a });
 }, ["Use an exponent law to write the expression as one power first.", "Combine the exponents with the matching law, then evaluate that power."]);
-E("u4-pk-laws-integral",4,["4.1"],2,"gen",function(){
+// Level audit Nov 25, 2026: retagged 2 to 1. Each deal is one exponent law application (product, quotient, power, or power of a product), the Level 1 boundary test; compare u4-pk-two-laws at Level 1.
+// LEVELBASIS: u4-pk-laws-integral=one cued step
+E("u4-pk-laws-integral",4,["4.1"],1,"gen",function(){
   var mode=ri(1,6);
   if(mode===1){
     var a=ri(2,9),b=ri(2,9),t=0;
@@ -919,6 +989,7 @@ E("u4-pk-laws-integral",4,["4.1"],2,"gen",function(){
     " The simplified form is <b>\\("+c6+"y^{"+b6+"}\\)</b>.",
     {mode:mode,b:b6,c:c6,keyStr:key6});
 });
+// LEVELBASIS: u4-pk-rational-pattern=recognition test
 E("u4-pk-rational-pattern",4,["4.1"],1,"var",varset([
   function(){var key="The denominator \\(3\\) names the root and the numerator \\(2\\) names the power: \\(\\left(\\sqrt[3]{8}\\right)^2 = 2^2 = 4\\)";
     return mcq("Which explanation correctly shows why \\(8^{"+FR(2,3)+"}\\) equals \\(4\\)?",
@@ -953,6 +1024,7 @@ E("u4-pk-rational-pattern",4,["4.1"],1,"var",varset([
     "The denominator \\(4\\) names a fourth root: \\(\\sqrt[4]{16} = 2\\) since \\(2^4 = 16\\). The numerator \\(3\\) then cubes it: \\(2^3 = 8\\). Numeric check: \\(\\left(\\sqrt[4]{16}\\right)^3 = 2^3 = 8 = 16^{"+FR(3,4)+"}\\). The value is <b>\\(8\\)</b>, from the root named by the denominator followed by the power named by the numerator.",
     {stmt:true,keyText:key});}
 ]));
+// LEVELBASIS: u5-pk-laws-rational=taught procedure, multi-step
 E("u5-pk-laws-rational",5,["1.1"],2,"gen",function(){
   var base=pick(["x","y","z","t"]),mode=ri(1,3);
   var p=ri(1,7),q=pick([2,3,4,5,6]),r=ri(1,7),s=pick([2,3,4,5,6]),t=0;
@@ -987,6 +1059,7 @@ E("u5-pk-laws-rational",5,["1.1"],2,"gen",function(){
     " The simplified form is <b>"+key+"</b>.",
     {mode:mode,base:base,p:p,q:q,r:r,s:s,eN:eN,eD:eD,keyStr:key});
 });
+// LEVELBASIS: u5-pk-negative-exp=one cued step
 E("u5-pk-negative-exp",5,["1.1"],1,"gen",function(){
   var mode=ri(1,4);
   var pattern="The pattern behind negative exponents comes from dividing by the base at each step: as the exponent drops by \\(1\\), the value is divided by the base. Continuing the pattern past zero gives reciprocals, so \\(a^{-n} = "+FR(1,"a^n")+"\\) for \\(a \\ne 0\\). ";
@@ -1023,6 +1096,7 @@ E("u5-pk-negative-exp",5,["1.1"],1,"gen",function(){
     pattern+"The reciprocal \\("+FR(1,a4+"^{"+n4+"}")+"\\) is the power with the exponent negated: \\("+a4+"^{-"+n4+"}\\). The exponent is <b>\\(-"+n4+"\\)</b>.",
     {mode:mode,a:a4,n:n4,ans:-n4});
 });
+// LEVELBASIS: u5-pk-evaluate-exp=one cued step
 E("u5-pk-evaluate-exp",5,["1.1"],1,"gen",function(){
   var mode=ri(1,4);
   if(mode===1){
@@ -1073,6 +1147,7 @@ E("u5-pk-evaluate-exp",5,["1.1"],1,"gen",function(){
     " The value is <b>\\("+ans4+"\\)</b>.",
     {mode:mode,a:a4,p:p4,q:q4,ans:ans4});
 });
+// LEVELBASIS: u5-pk-rational-exp=one cued step
 E("u5-pk-rational-exp",5,["1.1"],1,"gen",function(){
   var n=ri(2,6),m=ri(1,9),t=0;
   while((u2gcd(m,n)!==1||m===n)&&t<200){m=ri(1,9);n=ri(2,6);t++;}
@@ -1110,6 +1185,7 @@ E("u5-pk-rational-exp",5,["1.1"],1,"gen",function(){
     " As a power, the expression is <b>\\("+b+"^{"+FR(m,n)+"}\\)</b>.",
     {mode:mode,b:b,m:m,n:n,keyStr:key2});
 });
+// LEVELBASIS: u6-pk-percent-of=one cued step
 E("u6-pk-percent-of",6,["1.6"], 1, "gen", function () {
   var mode = ri(0, 2);
   if (mode === 0) {
@@ -1138,6 +1214,7 @@ E("u6-pk-percent-of",6,["1.6"], 1, "gen", function () {
   var sol3 = "A percent under 1% is a small fraction of the whole: \\[ \\begin{aligned} " + pStr3 + "\\% \\text{ of } " + W3 + " &= " + fmt(p10 / 1000, 4) + " \\times " + W3 + " \\\\ &= " + fmt(ans3, 0) + " \\end{aligned} \\] So about <b>" + fmt(ans3, 0) + " residents</b> were born on a holiday.";
   return numq(prompt3, ans3, 0.01, sol3, { mode: "pct-of-small", p: pStr3, w: W3 });
 }, ["Turn the percent into a decimal first, then multiply by the whole amount.", "First write the percent as a decimal by dividing it by 100."]);
+// LEVELBASIS: u6-pk-percent-convert=direct recall
 E("u6-pk-percent-convert",6,["1.6"], 1, "gen", function () {
   var pool = [
     { s: "5", pn: 5, pd: 1 }, { s: "10", pn: 10, pd: 1 }, { s: "15", pn: 15, pd: 1 }, { s: "20", pn: 20, pd: 1 },
@@ -1178,6 +1255,7 @@ E("u6-pk-percent-convert",6,["1.6"], 1, "gen", function () {
   var sol2 = "Write the percent as a fraction out of 100, then reduce: \\[ \\begin{aligned} " + it.s + "\\% &= " + FR(it.pn, it.pd * 100) + " \\\\ &= " + fracTex + " \\end{aligned} \\] So \\(" + it.s + "\\%\\) as a fraction in lowest terms is <b>" + corr + "</b>.";
   return mcq("Express \\(" + it.s + "\\%\\) as a fraction in lowest terms.", { t: corr, fb: "Correct: the percent becomes a fraction out of 100, reduced to lowest terms." }, ds2, sol2, { mode: "pct-frac", p: it.s });
 }, ["Percent means out of 100, so every conversion starts from hundredths.", "First write the percent over 100, then turn it into a decimal or reduce the fraction."]);
+// LEVELBASIS: u6-pk-find-whole=taught procedure, multi-step
 E("u6-pk-find-whole",6,["1.6"], 2, "gen", function () {
   var pool = [[25, 60], [20, 80], [30, 90], [40, 150], [50, 70], [75, 120], [80, 200], [10, 240], [60, 300], [90, 400], [15, 200], [35, 260], [12, 250], [16, 150], [18, 200], [22, 150], [28, 250], [32, 200], [38, 150], [42, 200], [48, 250], [52, 200], [56, 150], [64, 200], [72, 250], [84, 150], [88, 200], [45, 180], [65, 140], [85, 220], [55, 160], [95, 300]];
   var pr = pick(pool), p = pr[0], W = pr[1], part = W * p / 100;
@@ -1190,6 +1268,7 @@ E("u6-pk-find-whole",6,["1.6"], 2, "gen", function () {
   var sol = "The part and its percent give the whole when the part is divided by the percent as a decimal: \\[ \\begin{aligned} \\text{whole} &= " + part + " \\div " + fmt(p / 100, 2) + " \\\\ &= " + W + " \\end{aligned} \\] So the whole is <b>" + W + " " + cx.unit + "</b>.";
   return numq(cx.q, W, 0.01, sol, { mode: "find-whole", p: p, part: part });
 }, ["The given amount is only the named percent of the whole, so the whole is larger.", "First write the percent as a decimal, then divide the part by that decimal."]);
+// LEVELBASIS: u6-pk-discount-then-tax=taught procedure, multi-step
 E("u6-pk-discount-then-tax",6,["1.6"], 2, "gen", function () {
   var items = ["winter jacket", "bicycle helmet", "pair of snowshoes", "school backpack", "set of curling gloves", "rain coat"];
   var item = pick(items), P = pick([60, 80, 100, 120, 160, 200, 240, 300, 400]), d = pick([10, 20, 25, 30, 40, 50]);
@@ -1197,7 +1276,8 @@ E("u6-pk-discount-then-tax",6,["1.6"], 2, "gen", function () {
   var sol = "Apply the discount first, then add HST of 15% to the sale price: \\[ \\begin{aligned} \\text{sale price} &= " + fmtF(P, 2) + " \\times " + fmt(1 - d / 100, 2) + " = " + fmtF(sale, 2) + " \\\\ \\text{final price} &= " + fmtF(sale, 2) + " \\times 1.15 = " + fmtF(fin, 2) + " \\end{aligned} \\] So the final price is <b>$" + fmtF(fin, 2) + "</b>.";
   return numq("A " + item + " is priced at $" + fmtF(P, 2) + ". It is on sale for " + d + "% off. HST of 15% is then added to the sale price. What is the final price, in dollars?", fin, 0.01, sol, { mode: "disc-tax", p: P, d: d });
 }, ["Combined percents act one after the other, and the second percent acts on the new amount.", "First take the discount off the full price to get the sale price."]);
-E("u6-pk-percent-change",6,["1.6"], 3, "gen", function () {
+// LEVELBASIS: u6-pk-percent-change=one cued step
+E("u6-pk-percent-change",6,["1.6"], 1, "gen", function () {
   var inc = Math.random() < 0.5;
   var c = inc ? pick([5, 10, 15, 20, 25, 30, 40, 50, 60, 80, 100]) : pick([5, 10, 15, 20, 25, 30, 40, 50, 60, 75, 80]);
   var O = pick([40, 60, 80, 100, 120, 160, 200, 240, 300, 400, 500]);
@@ -1215,6 +1295,7 @@ E("u6-pk-percent-change",6,["1.6"], 3, "gen", function () {
   var sol = "Percent change compares the change with the starting amount: \\[ \\begin{aligned} \\text{change} &= " + fmt(diff, 0) + " \\\\ \\text{percent change} &= " + FR(fmt(diff, 0), O) + " \\times 100 = " + c + "\\% \\end{aligned} \\] So the percent " + (inc ? "increase" : "decrease") + " is <b>" + c + "%</b>.";
   return numq(prompt + " Give the percent as a number.", c, 0.01, sol, { mode: inc ? "pct-inc" : "pct-dec", c: c, o: O });
 }, ["Percent change always uses the starting amount as the whole, not the ending amount.", "First find the size of the change, then divide it by the starting amount."]);
+// LEVELBASIS: u7-pk-sort-numbers=recognition test
 E("u7-pk-sort-numbers",7,["2.1"],1,"gen",function(){
   function ratItem(){
     var kind=ri(1,5);
@@ -1268,6 +1349,7 @@ E("u7-pk-sort-numbers",7,["2.1"],1,"gen",function(){
     "Rational numbers are exactly the numbers that can be written as a ratio of two integers: fractions, terminating or repeating decimals, and roots that come out whole. A root of a number that is not a perfect power, the number \\(\\pi\\), and a decimal that continues without repeating are irrational. The "+(wantIrr?"irrational":"rational")+" number in the list is <b>"+target.str+"</b>.",
     {mode:mode,items:items,keyStr:target.str});
 });
+// LEVELBASIS: u7-pk-subsets=direct recall
 E("u7-pk-subsets",7,["2.1"],1,"var",varset([
   function(){var key="Integers: the whole numbers, their negatives, and zero";
     return mcq("What is the <b>most specific</b> subset of the real numbers that \\(-12\\) belongs to?",
@@ -1301,6 +1383,7 @@ E("u7-pk-subsets",7,["2.1"],1,"var",varset([
     "The subsets nest: natural numbers sit inside whole numbers, inside integers, inside rational numbers. So any integer \\(k\\) can be written as the ratio \\("+FR("k",1)+"\\), which makes it rational. The reverse claims fail: \\("+FR(1,2)+"\\) is rational but not an integer, \\(0\\) is whole but not natural, and irrational numbers cannot be written as ratios at all. The true statement is: <b>every integer is also a rational number</b>.",
     {stmt:true,keyText:key});}
 ]));
+// LEVELBASIS: u8-pk-sample-space=one cued step
 E("u8-pk-sample-space",8,["9.16"],1,"gen",function(){
   var mode=pick(["table","table","count","favcount"]);
   if(mode==="table"){
@@ -1349,7 +1432,8 @@ E("u8-pk-sample-space",8,["9.16"],1,"gen",function(){
     {t:String(tot),fb:"Yes: "+A[1]+" outcomes times "+B[1]+" outcomes gives "+tot+"."},ds3,
     "The events are independent, so multiply: \\("+A[1]+" \\times "+B[1]+" = "+tot+"\\). The sample space has <b>"+tot+"</b> outcomes.",{mode:"count"});
 },["For two independent events, multiply the outcome counts to size the sample space.","Start by counting the outcomes of each event on its own."]);
-E("u8-pk-product-rule",8,["9.16"], 1, "gen", function () {
+// LEVELBASIS: u9-pk-product-rule=one cued step
+E("u9-pk-product-rule",9,["9.1"], 1, "gen", function () {
   var attempt = 0, cfg = null;
   while (attempt < 60 && !cfg) {
     attempt++;
@@ -1381,7 +1465,8 @@ E("u8-pk-product-rule",8,["9.16"], 1, "gen", function () {
   function F2A(c) { return u7red(c.F * 6 + c.G * c.S, c.S * 6)[0]; }
   function F2B(c) { return u7red(c.F * 6 + c.G * c.S, c.S * 6)[1]; }
 }, ["Independent events do not affect each other, so the probability that both happen is a product.", "Find the probability of each event on its own first, then multiply the two fractions."]);
-E("u8-pk-two-draws",8,["9.16"], 1, "gen", function () {
+// LEVELBASIS: u9-pk-two-draws=one cued step
+E("u9-pk-two-draws",9,["9.1"], 1, "gen", function () {
   var triples = [["red", "blue", "green"], ["red", "yellow", "blue"], ["white", "black", "orange"], ["purple", "green", "yellow"], ["blue", "orange", "pink"]];
   var pair = null;
   for (var t = 0; t < 60 && !pair; t++) {
@@ -1397,6 +1482,7 @@ E("u8-pk-two-draws",8,["9.16"], 1, "gen", function () {
   var sol = "Multiply for independent events, then check by counting outcomes: \\[ \\begin{aligned} P &= " + FR(pair[0], 10) + " \\times " + FR(pair[1], 10) + " \\\\ &= " + FR(ans, 100) + " \\\\ &= " + ans + "\\% \\end{aligned} \\] Counting check: there are \\(10 \\times 10 = 100\\) equally likely ordered pairs, and \\(" + pair[0] + " \\times " + pair[1] + " = " + ans + "\\) of them match, which agrees. So the probability is <b>" + ans + "%</b>.";
   return numq(prompt, ans, 0.01, sol, { mode: "two-draws", a: pair[0], b: pair[1] });
 }, ["Replacement keeps the bag the same for the second draw, so the two draws are independent.", "Write each draw as a fraction out of 10, multiply, then convert to a percent."]);
+// LEVELBASIS: u9-pk-prob-basic-b=one cued step
 E("u9-pk-prob-basic-b",9,["9.1"],1,"gen",function(){
   var mode=pick(["bag","bag","die","spinner","zero"]);
   if(mode==="zero"){
@@ -1436,6 +1522,7 @@ E("u9-pk-prob-basic-b",9,["9.1"],1,"gen",function(){
     {t:"\\("+cs3+"\\)",fb:"Yes: "+fav2+" of the "+total2+" marbles are "+colPick+", which simplifies to "+cs3+"."},ds3.slice(0,3),
     "Favourable outcomes: "+fav2+". Total outcomes: "+total2+". \\(P = "+FR(fav2,total2)+" = "+cs3+"\\). The probability is <b>\\("+cs3+"\\)</b>.",{mode:"bag"});
 },["Probability is favourable outcomes divided by total possible outcomes.","Start by counting the favourable outcomes and the total number of outcomes, then simplify the fraction."]);
+// LEVELBASIS: u9-pk-exp-vs-theor-b=one cued step
 E("u9-pk-exp-vs-theor-b",9,["9.1"],1,"gen",function(){
   var trials=pick([20,40,50,100]);var theo=pick([["rolling a 6 on a die",1,6],["flipping heads",1,2],["landing on one section of a four-section spinner",1,4],["drawing a red marble from 3 red and 2 blue",3,5]]);
   var expected=theo[1]/theo[2]*trials;var obs=Math.max(1,Math.round(expected+ri(-4,4)));var guard=0;while(obs===expected&&guard<10){obs=Math.max(1,Math.round(expected+ri(-4,4)));guard++;}
@@ -1456,6 +1543,7 @@ E("u9-pk-exp-vs-theor-b",9,["9.1"],1,"gen",function(){
     {t:"\\("+cs+"\\)",fb:"Yes: "+obs+" successes out of "+trials+" trials simplifies to "+cs+"."},ds,
     "Experimental probability is successes over trials. \\(P = "+FR(obs,trials)+" = "+cs+"\\). The experimental probability is <b>\\("+cs+"\\)</b>.",{mode:"expfrac"});
 },["Experimental probability comes from results: successes divided by trials.","Start by writing the observed count over the total number of trials."]);
+// LEVELBASIS: u9-pk-combined-decision=recognition test
 E("u9-pk-combined-decision",9,["9.1"], 1, "var", varset([
   function(){
     return mcq("A coach must choose a shooter for a final free throw. The chance from the chart counts equally likely outcomes, practice trials show the shooter made 18 of 20 shots this week, and the coach feels this player stays calm under pressure. Which option describes how the three kinds of probability combine in this decision?",
@@ -1550,8 +1638,8 @@ var PKT3201={
   "u7-pk-sort-numbers":{src:"Math 1201 indicator 1.18",group:"real-numbers",for:PK3201_FOR_C7},
   "u7-pk-subsets":{src:"Math 1201 indicator 1.19",group:"real-numbers",for:PK3201_FOR_C7},
   "u8-pk-sample-space":{src:"Math 8 indicator 12.1",group:"listing-outcomes",for:PK3201_FOR_C8},
-  "u8-pk-product-rule":{src:"Math 9 indicator 12.4",group:"listing-outcomes",for:PK3201_FOR_C8},
-  "u8-pk-two-draws":{src:"Math 9 indicator 12.4",group:"listing-outcomes",for:PK3201_FOR_C8},
+  "u9-pk-product-rule":{src:"Math 9 indicator 12.4",group:"listing-outcomes",for:PK3201_FOR_C9},
+  "u9-pk-two-draws":{src:"Math 9 indicator 12.4",group:"listing-outcomes",for:PK3201_FOR_C9},
   "u9-prob-basics":{src:"Math 7 indicator 12.1 (seed entry, flagged by this tranche)",group:"probability-forms",for:PK3201_FOR_C9},
   "u9-context-prob":{src:"Math 7 indicator 12.1 and Math 9 indicator 12.4 (seed entry, flagged by this tranche)",group:"probability-forms",for:PK3201_FOR_C9},
   "u9-decisions":{src:"Math 9 indicator 12.4 (seed entry, flagged by this tranche)",group:"probability-decisions",for:PK3201_FOR_C9},

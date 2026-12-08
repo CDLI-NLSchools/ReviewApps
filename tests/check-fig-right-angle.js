@@ -30,6 +30,19 @@
         of the pre-change shell: non-right triSVG output is byte
         identical, right output differs only by the inserted polyline,
         and the pre-change shell marks nothing.
+     5. Suppression (Dec 8, 2026, Jason's follow-up ruling): o.nora
+        keeps the mark off figures whose question asks the student to
+        decide the very fact the mark states: the converse-of-Pythagoras
+        "Is it a right triangle?" entries (the mark, or its absence, is
+        the answer), entries asking for the measure of the angle at the
+        vertex that would be marked, and the rightness-claim entry.
+        Unit assertions cover nora true / index / array and its
+        interaction with o.ra; the end-to-end section generates 400
+        instances of every suppressed entry and asserts no figure
+        carries a mark (both answer branches for the is-right entries,
+        the plate variant for u9-applications, the angle mode for
+        u1-cosine-law). The sweep in section 3 skips suppressed entries:
+        their right figures are unmarked on purpose.
    Run: NODE_PATH=/home/hatch/workspace/physics-2204-review/node_modules node tests/check-fig-right-angle.js
    (SHELL_HTML may point at another shell copy; BEFORE_HTML as above.) */
 const fs = require("fs");
@@ -120,6 +133,14 @@ function isTriDrawFamily(svg) {
   ok(ras.length === 1 && dist(impliedVertex(ras[0].pts), pts[0]) < 0.25, "unit: o.ra:0 forces a mark at vertex 0 of a non-right triangle");
   ok(raList(T('triSVG(4,5,6,{L:["A","B","C"],ra:[1,2]})')).length === 2, "unit: o.ra:[1,2] forces two marks");
 
+  ok(raList(T('triSVG(3,4,5,{L:["A","B","C"],nora:true})')).length === 0, "unit: o.nora:true suppresses the geometric mark on triSVG(3,4,5)");
+  ok(raList(T('triSVG(3,4,5,{L:["A","B","C"],nora:2})')).length === 0, "unit: o.nora:2 suppresses the mark at the right-angle vertex 2");
+  ok(raList(T('triSVG(3,4,5,{L:["A","B","C"],nora:0})')).length === 1, "unit: o.nora:0 leaves the mark at vertex 2 standing");
+  ok(raList(T('triSVG(3,4,5,{L:["A","B","C"],nora:[0,1]})')).length === 1, "unit: o.nora:[0,1] leaves the mark at vertex 2 standing");
+  ok(raList(T('triSVG(4,5,6,{L:["A","B","C"],ra:0,nora:0})')).length === 0, "unit: o.nora:0 overrides a forced o.ra:0 at the same vertex");
+  ok(raList(T('triSVG(4,5,6,{L:["A","B","C"],ra:0,nora:1})')).length === 1, "unit: a forced o.ra:0 still draws when o.nora names a different vertex");
+  ok(raList(T('triSVG(3,4,5,{L:["A","B","C"],ra:0,nora:true})')).length === 0, "unit: o.nora:true overrides a forced o.ra as well");
+
   svg = T('triSVG(1,10,Math.sqrt(101),{L:["A","B","C"]})'); pts = triPts(svg); ras = raList(svg);
   const adj = [dist(pts[2], pts[0]), dist(pts[2], pts[1])];
   const wantS = Math.min(11, 0.2 * Math.min(adj[0], adj[1]));
@@ -161,27 +182,108 @@ function isTriDrawFamily(svg) {
   }
 
   /* ---------- 3. sweep across banks ---------- */
+  /* Entries whose figures are suppressed on purpose (section 5): their
+     right figures carry no mark by design, so the sweep skips them. */
+  const SUPPRESSED = new Set([
+    "math-1201:u7-pk-is-right",
+    "math-8:u1-is-right", "math-8:u1-right-test-decide", "math-8:u8-pk-angle-chain",
+    "math-2201:u8-triangle-sum", "math-2201:u8-exterior", "math-2201:u8-isosceles-angles",
+    "math-2201:u1-cosine-largest-angle"
+  ]);
   const courses = ["math-2201", "math-1201", "math-8", "math-3200", "math-9"];
-  let totRight = 0, totNot = 0, totGrey = 0, totExcluded = 0, mismatches = 0;
+  let totRight = 0, totNot = 0, totGrey = 0, totExcluded = 0, totSupp = 0, mismatches = 0;
   for (const c of courses) {
     const cdom = (c === "math-2201") ? dom : await boot(FILE, "course=" + c);
-    const figs = JSON.parse(ev(cdom, `(function(){var res=[];for(var ei=0;ei<BANK.length;ei++){var e=BANK[ei];var seen={},n=0;for(var i=0;i<24&&n<6;i++){var q;try{q=e.gen();}catch(err){continue;}var f=q&&q.figure;if(!f||f.indexOf('<polygon class="tri"')<0)continue;if(seen[f])continue;seen[f]=1;res.push(f);n++;}}return JSON.stringify(res);})()`));
-    let right = 0, not = 0, grey = 0, excl = 0;
-    for (const f of figs) {
+    const figs = JSON.parse(ev(cdom, `(function(){var res=[];for(var ei=0;ei<BANK.length;ei++){var e=BANK[ei];var seen={},n=0;for(var i=0;i<24&&n<6;i++){var q;try{q=e.gen();}catch(err){continue;}var f=q&&q.figure;if(!f||f.indexOf('<polygon class="tri"')<0)continue;if(seen[f])continue;seen[f]=1;res.push({id:e.id,f:f});n++;}}return JSON.stringify(res);})()`));
+    let right = 0, not = 0, grey = 0, excl = 0, supp = 0;
+    for (const fig of figs) {
+      const f = fig.f;
       if (!isTriDrawFamily(f)) { excl++; continue; }
+      if (SUPPRESSED.has(c + ":" + fig.id)) { supp++; continue; }
       const p3 = triPts(f), mc = minAbsCos(p3), marks = raList(f).length;
       if (mc < 0.004) { right++; if (marks !== 1) { mismatches++; console.log("  mismatch (right, unmarked) in " + c + ": " + f.slice(0, 160)); } }
       else if (mc > 0.02) { not++; if (marks !== 0) { mismatches++; console.log("  mismatch (not right, marked) in " + c + ": " + f.slice(0, 160)); } }
       else grey++;
     }
-    console.log("  sweep " + c + ": " + figs.length + " triangle figures, " + right + " right, " + not + " not right, " + grey + " grey, " + excl + " non-triDraw excluded");
-    totRight += right; totNot += not; totGrey += grey; totExcluded += excl;
+    console.log("  sweep " + c + ": " + figs.length + " triangle figures, " + right + " right, " + not + " not right, " + grey + " grey, " + excl + " non-triDraw excluded, " + supp + " suppressed-entry figures skipped");
+    totRight += right; totNot += not; totGrey += grey; totExcluded += excl; totSupp += supp;
     if (cdom !== dom) cdom.window.close();
   }
   ok(mismatches === 0, "sweep: mark presence matches drawn geometry on every classified figure (" + mismatches + " mismatches)");
   ok(totRight >= 25, "sweep: at least 25 right-triangle figures sampled, saw " + totRight);
   ok(totNot >= 25, "sweep: at least 25 non-right figures sampled, saw " + totNot);
-  console.log("  sweep totals: " + totRight + " right, " + totNot + " not right, " + totGrey + " grey, " + totExcluded + " excluded (split/chain/two-triangle builders)");
+  console.log("  sweep totals: " + totRight + " right, " + totNot + " not right, " + totGrey + " grey, " + totExcluded + " excluded (split/chain/two-triangle builders), " + totSupp + " suppressed-entry figures skipped");
+
+  /* ---------- 5. suppression end to end ---------- */
+  const genRows = (d, id, n) => JSON.parse(ev(d, `(function(){var e=BANK.find(function(x){return x.id===${JSON.stringify(id)};});var out=[];for(var i=0;i<${n};i++){try{var q=e.gen();out.push({p:String(q.prompt||""),f:q.figure||""});}catch(err){}}return JSON.stringify(out);})()`));
+  const hasMark = (f) => f.indexOf('class="ra"') >= 0;
+  async function checkZero(course, id, reuseDom) {
+    const d = reuseDom || await boot(FILE, "course=" + course);
+    const rows = genRows(d, id, 400);
+    const withFig = rows.filter(r => r.f.indexOf('<polygon class="tri"') >= 0);
+    const marked = rows.filter(r => hasMark(r.f));
+    ok(withFig.length > 40, "suppression: " + course + " " + id + " still draws triangle figures (" + withFig.length + "/400 instances)");
+    ok(marked.length === 0, "suppression: " + course + " " + id + " generates mark-free figures across 400 instances (" + marked.length + " marked)");
+    if (!reuseDom) d.window.close();
+  }
+  async function checkBranches(course, id, re) {
+    const d = await boot(FILE, "course=" + course);
+    const rows = genRows(d, id, 400);
+    let right = 0, notRight = 0, marked = 0, unparsed = 0;
+    for (const r of rows) {
+      if (hasMark(r.f)) marked++;
+      const m = r.p.match(re);
+      if (!m) { unparsed++; continue; }
+      const s = [+m[1], +m[2], +m[3]].sort((x, y) => x - y);
+      if (s[0] * s[0] + s[1] * s[1] === s[2] * s[2]) right++; else notRight++;
+    }
+    ok(marked === 0, "suppression: " + course + " " + id + " generates mark-free figures across 400 instances (" + marked + " marked)");
+    ok(right >= 50 && notRight >= 50, "suppression: " + course + " " + id + " covers both answer branches (right " + right + ", not right " + notRight + ", unparsed " + unparsed + ")");
+    d.window.close();
+  }
+  const RE_EN = /sides of (\d+) cm, (\d+) cm and (\d+) cm/;
+  const RE_FR = /côtés de (\d+) cm, (\d+) cm et (\d+) cm/;
+  await checkBranches("math-1201", "u7-pk-is-right", RE_EN);
+  await checkBranches("math-1202", "u6-pk-is-right", RE_EN);
+  await checkBranches("math-8", "u1-is-right", RE_EN);
+  await checkBranches("math-8-fr", "u1-is-right", RE_FR);
+  await checkZero("math-8", "u1-right-test-decide");
+  await checkZero("math-8-fr", "u1-right-test-decide");
+  await checkZero("math-8", "u8-pk-angle-chain");
+  await checkZero("math-1202", "u5-pk-angle-chain");
+  await checkZero("math-9", "u8-pk-angle-chain");
+  await checkZero("math-2201", "u8-triangle-sum", dom);
+  await checkZero("math-2201", "u8-exterior", dom);
+  await checkZero("math-2201", "u8-isosceles-angles", dom);
+  await checkZero("math-2201", "u1-cosine-largest-angle", dom);
+  await checkZero("math-3201", "u3-pk-cosine-law-angle");
+  await checkZero("math-3202", "u9-cosine-angle");
+  await checkZero("math-3202", "u9-cosine-angle-cr");
+  await checkZero("math-2200", "u1-cosine-law-chain");
+  {
+    const d = await boot(FILE, "course=math-3202");
+    const rows = genRows(d, "u9-mixed-wide", 400);
+    const angMode = rows.filter(r => /What is angle A, to the nearest degree\?/.test(r.p));
+    ok(angMode.length >= 30, "suppression: math-3202 u9-mixed-wide cosine-angle mode sampled (" + angMode.length + "/400 instances)");
+    ok(angMode.filter(r => hasMark(r.f)).length === 0, "suppression: math-3202 u9-mixed-wide cosine-angle mode is mark-free (" + angMode.filter(r => hasMark(r.f)).length + " marked)");
+    d.window.close();
+  }
+  {
+    const d = await boot(FILE, "course=math-3202");
+    const rows = genRows(d, "u9-applications", 400);
+    const plate = rows.filter(r => /mounting plate/.test(r.p));
+    ok(plate.length >= 30, "suppression: math-3202 u9-applications plate variant sampled (" + plate.length + "/400 instances)");
+    ok(plate.filter(r => hasMark(r.f)).length === 0, "suppression: math-3202 u9-applications plate variant is mark-free (" + plate.filter(r => hasMark(r.f)).length + " marked)");
+    d.window.close();
+  }
+  {
+    const d = await boot(FILE, "course=math-2200");
+    const rows = genRows(d, "u1-cosine-law", 400);
+    const angleMode = rows.filter(r => /Determine the measure of angle A/.test(r.p));
+    ok(angleMode.length >= 50, "suppression: math-2200 u1-cosine-law angle mode sampled (" + angleMode.length + "/400 instances)");
+    ok(angleMode.filter(r => hasMark(r.f)).length === 0, "suppression: math-2200 u1-cosine-law angle mode is mark-free (" + angleMode.filter(r => hasMark(r.f)).length + " marked)");
+    d.window.close();
+  }
 
   dom.window.close();
   console.log("CHECK-FIG-RIGHT-ANGLE: " + pass + " passed, " + fail + " failed");

@@ -2732,7 +2732,7 @@ E("u1-cosine-largest-angle",1,["7.2"],2,"gen",function(){
     Math.round(Z),1.1,
     "The largest angle of a triangle sits opposite its longest side, here the \\("+z+"\\text{ m}\\) side. With all three sides known, the cosine law rearranged gives that angle: \\(\\cos Z = \\frac{"+(x*x)+" + "+(y*y)+" - "+(z*z)+"}{2("+x+")("+y+")} = \\frac{"+(x*x+y*y-z*z)+"}{"+(2*x*y)+"} \\approx "+fmt(Math.cos(Z*Math.PI/180),4)+"\\), so \\(Z \\approx \\)<b>\\("+Math.round(Z)+"^\\circ\\)</b>.",
     {x:x,y:y,z:z,rot:rot});
-  q.figure=triRotSVG(z,x,y,{L:["A","B","C"],ang:[null,null,null],side:[z+" m",x+" m",y+" m"],rot:rot});
+  q.figure=triRotSVG(z,x,y,{L:["A","B","C"],ang:[null,null,null],side:[z+" m",x+" m",y+" m"],rot:rot,nora:true});
   return q;
 });
 E("u1-cosine-bridge-span",1,["7.2"],1,"gen",function(){

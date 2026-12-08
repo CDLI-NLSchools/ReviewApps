@@ -7167,7 +7167,7 @@ E("u3-pk-cosine-law-angle",3,["7.1"],2,"gen",function(){
     ans,0.51,
     "Angle A is opposite side BC, so rearrange the cosine law to solve for the angle: \\[ \\begin{aligned} \\cos A &= "+FR(b+"^2 + "+c+"^2 - "+u7f1(a)+"^2","2("+b+")("+c+")")+" \\\\ &= "+FR((b*b)+" + "+(c*c)+" - "+fmt(a*a,1),(2*b*c))+" \\\\ &\\approx "+fmt(cosA,4)+" \\\\ A &\\approx "+ans+"^\\circ \\end{aligned} \\] The measure of angle A is <b>\\("+ans+"^\\circ\\)</b>.",
     {a:a,b:b,c:c,ans:ans});
-  q.figure=triSVG(a,b,c,{L:["A","B","C"],ang:["?",null,null],side:[u7f1(a)+" cm",b+" cm",c+" cm"]});
+  q.figure=triSVG(a,b,c,{L:["A","B","C"],ang:["?",null,null],side:[u7f1(a)+" cm",b+" cm",c+" cm"],nora:true});
   return q;
 });
 // LEVELBASIS: u3-pk-params-characteristics=direct recall

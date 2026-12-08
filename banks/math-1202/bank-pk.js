@@ -129,8 +129,10 @@ function u4cylSVG(r,h,useD){
   return s+"</svg>";
 }
 function u5r2(x) { return Math.round(x * 100) / 100; }
-function u1triFig(hyp,legV,base,labHyp,labV,labB){
-  return triSVG(hyp,legV,base,{L:["A","B","C"],side:[labHyp,labV,labB]});
+function u1triFig(hyp,legV,base,labHyp,labV,labB,nora){
+  var o={L:["A","B","C"],side:[labHyp,labV,labB]};
+  if(nora!==undefined)o.nora=nora;
+  return triSVG(hyp,legV,base,o);
 }
 function u1round(x, p) { var m = Math.pow(10, p); return Math.round(x * m) / m; }
 function solT(x, y, str, size, bold) {
@@ -1335,7 +1337,7 @@ E("u5-pk-angle-chain",5,["3.35"], 2, "gen", function(){
   while(g++<200){ B=ri(35,120); C=180-B; D=ri(15,60); third=180-C-D; if(third>=10) break; }
   var q=numq("Angle P sits on a straight line with an angle of "+B+" degrees, so angle P and the "+B+" degree angle are supplementary. Angle P is one angle of a triangle whose second angle is "+D+" degrees. Find the third angle of the triangle, in degrees. Show your work.", third, 0,
     "Find angle P from the straight line first, then use the triangle angle sum. \\[ \\begin{aligned} P &= 180 - "+B+" = "+C+" \\\\ \\text{third angle} &= 180 - "+C+" - "+D+" = "+third+" \\end{aligned} \\] The answer is <b>"+third+"</b>.",
-    {B:B,D:D}); q.figure=triAngSVG(C,D,third,{L:["","",""],ang:["P",D+"°","?"]}); return q;
+    {B:B,D:D}); q.figure=triAngSVG(C,D,third,{L:["","",""],ang:["P",D+"°","?"],nora:true}); return q;
 }, ["Two angle facts are chained here: use the straight-line fact first, then feed its result into the triangle.", "Start by finding the supplementary angle on the straight line."]);
 E("u6-pk-pythag-model",6,["3.53"], 1, "gen", function(){
   var base=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25],[20,21,29]]);
@@ -1398,7 +1400,7 @@ E("u6-pk-is-right",6,["3.53"], 1, "gen", function(){
   var q=mcq("A triangle has sides of "+a+" cm, "+b+" cm and "+c+" cm, as shown. Is it a right triangle?", {t:ansTxt, fb:isRight?"Yes: "+(a*a)+" + "+(b*b)+" equals "+csq+".":"Right: "+(a*a)+" + "+(b*b)+" is "+sum+", not "+csq+"."}, opts,
     "Test the longest side against the other two: \\[ \\begin{aligned} "+a+"^{2} + "+b+"^{2} &= "+(a*a)+" + "+(b*b)+" \\\\ &= "+sum+" \\\\ "+c+"^{2} &= "+csq+" \\end{aligned} \\] "+(isRight?"The two values are equal, so the triangle <b>is a right triangle</b>.":"The two values differ, so the triangle <b>is not a right triangle</b>."),
     {a:a, b:b, c:c, isRight:isRight});
-  q.figure=u1triFig(c,b,a,c+" cm",b+" cm",a+" cm");
+  q.figure=u1triFig(c,b,a,c+" cm",b+" cm",a+" cm",true);
   return q;
 }, ["Square the two shorter sides and compare their sum with the square of the longest side.", "Add the squares of the two shorter sides first."]);
 E("u6-pk-triple-find",6,["3.53"], 1, "gen", function(){

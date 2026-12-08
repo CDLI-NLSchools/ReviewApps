@@ -70,7 +70,7 @@ E("u8-triangle-sum",8,["5.3"],1,"gen",function(){
   var c=180-a-b;
   var q = numq("Two angles of a triangle measure \\("+a+"^\\circ\\) and \\("+b+"^\\circ\\). What is the measure of the third angle, in degrees?",
     c,0.011,"The interior angles of a triangle sum to \\(180^\\circ\\): \\(180 - "+a+" - "+b+" = \\)<b>\\("+c+"^\\circ\\)</b>.",{a:a,b:b});
-  q.figure = triAngSVG(a, b, 180-a-b, {ang:[a+"°",b+"°","?"]});
+  q.figure = triAngSVG(a, b, 180-a-b, {ang:[a+"°",b+"°","?"], nora:true});
   return q;
 });
 E("u8-co-interior",8,["5.8"],1,"gen",function(){
@@ -116,7 +116,7 @@ E("u8-exterior",8,["5.11"],1,"gen",function(){
   var a=ri(30,70),b=ri(30,70);var ext=a+b;
   var q = numq("In a triangle, the two non-adjacent interior angles measure \\("+a+"^\\circ\\) and \\("+b+"^\\circ\\). What is the measure of the exterior angle at the third vertex, in degrees?",
     ext,0.011,"The exterior angle equals the sum of the two remote interior angles: \\("+a+" + "+b+" = \\)<b>\\("+ext+"^\\circ\\)</b>. It is also \\(180^\\circ\\) minus the adjacent interior angle — the two facts agree.",{a:a,b:b});
-  q.figure = triAngSVG(a, b, 180-a-b, {ang:[a+"°",b+"°",null], ext:2, extLabel:"?"});
+  q.figure = triAngSVG(a, b, 180-a-b, {ang:[a+"°",b+"°",null], ext:2, extLabel:"?", nora:true});
   return q;
 });
 E("u8-congruent",8,["5.6"],1,"var",varset([

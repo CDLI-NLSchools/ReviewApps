@@ -3036,10 +3036,21 @@ function triDraw(P,o){
      an array of indices); the geometric test runs regardless, because a
      spec can lag the sides it describes. The square's leg is about 11
      units, capped at a fifth of the shorter adjacent side so a small
-     triangle is not overwhelmed. */
+     triangle is not overwhelmed.
+     Suppression (Dec 8, 2026, Jason's follow-up ruling): o.nora keeps
+     marks off a figure whose question asks the student to decide the
+     very fact the mark would state: whether the triangle is right, or
+     the measure of the angle at the marked vertex. There the mark, or
+     its absence, hands over the answer. o.nora may be true (no vertex
+     is marked), a vertex index, or an array of indices. A suppressed
+     vertex gets no mark at all: nora also overrides a forced o.ra at
+     the same vertex, while o.ra at an unsuppressed vertex still draws. */
   var raMark={};
   if(o.ra!==undefined&&o.ra!==null){(Array.isArray(o.ra)?o.ra:[o.ra]).forEach(function(ix){raMark[ix]=1;});}
+  var noraAll=o.nora===true,noraSet={};
+  if(o.nora!==undefined&&o.nora!==null&&!noraAll){(Array.isArray(o.nora)?o.nora:[o.nora]).forEach(function(ix){noraSet[ix]=1;});}
   for(var ri=0;ri<3;ri++){
+    if(noraAll||noraSet[ri])continue;
     var RV=P[ri],r1=_vsub(P[(ri+1)%3],RV),r2=_vsub(P[(ri+2)%3],RV),l1=_vlen(r1),l2=_vlen(r2);
     if(!(l1>0&&l2>0))continue;
     if(Math.abs((r1[0]*r2[0]+r1[1]*r2[1])/(l1*l2))<0.01)raMark[ri]=1;

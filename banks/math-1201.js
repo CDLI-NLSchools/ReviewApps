@@ -454,8 +454,10 @@ function u1numLineSVG(lo,hi){
   for(var v=lo;v<=hi;v++){out+='<line x1="'+X(v)+'" y1="32" x2="'+X(v)+'" y2="44" stroke="'+FIG_INK+'" stroke-width="1.6"/>';out+=_txt(X(v),58,String(v),12,false);}
   return out+'</svg>';
 }
-function u1triFig(hyp,legV,base,labHyp,labV,labB){
-  return triSVG(hyp,legV,base,{L:["A","B","C"],side:[labHyp,labV,labB]});
+function u1triFig(hyp,legV,base,labHyp,labV,labB,nora){
+  var o={L:["A","B","C"],side:[labHyp,labV,labB]};
+  if(nora!==undefined)o.nora=nora;
+  return triSVG(hyp,legV,base,o);
 }
 function u4boxSVG(l,w,h){
   var s='<svg viewBox="0 0 300 190" xmlns="http://www.w3.org/2000/svg">';
@@ -10180,7 +10182,7 @@ E("u7-pk-is-right", 7, ["7.7"], 1, "gen", function(){
   var q=mcq("A triangle has sides of "+a+" cm, "+b+" cm and "+c+" cm, as shown. Is it a right triangle?", {t:ansTxt, fb:isRight?"Yes: "+(a*a)+" + "+(b*b)+" equals "+csq+".":"Right: "+(a*a)+" + "+(b*b)+" is "+sum+", not "+csq+"."}, opts,
     "Test the longest side against the other two: \\[ \\begin{aligned} "+a+"^{2} + "+b+"^{2} &= "+(a*a)+" + "+(b*b)+" \\\\ &= "+sum+" \\\\ "+c+"^{2} &= "+csq+" \\end{aligned} \\] "+(isRight?"The two values are equal, so the triangle <b>is a right triangle</b>.":"The two values differ, so the triangle <b>is not a right triangle</b>."),
     {a:a, b:b, c:c, isRight:isRight});
-  q.figure=u1triFig(c,b,a,c+" cm",b+" cm",a+" cm");
+  q.figure=u1triFig(c,b,a,c+" cm",b+" cm",a+" cm",true);
   return q;
 }, ["Square the two shorter sides and compare their sum with the square of the longest side.", "Add the squares of the two shorter sides first."]);
 E("u7-pk-ladder-context", 7, ["7.5"], 1, "gen", function(){

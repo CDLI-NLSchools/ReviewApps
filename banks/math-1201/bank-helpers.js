@@ -448,8 +448,10 @@ function u1numLineSVG(lo,hi){
   for(var v=lo;v<=hi;v++){out+='<line x1="'+X(v)+'" y1="32" x2="'+X(v)+'" y2="44" stroke="'+FIG_INK+'" stroke-width="1.6"/>';out+=_txt(X(v),58,String(v),12,false);}
   return out+'</svg>';
 }
-function u1triFig(hyp,legV,base,labHyp,labV,labB){
-  return triSVG(hyp,legV,base,{L:["A","B","C"],side:[labHyp,labV,labB]});
+function u1triFig(hyp,legV,base,labHyp,labV,labB,nora){
+  var o={L:["A","B","C"],side:[labHyp,labV,labB]};
+  if(nora!==undefined)o.nora=nora;
+  return triSVG(hyp,legV,base,o);
 }
 function u4boxSVG(l,w,h){
   var s='<svg viewBox="0 0 300 190" xmlns="http://www.w3.org/2000/svg">';

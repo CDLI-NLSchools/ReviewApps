@@ -5659,7 +5659,7 @@ E("u1-cosine-largest-angle",1,["7.2"],2,"gen",function(){
     Math.round(Z),1.1,
     "The largest angle of a triangle sits opposite its longest side, here the \\("+z+"\\text{ m}\\) side. With all three sides known, the cosine law rearranged gives that angle: \\(\\cos Z = \\frac{"+(x*x)+" + "+(y*y)+" - "+(z*z)+"}{2("+x+")("+y+")} = \\frac{"+(x*x+y*y-z*z)+"}{"+(2*x*y)+"} \\approx "+fmt(Math.cos(Z*Math.PI/180),4)+"\\), so \\(Z \\approx \\)<b>\\("+Math.round(Z)+"^\\circ\\)</b>.",
     {x:x,y:y,z:z,rot:rot});
-  q.figure=triRotSVG(z,x,y,{L:["A","B","C"],ang:[null,null,null],side:[z+" m",x+" m",y+" m"],rot:rot});
+  q.figure=triRotSVG(z,x,y,{L:["A","B","C"],ang:[null,null,null],side:[z+" m",x+" m",y+" m"],rot:rot,nora:true});
   return q;
 });
 E("u1-cosine-bridge-span",1,["7.2"],1,"gen",function(){
@@ -10906,7 +10906,7 @@ E("u8-triangle-sum",8,["5.3"],1,"gen",function(){
   var c=180-a-b;
   var q = numq("Two angles of a triangle measure \\("+a+"^\\circ\\) and \\("+b+"^\\circ\\). What is the measure of the third angle, in degrees?",
     c,0.011,"The interior angles of a triangle sum to \\(180^\\circ\\): \\(180 - "+a+" - "+b+" = \\)<b>\\("+c+"^\\circ\\)</b>.",{a:a,b:b});
-  q.figure = triAngSVG(a, b, 180-a-b, {ang:[a+"°",b+"°","?"]});
+  q.figure = triAngSVG(a, b, 180-a-b, {ang:[a+"°",b+"°","?"], nora:true});
   return q;
 });
 E("u8-co-interior",8,["5.8"],1,"gen",function(){
@@ -10952,7 +10952,7 @@ E("u8-exterior",8,["5.11"],1,"gen",function(){
   var a=ri(30,70),b=ri(30,70);var ext=a+b;
   var q = numq("In a triangle, the two non-adjacent interior angles measure \\("+a+"^\\circ\\) and \\("+b+"^\\circ\\). What is the measure of the exterior angle at the third vertex, in degrees?",
     ext,0.011,"The exterior angle equals the sum of the two remote interior angles: \\("+a+" + "+b+" = \\)<b>\\("+ext+"^\\circ\\)</b>. It is also \\(180^\\circ\\) minus the adjacent interior angle — the two facts agree.",{a:a,b:b});
-  q.figure = triAngSVG(a, b, 180-a-b, {ang:[a+"°",b+"°",null], ext:2, extLabel:"?"});
+  q.figure = triAngSVG(a, b, 180-a-b, {ang:[a+"°",b+"°",null], ext:2, extLabel:"?", nora:true});
   return q;
 });
 E("u8-congruent",8,["5.6"],1,"var",varset([
@@ -13078,7 +13078,7 @@ E("u8-isosceles-angles",8,["5.3"],1,"gen",function(){
     ans,0.011,
     "The angles of a triangle add to \\(180^\\circ\\), and the base angles of an isosceles triangle are equal. "+(mode===0?"Vertex angle \\(= 180^\\circ - "+base+"^\\circ - "+base+"^\\circ = \\)<b>\\("+vertex+"^\\circ\\)</b>.":"Each base angle \\(= (180^\\circ - "+vertex+"^\\circ) \\div 2 = \\)<b>\\("+base+"^\\circ\\)</b>."),
     {mode:mode,base:base,vertex:vertex,ans:ans});
-  q.figure=triAngSVG(vertex,base,base,{ang:mode===0?["?",base+"°",base+"°"]:[vertex+"°","?","?"]});
+  q.figure=triAngSVG(vertex,base,base,{ang:mode===0?["?",base+"°",base+"°"]:[vertex+"°","?","?"],nora:true});
   return q;
 });
 E("u8-corresponding-algebra",8,["5.8"],2,"gen",function(){
