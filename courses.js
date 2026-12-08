@@ -3392,6 +3392,87 @@ window.COURSES = {
     ]
   },
 
+  /* Topic map, 2026-12-08 (Math-3201-Topic-Map-Build-2026-12-08.md).
+     Sources: the registry in this record (units, indicators), the
+     Academic Mathematics 3201 curriculum guide (its code set was
+     verified identical to the registry's, 100 codes each way, and
+     its per-indicator resources pairings with Principles of
+     Mathematics 12 sections are the placement evidence) and
+     Nelson Principles of Mathematics 12 (topic names and
+     instructional sequence only, on Jason's ruling of Dec 2, 2026).
+     Unit order is the registry's syllabus order, which departs
+     from the textbook's chapter order (the book runs Sets,
+     Counting and Probability first; the registry runs them last,
+     Units 7 to 9). A bank question's topic derives from its
+     indicator, so no bank entry needs retagging. Many-to-many
+     follows the registry's own multi-unit registrations: 4.8, 4.9
+     and 4.11 sit in both Units 4 and 5, each placed at the topic
+     matching that unit's treatment. The map carries all 100
+     registered codes in 103 placements across 41 topics, matching
+     the registry's 103 unit placements exactly. The practice
+     picker's topic view reads this map. */
+  topicMap: {
+    "1": [
+      { title: "Equivalent rational expressions", indicators: ["3.1", "3.2", "3.3", "3.4"] },
+      { title: "Simplifying rational expressions", indicators: ["3.5", "3.6", "3.7"] },
+      { title: "Multiplying and dividing rational expressions", indicators: ["3.8", "3.9", "3.12"] },
+      { title: "Adding and subtracting rational expressions", indicators: ["3.10", "3.11"] },
+      { title: "Solving rational equations", indicators: ["3.13", "3.14", "3.15", "3.16"] }
+    ],
+    "2": [
+      { title: "Exploring the graphs of polynomial functions", indicators: ["3.17"] },
+      { title: "Characteristics of the equations of polynomial functions", indicators: ["3.18", "3.19"] },
+      { title: "Modelling data with lines and curves of best fit", indicators: ["3.20", "3.21", "3.22"] }
+    ],
+    "3": [
+      { title: "Understanding angles", indicators: ["7.1"] },
+      { title: "Exploring graphs of periodic functions", indicators: ["7.2"] },
+      { title: "The graphs of sinusoidal functions", indicators: ["7.3"] },
+      { title: "The equations of sinusoidal functions", indicators: ["7.4", "7.5"] },
+      { title: "Modelling data with sinusoidal functions", indicators: ["7.6", "7.7"] }
+    ],
+    "4": [
+      { title: "Exploring the characteristics of exponential functions", indicators: ["4.12", "4.13"] },
+      { title: "Relating the characteristics of an exponential function to its equation", indicators: ["4.11"] },
+      { title: "Solving exponential equations", indicators: ["4.7", "4.8", "4.9"] },
+      { title: "Modelling data using exponential functions", indicators: ["4.1", "4.3", "4.5"] }
+    ],
+    "5": [
+      { title: "Characteristics of logarithmic functions", indicators: ["4.14", "4.15", "4.11"] },
+      { title: "Evaluating logarithmic expressions", indicators: ["1.1", "1.2", "4.10"] },
+      { title: "Laws of logarithms", indicators: ["1.3", "1.4"] },
+      { title: "Solving exponential equations using logarithms", indicators: ["1.5", "4.8", "4.9"] },
+      { title: "Modelling data using logarithmic functions", indicators: ["4.2", "4.4", "4.6"] }
+    ],
+    "6": [
+      { title: "Simple and compound interest", indicators: ["1.6", "1.7", "1.8", "1.9", "1.10"] },
+      { title: "Analyzing loans", indicators: ["1.11", "1.12"] },
+      { title: "Comparing credit options", indicators: ["1.13"] },
+      { title: "Renting, leasing and buying", indicators: ["1.14", "1.15", "1.16", "1.17"] }
+    ],
+    "7": [
+      { title: "Types of sets and set notation", indicators: ["2.1", "2.2"] },
+      { title: "Exploring relationships between sets", indicators: ["2.3"] },
+      { title: "Intersection and union of two sets", indicators: ["2.4", "2.5"] },
+      { title: "Applications of set theory", indicators: ["2.6", "2.7"] }
+    ],
+    "8": [
+      { title: "Counting principles", indicators: ["9.16", "9.17", "9.18", "9.19"] },
+      { title: "Introducing permutations and factorial notation", indicators: ["9.20", "9.21", "9.22", "9.23"] },
+      { title: "Permutations when all objects are distinguishable", indicators: ["9.24", "9.25"] },
+      { title: "Permutations when objects are identical", indicators: ["9.26", "9.27"] },
+      { title: "Combinations", indicators: ["9.29", "9.30", "9.31"] }
+    ],
+    "9": [
+      { title: "Exploring probability", indicators: ["9.1", "9.2", "9.3"] },
+      { title: "Probability and odds", indicators: ["9.4", "9.5", "9.6"] },
+      { title: "Probabilities using counting methods", indicators: ["9.28", "9.32"] },
+      { title: "Mutually exclusive events", indicators: ["9.7", "9.8", "9.9", "9.10", "9.11"] },
+      { title: "Conditional probability", indicators: ["9.14", "9.15"] },
+      { title: "Independent events", indicators: ["9.12", "9.13"] }
+    ]
+  },
+
   /* The two presets, labels and unit scopes verbatim from the
      standalone app (builder markup lines 285 to 286; preset
      handlers at lines 7034 to 7035). Each preset also sets the
@@ -4230,6 +4311,91 @@ window.COURSES = {
     "7": ["4.48", "4.49", "4.50", "4.51", "4.52", "4.53", "4.54"],
     "8": ["4.16", "4.17", "4.18", "4.19", "4.20", "4.21", "4.22", "4.23", "4.24", "4.25", "4.26"],
     "9": ["4.55", "4.56", "4.57", "4.58", "4.59", "4.60", "4.61", "4.62", "4.63", "4.64", "4.65", "4.66", "4.67", "4.68", "4.69", "4.70", "4.71"]
+  },
+
+  /* Topic map, 2026-12-08 (Math-2200-Topic-Map-Build-2026-12-08.md,
+     in ~/workspace/topic-maps/). Sources: the registry in this
+     record (units, indicators) and the Advanced Mathematics 2200
+     curriculum guide. The guide's own resource block for every
+     indicator names the Pre-Calculus 11 (McGraw-Hill Ryerson, the
+     authorized resource) section or sections that teach it, and
+     those pairings are the placement evidence: topics follow the
+     textbook's sections in textbook order within each unit, on
+     Jason's ruling of Dec 2, 2026, with topic names taken from
+     the section titles where a section maps cleanly onto
+     indicators. Eight codes sit in two topics, in each case
+     because the guide references two sections for the indicator:
+     7.3 (the sine law and cosine law proofs), 4.42, 4.10, 1.13,
+     3.8, 3.9, 4.4 and 4.60. For 4.10 and 4.13 the guide lists
+     all four Chapter 4 sections, so 4.10 also carries the
+     completing-the-square topic its strategy list names, and
+     4.13 sits in the strategy topic alone. Three topics split a
+     section on the indicators' own division: Trigonometric
+     ratios of any angle (Section 2.2 splits into the ratios
+     themselves and solving equations and problems with them),
+     and Sections 3.1 and 3.3 (vertex form splits into
+     transformations of y = x^2 and the vertex form itself;
+     completing the square leaves the modelling indicators 4.46
+     and 4.47 as their own topic). The map carries all 134
+     registered codes in 142 placements across 36 topics. A bank
+     question's topic derives from its indicator, so no bank
+     entry needs retagging. The practice picker's topic view
+     reads this map. */
+  topicMap: {
+    "1": [
+      { title: "Angles in standard position", indicators: ["7.7", "7.8", "7.9", "7.10", "7.11", "7.12", "7.13"] },
+      { title: "Trigonometric ratios of any angle", indicators: ["7.14", "7.15", "7.16", "7.18", "7.20", "7.21"] },
+      { title: "Solving problems with trigonometric ratios", indicators: ["7.17", "7.19", "7.22"] },
+      { title: "The sine law", indicators: ["7.1", "7.2", "7.3", "7.4", "7.5"] },
+      { title: "The cosine law", indicators: ["7.3", "7.6"] }
+    ],
+    "2": [
+      { title: "Transformations of y = x^2", indicators: ["4.29", "4.30", "4.31"] },
+      { title: "Quadratic functions in vertex form", indicators: ["4.27", "4.28", "4.37", "4.38", "4.39", "4.40"] },
+      { title: "Quadratic functions in standard form", indicators: ["4.32", "4.41", "4.42"] },
+      { title: "Completing the square", indicators: ["4.42", "4.43", "4.44", "4.45"] },
+      { title: "Modelling with quadratic functions", indicators: ["4.46", "4.47"] }
+    ],
+    "3": [
+      { title: "Graphical solutions of quadratic equations", indicators: ["4.9"] },
+      { title: "Factoring quadratic equations", indicators: ["3.14", "3.15", "3.16", "3.17"] },
+      { title: "Solving quadratic equations by completing the square", indicators: ["4.10"] },
+      { title: "The quadratic formula", indicators: ["4.11", "4.12", "4.14", "4.15"] },
+      { title: "Choosing a strategy for solving a quadratic equation", indicators: ["4.10", "4.13"] }
+    ],
+    "4": [
+      { title: "Working with radicals", indicators: ["1.1", "1.2", "1.3", "1.4", "1.9", "1.11", "1.12", "1.13"] },
+      { title: "Multiplying and dividing radical expressions", indicators: ["1.13", "1.14", "1.15"] },
+      { title: "Radical equations", indicators: ["1.16", "1.17", "1.18", "1.19", "1.20"] }
+    ],
+    "5": [
+      { title: "Rational expressions", indicators: ["3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7"] },
+      { title: "Multiplying and dividing rational expressions", indicators: ["3.8", "3.9", "3.12"] },
+      { title: "Adding and subtracting rational expressions", indicators: ["3.8", "3.9", "3.10", "3.11", "3.13"] },
+      { title: "Rational equations", indicators: ["3.18", "3.19", "3.20", "3.21"] }
+    ],
+    "6": [
+      { title: "Absolute value", indicators: ["1.5", "1.6", "1.7", "1.8", "1.10"] },
+      { title: "Absolute value functions", indicators: ["4.1", "4.2", "4.3", "4.4"] },
+      { title: "Absolute value equations", indicators: ["4.4", "4.5", "4.6", "4.7", "4.8"] },
+      { title: "Reciprocal functions", indicators: ["4.33", "4.34", "4.35", "4.36"] }
+    ],
+    "7": [
+      { title: "Solving systems of equations graphically", indicators: ["4.48", "4.49", "4.50"] },
+      { title: "Solving systems of equations algebraically", indicators: ["4.51", "4.52", "4.53", "4.54"] }
+    ],
+    "8": [
+      { title: "Linear inequalities in two variables", indicators: ["4.16", "4.17", "4.18", "4.19"] },
+      { title: "Quadratic inequalities in one variable", indicators: ["4.24", "4.25", "4.26"] },
+      { title: "Quadratic inequalities in two variables", indicators: ["4.20", "4.21", "4.22", "4.23"] }
+    ],
+    "9": [
+      { title: "Arithmetic sequences", indicators: ["4.55", "4.56", "4.57", "4.58", "4.59", "4.60"] },
+      { title: "Arithmetic series", indicators: ["4.60", "4.61", "4.62"] },
+      { title: "Geometric sequences", indicators: ["4.63", "4.64", "4.65", "4.66"] },
+      { title: "Geometric series", indicators: ["4.67", "4.68", "4.69"] },
+      { title: "Infinite geometric series", indicators: ["4.70", "4.71"] }
+    ]
   },
 
   /* The two presets, labels and unit scopes verbatim from the
