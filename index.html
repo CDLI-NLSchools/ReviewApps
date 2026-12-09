@@ -2758,7 +2758,7 @@ var qrcode = function() {
         </select>
       </label>
     </div>
-    <div class="group">
+    <div class="group" id="seedGroup">
       <h3>Same problems for everyone</h3>
       <div class="adv">
         <label>Seed word or phrase (optional)
@@ -2769,7 +2769,7 @@ var qrcode = function() {
       <p class="hint">Set a seed, then use Copy link below: every student who opens the link gets the exact same questions in the same order. Leave it blank and each student gets a fresh set. Students never type the seed word; it only shapes the link the teacher copies.</p>
       <p class="hint">Being phased out: you no longer need to put a code here. When your questions are dealt, the Share this set button that appears with them does the same work, and gives you a short set code to share instead. Any set already shared using this box will keep working.</p>
     </div>
-    <div class="group">
+    <div class="group" id="onlineGroup">
       <h3>Practice online</h3>
       <div class="adv">
         <label>Multiple choice
@@ -2805,7 +2805,7 @@ var qrcode = function() {
       </div>
       <p class="hint" id="localPracticeNote" hidden></p>
     </div>
-    <div class="group">
+    <div class="group" id="examGroup">
       <h3>Build a Practice Test</h3>
       <div class="presetrow" id="testScopeRow" hidden>
         <label><span id="testScopeLab">A single test</span>
@@ -2834,7 +2834,7 @@ var qrcode = function() {
         <button type="button" id="goExam" class="amber">Make a practice exam</button>
       </div>
     </div>
-    <div class="group">
+    <div class="group" id="sheetGroup">
       <h3>Build a Practice Sheet</h3>
       <div class="adv">
         <label>Multiple choice
@@ -4031,7 +4031,7 @@ function refreshRdyBtn(){
   b.hidden=!show;
   if(show)b.textContent=L9("Readiness check","Vérification de préparation");
 }
-function updatePoolInfo(){applyLocalPracticeOff();refreshFace();refreshPkCheckBtn();refreshPkToggle();refreshCptToggle();refreshRdyBtn();
+function updatePoolInfo(){applyLocalPracticeOff();applyLocalBuilderFace();refreshFace();refreshPkCheckBtn();refreshPkToggle();refreshCptToggle();refreshRdyBtn();
   if(pkOnlyActive()){
     var pkp=poolFor(state.units,[],false).filter(function(e){return typeof isPK==="function"&&isPK(e);});
     $("poolInfo").textContent=state.units.length===1?
@@ -4496,6 +4496,7 @@ function tStripSlot(q){if(!q||q.type!=="mc"||!bimodalClass(q._entry))return q;va
 /* Per-question dual-form flip (Nov 20, 2026): see tFlipDir. */
 function tFlipStandsDown(){
   if(typeof examState==="undefined"||!examState)return true;
+  if(window.__LOCAL_COURSE)return false;
   if(examState.testScope||examState.single)return true;
   if(typeof T!=="undefined"&&T&&T.scope&&T.scope.test)return true;
   return false;
@@ -5442,6 +5443,16 @@ function applyLocalPracticeOff(){
   if(!window.__LOCAL_COURSE)return;
   ["goOnline","rdyBtn","pkCheckBtn"].forEach(function(id){var b=$(id);if(b)b.hidden=true;});
   var n=$("localPracticeNote");if(n){n.textContent=tLocalPracticeText();n.hidden=false;}
+}
+function applyLocalBuilderFace(){
+  if(!window.__LOCAL_COURSE)return;
+  ["seedGroup","onlineGroup","sheetGroup"].forEach(function(id){var g=$(id);if(g){g.hidden=true;g.style.display="none";g.setAttribute("aria-hidden","true");}});
+  var eg=$("examGroup");
+  if(eg){
+    var h=eg.querySelector("h3");if(h)h.textContent=L9("Build an Assessment","Créer une évaluation");
+    var hp=eg.querySelector("p.hint");if(hp)hp.textContent=L9("Assessments are built from the scope at the top of the builder, or from a test you choose here.","Les évaluations sont construites à partir de la sélection en haut du panneau, ou d'un test choisi ici.");
+  }
+  var gb=$("goExam");if(gb)gb.textContent=L9("Make an assessment","Créer une évaluation");
 }
 function tLinkCodeFor(url){
   if(tNoMint())return "";
@@ -9749,6 +9760,7 @@ function applyURL(){
   if(p.get("seed")&&$("seedIn"))$("seedIn").value=p.get("seed");
   if(p.get("levels")){var lv=p.get("levels").split(",").map(Number);if(lv.length===3){hidCtl.mix=[lv[0],lv[1],lv[2]];if($("lv1")){$("lv1").value=lv[0];$("lv2").value=lv[1];$("lv3").value=lv[2];}}}
   if(p.get("teacher")==="1"){TEACHER=true;var tn=$("teacherNote");if(tn)tn.hidden=false;if(!ANALYTICS_TEACHER_SENT){ANALYTICS_TEACHER_SENT=true;countEvent("teacher_open",[analyticsCourse()]);}}
+  else if(window.__LOCAL_COURSE&&p.get("teacher")!=="0"&&!p.get("set")&&!p.get("mode")&&!p.get("tmode")&&!p.get("codeopen")){TEACHER=true;var tnl=$("teacherNote");if(tnl)tnl.hidden=false;}
   if(p.get("shuf")==="1")SHUFFLE_OPTS=true;
   if(p.get("nohint")==="1")NO_HINT=true;
   if(p.get("noex")==="1")NO_EX=true;
@@ -9849,7 +9861,7 @@ if(window.__COURSE&&window.__COURSE.language==="fr"){
     var __si=document.getElementById("seedIn");if(__si)__si.setAttribute("placeholder","p. ex. Période 3 mardi");
   }
 }
-function __saveSpot(){try{var o=[];Array.prototype.forEach.call(document.querySelectorAll("details[open]"),function(d){if(d.id)o.push(d.id);});sessionStorage.setItem("advReturn",JSON.stringify({y:window.scrollY||0,open:o}));}catch(e){}try{if(typeof advSetCapture==="function")advSetCapture();}catch(e){}}var __adv=document.getElementById("advToolsBtn");if(__adv){if(new URLSearchParams(window.__QPAYLOAD||location.search).get("teacher")==="1"){__adv.hidden=true;}else{__adv.hidden=false;__adv.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();__saveSpot();var u=settingsToURL();location.href=u+(u.indexOf("?")>=0?"&":"?")+"teacher=1&nostart=1";});}}var __off=document.getElementById("advToolsOff");if(__off){__off.addEventListener("click",function(e){e.preventDefault();__saveSpot();var u=settingsToURL();location.href=u+(u.indexOf("?")>=0?"&":"?")+"nostart=1";});}try{var __ret=sessionStorage.getItem("advReturn");if(__ret){sessionStorage.removeItem("advReturn");var __rj=JSON.parse(__ret);window.addEventListener("load",function(){setTimeout(function(){(__rj.open||[]).forEach(function(id){var d=document.getElementById(id);if(d)d.open=true;});window.scrollTo(0,__rj.y||0);},80);});}}catch(e){}
+function __saveSpot(){try{var o=[];Array.prototype.forEach.call(document.querySelectorAll("details[open]"),function(d){if(d.id)o.push(d.id);});sessionStorage.setItem("advReturn",JSON.stringify({y:window.scrollY||0,open:o}));}catch(e){}try{if(typeof advSetCapture==="function")advSetCapture();}catch(e){}}var __adv=document.getElementById("advToolsBtn");if(__adv){if(new URLSearchParams(window.__QPAYLOAD||location.search).get("teacher")==="1"||(window.__LOCAL_COURSE&&new URLSearchParams(window.__QPAYLOAD||location.search).get("teacher")!=="0"&&!new URLSearchParams(window.__QPAYLOAD||location.search).get("set")&&!new URLSearchParams(window.__QPAYLOAD||location.search).get("mode")&&!new URLSearchParams(window.__QPAYLOAD||location.search).get("tmode")&&!new URLSearchParams(window.__QPAYLOAD||location.search).get("codeopen"))){__adv.hidden=true;}else{__adv.hidden=false;__adv.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();__saveSpot();var u=settingsToURL();location.href=u+(u.indexOf("?")>=0?"&":"?")+"teacher=1&nostart=1";});}}var __off=document.getElementById("advToolsOff");if(__off){__off.addEventListener("click",function(e){e.preventDefault();__saveSpot();var u=settingsToURL();location.href=u+(u.indexOf("?")>=0?"&":"?")+(window.__LOCAL_COURSE?"teacher=0&nostart=1":"nostart=1");});}try{var __ret=sessionStorage.getItem("advReturn");if(__ret){sessionStorage.removeItem("advReturn");var __rj=JSON.parse(__ret);window.addEventListener("load",function(){setTimeout(function(){(__rj.open||[]).forEach(function(id){var d=document.getElementById(id);if(d)d.open=true;});window.scrollTo(0,__rj.y||0);},80);});}}catch(e){}
 (function(){var __pm=$("presetMid");if(!__pm)return;if(window.__COURSE&&window.__COURSE.presets.mid){__pm.addEventListener("click",function(){setPreset(window.__COURSE.presets.mid.units.slice(),!!window.__COURSE.presets.mid.cap);if(window.__COURSE.presets.mid.mix){var __mx=window.__COURSE.presets.mid.mix;hidCtl.mix=__mx.slice();if($("lv1")){$("lv1").value=__mx[0];$("lv2").value=__mx[1];$("lv3").value=__mx[2];}}});}else{__pm.style.display="none";}})();
 (function(){var __pf=$("presetFinal");if(!__pf)return;if(window.__COURSE&&window.__COURSE.presets.final){__pf.addEventListener("click",function(){setPreset(window.__COURSE.presets.final.units.slice(),window.__COURSE.presets.final.cap?"final":undefined);if(window.__COURSE.presets.final.mix){var __mx=window.__COURSE.presets.final.mix;hidCtl.mix=__mx.slice();if($("lv1")){$("lv1").value=__mx[0];$("lv2").value=__mx[1];$("lv3").value=__mx[2];}}});}else{__pf.style.display="none";}})();
 $("presetAll").addEventListener("click",function(){setPreset(window.__COURSE&&window.__COURSE.allUnits?window.__COURSE.allUnits.slice():Object.keys(UNITS).map(Number).sort(function(a,b){return a-b;}));});

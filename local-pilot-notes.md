@@ -640,3 +640,88 @@ builds the Brightspace package. gate-boot 68/0,
 gate-boot-math-9 105/0, gate-compose-math-9 PASS,
 check-local-pilot 126/0, check-toolbar-round 45/0 and
 check-local-advtools 40/0 all still pass.
+
+## Local builder face overhaul (Dec 9, 2026)
+
+Jason's framing for this round: since local is for summative
+assessments, the builder face is a teacher tool, not a student
+tool. Six changes, all gated on the local-course state
+(window.__LOCAL_COURSE); the hosted builder face is unchanged in
+behaviour. Built through build-shell.py (a dedicated rep section
+headed "local builder face overhaul") and verified by the new
+harness tests/check-local-builder.js, 59 passed, 0 failed.
+
+1. The bimodal Choices flip is always available in local mode.
+   tFlipStandsDown returns false as soon as a local course is
+   active, before its testScope, single-section and T.scope.test
+   stand-downs, so the per-question Choices on/off button and the
+   paper-wide Dual-form questions control work in local
+   compositions of every scope. The flip's other requirements
+   (the entry must be bimodal) still apply. Hosted behaviour is
+   untouched: gate-bimodal-flip still passes 44/0, and the new
+   harness re-checks the hosted stand-down in a single-unit
+   composition directly.
+
+2, 3 and 5. One build section. The four builder cards carry ids
+   (seedGroup, onlineGroup, examGroup, sheetGroup). A runtime
+   pass, applyLocalBuilderFace, runs from updatePoolInfo beside
+   applyLocalPracticeOff: with a local course active it hides
+   the seed card ("Same problems for everyone"), the practice
+   card ("Practice online", which also carries the practice-off
+   explanation note) and the sheet card ("Build a Practice
+   Sheet"), and retitles the exam card through L9 as "Build an
+   Assessment" with the button "Make an assessment". The single
+   flow is the exam machinery, so a local assessment keeps
+   Section A and Section B with marks, the bimodal flip, the
+   Section A answer block option, the registry save panel, the
+   registry description as printed title, and the Brightspace
+   download. The single-test selector rows stay inside the
+   assessment card, so scope selection works as before. The
+   cards are hidden from the rendered face rather than removed
+   from the DOM: settings() and refreshFace() read controls
+   inside them (countIn, orderIn, chkIn) without guards, and the
+   shell's own precedent is to remove only fully guarded
+   controls from a face. The sheet panel itself is untouched: a
+   set saved earlier in sheet shape still opens from the local
+   registry and keeps its panel, its answer block option and
+   its printing (harness part D).
+
+4. The "Include set code and QR" checkbox (codeChk) exists only
+   inside the sheet card, so hiding that card removes the only
+   surface that offered it in local mode. No exam builder
+   surface renders the checkbox. The noMint print guard is
+   unchanged underneath.
+
+6. Advanced Tools is the default view in local mode. In
+   applyURL, when a local course is active and the address
+   carries no teacher=0 and no set, mode, tmode or codeopen
+   parameter, TEACHER is set and the teacher note shown, without
+   firing the teacher_open analytics event; the Advanced Tools
+   button hides on the same terms. The exclusions are
+   load-bearing: an addressed set keeps its own context, so a
+   student-context opening of a registry payload still builds no
+   set and lands on the practice-off explanation (check-local-
+   pilot part 5). The Turn off link navigates to teacher=0 in
+   local mode, and teacher=0 blocks the default, so the way
+   back to the course view works and the Advanced Tools button
+   returns. One side effect: with the teacher view on by
+   default, tGateStudentUI returns early, so the dual-form and
+   level controls stay on the local builder face, which change
+   1's paper-wide control needs.
+
+What the sheet section offered that the assessment section does
+not: simple per-type counts (multiple choice, numeric, written)
+for one flat list, per-type working-space choices, and the
+answer-key toggle on the builder face. The exam machinery
+composes by blueprint (sections, marks, level windows) rather
+than raw type counts. For summative building that covers the
+need; if teachers miss the flat quick sheet, optional count
+fields on the assessment section are the follow-up, not a
+second section.
+
+Gates and checks for this round: gate-boot 68/0,
+gate-boot-math-9 105/0, gate-compose-math-9 PASS,
+gate-bimodal-flip 44/0, check-local-pilot 126/0,
+check-toolbar-round 45/0, check-local-advtools 40/0,
+check-key-figure 30/0, check-local-answerblock 35/0,
+check-local-builder 59/0.

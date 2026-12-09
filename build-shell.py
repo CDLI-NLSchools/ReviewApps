@@ -6265,6 +6265,92 @@ rep('  examState={ex:exO,s:b.s||settings(),single:!!b.single,wsCrF:(typeof b.wsC
     '  examState={ex:exO,s:b.s||settings(),single:!!b.single,wsCrF:(typeof b.wsCrF==="number")?b.wsCrF:2.3,scope:b.scope||"",title:b.title||"",sepAnsSheet:!!b.sepAns,t0:Date.now()-((b.elapsed)||0)};',
     count=1)  # the interrupted-set resume rebuild restores the print option
 
+# ---------- local builder face overhaul (Jason, Dec 9, 2026) ----------
+# Six changes from Jason's live use of the local builder, all
+# gated on window.__LOCAL_COURSE (set only by the local boot,
+# so every one is inert on index.html and for hosted courses):
+#   1. The dual-form flip never stands down in local mode.
+#      Local banks are summative: the teacher, not the
+#      blueprint, decides each question's form, so the
+#      per-question Choices on/off button and the paper-wide
+#      Dual-form questions control work in test scope and
+#      single-section compositions too. The flip's other
+#      requirement (the entry must be dual-form) still applies,
+#      and hosted compositions stand down exactly as before.
+#   2-5. The builder face: the Same problems for everyone card
+#      (a student sharing feature; local banks cannot share),
+#      the Practice online card (practice is off in local mode;
+#      the disabled card and its turned-off note go with it)
+#      and the Build a Practice Sheet card leave the local
+#      face, and Build a Practice Test is retitled Build an
+#      Assessment, its button Make an assessment. One build
+#      section remains, on the exam machinery, where the local
+#      features live: Section A and B composition with marks,
+#      the flip, the answer block option, the registry save,
+#      the registry description title and the Brightspace
+#      download. The sheet card's Include set code and QR
+#      checkbox goes with its card (it was suppressed by the
+#      print guard anyway); no other builder surface renders
+#      one. A set saved earlier in sheet shape still opens
+#      from the local registry into its own panel, which is
+#      rendered from state, not from this card.
+#      The cards leave the rendered face, not the DOM:
+#      settings() and refreshFace() read countIn and chkIn
+#      unguarded, and the shell's hidCtl design keeps those
+#      controls as state carriers (tGateStudentUI removes only
+#      fully guarded controls from a face). The face pass
+#      below hides the three cards at the group level on every
+#      pool refresh, the hook the practice-off pass uses, and
+#      retitles the assessment card through L9. The four cards
+#      gain ids here so the pass can find them; the ids are
+#      inert on the hosted face.
+#   6. Advanced Tools is the default view on a local course:
+#      local is a teacher tool, not a student tool. applyURL
+#      turns TEACHER on for a plain local landing, meaning an
+#      address with no set, mode, tmode or codeopen parameter,
+#      so addressed sets keep their own context and the
+#      student-context refusals stand untouched. The escape
+#      is teacher=0, which is where the Turn off advanced
+#      tools link now lands on a local course; the Advanced
+#      tools button hides on the same terms as it does for
+#      teacher=1. No teacher_open analytics event fires for
+#      the default: it is the room the teacher works in, not
+#      an opening worth counting.
+rep('  if(typeof examState==="undefined"||!examState)return true;\n  if(examState.testScope||examState.single)return true;',
+    '  if(typeof examState==="undefined"||!examState)return true;\n'
+    '  if(window.__LOCAL_COURSE)return false;\n'
+    '  if(examState.testScope||examState.single)return true;', count=1)  # local mode: the dual-form flip never stands down
+rep('    <div class="group">\n      <h3>Same problems for everyone</h3>',
+    '    <div class="group" id="seedGroup">\n      <h3>Same problems for everyone</h3>', count=1)  # local builder face: the seed card gains an id
+rep('    <div class="group">\n      <h3>Practice online</h3>',
+    '    <div class="group" id="onlineGroup">\n      <h3>Practice online</h3>', count=1)  # local builder face: the practice card gains an id
+rep('    <div class="group">\n      <h3>Build a Practice Test</h3>',
+    '    <div class="group" id="examGroup">\n      <h3>Build a Practice Test</h3>', count=1)  # local builder face: the test card gains an id
+rep('    <div class="group">\n      <h3>Build a Practice Sheet</h3>',
+    '    <div class="group" id="sheetGroup">\n      <h3>Build a Practice Sheet</h3>', count=1)  # local builder face: the sheet card gains an id
+rep('  var n=$("localPracticeNote");if(n){n.textContent=tLocalPracticeText();n.hidden=false;}\n}',
+    '  var n=$("localPracticeNote");if(n){n.textContent=tLocalPracticeText();n.hidden=false;}\n'
+    '}\n'
+    'function applyLocalBuilderFace(){\n'
+    '  if(!window.__LOCAL_COURSE)return;\n'
+    '  ["seedGroup","onlineGroup","sheetGroup"].forEach(function(id){var g=$(id);if(g){g.hidden=true;g.style.display="none";g.setAttribute("aria-hidden","true");}});\n'
+    '  var eg=$("examGroup");\n'
+    '  if(eg){\n'
+    '    var h=eg.querySelector("h3");if(h)h.textContent=L9("Build an Assessment","Créer une évaluation");\n'
+    '    var hp=eg.querySelector("p.hint");if(hp)hp.textContent=L9("Assessments are built from the scope at the top of the builder, or from a test you choose here.","Les évaluations sont construites à partir de la sélection en haut du panneau, ou d\'un test choisi ici.");\n'
+    '  }\n'
+    '  var gb=$("goExam");if(gb)gb.textContent=L9("Make an assessment","Créer une évaluation");\n'
+    '}', count=1)  # local builder face: the face pass beside the practice-off pass
+rep('function updatePoolInfo(){applyLocalPracticeOff();refreshFace();refreshPkCheckBtn();',
+    'function updatePoolInfo(){applyLocalPracticeOff();applyLocalBuilderFace();refreshFace();refreshPkCheckBtn();', count=1)  # local builder face: the pass runs on every pool refresh
+rep('  if(p.get("teacher")==="1"){TEACHER=true;var tn=$("teacherNote");if(tn)tn.hidden=false;if(!ANALYTICS_TEACHER_SENT){ANALYTICS_TEACHER_SENT=true;countEvent("teacher_open",[analyticsCourse()]);}}',
+    '  if(p.get("teacher")==="1"){TEACHER=true;var tn=$("teacherNote");if(tn)tn.hidden=false;if(!ANALYTICS_TEACHER_SENT){ANALYTICS_TEACHER_SENT=true;countEvent("teacher_open",[analyticsCourse()]);}}\n'
+    '  else if(window.__LOCAL_COURSE&&p.get("teacher")!=="0"&&!p.get("set")&&!p.get("mode")&&!p.get("tmode")&&!p.get("codeopen")){TEACHER=true;var tnl=$("teacherNote");if(tnl)tnl.hidden=false;}', count=1)  # local mode: Advanced Tools is the default view on a plain landing
+rep('if(new URLSearchParams(window.__QPAYLOAD||location.search).get("teacher")==="1"){__adv.hidden=true;}',
+    'if(new URLSearchParams(window.__QPAYLOAD||location.search).get("teacher")==="1"||(window.__LOCAL_COURSE&&new URLSearchParams(window.__QPAYLOAD||location.search).get("teacher")!=="0"&&!new URLSearchParams(window.__QPAYLOAD||location.search).get("set")&&!new URLSearchParams(window.__QPAYLOAD||location.search).get("mode")&&!new URLSearchParams(window.__QPAYLOAD||location.search).get("tmode")&&!new URLSearchParams(window.__QPAYLOAD||location.search).get("codeopen"))){__adv.hidden=true;}', count=1)  # local mode: the Advanced tools button hides where the default already applies
+rep('var __off=document.getElementById("advToolsOff");if(__off){__off.addEventListener("click",function(e){e.preventDefault();__saveSpot();var u=settingsToURL();location.href=u+(u.indexOf("?")>=0?"&":"?")+"nostart=1";});}',
+    'var __off=document.getElementById("advToolsOff");if(__off){__off.addEventListener("click",function(e){e.preventDefault();__saveSpot();var u=settingsToURL();location.href=u+(u.indexOf("?")>=0?"&":"?")+(window.__LOCAL_COURSE?"teacher=0&nostart=1":"nostart=1");});}', count=1)  # local mode: turning Advanced Tools off lands on teacher=0, so the default does not reapply
+
 # ---------- em dash sweep (Jason's global rule: no em dashes anywhere) ----------
 # The chassis carries six UI strings with a \u2014 escape; convert them in the
 # built shell so the unified app ships clean. Label separators become colons,
