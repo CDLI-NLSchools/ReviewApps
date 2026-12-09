@@ -518,6 +518,75 @@ the pilot and toolbar harnesses:
   with no registry description, and every hosted export,
   keep the generated title.
 
+## Local print option: the multiple choice answer block (Dec 9, 2026)
+
+A print option on the teacher panels in local mode, default
+off: "Multiple choice answers on an answer sheet at the end
+of Section A." Its design comes from a real sample Jason
+supplied, the ExamView-era Math 1201 Test 2 (Unit 2): Part I
+opens by telling students to place their answers "in the
+spaces provided at the end of Part 1", the multiple choice
+questions themselves carry no answer spaces, and at the end
+of Part I, immediately before Part II, a compact block headed
+"Part I: ANSWER SHEET" carries its own Name line, the line
+"Place your answers from Part I in the following spaces.",
+and numbered blanks in rows of five, one per question, where
+the student writes the letter. That block is what schools
+scan or collect, which is why the multiple choice question
+pages never need to go through the scanner.
+
+An earlier design for this option put the answers on a
+separate page of their own, with a bubble grid and a full
+second header. Jason corrected it from the sample: the
+answers do not need a sheet of their own. As built:
+
+- Exam papers: with the option on, the Section A instruction
+  tells students to complete each multiple choice item and
+  place the appropriate answer in the spaces provided at the
+  end of Section A. The block replaces the usual answer
+  record at exactly that spot, after the last Section A
+  question and before Section B. It is headed "Section A:
+  Answer Sheet" in the paper's own section naming, carries a
+  Name line only (at the same width as the main header's,
+  including the December 8 name-line widening), the sample's
+  instruction line, and the numbered written blanks, five to
+  a row. There are no bubbles or circles, no forced page
+  break (the block flows at the end of the section, on
+  whatever page that is), and no duplicated document title:
+  the title, registry description included, stays in the
+  paper's main header only. The sample carries no Date line
+  on its answer block, and neither does this one.
+- Practice sheets: a mixed set renders multiple choice first
+  and the rest after, each part in its own original relative
+  order, with the same block between the parts under Section
+  A and Section B headings. The answer key, when included,
+  follows the same rendered list, so its numbers match the
+  paper.
+- The blank numbers derive from the rendered item list
+  itself, in render order, never from a recount, so they
+  match the paper's numbering by construction, including
+  after teacher edits that reorder, add or remove questions.
+- Edge cases: a multiple-choice-only paper is its questions
+  plus the block, with no Section B heading after it; a set
+  with no multiple choice gets no block and no empty grid.
+  The answer key prints exactly as before. The Word download
+  is built from the same preview, and the blanks are
+  underscore text in the grid's cells, so the block reaches
+  the .docx with the paper.
+- The option is local only, gated on the same local-course
+  state as the other local guards, and defaults off, so a
+  hosted paper is unchanged. It survives the Advanced Tools
+  switch and the interrupted-set resume, like the set itself.
+
+Verified by tests/check-local-answerblock.js (35 checks):
+option off and on for local exams and sheets, block order
+and placement, blank counts and numbers, rows of five, the
+Name-only line, no page-break element on the block, the
+registry description appearing in the main title only, the
+paper and key still splitting cleanly for printing, the
+Word builder carrying the block, both edge cases on both
+surfaces, and a hosted control.
+
 ## Figure-option answer keys (Dec 9, 2026)
 
 A "which graph" question from an external bank (bank-a1's
