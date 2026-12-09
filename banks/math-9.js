@@ -1025,6 +1025,11 @@ E("u2-reasoning-var", 2, ["3.3","6.10"], 2, "var", varset([
 // CRMARKS: u3-three-laws-evaluate=3
 // CRMARKS: u3-law-then-sum-difference=2
 // CRMARKS: u3-combined-laws-evaluate=3
+// Bimodal twin, December 8, 2026 (Jason's direction: the common errors
+// become the distractors): the generator deals the selected-response
+// form, and the shell strips it to the numeric form for
+// constructed-response papers, keeping the 3 CR marks above.
+// BIMODAL: u3-combined-laws-evaluate=a
 // Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
 // CRMARKS: u3-repeated-multiplication=2
 // CRMARKS: u3-power-from-repeated=2
@@ -1474,7 +1479,10 @@ E("u3-law-then-sum-difference", 3, ["3.13", "3.14"], 2, "gen", function () {
 // subtraction. The bank's other evaluate entries simplify a single group
 // or combine plain powers; none combined two law-groups, carried a
 // zero-exponent group as one term of a combined expression, or nested
-// brackets on base -1.
+// brackets on base -1. Bimodal twin added the same evening (Jason's
+// direction): the generator deals the selected-response form with
+// distractors built from named common errors, and the shell strips
+// it to the numeric form for constructed-response papers.
 // LEVELBASIS: u3-combined-laws-evaluate=simplify two compound groups with the exponent laws, evaluate each group, then add or subtract the two values (3.12, 3.13, 3.14)
 E("u3-combined-laws-evaluate", 3, ["3.12", "3.13", "3.14"], 2, "gen", function () {
   var mode = pick(["prodQuot", "zeroTerm", "negOne"]);
@@ -1517,7 +1525,44 @@ E("u3-combined-laws-evaluate", 3, ["3.12", "3.13", "3.14"], 2, "gen", function (
     var fS = stages(F), sS = stages(S);
     var exprA = fS.orig + opA + sS.orig;
     var stepsA = exprA + " &= " + fS.s1 + opA + sS.s1 + " \\\\ &= " + fS.s2 + opA + sS.s2 + " \\\\ &= " + fmt(F.v) + opA + fmt(S.v) + " \\\\ &= " + fmt(valA);
-    return numq("Evaluate \\(" + exprA + "\\). Simplify each bracketed group with the exponent laws first, then combine.", valA, 0,
+    /* Bimodal twin distractors (December 8, 2026): each one applies a
+       named error rule to one group (or to the combining step) and
+       leaves the rest of the work correct. */
+    function gErrVal(t, rule) {
+      var v;
+      if (t.kind === "prod") {
+        if (rule === "powAdd") v = Math.pow(t.a, t.m + t.p) * Math.pow(t.b, t.n + t.p);
+        else if (rule === "outerOne") v = Math.pow(t.a, t.m * t.p) * Math.pow(t.b, t.n);
+        else if (rule === "outerDrop") v = Math.pow(t.a, t.m) * Math.pow(t.b, t.n);
+        else v = Math.pow(t.a * t.b, t.m * t.n * t.p);
+      } else {
+        if (rule === "powAdd") v = Math.pow(t.c, (t.r - t.s) + t.q);
+        else if (rule === "outerOne") { if (t.r % t.s !== 0) return null; v = Math.pow(t.c, (t.r / t.s) * t.q); }
+        else if (rule === "outerDrop") v = Math.pow(t.c, t.r - t.s);
+        else v = Math.pow(t.c, t.r * t.s * t.q);
+      }
+      if (!isFinite(v) || Math.abs(v) > 5000000 || v !== Math.round(v)) return null;
+      return v;
+    }
+    function combA(x, y) { return isSum ? x + y : x - y; }
+    var candsA = [];
+    function pushA(v, fb) { if (v !== null && v !== undefined) candsA.push({ v: v, fb: fb }); }
+    var paF = gErrVal(F, "powAdd"), paS = gErrVal(S, "powAdd");
+    pushA(paF === null ? null : combA(paF, S.v), "That adds the exponents for a power of a power in the first group. A power of a power multiplies the exponents.");
+    pushA(paS === null ? null : combA(F.v, paS), "That adds the exponents for a power of a power in the second group. A power of a power multiplies the exponents.");
+    var ooF = gErrVal(F, "outerOne"), ooS = gErrVal(S, "outerOne");
+    pushA(ooF === null ? null : combA(ooF, S.v), F.kind === "prod" ? "That applies the outer power to only the first factor of the first group. The outer power applies to every factor inside the brackets." : "That divides the exponents in the first group. Dividing powers subtracts the exponents.");
+    pushA(ooS === null ? null : combA(F.v, ooS), S.kind === "prod" ? "That applies the outer power to only the first factor of the second group. The outer power applies to every factor inside the brackets." : "That divides the exponents in the second group. Dividing powers subtracts the exponents.");
+    pushA(isSum ? F.v - S.v : S.v - F.v, isSum ? "That subtracts the two group values. The expression adds them." : "That reverses the subtraction. Subtract the second group from the first, in the order written.");
+    var prodT = F.kind === "prod" ? F : S, imV = gErrVal(prodT, "innerMult");
+    pushA(imV === null ? null : (prodT === F ? combA(imV, S.v) : combA(F.v, imV)), "That merges the two factors of the product group into one base and multiplies the exponents. Keep the two bases separate and apply the outer power to each exponent.");
+    var odF = gErrVal(F, "outerDrop"), odS = gErrVal(S, "outerDrop");
+    pushA(odF === null ? null : combA(odF, S.v), "That leaves the outer power off the first group.");
+    pushA(odS === null ? null : combA(F.v, odS), "That leaves the outer power off the second group.");
+    pushA((paF === null || paS === null) ? null : combA(paF, paS), "That adds the exponents for a power of a power in both groups. A power of a power multiplies the exponents.");
+    var dsA = u3Pick3(valA, candsA);
+    return mcq("Evaluate \\(" + exprA + "\\). Simplify each bracketed group with the exponent laws first, then combine.",
+      { t: fmt(valA), fb: "Correct. Simplify each group with the laws, evaluate each group, then combine." }, dsA,
       "Simplify each bracketed group with the exponent laws first, then evaluate each group, then combine: \\[ \\begin{aligned} " + stepsA + " \\end{aligned} \\] So the value is <b>" + fmt(valA) + "</b>.",
       { mode: "combined-prod-quot", first: F.kind, second: S.kind, sum: isSum });
   }
@@ -1551,7 +1596,23 @@ E("u3-combined-laws-evaluate", 3, ["3.12", "3.13", "3.14"], 2, "gen", function (
     var valB = isSumB ? g.v + 1 : g.v - 1;
     var exprB = g1orig + opB + g2orig;
     var stepsB = exprB + " &= " + g1simp + opB + g2orig + " \\\\ &= " + g.a + "^{" + (g.e * g.p) + "}" + opB + "1 \\\\ &= " + fmt(g.v) + opB + "1 \\\\ &= " + fmt(valB);
-    return numq("Evaluate \\(" + exprB + "\\). Simplify each bracketed group with the exponent laws first, then combine.", valB, 0,
+    /* Bimodal twin distractors (December 8, 2026): the zero group read
+       as 0, the zero group read as its inside value, and the main
+       group's laws misapplied. */
+    function combB(x, y) { return isSumB ? x + y : x - y; }
+    var zBase = zkind === "prod" ? Math.pow(d, zu + zv) : Math.pow(d, zu - zv);
+    var paB = Math.pow(g.a, g.e + g.p), odB = Math.pow(g.a, g.e), lmB = Math.pow(g.a, g.x * g.y * g.p);
+    var candsB = [
+      { v: g.v, fb: "That treats the group with the power of 0 as giving 0. A nonzero base to the power 0 equals 1." },
+      { v: combB(g.v, zBase), fb: "That uses the value inside the second group and ignores its power of 0. The whole second group equals 1." },
+      { v: combB(paB, 1), fb: "That adds the exponents for the power of a power in the first group. A power of a power multiplies the exponents." },
+      { v: combB(odB, 1), fb: "That leaves the outer power off the first group." },
+      { v: isSumB ? g.v - 1 : g.v + 1, fb: isSumB ? "That subtracts the second group. The expression adds the two groups." : "That adds the second group. The expression subtracts it." }
+    ];
+    if (isFinite(lmB) && Math.abs(lmB) <= 5000000) candsB.splice(3, 0, { v: combB(lmB, 1), fb: g.kind === "quot" ? "That multiplies the exponents when dividing powers in the first group. Dividing powers subtracts the exponents." : "That multiplies the exponents when multiplying powers in the first group. Multiplying powers adds the exponents." });
+    var dsB = u3Pick3(valB, candsB);
+    return mcq("Evaluate \\(" + exprB + "\\). Simplify each bracketed group with the exponent laws first, then combine.",
+      { t: fmt(valB), fb: "Correct. The second group is a nonzero value to the power 0, so it equals 1." }, dsB,
       "Simplify the first group with the exponent laws. The second group is a nonzero value raised to the power 0, so it equals 1: \\[ \\begin{aligned} " + stepsB + " \\end{aligned} \\] So the value is <b>" + fmt(valB) + "</b>.",
       { mode: "combined-zero-term", first: g.kind, zero: zkind, sum: isSumB, a: g.a, e: g.e, p: g.p });
   }
@@ -1578,7 +1639,25 @@ E("u3-combined-laws-evaluate", 3, ["3.12", "3.13", "3.14"], 2, "gen", function (
   var exprC = g1origC + opC + g2origC;
   var v2str = v2 < 0 ? "(" + v2 + ")" : String(v2);
   var stepsC = exprC + " &= (-1)^{" + e1 + "}" + opC + g2mid + " \\\\ &= (-1)^{" + e1 + "}" + opC + "(-1)^{" + e2 + "} \\\\ &= " + v1 + opC + v2str + " \\\\ &= " + fmt(valC);
-  return numq("Evaluate \\(" + exprC + "\\). Simplify each bracketed group with the exponent laws first, then combine.", valC, 0,
+  /* Bimodal twin distractors (December 8, 2026): sign slips on either
+     group or both, and the inside exponents multiplied where the law
+     combines them first. Any value of -2, -1, 0, 1 or 2 left over is
+     itself a sign-error outcome in this mode, so the remaining values
+     fill any gaps. */
+  function combC(x, y) { return isSumC ? x + y : x - y; }
+  var e2b = rC * sC * pC, v2b = (e2b % 2 === 0) ? 1 : -1;
+  var e1b = mC + nC, v1b = (e1b % 2 === 0) ? 1 : -1;
+  var candsC = [
+    { v: combC(-v1, v2), fb: "That gets the sign of the first group wrong. Check whether its final exponent is odd or even." },
+    { v: combC(v1, -v2), fb: "That gets the sign of the second group wrong. Check whether its final exponent is odd or even." },
+    { v: combC(-v1, -v2), fb: "That gets the sign of both groups wrong. A power of -1 is -1 only when the final exponent is odd." },
+    { v: combC(v1, v2b), fb: kind2 === "quot" ? "That multiplies the inside exponents in the second group instead of subtracting them first. Combine the inside exponents with the quotient law, then apply the outer power." : "That multiplies the inside exponents in the second group instead of adding them first. Combine the inside exponents with the product law, then apply the outer power." },
+    { v: combC(v1b, v2), fb: "That adds the exponents for the power of a power in the first group. A power of a power multiplies the exponents, and the sign follows the parity of the result." }
+  ];
+  [2, 1, 0, -1, -2].forEach(function (fv) { candsC.push({ v: fv, fb: "That is a sign slip with a power of -1. Check each final exponent: odd gives -1, even gives 1." }); });
+  var dsC = u3Pick3(valC, candsC);
+  return mcq("Evaluate \\(" + exprC + "\\). Simplify each bracketed group with the exponent laws first, then combine.",
+    { t: fmt(valC), fb: "Correct. A power of -1 is 1 when the final exponent is even and -1 when it is odd." }, dsC,
     "A power of -1 is 1 when the exponent is even and -1 when the exponent is odd. Here \\((-1)^{" + e1 + "}\\) has an " + (e1 % 2 === 0 ? "even" : "odd") + " exponent, so it equals " + v1 + ", and \\((-1)^{" + e2 + "}\\) has an " + (Math.abs(e2) % 2 === 0 ? "even" : "odd") + " exponent, so it equals " + v2 + ". Simplify each bracketed group with the laws first: \\[ \\begin{aligned} " + stepsC + " \\end{aligned} \\] So the value is <b>" + fmt(valC) + "</b>.",
     { mode: "combined-neg-one", second: kind2, sum: isSumC, m: mC, n: nC, r: rC, s: sC, p: pC });
 }, ["Work on one bracketed group at a time.", "Simplify each group with the exponent laws, evaluate it, then combine the two values."]);
@@ -11854,7 +11933,7 @@ window.__BANK_CRMARKS={"u1-frac-context":3,"u1-gap-brackets-cr":3,"u1-gap-div-ad
    files (Spec-Bimodal-Questions-2026-11-19.md): entries whose
    multiple-choice questions may be stripped to constructed
    response, class a (online-checkable) or b (print/self-check). */
-window.__BANK_BIMODAL={"u1-ooo-brackets-mc":"a","u1-ooo-calc-display":"a","u1-ooo-error-value":"a","u1-ooo-evaluate-mc":"a","u1-ordering-reasoning-var":"a","u1-pk-add-context":"a","u1-pk-add-sub-decimals":"a","u1-pk-add-unlike":"a","u1-pk-divide-fractions":"a","u1-pk-identify-operation":"a","u1-pk-mult-decimals":"a","u1-pk-multiply-fractions":"a","u1-pk-ooo-evaluate":"a","u1-pk-order-mixed":"a","u1-pk-sub-unlike":"a","u1-pkf-area-model-product":"a","u1-pkf-context-divide-expression":"a","u1-pkf-div-decimals":"a","u1-pkf-estimate-product-benchmark":"a","u1-pkf-fact-division":"a","u1-pkf-fact-halving":"a","u1-pkf-fact-recall":"a","u1-pkf-frontend-prod-quot":"a","u1-pkf-frontend-sum":"a","u1-pkf-model-frac-times-whole":"a","u1-pkf-model-whole-div-frac":"a","u1-pkf-mult-model-chips":"a","u1-pkf-order-below":"a","u1-pkf-order-line":"a","u1-pkf-product-sign-apply":"a","u1-pkf-quotient-sign-apply":"a","u1-pkf-reasonableness":"b","u2-approx-explain-gen":"b","u2-best-estimate-side":"a","u2-calc-root-round":"a","u2-estimate-between":"a","u2-gap-composite-sa-mc":"a","u2-gap-estimate-best-mc":"a","u2-gap-hidden-area-mc":"a","u2-gap-number-from-root-mc":"a","u2-gap-pyramid-roof-mc":"a","u2-gap-sa-cans-mc":"a","u2-gap-why-approx-mc":"b","u2-number-from-root":"a","u2-pk-estimate-between":"a","u2-pk-sqrt-perfect":"a","u2-pk-square-of-number":"a","u2-spot-error":"b","u2-sqrt-fraction":"a","u2-sqrt-perfect":"a","u2-square-from-root":"a","u2-why-approx":"b","u3-cube-volume-face":"b","u3-error-two-laws":"a","u3-evaluate-power-neg":"a","u3-expansion-value":"b","u3-explanations-var":"b","u3-gap-laws-mc":"b","u3-interchanged-base-exponent":"a","u3-paren-powers-set":"a","u3-parentheses-sign":"a","u3-pattern-then-sum":"a","u3-pk-annex-zeros":"a","u3-pk-doubling-step":"a","u3-pk-product-sign":"a","u3-pk-quotient-sign":"a","u3-pk-repeated-product":"a","u3-pk-repeated-write":"a","u3-power-from-repeated":"a","u3-power-model-var":"b","u3-power-of-power-law":"a","u3-product-law":"a","u3-quotient-law":"a","u3-repeated-multiplication":"a","u3-repeated-to-value":"b","u3-test-the-claim":"b","u3-zero-exponent":"a","u3-zero-pattern":"a","u4-addsub-xy":"a","u4-area-monomial":"b","u4-degree":"a","u4-divide-missing-term":"b","u4-equivalent":"b","u4-expr-to-tiles":"a","u4-missing":"b","u4-mult-monomial-area":"a","u4-parts":"a","u4-pk-identify-parts":"a","u4-pk-solve-one-step":"a","u4-subtract":"b","u4-tiles-addsub":"b","u4-tiles-figure-build":"a","u4-tiles-figure-expr":"b","u4-tiles-to-expr":"b","u5-balance-model":"b","u5-context-graph":"a","u5-graph-to-ineq":"a","u5-ineq-substitution-check":"b","u5-ineq-to-words":"a","u5-inspection-basic":"a","u5-meaning-of-solution":"b","u5-pk-identify-error":"b","u5-pk-misplaced":"a","u5-pk-model-equation":"b","u5-pk-numberline-place":"a","u5-pk-verify-solution":"a","u5-pkf-solve-one-step":"a","u5-pkf-visual-step":"b","u5-solve-ineq-addsub-choose":"a","u5-solve-ineq-neg-flip":"a","u5-solve-ineq-pos-div":"a","u5-solve-ineq-two-step-choose":"a","u5-translate-inequality":"a","u5-trial-table":"a","u5-verify-error":"b","u5-which-is-solution":"a","u6-context-equation":"b","u6-extrapolate-graph":"a","u6-graph-describe":"b","u6-graph-equation":"b","u6-pattern-figure-expr":"b","u6-pk-construct-graph":"a","u6-pk-describe-graph":"b","u6-pk-pattern-expression":"b","u6-table-equation":"b","u7-arising-symmetry":"a","u7-artwork-symmetry-var":"a","u7-artwork-types-var":"a","u7-blades-rotation":"a","u7-choose-similar-drawing":"b","u7-classify-lines":"b","u7-complete-new-rules":"b","u7-complete-pair":"b","u7-complete-transformation":"b","u7-lines-symmetry":"a","u7-medallion-symmetry":"b","u7-mirror-line":"a","u7-pk-ratio-simplest":"a","u7-pk-reflect-point":"a","u7-pk-tess-transform":"a","u7-pk-transform-describe":"a","u7-pk-two-term-ratio":"a","u7-plan-dimensions":"b","u7-proportional-check":"b","u7-proportional-triangles":"b","u7-related-shapes":"a","u7-rotate-pair":"b","u7-rotate-vertex":"a","u7-rotation-symmetry-var":"a","u7-scale-media-var":"b","u7-similar-pair":"a","u7-similar-verdict":"b","u7-tessellation-turns-var":"a","u7-tessellation-var":"a","u7-transformation-symmetry":"a","u7-translation-set":"b","u8-add-chord-length-mc":"a","u8-add-same-arc-name":"a","u8-add-semicircle-right-angle":"a","u8-chord-perp-bisects":"a","u8-gap-two-theorems-mc":"a","u8-pk-central-angles":"a","u8-pk-circumference":"a","u8-pk-parallel-perp":"a","u8-pk-pi-ratio":"a","u8-pk-radius-diameter":"a","u8-tangent-central-inscribed":"a","u8-tangent-right-angle":"a","u9-assumption-check":"b","u9-collection-biggest-threat":"b","u9-gap-freq-mean-mc":"a","u9-influence-pair":"b","u9-limitation-cost":"b","u9-media-convert":"b","u9-pk-circle-graph":"a","u9-pk-exp-vs-theor":"a","u9-pk-mean-basic":"a","u9-pk-median-mode":"a","u9-pk-misleading-format":"b","u9-pk-prob-basic":"a","u9-pk-product-rule":"a","u9-pkf-mean-basic":"a","u9-pkf-median-mode":"a","u9-pkf-range-basic":"a","u9-population-limitation":"b","u9-population-plan":"b","u9-same-number-two-sides":"b","u9-sample-share":"b","u9-two-sides-percent":"b"};
+window.__BANK_BIMODAL={"u1-ooo-brackets-mc":"a","u1-ooo-calc-display":"a","u1-ooo-error-value":"a","u1-ooo-evaluate-mc":"a","u1-ordering-reasoning-var":"a","u1-pk-add-context":"a","u1-pk-add-sub-decimals":"a","u1-pk-add-unlike":"a","u1-pk-divide-fractions":"a","u1-pk-identify-operation":"a","u1-pk-mult-decimals":"a","u1-pk-multiply-fractions":"a","u1-pk-ooo-evaluate":"a","u1-pk-order-mixed":"a","u1-pk-sub-unlike":"a","u1-pkf-area-model-product":"a","u1-pkf-context-divide-expression":"a","u1-pkf-div-decimals":"a","u1-pkf-estimate-product-benchmark":"a","u1-pkf-fact-division":"a","u1-pkf-fact-halving":"a","u1-pkf-fact-recall":"a","u1-pkf-frontend-prod-quot":"a","u1-pkf-frontend-sum":"a","u1-pkf-model-frac-times-whole":"a","u1-pkf-model-whole-div-frac":"a","u1-pkf-mult-model-chips":"a","u1-pkf-order-below":"a","u1-pkf-order-line":"a","u1-pkf-product-sign-apply":"a","u1-pkf-quotient-sign-apply":"a","u1-pkf-reasonableness":"b","u2-approx-explain-gen":"b","u2-best-estimate-side":"a","u2-calc-root-round":"a","u2-estimate-between":"a","u2-gap-composite-sa-mc":"a","u2-gap-estimate-best-mc":"a","u2-gap-hidden-area-mc":"a","u2-gap-number-from-root-mc":"a","u2-gap-pyramid-roof-mc":"a","u2-gap-sa-cans-mc":"a","u2-gap-why-approx-mc":"b","u2-number-from-root":"a","u2-pk-estimate-between":"a","u2-pk-sqrt-perfect":"a","u2-pk-square-of-number":"a","u2-spot-error":"b","u2-sqrt-fraction":"a","u2-sqrt-perfect":"a","u2-square-from-root":"a","u2-why-approx":"b","u3-combined-laws-evaluate":"a","u3-cube-volume-face":"b","u3-error-two-laws":"a","u3-evaluate-power-neg":"a","u3-expansion-value":"b","u3-explanations-var":"b","u3-gap-laws-mc":"b","u3-interchanged-base-exponent":"a","u3-paren-powers-set":"a","u3-parentheses-sign":"a","u3-pattern-then-sum":"a","u3-pk-annex-zeros":"a","u3-pk-doubling-step":"a","u3-pk-product-sign":"a","u3-pk-quotient-sign":"a","u3-pk-repeated-product":"a","u3-pk-repeated-write":"a","u3-power-from-repeated":"a","u3-power-model-var":"b","u3-power-of-power-law":"a","u3-product-law":"a","u3-quotient-law":"a","u3-repeated-multiplication":"a","u3-repeated-to-value":"b","u3-test-the-claim":"b","u3-zero-exponent":"a","u3-zero-pattern":"a","u4-addsub-xy":"a","u4-area-monomial":"b","u4-degree":"a","u4-divide-missing-term":"b","u4-equivalent":"b","u4-expr-to-tiles":"a","u4-missing":"b","u4-mult-monomial-area":"a","u4-parts":"a","u4-pk-identify-parts":"a","u4-pk-solve-one-step":"a","u4-subtract":"b","u4-tiles-addsub":"b","u4-tiles-figure-build":"a","u4-tiles-figure-expr":"b","u4-tiles-to-expr":"b","u5-balance-model":"b","u5-context-graph":"a","u5-graph-to-ineq":"a","u5-ineq-substitution-check":"b","u5-ineq-to-words":"a","u5-inspection-basic":"a","u5-meaning-of-solution":"b","u5-pk-identify-error":"b","u5-pk-misplaced":"a","u5-pk-model-equation":"b","u5-pk-numberline-place":"a","u5-pk-verify-solution":"a","u5-pkf-solve-one-step":"a","u5-pkf-visual-step":"b","u5-solve-ineq-addsub-choose":"a","u5-solve-ineq-neg-flip":"a","u5-solve-ineq-pos-div":"a","u5-solve-ineq-two-step-choose":"a","u5-translate-inequality":"a","u5-trial-table":"a","u5-verify-error":"b","u5-which-is-solution":"a","u6-context-equation":"b","u6-extrapolate-graph":"a","u6-graph-describe":"b","u6-graph-equation":"b","u6-pattern-figure-expr":"b","u6-pk-construct-graph":"a","u6-pk-describe-graph":"b","u6-pk-pattern-expression":"b","u6-table-equation":"b","u7-arising-symmetry":"a","u7-artwork-symmetry-var":"a","u7-artwork-types-var":"a","u7-blades-rotation":"a","u7-choose-similar-drawing":"b","u7-classify-lines":"b","u7-complete-new-rules":"b","u7-complete-pair":"b","u7-complete-transformation":"b","u7-lines-symmetry":"a","u7-medallion-symmetry":"b","u7-mirror-line":"a","u7-pk-ratio-simplest":"a","u7-pk-reflect-point":"a","u7-pk-tess-transform":"a","u7-pk-transform-describe":"a","u7-pk-two-term-ratio":"a","u7-plan-dimensions":"b","u7-proportional-check":"b","u7-proportional-triangles":"b","u7-related-shapes":"a","u7-rotate-pair":"b","u7-rotate-vertex":"a","u7-rotation-symmetry-var":"a","u7-scale-media-var":"b","u7-similar-pair":"a","u7-similar-verdict":"b","u7-tessellation-turns-var":"a","u7-tessellation-var":"a","u7-transformation-symmetry":"a","u7-translation-set":"b","u8-add-chord-length-mc":"a","u8-add-same-arc-name":"a","u8-add-semicircle-right-angle":"a","u8-chord-perp-bisects":"a","u8-gap-two-theorems-mc":"a","u8-pk-central-angles":"a","u8-pk-circumference":"a","u8-pk-parallel-perp":"a","u8-pk-pi-ratio":"a","u8-pk-radius-diameter":"a","u8-tangent-central-inscribed":"a","u8-tangent-right-angle":"a","u9-assumption-check":"b","u9-collection-biggest-threat":"b","u9-gap-freq-mean-mc":"a","u9-influence-pair":"b","u9-limitation-cost":"b","u9-media-convert":"b","u9-pk-circle-graph":"a","u9-pk-exp-vs-theor":"a","u9-pk-mean-basic":"a","u9-pk-median-mode":"a","u9-pk-misleading-format":"b","u9-pk-prob-basic":"a","u9-pk-product-rule":"a","u9-pkf-mean-basic":"a","u9-pkf-median-mode":"a","u9-pkf-range-basic":"a","u9-population-limitation":"b","u9-population-plan":"b","u9-same-number-two-sides":"b","u9-sample-share":"b","u9-two-sides-percent":"b"};
 /* ============ Level basis labels (generated) ============ */
 /* Built by assemble-bank.py from the LEVELBASIS comments at each
    audited entry (November 25, 2026): the criterion that decided
