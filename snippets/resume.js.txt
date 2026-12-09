@@ -146,6 +146,10 @@ function resumeRebuildExam(save){
 }
 function resumeAfterRender(view){
   if(!window.__COURSE)return;
+  /* Local mode (Dec 9, 2026): online practice is off on
+     local.html, so no online resume banner is offered there;
+     exam resumes are untouched. */
+  if(view==="online"&&window.__LOCAL_COURSE)return;
   var items=null;
   if(view==="online"){if(!current||!current.length)return;items=current;}
   else if(view==="exam"){

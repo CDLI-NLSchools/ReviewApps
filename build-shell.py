@@ -5892,6 +5892,54 @@ rep('function tCopyRecipeLink(statusEl){\n  var url=tRecipeURL();',
 rep('function tRallyLaunch(){\n  function go(code){',
     'function tRallyLaunch(){\n  if(tNoMint()){var nmst=$("tStatus");if(nmst)nmst.textContent=tNoMintText();return;}\n  function go(code){', count=1)  # no-mint guard: Rally launch refuses (it resolves a code the same way)
 
+# ---------- local mode: online practice off (Dec 9, 2026) ----------
+# On local.html with a local course active (window.__LOCAL_COURSE,
+# set only by the local boot from a staged folder record, so every
+# guard below is inert on index.html), online practice is turned
+# off completely: the local build exists for summative bank work,
+# composing and printing assessments through Advanced Tools. The
+# practice start buttons are hidden with a plain explanation in
+# their place, startOnline refuses into the same explanation, and
+# set addresses refuse too, except teacher-view exam and sheet set
+# addresses, which are the local registry's open surface (the
+# composed printable sets). Practice sheets and exams are
+# printables and stay available. The no-mint guard above is
+# unchanged and stays as defence in depth.
+rep('function tLinkCodeFor(url){\n  if(tNoMint())return "";\n',
+    'function tLocalPracticeText(){return L9("Online practice is turned off in the local version. Use Advanced Tools to build and print assessments from this bank.","La pratique en ligne est désactivée dans la version locale. Utilisez les outils avancés pour composer et imprimer des évaluations à partir de cette banque.");}\n'
+    'function tLocalPracticeOff(){var s=$("session");if(s)s.innerHTML=\'<div class="card"><p>\'+tLocalPracticeText()+\'</p></div>\';}\n'
+    'function applyLocalPracticeOff(){\n'
+    '  if(!window.__LOCAL_COURSE)return;\n'
+    '  ["goOnline","rdyBtn","pkCheckBtn"].forEach(function(id){var b=$(id);if(b)b.hidden=true;});\n'
+    '  var n=$("localPracticeNote");if(n){n.textContent=tLocalPracticeText();n.hidden=false;}\n'
+    '}\n'
+    'function tLinkCodeFor(url){\n  if(tNoMint())return "";\n', count=1)  # local mode: practice-off helpers, beside the no-mint helpers
+rep('function startOnline(){\n  tRestoreTitle();\n  stopExamTimer();',
+    'function startOnline(){\n  if(window.__LOCAL_COURSE){tLocalPracticeOff();return;}\n  tRestoreTitle();\n  stopExamTimer();', count=1)  # local mode: online practice refuses into the explanation
+rep('  var s=settings();\n  if(tCodeVia()&&view!=="p")return tCodePracticeFromSet(view,salt,body,edited,s);',
+    '  var s=settings();\n  if(window.__LOCAL_COURSE&&!(TEACHER&&(view==="e"||view==="s"))){tLocalPracticeOff();return false;}\n  if(tCodeVia()&&view!=="p")return tCodePracticeFromSet(view,salt,body,edited,s);', count=1)  # local mode: set addresses refuse except teacher exam/sheet (the local registry surface)
+rep('function updatePoolInfo(){refreshFace();refreshPkCheckBtn();',
+    'function updatePoolInfo(){applyLocalPracticeOff();refreshFace();refreshPkCheckBtn();', count=1)  # local mode: keep the practice controls off on every pool refresh
+rep('  b.hidden=!show;\n  if(show)b.textContent=L9("Start prerequisite check","Commencer la vérification des préalables");',
+    '  if(window.__LOCAL_COURSE)show=false;\n  b.hidden=!show;\n  if(show)b.textContent=L9("Start prerequisite check","Commencer la vérification des préalables");', count=1)  # local mode: the prerequisite check button never reappears
+rep('  if(state.units.length===1&&window.__COURSE&&READY_SET_CODES[window.__COURSE.id]){show=!!READY_SET_CODES[window.__COURSE.id][String(state.units[0])];}\n  b.hidden=!show;',
+    '  if(state.units.length===1&&window.__COURSE&&READY_SET_CODES[window.__COURSE.id]){show=!!READY_SET_CODES[window.__COURSE.id][String(state.units[0])];}\n  if(window.__LOCAL_COURSE)show=false;\n  b.hidden=!show;', count=1)  # local mode: the readiness button never reappears
+rep('        <button type="button" id="pkCheckBtn" hidden>Start prerequisite check</button>\n      </div>',
+    '        <button type="button" id="pkCheckBtn" hidden>Start prerequisite check</button>\n      </div>\n      <p class="hint" id="localPracticeNote" hidden></p>', count=1)  # local mode: the practice-off explanation sits under the practice buttons
+# The address dispatch fall-through: when a set address is
+# refused in local mode (or names a sheet or exam in a student
+# context), the settings branch of the boot dispatch must not
+# then compose a fresh sheet or exam from the same address, or
+# the refusal would silently substitute a different set. In
+# local mode a student-context sheet/exam auto-start shows the
+# practice-off explanation instead; teacher auto-starts and the
+# button-driven composers are untouched. Both dispatch sites
+# (the boot sequence and the code-open boot) get the same rule.
+rep('  var _m=(new URLSearchParams(window.__QPAYLOAD||location.search).get("mode"));if(_m==="sheet"||_m==="worksheet"){startSheet();}else if(_m==="exam"){startExam();}else{startOnline();}',
+    '  var _m=(new URLSearchParams(window.__QPAYLOAD||location.search).get("mode"));if(window.__LOCAL_COURSE&&!TEACHER&&(_m==="sheet"||_m==="worksheet"||_m==="exam")){tLocalPracticeOff();}else if(_m==="sheet"||_m==="worksheet"){startSheet();}else if(_m==="exam"){startExam();}else{startOnline();}', count=1)  # local mode: no fresh compose after a refused set address (boot dispatch)
+rep('    if(m==="sheet"||m==="worksheet")startSheet();else if(m==="exam")startExam();else startOnline();',
+    '    if(window.__LOCAL_COURSE&&!TEACHER&&(m==="sheet"||m==="worksheet"||m==="exam"))tLocalPracticeOff();else if(m==="sheet"||m==="worksheet")startSheet();else if(m==="exam")startExam();else startOnline();', count=1)  # local mode: no fresh compose after a refused set address (code-open boot)
+
 # ---------- em dash sweep (Jason's global rule: no em dashes anywhere) ----------
 # The chassis carries six UI strings with a \u2014 escape; convert them in the
 # built shell so the unified app ships clean. Label separators become colons,
@@ -5919,7 +5967,9 @@ print(f"wrote {out} ({len(html)} chars) serving courses: {', '.join(sorted(COURS
 #      derivation from the bank entries when the local course
 #      configuration carries none.
 #   3. The folder loader (snippets/localfolder.js.txt) is
-#      appended before </body>; it only acts on the picker.
+#      appended before </body>; it renders the bank selector
+#      landing on the picker and the local registry panel on a
+#      local course page.
 _local_boot = (ROOT / "snippets" / "localboot.js.txt").read_text(encoding="utf-8").rstrip("\n")
 _local_loader = (ROOT / "snippets" / "localfolder.js.txt").read_text(encoding="utf-8").rstrip("\n")
 lh = html
@@ -5944,6 +5994,14 @@ lh = lh[:_i] + _local_block + lh[_j:]
 if lh.count('</body>') != 1:
     raise SystemExit("LOCAL VARIANT: expected exactly one </body> in the built shell")
 lh = lh.replace('</body>', '<script>\n' + _local_loader + '\n</script>\n</body>', 1)
+#   4. The All courses link points back at local.html, not at the
+#      site root: on local.html "./" resolves to the hosted
+#      index.html and ejects the teacher from local mode entirely.
+#      The local picker (hosted list plus the folder selector) is
+#      the right landing. index.html keeps "./" untouched.
+if lh.count('<a href="./">&larr; All courses</a>') != 1:
+    raise SystemExit("LOCAL VARIANT: All courses link not found exactly once in the built shell")
+lh = lh.replace('<a href="./">&larr; All courses</a>', '<a href="local.html">&larr; All courses</a>', 1)
 lout = ROOT / "local.html"
 lout.write_text(lh, encoding="utf-8")
 print(f"wrote {lout} ({len(lh)} chars) local-folder pilot variant")

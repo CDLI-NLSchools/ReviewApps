@@ -127,6 +127,7 @@ function advRestoreOnlineState(P){
     var fb=$("fb"+i);if(fb){if(o.fbShown)fb.classList.add("show");if(o.done)fb.dataset.done="1";if(o.fb)fb.innerHTML=o.fb;}
     var fbt=$("fbt"+i);if(fbt&&o.fbt)fbt.innerHTML=o.fbt;
     if(o.sol){var sl=$("sol"+i);if(sl){sl.classList.add("show");setSolLabel(i,true);}}
+    if(o.done||o.sol)unlockSol(i);
     var hb=$("hint"+i);if(hb&&o.hintStage){hb.dataset.stage=String(o.hintStage);if(o.hintShown){hb.innerHTML=o.hintHtml;hb.hidden=false;}}
     if(o.exOpen&&o.exq){var xb=$("ex"+i);var exq=advQDes(o.exq);if(xb&&exq){xb.dataset.exn=String(o.exn||0);renderExample(i,exq);setExLabel(i,true);}}
     if(o.repOpen){var rp=$("rep"+i);if(rp)rp.classList.add("show");var rt=$("reptype"+i);if(rt&&o.repType)rt.value=o.repType;var rn=$("repnote"+i);if(rn)rn.value=o.repNote||"";}
@@ -145,6 +146,10 @@ function advSetRestore(){
   if(P.ts&&Date.now()-P.ts>15*60*1000){try{sessionStorage.removeItem("advSet");}catch(e){}return false;}
   var s=null;try{s=settings();}catch(e){}
   if(P.v==="online"){
+    /* Local mode (Dec 9, 2026): online practice is off on
+       local.html, so a carried online set is never restored
+       there; exam and sheet payloads restore as usual. */
+    if(window.__LOCAL_COURSE){try{sessionStorage.removeItem("advSet");}catch(e){}return false;}
     var items=(P.items||[]).map(advQDes).filter(function(q){return !!q;});
     if(!items.length)return false;
     try{sessionStorage.removeItem("advSet");}catch(e){}
