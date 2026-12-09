@@ -119,6 +119,9 @@
   .group h3{margin:18px 0 8px;font-size:1.2rem;color:var(--accent);}
   #printArea{display:none;}
   .fig{margin:8px 0 4px;}
+  .keyfig{display:inline-block;vertical-align:middle;}
+  .keyfig svg{height:120px!important;width:auto!important;max-width:70mm;}
+  .keyfig img{height:120px;width:auto;max-width:70mm;}
   .fig svg{max-width:100%;height:auto;}
   .sheetPrev{border:1px solid var(--line);background:#fff;color:#16281f;padding:20px;border-radius:6px;margin-top:12px;}
   .resumebar{border:1px solid var(--acc);background:var(--card);border-radius:6px;padding:12px 14px;margin:0 0 12px;}
@@ -132,6 +135,11 @@
   .wshandle span{display:block;width:56px;height:6px;border-radius:3px;background:var(--acc);}
   .editing .wshandle{display:flex;}
   .recGrid{border-collapse:collapse;margin:8px 0 4px;}
+  .mcAnswerBlock{margin-top:18px;}
+  .mcAnswerBlock .nameline{margin-bottom:8px;}
+  .mcAnsGrid{border-collapse:separate;border-spacing:12px 9px;margin:2px 0 6px;}
+  .mcAnsGrid td{white-space:nowrap;padding:2px 3px;font-size:1rem;}
+  .mcBlank{letter-spacing:-1px;}
   .recGrid td{border:1px solid #999;padding:6px 12px;font-size:.98rem;white-space:nowrap;}
   .recGrid .lt{margin:0 4px;color:#444;}
   .recGrid .rk{color:#000;font-weight:700;text-decoration:underline;}
@@ -2915,6 +2923,23 @@ function fmtF(n,d){return (Math.round(n*Math.pow(10,d))/Math.pow(10,d)).toFixed(
 function normCdf(z){var t=1/(1+0.2316419*Math.abs(z));var d=0.3989422804014327*Math.exp(-z*z/2);var p=d*t*(0.31938153+t*(-0.35656378+t*(1.78147794+t*(-1.82125598+t*1.33027443))));return z>=0?1-p:p;}
 function zTab(z){z=Math.round(z*100)/100;return Math.round(normCdf(z)*10000)/10000;}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function keyAns(q){
+  var raw=null;
+  if(q.answerText!=null)raw=q.answerText;
+  else if(q.type==="mc"&&q.options&&typeof q.correct==="number")raw=q.options[q.correct];
+  if(raw==null)return q.type==="num"?fmtAns(q.answer):esc(q.answers[0]);
+  if(typeof raw==="object")raw=(raw&&raw.t!=null)?raw.t:String(raw);
+  raw=String(raw);
+  if(!/<[a-z!/][^>]*>/i.test(raw))return esc(raw);
+  var figs=[];
+  var rest=raw.replace(/<svg\b[\s\S]*?<\/svg\s*>/gi,function(m){figs.push(m);return " ";})
+              .replace(/<img\b[^>]*>/gi,function(m){figs.push(m);return " ";});
+  var txt=rest.replace(/<[^>]*>/g," ").replace(/&nbsp;/gi," ").replace(/\s+/g," ").trim();
+  var out=txt?esc(txt):"";
+  for(var i=0;i<figs.length;i++)out+=(out?" ":"")+"<span class=\"keyfig\">"+figs[i]+"</span>";
+  if(!out&&q.type==="mc"&&typeof q.correct==="number")out="("+"ABCD"[q.correct]+")";
+  return out;
+}
 /* ============ French string layer (student side) ============ */
 /* FR9 is true when the active course's language field is "fr".
    L9(en, fr) returns the French string then and the existing
@@ -5744,13 +5769,13 @@ function advSetCapture(){
       });
     }
     else if(view==="sheet"){
-      P.items=sheetState.items.map(advQSer);P.s=sheetState.s;P.thin=!!sheetState.thin;
+      P.items=sheetState.items.map(advQSer);P.s=sheetState.s;P.thin=!!sheetState.thin;P.sepAns=!!sheetState.sepAnsSheet;
     }
     else{
       var ex=examState.ex;
       P.sr=ex.srItems.map(function(it){return {q:advQSer(it.q),marks:it.marks};});
       P.cr=ex.crItems.map(function(it){return {q:advQSer(it.q),marks:it.marks};});
-      P.single=!!examState.single;P.wsCrF=examState.wsCrF;P.scope=examState.scope;P.title=examState.title;
+      P.single=!!examState.single;P.wsCrF=examState.wsCrF;P.scope=examState.scope;P.title=examState.title;P.sepAns=!!examState.sepAnsSheet;
       P.s=examState.s;P.short=!!ex.short;P.elapsed=Date.now()-(examState.t0||Date.now());
     }
     sessionStorage.setItem("advSet",JSON.stringify(P));
@@ -5808,7 +5833,7 @@ function advSetRestore(){
     if(!items3.length)return false;
     try{sessionStorage.removeItem("advSet");}catch(e){}
     stopExamTimer();
-    sheetState={items:items3,s:P.s||s,thin:!!P.thin};
+    sheetState={items:items3,s:P.s||s,thin:!!P.thin,sepAnsSheet:!!P.sepAns};
     T=null;
     if(TEACHER){T=advTCtx("sheet",P,sheetState.s);sheetState.items.forEach(advAdopt);}
     renderSheet();
@@ -5822,7 +5847,7 @@ function advSetRestore(){
     stopExamTimer();
     var exO={srItems:sr,crItems:cr,single:!!P.single,short:!!P.short};
     var lv=examLive(exO);exO.srMarks=lv.sr;exO.crMarks=lv.cr;exO.l3Marks=lv.l3;exO.total=lv.total;
-    examState={ex:exO,s:P.s||s,single:!!P.single,wsCrF:(typeof P.wsCrF==="number")?P.wsCrF:2.3,scope:P.scope||"",title:P.title||"",t0:Date.now()-(P.elapsed||0)};
+    examState={ex:exO,s:P.s||s,single:!!P.single,wsCrF:(typeof P.wsCrF==="number")?P.wsCrF:2.3,scope:P.scope||"",title:P.title||"",sepAnsSheet:!!P.sepAns,t0:Date.now()-(P.elapsed||0)};
     wordName=examState.single?((window.__COURSE?window.__COURSE.shortName:"Course")+" Practice Test.docx"):((window.__COURSE?window.__COURSE.shortName:"Course")+" Practice Exam.docx");
     T=null;
     if(TEACHER){T=advTCtx("exam",P,examState.s);sr.concat(cr).forEach(function(it){advAdopt(it.q);});}
@@ -5917,7 +5942,7 @@ function resumeCaptureExam(){
   var ex=examState.ex;
   return {sr:ex.srItems.map(function(it){return {q:advQSer(it.q),marks:it.marks};}),
     cr:ex.crItems.map(function(it){return {q:advQSer(it.q),marks:it.marks};}),
-    single:!!examState.single,wsCrF:examState.wsCrF,scope:examState.scope,title:examState.title,
+    single:!!examState.single,wsCrF:examState.wsCrF,scope:examState.scope,title:examState.title,sepAns:!!examState.sepAnsSheet,
     s:examState.s,short:!!ex.short,elapsed:Date.now()-(examState.t0||Date.now())};
 }
 function resumeSaveNow(){
@@ -5997,7 +6022,7 @@ function resumeRebuildExam(save){
   stopExamTimer();
   var exO={srItems:sr,crItems:cr,single:!!b.single,short:!!b.short};
   var lv=examLive(exO);exO.srMarks=lv.sr;exO.crMarks=lv.cr;exO.l3Marks=lv.l3;exO.total=lv.total;
-  examState={ex:exO,s:b.s||settings(),single:!!b.single,wsCrF:(typeof b.wsCrF==="number")?b.wsCrF:2.3,scope:b.scope||"",title:b.title||"",t0:Date.now()-((b.elapsed)||0)};
+  examState={ex:exO,s:b.s||settings(),single:!!b.single,wsCrF:(typeof b.wsCrF==="number")?b.wsCrF:2.3,scope:b.scope||"",title:b.title||"",sepAnsSheet:!!b.sepAns,t0:Date.now()-((b.elapsed)||0)};
   wordName=examState.single?((window.__COURSE?window.__COURSE.shortName:"Course")+" Practice Test.docx"):((window.__COURSE?window.__COURSE.shortName:"Course")+" Practice Exam.docx");
   T=null;
   if(TEACHER){T=advTCtx("exam",{T:null},examState.s);sr.concat(cr).forEach(function(it){advAdopt(it.q);});}
@@ -6285,6 +6310,7 @@ function tExamPanelHtml(){
   return '<div class="tpanel" id="tExamPanel"><b>Teacher tools: edit this paper</b>'
    +'<p class="hint">Changes update the paper, the answer key and the totals at once. These controls and the free text editor (Edit the exam) are alternatives: once free text editing is on, the question controls, set links and the Brightspace download pause for this paper, because they work from the question set rather than edited text. Print, Word and Copy below always use the paper exactly as shown.</p>'
    +'<p class="hint" id="tPanelNote" hidden>Free text editing is on for this paper, so the question controls are paused. Make a new paper to use them again.</p>'
+   +(window.__LOCAL_COURSE?'<p class="hint"><label><input type="checkbox" id="tSepAnsChk"'+(examState.sepAnsSheet?" checked":"")+'> '+L9("Multiple choice answers on an answer sheet at the end of Section A","Réponses aux questions à choix multiple sur une feuille de réponses à la fin de la section A")+'</label></p>':"")
    +'<div><b>Section A: selected response</b> <button type="button" class="alt" id="tAddSrBtn">Add question</button><button type="button" class="alt" id="tAddSrBankBtn">Add from bank</button></div>'
    +'<ol class="tlist">'+ex.srItems.map(function(it,i){return row("sr",it,i);}).join("")+"</ol>"
    +'<div><b>Section B: constructed response</b> <button type="button" class="alt" id="tAddCrBtn">Add question</button><button type="button" class="alt" id="tAddCrBankBtn">Add from bank</button></div>'
@@ -6320,6 +6346,7 @@ function tWireExam(){
   var bs=$("tBsBtn");if(bs)bs.addEventListener("click",function(){
     var items=examState.ex.srItems.map(function(it){return it.q;}).concat(examState.ex.crItems.map(function(it){return it.q;}));
     exportBrightspace(items,$("tExamStatus"));});
+  var sa=$("tSepAnsChk");if(sa)sa.addEventListener("change",function(){examState.sepAnsSheet=!!sa.checked;renderExam();});
   if(T.textEdited)tPanelPause("tExamPanel");
 }
 function tExamAllQ(){var a=[];examState.ex.srItems.forEach(function(it){a.push(it.q);});examState.ex.crItems.forEach(function(it){a.push(it.q);});return a;}
@@ -6394,6 +6421,7 @@ function tSheetPanelHtml(){
   return '<div class="tpanel" id="tSheetPanel"><b>Teacher tools: edit this sheet</b>'
    +'<p class="hint">Changes update the sheet and its answer key at once. These controls and the free text editor (Edit the sheet) are alternatives: once free text editing is on, the question controls and set links pause for this sheet, because they work from the question set rather than edited text. Print, Word and Copy below always use the sheet exactly as shown.</p>'
    +'<p class="hint" id="tPanelNote" hidden>Free text editing is on for this sheet, so the question controls are paused. Make a new sheet to use them again.</p>'
+   +(window.__LOCAL_COURSE?'<p class="hint"><label><input type="checkbox" id="tSheetSepAnsChk"'+(sheetState.sepAnsSheet?" checked":"")+'> '+L9("Multiple choice answers on an answer sheet at the end of Section A","Réponses aux questions à choix multiple sur une feuille de réponses à la fin de la section A")+'</label></p>':"")
    +'<ol class="tlist">'+sheetState.items.map(row).join("")+"</ol>"
    +'<div><button type="button" class="alt" id="tAddBtn">Add question</button><button type="button" class="alt" id="tAddBankBtn">Add from bank</button>'+(window.__LOCAL_COURSE?'':'<button type="button" class="alt" id="tCopyStudentBtn">Copy link for students</button><button type="button" class="alt" id="tCopyTeacherBtn">Copy teacher link (teacher only)</button>')+''+tShufSelHtml()+tScafSelHtml()+(window.__LOCAL_COURSE?'<button type="button" class="alt" id="tSheetBsBtn">Download for Brightspace</button> ':'')+' <span class="hint" id="tSheetStatus" role="status"></span></div>'
    +'<div id="tPicker" hidden></div></div>';
@@ -6416,6 +6444,7 @@ function tWireSheet(){
   var cs=$("tCopyStudentBtn");if(cs)cs.addEventListener("click",function(){tCopyLink(false,$("tSheetStatus"));});
   var ct=$("tCopyTeacherBtn");if(ct)ct.addEventListener("click",function(){tCopyLink(true,$("tSheetStatus"));});
   var sb=$("tSheetBsBtn");if(sb)sb.addEventListener("click",function(){exportBrightspace(sheetState.items,$("tSheetStatus"));});
+  var sa2=$("tSheetSepAnsChk");if(sa2)sa2.addEventListener("change",function(){sheetState.sepAnsSheet=!!sa2.checked;renderSheet();});
   if(T.textEdited)tPanelPause("tSheetPanel");
 }
 function tOpSheet(op,i,entryId,pickedQ){
@@ -8373,6 +8402,22 @@ function specsTableHtml(ex){
   }
   return h;
 }
+/* Local multiple choice answer block (Dec 9, 2026): the
+   end-of-Section-A block modelled on Jason's Math 1201
+   Test 2 sample. entries are {q,no} pairs taken from the
+   rendered item list, so the blank numbers are the paper's
+   own numbers. Name line only, no Date, no document title:
+   the title stays in the paper's main header. */
+function mcAnswerSheetOn(state){return !!(window.__LOCAL_COURSE&&state&&state.sepAnsSheet);}
+function mcAnswerBlock(entries){
+  if(!entries||!entries.length)return "";
+  var h='<div class="mcAnswerBlock"><h2 style="font-size:1.05rem;">'+L9("Section A: Answer Sheet","Section A : Feuille de réponses")+'</h2>';
+  h+='<div class="nameline"><div>'+L9("Name:","Nom :")+'<span></span></div></div>';
+  h+='<p style="font-size:.92rem;">'+L9("Place your answers from Section A in the following spaces.","Inscris tes réponses de la section A dans les espaces suivants.")+'</p>';
+  h+='<table class="mcAnsGrid"><tbody>';
+  for(var r=0;r<entries.length;r+=5){h+='<tr>';for(var c=0;c<5;c++){var ix=r+c;if(ix>=entries.length){h+='<td></td>';continue;}h+='<td><b>'+entries[ix].no+'.</b> <span class="mcBlank">________</span></td>';}h+='</tr>';}
+  return h+'</tbody></table></div>';
+}
 function renderExam(){
   stopExamTimer();
   var ex=examState.ex,s=examState.s,single=examState.single,wsCrF=examState.wsCrF,scope=examState.scope,title=examState.title;
@@ -8380,7 +8425,7 @@ function renderExam(){
   var paper=tPrintCodeBlock("exam")+'<div class="sheetbrand"><img src="cdli-logo.svg" alt="CDLI"></div><div class="nameline"><div>'+L9("Name:","Nom :")+'<span></span></div><div>'+L9("Date:","Date :")+'<span></span></div></div>';
   paper+='<h1 style="font-size:1.3rem;">'+tRegDocTitle(examState,title)+'</h1><p>'+scope+' \u00B7 '+L9("Total marks: ","Total des points : ")+lv.total+'</p>';
   if(examState.testScope&&ex.short)paper+='<p style="font-size:.92rem;">'+testShortLine(ex)+'</p>';
-  paper+='<p style="font-size:.92rem;">'+L9("Answer all questions. In Section A, choose the best answer for each question and record it on the answer record at the end of Section A. In Section B, show all workings in the space provided; marks are shown beside each question.","Réponds à toutes les questions. Dans la section A, choisis la meilleure réponse pour chaque question et inscris-la dans le relevé de réponses à la fin de la section A. Dans la section B, montre tout ton travail dans l'espace fourni; les points sont indiqués à côté de chaque question.")+'</p>';
+  paper+='<p style="font-size:.92rem;">'+(mcAnswerSheetOn(examState)&&ex.srItems.length?L9("Answer all questions. In Section A, complete each multiple choice item and place the appropriate answer in the spaces provided at the end of Section A. In Section B, show all workings in the space provided; marks are shown beside each question.","Réponds à toutes les questions. Dans la section A, réponds à chaque question à choix multiple et inscris la réponse appropriée dans les espaces fournis à la fin de la section A. Dans la section B, montre tout ton travail dans l'espace fourni; les points sont indiqués à côté de chaque question."):L9("Answer all questions. In Section A, choose the best answer for each question and record it on the answer record at the end of Section A. In Section B, show all workings in the space provided; marks are shown beside each question.","Réponds à toutes les questions. Dans la section A, choisis la meilleure réponse pour chaque question et inscris-la dans le relevé de réponses à la fin de la section A. Dans la section B, montre tout ton travail dans l'espace fourni; les points sont indiqués à côté de chaque question."))+'</p>';
   var n=0;
   paper+='<h2 style="font-size:1.05rem;">'+L9("Section A: Selected Response (","Section A : Réponses choisies (")+lv.sr+L9(" marks)"," points)")+'</h2>';
   ex.srItems.forEach(function(it){n++;var q=it.q;
@@ -8388,9 +8433,9 @@ function renderExam(){
     if(q.figure)paper+='<div class="fig">'+q.figure+'</div>';
     if(q.type==="mc")paper+='<div class="opts">'+q.options.map(function(o,oi){return '<label style="display:block;margin:4px 0;"><b>'+"ABCD"[oi]+'.</b> '+o+'</label>';}).join("")+'</div>';
     paper+='</div>';});
-  paper+='<h2 style="font-size:1.05rem;">'+L9("Answer record","Relevé de réponses")+'</h2><p style="font-size:.92rem;">'+L9("Circle one letter for each Section A question.","Encercle une lettre pour chaque question de la section A.")+'</p>'+recGrid(ex.srItems,false);
-  paper+='<h2 style="font-size:1.05rem;">'+L9("Section B: Constructed Response (","Section B : Réponses construites (")+lv.cr+L9(" marks)"," points)")+'</h2>';
-  if(!ex.crItems.length)paper+='<p>'+L9("No constructed-response questions are available for this selection yet.","Aucune question à réponse construite n'est disponible pour cette sélection pour le moment.")+'</p>';
+  paper+=(mcAnswerSheetOn(examState)?mcAnswerBlock(ex.srItems.map(function(it,ix){return {q:it.q,no:ix+1};})):'<h2 style="font-size:1.05rem;">'+L9("Answer record","Relevé de réponses")+'</h2><p style="font-size:.92rem;">'+L9("Circle one letter for each Section A question.","Encercle une lettre pour chaque question de la section A.")+'</p>'+recGrid(ex.srItems,false));
+  if(!mcAnswerSheetOn(examState)||ex.crItems.length)paper+='<h2 style="font-size:1.05rem;">'+L9("Section B: Constructed Response (","Section B : Réponses construites (")+lv.cr+L9(" marks)"," points)")+'</h2>';
+  if(!ex.crItems.length&&!mcAnswerSheetOn(examState))paper+='<p>'+L9("No constructed-response questions are available for this selection yet.","Aucune question à réponse construite n'est disponible pour cette sélection pour le moment.")+'</p>';
   ex.crItems.forEach(function(it){n++;var q=it.q;
     paper+='<div class="pq"><div class="qline"><b>'+n+'.</b> <span style="font-size:.85rem;color:#555;">('+it.marks+L9(" marks)"," points)")+'</span> <span class="prompt">'+stepHTML(q.prompt)+'</span></div>';
     if(q.figure)paper+='<div class="fig">'+q.figure+'</div>';
@@ -8402,7 +8447,7 @@ function renderExam(){
   key+=recGrid(ex.srItems,true);
   key+='<h2 style="font-size:1.05rem;">'+L9("Section B: worked solutions","Section B : solutions détaillées")+'</h2>';
   var m=ex.srItems.length;
-  ex.crItems.forEach(function(it){m++;var q=it.q;var ans=q.answerText?esc(q.answerText):(q.type==="mc"?esc(q.options[q.correct]):(q.type==="num"?fmtAns(q.answer):esc(q.answers[0])));
+  ex.crItems.forEach(function(it){m++;var q=it.q;var ans=keyAns(q);
     key+='<div class="solp"><p><b>'+m+'.</b> '+L9("Answer: ","Réponse : ")+'<b>'+ans+'</b> ('+it.marks+L9(" marks)"," points)")+'</p><div style="line-height:1.5;font-size:.92rem;">'+stepHTML(q.solution)+'</div></div>';});
   key+='<h2 style="font-size:1.05rem;">'+L9("Appendix: Section A worked solutions","Annexe : solutions détaillées de la section A")+'</h2><div class="solAppendix">';
   ex.srItems.forEach(function(it,ix){var q=it.q;key+='<div class="solp"><div class="qline"><b>'+(ix+1)+'.</b> <b>('+"ABCD"[q.correct]+')</b> '+stepHTML(q.solution)+'</div></div>';});
@@ -8470,7 +8515,17 @@ function renderSheet(){
   var wsMcF=(typeof s.wsMc==="number"&&!isNaN(s.wsMc))?s.wsMc:0;
   var wsCrF=(typeof s.wsCr==="number"&&!isNaN(s.wsCr))?s.wsCr:2.3;
   html+='<h1 style="font-size:1.3rem;">'+tRegDocTitle(sheetState,(window.__COURSE?window.__COURSE.shortName:"Course")+L9(": Practice Sheet"," : Feuille de pratique"))+'</h1><p>'+unitNames+(s.inds.length?(" \u00B7 "+L9("Indicators: ","Notions : ")+s.inds.join(", ")):"")+' \u00B7 '+res.items.length+' questions \u00B7 '+((wsMcF>0||wsCrF>0)?((window.__COURSE&&window.__COURSE.sheetWork&&window.__COURSE.sheetWork[0])||'Show all workings in the space provided.'):((window.__COURSE&&window.__COURSE.sheetWork&&window.__COURSE.sheetWork[1])||'Show all workings on your own paper.'))+'</p>';
-  res.items.forEach(function(q,i){
+  var sepAnsSheet=mcAnswerSheetOn(sheetState);
+  var mcItems=res.items.filter(function(q){return q.type==="mc";});
+  var crItems=res.items.filter(function(q){return q.type!=="mc";});
+  var renderItems=sepAnsSheet?mcItems.concat(crItems):res.items;
+  var mcEntries=[];renderItems.forEach(function(q,ix){if(q.type==="mc")mcEntries.push({q:q,no:ix+1});});
+  if(sepAnsSheet&&mcItems.length){
+    if(crItems.length)html+='<h2 style="font-size:1.05rem;">'+L9("Section A: Multiple Choice","Section A : Choix multiples")+'</h2>';
+    html+='<p style="font-size:.92rem;">'+L9("Complete each multiple choice item and place the appropriate answer in the spaces provided at the end of Section A.","Réponds à chaque question à choix multiple et inscris la réponse appropriée dans les espaces fournis à la fin de la section A.")+'</p>';
+  }
+  renderItems.forEach(function(q,i){
+    if(sepAnsSheet&&mcItems.length&&crItems.length&&i===mcItems.length)html+=mcAnswerBlock(mcEntries)+'<h2 style="font-size:1.05rem;">'+L9("Section B: Constructed Response","Section B : Réponses construites")+'</h2>';
     var h=Math.round((q._entry.level===3?170:(q.type==="mc"?120:150))*((q.type==="mc")?wsMcF:wsCrF));
     html+='<div class="pq"><div class="qline"><b>'+(i+1)+'.</b> <span style="font-size:.8rem;color:#555;">('+L9("Unit ","Unité ")+q._entry.unit+' \u00B7 '+L9("Level ","Niveau ")+q._entry.level+')</span> <span class="prompt">'+stepHTML(q.prompt)+'</span></div>';
     if(q.figure)html+='<div class="fig">'+q.figure+'</div>';
@@ -8478,11 +8533,12 @@ function renderSheet(){
     html+=wsBox(h);
     html+='</div>';
   });
+  if(sepAnsSheet&&mcItems.length&&!crItems.length)html+=mcAnswerBlock(mcEntries);
   html+='<p style="font-size:.85rem;color:#555;">'+L9("Spotted a problem with a question on this sheet? Write down its unit and question number and let your teacher know.","Tu as repéré un problème dans une question de cette feuille ? Note son unité et son numéro de question et dis-le à ton enseignant.")+'</p>';
   if(s.wantKey){
   html+='<div class="keybreak"><h1 style="font-size:1.3rem;">'+L9("Answer Key, with worked solutions","Corrigé, avec solutions détaillées")+'</h1>';
-  res.items.forEach(function(q,i){
-    var ans=q.answerText?esc(q.answerText):(q.type==="mc"?esc(q.options[q.correct]):(q.type==="num"?fmtAns(q.answer):esc(q.answers[0])));
+  renderItems.forEach(function(q,i){
+    var ans=keyAns(q);
     html+='<div class="solp"><p><b>'+(i+1)+'.</b> '+L9("Answer: ","Réponse : ")+'<b>'+(q.type==="mc"&&typeof q.correct==="number"?"("+"ABCD"[q.correct]+") ":"")+ans+'</b></p><div style="line-height:1.5;font-size:.92rem;">'+stepHTML(q.solution)+'</div></div>';
   });
   html+='</div>';

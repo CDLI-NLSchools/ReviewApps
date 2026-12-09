@@ -517,3 +517,57 @@ the pilot and toolbar harnesses:
   stays course-based, as the Word download's name does. Sets
   with no registry description, and every hosted export,
   keep the generated title.
+
+## Figure-option answer keys (Dec 9, 2026)
+
+A "which graph" question from an external bank (bank-a1's
+a1-graph-standard-form, loaded from a local folder) printed its
+answer key as hundreds of characters of SVG source. The cause:
+both key lines, the practice sheet key and the exam Section B
+key, computed the answer as the escaped text of the correct
+option, which is right for text and LaTeX options but turns an
+option that is itself an inline SVG into visible source. House
+banks never showed it, because their figure questions carry
+letter options with the graph panels in the question's figure;
+only banks that put the figure inside each option (the shape
+ExamView conversions produce) hit it.
+
+Both key lines now compute the answer through one helper,
+keyAns(), in the shared shell, so hosted and local pages behave
+the same:
+
+- Text and LaTeX options print exactly as before (the letter
+  plus the option's content on the sheet key, the content on
+  the exam key).
+- An option carrying a figure (an inline SVG or an image)
+  shows the figure itself in the key, at key size (a .keyfig
+  span caps it at 120px tall), so a teacher scanning the key
+  sees which graph is right.
+- Any other markup in an option is stripped to readable text;
+  raw markup source never reaches a key. If nothing readable
+  remains and there is no figure, the answer letter stands
+  alone.
+- A stripped (bimodal) item's answer text follows the same
+  rule.
+
+Checked and found clean: the online practice answer display
+(it never prints the correct option's content, and its options
+render as figures in place), the Brightspace export (the
+correct option travels as embedded markup and shows as the
+graph in Brightspace, not as source text), and the Word
+download (it walks the rendered key, so it inherits the fix;
+the walker's own SVG handling rasterizes the key figure into
+the document). The text-only game export strips markup to
+plain text by design, so a figure option exports there as
+blank option text, a standing limit of that format rather
+than a markup leak.
+
+Verification: the new tests/check-key-figure.js (30 checks)
+deals the a1 graph entry through the local loader and asserts
+the sheet and exam keys render the figure with no SVG source
+as text, keys the text-option and house figure controls
+exactly as before, exercises the helper's edge cases, and
+builds the Brightspace package. gate-boot 68/0,
+gate-boot-math-9 105/0, gate-compose-math-9 PASS,
+check-local-pilot 126/0, check-toolbar-round 45/0 and
+check-local-advtools 40/0 all still pass.

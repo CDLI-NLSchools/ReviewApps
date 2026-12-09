@@ -3085,8 +3085,43 @@ rep('  var ex=withSeed(_sd,function(){return _plan?composeExam(s.units,s.inds,pk
     '  BIMODAL_OFF=!s.bimodal;\n'
     '  var ex=withSeed(_sd,function(){return _plan?composeExam(s.units,s.inds,pkOn,_plan):composeExam(s.units,s.inds,pkOn);});', count=1)
 # Answer keys: a stripped item's key is the correct option's own text.
+# Both key lines (practice sheet key, exam Section B key) compute
+# their answer through keyAns() (Dec 9, 2026, Jason's report from a
+# local bank): esc(correct option) is right for text and LaTeX
+# options, but an option that IS a figure (an inline SVG, the shape
+# external banks use for "which graph" questions whose options are
+# graphs) printed as hundreds of characters of SVG source. House
+# banks never hit it: their figure questions carry letter options
+# with the panels in q.figure. keyAns keeps the old escaping for
+# text, shows figure elements as figures at key size, strips any
+# other markup to readable text, and falls back to the answer
+# letter alone when nothing readable remains.
 rep('var ans=q.type==="mc"?esc(q.options[q.correct]):(q.type==="num"?fmtAns(q.answer):esc(q.answers[0]));',
-    'var ans=q.answerText?esc(q.answerText):(q.type==="mc"?esc(q.options[q.correct]):(q.type==="num"?fmtAns(q.answer):esc(q.answers[0])));', count=2)
+    'var ans=keyAns(q);', count=2)
+rep('function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}',
+    'function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}\n'
+    'function keyAns(q){\n'
+    '  var raw=null;\n'
+    '  if(q.answerText!=null)raw=q.answerText;\n'
+    '  else if(q.type==="mc"&&q.options&&typeof q.correct==="number")raw=q.options[q.correct];\n'
+    '  if(raw==null)return q.type==="num"?fmtAns(q.answer):esc(q.answers[0]);\n'
+    '  if(typeof raw==="object")raw=(raw&&raw.t!=null)?raw.t:String(raw);\n'
+    '  raw=String(raw);\n'
+    '  if(!/<[a-z!/][^>]*>/i.test(raw))return esc(raw);\n'
+    '  var figs=[];\n'
+    '  var rest=raw.replace(/<svg\\b[\\s\\S]*?<\\/svg\\s*>/gi,function(m){figs.push(m);return " ";})\n'
+    '              .replace(/<img\\b[^>]*>/gi,function(m){figs.push(m);return " ";});\n'
+    '  var txt=rest.replace(/<[^>]*>/g," ").replace(/&nbsp;/gi," ").replace(/\\s+/g," ").trim();\n'
+    '  var out=txt?esc(txt):"";\n'
+    '  for(var i=0;i<figs.length;i++)out+=(out?" ":"")+"<span class=\\"keyfig\\">"+figs[i]+"</span>";\n'
+    '  if(!out&&q.type==="mc"&&typeof q.correct==="number")out="("+"ABCD"[q.correct]+")";\n'
+    '  return out;\n'
+    '}', count=1)
+rep('.fig{margin:8px 0 4px;}',
+    '.fig{margin:8px 0 4px;}\n'
+    '  .keyfig{display:inline-block;vertical-align:middle;}\n'
+    '  .keyfig svg{height:120px!important;width:auto!important;max-width:70mm;}\n'
+    '  .keyfig img{height:120px;width:auto;max-width:70mm;}', count=1)
 # Teacher machinery: raw slots carry the stripped answer text and the
 # self-check flag; stream candidates for a non-mc slot are stripped at
 # the draw, so frozen slots, set codes and number redraws all keep the
@@ -6106,6 +6141,130 @@ rep('  var ct=$("tCopyTeacherBtn");if(ct)ct.addEventListener("click",function(){
     '  var ct=$("tCopyTeacherBtn");if(ct)ct.addEventListener("click",function(){tCopyLink(true,$("tSheetStatus"));});\n  var sb=$("tSheetBsBtn");if(sb)sb.addEventListener("click",function(){exportBrightspace(sheetState.items,$("tSheetStatus"));});', count=1)  # local mode: wire the sheet Brightspace button to the existing exporter
 rep('function bsQuizTitle(){return BS_QUIZ_TITLE+(BS_DL_STAMP?(" ("+BS_DL_STAMP+")"):"");}',
     'function bsQuizTitle(){\n  /* Local registry description as the package title (Dec 9, 2026):\n     on a local course, a set stamped with its registry description\n     (__lregTitle, the same stamp the printed title reads through\n     tRegDocTitle) exports under that description, with the usual\n     dated stamp after it. Hosted exports, and local sets with no\n     stamp, keep the generated title exactly as before. */\n  var base=BS_QUIZ_TITLE;\n  if(window.__LOCAL_COURSE){\n    var lt=(typeof sheetState!=="undefined"&&sheetState&&sheetState.__lregTitle)||(typeof examState!=="undefined"&&examState&&examState.__lregTitle);\n    if(lt)base=String(lt).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");\n  }\n  return base+(BS_DL_STAMP?(" ("+BS_DL_STAMP+")"):"");\n}', count=1)  # local mode: the registry description names the Brightspace package
+# ---------- local print option: multiple choice answer block at the end of Section A (Jason, Dec 9, 2026) ----------
+# Jason supplied a real ExamView-era Math 1201 Test 2 as the model.
+# Its Part I multiple choice questions carry no answer spaces beside
+# them; at the end of Part I, immediately before Part II, a compact
+# block headed "Part I: ANSWER SHEET" carries its own Name line, the
+# instruction "Place your answers from Part I in the following
+# spaces.", and numbered blanks in rows of five for the student to
+# write the letter in. Jason's correction to the first design: the
+# answers do not need a sheet of their own, so there are no bubbles,
+# no forced page break, and no duplicated document title or Date
+# line on the block. The block flows at the end of the multiple
+# choice section, on whatever page that is, and that block is the
+# page schools scan or collect.
+# The option lives on the teacher panels in local mode only
+# (window.__LOCAL_COURSE gates both the checkbox and the renderer,
+# so the hosted paper is unchanged even if a state object somehow
+# carried the flag). Default is off: examState.sepAnsSheet and
+# sheetState.sepAnsSheet start unset. When on:
+#   exam: the Section A instruction points at the spaces at the
+#     end of Section A, the current answer record grid is replaced
+#     by the answer block (Section A heading in the paper's own
+#     naming, Name line only at the main nameline's width, the
+#     sample's instruction, numbered written blanks five to a
+#     row), and Section B follows. With no constructed response
+#     items the Section B heading and its empty note are skipped,
+#     leaving multiple choice plus the block. The answer key is
+#     built separately, exactly as before.
+#   sheet: a mixed set is rendered from a partitioned item list
+#     (multiple choice first, then the rest, each part in its own
+#     original relative order), the block sits between the two
+#     parts, and the key, when included, follows the same rendered
+#     list so its numbers match the paper. A multiple-choice-only
+#     sheet gets the block after its questions; a set with no
+#     multiple choice gets no block and no empty grid.
+# The grid numbers derive from the rendered item list itself
+# (mcAnswerEntries is built by walking the very list the paper
+# renders, in render order), never from a recount of the bank or
+# the settings. The Word download walks the same preview DOM, and
+# the blanks are underscore text inside the table cells, so the
+# block and its blanks reach the .docx with the paper.
+rep('.recGrid{border-collapse:collapse;margin:8px 0 4px;}',
+    '.recGrid{border-collapse:collapse;margin:8px 0 4px;}\n'
+    '  .mcAnswerBlock{margin-top:18px;}\n'
+    '  .mcAnswerBlock .nameline{margin-bottom:8px;}\n'
+    '  .mcAnsGrid{border-collapse:separate;border-spacing:12px 9px;margin:2px 0 6px;}\n'
+    '  .mcAnsGrid td{white-space:nowrap;padding:2px 3px;font-size:1rem;}\n'
+    '  .mcBlank{letter-spacing:-1px;}',
+    count=1)  # answer block styles: compact written blanks, no page-break machinery
+rep('function renderExam(){',
+    '/* Local multiple choice answer block (Dec 9, 2026): the\n'
+    '   end-of-Section-A block modelled on Jason\'s Math 1201\n'
+    '   Test 2 sample. entries are {q,no} pairs taken from the\n'
+    '   rendered item list, so the blank numbers are the paper\'s\n'
+    '   own numbers. Name line only, no Date, no document title:\n'
+    '   the title stays in the paper\'s main header. */\n'
+    'function mcAnswerSheetOn(state){return !!(window.__LOCAL_COURSE&&state&&state.sepAnsSheet);}\n'
+    'function mcAnswerBlock(entries){\n'
+    '  if(!entries||!entries.length)return "";\n'
+    '  var h=\'<div class="mcAnswerBlock"><h2 style="font-size:1.05rem;">\'+L9("Section A: Answer Sheet","Section A : Feuille de réponses")+\'</h2>\';\n'
+    '  h+=\'<div class="nameline"><div>\'+L9("Name:","Nom :")+\'<span></span></div></div>\';\n'
+    '  h+=\'<p style="font-size:.92rem;">\'+L9("Place your answers from Section A in the following spaces.","Inscris tes réponses de la section A dans les espaces suivants.")+\'</p>\';\n'
+    '  h+=\'<table class="mcAnsGrid"><tbody>\';\n'
+    '  for(var r=0;r<entries.length;r+=5){h+=\'<tr>\';for(var c=0;c<5;c++){var ix=r+c;if(ix>=entries.length){h+=\'<td></td>\';continue;}h+=\'<td><b>\'+entries[ix].no+\'.</b> <span class="mcBlank">________</span></td>\';}h+=\'</tr>\';}\n'
+    '  return h+\'</tbody></table></div>\';\n'
+    '}\n'
+    'function renderExam(){',
+    count=1)  # the answer block builder, ahead of the exam renderer
+rep('L9("Answer all questions. In Section A, choose the best answer for each question and record it on the answer record at the end of Section A. In Section B, show all workings in the space provided; marks are shown beside each question.","Réponds à toutes les questions. Dans la section A, choisis la meilleure réponse pour chaque question et inscris-la dans le relevé de réponses à la fin de la section A. Dans la section B, montre tout ton travail dans l\'espace fourni; les points sont indiqués à côté de chaque question.")',
+    '(mcAnswerSheetOn(examState)&&ex.srItems.length?L9("Answer all questions. In Section A, complete each multiple choice item and place the appropriate answer in the spaces provided at the end of Section A. In Section B, show all workings in the space provided; marks are shown beside each question.","Réponds à toutes les questions. Dans la section A, réponds à chaque question à choix multiple et inscris la réponse appropriée dans les espaces fournis à la fin de la section A. Dans la section B, montre tout ton travail dans l\'espace fourni; les points sont indiqués à côté de chaque question."):L9("Answer all questions. In Section A, choose the best answer for each question and record it on the answer record at the end of Section A. In Section B, show all workings in the space provided; marks are shown beside each question.","Réponds à toutes les questions. Dans la section A, choisis la meilleure réponse pour chaque question et inscris-la dans le relevé de réponses à la fin de la section A. Dans la section B, montre tout ton travail dans l\'espace fourni; les points sont indiqués à côté de chaque question."))',
+    count=1)  # exam instruction points at the end-of-Section-A spaces when the option is on
+rep('paper+=\'<h2 style="font-size:1.05rem;">\'+L9("Answer record","Relevé de réponses")+\'</h2><p style="font-size:.92rem;">\'+L9("Circle one letter for each Section A question.","Encercle une lettre pour chaque question de la section A.")+\'</p>\'+recGrid(ex.srItems,false);',
+    'paper+=(mcAnswerSheetOn(examState)?mcAnswerBlock(ex.srItems.map(function(it,ix){return {q:it.q,no:ix+1};})):\'<h2 style="font-size:1.05rem;">\'+L9("Answer record","Relevé de réponses")+\'</h2><p style="font-size:.92rem;">\'+L9("Circle one letter for each Section A question.","Encercle une lettre pour chaque question de la section A.")+\'</p>\'+recGrid(ex.srItems,false));',
+    count=1)  # exam: the answer block replaces the answer record when the option is on
+rep('paper+=\'<h2 style="font-size:1.05rem;">\'+L9("Section B: Constructed Response (","Section B : Réponses construites (")+lv.cr+L9(" marks)"," points)")+\'</h2>\';',
+    'if(!mcAnswerSheetOn(examState)||ex.crItems.length)paper+=\'<h2 style="font-size:1.05rem;">\'+L9("Section B: Constructed Response (","Section B : Réponses construites (")+lv.cr+L9(" marks)"," points)")+\'</h2>\';',
+    count=1)  # exam: no Section B heading on a multiple-choice-only paper with the option on
+rep('if(!ex.crItems.length)paper+=\'<p>\'+L9("No constructed-response questions are available for this selection yet.","Aucune question à réponse construite n\'est disponible pour cette sélection pour le moment.")+\'</p>\';',
+    'if(!ex.crItems.length&&!mcAnswerSheetOn(examState))paper+=\'<p>\'+L9("No constructed-response questions are available for this selection yet.","Aucune question à réponse construite n\'est disponible pour cette sélection pour le moment.")+\'</p>\';',
+    count=1)  # exam: the empty Section B note also stands down with the option on
+rep('  res.items.forEach(function(q,i){\n    var h=Math.round((q._entry.level===3?170:(q.type==="mc"?120:150))*((q.type==="mc")?wsMcF:wsCrF));',
+    '  var sepAnsSheet=mcAnswerSheetOn(sheetState);\n'
+    '  var mcItems=res.items.filter(function(q){return q.type==="mc";});\n'
+    '  var crItems=res.items.filter(function(q){return q.type!=="mc";});\n'
+    '  var renderItems=sepAnsSheet?mcItems.concat(crItems):res.items;\n'
+    '  var mcEntries=[];renderItems.forEach(function(q,ix){if(q.type==="mc")mcEntries.push({q:q,no:ix+1});});\n'
+    '  if(sepAnsSheet&&mcItems.length){\n'
+    '    if(crItems.length)html+=\'<h2 style="font-size:1.05rem;">\'+L9("Section A: Multiple Choice","Section A : Choix multiples")+\'</h2>\';\n'
+    '    html+=\'<p style="font-size:.92rem;">\'+L9("Complete each multiple choice item and place the appropriate answer in the spaces provided at the end of Section A.","Réponds à chaque question à choix multiple et inscris la réponse appropriée dans les espaces fournis à la fin de la section A.")+\'</p>\';\n'
+    '  }\n'
+    '  renderItems.forEach(function(q,i){\n'
+    '    if(sepAnsSheet&&mcItems.length&&crItems.length&&i===mcItems.length)html+=mcAnswerBlock(mcEntries)+\'<h2 style="font-size:1.05rem;">\'+L9("Section B: Constructed Response","Section B : Réponses construites")+\'</h2>\';\n'
+    '    var h=Math.round((q._entry.level===3?170:(q.type==="mc"?120:150))*((q.type==="mc")?wsMcF:wsCrF));',
+    count=1)  # sheet: the rendered list partitions when the option is on, and the block lands between the parts
+rep('  });\n  html+=\'<p style="font-size:.85rem;color:#555;">\'+L9("Spotted a problem with a question on this sheet?',
+    '  });\n'
+    '  if(sepAnsSheet&&mcItems.length&&!crItems.length)html+=mcAnswerBlock(mcEntries);\n'
+    '  html+=\'<p style="font-size:.85rem;color:#555;">\'+L9("Spotted a problem with a question on this sheet?',
+    count=1)  # sheet: a multiple-choice-only sheet gets its block after the questions
+rep('  res.items.forEach(function(q,i){\n    var ans=keyAns(q);',
+    '  renderItems.forEach(function(q,i){\n    var ans=keyAns(q);',
+    count=1)  # sheet: the key follows the rendered list, so its numbers match the paper
+rep('+\'<p class="hint" id="tPanelNote" hidden>Free text editing is on for this paper, so the question controls are paused. Make a new paper to use them again.</p>\'',
+    '+\'<p class="hint" id="tPanelNote" hidden>Free text editing is on for this paper, so the question controls are paused. Make a new paper to use them again.</p>\'\n'
+    '   +(window.__LOCAL_COURSE?\'<p class="hint"><label><input type="checkbox" id="tSepAnsChk"\'+(examState.sepAnsSheet?" checked":"")+\'> \'+L9("Multiple choice answers on an answer sheet at the end of Section A","Réponses aux questions à choix multiple sur une feuille de réponses à la fin de la section A")+\'</label></p>\':"")',
+    count=1)  # exam panel: the local print option, default off
+rep('+\'<p class="hint" id="tPanelNote" hidden>Free text editing is on for this sheet, so the question controls are paused. Make a new sheet to use them again.</p>\'',
+    '+\'<p class="hint" id="tPanelNote" hidden>Free text editing is on for this sheet, so the question controls are paused. Make a new sheet to use them again.</p>\'\n'
+    '   +(window.__LOCAL_COURSE?\'<p class="hint"><label><input type="checkbox" id="tSheetSepAnsChk"\'+(sheetState.sepAnsSheet?" checked":"")+\'> \'+L9("Multiple choice answers on an answer sheet at the end of Section A","Réponses aux questions à choix multiple sur une feuille de réponses à la fin de la section A")+\'</label></p>\':"")',
+    count=1)  # sheet panel: the local print option, default off
+rep('  var bs=$("tBsBtn");if(bs)bs.addEventListener("click",function(){\n    var items=examState.ex.srItems.map(function(it){return it.q;}).concat(examState.ex.crItems.map(function(it){return it.q;}));\n    exportBrightspace(items,$("tExamStatus"));});',
+    '  var bs=$("tBsBtn");if(bs)bs.addEventListener("click",function(){\n    var items=examState.ex.srItems.map(function(it){return it.q;}).concat(examState.ex.crItems.map(function(it){return it.q;}));\n    exportBrightspace(items,$("tExamStatus"));});\n'
+    '  var sa=$("tSepAnsChk");if(sa)sa.addEventListener("change",function(){examState.sepAnsSheet=!!sa.checked;renderExam();});',
+    count=1)  # exam panel: wire the print option
+rep('  var sb=$("tSheetBsBtn");if(sb)sb.addEventListener("click",function(){exportBrightspace(sheetState.items,$("tSheetStatus"));});',
+    '  var sb=$("tSheetBsBtn");if(sb)sb.addEventListener("click",function(){exportBrightspace(sheetState.items,$("tSheetStatus"));});\n'
+    '  var sa2=$("tSheetSepAnsChk");if(sa2)sa2.addEventListener("change",function(){sheetState.sepAnsSheet=!!sa2.checked;renderSheet();});',
+    count=1)  # sheet panel: wire the print option
+rep('    single:!!examState.single,wsCrF:examState.wsCrF,scope:examState.scope,title:examState.title,\n    s:examState.s,short:!!ex.short,elapsed:Date.now()-(examState.t0||Date.now())};',
+    '    single:!!examState.single,wsCrF:examState.wsCrF,scope:examState.scope,title:examState.title,sepAns:!!examState.sepAnsSheet,\n    s:examState.s,short:!!ex.short,elapsed:Date.now()-(examState.t0||Date.now())};',
+    count=1)  # the interrupted-set resume capture carries the print option
+rep('  examState={ex:exO,s:b.s||settings(),single:!!b.single,wsCrF:(typeof b.wsCrF==="number")?b.wsCrF:2.3,scope:b.scope||"",title:b.title||"",t0:Date.now()-((b.elapsed)||0)};',
+    '  examState={ex:exO,s:b.s||settings(),single:!!b.single,wsCrF:(typeof b.wsCrF==="number")?b.wsCrF:2.3,scope:b.scope||"",title:b.title||"",sepAnsSheet:!!b.sepAns,t0:Date.now()-((b.elapsed)||0)};',
+    count=1)  # the interrupted-set resume rebuild restores the print option
+
 # ---------- em dash sweep (Jason's global rule: no em dashes anywhere) ----------
 # The chassis carries six UI strings with a \u2014 escape; convert them in the
 # built shell so the unified app ships clean. Label separators become colons,
