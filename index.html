@@ -146,6 +146,7 @@
   .codebox .codehint{font-size:.78rem;color:#444;line-height:1.35;margin-top:4px;}
   .codeteach{margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#f4f7fb;font-size:.95rem;}
   .nameline span{border-bottom:1px solid #444;padding:0 90px 2px 6px;}
+  .nameline div:first-child span{padding-right:205px;}
   @media print{
     #app{display:none !important;}
     #printArea{display:block !important;}
@@ -8315,7 +8316,7 @@ function renderExam(){
   paper+='<h2 style="font-size:1.05rem;">'+L9("Section B: Constructed Response (","Section B : Réponses construites (")+lv.cr+L9(" marks)"," points)")+'</h2>';
   if(!ex.crItems.length)paper+='<p>'+L9("No constructed-response questions are available for this selection yet.","Aucune question à réponse construite n'est disponible pour cette sélection pour le moment.")+'</p>';
   ex.crItems.forEach(function(it){n++;var q=it.q;
-    paper+='<div class="pq"><div class="qline"><b>'+n+'.</b> <span style="font-size:.85rem;color:#555;">('+it.marks+L9(" marks"," points")+'</span> <span class="prompt">'+stepHTML(q.prompt)+'</span></div>';
+    paper+='<div class="pq"><div class="qline"><b>'+n+'.</b> <span style="font-size:.85rem;color:#555;">('+it.marks+L9(" marks)"," points)")+'</span> <span class="prompt">'+stepHTML(q.prompt)+'</span></div>';
     if(q.figure)paper+='<div class="fig">'+q.figure+'</div>';
     var h=Math.max(80,Math.round(it.marks*62*wsCrF));if(wsCrF>0)paper+=wsBox(h);
     paper+='</div>';});
@@ -8326,7 +8327,7 @@ function renderExam(){
   key+='<h2 style="font-size:1.05rem;">'+L9("Section B: worked solutions","Section B : solutions détaillées")+'</h2>';
   var m=ex.srItems.length;
   ex.crItems.forEach(function(it){m++;var q=it.q;var ans=q.answerText?esc(q.answerText):(q.type==="mc"?esc(q.options[q.correct]):(q.type==="num"?fmtAns(q.answer):esc(q.answers[0])));
-    key+='<div class="solp"><p><b>'+m+'.</b> '+L9("Answer: ","Réponse : ")+'<b>'+ans+'</b> ('+it.marks+L9(" marks"," points")+'</p><div style="line-height:1.5;font-size:.92rem;">'+stepHTML(q.solution)+'</div></div>';});
+    key+='<div class="solp"><p><b>'+m+'.</b> '+L9("Answer: ","Réponse : ")+'<b>'+ans+'</b> ('+it.marks+L9(" marks)"," points)")+'</p><div style="line-height:1.5;font-size:.92rem;">'+stepHTML(q.solution)+'</div></div>';});
   key+='<h2 style="font-size:1.05rem;">'+L9("Appendix: Section A worked solutions","Annexe : solutions détaillées de la section A")+'</h2><div class="solAppendix">';
   ex.srItems.forEach(function(it,ix){var q=it.q;key+='<div class="solp"><div class="qline"><b>'+(ix+1)+'.</b> <b>('+"ABCD"[q.correct]+')</b> '+stepHTML(q.solution)+'</div></div>';});
   key+='</div>';
