@@ -5940,6 +5940,139 @@ rep('  var _m=(new URLSearchParams(window.__QPAYLOAD||location.search).get("mode
 rep('    if(m==="sheet"||m==="worksheet")startSheet();else if(m==="exam")startExam();else startOnline();',
     '    if(window.__LOCAL_COURSE&&!TEACHER&&(m==="sheet"||m==="worksheet"||m==="exam"))tLocalPracticeOff();else if(m==="sheet"||m==="worksheet")startSheet();else if(m==="exam")startExam();else startOnline();', count=1)  # local mode: no fresh compose after a refused set address (code-open boot)
 
+# ---------- teacher panel question rows: two fixed button rows (Jason, Dec 9, 2026) ----------
+# In the exam and sheet teacher panels, each question row printed its
+# meta line (number, type, unit, indicators, level, entry id) and then
+# ran the per-question buttons inline after it, so whether the first
+# buttons fit or wrapped depended on the meta text's length and the
+# toolbar looked different on every question. The buttons now sit in
+# two block containers of their own under the meta line: row 1 is New
+# numbers, Another version, Replace (random), Pick from bank, Remove
+# (the exam row's Choices on/off flip button, when it renders, stays
+# at the end of row 1: it is not a move control), and row 2 is the
+# four move buttons only, always starting on a fresh row. Row 1 may
+# still wrap inside its own container on a narrow screen; the break
+# before the move buttons never moves. The online teacher strip
+# (tctlHtml) already renders its buttons inside its own block div
+# after the question and has no meta line, so it is untouched. These
+# reps run after the Another version and flip button reps above, so
+# the strings below are the built forms at this point.
+rep('.tlist .tid{color:#555;font-size:.85rem;}',
+    '.tlist .tid{color:#555;font-size:.85rem;}\n  .tlist .tbtns{margin-top:2px;}', count=1)  # spacing for the two button row containers
+rep('<span class="tid">\'+e.id+\'</span> <button type="button" class="alt" data-tnew="\'+i+\'">',
+    '<span class="tid">\'+e.id+\'</span><div class="tbtns"><button type="button" class="alt" data-tnew="\'+i+\'">', count=1)  # sheet row: button row 1 opens under the meta line
+rep('data-trem="\'+i+\'">Remove</button>\'+tMoveHtml(i,i,sheetState.items.length)+tQPromptHtml(q)',
+    'data-trem="\'+i+\'">Remove</button></div><div class="tbtns">\'+tMoveHtml(i,i,sheetState.items.length)+\'</div>\'+tQPromptHtml(q)', count=1)  # sheet row: row 1 closes, the move buttons get their own row
+rep('<span class="tid">\'+e.id+\'</span> <button type="button" class="alt" data-tnew="\'+section+":"+i+\'">',
+    '<span class="tid">\'+e.id+\'</span><div class="tbtns"><button type="button" class="alt" data-tnew="\'+section+":"+i+\'">', count=1)  # exam row: button row 1 opens under the meta line
+rep('data-trem="\'+section+":"+i+\'">Remove</button>\'+tFlipHtml(section,it,i)+tMoveHtml(section+":"+i,i,section==="sr"?ex.srItems.length:ex.crItems.length)+tQPromptHtml(q)',
+    'data-trem="\'+section+":"+i+\'">Remove</button>\'+tFlipHtml(section,it,i)+\'</div><div class="tbtns">\'+tMoveHtml(section+":"+i,i,section==="sr"?ex.srItems.length:ex.crItems.length)+\'</div>\'+tQPromptHtml(q)', count=1)  # exam row: row 1 closes after the flip button, the move buttons get their own row
+
+# ---------- teacher button availability: grey out what cannot act (Jason, Dec 9, 2026) ----------
+# New numbers and Another version carry the disabled attribute (the
+# same treatment as the move buttons) on a question they cannot
+# change. The probe, tBtnAvail, deals the entry through the same
+# seeded stream the two actions walk (tStreamWalk), over the
+# same full stream the actions search, and mirrors each action's own
+# acceptance rule: a candidate whose canonQ differs from the
+# current question's means another version exists, which is what
+# tAnotherVersion searches for; New numbers can act only when a
+# candidate ALSO shares the current question's shape signature
+# (tShapeSig, the digit-masked prompt and options), which is what
+# tNumbersOnly requires. The shape condition matters: a fixed
+# variant set (the -var entries) deals different questions whose
+# shapes all differ, so Another version can act there but New
+# numbers cannot, and an earlier content-only probe wrongly left
+# New numbers live on those entries (found in the Dec 9 recovery
+# verification, fixed the same day). The verdict is cached per
+# entry and question type for the session, so an entry is probed
+# once, not once per render, and a probe error leaves both
+# buttons enabled, as before. The reps below run after the
+# Another version, flip and two-row reps, so the button strings
+# are the built forms at this point.
+rep('/* After a bank pick, take the teacher back to the slot they were working',
+    '/* Per-question button availability (Jason, Dec 9, 2026):\n'
+    '   tBtnAvail greys out New numbers and Another version on a\n'
+    '   question they cannot change. The probe deals the entry\n'
+    '   through the same seeded stream the actions walk, capped at\n'
+    '   250 type-matching candidates, and mirrors each action\'s own\n'
+    '   rule: a different canonQ means another version exists (what\n'
+    '   tAnotherVersion searches for); New numbers can act only\n'
+    '   when a candidate also shares the current question\'s shape\n'
+    '   signature (what tNumbersOnly requires), so a fixed variant\n'
+    '   set, whose deals all differ in shape, keeps Another version\n'
+    '   live and New numbers greyed. Verdicts cache per entry and\n'
+    '   question type for the session. */\n'
+    'var _tAvailCache={};\n'
+    'function tBtnAvail(e,q){\n'
+    '  if(!e||!q||typeof tStreamWalk!=="function")return {nn:true,ver:true};\n'
+    '  var key=e.id+"|"+q.type;\n'
+    '  if(_tAvailCache[key])return _tAvailCache[key];\n'
+    '  var curCanon=canonQ(q),curShape=(typeof tShapeSig==="function")?tShapeSig(q):null,matched=0,res={nn:false,ver:false};\n'
+    '  try{\n'
+    '    tStreamWalk(e,q.type,(typeof T!=="undefined"&&T)?T.salt:"",function(cand){\n'
+    '      if(cand.type!==q.type)return true;\n'
+    '      matched++;\n'
+    '      if(canonQ(cand)!==curCanon){\n'
+    '        res.ver=true;\n'
+    '        if(!res.nn&&(curShape===null||tShapeSig(cand)===curShape))res.nn=true;\n'
+    '      }\n'
+    '      return !(res.ver&&res.nn)&&matched<3025;\n'
+    '    });\n'
+    '  }catch(err){res={nn:true,ver:true};}\n'
+    '  _tAvailCache[key]=res;\n'
+    '  return res;\n'
+    '}\n'
+    '/* After a bank pick, take the teacher back to the slot they were working', count=1)  # button availability probe, ahead of the return-to-slot comment
+rep('function tctlHtml(i){\n  if(!TEACHER||!T||T.view!=="online")return "";',
+    'function tctlHtml(i){\n  if(!TEACHER||!T||T.view!=="online")return "";\n  var cq=current[i],av=cq?tBtnAvail(cq._entry,cq):{nn:true,ver:true};', count=1)  # online strip: probe the question's entry
+rep('<span class="tlab">Teacher:</span><button type="button" class="alt" data-tnew="\'+i+\'">New numbers</button><button type="button" class="alt" data-tver="\'+i+\'">Another version</button>',
+    '<span class="tlab">Teacher:</span><button type="button" class="alt" data-tnew="\'+i+\'"\'+(av.nn?"":" disabled")+\'>New numbers</button><button type="button" class="alt" data-tver="\'+i+\'"\'+(av.ver?"":" disabled")+\'>Another version</button>', count=1)  # online strip: disabled state on New numbers and Another version
+rep('function row(q,i){var e=q._entry;',
+    'function row(q,i){var e=q._entry;var av=tBtnAvail(e,q);', count=1)  # sheet row: probe the question's entry
+rep('<div class="tbtns"><button type="button" class="alt" data-tnew="\'+i+\'">New numbers</button><button type="button" class="alt" data-tver="\'+i+\'">Another version</button>',
+    '<div class="tbtns"><button type="button" class="alt" data-tnew="\'+i+\'"\'+(av.nn?"":" disabled")+\'>New numbers</button><button type="button" class="alt" data-tver="\'+i+\'"\'+(av.ver?"":" disabled")+\'>Another version</button>', count=1)  # sheet row: disabled state on New numbers and Another version
+rep('  function row(section,it,i){\n    var q=it.q,e=q._entry;',
+    '  function row(section,it,i){\n    var q=it.q,e=q._entry;var av=tBtnAvail(e,q);', count=1)  # exam row: probe the question's entry
+rep('<div class="tbtns"><button type="button" class="alt" data-tnew="\'+section+":"+i+\'">New numbers</button><button type="button" class="alt" data-tver="\'+section+":"+i+\'">Another version</button>',
+    '<div class="tbtns"><button type="button" class="alt" data-tnew="\'+section+":"+i+\'"\'+(av.nn?"":" disabled")+\'>New numbers</button><button type="button" class="alt" data-tver="\'+section+":"+i+\'"\'+(av.ver?"":" disabled")+\'>Another version</button>', count=1)  # exam row: disabled state on New numbers and Another version
+
+# ---------- local registry: dark panel and description title (Jason, Dec 9, 2026) ----------
+# Two follow-ons from Jason's live testing of the local build.
+# (1) The local set registry panel carries the shell's .codeteach
+# class, whose background is the hard-coded pale #f4f7fb; the Part 2
+# dark block above took .tctl, .tbar and .tpanel to var(--card) but
+# missed .codeteach, so in the dark theme the panel stayed
+# near-white while its heading inherited the dark theme's
+# near-white ink, and the app's dark-styled inputs sat dark inside
+# it. .codeteach joins the same dark group here; light is untouched.
+# (2) A set saved to the local registry, or opened from it, carries
+# the registry description as its printed title: the registry
+# stamps the description on the set's own state (__lregTitle) and
+# the sheet and exam title lines read it through tRegDocTitle.
+# The stamp lives on the state object, so it persists across edits
+# of that set, and a freshly composed set, which gets a fresh
+# state, keeps its generated title. Hosted sets never carry it.
+rep('html[data-a11y-theme="dark"] .tpanel{background:var(--card);}',
+    'html[data-a11y-theme="dark"] .tpanel,html[data-a11y-theme="dark"] .codeteach{background:var(--card);}', count=1)  # the codeteach bar and registry panel follow the dark theme like the teacher panels
+rep('function renderSheet(){',
+    '/* Registry description as the printed title (Dec 9, 2026):\n'
+    '   the local-folder registry stamps its description on the\n'
+    '   set state (__lregTitle) when a set is opened from the\n'
+    '   registry or saved to it, and the sheet and exam title\n'
+    '   lines read it through here. Sets without the stamp get\n'
+    '   their generated title, exactly as before. */\n'
+    'function tRegDocTitle(state,dflt){\n'
+    '  var t=state&&state.__lregTitle;\n'
+    '  if(!t)return dflt;\n'
+    '  return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");\n'
+    '}\n'
+    'function renderSheet(){', count=1)  # printed-title helper ahead of the sheet renderer
+rep('<h1 style="font-size:1.3rem;">\'+(window.__COURSE?window.__COURSE.shortName:"Course")+L9(": Practice Sheet"," : Feuille de pratique")+\'</h1><p>\'',
+    '<h1 style="font-size:1.3rem;">\'+tRegDocTitle(sheetState,(window.__COURSE?window.__COURSE.shortName:"Course")+L9(": Practice Sheet"," : Feuille de pratique"))+\'</h1><p>\'', count=1)  # sheet title line reads the registry stamp
+rep('<h1 style="font-size:1.3rem;">\'+title+\'</h1><p>\'',
+    '<h1 style="font-size:1.3rem;">\'+tRegDocTitle(examState,title)+\'</h1><p>\'', count=1)  # exam title line reads the registry stamp
+
 # ---------- em dash sweep (Jason's global rule: no em dashes anywhere) ----------
 # The chassis carries six UI strings with a \u2014 escape; convert them in the
 # built shell so the unified app ships clean. Label separators become colons,

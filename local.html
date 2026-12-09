@@ -100,6 +100,7 @@
   .tlist{margin:6px 0 10px;padding-left:22px;font-size:.92rem;line-height:1.5;}
   .tlist li{margin:6px 0;}
   .tlist .tid{color:#555;font-size:.85rem;}
+  .tlist .tbtns{margin-top:2px;}
   .tqstatus{display:block;margin-top:4px;font-weight:600;}
   .tqprompt{margin:4px 0 2px;}
   .tqprompt .opts{color:#333;font-size:.9rem;}
@@ -250,7 +251,7 @@
   html[data-a11y-theme="dark"] .tpick{background:var(--card);}
   html[data-a11y-theme="dark"] .tpick button{background:var(--card);}
   html[data-a11y-theme="dark"] .tpick .tsamp{color:#b9c6cc;}
-  html[data-a11y-theme="dark"] .tctl,html[data-a11y-theme="dark"] .tbar,html[data-a11y-theme="dark"] .tpanel{background:var(--card);}
+  html[data-a11y-theme="dark"] .tctl,html[data-a11y-theme="dark"] .tbar,html[data-a11y-theme="dark"] .tpanel,html[data-a11y-theme="dark"] .codeteach{background:var(--card);}
   html[data-a11y-theme="dark"] .tqprompt .opts{color:#b9c6cc;}
   html[data-a11y-theme="dark"] .tlist .tid{color:#b9c6cc;}
   html[data-a11y-theme="dark"] #teacherNote a{color:#5eead4;}
@@ -4718,6 +4719,38 @@ function tAnotherVersion(e,curQ,wantType,avoid,salt){
   }
   return null;
 }
+/* Per-question button availability (Jason, Dec 9, 2026):
+   tBtnAvail greys out New numbers and Another version on a
+   question they cannot change. The probe deals the entry
+   through the same seeded stream the actions walk, capped at
+   250 type-matching candidates, and mirrors each action's own
+   rule: a different canonQ means another version exists (what
+   tAnotherVersion searches for); New numbers can act only
+   when a candidate also shares the current question's shape
+   signature (what tNumbersOnly requires), so a fixed variant
+   set, whose deals all differ in shape, keeps Another version
+   live and New numbers greyed. Verdicts cache per entry and
+   question type for the session. */
+var _tAvailCache={};
+function tBtnAvail(e,q){
+  if(!e||!q||typeof tStreamWalk!=="function")return {nn:true,ver:true};
+  var key=e.id+"|"+q.type;
+  if(_tAvailCache[key])return _tAvailCache[key];
+  var curCanon=canonQ(q),curShape=(typeof tShapeSig==="function")?tShapeSig(q):null,matched=0,res={nn:false,ver:false};
+  try{
+    tStreamWalk(e,q.type,(typeof T!=="undefined"&&T)?T.salt:"",function(cand){
+      if(cand.type!==q.type)return true;
+      matched++;
+      if(canonQ(cand)!==curCanon){
+        res.ver=true;
+        if(!res.nn&&(curShape===null||tShapeSig(cand)===curShape))res.nn=true;
+      }
+      return !(res.ver&&res.nn)&&matched<3025;
+    });
+  }catch(err){res={nn:true,ver:true};}
+  _tAvailCache[key]=res;
+  return res;
+}
 /* After a bank pick, take the teacher back to the slot they were working
    on (Jason, Nov 11, 2026): the picker sits away from the question, below
    the set in the online view and at the foot of the panel in the exam and
@@ -6163,7 +6196,8 @@ function tQPromptHtml(q){
 }
 function tctlHtml(i){
   if(!TEACHER||!T||T.view!=="online")return "";
-  return '<div class="tctl"><span class="tlab">Teacher:</span><button type="button" class="alt" data-tnew="'+i+'">New numbers</button><button type="button" class="alt" data-tver="'+i+'">Another version</button><button type="button" class="alt" data-tswap="'+i+'">Replace (random)</button><button type="button" class="alt" data-tpick="'+i+'">Pick from bank</button><button type="button" class="alt" data-trem="'+i+'">Remove</button>'+tMoveHtml(i,i,current.length)+'<span class="hint tqstatus" data-tqstatus="'+i+'" role="status"></span></div>';
+  var cq=current[i],av=cq?tBtnAvail(cq._entry,cq):{nn:true,ver:true};
+  return '<div class="tctl"><span class="tlab">Teacher:</span><button type="button" class="alt" data-tnew="'+i+'"'+(av.nn?"":" disabled")+'>New numbers</button><button type="button" class="alt" data-tver="'+i+'"'+(av.ver?"":" disabled")+'>Another version</button><button type="button" class="alt" data-tswap="'+i+'">Replace (random)</button><button type="button" class="alt" data-tpick="'+i+'">Pick from bank</button><button type="button" class="alt" data-trem="'+i+'">Remove</button>'+tMoveHtml(i,i,current.length)+'<span class="hint tqstatus" data-tqstatus="'+i+'" role="status"></span></div>';
 }
 function tBarHtml(){
   if(!TEACHER||!T||T.view!=="online")return "";
@@ -6281,8 +6315,8 @@ function tExamPanelHtml(){
   if(!TEACHER||!T||T.view!=="exam"||!examState)return "";
   var ex=examState.ex;
   function row(section,it,i){
-    var q=it.q,e=q._entry;
-    return '<li><b>'+(section==="sr"?"A":"B")+(i+1)+".</b> Unit "+e.unit+" \u00B7 "+e.indicators.join(", ")+" \u00B7 Level "+e.level+(section==="cr"?(" \u00B7 "+it.marks+" marks"):"")+' <span class="tid">'+e.id+'</span> <button type="button" class="alt" data-tnew="'+section+":"+i+'">New numbers</button><button type="button" class="alt" data-tver="'+section+":"+i+'">Another version</button><button type="button" class="alt" data-tswap="'+section+":"+i+'">Replace (random)</button><button type="button" class="alt" data-tpick="'+section+":"+i+'">Pick from bank</button><button type="button" class="alt" data-trem="'+section+":"+i+'">Remove</button>'+tFlipHtml(section,it,i)+tMoveHtml(section+":"+i,i,section==="sr"?ex.srItems.length:ex.crItems.length)+tQPromptHtml(q)+'<span class="hint tqstatus" data-tqstatus="'+section+":"+i+'" role="status"></span></li>';
+    var q=it.q,e=q._entry;var av=tBtnAvail(e,q);
+    return '<li><b>'+(section==="sr"?"A":"B")+(i+1)+".</b> Unit "+e.unit+" \u00B7 "+e.indicators.join(", ")+" \u00B7 Level "+e.level+(section==="cr"?(" \u00B7 "+it.marks+" marks"):"")+' <span class="tid">'+e.id+'</span><div class="tbtns"><button type="button" class="alt" data-tnew="'+section+":"+i+'"'+(av.nn?"":" disabled")+'>New numbers</button><button type="button" class="alt" data-tver="'+section+":"+i+'"'+(av.ver?"":" disabled")+'>Another version</button><button type="button" class="alt" data-tswap="'+section+":"+i+'">Replace (random)</button><button type="button" class="alt" data-tpick="'+section+":"+i+'">Pick from bank</button><button type="button" class="alt" data-trem="'+section+":"+i+'">Remove</button>'+tFlipHtml(section,it,i)+'</div><div class="tbtns">'+tMoveHtml(section+":"+i,i,section==="sr"?ex.srItems.length:ex.crItems.length)+'</div>'+tQPromptHtml(q)+'<span class="hint tqstatus" data-tqstatus="'+section+":"+i+'" role="status"></span></li>';
   }
   return '<div class="tpanel" id="tExamPanel"><b>Teacher tools: edit this paper</b>'
    +'<p class="hint">Changes update the paper, the answer key and the totals at once. These controls and the free text editor (Edit the exam) are alternatives: once free text editing is on, the question controls, set links and the Brightspace download pause for this paper, because they work from the question set rather than edited text. Print, Word and Copy below always use the paper exactly as shown.</p>'
@@ -6391,8 +6425,8 @@ function tAddExamEntry(section,id,pickedQ){
 /* ---- practice sheet ---- */
 function tSheetPanelHtml(){
   if(!TEACHER||!T||T.view!=="sheet"||!sheetState)return "";
-  function row(q,i){var e=q._entry;
-    return '<li><b>'+(i+1)+'.</b> '+(q.type==="mc"?"Multiple choice":"Constructed response")+" \u00B7 Unit "+e.unit+" \u00B7 "+e.indicators.join(", ")+" \u00B7 Level "+e.level+' <span class="tid">'+e.id+'</span> <button type="button" class="alt" data-tnew="'+i+'">New numbers</button><button type="button" class="alt" data-tver="'+i+'">Another version</button><button type="button" class="alt" data-tswap="'+i+'">Replace (random)</button><button type="button" class="alt" data-tpick="'+i+'">Pick from bank</button><button type="button" class="alt" data-trem="'+i+'">Remove</button>'+tMoveHtml(i,i,sheetState.items.length)+tQPromptHtml(q)+'<span class="hint tqstatus" data-tqstatus="'+i+'" role="status"></span></li>';}
+  function row(q,i){var e=q._entry;var av=tBtnAvail(e,q);
+    return '<li><b>'+(i+1)+'.</b> '+(q.type==="mc"?"Multiple choice":"Constructed response")+" \u00B7 Unit "+e.unit+" \u00B7 "+e.indicators.join(", ")+" \u00B7 Level "+e.level+' <span class="tid">'+e.id+'</span><div class="tbtns"><button type="button" class="alt" data-tnew="'+i+'"'+(av.nn?"":" disabled")+'>New numbers</button><button type="button" class="alt" data-tver="'+i+'"'+(av.ver?"":" disabled")+'>Another version</button><button type="button" class="alt" data-tswap="'+i+'">Replace (random)</button><button type="button" class="alt" data-tpick="'+i+'">Pick from bank</button><button type="button" class="alt" data-trem="'+i+'">Remove</button></div><div class="tbtns">'+tMoveHtml(i,i,sheetState.items.length)+'</div>'+tQPromptHtml(q)+'<span class="hint tqstatus" data-tqstatus="'+i+'" role="status"></span></li>';}
   return '<div class="tpanel" id="tSheetPanel"><b>Teacher tools: edit this sheet</b>'
    +'<p class="hint">Changes update the sheet and its answer key at once. These controls and the free text editor (Edit the sheet) are alternatives: once free text editing is on, the question controls and set links pause for this sheet, because they work from the question set rather than edited text. Print, Word and Copy below always use the sheet exactly as shown.</p>'
    +'<p class="hint" id="tPanelNote" hidden>Free text editing is on for this sheet, so the question controls are paused. Make a new sheet to use them again.</p>'
@@ -8379,7 +8413,7 @@ function renderExam(){
   var ex=examState.ex,s=examState.s,single=examState.single,wsCrF=examState.wsCrF,scope=examState.scope,title=examState.title;
   var lv=examLive(ex);
   var paper=tPrintCodeBlock("exam")+'<div class="sheetbrand"><img src="cdli-logo.svg" alt="CDLI"></div><div class="nameline"><div>'+L9("Name:","Nom :")+'<span></span></div><div>'+L9("Date:","Date :")+'<span></span></div></div>';
-  paper+='<h1 style="font-size:1.3rem;">'+title+'</h1><p>'+scope+' \u00B7 '+L9("Total marks: ","Total des points : ")+lv.total+'</p>';
+  paper+='<h1 style="font-size:1.3rem;">'+tRegDocTitle(examState,title)+'</h1><p>'+scope+' \u00B7 '+L9("Total marks: ","Total des points : ")+lv.total+'</p>';
   if(examState.testScope&&ex.short)paper+='<p style="font-size:.92rem;">'+testShortLine(ex)+'</p>';
   paper+='<p style="font-size:.92rem;">'+L9("Answer all questions. In Section A, choose the best answer for each question and record it on the answer record at the end of Section A. In Section B, show all workings in the space provided; marks are shown beside each question.","Réponds à toutes les questions. Dans la section A, choisis la meilleure réponse pour chaque question et inscris-la dans le relevé de réponses à la fin de la section A. Dans la section B, montre tout ton travail dans l'espace fourni; les points sont indiqués à côté de chaque question.")+'</p>';
   var n=0;
@@ -8452,6 +8486,17 @@ function startSheet(){
   tPrintFreezeStart("sheet");
   renderSheet();
 }
+/* Registry description as the printed title (Dec 9, 2026):
+   the local-folder registry stamps its description on the
+   set state (__lregTitle) when a set is opened from the
+   registry or saved to it, and the sheet and exam title
+   lines read it through here. Sets without the stamp get
+   their generated title, exactly as before. */
+function tRegDocTitle(state,dflt){
+  var t=state&&state.__lregTitle;
+  if(!t)return dflt;
+  return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
 function renderSheet(){
   var s=sheetState.s;var res={items:sheetState.items,thin:sheetState.thin};
   var unitNames=s.units.map(function(u){return L9("Unit ","Unité ")+u;}).join(", ");
@@ -8459,7 +8504,7 @@ function renderSheet(){
   var html=tPrintCodeBlock("sheet")+'<div class="sheetbrand"><img src="cdli-logo.svg" alt="CDLI"></div><div class="nameline"><div>'+L9("Name:","Nom :")+'<span></span></div><div>'+L9("Date:","Date :")+'<span></span></div></div>';
   var wsMcF=(typeof s.wsMc==="number"&&!isNaN(s.wsMc))?s.wsMc:0;
   var wsCrF=(typeof s.wsCr==="number"&&!isNaN(s.wsCr))?s.wsCr:2.3;
-  html+='<h1 style="font-size:1.3rem;">'+(window.__COURSE?window.__COURSE.shortName:"Course")+L9(": Practice Sheet"," : Feuille de pratique")+'</h1><p>'+unitNames+(s.inds.length?(" \u00B7 "+L9("Indicators: ","Notions : ")+s.inds.join(", ")):"")+' \u00B7 '+res.items.length+' questions \u00B7 '+((wsMcF>0||wsCrF>0)?((window.__COURSE&&window.__COURSE.sheetWork&&window.__COURSE.sheetWork[0])||'Show all workings in the space provided.'):((window.__COURSE&&window.__COURSE.sheetWork&&window.__COURSE.sheetWork[1])||'Show all workings on your own paper.'))+'</p>';
+  html+='<h1 style="font-size:1.3rem;">'+tRegDocTitle(sheetState,(window.__COURSE?window.__COURSE.shortName:"Course")+L9(": Practice Sheet"," : Feuille de pratique"))+'</h1><p>'+unitNames+(s.inds.length?(" \u00B7 "+L9("Indicators: ","Notions : ")+s.inds.join(", ")):"")+' \u00B7 '+res.items.length+' questions \u00B7 '+((wsMcF>0||wsCrF>0)?((window.__COURSE&&window.__COURSE.sheetWork&&window.__COURSE.sheetWork[0])||'Show all workings in the space provided.'):((window.__COURSE&&window.__COURSE.sheetWork&&window.__COURSE.sheetWork[1])||'Show all workings on your own paper.'))+'</p>';
   res.items.forEach(function(q,i){
     var h=Math.round((q._entry.level===3?170:(q.type==="mc"?120:150))*((q.type==="mc")?wsMcF:wsCrF));
     html+='<div class="pq"><div class="qline"><b>'+(i+1)+'.</b> <span style="font-size:.8rem;color:#555;">('+L9("Unit ","Unité ")+q._entry.unit+' \u00B7 '+L9("Level ","Niveau ")+q._entry.level+')</span> <span class="prompt">'+stepHTML(q.prompt)+'</span></div>';
@@ -11035,7 +11080,31 @@ if(window.__NOCOURSE){(function(){
       if(typeof T==="undefined"||!T)return false;
       return T.view==="exam"||T.view==="sheet";
     }
-    function status(t){if(panel){var st=panel.querySelector("#lregStatus");if(st)st.textContent=t;}}
+    var pendingStatus="";
+    var lastLoaded=null;
+    function status(t){pendingStatus=t;if(panel){var st=panel.querySelector("#lregStatus");if(st)st.textContent=t;}}
+    /* The registry description becomes the printed title of the
+       set it belongs to (Jason, Dec 9, 2026): stamp it on the
+       set's own state, where the shell's sheet and exam title
+       lines read it (tRegDocTitle), and re-render so the paper
+       on screen and in the print area carries it at once. The
+       stamp lives on the state object, so it persists across
+       edits of this set; a freshly composed set gets a fresh
+       state and keeps its generated title. Applying the
+       description already stamped is a no-op, which also keeps
+       the opened-from-registry lookup in buildPanel from looping
+       through its own re-render. The re-render rebuilds this
+       panel; buildPanel restores its list, notes and status from
+       lastLoaded and pendingStatus. */
+    function applyRegTitle(desc){
+      if(!desc||typeof T==="undefined"||!T)return;
+      var st=null,render=null;
+      if(T.view==="sheet"&&typeof sheetState!=="undefined"&&sheetState&&typeof renderSheet==="function"){st=sheetState;render=renderSheet;}
+      else if(T.view==="exam"&&typeof examState!=="undefined"&&examState&&typeof renderExam==="function"){st=examState;render=renderExam;}
+      if(!st||!render||st.__lregTitle===desc)return;
+      st.__lregTitle=desc;
+      render();
+    }
     function showNotes(loaded){
       if(!panel)return;
       var note=panel.querySelector("#lregNote");
@@ -11088,8 +11157,10 @@ if(window.__NOCOURSE){(function(){
           var entry={code:code,description:desc,courseId:window.__COURSE.id,created:new Date().toISOString(),payload:payload};
           regSaveUI(regKey,fresh,entry).then(function(res){
             fresh.entries=res.entries;
+            lastLoaded=fresh;
             showNotes(fresh);renderList(fresh);
             status(L("Saved as code ","Enregistré sous le code ")+code+L(" in this folder's registry."," au registre de ce dossier.")+(res.kind==="browser"?(" "+L("The set is kept in this browser; download the registry file to place it in the folder.","L'ensemble est gardé dans ce navigateur; téléchargez le fichier de registre pour le placer dans le dossier.")):""));
+            applyRegTitle(desc);
           },function(){status(L("The set could not be saved. Check the folder permission and try again.","L'ensemble n'a pas pu être enregistré. Vérifiez la permission du dossier et réessayez."));});
         };
         if(loaded.store&&loaded.store.kind==="folder"&&loaded.handle){
@@ -11118,6 +11189,7 @@ if(window.__NOCOURSE){(function(){
     }
     function onList(){
       regLoadUI(regKey).then(function(loaded){
+        lastLoaded=loaded;
         showNotes(loaded);renderList(loaded);
       },function(){status(L("The registry could not be read.","Le registre n'a pas pu être lu."));});
     }
@@ -11140,15 +11212,19 @@ if(window.__NOCOURSE){(function(){
       panel.querySelector("#lregSaveBtn").addEventListener("click",onSave);
       panel.querySelector("#lregOpenBtn").addEventListener("click",onOpen);
       panel.querySelector("#lregListBtn").addEventListener("click",onList);
+      if(lastLoaded){showNotes(lastLoaded);renderList(lastLoaded);}
+      if(pendingStatus){var pst=panel.querySelector("#lregStatus");if(pst)pst.textContent=pendingStatus;pendingStatus="";}
       var lreg=new URLSearchParams(location.search).get("lreg");
       if(lreg){
         var op=panel.querySelector("#lregOpened");
         op.textContent=L("Set ","Ensemble ")+regCleanCode(lreg)+L(" opened from this folder's registry."," ouvert depuis le registre de ce dossier.");
         op.hidden=false;
         regLoadUI(regKey).then(function(loaded){
+          lastLoaded=loaded;
           var e=regFind(loaded.entries,lreg);
           if(e)op.textContent=L("Set ","Ensemble ")+e.code+L(" opened from this folder's registry: "," ouvert depuis le registre de ce dossier : ")+e.description;
           showNotes(loaded);
+          if(e)applyRegTitle(e.description);
         },function(){});
       }
     }

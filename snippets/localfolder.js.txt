@@ -870,7 +870,31 @@
       if(typeof T==="undefined"||!T)return false;
       return T.view==="exam"||T.view==="sheet";
     }
-    function status(t){if(panel){var st=panel.querySelector("#lregStatus");if(st)st.textContent=t;}}
+    var pendingStatus="";
+    var lastLoaded=null;
+    function status(t){pendingStatus=t;if(panel){var st=panel.querySelector("#lregStatus");if(st)st.textContent=t;}}
+    /* The registry description becomes the printed title of the
+       set it belongs to (Jason, Dec 9, 2026): stamp it on the
+       set's own state, where the shell's sheet and exam title
+       lines read it (tRegDocTitle), and re-render so the paper
+       on screen and in the print area carries it at once. The
+       stamp lives on the state object, so it persists across
+       edits of this set; a freshly composed set gets a fresh
+       state and keeps its generated title. Applying the
+       description already stamped is a no-op, which also keeps
+       the opened-from-registry lookup in buildPanel from looping
+       through its own re-render. The re-render rebuilds this
+       panel; buildPanel restores its list, notes and status from
+       lastLoaded and pendingStatus. */
+    function applyRegTitle(desc){
+      if(!desc||typeof T==="undefined"||!T)return;
+      var st=null,render=null;
+      if(T.view==="sheet"&&typeof sheetState!=="undefined"&&sheetState&&typeof renderSheet==="function"){st=sheetState;render=renderSheet;}
+      else if(T.view==="exam"&&typeof examState!=="undefined"&&examState&&typeof renderExam==="function"){st=examState;render=renderExam;}
+      if(!st||!render||st.__lregTitle===desc)return;
+      st.__lregTitle=desc;
+      render();
+    }
     function showNotes(loaded){
       if(!panel)return;
       var note=panel.querySelector("#lregNote");
@@ -923,8 +947,10 @@
           var entry={code:code,description:desc,courseId:window.__COURSE.id,created:new Date().toISOString(),payload:payload};
           regSaveUI(regKey,fresh,entry).then(function(res){
             fresh.entries=res.entries;
+            lastLoaded=fresh;
             showNotes(fresh);renderList(fresh);
             status(L("Saved as code ","Enregistré sous le code ")+code+L(" in this folder's registry."," au registre de ce dossier.")+(res.kind==="browser"?(" "+L("The set is kept in this browser; download the registry file to place it in the folder.","L'ensemble est gardé dans ce navigateur; téléchargez le fichier de registre pour le placer dans le dossier.")):""));
+            applyRegTitle(desc);
           },function(){status(L("The set could not be saved. Check the folder permission and try again.","L'ensemble n'a pas pu être enregistré. Vérifiez la permission du dossier et réessayez."));});
         };
         if(loaded.store&&loaded.store.kind==="folder"&&loaded.handle){
@@ -953,6 +979,7 @@
     }
     function onList(){
       regLoadUI(regKey).then(function(loaded){
+        lastLoaded=loaded;
         showNotes(loaded);renderList(loaded);
       },function(){status(L("The registry could not be read.","Le registre n'a pas pu être lu."));});
     }
@@ -975,15 +1002,19 @@
       panel.querySelector("#lregSaveBtn").addEventListener("click",onSave);
       panel.querySelector("#lregOpenBtn").addEventListener("click",onOpen);
       panel.querySelector("#lregListBtn").addEventListener("click",onList);
+      if(lastLoaded){showNotes(lastLoaded);renderList(lastLoaded);}
+      if(pendingStatus){var pst=panel.querySelector("#lregStatus");if(pst)pst.textContent=pendingStatus;pendingStatus="";}
       var lreg=new URLSearchParams(location.search).get("lreg");
       if(lreg){
         var op=panel.querySelector("#lregOpened");
         op.textContent=L("Set ","Ensemble ")+regCleanCode(lreg)+L(" opened from this folder's registry."," ouvert depuis le registre de ce dossier.");
         op.hidden=false;
         regLoadUI(regKey).then(function(loaded){
+          lastLoaded=loaded;
           var e=regFind(loaded.entries,lreg);
           if(e)op.textContent=L("Set ","Ensemble ")+e.code+L(" opened from this folder's registry: "," ouvert depuis le registre de ce dossier : ")+e.description;
           showNotes(loaded);
+          if(e)applyRegTitle(e.description);
         },function(){});
       }
     }

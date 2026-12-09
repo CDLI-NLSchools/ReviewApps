@@ -447,3 +447,34 @@ that keys off state only a local course sets.
   Student practice lives in the hosted app.
 - GoatCounter analytics treat a local course like a hosted one
   (page and course names only), the same as any course page.
+
+## Set editor toolbar round (Dec 9, 2026)
+
+Four refinements from Jason's hands-on testing, verified by
+tests/check-toolbar-round.js (45 checks) alongside the pilot
+harness:
+
+- In the teacher sheet and exam panels, each question's buttons
+  now sit in two fixed rows under the meta line: New numbers,
+  Another version, Replace (random), Pick from bank and Remove
+  on the first row (the exam row's Choices flip stays at its
+  end), and the four move buttons alone on the second. The
+  layout no longer depends on how long the meta line is.
+- New numbers and Another version are greyed out on a question
+  they cannot change. A probe walks the same seeded stream the
+  two actions search and mirrors each action's own rule: a
+  different canonical question means another version exists,
+  and New numbers also needs a candidate with the same shape
+  (digits masked) as the question on screen. A fixed variant
+  set therefore keeps Another version live and New numbers
+  greyed, and a fully fixed entry greys out both. Verdicts are
+  cached per entry for the session.
+- The local registry panel joins the dark theme's card
+  background group, so its heading, fields and buttons stay
+  legible in the dark theme; the light theme is unchanged.
+- A set saved to the local registry, or opened from it by
+  code, prints with the registry description as the document
+  title, on sheets and exams alike, and the Word download
+  carries it too because it is built from the same preview.
+  Sets with no registry description keep their generated
+  titles.
