@@ -2794,6 +2794,7 @@ var qrcode = function() {
         <button type="button" id="rdyBtn" hidden>Readiness check</button>
         <button type="button" id="pkCheckBtn" hidden>Start prerequisite check</button>
       </div>
+      <p class="hint" id="localPracticeNote" hidden></p>
     </div>
     <div class="group">
       <h3>Build a Practice Test</h3>
@@ -3979,6 +3980,7 @@ function refreshPkCheckBtn(){
   if(typeof TEACHER!=="undefined"&&TEACHER&&state.units.length===1){
     show=poolFor(state.units,[],false).some(function(e){return typeof isPK==="function"&&isPK(e);});
   }
+  if(window.__LOCAL_COURSE)show=false;
   b.hidden=!show;
   if(show)b.textContent=L9("Start prerequisite check","Commencer la vérification des préalables");
 }
@@ -3999,10 +4001,11 @@ function refreshRdyBtn(){
   var b=$("rdyBtn");if(!b)return;
   var show=false;
   if(state.units.length===1&&window.__COURSE&&READY_SET_CODES[window.__COURSE.id]){show=!!READY_SET_CODES[window.__COURSE.id][String(state.units[0])];}
+  if(window.__LOCAL_COURSE)show=false;
   b.hidden=!show;
   if(show)b.textContent=L9("Readiness check","Vérification de préparation");
 }
-function updatePoolInfo(){refreshFace();refreshPkCheckBtn();refreshPkToggle();refreshCptToggle();refreshRdyBtn();
+function updatePoolInfo(){applyLocalPracticeOff();refreshFace();refreshPkCheckBtn();refreshPkToggle();refreshCptToggle();refreshRdyBtn();
   if(pkOnlyActive()){
     var pkp=poolFor(state.units,[],false).filter(function(e){return typeof isPK==="function"&&isPK(e);});
     $("poolInfo").textContent=state.units.length===1?
@@ -4374,7 +4377,7 @@ function tCodeOpenBoot(){
   if(new URLSearchParams(window.__QPAYLOAD||location.search).get("set")&&tRebuildFromURL()){tNoteOpenedSet(tOpenedCodeHere());tCodeTeacherBar();return;}
   if(touched&&new URLSearchParams(window.__QPAYLOAD||location.search).get("nostart")!=="1"&&(new URLSearchParams(window.__QPAYLOAD||location.search).get("unit")||new URLSearchParams(window.__QPAYLOAD||location.search).get("preset")||new URLSearchParams(window.__QPAYLOAD||location.search).get("indicator"))){
     var m=new URLSearchParams(window.__QPAYLOAD||location.search).get("mode");
-    if(m==="sheet"||m==="worksheet")startSheet();else if(m==="exam")startExam();else startOnline();
+    if(window.__LOCAL_COURSE&&!TEACHER&&(m==="sheet"||m==="worksheet"||m==="exam"))tLocalPracticeOff();else if(m==="sheet"||m==="worksheet")startSheet();else if(m==="exam")startExam();else startOnline();
   }
   tCodeTeacherBar();
 }
@@ -5375,6 +5378,13 @@ var _linkCodes={};
    active course only, and no hosted course sets it. */
 function tNoMint(){return !!(window.__COURSE&&window.__COURSE.noMint);}
 function tNoMintText(){return L9("This bank is marked for local use only, so set codes and share links are turned off for it.","Cette banque est réservée à l'usage local seulement, alors les codes d'ensemble et les liens de partage sont désactivés pour elle.");}
+function tLocalPracticeText(){return L9("Online practice is turned off in the local version. Use Advanced Tools to build and print assessments from this bank.","La pratique en ligne est désactivée dans la version locale. Utilisez les outils avancés pour composer et imprimer des évaluations à partir de cette banque.");}
+function tLocalPracticeOff(){var s=$("session");if(s)s.innerHTML='<div class="card"><p>'+tLocalPracticeText()+'</p></div>';}
+function applyLocalPracticeOff(){
+  if(!window.__LOCAL_COURSE)return;
+  ["goOnline","rdyBtn","pkCheckBtn"].forEach(function(id){var b=$(id);if(b)b.hidden=true;});
+  var n=$("localPracticeNote");if(n){n.textContent=tLocalPracticeText();n.hidden=false;}
+}
 function tLinkCodeFor(url){
   if(tNoMint())return "";
   var q=url.split("?")[1]||"";
@@ -5741,6 +5751,10 @@ function advSetRestore(){
   if(P.ts&&Date.now()-P.ts>15*60*1000){try{sessionStorage.removeItem("advSet");}catch(e){}return false;}
   var s=null;try{s=settings();}catch(e){}
   if(P.v==="online"){
+    /* Local mode (Dec 9, 2026): online practice is off on
+       local.html, so a carried online set is never restored
+       there; exam and sheet payloads restore as usual. */
+    if(window.__LOCAL_COURSE){try{sessionStorage.removeItem("advSet");}catch(e){}return false;}
     var items=(P.items||[]).map(advQDes).filter(function(q){return !!q;});
     if(!items.length)return false;
     try{sessionStorage.removeItem("advSet");}catch(e){}
@@ -5960,6 +5974,10 @@ function resumeRebuildExam(save){
 }
 function resumeAfterRender(view){
   if(!window.__COURSE)return;
+  /* Local mode (Dec 9, 2026): online practice is off on
+     local.html, so no online resume banner is offered there;
+     exam resumes are untouched. */
+  if(view==="online"&&window.__LOCAL_COURSE)return;
   var items=null;
   if(view==="online"){if(!current||!current.length)return;items=current;}
   else if(view==="exam"){
@@ -6030,6 +6048,7 @@ function tRebuildFromURL(){
   var vtag=parts[0],salt=parts[1],body=parts.slice(2).join(":");
   var view=vtag.charAt(0),edited=vtag.indexOf("*")>=0;
   var s=settings();
+  if(window.__LOCAL_COURSE&&!(TEACHER&&(view==="e"||view==="s"))){tLocalPracticeOff();return false;}
   if(tCodeVia()&&view!=="p")return tCodePracticeFromSet(view,salt,body,edited,s);
   if(view==="p"){
     var avoid={},items=[];
@@ -6724,6 +6743,7 @@ function drawOnlineSet(s,units,inds,cap){
   return {items:items,thin:mc.thin||fi.thin||items.length<(s.oMc+s.oFi),pool:mc.pool+fi.pool,shortMc:mcD<s.oMc,shortFi:fiD<s.oFi,mcDistinct:mcD,fiDistinct:fiD};
 }
 function startOnline(){
+  if(window.__LOCAL_COURSE){tLocalPracticeOff();return;}
   tRestoreTitle();
   stopExamTimer();
   var s=settings();var _sd=activeSeed(s);sessionSeed=_sd;
@@ -9902,7 +9922,7 @@ else if(new URLSearchParams(window.__QPAYLOAD||location.search).get("set")&&tReb
   countEvent("practice_start",[analyticsCourse(),(_lu&&_lu.length===1)?("u"+_lu[0]):"all",TEACHER?"teacher":"student"]);
 }
 else if(urlTouched&&new URLSearchParams(window.__QPAYLOAD||location.search).get("nostart")!=="1"&&(new URLSearchParams(window.__QPAYLOAD||location.search).get("unit")||new URLSearchParams(window.__QPAYLOAD||location.search).get("preset")||new URLSearchParams(window.__QPAYLOAD||location.search).get("indicator"))){
-  var _m=(new URLSearchParams(window.__QPAYLOAD||location.search).get("mode"));if(_m==="sheet"||_m==="worksheet"){startSheet();}else if(_m==="exam"){startExam();}else{startOnline();}
+  var _m=(new URLSearchParams(window.__QPAYLOAD||location.search).get("mode"));if(window.__LOCAL_COURSE&&!TEACHER&&(_m==="sheet"||_m==="worksheet"||_m==="exam")){tLocalPracticeOff();}else if(_m==="sheet"||_m==="worksheet"){startSheet();}else if(_m==="exam"){startExam();}else{startOnline();}
 }
 tCodeTeacherBar();
 resumeBootCheck();

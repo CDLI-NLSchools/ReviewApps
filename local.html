@@ -284,20 +284,32 @@
 <script>
 /* Local-folder pilot boot (Dec 9, 2026): resolve the active
    course from ?course=... against the hosted registry in
-   courses.js, or, when the address also carries local=1, against
-   the local course the folder loader staged in sessionStorage
-   (snippets/localfolder.js.txt). The staged record carries the
-   course configuration and the concatenated bank file texts;
-   the bank loader below writes those texts into the page in
-   order, exactly where the hosted bank module would load, so a
-   local course runs through the same machinery as a hosted one.
-   With no course (or an unknown or unstaged one) the shell
-   shows the course picker, where the folder loader lives. */
+   courses.js, or, for a course id the hosted registry does not
+   know, against the local course the folder loader staged in
+   sessionStorage (snippets/localfolder.js.txt). The staged
+   record carries the course configuration and the concatenated
+   bank file texts; the bank loader below writes those texts
+   into the page in order, exactly where the hosted bank module
+   would load, so a local course runs through the same machinery
+   as a hosted one.
+   The staged record is consulted for ANY course id missing
+   from the hosted registry, not only on addresses carrying
+   local=1 (revised Dec 9, 2026): the shell's own in-app
+   addresses are built by settingsToURL, which carries the
+   course id but never the local flag, so the Advanced tools
+   switch and every other in-app reload used to land on the
+   course picker with the staged record still sitting unread
+   in sessionStorage (the boot-out bug). The hosted registry
+   is consulted first, so hosted course addresses on local.html
+   are unaffected, and the staged record is used only when its
+   course id matches the requested one. With no course (or an
+   unknown or unstaged one) the shell shows the course picker,
+   where the folder loader lives. */
 (function(){try{
   var sp=new URLSearchParams(window.__QPAYLOAD||location.search);
   var id=sp.get("course");
   var c=(window.COURSES&&id)?window.COURSES[id]:null;
-  if(!c&&id&&sp.get("local")==="1"){
+  if(!c&&id){
     try{
       var raw=(typeof sessionStorage!=="undefined")?sessionStorage.getItem("raLocalCourse"):null;
       var staged=raw?JSON.parse(raw):null;
@@ -2702,7 +2714,7 @@ var qrcode = function() {
   <img class="applogo applogo-l" src="cdli-logo.svg" alt="CDLI">
   <img class="applogo applogo-d" src="cdli-logo-white.svg" alt="CDLI">
   <h1 id="appTitle">Review Apps</h1>
-  <p class="allcourses"><a href="./">&larr; All courses</a></p>
+  <p class="allcourses"><a href="local.html">&larr; All courses</a></p>
   <p class="sub">Fresh practice questions for <span id="appSubName">your course</span>, drawn by unit or by curriculum indicator.</p>
 
   <div class="card" id="faceCard">
@@ -2812,6 +2824,7 @@ var qrcode = function() {
         <button type="button" id="rdyBtn" hidden>Readiness check</button>
         <button type="button" id="pkCheckBtn" hidden>Start prerequisite check</button>
       </div>
+      <p class="hint" id="localPracticeNote" hidden></p>
     </div>
     <div class="group">
       <h3>Build a Practice Test</h3>
@@ -4003,6 +4016,7 @@ function refreshPkCheckBtn(){
   if(typeof TEACHER!=="undefined"&&TEACHER&&state.units.length===1){
     show=poolFor(state.units,[],false).some(function(e){return typeof isPK==="function"&&isPK(e);});
   }
+  if(window.__LOCAL_COURSE)show=false;
   b.hidden=!show;
   if(show)b.textContent=L9("Start prerequisite check","Commencer la vérification des préalables");
 }
@@ -4023,10 +4037,11 @@ function refreshRdyBtn(){
   var b=$("rdyBtn");if(!b)return;
   var show=false;
   if(state.units.length===1&&window.__COURSE&&READY_SET_CODES[window.__COURSE.id]){show=!!READY_SET_CODES[window.__COURSE.id][String(state.units[0])];}
+  if(window.__LOCAL_COURSE)show=false;
   b.hidden=!show;
   if(show)b.textContent=L9("Readiness check","Vérification de préparation");
 }
-function updatePoolInfo(){refreshFace();refreshPkCheckBtn();refreshPkToggle();refreshCptToggle();refreshRdyBtn();
+function updatePoolInfo(){applyLocalPracticeOff();refreshFace();refreshPkCheckBtn();refreshPkToggle();refreshCptToggle();refreshRdyBtn();
   if(pkOnlyActive()){
     var pkp=poolFor(state.units,[],false).filter(function(e){return typeof isPK==="function"&&isPK(e);});
     $("poolInfo").textContent=state.units.length===1?
@@ -4398,7 +4413,7 @@ function tCodeOpenBoot(){
   if(new URLSearchParams(window.__QPAYLOAD||location.search).get("set")&&tRebuildFromURL()){tNoteOpenedSet(tOpenedCodeHere());tCodeTeacherBar();return;}
   if(touched&&new URLSearchParams(window.__QPAYLOAD||location.search).get("nostart")!=="1"&&(new URLSearchParams(window.__QPAYLOAD||location.search).get("unit")||new URLSearchParams(window.__QPAYLOAD||location.search).get("preset")||new URLSearchParams(window.__QPAYLOAD||location.search).get("indicator"))){
     var m=new URLSearchParams(window.__QPAYLOAD||location.search).get("mode");
-    if(m==="sheet"||m==="worksheet")startSheet();else if(m==="exam")startExam();else startOnline();
+    if(window.__LOCAL_COURSE&&!TEACHER&&(m==="sheet"||m==="worksheet"||m==="exam"))tLocalPracticeOff();else if(m==="sheet"||m==="worksheet")startSheet();else if(m==="exam")startExam();else startOnline();
   }
   tCodeTeacherBar();
 }
@@ -5399,6 +5414,13 @@ var _linkCodes={};
    active course only, and no hosted course sets it. */
 function tNoMint(){return !!(window.__COURSE&&window.__COURSE.noMint);}
 function tNoMintText(){return L9("This bank is marked for local use only, so set codes and share links are turned off for it.","Cette banque est réservée à l'usage local seulement, alors les codes d'ensemble et les liens de partage sont désactivés pour elle.");}
+function tLocalPracticeText(){return L9("Online practice is turned off in the local version. Use Advanced Tools to build and print assessments from this bank.","La pratique en ligne est désactivée dans la version locale. Utilisez les outils avancés pour composer et imprimer des évaluations à partir de cette banque.");}
+function tLocalPracticeOff(){var s=$("session");if(s)s.innerHTML='<div class="card"><p>'+tLocalPracticeText()+'</p></div>';}
+function applyLocalPracticeOff(){
+  if(!window.__LOCAL_COURSE)return;
+  ["goOnline","rdyBtn","pkCheckBtn"].forEach(function(id){var b=$(id);if(b)b.hidden=true;});
+  var n=$("localPracticeNote");if(n){n.textContent=tLocalPracticeText();n.hidden=false;}
+}
 function tLinkCodeFor(url){
   if(tNoMint())return "";
   var q=url.split("?")[1]||"";
@@ -5765,6 +5787,10 @@ function advSetRestore(){
   if(P.ts&&Date.now()-P.ts>15*60*1000){try{sessionStorage.removeItem("advSet");}catch(e){}return false;}
   var s=null;try{s=settings();}catch(e){}
   if(P.v==="online"){
+    /* Local mode (Dec 9, 2026): online practice is off on
+       local.html, so a carried online set is never restored
+       there; exam and sheet payloads restore as usual. */
+    if(window.__LOCAL_COURSE){try{sessionStorage.removeItem("advSet");}catch(e){}return false;}
     var items=(P.items||[]).map(advQDes).filter(function(q){return !!q;});
     if(!items.length)return false;
     try{sessionStorage.removeItem("advSet");}catch(e){}
@@ -5984,6 +6010,10 @@ function resumeRebuildExam(save){
 }
 function resumeAfterRender(view){
   if(!window.__COURSE)return;
+  /* Local mode (Dec 9, 2026): online practice is off on
+     local.html, so no online resume banner is offered there;
+     exam resumes are untouched. */
+  if(view==="online"&&window.__LOCAL_COURSE)return;
   var items=null;
   if(view==="online"){if(!current||!current.length)return;items=current;}
   else if(view==="exam"){
@@ -6054,6 +6084,7 @@ function tRebuildFromURL(){
   var vtag=parts[0],salt=parts[1],body=parts.slice(2).join(":");
   var view=vtag.charAt(0),edited=vtag.indexOf("*")>=0;
   var s=settings();
+  if(window.__LOCAL_COURSE&&!(TEACHER&&(view==="e"||view==="s"))){tLocalPracticeOff();return false;}
   if(tCodeVia()&&view!=="p")return tCodePracticeFromSet(view,salt,body,edited,s);
   if(view==="p"){
     var avoid={},items=[];
@@ -6748,6 +6779,7 @@ function drawOnlineSet(s,units,inds,cap){
   return {items:items,thin:mc.thin||fi.thin||items.length<(s.oMc+s.oFi),pool:mc.pool+fi.pool,shortMc:mcD<s.oMc,shortFi:fiD<s.oFi,mcDistinct:mcD,fiDistinct:fiD};
 }
 function startOnline(){
+  if(window.__LOCAL_COURSE){tLocalPracticeOff();return;}
   tRestoreTitle();
   stopExamTimer();
   var s=settings();var _sd=activeSeed(s);sessionSeed=_sd;
@@ -9926,7 +9958,7 @@ else if(new URLSearchParams(window.__QPAYLOAD||location.search).get("set")&&tReb
   countEvent("practice_start",[analyticsCourse(),(_lu&&_lu.length===1)?("u"+_lu[0]):"all",TEACHER?"teacher":"student"]);
 }
 else if(urlTouched&&new URLSearchParams(window.__QPAYLOAD||location.search).get("nostart")!=="1"&&(new URLSearchParams(window.__QPAYLOAD||location.search).get("unit")||new URLSearchParams(window.__QPAYLOAD||location.search).get("preset")||new URLSearchParams(window.__QPAYLOAD||location.search).get("indicator"))){
-  var _m=(new URLSearchParams(window.__QPAYLOAD||location.search).get("mode"));if(_m==="sheet"||_m==="worksheet"){startSheet();}else if(_m==="exam"){startExam();}else{startOnline();}
+  var _m=(new URLSearchParams(window.__QPAYLOAD||location.search).get("mode"));if(window.__LOCAL_COURSE&&!TEACHER&&(_m==="sheet"||_m==="worksheet"||_m==="exam")){tLocalPracticeOff();}else if(_m==="sheet"||_m==="worksheet"){startSheet();}else if(_m==="exam"){startExam();}else{startOnline();}
 }
 tCodeTeacherBar();
 resumeBootCheck();
@@ -10132,16 +10164,21 @@ if(window.__NOCOURSE){(function(){
 </script>
 <script>
 /* ============ Local bank folder loader (Dec 9, 2026) ============
-   The local-folder pilot: on local.html's course picker, a
-   teacher points the app at a folder on their own machine (in
-   practice a synced Google Drive folder) holding bank files and
-   a manifest.json. The banks load from that folder instead of
-   the hosted registry. Nothing is uploaded anywhere: the folder
-   is read on this machine, the chosen course's bank texts are
-   staged in sessionStorage, and the page reloads on the local
-   course address (?course=<id>&local=1), where the local boot
-   (snippets/localboot.js.txt) picks the staged record up and
-   the bank loader writes the texts into the page in order.
+   The local-folder pilot: local.html opens on a bank selector
+   where a teacher points the app at a folder on their own
+   machine (in practice a synced Google Drive folder) holding
+   bank files and a manifest.json. The banks load from that
+   folder instead of the hosted registry. Nothing is uploaded
+   anywhere: the folder is read on this machine, the chosen
+   course's bank texts are staged in sessionStorage, and the
+   page reloads on the local course address (?course=<id>),
+   where the local boot (snippets/localboot.js.txt) picks the
+   staged record up and the bank loader writes the texts into
+   the page in order. The staged record is honoured for the
+   whole browser session, across every in-app navigation and
+   reload, so entering Advanced Tools and coming back never
+   loses the course; only picking a different course or a
+   different folder replaces it.
 
    Manifest format (manifest.json in the folder root):
      {"courses":[{"id":"math-9-local","name":"Mathematics 9 (Local)",
@@ -10151,19 +10188,27 @@ if(window.__NOCOURSE){(function(){
    shell reads (units, indicators, unitInd, presets, language,
    and so on) may ride on the same object; the loader fills the
    gaps with defaults and derives unitInd from the bank entries
-   when it is absent.
+   when it is absent. A manifest helper on the selector builds
+   and updates manifest.json without hand-editing (below).
 
    No-mint semantics (default deny): a local course is marked
    noMint, so the shell refuses every set code and share link
    for it, UNLESS the manifest entry carries BOTH
    "summative":false AND "allowCodes":true. A missing flag, a
-   summative bank, or a partial opt-in all stay noMint. */
+   summative bank, or a partial opt-in all stay noMint. Online
+   practice is off in local mode altogether (the shell guards
+   keyed on window.__LOCAL_COURSE), and the sanctioned
+   replacement for minting is the local set registry below:
+   six-character codes that live in a local-registry.json file
+   inside the teacher's own folder, resolve only against that
+   folder, and never touch the global registry. */
 (function(){
   "use strict";
   var LS_KEY="raLocalCourse";
   function L(en,fr){return window.__PKFR?fr:en;}
   function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
   function syntaxName(e){return String((e&&e.message)||e||"unknown error");}
+  function clone(o){return JSON.parse(JSON.stringify(o));}
 
   /* ---------- course config from a manifest entry ---------- */
   function buildCourse(mc){
@@ -10232,7 +10277,14 @@ if(window.__NOCOURSE){(function(){
   /* ---------- the folder read, over an abstract file map ----------
      fileMap maps folder-relative paths to file texts. Both the
      File System Access path and the webkitdirectory fallback
-     build one; the Node harness builds one from disk. */
+     build one; the Node harness builds one from disk.
+     allJsNames, when given, is the folder's full list of .js
+     file names (the handle path enumerates the folder; the
+     fallback derives it from the map keys). The result carries
+     the manifest's raw text and entries (the manifest helper
+     works from them), the folder registry's raw text, and the
+     list of bank files present but not named in any manifest
+     course (the unlisted-files notice). */
   function normalizeMap(fileMap){
     var keys=Object.keys(fileMap);
     if(!keys.length)return fileMap;
@@ -10243,17 +10295,34 @@ if(window.__NOCOURSE){(function(){
     keys.forEach(function(k){out[k.split("/").slice(1).join("/")]=fileMap[k];});
     return out;
   }
-  function loadFromFiles(fileMap){
+  function loadFromFiles(fileMap,allJsNames){
     var map=normalizeMap(fileMap||{});
+    var allJs=[],seenJs={};
+    var srcNames=allJsNames||Object.keys(map);
+    srcNames.forEach(function(n){
+      var base=String(n).split("/").pop();
+      if(/\.js$/i.test(base)&&!seenJs[base]){seenJs[base]=1;allJs.push(base);}
+    });
+    var registryRaw=(map["local-registry.json"]==null)?null:String(map["local-registry.json"]);
+    function finish(courses,errors,extra){
+      var listed={},rawCourses=(extra&&extra.rawCourses)||[];
+      rawCourses.forEach(function(mc){(mc&&mc.files||[]).forEach(function(n){listed[String(n).split("/").pop()]=1;});});
+      var unlisted=allJs.filter(function(n){return !listed[n];});
+      var out={courses:courses,errors:errors,unlisted:unlisted,allJs:allJs,
+        manifestRaw:(extra&&"manifestRaw" in extra)?extra.manifestRaw:null,
+        manifestMalformed:!!(extra&&extra.manifestMalformed),
+        rawCourses:rawCourses,registryRaw:registryRaw};
+      return Promise.resolve(out);
+    }
     var raw=map["manifest.json"];
     if(raw==null){
-      return Promise.resolve({courses:[],errors:[L("No manifest.json was found in that folder.","Aucun fichier manifest.json n'a été trouvé dans ce dossier.")]});
+      return finish([],[L("No manifest.json was found in that folder.","Aucun fichier manifest.json n'a été trouvé dans ce dossier.")],{manifestRaw:null,rawCourses:[]});
     }
     var man;
     try{man=JSON.parse(raw);}
-    catch(e){return Promise.resolve({courses:[],errors:[L("manifest.json could not be read: ","manifest.json n'a pas pu être lu : ")+syntaxName(e)]});}
+    catch(e){return finish([],[L("manifest.json could not be read: ","manifest.json n'a pas pu être lu : ")+syntaxName(e)],{manifestRaw:String(raw),manifestMalformed:true,rawCourses:[]});}
     if(!man||!Array.isArray(man.courses)||!man.courses.length){
-      return Promise.resolve({courses:[],errors:[L("manifest.json lists no courses.","manifest.json ne liste aucun cours.")]});
+      return finish([],[L("manifest.json lists no courses.","manifest.json ne liste aucun cours.")],{manifestRaw:String(raw),rawCourses:(man&&Array.isArray(man.courses))?man.courses:[]});
     }
     var jobs=man.courses.map(function(mc){
       var cfg=buildCourse(mc);
@@ -10276,22 +10345,25 @@ if(window.__NOCOURSE){(function(){
     return Promise.all(jobs).then(function(results){
       var courses=[],errors=[];
       results.forEach(function(r){if(r.error)errors.push(r.error);else courses.push(r);});
-      return {courses:courses,errors:errors};
+      return finish(courses,errors,{manifestRaw:String(raw),rawCourses:man.courses});
     });
   }
 
   /* ---------- staging + navigation ---------- */
-  function stageCourse(rec){
+  function stageRecord(rec,folderName){
     try{
-      sessionStorage.setItem(LS_KEY,JSON.stringify({course:rec.course,bankText:rec.bankText}));
+      sessionStorage.setItem(LS_KEY,JSON.stringify({course:rec.course,bankText:rec.bankText,folderName:folderName||""}));
     }catch(e){return false;}
+    return true;
+  }
+  function stageCourse(rec,folderName){
+    if(!stageRecord(rec,folderName))return false;
     location.search="?course="+encodeURIComponent(rec.course.id)+"&local=1";
     return true;
   }
 
-  window.__LOCAL_LOADER={buildCourse:buildCourse,loadFromFiles:loadFromFiles,stageCourse:stageCourse,trialEval:trialEval};
-
-  /* ---------- IndexedDB: remember the folder handle ---------- */
+  /* ---------- IndexedDB: the remembered folder handle and
+     the browser-side registry fallback ---------- */
   function idbOpen(){
     return new Promise(function(resolve,reject){
       if(typeof indexedDB==="undefined"){reject(new Error("no indexedDB"));return;}
@@ -10321,7 +10393,7 @@ if(window.__NOCOURSE){(function(){
     });
   }
 
-  /* ---------- reading a folder through a directory handle ---------- */
+  /* ---------- reading and writing files through a handle ---------- */
   function readHandleFile(dirHandle,path){
     var parts=String(path).split("/").filter(function(x){return x;});
     var cur=Promise.resolve(dirHandle);
@@ -10332,23 +10404,306 @@ if(window.__NOCOURSE){(function(){
       .then(function(fh){return fh.getFile();})
       .then(function(f){return f.text();});
   }
+  function writeHandleFile(dirHandle,path,text){
+    var parts=String(path).split("/").filter(function(x){return x;});
+    var cur=Promise.resolve(dirHandle);
+    parts.slice(0,-1).forEach(function(seg){
+      cur=cur.then(function(h){return h.getDirectoryHandle(seg);});
+    });
+    return cur.then(function(h){return h.getFileHandle(parts[parts.length-1],{create:true});})
+      .then(function(fh){return fh.createWritable();})
+      .then(function(w){return w.write(text).then(function(){return w.close();});});
+  }
   function readFolderHandle(dirHandle){
-    return readHandleFile(dirHandle,"manifest.json").then(function(manText){
-      var man=JSON.parse(manText);
-      var map={"manifest.json":manText};
+    var allJs=[];
+    var enumerated=Promise.resolve();
+    if(dirHandle.values){
+      enumerated=(function(){
+        var it;
+        try{it=dirHandle.values();}catch(e){return Promise.resolve();}
+        function step(){
+          return it.next().then(function(r){
+            if(r.done)return null;
+            var ent=r.value;
+            if(ent&&ent.kind==="file"&&/\.js$/i.test(ent.name))allJs.push(ent.name);
+            return step();
+          });
+        }
+        return step();
+      })().then(function(){},function(){});
+    }
+    return enumerated.then(function(){
+      return readHandleFile(dirHandle,"manifest.json").then(function(t){return t;},function(){return null;});
+    }).then(function(manText){
+      var map={};
+      if(manText!=null)map["manifest.json"]=manText;
       var names=[];
-      (man.courses||[]).forEach(function(mc){(mc.files||[]).forEach(function(n){if(names.indexOf(n)<0)names.push(n);});});
+      if(manText!=null){
+        try{
+          var man=JSON.parse(manText);
+          (man.courses||[]).forEach(function(mc){(mc.files||[]).forEach(function(n){if(names.indexOf(n)<0)names.push(n);});});
+        }catch(e){/* loadFromFiles reports the malformed manifest */}
+      }
       var chain=Promise.resolve();
       names.forEach(function(n){
         chain=chain.then(function(){
           return readHandleFile(dirHandle,n).then(function(t){map[n]=t;},function(){/* missing files are reported by loadFromFiles */});
         });
       });
-      return chain.then(function(){return map;});
+      return chain.then(function(){
+        return readHandleFile(dirHandle,"local-registry.json").then(function(t){map["local-registry.json"]=t;},function(){});
+      }).then(function(){return {map:map,allJs:allJs};});
     });
   }
+  function ensureHandlePerm(handle,mode){
+    if(!handle)return Promise.resolve(false);
+    var opts={mode:mode||"read"};
+    if(!handle.queryPermission)return Promise.resolve(true);
+    return handle.queryPermission(opts).then(function(st){
+      if(st==="granted")return true;
+      if(st==="denied")return false;
+      if(handle.requestPermission)return handle.requestPermission(opts).then(function(s2){return s2==="granted";});
+      return false;
+    },function(){return false;});
+  }
+  function downloadText(name,text){
+    try{
+      var blob=new Blob([text],{type:"application/json"});
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement("a");
+      a.href=url;a.download=name;
+      document.body.appendChild(a);a.click();
+      setTimeout(function(){try{URL.revokeObjectURL(url);a.remove();}catch(e){}},400);
+    }catch(e){}
+  }
 
-  /* ---------- picker UI ---------- */
+  /* ============ the local set registry ============
+     Sets a teacher composes in Advanced Tools (an exam or a
+     practice sheet) can be saved under a six-character code in
+     the bank folder's own registry file, local-registry.json:
+       {"entries":[{"code":"ABC234","description":"...",
+         "courseId":"math-9-local","created":"2026-12-09T...",
+         "payload":"course=...&set=e:...&mode=exam"}]}
+     The payload is the set's ordinary share address (the same
+     set-token machinery the global codes alias), so opening a
+     code rebuilds the set exactly, in the teacher view, where
+     it can be viewed, edited and printed. Codes are folder
+     scoped: the same code in two folders is two different
+     sets, and a code resolves only against the folder it was
+     saved in. Nothing here touches the global registry: the
+     only write is the file write into the teacher's own folder
+     (or, on the file-picker route where no writable handle
+     exists, a browser-side copy in IndexedDB plus a download
+     the teacher places into the folder by hand, stated plainly
+     in the panel). A missing registry file means an empty
+     registry. A malformed one is treated as empty, is never
+     overwritten as-is, and is copied to a dated backup file
+     before any save replaces it. */
+  var REG_FILE="local-registry.json";
+  var REG_ALPHABET="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  function regToday(){return new Date().toISOString().slice(0,10);}
+  function regCleanCode(s){return String(s==null?"":s).toUpperCase().replace(/[^A-Z0-9]/g,"");}
+  function regEntryOK(e){
+    return !!e&&typeof e==="object"
+      &&/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(e.code||"")
+      &&typeof e.description==="string"
+      &&typeof e.courseId==="string"&&!!e.courseId
+      &&typeof e.payload==="string"&&!!e.payload;
+  }
+  function regParse(raw){
+    if(raw==null||raw==="")return {entries:[],malformed:false,raw:""};
+    var text=String(raw);
+    try{
+      var o=JSON.parse(text);
+      var arr=Array.isArray(o)?o:(o&&Array.isArray(o.entries)?o.entries:null);
+      if(!arr)return {entries:[],malformed:true,raw:text};
+      return {entries:arr.filter(regEntryOK),malformed:false,raw:text};
+    }catch(e){return {entries:[],malformed:true,raw:text};}
+  }
+  function regMerge(fileEntries,idbEntries){
+    /* Folder file entries win on a code conflict; browser-side
+       entries for codes the file does not carry still resolve,
+       so a set saved on the file-picker route keeps working
+       after the downloaded file is placed in the folder. */
+    var out=[],by={};
+    (idbEntries||[]).forEach(function(e){if(regEntryOK(e)&&!by[e.code]){by[e.code]=e;out.push(e);}});
+    (fileEntries||[]).forEach(function(e){
+      if(!regEntryOK(e))return;
+      if(by[e.code]){out[out.indexOf(by[e.code])]=e;by[e.code]=e;}
+      else{by[e.code]=e;out.push(e);}
+    });
+    return out;
+  }
+  function regSerialize(entries){return JSON.stringify({entries:entries},null,2);}
+  function regOneCode(){
+    if(typeof tCodeRandom==="function")return tCodeRandom();
+    var s="";for(var i=0;i<6;i++)s+=REG_ALPHABET.charAt(Math.floor(Math.random()*REG_ALPHABET.length));
+    return s;
+  }
+  function regRollCode(entries){
+    var taken={};
+    (entries||[]).forEach(function(e){taken[e.code]=1;});
+    var code=regOneCode(),guard=0;
+    while(taken[code]&&guard<60){code=regOneCode();guard++;}
+    return taken[code]?"":code;
+  }
+  function regFind(entries,code){
+    code=regCleanCode(code);
+    var list=entries||[];
+    for(var i=0;i<list.length;i++)if(list[i].code===code)return list[i];
+    return null;
+  }
+  /* A store is the registry's file layer: {kind, readFile,
+     writeFile}. The folder store writes through the directory
+     handle; the browser store keeps the registry text in
+     IndexedDB under the folder's name (backup writes land
+     under a backup key). The harness injects a mock store. */
+  function regLoadWith(store){
+    return store.readFile(REG_FILE).then(function(raw){return regParse(raw);},function(){return regParse(null);});
+  }
+  function regSaveWith(store,loaded,entry){
+    var entries=(loaded.entries||[]).concat([entry]);
+    var chain=Promise.resolve();
+    if(loaded.malformed&&loaded.raw){
+      chain=store.writeFile("local-registry.backup-"+regToday()+".json",loaded.raw);
+    }
+    return chain.then(function(){return store.writeFile(REG_FILE,regSerialize(entries));})
+      .then(function(){return entries;});
+  }
+  function regFolderStore(handle){
+    return {kind:"folder",
+      readFile:function(name){return readHandleFile(handle,name).then(function(t){return t;},function(){return null;});},
+      writeFile:function(name,text){return writeHandleFile(handle,name,text);}};
+  }
+  function regIdbStore(folderName){
+    var key="registry:"+(folderName||"");
+    return {kind:"browser",
+      readFile:function(name){
+        if(name!==REG_FILE)return Promise.resolve(null);
+        return idbGet(key).then(function(t){return t==null?null:String(t);},function(){return null;});
+      },
+      writeFile:function(name,text){
+        if(name===REG_FILE)return idbSet(key,text);
+        return idbSet("registryBackup:"+(folderName||"")+":"+name,text);
+      }};
+  }
+  var _regTestStore=null,_regHandle=null;
+  function regResolveStore(folderName){
+    if(_regTestStore)return Promise.resolve({store:_regTestStore,handle:null});
+    return idbGet("folder").then(function(handle){
+      if(handle&&typeof handle.name==="string"){ _regHandle=handle;return {store:regFolderStore(handle),handle:handle};}
+      return {store:regIdbStore(folderName),handle:null};
+    },function(){return {store:regIdbStore(folderName),handle:null};});
+  }
+  function regLoadUI(folderName){
+    return regResolveStore(folderName).then(function(rs){
+      return regLoadWith(rs.store).then(function(loaded){
+        loaded.store=rs.store;loaded.handle=rs.handle;
+        if(rs.store.kind==="folder"){
+          return regLoadWith(regIdbStore(folderName)).then(function(idbLoaded){
+            loaded.entries=regMerge(loaded.entries,idbLoaded.entries);
+            loaded.malformed=loaded.malformed||idbLoaded.malformed;
+            if(idbLoaded.malformed)loaded.raw=loaded.raw||idbLoaded.raw;
+            return loaded;
+          },function(){return loaded;});
+        }
+        return loaded;
+      });
+    });
+  }
+  function regSaveUI(folderName,loaded,entry){
+    return regSaveWith(loaded.store,loaded,entry).then(function(entries){
+      if(loaded.store.kind==="folder"){
+        return idbSet("registry:"+(folderName||""),regSerialize(entries))
+          .then(function(){return {entries:entries,kind:"folder"};},function(){return {entries:entries,kind:"folder"};});
+      }
+      return {entries:entries,kind:"browser"};
+    });
+  }
+  function regPayloadForSet(){
+    /* The composed set on screen in Advanced Tools: an exam or
+       a practice sheet under its teacher context. The payload
+       is the set's canonical share address (settings plus the
+       exact set token), the same address a global code would
+       alias. */
+    if(typeof T==="undefined"||!T||(T.view!=="exam"&&T.view!=="sheet"))return "";
+    if(typeof tSetValue!=="function"||typeof tShareURL!=="function")return "";
+    var sv=tSetValue();if(!sv)return "";
+    var url=tShareURL(false);
+    return url.split("?")[1]||"";
+  }
+  function regOpenAddress(entry){
+    var p=new URLSearchParams(entry.payload);
+    p.delete("teacher");p.set("teacher","1");p.set("local","1");p.set("lreg",entry.code);
+    return "?"+p.toString();
+  }
+
+  /* ============ the manifest helper core ============
+     mfCompose takes the current manifest.json text (or null)
+     and the helper's working course list (full entry objects,
+     cloned from the manifest, so fields the helper does not
+     manage ride along untouched) and returns the manifest to
+     write: unknown top-level keys and unknown keys on course
+     entries survive; the managed keys (id, files, shortName,
+     summative, allowCodes) are normalized, with the no-mint
+     semantics enforced (allowCodes is written only when the
+     course is not summative and the flag is on). An
+     unparseable current manifest comes back as a backup text
+     for the caller to file beside the new manifest. */
+  function mfSuggestId(fileName){
+    var s=String(fileName||"").split("/").pop().replace(/\.js$/i,"");
+    s=s.replace(/^bank[-_]?/i,"");
+    s=s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+    return s||"course";
+  }
+  function mfCompose(rawText,courses){
+    var backup=null,base=null;
+    if(rawText!=null&&rawText!==""){
+      try{base=JSON.parse(rawText);}catch(e){backup=String(rawText);base=null;}
+      if(base&&typeof base!=="object")base=null;
+    }
+    var errors=[],seen={};
+    var list=(courses||[]).map(function(c){return c||{};});
+    list.forEach(function(c,i){
+      var id=String(c.id||"").trim();
+      if(!id)errors.push(L("A course is missing its id.","Un cours n'a pas d'identifiant."));
+      else if(seen[id])errors.push(L("Two courses use the id ","Deux cours utilisent l'identifiant ")+id+".");
+      seen[id]=1;
+      if(!Array.isArray(c.files)||!c.files.length)errors.push(L("The course ","Le cours ")+(id||String(i+1))+L(" lists no bank files."," ne liste aucun fichier de banque."));
+    });
+    if(!list.length)errors.push(L("The manifest needs at least one course.","Le manifeste doit contenir au moins un cours."));
+    if(errors.length)return {ok:false,errors:errors,backup:backup,json:""};
+    var outCourses=list.map(function(c){
+      var o={};
+      Object.keys(c).forEach(function(k){o[k]=c[k];});
+      o.id=String(c.id).trim();
+      o.files=c.files.slice();
+      if(c.shortName)o.shortName=String(c.shortName);else delete o.shortName;
+      o.summative=(c.summative===false)?false:true;
+      if(o.summative===false&&c.allowCodes===true)o.allowCodes=true;else delete o.allowCodes;
+      return o;
+    });
+    var out={};
+    if(base)Object.keys(base).forEach(function(k){if(k!=="courses")out[k]=base[k];});
+    out.courses=outCourses;
+    return {ok:true,errors:[],backup:backup,json:JSON.stringify(out,null,2)};
+  }
+
+  /* ---------- test seams (the Node harness drives these) ---------- */
+  var renderFromMapHook=null,mhSetCoursesHook=null,mhSaveHook=null;
+  window.__LOCAL_LOADER={
+    buildCourse:buildCourse,loadFromFiles:loadFromFiles,stageCourse:stageCourse,
+    stageRecord:stageRecord,trialEval:trialEval,
+    regParse:regParse,regMerge:regMerge,regRollCode:regRollCode,regLoadWith:regLoadWith,
+    regSaveWith:regSaveWith,regFind:regFind,regSerialize:regSerialize,regCleanCode:regCleanCode,
+    mfCompose:mfCompose,mfSuggestId:mfSuggestId,
+    _setRegTestStore:function(s){_regTestStore=s;},
+    _renderFromMap:function(map,allJs,src){if(renderFromMapHook)return renderFromMapHook(map,allJs,src);},
+    _mhSetCourses:function(cs){if(mhSetCoursesHook)mhSetCoursesHook(cs);},
+    _mhSave:function(){if(mhSaveHook)mhSaveHook();}
+  };
+
+  /* ---------- picker UI: the bank selector landing ---------- */
   function init(){
     var pk=document.getElementById("coursePicker");
     if(!pk||!window.__NOCOURSE)return;
@@ -10356,17 +10711,57 @@ if(window.__NOCOURSE){(function(){
     card.className="card";
     card.id="localCard";
     card.innerHTML="<h2 style=\"margin-top:0;\">"+esc(L("Local bank folder","Dossier de banques local"))+"</h2>"
-      +"<p class=\"sub\">"+esc(L("Load question banks from a folder on this computer, for example a synced Google Drive folder, instead of the hosted list above. The folder is read on this computer only; nothing is uploaded. Banks marked for local use cannot be shared by set code or link.","Chargez des banques de questions depuis un dossier sur cet ordinateur, par exemple un dossier Google Drive synchronisé, au lieu de la liste hébergée ci-dessus. Le dossier est lu sur cet ordinateur seulement; rien n'est téléversé. Les banques réservées à l'usage local ne peuvent pas être partagées par code d'ensemble ou par lien."))+"</p>"
+      +"<p class=\"sub\">"+esc(L("Start here: load question banks from a folder on this computer, for example a synced Google Drive folder. The folder is read on this computer only; nothing is uploaded. Online practice is off in the local version; banks loaded here are worked through Advanced Tools, and banks marked for local use cannot be shared by set code or link.","Commencez ici : chargez des banques de questions depuis un dossier sur cet ordinateur, par exemple un dossier Google Drive synchronisé. Le dossier est lu sur cet ordinateur seulement; rien n'est téléversé. La pratique en ligne est désactivée dans la version locale; les banques chargées ici s'utilisent par les outils avancés, et les banques réservées à l'usage local ne peuvent pas être partagées par code d'ensemble ou par lien."))+"</p>"
+      +"<p id=\"lfReturnWrap\" hidden><button type=\"button\" id=\"lfReturn\"></button></p>"
       +"<p><button type=\"button\" id=\"lfPick\">"+esc(L("Choose bank folder","Choisir le dossier de banques"))+"</button> "
       +"<button type=\"button\" class=\"alt\" id=\"lfPickFiles\">"+esc(L("Choose folder with the file picker","Choisir le dossier avec le sélecteur de fichiers"))+"</button>"
       +"<input type=\"file\" id=\"lfInput\" webkitdirectory hidden></p>"
       +"<p id=\"lfReconnectWrap\" hidden><button type=\"button\" class=\"alt\" id=\"lfReconnect\"></button></p>"
       +"<p class=\"sub\" id=\"lfStatus\" role=\"status\"></p>"
-      +"<div id=\"lfCourses\"></div>";
-    pk.appendChild(card);
+      +"<p class=\"sub\" id=\"lfUnlisted\" hidden></p>"
+      +"<div id=\"lfCourses\"></div>"
+      +"<h3>"+esc(L("Open a set from this folder","Ouvrir un ensemble depuis ce dossier"))+"</h3>"
+      +"<p><input type=\"text\" id=\"lfCode\" size=\"10\" maxlength=\"8\" placeholder=\""+esc(L("Set code","Code de l'ensemble"))+"\"> "
+      +"<button type=\"button\" class=\"alt\" id=\"lfCodeBtn\">"+esc(L("Open set","Ouvrir l'ensemble"))+"</button></p>"
+      +"<p class=\"sub\" id=\"lfCodeStatus\" role=\"status\"></p>"
+      +"<h3><button type=\"button\" class=\"alt\" id=\"mhToggle\">"+esc(L("Manifest helper","Assistant de manifeste"))+"</button></h3>"
+      +"<div id=\"mhBody\" hidden>"
+      +"<p class=\"sub\" id=\"mhNote\"></p>"
+      +"<div id=\"mhFiles\"></div>"
+      +"<div id=\"mhCourses\"></div>"
+      +"<p><button type=\"button\" class=\"alt\" id=\"mhAddCourse\">"+esc(L("Add a course","Ajouter un cours"))+"</button></p>"
+      +"<p><button type=\"button\" id=\"mhSave\">"+esc(L("Save manifest.json","Enregistrer manifest.json"))+"</button> "
+      +"<span class=\"sub\" id=\"mhStatus\" role=\"status\"></span></p>"
+      +"<div id=\"mhJsonWrap\" hidden><p><textarea id=\"mhJson\" rows=\"12\" style=\"width:100%;\" readonly></textarea></p>"
+      +"<p><button type=\"button\" class=\"alt\" id=\"mhDownload\">"+esc(L("Download manifest.json","Télécharger manifest.json"))+"</button></p></div>"
+      +"</div>";
+    /* The bank selector is the landing view on local.html: the
+       card goes first in the picker, ahead of the hosted list. */
+    if(pk.firstChild)pk.insertBefore(card,pk.firstChild);else pk.appendChild(card);
     var status=document.getElementById("lfStatus");
     var coursesBox=document.getElementById("lfCourses");
+    var unlistedEl=document.getElementById("lfUnlisted");
     function say(t){status.textContent=t;}
+
+    var lastHandle=null,lastFolderName="",lastResult=null,mhCourses=null;
+
+    /* A course staged earlier in this browser session can be
+       re-entered directly; the folder never needs re-picking
+       just to get back to it. */
+    (function(){
+      var staged=null;
+      try{staged=JSON.parse(sessionStorage.getItem(LS_KEY)||"null");}catch(e){}
+      if(staged&&staged.course&&staged.course.id&&staged.bankText){
+        var wrap=document.getElementById("lfReturnWrap");
+        var btn=document.getElementById("lfReturn");
+        btn.textContent=L("Return to ","Retourner à ")+(staged.course.shortName||staged.course.id);
+        wrap.hidden=false;
+        btn.addEventListener("click",function(){
+          location.search="?course="+encodeURIComponent(staged.course.id)+"&local=1";
+        });
+      }
+    })();
+
     function render(result){
       coursesBox.innerHTML="";
       result.errors.forEach(function(e){
@@ -10379,7 +10774,7 @@ if(window.__NOCOURSE){(function(){
         b.textContent=rec.course.shortName;
         b.addEventListener("click",function(){
           say(L("Loading ","Chargement de ")+rec.course.shortName+"...");
-          if(!stageCourse(rec))say(L("That bank is too large to stage in this browser tab. Try a smaller bank folder.","Cette banque est trop grande pour être préparée dans cet onglet. Essayez un dossier de banques plus petit."));
+          if(!stageCourse(rec,lastFolderName))say(L("That bank is too large to stage in this browser tab. Try a smaller bank folder.","Cette banque est trop grande pour être préparée dans cet onglet. Essayez un dossier de banques plus petit."));
         });
         row.appendChild(b);
         var note=document.createElement("span");
@@ -10388,20 +10783,205 @@ if(window.__NOCOURSE){(function(){
         row.appendChild(note);
         coursesBox.appendChild(row);
       });
+      if(result.unlisted&&result.unlisted.length){
+        unlistedEl.textContent=result.unlisted.length+" "+L("bank files in this folder are not in the manifest and will not load: ","fichiers de banque dans ce dossier ne figurent pas dans le manifeste et ne se chargeront pas : ")+result.unlisted.join(", ")+".";
+        unlistedEl.hidden=false;
+      }else unlistedEl.hidden=true;
       if(result.courses.length)say(L("Folder read. Choose a course to open it.","Dossier lu. Choisissez un cours pour l'ouvrir."));
       else if(!result.errors.length)say(L("No courses could be loaded from that folder.","Aucun cours n'a pu être chargé depuis ce dossier."));
     }
-    function useMap(map){
+    function useMap(map,allJs,src){
+      src=src||{};
+      lastHandle=src.handle||null;
+      lastFolderName=src.handle?(src.handle.name||""):(src.folderName||"");
       say(L("Reading the folder...","Lecture du dossier..."));
-      loadFromFiles(map).then(render,function(e){say(syntaxName(e));});
+      loadFromFiles(map,allJs).then(function(result){
+        lastResult=result;
+        mhCourses=clone(result.rawCourses||[]);
+        render(result);
+        renderMhNote();renderMhFiles();renderMhCourses();
+      },function(e){say(syntaxName(e));});
     }
+    renderFromMapHook=function(map,allJs,src){useMap(map,allJs,src);};
+
+    /* ----- open a set by its local registry code ----- */
+    document.getElementById("lfCodeBtn").addEventListener("click",function(){
+      var st=document.getElementById("lfCodeStatus");
+      var code=regCleanCode(document.getElementById("lfCode").value);
+      if(!code){st.textContent=L("Enter a set code first.","Entrez d'abord un code d'ensemble.");return;}
+      if(!lastResult){st.textContent=L("Choose the bank folder first, then enter the code.","Choisissez d'abord le dossier de banques, puis entrez le code.");return;}
+      var fileLoaded=regParse(lastResult.registryRaw);
+      regLoadWith(regIdbStore(lastFolderName)).then(function(idbLoaded){
+        var entry=regFind(regMerge(fileLoaded.entries,idbLoaded.entries),code);
+        if(!entry){st.textContent=L("That code is not in this folder's registry.","Ce code ne figure pas dans le registre de ce dossier.");return;}
+        var rec=null;
+        lastResult.courses.forEach(function(r){if(r.course.id===entry.courseId)rec=r;});
+        if(!rec){st.textContent=L("That set belongs to ","Cet ensemble appartient à ")+entry.courseId+L(", which did not load from this folder.",", qui ne s'est pas chargé depuis ce dossier.");return;}
+        if(!stageRecord(rec,lastFolderName)){st.textContent=L("That bank is too large to stage in this browser tab.","Cette banque est trop grande pour être préparée dans cet onglet.");return;}
+        location.search=regOpenAddress(entry);
+      });
+    });
+
+    /* ----- the manifest helper ----- */
+    document.getElementById("mhToggle").addEventListener("click",function(){
+      var body=document.getElementById("mhBody");
+      body.hidden=!body.hidden;
+      if(!body.hidden){renderMhNote();renderMhFiles();renderMhCourses();}
+    });
+    function renderMhNote(){
+      var note=document.getElementById("mhNote");
+      if(!lastResult){
+        note.textContent=L("Pick a bank folder above to use the manifest helper.","Choisissez un dossier de banques ci-dessus pour utiliser l'assistant de manifeste.");
+        return;
+      }
+      var msgs=[];
+      if(lastHandle)msgs.push(L("The helper writes manifest.json into the picked folder.","L'assistant écrit manifest.json dans le dossier choisi."));
+      else msgs.push(L("This browser route cannot write into the folder. The helper shows the manifest as text to copy or download, to save as manifest.json in the folder yourself.","Ce parcours de navigateur ne peut pas écrire dans le dossier. L'assistant montre le manifeste en texte à copier ou à télécharger, à enregistrer vous-même comme manifest.json dans le dossier."));
+      if(lastResult.manifestMalformed)msgs.push(L("The manifest.json in this folder could not be read. Saving from the helper makes a dated backup copy of it first.","Le manifest.json de ce dossier n'a pas pu être lu. Un enregistrement depuis l'assistant en fait d'abord une copie de sauvegarde datée."));
+      msgs.push(L("New courses start as summative banks with set codes off. Set codes are allowed only when a course is not marked summative and its allow box is also ticked.","Les nouveaux cours commencent comme des banques sommatives, sans codes d'ensemble. Les codes sont autorisés seulement quand un cours n'est pas marqué sommatif et que sa case d'autorisation est aussi cochée."));
+      note.textContent=msgs.join(" ");
+    }
+    function renderMhFiles(){
+      var box=document.getElementById("mhFiles");
+      box.innerHTML="";
+      if(!lastResult)return;
+      var head=document.createElement("p");head.className="sub";
+      head.textContent=L("Bank files in this folder:","Fichiers de banque dans ce dossier :");
+      box.appendChild(head);
+      var names=lastResult.allJs||[];
+      if(!names.length){
+        var none=document.createElement("p");none.className="sub";
+        none.textContent=L("No bank files (.js) were found in this folder.","Aucun fichier de banque (.js) n'a été trouvé dans ce dossier.");
+        box.appendChild(none);
+        return;
+      }
+      names.forEach(function(name){
+        var inC=[];
+        (mhCourses||[]).forEach(function(c){if((c.files||[]).indexOf(name)>=0)inC.push(c.id||"?");});
+        var p=document.createElement("p");p.className="sub";p.style.margin="2px 0";
+        p.textContent=name+(inC.length?(L(": in the manifest (",": dans le manifeste (")+inC.join(", ")+")"):L(": not in the manifest",": pas dans le manifeste"));
+        box.appendChild(p);
+      });
+    }
+    function renderMhCourses(){
+      var box=document.getElementById("mhCourses");
+      box.innerHTML="";
+      (mhCourses||[]).forEach(function(c,ci){
+        var wrap=document.createElement("div");
+        wrap.className="card";wrap.style.margin="8px 0";
+        var head=document.createElement("p");head.style.margin="0 0 6px;";
+        var idLab=document.createElement("label");
+        idLab.appendChild(document.createTextNode(L("Course id ","Identifiant du cours ")));
+        var idIn=document.createElement("input");idIn.type="text";idIn.size=18;idIn.value=c.id||"";
+        idIn.addEventListener("change",function(){mhCourses[ci].id=idIn.value;renderMhFiles();});
+        idLab.appendChild(idIn);head.appendChild(idLab);
+        head.appendChild(document.createTextNode("  "));
+        var nmLab=document.createElement("label");
+        nmLab.appendChild(document.createTextNode(L("Display name ","Nom affiché ")));
+        var nmIn=document.createElement("input");nmIn.type="text";nmIn.size=26;nmIn.value=c.shortName||c.name||"";
+        nmIn.addEventListener("change",function(){mhCourses[ci].shortName=nmIn.value;});
+        nmLab.appendChild(nmIn);head.appendChild(nmLab);
+        wrap.appendChild(head);
+        var flags=document.createElement("p");flags.style.margin="0 0 6px;";
+        var sumLab=document.createElement("label");
+        var sumIn=document.createElement("input");sumIn.type="checkbox";sumIn.checked=(c.summative!==false);
+        sumIn.addEventListener("change",function(){
+          mhCourses[ci].summative=sumIn.checked?true:false;
+          if(sumIn.checked)mhCourses[ci].allowCodes=false;
+          renderMhCourses();
+        });
+        sumLab.appendChild(sumIn);
+        sumLab.appendChild(document.createTextNode(" "+L("Summative bank (set codes off)","Banque sommative (codes d'ensemble désactivés)")));
+        flags.appendChild(sumLab);
+        flags.appendChild(document.createTextNode("  "));
+        var alLab=document.createElement("label");
+        var alIn=document.createElement("input");alIn.type="checkbox";alIn.checked=(c.allowCodes===true);
+        alIn.disabled=(c.summative!==false);
+        alIn.addEventListener("change",function(){mhCourses[ci].allowCodes=alIn.checked?true:false;});
+        alLab.appendChild(alIn);
+        alLab.appendChild(document.createTextNode(" "+L("Allow set codes","Autoriser les codes d'ensemble")));
+        flags.appendChild(alLab);
+        wrap.appendChild(flags);
+        (c.files||[]).forEach(function(fn,fi){
+          var row=document.createElement("p");row.style.margin="2px 0";
+          row.appendChild(document.createTextNode(fn+" "));
+          var up=document.createElement("button");up.type="button";up.className="alt";up.textContent="↑";up.title=L("Move up","Monter");up.disabled=(fi===0);
+          up.addEventListener("click",function(){var f=mhCourses[ci].files;var t=f[fi-1];f[fi-1]=f[fi];f[fi]=t;renderMhCourses();renderMhFiles();});
+          var dn=document.createElement("button");dn.type="button";dn.className="alt";dn.textContent="↓";dn.title=L("Move down","Descendre");dn.disabled=(fi>=(c.files||[]).length-1);
+          dn.addEventListener("click",function(){var f=mhCourses[ci].files;var t=f[fi+1];f[fi+1]=f[fi];f[fi]=t;renderMhCourses();renderMhFiles();});
+          var rm=document.createElement("button");rm.type="button";rm.className="alt";rm.textContent=L("Remove","Retirer");
+          rm.addEventListener("click",function(){mhCourses[ci].files.splice(fi,1);renderMhCourses();renderMhFiles();});
+          row.appendChild(up);row.appendChild(document.createTextNode(" "));
+          row.appendChild(dn);row.appendChild(document.createTextNode(" "));
+          row.appendChild(rm);
+          wrap.appendChild(row);
+        });
+        var addRow=document.createElement("p");addRow.style.margin="6px 0 0;";
+        var sel=document.createElement("select");
+        var o0=document.createElement("option");o0.value="";o0.textContent=L("Add a bank file...","Ajouter un fichier de banque...");
+        sel.appendChild(o0);
+        (lastResult?lastResult.allJs||[]:[]).forEach(function(name){
+          if((c.files||[]).indexOf(name)>=0)return;
+          var o=document.createElement("option");o.value=name;o.textContent=name;sel.appendChild(o);
+        });
+        sel.addEventListener("change",function(){
+          if(!sel.value)return;
+          mhCourses[ci].files=(mhCourses[ci].files||[]).concat([sel.value]);
+          renderMhCourses();renderMhFiles();
+        });
+        addRow.appendChild(sel);
+        addRow.appendChild(document.createTextNode("  "));
+        var rc=document.createElement("button");rc.type="button";rc.className="alt";rc.textContent=L("Remove this course","Retirer ce cours");
+        rc.addEventListener("click",function(){mhCourses.splice(ci,1);renderMhCourses();renderMhFiles();});
+        addRow.appendChild(rc);
+        wrap.appendChild(addRow);
+        box.appendChild(wrap);
+      });
+    }
+    document.getElementById("mhAddCourse").addEventListener("click",function(){
+      var unlisted=(lastResult&&lastResult.unlisted)||[];
+      var first=unlisted.length?unlisted[0]:null;
+      mhCourses=mhCourses||[];
+      mhCourses.push({id:first?mfSuggestId(first):"course",shortName:"",files:first?[first]:[],summative:true});
+      renderMhCourses();renderMhFiles();
+    });
+    function mhSave(){
+      var st=document.getElementById("mhStatus");
+      if(!lastResult){st.textContent=L("Pick a bank folder first.","Choisissez d'abord un dossier de banques.");return;}
+      var res=mfCompose(lastResult.manifestRaw,mhCourses||[]);
+      if(!res.ok){st.textContent=res.errors.join(" ");return;}
+      if(lastHandle){
+        st.textContent=L("Saving...","Enregistrement...");
+        ensureHandlePerm(lastHandle,"readwrite").then(function(ok){
+          if(!ok){st.textContent=L("Permission to write to the folder was not granted, so manifest.json was not saved.","La permission d'écrire dans le dossier n'a pas été accordée, alors manifest.json n'a pas été enregistré.");return;}
+          var chain=Promise.resolve();
+          if(res.backup)chain=writeHandleFile(lastHandle,"manifest.backup-"+regToday()+".json",res.backup);
+          chain.then(function(){return writeHandleFile(lastHandle,"manifest.json",res.json);}).then(function(){
+            st.textContent=L("manifest.json saved to the folder.","manifest.json enregistré dans le dossier.")+(res.backup?(" "+L("The unreadable manifest.json was first copied to a dated backup file.","Le manifest.json illisible a d'abord été copié dans un fichier de sauvegarde daté.")):"");
+            return readFolderHandle(lastHandle).then(function(r){useMap(r.map,r.allJs,{handle:lastHandle});});
+          },function(){st.textContent=L("manifest.json could not be saved.","manifest.json n'a pas pu être enregistré.");});
+        });
+      }else{
+        var wrap=document.getElementById("mhJsonWrap"),ta=document.getElementById("mhJson");
+        ta.value=res.json;wrap.hidden=false;
+        st.textContent=L("Copy or download this text and save it as manifest.json in the folder. It has not been saved for you.","Copiez ou téléchargez ce texte et enregistrez-le comme manifest.json dans le dossier. Il n'a pas été enregistré pour vous.");
+      }
+    }
+    document.getElementById("mhSave").addEventListener("click",mhSave);
+    document.getElementById("mhDownload").addEventListener("click",function(){
+      downloadText("manifest.json",document.getElementById("mhJson").value);
+    });
+    mhSetCoursesHook=function(cs){mhCourses=clone(cs||[]);renderMhCourses();renderMhFiles();};
+    mhSaveHook=mhSave;
+
+    /* ----- folder picking ----- */
     var pickBtn=document.getElementById("lfPick");
     if(typeof window.showDirectoryPicker!=="function"){pickBtn.hidden=true;}
     else pickBtn.addEventListener("click",function(){
       window.showDirectoryPicker().then(function(handle){
         idbSet("folder",handle).catch(function(){});
         return readFolderHandle(handle);
-      }).then(useMap,function(e){
+      }).then(function(r){useMap(r.map,r.allJs,{handle:handle});},function(e){
         if(e&&e.name==="AbortError")return;
         say(L("That folder could not be read: ","Ce dossier n'a pas pu être lu : ")+syntaxName(e));
       });
@@ -10409,17 +10989,15 @@ if(window.__NOCOURSE){(function(){
     var input=document.getElementById("lfInput");
     document.getElementById("lfPickFiles").addEventListener("click",function(){input.click();});
     input.addEventListener("change",function(){
-      var map={};
-      Array.prototype.forEach.call(input.files||[],function(f){
-        map[f.webkitRelativePath||f.name]=f;
-      });
-      var names=Object.keys(map);
-      var chain=Promise.resolve();
+      var files=Array.prototype.slice.call(input.files||[]);
+      var folderName="";
+      if(files.length&&files[0].webkitRelativePath)folderName=files[0].webkitRelativePath.split("/")[0];
       var texts={};
-      names.forEach(function(n){
-        chain=chain.then(function(){return map[n].text().then(function(t){texts[n]=t;});});
+      var chain=Promise.resolve();
+      files.forEach(function(f){
+        chain=chain.then(function(){return f.text().then(function(t){texts[f.webkitRelativePath||f.name]=t;});});
       });
-      chain.then(function(){useMap(texts);},function(e){say(syntaxName(e));});
+      chain.then(function(){useMap(texts,null,{folderName:folderName});},function(e){say(syntaxName(e));});
     });
     idbGet("folder").then(function(handle){
       if(!handle||!handle.name)return;
@@ -10428,23 +11006,171 @@ if(window.__NOCOURSE){(function(){
       btn.textContent=L("Reconnect to ","Reconnecter à ")+handle.name;
       wrap.hidden=false;
       btn.addEventListener("click",function(){
-        var opts={mode:"read"};
-        var perm=(handle.queryPermission)?handle.queryPermission(opts):Promise.resolve("granted");
-        perm.then(function(state){
-          if(state==="granted")return handle;
-          if(handle.requestPermission)return handle.requestPermission(opts).then(function(s2){
-            if(s2!=="granted")throw new Error("permission not granted");
-            return handle;
-          });
-          throw new Error("permission not granted");
-        }).then(function(h){return readFolderHandle(h);}).then(useMap,function(e){
+        ensureHandlePerm(handle,"read").then(function(ok){
+          if(!ok)throw new Error("permission not granted");
+          return readFolderHandle(handle);
+        }).then(function(r){useMap(r.map,r.allJs,{handle:handle});},function(e){
           say(L("The folder could not be reconnected: ","Le dossier n'a pas pu être reconnecté : ")+syntaxName(e));
         });
       });
     },function(){});
   }
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);
-  else init();
+
+  /* ---------- course page: the local registry panel ----------
+     Injected at the top of the session area whenever a composed
+     set (exam or practice sheet) is on screen in the teacher
+     view: save it to the folder registry under a fresh code,
+     open a saved set by code, or list the folder's saved sets.
+     Online practice is off in local mode, so this panel, inside
+     Advanced Tools, is where local sets live. */
+  function initCourse(){
+    if(!window.__COURSE||!window.__LOCAL_COURSE)return;
+    if(typeof applyLocalPracticeOff==="function")applyLocalPracticeOff();
+    var staged=null;
+    try{staged=JSON.parse(sessionStorage.getItem(LS_KEY)||"null");}catch(e){}
+    var regKey=(staged&&staged.folderName)||("course:"+window.__COURSE.id);
+    var panel=null;
+    function setOnScreen(){
+      if(typeof TEACHER==="undefined"||!TEACHER)return false;
+      if(typeof T==="undefined"||!T)return false;
+      return T.view==="exam"||T.view==="sheet";
+    }
+    function status(t){if(panel){var st=panel.querySelector("#lregStatus");if(st)st.textContent=t;}}
+    function showNotes(loaded){
+      if(!panel)return;
+      var note=panel.querySelector("#lregNote");
+      var msgs=[];
+      if(loaded.malformed)msgs.push(L("local-registry.json in this folder could not be read, so it is being treated as empty. It will not be overwritten as-is: a dated backup copy is made before any save.","Le fichier local-registry.json dans ce dossier n'a pas pu être lu, alors il est traité comme vide. Il ne sera pas écrasé tel quel : une copie de sauvegarde datée est faite avant tout enregistrement."));
+      if(loaded.store&&loaded.store.kind==="browser")msgs.push(L("This browser has no writable folder handle for this folder (the file-picker route), so saved sets are kept in this browser only. Use Download registry file to get local-registry.json and place it in the folder yourself.","Ce navigateur n'a pas d'accès inscriptible à ce dossier (le parcours par sélecteur de fichiers), alors les ensembles enregistrés sont gardés dans ce navigateur seulement. Utilisez Télécharger le fichier de registre pour obtenir local-registry.json et le placer vous-même dans le dossier."));
+      if(msgs.length){note.textContent=msgs.join(" ");note.hidden=false;}
+      else note.hidden=true;
+      var dl=panel.querySelector("#lregDownload");
+      if(loaded.store&&loaded.store.kind==="browser"){
+        dl.hidden=false;
+        dl.onclick=function(){downloadText("local-registry.json",regSerialize(loaded.entries||[]));};
+      }else dl.hidden=true;
+    }
+    function renderList(loaded){
+      if(!panel)return;
+      var box=panel.querySelector("#lregList");
+      box.innerHTML="";
+      var entries=(loaded.entries||[]).slice().sort(function(a,b){return String(b.created||"").localeCompare(String(a.created||""));});
+      if(!entries.length){
+        var p=document.createElement("p");p.className="hint";
+        p.textContent=L("No sets are saved in this folder's registry yet.","Aucun ensemble n'est encore enregistré au registre de ce dossier.");
+        box.appendChild(p);
+        return;
+      }
+      entries.forEach(function(e){
+        var row=document.createElement("p");row.style.margin="4px 0";
+        var txt=document.createElement("span");
+        txt.textContent=e.code+" · "+e.description+(e.courseId!==window.__COURSE.id?(" · "+e.courseId):"");
+        row.appendChild(txt);
+        if(e.courseId===window.__COURSE.id){
+          row.appendChild(document.createTextNode(" "));
+          var b=document.createElement("button");b.type="button";b.className="alt";b.textContent=L("Open","Ouvrir");
+          b.addEventListener("click",function(){location.search=regOpenAddress(e);});
+          row.appendChild(b);
+        }
+        box.appendChild(row);
+      });
+    }
+    function onSave(){
+      var desc=(panel.querySelector("#lregDesc").value||"").trim();
+      if(!desc){status(L("A description is required to save a set.","Une description est requise pour enregistrer un ensemble."));return;}
+      var payload=regPayloadForSet();
+      if(!payload){status(L("There is no composed set on screen to save.","Aucun ensemble composé n'est affiché à enregistrer."));return;}
+      status(L("Saving...","Enregistrement..."));
+      regLoadUI(regKey).then(function(loaded){
+        var go=function(fresh){
+          var code=regRollCode(fresh.entries);
+          if(!code){status(L("A free code could not be found in this folder's registry.","Aucun code libre n'a été trouvé dans le registre de ce dossier."));return;}
+          var entry={code:code,description:desc,courseId:window.__COURSE.id,created:new Date().toISOString(),payload:payload};
+          regSaveUI(regKey,fresh,entry).then(function(res){
+            fresh.entries=res.entries;
+            showNotes(fresh);renderList(fresh);
+            status(L("Saved as code ","Enregistré sous le code ")+code+L(" in this folder's registry."," au registre de ce dossier.")+(res.kind==="browser"?(" "+L("The set is kept in this browser; download the registry file to place it in the folder.","L'ensemble est gardé dans ce navigateur; téléchargez le fichier de registre pour le placer dans le dossier.")):""));
+          },function(){status(L("The set could not be saved. Check the folder permission and try again.","L'ensemble n'a pas pu être enregistré. Vérifiez la permission du dossier et réessayez."));});
+        };
+        if(loaded.store&&loaded.store.kind==="folder"&&loaded.handle){
+          ensureHandlePerm(loaded.handle,"readwrite").then(function(ok){
+            if(!ok){status(L("Permission to write to the folder was not granted, so the set was not saved.","La permission d'écrire dans le dossier n'a pas été accordée, alors l'ensemble n'a pas été enregistré."));return;}
+            /* Permission may have just been granted, so read the
+               registry again before rolling a code against it. */
+            regLoadUI(regKey).then(go,function(){go(loaded);});
+          });
+        }else go(loaded);
+      },function(){status(L("The registry could not be read, so the set was not saved.","Le registre n'a pas pu être lu, alors l'ensemble n'a pas été enregistré."));});
+    }
+    function onOpen(){
+      var code=regCleanCode(panel.querySelector("#lregCode").value);
+      if(!code){status(L("Enter a set code first.","Entrez d'abord un code d'ensemble."));return;}
+      regLoadUI(regKey).then(function(loaded){
+        showNotes(loaded);
+        var entry=regFind(loaded.entries,code);
+        if(!entry){status(L("That code is not in this folder's registry.","Ce code ne figure pas dans le registre de ce dossier."));return;}
+        if(entry.courseId!==window.__COURSE.id){
+          status(L("That code belongs to ","Ce code appartient à ")+entry.courseId+L(" in this folder. Open that bank from the folder first."," dans ce dossier. Ouvrez d'abord cette banque depuis le dossier."));
+          return;
+        }
+        location.search=regOpenAddress(entry);
+      },function(){status(L("The registry could not be read.","Le registre n'a pas pu être lu."));});
+    }
+    function onList(){
+      regLoadUI(regKey).then(function(loaded){
+        showNotes(loaded);renderList(loaded);
+      },function(){status(L("The registry could not be read.","Le registre n'a pas pu être lu."));});
+    }
+    function buildPanel(sess){
+      panel=document.createElement("div");
+      panel.className="codeteach";
+      panel.id="lregPanel";
+      panel.innerHTML="<p style=\"margin:0 0 6px;\"><b>"+esc(L("Local set registry (this folder)","Registre local des ensembles (ce dossier)"))+"</b></p>"
+        +"<p class=\"hint\" id=\"lregOpened\" hidden style=\"margin:0 0 6px;\"></p>"
+        +"<p style=\"margin:0 0 6px;\"><input type=\"text\" id=\"lregDesc\" size=\"42\" placeholder=\""+esc(L("Description, e.g. Math 2200 Unit 3 Assignment, December 2026","Description, p. ex. Mathématiques 2200, devoir de l'unité 3, décembre 2026"))+"\"> "
+        +"<button type=\"button\" class=\"alt\" id=\"lregSaveBtn\">"+esc(L("Save set to local registry","Enregistrer l'ensemble au registre local"))+"</button></p>"
+        +"<p style=\"margin:0 0 6px;\"><input type=\"text\" id=\"lregCode\" size=\"10\" maxlength=\"8\" placeholder=\""+esc(L("Set code","Code de l'ensemble"))+"\"> "
+        +"<button type=\"button\" class=\"alt\" id=\"lregOpenBtn\">"+esc(L("Open set","Ouvrir l'ensemble"))+"</button> "
+        +"<button type=\"button\" class=\"alt\" id=\"lregListBtn\">"+esc(L("Saved sets in this folder","Ensembles enregistrés dans ce dossier"))+"</button></p>"
+        +"<div id=\"lregList\"></div>"
+        +"<p class=\"hint\" id=\"lregNote\" hidden style=\"margin:6px 0 0;\"></p>"
+        +"<p style=\"margin:6px 0 0;\"><button type=\"button\" class=\"alt\" id=\"lregDownload\" hidden>"+esc(L("Download registry file","Télécharger le fichier de registre"))+"</button></p>"
+        +"<p class=\"hint\" id=\"lregStatus\" role=\"status\" style=\"margin:6px 0 0;\"></p>";
+      sess.insertBefore(panel,sess.firstChild);
+      panel.querySelector("#lregSaveBtn").addEventListener("click",onSave);
+      panel.querySelector("#lregOpenBtn").addEventListener("click",onOpen);
+      panel.querySelector("#lregListBtn").addEventListener("click",onList);
+      var lreg=new URLSearchParams(location.search).get("lreg");
+      if(lreg){
+        var op=panel.querySelector("#lregOpened");
+        op.textContent=L("Set ","Ensemble ")+regCleanCode(lreg)+L(" opened from this folder's registry."," ouvert depuis le registre de ce dossier.");
+        op.hidden=false;
+        regLoadUI(regKey).then(function(loaded){
+          var e=regFind(loaded.entries,lreg);
+          if(e)op.textContent=L("Set ","Ensemble ")+e.code+L(" opened from this folder's registry: "," ouvert depuis le registre de ce dossier : ")+e.description;
+          showNotes(loaded);
+        },function(){});
+      }
+    }
+    function tick(){
+      var sess=document.getElementById("session");
+      if(!sess||!setOnScreen())return;
+      if(document.getElementById("lregPanel"))return;
+      buildPanel(sess);
+    }
+    if(typeof MutationObserver!=="undefined"){
+      var sess0=document.getElementById("session");
+      if(sess0){
+        var mo=new MutationObserver(function(){tick();});
+        mo.observe(sess0,{childList:true});
+      }
+    }
+    tick();
+  }
+
+  function bootInits(){init();initCourse();}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bootInits);
+  else bootInits();
 })();
 </script>
 </body>

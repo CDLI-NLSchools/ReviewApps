@@ -4,28 +4,44 @@ Built December 9, 2026, at Jason's commission. The pilot adds a second
 door into the Review Apps: a page, `local.html`, served from the same
 GitHub Pages site as the hosted app, that loads question banks from a
 folder on the teacher's own computer instead of the hosted registry.
-The hosted app (`index.html`) is unchanged in behaviour; the only
-change it carries is the no-mint guard described below, which is inert
-for every hosted course because no hosted course sets the flag it
-reads.
+The hosted app (`index.html`) is unchanged in behaviour; the changes
+it carries are the no-mint guard and the local-mode guards described
+below, all of which key off state that only a local course sets, so
+they are inert for every hosted course.
+
+A second round of changes landed the same day, after the first
+hands-on test: online practice is off in local mode altogether, the
+bank selector is the landing view on `local.html`, a local set
+registry lives in the bank folder, a manifest helper builds and
+updates `manifest.json` without hand-editing, and the course
+selection now persists across every in-app navigation (the boot-out
+fix). Each has its own section below.
 
 ## How a teacher uses it
 
 1. Use Chrome or Edge. The folder picker (the File System Access API)
    does not exist in Firefox or Safari. A fallback file-picker control
    is offered everywhere, but it asks for the folder on every visit.
-2. Open `local.html` on the Review Apps site. Below the hosted course
-   list there is a "Local bank folder" card.
+2. Open `local.html` on the Review Apps site. The first thing on the
+   page is the "Local bank folder" selector; the hosted course list
+   sits below it. If a course was already staged earlier in this
+   browser session, the selector also offers a "Return to (course)"
+   button, so getting back to it never needs the folder again.
 3. Click "Choose bank folder" and point it at the bank folder, for
    example a folder synced by Google Drive for Desktop. The app reads
    `manifest.json` in that folder, checks every bank file it lists,
    and offers one button per course that loaded cleanly. A bank file
    that fails to load (a half-synced file is the standing example) is
    named in a plain error and its course is simply not offered; the
-   page and the other courses are unaffected.
+   page and the other courses are unaffected. Bank files present in
+   the folder but not named in the manifest are reported in a notice
+   on the selector (see "The unlisted-files notice" below).
 4. Click a course. The app stages that course's bank in the tab and
-   reloads on the course's local address. Practice, sheets and exams
-   then work exactly as they do for a hosted course.
+   reloads on the course's local address. From there the working
+   surface is Advanced Tools: compose practice sheets and exams and
+   print them, and save composed sets to the folder's local registry.
+   Online practice is turned off in the local version (see "Online
+   practice is off in local mode" below).
 5. On a later visit, the card offers "Reconnect to (folder name)":
    the browser remembers the folder (its handle is kept in the
    browser's own IndexedDB), but Chrome and Edge may ask you to
@@ -91,6 +107,54 @@ under the id `math-9-local`. Download that folder, copy it into a
 Drive folder or anywhere local, and point the picker at it to see the
 whole flow, including the mint refusal.
 
+### The manifest helper
+
+The "Manifest helper" section of the bank selector builds and updates
+`manifest.json` without hand-editing JSON. It was placed on the
+selector landing rather than on its own page because the landing
+already holds the folder handle, the loaded manifest and the folder's
+file list, and a save can re-read the folder through the same handle
+and refresh the selector in place.
+
+- With a folder picked, the helper lists every `.js` bank file in the
+  folder and whether it is in the manifest, and under which course.
+- Courses can be assembled and edited: group files into a course
+  (files keep their load order, adjustable with move up and move down
+  buttons), set the course id (suggested from the first file's name,
+  editable, and checked for duplicates at save), the display name,
+  and the flags. A course can also be removed, and files can be added
+  to or removed from it. Editing an existing course starts from its
+  manifest entry, so fields the helper does not manage (units,
+  presets, and any other keys, on the entry or at the top level of
+  the manifest) survive a helper save untouched.
+- The flags follow the no-mint semantics exactly: a new course starts
+  as a summative bank with set codes off, and the "Allow set codes"
+  box can only be ticked when the course is not marked summative.
+  Codes are allowed only when both conditions hold.
+- Saving with a writable folder handle writes `manifest.json` into
+  the folder (readwrite permission is requested at the save click),
+  and the selector re-reads the folder and reflects the new manifest
+  at once, with no re-pick. If the existing `manifest.json` cannot be
+  parsed, the helper warns about it, and the save first copies it to
+  a dated backup file (`manifest.backup-<date>.json`) in the folder
+  before writing the fresh manifest.
+- On the fallback file-picker route there is no writable handle, so
+  the helper instead shows the assembled manifest as JSON text to
+  copy or download, with a plain note that it has not been saved and
+  must be saved as `manifest.json` into the folder by hand. It never
+  claims a fallback save reached the folder.
+
+### The unlisted-files notice
+
+When a folder is picked, the `.js` files present in the folder are
+compared against the files named across all manifest course entries.
+Any bank file present but not listed is reported on the selector in a
+plain bilingual notice: "N bank files in this folder are not in the
+manifest and will not load: (filenames)." The notice is informational
+only; the manifest helper above is the way to act on it.
+`manifest.json`, `local-registry.json` and registry backups are not
+bank files and never appear in the comparison.
+
 ## Set codes and share links: the no-mint guarantee
 
 A summative bank must never leak its questions through the app's
@@ -124,37 +188,177 @@ individual buttons:
   surface that does not pass through `tLinkCodeFor`) returns
   nothing for a noMint course, so a printed sheet or exam from a
   local summative bank carries no code box and no QR code.
-- Practice, composing sheets and exams, and printing all work
-  normally. Only the sharing surfaces are off.
+- Composing sheets and exams, and printing, all work normally.
+  The sharing surfaces are off, and (next section) online
+  practice is off too. The sanctioned replacement for a set code
+  in local mode is the local registry, two sections down.
 
 The guard lives in the shell builder's sources (build-shell.py, plus
 the printcode snippet), so both `index.html` and `local.html` carry
 it. On `index.html` it is inert: the flag is read from the active
 course's configuration, and no hosted course sets it.
 
+## Online practice is off in local mode
+
+The local build exists for summative bank work: composing and
+printing assessments through Advanced Tools. Student online practice
+is not wanted there, and turning it off also removes most of the
+share surface by construction. Whenever a local course is active on
+`local.html` (any local course, not only summative ones):
+
+- The practice start controls on the course page (Practice online,
+  the readiness check and the prerequisite check buttons) are hidden,
+  with a short bilingual explanation in their place: "Online practice
+  is turned off in the local version. Use Advanced Tools to build and
+  print assessments from this bank."
+- Starting practice anyway, by a direct practice address (unit,
+  topics or prerequisite-check parameters) or by a set address that
+  names the online view, refuses into the same explanation instead
+  of dealing questions. A set address that names a sheet or an exam
+  also refuses in a student context; in the teacher view those are
+  the local registry's open surface and still rebuild (see the
+  registry section). After a refusal, the address dispatch does not
+  fall through to composing a fresh sheet or exam from the same
+  address, so a refused code never silently becomes a different set.
+- A set carried across the Advanced Tools switch is restored only
+  for the print views (exam and sheet) in local mode, never as an
+  online set, and no online resume banner is offered.
+- What keeps working, in full: Advanced Tools (the exam composer,
+  the sheet builder, editing, printing), including practice sheets.
+  The sheet call, stated plainly: a practice sheet is a printable,
+  so sheets stay available in local mode; what is disabled is
+  online interactive play, the one-at-a-time rendered practice
+  session and everything that routes into it. The set player
+  (`play.html`) is not part of local mode and is unchanged.
+- The no-mint guard above stays exactly as it was. Practice being
+  off does not remove it; it is defence in depth.
+
+The guards key off `window.__LOCAL_COURSE`, which only the local
+boot sets from a staged folder record, so hosted `index.html` is
+unaffected: the diff there is the guard lines only, each inert
+without a local course.
+
+## The local set registry
+
+With global codes off and practice off, a teacher still needs a way
+to keep and reopen a composed set. The local registry is that way,
+and it is the sanctioned replacement for minting in local mode.
+
+- The registry is a file in the bank folder, `local-registry.json`,
+  holding entries of the form `{code, description, courseId,
+  created, payload}`. `created` is an ISO date. `payload` is the
+  set's ordinary share address (the existing set-token machinery,
+  no second set format), so opening a code rebuilds the set exactly:
+  the same questions in the same order.
+- In Advanced Tools, when a composed set (an exam or a practice
+  sheet) is on screen, a "Local set registry (this folder)" panel
+  sits at the top of the set. "Save set to local registry" rolls a
+  six-character code in the same style as the global codes (the same
+  unambiguous alphabet), checks it against the codes already in this
+  folder's registry and re-rolls on a collision. The teacher types a
+  description (the box suggests the shape with an example:
+  "Math 2200 Unit 3 Assignment, December 2026"); a description is
+  required, and an empty one does not save.
+- Opening a set by code, from the panel or from the code box on the
+  bank selector, checks the local registry only and opens the set in
+  the teacher view, for viewing, editing and printing, labelled as
+  opened from this folder's registry. Codes are folder-scoped: the
+  same code in two folders is two different sets, and a code from
+  another folder's registry does not resolve here. A code whose set
+  belongs to a different course in the same folder says so plainly
+  and points the teacher at that bank.
+- Writing uses the File System Access API: readwrite permission on
+  the folder handle is requested at save time if it is not already
+  granted, and the entry is written to `local-registry.json` in the
+  folder. On the fallback file-picker route there is no writable
+  handle, so the registry is kept in the browser's IndexedDB for
+  that folder instead, and the panel says so plainly and offers a
+  "Download registry file" button so the teacher can place
+  `local-registry.json` into the folder by hand. A fallback save is
+  never presented as having reached the folder, and a save that
+  cannot land reports failure, not success. Entries saved on the
+  fallback route still resolve after the downloaded file is placed
+  in the folder: folder entries win on a code conflict, and
+  browser-side entries for other codes keep resolving.
+- Robustness: a missing `local-registry.json` means an empty
+  registry (the file is created on the first save). A malformed one
+  does not break the page: it is treated as empty, a plain warning
+  shows in the panel, the bad file is never overwritten as-is, and
+  before a save replaces it, its content is copied to a dated
+  backup, `local-registry.backup-<date>.json`, beside it in the
+  folder (on the fallback route the backup is kept in IndexedDB).
+- The global no-mint guard is unchanged by all of this. Local
+  registry codes never touch the Google registry; nothing is posted
+  anywhere. The only write is the file write into the teacher's own
+  folder (or the browser-side copy on the fallback route).
+
+## Session persistence, and the boot-out fix
+
+The first hands-on test hit a bug: entering Advanced Tools with a
+local course active landed back on the course picker, and the folder
+had to be picked again. The cause, reproduced in the harness before
+fixing: the Advanced Tools button (and the "Turn off" link) reload
+the page at an address built by `settingsToURL()`, which carries the
+settings, including the course id, but never the `local=1` flag. The
+local boot only consulted the staged sessionStorage record when the
+address carried `local=1`, so on that reload the local course id was
+simply unknown to the hosted registry, the boot found no course, and
+the picker appeared. The staged record was still sitting in
+sessionStorage, unread; the address was the whole bug.
+
+The fix: the local boot now consults the staged record for any
+course id the hosted registry does not know (the hosted registry is
+checked first, and the staged record is used only when its course id
+matches the requested one). Every in-app address the shell builds
+carries the course id, so the local course is restored automatically
+across entering Advanced Tools, composing and printing, turning
+Advanced Tools off, and any other in-app navigation or reload within
+`local.html`, for the whole browser session. Two companion changes:
+the picker's selector offers a "Return to (course)" button whenever
+a course is staged, and the "All courses" link on `local.html`
+points at `local.html` itself (on the hosted page it points at the
+site root, which from `local.html` would eject the teacher into the
+hosted app); `index.html`'s link is unchanged.
+
+The only things that clear a local course selection now are the
+teacher picking a different course or choosing a different folder.
+The folder's remembered handle in IndexedDB is untouched by all of
+this, so a return visit needs at most the Reconnect click, never a
+fresh folder hunt.
+
 ## How local.html is built
 
 `local.html` is generated by build-shell.py from the same built
 shell as `index.html`, never maintained by hand. It differs in
-exactly three places: the boot snippet is replaced by a local boot
+exactly four places: the boot snippet is replaced by a local boot
 (`snippets/localboot.js.txt`) that also resolves a staged local
 course; the bank loader gains a first branch that writes the staged
 bank texts into the page where the hosted bank module would load;
-and the folder loader (`snippets/localfolder.js.txt`) is appended,
-where it only acts on the course picker.
+the folder loader (`snippets/localfolder.js.txt`) is appended, where
+it renders the bank selector landing on the picker and the local
+registry panel on a local course page; and the "All courses" link
+points at `local.html` instead of the site root. Everything else,
+including the no-mint and practice-off guards, is shared shell code
+that keys off state only a local course sets.
 
 ## Verification (December 9, 2026)
 
 - Rebuild parity: before the change, build-shell.py reproduced the
-  shipped index.html byte for byte. After the change, the
-  index.html diff against the previously shipped file is additions
+  shipped index.html byte for byte. After the first round, the
+  index.html diff against the previously shipped file was additions
   only: the guard lines and the printcode guard, nothing else.
+  After the second round, the diff is the practice-off and dispatch
+  guard lines, with exactly three existing lines modified (the
+  pool-info function's head and the two address-dispatch lines),
+  each change inert without a local course.
 - Boot gates on the rebuilt index.html: gate-boot 68/0,
   gate-boot-math-9 105/0, gate-boot-math-2201 69/0,
   gate-boot-chem-2202 44/0, gate-boot-math-7 104/0,
-  gate-boot-earth-3209 45/0.
-- `tests/check-local-pilot.js` (56 checks, all passing) covers the
-  pilot itself in three parts:
+  gate-boot-earth-3209 45/0. After the second round: gate-boot
+  68/0, gate-boot-math-9 105/0, gate-compose-math-9 PASS,
+  gate-pkcheck-math-9 407/0.
+- `tests/check-local-pilot.js` (126 checks, all passing) covers the
+  pilot itself in six parts:
   1. The loader, fed the sample folder from disk: the course
      registers, its bank trial-loads to the same entry count as the
      hosted Math 9 bank (361 entries), the manifest semantics table
@@ -162,14 +366,52 @@ where it only acts on the course picker.
      marks only its own course unavailable while the good course
      still loads.
   2. A local boot staged the way the picker stages it: the sample
-     course boots, all 361 entries load, a practice set deals, and
-     every mint and share surface is attempted and refuses, with
-     zero registry posts attempted and nothing written to the
-     clipboard. The composed exam's print area carries no code box.
+     course boots, all 361 entries load, the practice controls are
+     hidden with the explanation in their place, `startOnline` and
+     a direct practice address refuse into the explanation, and in
+     the teacher view an exam composes while every mint and share
+     surface is attempted and refuses, with zero registry posts
+     attempted and nothing written to the clipboard. The composed
+     exam's print area carries no code box.
   3. The hosted control: on index.html with hosted Math 9, the
-     same surfaces behave exactly as before, a six character code
-     is minted, a registry post is attempted, and the printed code
-     block renders.
+     same surfaces behave exactly as before, practice deals, a six
+     character code is minted, a registry post is attempted, and
+     the printed code block renders.
+  4. The boot-out fix: the exact Advanced Tools address the shell
+     builds for itself (settings plus teacher=1, no local flag) is
+     booted against the staged record and restores the same local
+     course, an exam composes there, the return address keeps the
+     course, and a bare course address in the same tab restores it
+     too. Before the fix, the same sequence was reproduced landing
+     on the course picker with no course active.
+  5. The local registry, over a mock folder store: a composed exam
+     is saved from the panel with a description; the entry lands in
+     the registry structure with the description verbatim, an ISO
+     date and the set's share address as payload; the code is
+     unique, with the collision re-roll exercised by seeding the
+     registry with the first code the roller produces (the save
+     lands on the second). Reopening by the code rebuilds the same
+     questions in the same order (the harness calls the boot
+     dispatch's own rebuild function once its bank has landed,
+     because jsdom runs document-written bank scripts after the
+     main script where a browser runs them in parse order; the
+     path exercised is the dispatch's own). The same payload in a
+     student context builds no set and lands on the practice-off
+     explanation. A malformed registry loads as empty and is backed
+     up dated before a save replaces it. On the no-handle route the
+     panel states that sets are kept in this browser, offers the
+     registry download, and a save with nowhere to land reports
+     failure.
+  6. The unlisted notice and the manifest helper: the loader and
+     the selector both report a bank file missing from the
+     manifest; the helper's compose preserves unknown top-level and
+     course fields, refuses duplicate ids, returns an unparseable
+     manifest as a backup, and writes the two-key code opt-in only
+     when both conditions hold; a course assembled from the
+     unlisted file then loads through the normal loader (entry
+     count up by the added file) and the unlisted count drops to
+     zero. On the no-handle route the helper shows the JSON as text
+     and states that it has not been saved.
 - Served copies verified by md5 after the push (see the build
   report for the values), with local.html booted from the served
   bytes in the same harness style. The folder picker itself needs a
@@ -189,9 +431,19 @@ where it only acts on the course picker.
   course is offered again on the next visit once the sync settles.
   The check is a real trial load, so a file that loads there will
   load at boot.
-- Local courses have no set codes by design, which also means no
-  opening by code, no Review Rally hosting from a local set, and no
-  cross-machine sharing of a local set. That is the guarantee
-  working as intended, not a missing feature.
+- Local courses have no global set codes by design, which also
+  means no Review Rally hosting from a local set and no
+  cross-machine sharing of a local set through the app's sharing
+  machinery. The local registry's codes are the deliberate
+  exception: they live in the folder, resolve only against that
+  folder, and travel only as far as the folder itself travels
+  (for a Drive-synced folder, to whoever the folder is shared
+  with, which is why the write-access warning above matters).
+- Online practice does not exist in local mode, by design (see
+  its section), and that holds even for a local course whose
+  manifest opts into codes with both keys: the opt-in lifts the
+  mint guard for that bank's composed sets in Advanced Tools, but
+  the local version still offers no student practice session.
+  Student practice lives in the hosted app.
 - GoatCounter analytics treat a local course like a hosted one
   (page and course names only), the same as any course page.
