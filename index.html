@@ -4885,6 +4885,7 @@ function tCodeTaken(code){
   return false;
 }
 function tMintPost(code,q){
+  if(tNoMint())return;
   try{
     var body=new URLSearchParams();
     body.set(CODE_REGISTRY.codeEntry,code);
@@ -5003,6 +5004,12 @@ function tPrintCodeBlock(view){
   if(view!=="sheet"&&view!=="exam"){
     if(T&&(T.view==="sheet"||T.view==="exam"))view=T.view;else return "";
   }
+  /* Local bank no-mint guard (Dec 9, 2026, local-folder pilot):
+     a course marked noMint (a local summative bank) never gets a
+     printed set code, so this block, the one print surface that
+     mints without passing through tLinkCodeFor, returns nothing
+     before any code is derived or posted. */
+  if(typeof tNoMint==="function"&&tNoMint())return "";
   var s=settings();
   if(!s.wantCode)return "";
   var salt,sv,url,seedDerive="";
@@ -5364,7 +5371,12 @@ function tShareURL(teacher){
   return location.origin+location.pathname+"?"+p.toString();
 }
 var _linkCodes={};
+/* Local bank no-mint guard (Dec 9, 2026): tNoMint() reads the
+   active course only, and no hosted course sets it. */
+function tNoMint(){return !!(window.__COURSE&&window.__COURSE.noMint);}
+function tNoMintText(){return L9("This bank is marked for local use only, so set codes and share links are turned off for it.","Cette banque est réservée à l'usage local seulement, alors les codes d'ensemble et les liens de partage sont désactivés pour elle.");}
 function tLinkCodeFor(url){
+  if(tNoMint())return "";
   var q=url.split("?")[1]||"";
   if(!q||q.indexOf("set=")<0)return "";
   if(_linkCodes[q])return _linkCodes[q];
@@ -5428,6 +5440,7 @@ function tManualCopyText(){
   return L9("Automatic copy was blocked, so nothing was copied. Copy it by hand: ","La copie automatique a été bloquée, alors rien n'a été copié. Copie-le à la main : ");
 }
 function tResolveLinkCode(url,cb){
+  if(tNoMint()){cb("");return;}
   var q=url.split("?")[1]||"";
   if(!q||q.indexOf("set=")<0){cb("");return;}
   if(_linkCodes[q]){cb(_linkCodes[q]);return;}
@@ -5489,6 +5502,7 @@ function tRecipeURL(){
 }
 function tCopyRecipeLink(statusEl){
   var url=tRecipeURL();
+  if(tNoMint()){if(statusEl)statusEl.textContent=tNoMintText();return;}
   tClipboardWrite(url).then(function(){
     if(statusEl)statusEl.textContent=L9("Selections link copied: everyone who opens it gets a different set of questions from the same selections.","Lien des sélections copié : chaque personne qui l'ouvre reçoit une série de questions différente tirée des mêmes sélections.");
   },function(){
@@ -5520,6 +5534,7 @@ function tRallyNoteHtml(tag){
    no code can be produced, no tab opens and the bar's status
    line says so. */
 function tRallyLaunch(){
+  if(tNoMint()){var nmst=$("tStatus");if(nmst)nmst.textContent=tNoMintText();return;}
   function go(code){
     if(code){window.open("host.html?set="+code,"_blank");return;}
     var st=$("tStatus");
@@ -5540,6 +5555,7 @@ function tRallyLaunch(){
 }
 function tCopyLink(teacher,statusEl){
   var url=tShareURL(teacher);
+  if(tNoMint()){if(statusEl)statusEl.textContent=tNoMintText();return;}
   tResolveLinkCode(url,function(code){
     if(code){
       var shown=code.slice(0,3)+" "+code.slice(3);
@@ -6807,6 +6823,11 @@ function shareCurrentSet(){
     },function(){
       eachStat(tManualCopyText()+text);
     });
+  }
+  if(tNoMint()){
+    eachOut(function(){return '<p>'+tNoMintText()+'</p>';});
+    eachStat(tNoMintText());
+    return;
   }
   /* Opened-code reuse (Nov 26, 2026): a set rebuilt from a
      code, and not changed since, shares back the code it was

@@ -133,8 +133,9 @@ bank_loader = ('<script>\n'
                '   (banks/ in the shell folder), assembled from that course\'s\n'
                '   per-unit bank sources. The module registers its entries\n'
                '   through E below and publishes its constructed-response\n'
-               '   marks as window.__BANK_CRMARKS and its bimodal manifest\n'
-               '   as window.__BANK_BIMODAL. */\n'
+               '   marks as window.__BANK_CRMARKS, its bimodal manifest\n'
+               '   as window.__BANK_BIMODAL and its level basis manifest\n'
+               '   as window.__BANK_LEVELBASIS. */\n'
                'var BANK=[];\n'
                # E accepts the optional seventh argument the applied
                # courses' banks pass (a two-stage hint pair) and stores
@@ -152,7 +153,8 @@ bank_loader = ('<script>\n'
                '   script file would be blocked. */\n'
                'if(window.__COURSE){document.write(\'<script src="banks/\'+window.__COURSE.bankFile+\'"><\\/script>\');\n'
                '  document.write(\'<script>window.CR_MARKS=window.__BANK_CRMARKS||{};<\\/script>\');\n'
-               '  document.write(\'<script>window.BIMODAL=window.__BANK_BIMODAL||{};<\\/script>\');}\n'
+               '  document.write(\'<script>window.BIMODAL=window.__BANK_BIMODAL||{};<\\/script>\');\n'
+               '  document.write(\'<script>window.LEVELBASIS=window.__BANK_LEVELBASIS||{};<\\/script>\');}\n'
                '</script>\n\n')
 html = html[:bs] + bank_loader + html[main_start:]
 
@@ -185,6 +187,15 @@ html = html[:s] + ('/* ============ Constructed-response fit ============ */\n'
                    '   class; see Spec-Bimodal-Questions-2026-11-19.md.\n'
                    '   bimodalClass and stripQ live with the composer. */\n'
                    'var BIMODAL=window.__BANK_BIMODAL||{};\n'
+                   '/* Level basis manifest (Nov 25, 2026): for each audited\n'
+                   '   entry, the short phrase naming the criterion that\n'
+                   '   decided its level under the adopted criteria card\n'
+                   '   (for example "judgement test"). Built by\n'
+                   '   assemble-bank.py from the LEVELBASIS comments at\n'
+                   '   each entry; teacher mode shows it beside the level\n'
+                   '   on the question card (see tags below). Entries no\n'
+                   '   audit has covered have no basis. */\n'
+                   'var LEVELBASIS=window.__BANK_LEVELBASIS||{};\n'
                    '/* Dual-form toggle state (Nov 19, 2026): false (the\n'
                    '   default) means bimodal entries deal with their\n'
                    '   answer choices, in selected response; true means\n'
@@ -710,6 +721,19 @@ rep('if(new URLSearchParams(location.search).get("set")&&tRebuildFromURL()){',
     '     but the mode. */\n'
     '}\n'
     'else if(new URLSearchParams(location.search).get("set")&&tRebuildFromURL()){', count=1)
+# Set-link landing scroll (Nov 25, 2026): the practice branch of
+# tRebuildFromURL scrolls the opened set into view, but the sheet and
+# exam branches rendered the paper below the builder card and left
+# the page at the top, where the builder's Start button deals a
+# brand-new set. Jason hit exactly that from a printed practice
+# test's PDF link: the link carried the right set, but what he saw
+# and pressed was Start, and the new set replaced the printed one.
+# Mirror the practice branch's scroll in both branches so a set
+# opening lands on the set itself.
+rep('    renderExam();\n    return true;\n  }\n  if(view==="s"){',
+    '    renderExam();\n    var _sbE=$("session");if(_sbE)_sbE.scrollIntoView({behavior:scrollBehavior()});\n    return true;\n  }\n  if(view==="s"){', count=1)
+rep('    renderSheet();\n    return true;\n  }\n  return false;\n}',
+    '    renderSheet();\n    var _sbS=$("session");if(_sbS)_sbS.scrollIntoView({behavior:scrollBehavior()});\n    return true;\n  }\n  return false;\n}', count=1)
 # Code entry routing (Nov 18, 2026, Jason's ruling: one code, one
 # behaviour): a set link carrying via=code or via=qr opens the
 # practice view of the set even when its set value names the sheet
@@ -1001,8 +1025,132 @@ rep('"Math 2201 for Blooket.csv"', SN + '+" for Blooket.csv"', count=1)
 rep('"Math 2201 for Brightspace.zip"', SN + '+" for Brightspace.zip"', count=1)
 rep('BS_QUIZ_FILE="quiz_d2l_M2201BS.xml",BS_QUIZ_TITLE="Math 2201 Review: Practice Set",BS_APP_NAME="Math 2201 Review"',
     'BS_QUIZ_FILE="quiz_d2l_"+' + SG + '+"BS.xml",BS_QUIZ_TITLE=' + AN + '+": Practice Set",BS_APP_NAME=' + AN, count=1)
+# ---------- export date and time stamps (Jason's ruling, November 25, 2026) ----------
+# Every teacher download (Brightspace zip, Kahoot xlsx, Blooket csv) carries
+# the date and time in its file name, and the Brightspace quiz title carries
+# the same stamp in friendly form, so repeated imports can be told apart and
+# sorted. The stamp is the teacher's local time at the moment of download.
+# Internal package names and identifiers stay fixed.
+rep('function bsUuid(){',
+    'function exportStampFile(d){function p2(n){return (n<10?"0":"")+n;}return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())+" "+p2(d.getHours())+p2(d.getMinutes());}\n'
+    'function exportStampTitle(d){var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];var h=d.getHours(),ap=h<12?"AM":"PM";h=h%12;if(h===0)h=12;var m=d.getMinutes();return M[d.getMonth()]+" "+d.getDate()+", "+d.getFullYear()+", "+h+":"+(m<10?"0":"")+m+" "+ap;}\n'
+    'var BS_DL_STAMP="";\n'
+    'function bsQuizTitle(){return BS_QUIZ_TITLE+(BS_DL_STAMP?(" ("+BS_DL_STAMP+")"):"");}\n'
+    'function bsUuid(){', count=1)
+rep('title="\'+BS_QUIZ_TITLE+\'"', 'title="\'+bsQuizTitle()+\'"', count=2)
+rep('>\'+BS_QUIZ_TITLE+\'</imsmd:langstring>', '>\'+bsQuizTitle()+\'</imsmd:langstring>', count=1)
+rep(SN + '+" for Kahoot.xlsx"', SN + '+" for Kahoot - "+exportStampFile(new Date())+".xlsx"', count=1)
+rep(SN + '+" for Blooket.csv"', SN + '+" for Blooket - "+exportStampFile(new Date())+".csv"', count=1)
+rep('function exportBrightspace(items,statusEl){\n  var sel=',
+    'function exportBrightspace(items,statusEl){\n  var now=new Date();BS_DL_STAMP=exportStampTitle(now);\n  var sel=', count=1)
+rep(SN + '+" for Brightspace.zip"', SN + '+" for Brightspace - "+exportStampFile(now)+".zip"', count=1)
 rep('m2201review-\'+Q+\'', '\'+' + SP + '+\'review-\'+Q+\'', count=1)
 rep('var fname="M2201Fig_"+poolNo', 'var fname=' + SG + '+"Fig_"+poolNo', count=1)
+# ---------- unique diagram file names per export (Jason's ruling, November 25, 2026) ----------
+# Proven in the sandbox the same day: diagram PNGs land at the course root
+# under positional names, so a second import overwrites the first import's
+# diagrams and silently changes the earlier quiz's pictures. Every package
+# build now stamps its diagram names with the date and time plus a short
+# random tag, so no two exports can collide.
+rep('var BS_DL_STAMP="";',
+    'var BS_DL_STAMP="";\n'
+    'var BS_FIG_TAG="";\n'
+    'function bsMakeFigTag(){var d=new Date();function p2(n){return (n<10?"0":"")+n;}var t=""+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+"-"+p2(d.getHours())+p2(d.getMinutes());var r="";try{var b=new Uint8Array(2);crypto.getRandomValues(b);for(var i=0;i<b.length;i++){var h=b[i].toString(16);if(h.length<2)h="0"+h;r+=h;}}catch(e){r=("0000"+Math.floor(Math.random()*65536).toString(16)).slice(-4);}return t+"-"+r;}', count=1)
+rep('function buildBrightspacePackage(items,nVars,rasterFn){\n  var st=',
+    'function buildBrightspacePackage(items,nVars,rasterFn){\n  BS_FIG_TAG=bsMakeFigTag();\n  var st=', count=1)
+rep('var fname=' + SG + '+"Fig_"+poolNo+"_"+varNo+".png"',
+    'var fname=' + SG + '+"Fig_"+(BS_FIG_TAG?BS_FIG_TAG+"_":"")+poolNo+"_"+varNo+".png"', count=1)
+# ---------- Kahoot and Blooket equation converter repairs (Jason's ruling, November 25, 2026) ----------
+# texToPlain dropped every command it did not know, which silently deleted
+# function names (sin, cos, log, ln: 4,800+ uses in the banks) and mangled
+# degrees (^\circ became "^()circ": 5,600+ uses). Word commands now print as
+# words, the symbol table covers the commands the banks actually use,
+# a command used as a superscript prints as its symbol (so ^\circ gives the
+# degree sign), subscripts use subscript characters when they can, \binom
+# spells out "choose", and exportText no longer leaves a space before
+# punctuation.
+rep('var SUPMAP={',
+    'var SUBMAP={"0":"\\u2080","1":"\\u2081","2":"\\u2082","3":"\\u2083","4":"\\u2084","5":"\\u2085","6":"\\u2086","7":"\\u2087","8":"\\u2088","9":"\\u2089","+":"\\u208A","-":"\\u208B","n":"\\u2099","x":"\\u2093","a":"\\u2090","e":"\\u2094","h":"\\u2095","k":"\\u2096","l":"\\u2097","m":"\\u2098","o":"\\u2092","p":"\\u209A","s":"\\u209B","t":"\\u209C","i":"\\u1D62","j":"\\u2C7C","r":"\\u1D63","u":"\\u1D64","v":"\\u1D65"};\n'
+    'var WORDCMDS={"sin":1,"cos":1,"tan":1,"sec":1,"csc":1,"cot":1,"arcsin":1,"arccos":1,"arctan":1,"sinh":1,"cosh":1,"tanh":1,"log":1,"ln":1,"lim":1,"min":1,"max":1,"exp":1,"det":1,"deg":1,"gcd":1,"sup":1,"inf":1};\n'
+    'var SUPMAP={', count=1)
+rep('"Delta":"\\u0394"}[cmd];',
+    '"Delta":"\\u0394","circ":"\\u00B0","angle":"\\u2220","triangle":"\\u25B3","square":"\\u25A1","to":"\\u2192","rightarrow":"\\u2192","leftarrow":"\\u2190","Rightarrow":"\\u21D2","mid":"|","int":"\\u222B","ldots":"\\u2026","cdots":"\\u2026","in":"\\u2208","cap":"\\u2229","cup":"\\u222A","cong":"\\u2245","perp":"\\u22A5","parallel":"\\u2225","emptyset":"\\u2205","prime":"\\u2032","mp":"\\u2213","phi":"\\u03C6","lambda":"\\u03BB","mu":"\\u03BC","sigma":"\\u03C3","gamma":"\\u03B3","delta":"\\u03B4","epsilon":"\\u03B5","omega":"\\u03C9","Omega":"\\u03A9","Sigma":"\\u03A3","exists":"\\u2203","forall":"\\u2200"}[cmd];', count=1)
+rep('if(sym!==undefined){out+=sym;continue;}',
+    'if(sym!==undefined){out+=sym;continue;}\n        if(WORDCMDS[cmd]){out+=cmd;continue;}', count=1)
+rep('if(cmd==="sqrt"){',
+    'if(cmd==="binom"){var gb1=texArg(s,i);i=gb1[1];var gb2=texArg(s,i);i=gb2[1];out+="("+texToPlain(gb1[0])+" choose "+texToPlain(gb2[0])+")";continue;}\n        if(cmd==="sqrt"){', count=1)
+rep('else{sup=s[i+1]||"";i+=2;}',
+    'else if(s[i+1]==="\\\\"){var ga=texArg(s,i+1);sup=ga[0];i=ga[1];}\n      else{sup=s[i+1]||"";i+=2;}', count=1)
+rep('var mapped="",okMap=sup.length>0;',
+    'var supPlain=texToPlain(sup);if(sup.indexOf("\\\\")>=0&&supPlain.length===1&&!/^[0-9a-zA-Z]$/.test(supPlain)){out+=supPlain;continue;}\n      var mapped="",okMap=sup.length>0;', count=1)
+rep('      out+=texToPlain(sub);',
+    '      var subMapped="",subOk=sub.length>0;for(var k2=0;k2<sub.length;k2++){var sm2=SUBMAP[sub[k2]];if(!sm2){subOk=false;break;}subMapped+=sm2;}out+=(subOk?subMapped:texToPlain(sub));', count=1)
+rep('return s.replace(/\\s+/g," ").trim();',
+    'return s.replace(/\\s+/g," ").replace(/\\s+([.,;:!?])/g,"$1").replace(/\\s+\\)/g,")").replace(/\\(\\s+/g,"(").trim();', count=1)
+# ---------- "Another version" teacher control (Jason's ruling, November 25, 2026) ----------
+# New numbers (November 11 ruling) accepts only a numerals-only twin of the
+# current question, so a teacher whose entry has other versions (a different
+# scenario or ask) had to swap entries or search the bank. Another version
+# walks the same seeded stream as tNumbersOnly without the mask test and
+# deals the next distinct instance of the SAME entry, cycling through its
+# versions, honouring the slot's type and skipping questions already in the
+# set. An entry with a single version says so.
+rep('/* After a bank pick, take the teacher back to the slot they were working',
+    '/* Another version (Jason, November 25, 2026): the relaxed sibling of\n'
+    '   tNumbersOnly. Same seeded stream walk, same cycling and stamping,\n'
+    '   but any distinct instance of the entry qualifies, whatever changed\n'
+    '   (numbers, scenario or ask). The slot type must still match. */\n'
+    'function tAnotherVersion(e,curQ,wantType,avoid,salt){\n'
+    '  if(!e||!curQ)return null;\n'
+    '  var curCanon=canonQ(curQ);\n'
+    '  var seen={},foundCur=false,firstAlt=null,answer=null;\n'
+    '  var stamp=function(cand,n,i){cand._tuid="u"+(++_tUid);cand._ts={n:n,i:i,t:cand.type,raw:null};return cand;};\n'
+    '  tStreamWalk(e,wantType,salt,function(cand,n,i){\n'
+    '    var cn=canonQ(cand);\n'
+    '    if(seen[cn])return true;\n'
+    '    seen[cn]=1;\n'
+    '    if(cand.type!==curQ.type)return true;\n'
+    '    if(cn!==curCanon&&avoid&&avoid[cn])return true;\n'
+    '    if(foundCur){answer=stamp(cand,n,i);return false;}\n'
+    '    if(cn===curCanon)foundCur=true;\n'
+    '    else if(!firstAlt)firstAlt=stamp(cand,n,i);\n'
+    '    return true;\n'
+    '  });\n'
+    '  if(answer)return answer;\n'
+    '  if(firstAlt)return firstAlt;\n'
+    '  var myAvoid={},k;\n'
+    '  for(k in avoid)myAvoid[k]=1;\n'
+    '  myAvoid[curCanon]=1;\n'
+    '  for(var tries=0;tries<50;tries++){\n'
+    '    var cand2=tFreezeSlot(e,wantType,myAvoid,salt);\n'
+    '    if(!cand2)return null;\n'
+    '    if(cand2.type===curQ.type&&canonQ(cand2)!==curCanon)return cand2;\n'
+    '  }\n'
+    '  return null;\n'
+    '}\n'
+    '/* After a bank pick, take the teacher back to the slot they were working', count=1)
+rep('data-tnew="\'+i+\'">New numbers</button><button type="button" class="alt" data-tswap="',
+    'data-tnew="\'+i+\'">New numbers</button><button type="button" class="alt" data-tver="\'+i+\'">Another version</button><button type="button" class="alt" data-tswap="', count=2)
+rep('data-tnew="\'+section+":"+i+\'">New numbers</button>',
+    'data-tnew="\'+section+":"+i+\'">New numbers</button><button type="button" class="alt" data-tver="\'+section+":"+i+\'">Another version</button>', count=1)
+rep('Array.prototype.forEach.call(box.querySelectorAll("[data-tnew]"),function(b){b.addEventListener("click",function(){tOpOnline("new",+b.getAttribute("data-tnew"));});});',
+    'Array.prototype.forEach.call(box.querySelectorAll("[data-tnew]"),function(b){b.addEventListener("click",function(){tOpOnline("new",+b.getAttribute("data-tnew"));});});\n'
+    '  Array.prototype.forEach.call(box.querySelectorAll("[data-tver]"),function(b){b.addEventListener("click",function(){tOpOnline("ver",+b.getAttribute("data-tver"));});});', count=1)
+rep('Array.prototype.forEach.call(box.querySelectorAll("[data-tnew]"),function(b){b.addEventListener("click",function(){tOpSheet("new",+b.getAttribute("data-tnew"));});});',
+    'Array.prototype.forEach.call(box.querySelectorAll("[data-tnew]"),function(b){b.addEventListener("click",function(){tOpSheet("new",+b.getAttribute("data-tnew"));});});\n'
+    '  Array.prototype.forEach.call(box.querySelectorAll("[data-tver]"),function(b){b.addEventListener("click",function(){tOpSheet("ver",+b.getAttribute("data-tver"));});});', count=1)
+rep('wire("data-tnew",function(sec,i){tOpExam(sec,"new",i);});',
+    'wire("data-tnew",function(sec,i){tOpExam(sec,"new",i);});\n'
+    '  wire("data-tver",function(sec,i){tOpExam(sec,"ver",i);});', count=1)
+rep('if(op==="new"){var nq=tNumbersOnly(e,q,q.type,avoid,T.salt);if(!nq){tQStatus(i,"Question "+(i+1)+" can\'t just change its numbers. Try swap, or pick from the bank.");return;}current[i]=nq;T.edited=true;tAfterOnlineEdit();return;}',
+    'if(op==="new"){var nq=tNumbersOnly(e,q,q.type,avoid,T.salt);if(!nq){tQStatus(i,"Question "+(i+1)+" can\'t just change its numbers. Try swap, or pick from the bank.");return;}current[i]=nq;T.edited=true;tAfterOnlineEdit();return;}\n'
+    '  if(op==="ver"){var vq=tAnotherVersion(e,q,q.type,avoid,T.salt);if(!vq){tQStatus(i,"Question "+(i+1)+" has only one version. Try swap, or pick from the bank.");return;}current[i]=vq;T.edited=true;tAfterOnlineEdit();return;}', count=1)
+rep('if(op==="new"){var nq=tNumbersOnly(it.q._entry,it.q,wantType,avoid,T.salt);if(!nq){renderExam();tQStatus(section+":"+i,"Question "+(section==="sr"?"A":"B")+(i+1)+" can\'t just change its numbers. Try swap, or pick from the bank.");return;}it.q=nq;T.edited=true;renderExam();return;}',
+    'if(op==="new"){var nq=tNumbersOnly(it.q._entry,it.q,wantType,avoid,T.salt);if(!nq){renderExam();tQStatus(section+":"+i,"Question "+(section==="sr"?"A":"B")+(i+1)+" can\'t just change its numbers. Try swap, or pick from the bank.");return;}it.q=nq;T.edited=true;renderExam();return;}\n'
+    '  if(op==="ver"){var vq=tAnotherVersion(it.q._entry,it.q,wantType,avoid,T.salt);if(!vq){renderExam();tQStatus(section+":"+i,"Question "+(section==="sr"?"A":"B")+(i+1)+" has only one version. Try swap, or pick from the bank.");return;}it.q=vq;T.edited=true;renderExam();return;}', count=1)
+rep('if(op==="new"){var nq=tNumbersOnly(q._entry,q,q.type,avoid,T.salt);if(!nq){tQStatus(i,"Question "+(i+1)+" can\'t just change its numbers. Try swap, or pick from the bank.");return;}items[i]=nq;T.edited=true;renderSheet();return;}',
+    'if(op==="new"){var nq=tNumbersOnly(q._entry,q,q.type,avoid,T.salt);if(!nq){tQStatus(i,"Question "+(i+1)+" can\'t just change its numbers. Try swap, or pick from the bank.");return;}items[i]=nq;T.edited=true;renderSheet();return;}\n'
+    '  if(op==="ver"){var vq=tAnotherVersion(q._entry,q,q.type,avoid,T.salt);if(!vq){tQStatus(i,"Question "+(i+1)+" has only one version. Try swap, or pick from the bank.");return;}items[i]=vq;T.edited=true;renderSheet();return;}', count=1)
 rep('res_quiz_M2201BS', "res_quiz'+" + SG + "+'BS", count=2)
 rep('ident="M2201REVCAT" d2l_2p0:sortorder="1">Math 2201 Review</category>',
     "ident=\"'+" + SG + "+'REVCAT\" d2l_2p0:sortorder=\"1\">'+" + AN + "+'</category>", count=1)
@@ -1257,7 +1405,7 @@ rep("'<h2 style=\"font-size:1.05rem;\">Section B: Constructed Response ('+lv.cr+
 rep("'<p>No constructed-response questions are available for this selection yet.</p>'",
     "'<p>'+L9(\"No constructed-response questions are available for this selection yet.\",\"Aucune question à réponse construite n'est disponible pour cette sélection pour le moment.\")+'</p>'", count=1)
 rep("<span style=\"font-size:.85rem;color:#555;\">('+it.marks+' marks)</span>",
-    "<span style=\"font-size:.85rem;color:#555;\">('+it.marks+L9(\" marks\",\" points\")+'</span>", count=1)
+    "<span style=\"font-size:.85rem;color:#555;\">('+it.marks+L9(\" marks)\",\" points)\")+'</span>", count=1)
 rep("(\"Built to the 2026-2027 tables of specifications as closely as the question bank allows: selected response \"+lv.sr+\" marks, constructed response \"+lv.cr+\" marks, of which Level 3 carries \"+lv.l3+\" marks.\")",
     "(FR9?(\"Construit selon les tableaux de spécifications 2026-2027, aussi fidèlement que la banque de questions le permet : réponses choisies \"+lv.sr+\" points, réponses construites \"+lv.cr+\" points, dont le niveau 3 vaut \"+lv.l3+\" points.\"):(\"Built to the 2026-2027 tables of specifications as closely as the question bank allows: selected response \"+lv.sr+\" marks, constructed response \"+lv.cr+\" marks, of which Level 3 carries \"+lv.l3+\" marks.\"))", count=1)
 rep("'<h1 style=\"font-size:1.3rem;\">'+title+': Answer Key</h1>",
@@ -1269,7 +1417,7 @@ rep("'<h2 style=\"font-size:1.05rem;\">Section B: worked solutions</h2>'",
 rep("(q.type===\"num\"?fmt(q.answer):esc(q.answers[0]))",
     "(q.type===\"num\"?fmtAns(q.answer):esc(q.answers[0]))", count=2)
 rep("'<div class=\"solp\"><p><b>'+m+'.</b> Answer: <b>'+ans+'</b> ('+it.marks+' marks)</p>",
-    "'<div class=\"solp\"><p><b>'+m+'.</b> '+L9(\"Answer: \",\"Réponse : \")+'<b>'+ans+'</b> ('+it.marks+L9(\" marks\",\" points\")+'</p>", count=1)
+    "'<div class=\"solp\"><p><b>'+m+'.</b> '+L9(\"Answer: \",\"Réponse : \")+'<b>'+ans+'</b> ('+it.marks+L9(\" marks)\",\" points)\")+'</p>", count=1)
 rep("'<h2 style=\"font-size:1.05rem;\">Appendix: Section A worked solutions</h2>",
     "'<h2 style=\"font-size:1.05rem;\">'+L9(\"Appendix: Section A worked solutions\",\"Annexe : solutions détaillées de la section A\")+'</h2>", count=1)
 rep("'<div class=\"card\"><p>Your '+(single?\"practice unit test\":\"practice exam\")+' is ready: '+ex.srItems.length+' selected-response questions and '+ex.crItems.length+' constructed-response questions, '+lv.total+' marks in total. The exam paper and the answer key print separately.</p>'",
@@ -1501,6 +1649,25 @@ rep('  return withSeed(sd,function(){var c=canonQ(q),pc=prev?canonQ(prev):null,t
     '  return withSeed(sd,function(){var c=canonQ(q),pc=prev?canonQ(prev):null,t=null,first=null,broke=false;\n'
     '    for(var k=0;k<12;k++){var cand=e.gen();cand._entry=e;if(!first)first=cand;t=cand;var cc=canonQ(cand);if(cc!==c&&cc!==pc){broke=true;break;}}\n'
     '    if(!broke)return first; // ran out of different examples: cycle back to the first instance', count=1)
+
+# Worked examples match the question's shape (Jason's ruling,
+# Nov 24, 2026): when an instance carries a shape in its params
+# (_p.shape, set by multi-shape entries such as Math 1201 Unit 1's
+# surface area and volume set), dealExample prefers a different
+# instance of the same shape, drawing up to 40 candidates to find
+# one; if none turns up it falls back to any different instance,
+# then to the cycle-back rule. Entries whose instances carry no
+# shape param deal exactly as before.
+rep('  return withSeed(sd,function(){var c=canonQ(q),pc=prev?canonQ(prev):null,t=null,first=null,broke=false;\n'
+    '    for(var k=0;k<12;k++){var cand=e.gen();cand._entry=e;if(!first)first=cand;t=cand;var cc=canonQ(cand);if(cc!==c&&cc!==pc){broke=true;break;}}\n'
+    '    if(!broke)return first; // ran out of different examples: cycle back to the first instance\n'
+    '    return t;});',
+    '  return withSeed(sd,function(){var c=canonQ(q),pc=prev?canonQ(prev):null,t=null,first=null,fallback=null;\n'
+    '    var key=(q._p&&q._p.shape)||null,cap=key?40:12;\n'
+    '    for(var k=0;k<cap;k++){var cand=e.gen();cand._entry=e;if(!first)first=cand;var cc=canonQ(cand);if(cc===c||cc===pc)continue;if(!fallback)fallback=cand;if(!key||(cand._p&&cand._p.shape===key)){t=cand;break;}}\n'
+    '    if(t)return t;\n'
+    '    if(fallback)return fallback; // no same-shape example turned up: any different instance\n'
+    '    return first;}); // nothing different turned up: cycle back to the first instance', count=1)
 rep("'<button type=\"button\" class=\"alt\" data-ex=\"'+i+'\">'+L9(\"See a worked example\",\"Voir un exemple travaillé\")+'</button> ",
     "(exampleCapable(q._entry)?'<button type=\"button\" class=\"alt\" data-ex=\"'+i+'\">'+L9(\"See a worked example\",\"Voir un exemple travaillé\")+'</button> ':'')+'", count=1)
 
@@ -1595,6 +1762,23 @@ rep('    timer:($("timerChk")?$("timerChk").checked:false),',
     '    enr:enrichIncluded(),', count=1)
 rep("  return '<span class=\"tag\">'+L9(\"Unit \",\"Unit\u00e9 \")+e.unit+'</span> '+(TEACHER?'<span class=\"tag ind\">'+e.indicators.join(\", \")+'</span> ':\"\")+'<span class=\"tag lvl\">'+L9(\"Level \",\"Niveau \")+e.level+'</span>';",
     "  return '<span class=\"tag\">'+L9(\"Unit \",\"Unit\u00e9 \")+e.unit+'</span> '+(TEACHER?'<span class=\"tag ind\">'+e.indicators.join(\", \")+'</span> ':\"\")+'<span class=\"tag lvl\">'+L9(\"Level \",\"Niveau \")+e.level+'</span>'+(e.enrich?' <span class=\"tag enr\">Enrichment</span>':\"\");", count=1)
+# Prior knowledge tag on the question card (Nov 24, 2026): the card
+# flagged enrichment but not prior knowledge, so a PK question in a
+# student set looked like any other question even though the demo
+# script (and the summary's naming) calls PK questions flagged.
+# Mirror the enrichment tag: a "Prior knowledge" pill on PK cards.
+rep("+'<span class=\"tag lvl\">'+L9(\"Level \",\"Niveau \")+e.level+'</span>'+(e.enrich?' <span class=\"tag enr\">Enrichment</span>':\"\");",
+    "+'<span class=\"tag lvl\">'+L9(\"Level \",\"Niveau \")+e.level+'</span>'+(e.enrich?' <span class=\"tag enr\">Enrichment</span>':\"\")+((typeof isPK===\"function\"&&isPK(e))?' <span class=\"tag pk\">'+L9(\"Prior knowledge\",\"Connaissances préalables\")+'</span>':\"\");", count=1)
+# Level basis label on the question card (Nov 25, 2026): in teacher
+# mode, an audited entry's level pill names the criterion that
+# decided its level under the adopted criteria card, in the form
+# "Level 3 · judgement test". The phrases come from the bank's
+# LEVELBASIS manifest (assemble-bank.py). Screen only: tags() feeds
+# the online card renderer alone; the sheet and exam renderers build
+# their own Unit and Level line and exports never call tags(), so
+# print and exports stay Unit and Level only. Students never see it.
+rep("+'<span class=\"tag lvl\">'+L9(\"Level \",\"Niveau \")+e.level+'</span>'+(e.enrich?",
+    "+'<span class=\"tag lvl\">'+L9(\"Level \",\"Niveau \")+e.level+((TEACHER&&typeof LEVELBASIS!==\"undefined\"&&LEVELBASIS&&LEVELBASIS[e.id])?(\" \u00b7 \"+LEVELBASIS[e.id]):\"\")+'</span>'+(e.enrich?", count=1)
 rep('function tScopePool(){\n'
     '  if(!T)return [];\n'
     '  if(T.view==="exam")return poolFor(T.scope.units,T.scope.inds,T.scope.examCap,function(e){return T.scope.includePK||!isPK(e);});\n'
@@ -1833,8 +2017,8 @@ rep('else{startOnline();}\n}\nresumeBootCheck();\n}\n</script>',
     'else{startOnline();}\n}\ntCodeTeacherBar();\nresumeBootCheck();\n}\n</script>', count=1)
 rep('paper+=\'<div class="pq"><p><b>\'+n+\'.</b></p><div class="prompt">\'+stepHTML(q.prompt)+\'</div>\';',
     'paper+=\'<div class="pq"><div class="qline"><b>\'+n+\'.</b> <span class="prompt">\'+stepHTML(q.prompt)+\'</span></div>\';', count=1)
-rep('paper+=\'<div class="pq"><p><b>\'+n+\'.</b> <span style="font-size:.85rem;color:#555;">(\'+it.marks+L9(" marks"," points")+\'</span></p><div class="prompt">\'+stepHTML(q.prompt)+\'</div>\';',
-    'paper+=\'<div class="pq"><div class="qline"><b>\'+n+\'.</b> <span style="font-size:.85rem;color:#555;">(\'+it.marks+L9(" marks"," points")+\'</span> <span class="prompt">\'+stepHTML(q.prompt)+\'</span></div>\';', count=1)
+rep('paper+=\'<div class="pq"><p><b>\'+n+\'.</b> <span style="font-size:.85rem;color:#555;">(\'+it.marks+L9(" marks)"," points)")+\'</span></p><div class="prompt">\'+stepHTML(q.prompt)+\'</div>\';',
+    'paper+=\'<div class="pq"><div class="qline"><b>\'+n+\'.</b> <span style="font-size:.85rem;color:#555;">(\'+it.marks+L9(" marks)"," points)")+\'</span> <span class="prompt">\'+stepHTML(q.prompt)+\'</span></div>\';', count=1)
 rep('html+=\'<div class="pq"><p><b>\'+(i+1)+\'.</b> <span style="font-size:.8rem;color:#555;">(\'+L9("Unit ","Unité ")+q._entry.unit+\' \\u00B7 \'+L9("Level ","Niveau ")+q._entry.level+\')</span></p><div class="prompt">\'+stepHTML(q.prompt)+\'</div>\';',
     'html+=\'<div class="pq"><div class="qline"><b>\'+(i+1)+\'.</b> <span style="font-size:.8rem;color:#555;">(\'+L9("Unit ","Unité ")+q._entry.unit+\' \\u00B7 \'+L9("Level ","Niveau ")+q._entry.level+\')</span> <span class="prompt">\'+stepHTML(q.prompt)+\'</span></div>\';', count=1)
 rep('key+=\'<div class="solp"><p><b>\'+(ix+1)+\'.</b> <b>(\'+"ABCD"[q.correct]+\')</b></p><div>\'+stepHTML(q.solution)+\'</div></div>\';',
@@ -1864,6 +2048,14 @@ rep('  else{var t=($("ans"+i).value||"").trim().toLowerCase().replace(/\\s+/g," 
     '  else if(isProseText(q)){checkProse(i);return;}\n  else{var t=($("ans"+i).value||"").trim().toLowerCase().replace(/\\s+/g," ");ok=q.answers.some(function(a){return t===a.replace(/\\s+/g," ");});}', count=1)
 rep('  if(ok)$("sol"+i).classList.remove("show");\n}',
     '  if(ok)$("sol"+i).classList.remove("show");\n}\n/* ============ Prose constructed response: self-check (Nov 2026) ============\n   A text question counts as prose when even its shortest accepted\n   answer runs longer than PROSE_TEXT_MIN characters: the banked\n   answers are concept phrases or a full model sentence, not a short\n   answer a student could reproduce verbatim. (The threshold came\n   from a survey of every bank, Nov 14, 2026: precise short answers,\n   formulas, names and orderings top out in the low thirties, while\n   prose concept phrases start at 37.) Exact match cannot mark prose:\n   a genuine answer in the student\'s own words never equals the\n   banked string, so "Idk" and a good paragraph scored alike.\n   Checking a prose answer therefore opens the worked solution (the\n   model answer and marking points, closing the hint and the worked\n   example the way opening the solution always does) and asks the\n   student to rate their own answer. "I got it" counts as correct;\n   the other two count as not correct. The rating is recorded\n   exactly once, like any other check; changing it afterwards moves\n   the counters with the change rather than double-counting, which\n   betters the first-check-sticks behaviour of the auto-marked\n   types. Short text answers keep the exact-match check above. */\nvar PROSE_TEXT_MIN=36;\nfunction isProseText(q){return !!q&&q.type==="text"&&!!q.answers&&q.answers.length>0&&Math.min.apply(null,q.answers.map(function(a){return String(a).length;}))>PROSE_TEXT_MIN;}\nfunction proseReveal(i){\n  var sol=$("sol"+i);if(sol&&!sol.classList.contains("show")){sol.classList.add("show");setSolLabel(i,true);}\n  closeScaffolding(i);\n  var sr=$("sr"+i);if(sr)sr.hidden=false;\n}\nfunction checkProse(i){\n  var q=current[i];if(!q)return;\n  var fb=$("fb"+i);if(!fb)return;\n  var txt=($("ans"+i).value||"").trim();\n  if(!fb.dataset.done&&txt===""){\n    fb.innerHTML=\'<span class="notyet">\'+L9("Write an answer first.","Écris d\'abord une réponse.")+\'</span> \'+L9("Then compare it with the model answer and rate how you did.","Compare-la ensuite avec la réponse modèle, puis note comment tu t\'en es sorti.");\n    fb.classList.add("show");return;\n  }\n  if(!fb.dataset.done){fb.innerHTML="";fb.classList.remove("show");}\n  proseReveal(i);\n}\nfunction applyRateVisual(i,rate){\n  var sr=$("sr"+i);if(!sr)return;\n  sr.dataset.selfrate=rate||"";sr.hidden=false;\n  Array.prototype.forEach.call(sr.querySelectorAll("[data-rate]"),function(b){var on=!!rate&&b.getAttribute("data-rate")===rate;b.classList.toggle("rated",on);b.setAttribute("aria-pressed",on?"true":"false");});\n}\nfunction rateProse(i,rate){\n  var q=current[i];if(!q)return;\n  var fb=$("fb"+i);if(!fb)return;\n  var sr=$("sr"+i);\n  var prev=sr?(sr.dataset.selfrate||""):"";\n  var ok=(rate==="got");\n  if(!fb.dataset.done){\n    fb.dataset.done="1";checkedCount++;if(ok)correctCount++;\n  }else if(prev&&(prev==="got")!==ok){\n    correctCount+=ok?1:-1;\n  }\n  setResults[i]={ok:ok,inds:(q._entry?q._entry.indicators.slice():[])};\n  applyRateVisual(i,rate);\n  fb.classList.add("show");\n  fb.innerHTML=(rate==="got"?(\'<span class="ok">\'+L9("You marked this: I got it.","Tu as noté : je l\'ai réussie.")+\'</span> \'+L9("Nice work.","Beau travail.")):rate==="part"?(\'<span class="notyet">\'+L9("You marked this: I got part of it.","Tu as noté : je l\'ai réussie en partie.")+\'</span> \'+L9("Look at the marking points to see what was missing.","Regarde les points de notation pour voir ce qui manquait.")):(\'<span class="notyet">\'+L9("You marked this: I missed it.","Tu as noté : je l\'ai manquée.")+\'</span> \'+L9("Read the model answer and the marking points, then practise this idea again soon.","Lis la réponse modèle et les points de notation, puis pratique cette idée de nouveau bientôt.")));\n  updateScore();maybeSummary();\n}', count=1)
+rep('(isProseText(q)?\'<div class="selfrate"',
+    '(q.type==="text"?\'<div class="selfrate"', count=1)
+rep('types. Short text answers keep the exact-match check above. */',
+    'types. Short text answers keep the exact-match check above as a confirmation only: since Nov 24, 2026 a mismatch is not judged "Not quite" but handed to this same self-assessment (see textSelfAssess). */', count=1)
+rep('  else{var t=($("ans"+i).value||"").trim().toLowerCase().replace(/\\s+/g," ");ok=q.answers.some(function(a){return t===a.replace(/\\s+/g," ");});}',
+    '  else{var t=($("ans"+i).value||"").trim().toLowerCase().replace(/\\s+/g," ");ok=q.answers.some(function(a){return t===a.replace(/\\s+/g," ");});}\n  if(q.type==="text"&&!ok){textSelfAssess(i,t);return;}', count=1)
+rep('  updateScore();maybeSummary();\n}\nfunction gradeAll(){',
+    '  updateScore();maybeSummary();\n}\nfunction textSelfAssess(i,t){\n  /* Short text answers: a mismatch is not a verdict (Nov 24, 2026).\n     The exact-match check in checkQ still confirms a match, but a\n     typed answer that does not match is no longer judged "Not\n     quite": the worked solution opens and the student rates their\n     answer on the same 3-point scale as a prose answer, and\n     rateProse records the rating as the result. An empty box\n     earns the write-first prompt, as with prose. Once a question\n     is recorded, or handed over once, later checks change\n     nothing. Numeric and multiple choice checks are unchanged. */\n  var fb=$("fb"+i);if(!fb)return;\n  if(fb.dataset.done||fb.dataset.selfassess)return;\n  if(t===""){\n    fb.innerHTML=\'<span class="notyet">\'+L9("Write an answer first.","Écris d\'abord une réponse.")+\'</span> \'+L9("Then compare it with the worked solution and rate how you did.","Compare-la ensuite avec la solution détaillée, puis note comment tu t\'en es sorti.");\n    fb.classList.add("show");return;\n  }\n  fb.dataset.selfassess="1";\n  fb.innerHTML=\'<span class="notyet">\'+L9("Not an exact match.","Pas une correspondance exacte.")+\'</span> \'+L9("Compare your answer with the worked solution below, then rate how you did.","Compare ta réponse avec la solution détaillée ci-dessous, puis note comment tu t\'en es sorti.");\n  fb.classList.add("show");\n  proseReveal(i);\n}\nfunction gradeAll(){', count=1)
 rep('        var o={given:null,done:false,fbShown:false,fb:"",fbt:"",sol:false,hintStage:0,hintShown:false,hintHtml:"",exOpen:false,exq:null,exn:0,repOpen:false,repType:"",repNote:""};',
     '        var o={given:null,done:false,fbShown:false,fb:"",fbt:"",sol:false,hintStage:0,hintShown:false,hintHtml:"",exOpen:false,exq:null,exn:0,repOpen:false,repType:"",repNote:"",selfRate:"",srShown:false};', count=1)
 rep('    var o={given:null,givenText:null,done:false,fbShown:false,fb:"",fbt:"",sol:false,hintStage:0,hintShown:false,hintHtml:"",exOpen:false,exq:null,exn:0,repOpen:false,repType:"",repNote:""};',
@@ -2077,7 +2269,7 @@ rep('  var first=h1?stepHTML(h1):L9("Look at the worked example for this kind of
 # note's Turn off advanced tools link takes the dark link colour
 # the All courses link already used. Light mode is untouched.
 rep('  html[data-a11y-theme="dark"] .tpick .tsamp{color:#b9c6cc;}',
-    '  html[data-a11y-theme="dark"] .tpick .tsamp{color:#b9c6cc;}\n  html[data-a11y-theme="dark"] .tctl,html[data-a11y-theme="dark"] .tbar,html[data-a11y-theme="dark"] .tpanel{background:var(--card);}\n  html[data-a11y-theme="dark"] .tqprompt .opts{color:#b9c6cc;}\n  html[data-a11y-theme="dark"] .tlist .tid{color:#b9c6cc;}\n  html[data-a11y-theme="dark"] #teacherNote a{color:#5eead4;}', count=1)  # dark overrides for the teacher panels, picker text and note link
+    '  html[data-a11y-theme="dark"] .tpick .tsamp{color:#b9c6cc;}\n  html[data-a11y-theme="dark"] .tctl,html[data-a11y-theme="dark"] .tbar,html[data-a11y-theme="dark"] .tpanel{background:var(--card);}\n  html[data-a11y-theme="dark"] .tqprompt .opts{color:#b9c6cc;}\n  html[data-a11y-theme="dark"] .tlist .tid{color:#b9c6cc;}\n  html[data-a11y-theme="dark"] #teacherNote a{color:#5eead4;}\n  html[data-a11y-theme=\"dark\"] .hint a{color:#5eead4;}', count=1)  # dark overrides for the teacher panels, picker text and note link
 # Figure plate (Nov 18, 2026): question figures are inline SVGs drawn
 # with the fixed dark FIG_INK chosen for white paper, so in dark mode
 # they sat at near-zero contrast on the dark card and effectively
@@ -2157,6 +2349,59 @@ rep('  if(!TEACHER&&SHUFFLE_OPTS)current=current.map(shufQ);\n  renderOnline(tru
     '  if(!TEACHER&&SHUFFLE_OPTS)current=current.map(shufQ);\n  if(current.length){\n    var _ac=analyticsCourse();\n    if(ANALYTICS_RETRY_KIND){countEvent("retry_start",[_ac,ANALYTICS_RETRY_KIND]);}\n    else if(s.pkOnly){countEvent("pkcheck_start",s.units.length===1?[_ac,"u"+s.units[0]]:[_ac]);}\n    else{countEvent("practice_start",[_ac,s.units.length===1?("u"+s.units[0]):"all",TEACHER?"teacher":"student"]);}\n  }\n  ANALYTICS_RETRY_KIND=null;\n  renderOnline(true);\n}', count=1)  # startOnline firing
 rep('function tCopyLink(teacher,statusEl){\n  var url=tShareURL(teacher);\n  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url);}',
     'function tCopyLink(teacher,statusEl){\n  var url=tShareURL(teacher);\n  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url);}\n  if(!teacher)countEvent("student_link_copy",[analyticsCourse(),"s"+(tShufPref()==="shuf"?"1":"0")+"-h"+(tHintPref()==="off"?"1":"0")+"-e"+(tExPref()==="off"?"1":"0")+"-k"+(tRetryPref()==="keep"?"1":"0")]);', count=1)  # student_link_copy hook
+# Over-long set links fall back to a set code (Jason's report,
+# Nov 24, 2026): a set carrying raw-frozen questions (hand-picked
+# from the bank browser, or a dealt set adopted into Advanced
+# tools) embeds each question's full text and figure in its link,
+# which runs to tens of thousands of characters; servers refuse
+# it (URI Too Long) and chat tools will not carry it. When a
+# share URL passes 7000 characters, tCopyLink instead saves the
+# set under a six character set code in the same registry the
+# printed set codes use (the registry entry is the share URL's
+# own query string, which the home page code box already
+# resolves, teacher flag included) and copies the code with its
+# instructions. One code is minted per exact set address per
+# session, so repeated copies of the same set reuse it.
+rep('function tCopyLink(teacher,statusEl){\n'
+    '  var url=tShareURL(teacher);\n'
+    '  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url);}\n'
+    '  if(!teacher)countEvent("student_link_copy",[analyticsCourse(),"s"+(tShufPref()==="shuf"?"1":"0")+"-h"+(tHintPref()==="off"?"1":"0")+"-e"+(tExPref()==="off"?"1":"0")+"-k"+(tRetryPref()==="keep"?"1":"0")]);\n'
+    '  if(statusEl)statusEl.textContent=teacher?"Teacher link copied: it opens this exact set with the editing controls on. Keep it for yourself.":"Link copied for students: it opens this exact set, with no editing controls.";\n'
+    '  if(!teacher){try{history.replaceState(null,"",url.slice(location.origin.length));}catch(e){}}\n'
+    '}',
+    'var _linkCodes={};\n'
+    'function tLinkCodeFor(url){\n'
+    '  var q=url.split("?")[1]||"";\n'
+    '  if(!q||q.indexOf("set=")<0)return "";\n'
+    '  if(_linkCodes[q])return _linkCodes[q];\n'
+    '  try{fetchSheetCodes();fetchSnapshotCodes();}catch(e){}\n'
+    '  var code=tCodeRandom(),guard=0;\n'
+    '  while(tCodeTaken(code)&&guard<12){code=tCodeRandom();guard++;}\n'
+    '  if(tCodeTaken(code))return "";\n'
+    '  tMintPost(code,q);\n'
+    '  _linkCodes[q]=code;\n'
+    '  countEvent("set_code_mint",[analyticsCourse()]);\n'
+    '  return code;\n'
+    '}\n'
+    'function tCopyLink(teacher,statusEl){\n'
+    '  var url=tShareURL(teacher);\n'
+    '  if(url.length>7000){\n'
+    '    var code=tLinkCodeFor(url);\n'
+    '    if(code){\n'
+    '      var shown=code.slice(0,3)+" "+code.slice(3);\n'
+    '      var text=(teacher?"Review Apps teacher set code: ":"Review Apps set code: ")+shown+"\\nOpen "+location.origin+location.pathname+" and type the code on the home page."+(teacher?" It opens this exact set with the editing controls on. Keep it for yourself.":" It opens the exact set your teacher shared.");\n'
+    '      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text);}\n'
+    '      if(!teacher)countEvent("student_link_copy",[analyticsCourse(),"s"+(tShufPref()==="shuf"?"1":"0")+"-h"+(tHintPref()==="off"?"1":"0")+"-e"+(tExPref()==="off"?"1":"0")+"-k"+(tRetryPref()==="keep"?"1":"0")]);\n'
+    '      if(statusEl)statusEl.textContent=teacher?("This set is too large for a direct link, so it was saved under a teacher set code instead: "+shown+". The code and its instructions are copied. Type the code on the Review Apps home page to reopen this exact set with the editing controls on."):("This set is too large for a direct link, so it was saved under a set code instead: "+shown+". The code and its instructions are copied. Students type the code on the Review Apps home page to open this exact set.");\n'
+    '      return;\n'
+    '    }\n'
+    '  }\n'
+    '  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url);}\n'
+    '  if(!teacher)countEvent("student_link_copy",[analyticsCourse(),"s"+(tShufPref()==="shuf"?"1":"0")+"-h"+(tHintPref()==="off"?"1":"0")+"-e"+(tExPref()==="off"?"1":"0")+"-k"+(tRetryPref()==="keep"?"1":"0")]);\n'
+    '  if(statusEl)statusEl.textContent=teacher?"Teacher link copied: it opens this exact set with the editing controls on. Keep it for yourself.":"Link copied for students: it opens this exact set, with no editing controls.";\n'
+    '  if(!teacher){try{history.replaceState(null,"",url.slice(location.origin.length));}catch(e){}}\n'
+    '}', count=1)
+
 rep('  sheetState={items:res.items,s:s,thin:res.thin};',
     '  sheetState={items:res.items,s:s,thin:res.thin};\n  countEvent("sheet_generate",[analyticsCourse(),"practice"]);if(s.wantKey)countEvent("sheet_generate",[analyticsCourse(),"key"]);', count=1)  # sheet_generate hook
 rep('  var ex=withSeed(_sd,function(){return composeExam(s.units,s.inds,pkOn);});\n  if(!ex||(!ex.srItems.length&&!ex.crItems.length)){$("session").innerHTML=\'<div class="card"><p>\'+(s.units.length?L9("No questions match that selection yet.","Aucune question ne correspond encore à cette sélection."):L9("Choose at least one unit above, or use the Mid-course review or Final review button, then start again.","Choisis au moins une unité ci-dessus, ou utilise le bouton Révision de mi-parcours ou Révision finale, puis recommence."))+\'</p></div>\';return;}\n  var single=s.units.length===1;',
@@ -2734,7 +2979,8 @@ rep('$("presetAll").addEventListener("click",function(){setPreset(window.__COURS
     '   themselves. The row stays hidden in courses with no\n'
     '   testMap, absent rather than greyed out (spec Section 4.4). */\n'
     'function testNameFor(n){return L9("Test "+n,"Test de pratique "+n);}\n'
-    'function testScopeLabel(ts){return (UNITS[ts.unit]||"")+" "+testNameFor(ts.test);}\n'
+    'function testLabelFor(ts){try{var tm=(window.__COURSE&&window.__COURSE.testMap&&window.__COURSE.testMap[ts.unit])||[];for(var k=0;k<tm.length;k++){if(tm[k].test===ts.test)return tm[k].label||\"\";}}catch(e){}return \"\";}\n'
+    'function testScopeLabel(ts){var lb=testLabelFor(ts);return (UNITS[ts.unit]||"")+" "+testNameFor(ts.test)+(lb?L9(\": \",\" : \")+lb:\"\");}\n'
     'function testShortLine(ex){var n=ex.srItems.length+ex.crItems.length;return L9("This test\'s practice bank is still growing, so this set has "+n+" questions.","La banque de pratique de ce test est encore en croissance, alors cette série compte "+n+" questions.");}\n'
     'function tTestSelSync(){\n'
     '  var row=$("testScopeRow");if(!row)return;\n'
@@ -2750,7 +2996,7 @@ rep('$("presetAll").addEventListener("click",function(){setPreset(window.__COURS
     '    var u=sel?sel.unit:(us.value?+us.value:+Object.keys(C.testMap)[0]);\n'
     '    us.value=String(u);\n'
     '    var list=C.testMap[u]||[];\n'
-    '    ts.innerHTML=\'<option value="">\'+L9("Choose a test","Choisis un test")+"</option>"+list.map(function(t){return \'<option value="\'+t.test+\'">\'+testNameFor(t.test)+"</option>";}).join("");\n'
+    '    ts.innerHTML=\'<option value="">\'+L9("Choose a test","Choisis un test")+"</option>"+list.map(function(t){return \'<option value="\'+t.test+\'">\'+testNameFor(t.test)+(t.label?L9(": "," : ")+t.label:"")+"</option>";}).join("");\n'
     '    ts.value=sel?String(sel.test):"";\n'
     '  }\n'
     '  if(note)note.textContent=sel?L9("Practice set for "+testScopeLabel(sel)+", built from the same indicators that test covers.","Série de pratique pour "+testScopeLabel(sel)+", construite à partir des mêmes notions que couvre ce test."):"";\n'
@@ -3185,6 +3431,21 @@ rep('  if(bm)hidCtl.bm=bm.value;',
 rep('["mcCountIn","ncCountIn","lv1","lv2","lv3","pkChk","enrChk","bmIn"].forEach(function(id){',
     '["mcCountIn","ncCountIn","lv1","lv2","lv3","pkChk","enrChk","bmIn","testXMcIn","testXCrIn"].forEach(function(id){',
     count=1)  # steppers are teacher controls, removed for students
+# ---------- sheet question counts visible to everyone (Nov 25, 2026) ----------
+# Jason's ruling, Nov 25, 2026, from his drop-in session screenshot of
+# the student builder: the practice sheet's number-of-questions boxes
+# (Multiple choice / Constructed Response) should show for everyone,
+# not only in advanced tools. The online counts were never gated, so
+# the sheet counts join them as ordinary builder controls: they leave
+# the tGateStudentUI strip list. The boot-time stash of their values
+# into hidCtl stays (settings() reads the live controls through
+# tCtlVal either way), and applyURL's mc/nc writes now land on live
+# controls for students too, as they already did for teachers. The
+# level mix, the PK and enrichment switches, the dual-form select and
+# the test steppers stay teacher-gated.
+rep('["mcCountIn","ncCountIn","lv1","lv2","lv3","pkChk","enrChk","bmIn","testXMcIn","testXCrIn"].forEach(function(id){',
+    '["lv1","lv2","lv3","pkChk","enrChk","bmIn","testXMcIn","testXCrIn"].forEach(function(id){',
+    count=1)  # sheet counts stay in the student builder
 rep('    mcCount:Math.max(0,Math.min(60,+tCtlVal("mcCountIn",hidCtl.mc)||0)),\n'
     +'    ncCount:Math.max(0,Math.min(60,+tCtlVal("ncCountIn",hidCtl.nc)||0)),',
     '    mcCount:Math.max(0,Math.min(60,+tCtlVal("mcCountIn",hidCtl.mc)||0)),\n'
@@ -3831,7 +4092,7 @@ function oTestSync(){
   var showNum=false;
   if(oTestSel&&oTestSel.kind!=="preset"&&C&&C.testMap&&C.testMap[oTestSel.unit]){
     var list=C.testMap[oTestSel.unit]||[];
-    ns.innerHTML='<option value="">'+L9("Whole unit","Unité entière")+"</option>"+list.map(function(t){return '<option value="'+t.test+'">'+testNameFor(t.test)+"</option>";}).join("");
+    ns.innerHTML='<option value="">'+L9("Whole unit","Unité entière")+"</option>"+list.map(function(t){return '<option value="'+t.test+'">'+testNameFor(t.test)+(t.label?L9(": "," : ")+t.label:"")+"</option>";}).join("");
     ns.value=oTestSel.kind==="test"?String(oTestSel.test):"";
     showNum=true;
   }
@@ -4485,6 +4746,1152 @@ rep('function resumeBootCheck(){\n'
     '  resumeShowBanner(save,"onlineBoot");\n'
     '}', count=1)  # stored-set validation, rebuild and the boot offer
 
+# ---------- set code opening: the payload override (Nov 24, 2026) ----------
+# Jason's live check of the over-long link fix found the other
+# half of the problem: entering the code navigated to the full
+# registered address, so the server refused it with the same URI
+# Too Long error. The code route now never navigates to the long
+# address. The home page code box stores the resolved address in
+# session storage and navigates to a short ?course=..&codeopen=
+# address; the machinery below installs the stored address as
+# the parameter source for the whole script (the sweep after the
+# label sweep points every parameter read at window.__QPAYLOAD
+# first). A code address opened without the stored payload (a
+# fresh tab, a scanned QR code) resolves through the registries
+# and re-runs the set dispatch. EXV PQY and every code already
+# minted resolve unchanged: registry entries are untouched.
+_machinery = '\n'.join([
+'/* ---- set code payload override (Nov 24, 2026) ---- */',
+'window.__QPAYLOAD=null;window.__QCODE=null;',
+'(function(){',
+'  try{',
+'    var sp=new URLSearchParams(location.search),co=sp.get("codeopen");',
+'    if(!co)return;',
+'    window.__QCODE=co;',
+'    var raw=null;try{raw=sessionStorage.getItem("raCodePayload");}catch(e){}',
+'    if(raw){var o=JSON.parse(raw);if(o&&o.code===co&&o.q)window.__QPAYLOAD=tCodeOpenVia(o.q,sp);}',
+'  }catch(e){}',
+'})();',
+'function tCodeOpenVia(q,sp){',
+'  try{var via=sp.get("via");if(via){var p=new URLSearchParams(q);if(!p.get("via")){p.set("via",via);return p.toString();}}}catch(e){}',
+'  return q;',
+'}',
+'function tCodeOpenBoot(){',
+'  var touched=applyURL();',
+'  if(new URLSearchParams(location.search).get("set")&&tRebuildFromURL()){tCodeTeacherBar();return;}',
+'  if(touched&&new URLSearchParams(location.search).get("nostart")!=="1"&&(new URLSearchParams(location.search).get("unit")||new URLSearchParams(location.search).get("preset")||new URLSearchParams(location.search).get("indicator"))){',
+'    var m=new URLSearchParams(location.search).get("mode");',
+'    if(m==="sheet"||m==="worksheet")startSheet();else if(m==="exam")startExam();else startOnline();',
+'  }',
+'  tCodeTeacherBar();',
+'}',
+'function tCodeOpenFetch(){',
+'  var code=window.__QCODE;if(!code||window.__QPAYLOAD)return;',
+'  var sp=new URLSearchParams(location.search);',
+'  function hit(q){if(!q)return;window.__QPAYLOAD=tCodeOpenVia(q,sp);window.__QCODE=null;tCodeOpenBoot();}',
+'  try{var reg=window.PACK_CODES;if(reg&&reg[code]&&reg[code].q){hit(reg[code].q);return;}}catch(e){}',
+'  var snapP=(typeof fetchSnapshotCodes==="function")?fetchSnapshotCodes():Promise.resolve({ok:false,codes:{}});',
+'  snapP.then(function(snap){',
+'    var sq=snap&&snap.codes?snap.codes[code]:null;if(sq){hit(sq);return;}',
+'    var fp=(typeof fetchSheetCodes==="function")?fetchSheetCodes():Promise.resolve({ok:false,codes:{}});',
+'    fp.then(function(res){var tq=res&&res.codes?res.codes[code]:null;if(tq)hit(tq);});',
+'  });',
+'}',
+'if(window.__QCODE&&!window.__QPAYLOAD){if(document.readyState==="complete")tCodeOpenFetch();else window.addEventListener("load",tCodeOpenFetch);}',
+''])
+rep('var TEACHER=false;', _machinery + 'var TEACHER=false;', count=1)
+rep('function openSet(q,teacher){', 'function openSet(q,teacher,code){', count=1)
+rep('location.href=base+"?"+p.toString();',
+    'var url=base+"?"+p.toString();'
+    'if(url.length>7000){'
+    'try{sessionStorage.setItem("raCodePayload",JSON.stringify({code:code||"",q:p.toString()}));}catch(e){}'
+    'location.href=base+"?course="+encodeURIComponent(p.get("course")||"")+"&codeopen="+encodeURIComponent(code||"");'
+    '}else{location.href=url;}', count=1)
+rep('openSet(hit.q,false)', 'openSet(hit.q,false,code)', count=1)
+rep('openSet(sq,true)', 'openSet(sq,true,code)', count=1)
+rep('openSet(tq,true)', 'openSet(tq,true,code)', count=1)
+
+# ---------- short link copy, code-set via, loading banner (Jason, Nov 24, 2026) ----------
+# Over-long sets: the copy buttons now copy the short codeopen
+# link itself, not the code with typing instructions (the code
+# stays registered, and the status line names it as a fallback).
+# A set resolved through the codeopen fetch counts as
+# code-opened (via=code) unless it is a teacher set, so the
+# codeteach bar shows on cold link opens the same as on code box
+# opens. While the fetch is in flight a fixed banner says the
+# set is opening; if no registry resolves the code, the banner
+# says so instead of leaving a generic page that looks broken.
+rep('      var text=(teacher?"Review Apps teacher set code: ":"Review Apps set code: ")+shown+"\\nOpen "+location.origin+location.pathname+" and type the code on the home page."+(teacher?" It opens this exact set with the editing controls on. Keep it for yourself.":" It opens the exact set your teacher shared.");',
+    '      var text=location.origin+location.pathname+"?course="+encodeURIComponent(new URLSearchParams(url.split("?")[1]||"").get("course")||"")+"&codeopen="+code;', count=1)
+rep('      if(statusEl)statusEl.textContent=teacher?("This set is too large for a direct link, so it was saved under a teacher set code instead: "+shown+". The code and its instructions are copied. Type the code on the Review Apps home page to reopen this exact set with the editing controls on."):("This set is too large for a direct link, so it was saved under a set code instead: "+shown+". The code and its instructions are copied. Students type the code on the Review Apps home page to open this exact set.");',
+    '      if(statusEl)statusEl.textContent=teacher?("This set is too large for its full link, so a short link was copied instead. It opens this exact set with the editing controls on. The set code "+shown+" also works typed on the Review Apps home page."):("This set is too large for its full link, so a short link was copied instead. It opens this exact set. The set code "+shown+" also works typed on the Review Apps home page.");', count=1)
+rep('  function hit(q){if(!q)return;window.__QPAYLOAD=tCodeOpenVia(q,sp);window.__QCODE=null;tCodeOpenBoot();}',
+    '  function hit(q){if(!q)return;var q2=tCodeOpenVia(q,sp);try{var p=new URLSearchParams(q2);if(!p.get("via")&&!p.get("teacher")){p.set("via","code");q2=p.toString();}}catch(e){}window.__QPAYLOAD=q2;window.__QCODE=null;tCodeOpenBoot();}', count=1)
+rep('function tCodeOpenFetch(){',
+    'function tCodeOpenBanner(state,code){\n  var b=document.getElementById("codeopen-banner");\n  if(state==="off"){if(b)b.remove();return;}\n  if(!b){\n    b=document.createElement("div");b.id="codeopen-banner";b.setAttribute("role","status");\n    b.style.cssText="position:fixed;top:0;left:0;right:0;z-index:9999;background:#fdf6e0;color:#4a3b00;border-bottom:2px solid #e3b505;padding:10px 14px;font:15px/1.45 system-ui,sans-serif;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.18)";\n    b.innerHTML=\'<div id="codeopen-msg"></div><div style="height:4px;background:#e8dcc0;border-radius:2px;margin-top:8px;overflow:hidden"><div id="codeopen-bar" style="height:100%;width:40%;background:#e3b505;border-radius:2px"></div></div>\';\n    document.body.appendChild(b);\n    if(!document.getElementById("codeopen-style")){var st=document.createElement("style");st.id="codeopen-style";st.textContent="@keyframes codeopen-slide{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}#codeopen-bar{animation:codeopen-slide 1.2s ease-in-out infinite}";document.head.appendChild(st);}\n  }\n  var msg=document.getElementById("codeopen-msg"),bar=document.getElementById("codeopen-bar");\n  if(state==="load"){if(msg)msg.textContent=L9("Opening your set…","Ouverture de ton ensemble…");if(bar)bar.style.display="";}\n  if(state==="miss"){if(msg)msg.innerHTML="<b>"+L9("This set link could not be opened.","Impossible d\'ouvrir ce lien d\'ensemble.")+"</b> "+L9("The code may be wrong, or the set may still be registering. You can also type the code on the home page.","Le code est peut-être erroné, ou l\'ensemble est peut-être encore en cours d\'enregistrement. Tu peux aussi taper le code sur la page d\'accueil.");if(bar)bar.style.display="none";}\n}\nfunction tCodeOpenFetch(){', count=1)
+rep('function tCodeOpenFetch(){\n  var code=window.__QCODE;if(!code||window.__QPAYLOAD)return;',
+    'function tCodeOpenFetch(){\n  var code=window.__QCODE;if(!code||window.__QPAYLOAD)return;\n  tCodeOpenBanner("load");', count=1)
+rep('function tCodeOpenBoot(){\n  var touched=applyURL();',
+    'function tCodeOpenBoot(){\n  tCodeOpenBanner("off");\n  /* Seed-alias payloads (Nov 27, 2026): a code that resolves to a settings plus seed address is a student front-door arrival, the same as a code typed in the home page box, so its print mode moves aside to tmode and the seeded set draws as practice. The fetch path used to dispatch mode=sheet straight to the sheet builder, and the applied scope was then clobbered (below), so a seeded code resolved and landed on an empty picker; seeded codes only began resolving at all when the registry validation admitted seed aliases the same day. */\n  try{var qp=new URLSearchParams(window.__QPAYLOAD||"");if(qp.get("seed")&&!qp.get("set")){var qm=qp.get("mode");if(qm==="sheet"||qm==="exam"){qp.set("tmode",qm);qp.delete("mode");window.__QPAYLOAD=qp.toString();}}}catch(e){}\n  var touched=applyURL();\n  /* The start functions read their scope back from the picker form (readUnits and readInds inside settings), which the normal boot syncs from state right after applyURL. This boot runs at fetch resolution, after the picker was rendered, so sync the form here or the applied units are overwritten by the unchecked boxes and the dispatch deals nothing. */\n  try{if(typeof unitCheckboxes==="function")unitCheckboxes();if(typeof renderIndicators==="function")renderIndicators();}catch(e){}', count=1)
+rep('    fp.then(function(res){var tq=res&&res.codes?res.codes[code]:null;if(tq)hit(tq);});\n  });',
+    '    fp.then(function(res){var tq=res&&res.codes?res.codes[code]:null;if(tq)hit(tq);else if(!window.__QPAYLOAD)tCodeOpenBanner("miss",code);}).catch(function(){if(!window.__QPAYLOAD)tCodeOpenBanner("miss",code);});\n  }).catch(function(){if(!window.__QPAYLOAD)tCodeOpenBanner("miss",code);});', count=1)
+
+# ---------- copy buttons always mint a set code (Jason, Nov 26, 2026) ----------
+# Jason's ruling: every copied set link is a short shareable
+# link under a minted set code, whatever the full link's length.
+# Until now the mint path in tCopyLink ran only past 7000
+# characters, so a small teacher-built set (raw-frozen slots
+# carrying full question text, a few thousand characters all
+# told) still handed the teacher the whole unwieldy string.
+# tCopyLink now asks tLinkCodeFor for every share URL: it
+# returns "" for a settings-only link (no set token) and on
+# mint failure, and both cases fall through to the full-URL
+# copy exactly as before. The builder-face Copy link button
+# gets the same rule for the set it carries when a set is on
+# screen: it mints, stashes the payload the way openSet does,
+# and points the copied link, the displayed link and the
+# address bar at the short code address; a settings link
+# there is untouched. The status lines drop the "too large"
+# framing: a short link is now the routine outcome, not the
+# exception. In-app navigation (openSet, the Teacher
+# print-or-edit bar) is unchanged: it keeps its stash and
+# length branch and mints nothing new.
+rep('function tCopyLink(teacher,statusEl){\n'
+    '  var url=tShareURL(teacher);\n'
+    '  if(url.length>7000){\n'
+    '    var code=tLinkCodeFor(url);\n'
+    '    if(code){\n'
+    '      var shown=code.slice(0,3)+" "+code.slice(3);\n'
+    '      var text=location.origin+location.pathname+"?course="+encodeURIComponent(new URLSearchParams(url.split("?")[1]||"").get("course")||"")+"&codeopen="+code;\n'
+    '      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text);}\n'
+    '      if(!teacher)countEvent("student_link_copy",[analyticsCourse(),"s"+(tShufPref()==="shuf"?"1":"0")+"-h"+(tHintPref()==="off"?"1":"0")+"-e"+(tExPref()==="off"?"1":"0")+"-k"+(tRetryPref()==="keep"?"1":"0")]);\n'
+    '      if(statusEl)statusEl.textContent=teacher?("This set is too large for its full link, so a short link was copied instead. It opens this exact set with the editing controls on. The set code "+shown+" also works typed on the Review Apps home page."):("This set is too large for its full link, so a short link was copied instead. It opens this exact set. The set code "+shown+" also works typed on the Review Apps home page.");\n'
+    '      return;\n'
+    '    }\n'
+    '  }\n'
+    '  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url);}\n'
+    '  if(!teacher)countEvent("student_link_copy",[analyticsCourse(),"s"+(tShufPref()==="shuf"?"1":"0")+"-h"+(tHintPref()==="off"?"1":"0")+"-e"+(tExPref()==="off"?"1":"0")+"-k"+(tRetryPref()==="keep"?"1":"0")]);\n'
+    '  if(statusEl)statusEl.textContent=teacher?"Teacher link copied: it opens this exact set with the editing controls on. Keep it for yourself.":"Link copied for students: it opens this exact set, with no editing controls.";\n'
+    '  if(!teacher){try{history.replaceState(null,"",url.slice(location.origin.length));}catch(e){}}\n'
+    '}',
+    'function tCopyLink(teacher,statusEl){\n'
+    '  var url=tShareURL(teacher);\n'
+    '  var code=tLinkCodeFor(url);\n'
+    '  if(code){\n'
+    '    var shown=code.slice(0,3)+" "+code.slice(3);\n'
+    '    var text=location.origin+location.pathname+"?course="+encodeURIComponent(new URLSearchParams(url.split("?")[1]||"").get("course")||"")+"&codeopen="+code;\n'
+    '    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text);}\n'
+    '    if(!teacher)countEvent("student_link_copy",[analyticsCourse(),"s"+(tShufPref()==="shuf"?"1":"0")+"-h"+(tHintPref()==="off"?"1":"0")+"-e"+(tExPref()==="off"?"1":"0")+"-k"+(tRetryPref()==="keep"?"1":"0")]);\n'
+    '    if(statusEl)statusEl.textContent=teacher?("Short link copied: it opens this exact set with the editing controls on. Keep it for yourself. The set code "+shown+" also works typed on the Review Apps home page."):("Short link copied: it opens this exact set. The set code "+shown+" also works typed on the Review Apps home page.");\n'
+    '    return;\n'
+    '  }\n'
+    '  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url);}\n'
+    '  if(!teacher)countEvent("student_link_copy",[analyticsCourse(),"s"+(tShufPref()==="shuf"?"1":"0")+"-h"+(tHintPref()==="off"?"1":"0")+"-e"+(tExPref()==="off"?"1":"0")+"-k"+(tRetryPref()==="keep"?"1":"0")]);\n'
+    '  if(statusEl)statusEl.textContent=teacher?"Teacher link copied: it opens this exact set with the editing controls on. Keep it for yourself.":"Link copied for students: it opens this exact set, with no editing controls.";\n'
+    '  if(!teacher){try{history.replaceState(null,"",url.slice(location.origin.length));}catch(e){}}\n'
+    '}', count=1)
+rep('  var url=(T&&T.view)?tShareURL(false):(location.origin+tStripTeacher(settingsToURL()));\n'
+    '  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url);}',
+    '  var url=(T&&T.view)?tShareURL(false):(location.origin+tStripTeacher(settingsToURL()));\n'
+    '  var code=tLinkCodeFor(url);\n'
+    '  if(code){\n'
+    '    var q=url.split("?")[1]||"";\n'
+    '    try{sessionStorage.setItem("raCodePayload",JSON.stringify({code:code,q:q}));}catch(e){}\n'
+    '    url=location.origin+location.pathname+"?course="+encodeURIComponent(new URLSearchParams(q).get("course")||"")+"&codeopen="+code;\n'
+    '  }\n'
+    '  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url);}', count=1)
+
+# ---------- Share this set in the online practice view (Jason, Nov 26, 2026) ----------
+# Jason's follow-on ruling the same morning: the set code is
+# the shareable artifact for ALL sets, curated by teachers or
+# students, because a code can be written on a classroom board
+# or said aloud in a small group while everyone types it into
+# the home page code box. The copy buttons mint, but they live
+# in the teacher panels; a student in an online practice
+# session had no share control at all, and even where minting
+# happened the code appeared only inside a status line. The
+# online practice view now carries one Share this set control,
+# rendered with the set and still on screen when the Set
+# complete summary lands below it. A tap mints (or reuses, via
+# the tLinkCodeFor session cache) the code for the current
+# set's student address, displays it as a standing spaced code
+# in a share box, and copies the short codeopen link. Minting
+# happens only on a tap: dealing a set mints nothing. On mint
+# failure the tap copies the full share URL with the existing
+# fallback status wording. Settings-stage links (no set dealt)
+# still do not mint; the control exists only where a set is on
+# screen, which is the deliberate boundary. One gap the control
+# had to close: tShareURL embeds a set token only when a
+# teacher context exists, and a student session has none, so
+# the tap first adopts the dealt questions raw (the adoption
+# the printed set code already uses for a restored set) and
+# tokenizes them under a temporary online context that is
+# restored immediately; the registered address then reopens
+# the student's exact set, options in their shown order.
+# Every question is adopted raw, even one carrying a stream
+# stamp from a set link: a stream stamp redraws under its own
+# salt, which a student session does not hold, while the raw
+# form is the question exactly as displayed. The temporary
+# context carries a fixed salt (raw tokens ignore it) so the
+# tokenized address is stable across taps and the session
+# cache hands back the same code every time. Follow-on the
+# same day: the share box also carries a Copy just the code
+# button once a code exists, copying the raw six characters
+# (no display space) for the home page code box, Rally's set
+# field, a document or a chat; it reuses the minted code and
+# never mints, and the fallback state (no code) shows no such
+# button.
+rep('function renderOnline(scroll){\n  var s=lastSettings;var res={thin:onlineThin};',
+    'function shareCurrentSet(){\n'
+    '  var out=$("shareOut"),stat=$("shareStat");if(!out||!stat)return;\n'
+    '  var url=tShareURL(false);\n'
+    '  if(url.indexOf("set=")<0&&typeof current!=="undefined"&&current&&current.length){\n'
+    '    /* A student session carries no teacher context, so its\n'
+    '       share URL has no set token yet. Adopt the dealt\n'
+    '       questions raw (the same adoption the printed set code\n'
+    '       uses for a restored set) and tokenize them under a\n'
+    '       temporary online context, so the registered address\n'
+    '       reopens this exact set; the context is restored\n'
+    '       before anything else can see it. */\n'
+    '    var av={};\n'
+    '    current.forEach(function(q){tAdoptDrawn(q,av);});\n'
+    '    var keepT=T;\n'
+    '    T={view:"online",salt:"share",scope:null,edited:false,state:{},picker:null};\n'
+    '    var sv=tSetValue();\n'
+    '    T=keepT;\n'
+    '    if(sv){var p=new URLSearchParams(url.split("?")[1]||"");p.set("set",sv);url=url.split("?")[0]+"?"+p.toString();}\n'
+    '  }\n'
+    '  var code=tLinkCodeFor(url);\n'
+    '  if(code){\n'
+    '    var shown=code.slice(0,3)+" "+code.slice(3);\n'
+    '    var text=location.origin+location.pathname+"?course="+encodeURIComponent(new URLSearchParams(url.split("?")[1]||"").get("course")||"")+"&codeopen="+code;\n'
+    '    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text);}\n'
+    '    out.innerHTML=\'<div class="sharecode"><span>\'+L9("Set code","Code de l\'ensemble")+\'</span> <span style="font-size:1.5rem;font-weight:700;letter-spacing:.1em">\'+shown+\'</span></div><p>\'+L9("Anyone can type this code on the Review Apps home page to open this exact set.","N\'importe qui peut taper ce code sur la page d\'accueil des Review Apps pour ouvrir exactement cet ensemble.")+\'</p><p><button type="button" class="alt" id="copyCodeBtn">\'+L9("Copy just the code","Copier seulement le code")+\'</button></p>\';\n'
+    '    stat.textContent=L9("Short link copied: it opens this exact set.","Lien court copié : il ouvre exactement cet ensemble.");\n'
+    '    var cb=$("copyCodeBtn");\n'
+    '    if(cb)cb.addEventListener("click",function(){\n'
+    '      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code);}\n'
+    '      stat.textContent=L9("Code copied: ","Code copié : ")+shown;\n'
+    '    });\n'
+    '    return;\n'
+    '  }\n'
+    '  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url);}\n'
+    '  out.innerHTML="";\n'
+    '  stat.textContent=L9("Link copied for students: it opens this exact set, with no editing controls.","Lien copié pour les élèves : il ouvre exactement cet ensemble, sans contrôles de modification.");\n'
+    '  try{history.replaceState(null,"",url.slice(location.origin.length));}catch(e){}\n'
+    '}\n'
+    'function renderOnline(scroll){\n  var s=lastSettings;var res={thin:onlineThin};', count=1)
+rep('</p>\'+tBarHtml()+\'<div id="setSummary"></div></div>\';',
+    '</p><div class="sharebox" id="shareBox"><p><button type="button" class="alt" id="shareSetBtn">\'+L9("Share this set","Partager cet ensemble")+\'</button></p><div id="shareOut"></div><p id="shareStat"></p></div>\'+tBarHtml()+\'<div id="setSummary"></div></div>\';', count=1)
+rep('$("againBtn").addEventListener("click",startOnline);',
+    '$("againBtn").addEventListener("click",startOnline);\n  if($("shareSetBtn"))$("shareSetBtn").addEventListener("click",shareCurrentSet);', count=1)
+
+# ---------- applyURL form writes guarded (Nov 24, 2026) ----------
+# applyURL wrote five form values unguarded. Two of the controls
+# (mcCountIn, ncCountIn) exist only in the sheet panel, so a set
+# address carrying the sheet composition counts (mc, nc) made
+# applyURL throw on any other page, and in the codeopen boot the
+# exception silently killed the opening: the registry resolved
+# the code, the payload installed, and the generic course page
+# stayed (JW2GGF, a printed Math 9 sheet set, Nov 24, 2026).
+# Every write now checks the control exists, like its neighbours.
+rep('if(p.get("count"))$("countIn").value=p.get("count");',
+    'if(p.get("count")&&$("countIn"))$("countIn").value=p.get("count");', count=1)
+rep('if(p.get("mc")!==null)$("mcCountIn").value=p.get("mc");',
+    'if(p.get("mc")!==null&&$("mcCountIn"))$("mcCountIn").value=p.get("mc");', count=1)
+rep('if(p.get("nc")!==null)$("ncCountIn").value=p.get("nc");',
+    'if(p.get("nc")!==null&&$("ncCountIn"))$("ncCountIn").value=p.get("nc");', count=1)
+rep('if(p.get("key")==="0")$("keyChk").checked=false;',
+    'if(p.get("key")==="0"&&$("keyChk"))$("keyChk").checked=false;', count=1)
+rep('if(p.get("order"))$("orderIn").value=p.get("order");',
+    'if(p.get("order")&&$("orderIn"))$("orderIn").value=p.get("order");', count=1)
+
+# ---------- codeopen registry lookups in parallel (Nov 24, 2026) ----------
+# The cold codeopen fetch read the snapshot file first and only
+# then the registry sheet, serially: a code minted since the
+# snapshot (the common case for a fresh print) paid both downloads
+# one after another, and a first cold open could sit on the
+# generic page past 15 seconds (JW2GGF live retest, Nov 24,
+# 2026). Both lookups now start together and the first hit wins;
+# the miss banner waits for both to settle.
+rep('  var snapP=(typeof fetchSnapshotCodes==="function")?fetchSnapshotCodes():Promise.resolve({ok:false,codes:{}});\n  snapP.then(function(snap){\n    var sq=snap&&snap.codes?snap.codes[code]:null;if(sq){hit(sq);return;}\n    var fp=(typeof fetchSheetCodes==="function")?fetchSheetCodes():Promise.resolve({ok:false,codes:{}});\n    fp.then(function(res){var tq=res&&res.codes?res.codes[code]:null;if(tq)hit(tq);else if(!window.__QPAYLOAD)tCodeOpenBanner("miss",code);}).catch(function(){if(!window.__QPAYLOAD)tCodeOpenBanner("miss",code);});\n  }).catch(function(){if(!window.__QPAYLOAD)tCodeOpenBanner("miss",code);});',
+    '  var settled=0,hitDone=false;\n  function fin(){settled++;if(settled>=2&&!hitDone&&!window.__QPAYLOAD)tCodeOpenBanner("miss",code);}\n  function tryHit(q){if(q&&!hitDone){hitDone=true;hit(q);}}\n  var snapP=(typeof fetchSnapshotCodes==="function")?fetchSnapshotCodes():Promise.resolve({ok:false,codes:{}});\n  var sheetP=(typeof fetchSheetCodes==="function")?fetchSheetCodes():Promise.resolve({ok:false,codes:{}});\n  snapP.then(function(snap){tryHit(snap&&snap.codes?snap.codes[code]:null);fin();},function(){fin();});\n  sheetP.then(function(res){tryHit(res&&res.codes?res.codes[code]:null);fin();},function(){fin();});', count=1)
+
+# ---------- teacher bar layout cleanup (Jason, Nov 24, 2026) ----------
+# The online teacher bar was one long inline flow: buttons, link
+# option labels and their selects wrapped mid-phrase across lines,
+# and the Advanced options checkbox labels stacked their checkbox
+# above a full-width text line, stranding the box on its own row.
+# The bar is now a flex column of rows (actions, student link
+# options, exports, advanced options), each label-and-select pair
+# is kept together as one inline-flex unit that wraps as a block,
+# and checkbox labels in the advanced row run in a row. No control,
+# id or behaviour changes; the sheet and exam panels share the
+# label rule through .tpanel.
+rep('.tbar{margin-top:12px;padding:10px 12px;border:1px solid var(--accent2);border-radius:8px;background:#f4f7fb;}',
+    '.tbar{margin-top:12px;padding:10px 12px;border:1px solid var(--accent2);border-radius:8px;background:#f4f7fb;display:flex;flex-direction:column;gap:10px;}\n'
+    '.trow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;}\n'
+    '.trow label.hint,.tpanel label.hint,.texports label.hint{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;margin:0;}\n'
+    '.texports{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:0;}\n'
+    '.adv label:has(input[type=checkbox]){flex-direction:row;align-items:center;max-width:540px;}', count=1)
+rep("return '<div class=\"tbar\"><b>Teacher tools:</b> <button type=\"button\" class=\"alt\" id=\"tAddBtn\">",
+    "return '<div class=\"tbar\"><div class=\"trow\"><b>Teacher tools:</b><button type=\"button\" class=\"alt\" id=\"tAddBtn\">", count=1)
+rep("</button>'+tShufSelHtml()+tScafSelHtml()+' <span class=\"hint\" id=\"tStatus\" role=\"status\"></span>",
+    "</button></div><div class=\"trow tlinkopts\">'+tShufSelHtml()+tScafSelHtml()+'</div><span class=\"hint\" id=\"tStatus\" role=\"status\"></span>", count=1)
+
+# ---------- example button label (Jason's ruling, Nov 24, 2026) ----------
+# The example toggle reads "See a similar example" (and "Hide
+# similar example" while open): the example is a similar problem,
+# same shape and skill with different numbers, not a worked
+# version of the student's own question, and in courses whose
+# entries are not shape-tagged yet it is only guaranteed to be a
+# different question from the same set. The example box heading
+# and the generic fallback hint follow the same name. Applied as
+# a sweep over the built shell so every renderer that offers the
+# toggle (practice cards, the deferred reveal in check-at-the-end
+# mode, restored sets) carries the one label.
+for _old, _new, _want in [
+    ('L9("See a worked example","Voir un exemple travaillé")',
+     'L9("See a similar example","Voir un exemple similaire")', 3),
+    ('L9("Hide worked example","Masquer l\'exemple travaillé")',
+     'L9("Hide similar example","Masquer l\'exemple similaire")', 1),
+    ('L9("Worked example","Exemple travaillé")',
+     'L9("Similar example","Exemple similaire")', 1),
+    ("Look at the worked example for this kind of question",
+     "Look at the similar example for this kind of question", 1),
+    ("Regarde l'exemple travaillé pour ce type de question",
+     "Regarde l'exemple similaire pour ce type de question", 1),
+]:
+    _n = html.count(_old)
+    if _n != _want:
+        raise SystemExit(f"EXAMPLE LABEL SWEEP COUNT {_n} != {_want}: {_old[:60]!r}")
+    html = html.replace(_old, _new)
+
+# ---------- November 25, 2026: the 25-mark floor for mapped-test plans ----------
+# Jason's floor (Composer-Level-Flex-and-Specs-Table-Spec-2026-11-25.md):
+# a practice test carries at least 25 marks. The November 21, 2026
+# testPlanFor re-baseline left the one- and two-indicator plans at 22
+# (SR 10, CR 12). The floor lifts Section A: a single-indicator test
+# takes SR 13, and the general formula floors SR at 13 as well (the
+# 6n spread sizing would otherwise hold a two-indicator test at 12),
+# so plan totals run 25 (n = 1 and 2), 27 (n = 3) and 30 (n = 4 and
+# wider). The written target stays 12 and the SR cap stays 18.
+rep('  if(n===1){\n'
+    '    return {sr:10,cr:12,topics:e.topics||null};\n'
+    '  }\n'
+    '  var sr=Math.min(Math.max(10,5*n),6*n,18);\n'
+    '  return {sr:sr,cr:12,topics:e.topics||null};',
+    '  if(n===1){\n'
+    '    return {sr:13,cr:12,topics:e.topics||null};\n'
+    '  }\n'
+    '  var sr=Math.min(Math.max(13,5*n),6*n,18);\n'
+    '  if(sr<13)sr=13;\n'
+    '  return {sr:sr,cr:12,topics:e.topics||null};',
+    count=1)  # testPlanFor body: the 25-mark floor lifts SR to 13 on the small plans
+
+# ---------- November 25, 2026: table of specifications on composed papers ----------
+# Every composed paper ends with a table of specifications computed
+# from the dealt items themselves (Composer-Level-Flex-and-Specs-
+# Table-Spec-2026-11-25.md): marks by unit and level, the target mix
+# beside the achieved mix when the composer stamped its targets
+# (levelsTgt on the composition result), the Section B Level 3 figure
+# against its window when one applies (crL3Win), and the indicator
+# coverage for the scope. The table is appended to the paper string
+# inside renderExam, so it reaches the screen preview, the printed
+# paper, the Word download and the Docs copy together. A resumed or
+# edited paper carries no stamped targets, so it shows its achieved
+# grid only.
+rep('function renderExam(){',
+    'function specsTableHtml(ex){\n'
+    '  var C=window.__COURSE||{};\n'
+    '  var units=[],byU={};\n'
+    '  function addU(u){if(!byU[u]){byU[u]=[0,0,0];units.push(u);}}\n'
+    '  var indsSeen={};\n'
+    '  ex.srItems.forEach(function(it){var e=it.q._entry;addU(e.unit);byU[e.unit][e.level-1]+=1;(e.indicators||[]).forEach(function(c){indsSeen[c]=1;});});\n'
+    '  ex.crItems.forEach(function(it){var e=it.q._entry;addU(e.unit);byU[e.unit][e.level-1]+=it.marks;(e.indicators||[]).forEach(function(c){indsSeen[c]=1;});});\n'
+    '  if(!units.length)return "";\n'
+    '  units.sort(function(a,b){return a-b;});\n'
+    '  var tot=[0,0,0];\n'
+    '  units.forEach(function(u){for(var i=0;i<3;i++)tot[i]+=byU[u][i];});\n'
+    '  var grand=tot[0]+tot[1]+tot[2];\n'
+    '  var cs="border:1px solid #bbb;padding:4px 10px;";\n'
+    '  var h=\'<h2 style="font-size:1.05rem;">\'+L9("Table of Specifications","Tableau des spécifications")+\'</h2>\';\n'
+    '  h+=\'<table style="border-collapse:collapse;margin:6px 0;font-size:.9rem;"><thead><tr><th style="\'+cs+\'">\'+L9("Unit","Unité")+\'</th><th style="\'+cs+\'">\'+L9("Level 1","Niveau 1")+\'</th><th style="\'+cs+\'">\'+L9("Level 2","Niveau 2")+\'</th><th style="\'+cs+\'">\'+L9("Level 3","Niveau 3")+\'</th><th style="\'+cs+\'">\'+L9("Total","Total")+\'</th></tr></thead><tbody>\';\n'
+    '  units.forEach(function(u){\n'
+    '    var nm=(typeof UNITS!=="undefined"&&UNITS[u])?(" "+UNITS[u]):"";\n'
+    '    h+=\'<tr><td style="\'+cs+\'">\'+L9("Unit ","Unité ")+u+esc(nm)+\'</td><td style="\'+cs+\'">\'+byU[u][0]+\'</td><td style="\'+cs+\'">\'+byU[u][1]+\'</td><td style="\'+cs+\'">\'+byU[u][2]+\'</td><td style="\'+cs+\'">\'+(byU[u][0]+byU[u][1]+byU[u][2])+\'</td></tr>\';\n'
+    '  });\n'
+    '  h+=\'<tr><td style="\'+cs+\'"><b>\'+L9("Paper total","Total de la copie")+\'</b></td><td style="\'+cs+\'"><b>\'+tot[0]+\'</b></td><td style="\'+cs+\'"><b>\'+tot[1]+\'</b></td><td style="\'+cs+\'"><b>\'+tot[2]+\'</b></td><td style="\'+cs+\'"><b>\'+grand+\'</b></td></tr>\';\n'
+    '  h+=\'</tbody></table>\';\n'
+    '  var tgt=ex.levelsTgt;\n'
+    '  if(tgt){\n'
+    '    h+=\'<p style="font-size:.85rem;color:#555;">\'+L9("Target mix: Level 1 ","Répartition visée : niveau 1 ")+tgt[0]+L9(", Level 2 ",", niveau 2 ")+tgt[1]+L9(", Level 3 ",", niveau 3 ")+tgt[2]+L9(". This paper: Level 1 ",". Cette copie : niveau 1 ")+tot[0]+L9(", Level 2 ",", niveau 2 ")+tot[1]+L9(", Level 3 ",", niveau 3 ")+tot[2]+\'.</p>\';\n'
+    '  }\n'
+    '  if(ex.crL3Win){\n'
+    '    var l3cr=0;ex.crItems.forEach(function(it){if(it.q._entry.level===3)l3cr+=it.marks;});\n'
+    '    h+=\'<p style="font-size:.85rem;color:#555;">\'+L9("Section B Level 3: ","Section B, niveau 3 : ")+l3cr+L9(" marks (window "," points (fenêtre ")+ex.crL3Win[0]+\' to \'+ex.crL3Win[1]+\').</p>\';\n'
+    '  }\n'
+    '  var scopeInds={};\n'
+    '  var sUnits=(typeof examState!=="undefined"&&examState&&examState.s&&examState.s.units)?examState.s.units:units;\n'
+    '  var selInds=(typeof examState!=="undefined"&&examState&&examState.s&&examState.s.inds&&examState.s.inds.length)?examState.s.inds:null;\n'
+    '  if(selInds)selInds.forEach(function(c){scopeInds[c]=1;});\n'
+    '  else if(C.unitInd)sUnits.forEach(function(u){(C.unitInd[u]||[]).forEach(function(c){scopeInds[c]=1;});});\n'
+    '  var nScope=Object.keys(scopeInds).length;\n'
+    '  if(nScope){\n'
+    '    var nSeen=0;Object.keys(indsSeen).forEach(function(c){if(scopeInds[c])nSeen++;});\n'
+    '    h+=\'<p style="font-size:.85rem;color:#555;">\'+L9("Indicators covered: ","Indicateurs couverts : ")+nSeen+\' / \'+nScope+\'.</p>\';\n'
+    '  }\n'
+    '  return h;\n'
+    '}\n'
+    'function renderExam(){',
+    count=1)  # specsTableHtml: the table of specifications builder
+rep('$("printArea").innerHTML=paper;\n'
+    '  $("session").innerHTML=',
+    'paper+=specsTableHtml(ex);\n'
+    '  $("printArea").innerHTML=paper;\n'
+    '  $("session").innerHTML=',
+    count=1)  # renderExam: append the table of specifications to the paper
+
+# ---------- link sharing simplification (Jason, Nov 26, 2026) ----------
+# Jason's live test of the morning's share work: he shared a
+# set as code SCNDW9, opened the short link, clicked Share
+# this set on the opened set, and got a NEW code (UZ9VUZ);
+# and the builder-face "Copy link to these settings" button
+# still copied the plain selections link (a fresh random set
+# for every opener) whenever no teacher set was on screen.
+# Four changes:
+# 1. Opened-code reuse. When a set is rebuilt from a code
+#    (the session payload boot, the cold registry fetch, or
+#    the home page code box, whose openSet now also stashes
+#    the payload on its direct-navigation branch so the
+#    landing page can name the code), the boot records the
+#    code and a fingerprint of the rebuilt set
+#    (tNoteOpenedSet: entry identity, canonical form and
+#    displayed option order, per question, in order). Share
+#    this set checks the fingerprint first: an unchanged set
+#    hands back the very code it was opened under, displayed
+#    and copied exactly as a minted one, with no mint and no
+#    registry lookup. A new deal or an edit changes the
+#    fingerprint and falls through to the normal path.
+# 2. Registry dedupe before minting. tResolveLinkCode wraps
+#    the synchronous tLinkCodeFor for the share and copy
+#    flows: the session cache first, then the pack registry,
+#    then the snapshot and the sheet feed in parallel (the
+#    code opening resolver's own sources and parsing),
+#    reusing the oldest code registered for the exact
+#    address; it mints only when no source matches. The
+#    lookup is capped at about six seconds and mints on
+#    timeout or error, so a slow or unreachable registry
+#    never hangs a share tap. Because the flow is now
+#    asynchronous, clipboard and status writes happen in the
+#    completion callback: if a browser refuses a write that
+#    lost its tap gesture, the status line and the share box
+#    carry the link (or the code) in plain text to copy by
+#    hand, and say so. The printed set code path and in-app
+#    navigation keep the synchronous tLinkCodeFor unchanged.
+# 3. The builder-face Copy link button is removed (markup
+#    and boot handler); Advanced tools stays exactly where
+#    it was. The online practice card gains a top control
+#    row mirroring the bottom pair (New set of questions,
+#    Share this set), and the share box exists at the top as
+#    well as the bottom with its own ids; shareCurrentSet
+#    renders its result into both boxes, so the code appears
+#    beside whichever Share button was tapped.
+# 4. The online teacher panel gains an honestly named
+#    recipe option beside its copy buttons: "Copy link:
+#    different questions for everyone" copies the selections
+#    link for the current set's scope (derived from the
+#    dealt settings, the picker state as fallback), with no
+#    set token and no code, and its status line says every
+#    opener gets a different set of questions from the same
+#    selections. That preserves, under a plain name, the
+#    behaviour the removed face button had by default.
+_linkshare_helpers = r'''/* ---- link sharing simplification (Nov 26, 2026) ----
+   Opened-code reuse, registry dedupe before minting,
+   clipboard writes that survive an await, and the online
+   teacher panel's recipe link. See the build note above. */
+var _openedSet=null;
+function tSetFingerprint(){
+  if(typeof current==="undefined"||!current||!current.length)return "";
+  var parts=[];
+  for(var i=0;i<current.length;i++){
+    var q=current[i];if(!q)return "";
+    var id=(q._entry&&q._entry.id)?q._entry.id:"?";
+    var opts="";
+    if(q.type==="mc"&&q.options)opts=q.options.map(function(o){return String(o);}).join("~");
+    parts.push(id+"|"+q.type+"|"+canonQ(q)+"|"+opts);
+  }
+  return parts.join(";;");
+}
+function tNoteOpenedSet(code){
+  if(!code){_openedSet=null;return;}
+  var fp=tSetFingerprint();
+  _openedSet=fp?{code:code,fp:fp}:null;
+}
+function tOpenedCodeHere(){
+  if(window.__QOPENED)return window.__QOPENED;
+  if(window.__QPAYLOAD&&window.__QCODE)return window.__QCODE;
+  try{
+    var raw=sessionStorage.getItem("raCodePayload");
+    if(raw){
+      var o=JSON.parse(raw);
+      if(o&&o.code&&o.q){
+        var eff=window.__QPAYLOAD||location.search.replace(/^\?/,"");
+        if(o.q===eff)return o.code;
+      }
+    }
+  }catch(e){}
+  return "";
+}
+function tClipboardWrite(text){
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      var p=navigator.clipboard.writeText(text);
+      if(p&&typeof p.then==="function")return p;
+      return Promise.resolve();
+    }
+  }catch(e){return Promise.reject(e);}
+  return Promise.reject(new Error("clipboard unavailable"));
+}
+function tManualCopyText(){
+  return L9("Automatic copy was blocked, so nothing was copied. Copy it by hand: ","La copie automatique a été bloquée, alors rien n'a été copié. Copie-le à la main : ");
+}
+function tResolveLinkCode(url,cb){
+  var q=url.split("?")[1]||"";
+  if(!q||q.indexOf("set=")<0){cb("");return;}
+  if(_linkCodes[q]){cb(_linkCodes[q]);return;}
+  try{
+    var reg=window.PACK_CODES;
+    if(reg){
+      var ks=Object.keys(reg);
+      for(var i=0;i<ks.length;i++){
+        var e=reg[ks[i]];
+        var eq=(typeof e==="string")?e:((e&&(e.q||e.set))||"");
+        if(eq===q){_linkCodes[q]=ks[i];cb(ks[i]);return;}
+      }
+    }
+  }catch(e){}
+  var done=false,timer=null;
+  function finish(code){
+    if(done)return;done=true;
+    if(timer){clearTimeout(timer);timer=null;}
+    if(code){_linkCodes[q]=code;cb(code);return;}
+    cb(tLinkCodeFor(url));
+  }
+  var settled=0;
+  function source(res){
+    if(done)return;
+    var codes=(res&&res.ok&&res.codes)?res.codes:null;
+    if(codes){
+      var ks=Object.keys(codes);
+      for(var i=0;i<ks.length;i++){if(codes[ks[i]]===q){finish(ks[i]);return;}}
+    }
+    settled++;
+    if(settled>=2)finish("");
+  }
+  timer=setTimeout(function(){finish("");},6000);
+  var snapP=(typeof fetchSnapshotCodes==="function")?fetchSnapshotCodes():Promise.resolve({ok:false,codes:{}});
+  var sheetP=(typeof fetchSheetCodes==="function")?fetchSheetCodes():Promise.resolve({ok:false,codes:{}});
+  snapP.then(source,function(){source(null);});
+  sheetP.then(source,function(){source(null);});
+}
+function tRecipeURL(){
+  var url=tShareURL(false);
+  var p=new URLSearchParams(url.split("?")[1]||"");
+  p.delete("set");p.delete("mode");p.delete("teacher");p.delete("seed");
+  var s=(typeof lastSettings!=="undefined")?lastSettings:null;
+  var C=window.__COURSE;
+  if(s&&s.units&&s.units.length){
+    var sorted=s.units.slice().sort(function(a,b){return a-b;}).join();
+    var mid=(C&&C.presets)?C.presets.mid:null,fin=(C&&C.presets)?C.presets.final:null;
+    var midOk=!!(mid&&mid.units&&mid.units.slice().sort(function(a,b){return a-b;}).join()===sorted&&(!mid.cap||s.midCap));
+    var finOk=!!(!midOk&&fin&&fin.units&&fin.units.slice().sort(function(a,b){return a-b;}).join()===sorted&&(!fin.cap||s.finalCap));
+    p.delete("preset");p.delete("unit");
+    if(midOk)p.set("preset","mid");
+    else if(finOk)p.set("preset","final");
+    else p.set("unit",s.units.join(","));
+    if(s.inds&&s.inds.length)p.set("indicator",s.inds.join(","));else p.delete("indicator");
+    if(s.count)p.set("count",s.count);
+    if(s.order)p.set("order",s.order);
+  }
+  return location.origin+location.pathname+"?"+p.toString();
+}
+function tCopyRecipeLink(statusEl){
+  var url=tRecipeURL();
+  tClipboardWrite(url).then(function(){
+    if(statusEl)statusEl.textContent=L9("Selections link copied: everyone who opens it gets a different set of questions from the same selections.","Lien des sélections copié : chaque personne qui l'ouvre reçoit une série de questions différente tirée des mêmes sélections.");
+  },function(){
+    if(statusEl)statusEl.textContent=tManualCopyText()+url;
+  });
+}
+/* Play this set in Review Rally (Dec 1, 2026, Jason's
+   commission): shared machinery for the button's two surfaces,
+   the share box and the online teacher bar. A dealt question
+   is multiple choice exactly when its type is "mc", the same
+   identification the composer counts selected-response
+   questions by. */
+function tSetHasMc(){
+  return (typeof current!=="undefined"&&current)?current.some(function(q){return q&&q.type==="mc";}):false;
+}
+/* The Rally testing note: one wording for both surfaces,
+   built here so the two can never drift. The contact link is
+   the app's own Report a Problem form (REPORT_FORM). */
+function tRallyNoteHtml(tag){
+  var formUrl=(typeof REPORT_FORM!=="undefined"&&REPORT_FORM&&REPORT_FORM.url)?REPORT_FORM.url:"";
+  var contact=formUrl?'<a href="'+formUrl+'" target="_blank" rel="noopener">'+L9("contact us","nous contacter")+'</a>':L9("contact us","nous contacter");
+  return '<'+tag+' class="hint">'+L9("Review Rally is still being tested. Please ","Review Rally est encore en phase de test. Veuillez ")+contact+L9(" if you experience any issues."," si vous rencontrez des problèmes.")+'</'+tag+'>';
+}
+/* The teacher bar's Rally launch: resolve the code for the
+   set's CURRENT state through exactly the machinery
+   shareCurrentSet uses (opened-code reuse by fingerprint,
+   registry dedupe, mint as the last resort, over the student
+   share address), then open the host page with that code. If
+   no code can be produced, no tab opens and the bar's status
+   line says so. */
+function tRallyLaunch(){
+  function go(code){
+    if(code){window.open("host.html?set="+code,"_blank");return;}
+    var st=$("tStatus");
+    if(st)st.textContent=L9("Review Rally could not get a set code for this set, so no game was opened.","Review Rally n'a pas pu obtenir un code d'ensemble pour cet ensemble, alors aucun jeu n'a été ouvert.");
+  }
+  if(_openedSet&&_openedSet.code&&tSetFingerprint()===_openedSet.fp){go(_openedSet.code);return;}
+  var url=tShareURL(false);
+  if(url.indexOf("set=")<0&&typeof current!=="undefined"&&current&&current.length){
+    var av={};
+    current.forEach(function(q){tAdoptDrawn(q,av);});
+    var keepT=T;
+    T={view:"online",salt:"share",scope:null,edited:false,state:{},picker:null};
+    var sv=tSetValue();
+    T=keepT;
+    if(sv){var p=new URLSearchParams(url.split("?")[1]||"");p.set("set",sv);url=url.split("?")[0]+"?"+p.toString();}
+  }
+  tResolveLinkCode(url,function(code){go(code||"");});
+}
+'''
+region('function tCopyLink(teacher,statusEl){', 'function tBuildTok(tok,avoid,salt){',
+    _linkshare_helpers +
+    'function tCopyLink(teacher,statusEl){\n'
+    '  var url=tShareURL(teacher);\n'
+    '  tResolveLinkCode(url,function(code){\n'
+    '    if(code){\n'
+    '      var shown=code.slice(0,3)+" "+code.slice(3);\n'
+    '      var text=location.origin+location.pathname+"?course="+encodeURIComponent(new URLSearchParams(url.split("?")[1]||"").get("course")||"")+"&codeopen="+code;\n'
+    '      tClipboardWrite(text).then(function(){\n'
+    '        if(statusEl)statusEl.textContent=teacher?("Short link copied: it opens this exact set with the editing controls on. Keep it for yourself. The set code "+shown+" also works typed on the Review Apps home page."):("Short link copied: it opens this exact set. The set code "+shown+" also works typed on the Review Apps home page.");\n'
+    '      },function(){\n'
+    '        if(statusEl)statusEl.textContent=tManualCopyText()+text;\n'
+    '      });\n'
+    '      if(!teacher)countEvent("student_link_copy",[analyticsCourse(),"s"+(tShufPref()==="shuf"?"1":"0")+"-h"+(tHintPref()==="off"?"1":"0")+"-e"+(tExPref()==="off"?"1":"0")+"-k"+(tRetryPref()==="keep"?"1":"0")]);\n'
+    '      return;\n'
+    '    }\n'
+    '    tClipboardWrite(url).then(function(){\n'
+    '      if(statusEl)statusEl.textContent=teacher?"Teacher link copied: it opens this exact set with the editing controls on. Keep it for yourself.":"Link copied for students: it opens this exact set, with no editing controls.";\n'
+    '    },function(){\n'
+    '      if(statusEl)statusEl.textContent=tManualCopyText()+url;\n'
+    '    });\n'
+    '    if(!teacher)countEvent("student_link_copy",[analyticsCourse(),"s"+(tShufPref()==="shuf"?"1":"0")+"-h"+(tHintPref()==="off"?"1":"0")+"-e"+(tExPref()==="off"?"1":"0")+"-k"+(tRetryPref()==="keep"?"1":"0")]);\n'
+    '    if(!teacher){try{history.replaceState(null,"",url.slice(location.origin.length));}catch(e){}}\n'
+    '  });\n'
+    '}\n')
+_sharecurrent_new = r'''function shareCurrentSet(){
+  var boxes=[["shareOut","shareStat","copyCodeBtn","rallyBtn"],["shareOutTop","shareStatTop","copyCodeBtnTop","rallyBtnTop"]];
+  if(!$("shareOut")&&!$("shareOutTop"))return;
+  function eachOut(htmlFor){
+    boxes.forEach(function(b){var o=$(b[0]);if(o)o.innerHTML=htmlFor(b);});
+  }
+  function eachStat(t){
+    boxes.forEach(function(b){var s=$(b[1]);if(s)s.textContent=t;});
+  }
+  function renderCode(code,courseId){
+    var shown=code.slice(0,3)+" "+code.slice(3);
+    var text=location.origin+location.pathname+"?course="+encodeURIComponent(courseId||"")+"&codeopen="+code;
+    /* Play this set in Review Rally (Dec 1, 2026, Jason's
+       commission, reversing his Nov 26, 2026 call): when the
+       dealt set holds at least one multiple choice question
+       (Rally plays multiple choice only; a dealt question is
+       multiple choice exactly when its type is "mc", the same
+       identification the composer counts selected-response
+       questions by), the code state also carries a Rally button
+       and Jason's testing note. The button follows the copy-code
+       button's lifecycle: it renders only in the code state (so
+       the mint-failure fallback, which renders no code, has
+       neither button nor note), in both share boxes, reuses
+       this box's code without ever minting, and opens the host
+       page in a new tab with the raw code in its set parameter,
+       which the host page auto-loads. The guard and the note
+       are the shared tSetHasMc and tRallyNoteHtml, so the
+       teacher bar's Rally button carries the identical note. */
+    var hasMc=tSetHasMc();
+    eachOut(function(b){
+      var h='<div class="sharecode"><span>'+L9("Set code","Code de l'ensemble")+'</span> <span style="font-size:1.5rem;font-weight:700;letter-spacing:.1em">'+shown+'</span></div><p>'+L9("Anyone can type this code on the Review Apps home page to open this exact set.","N'importe qui peut taper ce code sur la page d'accueil des Review Apps pour ouvrir exactement cet ensemble.")+'</p><p><button type="button" class="alt" id="'+b[2]+'">'+L9("Copy just the code","Copier seulement le code")+'</button></p>';
+      if(hasMc){
+        h+='<p><button type="button" class="alt" id="'+b[3]+'">'+L9("Play this set in Review Rally","Jouer cet ensemble dans Review Rally")+'</button></p>'
+          +tRallyNoteHtml("p");
+      }
+      return h;
+    });
+    boxes.forEach(function(b){
+      var cb=$(b[2]);
+      if(cb)cb.addEventListener("click",function(){
+        tClipboardWrite(code).then(function(){
+          eachStat(L9("Code copied: ","Code copié : ")+shown);
+        },function(){
+          eachStat(tManualCopyText()+shown);
+        });
+      });
+      var rb=$(b[3]);
+      if(rb)rb.addEventListener("click",function(){
+        window.open("host.html?set="+code,"_blank");
+      });
+    });
+    tClipboardWrite(text).then(function(){
+      eachStat(L9("Short link copied: it opens this exact set.","Lien court copié : il ouvre exactement cet ensemble."));
+    },function(){
+      eachStat(tManualCopyText()+text);
+    });
+  }
+  /* Opened-code reuse (Nov 26, 2026): a set rebuilt from a
+     code, and not changed since, shares back the code it was
+     opened under. No mint, no registry lookup. */
+  if(_openedSet&&_openedSet.code&&tSetFingerprint()===_openedSet.fp){
+    renderCode(_openedSet.code,window.__COURSE?window.__COURSE.id:"");
+    return;
+  }
+  var url=tShareURL(false);
+  if(url.indexOf("set=")<0&&typeof current!=="undefined"&&current&&current.length){
+    /* A student session carries no teacher context, so its
+       share URL has no set token yet. Adopt the dealt
+       questions raw (the same adoption the printed set code
+       uses for a restored set) and tokenize them under a
+       temporary online context, so the registered address
+       reopens this exact set; the context is restored
+       before anything else can see it. */
+    var av={};
+    current.forEach(function(q){tAdoptDrawn(q,av);});
+    var keepT=T;
+    T={view:"online",salt:"share",scope:null,edited:false,state:{},picker:null};
+    var sv=tSetValue();
+    T=keepT;
+    if(sv){var p=new URLSearchParams(url.split("?")[1]||"");p.set("set",sv);url=url.split("?")[0]+"?"+p.toString();}
+  }
+  tResolveLinkCode(url,function(code){
+    if(code){renderCode(code,new URLSearchParams(url.split("?")[1]||"").get("course")||"");return;}
+    eachOut(function(){return "";});
+    tClipboardWrite(url).then(function(){
+      eachStat(L9("Link copied for students: it opens this exact set, with no editing controls.","Lien copié pour les élèves : il ouvre exactement cet ensemble, sans contrôles de modification."));
+    },function(){
+      eachStat(tManualCopyText()+url);
+    });
+    try{history.replaceState(null,"",url.slice(location.origin.length));}catch(e){}
+  });
+}
+'''
+region('function shareCurrentSet(){', 'function renderOnline(scroll){', _sharecurrent_new)
+rep('window.__QPAYLOAD=q2;window.__QCODE=null;tCodeOpenBoot();',
+    'window.__QPAYLOAD=q2;window.__QOPENED=code;window.__QCODE=null;tCodeOpenBoot();', count=1)
+rep('  if(new URLSearchParams(location.search).get("set")&&tRebuildFromURL()){tCodeTeacherBar();return;}',
+    '  if(new URLSearchParams(location.search).get("set")&&tRebuildFromURL()){tNoteOpenedSet(tOpenedCodeHere());tCodeTeacherBar();return;}', count=1)
+rep('else if(new URLSearchParams(location.search).get("set")&&tRebuildFromURL()){\n  /* A set link was opened: the exact set it encodes is on screen. */',
+    'else if(new URLSearchParams(location.search).get("set")&&tRebuildFromURL()){\n  tNoteOpenedSet(tOpenedCodeHere());\n  /* A set link was opened: the exact set it encodes is on screen. */', count=1)
+rep('}else{location.href=url;}',
+    '}else{if(code){try{sessionStorage.setItem("raCodePayload",JSON.stringify({code:code,q:p.toString()}));}catch(e){}}location.href=url;}', count=1)
+rep('      <button type="button" id="copyLink" class="alt">Copy link to these settings</button>\n',
+    '', count=1)
+rep('''$("copyLink").addEventListener("click",function(){
+  /* Hard rule (Jason, Nov 10, 2026): a shared link NEVER carries teacher
+     mode. When a teacher set is on screen the link carries the set itself
+     (tShareURL with teacher mode stripped); otherwise it is the plain
+     settings link, which settingsToURL builds without the flag anyway. */
+  var url=(T&&T.view)?tShareURL(false):(location.origin+tStripTeacher(settingsToURL()));
+  var code=tLinkCodeFor(url);
+  if(code){
+    var q=url.split("?")[1]||"";
+    try{sessionStorage.setItem("raCodePayload",JSON.stringify({code:code,q:q}));}catch(e){}
+    url=location.origin+location.pathname+"?course="+encodeURIComponent(new URLSearchParams(q).get("course")||"")+"&codeopen="+code;
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url);}
+  $("poolInfo").textContent=L9("Link copied (or copy it from the address bar): ","Lien copié (ou copie-le depuis la barre d'adresse) : ")+url;
+  history.replaceState(null,"",url.slice(location.origin.length));
+});
+''', '', count=1)
+rep('+\'<p class="scoreline" id="score"></p>\';',
+    '+\'<p class="scoreline" id="score"></p><p class="setctl"><button type="button" id="againBtnTop">\'+L9("New set of questions","Nouvelle série de questions")+\'</button> <button type="button" class="alt" id="shareSetBtnTop">\'+L9("Share this set","Partager cet ensemble")+\'</button></p><div class="sharebox" id="shareBoxTop"><div id="shareOutTop"></div><p id="shareStatTop"></p></div>\';', count=1)
+rep('  if($("shareSetBtn"))$("shareSetBtn").addEventListener("click",shareCurrentSet);',
+    '  if($("shareSetBtn"))$("shareSetBtn").addEventListener("click",shareCurrentSet);\n  if($("againBtnTop"))$("againBtnTop").addEventListener("click",startOnline);\n  if($("shareSetBtnTop"))$("shareSetBtnTop").addEventListener("click",shareCurrentSet);', count=1)
+rep('<button type="button" class="alt" id="tCopyTeacherBtn">Copy teacher link (teacher only)</button></div><div class="trow tlinkopts">',
+    '<button type="button" class="alt" id="tCopyTeacherBtn">Copy teacher link (teacher only)</button><button type="button" class="alt" id="tCopyRecipeBtn">\'+L9("Copy link: different questions for everyone","Copier le lien : des questions différentes pour tout le monde")+\'</button></div><div class="trow tlinkopts">', count=1)
+rep('  var ct=$("tCopyTeacherBtn");if(ct)ct.addEventListener("click",function(){tCopyLink(true,$("tStatus"));});',
+    '  var ct=$("tCopyTeacherBtn");if(ct)ct.addEventListener("click",function(){tCopyLink(true,$("tStatus"));});\n  var cr=$("tCopyRecipeBtn");if(cr)cr.addEventListener("click",function(){tCopyRecipeLink($("tStatus"));});', count=1)
+# ---------- Rally button in the online teacher bar (Dec 1, 2026) ----------
+# The same commission as the share-box button, second surface:
+# the online teacher bar's first row gains the Rally button and
+# the testing note beside the copy buttons, rendered only while
+# the current set holds a multiple choice question (tBarHtml
+# runs on every render of the bar, so the guard re-evaluates as
+# the teacher edits). The exam and sheet teacher panels are
+# printed-paper surfaces and stay untouched. The click resolves
+# the current set's code through tRallyLaunch (in the link
+# sharing helpers above).
+rep('<button type="button" class="alt" id="tCopyRecipeBtn">\'+L9("Copy link: different questions for everyone","Copier le lien : des questions différentes pour tout le monde")+\'</button></div><div class="trow tlinkopts">',
+    '<button type="button" class="alt" id="tCopyRecipeBtn">\'+L9("Copy link: different questions for everyone","Copier le lien : des questions différentes pour tout le monde")+\'</button>\'+(tSetHasMc()?\'<button type="button" class="alt" id="tRallyBtn">\'+L9("Play this set in Review Rally","Jouer cet ensemble dans Review Rally")+\'</button> \'+tRallyNoteHtml("span"):\'\')+\'</div><div class="trow tlinkopts">', count=1)
+rep('  var cr=$("tCopyRecipeBtn");if(cr)cr.addEventListener("click",function(){tCopyRecipeLink($("tStatus"));});',
+    '  var cr=$("tCopyRecipeBtn");if(cr)cr.addEventListener("click",function(){tCopyRecipeLink($("tStatus"));});\n  var trb=$("tRallyBtn");if(trb)trb.addEventListener("click",function(){tRallyLaunch();});', count=1)
+
+
+# ---------- seed word box removal (Nov 26, 2026, Jason's ruling) ----------
+# The seed word box in Advanced Tools is retired: copying a set link
+# now mints a set code that carries the exact questions, which has
+# absorbed the seed's job. The seed machinery stays: seed links
+# already shared must keep dealing the same set, printed seeded sets
+# keep deriving their stable codes, and the stream draws run on
+# seeds throughout. The catch this section handles: the input was
+# also the session's storage slot for the seed. applyURL copied an
+# incoming seed parameter into the input, and settings() read it
+# back out. Removing the box without rewiring those reads would
+# silently break every seed link in the wild, so the seed moves to
+# a SEEDVAL variable: applyURL stores it, settings() and the face
+# line read it. No teacher-facing seed control remains.
+# rep('var sessionSeed="";var _suppressSeedOnce=false;',
+#     'var sessionSeed="";var _suppressSeedOnce=false;var SEEDVAL="";', count=1)
+# rep('    <div class="group">\n      <h3>Same problems for everyone</h3>\n      <div class="adv">\n        <label>Seed word or phrase (optional)\n          <input type="text" id="seedIn" placeholder="e.g. Period 3 Tuesday">\n        </label>\n        <button type="button" id="seedGen" class="alt">Make one up</button>\n      </div>\n      <p class="hint">Set a seed, then use Copy link below: every student who opens the link gets the exact same questions in the same order. Leave it blank and each student gets a fresh set. Students never type the seed word; it only shapes the link the teacher copies.</p>\n    </div>\n',
+#     '', count=1)
+# rep('  if(p.get("seed")&&$("seedIn"))$("seedIn").value=p.get("seed");',
+#     '  if(p.get("seed"))SEEDVAL=String(p.get("seed")).trim();', count=1)
+# rep('    seed:($("seedIn")?$("seedIn").value.trim():""),',
+#     '    seed:(typeof SEEDVAL!=="undefined"?SEEDVAL:""),', count=1)
+# rep('  if($("seedIn")&&$("seedIn").value.trim())d+=L9(" Your teacher picked these problems, so everyone gets the same set."," Ton enseignant a choisi ces problèmes, alors tout le monde a la même série.");',
+#     '  if(typeof SEEDVAL!=="undefined"&&SEEDVAL)d+=L9(" Your teacher picked these problems, so everyone gets the same set."," Ton enseignant a choisi ces problèmes, alors tout le monde a la même série.");', count=1)
+# rep('$("seedGen").addEventListener("click",function(){var words=["otter","maple","harbour","compass","lantern","meadow","pebble","willow","falcon","juniper","birch","cove"];$("seedIn").value=pick(words)+"-"+ri(10,99);refreshFace();});\n$("seedIn").addEventListener("input",refreshFace);',
+#     '', count=1)
+
+# ---------- seed word box phase-out notice (Nov 26, 2026, Jason's ruling) ----------
+# The box stays for about a month with an on-screen notice, then it
+# is dropped (the removal reps above, kept commented on file, carry
+# the SEEDVAL rewiring the drop needs). The notice sits directly
+# under the seed help line in the Same problems for everyone group.
+rep('<p class="hint">Set a seed, then use Copy link below: every student who opens the link gets the exact same questions in the same order. Leave it blank and each student gets a fresh set. Students never type the seed word; it only shapes the link the teacher copies.</p>',
+    '<p class="hint">Set a seed, then use Copy link below: every student who opens the link gets the exact same questions in the same order. Leave it blank and each student gets a fresh set. Students never type the seed word; it only shapes the link the teacher copies.</p>\n      <p class="hint">Being phased out: you no longer need to put a code here. When your questions are dealt, the Share this set button that appears with them does the same work, and gives you a short set code to share instead. Any set already shared using this box will keep working.</p>', count=1)
+
+
+# ---------- calculus placement test scope (Nov 27, 2026) ----------
+# Entries flagged cpt (a property set in the bank module, the
+# way enrich and pkFlag are set) are Math 3208's Calculus
+# Placement Test pool, mined from released CPT samples. The
+# default is out, everywhere: poolFor excludes them unless the
+# teacher bank picker is open (PICKER_SCOPE, the mining surface,
+# where they are listed and marked) or the CPT-only practice
+# scope is active. cptOnlyActive follows pkIncluded's shape:
+# the hidCtl stash wins (set from the cpt=1 link parameter by
+# applyURL, which also checks the box), else the builder
+# checkbox cptChk when its row is visible, else false. In
+# CPT-only mode drawSet restricts the practice pool to cpt
+# entries (within the units selected on the builder). Composed
+# tests and exams filter cpt entries unconditionally, beside
+# the enrichment filters. The builder row is static and hidden
+# for every course, the way pkInRow is; it is unhidden only
+# where the bank carries cpt entries (Math 3208).
+rep('    if(e.enrich&&!(typeof enrichIncluded==="function"&&enrichIncluded()))return false;',
+    '    if(e.enrich&&!(typeof enrichIncluded==="function"&&enrichIncluded()))return false;\n    if(e.cpt&&!(typeof PICKER_SCOPE!=="undefined"&&PICKER_SCOPE)&&!(typeof cptOnlyActive==="function"&&cptOnlyActive()))return false;', count=1)  # CPT: poolFor cpt exclusion
+rep('if(typeof pkIncluded==="function"&&!pkIncluded())pool=pool.filter(function(e){return !(typeof isPK==="function"&&isPK(e));});',
+    'if(typeof pkIncluded==="function"&&!pkIncluded())pool=pool.filter(function(e){return !(typeof isPK==="function"&&isPK(e));});\n  if(typeof cptOnlyActive==="function"&&cptOnlyActive())pool=pool.filter(function(e){return !!e.cpt;});', count=1)  # CPT: drawSet cpt-only filter
+rep('pool=pool.filter(function(e){return !e.enrich;});',
+    'pool=pool.filter(function(e){return !e.enrich;});\n  pool=pool.filter(function(e){return !e.cpt;});', count=1)  # CPT: exam filter cpt (compose)
+rep('pool=pool.filter(function(e){return !e.enrich&&!e.noCompose;});',
+    'pool=pool.filter(function(e){return !e.enrich&&!e.cpt&&!e.noCompose;});', count=1)  # CPT: exam filter cpt (teacher pool)
+rep('pkIn:false,pkOnly:false,',
+    'pkIn:false,pkOnly:false,cptOnly:false,', count=1)  # CPT: hidCtl cptOnly
+rep('pk=$("pkChk"),en=$("enrChk"),pi=$("pkInChk"),bm=$("bmIn"),xm=$("testXMcIn"),xc=$("testXCrIn"),om=$("oMcIn"),of=$("oFiIn");\n  if(mc)hidCtl.mc=mc.value;\n  if(nc)hidCtl.nc=nc.value;\n  if(om)hidCtl.omc=om.value;\n  if(of)hidCtl.ofi=of.value;\n  if(l1&&l2&&l3)hidCtl.mix=[l1.value,l2.value,l3.value];\n  if(pk)hidCtl.pk=!!pk.checked;\n  if(en)hidCtl.enr=!!en.checked;\n  if(pi)hidCtl.pkIn=!!pi.checked;',
+    'pk=$("pkChk"),en=$("enrChk"),pi=$("pkInChk"),bm=$("bmIn"),xm=$("testXMcIn"),xc=$("testXCrIn"),om=$("oMcIn"),of=$("oFiIn"),ct=$("cptChk");\n  if(mc)hidCtl.mc=mc.value;\n  if(nc)hidCtl.nc=nc.value;\n  if(om)hidCtl.omc=om.value;\n  if(of)hidCtl.ofi=of.value;\n  if(l1&&l2&&l3)hidCtl.mix=[l1.value,l2.value,l3.value];\n  if(pk)hidCtl.pk=!!pk.checked;\n  if(en)hidCtl.enr=!!en.checked;\n  if(pi)hidCtl.pkIn=!!pi.checked;\n  if(ct)hidCtl.cptOnly=!!ct.checked;', count=1)  # CPT: settings reader cpt var+stash
+rep('pkOnly:pkOnlyActive(),',
+    'pkOnly:pkOnlyActive(),\n    cptOnly:cptOnlyActive(),', count=1)  # CPT: settings object cptOnly
+rep('if(s.pkOnly)p.set("pkonly","1");',
+    'if(s.pkOnly)p.set("pkonly","1");\n  if(s.cptOnly)p.set("cpt","1");', count=1)  # CPT: settingsToURL cpt
+rep('if(p.get("pkonly")==="1"){hidCtl.pkOnly=true;}',
+    'if(p.get("pkonly")==="1"){hidCtl.pkOnly=true;}\n  if(p.get("cpt")==="1"){hidCtl.cptOnly=true;if($("cptChk"))$("cptChk").checked=true;}', count=1)  # CPT: applyURL cpt
+rep('<div class="adv" id="pkInRow" hidden>\n      <label class="chk"><input type="checkbox" id="pkInChk"> Include prior knowledge questions</label>\n    </div>',
+    '<div class="adv" id="pkInRow" hidden>\n      <label class="chk"><input type="checkbox" id="pkInChk"> Include prior knowledge questions</label>\n    </div>\n    <div class="adv" id="cptRow" hidden>\n      <label class="chk"><input type="checkbox" id="cptChk"> Calculus Placement Test questions only</label>\n    </div>', count=1)  # CPT: builder cptRow markup
+rep('(e.enrich?\' <span class="tag enr">Enrichment</span>\':"")',
+    '(e.enrich?\' <span class="tag enr">Enrichment</span>\':"")+(e.cpt?\' <span class="tag cpt">Placement test</span>\':"")', count=1)  # CPT: tags cpt pill
+rep('(e.enrich?" \\u00B7 Enrichment":"")',
+    '(e.enrich?" \\u00B7 Enrichment":"")+(e.cpt?" \\u00B7 Placement test":"")', count=1)  # CPT: picker list cpt marker
+rep('function refreshPkToggle(){\n  var row=document.getElementById("pkInRow");\n  if(!row)return;\n  var show=poolFor(state.units,[],false).some(function(e){return typeof isPK==="function"&&isPK(e);});\n  row.hidden=!show;\n}',
+    'function refreshPkToggle(){\n  var row=document.getElementById("pkInRow");\n  if(!row)return;\n  var show=poolFor(state.units,[],false).some(function(e){return typeof isPK==="function"&&isPK(e);});\n  row.hidden=!show;\n}\nfunction refreshCptToggle(){\n  var row=document.getElementById("cptRow");\n  if(!row)return;\n  var show=BANK.some(function(e){return !!e.cpt&&state.units.indexOf(e.unit)>=0;});\n  row.hidden=!show;\n}', count=1)  # CPT: refreshCptToggle definition
+rep('function updatePoolInfo(){refreshFace();refreshPkCheckBtn();refreshPkToggle();',
+    'function updatePoolInfo(){refreshFace();refreshPkCheckBtn();refreshPkToggle();refreshCptToggle();', count=1)  # CPT: updatePoolInfo calls refreshCptToggle
+rep('#pkInRow[hidden]{display:none;}',
+    '#pkInRow[hidden]{display:none;}\n  #cptRow[hidden]{display:none;}', count=1)  # CPT: cptRow hidden CSS
+rep('function pkIncluded(){\n  var el=null;\n  try{el=document.getElementById("pkInChk");}catch(err){}\n  if(el){var row=null;try{row=document.getElementById("pkInRow");}catch(err){}\n    if(row&&row.hidden)return false;\n    return !!el.checked;}\n  return (typeof hidCtl!=="undefined"&&hidCtl)?!!hidCtl.pkIn:false;\n}',
+    'function pkIncluded(){\n  var el=null;\n  try{el=document.getElementById("pkInChk");}catch(err){}\n  if(el){var row=null;try{row=document.getElementById("pkInRow");}catch(err){}\n    if(row&&row.hidden)return false;\n    return !!el.checked;}\n  return (typeof hidCtl!=="undefined"&&hidCtl)?!!hidCtl.pkIn:false;\n}\nfunction cptOnlyActive(){\n  if((typeof hidCtl!=="undefined"&&hidCtl)&&hidCtl.cptOnly)return true;\n  var el=null;\n  try{el=document.getElementById("cptChk");}catch(err){}\n  if(el){var row=null;try{row=document.getElementById("cptRow");}catch(err){}\n    if(row&&row.hidden)return false;\n    return !!el.checked;}\n  return false;\n}', count=1)  # CPT: cptOnlyActive definition (beside pkIncluded)
+
+# ---------- solution gate (Dec 2, 2026, Jason's commission) ----------
+# In student view the "Show worked solution" button renders
+# disabled and unlocks only when the question records its first
+# attempt: a Check on a multiple choice or numeric question, or a
+# submitted written answer. The unlock rides the app's existing
+# attempt recording (checkQ's first-check block, the prose reveal
+# both written-answer flows open with, the self-rating record, and
+# gradeAll in check-at-the-end mode), and the restore paths
+# re-unlock from the restored state, so no parallel state is kept.
+# Teacher view is exempt: the button renders enabled and the
+# toggle never refuses. The Hint and worked example buttons are
+# untouched, as are print, set codes, the composer and Rally.
+# Side effect, intended by the commission: in student view a
+# solution can no longer be opened before the first recorded
+# result, so the Nov 15, 2026 help tracking's solution arm
+# (noteHelp "sol") can no longer fire for a student; hint and
+# example help tracking are unchanged.
+rep("'<button type=\"button\" class=\"alt\" data-sol=\"'+i+'\">'+L9(\"Show worked solution\",\"Voir la solution détaillée\")+'</button></p>",
+    "'<button type=\"button\" class=\"alt\" data-sol=\"'+i+'\"'+(TEACHER?'':' disabled')+'>'+L9(\"Show worked solution\",\"Voir la solution détaillée\")+'</button></p>", count=1)  # solution gate: student render starts disabled
+rep("function toggleSolution(i){var sol=$(\"sol\"+i);if(!sol)return;var open=sol.classList.toggle(\"show\");setSolLabel(i,open);if(open){closeScaffolding(i);noteHelp(i,\"sol\");}}",
+    "function toggleSolution(i){var sol=$(\"sol\"+i);if(!sol)return;if(!TEACHER){var sb=document.querySelector('[data-sol=\"'+i+'\"]');if(sb&&sb.disabled)return;}var open=sol.classList.toggle(\"show\");setSolLabel(i,open);if(open){closeScaffolding(i);noteHelp(i,\"sol\");}}\nfunction unlockSol(i){var b=document.querySelector('[data-sol=\"'+i+'\"]');if(b)b.disabled=false;}", count=1)  # solution gate: toggle refuses while locked; unlockSol helper
+rep("if(!fb.dataset.done){checkedCount++;if(ok)correctCount++;fb.dataset.done=\"1\";setResults[i]={ok:ok,inds:(q._entry?q._entry.indicators.slice():[])};updateScore();maybeSummary();}",
+    "if(!fb.dataset.done){checkedCount++;if(ok)correctCount++;fb.dataset.done=\"1\";setResults[i]={ok:ok,inds:(q._entry?q._entry.indicators.slice():[])};updateScore();maybeSummary();unlockSol(i);}", count=1)  # solution gate: first recorded check unlocks
+rep("function proseReveal(i){\n  var sol=$(\"sol\"+i);if(sol&&!sol.classList.contains(\"show\")){sol.classList.add(\"show\");setSolLabel(i,true);}\n  closeScaffolding(i);",
+    "function proseReveal(i){\n  var sol=$(\"sol\"+i);if(sol&&!sol.classList.contains(\"show\")){sol.classList.add(\"show\");setSolLabel(i,true);}\n  unlockSol(i);\n  closeScaffolding(i);", count=1)  # solution gate: written-answer reveal unlocks
+rep("  setResults[i]={ok:ok,inds:(q._entry?q._entry.indicators.slice():[])};\n  applyRateVisual(i,rate);",
+    "  setResults[i]={ok:ok,inds:(q._entry?q._entry.indicators.slice():[])};\n  unlockSol(i);\n  applyRateVisual(i,rate);", count=1)  # solution gate: self-rating record unlocks
+rep("for(var j=0;j<current.length;j++)$(\"sol\"+j).classList.add(\"show\");",
+    "for(var j=0;j<current.length;j++){$(\"sol\"+j).classList.add(\"show\");unlockSol(j);}", count=1)  # solution gate: gradeAll unlocks every question
+rep("    if(o.sol){var sl=$(\"sol\"+i);if(sl)sl.classList.add(\"show\");}",
+    "    if(o.sol){var sl=$(\"sol\"+i);if(sl)sl.classList.add(\"show\");}\n    if(o.done||o.sol)unlockSol(i);", count=1)  # solution gate: teacher set restore re-unlocks
+rep("if(T.endGraded){endGraded=true;for(var j=0;j<current.length;j++){var s2=$(\"sol\"+j);if(s2)s2.classList.add(\"show\");}",
+    "if(T.endGraded){endGraded=true;for(var j=0;j<current.length;j++){var s2=$(\"sol\"+j);if(s2)s2.classList.add(\"show\");unlockSol(j);}", count=1)  # solution gate: teacher graded restore unlocks all
+rep("if(endGraded){for(var j=0;j<current.length;j++){var s2=$(\"sol\"+j);if(s2){s2.classList.add(\"show\");setSolLabel(j,true);}}",
+    "if(endGraded){for(var j=0;j<current.length;j++){var s2=$(\"sol\"+j);if(s2){s2.classList.add(\"show\");setSolLabel(j,true);}unlockSol(j);}", count=1)  # solution gate: session graded restore unlocks all
+
+# ---------- practice package (Dec 2, 2026, Jason's commission) ----------
+# Four changes, practice and sheet paths only; the test/exam
+# composer, course presets, test maps and Rally are untouched.
+# (1) Topic view: courses whose registry record carries a
+# topicMap (Math 2201 today) gain an Indicator view / Topic view
+# toggle in the practice picker; topic membership derives from
+# the map at run time, no bank entry is retagged, and composed
+# tests never see topics. (2) Three counts: the online and sheet
+# draws split the old fill-in / constructed-response count into
+# numeric and written counts by dealt question type, with
+# mixed entries pinned to their part; new online defaults are
+# 10 multiple choice, 3 numeric, 0 written. Links carrying the
+# old two-count shape (omc/ofi, or mc/nc for sheets) engage a
+# legacy mode that runs the pre-change draw verbatim and
+# serializes back in the old shape, so an opened set's address,
+# and therefore its registry dedupe identity, is preserved.
+# (3) The practice level mix default becomes 20/70/10 (a course
+# defaultMix other than the old 20/60/20 still governs, and a
+# teacher-set mix is respected as set), and drawSet gains loose
+# backfill: a band that cannot fill its target deals unused
+# entries from the other bands, flex band (Level 2) first,
+# before any entry is reused, so the set reaches its count with
+# fresh questions instead of repeating a thin band's few.
+# (4) Ramp ordering: practice and sheet sets present grouped by
+# grain (topics in teaching order in topic view, otherwise units
+# in registry order), levels ascending inside the group, shuffled
+# inside a level band. The ramp supersedes both the unit sort
+# and the shuffle in the practice/sheet draws, including legacy
+# draws (order is presentation, not composition); the order
+# setting keeps its meaning nowhere else, since these draws were
+# its only consumers. Prerequisite-check draws keep their own
+# ordering discipline, untouched.
+practice3 = (ROOT / "snippets" / "practice3.js.txt").read_text(encoding="utf-8").rstrip("\n")
+rep("function drawOnlineSet(s,units,inds,cap){",
+    practice3 + "\nfunction drawOnlineSet(s,units,inds,cap){", count=1)  # practice package: helpers, three-part draws, topic picker
+rep("function drawOnlineSet(s,units,inds,cap){\n  /* Floor coordination for the two-count split (Ruling 12,",
+    "function drawOnlineSet(s,units,inds,cap){\n  /* Three-count split (Dec 2, 2026): unless the settings carry\n     the legacy two-count shape (a pre-change link's omc/ofi),\n     the draw runs as three parts in drawOnlineSet3\n     (snippets/practice3.js.txt). The body below is the legacy\n     two-count draw, kept verbatim so an old link composes\n     exactly the set it always composed. */\n  if(!s.oFiLegacy)return drawOnlineSet3(s,units,inds,cap);\n  /* Floor coordination for the two-count split (Ruling 12,", count=1)  # practice package: online draw dispatch
+rep("function drawSheetSet(s){\n  /* Floor coordination for the sheet two parts (Ruling 12,",
+    "function drawSheetSet(s){\n  /* Three-count split (Dec 2, 2026): unless the settings carry\n     the legacy combined constructed-response count (a\n     pre-change link's nc), the sheet draw runs as three parts\n     in drawSheetSet3 (snippets/practice3.js.txt). The body\n     below is the legacy two-part draw, kept verbatim. */\n  if(!s.sheetLegacy)return drawSheetSet3(s);\n  /* Floor coordination for the sheet two parts (Ruling 12,", count=1)  # practice package: sheet draw dispatch
+rep("        <label>Multiple choice\n          <input type=\"number\" id=\"oMcIn\" min=\"0\" max=\"60\" value=\"7\">\n        </label>\n        <label>Fill-in\n          <input type=\"number\" id=\"oFiIn\" min=\"0\" max=\"60\" value=\"3\">\n        </label>",
+    "        <label>Multiple choice\n          <input type=\"number\" id=\"oMcIn\" min=\"0\" max=\"60\" value=\"10\">\n        </label>\n        <label>Numeric\n          <input type=\"number\" id=\"oNumIn\" min=\"0\" max=\"60\" value=\"3\">\n        </label>\n        <label>Written\n          <input type=\"number\" id=\"oWrIn\" min=\"0\" max=\"60\" value=\"0\">\n        </label>", count=1)  # practice package: online counts markup (10 MC, 3 numeric, 0 written)
+rep("        <label>Multiple choice\n          <input type=\"number\" id=\"mcCountIn\" min=\"0\" max=\"60\" value=\"10\">\n        </label>\n        <label>Constructed Response\n          <input type=\"number\" id=\"ncCountIn\" min=\"0\" max=\"60\" value=\"5\">\n        </label>",
+    "        <label>Multiple choice\n          <input type=\"number\" id=\"mcCountIn\" min=\"0\" max=\"60\" value=\"10\">\n        </label>\n        <label>Numeric\n          <input type=\"number\" id=\"ncNumIn\" min=\"0\" max=\"60\" value=\"2\">\n        </label>\n        <label>Written\n          <input type=\"number\" id=\"ncWrIn\" min=\"0\" max=\"60\" value=\"3\">\n        </label>", count=1)  # practice package: sheet counts markup (CR 5 splits as 2 numeric, 3 written)
+rep("    <p class=\"hint\" style=\"margin:10px 0 4px;\">By indicator (optional, leave all unchecked to use every indicator in the units you picked):</p>\n    <div class=\"indbox\" id=\"indBox\"></div>",
+    "    <div id=\"viewRow\" style=\"margin:10px 0 2px;\" hidden></div>\n    <p class=\"hint\" id=\"indHint\" style=\"margin:10px 0 4px;\">By indicator (optional, leave all unchecked to use every indicator in the units you picked):</p>\n    <div class=\"indbox\" id=\"indBox\"></div>\n    <p class=\"hint\" id=\"topicHint\" style=\"margin:10px 0 4px;\" hidden></p>\n    <div class=\"indbox\" id=\"topicBox\" hidden></div>", count=1)  # practice package: view toggle and topic box containers
+rep("    \"Fill-in\":\"Réponse courte\",",
+    "    \"Fill-in\":\"Réponse courte\",\n    \"Numeric\":\"Numérique\",\n    \"Written\":\"Réponse écrite\",", count=1)  # practice package: French labels for the new counts
+
+rep("var state={units:[],inds:[],midCap:false,finalCap:false,testSel:null};",
+    "var state={units:[],inds:[],midCap:false,finalCap:false,testSel:null,view:\"ind\",topics:[]};", count=1)  # practice package: picker view state
+rep("var hidCtl={mc:10,nc:5,mix:(window.__COURSE&&window.__COURSE.defaultMix?window.__COURSE.defaultMix.slice():[20,60,20]),pk:false,enr:false,pkIn:false,pkOnly:false,cptOnly:false,pkGroups:null,bm:\"on\",txmc:0,txcr:0,omc:7,ofi:3};",
+    "var hidCtl={mc:10,nc:5,mix:(window.__COURSE&&window.__COURSE.defaultMix&&window.__COURSE.defaultMix.join()!==\"20,60,20\"?window.__COURSE.defaultMix.slice():[20,70,10]),pk:false,enr:false,pkIn:false,pkOnly:false,cptOnly:false,pkGroups:null,bm:\"on\",txmc:0,txcr:0,omc:10,ofi:3,onum:3,owr:0,ncnum:2,ncwr:3};", count=1)  # practice package: stash defaults (mix 20/70/10, counts)
+rep("var ONLINE_SPLIT=true;",
+    "var ONLINE_SPLIT=true;\nvar OFI_LEGACY=false;\nvar SHEET_LEGACY=false;", count=1)  # practice package: legacy shape flags
+rep("  var tot=mix[0]+mix[1]+mix[2];if(tot<=0)mix=[20,60,20],tot=100;",
+    "  var tot=mix[0]+mix[1]+mix[2];if(tot<=0)mix=[20,70,10],tot=100;", count=1)  # practice package: levelTargets fallback mix
+rep("function readInds(){\n  state.inds=Array.prototype.map.call(document.querySelectorAll(\".indChk:checked\"),function(cb){return cb.value;});\n}",
+    "function readInds(){\n  if(state.view===\"topic\"){state.inds=state.topics.length?topicInds():[];return;}\n  state.inds=Array.prototype.map.call(document.querySelectorAll(\".indChk:checked\"),function(cb){return cb.value;});\n}", count=1)  # practice package: topic view derives the indicator scope
+rep("  Array.prototype.forEach.call(document.querySelectorAll(\".indChk\"),function(cb){\n    cb.addEventListener(\"change\",function(){state.midCap=false;state.finalCap=false;state.testSel=null;tTestSelSync();tMathTestSync();readInds();updatePoolInfo();});\n  });\n}",
+    "  Array.prototype.forEach.call(document.querySelectorAll(\".indChk\"),function(cb){\n    cb.addEventListener(\"change\",function(){state.midCap=false;state.finalCap=false;state.testSel=null;tTestSelSync();tMathTestSync();readInds();updatePoolInfo();});\n  });\n  renderTopicToggle();applyViewVisibility();renderTopics();\n}", count=1)  # practice package: keep the topic picker in step with the indicator picker
+rep("  var mc=$(\"mcCountIn\"),nc=$(\"ncCountIn\"),l1=$(\"lv1\"),l2=$(\"lv2\"),l3=$(\"lv3\"),pk=$(\"pkChk\"),en=$(\"enrChk\"),pi=$(\"pkInChk\"),bm=$(\"bmIn\"),xm=$(\"testXMcIn\"),xc=$(\"testXCrIn\"),om=$(\"oMcIn\"),of=$(\"oFiIn\"),ct=$(\"cptChk\");",
+    "  var mc=$(\"mcCountIn\"),nc=$(\"ncCountIn\"),l1=$(\"lv1\"),l2=$(\"lv2\"),l3=$(\"lv3\"),pk=$(\"pkChk\"),en=$(\"enrChk\"),pi=$(\"pkInChk\"),bm=$(\"bmIn\"),xm=$(\"testXMcIn\"),xc=$(\"testXCrIn\"),om=$(\"oMcIn\"),of=$(\"oFiIn\"),on=$(\"oNumIn\"),ow=$(\"oWrIn\"),nn=$(\"ncNumIn\"),nw=$(\"ncWrIn\"),ct=$(\"cptChk\");", count=1)  # practice package: teacher gate reads the new count controls
+rep("  if(om)hidCtl.omc=om.value;\n  if(of)hidCtl.ofi=of.value;",
+    "  if(om)hidCtl.omc=om.value;\n  if(of)hidCtl.ofi=of.value;\n  if(on)hidCtl.onum=on.value;\n  if(ow)hidCtl.owr=ow.value;\n  if(nn)hidCtl.ncnum=nn.value;\n  if(nw)hidCtl.ncwr=nw.value;", count=1)  # practice package: teacher gate stashes the new counts
+rep("  if(ONLINE_SPLIT&&!pkOnlyActive()){var _om0=$(\"oMcIn\"),_of0=$(\"oFiIn\"),_ci0=$(\"countIn\");if(_om0&&_of0&&_ci0)_ci0.value=(Math.max(0,Math.min(60,+_om0.value||0)))+(Math.max(0,Math.min(60,+_of0.value||0)));}",
+    "  if(ONLINE_SPLIT&&!pkOnlyActive()){var _ci0=$(\"countIn\");if(_ci0)_ci0.value=(Math.max(0,Math.min(60,+tCtlVal(\"oMcIn\",hidCtl.omc)||0)))+(OFI_LEGACY?(Math.max(0,Math.min(60,+hidCtl.ofi||0))):(Math.max(0,Math.min(60,+tCtlVal(\"oNumIn\",hidCtl.onum)||0)))+(Math.max(0,Math.min(60,+tCtlVal(\"oWrIn\",hidCtl.owr)||0))));}", count=1)  # practice package: legacy count mirrors the three counts
+rep("    oMc:Math.max(0,Math.min(60,+tCtlVal(\"oMcIn\",hidCtl.omc)||0)),\n    oFi:Math.max(0,Math.min(60,+tCtlVal(\"oFiIn\",hidCtl.ofi)||0)),\n    oSplit:ONLINE_SPLIT,\n    mcCount:Math.max(0,Math.min(60,+tCtlVal(\"mcCountIn\",hidCtl.mc)||0)),\n    ncCount:Math.max(0,Math.min(60,+tCtlVal(\"ncCountIn\",hidCtl.nc)||0)),",
+    "    oMc:Math.max(0,Math.min(60,+tCtlVal(\"oMcIn\",hidCtl.omc)||0)),\n    oNum:Math.max(0,Math.min(60,+tCtlVal(\"oNumIn\",hidCtl.onum)||0)),\n    oWr:Math.max(0,Math.min(60,+tCtlVal(\"oWrIn\",hidCtl.owr)||0)),\n    oFi:OFI_LEGACY?Math.max(0,Math.min(60,+hidCtl.ofi||0)):(Math.max(0,Math.min(60,+tCtlVal(\"oNumIn\",hidCtl.onum)||0)))+(Math.max(0,Math.min(60,+tCtlVal(\"oWrIn\",hidCtl.owr)||0))),\n    oFiLegacy:OFI_LEGACY,\n    oSplit:ONLINE_SPLIT,\n    mcCount:Math.max(0,Math.min(60,+tCtlVal(\"mcCountIn\",hidCtl.mc)||0)),\n    ncNum:Math.max(0,Math.min(60,+tCtlVal(\"ncNumIn\",hidCtl.ncnum)||0)),\n    ncWr:Math.max(0,Math.min(60,+tCtlVal(\"ncWrIn\",hidCtl.ncwr)||0)),\n    ncCount:SHEET_LEGACY?Math.max(0,Math.min(60,+hidCtl.nc||0)):(Math.max(0,Math.min(60,+tCtlVal(\"ncNumIn\",hidCtl.ncnum)||0)))+(Math.max(0,Math.min(60,+tCtlVal(\"ncWrIn\",hidCtl.ncwr)||0))),\n    sheetLegacy:SHEET_LEGACY,\n    view:state.view,\n    topics:state.topics.slice(),", count=1)  # practice package: settings carry the three counts and the view
+
+rep("  var missing=0;\n  for(var L=1;L<=3;L++){missing+=take(L,targets[L-1]);}\n  var short=0;",
+    "  var missing=0;\n  for(var L=1;L<=3;L++){missing+=take(L,targets[L-1]);}\n  var short=0;\n  if(missing>0){ // loose backfill (Dec 2, 2026): fill the shortfall from\n    // unused entries in the other bands, the flex band (Level 2) first,\n    // before any entry is reused, so a thin band deals fresh questions\n    // from the neighbouring bands instead of repeating its own few.\n    // The indicator floor reservations above already ran, so coverage\n    // still wins over the mix, as the floor build established.\n    var bfPri={2:0,1:1,3:2};\n    var bfRest=shuffle(pool.filter(function(e){return !used[e.id];}));\n    bfRest.sort(function(a,b){return bfPri[a.level]-bfPri[b.level];});\n    var bj=0;while(missing>0&&bj<bfRest.length){chosen.push(bfRest[bj]);used[bfRest[bj].id]=1;bj++;missing--;}\n  }", count=1)  # practice package: loose backfill in drawSet
+rep("  if(orderMode===\"unit\"){items.sort(function(a,b){return a._entry.unit-b._entry.unit;});}\n  else{items=shuffle(items);\n    // keep repeats of the same question shape from landing side by side:\n    // place the most-repeated remaining shape first whenever it can go in\n    var spread=[],rest=items.slice();\n    while(rest.length){\n      var lastE=spread.length?spread[spread.length-1]._entry.id:null;\n      var rc={};rest.forEach(function(q){rc[q._entry.id]=(rc[q._entry.id]||0)+1;});\n      var ix=-1,best=-1;\n      rest.forEach(function(q,i){if(q._entry.id!==lastE&&rc[q._entry.id]>best){best=rc[q._entry.id];ix=i;}});\n      if(ix<0)ix=0;\n      spread.push(rest.splice(ix,1)[0]);\n    }\n    items=spread;}",
+    "  /* Ramp ordering (Dec 2, 2026): the set presents grouped by\n     grain (units in registry order here), levels ascending\n     inside the group, shuffled inside a level band. The\n     orderMode argument no longer chooses the presentation in\n     this draw; the split draws re-ramp by topic grain when the\n     set was built in topic view. */\n  items=rampSortItems(items,null);", count=1)  # practice package: ramp ordering in drawSet
+rep("  var mcItems=mc.items.map(fixMc),fiItems=fi.items.map(fixFi);\n  var items=mcItems.concat(fiItems);\n  if(s.order===\"unit\"){items.sort(function(a,b){return a._entry.unit-b._entry.unit;});}\n  else{items=shuffle(items);}",
+    "  var mcItems=mc.items.map(fixMc),fiItems=fi.items.map(fixFi);\n  var items=rampSortItems(mcItems.concat(fiItems),s);", count=1)  # practice package: ramp ordering, legacy online draw
+rep("  var items=mc.items.map(function(q){return fixType(q,true);}).concat(nc.items.map(function(q){return fixType(q,false);}));\n  if(s.order===\"unit\"){items.sort(function(a,b){return a._entry.unit-b._entry.unit;});}\n  else{items=shuffle(items);}",
+    "  var items=mc.items.map(function(q){return fixType(q,true);}).concat(nc.items.map(function(q){return fixType(q,false);}));\n  items=rampSortItems(items,s);", count=1)  # practice package: ramp ordering, legacy sheet draw
+rep("  if(_osplit&&(s.oMc+s.oFi)<1){$(\"session\").innerHTML='<div class=\"card\"><p>'+L9(\"Set the Multiple choice and Fill-in counts to at least one question in total, then start again.\",\"Règle les nombres de questions à choix multiple et à réponse courte à au moins une question au total, puis recommence.\")+'</p></div>';return;}",
+    "  if(_osplit&&(s.oMc+s.oFi)<1){$(\"session\").innerHTML='<div class=\"card\"><p>'+L9(\"Set the Multiple choice, Numeric and Written counts to at least one question in total, then start again.\",\"Règle les nombres de questions à choix multiple, numériques et à réponse écrite à au moins une question au total, puis recommence.\")+'</p></div>';return;}", count=1)  # practice package: online zero-count message names the three counts
+rep("  if(_osplit&&(res.shortMc||res.shortFi)){\n    var _sp=[];\n    if(res.shortMc)_sp.push(L9(\"only \"+res.mcDistinct+\" different multiple choice questions are available yet, of the \"+s.oMc+\" you asked for\",\"seulement \"+res.mcDistinct+\" questions à choix multiple différentes sont disponibles pour le moment, sur les \"+s.oMc+\" demandées\"));\n    if(res.shortFi)_sp.push(L9(\"only \"+res.fiDistinct+\" different fill-in questions are available yet, of the \"+s.oFi+\" you asked for\",\"seulement \"+res.fiDistinct+\" questions à réponse courte différentes sont disponibles pour le moment, sur les \"+s.oFi+\" demandées\"));",
+    "  if(_osplit&&(res.shortMc||res.shortFi||res.shortNum||res.shortWr)){\n    var _sp=[];\n    if(res.shortMc)_sp.push(L9(\"only \"+res.mcDistinct+\" different multiple choice questions are available yet, of the \"+s.oMc+\" you asked for\",\"seulement \"+res.mcDistinct+\" questions à choix multiple différentes sont disponibles pour le moment, sur les \"+s.oMc+\" demandées\"));\n    if(res.shortNum)_sp.push(L9(\"only \"+res.numDistinct+\" different numeric questions are available yet, of the \"+s.oNum+\" you asked for\",\"seulement \"+res.numDistinct+\" questions numériques différentes sont disponibles pour le moment, sur les \"+s.oNum+\" demandées\"));\n    if(res.shortWr)_sp.push(L9(\"only \"+res.wrDistinct+\" different written questions are available yet, of the \"+s.oWr+\" you asked for\",\"seulement \"+res.wrDistinct+\" questions à réponse écrite différentes sont disponibles pour le moment, sur les \"+s.oWr+\" demandées\"));\n    if(res.shortFi)_sp.push(L9(\"only \"+res.fiDistinct+\" different fill-in questions are available yet, of the \"+s.oFi+\" you asked for\",\"seulement \"+res.fiDistinct+\" questions à réponse courte différentes sont disponibles pour le moment, sur les \"+s.oFi+\" demandées\"));", count=1)  # practice package: shortfall notes for the numeric and written parts
+rep("  if(s.mcCount+s.ncCount<1){$(\"session\").innerHTML='<div class=\"card\"><p>'+L9(\"Set the Multiple choice and Constructed Response counts to at least one question in total, then make the sheet again.\",\"Règle les nombres de questions à choix multiple et à réponse construite à au moins une question au total, puis refais la feuille.\")+'</p></div>';return;}",
+    "  if(s.mcCount+s.ncCount<1){$(\"session\").innerHTML='<div class=\"card\"><p>'+L9(\"Set the Multiple choice, Numeric and Written counts to at least one question in total, then make the sheet again.\",\"Règle les nombres de questions à choix multiple, numériques et à réponse écrite à au moins une question au total, puis refais la feuille.\")+'</p></div>';return;}", count=1)  # practice package: sheet zero-count message names the three counts
+rep("Levels follow the course Table of Specifications. The default mix matches the exams: about 20% Level 1 (quick, one or two steps), 60% Level 2 (application: carry out the prescribed method), 20% Level 3 (higher-end thinking: analyse, justify, evaluate, transfer).",
+    "Levels follow the course Table of Specifications. The default practice mix is about 20% Level 1 (quick, one or two steps), 70% Level 2 (application: carry out the prescribed method), 10% Level 3 (higher-end thinking: analyse, justify, evaluate, transfer).", count=1)  # practice package: teacher bar mix description matches the new default
+rep("  if(s.inds.length)p.set(\"indicator\",s.inds.join(\",\"));",
+    "  if(s.inds.length)p.set(\"indicator\",s.inds.join(\",\"));\n  if(s.view===\"topic\"&&s.topics&&s.topics.length)p.set(\"topics\",s.topics.join(\",\"));", count=1)  # practice package: addresses carry the topic selection
+rep("  if(s.oSplit){p.set(\"omc\",s.oMc);p.set(\"ofi\",s.oFi);}",
+    "  if(s.oSplit){p.set(\"omc\",s.oMc);if(s.oFiLegacy)p.set(\"ofi\",s.oFi);else{p.set(\"onum\",s.oNum);p.set(\"owr\",s.oWr);}}", count=1)  # practice package: addresses carry the three online counts (or the legacy pair)
+rep("  if(s.mcCount!==10)p.set(\"mc\",s.mcCount);\n  if(s.ncCount!==5)p.set(\"nc\",s.ncCount);",
+    "  if(s.mcCount!==10)p.set(\"mc\",s.mcCount);\n  if(s.sheetLegacy){if(s.ncCount!==5)p.set(\"nc\",s.ncCount);}\n  else{if(s.ncNum!==2)p.set(\"nnum\",s.ncNum);if(s.ncWr!==3)p.set(\"nwr\",s.ncWr);}", count=1)  # practice package: addresses carry the three sheet counts (or the legacy count)
+rep("  if(s.mix.join()!==((window.__COURSE&&window.__COURSE.defaultMix)?window.__COURSE.defaultMix.join(\",\"):\"20,60,20\"))p.set(\"levels\",s.mix.join(\",\"));",
+    "  if(s.mix.join()!==((window.__COURSE&&window.__COURSE.defaultMix&&window.__COURSE.defaultMix.join()!==\"20,60,20\")?window.__COURSE.defaultMix.join(\",\"):\"20,70,10\"))p.set(\"levels\",s.mix.join(\",\"));", count=1)  # practice package: levels baseline matches the new practice default
+rep("  if(p.get(\"omc\")!==null||p.get(\"ofi\")!==null){ONLINE_SPLIT=true;if(p.get(\"omc\")!==null&&$(\"oMcIn\"))$(\"oMcIn\").value=p.get(\"omc\");if(p.get(\"ofi\")!==null&&$(\"oFiIn\"))$(\"oFiIn\").value=p.get(\"ofi\");if($(\"countIn\")&&$(\"oMcIn\")&&$(\"oFiIn\"))$(\"countIn\").value=(Math.max(0,Math.min(60,+$(\"oMcIn\").value||0)))+(Math.max(0,Math.min(60,+$(\"oFiIn\").value||0)));}\n  else if(p.get(\"count\")!==null)ONLINE_SPLIT=false;",
+    "  if(p.get(\"onum\")!==null||p.get(\"owr\")!==null){ONLINE_SPLIT=true;OFI_LEGACY=false;if(p.get(\"omc\")!==null&&$(\"oMcIn\"))$(\"oMcIn\").value=p.get(\"omc\");if(p.get(\"onum\")!==null&&$(\"oNumIn\"))$(\"oNumIn\").value=p.get(\"onum\");if(p.get(\"owr\")!==null&&$(\"oWrIn\"))$(\"oWrIn\").value=p.get(\"owr\");if($(\"countIn\")&&$(\"oMcIn\")&&$(\"oNumIn\")&&$(\"oWrIn\"))$(\"countIn\").value=(Math.max(0,Math.min(60,+$(\"oMcIn\").value||0)))+(Math.max(0,Math.min(60,+$(\"oNumIn\").value||0)))+(Math.max(0,Math.min(60,+$(\"oWrIn\").value||0)));}\n  else if(p.get(\"omc\")!==null||p.get(\"ofi\")!==null){ONLINE_SPLIT=true;OFI_LEGACY=true;if(p.get(\"omc\")!==null){hidCtl.omc=p.get(\"omc\");if($(\"oMcIn\"))$(\"oMcIn\").value=p.get(\"omc\");}if(p.get(\"ofi\")!==null)hidCtl.ofi=p.get(\"ofi\");if($(\"countIn\"))$(\"countIn\").value=(Math.max(0,Math.min(60,+hidCtl.omc||0)))+(Math.max(0,Math.min(60,+hidCtl.ofi||0)));}\n  else if(p.get(\"count\")!==null)ONLINE_SPLIT=false;", count=1)  # practice package: links restore the three counts, or the legacy pair in legacy mode
+rep("  if(p.get(\"mc\")!==null&&$(\"mcCountIn\"))$(\"mcCountIn\").value=p.get(\"mc\");\n  if(p.get(\"nc\")!==null&&$(\"ncCountIn\"))$(\"ncCountIn\").value=p.get(\"nc\");",
+    "  if(p.get(\"mc\")!==null&&$(\"mcCountIn\"))$(\"mcCountIn\").value=p.get(\"mc\");\n  if(p.get(\"nnum\")!==null||p.get(\"nwr\")!==null){SHEET_LEGACY=false;if(p.get(\"nnum\")!==null&&$(\"ncNumIn\"))$(\"ncNumIn\").value=p.get(\"nnum\");if(p.get(\"nwr\")!==null&&$(\"ncWrIn\"))$(\"ncWrIn\").value=p.get(\"nwr\");}\n  else if(p.get(\"nc\")!==null){SHEET_LEGACY=true;hidCtl.nc=p.get(\"nc\");}", count=1)  # practice package: links restore the three sheet counts, or the legacy count in legacy mode
+rep("  if(p.get(\"indicator\")){state.inds=p.get(\"indicator\").split(\",\").map(function(x){return x.trim();});touched=true;}",
+    "  if(p.get(\"indicator\")){state.inds=p.get(\"indicator\").split(\",\").map(function(x){return x.trim();});touched=true;}\n  if(p.get(\"topics\")&&typeof topicMapOf===\"function\"&&topicMapOf()){state.view=\"topic\";state.topics=p.get(\"topics\").split(\",\").map(function(x){return x.trim();}).filter(function(x){return x;});touched=true;}", count=1)  # practice package: links restore the topic view selection
+rep("[\"oMcIn\",\"oFiIn\"].forEach(function(id){var el=$(id);if(el)el.addEventListener(\"input\",function(){ONLINE_SPLIT=true;var ci=$(\"countIn\"),a=$(\"oMcIn\"),b=$(\"oFiIn\");if(ci&&a&&b)ci.value=(Math.max(0,Math.min(60,+a.value||0)))+(Math.max(0,Math.min(60,+b.value||0)));refreshFace();});});",
+    "[\"oMcIn\",\"oNumIn\",\"oWrIn\"].forEach(function(id){var el=$(id);if(el)el.addEventListener(\"input\",function(){ONLINE_SPLIT=true;OFI_LEGACY=false;var ci=$(\"countIn\"),a=$(\"oMcIn\"),b=$(\"oNumIn\"),c=$(\"oWrIn\");if(ci&&a&&b&&c)ci.value=(Math.max(0,Math.min(60,+a.value||0)))+(Math.max(0,Math.min(60,+b.value||0)))+(Math.max(0,Math.min(60,+c.value||0)));refreshFace();});});", count=1)  # practice package: editing a count engages the three-count split
+
+# ---------- set code open log (Dec 3, 2026) ----------
+# Jason's explicit approval, Dec 3, 2026: the one deliberate
+# exception to the Nov 15, 2026 analytics spec, which forbids
+# sending codes or URLs to GoatCounter. This log does NOT go
+# to GoatCounter. When a teacher set code actually opens, the
+# shell posts four fields (code, course, via, opener) to a
+# Google Form on Jason's personal account, "CDLI Review Apps:
+# Set Code Opens" (form 1q1-jS6xsuwzMcwCYytkSawEjG4NxlAJcqJil0hoC_ks;
+# its responses collect in the form and, once Jason links it
+# in the Forms UI, in the spreadsheet of the same name,
+# 1NGCnFpGi5qXtAWZy0erVq4meOQDh56yH8lYQlbSdODo, the same
+# manual link step as the mint registry). His two questions:
+# are teachers creating and sharing sets (the registry
+# sheet's mints, already collected), and are students
+# clicking through to them (this log). Nothing else is
+# recorded: no page URL, no answer, no score, no student
+# identifier of any kind. Wiring: the home page code box
+# logs teacher registry codes only, never printed pack
+# codes, with via "typed" and the opener taken from the
+# box's own teacher flag, the convention the teacher_code_open
+# GoatCounter event beside it already uses; the code-open
+# fetch logs a resolved code with via "link", skipping any
+# code the printed pack registry claims, with opener
+# "teacher" when the resolved address carries the teacher
+# view marker and "student" otherwise. One log per code per
+# browser session (a sessionStorage guard), so refreshes
+# and session restores do not inflate the count, while a
+# return on another day logs again. Plain full-address link
+# opens, course browsing, Rally host set loads and failed
+# code attempts log nothing. The post is fire-and-forget
+# inside guards, on the mint post's pattern; a blocked or
+# failed post changes nothing in the app.
+rep('var ANALYTICS_RETRY_KIND=null,ANALYTICS_FINISHED=false,ANALYTICS_TEACHER_SENT=false,ANALYTICS_OPEN_SENT=false;',
+    'var ANALYTICS_RETRY_KIND=null,ANALYTICS_FINISHED=false,ANALYTICS_TEACHER_SENT=false,ANALYTICS_OPEN_SENT=false;\n'
+    '/* Set code open log (Dec 3, 2026, Jason\'s explicit approval): the one deliberate exception to the analytics spec above, and it does not go to GoatCounter. When a teacher set code actually opens, logCodeOpen posts four fields (code, course, via, opener) to the "CDLI Review Apps: Set Code Opens" form on Jason\'s account, so he can see whether students click through to shared sets. Nothing else is sent: no page URL, no answer, no score, no identifier of any kind. One log per code per browser session (a sessionStorage guard), so refreshes and restores do not inflate the count. The send is fire-and-forget inside guards, on the mint post\'s pattern; a blocked or failed post changes nothing in the app. */\n'
+    'var CODE_OPEN_LOG={formUrl:"https://docs.google.com/forms/d/e/1FAIpQLSftRI_uIP09q10sMqMS2pxNOG1FRxRyKiQA5qqicC43iQDSfg/formResponse",codeEntry:"entry.894457613",courseEntry:"entry.670835729",viaEntry:"entry.1440701505",openerEntry:"entry.310214879"};\n'
+    'function logCodeOpen(code,course,via,opener){\n'
+    '  try{\n'
+    '    if(!code)return;\n'
+    '    code=String(code).toUpperCase().replace(/[^A-Z0-9]/g,"");\n'
+    '    if(code.length!==6)return;\n'
+    '    var key="raCodeOpenLogged:"+code;\n'
+    '    try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,"1");}catch(e){}\n'
+    '    var body=new URLSearchParams();\n'
+    '    body.set(CODE_OPEN_LOG.codeEntry,code);\n'
+    '    body.set(CODE_OPEN_LOG.courseEntry,course||"");\n'
+    '    body.set(CODE_OPEN_LOG.viaEntry,via);\n'
+    '    body.set(CODE_OPEN_LOG.openerEntry,opener);\n'
+    '    var sent=false;\n'
+    '    try{if(typeof navigator!=="undefined"&&navigator.sendBeacon)sent=navigator.sendBeacon(CODE_OPEN_LOG.formUrl,body);}catch(e){}\n'
+    '    if(!sent){try{fetch(CODE_OPEN_LOG.formUrl,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body.toString()}).catch(function(){});}catch(e){}}\n'
+    '  }catch(e){}\n'
+    '}', count=1)  # set code open log: the logger, beside the analytics block
+rep('function openSet(q,teacher,code){\n    try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:teacher?"teacher_code_open":"pack_code_open",event:true});}catch(e){}',
+    'function openSet(q,teacher,code){\n    try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:teacher?"teacher_code_open":"pack_code_open",event:true});}catch(e){}\n    try{if(teacher&&code&&typeof logCodeOpen==="function")logCodeOpen(code,new URLSearchParams(q).get("course")||"","typed","teacher");}catch(e){}', count=1)  # set code open log: a teacher code typed in the home page box
+rep('function hit(q){if(!q)return;var q2=tCodeOpenVia(q,sp);try{var p=new URLSearchParams(q2);if(!p.get("via")&&!p.get("teacher")){p.set("via","code");q2=p.toString();}}catch(e){}window.__QPAYLOAD=q2;window.__QOPENED=code;window.__QCODE=null;tCodeOpenBoot();}',
+    'function hit(q){if(!q)return;var q2=tCodeOpenVia(q,sp);try{var p=new URLSearchParams(q2);if(!p.get("via")&&!p.get("teacher")){p.set("via","code");q2=p.toString();}}catch(e){}window.__QPAYLOAD=q2;window.__QOPENED=code;window.__QCODE=null;try{if(typeof logCodeOpen==="function"&&!(window.PACK_CODES&&window.PACK_CODES[code])){var lp=new URLSearchParams(q2);logCodeOpen(code,lp.get("course")||"","link",lp.get("teacher")==="1"?"teacher":"student");}}catch(e){}tCodeOpenBoot();}', count=1)  # set code open log: a code resolved on arrival (short link)
+
+# ---------- set code payload sweep (Nov 24, 2026) ----------
+# Every parameter read in the shell consults the code payload
+# override first (machinery at var TEACHER=false; above), so a
+# set opened by code reads its stored address rather than the
+# short address in the location bar. Reads that run before the
+# machinery (the bank loader reads course only) fall back to the
+# location search unchanged, because the override is null then.
+_qn = html.count('new URLSearchParams(location.search)')
+if _qn < 15:
+    raise SystemExit(f"PAYLOAD SWEEP COUNT {_qn} < 15: parameter reads missing")
+html = html.replace('new URLSearchParams(location.search)',
+                    'new URLSearchParams(window.__QPAYLOAD||location.search)')
+if 'new URLSearchParams(location.search)' in html:
+    raise SystemExit("PAYLOAD SWEEP MISS: a direct location.search read remains")
+
+# ---------- readiness checks (Dec 8, 2026, Math 7 Unit 3 pilot) ----------
+# Readiness entries (entry.ready, authored in the banks' bank-ready.js
+# files) are excluded from every drawn pool: a readiness set is a
+# fixed token set played in play.html, never a draw. The course page
+# gains a Readiness check button in the mode bar, immediately before
+# the prerequisite check button (Jason's placement ruling, Dec 8,
+# 2026), shown when exactly one unit is selected and that course and
+# unit carry a readiness set; it opens the set in the player.
+rep('    if(e.cpt&&!(typeof PICKER_SCOPE!=="undefined"&&PICKER_SCOPE)&&!(typeof cptOnlyActive==="function"&&cptOnlyActive()))return false;',
+    '    if(e.cpt&&!(typeof PICKER_SCOPE!=="undefined"&&PICKER_SCOPE)&&!(typeof cptOnlyActive==="function"&&cptOnlyActive()))return false;\n    if(e.ready)return false;', count=1)  # readiness: poolFor exclusion
+rep('        <button type="button" id="pkCheckBtn" hidden>Start prerequisite check</button>',
+    '        <button type="button" id="rdyBtn" hidden>Readiness check</button>\n        <button type="button" id="pkCheckBtn" hidden>Start prerequisite check</button>', count=1)  # readiness: mode bar button, before the prerequisite check
+rep('function updatePoolInfo(){refreshFace();refreshPkCheckBtn();refreshPkToggle();refreshCptToggle();',
+    'var READY_SET_CODES={"math-7":{"3":"RDY7U3"},"math-7-fr":{"3":"RDY7F3"}};\nfunction refreshRdyBtn(){\n  var b=$("rdyBtn");if(!b)return;\n  var show=false;\n  if(state.units.length===1&&window.__COURSE&&READY_SET_CODES[window.__COURSE.id]){show=!!READY_SET_CODES[window.__COURSE.id][String(state.units[0])];}\n  b.hidden=!show;\n  if(show)b.textContent=L9("Readiness check","Vérification de préparation");\n}\nfunction updatePoolInfo(){refreshFace();refreshPkCheckBtn();refreshPkToggle();refreshCptToggle();refreshRdyBtn();', count=1)  # readiness: refreshRdyBtn and its updatePoolInfo call
+rep('$("goOnline").addEventListener("click",function(){hidCtl.pkOnly=false;hidCtl.pkGroups=null;startOnline();});',
+    '$("goOnline").addEventListener("click",function(){hidCtl.pkOnly=false;hidCtl.pkGroups=null;startOnline();});\n(function(){var b=$("rdyBtn");if(!b)return;b.addEventListener("click",function(){\n  if(state.units.length!==1||!window.__COURSE)return;\n  var code=(READY_SET_CODES[window.__COURSE.id]||{})[String(state.units[0])];\n  if(code)window.open("play.html?set="+code,"_blank");\n});})();', count=1)  # readiness: button opens the set in the player
+
+# ---------- local bank no-mint guard (Dec 9, 2026, local-folder pilot) ----------
+# A course whose configuration carries noMint (set by the local
+# folder loader for local banks, default deny; never set for a
+# hosted course, so every guard below is inert on index.html's
+# hosted courses) can never produce a set code or a
+# question-carrying share link. The guard sits at the minting
+# choke points: tLinkCodeFor itself, tMintPost (the registry
+# post every mint ends in), tResolveLinkCode (the async wrapper
+# the share and copy flows resolve through), and explicit
+# refusal branches in shareCurrentSet, tCopyLink,
+# tCopyRecipeLink and tRallyLaunch, because those flows fall
+# back to copying the long set address when no code comes back,
+# and for a noMint course that fallback must not happen either.
+# The printed set code path has its own guard in
+# snippets/printcode.js.txt (tPrintCodeBlock), the one mint
+# surface that does not pass through tLinkCodeFor.
+rep('var _linkCodes={};\nfunction tLinkCodeFor(url){\n  var q=url.split("?")[1]||"";',
+    'var _linkCodes={};\n'
+    '/* Local bank no-mint guard (Dec 9, 2026): tNoMint() reads the\n'
+    '   active course only, and no hosted course sets it. */\n'
+    'function tNoMint(){return !!(window.__COURSE&&window.__COURSE.noMint);}\n'
+    'function tNoMintText(){return L9("This bank is marked for local use only, so set codes and share links are turned off for it.","Cette banque est réservée à l\'usage local seulement, alors les codes d\'ensemble et les liens de partage sont désactivés pour elle.");}\n'
+    'function tLinkCodeFor(url){\n  if(tNoMint())return "";\n  var q=url.split("?")[1]||"";', count=1)  # no-mint guard: helpers and the choke point
+rep('function tMintPost(code,q){\n  try{',
+    'function tMintPost(code,q){\n  if(tNoMint())return;\n  try{', count=1)  # no-mint guard: the registry post itself
+rep('function tResolveLinkCode(url,cb){\n  var q=url.split("?")[1]||"";',
+    'function tResolveLinkCode(url,cb){\n  if(tNoMint()){cb("");return;}\n  var q=url.split("?")[1]||"";', count=1)  # no-mint guard: the async resolver refuses before any registry read
+rep('  /* Opened-code reuse (Nov 26, 2026): a set rebuilt from a\n     code, and not changed since, shares back the code it was\n     opened under. No mint, no registry lookup. */',
+    '  if(tNoMint()){\n'
+    '    eachOut(function(){return \'<p>\'+tNoMintText()+\'</p>\';});\n'
+    '    eachStat(tNoMintText());\n'
+    '    return;\n'
+    '  }\n'
+    '  /* Opened-code reuse (Nov 26, 2026): a set rebuilt from a\n     code, and not changed since, shares back the code it was\n     opened under. No mint, no registry lookup. */', count=1)  # no-mint guard: share box shows the refusal, no code, no Rally button, no fallback link
+rep('function tCopyLink(teacher,statusEl){\n  var url=tShareURL(teacher);\n  tResolveLinkCode(url,function(code){',
+    'function tCopyLink(teacher,statusEl){\n  var url=tShareURL(teacher);\n  if(tNoMint()){if(statusEl)statusEl.textContent=tNoMintText();return;}\n  tResolveLinkCode(url,function(code){', count=1)  # no-mint guard: copy link refuses before the resolver and the clipboard
+rep('function tCopyRecipeLink(statusEl){\n  var url=tRecipeURL();',
+    'function tCopyRecipeLink(statusEl){\n  var url=tRecipeURL();\n  if(tNoMint()){if(statusEl)statusEl.textContent=tNoMintText();return;}', count=1)  # no-mint guard: the recipe link is refused too
+rep('function tRallyLaunch(){\n  function go(code){',
+    'function tRallyLaunch(){\n  if(tNoMint()){var nmst=$("tStatus");if(nmst)nmst.textContent=tNoMintText();return;}\n  function go(code){', count=1)  # no-mint guard: Rally launch refuses (it resolves a code the same way)
+
 # ---------- em dash sweep (Jason's global rule: no em dashes anywhere) ----------
 # The chassis carries six UI strings with a \u2014 escape; convert them in the
 # built shell so the unified app ships clean. Label separators become colons,
@@ -4498,3 +5905,45 @@ if "\\u2014" in html:
 out = ROOT / "index.html"
 out.write_text(html, encoding="utf-8")
 print(f"wrote {out} ({len(html)} chars) serving courses: {', '.join(sorted(COURSES))}")
+
+# ---------- local-folder pilot variant: local.html (Dec 9, 2026) ----------
+# local.html is the built shell with three surgical differences,
+# never a hand-maintained fork:
+#   1. The boot snippet is replaced by the local boot
+#      (snippets/localboot.js.txt), which also resolves a local
+#      course staged in sessionStorage by the folder loader.
+#   2. The bank loader gains a first branch: when the boot found
+#      staged bank texts (window.__LOCAL_BANKTEXT), it writes
+#      them into the page in place of the hosted bank module,
+#      followed by the same manifest assignments, plus a unitInd
+#      derivation from the bank entries when the local course
+#      configuration carries none.
+#   3. The folder loader (snippets/localfolder.js.txt) is
+#      appended before </body>; it only acts on the picker.
+_local_boot = (ROOT / "snippets" / "localboot.js.txt").read_text(encoding="utf-8").rstrip("\n")
+_local_loader = (ROOT / "snippets" / "localfolder.js.txt").read_text(encoding="utf-8").rstrip("\n")
+lh = html
+_bs = '<script>\n/* Unified shell boot:'
+_i = lh.index(_bs)
+_j = lh.index('</script>', _i)
+lh = lh[:_i] + '<script>\n' + _local_boot + '\n' + lh[_j:]
+_bl_start = 'if(window.__COURSE){document.write(\'<script src="banks/\'+window.__COURSE.bankFile+\'"><\\/script>\');'
+_bl_end = 'window.LEVELBASIS=window.__BANK_LEVELBASIS||{};<\\/script>\');}'
+_i = lh.index(_bl_start)
+_j = lh.index(_bl_end, _i) + len(_bl_end)
+_orig_block = lh[_i:_j]
+_local_block = (
+    'if(window.__COURSE&&window.__LOCAL_BANKTEXT){\n'
+    '  document.write(\'<script>\'+window.__LOCAL_BANKTEXT.replace(/<\\/script/gi,"<\\\\/script")+\'<\\/script>\');\n'
+    '  document.write(\'<script>window.CR_MARKS=window.__BANK_CRMARKS||{};<\\/script>\');\n'
+    '  document.write(\'<script>window.BIMODAL=window.__BANK_BIMODAL||{};<\\/script>\');\n'
+    '  document.write(\'<script>window.LEVELBASIS=window.__BANK_LEVELBASIS||{};<\\/script>\');\n'
+    '  document.write(\'<script>if(window.__COURSE&&!window.__COURSE.unitInd){var __lui={};BANK.forEach(function(e){var __u=String(e.unit);var __l=(__lui[__u]=__lui[__u]||[]);(e.indicators||[]).forEach(function(x){if(__l.indexOf(x)<0)__l.push(x);});});window.__COURSE.unitInd=__lui;UNIT_IND=__lui;}<\\/script>\');\n'
+    '}else ' + _orig_block)
+lh = lh[:_i] + _local_block + lh[_j:]
+if lh.count('</body>') != 1:
+    raise SystemExit("LOCAL VARIANT: expected exactly one </body> in the built shell")
+lh = lh.replace('</body>', '<script>\n' + _local_loader + '\n</script>\n</body>', 1)
+lout = ROOT / "local.html"
+lout.write_text(lh, encoding="utf-8")
+print(f"wrote {lout} ({len(lh)} chars) local-folder pilot variant")

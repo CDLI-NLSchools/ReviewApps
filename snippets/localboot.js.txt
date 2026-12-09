@@ -1,0 +1,29 @@
+/* Local-folder pilot boot (Dec 9, 2026): resolve the active
+   course from ?course=... against the hosted registry in
+   courses.js, or, when the address also carries local=1, against
+   the local course the folder loader staged in sessionStorage
+   (snippets/localfolder.js.txt). The staged record carries the
+   course configuration and the concatenated bank file texts;
+   the bank loader below writes those texts into the page in
+   order, exactly where the hosted bank module would load, so a
+   local course runs through the same machinery as a hosted one.
+   With no course (or an unknown or unstaged one) the shell
+   shows the course picker, where the folder loader lives. */
+(function(){try{
+  var sp=new URLSearchParams(window.__QPAYLOAD||location.search);
+  var id=sp.get("course");
+  var c=(window.COURSES&&id)?window.COURSES[id]:null;
+  if(!c&&id&&sp.get("local")==="1"){
+    try{
+      var raw=(typeof sessionStorage!=="undefined")?sessionStorage.getItem("raLocalCourse"):null;
+      var staged=raw?JSON.parse(raw):null;
+      if(staged&&staged.course&&staged.course.id===id&&typeof staged.bankText==="string"&&staged.bankText){
+        c=staged.course;
+        window.__LOCAL_BANKTEXT=staged.bankText;
+        window.__LOCAL_COURSE=true;
+      }
+    }catch(e){}
+  }
+  if(c){window.__COURSE=c;document.title=c.title||((c.shortName||"Course")+" Review");if(c.language)document.documentElement.lang=c.language;}
+  else{window.__COURSE=null;window.__NOCOURSE=true;document.title="Review Apps";}
+}catch(e){window.__COURSE=null;window.__NOCOURSE=true;}})();

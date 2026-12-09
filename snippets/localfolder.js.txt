@@ -1,0 +1,315 @@
+/* ============ Local bank folder loader (Dec 9, 2026) ============
+   The local-folder pilot: on local.html's course picker, a
+   teacher points the app at a folder on their own machine (in
+   practice a synced Google Drive folder) holding bank files and
+   a manifest.json. The banks load from that folder instead of
+   the hosted registry. Nothing is uploaded anywhere: the folder
+   is read on this machine, the chosen course's bank texts are
+   staged in sessionStorage, and the page reloads on the local
+   course address (?course=<id>&local=1), where the local boot
+   (snippets/localboot.js.txt) picks the staged record up and
+   the bank loader writes the texts into the page in order.
+
+   Manifest format (manifest.json in the folder root):
+     {"courses":[{"id":"math-9-local","name":"Mathematics 9 (Local)",
+       "shortName":"Math 9 Local","files":["bank-math-9.js"],
+       "summative":true, ...course config...}]}
+   Files load in the listed order. Any other course config the
+   shell reads (units, indicators, unitInd, presets, language,
+   and so on) may ride on the same object; the loader fills the
+   gaps with defaults and derives unitInd from the bank entries
+   when it is absent.
+
+   No-mint semantics (default deny): a local course is marked
+   noMint, so the shell refuses every set code and share link
+   for it, UNLESS the manifest entry carries BOTH
+   "summative":false AND "allowCodes":true. A missing flag, a
+   summative bank, or a partial opt-in all stay noMint. */
+(function(){
+  "use strict";
+  var LS_KEY="raLocalCourse";
+  function L(en,fr){return window.__PKFR?fr:en;}
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+  function syntaxName(e){return String((e&&e.message)||e||"unknown error");}
+
+  /* ---------- course config from a manifest entry ---------- */
+  function buildCourse(mc){
+    if(!mc||!mc.id||!Array.isArray(mc.files)||!mc.files.length)return null;
+    var c={};
+    Object.keys(mc).forEach(function(k){
+      if(k==="files"||k==="summative"||k==="allowCodes")return;
+      c[k]=mc[k];
+    });
+    c.id=String(mc.id);
+    c.shortName=mc.shortName||mc.name||mc.id;
+    c.longName=mc.longName||mc.name||c.shortName;
+    if(!c.title)c.title=c.shortName+" Review: Practice Question Bank";
+    c.storagePrefix=c.storagePrefix||("loc-"+String(mc.id).replace(/[^a-z0-9]+/gi,""));
+    c.units=c.units||{};
+    c.indicators=c.indicators||{};
+    c.presets=c.presets||{};
+    c.listed=false;
+    c.localFolder=true;
+    /* Default deny: codes and share links stay off unless the
+       manifest deliberately opts this bank in as shareable
+       practice material with both keys. */
+    c.noMint=!(mc.summative===false&&mc.allowCodes===true);
+    return c;
+  }
+
+  /* ---------- trial evaluation against the real shell ----------
+     Runs the bank texts, in order, through the page's own
+     registration machinery (the real E() and the shell helpers
+     bank files call at load time, such as varset), so a file
+     that fails to parse or load (a half-synced file is the
+     standing example) marks its course unavailable here, on the
+     picker, instead of breaking the booted page. Registrations
+     are rolled back afterwards: the picker never deals from
+     them, and choosing the course reloads the page on the
+     staged record. Returns {ok, count} or
+     {ok:false, file, error}. */
+  function trialEval(files){
+    return new Promise(function(resolve){
+      var bank=(typeof BANK!=="undefined"&&BANK)?BANK:null;
+      if(!bank){resolve({ok:false,file:files.length?files[0].name:"",error:"the shell bank registry is not available"});return;}
+      var before=bank.length;
+      var saved={};
+      ["__BANK_CRMARKS","__BANK_BIMODAL","__BANK_LEVELBASIS"].forEach(function(k){
+        saved[k]=window[k];
+      });
+      function rollback(){
+        bank.length=before;
+        Object.keys(saved).forEach(function(k){
+          if(saved[k]===undefined){try{delete window[k];}catch(e){window[k]=undefined;}}
+          else window[k]=saved[k];
+        });
+      }
+      var i=0;
+      function next(){
+        if(i>=files.length){var n=bank.length-before;rollback();resolve({ok:true,count:n});return;}
+        var f=files[i++];
+        try{window.eval(f.text);}
+        catch(e){rollback();resolve({ok:false,file:f.name,error:syntaxName(e)});return;}
+        next();
+      }
+      next();
+    });
+  }
+
+  /* ---------- the folder read, over an abstract file map ----------
+     fileMap maps folder-relative paths to file texts. Both the
+     File System Access path and the webkitdirectory fallback
+     build one; the Node harness builds one from disk. */
+  function normalizeMap(fileMap){
+    var keys=Object.keys(fileMap);
+    if(!keys.length)return fileMap;
+    var first=keys[0].split("/")[0];
+    var shared=keys.every(function(k){var p=k.split("/");return p.length>1&&p[0]===first;});
+    if(!shared)return fileMap;
+    var out={};
+    keys.forEach(function(k){out[k.split("/").slice(1).join("/")]=fileMap[k];});
+    return out;
+  }
+  function loadFromFiles(fileMap){
+    var map=normalizeMap(fileMap||{});
+    var raw=map["manifest.json"];
+    if(raw==null){
+      return Promise.resolve({courses:[],errors:[L("No manifest.json was found in that folder.","Aucun fichier manifest.json n'a été trouvé dans ce dossier.")]});
+    }
+    var man;
+    try{man=JSON.parse(raw);}
+    catch(e){return Promise.resolve({courses:[],errors:[L("manifest.json could not be read: ","manifest.json n'a pas pu être lu : ")+syntaxName(e)]});}
+    if(!man||!Array.isArray(man.courses)||!man.courses.length){
+      return Promise.resolve({courses:[],errors:[L("manifest.json lists no courses.","manifest.json ne liste aucun cours.")]});
+    }
+    var jobs=man.courses.map(function(mc){
+      var cfg=buildCourse(mc);
+      if(!cfg)return Promise.resolve({error:L("A course entry in manifest.json is missing its id or its files list.","Une entrée de cours dans manifest.json n'a pas d'identifiant ou de liste de fichiers.")});
+      var files=[],missing=null;
+      mc.files.forEach(function(name){
+        var text=map[name];
+        if(text==null){
+          var base=String(name).split("/").pop();
+          Object.keys(map).forEach(function(k){if(k.split("/").pop()===base)text=map[k];});
+        }
+        if(text==null)missing=String(name);else files.push({name:String(name),text:String(text)});
+      });
+      if(missing)return Promise.resolve({error:L("A bank file listed in manifest.json was not found in the folder: ","Un fichier de banque listé dans manifest.json est introuvable dans le dossier : ")+missing});
+      return trialEval(files).then(function(res){
+        if(!res.ok)return {error:L("A bank file could not be loaded (","Un fichier de banque n'a pas pu être chargé (")+res.file+"): "+res.error};
+        return {course:cfg,files:files,bankText:files.map(function(f){return f.text;}).join("\n"),entryCount:res.count};
+      });
+    });
+    return Promise.all(jobs).then(function(results){
+      var courses=[],errors=[];
+      results.forEach(function(r){if(r.error)errors.push(r.error);else courses.push(r);});
+      return {courses:courses,errors:errors};
+    });
+  }
+
+  /* ---------- staging + navigation ---------- */
+  function stageCourse(rec){
+    try{
+      sessionStorage.setItem(LS_KEY,JSON.stringify({course:rec.course,bankText:rec.bankText}));
+    }catch(e){return false;}
+    location.search="?course="+encodeURIComponent(rec.course.id)+"&local=1";
+    return true;
+  }
+
+  window.__LOCAL_LOADER={buildCourse:buildCourse,loadFromFiles:loadFromFiles,stageCourse:stageCourse,trialEval:trialEval};
+
+  /* ---------- IndexedDB: remember the folder handle ---------- */
+  function idbOpen(){
+    return new Promise(function(resolve,reject){
+      if(typeof indexedDB==="undefined"){reject(new Error("no indexedDB"));return;}
+      var rq=indexedDB.open("ra-local-folder",1);
+      rq.onupgradeneeded=function(){rq.result.createObjectStore("kv");};
+      rq.onsuccess=function(){resolve(rq.result);};
+      rq.onerror=function(){reject(rq.error);};
+    });
+  }
+  function idbSet(key,val){
+    return idbOpen().then(function(db){
+      return new Promise(function(resolve,reject){
+        var tx=db.transaction("kv","readwrite");
+        tx.objectStore("kv").put(val,key);
+        tx.oncomplete=function(){resolve();};
+        tx.onerror=function(){reject(tx.error);};
+      });
+    });
+  }
+  function idbGet(key){
+    return idbOpen().then(function(db){
+      return new Promise(function(resolve,reject){
+        var rq=db.transaction("kv","readonly").objectStore("kv").get(key);
+        rq.onsuccess=function(){resolve(rq.result||null);};
+        rq.onerror=function(){reject(rq.error);};
+      });
+    });
+  }
+
+  /* ---------- reading a folder through a directory handle ---------- */
+  function readHandleFile(dirHandle,path){
+    var parts=String(path).split("/").filter(function(x){return x;});
+    var cur=Promise.resolve(dirHandle);
+    parts.slice(0,-1).forEach(function(seg){
+      cur=cur.then(function(h){return h.getDirectoryHandle(seg);});
+    });
+    return cur.then(function(h){return h.getFileHandle(parts[parts.length-1]);})
+      .then(function(fh){return fh.getFile();})
+      .then(function(f){return f.text();});
+  }
+  function readFolderHandle(dirHandle){
+    return readHandleFile(dirHandle,"manifest.json").then(function(manText){
+      var man=JSON.parse(manText);
+      var map={"manifest.json":manText};
+      var names=[];
+      (man.courses||[]).forEach(function(mc){(mc.files||[]).forEach(function(n){if(names.indexOf(n)<0)names.push(n);});});
+      var chain=Promise.resolve();
+      names.forEach(function(n){
+        chain=chain.then(function(){
+          return readHandleFile(dirHandle,n).then(function(t){map[n]=t;},function(){/* missing files are reported by loadFromFiles */});
+        });
+      });
+      return chain.then(function(){return map;});
+    });
+  }
+
+  /* ---------- picker UI ---------- */
+  function init(){
+    var pk=document.getElementById("coursePicker");
+    if(!pk||!window.__NOCOURSE)return;
+    var card=document.createElement("div");
+    card.className="card";
+    card.id="localCard";
+    card.innerHTML="<h2 style=\"margin-top:0;\">"+esc(L("Local bank folder","Dossier de banques local"))+"</h2>"
+      +"<p class=\"sub\">"+esc(L("Load question banks from a folder on this computer, for example a synced Google Drive folder, instead of the hosted list above. The folder is read on this computer only; nothing is uploaded. Banks marked for local use cannot be shared by set code or link.","Chargez des banques de questions depuis un dossier sur cet ordinateur, par exemple un dossier Google Drive synchronisé, au lieu de la liste hébergée ci-dessus. Le dossier est lu sur cet ordinateur seulement; rien n'est téléversé. Les banques réservées à l'usage local ne peuvent pas être partagées par code d'ensemble ou par lien."))+"</p>"
+      +"<p><button type=\"button\" id=\"lfPick\">"+esc(L("Choose bank folder","Choisir le dossier de banques"))+"</button> "
+      +"<button type=\"button\" class=\"alt\" id=\"lfPickFiles\">"+esc(L("Choose folder with the file picker","Choisir le dossier avec le sélecteur de fichiers"))+"</button>"
+      +"<input type=\"file\" id=\"lfInput\" webkitdirectory hidden></p>"
+      +"<p id=\"lfReconnectWrap\" hidden><button type=\"button\" class=\"alt\" id=\"lfReconnect\"></button></p>"
+      +"<p class=\"sub\" id=\"lfStatus\" role=\"status\"></p>"
+      +"<div id=\"lfCourses\"></div>";
+    pk.appendChild(card);
+    var status=document.getElementById("lfStatus");
+    var coursesBox=document.getElementById("lfCourses");
+    function say(t){status.textContent=t;}
+    function render(result){
+      coursesBox.innerHTML="";
+      result.errors.forEach(function(e){
+        var p=document.createElement("p");p.className="sub";p.textContent=e;coursesBox.appendChild(p);
+      });
+      result.courses.forEach(function(rec){
+        var row=document.createElement("p");
+        var b=document.createElement("button");
+        b.type="button";
+        b.textContent=rec.course.shortName;
+        b.addEventListener("click",function(){
+          say(L("Loading ","Chargement de ")+rec.course.shortName+"...");
+          if(!stageCourse(rec))say(L("That bank is too large to stage in this browser tab. Try a smaller bank folder.","Cette banque est trop grande pour être préparée dans cet onglet. Essayez un dossier de banques plus petit."));
+        });
+        row.appendChild(b);
+        var note=document.createElement("span");
+        note.className="sub";
+        note.textContent=" "+rec.entryCount+" "+L("questions","questions")+(rec.course.noMint?", "+L("local use only: no set codes or share links","usage local seulement : aucun code d'ensemble ni lien de partage"):"");
+        row.appendChild(note);
+        coursesBox.appendChild(row);
+      });
+      if(result.courses.length)say(L("Folder read. Choose a course to open it.","Dossier lu. Choisissez un cours pour l'ouvrir."));
+      else if(!result.errors.length)say(L("No courses could be loaded from that folder.","Aucun cours n'a pu être chargé depuis ce dossier."));
+    }
+    function useMap(map){
+      say(L("Reading the folder...","Lecture du dossier..."));
+      loadFromFiles(map).then(render,function(e){say(syntaxName(e));});
+    }
+    var pickBtn=document.getElementById("lfPick");
+    if(typeof window.showDirectoryPicker!=="function"){pickBtn.hidden=true;}
+    else pickBtn.addEventListener("click",function(){
+      window.showDirectoryPicker().then(function(handle){
+        idbSet("folder",handle).catch(function(){});
+        return readFolderHandle(handle);
+      }).then(useMap,function(e){
+        if(e&&e.name==="AbortError")return;
+        say(L("That folder could not be read: ","Ce dossier n'a pas pu être lu : ")+syntaxName(e));
+      });
+    });
+    var input=document.getElementById("lfInput");
+    document.getElementById("lfPickFiles").addEventListener("click",function(){input.click();});
+    input.addEventListener("change",function(){
+      var map={};
+      Array.prototype.forEach.call(input.files||[],function(f){
+        map[f.webkitRelativePath||f.name]=f;
+      });
+      var names=Object.keys(map);
+      var chain=Promise.resolve();
+      var texts={};
+      names.forEach(function(n){
+        chain=chain.then(function(){return map[n].text().then(function(t){texts[n]=t;});});
+      });
+      chain.then(function(){useMap(texts);},function(e){say(syntaxName(e));});
+    });
+    idbGet("folder").then(function(handle){
+      if(!handle||!handle.name)return;
+      var wrap=document.getElementById("lfReconnectWrap");
+      var btn=document.getElementById("lfReconnect");
+      btn.textContent=L("Reconnect to ","Reconnecter à ")+handle.name;
+      wrap.hidden=false;
+      btn.addEventListener("click",function(){
+        var opts={mode:"read"};
+        var perm=(handle.queryPermission)?handle.queryPermission(opts):Promise.resolve("granted");
+        perm.then(function(state){
+          if(state==="granted")return handle;
+          if(handle.requestPermission)return handle.requestPermission(opts).then(function(s2){
+            if(s2!=="granted")throw new Error("permission not granted");
+            return handle;
+          });
+          throw new Error("permission not granted");
+        }).then(function(h){return readFolderHandle(h);}).then(useMap,function(e){
+          say(L("The folder could not be reconnected: ","Le dossier n'a pas pu être reconnecté : ")+syntaxName(e));
+        });
+      });
+    },function(){});
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);
+  else init();
+})();

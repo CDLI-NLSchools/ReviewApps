@@ -22,6 +22,18 @@
    fails, resolution falls back to the sheet exactly as before; the
    sheet stays the authority for the not-recognized answer, and a
    failed sheet read still answers unavailable rather than wrong.
+   Row validation hardened (Nov 27, 2026): the mint form is a
+   public endpoint, so registryRowOK below now checks more than
+   the code's shape: the payload must name a registered course and
+   carry either a set value in the app's own token grammar (every
+   token a stream token or a decodable raw token) or a seed alias.
+   The sync applies the same checks plus bank entry existence, a
+   demotion list and a burst guard before a row may enter the
+   snapshot; rows failing here resolve nowhere, and rows failing
+   only there still resolve through this sheet path. The old
+   substring test also silently dropped seeded print codes (their
+   payloads carry seed= and no set=); the seed branch below fixes
+   that, so a typed seeded code now resolves like any other.
    Minting: at the first render of a printed set with the print option
    on, the app draws a random code from the unambiguous alphabet (the
    pack alphabet: no 0/O, 1/I/L), checks it best-effort against both
@@ -56,6 +68,40 @@ var CODE_REGISTRY={
   dateEntry:"entry.478786540"
 };
 var CODE_ALPHABET="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+function registryRowOK(code,q){
+  /* Grammar-level registry row validation (Nov 27, 2026), shared
+     by the sheet and snapshot reads. Bank entry existence is the
+     sync script's layer, not this one: banks are not loaded here,
+     and a code whose entries have since left the bank must still
+     resolve and deal its surviving questions. */
+  if(!/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(code))return false;
+  var p;try{p=new URLSearchParams(q);}catch(e){return false;}
+  var course=p.get("course");
+  if(!course)return false;
+  if(typeof window!=="undefined"&&window.COURSES&&!window.COURSES[course])return false;
+  var sv=p.get("set");
+  if(sv){
+    var m=sv.match(/^(s|e|p)(\*)?:([^:]+):([\s\S]+)$/);
+    if(!m)return false;
+    var toks=m[4].split(/[,;]/),i,tok;
+    for(i=0;i<toks.length;i++){
+      tok=toks[i];if(!tok)continue;
+      if(/^[a-z0-9-]+\.\d+\.\d+[MNT]$/.test(tok))continue;
+      var at=tok.indexOf("@");
+      if(at>0&&/^[a-z0-9-]+$/.test(tok.slice(0,at))){
+        try{
+          var b64=tok.slice(at+1).replace(/-/g,"+").replace(/_/g,"/");
+          while(b64.length%4)b64+="=";
+          var raw=JSON.parse(atob(b64));
+          if(raw&&raw.p!==undefined&&raw.t!==undefined&&raw.s!==undefined)continue;
+        }catch(e){}
+      }
+      return false;
+    }
+    return true;
+  }
+  return !!p.get("seed");
+}
 var _sheetCodesPromise=null,_sheetCodesCache=null,_printCode=null;
 function fetchSheetCodes(){
   if(_sheetCodesPromise)return _sheetCodesPromise;
@@ -72,7 +118,7 @@ function fetchSheetCodes(){
         var c=row.c||[];
         var code=c[1]&&c[1].v?String(c[1].v).toUpperCase().replace(/[^A-Z0-9]/g,""):"";
         var q=c[2]&&c[2].v?String(c[2].v):"";
-        if(/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(code)&&q.indexOf("course=")>=0&&q.indexOf("set=")>=0){codes[code]=q;n++;}
+        if(registryRowOK(code,q)){codes[code]=q;n++;}
       });
       return {ok:true,codes:codes,rows:n};
     });
@@ -93,7 +139,7 @@ function fetchSnapshotCodes(){
       var src=(data&&data.codes)||{},codes={},n=0;
       Object.keys(src).forEach(function(code){
         var q=String(src[code]);
-        if(/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(code)&&q.indexOf("course=")>=0&&q.indexOf("set=")>=0){codes[code]=q;n++;}
+        if(registryRowOK(code,q)){codes[code]=q;n++;}
       });
       return {ok:true,codes:codes,rows:n};
     });
@@ -229,6 +275,12 @@ function tPrintCodeBlock(view){
   if(view!=="sheet"&&view!=="exam"){
     if(T&&(T.view==="sheet"||T.view==="exam"))view=T.view;else return "";
   }
+  /* Local bank no-mint guard (Dec 9, 2026, local-folder pilot):
+     a course marked noMint (a local summative bank) never gets a
+     printed set code, so this block, the one print surface that
+     mints without passing through tLinkCodeFor, returns nothing
+     before any code is derived or posted. */
+  if(typeof tNoMint==="function"&&tNoMint())return "";
   var s=settings();
   if(!s.wantCode)return "";
   var salt,sv,url,seedDerive="";
@@ -288,6 +340,22 @@ function tPrintCodeBlock(view){
   var qr=tQrSvg(qrUrl);
   var href=url.replace(/&/g,"&amp;");
   var qrHref=qrUrl.replace(/&/g,"&amp;");
+  /* An over-long set address (a hand-picked or adopted set carries
+     its full question text) cannot be opened as a URL at all: the
+     server refuses it (URI Too Long, Nov 24, 2026). For those,
+     the QR code and the code's own link carry the short code
+     address instead (?course=..&codeopen=CODE, via=qr on the QR);
+     the shell resolves the code through the registry and opens
+     the set without the long address reaching the server. The
+     registry entry and the canonical address are unchanged, and
+     ordinary sets keep the direct QR and link above. */
+  if(url.length>7000){
+    var short=url.split("?")[0]+"?course="+encodeURIComponent(qp.get("course")||"")+"&codeopen="+code;
+    qrUrl=short+"&via=qr";
+    qr=tQrSvg(qrUrl);
+    href=short.replace(/&/g,"&amp;");
+    qrHref=qrUrl.replace(/&/g,"&amp;");
+  }
   var html='<div class="codebox"><div class="codelabel">'+L9("Set code","Code de l'ensemble")+'</div>'
     +'<div class="code"><a href="'+href+'">'+code.slice(0,3)+' '+code.slice(3)+'</a></div>'
     +(qr?('<a href="'+qrHref+'"><span class="qr">'+qr+'</span></a>'):"")
@@ -357,7 +425,30 @@ function tCodeTeacherBar(){
   if(!document.getElementById("againBtn"))return;
   if(sess.querySelector(".codeteach"))return;
   var bar=document.createElement("div");bar.className="codeteach";
-  var a=document.createElement("a");a.href=tCodeTeacherURL();
+  var a=document.createElement("a");
+  var url=tCodeTeacherURL();
+  if(url.length>7000){
+    /* The teacher address of an over-long set cannot be opened
+       as a URL either (URI Too Long, Nov 24, 2026, the same wall
+       the code opening hit). The link mints a registry code for
+       the teacher address on click, stores it as the code
+       payload, and follows the short code address instead, so
+       the print and edit view opens exactly as it does for an
+       ordinary set. If minting fails the direct address is
+       followed, as before. */
+    a.href="#";
+    a.addEventListener("click",function(ev){
+      ev.preventDefault();
+      var code=tLinkCodeFor(url);
+      if(!code){location.href=url;return;}
+      var q=url.split("?")[1]||"";
+      try{sessionStorage.setItem("raCodePayload",JSON.stringify({code:code,q:q}));}catch(e){}
+      var course=new URLSearchParams(q).get("course")||"";
+      location.href=location.pathname+"?course="+encodeURIComponent(course)+"&codeopen="+encodeURIComponent(code);
+    });
+  }else{
+    a.href=url;
+  }
   a.textContent=L9("Teacher: print or edit this set","Enseignant : imprimer ou modifier cet ensemble");
   bar.appendChild(a);
   sess.insertBefore(bar,sess.firstChild);
