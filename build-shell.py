@@ -6073,6 +6073,39 @@ rep('<h1 style="font-size:1.3rem;">\'+(window.__COURSE?window.__COURSE.shortName
 rep('<h1 style="font-size:1.3rem;">\'+title+\'</h1><p>\'',
     '<h1 style="font-size:1.3rem;">\'+tRegDocTitle(examState,title)+\'</h1><p>\'', count=1)  # exam title line reads the registry stamp
 
+
+# ---------- local Advanced Tools: copy links out, Brightspace for the working set (Jason, Dec 9, 2026) ----------
+# Two changes from Jason's live use of the local build, both
+# gated on window.__LOCAL_COURSE (set only by the local boot,
+# so both are inert on index.html and for every hosted course).
+# (1) The Copy link for students and Copy teacher link buttons
+# leave the three teacher bars (the online set bar, the exam
+# panel and the sheet panel): in local mode the no-mint guard
+# made them refuse anyway, so they were dead weight in
+# Advanced Tools. The bars render the pair only when no local
+# course is active; the wiring already null-checks the buttons.
+# The pair string is identical in the three bars, so one rep
+# with count=3 gates all three.
+# (2) The sheet panel gains the Brightspace download the exam
+# panel already carries (tBsBtn, wired to the same
+# exportBrightspace machinery): a local teacher's working set
+# in sheet shape had no Brightspace route at all. The button
+# renders only in local mode, with the exam button's exact
+# label and classes, and exports sheetState.items, the flat
+# question array buildBrightspacePackage already takes from
+# the exam and online surfaces. The variant count falls back
+# to 10, as it does on the exam surface, which has no variant
+# select either. And bsQuizTitle reads the registry stamp:
+# a local set saved to the folder registry exports under its
+# description, the same title its printed document carries.
+rep('<button type="button" class="alt" id="tCopyStudentBtn">Copy link for students</button><button type="button" class="alt" id="tCopyTeacherBtn">Copy teacher link (teacher only)</button>',
+    '\'+(window.__LOCAL_COURSE?\'\':\'<button type="button" class="alt" id="tCopyStudentBtn">Copy link for students</button><button type="button" class="alt" id="tCopyTeacherBtn">Copy teacher link (teacher only)</button>\')+\'', count=3)  # local mode: the two copy link buttons leave all three teacher bars
+rep('\'+tShufSelHtml()+tScafSelHtml()+\' <span class="hint" id="tSheetStatus" role="status"></span></div>\'',
+    '\'+tShufSelHtml()+tScafSelHtml()+(window.__LOCAL_COURSE?\'<button type="button" class="alt" id="tSheetBsBtn">Download for Brightspace</button> \':\'\')+\' <span class="hint" id="tSheetStatus" role="status"></span></div>\'', count=1)  # local mode: the sheet panel gains the Brightspace download button
+rep('  var ct=$("tCopyTeacherBtn");if(ct)ct.addEventListener("click",function(){tCopyLink(true,$("tSheetStatus"));});',
+    '  var ct=$("tCopyTeacherBtn");if(ct)ct.addEventListener("click",function(){tCopyLink(true,$("tSheetStatus"));});\n  var sb=$("tSheetBsBtn");if(sb)sb.addEventListener("click",function(){exportBrightspace(sheetState.items,$("tSheetStatus"));});', count=1)  # local mode: wire the sheet Brightspace button to the existing exporter
+rep('function bsQuizTitle(){return BS_QUIZ_TITLE+(BS_DL_STAMP?(" ("+BS_DL_STAMP+")"):"");}',
+    'function bsQuizTitle(){\n  /* Local registry description as the package title (Dec 9, 2026):\n     on a local course, a set stamped with its registry description\n     (__lregTitle, the same stamp the printed title reads through\n     tRegDocTitle) exports under that description, with the usual\n     dated stamp after it. Hosted exports, and local sets with no\n     stamp, keep the generated title exactly as before. */\n  var base=BS_QUIZ_TITLE;\n  if(window.__LOCAL_COURSE){\n    var lt=(typeof sheetState!=="undefined"&&sheetState&&sheetState.__lregTitle)||(typeof examState!=="undefined"&&examState&&examState.__lregTitle);\n    if(lt)base=String(lt).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");\n  }\n  return base+(BS_DL_STAMP?(" ("+BS_DL_STAMP+")"):"");\n}', count=1)  # local mode: the registry description names the Brightspace package
 # ---------- em dash sweep (Jason's global rule: no em dashes anywhere) ----------
 # The chassis carries six UI strings with a \u2014 escape; convert them in the
 # built shell so the unified app ships clean. Label separators become colons,

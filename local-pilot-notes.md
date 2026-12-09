@@ -478,3 +478,42 @@ harness:
   carries it too because it is built from the same preview.
   Sets with no registry description keep their generated
   titles.
+
+## Local Advanced Tools round (Dec 9, 2026)
+
+Two more changes from Jason's live use of the local build,
+verified by tests/check-local-advtools.js (40 checks) alongside
+the pilot and toolbar harnesses:
+
+- The Copy link for students and Copy teacher link buttons no
+  longer appear in Advanced Tools when a local course is
+  active. They sat in three teacher bars (the online set bar,
+  the exam panel and the sheet panel), and in local mode the
+  no-mint guard made them refuse anyway, so they were dead
+  weight. The bars now render the pair only when no local
+  course is active, gated on the same local-course state the
+  practice-off guards read, so the hosted app is unchanged:
+  both buttons still appear on every hosted course. The local
+  registry save and open controls are untouched.
+- The local working set has its Brightspace download. The
+  exam panel already carried one (Download for Brightspace,
+  wired to exportBrightspace), and it works for local exam
+  sets as it stands. The sheet panel had none, so it gains
+  the same button, with the exam button's exact label, in
+  local mode only, exporting the sheet's questions through
+  the same buildBrightspacePackage machinery: one question
+  pool per question, ten variants per question (the same
+  fallback the exam surface uses, which has no variant select
+  either), and figure files under the dated-and-tagged names.
+  Both set shapes a local teacher edits in Advanced Tools,
+  the single-list sheet and the sectioned exam, are covered;
+  the online practice set is not a local surface, since
+  practice is off in local mode.
+- A set stamped with its local registry description exports
+  under that description: the Brightspace quiz title, in the
+  quiz file and in the package manifest, is the description
+  with the usual dated stamp after it, the same title the
+  printed document carries. The downloaded zip file name
+  stays course-based, as the Word download's name does. Sets
+  with no registry description, and every hosted export,
+  keep the generated title.
