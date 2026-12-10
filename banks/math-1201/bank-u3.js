@@ -687,17 +687,21 @@ E("u3-factor-gcf-first", 3, ["3.9", "3.10"], 2, "gen", function () {
     { t: "fac", g: String(gF), parts: facs, v: "x" });
 });
 
-/* ============ 14. difference of squares (3.14, L2) ============ */
-E("u3-diff-squares", 3, ["3.14"], 1, "gen", function () {
-  /* GCF first (Dec 10, 2026, Jason's ruling): when gcd(a, b) > 1 the
-     old key left that factor inside both binomials, for example
-     (4y + 2)(4y - 2) for 16y^2 - 4 instead of 4(2y + 1)(2y - 1). The
-     greatest common factor, gcd(a, b)^2, now comes out front first,
-     in the key and in the worked solution, and the binomials are
-     reduced. Parameter ranges are unchanged. */
-  var mode = pick(["pure", "pure", "twovar"]);
+/* ============ 14. difference of squares (3.14, L1) ============ */
+/* Shared difference-of-squares question for the Level 1 entry below
+   and the Level 2 u3-diff-squares-gcf entry. Given the family and
+   the two square roots a0 and b0, it builds the polynomial, extracts
+   gcd(a0, b0)^2 out front first when there is one (Dec 10, 2026,
+   Jason's ruling: a fully factored key has the greatest common
+   factor factored out as the first step, so (4y + 2)(4y - 2) for
+   16y^2 - 4 is not acceptable; the key is 4(2y + 1)(2y - 1)), and
+   reduces the binomials. Which deals each entry may draw is the
+   level split, ruled the same day: factoring a GCF and then a
+   difference of squares is Level 2 work, so the Level 1 entry
+   draws coprime pairs only and every GCF-bearing pair from its old
+   ranges is dealt by the Level 2 sibling instead. */
+function u3DiffSquaresQ(mode, a0, b0, v) {
   if (mode === "twovar") {
-    var a0 = ri(1, 4), b0 = ri(1, 6);
     var poly = u3Str([[a0 * a0, 2, 0], [-b0 * b0, 0, 2]]);
     var d = u3GCD(a0, b0), g = d * d, a = a0 / d, b = b0 / d;
     var gRaw = g > 1 ? String(g) : "";
@@ -723,10 +727,8 @@ E("u3-diff-squares", 3, ["3.14"], 1, "gen", function () {
     return mcq("Factor the polynomial \\(" + poly + "\\) completely.",
       u3M(keyRaw), shuffle(cands).slice(0, 3), solT, { t: "facT", g: g, P: P, Q: Q, poly: poly });
   }
-  var v = pick(["x", "y"]);
-  var a2 = ri(1, 5), b2 = ri(1, 9);
-  var poly2 = u3PC([a2 * a2, 0, -b2 * b2], v);
-  var d2 = u3GCD(a2, b2), g2 = d2 * d2, a1 = a2 / d2, b1 = b2 / d2;
+  var poly2 = u3PC([a0 * a0, 0, -b0 * b0], v);
+  var d2 = u3GCD(a0, b0), g2 = d2 * d2, a1 = a0 / d2, b1 = b0 / d2;
   var gRaw2 = g2 > 1 ? String(g2) : "";
   var quoCoeffs = [a1 * a1, 0, -b1 * b1];
   var quo2 = u3PC(quoCoeffs, v);
@@ -743,6 +745,26 @@ E("u3-diff-squares", 3, ["3.14"], 1, "gen", function () {
   return mcq("Factor the polynomial \\(" + poly2 + "\\) completely.",
     u3M(keyRaw2), u3FacDistr(gRaw2, facs, v, quoCoeffs, 3), sol,
     { t: "fac", g: gRaw2, parts: facs, v: v });
+}
+E("u3-diff-squares", 3, ["3.14"], 1, "gen", function () {
+  /* Level split (Dec 10, 2026, Jason's ruling): factoring a GCF and
+     then a difference of squares moves an item from Level 1 to
+     Level 2. This entry therefore draws coprime square roots only,
+     so no deal needs a GCF step; the GCF-bearing pairs from these
+     same ranges (12 of 45 pure pairs, 8 of 24 two-variable pairs)
+     are dealt by u3-diff-squares-gcf at Level 2, and no prompt
+     from the pre-split space is lost. Ranges are unchanged and
+     every value in them still occurs. */
+  var mode = pick(["pure", "pure", "twovar"]);
+  if (mode === "twovar") {
+    var a0 = ri(1, 4), b0 = ri(1, 6), triesT = 0;
+    while (u3GCD(a0, b0) !== 1 && triesT++ < 400) { a0 = ri(1, 4); b0 = ri(1, 6); }
+    return u3DiffSquaresQ("twovar", a0, b0, "x");
+  }
+  var v = pick(["x", "y"]);
+  var a2 = ri(1, 5), b2 = ri(1, 9), triesP = 0;
+  while (u3GCD(a2, b2) !== 1 && triesP++ < 400) { a2 = ri(1, 5); b2 = ri(1, 9); }
+  return u3DiffSquaresQ("pure", a2, b2, v);
 });
 
 /* ============ 15. perfect-square trinomial, find k (3.12, L2, num) ============ */
@@ -1474,6 +1496,31 @@ E("u3-factor-error-identify", 3, ["3.13"], 2, "gen", function () {
 /* ============ 29. difference of squares after a common factor (3.14, L2) ============ */
 // LEVELBASIS: u3-diff-squares-gcf=extract a common factor, then factor the difference of squares as the b = 0 case of trinomial factoring (3.14)
 E("u3-diff-squares-gcf", 3, ["3.14"], 2, "gen", function () {
+  /* Widened Dec 10, 2026 under Jason's level criterion (factoring a
+     GCF and then a difference of squares is Level 2 work). The
+     original family below deals a common factor of 2 to 7 leaving
+     a monic difference of squares in one variable; it did not cover
+     the GCF-bearing deals the Level 1 u3-diff-squares entry gave
+     up the same day, whose greatest common factors are perfect
+     squares (4, 9, 16, 25), whose reduced difference of squares
+     can be nonmonic, and which include two-variable forms. Only 6
+     of those 32 prompts were already reachable here. The pure and
+     two-variable families now deal exactly that given-up space,
+     the GCF-bearing pairs of the Level 1 entry's old ranges, so
+     the combined Level 1 and Level 2 space is the pre-split space
+     with nothing lost and no new entry, pool or census change. */
+  var family = pick(["monic", "monic", "pure", "pure", "twovar"]);
+  if (family === "twovar") {
+    var a0 = ri(1, 4), b0 = ri(1, 6), triesT = 0;
+    while (u3GCD(a0, b0) === 1 && triesT++ < 400) { a0 = ri(1, 4); b0 = ri(1, 6); }
+    return u3DiffSquaresQ("twovar", a0, b0, "x");
+  }
+  if (family === "pure") {
+    var vp = pick(["x", "y"]);
+    var a2 = ri(1, 5), b2 = ri(1, 9), triesP = 0;
+    while (u3GCD(a2, b2) === 1 && triesP++ < 400) { a2 = ri(1, 5); b2 = ri(1, 9); }
+    return u3DiffSquaresQ("pure", a2, b2, vp);
+  }
   var v = pick(["x", "y"]);
   var g = ri(2, 7), a = ri(2, 6);
   var coeffs = [g, 0, -g * a * a];
