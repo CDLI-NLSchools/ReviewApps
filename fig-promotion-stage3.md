@@ -543,4 +543,26 @@ teachers want ready-made webs to rename, not coordinates to type.
 
 ## Push
 
-PUSH_HERE
+ReviewApps commit ad4e52ff4cfce1378a0e7879e6599bdeb1aadebe, 49 files
+(index, local, play, build-shell.py, snippets/figscience.js.txt,
+tools/fig-promote-stage3.py, tests/check-figscience.js,
+tests/check-fig-leaks.js, this report, 31 bank sources, 9 assembled
+banks), plus 60f4424e6646ba094a2978b6a3469eb9ed022339 for
+banks/sci-9.js, which the first push list dropped for want of a
+trailing newline, the same fault stage 1 recorded and the blob check
+caught again. Remote head before the push was stage 2C exactly
+(fb9e7a29996b71d4fb8b3ef53c6929e93e694750), and every intended file
+was diffed against its remote blob first: deletions where copies lived,
+rename-sized changes elsewhere, no new entry lines, so no unpushed
+local work rode along. Snapshots stay local, as the snapshot tool
+intends.
+
+Served verification, cache-busted: the first attempt was still the old
+Pages copy, the second matched md5 on all fifteen files checked.
+index.html 08e26e5157da40542fd136f54727b207, local.html
+d08310e250c178ca3ccb60297ec71f53, play.html
+d98e29b54d9230d81cfdcba83aa2925f, snippets/figscience.js.txt
+00c7391034faf0073cc045cc3956eef0, and all ten assembled science banks,
+Physics 2204 ef9a3a299d454fb0f8b4a3e972b2eae5 and Science 9
+36517336bef1199f7bbb97690b844a73 among them. This paragraph went up in
+a follow-up commit carrying the report alone.
