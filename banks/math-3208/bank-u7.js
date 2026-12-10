@@ -134,7 +134,11 @@ E("u7-deriv-exponential",7,["3.42"],2,"gen",function(){
       {t:"\\( e^{"+ax+"} \\left( "+d1P+" \\right) \\)",f:function(x){return Math.exp(a3*x)*n*Math.pow(x,n-1);}},
       {t:"\\( e^{"+ax+"} \\left( "+d2P+" \\right) \\)",f:function(x){return Math.exp(a3*x)*a3*Math.pow(x,n);}},
       {t:"\\( e^{"+ax+"} \\left( "+d3P+" \\right) \\)",f:function(x){return Math.exp(a3*x)*(a3*Math.pow(x,n)-n*Math.pow(x,n-1));}}];
-    var sol3="Use the product rule: differentiate each factor in turn and add. The derivative of \\( x^{"+n+"} \\) is \\( "+n+"x^{"+(n-1)+"} \\), and the derivative of \\( e^{"+ax+"} \\) is \\( "+a3+"e^{"+ax+"} \\). \\[ \\begin{aligned} f'(x) &= "+n+"x^{"+(n-1)+"} e^{"+ax+"} + x^{"+n+"} \\cdot "+a3+"e^{"+ax+"} \\\\ &= e^{"+ax+"} \\left( "+keyP+" \\right) \\end{aligned} \\] The derivative is <b>\\( e^{"+ax+"} \\left( "+keyP+" \\right) \\)</b>.";
+    /* Dec 10, 2026: solution-only factored form (the bracket always
+       has a power of x in common, and sometimes a number as well);
+       keys and options are untouched. */
+    var g3=u7gcd(a3,n), both3=" This can also be written as \\( f'(x) = "+(g3===1?"":g3)+(n===2?"x":"x^"+(n-1))+" e^{"+ax+"} \\left( "+u7lin(a3/g3,n/g3)+" \\right) \\), and either form is acceptable as a final answer.";
+    var sol3="Use the product rule: differentiate each factor in turn and add. The derivative of \\( x^{"+n+"} \\) is \\( "+n+"x^{"+(n-1)+"} \\), and the derivative of \\( e^{"+ax+"} \\) is \\( "+a3+"e^{"+ax+"} \\). \\[ \\begin{aligned} f'(x) &= "+n+"x^{"+(n-1)+"} e^{"+ax+"} + x^{"+n+"} \\cdot "+a3+"e^{"+ax+"} \\\\ &= e^{"+ax+"} \\left( "+keyP+" \\right) \\end{aligned} \\] The derivative is <b>\\( e^{"+ax+"} \\left( "+keyP+" \\right) \\)</b>."+both3;
     return mcq("Find the derivative of \\( f(x) = x^{"+n+"} e^{"+ax+"} \\).",key3.t,ds3.map(function(d){return d.t;}),sol3,{mode:3,n:n,a:a3,x0:X0});
   }
   var b4=pick([-4,-3,-2,-1,1,2,3,4]);
@@ -144,7 +148,8 @@ E("u7-deriv-exponential",7,["3.42"],2,"gen",function(){
     {t:"\\( e^{"+quad+"} \\)",f:function(x){return Math.exp(x*x+b4*x);}},
     {t:"\\( 2x e^{"+quad+"} \\)",f:function(x){return 2*x*Math.exp(x*x+b4*x);}},
     {t:"\\( \\left( "+du+" \\right) e^{"+du+"} \\)",f:function(x){return (2*x+b4)*Math.exp(2*x+b4);}}];
-  var sol4="The exponent is the quadratic \\( "+quad+" \\), whose derivative is \\( "+du+" \\). The chain rule multiplies the exponential by that derivative. \\[ \\begin{aligned} f(x) &= e^{"+quad+"} \\\\ f'(x) &= \\left( "+du+" \\right) e^{"+quad+"} \\end{aligned} \\] The derivative is <b>\\( \\left( "+du+" \\right) e^{"+quad+"} \\)</b>.";
+  var both4=b4%2===0?" This can also be written as \\( f'(x) = 2 \\left( "+u7lin(1,b4/2)+" \\right) e^{"+quad+"} \\), and either form is acceptable as a final answer.":"";
+  var sol4="The exponent is the quadratic \\( "+quad+" \\), whose derivative is \\( "+du+" \\). The chain rule multiplies the exponential by that derivative. \\[ \\begin{aligned} f(x) &= e^{"+quad+"} \\\\ f'(x) &= \\left( "+du+" \\right) e^{"+quad+"} \\end{aligned} \\] The derivative is <b>\\( \\left( "+du+" \\right) e^{"+quad+"} \\)</b>."+both4;
   return mcq("Find the derivative of \\( f(x) = e^{"+quad+"} \\).",key4.t,ds4.map(function(d){return d.t;}),sol4,{mode:4,b:b4,x0:X0});
 });
 
@@ -156,7 +161,13 @@ E("u7-deriv-log",7,["3.44"],2,"gen",function(){
     for(var i=0;i<cand.length;i++){if(a*cand[i]+b>0.4){x0=cand[i];break;}}
     var key="\\( "+FR(a,u)+" \\)";
     var ds=["\\( "+FR(1,u)+" \\)","\\( "+FR(u,""+a)+" \\)","\\( "+a+" \\left( "+u+" \\right) \\)"];
-    var sol="For \\( \\ln(u) \\), the derivative is \\( \\frac{u'}{u} \\). Here \\( u = "+u+" \\) with \\( u' = "+a+" \\). \\[ \\begin{aligned} f(x) &= \\ln \\left( "+u+" \\right) \\\\ f'(x) &= "+FR(a,u)+" \\end{aligned} \\] The derivative is <b>\\( "+FR(a,u)+" \\)</b>.";
+    /* Dec 10, 2026: solution-only alternate form when the numerator
+       and the denominator share a divisor (signs settled so the
+       denominator leads positive); keys and options are untouched. */
+    var g=u7gcd(a,b), both="";
+    if(g>1){var ra=a/g, rb=b/g; if(ra<0){ra=-ra;rb=-rb;}
+      both=" This can also be written as \\( f'(x) = "+FR(ra,u7lin(ra,rb))+" \\), and either form is acceptable as a final answer.";}
+    var sol="For \\( \\ln(u) \\), the derivative is \\( \\frac{u'}{u} \\). Here \\( u = "+u+" \\) with \\( u' = "+a+" \\). \\[ \\begin{aligned} f(x) &= \\ln \\left( "+u+" \\right) \\\\ f'(x) &= "+FR(a,u)+" \\end{aligned} \\] The derivative is <b>\\( "+FR(a,u)+" \\)</b>."+both;
     return mcq("Find the derivative of \\( f(x) = \\ln \\left( "+u+" \\right) \\).",key,ds,sol,{mode:1,a:a,b:b,x0:x0});
   }
   if(mode===2){

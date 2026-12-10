@@ -401,7 +401,9 @@ E("u6-trig-deriv",6,["3.36"],2,"gen",function(){
     prompt="Find \\( f'(x) \\) for \\( f(x) = x^"+n+" \\sin x \\).";
     key="\\( "+n+u6powS(n-1)+" \\sin x + x^"+n+" \\cos x \\)";
     ds=["\\( "+n+u6powS(n-1)+" \\cos x \\)","\\( x^"+n+" \\cos x \\)","\\( "+n+u6powS(n-1)+" \\sin x - x^"+n+" \\cos x \\)"];
-    sol="Use the product rule, differentiating each factor in turn: \\[ \\begin{aligned} f'(x) &= "+n+u6powS(n-1)+" \\sin x + x^"+n+" \\cos x \\end{aligned} \\] So \\( f'(x) = \\) <b>"+key+"</b>.";
+    /* Dec 10, 2026: solution-only factored form (the two terms always
+       have a power of x in common); keys and options are untouched. */
+    sol="Use the product rule, differentiating each factor in turn: \\[ \\begin{aligned} f'(x) &= "+n+u6powS(n-1)+" \\sin x + x^"+n+" \\cos x \\end{aligned} \\] So \\( f'(x) = \\) <b>"+key+"</b>. This can also be written as \\( f'(x) = "+u6powS(n-1)+" \\left( "+n+" \\sin x + x \\cos x \\right) \\), and either form is acceptable as a final answer.";
   } else if(mode===3){
     var b=ri(2,6), c=ri(2,6); while(c===b) c=ri(2,6); prm.b=b; prm.c=c;
     chkVal=b*Math.cos(b*chkX)-c*Math.sin(c*chkX);

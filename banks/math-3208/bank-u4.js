@@ -288,6 +288,11 @@ E("u4-product-quotient",4,["3.13","3.14"],2,"gen",function(){
   function P(cs){var n=cs.length-1,parts=[],i,c,p,t;for(i=0;i<cs.length;i++){c=cs[i];if(c===0)continue;p=n-i;if(p===0)t=""+Math.abs(c);else t=(Math.abs(c)===1?"":Math.abs(c))+(p===1?"x":"x^{"+p+"}");parts.push({neg:c<0,term:t});}
     if(!parts.length)return "0";var s=parts[0].neg?"-"+parts[0].term:parts[0].term;for(var j=1;j<parts.length;j++)s+=parts[j].neg?" - "+parts[j].term:" + "+parts[j].term;return s;}
   function L(p,q){var s="";if(p!==0)s+=(p===1?"x":p===-1?"-x":p+"x");if(q!==0){if(s)s+=(q>0?" + ":" - ")+Math.abs(q);else s=""+q;}if(!s)s="0";return s;}
+  /* Dec 10, 2026: solution-only alternate form on reducible quotient
+     deals (constructed response shows both forms); keys and options
+     are untouched. The product modes end in an expanded polynomial,
+     whose coefficient common factor is not treated as unsimplified. */
+  function G(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a;}
   var mode=pick([0,0,1,1,2,3]);
   if(mode===0){
     var a=ri(1,4), b=ri(-6,6), c=ri(1,4), d=ri(-6,6);
@@ -305,8 +310,11 @@ E("u4-product-quotient",4,["3.13","3.14"],2,"gen",function(){
     var a=ri(1,5), b=pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]), c=ri(1,5), d=pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]), guard=0;
     while(a*d-b*c===0&&guard<40){ b=pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]); d=pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]); guard++; }
     var num=a*d-b*c, den="("+L(c,d)+")^2";
+    var g=G(c,d), both="";
+    if(g>1&&num!==0){var h=G(num,g*g), k=g*g/h;
+      both=" This can also be written as \\( f'(x) = \\frac{"+(num/h)+"}{"+(k===1?"":k)+"("+L(c/g,d/g)+")^2} \\), and either form is acceptable as a final answer.";}
     var prompt="Find \\( f'(x) \\) for \\( f(x) = \\frac{"+L(a,b)+"}{"+L(c,d)+"} \\).";
-    var sol="Use the quotient rule: the derivative of the top times the bottom, minus the top times the derivative of the bottom, over the bottom squared. \\[ \\begin{aligned} f'(x) &= \\frac{"+a+" \\left( "+L(c,d)+" \\right) - "+c+" \\left( "+L(a,b)+" \\right)}{"+den+"} \\\\ &= \\frac{"+num+"}{"+den+"} \\end{aligned} \\] The derivative is <b>\\( f'(x) = \\frac{"+num+"}{"+den+"} \\)</b>.";
+    var sol="Use the quotient rule: the derivative of the top times the bottom, minus the top times the derivative of the bottom, over the bottom squared. \\[ \\begin{aligned} f'(x) &= \\frac{"+a+" \\left( "+L(c,d)+" \\right) - "+c+" \\left( "+L(a,b)+" \\right)}{"+den+"} \\\\ &= \\frac{"+num+"}{"+den+"} \\end{aligned} \\] The derivative is <b>\\( f'(x) = \\frac{"+num+"}{"+den+"} \\)</b>."+both;
     return mcq(prompt, "\\( \\frac{"+num+"}{"+den+"} \\)", ["\\( \\frac{"+(-num)+"}{"+den+"} \\)","\\( \\frac{"+(a*d+b*c)+"}{"+den+"} \\)","\\( \\frac{"+a+"}{"+c+"} \\)"], sol, {mode:"quot"});
   }
   var prompt="The product rule is derived from the definition \\( (fg)'(x) = \\lim_{h \\to 0} \\frac{f(x + h)g(x + h) - f(x)g(x)}{h} \\). Which step makes the derivation work?";
@@ -337,24 +345,39 @@ E("u4-chain-rule",4,["3.16"],2,"gen",function(){
   function P(cs){var n=cs.length-1,parts=[],i,c,p,t;for(i=0;i<cs.length;i++){c=cs[i];if(c===0)continue;p=n-i;if(p===0)t=""+Math.abs(c);else t=(Math.abs(c)===1?"":Math.abs(c))+(p===1?"x":"x^{"+p+"}");parts.push({neg:c<0,term:t});}
     if(!parts.length)return "0";var s=parts[0].neg?"-"+parts[0].term:parts[0].term;for(var j=1;j<parts.length;j++)s+=parts[j].neg?" - "+parts[j].term:" + "+parts[j].term;return s;}
   function L(p,q){var s="";if(p!==0)s+=(p===1?"x":p===-1?"-x":p+"x");if(q!==0){if(s)s+=(q>0?" + ":" - ")+Math.abs(q);else s=""+q;}if(!s)s="0";return s;}
+  /* Dec 10, 2026: solution-only alternate form on reducible deals
+     (a common factor in the powered bracket, a cancellation or a
+     common factor under the root, or a factor of 2 in the last
+     bracket); keys and options are untouched. */
+  function G(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a;}
+  function BF(r){return " This can also be written as \\( f'(x) = "+r+" \\), and either form is acceptable as a final answer.";}
   var mode=ri(0,2);
   if(mode===0){
     var a=ri(2,5), b=ri(-8,8), n=pick([3,4,5,6]);
+    var g=G(a,b), both="";
+    if(g>1) both=BF((n*a*Math.pow(g,n-1))+" "+(b===0?"x^{"+(n-1)+"}":"\\left( "+L(a/g,b/g)+" \\right)^{"+(n-1)+"}"));
     var prompt="Find \\( f'(x) \\) for \\( f(x) = \\left( "+L(a,b)+" \\right)^{"+n+"} \\).";
-    var sol="Use the chain rule: apply the power rule to the outer function, then multiply by the derivative of the inside, \\( "+L(a,b)+" \\), which is \\( "+a+" \\). \\[ \\begin{aligned} f'(x) &= "+n+" \\left( "+L(a,b)+" \\right)^{"+(n-1)+"} \\cdot "+a+" \\\\ &= "+(n*a)+" \\left( "+L(a,b)+" \\right)^{"+(n-1)+"} \\end{aligned} \\] The derivative is <b>\\( f'(x) = "+(n*a)+" \\left( "+L(a,b)+" \\right)^{"+(n-1)+"} \\)</b>.";
+    var sol="Use the chain rule: apply the power rule to the outer function, then multiply by the derivative of the inside, \\( "+L(a,b)+" \\), which is \\( "+a+" \\). \\[ \\begin{aligned} f'(x) &= "+n+" \\left( "+L(a,b)+" \\right)^{"+(n-1)+"} \\cdot "+a+" \\\\ &= "+(n*a)+" \\left( "+L(a,b)+" \\right)^{"+(n-1)+"} \\end{aligned} \\] The derivative is <b>\\( f'(x) = "+(n*a)+" \\left( "+L(a,b)+" \\right)^{"+(n-1)+"} \\)</b>."+both;
     return mcq(prompt, "\\( "+(n*a)+" \\left( "+L(a,b)+" \\right)^{"+(n-1)+"} \\)",
       ["\\( "+n+" \\left( "+L(a,b)+" \\right)^{"+(n-1)+"} \\)","\\( "+(n*a)+" \\left( "+L(a,b)+" \\right)^{"+n+"} \\)","\\( \\left( "+L(a,b)+" \\right)^{"+(n-1)+"} \\)"], sol, {mode:"powerlin"});
   }
   if(mode===1){
     var a=pick([1,2,3]), b=pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]), c=ri(1,9);
+    var g=G(G(a,b),c), both="";
+    if(g>1){var h=G(2*a,b), t=G(h,2*g), p=h/t, q=2*g/t;
+      both=BF("\\frac{"+(p===1?"":p)+"\\sqrt{"+g+"} \\left( "+L(2*a/h,b/h)+" \\right)}{"+(q===1?"":q)+"\\sqrt{"+P([a/g,b/g,c/g])+"}}");}
+    else if(b%2===0) both=BF("\\frac{"+L(a,b/2)+"}{\\sqrt{"+P([a,b,c])+"}}");
     var prompt="Find \\( f'(x) \\) for \\( f(x) = \\sqrt{"+P([a,b,c])+"} \\).";
-    var sol="Write the root as a power, \\( f(x) = \\left( "+P([a,b,c])+" \\right)^{1/2} \\), and use the chain rule with the derivative of the inside, \\( "+L(2*a,b)+" \\). \\[ \\begin{aligned} f'(x) &= \\frac{1}{2\\sqrt{"+P([a,b,c])+"}} \\cdot \\left( "+L(2*a,b)+" \\right) \\\\ &= \\frac{"+L(2*a,b)+"}{2\\sqrt{"+P([a,b,c])+"}} \\end{aligned} \\] The derivative is <b>\\( f'(x) = \\frac{"+L(2*a,b)+"}{2\\sqrt{"+P([a,b,c])+"}} \\)</b>.";
+    var sol="Write the root as a power, \\( f(x) = \\left( "+P([a,b,c])+" \\right)^{1/2} \\), and use the chain rule with the derivative of the inside, \\( "+L(2*a,b)+" \\). \\[ \\begin{aligned} f'(x) &= \\frac{1}{2\\sqrt{"+P([a,b,c])+"}} \\cdot \\left( "+L(2*a,b)+" \\right) \\\\ &= \\frac{"+L(2*a,b)+"}{2\\sqrt{"+P([a,b,c])+"}} \\end{aligned} \\] The derivative is <b>\\( f'(x) = \\frac{"+L(2*a,b)+"}{2\\sqrt{"+P([a,b,c])+"}} \\)</b>."+both;
     return mcq(prompt, "\\( \\frac{"+L(2*a,b)+"}{2\\sqrt{"+P([a,b,c])+"}} \\)",
       ["\\( \\frac{"+L(2*a,b)+"}{\\sqrt{"+P([a,b,c])+"}} \\)","\\( \\frac{1}{2\\sqrt{"+P([a,b,c])+"}} \\)","\\( \\frac{"+L(2*a,-b)+"}{2\\sqrt{"+P([a,b,c])+"}} \\)"], sol, {mode:"root"});
   }
   var b=pick([-7,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,7]), c=ri(-8,8), n=pick([3,4,5]);
+  var both="";
+  if(4*c===b*b) both=BF((2*n)+" \\left( "+L(1,b/2)+" \\right)^{"+(2*n-1)+"}");
+  else if(b%2===0) both=BF((2*n)+" \\left( "+P([1,b,c])+" \\right)^{"+(n-1)+"} \\left( "+L(1,b/2)+" \\right)");
   var prompt="Find \\( f'(x) \\) for \\( f(x) = \\left( "+P([1,b,c])+" \\right)^{"+n+"} \\).";
-  var sol="Use the chain rule: apply the power rule to the outer function, then multiply by the derivative of the inside, \\( "+P([1,b,c])+" \\), which is \\( "+L(2,b)+" \\). \\[ \\begin{aligned} f'(x) &= "+n+" \\left( "+P([1,b,c])+" \\right)^{"+(n-1)+"} \\left( "+L(2,b)+" \\right) \\end{aligned} \\] The derivative is <b>\\( f'(x) = "+n+" \\left( "+P([1,b,c])+" \\right)^{"+(n-1)+"} \\left( "+L(2,b)+" \\right) \\)</b>.";
+  var sol="Use the chain rule: apply the power rule to the outer function, then multiply by the derivative of the inside, \\( "+P([1,b,c])+" \\), which is \\( "+L(2,b)+" \\). \\[ \\begin{aligned} f'(x) &= "+n+" \\left( "+P([1,b,c])+" \\right)^{"+(n-1)+"} \\left( "+L(2,b)+" \\right) \\end{aligned} \\] The derivative is <b>\\( f'(x) = "+n+" \\left( "+P([1,b,c])+" \\right)^{"+(n-1)+"} \\left( "+L(2,b)+" \\right) \\)</b>."+both;
   return mcq(prompt, "\\( "+n+" \\left( "+P([1,b,c])+" \\right)^{"+(n-1)+"} \\left( "+L(2,b)+" \\right) \\)",
     ["\\( "+n+" \\left( "+P([1,b,c])+" \\right)^{"+(n-1)+"} \\)","\\( "+n+" \\left( "+P([1,b,c])+" \\right)^{"+(n-1)+"} \\left( "+L(2,-b)+" \\right) \\)","\\( "+n+" \\left( "+P([1,b,c])+" \\right)^{"+n+"} \\left( "+L(2,b)+" \\right) \\)"], sol, {mode:"powerquad"});
 });
@@ -375,8 +398,13 @@ E("u4-tangent-normal",4,["3.5","3.19"],2,"gen",function(){
       s += (cx<0?"-":"") + (ax===1?"x":ax+"x");
       s += (cy<0?" - ":" + ") + (ay===1?"y":ay+"y");
       return s+" = "+rhs; }
+    /* Dec 10, 2026: solution-only alternate form when the line's
+       coefficients and right side share a divisor; the keyed line
+       and the polynomial modes are untouched. */
+    function G(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a;}
+    var g=G(G(x0,y0),r*r), both=g>1?" This can also be written as \\( "+tv(x0/g,y0/g,r*r/g)+" \\), and either form is acceptable as a final answer.":"";
     var prompt="Find the equation of the tangent line to the circle \\( x^2 + y^2 = "+(r*r)+" \\) at the point \\( ("+x0+", "+y0+") \\).";
-    var sol="Differentiate the relation implicitly: \\( 2x + 2y \\frac{dy}{dx} = 0 \\), so \\( \\frac{dy}{dx} = -\\frac{x}{y} \\). At \\( ("+x0+", "+y0+") \\) the slope is \\( -\\frac{"+x0+"}{"+y0+"} \\). Using this slope with the point gives \\[ \\begin{aligned} y - ("+y0+") &= -\\frac{"+x0+"}{"+y0+"} \\left( x - ("+x0+") \\right) \\\\ "+tv(x0,y0,r*r)+" \\end{aligned} \\] The tangent line is <b>\\( "+tv(x0,y0,r*r)+" \\)</b>.";
+    var sol="Differentiate the relation implicitly: \\( 2x + 2y \\frac{dy}{dx} = 0 \\), so \\( \\frac{dy}{dx} = -\\frac{x}{y} \\). At \\( ("+x0+", "+y0+") \\) the slope is \\( -\\frac{"+x0+"}{"+y0+"} \\). Using this slope with the point gives \\[ \\begin{aligned} y - ("+y0+") &= -\\frac{"+x0+"}{"+y0+"} \\left( x - ("+x0+") \\right) \\\\ "+tv(x0,y0,r*r)+" \\end{aligned} \\] The tangent line is <b>\\( "+tv(x0,y0,r*r)+" \\)</b>."+both;
     return mcq(prompt, "\\( "+tv(x0,y0,r*r)+" \\)", ["\\( "+tv(y0,x0,r*r)+" \\)","\\( "+tv(x0,-y0,r*r)+" \\)","\\( "+tv(x0,y0,r)+" \\)"], sol, {mode:"implicit"});
   }
   var askNormal = Math.random()<0.45, ok=false, tries=0, m, x0, a, b, c, y0, ti, ni, nnum, nden, correct, cands;
@@ -985,6 +1013,20 @@ E("u4-chain-rule-power-fraction",4,["3.16"],2,"gen",function(){
   var mode=ri(0,1);
   var inner=a+"x + "+b;
   var prompt,key,ds,sol;
+  /* Dec 10, 2026: solution-only alternate form when the inside of
+     the root or power has a common factor, with that factor brought
+     out front (a square root of it stays when it is not a square);
+     keys and options are untouched. */
+  function G(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a;}
+  var g=G(a,b), both="";
+  if(g>1){var s=Math.round(Math.sqrt(g)); if(s*s!==g)s=1;
+    var r=g/(s*s), li=(a/g===1?"x":(a/g)+"x")+" + "+(b/g), red;
+    if(mode===0){var t=G(a,2*s*r), p=a/t, q=2*s*r/t;
+      red="\\frac{"+(p===1&&r>1?"":p)+(r>1?"\\sqrt{"+r+"}":"")+"}{"+(q===1?"":q)+"\\sqrt{"+li+"}}";}
+    else{var m=3*a*s, t2=G(m,2), p2=m/t2, q2=2/t2,
+        coef=r>1?(p2===1?"\\sqrt{"+r+"}":p2+"\\sqrt{"+r+"}"):p2;
+      red=(q2===1?coef:"\\frac{"+coef+"}{"+q2+"}")+"("+li+")^{1/2}";}
+    both=" This can also be written as \\( f'(x) = "+red+" \\), and either form is acceptable as a final answer.";}
   if(mode===0){
     var mult=a%2===0?"\\frac{"+(a/2)+"}{\\sqrt{"+inner+"}}":"\\frac{"+a+"}{2\\sqrt{"+inner+"}}";
     var noChain=a%2===0?"\\frac{1}{2\\sqrt{"+inner+"}}":"\\frac{1}{2\\sqrt{"+inner+"}}";
@@ -1004,6 +1046,7 @@ E("u4-chain-rule-power-fraction",4,["3.16"],2,"gen",function(){
     ds=["\\("+noChain2+"\\)","\\("+noDrop2+"\\)","\\("+twice2+"\\)"];
     sol="Applying the Power and Chain Rules gives \\[f'(x) = \\frac{3}{2}("+inner+")^{1/2} \\cdot "+a+" = "+coef+".\\]The derivative is <b>"+key+"</b>.";
   }
+  sol+=both;
   return mcq(prompt,key,ds,sol,{mode:mode,a:a,b:b});
 });
 
@@ -1017,9 +1060,20 @@ E("u4-implicit-expression",4,["3.18"],2,"gen",function(){
     "\\(\\frac{dy}{dx} = \\frac{-"+(2*a)+"x - "+b+"}{"+(2*c)+"y}\\)",
     "\\(\\frac{dy}{dx} = -"+(2*a)+"x - "+b+"y - "+b+"x\\frac{dy}{dx} - "+(2*c)+"y\\)"
   ];
+  /* Dec 10, 2026: solution-only alternate form when the numerator
+     and denominator share a divisor, or the same linear factor
+     (2x^2 + 4xy + 2y^2, where the quotient is -1); keys and options
+     are untouched. */
+  function G(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a;}
+  function XY(p,q){var s=(p<0?"-":"")+(Math.abs(p)===1?"x":Math.abs(p)+"x");
+    return s+(q<0?" - ":" + ")+(Math.abs(q)===1?"y":Math.abs(q)+"y");}
+  var g=G(G(2*a,b),2*c), both="";
+  if(4*a*c===b*b){var t=G(2*a,b);
+    both=" This can also be written as \\( \\frac{dy}{dx} = "+(b/t===1?-(2*a/t):"-\\frac{"+(2*a/t)+"}{"+(b/t)+"}")+" \\), and either form is acceptable as a final answer.";}
+  else if(g>1) both=" This can also be written as \\( \\frac{dy}{dx} = \\frac{"+XY(-2*a/g,-b/g)+"}{"+XY(b/g,2*c/g)+"} \\), and either form is acceptable as a final answer.";
   return mcq("Use implicit differentiation to find \\(\\frac{dy}{dx}\\) for the relation \\("+a+"x^2 + "+b+"xy + "+c+"y^2 = "+k+"\\).",
     key,ds,
-    "Differentiate both sides with respect to \\(x\\), applying the Product Rule to \\("+b+"xy\\) and the Chain Rule to \\("+c+"y^2\\):\\[\\begin{aligned}"+(2*a)+"x + "+b+"y + "+b+"x\\frac{dy}{dx} + "+(2*c)+"y\\frac{dy}{dx} &= 0 \\\\ ("+b+"x + "+(2*c)+"y)\\frac{dy}{dx} &= -"+(2*a)+"x - "+b+"y \\\\ \\frac{dy}{dx} &= \\frac{-"+(2*a)+"x - "+b+"y}{"+b+"x + "+(2*c)+"y}.\\end{aligned}\\]Therefore, <b>"+key+"</b>.",
+    "Differentiate both sides with respect to \\(x\\), applying the Product Rule to \\("+b+"xy\\) and the Chain Rule to \\("+c+"y^2\\):\\[\\begin{aligned}"+(2*a)+"x + "+b+"y + "+b+"x\\frac{dy}{dx} + "+(2*c)+"y\\frac{dy}{dx} &= 0 \\\\ ("+b+"x + "+(2*c)+"y)\\frac{dy}{dx} &= -"+(2*a)+"x - "+b+"y \\\\ \\frac{dy}{dx} &= \\frac{-"+(2*a)+"x - "+b+"y}{"+b+"x + "+(2*c)+"y}.\\end{aligned}\\]Therefore, <b>"+key+"</b>."+both,
     {a:a,b:b,c:c,k:k});
 });
 
