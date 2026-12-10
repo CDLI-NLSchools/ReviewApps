@@ -838,8 +838,8 @@ E("u1-model-return-level",1,["3.12"],2,"gen",function(){
   return mcq(sk.intro+" is modelled by \\(P(x) = "+u1PolyS(cf)+"\\) where \\(x\\) is the number of "+sk.time+". After how many years does the "+sk.qty+" first return to "+sk.levelRef+"?",
     ""+r,
     [""+s, ""+(r+s), ""+Math.abs(r-s)],
-    "The "+sk.levelRef+" is the value of the model at \\(x = 0\\), its constant term: \\("+C+"\\). The "+sk.qty+" returns to that level when \\(P(x) = "+C+"\\):"+
-    "\\[ \\begin{aligned} "+u1PolyS(cf)+" &= "+C+" \\\\ "+u1PolyS([1, s-r, -r*s, 0])+" &= 0 \\\\ "+u1FactoredS(1,[[0,1],[r,1],[-s,1]])+" &= 0 \\end{aligned} \\]"+
+    "The "+sk.levelRef+" is the value of the model at \\(x = 0\\), its constant term: \\("+C+"\\). The "+sk.qty+" returns to that level when \\(P(x) = "+C+"\\). Moving every term to one side, factoring out the greatest common factor, \\(x\\), first, and then factoring the remaining trinomial:"+
+    "\\[ \\begin{aligned} "+u1PolyS(cf)+" &= "+C+" \\\\ "+u1PolyS([1, s-r, -r*s, 0])+" &= 0 \\\\ x("+u1PolyS([1, s-r, -r*s])+") &= 0 \\\\ "+u1FactoredS(1,[[0,1],[r,1],[-s,1]])+" &= 0 \\end{aligned} \\]"+
     "So \\(x = 0\\), \\(x = "+r+"\\) or \\(x = "+(-s)+"\\). The root \\(x = 0\\) is the start itself, and \\(x = "+(-s)+"\\) falls before the start, outside the time the model describes. The first return is at \\(x = "+r+"\\), so the "+sk.qty+" first returns to "+sk.levelRef+" after <b>"+r+" years</b>.",
     {r:r, s:s, C:C});
 });

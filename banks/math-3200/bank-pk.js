@@ -518,65 +518,101 @@ E("u1-pk-factor-trinomial",1,["3.1"],1,"gen",function(){
     var cands=[];
     candRoots.forEach(function(pr){ var e=expM(pr[0],pr[1]);
       if(e[1]!==b || e[2]!==c) cands.push(u3TwoFac(u3FacS(pr[0]), u3FacS(pr[1]))); });
-    return mcq("Factor: \\("+u3QuadS(1,b,c)+"\\)",
+    return mcq("Factor completely: \\("+u3QuadS(1,b,c)+"\\)",
       "\\("+key+"\\)", u3Opts("\\("+key+"\\)", cands.map(function(s){ return "\\("+s+"\\)"; })),
       "Look for two numbers with product \\("+c+"\\) and sum \\("+b+"\\): the numbers are \\("+(-r1)+"\\) and \\("+(-r2)+"\\), since \\(("+(-r1)+") \\times ("+(-r2)+") = "+c+"\\) and \\(("+(-r1)+") + ("+(-r2)+") = "+b+"\\)."+
       "\\[ "+u3QuadS(1,b,c)+" = "+key+" \\]"+
       "So the factorization is <b>\\("+key+"\\)</b>.",
       {fam:fam});
   }
-  /* difference of squares */
+  /* difference of squares. Greatest common factor first (Dec 10, 2026
+     ruling): A and B can share a factor g, in which case the terms
+     share g^2 and the complete factorization carries g^2 out front
+     with coprime binomials inside, never (4x - 6)(4x + 6) for
+     16x^2 - 36. Distractors are named errors (both factors given the
+     same sign, the squares left unrooted, one square root missed,
+     only part of the common factor taken out, a root off by one),
+     each filtered so its expansion differs from the given polynomial
+     and from every other option. */
   var A=ri(2,9), B=ri(2,9), twoVar=Math.random()<0.5;
-  var stemExpr, key3, cands3;
-  if(twoVar){
-    stemExpr=(A*A)+"x^2 - "+(B*B)+"y^2";
-    key3="("+A+"x - "+B+"y)("+A+"x + "+B+"y)";
-    cands3=[ "("+A+"x - "+B+"y)("+A+"x - "+B+"y)",
-             "("+A+"x + "+B+"y)("+A+"x + "+B+"y)",
-             "("+(A*A)+"x - "+(B*B)+"y)("+(A*A)+"x + "+(B*B)+"y)",
-             "("+A+"x - "+(B*B)+"y)("+A+"x + "+(B*B)+"y)" ];
-  } else {
-    stemExpr=(A*A)+"x^2 - "+(B*B);
-    key3="("+A+"x - "+B+")("+A+"x + "+B+")";
-    cands3=[ "("+A+"x - "+B+")("+A+"x - "+B+")",
-             "("+A+"x + "+B+")("+A+"x + "+B+")",
-             "("+(A*A)+"x - "+(B*B)+")("+(A*A)+"x + "+(B*B)+")",
-             "("+A+"x - "+(B*B)+")("+A+"x + "+(B*B)+")" ];
+  var g=u3Gcd(A,B), a=A/g, b=B/g, G=g*g;
+  var stemExpr=(A*A)+"x^2 - "+(B*B)+(twoVar?"y^2":"");
+  function sqTerm(c,v){ return (c*c===1?(v?v+"^2":"1"):c*c+(v?v+"^2":"")); }
+  var redExpr=sqTerm(a,"x")+" - "+sqTerm(b,twoVar?"y":"");
+  function linDS(c,d){ /* (c x + d), d signed, d carried on y in the two-variable deals */
+    var ad=Math.abs(d);
+    return "("+(c===1?"x":c+"x")+(d<0?" - ":" + ")+(ad===1&&twoVar?"y":ad+(twoVar?"y":""))+")";
   }
-  return mcq("Factor: \\("+stemExpr+"\\)",
+  function prodDS(pf,c1,d1,c2,d2){ return (pf>1?pf:"")+linDS(c1,d1)+linDS(c2,d2); }
+  var key3=prodDS(G,a,-b,a,b);
+  var specs3=[ [G,a,-b,a,-b], [G,a,b,a,b], [1,A*A,-B*B,A*A,B*B],
+               [G,a,-b*b,a,b*b], [G,a*a,-b,a*a,b], [g,a,-b,a,b],
+               [G,a,-(b+1),a,b+1], [G,a+1,-b,a+1,b] ];
+  var cands3=[], seen3={}; seen3[[A*A,0,-B*B].join(",")]=1;
+  specs3.forEach(function(sp){
+    var e=[sp[0]*sp[1]*sp[3], sp[0]*(sp[1]*sp[4]+sp[2]*sp[3]), sp[0]*sp[2]*sp[4]].join(",");
+    if(!seen3[e]){ seen3[e]=1; cands3.push(prodDS(sp[0],sp[1],sp[2],sp[3],sp[4])); }
+  });
+  var root1=(a===1?"x":a+"x"), root2=(b===1?(twoVar?"y":"1"):b+(twoVar?"y":""));
+  var dsLead=(G>1
+    ? "Every term is divisible by \\("+G+"\\), so factor out the greatest common factor first: \\("+stemExpr+" = "+G+"("+redExpr+")\\). What remains is a difference of squares"
+    : "Each term is a perfect square")+": \\("+sqTerm(a,"x")+" = ("+root1+")^2\\) and \\("+sqTerm(b,twoVar?"y":"")+" = ("+root2+")^2\\). A difference of squares factors as \\(u^2 - v^2 = (u - v)(u + v)\\):";
+  return mcq("Factor completely: \\("+stemExpr+"\\)",
     "\\("+key3+"\\)", u3Opts("\\("+key3+"\\)", cands3.map(function(s3){ return "\\("+s3+"\\)"; })),
-    "Each term is a perfect square: \\("+(A*A)+(twoVar?"x^2":"x^2")+" = ("+A+(twoVar?"x":"x")+")^2\\) and \\("+(B*B)+(twoVar?"y^2":"")+" = ("+B+(twoVar?"y":"")+")^2\\). A difference of squares factors as \\(u^2 - v^2 = (u - v)(u + v)\\):"+
-    "\\[ "+stemExpr+" = "+key3+" \\]"+
-    "So the factorization is <b>\\("+key3+"\\)</b>.",
+    dsLead+
+    "\\[ "+stemExpr+(G>1?" = "+G+"("+redExpr+")":"")+" = "+key3+" \\]"+
+    "So the complete factorization is <b>\\("+key3+"\\)</b>.",
     {fam:fam});
 });
 // LEVELBASIS: u1-pk-factor-nonmonic=taught procedure, multi-step
 E("u1-pk-factor-nonmonic",1,["3.1"],2,"gen",function(){
   var fam="nonmonic";
-    var att2=0, p,q,r,s,a2,b2,c2,key2;
+    var att2=0, p,q,r,s,a2,b2,c2;
     while(att2<300){
       att2++;
       p=pick([1,2,3]); r=pick([1,2,3]); q=ri(-6,6); s=ri(-6,6);
       if(q===0 || s===0) continue;
       a2=p*r; b2=p*s+q*r; c2=q*s;
       if(a2<2) continue;
-      key2=u3TwoFac(u3FacLinS(p,q), u3FacLinS(r,s));
       break;
     }
+    /* Greatest common factor first (Dec 10, 2026 ruling): a dealt
+       binomial such as (2x + 6) can carry a common factor of its own,
+       and the product of the two binomial common factors is exactly
+       the greatest common factor of the trinomial (the reduced
+       binomials are coprime inside, so their product is too). The
+       key carries that factor out front; the ranges are unchanged.
+       Distractors are named errors (a sign flipped in one binomial
+       or both, the constants or the leading coefficients swapped,
+       the common factor dropped, a constant off by one or two), each
+       filtered so its expansion differs from the given trinomial and
+       from every other option. */
+    var g1=u3Gcd(p,q), g2=u3Gcd(r,s), G=g1*g2;
+    var P=p/g1, Q=q/g1, R=r/g2, S=s/g2;
+    var pair2=u3TwoFac(u3FacLinS(P,Q), u3FacLinS(R,S));
+    var key2=(G>1?G:"")+pair2;
+    var red2=u3QuadS(a2/G,b2/G,c2/G);
     function expN(p1,q1,p2,q2){ return [p1*p2, p1*q2+q1*p2, q1*q2]; }
-    var specs=[[p,-q,r,s],[p,q,r,-s],[p,-q,r,-s],[p,s,r,q],[r,q,p,s],[p,q+1,r,s],[p,q,r,s+1]];
-    var cands2=[];
-    specs.forEach(function(sp){ var e=expN(sp[0],sp[1],sp[2],sp[3]);
-      if(e[0]!==a2 || e[1]!==b2 || e[2]!==c2)
-        cands2.push(u3TwoFac(u3FacLinS(sp[0],sp[1]), u3FacLinS(sp[2],sp[3]))); });
+    var specs=[[G,P,-Q,R,S],[G,P,Q,R,-S],[G,P,-Q,R,-S],[G,P,S,R,Q],[G,R,Q,P,S],
+               [1,P,Q,R,S],[G,P,Q+1,R,S],[G,P,Q,R,S+1],[G,P,Q-1,R,S],[G,P,Q,R,S-1],
+               [G,P,Q+2,R,S],[G,P,Q,R,S+2]];
+    var cands2=[], seen2={}; seen2[[a2,b2,c2].join(",")]=1;
+    specs.forEach(function(sp){ var e0=expN(sp[1],sp[2],sp[3],sp[4]);
+      var e=[sp[0]*e0[0], sp[0]*e0[1], sp[0]*e0[2]].join(",");
+      if(!seen2[e]){ seen2[e]=1;
+        cands2.push((sp[0]>1?sp[0]:"")+u3TwoFac(u3FacLinS(sp[1],sp[2]), u3FacLinS(sp[3],sp[4]))); } });
     function xTerm(co){ if(co===0) return ""; var t=(Math.abs(co)===1?"x":Math.abs(co)+"x"); return (co<0?" - ":" + ")+t; }
     function cTerm(co){ if(co===0) return ""; return (co<0?" - "+(-co):" + "+co); }
-    var expLine=a2+"x^2"+xTerm(p*s)+xTerm(q*r)+cTerm(q*s);
-    return mcq("Factor: \\("+u3QuadS(a2,b2,c2)+"\\)",
+    var expLine=((a2/G)===1?"x^2":(a2/G)+"x^2")+xTerm(P*S)+xTerm(Q*R)+cTerm(Q*S);
+    var lead2=(G>1
+      ? "Every term is divisible by \\("+G+"\\), so factor out the greatest common factor first: \\("+u3QuadS(a2,b2,c2)+" = "+G+"("+red2+")\\). What remains factors as \\("+pair2+"\\), which can be checked by expanding:"
+      : "The factor pair \\("+pair2+"\\) can be checked by expanding:");
+    return mcq("Factor completely: \\("+u3QuadS(a2,b2,c2)+"\\)",
       "\\("+key2+"\\)", u3Opts("\\("+key2+"\\)", cands2.map(function(s2){ return "\\("+s2+"\\)"; })),
-      "The factor pair "+key2+" can be checked by expanding:"+
-      "\\[ \\begin{aligned} "+key2+" &= "+expLine+" \\\\ &= "+u3QuadS(a2,b2,c2)+" \\end{aligned} \\]"+
-      "which matches the given trinomial, so the factorization is <b>\\("+key2+"\\)</b>.",
+      lead2+
+      "\\[ \\begin{aligned} "+pair2+" &= "+expLine+" \\\\ &= "+red2+" \\end{aligned} \\]"+
+      (G>1 ? "Putting the greatest common factor back out front, the complete factorization is <b>\\("+key2+"\\)</b>."
+           : "which matches the given trinomial, so the complete factorization is <b>\\("+key2+"\\)</b>."),
       {fam:fam});
 });
 // LEVELBASIS: u1-pk-factor-test=one cued step
@@ -658,8 +694,21 @@ E("u1-pk-solve-strategies",1,["3.1"],2,"gen",function(){
     var key2=u3PairNum(r1,r2);
     var sol;
     if(fam==="factor"){
-      sol="Factor the left side and set each factor equal to zero:"+
-        "\\[ \\begin{aligned} "+Q+" &= 0 \\\\ "+(a2===1?"":a2)+u3FacS(r1)+u3FacS(r2)+" &= 0 \\end{aligned} \\]"+
+      /* Greatest common factor first (Dec 10, 2026 ruling): with a
+         leading 2 and a constant term the 2 comes out as its own
+         step before the trinomial is factored; with a root of 0 the
+         common factor is x or 2x, named as such, and that extraction
+         is the whole factorization. */
+      var rts=(r2===0?[r2,r1]:[r1,r2]);
+      var facLine=(a2===1?"":a2)+u3FacS(rts[0])+u3FacS(rts[1]);
+      var gcfStep=(a2>1 && c2!==0) ? " \\\\ "+a2+"("+u3QuadS(1,b2/a2,c2/a2)+") &= 0" : "";
+      var intro=(a2>1 && c2!==0)
+        ? "Factor out the greatest common factor, \\("+a2+"\\), first, then factor what remains and set each factor equal to zero:"
+        : (c2===0
+          ? "Factor out the greatest common factor, \\("+(a2>1?a2+"x":"x")+"\\), and set each factor equal to zero:"
+          : "Factor the left side and set each factor equal to zero:");
+      sol=intro+
+        "\\[ \\begin{aligned} "+Q+" &= 0"+gcfStep+" \\\\ "+facLine+" &= 0 \\end{aligned} \\]"+
         "So \\("+u3BinS(r1)+" = 0\\) or \\("+u3BinS(r2)+" = 0\\), giving <b>\\(x = "+r1+"\\)</b> or <b>\\(x = "+r2+"\\)</b>.";
     } else {
       var D=b2*b2-4*a2*c2, sD=Math.round(Math.sqrt(D));

@@ -415,12 +415,31 @@ E("u6-solve-identity-sub", 6, ["7.34"], 2, "gen", function () {
   var oF = "\\" + other, bF = "\\" + base;
   var orig = u6poly([{ c: [1, 1], s: oF + "^2 " + v }, { c: [n1 + n2, 2], s: bF + " " + v }, { c: [-(4 + n1 * n2), 4], s: "" }]);
   var sub = u6poly([{ c: [-1, 1], s: bF + "^2 " + v }, { c: [n1 + n2, 2], s: bF + " " + v }, { c: [-n1 * n2, 4], s: "" }]);
-  var facProdB = u6facStr(2, n1, bF + " " + v) + u6facStr(2, n2, bF + " " + v);
+  /* Greatest common factor first (Dec 10, 2026 ruling): clearing the
+     fractions gives 4f^2 - 2(n1 + n2)f + n1 n2, whose binomials
+     (2f - n1) and (2f - n2) each carry a common factor of 2 whenever
+     n is even, zero included. The solution now shows the clearing
+     step, takes the greatest common factor out as its own step (the
+     ratio itself included when a root is 0, where that extraction is
+     the whole factorization), and only then factors what remains, so
+     no binomial such as (2 sin x - 2) or (2 sin x) is ever presented
+     as a factor. */
+  var multB = u6poly([{ c: [4, 1], s: bF + "^2 " + v }, { c: [-2 * (n1 + n2), 1], s: bF + " " + v }, { c: [n1 * n2, 1], s: "" }]);
+  var gB1 = u6gcd(2, n1), gB2 = u6gcd(2, n2), GB = gB1 * gB2, zeroB = (n1 * n2 === 0);
+  var prsB = n2 === 0 ? [[n2, gB2], [n1, gB1]] : [[n1, gB1], [n2, gB2]];
+  var facProdB = (GB > 1 ? GB : "") + u6facStr(2 / prsB[0][1], prsB[0][0] / prsB[0][1], bF + " " + v) + u6facStr(2 / prsB[1][1], prsB[1][0] / prsB[1][1], bF + " " + v);
+  var redB = u6poly([{ c: [4 / GB, 1], s: bF + "^2 " + v }, { c: [-2 * (n1 + n2) / GB, 1], s: bF + " " + v }, { c: [n1 * n2 / GB, 1], s: "" }]);
+  var gcfStepB = (GB > 1 && !zeroB) ? " \\\\ " + GB + "(" + redB + ") &= 0" : "";
+  var noteB = zeroB
+    ? "then factor out the greatest common factor, \\(" + GB + bF + " " + v + "\\):"
+    : (GB > 1
+      ? "factor out the greatest common factor, \\(" + GB + "\\), first, and then factor what remains:"
+      : "and then factor:");
   var corrB = u6setStr(solsB, rad);
   var disB = u6dist3(corrB, u6setDist(solsB).map(function (s) { return u6setStr(s, rad); }));
   return mcq("Solve the equation \\(" + orig + " = 0\\) for " + u6dom(v, rad) + ".",
     corrB, disB,
-    "Replace \\(" + oF + "^2 " + v + "\\) with \\(1 - " + bF + "^2 " + v + "\\) and simplify: \\[ \\begin{aligned} " + sub + " &= 0 \\\\ " + facProdB + " &= 0 \\end{aligned} \\] So \\(" + bF + " " + v + " = " + u6fr(n1, 2) + "\\) or \\(" + bF + " " + v + " = " + u6fr(n2, 2) + "\\). Solving each part on the domain gives the solutions <b>" + corrB + "</b>.",
+    "Replace \\(" + oF + "^2 " + v + "\\) with \\(1 - " + bF + "^2 " + v + "\\) and simplify. Multiply both sides by \\(-4\\) to clear the fractions, " + noteB + " \\[ \\begin{aligned} " + sub + " &= 0 \\\\ " + multB + " &= 0" + gcfStepB + " \\\\ " + facProdB + " &= 0 \\end{aligned} \\] So \\(" + bF + " " + v + " = " + u6fr(n1, 2) + "\\) or \\(" + bF + " " + v + " = " + u6fr(n2, 2) + "\\). Solving each part on the domain gives the solutions <b>" + corrB + "</b>.",
     { mode: "pyth", base: base, sols: solsB, rad: rad });
 });
 
