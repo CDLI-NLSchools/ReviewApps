@@ -7245,30 +7245,49 @@ E("u3-pk-gcf", 3, ["4.8"], 2, "gen", function () {
   var gp = ri(0, 2), gn, tries = 0;
   if (gp === 0) gn = ri(2, 7); else gn = pick([1, 2, 3, 4, 5, 6]);
   var A = ri(1, 6), B = u3Nz(-6, 6), C = u3Nz(-6, 6);
-  while (u3GCD3(A, Math.abs(B), Math.abs(C)) !== 1 && tries < 60) { tries++; A = ri(1, 6); B = u3Nz(-6, 6); C = u3Nz(-6, 6); }
+  /* This entry only checks the greatest common factor, so the
+     quadratic left behind must not factor further (Jason's ruling,
+     December 10, 2026: a bare factoring stem carries the
+     full-factorization expectation, and a greatest-common-factor
+     check guards its remainder unfactorable by construction rather
+     than carrying the factorization into steps it does not assess).
+     A primitive quadratic factors over the integers exactly when
+     its discriminant is a perfect square, so those deals are
+     redrawn: 100 of the 724 primitive triples in these ranges,
+     with every value of A, B and C still dealt. */
+  function quoFactors() { var D = B * B - 4 * A * C, s = Math.round(Math.sqrt(D)); return D >= 0 && s * s === D; }
+  while ((u3GCD3(A, Math.abs(B), Math.abs(C)) !== 1 || quoFactors()) && tries < 200) { tries++; A = ri(1, 6); B = u3Nz(-6, 6); C = u3Nz(-6, 6); }
   var quo = [A, B, C];
   var polyTerms = [[gn * A, gp + 2, 0], [gn * B, gp + 1, 0], [gn * C, gp, 0]];
   var polyRaw = u3Str(polyTerms);
   var gRaw = u3Str([[gn, gp, 0]]);
   var keyRaw = gRaw + u3Par(quo, "x");
+  /* Candidates are [front coefficient, front x power, quotient] and
+     are compared by their expansion, not by text, so no option can
+     equal the key or another option in any written form. The old
+     partial-factor option (only part of the common factor removed,
+     the rest left inside the brackets) expanded to the key itself,
+     so it is replaced by common-factor slips that change the
+     value: an x power too many or too few out front, and the
+     numerical part of the common factor dropped (or invented,
+     where there is none). Then the quotient slips: one term not
+     divided correctly, the constant left undivided, its sign
+     flipped, and the leading coefficient off by one. */
   var cands = [], seen = {};
-  function addCand(s) { if (s !== keyRaw && !seen[s]) { seen[s] = 1; cands.push(u3M(s)); } }
-  /* partial factor: only part of the common factor is removed */
-  if (gn > 1) {
-    var divs = [];
-    for (var d = 1; d < gn; d++) if (gn % d === 0) divs.push(d);
-    var dv = pick(divs), sc = gn / dv;
-    addCand(u3Str([[dv, gp, 0]]) + u3Par([A * sc, B * sc, C * sc], "x"));
-  } else {
-    addCand(u3Str([[1, gp - 1, 0]]) + "(" + u3Str([[A, 3, 0], [B, 2, 0], [C, 1, 0]]) + ")");
+  function sig(t) { var out = [0, 0, 0, 0, 0, 0]; t[2].forEach(function (c, i) { out[t[1] + 2 - i] = t[0] * c; }); return out.join(","); }
+  function addCand(t) {
+    var s = sig(t); if (seen[s]) return; seen[s] = 1;
+    cands.push(u3M((t[0] === 1 && t[1] === 0 ? "" : u3Str([[t[0], t[1], 0]])) + u3Par(t[2], "x")));
   }
-  /* quotient slips: one term not divided correctly */
-  addCand(gRaw + u3Par([A, B + (B > 0 ? 1 : -1), C], "x"));
-  addCand(gRaw + u3Par([A, B, gn * C], "x"));
-  addCand(gRaw + u3Par([A, B, -C], "x"));
-  addCand(gRaw + u3Par([A + 1, B, C], "x"));
+  seen[sig([gn, gp, quo])] = 1;
+  addCand([gn, gp > 0 ? gp - 1 : 1, quo]);
+  addCand([gn > 1 ? 1 : 2, gp, quo]);
+  addCand([gn, gp, [A, B + (B > 0 ? 1 : -1), C]]);
+  addCand([gn, gp, [A, B, gn * C]]);
+  addCand([gn, gp, [A, B, -C]]);
+  addCand([gn, gp, [A + 1, B, C]]);
   var prompt = "Determine the greatest common factor of the terms of \\(" + polyRaw + "\\), and express the polynomial in factored form.";
-  var sol = "Every term contains the factor \\(" + gRaw + "\\). Dividing each term by \\(" + gRaw + "\\) leaves \\(" + u3PC(quo, "x") + "\\), whose terms share no further common factor." +
+  var sol = "Every term contains the factor \\(" + gRaw + "\\). Dividing each term by \\(" + gRaw + "\\) leaves \\(" + u3PC(quo, "x") + "\\), whose terms share no further common factor and which does not factor further over the integers, so the greatest common factor step is the whole factorization." +
     u3Alg([polyRaw + " &= " + keyRaw]) +
     "In factored form, the polynomial is <b>" + u3M(keyRaw) + "</b>.";
   return mcq(prompt, u3M(keyRaw), shuffle(cands).slice(0, 3), sol,
