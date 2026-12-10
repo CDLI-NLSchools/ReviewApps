@@ -400,7 +400,8 @@ function composeUnit3WithBimodal(dom) {
     ok(/Section A: 6 marks\. Section B: \d+ marks\. Total: \d+ marks\./.test(paper)
       && !/blueprint|tables of specifications as closely/.test(paper),
       "F: the paper footer is plain totals with no blueprint claim");
-    ok(/Table of Specifications/.test(paper), "F: the table of specifications stays on the local paper");
+    ok(!/Table of Specifications/.test(paper) && /Table of Specifications/.test(d.getElementById("sheetPrev").innerHTML),
+      "F: the table of specifications is off the student paper and with the key (Jason, Dec 10, 2026)");
     ok(!/runs short of the full blueprint/.test(d.getElementById("session").textContent),
       "F: no short-of-blueprint warning in local mode");
     ok(ev(dom, "tPrintCodeBlock('exam')") === "" && d.getElementById("codeChk").checked,
@@ -411,21 +412,23 @@ function composeUnit3WithBimodal(dom) {
     ok(!/student links|set links/.test(d.getElementById("tExamPanel").textContent),
       "F: the local panel prose carries no student-link or set-link hint");
     ok(d.getElementById("editExamBtn").textContent === "Edit the assessment"
-      && /Print the assessment/.test(d.getElementById("printPaperBtn").textContent),
+      && /Student assessment \(PDF\)/.test(d.getElementById("printPaperBtn").textContent) && !!d.getElementById("printBothBtn"),
       "F: the paper row labels say assessment");
-    /* Toolbar DOM: one unconditional flip slot per question row. */
+    /* Toolbar DOM (Jason, Dec 10, 2026): the Choices toggle is
+       in the question body, so every menu is identical. */
     const rows = Array.from(d.querySelectorAll("#tExamPanel .tlist li"));
     ok(rows.length === 10, "F: the panel lists all 10 questions, saw " + rows.length);
     ok(rows.every((li) => {
-      const bar = li.querySelector(".tbtns");
-      const btns = Array.from(bar.querySelectorAll("button"));
-      return btns.length === 6 && btns[5].classList.contains("tflipSlot");
-    }), "F: every question toolbar holds six buttons with the flip slot last, flip or no flip");
-    const empties = Array.from(d.querySelectorAll("#tExamPanel .tflipEmpty"));
-    ok(empties.every((b) => b.disabled && !b.hasAttribute("data-tflip") && b.getAttribute("aria-hidden") === "true"),
-      "F: flip placeholders are disabled, aria-hidden and carry no data-tflip");
-    ok(/\.tlist \.tbtns\{display:flex;flex-wrap:wrap;gap:4px/.test(LOCAL) && /\.tflipEmpty\{visibility:hidden;\}/.test(LOCAL),
-      "F: the toolbar rows are flex with a gap and the empty slot is invisible");
+      const bars = Array.from(li.querySelectorAll(".tbtns"));
+      return bars.length === 2 && bars[0].querySelectorAll("button").length === 5
+        && bars[1].querySelectorAll("button").length === 4 && !li.querySelector(".tbtns [data-tflip]");
+    }), "F: every question toolbar holds the same five menu items plus the Move row, flip or no flip");
+    ok(d.querySelectorAll("#tExamPanel .tflipEmpty, #tExamPanel .tflipSlot").length === 0,
+      "F: no flip placeholder or slot remains anywhere in the panel");
+    ok(Array.from(d.querySelectorAll("#tExamPanel [data-tflip]")).every((b) => !!b.closest(".tqprompt .tflipRow")),
+      "F: every Choices toggle sits in the question body");
+    ok(/\.tlist \.tbtns\{display:flex;flex-wrap:wrap;gap:4px/.test(LOCAL) && /\.tqprompt \.tflipRow\{margin:4px 0;\}/.test(LOCAL),
+      "F: the toolbar rows are flex with a gap and the body toggle has its own quiet row");
     ok(ev(dom, "(function(){var p=tCrPool();return p.length>0&&p.every(function(e){return tLocalNonMcCapable(e);})"
       + "&&p.some(function(e){return e.level<2||CR_MARKS[e.id]===undefined;});})()"),
       "F: the local Section B edit pool is widened past the blueprint CR pool, non-multiple-choice capable only");
@@ -449,8 +452,8 @@ function composeUnit3WithBimodal(dom) {
        the numeric or written counts in their stripped form. */
     ok(ev(dom, "(function(){for(var i=0;i<BANK.length;i++){var e=BANK[i];if(!bimodalClass(e))continue;"
       + "var t=tLocalStrippedTypes(e);var k=Object.keys(t)[0];if(!k)continue;"
-      + "return tLocalEligible(e,'mc',true)===false&&tLocalEligible(e,k,true)===true&&tLocalEligible(e,k,false)===false;}return false;})()"),
-      "F: a dual-form entry is multiple choice only with choices on, and its stripped type only with choices off");
+      + "return tLocalEligible(e,'mc',true)===false&&tLocalEligible(e,k,true)===true&&tLocalEligible(e,k,false)===true&&tLocalEligible(e,'mc',false)===true;}return false;})()"),
+      "F: a dual-form entry can serve either section with choices on (never both), and its stripped type only with choices off (Jason, Dec 10, 2026)");
     d.getElementById("bmIn").value = "off";
     setCounts(d, 4, 3, 3);
     d.getElementById("goExam").click();
@@ -587,10 +590,10 @@ function composeUnit3WithBimodal(dom) {
     const rows = Array.from(d.querySelectorAll("#tExamPanel .tlist li"));
     ok(rows.length > 0 && rows.every((li) => {
       const btns = Array.from(li.querySelector(".tbtns").querySelectorAll("button"));
-      return btns.length === 6 && btns[5].classList.contains("tflipSlot");
-    }), "I: the toolbar layout fix lands hosted too: six buttons, flip slot last, in single scope where every flip stands down");
+      return btns.length === 5 && !li.querySelector(".tbtns [data-tflip]");
+    }), "I: the body toggle lands hosted too: the same five menu items, in single scope where every flip stands down");
     ok(d.querySelectorAll("#tExamPanel [data-tflip]").length === 0,
-      "I: hosted single scope still offers no flip control, placeholders only");
+      "I: hosted single scope still offers no flip control at all, no placeholder either");
   }
 
   console.log("check-local-builder: " + pass + " passed, " + fail + " failed");

@@ -102,8 +102,7 @@
   .tlist .tid{color:#555;font-size:.85rem;}
   .tlist .tbtns{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:4px;}
   .tlist .tbtns button{margin:0;}
-  .tlist .tbtns .tflipSlot{min-width:7.5em;}
-  .tlist .tbtns .tflipEmpty{visibility:hidden;}
+  .tqprompt .tflipRow{margin:4px 0;}
   .tqstatus{display:block;margin-top:4px;font-weight:600;}
   .tqprompt{margin:4px 0 2px;}
   .tqprompt .opts{color:#333;font-size:.9rem;}
@@ -4513,13 +4512,12 @@ function tFlipDir(section,it){
   return q.type==="mc"?null:"on";
 }
 function tFlipHtml(section,it,i){
-  var d=tFlipDir(section,it);
-  /* Unconditional flip slot (Dec 10, 2026): a question with
-     no flip keeps an invisible disabled placeholder of the
-     same width, with no data-tflip, so the toolbar rows
-     hold still across questions and across a flip. */
-  if(!d)return '<button type="button" class="alt tflipSlot tflipEmpty" disabled aria-hidden="true" tabindex="-1">Choices off</button>';
-  return '<button type="button" class="alt tflipSlot" data-tflip="'+section+":"+i+'">'+(d==="off"?"Choices off":"Choices on")+"</button>";
+  var d=tFlipDir(section,it);if(!d)return "";
+  /* In the question body, after the stem and figure, before
+     the choices (Jason, Dec 10, 2026), never in the toolbar,
+     so every question menu is identical. No placeholder: a
+     question with no flip simply shows its choices. */
+  return '<div class="tflipRow"><button type="button" class="alt" data-tflip="'+section+":"+i+'">'+(d==="off"?"Choices off":"Choices on")+"</button></div>";
 }
 /* Dual-form select all (builder restructure, Nov 20, 2026):
    the Dual-form questions control at the Advanced tools door
@@ -5311,7 +5309,7 @@ function tApplySetTitle(kind){
 }
 function tRestoreTitle(){
   _fileKind=null;_fileBase="";
-  document.title=(window.__COURSE&&window.__COURSE.title)?window.__COURSE.title:"Review Apps";
+  document.title=window.__LOCAL_COURSE?(((window.__COURSE&&window.__COURSE.shortName)||"Course")+" - CDLI Assessment Builder"):((window.__COURSE&&window.__COURSE.title)?window.__COURSE.title:"Review Apps");
 }
 function tSetValue(){
   if(!T)return "";
@@ -5517,10 +5515,19 @@ function applyLocalBuilderFace(){
    type is capped at the distinct entries eligible for it, so a
    thin pool can never repeat a question or substitute another
    type: the shortfall is reported on screen instead, never on
-   the student paper. Dual-form entries follow the dual-form
-   setting: choices on, they are multiple choice only; choices
-   off, they serve the numeric or written count their stripped
-   form deals as. Inside the counts, the course level mix still
+   the student paper. Dual-form entries (Jason, Dec 10, 2026,
+   the written-thin fix): with choices on, a dual-form entry can
+   fill multiple choice OR serve the numeric or written count
+   its stripped form deals as, never both in one assessment, so
+   written is not starved by the strict rule this replaced (the
+   Math 9 sample, all units, had 3 written eligible under it).
+   With choices off the direction is deliberately not symmetric:
+   choices off is the teacher saying no choices on dual-form
+   questions, so they serve Section B only, as before. Types
+   deal scarce first: by eligible pool size divided by the count
+   asked, smallest ratio first, written then numeric then
+   multiple choice on a tie, so a thin type picks before a deep
+   one takes the shared dual-form entries. Inside the counts, the course level mix still
    guides the draw (the teacher's counts always win), and a
    selected indicator is floored into the assessment where an
    eligible entry and a slot remain. Every slot is frozen
@@ -5534,6 +5541,11 @@ function tLocalBuilderFace2(){
   if(!window.__LOCAL_COURSE)return;
   state.testSel=null;
   tLocalHide($("faceCard"));
+  /* The tool's own name in the course view too (Jason, Dec 10,
+     2026): logo already stands at the top of #app, the heading
+     is the CDLI Assessment Builder, and the subtitle below keeps
+     naming the course whose bank is open. */
+  var at=$("appTitle");if(at)at.textContent=L9("CDLI Assessment Builder","Créateur d'évaluations du CDLI");
   var bb=$("builderBox");
   if(bb){
     if(!bb.dataset.localOpened){bb.dataset.localOpened="1";bb.open=true;}
@@ -5571,8 +5583,8 @@ function tLocalBuilderFace2(){
   });
   box.appendChild(counts);
   var hint=document.createElement("p");hint.className="hint";hint.id="localCountsHint";
-  hint.textContent=L9("The counts are numbers of questions, not marks. Multiple choice questions go in Section A at 1 mark each. Numeric and written questions go in Section B at the marks the bank gives them (2 marks when the bank gives none). Dual-form questions follow the Dual-form questions setting: with answer choices on they count as multiple choice, and with choices off they count as numeric or written. You can edit every question after the assessment is made.",
-    "Les nombres sont des nombres de questions, pas des points. Les questions à choix multiple vont dans la section A, à 1 point chacune. Les questions numériques et à réponse écrite vont dans la section B, aux points que la banque leur donne (2 points quand la banque n'en donne pas). Les questions à double forme suivent le réglage des questions à double forme : avec les choix de réponse activés, elles comptent comme des choix multiples, et avec les choix désactivés, elles comptent comme numériques ou écrites. Tu peux modifier chaque question après la création de l'évaluation.");
+  hint.textContent=L9("The counts are numbers of questions, not marks. Multiple choice questions go in Section A at 1 mark each. Numeric and written questions go in Section B at the marks the bank gives them (2 marks when the bank gives none). Questions that can go either way, with answer choices or without, can fill the multiple choice count or be used as numeric or written questions, never both in one assessment. With the Dual-form questions setting at choices off, they are used only without choices, as numeric or written. You can edit every question after the assessment is made.",
+    "Les nombres sont des nombres de questions, pas des points. Les questions à choix multiple vont dans la section A, à 1 point chacune. Les questions numériques et à réponse écrite vont dans la section B, aux points que la banque leur donne (2 points quand la banque n'en donne pas). Les questions qui peuvent aller dans les deux sens, avec ou sans choix de réponse, peuvent remplir le nombre de choix multiples ou servir de questions numériques ou écrites, jamais les deux dans une même évaluation. Quand le réglage des questions à double forme est sans les choix, elles servent seulement sans choix, comme numériques ou écrites. Tu peux modifier chaque question après la création de l'évaluation.");
   box.appendChild(hint);
   var ws=document.createElement("div");ws.className="adv";
   ["wsMcIn","wsCrIn"].forEach(function(id){
@@ -5602,7 +5614,7 @@ function tLocalStrippedTypes(e){
 function tLocalEligible(e,type,choicesOff){
   var bm=!!bimodalClass(e);
   if(type==="mc")return !(bm&&choicesOff)&&!!probeTypeSet(e).mc;
-  if(bm)return choicesOff&&!!tLocalStrippedTypes(e)[type];
+  if(bm)return !!tLocalStrippedTypes(e)[type];  /* choices on or off: a dual-form entry not dealt into Section A serves Section B stripped (Dec 10, 2026); used{} keeps it to one slot */
   return !!probeTypeSet(e)[type];
 }
 function tLocalNonMcCapable(e){
@@ -5678,7 +5690,15 @@ function startLocalAssessment(){
   if(!pool.length){tLocalRefuse(L9("No questions match that selection. Add a unit or clear the indicator filter, then make the assessment again.","Aucune question ne correspond à cette sélection. Ajoute une unité ou efface le filtre des indicateurs, puis refais l'évaluation."));return;}
   var salt=tSalt(),avoid={},used={},covered={};
   var dealt={mc:[],num:[],text:[]},report={};
-  ["mc","num","text"].forEach(function(type){
+  /* Scarce first (Dec 10, 2026): eligible pool per question
+     asked, smallest ratio deals first; ties go written, numeric,
+     multiple choice. A type asked for zero still reports. */
+  var dealOrder=["text","num","mc"].filter(function(t){return want[t]>0;}).sort(function(a,b){
+    var ra=pool.filter(function(e){return tLocalEligible(e,a,choicesOff);}).length/want[a];
+    var rb=pool.filter(function(e){return tLocalEligible(e,b,choicesOff);}).length/want[b];
+    return ra-rb;
+  }).concat(["mc","num","text"].filter(function(t){return !(want[t]>0);}));
+  dealOrder.forEach(function(type){
     var eligible=pool.filter(function(e){return !used[e.id]&&tLocalEligible(e,type,choicesOff);});
     var n=Math.min(want[type],eligible.length);
     /* Preference order for this type: indicator floors first,
@@ -5767,6 +5787,54 @@ function startLocalAssessment(){
   tPrintFreezeStart("exam");
   renderExam();
   var sb2=$("session");if(sb2)sb2.scrollIntoView({behavior:scrollBehavior()});
+}
+
+/* Three documents, clearly named (Jason, Dec 10, 2026). A local
+   assessment prints three ways: the student assessment only, the
+   student assessment with the answer key after it, and the answer
+   key only. The table of specifications rides with the key, never
+   on the student paper (the render puts it there in local mode).
+   Each route sets the document title before printing, because the
+   title is the filename the print dialog suggests for Save as PDF:
+   "<title> - Student", "<title> - Student and Answer Key",
+   "<title> - Answer Key". The registry description is the title
+   where one exists; otherwise the set file name (course,
+   Assessment, scope) plus the date. Filesystem-safe through
+   tFileSafe, and the page title comes back after printing. The
+   parts come from the preview where it stands, so free text edits
+   print exactly as shown; the key keeps its page break in the
+   combined document and drops it standing alone, so no blank
+   first page. */
+function tLocalDocBase(state){
+  var t=state&&state.__lregTitle;
+  if(t)return tFileSafe(String(t));
+  var n=(typeof tSetFileName==="function")?tSetFileName():"";
+  if(!n)n=(window.__COURSE?window.__COURSE.shortName:"Course")+" "+L9("Assessment","Évaluation");
+  var d=new Date(),p=function(x){return (x<10?"0":"")+x;};
+  return tFileSafe(n+" - "+d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()));
+}
+function tLocalDocName(state,which){
+  var suf={student:L9("Student","Élève"),both:L9("Student and Answer Key","Élève et corrigé"),key:L9("Answer Key","Corrigé")}[which]||which;
+  return tFileSafe(tLocalDocBase(state)+" - "+suf);
+}
+function tLocalPrintDoc(which,paper,key,state){
+  var pp=(typeof previewParts==="function")?previewParts():null;
+  var p=pp?pp.paper:paper;
+  var k=pp?pp.key:('<div class="keybreak">'+key+'</div>');
+  var html=which==="student"?p
+    :which==="both"?p+k
+    :k.replace('<div class="keybreak">','<div>');
+  var pa=$("printArea");pa.innerHTML=html;
+  if(!pp)typesetMath(pa);
+  /* Restore to the set title, not whatever title stood when the
+     button was clicked: three quick prints would otherwise hand
+     each other their document titles to restore. */
+  var oldTitle=((typeof tSetFileName==="function"&&tSetFileName())||(window.__COURSE&&window.__COURSE.title)||"CDLI Assessment Builder"),done=false;
+  document.title=tLocalDocName(state,which);
+  function restore(){if(done)return;done=true;document.title=oldTitle;window.removeEventListener("afterprint",restore);}
+  window.addEventListener("afterprint",restore);
+  window.print();
+  setTimeout(restore,1000);
 }
 function tLinkCodeFor(url){
   if(tNoMint())return "";
@@ -6505,9 +6573,10 @@ function tQStatus(key,msg){var s=document.querySelector('[data-tqstatus="'+key+'
    panels listed only metadata (type, unit, level, entry id), so the
    teacher could not see which question the controls belonged to
    (Jason, Nov 11, 2026, from his phone screenshot of the sheet panel). */
-function tQPromptHtml(q){
+function tQPromptHtml(q,mid){
   var h='<div class="tqprompt"><div class="prompt">'+stepHTML(q.prompt)+'</div>';
   if(q.figure)h+='<div class="fig">'+q.figure+'</div>';
+  if(mid)h+=mid;
   if(q.type==="mc"&&q.options)h+='<div class="opts">'+q.options.map(function(o,oi){return '<div><b>'+"ABCD"[oi]+'.</b> '+(typeof o==="string"?o:o.t)+'</div>';}).join("")+'</div>';
   return h+'</div>';
 }
@@ -6633,7 +6702,7 @@ function tExamPanelHtml(){
   var ex=examState.ex;
   function row(section,it,i){
     var q=it.q,e=q._entry;var av=tBtnAvail(e,q);
-    return '<li><b>'+(section==="sr"?"A":"B")+(i+1)+".</b> Unit "+e.unit+" \u00B7 "+e.indicators.join(", ")+" \u00B7 Level "+e.level+(section==="cr"?(" \u00B7 "+it.marks+" marks"):"")+' <span class="tid">'+e.id+'</span><div class="tbtns"><button type="button" class="alt" data-tnew="'+section+":"+i+'"'+(av.nn?"":" disabled")+'>New numbers</button><button type="button" class="alt" data-tver="'+section+":"+i+'"'+(av.ver?"":" disabled")+'>Another version</button><button type="button" class="alt" data-tswap="'+section+":"+i+'">Replace (random)</button><button type="button" class="alt" data-tpick="'+section+":"+i+'">Pick from bank</button><button type="button" class="alt" data-trem="'+section+":"+i+'">Remove</button>'+tFlipHtml(section,it,i)+'</div><div class="tbtns">'+tMoveHtml(section+":"+i,i,section==="sr"?ex.srItems.length:ex.crItems.length)+'</div>'+tQPromptHtml(q)+'<span class="hint tqstatus" data-tqstatus="'+section+":"+i+'" role="status"></span></li>';
+    return '<li><b>'+(section==="sr"?"A":"B")+(i+1)+".</b> Unit "+e.unit+" \u00B7 "+e.indicators.join(", ")+" \u00B7 Level "+e.level+(section==="cr"?(" \u00B7 "+it.marks+" marks"):"")+' <span class="tid">'+e.id+'</span><div class="tbtns"><button type="button" class="alt" data-tnew="'+section+":"+i+'"'+(av.nn?"":" disabled")+'>New numbers</button><button type="button" class="alt" data-tver="'+section+":"+i+'"'+(av.ver?"":" disabled")+'>Another version</button><button type="button" class="alt" data-tswap="'+section+":"+i+'">Replace (random)</button><button type="button" class="alt" data-tpick="'+section+":"+i+'">Pick from bank</button><button type="button" class="alt" data-trem="'+section+":"+i+'">Remove</button></div><div class="tbtns">'+tMoveHtml(section+":"+i,i,section==="sr"?ex.srItems.length:ex.crItems.length)+'</div>'+tQPromptHtml(q,tFlipHtml(section,it,i))+'<span class="hint tqstatus" data-tqstatus="'+section+":"+i+'" role="status"></span></li>';
   }
   return '<div class="tpanel" id="tExamPanel"><b>Teacher tools: edit this paper</b>'
    +(window.__LOCAL_COURSE?'<p class="hint">Changes update the assessment, the answer key and the totals at once. These controls and the free text editor (Edit the assessment) are alternatives: once free text editing is on, the question controls and the Brightspace download pause for this assessment, because they work from the question set rather than edited text. Print and Word below always use the assessment exactly as shown.</p>':'<p class="hint">Changes update the paper, the answer key and the totals at once. These controls and the free text editor (Edit the exam) are alternatives: once free text editing is on, the question controls, set links and the Brightspace download pause for this paper, because they work from the question set rather than edited text. Print, Word and Copy below always use the paper exactly as shown.</p>')
@@ -8802,12 +8871,12 @@ function renderExam(){
   if(!window.__LOCAL_COURSE||ex.srItems.length)key+='<h2 style="font-size:1.05rem;">'+L9("Appendix: Section A worked solutions","Annexe : solutions détaillées de la section A")+'</h2><div class="solAppendix">';
   ex.srItems.forEach(function(it,ix){var q=it.q;key+='<div class="solp"><div class="qline"><b>'+(ix+1)+'.</b> <b>('+"ABCD"[q.correct]+')</b> '+stepHTML(q.solution)+'</div></div>';});
   if(!window.__LOCAL_COURSE||ex.srItems.length)key+='</div>';
-  paper+=specsTableHtml(ex);
+  if(window.__LOCAL_COURSE)key+=specsTableHtml(ex);else paper+=specsTableHtml(ex);
   $("printArea").innerHTML=paper;
   $("session").innerHTML='<div class="card"><p>'+(window.__LOCAL_COURSE?tLocalExamReady(ex,lv):(FR9?("Ton "+(single?"test de pratique":"examen de pratique")+" est prêt : "+ex.srItems.length+" questions à réponses choisies et "+ex.crItems.length+" questions à réponses construites, "+lv.total+" points au total. La copie d'examen et le corrigé s'impriment séparément."):("Your "+(single?"practice test":"practice exam")+" is ready: "+ex.srItems.length+" selected-response questions and "+ex.crItems.length+" constructed-response questions, "+lv.total+" marks in total. The exam paper and the answer key print separately.")))+'</p>'
     +(window.__LOCAL_COURSE?tLocalExamNoticeHtml(lv):((T&&T.edited)?'<p class="thinNote">You edited this paper: it now has '+lv.sr+' selected-response marks and '+lv.cr+' constructed-response marks, '+lv.total+' marks in total. The paper, the answer key and the totals all follow the edited set.</p>':((examState.testScope?ex.short:(ex.short||examShortNow(ex)))?'<p class="thinNote">'+(examState.testScope?testShortLine(ex):L9("Heads up: the bank could not fill every exam slot for this selection yet, so this paper runs short of the full blueprint.","Attention : la banque n'a pas encore pu remplir toutes les places de l'examen pour cette sélection, alors cette copie est plus courte que le plan complet."))+'</p>':"")))
     +tExamPanelHtml()
-    +'<div class="row">'+(TEACHER?'<button type="button" id="editExamBtn">'+(window.__LOCAL_COURSE?"Edit the assessment":"Edit the exam")+'</button>':"")+'<button type="button" id="printPaperBtn">'+(window.__LOCAL_COURSE?L9("Print the assessment","Imprimer l'évaluation"):L9("Print the exam paper","Imprimer la copie d'examen"))+'</button><button type="button" id="printKeyBtn" class="sec">'+L9("Print the answer key","Imprimer le corrigé")+'</button><button type="button" id="wordBtn" class="sec">'+L9("Download Word file","Télécharger le fichier Word")+'</button>'+(window.__LOCAL_COURSE?"":'<button type="button" id="copyDocsBtn" class="sec">'+L9("Copy for Google Docs","Copier pour Google Docs")+'</button>')+'</div>'
+    +'<div class="row">'+(TEACHER?'<button type="button" id="editExamBtn">'+(window.__LOCAL_COURSE?"Edit the assessment":"Edit the exam")+'</button>':"")+'<button type="button" id="printPaperBtn">'+(window.__LOCAL_COURSE?L9("Student assessment (PDF)","Évaluation de l'élève (PDF)"):L9("Print the exam paper","Imprimer la copie d'examen"))+'</button>'+(window.__LOCAL_COURSE?'<button type="button" id="printBothBtn" class="sec">'+L9("Student and answer key (PDF)","Élève et corrigé (PDF)")+'</button>':"")+'<button type="button" id="printKeyBtn" class="sec">'+(window.__LOCAL_COURSE?L9("Answer key (PDF)","Corrigé (PDF)"):L9("Print the answer key","Imprimer le corrigé"))+'</button><button type="button" id="wordBtn" class="sec">'+L9("Download Word file","Télécharger le fichier Word")+'</button>'+(window.__LOCAL_COURSE?"":'<button type="button" id="copyDocsBtn" class="sec">'+L9("Copy for Google Docs","Copier pour Google Docs")+'</button>')+'</div>'
     +(window.__LOCAL_COURSE?'<p class="hint" id="editHint" hidden>Editing is on: click any text in the assessment below and type to change it, or delete a question you do not want. Drag the bar at the bottom of a Section B answer box to make that box taller or shorter. What you see is what prints.</p>':'<p class="hint" id="editHint" hidden>Editing is on: click any text in the exam below and type to change it, or delete a question you do not want. Drag the bar at the bottom of a Section B answer box to make that box taller or shorter. What you see is what prints and what copies.</p>')
     +'<p class="hint" id="copyStatus" role="status"></p>'
     +'<div class="sheetPrev" id="sheetPrev">'+paper+'<div class="keybreak">'+key+'</div></div></div>';
@@ -8820,8 +8889,14 @@ function renderExam(){
   });
   $("wordBtn").addEventListener("click",function(){downloadWordFile($("copyStatus"));});
   var _cdb=$("copyDocsBtn");if(_cdb)_cdb.addEventListener("click",function(){copyFrom($("sheetPrev"),"docs",$("copyStatus"));});
+  if(window.__LOCAL_COURSE){
+    $("printPaperBtn").addEventListener("click",function(){tLocalPrintDoc("student",paper,key,examState);});
+    $("printBothBtn").addEventListener("click",function(){tLocalPrintDoc("both",paper,key,examState);});
+    $("printKeyBtn").addEventListener("click",function(){tLocalPrintDoc("key",paper,key,examState);});
+  }else{
   $("printPaperBtn").addEventListener("click",function(){var pp=previewParts();if(pp){$("printArea").innerHTML=pp.paper;}else{$("printArea").innerHTML=paper;typesetMath($("printArea"));}window.print();});
   $("printKeyBtn").addEventListener("click",function(){var pp=previewParts();if(pp){$("printArea").innerHTML=pp.key;}else{$("printArea").innerHTML=key;typesetMath($("printArea"));}window.print();});
+  }
   tApplySetTitle(single?"test":"exam");
   tWireExam();
   resumeAfterRender("exam");
@@ -9815,7 +9890,7 @@ function exportGame(kind,items,statusEl,leftOutOverride){
    PNG files at the package root and referenced by bare filename, the
    questiondb image convention; if a rasterization fails the SVG markup
    is embedded inline instead and counted in the status line. */
-var BS_QUIZ_FILE="quiz_d2l_"+(window.__COURSE?window.__COURSE.storagePrefix.toUpperCase():"APP")+"BS.xml",BS_QUIZ_TITLE=(window.__COURSE?((window.__COURSE.appName)||(window.__COURSE.shortName+" Review")):"Review Apps")+": Practice Set",BS_APP_NAME=(window.__COURSE?((window.__COURSE.appName)||(window.__COURSE.shortName+" Review")):"Review Apps");
+var BS_QUIZ_FILE="quiz_d2l_"+(window.__COURSE?window.__COURSE.storagePrefix.toUpperCase():"APP")+"BS.xml",BS_QUIZ_TITLE=window.__LOCAL_COURSE?(((window.__COURSE&&window.__COURSE.shortName)||"Course")+": Assessment"):((window.__COURSE?((window.__COURSE.appName)||(window.__COURSE.shortName+" Review")):"Review Apps")+": Practice Set"),BS_APP_NAME=window.__LOCAL_COURSE?"CDLI Assessment Builder":(window.__COURSE?((window.__COURSE.appName)||(window.__COURSE.shortName+" Review")):"Review Apps");
 function exportStampFile(d){function p2(n){return (n<10?"0":"")+n;}return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())+" "+p2(d.getHours())+p2(d.getMinutes());}
 function exportStampTitle(d){var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];var h=d.getHours(),ap=h<12?"AM":"PM";h=h%12;if(h===0)h=12;var m=d.getMinutes();return M[d.getMonth()]+" "+d.getDate()+", "+d.getFullYear()+", "+h+":"+(m<10?"0":"")+m+" "+ap;}
 var BS_DL_STAMP="";

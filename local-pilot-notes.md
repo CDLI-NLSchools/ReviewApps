@@ -790,3 +790,49 @@ grade item and arrives inactive, as the hosted export always has;
 and a written count can still come up thin with choices on, when a
 bank's written work mostly lives in dual-form entries, which the
 on-screen shortfall note says plainly.
+
+## Choices in the body, and one clear folder door (December 10, 2026)
+
+Jason's screenshot the same day showed the unconditional flip slot
+above still wrecking the rows: a bimodal question wrapped Choices
+off onto its own row, and a non-bimodal question carried a visible
+empty gap where the invisible placeholder sat. His ruling, and the
+fix: the Choices off/on button lives in the question body, after
+the stem and any figure belonging to it, before the answer
+choices, and in the same spot with choices off, so every question
+menu is identical (New numbers, Another version, Replace (random),
+Pick from bank, Remove, then the Move row), no slot and no
+placeholder. The editor is shared, so hosted and local moved
+together; flip behaviour, stand-down rules, section movement, the
+local scroll-to-and-flash and registry payloads are untouched, and
+the button never reaches the printed paper, the Word download or a
+Brightspace package, which are built from the questions, never the
+teacher panel. Checked by tests/check-choices-body.js.
+
+The folder buttons got the same treatment. Jason: designed on
+Chrome, and teachers can use other browsers at their discretion.
+Choose bank folder is the one clear primary button where folder
+access exists (Chrome, and Edge the same way), with a plain note
+under it and the file picker as a quiet secondary button, its
+limits said out loud: it asks for the folder on every visit and
+cannot write saves back into it. In a browser without folder
+access the file picker is the only door and is presented clearly,
+with the same honest note, never buried.
+
+## Specs with the key, three documents, written-thin dealer (December 10, 2026)
+
+Jason: "The table of Spec should only appear with the teacher answer key. Ideally, when teachers create the assignment, they'd be able to get three different documents easily, the student pdf, the pdf with student assessment and the answer key, and the pdf with just the answer key, all clearly labelled differently in the file name." Then the written-thin fix, same pass.
+
+- Local mode: the table of specifications renders at the end of the answer key, never on the student paper. Hosted was not changed and is flagged: the hosted student exam paper still prints the table at its end; one shared line (`if(window.__LOCAL_COURSE)key+=...;else paper+=...`), easy to move on Jason's word.
+- The local assessment row carries three buttons: "Student assessment (PDF)", "Student and answer key (PDF)", "Answer key (PDF)". Each is the print route (Save as PDF in the dialog) with the document title set first, so the suggested filename is "<title> - Student", "<title> - Student and Answer Key" or "<title> - Answer Key". Title is the registry description where one exists, otherwise course, Assessment, scope and date (for example "Math 9 Local Assessment - Units 1-9 - 2026-12-10 - Answer Key"), filesystem-safe. The page title comes back after printing, including after three quick prints. Parts come from the preview, so free text edits print as shown. The key keeps its page break in the combined document and drops it alone (no blank first page; the old local key print carried the break). The key stands alone: title, scope, total marks, Section A letter grid in the student layout, worked solutions, appendix, table of specifications, no Name or Date lines. Word is unchanged: the whole preview, student paper and key together, under the set file name; no three-way Word choice was built.
+- Dealer: with choices on, a dual-form entry can fill multiple choice or serve numeric or written stripped, never both (the used-entry guard). Choices off is deliberately not symmetric: choices off means no choices on dual-form questions, so they serve Section B only. Types deal scarce first, by eligible pool divided by count asked, smallest ratio first, written then numeric then multiple choice on a tie. Hint reworded plainly. Math 9 sample, all units, choices on: strict rule 158 multiple choice / 82 numeric / 3 written eligible; new rule 158 / 117 / 97. Default 10/2/3 exact 12 of 12 deals, no duplicates; thin Unit 6 (8/12/5, shared dual-form) 4/2/3 exact 8 of 8, and written asking 4 of 5 fills exactly beside multiple choice 4 of 8. Impossible counts keep the honest shortfall note.
+- Rendered proof (headless Chromium, real 10/2/3 deal with one item flipped off, figures aboard): student 6 pages, no specs table, answer block and Name/Date intact; combined 8 pages, key starting on its own page 7, specs present once; key 3 pages, specs present, no Name/Date. PDF titles carry the three distinct names. Gate: tests/check-local-documents.js.
+
+## CDLI Assessment Builder name, landing, and local What's new (December 10, 2026)
+
+Jason: "The CDLI logo should return to the top. This one shouldn't be called Review Apps... Let's call it something like CDLI Assessment Builder, with the sub-heading of Review Apps Style Question Banks for Summative Assessments." Then: "Have the what's new and light mode buttons there too... everything else on the Review Apps page, like the course picker and accordion on the bottom can probably go, right?" Then a What's new feature for local.
+
+- Landing order now: CDLI logo, "CDLI Assessment Builder", subheading "Review Apps Style Question Banks for Summative Assessments" (his words exactly, title case as given, matching the hosted tagline's title case), What's new, Français and the theme button in the same header row, the anonymous counts line, then the Local bank folder card. Hidden below it, not deleted (the shared picker script wires and re-labels them): the hosted course picker card, the printed-sheet code card, and the About the Review Apps accordion. Nothing a local teacher needs was in them; the folder card carries its own set code box and manifest helper. The tagline drops its id in local mode so a language toggle cannot write the hosted tagline back. Français works: it sets the landing language the folder card and What's new are built in, though the already-built card does not re-translate until reload, which is how the card always behaved.
+- Course view: logo already first, heading is the CDLI Assessment Builder, subtitle still names the open bank. Tab titles: "CDLI Assessment Builder" on the landing, "<course> - CDLI Assessment Builder" in a course. Brightspace packages from local banks name the CDLI Assessment Builder and an Assessment, not a Review practice set. Print and PDF titles carried no Review Apps name already. Display naming only: no file, address, storage key or registry format changed; local.html stays local.html.
+- Anonymous counts line kept, with a flag: local pages do send the anonymous page count and feature events, but a local course id is not in the hosted registry, so which local course is used is never counted. The line's "which courses and features are used" is therefore broader than local reality. Jason's call whether local should be silent, or the line reworded.
+- Local What's new: the hosted button was only a link to the GitHub releases page, no panel to reuse, so local gets a card under the header with its own entries and its own seen key (raLocalWhatsNewSeen), a dot until the latest entry is opened. Entries live in snippets/localfolder.js.txt as LF_WHATS_NEW, seeded with December 10 and December 9, 2026 as actually shipped. Convention: any change a local teacher would notice adds a dated plain-words line there, newest first, and bumps LF_WN_LATEST. Hosted What's new unchanged.

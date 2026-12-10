@@ -6584,6 +6584,80 @@ rep('        cells+=\'<w:tc><w:tcPr><w:tcW w:w="0" w:type="auto"/></w:tcPr>\'+in
 rep('    return \'<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/>\'+_bdr+\'</w:tblPr>\'+rowsXml+"</w:tbl>";\n',
     '    /* Real widths for the answer grid: an all-auto table with no\n       grid collapses to its first column in some readers, which\n       the ruled tables have always risked and a student answer\n       sheet must not. Five fixed columns, as printed. */\n    if(dHas(tbl,"mcAnsGrid"))return \'<w:tbl><w:tblPr><w:tblW w:w="9000" w:type="dxa"/>\'+_bdr+\'<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>\'+[0,1,2,3,4].map(function(){return \'<w:gridCol w:w="1800"/>\';}).join("")+\'</w:tblGrid>\'+rowsXml+"</w:tbl>";\n    return \'<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/>\'+_bdr+\'</w:tblPr>\'+rowsXml+"</w:tbl>";\n', count=1)  # Word answer grid: fixed five-column grid, never a collapsed first column
 
+# ---------- Choices toggle in the question body (Jason, Dec 10, 2026) ----------
+# The unconditional toolbar flip slot shipped earlier today still
+# wrecked the rows in Jason's screenshot: a bimodal question wrapped
+# Choices off onto its own row and a non-bimodal question carried a
+# visible empty gap where the invisible placeholder sat. Jason's
+# ruling: the obvious place for that button is after the question
+# stem, before the choices, so the menu items stay the same for all
+# questions. The flip button and its placeholder leave the editor
+# toolbar entirely, every question's toolbar is identical (New
+# numbers, Another version, Replace (random), Pick from bank,
+# Remove, then the Move row), and tQPromptHtml takes an optional
+# middle block rendered after the stem and any figure belonging to
+# it, before the answer choices. The exam panel passes the flip
+# there, only where tFlipDir offers one; with choices off the same
+# spot holds Choices on, after the stem and figure, where the
+# written form shows nothing else in the editor. Flip behaviour is
+# untouched: same data-tflip wiring, section movement, local
+# scroll-to-and-flash, stand-down rules and registry payloads. The
+# button lives only in the teacher panel, which print hides with
+# the whole app, and paper, Word and Brightspace output are built
+# from the questions, never the panel. The editor is shared, so
+# hosted and local move together; no hosted flow puts anything
+# else between stem and choices in this panel.
+rep('  .tlist .tbtns .tflipSlot{min-width:7.5em;}\n  .tlist .tbtns .tflipEmpty{visibility:hidden;}',
+    '  .tqprompt .tflipRow{margin:4px 0;}', count=1)  # no toolbar flip slot; the toggle gets its own quiet row in the question body
+rep('function tFlipHtml(section,it,i){\n  var d=tFlipDir(section,it);\n  /* Unconditional flip slot (Dec 10, 2026): a question with\n     no flip keeps an invisible disabled placeholder of the\n     same width, with no data-tflip, so the toolbar rows\n     hold still across questions and across a flip. */\n  if(!d)return \'<button type="button" class="alt tflipSlot tflipEmpty" disabled aria-hidden="true" tabindex="-1">Choices off</button>\';\n  return \'<button type="button" class="alt tflipSlot" data-tflip="\'+section+":"+i+\'">\'+(d==="off"?"Choices off":"Choices on")+"</button>";\n}',
+    'function tFlipHtml(section,it,i){\n  var d=tFlipDir(section,it);if(!d)return "";\n  /* In the question body, after the stem and figure, before\n     the choices (Jason, Dec 10, 2026), never in the toolbar,\n     so every question menu is identical. No placeholder: a\n     question with no flip simply shows its choices. */\n  return \'<div class="tflipRow"><button type="button" class="alt" data-tflip="\'+section+":"+i+\'">\'+(d==="off"?"Choices off":"Choices on")+"</button></div>";\n}', count=1)  # the flip toggle leaves the toolbar for the question body
+rep('function tQPromptHtml(q){\n  var h=\'<div class="tqprompt"><div class="prompt">\'+stepHTML(q.prompt)+\'</div>\';\n  if(q.figure)h+=\'<div class="fig">\'+q.figure+\'</div>\';\n',
+    'function tQPromptHtml(q,mid){\n  var h=\'<div class="tqprompt"><div class="prompt">\'+stepHTML(q.prompt)+\'</div>\';\n  if(q.figure)h+=\'<div class="fig">\'+q.figure+\'</div>\';\n  if(mid)h+=mid;\n', count=1)  # optional middle block after stem and figure, before the choices
+rep('data-trem="\'+section+":"+i+\'">Remove</button>\'+tFlipHtml(section,it,i)+\'</div><div class="tbtns">\'+tMoveHtml(section+":"+i,i,section==="sr"?ex.srItems.length:ex.crItems.length)+\'</div>\'+tQPromptHtml(q)',
+    'data-trem="\'+section+":"+i+\'">Remove</button></div><div class="tbtns">\'+tMoveHtml(section+":"+i,i,section==="sr"?ex.srItems.length:ex.crItems.length)+\'</div>\'+tQPromptHtml(q,tFlipHtml(section,it,i))', count=1)  # exam row: identical toolbar for all, flip passed into the question body
+
+# ---------- Specs with the key, three documents (Jason, Dec 10, 2026) ----------
+# "The table of Spec should only appear with the teacher answer
+# key. Ideally, when teachers create the assignment, they'd be
+# able to get three different documents easily, the student pdf,
+# the pdf with student assessment and the answer key, and the pdf
+# with just the answer key, all clearly labelled differently in
+# the file name." Local mode is the commission: the specs table
+# moves from the student paper to the end of the answer key, so
+# both key-bearing documents carry it and the student document
+# never does. Hosted is untouched and flagged in the report: the
+# hosted student paper still prints the table at its end, one
+# shared line with the local branch beside it, easy to move on
+# Jason's word. The local exam row gains the combined button
+# between the two that existed, all three labelled as the PDF
+# they save, and tLocalPrintDoc (snippets/localassessment.js.txt)
+# sets the distinct document title, keeps the key's page break in
+# the combined document, drops it for the key alone, and restores
+# the page title. Word keeps working as it did: the whole preview,
+# student paper and key together, under the set file name.
+rep('  paper+=specsTableHtml(ex);\n',
+    '  if(window.__LOCAL_COURSE)key+=specsTableHtml(ex);else paper+=specsTableHtml(ex);\n', count=1)  # local: the table of specifications rides with the teacher key, never the student paper
+rep('\'<button type="button" id="printPaperBtn">\'+(window.__LOCAL_COURSE?L9("Print the assessment","Imprimer l\'évaluation"):L9("Print the exam paper","Imprimer la copie d\'examen"))+\'</button><button type="button" id="printKeyBtn" class="sec">\'+L9("Print the answer key","Imprimer le corrigé")+\'</button>',
+    '\'<button type="button" id="printPaperBtn">\'+(window.__LOCAL_COURSE?L9("Student assessment (PDF)","Évaluation de l\'élève (PDF)"):L9("Print the exam paper","Imprimer la copie d\'examen"))+\'</button>\'+(window.__LOCAL_COURSE?\'<button type="button" id="printBothBtn" class="sec">\'+L9("Student and answer key (PDF)","Élève et corrigé (PDF)")+\'</button>\':"")+\'<button type="button" id="printKeyBtn" class="sec">\'+(window.__LOCAL_COURSE?L9("Answer key (PDF)","Corrigé (PDF)"):L9("Print the answer key","Imprimer le corrigé"))+\'</button>', count=1)  # local: three clearly labelled documents in the exam row
+rep('  $("printPaperBtn").addEventListener("click",function(){var pp=previewParts();if(pp){$("printArea").innerHTML=pp.paper;}else{$("printArea").innerHTML=paper;typesetMath($("printArea"));}window.print();});\n  $("printKeyBtn").addEventListener("click",function(){var pp=previewParts();if(pp){$("printArea").innerHTML=pp.key;}else{$("printArea").innerHTML=key;typesetMath($("printArea"));}window.print();});\n',
+    '  if(window.__LOCAL_COURSE){\n    $("printPaperBtn").addEventListener("click",function(){tLocalPrintDoc("student",paper,key,examState);});\n    $("printBothBtn").addEventListener("click",function(){tLocalPrintDoc("both",paper,key,examState);});\n    $("printKeyBtn").addEventListener("click",function(){tLocalPrintDoc("key",paper,key,examState);});\n  }else{\n  $("printPaperBtn").addEventListener("click",function(){var pp=previewParts();if(pp){$("printArea").innerHTML=pp.paper;}else{$("printArea").innerHTML=paper;typesetMath($("printArea"));}window.print();});\n  $("printKeyBtn").addEventListener("click",function(){var pp=previewParts();if(pp){$("printArea").innerHTML=pp.key;}else{$("printArea").innerHTML=key;typesetMath($("printArea"));}window.print();});\n  }\n', count=1)  # local print routes set distinct document titles; hosted handlers byte for byte
+
+# ---------- CDLI Assessment Builder naming (Jason, Dec 10, 2026) ----------
+# The landing and course heading live in the local snippets; these
+# two shared lines are the rest of the sweep. The tab title a local
+# course returns to names the course and the builder, never the
+# manifest's practice title. A Brightspace package from a local
+# bank calls itself an assessment from the CDLI Assessment Builder,
+# not a Review practice set (a registry description still wins in
+# bsQuizTitle). Hosted strings byte for byte. Print and the three
+# PDF titles already carry only the course and the assessment; the
+# printed code block, the one Review Apps line in print, is empty
+# in local mode. Display naming only.
+rep('  document.title=(window.__COURSE&&window.__COURSE.title)?window.__COURSE.title:"Review Apps";\n',
+    '  document.title=window.__LOCAL_COURSE?(((window.__COURSE&&window.__COURSE.shortName)||"Course")+" - CDLI Assessment Builder"):((window.__COURSE&&window.__COURSE.title)?window.__COURSE.title:"Review Apps");\n', count=1)  # local tab title returns to the builder, not the practice title
+rep('BS_QUIZ_TITLE=(window.__COURSE?((window.__COURSE.appName)||(window.__COURSE.shortName+" Review")):"Review Apps")+": Practice Set",BS_APP_NAME=(window.__COURSE?((window.__COURSE.appName)||(window.__COURSE.shortName+" Review")):"Review Apps");',
+    'BS_QUIZ_TITLE=window.__LOCAL_COURSE?(((window.__COURSE&&window.__COURSE.shortName)||"Course")+": Assessment"):((window.__COURSE?((window.__COURSE.appName)||(window.__COURSE.shortName+" Review")):"Review Apps")+": Practice Set"),BS_APP_NAME=window.__LOCAL_COURSE?"CDLI Assessment Builder":(window.__COURSE?((window.__COURSE.appName)||(window.__COURSE.shortName+" Review")):"Review Apps");', count=1)  # local Brightspace package names the builder and the assessment
+
 # ---------- em dash sweep (Jason's global rule: no em dashes anywhere) ----------
 # The chassis carries six UI strings with a \u2014 escape; convert them in the
 # built shell so the unified app ships clean. Label separators become colons,

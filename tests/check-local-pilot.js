@@ -502,7 +502,11 @@ function examSig(dom) {
     ok(await until(() => { const u = w.document.getElementById("lfUnlisted"); return u && !u.hidden; }), "notice: the selector shows the unlisted-files notice");
     ok(/bank-extra\.js/.test(w.document.getElementById("lfUnlisted").textContent) && /not in the manifest/.test(w.document.getElementById("lfUnlisted").textContent), "notice: the notice names the file and says it will not load");
     const pk = w.document.getElementById("coursePicker");
-    ok(pk.firstElementChild && pk.firstElementChild.id === "localCard", "landing: the bank selector card is the first thing on local.html");
+    ok(pk.firstElementChild && pk.firstElementChild.classList.contains("pklogo")
+      && pk.querySelector("h1").textContent === "CDLI Assessment Builder"
+      && Array.from(pk.children).filter((e) => !e.hidden && e.classList.contains("card")).length === 1
+      && Array.from(pk.children).filter((e) => !e.hidden && e.classList.contains("card"))[0].id === "localCard",
+      "landing: logo and CDLI Assessment Builder header first, the bank folder the only card standing (Jason, Dec 10, 2026)");
     ok(/bank-extra\.js/.test(w.document.getElementById("mhFiles").textContent), "helper: the file list shows the unlisted file");
     ev(dom, "window.__LOCAL_LOADER._mhSetCourses(" + JSON.stringify(working) + ")");
     ev(dom, "window.__LOCAL_LOADER._mhSave()");

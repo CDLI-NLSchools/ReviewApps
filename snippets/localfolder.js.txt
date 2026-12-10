@@ -538,6 +538,43 @@
     _mhSave:function(){if(mhSaveHook)mhSaveHook();}
   };
 
+
+  /* The CDLI Assessment Builder's own What's new (Jason, Dec 10,
+     2026: 'Could we create a "what's New" feature for local?').
+     The hosted button is only a link to the Review Apps releases
+     page, so there is no panel mechanism to reuse; local gets a
+     plain card under the header, its own seen key, and this list
+     as the one obvious place future local changes add an entry.
+     Convention: any change a local teacher would notice adds a
+     line here, newest first, dated, in plain words, and bumps
+     LF_WN_LATEST so the dot shows again. Only what shipped. */
+  var LF_WN_LATEST="2026-12-10";
+  var LF_WHATS_NEW=[
+    {date:"December 10, 2026",dateFr:"10 décembre 2026",items:[
+      ["A name and a cleaner front page: this is the CDLI Assessment Builder, the logo is back at the top, and the practice course list is gone. Your bank folder is the whole page.",
+       "Un nom et une page d'accueil plus propre : voici le Créateur d'évaluations du CDLI, le logo est de retour en haut, et la liste des cours de pratique a disparu. Votre dossier de banques est toute la page."],
+      ["Build an assessment by number of each question type: choose your units, set how many multiple choice, numeric and written questions you want, and the questions appear below, ready to edit. Nothing is selected for you by default.",
+       "Composez une évaluation par nombre de chaque type de question : choisissez vos unités, réglez combien de questions à choix multiple, numériques et écrites vous voulez, et les questions apparaissent ci-dessous, prêtes à modifier. Rien n'est sélectionné par défaut."],
+      ["Questions that can go either way, with answer choices or without, can now fill the multiple choice count or be used as numeric or written, never both, so written questions no longer run thin.",
+       "Les questions qui peuvent aller dans les deux sens, avec ou sans choix de réponse, peuvent maintenant remplir le nombre de choix multiples ou servir de questions numériques ou écrites, jamais les deux."],
+      ["The Choices off and Choices on button moved into the question itself, right after the question and before the choices, so every question's editing menu is the same.",
+       "Le bouton pour retirer ou remettre les choix est maintenant dans la question même, juste après la question et avant les choix, alors le menu de chaque question est le même."],
+      ["Three documents, clearly named: the student assessment, the student assessment with the answer key, and the answer key on its own. Each saves as a PDF under its own file name, and the table of specifications appears only with the answer key, never on the student paper.",
+       "Trois documents, clairement nommés : l'évaluation de l'élève, l'évaluation avec le corrigé, et le corrigé seul. Chacun s'enregistre en PDF sous son propre nom, et le tableau des spécifications paraît seulement avec le corrigé, jamais sur la copie de l'élève."],
+      ["Brightspace downloads ask how many variants of each question to put in each pool, from exactly the questions shown up to twenty.",
+       "Les téléchargements Brightspace demandent combien de variantes de chaque question mettre dans chaque banque, des questions exactes affichées jusqu'à vingt."],
+      ["The Section A answer sheet is the default: students write the capital letter of each answer in the spaces at the end of Section A, with name and date lines.",
+       "La feuille de réponses de la section A est le réglage par défaut : les élèves écrivent la lettre majuscule de chaque réponse dans les espaces à la fin de la section A, avec les lignes du nom et de la date."]
+    ]},
+    {date:"December 9, 2026",dateFr:"9 décembre 2026",items:[
+      ["The local builder itself: question banks load from a folder on your own computer, for example a synced Google Drive folder. Nothing is uploaded, and banks marked for local use cannot be shared by set code or link.",
+       "Le créateur local lui-même : les banques de questions se chargent depuis un dossier sur votre ordinateur, par exemple un dossier Google Drive synchronisé. Rien n'est téléversé, et les banques réservées à l'usage local ne peuvent pas être partagées par code ou par lien."],
+      ["Saved assessments live in a registry inside your folder, each with its own six-character code and your description as its title.",
+       "Les évaluations enregistrées vivent dans un registre dans votre dossier, chacune avec son code de six caractères et votre description comme titre."],
+      ["Brightspace import packages and printable tests with answer keys, built and edited question by question.",
+       "Des ensembles d'importation Brightspace et des tests imprimables avec corrigés, composés et modifiés question par question."]
+    ]}
+  ];
   /* ---------- picker UI: the bank selector landing ---------- */
   function init(){
     var pk=document.getElementById("coursePicker");
@@ -545,12 +582,27 @@
     var card=document.createElement("div");
     card.className="card";
     card.id="localCard";
+    /* One clear door (Jason, Dec 10, 2026): the local version is
+       designed for Chrome, Edge works the same way because both
+       carry the File System Access API, and other browsers are at
+       the teacher's discretion. Where folder access exists the
+       file picker is a quiet secondary route with its limits said
+       plainly; where it does not, the file picker is the only
+       door and is presented clearly, never buried. */
+    var lfHasFsa=typeof window.showDirectoryPicker==="function";
+    var lfPickHtml=lfHasFsa
+      ?"<p><button type=\"button\" id=\"lfPick\">"+esc(L("Choose bank folder","Choisir le dossier de banques"))+"</button></p>"
+        +"<p class=\"sub\" id=\"lfBrowserNote\">"+esc(L("Designed for Chrome, and Edge works the same way: the folder is remembered for next time, and saved sets and the manifest can be written back into it. Other browsers can be used at your discretion, through the file picker, but that route asks for the folder on every visit and cannot write saves back into it.","Conçue pour Chrome, et Edge fonctionne de la même façon : le dossier est retenu pour la prochaine fois, et les ensembles enregistrés ainsi que le manifeste peuvent y être réécrits. Les autres navigateurs peuvent être utilisés à votre discrétion, par le sélecteur de fichiers, mais cette voie demande le dossier à chaque visite et ne peut pas y réécrire les enregistrements."))+" "
+        +"<button type=\"button\" class=\"alt\" id=\"lfPickFiles\" style=\"font-size:.85rem;padding:2px 8px;\">"+esc(L("Choose folder with the file picker","Choisir le dossier avec le sélecteur de fichiers"))+"</button>"
+        +"<input type=\"file\" id=\"lfInput\" webkitdirectory hidden></p>"
+      :"<p class=\"sub\" id=\"lfBrowserNote\">"+esc(L("This local version is designed for Chrome, and Edge works the same way, but this browser cannot open a folder directly. You can still use it here at your discretion, through the file picker: it asks for the folder on every visit and cannot write saved sets or the manifest back into it.","Cette version locale est conçue pour Chrome, et Edge fonctionne de la même façon, mais ce navigateur ne peut pas ouvrir un dossier directement. Vous pouvez tout de même l'utiliser ici à votre discrétion, par le sélecteur de fichiers : il demande le dossier à chaque visite et ne peut pas y réécrire les ensembles enregistrés ni le manifeste."))+"</p>"
+        +"<p><button type=\"button\" id=\"lfPick\" hidden>"+esc(L("Choose bank folder","Choisir le dossier de banques"))+"</button>"
+        +"<button type=\"button\" id=\"lfPickFiles\">"+esc(L("Choose folder with the file picker","Choisir le dossier avec le sélecteur de fichiers"))+"</button>"
+        +"<input type=\"file\" id=\"lfInput\" webkitdirectory hidden></p>";
     card.innerHTML="<h2 style=\"margin-top:0;\">"+esc(L("Local bank folder","Dossier de banques local"))+"</h2>"
       +"<p class=\"sub\">"+esc(L("Start here: load question banks from a folder on this computer, for example a synced Google Drive folder. The folder is read on this computer only; nothing is uploaded. Online practice is off in the local version; banks loaded here are worked through Advanced Tools, and banks marked for local use cannot be shared by set code or link.","Commencez ici : chargez des banques de questions depuis un dossier sur cet ordinateur, par exemple un dossier Google Drive synchronisé. Le dossier est lu sur cet ordinateur seulement; rien n'est téléversé. La pratique en ligne est désactivée dans la version locale; les banques chargées ici s'utilisent par les outils avancés, et les banques réservées à l'usage local ne peuvent pas être partagées par code d'ensemble ou par lien."))+"</p>"
       +"<p id=\"lfReturnWrap\" hidden><button type=\"button\" id=\"lfReturn\"></button></p>"
-      +"<p><button type=\"button\" id=\"lfPick\">"+esc(L("Choose bank folder","Choisir le dossier de banques"))+"</button> "
-      +"<button type=\"button\" class=\"alt\" id=\"lfPickFiles\">"+esc(L("Choose folder with the file picker","Choisir le dossier avec le sélecteur de fichiers"))+"</button>"
-      +"<input type=\"file\" id=\"lfInput\" webkitdirectory hidden></p>"
+      +lfPickHtml
       +"<p id=\"lfReconnectWrap\" hidden><button type=\"button\" class=\"alt\" id=\"lfReconnect\"></button></p>"
       +"<p class=\"sub\" id=\"lfStatus\" role=\"status\"></p>"
       +"<p class=\"sub\" id=\"lfUnlisted\" hidden></p>"
@@ -570,9 +622,68 @@
       +"<div id=\"mhJsonWrap\" hidden><p><textarea id=\"mhJson\" rows=\"12\" style=\"width:100%;\" readonly></textarea></p>"
       +"<p><button type=\"button\" class=\"alt\" id=\"mhDownload\">"+esc(L("Download manifest.json","Télécharger manifest.json"))+"</button></p></div>"
       +"</div>";
-    /* The bank selector is the landing view on local.html: the
-       card goes first in the picker, ahead of the hosted list. */
-    if(pk.firstChild)pk.insertBefore(card,pk.firstChild);else pk.appendChild(card);
+    /* The CDLI Assessment Builder landing (Jason, Dec 10, 2026):
+       "The CDLI logo should return to the top. This one shouldn't
+       be called Review Apps... Let's call it CDLI Assessment
+       Builder, with the sub-heading of Review Apps Style Question
+       Banks for Summative Assessments." Then: "Have the what's new
+       and light mode buttons there too... everything else on the
+       Review Apps page, like the course picker and accordion on
+       the bottom can probably go, right?" So the hosted header
+       stays exactly where it stands, logo first, What's new,
+       Français and the theme button with it, rebranded in place;
+       the folder card follows the privacy line; and the hosted
+       blocks below (the course picker card, the printed-sheet
+       code card, the About accordion) are hidden, not deleted,
+       because the shared picker script wires them and reads them
+       on a language toggle. The tagline drops its id so that
+       toggle cannot write the hosted tagline back over Jason's
+       subheading. Display naming only: no file, address, storage
+       key or registry format changes. */
+    document.title=L("CDLI Assessment Builder","Créateur d'évaluations du CDLI");
+    var lfH1=pk.querySelector("h1");if(lfH1)lfH1.textContent=L("CDLI Assessment Builder","Créateur d'évaluations du CDLI");
+    var lfTag=document.getElementById("pkTag");
+    if(lfTag){lfTag.textContent=L("Review Apps Style Question Banks for Summative Assessments","Des banques de questions de style Review Apps pour les évaluations sommatives");lfTag.removeAttribute("id");}
+    ["pkChoose","pkCodeHead"].forEach(function(id){
+      var el=document.getElementById(id);
+      var box=el&&el.closest?el.closest(".card"):null;
+      if(box){box.hidden=true;box.style.display="none";box.setAttribute("aria-hidden","true");}
+    });
+    var lfFaq=document.getElementById("pkFaq");
+    if(lfFaq){lfFaq.hidden=true;lfFaq.style.display="none";lfFaq.setAttribute("aria-hidden","true");}
+    var lfPv=document.getElementById("pkPrivacy");
+    if(lfPv&&lfPv.parentNode===pk)pk.insertBefore(card,lfPv.nextSibling);else pk.appendChild(card);
+
+    /* Local What's new: the header button opens the builder's own
+       card instead of the hosted releases page. A dot marks it
+       until this browser has opened the latest entry; the seen
+       key is local's own, so hosted and local never mark each
+       other read. */
+    (function(){
+      var wn=document.getElementById("pkWhatsNew");if(!wn)return;
+      var panel=document.createElement("div");panel.className="card";panel.id="lfWhatsNew";panel.hidden=true;
+      var h="<h2 style=\"margin-top:0;\">"+esc(L("What's new in the CDLI Assessment Builder","Nouveautés du Créateur d'évaluations du CDLI"))+"</h2>";
+      LF_WHATS_NEW.forEach(function(g){
+        h+="<h3>"+esc(window.__PKFR?g.dateFr:g.date)+"</h3><ul>";
+        g.items.forEach(function(it){h+="<li>"+esc(window.__PKFR?it[1]:it[0])+"</li>";});
+        h+="</ul>";
+      });
+      panel.innerHTML=h;
+      pk.insertBefore(panel,card);
+      var seen=null;try{seen=window.localStorage.getItem("raLocalWhatsNewSeen");}catch(e){}
+      var dot=null;
+      if(seen!==LF_WN_LATEST){dot=document.createElement("span");dot.id="lfWnDot";dot.textContent=" \u2022";dot.setAttribute("aria-label",L("new","nouveau"));if(wn.parentNode)wn.parentNode.insertBefore(dot,wn.nextSibling);  /* beside the link, not inside: a language toggle rewrites the link text */}
+      wn.removeAttribute("href");wn.removeAttribute("target");wn.setAttribute("role","button");wn.setAttribute("tabindex","0");wn.style.cursor="pointer";
+      function toggle(){
+        panel.hidden=!panel.hidden;
+        if(!panel.hidden){
+          try{window.localStorage.setItem("raLocalWhatsNewSeen",LF_WN_LATEST);}catch(e){}
+          if(dot&&dot.parentNode)dot.parentNode.removeChild(dot);
+        }
+      }
+      wn.addEventListener("click",function(e){e.preventDefault();toggle();});
+      wn.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();}});
+    })();
     var status=document.getElementById("lfStatus");
     var coursesBox=document.getElementById("lfCourses");
     var unlistedEl=document.getElementById("lfUnlisted");
