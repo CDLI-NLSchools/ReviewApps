@@ -17,6 +17,15 @@ What is in here
 - local-registry.json: the assessments saved from this folder,
   each with its six-character code and description. It appears
   the first time someone saves an assessment.
+- bank-check-rulings.json: the teacher rulings from Check this
+  bank, one file for every course in the folder. Each listing a
+  teacher has read is marked fine as is or needs fixing, with
+  their note and the date, so the next check remembers it and a
+  question that changed since it was ruled on reopens for a fresh
+  ruling. It appears the first time someone rules on a listing.
+  It holds no student information and no names, but the notes are
+  about the questions, so it belongs in this folder and nowhere
+  wider.
 - This README, if your group keeps it here.
 
 Saved codes are recipes, not frozen copies
@@ -74,9 +83,11 @@ large updates.
 Dated backup files
 ------------------
 
-Files named like manifest.backup-2026-12-10.json or
-local-registry.backup-2026-12-10.json are rescue copies. If
-the manifest or the registry ever becomes unreadable, for
+Files named like manifest.backup-2026-12-10.json,
+local-registry.backup-2026-12-10.json or
+bank-check-rulings.backup-2026-12-10.json are rescue copies. If
+the manifest, the registry or the rulings file ever becomes
+unreadable, for
 example a sync accident or a hand edit gone wrong, the builder
 copies the damaged file to a dated backup before any save
 replaces it, so nothing is destroyed. They are not made during

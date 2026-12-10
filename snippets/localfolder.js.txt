@@ -48,6 +48,10 @@
      Standing rule: every new string here ships bilingual. */
   function L(en,fr){return (typeof T9==="function")?T9(en,fr):en;}
   function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+  /* esc is for text; an attribute value also has to survive its
+     own quotes (a teacher's note, a question id with a quote in
+     it), so attribute spots use this one. */
+  function escAttr(s){return esc(s).replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
   function syntaxName(e){return String((e&&e.message)||e||L("unknown error","erreur inconnue"));}
   function clone(o){return JSON.parse(JSON.stringify(o));}
 
@@ -175,11 +179,11 @@
      everyone. The offer on the folder card never overwrites: it
      probes for README.txt at the click and writes only on a
      plain not-found. */
-  var LF_README="CDLI Assessment Builder: about this folder\n===========================================\n\nThis folder holds question banks for the CDLI Assessment Builder.\nIt contains questions, answers and worked solutions, so treat it\nlike a filing cabinet of tests with the answer keys inside.\n\nWhat is in here\n---------------\n\n- Bank files (names ending in .js): the questions themselves,\n  with their answers and worked solutions. Most questions make\n  new numbers each time they are used.\n- manifest.json: the list of courses in this folder. It says\n  which bank files make up each course, what each course is\n  called, and whether it is a summative bank with sharing off.\n- local-registry.json: the assessments saved from this folder,\n  each with its six-character code and description. It appears\n  the first time someone saves an assessment.\n- This README, if your group keeps it here.\n\nSaved codes are recipes, not frozen copies\n-------------------------------------------\n\nA saved code does not store a picture of the test. It stores a\nrecipe: which questions, in which order, with which numbers.\nWhen you open the code, the builder reads that recipe against\nthe bank files as they stand today. That is usually what you\nwant, because a corrected bank corrects every saved assessment\nthat uses it. It also means a reopened assessment can differ\nfrom the paper students wrote last term.\n\nSo keep the PDFs of every assessment you actually give, the\nstudent paper and the answer key together. The PDF is the\nrecord of what students wrote. The code is for getting the\nassessment back to work on.\n\nWhen to change a bank file in place\n-----------------------------------\n\nReplace or edit the bank file right here, in this folder, when\nevery saved code should get the change:\n\n- A wrong answer key, a wrong worked solution, or a question\n  that can deal a broken version of itself.\n- A clearer wording, a better diagram, or an improved question\n  you would want everywhere from now on.\n- New questions added to a course.\n\nTell the group what changed, briefly, so nobody is surprised\nin the middle of building a test. Let the folder finish syncing\nbefore and after a big change, and have one person do the\nfolder surgery at a time.\n\nWhen to copy the whole folder first\n-----------------------------------\n\nMake a dated copy of the entire folder somewhere else, then\nchange the copy (or keep the copy untouched), when:\n\n- A test has already been given, or is about to be given, and\n  it must stay exactly as it is while the bank moves on.\n- A new school year starts and you want last year's folder kept\n  as it was.\n- You want to experiment with a bank without risking the one\n  the department depends on.\n- You are about to do a big clean-up of any kind.\n\nA copy is a folder like any other, so the builder can be\npointed straight at it if you ever need it. Keep at least one\ndated copy somewhere that is not this folder, refreshed after\nlarge updates.\n\nDated backup files\n------------------\n\nFiles named like manifest.backup-2026-12-10.json or\nlocal-registry.backup-2026-12-10.json are rescue copies. If\nthe manifest or the registry ever becomes unreadable, for\nexample a sync accident or a hand edit gone wrong, the builder\ncopies the damaged file to a dated backup before any save\nreplaces it, so nothing is destroyed. They are not made during\nordinary work and they are not a history of the folder. If you\nfind one, something happened to that file, and whoever looks\nafter the bank should have a look before the next round of\nchanges.\n\nWho should have this folder\n---------------------------\n\nAnyone who can read this folder has the questions and the\nanswers. Anyone who can write to it can change what every\nteacher's builder loads, and saving an assessment needs write\naccess. So keep the circle deliberate: named teachers who\nteach these courses, never students, not even briefly and not\neven view-only, and no link that anyone can open. Take people\noff the folder when they move on, and check the sharing list\nonce a year, in September. One folder per circle of trust: if\nsomeone should see one course but not another, that is two\nfolders.\n\nCourse ids\n----------\n\nEach course in manifest.json has an id as well as a display\nname. Polish the display name any time. Do not rename the id\nlightly: saved assessments in the registry point at it, so\nchanging it orphans every assessment saved under the old one.\nUse the Manifest helper in the builder rather than editing\nmanifest.json by hand, and leave new courses summative, with\nset codes off, unless the bank is truly practice material.\n";
+  var LF_README="CDLI Assessment Builder: about this folder\n===========================================\n\nThis folder holds question banks for the CDLI Assessment Builder.\nIt contains questions, answers and worked solutions, so treat it\nlike a filing cabinet of tests with the answer keys inside.\n\nWhat is in here\n---------------\n\n- Bank files (names ending in .js): the questions themselves,\n  with their answers and worked solutions. Most questions make\n  new numbers each time they are used.\n- manifest.json: the list of courses in this folder. It says\n  which bank files make up each course, what each course is\n  called, and whether it is a summative bank with sharing off.\n- local-registry.json: the assessments saved from this folder,\n  each with its six-character code and description. It appears\n  the first time someone saves an assessment.\n- bank-check-rulings.json: the teacher rulings from Check this\n  bank, one file for every course in the folder. Each listing a\n  teacher has read is marked fine as is or needs fixing, with\n  their note and the date, so the next check remembers it and a\n  question that changed since it was ruled on reopens for a fresh\n  ruling. It appears the first time someone rules on a listing.\n  It holds no student information and no names, but the notes are\n  about the questions, so it belongs in this folder and nowhere\n  wider.\n- This README, if your group keeps it here.\n\nSaved codes are recipes, not frozen copies\n-------------------------------------------\n\nA saved code does not store a picture of the test. It stores a\nrecipe: which questions, in which order, with which numbers.\nWhen you open the code, the builder reads that recipe against\nthe bank files as they stand today. That is usually what you\nwant, because a corrected bank corrects every saved assessment\nthat uses it. It also means a reopened assessment can differ\nfrom the paper students wrote last term.\n\nSo keep the PDFs of every assessment you actually give, the\nstudent paper and the answer key together. The PDF is the\nrecord of what students wrote. The code is for getting the\nassessment back to work on.\n\nWhen to change a bank file in place\n-----------------------------------\n\nReplace or edit the bank file right here, in this folder, when\nevery saved code should get the change:\n\n- A wrong answer key, a wrong worked solution, or a question\n  that can deal a broken version of itself.\n- A clearer wording, a better diagram, or an improved question\n  you would want everywhere from now on.\n- New questions added to a course.\n\nTell the group what changed, briefly, so nobody is surprised\nin the middle of building a test. Let the folder finish syncing\nbefore and after a big change, and have one person do the\nfolder surgery at a time.\n\nWhen to copy the whole folder first\n-----------------------------------\n\nMake a dated copy of the entire folder somewhere else, then\nchange the copy (or keep the copy untouched), when:\n\n- A test has already been given, or is about to be given, and\n  it must stay exactly as it is while the bank moves on.\n- A new school year starts and you want last year's folder kept\n  as it was.\n- You want to experiment with a bank without risking the one\n  the department depends on.\n- You are about to do a big clean-up of any kind.\n\nA copy is a folder like any other, so the builder can be\npointed straight at it if you ever need it. Keep at least one\ndated copy somewhere that is not this folder, refreshed after\nlarge updates.\n\nDated backup files\n------------------\n\nFiles named like manifest.backup-2026-12-10.json,\nlocal-registry.backup-2026-12-10.json or\nbank-check-rulings.backup-2026-12-10.json are rescue copies. If\nthe manifest, the registry or the rulings file ever becomes\nunreadable, for\nexample a sync accident or a hand edit gone wrong, the builder\ncopies the damaged file to a dated backup before any save\nreplaces it, so nothing is destroyed. They are not made during\nordinary work and they are not a history of the folder. If you\nfind one, something happened to that file, and whoever looks\nafter the bank should have a look before the next round of\nchanges.\n\nWho should have this folder\n---------------------------\n\nAnyone who can read this folder has the questions and the\nanswers. Anyone who can write to it can change what every\nteacher's builder loads, and saving an assessment needs write\naccess. So keep the circle deliberate: named teachers who\nteach these courses, never students, not even briefly and not\neven view-only, and no link that anyone can open. Take people\noff the folder when they move on, and check the sharing list\nonce a year, in September. One folder per circle of trust: if\nsomeone should see one course but not another, that is two\nfolders.\n\nCourse ids\n----------\n\nEach course in manifest.json has an id as well as a display\nname. Polish the display name any time. Do not rename the id\nlightly: saved assessments in the registry point at it, so\nchanging it orphans every assessment saved under the old one.\nUse the Manifest helper in the builder rather than editing\nmanifest.json by hand, and leave new courses summative, with\nset codes off, unless the bank is truly practice material.\n";
   /* The French twin, local-folder-README-fr.txt byte for byte
      (Dec 10, 2026): the offer writes whichever language the
      page is in, always as README.txt. */
-  var LF_README_FR="Créateur d'évaluations du CDLI : à propos de ce dossier\n========================================================\n\nCe dossier contient des banques de questions pour le Créateur\nd'évaluations du CDLI. Il contient des questions, des réponses\net des solutions détaillées, alors traitez-le comme un classeur\nde tests avec les corrigés à l'intérieur.\n\nCe qui se trouve ici\n--------------------\n\n- Les fichiers de banque (les noms qui se terminent en .js) :\n  les questions elles-mêmes, avec leurs réponses et leurs\n  solutions détaillées. La plupart des questions font de\n  nouveaux nombres chaque fois qu'elles sont utilisées.\n- manifest.json : la liste des cours dans ce dossier. Il dit\n  quels fichiers de banque forment chaque cours, comment chaque\n  cours s'appelle, et si c'est une banque sommative sans\n  partage.\n- local-registry.json : les évaluations enregistrées depuis ce\n  dossier, chacune avec son code de six caractères et sa\n  description. Il paraît la première fois que quelqu'un\n  enregistre une évaluation.\n- Ce README, si votre groupe le garde ici.\n\nLes codes enregistrés sont des recettes, pas des copies figées\n---------------------------------------------------------------\n\nUn code enregistré ne garde pas une image du test. Il garde une\nrecette : quelles questions, dans quel ordre, avec quels\nnombres. Quand vous ouvrez le code, le créateur lit cette\nrecette contre les fichiers de banque tels qu'ils sont\naujourd'hui. C'est habituellement ce que vous voulez, car une\nbanque corrigée corrige chaque évaluation enregistrée qui\nl'utilise. Cela veut aussi dire qu'une évaluation rouverte peut\ndifférer de la copie que les élèves ont écrite le trimestre\npassé.\n\nGardez donc les PDF de chaque évaluation que vous donnez\nvraiment, la copie de l'élève et le corrigé ensemble. Le PDF est\nla trace de ce que les élèves ont écrit. Le code sert à\nretrouver l'évaluation pour continuer à y travailler.\n\nQuand changer un fichier de banque sur place\n--------------------------------------------\n\nRemplacez ou modifiez le fichier de banque ici même, dans ce\ndossier, quand chaque code enregistré devrait recevoir le\nchangement :\n\n- Un corrigé erroné, une solution détaillée erronée, ou une\n  question qui peut distribuer une version brisée d'elle-même.\n- Une formulation plus claire, une meilleure figure, ou une\n  question améliorée que vous voudriez partout à partir de\n  maintenant.\n- De nouvelles questions ajoutées à un cours.\n\nDites au groupe ce qui a changé, brièvement, pour que personne\nne soit surpris au milieu de la composition d'un test. Laissez\nle dossier finir de se synchroniser avant et après un gros\nchangement, et faites faire la chirurgie du dossier par une\nseule personne à la fois.\n\nQuand copier tout le dossier d'abord\n------------------------------------\n\nFaites une copie datée de tout le dossier ailleurs, puis\nchangez la copie (ou gardez la copie intacte), quand :\n\n- Un test a déjà été donné, ou est sur le point de l'être, et il\n  doit rester exactement comme il est pendant que la banque\n  avance.\n- Une nouvelle année scolaire commence et vous voulez garder le\n  dossier de l'an passé tel qu'il était.\n- Vous voulez essayer des choses avec une banque sans risquer\n  celle dont le département dépend.\n- Vous êtes sur le point de faire un gros ménage de quelque\n  sorte que ce soit.\n\nUne copie est un dossier comme un autre, alors le créateur peut\nêtre pointé directement dessus si vous en avez besoin. Gardez au\nmoins une copie datée quelque part qui n'est pas ce dossier,\nrafraîchie après les grosses mises à jour.\n\nLes fichiers de sauvegarde datés\n--------------------------------\n\nLes fichiers nommés comme manifest.backup-2026-12-10.json ou\nlocal-registry.backup-2026-12-10.json sont des copies de\nsecours. Si le manifeste ou le registre devient illisible, par\nexemple un accident de synchronisation ou une modification à la\nmain qui a mal tourné, le créateur copie le fichier endommagé\ndans une sauvegarde datée avant que tout enregistrement le\nremplace, alors rien n'est détruit. Elles ne sont pas faites\npendant le travail ordinaire et elles ne sont pas un historique\ndu dossier. Si vous en trouvez une, quelque chose est arrivé à\nce fichier, et la personne qui s'occupe de la banque devrait y\njeter un coup d'œil avant la prochaine ronde de changements.\n\nQui devrait avoir ce dossier\n----------------------------\n\nQuiconque peut lire ce dossier a les questions et les réponses.\nQuiconque peut y écrire peut changer ce que le créateur de\nchaque enseignant charge, et enregistrer une évaluation demande\nl'accès en écriture. Gardez donc le cercle délibéré : des\nenseignants nommés qui enseignent ces cours, jamais les élèves,\npas même brièvement et pas même en lecture seule, et aucun lien\nque n'importe qui peut ouvrir. Retirez les gens du dossier quand\nils partent, et vérifiez la liste de partage une fois par année,\nen septembre. Un dossier par cercle de confiance : si quelqu'un\ndevrait voir un cours mais pas un autre, cela fait deux\ndossiers.\n\nLes identifiants de cours\n-------------------------\n\nChaque cours dans manifest.json a un identifiant en plus d'un\nnom affiché. Polissez le nom affiché n'importe quand. Ne\nrenommez pas l'identifiant à la légère : les évaluations\nenregistrées dans le registre pointent vers lui, alors le\nchanger rend orpheline chaque évaluation enregistrée sous\nl'ancien. Utilisez l'assistant de manifeste dans le créateur\nplutôt que de modifier manifest.json à la main, et laissez les\nnouveaux cours sommatifs, sans codes d'ensemble, à moins que la\nbanque soit vraiment du matériel de pratique.\n";
+  var LF_README_FR="Créateur d'évaluations du CDLI : à propos de ce dossier\n========================================================\n\nCe dossier contient des banques de questions pour le Créateur\nd'évaluations du CDLI. Il contient des questions, des réponses\net des solutions détaillées, alors traitez-le comme un classeur\nde tests avec les corrigés à l'intérieur.\n\nCe qui se trouve ici\n--------------------\n\n- Les fichiers de banque (les noms qui se terminent en .js) :\n  les questions elles-mêmes, avec leurs réponses et leurs\n  solutions détaillées. La plupart des questions font de\n  nouveaux nombres chaque fois qu'elles sont utilisées.\n- manifest.json : la liste des cours dans ce dossier. Il dit\n  quels fichiers de banque forment chaque cours, comment chaque\n  cours s'appelle, et si c'est une banque sommative sans\n  partage.\n- local-registry.json : les évaluations enregistrées depuis ce\n  dossier, chacune avec son code de six caractères et sa\n  description. Il paraît la première fois que quelqu'un\n  enregistre une évaluation.\n- bank-check-rulings.json : les décisions des enseignants de\n  Vérifier cette banque, un seul fichier pour tous les cours du\n  dossier. Chaque point qu'un enseignant a lu est marqué correct\n  tel quel ou à corriger, avec sa note et la date, alors la\n  prochaine vérification s'en souvient et une question qui a\n  changé depuis la décision se rouvre pour une décision fraîche.\n  Il paraît la première fois que quelqu'un juge un point. Il ne\n  contient aucun renseignement sur les élèves et aucun nom, mais\n  les notes parlent des questions, alors il appartient à ce\n  dossier et nulle part de plus large.\n- Ce README, si votre groupe le garde ici.\n\nLes codes enregistrés sont des recettes, pas des copies figées\n---------------------------------------------------------------\n\nUn code enregistré ne garde pas une image du test. Il garde une\nrecette : quelles questions, dans quel ordre, avec quels\nnombres. Quand vous ouvrez le code, le créateur lit cette\nrecette contre les fichiers de banque tels qu'ils sont\naujourd'hui. C'est habituellement ce que vous voulez, car une\nbanque corrigée corrige chaque évaluation enregistrée qui\nl'utilise. Cela veut aussi dire qu'une évaluation rouverte peut\ndifférer de la copie que les élèves ont écrite le trimestre\npassé.\n\nGardez donc les PDF de chaque évaluation que vous donnez\nvraiment, la copie de l'élève et le corrigé ensemble. Le PDF est\nla trace de ce que les élèves ont écrit. Le code sert à\nretrouver l'évaluation pour continuer à y travailler.\n\nQuand changer un fichier de banque sur place\n--------------------------------------------\n\nRemplacez ou modifiez le fichier de banque ici même, dans ce\ndossier, quand chaque code enregistré devrait recevoir le\nchangement :\n\n- Un corrigé erroné, une solution détaillée erronée, ou une\n  question qui peut distribuer une version brisée d'elle-même.\n- Une formulation plus claire, une meilleure figure, ou une\n  question améliorée que vous voudriez partout à partir de\n  maintenant.\n- De nouvelles questions ajoutées à un cours.\n\nDites au groupe ce qui a changé, brièvement, pour que personne\nne soit surpris au milieu de la composition d'un test. Laissez\nle dossier finir de se synchroniser avant et après un gros\nchangement, et faites faire la chirurgie du dossier par une\nseule personne à la fois.\n\nQuand copier tout le dossier d'abord\n------------------------------------\n\nFaites une copie datée de tout le dossier ailleurs, puis\nchangez la copie (ou gardez la copie intacte), quand :\n\n- Un test a déjà été donné, ou est sur le point de l'être, et il\n  doit rester exactement comme il est pendant que la banque\n  avance.\n- Une nouvelle année scolaire commence et vous voulez garder le\n  dossier de l'an passé tel qu'il était.\n- Vous voulez essayer des choses avec une banque sans risquer\n  celle dont le département dépend.\n- Vous êtes sur le point de faire un gros ménage de quelque\n  sorte que ce soit.\n\nUne copie est un dossier comme un autre, alors le créateur peut\nêtre pointé directement dessus si vous en avez besoin. Gardez au\nmoins une copie datée quelque part qui n'est pas ce dossier,\nrafraîchie après les grosses mises à jour.\n\nLes fichiers de sauvegarde datés\n--------------------------------\n\nLes fichiers nommés comme manifest.backup-2026-12-10.json,\nlocal-registry.backup-2026-12-10.json ou\nbank-check-rulings.backup-2026-12-10.json sont des copies de\nsecours. Si le manifeste, le registre ou le fichier de décisions\ndevient illisible, par\nexemple un accident de synchronisation ou une modification à la\nmain qui a mal tourné, le créateur copie le fichier endommagé\ndans une sauvegarde datée avant que tout enregistrement le\nremplace, alors rien n'est détruit. Elles ne sont pas faites\npendant le travail ordinaire et elles ne sont pas un historique\ndu dossier. Si vous en trouvez une, quelque chose est arrivé à\nce fichier, et la personne qui s'occupe de la banque devrait y\njeter un coup d'œil avant la prochaine ronde de changements.\n\nQui devrait avoir ce dossier\n----------------------------\n\nQuiconque peut lire ce dossier a les questions et les réponses.\nQuiconque peut y écrire peut changer ce que le créateur de\nchaque enseignant charge, et enregistrer une évaluation demande\nl'accès en écriture. Gardez donc le cercle délibéré : des\nenseignants nommés qui enseignent ces cours, jamais les élèves,\npas même brièvement et pas même en lecture seule, et aucun lien\nque n'importe qui peut ouvrir. Retirez les gens du dossier quand\nils partent, et vérifiez la liste de partage une fois par année,\nen septembre. Un dossier par cercle de confiance : si quelqu'un\ndevrait voir un cours mais pas un autre, cela fait deux\ndossiers.\n\nLes identifiants de cours\n-------------------------\n\nChaque cours dans manifest.json a un identifiant en plus d'un\nnom affiché. Polissez le nom affiché n'importe quand. Ne\nrenommez pas l'identifiant à la légère : les évaluations\nenregistrées dans le registre pointent vers lui, alors le\nchanger rend orpheline chaque évaluation enregistrée sous\nl'ancien. Utilisez l'assistant de manifeste dans le créateur\nplutôt que de modifier manifest.json à la main, et laissez les\nnouveaux cours sommatifs, sans codes d'ensemble, à moins que la\nbanque soit vraiment du matériel de pratique.\n";
   function lfReadmeText(){return window.__UIFR?LF_README_FR:LF_README;}
   var LF_README_RE=/^readme(\.txt|\.md)?$/i;
 
@@ -286,6 +290,12 @@
       return String(n).indexOf("/")<0&&LF_README_RE.test(String(n));
     });
     var registryRaw=(map["local-registry.json"]==null)?null:String(map["local-registry.json"]);
+    /* The bank check rulings file, captured on both routes (Dec 10,
+       2026) and staged with the course record, so a file a teacher
+       placed in the folder by hand is honoured on the file-picker
+       route too. Null when the folder holds none, which is not the
+       same as an empty file. */
+    var rulingsRaw=(map["bank-check-rulings.json"]==null)?null:String(map["bank-check-rulings.json"]);
     function finish(courses,errors,extra){
       var listed={},rawCourses=(extra&&extra.rawCourses)||[];
       rawCourses.forEach(function(mc){(mc&&mc.files||[]).forEach(function(n){listed[String(n).split("/").pop()]=1;});});
@@ -293,7 +303,7 @@
       var out={courses:courses,errors:errors,unlisted:unlisted,allJs:allJs,
         manifestRaw:(extra&&"manifestRaw" in extra)?extra.manifestRaw:null,
         manifestMalformed:!!(extra&&extra.manifestMalformed),
-        rawCourses:rawCourses,registryRaw:registryRaw,hasReadme:hasReadme};
+        rawCourses:rawCourses,registryRaw:registryRaw,rulingsRaw:rulingsRaw,hasReadme:hasReadme};
       return Promise.resolve(out);
     }
     var raw=map["manifest.json"];
@@ -327,7 +337,7 @@
       return trialEval(files).then(function(res){
         if(!res.ok)return {error:L("A bank file could not be loaded (","Un fichier de banque n'a pas pu être chargé (")+res.file+"): "+res.error};
         return {course:cfg,files:files,bankText:files.map(function(f){return f.text;}).join("\n"),entryCount:res.count,
-          commentRegs:parsed.regs,regDiagnostics:parsed.diagnostics};
+          commentRegs:parsed.regs,regDiagnostics:parsed.diagnostics,rulingsRaw:rulingsRaw};
       });
     });
     return Promise.all(jobs).then(function(results){
@@ -343,8 +353,12 @@
       /* commentRegs and regDiagnostics ride along (Dec 10,
          2026); a record staged before this pass simply lacks
          them, and the course page treats absent as none. */
+      /* rulingsRaw rides along the same way; a record staged before
+         the rulings pass simply lacks it, and the checker treats
+         absent as no file in the folder. */
       sessionStorage.setItem(LS_KEY,JSON.stringify({course:rec.course,bankText:rec.bankText,folderName:folderName||"",
-        commentRegs:rec.commentRegs||null,regDiagnostics:rec.regDiagnostics||null}));
+        commentRegs:rec.commentRegs||null,regDiagnostics:rec.regDiagnostics||null,
+        rulingsRaw:(rec.rulingsRaw==null?null:rec.rulingsRaw)}));
     }catch(e){return false;}
     return true;
   }
@@ -444,6 +458,8 @@
       });
       return chain.then(function(){
         return readHandleFile(dirHandle,"local-registry.json").then(function(t){map["local-registry.json"]=t;},function(){});
+      }).then(function(){
+        return readHandleFile(dirHandle,"bank-check-rulings.json").then(function(t){map["bank-check-rulings.json"]=t;},function(){});
       }).then(function(){return {map:map,allJs:allJs,allNames:allNames};});
     });
   }
@@ -915,10 +931,17 @@
     if(example&&it.examples.length<(cap||3)&&it.examples.indexOf(example)<0)it.examples.push(example);
     return it;
   }
-  function chkHitMany(list,severity,code,label,example){
+  function chkHitMany(list,severity,code,label,example,stable){
     /* Bank-wide listings (every malformed comment, every unknown
-       id) are the work list, so they are not cut to three. */
-    return chkHit(list,severity,code,label,example,80);
+       id) are the work list, so they are not cut to three. The
+       stable fact behind each example (an id, a value, a file and
+       line, never the localized words around it) is kept whole,
+       past the example cap, because the listing's ruling
+       fingerprint is built from those facts: switching the page
+       language must not reopen a ruling, and a new example must. */
+    var it=chkHit(list,severity,code,label,example,80);
+    if(stable!=null){it._fpParts=it._fpParts||[];it._fpParts.push(String(stable));}
+    return it;
   }
   function chkEntryState(e,ctx){
     return {e:e,ctx:ctx,deals:0,ok:0,types:{},issues:[],signatures:{},distinct:0,
@@ -1144,7 +1167,8 @@
     return {id:String((e&&e.id)||L("(no id)","(sans identifiant)")),unit:e&&e.unit,level:e&&e.level,
       indicators:(e&&Array.isArray(e.indicators))?e.indicators.slice():[],
       deals:st.deals,ok:st.ok,types:st.types,distinct:st.distinct,sigCapped:st.sigCapped,
-      mcDeals:st.mcDeals,stripTypes:st.stripTypes,katexChecked:st.katexChecked,issues:st.issues};
+      mcDeals:st.mcDeals,stripTypes:st.stripTypes,katexChecked:st.katexChecked,
+      fingerprint:chkEntryFingerprint(e,st.ctx),issues:st.issues};
   }
   function checkEntry(e,deals,ctx){
     var st=chkEntryState(e,chkContext(ctx));
@@ -1157,15 +1181,15 @@
     var issues=[],ids={},counts={};
     bank.forEach(function(e){if(e&&e.id){ids[e.id]=1;counts[e.id]=(counts[e.id]||0)+1;}});
     Object.keys(counts).forEach(function(id){
-      if(counts[id]>1)chkHitMany(issues,"fault","dupid",L("the same question id registered more than once, so codes, marks and edits cannot tell the questions apart","le même identifiant de question enregistré plus d'une fois, alors les codes, les points et les modifications ne peuvent pas distinguer les questions"),id+" x"+counts[id]);
+      if(counts[id]>1)chkHitMany(issues,"fault","dupid",L("the same question id registered more than once, so codes, marks and edits cannot tell the questions apart","le même identifiant de question enregistré plus d'une fois, alors les codes, les points et les modifications ne peuvent pas distinguer les questions"),id+" x"+counts[id],id+" x"+counts[id]);
     });
     bank.forEach(function(e,i){
-      if(!e||!e.id)chkHitMany(issues,"fault","noid",L("a question with no id","une question sans identifiant"),"#"+(i+1));
+      if(!e||!e.id)chkHitMany(issues,"fault","noid",L("a question with no id","une question sans identifiant"),"#"+(i+1),"#"+(i+1));
     });
     [["crmarks",ctx.crmarks],["bimodal",ctx.bimodal],["levelbasis",ctx.levelbasis]].forEach(function(pair){
       Object.keys(pair[1]||{}).forEach(function(id){
         if(!ids[id])chkHitMany(issues,"fault","regunknown-"+pair[0],
-          L("a "+lfRegKindName(pair[0])+" registration in the bank code names a question this bank does not hold (usually a typo in the id)","un enregistrement ("+lfRegKindName(pair[0])+") dans le code de la banque nomme une question que cette banque ne contient pas (habituellement une faute de frappe dans l'identifiant)"),id);
+          L("a "+lfRegKindName(pair[0])+" registration in the bank code names a question this bank does not hold (usually a typo in the id)","un enregistrement ("+lfRegKindName(pair[0])+") dans le code de la banque nomme une question que cette banque ne contient pas (habituellement une faute de frappe dans l'identifiant)"),id,pair[0]+":"+id);
       });
     });
     /* The comment registrations, reported where a teacher can act
@@ -1176,21 +1200,24 @@
     if(d){
       (d.conflicts||[]).forEach(function(c){
         chkHitMany(issues,"eye","regconflict",L("a comment registration disagrees with the bank code, and the code won: fix whichever one is stale","un enregistrement en commentaire ne s'accorde pas avec le code de la banque, et le code a gagné : corrigez celui qui est périmé"),
-          c.id+" ("+lfRegKindName(c.kind)+"): "+L("comment ","commentaire ")+String(c.comment)+", "+L("code ","code ")+String(c.code));
+          c.id+" ("+lfRegKindName(c.kind)+"): "+L("comment ","commentaire ")+String(c.comment)+", "+L("code ","code ")+String(c.code),
+          c.kind+":"+c.id+":"+String(c.comment)+":"+String(c.code));
       });
       (d.unknown||[]).forEach(function(c){
         chkHitMany(issues,"eye","regcommentunknown",L("a comment registration names a question this bank does not hold, so it registered nothing","un enregistrement en commentaire nomme une question que cette banque ne contient pas, alors il n'a rien enregistré"),
-          c.id+" ("+lfRegKindName(c.kind)+")");
+          c.id+" ("+lfRegKindName(c.kind)+")",c.kind+":"+c.id);
       });
       (d.malformed||[]).forEach(function(c){
         chkHitMany(issues,"eye","regmalformed",L("a registration comment the builder could not read, so it registered nothing","un commentaire d'enregistrement que le créateur n'a pas pu lire, alors il n'a rien enregistré"),
-          (c.file?c.file+":"+c.line+"  ":"")+String(c.text||""));
+          (c.file?c.file+":"+c.line+"  ":"")+String(c.text||""),
+          String(c.file||"")+":"+String(c.line||"")+":"+String(c.text||""));
       });
       (d.duplicates||[]).forEach(function(c){
         chkHitMany(issues,"eye",c.differs?"regdupdiff":"regdup",
           c.differs?L("the same registration commented twice with different values, and the last comment won","le même enregistrement commenté deux fois avec des valeurs différentes, et le dernier commentaire a gagné")
                    :L("the same registration commented more than once, with the same value","le même enregistrement commenté plus d'une fois, avec la même valeur"),
-          c.id+" ("+lfRegKindName(c.kind)+"): "+String(c.previous)+" -> "+String(c.value)+(c.file?" ("+c.file+":"+c.line+")":""));
+          c.id+" ("+lfRegKindName(c.kind)+"): "+String(c.previous)+" -> "+String(c.value)+(c.file?" ("+c.file+":"+c.line+")":""),
+          c.kind+":"+c.id+":"+String(c.previous)+"->"+String(c.value)+":"+String(c.file||"")+":"+String(c.line||""));
       });
     }
     return issues;
@@ -1212,7 +1239,8 @@
   function checkBankCore(bank,deals,ctx){
     var c=chkContext(ctx);
     bank=bank||((typeof BANK!=="undefined"&&BANK)||[]);
-    var result={dealsPerEntry:deals,cancelled:false,unchecked:0,
+    var result={dealsPerEntry:deals,cancelled:false,unchecked:0,uncheckedKeys:[],
+      courseId:(window.__COURSE&&window.__COURSE.id)||"",
       course:(window.__COURSE&&(window.__COURSE.shortName||window.__COURSE.id))||"",
       bankIssues:chkBankIssues(bank,c),regDiagnostics:c.regDiagnostics,
       entries:bank.map(function(e){return checkEntry(e,deals,c);})};
@@ -1233,44 +1261,553 @@
     });
     return parts.join("; ");
   }
-  function chkReportText(result){
+  /* ---------- teacher rulings on the listings (Dec 10, 2026) ----------
+     Jason's commission, the same day the checker landed: a
+     listing is only half the job. The teacher rules on every
+     listing, fine as is or needs fixing, with room for a note in
+     their own words, and the report becomes a repair brief they
+     can hand to an AI tool along with the bank files: fix only
+     what is flagged, honour the notes, leave the fine ones alone.
+     Rulings are per listing, never per question, because one
+     question can carry a listing that is the whole point of it
+     (2/6 beside the keyed 1/3) and a fault that is not.
+
+     One file per folder, bank-check-rulings.json, keyed by course
+     so every course in the folder shares it and a save for one
+     course preserves the others:
+       {"version":1,"updated":"2026-12-10T...","courses":{
+         "<courseId>":{"entries":{
+           "<entryId or __bank__>":{"listings":{
+             "<listing code>":{"ruling":"fine"|"fix"|"","note":"...",
+               "date":"2026-12-10T...","fingerprint":"...",
+               "severity":"fault"|"eye"}}}}}}}}
+     An empty ruling with a note is a real record (a thought the
+     teacher is not ready to rule on), and so is an empty ruling
+     carrying a "previous" ruling the question has since changed
+     under. Clearing the ruling and the note on an unchanged
+     listing removes its record. A question id registered twice
+     keeps its listings apart as "<id>" and "<id>#2", in bank
+     order, since the two questions have different generators.
+     No identity is collected: a ruling carries a date and
+     nothing about who made it. Unknown fields at the top, course
+     and record level ride along untouched, so a hand note in the
+     file is not destroyed by a save. Listings that no longer
+     appear keep their records: that is what lets a later check
+     say what is still flagged and what is gone, and a listing
+     that comes back meets its old ruling honestly, through the
+     fingerprint.
+
+     The fingerprint is what keeps a ruling honest over time. For
+     a question it hashes the generator's own source with the id,
+     unit, level, kind, indicators and the marks, dual-form and
+     level basis registrations, so editing the question or its
+     registrations reopens its listings. The honest limit, said
+     here and on screen in short form: a shared helper or a
+     closed-over value outside the generator's own source can
+     change what the question deals without changing the
+     fingerprint. For a bank-wide listing it hashes the listing
+     code, severity, count and the stable facts behind the
+     examples (ids, values, file and line), never the localized
+     label, so switching the page language does not reopen a
+     ruling, but a new example or a changed count does.
+     A ruling whose fingerprint no longer matches is never
+     silently current: the listing opens, says the question or
+     listing changed since it was ruled on, shows the old ruling
+     and note, and counts as not ruled yet until the teacher
+     rules again. The old note is prefilled, because it is
+     usually still the thought that matters; editing only the
+     note saves an unruled record against the new fingerprint
+     with the old ruling kept beside it as "previous", so nothing
+     is lost and nothing is claimed. */
+  var CHK_RULINGS_FILE="bank-check-rulings.json";
+  function chkHash(s){
+    /* cyrb53 under two seeds: no crypto needed, only a stable
+       name for "this exact generator and these registrations"
+       that a hand edit cannot keep by accident. */
+    function cyrb(str,seed){
+      var h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;
+      for(var i=0;i<str.length;i++){
+        var ch=str.charCodeAt(i);
+        h1=Math.imul(h1^ch,2654435761);
+        h2=Math.imul(h2^ch,1597334677);
+      }
+      h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+      h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+      return 4294967296*(2097151&h2)+(h1>>>0);
+    }
+    function hex(n){var t=n.toString(16);while(t.length<14)t="0"+t;return t;}
+    var t=String(s);
+    return hex(cyrb(t,0))+hex(cyrb(t,0x9e3779b9));
+  }
+  function chkEntryFingerprint(e,ctx){
+    e=e||{};ctx=ctx||{};
+    function reg(map){return (map&&Object.prototype.hasOwnProperty.call(map,e.id))?map[e.id]:null;}
+    return chkHash(JSON.stringify([
+      String(e.id==null?"":e.id),e.unit==null?null:String(e.unit),
+      e.level==null?null:e.level,e.kind==null?null:String(e.kind),
+      Array.isArray(e.indicators)?e.indicators.map(String):null,
+      reg(ctx.crmarks),reg(ctx.bimodal),reg(ctx.levelbasis),
+      (typeof e.gen==="function")?String(e.gen.toString()):""
+    ]));
+  }
+  function chkBankIssueFingerprint(i){
+    return chkHash(JSON.stringify([i.code,i.severity,i.count,
+      (i._fpParts||i.examples||[]).map(String).sort()]));
+  }
+  function chkPlainObject(o){return !!o&&typeof o==="object"&&!Array.isArray(o);}
+  function chkSafeKey(k){return k!=="__proto__"&&k!=="constructor"&&k!=="prototype";}
+  function chkRulingsEmpty(){return {version:1,courses:{}};}
+  function chkRulingRecordOK(r){
+    if(!chkPlainObject(r))return false;
+    if("ruling" in r&&["fine","fix","","unruled"].indexOf(r.ruling)<0)return false;
+    var ok=true;
+    ["note","date","fingerprint","severity"].forEach(function(k){
+      if(k in r&&r[k]!=null&&typeof r[k]!=="string")ok=false;
+    });
+    if("previous" in r&&r.previous!=null&&!chkRulingRecordOK(r.previous))ok=false;
+    return ok;
+  }
+  function chkRulingsParse(raw){
+    /* Malformed is treated as empty for use, never as empty for
+       saving: the caller keeps the raw text, warns on the
+       surface, and files a dated backup before any save replaces
+       it, the registry's rule. Structural junk anywhere (a course
+       that is a list, a ruling that is neither fine nor fix) is
+       malformed rather than quietly salvaged, because a file the
+       builder half understands is a file a person should look at. */
+    if(raw==null||raw==="")return {doc:chkRulingsEmpty(),malformed:false,raw:""};
+    var text=String(raw),o=null;
+    try{o=JSON.parse(text);}catch(e){return {doc:chkRulingsEmpty(),malformed:true,raw:text};}
+    function bad(){return {doc:chkRulingsEmpty(),malformed:true,raw:text};}
+    if(!chkPlainObject(o))return bad();
+    if("version" in o&&o.version!==1)return bad();
+    if("courses" in o&&!chkPlainObject(o.courses))return bad();
+    var doc={};
+    Object.keys(o).forEach(function(k){if(chkSafeKey(k)&&k!=="courses")doc[k]=o[k];});
+    doc.version=1;doc.courses={};
+    var courses=o.courses||{},failed=false;
+    Object.keys(courses).forEach(function(cid){
+      if(failed||!chkSafeKey(cid))return;
+      var c=courses[cid];
+      if(!chkPlainObject(c)||("entries" in c&&!chkPlainObject(c.entries))){failed=true;return;}
+      var outC={};
+      Object.keys(c).forEach(function(k){if(chkSafeKey(k)&&k!=="entries")outC[k]=c[k];});
+      outC.entries={};
+      Object.keys(c.entries||{}).forEach(function(eid){
+        if(failed||!chkSafeKey(eid))return;
+        var en=c.entries[eid];
+        if(!chkPlainObject(en)||("listings" in en&&!chkPlainObject(en.listings))){failed=true;return;}
+        var outE={};
+        Object.keys(en).forEach(function(k){if(chkSafeKey(k)&&k!=="listings")outE[k]=en[k];});
+        outE.listings={};
+        Object.keys(en.listings||{}).forEach(function(code){
+          if(failed||!chkSafeKey(code))return;
+          var r=en.listings[code];
+          if(!chkRulingRecordOK(r)){failed=true;return;}
+          var outR={};
+          Object.keys(r).forEach(function(k){if(chkSafeKey(k))outR[k]=r[k];});
+          outR.ruling=(r.ruling==="fine"||r.ruling==="fix")?r.ruling:"";
+          outR.note=String(r.note||"");outR.date=String(r.date||"");
+          outR.fingerprint=String(r.fingerprint||"");
+          outE.listings[code]=outR;
+        });
+        outC.entries[eid]=outE;
+      });
+      doc.courses[cid]=outC;
+    });
+    if(failed)return bad();
+    return {doc:doc,malformed:false,raw:text};
+  }
+  function chkRulingsSerialize(doc){return JSON.stringify(doc,null,2);}
+  function chkEntryKeys(ids){
+    var seen={};
+    return (ids||[]).map(function(id){
+      var base=String(id==null?"":id)||"(no id)";
+      seen[base]=(seen[base]||0)+1;
+      return seen[base]>1?(base+"#"+seen[base]):base;
+    });
+  }
+  function chkListings(result){
+    /* Every displayed listing, bank-wide first, then the questions
+       in bank order, faults before needs-your-eye inside each, the
+       order the surface has always shown. */
+    var out=[];
+    function add(key,entry,issues,fingerprintOf){
+      ["fault","eye"].forEach(function(sev){
+        (issues||[]).filter(function(i){return i.severity===sev;}).forEach(function(i){
+          out.push({idx:out.length,key:key,entry:entry||null,issue:i,code:i.code,
+            severity:i.severity,fingerprint:fingerprintOf(i),
+            ruling:"",note:"",date:"",previous:null,matched:false});
+        });
+      });
+    }
+    add("__bank__",null,result.bankIssues,chkBankIssueFingerprint);
+    var keys=chkEntryKeys(result.entries.map(function(r){return r.id;}));
+    result.entries.forEach(function(r,i){
+      r.rulingKey=keys[i];
+      add(keys[i],r,r.issues,function(){return r.fingerprint||"";});
+    });
+    return out;
+  }
+  function chkCourseDoc(doc,courseId,create){
+    if(!doc.courses)doc.courses={};
+    if(!doc.courses[courseId]&&create)doc.courses[courseId]={entries:{}};
+    var c=doc.courses[courseId]||null;
+    if(c&&!c.entries)c.entries={};
+    return c;
+  }
+  function chkStoredRuling(doc,courseId,key,code){
+    var c=chkCourseDoc(doc,courseId,false);
+    var en=c&&c.entries?c.entries[key]:null;
+    return (en&&en.listings&&en.listings[code])||null;
+  }
+  function chkApplyRulings(result,doc,courseId){
+    var listings=chkListings(result);
+    listings.forEach(function(li){
+      var r=chkStoredRuling(doc,courseId,li.key,li.code);
+      if(!r)return;
+      if(r.fingerprint&&r.fingerprint===li.fingerprint){
+        li.matched=true;li.ruling=r.ruling||"";li.note=r.note||"";
+        li.date=r.date||"";li.previous=r.previous||null;
+      }else{
+        /* Changed since it was ruled on: open, unruled, the old
+           note prefilled and the old ruling shown, never counted. */
+        li.ruling="";li.note=r.note||"";li.date="";
+        li.previous=(r.ruling||r.note||r.date)
+          ?{ruling:r.ruling||"",note:r.note||"",date:r.date||"",
+            fingerprint:r.fingerprint||"",severity:r.severity||li.severity}
+          :(r.previous||null);
+      }
+    });
+    return listings;
+  }
+  function chkRulingCounts(listings){
+    var c={listings:listings.length,faults:0,eyes:0,fine:0,fix:0,unruled:0};
+    listings.forEach(function(li){
+      if(li.severity==="fault")c.faults++;else c.eyes++;
+      if(li.ruling==="fine")c.fine++;else if(li.ruling==="fix")c.fix++;else c.unruled++;
+    });
+    return c;
+  }
+  function chkRulingsLine(listings){
+    var c=chkRulingCounts(listings);
+    return L("Rulings: ","Décisions : ")+c.listings
+      +L(c.listings===1?" listing in all (":" listings in all (",
+         c.listings===1?" point en tout (":" points en tout (")
+      +c.faults+L(c.faults===1?" fault, ":" faults, ",c.faults===1?" faute, ":" fautes, ")
+      +c.eyes+L(c.eyes===1?" that needs your eye), ":" that need your eye), ",
+                " à vérifier vous-même), ")
+      +c.fine+L(" ruled fine as is, ",c.fine===1?" jugé correct tel quel, ":" jugés corrects tels quels, ")
+      +c.fix+L(" flagged needs fixing, ",c.fix===1?" signalé à corriger, ":" signalés à corriger, ")
+      +c.unruled+L(" not ruled yet.",c.unruled===1?" pas encore jugé.":" pas encore jugés.");
+  }
+  function chkDatePart(iso){return String(iso||"").slice(0,10);}
+  function chkRulingWord(r){
+    return r==="fine"?L("fine as is","correct tel quel")
+      :(r==="fix"?L("needs fixing","à corriger"):L("not ruled yet","pas encore jugé"));
+  }
+  function chkListingStateText(li){
+    if(li.ruling==="fine")
+      return L("Fine as is","Correct tel quel")+(li.date?L(", ruled ",", jugé le ")+chkDatePart(li.date):"")+".";
+    if(li.ruling==="fix")
+      return L("Needs fixing","À corriger")+(li.date?L(", flagged ",", signalé le ")+chkDatePart(li.date):"")+".";
+    if(li.previous&&(li.previous.ruling||li.previous.date)){
+      var what=li.entry?L("This question has changed","Cette question a changé")
+                       :L("This listing has changed","Ce point a changé");
+      var t=what+(li.previous.date?(li.previous.ruling
+          ?L(" since it was ruled on "," depuis la décision du ")
+          :L(" since the note was written on "," depuis l'écriture de la note, le "))+chkDatePart(li.previous.date):"")
+        +(li.previous.ruling?L(" (the old ruling was "," (l'ancienne décision était ")+chkRulingWord(li.previous.ruling)+")":"")
+        +L(". It counts as not ruled yet until you rule on it again.",
+            ". Il compte comme pas encore jugé jusqu'à ce que vous le jugiez de nouveau.");
+      if(li.previous.note)t+=L(" The old note: "," L'ancienne note : ")+li.previous.note;
+      return t;
+    }
+    return L("Not ruled yet.","Pas encore jugé.");
+  }
+  function chkSetRuling(li,ruling){
+    li.ruling=(ruling==="fine"||ruling==="fix")?ruling:"";
+    li.date=new Date().toISOString();
+    li.matched=true;
+    if(li.ruling)li.previous=null;
+  }
+  function chkSetNote(li,note){
+    li.note=String(note==null?"":note);
+    if(!li.date)li.date=new Date().toISOString();
+  }
+  function chkUpdateRulingDoc(doc,courseId,li){
+    /* Only the listing the teacher just touched is written into the
+       document, so records for listings that did not appear, other
+       courses, and a stale ruling nobody has looked at yet all
+       stay exactly as they were loaded. */
+    var c=chkCourseDoc(doc,courseId,true);
+    doc.updated=new Date().toISOString();
+    if(!li.ruling&&!String(li.note||"").trim()&&!li.previous){
+      if(c.entries[li.key]&&c.entries[li.key].listings){
+        delete c.entries[li.key].listings[li.code];
+        if(!Object.keys(c.entries[li.key].listings).length
+           &&Object.keys(c.entries[li.key]).length<=1)delete c.entries[li.key];
+      }
+      return doc;
+    }
+    if(!c.entries[li.key])c.entries[li.key]={listings:{}};
+    if(!c.entries[li.key].listings)c.entries[li.key].listings={};
+    var old=c.entries[li.key].listings[li.code]||{},rec={};
+    Object.keys(old).forEach(function(k){
+      if(["ruling","note","date","fingerprint","severity","previous"].indexOf(k)<0)rec[k]=old[k];
+    });
+    rec.ruling=li.ruling||"";rec.note=String(li.note||"");
+    rec.date=li.date||new Date().toISOString();
+    rec.fingerprint=li.fingerprint;rec.severity=li.severity;
+    if(!li.ruling&&li.previous)rec.previous=li.previous;
+    c.entries[li.key].listings[li.code]=rec;
+    return doc;
+  }
+  function chkCompareFlagged(result,listings,doc,courseId){
+    /* The loop closing: what was flagged needs fixing in the file
+       as loaded, against what this check found. Computed before
+       the teacher touches anything, and carried into the report
+       as computed, so ruling during the session cannot rewrite
+       the before picture. A stopped check never claims a listing
+       is gone from a question it did not reach: those are counted
+       apart, as not compared. A question no longer in the bank at
+       all is honestly gone even then, because the bank's own list
+       is known. Bank-wide listings are always checked. */
+    var c=chkCourseDoc(doc,courseId,false);
+    if(!c)return null;
+    var present={};
+    listings.forEach(function(li){present[li.key+"\n"+li.code]=1;});
+    var unchecked={};
+    (result.uncheckedKeys||[]).forEach(function(k){unchecked[k]=1;});
+    var before=0,still=0,gone=0,uncompared=0;
+    Object.keys(c.entries||{}).forEach(function(key){
+      var ls=(c.entries[key]&&c.entries[key].listings)||{};
+      Object.keys(ls).forEach(function(code){
+        if(ls[code].ruling!=="fix")return;
+        before++;
+        if(present[key+"\n"+code])still++;
+        else if(unchecked[key])uncompared++;
+        else gone++;
+      });
+    });
+    if(!before)return null;
+    var text=before+L(before===1?" listing was flagged needs fixing before this check; "
+                                  :" listings were flagged needs fixing before this check; ",
+                      before===1?" point était signalé à corriger avant cette vérification; "
+                                  :" points étaient signalés à corriger avant cette vérification; ")
+      +still+L(still===1?" still appears":" still appear",still===1?" paraît encore":" paraissent encore")
+      +L(" and "," et ")+gone
+      +L(gone===1?" no longer appears":" no longer appear",gone===1?" ne paraît plus":" ne paraissent plus")
+      +(uncompared?L(", and ",", et ")+uncompared
+          +L(uncompared===1?" could not be compared because the check stopped before its question"
+                            :" could not be compared because the check stopped before their questions",
+              uncompared===1?" n'a pas pu être comparé parce que la vérification s'est arrêtée avant sa question"
+                            :" n'ont pas pu être comparés parce que la vérification s'est arrêtée avant leurs questions"):"")
+      +".";
+    return {before:before,still:still,gone:gone,uncompared:uncompared,text:text};
+  }
+
+  /* Where the rulings live. A writable folder handle reads and
+     writes bank-check-rulings.json in the folder itself, live at
+     the press of the button, with readwrite permission ensured at
+     the save, inside the teacher's own click. The file-picker
+     route cannot write into the folder, so it keeps a browser-side
+     copy in IndexedDB under the folder's name, labelled browser
+     only wherever it is mentioned, with a download the teacher
+     places in the folder. Precedence on that route: a rulings file
+     that was in the folder when it was read is the truth, because
+     it is the copy the whole department shares; the browser copy
+     is read only when the folder held no file. That is also why
+     every browser-only save says to download the file and replace
+     the folder's copy: until the teacher does, the folder's older
+     file is still the shared one. */
+  function chkRulingsFolderStore(handle){
+    return {kind:"folder",handle:handle,
+      readFile:function(name){return readHandleFile(handle,name).then(function(t){return t;},function(){return null;});},
+      writeFile:function(name,text){return writeHandleFile(handle,name,text);}};
+  }
+  function chkRulingsIdbStore(folderName){
+    var key="bankCheckRulings:"+(folderName||"");
+    return {kind:"browser",
+      readFile:function(name){
+        var k=(name===CHK_RULINGS_FILE)?key:("bankCheckRulingsBackup:"+(folderName||"")+":"+name);
+        return idbGet(k).then(function(t){return t==null?null:String(t);},function(){return null;});
+      },
+      writeFile:function(name,text){
+        if(name===CHK_RULINGS_FILE)return idbSet(key,text);
+        return idbSet("bankCheckRulingsBackup:"+(folderName||"")+":"+name,text);
+      }};
+  }
+  var _chkRulingsTestStore=null;
+  function chkRulingsLoaded(raw,store,source,readFailed){
+    var p=chkRulingsParse(raw);
+    return {doc:p.doc,malformed:p.malformed,raw:p.raw,store:store,
+      handle:(store&&store.handle)||null,source:source||"",readFailed:!!readFailed,backedUp:""};
+  }
+  function chkRulingsLoadFallback(store,stagedRaw){
+    if(stagedRaw!=null)return Promise.resolve(chkRulingsLoaded(stagedRaw,store,"staged-file"));
+    return store.readFile(CHK_RULINGS_FILE).then(function(raw){
+      return chkRulingsLoaded(raw,store,raw==null?"none":"browser");
+    },function(){return chkRulingsLoaded(null,store,"none");});
+  }
+  function chkRulingsLoad(folderName,stagedRaw){
+    if(_chkRulingsTestStore){
+      var ts=_chkRulingsTestStore;
+      if(ts.kind==="browser")return chkRulingsLoadFallback(ts,stagedRaw);
+      return ts.readFile(CHK_RULINGS_FILE).then(function(raw){
+        return chkRulingsLoaded(raw,ts,raw==null?"none":"folder");
+      },function(){return chkRulingsLoaded(null,ts,"none",true);});
+    }
+    return idbGet("folder").then(function(handle){
+      if(!handle||typeof handle.name!=="string")
+        return chkRulingsLoadFallback(chkRulingsIdbStore(folderName),stagedRaw);
+      var store=chkRulingsFolderStore(handle);
+      return ensureHandlePerm(handle,"read").then(function(ok){
+        if(!ok)return chkRulingsLoaded(stagedRaw,store,stagedRaw==null?"none":"staged-file",true);
+        return store.readFile(CHK_RULINGS_FILE).then(function(raw){
+          return chkRulingsLoaded(raw,store,raw==null?"none":"folder");
+        });
+      });
+    },function(){return chkRulingsLoadFallback(chkRulingsIdbStore(folderName),stagedRaw);});
+  }
+  function chkRulingsBackupName(){return "bank-check-rulings.backup-"+regToday()+".json";}
+  function chkRulingsSave(loaded){
+    /* One save of the whole document, other courses and all. A
+       malformed file is copied to a dated backup first, once, and
+       a backup already holding different text is never clobbered:
+       the next name is tried. If the folder could not be read live
+       at the check and permission arrives only now, the file is
+       read again and a copy that is not the one the rulings were
+       built on is refused rather than overwritten; the teacher
+       keeps the page and the download, and can check again. */
+    var store=loaded.store;
+    var chain=Promise.resolve();
+    if(store.kind==="folder"&&loaded.handle){
+      chain=ensureHandlePerm(loaded.handle,"readwrite").then(function(ok){
+        if(!ok)throw new Error(L("permission to write to the folder was not granted",
+                                 "la permission d'écrire dans le dossier n'a pas été accordée"));
+        if(!loaded.readFailed)return null;
+        return store.readFile(CHK_RULINGS_FILE).then(function(raw){
+          if(String(raw==null?"":raw)!==String(loaded.raw||""))
+            throw new Error(L("the rulings file in the folder is not the copy this check started from, so it was left alone",
+                              "le fichier de décisions dans le dossier n'est pas la copie de départ de cette vérification, alors il a été laissé tel quel"));
+          loaded.readFailed=false;return null;
+        });
+      });
+    }
+    return chain.then(function(){
+      if(!loaded.malformed||!loaded.raw||loaded.backedUp)return null;
+      var base=chkRulingsBackupName();
+      function tryName(n){
+        var name=n>1?base.replace(/\.json$/,"-"+n+".json"):base;
+        return store.readFile(name).then(function(existing){
+          if(existing!=null&&String(existing)===String(loaded.raw)){loaded.backedUp=name;return null;}
+          if(existing!=null&&n<9)return tryName(n+1);
+          return store.writeFile(name,loaded.raw).then(function(){loaded.backedUp=name;return null;});
+        },function(){
+          return store.writeFile(name,loaded.raw).then(function(){loaded.backedUp=name;return null;});
+        });
+      }
+      return tryName(1);
+    }).then(function(){
+      var text=chkRulingsSerialize(loaded.doc);
+      return store.writeFile(CHK_RULINGS_FILE,text).then(function(){
+        loaded.raw=text;loaded.malformed=false;
+        return {kind:store.kind,backup:loaded.backedUp||""};
+      });
+    });
+  }
+  function chkReportFilename(result){
+    var id=String(result.courseId||result.course||"bank")
+      .replace(/[^A-Za-z0-9._-]+/g,"-").replace(/^-+|-+$/g,"")||"bank";
+    return "bank-check-report-"+id+"-"+regToday()+".txt";
+  }
+  function chkIssueCountText(i,deals){
+    return (deals&&!i.once)?(" ("+i.count+L(" of "," sur ")+deals+L(" deals"," distributions")+")")
+      :(i.count>1?(" ("+i.count+")"):"");
+  }
+  function chkReportText(result,session){
+    /* The report is a repair brief, not only a record (Dec 10,
+       2026): the teacher hands it to an AI tool, or a colleague,
+       along with the bank files. So the instructions travel inside
+       it, tool agnostic, the flagged listings come first with the
+       teacher's notes prominent, the unruled next, and the fine
+       ones last under an explicit do not change these. Without a
+       session (the harness, a bare core run) every listing is
+       honestly not ruled yet. */
     var s=result.summary,lines=[];
+    var listings=(session&&session.listings)||chkListings(result);
     lines.push(L("Check this bank: ","Vérification de cette banque : ")+(result.course||L("local bank","banque locale")));
     lines.push(s.checked+L(" questions checked, "," questions vérifiées, ")+result.dealsPerEntry+
-      L(" deals each ("," distributions chacune (")+s.totalDeals+L(" deals in all)"," distributions en tout")+")"+
+      L(" deals each ("," distributions chacune (")+s.totalDeals+L(" deals in all"," distributions en tout")+")"+
       (result.cancelled?L(", stopped early with ",", arrêtée tôt avec ")+result.unchecked+L(" questions not checked"," questions non vérifiées"):"")+".");
     lines.push(s.faultEntries+L(" questions with faults, "," questions avec des fautes, ")+s.eyeEntries+
       L(" with items that need your eye, "," avec des points à vérifier vous-même, ")+s.cleanEntries+
       L(" clean. Bank-wide: "," propres. Pour toute la banque : ")+s.bankFaults+L(" faults, "," fautes, ")+s.bankEyes+L(" to look at."," à regarder."));
+    lines.push(chkRulingsLine(listings));
+    if(session&&session.comparison)lines.push(session.comparison.text);
     var rc=chkRegCountsText(result.regDiagnostics);
     if(rc)lines.push(L("Registrations read from bank file comments: ","Enregistrements lus dans les commentaires des fichiers de banque : ")+rc+".");
     lines.push(L("What this can and cannot tell you: it deals every question many times and catches mechanical faults (broken choices, missing solutions, generators that throw, diagrams with broken values). It cannot tell whether a keyed answer is the right mathematics, whether the wording is fair, or whether the level is honest. Only a person reading the question can do that.",
       "Ce que ceci peut et ne peut pas vous dire : chaque question est distribuée bien des fois et les fautes mécaniques sont attrapées (choix brisés, solutions absentes, générateurs qui produisent des erreurs, diagrammes aux valeurs brisées). Ceci ne peut pas dire si une réponse du corrigé est la bonne mathématique, si la formulation est juste, ou si le niveau est honnête. Seule une personne qui lit la question peut le faire."));
-    function issueLines(issues,deals){
-      ["fault","eye"].forEach(function(sev){
-        issues.filter(function(i){return i.severity===sev;}).forEach(function(i){
-          lines.push("  ["+(sev==="fault"?L("fault","faute"):L("needs your eye","à vérifier"))+"] "+i.label+
-            (deals&&!i.once?(" ("+i.count+L(" of "," sur ")+deals+L(" deals"," distributions")+")"):(i.count>1?(" ("+i.count+")"):"")));
-          i.examples.forEach(function(ex){
-            if(!ex)return;
-            String(ex).split("\n").forEach(function(ln){lines.push("      "+ln);});
-          });
+    lines.push(L("Fine as is, in this report, is a teacher's ruling on a mechanical listing: this listing was read and accepted. It is not a certification that the mathematics is right.",
+      "Correct tel quel, dans ce rapport, est la décision d'un enseignant sur un point mécanique : ce point a été lu et accepté. Ce n'est pas une certification que les mathématiques sont bonnes."));
+    lines.push(L("This report contains question wording, answers and worked solutions from the bank. Treat it the way you treat the bank itself, and do not share it with students.",
+      "Ce rapport contient des formulations de questions, des réponses et des solutions détaillées de la banque. Traitez-le comme la banque même, et ne le partagez pas avec les élèves."));
+    lines.push("");
+    lines.push(L("Instructions for whoever fixes the bank (a person, or an AI tool given the bank files and this report)",
+                 "Instructions pour la personne qui corrige la banque (une personne, ou un outil d'IA qui reçoit les fichiers de banque et ce rapport)"));
+    [
+      L("1. Fix only the listings under Needs fixing. A listing that is not ruled yet is not an instruction to change anything, and what a listing ruled fine as is accepted must be left alone. One question can carry both: if it is flagged for one listing and fine for another, fix the flagged listing while preserving what the fine ruling accepted, and say plainly if those two cannot both be honoured.",
+        "1. Corrigez seulement les points sous À corriger. Un point pas encore jugé n'est pas une instruction de changer quoi que ce soit, et ce qu'un point jugé correct tel quel a accepté doit être laissé tranquille. Une question peut porter les deux : si elle est signalée pour un point et correcte pour un autre, corrigez le point signalé en préservant ce que la décision correcte a accepté, et dites clairement si les deux ne peuvent pas être respectés ensemble."),
+      L("2. Honour the teacher's note on every flagged listing. The note says what the teacher actually wants, which is sometimes narrower, wider or different from the mechanical listing beside it. If a note and a listing seem to conflict, follow the note and say so in your report.",
+        "2. Respectez la note de l'enseignant sur chaque point signalé. La note dit ce que l'enseignant veut vraiment, ce qui est parfois plus étroit, plus large ou différent du point mécanique à côté. Si une note et un point semblent se contredire, suivez la note et dites-le dans votre rapport."),
+      L("3. Faults travel in families. For every flagged fault, re-check every other question built the same way for the same pattern. Report what the family check finds, question by question, but do not change anything on the strength of it beyond the listings already flagged: those finds are for the teacher to rule on next.",
+        "3. Les fautes voyagent en familles. Pour chaque faute signalée, revérifiez chaque autre question bâtie de la même façon pour le même motif. Rapportez ce que la vérification de la famille trouve, question par question, mais ne changez rien sur cette base au-delà des points déjà signalés : ces trouvailles sont pour la prochaine décision de l'enseignant."),
+      L("4. Keep question ids and registrations (marks, dual-form class, level basis, unit, level and indicators) stable, unless the flagged listing is itself about an id or a registration. Saved assessments point at ids, so a renamed question orphans them. If an id truly has to change, say which and why.",
+        "4. Gardez les identifiants des questions et les enregistrements (points, classe de double forme, base du niveau, unité, niveau et notions) stables, à moins que le point signalé porte lui-même sur un identifiant ou un enregistrement. Les évaluations enregistrées pointent vers les identifiants, alors une question renommée les rend orphelines. Si un identifiant doit vraiment changer, dites lequel et pourquoi."),
+      L("5. A question that makes new numbers has to be right on every version it can deal, not only the example in this report. Guard the numbers so the fault cannot come back on some other deal, and deal the fixed question many times if your tools let you.",
+        "5. Une question qui fait de nouveaux nombres doit être bonne dans chaque version qu'elle peut distribuer, pas seulement l'exemple de ce rapport. Protégez les nombres pour que la faute ne puisse pas revenir dans une autre distribution, et distribuez la question corrigée bien des fois si vos outils le permettent."),
+      L("6. Return the whole revised bank file or files, complete and ready to put back in the folder, not fragments to paste in by hand. With them, return a short report: what you changed, listing by listing, what the family check found, and plainly what you could not verify.",
+        "6. Retournez le ou les fichiers de banque révisés au complet, prêts à remettre dans le dossier, pas des fragments à coller à la main. Avec eux, retournez un court rapport : ce que vous avez changé, point par point, ce que la vérification des familles a trouvé, et clairement ce que vous n'avez pas pu vérifier.")
+    ].forEach(function(t){lines.push(t);});
+    function listingLines(li){
+      var i=li.issue,deals=li.entry?li.entry.deals:0;
+      lines.push("  ["+(i.severity==="fault"?L("fault","faute"):L("needs your eye","à vérifier"))+"] "+i.label
+        +chkIssueCountText(i,deals)+"  ["+L("listing: ","point : ")+li.code+"]");
+      if(li.ruling||li.previous)lines.push("    "+chkListingStateText(li));
+      if(String(li.note||"").trim())
+        String(li.note).split(/\r?\n/).forEach(function(ln,k){
+          lines.push((k===0?L("    Teacher note: ","    Note de l'enseignant : "):"      ")+ln);
         });
+      i.examples.forEach(function(ex){
+        if(!ex)return;
+        String(ex).split("\n").forEach(function(ln){lines.push("      "+ln);});
       });
     }
-    if(result.bankIssues.length){
-      lines.push("");lines.push(L("The bank as a whole","La banque dans son ensemble"));
-      issueLines(result.bankIssues,0);
+    function section(title,ruling){
+      lines.push("");lines.push(title);
+      var mine=listings.filter(function(li){return (li.ruling||"")===ruling;});
+      if(!mine.length){lines.push(L("  (none)","  (aucun)"));return;}
+      var bankWide=mine.filter(function(li){return !li.entry;});
+      if(bankWide.length){
+        lines.push(L("The bank as a whole","La banque dans son ensemble"));
+        bankWide.forEach(listingLines);
+      }
+      result.entries.forEach(function(r){
+        var here=mine.filter(function(li){return li.entry===r;});
+        if(!here.length)return;
+        lines.push(r.id+"  ("+L("unit ","unité ")+r.unit+", "+L("level ","niveau ")+r.level+
+          (r.indicators.length?", "+r.indicators.join(", "):"")+")  "+
+          r.deals+L(" deals: "," distributions : ")+chkTypesText(r.types)+"; "+
+          r.distinct+(r.sigCapped?"+":"")+L(" distinct versions"," versions distinctes"));
+        here.forEach(listingLines);
+      });
     }
-    result.entries.forEach(function(r){
-      if(!r.issues.length)return;
-      lines.push("");
-      lines.push(r.id+"  ("+L("unit ","unité ")+r.unit+", "+L("level ","niveau ")+r.level+
-        (r.indicators.length?", "+r.indicators.join(", "):"")+")  "+
-        r.deals+L(" deals: "," distributions : ")+chkTypesText(r.types)+"; "+
-        r.distinct+(r.sigCapped?"+":"")+L(" distinct versions"," versions distinctes"));
-      issueLines(r.issues,r.deals);
-    });
+    section(L("Needs fixing","À corriger"),"fix");
+    section(L("Not ruled yet (not instructions to change anything)",
+              "Pas encore jugés (pas des instructions de changer quoi que ce soit)"),"");
+    section(L("Fine as is: do not change these","Corrects tels quels : ne changez pas ceux-ci"),"fine");
     var clean=result.entries.filter(function(r){return !r.issues.length;});
     if(clean.length){
       lines.push("");
@@ -1311,32 +1848,168 @@
       +"<p class=\"sub\" id=\"lchkProgress\" role=\"status\"></p>"
       +"<div id=\"lchkOut\"></div>"
       +"<p id=\"lchkCopyWrap\" hidden><button type=\"button\" class=\"alt\" id=\"lchkCopy\">"+esc(L("Copy the report","Copier le rapport"))+"</button> "
+      +"<button type=\"button\" class=\"alt\" id=\"lchkDownloadReport\">"+esc(L("Download the report","Télécharger le rapport"))+"</button> "
+      +"<button type=\"button\" class=\"alt\" id=\"lchkDownloadRulings\">"+esc(L("Download rulings file","Télécharger le fichier de décisions"))+"</button> "
+      +"<button type=\"button\" class=\"alt\" id=\"lchkDownloadBackup\" hidden>"+esc(L("Download the unreadable rulings backup","Télécharger la sauvegarde des décisions illisibles"))+"</button> "
       +"<span class=\"sub\" id=\"lchkStatus\" role=\"status\"></span></p>"
-      +"<p class=\"sub\" id=\"lchkCopyNote\" hidden>"+esc(L("The report is plain text, ready to paste wherever you keep bank notes or ask for help with a fix. It includes question wording and examples from this bank, so treat it the way you treat the bank itself and do not share it with students. It holds no student information, and nothing in it was uploaded.",
-        "Le rapport est du texte simple, prêt à coller là où vous gardez vos notes de banque ou demandez de l'aide pour une correction. Il contient des formulations de questions et des exemples de cette banque, alors traitez-le comme la banque même et ne le partagez pas avec les élèves. Il ne contient aucun renseignement sur les élèves, et rien n'en a été téléversé."))+"</p>"
+      +"<p class=\"sub\" id=\"lchkCopyNote\" hidden>"+esc(L("The report is plain text, and it is written as a repair brief: copy or download it and give it to an AI tool or a colleague along with the bank files, and it says to fix only what you flagged, honour your notes, and leave the fine ones alone. It includes question wording and examples from this bank, so treat it the way you treat the bank itself and do not share it with students. It holds no student information, and nothing in it was uploaded.",
+        "Le rapport est du texte simple, et il est écrit comme un brief de réparation : copiez-le ou téléchargez-le et donnez-le à un outil d'IA ou à un collègue avec les fichiers de banque, et il dit de corriger seulement ce que vous avez signalé, de respecter vos notes, et de laisser les points corrects tranquilles. Il contient des formulations de questions et des exemples de cette banque, alors traitez-le comme la banque même et ne le partagez pas avec les élèves. Il ne contient aucun renseignement sur les élèves, et rien n'en a été téléversé."))+"</p>"
       +"<p id=\"lchkReportWrap\" hidden><textarea id=\"lchkReport\" rows=\"14\" style=\"width:100%;\" readonly></textarea></p>"
       +"</div>";
     sess.parentNode.insertBefore(box,sess);
     var go=document.getElementById("lchkGo"),cancelBtn=document.getElementById("lchkCancel");
     var prog=document.getElementById("lchkProgress"),out=document.getElementById("lchkOut");
-    var lastReport="";
-    function issueHtml(issues,deals){
-      var h="";
-      ["fault","eye"].forEach(function(sev){
-        issues.filter(function(i){return i.severity===sev;}).forEach(function(i){
-          h+="<li><b>"+esc(sev==="fault"?L("Fault: ","Faute : "):L("Needs your eye: ","À vérifier : "))+"</b>"+esc(i.label)
-            +esc(deals&&!i.once?(" ("+i.count+L(" of "," sur ")+deals+L(" deals"," distributions")+")"):(i.count>1?(" ("+i.count+")"):""));
-          if(i.examples.length)h+="<ul>"+i.examples.map(function(ex){
-            return "<li class=\"sub\" style=\"white-space:pre-wrap;margin-bottom:8px;\">"+esc(ex)
-              +(chkExFigs[ex]?"<div style=\"white-space:normal;margin-top:4px;\">"+chkExFigs[ex]+"</div>":"")+"</li>";
-          }).join("")+"</ul>";
-          h+="</li>";
-        });
-      });
-      return h?("<ul>"+h+"</ul>"):"";
+    var lastReport="",chkSession=null,chkReportTimer=null;
+    function chkTagText(li){
+      if(li.ruling==="fine")return L("Fine as is","Correct tel quel")+(li.date?" · "+chkDatePart(li.date):"")+": ";
+      if(li.ruling==="fix")return L("Needs fixing","À corriger")+(li.date?" · "+chkDatePart(li.date):"")+": ";
+      return "";
     }
-    function renderResult(result,elapsed){
+    function listingHtml(li){
+      /* One listing, one ruling. A listing ruled fine as is whose
+         fingerprint still matches comes back folded away, labelled
+         with its ruling and date and never hidden, its controls
+         still inside. A flagged listing stays open, because it is
+         the work list, and so does anything unruled or changed.
+         Nothing folds while the teacher is working: marking a
+         listing fine updates its label, the counts and the report,
+         and leaves it open under their hands. The fold is for the
+         next check. */
+      var i=li.issue,deals=li.entry?li.entry.deals:0;
+      var folded=(li.ruling==="fine"&&li.matched);
+      var h="<details class=\"lchkListing\" data-lchk-idx=\""+li.idx+"\" data-lchk-key=\""+escAttr(li.key)
+        +"\" data-lchk-code=\""+escAttr(li.code)+"\""+(folded?"":" open")+" style=\"margin:0 0 10px;\" >"
+        +"<summary style=\"cursor:pointer;\"><span class=\"lchkRulingTag\"><b>"+esc(chkTagText(li))+"</b></span>"
+        +"<b>"+esc(i.severity==="fault"?L("Fault: ","Faute : "):L("Needs your eye: ","À vérifier : "))+"</b>"
+        +esc(i.label+chkIssueCountText(i,deals))+"</summary>"
+        +"<p class=\"sub lchkRulingState\" style=\"margin:4px 0;\">"+esc(chkListingStateText(li))+"</p>";
+      if(i.examples.length)h+="<ul>"+i.examples.map(function(ex){
+        return "<li class=\"sub\" style=\"white-space:pre-wrap;margin-bottom:8px;\">"+esc(ex)
+          +(chkExFigs[ex]?"<div style=\"white-space:normal;margin-top:4px;\">"+chkExFigs[ex]+"</div>":"")+"</li>";
+      }).join("")+"</ul>";
+      function radio(value,label){
+        return "<label style=\"margin-right:14px;\"><input type=\"radio\" name=\"lchkRuling-"+li.idx
+          +"\" value=\""+escAttr(value)+"\""+((li.ruling||"")===value?" checked":"")+"> "+esc(label)+"</label>";
+      }
+      h+="<fieldset style=\"border:1px solid var(--line,#dfe6f0);border-radius:8px;margin:4px 0 8px;\">"
+        +"<legend class=\"sub\">"+esc(L("Your ruling on this listing","Votre décision sur ce point"))+"</legend>"
+        +"<p style=\"margin:2px 0 6px;\">"
+        +radio("fine",L("Fine as is","Correct tel quel"))
+        +radio("fix",L("Needs fixing","À corriger"))
+        +radio("",L("Not ruled yet","Pas encore jugé"))
+        +"</p>"
+        +"<label class=\"sub\">"+esc(L("Note, in your own words (optional). For a flagged listing, say what you actually want done.",
+                                      "Note, dans vos propres mots (facultative). Pour un point signalé, dites ce que vous voulez vraiment."))
+        +"<textarea class=\"lchkNote\" rows=\"2\" style=\"width:100%;\" placeholder=\""
+        +escAttr(L("For example: the collision is real, keep the question but guard the numbers so the two choices can never match.",
+                   "Par exemple : la collision est réelle, gardez la question mais protégez les nombres pour que les deux choix ne puissent jamais se rencontrer."))
+        +"\">"+esc(li.note||"")+"</textarea></label>"
+        +"</fieldset></details>";
+      return h;
+    }
+    function listingsHtml(listings){
+      return listings.map(listingHtml).join("");
+    }
+    function chkRefreshReport(){
+      if(!chkSession)return;
+      lastReport=chkReportText(chkSession.result,chkSession);
+      var ta=document.getElementById("lchkReport");
+      if(ta)ta.value=lastReport;
+      var line=document.getElementById("lchkRulingsLine");
+      if(line)line.textContent=chkRulingsLine(chkSession.listings);
+    }
+    function chkSaveStatus(t){
+      var el=document.getElementById("lchkSaveStatus");
+      if(el)el.textContent=t;
+    }
+    function chkQueueSave(){
+      /* Autosave, one write at a time, the whole document each
+         time, so two quick rulings cannot race each other into the
+         folder. A failure is said plainly and never dressed as a
+         save: the rulings stay on the page and the download button
+         is right there. */
+      var session=chkSession;
+      if(!session)return;
+      function doSave(){
+        chkSaveStatus(L("Saving rulings...","Enregistrement des décisions..."));
+        return chkRulingsSave(session.loaded).then(function(res){
+          if(chkSession!==session)return;
+          chkSaveStatus(res.kind==="folder"
+            ?L("Rulings saved in bank-check-rulings.json in this folder.",
+               "Décisions enregistrées dans bank-check-rulings.json dans ce dossier.")
+              +(res.backup?" "+L("The unreadable file that was there was copied to ","Le fichier illisible qui s'y trouvait a été copié dans ")+res.backup+L(" first."," d'abord."):"")
+            :L("Rulings saved in this browser only. Download the rulings file and place it in the bank folder, replacing the older copy, so they travel with the folder and the next person sees them.",
+               "Décisions enregistrées dans ce navigateur seulement. Téléchargez le fichier de décisions et placez-le dans le dossier de banques, en remplaçant l'ancienne copie, pour qu'elles voyagent avec le dossier et que la prochaine personne les voie.")
+              +(res.backup?" "+L("A backup of the unreadable file is kept in this browser, and the backup download button below has it as ","Une sauvegarde du fichier illisible est gardée dans ce navigateur, et le bouton de téléchargement de la sauvegarde ci-dessous l'a sous le nom ")+res.backup+".":""));
+        },function(e){
+          if(chkSession!==session)return;
+          chkSaveStatus(L("The rulings could not be saved: ","Les décisions n'ont pas pu être enregistrées : ")
+            +syntaxName(e)+L(". They are still on this page. Download the rulings file below before leaving, and place it in the bank folder yourself.",
+                              ". Elles sont encore sur cette page. Téléchargez le fichier de décisions ci-dessous avant de partir, et placez-le vous-même dans le dossier de banques."));
+        });
+      }
+      session.saveChain=session.saveChain.then(doSave,doSave);
+    }
+    function chkSyncNotes(saveIfChanged){
+      if(!chkSession)return;
+      var changed=false;
+      Array.prototype.forEach.call(out.querySelectorAll(".lchkListing"),function(box){
+        var li=chkSession.listings[Number(box.getAttribute("data-lchk-idx"))];
+        var ta=box.querySelector(".lchkNote");
+        if(li&&ta&&ta.value!==li.note){
+          chkSetNote(li,ta.value);
+          chkUpdateRulingDoc(chkSession.loaded.doc,chkSession.courseId,li);
+          changed=true;
+        }
+      });
+      if(changed&&saveIfChanged)chkQueueSave();
+    }
+    function chkListingBox(li){
+      return out.querySelector(".lchkListing[data-lchk-idx=\""+li.idx+"\"]");
+    }
+    function chkPaintListing(li){
+      var box=chkListingBox(li);
+      if(!box)return;
+      var tag=box.querySelector(".lchkRulingTag");
+      if(tag)tag.innerHTML="<b>"+esc(chkTagText(li))+"</b>";
+      var st=box.querySelector(".lchkRulingState");
+      if(st)st.textContent=chkListingStateText(li);
+    }
+    /* Ruling controls, by delegation, so a render never has to wire
+       hundreds of listings one by one. Typing a note updates the
+       report in a moment and saves nothing per keystroke; leaving
+       the note, or choosing a ruling, saves. The result is never
+       re-rendered under the teacher, so focus and open listings
+       stay where they left them. */
+    out.addEventListener("input",function(ev){
+      if(!chkSession||!ev.target.classList||!ev.target.classList.contains("lchkNote"))return;
+      var box=ev.target.closest(".lchkListing");
+      var li=box&&chkSession.listings[Number(box.getAttribute("data-lchk-idx"))];
+      if(!li)return;
+      chkSetNote(li,ev.target.value);
+      chkUpdateRulingDoc(chkSession.loaded.doc,chkSession.courseId,li);
+      if(chkReportTimer)clearTimeout(chkReportTimer);
+      chkReportTimer=setTimeout(chkRefreshReport,250);
+    });
+    out.addEventListener("change",function(ev){
+      if(!chkSession)return;
+      var box=ev.target.closest&&ev.target.closest(".lchkListing");
+      var li=box&&chkSession.listings[Number(box.getAttribute("data-lchk-idx"))];
+      if(!li)return;
+      if(ev.target.type==="radio")chkSetRuling(li,ev.target.value);
+      else if(ev.target.classList&&ev.target.classList.contains("lchkNote"))chkSetNote(li,ev.target.value);
+      else return;
+      chkUpdateRulingDoc(chkSession.loaded.doc,chkSession.courseId,li);
+      chkPaintListing(li);
+      chkRefreshReport();
+      chkQueueSave();
+    });
+    function renderResult(result,elapsed,loaded,courseId){
       var s=result.summary,h="";
+      var listings=chkApplyRulings(result,loaded.doc,courseId);
+      chkSession={result:result,listings:listings,loaded:loaded,courseId:courseId,
+        comparison:chkCompareFlagged(result,listings,loaded.doc,courseId),
+        malformedRaw:loaded.malformed?loaded.raw:"",saveChain:Promise.resolve()};
       h+="<p><b>"+esc(s.checked+L(" questions checked, "," questions vérifiées, ")+result.dealsPerEntry
         +L(" deals each ("," distributions chacune (")+s.totalDeals+L(" deals in all, "," distributions en tout, ")
         +elapsed+L(" seconds)"," secondes)")
@@ -1345,16 +2018,38 @@
         +L(" with items that need your eye, "," avec des points à vérifier vous-même, ")+s.cleanEntries
         +L(" clean. Bank-wide: "," propres. Pour toute la banque : ")+s.bankFaults+L(" faults, "," fautes, ")
         +s.bankEyes+L(" to look at."," à regarder."))+"</p>";
+      h+="<p id=\"lchkRulingsLine\"><b>"+esc(chkRulingsLine(listings))+"</b></p>";
+      if(chkSession.comparison)h+="<p>"+esc(chkSession.comparison.text)+"</p>";
+      var notices=[];
+      if(loaded.malformed)notices.push(L("bank-check-rulings.json could not be read, so it is being treated as empty and no earlier rulings are shown. It will not be overwritten as-is: a dated backup copy is made before any save replaces it.",
+        "Le fichier bank-check-rulings.json n'a pas pu être lu, alors il est traité comme vide et aucune décision antérieure n'est montrée. Il ne sera pas écrasé tel quel : une copie de sauvegarde datée est faite avant que tout enregistrement le remplace."));
+      if(loaded.readFailed&&loaded.store.kind==="folder")notices.push(L("The folder could not be read again just now, so any rulings shown are from the copy read when the folder was opened. Saving will ask for the folder permission and will refuse to overwrite a file that is not that copy.",
+        "Le dossier n'a pas pu être relu à l'instant, alors les décisions montrées viennent de la copie lue à l'ouverture du dossier. L'enregistrement demandera la permission du dossier et refusera d'écraser un fichier qui n'est pas cette copie."));
+      if(listings.length){
+        notices.push(loaded.store.kind==="folder"
+          ?L("Rule on each listing below, fine as is or needs fixing, with a note if you have one. Rulings save themselves in bank-check-rulings.json in this folder as you make them.",
+             "Jugez chaque point ci-dessous, correct tel quel ou à corriger, avec une note si vous en avez une. Les décisions s'enregistrent d'elles-mêmes dans bank-check-rulings.json dans ce dossier au fur et à mesure.")
+          :L("Rule on each listing below, fine as is or needs fixing, with a note if you have one. This browser route cannot write into the folder, so rulings are kept in this browser only: download the rulings file below and place it in the bank folder, replacing the older copy, so they travel with the folder."
+             +(loaded.source==="staged-file"?" The rulings shown were read from the bank-check-rulings.json that was in the folder when it was opened, and that file stays the shared copy until you replace it.":""),
+             "Jugez chaque point ci-dessous, correct tel quel ou à corriger, avec une note si vous en avez une. Ce parcours de navigateur ne peut pas écrire dans le dossier, alors les décisions sont gardées dans ce navigateur seulement : téléchargez le fichier de décisions ci-dessous et placez-le dans le dossier de banques, en remplaçant l'ancienne copie, pour qu'elles voyagent avec le dossier."
+             +(loaded.source==="staged-file"?" Les décisions montrées ont été lues dans le bank-check-rulings.json qui était dans le dossier à son ouverture, et ce fichier reste la copie partagée jusqu'à ce que vous le remplaciez.":"")));
+        notices.push(L("A ruling reopens when the question itself or its registrations change, and a bank-wide ruling reopens when its examples or count change. One honest limit: a shared helper outside a question's own generator can change what it deals without reopening its rulings, so a helper change is worth a fresh read of the questions that use it.",
+          "Une décision se rouvre quand la question même ou ses enregistrements changent, et une décision pour toute la banque se rouvre quand ses exemples ou son nombre changent. Une limite honnête : une fonction partagée à l'extérieur du générateur d'une question peut changer ce qu'elle distribue sans rouvrir ses décisions, alors un changement à une telle fonction mérite une relecture des questions qui l'utilisent."));
+      }
+      notices.forEach(function(t){h+="<p class=\"sub\">"+esc(t)+"</p>";});
+      h+="<p class=\"sub\" id=\"lchkSaveStatus\" role=\"status\"></p>";
       var rc=chkRegCountsText(result.regDiagnostics);
       if(rc)h+="<p class=\"sub\">"+esc(L("Registrations read from bank file comments: ","Enregistrements lus dans les commentaires des fichiers de banque : ")+rc+".")+"</p>";
-      if(result.bankIssues.length)h+="<h3>"+esc(L("The bank as a whole","La banque dans son ensemble"))+"</h3>"+issueHtml(result.bankIssues,0);
+      var bankWide=listings.filter(function(li){return !li.entry;});
+      if(bankWide.length)h+="<h3>"+esc(L("The bank as a whole","La banque dans son ensemble"))+"</h3>"+listingsHtml(bankWide);
       result.entries.forEach(function(r){
-        if(!r.issues.length)return;
+        var here=listings.filter(function(li){return li.entry===r;});
+        if(!here.length)return;
         h+="<h3 style=\"margin-bottom:2px;\">"+esc(r.id)+"</h3><p class=\"sub\" style=\"margin-top:0;\">"
           +esc(L("Unit ","Unité ")+r.unit+", "+L("level ","niveau ")+r.level+(r.indicators.length?", "+r.indicators.join(", "):"")
             +" · "+r.deals+L(" deals: "," distributions : ")+chkTypesText(r.types)+" · "
             +r.distinct+(r.sigCapped?"+":"")+L(" distinct versions"," versions distinctes"))+"</p>"
-          +issueHtml(r.issues,r.deals);
+          +listingsHtml(here);
       });
       h+="<details><summary>"+esc(L("Every question: deals, types and distinct versions","Chaque question : distributions, types et versions distinctes"))+"</summary><ul>"
         +result.entries.map(function(r){
@@ -1363,12 +2058,14 @@
               +(r.issues.length?"":L(" · clean"," · propre")))+"</li>";
           }).join("")+"</ul></details>";
       out.innerHTML=h;
-      lastReport=chkReportText(result);
       document.getElementById("lchkCopyWrap").hidden=false;
       document.getElementById("lchkCopyNote").hidden=false;
-      document.getElementById("lchkReport").value=lastReport;
+      var backupBtn=document.getElementById("lchkDownloadBackup");
+      if(backupBtn)backupBtn.hidden=!(chkSession.malformedRaw&&loaded.store.kind!=="folder");
+      chkRefreshReport();
     }
     document.getElementById("lchkCopy").addEventListener("click",function(){
+      chkSyncNotes(true);chkRefreshReport();
       var st=document.getElementById("lchkStatus");
       function fallback(){
         document.getElementById("lchkReportWrap").hidden=false;
@@ -1381,15 +2078,47 @@
         },fallback);
       else fallback();
     });
+    document.getElementById("lchkDownloadReport").addEventListener("click",function(){
+      if(!chkSession)return;
+      chkSyncNotes(true);chkRefreshReport();
+      downloadText(chkReportFilename(chkSession.result),lastReport,"text/plain");
+      document.getElementById("lchkStatus").textContent=
+        L("Report downloaded as ","Rapport téléchargé sous le nom ")+chkReportFilename(chkSession.result)
+        +L(". Give it to an AI tool or a colleague along with the bank files: the repair instructions and your rulings and notes are inside it.",
+            ". Donnez-le à un outil d'IA ou à un collègue avec les fichiers de banque : les instructions de réparation et vos décisions et notes sont dedans.");
+    });
+    document.getElementById("lchkDownloadRulings").addEventListener("click",function(){
+      if(!chkSession)return;
+      chkSyncNotes(true);
+      downloadText(CHK_RULINGS_FILE,chkRulingsSerialize(chkSession.loaded.doc),"application/json");
+      document.getElementById("lchkStatus").textContent=chkSession.loaded.store.kind==="folder"
+        ?L("Rulings file downloaded. The folder's own copy is already kept current as you rule.",
+           "Fichier de décisions téléchargé. La copie du dossier est déjà gardée à jour au fur et à mesure.")
+        :L("Rulings file downloaded. Place bank-check-rulings.json in the bank folder, replacing the older copy, so the rulings travel with the folder.",
+           "Fichier de décisions téléchargé. Placez bank-check-rulings.json dans le dossier de banques, en remplaçant l'ancienne copie, pour que les décisions voyagent avec le dossier.");
+    });
+    document.getElementById("lchkDownloadBackup").addEventListener("click",function(){
+      if(!chkSession||!chkSession.malformedRaw)return;
+      downloadText(chkRulingsBackupName(),chkSession.malformedRaw,"application/json");
+      document.getElementById("lchkStatus").textContent=
+        L("The unreadable rulings file was downloaded as ","Le fichier de décisions illisible a été téléchargé sous le nom ")
+        +chkRulingsBackupName()+L(", exactly as it was found.",", exactement comme il a été trouvé.");
+    });
     go.addEventListener("click",function(){
       var bank=(typeof BANK!=="undefined"&&BANK)||[];
       var deals=parseInt(document.getElementById("lchkDeals").value,10)||2000;
       var ctx=chkContext();
-      var run={idx:0,st:null,left:0,entries:[],cancelled:false,t0:Date.now(),doneDeals:0};
-      go.disabled=true;cancelBtn.hidden=false;out.innerHTML="";
+      var courseId=(window.__COURSE&&window.__COURSE.id)||"";
+      var staged=null;
+      try{staged=JSON.parse(sessionStorage.getItem(LS_KEY)||"null");}catch(e){}
+      var folderName=(staged&&staged.folderName)||("course:"+courseId);
+      var run={idx:0,st:null,left:0,entries:[],cancelled:false,t0:Date.now(),doneDeals:0,loaded:null};
+      go.disabled=true;cancelBtn.hidden=false;out.innerHTML="";chkSession=null;
       document.getElementById("lchkCopyWrap").hidden=true;
       document.getElementById("lchkCopyNote").hidden=true;
       document.getElementById("lchkReportWrap").hidden=true;
+      /* Cancel is armed before the rulings are read, so a press
+         during the read is a real cancel and not a lost click. */
       cancelBtn.onclick=function(){run.cancelled=true;};
       function paint(currentId){
         var secs=Math.round((Date.now()-run.t0)/1000);
@@ -1399,14 +2128,17 @@
       }
       function finishRun(){
         if(run.st&&run.st.deals>0){run.entries.push(chkEntryFinish(run.st));run.st=null;}
+        var allKeys=chkEntryKeys(bank.map(function(e){return String((e&&e.id)||"(no id)");}));
         var result={dealsPerEntry:deals,cancelled:run.cancelled,
           unchecked:Math.max(0,bank.length-run.entries.length),
+          uncheckedKeys:allKeys.slice(run.entries.length),
+          courseId:courseId,
           course:(window.__COURSE&&(window.__COURSE.shortName||window.__COURSE.id))||"",
           bankIssues:chkBankIssues(bank,ctx),regDiagnostics:ctx.regDiagnostics,entries:run.entries};
         chkSummarize(result);
         prog.textContent="";
         go.disabled=false;cancelBtn.hidden=true;
-        renderResult(result,Math.round((Date.now()-run.t0)/1000));
+        renderResult(result,Math.round((Date.now()-run.t0)/1000),run.loaded,courseId);
       }
       function step(){
         if(run.cancelled||run.idx>=bank.length){finishRun();return;}
@@ -1429,7 +2161,18 @@
         setTimeout(step,0);
       }
       if(!bank.length){prog.textContent=L("This bank holds no questions to check.","Cette banque ne contient aucune question à vérifier.");go.disabled=false;cancelBtn.hidden=true;return;}
-      step();
+      /* The saved rulings first, live from the folder where a handle
+         allows it, so the check that follows is read against them:
+         what still appears, what is gone, and what changed under
+         its ruling. */
+      prog.textContent=L("Reading the saved rulings...","Lecture des décisions enregistrées...");
+      chkRulingsLoad(folderName,(staged&&"rulingsRaw" in staged)?staged.rulingsRaw:null).then(function(loaded){
+        run.loaded=loaded;
+        if(run.cancelled)finishRun();else step();
+      },function(){
+        run.loaded=chkRulingsLoaded(null,chkRulingsIdbStore(folderName),"none",true);
+        if(run.cancelled)finishRun();else step();
+      });
     });
   }
 
@@ -1443,6 +2186,14 @@
     mfCompose:mfCompose,mfSuggestId:mfSuggestId,
     parseCommentRegs:parseCommentRegs,_readmeText:LF_README,_readmeTextFr:LF_README_FR,
     _checkBankCore:checkBankCore,_checkEntry:checkEntry,_checkReportText:chkReportText,
+    _chkRulingsParse:chkRulingsParse,_chkRulingsSerialize:chkRulingsSerialize,
+    _chkApplyRulings:chkApplyRulings,_chkListings:chkListings,_chkRulingCounts:chkRulingCounts,
+    _chkCompareFlagged:chkCompareFlagged,_chkUpdateRulingDoc:chkUpdateRulingDoc,
+    _chkSetRuling:chkSetRuling,_chkSetNote:chkSetNote,_chkRulingsLoad:chkRulingsLoad,
+    _chkRulingsSave:chkRulingsSave,_chkReportFilename:chkReportFilename,
+    _chkEntryFingerprint:chkEntryFingerprint,_chkRulingsFile:CHK_RULINGS_FILE,
+    _setCheckRulingsTestStore:function(st){_chkRulingsTestStore=st;},
+    _readFolderHandle:readFolderHandle,
     _setDownloadHook:function(f){_downloadHook=f;},
     _setRegTestStore:function(s){_regTestStore=s;},
     _renderFromMap:function(map,allJs,src){if(renderFromMapHook)return renderFromMapHook(map,allJs,src);},
@@ -1461,9 +2212,11 @@
      Convention: any change a local teacher would notice adds a
      line here, newest first, dated, in plain words, and bumps
      LF_WN_LATEST so the dot shows again. Only what shipped. */
-  var LF_WN_LATEST="2026-12-10f";
+  var LF_WN_LATEST="2026-12-10g";
   var LF_WHATS_NEW=[
     {date:"December 10, 2026",dateFr:"10 décembre 2026",items:[
+      ["Check this bank now takes your ruling on every listing. Mark each fault and each needs-your-eye item fine as is or needs fixing, add a note in your own words, and the rulings are saved in bank-check-rulings.json in your folder, so the next check remembers them: fine ones come back folded away, flagged ones stay in front of you, and a question that changed since you ruled on it reopens for a fresh ruling instead of keeping the old one. The report can be copied or downloaded, and it is written as a repair brief: hand it to an AI tool or a colleague along with the bank files and it says to fix only what is flagged, honour your notes, leave the fine ones alone, and check the rest of the family for the same fault. Each check also says how many flagged listings still appear and how many are gone.",
+       "Vérifier cette banque prend maintenant votre décision sur chaque point. Marquez chaque faute et chaque point à vérifier comme correct tel quel ou à corriger, ajoutez une note dans vos propres mots, et les décisions sont enregistrées dans bank-check-rulings.json dans votre dossier, alors la prochaine vérification s'en souvient : les points corrects reviennent repliés, les points signalés restent devant vous, et une question qui a changé depuis votre décision se rouvre pour une décision fraîche au lieu de garder l'ancienne. Le rapport peut être copié ou téléchargé, et il est écrit comme un brief de réparation : donnez-le à un outil d'IA ou à un collègue avec les fichiers de banque et il dit de corriger seulement ce qui est signalé, de respecter vos notes, de laisser les points corrects tranquilles, et de vérifier le reste de la famille pour la même faute. Chaque vérification dit aussi combien de points signalés paraissent encore et combien ont disparu."],
       ["Check this bank shows the whole question now. Every fault and every needs-your-eye listing carries a dealt example with the question, all the choices with the keyed answer marked, and the worked solution, or the sentence the listing is about when the solution is long, with the diagrams drawn beside it on screen. The copied report carries the same, in plain text. And explanatory comments in bank files are no longer mistaken for broken registrations: only a comment actually shaped like a registration, an id and an equals sign, can be listed as unreadable.",
        "Vérifier cette banque montre maintenant la question entière. Chaque faute et chaque point à vérifier porte un exemple distribué avec la question, tous les choix avec la bonne réponse marquée, et la solution détaillée, ou la phrase visée quand la solution est longue, avec les diagrammes dessinés à côté à l'écran. Le rapport copié porte la même chose, en texte simple. Et les commentaires explicatifs dans les fichiers de banque ne sont plus pris pour des enregistrements brisés : seul un commentaire vraiment en forme d'enregistrement, un identifiant et un signe égal, peut être listé comme illisible."],
       ["Check this bank no longer expects four choices. True/false questions and steady three or five choice questions are your bank's own design and pass without a word; the check still catches a question that deals fewer than two choices, or one whose number of choices changes between versions, which usually means two choices collided. And when you finish typing changes directly on an assessment or sheet, a short reminder now says those changes live in that copy only, so you can print or download it before saving or leaving.",

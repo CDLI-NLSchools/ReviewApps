@@ -1202,3 +1202,76 @@ tool needs and it answers latex-or-text at a glance; on screen the
 diagrams themselves render beside the example (chkExFigs, keyed by
 example text, capped). Clean questions keep their one summary
 line. What's new token 2026-12-10f.
+
+## Check this bank ruling workflow (Dec 10, 2026)
+
+Jason, after his first real run: mark questions good to go, flag
+ones that need fixing, leave space for teacher input, download
+the report with the rulings, upload bank and report to an AI
+tool to fix. Built the same day; local.html only, hosted
+byte-identical.
+
+Every listing, entry and bank-wide, carries its own ruling
+(fine as is, needs fixing, not ruled yet) and a note in the
+teacher's words, listing-level, so one question can be fine on
+one listing and flagged on another. Counts update live.
+Rulings autosave to one file per folder,
+bank-check-rulings.json, course-keyed
+(courses > entries, __bank__ for bank-wide, duplicate ids apart
+as id#2 > listings by code, each with ruling, note, ISO date,
+fingerprint, severity, and previous on a changed unruled
+record). No identity collected. Other courses and unknown
+fields are preserved; only the touched listing is written.
+Folder handle reads live and writes with permission ensured in
+the click, refusing to overwrite a file that is not the copy
+the check started from. File-picker route: a rulings file in
+the folder at the read is the truth and is staged with the
+course; the IndexedDB bridge is read only when the folder held
+none, every browser-only save says to download and replace the
+folder copy, and the download button always stands. Malformed
+rulings are treated as empty, warned about, and copied to a
+dated backup (never clobbering a different backup) before any
+save, the registry house rule.
+
+Fingerprints are cyrb53 under two seeds. Entry: generator
+source plus id, unit, level, kind, indicators and the marks,
+dual-form and level-basis registrations. Bank-wide: code,
+severity, count and the stable facts behind the examples,
+never the localized label, so switching language does not
+reopen a ruling. Fine and unchanged returns folded and
+labelled with date, note and controls inside; flagged stays
+open; changed reopens unruled with the old ruling and note
+shown and the note prefilled. Honest limit, on screen: a shared
+helper outside a generator's own source can change what it
+deals without reopening rulings.
+
+The report, copy or download, is a repair brief: summary,
+rulings line, before/after (flagged before this check, still
+appears, no longer appears; cancelled checks count unreached
+apart), limits, fine as is is a ruling on a mechanical listing
+and not a certification the mathematics is right, the
+question-wording warning, then six tool-agnostic instructions
+(fix only flagged, one question can carry both a fine and a
+flagged listing so preserve what the fine ruling accepted,
+honour notes, faults travel in families but report finds
+rather than changing beyond flagged, stable ids and
+registrations, right on every deal, whole revised files plus
+what could not be verified). Needs fixing first with teacher
+notes before examples, not ruled yet next, fine as is last
+under do not change these, whole-question examples throughout.
+Folder README (both languages) names the rulings file and its
+dated backups. What's new token 2026-12-10g. Gate:
+tests/check-local-bankcheck.js 170/0, real surface flows for
+folder, fallback, malformed, permission refusal, write
+failure and French. Not exercised: real Chrome permission
+prompts and real IndexedDB (jsdom has neither); a live Chrome
+pass is worth it. Concurrent synced-folder editing is
+last-write-wins, the registry posture.
+
+Help drafts, not edited, alignment spots: document 3 step 3
+and document 4's routine now have the ruling loop (rule, note,
+download the repair brief, bank plus report to the AI tool,
+re-check and read the before/after line); document 5's folder
+contents gain bank-check-rulings.json and its backups; any
+checker description should say fine as is is a ruling on a
+mechanical listing, not a certification.

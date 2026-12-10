@@ -41,7 +41,21 @@
       duplicate comment where the last wins, sibling comments and
       ordinary prose left alone.
    5. A French local course under a French teacher: the check
-      surface and the resume banner in French. */
+      surface and the resume banner in French.
+   6. Teacher rulings, the folder route end to end (Dec 10, 2026):
+      controls on every listing, one question fine and flagged at
+      once, an unruled note, autosave to bank-check-rulings.json
+      with the other course preserved, the report as a repair
+      brief in order, and a rerun where the fine listing folds,
+      the flagged stay open and the before picture is said.
+   7. A changed generator reopens its rulings unruled, old ruling
+      and note shown, a note-only edit keeping the old ruling as
+      previous, and the gone listing counted.
+   8. The file-picker route: a malformed bridge file warned about,
+      backed up dated before the save, browser-only words, the
+      rulings and backup downloads, and placed-file precedence.
+   9. The French rulings surface and repair brief, bank wording
+      verbatim inside it. */
 const fs = require("fs");
 const { JSDOM, VirtualConsole } = require("jsdom");
 const ROOT = process.env.HOME + "/workspace/review-app-unified";
@@ -281,6 +295,36 @@ E("x-words",2,["2.1"],1,"sr",function(){
 });
 `;
 
+/* The rulings fixture (Dec 10, 2026): one bank-wide fault, one
+   question carrying a fault and a needs-your-eye listing that is
+   the whole point of it (so the two can be ruled independently),
+   a duplicate-choice fault, a fixed question to leave unruled,
+   and a clean one. The changed twin changes only r-value's
+   generator and drops the ghost registration, byte for byte
+   otherwise, so fingerprints move exactly where the bank moved. */
+const RULINGS_COMMON = `
+E("r-dup",1,["1.1"],1,"sr",function(){
+  var n=ri(5,40);
+  return {prompt:"Pick "+n+".",type:"mc",options:[String(n),String(n)+" ",String(n+1),String(n+2)],correct:0,solution:"It is "+n+"." };
+});
+E("r-fixed",1,["1.1"],1,"nr",function(){ return numq("What is 2 + 2?",4,0,"2 + 2 = 4."); });
+E("r-clean",1,["1.2"],1,"nr",function(){ var n=ri(3,40); return numq("Calculate "+n+" + 1.",n+1,0,n+" + 1 = "+(n+1)+"."); });
+`;
+function rulingsValue(prompt) {
+  return `
+E("r-value",1,["1.2"],2,"sr",function(){
+  var n=ri(2,9);
+  return {prompt:"${prompt}",type:"mc",
+    options:["\\\\(\\\\frac{1}{3}\\\\)","\\\\(\\\\frac{2}{6}\\\\)","\\\\(\\\\frac{1}{2}\\\\)","\\\\(\\\\frac{1}{4}\\\\)"],
+    correct:0,solution:""};
+});
+`;
+}
+const RULINGS_BANK = `window.__BANK_CRMARKS={"r-ghost":3};\n` +
+  rulingsValue('Batch "+n+": which fraction names one third of a whole?') + RULINGS_COMMON;
+const RULINGS_BANK_CHANGED =
+  rulingsValue('Batch "+n+": which fraction is one third of a whole, in lowest terms?') + RULINGS_COMMON;
+
 (async function main() {
   /* ---------- 1. picker: doors, README, the pick bug ---------- */
   const staged = { course: { id: "chk-staged", shortName: "Staged Course" }, bankText: "/* staged */", folderName: "Old" };
@@ -382,6 +426,24 @@ E("x-words",2,["2.1"],1,"sr",function(){
   const brokenStage = await stage("chk-broken", "Check Broken", BROKEN_BANK);
   const conflictStage = await stage("chk-conflict", "Check Conflict", CONFLICT_BANK);
   const frStage = await stage("chk-fr", "Vérification", CLEAN_BANK, { language: "fr" });
+  const rulingsStage = await stage("chk-rulings", "Check Rulings", RULINGS_BANK);
+  const rulingsChangedStage = await stage("chk-rulings", "Check Rulings", RULINGS_BANK_CHANGED);
+  const rulingsFrStage = await stage("chk-rulings-fr", "Décisions", RULINGS_BANK, { language: "fr" });
+  /* A rulings file placed in the folder by hand is captured at the
+     read and staged with the course, both routes. */
+  const placedRes = await pw.__LOCAL_LOADER.loadFromFiles(
+    { "manifest.json": manifest("chk-rulings", "Check Rulings"), "bank.js": RULINGS_BANK,
+      "bank-check-rulings.json": '{"version":1,"courses":{}}' },
+    ["manifest.json", "bank.js", "bank-check-rulings.json"]);
+  pw.__LOCAL_LOADER.stageRecord(placedRes.courses[0], "BankFolder");
+  ok(placedRes.rulingsRaw === '{"version":1,"courses":{}}' &&
+     JSON.parse(pw.__sess.getItem("raLocalCourse")).rulingsRaw === '{"version":1,"courses":{}}',
+    "staging: bank-check-rulings.json is captured at the folder read and staged with the course");
+  const handleRead = await pw.__LOCAL_LOADER._readFolderHandle(mockHandle("BankFolder",
+    { "manifest.json": manifest("chk-rulings", "Check Rulings"), "bank.js": RULINGS_BANK,
+      "bank-check-rulings.json": '{"version":1,"courses":{}}' }));
+  ok(handleRead.map["bank-check-rulings.json"] === '{"version":1,"courses":{}}',
+    "staging: the directory-handle read captures the rulings file too");
   ok(cleanStage.commentRegs && cleanStage.commentRegs.crmarks["c-dual"] === 3,
     "staging: comment registrations ride the staged record");
   P.dom.window.close();
@@ -633,6 +695,339 @@ E("x-words",2,["2.1"],1,"sr",function(){
      /sept jours/.test(fd.getElementById("resumeBar").textContent),
     "french: the resume banner in French, limits included");
   F.dom.window.close();
+
+
+  /* ---------- 6. rulings: the folder route, end to end ---------- */
+  function mockRulingsStore(kind, files) {
+    const st = { kind: kind, files: Object.assign({}, files || {}), writes: [] };
+    st.readFile = (n) => Promise.resolve(st.files[n] == null ? null : st.files[n]);
+    st.writeFile = (n, t) => { st.files[n] = String(t); st.writes.push(n); return Promise.resolve(); };
+    return st;
+  }
+  const listingBox = (doc, key, code) =>
+    doc.querySelector('.lchkListing[data-lchk-key="' + key + '"][data-lchk-code="' + code + '"]');
+  function ruleOn(doc, key, code, value) {
+    const box = listingBox(doc, key, code);
+    box.querySelector('input[type="radio"][value="' + value + '"]').click();
+    return box;
+  }
+  function noteOn(w, doc, key, code, text) {
+    const box = listingBox(doc, key, code), ta = box.querySelector(".lchkNote");
+    ta.value = text;
+    ta.dispatchEvent(new w.Event("change", { bubbles: true }));
+    return box;
+  }
+  async function runCheck(doc, deals) {
+    doc.getElementById("lchkDeals").value = String(deals || 500);
+    doc.getElementById("lchkGo").click();
+    return until(() => doc.getElementById("lchkRulingsLine") &&
+      /questions checked|questions vérifiées/.test(doc.getElementById("lchkOut").textContent), 12000);
+  }
+
+  const R = await boot("course=chk-rulings&local=1", { stage: rulingsStage });
+  const rw = R.dom.window, rd = rw.document;
+  const otherCourse = { entries: { "o-one": { listings: { fixed: {
+    ruling: "fine", note: "the other course, untouched", date: "2026-12-01T10:00:00.000Z",
+    fingerprint: "abc", severity: "eye" } } } } };
+  const folderStore = mockRulingsStore("folder", { "bank-check-rulings.json": JSON.stringify({
+    version: 1, departmentNote: "keep me", courses: { "other-course": otherCourse } }) });
+  rw.__LOCAL_LOADER._setCheckRulingsTestStore(folderStore);
+  const rDownloads = [];
+  rw.__LOCAL_LOADER._setDownloadHook((n, t, type) => rDownloads.push({ n, t, type }));
+  ok(await runCheck(rd), "rulings: the check runs with the saved rulings read first");
+  const boxes = rd.querySelectorAll(".lchkListing");
+  ok(boxes.length === 5, "rulings: every displayed listing carries controls, bank-wide included (" + boxes.length + ")");
+  ok(Array.prototype.every.call(boxes, (b) =>
+      b.querySelectorAll('input[type="radio"]').length === 3 && b.querySelector(".lchkNote") &&
+      /Your ruling on this listing/.test(b.textContent)),
+    "rulings: fine as is, needs fixing, not ruled yet, and a note in the teacher's words, on each");
+  const radioNames = Array.prototype.map.call(boxes, (b) => b.querySelector('input[type="radio"]').name);
+  ok(new Set(radioNames).size === boxes.length, "rulings: radio groups are unique per listing");
+  ok(/5 listings in all \(3 faults, 2 that need your eye\), 0 ruled fine as is, 0 flagged needs fixing, 5 not ruled yet/
+      .test(rd.getElementById("lchkRulingsLine").textContent),
+    "rulings: the live counts line starts honest: " + rd.getElementById("lchkRulingsLine").textContent);
+  ok(/shared helper outside a question's own generator/.test(rd.getElementById("lchkOut").textContent),
+    "rulings: the fingerprint limit is said on screen");
+
+  /* One question, two rulings: the value listing is the point of
+     r-value and is fine; its missing solution is not. */
+  const fineNote = 'Lowest terms is the point. "2/6" <stays> & stays.';
+  ruleOn(rd, "__bank__", "regunknown-crmarks", "fix");
+  noteOn(rw, rd, "__bank__", "regunknown-crmarks", "r-ghost is a typo left from the conversion. Remove the registration.");
+  ruleOn(rd, "r-value", "keyvalue", "fine");
+  noteOn(rw, rd, "r-value", "keyvalue", fineNote);
+  ruleOn(rd, "r-value", "nosolution", "fix");
+  noteOn(rw, rd, "r-value", "nosolution", "Write the worked solution: name the lowest-terms step.");
+  noteOn(rw, rd, "r-dup", "dupoption", "Thinking about this one; the department may want the question dropped.");
+  ok(/1 ruled fine as is, 2 flagged needs fixing, 2 not ruled yet/.test(rd.getElementById("lchkRulingsLine").textContent),
+    "rulings: counts update live, one question fine and flagged at once");
+  ok(listingBox(rd, "r-value", "keyvalue").open,
+    "rulings: marking a listing fine does not fold it under the teacher's hands");
+  const savedOk = await until(() => /Rulings saved in bank-check-rulings\.json in this folder/
+    .test(rd.getElementById("lchkSaveStatus").textContent) &&
+    /Thinking about this one/.test(folderStore.files["bank-check-rulings.json"] || ""));
+  ok(savedOk, "rulings: autosaved into the folder file, and the status says so");
+  const savedDoc = JSON.parse(folderStore.files["bank-check-rulings.json"]);
+  const savedEntries = savedDoc.courses["chk-rulings"].entries;
+  ok(savedDoc.version === 1 && savedDoc.departmentNote === "keep me" &&
+     JSON.stringify(savedDoc.courses["other-course"]) === JSON.stringify(otherCourse),
+    "rulings file: versioned, unknown top field kept, the other course preserved whole");
+  ok(savedEntries["__bank__"].listings["regunknown-crmarks"].ruling === "fix" &&
+     savedEntries["r-value"].listings.keyvalue.ruling === "fine" &&
+     savedEntries["r-value"].listings.keyvalue.note === fineNote &&
+     savedEntries["r-value"].listings.nosolution.ruling === "fix",
+    "rulings file: course, then entry or __bank__, then listing code; notes verbatim, quotes and all");
+  ok(savedEntries["r-dup"].listings.dupoption.ruling === "" &&
+     /Thinking about this one/.test(savedEntries["r-dup"].listings.dupoption.note) &&
+     !savedEntries["r-fixed"],
+    "rulings file: an unruled note persists, an untouched listing writes no record");
+  ok(/^\d{4}-\d{2}-\d{2}T/.test(savedEntries["r-value"].listings.keyvalue.date) &&
+     /^[0-9a-f]{28}$/.test(savedEntries["r-value"].listings.keyvalue.fingerprint) &&
+     savedEntries["r-value"].listings.keyvalue.severity === "eye" &&
+     savedEntries["r-value"].listings.keyvalue.fingerprint ===
+       savedEntries["r-value"].listings.nosolution.fingerprint,
+    "rulings file: an ISO date, no identity, and one entry fingerprint across its listings");
+  ok(savedEntries["__bank__"].listings["regunknown-crmarks"].fingerprint !==
+       savedEntries["r-value"].listings.keyvalue.fingerprint,
+    "rulings file: the bank-wide listing carries its own fingerprint");
+
+  /* The report as a repair brief. */
+  rd.getElementById("lchkDownloadReport").click();
+  const repDl = rDownloads[rDownloads.length - 1];
+  ok(/^bank-check-report-chk-rulings-\d{4}-\d{2}-\d{2}\.txt$/.test(repDl.n) && repDl.type === "text/plain",
+    "report: a plain text download, course and date in a safe name (" + repDl.n + ")");
+  const rep = repDl.t;
+  const iFix = rep.indexOf("\nNeeds fixing\n"), iUn = rep.indexOf("\nNot ruled yet"),
+        iFine = rep.indexOf("\nFine as is: do not change these\n");
+  ok(iFix > 0 && iFix < iUn && iUn < iFine,
+    "report: needs fixing first, unruled next, fine last under do not change these");
+  ok(/Instructions for whoever fixes the bank/.test(rep) &&
+     /Fix only the listings under Needs fixing/.test(rep) &&
+     /not ruled yet is not an instruction to change anything/.test(rep) &&
+     /Honour the teacher's note/.test(rep) &&
+     /Faults travel in families/.test(rep) &&
+     /do not change anything on the strength of it beyond the listings already flagged/.test(rep) &&
+     /One question can carry both/.test(rep) &&
+     /Keep question ids and registrations/.test(rep) &&
+     /whole revised bank file or files/.test(rep) &&
+     /what you could not verify/.test(rep),
+    "report: the tool-agnostic repair brief travels inside it, families and limits included");
+  ok(/not a certification that the mathematics is right/.test(rep) &&
+     /contains question wording, answers and worked solutions/.test(rep) &&
+     /cannot tell whether a keyed answer is the right mathematics/.test(rep),
+    "report: fine as is is a ruling, not a certification, and the wording warning stands");
+  const fixSection = rep.slice(iFix, iUn), fineSection = rep.slice(iFine);
+  ok(/Teacher note: r-ghost is a typo/.test(fixSection) &&
+     /Teacher note: Write the worked solution/.test(fixSection) &&
+     /The bank as a whole/.test(fixSection) && /r-value/.test(fixSection) &&
+     /Question: Batch \d+:/.test(fixSection) && /Choices:/.test(fixSection),
+    "report: flagged bank-wide and entry listings first, teacher notes prominent, whole questions kept");
+  ok(fixSection.indexOf("Teacher note: Write the worked solution") < fixSection.indexOf("Question: Batch"),
+    "report: the teacher's note stands before the dealt example, not under it");
+  ok(/keyvalue/.test(fineSection) && rep.indexOf(fineNote) > iFine &&
+     /Clean in this check/.test(fineSection) && /r-clean/.test(fineSection),
+    "report: the fine listing last with its note verbatim, the clean line after it");
+  ok(/Thinking about this one/.test(rep.slice(iUn, iFine)) && /r-fixed/.test(rep.slice(iUn, iFine)),
+    "report: unruled listings and their notes in the middle, not instructions");
+  rd.getElementById("lchkCopy").click();
+  await sleep(80);
+  ok(rw.__clipWrites.length === 1 && rw.__clipWrites[0] === rep,
+    "report: Copy puts the same current brief on the clipboard");
+  ok(rd.getElementById("lchkReport").value === rep, "report: the textarea stays current with the rulings");
+
+  /* A stopped check never claims a listing is gone from a question
+     it did not reach (the seam, with the real document). */
+  const cancelledCompare = rw.__LOCAL_LOADER._chkCompareFlagged(
+    { uncheckedKeys: ["r-value"] }, [], savedDoc, "chk-rulings");
+  ok(cancelledCompare.before === 2 && cancelledCompare.uncompared === 1 && cancelledCompare.gone === 1 &&
+     /could not be compared because the check stopped before its question/.test(cancelledCompare.text),
+    "loop: a cancelled check counts the unreached flagged listing apart: " + cancelledCompare.text);
+  ok(rw.__LOCAL_LOADER._chkRulingsParse('{"version":1,"courses":{"c":{"entries":{"e":{"listings":{"x":{"ruling":"maybe"}}}}}}}').malformed &&
+     rw.__LOCAL_LOADER._chkRulingsParse("[1,2]").malformed &&
+     !rw.__LOCAL_LOADER._chkRulingsParse("").malformed,
+    "rulings file: structural junk is malformed, an absent file is not");
+
+  /* The next check remembers: fine folded, flagged open, the
+     before picture said plainly. */
+  ok(await runCheck(rd), "rerun: the check runs again against the folder file");
+  const fineBox = listingBox(rd, "r-value", "keyvalue");
+  ok(fineBox && !fineBox.open && /Fine as is · \d{4}-\d{2}-\d{2}/.test(fineBox.querySelector("summary").textContent) &&
+     fineBox.querySelector(".lchkNote").value === fineNote &&
+     fineBox.querySelector('input[value="fine"]').checked,
+    "rerun: a matching fine listing returns folded, labelled with ruling and date, note and controls inside");
+  const fixBox = listingBox(rd, "r-value", "nosolution");
+  ok(fixBox.open && /Needs fixing/.test(fixBox.querySelector("summary").textContent),
+    "rerun: a flagged listing stays open and clearly flagged, because it is the work list");
+  ok(/2 listings were flagged needs fixing before this check; 2 still appear and 0 no longer appear\./
+      .test(rd.getElementById("lchkOut").textContent),
+    "loop: the before picture on screen");
+  ok(/1 ruled fine as is, 2 flagged needs fixing, 2 not ruled yet/.test(rd.getElementById("lchkRulingsLine").textContent),
+    "rerun: the counts come back with the rulings");
+  const savedText = folderStore.files["bank-check-rulings.json"];
+  R.dom.window.close();
+
+  /* ---------- 7. a changed question reopens its rulings ---------- */
+  const CH = await boot("course=chk-rulings&local=1", { stage: rulingsChangedStage });
+  const chw = CH.dom.window, chd = chw.document;
+  const changedStore = mockRulingsStore("folder", { "bank-check-rulings.json": savedText });
+  chw.__LOCAL_LOADER._setCheckRulingsTestStore(changedStore);
+  ok(await runCheck(chd), "changed: the check runs on the edited bank");
+  const staleBox = listingBox(chd, "r-value", "keyvalue");
+  ok(staleBox.open && staleBox.querySelector('input[value=""]').checked &&
+     !staleBox.querySelector('input[value="fine"]').checked,
+    "changed: the fine ruling does not survive a generator edit; the listing is open and unruled");
+  ok(/This question has changed since it was ruled on \d{4}-\d{2}-\d{2} \(the old ruling was fine as is\)/
+      .test(staleBox.querySelector(".lchkRulingState").textContent) &&
+     /counts as not ruled yet until you rule on it again/.test(staleBox.querySelector(".lchkRulingState").textContent) &&
+     staleBox.querySelector(".lchkNote").value === fineNote,
+    "changed: the old ruling and date are shown, the old note prefilled");
+  ok(/0 ruled fine as is, 0 flagged needs fixing, 4 not ruled yet/.test(chd.getElementById("lchkRulingsLine").textContent),
+    "changed: stale rulings count as unruled, never silently current: " +
+    chd.getElementById("lchkRulingsLine").textContent);
+  ok(/2 listings were flagged needs fixing before this check; 1 still appears and 1 no longer appears\./
+      .test(chd.getElementById("lchkOut").textContent),
+    "loop: the ghost registration is gone, the missing solution still appears");
+  /* Editing only the note keeps the old ruling as previous and
+     claims nothing. */
+  noteOn(chw, chd, "r-value", "keyvalue", "Still the point, I think. Reading it again.");
+  const noteSaved = await until(() => /Reading it again/.test(changedStore.files["bank-check-rulings.json"] || ""));
+  const changedDoc = JSON.parse(changedStore.files["bank-check-rulings.json"]);
+  const staleRec = changedDoc.courses["chk-rulings"].entries["r-value"].listings.keyvalue;
+  ok(noteSaved && staleRec.ruling === "" && staleRec.previous && staleRec.previous.ruling === "fine" &&
+     staleRec.previous.note === fineNote && staleRec.fingerprint !== staleRec.previous.fingerprint,
+    "changed: a note-only edit saves unruled against the new fingerprint, the old ruling kept beside it");
+  ok(!/Fine as is: do not change these\n  \[/.test(chd.getElementById("lchkReport").value) &&
+     /the old ruling was fine as is/.test(chd.getElementById("lchkReport").value),
+    "changed: the report never calls the stale listing fine");
+  CH.dom.window.close();
+
+  /* ---------- 8. the file-picker route: bridge, backup, download ---------- */
+  const FB = await boot("course=chk-rulings&local=1", { stage: rulingsStage });
+  const fbw = FB.dom.window, fbd = fbw.document;
+  const bridge = mockRulingsStore("browser", { "bank-check-rulings.json": "{a sync accident" });
+  fbw.__LOCAL_LOADER._setCheckRulingsTestStore(bridge);
+  const fbDownloads = [];
+  fbw.__LOCAL_LOADER._setDownloadHook((n, t, type) => fbDownloads.push({ n, t, type }));
+  ok(await runCheck(fbd), "fallback: the check runs on the browser route");
+  ok(/bank-check-rulings\.json could not be read, so it is being treated as empty/.test(fbd.getElementById("lchkOut").textContent) &&
+     /dated backup copy is made before any save replaces it/.test(fbd.getElementById("lchkOut").textContent),
+    "fallback: a malformed rulings file is warned about on the surface, treated as empty");
+  ok(/kept in this browser only/.test(fbd.getElementById("lchkOut").textContent) &&
+     !fbd.getElementById("lchkDownloadBackup").hidden,
+    "fallback: browser only is labelled, and the unreadable backup can be downloaded");
+  ruleOn(fbd, "r-dup", "dupoption", "fix");
+  const bridgeSaved = await until(() => /Rulings saved in this browser only/
+    .test(fbd.getElementById("lchkSaveStatus").textContent));
+  const backupName = Object.keys(bridge.files).find((n) => /^bank-check-rulings\.backup-\d{4}-\d{2}-\d{2}\.json$/.test(n));
+  ok(bridgeSaved && backupName && bridge.files[backupName] === "{a sync accident" &&
+     bridge.writes.indexOf(backupName) < bridge.writes.lastIndexOf("bank-check-rulings.json") &&
+     JSON.parse(bridge.files["bank-check-rulings.json"]).courses["chk-rulings"].entries["r-dup"].listings.dupoption.ruling === "fix",
+    "fallback: the malformed raw text is backed up dated, before the save, never destroyed");
+  ok(/Download the rulings file and place it in the bank folder, replacing the older copy/
+      .test(fbd.getElementById("lchkSaveStatus").textContent),
+    "fallback: the save status carries the teacher's step, honestly");
+  fbd.getElementById("lchkDownloadRulings").click();
+  const rulingsDl = fbDownloads[fbDownloads.length - 1];
+  ok(rulingsDl.n === "bank-check-rulings.json" &&
+     JSON.parse(rulingsDl.t).courses["chk-rulings"].entries["r-dup"].listings.dupoption.ruling === "fix" &&
+     /Place bank-check-rulings\.json in the bank folder/.test(fbd.getElementById("lchkStatus").textContent),
+    "fallback: the rulings download is the file to place in the folder, and says so");
+  fbd.getElementById("lchkDownloadBackup").click();
+  ok(fbDownloads[fbDownloads.length - 1].t === "{a sync accident",
+    "fallback: the backup download is the unreadable file exactly as found");
+  /* Precedence: a file that was in the folder at the read is the
+     shared truth; the bridge is read only when the folder held
+     none. */
+  const placed = JSON.stringify({ version: 1, courses: { "chk-rulings": { entries: {} } }, placedByHand: true });
+  const precedence = await fbw.__LOCAL_LOADER._chkRulingsLoad("BankFolder", placed);
+  ok(precedence.source === "staged-file" && precedence.doc.placedByHand === true,
+    "fallback: a placed folder file wins over the browser bridge");
+  const bridgeOnly = await fbw.__LOCAL_LOADER._chkRulingsLoad("BankFolder", null);
+  ok(bridgeOnly.source === "browser" && bridgeOnly.doc.courses["chk-rulings"],
+    "fallback: the bridge is read when the folder held no file");
+  /* The folder route's malformed save, directly: backup first. */
+  const badFolder = mockRulingsStore("folder", { "bank-check-rulings.json": "not json at all" });
+  fbw.__LOCAL_LOADER._setCheckRulingsTestStore(badFolder);
+  const badLoaded = await fbw.__LOCAL_LOADER._chkRulingsLoad("BankFolder", null);
+  fbw.__LOCAL_LOADER._chkUpdateRulingDoc(badLoaded.doc, "chk-rulings",
+    { key: "r-dup", code: "dupoption", ruling: "fix", note: "", date: new Date().toISOString(),
+      fingerprint: "x", severity: "fault", previous: null });
+  await fbw.__LOCAL_LOADER._chkRulingsSave(badLoaded);
+  const badBackup = Object.keys(badFolder.files).find((n) => /backup-\d{4}-\d{2}-\d{2}/.test(n));
+  ok(badLoaded.malformed === false && badBackup && badFolder.files[badBackup] === "not json at all" &&
+     badFolder.writes[0] === badBackup,
+    "malformed: the folder backup is written before any save replaces the file");
+  /* A refused folder permission and a failing write are failures,
+     never dressed as saves; the page keeps the rulings and the
+     download. */
+  const denied = mockRulingsStore("folder", {});
+  denied.handle = { name: "BankFolder", queryPermission: () => Promise.resolve("denied") };
+  fbw.__LOCAL_LOADER._setCheckRulingsTestStore(denied);
+  const deniedLoaded = await fbw.__LOCAL_LOADER._chkRulingsLoad("BankFolder", null);
+  let deniedError = "";
+  await fbw.__LOCAL_LOADER._chkRulingsSave(deniedLoaded).catch((e) => { deniedError = String(e.message || e); });
+  ok(/permission to write to the folder was not granted/.test(deniedError) && !denied.writes.length,
+    "save: a refused readwrite permission writes nothing and says why");
+  bridge.writeFile = () => Promise.reject(new Error("the disk said no"));
+  ruleOn(fbd, "r-fixed", "fixed", "fine");
+  const saveFailed = await until(() => /The rulings could not be saved: the disk said no/
+    .test(fbd.getElementById("lchkSaveStatus").textContent));
+  ok(saveFailed && /still on this page\. Download the rulings file/.test(fbd.getElementById("lchkSaveStatus").textContent),
+    "save: a failed write is said plainly, with the download as the way out");
+  fbd.getElementById("lchkDownloadRulings").click();
+  ok(JSON.parse(fbDownloads[fbDownloads.length - 1].t).courses["chk-rulings"].entries["r-fixed"].listings.fixed.ruling === "fine",
+    "save: the download still carries the ruling the write could not");
+  /* Clearing, duplicate ids, registration fingerprints, and a
+     bank-wide fingerprint that ignores the page language. */
+  const clearDoc = { version: 1, courses: {} };
+  const clearLi = { key: "e", code: "fixed", ruling: "fine", note: "n", date: new Date().toISOString(),
+    fingerprint: "x", severity: "eye", previous: null };
+  fbw.__LOCAL_LOADER._chkUpdateRulingDoc(clearDoc, "c", clearLi);
+  clearLi.ruling = ""; clearLi.note = "  ";
+  fbw.__LOCAL_LOADER._chkUpdateRulingDoc(clearDoc, "c", clearLi);
+  ok(!clearDoc.courses.c.entries.e, "rulings file: clearing the ruling and the note removes the record");
+  const dupListings = fbw.__LOCAL_LOADER._chkListings({ bankIssues: [], entries: [
+    { id: "twice", fingerprint: "a", issues: [{ severity: "eye", code: "fixed", label: "x", count: 1, examples: [] }] },
+    { id: "twice", fingerprint: "b", issues: [{ severity: "eye", code: "fixed", label: "x", count: 1, examples: [] }] }] });
+  ok(dupListings[0].key === "twice" && dupListings[1].key === "twice#2",
+    "rulings: a question id registered twice keeps its listings apart");
+  const fpEntry = { id: "e", unit: 1, level: 2, kind: "sr", indicators: ["1.1"], gen: function () { return 1; } };
+  ok(fbw.__LOCAL_LOADER._chkEntryFingerprint(fpEntry, { crmarks: { e: 2 } }) !==
+       fbw.__LOCAL_LOADER._chkEntryFingerprint(fpEntry, { crmarks: { e: 3 } }) &&
+     fbw.__LOCAL_LOADER._chkEntryFingerprint(fpEntry, { crmarks: { e: 2 } }) ===
+       fbw.__LOCAL_LOADER._chkEntryFingerprint(fpEntry, { crmarks: { e: 2 } }),
+    "fingerprint: stable, and a marks registration change moves it");
+  const bankIssue = (label) => ({ bankIssues: [{ severity: "fault", code: "regunknown-crmarks",
+    label: label, count: 1, examples: ["r-ghost"], _fpParts: ["crmarks:r-ghost"] }], entries: [] });
+  ok(fbw.__LOCAL_LOADER._chkListings(bankIssue("English words"))[0].fingerprint ===
+       fbw.__LOCAL_LOADER._chkListings(bankIssue("Des mots français"))[0].fingerprint,
+    "fingerprint: a bank-wide listing hashes its facts, never the localized label");
+  FB.dom.window.close();
+
+  /* ---------- 9. French rulings surface ---------- */
+  const FR = await boot("course=chk-rulings-fr&local=1", { stage: rulingsFrStage, lang: "fr" });
+  const frw = FR.dom.window, frd = frw.document;
+  frw.__LOCAL_LOADER._setCheckRulingsTestStore(mockRulingsStore("folder", {}));
+  const frDownloads = [];
+  frw.__LOCAL_LOADER._setDownloadHook((n, t, type) => frDownloads.push({ n, t, type }));
+  ok(await runCheck(frd), "french rulings: the check runs");
+  const frText = frd.getElementById("localCheckBox").textContent;
+  ok(/Votre décision sur ce point/.test(frText) && /Correct tel quel/.test(frText) &&
+     /À corriger/.test(frText) && /Pas encore jugé/.test(frText) &&
+     /Décisions : 5 points en tout/.test(frText) &&
+     /Télécharger le rapport/.test(frText) && /Télécharger le fichier de décisions/.test(frText),
+    "french rulings: controls, counts and downloads in the teacher's language");
+  ruleOn(frd, "r-dup", "dupoption", "fix");
+  noteOn(frw, frd, "r-dup", "dupoption", "La collision est réelle; protégez les nombres.");
+  frd.getElementById("lchkDownloadReport").click();
+  const frRep = frDownloads[frDownloads.length - 1].t;
+  ok(/Instructions pour la personne qui corrige la banque/.test(frRep) &&
+     frRep.indexOf("\nÀ corriger\n") < frRep.indexOf("\nPas encore jugés") &&
+     frRep.indexOf("\nPas encore jugés") < frRep.indexOf("\nCorrects tels quels : ne changez pas ceux-ci\n") &&
+     /Note de l'enseignant : La collision est réelle/.test(frRep) &&
+     /Question : Pick \d+\./.test(frRep),
+    "french rulings: the repair brief in French, the bank's own wording verbatim inside it");
+  FR.dom.window.close();
 
   console.log("\ncheck-local-bankcheck: " + pass + " passed, " + fail + " failed");
   process.exit(fail ? 1 : 0);

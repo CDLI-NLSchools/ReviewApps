@@ -21,6 +21,16 @@ Ce qui se trouve ici
   dossier, chacune avec son code de six caractères et sa
   description. Il paraît la première fois que quelqu'un
   enregistre une évaluation.
+- bank-check-rulings.json : les décisions des enseignants de
+  Vérifier cette banque, un seul fichier pour tous les cours du
+  dossier. Chaque point qu'un enseignant a lu est marqué correct
+  tel quel ou à corriger, avec sa note et la date, alors la
+  prochaine vérification s'en souvient et une question qui a
+  changé depuis la décision se rouvre pour une décision fraîche.
+  Il paraît la première fois que quelqu'un juge un point. Il ne
+  contient aucun renseignement sur les élèves et aucun nom, mais
+  les notes parlent des questions, alors il appartient à ce
+  dossier et nulle part de plus large.
 - Ce README, si votre groupe le garde ici.
 
 Les codes enregistrés sont des recettes, pas des copies figées
@@ -85,9 +95,11 @@ rafraîchie après les grosses mises à jour.
 Les fichiers de sauvegarde datés
 --------------------------------
 
-Les fichiers nommés comme manifest.backup-2026-12-10.json ou
-local-registry.backup-2026-12-10.json sont des copies de
-secours. Si le manifeste ou le registre devient illisible, par
+Les fichiers nommés comme manifest.backup-2026-12-10.json,
+local-registry.backup-2026-12-10.json ou
+bank-check-rulings.backup-2026-12-10.json sont des copies de
+secours. Si le manifeste, le registre ou le fichier de décisions
+devient illisible, par
 exemple un accident de synchronisation ou une modification à la
 main qui a mal tourné, le créateur copie le fichier endommagé
 dans une sauvegarde datée avant que tout enregistrement le
