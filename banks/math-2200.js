@@ -5067,20 +5067,35 @@ E("u3-factor-pst",3,["3.15"], 2,"gen",function(){
   var a = ri(2,5), b = ri(2,9), s = pick([1,-1]);
   var A = a*a, B = 2*a*b*s, C = b*b;
   var Q = u3QuadS(A, B, C);
-  var base = a + "x " + (s > 0 ? "+ " : "- ") + b;
-  var key = "(" + base + ")^2";
-  var flip = a + "x " + (s > 0 ? "- " : "+ ") + b;
-  var cands = [ "(" + flip + ")^2",
-                "(" + base + ")(" + flip + ")",
-                "(" + (a*a) + "x + " + b + ")^2",
-                "(" + a + "x + " + (b*b) + ")^2" ];
-  return mcq("Factor: \\(" + Q + "\\)",
+  /* Fully factored includes the GCF first (Jason, Dec 10, 2026): the
+     coefficients share g^2 where g = gcd(a, b), so 4x^2 + 16x + 16 keys
+     as 4(x + 2)^2, never (2x + 4)^2. */
+  var g = u3Gcd(a, b), d = g*g, a1 = a/g, b1 = b/g;
+  var coef = d === 1 ? "" : "" + d;
+  function lin(c, k, sgn){ return (c === 1 ? "x" : c + "x") + (sgn > 0 ? " + " : " - ") + k; }
+  var base = lin(a1, b1, s), flip = lin(a1, b1, -s);
+  var key = coef + "(" + base + ")^2";
+  var cands = [ /* sign slip */ coef + "(" + flip + ")^2",
+                /* read as a difference of squares */ coef + "(" + base + ")(" + flip + ")",
+                /* leading term not square-rooted */ coef + "(" + lin(a1*a1, b1, s) + ")^2",
+                /* constant term not square-rooted */ coef + "(" + lin(a1, b1*b1, s) + ")^2",
+                /* only part of the GCF factored out */ (g === 1 ? "" : g) + "(" + base + ")^2",
+                /* GCF dropped altogether */ "(" + base + ")^2",
+                /* constant off by one */ coef + "(" + lin(a1, b1 + 1, s) + ")^2" ];
+  var Q1 = u3QuadS(a1*a1, 2*a1*b1*s, b1*b1);
+  var firstStep = d > 1
+    ? "First factor out the greatest common factor. Every term is divisible by \\(" + d + "\\):" +
+      "\\[ " + Q + " = " + d + "(" + Q1 + ") \\]" +
+      "The trinomial that remains is a perfect square. "
+    : "First check for a greatest common factor: the terms have no common factor other than \\(1\\), so there is nothing to factor out. ";
+  return mcq("Factor fully: \\(" + Q + "\\)",
     "\\(" + key + "\\)",
     u3Opts("\\(" + key + "\\)", cands.map(function(s2){ return "\\(" + s2 + "\\)"; })),
-    "The first and last terms are perfect squares, \\(" + A + "x^2 = (" + a + "x)^2\\) and \\(" + C + " = " + b + "^2\\), and the middle term is twice their product, \\(2(" + a + "x)(" + b + ") = " + Math.abs(B) + "x\\). So the trinomial is a perfect square:" +
-    "\\[ " + Q + " = " + key + " \\]" +
-    "So the factorization is <b>\\(" + key + "\\)</b>.",
-    {a:a, b:b, s:s, A:A, B:B, C:C});
+    firstStep +
+    "Its first and last terms are perfect squares, \\(" + (a1 === 1 ? "x^2" : (a1*a1) + "x^2") + " = (" + (a1 === 1 ? "x" : a1 + "x") + ")^2\\) and \\(" + (b1*b1) + " = " + b1 + "^2\\), and the middle term is twice their product, \\(2(" + (a1 === 1 ? "x" : a1 + "x") + ")(" + b1 + ") = " + (2*a1*b1) + "x\\). So:" +
+    "\\[ " + Q + " = " + (d > 1 ? d + "(" + Q1 + ") = " : "") + key + " \\]" +
+    "So the fully factored form is <b>\\(" + key + "\\)</b>.",
+    {a:a, b:b, s:s, A:A, B:B, C:C, g:g});
 });
 
 /* ================= 3.16 (5 new) ================= */
@@ -5255,27 +5270,57 @@ E("u3-func-diff-expand",3,["3.17"],1,"gen",function(){
 /* ---------- 3.17: difference of squares with a quadratic inner expression (L2) ---------- */
 E("u3-func-diff-quad-inner",3,["3.17"],2,"gen",function(){
   var fam = pick(["qx","qy","qq"]);
-  var A = ri(2,9), B = ri(2,9), p = ri(-5,5), q = ri(-5,5);
+  var A, B, p, q, g, d, A1, B1, att = 0;
+  function isSq(n){ if(n < 0) return false; var r = Math.round(Math.sqrt(n)); return r*r === n; }
+  while(att < 300){
+    att++;
+    A = ri(2,9); B = ri(2,9); p = ri(-5,5); q = ri(-5,5);
+    g = u3Gcd(A, B); d = g*g; A1 = A/g; B1 = B/g;
+    /* The key must be fully factored, so skip the deals where one of the
+       difference-of-squares factors would factor further over the
+       integers: in qx a quadratic factor with a perfect-square
+       discriminant, in qq a bare difference of squares with no constant
+       left over. The qy factors are linear in x and never factor further. */
+    if(fam === "qx" && (isSq(B1*B1 - 4*A1*(A1*p - B1*q)) || isSq(B1*B1 - 4*A1*(A1*p + B1*q)))) continue;
+    if(fam === "qq" && A1*p - B1*q === 0 && isSq(A1*B1)) continue;
+    break;
+  }
   function qIn(v, k){ return v + "^2" + (k > 0 ? " + " + k : k < 0 ? " - " + (-k) : ""); }
   var innerX, innerY;
   if(fam === "qx"){ innerX = qIn("x", p); innerY = u3InnerS(1, "x", q); }
   else if(fam === "qy"){ innerX = u3InnerS(1, "x", p); innerY = qIn("y", q); }
   else { innerX = qIn("x", p); innerY = qIn("y", q); }
-  var bigX = A + "(" + innerX + ")", bigY = B + "(" + innerY + ")";
+  /* Fully factored includes the GCF first (Jason, Dec 10, 2026): the two
+     coefficients share g^2 where g = gcd(A, B), so the common factor comes
+     out before the difference of squares, and no factor in the key still
+     carries a common factor of its own. */
+  function part(c, inner){ return (c === 1 ? "" : c) + "(" + inner + ")"; }
+  function sqTerm(c, inner){ return (c === 1 ? "" : c*c) + "(" + inner + ")^2"; }
+  var coef = d === 1 ? "" : "" + d;
+  var bigX = part(A1, innerX), bigY = part(B1, innerY);
   var stemExpr = (A*A) + "(" + innerX + ")^2 - " + (B*B) + "(" + innerY + ")^2";
-  var key = "(" + bigX + " - " + bigY + ")(" + bigX + " + " + bigY + ")";
-  var bigX2 = (A*A) + "(" + innerX + ")", bigY2 = (B*B) + "(" + innerY + ")";
-  var cands = [ "(" + bigX + " - " + bigY + ")(" + bigX + " - " + bigY + ")",
-                "(" + bigX + " + " + bigY + ")(" + bigX + " + " + bigY + ")",
-                "(" + bigX2 + " - " + bigY2 + ")(" + bigX2 + " + " + bigY2 + ")",
-                "(" + bigX + " - " + bigY2 + ")(" + bigX + " + " + bigY2 + ")" ];
-  return mcq("Factor: \\(" + stemExpr + "\\)",
+  var restExpr = sqTerm(A1, innerX) + " - " + sqTerm(B1, innerY);
+  var key = coef + "(" + bigX + " - " + bigY + ")(" + bigX + " + " + bigY + ")";
+  var bigX2 = part(A1*A1, innerX), bigY2 = part(B1*B1, innerY);
+  var cands = [ /* sign slip, both factors subtracted */ coef + "(" + bigX + " - " + bigY + ")(" + bigX + " - " + bigY + ")",
+                /* sign slip, both factors added */ coef + "(" + bigX + " + " + bigY + ")(" + bigX + " + " + bigY + ")",
+                /* coefficients not square-rooted */ coef + "(" + bigX2 + " - " + bigY2 + ")(" + bigX2 + " + " + bigY2 + ")",
+                /* only part of the GCF factored out */ (g === 1 ? "" : g) + "(" + bigX + " - " + bigY + ")(" + bigX + " + " + bigY + ")",
+                /* GCF dropped altogether */ "(" + bigX + " - " + bigY + ")(" + bigX + " + " + bigY + ")",
+                /* coefficients swapped between the two parts */ coef + "(" + part(B1, innerX) + " - " + part(A1, innerY) + ")(" + part(B1, innerX) + " + " + part(A1, innerY) + ")" ];
+  var firstStep = d > 1
+    ? "First factor out the greatest common factor. Both terms are divisible by \\(" + d + "\\):" +
+      "\\[ " + stemExpr + " = " + d + "\\left(" + restExpr + "\\right) \\]" +
+      "What remains is a difference of squares, \\(\\left(" + bigX + "\\right)^2 - \\left(" + bigY + "\\right)^2\\). "
+    : "First check for a greatest common factor: the coefficients \\(" + (A*A) + "\\) and \\(" + (B*B) + "\\) have no common factor other than \\(1\\), so there is nothing to factor out. The expression is a difference of squares, \\(\\left(" + bigX + "\\right)^2 - \\left(" + bigY + "\\right)^2\\). ";
+  return mcq("Factor fully: \\(" + stemExpr + "\\)",
     "\\(" + key + "\\)",
     u3Opts("\\(" + key + "\\)", cands.map(function(s){ return "\\(" + s + "\\)"; })),
-    "The expression is a difference of squares, \\(\\left(" + bigX + "\\right)^2 - \\left(" + bigY + "\\right)^2\\), where the two squared parts are \\(" + bigX + "\\) and \\(" + bigY + "\\). Using \\(u^2 - v^2 = (u - v)(u + v)\\):" +
+    firstStep +
+    "Using \\(u^2 - v^2 = (u - v)(u + v)\\) with \\(u = " + bigX + "\\) and \\(v = " + bigY + "\\):" +
     "\\[ " + stemExpr + " = " + key + " \\]" +
-    "So the factorization is <b>\\(" + key + "\\)</b>.",
-    {fam:fam, A:A, B:B, p:p, q:q});
+    "So the fully factored form is <b>\\(" + key + "\\)</b>.",
+    {fam:fam, A:A, B:B, p:p, q:q, g:g});
 });
 
 /* ---------- 3.17: difference of squares stated with function definitions (L2) ---------- */
@@ -5825,8 +5870,12 @@ E("u3-error-reduce",3,["4.12"],2,"gen",function(){
 // LEVELBASIS: u3-error-cts-nonmonic=audit three lines of nonmonic completing the square against its standard error menu
 E("u3-error-cts-nonmonic",3,["4.12"], 2,"gen",function(){
   var a = pick([2,3]), t1 = 0, t2 = 0, att = 0;
+  /* Guards (Dec 10, 2026): opposite roots make B = 0, so the wrongHalf and
+     oneSide errors vanish and lines print "0x"; a zero root makes C = 0, so
+     the constNotDivided error vanishes. Exclude both, so every deal of
+     every version carries exactly one real error. */
   while(att < 300){ att++; t1 = ri(-7,7); t2 = ri(-7,7);
-    if(t1 !== t2 && ((t1 + t2) % 2 === 0)) break; }
+    if(t1 !== t2 && t1 !== 0 && t2 !== 0 && (t1 + t2) !== 0 && ((t1 + t2) % 2 === 0)) break; }
   var B = -a*(t1 + t2), C = a*t1*t2, Q = u3QuadS(a, B, C);
   var Ba = B/a, Ca = C/a, h = Ba/2, hSq = h*h, s2 = Math.abs(t2 - t1)/2;
   function linX(coef){ return "x^2 " + (coef < 0 ? "- " + (-coef) : "+ " + coef) + "x"; }
@@ -5838,10 +5887,13 @@ E("u3-error-cts-nonmonic",3,["4.12"], 2,"gen",function(){
              "\\(" + linX(Ba) + " + " + hSq + " = " + (-C) + " + " + hSq + "\\)",
              "\\(" + sqBin(h) + " = " + (-C + hSq) + "\\)"];
   } else if(mut === "wrongHalf"){
+    /* One error, carried through (Jason, Dec 10, 2026): the student halves
+       the original coefficient of x in Line 2, so Line 3's binomial uses
+       that same wrong half, (x + B/2)^2, not the correct (x + h)^2. */
     var wH = (B/2)*(B/2);
     lines = ["\\(" + linX(Ba) + " = " + (-Ca) + "\\)",
              "\\(" + linX(Ba) + " + " + wH + " = " + (-Ca) + " + " + wH + "\\)",
-             "\\(" + sqBin(h) + " = " + (-Ca + wH) + "\\)"];
+             "\\(" + sqBin(B/2) + " = " + (-Ca + wH) + "\\)"];
   } else {
     lines = ["\\(" + linX(Ba) + " = " + (-Ca) + "\\)",
              "\\(" + linX(Ba) + " + " + hSq + " = " + (-Ca) + "\\)",
