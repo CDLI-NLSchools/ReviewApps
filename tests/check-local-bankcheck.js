@@ -55,7 +55,15 @@
       backed up dated before the save, browser-only words, the
       rulings and backup downloads, and placed-file precedence.
    9. The French rulings surface and repair brief, bank wording
-      verbatim inside it. */
+      verbatim inside it.
+   10. Level 3 highlighted for teacher review (Dec 10, 2026): a
+      written Level 3 with its basis, a multiple choice Level 3
+      with none and the delivered-item note, enrichment marked
+      and outside the proportion, prior-knowledge Level 3 counted
+      but never highlighted, a bank claiming 40 percent Level 3
+      obvious in the summary, missing Level 1 and 2 bases as one
+      quiet count, a fine ruling folding on the rerun, and the
+      French surface. */
 const fs = require("fs");
 const { JSDOM, VirtualConsole } = require("jsdom");
 const ROOT = process.env.HOME + "/workspace/review-app-unified";
@@ -325,6 +333,43 @@ const RULINGS_BANK = `window.__BANK_CRMARKS={"r-ghost":3};\n` +
 const RULINGS_BANK_CHANGED =
   rulingsValue('Batch "+n+": which fraction is one third of a whole, in lowest terms?') + RULINGS_COMMON;
 
+/* The Level 3 fixture: five course questions, two of them
+   Level 3 (40 percent, obvious at a glance), one enrichment
+   Level 3 and one prior-knowledge Level 3 beside them. */
+const LEVEL3_BANK = `
+// LEVELBASIS: l3-written=The student must decide which claim holds for every value and prove it; no taught template names the path
+// LEVELBASIS: l3-enrich=Transfer to a situation the course never sets, with the method chosen by the student
+// LEVELBASIS: low-based=The taught method in a familiar form
+E("l3-written",2,["2.1"],3,"cr",function(){
+  var n=ri(2,30);
+  return textq("A student claims that x + "+n+" is always greater than x. Justify the claim, or give a value of x that breaks it.",
+    ["Always true, because adding "+n+" moves every value up by "+n],
+    "The claim holds for every x: adding "+n+" moves every value up by "+n+", so no value breaks it.");
+});
+E("l3-mc",1,["1.2"],3,"sr",function(){
+  var n=ri(3,40);
+  return mcq("Which statement about "+n+" must be true?",n+" + 1 is one more than "+n,
+    [n+" is even",n+" is a multiple of 5",n+" is greater than 100"],
+    "Only the first holds for every such number: "+n+" + 1 is one more than "+n+".");
+});
+E("low-based",1,["1.1"],2,"nr",function(){ var n=ri(3,40); return numq("Calculate "+n+" + 4.",n+4,0,n+" + 4 = "+(n+4)+"."); });
+E("low-one",1,["1.1"],1,"nr",function(){ var n=ri(3,40); return numq("Calculate "+n+" + 5.",n+5,0,n+" + 5 = "+(n+5)+"."); });
+E("low-two",1,["1.2"],2,"nr",function(){ var n=ri(3,40); return numq("Calculate "+n+" + 6.",n+6,0,n+" + 6 = "+(n+6)+"."); });
+E("l3-enrich",2,["2.1"],3,"cr",function(){
+  var n=ri(2,20);
+  return textq("Invent a rule that starts at "+n+" and never repeats a value, and argue that it cannot repeat.",
+    ["Add "+n+" each time; the values keep rising, so none repeats"],
+    "One rule: add "+n+" each time. The values keep rising, so no value can come back.");
+});
+E("l3-pk",1,["1.1"],3,"cr",function(){
+  var n=ri(2,20);
+  return textq("Explain why "+n+" + "+n+" is the same as two groups of "+n+".",
+    ["Two groups of "+n+" joined is "+n+" + "+n],
+    "Joining two groups of "+n+" counts "+n+" twice, which is "+n+" + "+n+".");
+});
+BANK.forEach(function(e){ if(e.id==="l3-enrich")e.enrich=true; if(e.id==="l3-pk")e.pkFlag=true; });
+`;
+
 (async function main() {
   /* ---------- 1. picker: doors, README, the pick bug ---------- */
   const staged = { course: { id: "chk-staged", shortName: "Staged Course" }, bankText: "/* staged */", folderName: "Old" };
@@ -429,6 +474,7 @@ const RULINGS_BANK_CHANGED =
   const rulingsStage = await stage("chk-rulings", "Check Rulings", RULINGS_BANK);
   const rulingsChangedStage = await stage("chk-rulings", "Check Rulings", RULINGS_BANK_CHANGED);
   const rulingsFrStage = await stage("chk-rulings-fr", "Décisions", RULINGS_BANK, { language: "fr" });
+  const level3Stage = await stage("chk-level3", "Check Level 3", LEVEL3_BANK);
   /* A rulings file placed in the folder by hand is captured at the
      read and staged with the course, both routes. */
   const placedRes = await pw.__LOCAL_LOADER.loadFromFiles(
@@ -1027,7 +1073,109 @@ const RULINGS_BANK_CHANGED =
      /Note de l'enseignant : La collision est réelle/.test(frRep) &&
      /Question : Pick \d+\./.test(frRep),
     "french rulings: the repair brief in French, the bank's own wording verbatim inside it");
+  await until(() => /Décisions enregistrées/.test(frd.getElementById("lchkSaveStatus").textContent));
   FR.dom.window.close();
+
+  /* ---------- 10. Level 3 highlighted for teacher review ---------- */
+  const L3 = await boot("course=chk-level3&local=1", { stage: level3Stage });
+  const l3w = L3.dom.window, l3d = l3w.document;
+  const l3Store = mockRulingsStore("folder", {});
+  l3w.__LOCAL_LOADER._setCheckRulingsTestStore(l3Store);
+  const l3Downloads = [];
+  l3w.__LOCAL_LOADER._setDownloadHook((n, t, type) => l3Downloads.push({ n, t, type }));
+  const l3res = l3w.__LOCAL_LOADER._checkBankCore(null, 120);
+  console.log("level3 bank: " + JSON.stringify(l3res.summary));
+  const l3By = {}; l3res.entries.forEach((r) => { l3By[r.id] = r; });
+  const l3Issue = (id) => (l3By[id].issues || []).find((i) => i.code === "level3");
+  ok(l3res.summary.faults === 0 && l3res.summary.courseEntries === 5 &&
+     l3res.summary.level3Course === 2 && l3res.summary.level3Enrich === 1 &&
+     l3res.summary.level3Pk === 1 && l3res.summary.level3NoBasis === 1 &&
+     l3res.summary.lowNoBasis === 2,
+    "level3: counts keep course, enrichment and prior knowledge apart, bases counted");
+  ok(l3Issue("l3-written") && l3Issue("l3-written").severity === "eye" && l3Issue("l3-mc") && l3Issue("l3-enrich"),
+    "level3: every course and enrichment Level 3 entry is a needs-your-eye listing, never a fault");
+  ok(!l3Issue("l3-pk") && l3By["l3-pk"].issues.length === 0,
+    "level3: prior-knowledge Level 3 is provenance and is not highlighted at all");
+  const writtenEx = l3Issue("l3-written").examples[0];
+  ok(/The house standard: Level 3 is analyse, justify, evaluate, prove, or transfer/.test(writtenEx) &&
+     /surviving Level 3 is mostly written judgement and proof/.test(writtenEx) &&
+     /Long is not higher, working backwards is not Level 3 when the indicator names the construction, and context does not raise a level by decoration/.test(writtenEx),
+    "level3: the standard and its cautions stand in the listing, in plain words");
+  ok(/Level basis given: The student must decide which claim holds for every value and prove it/.test(writtenEx) &&
+     /Question: A student claims that x \+ \d+ is always greater than x\./.test(writtenEx) &&
+     /Worked solution:/.test(writtenEx) && !/Multiple choice, judged as delivered/.test(writtenEx),
+    "level3: the written listing carries its basis and the whole question, no choices note");
+  const mcEx = l3Issue("l3-mc").examples[0];
+  console.log("  l3-mc example:\n" + mcEx.split("\n").map((l) => "    " + l).join("\n"));
+  ok(/No level basis was given\. The bank recipe requires one for every entry/.test(mcEx),
+    "level3: a missing Level 3 basis is said plainly in its own listing");
+  ok(/Multiple choice, judged as delivered, choices included: can this be answered by elimination, back-substitution, estimation, surface cues, or recognising a taught set piece, without carrying out the analysis\?/.test(mcEx) &&
+     /\nChoices:\n/.test(mcEx) && /\[key\]/.test(mcEx),
+    "level3: multiple choice carries the delivered-item note and every choice, key marked");
+  ok(/^enrichment, registered Level 3/.test(l3Issue("l3-enrich").label),
+    "level3: enrichment is marked as enrichment in its listing");
+  ok(["low-based", "low-one", "low-two"].every((id) => l3By[id].issues.length === 0),
+    "level3: missing Level 1 and 2 bases earn no listing each");
+  const l3Report0 = l3w.__LOCAL_LOADER._checkReportText(l3res);
+  ok(/Level 3 review: 2 of 5 course questions checked are registered Level 3 \(40%\)\. Each is listed below for your judgement against the house standard\. That is a proportion, not a quota or a verdict\./.test(l3Report0),
+    "level3: a bank claiming 40 percent Level 3 is obvious at a glance, no quota claimed");
+  ok(/1 enrichment question is also registered Level 3 and is listed, marked as enrichment, outside that proportion\./.test(l3Report0) &&
+     /1 prior-knowledge question is registered Level 3; its level records what it was where it was taught, so it is not highlighted as course Level 3\./.test(l3Report0),
+    "level3: enrichment and prior knowledge named outside the proportion, honestly");
+  ok(/Level basis: 1 highlighted Level 3 question carries no level basis \(said in its listing\), and 2 Level 1 or 2 questions carry none either\./.test(l3Report0) &&
+     /counted here rather than listed one by one/.test(l3Report0),
+    "level3: missing bases as one quiet count line");
+  ok(/A flagged Level 3 review is itself about the level or its basis/.test(l3Report0) &&
+     /never inflate a basis note to defend a level the question as delivered does not hold/.test(l3Report0),
+    "level3: the repair brief knows a flagged review may change the level, on the teacher's note");
+
+  ok(await runCheck(l3d), "level3 surface: the check runs");
+  ok(/Level 3 review: 2 of 5 course questions checked are registered Level 3 \(40%\)/
+      .test(l3d.getElementById("lchkOut").textContent),
+    "level3 surface: the proportion stands on screen with the summary");
+  ok(listingBox(l3d, "l3-written", "level3") && listingBox(l3d, "l3-mc", "level3") &&
+     listingBox(l3d, "l3-enrich", "level3") && !listingBox(l3d, "l3-pk", "level3"),
+    "level3 surface: ruling controls on the highlighted three, none on prior knowledge");
+  ruleOn(l3d, "l3-written", "level3", "fine");
+  noteOn(l3w, l3d, "l3-written", "level3", "Real judgement, no template. It holds.");
+  ruleOn(l3d, "l3-mc", "level3", "fix");
+  noteOn(l3w, l3d, "l3-mc", "level3", "Elimination answers this. Re-level it to 2 and write the basis.");
+  const l3Saved = await until(() => /Elimination answers this/.test(l3Store.files["bank-check-rulings.json"] || ""));
+  ok(l3Saved && JSON.parse(l3Store.files["bank-check-rulings.json"])
+      .courses["chk-level3"].entries["l3-written"].listings.level3.ruling === "fine",
+    "level3: rulings persist in the folder file like every other listing");
+  l3d.getElementById("lchkDownloadReport").click();
+  const l3Rep = l3Downloads[l3Downloads.length - 1].t;
+  ok(l3Rep.indexOf("Teacher note: Elimination answers this") > l3Rep.indexOf("\nNeeds fixing\n") &&
+     l3Rep.indexOf("Teacher note: Elimination answers this") < l3Rep.indexOf("\nNot ruled yet") &&
+     l3Rep.indexOf("Real judgement, no template") > l3Rep.indexOf("\nFine as is: do not change these\n"),
+    "level3: the report carries the flagged and fine reviews with their notes, in order");
+  ok(await runCheck(l3d), "level3 rerun: the check runs again");
+  const l3Fine = listingBox(l3d, "l3-written", "level3");
+  ok(l3Fine && !l3Fine.open && /Fine as is/.test(l3Fine.querySelector("summary").textContent) &&
+     l3Fine.querySelector(".lchkNote").value === "Real judgement, no template. It holds." &&
+     listingBox(l3d, "l3-mc", "level3").open,
+    "level3 rerun: the fine review folds with its note inside, the flagged one stays open");
+  L3.dom.window.close();
+
+  /* The same bank under a French teacher: chrome French, the
+     bank's own wording and basis verbatim. */
+  const L3F = await boot("course=chk-level3&local=1", { stage: level3Stage, lang: "fr" });
+  const l3fw = L3F.dom.window, l3fd = l3fw.document;
+  l3fw.__LOCAL_LOADER._setCheckRulingsTestStore(mockRulingsStore("folder", {}));
+  ok(await runCheck(l3fd), "level3 french: the check runs");
+  const l3fText = l3fd.getElementById("lchkOut").textContent;
+  ok(/Révision du niveau 3 : 2 des 5 questions de cours vérifiées sont enregistrées au niveau 3 \(40 %\)/.test(l3fText) &&
+     /La norme de la maison : le niveau 3, c'est analyser, justifier, évaluer, prouver/.test(l3fText) &&
+     /Aucune base du niveau n'a été donnée/.test(l3fText) &&
+     /Choix multiple, jugé tel que livré, choix compris/.test(l3fText) &&
+     /enrichissement, enregistrée au niveau 3/.test(l3fText) &&
+     /elle n'est pas soulignée comme du niveau 3 de cours/.test(l3fText),
+    "level3 french: proportion, standard, basis and delivered-item note in the teacher's language");
+  ok(/The student must decide which claim holds for every value and prove it/.test(l3fText) &&
+     /A student claims that x \+/.test(l3fText),
+    "level3 french: the bank's basis and wording verbatim inside the French chrome");
+  L3F.dom.window.close();
 
   console.log("\ncheck-local-bankcheck: " + pass + " passed, " + fail + " failed");
   process.exit(fail ? 1 : 0);

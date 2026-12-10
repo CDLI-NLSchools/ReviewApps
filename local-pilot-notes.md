@@ -1275,3 +1275,65 @@ re-check and read the before/after line); document 5's folder
 contents gain bank-check-rulings.json and its backups; any
 checker description should say fine as is is a ruling on a
 mechanical listing, not a certification.
+
+## Level 3 highlighted for teacher review (Dec 10, 2026)
+
+Jason: "I think we have a pretty high Level 3 standard that most
+questions won't hit, so perhaps check this bank should highlight
+level 3 entries for teacher review," with the level basis ruled
+required for every entry the same day (decision sheet item 13).
+Built the same day; local.html only, hosted byte-identical.
+
+Every course Level 3 entry gets a needs-your-eye listing (code
+level3) through the ruling workflow: fine as is, needs fixing, a
+note, persisted, fingerprint reopen when the question or its
+registrations change. The listing prints the standard in plain
+words (analyse, justify, evaluate, prove, or transfer where the
+path is not the taught template; surviving Level 3 mostly written
+judgement and proof; long is not higher, working backwards is not
+Level 3 when the indicator names the construction, context does
+not raise a level by decoration), the level basis the bank gave
+verbatim or a plain note that none was given, and the whole dealt
+question. Multiple choice adds the delivered-item note: choices
+included, can it be answered by elimination, back-substitution,
+estimation, surface cues, or recognising a taught set piece,
+without carrying out the analysis. The machine never judges the
+level; the limits lines on screen and in the report now say that
+is why Level 3 is highlighted instead.
+
+Design calls, stated: enrichment Level 3 is listed too, marked as
+enrichment and kept outside the course proportion, because a
+teacher can select it and its level is still a claim.
+Prior-knowledge Level 3 is not highlighted at all: provenance,
+what it was where it was taught, counted and explained in the
+summary line rather than dressed as course inflation. Detection
+by registration only (pkFlag or a PK-coded indicator; e.enrich),
+never by id, guarded so a malformed entry cannot throw the
+checker. Missing Level 1 and 2 bases earn no listing each: one
+quiet count line beside the missing Level 3 bases, so a converted
+bank is not buried; the recipe requirement is said there.
+
+The summary, on screen and in the report, carries the proportion
+at a glance ("Level 3 review: 2 of 5 course questions checked are
+registered Level 3 (40%)"), enrichment and prior knowledge named
+outside it, and the words "a proportion, not a quota or a
+verdict." Cancelled checks proportion over the questions actually
+checked. The repair brief's stable-registrations instruction now
+names the exception: a flagged Level 3 review is itself about the
+level or its basis, so the fixer follows the teacher's note
+(re-level, rewrite, or add the basis) and never inflates a basis
+note to defend a level the delivered question does not hold.
+Fingerprints were deliberately not extended with the pk/enrich
+flags, which would have reopened every ruling saved earlier the
+same day; a flag-only edit keeps its rulings, the same family of
+limit as the shared helper already said on screen. What's new
+token 2026-12-10h. Gate: tests/check-local-bankcheck.js 193/0
+(written Level 3 with basis, multiple choice without, enrichment,
+prior knowledge, the 40 percent bank, fine folding on the rerun,
+the French surface with the bank's basis verbatim).
+
+Help drafts, not edited, alignment spots: document 3's level
+basis is now required for every entry and Check this bank
+highlights Level 3 against the printed standard; document 4's
+routine gains ruling on the Level 3 listings, with the proportion
+line as the first read of a bank's honesty.

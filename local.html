@@ -12136,6 +12136,7 @@ if(window.__NOCOURSE){(function(){
     var _ex=null;
     var promptEx=function(){if(_ex==null)_ex=chkExample(q);return _ex;};
     if(!st.sampleEx)st.sampleEx=promptEx();
+    if(type==="mc"&&!st.mcSampleEx)st.mcSampleEx=promptEx();
     if(typeof q.prompt!=="string"||!q.prompt.trim())
       chkHit(st.issues,"fault","noprompt",L("missing or empty question text","texte de question absent ou vide"),promptEx());
     if(typeof q.solution!=="string"||!q.solution.trim())
@@ -12258,6 +12259,59 @@ if(window.__NOCOURSE){(function(){
     var seed="check|"+(st.e&&st.e.id)+"|"+(st.chunk++);
     if(typeof withSeed==="function")withSeed(seed,run);else run();
   }
+  function chkExtraKind(e){
+    /* By registration only, never by id, and guarded: a malformed
+       entry with no indicators list must not throw the checker.
+       Prior knowledge first, as extraKindOf reads it in the shell. */
+    if(!e||typeof e!=="object")return null;
+    if(e.pkFlag||(Array.isArray(e.indicators)&&e.indicators.some(function(c){return String(c).indexOf("PK")===0;})))
+      return "pk";
+    if(e.enrich)return "enrich";
+    return null;
+  }
+  function chkLevelBasis(e,ctx){
+    var b=(e&&ctx&&ctx.levelbasis)?ctx.levelbasis[e.id]:null;
+    return (typeof b==="string"&&b.trim())?b.trim():"";
+  }
+  function chkLevel3Listing(st){
+    /* Jason, Dec 10, 2026: "I think we have a pretty high Level 3
+       standard that most questions won't hit, so perhaps check
+       this bank should highlight level 3 entries for teacher
+       review." Every course Level 3 entry gets a needs-your-eye
+       listing through the ruling workflow, judged by the teacher
+       against the standard printed in the listing, never by the
+       machine. Enrichment Level 3 is listed too, marked as
+       enrichment and kept outside the course proportion, because
+       a teacher can select it and its level is still a claim.
+       Prior-knowledge Level 3 is not highlighted at all: its level
+       is provenance, what it was where it was taught (Jason,
+       Dec 10, 2026), not course inflation; the summary line
+       counts it and says so. */
+    var e=st.e;
+    if(!e||e.level!==3)return;
+    var kind=chkExtraKind(e);
+    if(kind==="pk")return;
+    var basis=chkLevelBasis(e,st.ctx),lines=[];
+    lines.push(L("The house standard: Level 3 is analyse, justify, evaluate, prove, or transfer to a situation where the path is not the taught template, and surviving Level 3 is mostly written judgement and proof. Long is not higher, working backwards is not Level 3 when the indicator names the construction, and context does not raise a level by decoration.",
+      "La norme de la maison : le niveau 3, c'est analyser, justifier, évaluer, prouver, ou transférer à une situation où le chemin n'est pas le modèle enseigné, et le niveau 3 qui survit est surtout du jugement écrit et de la preuve. Long n'est pas plus élevé, travailler à rebours n'est pas du niveau 3 quand la notion nomme la construction, et le contexte ne monte pas un niveau par décoration."));
+    lines.push(basis
+      ?L("Level basis given: ","Base du niveau donnée : ")+basis
+      :L("No level basis was given. The bank recipe requires one for every entry, and for Level 3 it should say what judgement, proof or transfer the question actually demands, as delivered.",
+         "Aucune base du niveau n'a été donnée. La recette de banque en demande une pour chaque entrée, et pour le niveau 3 elle devrait dire quel jugement, quelle preuve ou quel transfert la question demande vraiment, telle qu'elle est livrée."));
+    if(st.mcDeals>0)
+      lines.push(L("Multiple choice, judged as delivered, choices included: can this be answered by elimination, back-substitution, estimation, surface cues, or recognising a taught set piece, without carrying out the analysis? If so, it is not holding Level 3 as delivered, whatever the stem asks.",
+        "Choix multiple, jugé tel que livré, choix compris : peut-on y répondre par élimination, par substitution à rebours, par estimation, par des indices de surface, ou en reconnaissant une pièce enseignée, sans faire l'analyse? Si oui, ce n'est pas du niveau 3 tel que livré, peu importe ce que la question demande."));
+    var sample=(st.mcDeals>0&&st.mcSampleEx)||st.sampleEx||"";
+    lines.push(sample||L("No version dealt successfully in this check, so there is no dealt example to judge; the faults on this question say why.",
+      "Aucune version ne s'est distribuée avec succès dans cette vérification, alors il n'y a pas d'exemple distribué à juger; les fautes sur cette question disent pourquoi."));
+    chkHit(st.issues,"eye","level3",
+      kind==="enrich"
+        ?L("enrichment, registered Level 3, highlighted for your review: the house standard is high, and most questions will not hit it",
+           "enrichissement, enregistrée au niveau 3, soulignée pour votre révision : la norme de la maison est élevée, et la plupart des questions ne l'atteindront pas")
+        :L("registered Level 3, highlighted for your review: the house standard is high, and most questions will not hit it",
+           "enregistrée au niveau 3, soulignée pour votre révision : la norme de la maison est élevée, et la plupart des questions ne l'atteindront pas"),
+      lines.join("\n"));
+  }
   function chkEntryShape(e,ctx,issues,sample){
     /* Registration faults still show the question they belong
        to, when it dealt at all: an id and a bad level are not
@@ -12305,11 +12359,13 @@ if(window.__NOCOURSE){(function(){
         st.deals+L(" deals"," distributions")+(st.sampleEx?"\n"+st.sampleEx:""));
     if(cls==="a"&&st.stripWordy>0)
       chkHit(st.issues,"eye","classawords",L("dual-form class a, but with the choices off the answer is a long written sentence in the samples: class a is for answers that can be checked as typed, so class b may be the honest registration","double forme de classe a, mais sans les choix la réponse est une longue phrase écrite dans les échantillons : la classe a est pour les réponses qui peuvent être vérifiées telles que tapées, alors la classe b est peut-être l'enregistrement honnête"),st.stripWordyEx);
+    chkLevel3Listing(st);
     st.issues.slice(before).forEach(function(i){i.once=true;});
     return {id:String((e&&e.id)||L("(no id)","(sans identifiant)")),unit:e&&e.unit,level:e&&e.level,
       indicators:(e&&Array.isArray(e.indicators))?e.indicators.slice():[],
       deals:st.deals,ok:st.ok,types:st.types,distinct:st.distinct,sigCapped:st.sigCapped,
       mcDeals:st.mcDeals,stripTypes:st.stripTypes,katexChecked:st.katexChecked,
+      extraKind:chkExtraKind(e),hasLevelBasis:!!chkLevelBasis(e,st.ctx),
       fingerprint:chkEntryFingerprint(e,st.ctx),issues:st.issues};
   }
   function checkEntry(e,deals,ctx){
@@ -12366,13 +12422,22 @@ if(window.__NOCOURSE){(function(){
   }
   function chkSummarize(result){
     var s={entries:result.entries.length,checked:result.entries.length,
-      faultEntries:0,eyeEntries:0,cleanEntries:0,faults:0,eyes:0,totalDeals:0};
+      faultEntries:0,eyeEntries:0,cleanEntries:0,faults:0,eyes:0,totalDeals:0,
+      courseEntries:0,level3Course:0,level3Enrich:0,level3Pk:0,
+      level3NoBasis:0,lowNoBasis:0};
     result.entries.forEach(function(r){
       s.totalDeals+=r.deals;
       var f=r.issues.filter(function(i){return i.severity==="fault";}).length;
       var y=r.issues.filter(function(i){return i.severity==="eye";}).length;
       s.faults+=f;s.eyes+=y;
       if(f)s.faultEntries++;else if(y)s.eyeEntries++;else s.cleanEntries++;
+      if(!r.extraKind)s.courseEntries++;
+      if(r.level===3){
+        if(r.extraKind==="pk")s.level3Pk++;
+        else if(r.extraKind==="enrich")s.level3Enrich++;
+        else s.level3Course++;
+        if(r.extraKind!=="pk"&&!r.hasLevelBasis)s.level3NoBasis++;
+      }else if((r.level===1||r.level===2)&&!r.hasLevelBasis)s.lowNoBasis++;
     });
     s.bankFaults=result.bankIssues.filter(function(i){return i.severity==="fault";}).length;
     s.bankEyes=result.bankIssues.filter(function(i){return i.severity==="eye";}).length;
@@ -12402,6 +12467,62 @@ if(window.__NOCOURSE){(function(){
         c.applied+L(" used, "," utilisés, ")+c.agreed+L(" already in the code and agreeing"," déjà dans le code et en accord"));
     });
     return parts.join("; ");
+  }
+  function chkLevelLines(result){
+    /* The proportion at a glance, no quota and no verdict: a bank
+       claiming 40 percent Level 3 should be obvious before a
+       single listing is opened. Course questions are the
+       denominator; enrichment and prior knowledge are named
+       outside it. Missing Level 1 and 2 bases are one quiet count
+       here, never a listing each, so a converted bank is not
+       buried; a missing Level 3 basis is said in its own listing. */
+    var s=result.summary,lines=[];
+    if(!s||!result.entries.length)return lines;
+    var t;
+    if(s.courseEntries){
+      var pct=Math.round(100*s.level3Course/s.courseEntries);
+      t=L("Level 3 review: ","Révision du niveau 3 : ")+s.level3Course
+        +L(" of "," des ")+s.courseEntries
+        +L(s.courseEntries===1?" course question checked is registered Level 3 (":" course questions checked are registered Level 3 (",
+           s.courseEntries===1?" question de cours vérifiée est enregistrée au niveau 3 (":" questions de cours vérifiées sont enregistrées au niveau 3 (")
+        +pct+L("%)."," %).")
+        +(s.level3Course?L(" Each is listed below for your judgement against the house standard.",
+                            " Chacune est listée ci-dessous pour votre jugement contre la norme de la maison."):"")
+        +L(" That is a proportion, not a quota or a verdict.",
+           " C'est une proportion, pas un quota ni un verdict.");
+    }else t=L("Level 3 review: no course questions were checked.",
+              "Révision du niveau 3 : aucune question de cours n'a été vérifiée.");
+    if(s.level3Enrich)t+=" "+s.level3Enrich
+      +L(s.level3Enrich===1?" enrichment question is also registered Level 3 and is listed, marked as enrichment, outside that proportion."
+                           :" enrichment questions are also registered Level 3 and are listed, marked as enrichment, outside that proportion.",
+         s.level3Enrich===1?" question d'enrichissement est aussi enregistrée au niveau 3 et est listée, marquée comme enrichissement, hors de cette proportion."
+                           :" questions d'enrichissement sont aussi enregistrées au niveau 3 et sont listées, marquées comme enrichissement, hors de cette proportion.");
+    if(s.level3Pk)t+=" "+s.level3Pk
+      +L(s.level3Pk===1?" prior-knowledge question is registered Level 3; its level records what it was where it was taught, so it is not highlighted as course Level 3."
+                       :" prior-knowledge questions are registered Level 3; their levels record what they were where they were taught, so they are not highlighted as course Level 3.",
+         s.level3Pk===1?" question de connaissances préalables est enregistrée au niveau 3; son niveau dit ce qu'elle était là où elle a été enseignée, alors elle n'est pas soulignée comme du niveau 3 de cours."
+                       :" questions de connaissances préalables sont enregistrées au niveau 3; leurs niveaux disent ce qu'elles étaient là où elles ont été enseignées, alors elles ne sont pas soulignées comme du niveau 3 de cours.");
+    lines.push(t);
+    if(s.level3NoBasis||s.lowNoBasis){
+      var parts=[];
+      if(s.level3NoBasis)parts.push(s.level3NoBasis
+        +L(s.level3NoBasis===1?" highlighted Level 3 question carries no level basis (said in its listing)"
+                              :" highlighted Level 3 questions carry no level basis (said in their listings)",
+           s.level3NoBasis===1?" question de niveau 3 soulignée ne porte aucune base du niveau (dit dans son point)"
+                              :" questions de niveau 3 soulignées ne portent aucune base du niveau (dit dans leurs points)"));
+      if(s.lowNoBasis)parts.push(s.lowNoBasis
+        +L(s.lowNoBasis===1?" Level 1 or 2 question carries none either"
+                           :" Level 1 or 2 questions carry none either",
+           s.lowNoBasis===1?" question de niveau 1 ou 2 n'en porte aucune non plus"
+                           :" questions de niveau 1 ou 2 n'en portent aucune non plus"));
+      lines.push(L("Level basis: ","Base du niveau : ")+parts.join(L(", and ",", et "))+". "
+        +(s.lowNoBasis
+          ?L("The bank recipe requires a basis for every entry; the Level 1 and 2 ones are counted here rather than listed one by one.",
+             "La recette de banque demande une base pour chaque entrée; celles de niveau 1 et 2 sont comptées ici plutôt que listées une par une.")
+          :L("The bank recipe requires a basis for every entry.",
+             "La recette de banque demande une base pour chaque entrée.")));
+    }
+    return lines;
   }
   /* ---------- teacher rulings on the listings (Dec 10, 2026) ----------
      Jason's commission, the same day the checker landed: a
@@ -12887,11 +13008,12 @@ if(window.__NOCOURSE){(function(){
       L(" with items that need your eye, "," avec des points à vérifier vous-même, ")+s.cleanEntries+
       L(" clean. Bank-wide: "," propres. Pour toute la banque : ")+s.bankFaults+L(" faults, "," fautes, ")+s.bankEyes+L(" to look at."," à regarder."));
     lines.push(chkRulingsLine(listings));
+    chkLevelLines(result).forEach(function(t){lines.push(t);});
     if(session&&session.comparison)lines.push(session.comparison.text);
     var rc=chkRegCountsText(result.regDiagnostics);
     if(rc)lines.push(L("Registrations read from bank file comments: ","Enregistrements lus dans les commentaires des fichiers de banque : ")+rc+".");
-    lines.push(L("What this can and cannot tell you: it deals every question many times and catches mechanical faults (broken choices, missing solutions, generators that throw, diagrams with broken values). It cannot tell whether a keyed answer is the right mathematics, whether the wording is fair, or whether the level is honest. Only a person reading the question can do that.",
-      "Ce que ceci peut et ne peut pas vous dire : chaque question est distribuée bien des fois et les fautes mécaniques sont attrapées (choix brisés, solutions absentes, générateurs qui produisent des erreurs, diagrammes aux valeurs brisées). Ceci ne peut pas dire si une réponse du corrigé est la bonne mathématique, si la formulation est juste, ou si le niveau est honnête. Seule une personne qui lit la question peut le faire."));
+    lines.push(L("What this can and cannot tell you: it deals every question many times and catches mechanical faults (broken choices, missing solutions, generators that throw, diagrams with broken values). It cannot tell whether a keyed answer is the right mathematics, whether the wording is fair, or whether the level is honest. Only a person reading the question can do that, which is why every Level 3 question is highlighted for the teacher's review instead of being judged here.",
+      "Ce que ceci peut et ne peut pas vous dire : chaque question est distribuée bien des fois et les fautes mécaniques sont attrapées (choix brisés, solutions absentes, générateurs qui produisent des erreurs, diagrammes aux valeurs brisées). Ceci ne peut pas dire si une réponse du corrigé est la bonne mathématique, si la formulation est juste, ou si le niveau est honnête. Seule une personne qui lit la question peut le faire, et c'est pourquoi chaque question de niveau 3 est soulignée pour la révision de l'enseignant au lieu d'être jugée ici."));
     lines.push(L("Fine as is, in this report, is a teacher's ruling on a mechanical listing: this listing was read and accepted. It is not a certification that the mathematics is right.",
       "Correct tel quel, dans ce rapport, est la décision d'un enseignant sur un point mécanique : ce point a été lu et accepté. Ce n'est pas une certification que les mathématiques sont bonnes."));
     lines.push(L("This report contains question wording, answers and worked solutions from the bank. Treat it the way you treat the bank itself, and do not share it with students.",
@@ -12906,8 +13028,8 @@ if(window.__NOCOURSE){(function(){
         "2. Respectez la note de l'enseignant sur chaque point signalé. La note dit ce que l'enseignant veut vraiment, ce qui est parfois plus étroit, plus large ou différent du point mécanique à côté. Si une note et un point semblent se contredire, suivez la note et dites-le dans votre rapport."),
       L("3. Faults travel in families. For every flagged fault, re-check every other question built the same way for the same pattern. Report what the family check finds, question by question, but do not change anything on the strength of it beyond the listings already flagged: those finds are for the teacher to rule on next.",
         "3. Les fautes voyagent en familles. Pour chaque faute signalée, revérifiez chaque autre question bâtie de la même façon pour le même motif. Rapportez ce que la vérification de la famille trouve, question par question, mais ne changez rien sur cette base au-delà des points déjà signalés : ces trouvailles sont pour la prochaine décision de l'enseignant."),
-      L("4. Keep question ids and registrations (marks, dual-form class, level basis, unit, level and indicators) stable, unless the flagged listing is itself about an id or a registration. Saved assessments point at ids, so a renamed question orphans them. If an id truly has to change, say which and why.",
-        "4. Gardez les identifiants des questions et les enregistrements (points, classe de double forme, base du niveau, unité, niveau et notions) stables, à moins que le point signalé porte lui-même sur un identifiant ou un enregistrement. Les évaluations enregistrées pointent vers les identifiants, alors une question renommée les rend orphelines. Si un identifiant doit vraiment changer, dites lequel et pourquoi."),
+      L("4. Keep question ids and registrations (marks, dual-form class, level basis, unit, level and indicators) stable, unless the flagged listing is itself about an id or a registration. Saved assessments point at ids, so a renamed question orphans them. If an id truly has to change, say which and why. A flagged Level 3 review is itself about the level or its basis: follow the teacher's note there, whether that means re-levelling the question, rewriting it so it truly demands the judgement claimed, or adding the missing level basis, and never inflate a basis note to defend a level the question as delivered does not hold.",
+        "4. Gardez les identifiants des questions et les enregistrements (points, classe de double forme, base du niveau, unité, niveau et notions) stables, à moins que le point signalé porte lui-même sur un identifiant ou un enregistrement. Les évaluations enregistrées pointent vers les identifiants, alors une question renommée les rend orphelines. Si un identifiant doit vraiment changer, dites lequel et pourquoi. Une révision de niveau 3 signalée porte elle-même sur le niveau ou sa base : suivez la note de l'enseignant, que ce soit changer le niveau de la question, la réécrire pour qu'elle demande vraiment le jugement annoncé, ou ajouter la base du niveau absente, et ne gonflez jamais une note de base pour défendre un niveau que la question telle que livrée ne tient pas."),
       L("5. A question that makes new numbers has to be right on every version it can deal, not only the example in this report. Guard the numbers so the fault cannot come back on some other deal, and deal the fixed question many times if your tools let you.",
         "5. Une question qui fait de nouveaux nombres doit être bonne dans chaque version qu'elle peut distribuer, pas seulement l'exemple de ce rapport. Protégez les nombres pour que la faute ne puisse pas revenir dans une autre distribution, et distribuez la question corrigée bien des fois si vos outils le permettent."),
       L("6. Return the whole revised bank file or files, complete and ready to put back in the folder, not fragments to paste in by hand. With them, return a short report: what you changed, listing by listing, what the family check found, and plainly what you could not verify.",
@@ -12978,8 +13100,8 @@ if(window.__NOCOURSE){(function(){
       +"<div class=\"card\">"
       +"<p>"+esc(L("Deal every question in this bank many times and look for mechanical faults in the versions nobody happens to read: choices that collide or go missing, a keyed answer that is not among the choices, empty worked solutions, generators that throw, diagrams with broken values, questions with only one version, and registrations that name questions the bank does not hold.",
         "Distribuez chaque question de cette banque bien des fois et cherchez les fautes mécaniques dans les versions que personne ne lit par hasard : des choix qui se heurtent ou disparaissent, une bonne réponse qui ne figure pas parmi les choix, des solutions vides, des générateurs qui produisent des erreurs, des diagrammes aux valeurs brisées, des questions à une seule version, et des enregistrements qui nomment des questions absentes de la banque."))+"</p>"
-      +"<p class=\"sub\">"+esc(L("What this cannot tell you: whether a keyed answer is the right mathematics, whether the wording is fair, or whether the level is honest. Only a person reading the question can do that. Items marked needs your eye are listings for your judgement, not verdicts: two choices with the same value written differently are a collision in one question and the whole point in another.",
-        "Ce que ceci ne peut pas vous dire : si une réponse du corrigé est la bonne mathématique, si la formulation est juste, ou si le niveau est honnête. Seule une personne qui lit la question peut le faire. Les points à vérifier vous-même sont des listes pour votre jugement, pas des verdicts : deux choix de même valeur écrits autrement sont une collision dans une question et tout l'intérêt d'une autre."))+"</p>"
+      +"<p class=\"sub\">"+esc(L("What this cannot tell you: whether a keyed answer is the right mathematics, whether the wording is fair, or whether the level is honest. Only a person reading the question can do that, which is why every Level 3 question is highlighted for your review against the house standard. Items marked needs your eye are listings for your judgement, not verdicts: two choices with the same value written differently are a collision in one question and the whole point in another.",
+        "Ce que ceci ne peut pas vous dire : si une réponse du corrigé est la bonne mathématique, si la formulation est juste, ou si le niveau est honnête. Seule une personne qui lit la question peut le faire, et c'est pourquoi chaque question de niveau 3 est soulignée pour votre révision contre la norme de la maison. Les points à vérifier vous-même sont des listes pour votre jugement, pas des verdicts : deux choix de même valeur écrits autrement sont une collision dans une question et tout l'intérêt d'une autre."))+"</p>"
       +"<p><label>"+esc(L("Deals per question: ","Distributions par question : "))
       +"<select id=\"lchkDeals\"><option value=\"500\">"+esc(L("500 (quick look)","500 (coup d'œil rapide)"))+"</option>"
       +"<option value=\"2000\" selected>"+esc(L("2,000 (the house standard)","2 000 (la norme de la maison)"))+"</option></select></label> "
@@ -13161,6 +13283,7 @@ if(window.__NOCOURSE){(function(){
         +L(" clean. Bank-wide: "," propres. Pour toute la banque : ")+s.bankFaults+L(" faults, "," fautes, ")
         +s.bankEyes+L(" to look at."," à regarder."))+"</p>";
       h+="<p id=\"lchkRulingsLine\"><b>"+esc(chkRulingsLine(listings))+"</b></p>";
+      chkLevelLines(result).forEach(function(t){h+="<p><b>"+esc(t)+"</b></p>";});
       if(chkSession.comparison)h+="<p>"+esc(chkSession.comparison.text)+"</p>";
       var notices=[];
       if(loaded.malformed)notices.push(L("bank-check-rulings.json could not be read, so it is being treated as empty and no earlier rulings are shown. It will not be overwritten as-is: a dated backup copy is made before any save replaces it.",
@@ -13354,9 +13477,11 @@ if(window.__NOCOURSE){(function(){
      Convention: any change a local teacher would notice adds a
      line here, newest first, dated, in plain words, and bumps
      LF_WN_LATEST so the dot shows again. Only what shipped. */
-  var LF_WN_LATEST="2026-12-10g";
+  var LF_WN_LATEST="2026-12-10h";
   var LF_WHATS_NEW=[
     {date:"December 10, 2026",dateFr:"10 décembre 2026",items:[
+      ["Check this bank highlights every Level 3 question for your review now. The house standard is high and most questions will not hit it, so each one is listed with the standard in plain words, the level basis the bank gave or a plain note that none was given, and the whole dealt question, choices and all, for your ruling: fine as is, or needs fixing with a note saying what you want. The summary says what share of the course bank claims Level 3, so an inflated bank is obvious at a glance. Prior-knowledge Level 3 is not highlighted, because its level records what it was where it was taught, and enrichment is marked as enrichment, outside the course proportion.",
+       "Vérifier cette banque souligne maintenant chaque question de niveau 3 pour votre révision. La norme de la maison est élevée et la plupart des questions ne l'atteindront pas, alors chacune est listée avec la norme en mots clairs, la base du niveau donnée par la banque ou une note claire qu'aucune n'a été donnée, et la question entière distribuée, choix et tout, pour votre décision : correcte telle quelle, ou à corriger avec une note disant ce que vous voulez. Le résumé dit quelle part de la banque de cours annonce le niveau 3, alors une banque gonflée se voit d'un coup d'œil. Le niveau 3 de connaissances préalables n'est pas souligné, parce que son niveau dit ce qu'elle était là où elle a été enseignée, et l'enrichissement est marqué comme enrichissement, hors de la proportion du cours."],
       ["Check this bank now takes your ruling on every listing. Mark each fault and each needs-your-eye item fine as is or needs fixing, add a note in your own words, and the rulings are saved in bank-check-rulings.json in your folder, so the next check remembers them: fine ones come back folded away, flagged ones stay in front of you, and a question that changed since you ruled on it reopens for a fresh ruling instead of keeping the old one. The report can be copied or downloaded, and it is written as a repair brief: hand it to an AI tool or a colleague along with the bank files and it says to fix only what is flagged, honour your notes, leave the fine ones alone, and check the rest of the family for the same fault. Each check also says how many flagged listings still appear and how many are gone.",
        "Vérifier cette banque prend maintenant votre décision sur chaque point. Marquez chaque faute et chaque point à vérifier comme correct tel quel ou à corriger, ajoutez une note dans vos propres mots, et les décisions sont enregistrées dans bank-check-rulings.json dans votre dossier, alors la prochaine vérification s'en souvient : les points corrects reviennent repliés, les points signalés restent devant vous, et une question qui a changé depuis votre décision se rouvre pour une décision fraîche au lieu de garder l'ancienne. Le rapport peut être copié ou téléchargé, et il est écrit comme un brief de réparation : donnez-le à un outil d'IA ou à un collègue avec les fichiers de banque et il dit de corriger seulement ce qui est signalé, de respecter vos notes, de laisser les points corrects tranquilles, et de vérifier le reste de la famille pour la même faute. Chaque vérification dit aussi combien de points signalés paraissent encore et combien ont disparu."],
       ["Check this bank shows the whole question now. Every fault and every needs-your-eye listing carries a dealt example with the question, all the choices with the keyed answer marked, and the worked solution, or the sentence the listing is about when the solution is long, with the diagrams drawn beside it on screen. The copied report carries the same, in plain text. And explanatory comments in bank files are no longer mistaken for broken registrations: only a comment actually shaped like a registration, an id and an equals sign, can be listed as unreadable.",
