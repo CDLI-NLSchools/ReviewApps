@@ -6160,7 +6160,7 @@ E("u2-domain-context",2,["4.1"],2,"gen",function(){
   return mcq(ctx+". Its height after \\(t\\) seconds is \\(h(t) = -5t^2 + "+v+"t\\) metres, until it lands. What is the domain of this function in this situation?",
     "\\(0 \\leq t \\leq "+T+"\\)",
     ["\\(0 \\leq h \\leq "+H+"\\)","\\(-"+T+" \\leq t \\leq "+T+"\\)","\\(0 \\leq t \\leq "+(2*T)+"\\)"],
-    "Time in this situation starts at the kick, \\(t = 0\\), and ends when the height returns to zero: \\(-5t^2 + "+v+"t = 0\\) gives \\(t = "+T+"\\) (besides \\(t = 0\\)). So the <b>domain is \\(0 \\leq t \\leq "+T+"\\)</b>. The statement about \\(h\\) describes heights (the range), not times, and negative times do not occur.",
+    "Time in this situation starts at the kick, \\(t = 0\\), and ends when the height returns to zero: \\(-5t^2 + "+v+"t = 0\\). Taking out the common factor \\(-5t\\) first gives \\(-5t(t - "+T+") = 0\\), so \\(t = 0\\) or \\(t = "+T+"\\). So the <b>domain is \\(0 \\leq t \\leq "+T+"\\)</b>. The statement about \\(h\\) describes heights (the range), not times, and negative times do not occur.",
     {v:v,T:T,H:H});
 });
 E("u2-range-context-mc",2,["4.1"],2,"gen",function(){
@@ -6253,10 +6253,23 @@ E("u2-intercepts-set",2,["4.4"],2,"gen",function(){
   var p=ri(-7,-1),q=ri(1,7),a=pick([1,2,-1]);
   var b=-a*(p+q),c=a*p*q;
   function stmt(x1,x2,yi){return "x-intercepts \\("+x1+"\\) and \\("+x2+"\\); y-intercept \\("+yi+"\\)";}
+  /* Distractors are compared as sets of intercepts, not as text: when
+     the roots are opposites, flipping both signs only writes the same
+     pair in the other order, so that candidate drops out and flipping
+     the second sign alone takes its place. */
+  function canon(t){return [Math.min(t[0],t[1]),Math.max(t[0],t[1]),t[2]].join(",");}
+  var cands=[[-p,-q,c],[p,q,-c],[-p,q,c],[p,-q,c],[0,q,c]],ds=[],seen={};
+  seen[canon([p,q,c])]=1;
+  for(var i=0;i<cands.length&&ds.length<3;i++){
+    var cn=canon(cands[i]);if(seen[cn])continue;
+    seen[cn]=1;ds.push(stmt(cands[i][0],cands[i][1],cands[i][2]));
+  }
+  var factored=(a===2?
+    "First take out the greatest common factor \\(2\\): \\(y = 2("+quadB(1,b/2,c/2)+")\\). What is left in the brackets factors as \\("+factB(1,p,q)+"\\), so \\(y = "+factB(a,p,q)+"\\)":
+    "The function factors as \\(y = "+factB(a,p,q)+"\\)");
   return mcq("What are the intercepts of the graph of \\(y = "+quadB(a,b,c)+"\\)?",
-    stmt(p,q,c),
-    [stmt(-p,-q,c),stmt(p,q,-c),stmt(-p,q,c)],
-    "The function factors as \\(y = "+factB(a,p,q)+"\\)"+", so it crosses the x-axis at \\(x = "+p+"\\) and \\(x = "+q+"\\)"+". At \\(x = 0\\), \\(y = "+a+" \\times ("+(-p)+") \\times ("+(-q)+") = "+c+"\\)"+". The intercepts are <b>"+stmt(p,q,c)+"</b>.",
+    stmt(p,q,c),ds,
+    factored+", so it crosses the x-axis at \\(x = "+p+"\\) and \\(x = "+q+"\\)"+". At \\(x = 0\\), \\(y = "+a+" \\times ("+(-p)+") \\times ("+(-q)+") = "+c+"\\)"+". The intercepts are <b>"+stmt(p,q,c)+"</b>.",
     {p:p,q:q,a:a,b:b,c:c});
 });
 E("u2-other-intercept",2,["4.4"],2,"gen",function(){
@@ -6281,7 +6294,18 @@ E("u2-factored-with-a",2,["4.5"],2,"gen",function(){
 E("u2-factored-from-graph",2,["4.5"],2,"gen",function(){
   var a=pick([1,-1]),p=ri(-7,-1),q=ri(1,7);
   var b=-a*(p+q),c=a*p*q;
-  var ds=a===1?[factT(1,-p,-q),factT(-1,p,q),factT(2,p,q)]:[factT(-1,-p,-q),factT(1,p,q),factT(-1,p,-q)];
+  /* Candidates are compared by expansion, not by text: when the
+     intercepts are opposites, flipping both signs only writes the same
+     two factors in the other order, so that candidate drops out and a
+     single sign flip takes its place. */
+  function ex(t){return [t[0],-t[0]*(t[1]+t[2]),t[0]*t[1]*t[2]].join(",");}
+  var cands=(a===1?[[1,-p,-q],[-1,p,q],[2,p,q]]:[[-1,-p,-q],[1,p,q],[-1,p,-q]])
+    .concat([[a,-p,q],[a,p,-q],[2*a,p,q]]),ds=[],seen={};
+  seen[ex([a,p,q])]=1;
+  for(var i=0;i<cands.length&&ds.length<3;i++){
+    var e2=ex(cands[i]);if(seen[e2])continue;
+    seen[e2]=1;ds.push(factT(cands[i][0],cands[i][1],cands[i][2]));
+  }
   var qfig=mcq("The graph shows a parabola with its x-intercepts marked. Which function, in factored form, has this graph?",
     factT(a,p,q),ds,
     "The graph crosses the x-axis at \\(x = "+p+"\\) and \\(x = "+q+"\\)"+", so the factors are \\((x - ("+p+"))\\) and \\((x - ("+q+"))\\)"+". The parabola opens "+(a>0?"upward, so the leading coefficient is positive":"downward, so the leading coefficient is negative")+". The function is <b>"+factT(a,p,q)+"</b>.",
@@ -6303,9 +6327,20 @@ E("u2-factored-double-root",2,["4.5"],1,"gen",function(){
 });
 E("u2-standard-to-factored",2,["4.5"],2,"gen",function(){
   var p=ri(-8,-1),q=ri(1,8),b=-(p+q),c=p*q;
-  var cand=[factT(1,-p,-q),factT(1,-p,q),factT(1,p,-q),"\\(y = (x "+(b>0?"+ "+b:"- "+(-b))+")(x "+(c>0?"+ "+c:"- "+(-c))+")\\)"];
-  var key=factT(1,p,q),ds=[];
-  for(var i=0;i<cand.length&&ds.length<3;i++){if(cand[i]!==key&&ds.indexOf(cand[i])<0)ds.push(cand[i]);}
+  function fc(t){return t===0?"x":"(x "+(t>0?"+ "+t:"- "+(-t))+")";}
+  /* Candidates carry their expansion and are compared by it, not by
+     text: when the zeros are opposites, flipping both signs only
+     writes the same two factors in the other order, so that candidate
+     drops out and the coefficients-as-constants error takes its place. */
+  function ex(aa,r1,r2){return [aa,-aa*(r1+r2),aa*r1*r2].join(",");}
+  var cand=[[factT(1,-p,-q),ex(1,-p,-q)],[factT(1,-p,q),ex(1,-p,q)],[factT(1,p,-q),ex(1,p,-q)],
+    ["\\(y = "+fc(b)+fc(c)+"\\)",[1,b+c,b*c].join(",")],[factT(-1,p,q),ex(-1,p,q)]];
+  var key=factT(1,p,q),ds=[],seen={};
+  seen[[1,b,c].join(",")]=1;
+  for(var i=0;i<cand.length&&ds.length<3;i++){
+    if(seen[cand[i][1]])continue;
+    seen[cand[i][1]]=1;ds.push(cand[i][0]);
+  }
   return mcq("Which function is the factored form of \\(y = "+quadB(1,b,c)+"\\)?",
     key,ds,
     "Work backwards from the zeros: a factored form \\((x - m)(x - n)\\) expands to \\(x^2 - (m + n)x + mn\\)"+". Matching \\(mn = "+c+"\\) and \\(m + n = "+(-b)+"\\) gives \\(m = "+p+"\\) and \\(n = "+q+"\\)"+", so the factored form is <b>"+key+"</b>. (Equivalently, the two numbers that multiply to \\("+c+"\\) and add to \\("+b+"\\) are \\("+(-p)+"\\) and \\("+(-q)+"\\)"+", written as the factors \\((x + ("+(-p)+"))\\) and \\((x + ("+(-q)+"))\\)"+"; the two writings are the same.)",
@@ -6314,9 +6349,18 @@ E("u2-standard-to-factored",2,["4.5"],2,"gen",function(){
 E("u2-zeros-from-factored",2,["4.5"],1,"gen",function(){
   var a=pick([2,3,-2]),r1=ri(-6,-1),r2=ri(1,6);
   function zs(x,y){return "\\(x = "+x+"\\) and \\(x = "+y+"\\)";}
+  /* Candidates are compared as pairs of zeros, not as text: when the
+     zeros are opposites, flipping both signs only writes the same pair
+     in the other order, so that candidate drops out. */
+  function canon(t){return [Math.min(t[0],t[1]),Math.max(t[0],t[1])].join(",");}
+  var cands=[[-r1,-r2],[-r1,r2],[r1,-r2],[0,r2],[r1,0]],ds=[],seen={};
+  seen[canon([r1,r2])]=1;
+  for(var i=0;i<cands.length&&ds.length<3;i++){
+    var cn=canon(cands[i]);if(seen[cn])continue;
+    seen[cn]=1;ds.push(zs(cands[i][0],cands[i][1]));
+  }
   return mcq("What are the zeros of \\(f(x) = "+factB(a,r1,r2)+"\\)?",
-    zs(r1,r2),
-    [zs(-r1,-r2),zs(-r1,r2),zs(r1,-r2)],
+    zs(r1,r2),ds,
     "A zero is where a factor equals zero. The factor \\((x - ("+r1+"))\\) is zero at \\(x = "+r1+"\\) and the factor \\((x - ("+r2+"))\\) is zero at \\(x = "+r2+"\\)"+". The leading coefficient \\("+a+"\\) does not move the zeros. The zeros are <b>"+zs(r1,r2)+"</b>.",
     {a:a,r1:r1,r2:r2});
 });
@@ -6683,10 +6727,26 @@ E("u2-a-from-intercepts-point",2,["4.16"],2,"gen",function(){
 });
 E("u2-equation-from-graph",2,["4.16"],1,"gen",function(){
   var a=pick([1,-1]),p=ri(-6,-1),q=ri(1,6),b=-a*(p+q),c=a*p*q;
+  /* Candidates carry their expansion and are compared by it, not by
+     text. The old standard-form option flipped the middle coefficient,
+     which is exactly the parabola the both-signs-flipped factored
+     option already describes, so two options were the same function on
+     every deal; it now flips the constant term instead. When the
+     intercepts are opposites, flipping both signs only writes the same
+     two factors in the other order, so that candidate drops out and a
+     single sign flip takes its place. */
+  function ex(aa,r1,r2){return [aa,-aa*(r1+r2),aa*r1*r2].join(",");}
+  var cands=[[factT(-a,p,q),ex(-a,p,q)],[factT(a,-p,-q),ex(a,-p,-q)],
+    ["\\(y = "+quadB(a,b,-c)+"\\)",[a,b,-c].join(",")],
+    [factT(a,-p,q),ex(a,-p,q)],[factT(a,p,-q),ex(a,p,-q)]],ds=[],seen={};
+  seen[[a,b,c].join(",")]=1;
+  for(var i=0;i<cands.length&&ds.length<3;i++){
+    if(seen[cands[i][1]])continue;
+    seen[cands[i][1]]=1;ds.push(cands[i][0]);
+  }
   var qfig=mcq("The graph shows a parabola with its x-intercepts marked. Which equation has this graph?",
-    factT(a,p,q),
-    [factT(-a,p,q),factT(a,-p,-q),quadT(a,-b,c)],
-    "The graph crosses the x-axis at \\(x = "+p+"\\) and \\(x = "+q+"\\)"+", so the factors are \\((x - ("+p+"))\\) and \\((x - ("+q+"))\\)"+". It opens "+(a>0?"upward, so the leading coefficient is positive":"downward, so the leading coefficient is negative")+". The equation is <b>"+factT(a,p,q)+"</b>. (The standard form shown as one option has the same intercepts' product but the wrong middle coefficient, so it is a different parabola.)",
+    factT(a,p,q),ds,
+    "The graph crosses the x-axis at \\(x = "+p+"\\) and \\(x = "+q+"\\)"+", so the factors are \\((x - ("+p+"))\\) and \\((x - ("+q+"))\\)"+". It opens "+(a>0?"upward, so the leading coefficient is positive":"downward, so the leading coefficient is negative")+". The equation is <b>"+factT(a,p,q)+"</b>. (The standard form shown as one option has the constant term with the wrong sign, so it crosses the y-axis on the other side of the origin: a different parabola.)",
     {a:a,p:p,q:q});
   qfig.figure=parSVG(a,b,c,{labels:"values",marks:[{x:p,y:0},{x:q,y:0}]});
   return qfig;
@@ -7357,7 +7417,7 @@ E("u3-solve-nonmonic",3,["4.8"],2,"gen",function(){
   function fs(r){return "(x "+(r>0?"- "+r:"+ "+(-r))+")";}
   return numq("Solve by factoring: "+"\\("+quadB(A,B,C)+" = 0\\)"+". Give the "+(askBig?"larger":"smaller")+" root.",
     askBig?Math.max(u,v):Math.min(u,v),0.011,
-    "The trinomial factors with its leading coefficient: \\("+quadB(A,B,C)+" = "+a+fs(u)+fs(v)+"\\). (Expanding \\("+a+fs(u)+fs(v)+"\\) gives \\("+quadB(A,B,C)+"\\) back.) Setting each bracket to zero gives \\(x = "+u+"\\) or \\(x = "+v+"\\). The "+(askBig?"larger":"smaller")+" root is <b>\\("+(askBig?Math.max(u,v):Math.min(u,v))+"\\)</b>.",
+    "First take out the greatest common factor \\("+a+"\\): \\("+quadB(A,B,C)+" = "+a+"("+quadB(1,B/a,C/a)+")\\). What is left in the brackets factors as \\("+fs(u)+fs(v)+"\\), so the equation is \\("+a+fs(u)+fs(v)+" = 0\\). (Expanding \\("+a+fs(u)+fs(v)+"\\) gives \\("+quadB(A,B,C)+"\\) back.) The factor \\("+a+"\\) out front is never zero, so setting each bracket to zero gives \\(x = "+u+"\\) or \\(x = "+v+"\\). The "+(askBig?"larger":"smaller")+" root is <b>\\("+(askBig?Math.max(u,v):Math.min(u,v))+"\\)</b>.",
     {A:A,B:B,C:C,askBig:askBig});
 });
 E("u3-solve-rearrange",3,["4.8"],2,"gen",function(){
@@ -7393,9 +7453,23 @@ E("u3-solve-fraction-roots",3,["4.8"],2,"gen",function(){
     lo=r1[0]*r2[1]<r2[0]*r1[1]?r1:r2; hi=lo===r1?r2:r1;
     A=lo[1]*hi[1];B=-(lo[0]*hi[1]+hi[0]*lo[1]);C=lo[0]*hi[0];
     key=pair(lo[0],lo[1],hi[0],hi[1]);
-    var cands=[pair(-lo[0],lo[1],-hi[0],hi[1]),pair(lo[1],lo[0],hi[1],hi[0]),pair(-lo[0],lo[1],hi[0],hi[1]),pair(lo[0],lo[1],-hi[0],hi[1])];
-    ds=[];
-    for(var i=0;i<cands.length&&ds.length<3;i++){if(cands[i]!==key&&ds.indexOf(cands[i])<0)ds.push(cands[i]);}
+    /* Candidates are pairs of roots, compared as pairs of values and
+       not as text: when the roots are opposites, flipping both signs
+       only writes the same pair in the other order, and a reciprocal
+       pair can land on a sign-flip pair. Errors, in order: both signs
+       flipped, both roots turned upside down, one sign flipped, the
+       other sign flipped, both roots upside down with both signs
+       flipped, and one root reported twice. */
+    function norm(r){var g=gcd(r[0],r[1]),p=r[0]/g,q=r[1]/g;if(q<0){p=-p;q=-q;}return p+"/"+q;}
+    function canon(t){var v=t.map(function(r){return r[0]/r[1];});return (v[0]<=v[1]?t:[t[1],t[0]]).map(norm).join(",");}
+    var cands=[[[-lo[0],lo[1]],[-hi[0],hi[1]]],[[lo[1],lo[0]],[hi[1],hi[0]]],
+      [[-lo[0],lo[1]],hi],[lo,[-hi[0],hi[1]]],
+      [[-lo[1],lo[0]],[-hi[1],hi[0]]],[lo,lo],[hi,hi]];
+    ds=[];var seen={};seen[canon([lo,hi])]=1;
+    for(var i=0;i<cands.length&&ds.length<3;i++){
+      var cn=canon(cands[i]);if(seen[cn])continue;
+      seen[cn]=1;ds.push(pair(cands[i][0][0],cands[i][0][1],cands[i][1][0],cands[i][1][1]));
+    }
     if(ds.length<3)ds=null;
   }while(!ds&&tries<80);
   return mcq("Solve by factoring: "+"\\("+quadB(A,B,C)+" = 0\\)"+". What are the roots?",
@@ -7448,7 +7522,7 @@ E("u3-right-triangle-legs",3,["4.3"],2,"gen",function(){
   var mirror=Math.random()<0.5;
   var q=numq("The two legs of a right triangle differ by "+d+" m. The hypotenuse is "+h+" m. How long is the shorter leg, in metres?",
     s,0.011,
-    "Let the shorter leg be \\(x\\); the longer leg is \\(x + "+d+"\\). By the Pythagorean theorem: \\[\\begin{aligned} x^2 + (x + "+d+")^2 &= "+(h*h)+" \\\\ 2x^2 + "+(2*d)+"x + "+(d*d)+" &= "+(h*h)+" \\\\ x^2 + "+d+"x - "+(s*l)+" &= 0 \\\\ (x - "+s+")(x + "+l+") &= 0 \\end{aligned}\\] The positive root is \\(x = "+s+"\\), so the shorter leg is <b>\\("+s+"\\text{ m}\\)</b>. (Check: the longer leg is \\("+l+" m\\), and \\("+s+"^2 + "+l+"^2 = "+(s*s)+" + "+(l*l)+" = "+(h*h)+" = "+h+"^2\\).)",
+    "Let the shorter leg be \\(x\\); the longer leg is \\(x + "+d+"\\). By the Pythagorean theorem, expanding and collecting, then dividing through by the common factor \\(2\\): \\[\\begin{aligned} x^2 + (x + "+d+")^2 &= "+(h*h)+" \\\\ 2x^2 + "+(2*d)+"x + "+(d*d)+" &= "+(h*h)+" \\\\ 2x^2 + "+(2*d)+"x - "+(2*s*l)+" &= 0 \\\\ x^2 + "+d+"x - "+(s*l)+" &= 0 \\\\ (x - "+s+")(x + "+l+") &= 0 \\end{aligned}\\] The positive root is \\(x = "+s+"\\), so the shorter leg is <b>\\("+s+"\\text{ m}\\)</b>. (Check: the longer leg is \\("+l+" m\\), and \\("+s+"^2 + "+l+"^2 = "+(s*s)+" + "+(l*l)+" = "+(h*h)+" = "+h+"^2\\).)",
     {d:d,h:h,mirror:mirror});
   q.figure=u3RightTriSVG(s,l,h,d,mirror);
   return q;
@@ -8418,9 +8492,12 @@ E("u4-extraneous-valid-root",4,["1.11"],2,"gen",function(){
   var radStr=a===0?"x":(a>0?"x + "+a:"x - "+(-a));
   var rhsStr=c===0?"x":(c>0?"x - "+c:"x + "+(-c));
   var bQuad=-(2*c+1),cQuad=c*c-a;
+  /* A zero root means x itself is the common factor, out front and
+     never a bracket with 0 in it; the constant term drops out too. */
+  function fs(r){return r===0?"x":(r>0?"(x - "+r+")":"(x + "+(-r)+")");}
   return numq("Solve \\(\\sqrt{"+radStr+"} = "+rhsStr+"\\) and state the valid root.",
     r2,0.011,
-    "Square both sides: \\("+radStr+" = ("+rhsStr+")^2\\), which rearranges to \\(x^2 "+(bQuad>=0?"+ "+bQuad:"- "+(-bQuad))+"x "+(cQuad>=0?"+ "+cQuad:"- "+(-cQuad))+" = 0\\). Factoring gives \\((x "+(r1>=0?"- "+r1:"+ "+(-r1))+")(x "+(r2>=0?"- "+r2:"+ "+(-r2))+") = 0\\), so \\(x = "+r1+"\\) or \\(x = "+r2+"\\). Check \\(x = "+r1+"\\): \\(\\sqrt{"+(r1+a)+"} = "+k1+"\\) while \\("+rhsStr+" = "+(r1-c)+"\\) (extraneous). Check \\(x = "+r2+"\\): \\(\\sqrt{"+(r2+a)+"} = "+k2+"\\) and \\("+rhsStr+" = "+(r2-c)+"\\). The valid root is <b>\\("+r2+"\\)</b>.",
+    "Square both sides: \\("+radStr+" = ("+rhsStr+")^2\\), which rearranges to \\(x^2 "+(bQuad>=0?"+ "+bQuad:"- "+(-bQuad))+"x"+(cQuad===0?"":cQuad>0?" + "+cQuad:" - "+(-cQuad))+" = 0\\). "+(r1===0?"Taking out the common factor \\(x\\) first, factoring":"Factoring")+" gives \\("+fs(r1)+fs(r2)+" = 0\\), so \\(x = "+r1+"\\) or \\(x = "+r2+"\\). Check \\(x = "+r1+"\\): \\(\\sqrt{"+(r1+a)+"} = "+k1+"\\) while \\("+rhsStr+" = "+(r1-c)+"\\) (extraneous). Check \\(x = "+r2+"\\): \\(\\sqrt{"+(r2+a)+"} = "+k2+"\\) and \\("+rhsStr+" = "+(r2-c)+"\\). The valid root is <b>\\("+r2+"\\)</b>.",
     {a:a,c:c,r1:r1,r2:r2});
 });
 
@@ -12970,23 +13047,43 @@ E("u3-roots-sum-product",3,["4.6"],1,"gen",function(){
 });
 E("u3-factor-nonmonic",3,["PK.2"],2,"gen",function(){
   function lin(cf,tm){return (cf===1?"x":cf+"x")+(tm>0?" + "+tm:" - "+(-tm));}
-  function expand(t){return [t[0]*t[2], t[0]*t[3]+t[1]*t[2], t[1]*t[3]];}
+  function gcd(x,y){x=Math.abs(x);y=Math.abs(y);while(y){var u=y;y=x%y;x=u;}return x||1;}
+  /* A candidate is [front factor, p, r, q, s] for front(px + r)(qx + s). */
+  function expand(t){return [t[0]*t[1]*t[3], t[0]*(t[1]*t[4]+t[2]*t[3]), t[0]*t[2]*t[4]];}
+  function form(t){return "\\("+(t[0]===1?"":t[0])+"("+lin(t[1],t[2])+")("+lin(t[3],t[4])+")\\)";}
   var p,q,r,s,A,B,C,tries=0;
   do{
     p=ri(1,3);q=ri(1,3);r=pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]);s=pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]);
     A=p*q;B=p*s+r*q;C=r*s;tries++;
   }while((B===0||A===1)&&tries<80); /* B = 0 is a difference of squares: the sign-flip distractors collapse there (it has its own entry in tranche 7) */
-  var key="\\(("+lin(p,r)+")("+lin(q,s)+")\\)";
-  var cands=[[p,-r,q,s],[p,r,q,-s],[p,-r,q,-s],[q,r,p,s],[q,-r,p,-s],[p,-s,q,-r]],ds=[];
+  /* Greatest common factor out first (Jason's ruling, December 10, 2026):
+     a dealt factor can carry its own common factor, as in (2x + 4)(3x + 4)
+     for 6x^2 + 20x + 16, and that is not fully factored. Pull each
+     factor's common factor out front; their product is the trinomial's
+     greatest common factor, and the factors left behind share nothing. */
+  var g1=gcd(p,r),g2=gcd(q,s),G=g1*g2;
+  p=p/g1;r=r/g1;q=q/g2;s=s/g2;
+  var key=form([G,p,r,q,s]);
+  /* Named errors: one sign flipped, the other sign flipped, both signs
+     flipped, the x coefficients swapped between the brackets, that swap
+     with both signs flipped, the constants swapped with both signs
+     flipped, the constants swapped, the common factor dropped, and
+     the whole leading coefficient put into one bracket. A candidate
+     is kept only if its expansion differs from the key's and from every
+     distractor already kept, so no option can equal another in any
+     written form (the identical-factor deals need the last two). */
+  var cands=[[G,p,-r,q,s],[G,p,r,q,-s],[G,p,-r,q,-s],[G,q,r,p,s],[G,q,-r,p,-s],[G,p,-s,q,-r],[G,p,s,q,r],[1,p,r,q,s],[G,p*q,r,1,s],[G,1,r,p*q,s]],ds=[],seen={};
+  seen[[A,B,C].join(",")]=1;
   for(var i=0;i<cands.length&&ds.length<3;i++){
-    var ex=expand(cands[i]);if(ex[0]===A&&ex[1]===B&&ex[2]===C)continue;
-    var st="\\(("+lin(cands[i][0],cands[i][1])+")("+lin(cands[i][2],cands[i][3])+")\\)";
-    if(st!==key&&ds.indexOf(st)<0)ds.push(st);
+    var ex=expand(cands[i]).join(",");if(seen[ex])continue;
+    seen[ex]=1;ds.push(form(cands[i]));
   }
+  var sol=(G>1?
+    "First take out the greatest common factor \\("+G+"\\): \\("+quadB(A,B,C)+" = "+G+"("+quadB(A/G,B/G,C/G)+")\\). Then look for a factor pair for the trinomial in the brackets whose cross-products add to \\("+(B/G)+"\\): \\(("+lin(p,r)+")("+lin(q,s)+")\\) expands to \\("+quadB(A/G,B/G,C/G)+"\\). Keeping the common factor out front, the fully factored form is <b>"+key+"</b>.":
+    "The terms share no common factor, so look straight for a factor pair whose cross-products add to \\("+B+"\\): \\(("+lin(p,r)+")("+lin(q,s)+")\\) expands to \\("+quadB(A,B,C)+"\\). So the fully factored form is <b>"+key+"</b>.");
   return mcq("Factor fully: "+quadT(A,B,C)+".",
-    key,ds,
-    "Look for a factor pair whose cross-products add to \\("+B+"\\): \\(("+lin(p,r)+")("+lin(q,s)+")\\) expands to \\("+quadB(A,B,C)+"\\). So the factored form is <b>"+key+"</b>.",
-    {p:p,r:r,q:q,s:s,A:A,B:B,C:C});
+    key,ds,sol,
+    {p:p,r:r,q:q,s:s,G:G,A:A,B:B,C:C});
 });
 E("u3-standard-coeffs",3,["4.9"],1,"gen",function(){
   var A=ri(2,6),B=ri(-9,9),K=ri(-12,12),tries=0;
@@ -13308,13 +13405,35 @@ E("u3-formula-substitution",3,["4.9"],1,"var",varset([
     {});}
 ]));
 E("u3-factor-difference",3,["PK.2"],1,"gen",function(){
-  var a=ri(1,5),k=ri(2,15),ax=a===1?"x":a+"x";
-  var key="\\(("+ax+" - "+k+")("+ax+" + "+k+")\\)";
+  function gcd(x,y){x=Math.abs(x);y=Math.abs(y);while(y){var u=y;y=x%y;x=u;}return x||1;}
+  var a=ri(1,5),k=ri(2,15);
+  /* Greatest common factor out first (Jason's ruling, December 10, 2026):
+     when a and k share a factor the two terms do too, as in 4x^2 - 144,
+     where (2x - 12)(2x + 12) leaves a 2 inside each bracket. The common
+     factor of a^2 and k^2 is gcd(a, k)^2; what stays in the brackets is
+     a difference of squares whose factors share nothing. */
+  var g=gcd(a,k),G=g*g,ap=a/g,kp=k/g,ax=ap===1?"x":ap+"x";
+  function form(t){return "\\("+(t[0]===1?"":t[0])+"("+ax+(t[1]>0?" + "+t[1]:" - "+(-t[1]))+")("+ax+(t[2]>0?" + "+t[2]:" - "+(-t[2]))+")\\)";}
+  function expand(t){return [t[0]*ap*ap,t[0]*ap*(t[1]+t[2]),t[0]*t[1]*t[2]].join(",");}
+  var key=form([G,-kp,kp]);
+  /* Named errors: the same sign twice, each way; the constant used as it
+     stands instead of its square root; and the common factor dropped.
+     Kept only where the expansion differs from the key's and from every
+     distractor already kept, which is what covers the deals where the
+     reduced constant is 1 and its square is itself. */
+  var cands=[[G,kp,kp],[G,-kp,-kp],[G,-kp*kp,kp*kp],[1,-kp,kp]],ds=[],seen={};
+  seen[expand([G,-kp,kp])]=1;
+  for(var i=0;i<cands.length&&ds.length<3;i++){
+    var ex=expand(cands[i]);if(seen[ex])continue;
+    seen[ex]=1;ds.push(form(cands[i]));
+  }
+  var inner=(ap===1?"x^2":(ap*ap)+"x^2")+" - "+(kp*kp);
+  var sol=(G>1?
+    "First take out the greatest common factor \\("+G+"\\): \\("+(a*a)+"x^2 - "+(k*k)+" = "+G+"("+inner+")\\). What is left in the brackets is a difference of squares: \\("+(ap===1?"x^2":(ap*ap)+"x^2")+"\\) is \\(("+ax+")^2\\) and \\("+(kp*kp)+"\\) is \\("+kp+"^2\\). A difference of squares factors as (first - second)(first + second), and keeping the common factor out front gives <b>"+key+"</b>.":
+    "The terms share no common factor. This is a difference of squares: \\("+(a===1?"x^2":(a*a)+"x^2")+"\\) is \\(("+ax+")^2\\) and \\("+(k*k)+"\\) is \\("+k+"^2\\). A difference of squares factors as (first - second)(first + second): <b>"+key+"</b>.");
   return mcq("Factor fully: \\("+(a===1?"x^2":(a*a)+"x^2")+" - "+(k*k)+"\\)",
-    key,
-    ["\\(("+ax+" + "+k+")("+ax+" + "+k+")\\)","\\(("+ax+" - "+k+")("+ax+" - "+k+")\\)","\\(("+ax+" - "+(k*k)+")("+ax+" + "+(k*k)+")\\)"],
-    "This is a difference of squares: \\("+(a===1?"x^2":(a*a)+"x^2")+"\\) is \\(("+ax+")^2\\) and \\("+(k*k)+"\\) is \\("+k+"^2\\). A difference of squares factors as (first - second)(first + second): <b>"+key+"</b>.",
-    {a:a,k:k});
+    key,ds,sol,
+    {a:a,k:k,G:G});
 });
 E("u3-discriminant-nature",3,["4.7"],2,"gen",function(){
   var mode=ri(0,2),a,b,c,D;
@@ -13597,9 +13716,13 @@ E("u3-squares-area",3,["4.3"],2,"gen",function(){
 });
 E("u3-number-pair",3,["4.6"],2,"gen",function(){
   var u=ri(-6,10),v=u+ri(1,9),S=u+v,P=u*v;
+  /* A zero root means x itself is the common factor, written as x and
+     never as a bracket with 0 in it. */
+  function fs(r){return r===0?"x":(r>0?"(x - "+r+")":"(x + "+(-r)+")");}
+  var factored=P===0?"x"+fs(u===0?v:u):fs(u)+fs(v);
   return numq("Two numbers add to "+S+" and multiply to "+P+". What is the larger of the two numbers?",
     v,0.011,
-    "The numbers are the roots of \\(x^2 - ("+S+")x + ("+P+") = 0\\), which factors as \\("+(u>=0?"(x - "+u+")":"(x + "+(-u)+")")+(v>=0?"(x - "+v+")":"(x + "+(-v)+")")+" = 0\\). The roots are \\("+u+"\\) and \\("+v+"\\), so the larger number is <b>\\("+v+"\\)</b>. (Check: \\("+u+" + "+v+" = "+S+"\\) and \\("+u+" \\times "+v+" = "+P+"\\).)",
+    "The numbers are the roots of \\(x^2 - ("+S+")x + ("+P+") = 0\\), which factors as \\("+factored+" = 0\\)"+(P===0?", the common factor \\(x\\) out front":"")+". The roots are \\("+u+"\\) and \\("+v+"\\), so the larger number is <b>\\("+v+"\\)</b>. (Check: \\("+u+" + "+v+" = "+S+"\\) and \\("+u+" \\times "+v+" = "+P+"\\).)",
     {u:u,v:v,S:S,P:P});
 });
 

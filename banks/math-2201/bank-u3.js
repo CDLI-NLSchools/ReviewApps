@@ -4,7 +4,6 @@
 // CRMARKS: u3-factor-solve=2
 // CRMARKS: u3-formula=2
 // CRMARKS: u3-context-area=3
-// CRMARKS: u3-discriminant-value=1
 // CRMARKS: u3-equal-roots-constant=2
 // CRMARKS: u3-solve-nonmonic=2
 // CRMARKS: u3-solve-rearrange=2
@@ -13,6 +12,28 @@
 // CRMARKS: u3-other-root=1
 // CRMARKS: u3-sum-squares-solve=2
 // CRMARKS: u3-right-triangle-legs=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u3-discriminant=2
+// CRMARKS: u3-roots-zeros=2
+// CRMARKS: u3-pk-gcf=2
+// CRMARKS: u3-pk-binom-tri-expand=2
+// CRMARKS: u3-pk-radical-mixed=2
+// CRMARKS: u3-vertex-intercepts=2
+// CRMARKS: u3-solve-fraction-roots=2
+// CRMARKS: u3-pk-gcf-binomial=2
+// CRMARKS: u3-pk-expand-square=2
+// CRMARKS: u3-pk-radical-coefficient=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u3-discriminant=b
+// BIMODAL: u3-roots-zeros=b
+// BIMODAL: u3-pk-gcf=b
+// BIMODAL: u3-pk-binom-tri-expand=b
+// BIMODAL: u3-pk-radical-mixed=a
+// BIMODAL: u3-vertex-intercepts=a
+// BIMODAL: u3-solve-fraction-roots=a
+// BIMODAL: u3-pk-gcf-binomial=b
+// BIMODAL: u3-pk-expand-square=b
+// BIMODAL: u3-pk-radical-coefficient=a
 /* ============ Unit 3: Quadratic Equations ============ */
 E("u3-factor-solve",3,["4.8"],2,"gen",function(){
   var p=ri(-8,-1),q=ri(1,9);var b=-(p+q),c=p*q;var askBig=Math.random()<0.5;
@@ -24,7 +45,7 @@ E("u3-formula",3,["4.9"],2,"gen",function(){
   while((D<=0||Math.sqrt(D)===Math.floor(Math.sqrt(D)))&&guard++<60){b=ri(-9,9)||3;c=ri(-8,8)||-4;D=b*b-4*a*c;}
   var r1=(-b+Math.sqrt(D))/(2*a),r2=(-b-Math.sqrt(D))/(2*a);var big=Math.max(r1,r2);
   return numq("Use the quadratic formula to solve "+"\\("+quadB(a,b,c)+" = 0\\)"+". Give the larger root, to two decimal places.",
-    Math.round(big*100)/100,0.011,"\\(D = b^2 - 4ac = "+D+"\\). \\(x = \\frac{"+(-b)+" \\pm \\sqrt{"+D+"}}{"+(2*a)+"}\\), giving \\(x \\approx "+fmt(r1)+"\\) or \\(x \\approx "+fmt(r2)+"\\). The larger root is <b>\\("+fmt(big)+"\\)</b>.",{a:a,b:b,c:c,D:D});
+    Math.round(big*100)/100,0.011,"Using the quadratic formula with \\(a = "+a+"\\), \\(b = "+b+"\\) and \\(c = "+c+"\\): \\[\\begin{aligned} x &= \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} \\\\ &= \\frac{-("+b+") \\pm \\sqrt{("+b+")^2 - 4("+a+")("+c+")}}{2("+a+")} \\\\ &= \\frac{"+(-b)+" \\pm \\sqrt{"+D+"}}{"+(2*a)+"} \\end{aligned}\\] giving \\(x \\approx "+fmt(r1)+"\\) or \\(x \\approx "+fmt(r2)+"\\). The larger root is <b>\\("+fmt(big)+"\\)</b>.",{a:a,b:b,c:c,D:D});
 });
 E("u3-discriminant",3,["4.7"],2,"var",varset([
   function(){
@@ -32,20 +53,20 @@ E("u3-discriminant",3,["4.7"],2,"var",varset([
   if(kind==="one"){b=pick([4,6]);c=b*b/(4*a);D=0;}
   else if(kind==="two"){b=ri(3,9);c=ri(-6,3);D=b*b-4*a*c;if(D<=0){c=-5;D=b*b-4*a*c;}}
   else{b=ri(1,4);c=ri(3,9);D=b*b-4*a*c;if(D>=0){b=1;c=9;D=1-4*a*9;}}
-  var correct=kind==="two"?"Two x-intercepts \u2014 the discriminant is positive":kind==="one"?"One x-intercept \u2014 the discriminant is zero":"No x-intercepts \u2014 the discriminant is negative";
+  var correct=kind==="two"?"Two x-intercepts \u2014 \\(b^2 - 4ac\\) is positive":kind==="one"?"One x-intercept \u2014 \\(b^2 - 4ac\\) is zero":"No x-intercepts \u2014 \\(b^2 - 4ac\\) is negative";
   return mcq("How many x-intercepts does the graph of \\(y = "+quadB(a,b,c)+"\\) have?",correct,
-    ["Two x-intercepts \u2014 the discriminant is positive","One x-intercept \u2014 the discriminant is zero","No x-intercepts \u2014 the discriminant is negative","It is impossible to tell without graphing"].filter(function(s){return s!==correct;}),
-    "Discriminant: \\(b^2 - 4ac = "+(b*b)+" - "+(4*a*c)+" = "+D+"\\). "+(D>0?"Positive, so the parabola crosses the x-axis twice.":D===0?"Zero, so the vertex just touches the x-axis \u2014 one intercept (a repeated root).":"Negative, so the parabola never reaches the x-axis."),{a:a,b:b,c:c,D:D});
+    ["Two x-intercepts \u2014 \\(b^2 - 4ac\\) is positive","One x-intercept \u2014 \\(b^2 - 4ac\\) is zero","No x-intercepts \u2014 \\(b^2 - 4ac\\) is negative","It is impossible to tell without graphing"].filter(function(s){return s!==correct;}),
+    "The value under the square root is \\(b^2 - 4ac = "+(b*b)+" - "+(4*a*c)+" = "+D+"\\). "+(D>0?"Positive, so the parabola crosses the x-axis twice.":D===0?"Zero, so the vertex just touches the x-axis \u2014 one intercept (a repeated root).":"Negative, so the parabola never reaches the x-axis."),{a:a,b:b,c:c,D:D});
 },
   function(){
   var kind=pick(["two","one","zero"]);var a=pick([1,2]),b,c,D;
   if(kind==="one"){b=pick([4,6]);c=b*b/(4*a);D=0;}
   else if(kind==="two"){b=ri(3,9);c=ri(-6,3);D=b*b-4*a*c;if(D<=0){c=-5;D=b*b-4*a*c;}}
   else{b=ri(1,4);c=ri(3,9);D=b*b-4*a*c;if(D>=0){b=1;c=9;D=1-4*a*9;}}
-  var correct=kind==="two"?"Two x-intercepts \u2014 the discriminant is positive":kind==="one"?"One x-intercept \u2014 the discriminant is zero":"No x-intercepts \u2014 the discriminant is negative";
+  var correct=kind==="two"?"Two x-intercepts \u2014 \\(b^2 - 4ac\\) is positive":kind==="one"?"One x-intercept \u2014 \\(b^2 - 4ac\\) is zero":"No x-intercepts \u2014 \\(b^2 - 4ac\\) is negative";
   var qfig=mcq("How many x-intercepts does the parabola shown in the graph have?",correct,
-    ["Two x-intercepts \u2014 the discriminant is positive","One x-intercept \u2014 the discriminant is zero","No x-intercepts \u2014 the discriminant is negative","It is impossible to tell without graphing"].filter(function(s){return s!==correct;}),
-    "Discriminant: \\(b^2 - 4ac = "+(b*b)+" - "+(4*a*c)+" = "+D+"\\). "+(D>0?"Positive, so the parabola crosses the x-axis twice.":D===0?"Zero, so the vertex just touches the x-axis \u2014 one intercept (a repeated root).":"Negative, so the parabola never reaches the x-axis."),{a:a,b:b,c:c,D:D});
+    ["Two x-intercepts \u2014 \\(b^2 - 4ac\\) is positive","One x-intercept \u2014 \\(b^2 - 4ac\\) is zero","No x-intercepts \u2014 \\(b^2 - 4ac\\) is negative","It is impossible to tell without graphing"].filter(function(s){return s!==correct;}),
+    "The value under the square root is \\(b^2 - 4ac = "+(b*b)+" - "+(4*a*c)+" = "+D+"\\). "+(D>0?"Positive, so the parabola crosses the x-axis twice.":D===0?"Zero, so the vertex just touches the x-axis \u2014 one intercept (a repeated root).":"Negative, so the parabola never reaches the x-axis."),{a:a,b:b,c:c,D:D});
   var mk=[];if(D>0){var sq=Math.sqrt(D);mk=[{x:(-b-sq)/(2*a),y:0},{x:(-b+sq)/(2*a),y:0}];}else if(D===0){mk=[{x:-b/(2*a),y:0}];}
   qfig.figure=parSVG(a,b,c,{labels:"values",marks:mk});
   return qfig;
@@ -57,9 +78,9 @@ E("u3-roots-zeros",3,["4.6"],1,"var",varset([
     ["Its vertex is at \\((2, 3)\\), because the two roots become the coordinates of the turning point","Its y-intercept is \\(6\\) and its maximum is \\(3\\), so the graph never crosses the x-axis at all","Its zeros are \\(-2\\) and \\(-3\\), because finding the zeros changes the sign of each root"],
     "Roots of the equation, zeros of the function and x-intercepts of the graph are three names for the same numbers \u2014 where the function\u2019s value is \\(0\\).",{});},figRootsZeros1),
   figArm(function(){return mcq("A quadratic function\u2019s graph touches the x-axis at exactly one point. What is true of the corresponding equation?",
-    "It has one root, repeated \u2014 the discriminant is zero",
-    ["It has two different roots, as most quadratics do","It has no roots at all, because touching is not the same as crossing","Its discriminant is positive, as it is whenever a graph meets the axis"],
-    "Touching at one point means one x-intercept, which matches a repeated root and \\(D = 0\\).",{});},figRootsZeros2),
+    "It has one root, repeated \u2014 the value of \\(b^2 - 4ac\\) is zero",
+    ["It has two different roots, as most quadratics do","It has no roots at all, because touching is not the same as crossing","The value of \\(b^2 - 4ac\\) is positive, as it is whenever a graph meets the axis"],
+    "Touching at one point means one x-intercept, which matches a repeated root: \\(b^2 - 4ac = 0\\).",{});},figRootsZeros2),
   figArm(function(){return mcq("The graph of a quadratic function crosses the x-axis at \\(x = -4\\) and \\(x = 1\\). What are the roots of the corresponding quadratic equation?",
     "\\(-4\\) and \\(1\\) \u2014 the x-intercepts of the graph are exactly the roots of the equation",
     ["\\(4\\) and \\(-1\\), the opposite signs, because the roots change sign when read from the graph","There are no roots, because the graph crosses the axis instead of touching it","Only \\(1\\) \u2014 a root cannot be negative, so the crossing at \\(-4\\) does not count as a root"],
@@ -126,7 +147,7 @@ E("u3-pk-gcf", 3, ["4.8"], 2, "gen", function () {
   var prompt = "Determine the greatest common factor of the terms of \\(" + polyRaw + "\\), and express the polynomial in factored form.";
   var sol = "Every term contains the factor \\(" + gRaw + "\\). Dividing each term by \\(" + gRaw + "\\) leaves \\(" + u3PC(quo, "x") + "\\), whose terms share no further common factor." +
     u3Alg([polyRaw + " &= " + keyRaw]) +
-    "In factored form, the polynomial is **" + u3M(keyRaw) + "**.";
+    "In factored form, the polynomial is <b>" + u3M(keyRaw) + "</b>.";
   return mcq(prompt, u3M(keyRaw), shuffle(cands).slice(0, 3), sol,
     { t: "fac", g: gRaw, parts: [quo], v: "x" });
 });
@@ -138,7 +159,7 @@ E("u3-pk-binom-tri-expand", 3, ["4.8"], 2, "gen", function () {
   var prompt = "Expand and simplify \\(" + u3Par(A, "x") + u3Par(B, "x") + "\\).";
   var sol = "Multiply each term of the binomial by each of the three terms of the trinomial, giving six partial products, then combine like terms." +
     u3Alg([u3Par(A, "x") + u3Par(B, "x") + " &= " + u3StrSeq(partials), "&= " + keyRaw]) +
-    "The expanded form is **" + u3M(keyRaw) + "**.";
+    "The expanded form is <b>" + u3M(keyRaw) + "</b>.";
   return mcq(prompt, u3M(keyRaw), u3DistrCoeffs(prod, "x", 3), sol,
     { t: "expand", P: u3TermsOf(A, "x"), Q: u3TermsOf(B, "x") });
 });
@@ -226,15 +247,12 @@ E("u3-vertex-intercepts",3,["4.7"],1,"gen",function(){
     "The vertex is the graph's highest or lowest point, and the graph moves away from it in the direction it opens. "+(count===2?"The vertex sits on the opposite side of the x-axis from that direction, so the two arms must cross the axis: two x-intercepts.":count===1?"The vertex sits exactly on the x-axis, so the graph touches the axis there and nowhere else: one x-intercept.":"The vertex sits on the same side of the x-axis as the direction the graph opens, so the graph never reaches the axis: no x-intercepts."),
     {dir:dir,pos:pos,h:h,k:k});
 });
-E("u3-discriminant-value",3,["4.7"],1,"gen",function(){
-  var a=pick([1,2,3]),b=ri(-9,9),c=ri(-9,9),tries=0;
-  while(b===0&&c===0&&tries<40){b=ri(-9,9);c=ri(-9,9);tries++;}
-  var D=b*b-4*a*c,ac4=4*a*c;
-  return numq("What is the value of the discriminant of "+"\\("+quadB(a,b,c)+" = 0\\)"+"?",
-    D,0.011,
-    "\\(D = b^2 - 4ac\\). Here \\(a = "+a+"\\), \\(b = "+b+"\\) and \\(c = "+c+"\\), so \\[\\begin{aligned} D &= ("+b+")^2 - 4("+a+")("+c+") \\\\ &= "+(b*b)+(ac4>=0?" - "+ac4:" + "+(-ac4))+" \\\\ &= "+D+" \\end{aligned}\\] The discriminant is <b>\\("+D+"\\)</b>.",
-    {a:a,b:b,c:c});
-});
+/* u3-discriminant-value REMOVED Nov 25, 2026 (Jason's ruling from the
+   guide check): it asked students to find the value of the discriminant,
+   and the Math 2201 guide states the discriminant is not part of the
+   course. The nature-of-roots work stays in u3-discriminant,
+   u3-discriminant-nature, u3-discriminant-parameter and
+   u3-equal-roots-constant, worded in the guide's terms. */
 E("u3-equal-roots-constant",3,["4.7"],2,"gen",function(){
   var a=pick([1,1,2]);
   var b=a===1?pick([2,4,6,8,10,12,14]):pick([4,12,20]);
@@ -244,7 +262,7 @@ E("u3-equal-roots-constant",3,["4.7"],2,"gen",function(){
     "The equation \\("+(a===1?"":a)+"x^2 "+(b>0?"+ ":"- ")+Math.abs(b)+"x + k = 0\\) has exactly one real solution. What is the value of \\(k\\)?",
     "The equation \\("+(a===1?"":a)+"x^2 "+(b>0?"+ ":"- ")+Math.abs(b)+"x + k = 0\\) has two equal real roots. What is the value of \\(k\\)?"]);
   return numq(stem,k,0.011,
-    "Exactly one (repeated) solution means the discriminant is zero: \\[\\begin{aligned} b^2 - 4ak &= 0 \\\\ ("+b+")^2 - "+(4*a)+"k &= 0 \\\\ "+(b*b)+" &= "+(4*a)+"k \\\\ k &= "+k+" \\end{aligned}\\] So \\(k = \\)<b>\\("+k+"\\)</b>.",
+    "Exactly one (repeated) solution means \\(b^2 - 4ac = 0\\): \\[\\begin{aligned} b^2 - 4ak &= 0 \\\\ ("+b+")^2 - "+(4*a)+"k &= 0 \\\\ "+(b*b)+" &= "+(4*a)+"k \\\\ k &= "+k+" \\end{aligned}\\] So \\(k = \\)<b>\\("+k+"\\)</b>.",
     {a:a,b:b});
 });
 E("u3-which-no-roots",3,["4.7"],2,"gen",function(){
@@ -264,7 +282,7 @@ E("u3-which-no-roots",3,["4.7"],2,"gen",function(){
   var keyS=quadStr(keyT);
   return mcq("Which of these equations has no real roots?",
     keyS,opts.filter(function(s){return s!==keyS;}),
-    "Compute each discriminant. For \\("+quadB(ka,kb,kc)+" = 0\\), \\(D = ("+kb+")^2 - 4("+ka+")("+kc+") = "+(kb*kb)+" - "+(4*ka*kc)+" = "+(kb*kb-4*ka*kc)+"\\), which is negative, so its graph never crosses the x-axis and it has no real roots. Each of the other three equations factors over the integers, so each of them has two real roots.",
+    "Compute \\(b^2 - 4ac\\) for each equation. For \\("+quadB(ka,kb,kc)+" = 0\\), \\(b^2 - 4ac = ("+kb+")^2 - 4("+ka+")("+kc+") = "+(kb*kb)+" - "+(4*ka*kc)+" = "+(kb*kb-4*ka*kc)+"\\), which is negative, so its graph never crosses the x-axis and it has no real roots. Each of the other three equations factors over the integers, so each of them has two real roots.",
     {triples:triples,key:keyT});
 });
 E("u3-solve-nonmonic",3,["4.8"],2,"gen",function(){
@@ -276,7 +294,7 @@ E("u3-solve-nonmonic",3,["4.8"],2,"gen",function(){
   function fs(r){return "(x "+(r>0?"- "+r:"+ "+(-r))+")";}
   return numq("Solve by factoring: "+"\\("+quadB(A,B,C)+" = 0\\)"+". Give the "+(askBig?"larger":"smaller")+" root.",
     askBig?Math.max(u,v):Math.min(u,v),0.011,
-    "The trinomial factors with its leading coefficient: \\("+quadB(A,B,C)+" = "+a+fs(u)+fs(v)+"\\). (Expanding \\("+a+fs(u)+fs(v)+"\\) gives \\("+quadB(A,B,C)+"\\) back.) Setting each bracket to zero gives \\(x = "+u+"\\) or \\(x = "+v+"\\). The "+(askBig?"larger":"smaller")+" root is <b>\\("+(askBig?Math.max(u,v):Math.min(u,v))+"\\)</b>.",
+    "First take out the greatest common factor \\("+a+"\\): \\("+quadB(A,B,C)+" = "+a+"("+quadB(1,B/a,C/a)+")\\). What is left in the brackets factors as \\("+fs(u)+fs(v)+"\\), so the equation is \\("+a+fs(u)+fs(v)+" = 0\\). (Expanding \\("+a+fs(u)+fs(v)+"\\) gives \\("+quadB(A,B,C)+"\\) back.) The factor \\("+a+"\\) out front is never zero, so setting each bracket to zero gives \\(x = "+u+"\\) or \\(x = "+v+"\\). The "+(askBig?"larger":"smaller")+" root is <b>\\("+(askBig?Math.max(u,v):Math.min(u,v))+"\\)</b>.",
     {A:A,B:B,C:C,askBig:askBig});
 });
 E("u3-solve-rearrange",3,["4.8"],2,"gen",function(){
@@ -312,9 +330,23 @@ E("u3-solve-fraction-roots",3,["4.8"],2,"gen",function(){
     lo=r1[0]*r2[1]<r2[0]*r1[1]?r1:r2; hi=lo===r1?r2:r1;
     A=lo[1]*hi[1];B=-(lo[0]*hi[1]+hi[0]*lo[1]);C=lo[0]*hi[0];
     key=pair(lo[0],lo[1],hi[0],hi[1]);
-    var cands=[pair(-lo[0],lo[1],-hi[0],hi[1]),pair(lo[1],lo[0],hi[1],hi[0]),pair(-lo[0],lo[1],hi[0],hi[1]),pair(lo[0],lo[1],-hi[0],hi[1])];
-    ds=[];
-    for(var i=0;i<cands.length&&ds.length<3;i++){if(cands[i]!==key&&ds.indexOf(cands[i])<0)ds.push(cands[i]);}
+    /* Candidates are pairs of roots, compared as pairs of values and
+       not as text: when the roots are opposites, flipping both signs
+       only writes the same pair in the other order, and a reciprocal
+       pair can land on a sign-flip pair. Errors, in order: both signs
+       flipped, both roots turned upside down, one sign flipped, the
+       other sign flipped, both roots upside down with both signs
+       flipped, and one root reported twice. */
+    function norm(r){var g=gcd(r[0],r[1]),p=r[0]/g,q=r[1]/g;if(q<0){p=-p;q=-q;}return p+"/"+q;}
+    function canon(t){var v=t.map(function(r){return r[0]/r[1];});return (v[0]<=v[1]?t:[t[1],t[0]]).map(norm).join(",");}
+    var cands=[[[-lo[0],lo[1]],[-hi[0],hi[1]]],[[lo[1],lo[0]],[hi[1],hi[0]]],
+      [[-lo[0],lo[1]],hi],[lo,[-hi[0],hi[1]]],
+      [[-lo[1],lo[0]],[-hi[1],hi[0]]],[lo,lo],[hi,hi]];
+    ds=[];var seen={};seen[canon([lo,hi])]=1;
+    for(var i=0;i<cands.length&&ds.length<3;i++){
+      var cn=canon(cands[i]);if(seen[cn])continue;
+      seen[cn]=1;ds.push(pair(cands[i][0][0],cands[i][0][1],cands[i][1][0],cands[i][1][1]));
+    }
     if(ds.length<3)ds=null;
   }while(!ds&&tries<80);
   return mcq("Solve by factoring: "+"\\("+quadB(A,B,C)+" = 0\\)"+". What are the roots?",
@@ -329,7 +361,7 @@ E("u3-formula-negative-a",3,["4.9"],2,"gen",function(){
   var big=Math.max(r1,r2);
   return numq("Use the quadratic formula to solve "+"\\("+quadB(a,b,c)+" = 0\\)"+". Give the larger root, to two decimal places.",
     Math.round(big*100)/100,0.011,
-    "\\(D = b^2 - 4ac = "+D+"\\). \\(x = \\frac{"+(-b)+" \\pm \\sqrt{"+D+"}}{"+(2*a)+"}\\), giving \\(x \\approx "+fmt(r1)+"\\) or \\(x \\approx "+fmt(r2)+"\\). Mind the signs: with \\(a = "+a+"\\) the denominator \\(2a = "+(2*a)+"\\) is negative. The larger root is <b>\\("+fmt(big)+"\\)</b>.",
+    "Using the quadratic formula with \\(a = "+a+"\\), \\(b = "+b+"\\) and \\(c = "+c+"\\): \\[\\begin{aligned} x &= \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} \\\\ &= \\frac{-("+b+") \\pm \\sqrt{("+b+")^2 - 4("+a+")("+c+")}}{2("+a+")} \\\\ &= \\frac{"+(-b)+" \\pm \\sqrt{"+D+"}}{"+(2*a)+"} \\end{aligned}\\] giving \\(x \\approx "+fmt(r1)+"\\) or \\(x \\approx "+fmt(r2)+"\\). Mind the signs: with \\(a = "+a+"\\) the denominator \\(2a = "+(2*a)+"\\) is negative. The larger root is <b>\\("+fmt(big)+"\\)</b>.",
     {a:a,b:b,c:c});
 });
 E("u3-formula-ground",3,["4.9"],2,"gen",function(){
@@ -367,7 +399,7 @@ E("u3-right-triangle-legs",3,["4.3"],2,"gen",function(){
   var mirror=Math.random()<0.5;
   var q=numq("The two legs of a right triangle differ by "+d+" m. The hypotenuse is "+h+" m. How long is the shorter leg, in metres?",
     s,0.011,
-    "Let the shorter leg be \\(x\\); the longer leg is \\(x + "+d+"\\). By the Pythagorean theorem: \\[\\begin{aligned} x^2 + (x + "+d+")^2 &= "+(h*h)+" \\\\ 2x^2 + "+(2*d)+"x + "+(d*d)+" &= "+(h*h)+" \\\\ x^2 + "+d+"x - "+(s*l)+" &= 0 \\\\ (x - "+s+")(x + "+l+") &= 0 \\end{aligned}\\] The positive root is \\(x = "+s+"\\), so the shorter leg is <b>\\("+s+"\\text{ m}\\)</b>. (Check: the longer leg is \\("+l+" m\\), and \\("+s+"^2 + "+l+"^2 = "+(s*s)+" + "+(l*l)+" = "+(h*h)+" = "+h+"^2\\).)",
+    "Let the shorter leg be \\(x\\); the longer leg is \\(x + "+d+"\\). By the Pythagorean theorem, expanding and collecting, then dividing through by the common factor \\(2\\): \\[\\begin{aligned} x^2 + (x + "+d+")^2 &= "+(h*h)+" \\\\ 2x^2 + "+(2*d)+"x + "+(d*d)+" &= "+(h*h)+" \\\\ 2x^2 + "+(2*d)+"x - "+(2*s*l)+" &= 0 \\\\ x^2 + "+d+"x - "+(s*l)+" &= 0 \\\\ (x - "+s+")(x + "+l+") &= 0 \\end{aligned}\\] The positive root is \\(x = "+s+"\\), so the shorter leg is <b>\\("+s+"\\text{ m}\\)</b>. (Check: the longer leg is \\("+l+" m\\), and \\("+s+"^2 + "+l+"^2 = "+(s*s)+" + "+(l*l)+" = "+(h*h)+" = "+h+"^2\\).)",
     {d:d,h:h,mirror:mirror});
   q.figure=u3RightTriSVG(s,l,h,d,mirror);
   return q;

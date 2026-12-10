@@ -899,9 +899,12 @@ E("u4-extraneous-valid-root",4,["1.11"],2,"gen",function(){
   var radStr=a===0?"x":(a>0?"x + "+a:"x - "+(-a));
   var rhsStr=c===0?"x":(c>0?"x - "+c:"x + "+(-c));
   var bQuad=-(2*c+1),cQuad=c*c-a;
+  /* A zero root means x itself is the common factor, out front and
+     never a bracket with 0 in it; the constant term drops out too. */
+  function fs(r){return r===0?"x":(r>0?"(x - "+r+")":"(x + "+(-r)+")");}
   return numq("Solve \\(\\sqrt{"+radStr+"} = "+rhsStr+"\\) and state the valid root.",
     r2,0.011,
-    "Square both sides: \\("+radStr+" = ("+rhsStr+")^2\\), which rearranges to \\(x^2 "+(bQuad>=0?"+ "+bQuad:"- "+(-bQuad))+"x "+(cQuad>=0?"+ "+cQuad:"- "+(-cQuad))+" = 0\\). Factoring gives \\((x "+(r1>=0?"- "+r1:"+ "+(-r1))+")(x "+(r2>=0?"- "+r2:"+ "+(-r2))+") = 0\\), so \\(x = "+r1+"\\) or \\(x = "+r2+"\\). Check \\(x = "+r1+"\\): \\(\\sqrt{"+(r1+a)+"} = "+k1+"\\) while \\("+rhsStr+" = "+(r1-c)+"\\) (extraneous). Check \\(x = "+r2+"\\): \\(\\sqrt{"+(r2+a)+"} = "+k2+"\\) and \\("+rhsStr+" = "+(r2-c)+"\\). The valid root is <b>\\("+r2+"\\)</b>.",
+    "Square both sides: \\("+radStr+" = ("+rhsStr+")^2\\), which rearranges to \\(x^2 "+(bQuad>=0?"+ "+bQuad:"- "+(-bQuad))+"x"+(cQuad===0?"":cQuad>0?" + "+cQuad:" - "+(-cQuad))+" = 0\\). "+(r1===0?"Taking out the common factor \\(x\\) first, factoring":"Factoring")+" gives \\("+fs(r1)+fs(r2)+" = 0\\), so \\(x = "+r1+"\\) or \\(x = "+r2+"\\). Check \\(x = "+r1+"\\): \\(\\sqrt{"+(r1+a)+"} = "+k1+"\\) while \\("+rhsStr+" = "+(r1-c)+"\\) (extraneous). Check \\(x = "+r2+"\\): \\(\\sqrt{"+(r2+a)+"} = "+k2+"\\) and \\("+rhsStr+" = "+(r2-c)+"\\). The valid root is <b>\\("+r2+"\\)</b>.",
     {a:a,c:c,r1:r1,r2:r2});
 });
 

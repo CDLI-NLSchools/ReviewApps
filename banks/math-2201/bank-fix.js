@@ -1141,23 +1141,43 @@ E("u3-roots-sum-product",3,["4.6"],1,"gen",function(){
 });
 E("u3-factor-nonmonic",3,["PK.2"],2,"gen",function(){
   function lin(cf,tm){return (cf===1?"x":cf+"x")+(tm>0?" + "+tm:" - "+(-tm));}
-  function expand(t){return [t[0]*t[2], t[0]*t[3]+t[1]*t[2], t[1]*t[3]];}
+  function gcd(x,y){x=Math.abs(x);y=Math.abs(y);while(y){var u=y;y=x%y;x=u;}return x||1;}
+  /* A candidate is [front factor, p, r, q, s] for front(px + r)(qx + s). */
+  function expand(t){return [t[0]*t[1]*t[3], t[0]*(t[1]*t[4]+t[2]*t[3]), t[0]*t[2]*t[4]];}
+  function form(t){return "\\("+(t[0]===1?"":t[0])+"("+lin(t[1],t[2])+")("+lin(t[3],t[4])+")\\)";}
   var p,q,r,s,A,B,C,tries=0;
   do{
     p=ri(1,3);q=ri(1,3);r=pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]);s=pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]);
     A=p*q;B=p*s+r*q;C=r*s;tries++;
   }while((B===0||A===1)&&tries<80); /* B = 0 is a difference of squares: the sign-flip distractors collapse there (it has its own entry in tranche 7) */
-  var key="\\(("+lin(p,r)+")("+lin(q,s)+")\\)";
-  var cands=[[p,-r,q,s],[p,r,q,-s],[p,-r,q,-s],[q,r,p,s],[q,-r,p,-s],[p,-s,q,-r]],ds=[];
+  /* Greatest common factor out first (Jason's ruling, December 10, 2026):
+     a dealt factor can carry its own common factor, as in (2x + 4)(3x + 4)
+     for 6x^2 + 20x + 16, and that is not fully factored. Pull each
+     factor's common factor out front; their product is the trinomial's
+     greatest common factor, and the factors left behind share nothing. */
+  var g1=gcd(p,r),g2=gcd(q,s),G=g1*g2;
+  p=p/g1;r=r/g1;q=q/g2;s=s/g2;
+  var key=form([G,p,r,q,s]);
+  /* Named errors: one sign flipped, the other sign flipped, both signs
+     flipped, the x coefficients swapped between the brackets, that swap
+     with both signs flipped, the constants swapped with both signs
+     flipped, the constants swapped, the common factor dropped, and
+     the whole leading coefficient put into one bracket. A candidate
+     is kept only if its expansion differs from the key's and from every
+     distractor already kept, so no option can equal another in any
+     written form (the identical-factor deals need the last two). */
+  var cands=[[G,p,-r,q,s],[G,p,r,q,-s],[G,p,-r,q,-s],[G,q,r,p,s],[G,q,-r,p,-s],[G,p,-s,q,-r],[G,p,s,q,r],[1,p,r,q,s],[G,p*q,r,1,s],[G,1,r,p*q,s]],ds=[],seen={};
+  seen[[A,B,C].join(",")]=1;
   for(var i=0;i<cands.length&&ds.length<3;i++){
-    var ex=expand(cands[i]);if(ex[0]===A&&ex[1]===B&&ex[2]===C)continue;
-    var st="\\(("+lin(cands[i][0],cands[i][1])+")("+lin(cands[i][2],cands[i][3])+")\\)";
-    if(st!==key&&ds.indexOf(st)<0)ds.push(st);
+    var ex=expand(cands[i]).join(",");if(seen[ex])continue;
+    seen[ex]=1;ds.push(form(cands[i]));
   }
+  var sol=(G>1?
+    "First take out the greatest common factor \\("+G+"\\): \\("+quadB(A,B,C)+" = "+G+"("+quadB(A/G,B/G,C/G)+")\\). Then look for a factor pair for the trinomial in the brackets whose cross-products add to \\("+(B/G)+"\\): \\(("+lin(p,r)+")("+lin(q,s)+")\\) expands to \\("+quadB(A/G,B/G,C/G)+"\\). Keeping the common factor out front, the fully factored form is <b>"+key+"</b>.":
+    "The terms share no common factor, so look straight for a factor pair whose cross-products add to \\("+B+"\\): \\(("+lin(p,r)+")("+lin(q,s)+")\\) expands to \\("+quadB(A,B,C)+"\\). So the fully factored form is <b>"+key+"</b>.");
   return mcq("Factor fully: "+quadT(A,B,C)+".",
-    key,ds,
-    "Look for a factor pair whose cross-products add to \\("+B+"\\): \\(("+lin(p,r)+")("+lin(q,s)+")\\) expands to \\("+quadB(A,B,C)+"\\). So the factored form is <b>"+key+"</b>.",
-    {p:p,r:r,q:q,s:s,A:A,B:B,C:C});
+    key,ds,sol,
+    {p:p,r:r,q:q,s:s,G:G,A:A,B:B,C:C});
 });
 E("u3-standard-coeffs",3,["4.9"],1,"gen",function(){
   var A=ri(2,6),B=ri(-9,9),K=ri(-12,12),tries=0;
@@ -1479,13 +1499,35 @@ E("u3-formula-substitution",3,["4.9"],1,"var",varset([
     {});}
 ]));
 E("u3-factor-difference",3,["PK.2"],1,"gen",function(){
-  var a=ri(1,5),k=ri(2,15),ax=a===1?"x":a+"x";
-  var key="\\(("+ax+" - "+k+")("+ax+" + "+k+")\\)";
+  function gcd(x,y){x=Math.abs(x);y=Math.abs(y);while(y){var u=y;y=x%y;x=u;}return x||1;}
+  var a=ri(1,5),k=ri(2,15);
+  /* Greatest common factor out first (Jason's ruling, December 10, 2026):
+     when a and k share a factor the two terms do too, as in 4x^2 - 144,
+     where (2x - 12)(2x + 12) leaves a 2 inside each bracket. The common
+     factor of a^2 and k^2 is gcd(a, k)^2; what stays in the brackets is
+     a difference of squares whose factors share nothing. */
+  var g=gcd(a,k),G=g*g,ap=a/g,kp=k/g,ax=ap===1?"x":ap+"x";
+  function form(t){return "\\("+(t[0]===1?"":t[0])+"("+ax+(t[1]>0?" + "+t[1]:" - "+(-t[1]))+")("+ax+(t[2]>0?" + "+t[2]:" - "+(-t[2]))+")\\)";}
+  function expand(t){return [t[0]*ap*ap,t[0]*ap*(t[1]+t[2]),t[0]*t[1]*t[2]].join(",");}
+  var key=form([G,-kp,kp]);
+  /* Named errors: the same sign twice, each way; the constant used as it
+     stands instead of its square root; and the common factor dropped.
+     Kept only where the expansion differs from the key's and from every
+     distractor already kept, which is what covers the deals where the
+     reduced constant is 1 and its square is itself. */
+  var cands=[[G,kp,kp],[G,-kp,-kp],[G,-kp*kp,kp*kp],[1,-kp,kp]],ds=[],seen={};
+  seen[expand([G,-kp,kp])]=1;
+  for(var i=0;i<cands.length&&ds.length<3;i++){
+    var ex=expand(cands[i]);if(seen[ex])continue;
+    seen[ex]=1;ds.push(form(cands[i]));
+  }
+  var inner=(ap===1?"x^2":(ap*ap)+"x^2")+" - "+(kp*kp);
+  var sol=(G>1?
+    "First take out the greatest common factor \\("+G+"\\): \\("+(a*a)+"x^2 - "+(k*k)+" = "+G+"("+inner+")\\). What is left in the brackets is a difference of squares: \\("+(ap===1?"x^2":(ap*ap)+"x^2")+"\\) is \\(("+ax+")^2\\) and \\("+(kp*kp)+"\\) is \\("+kp+"^2\\). A difference of squares factors as (first - second)(first + second), and keeping the common factor out front gives <b>"+key+"</b>.":
+    "The terms share no common factor. This is a difference of squares: \\("+(a===1?"x^2":(a*a)+"x^2")+"\\) is \\(("+ax+")^2\\) and \\("+(k*k)+"\\) is \\("+k+"^2\\). A difference of squares factors as (first - second)(first + second): <b>"+key+"</b>.");
   return mcq("Factor fully: \\("+(a===1?"x^2":(a*a)+"x^2")+" - "+(k*k)+"\\)",
-    key,
-    ["\\(("+ax+" + "+k+")("+ax+" + "+k+")\\)","\\(("+ax+" - "+k+")("+ax+" - "+k+")\\)","\\(("+ax+" - "+(k*k)+")("+ax+" + "+(k*k)+")\\)"],
-    "This is a difference of squares: \\("+(a===1?"x^2":(a*a)+"x^2")+"\\) is \\(("+ax+")^2\\) and \\("+(k*k)+"\\) is \\("+k+"^2\\). A difference of squares factors as (first - second)(first + second): <b>"+key+"</b>.",
-    {a:a,k:k});
+    key,ds,sol,
+    {a:a,k:k,G:G});
 });
 E("u3-discriminant-nature",3,["4.7"],2,"gen",function(){
   var mode=ri(0,2),a,b,c,D;
@@ -1768,9 +1810,13 @@ E("u3-squares-area",3,["4.3"],2,"gen",function(){
 });
 E("u3-number-pair",3,["4.6"],2,"gen",function(){
   var u=ri(-6,10),v=u+ri(1,9),S=u+v,P=u*v;
+  /* A zero root means x itself is the common factor, written as x and
+     never as a bracket with 0 in it. */
+  function fs(r){return r===0?"x":(r>0?"(x - "+r+")":"(x + "+(-r)+")");}
+  var factored=P===0?"x"+fs(u===0?v:u):fs(u)+fs(v);
   return numq("Two numbers add to "+S+" and multiply to "+P+". What is the larger of the two numbers?",
     v,0.011,
-    "The numbers are the roots of \\(x^2 - ("+S+")x + ("+P+") = 0\\), which factors as \\("+(u>=0?"(x - "+u+")":"(x + "+(-u)+")")+(v>=0?"(x - "+v+")":"(x + "+(-v)+")")+" = 0\\). The roots are \\("+u+"\\) and \\("+v+"\\), so the larger number is <b>\\("+v+"\\)</b>. (Check: \\("+u+" + "+v+" = "+S+"\\) and \\("+u+" \\times "+v+" = "+P+"\\).)",
+    "The numbers are the roots of \\(x^2 - ("+S+")x + ("+P+") = 0\\), which factors as \\("+factored+" = 0\\)"+(P===0?", the common factor \\(x\\) out front":"")+". The roots are \\("+u+"\\) and \\("+v+"\\), so the larger number is <b>\\("+v+"\\)</b>. (Check: \\("+u+" + "+v+" = "+S+"\\) and \\("+u+" \\times "+v+" = "+P+"\\).)",
     {u:u,v:v,S:S,P:P});
 });
 
