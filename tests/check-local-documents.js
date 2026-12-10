@@ -230,7 +230,7 @@ async function bankReady(dom) {
       "whatsnew: opens with the real Dec 10 and Dec 9 entries, newest first: " + (panel.textContent.indexOf("December 10") < panel.textContent.indexOf("December 9")));
     ok(panel.textContent.indexOf("December 10") < panel.textContent.indexOf("December 9") && !/[0-9a-f]{8}\b.*commit|e9cb75be/.test(panel.textContent),
       "whatsnew: newest first, no machinery");
-    ok(!ld.getElementById("lfWnDot") && l.window.localStorage.getItem("raLocalWhatsNewSeen") === "2026-12-10h",
+    ok(!ld.getElementById("lfWnDot") && l.window.localStorage.getItem("raLocalWhatsNewSeen") === "2026-12-10i",
       "whatsnew: opening marks local's own seen key and clears the dot");
     wn.click(); ok(panel.hidden, "whatsnew: toggles closed");
     ok(ld.documentElement.getAttribute("data-a11y-theme") === "dark", "whatsnew: exercised in dark; the card is the shared card style, themed both ways");

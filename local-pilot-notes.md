@@ -1343,3 +1343,73 @@ basis is now required for every entry and Check this bank
 highlights Level 3 against the printed standard; document 4's
 routine gains ruling on the Level 3 listings, with the level
 breakdown as the first read of a bank's honesty.
+
+## Diagram builders for bank files (Dec 10, 2026, final stage)
+
+The diagram promotion is finished. The kit (figSVG and twelve
+primitives, snippets/figkit.js.txt), the math builders
+(snippets/figmath.js.txt) and the science builders
+(snippets/figscience.js.txt) are injected into index.html and
+local.html and synced into play.html, so a teacher's bank file can call
+more than sixty builders under plain names with no drawing code of its
+own: triangles true to their dealt sides and angles, parallel lines
+and a transversal for any angle and any named pair, similarity pairs on
+one scale, circles, grids, number lines, one function plotter with
+exact clipping and asymptotes, parabolas, charts, pie, dot plot, Venn,
+tree and normal, solids at true proportions, data and physics graphs,
+vectors, force diagrams, circuits, condensed structures, Lewis
+structures, potential energy, heating curves, cells, springs, Bohr
+levels, food chains and webs. Not a shared script file, deliberately:
+a folder can lose a relative script, and a Brightspace export carries
+dealt figure strings, never the kit.
+
+The design rules a bank author needs are in the catalogue,
+help-drafts/diagram-promotion-report.md (local, not in the repo), which
+the help recipe should document from: pass the dealt values to the
+builder and the shape follows, geometry never implies a label, print
+the givens and a question mark rather than the answer, check the marks
+and the description as well as the numbers, and a fitted graph window
+can leave a marked point out of the picture, so state the window where
+a point must be seen. Every example in the catalogue was extracted and
+executed on all three pages, 70 of 70, and rendered to be looked at.
+
+Local proof is a permanent test, tests/check-fig-local.js: an
+eleven-question folder with no drawing code, transversal, function
+plot, circuit, condensed structure, kit scene, force diagram, figure
+options, cylinder, velocity-time graph, Bohr levels and a data graph
+with a solution diagram, through the real folder loader. Every entry a
+sound varying figure on 200 of 200 deals, Check this bank at 400 deals
+a question 11 clean with 0 faults and nothing needing the eye, one
+assessment with nothing repeated, student paper 14 figures, combined
+15, key carrying the solution diagram as a figure, and a Brightspace
+package of 11 pools, 22 variants and 20 figure files, referenced,
+listed and present, alt text travelling. jsdom has no canvas, so the
+rasterizer is the usual recording stub; the package machinery is real.
+The fixture lives in the test, not in local-sample, which is a teacher's
+first look at a folder. local-sample still defines its own solSvg and
+should be re-cut onto figSVG when the recipe lands.
+
+Figures corrected across the hosted banks, plainly: similarity pairs
+drawn the same size, one fixed triangle carrying angles from 8 to 81.5
+degrees, a quadrilateral that never moved, transversal labels on the
+wrong wedge and parallel marks on lines that were not parallel, fixed
+cylinders and boxes, answers printed on graphs, ladders, chained
+triangles and vector lines, a spring arrow pointing the wrong way,
+clipped physics axis titles and force labels, stacked Bohr labels now
+fanned with leader lines and the levels still true, and two graph
+windows that could lose the curve or the marked point. Questions,
+numbers and answers unchanged apart from one prism whose triangular
+end could deal sides that cannot form a triangle. Each stage proved by
+seeded snapshot over all 29 courses with the changed entries named;
+the final stage changed 19 entries and 0 questions.
+
+What's new token 2026-12-10i, English and French, and a Fixed line in
+CHANGELOG.md under Unreleased; no release created. Open, grouped in the
+catalogue for Jason: numbered graphs under equation-given questions and
+intercept clipping, label lookup where reading may be the skill,
+supplied Lewis structures and circle theorem marks, the anode usually
+on the left, honest figures that can be read or measured, extreme and
+skinny ranges, legacy giveaway defaults and whether teacher banks
+should be taught the switch or given a safer default, angle arcs, and
+the gaps worth building next (nets first, then box plots, unit circle,
+junior circuit components, ready-made food webs).

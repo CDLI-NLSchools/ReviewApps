@@ -211,9 +211,40 @@ check("math-2201 u1-median-length withholds the derived opposite side",
        of them, so absence of its number is the wrong test */
     texts(q.figure).filter(v => v.endsWith(" m")).sort().join() ===
       [q._p.p + " m", q._p.q + " m"].sort().join(), N);
-check("math-2200 u2-sketch-mirror marks at most the given point",
-  deals("math-2200", "u2-sketch-mirror"),
-  q => (String(q.figure).match(/<circle/g) || []).length <= 1, N);
+/* The two window faults stage 2B verified and left, fixed in the
+   final stage (Dec 10, 2026) and measured back off the emitted SVG
+   here, because both looked fine in a render of a lucky deal.
+   u7-transformed-graph used to draw no curve at all on 22 of 1,175
+   figure deals and mark a point off the curve whenever the shift
+   was nonzero; u2-sketch-mirror showed no mark on 1,375 of 2,000,
+   because the fitted window ignored the given point. Now: a curve
+   and the dashed asymptote on every figure deal, exactly one mark,
+   and the mark on the drawn curve (distance to the nearest drawn
+   segment, in figure units; the sampled chord is the only slack). */
+const curvePts = f => [...String(f).matchAll(/<polyline points="([^"]+)"/g)]
+    .map(m => m[1].trim().split(/\s+/).map(v => v.split(",").map(Number)))
+  .concat([...String(f).matchAll(/<path d="([^"]+)"/g)]
+    .map(m => [...m[1].matchAll(/([ML])(-?[\d.]+) (-?[\d.]+)/g)].map(x => [+x[2], +x[3]])))
+  .filter(v => v.length > 2);
+const marks = f => [...String(f).matchAll(/<circle cx="(-?[\d.]+)" cy="(-?[\d.]+)"/g)]
+  .map(m => [+m[1], +m[2]]);
+function markOnCurve(f, tol) {
+  const cs = curvePts(f), ms = marks(f);
+  if (!cs.length || ms.length !== 1) return false;
+  let d = 1e9;
+  for (const cv of cs) for (let j = 1; j < cv.length; j++) {
+    const a = cv[j - 1], b = cv[j], dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy;
+    let t = L ? ((ms[0][0] - a[0]) * dx + (ms[0][1] - a[1]) * dy) / L : 0;
+    t = Math.max(0, Math.min(1, t));
+    d = Math.min(d, Math.hypot(ms[0][0] - a[0] - t * dx, ms[0][1] - a[1] - t * dy));
+  }
+  return d <= tol && ms[0][0] > 0 && ms[0][1] > 0;
+}
+check("math-3200 u7-transformed-graph always draws its curve, asymptote and an on-curve point",
+  deals("math-3200", "u7-transformed-graph").filter(q => q.figure),
+  q => /stroke-dasharray="6 4"/.test(q.figure) && markOnCurve(q.figure, 1.5), 200);
+check("math-2200 u2-sketch-mirror always shows exactly the given point, on the curve",
+  deals("math-2200", "u2-sketch-mirror"), q => markOnCurve(q.figure, 1.5), N);
 
 /* Physics collinear, stage 3 (fig-honesty-B leaks 10 to 13,
    trivializes 14 and 15). The builder used to print every cumulative

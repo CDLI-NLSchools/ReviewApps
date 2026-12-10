@@ -6846,9 +6846,25 @@ E("u7-transformed-graph",7,["4.36"],1,"gen",function(){
       "The exponent \\(x"+u7sgn(-h)+"\\) shifts every point "+Math.abs(h)+" units "+(h>0?"right":"left")+", so \\(x\\) becomes \\(x"+u7sgn(h)+"\\) in the image. The coefficient "+(a===1?"leaves the \\(y\\)-values unchanged":(a===-1?"negates the \\(y\\)-values":"multiplies the \\(y\\)-values by \\("+a+"\\)"))+", and the final term shifts them by \\("+k+"\\) . The mapping rule is <b>"+corrM+"</b>.",
       {ask:ask,form:form,a:a,h:h,k:k});
   }
-  var span=Math.min(4,Math.max(1.5,Math.log(30/Math.abs(a))/Math.log(Math.max(cv,1/cv))));
-  var ylo=k-6,yhi=k+Math.max(8,Math.ceil(Math.max(fn(-span),fn(span)))-k+2);
-  var fig=functionPlotSVG(fn,-span,span,ylo,yhi,{gx:1,gy:2,labelX:true,asymY:k,points:[[0,a+k]]});
+  /* Window redesigned Dec 10, 2026 (fig-promotion-stage2b.md, the
+     verified fault it left): the old span ignored the shift h and
+     the exponent multiplier bE, ylo was fixed at k - 6 and yhi
+     followed the larger end value, so 22 of 1,175 figure deals drew
+     no curve at all, 341 drew a window so tall the y grid dropped
+     out, and the marked point [0, a + k] sat off the curve whenever
+     h was nonzero. The window is now built around the transformed
+     point (h, a + k), which is on the curve by construction: the
+     span is the distance over which the power part grows to about
+     14, kept between 2.5 and 5 so the flat side and the asymptote
+     both show, and the y window is the asymptote plus that growth
+     on the side the curve lives on, with 4 units of room on the
+     other side. The curve is therefore in the window on every deal,
+     the dashed asymptote always has curve approaching it, and no y
+     numbers print, as before, so the asymptote value is still the
+     student's to state. */
+  var span=Math.min(5,Math.max(2.5,Math.log(14/Math.abs(a))/(bE*Math.abs(Math.log(cv)))));
+  var ylo=a>0?k-4:k-14,yhi=a>0?k+14:k+4;
+  var fig=functionPlotSVG(fn,h-span,h+span,ylo,yhi,{gx:1,gy:2,labelX:true,asymY:k,points:[[h,a+k]]});
   if(ask==="asym"){
     var q1=mcq("The graph of "+eq+" is shown. What is the <b>horizontal asymptote</b> of the graph?",
       "\\(y = "+k+"\\)",["\\(y = "+(-k)+"\\)","\\(y = 0\\)","\\(x = "+k+"\\)"],

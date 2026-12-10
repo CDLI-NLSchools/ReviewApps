@@ -814,7 +814,20 @@ E("u2-sketch-mirror",2,["4.32"],2,"gen",function(){
     "\\[ x = \\frac{-b}{2a} = \\frac{"+(-b)+"}{"+(2*a)+"} = "+p+" \\]"+
     "Points on a parabola with the same y-coordinate sit the same distance from the axis of symmetry, on opposite sides. The given point is "+d+" unit"+(d>1?"s":"")+" from the axis, so the other point with y-coordinate "+y1+" is "+d+" unit"+(d>1?"s":"")+" on the other side, at \\(x = "+x2+"\\). The x-coordinate is <b>"+x2+"</b>.",
     {a:a, p:p, x1:x1, x2:x2});
-  qn.figure=parabolaSVG(a,b,c,{labels:"values",marks:[{x:x1,y:y1}]}); /* given point only; the asked mirror point was dotted too (fig-honesty-B) */
+  /* Given point only; the asked mirror point was dotted too
+     (fig-honesty-B). Window stated Dec 10, 2026: parabolaSVG fits
+     its window to the vertex, roots and intercept, not to the
+     marks, so the given point itself was outside the picture on
+     most deals (1,375 of 2,000 showed no mark at all,
+     fig-promotion-stage2b.md). The stated window holds the vertex,
+     the given point and both axes, with room around each. The
+     numbered ticks stay: whether a numbered grid the curve can be
+     traced on makes this item too easy is Jason's graph-readability
+     call, still open, and this fix does not take it either way. */
+  var yPad=Math.abs(y1-q)*0.25+1.5;
+  qn.figure=parabolaSVG(a,b,c,{labels:"values",marks:[{x:x1,y:y1}],
+    xrange:[Math.min(-0.5,p-d-2),Math.max(0.5,p+d+2)],
+    yrange:[Math.min(0,q,y1)-yPad,Math.max(0,q,y1)+yPad]});
   return qn;
 });
 

@@ -226,5 +226,51 @@ ok(texts(s).includes("-13.6 eV") && s.includes("photon energy not labelled") &&
    c.bohrLevelsSVG(6, 4, 2, "down", { showLevelEnergies: false }).includes("energies not labelled"),
    "Bohr energies printed by default, off on request, photon never labelled");
 
+/* The three clipping faults the stage 3 render found, fixed in the
+   final stage (Dec 10, 2026), measured off the emitted SVG with the
+   same generous character width the builders clamp by, so a label
+   that passes here has room in a real font too. */
+const textEls = v => [...String(v).matchAll(/<text x="(-?[\d.]+)" y="(-?[\d.]+)"([^>]*)>([^<]*)<\/text>/g)]
+  .map(m => ({ x: +m[1], y: +m[2], at: m[3], t: m[4] }));
+s = c.physicsPlotSVG({ series: [{ pts: [[0, 4], [12, 16]], shade: true }],
+  xt: [[0, "0"], [12, "12.0"]], yt: [[4, "4.00"], [16, "16.0"]],
+  xmax: 13, ymax: 18.9, xl: "time (s)", yl: "velocity (m/s)" });
+ok(textEls(s).some(e => e.t === "velocity (m/s)" && /rotate\(-90/.test(e.at) && e.x >= 8),
+   "physicsPlotSVG y title rotated along the axis, whole word on the canvas");
+for (const [name, fig] of [
+  ["net force at the widest deal", c.freeBodySVG([
+    { dx: 1, dy: 0, len: 120, t: "pull 120 N", oy: -14 },
+    { dx: 1, dy: 0, len: 110, t: "push 110 N", oy: 14 },
+    { dx: -1, dy: 0, len: 120, t: "friction 120 N" }], "sled")],
+  ["friction as drawn", c.freeBodySVG([{ dx: -1, dy: 0, t: "friction (as drawn)" }], "book")],
+  ["a teacher's long label", c.freeBodySVG([
+    { dx: 1, dy: 0, len: 90, t: "applied force 90.0 N" },
+    { dx: -1, dy: 0, len: 90, t: "kinetic friction 90.0 N" }], "crate")]])
+  ok(textEls(fig).every(e => {
+       const w = e.t.length * 6.4;
+       return /text-anchor="start"/.test(e.at) ? e.x + w <= 341
+            : /text-anchor="end"/.test(e.at) ? e.x - w >= -1 : true;
+     }), "freeBodySVG horizontal labels stay on the canvas: " + name);
+s = c.bohrLevelsSVG(6, 4, 2, "down");
+{
+  const els = textEls(s);
+  const nY = els.filter(e => /^n = /.test(e.t)).map(e => e.y);
+  const eY = els.filter(e => / eV$/.test(e.t)).map(e => e.y);
+  const levels = [...s.matchAll(/<line x1="92" y1="([\d.]+)" x2="198" y2="\1"/g)].map(m => +m[1]);
+  const clear = v => v.length === 6 && v.every((y, i) => i === 0 || v[i - 1] - y >= 12.9);
+  ok(clear(nY) && clear(eY) && nY.every(y => y >= 10),
+     "Bohr n = 3 to 6 labels fanned clear of each other, none off the top");
+  ok(levels.length === 6 && Math.abs((levels[0] - levels[1]) / (levels[0] - levels[5]) -
+       (1 - 1 / 4) / (1 - 1 / 36)) < 0.005 && levels[4] - levels[5] < 3,
+     "Bohr levels themselves stay at true 1/n squared heights, labels or no labels");
+  ok((s.match(/stroke="#8a9a90"/g) || []).length >= 4,
+     "a moved Bohr label carries a leader line back to its level");
+  const arrow = [...s.matchAll(/<line x1="182" y1="([\d.]+)" x2="182" y2="([\d.]+)"/g)][0];
+  ok(arrow && Math.abs(+arrow[1] - levels[3]) < 0.2 && Math.abs(+arrow[2] - levels[1]) < 0.2,
+     "the photon arrow stands on the levels, from n = 4 to n = 2 exactly");
+  ok(textEls(c.bohrLevelsSVG(8, 8, 1, "down")).every(e => e.y >= 8),
+     "nmax past 6 shifts the diagram down instead of clipping the top label");
+}
+
 console.log("check-figscience: " + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

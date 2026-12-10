@@ -48,11 +48,16 @@ function _parNum(v){var r=Math.round(v*10)/10;return (r===Math.round(r))?(""+Mat
    vertex, roots and intercept (the math-2201 copy, the superset).
    o read: showTickValues (or legacy labels:"values"), grid (false
    hides gridlines only; tick numbers are now separate), traj,
-   xrange [x0,x1], vline, hline, hlineLabel (true prints "h = v", a
-   string prints itself), marks [{x,y,label}], xLab, yLab, aria.
+   xrange [x0,x1], yrange [y0,y1], vline, hline, hlineLabel (true
+   prints "h = v", a string prints itself), marks [{x,y,label}],
+   xLab, yLab, aria.
    Safe default: no tick numbers, marks unlabelled unless the caller
-   labels them. Traps: a nonzero; tick steps from the span; xrange
-   sets x only; out-of-window marks dropped; traj assumes a downward
+   labels them. Traps: a nonzero; tick steps from the span; the
+   fitted window follows the vertex, roots and intercept, NOT the
+   marks, so a question whose marked point must be seen states
+   xrange and yrange around it (math-2200 u2-sketch-mirror, whose
+   given point was outside the fitted window on most deals until
+   Dec 10, 2026); out-of-window marks dropped; traj assumes a downward
    trajectory. Fixed 340 by 252. */
 function parabolaSVG(a,b,c,o){
   o=o||{};
@@ -87,6 +92,7 @@ function parabolaSVG(a,b,c,o){
     var pd3=(hi3-lo3)*0.16+0.7;
     y0=lo3-pd3;y1=hi3+pd3;
   }
+  if(o.yrange){y0=o.yrange[0];y1=o.yrange[1];}
   function X(x){return mL+(x-x0)/(x1-x0)*iw;}
   function Y(y){return mT+(y1-y)/(y1-y0)*ih;}
   function stepFor(s){return s<=13?1:(s<=32?2:(s<=75?5:10));}

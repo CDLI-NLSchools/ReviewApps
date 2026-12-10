@@ -3464,11 +3464,16 @@ function _parNum(v){var r=Math.round(v*10)/10;return (r===Math.round(r))?(""+Mat
    vertex, roots and intercept (the math-2201 copy, the superset).
    o read: showTickValues (or legacy labels:"values"), grid (false
    hides gridlines only; tick numbers are now separate), traj,
-   xrange [x0,x1], vline, hline, hlineLabel (true prints "h = v", a
-   string prints itself), marks [{x,y,label}], xLab, yLab, aria.
+   xrange [x0,x1], yrange [y0,y1], vline, hline, hlineLabel (true
+   prints "h = v", a string prints itself), marks [{x,y,label}],
+   xLab, yLab, aria.
    Safe default: no tick numbers, marks unlabelled unless the caller
-   labels them. Traps: a nonzero; tick steps from the span; xrange
-   sets x only; out-of-window marks dropped; traj assumes a downward
+   labels them. Traps: a nonzero; tick steps from the span; the
+   fitted window follows the vertex, roots and intercept, NOT the
+   marks, so a question whose marked point must be seen states
+   xrange and yrange around it (math-2200 u2-sketch-mirror, whose
+   given point was outside the fitted window on most deals until
+   Dec 10, 2026); out-of-window marks dropped; traj assumes a downward
    trajectory. Fixed 340 by 252. */
 function parabolaSVG(a,b,c,o){
   o=o||{};
@@ -3503,6 +3508,7 @@ function parabolaSVG(a,b,c,o){
     var pd3=(hi3-lo3)*0.16+0.7;
     y0=lo3-pd3;y1=hi3+pd3;
   }
+  if(o.yrange){y0=o.yrange[0];y1=o.yrange[1];}
   function X(x){return mL+(x-x0)/(x1-x0)*iw;}
   function Y(y){return mT+(y1-y)/(y1-y0)*ih;}
   function stepFor(s){return s<=13?1:(s<=32?2:(s<=75?5:10));}
@@ -5193,10 +5199,10 @@ function graphNiceStep(max) {
    [value, text] pairs, xl, yl, series (each {pts, shade}) or pts,
    dots, markPts, labels ({x, y, t, anchor}), aria. Traps: every
    series is the same green, so two curves are told apart by labels
-   only; the y title is not rotated, sits at x 14, and anything much
-   longer than a symbol clips at the left edge (the live velocity
-   plots lose their first letters; keep yl to "v (m/s)" until a
-   redraw is commissioned); zero
+   only; the y title is rotated along the axis (final stage, Dec 10,
+   2026: it used to sit flat at x 14, and the live velocity plots
+   clipped to "city (m/s)"), so a full "velocity (m/s)" fits, though
+   a very long tick text can still crowd it; zero
    based; dots is a cfg switch, not per series. Choose by question:
    dataGraphSVG when the student reads values off a scale,
    physicsPlotSVG when the values are given and the shape or the
@@ -5210,7 +5216,8 @@ function physicsPlotSVG(cfg){
   (cfg.yt||[]).forEach(function(tk){o+='<line x1="'+_sciN(L)+'" y1="'+_sciN(Y(tk[0]))+'" x2="'+_sciN(L+PW)+'" y2="'+_sciN(Y(tk[0]))+'" stroke="#b9cdc2" stroke-width="1" stroke-dasharray="3 4"/>';
     o+=figText(L-6,Y(tk[0]),tk[1],11,false,"end");});
   o+=_sciArrow(L,T+PH,L+PW,T+PH,1.8)+_sciArrow(L,T+PH,L,T,1.8);
-  o+=figText(L+PW/2,H-4,cfg.xl||"",12,true)+figText(14,T+PH/2,cfg.yl||"",12,true);
+  o+=figText(L+PW/2,H-4,cfg.xl||"",12,true);
+  if(cfg.yl)o+='<text x="13" y="'+_sciN(T+PH/2)+'" font-size="12" font-weight="bold" fill="'+FIG_INK+'" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 13 '+_sciN(T+PH/2)+')">'+cfg.yl+"</text>";
   var series=cfg.series||(cfg.pts?[{pts:cfg.pts,shade:cfg.shade}]:[]);
   series.forEach(function(s){
     var path=s.pts.map(function(p,i){return (i?"L":"M")+_sciN(X(p[0]))+" "+_sciN(Y(p[1]));}).join(" ");
@@ -5661,12 +5668,13 @@ function vectorLanesSVG(lanes,o){
    so whenever any force carries a value; omit len for an unvalued
    diagram, where every arrow runs the same length. oy offsets
    parallel arrows so two rightward forces do not sit on each other.
-   Traps: the box is a box, no floor, incline or rope; a long label
-   on a horizontal arrow can run past the canvas edge, as it always
-   could, and the live net-force entry does clip "friction" and its
-   push label at the widest deals (stage 3 render; the axis bytes
-   were preserved on instruction, so the cure, a wider canvas or
-   shorter labels, is named in the report rather than slipped in); net force is never drawn or printed, and should stay that
+   Traps: the box is a box, no floor, incline or rope; a horizontal
+   label too long for the room past its arrow tip slides back over
+   its own shaft instead of clipping (final stage, Dec 10, 2026: the
+   live net-force entry lost the start of "friction" and the end of
+   its push label at the widest deals), so a very long label rides
+   the shaft and two close lanes can still crowd; keep labels short
+   where you can. Net force is never drawn or printed, and should stay that
    way unless the question gives it. */
 function freeBodySVG(forces,objLabel,o){
   o=o||{};
@@ -5699,7 +5707,15 @@ function freeBodySVG(forces,objLabel,o){
     if(ux!==0){y1=CY+oy;y2=CY+oy;x1=CX+ux*32;}
     if(uy!==0){x1=CX;x2=CX;}
     s+=_sciArrow(x1,y1,x2,y2,2.4,f.alt?FIG_ALT:FIG_ACC);
-    s+=figText(x2+ux*8,y2+uy*14+(ux!==0?-10:0),f.t,11,false,ux>0?"start":(ux<0?"end":"middle"));});
+    /* Clamp a horizontal label onto the canvas by its estimated
+       width: past the tip when there is room, back over the shaft
+       (it already sits 10 units above it, haloed) when there is
+       not. 6.4 units a character at size 11 overestimates ordinary
+       words a little, which is the safe direction. */
+    var lx=x2+ux*8, tw=String(f.t||"").replace(/<[^>]*>/g,"").length*6.4;
+    if(ux>0)lx=Math.min(lx,Math.max(4,W-4-tw));
+    if(ux<0)lx=Math.max(lx,Math.min(W-4,4+tw));
+    if(f.t)s+=figText(lx,y2+uy*14+(ux!==0?-10:0),f.t,11,false,ux>0?"start":(ux<0?"end":"middle"));});
   /* The aria says what the lengths are, when there are lengths:
      30 plus 52 times the share of the largest force, so ordered,
      never proportional. A diagram of unvalued forces keeps the
@@ -6042,24 +6058,43 @@ function springSVG(xlabel,flabel,o){
    that carries them; o.showLevelEnergies:false numbers the levels
    only, for a question that assesses E = -13.6/n^2 itself. The
    photon energy is never labelled either way. Hydrogen only. True
-   heights have a price, seen in the stage 3 render: at nmax 6 the
-   n = 3 to 6 labels sit on top of each other. The live entries draw
-   it that way and this stage preserved their bytes; a taller canvas
-   is a redraw for Jason to commission, not a silent fix. */
+   heights have a price: n = 3 to 6 sit within about 12 units of
+   each other, and no honest canvas height separates n = 5 from
+   n = 6. So the levels stay true and the labels fan (final stage,
+   Dec 10, 2026): each label keeps its level's height where it can
+   and moves up only enough to clear the label below it, with a
+   thin leader line back to its level whenever it moved. The photon
+   arrow stands on the levels themselves, where the transition is,
+   not out past the energy labels it used to cross. */
 function bohrLevelEnergy(n){return _sciSfR(-13.6/(n*n),3);}
 function bohrLevelsSVG(nmax,ni,nf,dir,o){
   o=o||{};
-  var s="", x0=104, x1=238;
-  function yOf(n){return 176-(1-1/(n*n))*128;}
-  for(var n=1;n<=nmax;n++){
-    var y=yOf(n);
+  var s="", x0=92, x1=198, n, y, ly=[];
+  function yRaw(n){return 184-(1-1/(n*n))*146;}
+  /* Fan the labels upward from the ground level: a label sits at its
+     own level unless the label below is within 13 units, in which
+     case it rises just clear of it. The whole diagram then shifts
+     down if the top label would leave the canvas (nmax past 6), so
+     the levels are never rescaled to make room for words. */
+  for(n=1;n<=nmax;n++)ly[n]=(n===1)?yRaw(1):Math.min(yRaw(n),ly[n-1]-13);
+  var shift=Math.max(0,12-Math.min.apply(null,ly.slice(1))), H=200+shift;
+  function yOf(n){return yRaw(n)+shift;}
+  for(n=1;n<=nmax;n++){
+    y=yOf(n); var ty=ly[n]+shift, moved=Math.abs(ty-y)>1.5;
     s+=figLine(x0,y,x1,y,{col:FIG_INK,w:2});
-    s+=figText(x0-8,y,"n = "+n,11,true,"end");
-    if(o.showLevelEnergies!==false)s+=figText(x1+8,y,sciGivenText(bohrLevelEnergy(n))+" eV",11,false,"start");
+    if(moved)s+=figLine(x0-2,y,x0-10,ty,{col:"#8a9a90",w:1});
+    s+=figText(x0-12,ty,"n = "+n,11,true,"end");
+    if(o.showLevelEnergies!==false){
+      if(moved)s+=figLine(x1+2,y,x1+8,ty,{col:"#8a9a90",w:1});
+      s+=figText(x1+10,ty,sciGivenText(bohrLevelEnergy(n))+" eV",11,false,"start");
+    }
   }
-  if(dir==="down"&&ni&&nf)s+=figArrow(258,yOf(ni),258,yOf(nf),{col:FIG_ALT,w:2.4})+figText(272,(yOf(ni)+yOf(nf))/2,"photon",10,false,"start");
-  if(dir==="up"&&ni&&nf)s+=figArrow(258,yOf(ni),258,yOf(nf),{col:FIG_ACC,w:2.4})+figText(272,(yOf(ni)+yOf(nf))/2,"photon",10,false,"start");
-  return figSVG(340,192,s,o.aria||(o.showLevelEnergies===false
+  if((dir==="down"||dir==="up")&&ni&&nf){
+    var ax=182;
+    s+=figArrow(ax,yOf(ni),ax,yOf(nf),{col:dir==="down"?FIG_ALT:FIG_ACC,w:2.4})
+      +figText(ax-7,(yOf(ni)+yOf(nf))/2,"photon",10,false,"end");
+  }
+  return figSVG(340,H,s,o.aria||(o.showLevelEnergies===false
     ?L9("Bohr energy level diagram for hydrogen: levels numbered, energies not labelled, with the drawn transition shown by an arrow","Diagramme des niveaux d'énergie de Bohr pour l'hydrogène : niveaux numérotés, énergies non indiquées, transition montrée par une flèche")
     :L9("Bohr energy level diagram for hydrogen: level energies from the level formula, with the drawn transition shown by an arrow and the photon energy not labelled","Diagramme des niveaux d'énergie de Bohr pour l'hydrogène : énergies des niveaux selon la formule, transition montrée par une flèche, énergie du photon non indiquée")),{fixed:true});
 }
@@ -16254,9 +16289,11 @@ if(window.__NOCOURSE){(function(){
      Convention: any change a local teacher would notice adds a
      line here, newest first, dated, in plain words, and bumps
      LF_WN_LATEST so the dot shows again. Only what shipped. */
-  var LF_WN_LATEST="2026-12-10h";
+  var LF_WN_LATEST="2026-12-10i";
   var LF_WHATS_NEW=[
     {date:"December 10, 2026",dateFr:"10 décembre 2026",items:[
+      ["Bank files can draw their diagrams with the builders the CDLI courses themselves use. More than sixty are available to any bank file now, under plain names: triangles and parallel lines drawn at their true angles, function graphs and data graphs, coordinate grids, solids in true proportion, charts, number lines, force diagrams, circuits, chemical structures, food chains and webs, heating curves and energy levels, plus the small drawing kit for a scene of your own. A bank written for you by an AI tool no longer has to invent its own drawing code, or copy a picture that stops matching the numbers when a question deals new ones: the diagram is drawn from the question's own values every time, in the builder, on the printed paper and key, and in the Brightspace package. The labels stay under the question's control, so a diagram shows the givens and a question mark, not the answer. Diagrams that were wrong were corrected along the way, in the CDLI courses and here: similarity pairs that drew both shapes the same size, a fixed triangle carrying every angle, parallel line marks on lines that were not parallel, answers printed on graphs and force lines, clipped axis titles and force labels, and energy level labels stacked on top of each other. A catalogue of the builders, with an example of each and the traps to watch for, is written and will join the bank recipe.",
+       "Les fichiers de banque peuvent dessiner leurs diagrammes avec les constructeurs que les cours du CDLI utilisent eux-mêmes. Plus de soixante sont maintenant offerts à tout fichier de banque, sous des noms clairs : des triangles et des droites parallèles dessinés à leurs vrais angles, des graphiques de fonctions et de données, des grilles de coordonnées, des solides en vraie proportion, des diagrammes à barres, des droites numériques, des diagrammes de forces, des circuits, des structures chimiques, des chaînes et des réseaux alimentaires, des courbes de chauffage et des niveaux d'énergie, plus le petit ensemble de dessin pour une scène à vous. Une banque écrite pour vous par un outil d'IA n'a plus à inventer son propre code de dessin, ni à copier une image qui cesse de correspondre aux nombres quand une question en distribue de nouveaux : le diagramme est dessiné à partir des valeurs mêmes de la question, chaque fois, dans le créateur, sur la copie et le corrigé imprimés, et dans l'ensemble Brightspace. Les étiquettes restent sous le contrôle de la question, alors un diagramme montre les données et un point d'interrogation, pas la réponse. Les diagrammes qui étaient faux ont été corrigés en chemin, dans les cours du CDLI et ici : des paires semblables qui dessinaient les deux formes de la même taille, un triangle fixe portant tous les angles, des marques de parallélisme sur des droites qui n'étaient pas parallèles, des réponses imprimées sur des graphiques et des lignes de forces, des titres d'axes et des étiquettes de forces coupés, et des étiquettes de niveaux d'énergie empilées les unes sur les autres. Un catalogue des constructeurs, avec un exemple de chacun et les pièges à surveiller, est écrit et se joindra à la recette de banque."],
       ["Check this bank highlights every Level 3 question for your review now. The house standard is high and most questions will not hit it, so each one is listed with the standard in plain words, the level basis the bank gave or a plain note that none was given, and the whole dealt question, choices and all, for your ruling: fine as is, or needs fixing with a note saying what you want. The summary gives the Level 1, 2 and 3 breakdown of the course questions checked. Prior-knowledge Level 3 is not highlighted, because its level records what it was where it was taught, and enrichment is marked as enrichment, outside the course breakdown.",
        "Vérifier cette banque souligne maintenant chaque question de niveau 3 pour votre révision. La norme de la maison est élevée et la plupart des questions ne l'atteindront pas, alors chacune est listée avec la norme en mots clairs, la base du niveau donnée par la banque ou une note claire qu'aucune n'a été donnée, et la question entière distribuée, choix et tout, pour votre décision : correcte telle quelle, ou à corriger avec une note disant ce que vous voulez. Le résumé donne la répartition des niveaux 1, 2 et 3 des questions de cours vérifiées. Le niveau 3 de connaissances préalables n'est pas souligné, parce que son niveau dit ce qu'elle était là où elle a été enseignée, et l'enrichissement est marqué comme enrichissement, hors de la répartition du cours."],
       ["Check this bank now takes your ruling on every listing. Mark each fault and each needs-your-eye item fine as is or needs fixing, add a note in your own words, and the rulings are saved in bank-check-rulings.json in your folder, so the next check remembers them: fine ones come back folded away, flagged ones stay in front of you, and a question that changed since you ruled on it reopens for a fresh ruling instead of keeping the old one. The report can be copied or downloaded, and it is written as a repair brief: hand it to an AI tool or a colleague along with the bank files and it says to fix only what is flagged, honour your notes, leave the fine ones alone, and check the rest of the family for the same fault. Each check also says how many flagged listings still appear and how many are gone.",
