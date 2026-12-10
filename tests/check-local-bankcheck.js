@@ -59,7 +59,7 @@
    10. Level 3 highlighted for teacher review (Dec 10, 2026): a
       written Level 3 with its basis, a multiple choice Level 3
       with none and the delivered-item note, enrichment marked
-      and outside the proportion, prior-knowledge Level 3 counted
+      and outside the breakdown, prior-knowledge Level 3 counted
       but never highlighted, a bank claiming 40 percent Level 3
       obvious in the summary, missing Level 1 and 2 bases as one
       quiet count, a fine ruling folding on the rerun, and the
@@ -1088,7 +1088,9 @@ BANK.forEach(function(e){ if(e.id==="l3-enrich")e.enrich=true; if(e.id==="l3-pk"
   const l3By = {}; l3res.entries.forEach((r) => { l3By[r.id] = r; });
   const l3Issue = (id) => (l3By[id].issues || []).find((i) => i.code === "level3");
   ok(l3res.summary.faults === 0 && l3res.summary.courseEntries === 5 &&
-     l3res.summary.level3Course === 2 && l3res.summary.level3Enrich === 1 &&
+     l3res.summary.level1Course === 1 && l3res.summary.level2Course === 2 &&
+     l3res.summary.level3Course === 2 && l3res.summary.levelOtherCourse === 0 &&
+     l3res.summary.level3Enrich === 1 &&
      l3res.summary.level3Pk === 1 && l3res.summary.level3NoBasis === 1 &&
      l3res.summary.lowNoBasis === 2,
     "level3: counts keep course, enrichment and prior knowledge apart, bases counted");
@@ -1117,11 +1119,18 @@ BANK.forEach(function(e){ if(e.id==="l3-enrich")e.enrich=true; if(e.id==="l3-pk"
   ok(["low-based", "low-one", "low-two"].every((id) => l3By[id].issues.length === 0),
     "level3: missing Level 1 and 2 bases earn no listing each");
   const l3Report0 = l3w.__LOCAL_LOADER._checkReportText(l3res);
-  ok(/Level 3 review: 2 of 5 course questions checked are registered Level 3 \(40%\)\. Each is listed below for your judgement against the house standard\. That is a proportion, not a quota or a verdict\./.test(l3Report0),
-    "level3: a bank claiming 40 percent Level 3 is obvious at a glance, no quota claimed");
-  ok(/1 enrichment question is also registered Level 3 and is listed, marked as enrichment, outside that proportion\./.test(l3Report0) &&
-     /1 prior-knowledge question is registered Level 3; its level records what it was where it was taught, so it is not highlighted as course Level 3\./.test(l3Report0),
-    "level3: enrichment and prior knowledge named outside the proportion, honestly");
+  ok(/Levels of the 5 course questions checked: Level 1: 1 \(20%\), Level 2: 2 \(40%\), Level 3: 2 \(40%\)\. Each Level 3 question is listed below for your judgement against the house standard\./.test(l3Report0) &&
+     !/quota|not a verdict|not verdicts/.test(l3Report0),
+    "level3: the plain Level 1, 2 and 3 breakdown, counts and percentages, no editorializing");
+  const l3Cancelled = ev(L3.dom, `(function(){
+    var r=window.__LOCAL_LOADER._checkBankCore(BANK.slice(0,3),20);
+    r.cancelled=true; r.unchecked=BANK.length-3;
+    return window.__LOCAL_LOADER._checkReportText(r); })()`);
+  ok(/Levels of the 3 course questions checked: Level 1: 0 \(0%\), Level 2: 1 \(33%\), Level 3: 2 \(67%\)\. Each Level 3 question is listed below for your judgement against the house standard\. This check stopped early, so the breakdown covers only the questions checked\./.test(l3Cancelled),
+    "level3: a cancelled check breaks down only what it reached, and says so");
+  ok(/1 enrichment question is also registered Level 3 and is listed, marked as enrichment, outside that breakdown\./.test(l3Report0) &&
+     /1 prior-knowledge question is registered Level 3, outside that breakdown; its level records what it was where it was taught, so it is not highlighted as course Level 3\./.test(l3Report0),
+    "level3: enrichment and prior knowledge named outside the breakdown, honestly");
   ok(/Level basis: 1 highlighted Level 3 question carries no level basis \(said in its listing\), and 2 Level 1 or 2 questions carry none either\./.test(l3Report0) &&
      /counted here rather than listed one by one/.test(l3Report0),
     "level3: missing bases as one quiet count line");
@@ -1130,9 +1139,11 @@ BANK.forEach(function(e){ if(e.id==="l3-enrich")e.enrich=true; if(e.id==="l3-pk"
     "level3: the repair brief knows a flagged review may change the level, on the teacher's note");
 
   ok(await runCheck(l3d), "level3 surface: the check runs");
-  ok(/Level 3 review: 2 of 5 course questions checked are registered Level 3 \(40%\)/
+  ok(/Levels of the 5 course questions checked: Level 1: 1 \(20%\), Level 2: 2 \(40%\), Level 3: 2 \(40%\)/
       .test(l3d.getElementById("lchkOut").textContent),
-    "level3 surface: the proportion stands on screen with the summary");
+    "level3 surface: the full breakdown stands on screen with the summary");
+  ok(!/quota|not verdicts/.test(l3d.getElementById("localCheckBox").textContent),
+    "level3 surface: the limits lines carry no quota-or-verdict editorializing either");
   ok(listingBox(l3d, "l3-written", "level3") && listingBox(l3d, "l3-mc", "level3") &&
      listingBox(l3d, "l3-enrich", "level3") && !listingBox(l3d, "l3-pk", "level3"),
     "level3 surface: ruling controls on the highlighted three, none on prior knowledge");
@@ -1165,13 +1176,13 @@ BANK.forEach(function(e){ if(e.id==="l3-enrich")e.enrich=true; if(e.id==="l3-pk"
   l3fw.__LOCAL_LOADER._setCheckRulingsTestStore(mockRulingsStore("folder", {}));
   ok(await runCheck(l3fd), "level3 french: the check runs");
   const l3fText = l3fd.getElementById("lchkOut").textContent;
-  ok(/Révision du niveau 3 : 2 des 5 questions de cours vérifiées sont enregistrées au niveau 3 \(40 %\)/.test(l3fText) &&
+  ok(/Niveaux des 5 questions de cours vérifiées : niveau 1 : 1 \(20 %\), niveau 2 : 2 \(40 %\), niveau 3 : 2 \(40 %\)\. Chaque question de niveau 3 est listée ci-dessous pour votre jugement contre la norme de la maison\./.test(l3fText) &&
      /La norme de la maison : le niveau 3, c'est analyser, justifier, évaluer, prouver/.test(l3fText) &&
      /Aucune base du niveau n'a été donnée/.test(l3fText) &&
      /Choix multiple, jugé tel que livré, choix compris/.test(l3fText) &&
      /enrichissement, enregistrée au niveau 3/.test(l3fText) &&
      /elle n'est pas soulignée comme du niveau 3 de cours/.test(l3fText),
-    "level3 french: proportion, standard, basis and delivered-item note in the teacher's language");
+    "level3 french: breakdown, standard, basis and delivered-item note in the teacher's language");
   ok(/The student must decide which claim holds for every value and prove it/.test(l3fText) &&
      /A student claims that x \+/.test(l3fText),
     "level3 french: the bank's basis and wording verbatim inside the French chrome");

@@ -1302,7 +1302,7 @@ level; the limits lines on screen and in the report now say that
 is why Level 3 is highlighted instead.
 
 Design calls, stated: enrichment Level 3 is listed too, marked as
-enrichment and kept outside the course proportion, because a
+enrichment and kept outside the course breakdown, because a
 teacher can select it and its level is still a claim.
 Prior-knowledge Level 3 is not highlighted at all: provenance,
 what it was where it was taught, counted and explained in the
@@ -1313,12 +1313,18 @@ checker. Missing Level 1 and 2 bases earn no listing each: one
 quiet count line beside the missing Level 3 bases, so a converted
 bank is not buried; the recipe requirement is said there.
 
-The summary, on screen and in the report, carries the proportion
-at a glance ("Level 3 review: 2 of 5 course questions checked are
-registered Level 3 (40%)"), enrichment and prior knowledge named
-outside it, and the words "a proportion, not a quota or a
-verdict." Cancelled checks proportion over the questions actually
-checked. The repair brief's stable-registrations instruction now
+The summary, on screen and in the report, carries the plain
+Level 1, 2 and 3 breakdown of the course questions checked,
+counts and percentages ("Levels of the 5 course questions
+checked: Level 1: 1 (20%), Level 2: 2 (40%), Level 3: 2
+(40%)"), enrichment and prior knowledge named outside it, and a
+course question at no level from 1 to 3 counted in the open so
+the breakdown adds up. Jason refined this the same day it shipped:
+drop the quota-or-verdict editorializing (the limits lines lost
+their cousins too) and just give the breakdown. A cancelled check
+breaks down only the questions it reached, and says so. No new
+What's new entry for a same-day wording refinement; the day's
+Level 3 entry was amended to say breakdown. The repair brief's stable-registrations instruction now
 names the exception: a flagged Level 3 review is itself about the
 level or its basis, so the fixer follows the teacher's note
 (re-level, rewrite, or add the basis) and never inflates a basis
@@ -1327,7 +1333,7 @@ Fingerprints were deliberately not extended with the pk/enrich
 flags, which would have reopened every ruling saved earlier the
 same day; a flag-only edit keeps its rulings, the same family of
 limit as the shared helper already said on screen. What's new
-token 2026-12-10h. Gate: tests/check-local-bankcheck.js 193/0
+token 2026-12-10h. Gate: tests/check-local-bankcheck.js 195/0
 (written Level 3 with basis, multiple choice without, enrichment,
 prior knowledge, the 40 percent bank, fine folding on the rerun,
 the French surface with the bank's basis verbatim).
@@ -1335,5 +1341,5 @@ the French surface with the bank's basis verbatim).
 Help drafts, not edited, alignment spots: document 3's level
 basis is now required for every entry and Check this bank
 highlights Level 3 against the printed standard; document 4's
-routine gains ruling on the Level 3 listings, with the proportion
-line as the first read of a bank's honesty.
+routine gains ruling on the Level 3 listings, with the level
+breakdown as the first read of a bank's honesty.
