@@ -9,8 +9,20 @@
    its own Name line, the instruction "Place your answers from
    Part I in the following spaces.", and numbered written blanks
    in rows of five. The local print option reproduces that block
-   at the end of Section A: no bubbles, no forced page break, no
-   duplicated document title and no Date line on the block.
+   at the end of Section A: no bubbles, no forced page break and
+   no duplicated document title.
+
+   Part 2 of the local overhaul (Jason, Dec 10, 2026): the block
+   is the local default, students write the capital letter of
+   each answer choice in the space rather than circling an
+   answer, Name and Date sit on the block as well as the front
+   of the paper, the block never straddles a page break, the
+   keys carry the letters in the student's own layout under the
+   registry or course title, the multiple choice working space
+   select is honoured on the local assessment, the Word grid is
+   borderless with the name line in one paragraph, and the
+   choice rides the local address (ans=1 or 0) so a registry
+   reopen keeps it, an older entry reopening on the new default.
 
    Parts:
    A. Local exam, mixed: option off keeps the current answer
@@ -155,11 +167,17 @@ function seqNums(n) { const a = []; for (let i = 1; i <= n; i++) a.push(i); retu
     const counts = ev(examDom, "({sr:examState.ex.srItems.length,cr:examState.ex.crItems.length})");
     ok(counts.sr > 5 && counts.cr > 0, "A: the composed exam mixes Section A (" + counts.sr + ") and Section B (" + counts.cr + ")");
     const chk = w.document.getElementById("tSepAnsChk");
-    ok(!!chk && !chk.checked, "A: the exam panel carries the print option, default off");
+    ok(!!chk && chk.checked, "A: the exam panel carries the print option, default ON");
     let p = ev(examDom, PROBE);
-    ok(!p.hasBlock && p.recGrids >= 1, "A: option off keeps the current answer record and no answer block");
-    ev(examDom, "examState.__lregTitle='Math 2200 Unit 3 Assignment, December 2026'");
+    ok(p.hasBlock && p.recGrids === 0, "A: a fresh local assessment prints the letter-blank answer sheet, no circle record");
+    ok(/Name:/.test(p.text) && /Date:/.test(p.text), "A: name and date spaces on the paper");
     chk.click();
+    await sleep(150);
+    p = ev(examDom, PROBE);
+    ok(!p.hasBlock && p.recGrids >= 1 && ev(examDom, "examState.sepAnsSheet") === false,
+      "A: unticking brings back the circle-a-letter record, explicitly off");
+    ev(examDom, "examState.__lregTitle='Math 2200 Unit 3 Assignment, December 2026'");
+    w.document.getElementById("tSepAnsChk").click();
     await sleep(150);
     ok(ev(examDom, "!!examState.sepAnsSheet") === true, "A: the checkbox turns the option on and re-renders");
     ok(w.document.getElementById("tSepAnsChk") && w.document.getElementById("tSepAnsChk").checked, "A: the re-rendered panel keeps the option ticked");
@@ -170,7 +188,12 @@ function seqNums(n) { const a = []; for (let i = 1; i <= n; i++) a.push(i); retu
     ok(p.blanks === counts.sr, "A: one blank per Section A question, saw " + p.blanks + " of " + counts.sr);
     ok(JSON.stringify(p.nums) === JSON.stringify(seqNums(counts.sr)), "A: the blank numbers match the paper numbers 1 to " + counts.sr);
     ok(p.firstRowCells === 5 && p.rows === Math.ceil(counts.sr / 5), "A: blanks run five to a row, saw " + p.rows + " rows");
-    ok(p.nameDivs === 1 && /Name:/.test(p.blockText) && !/Date:/.test(p.blockText), "A: the block carries its own Name line only, no Date line");
+    ok(p.nameDivs === 2 && /Name:/.test(p.blockText) && /Date:/.test(p.blockText), "A: the block carries its own Name and Date line");
+    ok(ev(examDom, "(function(){var b=document.querySelector('#printArea .mcAnswerBlock');var bold=b.querySelector('p > b');return !!bold && /capital letter of your answer choice/.test(bold.textContent);})()"),
+      "A: the capital letter instruction stands in bold on the block");
+    ok(/write the capital letter of your answer choice in the spaces provided at the end of Section A/.test(p.text),
+      "A: the Section A instructions say capital letter too");
+    ok(/\.mcAnswerBlock\{[^}]*break-inside:avoid/.test(LOCAL), "A: the block is break-inside avoid, so it never straddles a page");
     ok(p.blockText.indexOf("Section A: Answer Sheet") >= 0, "A: the block heading names it the Section A answer sheet");
     ok(p.blockText.indexOf("Place your answers from Section A in the following spaces.") >= 0, "A: the block carries the sample instruction line");
     ok(!/Math 2200 Unit 3 Assignment/.test(p.blockText) && p.h1 === "Math 2200 Unit 3 Assignment, December 2026", "A: the registry description titles the paper only, and is not duplicated on the block");
@@ -181,6 +204,30 @@ function seqNums(n) { const a = []; for (let i = 1; i <= n; i++) a.push(i); retu
     ok(!!pp && pp.paperHasBlock && pp.keyHasKey, "A: previewParts still splits paper and key cleanly with the block in the paper");
     const docx = await ev(examDom, "makeWordDocxAsync(document.getElementById('sheetPrev')).then(function(b){return new TextDecoder('latin1').decode(b);})");
     ok(docx.indexOf("Section A: Answer Sheet") >= 0 && docx.indexOf("________") >= 0, "A: the Word download carries the answer block and its blanks");
+    ok(docx.indexOf('w:val="nil"') >= 0, "A: the Word answer grid is borderless (nil borders in the document XML)");
+    ok(docx.indexOf("<w:tblGrid>") >= 0 && (docx.match(/<w:gridCol w:w="1800"\/>/g) || []).length >= 5,
+      "A: and it carries a fixed five-column grid, so no reader collapses it to the first column");
+    ok(docx.indexOf("______________________________") >= 0 && docx.indexOf("Date:") >= 0,
+      "A: the Word name line carries the longer name space with the date beside it");
+    const keyProbe = ev(examDom, "(function(){var kb=document.querySelector('#sheetPrev .keybreak');"
+      + "var letters=Array.prototype.map.call(kb.querySelectorAll('.mcKeyGrid .mcKeyLetter'),function(e){return e.textContent;});"
+      + "var want=examState.ex.srItems.map(function(it){return 'ABCD'[it.q.correct];});"
+      + "return {h1:kb.querySelector('h1').textContent,letters:letters,want:want,"
+      + "rows:kb.querySelectorAll('.mcKeyGrid tr').length,rec:kb.querySelectorAll('.recGrid').length,"
+      + "text:kb.textContent.replace(/\\s+/g,' ')};})()");
+    ok(keyProbe.h1 === "Math 2200 Unit 3 Assignment, December 2026: Answer Key",
+      "A: the exam key carries the registry title, saw: " + keyProbe.h1);
+    ok(JSON.stringify(keyProbe.letters) === JSON.stringify(keyProbe.want) && keyProbe.rec === 0
+      && keyProbe.rows === Math.ceil(counts.sr / 5),
+      "A: the key letters are the correct capital letters, five to a row in the student layout, no circle grid");
+    ok(/same layout as the answer sheet at the end of Section A/.test(keyProbe.text),
+      "A: the key sentence describes the answer sheet it matches");
+    /* Working space: the builder select, honoured on the assessment. */
+    const ws0 = ev(examDom, "document.querySelectorAll('#printArea .pq .wsbox').length");
+    ev(examDom, "examState.s.wsMc=0.5;renderExam();");
+    const ws1 = ev(examDom, "document.querySelectorAll('#printArea .pq .wsbox').length");
+    ok(ws1 === ws0 + counts.sr, "A: multiple choice working space draws one box per Section A question, " + ws0 + " to " + ws1);
+    ev(examDom, "examState.s.wsMc=0;renderExam();");
 
     /* ---------- part B: local exam edges ---------- */
     ev(examDom, "window.__savedCr=examState.ex.crItems;examState.ex.crItems=[];renderExam();");
@@ -200,10 +247,14 @@ function seqNums(n) { const a = []; for (let i = 1; i <= n; i++) a.push(i); retu
     const counts = ev(dom, "(function(){var mc=sheetState.items.filter(function(q){return q.type==='mc';}).length;return {mc:mc,cr:sheetState.items.length-mc,total:sheetState.items.length};})()");
     ok(counts.mc > 0 && counts.cr > 0, "C: the composed sheet mixes multiple choice (" + counts.mc + ") and constructed response (" + counts.cr + ")");
     const chk = w.document.getElementById("tSheetSepAnsChk");
-    ok(!!chk && !chk.checked, "C: the sheet panel carries the print option, default off");
+    ok(!!chk && chk.checked, "C: the sheet panel carries the print option, default ON");
     let p = ev(dom, PROBE);
-    ok(!p.hasBlock, "C: option off leaves the sheet unchanged, no answer block");
+    ok(p.hasBlock, "C: a fresh local sheet prints the answer sheet by default");
     chk.click();
+    await sleep(150);
+    p = ev(dom, PROBE);
+    ok(!p.hasBlock, "C: unticking leaves the sheet with no answer block");
+    w.document.getElementById("tSheetSepAnsChk").click();
     await sleep(150);
     p = ev(dom, PROBE);
     ok(p.hasBlock && expectSeq(p.seq, counts.mc, counts.cr), "C: the block sits between the multiple choice part and the constructed response part, order " + JSON.stringify(p.seq));
@@ -211,9 +262,13 @@ function seqNums(n) { const a = []; for (let i = 1; i <= n; i++) a.push(i); retu
     ok(p.text.indexOf("Section B: Constructed Response") > 0, "C: the constructed response section follows the block");
     const keyNums = ev(dom, "(function(){var pa=document.getElementById('printArea');var kb=pa.querySelector('.keybreak');if(!kb)return null;return Array.prototype.map.call(kb.querySelectorAll('.solp'),function(s){var b=s.querySelector('p > b');return b?parseInt(b.textContent,10):null;});})()");
     ok(Array.isArray(keyNums) && JSON.stringify(keyNums) === JSON.stringify(seqNums(counts.total)), "C: the key follows the rendered list, numbers 1 to " + counts.total);
+    const sKey = ev(dom, "(function(){var kb=document.querySelector('#printArea .keybreak');return kb?{h1:kb.querySelector('h1').textContent,letters:kb.querySelectorAll('.mcKeyGrid .mcKeyLetter').length}:null;})()");
+    ok(!!sKey && /Practice Sheet: Answer Key/.test(sKey.h1) && sKey.letters === counts.mc,
+      "C: the sheet key names the course and carries the Section A letters, saw: " + JSON.stringify(sKey));
     ev(dom, "window.__allSheetItems=sheetState.items;sheetState.items=sheetState.items.filter(function(q){return q.type==='mc';});renderSheet();");
     p = ev(dom, PROBE);
     ok(p.hasBlock && p.blanks === counts.mc && expectSeq(p.seq, counts.mc, 0), "C: multiple choice only: the block follows the questions");
+    ok(/Section A: Multiple Choice/.test(p.text), "C: multiple choice only: Section A is still headed");
     ev(dom, "sheetState.items=window.__allSheetItems.filter(function(q){return q.type!=='mc';});renderSheet();");
     p = ev(dom, PROBE);
     ok(!p.hasBlock && p.seq.length === counts.cr, "C: no multiple choice questions: no answer block and no empty grid");
@@ -229,7 +284,37 @@ function seqNums(n) { const a = []; for (let i = 1; i <= n; i++) a.push(i); retu
     ev(dom, "examState.sepAnsSheet=true;renderExam();");
     const p = ev(dom, PROBE);
     ok(!p.hasBlock && p.recGrids >= 1, "D: the hosted renderer ignores the flag, the paper is unchanged");
+    ok(w.document.getElementById("tBsVarSel") === null, "D: the hosted exam panel has no local variants select");
+    ok(!/[?&](ans|bsv)=/.test(ev(dom, "tShareURL(true)")), "D: a hosted share address carries neither ans nor bsv");
     dom.window.close();
+  }
+
+  /* ---------- part E: the choices ride the local address ---------- */
+  {
+    const dom = await boot("local.html", LOCAL, "course=math-9-local&local=1&teacher=1&nostart=1", { stage });
+    await compose(dom, "exam");
+    ev(dom, "examState.sepAnsSheet=false;examState.bsVars=3;renderExam();");
+    const url = ev(dom, "tShareURL(false)");
+    const qs = url.split("?")[1] || "";
+    ok(/(^|&)ans=0(&|$)/.test(qs) && /(^|&)bsv=3(&|$)/.test(qs),
+      "E: the local address carries ans=0 and bsv=3 explicitly, saw: " + qs.slice(0, 200));
+    dom.window.close();
+    const re = await boot("local.html", LOCAL, qs + "&teacher=1&local=1", { stage });
+    if (!ev(re, "typeof examState !== 'undefined' && !!examState")) { ev(re, "tRebuildFromURL()"); await sleep(250); }
+    ok(ev(re, "!!examState && examState.sepAnsSheet === false && examState.bsVars === 3"),
+      "E: a registry-style reopen keeps the explicit off and the 3 variants");
+    let p = ev(re, PROBE);
+    ok(!p.hasBlock && p.recGrids >= 1, "E: the reopened paper prints the circle record the teacher chose");
+    re.window.close();
+    /* An entry saved before Dec 10 carries neither parameter. */
+    const oldQs = qs.replace(/&?ans=[01]/, "").replace(/&?bsv=\d+/, "");
+    const re2 = await boot("local.html", LOCAL, oldQs + "&teacher=1&local=1", { stage });
+    if (!ev(re2, "typeof examState !== 'undefined' && !!examState")) { ev(re2, "tRebuildFromURL()"); await sleep(250); }
+    ok(ev(re2, "!!examState && mcAnswerSheetOn(examState) === true && tBsVarsOf(examState) === 10"),
+      "E: an older entry with no ans or bsv reopens on the new defaults, answer sheet on and 10 variants");
+    p = ev(re2, PROBE);
+    ok(p.hasBlock, "E: and its paper carries the letter-blank answer sheet");
+    re2.window.close();
   }
 
   console.log("check-local-answerblock: " + pass + " passed, " + fail + " failed");

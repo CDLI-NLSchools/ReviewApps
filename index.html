@@ -100,7 +100,10 @@
   .tlist{margin:6px 0 10px;padding-left:22px;font-size:.92rem;line-height:1.5;}
   .tlist li{margin:6px 0;}
   .tlist .tid{color:#555;font-size:.85rem;}
-  .tlist .tbtns{margin-top:2px;}
+  .tlist .tbtns{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:4px;}
+  .tlist .tbtns button{margin:0;}
+  .tlist .tbtns .tflipSlot{min-width:7.5em;}
+  .tlist .tbtns .tflipEmpty{visibility:hidden;}
   .tqstatus{display:block;margin-top:4px;font-weight:600;}
   .tqprompt{margin:4px 0 2px;}
   .tqprompt .opts{color:#333;font-size:.9rem;}
@@ -135,7 +138,8 @@
   .wshandle span{display:block;width:56px;height:6px;border-radius:3px;background:var(--acc);}
   .editing .wshandle{display:flex;}
   .recGrid{border-collapse:collapse;margin:8px 0 4px;}
-  .mcAnswerBlock{margin-top:18px;}
+  .mcAnswerBlock{margin-top:18px;page-break-inside:avoid;break-inside:avoid;}
+  .mcKeyLetter{display:inline-block;min-width:3.4em;text-align:center;border-bottom:1px solid #444;font-weight:700;}
   .mcAnswerBlock .nameline{margin-bottom:8px;}
   .mcAnsGrid{border-collapse:separate;border-spacing:12px 9px;margin:2px 0 6px;}
   .mcAnsGrid td{white-space:nowrap;padding:2px 3px;font-size:1rem;}
@@ -4032,6 +4036,7 @@ function refreshRdyBtn(){
   if(show)b.textContent=L9("Readiness check","Vérification de préparation");
 }
 function updatePoolInfo(){applyLocalPracticeOff();applyLocalBuilderFace();refreshFace();refreshPkCheckBtn();refreshPkToggle();refreshCptToggle();refreshRdyBtn();
+  if(window.__LOCAL_COURSE&&!state.units.length){$("poolInfo").textContent=L9("Choose at least one unit to see what this bank holds.","Choisis au moins une unité pour voir ce que contient cette banque.");return;}
   if(pkOnlyActive()){
     var pkp=poolFor(state.units,[],false).filter(function(e){return typeof isPK==="function"&&isPK(e);});
     $("poolInfo").textContent=state.units.length===1?
@@ -4508,8 +4513,13 @@ function tFlipDir(section,it){
   return q.type==="mc"?null:"on";
 }
 function tFlipHtml(section,it,i){
-  var d=tFlipDir(section,it);if(!d)return "";
-  return '<button type="button" class="alt" data-tflip="'+section+":"+i+'">'+(d==="off"?"Choices off":"Choices on")+"</button>";
+  var d=tFlipDir(section,it);
+  /* Unconditional flip slot (Dec 10, 2026): a question with
+     no flip keeps an invisible disabled placeholder of the
+     same width, with no data-tflip, so the toolbar rows
+     hold still across questions and across a flip. */
+  if(!d)return '<button type="button" class="alt tflipSlot tflipEmpty" disabled aria-hidden="true" tabindex="-1">Choices off</button>';
+  return '<button type="button" class="alt tflipSlot" data-tflip="'+section+":"+i+'">'+(d==="off"?"Choices off":"Choices on")+"</button>";
 }
 /* Dual-form select all (builder restructure, Nov 20, 2026):
    the Dual-form questions control at the Advanced tools door
@@ -4599,7 +4609,10 @@ function tScopePool(){
   PICKER_SCOPE=false;
   return p;
 }
-function tCrPool(){return tScopePool().filter(function(e){return typeof CR_MARKS!=="undefined"&&CR_MARKS[e.id]!==undefined&&CR_MARKS[e.id]>=2&&e.level>=2;});}
+function tCrPool(){
+  if(window.__LOCAL_COURSE)return tScopePool().filter(function(e){return tLocalNonMcCapable(e);});
+  return tScopePool().filter(function(e){return typeof CR_MARKS!=="undefined"&&CR_MARKS[e.id]!==undefined&&CR_MARKS[e.id]>=2&&e.level>=2;});
+}
 function tAvoidAll(items){var a={};items.forEach(function(q){if(q)a[canonQ(q)]=1;});return a;}
 function tSwapCands(curE,type,pool){return pool.filter(function(e){return e.id!==curE.id&&tCanMake(e,type);});}
 /* Numbers-only redraw (Jason's ruling, Nov 11, 2026): "New numbers" must
@@ -5071,6 +5084,11 @@ function tPrintCodeBlock(view){
      printed set code, so this block, the one print surface that
      mints without passing through tLinkCodeFor, returns nothing
      before any code is derived or posted. */
+  /* Local course, Dec 10, 2026: a local assessment never
+     carries a global set code or QR, whether or not its
+     bank is marked noMint. The folder registry is the
+     local code system. */
+  if(window.__LOCAL_COURSE)return "";
   if(typeof tNoMint==="function"&&tNoMint())return "";
   var s=settings();
   if(!s.wantCode)return "";
@@ -5284,6 +5302,7 @@ function tApplySetTitle(kind){
   var s=settings();
   var SN=(window.__COURSE?window.__COURSE.shortName:"Course");
   var kindName={sheet:L9("Practice Sheet","Feuille de pratique"),test:L9("Practice Test","Test de pratique"),exam:L9("Practice Exam","Examen de pratique")}[kind]||"";
+  if(window.__LOCAL_COURSE&&(kind==="test"||kind==="exam"))kindName=L9("Assessment","Évaluation");
   _fileBase=FR9?(SN+" - "+kindName):(SN+" "+kindName);
   var scope=tScopeLabel(s);
   if(scope)_fileBase+=" - "+scope;
@@ -5399,6 +5418,7 @@ function shufQ(q){
 }
 function tShufPref(){try{return localStorage.getItem("shufPref")==="shuf"?"shuf":"sorted";}catch(e){return "sorted";}}
 function tShufSelHtml(){
+  if(window.__LOCAL_COURSE)return "";
   var pref=tShufPref();
   return ' <label class="hint">Answer choices in student links: <select id="tShufSel"><option value="sorted"'+(pref==="sorted"?" selected":"")+'>Sorted</option><option value="shuf"'+(pref==="shuf"?" selected":"")+'>Shuffled per student</option></select></label>';
 }
@@ -5406,6 +5426,7 @@ function tHintPref(){try{return localStorage.getItem("hintPref")==="off"?"off":"
 function tExPref(){try{return localStorage.getItem("exPref")==="off"?"off":"on";}catch(e){return "on";}}
 function tRetryPref(){try{return localStorage.getItem("retryPref")==="keep"?"keep":"switch";}catch(e){return "switch";}}
 function tScafSelHtml(){
+  if(window.__LOCAL_COURSE)return "";
   var hp=tHintPref(),ep=tExPref(),rp=tRetryPref();
   return ' <label class="hint">'+L9("Hints in student links:","Indices dans les liens des élèves :")+' <select id="tHintSel"><option value="on"'+(hp==="on"?" selected":"")+'>'+L9("On","Activés")+'</option><option value="off"'+(hp==="off"?" selected":"")+'>'+L9("Off","Désactivés")+'</option></select></label>'
     +' <label class="hint">'+L9("Worked examples in student links:","Exemples travaillés dans les liens des élèves :")+' <select id="tExSel"><option value="on"'+(ep==="on"?" selected":"")+'>'+L9("On","Activés")+'</option><option value="off"'+(ep==="off"?" selected":"")+'>'+L9("Off","Désactivés")+'</option></select></label>'
@@ -5429,6 +5450,16 @@ function tShareURL(teacher){
     if(!teacher&&retrySel.value==="keep")p.set("rkeep","1");}
   if(T){var sv=tSetValue();if(sv)p.set("set",sv);
     if(T.view==="exam")p.set("mode","exam");else if(T.view==="sheet")p.set("mode","sheet");else p.delete("mode");}
+  if(window.__LOCAL_COURSE&&T&&(T.view==="exam"||T.view==="sheet")){
+    /* The local address is what the folder registry stores, so
+       the print and export choices ride it explicitly (Dec 10,
+       2026): ans=1 or 0 for the letter-blank answer sheet,
+       bsv for the Brightspace variants per pool. A registry
+       entry saved before this carries neither and reopens on
+       the new defaults, the answer sheet on and 10 variants. */
+    var _lst=T.view==="exam"?examState:sheetState;
+    if(_lst){p.set("ans",mcAnswerSheetOn(_lst)?"1":"0");p.set("bsv",String(tBsVarsOf(_lst)));}
+  }
   if(teacher)p.set("teacher","1");
   return location.origin+location.pathname+"?"+p.toString();
 }
@@ -5453,6 +5484,289 @@ function applyLocalBuilderFace(){
     var hp=eg.querySelector("p.hint");if(hp)hp.textContent=L9("Assessments are built from the scope at the top of the builder, or from a test you choose here.","Les évaluations sont construites à partir de la sélection en haut du panneau, ou d'un test choisi ici.");
   }
   var gb=$("goExam");if(gb)gb.textContent=L9("Make an assessment","Créer une évaluation");
+  tLocalBuilderFace2();
+}
+/* ============ Local assessment builder (Jason, Dec 10, 2026) ============
+   Part 1 of the local-mode teacher UI overhaul. Every function
+   here is reached only on a local course (window.__LOCAL_COURSE,
+   set only by the local boot), except the two small guards whose
+   hosted branch is the expression they replaced, so the hosted
+   shell behaves exactly as before.
+
+   The landing: the student face card leaves the local page, the
+   builder opens once (a dataset flag, so a teacher who collapses
+   it is never fought), the review preset row and the single-test
+   rows go, and the one build section carries three counts. The
+   count inputs and the working space selects are the sheet
+   card's own controls, moved, not copied, so their ids keep
+   feeding settings(), the address and the registry payload
+   exactly as they did. Nothing is selected by default: the
+   state starts with no units, and the local face clears any
+   single-test selection; unit and indicator selections arriving
+   in an address (a registry set above all) stand, and the
+   mid/final caps an address carries also stand, so a reopened
+   set's scope is never quietly widened.
+
+   The dealer: the teacher's counts are the shape. Multiple
+   choice deals into Section A at 1 mark each; numeric and
+   written deal into Section B at the bank's marks, 2 when the
+   bank gives none. One pool is taken once (the chosen units and
+   indicators, the address cap if any, prior knowledge only when
+   its switch is on, enrichment and noCompose out), each entry
+   serves at most one slot in the whole assessment, and each
+   type is capped at the distinct entries eligible for it, so a
+   thin pool can never repeat a question or substitute another
+   type: the shortfall is reported on screen instead, never on
+   the student paper. Dual-form entries follow the dual-form
+   setting: choices on, they are multiple choice only; choices
+   off, they serve the numeric or written count their stripped
+   form deals as. Inside the counts, the course level mix still
+   guides the draw (the teacher's counts always win), and a
+   selected indicator is floored into the assessment where an
+   eligible entry and a slot remain. Every slot is frozen
+   through tFreezeSlot, the same freeze the exam composer uses,
+   so the registry token round-trips the exact questions; a
+   freeze that falls back to the wrong type is dropped and the
+   next eligible entry is tried, and any question that still
+   cannot be dealt is counted in the shortfall note. */
+function tLocalHide(el){if(el){el.hidden=true;el.style.display="none";el.setAttribute("aria-hidden","true");}}
+function tLocalBuilderFace2(){
+  if(!window.__LOCAL_COURSE)return;
+  state.testSel=null;
+  tLocalHide($("faceCard"));
+  var bb=$("builderBox");
+  if(bb){
+    if(!bb.dataset.localOpened){bb.dataset.localOpened="1";bb.open=true;}
+    var sm=bb.querySelector("summary");if(sm)sm.textContent=L9("Build an assessment","Créer une évaluation");
+    var h2=bb.querySelector("h2");if(h2)h2.textContent=L9("1. What should this assessment cover?","1. Que doit couvrir cette évaluation ?");
+  }
+  var pm=$("presetMid");
+  if(pm&&pm.closest)tLocalHide(pm.closest(".presetrow"));
+  tLocalHide($("testScopeRow"));tLocalHide($("mathTestRow"));
+  var sub=document.querySelector("#app > p.sub");
+  if(sub&&!sub.dataset.localSub){
+    sub.dataset.localSub="1";
+    var nm=(window.__COURSE&&(window.__COURSE.longName||window.__COURSE.shortName))||"";
+    sub.textContent=L9("Local bank"+(nm?(" for "+nm):"")+". Build, edit and print assessments from the folder on this computer. Your bank and your saved assessments stay in that folder.",
+      "Banque locale"+(nm?(" pour "+nm):"")+". Compose, modifie et imprime des évaluations à partir du dossier sur cet ordinateur. Ta banque et tes évaluations enregistrées restent dans ce dossier.");
+  }
+  var tn=$("teacherNote");
+  if(tn&&!tn.dataset.localNote){
+    tn.dataset.localNote="1";
+    /* The first child is the note's own text; the Turn off link
+       after it keeps its element and its wired listener. */
+    if(tn.firstChild&&tn.firstChild.nodeType===3)tn.firstChild.textContent=L9("Advanced tools are on: question editing controls will appear on the assessments you make. Assessments you save go to the registry in your local folder; they are not shared by link. ",
+      "Les outils avancés sont activés : les contrôles de modification des questions apparaîtront sur les évaluations que tu composes. Les évaluations enregistrées vont au registre dans ton dossier local; elles ne sont pas partagées par lien. ");
+  }
+  var eg=$("examGroup");if(!eg)return;
+  var hp=eg.querySelector("p.hint");
+  if(hp)hp.textContent=L9("Choose how many questions of each type. The questions appear below, where you can edit, save and print the assessment.",
+    "Choisis le nombre de questions de chaque type. Les questions apparaissent ci-dessous, où tu peux modifier, enregistrer et imprimer l'évaluation.");
+  if($("localCounts"))return;
+  var box=document.createElement("div");box.id="localCounts";
+  var counts=document.createElement("div");counts.className="adv";
+  ["mcCountIn","ncNumIn","ncWrIn"].forEach(function(id){
+    var el=$(id);if(!el)return;
+    counts.appendChild((el.closest&&el.closest("label"))||el);
+  });
+  box.appendChild(counts);
+  var hint=document.createElement("p");hint.className="hint";hint.id="localCountsHint";
+  hint.textContent=L9("The counts are numbers of questions, not marks. Multiple choice questions go in Section A at 1 mark each. Numeric and written questions go in Section B at the marks the bank gives them (2 marks when the bank gives none). Dual-form questions follow the Dual-form questions setting: with answer choices on they count as multiple choice, and with choices off they count as numeric or written. You can edit every question after the assessment is made.",
+    "Les nombres sont des nombres de questions, pas des points. Les questions à choix multiple vont dans la section A, à 1 point chacune. Les questions numériques et à réponse écrite vont dans la section B, aux points que la banque leur donne (2 points quand la banque n'en donne pas). Les questions à double forme suivent le réglage des questions à double forme : avec les choix de réponse activés, elles comptent comme des choix multiples, et avec les choix désactivés, elles comptent comme numériques ou écrites. Tu peux modifier chaque question après la création de l'évaluation.");
+  box.appendChild(hint);
+  var ws=document.createElement("div");ws.className="adv";
+  ["wsMcIn","wsCrIn"].forEach(function(id){
+    var el=$(id);if(!el)return;
+    ws.appendChild((el.closest&&el.closest("label"))||el);
+  });
+  box.appendChild(ws);
+  var bar=eg.querySelector(".modebar");
+  if(bar)eg.insertBefore(box,bar);else eg.appendChild(box);
+}
+function tCrMarksFor(id){
+  var m=(typeof CR_MARKS!=="undefined")?CR_MARKS[id]:undefined;
+  return (m===undefined&&window.__LOCAL_COURSE)?2:m;
+}
+var _tLocalStripCache={};
+function tLocalStrippedTypes(e){
+  /* The types a dual-form entry deals as with its choices off,
+     probed by stripping real draws and cached per entry. */
+  if(_tLocalStripCache[e.id])return _tLocalStripCache[e.id];
+  var set={};
+  for(var i=0;i<12;i++){
+    try{var q=e.gen();q._entry=e;var sq=stripQ(q);if(sq&&sq.type&&sq.type!=="mc")set[sq.type]=1;}catch(err){}
+  }
+  _tLocalStripCache[e.id]=set;
+  return set;
+}
+function tLocalEligible(e,type,choicesOff){
+  var bm=!!bimodalClass(e);
+  if(type==="mc")return !(bm&&choicesOff)&&!!probeTypeSet(e).mc;
+  if(bm)return choicesOff&&!!tLocalStrippedTypes(e)[type];
+  return !!probeTypeSet(e)[type];
+}
+function tLocalNonMcCapable(e){
+  if(bimodalClass(e))return true;
+  var s=probeTypeSet(e);
+  return !!(s.num||s.text);
+}
+function tLocalCrSlot(q,avoid){
+  /* A Section B slot on a local paper must not deal as multiple
+     choice: the widened local pool holds mixed entries whose
+     plain freeze can land on their multiple choice form, so a
+     multiple choice result that stripping cannot cure is
+     refrozen in a non-multiple-choice type the entry can deal.
+     Hosted, this is tStripSlot exactly. */
+  var sq=tStripSlot(q);
+  if(!window.__LOCAL_COURSE||!sq||sq.type!=="mc")return sq;
+  var e=sq._entry,salt=(typeof T!=="undefined"&&T)?T.salt:tSalt();
+  var types=["num","text"];
+  for(var i=0;i<types.length;i++){
+    if(!probeTypeSet(e)[types[i]])continue;
+    var fq=tFreezeSlot(e,types[i],avoid,salt);
+    if(fq&&fq.type===types[i])return fq;
+  }
+  return sq;
+}
+function tLocalExamInstructions(ex){
+  var a=ex.srItems.length,b=ex.crItems.length;
+  var sep=mcAnswerSheetOn(examState)&&a;
+  var sA=sep?L9("In Section A, complete each multiple choice item and write the capital letter of your answer choice in the spaces provided at the end of Section A.",
+              "Dans la section A, réponds à chaque question à choix multiple et écris la lettre majuscule de ton choix de réponse dans les espaces fournis à la fin de la section A.")
+           :L9("In Section A, choose the best answer for each question and record it on the answer record at the end of Section A.",
+              "Dans la section A, choisis la meilleure réponse pour chaque question et inscris-la dans le relevé de réponses à la fin de la section A.");
+  var sB=L9("In Section B, show all workings in the space provided; marks are shown beside each question.",
+           "Dans la section B, montre tout ton travail dans l'espace fourni; les points sont indiqués à côté de chaque question.");
+  var parts=[L9("Answer all questions.","Réponds à toutes les questions.")];
+  if(a)parts.push(sA);
+  if(b)parts.push(sB);
+  return parts.join(" ");
+}
+function tLocalExamReady(ex,lv){
+  return L9("Your assessment is ready: "+ex.srItems.length+" multiple choice questions and "+ex.crItems.length+" Section B questions, "+lv.total+" marks in total. The assessment and the answer key print separately.",
+    "Ton évaluation est prête : "+ex.srItems.length+" questions à choix multiple et "+ex.crItems.length+" questions de la section B, "+lv.total+" points au total. L'évaluation et le corrigé s'impriment séparément.");
+}
+function tLocalExamNoticeHtml(lv){
+  /* The on-screen note only: it is built into the session card,
+     never into the paper, so nothing here can print. Once the
+     teacher edits the assessment the dealt-count note retires
+     and the edited totals speak instead. */
+  if(typeof T!=="undefined"&&T&&T.edited)return '<p class="thinNote">'+L9("You edited this assessment: it now has "+lv.sr+" Section A marks and "+lv.cr+" Section B marks, "+lv.total+" marks in total. The assessment, the answer key and the totals all follow the edited set.",
+    "Tu as modifié cette évaluation : elle compte maintenant "+lv.sr+" points dans la section A et "+lv.cr+" points dans la section B, "+lv.total+" points au total. L'évaluation, le corrigé et les totaux suivent tous l'ensemble modifié.")+"</p>";
+  var n=(typeof examState!=="undefined"&&examState)?examState.countsNote:"";
+  return n?'<p class="thinNote" id="localAssessmentNote">'+n+"</p>":"";
+}
+function tLocalRefuse(msg){
+  $("session").innerHTML='<div class="card"><p>'+msg+"</p></div>";
+  var sb=$("session");if(sb&&sb.scrollIntoView)sb.scrollIntoView({behavior:scrollBehavior()});
+}
+function startLocalAssessment(){
+  tRestoreTitle();
+  stopExamTimer();
+  var s=settings();
+  sessionSeed="";
+  state.testSel=null;s.testSel=null;
+  if(!s.units.length){tLocalRefuse(L9("Choose at least one unit above, then make the assessment again.","Choisis au moins une unité ci-dessus, puis refais l'évaluation."));return;}
+  var want={mc:s.mcCount,num:s.ncNum,text:s.ncWr};
+  if(want.mc+want.num+want.text<1){tLocalRefuse(L9("Set the Multiple choice, Numeric and Written counts to at least one question in total, then make the assessment again.","Règle les nombres de questions à choix multiple, numériques et à réponse écrite à au moins une question au total, puis refais l'évaluation."));return;}
+  var choicesOff=!s.bimodal;
+  BIMODAL_OFF=choicesOff;
+  var cap=s.finalCap?"final":s.midCap;
+  var pool=poolFor(s.units,s.inds,cap).filter(function(e){return !e.enrich&&!e.noCompose;});
+  if(!pkIncluded())pool=pool.filter(function(e){return !isPK(e);});
+  if(typeof cptOnlyActive==="function"&&cptOnlyActive())pool=pool.filter(function(e){return !!e.cpt;});
+  if(!pool.length){tLocalRefuse(L9("No questions match that selection. Add a unit or clear the indicator filter, then make the assessment again.","Aucune question ne correspond à cette sélection. Ajoute une unité ou efface le filtre des indicateurs, puis refais l'évaluation."));return;}
+  var salt=tSalt(),avoid={},used={},covered={};
+  var dealt={mc:[],num:[],text:[]},report={};
+  ["mc","num","text"].forEach(function(type){
+    var eligible=pool.filter(function(e){return !used[e.id]&&tLocalEligible(e,type,choicesOff);});
+    var n=Math.min(want[type],eligible.length);
+    /* Preference order for this type: indicator floors first,
+       then the level mix, then the rest of the eligible pool as
+       stand-ins, so a freeze that cannot deal the type asked
+       for costs a stand-in, never a slot the pool could fill. */
+    var shuffled=shuffle(eligible),chosen=[],inChosen={};
+    var chosenInds={};
+    var take=function(e){if(e&&!inChosen[e.id]&&chosen.length<n){chosen.push(e);inChosen[e.id]=1;(e.indicators||[]).forEach(function(c){chosenInds[c]=1;});}};
+    (s.inds||[]).forEach(function(c){
+      if(covered[c]||chosenInds[c]||chosen.length>=n)return;
+      for(var i=0;i<shuffled.length;i++){
+        if(!inChosen[shuffled[i].id]&&(shuffled[i].indicators||[]).indexOf(c)>=0){take(shuffled[i]);break;}
+      }
+    });
+    var targets=levelTargets(n,s.mix||[20,70,10]);
+    [1,2,3].forEach(function(lv){
+      shuffled.forEach(function(e){
+        if(e.level!==lv)return;
+        var have=chosen.filter(function(x){return x.level===lv;}).length;
+        if(have<targets[lv-1])take(e);
+      });
+    });
+    shuffled.forEach(function(e){take(e);});
+    var queue=chosen.concat(shuffled.filter(function(e){return !inChosen[e.id];}));
+    var dropped=0;
+    for(var qi=0;qi<queue.length&&dealt[type].length<n;qi++){
+      var e=queue[qi];
+      if(used[e.id])continue;
+      var q=null;
+      try{q=tFreezeSlot(e,type,avoid,salt);}catch(err){q=null;}
+      if(!q||q.type!==type||!q._entry||q._entry.id!==e.id){dropped++;continue;}
+      used[e.id]=1;
+      (e.indicators||[]).forEach(function(c){covered[c]=1;});
+      dealt[type].push(q);
+    }
+    report[type]={asked:want[type],got:dealt[type].length,pool:eligible.length,dropped:dropped};
+  });
+  if(!dealt.mc.length&&!dealt.num.length&&!dealt.text.length){
+    tLocalRefuse(L9("No questions of the types you asked for are in that selection. Change the counts, add a unit or clear the indicator filter, then make the assessment again.",
+      "Aucune question des types demandés ne se trouve dans cette sélection. Change les nombres, ajoute une unité ou efface le filtre des indicateurs, puis refais l'évaluation."));
+    return;
+  }
+  var defaulted=0;
+  var crItem=function(q){
+    var m=(typeof CR_MARKS!=="undefined")?CR_MARKS[q._entry.id]:undefined;
+    if(m===undefined){defaulted++;m=2;}
+    return {q:q,marks:m};
+  };
+  var srItems=dealt.mc.map(function(q){return {q:q,marks:1};});
+  var crItems=dealt.num.concat(dealt.text).map(crItem);
+  if(s.order==="random"){srItems=shuffle(srItems);crItems=shuffle(crItems);}
+  else{
+    var byUnit=function(a,b){return a.q._entry.unit-b.q._entry.unit;};
+    srItems.sort(byUnit);crItems.sort(byUnit);
+  }
+  var single=s.units.length===1;
+  var ex={srItems:srItems,crItems:crItems,single:single,short:false,levelsTgt:null,crL3Win:null};
+  ex.srMarks=srItems.length;
+  ex.crMarks=crItems.reduce(function(a,it){return a+it.marks;},0);
+  ex.l3Marks=crItems.filter(function(it){return it.q._entry.level===3;}).reduce(function(a,it){return a+it.marks;},0);
+  ex.total=ex.srMarks+ex.crMarks;
+  var labels={mc:L9("multiple choice","choix multiple"),num:L9("numeric","numérique"),text:L9("written","à réponse écrite")};
+  var notes=[];
+  ["mc","num","text"].forEach(function(type){
+    var r=report[type];
+    if(r.got>=r.asked)return;
+    notes.push(L9("You asked for "+r.asked+" "+labels[type]+" questions and the assessment has "+r.got+": this selection holds "+r.pool+" different "+labels[type]+" questions that were still free when that count was dealt"+(r.dropped?(", and "+r.dropped+" of them could not be dealt in that form"):"")+".",
+      "Tu as demandé "+r.asked+" questions "+labels[type]+" et l'évaluation en compte "+r.got+" : cette sélection contient "+r.pool+" questions "+labels[type]+" différentes qui étaient encore libres quand ce nombre a été composé"+(r.dropped?(", et "+r.dropped+" d'entre elles n'ont pas pu être composées sous cette forme"):"")+"."));
+  });
+  if(notes.length)notes.push(L9("Nothing was repeated and no other type was substituted. To get closer to your counts, add a unit, clear the indicator filter, or change the counts.",
+    "Rien n'a été répété et aucun autre type n'a été substitué. Pour te rapprocher de tes nombres, ajoute une unité, efface le filtre des indicateurs ou change les nombres."));
+  if(defaulted)notes.push(L9("The bank gives no marks for "+defaulted+" of the Section B questions, so "+(defaulted===1?"it carries 2 marks":"they carry 2 marks each")+".",
+    "La banque ne donne pas de points pour "+defaulted+" des questions de la section B, alors elles valent 2 points chacune."));
+  var wsCrF=(typeof s.wsCr==="number"&&!isNaN(s.wsCr))?s.wsCr:2.3;
+  var scope=single?(L9("Unit ","Unité ")+s.units[0]+" · "+UNITS[s.units[0]]):s.units.map(function(u){return L9("Unit ","Unité ")+u;}).join(", ");
+  var title=(window.__COURSE?window.__COURSE.shortName:"Course")+L9(": Assessment"," : Évaluation");
+  wordName=(window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Assessment.docx"," - Évaluation.docx");
+  T=null;
+  examState={ex:ex,s:s,single:single,wsCrF:wsCrF,scope:scope,title:title,t0:Date.now(),testScope:null,
+    countsBuilt:{mc:report.mc,num:report.num,text:report.text,choicesOff:choicesOff,defaultedMarks:defaulted},
+    countsNote:notes.join(" ")};
+  if(TEACHER){
+    T={view:"exam",salt:salt,scope:{units:s.units.slice(),inds:s.inds.slice(),includePK:pkIncluded(),examCap:cap,test:null},edited:false,textEdited:false,picker:null};
+  }
+  tPrintFreezeStart("exam");
+  renderExam();
+  var sb2=$("session");if(sb2)sb2.scrollIntoView({behavior:scrollBehavior()});
 }
 function tLinkCodeFor(url){
   if(tNoMint())return "";
@@ -5780,13 +6094,13 @@ function advSetCapture(){
       });
     }
     else if(view==="sheet"){
-      P.items=sheetState.items.map(advQSer);P.s=sheetState.s;P.thin=!!sheetState.thin;P.sepAns=!!sheetState.sepAnsSheet;
+      P.items=sheetState.items.map(advQSer);P.s=sheetState.s;P.thin=!!sheetState.thin;P.sepAns=mcAnswerSheetOn(sheetState);P.bsVars=(typeof sheetState.bsVars==="number")?sheetState.bsVars:undefined;
     }
     else{
       var ex=examState.ex;
       P.sr=ex.srItems.map(function(it){return {q:advQSer(it.q),marks:it.marks};});
       P.cr=ex.crItems.map(function(it){return {q:advQSer(it.q),marks:it.marks};});
-      P.single=!!examState.single;P.wsCrF=examState.wsCrF;P.scope=examState.scope;P.title=examState.title;P.sepAns=!!examState.sepAnsSheet;
+      P.single=!!examState.single;P.wsCrF=examState.wsCrF;P.scope=examState.scope;P.title=examState.title;P.sepAns=mcAnswerSheetOn(examState);P.bsVars=(typeof examState.bsVars==="number")?examState.bsVars:undefined;
       P.s=examState.s;P.short=!!ex.short;P.elapsed=Date.now()-(examState.t0||Date.now());
     }
     sessionStorage.setItem("advSet",JSON.stringify(P));
@@ -5844,7 +6158,7 @@ function advSetRestore(){
     if(!items3.length)return false;
     try{sessionStorage.removeItem("advSet");}catch(e){}
     stopExamTimer();
-    sheetState={items:items3,s:P.s||s,thin:!!P.thin,sepAnsSheet:!!P.sepAns};
+    sheetState={items:items3,s:P.s||s,thin:!!P.thin,sepAnsSheet:(typeof P.sepAns==="boolean"?P.sepAns:undefined),bsVars:(typeof P.bsVars==="number"?P.bsVars:undefined)};
     T=null;
     if(TEACHER){T=advTCtx("sheet",P,sheetState.s);sheetState.items.forEach(advAdopt);}
     renderSheet();
@@ -5858,7 +6172,7 @@ function advSetRestore(){
     stopExamTimer();
     var exO={srItems:sr,crItems:cr,single:!!P.single,short:!!P.short};
     var lv=examLive(exO);exO.srMarks=lv.sr;exO.crMarks=lv.cr;exO.l3Marks=lv.l3;exO.total=lv.total;
-    examState={ex:exO,s:P.s||s,single:!!P.single,wsCrF:(typeof P.wsCrF==="number")?P.wsCrF:2.3,scope:P.scope||"",title:P.title||"",sepAnsSheet:!!P.sepAns,t0:Date.now()-(P.elapsed||0)};
+    examState={ex:exO,s:P.s||s,single:!!P.single,wsCrF:(typeof P.wsCrF==="number")?P.wsCrF:2.3,scope:P.scope||"",title:P.title||"",sepAnsSheet:(typeof P.sepAns==="boolean"?P.sepAns:undefined),bsVars:(typeof P.bsVars==="number"?P.bsVars:undefined),t0:Date.now()-(P.elapsed||0)};
     wordName=examState.single?((window.__COURSE?window.__COURSE.shortName:"Course")+" Practice Test.docx"):((window.__COURSE?window.__COURSE.shortName:"Course")+" Practice Exam.docx");
     T=null;
     if(TEACHER){T=advTCtx("exam",P,examState.s);sr.concat(cr).forEach(function(it){advAdopt(it.q);});}
@@ -5953,7 +6267,7 @@ function resumeCaptureExam(){
   var ex=examState.ex;
   return {sr:ex.srItems.map(function(it){return {q:advQSer(it.q),marks:it.marks};}),
     cr:ex.crItems.map(function(it){return {q:advQSer(it.q),marks:it.marks};}),
-    single:!!examState.single,wsCrF:examState.wsCrF,scope:examState.scope,title:examState.title,sepAns:!!examState.sepAnsSheet,
+    single:!!examState.single,wsCrF:examState.wsCrF,scope:examState.scope,title:examState.title,sepAns:mcAnswerSheetOn(examState),bsVars:(typeof examState.bsVars==="number")?examState.bsVars:undefined,
     s:examState.s,short:!!ex.short,elapsed:Date.now()-(examState.t0||Date.now())};
 }
 function resumeSaveNow(){
@@ -6033,7 +6347,7 @@ function resumeRebuildExam(save){
   stopExamTimer();
   var exO={srItems:sr,crItems:cr,single:!!b.single,short:!!b.short};
   var lv=examLive(exO);exO.srMarks=lv.sr;exO.crMarks=lv.cr;exO.l3Marks=lv.l3;exO.total=lv.total;
-  examState={ex:exO,s:b.s||settings(),single:!!b.single,wsCrF:(typeof b.wsCrF==="number")?b.wsCrF:2.3,scope:b.scope||"",title:b.title||"",sepAnsSheet:!!b.sepAns,t0:Date.now()-((b.elapsed)||0)};
+  examState={ex:exO,s:b.s||settings(),single:!!b.single,wsCrF:(typeof b.wsCrF==="number")?b.wsCrF:2.3,scope:b.scope||"",title:b.title||"",sepAnsSheet:(typeof b.sepAns==="boolean"?b.sepAns:undefined),bsVars:(typeof b.bsVars==="number")?b.bsVars:undefined,t0:Date.now()-((b.elapsed)||0)};
   wordName=examState.single?((window.__COURSE?window.__COURSE.shortName:"Course")+" Practice Test.docx"):((window.__COURSE?window.__COURSE.shortName:"Course")+" Practice Exam.docx");
   T=null;
   if(TEACHER){T=advTCtx("exam",{T:null},examState.s);sr.concat(cr).forEach(function(it){advAdopt(it.q);});}
@@ -6112,7 +6426,10 @@ if(window.__COURSE){
   window.addEventListener("beforeunload",function(){resumeSaveNow();});
 }
 function tRebuildFromURL(){
-  var set=new URLSearchParams(window.__QPAYLOAD||location.search).get("set");if(!set)return false;
+  var _qp=new URLSearchParams(window.__QPAYLOAD||location.search);
+  var set=_qp.get("set");if(!set)return false;
+  var _ans=(window.__LOCAL_COURSE&&_qp.get("ans")!==null)?(_qp.get("ans")!=="0"):undefined;
+  var _bsv=(window.__LOCAL_COURSE&&_qp.get("bsv")!==null)?tBsClamp(_qp.get("bsv")):undefined;
   var parts=set.split(":");if(parts.length<3)return false;
   var vtag=parts[0],salt=parts[1],body=parts.slice(2).join(":");
   var view=vtag.charAt(0),edited=vtag.indexOf("*")>=0;
@@ -6148,7 +6465,7 @@ function tRebuildFromURL(){
     exO.l3Marks=crItems.filter(function(it){return it.q._entry.level===3;}).reduce(function(a,it){return a+it.marks;},0);
     exO.total=exO.srMarks+exO.crMarks;
     T=null;
-    examState={ex:exO,s:s,single:single,wsCrF:wsCrF,scope:scope,title:title,t0:Date.now()};
+    examState={ex:exO,s:s,single:single,wsCrF:wsCrF,scope:scope,title:title,sepAnsSheet:_ans,bsVars:_bsv,t0:Date.now()};
     if(TEACHER){var anyPK=srItems.concat(crItems).some(function(it){return isPK(it.q._entry);});
       T={view:"exam",salt:salt,scope:{units:s.units.slice(),inds:s.inds.slice(),includePK:anyPK,examCap:scopeCap(s.units||[])},edited:edited,textEdited:false,picker:null};}
     if(!TEACHER&&SHUFFLE_OPTS){srItems.forEach(function(it){it.q=shufQ(it.q);});crItems.forEach(function(it){it.q=shufQ(it.q);});}
@@ -6162,7 +6479,7 @@ function tRebuildFromURL(){
     if(!items3.length)return false;
     wordName=(window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Practice Sheet.docx"," - Feuille de pratique.docx");
     T=null;
-    sheetState={items:items3,s:s,thin:false};
+    sheetState={items:items3,s:s,thin:false,sepAnsSheet:_ans,bsVars:_bsv};
     if(TEACHER)T={view:"sheet",salt:salt,scope:{units:s.units.slice(),inds:s.inds.slice(),midCap:!!s.midCap,finalCap:!!s.finalCap},edited:edited,textEdited:false,picker:null};
     if(!TEACHER&&SHUFFLE_OPTS)sheetState.items=sheetState.items.map(shufQ);
     renderSheet();
@@ -6319,19 +6636,20 @@ function tExamPanelHtml(){
     return '<li><b>'+(section==="sr"?"A":"B")+(i+1)+".</b> Unit "+e.unit+" \u00B7 "+e.indicators.join(", ")+" \u00B7 Level "+e.level+(section==="cr"?(" \u00B7 "+it.marks+" marks"):"")+' <span class="tid">'+e.id+'</span><div class="tbtns"><button type="button" class="alt" data-tnew="'+section+":"+i+'"'+(av.nn?"":" disabled")+'>New numbers</button><button type="button" class="alt" data-tver="'+section+":"+i+'"'+(av.ver?"":" disabled")+'>Another version</button><button type="button" class="alt" data-tswap="'+section+":"+i+'">Replace (random)</button><button type="button" class="alt" data-tpick="'+section+":"+i+'">Pick from bank</button><button type="button" class="alt" data-trem="'+section+":"+i+'">Remove</button>'+tFlipHtml(section,it,i)+'</div><div class="tbtns">'+tMoveHtml(section+":"+i,i,section==="sr"?ex.srItems.length:ex.crItems.length)+'</div>'+tQPromptHtml(q)+'<span class="hint tqstatus" data-tqstatus="'+section+":"+i+'" role="status"></span></li>';
   }
   return '<div class="tpanel" id="tExamPanel"><b>Teacher tools: edit this paper</b>'
-   +'<p class="hint">Changes update the paper, the answer key and the totals at once. These controls and the free text editor (Edit the exam) are alternatives: once free text editing is on, the question controls, set links and the Brightspace download pause for this paper, because they work from the question set rather than edited text. Print, Word and Copy below always use the paper exactly as shown.</p>'
+   +(window.__LOCAL_COURSE?'<p class="hint">Changes update the assessment, the answer key and the totals at once. These controls and the free text editor (Edit the assessment) are alternatives: once free text editing is on, the question controls and the Brightspace download pause for this assessment, because they work from the question set rather than edited text. Print and Word below always use the assessment exactly as shown.</p>':'<p class="hint">Changes update the paper, the answer key and the totals at once. These controls and the free text editor (Edit the exam) are alternatives: once free text editing is on, the question controls, set links and the Brightspace download pause for this paper, because they work from the question set rather than edited text. Print, Word and Copy below always use the paper exactly as shown.</p>')
    +'<p class="hint" id="tPanelNote" hidden>Free text editing is on for this paper, so the question controls are paused. Make a new paper to use them again.</p>'
-   +(window.__LOCAL_COURSE?'<p class="hint"><label><input type="checkbox" id="tSepAnsChk"'+(examState.sepAnsSheet?" checked":"")+'> '+L9("Multiple choice answers on an answer sheet at the end of Section A","Réponses aux questions à choix multiple sur une feuille de réponses à la fin de la section A")+'</label></p>':"")
+   +(window.__LOCAL_COURSE?'<p class="hint"><label><input type="checkbox" id="tSepAnsChk"'+(mcAnswerSheetOn(examState)?" checked":"")+'> '+L9("Multiple choice answers on an answer sheet at the end of Section A","Réponses aux questions à choix multiple sur une feuille de réponses à la fin de la section A")+'</label></p>':"")
    +'<div><b>Section A: selected response</b> <button type="button" class="alt" id="tAddSrBtn">Add question</button><button type="button" class="alt" id="tAddSrBankBtn">Add from bank</button></div>'
    +'<ol class="tlist">'+ex.srItems.map(function(it,i){return row("sr",it,i);}).join("")+"</ol>"
    +'<div><b>Section B: constructed response</b> <button type="button" class="alt" id="tAddCrBtn">Add question</button><button type="button" class="alt" id="tAddCrBankBtn">Add from bank</button></div>'
    +'<ol class="tlist">'+ex.crItems.map(function(it,i){return row("cr",it,i);}).join("")+"</ol>"
-   +'<div>'+(window.__LOCAL_COURSE?'':'<button type="button" class="alt" id="tCopyStudentBtn">Copy link for students</button><button type="button" class="alt" id="tCopyTeacherBtn">Copy teacher link (teacher only)</button>')+'<button type="button" class="alt" id="tBsBtn">Download for Brightspace</button>'+tShufSelHtml()+tScafSelHtml()+' <span class="hint" id="tExamStatus" role="status"></span></div>'
+   +'<div>'+(window.__LOCAL_COURSE?'':'<button type="button" class="alt" id="tCopyStudentBtn">Copy link for students</button><button type="button" class="alt" id="tCopyTeacherBtn">Copy teacher link (teacher only)</button>')+'<button type="button" class="alt" id="tBsBtn">Download for Brightspace</button>'+tBsVarsHtml("tBsVarSel",examState)+tShufSelHtml()+tScafSelHtml()+' <span class="hint" id="tExamStatus" role="status"></span></div>'
    +'<div id="tPicker" hidden></div></div>';
 }
 function tPanelPause(panelId){
   var p=$(panelId);if(!p)return;
   Array.prototype.forEach.call(p.querySelectorAll("button"),function(b){b.disabled=true;});
+  if(window.__LOCAL_COURSE)Array.prototype.forEach.call(p.querySelectorAll("select,input"),function(b){b.disabled=true;});
   var n=$("tPanelNote");if(n)n.hidden=false;
 }
 function tWireExam(){
@@ -6354,9 +6672,17 @@ function tWireExam(){
   var a4=$("tAddCrBankBtn");if(a4)a4.addEventListener("click",function(){tAddExam("cr",true);});
   var cs=$("tCopyStudentBtn");if(cs)cs.addEventListener("click",function(){tCopyLink(false,$("tExamStatus"));});
   var ct=$("tCopyTeacherBtn");if(ct)ct.addEventListener("click",function(){tCopyLink(true,$("tExamStatus"));});
+  tBsWireVars("tBsVarSel",examState);
   var bs=$("tBsBtn");if(bs)bs.addEventListener("click",function(){
-    var items=examState.ex.srItems.map(function(it){return it.q;}).concat(examState.ex.crItems.map(function(it){return it.q;}));
-    exportBrightspace(items,$("tExamStatus"));});
+    /* Local, Dec 10, 2026: the paper marks travel with each
+       question (Section A at 1, Section B at its own marks,
+       numeric included) and the variants choice is passed
+       explicitly. Hosted, the plain questions and no count,
+       exactly as before. */
+    var items=window.__LOCAL_COURSE
+      ?examState.ex.srItems.map(function(it){return {q:it.q,marks:1};}).concat(examState.ex.crItems.map(function(it){return {q:it.q,marks:it.marks};}))
+      :examState.ex.srItems.map(function(it){return it.q;}).concat(examState.ex.crItems.map(function(it){return it.q;}));
+    exportBrightspace(items,$("tExamStatus"),window.__LOCAL_COURSE?tBsVarsOf(examState):undefined);});
   var sa=$("tSepAnsChk");if(sa)sa.addEventListener("change",function(){examState.sepAnsSheet=!!sa.checked;renderExam();});
   if(T.textEdited)tPanelPause("tExamPanel");
 }
@@ -6373,16 +6699,17 @@ function tOpExam(section,op,i,entryId,pickedQ){
   }
   if(op==="flip"){
     var dir=tFlipDir(section,it);if(!dir)return;
+    var _flipTo=null;
     if(dir==="off"){
       var sq=tStripSlot(it.q);if(sq===it.q)return;
       ex.srItems.splice(i,1);
-      ex.crItems.push({q:sq,marks:(typeof CR_MARKS!=="undefined"&&CR_MARKS[it.q._entry.id])||2});
+      ex.crItems.push({q:sq,marks:(typeof CR_MARKS!=="undefined"&&CR_MARKS[it.q._entry.id])||2});_flipTo="cr:"+(ex.crItems.length-1);
     }else{
       var mq=tUnstripSlot(it.q);if(!mq)return;
       ex.crItems.splice(i,1);
-      ex.srItems.push({q:mq,marks:1});
+      ex.srItems.push({q:mq,marks:1});_flipTo="sr:"+(ex.srItems.length-1);
     }
-    T.edited=true;renderExam();return;
+    T.edited=true;renderExam();if(window.__LOCAL_COURSE&&_flipTo)tReturnToPick(_flipTo);return;
   }
   var avoid=tAvoidAll(tExamAllQ());
   var wantType=section==="sr"?"mc":it.q.type;
@@ -6392,11 +6719,11 @@ function tOpExam(section,op,i,entryId,pickedQ){
     var cands=section==="sr"?tScopePool().filter(function(e){return e.id!==it.q._entry.id&&tCanMake(e,"mc");}):tCrPool().filter(function(e){return e.id!==it.q._entry.id;});
     if(!cands.length){renderExam();var st=$("tExamStatus");if(st)st.textContent="No other question is available in the current scope to swap in.";return;}
     var e2=pick(cands);
-    it.q=tFreezeSlot(e2,section==="sr"?"mc":null,avoid,T.salt);if(section==="cr")it.q=tStripSlot(it.q);
-    if(section==="cr")it.marks=CR_MARKS[e2.id];
+    it.q=tFreezeSlot(e2,section==="sr"?"mc":null,avoid,T.salt);if(section==="cr")it.q=tLocalCrSlot(it.q,avoid);
+    if(section==="cr")it.marks=tCrMarksFor(e2.id);
     T.edited=true;renderExam();return;
   }
-  if(op==="pick"){var e3=tEntryById(entryId);if(!e3)return;var useQ=(pickedQ&&pickedQ._entry===e3&&!avoid[canonQ(pickedQ)]&&(section!=="sr"||pickedQ.type==="mc"))?pickedQ:null;it.q=useQ?tAdoptPicked(e3,useQ,avoid):tFreezeSlot(e3,section==="sr"?"mc":null,avoid,T.salt);if(section==="cr")it.q=tStripSlot(it.q);if(section==="cr")it.marks=CR_MARKS[e3.id];T.edited=true;renderExam();return;}
+  if(op==="pick"){var e3=tEntryById(entryId);if(!e3)return;var useQ=(pickedQ&&pickedQ._entry===e3&&!avoid[canonQ(pickedQ)]&&(section!=="sr"||pickedQ.type==="mc"))?pickedQ:null;it.q=useQ?tAdoptPicked(e3,useQ,avoid):tFreezeSlot(e3,section==="sr"?"mc":null,avoid,T.salt);if(section==="cr")it.q=tLocalCrSlot(it.q,avoid);if(section==="cr")it.marks=tCrMarksFor(e3.id);T.edited=true;renderExam();return;}
 }
 function tPickExam(section,i){
   var pool=section==="sr"?tScopePool().filter(function(e){return probeType(e)==="mc";}):tCrPool();
@@ -6421,7 +6748,7 @@ function tAddExamEntry(section,id,pickedQ){
   var ex=examState.ex,avoid=tAvoidAll(tExamAllQ());
   var useQ=(pickedQ&&pickedQ._entry===e&&!avoid[canonQ(pickedQ)]&&(section!=="sr"||pickedQ.type==="mc"))?pickedQ:null;
   if(section==="sr")ex.srItems.push({q:useQ?tAdoptPicked(e,useQ,avoid):tFreezeSlot(e,"mc",avoid,T.salt),marks:1});
-  else{var _aq=useQ?tAdoptPicked(e,useQ,avoid):tFreezeSlot(e,null,avoid,T.salt);ex.crItems.push({q:tStripSlot(_aq),marks:CR_MARKS[e.id]});}
+  else{var _aq=useQ?tAdoptPicked(e,useQ,avoid):tFreezeSlot(e,null,avoid,T.salt);ex.crItems.push({q:tLocalCrSlot(_aq,avoid),marks:tCrMarksFor(e.id)});}
   T.edited=true;renderExam();
 }
 /* ---- practice sheet ---- */
@@ -6430,11 +6757,11 @@ function tSheetPanelHtml(){
   function row(q,i){var e=q._entry;var av=tBtnAvail(e,q);
     return '<li><b>'+(i+1)+'.</b> '+(q.type==="mc"?"Multiple choice":"Constructed response")+" \u00B7 Unit "+e.unit+" \u00B7 "+e.indicators.join(", ")+" \u00B7 Level "+e.level+' <span class="tid">'+e.id+'</span><div class="tbtns"><button type="button" class="alt" data-tnew="'+i+'"'+(av.nn?"":" disabled")+'>New numbers</button><button type="button" class="alt" data-tver="'+i+'"'+(av.ver?"":" disabled")+'>Another version</button><button type="button" class="alt" data-tswap="'+i+'">Replace (random)</button><button type="button" class="alt" data-tpick="'+i+'">Pick from bank</button><button type="button" class="alt" data-trem="'+i+'">Remove</button></div><div class="tbtns">'+tMoveHtml(i,i,sheetState.items.length)+'</div>'+tQPromptHtml(q)+'<span class="hint tqstatus" data-tqstatus="'+i+'" role="status"></span></li>';}
   return '<div class="tpanel" id="tSheetPanel"><b>Teacher tools: edit this sheet</b>'
-   +'<p class="hint">Changes update the sheet and its answer key at once. These controls and the free text editor (Edit the sheet) are alternatives: once free text editing is on, the question controls and set links pause for this sheet, because they work from the question set rather than edited text. Print, Word and Copy below always use the sheet exactly as shown.</p>'
+   +(window.__LOCAL_COURSE?'<p class="hint">Changes update the sheet and its answer key at once. These controls and the free text editor (Edit the sheet) are alternatives: once free text editing is on, the question controls pause for this sheet, because they work from the question set rather than edited text. Print and Word below always use the sheet exactly as shown.</p>':'<p class="hint">Changes update the sheet and its answer key at once. These controls and the free text editor (Edit the sheet) are alternatives: once free text editing is on, the question controls and set links pause for this sheet, because they work from the question set rather than edited text. Print, Word and Copy below always use the sheet exactly as shown.</p>')
    +'<p class="hint" id="tPanelNote" hidden>Free text editing is on for this sheet, so the question controls are paused. Make a new sheet to use them again.</p>'
-   +(window.__LOCAL_COURSE?'<p class="hint"><label><input type="checkbox" id="tSheetSepAnsChk"'+(sheetState.sepAnsSheet?" checked":"")+'> '+L9("Multiple choice answers on an answer sheet at the end of Section A","Réponses aux questions à choix multiple sur une feuille de réponses à la fin de la section A")+'</label></p>':"")
+   +(window.__LOCAL_COURSE?'<p class="hint"><label><input type="checkbox" id="tSheetSepAnsChk"'+(mcAnswerSheetOn(sheetState)?" checked":"")+'> '+L9("Multiple choice answers on an answer sheet at the end of Section A","Réponses aux questions à choix multiple sur une feuille de réponses à la fin de la section A")+'</label></p>':"")
    +'<ol class="tlist">'+sheetState.items.map(row).join("")+"</ol>"
-   +'<div><button type="button" class="alt" id="tAddBtn">Add question</button><button type="button" class="alt" id="tAddBankBtn">Add from bank</button>'+(window.__LOCAL_COURSE?'':'<button type="button" class="alt" id="tCopyStudentBtn">Copy link for students</button><button type="button" class="alt" id="tCopyTeacherBtn">Copy teacher link (teacher only)</button>')+''+tShufSelHtml()+tScafSelHtml()+(window.__LOCAL_COURSE?'<button type="button" class="alt" id="tSheetBsBtn">Download for Brightspace</button> ':'')+' <span class="hint" id="tSheetStatus" role="status"></span></div>'
+   +'<div><button type="button" class="alt" id="tAddBtn">Add question</button><button type="button" class="alt" id="tAddBankBtn">Add from bank</button>'+(window.__LOCAL_COURSE?'':'<button type="button" class="alt" id="tCopyStudentBtn">Copy link for students</button><button type="button" class="alt" id="tCopyTeacherBtn">Copy teacher link (teacher only)</button>')+''+tShufSelHtml()+tScafSelHtml()+(window.__LOCAL_COURSE?'<button type="button" class="alt" id="tSheetBsBtn">Download for Brightspace</button>'+tBsVarsHtml("tSheetBsVarSel",sheetState)+' ':'')+' <span class="hint" id="tSheetStatus" role="status"></span></div>'
    +'<div id="tPicker" hidden></div></div>';
 }
 function tSheetStatus(m){var st=$("tSheetStatus");if(st)st.textContent=m;}
@@ -6454,7 +6781,8 @@ function tWireSheet(){
   var abb=$("tAddBankBtn");if(abb)abb.addEventListener("click",function(){tAddSheet(true);});
   var cs=$("tCopyStudentBtn");if(cs)cs.addEventListener("click",function(){tCopyLink(false,$("tSheetStatus"));});
   var ct=$("tCopyTeacherBtn");if(ct)ct.addEventListener("click",function(){tCopyLink(true,$("tSheetStatus"));});
-  var sb=$("tSheetBsBtn");if(sb)sb.addEventListener("click",function(){exportBrightspace(sheetState.items,$("tSheetStatus"));});
+  tBsWireVars("tSheetBsVarSel",sheetState);
+  var sb=$("tSheetBsBtn");if(sb)sb.addEventListener("click",function(){exportBrightspace(sheetState.items,$("tSheetStatus"),tBsVarsOf(sheetState));});
   var sa2=$("tSheetSepAnsChk");if(sa2)sa2.addEventListener("change",function(){sheetState.sepAnsSheet=!!sa2.checked;renderSheet();});
   if(T.textEdited)tPanelPause("tSheetPanel");
 }
@@ -8417,14 +8745,23 @@ function specsTableHtml(ex){
    end-of-Section-A block modelled on Jason's Math 1201
    Test 2 sample. entries are {q,no} pairs taken from the
    rendered item list, so the blank numbers are the paper's
-   own numbers. Name line only, no Date, no document title:
-   the title stays in the paper's main header. */
-function mcAnswerSheetOn(state){return !!(window.__LOCAL_COURSE&&state&&state.sepAnsSheet);}
+   own numbers. Name and Date since Dec 10, 2026, no document
+   title: the title stays in the paper's main header. */
+function mcAnswerSheetOn(state){
+  /* Default on in local mode (Jason, Dec 10, 2026): the Section A
+     answer section is the sample's letter-blank block, where the
+     student writes the capital letter of the answer choice in the
+     space rather than circling one. Only an explicit false, the
+     teacher unticking the panel checkbox or an address carrying
+     ans=0, turns it off and brings back the circle-a-letter
+     record. Hosted papers never carry the block. */
+  return !!(window.__LOCAL_COURSE&&state&&state.sepAnsSheet!==false);
+}
 function mcAnswerBlock(entries){
   if(!entries||!entries.length)return "";
   var h='<div class="mcAnswerBlock"><h2 style="font-size:1.05rem;">'+L9("Section A: Answer Sheet","Section A : Feuille de réponses")+'</h2>';
-  h+='<div class="nameline"><div>'+L9("Name:","Nom :")+'<span></span></div></div>';
-  h+='<p style="font-size:.92rem;">'+L9("Place your answers from Section A in the following spaces.","Inscris tes réponses de la section A dans les espaces suivants.")+'</p>';
+  h+='<div class="nameline"><div>'+L9("Name:","Nom :")+'<span></span></div><div>'+L9("Date:","Date :")+'<span></span></div></div>';
+  h+='<p style="font-size:.92rem;"><b>'+L9("Place your answers from Section A in the following spaces. Write the capital letter of your answer choice in each space.","Inscris tes réponses de la section A dans les espaces suivants. Écris la lettre majuscule de ton choix de réponse dans chaque espace.")+'</b></p>';
   h+='<table class="mcAnsGrid"><tbody>';
   for(var r=0;r<entries.length;r+=5){h+='<tr>';for(var c=0;c<5;c++){var ix=r+c;if(ix>=entries.length){h+='<td></td>';continue;}h+='<td><b>'+entries[ix].no+'.</b> <span class="mcBlank">________</span></td>';}h+='</tr>';}
   return h+'</tbody></table></div>';
@@ -8432,55 +8769,57 @@ function mcAnswerBlock(entries){
 function renderExam(){
   stopExamTimer();
   var ex=examState.ex,s=examState.s,single=examState.single,wsCrF=examState.wsCrF,scope=examState.scope,title=examState.title;
+  if(window.__LOCAL_COURSE)title=(window.__COURSE?window.__COURSE.shortName:"Course")+L9(": Assessment"," : Évaluation");
   var lv=examLive(ex);
   var paper=tPrintCodeBlock("exam")+'<div class="sheetbrand"><img src="cdli-logo.svg" alt="CDLI"></div><div class="nameline"><div>'+L9("Name:","Nom :")+'<span></span></div><div>'+L9("Date:","Date :")+'<span></span></div></div>';
   paper+='<h1 style="font-size:1.3rem;">'+tRegDocTitle(examState,title)+'</h1><p>'+scope+' \u00B7 '+L9("Total marks: ","Total des points : ")+lv.total+'</p>';
   if(examState.testScope&&ex.short)paper+='<p style="font-size:.92rem;">'+testShortLine(ex)+'</p>';
-  paper+='<p style="font-size:.92rem;">'+(mcAnswerSheetOn(examState)&&ex.srItems.length?L9("Answer all questions. In Section A, complete each multiple choice item and place the appropriate answer in the spaces provided at the end of Section A. In Section B, show all workings in the space provided; marks are shown beside each question.","Réponds à toutes les questions. Dans la section A, réponds à chaque question à choix multiple et inscris la réponse appropriée dans les espaces fournis à la fin de la section A. Dans la section B, montre tout ton travail dans l'espace fourni; les points sont indiqués à côté de chaque question."):L9("Answer all questions. In Section A, choose the best answer for each question and record it on the answer record at the end of Section A. In Section B, show all workings in the space provided; marks are shown beside each question.","Réponds à toutes les questions. Dans la section A, choisis la meilleure réponse pour chaque question et inscris-la dans le relevé de réponses à la fin de la section A. Dans la section B, montre tout ton travail dans l'espace fourni; les points sont indiqués à côté de chaque question."))+'</p>';
+  paper+='<p style="font-size:.92rem;">'+(window.__LOCAL_COURSE?tLocalExamInstructions(ex):(mcAnswerSheetOn(examState)&&ex.srItems.length?L9("Answer all questions. In Section A, complete each multiple choice item and place the appropriate answer in the spaces provided at the end of Section A. In Section B, show all workings in the space provided; marks are shown beside each question.","Réponds à toutes les questions. Dans la section A, réponds à chaque question à choix multiple et inscris la réponse appropriée dans les espaces fournis à la fin de la section A. Dans la section B, montre tout ton travail dans l'espace fourni; les points sont indiqués à côté de chaque question."):L9("Answer all questions. In Section A, choose the best answer for each question and record it on the answer record at the end of Section A. In Section B, show all workings in the space provided; marks are shown beside each question.","Réponds à toutes les questions. Dans la section A, choisis la meilleure réponse pour chaque question et inscris-la dans le relevé de réponses à la fin de la section A. Dans la section B, montre tout ton travail dans l'espace fourni; les points sont indiqués à côté de chaque question.")))+'</p>';
   var n=0;
-  paper+='<h2 style="font-size:1.05rem;">'+L9("Section A: Selected Response (","Section A : Réponses choisies (")+lv.sr+L9(" marks)"," points)")+'</h2>';
+  if(!window.__LOCAL_COURSE||ex.srItems.length)paper+='<h2 style="font-size:1.05rem;">'+L9("Section A: Selected Response (","Section A : Réponses choisies (")+lv.sr+L9(" marks)"," points)")+'</h2>';
   ex.srItems.forEach(function(it){n++;var q=it.q;
     paper+='<div class="pq"><div class="qline"><b>'+n+'.</b> <span class="prompt">'+stepHTML(q.prompt)+'</span></div>';
     if(q.figure)paper+='<div class="fig">'+q.figure+'</div>';
     if(q.type==="mc")paper+='<div class="opts">'+q.options.map(function(o,oi){return '<label style="display:block;margin:4px 0;"><b>'+"ABCD"[oi]+'.</b> '+o+'</label>';}).join("")+'</div>';
+    if(window.__LOCAL_COURSE&&q.type==="mc"&&s&&typeof s.wsMc==="number"&&s.wsMc>0)paper+=wsBox(Math.round((q._entry.level===3?170:120)*s.wsMc));
     paper+='</div>';});
-  paper+=(mcAnswerSheetOn(examState)?mcAnswerBlock(ex.srItems.map(function(it,ix){return {q:it.q,no:ix+1};})):'<h2 style="font-size:1.05rem;">'+L9("Answer record","Relevé de réponses")+'</h2><p style="font-size:.92rem;">'+L9("Circle one letter for each Section A question.","Encercle une lettre pour chaque question de la section A.")+'</p>'+recGrid(ex.srItems,false));
-  if(!mcAnswerSheetOn(examState)||ex.crItems.length)paper+='<h2 style="font-size:1.05rem;">'+L9("Section B: Constructed Response (","Section B : Réponses construites (")+lv.cr+L9(" marks)"," points)")+'</h2>';
-  if(!ex.crItems.length&&!mcAnswerSheetOn(examState))paper+='<p>'+L9("No constructed-response questions are available for this selection yet.","Aucune question à réponse construite n'est disponible pour cette sélection pour le moment.")+'</p>';
+  paper+=((window.__LOCAL_COURSE&&!ex.srItems.length)?"":(mcAnswerSheetOn(examState)?mcAnswerBlock(ex.srItems.map(function(it,ix){return {q:it.q,no:ix+1};})):'<h2 style="font-size:1.05rem;">'+L9("Answer record","Relevé de réponses")+'</h2><p style="font-size:.92rem;">'+L9("Circle one letter for each Section A question.","Encercle une lettre pour chaque question de la section A.")+'</p>'+recGrid(ex.srItems,false)));
+  if((!mcAnswerSheetOn(examState)||ex.crItems.length)&&(!window.__LOCAL_COURSE||ex.crItems.length))paper+='<h2 style="font-size:1.05rem;">'+L9("Section B: Constructed Response (","Section B : Réponses construites (")+lv.cr+L9(" marks)"," points)")+'</h2>';
+  if(!ex.crItems.length&&!mcAnswerSheetOn(examState)&&!window.__LOCAL_COURSE)paper+='<p>'+L9("No constructed-response questions are available for this selection yet.","Aucune question à réponse construite n'est disponible pour cette sélection pour le moment.")+'</p>';
   ex.crItems.forEach(function(it){n++;var q=it.q;
     paper+='<div class="pq"><div class="qline"><b>'+n+'.</b> <span style="font-size:.85rem;color:#555;">('+it.marks+L9(" marks)"," points)")+'</span> <span class="prompt">'+stepHTML(q.prompt)+'</span></div>';
     if(q.figure)paper+='<div class="fig">'+q.figure+'</div>';
     var h=Math.max(80,Math.round(it.marks*62*wsCrF));if(wsCrF>0)paper+=wsBox(h);
     paper+='</div>';});
-  paper+='<p style="font-size:.85rem;color:#555;">'+((T&&T.edited)?("This paper was edited from the blueprint: selected response "+lv.sr+" marks, constructed response "+lv.cr+" marks, of which Level 3 carries "+lv.l3+" marks."):(FR9?("Construit selon les tableaux de spécifications 2026-2027, aussi fidèlement que la banque de questions le permet : réponses choisies "+lv.sr+" points, réponses construites "+lv.cr+" points, dont le niveau 3 vaut "+lv.l3+" points."):("Built to the 2026-2027 tables of specifications as closely as the question bank allows: selected response "+lv.sr+" marks, constructed response "+lv.cr+" marks, of which Level 3 carries "+lv.l3+" marks.")))+'</p>';
-  var key='<div class="sheetbrand"><img src="cdli-logo.svg" alt="CDLI"></div><h1 style="font-size:1.3rem;">'+title+L9(": Answer Key"," : Corrigé")+'</h1><p>'+scope+' \u00B7 '+L9("Total marks: ","Total des points : ")+lv.total+'</p>';
-  key+='<h2 style="font-size:1.05rem;">'+L9("Section A answers","Réponses de la section A")+'</h2><p style="font-size:.92rem;">'+L9("The correct letter for each question, in the same layout as the answer record on the student paper.","La bonne lettre pour chaque question, dans la même disposition que le relevé de réponses sur la copie de l'élève.")+'</p>';
-  key+=recGrid(ex.srItems,true);
-  key+='<h2 style="font-size:1.05rem;">'+L9("Section B: worked solutions","Section B : solutions détaillées")+'</h2>';
+  paper+='<p style="font-size:.85rem;color:#555;">'+(window.__LOCAL_COURSE?L9("Section A: "+lv.sr+" marks. Section B: "+lv.cr+" marks. Total: "+lv.total+" marks.","Section A : "+lv.sr+" points. Section B : "+lv.cr+" points. Total : "+lv.total+" points."):((T&&T.edited)?("This paper was edited from the blueprint: selected response "+lv.sr+" marks, constructed response "+lv.cr+" marks, of which Level 3 carries "+lv.l3+" marks."):(FR9?("Construit selon les tableaux de spécifications 2026-2027, aussi fidèlement que la banque de questions le permet : réponses choisies "+lv.sr+" points, réponses construites "+lv.cr+" points, dont le niveau 3 vaut "+lv.l3+" points."):("Built to the 2026-2027 tables of specifications as closely as the question bank allows: selected response "+lv.sr+" marks, constructed response "+lv.cr+" marks, of which Level 3 carries "+lv.l3+" marks."))))+'</p>';
+  var key='<div class="sheetbrand"><img src="cdli-logo.svg" alt="CDLI"></div><h1 style="font-size:1.3rem;">'+(window.__LOCAL_COURSE?tRegDocTitle(examState,title):title)+L9(": Answer Key"," : Corrigé")+'</h1><p>'+scope+' \u00B7 '+L9("Total marks: ","Total des points : ")+lv.total+'</p>';
+  if(!window.__LOCAL_COURSE||ex.srItems.length)key+='<h2 style="font-size:1.05rem;">'+L9("Section A answers","Réponses de la section A")+'</h2><p style="font-size:.92rem;">'+(mcAnswerSheetOn(examState)?mcKeySentence():L9("The correct letter for each question, in the same layout as the answer record on the student paper.","La bonne lettre pour chaque question, dans la même disposition que le relevé de réponses sur la copie de l'élève."))+'</p>';
+  if(!window.__LOCAL_COURSE||ex.srItems.length)key+=mcAnswerSheetOn(examState)?mcKeyGrid(ex.srItems.map(function(it,ix){return {q:it.q,no:ix+1};})):recGrid(ex.srItems,true);
+  if(!window.__LOCAL_COURSE||ex.crItems.length)key+='<h2 style="font-size:1.05rem;">'+L9("Section B: worked solutions","Section B : solutions détaillées")+'</h2>';
   var m=ex.srItems.length;
   ex.crItems.forEach(function(it){m++;var q=it.q;var ans=keyAns(q);
     key+='<div class="solp"><p><b>'+m+'.</b> '+L9("Answer: ","Réponse : ")+'<b>'+ans+'</b> ('+it.marks+L9(" marks)"," points)")+'</p><div style="line-height:1.5;font-size:.92rem;">'+stepHTML(q.solution)+'</div></div>';});
-  key+='<h2 style="font-size:1.05rem;">'+L9("Appendix: Section A worked solutions","Annexe : solutions détaillées de la section A")+'</h2><div class="solAppendix">';
+  if(!window.__LOCAL_COURSE||ex.srItems.length)key+='<h2 style="font-size:1.05rem;">'+L9("Appendix: Section A worked solutions","Annexe : solutions détaillées de la section A")+'</h2><div class="solAppendix">';
   ex.srItems.forEach(function(it,ix){var q=it.q;key+='<div class="solp"><div class="qline"><b>'+(ix+1)+'.</b> <b>('+"ABCD"[q.correct]+')</b> '+stepHTML(q.solution)+'</div></div>';});
-  key+='</div>';
+  if(!window.__LOCAL_COURSE||ex.srItems.length)key+='</div>';
   paper+=specsTableHtml(ex);
   $("printArea").innerHTML=paper;
-  $("session").innerHTML='<div class="card"><p>'+(FR9?("Ton "+(single?"test de pratique":"examen de pratique")+" est prêt : "+ex.srItems.length+" questions à réponses choisies et "+ex.crItems.length+" questions à réponses construites, "+lv.total+" points au total. La copie d'examen et le corrigé s'impriment séparément."):("Your "+(single?"practice test":"practice exam")+" is ready: "+ex.srItems.length+" selected-response questions and "+ex.crItems.length+" constructed-response questions, "+lv.total+" marks in total. The exam paper and the answer key print separately."))+'</p>'
-    +((T&&T.edited)?'<p class="thinNote">You edited this paper: it now has '+lv.sr+' selected-response marks and '+lv.cr+' constructed-response marks, '+lv.total+' marks in total. The paper, the answer key and the totals all follow the edited set.</p>':((examState.testScope?ex.short:(ex.short||examShortNow(ex)))?'<p class="thinNote">'+(examState.testScope?testShortLine(ex):L9("Heads up: the bank could not fill every exam slot for this selection yet, so this paper runs short of the full blueprint.","Attention : la banque n'a pas encore pu remplir toutes les places de l'examen pour cette sélection, alors cette copie est plus courte que le plan complet."))+'</p>':""))
+  $("session").innerHTML='<div class="card"><p>'+(window.__LOCAL_COURSE?tLocalExamReady(ex,lv):(FR9?("Ton "+(single?"test de pratique":"examen de pratique")+" est prêt : "+ex.srItems.length+" questions à réponses choisies et "+ex.crItems.length+" questions à réponses construites, "+lv.total+" points au total. La copie d'examen et le corrigé s'impriment séparément."):("Your "+(single?"practice test":"practice exam")+" is ready: "+ex.srItems.length+" selected-response questions and "+ex.crItems.length+" constructed-response questions, "+lv.total+" marks in total. The exam paper and the answer key print separately.")))+'</p>'
+    +(window.__LOCAL_COURSE?tLocalExamNoticeHtml(lv):((T&&T.edited)?'<p class="thinNote">You edited this paper: it now has '+lv.sr+' selected-response marks and '+lv.cr+' constructed-response marks, '+lv.total+' marks in total. The paper, the answer key and the totals all follow the edited set.</p>':((examState.testScope?ex.short:(ex.short||examShortNow(ex)))?'<p class="thinNote">'+(examState.testScope?testShortLine(ex):L9("Heads up: the bank could not fill every exam slot for this selection yet, so this paper runs short of the full blueprint.","Attention : la banque n'a pas encore pu remplir toutes les places de l'examen pour cette sélection, alors cette copie est plus courte que le plan complet."))+'</p>':"")))
     +tExamPanelHtml()
-    +'<div class="row">'+(TEACHER?'<button type="button" id="editExamBtn">Edit the exam</button>':"")+'<button type="button" id="printPaperBtn">'+L9("Print the exam paper","Imprimer la copie d'examen")+'</button><button type="button" id="printKeyBtn" class="sec">'+L9("Print the answer key","Imprimer le corrigé")+'</button><button type="button" id="wordBtn" class="sec">'+L9("Download Word file","Télécharger le fichier Word")+'</button><button type="button" id="copyDocsBtn" class="sec">'+L9("Copy for Google Docs","Copier pour Google Docs")+'</button></div>'
-    +'<p class="hint" id="editHint" hidden>Editing is on: click any text in the exam below and type to change it, or delete a question you do not want. Drag the bar at the bottom of a Section B answer box to make that box taller or shorter. What you see is what prints and what copies.</p>'
+    +'<div class="row">'+(TEACHER?'<button type="button" id="editExamBtn">'+(window.__LOCAL_COURSE?"Edit the assessment":"Edit the exam")+'</button>':"")+'<button type="button" id="printPaperBtn">'+(window.__LOCAL_COURSE?L9("Print the assessment","Imprimer l'évaluation"):L9("Print the exam paper","Imprimer la copie d'examen"))+'</button><button type="button" id="printKeyBtn" class="sec">'+L9("Print the answer key","Imprimer le corrigé")+'</button><button type="button" id="wordBtn" class="sec">'+L9("Download Word file","Télécharger le fichier Word")+'</button>'+(window.__LOCAL_COURSE?"":'<button type="button" id="copyDocsBtn" class="sec">'+L9("Copy for Google Docs","Copier pour Google Docs")+'</button>')+'</div>'
+    +(window.__LOCAL_COURSE?'<p class="hint" id="editHint" hidden>Editing is on: click any text in the assessment below and type to change it, or delete a question you do not want. Drag the bar at the bottom of a Section B answer box to make that box taller or shorter. What you see is what prints.</p>':'<p class="hint" id="editHint" hidden>Editing is on: click any text in the exam below and type to change it, or delete a question you do not want. Drag the bar at the bottom of a Section B answer box to make that box taller or shorter. What you see is what prints and what copies.</p>')
     +'<p class="hint" id="copyStatus" role="status"></p>'
     +'<div class="sheetPrev" id="sheetPrev">'+paper+'<div class="keybreak">'+key+'</div></div></div>';
   typesetMath($("sheetPrev"));typesetMath($("printArea"));if($("tExamPanel"))typesetMath($("tExamPanel"));
   if(s.timer){var tc=document.createElement("div");tc.className="timerbar";tc.id="examTimer";var _card=$("session").querySelector(".card");if(_card)_card.insertBefore(tc,_card.firstChild);var _t0=examState.t0;var _tick=function(){var sec=Math.floor((Date.now()-_t0)/1000);var mm=Math.floor(sec/60),ss=sec%60;tc.textContent=FR9?("Temps écoulé : "+mm+":"+(ss<10?"0":"")+ss+"  \u00B7  "+((window.__COURSE&&window.__COURSE.timerNote)?("L'examen réel accorde "+window.__COURSE.timerNote+". Ce minuteur est seulement un guide."):"Ce minuteur est seulement un guide.")):("Time so far: "+mm+":"+(ss<10?"0":"")+ss+" \u00B7 "+((window.__COURSE&&window.__COURSE.timerNote)?("The real exam allows "+window.__COURSE.timerNote+". This timer is just a guide."):"This timer is just a guide.")+"");};_tick();window._examTimerInt=setInterval(_tick,1000);}
   if($("editExamBtn"))$("editExamBtn").addEventListener("click",function(){
     var prev=$("sheetPrev"),on=prev.getAttribute("contenteditable")==="true";
-    if(on){prev.removeAttribute("contenteditable");prev.classList.remove("editing");$("editExamBtn").textContent="Edit the exam";$("editHint").hidden=true;}
+    if(on){prev.removeAttribute("contenteditable");prev.classList.remove("editing");$("editExamBtn").textContent=window.__LOCAL_COURSE?"Edit the assessment":"Edit the exam";$("editHint").hidden=true;}
     else{prev.setAttribute("contenteditable","true");prev.classList.add("editing");$("editExamBtn").textContent="Done editing";$("editHint").hidden=false;setHandles(prev);prev.focus();if(T&&T.view==="exam"){T.textEdited=true;tPanelPause("tExamPanel");}}
   });
   $("wordBtn").addEventListener("click",function(){downloadWordFile($("copyStatus"));});
-  $("copyDocsBtn").addEventListener("click",function(){copyFrom($("sheetPrev"),"docs",$("copyStatus"));});
+  var _cdb=$("copyDocsBtn");if(_cdb)_cdb.addEventListener("click",function(){copyFrom($("sheetPrev"),"docs",$("copyStatus"));});
   $("printPaperBtn").addEventListener("click",function(){var pp=previewParts();if(pp){$("printArea").innerHTML=pp.paper;}else{$("printArea").innerHTML=paper;typesetMath($("printArea"));}window.print();});
   $("printKeyBtn").addEventListener("click",function(){var pp=previewParts();if(pp){$("printArea").innerHTML=pp.key;}else{$("printArea").innerHTML=key;typesetMath($("printArea"));}window.print();});
   tApplySetTitle(single?"test":"exam");
@@ -8532,8 +8871,8 @@ function renderSheet(){
   var renderItems=sepAnsSheet?mcItems.concat(crItems):res.items;
   var mcEntries=[];renderItems.forEach(function(q,ix){if(q.type==="mc")mcEntries.push({q:q,no:ix+1});});
   if(sepAnsSheet&&mcItems.length){
-    if(crItems.length)html+='<h2 style="font-size:1.05rem;">'+L9("Section A: Multiple Choice","Section A : Choix multiples")+'</h2>';
-    html+='<p style="font-size:.92rem;">'+L9("Complete each multiple choice item and place the appropriate answer in the spaces provided at the end of Section A.","Réponds à chaque question à choix multiple et inscris la réponse appropriée dans les espaces fournis à la fin de la section A.")+'</p>';
+    html+='<h2 style="font-size:1.05rem;">'+L9("Section A: Multiple Choice","Section A : Choix multiples")+'</h2>';
+    html+='<p style="font-size:.92rem;">'+L9("Complete each multiple choice item and write the capital letter of your answer choice in the spaces provided at the end of Section A.","Réponds à chaque question à choix multiple et écris la lettre majuscule de ton choix de réponse dans les espaces fournis à la fin de la section A.")+'</p>';
   }
   renderItems.forEach(function(q,i){
     if(sepAnsSheet&&mcItems.length&&crItems.length&&i===mcItems.length)html+=mcAnswerBlock(mcEntries)+'<h2 style="font-size:1.05rem;">'+L9("Section B: Constructed Response","Section B : Réponses construites")+'</h2>';
@@ -8547,7 +8886,8 @@ function renderSheet(){
   if(sepAnsSheet&&mcItems.length&&!crItems.length)html+=mcAnswerBlock(mcEntries);
   html+='<p style="font-size:.85rem;color:#555;">'+L9("Spotted a problem with a question on this sheet? Write down its unit and question number and let your teacher know.","Tu as repéré un problème dans une question de cette feuille ? Note son unité et son numéro de question et dis-le à ton enseignant.")+'</p>';
   if(s.wantKey){
-  html+='<div class="keybreak"><h1 style="font-size:1.3rem;">'+L9("Answer Key, with worked solutions","Corrigé, avec solutions détaillées")+'</h1>';
+  html+='<div class="keybreak"><h1 style="font-size:1.3rem;">'+(window.__LOCAL_COURSE?tRegDocTitle(sheetState,(window.__COURSE?window.__COURSE.shortName:"Course")+L9(": Practice Sheet"," : Feuille de pratique"))+L9(": Answer Key, with worked solutions"," : Corrigé, avec solutions détaillées"):L9("Answer Key, with worked solutions","Corrigé, avec solutions détaillées"))+'</h1>';
+  if(sepAnsSheet&&mcItems.length)html+='<h2 style="font-size:1.05rem;">'+L9("Section A answers","Réponses de la section A")+'</h2><p style="font-size:.92rem;">'+mcKeySentence()+'</p>'+mcKeyGrid(mcEntries);
   renderItems.forEach(function(q,i){
     var ans=keyAns(q);
     html+='<div class="solp"><p><b>'+(i+1)+'.</b> '+L9("Answer: ","Réponse : ")+'<b>'+(q.type==="mc"&&typeof q.correct==="number"?"("+"ABCD"[q.correct]+") ":"")+ans+'</b></p><div style="line-height:1.5;font-size:.92rem;">'+stepHTML(q.solution)+'</div></div>';
@@ -8558,7 +8898,7 @@ function renderSheet(){
   $("session").innerHTML='<div class="card"><p>'+(FR9?("Ta feuille de pratique est prête ("+res.items.length+" questions"+(s.wantKey?", avec le corrigé sur ses propres pages à la fin":"")+"). Elle est montrée ci-dessous, exactement comme elle s'imprimera."):("Your practice sheet is ready ("+res.items.length+" questions"+(s.wantKey?", with the answer key on its own pages at the end":"")+"). It is shown below, exactly as it will print."))+'</p>'
     +(res.thin?'<p class="thinNote">'+L9("Heads up: the question bank is still thin for this selection, so this sheet repeats practice on the same question shape (with new numbers) because there are not yet enough different questions to fill it.","Attention : la banque de questions est encore mince pour cette sélection, alors cette feuille répète la pratique sur la même forme de question (avec de nouveaux nombres), car il n'y a pas encore assez de questions différentes pour la remplir.")+'</p>':"")
     +tSheetPanelHtml()
-    +'<div class="row">'+(TEACHER?'<button type="button" id="editBtn">Edit the sheet</button>':"")+'<button type="button" id="wordBtn" class="sec">'+L9("Download Word file","Télécharger le fichier Word")+'</button><button type="button" id="copyDocsBtn" class="sec">'+L9("Copy for Google Docs","Copier pour Google Docs")+'</button><button type="button" id="printBtn" class="sec">'+L9("Print / save the sheet","Imprimer / enregistrer la feuille")+'</button></div>'
+    +'<div class="row">'+(TEACHER?'<button type="button" id="editBtn">Edit the sheet</button>':"")+'<button type="button" id="wordBtn" class="sec">'+L9("Download Word file","Télécharger le fichier Word")+'</button>'+(window.__LOCAL_COURSE?"":'<button type="button" id="copyDocsBtn" class="sec">'+L9("Copy for Google Docs","Copier pour Google Docs")+'</button>')+'<button type="button" id="printBtn" class="sec">'+L9("Print / save the sheet","Imprimer / enregistrer la feuille")+'</button></div>'
     +'<p class="hint" id="editHint" hidden>Editing is on: click any text in the sheet below and type to change it, or delete a question you do not want. Drag the bar at the bottom of an answer box to make that box taller or shorter. What you see is what prints and what copies. Most math is regular text and can be changed directly; typeset expressions are rendered, so if you need different numbers in one of those, regenerate the sheet instead.</p>'
     +'<p class="hint" id="copyStatus" role="status"></p>'
     +'<div class="sheetPrev" id="sheetPrev">'+html+'</div></div>';
@@ -8569,7 +8909,7 @@ function renderSheet(){
     else{prev.setAttribute("contenteditable","true");prev.classList.add("editing");$("editBtn").textContent="Done editing";$("editHint").hidden=false;setHandles(prev);prev.focus();if(T&&T.view==="sheet"){T.textEdited=true;tPanelPause("tSheetPanel");}}
   });
   $("wordBtn").addEventListener("click",function(){downloadWordFile($("copyStatus"));});
-  $("copyDocsBtn").addEventListener("click",function(){copyFrom($("sheetPrev"),"docs",$("copyStatus"));});
+  var _cdb=$("copyDocsBtn");if(_cdb)_cdb.addEventListener("click",function(){copyFrom($("sheetPrev"),"docs",$("copyStatus"));});
   $("printBtn").addEventListener("click",function(){$("printArea").innerHTML=$("sheetPrev").innerHTML;window.print();});
   tApplySetTitle("sheet");
   tWireSheet();
@@ -8889,7 +9229,7 @@ function makeWalker(st){
         if(t!=="TD"&&t!=="TH")return;
         var inner=cellXml(td);
         if(!inner)inner="<w:p/>";
-        cells+='<w:tc><w:tcPr><w:tcW w:w="0" w:type="auto"/></w:tcPr>'+inner+"</w:tc>";
+        cells+='<w:tc><w:tcPr>'+(dHas(tbl,"mcAnsGrid")?'<w:tcW w:w="1800" w:type="dxa"/>':'<w:tcW w:w="0" w:type="auto"/>')+'</w:tcPr>'+inner+"</w:tc>";
       });
       if(cells)rowsXml+="<w:tr>"+cells+"</w:tr>";
     }
@@ -8900,7 +9240,17 @@ function makeWalker(st){
         else if(t==="TBODY"||t==="THEAD"||t==="TFOOT")scan(c);
       });
     })(tbl);
-    return '<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/><w:tblBorders><w:top w:val="single" w:sz="6" w:space="0" w:color="999999"/><w:left w:val="single" w:sz="6" w:space="0" w:color="999999"/><w:bottom w:val="single" w:sz="6" w:space="0" w:color="999999"/><w:right w:val="single" w:sz="6" w:space="0" w:color="999999"/><w:insideH w:val="single" w:sz="6" w:space="0" w:color="999999"/><w:insideV w:val="single" w:sz="6" w:space="0" w:color="999999"/></w:tblBorders></w:tblPr>'+rowsXml+"</w:tbl>";
+    /* The letter-blank answer grid and its key grid print
+       borderless, as they do on the paper; every other table
+       keeps its ruled borders. mcAnsGrid exists only on the
+       local block and key, so hosted Word files are unchanged. */
+    var _bdr=dHas(tbl,"mcAnsGrid")?'<w:tblBorders>'+["top","left","bottom","right","insideH","insideV"].map(function(e){return '<w:'+e+' w:val="nil" w:sz="0" w:space="0" w:color="auto"/>';}).join("")+'</w:tblBorders>':'<w:tblBorders><w:top w:val="single" w:sz="6" w:space="0" w:color="999999"/><w:left w:val="single" w:sz="6" w:space="0" w:color="999999"/><w:bottom w:val="single" w:sz="6" w:space="0" w:color="999999"/><w:right w:val="single" w:sz="6" w:space="0" w:color="999999"/><w:insideH w:val="single" w:sz="6" w:space="0" w:color="999999"/><w:insideV w:val="single" w:sz="6" w:space="0" w:color="999999"/></w:tblBorders>';
+    /* Real widths for the answer grid: an all-auto table with no
+       grid collapses to its first column in some readers, which
+       the ruled tables have always risked and a student answer
+       sheet must not. Five fixed columns, as printed. */
+    if(dHas(tbl,"mcAnsGrid"))return '<w:tbl><w:tblPr><w:tblW w:w="9000" w:type="dxa"/>'+_bdr+'<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>'+[0,1,2,3,4].map(function(){return '<w:gridCol w:w="1800"/>';}).join("")+'</w:tblGrid>'+rowsXml+"</w:tbl>";
+    return '<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/>'+_bdr+'</w:tblPr>'+rowsXml+"</w:tbl>";
   }
   var BLOCKS={P:1,DIV:1,LABEL:1,LI:1,BLOCKQUOTE:1,SECTION:1,ARTICLE:1,HEADER:1,FOOTER:1,UL:1,OL:1,H3:1,H4:1,H5:1,H6:1,FIGURE:1,FIGCAPTION:1};
   function walk(n,fmt){
@@ -8952,6 +9302,20 @@ function makeWalker(st){
     }
     if(dHas(n,"nameline")){
       flush();
+      if(window.__LOCAL_COURSE){
+        /* One line, as printed: a long Name space and the Date
+           beside it, not two stacked paragraphs. */
+        var _labs=[];
+        nKids(n).forEach(function(c){
+          if(c.nodeType!==1)return;
+          var label=dText(c).replace(/\s+/g," ").trim();
+          if(label)_labs.push(label);
+        });
+        if(_labs.length)out.push("<w:p>"+_labs.map(function(label,ix){
+          return wRun((ix?"    ":"")+label+" ",fmt)+wRun(ix?"________________":"______________________________",fmt);
+        }).join("")+"</w:p>");
+        return;
+      }
       nKids(n).forEach(function(c){
         if(c.nodeType!==1)return;
         var label=dText(c).replace(/\s+/g," ").trim();
@@ -9457,6 +9821,72 @@ function exportStampTitle(d){var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","A
 var BS_DL_STAMP="";
 var BS_FIG_TAG="";
 function bsMakeFigTag(){var d=new Date();function p2(n){return (n<10?"0":"")+n;}var t=""+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+"-"+p2(d.getHours())+p2(d.getMinutes());var r="";try{var b=new Uint8Array(2);crypto.getRandomValues(b);for(var i=0;i<b.length;i++){var h=b[i].toString(16);if(h.length<2)h="0"+h;r+=h;}}catch(e){r=("0000"+Math.floor(Math.random()*65536).toString(16)).slice(-4);}return t+"-"+r;}
+/* ============ Local Brightspace variants and print key grid (Jason, Dec 10, 2026) ============
+   Part 2 of the local-mode teacher UI overhaul. Every function
+   here is reached only on a local course (window.__LOCAL_COURSE,
+   set only by the local boot), except tBsClamp, whose hosted
+   caller passes the hosted selector's own value through it
+   unchanged (5, 10 and 20 are all inside the clamp).
+
+   The Brightspace download in the local exam and sheet panels
+   carries its own variants-per-pool select: 1, 2, 3, 5, 10 or
+   20, default 10, which is what the local download always did
+   before the control existed. The choice lives on the set state
+   (examState.bsVars, sheetState.bsVars), so it survives the
+   panel re-renders that follow every question edit, and it rides
+   the carried set (advset) and the local share address (bsv),
+   which is the address the folder registry stores. */
+function tBsClamp(n){
+  n=Math.round(+n);
+  if(!isFinite(n)||n<1)return 10;
+  return Math.min(20,n);
+}
+function tBsVarsOf(state){
+  return (state&&typeof state.bsVars==="number")?tBsClamp(state.bsVars):10;
+}
+function tBsVarsHtml(id,state){
+  if(!window.__LOCAL_COURSE)return "";
+  var cur=tBsVarsOf(state);
+  var opts=[1,2,3,5,10,20].map(function(n){
+    return '<option value="'+n+'"'+(n===cur?" selected":"")+'>'+n+'</option>';
+  }).join("");
+  return ' <label class="hint">'+L9("Variants in each Brightspace question pool","Variantes dans chaque groupe de questions Brightspace")
+    +' <select id="'+id+'">'+opts+'</select></label>'
+    +'<span class="hint" style="display:block;margin-top:4px;">'
+    +L9("1 exports exactly the questions shown. A higher number deals fresh versions of each question into its pool, and Brightspace draws one version at random for each student. A question with only a few versions contributes as many as it has.",
+        "1 exporte exactement les questions affichées. Un nombre plus élevé met de nouvelles versions de chaque question dans son groupe, et Brightspace en tire une au hasard pour chaque élève. Une question qui n'a que quelques versions en fournit autant qu'elle en a.")
+    +'</span>';
+}
+function tBsWireVars(id,state){
+  var sel=$(id);if(!sel||!state)return;
+  sel.addEventListener("change",function(){state.bsVars=tBsClamp(sel.value);});
+}
+/* The answer key's Section A grid when the printed paper carries
+   the letter-blank answer sheet: the same five-to-a-row layout
+   as the student block, with the correct capital letter standing
+   in each space, so the key can be read straight against a
+   student's sheet. entries are the same {q,no} pairs the student
+   block takes. */
+function mcKeyGrid(entries){
+  if(!entries||!entries.length)return "";
+  var h='<table class="mcAnsGrid mcKeyGrid"><tbody>';
+  for(var r=0;r<entries.length;r+=5){
+    h+='<tr>';
+    for(var c=0;c<5;c++){
+      var ix=r+c;
+      if(ix>=entries.length){h+='<td></td>';continue;}
+      var q=entries[ix].q;
+      var letter=(q&&typeof q.correct==="number"&&"ABCD"[q.correct])?"ABCD"[q.correct]:"?";
+      h+='<td><b>'+entries[ix].no+'.</b> <span class="mcKeyLetter">'+letter+'</span></td>';
+    }
+    h+='</tr>';
+  }
+  return h+'</tbody></table>';
+}
+function mcKeySentence(){
+  return L9("The correct capital letter for each question, in the same layout as the answer sheet at the end of Section A on the student paper.",
+            "La bonne lettre majuscule pour chaque question, dans la même disposition que la feuille de réponses à la fin de la section A sur la copie de l'élève.");
+}
 function bsQuizTitle(){
   /* Local registry description as the package title (Dec 9, 2026):
      on a local course, a set stamped with its registry description
@@ -9466,7 +9896,11 @@ function bsQuizTitle(){
      stamp, keep the generated title exactly as before. */
   var base=BS_QUIZ_TITLE;
   if(window.__LOCAL_COURSE){
-    var lt=(typeof sheetState!=="undefined"&&sheetState&&sheetState.__lregTitle)||(typeof examState!=="undefined"&&examState&&examState.__lregTitle);
+    /* View aware (Dec 10, 2026): the set on screen names the
+       package, so a stamped sheet left in state can no longer
+       title an exam export, or the other way round. */
+    var _bv=(typeof T!=="undefined"&&T)?T.view:null;
+    var lt=_bv==="exam"?(examState&&examState.__lregTitle):_bv==="sheet"?(sheetState&&sheetState.__lregTitle):((sheetState&&sheetState.__lregTitle)||(examState&&examState.__lregTitle));
     if(lt)base=String(lt).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   }
   return base+(BS_DL_STAMP?(" ("+BS_DL_STAMP+")"):"");
@@ -9499,20 +9933,55 @@ function bsHtml(raw,st){
   if(/<(p|table|ul|ol|div|h[1-6]|blockquote)[\s>]/i.test(s))return s;
   return "<p>"+s+"</p>";
 }
-function bsPoints(q){
+function bsPoints(q,marks){
+  if(window.__LOCAL_COURSE){
+    /* The paper is the authority (Dec 10, 2026): explicit marks
+       from the composed assessment first, so a numeric Section B
+       question exports at its paper marks instead of 1, then the
+       bank's constructed response marks for any non-multiple-
+       choice question, then 1. */
+    if(typeof marks==="number"&&isFinite(marks)&&marks>0)return marks;
+    if(q.type!=="mc"&&typeof CR_MARKS!=="undefined"&&CR_MARKS[q._entry.id])return CR_MARKS[q._entry.id];
+    return 1;
+  }
   if(q.type==="text"&&typeof CR_MARKS!=="undefined"&&CR_MARKS[q._entry.id])return CR_MARKS[q._entry.id];
   return 1;
 }
 function bsVariants(q,n){
   var out=[q],seen={};seen[canonQ(q)]=1;
-  var e=q._entry;if(!e||typeof e.gen!=="function")return out;
-  var tries=0;
-  while(out.length<n&&tries<60){
-    var v;try{v=e.gen();}catch(err){break;}
+  var e=q._entry;if(!e||typeof e.gen!=="function"||n<=1)return out;
+  if(!window.__LOCAL_COURSE){
+    var tries0=0;
+    while(out.length<n&&tries0<60){
+      var v0;try{v0=e.gen();}catch(err){break;}
+      tries0++;
+      if(!v0||!v0.prompt)continue;
+      var c0=canonQ(v0);if(seen[c0])continue;
+      seen[c0]=1;v0._entry=e;out.push(v0);
+    }
+    return out;
+  }
+  /* Local pools (Dec 10, 2026). The type on the paper is the type
+     in the pool: a dual-form question flipped to choices off has
+     every fresh draw stripped the same way, and a draw of any
+     other type is passed over, so no pool mixes multiple choice
+     with written work. The try cap scales with the number asked
+     for, a run of misses ends a thin question promptly instead of
+     grinding, and a generator that throws now and then costs a
+     try, not the whole pool; ten throws in a row ends it. A
+     question with fewer versions than asked for contributes as
+     many as it has, and the export says so. */
+  var tries=0,misses=0,throws=0,cap=60+n*30;
+  while(out.length<n&&tries<cap&&misses<150){
+    var v=null;
+    try{v=e.gen();throws=0;}catch(err){throws++;tries++;misses++;if(throws>=10)break;continue;}
     tries++;
-    if(!v||!v.prompt)continue;
-    var c=canonQ(v);if(seen[c])continue;
-    seen[c]=1;v._entry=e;out.push(v);
+    if(!v||!v.prompt){misses++;continue;}
+    v._entry=e;
+    if(q.type!=="mc"&&v.type==="mc")v=tStripSlot(v);
+    if(!v||v.type!==q.type){misses++;continue;}
+    var c=canonQ(v);if(seen[c]){misses++;continue;}
+    seen[c]=1;v._entry=e;out.push(v);misses=0;
   }
   return out;
 }
@@ -9622,7 +10091,11 @@ function bsQuizXml(poolsXml,nPools,nVars){
      empty, and the quiz preview summary page showed the text as raw
      HTML; intro_message stays in the empty form the native sandbox
      export and the authored Unit 6 quizzes both carry. */
-  var desc='&lt;p&gt;This quiz mirrors a practice set built in the '+BS_APP_NAME+' app. Each question is drawn at random from a pool of '+nVars+' variants of the same question, so learners can see different numbers for the same task. The worked solution for every question is stored as that question\'s feedback.&lt;/p&gt;';
+  var desc=window.__LOCAL_COURSE
+    ?(nVars<=1
+      ?'&lt;p&gt;This quiz carries an assessment built in the '+BS_APP_NAME+' app exactly as composed: each question pool holds the one question shown on the paper, so every learner sees the same questions. The worked solution for every question is stored as that question\'s feedback.&lt;/p&gt;'
+      :'&lt;p&gt;This quiz carries an assessment built in the '+BS_APP_NAME+' app. Each question is drawn at random from a pool of up to '+nVars+' variants of the same question, so learners can see different numbers for the same task; a question with only a few versions contributes as many as it has. The worked solution for every question is stored as that question\'s feedback.&lt;/p&gt;')
+    :'&lt;p&gt;This quiz mirrors a practice set built in the '+BS_APP_NAME+' app. Each question is drawn at random from a pool of '+nVars+' variants of the same question, so learners can see different numbers for the same task. The worked solution for every question is stored as that question\'s feedback.&lt;/p&gt;';
   return '<?xml version="1.0" encoding="utf-8"?>\n'
     +'<questestinterop xmlns:d2l_2p0="http://desire2learn.com/xsd/d2lcp_v2p0">'
     +'<assessment d2l_2p0:id="1" title="'+bsQuizTitle()+'" ident="res_quiz'+(window.__COURSE?window.__COURSE.storagePrefix.toUpperCase():"APP")+'BS">'
@@ -9650,13 +10123,19 @@ function bsManifestXml(files){
 }
 function buildBrightspacePackage(items,nVars,rasterFn){
   BS_FIG_TAG=bsMakeFigTag();
-  var st={pools:0,variants:0,figures:0,figInline:0,degraded:0,numToLA:0,mc:0,num:0,la:0};
+  nVars=tBsClamp(nVars);
+  var st={pools:0,variants:0,figures:0,figInline:0,degraded:0,numToLA:0,mc:0,num:0,la:0,shortPools:0,shortList:[]};
   var files=[],poolsXml="";
   var chain=Promise.resolve();
-  items.forEach(function(q,idx){
+  items.forEach(function(_it,idx){
+    /* A local assessment passes {q,marks} so the paper marks
+       reach the package; plain questions pass through as before. */
+    var q=(_it&&_it.q&&_it.q._entry)?_it.q:_it;
+    var _marks=(_it&&_it!==q)?_it.marks:undefined;
     if(!q||!q._entry)return;
     chain=chain.then(function(){
-      var vars=bsVariants(q,nVars),pts=bsPoints(q);
+      var vars=bsVariants(q,nVars),pts=bsPoints(q,_marks);
+      if(window.__LOCAL_COURSE&&vars.length<nVars){st.shortPools++;st.shortList.push(idx+1);}
       var itemsXml="",vchain=Promise.resolve();
       vars.forEach(function(v){
         vchain=vchain.then(function(){return bsItemXml(v,idx+1,vars.indexOf(v)+1,pts,st,files,rasterFn);}).then(function(x){itemsXml+=x;st.variants++;});
@@ -9678,9 +10157,11 @@ function buildBrightspacePackage(items,nVars,rasterFn){
     return {bytes:zipStore(zipFiles),stats:st,quizXml:quizXml,manifestXml:manXml};
   });
 }
-function exportBrightspace(items,statusEl){
+function exportBrightspace(items,statusEl,nVars){
   var now=new Date();BS_DL_STAMP=exportStampTitle(now);
-  var sel=$("bsVarSel"),n=sel?(+sel.value||10):10;
+  /* An explicit count (the local panels) wins, clamped 1 to 20;
+     with none, the hosted online selector reads as it always has. */
+  var sel=$("bsVarSel"),n=(typeof nVars==="number")?tBsClamp(nVars):(sel?(+sel.value||10):10);
   if(statusEl)statusEl.textContent="Building the Brightspace package...";
   buildBrightspacePackage(items,n,bsRasterizeBrowser).then(function(res){
     downloadBlob((window.__COURSE?window.__COURSE.shortName:"Course")+" for Brightspace - "+exportStampFile(now)+".zip",new Blob([res.bytes],{type:"application/zip"}));
@@ -9689,6 +10170,7 @@ function exportBrightspace(items,statusEl){
     if(st.figInline)t+=" "+st.figInline+" diagram"+(st.figInline===1?"":"s")+" could not be converted to an image and were embedded as drawings instead.";
     if(st.degraded)t+=" "+st.degraded+" math segment"+(st.degraded===1?"":"s")+" could not be converted to MathML and were left as plain text.";
     if(st.numToLA)t+=" "+st.numToLA+" numeric question"+(st.numToLA===1?"":"s")+" had a non-numeric answer and became written-response instead.";
+    if(window.__LOCAL_COURSE&&st.shortPools)t+=" "+st.shortPools+" question pool"+(st.shortPools===1?"":"s")+" had fewer than "+n+" versions available and contributed as many as "+(st.shortPools===1?"it has":"they have")+" (question"+(st.shortPools===1?" ":"s ")+st.shortList.join(", ")+").";
     if(statusEl)statusEl.textContent=t;
   },function(e){if(statusEl)statusEl.textContent="The Brightspace export did not finish: "+e.message;});
 }
@@ -9881,6 +10363,7 @@ function testScopeLabel(ts){var lb=testLabelFor(ts);return (UNITS[ts.unit]||"")+
 function testShortLine(ex){var n=ex.srItems.length+ex.crItems.length;return L9("This test's practice bank is still growing, so this set has "+n+" questions.","La banque de pratique de ce test est encore en croissance, alors cette série compte "+n+" questions.");}
 function tTestSelSync(){
   var row=$("testScopeRow");if(!row)return;
+  if(window.__LOCAL_COURSE){row.hidden=true;return;}
   var C=window.__COURSE;
   if(!C||!C.testMap){row.hidden=true;return;}
   row.hidden=false;
@@ -9991,6 +10474,7 @@ function oTestSync(){
    indicator change quietly retires it. */
 function tMathTestSync(){
   var row=$("mathTestRow");if(!row)return;
+  if(window.__LOCAL_COURSE){row.hidden=true;return;}
   var C=window.__COURSE;
   var isMath=!!(C&&(C.subject==="Mathematics"||C.subject==="Mathématiques"));
   if(!C||C.testMap||!isMath){row.hidden=true;return;}
@@ -10031,7 +10515,7 @@ $("goOnline").addEventListener("click",function(){hidCtl.pkOnly=false;hidCtl.pkG
   updatePoolInfo();startOnline();
 });})();
 $("goSheet").addEventListener("click",startSheet);
-$("goExam").addEventListener("click",startExam);
+$("goExam").addEventListener("click",function(){if(window.__LOCAL_COURSE)startLocalAssessment();else startExam();});
 a11yInit();
 var urlTouched=applyURL();
 if(window.__COURSE&&!ANALYTICS_OPEN_SENT){ANALYTICS_OPEN_SENT=true;countEvent("course_open",[analyticsCourse()]);}

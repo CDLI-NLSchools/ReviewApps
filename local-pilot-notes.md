@@ -725,3 +725,68 @@ gate-bimodal-flip 44/0, check-local-pilot 126/0,
 check-toolbar-round 45/0, check-local-advtools 40/0,
 check-key-figure 30/0, check-local-answerblock 35/0,
 check-local-builder 59/0.
+
+## The teacher UI overhaul, parts 1 and 2 (December 10, 2026)
+
+Jason's overhaul of the local working surface, built in two
+serialized passes and shipped together. Everything below is gated
+on a local course except the question toolbar layout, a pure
+layout fix on both shells.
+
+Part 1, the landing and the builder. A local course opens in
+Advanced Tools with nothing selected: no student face card, no
+review presets, no single-test rows, and one Build an Assessment
+section carrying counts by type (multiple choice, numeric,
+written), the dual-form setting, and the working space selects,
+moved with their ids intact. Make an assessment deals the
+teacher's counts, multiple choice into Section A at 1 mark and
+numeric and written into Section B at the bank's marks or 2,
+distinct entries only, no repeats and no substituted types, with
+any shortfall reported on screen and never on the paper. The
+blueprint composer stays address-reachable; only the local button
+changed. The student-link selects, Copy for Google Docs, and the
+printed global set code and QR are gone in local mode, the paper
+prose says assessment with plain totals, and the Section B edit
+pool widens to every entry in scope that can deal without
+choices. The question toolbars are flex rows with an unconditional
+flip slot, so rows no longer jump when a Choices button appears.
+
+Part 2, Brightspace and print, from Jason's two questions. The
+Brightspace download in the local exam and sheet panels now
+carries a variants-per-pool select: 1, 2, 3, 5, 10 or 20, default
+10, which is what the local download always did before the control
+existed. 1 exports exactly the questions shown; a higher number
+deals fresh versions into each pool, and a question with only a
+few versions contributes as many as it has, named in the download
+status. Pools keep the type on the paper (a choices-off dual-form
+question has every draw stripped the same way, so no pool mixes
+multiple choice with written work), points come from the paper,
+numeric Section B included, the quiz description says up to N (or
+exactly as composed at 1), and the registry title follows the view
+on screen. The choice lives on the set state and rides the local
+address (bsv), so a registry reopen keeps it.
+
+On paper, the sample's letter-blank answer sheet is now the local
+default at the end of Section A: students write the capital letter
+of each answer choice in the space rather than circling an answer,
+with Name and Date on the block as well as the front of the paper,
+the instruction in bold, and the block kept whole across page
+breaks (still no forced break). Unticking the panel checkbox
+brings back the circle-a-letter record, and the choice rides the
+local address (ans=1 or 0); a registry entry saved before this
+reopens on the new default. The keys match the paper: the registry
+or course title, and the correct letters five to a row in the
+student's own layout. The multiple choice working space select is
+honoured on the local assessment. In Word the answer grid is
+borderless with a fixed five-column grid, and the name and date
+line is one paragraph.
+
+Still open, deliberately: the table of specifications still prints
+at the end of the local student paper (Jason's call to make); there
+is no running header or page numbering, so the name and date sit on
+the first page and on the answer section, and a header on every
+page is a separate spike; the Brightspace package still carries no
+grade item and arrives inactive, as the hosted export always has;
+and a written count can still come up thin with choices on, when a
+bank's written work mostly lives in dual-form entries, which the
+on-screen shortfall note says plainly.

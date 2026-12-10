@@ -6,7 +6,8 @@
    A. Toolbar layout: in the teacher sheet and exam panels, every
       question row is meta line, then a first button row (New
       numbers, Another version, Replace (random), Pick from bank,
-      Remove, plus the exam row's Choices flip when present), then
+      Remove, plus the exam row's Choices flip slot, a real flip
+      or, since Dec 10, 2026, its invisible placeholder), then
       a second row holding only the four move buttons. Rows with
       very different meta lengths share the identical shape.
    B. Button availability: the probe (tBtnAvail) is checked
@@ -144,6 +145,7 @@ const ROW_SHAPE_JS = "(function(panelSel){"
   + "      n.querySelectorAll('button').forEach(function(b){"
   + "        var k='';"
   + "        ['tnew','tver','tswap','tpick','trem','tflip','tup','tdown','ttop','tbot'].forEach(function(a){if(b.hasAttribute('data-'+a))k=a;});"
+  + "        if(!k&&b.classList&&b.classList.contains('tflipEmpty'))k='tflipslot';" 
   + "        keys.push(k+(b.disabled?':off':''));"
   + "      });"
   + "      rows.push(keys);"
@@ -165,14 +167,17 @@ function checkRows(rows, label, allowFlip) {
     const r2 = r.rows[1].map((k) => k.split(":")[0]);
     const want1 = ["tnew", "tver", "tswap", "tpick", "trem"];
     if (JSON.stringify(r1.slice(0, 5)) !== JSON.stringify(want1)) { shapeOk = false; console.log("  row " + r.id + " row 1 is " + JSON.stringify(r1)); }
-    if (r1.length > 5 && !(allowFlip && r1.length === 6 && r1[5] === "tflip")) { shapeOk = false; console.log("  row " + r.id + " row 1 has extras " + JSON.stringify(r1)); }
+    /* Dec 10, 2026: the exam flip slot is unconditional, a real
+       flip or its invisible disabled placeholder, so an exam
+       row always holds six buttons and never jumps. */
+    if (allowFlip ? !(r1.length === 6 && (r1[5] === "tflip" || r1[5] === "tflipslot")) : r1.length > 5) { shapeOk = false; console.log("  row " + r.id + " row 1 has extras " + JSON.stringify(r1)); }
     if (JSON.stringify(r2) !== JSON.stringify(["tup", "tdown", "ttop", "tbot"])) { shapeOk = false; console.log("  row " + r.id + " row 2 is " + JSON.stringify(r2)); }
     if (!r.tidBefore) { shapeOk = false; console.log("  row " + r.id + " has its id after the button rows"); }
     /* Signature for cross-row comparison: action keys only, no
        disabled flags (position legitimately disables move
-       buttons at the ends) and no flip button (it renders only
-       where choices can flip). */
-    const sig = r1.filter((k) => k !== "tflip").join(",") + "|" + r2.join(",");
+       buttons at the ends) and the flip slot read as one key
+       whether it holds a real flip or its placeholder. */
+    const sig = r1.map((k) => (k === "tflip" || k === "tflipslot") ? "tflipslot" : k).join(",") + "|" + r2.join(",");
     sigs[sig] = true;
   });
   ok(shapeOk, label + ": every row is meta, then row 1 (New numbers, Another version, Replace, Pick, Remove), then row 2 (the four moves only)");

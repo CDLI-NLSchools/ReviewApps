@@ -107,13 +107,13 @@ function advSetCapture(){
       });
     }
     else if(view==="sheet"){
-      P.items=sheetState.items.map(advQSer);P.s=sheetState.s;P.thin=!!sheetState.thin;P.sepAns=!!sheetState.sepAnsSheet;
+      P.items=sheetState.items.map(advQSer);P.s=sheetState.s;P.thin=!!sheetState.thin;P.sepAns=mcAnswerSheetOn(sheetState);P.bsVars=(typeof sheetState.bsVars==="number")?sheetState.bsVars:undefined;
     }
     else{
       var ex=examState.ex;
       P.sr=ex.srItems.map(function(it){return {q:advQSer(it.q),marks:it.marks};});
       P.cr=ex.crItems.map(function(it){return {q:advQSer(it.q),marks:it.marks};});
-      P.single=!!examState.single;P.wsCrF=examState.wsCrF;P.scope=examState.scope;P.title=examState.title;P.sepAns=!!examState.sepAnsSheet;
+      P.single=!!examState.single;P.wsCrF=examState.wsCrF;P.scope=examState.scope;P.title=examState.title;P.sepAns=mcAnswerSheetOn(examState);P.bsVars=(typeof examState.bsVars==="number")?examState.bsVars:undefined;
       P.s=examState.s;P.short=!!ex.short;P.elapsed=Date.now()-(examState.t0||Date.now());
     }
     sessionStorage.setItem("advSet",JSON.stringify(P));
@@ -169,7 +169,7 @@ function advSetRestore(){
     if(!items3.length)return false;
     try{sessionStorage.removeItem("advSet");}catch(e){}
     stopExamTimer();
-    sheetState={items:items3,s:P.s||s,thin:!!P.thin,sepAnsSheet:!!P.sepAns};
+    sheetState={items:items3,s:P.s||s,thin:!!P.thin,sepAnsSheet:(typeof P.sepAns==="boolean"?P.sepAns:undefined),bsVars:(typeof P.bsVars==="number"?P.bsVars:undefined)};
     T=null;
     if(TEACHER){T=advTCtx("sheet",P,sheetState.s);sheetState.items.forEach(advAdopt);}
     renderSheet();
@@ -183,7 +183,7 @@ function advSetRestore(){
     stopExamTimer();
     var exO={srItems:sr,crItems:cr,single:!!P.single,short:!!P.short};
     var lv=examLive(exO);exO.srMarks=lv.sr;exO.crMarks=lv.cr;exO.l3Marks=lv.l3;exO.total=lv.total;
-    examState={ex:exO,s:P.s||s,single:!!P.single,wsCrF:(typeof P.wsCrF==="number")?P.wsCrF:2.3,scope:P.scope||"",title:P.title||"",sepAnsSheet:!!P.sepAns,t0:Date.now()-(P.elapsed||0)};
+    examState={ex:exO,s:P.s||s,single:!!P.single,wsCrF:(typeof P.wsCrF==="number")?P.wsCrF:2.3,scope:P.scope||"",title:P.title||"",sepAnsSheet:(typeof P.sepAns==="boolean"?P.sepAns:undefined),bsVars:(typeof P.bsVars==="number"?P.bsVars:undefined),t0:Date.now()-(P.elapsed||0)};
     wordName=examState.single?((window.__COURSE?window.__COURSE.shortName:"Course")+" Practice Test.docx"):((window.__COURSE?window.__COURSE.shortName:"Course")+" Practice Exam.docx");
     T=null;
     if(TEACHER){T=advTCtx("exam",P,examState.s);sr.concat(cr).forEach(function(it){advAdopt(it.q);});}

@@ -1,0 +1,66 @@
+/* ============ Local Brightspace variants and print key grid (Jason, Dec 10, 2026) ============
+   Part 2 of the local-mode teacher UI overhaul. Every function
+   here is reached only on a local course (window.__LOCAL_COURSE,
+   set only by the local boot), except tBsClamp, whose hosted
+   caller passes the hosted selector's own value through it
+   unchanged (5, 10 and 20 are all inside the clamp).
+
+   The Brightspace download in the local exam and sheet panels
+   carries its own variants-per-pool select: 1, 2, 3, 5, 10 or
+   20, default 10, which is what the local download always did
+   before the control existed. The choice lives on the set state
+   (examState.bsVars, sheetState.bsVars), so it survives the
+   panel re-renders that follow every question edit, and it rides
+   the carried set (advset) and the local share address (bsv),
+   which is the address the folder registry stores. */
+function tBsClamp(n){
+  n=Math.round(+n);
+  if(!isFinite(n)||n<1)return 10;
+  return Math.min(20,n);
+}
+function tBsVarsOf(state){
+  return (state&&typeof state.bsVars==="number")?tBsClamp(state.bsVars):10;
+}
+function tBsVarsHtml(id,state){
+  if(!window.__LOCAL_COURSE)return "";
+  var cur=tBsVarsOf(state);
+  var opts=[1,2,3,5,10,20].map(function(n){
+    return '<option value="'+n+'"'+(n===cur?" selected":"")+'>'+n+'</option>';
+  }).join("");
+  return ' <label class="hint">'+L9("Variants in each Brightspace question pool","Variantes dans chaque groupe de questions Brightspace")
+    +' <select id="'+id+'">'+opts+'</select></label>'
+    +'<span class="hint" style="display:block;margin-top:4px;">'
+    +L9("1 exports exactly the questions shown. A higher number deals fresh versions of each question into its pool, and Brightspace draws one version at random for each student. A question with only a few versions contributes as many as it has.",
+        "1 exporte exactement les questions affichées. Un nombre plus élevé met de nouvelles versions de chaque question dans son groupe, et Brightspace en tire une au hasard pour chaque élève. Une question qui n'a que quelques versions en fournit autant qu'elle en a.")
+    +'</span>';
+}
+function tBsWireVars(id,state){
+  var sel=$(id);if(!sel||!state)return;
+  sel.addEventListener("change",function(){state.bsVars=tBsClamp(sel.value);});
+}
+/* The answer key's Section A grid when the printed paper carries
+   the letter-blank answer sheet: the same five-to-a-row layout
+   as the student block, with the correct capital letter standing
+   in each space, so the key can be read straight against a
+   student's sheet. entries are the same {q,no} pairs the student
+   block takes. */
+function mcKeyGrid(entries){
+  if(!entries||!entries.length)return "";
+  var h='<table class="mcAnsGrid mcKeyGrid"><tbody>';
+  for(var r=0;r<entries.length;r+=5){
+    h+='<tr>';
+    for(var c=0;c<5;c++){
+      var ix=r+c;
+      if(ix>=entries.length){h+='<td></td>';continue;}
+      var q=entries[ix].q;
+      var letter=(q&&typeof q.correct==="number"&&"ABCD"[q.correct])?"ABCD"[q.correct]:"?";
+      h+='<td><b>'+entries[ix].no+'.</b> <span class="mcKeyLetter">'+letter+'</span></td>';
+    }
+    h+='</tr>';
+  }
+  return h+'</tbody></table>';
+}
+function mcKeySentence(){
+  return L9("The correct capital letter for each question, in the same layout as the answer sheet at the end of Section A on the student paper.",
+            "La bonne lettre majuscule pour chaque question, dans la même disposition que la feuille de réponses à la fin de la section A sur la copie de l'élève.");
+}
