@@ -1,0 +1,54 @@
+/* Comment registrations, applied (Dec 10, 2026). This runs on a
+   local course page right after the staged bank files and right
+   before the window.CR_MARKS / BIMODAL / LEVELBASIS assignments,
+   so it sees exactly what the bank code itself registered.
+   The rule is fill if absent, per question: a comment registers
+   marks, a dual-form class or a level basis only where the code
+   registered nothing for that question. CODE WINS every
+   disagreement. That deliberately differs from assemble-bank.py,
+   whose generated maps replace whatever the source files set,
+   because the assembler is the last word on a hosted bank it is
+   building, while here the bank files in a teacher's folder are
+   the finished article: a code map in them was put there on
+   purpose, and a stale comment must never quietly overrule it.
+   Nothing is written back into the folder. Every disagreement,
+   every comment naming a question the bank does not hold, and
+   the parse diagnostics from the folder read (duplicates and
+   malformed lines) are stashed on window.__LOCAL_REG_DIAGNOSTICS
+   for Check this bank to report in plain words. A comment naming
+   an unknown question registers nothing: it is a typo to fix,
+   not a registration to keep. A staged record from before this
+   pass carries no comment registrations and behaves exactly as
+   it did. */
+(function(){
+  var parse=window.__LOCAL_COMMENT_DIAG||{};
+  var out={duplicates:parse.duplicates||[],malformed:parse.malformed||[],
+    conflicts:[],unknown:[],hasComments:false,
+    counts:{crmarks:{comments:0,applied:0,agreed:0},
+            bimodal:{comments:0,applied:0,agreed:0},
+            levelbasis:{comments:0,applied:0,agreed:0}}};
+  window.__LOCAL_REG_DIAGNOSTICS=out;
+  var regs=window.__LOCAL_COMMENT_REGS;
+  if(!regs)return;
+  var ids={};
+  if(typeof BANK!=="undefined"&&BANK)BANK.forEach(function(e){if(e&&e.id)ids[e.id]=1;});
+  [["crmarks","__BANK_CRMARKS"],["bimodal","__BANK_BIMODAL"],["levelbasis","__BANK_LEVELBASIS"]].forEach(function(pair){
+    var kind=pair[0],key=pair[1],from=regs[kind]||{};
+    var keys=Object.keys(from);
+    if(!keys.length)return;
+    out.hasComments=true;
+    if(!window[key]||typeof window[key]!=="object")window[key]={};
+    var map=window[key];
+    keys.forEach(function(id){
+      out.counts[kind].comments++;
+      if(!ids[id]){out.unknown.push({kind:kind,id:id,value:from[id]});return;}
+      if(Object.prototype.hasOwnProperty.call(map,id)){
+        if(String(map[id])===String(from[id]))out.counts[kind].agreed++;
+        else out.conflicts.push({kind:kind,id:id,comment:from[id],code:map[id]});
+        return;   /* code wins, agreed or not */
+      }
+      map[id]=from[id];
+      out.counts[kind].applied++;
+    });
+  });
+})();

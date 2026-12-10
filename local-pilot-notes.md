@@ -843,3 +843,174 @@ Jason, on the two flags above: "move the table of specs off the student paper an
 
 - The one shared line in renderExam now appends the table of specifications to the key unconditionally, hosted and local. renderExam is its only call site: sheets never carried a specs table, and print, preview, Word and Copy for Google Docs all derive from that paper and key, so no student-only route can show the blueprint. Verified on a real hosted Math 9 exam (student 0 tables, key 1, after the answers) and a hosted sheet (none); local documents unchanged. The hosted paper's one-line footer still says the paper was built to the 2026-2027 tables of specifications with its mark totals; that is practice transparency, not the table, and was left alone. A line went into CHANGELOG.md under Unreleased, Changed; no local What's new entry, since local already had it.
 - Counts, verified in code before writing the line. A local course id is never in the hosted registry (the boot consults the registry first, so a colliding id loads the hosted course), so analyticsCourse() returns null and is filtered out of every event. What a local course can send: the landing page count (path /), whatsnew_click, course_open, teacher_open and resume_accept, all with no dimensions; sheet_generate (practice, key or test); exam_compose (custom, mid or final) on the address-reachable blueprint route; and practice_start (a bare unit number or all, teacher) when a saved set reopens from its address. Online practice is off and the copy-link buttons are not rendered locally, so the practice, help, link-copy and mint events cannot fire for a local bank; the printed code block returns nothing for any local course; and the set-code open log only ever sees global codes, never folder registry codes. Nothing from the folder is uploaded. The landing line now reads: "Your bank folder stays on your computer: the banks, questions, assessments and codes in it are never uploaded. The page itself sends an anonymous count of visits and feature use, with no names, no courses and no questions in it. No student information is collected." French with it, surviving the language toggle (a second listener puts the local statement back after the picker script rewrites the line). The hosted line is unchanged.
+
+## Check this bank, comment registrations, folder README, honest doors (December 10, 2026)
+
+The pass the help drafts' cover note asked for, built in one go and
+held for review before pushing. Shell edits through build-shell.py
+and snippets only; index.html changes too, because the typed-edit
+warning, the resume boot gate and the gated leftover strings live
+in shared code (hosted strings unchanged except the edit hints,
+which gain the warning and their French; one CHANGELOG line).
+
+- Typed edits told plainly. The edit hint itself, exam and sheet,
+  local and hosted, English and French, now says the typed changes
+  belong to this copy only, do not change the bank files (hosted:
+  the question bank), and are not kept on save, reopening or resume
+  (hosted: no set link or code carries them), because saving keeps
+  the questions as the bank dealt them; print or download first.
+  The sheet hint drops the false local "what copies" claim and
+  mentions no resume, which sheets do not have. No save-time
+  blocking dialog was built; the warning sits where the typing
+  happens. The registry save still saves the unedited set, now
+  with the teacher told before they type.
+- Resume speaks assessment locally: an unsaved assessment in this
+  browser, one in-progress copy per course, seven days from the
+  last work on it (every save restamps; verified in the code),
+  typed text not in it, save to the folder registry when it
+  matters, no timer promised. English and French. The boot hole is
+  closed: a stored online set is never offered on a local course,
+  matching the after-render refusal. The resumed Word name is an
+  Assessment.
+- Leftovers fixed, local-gated, hosted byte for byte: the
+  Brightspace section title (Assessment, not Practice set) and
+  category (the course, not a Review app); the sheet's printed
+  title, key title, document and file titles, Word name on every
+  route, ready line and thin note (Assessment Sheet throughout);
+  the exam Word name fallback on the carried-set, set-open and
+  blueprint routes. Left, listed not forced: the blueprint address
+  route's practice refusals (the one-unit practice test message and
+  kin, reachable only by a hand-built address with a blueprint in
+  the manifest), the English-only Edit, Done editing and panel
+  hint labels, the student problem-report footer on a local sheet,
+  and the report form's Review app name on a surface local practice
+  never reaches.
+- Comment registrations, Jason's ruling: exactly CRMARKS, BIMODAL
+  and LEVELBASIS, in the assembler's spellings, parsed per file in
+  manifest order on both folder routes, staged with the record, and
+  applied on the course page after the bank code runs and before
+  the map assignments (snippets/localregapply.js.txt). Code wins
+  every disagreement, deliberately unlike the assembler's clobber,
+  because a teacher's folder is the finished article and a stale
+  comment must not overrule a code map put there on purpose; the
+  difference is commented in the code. Among comments the last
+  wins. Siblings (LEVEL:, VARIANTS:, LENGTHS:) and ordinary prose
+  ("no CRMARKS: the options cannot be stripped", which real hosted
+  files carry) are left alone: the keyword must open the comment.
+  Junk stuck to a value (2.5 marks, a banana class) is malformed
+  and registers nothing, where the assembler's bare regex would
+  quietly read 2 and b. An unknown id registers nothing. Nothing
+  is written back into the bank files, and the picker trial applies
+  nothing. Measured on the Math 9 sample, which carries comments
+  and code maps both: 288 marks, 190 dual-form and 61 level basis
+  comments, every one agreeing with the code, no conflicts, no
+  malformed lines.
+- Check this bank: its own section between the builder and the
+  session on a local course page, nothing runs until the button is
+  pressed, 500 or 2,000 deals a question (2,000 default, the house
+  standard), chunked by a 40 ms time budget with the current
+  question named before it is dealt, progress and elapsed shown,
+  Cancel keeps what is checked. Seeded chunks, so a check is
+  reproducible. The text helpers are ported from audits/sweep.js
+  (rendered-option comparison, whole-option numeric values, variant
+  signatures with the figure hashed in and options sorted), plus
+  gate-mathspan's tag-in-math reading and a capped KaTeX sample of
+  distinct expressions. Faults are mechanical and certain: throws,
+  missing question or solution, not four choices, a key among no
+  choices, duplicate or empty choices, a non-finite numeric answer
+  or tolerance, no accepted written answers, NaN or [object ...] in
+  text, broken values in a diagram, a tag in a math span, math the
+  typesetter cannot read, dual-form that never deals multiple
+  choice or strips to nothing, duplicate ids, a unit or level the
+  course cannot offer, registrations naming no question, marks that
+  are not a positive whole number. Needs your eye is a listing,
+  never a verdict: same numeric value written differently, with the
+  dealt example and the key marked (2/6 beside 1/3 is a collision
+  in one question and the whole point in another), one distinct
+  version, unknown or missing indicators, the word undefined or
+  Infinity, a tolerance as large as the answer, a diagram pointing
+  at a picture file, a class a answer that is a long written
+  sentence, and the comment-registration listings (conflicts,
+  malformed, unknown, duplicates; agreement is a count). Hints and
+  per-choice feedback are not checked locally. The limits are on
+  screen and in the report: mechanical faults across thousands of
+  deals, never whether the key is the right mathematics. Copy the
+  report is tool-agnostic plain text, with a warning that it holds
+  question wording, no student information, nothing uploaded. One
+  design correction from measurement: a class a listing for every
+  non-numeric stripped answer flagged 54 of 361 real Math 9
+  entries, because a short expression is honestly class a; only a
+  long prose answer lists now (13 entries, things like
+  inequality-to-words). The real Math 9 sample at 200 deals a
+  question: 361 questions, 72,200 deals, zero faults, 26 questions
+  with listings (2 key-value, 2 pair-value, 9 no indicators, 13
+  class a prose), about 12 seconds in the harness, so 2,000 deals
+  on a bank that size is minutes, which the surface says.
+- The folder README: local-folder-README.txt is canonical, embedded
+  byte for byte in the loader with a test asserting equality, one
+  plain page (what is in the folder, codes as recipes against the
+  bank as it stands today, fix in place versus copy the folder
+  first, keep the PDFs of given tests, dated backups, the write
+  circle and never students, course ids). Offered quietly after a
+  folder read, courses or not, only when no top-level README
+  exists; the click probes for README.txt and writes only on a
+  plain not-found, so a README that arrived by sync between read
+  and click is never overwritten, and any other error writes
+  nothing. The file-picker route downloads it and says placing it
+  is the teacher's step.
+- The doors, and a real bug. Choose bank folder threw silently
+  after reading the folder: the picked handle was the first
+  callback's parameter alone, out of scope in the second, so only
+  Reconnect ever worked. Fixed with an outer variable and a mock
+  picker test. Reconnect is first and primary when the browser
+  remembers a folder and nothing is connected (the handle arrives
+  late from IndexedDB, so state runs through one function), Choose
+  demotes to secondary meanwhile, Reconnect demotes after a read
+  and stays as the re-read route. Return is secondary with its note
+  ("Opens the copy kept in this tab, without reading the folder
+  again. Changes to its bank files or manifest since then will not
+  show."), which claims no more than the truth, since the registry
+  still reads live and a save can still write the folder. Judgement
+  call, reported: Return hides only once a folder has been read
+  with courses, so a malformed manifest leaves it standing as the
+  rescue route. Also fixed in passing: the loader's language
+  function falls back to the course language, so local course
+  surfaces in that file are no longer English on a French bank.
+- What's new: four plain lines added to the December 10 entry
+  (Check this bank, hosted-style bank files keeping their marks and
+  dual-form, the README, the honest doors and edit note) and the
+  seen token bumped to 2026-12-10b.
+- Tests: tests/check-local-bankcheck.js, 93 checks. The doors and
+  README states against mock handles (late Reconnect, malformed
+  rescue, probe-then-write, no overwrite, fallback download, the
+  pick bug); a comment-only hosted-style bank whose marks, dual-form
+  and level basis land, whose Choices toggle stands in a real dealt
+  assessment and whose dual-form entry the counts dealer sees on
+  both sides, checker clean at 300 deals a question, the surface run
+  end to end at 500 with the report copied; a deliberately broken
+  bank (13 questions, 9 with faults, every planted fault named,
+  2/6 beside 1/3 as needs-your-eye with the example); a conflicting
+  bank (code wins twice, 2 malformed, 1 unknown, 1 differing
+  duplicate, nothing fatal); a French course. Existing gates:
+  check-local-documents 59/0 (its seen-key assertion updated to the
+  bumped token), check-local-builder 144/0, check-local-pilot 126/0,
+  check-choices-body 54/0, print-smoke 64, gate-boot 68/0,
+  gate-boot-math-9 105/0, gate-resume 37, check-local-advtools 73/0
+  after fixing one assertion that was already stale before this
+  pass (it expected the pre-naming-pass Brightspace title, Math 9
+  Local Review: Practice Set; the naming pass had made it an
+  Assessment).
+- Help drafts, not edited, now stale where they say: comment
+  registrations are inert locally and the warning document 3 builds
+  on that (they are read, code wins, Check this bank lists the
+  rest); teachers have no deal-sweep tool and the manual routine is
+  the whole of document 4 (Check this bank is that tool, 2,000 deals
+  by default, with its limits stated); the resume banner's hosted
+  practice wording (assessment words now, limits included, so it can
+  be quoted); the free-text edit warning living only in help (it is
+  at the point of editing now, though the save itself still does not
+  block); folder housekeeping with no README in the folder (one is
+  offered, and its text covers the recipe, copy-first and dated
+  backup ground in short form); and any label list missing Check
+  this bank, the README button, or the Return note, with Reconnect
+  now the first door.

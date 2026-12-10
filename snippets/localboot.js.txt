@@ -32,6 +32,12 @@
       if(staged&&staged.course&&staged.course.id===id&&typeof staged.bankText==="string"&&staged.bankText){
         c=staged.course;
         window.__LOCAL_BANKTEXT=staged.bankText;
+        /* Comment registrations parsed at the folder read (Dec 10,
+           2026), applied by the bank loader after the bank code
+           runs. Absent in a record staged before this pass, which
+           the apply step treats as none. */
+        window.__LOCAL_COMMENT_REGS=staged.commentRegs||null;
+        window.__LOCAL_COMMENT_DIAG=staged.regDiagnostics||null;
         window.__LOCAL_COURSE=true;
       }
     }catch(e){}

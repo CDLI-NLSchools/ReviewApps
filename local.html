@@ -328,6 +328,12 @@
       if(staged&&staged.course&&staged.course.id===id&&typeof staged.bankText==="string"&&staged.bankText){
         c=staged.course;
         window.__LOCAL_BANKTEXT=staged.bankText;
+        /* Comment registrations parsed at the folder read (Dec 10,
+           2026), applied by the bank loader after the bank code
+           runs. Absent in a record staged before this pass, which
+           the apply step treats as none. */
+        window.__LOCAL_COMMENT_REGS=staged.commentRegs||null;
+        window.__LOCAL_COMMENT_DIAG=staged.regDiagnostics||null;
         window.__LOCAL_COURSE=true;
       }
     }catch(e){}
@@ -3289,6 +3295,7 @@ function E(id,unit,indicators,level,kind,gen,hints){var e={id:id,unit:unit,indic
    script file would be blocked. */
 if(window.__COURSE&&window.__LOCAL_BANKTEXT){
   document.write('<script>'+window.__LOCAL_BANKTEXT.replace(/<\/script/gi,"<\\/script")+'<\/script>');
+  document.write('<script>' + "/* Comment registrations, applied (Dec 10, 2026). This runs on a\n   local course page right after the staged bank files and right\n   before the window.CR_MARKS / BIMODAL / LEVELBASIS assignments,\n   so it sees exactly what the bank code itself registered.\n   The rule is fill if absent, per question: a comment registers\n   marks, a dual-form class or a level basis only where the code\n   registered nothing for that question. CODE WINS every\n   disagreement. That deliberately differs from assemble-bank.py,\n   whose generated maps replace whatever the source files set,\n   because the assembler is the last word on a hosted bank it is\n   building, while here the bank files in a teacher's folder are\n   the finished article: a code map in them was put there on\n   purpose, and a stale comment must never quietly overrule it.\n   Nothing is written back into the folder. Every disagreement,\n   every comment naming a question the bank does not hold, and\n   the parse diagnostics from the folder read (duplicates and\n   malformed lines) are stashed on window.__LOCAL_REG_DIAGNOSTICS\n   for Check this bank to report in plain words. A comment naming\n   an unknown question registers nothing: it is a typo to fix,\n   not a registration to keep. A staged record from before this\n   pass carries no comment registrations and behaves exactly as\n   it did. */\n(function(){\n  var parse=window.__LOCAL_COMMENT_DIAG||{};\n  var out={duplicates:parse.duplicates||[],malformed:parse.malformed||[],\n    conflicts:[],unknown:[],hasComments:false,\n    counts:{crmarks:{comments:0,applied:0,agreed:0},\n            bimodal:{comments:0,applied:0,agreed:0},\n            levelbasis:{comments:0,applied:0,agreed:0}}};\n  window.__LOCAL_REG_DIAGNOSTICS=out;\n  var regs=window.__LOCAL_COMMENT_REGS;\n  if(!regs)return;\n  var ids={};\n  if(typeof BANK!==\"undefined\"&&BANK)BANK.forEach(function(e){if(e&&e.id)ids[e.id]=1;});\n  [[\"crmarks\",\"__BANK_CRMARKS\"],[\"bimodal\",\"__BANK_BIMODAL\"],[\"levelbasis\",\"__BANK_LEVELBASIS\"]].forEach(function(pair){\n    var kind=pair[0],key=pair[1],from=regs[kind]||{};\n    var keys=Object.keys(from);\n    if(!keys.length)return;\n    out.hasComments=true;\n    if(!window[key]||typeof window[key]!==\"object\")window[key]={};\n    var map=window[key];\n    keys.forEach(function(id){\n      out.counts[kind].comments++;\n      if(!ids[id]){out.unknown.push({kind:kind,id:id,value:from[id]});return;}\n      if(Object.prototype.hasOwnProperty.call(map,id)){\n        if(String(map[id])===String(from[id]))out.counts[kind].agreed++;\n        else out.conflicts.push({kind:kind,id:id,comment:from[id],code:map[id]});\n        return;   /* code wins, agreed or not */\n      }\n      map[id]=from[id];\n      out.counts[kind].applied++;\n    });\n  });\n})();" + '<\/script>');
   document.write('<script>window.CR_MARKS=window.__BANK_CRMARKS||{};<\/script>');
   document.write('<script>window.BIMODAL=window.__BANK_BIMODAL||{};<\/script>');
   document.write('<script>window.LEVELBASIS=window.__BANK_LEVELBASIS||{};<\/script>');
@@ -5337,6 +5344,7 @@ function tApplySetTitle(kind){
   var SN=(window.__COURSE?window.__COURSE.shortName:"Course");
   var kindName={sheet:L9("Practice Sheet","Feuille de pratique"),test:L9("Practice Test","Test de pratique"),exam:L9("Practice Exam","Examen de pratique")}[kind]||"";
   if(window.__LOCAL_COURSE&&(kind==="test"||kind==="exam"))kindName=L9("Assessment","Évaluation");
+  if(window.__LOCAL_COURSE&&kind==="sheet")kindName=L9("Assessment Sheet","Feuille d'évaluation");
   _fileBase=FR9?(SN+" - "+kindName):(SN+" "+kindName);
   var scope=tScopeLabel(s);
   if(scope)_fileBase+=" - "+scope;
@@ -6277,7 +6285,7 @@ function advSetRestore(){
     var exO={srItems:sr,crItems:cr,single:!!P.single,short:!!P.short};
     var lv=examLive(exO);exO.srMarks=lv.sr;exO.crMarks=lv.cr;exO.l3Marks=lv.l3;exO.total=lv.total;
     examState={ex:exO,s:P.s||s,single:!!P.single,wsCrF:(typeof P.wsCrF==="number")?P.wsCrF:2.3,scope:P.scope||"",title:P.title||"",sepAnsSheet:(typeof P.sepAns==="boolean"?P.sepAns:undefined),bsVars:(typeof P.bsVars==="number"?P.bsVars:undefined),t0:Date.now()-(P.elapsed||0)};
-    wordName=examState.single?((window.__COURSE?window.__COURSE.shortName:"Course")+" Practice Test.docx"):((window.__COURSE?window.__COURSE.shortName:"Course")+" Practice Exam.docx");
+    wordName=window.__LOCAL_COURSE?((window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Assessment.docx"," - Évaluation.docx")):(examState.single?((window.__COURSE?window.__COURSE.shortName:"Course")+" Practice Test.docx"):((window.__COURSE?window.__COURSE.shortName:"Course")+" Practice Exam.docx"));
     T=null;
     if(TEACHER){T=advTCtx("exam",P,examState.s);sr.concat(cr).forEach(function(it){advAdopt(it.q);});}
     renderExam();
@@ -6402,8 +6410,20 @@ function resumeShowBanner(save,mode){
   bar.className="resumebar";bar.id="resumeBar";
   var lead,detail;
   if(save.view==="exam"){
-    lead=L9("You started this practice test earlier on this device, and it is saved.","Tu as commencé ce test de pratique plus tôt sur cet appareil, et il est enregistré.");
-    detail=L9("Resume brings back the same test with its timer where it left off. Start fresh clears the saved test.","Reprendre ramène le même test avec son minuteur où il s'était arrêté. Recommencer efface le test enregistré.");
+    /* Local wording (Dec 10, 2026): a summative assessment, no
+       visible timer to promise, and the limits said out loud.
+       One in-progress copy per course, in this browser only,
+       kept for seven days from the last time it was worked on
+       (every save restamps it), and it is the questions as the
+       bank dealt them: text typed directly on the paper is not
+       in it, and it is no substitute for saving to the folder
+       registry. Hosted wording byte for byte. */
+    lead=window.__LOCAL_COURSE
+      ?L9("You have an unsaved assessment for this course in this browser.","Tu as une évaluation non enregistrée pour ce cours dans ce navigateur.")
+      :L9("You started this practice test earlier on this device, and it is saved.","Tu as commencé ce test de pratique plus tôt sur cet appareil, et il est enregistré.");
+    detail=window.__LOCAL_COURSE
+      ?L9("Resume brings back the same questions. This browser keeps one in-progress assessment per course, for seven days from the last time you worked on it, and text typed directly on the paper is not in it. Save to the folder registry when it matters. Start fresh clears this copy.","Reprendre ramène les mêmes questions. Ce navigateur garde une évaluation en cours par cours, pendant sept jours après la dernière fois que tu y as travaillé, et le texte tapé directement sur la copie n'y est pas. Enregistre au registre du dossier quand ça compte. Recommencer efface cette copie.")
+      :L9("Resume brings back the same test with its timer where it left off. Start fresh clears the saved test.","Reprendre ramène le même test avec son minuteur où il s'était arrêté. Recommencer efface le test enregistré.");
   }else if(mode==="onlineBoot"){
     if(resumeHasProgress((save.body||{}).state||[])){
       lead=L9("You started this set earlier on this device, and your answers are saved.","Tu as commencé cette série plus tôt sur cet appareil, et tes réponses sont enregistrées.");
@@ -6452,7 +6472,7 @@ function resumeRebuildExam(save){
   var exO={srItems:sr,crItems:cr,single:!!b.single,short:!!b.short};
   var lv=examLive(exO);exO.srMarks=lv.sr;exO.crMarks=lv.cr;exO.l3Marks=lv.l3;exO.total=lv.total;
   examState={ex:exO,s:b.s||settings(),single:!!b.single,wsCrF:(typeof b.wsCrF==="number")?b.wsCrF:2.3,scope:b.scope||"",title:b.title||"",sepAnsSheet:(typeof b.sepAns==="boolean"?b.sepAns:undefined),bsVars:(typeof b.bsVars==="number")?b.bsVars:undefined,t0:Date.now()-((b.elapsed)||0)};
-  wordName=examState.single?((window.__COURSE?window.__COURSE.shortName:"Course")+" Practice Test.docx"):((window.__COURSE?window.__COURSE.shortName:"Course")+" Practice Exam.docx");
+  wordName=(window.__COURSE?window.__COURSE.shortName:"Course")+(window.__LOCAL_COURSE?L9(" Assessment.docx"," - Évaluation.docx"):(examState.single?" Practice Test.docx":" Practice Exam.docx"));
   T=null;
   if(TEACHER){T=advTCtx("exam",{T:null},examState.s);sr.concat(cr).forEach(function(it){advAdopt(it.q);});}
   _resumeAppliedSig=save.sig;
@@ -6512,6 +6532,12 @@ function resumeBootCheck(){
   if(examState||sheetState)return;
   var save=resumeLoad();if(!save)return;
   if(save.view==="exam"){resumeShowBanner(save,"examBoot");return;}
+  /* Local mode: online practice is off, so a stored online set
+     (the same browser, a course id that later became local, a
+     hand-carried storage record) is never offered at boot. The
+     after-render path already refused it; this was the hole.
+     Only an assessment save is offered here. */
+  if(window.__LOCAL_COURSE)return;
   if(save.view!=="online")return;
   if(!save.body||!save.body.items)return;
   if(typeof BANK==="undefined"||!BANK.length)return;
@@ -6562,7 +6588,7 @@ function tRebuildFromURL(){
     var wsCrF=(typeof s.wsCr==="number"&&!isNaN(s.wsCr))?s.wsCr:2.3;
     var scope=single?(L9("Unit ","Unité ")+s.units[0]+" \u00B7 "+UNITS[s.units[0]]):s.units.map(function(u){return L9("Unit ","Unité ")+u;}).join(", ");
     var title=single?(FR9?((window.__COURSE?window.__COURSE.shortName:"Course")+" : Test de pratique"):((window.__COURSE?window.__COURSE.shortName:"Course")+": Practice Test")):(FR9?((window.__COURSE?window.__COURSE.shortName:"Course")+" : Examen de pratique"):((window.__COURSE?window.__COURSE.shortName:"Course")+": Practice Exam"));
-    wordName=single?(window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Practice Test.docx"," - Test de pratique.docx"):(window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Practice Exam.docx"," - Examen de pratique.docx");
+    wordName=window.__LOCAL_COURSE?((window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Assessment.docx"," - Évaluation.docx")):(single?(window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Practice Test.docx"," - Test de pratique.docx"):(window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Practice Exam.docx"," - Examen de pratique.docx"));
     var exO={srItems:srItems,crItems:crItems,single:single,short:false};
     exO.srMarks=srItems.length;
     exO.crMarks=crItems.reduce(function(a,it){return a+it.marks;},0);
@@ -6581,7 +6607,7 @@ function tRebuildFromURL(){
     var avoid3={},items3=[];
     body.split(",").forEach(function(tok){if(tok){var q=tBuildTok(tok,avoid3,salt);if(q)items3.push(q);}});
     if(!items3.length)return false;
-    wordName=(window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Practice Sheet.docx"," - Feuille de pratique.docx");
+    wordName=(window.__COURSE?window.__COURSE.shortName:"Course")+(window.__LOCAL_COURSE?L9(" Assessment Sheet.docx"," - Feuille d'évaluation.docx"):L9(" Practice Sheet.docx"," - Feuille de pratique.docx"));
     T=null;
     sheetState={items:items3,s:s,thin:false,sepAnsSheet:_ans,bsVars:_bsv};
     if(TEACHER)T={view:"sheet",salt:salt,scope:{units:s.units.slice(),inds:s.inds.slice(),midCap:!!s.midCap,finalCap:!!s.finalCap},edited:edited,textEdited:false,picker:null};
@@ -8791,7 +8817,7 @@ function startExam(){
   var wsCrF=(typeof s.wsCr==="number"&&!isNaN(s.wsCr))?s.wsCr:2.3;
   var scope=single?(L9("Unit ","Unité ")+s.units[0]+" \u00B7 "+UNITS[s.units[0]]+(_ts?(" \u00B7 "+testNameFor(_ts.test)):"")):s.units.map(function(u){return L9("Unit ","Unité ")+u;}).join(", ");
   var title=single?(FR9?((window.__COURSE?window.__COURSE.shortName:"Course")+" : Test de pratique"):((window.__COURSE?window.__COURSE.shortName:"Course")+": Practice Test")):(FR9?((window.__COURSE?window.__COURSE.shortName:"Course")+" : Examen de pratique"):((window.__COURSE?window.__COURSE.shortName:"Course")+": Practice Exam"));
-  wordName=single?(window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Practice Test.docx"," - Test de pratique.docx"):(window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Practice Exam.docx"," - Examen de pratique.docx");
+  wordName=window.__LOCAL_COURSE?((window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Assessment.docx"," - Évaluation.docx")):(single?(window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Practice Test.docx"," - Test de pratique.docx"):(window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Practice Exam.docx"," - Examen de pratique.docx"));
   T=null;
   examState={ex:ex,s:s,single:single,wsCrF:wsCrF,scope:scope,title:title,t0:Date.now(),testScope:_ts?{unit:_ts.unit,test:_ts.test}:null};
   if(TEACHER){
@@ -8913,7 +8939,7 @@ function renderExam(){
     +(window.__LOCAL_COURSE?tLocalExamNoticeHtml(lv):((T&&T.edited)?'<p class="thinNote">You edited this paper: it now has '+lv.sr+' selected-response marks and '+lv.cr+' constructed-response marks, '+lv.total+' marks in total. The paper, the answer key and the totals all follow the edited set.</p>':((examState.testScope?ex.short:(ex.short||examShortNow(ex)))?'<p class="thinNote">'+(examState.testScope?testShortLine(ex):L9("Heads up: the bank could not fill every exam slot for this selection yet, so this paper runs short of the full blueprint.","Attention : la banque n'a pas encore pu remplir toutes les places de l'examen pour cette sélection, alors cette copie est plus courte que le plan complet."))+'</p>':"")))
     +tExamPanelHtml()
     +'<div class="row">'+(TEACHER?'<button type="button" id="editExamBtn">'+(window.__LOCAL_COURSE?"Edit the assessment":"Edit the exam")+'</button>':"")+'<button type="button" id="printPaperBtn">'+(window.__LOCAL_COURSE?L9("Student assessment (PDF)","Évaluation de l'élève (PDF)"):L9("Print the exam paper","Imprimer la copie d'examen"))+'</button>'+(window.__LOCAL_COURSE?'<button type="button" id="printBothBtn" class="sec">'+L9("Student and answer key (PDF)","Élève et corrigé (PDF)")+'</button>':"")+'<button type="button" id="printKeyBtn" class="sec">'+(window.__LOCAL_COURSE?L9("Answer key (PDF)","Corrigé (PDF)"):L9("Print the answer key","Imprimer le corrigé"))+'</button><button type="button" id="wordBtn" class="sec">'+L9("Download Word file","Télécharger le fichier Word")+'</button>'+(window.__LOCAL_COURSE?"":'<button type="button" id="copyDocsBtn" class="sec">'+L9("Copy for Google Docs","Copier pour Google Docs")+'</button>')+'</div>'
-    +(window.__LOCAL_COURSE?'<p class="hint" id="editHint" hidden>Editing is on: click any text in the assessment below and type to change it, or delete a question you do not want. Drag the bar at the bottom of a Section B answer box to make that box taller or shorter. What you see is what prints.</p>':'<p class="hint" id="editHint" hidden>Editing is on: click any text in the exam below and type to change it, or delete a question you do not want. Drag the bar at the bottom of a Section B answer box to make that box taller or shorter. What you see is what prints and what copies.</p>')
+    +'<p class="hint" id="editHint" hidden>'+(window.__LOCAL_COURSE?L9("Editing is on: click any text in the assessment below and type to change it, or delete a question you do not want. Drag the bar at the bottom of a Section B answer box to make that box taller or shorter. What you see is what prints and what goes into the Word file. These typed changes belong to this copy only: they do not change the bank files, and they are not kept if you save the assessment to the folder, reopen it, or resume it later, because saving keeps the questions as the bank dealt them. Print or download this copy before saving or leaving this page.","La modification est activée : clique sur n'importe quel texte de l'évaluation ci-dessous et tape pour le changer, ou supprime une question que tu ne veux pas. Glisse la barre au bas d'une case de réponse de la section B pour rendre cette case plus haute ou plus courte. Ce que tu vois est ce qui s'imprime et ce qui va dans le fichier Word. Ces changements tapés appartiennent à cette copie seulement : ils ne changent pas les fichiers de banque, et ils ne sont pas gardés si tu enregistres l'évaluation dans le dossier, si tu la rouvres, ou si tu la reprends plus tard, car l'enregistrement garde les questions telles que la banque les a distribuées. Imprime ou télécharge cette copie avant d'enregistrer ou de quitter cette page."):L9("Editing is on: click any text in the exam below and type to change it, or delete a question you do not want. Drag the bar at the bottom of a Section B answer box to make that box taller or shorter. What you see is what prints, what copies, and what goes into the Word file. These typed changes belong to this copy only: they do not change the question bank, no set link or code carries them, and they are not kept if you reopen or resume this test later, because those bring back the questions as the bank dealt them. Print, copy or download this copy before leaving this page.","La modification est activée : clique sur n'importe quel texte de l'examen ci-dessous et tape pour le changer, ou supprime une question que tu ne veux pas. Glisse la barre au bas d'une case de réponse de la section B pour rendre cette case plus haute ou plus courte. Ce que tu vois est ce qui s'imprime, ce qui se copie, et ce qui va dans le fichier Word. Ces changements tapés appartiennent à cette copie seulement : ils ne changent pas la banque de questions, aucun lien ni code d'ensemble ne les porte, et ils ne sont pas gardés si tu rouvres ou reprends ce test plus tard, car ces voies ramènent les questions telles que la banque les a distribuées. Imprime, copie ou télécharge cette copie avant de quitter cette page."))+'</p>'
     +'<p class="hint" id="copyStatus" role="status"></p>'
     +'<div class="sheetPrev" id="sheetPrev">'+paper+'<div class="keybreak">'+key+'</div></div></div>';
   typesetMath($("sheetPrev"));typesetMath($("printArea"));if($("tExamPanel"))typesetMath($("tExamPanel"));
@@ -8944,7 +8970,7 @@ function startSheet(){
   if(s.mcCount+s.ncCount<1){$("session").innerHTML='<div class="card"><p>'+L9("Set the Multiple choice, Numeric and Written counts to at least one question in total, then make the sheet again.","Règle les nombres de questions à choix multiple, numériques et à réponse écrite à au moins une question au total, puis refais la feuille.")+'</p></div>';return;}
   var res=withSeed(_sd,function(){return drawSheetSet(s);});
   if(!res.items.length){$("session").innerHTML='<div class="card"><p>'+(s.units.length?L9("No questions match that selection yet.","Aucune question ne correspond encore à cette sélection."):L9("Choose at least one unit above ,  or use the Mid-course review or Final review button ,  then start again.","Choisis au moins une unité ci-dessus, ou utilise le bouton Révision de mi-parcours ou Révision finale, puis recommence."))+'</p></div>';return;}
-  wordName=(window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Practice Sheet.docx"," - Feuille de pratique.docx");
+  wordName=(window.__COURSE?window.__COURSE.shortName:"Course")+(window.__LOCAL_COURSE?L9(" Assessment Sheet.docx"," - Feuille d'évaluation.docx"):L9(" Practice Sheet.docx"," - Feuille de pratique.docx"));
   T=null;
   sheetState={items:res.items,s:s,thin:res.thin};
   countEvent("sheet_generate",[analyticsCourse(),"practice"]);if(s.wantKey)countEvent("sheet_generate",[analyticsCourse(),"key"]);
@@ -8971,11 +8997,11 @@ function tRegDocTitle(state,dflt){
 function renderSheet(){
   var s=sheetState.s;var res={items:sheetState.items,thin:sheetState.thin};
   var unitNames=s.units.map(function(u){return L9("Unit ","Unité ")+u;}).join(", ");
-  wordName=(window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Practice Sheet.docx"," - Feuille de pratique.docx");
+  wordName=(window.__COURSE?window.__COURSE.shortName:"Course")+(window.__LOCAL_COURSE?L9(" Assessment Sheet.docx"," - Feuille d'évaluation.docx"):L9(" Practice Sheet.docx"," - Feuille de pratique.docx"));
   var html=tPrintCodeBlock("sheet")+'<div class="sheetbrand"><img src="cdli-logo.svg" alt="CDLI"></div><div class="nameline"><div>'+L9("Name:","Nom :")+'<span></span></div><div>'+L9("Date:","Date :")+'<span></span></div></div>';
   var wsMcF=(typeof s.wsMc==="number"&&!isNaN(s.wsMc))?s.wsMc:0;
   var wsCrF=(typeof s.wsCr==="number"&&!isNaN(s.wsCr))?s.wsCr:2.3;
-  html+='<h1 style="font-size:1.3rem;">'+tRegDocTitle(sheetState,(window.__COURSE?window.__COURSE.shortName:"Course")+L9(": Practice Sheet"," : Feuille de pratique"))+'</h1><p>'+unitNames+(s.inds.length?(" \u00B7 "+L9("Indicators: ","Notions : ")+s.inds.join(", ")):"")+' \u00B7 '+res.items.length+' questions \u00B7 '+((wsMcF>0||wsCrF>0)?((window.__COURSE&&window.__COURSE.sheetWork&&window.__COURSE.sheetWork[0])||'Show all workings in the space provided.'):((window.__COURSE&&window.__COURSE.sheetWork&&window.__COURSE.sheetWork[1])||'Show all workings on your own paper.'))+'</p>';
+  html+='<h1 style="font-size:1.3rem;">'+tRegDocTitle(sheetState,(window.__COURSE?window.__COURSE.shortName:"Course")+(window.__LOCAL_COURSE?L9(": Assessment Sheet"," : Feuille d'évaluation"):L9(": Practice Sheet"," : Feuille de pratique")))+'</h1><p>'+unitNames+(s.inds.length?(" \u00B7 "+L9("Indicators: ","Notions : ")+s.inds.join(", ")):"")+' \u00B7 '+res.items.length+' questions \u00B7 '+((wsMcF>0||wsCrF>0)?((window.__COURSE&&window.__COURSE.sheetWork&&window.__COURSE.sheetWork[0])||'Show all workings in the space provided.'):((window.__COURSE&&window.__COURSE.sheetWork&&window.__COURSE.sheetWork[1])||'Show all workings on your own paper.'))+'</p>';
   var sepAnsSheet=mcAnswerSheetOn(sheetState);
   var mcItems=res.items.filter(function(q){return q.type==="mc";});
   var crItems=res.items.filter(function(q){return q.type!=="mc";});
@@ -8997,7 +9023,7 @@ function renderSheet(){
   if(sepAnsSheet&&mcItems.length&&!crItems.length)html+=mcAnswerBlock(mcEntries);
   html+='<p style="font-size:.85rem;color:#555;">'+L9("Spotted a problem with a question on this sheet? Write down its unit and question number and let your teacher know.","Tu as repéré un problème dans une question de cette feuille ? Note son unité et son numéro de question et dis-le à ton enseignant.")+'</p>';
   if(s.wantKey){
-  html+='<div class="keybreak"><h1 style="font-size:1.3rem;">'+(window.__LOCAL_COURSE?tRegDocTitle(sheetState,(window.__COURSE?window.__COURSE.shortName:"Course")+L9(": Practice Sheet"," : Feuille de pratique"))+L9(": Answer Key, with worked solutions"," : Corrigé, avec solutions détaillées"):L9("Answer Key, with worked solutions","Corrigé, avec solutions détaillées"))+'</h1>';
+  html+='<div class="keybreak"><h1 style="font-size:1.3rem;">'+(window.__LOCAL_COURSE?tRegDocTitle(sheetState,(window.__COURSE?window.__COURSE.shortName:"Course")+(window.__LOCAL_COURSE?L9(": Assessment Sheet"," : Feuille d'évaluation"):L9(": Practice Sheet"," : Feuille de pratique")))+L9(": Answer Key, with worked solutions"," : Corrigé, avec solutions détaillées"):L9("Answer Key, with worked solutions","Corrigé, avec solutions détaillées"))+'</h1>';
   if(sepAnsSheet&&mcItems.length)html+='<h2 style="font-size:1.05rem;">'+L9("Section A answers","Réponses de la section A")+'</h2><p style="font-size:.92rem;">'+mcKeySentence()+'</p>'+mcKeyGrid(mcEntries);
   renderItems.forEach(function(q,i){
     var ans=keyAns(q);
@@ -9006,11 +9032,11 @@ function renderSheet(){
   html+='</div>';
   }
   $("printArea").innerHTML=html;
-  $("session").innerHTML='<div class="card"><p>'+(FR9?("Ta feuille de pratique est prête ("+res.items.length+" questions"+(s.wantKey?", avec le corrigé sur ses propres pages à la fin":"")+"). Elle est montrée ci-dessous, exactement comme elle s'imprimera."):("Your practice sheet is ready ("+res.items.length+" questions"+(s.wantKey?", with the answer key on its own pages at the end":"")+"). It is shown below, exactly as it will print."))+'</p>'
-    +(res.thin?'<p class="thinNote">'+L9("Heads up: the question bank is still thin for this selection, so this sheet repeats practice on the same question shape (with new numbers) because there are not yet enough different questions to fill it.","Attention : la banque de questions est encore mince pour cette sélection, alors cette feuille répète la pratique sur la même forme de question (avec de nouveaux nombres), car il n'y a pas encore assez de questions différentes pour la remplir.")+'</p>':"")
+  $("session").innerHTML='<div class="card"><p>'+(window.__LOCAL_COURSE?L9("Your assessment sheet is ready ("+res.items.length+" questions"+(s.wantKey?", with the answer key on its own pages at the end":"")+"). It is shown below, exactly as it will print.","Ta feuille d'évaluation est prête ("+res.items.length+" questions"+(s.wantKey?", avec le corrigé sur ses propres pages à la fin":"")+"). Elle est montrée ci-dessous, exactement comme elle s'imprimera."):(FR9?("Ta feuille de pratique est prête ("+res.items.length+" questions"+(s.wantKey?", avec le corrigé sur ses propres pages à la fin":"")+"). Elle est montrée ci-dessous, exactement comme elle s'imprimera."):("Your practice sheet is ready ("+res.items.length+" questions"+(s.wantKey?", with the answer key on its own pages at the end":"")+"). It is shown below, exactly as it will print.")))+'</p>'
+    +(res.thin?'<p class="thinNote">'+(window.__LOCAL_COURSE?L9("Heads up: the question bank is still thin for this selection, so this sheet repeats the same question shape (with new numbers) because there are not yet enough different questions to fill it.","Attention : la banque de questions est encore mince pour cette sélection, alors cette feuille répète la même forme de question (avec de nouveaux nombres), car il n'y a pas encore assez de questions différentes pour la remplir."):L9("Heads up: the question bank is still thin for this selection, so this sheet repeats practice on the same question shape (with new numbers) because there are not yet enough different questions to fill it.","Attention : la banque de questions est encore mince pour cette sélection, alors cette feuille répète la pratique sur la même forme de question (avec de nouveaux nombres), car il n'y a pas encore assez de questions différentes pour la remplir."))+'</p>':"")
     +tSheetPanelHtml()
     +'<div class="row">'+(TEACHER?'<button type="button" id="editBtn">Edit the sheet</button>':"")+'<button type="button" id="wordBtn" class="sec">'+L9("Download Word file","Télécharger le fichier Word")+'</button>'+(window.__LOCAL_COURSE?"":'<button type="button" id="copyDocsBtn" class="sec">'+L9("Copy for Google Docs","Copier pour Google Docs")+'</button>')+'<button type="button" id="printBtn" class="sec">'+L9("Print / save the sheet","Imprimer / enregistrer la feuille")+'</button></div>'
-    +'<p class="hint" id="editHint" hidden>Editing is on: click any text in the sheet below and type to change it, or delete a question you do not want. Drag the bar at the bottom of an answer box to make that box taller or shorter. What you see is what prints and what copies. Most math is regular text and can be changed directly; typeset expressions are rendered, so if you need different numbers in one of those, regenerate the sheet instead.</p>'
+    +'<p class="hint" id="editHint" hidden>'+(window.__LOCAL_COURSE?L9("Editing is on: click any text in the sheet below and type to change it, or delete a question you do not want. Drag the bar at the bottom of an answer box to make that box taller or shorter. What you see is what prints and what goes into the Word file. These typed changes belong to this copy only: they do not change the bank files, and they are not kept if you save the sheet to the folder or reopen it later, because saving keeps the questions as the bank dealt them. Print or download this copy before saving or leaving this page. Most math is regular text and can be changed directly; typeset expressions are rendered, so if you need different numbers in one of those, regenerate the sheet instead.","La modification est activée : clique sur n'importe quel texte de la feuille ci-dessous et tape pour le changer, ou supprime une question que tu ne veux pas. Glisse la barre au bas d'une case de réponse pour rendre cette case plus haute ou plus courte. Ce que tu vois est ce qui s'imprime et ce qui va dans le fichier Word. Ces changements tapés appartiennent à cette copie seulement : ils ne changent pas les fichiers de banque, et ils ne sont pas gardés si tu enregistres la feuille dans le dossier ou si tu la rouvres plus tard, car l'enregistrement garde les questions telles que la banque les a distribuées. Imprime ou télécharge cette copie avant d'enregistrer ou de quitter cette page. La plupart des mathématiques sont du texte ordinaire et peuvent être changées directement; les expressions composées sont rendues, alors si tu as besoin d'autres nombres dans l'une d'elles, régénère la feuille à la place."):L9("Editing is on: click any text in the sheet below and type to change it, or delete a question you do not want. Drag the bar at the bottom of an answer box to make that box taller or shorter. What you see is what prints, what copies, and what goes into the Word file. These typed changes belong to this copy only: they do not change the question bank, no set link or code carries them, and they are not kept if you reopen this sheet later, because that brings back the questions as the bank dealt them. Print, copy or download this copy before leaving this page. Most math is regular text and can be changed directly; typeset expressions are rendered, so if you need different numbers in one of those, regenerate the sheet instead.","La modification est activée : clique sur n'importe quel texte de la feuille ci-dessous et tape pour le changer, ou supprime une question que tu ne veux pas. Glisse la barre au bas d'une case de réponse pour rendre cette case plus haute ou plus courte. Ce que tu vois est ce qui s'imprime, ce qui se copie, et ce qui va dans le fichier Word. Ces changements tapés appartiennent à cette copie seulement : ils ne changent pas la banque de questions, aucun lien ni code d'ensemble ne les porte, et ils ne sont pas gardés si tu rouvres cette feuille plus tard, car cette voie ramène les questions telles que la banque les a distribuées. Imprime, copie ou télécharge cette copie avant de quitter cette page. La plupart des mathématiques sont du texte ordinaire et peuvent être changées directement; les expressions composées sont rendues, alors si tu as besoin d'autres nombres dans l'une d'elles, régénère la feuille à la place."))+'</p>'
     +'<p class="hint" id="copyStatus" role="status"></p>'
     +'<div class="sheetPrev" id="sheetPrev">'+html+'</div></div>';
   typesetMath($("sheetPrev"));typesetMath($("printArea"));if($("tSheetPanel"))typesetMath($("tSheetPanel"));
@@ -9697,7 +9723,7 @@ function makeWordDocx(rootEl,st){
   }
   return zipStore(files);
 }
-var wordName=(window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Practice Sheet.docx"," - Feuille de pratique.docx");
+var wordName=(window.__COURSE?window.__COURSE.shortName:"Course")+(window.__LOCAL_COURSE?L9(" Assessment Sheet.docx"," - Feuille d'évaluation.docx"):L9(" Practice Sheet.docx"," - Feuille de pratique.docx"));
 function downloadWordFile(statusEl){
   var prev=$("sheetPrev");
   if(!prev)return;
@@ -10214,10 +10240,10 @@ function bsQuizXml(poolsXml,nPools,nVars){
     +'<assessmentcontrol hide_question_pointsswitch="no" hintswitch="no" solutionswitch="yes" feedbackswitch="no" />'
     +'<presentation_material><flow_mat><material label="page header"><mattext d2l_2p0:isdisplayed="yes" texttype="text/html" /></material><material label="page footer"><mattext d2l_2p0:isdisplayed="yes" texttype="text/html" /></material></flow_mat></presentation_material>'
     +'<assess_procextension><d2l_2p0:intro_message d2l_2p0:isdisplayed="no" texttype="text/plain" />'
-    +'<category ident="'+(window.__COURSE?window.__COURSE.storagePrefix.toUpperCase():"APP")+'REVCAT" d2l_2p0:sortorder="1">'+(window.__COURSE?((window.__COURSE.appName)||(window.__COURSE.shortName+" Review")):"Review Apps")+'</category>'
+    +'<category ident="'+(window.__COURSE?window.__COURSE.storagePrefix.toUpperCase():"APP")+'REVCAT" d2l_2p0:sortorder="1">'+(window.__LOCAL_COURSE?((window.__COURSE&&window.__COURSE.shortName)||"Course"):(window.__COURSE?((window.__COURSE.appName)||(window.__COURSE.shortName+" Review")):"Review Apps"))+'</category>'
     +'<d2l_2p0:disable_right_click>no</d2l_2p0:disable_right_click><d2l_2p0:disable_pager_access>no</d2l_2p0:disable_pager_access><is_active>no</is_active><d2l_2p0:is_single_session>no</d2l_2p0:is_single_session><d2l_2p0:annotation_tools_enabled>yes</d2l_2p0:annotation_tools_enabled><d2l_2p0:date_start /><d2l_2p0:date_end /><d2l_2p0:date_due /><d2l_2p0:has_schedule_event>no</d2l_2p0:has_schedule_event><d2l_2p0:password /><d2l_2p0:is_attempt_Rldb>no</d2l_2p0:is_attempt_Rldb><d2l_2p0:is_subview_Rldb>no</d2l_2p0:is_subview_Rldb><d2l_2p0:time_limit>0</d2l_2p0:time_limit><d2l_2p0:show_clock>no</d2l_2p0:show_clock><d2l_2p0:enforce_time_limit>no</d2l_2p0:enforce_time_limit><d2l_2p0:quiz_start_type>no</d2l_2p0:quiz_start_type><d2l_2p0:grace_period>0</d2l_2p0:grace_period><d2l_2p0:late_limit>2</d2l_2p0:late_limit><d2l_2p0:attempts_allowed>0</d2l_2p0:attempts_allowed><d2l_2p0:attempt_restrictions /><d2l_2p0:mark_calculation_type>1</d2l_2p0:mark_calculation_type><d2l_2p0:is_forward_only>no</d2l_2p0:is_forward_only><d2l_2p0:paging_type_id>0</d2l_2p0:paging_type_id></assess_procextension>'
     +'<assessfeedback title=""><rubric><flow_mat><material><mattext texttype="yes" /></material></flow_mat></rubric><d2l_2p0:duration>0</d2l_2p0:duration><d2l_2p0:response_display_type_id>2</d2l_2p0:response_display_type_id><d2l_2p0:show_correct_answers>yes</d2l_2p0:show_correct_answers><d2l_2p0:submission_restrictip>no</d2l_2p0:submission_restrictip><d2l_2p0:show_class_average>no</d2l_2p0:show_class_average><d2l_2p0:show_score_distribution>no</d2l_2p0:show_score_distribution></assessfeedback>'
-    +'<section ident="CONTAINER_SECTION"><section title="Practice set" d2l_2p0:page="1" ident="SECT_BS_MAIN">'
+    +'<section ident="CONTAINER_SECTION"><section title="'+(window.__LOCAL_COURSE?L9("Assessment","Évaluation"):"Practice set")+'" d2l_2p0:page="1" ident="SECT_BS_MAIN">' 
     +'<presentation_material><flow_mat><flow_mat><material><mattext texttype="text/html" /></material></flow_mat></flow_mat></presentation_material>'
     +'<sectionproc_extension><d2l_2p0:display_section_name>yes</d2l_2p0:display_section_name><d2l_2p0:display_section_line>no</d2l_2p0:display_section_line><d2l_2p0:type_display_section>1</d2l_2p0:type_display_section></sectionproc_extension>'
     +poolsXml
@@ -10891,10 +10917,112 @@ if(window.__NOCOURSE){(function(){
 (function(){
   "use strict";
   var LS_KEY="raLocalCourse";
-  function L(en,fr){return window.__PKFR?fr:en;}
+  /* The picker sets __PKFR; a course page never does, so the
+     course's own language (FR9) is the fallback. Without it every
+     local course surface in this file was English, French bank or
+     not (fixed Dec 10, 2026). */
+  function L(en,fr){return (window.__PKFR||(typeof FR9!=="undefined"&&FR9))?fr:en;}
   function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
   function syntaxName(e){return String((e&&e.message)||e||"unknown error");}
   function clone(o){return JSON.parse(JSON.stringify(o));}
+
+  /* ---------- comment registrations (Dec 10, 2026) ----------
+     Hosted bank sources register three things in comments that
+     assemble-bank.py turns into code maps: CRMARKS (Section B
+     marks), BIMODAL (dual-form class) and LEVELBASIS (the level
+     basis label). The local loader used to read no comments at
+     all, so a bank file written in the hosted style silently
+     lost its marks and its dual-form questions here. Jason ruled
+     exactly those three, in exactly the assembler's spellings:
+       // CRMARKS: <id>=<whole number>
+       // BIMODAL: <id>=a   (or b)
+       // LEVELBASIS: <id>=<the rest of the line>
+     The sibling comments some hosted files carry (LEVEL:,
+     VARIANTS:, LENGTHS:) are notes to the bank author and are
+     deliberately NOT honoured. Parsing happens here, per file,
+     in manifest order, on both folder routes; nothing is applied
+     at picker time (the trial evaluation only proves the files
+     load) and nothing is ever written back into the bank files.
+     The staged record carries the parsed registrations and the
+     parse diagnostics to the course page, where the bank loader
+     applies them after the bank code has run, filling only the
+     keys the code itself did not register (snippets/
+     localregapply.js.txt: code wins, and Check this bank reports
+     every disagreement).
+     Two readings of "malformed", both reported and neither
+     fatal. A comment that begins with one of the three keywords
+     and a colon but does not match the strict spelling is a
+     malformed candidate; the keyword must open the comment, so
+     ordinary prose like "no CRMARKS: the options cannot be
+     stripped" in a real hosted file is not mistaken for a broken
+     registration. And a value with junk stuck to it (marks of
+     2.5, a dual-form class of "banana") is malformed too, even
+     though the assembler's bare regex would quietly read 2 and b
+     out of those: a teacher who typed 2.5 did not mean 2, so the
+     line is listed for fixing and registers nothing. Among
+     comments the last one wins, as in the assembler, and a
+     duplicate is recorded, with whether the values differed. */
+  var LF_REG_KINDS=[
+    {kind:"crmarks",word:"CRMARKS",re:/^\/\/\s*CRMARKS:\s*([A-Za-z0-9\-]+)=(\d+)/},
+    {kind:"bimodal",word:"BIMODAL",re:/^\/\/\s*BIMODAL:\s*([A-Za-z0-9\-]+)=([ab])/},
+    {kind:"levelbasis",word:"LEVELBASIS",re:/^\/\/\s*LEVELBASIS:\s*([A-Za-z0-9\-]+)=(.+)$/}
+  ];
+  function parseCommentRegs(files){
+    var regs={crmarks:{},bimodal:{},levelbasis:{}};
+    var source={crmarks:{},bimodal:{},levelbasis:{}};
+    var diagnostics={duplicates:[],malformed:[]};
+    (files||[]).forEach(function(f){
+      String((f&&f.text)||"").split(/\r?\n/).forEach(function(line,li){
+        var at=line.search(/\/\/\s*(?:CRMARKS|BIMODAL|LEVELBASIS):/);
+        if(at<0)return;
+        var rest=line.slice(at);
+        LF_REG_KINDS.forEach(function(K){
+          if(!new RegExp("^\\/\\/\\s*"+K.word+":").test(rest))return;
+          var m=rest.match(K.re);
+          var where={kind:K.kind,file:String((f&&f.name)||""),line:li+1,text:rest.trim().slice(0,160)};
+          if(!m){diagnostics.malformed.push(where);return;}
+          var id=m[1],value=m[2];
+          if(K.kind==="levelbasis"){
+            value=String(value).trim();
+            if(!value){diagnostics.malformed.push(where);return;}
+          }else{
+            /* Junk stuck to the value: the character right after
+               the strict match may not continue it (2.5, 2x,
+               banana, ab). Spaces, a semicolon, a comma or the
+               end of the line are all clean endings. */
+            var tail=rest.slice(m[0].length);
+            if(/^[A-Za-z0-9_.\-]/.test(tail)){diagnostics.malformed.push(where);return;}
+            if(K.kind==="crmarks")value=parseInt(value,10);
+          }
+          if(Object.prototype.hasOwnProperty.call(regs[K.kind],id)){
+            diagnostics.duplicates.push({kind:K.kind,id:id,file:where.file,line:where.line,
+              previous:regs[K.kind][id],previousFile:source[K.kind][id]||"",value:value,
+              differs:String(regs[K.kind][id])!==String(value)});
+          }
+          regs[K.kind][id]=value;   /* among comments, the last one wins */
+          source[K.kind][id]=where.file;
+        });
+      });
+    });
+    return {regs:regs,diagnostics:diagnostics};
+  }
+  function lfRegKindName(kind){
+    return kind==="crmarks"?L("marks","points")
+      :(kind==="bimodal"?L("dual-form","double forme"):L("level basis","base du niveau"));
+  }
+
+  /* The folder README (Dec 10, 2026): one plain page a teacher
+     can put in the bank folder itself, where the next person to
+     inherit the folder will actually find it. The canonical text
+     is local-folder-README.txt beside the shell sources; this
+     string is that file, byte for byte, and
+     tests/check-local-bankcheck.js asserts the two stay equal.
+     README.txt, not .md, so Drive previews it as plain text for
+     everyone. The offer on the folder card never overwrites: it
+     probes for README.txt at the click and writes only on a
+     plain not-found. */
+  var LF_README="CDLI Assessment Builder: about this folder\n===========================================\n\nThis folder holds question banks for the CDLI Assessment Builder.\nIt contains questions, answers and worked solutions, so treat it\nlike a filing cabinet of tests with the answer keys inside.\n\nWhat is in here\n---------------\n\n- Bank files (names ending in .js): the questions themselves,\n  with their answers and worked solutions. Most questions make\n  new numbers each time they are used.\n- manifest.json: the list of courses in this folder. It says\n  which bank files make up each course, what each course is\n  called, and whether it is a summative bank with sharing off.\n- local-registry.json: the assessments saved from this folder,\n  each with its six-character code and description. It appears\n  the first time someone saves an assessment.\n- This README, if your group keeps it here.\n\nSaved codes are recipes, not frozen copies\n-------------------------------------------\n\nA saved code does not store a picture of the test. It stores a\nrecipe: which questions, in which order, with which numbers.\nWhen you open the code, the builder reads that recipe against\nthe bank files as they stand today. That is usually what you\nwant, because a corrected bank corrects every saved assessment\nthat uses it. It also means a reopened assessment can differ\nfrom the paper students wrote last term.\n\nSo keep the PDFs of every assessment you actually give, the\nstudent paper and the answer key together. The PDF is the\nrecord of what students wrote. The code is for getting the\nassessment back to work on.\n\nWhen to change a bank file in place\n-----------------------------------\n\nReplace or edit the bank file right here, in this folder, when\nevery saved code should get the change:\n\n- A wrong answer key, a wrong worked solution, or a question\n  that can deal a broken version of itself.\n- A clearer wording, a better diagram, or an improved question\n  you would want everywhere from now on.\n- New questions added to a course.\n\nTell the group what changed, briefly, so nobody is surprised\nin the middle of building a test. Let the folder finish syncing\nbefore and after a big change, and have one person do the\nfolder surgery at a time.\n\nWhen to copy the whole folder first\n-----------------------------------\n\nMake a dated copy of the entire folder somewhere else, then\nchange the copy (or keep the copy untouched), when:\n\n- A test has already been given, or is about to be given, and\n  it must stay exactly as it is while the bank moves on.\n- A new school year starts and you want last year's folder kept\n  as it was.\n- You want to experiment with a bank without risking the one\n  the department depends on.\n- You are about to do a big clean-up of any kind.\n\nA copy is a folder like any other, so the builder can be\npointed straight at it if you ever need it. Keep at least one\ndated copy somewhere that is not this folder, refreshed after\nlarge updates.\n\nDated backup files\n------------------\n\nFiles named like manifest.backup-2026-12-10.json or\nlocal-registry.backup-2026-12-10.json are rescue copies. If\nthe manifest or the registry ever becomes unreadable, for\nexample a sync accident or a hand edit gone wrong, the builder\ncopies the damaged file to a dated backup before any save\nreplaces it, so nothing is destroyed. They are not made during\nordinary work and they are not a history of the folder. If you\nfind one, something happened to that file, and whoever looks\nafter the bank should have a look before the next round of\nchanges.\n\nWho should have this folder\n---------------------------\n\nAnyone who can read this folder has the questions and the\nanswers. Anyone who can write to it can change what every\nteacher's builder loads, and saving an assessment needs write\naccess. So keep the circle deliberate: named teachers who\nteach these courses, never students, not even briefly and not\neven view-only, and no link that anyone can open. Take people\noff the folder when they move on, and check the sharing list\nonce a year, in September. One folder per circle of trust: if\nsomeone should see one course but not another, that is two\nfolders.\n\nCourse ids\n----------\n\nEach course in manifest.json has an id as well as a display\nname. Polish the display name any time. Do not rename the id\nlightly: saved assessments in the registry point at it, so\nchanging it orphans every assessment saved under the old one.\nUse the Manifest helper in the builder rather than editing\nmanifest.json by hand, and leave new courses summative, with\nset codes off, unless the bank is truly practice material.\n";
+  var LF_README_RE=/^readme(\.txt|\.md)?$/i;
 
   /* ---------- course config from a manifest entry ---------- */
   function buildCourse(mc){
@@ -10984,10 +11112,19 @@ if(window.__NOCOURSE){(function(){
   function loadFromFiles(fileMap,allJsNames){
     var map=normalizeMap(fileMap||{});
     var allJs=[],seenJs={};
+    /* allJsNames is now the folder's top-level file names, every
+       kind, where the route can enumerate them (Dec 10, 2026):
+       the .js list drives the unlisted notice as before, and the
+       full list says whether the folder already has a README.
+       The file-picker map holds every file anyway, so its keys
+       answer both questions. Only a top-level README counts. */
     var srcNames=allJsNames||Object.keys(map);
     srcNames.forEach(function(n){
       var base=String(n).split("/").pop();
       if(/\.js$/i.test(base)&&!seenJs[base]){seenJs[base]=1;allJs.push(base);}
+    });
+    var hasReadme=srcNames.concat(Object.keys(map)).some(function(n){
+      return String(n).indexOf("/")<0&&LF_README_RE.test(String(n));
     });
     var registryRaw=(map["local-registry.json"]==null)?null:String(map["local-registry.json"]);
     function finish(courses,errors,extra){
@@ -10997,7 +11134,7 @@ if(window.__NOCOURSE){(function(){
       var out={courses:courses,errors:errors,unlisted:unlisted,allJs:allJs,
         manifestRaw:(extra&&"manifestRaw" in extra)?extra.manifestRaw:null,
         manifestMalformed:!!(extra&&extra.manifestMalformed),
-        rawCourses:rawCourses,registryRaw:registryRaw};
+        rawCourses:rawCourses,registryRaw:registryRaw,hasReadme:hasReadme};
       return Promise.resolve(out);
     }
     var raw=map["manifest.json"];
@@ -11023,9 +11160,15 @@ if(window.__NOCOURSE){(function(){
         if(text==null)missing=String(name);else files.push({name:String(name),text:String(text)});
       });
       if(missing)return Promise.resolve({error:L("A bank file listed in manifest.json was not found in the folder: ","Un fichier de banque listé dans manifest.json est introuvable dans le dossier : ")+missing});
+      /* Comments are parsed per file, in manifest order, before
+         the texts are joined, and only parsed: the trial
+         evaluation applies nothing, and the course page applies
+         them after the bank code has had its say. */
+      var parsed=parseCommentRegs(files);
       return trialEval(files).then(function(res){
         if(!res.ok)return {error:L("A bank file could not be loaded (","Un fichier de banque n'a pas pu être chargé (")+res.file+"): "+res.error};
-        return {course:cfg,files:files,bankText:files.map(function(f){return f.text;}).join("\n"),entryCount:res.count};
+        return {course:cfg,files:files,bankText:files.map(function(f){return f.text;}).join("\n"),entryCount:res.count,
+          commentRegs:parsed.regs,regDiagnostics:parsed.diagnostics};
       });
     });
     return Promise.all(jobs).then(function(results){
@@ -11038,7 +11181,11 @@ if(window.__NOCOURSE){(function(){
   /* ---------- staging + navigation ---------- */
   function stageRecord(rec,folderName){
     try{
-      sessionStorage.setItem(LS_KEY,JSON.stringify({course:rec.course,bankText:rec.bankText,folderName:folderName||""}));
+      /* commentRegs and regDiagnostics ride along (Dec 10,
+         2026); a record staged before this pass simply lacks
+         them, and the course page treats absent as none. */
+      sessionStorage.setItem(LS_KEY,JSON.stringify({course:rec.course,bankText:rec.bankText,folderName:folderName||"",
+        commentRegs:rec.commentRegs||null,regDiagnostics:rec.regDiagnostics||null}));
     }catch(e){return false;}
     return true;
   }
@@ -11101,7 +11248,7 @@ if(window.__NOCOURSE){(function(){
       .then(function(w){return w.write(text).then(function(){return w.close();});});
   }
   function readFolderHandle(dirHandle){
-    var allJs=[];
+    var allJs=[],allNames=[];
     var enumerated=Promise.resolve();
     if(dirHandle.values){
       enumerated=(function(){
@@ -11111,7 +11258,7 @@ if(window.__NOCOURSE){(function(){
           return it.next().then(function(r){
             if(r.done)return null;
             var ent=r.value;
-            if(ent&&ent.kind==="file"&&/\.js$/i.test(ent.name))allJs.push(ent.name);
+            if(ent&&ent.kind==="file"){allNames.push(ent.name);if(/\.js$/i.test(ent.name))allJs.push(ent.name);}
             return step();
           });
         }
@@ -11138,7 +11285,7 @@ if(window.__NOCOURSE){(function(){
       });
       return chain.then(function(){
         return readHandleFile(dirHandle,"local-registry.json").then(function(t){map["local-registry.json"]=t;},function(){});
-      }).then(function(){return {map:map,allJs:allJs};});
+      }).then(function(){return {map:map,allJs:allJs,allNames:allNames};});
     });
   }
   function ensureHandlePerm(handle,mode){
@@ -11152,9 +11299,11 @@ if(window.__NOCOURSE){(function(){
       return false;
     },function(){return false;});
   }
-  function downloadText(name,text){
+  var _downloadHook=null;
+  function downloadText(name,text,type){
+    if(_downloadHook){_downloadHook(name,text,type||"application/json");return;}
     try{
-      var blob=new Blob([text],{type:"application/json"});
+      var blob=new Blob([text],{type:type||"application/json"});
       var url=URL.createObjectURL(blob);
       var a=document.createElement("a");
       a.href=url;a.download=name;
@@ -11375,18 +11524,629 @@ if(window.__NOCOURSE){(function(){
     return {ok:true,errors:[],backup:backup,json:JSON.stringify(out,null,2)};
   }
 
+  /* ============ Check this bank (Dec 10, 2026) ============
+     The house deal sweep, in the builder, for the teacher who
+     owns the folder. Reading one dealt version of a question
+     proves almost nothing: the faults that matter live in the
+     versions nobody happened to look at (a distractor that
+     collides with the key one time in two hundred, a generator
+     that throws on one set of numbers, a diagram coordinate
+     that comes out NaN). So this deals every question in the
+     open bank many times, 2,000 by default, the house standard,
+     and checks every deal mechanically. The text helpers are
+     ported from audits/sweep.js, the sweep the hosted banks are
+     audited with, so a local bank is held to the same reading:
+     options compared as rendered, a numeric value read only
+     when the whole option is one number, variant depth counted
+     over distinct dealt signatures (options sorted here, so a
+     hand-built question that shuffles its choices does not look
+     deeper than it is, and the figure hashed in, so a question
+     whose diagram changes counts its versions).
+     Two severities, kept apart on purpose. A fault is mechanical
+     and certain: a throw, three choices where four belong, a key
+     that is not among the choices, an empty solution, NaN in a
+     diagram. Needs your eye is a listing for a teacher's
+     judgement, never a verdict: two choices with the same
+     numeric value may be a collision, or may be the whole point
+     of the question (significant figures, "which is NOT
+     equivalent", lowest terms), and the word "undefined" may be
+     the mathematics or a value that went missing. Hints and
+     per-choice feedback are not checked: online practice is off
+     here, so neither surface exists in local use.
+     The limits are said on screen and in the report: this
+     catches mechanical faults across thousands of deals, and it
+     cannot tell whether the keyed answer is the right
+     mathematics. Only a person reading the question can do that.
+     Deals run under withSeed in small synchronous chunks, so a
+     check is reproducible and the page stays responsive; the
+     pure core (checkEntry, checkBankCore) is exposed on
+     __LOCAL_LOADER for the Node harness, with no UI timing. */
+  function chkFigHash(s){
+    var h=0,t=String(s);
+    for(var i=0;i<t.length;i++)h=((h*31)+t.charCodeAt(i))|0;
+    return "FIG"+h;
+  }
+  function chkStripTxt(s,keepCase){
+    var t=String(s==null?"":s)
+      .replace(/<svg[\s\S]*?<\/svg>/g,function(m){return "["+chkFigHash(m)+"]";})
+      .replace(/<\/?[a-zA-Z][^>]*>/g," ")
+      .replace(/\\([a-zA-Z]+)/g," CMD$1 ")
+      .replace(/\{/g," { ").replace(/\}/g," } ")
+      .replace(/[$\\]/g," ")
+      .replace(/\s+/g," ").trim();
+    return keepCase?t:t.toLowerCase();
+  }
+  function chkNumVal(s){
+    /* audits/sweep.js, verbatim in substance: a numeric value
+       only when the WHOLE option is a single number, plain,
+       fraction or mixed number. "3 cm" and "x = 3" read as words,
+       so units and equations never raise a false collision. */
+    var t=String(s==null?"":s)
+      .replace(/<\/?[a-zA-Z][^>]*>/g," ")
+      .replace(/\\\(|\\\)|\$|\\!|\\,|\\ /g," ")
+      .replace(/\s+/g,"").replace(/%/g,"");
+    var m=t.match(/^(-?\d+(?:\.\d+)?)$/);
+    if(m)return parseFloat(m[1]);
+    m=t.match(/^(-?)\\frac\{(\d+)\}\{(\d+)\}$/);
+    if(m)return (m[1]==="-"?-1:1)*parseInt(m[2],10)/parseInt(m[3],10);
+    m=t.match(/^(-?)(\d+)\\frac\{(\d+)\}\{(\d+)\}$/);
+    if(m){var v=parseInt(m[2],10)+parseInt(m[3],10)/parseInt(m[4],10);return m[1]==="-"?-v:v;}
+    m=t.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
+    if(m)return parseFloat(m[1])/parseFloat(m[2]);
+    return null;
+  }
+  function chkTagInMath(s){
+    /* tests/gate-mathspan.js: an HTML tag inside a math span
+       breaks the typesetting and the Word export alike. */
+    if(typeof s!=="string")return null;
+    var i=0;
+    while(i<s.length){
+      var a=s.indexOf("\\(",i),b=s.indexOf("\\[",i);
+      if(a<0&&b<0)return null;
+      var oi,ci;
+      if(b<0||(a>=0&&a<b)){oi=a;ci="\\)";}else{oi=b;ci="\\]";}
+      var end=s.indexOf(ci,oi+2);
+      var span=end<0?s.slice(oi+2):s.slice(oi+2,end);
+      var m=/<[a-zA-Z\/]/.exec(span);
+      if(m)return s.slice(Math.max(0,oi-12),oi+2+Math.min(span.length,m.index+14));
+      if(end<0)return null;
+      i=end+2;
+    }
+    return null;
+  }
+  function chkPlain(s,cap){
+    var t=String(s==null?"":s)
+      .replace(/<svg[\s\S]*?<\/svg>/gi," [diagram] ")
+      .replace(/<[^>]*>/g," ")
+      .replace(/&nbsp;/g," ").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&")
+      .replace(/\s+/g," ").trim();
+    cap=cap||240;
+    return t.length>cap?t.slice(0,cap-1)+"…":t;
+  }
+  function chkContext(ctx){
+    ctx=ctx||{};
+    function pick(name,fallback){return (name in ctx&&ctx[name])?ctx[name]:fallback;}
+    return {
+      units:pick("units",(typeof UNITS!=="undefined"&&UNITS)||{}),
+      indicators:pick("indicators",(typeof INDICATORS!=="undefined"&&INDICATORS)||{}),
+      crmarks:pick("crmarks",(typeof CR_MARKS!=="undefined"&&CR_MARKS)||window.__BANK_CRMARKS||{}),
+      bimodal:pick("bimodal",(typeof BIMODAL!=="undefined"&&BIMODAL)||window.__BANK_BIMODAL||{}),
+      levelbasis:pick("levelbasis",(typeof LEVELBASIS!=="undefined"&&LEVELBASIS)||window.__BANK_LEVELBASIS||{}),
+      regDiagnostics:("regDiagnostics" in ctx)?ctx.regDiagnostics:(window.__LOCAL_REG_DIAGNOSTICS||null)
+    };
+  }
+  function chkIssue(list,severity,code,label){
+    for(var i=0;i<list.length;i++)if(list[i].code===code)return list[i];
+    var it={severity:severity,code:code,label:label,count:0,examples:[]};
+    list.push(it);return it;
+  }
+  function chkHit(list,severity,code,label,example,cap){
+    var it=chkIssue(list,severity,code,label);
+    it.count++;
+    if(example&&it.examples.length<(cap||3)&&it.examples.indexOf(example)<0)it.examples.push(example);
+    return it;
+  }
+  function chkHitMany(list,severity,code,label,example){
+    /* Bank-wide listings (every malformed comment, every unknown
+       id) are the work list, so they are not cut to three. */
+    return chkHit(list,severity,code,label,example,80);
+  }
+  function chkEntryState(e,ctx){
+    return {e:e,ctx:ctx,deals:0,ok:0,types:{},issues:[],signatures:{},distinct:0,
+      sigCapped:false,mcDeals:0,stripTypes:{},stripSamples:0,stripWordy:0,stripWordyEx:"",katexSeen:{},katexChecked:0,chunk:0};
+  }
+  function chkScanText(st,q,key,field,text){
+    if(typeof text!=="string"||!text)return;
+    var ex=chkPlain(q.prompt||text);
+    if(/\bNaN\b/.test(text)||/\[object [A-Za-z]+\]/.test(text))
+      chkHit(st.issues,"fault","badtext-"+key,L("a broken value (NaN or [object ...]) printed in the "+field,"une valeur brisée (NaN ou [object ...]) imprimée dans le champ "+field),ex);
+    if(/\bundefined\b/.test(text)||/[+-]?\bInfinity\b/.test(text))
+      chkHit(st.issues,"eye","undefword-"+key,L("the word undefined or Infinity in the "+field+": fine if that is the mathematics, a fault if a value went missing","le mot undefined ou Infinity dans le champ "+field+" : correct si c'est les mathématiques, une faute si une valeur a disparu"),ex);
+    var tag=chkTagInMath(text);
+    if(tag)chkHit(st.issues,"fault","taginmath-"+key,L("an HTML tag inside a math span in the "+field+", which breaks the typesetting","une balise HTML dans une expression mathématique du champ "+field+", ce qui brise la composition"),chkPlain(tag,160));
+  }
+  function chkKatex(st,q){
+    if(!window.katex||!window.katex.renderToString||st.katexChecked>=60)return;
+    var src=String(q.prompt||"")+" "+String(q.solution||"")+" "+((q.options||[]).join(" "));
+    var re=/\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]/g,m;
+    while((m=re.exec(src))&&st.katexChecked<60){
+      var tex=(m[1]!=null?m[1]:m[2]),disp=m[1]==null;
+      var key=(disp?"D":"I")+tex;
+      if(st.katexSeen[key])continue;
+      st.katexSeen[key]=1;st.katexChecked++;
+      try{window.katex.renderToString(tex,{displayMode:disp,throwOnError:true});}
+      catch(err){
+        chkHit(st.issues,"fault","katex",L("math the typesetter cannot read (a sample of distinct expressions is tested)","des mathématiques que le compositeur ne peut pas lire (un échantillon d'expressions distinctes est testé)"),
+          chkPlain((disp?"\\[":"\\(")+tex+(disp?"\\]":"\\)")+" : "+syntaxName(err),200));
+      }
+    }
+  }
+  function chkDeal(st){
+    var e=st.e,q=null;
+    st.deals++;
+    try{q=e.gen();}
+    catch(err){
+      chkHit(st.issues,"fault","throws",L("the question generator throws an error","le générateur de la question produit une erreur"),chkPlain(syntaxName(err),200));
+      return;
+    }
+    if(!q||typeof q!=="object"){
+      chkHit(st.issues,"fault","noquestion",L("a deal returned no question at all","une distribution n'a retourné aucune question"),"");
+      return;
+    }
+    q._entry=e;
+    st.ok++;
+    var type=String(q.type||"");
+    st.types[type||"(none)"]=(st.types[type||"(none)"]||0)+1;
+    var promptEx=chkPlain(q.prompt||"")||L("(no question text)","(aucun texte de question)");
+    if(typeof q.prompt!=="string"||!q.prompt.trim())
+      chkHit(st.issues,"fault","noprompt",L("missing or empty question text","texte de question absent ou vide"),"");
+    if(typeof q.solution!=="string"||!q.solution.trim())
+      chkHit(st.issues,"fault","nosolution",L("missing or empty worked solution","solution détaillée absente ou vide"),promptEx);
+    chkScanText(st,q,"prompt",L("question","question"),q.prompt);
+    chkScanText(st,q,"solution",L("worked solution","solution détaillée"),q.solution);
+    if(q.figure!=null&&String(q.figure)){
+      var fig=String(q.figure);
+      if(/\bNaN\b|\bundefined\b|\[object [A-Za-z]+\]|[+-]?\bInfinity\b/.test(fig))
+        chkHit(st.issues,"fault","badfigure",L("a broken value (NaN, undefined or Infinity) inside the diagram","une valeur brisée (NaN, undefined ou Infinity) dans le diagramme"),promptEx);
+      var img=fig.match(/<img[^>]*\bsrc\s*=\s*["']([^"']+)["']/i);
+      if(img&&!/^data:/i.test(img[1]))
+        chkHit(st.issues,"eye","figfile",L("the diagram points at a picture file rather than drawing itself, so it may not travel with the bank or into print and Brightspace","le diagramme pointe vers un fichier image au lieu de se dessiner, alors il peut ne pas voyager avec la banque ni vers l'impression et Brightspace"),chkPlain(img[1],160));
+    }
+    if(type==="mc"){
+      st.mcDeals++;
+      var opts=Array.isArray(q.options)?q.options:null;
+      if(!opts){
+        chkHit(st.issues,"fault","nooptions",L("multiple choice with no list of choices","choix multiple sans liste de choix"),promptEx);
+      }else{
+        if(opts.length!==4)
+          chkHit(st.issues,"fault","optcount",L("multiple choice did not deal four choices (a short list usually means two choices collided and one was dropped)","le choix multiple n'a pas distribué quatre choix (une liste courte veut habituellement dire que deux choix se sont heurtés et qu'un a été retiré)"),
+            promptEx+" | "+opts.length+L(" choices: "," choix : ")+opts.map(function(o){return chkPlain(o,60);}).join(" / "));
+        opts.forEach(function(o){
+          if(typeof o!=="string"||!String(o).trim())
+            chkHit(st.issues,"fault","emptyoption",L("an empty answer choice","un choix de réponse vide"),promptEx);
+          chkScanText(st,q,"options",L("answer choices","choix de réponse"),typeof o==="string"?o:"");
+        });
+        var rendered=opts.map(function(o){return chkStripTxt(o,true);});
+        var seen={},dup=false;
+        rendered.forEach(function(r){if(r&&seen[r])dup=true;seen[r]=1;});
+        if(dup)
+          chkHit(st.issues,"fault","dupoption",L("two choices read exactly the same as printed","deux choix se lisent exactement pareils une fois imprimés"),
+            promptEx+" | "+opts.map(function(o){return chkPlain(o,60);}).join(" / "));
+        var keyOk=(typeof q.correct==="number"&&q.correct%1===0&&q.correct>=0&&q.correct<opts.length);
+        if(!keyOk)
+          chkHit(st.issues,"fault","badkey",L("the keyed answer is not among the choices (the correct index points nowhere)","la réponse du corrigé ne figure pas parmi les choix (l'indice de la bonne réponse ne pointe nulle part)"),
+            promptEx+" | correct="+String(q.correct));
+        /* Same numeric value, different writing: a listing, not
+           a verdict. 2/6 beside 1/3 is a collision in one
+           question and the entire point in another. */
+        var vals=opts.map(chkNumVal);
+        for(var i=0;i<opts.length;i++)for(var j=i+1;j<opts.length;j++){
+          if(vals[i]==null||vals[j]==null)continue;
+          if(Math.abs(vals[i]-vals[j])>1e-9*Math.max(1,Math.abs(vals[i])))continue;
+          if(rendered[i]===rendered[j])continue;   /* already a duplicate fault */
+          var withKey=keyOk&&(i===q.correct||j===q.correct);
+          chkHit(st.issues,"eye",withKey?"keyvalue":"pairvalue",
+            withKey?L("a wrong choice has the same numeric value as the keyed answer, written differently: a collision, unless the writing itself is what is being assessed (lowest terms, significant figures, which is NOT equivalent)","un mauvais choix a la même valeur numérique que la bonne réponse, écrite autrement : une collision, à moins que l'écriture même soit ce qui est évalué (termes les plus simples, chiffres significatifs, lequel n'est PAS équivalent)")
+                   :L("two wrong choices have the same numeric value, written differently","deux mauvais choix ont la même valeur numérique, écrite autrement"),
+            promptEx+" | "+opts.map(function(o,k){return chkPlain(o,60)+(keyOk&&k===q.correct?" [key]":"");}).join(" / "));
+        }
+        if(keyOk&&st.stripSamples<20&&typeof bimodalClass==="function"&&bimodalClass(e)&&typeof stripQ==="function"){
+          st.stripSamples++;
+          var sq=null;
+          try{sq=stripQ(q);}catch(err2){sq=null;}
+          if(!sq||sq.type==="mc")
+            chkHit(st.issues,"fault","stripfail",L("registered dual-form, but taking the choices off does not produce a written or numeric question","enregistrée en double forme, mais retirer les choix ne produit pas une question écrite ou numérique"),promptEx);
+          else{
+            st.stripTypes[sq.type]=(st.stripTypes[sq.type]||0)+1;
+            if(sq.type==="text"&&(!Array.isArray(sq.answers)||!sq.answers.filter(function(a){return String(a||"").trim();}).length))
+              chkHit(st.issues,"fault","stripempty",L("with the choices off, the written form carries no accepted answer","sans les choix, la forme écrite ne porte aucune réponse acceptée"),promptEx);
+            /* Class a means the stripped answer can be checked,
+               not that it is a number: a short expression is
+               class a all through the hosted banks (54 of 361
+               Math 9 entries, measured Dec 10, 2026, so a
+               not-a-number listing would be noise). A long prose
+               answer is the real signal. */
+            if(sq.type==="text"&&bimodalClass(e)==="a"){
+              var ans=chkPlain(sq.answerText||"",200);
+              if(ans.split(/\s+/).filter(Boolean).length>6){st.stripWordy++;if(!st.stripWordyEx)st.stripWordyEx=promptEx+" | "+ans;}
+            }
+            if(sq.type==="num"&&(typeof sq.answer!=="number"||!isFinite(sq.answer)))
+              chkHit(st.issues,"fault","stripnum",L("with the choices off, the numeric answer is not a finite number","sans les choix, la réponse numérique n'est pas un nombre fini"),promptEx);
+          }
+        }
+      }
+    }else if(type==="num"){
+      if(typeof q.answer!=="number"||!isFinite(q.answer))
+        chkHit(st.issues,"fault","badnum",L("the numeric answer is missing or not a finite number","la réponse numérique est absente ou n'est pas un nombre fini"),promptEx+" | answer="+String(q.answer));
+      if(typeof q.tol!=="number"||!isFinite(q.tol)||q.tol<0)
+        chkHit(st.issues,"fault","badtol",L("the numeric tolerance is missing, negative or not a finite number","la tolérance numérique est absente, négative ou n'est pas un nombre fini"),promptEx+" | tol="+String(q.tol));
+      else if(typeof q.answer==="number"&&isFinite(q.answer)&&q.tol>0&&q.tol>=Math.max(1,Math.abs(q.answer)))
+        chkHit(st.issues,"eye","hugetol",L("the numeric tolerance is as large as the answer itself, so almost anything would be accepted","la tolérance numérique est aussi grande que la réponse même, alors presque tout serait accepté"),
+          promptEx+" | answer="+q.answer+", tol="+q.tol);
+    }else if(type==="text"){
+      if(!Array.isArray(q.answers)||!q.answers.filter(function(a){return String(a||"").trim();}).length)
+        chkHit(st.issues,"fault","noanswers",L("a written question with no accepted answers","une question écrite sans réponses acceptées"),promptEx);
+    }else{
+      chkHit(st.issues,"fault","badtype",L("an unknown question type (not multiple choice, numeric or written)","un type de question inconnu (ni choix multiple, ni numérique, ni écrit)"),promptEx+" | type="+type);
+    }
+    chkKatex(st,q);
+    if(!st.sigCapped){
+      var sig=chkStripTxt(q.prompt||"")+" || "+(q.figure?chkFigHash(q.figure):"")+" || "+
+        (Array.isArray(q.options)?q.options.map(function(o){return chkStripTxt(o);}).sort().join(" | ")
+          :chkStripTxt(q.answerText!=null?q.answerText:(q.answer!=null?q.answer:((q.answers||[]).join(" / ")))));
+      if(!st.signatures[sig]){
+        st.signatures[sig]=1;st.distinct++;
+        if(st.distinct>=2500)st.sigCapped=true;
+      }
+    }
+  }
+  function chkDealChunk(st,n){
+    /* One synchronous, seeded chunk: reproducible deals, and the
+       seed is swapped back before the page breathes again. */
+    var run=function(){for(var i=0;i<n;i++)chkDeal(st);};
+    var seed="check|"+(st.e&&st.e.id)+"|"+(st.chunk++);
+    if(typeof withSeed==="function")withSeed(seed,run);else run();
+  }
+  function chkEntryShape(e,ctx,issues){
+    if(!e||typeof e!=="object"){chkHit(issues,"fault","noentry",L("a bank entry that is not a question record at all","une entrée de banque qui n'est pas un dossier de question du tout"),"");return;}
+    if(typeof e.gen!=="function")
+      chkHit(issues,"fault","nogen",L("no question generator, so this entry can never deal","aucun générateur de question, alors cette entrée ne peut jamais se distribuer"),"");
+    if(!(e.level===1||e.level===2||e.level===3))
+      chkHit(issues,"fault","badlevel",L("the level is not 1, 2 or 3","le niveau n'est pas 1, 2 ou 3"),"level="+String(e.level));
+    if(Object.keys(ctx.units).length&&!Object.prototype.hasOwnProperty.call(ctx.units,String(e.unit)))
+      chkHit(issues,"fault","badunit",L("the unit is not one of this course's units, so the builder cannot offer it","l'unité n'est pas une des unités de ce cours, alors le créateur ne peut pas l'offrir"),"unit="+String(e.unit));
+    if(!Array.isArray(e.indicators))
+      chkHit(issues,"fault","badinds",L("the indicators are missing or not a list","les notions sont absentes ou ne sont pas une liste"),"");
+    else if(!e.indicators.length)
+      chkHit(issues,"eye","noinds",L("no indicators named, so indicator selections and the table of specifications cannot see this question","aucune notion nommée, alors les sélections par notion et le tableau des spécifications ne peuvent pas voir cette question"),"");
+    else if(Object.keys(ctx.indicators).length){
+      var unknown=e.indicators.filter(function(c){return !Object.prototype.hasOwnProperty.call(ctx.indicators,String(c));});
+      if(unknown.length)
+        chkHit(issues,"eye","unknowninds",L("indicator codes this course does not list (a typo, or a manifest that lists only some indicators)","des codes de notions que ce cours ne liste pas (une faute de frappe, ou un manifeste qui ne liste que certaines notions)"),unknown.join(", "));
+    }
+    if(Object.prototype.hasOwnProperty.call(ctx.crmarks,e.id)){
+      var m=ctx.crmarks[e.id];
+      if(!(typeof m==="number"&&m>0&&m%1===0))
+        chkHit(issues,"fault","badmarks",L("the registered Section B marks are not a positive whole number","les points enregistrés pour la section B ne sont pas un nombre entier positif"),"marks="+String(m));
+    }
+    if(Object.prototype.hasOwnProperty.call(ctx.bimodal,e.id)&&ctx.bimodal[e.id]!=="a"&&ctx.bimodal[e.id]!=="b")
+      chkHit(issues,"fault","badbimodal",L("the dual-form class is neither a nor b, so the Choices toggle will never offer this question","la classe de double forme n'est ni a ni b, alors le bouton des choix n'offrira jamais cette question"),"class="+String(ctx.bimodal[e.id]));
+  }
+  function chkEntryFinish(st){
+    var e=st.e,before=st.issues.length;
+    chkEntryShape(e,st.ctx,st.issues);
+    if(st.ok>=50&&st.distinct<=1)
+      chkHit(st.issues,"eye","fixed",L("only one distinct version in every deal: right for fixed material, worth knowing before it goes into a Brightspace pool or a second sitting","une seule version distincte à chaque distribution : correct pour du matériel fixe, bon à savoir avant une banque Brightspace ou une deuxième séance"),
+        st.ok+L(" deals, "," distributions, ")+st.distinct+L(" distinct"," distincte"));
+    var cls=(typeof bimodalClass==="function")?bimodalClass(e):null;
+    if(cls&&st.deals>0&&!st.mcDeals)
+      chkHit(st.issues,"fault","bimodalnomc",L("registered dual-form, but it never dealt as multiple choice, so there are no choices to take off","enregistrée en double forme, mais elle ne s'est jamais distribuée en choix multiple, alors il n'y a aucun choix à retirer"),
+        st.deals+L(" deals"," distributions"));
+    if(cls==="a"&&st.stripWordy>0)
+      chkHit(st.issues,"eye","classawords",L("dual-form class a, but with the choices off the answer is a long written sentence in the samples: class a is for answers that can be checked as typed, so class b may be the honest registration","double forme de classe a, mais sans les choix la réponse est une longue phrase écrite dans les échantillons : la classe a est pour les réponses qui peuvent être vérifiées telles que tapées, alors la classe b est peut-être l'enregistrement honnête"),st.stripWordyEx);
+    st.issues.slice(before).forEach(function(i){i.once=true;});
+    return {id:String((e&&e.id)||"(no id)"),unit:e&&e.unit,level:e&&e.level,
+      indicators:(e&&Array.isArray(e.indicators))?e.indicators.slice():[],
+      deals:st.deals,ok:st.ok,types:st.types,distinct:st.distinct,sigCapped:st.sigCapped,
+      mcDeals:st.mcDeals,stripTypes:st.stripTypes,katexChecked:st.katexChecked,issues:st.issues};
+  }
+  function checkEntry(e,deals,ctx){
+    var st=chkEntryState(e,chkContext(ctx));
+    if(!e||typeof e.gen!=="function")return chkEntryFinish(st);
+    var left=Math.max(0,deals|0);
+    while(left>0){var n=Math.min(25,left);chkDealChunk(st,n);left-=n;}
+    return chkEntryFinish(st);
+  }
+  function chkBankIssues(bank,ctx){
+    var issues=[],ids={},counts={};
+    bank.forEach(function(e){if(e&&e.id){ids[e.id]=1;counts[e.id]=(counts[e.id]||0)+1;}});
+    Object.keys(counts).forEach(function(id){
+      if(counts[id]>1)chkHitMany(issues,"fault","dupid",L("the same question id registered more than once, so codes, marks and edits cannot tell the questions apart","le même identifiant de question enregistré plus d'une fois, alors les codes, les points et les modifications ne peuvent pas distinguer les questions"),id+" x"+counts[id]);
+    });
+    bank.forEach(function(e,i){
+      if(!e||!e.id)chkHitMany(issues,"fault","noid",L("a question with no id","une question sans identifiant"),"#"+(i+1));
+    });
+    [["crmarks",ctx.crmarks],["bimodal",ctx.bimodal],["levelbasis",ctx.levelbasis]].forEach(function(pair){
+      Object.keys(pair[1]||{}).forEach(function(id){
+        if(!ids[id])chkHitMany(issues,"fault","regunknown-"+pair[0],
+          L("a "+lfRegKindName(pair[0])+" registration in the bank code names a question this bank does not hold (usually a typo in the id)","un enregistrement ("+lfRegKindName(pair[0])+") dans le code de la banque nomme une question que cette banque ne contient pas (habituellement une faute de frappe dans l'identifiant)"),id);
+      });
+    });
+    /* The comment registrations, reported where a teacher can act
+       on them. Agreement is a count, never a list: a big bank
+       assembled in the hosted style agrees with itself hundreds
+       of times, and nobody needs those lines. */
+    var d=ctx.regDiagnostics;
+    if(d){
+      (d.conflicts||[]).forEach(function(c){
+        chkHitMany(issues,"eye","regconflict",L("a comment registration disagrees with the bank code, and the code won: fix whichever one is stale","un enregistrement en commentaire ne s'accorde pas avec le code de la banque, et le code a gagné : corrigez celui qui est périmé"),
+          c.id+" ("+lfRegKindName(c.kind)+"): "+L("comment ","commentaire ")+String(c.comment)+", "+L("code ","code ")+String(c.code));
+      });
+      (d.unknown||[]).forEach(function(c){
+        chkHitMany(issues,"eye","regcommentunknown",L("a comment registration names a question this bank does not hold, so it registered nothing","un enregistrement en commentaire nomme une question que cette banque ne contient pas, alors il n'a rien enregistré"),
+          c.id+" ("+lfRegKindName(c.kind)+")");
+      });
+      (d.malformed||[]).forEach(function(c){
+        chkHitMany(issues,"eye","regmalformed",L("a registration comment the builder could not read, so it registered nothing","un commentaire d'enregistrement que le créateur n'a pas pu lire, alors il n'a rien enregistré"),
+          (c.file?c.file+":"+c.line+"  ":"")+String(c.text||""));
+      });
+      (d.duplicates||[]).forEach(function(c){
+        chkHitMany(issues,"eye",c.differs?"regdupdiff":"regdup",
+          c.differs?L("the same registration commented twice with different values, and the last comment won","le même enregistrement commenté deux fois avec des valeurs différentes, et le dernier commentaire a gagné")
+                   :L("the same registration commented more than once, with the same value","le même enregistrement commenté plus d'une fois, avec la même valeur"),
+          c.id+" ("+lfRegKindName(c.kind)+"): "+String(c.previous)+" -> "+String(c.value)+(c.file?" ("+c.file+":"+c.line+")":""));
+      });
+    }
+    return issues;
+  }
+  function chkSummarize(result){
+    var s={entries:result.entries.length,checked:result.entries.length,
+      faultEntries:0,eyeEntries:0,cleanEntries:0,faults:0,eyes:0,totalDeals:0};
+    result.entries.forEach(function(r){
+      s.totalDeals+=r.deals;
+      var f=r.issues.filter(function(i){return i.severity==="fault";}).length;
+      var y=r.issues.filter(function(i){return i.severity==="eye";}).length;
+      s.faults+=f;s.eyes+=y;
+      if(f)s.faultEntries++;else if(y)s.eyeEntries++;else s.cleanEntries++;
+    });
+    s.bankFaults=result.bankIssues.filter(function(i){return i.severity==="fault";}).length;
+    s.bankEyes=result.bankIssues.filter(function(i){return i.severity==="eye";}).length;
+    result.summary=s;return result;
+  }
+  function checkBankCore(bank,deals,ctx){
+    var c=chkContext(ctx);
+    bank=bank||((typeof BANK!=="undefined"&&BANK)||[]);
+    var result={dealsPerEntry:deals,cancelled:false,unchecked:0,
+      course:(window.__COURSE&&(window.__COURSE.shortName||window.__COURSE.id))||"",
+      bankIssues:chkBankIssues(bank,c),regDiagnostics:c.regDiagnostics,
+      entries:bank.map(function(e){return checkEntry(e,deals,c);})};
+    return chkSummarize(result);
+  }
+  function chkTypesText(types){
+    var names={mc:L("multiple choice","choix multiple"),num:L("numeric","numérique"),text:L("written","écrite")};
+    return Object.keys(types).map(function(t){return (names[t]||t)+" "+types[t];}).join(", ")||L("no deals","aucune distribution");
+  }
+  function chkRegCountsText(d){
+    if(!d||!d.hasComments)return "";
+    var parts=[];
+    ["crmarks","bimodal","levelbasis"].forEach(function(kind){
+      var c=(d.counts&&d.counts[kind])||{};
+      if(!c.comments)return;
+      parts.push(lfRegKindName(kind)+": "+c.comments+L(" in comments, "," en commentaires, ")+
+        c.applied+L(" used, "," utilisés, ")+c.agreed+L(" already in the code and agreeing"," déjà dans le code et en accord"));
+    });
+    return parts.join("; ");
+  }
+  function chkReportText(result){
+    var s=result.summary,lines=[];
+    lines.push(L("Check this bank: ","Vérification de cette banque : ")+(result.course||L("local bank","banque locale")));
+    lines.push(s.checked+L(" questions checked, "," questions vérifiées, ")+result.dealsPerEntry+
+      L(" deals each ("," distributions chacune (")+s.totalDeals+L(" deals in all)"," distributions en tout")+")"+
+      (result.cancelled?L(", stopped early with ",", arrêtée tôt avec ")+result.unchecked+L(" questions not checked"," questions non vérifiées"):"")+".");
+    lines.push(s.faultEntries+L(" questions with faults, "," questions avec des fautes, ")+s.eyeEntries+
+      L(" with items that need your eye, "," avec des points à vérifier vous-même, ")+s.cleanEntries+
+      L(" clean. Bank-wide: "," propres. Pour toute la banque : ")+s.bankFaults+L(" faults, "," fautes, ")+s.bankEyes+L(" to look at."," à regarder."));
+    var rc=chkRegCountsText(result.regDiagnostics);
+    if(rc)lines.push(L("Registrations read from bank file comments: ","Enregistrements lus dans les commentaires des fichiers de banque : ")+rc+".");
+    lines.push(L("What this can and cannot tell you: it deals every question many times and catches mechanical faults (broken choices, missing solutions, generators that throw, diagrams with broken values). It cannot tell whether a keyed answer is the right mathematics, whether the wording is fair, or whether the level is honest. Only a person reading the question can do that.",
+      "Ce que ceci peut et ne peut pas vous dire : chaque question est distribuée bien des fois et les fautes mécaniques sont attrapées (choix brisés, solutions absentes, générateurs qui produisent des erreurs, diagrammes aux valeurs brisées). Ceci ne peut pas dire si une réponse du corrigé est la bonne mathématique, si la formulation est juste, ou si le niveau est honnête. Seule une personne qui lit la question peut le faire."));
+    function issueLines(issues,deals){
+      ["fault","eye"].forEach(function(sev){
+        issues.filter(function(i){return i.severity===sev;}).forEach(function(i){
+          lines.push("  ["+(sev==="fault"?L("fault","faute"):L("needs your eye","à vérifier"))+"] "+i.label+
+            (deals&&!i.once?(" ("+i.count+L(" of "," sur ")+deals+L(" deals"," distributions")+")"):(i.count>1?(" ("+i.count+")"):"")));
+          i.examples.forEach(function(ex){if(ex)lines.push("      "+ex);});
+        });
+      });
+    }
+    if(result.bankIssues.length){
+      lines.push("");lines.push(L("The bank as a whole","La banque dans son ensemble"));
+      issueLines(result.bankIssues,0);
+    }
+    result.entries.forEach(function(r){
+      if(!r.issues.length)return;
+      lines.push("");
+      lines.push(r.id+"  ("+L("unit ","unité ")+r.unit+", "+L("level ","niveau ")+r.level+
+        (r.indicators.length?", "+r.indicators.join(", "):"")+")  "+
+        r.deals+L(" deals: "," distributions : ")+chkTypesText(r.types)+"; "+
+        r.distinct+(r.sigCapped?"+":"")+L(" distinct versions"," versions distinctes"));
+      issueLines(r.issues,r.deals);
+    });
+    var clean=result.entries.filter(function(r){return !r.issues.length;});
+    if(clean.length){
+      lines.push("");
+      lines.push(L("Clean in this check (id: distinct versions): ","Propres dans cette vérification (identifiant : versions distinctes) : ")+
+        clean.map(function(r){return r.id+": "+r.distinct+(r.sigCapped?"+":"");}).join(", "));
+    }
+    return lines.join("\n");
+  }
+
+  /* The Check this bank surface: its own quiet section between
+     the builder and the session, on a local course page only,
+     built once. Nothing runs until the teacher presses the
+     button, the work goes in short time-budgeted chunks with the
+     current question named before it is dealt (so a generator
+     that hangs names itself on screen), and Cancel keeps
+     everything checked so far. */
+  function initCheckBox(){
+    if(document.getElementById("localCheckBox"))return;
+    var sess=document.getElementById("session");
+    if(!sess||!sess.parentNode)return;
+    var box=document.createElement("details");
+    box.id="localCheckBox";
+    box.style.margin="0 0 14px";
+    box.innerHTML="<summary style=\"cursor:pointer;font-size:1.15rem;font-weight:bold;padding:12px 16px;border:1px solid var(--line,#dfe6f0);border-radius:10px;\">"
+      +esc(L("Check this bank","Vérifier cette banque"))+"</summary>"
+      +"<div class=\"card\">"
+      +"<p>"+esc(L("Deal every question in this bank many times and look for mechanical faults in the versions nobody happens to read: choices that collide or go missing, a keyed answer that is not among the choices, empty worked solutions, generators that throw, diagrams with broken values, questions with only one version, and registrations that name questions the bank does not hold.",
+        "Distribuez chaque question de cette banque bien des fois et cherchez les fautes mécaniques dans les versions que personne ne lit par hasard : des choix qui se heurtent ou disparaissent, une bonne réponse qui ne figure pas parmi les choix, des solutions vides, des générateurs qui produisent des erreurs, des diagrammes aux valeurs brisées, des questions à une seule version, et des enregistrements qui nomment des questions absentes de la banque."))+"</p>"
+      +"<p class=\"sub\">"+esc(L("What this cannot tell you: whether a keyed answer is the right mathematics, whether the wording is fair, or whether the level is honest. Only a person reading the question can do that. Items marked needs your eye are listings for your judgement, not verdicts: two choices with the same value written differently are a collision in one question and the whole point in another.",
+        "Ce que ceci ne peut pas vous dire : si une réponse du corrigé est la bonne mathématique, si la formulation est juste, ou si le niveau est honnête. Seule une personne qui lit la question peut le faire. Les points à vérifier vous-même sont des listes pour votre jugement, pas des verdicts : deux choix de même valeur écrits autrement sont une collision dans une question et tout l'intérêt d'une autre."))+"</p>"
+      +"<p><label>"+esc(L("Deals per question: ","Distributions par question : "))
+      +"<select id=\"lchkDeals\"><option value=\"500\">"+esc(L("500 (quick look)","500 (coup d'œil rapide)"))+"</option>"
+      +"<option value=\"2000\" selected>"+esc(L("2,000 (the house standard)","2 000 (la norme de la maison)"))+"</option></select></label> "
+      +"<button type=\"button\" id=\"lchkGo\">"+esc(L("Check this bank","Vérifier cette banque"))+"</button> "
+      +"<button type=\"button\" class=\"alt\" id=\"lchkCancel\" hidden>"+esc(L("Cancel","Annuler"))+"</button></p>"
+      +"<p class=\"sub\">"+esc(L("A large bank at 2,000 deals a question can take a while. The page stays usable, progress is shown as it goes, and Cancel keeps everything checked so far. Nothing is uploaded: the check runs on this computer, against the bank already open.",
+        "Une grande banque à 2 000 distributions par question peut prendre un certain temps. La page reste utilisable, le progrès est montré au fur et à mesure, et Annuler garde tout ce qui a été vérifié. Rien n'est téléversé : la vérification se fait sur cet ordinateur, contre la banque déjà ouverte."))+"</p>"
+      +"<p class=\"sub\" id=\"lchkProgress\" role=\"status\"></p>"
+      +"<div id=\"lchkOut\"></div>"
+      +"<p id=\"lchkCopyWrap\" hidden><button type=\"button\" class=\"alt\" id=\"lchkCopy\">"+esc(L("Copy the report","Copier le rapport"))+"</button> "
+      +"<span class=\"sub\" id=\"lchkStatus\" role=\"status\"></span></p>"
+      +"<p class=\"sub\" id=\"lchkCopyNote\" hidden>"+esc(L("The report is plain text, ready to paste wherever you keep bank notes or ask for help with a fix. It includes question wording and examples from this bank, so treat it the way you treat the bank itself and do not share it with students. It holds no student information, and nothing in it was uploaded.",
+        "Le rapport est du texte simple, prêt à coller là où vous gardez vos notes de banque ou demandez de l'aide pour une correction. Il contient des formulations de questions et des exemples de cette banque, alors traitez-le comme la banque même et ne le partagez pas avec les élèves. Il ne contient aucun renseignement sur les élèves, et rien n'en a été téléversé."))+"</p>"
+      +"<p id=\"lchkReportWrap\" hidden><textarea id=\"lchkReport\" rows=\"14\" style=\"width:100%;\" readonly></textarea></p>"
+      +"</div>";
+    sess.parentNode.insertBefore(box,sess);
+    var go=document.getElementById("lchkGo"),cancelBtn=document.getElementById("lchkCancel");
+    var prog=document.getElementById("lchkProgress"),out=document.getElementById("lchkOut");
+    var lastReport="";
+    function issueHtml(issues,deals){
+      var h="";
+      ["fault","eye"].forEach(function(sev){
+        issues.filter(function(i){return i.severity===sev;}).forEach(function(i){
+          h+="<li><b>"+esc(sev==="fault"?L("Fault: ","Faute : "):L("Needs your eye: ","À vérifier : "))+"</b>"+esc(i.label)
+            +esc(deals&&!i.once?(" ("+i.count+L(" of "," sur ")+deals+L(" deals"," distributions")+")"):(i.count>1?(" ("+i.count+")"):""));
+          if(i.examples.length)h+="<ul>"+i.examples.map(function(ex){return "<li class=\"sub\">"+esc(ex)+"</li>";}).join("")+"</ul>";
+          h+="</li>";
+        });
+      });
+      return h?("<ul>"+h+"</ul>"):"";
+    }
+    function renderResult(result,elapsed){
+      var s=result.summary,h="";
+      h+="<p><b>"+esc(s.checked+L(" questions checked, "," questions vérifiées, ")+result.dealsPerEntry
+        +L(" deals each ("," distributions chacune (")+s.totalDeals+L(" deals in all, "," distributions en tout, ")
+        +elapsed+L(" seconds)"," secondes)")
+        +(result.cancelled?L(", stopped early with ",", arrêtée tôt avec ")+result.unchecked+L(" questions not checked"," questions non vérifiées"):"")+".")+"</b></p>";
+      h+="<p>"+esc(s.faultEntries+L(" questions with faults, "," questions avec des fautes, ")+s.eyeEntries
+        +L(" with items that need your eye, "," avec des points à vérifier vous-même, ")+s.cleanEntries
+        +L(" clean. Bank-wide: "," propres. Pour toute la banque : ")+s.bankFaults+L(" faults, "," fautes, ")
+        +s.bankEyes+L(" to look at."," à regarder."))+"</p>";
+      var rc=chkRegCountsText(result.regDiagnostics);
+      if(rc)h+="<p class=\"sub\">"+esc(L("Registrations read from bank file comments: ","Enregistrements lus dans les commentaires des fichiers de banque : ")+rc+".")+"</p>";
+      if(result.bankIssues.length)h+="<h3>"+esc(L("The bank as a whole","La banque dans son ensemble"))+"</h3>"+issueHtml(result.bankIssues,0);
+      result.entries.forEach(function(r){
+        if(!r.issues.length)return;
+        h+="<h3 style=\"margin-bottom:2px;\">"+esc(r.id)+"</h3><p class=\"sub\" style=\"margin-top:0;\">"
+          +esc(L("Unit ","Unité ")+r.unit+", "+L("level ","niveau ")+r.level+(r.indicators.length?", "+r.indicators.join(", "):"")
+            +" · "+r.deals+L(" deals: "," distributions : ")+chkTypesText(r.types)+" · "
+            +r.distinct+(r.sigCapped?"+":"")+L(" distinct versions"," versions distinctes"))+"</p>"
+          +issueHtml(r.issues,r.deals);
+      });
+      h+="<details><summary>"+esc(L("Every question: deals, types and distinct versions","Chaque question : distributions, types et versions distinctes"))+"</summary><ul>"
+        +result.entries.map(function(r){
+            return "<li class=\"sub\">"+esc(r.id+" · "+r.deals+L(" deals: "," distributions : ")+chkTypesText(r.types)
+              +" · "+r.distinct+(r.sigCapped?"+":"")+L(" distinct versions"," versions distinctes")
+              +(r.issues.length?"":L(" · clean"," · propre")))+"</li>";
+          }).join("")+"</ul></details>";
+      out.innerHTML=h;
+      lastReport=chkReportText(result);
+      document.getElementById("lchkCopyWrap").hidden=false;
+      document.getElementById("lchkCopyNote").hidden=false;
+      document.getElementById("lchkReport").value=lastReport;
+    }
+    document.getElementById("lchkCopy").addEventListener("click",function(){
+      var st=document.getElementById("lchkStatus");
+      function fallback(){
+        document.getElementById("lchkReportWrap").hidden=false;
+        var ta=document.getElementById("lchkReport");ta.focus();ta.select();
+        st.textContent=L("Copying was refused by the browser, so the report is shown below to copy by hand.","Le navigateur a refusé la copie, alors le rapport est montré ci-dessous à copier à la main.");
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText)
+        navigator.clipboard.writeText(lastReport).then(function(){
+          st.textContent=L("Report copied.","Rapport copié.");
+        },fallback);
+      else fallback();
+    });
+    go.addEventListener("click",function(){
+      var bank=(typeof BANK!=="undefined"&&BANK)||[];
+      var deals=parseInt(document.getElementById("lchkDeals").value,10)||2000;
+      var ctx=chkContext();
+      var run={idx:0,st:null,left:0,entries:[],cancelled:false,t0:Date.now(),doneDeals:0};
+      go.disabled=true;cancelBtn.hidden=false;out.innerHTML="";
+      document.getElementById("lchkCopyWrap").hidden=true;
+      document.getElementById("lchkCopyNote").hidden=true;
+      document.getElementById("lchkReportWrap").hidden=true;
+      cancelBtn.onclick=function(){run.cancelled=true;};
+      function paint(currentId){
+        var secs=Math.round((Date.now()-run.t0)/1000);
+        prog.textContent=L("Checking question ","Vérification de la question ")+Math.min(run.idx+1,bank.length)
+          +L(" of "," sur ")+bank.length+(currentId?(" ("+currentId+")"):"")+" · "+run.doneDeals
+          +L(" of "," sur ")+(bank.length*deals)+L(" deals · "," distributions · ")+secs+L(" seconds"," secondes");
+      }
+      function finishRun(){
+        if(run.st&&run.st.deals>0){run.entries.push(chkEntryFinish(run.st));run.st=null;}
+        var result={dealsPerEntry:deals,cancelled:run.cancelled,
+          unchecked:Math.max(0,bank.length-run.entries.length),
+          course:(window.__COURSE&&(window.__COURSE.shortName||window.__COURSE.id))||"",
+          bankIssues:chkBankIssues(bank,ctx),regDiagnostics:ctx.regDiagnostics,entries:run.entries};
+        chkSummarize(result);
+        prog.textContent="";
+        go.disabled=false;cancelBtn.hidden=true;
+        renderResult(result,Math.round((Date.now()-run.t0)/1000));
+      }
+      function step(){
+        if(run.cancelled||run.idx>=bank.length){finishRun();return;}
+        if(!run.st){
+          var e=bank[run.idx];
+          run.st=chkEntryState(e,ctx);
+          run.left=(e&&typeof e.gen==="function")?deals:0;
+          /* Paint the question's name before dealing it, then
+             yield: a generator that hangs has named itself. */
+          paint(e&&e.id);
+          setTimeout(step,0);return;
+        }
+        var start=Date.now();
+        while(run.left>0&&Date.now()-start<40){
+          var n=Math.min(25,run.left);
+          chkDealChunk(run.st,n);run.left-=n;run.doneDeals+=n;
+        }
+        if(run.left<=0){run.entries.push(chkEntryFinish(run.st));run.st=null;run.idx++;}
+        else paint(bank[run.idx]&&bank[run.idx].id);
+        setTimeout(step,0);
+      }
+      if(!bank.length){prog.textContent=L("This bank holds no questions to check.","Cette banque ne contient aucune question à vérifier.");go.disabled=false;cancelBtn.hidden=true;return;}
+      step();
+    });
+  }
+
   /* ---------- test seams (the Node harness drives these) ---------- */
-  var renderFromMapHook=null,mhSetCoursesHook=null,mhSaveHook=null;
+  var renderFromMapHook=null,mhSetCoursesHook=null,mhSaveHook=null,lfReconnectHook=null;
   window.__LOCAL_LOADER={
     buildCourse:buildCourse,loadFromFiles:loadFromFiles,stageCourse:stageCourse,
     stageRecord:stageRecord,trialEval:trialEval,
     regParse:regParse,regMerge:regMerge,regRollCode:regRollCode,regLoadWith:regLoadWith,
     regSaveWith:regSaveWith,regFind:regFind,regSerialize:regSerialize,regCleanCode:regCleanCode,
     mfCompose:mfCompose,mfSuggestId:mfSuggestId,
+    parseCommentRegs:parseCommentRegs,_readmeText:LF_README,
+    _checkBankCore:checkBankCore,_checkEntry:checkEntry,_checkReportText:chkReportText,
+    _setDownloadHook:function(f){_downloadHook=f;},
     _setRegTestStore:function(s){_regTestStore=s;},
     _renderFromMap:function(map,allJs,src){if(renderFromMapHook)return renderFromMapHook(map,allJs,src);},
     _mhSetCourses:function(cs){if(mhSetCoursesHook)mhSetCoursesHook(cs);},
-    _mhSave:function(){if(mhSaveHook)mhSaveHook();}
+    _mhSave:function(){if(mhSaveHook)mhSaveHook();},
+    _lfReconnectArrived:function(h){if(lfReconnectHook)lfReconnectHook(h);}
   };
 
 
@@ -11399,9 +12159,17 @@ if(window.__NOCOURSE){(function(){
      Convention: any change a local teacher would notice adds a
      line here, newest first, dated, in plain words, and bumps
      LF_WN_LATEST so the dot shows again. Only what shipped. */
-  var LF_WN_LATEST="2026-12-10";
+  var LF_WN_LATEST="2026-12-10b";
   var LF_WHATS_NEW=[
     {date:"December 10, 2026",dateFr:"10 décembre 2026",items:[
+      ["Check this bank, on every local course page: deal every question up to 2,000 times and get a plain report of the mechanical faults hiding in versions nobody reads, like choices that collide, empty worked solutions and diagrams with broken values, plus a separate list of items that need your eye. It runs on your computer and uploads nothing, and it says plainly what it cannot tell you: only a person reading a question can say whether the keyed answer is the right mathematics.",
+       "Vérifier cette banque, sur chaque page de cours locale : distribuez chaque question jusqu'à 2 000 fois et obtenez un rapport clair des fautes mécaniques cachées dans les versions que personne ne lit, comme des choix qui se heurtent, des solutions vides et des diagrammes aux valeurs brisées, plus une liste séparée de points à vérifier vous-même. Tout se fait sur votre ordinateur et rien n'est téléversé, et la page dit clairement ce qu'elle ne peut pas vous dire : seule une personne qui lit une question peut dire si la réponse du corrigé est la bonne mathématique."],
+      ["Bank files written in the hosted style now keep their marks and their dual-form questions here. Registrations written as comments in the bank files (marks, dual-form class and level basis) are read when the folder loads, the bank code itself still wins any disagreement, and Check this bank lists anything that disagreed, was mistyped, or could not be read.",
+       "Les fichiers de banque écrits dans le style hébergé gardent maintenant leurs points et leurs questions à double forme ici. Les enregistrements écrits en commentaires dans les fichiers de banque (points, classe de double forme et base du niveau) sont lus au chargement du dossier, le code de la banque gagne toujours en cas de désaccord, et Vérifier cette banque liste tout ce qui ne s'accordait pas, était mal tapé, ou n'a pas pu être lu."],
+      ["A one-page README for your bank folder, offered after the folder is read if it has none: what is in the folder, why a saved code is a recipe against the bank as it stands today, when to fix a bank in place and when to copy the folder first, and who should have access. An existing README is never replaced.",
+       "Un README d'une page pour votre dossier de banques, offert après la lecture du dossier s'il n'en a pas : ce que contient le dossier, pourquoi un code enregistré est une recette lue contre la banque d'aujourd'hui, quand corriger une banque sur place et quand copier le dossier d'abord, et qui devrait y avoir accès. Un README existant n'est jamais remplacé."],
+      ["The folder doors are in an honest order: Reconnect comes first when this browser remembers your folder, and Return to a course says plainly that it opens the copy kept in this tab without reading the folder again. The resume note also speaks assessment now, not practice test, and typing directly on an assessment says at the point of editing that those typed changes belong to that printed or Word copy only.",
+       "Les portes du dossier sont dans un ordre honnête : Reconnecter vient d'abord quand ce navigateur se souvient de votre dossier, et Retourner à un cours dit clairement qu'il ouvre la copie gardée dans cet onglet sans relire le dossier. La note de reprise parle aussi d'évaluation maintenant, pas de test de pratique, et taper directement sur une évaluation dit au moment de la modification que ces changements tapés appartiennent à cette copie imprimée ou Word seulement."],
       ["A name and a cleaner front page: this is the CDLI Assessment Builder, the logo is back at the top, and the practice course list is gone. Your bank folder is the whole page.",
        "Un nom et une page d'accueil plus propre : voici le Créateur d'évaluations du CDLI, le logo est de retour en haut, et la liste des cours de pratique a disparu. Votre dossier de banques est toute la page."],
       ["Build an assessment by number of each question type: choose your units, set how many multiple choice, numeric and written questions you want, and the questions appear below, ready to edit. Nothing is selected for you by default.",
@@ -11452,12 +12220,13 @@ if(window.__NOCOURSE){(function(){
         +"<input type=\"file\" id=\"lfInput\" webkitdirectory hidden></p>";
     card.innerHTML="<h2 style=\"margin-top:0;\">"+esc(L("Local bank folder","Dossier de banques local"))+"</h2>"
       +"<p class=\"sub\">"+esc(L("Start here: load question banks from a folder on this computer, for example a synced Google Drive folder. The folder is read on this computer only; nothing is uploaded. Online practice is off in the local version; banks loaded here are worked through Advanced Tools, and banks marked for local use cannot be shared by set code or link.","Commencez ici : chargez des banques de questions depuis un dossier sur cet ordinateur, par exemple un dossier Google Drive synchronisé. Le dossier est lu sur cet ordinateur seulement; rien n'est téléversé. La pratique en ligne est désactivée dans la version locale; les banques chargées ici s'utilisent par les outils avancés, et les banques réservées à l'usage local ne peuvent pas être partagées par code d'ensemble ou par lien."))+"</p>"
-      +"<p id=\"lfReturnWrap\" hidden><button type=\"button\" id=\"lfReturn\"></button></p>"
+      +"<p id=\"lfReconnectWrap\" hidden><button type=\"button\" id=\"lfReconnect\"></button></p>"
       +lfPickHtml
-      +"<p id=\"lfReconnectWrap\" hidden><button type=\"button\" class=\"alt\" id=\"lfReconnect\"></button></p>"
+      +"<p id=\"lfReturnWrap\" hidden><button type=\"button\" class=\"alt\" id=\"lfReturn\"></button> <span class=\"sub\" id=\"lfReturnNote\"></span></p>"
       +"<p class=\"sub\" id=\"lfStatus\" role=\"status\"></p>"
       +"<p class=\"sub\" id=\"lfUnlisted\" hidden></p>"
       +"<div id=\"lfCourses\"></div>"
+      +"<p class=\"sub\" id=\"lfReadme\" hidden></p>"
       +"<h3>"+esc(L("Open a set from this folder","Ouvrir un ensemble depuis ce dossier"))+"</h3>"
       +"<p><input type=\"text\" id=\"lfCode\" size=\"10\" maxlength=\"8\" placeholder=\""+esc(L("Set code","Code de l'ensemble"))+"\"> "
       +"<button type=\"button\" class=\"alt\" id=\"lfCodeBtn\">"+esc(L("Open set","Ouvrir l'ensemble"))+"</button></p>"
@@ -11566,22 +12335,111 @@ if(window.__NOCOURSE){(function(){
 
     var lastHandle=null,lastFolderName="",lastResult=null,mhCourses=null;
 
-    /* A course staged earlier in this browser session can be
-       re-entered directly; the folder never needs re-picking
-       just to get back to it. */
+    /* The folder doors, in an honest order (Dec 10, 2026).
+       Reconnect reads the folder as it stands now, so when this
+       browser remembers a folder and nothing is connected yet it
+       comes first and primary, and Choose bank folder steps back
+       to a secondary button for picking a different folder. Once
+       a folder has been read, Reconnect demotes to secondary and
+       stays, because re-reading after a sync settles is a real
+       route. Return is the other thing entirely: it re-enters
+       the course staged earlier in this tab, bank texts and
+       manifest exactly as they were when staged (the registry is
+       still read live on the course page, and a save can still
+       write the folder through the remembered handle, with the
+       usual permission prompt, so the note claims no more than
+       the truth). It is secondary, with that said beside it, and
+       it hides once a folder has been read WITH courses: at that
+       point the course buttons are the fresh way in. The courses
+       condition is deliberate. A folder read that produced no
+       courses, a malformed manifest being the standing example,
+       leaves Return standing as the rescue route back to the
+       course this tab already holds. The remembered handle
+       arrives late from IndexedDB, so every state change runs
+       through lfDoorState rather than being decided once. */
+    var lfReconnectHandle=null,lfConnected=false,lfStaged=null;
+    function lfDoorState(){
+      var rcWrap=document.getElementById("lfReconnectWrap");
+      var rc=document.getElementById("lfReconnect");
+      var pick=document.getElementById("lfPick");
+      var retWrap=document.getElementById("lfReturnWrap");
+      if(rcWrap)rcWrap.hidden=!lfReconnectHandle;
+      if(rc)rc.className=lfConnected?"alt":"";
+      if(pick&&lfHasFsa)pick.className=(lfReconnectHandle&&!lfConnected)?"alt":"";
+      if(retWrap)retWrap.hidden=!lfStaged||!!(lastResult&&lastResult.courses&&lastResult.courses.length);
+    }
     (function(){
       var staged=null;
       try{staged=JSON.parse(sessionStorage.getItem(LS_KEY)||"null");}catch(e){}
       if(staged&&staged.course&&staged.course.id&&staged.bankText){
-        var wrap=document.getElementById("lfReturnWrap");
+        lfStaged=staged;
         var btn=document.getElementById("lfReturn");
         btn.textContent=L("Return to ","Retourner à ")+(staged.course.shortName||staged.course.id);
-        wrap.hidden=false;
+        document.getElementById("lfReturnNote").textContent=L("Opens the copy kept in this tab, without reading the folder again. Changes to its bank files or manifest since then will not show.","Ouvre la copie gardée dans cet onglet, sans relire le dossier. Les changements à ses fichiers de banque ou à son manifeste depuis ce moment ne paraîtront pas.");
         btn.addEventListener("click",function(){
           location.search="?course="+encodeURIComponent(staged.course.id)+"&local=1";
         });
       }
+      lfDoorState();
     })();
+
+    /* The folder README offer (Dec 10, 2026): quiet, after a
+       folder read whether or not courses loaded (a folder whose
+       manifest is broken may need the page most), and only when
+       the read found no README at the top level. The click probes
+       for README.txt first and writes only on a plain not-found,
+       so a README that arrived by sync between the read and the
+       click, or one the read could not see, is never overwritten.
+       Any other error writes nothing and says so. On the
+       file-picker route nothing can be written, so the button
+       downloads the file and the status says plainly that placing
+       it is the teacher's step. */
+    function renderReadmeOffer(result){
+      var el=document.getElementById("lfReadme");
+      if(!el)return;
+      el.innerHTML="";
+      if(!result||result.hasReadme){el.hidden=true;return;}
+      el.hidden=false;
+      el.appendChild(document.createTextNode(L("This folder has no README yet. A one-page README.txt explains what is in the folder, why a saved code is a recipe against the bank as it stands today, when to change a bank in place and when to copy the folder first, what the dated backups mean, and who should have access. It is added only if you press the button, and an existing README is never replaced. ",
+        "Ce dossier n'a pas encore de README. Un README.txt d'une page explique ce que contient le dossier, pourquoi un code enregistré est une recette lue contre la banque d'aujourd'hui, quand changer une banque sur place et quand copier le dossier d'abord, ce que veulent dire les sauvegardes datées, et qui devrait y avoir accès. Il est ajouté seulement si vous appuyez sur le bouton, et un README existant n'est jamais remplacé. ")));
+      var b=document.createElement("button");
+      b.type="button";b.className="alt";b.id="lfReadmeBtn";
+      b.textContent=lastHandle?L("Add README.txt to this folder","Ajouter README.txt à ce dossier"):L("Download README.txt","Télécharger README.txt");
+      el.appendChild(b);
+      el.appendChild(document.createTextNode(" "));
+      var st=document.createElement("span");st.id="lfReadmeStatus";st.setAttribute("role","status");
+      el.appendChild(st);
+      b.addEventListener("click",function(){
+        if(!lastHandle){
+          downloadText("README.txt",LF_README,"text/plain");
+          st.textContent=L("README.txt downloaded. This route cannot write into the folder, so place the file in the folder yourself, and if a README has appeared there since the folder was read, keep that one.","README.txt téléchargé. Cette voie ne peut pas écrire dans le dossier, alors placez le fichier dans le dossier vous-même, et si un README y est paru depuis la lecture du dossier, gardez celui-là.");
+          return;
+        }
+        b.disabled=true;
+        st.textContent=L("Checking the folder...","Vérification du dossier...");
+        readHandleFile(lastHandle,"README.txt").then(function(){
+          st.textContent=L("The folder already has a README.txt, so nothing was written.","Le dossier a déjà un README.txt, alors rien n'a été écrit.");
+          if(lastResult)lastResult.hasReadme=true;
+        },function(e){
+          if(!e||e.name!=="NotFoundError"){
+            b.disabled=false;
+            st.textContent=L("The folder could not be checked, so nothing was written: ","Le dossier n'a pas pu être vérifié, alors rien n'a été écrit : ")+syntaxName(e);
+            return;
+          }
+          ensureHandlePerm(lastHandle,"readwrite").then(function(ok){
+            if(!ok){b.disabled=false;st.textContent=L("Permission to write to the folder was not granted, so README.txt was not added.","La permission d'écrire dans le dossier n'a pas été accordée, alors README.txt n'a pas été ajouté.");return;}
+            writeHandleFile(lastHandle,"README.txt",LF_README).then(function(){
+              if(lastResult)lastResult.hasReadme=true;
+              b.hidden=true;
+              st.textContent=L("README.txt added to the folder.","README.txt ajouté au dossier.");
+            },function(e2){
+              b.disabled=false;
+              st.textContent=L("README.txt could not be written: ","README.txt n'a pas pu être écrit : ")+syntaxName(e2);
+            });
+          });
+        });
+      });
+    }
 
     function render(result){
       coursesBox.innerHTML="";
@@ -11610,6 +12468,8 @@ if(window.__NOCOURSE){(function(){
       }else unlistedEl.hidden=true;
       if(result.courses.length)say(L("Folder read. Choose a course to open it.","Dossier lu. Choisissez un cours pour l'ouvrir."));
       else if(!result.errors.length)say(L("No courses could be loaded from that folder.","Aucun cours n'a pu être chargé depuis ce dossier."));
+      renderReadmeOffer(result);
+      lfDoorState();
     }
     function useMap(map,allJs,src){
       src=src||{};
@@ -11617,7 +12477,7 @@ if(window.__NOCOURSE){(function(){
       lastFolderName=src.handle?(src.handle.name||""):(src.folderName||"");
       say(L("Reading the folder...","Lecture du dossier..."));
       loadFromFiles(map,allJs).then(function(result){
-        lastResult=result;
+        lastResult=result;lfConnected=true;
         mhCourses=clone(result.rawCourses||[]);
         render(result);
         renderMhNote();renderMhFiles();renderMhCourses();
@@ -11779,7 +12639,7 @@ if(window.__NOCOURSE){(function(){
           if(res.backup)chain=writeHandleFile(lastHandle,"manifest.backup-"+regToday()+".json",res.backup);
           chain.then(function(){return writeHandleFile(lastHandle,"manifest.json",res.json);}).then(function(){
             st.textContent=L("manifest.json saved to the folder.","manifest.json enregistré dans le dossier.")+(res.backup?(" "+L("The unreadable manifest.json was first copied to a dated backup file.","Le manifest.json illisible a d'abord été copié dans un fichier de sauvegarde daté.")):"");
-            return readFolderHandle(lastHandle).then(function(r){useMap(r.map,r.allJs,{handle:lastHandle});});
+            return readFolderHandle(lastHandle).then(function(r){useMap(r.map,r.allNames||r.allJs,{handle:lastHandle});});
           },function(){st.textContent=L("manifest.json could not be saved.","manifest.json n'a pas pu être enregistré.");});
         });
       }else{
@@ -11799,10 +12659,16 @@ if(window.__NOCOURSE){(function(){
     var pickBtn=document.getElementById("lfPick");
     if(typeof window.showDirectoryPicker!=="function"){pickBtn.hidden=true;}
     else pickBtn.addEventListener("click",function(){
+      /* The picked handle lives out here (Dec 10, 2026): it used
+         to be the first callback's parameter alone, out of scope
+         in the second, so Choose bank folder threw silently
+         after reading the folder and only Reconnect ever worked. */
+      var picked=null;
       window.showDirectoryPicker().then(function(handle){
+        picked=handle;
         idbSet("folder",handle).catch(function(){});
         return readFolderHandle(handle);
-      }).then(function(r){useMap(r.map,r.allJs,{handle:handle});},function(e){
+      }).then(function(r){useMap(r.map,r.allNames||r.allJs,{handle:picked});},function(e){
         if(e&&e.name==="AbortError")return;
         say(L("That folder could not be read: ","Ce dossier n'a pas pu être lu : ")+syntaxName(e));
       });
@@ -11820,21 +12686,23 @@ if(window.__NOCOURSE){(function(){
       });
       chain.then(function(){useMap(texts,null,{folderName:folderName});},function(e){say(syntaxName(e));});
     });
-    idbGet("folder").then(function(handle){
+    function lfReconnectArrived(handle){
       if(!handle||!handle.name)return;
-      var wrap=document.getElementById("lfReconnectWrap");
+      lfReconnectHandle=handle;
       var btn=document.getElementById("lfReconnect");
       btn.textContent=L("Reconnect to ","Reconnecter à ")+handle.name;
-      wrap.hidden=false;
+      lfDoorState();   /* late from IndexedDB: primary unless a folder is already read */
       btn.addEventListener("click",function(){
         ensureHandlePerm(handle,"read").then(function(ok){
           if(!ok)throw new Error("permission not granted");
           return readFolderHandle(handle);
-        }).then(function(r){useMap(r.map,r.allJs,{handle:handle});},function(e){
+        }).then(function(r){useMap(r.map,r.allNames||r.allJs,{handle:handle});},function(e){
           say(L("The folder could not be reconnected: ","Le dossier n'a pas pu être reconnecté : ")+syntaxName(e));
         });
       });
-    },function(){});
+    }
+    lfReconnectHook=lfReconnectArrived;
+    idbGet("folder").then(lfReconnectArrived,function(){});
   }
 
   /* ---------- course page: the local registry panel ----------
@@ -11847,6 +12715,7 @@ if(window.__NOCOURSE){(function(){
   function initCourse(){
     if(!window.__COURSE||!window.__LOCAL_COURSE)return;
     if(typeof applyLocalPracticeOff==="function")applyLocalPracticeOff();
+    initCheckBox();
     var staged=null;
     try{staged=JSON.parse(sessionStorage.getItem(LS_KEY)||"null");}catch(e){}
     var regKey=(staged&&staged.folderName)||("course:"+window.__COURSE.id);

@@ -5301,6 +5301,7 @@ function tApplySetTitle(kind){
   var SN=(window.__COURSE?window.__COURSE.shortName:"Course");
   var kindName={sheet:L9("Practice Sheet","Feuille de pratique"),test:L9("Practice Test","Test de pratique"),exam:L9("Practice Exam","Examen de pratique")}[kind]||"";
   if(window.__LOCAL_COURSE&&(kind==="test"||kind==="exam"))kindName=L9("Assessment","Évaluation");
+  if(window.__LOCAL_COURSE&&kind==="sheet")kindName=L9("Assessment Sheet","Feuille d'évaluation");
   _fileBase=FR9?(SN+" - "+kindName):(SN+" "+kindName);
   var scope=tScopeLabel(s);
   if(scope)_fileBase+=" - "+scope;
@@ -6241,7 +6242,7 @@ function advSetRestore(){
     var exO={srItems:sr,crItems:cr,single:!!P.single,short:!!P.short};
     var lv=examLive(exO);exO.srMarks=lv.sr;exO.crMarks=lv.cr;exO.l3Marks=lv.l3;exO.total=lv.total;
     examState={ex:exO,s:P.s||s,single:!!P.single,wsCrF:(typeof P.wsCrF==="number")?P.wsCrF:2.3,scope:P.scope||"",title:P.title||"",sepAnsSheet:(typeof P.sepAns==="boolean"?P.sepAns:undefined),bsVars:(typeof P.bsVars==="number"?P.bsVars:undefined),t0:Date.now()-(P.elapsed||0)};
-    wordName=examState.single?((window.__COURSE?window.__COURSE.shortName:"Course")+" Practice Test.docx"):((window.__COURSE?window.__COURSE.shortName:"Course")+" Practice Exam.docx");
+    wordName=window.__LOCAL_COURSE?((window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Assessment.docx"," - Évaluation.docx")):(examState.single?((window.__COURSE?window.__COURSE.shortName:"Course")+" Practice Test.docx"):((window.__COURSE?window.__COURSE.shortName:"Course")+" Practice Exam.docx"));
     T=null;
     if(TEACHER){T=advTCtx("exam",P,examState.s);sr.concat(cr).forEach(function(it){advAdopt(it.q);});}
     renderExam();
@@ -6366,8 +6367,20 @@ function resumeShowBanner(save,mode){
   bar.className="resumebar";bar.id="resumeBar";
   var lead,detail;
   if(save.view==="exam"){
-    lead=L9("You started this practice test earlier on this device, and it is saved.","Tu as commencé ce test de pratique plus tôt sur cet appareil, et il est enregistré.");
-    detail=L9("Resume brings back the same test with its timer where it left off. Start fresh clears the saved test.","Reprendre ramène le même test avec son minuteur où il s'était arrêté. Recommencer efface le test enregistré.");
+    /* Local wording (Dec 10, 2026): a summative assessment, no
+       visible timer to promise, and the limits said out loud.
+       One in-progress copy per course, in this browser only,
+       kept for seven days from the last time it was worked on
+       (every save restamps it), and it is the questions as the
+       bank dealt them: text typed directly on the paper is not
+       in it, and it is no substitute for saving to the folder
+       registry. Hosted wording byte for byte. */
+    lead=window.__LOCAL_COURSE
+      ?L9("You have an unsaved assessment for this course in this browser.","Tu as une évaluation non enregistrée pour ce cours dans ce navigateur.")
+      :L9("You started this practice test earlier on this device, and it is saved.","Tu as commencé ce test de pratique plus tôt sur cet appareil, et il est enregistré.");
+    detail=window.__LOCAL_COURSE
+      ?L9("Resume brings back the same questions. This browser keeps one in-progress assessment per course, for seven days from the last time you worked on it, and text typed directly on the paper is not in it. Save to the folder registry when it matters. Start fresh clears this copy.","Reprendre ramène les mêmes questions. Ce navigateur garde une évaluation en cours par cours, pendant sept jours après la dernière fois que tu y as travaillé, et le texte tapé directement sur la copie n'y est pas. Enregistre au registre du dossier quand ça compte. Recommencer efface cette copie.")
+      :L9("Resume brings back the same test with its timer where it left off. Start fresh clears the saved test.","Reprendre ramène le même test avec son minuteur où il s'était arrêté. Recommencer efface le test enregistré.");
   }else if(mode==="onlineBoot"){
     if(resumeHasProgress((save.body||{}).state||[])){
       lead=L9("You started this set earlier on this device, and your answers are saved.","Tu as commencé cette série plus tôt sur cet appareil, et tes réponses sont enregistrées.");
@@ -6416,7 +6429,7 @@ function resumeRebuildExam(save){
   var exO={srItems:sr,crItems:cr,single:!!b.single,short:!!b.short};
   var lv=examLive(exO);exO.srMarks=lv.sr;exO.crMarks=lv.cr;exO.l3Marks=lv.l3;exO.total=lv.total;
   examState={ex:exO,s:b.s||settings(),single:!!b.single,wsCrF:(typeof b.wsCrF==="number")?b.wsCrF:2.3,scope:b.scope||"",title:b.title||"",sepAnsSheet:(typeof b.sepAns==="boolean"?b.sepAns:undefined),bsVars:(typeof b.bsVars==="number")?b.bsVars:undefined,t0:Date.now()-((b.elapsed)||0)};
-  wordName=examState.single?((window.__COURSE?window.__COURSE.shortName:"Course")+" Practice Test.docx"):((window.__COURSE?window.__COURSE.shortName:"Course")+" Practice Exam.docx");
+  wordName=(window.__COURSE?window.__COURSE.shortName:"Course")+(window.__LOCAL_COURSE?L9(" Assessment.docx"," - Évaluation.docx"):(examState.single?" Practice Test.docx":" Practice Exam.docx"));
   T=null;
   if(TEACHER){T=advTCtx("exam",{T:null},examState.s);sr.concat(cr).forEach(function(it){advAdopt(it.q);});}
   _resumeAppliedSig=save.sig;
@@ -6476,6 +6489,12 @@ function resumeBootCheck(){
   if(examState||sheetState)return;
   var save=resumeLoad();if(!save)return;
   if(save.view==="exam"){resumeShowBanner(save,"examBoot");return;}
+  /* Local mode: online practice is off, so a stored online set
+     (the same browser, a course id that later became local, a
+     hand-carried storage record) is never offered at boot. The
+     after-render path already refused it; this was the hole.
+     Only an assessment save is offered here. */
+  if(window.__LOCAL_COURSE)return;
   if(save.view!=="online")return;
   if(!save.body||!save.body.items)return;
   if(typeof BANK==="undefined"||!BANK.length)return;
@@ -6526,7 +6545,7 @@ function tRebuildFromURL(){
     var wsCrF=(typeof s.wsCr==="number"&&!isNaN(s.wsCr))?s.wsCr:2.3;
     var scope=single?(L9("Unit ","Unité ")+s.units[0]+" \u00B7 "+UNITS[s.units[0]]):s.units.map(function(u){return L9("Unit ","Unité ")+u;}).join(", ");
     var title=single?(FR9?((window.__COURSE?window.__COURSE.shortName:"Course")+" : Test de pratique"):((window.__COURSE?window.__COURSE.shortName:"Course")+": Practice Test")):(FR9?((window.__COURSE?window.__COURSE.shortName:"Course")+" : Examen de pratique"):((window.__COURSE?window.__COURSE.shortName:"Course")+": Practice Exam"));
-    wordName=single?(window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Practice Test.docx"," - Test de pratique.docx"):(window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Practice Exam.docx"," - Examen de pratique.docx");
+    wordName=window.__LOCAL_COURSE?((window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Assessment.docx"," - Évaluation.docx")):(single?(window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Practice Test.docx"," - Test de pratique.docx"):(window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Practice Exam.docx"," - Examen de pratique.docx"));
     var exO={srItems:srItems,crItems:crItems,single:single,short:false};
     exO.srMarks=srItems.length;
     exO.crMarks=crItems.reduce(function(a,it){return a+it.marks;},0);
@@ -6545,7 +6564,7 @@ function tRebuildFromURL(){
     var avoid3={},items3=[];
     body.split(",").forEach(function(tok){if(tok){var q=tBuildTok(tok,avoid3,salt);if(q)items3.push(q);}});
     if(!items3.length)return false;
-    wordName=(window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Practice Sheet.docx"," - Feuille de pratique.docx");
+    wordName=(window.__COURSE?window.__COURSE.shortName:"Course")+(window.__LOCAL_COURSE?L9(" Assessment Sheet.docx"," - Feuille d'évaluation.docx"):L9(" Practice Sheet.docx"," - Feuille de pratique.docx"));
     T=null;
     sheetState={items:items3,s:s,thin:false,sepAnsSheet:_ans,bsVars:_bsv};
     if(TEACHER)T={view:"sheet",salt:salt,scope:{units:s.units.slice(),inds:s.inds.slice(),midCap:!!s.midCap,finalCap:!!s.finalCap},edited:edited,textEdited:false,picker:null};
@@ -8755,7 +8774,7 @@ function startExam(){
   var wsCrF=(typeof s.wsCr==="number"&&!isNaN(s.wsCr))?s.wsCr:2.3;
   var scope=single?(L9("Unit ","Unité ")+s.units[0]+" \u00B7 "+UNITS[s.units[0]]+(_ts?(" \u00B7 "+testNameFor(_ts.test)):"")):s.units.map(function(u){return L9("Unit ","Unité ")+u;}).join(", ");
   var title=single?(FR9?((window.__COURSE?window.__COURSE.shortName:"Course")+" : Test de pratique"):((window.__COURSE?window.__COURSE.shortName:"Course")+": Practice Test")):(FR9?((window.__COURSE?window.__COURSE.shortName:"Course")+" : Examen de pratique"):((window.__COURSE?window.__COURSE.shortName:"Course")+": Practice Exam"));
-  wordName=single?(window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Practice Test.docx"," - Test de pratique.docx"):(window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Practice Exam.docx"," - Examen de pratique.docx");
+  wordName=window.__LOCAL_COURSE?((window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Assessment.docx"," - Évaluation.docx")):(single?(window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Practice Test.docx"," - Test de pratique.docx"):(window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Practice Exam.docx"," - Examen de pratique.docx"));
   T=null;
   examState={ex:ex,s:s,single:single,wsCrF:wsCrF,scope:scope,title:title,t0:Date.now(),testScope:_ts?{unit:_ts.unit,test:_ts.test}:null};
   if(TEACHER){
@@ -8877,7 +8896,7 @@ function renderExam(){
     +(window.__LOCAL_COURSE?tLocalExamNoticeHtml(lv):((T&&T.edited)?'<p class="thinNote">You edited this paper: it now has '+lv.sr+' selected-response marks and '+lv.cr+' constructed-response marks, '+lv.total+' marks in total. The paper, the answer key and the totals all follow the edited set.</p>':((examState.testScope?ex.short:(ex.short||examShortNow(ex)))?'<p class="thinNote">'+(examState.testScope?testShortLine(ex):L9("Heads up: the bank could not fill every exam slot for this selection yet, so this paper runs short of the full blueprint.","Attention : la banque n'a pas encore pu remplir toutes les places de l'examen pour cette sélection, alors cette copie est plus courte que le plan complet."))+'</p>':"")))
     +tExamPanelHtml()
     +'<div class="row">'+(TEACHER?'<button type="button" id="editExamBtn">'+(window.__LOCAL_COURSE?"Edit the assessment":"Edit the exam")+'</button>':"")+'<button type="button" id="printPaperBtn">'+(window.__LOCAL_COURSE?L9("Student assessment (PDF)","Évaluation de l'élève (PDF)"):L9("Print the exam paper","Imprimer la copie d'examen"))+'</button>'+(window.__LOCAL_COURSE?'<button type="button" id="printBothBtn" class="sec">'+L9("Student and answer key (PDF)","Élève et corrigé (PDF)")+'</button>':"")+'<button type="button" id="printKeyBtn" class="sec">'+(window.__LOCAL_COURSE?L9("Answer key (PDF)","Corrigé (PDF)"):L9("Print the answer key","Imprimer le corrigé"))+'</button><button type="button" id="wordBtn" class="sec">'+L9("Download Word file","Télécharger le fichier Word")+'</button>'+(window.__LOCAL_COURSE?"":'<button type="button" id="copyDocsBtn" class="sec">'+L9("Copy for Google Docs","Copier pour Google Docs")+'</button>')+'</div>'
-    +(window.__LOCAL_COURSE?'<p class="hint" id="editHint" hidden>Editing is on: click any text in the assessment below and type to change it, or delete a question you do not want. Drag the bar at the bottom of a Section B answer box to make that box taller or shorter. What you see is what prints.</p>':'<p class="hint" id="editHint" hidden>Editing is on: click any text in the exam below and type to change it, or delete a question you do not want. Drag the bar at the bottom of a Section B answer box to make that box taller or shorter. What you see is what prints and what copies.</p>')
+    +'<p class="hint" id="editHint" hidden>'+(window.__LOCAL_COURSE?L9("Editing is on: click any text in the assessment below and type to change it, or delete a question you do not want. Drag the bar at the bottom of a Section B answer box to make that box taller or shorter. What you see is what prints and what goes into the Word file. These typed changes belong to this copy only: they do not change the bank files, and they are not kept if you save the assessment to the folder, reopen it, or resume it later, because saving keeps the questions as the bank dealt them. Print or download this copy before saving or leaving this page.","La modification est activée : clique sur n'importe quel texte de l'évaluation ci-dessous et tape pour le changer, ou supprime une question que tu ne veux pas. Glisse la barre au bas d'une case de réponse de la section B pour rendre cette case plus haute ou plus courte. Ce que tu vois est ce qui s'imprime et ce qui va dans le fichier Word. Ces changements tapés appartiennent à cette copie seulement : ils ne changent pas les fichiers de banque, et ils ne sont pas gardés si tu enregistres l'évaluation dans le dossier, si tu la rouvres, ou si tu la reprends plus tard, car l'enregistrement garde les questions telles que la banque les a distribuées. Imprime ou télécharge cette copie avant d'enregistrer ou de quitter cette page."):L9("Editing is on: click any text in the exam below and type to change it, or delete a question you do not want. Drag the bar at the bottom of a Section B answer box to make that box taller or shorter. What you see is what prints, what copies, and what goes into the Word file. These typed changes belong to this copy only: they do not change the question bank, no set link or code carries them, and they are not kept if you reopen or resume this test later, because those bring back the questions as the bank dealt them. Print, copy or download this copy before leaving this page.","La modification est activée : clique sur n'importe quel texte de l'examen ci-dessous et tape pour le changer, ou supprime une question que tu ne veux pas. Glisse la barre au bas d'une case de réponse de la section B pour rendre cette case plus haute ou plus courte. Ce que tu vois est ce qui s'imprime, ce qui se copie, et ce qui va dans le fichier Word. Ces changements tapés appartiennent à cette copie seulement : ils ne changent pas la banque de questions, aucun lien ni code d'ensemble ne les porte, et ils ne sont pas gardés si tu rouvres ou reprends ce test plus tard, car ces voies ramènent les questions telles que la banque les a distribuées. Imprime, copie ou télécharge cette copie avant de quitter cette page."))+'</p>'
     +'<p class="hint" id="copyStatus" role="status"></p>'
     +'<div class="sheetPrev" id="sheetPrev">'+paper+'<div class="keybreak">'+key+'</div></div></div>';
   typesetMath($("sheetPrev"));typesetMath($("printArea"));if($("tExamPanel"))typesetMath($("tExamPanel"));
@@ -8908,7 +8927,7 @@ function startSheet(){
   if(s.mcCount+s.ncCount<1){$("session").innerHTML='<div class="card"><p>'+L9("Set the Multiple choice, Numeric and Written counts to at least one question in total, then make the sheet again.","Règle les nombres de questions à choix multiple, numériques et à réponse écrite à au moins une question au total, puis refais la feuille.")+'</p></div>';return;}
   var res=withSeed(_sd,function(){return drawSheetSet(s);});
   if(!res.items.length){$("session").innerHTML='<div class="card"><p>'+(s.units.length?L9("No questions match that selection yet.","Aucune question ne correspond encore à cette sélection."):L9("Choose at least one unit above ,  or use the Mid-course review or Final review button ,  then start again.","Choisis au moins une unité ci-dessus, ou utilise le bouton Révision de mi-parcours ou Révision finale, puis recommence."))+'</p></div>';return;}
-  wordName=(window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Practice Sheet.docx"," - Feuille de pratique.docx");
+  wordName=(window.__COURSE?window.__COURSE.shortName:"Course")+(window.__LOCAL_COURSE?L9(" Assessment Sheet.docx"," - Feuille d'évaluation.docx"):L9(" Practice Sheet.docx"," - Feuille de pratique.docx"));
   T=null;
   sheetState={items:res.items,s:s,thin:res.thin};
   countEvent("sheet_generate",[analyticsCourse(),"practice"]);if(s.wantKey)countEvent("sheet_generate",[analyticsCourse(),"key"]);
@@ -8935,11 +8954,11 @@ function tRegDocTitle(state,dflt){
 function renderSheet(){
   var s=sheetState.s;var res={items:sheetState.items,thin:sheetState.thin};
   var unitNames=s.units.map(function(u){return L9("Unit ","Unité ")+u;}).join(", ");
-  wordName=(window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Practice Sheet.docx"," - Feuille de pratique.docx");
+  wordName=(window.__COURSE?window.__COURSE.shortName:"Course")+(window.__LOCAL_COURSE?L9(" Assessment Sheet.docx"," - Feuille d'évaluation.docx"):L9(" Practice Sheet.docx"," - Feuille de pratique.docx"));
   var html=tPrintCodeBlock("sheet")+'<div class="sheetbrand"><img src="cdli-logo.svg" alt="CDLI"></div><div class="nameline"><div>'+L9("Name:","Nom :")+'<span></span></div><div>'+L9("Date:","Date :")+'<span></span></div></div>';
   var wsMcF=(typeof s.wsMc==="number"&&!isNaN(s.wsMc))?s.wsMc:0;
   var wsCrF=(typeof s.wsCr==="number"&&!isNaN(s.wsCr))?s.wsCr:2.3;
-  html+='<h1 style="font-size:1.3rem;">'+tRegDocTitle(sheetState,(window.__COURSE?window.__COURSE.shortName:"Course")+L9(": Practice Sheet"," : Feuille de pratique"))+'</h1><p>'+unitNames+(s.inds.length?(" \u00B7 "+L9("Indicators: ","Notions : ")+s.inds.join(", ")):"")+' \u00B7 '+res.items.length+' questions \u00B7 '+((wsMcF>0||wsCrF>0)?((window.__COURSE&&window.__COURSE.sheetWork&&window.__COURSE.sheetWork[0])||'Show all workings in the space provided.'):((window.__COURSE&&window.__COURSE.sheetWork&&window.__COURSE.sheetWork[1])||'Show all workings on your own paper.'))+'</p>';
+  html+='<h1 style="font-size:1.3rem;">'+tRegDocTitle(sheetState,(window.__COURSE?window.__COURSE.shortName:"Course")+(window.__LOCAL_COURSE?L9(": Assessment Sheet"," : Feuille d'évaluation"):L9(": Practice Sheet"," : Feuille de pratique")))+'</h1><p>'+unitNames+(s.inds.length?(" \u00B7 "+L9("Indicators: ","Notions : ")+s.inds.join(", ")):"")+' \u00B7 '+res.items.length+' questions \u00B7 '+((wsMcF>0||wsCrF>0)?((window.__COURSE&&window.__COURSE.sheetWork&&window.__COURSE.sheetWork[0])||'Show all workings in the space provided.'):((window.__COURSE&&window.__COURSE.sheetWork&&window.__COURSE.sheetWork[1])||'Show all workings on your own paper.'))+'</p>';
   var sepAnsSheet=mcAnswerSheetOn(sheetState);
   var mcItems=res.items.filter(function(q){return q.type==="mc";});
   var crItems=res.items.filter(function(q){return q.type!=="mc";});
@@ -8961,7 +8980,7 @@ function renderSheet(){
   if(sepAnsSheet&&mcItems.length&&!crItems.length)html+=mcAnswerBlock(mcEntries);
   html+='<p style="font-size:.85rem;color:#555;">'+L9("Spotted a problem with a question on this sheet? Write down its unit and question number and let your teacher know.","Tu as repéré un problème dans une question de cette feuille ? Note son unité et son numéro de question et dis-le à ton enseignant.")+'</p>';
   if(s.wantKey){
-  html+='<div class="keybreak"><h1 style="font-size:1.3rem;">'+(window.__LOCAL_COURSE?tRegDocTitle(sheetState,(window.__COURSE?window.__COURSE.shortName:"Course")+L9(": Practice Sheet"," : Feuille de pratique"))+L9(": Answer Key, with worked solutions"," : Corrigé, avec solutions détaillées"):L9("Answer Key, with worked solutions","Corrigé, avec solutions détaillées"))+'</h1>';
+  html+='<div class="keybreak"><h1 style="font-size:1.3rem;">'+(window.__LOCAL_COURSE?tRegDocTitle(sheetState,(window.__COURSE?window.__COURSE.shortName:"Course")+(window.__LOCAL_COURSE?L9(": Assessment Sheet"," : Feuille d'évaluation"):L9(": Practice Sheet"," : Feuille de pratique")))+L9(": Answer Key, with worked solutions"," : Corrigé, avec solutions détaillées"):L9("Answer Key, with worked solutions","Corrigé, avec solutions détaillées"))+'</h1>';
   if(sepAnsSheet&&mcItems.length)html+='<h2 style="font-size:1.05rem;">'+L9("Section A answers","Réponses de la section A")+'</h2><p style="font-size:.92rem;">'+mcKeySentence()+'</p>'+mcKeyGrid(mcEntries);
   renderItems.forEach(function(q,i){
     var ans=keyAns(q);
@@ -8970,11 +8989,11 @@ function renderSheet(){
   html+='</div>';
   }
   $("printArea").innerHTML=html;
-  $("session").innerHTML='<div class="card"><p>'+(FR9?("Ta feuille de pratique est prête ("+res.items.length+" questions"+(s.wantKey?", avec le corrigé sur ses propres pages à la fin":"")+"). Elle est montrée ci-dessous, exactement comme elle s'imprimera."):("Your practice sheet is ready ("+res.items.length+" questions"+(s.wantKey?", with the answer key on its own pages at the end":"")+"). It is shown below, exactly as it will print."))+'</p>'
-    +(res.thin?'<p class="thinNote">'+L9("Heads up: the question bank is still thin for this selection, so this sheet repeats practice on the same question shape (with new numbers) because there are not yet enough different questions to fill it.","Attention : la banque de questions est encore mince pour cette sélection, alors cette feuille répète la pratique sur la même forme de question (avec de nouveaux nombres), car il n'y a pas encore assez de questions différentes pour la remplir.")+'</p>':"")
+  $("session").innerHTML='<div class="card"><p>'+(window.__LOCAL_COURSE?L9("Your assessment sheet is ready ("+res.items.length+" questions"+(s.wantKey?", with the answer key on its own pages at the end":"")+"). It is shown below, exactly as it will print.","Ta feuille d'évaluation est prête ("+res.items.length+" questions"+(s.wantKey?", avec le corrigé sur ses propres pages à la fin":"")+"). Elle est montrée ci-dessous, exactement comme elle s'imprimera."):(FR9?("Ta feuille de pratique est prête ("+res.items.length+" questions"+(s.wantKey?", avec le corrigé sur ses propres pages à la fin":"")+"). Elle est montrée ci-dessous, exactement comme elle s'imprimera."):("Your practice sheet is ready ("+res.items.length+" questions"+(s.wantKey?", with the answer key on its own pages at the end":"")+"). It is shown below, exactly as it will print.")))+'</p>'
+    +(res.thin?'<p class="thinNote">'+(window.__LOCAL_COURSE?L9("Heads up: the question bank is still thin for this selection, so this sheet repeats the same question shape (with new numbers) because there are not yet enough different questions to fill it.","Attention : la banque de questions est encore mince pour cette sélection, alors cette feuille répète la même forme de question (avec de nouveaux nombres), car il n'y a pas encore assez de questions différentes pour la remplir."):L9("Heads up: the question bank is still thin for this selection, so this sheet repeats practice on the same question shape (with new numbers) because there are not yet enough different questions to fill it.","Attention : la banque de questions est encore mince pour cette sélection, alors cette feuille répète la pratique sur la même forme de question (avec de nouveaux nombres), car il n'y a pas encore assez de questions différentes pour la remplir."))+'</p>':"")
     +tSheetPanelHtml()
     +'<div class="row">'+(TEACHER?'<button type="button" id="editBtn">Edit the sheet</button>':"")+'<button type="button" id="wordBtn" class="sec">'+L9("Download Word file","Télécharger le fichier Word")+'</button>'+(window.__LOCAL_COURSE?"":'<button type="button" id="copyDocsBtn" class="sec">'+L9("Copy for Google Docs","Copier pour Google Docs")+'</button>')+'<button type="button" id="printBtn" class="sec">'+L9("Print / save the sheet","Imprimer / enregistrer la feuille")+'</button></div>'
-    +'<p class="hint" id="editHint" hidden>Editing is on: click any text in the sheet below and type to change it, or delete a question you do not want. Drag the bar at the bottom of an answer box to make that box taller or shorter. What you see is what prints and what copies. Most math is regular text and can be changed directly; typeset expressions are rendered, so if you need different numbers in one of those, regenerate the sheet instead.</p>'
+    +'<p class="hint" id="editHint" hidden>'+(window.__LOCAL_COURSE?L9("Editing is on: click any text in the sheet below and type to change it, or delete a question you do not want. Drag the bar at the bottom of an answer box to make that box taller or shorter. What you see is what prints and what goes into the Word file. These typed changes belong to this copy only: they do not change the bank files, and they are not kept if you save the sheet to the folder or reopen it later, because saving keeps the questions as the bank dealt them. Print or download this copy before saving or leaving this page. Most math is regular text and can be changed directly; typeset expressions are rendered, so if you need different numbers in one of those, regenerate the sheet instead.","La modification est activée : clique sur n'importe quel texte de la feuille ci-dessous et tape pour le changer, ou supprime une question que tu ne veux pas. Glisse la barre au bas d'une case de réponse pour rendre cette case plus haute ou plus courte. Ce que tu vois est ce qui s'imprime et ce qui va dans le fichier Word. Ces changements tapés appartiennent à cette copie seulement : ils ne changent pas les fichiers de banque, et ils ne sont pas gardés si tu enregistres la feuille dans le dossier ou si tu la rouvres plus tard, car l'enregistrement garde les questions telles que la banque les a distribuées. Imprime ou télécharge cette copie avant d'enregistrer ou de quitter cette page. La plupart des mathématiques sont du texte ordinaire et peuvent être changées directement; les expressions composées sont rendues, alors si tu as besoin d'autres nombres dans l'une d'elles, régénère la feuille à la place."):L9("Editing is on: click any text in the sheet below and type to change it, or delete a question you do not want. Drag the bar at the bottom of an answer box to make that box taller or shorter. What you see is what prints, what copies, and what goes into the Word file. These typed changes belong to this copy only: they do not change the question bank, no set link or code carries them, and they are not kept if you reopen this sheet later, because that brings back the questions as the bank dealt them. Print, copy or download this copy before leaving this page. Most math is regular text and can be changed directly; typeset expressions are rendered, so if you need different numbers in one of those, regenerate the sheet instead.","La modification est activée : clique sur n'importe quel texte de la feuille ci-dessous et tape pour le changer, ou supprime une question que tu ne veux pas. Glisse la barre au bas d'une case de réponse pour rendre cette case plus haute ou plus courte. Ce que tu vois est ce qui s'imprime, ce qui se copie, et ce qui va dans le fichier Word. Ces changements tapés appartiennent à cette copie seulement : ils ne changent pas la banque de questions, aucun lien ni code d'ensemble ne les porte, et ils ne sont pas gardés si tu rouvres cette feuille plus tard, car cette voie ramène les questions telles que la banque les a distribuées. Imprime, copie ou télécharge cette copie avant de quitter cette page. La plupart des mathématiques sont du texte ordinaire et peuvent être changées directement; les expressions composées sont rendues, alors si tu as besoin d'autres nombres dans l'une d'elles, régénère la feuille à la place."))+'</p>'
     +'<p class="hint" id="copyStatus" role="status"></p>'
     +'<div class="sheetPrev" id="sheetPrev">'+html+'</div></div>';
   typesetMath($("sheetPrev"));typesetMath($("printArea"));if($("tSheetPanel"))typesetMath($("tSheetPanel"));
@@ -9661,7 +9680,7 @@ function makeWordDocx(rootEl,st){
   }
   return zipStore(files);
 }
-var wordName=(window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Practice Sheet.docx"," - Feuille de pratique.docx");
+var wordName=(window.__COURSE?window.__COURSE.shortName:"Course")+(window.__LOCAL_COURSE?L9(" Assessment Sheet.docx"," - Feuille d'évaluation.docx"):L9(" Practice Sheet.docx"," - Feuille de pratique.docx"));
 function downloadWordFile(statusEl){
   var prev=$("sheetPrev");
   if(!prev)return;
@@ -10178,10 +10197,10 @@ function bsQuizXml(poolsXml,nPools,nVars){
     +'<assessmentcontrol hide_question_pointsswitch="no" hintswitch="no" solutionswitch="yes" feedbackswitch="no" />'
     +'<presentation_material><flow_mat><material label="page header"><mattext d2l_2p0:isdisplayed="yes" texttype="text/html" /></material><material label="page footer"><mattext d2l_2p0:isdisplayed="yes" texttype="text/html" /></material></flow_mat></presentation_material>'
     +'<assess_procextension><d2l_2p0:intro_message d2l_2p0:isdisplayed="no" texttype="text/plain" />'
-    +'<category ident="'+(window.__COURSE?window.__COURSE.storagePrefix.toUpperCase():"APP")+'REVCAT" d2l_2p0:sortorder="1">'+(window.__COURSE?((window.__COURSE.appName)||(window.__COURSE.shortName+" Review")):"Review Apps")+'</category>'
+    +'<category ident="'+(window.__COURSE?window.__COURSE.storagePrefix.toUpperCase():"APP")+'REVCAT" d2l_2p0:sortorder="1">'+(window.__LOCAL_COURSE?((window.__COURSE&&window.__COURSE.shortName)||"Course"):(window.__COURSE?((window.__COURSE.appName)||(window.__COURSE.shortName+" Review")):"Review Apps"))+'</category>'
     +'<d2l_2p0:disable_right_click>no</d2l_2p0:disable_right_click><d2l_2p0:disable_pager_access>no</d2l_2p0:disable_pager_access><is_active>no</is_active><d2l_2p0:is_single_session>no</d2l_2p0:is_single_session><d2l_2p0:annotation_tools_enabled>yes</d2l_2p0:annotation_tools_enabled><d2l_2p0:date_start /><d2l_2p0:date_end /><d2l_2p0:date_due /><d2l_2p0:has_schedule_event>no</d2l_2p0:has_schedule_event><d2l_2p0:password /><d2l_2p0:is_attempt_Rldb>no</d2l_2p0:is_attempt_Rldb><d2l_2p0:is_subview_Rldb>no</d2l_2p0:is_subview_Rldb><d2l_2p0:time_limit>0</d2l_2p0:time_limit><d2l_2p0:show_clock>no</d2l_2p0:show_clock><d2l_2p0:enforce_time_limit>no</d2l_2p0:enforce_time_limit><d2l_2p0:quiz_start_type>no</d2l_2p0:quiz_start_type><d2l_2p0:grace_period>0</d2l_2p0:grace_period><d2l_2p0:late_limit>2</d2l_2p0:late_limit><d2l_2p0:attempts_allowed>0</d2l_2p0:attempts_allowed><d2l_2p0:attempt_restrictions /><d2l_2p0:mark_calculation_type>1</d2l_2p0:mark_calculation_type><d2l_2p0:is_forward_only>no</d2l_2p0:is_forward_only><d2l_2p0:paging_type_id>0</d2l_2p0:paging_type_id></assess_procextension>'
     +'<assessfeedback title=""><rubric><flow_mat><material><mattext texttype="yes" /></material></flow_mat></rubric><d2l_2p0:duration>0</d2l_2p0:duration><d2l_2p0:response_display_type_id>2</d2l_2p0:response_display_type_id><d2l_2p0:show_correct_answers>yes</d2l_2p0:show_correct_answers><d2l_2p0:submission_restrictip>no</d2l_2p0:submission_restrictip><d2l_2p0:show_class_average>no</d2l_2p0:show_class_average><d2l_2p0:show_score_distribution>no</d2l_2p0:show_score_distribution></assessfeedback>'
-    +'<section ident="CONTAINER_SECTION"><section title="Practice set" d2l_2p0:page="1" ident="SECT_BS_MAIN">'
+    +'<section ident="CONTAINER_SECTION"><section title="'+(window.__LOCAL_COURSE?L9("Assessment","Évaluation"):"Practice set")+'" d2l_2p0:page="1" ident="SECT_BS_MAIN">' 
     +'<presentation_material><flow_mat><flow_mat><material><mattext texttype="text/html" /></material></flow_mat></flow_mat></presentation_material>'
     +'<sectionproc_extension><d2l_2p0:display_section_name>yes</d2l_2p0:display_section_name><d2l_2p0:display_section_line>no</d2l_2p0:display_section_line><d2l_2p0:type_display_section>1</d2l_2p0:type_display_section></sectionproc_extension>'
     +poolsXml

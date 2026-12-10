@@ -267,7 +267,7 @@ function unzipStored(bytes) {
     };
     ok(parse(res1.quizXml), "D: the quiz XML parses cleanly");
     ok(parse(res1.manifestXml), "D: the manifest XML parses cleanly");
-    ok(/title="Math 9 Local Review: Practice Set \(/.test(res1.quizXml), "D: unstamped, the package title is the generated one");
+    ok(/title="Math 9 Local: Assessment \(/.test(res1.quizXml), "D: unstamped, the package title is the generated one (the Dec 10 naming pass: an Assessment, not a Review practice set)");
     const res2 = await build(true);
     ok(res2.quizXml.indexOf('title="Math 2200 Unit 3 Assignment, December 2026 (') >= 0, "D: stamped, the registry description becomes the quiz title");
     ok(res2.manifestXml.indexOf("Math 2200 Unit 3 Assignment, December 2026 (") >= 0, "D: stamped, the manifest title carries the description too");
