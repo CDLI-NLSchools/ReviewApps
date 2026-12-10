@@ -210,8 +210,8 @@ async function bankReady(dom) {
     ok(ld.documentElement.getAttribute("data-a11y-theme") === "dark" && /Light mode/.test(ld.getElementById("pkTheme").textContent),
       "brand: dark mode toggles, button offers Light mode");
     ld.getElementById("pkLang").click(); await sleep(80);
-    ok(pk.querySelector(".pktag").textContent === "Review Apps Style Question Banks for Summative Assessments",
-      "brand: a language toggle cannot write the hosted tagline back");
+    ok(pk.querySelector(".pktag").textContent === "Des banques de questions de style Review Apps pour les évaluations sommatives",
+      "brand: a language toggle flips the subheading live, Jason's French, never the hosted tagline (Dec 10, 2026 chrome pass; it used to stay English)");
     ok(/reste sur votre ordinateur/.test(ld.getElementById("pkPrivacy").textContent)
       && /sans noms, sans cours et sans questions/.test(ld.getElementById("pkPrivacy").textContent),
       "counts: the local statement survives the language toggle, in French");
@@ -230,7 +230,7 @@ async function bankReady(dom) {
       "whatsnew: opens with the real Dec 10 and Dec 9 entries, newest first: " + (panel.textContent.indexOf("December 10") < panel.textContent.indexOf("December 9")));
     ok(panel.textContent.indexOf("December 10") < panel.textContent.indexOf("December 9") && !/[0-9a-f]{8}\b.*commit|e9cb75be/.test(panel.textContent),
       "whatsnew: newest first, no machinery");
-    ok(!ld.getElementById("lfWnDot") && l.window.localStorage.getItem("raLocalWhatsNewSeen") === "2026-12-10c",
+    ok(!ld.getElementById("lfWnDot") && l.window.localStorage.getItem("raLocalWhatsNewSeen") === "2026-12-10d",
       "whatsnew: opening marks local's own seen key and clears the dot");
     wn.click(); ok(panel.hidden, "whatsnew: toggles closed");
     ok(ld.documentElement.getAttribute("data-a11y-theme") === "dark", "whatsnew: exercised in dark; the card is the shared card style, themed both ways");

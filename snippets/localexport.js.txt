@@ -27,10 +27,10 @@ function tBsVarsHtml(id,state){
   var opts=[1,2,3,5,10,20].map(function(n){
     return '<option value="'+n+'"'+(n===cur?" selected":"")+'>'+n+'</option>';
   }).join("");
-  return ' <label class="hint">'+L9("Variants in each Brightspace question pool","Variantes dans chaque groupe de questions Brightspace")
+  return ' <label class="hint">'+T9("Variants in each Brightspace question pool","Variantes dans chaque groupe de questions Brightspace")
     +' <select id="'+id+'">'+opts+'</select></label>'
     +'<span class="hint" style="display:block;margin-top:4px;">'
-    +L9("1 exports exactly the questions shown. A higher number deals fresh versions of each question into its pool, and Brightspace draws one version at random for each student. A question with only a few versions contributes as many as it has.",
+    +T9("1 exports exactly the questions shown. A higher number deals fresh versions of each question into its pool, and Brightspace draws one version at random for each student. A question with only a few versions contributes as many as it has.",
         "1 exporte exactement les questions affichées. Un nombre plus élevé met de nouvelles versions de chaque question dans son groupe, et Brightspace en tire une au hasard pour chaque élève. Une question qui n'a que quelques versions en fournit autant qu'elle en a.")
     +'</span>';
 }

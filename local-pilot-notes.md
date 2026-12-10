@@ -1046,3 +1046,83 @@ drawSet was synced. Help drafts align at build time: any draft
 text implying PK can fill counts, local PK defaults, or specs
 without PK columns is stale. Gate:
 tests/check-pk-enrichment-rule.js.
+
+## French chrome: the teacher's language (Jason, Dec 10, 2026)
+
+"fix the chrome." Most on-screen Builder text did not flip to
+Français, for two separate reasons. (A) The course page had no UI
+language state at all: FR9/L9 and the FRSTATIC table keyed on the
+bank, the landing toggle governed the picker only, and
+localfolder fell back to the bank, so a francophone teacher on an
+English bank got an English builder though most of the French
+already existed. (B) The shared teacher editing chrome was never
+translated, under a November 2026 decision recorded in fr-defs
+that teacher surfaces stay English: about 66 English-only chrome
+templates and 17 paper or package ones.
+
+Rulings made for this pass. The paper, the answer key, the table
+of specifications, file names and the contents of a Brightspace
+package stay in the bank's language (L9). The on-screen chrome
+follows the teacher's choice (T9, window.__UIFR): the stored
+landing choice (app-lang-v1) else the browser language, on a
+local course and on the landing. A hosted course keeps its own
+language for both, so hosted English rendering is unchanged and
+the hosted French courses' teacher panels are French at last.
+The export status line is chrome; the file name and the quiz
+title stamp inside the package are the bank's (French stamp in
+24 h form). The Brightspace import path keeps Brightspace's
+English menu names inside the French sentence and says the menus
+may differ, rather than inventing French Brightspace labels
+nobody has verified. New teacher strings are vous.
+
+STANDING RULE: every new local string ships bilingual in the
+same pass. Chrome through T9 (or localfolder's L, which delegates
+to it), paper and package through L9. No new English-only string
+on either surface. The same rule stands in snippets/fr-defs.js.txt.
+
+OPEN CALL, register: existing French chrome keeps its tu (the
+local face, the counts hint, the shortfall note, the resume
+banner, the edit hints), new strings this pass are vous, and the
+landing was already vous. The student paper stays tu either way.
+No full tu/vous rewrite was done this pass; Jason to call whether
+the teacher chrome goes vous throughout.
+
+The toggle: a local-only button beside All courses, labelled in
+the other language, reloading through the Advanced tools carry
+(__saveSpot and advSet, settings in the address, teacher as it
+stands, nostart, local, the registry code when there is one).
+The payload now also carries the registry stamp, the dealt
+counts (the shortfall note is generated at render from
+countsBuilt, never read back as a finished string), and the
+typed-on preview when the paper was edited in free text, put
+back exactly with the controls paused again; if the preview will
+not fit session storage the toggle asks before going rather than
+eating typed edits silently. That capture also means an Advanced
+tools switch no longer eats typed edits. What does not survive a
+switch, plainly: a Check this bank report (a run, not a document;
+run it again), status lines, and an open picker.
+
+The landing switches live, the reload quirk gone: header,
+subheading, What's new, the folder card's statics (one string
+table), then the doors, the course list with its README offer,
+and the manifest helper, with the code box text and uncommitted
+manifest fields preserved and nothing re-read. Errors a folder
+read composed and status lines already on screen stay in the
+language they were read or said in; re-reading the folder says
+them in the new one.
+
+Also: the manifest helper carries a bank-language select (French
+writes language "fr", English writes no key, existing manifests
+untouched; before this a French folder built through the helper
+had no language key and its paper came out English); a shell
+fmtD fallback under the bank's own, so a French local bank
+without fmtD no longer throws in the answer key; the folder
+README in the page's language, local-folder-README-fr.txt the
+twin on file; document lang is the UI language, the paper
+preview and print area carry the bank's; "Try swap" now names
+Replace (random) in both languages. Deliberately untouched: QTI
+and D2L machinery, qmd types, idents, the en-ca manifest
+metadata, and raw exception messages. The pool title "Question
+n" reads the same in both languages. Gate:
+tests/check-local-french-chrome.js (the four-way matrix, the
+toggle carry, the live landing, hosted control both ways).

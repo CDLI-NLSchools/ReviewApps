@@ -26,11 +26,16 @@
    examples (the example question itself rides along), open worked
    solutions and their button labels, an open report box with its
    draft text, the practice sheet and the exam paper (questions and
-   marks), and the exam timer's elapsed time. Not restored: free
-   text edits made with the Edit the exam or Edit the sheet editor.
-   Those edits live only in the preview DOM and diverge from the
-   question set by design, so the restored paper is the question
-   set's own rendering and its editing controls are live again. */
+   marks), and the exam timer's elapsed time. Free text edits
+   (Dec 10, 2026, the language toggle): when the paper was typed
+   on, the preview exactly as shown rides the payload too and is
+   put back over the restored rendering, with the question
+   controls paused again, so a language switch (or an Advanced
+   tools switch) never eats typed edits. If the payload will not
+   fit session storage with the preview in it, the preview is
+   dropped and the set still carries; the language toggle checks
+   for exactly that and asks before going. The local registry
+   description stamp and the dealt counts ride along as well. */
 function advQSer(q){
   if(!q)return null;
   var o={};
@@ -107,7 +112,7 @@ function advSetCapture(){
       });
     }
     else if(view==="sheet"){
-      P.items=sheetState.items.map(advQSer);P.s=sheetState.s;P.thin=!!sheetState.thin;P.sepAns=mcAnswerSheetOn(sheetState);P.bsVars=(typeof sheetState.bsVars==="number")?sheetState.bsVars:undefined;
+      P.items=sheetState.items.map(advQSer);P.s=sheetState.s;P.thin=!!sheetState.thin;P.sepAns=mcAnswerSheetOn(sheetState);P.bsVars=(typeof sheetState.bsVars==="number")?sheetState.bsVars:undefined;P.lregTitle=sheetState.__lregTitle||undefined;
     }
     else{
       var ex=examState.ex;
@@ -115,8 +120,14 @@ function advSetCapture(){
       P.cr=ex.crItems.map(function(it){return {q:advQSer(it.q),marks:it.marks};});
       P.single=!!examState.single;P.wsCrF=examState.wsCrF;P.scope=examState.scope;P.title=examState.title;P.sepAns=mcAnswerSheetOn(examState);P.bsVars=(typeof examState.bsVars==="number")?examState.bsVars:undefined;
       P.s=examState.s;P.short=!!ex.short;P.elapsed=Date.now()-(examState.t0||Date.now());
+      P.lregTitle=examState.__lregTitle||undefined;P.countsBuilt=examState.countsBuilt||undefined;P.countsNote=examState.countsNote||undefined;
     }
-    sessionStorage.setItem("advSet",JSON.stringify(P));
+    if((view==="exam"||view==="sheet")&&T&&T.textEdited){
+      var _prev=document.getElementById("sheetPrev");
+      if(_prev)P.previewHtml=_prev.innerHTML;
+    }
+    try{sessionStorage.setItem("advSet",JSON.stringify(P));}
+    catch(q){delete P.previewHtml;sessionStorage.setItem("advSet",JSON.stringify(P));}
   }catch(err){try{sessionStorage.removeItem("advSet");}catch(e2){}}
 }
 function advRestoreOnlineState(P){
@@ -134,6 +145,15 @@ function advRestoreOnlineState(P){
   });
   if(endGraded){for(var j=0;j<current.length;j++){var s2=$("sol"+j);if(s2){s2.classList.add("show");setSolLabel(j,true);}}var gb=$("gradeBtn");if(gb){gb.disabled=true;gb.textContent="Answers checked";}}
   updateScore();maybeSummary();
+}
+function advRestorePreview(P,view){
+  if(!P.previewHtml)return;
+  var prev=document.getElementById("sheetPrev");
+  if(!prev)return;
+  prev.innerHTML=P.previewHtml;
+  var pa=document.getElementById("printArea");
+  if(pa)pa.innerHTML=P.previewHtml;
+  if(T&&T.view===view){T.textEdited=true;if(typeof tPanelPause==="function")tPanelPause(view==="exam"?"tExamPanel":"tSheetPanel");}
 }
 function advSetRestore(){
   var raw=null;
@@ -169,10 +189,10 @@ function advSetRestore(){
     if(!items3.length)return false;
     try{sessionStorage.removeItem("advSet");}catch(e){}
     stopExamTimer();
-    sheetState={items:items3,s:P.s||s,thin:!!P.thin,sepAnsSheet:(typeof P.sepAns==="boolean"?P.sepAns:undefined),bsVars:(typeof P.bsVars==="number"?P.bsVars:undefined)};
+    sheetState={items:items3,s:P.s||s,thin:!!P.thin,sepAnsSheet:(typeof P.sepAns==="boolean"?P.sepAns:undefined),bsVars:(typeof P.bsVars==="number"?P.bsVars:undefined),__lregTitle:P.lregTitle||undefined};
     T=null;
     if(TEACHER){T=advTCtx("sheet",P,sheetState.s);sheetState.items.forEach(advAdopt);}
-    renderSheet();
+    renderSheet();advRestorePreview(P,"sheet");
     return true;
   }
   if(P.v==="exam"){
@@ -183,11 +203,11 @@ function advSetRestore(){
     stopExamTimer();
     var exO={srItems:sr,crItems:cr,single:!!P.single,short:!!P.short};
     var lv=examLive(exO);exO.srMarks=lv.sr;exO.crMarks=lv.cr;exO.l3Marks=lv.l3;exO.total=lv.total;
-    examState={ex:exO,s:P.s||s,single:!!P.single,wsCrF:(typeof P.wsCrF==="number")?P.wsCrF:2.3,scope:P.scope||"",title:P.title||"",sepAnsSheet:(typeof P.sepAns==="boolean"?P.sepAns:undefined),bsVars:(typeof P.bsVars==="number"?P.bsVars:undefined),t0:Date.now()-(P.elapsed||0)};
+    examState={ex:exO,s:P.s||s,single:!!P.single,wsCrF:(typeof P.wsCrF==="number")?P.wsCrF:2.3,scope:P.scope||"",title:P.title||"",sepAnsSheet:(typeof P.sepAns==="boolean"?P.sepAns:undefined),bsVars:(typeof P.bsVars==="number"?P.bsVars:undefined),__lregTitle:P.lregTitle||undefined,countsBuilt:P.countsBuilt||undefined,countsNote:P.countsNote||"",t0:Date.now()-(P.elapsed||0)};
     wordName=examState.single?((window.__COURSE?window.__COURSE.shortName:"Course")+" Practice Test.docx"):((window.__COURSE?window.__COURSE.shortName:"Course")+" Practice Exam.docx");
     T=null;
     if(TEACHER){T=advTCtx("exam",P,examState.s);sr.concat(cr).forEach(function(it){advAdopt(it.q);});}
-    renderExam();
+    renderExam();advRestorePreview(P,"exam");
     return true;
   }
   return false;

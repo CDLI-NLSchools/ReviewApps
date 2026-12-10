@@ -59,12 +59,12 @@ function tLocalBuilderFace2(){
      2026): logo already stands at the top of #app, the heading
      is the CDLI Assessment Builder, and the subtitle below keeps
      naming the course whose bank is open. */
-  var at=$("appTitle");if(at)at.textContent=L9("CDLI Assessment Builder","Créateur d'évaluations du CDLI");
+  var at=$("appTitle");if(at)at.textContent=T9("CDLI Assessment Builder","Créateur d'évaluations du CDLI");
   var bb=$("builderBox");
   if(bb){
     if(!bb.dataset.localOpened){bb.dataset.localOpened="1";bb.open=true;}
-    var sm=bb.querySelector("summary");if(sm)sm.textContent=L9("Build an assessment","Créer une évaluation");
-    var h2=bb.querySelector("h2");if(h2)h2.textContent=L9("1. What should this assessment cover?","1. Que doit couvrir cette évaluation ?");
+    var sm=bb.querySelector("summary");if(sm)sm.textContent=T9("Build an assessment","Créer une évaluation");
+    var h2=bb.querySelector("h2");if(h2)h2.textContent=T9("1. What should this assessment cover?","1. Que doit couvrir cette évaluation ?");
   }
   var pm=$("presetMid");
   if(pm&&pm.closest)tLocalHide(pm.closest(".presetrow"));
@@ -73,7 +73,7 @@ function tLocalBuilderFace2(){
   if(sub&&!sub.dataset.localSub){
     sub.dataset.localSub="1";
     var nm=(window.__COURSE&&(window.__COURSE.longName||window.__COURSE.shortName))||"";
-    sub.textContent=L9("Local bank"+(nm?(" for "+nm):"")+". Build, edit and print assessments from the folder on this computer. Your bank and your saved assessments stay in that folder.",
+    sub.textContent=T9("Local bank"+(nm?(" for "+nm):"")+". Build, edit and print assessments from the folder on this computer. Your bank and your saved assessments stay in that folder.",
       "Banque locale"+(nm?(" pour "+nm):"")+". Compose, modifie et imprime des évaluations à partir du dossier sur cet ordinateur. Ta banque et tes évaluations enregistrées restent dans ce dossier.");
   }
   var tn=$("teacherNote");
@@ -81,12 +81,12 @@ function tLocalBuilderFace2(){
     tn.dataset.localNote="1";
     /* The first child is the note's own text; the Turn off link
        after it keeps its element and its wired listener. */
-    if(tn.firstChild&&tn.firstChild.nodeType===3)tn.firstChild.textContent=L9("Advanced tools are on: question editing controls will appear on the assessments you make. Assessments you save go to the registry in your local folder; they are not shared by link. ",
+    if(tn.firstChild&&tn.firstChild.nodeType===3)tn.firstChild.textContent=T9("Advanced tools are on: question editing controls will appear on the assessments you make. Assessments you save go to the registry in your local folder; they are not shared by link. ",
       "Les outils avancés sont activés : les contrôles de modification des questions apparaîtront sur les évaluations que tu composes. Les évaluations enregistrées vont au registre dans ton dossier local; elles ne sont pas partagées par lien. ");
   }
   var eg=$("examGroup");if(!eg)return;
   var hp=eg.querySelector("p.hint");
-  if(hp)hp.textContent=L9("Choose how many questions of each type. The questions appear below, where you can edit, save and print the assessment.",
+  if(hp)hp.textContent=T9("Choose how many questions of each type. The questions appear below, where you can edit, save and print the assessment.",
     "Choisis le nombre de questions de chaque type. Les questions apparaissent ci-dessous, où tu peux modifier, enregistrer et imprimer l'évaluation.");
   if($("localCounts"))return;
   var box=document.createElement("div");box.id="localCounts";
@@ -97,7 +97,7 @@ function tLocalBuilderFace2(){
   });
   box.appendChild(counts);
   var hint=document.createElement("p");hint.className="hint";hint.id="localCountsHint";
-  hint.textContent=L9("The counts are numbers of questions, not marks. Multiple choice questions go in Section A at 1 mark each. Numeric and written questions go in Section B at the marks the bank gives them (2 marks when the bank gives none). Questions that can go either way, with answer choices or without, can fill the multiple choice count or be used as numeric or written questions, never both in one assessment. With the Dual-form questions setting at choices off, they are used only without choices, as numeric or written. You can edit every question after the assessment is made.",
+  hint.textContent=T9("The counts are numbers of questions, not marks. Multiple choice questions go in Section A at 1 mark each. Numeric and written questions go in Section B at the marks the bank gives them (2 marks when the bank gives none). Questions that can go either way, with answer choices or without, can fill the multiple choice count or be used as numeric or written questions, never both in one assessment. With the Dual-form questions setting at choices off, they are used only without choices, as numeric or written. You can edit every question after the assessment is made.",
     "Les nombres sont des nombres de questions, pas des points. Les questions à choix multiple vont dans la section A, à 1 point chacune. Les questions numériques et à réponse écrite vont dans la section B, aux points que la banque leur donne (2 points quand la banque n'en donne pas). Les questions qui peuvent aller dans les deux sens, avec ou sans choix de réponse, peuvent remplir le nombre de choix multiples ou servir de questions numériques ou écrites, jamais les deux dans une même évaluation. Quand le réglage des questions à double forme est sans les choix, elles servent seulement sans choix, comme numériques ou écrites. Tu peux modifier chaque question après la création de l'évaluation.");
   box.appendChild(hint);
   var ws=document.createElement("div");ws.className="adv";
@@ -169,7 +169,7 @@ function tLocalExamInstructions(ex){
   return parts.join(" ");
 }
 function tLocalExamReady(ex,lv){
-  return L9("Your assessment is ready: "+ex.srItems.length+" multiple choice questions and "+ex.crItems.length+" Section B questions, "+lv.total+" marks in total. The assessment and the answer key print separately.",
+  return T9("Your assessment is ready: "+ex.srItems.length+" multiple choice questions and "+ex.crItems.length+" Section B questions, "+lv.total+" marks in total. The assessment and the answer key print separately.",
     "Ton évaluation est prête : "+ex.srItems.length+" questions à choix multiple et "+ex.crItems.length+" questions de la section B, "+lv.total+" points au total. L'évaluation et le corrigé s'impriment séparément.");
 }
 function tLocalExamNoticeHtml(lv){
@@ -177,14 +177,39 @@ function tLocalExamNoticeHtml(lv){
      never into the paper, so nothing here can print. Once the
      teacher edits the assessment the dealt-count note retires
      and the edited totals speak instead. */
-  if(typeof T!=="undefined"&&T&&T.edited)return '<p class="thinNote">'+L9("You edited this assessment: it now has "+lv.sr+" Section A marks and "+lv.cr+" Section B marks, "+lv.total+" marks in total. The assessment, the answer key and the totals all follow the edited set.",
+  if(typeof T!=="undefined"&&T&&T.edited)return '<p class="thinNote">'+T9("You edited this assessment: it now has "+lv.sr+" Section A marks and "+lv.cr+" Section B marks, "+lv.total+" marks in total. The assessment, the answer key and the totals all follow the edited set.",
     "Tu as modifié cette évaluation : elle compte maintenant "+lv.sr+" points dans la section A et "+lv.cr+" points dans la section B, "+lv.total+" points au total. L'évaluation, le corrigé et les totaux suivent tous l'ensemble modifié.")+"</p>";
-  var n=(typeof examState!=="undefined"&&examState)?examState.countsNote:"";
+  /* Generated at render from countsBuilt (Dec 10, 2026), never
+     read back as a finished string, so the note follows the
+     teacher's language across a toggle; countsNote stands only
+     for a state built before countsBuilt rode along. */
+  var n=(typeof examState!=="undefined"&&examState&&examState.countsBuilt)?tLocalCountsNote(examState.countsBuilt)
+    :((typeof examState!=="undefined"&&examState)?examState.countsNote:"");
   return n?'<p class="thinNote" id="localAssessmentNote">'+n+"</p>":"";
 }
 function tLocalRefuse(msg){
   $("session").innerHTML='<div class="card"><p>'+msg+"</p></div>";
   var sb=$("session");if(sb&&sb.scrollIntoView)sb.scrollIntoView({behavior:scrollBehavior()});
+}
+function tLocalCountsNote(cb){
+  /* The shortfall note, from the dealt counts alone (Dec 10,
+     2026): cb is examState.countsBuilt, so the same assessment
+     says the same thing in whichever language the chrome is
+     in when it renders. */
+  if(!cb)return "";
+  var labels={mc:T9("multiple choice","choix multiple"),num:T9("numeric","numérique"),text:T9("written","à réponse écrite")};
+  var notes=[];
+  ["mc","num","text"].forEach(function(type){
+    var r=cb[type];
+    if(!r||r.got>=r.asked)return;
+    notes.push(T9("You asked for "+r.asked+" "+labels[type]+" questions and the assessment has "+r.got+": this selection holds "+r.pool+" different "+labels[type]+" questions that were still free when that count was dealt"+(r.dropped?(", and "+r.dropped+" of them could not be dealt in that form"):"")+".",
+      "Tu as demandé "+r.asked+" questions "+labels[type]+" et l'évaluation en compte "+r.got+" : cette sélection contient "+r.pool+" questions "+labels[type]+" différentes qui étaient encore libres quand ce nombre a été composé"+(r.dropped?(", et "+r.dropped+" d'entre elles n'ont pas pu être composées sous cette forme"):"")+"."));
+  });
+  if(notes.length)notes.push(T9("Nothing was repeated and no other type was substituted. To get closer to your counts, add a unit, clear the indicator filter, or change the counts.",
+    "Rien n'a été répété et aucun autre type n'a été substitué. Pour te rapprocher de tes nombres, ajoute une unité, efface le filtre des indicateurs ou change les nombres."));
+  if(cb.defaultedMarks)notes.push(T9("The bank gives no marks for "+cb.defaultedMarks+" of the Section B questions, so "+(cb.defaultedMarks===1?"it carries 2 marks":"they carry 2 marks each")+".",
+    "La banque ne donne pas de points pour "+cb.defaultedMarks+" des questions de la section B, alors elles valent 2 points chacune."));
+  return notes.join(" ");
 }
 function startLocalAssessment(){
   tRestoreTitle();
@@ -192,16 +217,16 @@ function startLocalAssessment(){
   var s=settings();
   sessionSeed="";
   state.testSel=null;s.testSel=null;
-  if(!s.units.length){tLocalRefuse(L9("Choose at least one unit above, then make the assessment again.","Choisis au moins une unité ci-dessus, puis refais l'évaluation."));return;}
+  if(!s.units.length){tLocalRefuse(T9("Choose at least one unit above, then make the assessment again.","Choisis au moins une unité ci-dessus, puis refais l'évaluation."));return;}
   var want={mc:s.mcCount,num:s.ncNum,text:s.ncWr};
-  if(want.mc+want.num+want.text<1){tLocalRefuse(L9("Set the Multiple choice, Numeric and Written counts to at least one question in total, then make the assessment again.","Règle les nombres de questions à choix multiple, numériques et à réponse écrite à au moins une question au total, puis refais l'évaluation."));return;}
+  if(want.mc+want.num+want.text<1){tLocalRefuse(T9("Set the Multiple choice, Numeric and Written counts to at least one question in total, then make the assessment again.","Règle les nombres de questions à choix multiple, numériques et à réponse écrite à au moins une question au total, puis refais l'évaluation."));return;}
   var choicesOff=!s.bimodal;
   BIMODAL_OFF=choicesOff;
   var cap=s.finalCap?"final":s.midCap;
   var pool=poolFor(s.units,s.inds,cap).filter(function(e){return !e.enrich&&!e.noCompose;});
   if(!pkIncluded())pool=pool.filter(function(e){return !isPK(e);});
   if(typeof cptOnlyActive==="function"&&cptOnlyActive())pool=pool.filter(function(e){return !!e.cpt;});
-  if(!pool.length){tLocalRefuse(L9("No questions match that selection. Add a unit or clear the indicator filter, then make the assessment again.","Aucune question ne correspond à cette sélection. Ajoute une unité ou efface le filtre des indicateurs, puis refais l'évaluation."));return;}
+  if(!pool.length){tLocalRefuse(T9("No questions match that selection. Add a unit or clear the indicator filter, then make the assessment again.","Aucune question ne correspond à cette sélection. Ajoute une unité ou efface le filtre des indicateurs, puis refais l'évaluation."));return;}
   var salt=tSalt(),avoid={},used={},covered={};
   var dealt={mc:[],num:[],text:[]},report={};
   /* Scarce first (Dec 10, 2026): eligible pool per question
@@ -260,7 +285,7 @@ function startLocalAssessment(){
     report[type]={asked:want[type],got:dealt[type].length,pool:eligible.length,dropped:dropped};
   });
   if(!dealt.mc.length&&!dealt.num.length&&!dealt.text.length){
-    tLocalRefuse(L9("No questions of the types you asked for are in that selection. Change the counts, add a unit or clear the indicator filter, then make the assessment again.",
+    tLocalRefuse(T9("No questions of the types you asked for are in that selection. Change the counts, add a unit or clear the indicator filter, then make the assessment again.",
       "Aucune question des types demandés ne se trouve dans cette sélection. Change les nombres, ajoute une unité ou efface le filtre des indicateurs, puis refais l'évaluation."));
     return;
   }
@@ -283,18 +308,6 @@ function startLocalAssessment(){
   ex.crMarks=crItems.reduce(function(a,it){return a+it.marks;},0);
   ex.l3Marks=crItems.filter(function(it){return it.q._entry.level===3;}).reduce(function(a,it){return a+it.marks;},0);
   ex.total=ex.srMarks+ex.crMarks;
-  var labels={mc:L9("multiple choice","choix multiple"),num:L9("numeric","numérique"),text:L9("written","à réponse écrite")};
-  var notes=[];
-  ["mc","num","text"].forEach(function(type){
-    var r=report[type];
-    if(r.got>=r.asked)return;
-    notes.push(L9("You asked for "+r.asked+" "+labels[type]+" questions and the assessment has "+r.got+": this selection holds "+r.pool+" different "+labels[type]+" questions that were still free when that count was dealt"+(r.dropped?(", and "+r.dropped+" of them could not be dealt in that form"):"")+".",
-      "Tu as demandé "+r.asked+" questions "+labels[type]+" et l'évaluation en compte "+r.got+" : cette sélection contient "+r.pool+" questions "+labels[type]+" différentes qui étaient encore libres quand ce nombre a été composé"+(r.dropped?(", et "+r.dropped+" d'entre elles n'ont pas pu être composées sous cette forme"):"")+"."));
-  });
-  if(notes.length)notes.push(L9("Nothing was repeated and no other type was substituted. To get closer to your counts, add a unit, clear the indicator filter, or change the counts.",
-    "Rien n'a été répété et aucun autre type n'a été substitué. Pour te rapprocher de tes nombres, ajoute une unité, efface le filtre des indicateurs ou change les nombres."));
-  if(defaulted)notes.push(L9("The bank gives no marks for "+defaulted+" of the Section B questions, so "+(defaulted===1?"it carries 2 marks":"they carry 2 marks each")+".",
-    "La banque ne donne pas de points pour "+defaulted+" des questions de la section B, alors elles valent 2 points chacune."));
   var wsCrF=(typeof s.wsCr==="number"&&!isNaN(s.wsCr))?s.wsCr:2.3;
   var scope=single?(L9("Unit ","Unité ")+s.units[0]+" · "+UNITS[s.units[0]]):s.units.map(function(u){return L9("Unit ","Unité ")+u;}).join(", ");
   var title=(window.__COURSE?window.__COURSE.shortName:"Course")+L9(": Assessment"," : Évaluation");
@@ -302,7 +315,7 @@ function startLocalAssessment(){
   T=null;
   examState={ex:ex,s:s,single:single,wsCrF:wsCrF,scope:scope,title:title,t0:Date.now(),testScope:null,
     countsBuilt:{mc:report.mc,num:report.num,text:report.text,choicesOff:choicesOff,defaultedMarks:defaulted},
-    countsNote:notes.join(" ")};
+    countsNote:tLocalCountsNote({mc:report.mc,num:report.num,text:report.text,choicesOff:choicesOff,defaultedMarks:defaulted})};
   if(TEACHER){
     T={view:"exam",salt:salt,scope:{units:s.units.slice(),inds:s.inds.slice(),includePK:pkIncluded(),examCap:cap,test:null},edited:false,textEdited:false,picker:null};
   }

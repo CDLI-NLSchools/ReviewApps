@@ -105,16 +105,16 @@ function resumeShowBanner(save,mode){
        in it, and it is no substitute for saving to the folder
        registry. Hosted wording byte for byte. */
     lead=window.__LOCAL_COURSE
-      ?L9("You have an unsaved assessment for this course in this browser.","Tu as une évaluation non enregistrée pour ce cours dans ce navigateur.")
-      :L9("You started this practice test earlier on this device, and it is saved.","Tu as commencé ce test de pratique plus tôt sur cet appareil, et il est enregistré.");
+      ?T9("You have an unsaved assessment for this course in this browser.","Tu as une évaluation non enregistrée pour ce cours dans ce navigateur.")
+      :T9("You started this practice test earlier on this device, and it is saved.","Tu as commencé ce test de pratique plus tôt sur cet appareil, et il est enregistré.");
     detail=window.__LOCAL_COURSE
-      ?L9("Resume brings back the same questions. This browser keeps one in-progress assessment per course, for seven days from the last time you worked on it, and text typed directly on the paper is not in it. Save to the folder registry when it matters. Start fresh clears this copy.","Reprendre ramène les mêmes questions. Ce navigateur garde une évaluation en cours par cours, pendant sept jours après la dernière fois que tu y as travaillé, et le texte tapé directement sur la copie n'y est pas. Enregistre au registre du dossier quand ça compte. Recommencer efface cette copie.")
-      :L9("Resume brings back the same test with its timer where it left off. Start fresh clears the saved test.","Reprendre ramène le même test avec son minuteur où il s'était arrêté. Recommencer efface le test enregistré.");
+      ?T9("Resume brings back the same questions. This browser keeps one in-progress assessment per course, for seven days from the last time you worked on it, and text typed directly on the paper is not in it. Save to the folder registry when it matters. Start fresh clears this copy.","Reprendre ramène les mêmes questions. Ce navigateur garde une évaluation en cours par cours, pendant sept jours après la dernière fois que tu y as travaillé, et le texte tapé directement sur la copie n'y est pas. Enregistre au registre du dossier quand ça compte. Recommencer efface cette copie.")
+      :T9("Resume brings back the same test with its timer where it left off. Start fresh clears the saved test.","Reprendre ramène le même test avec son minuteur où il s'était arrêté. Recommencer efface le test enregistré.");
   }else{
     lead=L9("You started this set earlier on this device, and your answers are saved.","Tu as commencé cette série plus tôt sur cet appareil, et tes réponses sont enregistrées.");
     detail=L9("Resume puts your saved answers back in place. Start fresh clears the saved work.","Reprendre remet tes réponses enregistrées en place. Recommencer efface le travail enregistré.");
   }
-  bar.innerHTML='<p style="margin:0 0 8px;">'+lead+" "+detail+'</p><p style="margin:0;"><button type="button" id="resumeGoBtn">'+L9("Resume","Reprendre")+'</button> <button type="button" class="alt" id="resumeFreshBtn">'+L9("Start fresh","Recommencer")+'</button></p>';
+  bar.innerHTML='<p style="margin:0 0 8px;">'+lead+" "+detail+'</p><p style="margin:0;"><button type="button" id="resumeGoBtn">'+T9("Resume","Reprendre")+'</button> <button type="button" class="alt" id="resumeFreshBtn">'+T9("Start fresh","Recommencer")+'</button></p>';
   if(sess.firstChild)sess.insertBefore(bar,sess.firstChild);else sess.appendChild(bar);
   $("resumeGoBtn").addEventListener("click",function(){
     countEvent("resume_accept",[analyticsCourse()]);

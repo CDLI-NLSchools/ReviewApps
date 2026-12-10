@@ -40,13 +40,15 @@
 (function(){
   "use strict";
   var LS_KEY="raLocalCourse";
-  /* The picker sets __PKFR; a course page never does, so the
-     course's own language (FR9) is the fallback. Without it every
-     local course surface in this file was English, French bank or
-     not (fixed Dec 10, 2026). */
-  function L(en,fr){return (window.__PKFR||(typeof FR9!=="undefined"&&FR9))?fr:en;}
+  /* Chrome, so the teacher's language (Dec 10, 2026): L delegates
+     to the shell's T9 (window.__UIFR, snippets/fr-defs.js.txt),
+     which is the landing toggle's choice on the picker and the
+     same stored choice on a local course page. The bank's own
+     language governs the paper and never reaches this file.
+     Standing rule: every new string here ships bilingual. */
+  function L(en,fr){return (typeof T9==="function")?T9(en,fr):en;}
   function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
-  function syntaxName(e){return String((e&&e.message)||e||"unknown error");}
+  function syntaxName(e){return String((e&&e.message)||e||L("unknown error","erreur inconnue"));}
   function clone(o){return JSON.parse(JSON.stringify(o));}
 
   /* ---------- comment registrations (Dec 10, 2026) ----------
@@ -145,6 +147,11 @@
      probes for README.txt at the click and writes only on a
      plain not-found. */
   var LF_README="CDLI Assessment Builder: about this folder\n===========================================\n\nThis folder holds question banks for the CDLI Assessment Builder.\nIt contains questions, answers and worked solutions, so treat it\nlike a filing cabinet of tests with the answer keys inside.\n\nWhat is in here\n---------------\n\n- Bank files (names ending in .js): the questions themselves,\n  with their answers and worked solutions. Most questions make\n  new numbers each time they are used.\n- manifest.json: the list of courses in this folder. It says\n  which bank files make up each course, what each course is\n  called, and whether it is a summative bank with sharing off.\n- local-registry.json: the assessments saved from this folder,\n  each with its six-character code and description. It appears\n  the first time someone saves an assessment.\n- This README, if your group keeps it here.\n\nSaved codes are recipes, not frozen copies\n-------------------------------------------\n\nA saved code does not store a picture of the test. It stores a\nrecipe: which questions, in which order, with which numbers.\nWhen you open the code, the builder reads that recipe against\nthe bank files as they stand today. That is usually what you\nwant, because a corrected bank corrects every saved assessment\nthat uses it. It also means a reopened assessment can differ\nfrom the paper students wrote last term.\n\nSo keep the PDFs of every assessment you actually give, the\nstudent paper and the answer key together. The PDF is the\nrecord of what students wrote. The code is for getting the\nassessment back to work on.\n\nWhen to change a bank file in place\n-----------------------------------\n\nReplace or edit the bank file right here, in this folder, when\nevery saved code should get the change:\n\n- A wrong answer key, a wrong worked solution, or a question\n  that can deal a broken version of itself.\n- A clearer wording, a better diagram, or an improved question\n  you would want everywhere from now on.\n- New questions added to a course.\n\nTell the group what changed, briefly, so nobody is surprised\nin the middle of building a test. Let the folder finish syncing\nbefore and after a big change, and have one person do the\nfolder surgery at a time.\n\nWhen to copy the whole folder first\n-----------------------------------\n\nMake a dated copy of the entire folder somewhere else, then\nchange the copy (or keep the copy untouched), when:\n\n- A test has already been given, or is about to be given, and\n  it must stay exactly as it is while the bank moves on.\n- A new school year starts and you want last year's folder kept\n  as it was.\n- You want to experiment with a bank without risking the one\n  the department depends on.\n- You are about to do a big clean-up of any kind.\n\nA copy is a folder like any other, so the builder can be\npointed straight at it if you ever need it. Keep at least one\ndated copy somewhere that is not this folder, refreshed after\nlarge updates.\n\nDated backup files\n------------------\n\nFiles named like manifest.backup-2026-12-10.json or\nlocal-registry.backup-2026-12-10.json are rescue copies. If\nthe manifest or the registry ever becomes unreadable, for\nexample a sync accident or a hand edit gone wrong, the builder\ncopies the damaged file to a dated backup before any save\nreplaces it, so nothing is destroyed. They are not made during\nordinary work and they are not a history of the folder. If you\nfind one, something happened to that file, and whoever looks\nafter the bank should have a look before the next round of\nchanges.\n\nWho should have this folder\n---------------------------\n\nAnyone who can read this folder has the questions and the\nanswers. Anyone who can write to it can change what every\nteacher's builder loads, and saving an assessment needs write\naccess. So keep the circle deliberate: named teachers who\nteach these courses, never students, not even briefly and not\neven view-only, and no link that anyone can open. Take people\noff the folder when they move on, and check the sharing list\nonce a year, in September. One folder per circle of trust: if\nsomeone should see one course but not another, that is two\nfolders.\n\nCourse ids\n----------\n\nEach course in manifest.json has an id as well as a display\nname. Polish the display name any time. Do not rename the id\nlightly: saved assessments in the registry point at it, so\nchanging it orphans every assessment saved under the old one.\nUse the Manifest helper in the builder rather than editing\nmanifest.json by hand, and leave new courses summative, with\nset codes off, unless the bank is truly practice material.\n";
+  /* The French twin, local-folder-README-fr.txt byte for byte
+     (Dec 10, 2026): the offer writes whichever language the
+     page is in, always as README.txt. */
+  var LF_README_FR="Créateur d'évaluations du CDLI : à propos de ce dossier\n========================================================\n\nCe dossier contient des banques de questions pour le Créateur\nd'évaluations du CDLI. Il contient des questions, des réponses\net des solutions détaillées, alors traitez-le comme un classeur\nde tests avec les corrigés à l'intérieur.\n\nCe qui se trouve ici\n--------------------\n\n- Les fichiers de banque (les noms qui se terminent en .js) :\n  les questions elles-mêmes, avec leurs réponses et leurs\n  solutions détaillées. La plupart des questions font de\n  nouveaux nombres chaque fois qu'elles sont utilisées.\n- manifest.json : la liste des cours dans ce dossier. Il dit\n  quels fichiers de banque forment chaque cours, comment chaque\n  cours s'appelle, et si c'est une banque sommative sans\n  partage.\n- local-registry.json : les évaluations enregistrées depuis ce\n  dossier, chacune avec son code de six caractères et sa\n  description. Il paraît la première fois que quelqu'un\n  enregistre une évaluation.\n- Ce README, si votre groupe le garde ici.\n\nLes codes enregistrés sont des recettes, pas des copies figées\n---------------------------------------------------------------\n\nUn code enregistré ne garde pas une image du test. Il garde une\nrecette : quelles questions, dans quel ordre, avec quels\nnombres. Quand vous ouvrez le code, le créateur lit cette\nrecette contre les fichiers de banque tels qu'ils sont\naujourd'hui. C'est habituellement ce que vous voulez, car une\nbanque corrigée corrige chaque évaluation enregistrée qui\nl'utilise. Cela veut aussi dire qu'une évaluation rouverte peut\ndifférer de la copie que les élèves ont écrite le trimestre\npassé.\n\nGardez donc les PDF de chaque évaluation que vous donnez\nvraiment, la copie de l'élève et le corrigé ensemble. Le PDF est\nla trace de ce que les élèves ont écrit. Le code sert à\nretrouver l'évaluation pour continuer à y travailler.\n\nQuand changer un fichier de banque sur place\n--------------------------------------------\n\nRemplacez ou modifiez le fichier de banque ici même, dans ce\ndossier, quand chaque code enregistré devrait recevoir le\nchangement :\n\n- Un corrigé erroné, une solution détaillée erronée, ou une\n  question qui peut distribuer une version brisée d'elle-même.\n- Une formulation plus claire, une meilleure figure, ou une\n  question améliorée que vous voudriez partout à partir de\n  maintenant.\n- De nouvelles questions ajoutées à un cours.\n\nDites au groupe ce qui a changé, brièvement, pour que personne\nne soit surpris au milieu de la composition d'un test. Laissez\nle dossier finir de se synchroniser avant et après un gros\nchangement, et faites faire la chirurgie du dossier par une\nseule personne à la fois.\n\nQuand copier tout le dossier d'abord\n------------------------------------\n\nFaites une copie datée de tout le dossier ailleurs, puis\nchangez la copie (ou gardez la copie intacte), quand :\n\n- Un test a déjà été donné, ou est sur le point de l'être, et il\n  doit rester exactement comme il est pendant que la banque\n  avance.\n- Une nouvelle année scolaire commence et vous voulez garder le\n  dossier de l'an passé tel qu'il était.\n- Vous voulez essayer des choses avec une banque sans risquer\n  celle dont le département dépend.\n- Vous êtes sur le point de faire un gros ménage de quelque\n  sorte que ce soit.\n\nUne copie est un dossier comme un autre, alors le créateur peut\nêtre pointé directement dessus si vous en avez besoin. Gardez au\nmoins une copie datée quelque part qui n'est pas ce dossier,\nrafraîchie après les grosses mises à jour.\n\nLes fichiers de sauvegarde datés\n--------------------------------\n\nLes fichiers nommés comme manifest.backup-2026-12-10.json ou\nlocal-registry.backup-2026-12-10.json sont des copies de\nsecours. Si le manifeste ou le registre devient illisible, par\nexemple un accident de synchronisation ou une modification à la\nmain qui a mal tourné, le créateur copie le fichier endommagé\ndans une sauvegarde datée avant que tout enregistrement le\nremplace, alors rien n'est détruit. Elles ne sont pas faites\npendant le travail ordinaire et elles ne sont pas un historique\ndu dossier. Si vous en trouvez une, quelque chose est arrivé à\nce fichier, et la personne qui s'occupe de la banque devrait y\njeter un coup d'œil avant la prochaine ronde de changements.\n\nQui devrait avoir ce dossier\n----------------------------\n\nQuiconque peut lire ce dossier a les questions et les réponses.\nQuiconque peut y écrire peut changer ce que le créateur de\nchaque enseignant charge, et enregistrer une évaluation demande\nl'accès en écriture. Gardez donc le cercle délibéré : des\nenseignants nommés qui enseignent ces cours, jamais les élèves,\npas même brièvement et pas même en lecture seule, et aucun lien\nque n'importe qui peut ouvrir. Retirez les gens du dossier quand\nils partent, et vérifiez la liste de partage une fois par année,\nen septembre. Un dossier par cercle de confiance : si quelqu'un\ndevrait voir un cours mais pas un autre, cela fait deux\ndossiers.\n\nLes identifiants de cours\n-------------------------\n\nChaque cours dans manifest.json a un identifiant en plus d'un\nnom affiché. Polissez le nom affiché n'importe quand. Ne\nrenommez pas l'identifiant à la légère : les évaluations\nenregistrées dans le registre pointent vers lui, alors le\nchanger rend orpheline chaque évaluation enregistrée sous\nl'ancien. Utilisez l'assistant de manifeste dans le créateur\nplutôt que de modifier manifest.json à la main, et laissez les\nnouveaux cours sommatifs, sans codes d'ensemble, à moins que la\nbanque soit vraiment du matériel de pratique.\n";
+  function lfReadmeText(){return window.__UIFR?LF_README_FR:LF_README;}
   var LF_README_RE=/^readme(\.txt|\.md)?$/i;
 
   /* ---------- course config from a manifest entry ---------- */
@@ -186,7 +193,7 @@
   function trialEval(files){
     return new Promise(function(resolve){
       var bank=(typeof BANK!=="undefined"&&BANK)?BANK:null;
-      if(!bank){resolve({ok:false,file:files.length?files[0].name:"",error:"the shell bank registry is not available"});return;}
+      if(!bank){resolve({ok:false,file:files.length?files[0].name:"",error:L("the shell bank registry is not available","le registre de banques de la page n'est pas disponible")});return;}
       var before=bank.length;
       var saved={};
       ["__BANK_CRMARKS","__BANK_BIMODAL","__BANK_LEVELBASIS"].forEach(function(k){
@@ -639,6 +646,13 @@
       if(c.shortName)o.shortName=String(c.shortName);else delete o.shortName;
       o.summative=(c.summative===false)?false:true;
       if(o.summative===false&&c.allowCodes===true)o.allowCodes=true;else delete o.allowCodes;
+      /* Bank language (Dec 10, 2026): written only when French,
+         so an English manifest reads exactly as it always has
+         and a manifest the helper never touched keeps whatever
+         it carried. Before the helper's select existed, a French
+         folder built here had no language key at all and its
+         paper came out English. */
+      if(c.language==="fr")o.language="fr";else if(!c.language)delete o.language;
       return o;
     });
     var out={};
@@ -819,7 +833,7 @@
     q._entry=e;
     st.ok++;
     var type=String(q.type||"");
-    st.types[type||"(none)"]=(st.types[type||"(none)"]||0)+1;
+    st.types[type||L("(none)","(aucun)")]=(st.types[type||"(none)"]||0)+1;
     var promptEx=chkPlain(q.prompt||"")||L("(no question text)","(aucun texte de question)");
     if(typeof q.prompt!=="string"||!q.prompt.trim())
       chkHit(st.issues,"fault","noprompt",L("missing or empty question text","texte de question absent ou vide"),"");
@@ -968,7 +982,7 @@
     if(cls==="a"&&st.stripWordy>0)
       chkHit(st.issues,"eye","classawords",L("dual-form class a, but with the choices off the answer is a long written sentence in the samples: class a is for answers that can be checked as typed, so class b may be the honest registration","double forme de classe a, mais sans les choix la réponse est une longue phrase écrite dans les échantillons : la classe a est pour les réponses qui peuvent être vérifiées telles que tapées, alors la classe b est peut-être l'enregistrement honnête"),st.stripWordyEx);
     st.issues.slice(before).forEach(function(i){i.once=true;});
-    return {id:String((e&&e.id)||"(no id)"),unit:e&&e.unit,level:e&&e.level,
+    return {id:String((e&&e.id)||L("(no id)","(sans identifiant)")),unit:e&&e.unit,level:e&&e.level,
       indicators:(e&&Array.isArray(e.indicators))?e.indicators.slice():[],
       deals:st.deals,ok:st.ok,types:st.types,distinct:st.distinct,sigCapped:st.sigCapped,
       mcDeals:st.mcDeals,stripTypes:st.stripTypes,katexChecked:st.katexChecked,issues:st.issues};
@@ -1262,7 +1276,7 @@
     regParse:regParse,regMerge:regMerge,regRollCode:regRollCode,regLoadWith:regLoadWith,
     regSaveWith:regSaveWith,regFind:regFind,regSerialize:regSerialize,regCleanCode:regCleanCode,
     mfCompose:mfCompose,mfSuggestId:mfSuggestId,
-    parseCommentRegs:parseCommentRegs,_readmeText:LF_README,
+    parseCommentRegs:parseCommentRegs,_readmeText:LF_README,_readmeTextFr:LF_README_FR,
     _checkBankCore:checkBankCore,_checkEntry:checkEntry,_checkReportText:chkReportText,
     _setDownloadHook:function(f){_downloadHook=f;},
     _setRegTestStore:function(s){_regTestStore=s;},
@@ -1282,9 +1296,11 @@
      Convention: any change a local teacher would notice adds a
      line here, newest first, dated, in plain words, and bumps
      LF_WN_LATEST so the dot shows again. Only what shipped. */
-  var LF_WN_LATEST="2026-12-10c";
+  var LF_WN_LATEST="2026-12-10d";
   var LF_WHATS_NEW=[
     {date:"December 10, 2026",dateFr:"10 décembre 2026",items:[
+      ["The builder now speaks your language. A Français or English button beside All courses switches everything on screen, the builder, the question editing panels, the registry and the bank check, while the paper, the answer key and the Brightspace package stay in the bank's own language. The set on screen carries across the switch, typed changes included. The landing page switches live too, folder and all, the manifest helper can now mark a bank as French, and the folder README comes in the language the page is in.",
+       "Le créateur parle maintenant votre langue. Un bouton Français ou English à côté de Tous les cours change tout ce qui est à l'écran, le créateur, les panneaux de modification des questions, le registre et la vérification de la banque, pendant que la copie, le corrigé et l'ensemble Brightspace restent dans la langue de la banque. L'ensemble à l'écran traverse le changement, changements tapés compris. La page d'accueil change en direct aussi, dossier et tout, l'assistant de manifeste peut maintenant marquer une banque comme française, et le README du dossier vient dans la langue de la page."],
       ["Prior knowledge and enrichment are never used to fill a count. They stay out of every automatic assessment unless you select prior knowledge with its switch, or pick a question yourself from the bank, where both are marked. A thin selection deals short and says so instead of reaching for them, and the table of specifications shows them in their own columns, never inside the level totals.",
        "Les connaissances préalables et l'enrichissement ne servent jamais à remplir un nombre. Ils restent hors de toute évaluation automatique, sauf si vous sélectionnez les connaissances préalables avec leur interrupteur, ou si vous choisissez vous-même une question dans la banque, où les deux sont marqués. Une sélection mince donne moins de questions et le dit clairement, et le tableau des spécifications les montre dans leurs propres colonnes, jamais dans les totaux par niveau."],
       ["Check this bank, on every local course page: deal every question up to 2,000 times and get a plain report of the mechanical faults hiding in versions nobody reads, like choices that collide, empty worked solutions and diagrams with broken values, plus a separate list of items that need your eye. It runs on your computer and uploads nothing, and it says plainly what it cannot tell you: only a person reading a question can say whether the keyed answer is the right mathematics.",
@@ -1306,7 +1322,7 @@
       ["Three documents, clearly named: the student assessment, the student assessment with the answer key, and the answer key on its own. Each saves as a PDF under its own file name, and the table of specifications appears only with the answer key, never on the student paper.",
        "Trois documents, clairement nommés : l'évaluation de l'élève, l'évaluation avec le corrigé, et le corrigé seul. Chacun s'enregistre en PDF sous son propre nom, et le tableau des spécifications paraît seulement avec le corrigé, jamais sur la copie de l'élève."],
       ["Brightspace downloads ask how many variants of each question to put in each pool, from exactly the questions shown up to twenty.",
-       "Les téléchargements Brightspace demandent combien de variantes de chaque question mettre dans chaque banque, des questions exactes affichées jusqu'à vingt."],
+       "Les téléchargements Brightspace demandent combien de variantes de chaque question mettre dans chaque groupe, des questions exactes affichées jusqu'à vingt."],
       ["The Section A answer sheet is the default: students write the capital letter of each answer in the spaces at the end of Section A, with name and date lines.",
        "La feuille de réponses de la section A est le réglage par défaut : les élèves écrivent la lettre majuscule de chaque réponse dans les espaces à la fin de la section A, avec les lignes du nom et de la date."]
     ]},
@@ -1323,6 +1339,26 @@
   function init(){
     var pk=document.getElementById("coursePicker");
     if(!pk||!window.__NOCOURSE)return;
+    /* The card's static strings in one table (Dec 10, 2026), so
+       the landing can switch language live, connected folder
+       and all, instead of the old reload quirk where the picker
+       flipped and this card stayed behind. lfChromeSay below
+       rewrites every spot from here. */
+    function lfT(k){return {
+      pick:L("Choose bank folder","Choisir le dossier de banques"),
+      noteFsa:L("Designed for Chrome, and Edge works the same way: the folder is remembered for next time, and saved sets and the manifest can be written back into it. Other browsers can be used at your discretion, through the file picker, but that route asks for the folder on every visit and cannot write saves back into it.","Conçue pour Chrome, et Edge fonctionne de la même façon : le dossier est retenu pour la prochaine fois, et les ensembles enregistrés ainsi que le manifeste peuvent y être réécrits. Les autres navigateurs peuvent être utilisés à votre discrétion, par le sélecteur de fichiers, mais cette voie demande le dossier à chaque visite et ne peut pas y réécrire les enregistrements."),
+      pickFiles:L("Choose folder with the file picker","Choisir le dossier avec le sélecteur de fichiers"),
+      noteNo:L("This local version is designed for Chrome, and Edge works the same way, but this browser cannot open a folder directly. You can still use it here at your discretion, through the file picker: it asks for the folder on every visit and cannot write saved sets or the manifest back into it.","Cette version locale est conçue pour Chrome, et Edge fonctionne de la même façon, mais ce navigateur ne peut pas ouvrir un dossier directement. Vous pouvez tout de même l'utiliser ici à votre discrétion, par le sélecteur de fichiers : il demande le dossier à chaque visite et ne peut pas y réécrire les ensembles enregistrés ni le manifeste."),
+      head:L("Local bank folder","Dossier de banques local"),
+      sub:L("Start here: load question banks from a folder on this computer, for example a synced Google Drive folder. The folder is read on this computer only; nothing is uploaded. Online practice is off in the local version; banks loaded here are worked through Advanced Tools, and banks marked for local use cannot be shared by set code or link.","Commencez ici : chargez des banques de questions depuis un dossier sur cet ordinateur, par exemple un dossier Google Drive synchronisé. Le dossier est lu sur cet ordinateur seulement; rien n'est téléversé. La pratique en ligne est désactivée dans la version locale; les banques chargées ici s'utilisent par les outils avancés, et les banques réservées à l'usage local ne peuvent pas être partagées par code d'ensemble ou par lien."),
+      openHead:L("Open a set from this folder","Ouvrir un ensemble depuis ce dossier"),
+      codePh:L("Set code","Code de l'ensemble"),
+      openSet:L("Open set","Ouvrir l'ensemble"),
+      mhToggle:L("Manifest helper","Assistant de manifeste"),
+      addCourse:L("Add a course","Ajouter un cours"),
+      mhSave:L("Save manifest.json","Enregistrer manifest.json"),
+      mhDownload:L("Download manifest.json","Télécharger manifest.json")
+    }[k];}
     var card=document.createElement("div");
     card.className="card";
     card.id="localCard";
@@ -1335,16 +1371,16 @@
        door and is presented clearly, never buried. */
     var lfHasFsa=typeof window.showDirectoryPicker==="function";
     var lfPickHtml=lfHasFsa
-      ?"<p><button type=\"button\" id=\"lfPick\">"+esc(L("Choose bank folder","Choisir le dossier de banques"))+"</button></p>"
-        +"<p class=\"sub\" id=\"lfBrowserNote\">"+esc(L("Designed for Chrome, and Edge works the same way: the folder is remembered for next time, and saved sets and the manifest can be written back into it. Other browsers can be used at your discretion, through the file picker, but that route asks for the folder on every visit and cannot write saves back into it.","Conçue pour Chrome, et Edge fonctionne de la même façon : le dossier est retenu pour la prochaine fois, et les ensembles enregistrés ainsi que le manifeste peuvent y être réécrits. Les autres navigateurs peuvent être utilisés à votre discrétion, par le sélecteur de fichiers, mais cette voie demande le dossier à chaque visite et ne peut pas y réécrire les enregistrements."))+" "
-        +"<button type=\"button\" class=\"alt\" id=\"lfPickFiles\" style=\"font-size:.85rem;padding:2px 8px;\">"+esc(L("Choose folder with the file picker","Choisir le dossier avec le sélecteur de fichiers"))+"</button>"
+      ?"<p><button type=\"button\" id=\"lfPick\">"+esc(lfT("pick"))+"</button></p>"
+        +"<p class=\"sub\" id=\"lfBrowserNote\"><span id=\"lfBrowserNoteTxt\">"+esc(lfT("noteFsa"))+"</span>"+" "
+        +"<button type=\"button\" class=\"alt\" id=\"lfPickFiles\" style=\"font-size:.85rem;padding:2px 8px;\">"+esc(lfT("pickFiles"))+"</button>"
         +"<input type=\"file\" id=\"lfInput\" webkitdirectory hidden></p>"
-      :"<p class=\"sub\" id=\"lfBrowserNote\">"+esc(L("This local version is designed for Chrome, and Edge works the same way, but this browser cannot open a folder directly. You can still use it here at your discretion, through the file picker: it asks for the folder on every visit and cannot write saved sets or the manifest back into it.","Cette version locale est conçue pour Chrome, et Edge fonctionne de la même façon, mais ce navigateur ne peut pas ouvrir un dossier directement. Vous pouvez tout de même l'utiliser ici à votre discrétion, par le sélecteur de fichiers : il demande le dossier à chaque visite et ne peut pas y réécrire les ensembles enregistrés ni le manifeste."))+"</p>"
-        +"<p><button type=\"button\" id=\"lfPick\" hidden>"+esc(L("Choose bank folder","Choisir le dossier de banques"))+"</button>"
-        +"<button type=\"button\" id=\"lfPickFiles\">"+esc(L("Choose folder with the file picker","Choisir le dossier avec le sélecteur de fichiers"))+"</button>"
+      :"<p class=\"sub\" id=\"lfBrowserNote\"><span id=\"lfBrowserNoteTxt\">"+esc(lfT("noteNo"))+"</span></p>"
+        +"<p><button type=\"button\" id=\"lfPick\" hidden>"+esc(lfT("pick"))+"</button>"
+        +"<button type=\"button\" id=\"lfPickFiles\">"+esc(lfT("pickFiles"))+"</button>"
         +"<input type=\"file\" id=\"lfInput\" webkitdirectory hidden></p>";
-    card.innerHTML="<h2 style=\"margin-top:0;\">"+esc(L("Local bank folder","Dossier de banques local"))+"</h2>"
-      +"<p class=\"sub\">"+esc(L("Start here: load question banks from a folder on this computer, for example a synced Google Drive folder. The folder is read on this computer only; nothing is uploaded. Online practice is off in the local version; banks loaded here are worked through Advanced Tools, and banks marked for local use cannot be shared by set code or link.","Commencez ici : chargez des banques de questions depuis un dossier sur cet ordinateur, par exemple un dossier Google Drive synchronisé. Le dossier est lu sur cet ordinateur seulement; rien n'est téléversé. La pratique en ligne est désactivée dans la version locale; les banques chargées ici s'utilisent par les outils avancés, et les banques réservées à l'usage local ne peuvent pas être partagées par code d'ensemble ou par lien."))+"</p>"
+    card.innerHTML="<h2 style=\"margin-top:0;\" id=\"lfCardHead\">"+esc(lfT("head"))+"</h2>"
+      +"<p class=\"sub\" id=\"lfCardSub\">"+esc(lfT("sub"))+"</p>"
       +"<p id=\"lfReconnectWrap\" hidden><button type=\"button\" id=\"lfReconnect\"></button></p>"
       +lfPickHtml
       +"<p id=\"lfReturnWrap\" hidden><button type=\"button\" class=\"alt\" id=\"lfReturn\"></button> <span class=\"sub\" id=\"lfReturnNote\"></span></p>"
@@ -1352,20 +1388,20 @@
       +"<p class=\"sub\" id=\"lfUnlisted\" hidden></p>"
       +"<div id=\"lfCourses\"></div>"
       +"<p class=\"sub\" id=\"lfReadme\" hidden></p>"
-      +"<h3>"+esc(L("Open a set from this folder","Ouvrir un ensemble depuis ce dossier"))+"</h3>"
-      +"<p><input type=\"text\" id=\"lfCode\" size=\"10\" maxlength=\"8\" placeholder=\""+esc(L("Set code","Code de l'ensemble"))+"\"> "
-      +"<button type=\"button\" class=\"alt\" id=\"lfCodeBtn\">"+esc(L("Open set","Ouvrir l'ensemble"))+"</button></p>"
+      +"<h3 id=\"lfOpenHead\">"+esc(lfT("openHead"))+"</h3>"
+      +"<p><input type=\"text\" id=\"lfCode\" size=\"10\" maxlength=\"8\" placeholder=\""+esc(lfT("codePh"))+"\"> "
+      +"<button type=\"button\" class=\"alt\" id=\"lfCodeBtn\">"+esc(lfT("openSet"))+"</button></p>"
       +"<p class=\"sub\" id=\"lfCodeStatus\" role=\"status\"></p>"
-      +"<h3><button type=\"button\" class=\"alt\" id=\"mhToggle\">"+esc(L("Manifest helper","Assistant de manifeste"))+"</button></h3>"
+      +"<h3><button type=\"button\" class=\"alt\" id=\"mhToggle\">"+esc(lfT("mhToggle"))+"</button></h3>"
       +"<div id=\"mhBody\" hidden>"
       +"<p class=\"sub\" id=\"mhNote\"></p>"
       +"<div id=\"mhFiles\"></div>"
       +"<div id=\"mhCourses\"></div>"
-      +"<p><button type=\"button\" class=\"alt\" id=\"mhAddCourse\">"+esc(L("Add a course","Ajouter un cours"))+"</button></p>"
-      +"<p><button type=\"button\" id=\"mhSave\">"+esc(L("Save manifest.json","Enregistrer manifest.json"))+"</button> "
+      +"<p><button type=\"button\" class=\"alt\" id=\"mhAddCourse\">"+esc(lfT("addCourse"))+"</button></p>"
+      +"<p><button type=\"button\" id=\"mhSave\">"+esc(lfT("mhSave"))+"</button> "
       +"<span class=\"sub\" id=\"mhStatus\" role=\"status\"></span></p>"
       +"<div id=\"mhJsonWrap\" hidden><p><textarea id=\"mhJson\" rows=\"12\" style=\"width:100%;\" readonly></textarea></p>"
-      +"<p><button type=\"button\" class=\"alt\" id=\"mhDownload\">"+esc(L("Download manifest.json","Télécharger manifest.json"))+"</button></p></div>"
+      +"<p><button type=\"button\" class=\"alt\" id=\"mhDownload\">"+esc(lfT("mhDownload"))+"</button></p></div>"
       +"</div>";
     /* The CDLI Assessment Builder landing (Jason, Dec 10, 2026):
        "The CDLI logo should return to the top. This one shouldn't
@@ -1428,16 +1464,20 @@
        until this browser has opened the latest entry; the seen
        key is local's own, so hosted and local never mark each
        other read. */
+    var lfWnSay=null;
     (function(){
       var wn=document.getElementById("pkWhatsNew");if(!wn)return;
       var panel=document.createElement("div");panel.className="card";panel.id="lfWhatsNew";panel.hidden=true;
-      var h="<h2 style=\"margin-top:0;\">"+esc(L("What's new in the CDLI Assessment Builder","Nouveautés du Créateur d'évaluations du CDLI"))+"</h2>";
-      LF_WHATS_NEW.forEach(function(g){
-        h+="<h3>"+esc(window.__PKFR?g.dateFr:g.date)+"</h3><ul>";
-        g.items.forEach(function(it){h+="<li>"+esc(window.__PKFR?it[1]:it[0])+"</li>";});
-        h+="</ul>";
-      });
-      panel.innerHTML=h;
+      lfWnSay=function(){
+        var h="<h2 style=\"margin-top:0;\">"+esc(L("What's new in the CDLI Assessment Builder","Nouveautés du Créateur d'évaluations du CDLI"))+"</h2>";
+        LF_WHATS_NEW.forEach(function(g){
+          h+="<h3>"+esc(window.__UIFR?g.dateFr:g.date)+"</h3><ul>";
+          g.items.forEach(function(it){h+="<li>"+esc(window.__UIFR?it[1]:it[0])+"</li>";});
+          h+="</ul>";
+        });
+        panel.innerHTML=h;
+      };
+      lfWnSay();
       pk.insertBefore(panel,card);
       var seen=null;try{seen=window.localStorage.getItem("raLocalWhatsNewSeen");}catch(e){}
       var dot=null;
@@ -1525,8 +1565,8 @@
       el.innerHTML="";
       if(!result||result.hasReadme){el.hidden=true;return;}
       el.hidden=false;
-      el.appendChild(document.createTextNode(L("This folder has no README yet. A one-page README.txt explains what is in the folder, why a saved code is a recipe against the bank as it stands today, when to change a bank in place and when to copy the folder first, what the dated backups mean, and who should have access. It is added only if you press the button, and an existing README is never replaced. ",
-        "Ce dossier n'a pas encore de README. Un README.txt d'une page explique ce que contient le dossier, pourquoi un code enregistré est une recette lue contre la banque d'aujourd'hui, quand changer une banque sur place et quand copier le dossier d'abord, ce que veulent dire les sauvegardes datées, et qui devrait y avoir accès. Il est ajouté seulement si vous appuyez sur le bouton, et un README existant n'est jamais remplacé. ")));
+      el.appendChild(document.createTextNode(L("This folder has no README yet. A one-page README.txt explains what is in the folder, why a saved code is a recipe against the bank as it stands today, when to change a bank in place and when to copy the folder first, what the dated backups mean, and who should have access. It is added only if you press the button, and an existing README is never replaced. It is in English, the language this page is in. ",
+        "Ce dossier n'a pas encore de README. Un README.txt d'une page explique ce que contient le dossier, pourquoi un code enregistré est une recette lue contre la banque d'aujourd'hui, quand changer une banque sur place et quand copier le dossier d'abord, ce que veulent dire les sauvegardes datées, et qui devrait y avoir accès. Il est ajouté seulement si vous appuyez sur le bouton, et un README existant n'est jamais remplacé. Il est en français, la langue de cette page. ")));
       var b=document.createElement("button");
       b.type="button";b.className="alt";b.id="lfReadmeBtn";
       b.textContent=lastHandle?L("Add README.txt to this folder","Ajouter README.txt à ce dossier"):L("Download README.txt","Télécharger README.txt");
@@ -1536,7 +1576,7 @@
       el.appendChild(st);
       b.addEventListener("click",function(){
         if(!lastHandle){
-          downloadText("README.txt",LF_README,"text/plain");
+          downloadText("README.txt",lfReadmeText(),"text/plain");
           st.textContent=L("README.txt downloaded. This route cannot write into the folder, so place the file in the folder yourself, and if a README has appeared there since the folder was read, keep that one.","README.txt téléchargé. Cette voie ne peut pas écrire dans le dossier, alors placez le fichier dans le dossier vous-même, et si un README y est paru depuis la lecture du dossier, gardez celui-là.");
           return;
         }
@@ -1553,7 +1593,7 @@
           }
           ensureHandlePerm(lastHandle,"readwrite").then(function(ok){
             if(!ok){b.disabled=false;st.textContent=L("Permission to write to the folder was not granted, so README.txt was not added.","La permission d'écrire dans le dossier n'a pas été accordée, alors README.txt n'a pas été ajouté.");return;}
-            writeHandleFile(lastHandle,"README.txt",LF_README).then(function(){
+            writeHandleFile(lastHandle,"README.txt",lfReadmeText()).then(function(){
               if(lastResult)lastResult.hasReadme=true;
               b.hidden=true;
               st.textContent=L("README.txt added to the folder.","README.txt ajouté au dossier.");
@@ -1687,6 +1727,21 @@
         var nmIn=document.createElement("input");nmIn.type="text";nmIn.size=26;nmIn.value=c.shortName||c.name||"";
         nmIn.addEventListener("change",function(){mhCourses[ci].shortName=nmIn.value;});
         nmLab.appendChild(nmIn);head.appendChild(nmLab);
+        head.appendChild(document.createTextNode("  "));
+        /* Bank language (Dec 10, 2026): the paper's language, not
+           the page's. French writes language:"fr"; English writes
+           no key, exactly the manifests that already exist. */
+        var lgLab=document.createElement("label");
+        lgLab.appendChild(document.createTextNode(L("Bank language ","Langue de la banque ")));
+        var lgIn=document.createElement("select");lgIn.className="mhLang";
+        [["en","English"],["fr","Français"]].forEach(function(o){
+          var op=document.createElement("option");op.value=o[0];op.textContent=o[1];lgIn.appendChild(op);
+        });
+        lgIn.value=(c.language==="fr")?"fr":"en";
+        lgIn.addEventListener("change",function(){
+          if(lgIn.value==="fr")mhCourses[ci].language="fr";else delete mhCourses[ci].language;
+        });
+        lgLab.appendChild(lgIn);head.appendChild(lgLab);
         wrap.appendChild(head);
         var flags=document.createElement("p");flags.style.margin="0 0 6px;";
         var sumLab=document.createElement("label");
@@ -1819,7 +1874,7 @@
       lfDoorState();   /* late from IndexedDB: primary unless a folder is already read */
       btn.addEventListener("click",function(){
         ensureHandlePerm(handle,"read").then(function(ok){
-          if(!ok)throw new Error("permission not granted");
+          if(!ok)throw new Error(L("permission not granted","permission non accordée"));
           return readFolderHandle(handle);
         }).then(function(r){useMap(r.map,r.allNames||r.allJs,{handle:handle});},function(e){
           say(L("The folder could not be reconnected: ","Le dossier n'a pas pu être reconnecté : ")+syntaxName(e));
@@ -1828,6 +1883,62 @@
     }
     lfReconnectHook=lfReconnectArrived;
     idbGet("folder").then(lfReconnectArrived,function(){});
+
+    /* The landing switches language live (Dec 10, 2026), the
+       reload quirk gone: a second listener after the picker's own
+       (the lfPvSay pattern; the picker has already set __UIFR by
+       the time this runs) rewrites the header, the subheading,
+       the What's new card and every static spot on the folder
+       card, then re-renders the state that stands, the doors,
+       the course list with its README offer, and the manifest
+       helper whether it is open or not. Nothing navigates and
+       nothing is re-read: the connected folder, the code box
+       text and the manifest JSON box are never rebuilt, and
+       uncommitted manifest id and name fields are harvested
+       before the helper re-renders. Two honest limits: errors a
+       folder read composed (a malformed manifest, a missing bank
+       file) and status lines already on screen stay in the
+       language they were read or said in, because they are
+       finished strings with file names and raw exception text
+       inside; re-reading the folder says them in the new one. */
+    function lfChromeSay(){
+      document.title=L("CDLI Assessment Builder","Créateur d'évaluations du CDLI");
+      if(lfH1)lfH1.textContent=L("CDLI Assessment Builder","Créateur d'évaluations du CDLI");
+      if(lfTag)lfTag.textContent=L("Review Apps Style Question Banks for Summative Assessments","Des banques de questions de style Review Apps pour les évaluations sommatives");
+      if(lfWnSay)lfWnSay();
+      var say=function(id,t){var el=document.getElementById(id);if(el)el.textContent=t;};
+      say("lfCardHead",lfT("head"));say("lfCardSub",lfT("sub"));
+      say("lfBrowserNoteTxt",lfT(lfHasFsa?"noteFsa":"noteNo"));
+      say("lfPick",lfT("pick"));say("lfPickFiles",lfT("pickFiles"));
+      say("lfOpenHead",lfT("openHead"));say("lfCodeBtn",lfT("openSet"));
+      say("mhToggle",lfT("mhToggle"));say("mhAddCourse",lfT("addCourse"));
+      say("mhSave",lfT("mhSave"));say("mhDownload",lfT("mhDownload"));
+      var code=document.getElementById("lfCode");
+      if(code)code.setAttribute("placeholder",lfT("codePh"));
+      if(lfReconnectHandle)say("lfReconnect",L("Reconnect to ","Reconnecter à ")+lfReconnectHandle.name);
+      if(lfStaged){
+        say("lfReturn",L("Return to ","Retourner à ")+(lfStaged.course.shortName||lfStaged.course.id));
+        say("lfReturnNote",L("Opens the copy kept in this tab, without reading the folder again. Changes to its bank files or manifest since then will not show.","Ouvre la copie gardée dans cet onglet, sans relire le dossier. Les changements à ses fichiers de banque ou à son manifeste depuis ce moment ne paraîtront pas."));
+      }
+      /* Uncommitted manifest fields first: the id and name inputs
+         commit on change, so a field still being typed in is read
+         straight off the page before the helper re-renders. */
+      var mhBox=document.getElementById("mhCourses");
+      if(mhBox&&mhCourses){
+        var wraps=mhBox.children;
+        for(var i=0;i<wraps.length&&i<mhCourses.length;i++){
+          var texts=[];
+          Array.prototype.forEach.call(wraps[i].querySelectorAll("input"),function(x){if(x.type==="text"||!x.type)texts.push(x);});
+          if(texts[0])mhCourses[i].id=texts[0].value;
+          if(texts[1])mhCourses[i].shortName=texts[1].value;
+        }
+      }
+      if(lastResult)render(lastResult);
+      renderMhNote();renderMhFiles();renderMhCourses();
+      lfDoorState();
+    }
+    var lfLangBtn=document.getElementById("pkLang");
+    if(lfLangBtn)lfLangBtn.addEventListener("click",lfChromeSay);
   }
 
   /* ---------- course page: the local registry panel ----------

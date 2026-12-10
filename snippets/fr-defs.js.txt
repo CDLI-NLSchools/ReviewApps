@@ -1,0 +1,61 @@
+/* ============ French string layer: bank language and UI language ============ */
+/* Two languages, kept apart (Jason, Dec 10, 2026: "fix the
+   chrome"). FR9 is true when the active course's language field
+   is "fr": that is the BANK's language, and L9(en, fr) carries
+   everything the bank owns, the paper, the answer key, the table
+   of specifications, file names, and the contents of a
+   Brightspace package. window.__UIFR is the TEACHER's language
+   for the on-screen chrome, and T9(en, fr) carries that: panels,
+   buttons, hints, refusals, status lines, the builder. On a
+   local course, and on the landing with no course, the chrome
+   follows the teacher's own choice (localStorage app-lang-v1,
+   the landing toggle's key, else the browser language, exactly
+   the picker's chain), so a francophone teacher working an
+   English bank gets a French builder and an English paper, and
+   the other way round. A hosted course keeps today's behaviour:
+   its chrome follows the course, which also means the hosted
+   French courses' teacher panels, English until this pass under
+   a November 2026 decision, are French now.
+   STANDING RULE (Dec 10, 2026): every new local string ships
+   bilingual in the same pass. Chrome goes through T9 (or
+   localfolder's L, which delegates to it), paper and package
+   through L9. No new English-only string on either surface.
+   frParseNum is the French app's parseStudentNum (its chassis
+   lines 421-422), with its normNumStr carried under a prefixed
+   name so no existing global is redefined: it accepts the
+   decimal comma and spaced thousands, and strips spaces, $, %
+   and degree signs. fmtAns formats a numeric answer for display
+   in the answer keys and worked examples: the French bank
+   module's fmtD in French courses, the chassis fmt otherwise.
+   A shell-owned fmtD stands underneath, defined here before the
+   bank loads so a bank's own fmtD simply replaces it: a French
+   local bank that carries no fmtD used to throw in the answer
+   key. */
+var FR9=(window.__COURSE&&window.__COURSE.language==="fr");
+function L9(en,fr){return FR9?fr:en;}
+function appLangPref(){
+  var p=null;
+  try{p=window.localStorage.getItem("app-lang-v1");}catch(e){}
+  if(p!=="fr"&&p!=="en"){var bl=((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase();p=bl.indexOf("fr")===0?"fr":"en";}
+  return p;
+}
+window.__UIFR=(window.__LOCAL_COURSE||!window.__COURSE)?(appLangPref()==="fr"):FR9;
+function T9(en,fr){return window.__UIFR?fr:en;}
+try{
+  document.documentElement.lang=window.__UIFR?"fr":"en";
+  var __paLang=document.getElementById("printArea");
+  if(__paLang)__paLang.setAttribute("lang",FR9?"fr":"en");
+  if(window.__LOCAL_COURSE&&window.__COURSE)document.title=(window.__COURSE.shortName||"Course")+" - "+T9("CDLI Assessment Builder","Créateur d'évaluations du CDLI");
+}catch(e){}
+function frNormNumStr(raw){var s=String(raw==null?"":raw).replace(/[\s\u00A0\u202F$%°]/g,"");if(!s)return "";var hd=s.indexOf(".")>=0,hc=s.indexOf(",")>=0;if(hd&&hc){if(s.lastIndexOf(",")>s.lastIndexOf(".")){s=s.replace(/\./g,"");var i=s.indexOf(",");s=s.slice(0,i)+"."+s.slice(i+1).replace(/,/g,"");}else{s=s.replace(/,/g,"");}}else if(hc){var parts=s.split(",");if(parts.length>2){s=s.replace(/,/g,"");}else{s=parts[0]+"."+parts[1];}}return s;}
+function frParseNum(raw){var s=frNormNumStr(raw);if(s===""||s==="."||s==="-")return NaN;return parseFloat(s);}
+if(typeof fmtD!=="function"){
+  window.fmtD=function(n,d){
+    var s=fmt(n,d),neg=s.charAt(0)==="-";
+    if(neg)s=s.slice(1);
+    var p=s.split("."),ip=p[0],dp=(p.length>1?p[1]:null);
+    if(ip.length>3){var out="";while(ip.length>3){out="\u00A0"+ip.slice(ip.length-3)+out;ip=ip.slice(0,ip.length-3);}ip=ip+out;}
+    return (neg?"-":"")+ip+(dp===null?"":","+dp);
+  };
+}
+function fmtAns(n){return FR9?fmtD(n):fmt(n);}

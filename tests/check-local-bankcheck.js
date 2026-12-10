@@ -36,8 +36,8 @@
       register nothing and are listed, an unknown comment id, a
       duplicate comment where the last wins, sibling comments and
       ordinary prose left alone.
-   5. A French local course: the check surface and the resume
-      banner in French (the course-page language fallback). */
+   5. A French local course under a French teacher: the check
+      surface and the resume banner in French. */
 const fs = require("fs");
 const { JSDOM, VirtualConsole } = require("jsdom");
 const ROOT = process.env.HOME + "/workspace/review-app-unified";
@@ -69,7 +69,9 @@ function boot(qs, opts) {
         w.HTMLElement.prototype.scrollIntoView = function () {};
         const store = makeStorage();
         Object.defineProperty(w, "sessionStorage", { value: store, configurable: true });
-        Object.defineProperty(w, "localStorage", { value: makeStorage(), configurable: true });
+        const _loc = makeStorage();
+        if (opts.lang) _loc.setItem("app-lang-v1", opts.lang);
+        Object.defineProperty(w, "localStorage", { value: _loc, configurable: true });
         w.__sess = store;
         if (opts.stage) store.setItem("raLocalCourse", JSON.stringify(opts.stage));
         w.fetch = function () { return Promise.reject(new Error("fetch stubbed in harness")); };
@@ -507,10 +509,14 @@ E("x-words",2,["2.1"],1,"sr",function(){
   X.dom.window.close();
 
   /* ---------- 5. French ---------- */
-  const F = await boot("course=chk-fr&local=1", { stage: frStage });
+  /* Dec 10, 2026 chrome pass: the check surface follows the
+     teacher's stored language, not the bank's, so the French
+     boot stores French the way the landing toggle would. The
+     four-way matrix lives in check-local-french-chrome.js. */
+  const F = await boot("course=chk-fr&local=1", { stage: frStage, lang: "fr" });
   const fd = F.dom.window.document;
   ok(/Vérifier cette banque/.test(fd.getElementById("localCheckBox").textContent),
-    "french: the check surface speaks the course language");
+    "french: the check surface speaks the teacher's language");
   ev(F.dom, `resumeShowBanner({view:"exam",sig:"x",ts:Date.now(),body:{}},"examBoot");`);
   ok(/évaluation non enregistrée/.test(fd.getElementById("resumeBar").textContent) &&
      /sept jours/.test(fd.getElementById("resumeBar").textContent),

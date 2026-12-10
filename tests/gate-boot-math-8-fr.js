@@ -2,8 +2,8 @@
 /* Gate 3 (jsdom boot) for Math 8 (French) in the unified shell:
      node tests/gate-boot-math-8-fr.js   (NODE_PATH set to the 2204 node_modules)
    The French student-side string layer renders the student side
-   in French for this course (language:"fr"); teacher chrome stays
-   English, as in the French standalone (math-8-review-fr).
+   in French for this course (language:"fr"); teacher chrome is French
+   too since the Dec 10, 2026 chrome pass.
    Assertions:
    - ?course=math-8-fr: the fork's title, its app name
      "Révision de mathématiques 8e année" in the header and on
@@ -28,9 +28,9 @@
      détaillée") closes the hint and the worked example.
    - Checking a multiple-choice answer shows "À propos de ta
      réponse :" with the chosen option's feedback.
-   - Teacher mode: the note and the teacher bar stay English;
-     the timer checkbox label and timer bar carry the course's
-     timerNote inside the English template.
+   - Teacher mode: the note and the teacher bar are French
+     (Dec 10, 2026); the timer checkbox label and timer bar carry
+     the course's timerNote inside the French template.
    - bare URL: the canonical picker (Nov 12, 2026 regrouping):
      Mathematics first (12 courses), Science second (Chemistry
      3202, Physics 3204, Chemistry 2202, Physics 2204),
@@ -223,14 +223,14 @@ function findFbQuestion(dom) {
   // --- teacher boot: English chrome, French timerNote inside the template ---
   r = await boot("course=math-8-fr&teacher=1&unit=1&nostart=1");
   d = r.dom.window.document;
-  ok((d.getElementById("teacherNote").textContent || "").indexOf("Advanced tools are on") === 0, "teacher: the note stays English, saw: " + (d.getElementById("teacherNote").textContent || "").slice(0, 40));
+  ok((d.getElementById("teacherNote").textContent || "").indexOf("Les outils avancés sont activés") === 0, "teacher: the note is French now, saw: " + (d.getElementById("teacherNote").textContent || "").slice(0, 40));
   ev(r.dom, "startOnline()");
   const timerChk = d.getElementById("timerChk");
   ok(!!timerChk, "teacher: the exam timer checkbox renders");
   if (timerChk) {
     const lab = timerChk.closest("label");
-    ok(!!lab && lab.textContent.includes("Show the exam timer on practice exams") && lab.textContent.includes("1 heure 30 minutes"),
-       "teacher: the timer label is the English template carrying the course timerNote, saw: " + (lab ? lab.textContent.trim() : "no label"));
+    ok(!!lab && lab.textContent.includes("Montrer le minuteur d'examen sur les examens de pratique") && lab.textContent.includes("1 heure 30 minutes"),
+       "teacher: the timer label is the French template carrying the course timerNote, saw: " + (lab ? lab.textContent.trim() : "no label"));
     timerChk.click();
     ev(r.dom, "startExam()");
     const bar = d.getElementById("examTimer");
