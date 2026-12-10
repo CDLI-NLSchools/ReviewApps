@@ -725,7 +725,13 @@ E("u4-definition-h-form",4,["3.4"],2,"gen",function(){
   var fx0=a*x0*x0+b*x0+c;
   var lin=2*a*x0+b;
   var numClean=lin===0?(""+a+"h^2"):((lin===1?"":lin===-1?"-":lin)+"h")+(a>0?" + "+a+"h^2":" - "+Math.abs(a)+"h^2");
-  var factored=lin===0?("h("+a+"h)"):("h("+lin+(a>0?" + "+a+"h":" - "+Math.abs(a)+"h")+")");
+  /* The numerator is displayed with its greatest common factor out front,
+     numeric part included (Dec 10, 2026 ruling): 15h - 3h^2 is
+     3h(5 - h), not h(15 - 3h). A lone h^2 term keeps the h extraction
+     that the cancellation needs. */
+  function gcdH(u,v){ u=Math.abs(u); v=Math.abs(v); while(v){ var t=u%v; u=v; v=t; } return u||1; }
+  var gH=lin===0?1:gcdH(lin,a), linR=lin/gH, aR=a/gH;
+  var factored=lin===0?("h("+a+"h)"):((gH>1?gH:"")+"h("+linR+(aR>0?" + "+(aR===1?"h":aR+"h"):" - "+(Math.abs(aR)===1?"h":Math.abs(aR)+"h"))+")");
   return numq("Use the limit definition \\(f'("+x0+") = \\lim_{h \\to 0} \\frac{f("+x0+" + h) - f("+x0+")}{h}\\) to find \\(f'("+x0+")\\) for \\(f(x) = "+P(a,b,c)+"\\).",
     ans,0.011,
     "First find \\(f("+x0+") = "+fx0+"\\) and expand \\(f("+x0+" + h)\\):\\[\\begin{aligned}f("+x0+" + h) &= "+a+"("+x0+" + h)^2"+(b>=0?" + "+b:" - "+Math.abs(b))+"("+x0+" + h)"+(c>=0?" + "+c:" - "+Math.abs(c))+" \\\\ &= "+fx0+(lin>=0?" + "+lin:" - "+Math.abs(lin))+"h"+(a>0?" + "+a:" - "+Math.abs(a))+"h^2.\\end{aligned}\\]Substitute into the limit definition and cancel \\(h\\):\\[\\begin{aligned}f'("+x0+") &= \\lim_{h \\to 0} \\frac{("+fx0+(lin>=0?" + "+lin:" - "+Math.abs(lin))+"h"+(a>0?" + "+a:" - "+Math.abs(a))+"h^2) - ("+fx0+")}{h} \\\\ &= \\lim_{h \\to 0} \\frac{"+numClean+"}{h} = \\lim_{h \\to 0} \\frac{"+factored+"}{h} = \\lim_{h \\to 0} ("+lin+(a>0?" + "+a:" - "+Math.abs(a))+"h) = "+ans+".\\end{aligned}\\]Therefore, \\(f'("+x0+") = \\) <b>\\("+ans+"\\)</b>.",

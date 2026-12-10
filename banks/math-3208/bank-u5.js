@@ -517,19 +517,26 @@ E("u5-opt-solve-a",5,["3.33"],2,"gen",function(){
   var mode=ri(0,3);
   if(mode===0){
     var a=pick([12,15,18,21,24,27,30,33,36,42,48]), x=a/6, V=2*a*a*a/27, base=2*a/3;
+    /* V'(x) = (a - 2x)(a - 6x), displayed with the greatest common factor
+       of each binomial out front (Dec 10, 2026 ruling): for example
+       a = 24 gives 12(12 - x)(4 - x), not (24 - 2x)(24 - 6x). */
+    function gcd5(u,v){ u=Math.abs(u); v=Math.abs(v); while(v){ var t=u%v; u=v; v=t; } return u||1; }
+    var g1=gcd5(a,2), g2=gcd5(a,6);
+    function fac5(c,m){ return "("+c+" - "+(m===1?"x":m+"x")+")"; }
+    var vpS=(g1*g2)+fac5(a/g1,2/g1)+fac5(a/g2,6/g2);
     var ask=ri(0,2);
     if(ask===0){
       var prompt="An open-top box is made by cutting squares of side \\( x \\) from the corners of a square sheet of cardboard \\( "+a+" \\) cm by \\( "+a+" \\) cm and folding up the sides. Find the value of \\( x \\), in centimetres, that maximizes the volume.";
-      var sol="The volume is \\( V(x) = x("+a+" - 2x)^2 \\) for \\( 0 < x < "+(a/2)+" \\). Differentiating: \\[ \\begin{aligned} V'(x) &= ("+a+" - 2x)("+a+" - 6x) \\end{aligned} \\] The interior critical value is \\( x = \\frac{"+a+"}{6} = "+fmt(x)+" \\) (the other zero, \\( x = "+(a/2)+" \\), is the endpoint where the volume is zero), and \\( V' \\) changes from positive to negative there, so it gives the maximum. The maximizing cut is <b>"+fmt(x)+" centimetres</b>.";
+      var sol="The volume is \\( V(x) = x("+a+" - 2x)^2 \\) for \\( 0 < x < "+(a/2)+" \\). Differentiating: \\[ \\begin{aligned} V'(x) &= "+vpS+" \\end{aligned} \\] The interior critical value is \\( x = \\frac{"+a+"}{6} = "+fmt(x)+" \\) (the other zero, \\( x = "+(a/2)+" \\), is the endpoint where the volume is zero), and \\( V' \\) changes from positive to negative there, so it gives the maximum. The maximizing cut is <b>"+fmt(x)+" centimetres</b>.";
       return numq(prompt, x, 0.011, sol, {mode:"boxsqx"});
     }
     if(ask===1){
       var prompt="An open-top box is made by cutting squares of side \\( x \\) from the corners of a square sheet of cardboard \\( "+a+" \\) cm by \\( "+a+" \\) cm and folding up the sides. Find the maximum volume of the box, in cubic centimetres.";
-      var sol="The volume is \\( V(x) = x("+a+" - 2x)^2 \\), with \\( V'(x) = ("+a+" - 2x)("+a+" - 6x) \\). The maximum occurs at \\( x = "+fmt(x)+" \\), where the base side is \\( "+a+" - 2x = "+fmt(base)+" \\) cm. \\[ \\begin{aligned} V("+fmt(x)+") &= "+fmt(x)+" \\times "+fmt(base)+"^2 = "+V+" \\end{aligned} \\] The maximum volume is <b>"+V+" cubic centimetres</b>.";
+      var sol="The volume is \\( V(x) = x("+a+" - 2x)^2 \\), with \\( V'(x) = "+vpS+" \\). The maximum occurs at \\( x = "+fmt(x)+" \\), where the base side is \\( "+a+" - 2x = "+fmt(base)+" \\) cm. \\[ \\begin{aligned} V("+fmt(x)+") &= "+fmt(x)+" \\times "+fmt(base)+"^2 = "+V+" \\end{aligned} \\] The maximum volume is <b>"+V+" cubic centimetres</b>.";
       return numq(prompt, V, 0.011, sol, {mode:"boxsqV"});
     }
     var prompt="An open-top box is made by cutting squares of side \\( x \\) from the corners of a square sheet of cardboard \\( "+a+" \\) cm by \\( "+a+" \\) cm and folding up the sides. When the volume is maximized, what is the side length of the square base, in centimetres?";
-    var sol="The volume is \\( V(x) = x("+a+" - 2x)^2 \\), maximized at \\( x = "+fmt(x)+" \\) from \\( V'(x) = ("+a+" - 2x)("+a+" - 6x) = 0 \\). The base side is \\( "+a+" - 2x \\). \\[ \\begin{aligned} "+a+" - 2 \\times "+fmt(x)+" &= "+fmt(base)+" \\end{aligned} \\] The base side at the maximum is <b>"+fmt(base)+" centimetres</b>.";
+    var sol="The volume is \\( V(x) = x("+a+" - 2x)^2 \\), maximized at \\( x = "+fmt(x)+" \\) from \\( V'(x) = "+vpS+" = 0 \\). The base side is \\( "+a+" - 2x \\). \\[ \\begin{aligned} "+a+" - 2 \\times "+fmt(x)+" &= "+fmt(base)+" \\end{aligned} \\] The base side at the maximum is <b>"+fmt(base)+" centimetres</b>.";
     return numq(prompt, base, 0.011, sol, {mode:"boxsqbase"});
   }
   if(mode===1){
