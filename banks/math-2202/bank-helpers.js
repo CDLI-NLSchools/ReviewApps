@@ -285,21 +285,6 @@ function u4triSVG(a,b,c,L){
   return s+"</svg>";
 }
 
-/* u4cylSVG from math-8 */
-function u4cylSVG(r,h,useD){
-  var s='<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">';
-  s+='<ellipse cx="150" cy="52" rx="56" ry="16" fill="'+FIG_SHADE+'" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  s+='<path d="M 94 52 L 94 148 A 56 16 0 0 0 206 148 L 206 52" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  if(useD){
-    s+='<line x1="94" y1="52" x2="206" y2="52" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-    s+=_txt(150,30,(2*r)+" cm",13,false);
-  } else {
-    s+='<line x1="150" y1="52" x2="206" y2="52" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-    s+=_txt(178,40,r+" cm",13,false);
-  }
-  s+=_txt(224,104,h+" cm",13,false);
-  return s+"</svg>";
-}
 
 /* m12CircleSVG from math-1202 */
 function m12CircleSVG(rLab){
@@ -343,15 +328,6 @@ function u1Pick3(ans, cands, step){
 /* u1Dol from math-1202 */
 function u1Dol(x){ var s=fmtF(Math.abs(x),2); var p=s.split("."); var ip=p[0]; var out=""; while(ip.length>3){ out=","+ip.slice(-3)+out; ip=ip.slice(0,-3); } return (x<0?"-$":"$")+ip+out+"."+p[1]; }
 
-/* u7FigTri from math-1202 */
-function u7FigTri(oL,aL,hL,angL){
-  var s='<svg viewBox="0 0 280 200" width="280" height="200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Right triangle diagram">';
-  s+='<polygon points="55,50 55,165 245,165" fill="'+FIG_SHADE+'" fill-opacity="0.30" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  s+='<path d="M 67 165 L 67 153 L 55 153" fill="none" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-  s+='<path d="M 219 165 A 26 26 0 0 1 228 154" fill="none" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-  s+=figText(24,108,oL,13); s+=figText(150,185,aL,13); s+=figText(163,92,hL,13); s+=figText(200,150,angL,13);
-  return s+'</svg>';
-}
 
 /* PK tranche helper transport, round 3 (Nov 15, 2026). */
 /* u8ProfStr from math-8 */
@@ -405,34 +381,7 @@ function u4TableFig(rows){
   return s+'</svg>';
 }
 
-/* u7FigPair from math-1202 */
-function u7FigPair(w1,h1,t1,w2,h2,t2){
-  var u1=88/Math.max(w1,h1), u2=88/Math.max(w2,h2);
-  var s='<svg viewBox="0 0 300 180" width="300" height="180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two rectangles diagram">';
-  s+='<rect x="30" y="'+fmt(135-h1*u1,1)+'" width="'+fmt(w1*u1,1)+'" height="'+fmt(h1*u1,1)+'" fill="'+FIG_SHADE+'" fill-opacity="0.30" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  s+='<rect x="175" y="'+fmt(135-h2*u2,1)+'" width="'+fmt(w2*u2,1)+'" height="'+fmt(h2*u2,1)+'" fill="'+FIG_SHADE+'" fill-opacity="0.30" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  s+=figText(30+w1*u1/2,155,t1,12); s+=figText(175+w2*u2/2,155,t2,12);
-  return s+'</svg>';
-}
 
-/* u7FigTriPair from math-1202 */
-function u7FigTriPair(t1,t2){
-  function draw(t,x0){
-    var s=Math.min(112/Math.max(t.a,1),118/Math.max(t.o,1));
-    var bx=x0, by=172, tx=x0, ty=by-t.o*s, rx=x0+t.a*s;
-    var out='<polygon points="'+fmt(tx,1)+','+fmt(ty,1)+' '+fmt(bx,1)+','+by+' '+fmt(rx,1)+','+by+'" fill="'+FIG_SHADE+'" fill-opacity="0.30" stroke="'+FIG_INK+'" stroke-width="2"/>';
-    out+='<path d="M '+(bx+13)+' '+by+' L '+(bx+13)+' '+(by-13)+' L '+bx+' '+(by-13)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="1.5"/>';
-    if(t.oL) out+=figText(bx-15,(by+ty)/2,t.oL,12);
-    if(t.aL) out+=figText((bx+rx)/2,by+16,t.aL,12);
-    if(t.hL) out+=figText((tx+rx)/2+17,(ty+by)/2-4,t.hL,12);
-    if(t.angL) out+=figText(rx-24,by-12,t.angL,12);
-    if(t.tL) out+=figText(tx+17,ty+11,t.tL,12);
-    return out;
-  }
-  var s='<svg viewBox="0 0 320 205" width="320" height="205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two right triangles">';
-  s+=draw(t1,36); s+=draw(t2,186);
-  return s+'</svg>';
-}
 
 /* PK tranche helper transport, round 6 (Nov 15, 2026). */
 /* u3BoxFig from math-1202 */

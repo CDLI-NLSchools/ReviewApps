@@ -828,7 +828,7 @@ E("u3-pk-vol-cylinder", 3, ["3.12"], 1, "gen", function(){
   var q=numq("Find the volume of the right cylinder shown. Use \\(\\pi = 3.14\\) and give your answer in cubic centimetres, to one decimal place.", V, 0.6,
     "A cylinder is a prism with a circular base, so its volume is base area times height: \\[ \\begin{aligned} V &= \\pi r^{2} h \\\\ &= 3.14 \\times "+r+"^{2} \\times "+h+" \\\\ &= "+fmt(V)+" \\end{aligned} \\] The volume is <b>"+fmt(V)+" cm\\(^{3}\\)</b>.",
     {mode:"cyl-vol", r:r, h:h});
-  q.figure=u4cylSVG(r,h,false);
+  q.figure=cylinderSVG(r,h,r+" cm",h+" cm");
   return q;
 }, ["Treat the cylinder like a prism whose base is a circle.", "Find the circle area with pi times radius squared, then multiply by the height."]);
 
@@ -862,7 +862,7 @@ E("u3-pk-tank-litres", 3, ["3.13"], 2, "gen", function(){
   var ctx=pick(["storage tank","water barrel","feed silo","rain barrel"]);
   var q=numq("A cylindrical "+ctx+" has a diameter of "+d+" cm and a height of "+h+" cm. How many litres of water does it hold when full? Use \\(\\pi = 3.14\\), and use 1000 cm\\(^{3}\\) = 1 L. Give your answer to two decimal places.", litres, 0.02,
     "Halve the diameter to get the radius, then find the volume: \\[ \\begin{aligned} r &= "+d+" \\div 2 = "+r+" \\\\ V &= \\pi r^{2} h \\\\ &= 3.14 \\times "+r+"^{2} \\times "+h+" \\\\ &= "+fmt(vol)+" \\text{ cm}^{3} \\end{aligned} \\] Convert to litres: \\("+fmt(vol)+" \\div 1000 = "+fmt(litres)+"\\). The answer is <b>"+fmt(litres)+" L</b>.",
-    {mode:"tank-litres", r:r, h:h}); q.figure=u4cylSVG(r,h,true); return q;
+    {mode:"tank-litres", r:r, h:h}); q.figure=cylinderSVG(r,h,null,h+" cm",{dLab:(2*r)+" cm"}); return q;
 }, ["The formula needs the radius, and the question asks for litres rather than cubic centimetres.", "Halve the diameter first, find the volume, then divide by 1000 to change the unit."]);
 
 E("u3-pk-area-si-convert", 3, ["3.10"], 1, "gen", function(){

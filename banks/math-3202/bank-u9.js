@@ -739,7 +739,7 @@ E("u9-pk-choose-ratio", 9, ["5.1"], 1, "gen", function(){
   var q=mcq(prompt, {t:defs[c.ratio], fb:"Correct: the "+c.ratio+" ratio is the one built from the "+c.known+" and "+c.wanted+" sides."}, distract, sol, {ratio:c.ratio, ang:ang});
   var lab={ opposite:"opp", adjacent:"adj", hypotenuse:"hyp" };
   var oL=c.known==="opposite"?val:(c.wanted==="opposite"?"?":"opp"), aL=c.known==="adjacent"?val:(c.wanted==="adjacent"?"?":"adj"), hL=c.known==="hypotenuse"?val:(c.wanted==="hypotenuse"?"?":"hyp");
-  q.figure=u7FigTri(oL, aL, hL, ang+" deg");
+  q.figure=rightTriAngSVG(ang, oL, aL, hL, ang+"°");
   return q;
 }, ["Name the known and wanted sides relative to the marked angle first.", "Pick the ratio whose definition uses exactly those two sides."]);
 
@@ -760,7 +760,7 @@ E("u9-pk-unknown-angle", 9, ["5.2"], 2, "gen", function(){
     [ {t:d1+"°", fb:"That is 10 degrees too large: recheck the ratio before using the inverse key."},
       {t:d2+"°", fb:"That is off the computed value of about "+fmtF(angDeg,1)+" degrees: recheck which sides form the ratio."},
       {t:comp+"°", fb:"That is the other acute angle of the triangle (90 minus the answer), not the angle at the marked vertex."} ], sol, {mode:mode, correct:correct});
-  q.figure=u7FigTri(oL, aL, hL, "?");
+  q.figure=rightTriAngSVG(angDeg, oL, aL, hL, "?");
   return q;
 }, ["An unknown angle calls for the inverse of the ratio formed by the two known sides.", "Form the ratio from the known sides first, then apply the matching inverse ratio."]);
 

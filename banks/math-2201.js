@@ -10660,14 +10660,14 @@ E("u8-co-interior",8,["5.8"],1,"gen",function(){
     "Two parallel lines are cut by a transversal. A co-interior angle measures \\("+a+"^\\circ\\). What is the measure of the co-interior angle on the same side of the transversal, in degrees?",
     "Two parallel rails are cut by a straight crossing path. On the same side of the path, one co-interior angle measures \\("+a+"^\\circ\\). What is the measure of the other co-interior angle on that side, in degrees?"]);
   var q = numq(frame,b,0.011,"Co-interior angles between parallel lines are supplementary: \\(180 - "+a+" = \\)<b>\\("+b+"^\\circ\\)</b>.",{a:a});
-  q.figure = transversalSVG("TR", a+"°", "BR", "?");
+  q.figure = transversalSVG("TR", a+"°", "BR", "?", {angle:a, parallel:true});
   return q;
 });
 E("u8-alternate-algebra",8,["5.8"],2,"gen",function(){
   var x=ri(8,20);var a=3,b=ri(1,15);var val=a*x+b;
   var q = numq("Two parallel lines are cut by a transversal. Alternate interior angles measure \\(("+a+"x + "+b+")^\\circ\\) and \\("+val+"^\\circ\\). Find \\(x\\).",
     x,0.011,"Alternate interior angles between parallel lines are equal: \\[\\begin{aligned} "+a+"x + "+b+" &= "+val+" \\\\ "+a+"x &= "+(val-b)+" \\\\ x &= "+x+" \\end{aligned}\\]",{x:x});
-  q.figure = transversalSVG("TR", "("+a+"x + "+b+")°", "BL", val+"°");
+  q.figure = transversalSVG("TR", "("+a+"x + "+b+")°", "BL", val+"°", {angle:val, parallel:true});
   return q;
 });
 E("u8-polygon-sum",8,["5.5"],1,"gen",function(){
@@ -11165,7 +11165,7 @@ E("u8-pk-transversal-measure", 8, ["5.8"], 2, "gen", function () {
     ans, 0.011,
     why + " " + calc,
     { mode: "pk-transversal-measure", rel: pr[2], g: g });
-  q.figure = transversalSVG(pr[0], g + "°", pr[1], "?");
+  q.figure = transversalSVG(pr[0], g + "°", pr[1], "?", {angle:g, parallel:true});
   return q;
 });
 E("u8-pk-parallel-decision", 8, ["5.9"], 2, "gen", function () {
@@ -11187,7 +11187,7 @@ E("u8-pk-parallel-decision", 8, ["5.9"], 2, "gen", function () {
       keyA, disA,
       "Same-side interior angles are supplementary exactly when the lines are parallel. Here the marked angles are " + g + " degrees and " + h + " degrees, and " + g + " + " + h + " = " + (g + h) + " degrees. " + (parallel ? "That is 180 degrees, so <b>yes, the lines are parallel</b>." : "That is not 180 degrees, so <b>no, the lines are not parallel</b>."),
       { mode: "pk-parallel-sameside", parallel: parallel });
-    qA.figure = transversalSVG("TR", g + "°", "BR", h + "°");
+    qA.figure = transversalSVG("TR", g + "°", "BR", h + "°", {angle:g, angle2:h});
     return qA;
   }
   var h2 = parallel ? g : Math.min(160, Math.max(30, g + pick([-20, -10, 10, 20])));
@@ -11205,7 +11205,7 @@ E("u8-pk-parallel-decision", 8, ["5.9"], 2, "gen", function () {
     keyB, disB,
     "Alternate interior angles are equal exactly when the lines are parallel. Here the marked angles are " + g + " degrees and " + h2 + " degrees. " + (parallel ? "They are equal, so <b>yes, the lines are parallel</b>." : "They are not equal, so <b>no, the lines are not parallel</b>."),
     { mode: "pk-parallel-alt", parallel: parallel });
-  qB.figure = transversalSVG("TR", g + "°", "BL", h2 + "°");
+  qB.figure = transversalSVG("TR", g + "°", "BL", h2 + "°", {angle:g, angle2:h2});
   return qB;
 });
 E("u8-pk-transversal-pairs", 8, ["5.1"], 1, "var", varset([
@@ -11214,7 +11214,7 @@ E("u8-pk-transversal-pairs", 8, ["5.1"], 1, "var", varset([
       "Alternate interior angles", ["Same-side interior angles", "A linear pair", "Vertical angles"],
       "The two shaded angles are inside the strip between the parallel lines, on opposite sides of the transversal. The relationship is <b>alternate interior angles</b>.",
       { mode: "pk-transversal-pair", pair: "TR-BL" });
-    q.figure = transversalSVG("TR", "", "BL", "");
+    q.figure = transversalSVG("TR", "", "BL", "", {parallel:true});
     return q;
   },
   function () {
@@ -11222,7 +11222,7 @@ E("u8-pk-transversal-pairs", 8, ["5.1"], 1, "var", varset([
       "Alternate interior angles", ["Same-side interior angles", "A linear pair", "Vertical angles"],
       "The two shaded angles are inside the strip between the parallel lines, on opposite sides of the transversal. The relationship is <b>alternate interior angles</b>.",
       { mode: "pk-transversal-pair", pair: "TL-BR" });
-    q.figure = transversalSVG("TL", "", "BR", "");
+    q.figure = transversalSVG("TL", "", "BR", "", {parallel:true});
     return q;
   },
   function () {
@@ -11230,7 +11230,7 @@ E("u8-pk-transversal-pairs", 8, ["5.1"], 1, "var", varset([
       "Same-side interior angles", ["Alternate interior angles", "A linear pair", "Vertical angles"],
       "The two shaded angles are inside the strip between the parallel lines, on the same side of the transversal. The relationship is <b>same-side interior angles</b>.",
       { mode: "pk-transversal-pair", pair: "TR-BR" });
-    q.figure = transversalSVG("TR", "", "BR", "");
+    q.figure = transversalSVG("TR", "", "BR", "", {parallel:true});
     return q;
   },
   function () {
@@ -11238,7 +11238,7 @@ E("u8-pk-transversal-pairs", 8, ["5.1"], 1, "var", varset([
       "Same-side interior angles", ["Alternate interior angles", "A linear pair", "Vertical angles"],
       "The two shaded angles are inside the strip between the parallel lines, on the same side of the transversal. The relationship is <b>same-side interior angles</b>.",
       { mode: "pk-transversal-pair", pair: "TL-BL" });
-    q.figure = transversalSVG("TL", "", "BL", "");
+    q.figure = transversalSVG("TL", "", "BL", "", {parallel:true});
     return q;
   },
   function () {
@@ -11246,7 +11246,7 @@ E("u8-pk-transversal-pairs", 8, ["5.1"], 1, "var", varset([
       "A linear pair", ["Alternate interior angles", "Same-side interior angles", "Vertical angles"],
       "The two shaded angles sit side by side on the same straight line at one intersection. The relationship is <b>a linear pair</b>.",
       { mode: "pk-transversal-pair", pair: "TR-TL" });
-    q.figure = transversalSVG("TR", "", "TL", "");
+    q.figure = transversalSVG("TR", "", "TL", "", {parallel:true});
     return q;
   },
   function () {
@@ -11254,7 +11254,7 @@ E("u8-pk-transversal-pairs", 8, ["5.1"], 1, "var", varset([
       "A linear pair", ["Alternate interior angles", "Same-side interior angles", "Vertical angles"],
       "The two shaded angles sit side by side on the same straight line at one intersection. The relationship is <b>a linear pair</b>.",
       { mode: "pk-transversal-pair", pair: "BR-BL" });
-    q.figure = transversalSVG("BR", "", "BL", "");
+    q.figure = transversalSVG("BR", "", "BL", "", {parallel:true});
     return q;
   }
 ]));
@@ -11301,7 +11301,7 @@ E("u8-add-parallel-decision",8,["5.9"],2,"gen",function(){
     sol="Co-interior angles between parallel lines are supplementary, so they must add to 180 degrees. Here \\("+x+" + "+y+" = "+(x+y)+"\\). "+(parallel?"That is 180 degrees, so <b>yes, the lines are parallel</b>.":"That is not 180 degrees, so <b>no, the lines are not parallel</b>.");
     q=mcq("Two lines are cut by a transversal. The co-interior angles on the same side of the transversal measure \\("+x+"^\\circ\\) and \\("+y+"^\\circ\\). Are the lines parallel?",
       key,ds,sol,{mode:mode,parallel:parallel,x:x,y:y});
-    q.figure=transversalSVG("TR",x+"°","BR",y+"°");
+    q.figure=transversalSVG("TR",x+"°","BR",y+"°",{angle:x, angle2:y});
     return q;
   }
   x=ri(80,150);
@@ -11320,7 +11320,7 @@ E("u8-add-parallel-decision",8,["5.9"],2,"gen",function(){
   sol="Alternate interior angles between parallel lines are equal. Here the angles measure \\("+x+"^\\circ\\) and \\("+y+"^\\circ\\). "+(parallel?"They are equal, so <b>yes, the lines are parallel</b>.":"They are not equal, so <b>no, the lines are not parallel</b>.");
   q=mcq("Two lines are cut by a transversal. The alternate interior angles measure \\("+x+"^\\circ\\) and \\("+y+"^\\circ\\). Are the lines parallel?",
     key,ds,sol,{mode:mode,parallel:parallel,x:x,y:y});
-  q.figure=transversalSVG("TR",x+"°","BL",y+"°");
+  q.figure=transversalSVG("TR",x+"°","BL",y+"°",{angle:x, angle2:y});
   return q;
 });
 /* ============ Class A completion build (November 22, 2026) ============
@@ -12858,7 +12858,7 @@ E("u8-corresponding-algebra",8,["5.8"],2,"gen",function(){
     V,0.011,
     "Corresponding angles between parallel lines are equal: \\("+exprT(a,b)+" = "+exprT(c2,d)+"\\). Solving gives \\(x = "+x0+"\\). Substituting back: \\("+a+" \\times "+x0+(b>0?" + "+b:" - "+(-b))+" = \\)<b>\\("+V+"^\\circ\\)</b> (the other expression gives the same value, as it must).",
     {a:a,b:b,c:c2,d:d,x0:x0,V:V});
-  q.figure=transversalSVG("TR","("+expr(a,b)+")°","BR","?");
+  q.figure=transversalSVG("TR","("+expr(a,b)+")°","bottomBelowRight","("+expr(c2,d)+")°",{angle:V, parallel:true});
   return q;
 });
 // Level 3 audit Nov 29, 2026: retagged 3 to 2. A taught matching routine over three givens; care, not path-finding.
@@ -13204,7 +13204,7 @@ E("u8-cointerior-algebra",8,["5.8"],2,"gen",function(){
     ans,0.011,
     "Co-interior angles between parallel lines are supplementary: \\(("+exprT(a,b)+") + ("+exprT(c2,d)+") = 180\\). Solving gives \\(x = "+x0+"\\). The first angle is \\("+a+" \\times "+x0+(b>0?" + "+b:" - "+(-b))+" = "+V1+"^\\circ\\) and the second is \\("+V2+"^\\circ\\), so the angle asked for is <b>\\("+ans+"^\\circ\\)</b>.",
     {a:a,b:b,c:c2,d:d,x0:x0,V1:V1,V2:V2,mode:mode,ans:ans});
-  q.figure=transversalSVG("TR","("+expr(a,b)+")°","BR","?");
+  q.figure=transversalSVG("TR","("+expr(a,b)+")°","BR","("+expr(c2,d)+")°",{angle:V1, parallel:true});
   return q;
 });
 E("u8-congruence-perimeter",8,["5.6"],2,"gen",function(){

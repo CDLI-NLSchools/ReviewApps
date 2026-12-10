@@ -66,40 +66,7 @@
 function u7Ang(){ return pick([26,28,30,32,35,38,40,42,48,50,55,58,60,62,65]); }
 function u7Rad(d){ return d*Math.PI/180; }
 function u7Triple(){ var m=ri(2,6); var n=ri(1,m-1); var a=m*m-n*n; var b=2*m*n; var c=m*m+n*n; if(Math.random()<0.5){ var t=a; a=b; b=t; } return [a,b,c]; }
-function u7FigTri(oL,aL,hL,angL){
-  var s='<svg viewBox="0 0 280 200" width="280" height="200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Right triangle diagram">';
-  s+='<polygon points="55,50 55,165 245,165" fill="'+FIG_SHADE+'" fill-opacity="0.30" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  s+='<path d="M 67 165 L 67 153 L 55 153" fill="none" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-  s+='<path d="M 219 165 A 26 26 0 0 1 228 154" fill="none" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-  s+=figText(24,108,oL,13); s+=figText(150,185,aL,13); s+=figText(163,92,hL,13); s+=figText(200,150,angL,13);
-  return s+'</svg>';
-}
-function u7FigPair(w1,h1,t1,w2,h2,t2){
-  var u1=88/Math.max(w1,h1), u2=88/Math.max(w2,h2);
-  var s='<svg viewBox="0 0 300 180" width="300" height="180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two rectangles diagram">';
-  s+='<rect x="30" y="'+fmt(135-h1*u1,1)+'" width="'+fmt(w1*u1,1)+'" height="'+fmt(h1*u1,1)+'" fill="'+FIG_SHADE+'" fill-opacity="0.30" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  s+='<rect x="175" y="'+fmt(135-h2*u2,1)+'" width="'+fmt(w2*u2,1)+'" height="'+fmt(h2*u2,1)+'" fill="'+FIG_SHADE+'" fill-opacity="0.30" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  s+=figText(30+w1*u1/2,155,t1,12); s+=figText(175+w2*u2/2,155,t2,12);
-  return s+'</svg>';
-}
 
-function u7FigTriPair(t1,t2){
-  function draw(t,x0){
-    var s=Math.min(112/Math.max(t.a,1),118/Math.max(t.o,1));
-    var bx=x0, by=172, tx=x0, ty=by-t.o*s, rx=x0+t.a*s;
-    var out='<polygon points="'+fmt(tx,1)+','+fmt(ty,1)+' '+fmt(bx,1)+','+by+' '+fmt(rx,1)+','+by+'" fill="'+FIG_SHADE+'" fill-opacity="0.30" stroke="'+FIG_INK+'" stroke-width="2"/>';
-    out+='<path d="M '+(bx+13)+' '+by+' L '+(bx+13)+' '+(by-13)+' L '+bx+' '+(by-13)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="1.5"/>';
-    if(t.oL) out+=figText(bx-15,(by+ty)/2,t.oL,12);
-    if(t.aL) out+=figText((bx+rx)/2,by+16,t.aL,12);
-    if(t.hL) out+=figText((tx+rx)/2+17,(ty+by)/2-4,t.hL,12);
-    if(t.angL) out+=figText(rx-24,by-12,t.angL,12);
-    if(t.tL) out+=figText(tx+17,ty+11,t.tL,12);
-    return out;
-  }
-  var s='<svg viewBox="0 0 320 205" width="320" height="205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two right triangles">';
-  s+=draw(t1,36); s+=draw(t2,186);
-  return s+'</svg>';
-}
 
 /* ---------------- Level 1 ---------------- */
 
@@ -122,7 +89,7 @@ E("u7-similar-check", 7, ["3.60","3.63"], 1, "gen", function(){
         {t:"Yes. Any two rectangles are similar because all their angles are right angles.", fb:"Equal angles are not enough: corresponding sides must also be in the same ratio, and here they are not."},
         {t:"No. Rectangle B is larger, so size alone rules out similarity.", fb:"The verdict is right but the reason is wrong: larger shapes can be similar. The side ratios are what fail here."} ], sol, {mode:"notsimilar"});
   }
-  q.figure=u7FigPair(w,h,"A: "+w+" by "+h, w2,h2,"B: "+w2+" by "+h2);
+  q.figure=rectanglePairSVG(w,h,"A: "+w+" by "+h, w2,h2,"B: "+w2+" by "+h2);
   return q;
 }, ["Similar shapes need equal corresponding angles and corresponding sides in the same ratio.", "Divide the width of B by the width of A, then do the same for the heights, and compare."]);
 
@@ -132,19 +99,19 @@ E("u7-shared-angle-similar", 7, ["3.61"], 1, "var", varset([
     [ {t:"Their hypotenuses must be exactly the same length in both triangles, or they cannot match.", fb:"Similar triangles can be different sizes: the hypotenuse does not need to match."},
       {t:"All right triangles are automatically similar to each other, no matter what their acute angles measure.", fb:"Two right triangles with different acute angles, such as 20 degrees and 50 degrees, are not similar."},
       {t:"Their corresponding sides must all be equal in length, side for side, top to bottom.", fb:"Equal sides would make them congruent, not just similar. Similarity needs equal angles and proportional sides."} ],
-    "Each triangle has a \\(90^\\circ\\) angle and the shared \\(35^\\circ\\) angle, so the third angle is \\(180 - 90 - 35 = 55^\\circ\\) in both. Matching angles mean the triangles are <b>similar</b>.", {v:1}); q.figure=u7FigTriPair({o:35,a:50,oL:"",aL:"",hL:"",angL:"35\u00B0",tL:"?"},{o:52,a:75,oL:"",aL:"",hL:"",angL:"35\u00B0",tL:"?"}); return q; },
+    "Each triangle has a \\(90^\\circ\\) angle and the shared \\(35^\\circ\\) angle, so the third angle is \\(180 - 90 - 35 = 55^\\circ\\) in both. Matching angles mean the triangles are <b>similar</b>.", {v:1}); q.figure=rightTriPairSVG({o:50*Math.tan(u7Rad(35)),a:50,oL:"",aL:"",hL:"",angL:"35\u00B0",tL:"?"},{o:75*Math.tan(u7Rad(35)),a:75,oL:"",aL:"",hL:"",angL:"35\u00B0",tL:"?"}); return q; },
   function(){ var q=mcq("Triangle P has angles \\(90^\\circ\\) and \\(40^\\circ\\). Triangle Q is a right triangle with an acute angle of \\(40^\\circ\\). Why are P and Q similar?",
     {t:"They share a right angle and a 40 degree angle, so all their angles match.", fb:"Correct: two matching angles are enough to show similarity."},
     [ {t:"They are similar because both are right triangles, and that is the only condition.", fb:"Being right triangles is not enough on its own: the shared 40 degree angle is also needed."},
       {t:"They are similar because their areas must be equal in both triangles.", fb:"Similar triangles can have very different areas when one is an enlargement of the other."},
       {t:"They are similar because each of them has exactly three sides and three angles.", fb:"Every triangle has three sides: similarity is about matching angles and proportional sides."} ],
-    "Both triangles have a \\(90^\\circ\\) angle and a \\(40^\\circ\\) angle, so the third angles also match. The triangles are <b>similar</b> by the angle-angle rule.", {v:2}); q.figure=u7FigTriPair({o:42,a:50,oL:"",aL:"",hL:"",angL:"40\u00B0",tL:"?"},{o:63,a:75,oL:"",aL:"",hL:"",angL:"40\u00B0",tL:"?"}); return q; },
+    "Both triangles have a \\(90^\\circ\\) angle and a \\(40^\\circ\\) angle, so the third angles also match. The triangles are <b>similar</b> by the angle-angle rule.", {v:2}); q.figure=rightTriPairSVG({o:50*Math.tan(u7Rad(40)),a:50,oL:"",aL:"",hL:"",angL:"40\u00B0",tL:"?"},{o:75*Math.tan(u7Rad(40)),a:75,oL:"",aL:"",hL:"",angL:"40\u00B0",tL:"?"}); return q; },
   function(){ var q=mcq("A small triangular ramp and a large triangular ramp are both right triangles, and each rises at an angle of \\(28^\\circ\\) to the ground. Which statement is true?",
     {t:"The ramps are similar because they share a right angle and the 28 degree angle.", fb:"Correct: shared right angle plus shared acute angle means all angles match."},
     [ {t:"The ramps cannot be similar because one ramp is much bigger than the other one.", fb:"An enlargement is similar to the original: size alone never rules out similarity."},
       {t:"The ramps are similar only if their hypotenuses are exactly equal.", fb:"Equal hypotenuses would be congruence. Similarity allows different sizes."},
       {t:"Nothing at all can be concluded, because only one angle is shared between them.", fb:"Two angles are shared: the right angle and the 28 degree angle. That is enough."} ],
-    "Both ramps have angles of \\(90^\\circ\\) and \\(28^\\circ\\), so their third angles are both \\(62^\\circ\\). The ramps are <b>similar</b>.", {v:3}); q.figure=u7FigTriPair({o:27,a:50,oL:"",aL:"",hL:"",angL:"28\u00B0",tL:"?"},{o:40,a:75,oL:"",aL:"",hL:"",angL:"28\u00B0",tL:"?"}); return q; },
+    "Both ramps have angles of \\(90^\\circ\\) and \\(28^\\circ\\), so their third angles are both \\(62^\\circ\\). The ramps are <b>similar</b>.", {v:3}); q.figure=rightTriPairSVG({o:50*Math.tan(u7Rad(28)),a:50,oL:"",aL:"",hL:"",angL:"28\u00B0",tL:"?"},{o:75*Math.tan(u7Rad(28)),a:75,oL:"",aL:"",hL:"",angL:"28\u00B0",tL:"?"}); return q; },
   function(){ return mcq("Which pair of triangles must be similar?",
     {t:"Two right triangles that share an acute angle of 52 degrees.", fb:"Correct: right angle plus shared acute angle gives matching angles in both."},
     [ {t:"Two right triangles, one at 30 degrees and one at 45 degrees.", fb:"Their acute angles differ, so their angle sets do not match."},
@@ -156,7 +123,7 @@ E("u7-shared-angle-similar", 7, ["3.61"], 1, "var", varset([
     [ {t:"63 degrees in each, so the two triangles are congruent to each other in every way.", fb:"The third angle is 180 - 90 - 63 = 27 degrees, not 63, and similarity does not need equal size."},
       {t:"117 degrees in each, so the two triangles are similar to each other.", fb:"Angles in a triangle sum to 180 degrees: 90 + 63 + 117 would be far too much."},
       {t:"It cannot be found from the angles without knowing the side lengths as well.", fb:"Side lengths are not needed: the angle sum of a triangle gives the third angle directly."} ],
-    "\\[ 180 - 90 - 63 = 27 \\] The third angle is \\(27^\\circ\\) in each triangle, so the angle sets match and the triangles are <b>similar</b>.", {v:5}); q.figure=u7FigTriPair({o:98,a:50,oL:"",aL:"",hL:"",angL:"63\u00B0",tL:"?"},{o:118,a:60,oL:"",aL:"",hL:"",angL:"63\u00B0",tL:"?"}); return q; }
+    "\\[ 180 - 90 - 63 = 27 \\] The third angle is \\(27^\\circ\\) in each triangle, so the angle sets match and the triangles are <b>similar</b>.", {v:5}); q.figure=rightTriPairSVG({o:50*Math.tan(u7Rad(63)),a:50,oL:"",aL:"",hL:"",angL:"63\u00B0",tL:"?"},{o:60*Math.tan(u7Rad(63)),a:60,oL:"",aL:"",hL:"",angL:"63\u00B0",tL:"?"}); return q; }
 ]), ["Matching angles are the key to similarity.", "List the angles of each triangle: both have a right angle and the shared acute angle."]);
 
 E("u7-tangent-ratio-constant", 7, ["5.1","3.61"], 1, "gen", function(){
@@ -170,7 +137,7 @@ E("u7-tangent-ratio-constant", 7, ["5.1","3.61"], 1, "gen", function(){
     [ {t:fmtF(a/o,2), fb:"That is adjacent / opposite, the ratio turned upside down."},
       {t:fmtF(o/hyp,2), fb:"That is opposite / hypotenuse, which is the sine ratio, not the ratio asked for."},
       {t:fmtF(a/hyp,2), fb:"That is adjacent / hypotenuse, which is the cosine ratio, not opposite / adjacent."} ], sol, {o:o,a:a,k:k});
-  q.figure=u7FigTri(o+" cm", a+" cm", "hypotenuse", "A");
+  q.figure=rightTriSVG(o, a, o+" cm", a+" cm", "hypotenuse", "A");
   return q;
 }, ["The tangent ratio compares the opposite side to the adjacent side for the marked angle.", "Work out opposite divided by adjacent for the smaller triangle first."]);
 
@@ -182,7 +149,7 @@ E("u7-sine-ratio-constant", 7, ["5.2"], 1, "gen", function(){
     [ {t:fmtF(h/o,2), fb:"That is hypotenuse / opposite, the ratio turned upside down. A sine value cannot be greater than 1."},
       {t:fmtF(a/h,2), fb:"That is adjacent / hypotenuse, which is the cosine ratio, not opposite / hypotenuse."},
       {t:fmtF(o/a,2), fb:"That is opposite / adjacent, which is the tangent ratio, not opposite / hypotenuse."} ], sol, {o:o,h:h,k:k});
-  q.figure=u7FigTriPair({o:o,a:a,oL:o+" cm",aL:"",hL:h+" cm",angL:"A"},{o:o2,a:a*k,oL:o2+" cm",aL:"",hL:h2+" cm",angL:"A"});
+  q.figure=rightTriPairSVG({o:o,a:a,oL:o+" cm",aL:"",hL:h+" cm",angL:"A"},{o:o2,a:a*k,oL:o2+" cm",aL:"",hL:h2+" cm",angL:"A"});
   return q;
 }, ["The sine ratio compares the opposite side to the hypotenuse for the marked angle.", "Work out opposite divided by hypotenuse for the smaller triangle first."]);
 
@@ -194,7 +161,7 @@ E("u7-cosine-ratio-constant", 7, ["5.3"], 1, "gen", function(){
     [ {t:fmtF(h/a,2), fb:"That is hypotenuse / adjacent, the ratio turned upside down. A cosine value cannot be greater than 1."},
       {t:fmtF(o/h,2), fb:"That is opposite / hypotenuse, which is the sine ratio, not adjacent / hypotenuse."},
       {t:fmtF(a/o,2), fb:"That is adjacent / opposite, which is not one of the three primary ratios for this pairing."} ], sol, {a:a,h:h,k:k});
-  q.figure=u7FigTriPair({o:o,a:a,oL:"",aL:a+" cm",hL:h+" cm",angL:"A"},{o:o*k,a:a2,oL:"",aL:a2+" cm",hL:h2+" cm",angL:"A"});
+  q.figure=rightTriPairSVG({o:o,a:a,oL:"",aL:a+" cm",hL:h+" cm",angL:"A"},{o:o*k,a:a2,oL:"",aL:a2+" cm",hL:h2+" cm",angL:"A"});
   return q;
 }, ["The cosine ratio compares the adjacent side to the hypotenuse for the marked angle.", "Work out adjacent divided by hypotenuse for the smaller triangle first."]);
 
@@ -218,7 +185,7 @@ E("u7-choose-ratio", 7, ["5.5","2.3"], 1, "gen", function(){
   var q=mcq(prompt, {t:defs[c.ratio], fb:"Correct: the "+c.ratio+" ratio is the one built from the "+c.known+" and "+c.wanted+" sides."}, distract, sol, {ratio:c.ratio, ang:ang});
   var lab={ opposite:"opp", adjacent:"adj", hypotenuse:"hyp" };
   var oL=c.known==="opposite"?val:(c.wanted==="opposite"?"?":"opp"), aL=c.known==="adjacent"?val:(c.wanted==="adjacent"?"?":"adj"), hL=c.known==="hypotenuse"?val:(c.wanted==="hypotenuse"?"?":"hyp");
-  q.figure=u7FigTri(oL, aL, hL, ang+" deg");
+  q.figure=rightTriAngSVG(ang, oL, aL, hL, ang+"°");
   return q;
 }, ["Name the known and wanted sides relative to the marked angle first.", "Pick the ratio whose definition uses exactly those two sides."]);
 
@@ -232,7 +199,7 @@ E("u7-why-not-similar", 7, ["3.63","3.60"], 2, "gen", function(){
     [ {t:"They are similar, because all the angles in both rectangles are right angles, and the two shapes match in form.", fb:"Equal angles alone do not settle it: the corresponding side ratios also have to match, and they do not."},
       {t:"They are not similar simply because rectangle B is bigger than rectangle A in both directions.", fb:"Bigger shapes can still be similar: an enlargement keeps the same ratios. The problem here is the mismatched ratios."},
       {t:"They are similar, because both shapes are rectangles with four sides and four right angles.", fb:"Having the same type of shape is not enough: corresponding sides must be proportional."} ], sol, {w:w,h:h,k:k});
-  q.figure=u7FigPair(w,h,"A: "+w+" by "+h, w2,h2,"B: "+w2+" by "+h2);
+  q.figure=rectanglePairSVG(w,h,"A: "+w+" by "+h, w2,h2,"B: "+w2+" by "+h2);
   return q;
 }, ["Check each pair of corresponding sides separately.", "Divide B's width by A's width, then B's height by A's height, and compare the two ratios."]);
 
@@ -244,7 +211,7 @@ E("u7-corresponding-sides", 7, ["3.62"], 2, "gen", function(){
   var opts=[ {t:fmtF(fromB?k:1/k,2), fb:"That is the scale factor in the opposite direction."},
              {t:String(b1-a1), fb:"That is the difference between the sides. A scale factor is a ratio, found by dividing, not subtracting."},
              {t:fmtF(k+0.5,2), fb:"Check the division: "+b1+" divided by "+a1+" is "+k+", not "+fmtF(k+0.5,2)+"."} ];
-  var _bo0=balOpts({t:fmtF(ans,2), fb:"Correct: corresponding sides of similar polygons are all in the one ratio."}, opts); var q=mcq(prompt, _bo0[0], _bo0[1], sol, {k:k, fromB:fromB}); q.figure=u7FigPair(a1,a2,"A: "+a1+" and "+a2, b1,b2,"B: "+b1+" and "+b2); return q;
+  var _bo0=balOpts({t:fmtF(ans,2), fb:"Correct: corresponding sides of similar polygons are all in the one ratio."}, opts); var q=mcq(prompt, _bo0[0], _bo0[1], sol, {k:k, fromB:fromB}); q.figure=rectanglePairSVG(a1,a2,"A: "+a1+" and "+a2, b1,b2,"B: "+b1+" and "+b2); return q;
 }, ["Corresponding sides of similar polygons are all in the same ratio.", "Divide a B side by its matching A side, then check the direction the question asks for."]);
 
 E("u7-similar-missing-side-mc", 7, ["3.64"], 2, "gen", function(){
@@ -255,7 +222,7 @@ E("u7-similar-missing-side-mc", 7, ["3.64"], 2, "gen", function(){
   var _bo0=balOpts({t:String(x), fb:"Correct: scale factor "+k+" applied to "+s+" gives "+x+"."}, [ {t:String(s+(b-a)), fb:"That adds the difference of the known pair. Similarity scales by multiplying, not by adding."},
       {t:fmtF(s/k,2), fb:"That divides by the scale factor, which is the direction for going from large back to small."},
       {t:String(s+k), fb:"That adds the scale factor to the side. The scale factor multiplies the side instead."} ]); var q=mcq(prompt, _bo0[0], _bo0[1], sol, {k:k,s:s});
-  q.figure=u7FigPair(a,s,"small: "+a+" and "+s, b,x,"large: "+b+" and ?");
+  q.figure=rectanglePairSVG(a,s,"small: "+a+" and "+s, b,x,"large: "+b+" and ?");
   return q;
 }, ["Find the scale factor from the pair of sides you know first.", "Divide the large known side by the small known side, then multiply the other small side by that factor."]);
 
@@ -269,7 +236,7 @@ E("u7-draw-similar-image", 7, ["3.65","3.62"], 2, "gen", function(){
     [ {t:fmt(w+k)+" cm by "+fmt(h+k)+" cm", fb:"That adds the scale factor to each side. Scaling means multiplying each side."},
       {t:fmt(kw)+" cm by "+fmt(h)+" cm", fb:"Only the width was scaled there. Every side must be multiplied by the scale factor."},
       {t:fmt(w/k)+" cm by "+fmt(h/k)+" cm", fb:"That scales in the wrong direction: it uses division by "+fmt(k)+" instead of multiplication."} ], sol, {k:k,w:w,h:h});
-  q.figure=u7FigPair(w,h,"original: "+w+" by "+h, kw,kh,"drawing: ? by ?");
+  q.figure=rectanglePairSVG(w,h,"original: "+w+" by "+h, kw,kh,"drawing: ? by ?");
   return q;
 }, ["A similar drawing scales every side by the same factor.", "Multiply the width by the scale factor, then multiply the height by the same factor."]);
 
@@ -359,7 +326,7 @@ E("u7-trig-error-spot", 7, ["2.5","5.5"], 2, "gen", function(){
     [ {t:fmtF(wrong,2), fb:"That is the student's value: it uses sine, which pairs the opposite side with the hypotenuse, not with the adjacent side."},
       {t:fmtF(adj/Math.tan(u7Rad(ang)),2), fb:"That divides by the tangent. The height is adjacent multiplied by tan(angle)."},
       {t:fmtF(adj*Math.cos(u7Rad(ang)),2), fb:"That uses cosine, which pairs the adjacent side with the hypotenuse. The wanted side is the opposite side."} ], sol, {ang:ang, adj:adj});
-  q.figure=u7FigTri("?", adj+" m", "wire", ang+"\u00B0");
+  q.figure=rightTriAngSVG(ang, "?", adj+" m", "wire", ang+"\u00B0");
   return q;
 }, ["Name the known and wanted sides relative to the angle before choosing a ratio.", "Adjacent and opposite are the tangent pair: height = adjacent x tan(angle)."]);
 
@@ -380,7 +347,7 @@ E("u7-equivalent-forms", 7, ["2.6","5.1"], 2, "gen", function(){
     var q=mcq(prompt1, {t:fmtF(opp,2), fb:"Correct: height = hypotenuse x sin(angle)."},
       [ {t:fmtF(H/sv,2), fb:"That divides by sine, which would give a height longer than the ladder itself."},
         {t:fmtF(H*Math.cos(u7Rad(ang)),2), fb:"That is the distance along the ground (adjacent side), found with cosine, not the height."},
-        {t:fmtF(H*Math.tan(u7Rad(ang)),2), fb:"That uses tangent with the hypotenuse. Tangent pairs the two legs, not the hypotenuse."} ], sol1, {mode:mode}); q.figure=u7FigTri("?", "", H+" m", ang+"\u00B0"); return q;
+        {t:fmtF(H*Math.tan(u7Rad(ang)),2), fb:"That uses tangent with the hypotenuse. Tangent pairs the two legs, not the hypotenuse."} ], sol1, {mode:mode}); q.figure=rightTriAngSVG(ang, "?", "", H+" m", ang+"\u00B0"); return q;
   } else if(mode===2){
     var ang2=u7Ang(), O=ri(5,30), sv2=Math.sin(u7Rad(ang2)), H2=O/sv2;
     var prompt2="Rearranging \\(\\sin A = "+FR("opposite","hypotenuse")+"\\) gives \\(\\text{hyp} = \\text{opp} \\div \\sin A\\). A roof slope rises "+O+" m vertically and the slope angle is \\("+ang2+"^\\circ\\). What is the slope length, in metres, to two decimal places?";
@@ -388,7 +355,7 @@ E("u7-equivalent-forms", 7, ["2.6","5.1"], 2, "gen", function(){
     var q=mcq(prompt2, {t:fmtF(H2,2), fb:"Correct: hypotenuse = opposite / sin(angle)."},
       [ {t:fmtF(O*sv2,2), fb:"That multiplies instead of dividing, and gives a slope shorter than its own vertical rise, which is impossible."},
         {t:fmtF(O/Math.cos(u7Rad(ang2)),2), fb:"That divides by cosine. The rearranged sine form divides by sin(angle)."},
-        {t:fmtF(O*Math.tan(u7Rad(ang2)),2), fb:"That is the horizontal run found with tangent, not the slope length."} ], sol2, {mode:mode}); q.figure=u7FigTri(O+" m", "", "?", ang2+"\u00B0"); return q;
+        {t:fmtF(O*Math.tan(u7Rad(ang2)),2), fb:"That is the horizontal run found with tangent, not the slope length."} ], sol2, {mode:mode}); q.figure=rightTriAngSVG(ang2, O+" m", "", "?", ang2+"\u00B0"); return q;
   }
   var ang3=u7Ang(), H3=ri(10,40), cv=Math.cos(u7Rad(ang3)), adj3=H3*cv;
   var prompt3="The formula \\(\\text{adj} = \\text{hyp} \\times \\cos A\\) is another form of \\(\\cos A = "+FR("adjacent","hypotenuse")+"\\). A ramp is "+H3+" m long at \\("+ang3+"^\\circ\\) to the ground. How far, in metres, does it reach horizontally, to two decimal places?";
@@ -396,7 +363,7 @@ E("u7-equivalent-forms", 7, ["2.6","5.1"], 2, "gen", function(){
   var q=mcq(prompt3, {t:fmtF(adj3,2), fb:"Correct: adjacent = hypotenuse x cos(angle)."},
     [ {t:fmtF(H3/cv,2), fb:"That divides by cosine, giving a reach longer than the ramp itself."},
       {t:fmtF(H3*Math.sin(u7Rad(ang3)),2), fb:"That is the height of the ramp (opposite side), found with sine, not the horizontal reach."},
-      {t:fmtF(H3*Math.tan(u7Rad(ang3)),2), fb:"That uses tangent with the hypotenuse. Tangent pairs the two legs."} ], sol3, {mode:mode}); q.figure=u7FigTri("", "?", H3+" m", ang3+"\u00B0"); return q;
+      {t:fmtF(H3*Math.tan(u7Rad(ang3)),2), fb:"That uses tangent with the hypotenuse. Tangent pairs the two legs."} ], sol3, {mode:mode}); q.figure=rightTriAngSVG(ang3, "", "?", H3+" m", ang3+"\u00B0"); return q;
 }, ["Equivalent forms come from rearranging the same ratio: check which side is being isolated.", "Start from the ratio definition and follow the algebra: multiply or divide both sides to isolate the wanted side."]);
 
 E("u7-trig-in-trades", 7, ["2.2","5.4"], 2, "var", varset([
@@ -405,31 +372,31 @@ E("u7-trig-in-trades", 7, ["2.2","5.4"], 2, "var", varset([
     [ {t:"Sine: the roofer divides the rise by the run to get the pitch angle of the slope.", fb:"Sine pairs the rise with the slope length (hypotenuse), not with the run."},
       {t:"Cosine: the roofer adds the rise and the run to get the pitch angle of the slope.", fb:"Cosine is a ratio, not a sum, and it pairs the run with the slope length."},
       {t:"Pythagoras: the roofer squares the rise to get the pitch angle of the roof slope.", fb:"Squaring the rise gives a side length calculation, not an angle from rise and run."} ],
-    "Pitch is rise over run, the opposite over the adjacent side, so the roofer uses the <b>tangent ratio</b> to find or check the slope angle.", {v:1}); q.figure=u7FigTri("1.8 m", "6 m", "", "?"); return q; },
+    "Pitch is rise over run, the opposite over the adjacent side, so the roofer uses the <b>tangent ratio</b> to find or check the slope angle.", {v:1}); q.figure=rightTriSVG(1.8, 6, "1.8 m", "6 m", "", "?"); return q; },
   function(){ var q=mcq("A ramp builder needs a ramp at \\(8^\\circ\\) that rises 0.9 m. Which calculation gives the length of the ramp surface?",
     {t:"Ramp length = 0.9 / sin(8 degrees), using the sine ratio with the rise as the opposite side.", fb:"Correct: the ramp surface is the hypotenuse, and hypotenuse = opposite / sin(angle)."},
     [ {t:"Ramp length = 0.9 x sin(8 degrees), using the sine ratio with the rise as the opposite side, as drawn.", fb:"That would make the ramp shorter than its own rise, which is impossible for a hypotenuse."},
       {t:"Ramp length = 0.9 / tan(8 degrees), using the tangent ratio with the rise as the opposite side.", fb:"That gives the horizontal run of the ramp, not the surface length."},
       {t:"Ramp length = 0.9 + 8, adding the rise in metres and the angle in degrees together.", fb:"Adding a length and an angle mixes units and uses no ratio at all."} ],
-    "The rise is opposite the \\(8^\\circ\\) angle and the ramp surface is the hypotenuse, so \\(\\text{length} = 0.9 \\div \\sin(8^\\circ)\\), from the <b>sine ratio</b>.", {v:2}); q.figure=u7FigTri("0.9 m", "", "?", "8\u00B0"); return q; },
+    "The rise is opposite the \\(8^\\circ\\) angle and the ramp surface is the hypotenuse, so \\(\\text{length} = 0.9 \\div \\sin(8^\\circ)\\), from the <b>sine ratio</b>.", {v:2}); q.figure=rightTriAngSVG(8, "0.9 m", "", "?", "8\u00B0"); return q; },
   function(){ var q=mcq("A surveyor stands 40 m from a marker on the far side of a river and measures an angle along the bank. Which ratio lets the surveyor calculate the river's width without crossing it?",
     {t:"Tangent, because the width and the bank distance are the two legs of a right triangle.", fb:"Correct: opposite and adjacent are the tangent pair, so the width comes from the angle and the bank distance."},
     [ {t:"Sine, because the width is opposite the hypotenuse of the right triangle formed by the banks.", fb:"The width is a leg here, not opposite a hypotenuse pairing: sine needs the hypotenuse as one side."},
       {t:"Cosine, because the width is adjacent to the hypotenuse of the triangle.", fb:"Cosine needs the hypotenuse, which is the slanted sight line, not one of the two legs in this setup."},
       {t:"No ratio works here: the surveyor has to go out and measure the width directly.", fb:"This is exactly indirect measurement: the tangent ratio gives the width from the near bank."} ],
-    "The river width and the distance along the bank are the two legs, so the <b>tangent ratio</b> gives the width indirectly.", {v:3}); q.figure=u7FigTri("?", "40 m", "sight line", ""); return q; },
+    "The river width and the distance along the bank are the two legs, so the <b>tangent ratio</b> gives the width indirectly.", {v:3}); q.figure=rightTriSVG(115, 190, "?", "40 m", "sight line", "") /* schematic: no dealt angle in this variant */; return q; },
   function(){ var q=mcq("A carpenter cuts a stair stringer (the slanted board) for stairs that run 3.6 m horizontally with a stringer angle of \\(33^\\circ\\). Which calculation gives the stringer length?",
     {t:"Stringer = 3.6 / cos(33 degrees), using the cosine ratio with the run as the adjacent side.", fb:"Correct: hypotenuse = adjacent / cos(angle)."},
     [ {t:"Stringer = 3.6 x cos(33 degrees), using the cosine ratio with the run as the adjacent side itself.", fb:"That would give a stringer shorter than the horizontal run, impossible for the slanted side."},
       {t:"Stringer = 3.6 / sin(33 degrees), using the sine ratio with the run as the adjacent side.", fb:"Sine would need the vertical rise as the known side, not the horizontal run."},
       {t:"Stringer = 3.6 x tan(33 degrees), using the tangent ratio with the run as one side.", fb:"That gives the total rise of the stairs, not the stringer length."} ],
-    "The run is adjacent to the angle and the stringer is the hypotenuse, so \\(\\text{stringer} = 3.6 \\div \\cos(33^\\circ)\\) from the <b>cosine ratio</b>.", {v:4}); q.figure=u7FigTri("", "3.6 m", "?", "33\u00B0"); return q; },
+    "The run is adjacent to the angle and the stringer is the hypotenuse, so \\(\\text{stringer} = 3.6 \\div \\cos(33^\\circ)\\) from the <b>cosine ratio</b>.", {v:4}); q.figure=rightTriAngSVG(33, "", "3.6 m", "?", "33\u00B0"); return q; },
   function(){ var q=mcq("An electrician leans a ladder against a building. Safety rules set the angle between the ladder and the ground. Which ratio connects the ladder length, the distance of the foot from the wall, and that angle?",
     {t:"Cosine: foot distance = ladder length x cos(angle).", fb:"Correct: the foot distance is the adjacent side and the ladder is the hypotenuse."},
     [ {t:"Sine: foot distance = ladder length x sin(angle).", fb:"That gives the height up the wall (opposite side), not the foot distance."},
       {t:"Tangent: foot distance = ladder length x tan(angle).", fb:"Tangent pairs the two legs; the ladder is the hypotenuse, so tangent does not apply directly here."},
       {t:"Cosine: foot distance = ladder length / cos(angle).", fb:"Dividing would put the foot farther from the wall than the ladder is long, which cannot happen."} ],
-    "Foot distance is the adjacent side and ladder length is the hypotenuse, so the <b>cosine ratio</b> connects them: adj = hyp x cos(angle).", {v:5}); q.figure=u7FigTri("", "?", "ladder", "angle"); return q; }
+    "Foot distance is the adjacent side and ladder length is the hypotenuse, so the <b>cosine ratio</b> connects them: adj = hyp x cos(angle).", {v:5}); q.figure=rightTriSVG(115, 190, "", "?", "ladder", "angle") /* schematic: no dealt numbers in this variant */; return q; }
 ]), ["Match the trade's known and wanted sides to a ratio.", "Decide which side of the triangle each measurement is: opposite, adjacent or hypotenuse."]);
 
 E("u7-tangent-context", 7, ["5.5"], 2, "gen", function(){
@@ -441,7 +408,7 @@ E("u7-tangent-context", 7, ["5.5"], 2, "gen", function(){
     [ {t:fmtF(d*Math.sin(u7Rad(ang)),1), fb:"That uses sine, which needs the hypotenuse. The known side here is the adjacent ground distance."},
       {t:fmtF(d/Math.tan(u7Rad(ang)),1), fb:"That divides by the tangent. The height is the distance multiplied by tan(angle)."},
       {t:fmtF(d*Math.cos(u7Rad(ang)),1), fb:"That uses cosine, which pairs the adjacent side with the hypotenuse, not with the opposite height."} ], sol, {d:d, ang:ang});
-  q.figure=u7FigTri("?", d+" m", "sight line", ang+" deg");
+  q.figure=rightTriAngSVG(ang, "?", d+" m", "sight line", ang+"°");
   return q;
 }, ["The angle of elevation is measured from the horizontal up to the line of sight.", "Ground distance is the adjacent side and height is the opposite side, so use the tangent ratio."]);
 
@@ -454,7 +421,7 @@ E("u7-sine-cosine-derive", 7, ["5.2","5.3"], 2, "gen", function(){
     [ {t:"sin A = "+fmtF(cv,2)+", cos A = "+fmtF(sv,2), fb:"The two values are swapped: sine is opposite over hypotenuse, cosine is adjacent over hypotenuse."},
       {t:"sin A = "+fmtF(h/o,2)+", cos A = "+fmtF(h/a,2), fb:"Both ratios are upside down there, and a sine or cosine value cannot be greater than 1."},
       {t:"sin A = "+fmtF(o/a,2)+", cos A = "+fmtF(cv,2), fb:"The sine value there is opposite over adjacent, which is the tangent ratio, not sine."} ], sol, {o:o,a:a,h:h,k:k});
-  q.figure=u7FigTriPair({o:o,a:a,oL:""+o,aL:""+a,hL:""+h,angL:"A"},{o:o2,a:a2,oL:""+o2,aL:""+a2,hL:""+h2,angL:"A"});
+  q.figure=rightTriPairSVG({o:o,a:a,oL:""+o,aL:""+a,hL:""+h,angL:"A"},{o:o2,a:a2,oL:""+o2,aL:""+a2,hL:""+h2,angL:"A"});
   return q;
 }, ["Sine uses the opposite side and cosine uses the adjacent side, each over the hypotenuse.", "Compute opposite / hypotenuse and adjacent / hypotenuse on the smaller triangle, then check the larger one matches."]);
 
@@ -475,7 +442,7 @@ E("u7-unknown-angle-mc", 7, ["5.5"], 2, "gen", function(){
     [ {t:d1+"°", fb:"That is 10 degrees too large: recheck the ratio before using the inverse key."},
       {t:d2+"°", fb:"That is off the computed value of about "+fmtF(angDeg,1)+" degrees: recheck which sides form the ratio."},
       {t:comp+"°", fb:"That is the other acute angle of the triangle (90 minus the answer), not the angle at the marked vertex."} ], sol, {mode:mode, correct:correct});
-  q.figure=u7FigTri(oL, aL, hL, "?");
+  q.figure=rightTriAngSVG(angDeg, oL, aL, hL, "?");
   return q;
 }, ["An unknown angle calls for the inverse of the ratio formed by the two known sides.", "Form the ratio from the known sides first, then apply the matching inverse ratio."]);
 
@@ -503,7 +470,7 @@ E("u7-similar-perimeter", 7, ["3.64"], 2, "gen", function(){
   var sol="The scale factor is \\("+b+" \\div "+a+" = "+k+"\\). Every length in B, including the whole perimeter, is scaled by the same factor: \\[ "+P+" \\times "+k+" = "+ans+" \\] The perimeter of B is <b>"+ans+" cm</b>.";
   var _bo0=balOpts({t:fmt(ans), fb:"Correct: perimeters scale by the same factor as the sides."}, [ {t:fmtF(P/k,1), fb:"That scales the perimeter down. B is the larger polygon, so its perimeter is larger than A's."},
       {t:fmt(P*k*k), fb:"That multiplies by the scale factor twice. Squaring the factor is for areas, not perimeters."},
-      {t:fmt(P+(b-a)), fb:"That adds the difference of one pair of sides. Every side scales by multiplication, so the perimeter does too."} ]); var q=mcq(prompt, _bo0[0], _bo0[1], sol, {k:k, P:P}); q.figure=u7FigPair(a,a*0.7,"A: side "+a+" cm", b,b*0.7,"B: side "+b+" cm"); return q;
+      {t:fmt(P+(b-a)), fb:"That adds the difference of one pair of sides. Every side scales by multiplication, so the perimeter does too."} ]); var q=mcq(prompt, _bo0[0], _bo0[1], sol, {k:k, P:P}); q.figure=rectanglePairSVG(a,a*0.7,"A: side "+a+" cm", b,b*0.7,"B: side "+b+" cm"); return q;
 }, ["A perimeter is a length, so it scales the same way the sides do.", "Find the scale factor from the known pair of sides, then multiply the whole perimeter by it."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Judgement-shaped, but both flaws are the unit's canonical errors (dividing by the sine instead of multiplying; sine used with the two legs) and the key is decided by carrying out the one taught computation; the wrong-value distractor forces the computation, not a fresh diagnosis.
@@ -518,7 +485,7 @@ E("u7-reasonable-advanced", 7, ["5.6","2.5"], 2, "gen", function(){
     var q=mcq(prompt, {t:"The answer is impossible: it is longer than the hypotenuse. The correct value is "+fmtF(correct,2)+" m.", fb:"Correct: a leg cannot exceed the hypotenuse, and the fix is to multiply by sine instead of dividing."},
       [ {t:"The answer is fine: dividing by a sine value less than 1 is the right rearrangement here.", fb:"Dividing by a number less than 1 grows the value past the hypotenuse, which a leg can never do."},
         {t:"The answer is impossible, and the correct value, worked properly, is "+fmtF(H*Math.cos(u7Rad(ang)),2)+" m.", fb:"The verdict is right, but that value uses cosine: it is the adjacent side, not the opposite side."},
-        {t:"The answer is fine, because sine answers are often larger than the hypotenuse.", fb:"Never: sine is a leg over the hypotenuse, so working it back must give a value smaller than the hypotenuse."} ], sol, {mode:1}); q.figure=u7FigTri("?", "", H+" m", ang+"\u00B0"); return q;
+        {t:"The answer is fine, because sine answers are often larger than the hypotenuse.", fb:"Never: sine is a leg over the hypotenuse, so working it back must give a value smaller than the hypotenuse."} ], sol, {mode:1}); q.figure=rightTriAngSVG(ang, "?", "", H+" m", ang+"\u00B0"); return q;
   }
   var o=ri(4,18), a=ri(4,18), tries=0;
   while(o===a && tries<20){ a=ri(4,18); tries++; } if(o===a) a=o+2;
@@ -528,7 +495,7 @@ E("u7-reasonable-advanced", 7, ["5.6","2.5"], 2, "gen", function(){
   var q=mcq(prompt2, {t:"The student used the wrong ratio: with the two legs, tangent gives about "+correct+" degrees.", fb:"Correct: opposite and adjacent are the tangent pair; sine needs the hypotenuse."},
     [ {t:"The student is right: sine works with any two sides of a right triangle.", fb:"Each ratio is tied to specific sides: sine only pairs the opposite side with the hypotenuse."},
       {t:"The student used the wrong ratio: cosine gives about "+correct+" degrees.", fb:"Cosine also needs the hypotenuse. With the two legs given, the ratio is tangent."},
-      {t:"The angle cannot be found from two sides of a triangle alone, without more given at all.", fb:"Two sides are enough: they fix the ratio, and the inverse ratio gives the angle."} ], sol2, {mode:0}); q.figure=u7FigTri(o+" m", a+" m", "", "?"); return q;
+      {t:"The angle cannot be found from two sides of a triangle alone, without more given at all.", fb:"Two sides are enough: they fix the ratio, and the inverse ratio gives the angle."} ], sol2, {mode:0}); q.figure=rightTriSVG(o, a, o+" m", a+" m", "", "?"); return q;
 }, ["Judge the answer first, then name the exact error that produced it.", "Check the size against the hypotenuse for sides, and check which sides the chosen ratio actually pairs."]);
 
 /* ---------------- Constructed response ---------------- */
@@ -539,7 +506,7 @@ E("u7-cr-similar-side", 7, ["3.64"], 2, "gen", function(){
   var prompt="In "+c.n+", the small figure and the large figure are similar. A side of "+a+" "+c.u+" on the small figure corresponds to a side of "+b+" "+c.u+" on the large figure. Another side of the small figure is "+s+" "+c.u+". Find the length of the corresponding side on the large figure, in "+c.u+". Show your work.";
   var sol="Find the scale factor from the known pair, then apply it to the other side: \\[ \\begin{aligned} \\text{scale factor} &= "+b+" \\div "+a+" = "+k+" \\\\ \\text{side} &= "+s+" \\times "+k+" = "+x+" \\end{aligned} \\] The corresponding side is <b>"+x+" "+c.u+"</b>.";
   var q=numq(prompt, x, 0.1, sol, {k:k, s:s});
-  q.figure=u7FigPair(a,s,"small: "+a+" and "+s, b,x,"large: "+b+" and ?");
+  q.figure=rectanglePairSVG(a,s,"small: "+a+" and "+s, b,x,"large: "+b+" and ?");
   return q;
 }, ["Set up a proportion between corresponding sides.", "Divide the large known side by the small known side to get the scale factor."]);
 
@@ -549,7 +516,7 @@ E("u7-cr-tangent-height", 7, ["5.5","2.3"], 2, "gen", function(){
   var prompt="From "+c.p+" "+d+" m from the base of "+c.n+", the angle of elevation to the top is \\("+ang+"^\\circ\\). Use the tangent formula to find the height of "+c.n+", to the nearest tenth of a metre. Show your work.";
   var sol="The height is opposite the angle and the ground distance is adjacent, so the tangent formula applies directly: \\[ \\begin{aligned} \\tan("+ang+"^\\circ) &= "+FR("height", d) +" \\\\ \\text{height} &= "+d+" \\times \\tan("+ang+"^\\circ) \\\\ &= "+fmtF(ans,1)+" \\end{aligned} \\] The height is <b>"+fmtF(ans,1)+" m</b>.";
   var q=numq(prompt, Math.round(ans*10)/10, 0.15, sol, {d:d, ang:ang});
-  q.figure=u7FigTri("?", d+" m", "sight line", ang+" deg");
+  q.figure=rightTriAngSVG(ang, "?", d+" m", "sight line", ang+"°");
   return q;
 }, ["The tangent formula links the opposite height to the adjacent ground distance.", "Write tan(angle) = height / distance, then multiply both sides by the distance."]);
 
@@ -558,21 +525,21 @@ E("u7-cr-find-angle", 7, ["5.5"], 2, "gen", function(){
   var c=pick(ctxs), rise=ri(1,6), run=ri(4,12), ang=Math.atan2(rise,run)*180/Math.PI, ans=Math.round(ang);
   var prompt="A "+c.n.split(" ").slice(1).join(" ")+" has a "+c.s+" of "+rise+" m over a horizontal run of "+run+" m. Find the angle the surface makes with the ground, to the nearest degree. Show your work.";
   var sol="The rise is opposite the angle and the run is adjacent, so use the inverse tangent: \\[ \\begin{aligned} \\tan A &= "+FR(rise, run) +" \\\\ A &= \\tan^{-1}\\left("+fmtF(rise/run,3)+"\\right) \\\\ &= "+ans+"^\\circ \\end{aligned} \\] The angle is <b>"+ans+" degrees</b>.";
-  var q=numq(prompt, ans, 0.6, sol, {rise:rise, run:run}); q.figure=u7FigTri(rise+" m", run+" m", "ramp", "?"); return q;
+  var q=numq(prompt, ans, 0.6, sol, {rise:rise, run:run}); q.figure=rightTriSVG(rise, run, rise+" m", run+" m", "ramp", "?"); return q;
 }, ["Rise and run are the two legs, so the tangent ratio connects them to the angle.", "Divide the rise by the run, then use the inverse tangent."]);
 
 E("u7-cr-similar-perimeter-draw", 7, ["3.65"], 2, "gen", function(){
   var w=ri(3,10), h=ri(2,9), k=pick([2,3]), iw=w*k, ih=h*k, ans=2*(iw+ih);
   var prompt="A rectangle is "+w+" cm wide and "+h+" cm high. A student draws a similar rectangle. In the drawing, the side that was "+w+" cm is now "+iw+" cm. Find the perimeter of the drawing, in cm. Show your work.";
   var sol="First find the scale factor from the given pair of sides, then scale the other side, then find the perimeter: \\[ \\begin{aligned} \\text{scale factor} &= "+iw+" \\div "+w+" = "+k+" \\\\ \\text{new height} &= "+h+" \\times "+k+" = "+ih+" \\\\ \\text{perimeter} &= 2 \\times ("+iw+" + "+ih+") = "+ans+" \\end{aligned} \\] The perimeter of the drawing is <b>"+ans+" cm</b>.";
-  var q=numq(prompt, ans, 0.1, sol, {w:w, h:h, k:k}); q.figure=u7FigPair(w,h,"original: "+w+" by "+h, iw,ih,"drawing: "+iw+" by ?"); return q;
+  var q=numq(prompt, ans, 0.1, sol, {w:w, h:h, k:k}); q.figure=rectanglePairSVG(w,h,"original: "+w+" by "+h, iw,ih,"drawing: "+iw+" by ?"); return q;
 }, ["The drawing scales every side by one factor: find that factor before doing anything else.", "Divide the new width by the old width to get the scale factor, then scale the height."]);
 
 E("u7-cr-hypotenuse-rearrange", 7, ["5.5","2.4"], 2, "gen", function(){
   var ang=u7Ang(), opp=ri(4,20), hyp=opp/Math.sin(u7Rad(ang));
   var prompt="A ladder leans against a wall. The ladder makes an angle of \\("+ang+"^\\circ\\) with the ground and reaches "+opp+" m up the wall. Find the length of the ladder, to the nearest tenth of a metre. Show your work.";
   var sol="The height up the wall is opposite the angle and the ladder is the hypotenuse, so start with sine and rearrange to make the hypotenuse the subject: \\[ \\begin{aligned} \\sin("+ang+"^\\circ) &= "+FR(opp, "ladder") +" \\\\ \\text{ladder} &= "+opp+" \\div \\sin("+ang+"^\\circ) \\\\ &= "+fmtF(hyp,1)+" \\end{aligned} \\] The ladder is <b>"+fmtF(hyp,1)+" m</b> long, which is longer than the height it reaches, as it should be.";
-  var q=numq(prompt, Math.round(hyp*10)/10, 0.15, sol, {ang:ang, opp:opp}); q.figure=u7FigTri(opp+" m", "", "?", ang+"\u00B0"); return q;
+  var q=numq(prompt, Math.round(hyp*10)/10, 0.15, sol, {ang:ang, opp:opp}); q.figure=rightTriAngSVG(ang, opp+" m", "", "?", ang+"\u00B0"); return q;
 }, ["Sine links the opposite side to the hypotenuse.", "Write sin(angle) = opposite / hypotenuse, then rearrange so the ladder length is on its own."]);
 
 E("u7-cr-shadow-problem", 7, ["2.1","3.64"], 2, "gen", function(){
@@ -589,7 +556,7 @@ E("u7-cr-building-eye-level", 7, ["5.5"], 2, "gen", function(){
   var prompt="An observer whose eyes are "+fmt(eye)+" m above the ground stands "+d+" m from a building and measures an angle of elevation of \\("+ang+"^\\circ\\) to the top of the building. Find the height of the building, to the nearest tenth of a metre. Show your work.";
   var sol="Use tangent for the part of the height above eye level, then add the eye level: \\[ \\begin{aligned} \\text{rise above eye level} &= "+d+" \\times \\tan("+ang+"^\\circ) = "+fmtF(rise,1)+" \\\\ \\text{building height} &= "+fmtF(rise,1)+" + "+fmt(eye)+" = "+fmtF(ans,1)+" \\end{aligned} \\] The building is <b>"+fmtF(ans,1)+" m</b> high.";
   var q=numq(prompt, Math.round(ans*10)/10, 0.15, sol, {d:d, ang:ang, eye:eye});
-  q.figure=u7FigTri("?", d+" m", "sight line", ang+" deg");
+  q.figure=rightTriAngSVG(ang, "?", d+" m", "sight line", ang+"°");
   return q;
 }, ["The measured angle starts at eye level, not at the ground.", "Find the rise above eye level with tangent, then add the eye level height."]);
 

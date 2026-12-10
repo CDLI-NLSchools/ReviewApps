@@ -83,17 +83,6 @@
 function u4r1(x){return Math.round(x*10)/10;}
 function u4r2(x){return Math.round(x*100)/100;}
 function u4d3(val,cands){var out=[];for(var i=0;i<cands.length;i++){var c=cands[i];if(c!==val&&c>0&&out.indexOf(c)<0){out.push(c);}if(out.length===3){break;}}return out;}
-function u4boxSVG(l,w,h){
-  var s='<svg viewBox="0 0 300 190" xmlns="http://www.w3.org/2000/svg">';
-  s+='<polygon points="70,75 120,37 230,37 180,75" fill="'+FIG_SHADE+'" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  s+='<polygon points="180,75 230,37 230,117 180,155" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  s+='<rect x="70" y="75" width="110" height="80" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  s+='<line x1="120" y1="37" x2="120" y2="117" stroke="'+FIG_INK+'" stroke-width="1.4" stroke-dasharray="5 4"/>';
-  s+=_txt(125,172,l+" cm",13,false);
-  s+=_txt(56,115,h+" cm",13,false);
-  s+=_txt(212,26,w+" cm",13,false);
-  return s+"</svg>";
-}
 function u4triSVG(a,b,c,L){
   var s='<svg viewBox="0 0 310 190" xmlns="http://www.w3.org/2000/svg">';
   s+='<polygon points="150,120 240,120 150,40" fill="'+FIG_SHADE+'" stroke="'+FIG_INK+'" stroke-width="2"/>';
@@ -105,20 +94,6 @@ function u4triSVG(a,b,c,L){
   s+=_txt(44,110,a+" cm",13,false);
   s+=_txt(96,84,c+" cm",13,false);
   s+=_txt(198,32,L+" cm",13,false);
-  return s+"</svg>";
-}
-function u4cylSVG(r,h,useD){
-  var s='<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">';
-  s+='<ellipse cx="150" cy="52" rx="56" ry="16" fill="'+FIG_SHADE+'" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  s+='<path d="M 94 52 L 94 148 A 56 16 0 0 0 206 148 L 206 52" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  if(useD){
-    s+='<line x1="94" y1="52" x2="206" y2="52" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-    s+=_txt(150,30,(2*r)+" cm",13,false);
-  } else {
-    s+='<line x1="150" y1="52" x2="206" y2="52" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-    s+=_txt(178,40,r+" cm",13,false);
-  }
-  s+=_txt(224,104,h+" cm",13,false);
   return s+"</svg>";
 }
 function u4netSVG(kind,v1,v2,v3){
@@ -200,12 +175,13 @@ E("u4-net-match", 4, ["10.1"], 1, "gen", function(){
 E("u4-faces-identify", 4, ["10.3"], 1, "gen", function(){
   var kind=pick(["rect","tri","cyl"]);
   var a=ri(3,12), b=ri(3,12), c=ri(4,15), L=ri(5,16);
+  if(kind==="tri")c=Math.max(Math.abs(a-b)+1,Math.min(a+b-1,c)); /* stage 2C: the triangular end must exist; legs dealt independently could violate the triangle inequality (fig-honesty-A). Deterministic after the deal, so no other deal moves. */
   var prompt, correct, cands, sol, fig;
   if(kind==="rect"){
     prompt="Un prisme droit à base rectangulaire a une longueur de "+a+" cm, une largeur de "+b+" cm et une hauteur de "+c+" cm. Combien de faces a-t-il en tout ?";
     correct=6; cands=[5,4,8,12,3];
     sol="Un prisme rectangulaire a un devant et un dos, un côté gauche et un côté droit, et un dessus et un dessous : \\[ 2+2+2 = 6 \\] Il a <b>6 faces</b>.";
-    fig=u4boxSVG(a,b,c);
+    fig=rectangularPrismSVG(a,b,c,a+" cm",b+" cm",c+" cm");
   } else if(kind==="tri"){
     prompt="Un prisme droit à base triangulaire mesure "+L+" cm de long, et chaque extrémité triangulaire a des côtés de "+a+" cm, "+b+" cm et "+c+" cm. Combien de faces a-t-il en tout ?";
     correct=5; cands=[6,4,7,9,3];
@@ -215,7 +191,7 @@ E("u4-faces-identify", 4, ["10.3"], 1, "gen", function(){
     prompt="Un cylindre droit a un rayon de "+a+" cm et une hauteur de "+L+" cm. Combien de faces planes a-t-il ?";
     correct=2; cands=[1,3,0,4,5];
     sol="Un cylindre a un cercle plat en haut et un cercle plat en bas. Le côté est courbé, donc ce n'est pas une face plane. Il a <b>2 faces planes</b>.";
-    fig=u4cylSVG(a,L,false);
+    fig=cylinderSVG(a,L,a+" cm",L+" cm");
   }
   var ds=u4d3(correct,cands);
   var opts=ds.map(function(d){return {t:String(d), fb:"Recompte, une sorte de face à la fois : les extrémités, puis les côtés, puis le dessus et le dessous."};});
@@ -318,7 +294,7 @@ E("u4-net-build-parts", 4, ["10.12"], 1, "gen", function(){
        {t:"1 cercle et 1 rectangle", fb:"Un cylindre a deux extrémités rondes, le dessus et le dessous : un seul cercle laisse une extrémité ouverte."},
        {t:"2 triangles et 1 rectangle", fb:"Les triangles appartiennent au développement d'un prisme : un cylindre a des extrémités rondes à la place."}],
       "Un cylindre droit a 2 extrémités circulaires et 1 côté courbé qui se déroule en un rectangle, donc son développement a besoin de <b>2 cercles et 1 rectangle</b>.",
-      {mode:"cyl-parts"}); q.figure=u4cylSVG(rc,hc,false); return q;
+      {mode:"cyl-parts"}); q.figure=cylinderSVG(rc,hc,rc+" cm",hc+" cm"); return q;
   }
   if(mode==="rect"){
     var lr=ri(4,15), wr=ri(3,12), hr=ri(2,10);
@@ -328,7 +304,7 @@ E("u4-net-build-parts", 4, ["10.12"], 1, "gen", function(){
        {t:"4 rectangles et 2 carrés de la même taille", fb:"Cet ensemble fonctionne seulement pour un prisme spécial : le développement complet est 6 rectangles en paires."},
        {t:"5 rectangles et 1 triangle", fb:"Un prisme rectangulaire n'a aucune face triangulaire."}],
       "Un prisme droit à base rectangulaire a 6 faces, et les faces opposées correspondent, donc son développement a besoin de <b>6 rectangles en 3 paires correspondantes</b>.",
-      {mode:"rect-parts"}); q.figure=u4boxSVG(lr,wr,hr); return q;
+      {mode:"rect-parts"}); q.figure=rectangularPrismSVG(lr,wr,hr,lr+" cm",wr+" cm",hr+" cm"); return q;
   }
   if(mode==="incomplete-tri"){
     var L=ri(5,14);
@@ -356,7 +332,7 @@ E("u4-sa-rect-prism", 4, ["9.4"], 2, "gen", function(){
   var q=numq("Trouve l'aire totale du prisme droit à base rectangulaire montré, en centimètres carrés.", sa, 0.01,
     "Travaille face par face. Le devant et le dos mesurent "+l+" sur "+h+", d'aire "+fmtD(l*h)+" chacun ; les côtés mesurent "+w+" sur "+h+", d'aire "+fmtD(w*h)+" chacun ; et le dessus et le dessous mesurent "+l+" sur "+w+", d'aire "+fmtD(l*w)+" chacun. Double l'aire de chaque face pour sa paire et additionne : \\[ \\begin{aligned} AT &= 2("+fmtD(l*w)+") + 2("+fmtD(l*h)+") + 2("+fmtD(w*h)+") \\\\ &= "+sa+" \\end{aligned} \\] L'aire totale est <b>"+sa+" cm\\(^{2}\\)</b>.",
     {mode:"rect-sa", l:l, w:w, h:h});
-  q.figure=u4boxSVG(l,w,h);
+  q.figure=rectangularPrismSVG(l,w,h,l+" cm",w+" cm",h+" cm");
   return q;
 }, ["Imagine le développement : trois faces différentes, chacune avec une face correspondante.", "Trouve l'aire du dessus, du devant et d'un côté, additionne-les, puis double."]);
 
@@ -377,7 +353,7 @@ E("u4-sa-cylinder", 4, ["9.6"], 2, "gen", function(){
   var q=numq("Trouve l'aire totale du cylindre droit montré. Utilise \\(\\pi = 3,14\\) et donne ta réponse en centimètres carrés, avec une décimale.", sa, 0.6,
     "Deux cercles plus le côté courbé, qui se déroule en un rectangle. Chaque cercle a une aire de \\(3,14 \\times "+r+" \\times "+r+" = "+fmtD(u4r2(3.14*r*r))+"\\). Le rectangle a pour longueur la circonférence, \\(2 \\times 3,14 \\times "+r+" = "+fmtD(u4r2(2*3.14*r))+"\\), et pour largeur "+h+", donc son aire est \\("+fmtD(u4r2(2*3.14*r))+" \\times "+h+" = "+fmtD(u4r2(2*3.14*r*h))+"\\). Additionne les parties : \\[ \\begin{aligned} AT &= 2("+fmtD(u4r2(3.14*r*r))+") + "+fmtD(u4r2(2*3.14*r*h))+" \\\\ &= "+fmtD(u4r2(2*3.14*r*r+2*3.14*r*h))+" \\\\ &\\approx "+fmtD(sa)+" \\end{aligned} \\] L'aire totale est <b>"+fmtD(sa)+" cm\\(^{2}\\)</b>.",
     {mode:"cyl-sa", r:r, h:h});
-  q.figure=u4cylSVG(r,h,false);
+  q.figure=cylinderSVG(r,h,r+" cm",h+" cm");
   return q;
 }, ["Déroule le cylindre dans ta tête : deux cercles et un rectangle.", "Utilise le rayon pour les aires des deux cercles et pour la largeur autour du côté courbé."]);
 
@@ -411,7 +387,7 @@ E("u4-vol-rect-prism", 4, ["9.11"], 1, "gen", function(){
     {t:String(V), fb:"Oui : longueur fois largeur fois hauteur donne l'espace à l'intérieur."}, opts,
     "Multiplie les trois dimensions : \\[ \\begin{aligned} V &= l \\times w \\times h \\\\ &= "+l+" \\times "+w+" \\times "+h+" \\\\ &= "+V+" \\end{aligned} \\] Le volume est <b>"+V+" cm\\(^{3}\\)</b>.",
     {mode:"rect-vol", l:l, w:w, h:h});
-  q.figure=u4boxSVG(l,w,h);
+  q.figure=rectangularPrismSVG(l,w,h,l+" cm",w+" cm",h+" cm");
   return q;
 }, ["Le volume compte l'espace à l'intérieur du prisme, donc on utilise les trois dimensions.", "Multiplie la longueur par la largeur par la hauteur."]);
 
@@ -432,7 +408,7 @@ E("u4-vol-cylinder", 4, ["9.9"], 1, "gen", function(){
   var q=numq("Trouve le volume du cylindre droit montré. Utilise \\(\\pi = 3,14\\) et donne ta réponse en centimètres cubes, avec une décimale.", V, 0.6,
     "Un cylindre est un prisme avec une base circulaire, donc son volume est l'aire de la base multipliée par la hauteur : \\[ \\begin{aligned} V &= \\pi r^{2} h \\\\ &= 3,14 \\times "+r+"^{2} \\times "+h+" \\\\ &= "+fmtD(V)+" \\end{aligned} \\] Le volume est <b>"+fmtD(V)+" cm\\(^{3}\\)</b>.",
     {mode:"cyl-vol", r:r, h:h});
-  q.figure=u4cylSVG(r,h,false);
+  q.figure=cylinderSVG(r,h,r+" cm",h+" cm");
   return q;
 }, ["Traite le cylindre comme un prisme dont la base est un cercle.", "Trouve l'aire du cercle avec pi fois le rayon au carré, puis multiplie par la hauteur."]);
 
@@ -512,7 +488,7 @@ E("u4-position-volume", 4, ["9.10"], 1, "gen", function(){
   var q=mcq("Un aquarium en forme de prisme droit à base rectangulaire mesure "+l+" cm de long, "+w+" cm de large et "+h+" cm de haut, et il est plein d'eau. On bascule l'aquarium avec soin sur une autre face sans renverser d'eau. Quel est le volume d'eau, en centimètres cubes ?",
     {t:String(V), fb:"Oui : retourner l'aquarium ne change pas la quantité d'eau à l'intérieur."}, opts,
     "La position n'affecte pas le volume. Les mêmes trois dimensions se multiplient dans toute position : \\[ \\begin{aligned} V &= "+l+" \\times "+w+" \\times "+h+" \\\\ &= "+V+" \\end{aligned} \\] Le volume d'eau est <b>"+V+" cm\\(^{3}\\)</b>.",
-    {mode:"tipped", l:l, w:w, h:h}); q.figure=u4boxSVG(l,w,h); return q;
+    {mode:"tipped", l:l, w:w, h:h}); q.figure=rectangularPrismSVG(l,w,h,l+" cm",w+" cm",h+" cm"); return q;
 }, ["Demande-toi si retourner l'aquarium change une de ses trois dimensions.", "Multiplie la même longueur, largeur et hauteur : basculer change seulement la face qui est en bas."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. 9.5 names solving a given problem involving surface area and 9.6 the strategies for determining the surface area of a right cylinder; the open top is the standard taught variation, worked by the net (one circle for the bottom plus the unrolled curved side). Indicator-wording ceiling.
@@ -532,7 +508,7 @@ E("u4-vol-cylinder-diam", 4, ["9.9","9.11"], 2, "gen", function(){
   var V=u4r1(3.14*r*r*h);
   var q=numq("Un réservoir d'eau a la forme d'un cylindre droit de diamètre "+d+" cm et de hauteur "+h+" cm. Combien de centimètres cubes d'eau contient-il quand il est plein ? Utilise \\(\\pi = 3,14\\) et donne ta réponse avec une décimale.", V, 0.6,
     "Divise le diamètre par deux pour obtenir le rayon, puis utilise l'aire de la base fois la hauteur : \\[ \\begin{aligned} r &= "+d+" \\div 2 = "+r+" \\\\ V &= \\pi r^{2} h \\\\ &= 3,14 \\times "+r+"^{2} \\times "+h+" \\\\ &= "+fmtD(V)+" \\end{aligned} \\] Le réservoir contient <b>"+fmtD(V)+" cm\\(^{3}\\)</b>.",
-    {mode:"diam-vol", r:r, h:h}); q.figure=u4cylSVG(r,h,true); return q;
+    {mode:"diam-vol", r:r, h:h}); q.figure=cylinderSVG(r,h,null,h+" cm",{dLab:(2*r)+" cm"}); return q;
 }, ["La formule a besoin du rayon, mais le problème donne le diamètre.", "Divise d'abord le diamètre par deux, puis mets le rayon au carré et multiplie par pi et par la hauteur."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Reverse construction, settled under the card's qualification: the guide's own suggested task for this unit inverts surface area to recover a dimension (determine the volume of a cube having a surface area of 96 cm2), the assembly uses Unit 6's taught equation solving on the face-built expression, and the consecutive integer options can be checked by substitution. One routine assembled from taught parts; removing its hardest step leaves taught procedures. Negative test.
@@ -642,7 +618,7 @@ E("u4-position-claim", 4, ["9.10"], 2, "var", varset([
        {t:"L'élève a tort : le volume a baissé à "+(w*h*h)+" cm\\(^{3}\\), parce que la boîte repose maintenant sur une plus petite face.", fb:"Cela combine la nouvelle base avec l'ancienne hauteur : dans la nouvelle position, la hauteur est de "+l+" cm, et non de "+h+" cm."},
        {t:"L'élève a tort : le volume est toujours "+V+" cm\\(^{3}\\), parce que la hauteur de la boîte n'a pas changé.", fb:"Le volume est juste, mais la hauteur a changé : c'est l'aire de la base qui s'est ajustée pour garder le même volume."}],
       "La position ne change pas le volume. Dans la première position, le volume est \\("+l+" \\times "+w+" \\times "+h+" = "+V+"\\), et dans la deuxième position, les trois mêmes dimensions se multiplient dans un autre ordre : \\("+w+" \\times "+h+" \\times "+l+" = "+V+"\\). Le volume est <b>"+V+" cm\\(^{3}\\)</b> dans les deux positions.",
-      {mode:"claim-taller", l:l, w:w, h:h}); q.figure=u4boxSVG(l,w,h); return q;
+      {mode:"claim-taller", l:l, w:w, h:h}); q.figure=rectangularPrismSVG(l,w,h,l+" cm",w+" cm",h+" cm"); return q;
   },
   function(){
     var r=ri(3,5), h=ri(9,14); if(h===2*r){ h=h+1; }
@@ -653,7 +629,7 @@ E("u4-position-claim", 4, ["9.10"], 2, "var", varset([
        {t:"L'élève a raison : le volume est maintenant environ "+fmtD(Y2)+" cm\\(^{3}\\), parce que le rayon et la hauteur échangent leurs places.", fb:"Le rayon est une propriété de l'extrémité circulaire et n'échange pas sa place avec la hauteur quand la boîte se couche."},
        {t:"L'élève a tort : le volume est maintenant environ "+fmtD(Y3)+" cm\\(^{3}\\), parce qu'une boîte couchée contient moins qu'une boîte debout.", fb:"Une boîte fermée contient la même quantité dans n'importe quelle position : la coucher ne réduit pas son volume de moitié."}],
       "Coucher la boîte change la mesure qui pointe vers le haut, mais la boîte ne change pas : le rayon est toujours de "+r+" cm et la distance entre les deux extrémités circulaires est toujours de "+h+" cm. \\[ \\begin{aligned} V &= 3,14 \\times "+r+"^{2} \\times "+h+" \\\\ &= "+fmtD(V)+" \\end{aligned} \\] Le volume est <b>"+fmtD(V)+" cm\\(^{3}\\)</b>, le même que lorsque la boîte est debout.",
-      {mode:"claim-can", r:r, h:h}); q.figure=u4cylSVG(r,h,false); return q;
+      {mode:"claim-can", r:r, h:h}); q.figure=cylinderSVG(r,h,r+" cm",h+" cm"); return q;
   },
   function(){
     var V=pick([120,144,180,240,200,168]);
@@ -737,7 +713,7 @@ E("u4-net-draw-dims", 4, ["10.11"], 2, "gen", function(){
     var q=mcq("Priya dessine un développement pour un cylindre droit de rayon "+r+" cm et de hauteur "+h+" cm. Dans le développement, le côté courbé est dessiné comme un rectangle. Utilise \\(\\pi = 3,14\\). Quelles sont la longueur et la largeur de ce rectangle ?",
       {t:key, fb:"Oui : la longueur s'enroule une fois autour du cercle, donc c'est la circonférence, et la largeur est la hauteur."}, opts,
       "Le rectangle s'enroule une fois autour du côté courbé, donc sa longueur est la circonférence de l'extrémité circulaire : \\[ \\begin{aligned} C &= 2 \\times 3,14 \\times "+r+" \\\\ &= "+fmtD(C)+" \\end{aligned} \\] Sa largeur est la hauteur du cylindre. Le rectangle mesure <b>longueur "+fmtD(C)+" cm, largeur "+h+" cm</b>.",
-      {mode:"draw-cyl", r:r, h:h}); q.figure=u4cylSVG(r,h,false); return q;
+      {mode:"draw-cyl", r:r, h:h}); q.figure=cylinderSVG(r,h,r+" cm",h+" cm"); return q;
   }
   var tr=pick([[3,4,5],[5,12,13],[6,8,10],[8,15,17],[9,12,15],[12,16,20]]);
   var a=tr[0], b=tr[1], c=tr[2], L=ri(4,16);

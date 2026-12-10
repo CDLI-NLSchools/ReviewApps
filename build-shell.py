@@ -7123,6 +7123,32 @@ def _drop_two_tri(text, where):
         raise SystemExit(f"FIGMATH: chassis twoTriSVG body not found exactly once in {where} ({len(hits)})")
     return _TWOTRI_RE.sub(lambda m: _TWOTRI_NOTE, text, count=1)
 html = _drop_two_tri(html, "the built shell")
+
+# transversalSVG rebuilt honest (stage 2C): the chassis body drew one
+# fixed 42.5 degree wedge whatever number was printed, interior
+# positions only, and always parallel marks plus a parallel aria,
+# including on the deals where a decision question's key was no
+# (fig-honesty-A fault 3, fig-honesty-B leaks 8 and 9). The general
+# builder lives in figmath (stated angle, eight positions, marks off
+# unless parallel is stated, second line tilted from the dealt
+# numbers), so the chassis body goes the way twoTriSVG's did, for
+# the same one-declaration reason. Anchored on the signature and the
+# polySVG that follows it in both the chassis and play.html's helper
+# copy; loud if neither the body nor the removal note is found
+# exactly once. Runs after _drop_two_tri, whose anchor is this
+# signature.
+_TRANSV_NOTE = "/* transversalSVG: chassis body removed in stage 2C; the honest general builder is in figmath below. See build-shell.py. */\n"
+_TRANSV_RE = re.compile(
+    r"function transversalSVG\(givenPos,givenText,askPos,askText\)\{.*?\n\}\n"
+    r"(?=function polySVG\()", re.S)
+def _drop_transversal(text, where):
+    if text.count(_TRANSV_NOTE) == 1 and not _TRANSV_RE.search(text):
+        return text
+    hits = _TRANSV_RE.findall(text)
+    if len(hits) != 1:
+        raise SystemExit(f"FIGMATH: chassis transversalSVG body not found exactly once in {where} ({len(hits)})")
+    return _TRANSV_RE.sub(lambda m: _TRANSV_NOTE, text, count=1)
+html = _drop_transversal(html, "the built shell")
 _map_anchor = "/* ============ curriculum map (from the active course configuration) ============ */"
 if html.count(_map_anchor) != 1:
     raise SystemExit("FIGKIT: curriculum map anchor not found exactly once in the built shell")
@@ -7221,5 +7247,6 @@ else:
     _ph = _ph.replace(_map_anchor, _figkit + "\n\n" + _map_anchor, 1)
 _ph = _patch_tri_rot(_ph, "play.html")
 _ph = _drop_two_tri(_ph, "play.html")
+_ph = _drop_transversal(_ph, "play.html")
 _play.write_text(_ph, encoding="utf-8")
 print(f"synced figkit into {_play} ({len(_figkit)} chars)")

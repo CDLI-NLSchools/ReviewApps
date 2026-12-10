@@ -88,7 +88,7 @@ E("u7-quad-fourth-angle", 7, ["3.11"], 1, "gen", function(){
     ], "°"),
     "The interior angles of a quadrilateral add to \\(360^\\circ\\).\n\\[ \\begin{aligned} \\text{fourth angle} &= 360^\\circ - "+A+"^\\circ - "+B+"^\\circ - "+C+"^\\circ \\\\ &= "+D+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+D+"°</b>.",
     {A:A, B:B, C:C, D:D});
-  q.figure=polygonSVG([[0,0],[9,0.8],[7.6,5.6],[1.2,5]], {L:["A","B","C","D"], ang:{0:A+"°", 1:B+"°", 2:C+"°", 3:"?"}, aria:"Quadrilateral with three angles labelled"});
+  q.figure=polygonSVG(quadPts(A,B,C,D), {L:["A","B","C","D"], ang:{0:A+"°", 1:B+"°", 2:C+"°", 3:"?"}, aria:"Quadrilateral with three angles labelled"});
   return q;
 }, ["Use the angle sum for a quadrilateral.", "Start by adding the three given angles, then subtract that total from 360."]);
 
@@ -632,9 +632,9 @@ E("u7-pk-trans-relationships", 7, ["3.12"], 2, "gen", function(){
     if(mode==="same") dis=u5DegOpts(numAns,[a, 90, numAns+20]);
   }
   var q=mcq(prompt, {t:ans, fb:corrFb}, dis, sol, {mode:mode,a:a});
-  if(mode==="alt") q.figure=transversalSVG("TR", a+"\u00B0", "BL", "?");
+  if(mode==="alt") q.figure=transversalSVG("TR", a+"\u00B0", "BL", "?", {angle:a, parallel:true});
   else if(mode==="vert") q.figure=u5VertSVG(a);
-  else if(mode==="same") q.figure=transversalSVG("TR", a+"\u00B0", "BR", "?");
+  else if(mode==="same") q.figure=transversalSVG("TR", a+"\u00B0", "BR", "?", {angle:a, parallel:true});
   return q;
 }, ["Name the angle pair first: its position decides whether the measures are equal or add to 180.", "Check that the two lines are parallel before using any equal angle relationship."]);
 
@@ -651,22 +651,22 @@ E("u7-pk-trans-find", 7, ["3.12"], 2, "gen", function(){
     {t:ans+"°", fb:"Yes: the two marked angles are "+p.name+", so they are "+(p.rel==="eq"?"equal":"supplementary, and 180 - "+a+" = "+ans)+"."},
     u5DegOpts(ans,[180-ans, a===ans?a+16:a, 90]),
     "The marked pair are "+p.name+". "+(p.rel==="eq"?"Those angles are equal when the lines are parallel.":"Those angles add to \\(180^\\circ\\) when the lines are parallel: \\(180^\\circ - "+a+"^\\circ = "+ans+"^\\circ\\).")+" The answer is <b>"+ans+"°</b>.", {a:a,rel:p.rel});
-  q.figure=transversalSVG(p.g,a+"°",p.k,"?"); return q;
+  q.figure=transversalSVG(p.g,a+"°",p.k,"?",{angle:a, parallel:true}); return q;
 }, ["Name the relationship between the two marked angles.", "Equal pairs keep the measure; same side interior pairs add to 180."]);
 
 E("u7-pk-context-transversal", 7, ["3.16"], 2, "gen", function(){
   var scenes=[
-    {s:"Two parallel streets are crossed by one straight side street", rel:"eq", name:"corresponding angles"},
-    {s:"Two parallel garden paths are crossed by a straight drainage channel", rel:"supp", name:"interior angles on the same side of the transversal"},
-    {s:"Two parallel rink boards are crossed by a straight centre line painted diagonally", rel:"eq", name:"alternate interior angles"},
-    {s:"Two parallel clotheslines are crossed by a straight support rope", rel:"supp", name:"interior angles on the same side of the transversal"}];
+    {s:"Two parallel streets are crossed by one straight side street", rel:"eq", pos:"bottomBelowRight", name:"corresponding angles"},
+    {s:"Two parallel garden paths are crossed by a straight drainage channel", rel:"supp", pos:"BR", name:"interior angles on the same side of the transversal"},
+    {s:"Two parallel rink boards are crossed by a straight centre line painted diagonally", rel:"eq", pos:"BL", name:"alternate interior angles"},
+    {s:"Two parallel clotheslines are crossed by a straight support rope", rel:"supp", pos:"BR", name:"interior angles on the same side of the transversal"}];
   var sc=pick(scenes); var a=pick([37,43,48,52,59,64,71,76,83,89,97,104,112,119,124,131,138,143,148,154]);
   var ans=sc.rel==="eq"?a:180-a;
   var q=mcq(sc.s+". One of the angles formed measures \\("+a+"^\\circ\\). A second marked angle is related to it as "+sc.name.toLowerCase()+". What is the measure of the second marked angle?",
     {t:ans+"°", fb:"Yes: "+sc.name+" formed by parallel lines are "+(sc.rel==="eq"?"equal":"supplementary, and 180 - "+a+" = "+ans)+"."},
     u5DegOpts(ans,[180-ans, a===ans?a+14:a, 90]),
     "The two lines are parallel, so "+sc.name.toLowerCase()+" apply. "+(sc.rel==="eq"?"Those angles are equal.":"Those angles add to \\(180^\\circ\\): \\(180^\\circ - "+a+"^\\circ = "+ans+"^\\circ\\).")+" The answer is <b>"+ans+"°</b>.", {a:a,rel:sc.rel});
-  q.figure=transversalSVG("TR",a+"°", sc.rel==="eq"?"BL":"BR", "?"); return q;
+  q.figure=transversalSVG("TR",a+"°", sc.pos, "?", {angle:a, parallel:true}); return q;
 }, ["Confirm the two lines in the story are parallel, then name the angle pair.", "Equal pairs keep the measure; same side interior pairs add to 180."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught angle relation, a two-step equation, and substitution back: a fixed chain.
@@ -686,7 +686,7 @@ E("u7-pk-trans-algebra", 7, ["3.12"], 2, "gen", function(){
     {t:B+"°", fb:"Yes: solving gives x = "+x0+", and substituting back gives "+B+"°."},
     u5DegOpts(B,pool),
     (supp?("Same side interior angles add to \\(180^\\circ\\): \\[ \\begin{aligned} "+aC+"x + "+bC+"x + "+c+" &= 180 \\\\ "+(aC+bC)+"x &= "+(180-c)+" \\\\ x &= "+x0+" \\end{aligned} \\]"):("Alternate interior angles are equal: \\[ \\begin{aligned} "+aC+"x &= "+bC+"x + "+c+" \\\\ "+(aC-bC)+"x &= "+c+" \\\\ x &= "+x0+" \\end{aligned} \\]"))+" Substituting back, the asked angle is \\("+bC+"("+x0+") + "+c+" = "+B+"^\\circ\\). The answer is <b>"+B+"°</b>.", {x0:x0,B:B,supp:supp});
-  q.figure=transversalSVG(gPos,givenExpr,kPos,askedExpr); return q;
+  q.figure=transversalSVG(gPos,givenExpr,kPos,askedExpr,{angle:A, parallel:true}); return q;
 }, ["Name the pair from the diagram: the name tells you whether to set the expressions equal or add them to 180.", "Solve for x first, then substitute back into the asked expression."]);
 
 /* PK tranche metadata pass for Unit 7. pkFor is the unit's cluster

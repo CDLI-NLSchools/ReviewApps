@@ -1931,17 +1931,6 @@ E("u3-estimate-reasoning-var", 3, ["6.7", "6.11"], 2, "var", varset([
 function u4r1(x){return Math.round(x*10)/10;}
 function u4r2(x){return Math.round(x*100)/100;}
 function u4d3(val,cands){var out=[];for(var i=0;i<cands.length;i++){var c=cands[i];if(c!==val&&c>0&&out.indexOf(c)<0){out.push(c);}if(out.length===3){break;}}return out;}
-function u4boxSVG(l,w,h){
-  var s='<svg viewBox="0 0 300 190" xmlns="http://www.w3.org/2000/svg">';
-  s+='<polygon points="70,75 120,37 230,37 180,75" fill="'+FIG_SHADE+'" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  s+='<polygon points="180,75 230,37 230,117 180,155" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  s+='<rect x="70" y="75" width="110" height="80" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  s+='<line x1="120" y1="37" x2="120" y2="117" stroke="'+FIG_INK+'" stroke-width="1.4" stroke-dasharray="5 4"/>';
-  s+=_txt(125,172,l+" cm",13,false);
-  s+=_txt(56,115,h+" cm",13,false);
-  s+=_txt(212,26,w+" cm",13,false);
-  return s+"</svg>";
-}
 function u4triSVG(a,b,c,L){
   var s='<svg viewBox="0 0 310 190" xmlns="http://www.w3.org/2000/svg">';
   s+='<polygon points="150,120 240,120 150,40" fill="'+FIG_SHADE+'" stroke="'+FIG_INK+'" stroke-width="2"/>';
@@ -1953,20 +1942,6 @@ function u4triSVG(a,b,c,L){
   s+=_txt(44,110,a+" cm",13,false);
   s+=_txt(96,84,c+" cm",13,false);
   s+=_txt(198,32,L+" cm",13,false);
-  return s+"</svg>";
-}
-function u4cylSVG(r,h,useD){
-  var s='<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">';
-  s+='<ellipse cx="150" cy="52" rx="56" ry="16" fill="'+FIG_SHADE+'" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  s+='<path d="M 94 52 L 94 148 A 56 16 0 0 0 206 148 L 206 52" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  if(useD){
-    s+='<line x1="94" y1="52" x2="206" y2="52" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-    s+=_txt(150,30,(2*r)+" cm",13,false);
-  } else {
-    s+='<line x1="150" y1="52" x2="206" y2="52" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-    s+=_txt(178,40,r+" cm",13,false);
-  }
-  s+=_txt(224,104,h+" cm",13,false);
   return s+"</svg>";
 }
 function u4netSVG(kind,v1,v2,v3){
@@ -2048,12 +2023,13 @@ E("u4-net-match", 4, ["10.1"], 1, "gen", function(){
 E("u4-faces-identify", 4, ["10.3"], 1, "gen", function(){
   var kind=pick(["rect","tri","cyl"]);
   var a=ri(3,12), b=ri(3,12), c=ri(4,15), L=ri(5,16);
+  if(kind==="tri")c=Math.max(Math.abs(a-b)+1,Math.min(a+b-1,c)); /* stage 2C: the triangular end must exist; legs dealt independently could violate the triangle inequality (fig-honesty-A). Deterministic after the deal, so no other deal moves. */
   var prompt, correct, cands, sol, fig;
   if(kind==="rect"){
     prompt="A right rectangular prism has length "+a+" cm, width "+b+" cm and height "+c+" cm. How many faces does it have in total?";
     correct=6; cands=[5,4,8,12,3];
     sol="A rectangular prism has a front and back, a left and right side, and a top and bottom: \\[ 2+2+2 = 6 \\] It has <b>6 faces</b>.";
-    fig=u4boxSVG(a,b,c);
+    fig=rectangularPrismSVG(a,b,c,a+" cm",b+" cm",c+" cm");
   } else if(kind==="tri"){
     prompt="A right triangular prism is "+L+" cm long, and each triangular end has sides of "+a+" cm, "+b+" cm and "+c+" cm. How many faces does it have in total?";
     correct=5; cands=[6,4,7,9,3];
@@ -2063,7 +2039,7 @@ E("u4-faces-identify", 4, ["10.3"], 1, "gen", function(){
     prompt="A right cylinder has radius "+a+" cm and height "+L+" cm. How many flat faces does it have?";
     correct=2; cands=[1,3,0,4,5];
     sol="A cylinder has a flat circle at the top and a flat circle at the bottom. The side is curved, so it is not a flat face. It has <b>2 flat faces</b>.";
-    fig=u4cylSVG(a,L,false);
+    fig=cylinderSVG(a,L,a+" cm",L+" cm");
   }
   var ds=u4d3(correct,cands);
   var opts=ds.map(function(d){return {t:String(d), fb:"Count again, one kind of face at a time: ends, then sides, then top and bottom."};});
@@ -2166,7 +2142,7 @@ E("u4-net-build-parts", 4, ["10.12"], 1, "gen", function(){
        {t:"1 circle and 1 rectangle", fb:"A cylinder has two round ends, top and bottom: one circle leaves an end open."},
        {t:"2 triangles and 1 rectangle", fb:"Triangles belong to a prism net: a cylinder has round ends instead."}],
       "A right cylinder has 2 circular ends and 1 curved side that unrolls into a rectangle, so its net needs <b>2 circles and 1 rectangle</b>.",
-      {mode:"cyl-parts"}); q.figure=u4cylSVG(rc,hc,false); return q;
+      {mode:"cyl-parts"}); q.figure=cylinderSVG(rc,hc,rc+" cm",hc+" cm"); return q;
   }
   if(mode==="rect"){
     var lr=ri(4,15), wr=ri(3,12), hr=ri(2,10);
@@ -2176,7 +2152,7 @@ E("u4-net-build-parts", 4, ["10.12"], 1, "gen", function(){
        {t:"4 rectangles and 2 squares", fb:"That set only works for one special prism: the full net is 6 rectangles in pairs."},
        {t:"5 rectangles and 1 triangle", fb:"A rectangular prism has no triangular faces at all."}],
       "A right rectangular prism has 6 faces, and opposite faces match, so its net needs <b>6 rectangles in 3 matching pairs</b>.",
-      {mode:"rect-parts"}); q.figure=u4boxSVG(lr,wr,hr); return q;
+      {mode:"rect-parts"}); q.figure=rectangularPrismSVG(lr,wr,hr,lr+" cm",wr+" cm",hr+" cm"); return q;
   }
   if(mode==="incomplete-tri"){
     var L=ri(5,14);
@@ -2204,7 +2180,7 @@ E("u4-sa-rect-prism", 4, ["9.4"], 2, "gen", function(){
   var q=numq("Find the surface area of the right rectangular prism shown, in square centimetres.", sa, 0.01,
     "Work face by face. The front and back are "+l+" by "+h+", area "+fmt(l*h)+" each; the sides are "+w+" by "+h+", area "+fmt(w*h)+" each; and the top and bottom are "+l+" by "+w+", area "+fmt(l*w)+" each. Double each face area for its matching pair and add: \\[ \\begin{aligned} SA &= 2("+fmt(l*w)+") + 2("+fmt(l*h)+") + 2("+fmt(w*h)+") \\\\ &= "+sa+" \\end{aligned} \\] The surface area is <b>"+sa+" cm\\(^{2}\\)</b>.",
     {mode:"rect-sa", l:l, w:w, h:h});
-  q.figure=u4boxSVG(l,w,h);
+  q.figure=rectangularPrismSVG(l,w,h,l+" cm",w+" cm",h+" cm");
   return q;
 }, ["Picture the net: three different faces, each with a matching partner.", "Find the area of the top, the front and one side, add them, then double."]);
 
@@ -2225,7 +2201,7 @@ E("u4-sa-cylinder", 4, ["9.6"], 2, "gen", function(){
   var q=numq("Find the surface area of the right cylinder shown. Use \\(\\pi = 3.14\\) and give your answer in square centimetres, to one decimal place.", sa, 0.6,
     "Two circles plus the curved side, which unrolls into a rectangle. Each circle has area \\(3.14 \\times "+r+" \\times "+r+" = "+fmt(u4r2(3.14*r*r))+"\\). The rectangle has length the circumference, \\(2 \\times 3.14 \\times "+r+" = "+fmt(u4r2(2*3.14*r))+"\\), and width "+h+", so its area is \\("+fmt(u4r2(2*3.14*r))+" \\times "+h+" = "+fmt(u4r2(2*3.14*r*h))+"\\). Add the parts: \\[ \\begin{aligned} SA &= 2("+fmt(u4r2(3.14*r*r))+") + "+fmt(u4r2(2*3.14*r*h))+" \\\\ &= "+fmt(u4r2(2*3.14*r*r+2*3.14*r*h))+" \\\\ &\\approx "+fmt(sa)+" \\end{aligned} \\] The surface area is <b>"+fmt(sa)+" cm\\(^{2}\\)</b>.",
     {mode:"cyl-sa", r:r, h:h});
-  q.figure=u4cylSVG(r,h,false);
+  q.figure=cylinderSVG(r,h,r+" cm",h+" cm");
   return q;
 }, ["Unroll the cylinder in your mind: two circles and one rectangle.", "Use the radius for both circle areas and for the width around the curved side."]);
 
@@ -2259,7 +2235,7 @@ E("u4-vol-rect-prism", 4, ["9.11"], 1, "gen", function(){
     {t:String(V), fb:"Yes: length times width times height gives the space inside."}, opts,
     "Multiply the three dimensions: \\[ \\begin{aligned} V &= l \\times w \\times h \\\\ &= "+l+" \\times "+w+" \\times "+h+" \\\\ &= "+V+" \\end{aligned} \\] The volume is <b>"+V+" cm\\(^{3}\\)</b>.",
     {mode:"rect-vol", l:l, w:w, h:h});
-  q.figure=u4boxSVG(l,w,h);
+  q.figure=rectangularPrismSVG(l,w,h,l+" cm",w+" cm",h+" cm");
   return q;
 }, ["Volume counts the space inside the prism, so all three dimensions are used.", "Multiply length by width by height."]);
 
@@ -2280,7 +2256,7 @@ E("u4-vol-cylinder", 4, ["9.9"], 1, "gen", function(){
   var q=numq("Find the volume of the right cylinder shown. Use \\(\\pi = 3.14\\) and give your answer in cubic centimetres, to one decimal place.", V, 0.6,
     "A cylinder is a prism with a circular base, so its volume is base area times height: \\[ \\begin{aligned} V &= \\pi r^{2} h \\\\ &= 3.14 \\times "+r+"^{2} \\times "+h+" \\\\ &= "+fmt(V)+" \\end{aligned} \\] The volume is <b>"+fmt(V)+" cm\\(^{3}\\)</b>.",
     {mode:"cyl-vol", r:r, h:h});
-  q.figure=u4cylSVG(r,h,false);
+  q.figure=cylinderSVG(r,h,r+" cm",h+" cm");
   return q;
 }, ["Treat the cylinder like a prism whose base is a circle.", "Find the circle area with pi times radius squared, then multiply by the height."]);
 
@@ -2360,7 +2336,7 @@ E("u4-position-volume", 4, ["9.10"], 1, "gen", function(){
   var q=mcq("A fish tank shaped like a right rectangular prism is "+l+" cm long, "+w+" cm wide and "+h+" cm high, and it is full of water. The tank is tipped carefully onto a different face without spilling. What is the volume of water, in cubic centimetres?",
     {t:String(V), fb:"Yes: turning the tank over does not change the amount of water inside."}, opts,
     "Position does not affect volume. The same three dimensions multiply in any position: \\[ \\begin{aligned} V &= "+l+" \\times "+w+" \\times "+h+" \\\\ &= "+V+" \\end{aligned} \\] The volume of water is <b>"+V+" cm\\(^{3}\\)</b>.",
-    {mode:"tipped", l:l, w:w, h:h}); q.figure=u4boxSVG(l,w,h); return q;
+    {mode:"tipped", l:l, w:w, h:h}); q.figure=rectangularPrismSVG(l,w,h,l+" cm",w+" cm",h+" cm"); return q;
 }, ["Ask whether turning the tank changes any of its three dimensions.", "Multiply the same length, width and height: tipping only changes which face is on the bottom."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. 9.5 names solving a given problem involving surface area and 9.6 the strategies for determining the surface area of a right cylinder; the open top is the standard taught variation, worked by the net (one circle for the bottom plus the unrolled curved side). Indicator-wording ceiling.
@@ -2380,7 +2356,7 @@ E("u4-vol-cylinder-diam", 4, ["9.9","9.11"], 2, "gen", function(){
   var V=u4r1(3.14*r*r*h);
   var q=numq("A water tank is shaped like a right cylinder with diameter "+d+" cm and height "+h+" cm. How many cubic centimetres of water does it hold when full? Use \\(\\pi = 3.14\\) and give your answer to one decimal place.", V, 0.6,
     "Halve the diameter to get the radius, then use base area times height: \\[ \\begin{aligned} r &= "+d+" \\div 2 = "+r+" \\\\ V &= \\pi r^{2} h \\\\ &= 3.14 \\times "+r+"^{2} \\times "+h+" \\\\ &= "+fmt(V)+" \\end{aligned} \\] The tank holds <b>"+fmt(V)+" cm\\(^{3}\\)</b>.",
-    {mode:"diam-vol", r:r, h:h}); q.figure=u4cylSVG(r,h,true); return q;
+    {mode:"diam-vol", r:r, h:h}); q.figure=cylinderSVG(r,h,null,h+" cm",{dLab:(2*r)+" cm"}); return q;
 }, ["The formula needs the radius, but the problem gives the diameter.", "Halve the diameter first, then square the radius and multiply by pi and the height."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. Reverse construction, settled under the card's qualification: the guide's own suggested task for this unit inverts surface area to recover a dimension (determine the volume of a cube having a surface area of 96 cm2), the assembly uses Unit 6's taught equation solving on the face-built expression, and the consecutive integer options can be checked by substitution. One routine assembled from taught parts; removing its hardest step leaves taught procedures. Negative test.
@@ -2490,7 +2466,7 @@ E("u4-position-claim", 4, ["9.10"], 2, "var", varset([
        {t:"The student is wrong: the volume dropped to "+(w*h*h)+" cm\\(^{3}\\), because the box now rests on a smaller face.", fb:"That pairs the new base with the old height: in the new position the height is "+l+" cm, not "+h+" cm."},
        {t:"The student is wrong: the volume is still "+V+" cm\\(^{3}\\), because the height of the box did not change.", fb:"The volume is right, but the height did change: it is the base area that adjusted to keep the volume the same."}],
       "Position does not affect volume. In the first position the volume is \\("+l+" \\times "+w+" \\times "+h+" = "+V+"\\), and in the second position the same three dimensions multiply in a different order: \\("+w+" \\times "+h+" \\times "+l+" = "+V+"\\). The volume is <b>"+V+" cm\\(^{3}\\)</b> in both positions.",
-      {mode:"claim-taller", l:l, w:w, h:h}); q.figure=u4boxSVG(l,w,h); return q;
+      {mode:"claim-taller", l:l, w:w, h:h}); q.figure=rectangularPrismSVG(l,w,h,l+" cm",w+" cm",h+" cm"); return q;
   },
   function(){
     var r=ri(3,5), h=ri(9,14); if(h===2*r){ h=h+1; }
@@ -2501,7 +2477,7 @@ E("u4-position-claim", 4, ["9.10"], 2, "var", varset([
        {t:"The student is right: the volume is now about "+fmt(Y2)+" cm\\(^{3}\\), because the radius and the height trade places.", fb:"The radius is a property of the circular end and does not trade places with the height when the can tips."},
        {t:"The student is wrong: the volume is now about "+fmt(Y3)+" cm\\(^{3}\\), because a tipped can holds less than a standing can.", fb:"A sealed can holds the same amount in any position: tipping does not halve its volume."}],
       "Tipping the can changes which measurement points upward, but the can is unchanged: the radius is still "+r+" cm and the distance between the two circular ends is still "+h+" cm. \\[ \\begin{aligned} V &= 3.14 \\times "+r+"^{2} \\times "+h+" \\\\ &= "+fmt(V)+" \\end{aligned} \\] The volume is <b>"+fmt(V)+" cm\\(^{3}\\)</b>, the same as when the can stands upright.",
-      {mode:"claim-can", r:r, h:h}); q.figure=u4cylSVG(r,h,false); return q;
+      {mode:"claim-can", r:r, h:h}); q.figure=cylinderSVG(r,h,r+" cm",h+" cm"); return q;
   },
   function(){
     var V=pick([120,144,180,240,200,168]);
@@ -2585,7 +2561,7 @@ E("u4-net-draw-dims", 4, ["10.11"], 2, "gen", function(){
     var q=mcq("Priya is drawing a net for a right cylinder with radius "+r+" cm and height "+h+" cm. In the net, the curved side is drawn as a rectangle. Use \\(\\pi = 3.14\\). What are the length and width of that rectangle?",
       {t:key, fb:"Yes: the length wraps once around the circle, so it is the circumference, and the width is the height."}, opts,
       "The rectangle wraps once around the curved side, so its length is the circumference of the circular end: \\[ \\begin{aligned} C &= 2 \\times 3.14 \\times "+r+" \\\\ &= "+fmt(C)+" \\end{aligned} \\] Its width is the height of the cylinder. The rectangle measures <b>length "+fmt(C)+" cm, width "+h+" cm</b>.",
-      {mode:"draw-cyl", r:r, h:h}); q.figure=u4cylSVG(r,h,false); return q;
+      {mode:"draw-cyl", r:r, h:h}); q.figure=cylinderSVG(r,h,r+" cm",h+" cm"); return q;
   }
   var tr=pick([[3,4,5],[5,12,13],[6,8,10],[8,15,17],[9,12,15],[12,16,20]]);
   var a=tr[0], b=tr[1], c=tr[2], L=ri(4,16);
@@ -6158,7 +6134,7 @@ E("u4-tank-litres-gap", 4, ["9.9", "9.11"], 2, "gen", function(){
   var ctx=pick(["storage tank","water barrel","feed silo","rain barrel"]);
   var q=numq("A cylindrical "+ctx+" has a diameter of "+d+" cm and a height of "+h+" cm. How many litres of water does it hold when full? Use \\(\\pi = 3.14\\), and use 1000 cm\\(^{3}\\) = 1 L. Give your answer to two decimal places.", litres, 0.02,
     "Halve the diameter to get the radius, then find the volume: \\[ \\begin{aligned} r &= "+d+" \\div 2 = "+r+" \\\\ V &= \\pi r^{2} h \\\\ &= 3.14 \\times "+r+"^{2} \\times "+h+" \\\\ &= "+fmt(vol)+" \\text{ cm}^{3} \\end{aligned} \\] Convert to litres: \\("+fmt(vol)+" \\div 1000 = "+fmt(litres)+"\\). The answer is <b>"+fmt(litres)+" L</b>.",
-    {mode:"tank-litres", r:r, h:h}); q.figure=u4cylSVG(r,h,true); return q;
+    {mode:"tank-litres", r:r, h:h}); q.figure=cylinderSVG(r,h,null,h+" cm",{dLab:(2*r)+" cm"}); return q;
 }, ["The formula needs the radius, and the question asks for litres rather than cubic centimetres.", "Halve the diameter first, find the volume, then divide by 1000 to change the unit."]);
 
 E("u4-open-box-sa-gap", 4, ["9.3", "10.3"], 2, "gen", function(){

@@ -271,7 +271,7 @@ E("u4-tank-litres-gap", 4, ["9.9", "9.11"], 2, "gen", function(){
   var ctx=pick(["réservoir de rangement","baril d'eau","silo à grains","baril de pluie"]);
   var q=numq("Un "+ctx+" cylindrique a un diamètre de "+d+" cm et une hauteur de "+h+" cm. Combien de litres d'eau contient-il quand il est plein ? Utilise \\(\\pi = 3,14\\), et utilise 1000 cm\\(^{3}\\) = 1 L. Donne ta réponse avec deux décimales.", litres, 0.02,
     "Divise le diamètre par deux pour obtenir le rayon, puis trouve le volume : \\[ \\begin{aligned} r &= "+d+" \\div 2 = "+r+" \\\\ V &= \\pi r^{2} h \\\\ &= 3,14 \\times "+r+"^{2} \\times "+h+" \\\\ &= "+fmtD(vol)+" \\text{ cm}^{3} \\end{aligned} \\] Transforme en litres : \\("+fmtD(vol)+" \\div 1000 = "+fmtD(litres)+"\\). La réponse est <b>"+fmtD(litres)+" L</b>.",
-    {mode:"tank-litres", r:r, h:h}); q.figure=u4cylSVG(r,h,true); return q;
+    {mode:"tank-litres", r:r, h:h}); q.figure=cylinderSVG(r,h,null,h+" cm",{dLab:(2*r)+" cm"}); return q;
 }, ["La formule a besoin du rayon, et la question demande des litres plutôt que des centimètres cubes.", "Divise d'abord le diamètre par deux, trouve le volume, puis divise par 1000 pour changer d'unité."]);
 
 E("u4-open-box-sa-gap", 4, ["9.3", "10.3"], 2, "gen", function(){

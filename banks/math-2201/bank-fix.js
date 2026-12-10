@@ -1284,7 +1284,7 @@ E("u8-corresponding-algebra",8,["5.8"],2,"gen",function(){
     V,0.011,
     "Corresponding angles between parallel lines are equal: \\("+exprT(a,b)+" = "+exprT(c2,d)+"\\). Solving gives \\(x = "+x0+"\\). Substituting back: \\("+a+" \\times "+x0+(b>0?" + "+b:" - "+(-b))+" = \\)<b>\\("+V+"^\\circ\\)</b> (the other expression gives the same value, as it must).",
     {a:a,b:b,c:c2,d:d,x0:x0,V:V});
-  q.figure=transversalSVG("TR","("+expr(a,b)+")°","BR","?");
+  q.figure=transversalSVG("TR","("+expr(a,b)+")°","bottomBelowRight","("+expr(c2,d)+")°",{angle:V, parallel:true});
   return q;
 });
 // Level 3 audit Nov 29, 2026: retagged 3 to 2. A taught matching routine over three givens; care, not path-finding.
@@ -1630,7 +1630,7 @@ E("u8-cointerior-algebra",8,["5.8"],2,"gen",function(){
     ans,0.011,
     "Co-interior angles between parallel lines are supplementary: \\(("+exprT(a,b)+") + ("+exprT(c2,d)+") = 180\\). Solving gives \\(x = "+x0+"\\). The first angle is \\("+a+" \\times "+x0+(b>0?" + "+b:" - "+(-b))+" = "+V1+"^\\circ\\) and the second is \\("+V2+"^\\circ\\), so the angle asked for is <b>\\("+ans+"^\\circ\\)</b>.",
     {a:a,b:b,c:c2,d:d,x0:x0,V1:V1,V2:V2,mode:mode,ans:ans});
-  q.figure=transversalSVG("TR","("+expr(a,b)+")°","BR","?");
+  q.figure=transversalSVG("TR","("+expr(a,b)+")°","BR","("+expr(c2,d)+")°",{angle:V1, parallel:true});
   return q;
 });
 E("u8-congruence-perimeter",8,["5.6"],2,"gen",function(){

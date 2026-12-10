@@ -6573,32 +6573,7 @@ function u5eqCands(keyT,candTs){
 function u5slopes(){return [[1,2],[2,3],[3,2],[2,1],[3,1],[1,3],[4,3],[3,4],[5,2],[1,4],[5,4],[4,5],[-1,2],[-2,3],[-3,2],[-2,1],[-3,1],[-1,3],[-4,3],[-3,4],[-5,2],[-1,4],[-5,4],[-4,5]];}
 function u5ybRaw(mN,mD,b){var r=u5red(mN,mD);if(r[0]===0)return "y = "+b;var s="y = "+u5coef(r[0],r[1],"x");if(b>0)s+=" + "+b;else if(b<0)s+=" - "+(-b);return s;}
 function u5coef(n,d,v){var r=u5red(n,d);if(r[0]===0)return "0";if(r[1]===1){if(r[0]===1)return v;if(r[0]===-1)return "-"+v;return r[0]+v;}return u5fs(r[0],r[1])+v;}
-function u4boxSVG(l,w,h){
-  var s='<svg viewBox="0 0 300 190" xmlns="http://www.w3.org/2000/svg">';
-  s+='<polygon points="70,75 120,37 230,37 180,75" fill="'+FIG_SHADE+'" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  s+='<polygon points="180,75 230,37 230,117 180,155" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  s+='<rect x="70" y="75" width="110" height="80" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  s+='<line x1="120" y1="37" x2="120" y2="117" stroke="'+FIG_INK+'" stroke-width="1.4" stroke-dasharray="5 4"/>';
-  s+=_txt(125,172,l+" cm",13,false);
-  s+=_txt(56,115,h+" cm",13,false);
-  s+=_txt(212,26,w+" cm",13,false);
-  return s+"</svg>";
-}
 function u4r1(x){return Math.round(x*10)/10;}
-function u4cylSVG(r,h,useD){
-  var s='<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">';
-  s+='<ellipse cx="150" cy="52" rx="56" ry="16" fill="'+FIG_SHADE+'" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  s+='<path d="M 94 52 L 94 148 A 56 16 0 0 0 206 148 L 206 52" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  if(useD){
-    s+='<line x1="94" y1="52" x2="206" y2="52" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-    s+=_txt(150,30,(2*r)+" cm",13,false);
-  } else {
-    s+='<line x1="150" y1="52" x2="206" y2="52" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-    s+=_txt(178,40,r+" cm",13,false);
-  }
-  s+=_txt(224,104,h+" cm",13,false);
-  return s+"</svg>";
-}
 function u3PowDist(a, correctExp, pairs) {
   var out = [], seen = {};
   seen[String(correctExp)] = 1;
@@ -7214,7 +7189,7 @@ E("u5-pk-sa-rect-prism",5,["3.21"], 2, "gen", function(){
   var q=numq("Find the surface area of the right rectangular prism shown, in square centimetres.", sa, 0.01,
     "Work face by face. The front and back are "+l+" by "+h+", the sides are "+w+" by "+h+", and the top and bottom are "+l+" by "+w+": \\[ \\begin{aligned} SA &= 2(lw+lh+wh) \\\\ &= 2("+fmt(l*w)+"+"+fmt(l*h)+"+"+fmt(w*h)+") \\\\ &= 2("+fmt(l*w+l*h+w*h)+") \\\\ &= "+sa+" \\end{aligned} \\] The surface area is <b>"+sa+" cm\\(^{2}\\)</b>.",
     {mode:"rect-sa", l:l, w:w, h:h});
-  q.figure=u4boxSVG(l,w,h);
+  q.figure=rectangularPrismSVG(l,w,h,l+" cm",w+" cm",h+" cm");
   return q;
 }, ["Picture the net: three different faces, each with a matching partner.", "Find the area of the top, the front and one side, add them, then double."]);
 E("u5-pk-vol-cylinder",5,["3.21"], 1, "gen", function(){
@@ -7223,7 +7198,7 @@ E("u5-pk-vol-cylinder",5,["3.21"], 1, "gen", function(){
   var q=numq("Find the volume of the right cylinder shown. Use \\(\\pi = 3.14\\) and give your answer in cubic centimetres, to one decimal place.", V, 0.6,
     "A cylinder is a prism with a circular base, so its volume is base area times height: \\[ \\begin{aligned} V &= \\pi r^{2} h \\\\ &= 3.14 \\times "+r+"^{2} \\times "+h+" \\\\ &= "+fmt(V)+" \\end{aligned} \\] The volume is <b>"+fmt(V)+" cm\\(^{3}\\)</b>.",
     {mode:"cyl-vol", r:r, h:h});
-  q.figure=u4cylSVG(r,h,false);
+  q.figure=cylinderSVG(r,h,r+" cm",h+" cm");
   return q;
 }, ["Treat the cylinder like a prism whose base is a circle.", "Find the circle area with pi times radius squared, then multiply by the height."]);
 E("u5-pk-similar-context",5,["3.21"], 2, "gen", function () {
@@ -7828,7 +7803,7 @@ E("u8-pk-sa-rect-prism",8,["4.1"], 2, "gen", function(){
   var q=numq("Find the surface area of the right rectangular prism shown, in square centimetres.", sa, 0.01,
     "Work face by face. The front and back are "+l+" by "+h+", area "+fmt(l*h)+" each; the sides are "+w+" by "+h+", area "+fmt(w*h)+" each; and the top and bottom are "+l+" by "+w+", area "+fmt(l*w)+" each. Double each face area for its matching pair and add: \\[ \\begin{aligned} SA &= 2("+fmt(l*w)+") + 2("+fmt(l*h)+") + 2("+fmt(w*h)+") \\\\ &= "+sa+" \\end{aligned} \\] The surface area is <b>"+sa+" cm\\(^{2}\\)</b>.",
     {mode:"rect-sa", l:l, w:w, h:h});
-  q.figure=u4boxSVG(l,w,h);
+  q.figure=rectangularPrismSVG(l,w,h,l+" cm",w+" cm",h+" cm");
   return q;
 }, ["Picture the net: three different faces, each with a matching partner.", "Find the area of the top, the front and one side, add them, then double."]);
 E("u8-pk-multiply-monomial",8,["4.1"], 1, "gen", function(){

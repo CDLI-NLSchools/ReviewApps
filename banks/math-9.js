@@ -9038,17 +9038,6 @@ function u1numLineSVG(lo,hi){
   return out+'</svg>';
 }
 function u1r1(x){return Math.round(x*10)/10;}
-function u4boxSVG(l,w,h){
-  var s='<svg viewBox="0 0 300 190" xmlns="http://www.w3.org/2000/svg">';
-  s+='<polygon points="70,75 120,37 230,37 180,75" fill="'+FIG_SHADE+'" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  s+='<polygon points="180,75 230,37 230,117 180,155" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  s+='<rect x="70" y="75" width="110" height="80" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  s+='<line x1="120" y1="37" x2="120" y2="117" stroke="'+FIG_INK+'" stroke-width="1.4" stroke-dasharray="5 4"/>';
-  s+=_txt(125,172,l+" cm",13,false);
-  s+=_txt(56,115,h+" cm",13,false);
-  s+=_txt(212,26,w+" cm",13,false);
-  return s+"</svg>";
-}
 function u4triSVG(a,b,c,L){
   var s='<svg viewBox="0 0 310 190" xmlns="http://www.w3.org/2000/svg">';
   s+='<polygon points="150,120 240,120 150,40" fill="'+FIG_SHADE+'" stroke="'+FIG_INK+'" stroke-width="2"/>';
@@ -9060,20 +9049,6 @@ function u4triSVG(a,b,c,L){
   s+=_txt(44,110,a+" cm",13,false);
   s+=_txt(96,84,c+" cm",13,false);
   s+=_txt(198,32,L+" cm",13,false);
-  return s+"</svg>";
-}
-function u4cylSVG(r,h,useD){
-  var s='<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">';
-  s+='<ellipse cx="150" cy="52" rx="56" ry="16" fill="'+FIG_SHADE+'" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  s+='<path d="M 94 52 L 94 148 A 56 16 0 0 0 206 148 L 206 52" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  if(useD){
-    s+='<line x1="94" y1="52" x2="206" y2="52" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-    s+=_txt(150,30,(2*r)+" cm",13,false);
-  } else {
-    s+='<line x1="150" y1="52" x2="206" y2="52" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-    s+=_txt(178,40,r+" cm",13,false);
-  }
-  s+=_txt(224,104,h+" cm",13,false);
   return s+"</svg>";
 }
 function u4r1(x){return Math.round(x*10)/10;}
@@ -9593,7 +9568,7 @@ E("u2-pk-sa-rect-prism", 2, ["9.2"], 2, "gen", function(){
   var q=numq("Find the surface area of the right rectangular prism shown, in square centimetres.", sa, 0.01,
     "Work face by face. The front and back are "+l+" by "+h+", area "+fmt(l*h)+" each; the sides are "+w+" by "+h+", area "+fmt(w*h)+" each; and the top and bottom are "+l+" by "+w+", area "+fmt(l*w)+" each. Double each face area for its matching pair and add: \\[ \\begin{aligned} SA &= 2("+fmt(l*w)+") + 2("+fmt(l*h)+") + 2("+fmt(w*h)+") \\\\ &= "+sa+" \\end{aligned} \\] The surface area is <b>"+sa+" cm\\(^{2}\\)</b>.",
     {mode:"rect-sa", l:l, w:w, h:h});
-  q.figure=u4boxSVG(l,w,h);
+  q.figure=rectangularPrismSVG(l,w,h,l+" cm",w+" cm",h+" cm");
   return q;
 }, ["Picture the net: three different faces, each with a matching partner.", "Find the area of the top, the front and one side, add them, then double."]);
 E("u2-pk-sa-tri-prism", 2, ["9.2"], 2, "gen", function(){
@@ -9612,7 +9587,7 @@ E("u2-pk-sa-cylinder", 2, ["9.2"], 2, "gen", function(){
   var q=numq("Find the surface area of the right cylinder shown. Use \\(\\pi = 3.14\\) and give your answer in square centimetres, to one decimal place.", sa, 0.6,
     "Two circles plus the curved side, which unrolls into a rectangle. Each circle has area \\(3.14 \\times "+r+" \\times "+r+" = "+fmt(u4r2(3.14*r*r))+"\\). The rectangle has length the circumference, \\(2 \\times 3.14 \\times "+r+" = "+fmt(u4r2(2*3.14*r))+"\\), and width "+h+", so its area is \\("+fmt(u4r2(2*3.14*r))+" \\times "+h+" = "+fmt(u4r2(2*3.14*r*h))+"\\). Add the parts: \\[ \\begin{aligned} SA &= 2("+fmt(u4r2(3.14*r*r))+") + "+fmt(u4r2(2*3.14*r*h))+" \\\\ &= "+fmt(u4r2(2*3.14*r*r+2*3.14*r*h))+" \\\\ &\\approx "+fmt(sa)+" \\end{aligned} \\] The surface area is <b>"+fmt(sa)+" cm\\(^{2}\\)</b>.",
     {mode:"cyl-sa", r:r, h:h});
-  q.figure=u4cylSVG(r,h,false);
+  q.figure=cylinderSVG(r,h,r+" cm",h+" cm");
   return q;
 }, ["Unroll the cylinder in your mind: two circles and one rectangle.", "Use the radius for both circle areas and for the width around the curved side."]);
 E("u2-pk-sa-problem", 2, ["9.2"], 2, "gen", function(){

@@ -381,14 +381,6 @@ function u7ScaleFig(drawnW, drawnH, label){
   s+='</svg>'; return s;
 }
 
-function u7FigPair(w1,h1,t1,w2,h2,t2){
-  var u1=88/Math.max(w1,h1), u2=88/Math.max(w2,h2);
-  var s='<svg viewBox="0 0 300 180" width="300" height="180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two rectangles diagram">';
-  s+='<rect x="30" y="'+fmt(135-h1*u1,1)+'" width="'+fmt(w1*u1,1)+'" height="'+fmt(h1*u1,1)+'" fill="'+FIG_SHADE+'" fill-opacity="0.30" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  s+='<rect x="175" y="'+fmt(135-h2*u2,1)+'" width="'+fmt(w2*u2,1)+'" height="'+fmt(h2*u2,1)+'" fill="'+FIG_SHADE+'" fill-opacity="0.30" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  s+=figText(30+w1*u1/2,155,t1,12); s+=figText(175+w2*u2/2,155,t2,12);
-  return s+'</svg>';
-}
 
 
 
@@ -419,14 +411,6 @@ function u8gridSVG(points,polys,segs){
 
 function u7Ang(){ return pick([26,28,30,32,35,38,40,42,48,50,55,58,60,62,65]); }
 
-function u7FigTri(oL,aL,hL,angL){
-  var s='<svg viewBox="0 0 280 200" width="280" height="200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Right triangle diagram">';
-  s+='<polygon points="55,50 55,165 245,165" fill="'+FIG_SHADE+'" fill-opacity="0.30" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  s+='<path d="M 67 165 L 67 153 L 55 153" fill="none" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-  s+='<path d="M 219 165 A 26 26 0 0 1 228 154" fill="none" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-  s+=figText(24,108,oL,13); s+=figText(150,185,aL,13); s+=figText(163,92,hL,13); s+=figText(200,150,angL,13);
-  return s+'</svg>';
-}
 
 function u7fracStr(n,d){if(d<0){n=-n;d=-d;}var g=u7gcd(n,d);n/=g;d/=g;if(d===1)return String(n);return n+"/"+d;}
 
@@ -4423,7 +4407,7 @@ E("u7-quad-fourth-angle", 7, ["3.11"], 1, "gen", function(){
     ], "°"),
     "The interior angles of a quadrilateral add to \\(360^\\circ\\).\n\\[ \\begin{aligned} \\text{fourth angle} &= 360^\\circ - "+A+"^\\circ - "+B+"^\\circ - "+C+"^\\circ \\\\ &= "+D+"^\\circ \\end{aligned} \\]\nThe answer is <b>"+D+"°</b>.",
     {A:A, B:B, C:C, D:D});
-  q.figure=polygonSVG([[0,0],[9,0.8],[7.6,5.6],[1.2,5]], {L:["A","B","C","D"], ang:{0:A+"°", 1:B+"°", 2:C+"°", 3:"?"}, aria:"Quadrilateral with three angles labelled"});
+  q.figure=polygonSVG(quadPts(A,B,C,D), {L:["A","B","C","D"], ang:{0:A+"°", 1:B+"°", 2:C+"°", 3:"?"}, aria:"Quadrilateral with three angles labelled"});
   return q;
 }, ["Use the angle sum for a quadrilateral.", "Start by adding the three given angles, then subtract that total from 360."]);
 
@@ -4967,9 +4951,9 @@ E("u7-pk-trans-relationships", 7, ["3.12"], 2, "gen", function(){
     if(mode==="same") dis=u5DegOpts(numAns,[a, 90, numAns+20]);
   }
   var q=mcq(prompt, {t:ans, fb:corrFb}, dis, sol, {mode:mode,a:a});
-  if(mode==="alt") q.figure=transversalSVG("TR", a+"\u00B0", "BL", "?");
+  if(mode==="alt") q.figure=transversalSVG("TR", a+"\u00B0", "BL", "?", {angle:a, parallel:true});
   else if(mode==="vert") q.figure=u5VertSVG(a);
-  else if(mode==="same") q.figure=transversalSVG("TR", a+"\u00B0", "BR", "?");
+  else if(mode==="same") q.figure=transversalSVG("TR", a+"\u00B0", "BR", "?", {angle:a, parallel:true});
   return q;
 }, ["Name the angle pair first: its position decides whether the measures are equal or add to 180.", "Check that the two lines are parallel before using any equal angle relationship."]);
 
@@ -4986,22 +4970,22 @@ E("u7-pk-trans-find", 7, ["3.12"], 2, "gen", function(){
     {t:ans+"°", fb:"Yes: the two marked angles are "+p.name+", so they are "+(p.rel==="eq"?"equal":"supplementary, and 180 - "+a+" = "+ans)+"."},
     u5DegOpts(ans,[180-ans, a===ans?a+16:a, 90]),
     "The marked pair are "+p.name+". "+(p.rel==="eq"?"Those angles are equal when the lines are parallel.":"Those angles add to \\(180^\\circ\\) when the lines are parallel: \\(180^\\circ - "+a+"^\\circ = "+ans+"^\\circ\\).")+" The answer is <b>"+ans+"°</b>.", {a:a,rel:p.rel});
-  q.figure=transversalSVG(p.g,a+"°",p.k,"?"); return q;
+  q.figure=transversalSVG(p.g,a+"°",p.k,"?",{angle:a, parallel:true}); return q;
 }, ["Name the relationship between the two marked angles.", "Equal pairs keep the measure; same side interior pairs add to 180."]);
 
 E("u7-pk-context-transversal", 7, ["3.16"], 2, "gen", function(){
   var scenes=[
-    {s:"Two parallel streets are crossed by one straight side street", rel:"eq", name:"corresponding angles"},
-    {s:"Two parallel garden paths are crossed by a straight drainage channel", rel:"supp", name:"interior angles on the same side of the transversal"},
-    {s:"Two parallel rink boards are crossed by a straight centre line painted diagonally", rel:"eq", name:"alternate interior angles"},
-    {s:"Two parallel clotheslines are crossed by a straight support rope", rel:"supp", name:"interior angles on the same side of the transversal"}];
+    {s:"Two parallel streets are crossed by one straight side street", rel:"eq", pos:"bottomBelowRight", name:"corresponding angles"},
+    {s:"Two parallel garden paths are crossed by a straight drainage channel", rel:"supp", pos:"BR", name:"interior angles on the same side of the transversal"},
+    {s:"Two parallel rink boards are crossed by a straight centre line painted diagonally", rel:"eq", pos:"BL", name:"alternate interior angles"},
+    {s:"Two parallel clotheslines are crossed by a straight support rope", rel:"supp", pos:"BR", name:"interior angles on the same side of the transversal"}];
   var sc=pick(scenes); var a=pick([37,43,48,52,59,64,71,76,83,89,97,104,112,119,124,131,138,143,148,154]);
   var ans=sc.rel==="eq"?a:180-a;
   var q=mcq(sc.s+". One of the angles formed measures \\("+a+"^\\circ\\). A second marked angle is related to it as "+sc.name.toLowerCase()+". What is the measure of the second marked angle?",
     {t:ans+"°", fb:"Yes: "+sc.name+" formed by parallel lines are "+(sc.rel==="eq"?"equal":"supplementary, and 180 - "+a+" = "+ans)+"."},
     u5DegOpts(ans,[180-ans, a===ans?a+14:a, 90]),
     "The two lines are parallel, so "+sc.name.toLowerCase()+" apply. "+(sc.rel==="eq"?"Those angles are equal.":"Those angles add to \\(180^\\circ\\): \\(180^\\circ - "+a+"^\\circ = "+ans+"^\\circ\\).")+" The answer is <b>"+ans+"°</b>.", {a:a,rel:sc.rel});
-  q.figure=transversalSVG("TR",a+"°", sc.rel==="eq"?"BL":"BR", "?"); return q;
+  q.figure=transversalSVG("TR",a+"°", sc.pos, "?", {angle:a, parallel:true}); return q;
 }, ["Confirm the two lines in the story are parallel, then name the angle pair.", "Equal pairs keep the measure; same side interior pairs add to 180."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 2. The taught angle relation, a two-step equation, and substitution back: a fixed chain.
@@ -5021,7 +5005,7 @@ E("u7-pk-trans-algebra", 7, ["3.12"], 2, "gen", function(){
     {t:B+"°", fb:"Yes: solving gives x = "+x0+", and substituting back gives "+B+"°."},
     u5DegOpts(B,pool),
     (supp?("Same side interior angles add to \\(180^\\circ\\): \\[ \\begin{aligned} "+aC+"x + "+bC+"x + "+c+" &= 180 \\\\ "+(aC+bC)+"x &= "+(180-c)+" \\\\ x &= "+x0+" \\end{aligned} \\]"):("Alternate interior angles are equal: \\[ \\begin{aligned} "+aC+"x &= "+bC+"x + "+c+" \\\\ "+(aC-bC)+"x &= "+c+" \\\\ x &= "+x0+" \\end{aligned} \\]"))+" Substituting back, the asked angle is \\("+bC+"("+x0+") + "+c+" = "+B+"^\\circ\\). The answer is <b>"+B+"°</b>.", {x0:x0,B:B,supp:supp});
-  q.figure=transversalSVG(gPos,givenExpr,kPos,askedExpr); return q;
+  q.figure=transversalSVG(gPos,givenExpr,kPos,askedExpr,{angle:A, parallel:true}); return q;
 }, ["Name the pair from the diagram: the name tells you whether to set the expressions equal or add them to 180.", "Solve for x first, then substitute back into the asked expression."]);
 
 /* PK tranche metadata pass for Unit 7. pkFor is the unit's cluster
@@ -5868,7 +5852,7 @@ E("u8-pk-similar-check", 8, ["3.17"], 1, "gen", function(){
         {t:"Yes. Any two rectangles are similar because all their angles are right angles.", fb:"Equal angles are not enough: corresponding sides must also be in the same ratio, and here they are not."},
         {t:"No. Rectangle B is larger, so size alone rules out similarity.", fb:"The verdict is right but the reason is wrong: larger shapes can be similar. The side ratios are what fail here."} ], sol, {mode:"notsimilar"});
   }
-  q.figure=u7FigPair(w,h,"A: "+w+" by "+h, w2,h2,"B: "+w2+" by "+h2);
+  q.figure=rectanglePairSVG(w,h,"A: "+w+" by "+h, w2,h2,"B: "+w2+" by "+h2);
   return q;
 }, ["Similar shapes need equal corresponding angles and corresponding sides in the same ratio.", "Divide the width of B by the width of A, then do the same for the heights, and compare."]);
 
@@ -5880,7 +5864,7 @@ E("u8-pk-corresponding-sides", 8, ["3.18"], 2, "gen", function(){
   var opts=[ {t:fmtF(fromB?k:1/k,2), fb:"That is the scale factor in the opposite direction."},
              {t:String(b1-a1), fb:"That is the difference between the sides. A scale factor is a ratio, found by dividing, not subtracting."},
              {t:fmtF(k+0.5,2), fb:"Check the division: "+b1+" divided by "+a1+" is "+k+", not "+fmtF(k+0.5,2)+"."} ];
-  var _bo0=balOpts({t:fmtF(ans,2), fb:"Correct: corresponding sides of similar polygons are all in the one ratio."}, opts); var q=mcq(prompt, _bo0[0], _bo0[1], sol, {k:k, fromB:fromB}); q.figure=u7FigPair(a1,a2,"A: "+a1+" and "+a2, b1,b2,"B: "+b1+" and "+b2); return q;
+  var _bo0=balOpts({t:fmtF(ans,2), fb:"Correct: corresponding sides of similar polygons are all in the one ratio."}, opts); var q=mcq(prompt, _bo0[0], _bo0[1], sol, {k:k, fromB:fromB}); q.figure=rectanglePairSVG(a1,a2,"A: "+a1+" and "+a2, b1,b2,"B: "+b1+" and "+b2); return q;
 }, ["Corresponding sides of similar polygons are all in the same ratio.", "Divide a B side by its matching A side, then check the direction the question asks for."]);
 
 E("u8-pk-similar-missing-side", 8, ["3.18"], 2, "gen", function(){
@@ -5891,7 +5875,7 @@ E("u8-pk-similar-missing-side", 8, ["3.18"], 2, "gen", function(){
   var _bo0=balOpts({t:String(x), fb:"Correct: scale factor "+k+" applied to "+s+" gives "+x+"."}, [ {t:String(s+(b-a)), fb:"That adds the difference of the known pair. Similarity scales by multiplying, not by adding."},
       {t:fmtF(s/k,2), fb:"That divides by the scale factor, which is the direction for going from large back to small."},
       {t:String(s+k), fb:"That adds the scale factor to the side. The scale factor multiplies the side instead."} ]); var q=mcq(prompt, _bo0[0], _bo0[1], sol, {k:k,s:s});
-  q.figure=u7FigPair(a,s,"small: "+a+" and "+s, b,x,"large: "+b+" and ?");
+  q.figure=rectanglePairSVG(a,s,"small: "+a+" and "+s, b,x,"large: "+b+" and ?");
   return q;
 }, ["Find the scale factor from the pair of sides you know first.", "Divide the large known side by the small known side, then multiply the other small side by that factor."]);
 
@@ -6869,7 +6853,7 @@ E("u9-pk-choose-ratio", 9, ["5.1"], 1, "gen", function(){
   var q=mcq(prompt, {t:defs[c.ratio], fb:"Correct: the "+c.ratio+" ratio is the one built from the "+c.known+" and "+c.wanted+" sides."}, distract, sol, {ratio:c.ratio, ang:ang});
   var lab={ opposite:"opp", adjacent:"adj", hypotenuse:"hyp" };
   var oL=c.known==="opposite"?val:(c.wanted==="opposite"?"?":"opp"), aL=c.known==="adjacent"?val:(c.wanted==="adjacent"?"?":"adj"), hL=c.known==="hypotenuse"?val:(c.wanted==="hypotenuse"?"?":"hyp");
-  q.figure=u7FigTri(oL, aL, hL, ang+" deg");
+  q.figure=rightTriAngSVG(ang, oL, aL, hL, ang+"°");
   return q;
 }, ["Name the known and wanted sides relative to the marked angle first.", "Pick the ratio whose definition uses exactly those two sides."]);
 
@@ -6890,7 +6874,7 @@ E("u9-pk-unknown-angle", 9, ["5.2"], 2, "gen", function(){
     [ {t:d1+"°", fb:"That is 10 degrees too large: recheck the ratio before using the inverse key."},
       {t:d2+"°", fb:"That is off the computed value of about "+fmtF(angDeg,1)+" degrees: recheck which sides form the ratio."},
       {t:comp+"°", fb:"That is the other acute angle of the triangle (90 minus the answer), not the angle at the marked vertex."} ], sol, {mode:mode, correct:correct});
-  q.figure=u7FigTri(oL, aL, hL, "?");
+  q.figure=rightTriAngSVG(angDeg, oL, aL, hL, "?");
   return q;
 }, ["An unknown angle calls for the inverse of the ratio formed by the two known sides.", "Form the ratio from the known sides first, then apply the matching inverse ratio."]);
 
