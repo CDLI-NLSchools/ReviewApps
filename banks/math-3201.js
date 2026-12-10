@@ -2025,19 +2025,19 @@ E("u4-interpret-graph-model",4,["4.3"],2,"var",varset([
       "The initial population: 150 bacteria at time 0",
       ["The population of the sample after 150 hours","The time the bacteria take to double in size","The maximum population that the sample can hold"],
       "The crossing point is at t = 0, the start of the experiment, and its value is 150. In a model P(t) = a(b)^t, that starting value is a, the initial population.",{});
-    q.figure=plotSVG(fn,0,8,0,1300,{gx:1,gy:200,labelX:true});return q;},
+    q.figure=plotSVG(fn,0,8,0,1300,{gx:1,gy:200,labelX:true,labelY:true});return q;},
   function(){var fn=function(t){return 18000*Math.pow(0.5,t/6);};
     var q=mcq("The graph models the value of a side-by-side ATV bought in Labrador, in dollars, over time in years. Which statement is correct?",
       "The value halves every 6 years, dropping toward $0 without ever reaching it",
       ["The value drops by $3000 every year, falling by the same amount year after year","The value reaches $0 after 36 years, dropping until nothing is left at all","The value halves every year, dropping by half with each year that passes"],
       "The curve falls by a constant ratio, not a constant amount: it passes $9000 at 6 years and $4500 at 12 years, halving every 6 years. Like all decay of the form a(b)^t with 0 < b < 1, it approaches $0 but mathematically never arrives.",{});
-    q.figure=plotSVG(fn,0,24,0,19000,{gx:2,gy:3000,labelX:true});return q;},
+    q.figure=plotSVG(fn,0,24,0,19000,{gx:2,gy:3000,labelX:true,labelY:true});return q;},
   function(){var fn=function(t){return 60*Math.pow(3,t/4);};
     var q=mcq("The graph models the number of people who have heard a rumour in a school, over time in days. After how many days have 540 people heard the rumour?",
       "8 days",
       ["4 days","6 days","12 days"],
       "Read across from 540 on the vertical axis to the curve and down: the graph passes through (4, 180) and (8, 540), since the count triples every 4 days (60, 180, 540). It takes 8 days.",{});
-    q.figure=plotSVG(fn,0,10,0,2000,{gx:1,gy:250,labelX:true});return q;}
+    q.figure=plotSVG(fn,0,10,0,2000,{gx:1,gy:250,labelX:true,labelY:true});return q;}
 ]));
 // LEVELBASIS: u4-solve-common-base=one cued step
 E("u4-solve-common-base",4,["4.7"],1,"gen",function(){
