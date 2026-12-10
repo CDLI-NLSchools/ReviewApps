@@ -60,6 +60,15 @@ function u1mult(a,p){return a===1?"("+p+")":(a===-1?"-("+p+")":""+a+"("+p+")");}
 
 E("u1-write-operation",1,["1.1"],1,"gen",function(){
   var a1=0,a2=0,b1=0,b2=0,op=1,f="",g="",correct="",ds=[],res="",tries=0;
+  function u1gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a||1;}
+  /* Dec 10, 2026 (GCF ruling retest): the stem asks for a single
+     SIMPLIFIED expression, so the quotient mode may not key an
+     unreduced fraction. Reject proportional linears (a1*b2 = a2*b1,
+     a common polynomial factor, e.g. (2x + 2)/(x + 1)) and a common
+     integer factor of the two contents (e.g. (-5x - 5)/(-5x + 5)).
+     a1*b2 + a2*b1 = 0 is also rejected: the two sign-flip distractors
+     are then the same rational function in different dress. */
+  function quotBad(){return op===4&&(a1*b2===a2*b1||u1gcd(u1gcd(a1,b1),u1gcd(a2,b2))>1||a1*b2+a2*b1===0);}
   do{
     a1=u1nz(-5,5);a2=u1nz(-5,5);b1=ri(-8,8);b2=u1nz(-7,7);op=ri(1,4);
     f=u1lin(a1,b1);g=u1lin(a2,b2);
@@ -68,7 +77,7 @@ E("u1-write-operation",1,["1.1"],1,"gen",function(){
     else if(op===3){var A=a1*a2,M=a1*b2+a2*b1,C=b1*b2;res=u1quad(A,M,C);correct="\\("+res+"\\)";ds=["\\("+u1quad(A,a1*b2,C)+"\\)","\\("+u1quad(A,M,b1+b2)+"\\)","\\("+u1quad(a1+a2,M,C)+"\\)"];}
     else{correct=u1frac(f,g);ds=[u1frac(g,f),u1frac(f,u1lin(a2,-b2)),u1frac(u1lin(a1,-b1),g)];}
     tries++;
-  }while((new Set([correct].concat(ds)).size<4||(op===4&&a2===-a1&&b2===-b1))&&tries<100);
+  }while((new Set([correct].concat(ds)).size<4||quotBad())&&tries<300);
   var opName=["","(f + g)(x)","(f - g)(x)","(fg)(x)","(f/g)(x)"][op],sol;
   if(op===1)sol="Add the two functions term by term: \\[ \\begin{aligned} (f + g)(x) &= ("+f+") + ("+g+") \\\\ &= "+res+" \\end{aligned} \\] So \\((f + g)(x) = \\) <b>"+correct+"</b>.";
   else if(op===2)sol="Subtract the second function, changing the sign of each of its terms: \\[ \\begin{aligned} (f - g)(x) &= ("+f+") - ("+g+") \\\\ &= "+res+" \\end{aligned} \\] So \\((f - g)(x) = \\) <b>"+correct+"</b>.";
@@ -247,6 +256,11 @@ E("u1-compose-equation",1,["1.5"],2,"gen",function(){
   }
   if(shape===3){
     var c3=u1nz(-5,9),a3=ri(1,4),b3=(a3===1)?u1nz(-7,7):ri(-7,7);
+    /* Dec 10, 2026 (GCF ruling retest): "in simplified form" may not
+       key a perfect-square common factor left under the root
+       (sqrt(4x + 8) for 2 sqrt(x + 2)); a3 = 4 is the only slope
+       that can produce one, so reroll the intercept then. */
+    while(a3===4&&(b3+c3)%4===0)b3=ri(-7,7);
     var f3="\\sqrt{"+u1lin(1,c3)+"}",g3=u1lin(a3,b3);
     var corr3="\\(\\sqrt{"+u1lin(a3,b3+c3)+"}\\)";
     var gof3="\\("+(a3===1?"":a3)+"\\sqrt{"+u1lin(1,c3)+"}"+u1sgnT(b3)+"\\)";
@@ -7233,13 +7247,20 @@ E("u4-pk-factor-common",4,["3.1"],1,"gen",function(){
   var cands=[ d+"("+polyPS(shifted)+")",
               gcfS+"("+polyPS(midFlip)+")",
               gcfS+"("+polyPS(constFlip)+")",
-              "x^"+k+"("+polyPS(scaled)+")".replace("x^1","x"),
+              (k>1?"x^"+k:"x")+"("+polyPS(scaled)+")",
               (d+1)+"x"+(k>1?"^"+k:"")+"("+insideS+")" ];
   if(A1===0) cands.splice(1,1);
+  /* Dec 10, 2026 (GCF ruling retest): the generation guard above
+     already keeps the remainder unfactorable (content 1, nonzero
+     constant, and a quadratic remainder whose discriminant is never
+     a perfect square); the solution now says so, since "no factor
+     common to all of its terms" alone does not prove completeness. */
+  var remWhy=(A2===0)?", and a linear factor cannot be broken down further"
+                     :", and that quadratic does not factor further over the integers";
   return mcq("Factor completely: \\("+polyPS(origP)+"\\)",
     "\\("+key+"\\)",
     u3Opts("\\("+key+"\\)", cands.map(function(s){ return "\\("+s+"\\)"; })),
-    "Every term of \\("+polyPS(origP)+"\\) is divisible by \\("+gcfS+"\\), and the remaining factor \\("+insideS+"\\) has no factor common to all of its terms:"+
+    "Every term of \\("+polyPS(origP)+"\\) is divisible by \\("+gcfS+"\\), and the remaining factor \\("+insideS+"\\) has no factor common to all of its terms"+remWhy+":"+
     "\\[ "+polyPS(origP)+" = "+key+" \\]"+
     "So the complete factorization is <b>\\("+key+"\\)</b>.",
     {d:d, k:k});

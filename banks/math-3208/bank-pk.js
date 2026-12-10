@@ -888,13 +888,20 @@ E("u4-pk-factor-common",4,["3.1"],1,"gen",function(){
   var cands=[ d+"("+polyPS(shifted)+")",
               gcfS+"("+polyPS(midFlip)+")",
               gcfS+"("+polyPS(constFlip)+")",
-              "x^"+k+"("+polyPS(scaled)+")".replace("x^1","x"),
+              (k>1?"x^"+k:"x")+"("+polyPS(scaled)+")",
               (d+1)+"x"+(k>1?"^"+k:"")+"("+insideS+")" ];
   if(A1===0) cands.splice(1,1);
+  /* Dec 10, 2026 (GCF ruling retest): the generation guard above
+     already keeps the remainder unfactorable (content 1, nonzero
+     constant, and a quadratic remainder whose discriminant is never
+     a perfect square); the solution now says so, since "no factor
+     common to all of its terms" alone does not prove completeness. */
+  var remWhy=(A2===0)?", and a linear factor cannot be broken down further"
+                     :", and that quadratic does not factor further over the integers";
   return mcq("Factor completely: \\("+polyPS(origP)+"\\)",
     "\\("+key+"\\)",
     u3Opts("\\("+key+"\\)", cands.map(function(s){ return "\\("+s+"\\)"; })),
-    "Every term of \\("+polyPS(origP)+"\\) is divisible by \\("+gcfS+"\\), and the remaining factor \\("+insideS+"\\) has no factor common to all of its terms:"+
+    "Every term of \\("+polyPS(origP)+"\\) is divisible by \\("+gcfS+"\\), and the remaining factor \\("+insideS+"\\) has no factor common to all of its terms"+remWhy+":"+
     "\\[ "+polyPS(origP)+" = "+key+" \\]"+
     "So the complete factorization is <b>\\("+key+"\\)</b>.",
     {d:d, k:k});
