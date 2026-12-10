@@ -57,9 +57,9 @@ E("u2-sqrt-perfect", 2, ["6.9"], 1, "gen", function(){
   }
   var p=ri(2,9); var q=ri(3,11); var g=0;
   while(u2gcd(p,q)!==1&&g<40){p=ri(2,9);q=ri(3,11);g++;}
-  var fopts=[{t:"\\("+FR(p+1,q)+"\\)", fb:"En le mettant au carré, on obtient un mauvais numérateur : vérifie les deux parties."},
-             {t:"\\("+FR(p,q+1)+"\\)", fb:"En le mettant au carré, on obtient un mauvais dénominateur : vérifie les deux parties."},
-             {t:"\\("+FR(p-1,q)+"\\)", fb:"En le mettant au carré, on obtient un numérateur plus petit que celui montré."}];
+  var fcands=[[p+1,q,"En le mettant au carré, on obtient un mauvais numérateur : vérifie les deux parties."],[p,q+1,"En le mettant au carré, on obtient un mauvais dénominateur : vérifie les deux parties."],[p-1,q,"En le mettant au carré, on obtient un numérateur plus petit que celui montré."],[p+2,q,"En le mettant au carré, on obtient un mauvais numérateur : vérifie les deux parties."],[p,q+2,"En le mettant au carré, on obtient un mauvais dénominateur : vérifie les deux parties."],[p+1,q+1,"En le mettant au carré, on obtient un mauvais numérateur et un mauvais dénominateur : vérifie les deux parties."],[p-1,q+1,"En le mettant au carré, on obtient un mauvais numérateur et un mauvais dénominateur : vérifie les deux parties."]];
+  var fopts=[],fseen={};fseen[p+"/"+q]=1;
+  for(var fi=0;fi<fcands.length&&fopts.length<3;fi++){var fa=fcands[fi][0],fb2=fcands[fi][1],fg=u2gcd(fa,fb2),fk=(fa/fg)+"/"+(fb2/fg);if(fa<1||fb2<2||fseen[fk])continue;fseen[fk]=1;fopts.push({t:"\\("+FR(fa,fb2)+"\\)", fb:fcands[fi][2]});}
   var qq = mcq("Que vaut \\(\\sqrt{"+FR(p*p,q*q)+"}\\) ?", {t:"\\("+FR(p,q)+"\\)", fb:"Oui : les deux parties au carré donnent les parties montrées."}, fopts,
     "Le numérateur "+(p*p)+" est "+p+" au carré, et le dénominateur "+(q*q)+" est "+q+" au carré. \\[ \\sqrt{"+FR(p*p,q*q)+"} = "+FR(p,q)+" \\] La racine carrée est <b>\\("+FR(p,q)+"\\)</b>.",
     {mode:"fraction", p:p, q:q});

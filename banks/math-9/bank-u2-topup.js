@@ -28,7 +28,7 @@ E("u2-sqrt-fraction", 2, ["6.9"], 1, "gen", function(){
       {t:"\\("+FR(a+1,b+1)+"\\)", fb:"Squaring it changes both parts: compare each part with the one shown."}
     ];
     var opts=[], seen={};
-    for(var i=0;i<cands.length&&opts.length<3;i++){if(cands[i].t!==correct&&!seen[cands[i].t]){seen[cands[i].t]=1;opts.push(cands[i]);}}
+    for(var i=0;i<cands.length&&opts.length<3;i++){var mm=cands[i].t.match(/frac\{(\d+)\}\{(\d+)\}/);var kk=cands[i].t;if(mm){var gn=u2gcd(+mm[1],+mm[2]);kk=(+mm[1]/gn)+"/"+(+mm[2]/gn);}if(cands[i].t!==correct&&!seen[kk]){seen[kk]=1;opts.push(cands[i]);}}
     var q = mcq("What is \\(\\sqrt{"+FR(a*a,b*b)+"}\\)? Give the exact value.", {t:correct, fb:"Yes: "+a+" squared is "+(a*a)+" and "+b+" squared is "+(b*b)+"."}, opts,
       "Root the top and the bottom separately: \\[ \\begin{aligned} \\sqrt{"+FR(a*a,b*b)+"} &= "+FR(a,b)+" \\end{aligned} \\] The square root is <b>\\("+FR(a,b)+"\\)</b>.",
       {mode:"fraction", a:a, b:b});
@@ -58,7 +58,7 @@ E("u2-number-from-root", 2, ["6.11"], 1, "gen", function(){
       {t:"\\("+FR(p*p,q)+"\\)", fb:"Only the top was squared: the bottom part must be squared as well."}
     ];
     var opts=[], seen={};
-    for(var i=0;i<cands.length&&opts.length<3;i++){if(cands[i].t!==correct&&!seen[cands[i].t]){seen[cands[i].t]=1;opts.push(cands[i]);}}
+    for(var i=0;i<cands.length&&opts.length<3;i++){var mm=cands[i].t.match(/frac\{(\d+)\}\{(\d+)\}/);var kk=cands[i].t;if(mm){var gn=u2gcd(+mm[1],+mm[2]);kk=(+mm[1]/gn)+"/"+(+mm[2]/gn);}if(cands[i].t!==correct&&!seen[kk]){seen[kk]=1;opts.push(cands[i]);}}
     var qq = mcq("A positive number has square root \\("+FR(p,q)+"\\) . What is the number?", {t:correct, fb:"Yes: square the top and the bottom separately."}, opts,
       "Squaring undoes a square root, and both parts are squared: \\[ \\begin{aligned} \\left("+FR(p,q)+"\\right)^{2} &= "+FR(p,q)+" \\times "+FR(p,q)+" \\\\ &= "+FR(p*p,q*q)+" \\end{aligned} \\] The number is <b>\\("+FR(p*p,q*q)+"\\)</b>.",
       {mode:"fraction", p:p, q:q});

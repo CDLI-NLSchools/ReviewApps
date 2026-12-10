@@ -563,9 +563,7 @@ E("u2-pk-rise-run", 2, ["2.4"], 1, "gen", function(){
   var obj=pick(["garden ramp","deck step stringer","loading ramp","shed roof edge"]);
   var q=mcq("The diagram shows a "+obj+". What is its slope, written as rise over run?",
     {t:u7Frac(rise,run), fb:"Correct: slope is rise over run, "+rise+" over "+run+", which reduces to "+u7Frac(rise,run)+"."},
-    [{t:u7Frac(run,rise), fb:"This swaps rise and run. Slope puts the rise on top."},
-     {t:String(rise+run), fb:"Adding rise and run does not give slope. Slope is a ratio, rise divided by run."},
-     {t:String(Math.max(1,rise*run)), fb:"Multiplying rise by run does not give slope. Divide the rise by the run."}],
+    riseRunDs(rise,run),
     "Slope is rise over run. \\[ \\begin{aligned} m &= \\frac{\\text{rise}}{\\text{run}} = \\frac{"+rise+"}{"+run+"} \\\\ &= "+u7Frac(rise,run)+" \\end{aligned} \\] The answer is <b>"+u7Frac(rise,run)+"</b>.",
     {rise:rise,run:run});
   q.figure=u7RampFig(rise,run,"Rise and run"); return q;

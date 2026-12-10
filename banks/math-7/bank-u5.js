@@ -408,7 +408,7 @@ E("u5-reasonable", 5, ["6.23","6.22"], 2, "var", varset([
     return mcq("Mia calculates "+"\\("+u5disp(9,4)+"\\)"+" - "+"\\("+u5disp(5,4)+"\\)"+" and writes the answer as "+u5M(4,8)+". What is the correct answer in lowest terms?",
       {t:u5M(1,1),fb:"Yes: the difference is 4/4, which is exactly one whole."},
       [{t:"\\(\\frac{4}{8}\\)",fb:"That is Mia's answer. She changed the denominator to 8, but the parts are quarters and stay quarters."},
-       {t:"\\(\\frac{2}{4}\\)",fb:"That uses the numerator 2, but 9 - 5 = 4, not 2."},
+       {t:"\\(\\frac{2}{8}\\)",fb:"That uses the numerator 2, but 9 - 5 = 4, not 2."},
        {t:u5M(14,4),fb:"That adds the numerators, giving 14/4. The question asks for a difference, so the numerators are subtracted."}],
       "Subtract the whole numbers and the fraction parts, or work in quarters throughout.\\[ \\begin{aligned} "+u5disp(9,4)+" - "+u5disp(5,4)+" &= "+FR(4,4)+" \\\\ &= 1 \\end{aligned} \\] The correct answer is <b>1</b>.",
       {mode:"reasonable-4"});

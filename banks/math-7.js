@@ -1491,12 +1491,13 @@ E("u3-sort-repeat-term", 3, ["3.10","3.11"], 2, "gen", function(){
     return rep?[1,3]:[1,4];
   }
   var opts=[], seenT={};
-  var target=drawFrac(wantRep); opts.push(target); seenT[target[0]+"/"+target[1]]=1;
+  var rk=function(f){var r=u3simp(f[0],f[1]);return r[0]+"/"+r[1];};
+  var target=drawFrac(wantRep); opts.push(target); seenT[rk(target)]=1;
   while(opts.length<4&&guard++<50){
-    var f=drawFrac(!wantRep), key=f[0]+"/"+f[1];
+    var f=drawFrac(!wantRep), key=rk(f);
     if(seenT[key])continue; seenT[key]=1; opts.push(f);
   }
-  while(opts.length<4){var fb2=wantRep?[1,4]:[1,3]; if(!seenT[fb2[0]+"/"+fb2[1]]){opts.push(fb2); seenT["1/"+fb2[1]]=1;} else break;}
+  while(opts.length<4){var fb2=wantRep?[1,4]:[1,3]; if(!seenT[rk(fb2)]){opts.push(fb2); seenT[rk(fb2)]=1;} else break;}
   var mk=function(f,ok){
     return {t:"\\("+FR(f[0],f[1])+"\\)", fb:ok?("Yes: in lowest terms the denominator is "+u3simp(f[0],f[1])[1]+", which has a prime factor other than 2 or 5 (repeating) or only 2s and 5s (terminating)."):("That fraction is the other type: simplify it, then check the prime factors of its denominator.")};
   };
@@ -3510,7 +3511,7 @@ E("u5-reasonable", 5, ["6.23","6.22"], 2, "var", varset([
     return mcq("Mia calculates "+"\\("+u5disp(9,4)+"\\)"+" - "+"\\("+u5disp(5,4)+"\\)"+" and writes the answer as "+u5M(4,8)+". What is the correct answer in lowest terms?",
       {t:u5M(1,1),fb:"Yes: the difference is 4/4, which is exactly one whole."},
       [{t:"\\(\\frac{4}{8}\\)",fb:"That is Mia's answer. She changed the denominator to 8, but the parts are quarters and stay quarters."},
-       {t:"\\(\\frac{2}{4}\\)",fb:"That uses the numerator 2, but 9 - 5 = 4, not 2."},
+       {t:"\\(\\frac{2}{8}\\)",fb:"That uses the numerator 2, but 9 - 5 = 4, not 2."},
        {t:u5M(14,4),fb:"That adds the numerators, giving 14/4. The question asks for a difference, so the numerators are subtracted."}],
       "Subtract the whole numbers and the fraction parts, or work in quarters throughout.\\[ \\begin{aligned} "+u5disp(9,4)+" - "+u5disp(5,4)+" &= "+FR(4,4)+" \\\\ &= 1 \\end{aligned} \\] The correct answer is <b>1</b>.",
       {mode:"reasonable-4"});
@@ -4454,11 +4455,12 @@ E("u7-range-basic",7,["11.7"],1,"gen",function(){
 },["The range measures spread: largest value minus smallest value.","Start by finding the largest and smallest values in the set."]);
 
 E("u7-prob-basic",7,["12.1","12.2"],1,"gen",function(){
+  var _vk=function(a){var p=String(a).split("/");if(p.length!==2)return String(a);var n=+p[0],d=+p[1];if(!d||isNaN(n)||isNaN(d))return String(a);if(n===0)return "0";var g=1;for(var i=2;i<=Math.min(Math.abs(n),d);i++){if(n%i===0&&d%i===0)g=i;}return (n/g)+"/"+(d/g);};
   var mode=pick(["bag","bag","die","spinner","zero"]);
   if(mode==="zero"){
     var cols=["red","blue","green"];var counts=[ri(2,5),ri(2,5),ri(2,5)];var total=counts[0]+counts[1]+counts[2];
     var absent=pick(["purple","orange","yellow"]);
-    var ds=[{t:"1/"+total,fb:"There are no "+absent+" marbles in the bag, so this event cannot happen."},{t:"0/"+counts[0],fb:"A probability of 0 is written as 0. No "+absent+" marbles means the event is impossible."},{t:"1",fb:"A probability of 1 means the event is certain. Drawing "+absent+" is impossible here, not certain."}];
+    var ds=[{t:"1/"+total,fb:"There are no "+absent+" marbles in the bag, so this event cannot happen."},{t:""+counts[0]+"/"+total,fb:"That is the probability of drawing a red marble, a colour that is in the bag. No "+absent+" marbles means the probability is 0."},{t:"1",fb:"A probability of 1 means the event is certain. Drawing "+absent+" is impossible here, not certain."}];
     return mcq("A bag holds "+counts[0]+" red, "+counts[1]+" blue and "+counts[2]+" green marbles. One marble is drawn at random. What is the probability of drawing a "+absent+" marble?",
       {t:"0",fb:"Yes: there are no "+absent+" marbles, so the probability is 0."},ds,
       "There are 0 "+absent+" marbles out of "+total+" in total. \\(P = "+FR(0,total)+" = 0\\). The probability is <b>0</b>.",{mode:"zero"});
@@ -4468,26 +4470,26 @@ E("u7-prob-basic",7,["12.1","12.2"],1,"gen",function(){
     var fav={"an even number":3,"an odd number":3,"a number greater than 4":2,"a number less than 3":2,"a 6":1,"a number greater than 2":4}[target];
     var cs=u7fracStr(fav,6);
     var alts=[u7fracStr(6-fav,6),fav+"/6",u7fracStr(fav+1,6),u7fracStr(fav,6-fav+6)];
-    var seen={};seen[cs]=1;var ds=[];
-    alts.forEach(function(a){if(!seen[a]){seen[a]=1;ds.push({t:"\\("+a+"\\)",fb:"Count the favourable faces first, then write favourable over 6 and simplify."});}});
-    var extra=2;while(ds.length<3){var a=u7fracStr(extra,6);if(!seen[a]){seen[a]=1;ds.push({t:"\\("+a+"\\)",fb:"Count the favourable faces first, then write favourable over 6 and simplify."});}extra++;}
+    var seen={};seen[_vk(cs)]=1;var ds=[];
+    alts.forEach(function(a){if(!seen[_vk(a)]){seen[_vk(a)]=1;ds.push({t:"\\("+a+"\\)",fb:"Count the favourable faces first, then write favourable over 6 and simplify."});}});
+    var extra=2;while(ds.length<3){var a=u7fracStr(extra,6);if(!seen[_vk(a)]){seen[_vk(a)]=1;ds.push({t:"\\("+a+"\\)",fb:"Count the favourable faces first, then write favourable over 6 and simplify."});}extra++;}
     return mcq("A fair six-sided die is rolled once. What is the probability of rolling "+target+"?",
       {t:"\\("+cs+"\\)",fb:"Yes: "+fav+" of the 6 faces match, and "+fav+"/6 simplifies to "+cs+"."},ds.slice(0,3),
       "There are "+fav+" favourable faces out of 6. \\(P = "+FR(fav,6)+" = "+cs+"\\). The probability is <b>\\("+cs+"\\)</b>.",{mode:"die"});
   }
   if(mode==="spinner"){
     var secs=pick([4,6,8]);var favSecs=ri(1,secs-1);var cs2=u7fracStr(favSecs,secs);
-    var seen2={};seen2[cs2]=1;var ds2=[];
-    [u7fracStr(secs-favSecs,secs),favSecs+"/"+secs,u7fracStr(favSecs+1,secs),u7fracStr(1,secs)].forEach(function(a){if(!seen2[a]&&ds2.length<3){seen2[a]=1;ds2.push({t:"\\("+a+"\\)",fb:"Use the number of matching sections over the total number of equal sections, then simplify."});}});
-    var e2=2;while(ds2.length<3){var a2=u7fracStr(e2,secs);if(!seen2[a2]){seen2[a2]=1;ds2.push({t:"\\("+a2+"\\)",fb:"Use matching sections over total sections, then simplify."});}e2++;}
+    var seen2={};seen2[_vk(cs2)]=1;var ds2=[];
+    [u7fracStr(secs-favSecs,secs),favSecs+"/"+secs,u7fracStr(favSecs+1,secs),u7fracStr(1,secs)].forEach(function(a){if(!seen2[_vk(a)]&&ds2.length<3){seen2[_vk(a)]=1;ds2.push({t:"\\("+a+"\\)",fb:"Use the number of matching sections over the total number of equal sections, then simplify."});}});
+    var e2=2;while(ds2.length<3){var a2=u7fracStr(e2,secs);if(!seen2[_vk(a2)]){seen2[_vk(a2)]=1;ds2.push({t:"\\("+a2+"\\)",fb:"Use matching sections over total sections, then simplify."});}e2++;}
     return mcq("A spinner has "+secs+" equal sections. Exactly "+favSecs+" of the sections are shaded. What is the probability of landing on a shaded section?",
       {t:"\\("+cs2+"\\)",fb:"Yes: "+favSecs+" of "+secs+" sections are shaded, which simplifies to "+cs2+"."},ds2.slice(0,3),
       "Favourable sections: "+favSecs+". Total sections: "+secs+". \\(P = "+FR(favSecs,secs)+" = "+cs2+"\\). The probability is <b>\\("+cs2+"\\)</b>.",{mode:"spinner"});
   }
   var r=ri(1,6),b=ri(1,6),g=ri(0,5);var total2=r+b+g;var colPick=pick(["red","blue"]);var fav2=colPick==="red"?r:b;
-  var cs3=u7fracStr(fav2,total2);var seen3={};seen3[cs3]=1;var ds3=[];
-  [u7fracStr(total2-fav2,total2),fav2+"/"+total2,u7fracStr(fav2,total2-fav2),u7fracStr(fav2+1,total2)].forEach(function(a){if(!seen3[a]&&ds3.length<3){seen3[a]=1;ds3.push({t:"\\("+a+"\\)",fb:"The numerator counts only the "+colPick+" marbles, and the denominator is the total number of marbles. Simplify at the end."});}});
-  var e3=1;while(ds3.length<3){var a3=u7fracStr(e3,total2+3);if(!seen3[a3]){seen3[a3]=1;ds3.push({t:"\\("+a3+"\\)",fb:"Count the "+colPick+" marbles over the total, then simplify."});}e3++;}
+  var cs3=u7fracStr(fav2,total2);var seen3={};seen3[_vk(cs3)]=1;var ds3=[];
+  [u7fracStr(total2-fav2,total2),fav2+"/"+total2,u7fracStr(fav2,total2-fav2),u7fracStr(fav2+1,total2)].forEach(function(a){if(!seen3[_vk(a)]&&ds3.length<3){seen3[_vk(a)]=1;ds3.push({t:"\\("+a+"\\)",fb:"The numerator counts only the "+colPick+" marbles, and the denominator is the total number of marbles. Simplify at the end."});}});
+  var e3=1;while(ds3.length<3){var a3=u7fracStr(e3,total2+3);if(!seen3[_vk(a3)]){seen3[_vk(a3)]=1;ds3.push({t:"\\("+a3+"\\)",fb:"Count the "+colPick+" marbles over the total, then simplify."});}e3++;}
   return mcq("A bag holds "+r+" red, "+b+" blue"+(g?" and "+g+" green":"")+" marbles. One marble is drawn at random. What is the probability of drawing a "+colPick+" marble?",
     {t:"\\("+cs3+"\\)",fb:"Yes: "+fav2+" of the "+total2+" marbles are "+colPick+", which simplifies to "+cs3+"."},ds3.slice(0,3),
     "Favourable outcomes: "+fav2+". Total outcomes: "+total2+". \\(P = "+FR(fav2,total2)+" = "+cs3+"\\). The probability is <b>\\("+cs3+"\\)</b>.",{mode:"bag"});
@@ -4680,6 +4682,7 @@ E("u7-sample-space",7,["12.3","12.4"],1,"gen",function(){
     "The events are independent, so multiply: \\("+A[1]+" \\times "+B[1]+" = "+tot+"\\). The sample space has <b>"+tot+"</b> outcomes.",{mode:"count"});
 },["For two independent events, multiply the outcome counts to size the sample space.","Start by counting the outcomes of each event on its own."]);
 E("u7-exp-vs-theor",7,["12.6"],1,"gen",function(){
+  var _vk=function(a){var p=String(a).split("/");if(p.length!==2)return String(a);var n=+p[0],d=+p[1];if(!d||isNaN(n)||isNaN(d))return String(a);if(n===0)return "0";var g=1;for(var i=2;i<=Math.min(Math.abs(n),d);i++){if(n%i===0&&d%i===0)g=i;}return (n/g)+"/"+(d/g);};
   var trials=pick([20,40,50,100]);var theo=pick([["rolling a 6 on a die",1,6],["flipping heads",1,2],["landing on one section of a four-section spinner",1,4],["drawing a red marble from 3 red and 2 blue",3,5]]);
   var expected=theo[1]/theo[2]*trials;var obs=Math.max(1,Math.round(expected+ri(-4,4)));var guard=0;while(obs===expected&&guard<10){obs=Math.max(1,Math.round(expected+ri(-4,4)));guard++;}
   var expP=obs/trials;var mode=pick(["expfrac","compare"]);
@@ -4692,15 +4695,16 @@ E("u7-exp-vs-theor",7,["12.6"],1,"gen",function(){
       "Experimental probability: \\("+FR(obs,trials)+"\\). Theoretical probability: \\("+FR(theo[1],theo[2])+"\\). Comparing the two, <b>"+larger.toLowerCase()+"</b>.",{mode:"compare"});
   }
   var cs=u7fracStr(obs,trials);
-  var seen={};seen[cs]=1;var ds=[];
-  [u7fracStr(theo[1],theo[2]),obs+"/"+trials,u7fracStr(trials-obs,trials)].forEach(function(a){if(!seen[a]&&ds.length<3){seen[a]=1;ds.push({t:"\\("+a+"\\)",fb:"Experimental probability uses the observed count over the number of trials, then simplifies."});}});
-  var e=2;while(ds.length<3){var a2=u7fracStr(e,trials);if(!seen[a2]){seen[a2]=1;ds.push({t:"\\("+a2+"\\)",fb:"Experimental probability uses the observed count over the number of trials, then simplifies."});}e++;}
+  var seen={};seen[_vk(cs)]=1;var ds=[];
+  [u7fracStr(theo[1],theo[2]),obs+"/"+trials,u7fracStr(trials-obs,trials)].forEach(function(a){if(!seen[_vk(a)]&&ds.length<3){seen[_vk(a)]=1;ds.push({t:"\\("+a+"\\)",fb:"Experimental probability uses the observed count over the number of trials, then simplifies."});}});
+  var e=2;while(ds.length<3){var a2=u7fracStr(e,trials);if(!seen[_vk(a2)]){seen[_vk(a2)]=1;ds.push({t:"\\("+a2+"\\)",fb:"Experimental probability uses the observed count over the number of trials, then simplifies."});}e++;}
   return mcq("In "+trials+" trials of "+theo[0]+", the outcome occurred "+obs+" times. What is the experimental probability of the outcome?",
     {t:"\\("+cs+"\\)",fb:"Yes: "+obs+" successes out of "+trials+" trials simplifies to "+cs+"."},ds,
     "Experimental probability is successes over trials. \\(P = "+FR(obs,trials)+" = "+cs+"\\). The experimental probability is <b>\\("+cs+"\\)</b>.",{mode:"expfrac"});
 },["Experimental probability comes from results: successes divided by trials.","Start by writing the observed count over the total number of trials."]);
 
 E("u7-two-events-prob",7,["12.1","12.5"],2,"gen",function(){
+  var _vk=function(a){var p=String(a).split("/");if(p.length!==2)return String(a);var n=+p[0],d=+p[1];if(!d||isNaN(n)||isNaN(d))return String(a);if(n===0)return "0";var g=1;for(var i=2;i<=Math.min(Math.abs(n),d);i++){if(n%i===0&&d%i===0)g=i;}return (n/g)+"/"+(d/g);};
   var fam=pick(["twocoin","coindie","coindie","spincoin","spindie","twospin","dicesum"]);
   var fav,total,desc,target;
   if(fam==="twocoin"){var tg=pick([["two heads",1],["two tails",1],["exactly one head",2],["at least one head",3],["exactly one tail",2]]);fav=tg[1];total=4;desc="two coins are tossed";target=tg[0];}
@@ -4711,9 +4715,9 @@ E("u7-two-events-prob",7,["12.1","12.5"],2,"gen",function(){
   else {var t=ri(2,9);fav=t<=7?t-1:13-t;total=36;desc="two dice are rolled";target="a total of "+t;}
   var opener=pick(["When ","At a games table, when ","In a class game, when ","During a board game, when "]);
   var cs=u7fracStr(fav,total);
-  var seen={};seen[cs]=1;var ds=[];
-  [u7fracStr(total-fav,total),fav+"/"+total,u7fracStr(fav+1,total),u7fracStr(fav,total+6)].forEach(function(a){if(!seen[a]&&ds.length<3){seen[a]=1;ds.push({t:"\\("+a+"\\)",fb:"Count the matching combined outcomes over the full sample space, then simplify."});}});
-  var e=3;while(ds.length<3){var a2=u7fracStr(e,total);if(!seen[a2]){seen[a2]=1;ds.push({t:"\\("+a2+"\\)",fb:"Count the matching combined outcomes over the full sample space, then simplify."});}e++;}
+  var seen={};seen[_vk(cs)]=1;var ds=[];
+  [u7fracStr(total-fav,total),fav+"/"+total,u7fracStr(fav+1,total),u7fracStr(fav,total+6)].forEach(function(a){if(!seen[_vk(a)]&&ds.length<3){seen[_vk(a)]=1;ds.push({t:"\\("+a+"\\)",fb:"Count the matching combined outcomes over the full sample space, then simplify."});}});
+  var e=3;while(ds.length<3){var a2=u7fracStr(e,total);if(!seen[_vk(a2)]){seen[_vk(a2)]=1;ds.push({t:"\\("+a2+"\\)",fb:"Count the matching combined outcomes over the full sample space, then simplify."});}e++;}
   return mcq(opener+desc+", what is the theoretical probability of getting "+target+"?",
     {t:"\\("+cs+"\\)",fb:"Yes: "+fav+" of the "+total+" combined outcomes match, which simplifies to "+cs+"."},ds,
     "The sample space has "+total+" equally likely outcomes and "+fav+" match the target. \\(P = "+FR(fav,total)+" = "+cs+"\\). The probability is <b>\\("+cs+"\\)</b>.",{mode:"two",fam:fam});

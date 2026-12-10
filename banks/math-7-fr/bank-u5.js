@@ -453,7 +453,7 @@ E("u5-reasonable", 5, ["6.23","6.22"], 2, "var", varset([
     return mcq("Mia calcule "+"\\("+u5disp(9,4)+"\\)"+" - "+"\\("+u5disp(5,4)+"\\)"+" et écrit la réponse "+u5M(4,8)+". Quelle est la réponse correcte sous sa forme la plus simple ?",
       {t:u5M(1,1),fb:"Oui : la différence est 4/4, ce qui est exactement un tout."},
       [{t:"\\(\\frac{4}{8}\\)",fb:"C'est la réponse de Mia. Elle a changé le dénominateur pour 8, mais les parties sont des quarts et restent des quarts."},
-       {t:"\\(\\frac{2}{4}\\)",fb:"Cela utilise le numérateur 2, mais 9 - 5 = 4, et non 2."},
+       {t:"\\(\\frac{2}{8}\\)",fb:"Cela utilise le numérateur 2, mais 9 - 5 = 4, et non 2."},
        {t:u5M(14,4),fb:"Cela additionne les numérateurs, ce qui donne 14/4. La question demande une différence, donc on soustrait les numérateurs."}],
       "Soustrais les parties entières et les parties fractionnaires, ou travaille en quarts du début à la fin.\\[ \\begin{aligned} "+u5disp(9,4)+" - "+u5disp(5,4)+" &= "+FR(4,4)+" \\\\ &= 1 \\end{aligned} \\] La réponse correcte est <b>1</b>.",
       {mode:"reasonable-4"});

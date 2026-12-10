@@ -1436,9 +1436,9 @@ E("u6-pk-sqrt-perfect",6,["3.53"], 1, "gen", function(){
   }
   var p=ri(2,9); var q=ri(3,11); var g=0;
   while(u2gcd(p,q)!==1&&g<40){p=ri(2,9);q=ri(3,11);g++;}
-  var fopts=[{t:"\\("+FR(p+1,q)+"\\)", fb:"Squaring it gives the wrong numerator: check both parts."},
-             {t:"\\("+FR(p,q+1)+"\\)", fb:"Squaring it gives the wrong denominator: check both parts."},
-             {t:"\\("+FR(p-1,q)+"\\)", fb:"Squaring it gives a smaller numerator than the one shown."}];
+  var fcands=[[p+1,q,"Squaring it gives the wrong numerator: check both parts."],[p,q+1,"Squaring it gives the wrong denominator: check both parts."],[p-1,q,"Squaring it gives a smaller numerator than the one shown."],[p+2,q,"Squaring it gives the wrong numerator: check both parts."],[p,q+2,"Squaring it gives the wrong denominator: check both parts."],[p+1,q+1,"Squaring it gives the wrong numerator and denominator: check both parts."],[p-1,q+1,"Squaring it gives the wrong numerator and denominator: check both parts."]];
+  var fopts=[],fseen={};fseen[p+"/"+q]=1;
+  for(var fi=0;fi<fcands.length&&fopts.length<3;fi++){var fa=fcands[fi][0],fb2=fcands[fi][1],fg=u2gcd(fa,fb2),fk=(fa/fg)+"/"+(fb2/fg);if(fa<1||fb2<2||fseen[fk])continue;fseen[fk]=1;fopts.push({t:"\\("+FR(fa,fb2)+"\\)", fb:fcands[fi][2]});}
   var qq = mcq("What is \\(\\sqrt{"+FR(p*p,q*q)+"}\\)?", {t:"\\("+FR(p,q)+"\\)", fb:"Yes: both parts square to the parts shown."}, fopts,
     "The numerator "+(p*p)+" is "+p+" squared, and the denominator "+(q*q)+" is "+q+" squared. \\[ \\sqrt{"+FR(p*p,q*q)+"} = "+FR(p,q)+" \\] The square root is <b>\\("+FR(p,q)+"\\)</b>.",
     {mode:"fraction", p:p, q:q});

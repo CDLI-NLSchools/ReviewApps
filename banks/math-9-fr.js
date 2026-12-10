@@ -806,9 +806,9 @@ E("u2-sqrt-perfect", 2, ["6.9"], 1, "gen", function(){
   }
   var p=ri(2,9); var q=ri(3,11); var g=0;
   while(u2gcd(p,q)!==1&&g<40){p=ri(2,9);q=ri(3,11);g++;}
-  var fopts=[{t:"\\("+FR(p+1,q)+"\\)", fb:"En le mettant au carré, on obtient un mauvais numérateur : vérifie les deux parties."},
-             {t:"\\("+FR(p,q+1)+"\\)", fb:"En le mettant au carré, on obtient un mauvais dénominateur : vérifie les deux parties."},
-             {t:"\\("+FR(p-1,q)+"\\)", fb:"En le mettant au carré, on obtient un numérateur plus petit que celui montré."}];
+  var fcands=[[p+1,q,"En le mettant au carré, on obtient un mauvais numérateur : vérifie les deux parties."],[p,q+1,"En le mettant au carré, on obtient un mauvais dénominateur : vérifie les deux parties."],[p-1,q,"En le mettant au carré, on obtient un numérateur plus petit que celui montré."],[p+2,q,"En le mettant au carré, on obtient un mauvais numérateur : vérifie les deux parties."],[p,q+2,"En le mettant au carré, on obtient un mauvais dénominateur : vérifie les deux parties."],[p+1,q+1,"En le mettant au carré, on obtient un mauvais numérateur et un mauvais dénominateur : vérifie les deux parties."],[p-1,q+1,"En le mettant au carré, on obtient un mauvais numérateur et un mauvais dénominateur : vérifie les deux parties."]];
+  var fopts=[],fseen={};fseen[p+"/"+q]=1;
+  for(var fi=0;fi<fcands.length&&fopts.length<3;fi++){var fa=fcands[fi][0],fb2=fcands[fi][1],fg=u2gcd(fa,fb2),fk=(fa/fg)+"/"+(fb2/fg);if(fa<1||fb2<2||fseen[fk])continue;fseen[fk]=1;fopts.push({t:"\\("+FR(fa,fb2)+"\\)", fb:fcands[fi][2]});}
   var qq = mcq("Que vaut \\(\\sqrt{"+FR(p*p,q*q)+"}\\) ?", {t:"\\("+FR(p,q)+"\\)", fb:"Oui : les deux parties au carré donnent les parties montrées."}, fopts,
     "Le numérateur "+(p*p)+" est "+p+" au carré, et le dénominateur "+(q*q)+" est "+q+" au carré. \\[ \\sqrt{"+FR(p*p,q*q)+"} = "+FR(p,q)+" \\] La racine carrée est <b>\\("+FR(p,q)+"\\)</b>.",
     {mode:"fraction", p:p, q:q});
@@ -2383,7 +2383,7 @@ E("u2-sqrt-fraction", 2, ["6.9"], 1, "gen", function(){
       {t:"\\("+FR(a+1,b+1)+"\\)", fb:"En le mettant au carré, on change les deux parties : compare chaque partie avec celle montrée."}
     ];
     var opts=[], seen={};
-    for(var i=0;i<cands.length&&opts.length<3;i++){if(cands[i].t!==correct&&!seen[cands[i].t]){seen[cands[i].t]=1;opts.push(cands[i]);}}
+    for(var i=0;i<cands.length&&opts.length<3;i++){var mm=cands[i].t.match(/frac\{(\d+)\}\{(\d+)\}/);var kk=cands[i].t;if(mm){var gn=u2gcd(+mm[1],+mm[2]);kk=(+mm[1]/gn)+"/"+(+mm[2]/gn);}if(cands[i].t!==correct&&!seen[kk]){seen[kk]=1;opts.push(cands[i]);}}
     var q = mcq("Que vaut \\(\\sqrt{"+FR(a*a,b*b)+"}\\) ? Donne la valeur exacte.", {t:correct, fb:"Oui : "+a+" au carré donne "+(a*a)+" et "+b+" au carré donne "+(b*b)+"."}, opts,
       "Prends la racine du haut et du bas séparément : \\[ \\begin{aligned} \\sqrt{"+FR(a*a,b*b)+"} &= "+FR(a,b)+" \\end{aligned} \\] La racine carrée est <b>\\("+FR(a,b)+"\\)</b>.",
       {mode:"fraction", a:a, b:b});
@@ -2413,7 +2413,7 @@ E("u2-number-from-root", 2, ["6.11"], 1, "gen", function(){
       {t:"\\("+FR(p*p,q)+"\\)", fb:"Seul le haut a été mis au carré : le bas doit aussi être mis au carré."}
     ];
     var opts=[], seen={};
-    for(var i=0;i<cands.length&&opts.length<3;i++){if(cands[i].t!==correct&&!seen[cands[i].t]){seen[cands[i].t]=1;opts.push(cands[i]);}}
+    for(var i=0;i<cands.length&&opts.length<3;i++){var mm=cands[i].t.match(/frac\{(\d+)\}\{(\d+)\}/);var kk=cands[i].t;if(mm){var gn=u2gcd(+mm[1],+mm[2]);kk=(+mm[1]/gn)+"/"+(+mm[2]/gn);}if(cands[i].t!==correct&&!seen[kk]){seen[kk]=1;opts.push(cands[i]);}}
     var qq = mcq("Un nombre positif a pour racine carrée \\("+FR(p,q)+"\\) . Quel est ce nombre ?", {t:correct, fb:"Oui : mets le haut et le bas au carré séparément."}, opts,
       "Mettre au carré annule une racine carrée, et les deux parties sont mises au carré : \\[ \\begin{aligned} \\left("+FR(p,q)+"\\right)^{2} &= "+FR(p,q)+" \\times "+FR(p,q)+" \\\\ &= "+FR(p*p,q*q)+" \\end{aligned} \\] Le nombre est <b>\\("+FR(p*p,q*q)+"\\)</b>.",
       {mode:"fraction", p:p, q:q});

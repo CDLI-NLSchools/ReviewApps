@@ -601,8 +601,10 @@ E("u1-error-simplify-gen",1,["3.7"],2,"gen",function(){
   if(fam==="one"){
     var bb=ri(2,6),m=ri(2,9),a2=bb*m;
     var expr2=FR(linS(a2,0),linS(bb,0)),stu2=linS(m,0);
+    var trapCands=[""+(a2-bb),FR(""+a2,""+(bb*bb)),FR(""+(a2+bb),""+bb)],trapVals=[a2-bb,a2/(bb*bb),(a2+bb)/bb],trap=trapCands[2];
+    for(var ti=0;ti<3;ti++){if(Math.abs(trapVals[ti]-m)>1e-9){trap=trapCands[ti];break;}}
     return mcq("A student simplifies \\("+expr2+"\\) and gets \\("+stu2+"\\). What is the <b>correct</b> simplified form?",
-      MV(""+m),[MV(stu2),MV(FR(""+a2,""+bb)),MV(linS(1,0))],
+      MV(""+m),[MV(stu2),MV(trap),MV(linS(1,0))],
       "Divide the numerator and the denominator by \\("+bb+"x\\): \\(\\frac{"+a2+"x}{"+bb+"x} = \\frac{"+a2+"}{"+bb+"} = "+m+"\\). The \\(x\\) in the numerator cancels with the \\(x\\) in the denominator, leaving 1 in the numerator where the student kept an \\(x\\). The correct simplified form is <b>\\("+m+"\\)</b>.",
       {fam:fam,a:a2,bb:bb,m:m});
   }

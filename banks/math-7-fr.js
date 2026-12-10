@@ -1618,12 +1618,13 @@ E("u3-sort-repeat-term", 3, ["3.10","3.11"], 2, "gen", function(){
     return rep?[1,3]:[1,4];
   }
   var opts=[], seenT={};
-  var target=drawFrac(wantRep); opts.push(target); seenT[target[0]+"/"+target[1]]=1;
+  var rk=function(f){var r=u3simp(f[0],f[1]);return r[0]+"/"+r[1];};
+  var target=drawFrac(wantRep); opts.push(target); seenT[rk(target)]=1;
   while(opts.length<4&&guard++<50){
-    var f=drawFrac(!wantRep), key=f[0]+"/"+f[1];
+    var f=drawFrac(!wantRep), key=rk(f);
     if(seenT[key])continue; seenT[key]=1; opts.push(f);
   }
-  while(opts.length<4){var fb2=wantRep?[1,4]:[1,3]; if(!seenT[fb2[0]+"/"+fb2[1]]){opts.push(fb2); seenT["1/"+fb2[1]]=1;} else break;}
+  while(opts.length<4){var fb2=wantRep?[1,4]:[1,3]; if(!seenT[rk(fb2)]){opts.push(fb2); seenT[rk(fb2)]=1;} else break;}
   var mk=function(f,ok){
     return {t:"\\("+FR(f[0],f[1])+"\\)", fb:ok?("Oui : sous forme irréductible, le dénominateur est "+u3simp(f[0],f[1])[1]+", qui a un facteur premier autre que 2 ou 5 (périodique) ou seulement des 2 et des 5 (fini)."):("Cette fraction est de l'autre type : réduis-la, puis vérifie les facteurs premiers de son dénominateur.")};
   };
@@ -3714,7 +3715,7 @@ E("u5-reasonable", 5, ["6.23","6.22"], 2, "var", varset([
     return mcq("Mia calcule "+"\\("+u5disp(9,4)+"\\)"+" - "+"\\("+u5disp(5,4)+"\\)"+" et écrit la réponse "+u5M(4,8)+". Quelle est la réponse correcte sous sa forme la plus simple ?",
       {t:u5M(1,1),fb:"Oui : la différence est 4/4, ce qui est exactement un tout."},
       [{t:"\\(\\frac{4}{8}\\)",fb:"C'est la réponse de Mia. Elle a changé le dénominateur pour 8, mais les parties sont des quarts et restent des quarts."},
-       {t:"\\(\\frac{2}{4}\\)",fb:"Cela utilise le numérateur 2, mais 9 - 5 = 4, et non 2."},
+       {t:"\\(\\frac{2}{8}\\)",fb:"Cela utilise le numérateur 2, mais 9 - 5 = 4, et non 2."},
        {t:u5M(14,4),fb:"Cela additionne les numérateurs, ce qui donne 14/4. La question demande une différence, donc on soustrait les numérateurs."}],
       "Soustrais les parties entières et les parties fractionnaires, ou travaille en quarts du début à la fin.\\[ \\begin{aligned} "+u5disp(9,4)+" - "+u5disp(5,4)+" &= "+FR(4,4)+" \\\\ &= 1 \\end{aligned} \\] La réponse correcte est <b>1</b>.",
       {mode:"reasonable-4"});
@@ -4712,11 +4713,12 @@ E("u7-range-basic",7,["11.7"],1,"gen",function(){
 },["L'étendue mesure la dispersion : la plus grande valeur moins la plus petite valeur.","Commence par trouver la plus grande et la plus petite valeur de l'ensemble."]);
 
 E("u7-prob-basic",7,["12.1","12.2"],1,"gen",function(){
+  var _vk=function(a){var p=String(a).split("/");if(p.length!==2)return String(a);var n=+p[0],d=+p[1];if(!d||isNaN(n)||isNaN(d))return String(a);if(n===0)return "0";var g=1;for(var i=2;i<=Math.min(Math.abs(n),d);i++){if(n%i===0&&d%i===0)g=i;}return (n/g)+"/"+(d/g);};
   var mode=pick(["bag","bag","die","spinner","zero"]);
   if(mode==="zero"){
     var cols=["red","blue","green"];var counts=[ri(2,5),ri(2,5),ri(2,5)];var total=counts[0]+counts[1]+counts[2];
     var absent=pick(["violette","orange","jaune"]);
-    var ds=[{t:"1/"+total,fb:"Il n'y a aucune bille "+absent+" dans le sac, donc cet évènement ne peut pas se produire."},{t:"0/"+counts[0],fb:"Une probabilité de 0 s'écrit 0. Aucune bille "+absent+" signifie que l'évènement est impossible."},{t:"1",fb:"Une probabilité de 1 signifie que l'évènement est certain. Piger une bille "+absent+" est impossible ici, pas certain."}];
+    var ds=[{t:"1/"+total,fb:"Il n'y a aucune bille "+absent+" dans le sac, donc cet évènement ne peut pas se produire."},{t:""+counts[0]+"/"+total,fb:"C'est la probabilité de piger une bille rouge, une couleur qui est dans le sac. Aucune bille "+absent+" signifie que la probabilité est 0."},{t:"1",fb:"Une probabilité de 1 signifie que l'évènement est certain. Piger une bille "+absent+" est impossible ici, pas certain."}];
     return mcq("Un sac contient "+counts[0]+" billes rouges, "+counts[1]+" billes bleues et "+counts[2]+" billes vertes. On pige une bille au hasard. Quelle est la probabilité de piger une bille "+absent+" ?",
       {t:"0",fb:"Oui : il n'y a aucune bille "+absent+", donc la probabilité est 0."},ds,
       "Il y a 0 bille "+absent+" sur "+total+" au total. \\(P = "+FR(0,total)+" = 0\\). La probabilité est <b>0</b>.",{mode:"zero"});
@@ -4726,26 +4728,26 @@ E("u7-prob-basic",7,["12.1","12.2"],1,"gen",function(){
     var fav={"un nombre pair":3,"un nombre impair":3,"un nombre supérieur à 4":2,"un nombre inférieur à 3":2,"un 6":1,"un nombre supérieur à 2":4}[target];
     var cs=u7fracStr(fav,6);
     var alts=[u7fracStr(6-fav,6),fav+"/6",u7fracStr(fav+1,6),u7fracStr(fav,6-fav+6)];
-    var seen={};seen[cs]=1;var ds=[];
-    alts.forEach(function(a){if(!seen[a]){seen[a]=1;ds.push({t:"\\("+a+"\\)",fb:"Compte d'abord les faces favorables, puis écris les favorables sur 6 et simplifie."});}});
-    var extra=2;while(ds.length<3){var a=u7fracStr(extra,6);if(!seen[a]){seen[a]=1;ds.push({t:"\\("+a+"\\)",fb:"Compte d'abord les faces favorables, puis écris les favorables sur 6 et simplifie."});}extra++;}
+    var seen={};seen[_vk(cs)]=1;var ds=[];
+    alts.forEach(function(a){if(!seen[_vk(a)]){seen[_vk(a)]=1;ds.push({t:"\\("+a+"\\)",fb:"Compte d'abord les faces favorables, puis écris les favorables sur 6 et simplifie."});}});
+    var extra=2;while(ds.length<3){var a=u7fracStr(extra,6);if(!seen[_vk(a)]){seen[_vk(a)]=1;ds.push({t:"\\("+a+"\\)",fb:"Compte d'abord les faces favorables, puis écris les favorables sur 6 et simplifie."});}extra++;}
     return mcq("On lance une fois un dé équitable à six faces. Quelle est la probabilité d'obtenir "+target+" ?",
       {t:"\\("+cs+"\\)",fb:"Oui : "+fav+" des 6 faces correspondent, et "+fav+"/6 se simplifie en "+cs+"."},ds.slice(0,3),
       "Il y a "+fav+" faces favorables sur 6. \\(P = "+FR(fav,6)+" = "+cs+"\\). La probabilité est <b>\\("+cs+"\\)</b>.",{mode:"die"});
   }
   if(mode==="spinner"){
     var secs=pick([4,6,8]);var favSecs=ri(1,secs-1);var cs2=u7fracStr(favSecs,secs);
-    var seen2={};seen2[cs2]=1;var ds2=[];
-    [u7fracStr(secs-favSecs,secs),favSecs+"/"+secs,u7fracStr(favSecs+1,secs),u7fracStr(1,secs)].forEach(function(a){if(!seen2[a]&&ds2.length<3){seen2[a]=1;ds2.push({t:"\\("+a+"\\)",fb:"Utilise le nombre de sections correspondantes sur le nombre total de sections égales, puis simplifie."});}});
-    var e2=2;while(ds2.length<3){var a2=u7fracStr(e2,secs);if(!seen2[a2]){seen2[a2]=1;ds2.push({t:"\\("+a2+"\\)",fb:"Utilise les sections correspondantes sur le total des sections, puis simplifie."});}e2++;}
+    var seen2={};seen2[_vk(cs2)]=1;var ds2=[];
+    [u7fracStr(secs-favSecs,secs),favSecs+"/"+secs,u7fracStr(favSecs+1,secs),u7fracStr(1,secs)].forEach(function(a){if(!seen2[_vk(a)]&&ds2.length<3){seen2[_vk(a)]=1;ds2.push({t:"\\("+a+"\\)",fb:"Utilise le nombre de sections correspondantes sur le nombre total de sections égales, puis simplifie."});}});
+    var e2=2;while(ds2.length<3){var a2=u7fracStr(e2,secs);if(!seen2[_vk(a2)]){seen2[_vk(a2)]=1;ds2.push({t:"\\("+a2+"\\)",fb:"Utilise les sections correspondantes sur le total des sections, puis simplifie."});}e2++;}
     return mcq("Une roulette compte "+secs+" sections égales. Exactement "+favSecs+" des sections sont ombrées. Quelle est la probabilité de tomber sur une section ombrée ?",
       {t:"\\("+cs2+"\\)",fb:"Oui : "+favSecs+" des "+secs+" sections sont ombrées, ce qui se simplifie en "+cs2+"."},ds2.slice(0,3),
       "Sections favorables : "+favSecs+". Nombre total de sections : "+secs+". \\(P = "+FR(favSecs,secs)+" = "+cs2+"\\). La probabilité est <b>\\("+cs2+"\\)</b>.",{mode:"spinner"});
   }
   var r=ri(1,6),b=ri(1,6),g=ri(0,5);var total2=r+b+g;var colPick=pick(["rouge","bleue"]);var colPl=colPick==="rouge"?"rouges":"bleues";var fav2=colPick==="rouge"?r:b;
-  var cs3=u7fracStr(fav2,total2);var seen3={};seen3[cs3]=1;var ds3=[];
-  [u7fracStr(total2-fav2,total2),fav2+"/"+total2,u7fracStr(fav2,total2-fav2),u7fracStr(fav2+1,total2)].forEach(function(a){if(!seen3[a]&&ds3.length<3){seen3[a]=1;ds3.push({t:"\\("+a+"\\)",fb:"Le numérateur compte seulement les billes "+colPl+", et le dénominateur est le nombre total de billes. Simplifie à la fin."});}});
-  var e3=1;while(ds3.length<3){var a3=u7fracStr(e3,total2+3);if(!seen3[a3]){seen3[a3]=1;ds3.push({t:"\\("+a3+"\\)",fb:"Compte les billes "+colPl+" sur le total, puis simplifie."});}e3++;}
+  var cs3=u7fracStr(fav2,total2);var seen3={};seen3[_vk(cs3)]=1;var ds3=[];
+  [u7fracStr(total2-fav2,total2),fav2+"/"+total2,u7fracStr(fav2,total2-fav2),u7fracStr(fav2+1,total2)].forEach(function(a){if(!seen3[_vk(a)]&&ds3.length<3){seen3[_vk(a)]=1;ds3.push({t:"\\("+a+"\\)",fb:"Le numérateur compte seulement les billes "+colPl+", et le dénominateur est le nombre total de billes. Simplifie à la fin."});}});
+  var e3=1;while(ds3.length<3){var a3=u7fracStr(e3,total2+3);if(!seen3[_vk(a3)]){seen3[_vk(a3)]=1;ds3.push({t:"\\("+a3+"\\)",fb:"Compte les billes "+colPl+" sur le total, puis simplifie."});}e3++;}
   return mcq("Un sac contient "+r+" billes rouges, "+b+" billes bleues"+(g?" et "+g+" billes vertes":"")+". On pige une bille au hasard. Quelle est la probabilité de piger une bille "+colPick+" ?",
     {t:"\\("+cs3+"\\)",fb:"Oui : "+fav2+" des "+total2+" billes sont "+colPl+", ce qui se simplifie en "+cs3+"."},ds3.slice(0,3),
     "Résultats favorables : "+fav2+". Nombre total de résultats : "+total2+". \\(P = "+FR(fav2,total2)+" = "+cs3+"\\). La probabilité est <b>\\("+cs3+"\\)</b>.",{mode:"bag"});
@@ -4939,6 +4941,7 @@ E("u7-sample-space",7,["12.3","12.4"],1,"gen",function(){
 },["Pour deux évènements indépendants, multiplie les nombres de résultats pour obtenir la taille de l'espace échantillonnal.","Commence par compter les résultats de chaque évènement séparément."]);
 
 E("u7-exp-vs-theor",7,["12.6"],1,"gen",function(){
+  var _vk=function(a){var p=String(a).split("/");if(p.length!==2)return String(a);var n=+p[0],d=+p[1];if(!d||isNaN(n)||isNaN(d))return String(a);if(n===0)return "0";var g=1;for(var i=2;i<=Math.min(Math.abs(n),d);i++){if(n%i===0&&d%i===0)g=i;}return (n/g)+"/"+(d/g);};
   var trials=pick([20,40,50,100]);var theo=pick([["lancer un dé et obtenir un 6",1,6],["lancer une pièce et obtenir face",1,2],["faire tourner une roulette à quatre sections et tomber sur une section donnée",1,4],["piger une bille rouge dans un sac de 3 billes rouges et 2 billes bleues",3,5]]);
   var expected=theo[1]/theo[2]*trials;var obs=Math.max(1,Math.round(expected+ri(-4,4)));var guard=0;while(obs===expected&&guard<10){obs=Math.max(1,Math.round(expected+ri(-4,4)));guard++;}
   var expP=obs/trials;var mode=pick(["expfrac","compare"]);
@@ -4951,15 +4954,16 @@ E("u7-exp-vs-theor",7,["12.6"],1,"gen",function(){
       "Probabilité expérimentale : \\("+FR(obs,trials)+"\\). Probabilité théorique : \\("+FR(theo[1],theo[2])+"\\). En comparant les deux, <b>"+larger.toLowerCase()+"</b>.",{mode:"compare"});
   }
   var cs=u7fracStr(obs,trials);
-  var seen={};seen[cs]=1;var ds=[];
-  [u7fracStr(theo[1],theo[2]),obs+"/"+trials,u7fracStr(trials-obs,trials)].forEach(function(a){if(!seen[a]&&ds.length<3){seen[a]=1;ds.push({t:"\\("+a+"\\)",fb:"La probabilité expérimentale utilise le nombre observé sur le nombre d'essais, puis se simplifie."});}});
-  var e=2;while(ds.length<3){var a2=u7fracStr(e,trials);if(!seen[a2]){seen[a2]=1;ds.push({t:"\\("+a2+"\\)",fb:"La probabilité expérimentale utilise le nombre observé sur le nombre d'essais, puis se simplifie."});}e++;}
+  var seen={};seen[_vk(cs)]=1;var ds=[];
+  [u7fracStr(theo[1],theo[2]),obs+"/"+trials,u7fracStr(trials-obs,trials)].forEach(function(a){if(!seen[_vk(a)]&&ds.length<3){seen[_vk(a)]=1;ds.push({t:"\\("+a+"\\)",fb:"La probabilité expérimentale utilise le nombre observé sur le nombre d'essais, puis se simplifie."});}});
+  var e=2;while(ds.length<3){var a2=u7fracStr(e,trials);if(!seen[_vk(a2)]){seen[_vk(a2)]=1;ds.push({t:"\\("+a2+"\\)",fb:"La probabilité expérimentale utilise le nombre observé sur le nombre d'essais, puis se simplifie."});}e++;}
   return mcq("En "+trials+" essais consistant à "+theo[0]+", le résultat s'est produit "+obs+" fois. Quelle est la probabilité expérimentale du résultat ?",
     {t:"\\("+cs+"\\)",fb:"Oui : "+obs+" réussites sur "+trials+" essais se simplifient en "+cs+"."},ds,
     "La probabilité expérimentale est les réussites sur les essais. \\(P = "+FR(obs,trials)+" = "+cs+"\\). La probabilité expérimentale est <b>\\("+cs+"\\)</b>.",{mode:"expfrac"});
 },["La probabilité expérimentale vient des résultats : les réussites divisées par les essais.","Commence par écrire le nombre observé sur le nombre total d'essais."]);
 
 E("u7-two-events-prob",7,["12.1","12.5"],2,"gen",function(){
+  var _vk=function(a){var p=String(a).split("/");if(p.length!==2)return String(a);var n=+p[0],d=+p[1];if(!d||isNaN(n)||isNaN(d))return String(a);if(n===0)return "0";var g=1;for(var i=2;i<=Math.min(Math.abs(n),d);i++){if(n%i===0&&d%i===0)g=i;}return (n/g)+"/"+(d/g);};
   var fam=pick(["twocoin","coindie","coindie","spincoin","spindie","twospin","dicesum"]);
   var fav,total,desc,target;
   if(fam==="twocoin"){var tg=pick([["deux faces",1],["deux piles",1],["exactement une face",2],["au moins une face",3],["exactement une pile",2]]);fav=tg[1];total=4;desc="on lance deux pièces";target=tg[0];}
@@ -4970,9 +4974,9 @@ E("u7-two-events-prob",7,["12.1","12.5"],2,"gen",function(){
   else {var t=ri(2,9);fav=t<=7?t-1:13-t;total=36;desc="on lance deux dés";target="un total de "+t;}
   var opener=pick(["Quand ","À une table de jeux, quand ","Dans un jeu en classe, quand ","Pendant un jeu de société, quand "]);
   var cs=u7fracStr(fav,total);
-  var seen={};seen[cs]=1;var ds=[];
-  [u7fracStr(total-fav,total),fav+"/"+total,u7fracStr(fav+1,total),u7fracStr(fav,total+6)].forEach(function(a){if(!seen[a]&&ds.length<3){seen[a]=1;ds.push({t:"\\("+a+"\\)",fb:"Compte les résultats combinés correspondants sur l'espace échantillonnal complet, puis simplifie."});}});
-  var e=3;while(ds.length<3){var a2=u7fracStr(e,total);if(!seen[a2]){seen[a2]=1;ds.push({t:"\\("+a2+"\\)",fb:"Compte les résultats combinés correspondants sur l'espace échantillonnal complet, puis simplifie."});}e++;}
+  var seen={};seen[_vk(cs)]=1;var ds=[];
+  [u7fracStr(total-fav,total),fav+"/"+total,u7fracStr(fav+1,total),u7fracStr(fav,total+6)].forEach(function(a){if(!seen[_vk(a)]&&ds.length<3){seen[_vk(a)]=1;ds.push({t:"\\("+a+"\\)",fb:"Compte les résultats combinés correspondants sur l'espace échantillonnal complet, puis simplifie."});}});
+  var e=3;while(ds.length<3){var a2=u7fracStr(e,total);if(!seen[_vk(a2)]){seen[_vk(a2)]=1;ds.push({t:"\\("+a2+"\\)",fb:"Compte les résultats combinés correspondants sur l'espace échantillonnal complet, puis simplifie."});}e++;}
   return mcq(opener+desc+", quelle est la probabilité théorique d'obtenir "+target+" ?",
     {t:"\\("+cs+"\\)",fb:"Oui : "+fav+" des "+total+" résultats combinés correspondent, ce qui se simplifie en "+cs+"."},ds,
     "L'espace échantillonnal compte "+total+" résultats également probables et "+fav+" correspondent à la cible. \\(P = "+FR(fav,total)+" = "+cs+"\\). La probabilité est <b>\\("+cs+"\\)</b>.",{mode:"two",fam:fam});

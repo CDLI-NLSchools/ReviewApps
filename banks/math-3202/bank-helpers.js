@@ -112,6 +112,7 @@ function u2CirclesFig(od, idd){
 }
 
 function u7Frac(n,d){ var g=1; for(var i=2;i<=Math.min(n,d);i++){ if(n%i===0&&d%i===0) g=i; } return (n/g)+"/"+(d/g); }
+function riseRunDs(rise,run){var keyV=rise/run;var cands=[{t:u7Frac(run,rise),v:run/rise,fb:"This swaps rise and run. Slope puts the rise on top."},{t:String(rise+run),v:rise+run,fb:"Adding rise and run does not give slope. Slope is a ratio, rise divided by run."},{t:String(Math.max(1,rise*run)),v:rise*run,fb:"Multiplying rise by run does not give slope. Divide the rise by the run."},{t:String(rise*run+run),v:rise*run+run,fb:"Multiplying rise by run does not give slope. Divide the rise by the run."},{t:u7Frac(run,rise+run),v:run/(rise+run),fb:"This swaps rise and run. Slope puts the rise on top."}];var out=[],seen={};seen[keyV]=1;for(var i=0;i<cands.length&&out.length<3;i++){var c=cands[i];if(seen[c.v])continue;seen[c.v]=1;out.push({t:c.t,fb:c.fb});}return out;}
 
 function u7RampFig(rise, run, title){
   var sc = Math.min(170/Math.max(run,1), 100/Math.max(rise,1));

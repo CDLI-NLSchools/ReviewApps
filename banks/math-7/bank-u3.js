@@ -365,12 +365,13 @@ E("u3-sort-repeat-term", 3, ["3.10","3.11"], 2, "gen", function(){
     return rep?[1,3]:[1,4];
   }
   var opts=[], seenT={};
-  var target=drawFrac(wantRep); opts.push(target); seenT[target[0]+"/"+target[1]]=1;
+  var rk=function(f){var r=u3simp(f[0],f[1]);return r[0]+"/"+r[1];};
+  var target=drawFrac(wantRep); opts.push(target); seenT[rk(target)]=1;
   while(opts.length<4&&guard++<50){
-    var f=drawFrac(!wantRep), key=f[0]+"/"+f[1];
+    var f=drawFrac(!wantRep), key=rk(f);
     if(seenT[key])continue; seenT[key]=1; opts.push(f);
   }
-  while(opts.length<4){var fb2=wantRep?[1,4]:[1,3]; if(!seenT[fb2[0]+"/"+fb2[1]]){opts.push(fb2); seenT["1/"+fb2[1]]=1;} else break;}
+  while(opts.length<4){var fb2=wantRep?[1,4]:[1,3]; if(!seenT[rk(fb2)]){opts.push(fb2); seenT[rk(fb2)]=1;} else break;}
   var mk=function(f,ok){
     return {t:"\\("+FR(f[0],f[1])+"\\)", fb:ok?("Yes: in lowest terms the denominator is "+u3simp(f[0],f[1])[1]+", which has a prime factor other than 2 or 5 (repeating) or only 2s and 5s (terminating)."):("That fraction is the other type: simplify it, then check the prime factors of its denominator.")};
   };
