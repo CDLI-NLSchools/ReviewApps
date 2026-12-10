@@ -391,7 +391,7 @@ E("u8-definite-eval",8,["4.11"],2,"gen",function(){
     var a=pick([-2,-1,0,1]), b=a+pick([1,2,3]);
     function F(x){ var s=0; for(var i=0;i<cs.length;i++) s+=cs[i]/(cs.length-i)*Math.pow(x, cs.length-i); return s; }
     var ans=F(b)-F(a);
-    var FCs=cs.map(function(c,i){ return c/(cs.length-i); });
+    var FCs=cs.map(function(c,i){ return c/(cs.length-i); }).concat([0]); // trailing constant: u8PFr reads degree from length, and the antiderivative is one degree higher
     var prompt="Evaluate \\( \\int_{"+a+"}^{"+b+"} \\left( "+u8P(cs)+" \\right) \\, dx \\). Give your answer to two decimal places.";
     var sol="Apply the Fundamental Theorem of Calculus: antidifferentiate, then subtract the values at the limits. \\[ \\begin{aligned} \\int_{"+a+"}^{"+b+"} \\left( "+u8P(cs)+" \\right) \\, dx &= \\left[ "+u8PFr(FCs)+" \\right]_{"+a+"}^{"+b+"} \\\\ &= "+fmt(F(b))+" - \\left( "+fmt(F(a))+" \\right) \\\\ &= "+fmt(ans)+" \\end{aligned} \\] The value of the integral is <b>"+fmt(ans)+"</b>.";
     return numq(prompt, ans, 0.011, sol, {kind:"poly", coeffs:cs, a:a, b:b});
@@ -443,7 +443,7 @@ E("u8-area-under",8,["4.10","4.11"],2,"gen",function(){
   function f(x){ var s=0; for(var i=0;i<cs.length;i++) s+=cs[i]*Math.pow(x, cs.length-1-i); return s; }
   function F(x){ var s=0; for(var i=0;i<cs.length;i++) s+=cs[i]/(cs.length-i)*Math.pow(x, cs.length-i); return s; }
   var ans=F(b)-F(a);
-  var FCs=cs.map(function(c,i){ return c/(cs.length-i); });
+  var FCs=cs.map(function(c,i){ return c/(cs.length-i); }).concat([0]); // trailing constant: u8PFr reads degree from length, and the antiderivative is one degree higher
   var prompt="Find the area, in square units, under the graph of \\( f(x) = "+u8P(cs)+" \\) from \\( x = "+a+" \\) to \\( x = "+b+" \\). Give your answer to two decimal places.";
   var sol="The function is positive on the whole interval, so the area is the definite integral of \\( f \\). \\[ \\begin{aligned} A &= \\int_{"+a+"}^{"+b+"} \\left( "+u8P(cs)+" \\right) \\, dx \\\\ &= \\left[ "+u8PFr(FCs)+" \\right]_{"+a+"}^{"+b+"} \\\\ &= "+fmt(ans)+" \\end{aligned} \\] The area is <b>"+fmt(ans)+" square units</b>.";
   return numq(prompt, ans, 0.011, sol, {coeffs:cs, a:a, b:b});
