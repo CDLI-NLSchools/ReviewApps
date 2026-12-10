@@ -1159,3 +1159,46 @@ save-time block. Both shared editors, so local assessment,
 hosted exam and both sheets, words per surface (bank files and
 saving locally; links, codes and resume hosted), chrome T9 in
 both languages. Gate: tests/check-edit-done-warning.js.
+
+## Checker examples and comment prose (Dec 10, 2026, first real run)
+
+Jason ran Check this bank on the converted Math 3208 banks and hit
+two things at once. Both fixed the same day; local.html only, the
+hosted index.html byte-identical.
+
+Explanatory comments are not broken registrations. Eight listings
+came from block-comment prose that opens a line with a keyword
+("// BIMODAL: lines above describe ... is set here. Merges with
+any other bank file in the course. */"). The discrimination is
+drawn from assemble-bank.py's grammar, not from that example:
+every registration in all three spellings is keyword, colon, then
+an id token stuck to an equals sign, so parseCommentRegs only
+treats a comment as a candidate when lfRegShaped sees an id-like
+token with the equals sign on it, or an id-like token carrying a
+hyphen or a digit with spaces around the equals sign ("u3-foo = 2"
+meant a registration; "class = a or b" is a sentence). Prose with
+no registration-shaped token is ignored in silence. Registration-
+shaped but broken still lists: 2.5 marks, a banana class, an
+underscore id, a spaced equals sign, a missing value, marks that
+are a word. Fixtures in tests/check-local-bankcheck.js, direct
+against parseCommentRegs and in the conflict bank.
+
+Examples are the whole question. "It gives the error, and the
+unformatted question stem, but not the choices, so I don't know
+if the choices are latex or text." chkExample builds every
+per-entry example as plain multiline text: stem, a diagram line
+with its description when present, every choice lettered with the
+key marked (graph choices keep their aria-label description
+instead of all reading [diagram]), or the numeric answer with
+tolerance or the accepted written answers, and the worked
+solution whole when short, otherwise a marked excerpt around the
+flagged word or value carrying its whole sentence (chkExcerpt).
+Flagged snippets (a tag in a math span, an unreadable expression,
+a picture file path) ride as a Flagged line under the question,
+not instead of it. Registration faults and the fixed-version
+listing carry a dealt sample. LaTeX stays source in the text, on
+screen and in the copied report alike, because that is what an AI
+tool needs and it answers latex-or-text at a glance; on screen the
+diagrams themselves render beside the example (chkExFigs, keyed by
+example text, capped). Clean questions keep their one summary
+line. What's new token 2026-12-10f.

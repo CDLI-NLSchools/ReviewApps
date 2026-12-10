@@ -11217,12 +11217,29 @@ if(window.__NOCOURSE){(function(){
      localregapply.js.txt: code wins, and Check this bank reports
      every disagreement).
      Two readings of "malformed", both reported and neither
-     fatal. A comment that begins with one of the three keywords
-     and a colon but does not match the strict spelling is a
-     malformed candidate; the keyword must open the comment, so
-     ordinary prose like "no CRMARKS: the options cannot be
-     stripped" in a real hosted file is not mistaken for a broken
-     registration. And a value with junk stuck to it (marks of
+     fatal. The line between a broken registration and ordinary
+     prose is drawn from the assembler's grammar itself: every
+     registration, in all three spellings, is the keyword, a
+     colon, then an id token stuck to an equals sign
+     (<id>=<value>). So a comment is a registration candidate
+     only when the keyword opens it AND a registration-shaped
+     token follows: an id-like token with the equals sign on it,
+     or an id-like token carrying a hyphen or a digit with spaces
+     around the equals sign (a teacher who typed "u3-foo = 2"
+     meant a registration; "class = a or b" is a sentence).
+     Keyword-opening prose with no such token is ignored in
+     silence, with no listing: Jason's first real run, Dec 10,
+     2026, on converted Math 3208 banks raised eight listings
+     for block-comment explanations of the form "// BIMODAL:
+     lines above describe ... is set here. Merges with any other
+     bank file in the course. *\/", which explain the maps below
+     them and register nothing on purpose. The keyword must
+     still open the comment, so prose like "no CRMARKS: the
+     options cannot be stripped" in a real hosted file is not
+     mistaken for a broken registration either. A candidate that
+     does not match the strict spelling (an underscore in the id,
+     marks that are not a number, a missing value) is malformed.
+     And a value with junk stuck to it (marks of
      2.5, a dual-form class of "banana") is malformed too, even
      though the assembler's bare regex would quietly read 2 and b
      out of those: a teacher who typed 2.5 did not mean 2, so the
@@ -11234,6 +11251,17 @@ if(window.__NOCOURSE){(function(){
     {kind:"bimodal",word:"BIMODAL",re:/^\/\/\s*BIMODAL:\s*([A-Za-z0-9\-]+)=([ab])/},
     {kind:"levelbasis",word:"LEVELBASIS",re:/^\/\/\s*LEVELBASIS:\s*([A-Za-z0-9\-]+)=(.+)$/}
   ];
+  /* Registration-shaped, per the grammar above: the token right
+     after the colon is id-like (letters, digits, hyphens, plus
+     the underscores and dots a mistyped id might carry) and an
+     equals sign belongs to it, stuck on or, for a token with a
+     hyphen or digit in it, spaced. Anything else after the
+     keyword is a sentence about registrations, not one. */
+  function lfRegShaped(rest,word){
+    var m=rest.match(new RegExp("^\\/\\/\\s*"+word+":\\s*([A-Za-z0-9_.\\-]+)(\\s*)=\\s*"));
+    if(!m)return false;
+    return !m[2]||/[-0-9]/.test(m[1]);
+  }
   function parseCommentRegs(files){
     var regs={crmarks:{},bimodal:{},levelbasis:{}};
     var source={crmarks:{},bimodal:{},levelbasis:{}};
@@ -11245,6 +11273,7 @@ if(window.__NOCOURSE){(function(){
         var rest=line.slice(at);
         LF_REG_KINDS.forEach(function(K){
           if(!new RegExp("^\\/\\/\\s*"+K.word+":").test(rest))return;
+          if(!lfRegShaped(rest,K.word))return;   /* prose about the maps, not a registration */
           var m=rest.match(K.re);
           var where={kind:K.kind,file:String((f&&f.name)||""),line:li+1,text:rest.trim().slice(0,160)};
           if(!m){diagnostics.malformed.push(where);return;}
@@ -11902,6 +11931,109 @@ if(window.__NOCOURSE){(function(){
     cap=cap||240;
     return t.length>cap?t.slice(0,cap-1)+"…":t;
   }
+  /* A dealt example a teacher can judge without opening the
+     bank (Jason, Dec 10, 2026, first real run on the converted
+     Math 3208 banks: "It gives the error, and the unformatted
+     question stem, but not the choices, so I don't know if the
+     choices are latex or text"). Every per-entry example now
+     carries the whole question as plain text: the stem, a
+     diagram line when one is present, every choice with the key
+     marked (or the numeric or accepted written answers), and
+     the worked solution, whole when it is short and otherwise a
+     marked excerpt around the flagged word or value, the whole
+     sentence containing it at minimum. LaTeX stays visible as
+     source, because that is what the copied report needs when
+     it is pasted back to whatever wrote the bank, and it answers
+     "latex or text" at a glance; on screen the diagrams
+     themselves render beside the example. Detail is for faults
+     and needs-your-eye listings only: clean questions keep their
+     one summary line, so the report does not balloon. */
+  function chkFigDesc(svg){
+    var m=String(svg).match(/\b(?:aria-label|alt)\s*=\s*"([^"]+)"/i)
+      ||String(svg).match(/\b(?:aria-label|alt)\s*=\s*'([^']+)'/i)
+      ||String(svg).match(/<title[^>]*>([^<]+)<\/title>/i);
+    return m?chkPlain(m[1],160):"";
+  }
+  function chkExText(s,cap){
+    /* chkPlain, except a diagram keeps its description text, so
+       graph choices do not all read as the same [diagram]. */
+    var t=String(s==null?"":s).replace(/<svg[\s\S]*?<\/svg>/gi,function(m){
+      var d=chkFigDesc(m);
+      return " ["+L("diagram","diagramme")+(d?": "+d:"")+"] ";
+    }).replace(/<img[^>]*>/gi,function(m){
+      var d=chkFigDesc(m);
+      return " ["+L("picture","image")+(d?": "+d:"")+"] ";
+    });
+    return chkPlain(t,cap);
+  }
+  function chkExcerpt(plain,re){
+    /* The sentence a flagged word sits in, with a little air
+       around it, marked where it was cut. A short solution is
+       shown whole and never called an excerpt. */
+    if(plain.length<=520)return {text:plain,cut:false};
+    var m=re?plain.match(re):null;
+    if(!m)return {text:plain.slice(0,517)+"…",cut:true};
+    var at=plain.indexOf(m[0]),a=at,b=at+m[0].length;
+    while(a>0&&!/([.!?]\s)$/.test(plain.slice(Math.max(0,a-2),a)))a--;
+    while(b<plain.length&&!/[.!?]/.test(plain.charAt(b)))b++;
+    if(b<plain.length)b++;
+    /* A sentence with no full stop in sight still gets a window,
+       never the whole page. */
+    if(b-a>520){a=Math.max(0,at-200);b=Math.min(plain.length,at+m[0].length+280);}
+    return {text:(a>0?"…":"")+plain.slice(a,b).trim()+(b<plain.length?"…":""),cut:true};
+  }
+  var chkExFigs={},chkExFigCount=0;
+  function chkExample(q,focus,extra){
+    if(!q||typeof q!=="object")return extra||"";
+    var lines=[];
+    lines.push(L("Question: ","Question : ")+(chkExText(q.prompt||"",500)||L("(no question text)","(aucun texte de question)")));
+    if(q.figure!=null&&String(q.figure)){
+      var fd=chkFigDesc(q.figure);
+      lines.push(L("Diagram: present","Diagramme : présent")+(fd?" ("+fd+")":""));
+    }
+    if(Array.isArray(q.options)&&q.options.length){
+      var keyOk=(typeof q.correct==="number"&&q.correct%1===0&&q.correct>=0&&q.correct<q.options.length);
+      lines.push(L("Choices:","Choix :"));
+      q.options.forEach(function(o,k){
+        lines.push("  "+"ABCDEFGH".charAt(k)+". "+(chkExText(o,240)||L("(empty)","(vide)"))
+          +(keyOk&&k===q.correct?L("  [key]","  [bonne réponse]"):""));
+      });
+      if(!keyOk&&q.type==="mc")lines.push(L("Keyed answer: none of the choices (correct=","Bonne réponse : aucun des choix (correct=")+String(q.correct)+")");
+    }else if(q.type==="num"||q.answer!=null){
+      lines.push(L("Answer: ","Réponse : ")+String(q.answer)
+        +(q.tol!=null?L(" (tolerance "," (tolérance ")+String(q.tol)+")":"")
+        +(q.answerText?"  ("+chkExText(q.answerText,160)+")":""));
+    }else if(Array.isArray(q.answers)&&q.answers.length){
+      lines.push(L("Accepted answers: ","Réponses acceptées : ")
+        +q.answers.map(function(a){return chkExText(a,160);}).join("  |  "));
+    }else if(q.answerText){
+      lines.push(L("Answer: ","Réponse : ")+chkExText(q.answerText,200));
+    }
+    var sol=chkExText(q.solution||"",4000);
+    if(sol){
+      var ex=chkExcerpt(sol,focus||null);
+      lines.push((ex.cut?L("Worked solution (excerpt): ","Solution détaillée (extrait) : ")
+                        :L("Worked solution: ","Solution détaillée : "))+ex.text);
+    }else lines.push(L("Worked solution: (missing)","Solution détaillée : (absente)"));
+    if(extra)lines.push(extra);
+    var out=lines.join("\n");
+    /* The diagrams themselves, for the screen only: the question
+       figure and any graph choices, keyed by the example text so
+       the report stays plain strings. Capped, because a faulting
+       entry builds an example a deal and only the first few are
+       ever shown. */
+    if(chkExFigCount<400&&!(out in chkExFigs)){
+      var figs=[];
+      if(q.figure!=null&&/<svg/i.test(String(q.figure)))figs.push(String(q.figure));
+      (Array.isArray(q.options)?q.options:[]).forEach(function(o,k){
+        var m=String(o==null?"":o).match(/<svg[\s\S]*?<\/svg>/i);
+        if(m)figs.push("<span style=\"display:inline-block;vertical-align:top;margin:2px 8px 2px 0;\"><b>"
+          +"ABCDEFGH".charAt(k)+".</b> "+m[0]+"</span>");
+      });
+      if(figs.length){chkExFigs[out]=figs.join("");chkExFigCount++;}
+    }
+    return out;
+  }
   function chkContext(ctx){
     ctx=ctx||{};
     function pick(name,fallback){return (name in ctx&&ctx[name])?ctx[name]:fallback;}
@@ -11936,13 +12068,15 @@ if(window.__NOCOURSE){(function(){
   }
   function chkScanText(st,q,key,field,text){
     if(typeof text!=="string"||!text)return;
-    var ex=chkPlain(q.prompt||text);
     if(/\bNaN\b/.test(text)||/\[object [A-Za-z]+\]/.test(text))
-      chkHit(st.issues,"fault","badtext-"+key,L("a broken value (NaN or [object ...]) printed in the "+field,"une valeur brisée (NaN ou [object ...]) imprimée dans le champ "+field),ex);
+      chkHit(st.issues,"fault","badtext-"+key,L("a broken value (NaN or [object ...]) printed in the "+field,"une valeur brisée (NaN ou [object ...]) imprimée dans le champ "+field),
+        chkExample(q,/\bNaN\b|\[object [A-Za-z]+\]/));
     if(/\bundefined\b/.test(text)||/[+-]?\bInfinity\b/.test(text))
-      chkHit(st.issues,"eye","undefword-"+key,L("the word undefined or Infinity in the "+field+": fine if that is the mathematics, a fault if a value went missing","le mot undefined ou Infinity dans le champ "+field+" : correct si c'est les mathématiques, une faute si une valeur a disparu"),ex);
+      chkHit(st.issues,"eye","undefword-"+key,L("the word undefined or Infinity in the "+field+": fine if that is the mathematics, a fault if a value went missing","le mot undefined ou Infinity dans le champ "+field+" : correct si c'est les mathématiques, une faute si une valeur a disparu"),
+        chkExample(q,/\bundefined\b|[+-]?\bInfinity\b/));
     var tag=chkTagInMath(text);
-    if(tag)chkHit(st.issues,"fault","taginmath-"+key,L("an HTML tag inside a math span in the "+field+", which breaks the typesetting","une balise HTML dans une expression mathématique du champ "+field+", ce qui brise la composition"),chkPlain(tag,160));
+    if(tag)chkHit(st.issues,"fault","taginmath-"+key,L("an HTML tag inside a math span in the "+field+", which breaks the typesetting","une balise HTML dans une expression mathématique du champ "+field+", ce qui brise la composition"),
+        chkExample(q,null,L("Flagged: ","Signalé : ")+chkPlain(tag,160)));
   }
   function chkKatex(st,q){
     if(!window.katex||!window.katex.renderToString||st.katexChecked>=60)return;
@@ -11956,7 +12090,7 @@ if(window.__NOCOURSE){(function(){
       try{window.katex.renderToString(tex,{displayMode:disp,throwOnError:true});}
       catch(err){
         chkHit(st.issues,"fault","katex",L("math the typesetter cannot read (a sample of distinct expressions is tested)","des mathématiques que le compositeur ne peut pas lire (un échantillon d'expressions distinctes est testé)"),
-          chkPlain((disp?"\\[":"\\(")+tex+(disp?"\\]":"\\)")+" : "+syntaxName(err),200));
+          chkExample(q,null,L("Flagged: ","Signalé : ")+chkPlain((disp?"\\[":"\\(")+tex+(disp?"\\]":"\\)")+" : "+syntaxName(err),200)));
       }
     }
   }
@@ -11976,26 +12110,28 @@ if(window.__NOCOURSE){(function(){
     st.ok++;
     var type=String(q.type||"");
     st.types[type||L("(none)","(aucun)")]=(st.types[type||"(none)"]||0)+1;
-    var promptEx=chkPlain(q.prompt||"")||L("(no question text)","(aucun texte de question)");
+    var _ex=null;
+    var promptEx=function(){if(_ex==null)_ex=chkExample(q);return _ex;};
+    if(!st.sampleEx)st.sampleEx=promptEx();
     if(typeof q.prompt!=="string"||!q.prompt.trim())
-      chkHit(st.issues,"fault","noprompt",L("missing or empty question text","texte de question absent ou vide"),"");
+      chkHit(st.issues,"fault","noprompt",L("missing or empty question text","texte de question absent ou vide"),promptEx());
     if(typeof q.solution!=="string"||!q.solution.trim())
-      chkHit(st.issues,"fault","nosolution",L("missing or empty worked solution","solution détaillée absente ou vide"),promptEx);
+      chkHit(st.issues,"fault","nosolution",L("missing or empty worked solution","solution détaillée absente ou vide"),promptEx());
     chkScanText(st,q,"prompt",L("question","question"),q.prompt);
     chkScanText(st,q,"solution",L("worked solution","solution détaillée"),q.solution);
     if(q.figure!=null&&String(q.figure)){
       var fig=String(q.figure);
       if(/\bNaN\b|\bundefined\b|\[object [A-Za-z]+\]|[+-]?\bInfinity\b/.test(fig))
-        chkHit(st.issues,"fault","badfigure",L("a broken value (NaN, undefined or Infinity) inside the diagram","une valeur brisée (NaN, undefined ou Infinity) dans le diagramme"),promptEx);
+        chkHit(st.issues,"fault","badfigure",L("a broken value (NaN, undefined or Infinity) inside the diagram","une valeur brisée (NaN, undefined ou Infinity) dans le diagramme"),promptEx());
       var img=fig.match(/<img[^>]*\bsrc\s*=\s*["']([^"']+)["']/i);
       if(img&&!/^data:/i.test(img[1]))
-        chkHit(st.issues,"eye","figfile",L("the diagram points at a picture file rather than drawing itself, so it may not travel with the bank or into print and Brightspace","le diagramme pointe vers un fichier image au lieu de se dessiner, alors il peut ne pas voyager avec la banque ni vers l'impression et Brightspace"),chkPlain(img[1],160));
+        chkHit(st.issues,"eye","figfile",L("the diagram points at a picture file rather than drawing itself, so it may not travel with the bank or into print and Brightspace","le diagramme pointe vers un fichier image au lieu de se dessiner, alors il peut ne pas voyager avec la banque ni vers l'impression et Brightspace"),chkExample(q,null,L("Flagged: ","Signalé : ")+chkPlain(img[1],160)));
     }
     if(type==="mc"){
       st.mcDeals++;
       var opts=Array.isArray(q.options)?q.options:null;
       if(!opts){
-        chkHit(st.issues,"fault","nooptions",L("multiple choice with no list of choices","choix multiple sans liste de choix"),promptEx);
+        chkHit(st.issues,"fault","nooptions",L("multiple choice with no list of choices","choix multiple sans liste de choix"),promptEx());
       }else{
         /* How many choices is the bank's own design (Jason, Dec 10,
            2026: "Don't count four choices as a fault - these banks
@@ -12007,15 +12143,15 @@ if(window.__NOCOURSE){(function(){
            two choices collided on some numbers and one was dropped. */
         if(opts.length<2)
           chkHit(st.issues,"fault","optfew",L("multiple choice dealt fewer than two choices, so there is nothing to choose between","le choix multiple a distribué moins de deux choix, alors il n'y a rien entre quoi choisir"),
-            promptEx+" | "+opts.length+L(" choices: "," choix : ")+opts.map(function(o){return chkPlain(o,60);}).join(" / "));
+            promptEx());
         else{
           st.optCounts[opts.length]=(st.optCounts[opts.length]||0)+1;
           if(!st.optCountEx[opts.length])
-            st.optCountEx[opts.length]=promptEx+" | "+opts.length+L(" choices: "," choix : ")+opts.map(function(o){return chkPlain(o,60);}).join(" / ");
+            st.optCountEx[opts.length]=opts.length+L(" choices, for example:"," choix, par exemple :")+"\n"+promptEx();
         }
         opts.forEach(function(o){
           if(typeof o!=="string"||!String(o).trim())
-            chkHit(st.issues,"fault","emptyoption",L("an empty answer choice","un choix de réponse vide"),promptEx);
+            chkHit(st.issues,"fault","emptyoption",L("an empty answer choice","un choix de réponse vide"),promptEx());
           chkScanText(st,q,"options",L("answer choices","choix de réponse"),typeof o==="string"?o:"");
         });
         var rendered=opts.map(function(o){return chkStripTxt(o,true);});
@@ -12023,11 +12159,11 @@ if(window.__NOCOURSE){(function(){
         rendered.forEach(function(r){if(r&&seen[r])dup=true;seen[r]=1;});
         if(dup)
           chkHit(st.issues,"fault","dupoption",L("two choices read exactly the same as printed","deux choix se lisent exactement pareils une fois imprimés"),
-            promptEx+" | "+opts.map(function(o){return chkPlain(o,60);}).join(" / "));
+            promptEx());
         var keyOk=(typeof q.correct==="number"&&q.correct%1===0&&q.correct>=0&&q.correct<opts.length);
         if(!keyOk)
           chkHit(st.issues,"fault","badkey",L("the keyed answer is not among the choices (the correct index points nowhere)","la réponse du corrigé ne figure pas parmi les choix (l'indice de la bonne réponse ne pointe nulle part)"),
-            promptEx+" | correct="+String(q.correct));
+            promptEx());
         /* Same numeric value, different writing: a listing, not
            a verdict. 2/6 beside 1/3 is a collision in one
            question and the entire point in another. */
@@ -12040,18 +12176,18 @@ if(window.__NOCOURSE){(function(){
           chkHit(st.issues,"eye",withKey?"keyvalue":"pairvalue",
             withKey?L("a wrong choice has the same numeric value as the keyed answer, written differently: a collision, unless the writing itself is what is being assessed (lowest terms, significant figures, which is NOT equivalent)","un mauvais choix a la même valeur numérique que la bonne réponse, écrite autrement : une collision, à moins que l'écriture même soit ce qui est évalué (termes les plus simples, chiffres significatifs, lequel n'est PAS équivalent)")
                    :L("two wrong choices have the same numeric value, written differently","deux mauvais choix ont la même valeur numérique, écrite autrement"),
-            promptEx+" | "+opts.map(function(o,k){return chkPlain(o,60)+(keyOk&&k===q.correct?" [key]":"");}).join(" / "));
+            promptEx());
         }
         if(keyOk&&st.stripSamples<20&&typeof bimodalClass==="function"&&bimodalClass(e)&&typeof stripQ==="function"){
           st.stripSamples++;
           var sq=null;
           try{sq=stripQ(q);}catch(err2){sq=null;}
           if(!sq||sq.type==="mc")
-            chkHit(st.issues,"fault","stripfail",L("registered dual-form, but taking the choices off does not produce a written or numeric question","enregistrée en double forme, mais retirer les choix ne produit pas une question écrite ou numérique"),promptEx);
+            chkHit(st.issues,"fault","stripfail",L("registered dual-form, but taking the choices off does not produce a written or numeric question","enregistrée en double forme, mais retirer les choix ne produit pas une question écrite ou numérique"),promptEx());
           else{
             st.stripTypes[sq.type]=(st.stripTypes[sq.type]||0)+1;
             if(sq.type==="text"&&(!Array.isArray(sq.answers)||!sq.answers.filter(function(a){return String(a||"").trim();}).length))
-              chkHit(st.issues,"fault","stripempty",L("with the choices off, the written form carries no accepted answer","sans les choix, la forme écrite ne porte aucune réponse acceptée"),promptEx);
+              chkHit(st.issues,"fault","stripempty",L("with the choices off, the written form carries no accepted answer","sans les choix, la forme écrite ne porte aucune réponse acceptée"),promptEx());
             /* Class a means the stripped answer can be checked,
                not that it is a number: a short expression is
                class a all through the hosted banks (54 of 361
@@ -12060,26 +12196,26 @@ if(window.__NOCOURSE){(function(){
                answer is the real signal. */
             if(sq.type==="text"&&bimodalClass(e)==="a"){
               var ans=chkPlain(sq.answerText||"",200);
-              if(ans.split(/\s+/).filter(Boolean).length>6){st.stripWordy++;if(!st.stripWordyEx)st.stripWordyEx=promptEx+" | "+ans;}
+              if(ans.split(/\s+/).filter(Boolean).length>6){st.stripWordy++;if(!st.stripWordyEx)st.stripWordyEx=chkExample(q,null,L("With the choices off, the accepted answer reads: ","Sans les choix, la réponse acceptée se lit : ")+ans);}
             }
             if(sq.type==="num"&&(typeof sq.answer!=="number"||!isFinite(sq.answer)))
-              chkHit(st.issues,"fault","stripnum",L("with the choices off, the numeric answer is not a finite number","sans les choix, la réponse numérique n'est pas un nombre fini"),promptEx);
+              chkHit(st.issues,"fault","stripnum",L("with the choices off, the numeric answer is not a finite number","sans les choix, la réponse numérique n'est pas un nombre fini"),promptEx());
           }
         }
       }
     }else if(type==="num"){
       if(typeof q.answer!=="number"||!isFinite(q.answer))
-        chkHit(st.issues,"fault","badnum",L("the numeric answer is missing or not a finite number","la réponse numérique est absente ou n'est pas un nombre fini"),promptEx+" | answer="+String(q.answer));
+        chkHit(st.issues,"fault","badnum",L("the numeric answer is missing or not a finite number","la réponse numérique est absente ou n'est pas un nombre fini"),promptEx());
       if(typeof q.tol!=="number"||!isFinite(q.tol)||q.tol<0)
-        chkHit(st.issues,"fault","badtol",L("the numeric tolerance is missing, negative or not a finite number","la tolérance numérique est absente, négative ou n'est pas un nombre fini"),promptEx+" | tol="+String(q.tol));
+        chkHit(st.issues,"fault","badtol",L("the numeric tolerance is missing, negative or not a finite number","la tolérance numérique est absente, négative ou n'est pas un nombre fini"),promptEx());
       else if(typeof q.answer==="number"&&isFinite(q.answer)&&q.tol>0&&q.tol>=Math.max(1,Math.abs(q.answer)))
         chkHit(st.issues,"eye","hugetol",L("the numeric tolerance is as large as the answer itself, so almost anything would be accepted","la tolérance numérique est aussi grande que la réponse même, alors presque tout serait accepté"),
-          promptEx+" | answer="+q.answer+", tol="+q.tol);
+          promptEx());
     }else if(type==="text"){
       if(!Array.isArray(q.answers)||!q.answers.filter(function(a){return String(a||"").trim();}).length)
-        chkHit(st.issues,"fault","noanswers",L("a written question with no accepted answers","une question écrite sans réponses acceptées"),promptEx);
+        chkHit(st.issues,"fault","noanswers",L("a written question with no accepted answers","une question écrite sans réponses acceptées"),promptEx());
     }else{
-      chkHit(st.issues,"fault","badtype",L("an unknown question type (not multiple choice, numeric or written)","un type de question inconnu (ni choix multiple, ni numérique, ni écrit)"),promptEx+" | type="+type);
+      chkHit(st.issues,"fault","badtype",L("an unknown question type (not multiple choice, numeric or written)","un type de question inconnu (ni choix multiple, ni numérique, ni écrit)"),chkExample(q,null,L("Flagged: type=","Signalé : type=")+type));
     }
     chkKatex(st,q);
     if(!st.sigCapped){
@@ -12099,47 +12235,51 @@ if(window.__NOCOURSE){(function(){
     var seed="check|"+(st.e&&st.e.id)+"|"+(st.chunk++);
     if(typeof withSeed==="function")withSeed(seed,run);else run();
   }
-  function chkEntryShape(e,ctx,issues){
+  function chkEntryShape(e,ctx,issues,sample){
+    /* Registration faults still show the question they belong
+       to, when it dealt at all: an id and a bad level are not
+       enough to judge by. */
+    function withSample(v){return v+(sample?"\n"+sample:"");}
     if(!e||typeof e!=="object"){chkHit(issues,"fault","noentry",L("a bank entry that is not a question record at all","une entrée de banque qui n'est pas un dossier de question du tout"),"");return;}
     if(typeof e.gen!=="function")
       chkHit(issues,"fault","nogen",L("no question generator, so this entry can never deal","aucun générateur de question, alors cette entrée ne peut jamais se distribuer"),"");
     if(!(e.level===1||e.level===2||e.level===3))
-      chkHit(issues,"fault","badlevel",L("the level is not 1, 2 or 3","le niveau n'est pas 1, 2 ou 3"),"level="+String(e.level));
+      chkHit(issues,"fault","badlevel",L("the level is not 1, 2 or 3","le niveau n'est pas 1, 2 ou 3"),withSample("level="+String(e.level)));
     if(Object.keys(ctx.units).length&&!Object.prototype.hasOwnProperty.call(ctx.units,String(e.unit)))
-      chkHit(issues,"fault","badunit",L("the unit is not one of this course's units, so the builder cannot offer it","l'unité n'est pas une des unités de ce cours, alors le créateur ne peut pas l'offrir"),"unit="+String(e.unit));
+      chkHit(issues,"fault","badunit",L("the unit is not one of this course's units, so the builder cannot offer it","l'unité n'est pas une des unités de ce cours, alors le créateur ne peut pas l'offrir"),withSample("unit="+String(e.unit)));
     if(!Array.isArray(e.indicators))
-      chkHit(issues,"fault","badinds",L("the indicators are missing or not a list","les notions sont absentes ou ne sont pas une liste"),"");
+      chkHit(issues,"fault","badinds",L("the indicators are missing or not a list","les notions sont absentes ou ne sont pas une liste"),sample||"");
     else if(!e.indicators.length)
-      chkHit(issues,"eye","noinds",L("no indicators named, so indicator selections and the table of specifications cannot see this question","aucune notion nommée, alors les sélections par notion et le tableau des spécifications ne peuvent pas voir cette question"),"");
+      chkHit(issues,"eye","noinds",L("no indicators named, so indicator selections and the table of specifications cannot see this question","aucune notion nommée, alors les sélections par notion et le tableau des spécifications ne peuvent pas voir cette question"),sample||"");
     else if(Object.keys(ctx.indicators).length){
       var unknown=e.indicators.filter(function(c){return !Object.prototype.hasOwnProperty.call(ctx.indicators,String(c));});
       if(unknown.length)
-        chkHit(issues,"eye","unknowninds",L("indicator codes this course does not list (a typo, or a manifest that lists only some indicators)","des codes de notions que ce cours ne liste pas (une faute de frappe, ou un manifeste qui ne liste que certaines notions)"),unknown.join(", "));
+        chkHit(issues,"eye","unknowninds",L("indicator codes this course does not list (a typo, or a manifest that lists only some indicators)","des codes de notions que ce cours ne liste pas (une faute de frappe, ou un manifeste qui ne liste que certaines notions)"),withSample(unknown.join(", ")));
     }
     if(Object.prototype.hasOwnProperty.call(ctx.crmarks,e.id)){
       var m=ctx.crmarks[e.id];
       if(!(typeof m==="number"&&m>0&&m%1===0))
-        chkHit(issues,"fault","badmarks",L("the registered Section B marks are not a positive whole number","les points enregistrés pour la section B ne sont pas un nombre entier positif"),"marks="+String(m));
+        chkHit(issues,"fault","badmarks",L("the registered Section B marks are not a positive whole number","les points enregistrés pour la section B ne sont pas un nombre entier positif"),withSample("marks="+String(m)));
     }
     if(Object.prototype.hasOwnProperty.call(ctx.bimodal,e.id)&&ctx.bimodal[e.id]!=="a"&&ctx.bimodal[e.id]!=="b")
-      chkHit(issues,"fault","badbimodal",L("the dual-form class is neither a nor b, so the Choices toggle will never offer this question","la classe de double forme n'est ni a ni b, alors le bouton des choix n'offrira jamais cette question"),"class="+String(ctx.bimodal[e.id]));
+      chkHit(issues,"fault","badbimodal",L("the dual-form class is neither a nor b, so the Choices toggle will never offer this question","la classe de double forme n'est ni a ni b, alors le bouton des choix n'offrira jamais cette question"),withSample("class="+String(ctx.bimodal[e.id])));
   }
   function chkEntryFinish(st){
     var e=st.e,before=st.issues.length;
-    chkEntryShape(e,st.ctx,st.issues);
+    chkEntryShape(e,st.ctx,st.issues,st.sampleEx||"");
     if(st.ok>=50&&st.distinct<=1)
       chkHit(st.issues,"eye","fixed",L("only one distinct version in every deal: right for fixed material, worth knowing before it goes into a Brightspace pool or a second sitting","une seule version distincte à chaque distribution : correct pour du matériel fixe, bon à savoir avant une banque Brightspace ou une deuxième séance"),
-        st.ok+L(" deals, "," distributions, ")+st.distinct+L(" distinct"," distincte"));
+        st.ok+L(" deals, "," distributions, ")+st.distinct+L(" distinct"," distincte")+(st.sampleEx?"\n"+st.sampleEx:""));
     var _oc=Object.keys(st.optCounts).map(Number).sort(function(a,b){return a-b;});
     if(_oc.length>1){
       var _it=chkHit(st.issues,"fault","optcount",L("the number of choices changes between deals of this question ("+_oc.map(function(n){return n+" choices on "+st.optCounts[n]+" deals";}).join(", ")+"), which usually means two choices collided on some numbers and one was dropped. A steady two, three or five would be fine: how many choices is the bank's own design","le nombre de choix change d'une distribution à l'autre de cette question ("+_oc.map(function(n){return n+" choix sur "+st.optCounts[n]+" distributions";}).join(", ")+"), ce qui veut habituellement dire que deux choix se sont heurtés pour certains nombres et qu'un a été retiré. Un nombre stable de deux, trois ou cinq serait correct : le nombre de choix appartient au design de la banque"),
-        _oc.map(function(n){return st.optCountEx[n];}).join("  ||  "));
+        _oc.map(function(n){return st.optCountEx[n];}).join("\n"));
       _it.count=st.mcDeals;
     }
     var cls=(typeof bimodalClass==="function")?bimodalClass(e):null;
     if(cls&&st.deals>0&&!st.mcDeals)
       chkHit(st.issues,"fault","bimodalnomc",L("registered dual-form, but it never dealt as multiple choice, so there are no choices to take off","enregistrée en double forme, mais elle ne s'est jamais distribuée en choix multiple, alors il n'y a aucun choix à retirer"),
-        st.deals+L(" deals"," distributions"));
+        st.deals+L(" deals"," distributions")+(st.sampleEx?"\n"+st.sampleEx:""));
     if(cls==="a"&&st.stripWordy>0)
       chkHit(st.issues,"eye","classawords",L("dual-form class a, but with the choices off the answer is a long written sentence in the samples: class a is for answers that can be checked as typed, so class b may be the honest registration","double forme de classe a, mais sans les choix la réponse est une longue phrase écrite dans les échantillons : la classe a est pour les réponses qui peuvent être vérifiées telles que tapées, alors la classe b est peut-être l'enregistrement honnête"),st.stripWordyEx);
     st.issues.slice(before).forEach(function(i){i.once=true;});
@@ -12253,7 +12393,10 @@ if(window.__NOCOURSE){(function(){
         issues.filter(function(i){return i.severity===sev;}).forEach(function(i){
           lines.push("  ["+(sev==="fault"?L("fault","faute"):L("needs your eye","à vérifier"))+"] "+i.label+
             (deals&&!i.once?(" ("+i.count+L(" of "," sur ")+deals+L(" deals"," distributions")+")"):(i.count>1?(" ("+i.count+")"):"")));
-          i.examples.forEach(function(ex){if(ex)lines.push("      "+ex);});
+          i.examples.forEach(function(ex){
+            if(!ex)return;
+            String(ex).split("\n").forEach(function(ln){lines.push("      "+ln);});
+          });
         });
       });
     }
@@ -12325,7 +12468,10 @@ if(window.__NOCOURSE){(function(){
         issues.filter(function(i){return i.severity===sev;}).forEach(function(i){
           h+="<li><b>"+esc(sev==="fault"?L("Fault: ","Faute : "):L("Needs your eye: ","À vérifier : "))+"</b>"+esc(i.label)
             +esc(deals&&!i.once?(" ("+i.count+L(" of "," sur ")+deals+L(" deals"," distributions")+")"):(i.count>1?(" ("+i.count+")"):""));
-          if(i.examples.length)h+="<ul>"+i.examples.map(function(ex){return "<li class=\"sub\">"+esc(ex)+"</li>";}).join("")+"</ul>";
+          if(i.examples.length)h+="<ul>"+i.examples.map(function(ex){
+            return "<li class=\"sub\" style=\"white-space:pre-wrap;margin-bottom:8px;\">"+esc(ex)
+              +(chkExFigs[ex]?"<div style=\"white-space:normal;margin-top:4px;\">"+chkExFigs[ex]+"</div>":"")+"</li>";
+          }).join("")+"</ul>";
           h+="</li>";
         });
       });
@@ -12457,9 +12603,11 @@ if(window.__NOCOURSE){(function(){
      Convention: any change a local teacher would notice adds a
      line here, newest first, dated, in plain words, and bumps
      LF_WN_LATEST so the dot shows again. Only what shipped. */
-  var LF_WN_LATEST="2026-12-10e";
+  var LF_WN_LATEST="2026-12-10f";
   var LF_WHATS_NEW=[
     {date:"December 10, 2026",dateFr:"10 décembre 2026",items:[
+      ["Check this bank shows the whole question now. Every fault and every needs-your-eye listing carries a dealt example with the question, all the choices with the keyed answer marked, and the worked solution, or the sentence the listing is about when the solution is long, with the diagrams drawn beside it on screen. The copied report carries the same, in plain text. And explanatory comments in bank files are no longer mistaken for broken registrations: only a comment actually shaped like a registration, an id and an equals sign, can be listed as unreadable.",
+       "Vérifier cette banque montre maintenant la question entière. Chaque faute et chaque point à vérifier porte un exemple distribué avec la question, tous les choix avec la bonne réponse marquée, et la solution détaillée, ou la phrase visée quand la solution est longue, avec les diagrammes dessinés à côté à l'écran. Le rapport copié porte la même chose, en texte simple. Et les commentaires explicatifs dans les fichiers de banque ne sont plus pris pour des enregistrements brisés : seul un commentaire vraiment en forme d'enregistrement, un identifiant et un signe égal, peut être listé comme illisible."],
       ["Check this bank no longer expects four choices. True/false questions and steady three or five choice questions are your bank's own design and pass without a word; the check still catches a question that deals fewer than two choices, or one whose number of choices changes between versions, which usually means two choices collided. And when you finish typing changes directly on an assessment or sheet, a short reminder now says those changes live in that copy only, so you can print or download it before saving or leaving.",
        "Vérifier cette banque n'attend plus quatre choix. Les questions vrai ou faux et les questions stables à trois ou cinq choix appartiennent au design de votre banque et passent sans un mot; la vérification attrape encore une question qui distribue moins de deux choix, ou une dont le nombre de choix change d'une version à l'autre, ce qui veut habituellement dire que deux choix se sont heurtés. Et quand vous terminez de taper des changements directement sur une évaluation ou une feuille, un court rappel dit maintenant que ces changements vivent dans cette copie seulement, pour que vous puissiez l'imprimer ou la télécharger avant d'enregistrer ou de partir."],
       ["The builder now speaks your language. A Français or English button beside All courses switches everything on screen, the builder, the question editing panels, the registry and the bank check, while the paper, the answer key and the Brightspace package stay in the bank's own language. The set on screen carries across the switch, typed changes included. The landing page switches live too, folder and all, the manifest helper can now mark a bank as French, and the folder README comes in the language the page is in.",

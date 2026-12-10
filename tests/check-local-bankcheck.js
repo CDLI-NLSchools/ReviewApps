@@ -231,6 +231,23 @@ E("b-shape",9,["1.1"],5,"nr",function(){
 });
 E("b-dupe",1,["1.1"],1,"nr",function(){ var n=ri(3,30); return numq("A "+n+"?",n,0,"A."); });
 E("b-dupe",1,["1.1"],1,"nr",function(){ var n=ri(3,30); return numq("B "+n+"?",n,0,"B."); });
+E("b-disc",2,["2.1"],2,"sr",function(){
+  /* Jason's Dec 10, 2026 case, in miniature: graph choices, the
+     word undefined doing honest mathematics in a long worked
+     solution, and a listing that used to show the stem alone. */
+  var a=pick([-1,-3,0,2]);
+  function g(desc){return '<svg aria-label="'+desc+'" width="60" height="40"><path d="M2 38 L58 2" stroke="black" fill="none"/></svg>';}
+  return {prompt:"Which graph has a removable discontinuity at \\\\("+ "x = "+a+"\\\\)?",type:"mc",
+    options:[g("a graph with a jump at x equals "+a),g("a graph with an open circle at x equals "+a),
+             g("a graph with a vertical asymptote at x equals "+a),g("a graph that is continuous everywhere")],
+    correct:1,
+    solution:"Start by reading each graph at the value named in the question, one graph at a time, and say what the function does as x approaches that value from the left and from the right. "
+      +"A jump has two different one-sided limits, so no single value can repair it, and a vertical asymptote grows without bound on at least one side, which no single point can repair either. "
+      +"The continuous graph has nothing to repair in the first place. "
+      +"In the remaining graph the function is undefined at x = "+a+", but the limit exists there, so the hole is removable. "
+      +"That is the whole distinction the question is after: removable means one redefined value makes the function continuous, and only the open circle qualifies. "
+      +"Students who pick the asymptote are usually reading every break in a graph as the same kind of break."};
+});
 `;
 
 const CONFLICT_BANK = `
@@ -244,6 +261,11 @@ const CONFLICT_BANK = `
 // LEVEL: x-dual=3
 // VARIANTS: x-dual=many
 // SR only, no CRMARKS: the options cannot be stripped here, so this prose is not a registration.
+/* The maps the comment lines above describe are set here.
+   // BIMODAL: lines above describe is set here. Merges with any other bank file in the course. */
+// CRMARKS: the marks for the written questions are registered below, in code.
+// LEVELBASIS: labels from the November audit, where an audit covered the entry.
+// BIMODAL: class = a or b, depending on whether the stripped answer can be checked as typed.
 window.__BANK_CRMARKS={"x-dual":4};
 window.__BANK_BIMODAL={"x-dual":"b"};
 E("x-dual",1,["1.1"],2,"sr",function(){
@@ -509,6 +531,40 @@ E("x-words",2,["2.1"],1,"sr",function(){
   ok(broken.bankIssues.some((i) => i.code === "regunknown-crmarks" && /b-typo/.test(i.examples.join(" "))),
     "broken: a registration key naming no question");
   ok(/needs your eye/.test(bw.__LOCAL_LOADER._checkReportText(broken)), "broken: the plain report keeps the severities apart");
+  /* Jason, Dec 10, 2026: an example must be the whole question,
+     choices and all, or a teacher cannot tell latex from text. */
+  const disc = byId["b-disc"][0].issues.find((i) => i.code === "undefword-solution");
+  const discEx = disc && disc.examples[0] || "";
+  console.log("  b-disc example:\n" + discEx.split("\n").map((l) => "    " + l).join("\n"));
+  ok(disc && disc.severity === "eye", "example: undefined doing honest mathematics needs your eye, not a fault");
+  ok(/^Question: Which graph has a removable discontinuity at \\\(x = /.test(discEx),
+    "example: the stem, with its LaTeX visible as source");
+  ok(/\nChoices:\n  A\. \[diagram: a graph with a jump/.test(discEx) &&
+     /\n  B\. \[diagram: a graph with an open circle[^\n]*\[key\]/.test(discEx) &&
+     /\n  C\. \[diagram: a graph with a vertical asymptote/.test(discEx) && /\n  D\. /.test(discEx),
+    "example: every graph choice with its description, the key marked");
+  ok(/Worked solution \(excerpt\): …In the remaining graph the function is undefined at x = [^,]+, but the limit exists there, so the hole is removable\./.test(discEx),
+    "example: a marked solution excerpt carrying the whole flagged sentence");
+  ok(!/Students who pick the asymptote/.test(discEx), "example: the excerpt does not balloon into the whole solution");
+  const brokenReport = bw.__LOCAL_LOADER._checkReportText(broken);
+  ok(/\n      Choices:\n        A\. \[diagram:/.test(brokenReport) && /\[key\]/.test(brokenReport),
+    "example: the copied report carries the whole question too, indented plain text");
+  ok(/Question: Batch \d+: which fraction/.test(valEx.examples[0]) &&
+     /Worked solution: One third is one of three equal parts\./.test(valEx.examples[0]),
+    "example: a short solution is shown whole, never called an excerpt");
+  const fixedEx = byId["b-fixed"][0].issues.find((i) => i.code === "fixed");
+  ok(fixedEx && /Question: What is 2 \+ 2\?/.test(fixedEx.examples[0]) && /Answer: 4/.test(fixedEx.examples[0]),
+    "example: a numeric listing carries its answer");
+  const shapeEx = byId["b-shape"][0].issues.find((i) => i.code === "badlevel");
+  ok(shapeEx && /^level=5\nQuestion: Calculate/.test(shapeEx.examples[0]),
+    "example: a registration fault shows the question it belongs to");
+  const bd = B.dom.window.document;
+  bd.getElementById("lchkDeals").value = "500";
+  bd.getElementById("lchkGo").click();
+  const bran = await until(() => /questions checked, 500 deals each/.test(bd.getElementById("lchkOut").textContent), 15000);
+  ok(bran && bd.getElementById("lchkOut").querySelectorAll("svg").length >= 4 &&
+     /Choices:/.test(bd.getElementById("lchkOut").textContent),
+    "example: on screen the graph choices render as diagrams beside the whole question");
   B.dom.window.close();
 
   /* ---------- 4. conflicts, malformed, code wins ---------- */
@@ -525,6 +581,34 @@ E("x-words",2,["2.1"],1,"sr",function(){
     " unknown=" + diag.unknown.length + " duplicates=" + JSON.stringify(diag.duplicates));
   ok(diag.conflicts.length === 2, "conflict: both disagreements recorded");
   ok(diag.malformed.length === 2, "malformed: exactly the two broken lines, prose and siblings left alone");
+  /* The grammar line, directly (Jason's first real run, Dec 10,
+     2026: eight listings for block-comment prose on the
+     converted Math 3208 banks). A registration is an id token
+     stuck to an equals sign; a sentence about the maps is not. */
+  const shaped = xw.__LOCAL_LOADER.parseCommentRegs([{ name: "bank-u1-examview.js", text: [
+    "/* The maps the comment lines above describe are set here.",
+    "   // BIMODAL: lines above describe is set here. Merges with any other bank file in the course. */",
+    "// CRMARKS: the marks below are set in code, not comments.",
+    "// LEVELBASIS: labels from the November audit.",
+    "// BIMODAL: class = a or b, depending on the stripped answer.",
+    "// CRMARKS: <id>=<whole number> is the spelling, for reference.",
+    "// CRMARKS: u1-ok=3",
+    "// BIMODAL: u1-ok=a",
+    "// LEVELBASIS: u1-ok=Two steps, one decision",
+    "// CRMARKS: u1-half=2.5",
+    "// BIMODAL: u1-words=banana",
+    "// CRMARKS: u1_underscore=2",
+    "// CRMARKS: u1-spaced = 2",
+    "// CRMARKS: u1-empty=",
+    "// CRMARKS: u1-wordy=three"
+  ].join("\n") }]);
+  ok(shaped.regs.crmarks["u1-ok"] === 3 && shaped.regs.bimodal["u1-ok"] === "a" &&
+     /Two steps/.test(shaped.regs.levelbasis["u1-ok"]),
+    "prose: clean registrations beside the explanations still land");
+  ok(shaped.diagnostics.malformed.length === 6 &&
+     shaped.diagnostics.malformed.every((m) => /u1[-_]/.test(m.text)),
+    "prose: keyword-opening explanations ignored in silence, every registration-shaped broken line still listed (" +
+    shaped.diagnostics.malformed.map((m) => m.line).join(",") + ")");
   ok(diag.duplicates.length === 1 && diag.duplicates[0].differs === true, "conflict: the differing duplicate recorded");
   const xres = xw.__LOCAL_LOADER._checkBankCore(null, 60);
   const codes = xres.bankIssues.map((i) => i.code);
