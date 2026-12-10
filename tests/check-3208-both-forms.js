@@ -44,7 +44,24 @@
    census at the end. One fine print: the quotient mode redraws a zero
    numerator up to 40 times, so its exact share is the conditional
    share scaled by (1 - p0^41) per (a, c) pair, p0 <= 1/12; the test
-   computes it that way, and the correction is below 1e-43. */
+   computes it that way, and the correction is below 1e-43.
+
+   AMENDMENT, Dec 10, 2026, later the same day. Jason ruled on the
+   multiple-choice half: derivative keys stay as rule output,
+   u4-tangent-normal alone keys its line in lowest terms (the taught
+   convention for line equations), and the two degenerate cases are
+   guarded at generation. What that changes here, each item dated at
+   its site below: the tangent circle mode no longer carries a
+   both-forms sentence (the key IS the reduced form; the solution
+   shows the division and says the unreduced equation names the same
+   line), and is instead checked as lines, key and distractors
+   coprime and pairwise non-proportional; u4-chain-rule redraws a
+   perfect-square quadratic in root mode (10 of 324) and powerquad
+   mode (12 of 714), and u4-implicit-expression redraws (2,4,2), the
+   only 4ac = b^2 deal in its ranges, so those combinations leave
+   the enumerations and their redraw paths are driven explicitly;
+   the exact shares for those three entries and their three seeded
+   hash pins move for exactly those reasons, and nothing else does. */
 const fs = require("fs"), crypto = require("crypto");
 const ROOT = "/home/hatch/workspace/review-app-unified";
 let fails = 0, checks = 0;
@@ -170,14 +187,16 @@ function sameExpr(label, aTex, bTex){
   }
   ok(used >= 3, label + ": only " + used + " usable points for '" + aTex + "' vs '" + bTex + "'");
 }
+function lineCoeffs(tex){
+  const [l, r] = tex.split("=").map(s => parseTex(s));
+  const F = (x, y) => l({x, y}) - r({x, y});
+  return [F(1,0) - F(0,0), F(0,1) - F(0,0), -F(0,0)];   /* ax + by = c */
+}
+const proportional = (A, B) =>
+  [A[1]*B[2]-A[2]*B[1], A[2]*B[0]-A[0]*B[2], A[0]*B[1]-A[1]*B[0]].every(v => Math.abs(v) <= 1e-9);
 function sameLine(label, aTex, bTex){
-  const coeffs = tex => {
-    const [l, r] = tex.split("=").map(s => parseTex(s));
-    const F = (x, y) => l({x, y}) - r({x, y});
-    return [F(1,0) - F(0,0), F(0,1) - F(0,0), -F(0,0)];   /* ax + by = c */
-  };
   let A, B;
-  try { A = coeffs(aTex); B = coeffs(bTex); }
+  try { A = lineCoeffs(aTex); B = lineCoeffs(bTex); }
   catch(err){ bad(label + ": " + err.message); return; }
   checks++;
   const cross = [A[1]*B[2]-A[2]*B[1], A[2]*B[0]-A[0]*B[2], A[0]*B[1]-A[1]*B[0]];
@@ -229,7 +248,7 @@ const census = {};   /* label -> [reducible, total] */
 function run(label, id, queue, reducible){
   census[label] = census[label] || [0, 0];
   census[label][1]++; if(reducible) census[label][0]++;
-  inspect(label, id, deal(id, queue), reducible);
+  const q = deal(id, queue); inspect(label, id, q, reducible); return q;
 }
 
 /* registrations: unchanged, all bimodal b */
@@ -254,21 +273,40 @@ for(const [id, [unit, ind, level, cr]] of Object.entries(WANT)){
 for(let a = 2; a <= 5; a++) for(let b = -8; b <= 8; b++) for(const n of [3,4,5,6])
   run("chain powerlin", "u4-chain-rule",
       [R(0,0,2), R(a,2,5), R(b,-8,8), PV([3,4,5,6], n)], gcd(a, b) > 1);
-for(const a of [1,2,3]) for(const b of [-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]) for(let c = 1; c <= 9; c++)
+for(const a of [1,2,3]) for(const b of [-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]) for(let c = 1; c <= 9; c++){
   /* b even cancels the 2; a common factor under the root comes out
      front as its square root. The second adds six deals the first
      misses (a=3, b=+-3, c in 3,6,9) and deepens the overlapping ones.
-     A perfect-square quadratic under the root is left alone: the
-     root of a square is an absolute value, not a school reduction. */
+     AMENDMENT Dec 10, 2026 (later): a perfect-square quadratic under
+     the root, b^2 = 4ac, is guarded at generation rather than left
+     alone, ten combinations: a=1 with b=+-2,+-4,+-6, a=2,b=+-4,c=2
+     and a=3,b=+-6,c=3. 324 combinations become 314. */
+  if(b*b === 4*a*c) continue;
   run("chain root", "u4-chain-rule",
       [R(1,0,2), PV([1,2,3], a), PV([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6], b), R(c,1,9)],
       b % 2 === 0 || gcd3(a, b, c) > 1);
-for(const b of [-7,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,7]) for(let c = -8; c <= 8; c++) for(const n of [3,4,5])
+}
+/* the root guard's redraw path: 2x^2 + 4x + 2 dealt first, then a live deal */
+inspect("chain root guard redraw", "u4-chain-rule",
+        deal("u4-chain-rule", [R(1,0,2), PV([1,2,3],2), PV([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6],4), R(2,1,9),
+                               PV([1,2,3],1), PV([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6],3), R(5,1,9)]),
+        false);   /* sqrt(x^2 + 3x + 5), nothing cancels */
+for(const b of [-7,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,7]) for(let c = -8; c <= 8; c++) for(const n of [3,4,5]){
+  /* AMENDMENT Dec 10, 2026 (later): a perfect-square inside
+     (4c = b^2: b=+-2,c=1 and b=+-4,c=4, twelve combinations with n)
+     is guarded at generation, the function being a plain power in
+     disguise, so the both-forms collapse case never occurs and
+     reducible is b even alone. 714 combinations become 702. */
+  if(4*c === b*b) continue;
   run("chain powerquad", "u4-chain-rule",
-      /* a perfect-square quadratic (4c = b^2, always b even here)
-         collapses further to a single power */
       [R(2,0,2), PV([-7,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,7], b), R(c,-8,8), PV([3,4,5], n)],
-      b % 2 === 0 || 4*c === b*b);
+      b % 2 === 0);
+}
+/* the powerquad guard's redraw path: (x^2 + 2x + 1) first, then live */
+inspect("chain powerquad guard redraw", "u4-chain-rule",
+        deal("u4-chain-rule", [R(2,0,2), PV([-7,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,7],2), R(1,-8,8),
+                               PV([-7,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,7],3), R(5,-8,8), PV([3,4,5],4)]),
+        false);   /* (x^2 + 3x + 5)^4 */
 
 /* ---- 2. u4-chain-rule-power-fraction: a, b, then ri(0,1) ---- */
 for(const a of [2,3,4,5]) for(const b of [1,2,3,4,5,7]) for(const mode of [0,1])
@@ -309,20 +347,55 @@ inspect("quotient guard redraw", "u4-product-quotient",
         true);   /* a=1,c=2, redrawn b=d=-6: 6/(2x-6)^2 */
 
 /* ---- 4. u4-implicit-expression ---- */
-for(const a of [2,3,4,5]) for(const b of [2,3,4,5]) for(const c of [2,3,4]) for(let k = 5; k <= 20; k++)
+for(const a of [2,3,4,5]) for(const b of [2,3,4,5]) for(const c of [2,3,4]) for(let k = 5; k <= 20; k++){
+  /* AMENDMENT Dec 10, 2026 (later): 4ac = b^2 is guarded at
+     generation. It is (2,4,2) alone in these ranges, 2(x + y)^2 = k
+     with dy/dx = -1, and it is also the only constant-derivative
+     case, numerator proportional to denominator being the same
+     equation. 768 combinations become 752, 47 (a,b,c) triples. */
+  if(4*a*c === b*b) continue;
   run("implicit", "u4-implicit-expression",
-      /* 4ac = b^2 is (2,4,2) alone here: numerator and denominator
-         are the same linear factor and the quotient is -1 */
       [PV([2,3,4,5],a), PV([2,3,4,5],b), PV([2,3,4],c), R(k,5,20)],
-      gcd3(2*a, b, 2*c) > 1 || 4*a*c === b*b);
+      gcd3(2*a, b, 2*c) > 1);
+}
+/* the implicit guard's redraw path: (2,4,2) first, then a live deal */
+inspect("implicit guard redraw", "u4-implicit-expression",
+        deal("u4-implicit-expression", [PV([2,3,4,5],2), PV([2,3,4,5],4), PV([2,3,4],2),
+                                        PV([2,3,4,5],3), PV([2,3,4,5],5), PV([2,3,4],3), R(11,5,20)]),
+        false);   /* 3x^2 + 5xy + 3y^2 = 11, gcd(6,5,6) = 1 */
 
 /* ---- 5. u4-tangent-normal, circle mode (35% of deals) ---- */
 const TRIPLES = [[3,4,5],[4,3,5],[6,8,10],[8,6,10],[5,12,13],[12,5,13],[8,15,17],
                  [15,8,17],[7,24,25],[24,7,25],[9,12,15],[20,21,29],[21,20,29]];
-TRIPLES.forEach((tr, i) => { for(const sx of [-1,1]) for(const sy of [-1,1])
-  run("tangent circle", "u4-tangent-normal",
-      [0.1, P(i, 13), PV([-1,1], sx), PV([-1,1], sy)],
-      gcd3(sx*tr[0], sy*tr[1], tr[2]*tr[2]) > 1); });
+/* AMENDMENT Dec 10, 2026 (later): the key is the reduced line on
+   every deal, so there is no both-forms sentence to count (the census
+   line reads 0/52 marked, 12 of the 52 having needed the division).
+   Checked instead as lines from the printed TeX: the key proportional
+   to x0 x + y0 y = r^2 with coprime integer coefficients, every
+   distractor coprime too (reduced by its own factor, so the key does
+   not stand out), no two options proportional, and the solution
+   showing the division exactly when a common factor exists. */
+let tangentDivided = 0;
+TRIPLES.forEach((tr, i) => { for(const sx of [-1,1]) for(const sy of [-1,1]){
+  const x0 = sx*tr[0], y0 = sy*tr[1], r = tr[2], g = gcd3(x0, y0, r*r);
+  if(g > 1) tangentDivided++;
+  const q = run("tangent circle", "u4-tangent-normal",
+      [0.1, P(i, 13), PV([-1,1], sx), PV([-1,1], sy)], false);
+  const cs = q.options.map(o => lineCoeffs(stripMath(o)));
+  ok(q.options.length === 4, "tangent circle: option count " + q.options.length);
+  ok(proportional(cs[q.correct], [x0, y0, r*r]) && cs[q.correct][0] * x0 > 0,
+     "tangent circle: key is not the tangent line at (" + x0 + "," + y0 + "): " + q.options[q.correct]);
+  cs.forEach((C, j) => ok(C.every(v => Number.isInteger(v)) && gcd3(...C) === 1,
+     "tangent circle: option " + j + " not in lowest terms '" + q.options[j] + "' at (" + x0 + "," + y0 + ")"));
+  for(let j = 0; j < 4; j++) for(let m = j + 1; m < 4; m++)
+    ok(!proportional(cs[j], cs[m]),
+       "tangent circle: options " + j + " and " + m + " are the same line at (" + x0 + "," + y0 + ")");
+  ok(q.solution.includes("Dividing through by \\( " + g + " \\)") === (g > 1),
+     "tangent circle: reduction step mismatch, g=" + g + " | " + q.prompt);
+  ok(q.solution.includes("names the same line") === (g > 1),
+     "tangent circle: unreduced-line note mismatch, g=" + g);
+} });
+ok(tangentDivided === 12, "tangent circle: " + tangentDivided + " of 52 needed the division, expected 12");
 
 /* ---- 6. u6-trig-deriv: ri(0,6), mode 2 only ---- */
 for(let a = 2; a <= 5; a++) for(let b = 2; b <= 6; b++)
@@ -374,16 +447,17 @@ const EXACT = {
   "u4-chain-rule-power-fraction": (share("power-fraction mode 0") + share("power-fraction mode 1")) / 2,
   "u4-product-quotient": quotShare / 6,
   "u4-implicit-expression": share("implicit"),
-  "u4-tangent-normal": 0.35 * share("tangent circle"),
+  "u4-tangent-normal": 0,   /* Dec 10, 2026 (later): key reduced, no both-forms line */
   "u6-trig-deriv": 1 / 7,
   "u7-deriv-exponential": (share("exp mode 3") + share("exp mode 4")) / 4,
   "u7-deriv-log": share("log mode 1") / 4};
 const PINNED = {   /* [share, how it reads] */
-  "u4-chain-rule": [8543/19278, "8543/19278 (modes 13/34, 14/27, 3/7)"],
+  /* Dec 10, 2026 (later): was 8543/19278 before the perfect-square guards */
+  "u4-chain-rule": [814621/1873638, "814621/1873638 (modes 13/34, 79/157, 49/117)"],
   "u4-chain-rule-power-fraction": [1/4, "1/4"],
   "u4-product-quotient": [2509387/51439500, "quotient 2509387/8573250 of its mode, a sixth of deals"],
-  "u4-implicit-expression": [25/48, "25/48"],
-  "u4-tangent-normal": [21/260, "21/260 (0.35 x 3/13)"],
+  "u4-implicit-expression": [24/47, "24/47 (was 25/48 before the (2,4,2) guard)"],
+  "u4-tangent-normal": [0, "0 marked (was 21/260; the key is now the reduced line, 12/52 circle deals divided)"],
   "u6-trig-deriv": [1/7, "1/7"],
   "u7-deriv-exponential": [3/8, "3/8"],
   "u7-deriv-log": [19/182, "19/182 (mode 1 38/91)"]};
@@ -399,15 +473,23 @@ function rng(seed){ let a = seed >>> 0; return function(){ a |= 0; a = a + 0x6D2
   return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 /* Captured Dec 10, 2026 from the bank before this change: sha256 over
    4,000 seeded deals each of [prompt, type, options, correct, _p],
-   Math.random = rng(20261210 + index*1009). */
+   Math.random = rng(20261210 + index*1009).
+   AMENDMENT Dec 10, 2026 (later): three pins recaptured, and only
+   those three, because the later ruling legitimately changes their
+   dealt behaviour: u4-chain-rule and u4-implicit-expression redraw
+   guarded parameters (which also shifts the seeded stream after a
+   guarded draw), and u4-tangent-normal keys and distracts in lowest
+   terms. The other five still match the pre-change bank byte for
+   byte, which is the evidence the derivative keys elsewhere stayed
+   rule output. */
 const HASHES = [
-  ["u4-chain-rule", "d6a38adbd3bbcdf819e83df3f88de8bbab2c88af1b2f3be2b3de3eafa65394a1"],
+  ["u4-chain-rule", "0271d32dcba5596b90f224b9eedd3c5f2e515fbc8b6066179085c2343d9e3492"],
   ["u4-chain-rule-power-fraction", "085db0f45ec972eb9c1d838ca7604f915e84b3d2013b75c1c8cca981214534e0"],
   ["u4-product-quotient", "dd8cb1c8d56026297eda17da2ff0d5d1ce9139950948dcded2fd3dd8d777fb84"],
-  ["u4-implicit-expression", "0cbd8b70a7bdfa4009c18e0cc5de049fa3ed4a59da180edc46640859b62bdb6a"],
+  ["u4-implicit-expression", "56757bbd7aef78a9ff783e5fb00b2f8b19ace9efa66beea4509ce26ac3c93a87"],
   ["u7-deriv-exponential", "8d1b2a8ecbc828edb632b6327483a4a52c310cb4b8d05283c5c12aabd4c3f6e5"],
   ["u7-deriv-log", "d560915fadeb2d5706ed5f0c0eb2adee4f8648735494d0c564d12140229cdb8c"],
-  ["u4-tangent-normal", "90c50d1c48006341e82a6b201e719936e0736278a60944185af39f7b22e0cd26"],
+  ["u4-tangent-normal", "e50360c4a25170567a4fdd4db691317d518d22da342ea9956967d425a90094af"],
   ["u6-trig-deriv", "f41690701647a46b2bf7459cedc09bc15c1adc221a2aaedd20a53e6a3178123b"]];
 HASHES.forEach(([id, want], i) => {
   Math.random = rng(20261210 + i * 1009);

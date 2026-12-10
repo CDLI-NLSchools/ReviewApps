@@ -2430,7 +2430,12 @@ E("u4-chain-rule",4,["3.16"],2,"gen",function(){
       ["\\( "+n+" \\left( "+L(a,b)+" \\right)^{"+(n-1)+"} \\)","\\( "+(n*a)+" \\left( "+L(a,b)+" \\right)^{"+n+"} \\)","\\( \\left( "+L(a,b)+" \\right)^{"+(n-1)+"} \\)"], sol, {mode:"powerlin"});
   }
   if(mode===1){
-    var a=pick([1,2,3]), b=pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]), c=ri(1,9);
+    /* Dec 10, 2026 (later ruling): a perfect-square quadratic under
+       the root (b^2 = 4ac, ten of the 324 combinations, 2x^2 + 4x + 2
+       and 3x^2 + 6x + 3 included) is a degenerate item, the root of a
+       square being an absolute value, so it is redrawn. */
+    var a, b, c;
+    do{ a=pick([1,2,3]); b=pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]); c=ri(1,9); }while(b*b===4*a*c);
     var g=G(G(a,b),c), both="";
     if(g>1){var h=G(2*a,b), t=G(h,2*g), p=h/t, q=2*g/t;
       both=BF("\\frac{"+(p===1?"":p)+"\\sqrt{"+g+"} \\left( "+L(2*a/h,b/h)+" \\right)}{"+(q===1?"":q)+"\\sqrt{"+P([a/g,b/g,c/g])+"}}");}
@@ -2440,7 +2445,13 @@ E("u4-chain-rule",4,["3.16"],2,"gen",function(){
     return mcq(prompt, "\\( \\frac{"+L(2*a,b)+"}{2\\sqrt{"+P([a,b,c])+"}} \\)",
       ["\\( \\frac{"+L(2*a,b)+"}{\\sqrt{"+P([a,b,c])+"}} \\)","\\( \\frac{1}{2\\sqrt{"+P([a,b,c])+"}} \\)","\\( \\frac{"+L(2*a,-b)+"}{2\\sqrt{"+P([a,b,c])+"}} \\)"], sol, {mode:"root"});
   }
-  var b=pick([-7,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,7]), c=ri(-8,8), n=pick([3,4,5]);
+  /* Dec 10, 2026 (later ruling): a perfect-square inside (4c = b^2:
+     b = +-2, c = 1 and b = +-4, c = 4) makes the function a plain
+     power in disguise, (x + 1)^6 and the like, so it is redrawn; the
+     collapse case in the both-forms line below can no longer occur. */
+  var b, c;
+  do{ b=pick([-7,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,7]); c=ri(-8,8); }while(4*c===b*b);
+  var n=pick([3,4,5]);
   var both="";
   if(4*c===b*b) both=BF((2*n)+" \\left( "+L(1,b/2)+" \\right)^{"+(2*n-1)+"}");
   else if(b%2===0) both=BF((2*n)+" \\left( "+P([1,b,c])+" \\right)^{"+(n-1)+"} \\left( "+L(1,b/2)+" \\right)");
@@ -2466,14 +2477,21 @@ E("u4-tangent-normal",4,["3.5","3.19"],2,"gen",function(){
       s += (cx<0?"-":"") + (ax===1?"x":ax+"x");
       s += (cy<0?" - ":" + ") + (ay===1?"y":ay+"y");
       return s+" = "+rhs; }
-    /* Dec 10, 2026: solution-only alternate form when the line's
-       coefficients and right side share a divisor; the keyed line
-       and the polynomial modes are untouched. */
+    /* Dec 10, 2026 (later ruling, replacing the morning's
+       solution-only alternate form): lowest terms is the taught
+       convention for a line equation, so the key is reduced on every
+       deal, 6x + 8y = 100 keying as 3x + 4y = 50. Each distractor is
+       reduced by its own common factor too, so the key does not stand
+       out; the polynomial modes key y = mx + b, where the coefficient
+       of y is already 1. */
     function G(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a;}
-    var g=G(G(x0,y0),r*r), both=g>1?" This can also be written as \\( "+tv(x0/g,y0/g,r*r/g)+" \\), and either form is acceptable as a final answer.":"";
+    function red(cx,cy,rhs){var d=G(G(cx,cy),rhs);return tv(cx/d,cy/d,rhs/d);}
+    var g=G(G(x0,y0),r*r);
     var prompt="Find the equation of the tangent line to the circle \\( x^2 + y^2 = "+(r*r)+" \\) at the point \\( ("+x0+", "+y0+") \\).";
-    var sol="Differentiate the relation implicitly: \\( 2x + 2y \\frac{dy}{dx} = 0 \\), so \\( \\frac{dy}{dx} = -\\frac{x}{y} \\). At \\( ("+x0+", "+y0+") \\) the slope is \\( -\\frac{"+x0+"}{"+y0+"} \\). Using this slope with the point gives \\[ \\begin{aligned} y - ("+y0+") &= -\\frac{"+x0+"}{"+y0+"} \\left( x - ("+x0+") \\right) \\\\ "+tv(x0,y0,r*r)+" \\end{aligned} \\] The tangent line is <b>\\( "+tv(x0,y0,r*r)+" \\)</b>."+both;
-    return mcq(prompt, "\\( "+tv(x0,y0,r*r)+" \\)", ["\\( "+tv(y0,x0,r*r)+" \\)","\\( "+tv(x0,-y0,r*r)+" \\)","\\( "+tv(x0,y0,r)+" \\)"], sol, {mode:"implicit"});
+    var sol="Differentiate the relation implicitly: \\( 2x + 2y \\frac{dy}{dx} = 0 \\), so \\( \\frac{dy}{dx} = -\\frac{x}{y} \\). At \\( ("+x0+", "+y0+") \\) the slope is \\( -\\frac{"+x0+"}{"+y0+"} \\). Using this slope with the point gives \\[ \\begin{aligned} y - ("+y0+") &= -\\frac{"+x0+"}{"+y0+"} \\left( x - ("+x0+") \\right) \\\\ "+tv(x0,y0,r*r)+" \\end{aligned} \\] "
+      +(g>1?"Dividing through by \\( "+g+" \\) puts the equation in lowest terms, which is how a line equation is usually left. The tangent line is <b>\\( "+red(x0,y0,r*r)+" \\)</b>. The unreduced equation \\( "+tv(x0,y0,r*r)+" \\) names the same line."
+           :"The tangent line is <b>\\( "+red(x0,y0,r*r)+" \\)</b>.");
+    return mcq(prompt, "\\( "+red(x0,y0,r*r)+" \\)", ["\\( "+red(y0,x0,r*r)+" \\)","\\( "+red(x0,-y0,r*r)+" \\)","\\( "+red(x0,y0,r)+" \\)"], sol, {mode:"implicit"});
   }
   var askNormal = Math.random()<0.45, ok=false, tries=0, m, x0, a, b, c, y0, ti, ni, nnum, nden, correct, cands;
   while(!ok&&tries<80){ tries++;
@@ -3121,7 +3139,13 @@ E("u4-chain-rule-power-fraction",4,["3.16"],2,"gen",function(){
 
 // Level 3 audit Nov 29, 2026: retagged 3 to 2. Same routine as u4-implicit: indicator 3.18 names the performance, and the options are the candidate results of carrying it out.
 E("u4-implicit-expression",4,["3.18"],2,"gen",function(){
-  var a=pick([2,3,4,5]),b=pick([2,3,4,5]),c=pick([2,3,4]),k=ri(5,20);
+  /* Dec 10, 2026 (later ruling): 4ac = b^2 is the degenerate case,
+     the relation a perfect square and dy/dx a constant. In these
+     ranges it is (2,4,2) alone, 2x^2 + 4xy + 2y^2 = 2(x + y)^2 with
+     dy/dx = -1, so it is redrawn. */
+  var a,b,c;
+  do{ a=pick([2,3,4,5]); b=pick([2,3,4,5]); c=pick([2,3,4]); }while(4*a*c===b*b);
+  var k=ri(5,20);
   var key="\\(\\frac{dy}{dx} = \\frac{-"+(2*a)+"x - "+b+"y}{"+b+"x + "+(2*c)+"y}\\)";
   var ds=[
     "\\(\\frac{dy}{dx} = \\frac{"+(2*a)+"x + "+b+"y}{"+b+"x + "+(2*c)+"y}\\)",
