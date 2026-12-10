@@ -429,7 +429,7 @@ E("u4-84-label-parts",4,["8.4"],1,"var",varset([
       ["Cathode, which is the positive electrode",
        "Salt bridge, which connects the solutions",
        "Anode, which is the positive electrode"],
-      "An Ox and Red Cat: oxidation happens at the anode, reduction at the cathode. In a galvanic cell the anode is the negative terminal because it supplies the electrons.",{}); q.figure=c32cellSVG("Electrode","Ion solution","Electrode","Ion solution","Salt bridge"); return q;
+      "An Ox and Red Cat: oxidation happens at the anode, reduction at the cathode. In a galvanic cell the anode is the negative terminal because it supplies the electrons.",{}); q.figure=galvanicCellSVG("Electrode","Ion solution","Electrode","Ion solution","Salt bridge"); return q;
   },
   function(){
     var q=mcq("In a galvanic cell, the cathode is where",
@@ -437,7 +437,7 @@ E("u4-84-label-parts",4,["8.4"],1,"var",varset([
       ["Oxidation takes place: the metal dissolves as ions",
        "The salt bridge releases its ions",
        "Electrons are produced and stored"],
-      "Red Cat: reduction at the cathode. In a galvanic cell the cathode is the positive electrode, and positive ions move toward it through the solution.",{}); q.figure=c32cellSVG("Electrode","Ion solution","Electrode","Ion solution","Salt bridge"); return q;
+      "Red Cat: reduction at the cathode. In a galvanic cell the cathode is the positive electrode, and positive ions move toward it through the solution.",{}); q.figure=galvanicCellSVG("Electrode","Ion solution","Electrode","Ion solution","Salt bridge"); return q;
   },
   function(){
     var q=mcq("In a galvanic cell, electrons travel through the external wire",
@@ -445,7 +445,7 @@ E("u4-84-label-parts",4,["8.4"],1,"var",varset([
       ["From the cathode to the anode",
        "In both directions equally, so there is no net current",
        "From the salt bridge into both electrodes"],
-      "Oxidation at the anode releases electrons, which flow through the wire to the cathode, where reduction consumes them. Anode to cathode, always, in the external circuit.",{}); q.figure=c32cellSVG("Electrode","Ion solution","Electrode","Ion solution","Salt bridge"); return q;
+      "Oxidation at the anode releases electrons, which flow through the wire to the cathode, where reduction consumes them. Anode to cathode, always, in the external circuit.",{}); q.figure=galvanicCellSVG("Electrode","Ion solution","Electrode","Ion solution","Salt bridge"); return q;
   },
   function(){
     var q=mcq("The half-cells of a galvanic cell are connected by a salt bridge in order to",
@@ -453,7 +453,7 @@ E("u4-84-label-parts",4,["8.4"],1,"var",varset([
       ["Let electrons flow between the two solutions",
        "Mix the two solutions slowly so they can react",
        "Hold the electrodes at a fixed distance apart"],
-      "Electrons travel through the wire; ions travel through the salt bridge. Without it, charge would build up in each half-cell and the cell would stop almost immediately.",{}); q.figure=c32cellSVG("Electrode","Ion solution","Electrode","Ion solution","Salt bridge"); return q;
+      "Electrons travel through the wire; ions travel through the salt bridge. Without it, charge would build up in each half-cell and the cell would stop almost immediately.",{}); q.figure=galvanicCellSVG("Electrode","Ion solution","Electrode","Ion solution","Salt bridge"); return q;
   }
 ]));
 
@@ -471,7 +471,7 @@ E("u4-84-label-scenario",4,["8.4"],2,"gen",function(){
      "The "+anode.metal+" electrode is the cathode: it gains mass as its ions are deposited on it",
      "Electrons flow through the salt bridge from the "+anode.metal+" electrode to the "+cathode.metal+" electrode"],
     "The metal with the lower (more negative) E\u00B0 is oxidized: that is "+anode.metal+" ("+eF(anode.e)+" V) versus "+cathode.metal+" ("+eF(cathode.e)+" V). Oxidation happens at the anode, which loses mass as it dissolves, and electrons flow from anode to cathode through the wire, never through the salt bridge. <b>The "+anode.metal+" electrode is the anode</b>.",{});
-    q.figure=c32cellSVG(A.metal+" electrode",A.ion+"(aq) solution",B.metal+" electrode",B.ion+"(aq) solution","Salt bridge ("+salt+")");
+    q.figure=galvanicCellSVG(A.metal+" electrode",A.ion+"(aq) solution",B.metal+" electrode",B.ion+"(aq) solution","Salt bridge ("+salt+")");
     return q;
 });
 
@@ -486,7 +486,7 @@ E("u4-84-electron-flow",4,["8.4"],1,"gen",function(){
   var q=mcq("A galvanic cell operates at "+t+" \u00B0C. "+v.q+":",
     v.a,v.w,
     "<b>"+v.a+"</b>.",{t:t});
-  q.figure=c32cellSVG("Electrode","Ion solution","Electrode","Ion solution","Salt bridge"); return q;
+  q.figure=galvanicCellSVG("Electrode","Ion solution","Electrode","Ion solution","Salt bridge"); return q;
 });
 
 var SBCASES=[
@@ -498,7 +498,7 @@ E("u4-84-salt-bridge",4,["8.4"],2,"var",varset(SBCASES.map(function(v){
   return function(){
     var q=mcq(v.q+":",
       v.a,v.w,
-      "<b>"+v.a+"</b>.",{}); q.figure=c32cellSVG("Electrode","Ion solution","Electrode","Ion solution","Salt bridge"); return q;
+      "<b>"+v.a+"</b>.",{}); q.figure=galvanicCellSVG("Electrode","Ion solution","Electrode","Ion solution","Salt bridge"); return q;
   };
 })));
 
@@ -520,7 +520,7 @@ E("u4-84-build-cell",4,["8.4"],2,"gen",function(){
        "Anode: "+anode.metal+" (reduction); cathode: "+cathode.metal+" (oxidation); electrons flow through the salt bridge",
        "Anode: "+anode.metal+" (oxidation); cathode: "+cathode.metal+" (reduction); the "+cathode.metal+" electrode loses mass as it dissolves"],
       "The couple with the lower E\u00B0 supplies the anode: "+anode.metal+" ("+eF(anode.e)+" V) is oxidized and dissolves, while "+cathode.ion+" is reduced at the "+cathode.metal+" cathode ("+eF(cathode.e)+" V), which gains mass. Electrons flow anode to cathode through the wire. <b>Anode: "+anode.metal+"; cathode: "+cathode.metal+"</b>.",{mode:mode});
-      q.figure=c32cellSVG(A.metal+" electrode",A.ion+"(aq) solution",B.metal+" electrode",B.ion+"(aq) solution","Salt bridge");
+      q.figure=galvanicCellSVG(A.metal+" electrode",A.ion+"(aq) solution",B.metal+" electrode",B.ion+"(aq) solution","Salt bridge");
       return q;
   }
   var q=mcq("Using "+gF(conc)+" mol/L solutions and the reduction potentials in the Reference Information, a galvanic cell is built from "+A.metal+" and "+B.metal+" half-cells. Which cell notation is correct?",
@@ -529,7 +529,7 @@ E("u4-84-build-cell",4,["8.4"],2,"gen",function(){
      anode.metal+"(s) | "+cathode.ion+"(aq) || "+anode.ion+"(aq) | "+cathode.metal+"(s)",
      anode.ion+"(aq) | "+anode.metal+"(s) || "+cathode.metal+"(s) | "+cathode.ion+"(aq)"],
     "Cell notation lists the anode (oxidation) on the left and the cathode (reduction) on the right, with a single line for a phase boundary and a double line for the salt bridge. The anode is "+anode.metal+" (lower E\u00B0). <b>"+notation+"</b>.",{mode:mode});
-    q.figure=c32cellSVG(A.metal+" electrode",A.ion+"(aq) solution",B.metal+" electrode",B.ion+"(aq) solution","Salt bridge");
+    q.figure=galvanicCellSVG(A.metal+" electrode",A.ion+"(aq) solution",B.metal+" electrode",B.ion+"(aq) solution","Salt bridge");
     return q;
 });
 
@@ -735,7 +735,7 @@ E("u4-87-cell-voltage",4,["8.7"],2,"gen",function(){
   var q=numq("A galvanic cell is built from a "+lo.metal+" electrode in "+lo.ion+" solution and a "+hi.metal+" electrode in "+hi.ion+" solution, and connected to "+device+". Using the standard reduction potentials in the Reference Information, calculate the standard cell potential. Give your answer in V.",
     E,0.02,
     "The cathode is the couple with the higher E\u00B0: "+hi.ion+" ("+eF(hi.e)+" V). The anode is "+lo.ion+" ("+eF(lo.e)+" V). E\u00B0cell = E\u00B0(cathode) - E\u00B0(anode) = "+fmtF(hi.e,2)+" V - ("+fmtF(lo.e,2)+" V) = +"+fmtF(E,2)+" V. The standard cell potential is <b>+"+fmtF(E,2)+" V</b>.",{});
-  q.figure=c32cellSVG(lo.metal+" electrode",lo.ion+"(aq) solution",hi.metal+" electrode",hi.ion+"(aq) solution","Salt bridge");
+  q.figure=galvanicCellSVG(lo.metal+" electrode",lo.ion+"(aq) solution",hi.metal+" electrode",hi.ion+"(aq) solution","Salt bridge");
   return q;
 });
 

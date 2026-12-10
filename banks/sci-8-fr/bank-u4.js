@@ -837,7 +837,7 @@ E("s8f-u4-rates-figure", 4, ["SC8.12.10"], 1, "var", varset([
   function () { var q = mcq("Le diagramme à bandes montre les fréquences cardiaques au repos de cinq animaux. Quel animal a la plus basse fréquence cardiaque au repos?",
     "La baleine", ["Le chat", "Le chien", "La souris"],
     "La bande de la baleine est de loin la plus courte à 8 battements par minute. La souris, le plus petit animal, a la fréquence la plus haute à 450.", {});
-    q.figure = s8fBarSVG(["Souris", "Hamster", "Chat", "Chien", "Baleine"], [450, 300, 120, 70, 8], "Fréquence cardiaque au repos (battements par minute)"); return q; }
+    q.figure = valuesBarSVG(["Souris", "Hamster", "Chat", "Chien", "Baleine"], [450, 300, 120, 70, 8], "Fréquence cardiaque au repos (battements par minute)"); return q; }
 ]), ["Trouve la bande la plus courte.", "Lis la valeur au-dessus d'elle."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 1. The plotted points are read and the first one below 90 beats per minute is picked: one read-off from the figure, with no procedure applied. Level 1 boundary.
@@ -846,7 +846,7 @@ E("s8f-u4-recovery-figure", 4, ["SC8.12.10", "SC8.12.6"], 1, "var", varset([
   function () { var q = mcq("Le graphique montre la fréquence cardiaque d'une élève pendant la récupération après un exercice intense. Sa fréquence au repos est d'environ 72 battements par minute. Après combien de minutes sa fréquence cardiaque tombe-t-elle sous 90 battements par minute pour la première fois?",
     "4 minutes", ["2 minutes", "3 minutes", "5 minutes"],
     "En lisant les points tracés : 138, 120, 106 et 94 battements par minute aux minutes 0 à 3 sont tous au-dessus de 90; à la minute 4, la fréquence est 84, la première lecture sous 90, à mesure qu'elle se stabilise vers la fréquence au repos d'environ 72.", {});
-    q.figure = s8fLineGraphSVG([0, 1, 2, 3, 4, 5], [138, 120, 106, 94, 84, 78], "Minutes depuis la fin de l'exercice", "Fréquence cardiaque (battements par minute)"); return q; }
+    q.figure = valuesLineSVG([0, 1, 2, 3, 4, 5], [138, 120, 106, 94, 84, 78], "Minutes depuis la fin de l'exercice", "Fréquence cardiaque (battements par minute)"); return q; }
 ]), ["Suis les points minute par minute.", "Premier point sous 90."]);
 
 E("s8f-u4-variation-explain", 4, ["SC8.12.11"], 2, "var", varset([
@@ -863,7 +863,7 @@ E("s8f-u4-animal-pattern", 4, ["SC8.12.11", "SC8.10.6"], 2, "var", varset([
     "Les animaux plus petits ont des fréquences cardiaques au repos beaucoup plus hautes; leurs corps doivent faire circuler le sang et livrer l'oxygène à un taux plus rapide pour leur taille",
     ["Les animaux plus grands ont des fréquences cardiaques au repos plus hautes que les animaux plus petits, parce que leurs corps beaucoup plus grands contiennent une bien plus grande quantité de sang", "La fréquence cardiaque au repos d'un animal est complètement sans lien avec la taille du corps de l'animal ou avec le genre de vie qu'il mène dans son environnement naturel chaque jour", "La fréquence au repos de la baleine est la plus basse des cinq animaux seulement parce que la baleine vit toute sa vie dans l'eau froide de l'océan, loin des prédateurs et de l'activité"],
     "À travers les données, le patron est constant : souris 450, hamster 300, chat 120, chien 70, baleine 8 battements par minute. Plus l'animal est petit, plus sa fréquence cardiaque au repos est haute, parce que les besoins de ses cellules doivent être répondus par une circulation plus rapide par rapport à sa taille.", {});
-    q.figure = s8fBarSVG(["Souris", "Hamster", "Chat", "Chien", "Baleine"], [450, 300, 120, 70, 8], "Fréquence cardiaque au repos (battements par minute)"); return q; }
+    q.figure = valuesBarSVG(["Souris", "Hamster", "Chat", "Chien", "Baleine"], [450, 300, 120, 70, 8], "Fréquence cardiaque au repos (battements par minute)"); return q; }
 ]), ["Ordonne les animaux par taille, puis par fréquence.", "La tendance court à l'opposé de la taille."]);
 
 E("s8f-u4-organize", 4, ["SC8.12.12"], 1, "var", varset([

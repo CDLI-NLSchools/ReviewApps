@@ -39,82 +39,11 @@ function p22Arrow(x1,y1,x2,y2,w,col){var a=Math.atan2(y2-y1,x2-x1),s=8,h="";col=
   h+='<line x1="'+p22n(x1)+'" y1="'+p22n(y1)+'" x2="'+p22n(x2)+'" y2="'+p22n(y2)+'" stroke="'+col+'" stroke-width="'+(w||2.2)+'"/>';
   var p1=[x2-s*Math.cos(a-0.42),y2-s*Math.sin(a-0.42)],p2=[x2-s*Math.cos(a+0.42),y2-s*Math.sin(a+0.42)];
   return h+'<polygon points="'+p22n(x2)+','+p22n(y2)+' '+p22n(p1[0])+','+p22n(p1[1])+' '+p22n(p2[0])+','+p22n(p2[1])+'" fill="'+col+'"/>';}
-/* Generic x-y plot. cfg: series [{pts, shade}], xt [[x,label]], yt [[y,label]],
-   xmax, ymax, xl, yl, dots, labels [{x,y,t}] */
-function p22Plot(cfg){
-  var W=340,H=232,L=58,R=16,T=14,B=38,PW=W-L-R,PH=H-T-B;
-  function X(x){return L+PW*x/cfg.xmax;} function Y(y){return T+PH-PH*y/cfg.ymax;}
-  var o="";
-  (cfg.xt||[]).forEach(function(tk){o+='<line x1="'+p22n(X(tk[0]))+'" y1="'+p22n(T)+'" x2="'+p22n(X(tk[0]))+'" y2="'+p22n(T+PH)+'" stroke="#b9cdc2" stroke-width="1" stroke-dasharray="3 4"/>';
-    o+=figText(X(tk[0]),T+PH+14,tk[1],11,false);});
-  (cfg.yt||[]).forEach(function(tk){o+='<line x1="'+p22n(L)+'" y1="'+p22n(Y(tk[0]))+'" x2="'+p22n(L+PW)+'" y2="'+p22n(Y(tk[0]))+'" stroke="#b9cdc2" stroke-width="1" stroke-dasharray="3 4"/>';
-    o+=figText(L-6,Y(tk[0]),tk[1],11,false,"end");});
-  o+=p22Arrow(L,T+PH,L+PW,T+PH,1.8)+p22Arrow(L,T+PH,L,T,1.8);
-  o+=figText(L+PW/2,H-4,cfg.xl||"",12,true)+figText(14,T+PH/2,cfg.yl||"",12,true);
-  var series=cfg.series||(cfg.pts?[{pts:cfg.pts,shade:cfg.shade}]:[]);
-  series.forEach(function(s){
-    var path=s.pts.map(function(p,i){return (i?"L":"M")+p22n(X(p[0]))+" "+p22n(Y(p[1]));}).join(" ");
-    if(s.shade){var fp=s.pts.map(function(p){return p22n(X(p[0]))+","+p22n(Y(p[1]));}).join(" ");
-      o+='<polygon points="'+p22n(X(s.pts[0][0]))+','+p22n(Y(0))+' '+fp+' '+p22n(X(s.pts[s.pts.length-1][0]))+','+p22n(Y(0))+'" fill="'+P22_SHADE+'"/>';}
-    o+='<path d="'+path+'" fill="none" stroke="'+P22_ACC+'" stroke-width="2.4"/>';
-    if(cfg.dots)s.pts.forEach(function(p){o+='<circle cx="'+p22n(X(p[0]))+'" cy="'+p22n(Y(p[1]))+'" r="3.4" fill="'+P22_INK+'"/>';});
-  });
-  (cfg.markPts||[]).forEach(function(p){o+='<circle cx="'+p22n(X(p[0]))+'" cy="'+p22n(Y(p[1]))+'" r="3.4" fill="'+P22_INK+'"/>';});
-  (cfg.labels||[]).forEach(function(lb){o+=figText(X(lb.x),Y(lb.y),lb.t,11,false,lb.anchor||"middle");});
-  return figSVG(W,H,o,"Graph diagram",{maxW:360});
-}
-/* Signed number line for collinear legs. legs: [{v (signed), t (label)}].
-   pos and neg name the two directions (positive direction first). */
-function p22Collinear(legs,pos,neg,start,note){
-  var cums=[start||0]; legs.forEach(function(l){cums.push(cums[cums.length-1]+l.v);});
-  var lo=Math.min.apply(null,cums.concat([0])),hi=Math.max.apply(null,cums.concat([0]));
-  if(hi-lo<1){hi+=1;lo-=1;}
-  var pad=(hi-lo)*0.14; lo-=pad; hi+=pad;
-  var W=340,H=64+legs.length*34+(note?16:0),L=26,R=26,AX=H-30-(note?16:0);
-  function X(v){return L+(W-L-R)*(v-lo)/(hi-lo);}
-  var o="";
-  if(note)o+=figText(W/2,H-8,note,11,false);
-  o+=p22Arrow(L,AX,W-8,AX,1.8);
-  o+=figText(W-10,AX-12,pos,11,true,"end")+figText(10,AX-12,neg,11,true,"start");
-  var seen={};
-  cums.forEach(function(c){var k=Math.round(c*1000); if(seen[k])return; seen[k]=1;
-    o+=figLine(X(c),AX-5,X(c),AX+5,{w:2})+figText(X(c),AX+16,gF(c),11,false);});
-  legs.forEach(function(l,i){var y=26+i*34,x1=X(cums[i]),x2=X(cums[i+1]);
-    o+=p22Arrow(x1,y,x2,y,2.4,i%2?P22_ALT:P22_ACC);
-    o+=figText((x1+x2)/2,y-13,l.t,11,false);});
-  return figSVG(W,H,o,"Number line diagram",{maxW:360});
-}
+/* Stage 3 (Dec 10, 2026): physicsPlotSVG, collinearVectorsSVG, vectorLanesSVG, freeBodySVG and springSVG moved to the shell, snippets/figscience.js.txt. */
 /* Position line with an origin: a start west of the origin and an end east. */
 function p22PosLine(west,east){
   var legs=[{v:west+east,t:"start "+gF(-west)+" m to end "+gF(east)+" m"}];
-  return p22Collinear(legs,"east","west",-west,null);
-}
-/* Horizontal vector lanes, one arrow per lane, from a shared origin. */
-function p22VecLanes(lanes){
-  var mx=1; lanes.forEach(function(l){mx=Math.max(mx,Math.abs(l.v));});
-  var W=340,H=lanes.length*46+10,OX=178;
-  var o="";
-  lanes.forEach(function(l,i){var y=26+i*46,len=104*Math.abs(l.v)/mx,dir=l.east?1:-1;
-    o+=figText(10,y-12,l.t,11,false,"start");
-    o+=figLine(20,y+8,W-20,y+8,{w:1,dash:"",col:"#b9cdc2"});
-    o+=p22Arrow(OX,y+8,OX+dir*len,y+8,2.6,P22_ACC);});
-  return figSVG(W,H,o,"Vector diagram",{maxW:360});
-}
-/* Free body style diagram. forces: [{dx,dy,len,t,oy,alt}] directions in
-   screen units; lengths scale to the largest force when values are given. */
-function p22FBD(forces,objLabel){
-  var W=340,H=210,CX=170,CY=102,mx=1;
-  forces.forEach(function(f){if(f.len)mx=Math.max(mx,f.len);});
-  var o=figRect(CX-32,CY-21,64,42,{fill:"#ffffff"});
-  if(objLabel)o+=figText(CX,CY,objLabel,11,true);
-  forces.forEach(function(f){var len=f.len?30+52*f.len/mx:56;
-    var ux=f.dx,uy=f.dy,n=Math.sqrt(ux*ux+uy*uy)||1; ux/=n; uy/=n;
-    var oy=f.oy||0,x1=CX+ux*34,y1=CY+uy*23+oy,x2=CX+ux*(34+len),y2=CY+uy*(23+len)+oy;
-    if(ux!==0){y1=CY+oy;y2=CY+oy;x1=CX+ux*32;}
-    if(uy!==0){x1=CX;x2=CX;}
-    o+=p22Arrow(x1,y1,x2,y2,2.4,f.alt?P22_ALT:P22_ACC);
-    o+=figText(x2+ux*8,y2+uy*14+(ux!==0?-10:0),f.t,11,false,ux>0?"start":(ux<0?"end":"middle"));});
-  return figSVG(W,H,o,"Force diagram",{maxW:360});
+  return collinearVectorsSVG(legs,"east","west",-west,null,{showPositions:true}); /* both positions are given; the difference is the question */
 }
 /* Single angled vector with dashed component guides. */
 function p22VecAng(flabel,ang){
@@ -234,22 +163,6 @@ function p22Incline(hlabel){
   o+=figRect(66,30,40,24,{fill:"#ffffff"})+figText(86,20,"sled",11,false);
   o+=figText(210,186,"bottom (reference level)",11,false);
   return figSVG(W,H,o,"Slope diagram",{maxW:360});
-}
-/* Horizontal spring scene. xlabel labels the stretch or displacement
-   bracket, flabel labels the force arrow (or "?" when it is asked). */
-function p22Spring(xlabel,flabel){
-  var W=340,H=170,o="";
-  o+=figRect(28,44,10,86,{fill:P22_SHADE})+figLine(20,150,320,150,{w:2.4});
-  var path="M 38 92 ",x=38;
-  for(var i=0;i<7;i++){x+=13;path+="L "+x+" "+(i%2?74:110)+" ";}
-  path+="L 150 92";
-  o+='<path d="'+path+'" fill="none" stroke="'+P22_INK+'" stroke-width="2"/>';
-  o+=figRect(150,66,58,52,{fill:"#ffffff"});
-  o+=figLine(122,44,122,132,{w:1.4,dash:true})+figText(122,32,"equilibrium",10,false);
-  o+=figLine(122,140,208,140,{w:1.6})+figLine(122,134,122,146,{w:1.6})+figLine(208,134,208,146,{w:1.6});
-  o+=figText(165,158,xlabel,11,true);
-  if(flabel)o+=p22Arrow(208,92,272,92,2.4)+figText(262,74,flabel,12,true,"end");
-  return figSVG(W,H,o,"Spring diagram",{maxW:360});
 }
 /* Transverse wave train. totalCycles cycles are drawn; a bracket spans the
    first bracketCycles cycles (or the whole train when bracketCycles is 0). */
@@ -467,7 +380,7 @@ function p22Ramp(cfg){
 function p22Decay(M0,T,unit){
   var pts=[];
   for(var i=0;i<=60;i++){var t=2*T*i/60;pts.push([t,M0*Math.pow(0.5,t/T)]);}
-  return p22Plot({series:[{pts:pts}],dots:false,
+  return physicsPlotSVG({series:[{pts:pts}],dots:false,
     xt:[[0,"0"],[T,String(T)],[2*T,String(2*T)]],
     yt:[[M0/4,String(M0/4)],[M0/2,String(M0/2)],[M0,String(M0)]],
     xmax:2*T*1.12,ymax:M0*1.15,xl:"time ("+unit+")",yl:"mass (g)",

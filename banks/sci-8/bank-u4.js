@@ -811,7 +811,7 @@ E("s8-u4-rates-figure", 4, ["SC8.12.10"], 1, "var", varset([
   function () { var q = mcq("The bar graph shows resting heart rates for five animals. Which animal has the lowest resting heart rate?",
     "Whale", ["Cat", "Dog", "Mouse"],
     "The whale's bar is by far the shortest at 8 beats per minute. The mouse, the smallest animal, has the highest rate at 450.", {});
-    q.figure = s8BarSVG(["Mouse", "Hamster", "Cat", "Dog", "Whale"], [450, 300, 120, 70, 8], "Resting heart rate (beats per minute)"); return q; }
+    q.figure = valuesBarSVG(["Mouse", "Hamster", "Cat", "Dog", "Whale"], [450, 300, 120, 70, 8], "Resting heart rate (beats per minute)"); return q; }
 ]), ["Find the shortest bar.", "Read the value above it."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 1. The plotted points are read and the first one below 90 beats per minute is picked: one read-off from the figure, with no procedure applied. Level 1 boundary.
@@ -820,7 +820,7 @@ E("s8-u4-recovery-figure", 4, ["SC8.12.10", "SC8.12.6"], 1, "var", varset([
   function () { var q = mcq("The graph shows a student's heart rate during recovery after intense exercise. Her resting rate is about 72 beats per minute. After how many minutes does her heart rate first fall below 90 beats per minute?",
     "4 minutes", ["2 minutes", "3 minutes", "5 minutes"],
     "Reading the plotted points: 138, 120, 106 and 94 beats per minute at minutes 0 to 3 are all above 90; at minute 4 the rate is 84, the first reading below 90, as it settles back toward the resting rate of about 72.", {});
-    q.figure = s8LineGraphSVG([0, 1, 2, 3, 4, 5], [138, 120, 106, 94, 84, 78], "Minutes since exercise stopped", "Heart rate (beats per minute)"); return q; }
+    q.figure = valuesLineSVG([0, 1, 2, 3, 4, 5], [138, 120, 106, 94, 84, 78], "Minutes since exercise stopped", "Heart rate (beats per minute)"); return q; }
 ]), ["Follow the points minute by minute.", "First point under 90."]);
 
 E("s8-u4-variation-explain", 4, ["SC8.12.11"], 2, "var", varset([
@@ -837,7 +837,7 @@ E("s8-u4-animal-pattern", 4, ["SC8.12.11", "SC8.10.6"], 2, "var", varset([
     "Smaller animals have much higher resting heart rates; their bodies must circulate blood and deliver oxygen at a faster rate for their size",
     ["Larger animals have higher resting heart rates than smaller animals do, because their much bigger bodies hold a great deal more blood", "The resting heart rate of an animal is completely unrelated to the size of the animal's body or to the kind of life it lives", "The whale's resting rate is the lowest of the five animals only because the whale lives its whole life in cold ocean water"],
     "Across the data the pattern is consistent: mouse 450, hamster 300, cat 120, dog 70, whale 8 beats per minute. The smaller the animal, the higher its resting heart rate, because its cells' needs must be met by a faster circulation relative to its size.", {});
-    q.figure = s8BarSVG(["Mouse", "Hamster", "Cat", "Dog", "Whale"], [450, 300, 120, 70, 8], "Resting heart rate (beats per minute)"); return q; }
+    q.figure = valuesBarSVG(["Mouse", "Hamster", "Cat", "Dog", "Whale"], [450, 300, 120, 70, 8], "Resting heart rate (beats per minute)"); return q; }
 ]), ["Order the animals by size, then by rate.", "The trend runs opposite to size."]);
 
 E("s8-u4-organize", 4, ["SC8.12.12"], 1, "var", varset([

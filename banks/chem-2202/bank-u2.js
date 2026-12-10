@@ -1,6 +1,6 @@
 // Chemistry 2202 Unit 2 bank: From Structures to Properties.
 // Phase C diagram figures (Nov 2026): u2-03 and u2-07 attach an original
-// Lewis structure figure (chemLewisFigure in bank-helpers.js) for every
+// Lewis structure figure (lewisStructureSVG in bank-helpers.js) for every
 // drawn molecule except sulfur dioxide and sulfur trioxide, whose
 // resonance depiction is left for the SME pass; one u2-35 variant (the
 // stem that says a diagram shows a shifted ionic lattice layer) attaches
@@ -185,7 +185,7 @@ E("u2-03", 2, ["6.1"], 2, "gen", function () {
     ? "Using the usual Lewis structure of " + m.f + ", how many bonding pairs of electrons are there in total in " + k + (k === 1 ? " molecule" : " molecules") + " of the substance? Count a double bond as 2 bonding pairs and a triple bond as 3 bonding pairs."
     : "Using the usual Lewis structure of " + m.f + ", how many bonding electrons are there in total in " + k + (k === 1 ? " molecule" : " molecules") + " of the substance? Count a double bond as 4 bonding electrons and a triple bond as 6 bonding electrons.";
   var q = numq(prompt, ans, 0.1, "In the Lewis structure of " + m.f + " the bonds contain " + m.bp + " bonding pairs in one molecule, and each pair holds 2 electrons. " + (mode === 0 ? "For " + k + (k === 1 ? " molecule" : " molecules") + " the total is " + m.bp + " x " + k + " = " + ans + " bonding pairs." : "One molecule has 2 x " + m.bp + " = " + (2 * m.bp) + " bonding electrons, so " + k + (k === 1 ? " molecule has" : " molecules have") + " " + (2 * m.bp) + " x " + k + " = " + ans + " bonding electrons."), { mol: m.f, k: k, mode: mode });
-  var lf = chemLewisFigure(m.f); if (lf) q.figure = lf;
+  var lf = lewisStructureSVG(m.f); if (lf) q.figure = lf;
   return q;
 });
 
@@ -286,7 +286,7 @@ E("u2-07", 2, ["6.2"], 2, "gen", function () {
   var per = q === 0 ? m.bp : q === 1 ? m.lp : m.bp + m.lp, ans = per * k;
   var what = q === 0 ? "bonding pairs on the central atom" : q === 1 ? "lone pairs on the central atom" : "electron pairs in total on the central atom, bonding pairs and lone pairs together";
   var qq = numq("For " + k + (k === 1 ? " molecule or ion" : " molecules or ions") + " of " + m.f + ", how many " + what + " are there in total? Count each double bond as 2 bonding pairs.", ans, 0.1, "On the central atom of " + m.f + " there are " + m.bp + " bonding pairs and " + m.lp + " lone pairs, so the count asked for in one particle is " + per + ". Multiplying by " + k + " gives " + per + " x " + k + " = " + ans + ".", { mol: m.f, k: k, ask: q });
-  var lf = chemLewisFigure(m.f); if (lf) qq.figure = lf;
+  var lf = lewisStructureSVG(m.f); if (lf) qq.figure = lf;
   return qq;
 });
 

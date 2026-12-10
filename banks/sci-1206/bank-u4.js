@@ -109,7 +109,7 @@ E("sci-u4-growth-curves", 4, ["SC10.10.2"], 2, "gen", function () {
     { fn: function (x) { return K / (1 + Math.exp(-0.16 * (x - 18))) + 5; }, col: S6_ACC, label: "L", labelPt: [35, K * 0.8] },
     { fn: function (x) { return 8 * Math.exp(rE * x); }, col: S6_ALT, label: "E", labelPt: [31, 8 * Math.exp(rE * 31) * 0.75] }
   ];
-  var fig = s6GraphSVG({ xMax: 40, yMax: K + 200, xStep: 10, yStep: s6niceStep(K + 200), xLab: "time", yLab: "population size", lines: lines });
+  var fig = dataGraphSVG({ xMax: 40, yMax: K + 200, xStep: 10, yStep: graphNiceStep(K + 200), xLab: "time", yLab: "population size", lines: lines });
   var mode = s6pick(["which", "capacity", "phase"]);
   var q;
   if (mode === "which") {

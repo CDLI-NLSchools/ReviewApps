@@ -115,7 +115,7 @@ E("u2-61-netforce-collinear",2,["PH11.6.1"],2,"gen",function(){
     ans, Math.max(0.02*Math.abs(ans),1e-9),
     "Add the forces with signs, east positive. First add the two eastward forces: "+gF(A)+" + "+gF(C)+" = "+iF(s1)+" N. Then include the westward friction: "+iF(s1)+" - "+gF(B)+" = "+iF(net4)+" N. The net force is "+F3(ans)+" N, and a positive sign means the net force points east.",
     {A:A,B:B,C:C});
-    q.figure=p22FBD([{dx:1,dy:0,len:A,t:"pull "+gF(A)+" N",oy:-14},{dx:1,dy:0,len:C,t:"push "+gF(C)+" N",oy:14},{dx:-1,dy:0,len:B,t:"friction "+gF(B)+" N",oy:0}],"sled");return q;
+    q.figure=freeBodySVG([{dx:1,dy:0,len:A,t:"pull "+gF(A)+" N",oy:-14},{dx:1,dy:0,len:C,t:"push "+gF(C)+" N",oy:14},{dx:-1,dy:0,len:B,t:"friction "+gF(B)+" N",oy:0}],"sled");return q;
 });
 
 E("u2-61-resolve-component",2,["PH11.6.1"],2,"gen",function(){
@@ -174,7 +174,7 @@ E("u2-61-accel-diagram",2,["PH11.6.1"],2,"gen",function(){
      F3(aonly)+" m/s^2 east"],
     "The net force is found from the diagram by subtracting the westward friction: "+gR(A)+" - "+gF(B)+" = "+iF(Fnet)+" N. Newton's second law then gives the acceleration: "+iF(Fnet)+" / "+gF(m)+" = "+F3(ans)+" m/s^2. The acceleration is "+F3(ans)+" m/s^2 east, in the same direction as the net force.",
     {m:m,A:A,B:B});
-    q.figure=p22FBD([{dx:1,dy:0,len:A,t:"force "+gR(A)+" N"},{dx:-1,dy:0,len:B,t:"friction "+gF(B)+" N"}],"cart "+gF(m)+" kg");return q;
+    q.figure=freeBodySVG([{dx:1,dy:0,len:A,t:"force "+gR(A)+" N"},{dx:-1,dy:0,len:B,t:"friction "+gF(B)+" N"}],"cart "+gF(m)+" kg");return q;
 });
 
 E("u2-61-vector-direction",2,["PH11.6.1"],1,"var",varset([
@@ -230,7 +230,7 @@ E("u2-61-evaluate-fbd",2,["PH11.6.1"],2,"var",varset([
        "The friction arrow should also be removed, because rolling objects have no friction",
        "The normal force should be removed, because the wagon is moving"],
       "A free-body diagram shows only forces, which come from interactions such as pulls, surfaces, and gravity. Motion is what forces explain, not an extra force itself. A wagon can even move with zero net force. The motion force arrow should be removed.",{});
-    q.figure=p22FBD([{dx:1,dy:0,t:"pull",oy:-16},{dx:-1,dy:0,t:"friction",oy:16},{dx:0,dy:1,t:"gravity"},{dx:0,dy:-1,t:"normal force"},{dx:1,dy:0,t:"motion force",oy:-34,alt:1}],"wagon");return q;
+    q.figure=freeBodySVG([{dx:1,dy:0,t:"pull",oy:-16},{dx:-1,dy:0,t:"friction",oy:16},{dx:0,dy:1,t:"gravity"},{dx:0,dy:-1,t:"normal force"},{dx:1,dy:0,t:"motion force",oy:-34,alt:1}],"wagon");return q;
   },
   function(){
     var F=64,ang=30;
@@ -249,7 +249,7 @@ E("u2-61-evaluate-fbd",2,["PH11.6.1"],2,"var",varset([
        "The crate is accelerating forward, because a push always causes acceleration",
        "The crate must be at rest, because only resting objects have balanced forces"],
       "Acceleration depends on the net force, not on any single force. A push equal in size to friction gives a net force of zero, so the acceleration is zero. The crate could be sliding at constant velocity. The crate is not accelerating.",{});
-    q.figure=p22FBD([{dx:1,dy:0,t:"push"},{dx:-1,dy:0,t:"friction"}],"crate");return q;
+    q.figure=freeBodySVG([{dx:1,dy:0,t:"push"},{dx:-1,dy:0,t:"friction"}],"crate");return q;
   },
   function(){
     var q=mcq("For a book sliding west across a table, a student draws friction pointing west because 'friction goes with the motion on the diagram'. Which judgement is correct?",
@@ -258,7 +258,7 @@ E("u2-61-evaluate-fbd",2,["PH11.6.1"],2,"var",varset([
        "The friction arrow is wrong, because friction on a sliding book points down",
        "The diagram needs no friction arrow, because the book is already moving"],
       "Kinetic friction opposes relative sliding at the surface. A book sliding west experiences friction east, working against the slide. The friction arrow is wrong and must point east.",{});
-    q.figure=p22FBD([{dx:-1,dy:0,t:"friction (as drawn)",oy:0}],"book, sliding west");return q;
+    q.figure=freeBodySVG([{dx:-1,dy:0,t:"friction (as drawn)",oy:0}],"book, sliding west");return q;
   },
   function(){
     var q=mcq("A student resolves a 90.0 N force directed at 60 degrees above the horizontal and reports the vertical component as larger than 90.0 N. Which judgement is correct?",
@@ -678,7 +678,7 @@ E("u2-63-ft-graph-mc",2,["PH11.6.3"],2,"gen",function(){
       [F3(sfR(rect,3))+" N·s", F3(sfR(F/(2*t),3))+" N·s", F3(sfR(F*t*2,3))+" N·s"],
       "Impulse is the area under a force-time graph. First find the area of the surrounding rectangle: "+gF(F)+" × "+gF(t)+" = "+iF(rect)+" N·s. A triangle covers half of that rectangle: "+iF(rect)+" / 2 = "+F3(ans)+" N·s. The impulse delivered is "+F3(ans)+" N·s.",
       {tri:tri,F:F,t:t});
-    q.figure=p22Plot({series:[{pts:[[0,0],[t*0.5,F],[t,0]],shade:true}],xt:[[0,"0"],[t,gF(t)]],yt:[[F,gF(F)]],xmax:t*1.1,ymax:F*1.2,xl:"time (s)",yl:"force (N)"});return q;
+    q.figure=physicsPlotSVG({series:[{pts:[[0,0],[t*0.5,F],[t,0]],shade:true}],xt:[[0,"0"],[t,gF(t)]],yt:[[F,gF(F)]],xmax:t*1.1,ymax:F*1.2,xl:"time (s)",yl:"force (N)"});return q;
   }
   var ans2=sfR(rect,3);
   var q=mcq("A force-time graph for a tow rope pull is a rectangle: a steady force of "+gF(F)+" N lasting "+gF(t)+" s. What is the impulse delivered by the rope?",
@@ -686,7 +686,7 @@ E("u2-63-ft-graph-mc",2,["PH11.6.3"],2,"gen",function(){
     [F3(sfR(rect/2,3))+" N·s", F3(sfR(F/t,3))+" N·s", F3(sfR(F+t,3))+" N·s"],
     "Impulse is the area under a force-time graph, and the area of this rectangle is force times time: "+gF(F)+" × "+gF(t)+" = "+iF(rect)+" N·s. The impulse delivered is "+F3(ans2)+" N·s. There is no halving, because the graph is a rectangle, not a triangle.",
     {tri:tri,F:F,t:t});
-    q.figure=p22Plot({series:[{pts:[[0,F],[t,F]],shade:true}],xt:[[0,"0"],[t,gF(t)]],yt:[[F,gF(F)]],xmax:t*1.1,ymax:F*1.25,xl:"time (s)",yl:"force (N)"});return q;
+    q.figure=physicsPlotSVG({series:[{pts:[[0,F],[t,F]],shade:true}],xt:[[0,"0"],[t,gF(t)]],yt:[[F,gF(F)]],xmax:t*1.1,ymax:F*1.25,xl:"time (s)",yl:"force (N)"});return q;
 });
 
 E("u2-63-impulse-cr",2,["PH11.6.3"],2,"gen",function(){

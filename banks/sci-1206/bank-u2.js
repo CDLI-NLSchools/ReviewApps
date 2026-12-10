@@ -889,7 +889,7 @@ E("sci-u2-rates-curve", 2, ["SC10.8.6"], 2, "gen", function () {
     var kk = s.k;
     return { fn: function (x) { return 60 * (1 - Math.exp(-kk * x / 40)); }, col: [S6_INK, S6_ACC, S6_ALT, S6_BLUE][i], label: L[i], labelPt: [38, 60 * (1 - Math.exp(-kk * 38 / 40)) + 3] };
   });
-  var fig = s6GraphSVG({ xMax: 40, yMax: 70, xStep: 10, yStep: 10, xLab: "time (s)", yLab: "gas produced (mL)", lines: lines });
+  var fig = dataGraphSVG({ xMax: 40, yMax: 70, xStep: 10, yStep: 10, xLab: "time (s)", yLab: "gas produced (mL)", lines: lines });
   var mode = s6pick(["fastest", "conditions", "plateau"]);
   var fastestLetter = L[0], slowestLetter = L[3];
   var q;

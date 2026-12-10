@@ -192,31 +192,7 @@ function s8fForceSVG(kind) {
   return s;
 }
 
-/* F3: line graph with caller-supplied data and axis labels. */
-function s8fLineGraphSVG(xs, ys, xLabel, yLabel) {
-  var W = 540, H = 280, base = 232, left = 58, right = W - 25, top = 28;
-  var maxX = Math.max.apply(null, xs), maxY = Math.max.apply(null, ys) * 1.15;
-  function X(v) { return left + v / maxX * (right - left); }
-  function Y(v) { return base - v / maxY * (base - top); }
-  var pts = xs.map(function (x, i) { return X(x).toFixed(1) + "," + Y(ys[i]).toFixed(1); });
-  var s = "<svg viewBox=\"0 0 " + W + " " + H + "\" width=\"100%\" style=\"max-width:540px\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\">";
-  s += "<line x1=\"" + left + "\" y1=\"" + base + "\" x2=\"" + right + "\" y2=\"" + base + "\" stroke=\"#666\"/>";
-  s += "<line x1=\"" + left + "\" y1=\"" + base + "\" x2=\"" + left + "\" y2=\"" + top + "\" stroke=\"#666\"/>";
-  for (var g = 0; g <= 4; g++) {
-    var gv = maxY * g / 4;
-    s += "<line x1=\"" + left + "\" y1=\"" + Y(gv) + "\" x2=\"" + right + "\" y2=\"" + Y(gv) + "\" stroke=\"#e3eaee\"/>";
-    s += "<text x=\"" + (left - 6) + "\" y=\"" + (Y(gv) + 4) + "\" text-anchor=\"end\">" + Math.round(gv) + "</text>";
-  }
-  s += "<polyline fill=\"none\" stroke=\"#1a6f8f\" stroke-width=\"2.5\" points=\"" + pts.join(" ") + "\"/>";
-  xs.forEach(function (x, i) {
-    s += "<circle cx=\"" + X(x) + "\" cy=\"" + Y(ys[i]) + "\" r=\"3.5\" fill=\"#1a6f8f\"/>";
-    s += "<text x=\"" + X(x) + "\" y=\"" + (base + 18) + "\" text-anchor=\"middle\">" + x + "</text>";
-  });
-  s += "<text x=\"" + (W / 2) + "\" y=\"" + (H - 4) + "\" text-anchor=\"middle\">" + s8fEsc(xLabel) + "</text>";
-  s += "<text x=\"15\" y=\"" + (H / 2) + "\" text-anchor=\"middle\" transform=\"rotate(-90 15 " + (H / 2) + ")\">" + s8fEsc(yLabel) + "</text>";
-  s += "</svg>";
-  return s;
-}
+/* Stage 3 (Dec 10, 2026): valuesLineSVG and valuesBarSVG moved to the shell, snippets/figscience.js.txt. */
 
 /* ================= Unit 3 (Optics) figure families =================
    O1: reflection diagram at a given incidence angle (the angle is
@@ -481,22 +457,6 @@ function s8fMicroscopeSVG(){
   s += '<circle cx="222" cy="245" r="10" fill="#b0bec5" stroke="#546e7a" stroke-width="2"/>';
   s += '<ellipse cx="290" cy="290" rx="26" ry="9" fill="#ffe082" stroke="#b08900" stroke-width="1.6"/>';
   s += callout(272, 30, 90, 35, "A") + callout(288, 158, 90, 120, "B") + callout(330, 200, 90, 205, "C") + callout(224, 203, 520, 90, "D") + callout(224, 243, 520, 160, "E") + callout(288, 288, 520, 235, "F") + callout(212, 200, 520, 300, "G") + callout(300, 330, 120, 320, "H");
-  return s + '</svg>';
-}
-
-// ---- Cells C3: labelled bar chart (animal heart rates and similar) ----
-function s8fBarSVG(labels, values, yLabel){
-  var max = Math.max.apply(null, values) * 1.15, base = 285, top = 45, plotH = base - top;
-  var s = '<svg viewBox="0 0 640 340" width="100%" role="img" aria-label="Diagramme à bandes" style="max-width:640px;background:#fff;border:1px solid #b9c8d4;border-radius:8px">';
-  s += '<line x1="70" y1="'+base+'" x2="610" y2="'+base+'" stroke="#33475b" stroke-width="1.6"/><line x1="70" y1="'+top+'" x2="70" y2="'+base+'" stroke="#33475b" stroke-width="1.6"/>';
-  s += '<text x="22" y="170" font-size="12" fill="#33475b" text-anchor="middle" transform="rotate(-90 22 170)">'+yLabel+'</text>';
-  var bw = Math.min(64, 480 / values.length), gap = 500 / values.length;
-  for (var i = 0; i < values.length; i++){
-    var h = values[i] / max * plotH, x = 95 + i * gap;
-    s += '<rect x="'+x+'" y="'+(base - h)+'" width="'+bw+'" height="'+h+'" fill="#7fb3d5" stroke="#2e6da4"/>';
-    s += '<text x="'+(x + bw / 2)+'" y="'+(base - h - 6)+'" text-anchor="middle" font-size="12" font-weight="bold" fill="#1c2b33">'+values[i]+'</text>';
-    s += '<text x="'+(x + bw / 2)+'" y="'+(base + 20)+'" text-anchor="middle" font-size="12" fill="#33475b">'+labels[i]+'</text>';
-  }
   return s + '</svg>';
 }
 
@@ -3060,7 +3020,7 @@ E("s8f-u2-pattern", 2, ["SC8.6.6"], 1, "var", varset([
        "Le temps d'écoulement change, mais la viscosité reste la même à chaque température"],
       "La ligne tombe régulièrement : des températures plus élevées viennent avec des temps d'écoulement plus courts. Le temps d'écoulement est le substitut de la viscosité au laboratoire, donc la régularité se lit : réchauffer l'huile abaisse sa viscosité, la relation que la théorie particulaire prédit.",
       {});
-    q.figure = s8fLineGraphSVG([10, 20, 30, 40, 50], [42, 31, 23, 17, 12], "Température (°C)", "Temps d'écoulement (s)");
+    q.figure = valuesLineSVG([10, 20, 30, 40, 50], [42, 31, 23, 17, 12], "Température (°C)", "Temps d'écoulement (s)");
     return q;
   }
 ]), ["Lis d'abord la direction de la ligne, puis traduis le temps d'écoulement en viscosité.", "Un temps qui tombe veut dire une viscosité qui tombe."]);
@@ -5945,7 +5905,7 @@ E("s8f-u4-rates-figure", 4, ["SC8.12.10"], 1, "var", varset([
   function () { var q = mcq("Le diagramme à bandes montre les fréquences cardiaques au repos de cinq animaux. Quel animal a la plus basse fréquence cardiaque au repos?",
     "La baleine", ["Le chat", "Le chien", "La souris"],
     "La bande de la baleine est de loin la plus courte à 8 battements par minute. La souris, le plus petit animal, a la fréquence la plus haute à 450.", {});
-    q.figure = s8fBarSVG(["Souris", "Hamster", "Chat", "Chien", "Baleine"], [450, 300, 120, 70, 8], "Fréquence cardiaque au repos (battements par minute)"); return q; }
+    q.figure = valuesBarSVG(["Souris", "Hamster", "Chat", "Chien", "Baleine"], [450, 300, 120, 70, 8], "Fréquence cardiaque au repos (battements par minute)"); return q; }
 ]), ["Trouve la bande la plus courte.", "Lis la valeur au-dessus d'elle."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 1. The plotted points are read and the first one below 90 beats per minute is picked: one read-off from the figure, with no procedure applied. Level 1 boundary.
@@ -5954,7 +5914,7 @@ E("s8f-u4-recovery-figure", 4, ["SC8.12.10", "SC8.12.6"], 1, "var", varset([
   function () { var q = mcq("Le graphique montre la fréquence cardiaque d'une élève pendant la récupération après un exercice intense. Sa fréquence au repos est d'environ 72 battements par minute. Après combien de minutes sa fréquence cardiaque tombe-t-elle sous 90 battements par minute pour la première fois?",
     "4 minutes", ["2 minutes", "3 minutes", "5 minutes"],
     "En lisant les points tracés : 138, 120, 106 et 94 battements par minute aux minutes 0 à 3 sont tous au-dessus de 90; à la minute 4, la fréquence est 84, la première lecture sous 90, à mesure qu'elle se stabilise vers la fréquence au repos d'environ 72.", {});
-    q.figure = s8fLineGraphSVG([0, 1, 2, 3, 4, 5], [138, 120, 106, 94, 84, 78], "Minutes depuis la fin de l'exercice", "Fréquence cardiaque (battements par minute)"); return q; }
+    q.figure = valuesLineSVG([0, 1, 2, 3, 4, 5], [138, 120, 106, 94, 84, 78], "Minutes depuis la fin de l'exercice", "Fréquence cardiaque (battements par minute)"); return q; }
 ]), ["Suis les points minute par minute.", "Premier point sous 90."]);
 
 E("s8f-u4-variation-explain", 4, ["SC8.12.11"], 2, "var", varset([
@@ -5971,7 +5931,7 @@ E("s8f-u4-animal-pattern", 4, ["SC8.12.11", "SC8.10.6"], 2, "var", varset([
     "Les animaux plus petits ont des fréquences cardiaques au repos beaucoup plus hautes; leurs corps doivent faire circuler le sang et livrer l'oxygène à un taux plus rapide pour leur taille",
     ["Les animaux plus grands ont des fréquences cardiaques au repos plus hautes que les animaux plus petits, parce que leurs corps beaucoup plus grands contiennent une bien plus grande quantité de sang", "La fréquence cardiaque au repos d'un animal est complètement sans lien avec la taille du corps de l'animal ou avec le genre de vie qu'il mène dans son environnement naturel chaque jour", "La fréquence au repos de la baleine est la plus basse des cinq animaux seulement parce que la baleine vit toute sa vie dans l'eau froide de l'océan, loin des prédateurs et de l'activité"],
     "À travers les données, le patron est constant : souris 450, hamster 300, chat 120, chien 70, baleine 8 battements par minute. Plus l'animal est petit, plus sa fréquence cardiaque au repos est haute, parce que les besoins de ses cellules doivent être répondus par une circulation plus rapide par rapport à sa taille.", {});
-    q.figure = s8fBarSVG(["Souris", "Hamster", "Chat", "Chien", "Baleine"], [450, 300, 120, 70, 8], "Fréquence cardiaque au repos (battements par minute)"); return q; }
+    q.figure = valuesBarSVG(["Souris", "Hamster", "Chat", "Chien", "Baleine"], [450, 300, 120, 70, 8], "Fréquence cardiaque au repos (battements par minute)"); return q; }
 ]), ["Ordonne les animaux par taille, puis par fréquence.", "La tendance court à l'opposé de la taille."]);
 
 E("s8f-u4-organize", 4, ["SC8.12.12"], 1, "var", varset([

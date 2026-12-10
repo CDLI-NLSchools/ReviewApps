@@ -62,40 +62,7 @@ function s6numDist(key, cands, suffix) {
 
 var S6_INK = "#17352a", S6_ACC = "#2e7d4f", S6_ALT = "#b3541e", S6_GRID = "#c8d8ce", S6_BLUE = "#2456a6", S6_RED = "#c0392b";
 
-/* Generic line graph: cfg {xMax, yMax, xStep, yStep, xLab, yLab,
-   lines: [{pts:[[x,y],...]} or {fn:fn, n:samples}], each with col and
-   optional dash; dots: [[x,y],...] markers; title}. Axis values are
-   formatted compactly. */
-function s6GraphSVG(cfg) {
-  var W = 430, H = 300, L = 56, B = 40, T = 16, R = 14;
-  var iw = W - L - R, ih = H - T - B;
-  function X(x) { return L + iw * x / cfg.xMax; }
-  function Y(y) { return T + ih - ih * y / cfg.yMax; }
-  var out = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="430" height="300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Generated graph">';
-  for (var gx = 0; gx <= cfg.xMax + 1e-9; gx += cfg.xStep) {
-    out += '<line x1="' + s6f1(X(gx)) + '" y1="' + T + '" x2="' + s6f1(X(gx)) + '" y2="' + (T + ih) + '" stroke="' + S6_GRID + '" stroke-width="1"/>';
-    out += figText(X(gx),T + ih + 14,String(Math.round(gx * 100) / 100),11,false);
-  }
-  for (var gy = 0; gy <= cfg.yMax + 1e-9; gy += cfg.yStep) {
-    out += '<line x1="' + L + '" y1="' + s6f1(Y(gy)) + '" x2="' + (L + iw) + '" y2="' + s6f1(Y(gy)) + '" stroke="' + S6_GRID + '" stroke-width="1"/>';
-    out += figText(L - 7,Y(gy),String(Math.round(gy * 100) / 100),11,false,"end");
-  }
-  out += '<line x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + (T + ih) + '" stroke="' + S6_INK + '" stroke-width="1.8"/>';
-  out += '<line x1="' + L + '" y1="' + (T + ih) + '" x2="' + (L + iw) + '" y2="' + (T + ih) + '" stroke="' + S6_INK + '" stroke-width="1.8"/>';
-  out += figText(L + iw / 2,H - 4,cfg.xLab,12.5,true);
-  out += '<text x="15" y="' + (T + ih / 2) + '" font-size="12.5" font-weight="bold" fill="' + S6_INK + '" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 15 ' + (T + ih / 2) + ')">' + cfg.yLab + "</text>";
-  (cfg.lines || []).forEach(function (ln) {
-    var pts = ln.pts;
-    if (ln.fn) { pts = []; for (var i = 0; i <= (ln.n || 40); i++) { var x = cfg.xMax * i / (ln.n || 40); pts.push([x, ln.fn(x)]); } }
-    var d = pts.map(function (p, i) { return (i ? "L" : "M") + s6f1(X(p[0])) + "," + s6f1(Y(p[1])); }).join(" ");
-    out += '<path d="' + d + '" fill="none" stroke="' + (ln.col || S6_ACC) + '" stroke-width="2.4"' + (ln.dash ? ' stroke-dasharray="6 4"' : "") + "/>";
-    if (ln.label) { var lp = ln.labelPt || pts[pts.length - 1]; out += figText(X(lp[0]) - 4,Y(lp[1]) - 10,ln.label,13,true,"end",{fill:ln.col || S6_ACC}); }
-  });
-  (cfg.dots || []).forEach(function (p) {
-    out += '<circle cx="' + s6f1(X(p[0])) + '" cy="' + s6f1(Y(p[1])) + '" r="3.6" fill="' + S6_INK + '"/>';
-  });
-  return out + "</svg>";
-}
+/* Stage 3 (Dec 10, 2026): the data graph is dataGraphSVG moved to the shell, snippets/figscience.js.txt. */
 
 /* A single front segment with its standard symbols. kind: "cold"
    (triangles), "warm" (semicircles), "stationary" (both, opposite
@@ -281,12 +248,6 @@ function s6WxSeries() {
   return { arc: arc, days: days, lines: lines };
 }
 
-/* A readable axis step for a graph range: about five to seven ticks. */
-function s6niceStep(max) {
-  var cands = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000];
-  for (var i = 0; i < cands.length; i++) if (cands[i] >= max / 6) return cands[i];
-  return 1000;
-}
 /* Pick the first n distinct strings from a candidate list, excluding the key. */
 function s6dis(key, cands, n) {
   var out = [];

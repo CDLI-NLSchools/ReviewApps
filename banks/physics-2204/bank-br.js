@@ -57,7 +57,7 @@ E("br-b2-slope-meaning",5,["B.2"],1,"gen",function(){
     "The object was moving faster",
     ["The object travelled a shorter distance","The object started earlier","The object was slowing down"],
     "On a distance-time graph, the slope is the distance covered per second, which is the speed. A steeper slope means more distance is covered each second, so <b>the object was moving faster</b>. The gently rising line, with the smaller slope, is the slower trip.",{p:p,q:q});
-    q.figure=p22Plot({series:[{pts:[[0,0],[1,q._p.p]]},{pts:[[0,0],[1,q._p.q]]}],xt:[],yt:[],xmax:1.2,ymax:q._p.p*1.3,xl:"time",yl:"distance",labels:[{x:1.02,y:q._p.p,t:"slope "+gF(q._p.p)+" m/s",anchor:"start"},{x:1.02,y:q._p.q,t:"slope "+gF(q._p.q)+" m/s",anchor:"start"}]});return q;
+    q.figure=physicsPlotSVG({series:[{pts:[[0,0],[1,q._p.p]]},{pts:[[0,0],[1,q._p.q]]}],xt:[],yt:[],xmax:1.2,ymax:q._p.p*1.3,xl:"time",yl:"distance",labels:[{x:1.02,y:q._p.p,t:"slope "+gF(q._p.p)+" m/s",anchor:"start"},{x:1.02,y:q._p.q,t:"slope "+gF(q._p.q)+" m/s",anchor:"start"}]});return q;
 });
 
 E("br-b2-graph-velocity",5,["B.2"],2,"gen",function(){
@@ -67,7 +67,7 @@ E("br-b2-graph-velocity",5,["B.2"],2,"gen",function(){
   var q=numq("A distance-time graph for "+ctx+" is a straight line from a distance of "+gF(x1)+" m at time zero to a distance of "+gF(x2)+" m at "+gF(t)+" s. Calculate the speed shown by the graph. Give your answer in m/s.",
     ans,Math.max(0.02*Math.abs(ans),0.05),
     "On a distance-time graph, the speed is the slope, the change in distance divided by the time. The change in distance: "+iF(x2)+" - "+iF(x1)+" = "+iF(disp)+" m. Divide by the time: "+iF(disp)+" / "+iF(t)+" = "+iF(v)+" m/s. The speed is <b>"+F3(ans)+" m/s</b>.",{v:v,t:t,x1:x1});
-    q.figure=p22Plot({series:[{pts:[[0,x1],[t,x2]]}],xt:[[0,"0"],[t,gF(t)]],yt:[[x1,gF(x1)],[x2,gF(x2)]],xmax:t*1.08,ymax:x2*1.15,xl:"time (s)",yl:"distance (m)",dots:true});return q;
+    q.figure=physicsPlotSVG({series:[{pts:[[0,x1],[t,x2]]}],xt:[[0,"0"],[t,gF(t)]],yt:[[x1,gF(x1)],[x2,gF(x2)]],xmax:t*1.08,ymax:x2*1.15,xl:"time (s)",yl:"distance (m)",dots:true});return q;
 });
 
 E("br-b2-motion-description",5,["B.2"],1,"var",varset([

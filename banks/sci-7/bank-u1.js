@@ -168,7 +168,7 @@ var S7_WEB_MEADOW = {
   ],
   links: [[0, 2], [0, 3], [1, 2], [1, 4], [2, 5], [2, 3], [5, 6], [3, 6], [3, 7], [6, 7]]
 };
-function s7WebQ(web) { return s7WebSVG(web.nodes, web.links); }
+function s7WebQ(web) { return foodWebSVG(web.nodes, web.links); }
 
 /* ---------- SC7.1.1 Biotic and abiotic factors ---------- */
 
@@ -470,7 +470,7 @@ E("s7-u1-chain-order", 1, ["SC7.1.5"], 1, "var", varset([
       "Algae -> water flea -> minnow -> heron",
       ["Algae -> minnow -> water flea -> heron", "Heron -> minnow -> water flea -> algae", "Water flea -> algae -> minnow -> heron"],
       "Energy flows from the organism eaten to the eater. Algae (producer) are eaten by water fleas, water fleas by minnows, and minnows by herons, so the chain runs algae, water flea, minnow, heron.", {});
-    q.figure = s7ChainSVG(["Heron", "Minnow", "Algae", "Water flea"], false);
+    q.figure = foodChainSVG(["Heron", "Minnow", "Algae", "Water flea"], false);
     return q;
   },
   function () {
@@ -478,7 +478,7 @@ E("s7-u1-chain-order", 1, ["SC7.1.5"], 1, "var", varset([
       "a consumer that is eaten by the heron",
       ["a consumer that eats the heron", "a decomposer that breaks down the algae", "a producer that feeds the water flea"],
       "Arrows point in the direction of energy flow, from the organism eaten to the eater. The arrow runs from the minnow to the heron, so the heron eats the minnow; the minnow is a consumer (it eats the water flea) and is itself prey for the heron.", {});
-    q.figure = s7ChainSVG(["Algae", "Water flea", "Minnow", "Heron"], true);
+    q.figure = foodChainSVG(["Algae", "Water flea", "Minnow", "Heron"], true);
     return q;
   }
 ]), ["Arrows in a food chain point from the food to the feeder: follow the energy.", "Start every chain at the producer and ask, at each step, who eats this?"]);

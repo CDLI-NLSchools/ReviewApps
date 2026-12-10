@@ -95,7 +95,7 @@ function phF(x,dec){return (Math.round(x*Math.pow(10,dec))/Math.pow(10,dec)).toF
 
 /* ============ Diagram figures (Phase C, Nov 2026) ============
    Original code-generated SVG drawings, built from each question's own
-   drawn values at generation time. c32peSVG(R, peak, Pr, o) draws a
+   drawn values at generation time. potentialEnergySVG(R, peak, Pr, o) draws a
    potential energy curve through reactant level R, barrier peak and
    product level Pr (all in kJ, or relative kJ when the stem gives only
    differences). o.r, o.k and o.p are the level labels; omit one to leave
@@ -103,35 +103,7 @@ function phF(x,dec){return (Math.round(x*Math.pow(10,dec))/Math.pow(10,dec)).toF
    the stem itself gives; the value an entry asks for is never annotated.
    c32catSVG draws the catalyst comparison (solid peak and lowered
    dashed peak sharing the same reactant and product levels). */
-function c32peSVG(R,Pk,Pr,o){
-  o=o||{};
-  var W=340,H=238,yb=192,yt=34;
-  var lo=Math.min(0,R,Pr),hi=Math.max(Pk,R,Pr),pad=(hi-lo)*0.22+8; lo-=pad; hi+=pad;
-  function Y(v){return yb-(v-lo)/(hi-lo)*(yb-yt);}
-  var yR=Y(R),yK=Y(Pk),yP=Y(Pr);
-  var out='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Potential energy diagram">';
-  out+='<line x1="46" y1="20" x2="46" y2="200" stroke="#17352a" stroke-width="1.4"/>';
-  out+='<line x1="46" y1="200" x2="318" y2="200" stroke="#17352a" stroke-width="1.4"/>';
-  out+=figText(170,12,"Potential energy (kJ)",11.5,false);
-  out+=figText(182,220,"Reaction progress",11.5,false);
-  out+='<path d="M66 '+fmt(yR,1)+' L118 '+fmt(yR,1)+' C150 '+fmt(yR,1)+' 164 '+fmt(yK,1)+' 188 '+fmt(yK,1)+' C212 '+fmt(yK,1)+' 226 '+fmt(yP,1)+' 248 '+fmt(yP,1)+' L302 '+fmt(yP,1)+'" fill="none" stroke="#17352a" stroke-width="2.2"/>';
-  if(o.r)out+=figText(92,yR-13,o.r,12,true);
-  if(o.k)out+=figText(188,yK-13,o.k,11.5,false);
-  if(o.p)out+=figText(275,yP-13,o.p,12,true);
-  if(o.ea){
-    out+='<line x1="150" y1="'+fmt(yR,1)+'" x2="150" y2="'+fmt(yK,1)+'" stroke="#b3541e" stroke-width="1.8"/>';
-    out+='<path d="M150 '+fmt(yK,1)+' l-4 7 l8 0 Z" fill="#b3541e"/>';
-    out+='<path d="M150 '+fmt(yR,1)+' l-4 -7 l8 0 Z" fill="#b3541e"/>';
-    out+=figText(158,(yR+yK)/2,o.ea,11,false,"start",{fill:"#b3541e"});
-  }
-  if(o.dh){
-    out+='<line x1="252" y1="'+fmt(yR,1)+'" x2="310" y2="'+fmt(yR,1)+'" stroke="#2e7d4f" stroke-width="1.2" stroke-dasharray="4 3"/>';
-    out+='<line x1="306" y1="'+fmt(yR,1)+'" x2="306" y2="'+fmt(yP,1)+'" stroke="#2e7d4f" stroke-width="1.8"/>';
-    out+='<path d="M306 '+fmt(yP,1)+' l-4 '+(yP>yR?"-7":"7")+' l8 0 Z" fill="#2e7d4f"/>';
-    out+=figText(300,(yR+yP)/2,o.dh,11,false,"end",{fill:"#2e7d4f"});
-  }
-  return out+'</svg>';
-}
+/* Stage 3 (Dec 10, 2026): potentialEnergySVG and galvanicCellSVG moved to the shell, snippets/figscience.js.txt. */
 function c32catSVG(peak,drop){
   var cat=peak-drop;
   var W=340,H=238,yR=158,yP=182,yK=46;
@@ -187,26 +159,6 @@ function c32heatSVG(){
   out+=figText(170,12,"Temperature",11.5,false);
   out+=figText(182,220,"Heat added",11.5,false);
   out+='<polyline points="58,188 100,152 158,152 208,96 266,96 310,58" fill="none" stroke="#17352a" stroke-width="2.2"/>';
-  return out+'</svg>';
-}
-function c32cellSVG(lLab,lIon,rLab,rIon,saltLab){
-  var W=360,H=254;
-  var out='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Galvanic cell diagram">';
-  out+='<rect x="37" y="140" width="116" height="73" fill="#dceef7"/>';
-  out+='<rect x="207" y="140" width="116" height="73" fill="#dceef7"/>';
-  out+='<path d="M128 152 L128 96 L232 96 L232 152" fill="none" stroke="#c98a2d" stroke-width="9" stroke-linecap="round" opacity="0.65"/>';
-  out+='<path d="M35 108 L35 215 L155 215 L155 108" fill="none" stroke="#17352a" stroke-width="2"/>';
-  out+='<path d="M205 108 L205 215 L325 215 L325 108" fill="none" stroke="#17352a" stroke-width="2"/>';
-  out+='<rect x="86" y="52" width="13" height="104" fill="#b9c4cc" stroke="#17352a" stroke-width="1.6"/>';
-  out+='<rect x="261" y="52" width="13" height="104" fill="#b9c4cc" stroke="#17352a" stroke-width="1.6"/>';
-  out+='<path d="M92 52 L92 38 L267 38 L267 52" fill="none" stroke="#17352a" stroke-width="2"/>';
-  out+='<circle cx="180" cy="38" r="13" fill="#ffffff" stroke="#17352a" stroke-width="1.8"/>';
-  out+=figText(180,38,"V",12,true);
-  out+=figText(180,82,saltLab,11.5,true);
-  out+=figText(95,178,lIon,11,false);
-  out+=figText(265,178,rIon,11,false);
-  out+=figText(95,234,lLab,12,true);
-  out+=figText(265,234,rLab,12,true);
   return out+'</svg>';
 }
 function c32electroSVG(name){
@@ -715,7 +667,7 @@ E("u1-53-diagram-read",1,["5.3"],1,"gen",function(){
   var correct=exo?"Exothermic, because the products are lower in energy than the reactants":"Endothermic, because the products are higher in energy than the reactants";
   var wrong=exo?"Endothermic, because the products are higher in energy than the reactants":"Exothermic, because the products are lower in energy than the reactants";
   if(ask==="type")q=mcq(desc+"How should the forward reaction be classified?",correct,[wrong,"Exothermic, because the barrier is high","Endothermic, because the barrier is low"],"Classification follows the relative energies of reactants and products, not the height of the barrier. <b>"+correct+"</b>.",{ask:ask});
-  q.figure=c32peSVG(R,P,Pr,{r:"Reactants: "+R+" kJ",k:"Barrier top: "+P+" kJ",p:"Products: "+Pr+" kJ"});
+  q.figure=potentialEnergySVG(R,P,Pr,{r:"Reactants: "+R+" kJ",k:"Barrier top: "+P+" kJ",p:"Products: "+Pr+" kJ"});
   return q;
 });
 
@@ -728,7 +680,7 @@ E("u1-53-ea-reverse",1,["5.3"],2,"gen",function(){
   var q=numq("A reaction has an activation energy of "+ea+" kJ for the forward reaction and \u0394H = "+(dh>0?"+":"")+dh+" kJ. Calculate the activation energy of the reverse reaction. Give your answer in kJ.",
     ans,Math.max(1,Math.abs(ans)*0.02),
     "The reverse barrier is measured from the products. On the diagram, Ea(reverse) = Ea(forward) - \u0394H = "+ea+" kJ - ("+(dh>0?"+":"")+dh+" kJ) = "+earev+" kJ. The activation energy of the reverse reaction is <b>"+ans+" kJ</b>.",{ea:ea,dh:dh});
-  q.figure=c32peSVG(0,ea,dh,{r:"Reactants",p:"Products",ea:"Ea (forward) = "+ea+" kJ",dh:"\u0394H = "+(dh>0?"+":"")+dh+" kJ"});
+  q.figure=potentialEnergySVG(0,ea,dh,{r:"Reactants",p:"Products",ea:"Ea (forward) = "+ea+" kJ",dh:"\u0394H = "+(dh>0?"+":"")+dh+" kJ"});
   return q;
 });
 
@@ -740,7 +692,7 @@ E("u1-53-delta-h",1,["5.3"],2,"gen",function(){
   var q=numq("On a potential energy diagram the reactants of a reaction sit at "+R+" kJ and the products sit at "+Pr+" kJ. Calculate \u0394H for the reaction. Give your answer in kJ.",
     ans,1,
     "\u0394H = energy of products - energy of reactants = "+Pr+" kJ - "+R+" kJ = "+(d>0?"+":"")+d+" kJ. So \u0394H = <b>"+(d>0?"+":"")+d+" kJ</b>"+(d<0?", and the reaction is exothermic.":", and the reaction is endothermic."),{R:R,Pr:Pr});
-  q.figure=c32peSVG(R,Math.max(R,Pr)+60,Pr,{r:"Reactants: "+R+" kJ",p:"Products: "+Pr+" kJ"});
+  q.figure=potentialEnergySVG(R,Math.max(R,Pr)+60,Pr,{r:"Reactants: "+R+" kJ",p:"Products: "+Pr+" kJ"});
   return q;
 });
 
@@ -750,14 +702,14 @@ E("u1-53-exo-endo",1,["5.3"],1,"var",varset([
     var q=mcq("A reaction has \u0394H = "+dh+" kJ. Which statement is correct?",
       "The reaction is exothermic and the surroundings warm up",
       ["The reaction is endothermic and the surroundings warm up","The reaction is exothermic and the surroundings cool down","The reaction is endothermic and the surroundings cool down"],
-      "A negative \u0394H means the products hold less energy than the reactants; the difference is released to the surroundings, which warm up. The reaction is exothermic.",{dh:dh}); q.figure=c32peSVG(0,Math.max(0,dh)+60,dh,{r:"Reactants",p:"Products",dh:"\u0394H = "+dh+" kJ"}); return q;
+      "A negative \u0394H means the products hold less energy than the reactants; the difference is released to the surroundings, which warm up. The reaction is exothermic.",{dh:dh}); q.figure=potentialEnergySVG(0,Math.max(0,dh)+60,dh,{r:"Reactants",p:"Products",dh:"\u0394H = "+dh+" kJ"}); return q;
   },
   function(){
     var dh=pick([44,57,92,131,178]);
     var q=mcq("A reaction has \u0394H = +"+dh+" kJ. Which statement is correct?",
       "The reaction is endothermic and the surroundings cool down",
       ["The reaction is exothermic and the surroundings cool down","The reaction is endothermic and the surroundings warm up","The reaction is exothermic and the surroundings warm up"],
-      "A positive \u0394H means the products hold more energy than the reactants; the extra energy is taken in from the surroundings, which cool down. The reaction is endothermic.",{dh:dh}); q.figure=c32peSVG(0,Math.max(0,dh)+60,dh,{r:"Reactants",p:"Products",dh:"\u0394H = +"+dh+" kJ"}); return q;
+      "A positive \u0394H means the products hold more energy than the reactants; the extra energy is taken in from the surroundings, which cool down. The reaction is endothermic.",{dh:dh}); q.figure=potentialEnergySVG(0,Math.max(0,dh)+60,dh,{r:"Reactants",p:"Products",dh:"\u0394H = +"+dh+" kJ"}); return q;
   },
   function(){
     return mcq("In an experiment, a reacting mixture makes the beaker feel cold. Which statement is correct?",
@@ -795,7 +747,7 @@ E("u1-53-activated-complex",1,["5.3"],1,"var",varset([
       ["The final product of the reaction before it cools down",
        "The catalyst while it is attached to a reactant",
        "The mixture of reactants before any collisions happen"],
-      "As a successful collision proceeds, the particles pass through a short-lived, high-energy arrangement called the activated complex, at the peak of the potential energy diagram. From there the arrangement falls apart into products, or back into reactants.",{}); q.figure=c32peSVG(0,80,-35,{r:"Reactants",p:"Products"}); return q;
+      "As a successful collision proceeds, the particles pass through a short-lived, high-energy arrangement called the activated complex, at the peak of the potential energy diagram. From there the arrangement falls apart into products, or back into reactants.",{}); q.figure=potentialEnergySVG(0,80,-35,{r:"Reactants",p:"Products"}); return q;
   },
   function(){
     var q=mcq("On a potential energy diagram, the activated complex is located",
@@ -803,7 +755,7 @@ E("u1-53-activated-complex",1,["5.3"],1,"var",varset([
       ["At the starting level of the reactants",
        "At the final level of the products",
        "Below the axis, where the energy is negative"],
-      "The curve climbs from the reactants as bonds stretch, reaches its maximum at the activated complex, then falls toward the products. The activated complex sits at the highest point of the curve.",{}); q.figure=c32peSVG(0,80,-35,{r:"Reactants",p:"Products"}); return q;
+      "The curve climbs from the reactants as bonds stretch, reaches its maximum at the activated complex, then falls toward the products. The activated complex sits at the highest point of the curve.",{}); q.figure=potentialEnergySVG(0,80,-35,{r:"Reactants",p:"Products"}); return q;
   },
   function(){
     var q=mcq("Which statement about the activated complex is correct?",
@@ -811,7 +763,7 @@ E("u1-53-activated-complex",1,["5.3"],1,"var",varset([
       ["It always goes on to form products",
        "It is a stable substance that can be bottled and stored",
        "It only forms when a catalyst is present"],
-      "The activated complex is a transition state, not a stable substance. It exists for an instant at the top of the barrier and then breaks apart, forward into products or backward into reactants.",{}); q.figure=c32peSVG(0,80,-35,{r:"Reactants",p:"Products"}); return q;
+      "The activated complex is a transition state, not a stable substance. It exists for an instant at the top of the barrier and then breaks apart, forward into products or backward into reactants.",{}); q.figure=potentialEnergySVG(0,80,-35,{r:"Reactants",p:"Products"}); return q;
   }
 ]));
 

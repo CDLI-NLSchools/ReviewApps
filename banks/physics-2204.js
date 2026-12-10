@@ -45,82 +45,11 @@ function p22Arrow(x1,y1,x2,y2,w,col){var a=Math.atan2(y2-y1,x2-x1),s=8,h="";col=
   h+='<line x1="'+p22n(x1)+'" y1="'+p22n(y1)+'" x2="'+p22n(x2)+'" y2="'+p22n(y2)+'" stroke="'+col+'" stroke-width="'+(w||2.2)+'"/>';
   var p1=[x2-s*Math.cos(a-0.42),y2-s*Math.sin(a-0.42)],p2=[x2-s*Math.cos(a+0.42),y2-s*Math.sin(a+0.42)];
   return h+'<polygon points="'+p22n(x2)+','+p22n(y2)+' '+p22n(p1[0])+','+p22n(p1[1])+' '+p22n(p2[0])+','+p22n(p2[1])+'" fill="'+col+'"/>';}
-/* Generic x-y plot. cfg: series [{pts, shade}], xt [[x,label]], yt [[y,label]],
-   xmax, ymax, xl, yl, dots, labels [{x,y,t}] */
-function p22Plot(cfg){
-  var W=340,H=232,L=58,R=16,T=14,B=38,PW=W-L-R,PH=H-T-B;
-  function X(x){return L+PW*x/cfg.xmax;} function Y(y){return T+PH-PH*y/cfg.ymax;}
-  var o="";
-  (cfg.xt||[]).forEach(function(tk){o+='<line x1="'+p22n(X(tk[0]))+'" y1="'+p22n(T)+'" x2="'+p22n(X(tk[0]))+'" y2="'+p22n(T+PH)+'" stroke="#b9cdc2" stroke-width="1" stroke-dasharray="3 4"/>';
-    o+=figText(X(tk[0]),T+PH+14,tk[1],11,false);});
-  (cfg.yt||[]).forEach(function(tk){o+='<line x1="'+p22n(L)+'" y1="'+p22n(Y(tk[0]))+'" x2="'+p22n(L+PW)+'" y2="'+p22n(Y(tk[0]))+'" stroke="#b9cdc2" stroke-width="1" stroke-dasharray="3 4"/>';
-    o+=figText(L-6,Y(tk[0]),tk[1],11,false,"end");});
-  o+=p22Arrow(L,T+PH,L+PW,T+PH,1.8)+p22Arrow(L,T+PH,L,T,1.8);
-  o+=figText(L+PW/2,H-4,cfg.xl||"",12,true)+figText(14,T+PH/2,cfg.yl||"",12,true);
-  var series=cfg.series||(cfg.pts?[{pts:cfg.pts,shade:cfg.shade}]:[]);
-  series.forEach(function(s){
-    var path=s.pts.map(function(p,i){return (i?"L":"M")+p22n(X(p[0]))+" "+p22n(Y(p[1]));}).join(" ");
-    if(s.shade){var fp=s.pts.map(function(p){return p22n(X(p[0]))+","+p22n(Y(p[1]));}).join(" ");
-      o+='<polygon points="'+p22n(X(s.pts[0][0]))+','+p22n(Y(0))+' '+fp+' '+p22n(X(s.pts[s.pts.length-1][0]))+','+p22n(Y(0))+'" fill="'+P22_SHADE+'"/>';}
-    o+='<path d="'+path+'" fill="none" stroke="'+P22_ACC+'" stroke-width="2.4"/>';
-    if(cfg.dots)s.pts.forEach(function(p){o+='<circle cx="'+p22n(X(p[0]))+'" cy="'+p22n(Y(p[1]))+'" r="3.4" fill="'+P22_INK+'"/>';});
-  });
-  (cfg.markPts||[]).forEach(function(p){o+='<circle cx="'+p22n(X(p[0]))+'" cy="'+p22n(Y(p[1]))+'" r="3.4" fill="'+P22_INK+'"/>';});
-  (cfg.labels||[]).forEach(function(lb){o+=figText(X(lb.x),Y(lb.y),lb.t,11,false,lb.anchor||"middle");});
-  return figSVG(W,H,o,"Graph diagram",{maxW:360});
-}
-/* Signed number line for collinear legs. legs: [{v (signed), t (label)}].
-   pos and neg name the two directions (positive direction first). */
-function p22Collinear(legs,pos,neg,start,note){
-  var cums=[start||0]; legs.forEach(function(l){cums.push(cums[cums.length-1]+l.v);});
-  var lo=Math.min.apply(null,cums.concat([0])),hi=Math.max.apply(null,cums.concat([0]));
-  if(hi-lo<1){hi+=1;lo-=1;}
-  var pad=(hi-lo)*0.14; lo-=pad; hi+=pad;
-  var W=340,H=64+legs.length*34+(note?16:0),L=26,R=26,AX=H-30-(note?16:0);
-  function X(v){return L+(W-L-R)*(v-lo)/(hi-lo);}
-  var o="";
-  if(note)o+=figText(W/2,H-8,note,11,false);
-  o+=p22Arrow(L,AX,W-8,AX,1.8);
-  o+=figText(W-10,AX-12,pos,11,true,"end")+figText(10,AX-12,neg,11,true,"start");
-  var seen={};
-  cums.forEach(function(c){var k=Math.round(c*1000); if(seen[k])return; seen[k]=1;
-    o+=figLine(X(c),AX-5,X(c),AX+5,{w:2})+figText(X(c),AX+16,gF(c),11,false);});
-  legs.forEach(function(l,i){var y=26+i*34,x1=X(cums[i]),x2=X(cums[i+1]);
-    o+=p22Arrow(x1,y,x2,y,2.4,i%2?P22_ALT:P22_ACC);
-    o+=figText((x1+x2)/2,y-13,l.t,11,false);});
-  return figSVG(W,H,o,"Number line diagram",{maxW:360});
-}
+/* Stage 3 (Dec 10, 2026): physicsPlotSVG, collinearVectorsSVG, vectorLanesSVG, freeBodySVG and springSVG moved to the shell, snippets/figscience.js.txt. */
 /* Position line with an origin: a start west of the origin and an end east. */
 function p22PosLine(west,east){
   var legs=[{v:west+east,t:"start "+gF(-west)+" m to end "+gF(east)+" m"}];
-  return p22Collinear(legs,"east","west",-west,null);
-}
-/* Horizontal vector lanes, one arrow per lane, from a shared origin. */
-function p22VecLanes(lanes){
-  var mx=1; lanes.forEach(function(l){mx=Math.max(mx,Math.abs(l.v));});
-  var W=340,H=lanes.length*46+10,OX=178;
-  var o="";
-  lanes.forEach(function(l,i){var y=26+i*46,len=104*Math.abs(l.v)/mx,dir=l.east?1:-1;
-    o+=figText(10,y-12,l.t,11,false,"start");
-    o+=figLine(20,y+8,W-20,y+8,{w:1,dash:"",col:"#b9cdc2"});
-    o+=p22Arrow(OX,y+8,OX+dir*len,y+8,2.6,P22_ACC);});
-  return figSVG(W,H,o,"Vector diagram",{maxW:360});
-}
-/* Free body style diagram. forces: [{dx,dy,len,t,oy,alt}] directions in
-   screen units; lengths scale to the largest force when values are given. */
-function p22FBD(forces,objLabel){
-  var W=340,H=210,CX=170,CY=102,mx=1;
-  forces.forEach(function(f){if(f.len)mx=Math.max(mx,f.len);});
-  var o=figRect(CX-32,CY-21,64,42,{fill:"#ffffff"});
-  if(objLabel)o+=figText(CX,CY,objLabel,11,true);
-  forces.forEach(function(f){var len=f.len?30+52*f.len/mx:56;
-    var ux=f.dx,uy=f.dy,n=Math.sqrt(ux*ux+uy*uy)||1; ux/=n; uy/=n;
-    var oy=f.oy||0,x1=CX+ux*34,y1=CY+uy*23+oy,x2=CX+ux*(34+len),y2=CY+uy*(23+len)+oy;
-    if(ux!==0){y1=CY+oy;y2=CY+oy;x1=CX+ux*32;}
-    if(uy!==0){x1=CX;x2=CX;}
-    o+=p22Arrow(x1,y1,x2,y2,2.4,f.alt?P22_ALT:P22_ACC);
-    o+=figText(x2+ux*8,y2+uy*14+(ux!==0?-10:0),f.t,11,false,ux>0?"start":(ux<0?"end":"middle"));});
-  return figSVG(W,H,o,"Force diagram",{maxW:360});
+  return collinearVectorsSVG(legs,"east","west",-west,null,{showPositions:true}); /* both positions are given; the difference is the question */
 }
 /* Single angled vector with dashed component guides. */
 function p22VecAng(flabel,ang){
@@ -240,22 +169,6 @@ function p22Incline(hlabel){
   o+=figRect(66,30,40,24,{fill:"#ffffff"})+figText(86,20,"sled",11,false);
   o+=figText(210,186,"bottom (reference level)",11,false);
   return figSVG(W,H,o,"Slope diagram",{maxW:360});
-}
-/* Horizontal spring scene. xlabel labels the stretch or displacement
-   bracket, flabel labels the force arrow (or "?" when it is asked). */
-function p22Spring(xlabel,flabel){
-  var W=340,H=170,o="";
-  o+=figRect(28,44,10,86,{fill:P22_SHADE})+figLine(20,150,320,150,{w:2.4});
-  var path="M 38 92 ",x=38;
-  for(var i=0;i<7;i++){x+=13;path+="L "+x+" "+(i%2?74:110)+" ";}
-  path+="L 150 92";
-  o+='<path d="'+path+'" fill="none" stroke="'+P22_INK+'" stroke-width="2"/>';
-  o+=figRect(150,66,58,52,{fill:"#ffffff"});
-  o+=figLine(122,44,122,132,{w:1.4,dash:true})+figText(122,32,"equilibrium",10,false);
-  o+=figLine(122,140,208,140,{w:1.6})+figLine(122,134,122,146,{w:1.6})+figLine(208,134,208,146,{w:1.6});
-  o+=figText(165,158,xlabel,11,true);
-  if(flabel)o+=p22Arrow(208,92,272,92,2.4)+figText(262,74,flabel,12,true,"end");
-  return figSVG(W,H,o,"Spring diagram",{maxW:360});
 }
 /* Transverse wave train. totalCycles cycles are drawn; a bracket spans the
    first bracketCycles cycles (or the whole train when bracketCycles is 0). */
@@ -473,7 +386,7 @@ function p22Ramp(cfg){
 function p22Decay(M0,T,unit){
   var pts=[];
   for(var i=0;i<=60;i++){var t=2*T*i/60;pts.push([t,M0*Math.pow(0.5,t/T)]);}
-  return p22Plot({series:[{pts:pts}],dots:false,
+  return physicsPlotSVG({series:[{pts:pts}],dots:false,
     xt:[[0,"0"],[T,String(T)],[2*T,String(2*T)]],
     yt:[[M0/4,String(M0/4)],[M0/2,String(M0/2)],[M0,String(M0)]],
     xmax:2*T*1.12,ymax:M0*1.15,xl:"time ("+unit+")",yl:"mass (g)",
@@ -537,7 +450,7 @@ E("u1-51-signed-add",1,["PH11.5.1"],2,"gen",function(){
   else{var mag=-disp;sol+="The west leg is larger. Its size is "+iF(b)+" - "+iF(a)+" = "+iF(mag)+" m, and because it points west the signed displacement is negative. The displacement is <b>"+F3(ans)+" m</b>, and the negative sign means west.";}
   var q=numq("Take east as positive. A hiker in Gros Morne walks "+gF(a)+" m east along a trail, then turns around and walks "+gF(b)+" m west. Calculate the hiker's displacement. Give your answer in m.",
     ans,Math.max(0.02*Math.abs(ans),0.05),sol,{a:a,b:b});
-    q.figure=p22Collinear([{v:a,t:gF(a)+" m east"},{v:-b,t:gF(b)+" m west"}],"east","west");return q;
+    q.figure=collinearVectorsSVG([{v:a,t:gF(a)+" m east"},{v:-b,t:gF(b)+" m west"}],"east","west");return q;
 });
 
 E("u1-51-vectors-cr",1,["PH11.5.1"],2,"gen",function(){
@@ -546,7 +459,7 @@ E("u1-51-vectors-cr",1,["PH11.5.1"],2,"gen",function(){
   var sol="Take east as positive. First combine the two east legs: "+iF(a)+" + "+iF(c)+" = "+iF(eastTotal)+" m east. The west leg points the other way, so subtract it: "+iF(eastTotal)+" - "+iF(b)+" = "+iF(disp)+" m. As a check, the total distance walked is "+iF(eastTotal)+" + "+iF(b)+" = "+iF(dist)+" m, which is larger than the displacement because part of the walk was backtracked. The positive sign means the net change of position is toward the east. The displacement is <b>"+F3(ans)+" m</b> east.";
   var q=numq("Take east as positive. A delivery cyclist in St. John's rides "+gF(a)+" m east, then "+gF(b)+" m west, then "+gF(c)+" m east again. Calculate the cyclist's displacement. Give your answer in m.",
     ans,Math.max(0.02*Math.abs(ans),0.05),sol,{a:a,b:b,c:c});
-    q.figure=p22Collinear([{v:a,t:gF(a)+" m east"},{v:-b,t:gF(b)+" m west"},{v:c,t:gF(c)+" m east"}],"east","west");return q;
+    q.figure=collinearVectorsSVG([{v:a,t:gF(a)+" m east"},{v:-b,t:gF(b)+" m west"},{v:c,t:gF(c)+" m east"}],"east","west");return q;
 });
 
 E("u1-51-distance-vs-disp",1,["PH11.5.1"],1,"gen",function(){
@@ -558,7 +471,7 @@ E("u1-51-distance-vs-disp",1,["PH11.5.1"],1,"gen",function(){
      "Distance "+F3(dist)+" m, displacement "+F3(dist)+" m east",
      "Distance "+F3(disp)+" m, displacement "+F3(disp)+" m east"],
     "Distance is the full length of the path: "+iF(a)+" + "+iF(b)+" = "+iF(dist)+" m. Displacement is the signed change of position, with west counting against east: "+iF(a)+" - "+iF(b)+" = "+iF(disp)+" m, toward the east. Distance is a scalar and displacement is a vector, so the two are only equal when there is no backtracking.",{a:a,b:b});
-    q.figure=p22Collinear([{v:a,t:gF(a)+" m east"},{v:-b,t:gF(b)+" m west"}],"east","west");return q;
+    q.figure=collinearVectorsSVG([{v:a,t:gF(a)+" m east"},{v:-b,t:gF(b)+" m west"}],"east","west");return q;
 });
 
 E("u1-51-avg-velocity",1,["PH11.5.1"],2,"gen",function(){
@@ -569,7 +482,7 @@ E("u1-51-avg-velocity",1,["PH11.5.1"],2,"gen",function(){
     F3(v)+" m/s east",
     [F3(d*t)+" m/s east",F3(v)+" m/s west",F3(sfR(v/2,4))+" m/s east"],
     "Average velocity is displacement divided by time, and it keeps the direction of the displacement: "+iF(d)+" / "+iF(t)+" = "+iF(v)+" m/s. The average velocity is <b>"+F3(v)+" m/s east</b>. Multiplying instead of dividing, halving the value, or pointing it west are the errors in the other options.",{d:d,t:t});
-    q.figure=p22Collinear([{v:d,t:gR(d)+" m east"}],"east","west");return q;
+    q.figure=collinearVectorsSVG([{v:d,t:gR(d)+" m east"}],"east","west",0,null,{showPositions:true});return q; /* the displacement is given in the stem, so its position may be numbered */
 });
 
 E("u1-51-convert-speed",1,["PH11.5.1"],1,"gen",function(){
@@ -620,7 +533,7 @@ E("u1-51-signed-sum-choice",1,["PH11.5.1"],2,"gen",function(){
     F3(disp)+" m",
     [F3(mag)+" m",F3(-(a+b))+" m",F3(a+b)+" m"],
     "South is the negative direction here. The north leg only partly cancels the south leg: "+iF(a)+" - "+iF(b)+" = "+iF(mag)+" m of net southward travel. Keeping the sign for the southward direction gives a displacement of <b>"+F3(disp)+" m</b>. The negative sign means south. Adding the two legs gives the distance, not the displacement.",{a:a,b:b});
-    q.figure=p22Collinear([{v:-a,t:gF(a)+" m south"},{v:b,t:gF(b)+" m north"}],"north","south");return q;
+    q.figure=collinearVectorsSVG([{v:-a,t:gF(a)+" m south"},{v:b,t:gF(b)+" m north"}],"north","south");return q;
 });
 
 E("u1-51-position-change",1,["PH11.5.1"],2,"gen",function(){
@@ -642,7 +555,7 @@ E("u1-51-collinear-combo",1,["PH11.5.1"],2,"gen",function(){
     F3(avgv)+" m/s east",
     [F3(avgs)+" m/s east",F3(net)+" m/s east",F3(avgv)+" m/s west"],
     "Average velocity needs the displacement first, not the distance. The east legs combine: "+iF(a)+" + "+iF(c)+" = "+iF(eastTotal)+" m. Subtracting the west leg: "+iF(eastTotal)+" - "+iF(b)+" = "+iF(net)+" m. Then divide by the time: "+iF(net)+" / "+iF(t)+" = "+iF(avgv)+" m/s. The average velocity is <b>"+F3(avgv)+" m/s east</b>. Using the total distance would give the average speed instead.",{a:a,b:b,c:c,t:t});
-    q.figure=p22Collinear([{v:a,t:gF(a)+" m east"},{v:-b,t:gF(b)+" m west"},{v:c,t:gF(c)+" m east"}],"east","west");return q;
+    q.figure=collinearVectorsSVG([{v:a,t:gF(a)+" m east"},{v:-b,t:gF(b)+" m west"},{v:c,t:gF(c)+" m east"}],"east","west");return q;
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. The opposed vectors are subtracted and the resultant converted at the stated scale: two cued steps, each named by the situation.
@@ -654,7 +567,7 @@ E("u1-51-graphical-add",1,["PH11.5.1"],2,"gen",function(){
     "It is "+F3(len)+" cm long and points east",
     ["It is "+F3(bothLen)+" cm long and points east","It is "+F3(mag)+" cm long and points east","It is "+F3(len)+" cm long and points west"],
     "Graphical addition with opposite directions means the shorter arrow cancels part of the longer one: "+iF(a)+" - "+iF(b)+" = "+iF(mag)+" m, and the east arrow is longer, so the resultant points east. At the stated scale, each 10 m is drawn as 1 cm: "+iF(mag)+" / "+iF(10)+" = "+iF(len)+" cm. The resultant is <b>"+F3(len)+" cm long and points east</b>.",{a:a,b:b});
-    q.figure=p22Collinear([{v:a,t:gF(a)+" m east"},{v:-b,t:gF(b)+" m west"}],"east","west",0,"Scale: 1 cm represents 10 m");return q;
+    q.figure=collinearVectorsSVG([{v:a,t:gF(a)+" m east"},{v:-b,t:gF(b)+" m west"}],"east","west",0,"Scale: 1 cm represents 10 m");return q;
 });
 
 /* ---------- PH11.5.2 Quantitative one-dimensional motion ---------- */
@@ -728,7 +641,7 @@ E("u1-52-vt-graph-area",1,["PH11.5.2"],2,"gen",function(){
     F3(disp)+" m",
     [F3(v2*t)+" m",F3(v1*t)+" m",F3((v2-v1)*t)+" m"],
     "On a velocity-time graph, the displacement is the area under the line. For a steadily rising line, that area is the average velocity times the time. The two velocities add: "+iF(v1)+" + "+iF(v2)+" = "+iF(sum)+" m/s. Half of that is the average: "+iF(sum)+" / "+iF(2)+" = "+iF(avg)+" m/s. The area is "+iF(avg)+" × "+iF(t)+" = "+iF(disp)+" m. The displacement is <b>"+F3(disp)+" m</b>.",{v1:v1,v2:v2,t:t});
-    q.figure=p22Plot({series:[{pts:[[0,v1],[t,v2]],shade:true}],xt:[[0,"0"],[t,gF(t)]],yt:[[v1,gF(v1)],[v2,gF(v2)]],xmax:t*1.08,ymax:v2*1.18,xl:"time (s)",yl:"velocity (m/s)"});return q;
+    q.figure=physicsPlotSVG({series:[{pts:[[0,v1],[t,v2]],shade:true}],xt:[[0,"0"],[t,gF(t)]],yt:[[v1,gF(v1)],[v2,gF(v2)]],xmax:t*1.08,ymax:v2*1.18,xl:"time (s)",yl:"velocity (m/s)"});return q;
 });
 
 E("u1-52-vt-graph-slope",1,["PH11.5.2"],2,"gen",function(){
@@ -737,7 +650,7 @@ E("u1-52-vt-graph-slope",1,["PH11.5.2"],2,"gen",function(){
   var q=numq("A velocity-time graph for a cart is a straight line passing through velocity "+gF(v1)+" m/s at time zero and velocity "+gF(v2)+" m/s at "+gF(t)+" s. Calculate the acceleration shown by the graph. Give your answer in m/s^2.",
     ans,Math.max(0.02*Math.abs(ans),0.05),
     "On a velocity-time graph, the acceleration is the slope, the rise in velocity divided by the time interval. The rise in velocity: "+iF(v2)+" - "+iF(v1)+" = "+iF(delta)+" m/s. Divide by the time: "+iF(delta)+" / "+iF(t)+" = "+iF(acc)+" m/s^2. The acceleration is <b>"+F3(ans)+" m/s^2</b>.",{acc:acc,t:t,v1:v1});
-    q.figure=p22Plot({series:[{pts:[[0,v1],[t,v2]]}],xt:[[0,"0"],[t,gF(t)]],yt:[[v1,gF(v1)],[v2,gF(v2)]],xmax:t*1.08,ymax:v2*1.18,xl:"time (s)",yl:"velocity (m/s)",dots:true});return q;
+    q.figure=physicsPlotSVG({series:[{pts:[[0,v1],[t,v2]]}],xt:[[0,"0"],[t,gF(t)]],yt:[[v1,gF(v1)],[v2,gF(v2)]],xmax:t*1.08,ymax:v2*1.18,xl:"time (s)",yl:"velocity (m/s)",dots:true});return q;
 });
 
 E("u1-52-pt-graph",1,["PH11.5.2"],1,"gen",function(){
@@ -747,7 +660,7 @@ E("u1-52-pt-graph",1,["PH11.5.2"],1,"gen",function(){
     F3(v)+" m/s",
     [F3(sfR(x2/t,4))+" m/s",F3(disp)+" m/s",F3(sfR(1/v,4))+" m/s"],
     "On a position-time graph, the velocity is the slope, the change in position divided by the time. The change in position: "+iF(x2)+" - "+iF(x1)+" = "+iF(disp)+" m. Divide by the time: "+iF(disp)+" / "+iF(t)+" = "+iF(v)+" m/s. The velocity is <b>"+F3(v)+" m/s</b>. Using the final position alone, instead of the change in position, is the error in one of the other options.",{v:v,t:t,x1:x1});
-    q.figure=p22Plot({series:[{pts:[[0,x1],[t,x2]]}],xt:[[0,"0"],[t,gF(t)]],yt:[[x1,gF(x1)],[x2,gF(x2)]],xmax:t*1.08,ymax:x2*1.15,xl:"time (s)",yl:"position (m)",dots:true});return q;
+    q.figure=physicsPlotSVG({series:[{pts:[[0,x1],[t,x2]]}],xt:[[0,"0"],[t,gF(t)]],yt:[[x1,gF(x1)],[x2,gF(x2)]],xmax:t*1.08,ymax:x2*1.15,xl:"time (s)",yl:"position (m)",dots:true});return q;
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. Reaction distance plus braking distance at mu times g is the section's standard two-stage stopping routine; every step is taught and signposted.
@@ -780,7 +693,7 @@ E("u1-52-graph-cr",1,["PH11.5.2"],2,"gen",function(){
   var sol="On a velocity-time graph, displacement is the total area under the graph, so find the area of each segment. Segment one is a rectangle: "+iF(v1)+" × "+iF(t1)+" = "+iF(A1)+" m. Segment two rises steadily, so its area uses the average velocity on that segment. The velocities add: "+iF(v1)+" + "+iF(v2)+" = "+iF(sum)+" m/s, and half of that is "+iF(sum)+" / "+iF(2)+" = "+iF(avg)+" m/s. The area of segment two: "+iF(avg)+" × "+iF(t2)+" = "+iF(A2)+" m. The slope of segment two also gives its acceleration: the velocity change is "+iF(v2)+" - "+iF(v1)+" = "+iF(delta)+" m/s, and "+iF(delta)+" / "+iF(t2)+" = "+iF(accP)+" m/s^2. Segment three is a rectangle: "+iF(v2)+" × "+iF(t3)+" = "+iF(A3)+" m. Add the areas in stages: "+iF(A1)+" + "+iF(A2)+" = "+iF(sub)+" m, then "+iF(sub)+" + "+iF(A3)+" = "+iF(tot)+" m. The displacement is <b>"+sfK(tot,3)+" m</b>.";
   var q=numq("A velocity-time graph for a ferry leaving the dock has three segments. Segment one: the ferry holds a steady velocity of "+gF(v1)+" m/s for "+gF(t1)+" s. Segment two: the velocity rises steadily from "+gF(v1)+" m/s to "+gF(v2)+" m/s over "+gF(t2)+" s. Segment three: the ferry holds a steady velocity of "+gF(v2)+" m/s for "+gF(t3)+" s. Calculate the ferry's displacement over the whole graph. Give your answer in m.",
     ans,Math.max(0.02*Math.abs(ans),0.05),sol,{v1:v1,v2:v2,t1:t1,t2:t2,t3:t3});
-    q.figure=p22Plot({series:[{pts:[[0,v1],[t1,v1],[t1+t2,v2],[t1+t2+t3,v2]],shade:true}],xt:[[0,"0"],[t1,gF(t1)],[t1+t2,gF(t1+t2)],[t1+t2+t3,gF(t1+t2+t3)]],yt:[[v1,gF(v1)],[v2,gF(v2)]],xmax:(t1+t2+t3)*1.05,ymax:v2*1.18,xl:"time (s)",yl:"velocity (m/s)"});return q;
+    q.figure=physicsPlotSVG({series:[{pts:[[0,v1],[t1,v1],[t1+t2,v2],[t1+t2+t3,v2]],shade:true}],xt:[[0,"0"],[t1,gF(t1)],[t1+t2,gF(t1+t2)],[t1+t2+t3,gF(t1+t2+t3)]],yt:[[v1,gF(v1)],[v2,gF(v2)]],xmax:(t1+t2+t3)*1.05,ymax:v2*1.18,xl:"time (s)",yl:"velocity (m/s)"});return q;
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. The same two-stage stopping routine with the deceleration given outright instead of through mu.
@@ -867,7 +780,7 @@ E("u1-53-same-direction",1,["PH11.5.3"],2,"gen",function(){
   var q=numq("Two delivery vans travel east on the same straight highway. The van behind is moving at "+gF(vf)+" m/s and the van ahead is moving at "+gF(vs)+" m/s, and the gap between them is "+gR(gap)+" m. Calculate how long it takes the van behind to catch up to the van ahead, assuming both hold their speeds. Give your answer in s.",
     ans,Math.max(0.02*Math.abs(ans),0.05),
     "Because the vans move in the same direction, the gap closes at the difference of their speeds: "+sfF(vf,leastSf+1)+" - "+sfF(vs,leastSf+1)+" = "+sfF(closing,leastSf+1)+" m/s. The time to close the gap is the gap divided by the closing speed: "+sfF(gap,leastSf+1)+" / "+sfF(closing,leastSf+1)+" = "+sfF(t,leastSf+1)+" s. The time to catch up is <b>"+keyStr+" s</b>.",{vf:vf,vs:vs,gap:gap});
-    q.figure=p22VecLanes([{v:vf,east:true,t:"van behind: "+gF(vf)+" m/s east, gap "+gR(gap)+" m"},{v:vs,east:true,t:"van ahead: "+gF(vs)+" m/s east"}]);return q;
+    q.figure=vectorLanesSVG([{v:vf,east:true,t:"van behind: "+gF(vf)+" m/s east, gap "+gR(gap)+" m"},{v:vs,east:true,t:"van ahead: "+gF(vs)+" m/s east"}]);return q;
 });
 
 E("u1-53-opposite",1,["PH11.5.3"],2,"gen",function(){
@@ -877,7 +790,7 @@ E("u1-53-opposite",1,["PH11.5.3"],2,"gen",function(){
     F3(tMeet)+" s",
     [F3(sfR(sep/mx,4))+" s",F3(sfR(sep/diff,4))+" s",F3(tMeet)+" min"],
     "Because the hikers move toward each other, the gap closes at the sum of their speeds: "+iF(v1)+" + "+iF(v2)+" = "+iF(closing)+" m/s. The time to meet is the separation divided by the closing speed: "+iF(sep)+" / "+iF(closing)+" = "+iF(tMeet)+" s. They meet after <b>"+F3(tMeet)+" s</b>. Using only one speed, or the difference of the speeds, would be the right method for other setups, not for motion toward each other.",{v1:v1,v2:v2,sep:sep});
-    q.figure=p22VecLanes([{v:v1,east:true,t:"hiker 1: "+gF(v1)+" m/s, separation "+gR(sep)+" m"},{v:v2,east:false,t:"hiker 2: "+gF(v2)+" m/s, toward hiker 1"}]);return q;
+    q.figure=vectorLanesSVG([{v:v1,east:true,t:"hiker 1: "+gF(v1)+" m/s, separation "+gR(sep)+" m"},{v:v2,east:false,t:"hiker 2: "+gF(v2)+" m/s, toward hiker 1"}]);return q;
 });
 
 E("u1-53-boat-speed",1,["PH11.5.3"],2,"gen",function(){
@@ -891,7 +804,7 @@ E("u1-53-boat-speed",1,["PH11.5.3"],2,"gen",function(){
     F3(g)+" m/s "+ansWord,
     [F3(other)+" m/s "+ansWord,F3(vb)+" m/s "+ansWord,F3(g)+" m/s in the opposite direction"],
     sol,{vb:vb,vc:vc,down:down});
-    q.figure=p22VecLanes([{v:vb,east:down,t:"boat relative to water: "+gF(vb)+" m/s"},{v:vc,east:true,t:"river current: "+gF(vc)+" m/s"}]);return q;
+    q.figure=vectorLanesSVG([{v:vb,east:down,t:"boat relative to water: "+gF(vb)+" m/s"},{v:vc,east:true,t:"river current: "+gF(vc)+" m/s"}]);return q;
 });
 
 E("u1-53-plane-wind",1,["PH11.5.3"],2,"gen",function(){
@@ -902,7 +815,7 @@ E("u1-53-plane-wind",1,["PH11.5.3"],2,"gen",function(){
   var sol=head?("A headwind reduces the ground speed: "+sfF(va,leastSf+1)+" - "+sfF(w,leastSf+1)+" = "+sfF(ground,leastSf+1)+" km/h. The flight time is the distance divided by the ground speed: "+sfF(dist,leastSf+1)+" / "+sfF(ground,leastSf+1)+" = "+sfF(t,leastSf+1)+" h. The flight time is <b>"+sfK(t,leastSf)+" hours</b>."):("A tailwind adds to the ground speed: "+sfF(va,leastSf+1)+" + "+sfF(w,leastSf+1)+" = "+sfF(ground,leastSf+1)+" km/h. The flight time is the distance divided by the ground speed: "+sfF(dist,leastSf+1)+" / "+sfF(ground,leastSf+1)+" = "+sfF(t,leastSf+1)+" h. The flight time is <b>"+sfK(t,leastSf)+" hours</b>.");
   var q=numq("A plane flies at "+gF(va)+" km/h relative to the air on a route of "+gR(dist)+" km. There is "+windWord+" of "+gF(w)+" km/h. Calculate the flight time for the trip. Give your answer in hours.",
     ans,Math.max(0.02*Math.abs(ans),0.05),sol,{va:va,w:w,dist:dist,head:head});
-    q.figure=p22VecLanes([{v:va,east:true,t:"plane relative to air: "+gF(va)+" km/h"},{v:w,east:!head,t:"wind: "+gF(w)+" km/h"}]);return q;
+    q.figure=vectorLanesSVG([{v:va,east:true,t:"plane relative to air: "+gF(va)+" km/h"},{v:w,east:!head,t:"wind: "+gF(w)+" km/h"}]);return q;
 });
 
 E("u1-53-meet-cr",1,["PH11.5.3"],2,"gen",function(){
@@ -912,7 +825,7 @@ E("u1-53-meet-cr",1,["PH11.5.3"],2,"gen",function(){
   var sol="The two cyclists move toward each other, so the separation shrinks at the sum of their speeds: "+sfF(v1,leastSf+1)+" + "+sfF(v2,leastSf+1)+" = "+sfF(closing,leastSf+1)+" m/s. The time to meet is the separation divided by this closing speed: "+sfF(sep,leastSf+1)+" / "+sfF(closing,leastSf+1)+" = "+sfF(t,leastSf+1)+" s. As a check, in that time the first cyclist covers "+sfF(v1,leastSf+1)+" × "+sfF(t,leastSf+1)+" = "+sfF(d1,leastSf+1)+" m, and the second cyclist covers the rest of the separation. The time to meet is <b>"+keyStr+" s</b>.";
   var q=numq("Two cyclists start "+gR(sep)+" m apart on a straight section of the T'Railway and ride directly toward each other. One rides at "+gF(v1)+" m/s and the other at "+gF(v2)+" m/s, and both hold their speeds. Calculate the time until they meet. Give your answer in s.",
     ans,Math.max(0.02*Math.abs(ans),0.05),sol,{v1:v1,v2:v2,sep:sep});
-    q.figure=p22VecLanes([{v:v1,east:true,t:"cyclist 1: "+gF(v1)+" m/s, separation "+gR(sep)+" m"},{v:v2,east:false,t:"cyclist 2: "+gF(v2)+" m/s, toward cyclist 1"}]);return q;
+    q.figure=vectorLanesSVG([{v:v1,east:true,t:"cyclist 1: "+gF(v1)+" m/s, separation "+gR(sep)+" m"},{v:v2,east:false,t:"cyclist 2: "+gF(v2)+" m/s, toward cyclist 1"}]);return q;
 });
 
 E("u1-53-relative-cr",1,["PH11.5.3"],2,"gen",function(){
@@ -922,7 +835,7 @@ E("u1-53-relative-cr",1,["PH11.5.3"],2,"gen",function(){
   var sol="Work each leg with the ground speed for that leg, measured from the shore. Downstream the current helps, so the ground speed is "+sfF(vb,leastSf+1)+" + "+sfF(vc,leastSf+1)+" = "+sfF(gd,leastSf+1)+" km/h, and the downstream time is "+sfF(L,leastSf+1)+" / "+sfF(gd,leastSf+1)+" = "+sfF(tdP,leastSf+1)+" h. Upstream the current opposes the boat, so the ground speed is "+sfF(vb,leastSf+1)+" - "+sfF(vc,leastSf+1)+" = "+sfF(gu,leastSf+1)+" km/h, and the upstream time is "+sfF(L,leastSf+1)+" / "+sfF(gu,leastSf+1)+" = "+sfF(tuP,leastSf+1)+" h. Add the two leg times: "+sfF(tdP,leastSf+1)+" + "+sfF(tuP,leastSf+1)+" = "+sfF(totP,leastSf+1)+" h. The total time for the round trip is <b>"+sfK(totP,leastSf)+" hours</b>. The upstream leg takes longer, which is why the current does not cancel out over the round trip.";
   var q=numq("A tour boat moves at "+gF(vb)+" km/h relative to the water of a river whose current flows at "+gF(vc)+" km/h. The boat travels "+gR(L)+" km downstream from a wharf and then returns the same "+gR(L)+" km upstream to the wharf. Calculate the total time for the round trip. Give your answer in hours.",
     ans,Math.max(0.02*Math.abs(ans),0.05,sfTol(ans,leastSf)),sol,{vb:vb,vc:vc,L:L});
-    q.figure=p22VecLanes([{v:vb,east:true,t:"downstream leg, boat: "+gF(vb)+" km/h"},{v:vc,east:true,t:"downstream leg, current: "+gF(vc)+" km/h"},{v:vb,east:false,t:"upstream leg, boat: "+gF(vb)+" km/h"},{v:vc,east:true,t:"upstream leg, current: "+gF(vc)+" km/h"}]);return q;
+    q.figure=vectorLanesSVG([{v:vb,east:true,t:"downstream leg, boat: "+gF(vb)+" km/h"},{v:vc,east:true,t:"downstream leg, current: "+gF(vc)+" km/h"},{v:vb,east:false,t:"upstream leg, boat: "+gF(vb)+" km/h"},{v:vc,east:true,t:"upstream leg, current: "+gF(vc)+" km/h"}]);return q;
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. The closing speed gives the meeting time and the same speed gives the separation after passing; the stem states the cars pass and keep going, so the one twist is handed over in the wording.
@@ -934,7 +847,7 @@ E("u1-53-pass-separation",1,["PH11.5.3"],2,"gen",function(){
   var sol="First find when the cars meet. Moving toward each other, they close the gap at "+sfF(v1,leastSf+1)+" + "+sfF(v2,leastSf+1)+" = "+sfF(closing,leastSf+1)+" m/s, so the meeting time is "+sfF(sep0,leastSf+1)+" / "+sfF(closing,leastSf+1)+" = "+sfF(tMeet,leastSf+1)+" s. The clock time asked about is later than that: "+sfF(total,leastSf+1)+" - "+sfF(tMeet,leastSf+1)+" = "+sfF(extra,leastSf+1)+" s after they pass each other. After passing, the same closing speed becomes a separating speed, so the separation then is "+sfF(closing,leastSf+1)+" × "+sfF(extra,leastSf+1)+" = "+sfF(sep,leastSf+1)+" m. The separation is <b>"+sfK(sep,leastSf)+" m</b>.";
   var q=numq("Two cars start "+gR(sep0)+" m apart on a straight highway and drive directly toward each other, one at "+gF(v1)+" m/s and the other at "+gF(v2)+" m/s. Both hold their speeds, pass each other, and keep going. Calculate the separation between the cars "+gF(total)+" s after they start. Give your answer in m.",
     ans,Math.max(0.02*Math.abs(ans),0.05,sfTol(ans,leastSf)),sol,{v1:v1,v2:v2,sep0:sep0,total:total});
-    q.figure=p22VecLanes([{v:v1,east:true,t:"car 1: "+gF(v1)+" m/s, starting separation "+gR(sep0)+" m"},{v:v2,east:false,t:"car 2: "+gF(v2)+" m/s, toward car 1"}]);return q;
+    q.figure=vectorLanesSVG([{v:v1,east:true,t:"car 1: "+gF(v1)+" m/s, starting separation "+gR(sep0)+" m"},{v:v2,east:false,t:"car 2: "+gF(v2)+" m/s, toward car 1"}]);return q;
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. Each leg is timed at its own ground speed and the times are added: the taught round-trip routine, run the same way on every deal.
@@ -947,7 +860,7 @@ E("u1-53-wind-roundtrip",1,["PH11.5.3"],2,"gen",function(){
     F3(ans)+" hours",
     [F3(bothTail)+" hours",F3(oneWay)+" hours",F3(bothHead)+" hours"],
     "The wind changes the ground speed on each leg, so the legs must be timed separately. Outbound, with the tailwind: "+iF(va)+" + "+iF(w)+" = "+iF(go)+" km/h, and the time is "+iF(D)+" / "+iF(go)+" = "+iF(toP)+" h. Returning, against the headwind: "+iF(va)+" - "+iF(w)+" = "+iF(gb)+" km/h, and the time is "+iF(D)+" / "+iF(gb)+" = "+iF(tbP)+" h. Add the leg times: "+iF(toP)+" + "+iF(tbP)+" = "+iF(totP)+" h. The total flight time is <b>"+F3(ans)+" hours</b>. The wind does not cancel out, because the plane spends longer in the headwind leg than in the tailwind leg.",{va:va,w:w,D:D});
-    q.figure=p22VecLanes([{v:va,east:true,t:"way out, plane: "+gF(va)+" km/h"},{v:w,east:true,t:"way out, wind (tailwind): "+gF(w)+" km/h"},{v:va,east:false,t:"way back, plane: "+gF(va)+" km/h"},{v:w,east:true,t:"way back, wind (headwind): "+gF(w)+" km/h"}]);return q;
+    q.figure=vectorLanesSVG([{v:va,east:true,t:"way out, plane: "+gF(va)+" km/h"},{v:w,east:true,t:"way out, wind (tailwind): "+gF(w)+" km/h"},{v:va,east:false,t:"way back, plane: "+gF(va)+" km/h"},{v:w,east:true,t:"way back, wind (headwind): "+gF(w)+" km/h"}]);return q;
 });
 
 /* Prior knowledge flags (Nov 13, 2026): the entries named
@@ -1081,7 +994,7 @@ E("u2-61-netforce-collinear",2,["PH11.6.1"],2,"gen",function(){
     ans, Math.max(0.02*Math.abs(ans),1e-9),
     "Add the forces with signs, east positive. First add the two eastward forces: "+gF(A)+" + "+gF(C)+" = "+iF(s1)+" N. Then include the westward friction: "+iF(s1)+" - "+gF(B)+" = "+iF(net4)+" N. The net force is "+F3(ans)+" N, and a positive sign means the net force points east.",
     {A:A,B:B,C:C});
-    q.figure=p22FBD([{dx:1,dy:0,len:A,t:"pull "+gF(A)+" N",oy:-14},{dx:1,dy:0,len:C,t:"push "+gF(C)+" N",oy:14},{dx:-1,dy:0,len:B,t:"friction "+gF(B)+" N",oy:0}],"sled");return q;
+    q.figure=freeBodySVG([{dx:1,dy:0,len:A,t:"pull "+gF(A)+" N",oy:-14},{dx:1,dy:0,len:C,t:"push "+gF(C)+" N",oy:14},{dx:-1,dy:0,len:B,t:"friction "+gF(B)+" N",oy:0}],"sled");return q;
 });
 
 E("u2-61-resolve-component",2,["PH11.6.1"],2,"gen",function(){
@@ -1140,7 +1053,7 @@ E("u2-61-accel-diagram",2,["PH11.6.1"],2,"gen",function(){
      F3(aonly)+" m/s^2 east"],
     "The net force is found from the diagram by subtracting the westward friction: "+gR(A)+" - "+gF(B)+" = "+iF(Fnet)+" N. Newton's second law then gives the acceleration: "+iF(Fnet)+" / "+gF(m)+" = "+F3(ans)+" m/s^2. The acceleration is "+F3(ans)+" m/s^2 east, in the same direction as the net force.",
     {m:m,A:A,B:B});
-    q.figure=p22FBD([{dx:1,dy:0,len:A,t:"force "+gR(A)+" N"},{dx:-1,dy:0,len:B,t:"friction "+gF(B)+" N"}],"cart "+gF(m)+" kg");return q;
+    q.figure=freeBodySVG([{dx:1,dy:0,len:A,t:"force "+gR(A)+" N"},{dx:-1,dy:0,len:B,t:"friction "+gF(B)+" N"}],"cart "+gF(m)+" kg");return q;
 });
 
 E("u2-61-vector-direction",2,["PH11.6.1"],1,"var",varset([
@@ -1196,7 +1109,7 @@ E("u2-61-evaluate-fbd",2,["PH11.6.1"],2,"var",varset([
        "The friction arrow should also be removed, because rolling objects have no friction",
        "The normal force should be removed, because the wagon is moving"],
       "A free-body diagram shows only forces, which come from interactions such as pulls, surfaces, and gravity. Motion is what forces explain, not an extra force itself. A wagon can even move with zero net force. The motion force arrow should be removed.",{});
-    q.figure=p22FBD([{dx:1,dy:0,t:"pull",oy:-16},{dx:-1,dy:0,t:"friction",oy:16},{dx:0,dy:1,t:"gravity"},{dx:0,dy:-1,t:"normal force"},{dx:1,dy:0,t:"motion force",oy:-34,alt:1}],"wagon");return q;
+    q.figure=freeBodySVG([{dx:1,dy:0,t:"pull",oy:-16},{dx:-1,dy:0,t:"friction",oy:16},{dx:0,dy:1,t:"gravity"},{dx:0,dy:-1,t:"normal force"},{dx:1,dy:0,t:"motion force",oy:-34,alt:1}],"wagon");return q;
   },
   function(){
     var F=64,ang=30;
@@ -1215,7 +1128,7 @@ E("u2-61-evaluate-fbd",2,["PH11.6.1"],2,"var",varset([
        "The crate is accelerating forward, because a push always causes acceleration",
        "The crate must be at rest, because only resting objects have balanced forces"],
       "Acceleration depends on the net force, not on any single force. A push equal in size to friction gives a net force of zero, so the acceleration is zero. The crate could be sliding at constant velocity. The crate is not accelerating.",{});
-    q.figure=p22FBD([{dx:1,dy:0,t:"push"},{dx:-1,dy:0,t:"friction"}],"crate");return q;
+    q.figure=freeBodySVG([{dx:1,dy:0,t:"push"},{dx:-1,dy:0,t:"friction"}],"crate");return q;
   },
   function(){
     var q=mcq("For a book sliding west across a table, a student draws friction pointing west because 'friction goes with the motion on the diagram'. Which judgement is correct?",
@@ -1224,7 +1137,7 @@ E("u2-61-evaluate-fbd",2,["PH11.6.1"],2,"var",varset([
        "The friction arrow is wrong, because friction on a sliding book points down",
        "The diagram needs no friction arrow, because the book is already moving"],
       "Kinetic friction opposes relative sliding at the surface. A book sliding west experiences friction east, working against the slide. The friction arrow is wrong and must point east.",{});
-    q.figure=p22FBD([{dx:-1,dy:0,t:"friction (as drawn)",oy:0}],"book, sliding west");return q;
+    q.figure=freeBodySVG([{dx:-1,dy:0,t:"friction (as drawn)",oy:0}],"book, sliding west");return q;
   },
   function(){
     var q=mcq("A student resolves a 90.0 N force directed at 60 degrees above the horizontal and reports the vertical component as larger than 90.0 N. Which judgement is correct?",
@@ -1644,7 +1557,7 @@ E("u2-63-ft-graph-mc",2,["PH11.6.3"],2,"gen",function(){
       [F3(sfR(rect,3))+" N·s", F3(sfR(F/(2*t),3))+" N·s", F3(sfR(F*t*2,3))+" N·s"],
       "Impulse is the area under a force-time graph. First find the area of the surrounding rectangle: "+gF(F)+" × "+gF(t)+" = "+iF(rect)+" N·s. A triangle covers half of that rectangle: "+iF(rect)+" / 2 = "+F3(ans)+" N·s. The impulse delivered is "+F3(ans)+" N·s.",
       {tri:tri,F:F,t:t});
-    q.figure=p22Plot({series:[{pts:[[0,0],[t*0.5,F],[t,0]],shade:true}],xt:[[0,"0"],[t,gF(t)]],yt:[[F,gF(F)]],xmax:t*1.1,ymax:F*1.2,xl:"time (s)",yl:"force (N)"});return q;
+    q.figure=physicsPlotSVG({series:[{pts:[[0,0],[t*0.5,F],[t,0]],shade:true}],xt:[[0,"0"],[t,gF(t)]],yt:[[F,gF(F)]],xmax:t*1.1,ymax:F*1.2,xl:"time (s)",yl:"force (N)"});return q;
   }
   var ans2=sfR(rect,3);
   var q=mcq("A force-time graph for a tow rope pull is a rectangle: a steady force of "+gF(F)+" N lasting "+gF(t)+" s. What is the impulse delivered by the rope?",
@@ -1652,7 +1565,7 @@ E("u2-63-ft-graph-mc",2,["PH11.6.3"],2,"gen",function(){
     [F3(sfR(rect/2,3))+" N·s", F3(sfR(F/t,3))+" N·s", F3(sfR(F+t,3))+" N·s"],
     "Impulse is the area under a force-time graph, and the area of this rectangle is force times time: "+gF(F)+" × "+gF(t)+" = "+iF(rect)+" N·s. The impulse delivered is "+F3(ans2)+" N·s. There is no halving, because the graph is a rectangle, not a triangle.",
     {tri:tri,F:F,t:t});
-    q.figure=p22Plot({series:[{pts:[[0,F],[t,F]],shade:true}],xt:[[0,"0"],[t,gF(t)]],yt:[[F,gF(F)]],xmax:t*1.1,ymax:F*1.25,xl:"time (s)",yl:"force (N)"});return q;
+    q.figure=physicsPlotSVG({series:[{pts:[[0,F],[t,F]],shade:true}],xt:[[0,"0"],[t,gF(t)]],yt:[[F,gF(F)]],xmax:t*1.1,ymax:F*1.25,xl:"time (s)",yl:"force (N)"});return q;
 });
 
 E("u2-63-impulse-cr",2,["PH11.6.3"],2,"gen",function(){
@@ -2964,21 +2877,21 @@ E("u3-79-hooke-force",3,["PH11.7.9"],2,"gen",function(){
   var ctx=pick(["A spring with a spring constant of","A bungee cord with a spring constant of","A spring scale spring with a spring constant of"]);
   var q=numq(ctx+" "+gR(k)+" N/m is stretched by "+xcm+" cm. How large is the spring force? Give your answer in N.",F,Math.max(0.02*Math.abs(F),1e-9),
   "Hooke's law needs the stretch in metres: "+xcm+" / 100 = "+iF(x)+" m. Then F = k x gives "+gR(k)+" N/m × "+gF(x)+" m = "+F3(F)+" N. The spring force is "+F3(F)+" N, directed back toward the unstretched position.",{k:k,xcm:xcm});
-    q.figure=p22Spring(gF(xcm)+" cm","force = ?");return q;
+    q.figure=springSVG(gF(xcm)+" cm","force = ?",{force:"restoring"});return q;
 });
 
 E("u3-79-spring-constant",3,["PH11.7.9"],2,"gen",function(){
   var F=sfR(rf(10,90),3),x=sfR(rf(0.10,0.45),3),k=sfR(F/x,3);
   var q=numq("A force of "+gF(F)+" N stretches a spring by "+gF(x)+" m from its unstretched length. What is the spring constant of the spring? Give your answer in N/m.",k,Math.max(0.02*Math.abs(k),1e-9),
   "From Hooke's law, k = F / x. "+gF(F)+" N / "+gF(x)+" m = "+F3(k)+" N/m. The spring constant is "+F3(k)+" N/m.",{F:F,x:x});
-    q.figure=p22Spring(gF(x)+" m",gF(F)+" N");return q;
+    q.figure=springSVG(gF(x)+" m",gF(F)+" N");return q;
 });
 
 E("u3-79-stretch",3,["PH11.7.9"],2,"gen",function(){
   var k=sfR(rf(30,150),3),F=sfR(rf(5,45),3),x=sfR(F/k,3);
   var q=numq("A spring with a spring constant of "+gR(k)+" N/m has a force of "+gF(F)+" N applied to it. How far does it stretch from its unstretched length? Give your answer in m.",x,Math.max(0.02*Math.abs(x),1e-9),
   "From Hooke's law, x = F / k. "+gF(F)+" N / "+gR(k)+" N/m = "+F3(x)+" m. The spring stretches "+F3(x)+" m.",{k:k,F:F});
-    q.figure=p22Spring("stretch = ?",gF(F)+" N");return q;
+    q.figure=springSVG("stretch = ?",gF(F)+" N");return q;
 });
 
 E("u3-79-graph-k",3,["PH11.7.9"],2,"gen",function(){
@@ -2988,7 +2901,7 @@ E("u3-79-graph-k",3,["PH11.7.9"],2,"gen",function(){
     F3(k)+" N/m",
     [F3(k/2)+" N/m",F3(2*k)+" N/m",F3(1/k)+" N/m"],
     "The spring constant is the slope of a force-stretch graph: the change in force divided by the change in stretch. The force change is "+gF(F2)+" N - "+gF(F1)+" N = "+F3(dF)+" N and the stretch change is "+gF(x2)+" m - "+gF(x1)+" m = "+F3(dx)+" m. Then "+F3(dF)+" N / "+F3(dx)+" m = "+F3(k)+" N/m. The spring constant is "+F3(k)+" N/m.",{k:k,x1:x1,x2:x2});
-    q.figure=p22Plot({series:[{pts:[[x1,F1],[x2,F2]]}],xt:[[x1,gF(x1)],[x2,gF(x2)]],yt:[[F1,gF(F1)],[F2,gF(F2)]],xmax:x2*1.25,ymax:F2*1.25,xl:"stretch (m)",yl:"force (N)",dots:true});return q;
+    q.figure=physicsPlotSVG({series:[{pts:[[x1,F1],[x2,F2]]}],xt:[[x1,gF(x1)],[x2,gF(x2)]],yt:[[F1,gF(F1)],[F2,gF(F2)]],xmax:x2*1.25,ymax:F2*1.25,xl:"stretch (m)",yl:"force (N)",dots:true});return q;
 });
 
 E("u3-79-spring-mcq",3,["PH11.7.9"],2,"gen",function(){
@@ -2997,7 +2910,7 @@ E("u3-79-spring-mcq",3,["PH11.7.9"],2,"gen",function(){
     F3(F)+" N",
     [F3(k/x)+" N",F3(k+x)+" N",F3(x/k)+" N"],
     "Hooke's law gives the size of the spring force as F = k x. "+gR(k)+" N/m × "+gF(x)+" m = "+F3(F)+" N. The spring force is "+F3(F)+" N.",{k:k,x:x});
-    q.figure=p22Spring(gF(x)+" m","force = ?");return q;
+    q.figure=springSVG(gF(x)+" m","force = ?",{force:"restoring"});return q;
 });
 
 
@@ -3022,7 +2935,7 @@ E("u3-710-accel-magnitude",3,["PH11.7.10"],2,"gen",function(){
   var km=sfR(k/m,4),a=sfR(km*x,3);
   var q=numq("A mass of "+gF(m)+" kg on a horizontal spring with spring constant "+gF(k)+" N/m is displaced "+gF(x)+" m from equilibrium. Use a = (k/m) x to find the size of its acceleration. Give your answer in m/s^2.",a,Math.max(0.02*Math.abs(a),1e-9),
   "For a horizontal spring the size of the acceleration is a = (k/m) x. First "+gF(k)+" N/m / "+gF(m)+" kg = "+iF(km)+" 1/s^2. Then "+iF(km)+" 1/s^2 × "+gF(x)+" m = "+F3(a)+" m/s^2. The acceleration is "+F3(a)+" m/s^2, directed back toward equilibrium.",{k:k,m:m,x:x});
-    q.figure=p22Spring("displacement "+gF(x)+" m",null);return q;
+    q.figure=springSVG("displacement "+gF(x)+" m",null);return q;
 });
 
 E("u3-710-direction",3,["PH11.7.10"],1,"var",varset([
@@ -3105,7 +3018,7 @@ E("u3-710-accel-judgement",3,["PH11.7.10"],2,"gen",function(){
     F3(a)+" m/s^2 to the left",
     [F3(a)+" m/s^2 to the right",F3(k*x)+" m/s^2 to the left",F3(a/2)+" m/s^2 to the left"],
     "The size of the acceleration is a = (k/m) x. First "+gF(k)+" N/m / "+gF(m)+" kg = "+iF(km)+" 1/s^2. Then "+iF(km)+" 1/s^2 × "+gF(x)+" m = "+F3(a)+" m/s^2. The spring pulls the mass back toward equilibrium, so the acceleration is to the left: "+F3(a)+" m/s^2 to the left.",{k:k,m:m,x:x});
-    q.figure=p22Spring("displacement "+gF(x)+" m",null);return q;
+    q.figure=springSVG("displacement "+gF(x)+" m",null);return q;
 });
 
 
@@ -3173,7 +3086,7 @@ E("u3-711-shm-energy-cr",3,["PH11.7.11"],2,"gen",function(){
   var where=branch==="table"?"on a frictionless table":"on a smooth horizontal track";
   var q=numq("A mass oscillates "+where+" on a horizontal spring with spring constant "+gR(k)+" N/m and amplitude "+gF(A)+" m. What is its kinetic energy when it is "+gF(x)+" m from equilibrium? Give your answer in J.",ke,Math.max(0.02*Math.abs(ke),1e-9),
   "The total energy is set by the amplitude, where all the energy is elastic potential energy. Half the spring constant is 0.500 × "+gR(k)+" N/m = "+iF(halfk)+" N/m. The amplitude squared is "+gF(A)+" m × "+gF(A)+" m = "+iF(A2)+" m^2, so the total energy is "+iF(halfk)+" N/m × "+iF(A2)+" m^2 = "+F3(etot)+" J. At the stated displacement, the displacement squared is "+gF(x)+" m × "+gF(x)+" m = "+iF(x2)+" m^2, so the elastic potential energy is "+iF(halfk)+" N/m × "+iF(x2)+" m^2 = "+F3(es)+" J. The rest is kinetic: "+F3(etot)+" J - "+F3(es)+" J = "+F3(ke)+" J. The kinetic energy is "+F3(ke)+" J.",{k:k,A:A,x:x});
-  q.figure=p22Spring("displacement "+gF(x)+" m",null);return q;
+  q.figure=springSVG("displacement "+gF(x)+" m",null);return q;
 });
 
 E("u3-711-elastic-pe",3,["PH11.7.11"],2,"gen",function(){
@@ -3181,7 +3094,7 @@ E("u3-711-elastic-pe",3,["PH11.7.11"],2,"gen",function(){
   var halfk=sfR(0.5*k,4),x2=sfR(x*x,4),es=sfR(halfk*x2,3);
   var q=numq("A spring with spring constant "+gR(k)+" N/m is stretched by "+gF(x)+" m. What is the elastic potential energy stored in the spring? Give your answer in J.",es,Math.max(0.02*Math.abs(es),1e-9),
   "Elastic potential energy is Es = 1/2 k x^2. Half the spring constant is 0.500 × "+gR(k)+" N/m = "+iF(halfk)+" N/m. The stretch squared is "+gF(x)+" m × "+gF(x)+" m = "+iF(x2)+" m^2. Then "+iF(halfk)+" N/m × "+iF(x2)+" m^2 = "+F3(es)+" J. The elastic potential energy is "+F3(es)+" J.",{k:k,x:x});
-  q.figure=p22Spring(gF(x)+" m",null);return q;
+  q.figure=springSVG(gF(x)+" m",null);return q;
 });
 
 E("u3-711-total-energy",3,["PH11.7.11"],2,"gen",function(){
@@ -3189,7 +3102,7 @@ E("u3-711-total-energy",3,["PH11.7.11"],2,"gen",function(){
   var halfk=sfR(0.5*k,4),A2=sfR(A*A,4),etot=sfR(halfk*A2,3);
   var q=numq("A mass oscillates on a horizontal spring with spring constant "+gR(k)+" N/m and amplitude "+gF(A)+" m. What is the total mechanical energy of the system? Give your answer in J.",etot,Math.max(0.02*Math.abs(etot),1e-9),
   "At the amplitude the mass is momentarily at rest, so all the energy is elastic potential energy and that amount is the total. Half the spring constant is 0.500 × "+gR(k)+" N/m = "+iF(halfk)+" N/m. The amplitude squared is "+gF(A)+" m × "+gF(A)+" m = "+iF(A2)+" m^2. Then "+iF(halfk)+" N/m × "+iF(A2)+" m^2 = "+F3(etot)+" J. The total mechanical energy is "+F3(etot)+" J.",{k:k,A:A});
-  q.figure=p22Spring("amplitude "+gF(A)+" m",null);return q;
+  q.figure=springSVG("amplitude "+gF(A)+" m",null);return q;
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. The same SHM energy account carried one step further, from the kinetic energy to the speed.
@@ -3201,7 +3114,7 @@ E("u3-711-speed-at-x",3,["PH11.7.11"],2,"gen",function(){
   var twoKe=sfR(2*ke,4),v2=sfR(twoKe/m,4),v=sfR(Math.sqrt(v2),3);
   var q=numq("A "+gF(m)+" kg mass oscillates on a horizontal spring with spring constant "+gR(k)+" N/m and amplitude "+gF(A)+" m. What is its speed when it is "+gF(x)+" m from equilibrium? Give your answer in m/s.",v,Math.max(0.02*Math.abs(v),1e-9),
   "Find the kinetic energy at that displacement first. Half the spring constant is 0.500 × "+gR(k)+" N/m = "+iF(halfk)+" N/m. The total energy, from the amplitude, is "+iF(halfk)+" N/m × "+iF(A2)+" m^2 = "+F3(etot)+" J, using the amplitude squared, "+iF(A2)+" m^2. The elastic potential energy at the displacement is "+iF(halfk)+" N/m × "+iF(x2)+" m^2 = "+F3(es)+" J, using the displacement squared, "+iF(x2)+" m^2. The kinetic energy is "+F3(etot)+" J - "+F3(es)+" J = "+F3(ke)+" J. Twice the kinetic energy is 2 × "+F3(ke)+" J = "+iF(twoKe)+" J. Then "+iF(twoKe)+" J / "+gF(m)+" kg = "+iF(v2)+" m^2/s^2. The speed is the square root of "+iF(v2)+" m^2/s^2, which is "+F3(v)+" m/s.",{m:m,k:k,A:A,x:x});
-  q.figure=p22Spring("displacement "+gF(x)+" m",null);return q;
+  q.figure=springSVG("displacement "+gF(x)+" m",null);return q;
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. All of the amplitude energy is kinetic at equilibrium: one half k A squared set equal to one half m v squared.
@@ -3212,7 +3125,7 @@ E("u3-711-speed-equilibrium",3,["PH11.7.11"],2,"gen",function(){
   var twoE=sfR(2*etot,4),v2=sfR(twoE/m,4),v=sfR(Math.sqrt(v2),3);
   var q=numq("A "+gF(m)+" kg mass oscillates on a horizontal spring with spring constant "+gR(k)+" N/m and amplitude "+gF(A)+" m. What is its speed as it passes through equilibrium? Give your answer in m/s.",v,Math.max(0.02*Math.abs(v),1e-9),
   "At equilibrium the elastic potential energy is zero, so all the total energy is kinetic there. Half the spring constant is 0.500 × "+gR(k)+" N/m = "+iF(halfk)+" N/m. The amplitude squared is "+gF(A)+" m × "+gF(A)+" m = "+iF(A2)+" m^2, so the total energy is "+iF(halfk)+" N/m × "+iF(A2)+" m^2 = "+F3(etot)+" J. Twice the total energy is 2 × "+F3(etot)+" J = "+iF(twoE)+" J. Then "+iF(twoE)+" J / "+gF(m)+" kg = "+iF(v2)+" m^2/s^2. The speed is the square root of "+iF(v2)+" m^2/s^2, which is "+F3(v)+" m/s.",{m:m,k:k,A:A});
-  q.figure=p22Spring("amplitude "+gF(A)+" m",null);return q;
+  q.figure=springSVG("amplitude "+gF(A)+" m",null);return q;
 });
 
 
@@ -5151,7 +5064,7 @@ E("br-b2-slope-meaning",5,["B.2"],1,"gen",function(){
     "The object was moving faster",
     ["The object travelled a shorter distance","The object started earlier","The object was slowing down"],
     "On a distance-time graph, the slope is the distance covered per second, which is the speed. A steeper slope means more distance is covered each second, so <b>the object was moving faster</b>. The gently rising line, with the smaller slope, is the slower trip.",{p:p,q:q});
-    q.figure=p22Plot({series:[{pts:[[0,0],[1,q._p.p]]},{pts:[[0,0],[1,q._p.q]]}],xt:[],yt:[],xmax:1.2,ymax:q._p.p*1.3,xl:"time",yl:"distance",labels:[{x:1.02,y:q._p.p,t:"slope "+gF(q._p.p)+" m/s",anchor:"start"},{x:1.02,y:q._p.q,t:"slope "+gF(q._p.q)+" m/s",anchor:"start"}]});return q;
+    q.figure=physicsPlotSVG({series:[{pts:[[0,0],[1,q._p.p]]},{pts:[[0,0],[1,q._p.q]]}],xt:[],yt:[],xmax:1.2,ymax:q._p.p*1.3,xl:"time",yl:"distance",labels:[{x:1.02,y:q._p.p,t:"slope "+gF(q._p.p)+" m/s",anchor:"start"},{x:1.02,y:q._p.q,t:"slope "+gF(q._p.q)+" m/s",anchor:"start"}]});return q;
 });
 
 E("br-b2-graph-velocity",5,["B.2"],2,"gen",function(){
@@ -5161,7 +5074,7 @@ E("br-b2-graph-velocity",5,["B.2"],2,"gen",function(){
   var q=numq("A distance-time graph for "+ctx+" is a straight line from a distance of "+gF(x1)+" m at time zero to a distance of "+gF(x2)+" m at "+gF(t)+" s. Calculate the speed shown by the graph. Give your answer in m/s.",
     ans,Math.max(0.02*Math.abs(ans),0.05),
     "On a distance-time graph, the speed is the slope, the change in distance divided by the time. The change in distance: "+iF(x2)+" - "+iF(x1)+" = "+iF(disp)+" m. Divide by the time: "+iF(disp)+" / "+iF(t)+" = "+iF(v)+" m/s. The speed is <b>"+F3(ans)+" m/s</b>.",{v:v,t:t,x1:x1});
-    q.figure=p22Plot({series:[{pts:[[0,x1],[t,x2]]}],xt:[[0,"0"],[t,gF(t)]],yt:[[x1,gF(x1)],[x2,gF(x2)]],xmax:t*1.08,ymax:x2*1.15,xl:"time (s)",yl:"distance (m)",dots:true});return q;
+    q.figure=physicsPlotSVG({series:[{pts:[[0,x1],[t,x2]]}],xt:[[0,"0"],[t,gF(t)]],yt:[[x1,gF(x1)],[x2,gF(x2)]],xmax:t*1.08,ymax:x2*1.15,xl:"time (s)",yl:"distance (m)",dots:true});return q;
 });
 
 E("br-b2-motion-description",5,["B.2"],1,"var",varset([

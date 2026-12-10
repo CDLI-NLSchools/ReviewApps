@@ -1008,7 +1008,7 @@ E("u3-75-delta-h-numeric",3,["7.5"],2,"gen",function(){
   var q=numq("The total enthalpy of the reactants of a chemical system is "+Hreact+" kJ and the total enthalpy of the products is "+Hprod+" kJ. Calculate \u0394H for the reaction. Give your answer in kJ.",
     ans,1,
     "\u0394H = H(products) - H(reactants) = "+Hprod+" kJ - "+Hreact+" kJ = "+(d>0?"+":"")+d+" kJ. So \u0394H = <b>"+(d>0?"+":"")+d+" kJ</b>"+(d<0?", and the reaction is exothermic.":", and the reaction is endothermic."),{});
-  q.figure=c32peSVG(Hreact,Math.max(Hreact,Hprod)+55,Hprod,{r:"Reactants: "+Hreact+" kJ",p:"Products: "+Hprod+" kJ"});
+  q.figure=potentialEnergySVG(Hreact,Math.max(Hreact,Hprod)+55,Hprod,{r:"Reactants: "+Hreact+" kJ",p:"Products: "+Hprod+" kJ"});
   return q;
 });
 
@@ -1168,7 +1168,7 @@ E("u3-76-diagram-language",3,["7.6"],2,"gen",function(){
        "Both store the same energy, because energy cannot be stored in bonds",
        "The diagram shows kinetic energy, not potential energy"],
       "The vertical gap between reactants and products is the energy stored difference. "+(exo?"Products lower means less energy stored in the products, and the difference left the system.":"Products higher means more energy stored in the products, taken in from the surroundings."),{aspect:aspect});
-    q.figure=c32peSVG(0,Math.max(0,shift)+55,shift,{r:"Reactants",p:"Products"});
+    q.figure=potentialEnergySVG(0,Math.max(0,shift)+55,shift,{r:"Reactants",p:"Products"});
     return q;
   }
   if(aspect==="barrier"){
@@ -1179,7 +1179,7 @@ E("u3-76-diagram-language",3,["7.6"],2,"gen",function(){
        "The heat released to the surroundings",
        "The energy stored in the products"],
       "The barrier is measured from the reactant level to the peak: "+peak+" kJ - "+R+" kJ. It represents the activation energy. The enthalpy change is the separate gap between reactants and products.",{aspect:aspect});
-    q.figure=c32peSVG(R,peak,P,{r:"Reactants: "+R+" kJ",k:"Barrier top: "+peak+" kJ",p:"Products: "+P+" kJ"});
+    q.figure=potentialEnergySVG(R,peak,P,{r:"Reactants: "+R+" kJ",k:"Barrier top: "+peak+" kJ",p:"Products: "+P+" kJ"});
     return q;
   }
   var q=mcq("On an enthalpy diagram, the reactants sit at "+R+" kJ and the products at "+P+" kJ. The reaction is",
@@ -1188,7 +1188,7 @@ E("u3-76-diagram-language",3,["7.6"],2,"gen",function(){
      exo?"Exothermic, with \u0394H = +"+Math.abs(shift)+" kJ":"Endothermic, with \u0394H = -"+Math.abs(shift)+" kJ",
      "Thermoneutral, with \u0394H = 0"],
     "\u0394H = H(products) - H(reactants) = "+P+" kJ - "+R+" kJ = "+(shift>0?"+":"")+shift+" kJ. The sign decides the classification: <b>"+(exo?"Exothermic":"Endothermic")+"</b>.",{aspect:aspect});
-  q.figure=c32peSVG(R,Math.max(R,P)+55,P,{r:"Reactants: "+R+" kJ",p:"Products: "+P+" kJ"});
+  q.figure=potentialEnergySVG(R,Math.max(R,P)+55,P,{r:"Reactants: "+R+" kJ",p:"Products: "+P+" kJ"});
   return q;
 });
 
@@ -1211,7 +1211,7 @@ E("u3-76-diagram-parts",3,["7.6"],1,"var",varset([
       ],
       "The peak of a potential energy profile marks the transition state (activated complex), where old bonds are partially broken and new bonds are partially formed. Therefore, <b>"+key+"</b>.",
       {variant:1,R:R,peak:peak,Pr:Pr});
-    q.figure=c32peSVG(R,peak,Pr,{r:"Reactants",p:"Products"});
+    q.figure=potentialEnergySVG(R,peak,Pr,{r:"Reactants",p:"Products"});
     return q;
   },
   function(){
@@ -1226,7 +1226,7 @@ E("u3-76-diagram-parts",3,["7.6"],1,"var",varset([
       ],
       "The vertical climb from the reactants to the transition-state peak is the energy barrier reactants must overcome, known as the forward activation energy. Therefore, <b>"+key+"</b>.",
       {variant:2,R:R,peak:peak,Pr:Pr});
-    q.figure=c32peSVG(R,peak,Pr,{r:"Reactants",p:"Products"});
+    q.figure=potentialEnergySVG(R,peak,Pr,{r:"Reactants",p:"Products"});
     return q;
   },
   function(){
@@ -1241,7 +1241,7 @@ E("u3-76-diagram-parts",3,["7.6"],1,"var",varset([
       ],
       "Enthalpy change depends only on the initial and final states (ΔH = H(products) − H(reactants)), shown by the vertical gap between the two horizontal plateaus. Therefore, <b>"+key+"</b>.",
       {variant:3,R:R,peak:peak,Pr:Pr});
-    q.figure=c32peSVG(R,peak,Pr,{r:"Reactants",k:"Activated complex",p:"Products"});
+    q.figure=potentialEnergySVG(R,peak,Pr,{r:"Reactants",k:"Activated complex",p:"Products"});
     return q;
   },
   function(){
@@ -1256,7 +1256,7 @@ E("u3-76-diagram-parts",3,["7.6"],1,"var",varset([
       ],
       "A potential energy diagram plots potential energy along the reaction coordinate from initial reactants on the left plateau to final products on the right plateau. Therefore, <b>"+key+"</b>.",
       {variant:4,R:R,peak:peak,Pr:Pr});
-    q.figure=c32peSVG(R,peak,Pr,{k:"Peak"});
+    q.figure=potentialEnergySVG(R,peak,Pr,{k:"Peak"});
     return q;
   }
 ]));
@@ -1298,7 +1298,7 @@ E("u3-76-diagram-dh",3,["7.6"],2,"gen",function(){
     key,ds,
     "Subtract the reactant enthalpy from the product enthalpy: ΔH = H(products) − H(reactants) = "+Pr+" kJ − "+R+" kJ = "+dhStr+" kJ/mol. Because ΔH is "+(dh<0?"negative (products lie lower than reactants)":"positive (products lie higher than reactants)")+", the reaction is "+verdict+". Therefore, <b>"+key+"</b>.",
     {R:R,peak:peak,Pr:Pr,dh:dh,isExo:isExo});
-  q.figure=c32peSVG(R,peak,Pr,{r:R+" kJ",k:peak+" kJ",p:Pr+" kJ"});
+  q.figure=potentialEnergySVG(R,peak,Pr,{r:R+" kJ",k:peak+" kJ",p:Pr+" kJ"});
   return q;
 });
 
@@ -1320,7 +1320,7 @@ E("u3-76-diagram-select",3,["7.6"],2,"var",varset([
       ],
       "The product plateau (20 kJ) sits well below the reactant plateau (80 kJ), showing heat is released (exothermic), while the peak (195 kJ) rises far above the reactants, indicating a large activation barrier. Therefore, the diagram shows <b>"+key+"</b>.",
       {variant:1,R:R,peak:peak,Pr:Pr});
-    q.figure=c32peSVG(R,peak,Pr,{r:"Reactants (80 kJ)",k:"Peak (195 kJ)",p:"Products (20 kJ)"});
+    q.figure=potentialEnergySVG(R,peak,Pr,{r:"Reactants (80 kJ)",k:"Peak (195 kJ)",p:"Products (20 kJ)"});
     return q;
   },
   function(){
@@ -1339,7 +1339,7 @@ E("u3-76-diagram-select",3,["7.6"],2,"var",varset([
       ],
       "The product plateau (85 kJ) sits above the reactant plateau (70 kJ), showing net heat absorption (endothermic), and the peak (105 kJ) sits only 35 kJ above the reactants, giving a relatively small activation barrier. Therefore, the diagram shows <b>"+key+"</b>.",
       {variant:2,R:R,peak:peak,Pr:Pr});
-    q.figure=c32peSVG(R,peak,Pr,{r:"Reactants (70 kJ)",k:"Peak (105 kJ)",p:"Products (85 kJ)"});
+    q.figure=potentialEnergySVG(R,peak,Pr,{r:"Reactants (70 kJ)",k:"Peak (105 kJ)",p:"Products (85 kJ)"});
     return q;
   },
   function(){
@@ -1354,7 +1354,7 @@ E("u3-76-diagram-select",3,["7.6"],2,"var",varset([
       ],
       "The products (35 kJ) lie just 20 kJ below the reactants (55 kJ) for a small exothermic ΔH, and the peak (80 kJ) rises only 25 kJ above the reactants for a small activation barrier. Therefore, the diagram shows <b>"+key+"</b>.",
       {variant:3,R:R,peak:peak,Pr:Pr});
-    q.figure=c32peSVG(R,peak,Pr,{r:"Reactants (55 kJ)",k:"Peak (80 kJ)",p:"Products (35 kJ)"});
+    q.figure=potentialEnergySVG(R,peak,Pr,{r:"Reactants (55 kJ)",k:"Peak (80 kJ)",p:"Products (35 kJ)"});
     return q;
   }
 ]));

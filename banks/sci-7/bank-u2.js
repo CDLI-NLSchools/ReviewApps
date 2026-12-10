@@ -412,7 +412,7 @@ E("s7-u2-plateau-read", 2, ["SC7.4.4"], 2, "var", varset([
        "Nowhere; the kinetic energy is used up by the changes of state"],
       "Temperature measures average kinetic energy, so kinetic energy rises exactly where the temperature rises: the three sloping sections. Along the flat sections (the plateaus at 0 °C and 100 °C) the temperature, and so the average kinetic energy, holds steady while the added energy breaks attractions between particles instead.",
       {});
-    q.figure = s7HeatingCurveSVG(0, 100, 30, 120);
+    q.figure = heatingCurveSVG(0, 100, 30, 120);
     return q;
   },
   function () {
@@ -423,7 +423,7 @@ E("s7-u2-plateau-read", 2, ["SC7.4.4"], 2, "var", varset([
        "The water is cooling down between bursts of heating, then warming up again afterward"],
       "A plateau means energy is being added but the temperature is not rising: the energy is being used to break attractions between particles as the state changes. Melting happens at 0 °C and boiling at 100 °C for water.",
       {});
-    q.figure = s7HeatingCurveSVG(0, 100, 30, 120);
+    q.figure = heatingCurveSVG(0, 100, 30, 120);
     return q;
   }
 ]), ["Find the flat sections first; they are the plateaus.", "Where the line climbs, kinetic energy climbs; where it is flat, the state is changing."]);
@@ -457,7 +457,7 @@ E("s7-u2-cr-plateau", 2, ["SC7.4.4"], 2, "var", varset([
       ["melts at 40", "boils at 140", "energy breaks attractions between particles"],
       "<b>Model answer:</b> (a) The first plateau is at 40 °C, so the substance melts at 40 °C; the second plateau is at 140 °C, so it boils at 140 °C. (b) During a change of state, the added energy is used to break the attractions between particles, pulling them out of their solid arrangement (melting) or free of the liquid altogether (boiling). None of the energy goes into speeding the particles up, so their average kinetic energy, and therefore the temperature, stays the same until the change is finished.<br><br><b>Marking points:</b> 1 mark for both plateau temperatures read correctly from the graph (40 °C and 140 °C); 1 mark for energy breaking attractions during a change of state; 1 mark for linking steady temperature to unchanged average kinetic energy.",
       {});
-    q.figure = s7HeatingCurveSVG(40, 140, 30, 160);
+    q.figure = heatingCurveSVG(40, 140, 30, 160);
     return q;
   }
 ]), ["Read the two plateau heights off the temperature axis first.", "Then explain the plateaus: energy breaks attractions, so particle speed and temperature hold steady."]);
@@ -1203,7 +1203,7 @@ E("s7-u2-graph-choice", 2, ["SC7.6.5"], 2, "gen", function () {
      "It melts at " + c.melt + " °C and boils at " + (c.boil + 20) + " °C"],
     "Changes of state happen along the plateaus, where the temperature holds steady. The first plateau sits at " + c.melt + " °C, so that is the melting temperature; the second sits at " + c.boil + " °C, the boiling temperature. Only water melts at 0 °C and boils at 100 °C; every substance has its own pair of values.",
     {});
-  q.figure = s7HeatingCurveSVG(c.melt, c.boil, 30, c.yMax);
+  q.figure = heatingCurveSVG(c.melt, c.boil, 30, c.yMax);
   return q;
 }, ["Find the two flat sections and read their heights off the temperature axis.", "First plateau is melting, second is boiling; only water is 0 and 100."]);
 

@@ -326,7 +326,7 @@ function s6dtGraph(segs, title) {
   var t = 0;
   segs.forEach(function (s) { t += s.dur; pts.push([t, s.to]); });
   var yMax = Math.max.apply(null, pts.map(function (p) { return p[1]; })) + 10;
-  return s6GraphSVG({ xMax: t, yMax: yMax, xStep: s6niceStep(t), yStep: s6niceStep(yMax), xLab: "time (s)", yLab: "position (m)", lines: [{ pts: pts, col: S6_INK }] });
+  return dataGraphSVG({ xMax: t, yMax: yMax, xStep: graphNiceStep(t), yStep: graphNiceStep(yMax), xLab: "time (s)", yLab: "position (m)", lines: [{ pts: pts, col: S6_INK }] });
 }
 E("sci-u3-dt-read", 3, ["SC10.8.9"], 2, "gen", function () {
   var segs = [
@@ -362,7 +362,7 @@ E("sci-u3-dt-match", 3, ["SC10.8.9"], 2, "gen", function () {
     { pts: [[0, 0], [10, 15]], col: S6_ACC, label: "Q", labelPt: [9, 11] },
     { pts: [[0, 30], [10, 30]], col: S6_ALT, label: "R", labelPt: [9, 33] }
   ];
-  var fig = s6GraphSVG({ xMax: 10, yMax: 50, xStep: 2, yStep: 10, xLab: "time (s)", yLab: "position (m)", lines: lines });
+  var fig = dataGraphSVG({ xMax: 10, yMax: 50, xStep: 2, yStep: 10, xLab: "time (s)", yLab: "position (m)", lines: lines });
   var mode = s6pick(["fastest", "still", "startahead"]);
   var q;
   if (mode === "fastest") {
@@ -393,7 +393,7 @@ E("sci-u3-dt-slope", 3, ["SC10.8.9"], 1, "gen", function () {
   var t2 = t1 + s6pick([8, 10, 12]);
   var d1 = v * t1, d2 = v * t2;
   var pts = [[0, 0], [t1, d1], [t2, d2]];
-  var fig = s6GraphSVG({ xMax: t2 + 2, yMax: d2 + 10, xStep: s6niceStep(t2 + 2), yStep: s6niceStep(d2 + 10), xLab: "time (s)", yLab: "position (m)", lines: [{ pts: pts, col: S6_INK }], dots: pts });
+  var fig = dataGraphSVG({ xMax: t2 + 2, yMax: d2 + 10, xStep: graphNiceStep(t2 + 2), yStep: graphNiceStep(d2 + 10), xLab: "time (s)", yLab: "position (m)", lines: [{ pts: pts, col: S6_INK }], dots: pts });
   var key = s6sf(v, 2);
   var q = mcq("A student's steady walk is graphed. Calculate the student's velocity from the slope between the marked points (" + t1 + " s, " + d1 + " m) and (" + t2 + " s, " + d2 + " m).",
     key + " m/s", [s6sf(1 / v, 2) + " m/s", s6sf(d2 / t2 === v ? v * 2 : d2 / t2, 2) + " m/s", s6sf(d2 - d1, 2) + " m/s"],
@@ -524,7 +524,7 @@ E("sci-u3-dt-instant", 3, ["SC10.8.10"], 2, "gen", function () {
   var tx1 = Math.max(0, t0 - 2.5), tx2 = Math.min(T, t0 + 2.5);
   var ty1 = d0 + slope * (tx1 - t0), ty2 = d0 + slope * (tx2 - t0);
   var yM = Math.ceil(dmax) + 4;
-  var fig = s6GraphSVG({ xMax: T, yMax: yM, xStep: 2, yStep: s6niceStep(yM), xLab: "time (s)", yLab: "position (m)",
+  var fig = dataGraphSVG({ xMax: T, yMax: yM, xStep: 2, yStep: graphNiceStep(yM), xLab: "time (s)", yLab: "position (m)",
     lines: [
       { fn: function (x) { return 0.5 * a * x * x; }, col: S6_INK },
       { pts: [[tx1, ty1], [tx2, ty2]], col: S6_ALT }
@@ -555,7 +555,7 @@ function s6vtGraph(segs, yMax, title) {
   var t = 0;
   segs.forEach(function (s) { t += s.dur; pts.push([t, s.to]); });
   var ym = yMax || 8;
-  return s6GraphSVG({ xMax: t, yMax: ym, xStep: s6niceStep(t), yStep: s6niceStep(ym), xLab: "time (s)", yLab: "velocity (m/s)", lines: [{ pts: pts, col: S6_INK }] });
+  return dataGraphSVG({ xMax: t, yMax: ym, xStep: graphNiceStep(t), yStep: graphNiceStep(ym), xLab: "time (s)", yLab: "velocity (m/s)", lines: [{ pts: pts, col: S6_INK }] });
 }
 E("sci-u3-vt-read", 3, ["SC10.8.11"], 2, "gen", function () {
   var fig = s6vtGraph(s6vtBase());

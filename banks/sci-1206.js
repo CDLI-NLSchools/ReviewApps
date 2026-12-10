@@ -68,40 +68,7 @@ function s6numDist(key, cands, suffix) {
 
 var S6_INK = "#17352a", S6_ACC = "#2e7d4f", S6_ALT = "#b3541e", S6_GRID = "#c8d8ce", S6_BLUE = "#2456a6", S6_RED = "#c0392b";
 
-/* Generic line graph: cfg {xMax, yMax, xStep, yStep, xLab, yLab,
-   lines: [{pts:[[x,y],...]} or {fn:fn, n:samples}], each with col and
-   optional dash; dots: [[x,y],...] markers; title}. Axis values are
-   formatted compactly. */
-function s6GraphSVG(cfg) {
-  var W = 430, H = 300, L = 56, B = 40, T = 16, R = 14;
-  var iw = W - L - R, ih = H - T - B;
-  function X(x) { return L + iw * x / cfg.xMax; }
-  function Y(y) { return T + ih - ih * y / cfg.yMax; }
-  var out = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="430" height="300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Generated graph">';
-  for (var gx = 0; gx <= cfg.xMax + 1e-9; gx += cfg.xStep) {
-    out += '<line x1="' + s6f1(X(gx)) + '" y1="' + T + '" x2="' + s6f1(X(gx)) + '" y2="' + (T + ih) + '" stroke="' + S6_GRID + '" stroke-width="1"/>';
-    out += figText(X(gx),T + ih + 14,String(Math.round(gx * 100) / 100),11,false);
-  }
-  for (var gy = 0; gy <= cfg.yMax + 1e-9; gy += cfg.yStep) {
-    out += '<line x1="' + L + '" y1="' + s6f1(Y(gy)) + '" x2="' + (L + iw) + '" y2="' + s6f1(Y(gy)) + '" stroke="' + S6_GRID + '" stroke-width="1"/>';
-    out += figText(L - 7,Y(gy),String(Math.round(gy * 100) / 100),11,false,"end");
-  }
-  out += '<line x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + (T + ih) + '" stroke="' + S6_INK + '" stroke-width="1.8"/>';
-  out += '<line x1="' + L + '" y1="' + (T + ih) + '" x2="' + (L + iw) + '" y2="' + (T + ih) + '" stroke="' + S6_INK + '" stroke-width="1.8"/>';
-  out += figText(L + iw / 2,H - 4,cfg.xLab,12.5,true);
-  out += '<text x="15" y="' + (T + ih / 2) + '" font-size="12.5" font-weight="bold" fill="' + S6_INK + '" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 15 ' + (T + ih / 2) + ')">' + cfg.yLab + "</text>";
-  (cfg.lines || []).forEach(function (ln) {
-    var pts = ln.pts;
-    if (ln.fn) { pts = []; for (var i = 0; i <= (ln.n || 40); i++) { var x = cfg.xMax * i / (ln.n || 40); pts.push([x, ln.fn(x)]); } }
-    var d = pts.map(function (p, i) { return (i ? "L" : "M") + s6f1(X(p[0])) + "," + s6f1(Y(p[1])); }).join(" ");
-    out += '<path d="' + d + '" fill="none" stroke="' + (ln.col || S6_ACC) + '" stroke-width="2.4"' + (ln.dash ? ' stroke-dasharray="6 4"' : "") + "/>";
-    if (ln.label) { var lp = ln.labelPt || pts[pts.length - 1]; out += figText(X(lp[0]) - 4,Y(lp[1]) - 10,ln.label,13,true,"end",{fill:ln.col || S6_ACC}); }
-  });
-  (cfg.dots || []).forEach(function (p) {
-    out += '<circle cx="' + s6f1(X(p[0])) + '" cy="' + s6f1(Y(p[1])) + '" r="3.6" fill="' + S6_INK + '"/>';
-  });
-  return out + "</svg>";
-}
+/* Stage 3 (Dec 10, 2026): the data graph is dataGraphSVG moved to the shell, snippets/figscience.js.txt. */
 
 /* A single front segment with its standard symbols. kind: "cold"
    (triangles), "warm" (semicircles), "stationary" (both, opposite
@@ -287,12 +254,6 @@ function s6WxSeries() {
   return { arc: arc, days: days, lines: lines };
 }
 
-/* A readable axis step for a graph range: about five to seven ticks. */
-function s6niceStep(max) {
-  var cands = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000];
-  for (var i = 0; i < cands.length; i++) if (cands[i] >= max / 6) return cands[i];
-  return 1000;
-}
 /* Pick the first n distinct strings from a candidate list, excluding the key. */
 function s6dis(key, cands, n) {
   var out = [];
@@ -3645,7 +3606,7 @@ E("sci-u2-rates-curve", 2, ["SC10.8.6"], 2, "gen", function () {
     var kk = s.k;
     return { fn: function (x) { return 60 * (1 - Math.exp(-kk * x / 40)); }, col: [S6_INK, S6_ACC, S6_ALT, S6_BLUE][i], label: L[i], labelPt: [38, 60 * (1 - Math.exp(-kk * 38 / 40)) + 3] };
   });
-  var fig = s6GraphSVG({ xMax: 40, yMax: 70, xStep: 10, yStep: 10, xLab: "time (s)", yLab: "gas produced (mL)", lines: lines });
+  var fig = dataGraphSVG({ xMax: 40, yMax: 70, xStep: 10, yStep: 10, xLab: "time (s)", yLab: "gas produced (mL)", lines: lines });
   var mode = s6pick(["fastest", "conditions", "plateau"]);
   var fastestLetter = L[0], slowestLetter = L[3];
   var q;
@@ -4765,7 +4726,7 @@ function s6dtGraph(segs, title) {
   var t = 0;
   segs.forEach(function (s) { t += s.dur; pts.push([t, s.to]); });
   var yMax = Math.max.apply(null, pts.map(function (p) { return p[1]; })) + 10;
-  return s6GraphSVG({ xMax: t, yMax: yMax, xStep: s6niceStep(t), yStep: s6niceStep(yMax), xLab: "time (s)", yLab: "position (m)", lines: [{ pts: pts, col: S6_INK }] });
+  return dataGraphSVG({ xMax: t, yMax: yMax, xStep: graphNiceStep(t), yStep: graphNiceStep(yMax), xLab: "time (s)", yLab: "position (m)", lines: [{ pts: pts, col: S6_INK }] });
 }
 E("sci-u3-dt-read", 3, ["SC10.8.9"], 2, "gen", function () {
   var segs = [
@@ -4801,7 +4762,7 @@ E("sci-u3-dt-match", 3, ["SC10.8.9"], 2, "gen", function () {
     { pts: [[0, 0], [10, 15]], col: S6_ACC, label: "Q", labelPt: [9, 11] },
     { pts: [[0, 30], [10, 30]], col: S6_ALT, label: "R", labelPt: [9, 33] }
   ];
-  var fig = s6GraphSVG({ xMax: 10, yMax: 50, xStep: 2, yStep: 10, xLab: "time (s)", yLab: "position (m)", lines: lines });
+  var fig = dataGraphSVG({ xMax: 10, yMax: 50, xStep: 2, yStep: 10, xLab: "time (s)", yLab: "position (m)", lines: lines });
   var mode = s6pick(["fastest", "still", "startahead"]);
   var q;
   if (mode === "fastest") {
@@ -4832,7 +4793,7 @@ E("sci-u3-dt-slope", 3, ["SC10.8.9"], 1, "gen", function () {
   var t2 = t1 + s6pick([8, 10, 12]);
   var d1 = v * t1, d2 = v * t2;
   var pts = [[0, 0], [t1, d1], [t2, d2]];
-  var fig = s6GraphSVG({ xMax: t2 + 2, yMax: d2 + 10, xStep: s6niceStep(t2 + 2), yStep: s6niceStep(d2 + 10), xLab: "time (s)", yLab: "position (m)", lines: [{ pts: pts, col: S6_INK }], dots: pts });
+  var fig = dataGraphSVG({ xMax: t2 + 2, yMax: d2 + 10, xStep: graphNiceStep(t2 + 2), yStep: graphNiceStep(d2 + 10), xLab: "time (s)", yLab: "position (m)", lines: [{ pts: pts, col: S6_INK }], dots: pts });
   var key = s6sf(v, 2);
   var q = mcq("A student's steady walk is graphed. Calculate the student's velocity from the slope between the marked points (" + t1 + " s, " + d1 + " m) and (" + t2 + " s, " + d2 + " m).",
     key + " m/s", [s6sf(1 / v, 2) + " m/s", s6sf(d2 / t2 === v ? v * 2 : d2 / t2, 2) + " m/s", s6sf(d2 - d1, 2) + " m/s"],
@@ -4963,7 +4924,7 @@ E("sci-u3-dt-instant", 3, ["SC10.8.10"], 2, "gen", function () {
   var tx1 = Math.max(0, t0 - 2.5), tx2 = Math.min(T, t0 + 2.5);
   var ty1 = d0 + slope * (tx1 - t0), ty2 = d0 + slope * (tx2 - t0);
   var yM = Math.ceil(dmax) + 4;
-  var fig = s6GraphSVG({ xMax: T, yMax: yM, xStep: 2, yStep: s6niceStep(yM), xLab: "time (s)", yLab: "position (m)",
+  var fig = dataGraphSVG({ xMax: T, yMax: yM, xStep: 2, yStep: graphNiceStep(yM), xLab: "time (s)", yLab: "position (m)",
     lines: [
       { fn: function (x) { return 0.5 * a * x * x; }, col: S6_INK },
       { pts: [[tx1, ty1], [tx2, ty2]], col: S6_ALT }
@@ -4994,7 +4955,7 @@ function s6vtGraph(segs, yMax, title) {
   var t = 0;
   segs.forEach(function (s) { t += s.dur; pts.push([t, s.to]); });
   var ym = yMax || 8;
-  return s6GraphSVG({ xMax: t, yMax: ym, xStep: s6niceStep(t), yStep: s6niceStep(ym), xLab: "time (s)", yLab: "velocity (m/s)", lines: [{ pts: pts, col: S6_INK }] });
+  return dataGraphSVG({ xMax: t, yMax: ym, xStep: graphNiceStep(t), yStep: graphNiceStep(ym), xLab: "time (s)", yLab: "velocity (m/s)", lines: [{ pts: pts, col: S6_INK }] });
 }
 E("sci-u3-vt-read", 3, ["SC10.8.11"], 2, "gen", function () {
   var fig = s6vtGraph(s6vtBase());
@@ -5526,7 +5487,7 @@ E("sci-u4-growth-curves", 4, ["SC10.10.2"], 2, "gen", function () {
     { fn: function (x) { return K / (1 + Math.exp(-0.16 * (x - 18))) + 5; }, col: S6_ACC, label: "L", labelPt: [35, K * 0.8] },
     { fn: function (x) { return 8 * Math.exp(rE * x); }, col: S6_ALT, label: "E", labelPt: [31, 8 * Math.exp(rE * 31) * 0.75] }
   ];
-  var fig = s6GraphSVG({ xMax: 40, yMax: K + 200, xStep: 10, yStep: s6niceStep(K + 200), xLab: "time", yLab: "population size", lines: lines });
+  var fig = dataGraphSVG({ xMax: 40, yMax: K + 200, xStep: 10, yStep: graphNiceStep(K + 200), xLab: "time", yLab: "population size", lines: lines });
   var mode = s6pick(["which", "capacity", "phase"]);
   var q;
   if (mode === "which") {

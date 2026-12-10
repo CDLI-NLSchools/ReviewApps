@@ -384,66 +384,7 @@ function p32figLadder(m,ang,L){
 }
 
 // --- Unit 3: circuits ---
-function p32resistorH(x,y,len,label){ // horizontal zigzag resistor centred at x,y
-  var s='<polyline points="'+fmt(x-len/2,1)+','+y+' '+fmt(x-len/2+6,1)+','+y+' '+fmt(x-len/2+11,1)+','+(y-8)+' '+fmt(x-len/2+19,1)+','+(y+8)+' '+fmt(x-len/2+27,1)+','+(y-8)+' '+fmt(x-len/2+35,1)+','+(y+8)+' '+fmt(x-len/2+41,1)+','+y+' '+fmt(x+len/2,1)+','+y+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  if(label)s+=figText(x,y-16,label,11,true);
-  return s;
-}
-function p32resistorV(x,y,len,label){ // vertical zigzag resistor
-  var s='<polyline points="'+x+','+fmt(y-len/2,1)+' '+x+','+fmt(y-len/2+6,1)+' '+(x-8)+','+fmt(y-len/2+11,1)+' '+(x+8)+','+fmt(y-len/2+19,1)+' '+(x-8)+','+fmt(y-len/2+27,1)+' '+(x+8)+','+fmt(y-len/2+35,1)+' '+x+','+fmt(y-len/2+41,1)+' '+x+','+fmt(y+len/2,1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  if(label)s+=figText(x+14,y,label,11,true,"start");
-  return s;
-}
-function p32rawV(V){return (typeof V==="number"&&Math.round(V)===V)?String(V):gF(V);} // stem-exact label: integers print raw, other values at house precision
-function p32batteryV(x,y,V){ // battery on a vertical wire segment
-  var s=figLine(x,y-26,x,y-4,{col:FIG_INK,w:2})+figLine(x,y+4,x,y+26,{col:FIG_INK,w:2});
-  s+=figLine(x-14,y-4,x+14,y-4,{col:FIG_INK,w:2.6})+figLine(x-6,y+4,x+6,y+4,{col:FIG_INK,w:2.6});
-  s+=figText(x-10,y,(V!==null&&V!=="")?p32rawV(V)+" V":"",11,true,"end");
-  return s;
-}
-function p32figCircuitSeries(V,labels){
-  var top=52, bot=152, x0=64, x1=276, s="";
-  s+=figLine(x0,top,x1,top,{col:FIG_INK,w:2})+figLine(x1,top,x1,bot,{col:FIG_INK,w:2})+figLine(x1,bot,x0,bot,{col:FIG_INK,w:2});
-  var n=labels.length;
-  for(var i=0;i<n;i++){var cx=x0+(x1-x0)*(i+0.5)/n; s+=p32resistorH(cx,top,52,labels[i]);}
-  s+=figLine(x0,bot,x0,top,{col:FIG_INK,w:2});
-  s+=p32batteryV(x0,(top+bot)/2,V);
-  return figSVG(340,178,s,"Circuit diagram: a source in series with the resistors named in the question, values labelled",{fixed:true});
-}
-function p32figCircuitParallel(V,r1,r2){
-  var s=figLine(64,48,276,48,{col:FIG_INK,w:2})+figLine(64,156,276,156,{col:FIG_INK,w:2});
-  s+=figLine(64,48,64,156,{col:FIG_INK,w:2})+p32batteryV(64,102,V);
-  s+=figLine(150,48,150,156,{col:FIG_INK,w:2})+p32resistorV(150,102,52,p32rawV(r1)+" \u03A9");
-  s+=figLine(240,48,240,156,{col:FIG_INK,w:2})+p32resistorV(240,102,52,p32rawV(r2)+" \u03A9");
-  s+=figDot(150,48,3.5)+figDot(240,48,3.5)+figDot(150,156,3.5)+figDot(240,156,3.5);
-  return figSVG(340,180,s,"Circuit diagram: a source across two parallel branches, with each branch resistance labelled",{fixed:true});
-}
-function p32figCircuitCombo(V,r1,r2,r3){
-  var s=figLine(56,48,286,48,{col:FIG_INK,w:2})+figLine(56,156,286,156,{col:FIG_INK,w:2});
-  s+=figLine(56,48,56,156,{col:FIG_INK,w:2})+p32batteryV(56,102,V);
-  s+=p32resistorH(112,48,52,p32rawV(r1)+" \u03A9");
-  s+=figLine(196,48,196,84,{col:FIG_INK,w:2})+figLine(196,120,196,156,{col:FIG_INK,w:2})+p32resistorV(196,102,36,p32rawV(r2)+" \u03A9");
-  s+=figLine(262,48,262,84,{col:FIG_INK,w:2})+figLine(262,120,262,156,{col:FIG_INK,w:2})+p32resistorV(262,102,36,p32rawV(r3)+" \u03A9");
-  s+=figLine(196,48,262,48,{col:FIG_INK,w:2})+figLine(196,156,262,156,{col:FIG_INK,w:2});
-  s+=figLine(286,48,286,156,{col:FIG_INK,w:2});
-  return figSVG(340,180,s,"Circuit diagram: one resistor in series with a parallel pair, all values labelled as in the question",{fixed:true});
-}
-function p32figJunction(a,b,c){
-  var cx=168, cy=102, s="";
-  s+=figArrow(52,64,cx-14,cy-6,{col:FIG_ACC,w:2.3})+figText(76,48,fmt(a,2)+" A in",11,true);
-  s+=figArrow(52,142,cx-14,cy+6,{col:FIG_ACC,w:2.3})+figText(76,162,fmt(b,2)+" A in",11,true);
-  s+=figArrow(cx+14,cy-6,284,64,{col:FIG_ALT,w:2.3})+figText(258,48,fmt(c,2)+" A out",11,true);
-  s+=figArrow(cx+14,cy+6,284,142,{col:FIG_ALT,w:2.3})+figText(258,162,"? A out",11,true);
-  s+=figDot(cx,cy,6,{fill:FIG_INK})+figText(cx,cy-18,"junction",10,true);
-  return figSVG(340,180,s,"Junction diagram: two currents flow in, one known current and one unknown current flow out",{fixed:true});
-}
-function p32figLoopDrops(emf,v1,v2){
-  var s=figLine(64,52,276,52,{col:FIG_INK,w:2})+figLine(276,52,276,152,{col:FIG_INK,w:2})+figLine(276,152,64,152,{col:FIG_INK,w:2})+figLine(64,152,64,52,{col:FIG_INK,w:2});
-  s+=p32batteryV(64,102,emf);
-  s+=p32resistorH(128,52,52,"drop "+fmt(v1,2)+" V")+p32resistorH(216,52,52,"drop "+fmt(v2,2)+" V");
-  s+=p32resistorH(170,152,52,"drop ? V");
-  return figSVG(340,178,s,"Loop diagram: a battery and three resistors in series, with two potential drops given and the third unknown",{fixed:true});
-}
+/* Stage 3 (Dec 10, 2026): the circuits and their parts kit, and bohrLevelsSVG moved to the shell, snippets/figscience.js.txt. */
 // --- Unit 3: charges and fields ---
 function p32figPointCharge(Q,r){
   var s=figCircle(140,102,15,{fill:FIG_SHADE,stroke:FIG_INK})+figText(140,102,"+"+gF(Q),11,true);
@@ -644,7 +585,7 @@ function p32figTransformer(Np,Ns,Vp){
   for(var i=0;i<4;i++){var y=66+i*22;s+='<path d="M 70 '+y+' q -18 11 0 22" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';}
   s+=figLine(270,52,270,156,{col:FIG_INK,w:2})+figLine(190,52,270,52,{col:FIG_INK,w:1.4})+figLine(190,156,270,156,{col:FIG_INK,w:1.4});
   for(var j=0;j<4;j++){var y2=66+j*22;s+='<path d="M 270 '+y2+' q 18 11 0 22" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';}
-  s+=figText(66,176,"primary: "+Np+" turns, "+p32rawV(Vp)+" V",11,true);
+  s+=figText(66,176,"primary: "+Np+" turns, "+sciValueText(Vp)+" V",11,true);
   s+=figText(274,176,"secondary: "+Ns+" turns, ? V",11,true);
   s+=figText(170,36,"iron core",10,true);
   return figSVG(340,190,s,"Transformer diagram: primary and secondary coils on a shared iron core, with turns and primary voltage labelled and the secondary voltage unknown",{fixed:true});
@@ -666,20 +607,6 @@ function p32figOrbit(label,centreLabel){
   return figSVG(330,196,s,"Orbit diagram: a satellite or moon in a circular orbit, with the orbit size labelled as in the question",{fixed:true});
 }
 // --- Unit 4: Bohr, Compton, photoelectric ---
-function p32figBohr(nmax,ni,nf,dir){
-  // bohrE is defined in the Unit 4 slice; levels drawn for n = 1..nmax
-  var s="", x0=104, x1=238;
-  function yOf(n){return 176-(1-1/(n*n))*128;}
-  for(var n=1;n<=nmax;n++){
-    var y=yOf(n);
-    s+=figLine(x0,y,x1,y,{col:FIG_INK,w:2});
-    s+=figText(x0-8,y,"n = "+n,11,true,"end");
-    s+=figText(x1+8,y,gF(bohrE(n))+" eV",11,false,"start");
-  }
-  if(dir==="down"&&ni&&nf)s+=figArrow(258,yOf(ni),258,yOf(nf),{col:FIG_ALT,w:2.4})+figText(272,(yOf(ni)+yOf(nf))/2,"photon",10,false,"start");
-  if(dir==="up"&&ni&&nf)s+=figArrow(258,yOf(ni),258,yOf(nf),{col:FIG_ACC,w:2.4})+figText(272,(yOf(ni)+yOf(nf))/2,"photon",10,false,"start");
-  return figSVG(340,192,s,"Bohr energy level diagram for hydrogen: level energies from the level formula, with the drawn transition shown by an arrow and the photon energy not labelled",{fixed:true});
-}
 function p32figCompton(lamLabel,th){
   var ex=158, ey=104, s="";
   s+=figArrow(36,ey,ex-14,ey,{col:FIG_ACC,w:2.6})+figText(88,ey-16,lamLabel,11,true);

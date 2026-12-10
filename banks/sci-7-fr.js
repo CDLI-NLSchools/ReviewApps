@@ -46,54 +46,8 @@ function s7fTolCurveSVG(sp) {
   return s;
 }
 
-/* F3: food chain boxes. arrows=true draws energy arrows between the
-   boxes; arrows=false leaves the organisms unconnected. */
-function s7fChainSVG(orgs, arrows) {
-  var W = 620, H = 92, bw = 128, gap = (W - 4 * bw) / 3;
-  var s = "<svg viewBox=\"0 0 " + W + " " + H + "\" width=\"100%\" style=\"max-width:620px\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"13\">";
-  orgs.forEach(function (o, i) {
-    var x = i * (bw + gap);
-    s += "<rect x=\"" + x + "\" y=\"26\" width=\"" + bw + "\" height=\"40\" rx=\"6\" fill=\"#eef6ee\" stroke=\"#1a7f4b\"/>";
-    var words = o.split(" "), lines = [], cur = "";
-    words.forEach(function (w) { if ((cur + " " + w).trim().length > 15) { lines.push(cur.trim()); cur = w; } else cur += " " + w; });
-    lines.push(cur.trim());
-    lines.forEach(function (ln, li) {
-      s += "<text x=\"" + (x + bw / 2) + "\" y=\"" + (40 + li * 15) + "\" text-anchor=\"middle\">" + s7fEsc(ln) + "</text>";
-    });
-    if (arrows && i < orgs.length - 1) {
-      var ax = x + bw + 3;
-      s += "<line x1=\"" + ax + "\" y1=\"46\" x2=\"" + (ax + gap - 6) + "\" y2=\"46\" stroke=\"#333\" stroke-width=\"2\"/>";
-      s += "<polygon points=\"" + (ax + gap - 6) + ",46 " + (ax + gap - 14) + ",41 " + (ax + gap - 14) + ",51\" fill=\"#333\"/>";
-    }
-  });
-  s += "</svg>";
-  return s;
-}
+/* Stage 3 (Dec 10, 2026): foodChainSVG, foodWebSVG and heatingCurveSVG moved to the shell, snippets/figscience.js.txt. */
 
-/* F4: food web. nodes: [{n, x, y}] on a 640x400 canvas; links:
-   [preyIndex, eaterIndex], arrows point in the direction of energy
-   flow (toward the eater). Each node carries a letter badge. */
-function s7fWebSVG(nodes, links) {
-  var W = 640, H = 400;
-  var s = "<svg viewBox=\"0 0 " + W + " " + H + "\" width=\"100%\" style=\"max-width:640px\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\">";
-  s += "<defs><marker id=\"s7fah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"3\" orient=\"auto\"><polygon points=\"0,0 8,3 0,6\" fill=\"#555\"/></marker></defs>";
-  links.forEach(function (lk) {
-    var a = nodes[lk[0]], b = nodes[lk[1]];
-    var dx = b.x - a.x, dy = b.y - a.y, len = Math.sqrt(dx * dx + dy * dy) || 1;
-    var ux = dx / len, uy = dy / len;
-    s += "<line x1=\"" + (a.x + ux * 34) + "\" y1=\"" + (a.y + uy * 16) + "\" x2=\"" + (b.x - ux * 38) + "\" y2=\"" + (b.y - uy * 18) + "\" stroke=\"#888\" stroke-width=\"1.5\" marker-end=\"url(#s7fah)\"/>";
-  });
-  nodes.forEach(function (nd, i) {
-    var label = String.fromCharCode(65 + i);
-    var w = Math.max(64, nd.n.length * 7.4 + 14);
-    s += "<rect x=\"" + (nd.x - w / 2) + "\" y=\"" + (nd.y - 15) + "\" width=\"" + w + "\" height=\"30\" rx=\"7\" fill=\"#fdfdf5\" stroke=\"#7a6a2f\"/>";
-    s += "<text x=\"" + nd.x + "\" y=\"" + (nd.y + 4) + "\" text-anchor=\"middle\">" + s7fEsc(nd.n) + "</text>";
-    s += "<circle cx=\"" + (nd.x - w / 2 + 2) + "\" cy=\"" + (nd.y - 15) + "\" r=\"9\" fill=\"#1a7f4b\"/>";
-    s += "<text x=\"" + (nd.x - w / 2 + 2) + "\" y=\"" + (nd.y - 11) + "\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"11\" font-weight=\"bold\">" + label + "</text>";
-  });
-  s += "</svg>";
-  return s;
-}
 
 /* F1: pond ecosystem scene (drawn once). Numbered callouts:
    1 sunlight warming the pond surface, 2 rain shower over the pond,
@@ -459,34 +413,6 @@ function s7fTimeStripSVG() {
    H3: specific heat bar display, drawn from the item's own values.
    H4: two-line temperature graph for the absorption investigation. */
 
-// H1: temperature-time heating curve. melt and boil are the plateau
-// temperatures; tEnd the final time; yMax the top of the temperature axis.
-function s7fHeatingCurveSVG(melt, boil, tEnd, yMax) {
-  var W = 460, H = 300, x0 = 62, x1 = 428, y0 = 252, y1 = 34;
-  function X(t) { return (x0 + (x1 - x0) * t / tEnd).toFixed(1); }
-  function Y(v) { return (y0 - (y0 - y1) * v / yMax).toFixed(1); }
-  var start = Math.max(0, melt - 18);
-  var t1 = tEnd * 0.22, t2 = tEnd * 0.46, t3 = tEnd * 0.72;
-  var pts = X(0) + "," + Y(start) + " " + X(t1) + "," + Y(melt) + " " + X(t2) + "," + Y(melt) +
-    " " + X(t3) + "," + Y(boil) + " " + X(tEnd) + "," + Y(boil);
-  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="460" height="300" role="img" aria-label="Heating curve graph" style="max-width:100%;height:auto">';
-  s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"/>';
-  s += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x1 + '" y2="' + y0 + '" stroke="#33424e" stroke-width="1.5"/>';
-  s += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x0 + '" y2="' + y1 + '" stroke="#33424e" stroke-width="1.5"/>';
-  [melt, boil].forEach(function (v) {
-    s += '<line x1="' + x0 + '" y1="' + Y(v) + '" x2="' + x1 + '" y2="' + Y(v) + '" stroke="#c9d4da" stroke-width="1" stroke-dasharray="4 3"/>';
-    s += '<text x="' + (x0 - 8) + '" y="' + (Y(v) + 4) + '" font-size="12" text-anchor="end" fill="#1c2b33">' + v + '</text>';
-  });
-  s += '<text x="' + (x0 - 8) + '" y="' + (y0 + 4) + '" font-size="12" text-anchor="end" fill="#1c2b33">0</text>';
-  for (var tt = 0; tt <= tEnd; tt += 5) {
-    s += '<text x="' + X(tt) + '" y="' + (y0 + 18) + '" font-size="11" text-anchor="middle" fill="#1c2b33">' + tt + '</text>';
-  }
-  s += '<polyline points="' + pts + '" fill="none" stroke="#b3541e" stroke-width="2.5"/>';
-  s += '<text x="' + ((x0 + x1) / 2) + '" y="' + (H - 6) + '" font-size="12" text-anchor="middle" fill="#1c2b33">Temps (min)</text>';
-  s += '<text x="16" y="' + ((y0 + y1) / 2) + '" font-size="12" text-anchor="middle" fill="#1c2b33" transform="rotate(-90 16 ' + ((y0 + y1) / 2) + ')">Température (°C)</text>';
-  s += '</svg>';
-  return s;
-}
 
 // H2: the three states at two temperatures. Dots are particle positions;
 // arrow length stands for particle speed. Drawn once as a constant.
@@ -845,7 +771,7 @@ var S7F_WEB_MEADOW = {
   ],
   links: [[0, 2], [0, 3], [1, 2], [1, 4], [2, 5], [2, 3], [5, 6], [3, 6], [3, 7], [6, 7]]
 };
-function s7fWebQ(web) { return s7fWebSVG(web.nodes, web.links); }
+function s7fWebQ(web) { return foodWebSVG(web.nodes, web.links); }
 
 /* ---------- SC7.1.1 Facteurs biotiques et abiotiques ---------- */
 E("s7f-u1-factor-classify", 1, ["SC7.1.1"], 1, "var", varset([
@@ -1036,10 +962,10 @@ E("s7f-u1-cr-web-change", 1, ["SC7.1.7"], 2, "var", varset([
 /* ---------- SC7.1.8 Energie et pyramide ---------- */
 E("s7f-u1-chain-order", 1, ["SC7.1.8"], 1, "var", varset([
   function () {
-    var q = mcq("Quelle suite place une chaîne alimentaire d’étang dans le bon ordre, du producteur au consommateur du sommet?", "Algues, puis puce d’eau, puis méné, puis héron", ["Puce d’eau, puis algues, puis héron, puis méné", "Héron, puis méné, puis puce d’eau, puis algues", "Méné, puis héron, puis algues, puis puce d’eau"], "Une chaîne alimentaire commence par le producteur (les algues), suivi des consommateurs dans l’ordre où ils se mangent : la puce d’eau mange les algues, le méné mange la puce d’eau, et le héron mange le méné.", {}); q.figure = s7fChainSVG(["Algues", "Puce d’eau", "Méné", "Héron"], false); return q;
+    var q = mcq("Quelle suite place une chaîne alimentaire d’étang dans le bon ordre, du producteur au consommateur du sommet?", "Algues, puis puce d’eau, puis méné, puis héron", ["Puce d’eau, puis algues, puis héron, puis méné", "Héron, puis méné, puis puce d’eau, puis algues", "Méné, puis héron, puis algues, puis puce d’eau"], "Une chaîne alimentaire commence par le producteur (les algues), suivi des consommateurs dans l’ordre où ils se mangent : la puce d’eau mange les algues, le méné mange la puce d’eau, et le héron mange le méné.", {}); q.figure = foodChainSVG(["Algues", "Puce d’eau", "Méné", "Héron"], false); return q;
   },
   function () {
-    var q = mcq("Quelle suite place une chaîne alimentaire de pré dans le bon ordre, du producteur au consommateur du sommet?", "Herbe, puis sauterelle, puis grenouille, puis serpent", ["Sauterelle, puis herbe, puis serpent, puis grenouille", "Serpent, puis grenouille, puis sauterelle, puis herbe", "Grenouille, puis serpent, puis herbe, puis sauterelle"], "La chaîne commence par le producteur (l’herbe), puis chaque consommateur mange le maillon précédent : la sauterelle mange l’herbe, la grenouille mange la sauterelle, et le serpent mange la grenouille.", {}); q.figure = s7fChainSVG(["Herbe", "Sauterelle", "Grenouille", "Serpent"], false); return q;
+    var q = mcq("Quelle suite place une chaîne alimentaire de pré dans le bon ordre, du producteur au consommateur du sommet?", "Herbe, puis sauterelle, puis grenouille, puis serpent", ["Sauterelle, puis herbe, puis serpent, puis grenouille", "Serpent, puis grenouille, puis sauterelle, puis herbe", "Grenouille, puis serpent, puis herbe, puis sauterelle"], "La chaîne commence par le producteur (l’herbe), puis chaque consommateur mange le maillon précédent : la sauterelle mange l’herbe, la grenouille mange la sauterelle, et le serpent mange la grenouille.", {}); q.figure = foodChainSVG(["Herbe", "Sauterelle", "Grenouille", "Serpent"], false); return q;
   }
 ]), ["Commence toujours par l’organisme qui fabrique sa nourriture.", "Chaque flèche va de l’organisme mangé vers l’organisme qui le mange."]);
 E("s7f-u1-energy-transfer", 1, ["SC7.1.8"], 2, "var", varset([
@@ -2112,10 +2038,10 @@ E("s7f-u2-change-name", 2, ["SC7.4.4"], 1, "var", varset([
 ]), ["Nomme l’état de départ et l’état d’arrivée, puis le nom suit.", "Solide vers liquide : fusion. Gaz vers liquide : condensation."]);
 E("s7f-u2-plateau-read", 2, ["SC7.4.4"], 2, "var", varset([
   function () {
-    var q = mcq("La courbe de chauffage montre la température d’une substance chauffée régulièrement. Pendant le plateau de la courbe, que se passe-t-il?", "La substance change d’état pendant que sa température reste constante sur le plateau", ["La substance cesse d’absorber l’énergie pendant que sa température reste constante", "La substance change de composition pendant que sa température augmente sur le plateau", "La substance se contracte pendant que sa température diminue lentement sur le plateau"], "Sur un plateau, l’énergie absorbée sert à briser les liens entre les particules pour changer d’état : la température ne monte pas tant que le changement n’est pas terminé.", {}); q.figure = s7fHeatingCurveSVG(0, 100, 25, 120); return q;
+    var q = mcq("La courbe de chauffage montre la température d’une substance chauffée régulièrement. Pendant le plateau de la courbe, que se passe-t-il?", "La substance change d’état pendant que sa température reste constante sur le plateau", ["La substance cesse d’absorber l’énergie pendant que sa température reste constante", "La substance change de composition pendant que sa température augmente sur le plateau", "La substance se contracte pendant que sa température diminue lentement sur le plateau"], "Sur un plateau, l’énergie absorbée sert à briser les liens entre les particules pour changer d’état : la température ne monte pas tant que le changement n’est pas terminé.", {}); q.figure = heatingCurveSVG(0, 100, 25, 120); return q;
   },
   function () {
-    var q = mcq("Sur la courbe de chauffage, à quelles températures se produisent les deux changements d’état de cette substance?", "À 0 °C pour la fusion et à 100 °C pour l’ébullition de la substance chauffée", ["À 20 °C pour la fusion et à 80 °C pour l’ébullition de la substance chauffée", "À 0 °C pour la congélation et à 100 °C pour la condensation de la substance", "À 50 °C pour la fusion et à 100 °C pour l’ébullition de la substance chauffée"], "Les deux plateaux de la courbe se situent à 0 °C et à 100 °C : ce sont les températures des changements d’état, la fusion puis l’ébullition, pendant le chauffage.", {}); q.figure = s7fHeatingCurveSVG(0, 100, 25, 120); return q;
+    var q = mcq("Sur la courbe de chauffage, à quelles températures se produisent les deux changements d’état de cette substance?", "À 0 °C pour la fusion et à 100 °C pour l’ébullition de la substance chauffée", ["À 20 °C pour la fusion et à 80 °C pour l’ébullition de la substance chauffée", "À 0 °C pour la congélation et à 100 °C pour la condensation de la substance", "À 50 °C pour la fusion et à 100 °C pour l’ébullition de la substance chauffée"], "Les deux plateaux de la courbe se situent à 0 °C et à 100 °C : ce sont les températures des changements d’état, la fusion puis l’ébullition, pendant le chauffage.", {}); q.figure = heatingCurveSVG(0, 100, 25, 120); return q;
   }
 ]), ["Un plateau signifie : énergie absorbée, température constante.", "Lis les valeurs des plateaux sur l’axe des températures."]);
 E("s7f-u2-change-particles", 2, ["SC7.4.4"], 2, "var", varset([

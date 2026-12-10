@@ -13,9 +13,9 @@
    quietly re-couple a dashed line to its equation.
 
    Scope, honestly: this checks the entries fig-honesty-B named in
-   math, minus the transversal pair (stage 2C) and the physics
-   collinear family (science stage), and minus the NEEDS-JASON
-   judgement groups. A figure can still be read off a numbered grid;
+   math, minus the transversal pair (stage 2C), plus, since stage 3,
+   the physics collinear family and the spring arrow, and minus the
+   NEEDS-JASON judgement groups. A figure can still be read off a numbered grid;
    no text check catches that.
    Run: node tests/check-fig-leaks.js */
 "use strict";
@@ -214,6 +214,42 @@ check("math-2201 u1-median-length withholds the derived opposite side",
 check("math-2200 u2-sketch-mirror marks at most the given point",
   deals("math-2200", "u2-sketch-mirror"),
   q => (String(q.figure).match(/<circle/g) || []).length <= 1, N);
+
+/* Physics collinear, stage 3 (fig-honesty-B leaks 10 to 13,
+   trivializes 14 and 15). The builder used to print every cumulative
+   position, so the displacement itself sat on the line on four
+   entries and the finished vector addition on two more. The test is
+   the whole numeric text of the figure, not absence of one number,
+   because a displacement can coincide with a leg: exactly one bare
+   number may print, the starting 0.00, and the leg labels (the
+   givens, with units and directions) stay. The two entries whose
+   positions are given keep both numbers, so the switch cannot be
+   lost in the other direction either. */
+const bareNums = q => texts(q.figure || "").filter(v => /^-?[\d.]+$/.test(v));
+for (const id of ["u1-51-signed-add", "u1-51-vectors-cr", "u1-51-distance-vs-disp",
+                  "u1-51-signed-sum-choice", "u1-51-collinear-combo", "u1-51-graphical-add"])
+  check("physics-2204 " + id + " numbers the start only, never a cumulative position",
+    deals("physics-2204", id), q => bareNums(q).join() === "0.00" &&
+      texts(q.figure).some(v => / m (east|west|north|south)$/.test(v)), N);
+for (const id of ["u1-51-avg-velocity", "u1-51-position-change"])
+  check("physics-2204 " + id + " keeps the positions the stem gives",
+    deals("physics-2204", id), q => bareNums(q).length === 2, N);
+
+/* The spring force points back toward equilibrium (fig-honesty-A
+   3.4). Measured off the emitted SVG: the accent arrow on the two
+   spring-force entries runs right to left, and the applied-force
+   entries carry no accent arrow at all, their rightward legacy arrow
+   untouched. */
+const accentArrows = q => [...String(q.figure || "").matchAll(
+  /<line x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)" stroke="#2e7d4f"/g)]
+  .map(m => m.slice(1).map(Number));
+for (const id of ["u3-79-hooke-force", "u3-79-spring-mcq"])
+  check("physics-2204 " + id + " spring force toward equilibrium",
+    deals("physics-2204", id), q => { const a = accentArrows(q);
+      return a.length === 1 && a[0][2] < a[0][0] && a[0][1] === a[0][3]; }, N);
+for (const id of ["u3-79-spring-constant", "u3-79-stretch"])
+  check("physics-2204 " + id + " applied force keeps the legacy arrow",
+    deals("physics-2204", id), q => accentArrows(q).length === 0, N);
 
 console.log("check-fig-leaks: " + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

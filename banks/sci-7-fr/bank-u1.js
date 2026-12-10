@@ -176,7 +176,7 @@ var S7F_WEB_MEADOW = {
   ],
   links: [[0, 2], [0, 3], [1, 2], [1, 4], [2, 5], [2, 3], [5, 6], [3, 6], [3, 7], [6, 7]]
 };
-function s7fWebQ(web) { return s7fWebSVG(web.nodes, web.links); }
+function s7fWebQ(web) { return foodWebSVG(web.nodes, web.links); }
 
 /* ---------- SC7.1.1 Facteurs biotiques et abiotiques ---------- */
 E("s7f-u1-factor-classify", 1, ["SC7.1.1"], 1, "var", varset([
@@ -367,10 +367,10 @@ E("s7f-u1-cr-web-change", 1, ["SC7.1.7"], 2, "var", varset([
 /* ---------- SC7.1.8 Energie et pyramide ---------- */
 E("s7f-u1-chain-order", 1, ["SC7.1.8"], 1, "var", varset([
   function () {
-    var q = mcq("Quelle suite place une chaîne alimentaire d’étang dans le bon ordre, du producteur au consommateur du sommet?", "Algues, puis puce d’eau, puis méné, puis héron", ["Puce d’eau, puis algues, puis héron, puis méné", "Héron, puis méné, puis puce d’eau, puis algues", "Méné, puis héron, puis algues, puis puce d’eau"], "Une chaîne alimentaire commence par le producteur (les algues), suivi des consommateurs dans l’ordre où ils se mangent : la puce d’eau mange les algues, le méné mange la puce d’eau, et le héron mange le méné.", {}); q.figure = s7fChainSVG(["Algues", "Puce d’eau", "Méné", "Héron"], false); return q;
+    var q = mcq("Quelle suite place une chaîne alimentaire d’étang dans le bon ordre, du producteur au consommateur du sommet?", "Algues, puis puce d’eau, puis méné, puis héron", ["Puce d’eau, puis algues, puis héron, puis méné", "Héron, puis méné, puis puce d’eau, puis algues", "Méné, puis héron, puis algues, puis puce d’eau"], "Une chaîne alimentaire commence par le producteur (les algues), suivi des consommateurs dans l’ordre où ils se mangent : la puce d’eau mange les algues, le méné mange la puce d’eau, et le héron mange le méné.", {}); q.figure = foodChainSVG(["Algues", "Puce d’eau", "Méné", "Héron"], false); return q;
   },
   function () {
-    var q = mcq("Quelle suite place une chaîne alimentaire de pré dans le bon ordre, du producteur au consommateur du sommet?", "Herbe, puis sauterelle, puis grenouille, puis serpent", ["Sauterelle, puis herbe, puis serpent, puis grenouille", "Serpent, puis grenouille, puis sauterelle, puis herbe", "Grenouille, puis serpent, puis herbe, puis sauterelle"], "La chaîne commence par le producteur (l’herbe), puis chaque consommateur mange le maillon précédent : la sauterelle mange l’herbe, la grenouille mange la sauterelle, et le serpent mange la grenouille.", {}); q.figure = s7fChainSVG(["Herbe", "Sauterelle", "Grenouille", "Serpent"], false); return q;
+    var q = mcq("Quelle suite place une chaîne alimentaire de pré dans le bon ordre, du producteur au consommateur du sommet?", "Herbe, puis sauterelle, puis grenouille, puis serpent", ["Sauterelle, puis herbe, puis serpent, puis grenouille", "Serpent, puis grenouille, puis sauterelle, puis herbe", "Grenouille, puis serpent, puis herbe, puis sauterelle"], "La chaîne commence par le producteur (l’herbe), puis chaque consommateur mange le maillon précédent : la sauterelle mange l’herbe, la grenouille mange la sauterelle, et le serpent mange la grenouille.", {}); q.figure = foodChainSVG(["Herbe", "Sauterelle", "Grenouille", "Serpent"], false); return q;
   }
 ]), ["Commence toujours par l’organisme qui fabrique sa nourriture.", "Chaque flèche va de l’organisme mangé vers l’organisme qui le mange."]);
 E("s7f-u1-energy-transfer", 1, ["SC7.1.8"], 2, "var", varset([

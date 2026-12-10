@@ -54,7 +54,7 @@ E("u1-51-signed-add",1,["PH11.5.1"],2,"gen",function(){
   else{var mag=-disp;sol+="The west leg is larger. Its size is "+iF(b)+" - "+iF(a)+" = "+iF(mag)+" m, and because it points west the signed displacement is negative. The displacement is <b>"+F3(ans)+" m</b>, and the negative sign means west.";}
   var q=numq("Take east as positive. A hiker in Gros Morne walks "+gF(a)+" m east along a trail, then turns around and walks "+gF(b)+" m west. Calculate the hiker's displacement. Give your answer in m.",
     ans,Math.max(0.02*Math.abs(ans),0.05),sol,{a:a,b:b});
-    q.figure=p22Collinear([{v:a,t:gF(a)+" m east"},{v:-b,t:gF(b)+" m west"}],"east","west");return q;
+    q.figure=collinearVectorsSVG([{v:a,t:gF(a)+" m east"},{v:-b,t:gF(b)+" m west"}],"east","west");return q;
 });
 
 E("u1-51-vectors-cr",1,["PH11.5.1"],2,"gen",function(){
@@ -63,7 +63,7 @@ E("u1-51-vectors-cr",1,["PH11.5.1"],2,"gen",function(){
   var sol="Take east as positive. First combine the two east legs: "+iF(a)+" + "+iF(c)+" = "+iF(eastTotal)+" m east. The west leg points the other way, so subtract it: "+iF(eastTotal)+" - "+iF(b)+" = "+iF(disp)+" m. As a check, the total distance walked is "+iF(eastTotal)+" + "+iF(b)+" = "+iF(dist)+" m, which is larger than the displacement because part of the walk was backtracked. The positive sign means the net change of position is toward the east. The displacement is <b>"+F3(ans)+" m</b> east.";
   var q=numq("Take east as positive. A delivery cyclist in St. John's rides "+gF(a)+" m east, then "+gF(b)+" m west, then "+gF(c)+" m east again. Calculate the cyclist's displacement. Give your answer in m.",
     ans,Math.max(0.02*Math.abs(ans),0.05),sol,{a:a,b:b,c:c});
-    q.figure=p22Collinear([{v:a,t:gF(a)+" m east"},{v:-b,t:gF(b)+" m west"},{v:c,t:gF(c)+" m east"}],"east","west");return q;
+    q.figure=collinearVectorsSVG([{v:a,t:gF(a)+" m east"},{v:-b,t:gF(b)+" m west"},{v:c,t:gF(c)+" m east"}],"east","west");return q;
 });
 
 E("u1-51-distance-vs-disp",1,["PH11.5.1"],1,"gen",function(){
@@ -75,7 +75,7 @@ E("u1-51-distance-vs-disp",1,["PH11.5.1"],1,"gen",function(){
      "Distance "+F3(dist)+" m, displacement "+F3(dist)+" m east",
      "Distance "+F3(disp)+" m, displacement "+F3(disp)+" m east"],
     "Distance is the full length of the path: "+iF(a)+" + "+iF(b)+" = "+iF(dist)+" m. Displacement is the signed change of position, with west counting against east: "+iF(a)+" - "+iF(b)+" = "+iF(disp)+" m, toward the east. Distance is a scalar and displacement is a vector, so the two are only equal when there is no backtracking.",{a:a,b:b});
-    q.figure=p22Collinear([{v:a,t:gF(a)+" m east"},{v:-b,t:gF(b)+" m west"}],"east","west");return q;
+    q.figure=collinearVectorsSVG([{v:a,t:gF(a)+" m east"},{v:-b,t:gF(b)+" m west"}],"east","west");return q;
 });
 
 E("u1-51-avg-velocity",1,["PH11.5.1"],2,"gen",function(){
@@ -86,7 +86,7 @@ E("u1-51-avg-velocity",1,["PH11.5.1"],2,"gen",function(){
     F3(v)+" m/s east",
     [F3(d*t)+" m/s east",F3(v)+" m/s west",F3(sfR(v/2,4))+" m/s east"],
     "Average velocity is displacement divided by time, and it keeps the direction of the displacement: "+iF(d)+" / "+iF(t)+" = "+iF(v)+" m/s. The average velocity is <b>"+F3(v)+" m/s east</b>. Multiplying instead of dividing, halving the value, or pointing it west are the errors in the other options.",{d:d,t:t});
-    q.figure=p22Collinear([{v:d,t:gR(d)+" m east"}],"east","west");return q;
+    q.figure=collinearVectorsSVG([{v:d,t:gR(d)+" m east"}],"east","west",0,null,{showPositions:true});return q; /* the displacement is given in the stem, so its position may be numbered */
 });
 
 E("u1-51-convert-speed",1,["PH11.5.1"],1,"gen",function(){
@@ -137,7 +137,7 @@ E("u1-51-signed-sum-choice",1,["PH11.5.1"],2,"gen",function(){
     F3(disp)+" m",
     [F3(mag)+" m",F3(-(a+b))+" m",F3(a+b)+" m"],
     "South is the negative direction here. The north leg only partly cancels the south leg: "+iF(a)+" - "+iF(b)+" = "+iF(mag)+" m of net southward travel. Keeping the sign for the southward direction gives a displacement of <b>"+F3(disp)+" m</b>. The negative sign means south. Adding the two legs gives the distance, not the displacement.",{a:a,b:b});
-    q.figure=p22Collinear([{v:-a,t:gF(a)+" m south"},{v:b,t:gF(b)+" m north"}],"north","south");return q;
+    q.figure=collinearVectorsSVG([{v:-a,t:gF(a)+" m south"},{v:b,t:gF(b)+" m north"}],"north","south");return q;
 });
 
 E("u1-51-position-change",1,["PH11.5.1"],2,"gen",function(){
@@ -159,7 +159,7 @@ E("u1-51-collinear-combo",1,["PH11.5.1"],2,"gen",function(){
     F3(avgv)+" m/s east",
     [F3(avgs)+" m/s east",F3(net)+" m/s east",F3(avgv)+" m/s west"],
     "Average velocity needs the displacement first, not the distance. The east legs combine: "+iF(a)+" + "+iF(c)+" = "+iF(eastTotal)+" m. Subtracting the west leg: "+iF(eastTotal)+" - "+iF(b)+" = "+iF(net)+" m. Then divide by the time: "+iF(net)+" / "+iF(t)+" = "+iF(avgv)+" m/s. The average velocity is <b>"+F3(avgv)+" m/s east</b>. Using the total distance would give the average speed instead.",{a:a,b:b,c:c,t:t});
-    q.figure=p22Collinear([{v:a,t:gF(a)+" m east"},{v:-b,t:gF(b)+" m west"},{v:c,t:gF(c)+" m east"}],"east","west");return q;
+    q.figure=collinearVectorsSVG([{v:a,t:gF(a)+" m east"},{v:-b,t:gF(b)+" m west"},{v:c,t:gF(c)+" m east"}],"east","west");return q;
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. The opposed vectors are subtracted and the resultant converted at the stated scale: two cued steps, each named by the situation.
@@ -171,7 +171,7 @@ E("u1-51-graphical-add",1,["PH11.5.1"],2,"gen",function(){
     "It is "+F3(len)+" cm long and points east",
     ["It is "+F3(bothLen)+" cm long and points east","It is "+F3(mag)+" cm long and points east","It is "+F3(len)+" cm long and points west"],
     "Graphical addition with opposite directions means the shorter arrow cancels part of the longer one: "+iF(a)+" - "+iF(b)+" = "+iF(mag)+" m, and the east arrow is longer, so the resultant points east. At the stated scale, each 10 m is drawn as 1 cm: "+iF(mag)+" / "+iF(10)+" = "+iF(len)+" cm. The resultant is <b>"+F3(len)+" cm long and points east</b>.",{a:a,b:b});
-    q.figure=p22Collinear([{v:a,t:gF(a)+" m east"},{v:-b,t:gF(b)+" m west"}],"east","west",0,"Scale: 1 cm represents 10 m");return q;
+    q.figure=collinearVectorsSVG([{v:a,t:gF(a)+" m east"},{v:-b,t:gF(b)+" m west"}],"east","west",0,"Scale: 1 cm represents 10 m");return q;
 });
 
 /* ---------- PH11.5.2 Quantitative one-dimensional motion ---------- */
@@ -245,7 +245,7 @@ E("u1-52-vt-graph-area",1,["PH11.5.2"],2,"gen",function(){
     F3(disp)+" m",
     [F3(v2*t)+" m",F3(v1*t)+" m",F3((v2-v1)*t)+" m"],
     "On a velocity-time graph, the displacement is the area under the line. For a steadily rising line, that area is the average velocity times the time. The two velocities add: "+iF(v1)+" + "+iF(v2)+" = "+iF(sum)+" m/s. Half of that is the average: "+iF(sum)+" / "+iF(2)+" = "+iF(avg)+" m/s. The area is "+iF(avg)+" × "+iF(t)+" = "+iF(disp)+" m. The displacement is <b>"+F3(disp)+" m</b>.",{v1:v1,v2:v2,t:t});
-    q.figure=p22Plot({series:[{pts:[[0,v1],[t,v2]],shade:true}],xt:[[0,"0"],[t,gF(t)]],yt:[[v1,gF(v1)],[v2,gF(v2)]],xmax:t*1.08,ymax:v2*1.18,xl:"time (s)",yl:"velocity (m/s)"});return q;
+    q.figure=physicsPlotSVG({series:[{pts:[[0,v1],[t,v2]],shade:true}],xt:[[0,"0"],[t,gF(t)]],yt:[[v1,gF(v1)],[v2,gF(v2)]],xmax:t*1.08,ymax:v2*1.18,xl:"time (s)",yl:"velocity (m/s)"});return q;
 });
 
 E("u1-52-vt-graph-slope",1,["PH11.5.2"],2,"gen",function(){
@@ -254,7 +254,7 @@ E("u1-52-vt-graph-slope",1,["PH11.5.2"],2,"gen",function(){
   var q=numq("A velocity-time graph for a cart is a straight line passing through velocity "+gF(v1)+" m/s at time zero and velocity "+gF(v2)+" m/s at "+gF(t)+" s. Calculate the acceleration shown by the graph. Give your answer in m/s^2.",
     ans,Math.max(0.02*Math.abs(ans),0.05),
     "On a velocity-time graph, the acceleration is the slope, the rise in velocity divided by the time interval. The rise in velocity: "+iF(v2)+" - "+iF(v1)+" = "+iF(delta)+" m/s. Divide by the time: "+iF(delta)+" / "+iF(t)+" = "+iF(acc)+" m/s^2. The acceleration is <b>"+F3(ans)+" m/s^2</b>.",{acc:acc,t:t,v1:v1});
-    q.figure=p22Plot({series:[{pts:[[0,v1],[t,v2]]}],xt:[[0,"0"],[t,gF(t)]],yt:[[v1,gF(v1)],[v2,gF(v2)]],xmax:t*1.08,ymax:v2*1.18,xl:"time (s)",yl:"velocity (m/s)",dots:true});return q;
+    q.figure=physicsPlotSVG({series:[{pts:[[0,v1],[t,v2]]}],xt:[[0,"0"],[t,gF(t)]],yt:[[v1,gF(v1)],[v2,gF(v2)]],xmax:t*1.08,ymax:v2*1.18,xl:"time (s)",yl:"velocity (m/s)",dots:true});return q;
 });
 
 E("u1-52-pt-graph",1,["PH11.5.2"],1,"gen",function(){
@@ -264,7 +264,7 @@ E("u1-52-pt-graph",1,["PH11.5.2"],1,"gen",function(){
     F3(v)+" m/s",
     [F3(sfR(x2/t,4))+" m/s",F3(disp)+" m/s",F3(sfR(1/v,4))+" m/s"],
     "On a position-time graph, the velocity is the slope, the change in position divided by the time. The change in position: "+iF(x2)+" - "+iF(x1)+" = "+iF(disp)+" m. Divide by the time: "+iF(disp)+" / "+iF(t)+" = "+iF(v)+" m/s. The velocity is <b>"+F3(v)+" m/s</b>. Using the final position alone, instead of the change in position, is the error in one of the other options.",{v:v,t:t,x1:x1});
-    q.figure=p22Plot({series:[{pts:[[0,x1],[t,x2]]}],xt:[[0,"0"],[t,gF(t)]],yt:[[x1,gF(x1)],[x2,gF(x2)]],xmax:t*1.08,ymax:x2*1.15,xl:"time (s)",yl:"position (m)",dots:true});return q;
+    q.figure=physicsPlotSVG({series:[{pts:[[0,x1],[t,x2]]}],xt:[[0,"0"],[t,gF(t)]],yt:[[x1,gF(x1)],[x2,gF(x2)]],xmax:t*1.08,ymax:x2*1.15,xl:"time (s)",yl:"position (m)",dots:true});return q;
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. Reaction distance plus braking distance at mu times g is the section's standard two-stage stopping routine; every step is taught and signposted.
@@ -297,7 +297,7 @@ E("u1-52-graph-cr",1,["PH11.5.2"],2,"gen",function(){
   var sol="On a velocity-time graph, displacement is the total area under the graph, so find the area of each segment. Segment one is a rectangle: "+iF(v1)+" × "+iF(t1)+" = "+iF(A1)+" m. Segment two rises steadily, so its area uses the average velocity on that segment. The velocities add: "+iF(v1)+" + "+iF(v2)+" = "+iF(sum)+" m/s, and half of that is "+iF(sum)+" / "+iF(2)+" = "+iF(avg)+" m/s. The area of segment two: "+iF(avg)+" × "+iF(t2)+" = "+iF(A2)+" m. The slope of segment two also gives its acceleration: the velocity change is "+iF(v2)+" - "+iF(v1)+" = "+iF(delta)+" m/s, and "+iF(delta)+" / "+iF(t2)+" = "+iF(accP)+" m/s^2. Segment three is a rectangle: "+iF(v2)+" × "+iF(t3)+" = "+iF(A3)+" m. Add the areas in stages: "+iF(A1)+" + "+iF(A2)+" = "+iF(sub)+" m, then "+iF(sub)+" + "+iF(A3)+" = "+iF(tot)+" m. The displacement is <b>"+sfK(tot,3)+" m</b>.";
   var q=numq("A velocity-time graph for a ferry leaving the dock has three segments. Segment one: the ferry holds a steady velocity of "+gF(v1)+" m/s for "+gF(t1)+" s. Segment two: the velocity rises steadily from "+gF(v1)+" m/s to "+gF(v2)+" m/s over "+gF(t2)+" s. Segment three: the ferry holds a steady velocity of "+gF(v2)+" m/s for "+gF(t3)+" s. Calculate the ferry's displacement over the whole graph. Give your answer in m.",
     ans,Math.max(0.02*Math.abs(ans),0.05),sol,{v1:v1,v2:v2,t1:t1,t2:t2,t3:t3});
-    q.figure=p22Plot({series:[{pts:[[0,v1],[t1,v1],[t1+t2,v2],[t1+t2+t3,v2]],shade:true}],xt:[[0,"0"],[t1,gF(t1)],[t1+t2,gF(t1+t2)],[t1+t2+t3,gF(t1+t2+t3)]],yt:[[v1,gF(v1)],[v2,gF(v2)]],xmax:(t1+t2+t3)*1.05,ymax:v2*1.18,xl:"time (s)",yl:"velocity (m/s)"});return q;
+    q.figure=physicsPlotSVG({series:[{pts:[[0,v1],[t1,v1],[t1+t2,v2],[t1+t2+t3,v2]],shade:true}],xt:[[0,"0"],[t1,gF(t1)],[t1+t2,gF(t1+t2)],[t1+t2+t3,gF(t1+t2+t3)]],yt:[[v1,gF(v1)],[v2,gF(v2)]],xmax:(t1+t2+t3)*1.05,ymax:v2*1.18,xl:"time (s)",yl:"velocity (m/s)"});return q;
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. The same two-stage stopping routine with the deceleration given outright instead of through mu.
@@ -384,7 +384,7 @@ E("u1-53-same-direction",1,["PH11.5.3"],2,"gen",function(){
   var q=numq("Two delivery vans travel east on the same straight highway. The van behind is moving at "+gF(vf)+" m/s and the van ahead is moving at "+gF(vs)+" m/s, and the gap between them is "+gR(gap)+" m. Calculate how long it takes the van behind to catch up to the van ahead, assuming both hold their speeds. Give your answer in s.",
     ans,Math.max(0.02*Math.abs(ans),0.05),
     "Because the vans move in the same direction, the gap closes at the difference of their speeds: "+sfF(vf,leastSf+1)+" - "+sfF(vs,leastSf+1)+" = "+sfF(closing,leastSf+1)+" m/s. The time to close the gap is the gap divided by the closing speed: "+sfF(gap,leastSf+1)+" / "+sfF(closing,leastSf+1)+" = "+sfF(t,leastSf+1)+" s. The time to catch up is <b>"+keyStr+" s</b>.",{vf:vf,vs:vs,gap:gap});
-    q.figure=p22VecLanes([{v:vf,east:true,t:"van behind: "+gF(vf)+" m/s east, gap "+gR(gap)+" m"},{v:vs,east:true,t:"van ahead: "+gF(vs)+" m/s east"}]);return q;
+    q.figure=vectorLanesSVG([{v:vf,east:true,t:"van behind: "+gF(vf)+" m/s east, gap "+gR(gap)+" m"},{v:vs,east:true,t:"van ahead: "+gF(vs)+" m/s east"}]);return q;
 });
 
 E("u1-53-opposite",1,["PH11.5.3"],2,"gen",function(){
@@ -394,7 +394,7 @@ E("u1-53-opposite",1,["PH11.5.3"],2,"gen",function(){
     F3(tMeet)+" s",
     [F3(sfR(sep/mx,4))+" s",F3(sfR(sep/diff,4))+" s",F3(tMeet)+" min"],
     "Because the hikers move toward each other, the gap closes at the sum of their speeds: "+iF(v1)+" + "+iF(v2)+" = "+iF(closing)+" m/s. The time to meet is the separation divided by the closing speed: "+iF(sep)+" / "+iF(closing)+" = "+iF(tMeet)+" s. They meet after <b>"+F3(tMeet)+" s</b>. Using only one speed, or the difference of the speeds, would be the right method for other setups, not for motion toward each other.",{v1:v1,v2:v2,sep:sep});
-    q.figure=p22VecLanes([{v:v1,east:true,t:"hiker 1: "+gF(v1)+" m/s, separation "+gR(sep)+" m"},{v:v2,east:false,t:"hiker 2: "+gF(v2)+" m/s, toward hiker 1"}]);return q;
+    q.figure=vectorLanesSVG([{v:v1,east:true,t:"hiker 1: "+gF(v1)+" m/s, separation "+gR(sep)+" m"},{v:v2,east:false,t:"hiker 2: "+gF(v2)+" m/s, toward hiker 1"}]);return q;
 });
 
 E("u1-53-boat-speed",1,["PH11.5.3"],2,"gen",function(){
@@ -408,7 +408,7 @@ E("u1-53-boat-speed",1,["PH11.5.3"],2,"gen",function(){
     F3(g)+" m/s "+ansWord,
     [F3(other)+" m/s "+ansWord,F3(vb)+" m/s "+ansWord,F3(g)+" m/s in the opposite direction"],
     sol,{vb:vb,vc:vc,down:down});
-    q.figure=p22VecLanes([{v:vb,east:down,t:"boat relative to water: "+gF(vb)+" m/s"},{v:vc,east:true,t:"river current: "+gF(vc)+" m/s"}]);return q;
+    q.figure=vectorLanesSVG([{v:vb,east:down,t:"boat relative to water: "+gF(vb)+" m/s"},{v:vc,east:true,t:"river current: "+gF(vc)+" m/s"}]);return q;
 });
 
 E("u1-53-plane-wind",1,["PH11.5.3"],2,"gen",function(){
@@ -419,7 +419,7 @@ E("u1-53-plane-wind",1,["PH11.5.3"],2,"gen",function(){
   var sol=head?("A headwind reduces the ground speed: "+sfF(va,leastSf+1)+" - "+sfF(w,leastSf+1)+" = "+sfF(ground,leastSf+1)+" km/h. The flight time is the distance divided by the ground speed: "+sfF(dist,leastSf+1)+" / "+sfF(ground,leastSf+1)+" = "+sfF(t,leastSf+1)+" h. The flight time is <b>"+sfK(t,leastSf)+" hours</b>."):("A tailwind adds to the ground speed: "+sfF(va,leastSf+1)+" + "+sfF(w,leastSf+1)+" = "+sfF(ground,leastSf+1)+" km/h. The flight time is the distance divided by the ground speed: "+sfF(dist,leastSf+1)+" / "+sfF(ground,leastSf+1)+" = "+sfF(t,leastSf+1)+" h. The flight time is <b>"+sfK(t,leastSf)+" hours</b>.");
   var q=numq("A plane flies at "+gF(va)+" km/h relative to the air on a route of "+gR(dist)+" km. There is "+windWord+" of "+gF(w)+" km/h. Calculate the flight time for the trip. Give your answer in hours.",
     ans,Math.max(0.02*Math.abs(ans),0.05),sol,{va:va,w:w,dist:dist,head:head});
-    q.figure=p22VecLanes([{v:va,east:true,t:"plane relative to air: "+gF(va)+" km/h"},{v:w,east:!head,t:"wind: "+gF(w)+" km/h"}]);return q;
+    q.figure=vectorLanesSVG([{v:va,east:true,t:"plane relative to air: "+gF(va)+" km/h"},{v:w,east:!head,t:"wind: "+gF(w)+" km/h"}]);return q;
 });
 
 E("u1-53-meet-cr",1,["PH11.5.3"],2,"gen",function(){
@@ -429,7 +429,7 @@ E("u1-53-meet-cr",1,["PH11.5.3"],2,"gen",function(){
   var sol="The two cyclists move toward each other, so the separation shrinks at the sum of their speeds: "+sfF(v1,leastSf+1)+" + "+sfF(v2,leastSf+1)+" = "+sfF(closing,leastSf+1)+" m/s. The time to meet is the separation divided by this closing speed: "+sfF(sep,leastSf+1)+" / "+sfF(closing,leastSf+1)+" = "+sfF(t,leastSf+1)+" s. As a check, in that time the first cyclist covers "+sfF(v1,leastSf+1)+" × "+sfF(t,leastSf+1)+" = "+sfF(d1,leastSf+1)+" m, and the second cyclist covers the rest of the separation. The time to meet is <b>"+keyStr+" s</b>.";
   var q=numq("Two cyclists start "+gR(sep)+" m apart on a straight section of the T'Railway and ride directly toward each other. One rides at "+gF(v1)+" m/s and the other at "+gF(v2)+" m/s, and both hold their speeds. Calculate the time until they meet. Give your answer in s.",
     ans,Math.max(0.02*Math.abs(ans),0.05),sol,{v1:v1,v2:v2,sep:sep});
-    q.figure=p22VecLanes([{v:v1,east:true,t:"cyclist 1: "+gF(v1)+" m/s, separation "+gR(sep)+" m"},{v:v2,east:false,t:"cyclist 2: "+gF(v2)+" m/s, toward cyclist 1"}]);return q;
+    q.figure=vectorLanesSVG([{v:v1,east:true,t:"cyclist 1: "+gF(v1)+" m/s, separation "+gR(sep)+" m"},{v:v2,east:false,t:"cyclist 2: "+gF(v2)+" m/s, toward cyclist 1"}]);return q;
 });
 
 E("u1-53-relative-cr",1,["PH11.5.3"],2,"gen",function(){
@@ -439,7 +439,7 @@ E("u1-53-relative-cr",1,["PH11.5.3"],2,"gen",function(){
   var sol="Work each leg with the ground speed for that leg, measured from the shore. Downstream the current helps, so the ground speed is "+sfF(vb,leastSf+1)+" + "+sfF(vc,leastSf+1)+" = "+sfF(gd,leastSf+1)+" km/h, and the downstream time is "+sfF(L,leastSf+1)+" / "+sfF(gd,leastSf+1)+" = "+sfF(tdP,leastSf+1)+" h. Upstream the current opposes the boat, so the ground speed is "+sfF(vb,leastSf+1)+" - "+sfF(vc,leastSf+1)+" = "+sfF(gu,leastSf+1)+" km/h, and the upstream time is "+sfF(L,leastSf+1)+" / "+sfF(gu,leastSf+1)+" = "+sfF(tuP,leastSf+1)+" h. Add the two leg times: "+sfF(tdP,leastSf+1)+" + "+sfF(tuP,leastSf+1)+" = "+sfF(totP,leastSf+1)+" h. The total time for the round trip is <b>"+sfK(totP,leastSf)+" hours</b>. The upstream leg takes longer, which is why the current does not cancel out over the round trip.";
   var q=numq("A tour boat moves at "+gF(vb)+" km/h relative to the water of a river whose current flows at "+gF(vc)+" km/h. The boat travels "+gR(L)+" km downstream from a wharf and then returns the same "+gR(L)+" km upstream to the wharf. Calculate the total time for the round trip. Give your answer in hours.",
     ans,Math.max(0.02*Math.abs(ans),0.05,sfTol(ans,leastSf)),sol,{vb:vb,vc:vc,L:L});
-    q.figure=p22VecLanes([{v:vb,east:true,t:"downstream leg, boat: "+gF(vb)+" km/h"},{v:vc,east:true,t:"downstream leg, current: "+gF(vc)+" km/h"},{v:vb,east:false,t:"upstream leg, boat: "+gF(vb)+" km/h"},{v:vc,east:true,t:"upstream leg, current: "+gF(vc)+" km/h"}]);return q;
+    q.figure=vectorLanesSVG([{v:vb,east:true,t:"downstream leg, boat: "+gF(vb)+" km/h"},{v:vc,east:true,t:"downstream leg, current: "+gF(vc)+" km/h"},{v:vb,east:false,t:"upstream leg, boat: "+gF(vb)+" km/h"},{v:vc,east:true,t:"upstream leg, current: "+gF(vc)+" km/h"}]);return q;
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. The closing speed gives the meeting time and the same speed gives the separation after passing; the stem states the cars pass and keep going, so the one twist is handed over in the wording.
@@ -451,7 +451,7 @@ E("u1-53-pass-separation",1,["PH11.5.3"],2,"gen",function(){
   var sol="First find when the cars meet. Moving toward each other, they close the gap at "+sfF(v1,leastSf+1)+" + "+sfF(v2,leastSf+1)+" = "+sfF(closing,leastSf+1)+" m/s, so the meeting time is "+sfF(sep0,leastSf+1)+" / "+sfF(closing,leastSf+1)+" = "+sfF(tMeet,leastSf+1)+" s. The clock time asked about is later than that: "+sfF(total,leastSf+1)+" - "+sfF(tMeet,leastSf+1)+" = "+sfF(extra,leastSf+1)+" s after they pass each other. After passing, the same closing speed becomes a separating speed, so the separation then is "+sfF(closing,leastSf+1)+" × "+sfF(extra,leastSf+1)+" = "+sfF(sep,leastSf+1)+" m. The separation is <b>"+sfK(sep,leastSf)+" m</b>.";
   var q=numq("Two cars start "+gR(sep0)+" m apart on a straight highway and drive directly toward each other, one at "+gF(v1)+" m/s and the other at "+gF(v2)+" m/s. Both hold their speeds, pass each other, and keep going. Calculate the separation between the cars "+gF(total)+" s after they start. Give your answer in m.",
     ans,Math.max(0.02*Math.abs(ans),0.05,sfTol(ans,leastSf)),sol,{v1:v1,v2:v2,sep0:sep0,total:total});
-    q.figure=p22VecLanes([{v:v1,east:true,t:"car 1: "+gF(v1)+" m/s, starting separation "+gR(sep0)+" m"},{v:v2,east:false,t:"car 2: "+gF(v2)+" m/s, toward car 1"}]);return q;
+    q.figure=vectorLanesSVG([{v:v1,east:true,t:"car 1: "+gF(v1)+" m/s, starting separation "+gR(sep0)+" m"},{v:v2,east:false,t:"car 2: "+gF(v2)+" m/s, toward car 1"}]);return q;
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. Each leg is timed at its own ground speed and the times are added: the taught round-trip routine, run the same way on every deal.
@@ -464,7 +464,7 @@ E("u1-53-wind-roundtrip",1,["PH11.5.3"],2,"gen",function(){
     F3(ans)+" hours",
     [F3(bothTail)+" hours",F3(oneWay)+" hours",F3(bothHead)+" hours"],
     "The wind changes the ground speed on each leg, so the legs must be timed separately. Outbound, with the tailwind: "+iF(va)+" + "+iF(w)+" = "+iF(go)+" km/h, and the time is "+iF(D)+" / "+iF(go)+" = "+iF(toP)+" h. Returning, against the headwind: "+iF(va)+" - "+iF(w)+" = "+iF(gb)+" km/h, and the time is "+iF(D)+" / "+iF(gb)+" = "+iF(tbP)+" h. Add the leg times: "+iF(toP)+" + "+iF(tbP)+" = "+iF(totP)+" h. The total flight time is <b>"+F3(ans)+" hours</b>. The wind does not cancel out, because the plane spends longer in the headwind leg than in the tailwind leg.",{va:va,w:w,D:D});
-    q.figure=p22VecLanes([{v:va,east:true,t:"way out, plane: "+gF(va)+" km/h"},{v:w,east:true,t:"way out, wind (tailwind): "+gF(w)+" km/h"},{v:va,east:false,t:"way back, plane: "+gF(va)+" km/h"},{v:w,east:true,t:"way back, wind (headwind): "+gF(w)+" km/h"}]);return q;
+    q.figure=vectorLanesSVG([{v:va,east:true,t:"way out, plane: "+gF(va)+" km/h"},{v:w,east:true,t:"way out, wind (tailwind): "+gF(w)+" km/h"},{v:va,east:false,t:"way back, plane: "+gF(va)+" km/h"},{v:w,east:true,t:"way back, wind (headwind): "+gF(w)+" km/h"}]);return q;
 });
 
 /* Prior knowledge flags (Nov 13, 2026): the entries named

@@ -186,31 +186,7 @@ function s8fForceSVG(kind) {
   return s;
 }
 
-/* F3: line graph with caller-supplied data and axis labels. */
-function s8fLineGraphSVG(xs, ys, xLabel, yLabel) {
-  var W = 540, H = 280, base = 232, left = 58, right = W - 25, top = 28;
-  var maxX = Math.max.apply(null, xs), maxY = Math.max.apply(null, ys) * 1.15;
-  function X(v) { return left + v / maxX * (right - left); }
-  function Y(v) { return base - v / maxY * (base - top); }
-  var pts = xs.map(function (x, i) { return X(x).toFixed(1) + "," + Y(ys[i]).toFixed(1); });
-  var s = "<svg viewBox=\"0 0 " + W + " " + H + "\" width=\"100%\" style=\"max-width:540px\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\">";
-  s += "<line x1=\"" + left + "\" y1=\"" + base + "\" x2=\"" + right + "\" y2=\"" + base + "\" stroke=\"#666\"/>";
-  s += "<line x1=\"" + left + "\" y1=\"" + base + "\" x2=\"" + left + "\" y2=\"" + top + "\" stroke=\"#666\"/>";
-  for (var g = 0; g <= 4; g++) {
-    var gv = maxY * g / 4;
-    s += "<line x1=\"" + left + "\" y1=\"" + Y(gv) + "\" x2=\"" + right + "\" y2=\"" + Y(gv) + "\" stroke=\"#e3eaee\"/>";
-    s += "<text x=\"" + (left - 6) + "\" y=\"" + (Y(gv) + 4) + "\" text-anchor=\"end\">" + Math.round(gv) + "</text>";
-  }
-  s += "<polyline fill=\"none\" stroke=\"#1a6f8f\" stroke-width=\"2.5\" points=\"" + pts.join(" ") + "\"/>";
-  xs.forEach(function (x, i) {
-    s += "<circle cx=\"" + X(x) + "\" cy=\"" + Y(ys[i]) + "\" r=\"3.5\" fill=\"#1a6f8f\"/>";
-    s += "<text x=\"" + X(x) + "\" y=\"" + (base + 18) + "\" text-anchor=\"middle\">" + x + "</text>";
-  });
-  s += "<text x=\"" + (W / 2) + "\" y=\"" + (H - 4) + "\" text-anchor=\"middle\">" + s8fEsc(xLabel) + "</text>";
-  s += "<text x=\"15\" y=\"" + (H / 2) + "\" text-anchor=\"middle\" transform=\"rotate(-90 15 " + (H / 2) + ")\">" + s8fEsc(yLabel) + "</text>";
-  s += "</svg>";
-  return s;
-}
+/* Stage 3 (Dec 10, 2026): valuesLineSVG and valuesBarSVG moved to the shell, snippets/figscience.js.txt. */
 
 /* ================= Unit 3 (Optics) figure families =================
    O1: reflection diagram at a given incidence angle (the angle is
@@ -478,18 +454,3 @@ function s8fMicroscopeSVG(){
   return s + '</svg>';
 }
 
-// ---- Cells C3: labelled bar chart (animal heart rates and similar) ----
-function s8fBarSVG(labels, values, yLabel){
-  var max = Math.max.apply(null, values) * 1.15, base = 285, top = 45, plotH = base - top;
-  var s = '<svg viewBox="0 0 640 340" width="100%" role="img" aria-label="Diagramme à bandes" style="max-width:640px;background:#fff;border:1px solid #b9c8d4;border-radius:8px">';
-  s += '<line x1="70" y1="'+base+'" x2="610" y2="'+base+'" stroke="#33475b" stroke-width="1.6"/><line x1="70" y1="'+top+'" x2="70" y2="'+base+'" stroke="#33475b" stroke-width="1.6"/>';
-  s += '<text x="22" y="170" font-size="12" fill="#33475b" text-anchor="middle" transform="rotate(-90 22 170)">'+yLabel+'</text>';
-  var bw = Math.min(64, 480 / values.length), gap = 500 / values.length;
-  for (var i = 0; i < values.length; i++){
-    var h = values[i] / max * plotH, x = 95 + i * gap;
-    s += '<rect x="'+x+'" y="'+(base - h)+'" width="'+bw+'" height="'+h+'" fill="#7fb3d5" stroke="#2e6da4"/>';
-    s += '<text x="'+(x + bw / 2)+'" y="'+(base - h - 6)+'" text-anchor="middle" font-size="12" font-weight="bold" fill="#1c2b33">'+values[i]+'</text>';
-    s += '<text x="'+(x + bw / 2)+'" y="'+(base + 20)+'" text-anchor="middle" font-size="12" fill="#33475b">'+labels[i]+'</text>';
-  }
-  return s + '</svg>';
-}

@@ -722,7 +722,7 @@ E("u3-75-kirchhoff-junction", 3, ["PH12.7.5"], 1, "gen", function(){
   var qq3204 = mcq("At a junction in a circuit, currents of " + fmt(a, 2) + " A and " + fmt(b, 2) + " A flow into the junction. One wire leaving the junction carries " + fmt(c, 2) + " A. What current flows in the only other wire leaving the junction?",
     key, [fmt(a + b, 2) + " A", fmt(Math.abs(a - b), 2) + " A", fmt(c, 2) + " A"],
     "Kirchhoff's junction rule: charge is conserved, so the current entering a junction equals the current leaving it. Total in = " + fmt(a, 2) + " A + " + fmt(b, 2) + " A = " + fmt(a + b, 2) + " A. One leaving wire takes " + fmt(c, 2) + " A, so the other carries " + fmt(a + b, 2) + " A \u2212 " + fmt(c, 2) + " A = " + fmt(d, 2) + " A. The current is " + key + ".",
-    {a: a, b: b, c: c}); qq3204.figure = p32figJunction(a,b,c); return qq3204;
+    {a: a, b: b, c: c}); qq3204.figure = circuitJunctionSVG(a,b,c); return qq3204;
 });
 
 E("u3-75-kirchhoff-loop", 3, ["PH12.7.5"], 2, "gen", function(){
@@ -742,7 +742,7 @@ E("u3-75-kirchhoff-loop", 3, ["PH12.7.5"], 2, "gen", function(){
   var qq3204 = mcq("A series loop contains a " + emf + " V battery and three resistors. The potential drops across two of the resistors are " + fmt(v1, 2) + " V and " + fmt(v2, 2) + " V. What is the potential drop across the third resistor?",
     key, [fmt(v1 + v2, 2) + " V", fmt(emf - v1, 2) + " V", fmt(emf, 2) + " V"],
     "Kirchhoff's loop rule: going around a closed loop, the battery's gain equals the sum of the drops. So the three drops add to " + emf + " V. The third drop is " + emf + " V \u2212 " + fmt(v1, 2) + " V \u2212 " + fmt(v2, 2) + " V = " + fmt(v3, 2) + " V. The third drop is " + key + ".",
-    {emf: emf, v1: v1, v2: v2}); qq3204.figure = p32figLoopDrops(emf,v1,v2); return qq3204;
+    {emf: emf, v1: v1, v2: v2}); qq3204.figure = circuitLoopDropsSVG(emf,v1,v2); return qq3204;
 });
 
 E("u3-75-series-resistance", 3, ["PH12.7.5"], 1, "gen", function(){
@@ -751,7 +751,7 @@ E("u3-75-series-resistance", 3, ["PH12.7.5"], 1, "gen", function(){
   var qq3204 = numq("Three resistors of " + rs[0] + " \u03A9, " + rs[1] + " \u03A9 and " + rs[2] + " \u03A9 are connected in series. Calculate the equivalent resistance. Give your answer in \u03A9.",
     tot, 0.4,
     "Resistances in series add directly, because the same current must pass through each one in turn: R = " + rs[0] + " \u03A9 + " + rs[1] + " \u03A9 + " + rs[2] + " \u03A9 = " + tot + " \u03A9. The equivalent resistance is " + tot + " \u03A9.",
-    {rs: rs}); qq3204.figure = p32figCircuitSeries(null,[rs[0]+" \u03A9",rs[1]+" \u03A9",rs[2]+" \u03A9"]); return qq3204;
+    {rs: rs}); qq3204.figure = circuitSeriesSVG(null,[rs[0]+" \u03A9",rs[1]+" \u03A9",rs[2]+" \u03A9"]); return qq3204;
 });
 
 E("u3-75-parallel-resistance", 3, ["PH12.7.5"], 2, "gen", function(){
@@ -762,7 +762,7 @@ E("u3-75-parallel-resistance", 3, ["PH12.7.5"], 2, "gen", function(){
   var qq3204 = numq("Resistors of " + r1 + " \u03A9 and " + r2 + " \u03A9 are connected in parallel. Calculate the equivalent resistance. Give your answer in \u03A9.",
     ans, Math.max(0.02 * Math.abs(ans), 1e-9),
     "For two resistors in parallel, use the product over the sum: R = (R\u2081 \u00D7 R\u2082)/(R\u2081 + R\u2082) = (" + r1 + " \u03A9 \u00D7 " + r2 + " \u03A9) \u00F7 (" + r1 + " \u03A9 + " + r2 + " \u03A9) = " + (r1 * r2) + " \u00F7 " + (r1 + r2) + " = " + F3(ans) + " \u03A9. The equivalent resistance is smaller than either resistor alone, because the current has two paths. The equivalent resistance is " + F3(ans) + " \u03A9.",
-    {r1: r1, r2: r2}); qq3204.figure = p32figCircuitParallel(null,r1,r2); return qq3204;
+    {r1: r1, r2: r2}); qq3204.figure = circuitParallelSVG(null,r1,r2); return qq3204;
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. Reduce the parallel pair, add the series resistor, then I = V over R: the taught circuit-reduction routine.
@@ -779,7 +779,7 @@ E("u3-75-combination-circuit", 3, ["PH12.7.5"], 2, "gen", function(){
   var qq3204 = numq("A " + V + " V battery is connected to a " + r1 + " \u03A9 resistor in series with a parallel pair of " + r2 + " \u03A9 and " + r3 + " \u03A9 resistors. Calculate the total current drawn from the battery. Give your answer in A.",
     ans, Math.max(0.02 * Math.abs(ans), 1e-9),
     "Reduce the circuit step by step. Step 1: the parallel pair: R = (" + r2 + " \u00D7 " + r3 + ") \u00F7 (" + r2 + " + " + r3 + ") = " + iF(Rp) + " \u03A9. Step 2: add the series resistor: R(total) = " + r1 + " \u03A9 + " + iF(Rp) + " \u03A9 = " + iF(Req) + " \u03A9. Step 3: total current I = V/R = " + V + " V \u00F7 " + iF(Req) + " \u03A9 = " + F3(ans) + " A. The total current is " + F3(ans) + " A.",
-    {V: V, r1: r1, r2: r2, r3: r3}); qq3204.figure = p32figCircuitCombo(V,r1,r2,r3); return qq3204;
+    {V: V, r1: r1, r2: r2, r3: r3}); qq3204.figure = circuitComboSVG(V,r1,r2,r3); return qq3204;
 });
 
 E("u3-75-circuit-table", 3, ["PH12.7.5"], 2, "gen", function(){
@@ -792,7 +792,7 @@ E("u3-75-circuit-table", 3, ["PH12.7.5"], 2, "gen", function(){
   var qq3204 = numq("A " + V + " V source is connected across a series circuit of a " + r1 + " \u03A9 resistor and a " + r2 + " \u03A9 resistor. For a circuit table of this circuit, calculate the potential difference across the " + r2 + " \u03A9 resistor. Give your answer in V.",
     ans, Math.max(0.02 * Math.abs(ans), 1e-9),
     "In series the current is the same everywhere. Step 1: total resistance R = " + r1 + " \u03A9 + " + r2 + " \u03A9 = " + (r1 + r2) + " \u03A9. Step 2: current I = V/R = " + V + " V \u00F7 " + (r1 + r2) + " \u03A9 = " + iF(I) + " A. Step 3: the drop across the " + r2 + " \u03A9 resistor is V = IR = " + iF(I) + " A \u00D7 " + r2 + " \u03A9 = " + F3(ans) + " V. As a check, the drop across the other resistor makes the total add back to " + V + " V. The potential difference is " + F3(ans) + " V.",
-    {V: V, r1: r1, r2: r2}); qq3204.figure = p32figCircuitSeries(V,[r1+" \u03A9",r2+" \u03A9"]); return qq3204;
+    {V: V, r1: r1, r2: r2}); qq3204.figure = circuitSeriesSVG(V,[r1+" \u03A9",r2+" \u03A9"]); return qq3204;
 });
 
 E("u3-75-parallel-branches", 3, ["PH12.7.5"], 2, "gen", function(){
@@ -805,7 +805,7 @@ E("u3-75-parallel-branches", 3, ["PH12.7.5"], 2, "gen", function(){
   var qq3204 = numq("A " + V + " V source is connected across two parallel branches. One branch has a resistance of " + r1 + " \u03A9 and the other a resistance of " + r2 + " \u03A9. Calculate the total current drawn from the source. Give your answer in A.",
     ans, Math.max(0.02 * Math.abs(ans), 1e-9),
     "Each parallel branch has the full source voltage across it. Step 1: current in the " + r1 + " \u03A9 branch: I = V/R = " + V + " V \u00F7 " + r1 + " \u03A9 = " + iF(I1) + " A. Step 2: current in the " + r2 + " \u03A9 branch: I = " + V + " V \u00F7 " + r2 + " \u03A9 = " + iF(I2) + " A. Step 3: by the junction rule the total current is the sum of the branch currents: " + iF(I1) + " A + " + iF(I2) + " A = " + F3(ans) + " A. The total current is " + F3(ans) + " A.",
-    {V: V, r1: r1, r2: r2}); qq3204.figure = p32figCircuitParallel(V,r1,r2); return qq3204;
+    {V: V, r1: r1, r2: r2}); qq3204.figure = circuitParallelSVG(V,r1,r2); return qq3204;
 });
 
 // Dec 2, 2026: preset table widened from 15 to 46 triples (alignment audit fix 9, deal variety).

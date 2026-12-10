@@ -1099,7 +1099,7 @@ E("s8-u2-pattern", 2, ["SC8.6.6"], 1, "var", varset([
        "The flow time changes, but viscosity stays the same at every temperature"],
       "The line falls steadily: higher temperatures come with shorter flow times. Flow time is the lab's stand-in for viscosity, so the pattern reads: warming the oil lowers its viscosity, the relationship the particle theory predicts.",
       {});
-    q.figure = s8LineGraphSVG([10, 20, 30, 40, 50], [42, 31, 23, 17, 12], "Temperature (degrees C)", "Flow time (s)");
+    q.figure = valuesLineSVG([10, 20, 30, 40, 50], [42, 31, 23, 17, 12], "Temperature (degrees C)", "Flow time (s)");
     return q;
   }
 ]), ["Read the line's direction first, then translate flow time into viscosity.", "Falling time means falling viscosity."]);

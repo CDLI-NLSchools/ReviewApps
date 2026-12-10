@@ -1,0 +1,980 @@
+/* ============ figscience BEGIN (snippets/figscience.js.txt) ============
+   Promoted science diagram builders, stage 3 (Dec 10, 2026;
+   help-drafts/diagram-builder-inventory.md science A2, the twelve
+   items, fig-promotion-stage3.md). Injected and play-synced by
+   build-shell.py exactly like the figkit and figmath blocks above,
+   so hosted, local teacher and player banks all call the same
+   builders. Edit this snippet, never a built copy.
+
+   Preservation contract: each body is the canonical bank copy,
+   renamed, with baked language put through L9 (the French wording
+   is the French mirror's own where a mirror existed, which is
+   Science 7 and 8; the senior science banks are English only, so
+   their French is new and a French teacher bank is its first
+   reader) and new options added so an old call emits the old bytes.
+   The deliberate changes are named where they live: collinear
+   positions unnumbered by default, the spring restoring arrow, the
+   free-body diagonal and its scale aria, and role and aria on the
+   food chain and web, which had none. tests/fig-snapshot.js is the
+   proof tool.
+
+   Giveaway discipline, beside every builder: if the question asks
+   for a value, the figure must not print that value, a component of
+   it, or a derived step, unless reading it off the figure is the
+   assessed skill and the stem says so. Switches whose live
+   questions are written to the printed value (heating plateaus,
+   Bohr energies, bar values) keep that default and name the switch
+   that turns it off; the collinear line is the exception, because
+   its default printed answers, so it now numbers the start only.
+
+   Nothing here reads a bank global. The sig-fig given format the
+   physics banks carry as gF travels as sciGivenText, byte for byte,
+   because a shell builder that called gF would break in a teacher
+   bank that never defined it. */
+
+function _sciN(x){return Math.round(x*10)/10;}
+function _sciEsc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function _sciHash(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36);}
+function _sciSfR(x,sf){if(!isFinite(x)||x===0)return 0;var d=Math.pow(10,sf-Math.ceil(Math.log10(Math.abs(x))));return Math.round(x*d)/d;}
+function _sciSfSup(e){var m={"-":"\u207B","0":"\u2070","1":"\u00B9","2":"\u00B2","3":"\u00B3","4":"\u2074","5":"\u2075","6":"\u2076","7":"\u2077","8":"\u2078","9":"\u2079"};return String(e).split("").map(function(c){return m[c];}).join("");}
+function _sciSfF(x,sf){var r=_sciSfR(x,sf);if(r===0)return "0."+"000".slice(0,Math.max(0,sf-1));var exp=Math.floor(Math.log10(Math.abs(r))),dec=sf-1-exp;if(dec<0){return (r/Math.pow(10,exp)).toFixed(sf-1)+" \u00D7 10"+_sciSfSup(exp);}return r.toFixed(dec);}
+/* sciGivenText(x): a given at the science banks' house precision,
+   3 significant figures where the value allows it, more where 3
+   would change it, scientific notation past the plain range. The
+   banks' gF, exact. sciValueText(v): stem-exact instead, integers
+   raw (a 12 ohm resistor prints 12, not 12.0), anything else
+   through sciGivenText. */
+function sciGivenText(x){for(var sf=3;sf<=5;sf++){if(Math.abs(_sciSfR(x,sf)-x)<=Math.abs(x)*1e-9+1e-12)return _sciSfF(x,sf);}return fmt(x);}
+function sciValueText(V){return (typeof V==="number"&&Math.round(V)===V)?String(V):sciGivenText(V);}
+function _sciArrow(x1,y1,x2,y2,w,col){var a=Math.atan2(y2-y1,x2-x1),s=8,h="";col=col||FIG_INK;
+  h+='<line x1="'+_sciN(x1)+'" y1="'+_sciN(y1)+'" x2="'+_sciN(x2)+'" y2="'+_sciN(y2)+'" stroke="'+col+'" stroke-width="'+(w||2.2)+'"/>';
+  var p1=[x2-s*Math.cos(a-0.42),y2-s*Math.sin(a-0.42)],p2=[x2-s*Math.cos(a+0.42),y2-s*Math.sin(a+0.42)];
+  return h+'<polygon points="'+_sciN(x2)+','+_sciN(y2)+' '+_sciN(p1[0])+','+_sciN(p1[1])+' '+_sciN(p2[0])+','+_sciN(p2[1])+'" fill="'+col+'"/>';}
+
+/* dataGraphSVG(cfg): the gridded data graph (Science 1206). cfg:
+   xMax, yMax, xStep, yStep, xLab, yLab, lines (each {pts} or
+   {fn, n}, plus col, dash, label, labelPt), dots [[x,y]], aria.
+   Numbered ticks at every step, which is the point and the hazard:
+   this is a read-the-graph figure, so do not put it under a question
+   whose answer can be read off a tick unless reading is assessed.
+   cfg.aria is worth passing: the legacy default, kept byte for byte
+   for the live calls, is the useless "Generated graph". Traps: both
+   axes start at zero, so no negative data and no truncated axis; no
+   clipping, a function that leaves the box draws outside it; xStep
+   and yStep are required in practice (graphNiceStep picks one);
+   fixed 430 by 300; labels are inserted raw. */
+function dataGraphSVG(cfg) {
+  var W = 430, H = 300, L = 56, B = 40, T = 16, R = 14;
+  var iw = W - L - R, ih = H - T - B;
+  function X(x) { return L + iw * x / cfg.xMax; }
+  function Y(y) { return T + ih - ih * y / cfg.yMax; }
+  var out = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="430" height="300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+figEsc(cfg.aria||L9("Generated graph","Graphique généré"))+'">';
+  for (var gx = 0; gx <= cfg.xMax + 1e-9; gx += cfg.xStep) {
+    out += '<line x1="' + _sciN(X(gx)) + '" y1="' + T + '" x2="' + _sciN(X(gx)) + '" y2="' + (T + ih) + '" stroke="' + "#c8d8ce" + '" stroke-width="1"/>';
+    out += figText(X(gx),T + ih + 14,String(Math.round(gx * 100) / 100),11,false);
+  }
+  for (var gy = 0; gy <= cfg.yMax + 1e-9; gy += cfg.yStep) {
+    out += '<line x1="' + L + '" y1="' + _sciN(Y(gy)) + '" x2="' + (L + iw) + '" y2="' + _sciN(Y(gy)) + '" stroke="' + "#c8d8ce" + '" stroke-width="1"/>';
+    out += figText(L - 7,Y(gy),String(Math.round(gy * 100) / 100),11,false,"end");
+  }
+  out += '<line x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + (T + ih) + '" stroke="' + FIG_INK + '" stroke-width="1.8"/>';
+  out += '<line x1="' + L + '" y1="' + (T + ih) + '" x2="' + (L + iw) + '" y2="' + (T + ih) + '" stroke="' + FIG_INK + '" stroke-width="1.8"/>';
+  out += figText(L + iw / 2,H - 4,cfg.xLab,12.5,true);
+  out += '<text x="15" y="' + (T + ih / 2) + '" font-size="12.5" font-weight="bold" fill="' + FIG_INK + '" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 15 ' + (T + ih / 2) + ')">' + cfg.yLab + "</text>";
+  (cfg.lines || []).forEach(function (ln) {
+    var pts = ln.pts;
+    if (ln.fn) { pts = []; for (var i = 0; i <= (ln.n || 40); i++) { var x = cfg.xMax * i / (ln.n || 40); pts.push([x, ln.fn(x)]); } }
+    var d = pts.map(function (p, i) { return (i ? "L" : "M") + _sciN(X(p[0])) + "," + _sciN(Y(p[1])); }).join(" ");
+    out += '<path d="' + d + '" fill="none" stroke="' + (ln.col || FIG_ACC) + '" stroke-width="2.4"' + (ln.dash ? ' stroke-dasharray="6 4"' : "") + "/>";
+    if (ln.label) { var lp = ln.labelPt || pts[pts.length - 1]; out += figText(X(lp[0]) - 4,Y(lp[1]) - 10,ln.label,13,true,"end",{fill:ln.col || FIG_ACC}); }
+  });
+  (cfg.dots || []).forEach(function (p) {
+    out += '<circle cx="' + _sciN(X(p[0])) + '" cy="' + _sciN(Y(p[1])) + '" r="3.6" fill="' + FIG_INK + '"/>';
+  });
+  return out + "</svg>";
+}
+function graphNiceStep(max) {
+  var cands = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000];
+  for (var i = 0; i < cands.length; i++) if (cands[i] >= max / 6) return cands[i];
+  return 1000;
+}
+
+/* physicsPlotSVG(cfg): the physics plot, kept beside dataGraphSVG
+   because it does the other job. Only the ticks the caller names,
+   so a slope or area question shows its givens and nothing to read
+   an answer off; shading under a series (area under a velocity-time
+   or force-time graph); arrowed axes. cfg: xmax, ymax, xt and yt as
+   [value, text] pairs, xl, yl, series (each {pts, shade}) or pts,
+   dots, markPts, labels ({x, y, t, anchor}), aria. Traps: every
+   series is the same green, so two curves are told apart by labels
+   only; the y title is not rotated, sits at x 14, and anything much
+   longer than a symbol clips at the left edge (the live velocity
+   plots lose their first letters; keep yl to "v (m/s)" until a
+   redraw is commissioned); zero
+   based; dots is a cfg switch, not per series. Choose by question:
+   dataGraphSVG when the student reads values off a scale,
+   physicsPlotSVG when the values are given and the shape or the
+   area is the work. */
+function physicsPlotSVG(cfg){
+  var W=340,H=232,L=58,R=16,T=14,B=38,PW=W-L-R,PH=H-T-B;
+  function X(x){return L+PW*x/cfg.xmax;} function Y(y){return T+PH-PH*y/cfg.ymax;}
+  var o="";
+  (cfg.xt||[]).forEach(function(tk){o+='<line x1="'+_sciN(X(tk[0]))+'" y1="'+_sciN(T)+'" x2="'+_sciN(X(tk[0]))+'" y2="'+_sciN(T+PH)+'" stroke="#b9cdc2" stroke-width="1" stroke-dasharray="3 4"/>';
+    o+=figText(X(tk[0]),T+PH+14,tk[1],11,false);});
+  (cfg.yt||[]).forEach(function(tk){o+='<line x1="'+_sciN(L)+'" y1="'+_sciN(Y(tk[0]))+'" x2="'+_sciN(L+PW)+'" y2="'+_sciN(Y(tk[0]))+'" stroke="#b9cdc2" stroke-width="1" stroke-dasharray="3 4"/>';
+    o+=figText(L-6,Y(tk[0]),tk[1],11,false,"end");});
+  o+=_sciArrow(L,T+PH,L+PW,T+PH,1.8)+_sciArrow(L,T+PH,L,T,1.8);
+  o+=figText(L+PW/2,H-4,cfg.xl||"",12,true)+figText(14,T+PH/2,cfg.yl||"",12,true);
+  var series=cfg.series||(cfg.pts?[{pts:cfg.pts,shade:cfg.shade}]:[]);
+  series.forEach(function(s){
+    var path=s.pts.map(function(p,i){return (i?"L":"M")+_sciN(X(p[0]))+" "+_sciN(Y(p[1]));}).join(" ");
+    if(s.shade){var fp=s.pts.map(function(p){return _sciN(X(p[0]))+","+_sciN(Y(p[1]));}).join(" ");
+      o+='<polygon points="'+_sciN(X(s.pts[0][0]))+','+_sciN(Y(0))+' '+fp+' '+_sciN(X(s.pts[s.pts.length-1][0]))+','+_sciN(Y(0))+'" fill="'+"#dcebe2"+'"/>';}
+    o+='<path d="'+path+'" fill="none" stroke="'+FIG_ACC+'" stroke-width="2.4"/>';
+    if(cfg.dots)s.pts.forEach(function(p){o+='<circle cx="'+_sciN(X(p[0]))+'" cy="'+_sciN(Y(p[1]))+'" r="3.4" fill="'+FIG_INK+'"/>';});
+  });
+  (cfg.markPts||[]).forEach(function(p){o+='<circle cx="'+_sciN(X(p[0]))+'" cy="'+_sciN(Y(p[1]))+'" r="3.4" fill="'+FIG_INK+'"/>';});
+  (cfg.labels||[]).forEach(function(lb){o+=figText(X(lb.x),Y(lb.y),lb.t,11,false,lb.anchor||"middle");});
+  return figSVG(W,H,o,cfg.aria||L9("Graph diagram","Diagramme graphique"),{maxW:360});
+}
+
+/* condensedStructureSVG(src), condensedMultiSVG(srcs, labels),
+   condensedPairSVG(a, b), condensedStructureInfo(src): a condensed
+   structural formula parsed into group tiles joined by single,
+   double or triple bonds, branches, (CH2)n rings for n from 3 to 8,
+   and benzene (the two exact strings the bank used). The parse is
+   strict and the refusal is the feature: every tile's incident
+   bond-order sum must equal the valence the group has in condensed
+   notation, and anything the parser cannot account for completely
+   returns null, so a mistyped formula carries no figure rather than
+   a wrong one. Every caller must guard with if(f), and a teacher
+   interface should say why nothing drew. Subscripts must be Unicode
+   subscript characters, not digits. condensedStructureInfo returns
+   {atoms} for a formula that parses, null for one that does not,
+   which is the cheap way to test a formula before offering it. The
+   diagram transcribes the formula it is handed, so if the question
+   asks for the structure, this figure is the answer. */
+var _condensedSubscripts={"\u2082":2,"\u2083":3,"\u2084":4,"\u2085":5,"\u2086":6,"\u2087":7,"\u2088":8,"\u2089":9};
+var _condensedTokens=[
+ ["CONH\u2082",{C:1,O:1,N:1,H:2},1],
+ ["COOH",{C:1,O:2,H:1},1],
+ ["C\u2086H\u2085",{C:6,H:5},1],
+ ["C\u2086H\u2084",{C:6,H:4},2],
+ ["C\u2082H\u2085",{C:2,H:5},1],
+ ["C\u2083H\u2087",{C:3,H:7},1],
+ ["C\u2084H\u2089",{C:4,H:9},1],
+ ["CH\u2083",{C:1,H:3},1],
+ ["CH\u2082",{C:1,H:2},2],
+ ["CH\u2084",{C:1,H:4},0],
+ ["CHO",{C:1,H:1,O:1},1],
+ ["NH\u2082",{N:1,H:2},1],
+ ["CH",{C:1,H:1},3],
+ ["CO",{C:1,O:1},2],
+ ["Cl",{Cl:1},1],
+ ["Br",{Br:1},1],
+ ["OH",{O:1,H:1},1],
+ ["C",{C:1},4],
+ ["O",{O:1},2],
+ ["H",{H:1},1],
+ ["F",{F:1},1],
+ ["I",{I:1},1]
+];
+var _condensedTokenMap={};
+_condensedTokens.forEach(function(t){_condensedTokenMap[t[0]]=t;});
+function _condensedParseSeq(str){
+  var items=[],bonds=[],queued=[],i=0,pending=1;
+  function clone(o){return JSON.parse(JSON.stringify(o));}
+  while(i<str.length){
+    var ch=str.charAt(i);
+    if(ch===" "){i++;continue;}
+    if(ch==="="||ch==="\u2261"){
+      if(pending!==1)return null;
+      pending=(ch==="=")?2:3; i++; continue;
+    }
+    if(ch==="("){
+      if(pending!==1)return null;
+      var depth=0,j=i;
+      for(;j<str.length;j++){
+        var cj=str.charAt(j);
+        if(cj==="(")depth++;
+        else if(cj===")"){depth--; if(depth===0)break;}
+      }
+      if(j>=str.length||depth!==0)return null;
+      var inner=_condensedParseSeq(str.slice(i+1,j));
+      if(!inner)return null;
+      /* A bracketed substituent on its own, as in CH3CH(OH)CH3, parses to
+         an empty sequence with the group left queued; promote the queued
+         group to the branch sequence so the branch is not lost. */
+      if(inner.seq.length===0){
+        if(inner.queued&&inner.queued.length){
+          var qItem=inner.queued[0].seq[0];
+          qItem.branches=inner.queued.slice(1);
+          inner={seq:[qItem],bonds:[]};
+        }else{return null;}
+      }
+      var rep=1,k=j+1;
+      if(k<str.length&&_condensedSubscripts[str.charAt(k)]!==undefined){rep=_condensedSubscripts[str.charAt(k)];k++;}
+      if(inner.seq.length===1&&inner.seq[0].label==="CH\u2082"&&inner.seq[0].branches.length===0&&rep>=2&&items.length>0){
+        for(var r=0;r<rep;r++){bonds.push(1); items.push(clone(inner.seq[0]));}
+      }else{
+        for(var r2=0;r2<rep;r2++){
+          if(items.length>0){items[items.length-1].branches.push(clone(inner));}
+          else{queued.push(clone(inner));}
+        }
+      }
+      i=k; continue;
+    }
+    var matched=null;
+    for(var t=0;t<_condensedTokens.length;t++){
+      if(str.substr(i,_condensedTokens[t][0].length)===_condensedTokens[t][0]){matched=_condensedTokens[t][0];break;}
+    }
+    if(!matched)return null;
+    /* "CHOH" is a CH group bearing an OH group, not the aldehyde group
+       CHO followed by H; condensed notation never writes the latter. */
+    if(matched==="CHO"&&str.substr(i,4)==="CHOH")matched="CH";
+    /* Halogens, OH, and NH2 written mid-sequence are substituents on the
+       previous group (CH3CHClCH3, CH3CHOHCH3), not links in the chain:
+       attach them as branches and let the chain continue past them. */
+    if(matched==="Cl"||matched==="Br"||matched==="F"||matched==="I"||matched==="OH"||matched==="NH\u2082"){
+      if(pending!==1)return null;
+      var sbr={seq:[{label:matched,branches:[]}],bonds:[]};
+      if(items.length>0){items[items.length-1].branches.push(sbr);}
+      else{queued.push(sbr);}
+      i+=matched.length; continue;
+    }
+    var item={label:matched,branches:queued}; queued=[];
+    if(items.length>0)bonds.push(pending);
+    items.push(item); pending=1; i+=matched.length;
+  }
+  if(pending!==1)return null;
+  return {seq:items,bonds:bonds,queued:queued};
+}
+function _condensedBuildGraph(tree){
+  var nodes=[],edges=[],occ={},failed=false;
+  var SLOTS=[[0,-1],[0,1],[-1,-1],[1,-1],[-1,1],[1,1],[0,-2],[0,2]];
+  function placeSeq(seq,bonds,gx,gy,dx,dy){
+    var first=-1,prev=-1;
+    for(var idx=0;idx<seq.length;idx++){
+      var it=seq[idx];
+      var x=gx+dx*idx, y=gy+dy*idx;
+      var key=x+","+y;
+      if(occ[key]){failed=true;return -1;}
+      occ[key]=1;
+      var id=nodes.length;
+      nodes.push({label:it.label,gx:x,gy:y});
+      if(first<0)first=id;
+      if(prev>=0)edges.push([prev,id,bonds[idx-1]||1]);
+      prev=id;
+      for(var b=0;b<it.branches.length;b++){
+        var slot=SLOTS[b%SLOTS.length];
+        var br=it.branches[b];
+        var bid=placeSeq(br.seq,br.bonds,x+slot[0],y+slot[1],slot[0],slot[1]<0?-1:1);
+        if(bid<0){failed=true;return -1;}
+        edges.push([id,bid,1]);
+      }
+    }
+    return first;
+  }
+  var first=placeSeq(tree.seq,tree.bonds,0,0,1,0);
+  if(failed||first<0)return null;
+  return {nodes:nodes,edges:edges};
+}
+function _condensedValidateGraph(g){
+  var sums=[],atoms={},i;
+  for(i=0;i<g.nodes.length;i++)sums.push(0);
+  g.edges.forEach(function(e){sums[e[0]]+=e[2]; sums[e[1]]+=e[2];});
+  for(i=0;i<g.nodes.length;i++){
+    var spec=_condensedTokenMap[g.nodes[i].label];
+    if(!spec||sums[i]!==spec[2])return null;
+    var at=spec[1];
+    for(var k in at){atoms[k]=(atoms[k]||0)+at[k];}
+  }
+  return atoms;
+}
+function _condensedParts(src){
+  if(typeof src!=="string")return null;
+  var s=src.trim(),INK="#17352a";
+  if(s==="six carbon ring, C\u2086H\u2086"||s==="C\u2086H\u2086 ring"){
+    var bbody='<polygon points="110,28 168,61 168,129 110,162 52,129 52,61" fill="none" stroke="'+INK+'" stroke-width="2.2"/><circle cx="110" cy="95" r="30" fill="none" stroke="'+INK+'" stroke-width="2"/>';
+    return {body:bbody,w:220,h:190,atoms:{C:6,H:6}};
+  }
+  var rm=s.match(/^\((CH\u2082)\)(.+) ring$/);
+  if(rm){
+    var n=_condensedSubscripts[rm[2]];
+    if(!n||n<3||n>8)return null;
+    var cx=110,cy=95,R=Math.max(34,23/Math.sin(Math.PI/n)),pts=[],i2,rbody="";
+    for(i2=0;i2<n;i2++){var a=-Math.PI/2+i2*2*Math.PI/n; pts.push([cx+R*Math.cos(a),cy+R*Math.sin(a)]);}
+    for(i2=0;i2<n;i2++){
+      var p1=pts[i2],p2=pts[(i2+1)%n];
+      rbody+='<line x1="'+fmt(p1[0],1)+'" y1="'+fmt(p1[1],1)+'" x2="'+fmt(p2[0],1)+'" y2="'+fmt(p2[1],1)+'" stroke="'+INK+'" stroke-width="2"/>';
+    }
+    for(i2=0;i2<n;i2++){
+      rbody+='<circle cx="'+fmt(pts[i2][0],1)+'" cy="'+fmt(pts[i2][1],1)+'" r="16" fill="#eef6f0" stroke="'+INK+'" stroke-width="1.4"/>'+figText(pts[i2][0],pts[i2][1],"CH\u2082",11,true);
+    }
+    return {body:rbody,w:220,h:190,atoms:{C:n,H:2*n}};
+  }
+  var tree=_condensedParseSeq(s);
+  if(!tree||!tree.seq.length)return null;
+  var g=_condensedBuildGraph(tree);
+  if(!g)return null;
+  var atoms=_condensedValidateGraph(g);
+  if(!atoms)return null;
+  var mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;
+  g.nodes.forEach(function(nd){
+    mnx=Math.min(mnx,nd.gx); mxx=Math.max(mxx,nd.gx);
+    mny=Math.min(mny,nd.gy); mxy=Math.max(mxy,nd.gy);
+  });
+  function X(nd){return 48+(nd.gx-mnx)*62;}
+  function Y(nd){return 46+(nd.gy-mny)*52;}
+  var W=(mxx-mnx)*62+96, H=(mxy-mny)*52+92, body="";
+  g.edges.forEach(function(e){
+    var a=g.nodes[e[0]],b=g.nodes[e[1]];
+    var x1=X(a),y1=Y(a),x2=X(b),y2=Y(b);
+    var dx=x2-x1,dy=y2-y1,len=Math.sqrt(dx*dx+dy*dy)||1,px=-dy/len,py=dx/len;
+    var offs=e[2]===1?[0]:e[2]===2?[-3.6,3.6]:[-4.6,0,4.6];
+    offs.forEach(function(off){
+      body+='<line x1="'+fmt(x1+px*off,1)+'" y1="'+fmt(y1+py*off,1)+'" x2="'+fmt(x2+px*off,1)+'" y2="'+fmt(y2+py*off,1)+'" stroke="'+INK+'" stroke-width="2"/>';
+    });
+  });
+  g.nodes.forEach(function(nd){
+    var wpx=Math.max(34,nd.label.length*8.2+16);
+    body+='<rect x="'+fmt(X(nd)-wpx/2,1)+'" y="'+fmt(Y(nd)-14,1)+'" width="'+fmt(wpx,1)+'" height="28" rx="7" fill="#eef6f0" stroke="'+INK+'" stroke-width="1.4"/>';
+    body+=figText(X(nd),Y(nd)+1,nd.label,13,true);
+  });
+  return {body:body,w:W,h:H,atoms:atoms};
+}
+function condensedStructureSVG(src){
+  var p=_condensedParts(src);
+  if(!p)return null;
+  return '<svg viewBox="0 0 '+p.w+' '+p.h+'" width="340" height="'+Math.round(340*p.h/p.w)+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+L9("Condensed structure diagram for ","Schéma de la structure condensée de ")+src+'">'+p.body+'</svg>';
+}
+function condensedMultiSVG(srcs,labels){
+  var parts=[],i,p;
+  for(i=0;i<srcs.length;i++){
+    p=_condensedParts(srcs[i]);
+    if(!p)return null;
+    parts.push(p);
+  }
+  var W=0,H=0;
+  parts.forEach(function(p2){W=Math.max(W,p2.w); H+=p2.h+(labels?18:6);});
+  var body="",y=0;
+  parts.forEach(function(p2,idx){
+    if(labels){body+=figText(14,y+13,labels[idx],13,true,"start"); y+=18;}
+    body+='<g transform="translate(0,'+y+')">'+p2.body+'</g>';
+    y+=p2.h+6;
+  });
+  return '<svg viewBox="0 0 '+W+' '+H+'" width="340" height="'+Math.round(340*H/W)+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+L9("Condensed structure diagrams","Schémas de structures condensées")+'">'+body+'</svg>';
+}
+function condensedPairSVG(a,b){
+  return condensedMultiSVG([a,b],["A","B"]);
+}
+function condensedStructureInfo(src){
+  var p=_condensedParts(src);
+  return p?{atoms:p.atoms}:null;
+}
+
+/* lewisStructureSVG(formula): a catalogue, not a Lewis engine. 17
+   settled structures (H2O, NH3, CH4, CO2, BF3, PCl3, H2S, BeCl2,
+   CH2O, CCl4, NF3, NH4+, H3O+, HCl, F2, O2, N2, all with Unicode
+   subscripts), bonds, lone pairs and ion brackets, null for
+   anything else. Sulfur dioxide and trioxide are deliberately
+   absent: equivalent resonance forms, and which depiction to show
+   is a subject call. The layout is a flat cross, so it shows
+   connectivity and electrons, not shape, and must not be sold as
+   VSEPR. Guard with if(f). If the question asks a student to draw
+   or recall the structure, this figure bypasses that and leaves
+   counting, which may or may not be the assessed skill. */
+var _lewisSpecs={
+"H\u2082O":{c:"O",clp:2,t:[{s:"H",b:1,lp:0},{s:"H",b:1,lp:0}]},
+"NH\u2083":{c:"N",clp:1,t:[{s:"H",b:1,lp:0},{s:"H",b:1,lp:0},{s:"H",b:1,lp:0}]},
+"CH\u2084":{c:"C",clp:0,t:[{s:"H",b:1,lp:0},{s:"H",b:1,lp:0},{s:"H",b:1,lp:0},{s:"H",b:1,lp:0}]},
+"CO\u2082":{c:"C",clp:0,t:[{s:"O",b:2,lp:2},{s:"O",b:2,lp:2}]},
+"BF\u2083":{c:"B",clp:0,t:[{s:"F",b:1,lp:3},{s:"F",b:1,lp:3},{s:"F",b:1,lp:3}]},
+"PCl\u2083":{c:"P",clp:1,t:[{s:"Cl",b:1,lp:3},{s:"Cl",b:1,lp:3},{s:"Cl",b:1,lp:3}]},
+"H\u2082S":{c:"S",clp:2,t:[{s:"H",b:1,lp:0},{s:"H",b:1,lp:0}]},
+"BeCl\u2082":{c:"Be",clp:0,t:[{s:"Cl",b:1,lp:3},{s:"Cl",b:1,lp:3}]},
+"CH\u2082O":{c:"C",clp:0,t:[{s:"O",b:2,lp:2},{s:"H",b:1,lp:0},{s:"H",b:1,lp:0}]},
+"CCl\u2084":{c:"C",clp:0,t:[{s:"Cl",b:1,lp:3},{s:"Cl",b:1,lp:3},{s:"Cl",b:1,lp:3},{s:"Cl",b:1,lp:3}]},
+"NF\u2083":{c:"N",clp:1,t:[{s:"F",b:1,lp:3},{s:"F",b:1,lp:3},{s:"F",b:1,lp:3}]},
+"NH\u2084\u207A":{c:"N",clp:0,ch:"+",t:[{s:"H",b:1,lp:0},{s:"H",b:1,lp:0},{s:"H",b:1,lp:0},{s:"H",b:1,lp:0}]},
+"H\u2083O\u207A":{c:"O",clp:1,ch:"+",t:[{s:"H",b:1,lp:0},{s:"H",b:1,lp:0},{s:"H",b:1,lp:0}]},
+"HCl":{pair:[{s:"H",lp:0},{s:"Cl",lp:3}],b:1},
+"F\u2082":{pair:[{s:"F",lp:3},{s:"F",lp:3}],b:1},
+"O\u2082":{pair:[{s:"O",lp:2},{s:"O",lp:2}],b:2},
+"N\u2082":{pair:[{s:"N",lp:1},{s:"N",lp:1}],b:3}
+};
+function lewisStructureSVG(formula){
+  var spec=_lewisSpecs[formula];
+  if(!spec)return null;
+  var INK="#17352a",W=320,H=190,CX=160,CY=95;
+  function n2(v){return Math.round(v*10)/10;}
+  function txt(x,y,str,size,bold){
+    return '<text x="'+n2(x)+'" y="'+n2(y)+'" font-size="'+(size||15)+'" fill="'+INK+'" stroke="#ffffff" stroke-width="4" style="paint-order:stroke" stroke-linejoin="round" text-anchor="middle" dominant-baseline="central"'+(bold?' font-weight="bold"':"")+'>'+str+'</text>';
+  }
+  function dots(x,y,angDeg){
+    var a=angDeg*Math.PI/180,px=-Math.sin(a),py=Math.cos(a);
+    return '<circle cx="'+n2(x+px*4.6)+'" cy="'+n2(y+py*4.6)+'" r="2.4" fill="'+INK+'"/><circle cx="'+n2(x-px*4.6)+'" cy="'+n2(y-py*4.6)+'" r="2.4" fill="'+INK+'"/>';
+  }
+  function lpAround(x,y,outDeg,count){
+    var offs=count===1?[0]:count===2?[-42,42]:count===3?[-58,0,58]:[],out="";
+    for(var i=0;i<offs.length;i++){
+      var a=(outDeg+offs[i])*Math.PI/180;
+      out+=dots(x+Math.cos(a)*22,y+Math.sin(a)*22,outDeg+offs[i]);
+    }
+    return out;
+  }
+  function bondLines(x1,y1,x2,y2,order){
+    var dx=x2-x1,dy=y2-y1,len=Math.sqrt(dx*dx+dy*dy)||1,px=-dy/len,py=dx/len;
+    var offs=order===1?[0]:order===2?[-4,4]:[-6,0,6],out="";
+    for(var i=0;i<offs.length;i++){
+      out+='<line x1="'+n2(x1+px*offs[i])+'" y1="'+n2(y1+py*offs[i])+'" x2="'+n2(x2+px*offs[i])+'" y2="'+n2(y2+py*offs[i])+'" stroke="'+INK+'" stroke-width="2"/>';
+    }
+    return out;
+  }
+  var body="";
+  if(spec.pair){
+    var ax=CX-48,ay=CY,bx=CX+48,by=CY;
+    body+=bondLines(ax+15,ay,bx-15,by,spec.b);
+    body+=lpAround(ax,ay,180,spec.pair[0].lp);
+    body+=lpAround(bx,by,0,spec.pair[1].lp);
+    body+=txt(ax,ay,spec.pair[0].s,16,true)+txt(bx,by,spec.pair[1].s,16,true);
+  }else{
+    var dirs=spec.t.length===1?[[1,0]]:spec.t.length===2?[[-1,0],[1,0]]:spec.t.length===3?[[-1,0],[1,0],[0,-1]]:[[ -1,0],[1,0],[0,-1],[0,1]];
+    var R=56,used={},i,d,tx,ty;
+    for(i=0;i<spec.t.length;i++){
+      d=dirs[i];used[d[0]+","+d[1]]=1;
+      tx=CX+d[0]*R;ty=CY+d[1]*R;
+      body+=bondLines(CX+d[0]*15,CY+d[1]*15,tx-d[0]*15,ty-d[1]*15,spec.t[i].b);
+    }
+    var free=[[0,1],[0,-1],[-1,0],[1,0]].filter(function(f){return !used[f[0]+","+f[1]];});
+    for(i=0;i<spec.clp&&i<free.length;i++){
+      d=free[i];
+      body+=dots(CX+d[0]*22,CY+d[1]*22,d[0]!==0?0:90);
+    }
+    for(i=0;i<spec.t.length;i++){
+      d=dirs[i];tx=CX+d[0]*R;ty=CY+d[1]*R;
+      var deg=Math.atan2(d[1],d[0])*180/Math.PI;
+      body+=lpAround(tx,ty,deg,spec.t[i].lp);
+      body+=txt(tx,ty,spec.t[i].s,16,true);
+    }
+    body+=txt(CX,CY,spec.c,16,true);
+    if(spec.ch){
+      body+='<path d="M 58 30 L 46 30 L 46 160 L 58 160 M 262 30 L 274 30 L 274 160 L 262 160" fill="none" stroke="'+INK+'" stroke-width="2"/>';
+      body+=txt(288,42,spec.ch,16,true);
+    }
+  }
+  return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+L9("Lewis structure of ","Structure de Lewis de ")+formula+'">'+body+'</svg>';
+}
+
+/* potentialEnergySVG(R, Pk, Pr, o): one barrier from reactant level
+   R through peak Pk to product level Pr, scaled to the values. o:
+   r, k, p level labels (omit one to leave that level unlabelled,
+   which is how the read-the-diagram items work; the builder never
+   computes a label), ea and dh annotation text for values the stem
+   itself gives, xTitle, yTitle, aria. Exemplary giveaway shape:
+   no tick numbers, so values exist only in the strings the caller
+   passes. Traps: one step only, no intermediate and no catalyst
+   curve; the peak must actually sit above both levels or the curve
+   looks wrong, and nothing checks it. */
+function potentialEnergySVG(R,Pk,Pr,o){
+  o=o||{};
+  var W=340,H=238,yb=192,yt=34;
+  var lo=Math.min(0,R,Pr),hi=Math.max(Pk,R,Pr),pad=(hi-lo)*0.22+8; lo-=pad; hi+=pad;
+  function Y(v){return yb-(v-lo)/(hi-lo)*(yb-yt);}
+  var yR=Y(R),yK=Y(Pk),yP=Y(Pr);
+  var out='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+figEsc(o.aria||L9("Potential energy diagram","Diagramme d'énergie potentielle"))+'">';
+  out+='<line x1="46" y1="20" x2="46" y2="200" stroke="#17352a" stroke-width="1.4"/>';
+  out+='<line x1="46" y1="200" x2="318" y2="200" stroke="#17352a" stroke-width="1.4"/>';
+  out+=figText(170,12,o.yTitle!=null?o.yTitle:L9("Potential energy (kJ)","Énergie potentielle (kJ)"),11.5,false);
+  out+=figText(182,220,o.xTitle!=null?o.xTitle:L9("Reaction progress","Progression de la réaction"),11.5,false);
+  out+='<path d="M66 '+fmt(yR,1)+' L118 '+fmt(yR,1)+' C150 '+fmt(yR,1)+' 164 '+fmt(yK,1)+' 188 '+fmt(yK,1)+' C212 '+fmt(yK,1)+' 226 '+fmt(yP,1)+' 248 '+fmt(yP,1)+' L302 '+fmt(yP,1)+'" fill="none" stroke="#17352a" stroke-width="2.2"/>';
+  if(o.r)out+=figText(92,yR-13,o.r,12,true);
+  if(o.k)out+=figText(188,yK-13,o.k,11.5,false);
+  if(o.p)out+=figText(275,yP-13,o.p,12,true);
+  if(o.ea){
+    out+='<line x1="150" y1="'+fmt(yR,1)+'" x2="150" y2="'+fmt(yK,1)+'" stroke="#b3541e" stroke-width="1.8"/>';
+    out+='<path d="M150 '+fmt(yK,1)+' l-4 7 l8 0 Z" fill="#b3541e"/>';
+    out+='<path d="M150 '+fmt(yR,1)+' l-4 -7 l8 0 Z" fill="#b3541e"/>';
+    out+=figText(158,(yR+yK)/2,o.ea,11,false,"start",{fill:"#b3541e"});
+  }
+  if(o.dh){
+    out+='<line x1="252" y1="'+fmt(yR,1)+'" x2="310" y2="'+fmt(yR,1)+'" stroke="#2e7d4f" stroke-width="1.2" stroke-dasharray="4 3"/>';
+    out+='<line x1="306" y1="'+fmt(yR,1)+'" x2="306" y2="'+fmt(yP,1)+'" stroke="#2e7d4f" stroke-width="1.8"/>';
+    out+='<path d="M306 '+fmt(yP,1)+' l-4 '+(yP>yR?"-7":"7")+' l8 0 Z" fill="#2e7d4f"/>';
+    out+=figText(300,(yR+yP)/2,o.dh,11,false,"end",{fill:"#2e7d4f"});
+  }
+  return out+'</svg>';
+}
+
+/* collinearVectorsSVG(legs, pos, neg, start, note, opts): signed
+   legs end to end above a scaled axis. legs [{v signed, t label}],
+   pos and neg name the directions, start the starting position,
+   note an optional line under the axis. opts: positionLabels,
+   showPositions, aria, as named in the body. The leg labels are the
+   caller's strings, so units live there and an unknown leg is a "?"
+   the caller writes. Traps: horizontal only; a leg label centres on
+   its arrow, so a short leg with a long label collides with its
+   neighbours; the axis is true, so a displacement can be estimated
+   with a ruler against a labelled leg, as every honest diagram can.
+   vectorLanesSVG(lanes, o) is the sibling: one arrow per lane from a
+   shared origin, lanes [{v, east, t}], lengths true to the largest
+   lane, labels the caller's. Relative motion, boats and wind. */
+function collinearVectorsSVG(legs,pos,neg,start,note,opts){
+  opts=opts||{};
+  var cums=[start||0]; legs.forEach(function(l){cums.push(cums[cums.length-1]+l.v);});
+  var lo=Math.min.apply(null,cums.concat([0])),hi=Math.max.apply(null,cums.concat([0]));
+  if(hi-lo<1){hi+=1;lo-=1;}
+  var pad=(hi-lo)*0.14; lo-=pad; hi+=pad;
+  var W=340,H=64+legs.length*34+(note?16:0),L=26,R=26,AX=H-30-(note?16:0);
+  function X(v){return L+(W-L-R)*(v-lo)/(hi-lo);}
+  var o="";
+  if(note)o+=figText(W/2,H-8,note,11,false);
+  o+=_sciArrow(L,AX,W-8,AX,1.8);
+  o+=figText(W-10,AX-12,pos,11,true,"end")+figText(10,AX-12,neg,11,true,"start");
+  var seen={},labelled={};
+  cums.forEach(function(c,ci){var k=Math.round(c*1000);
+    if(!seen[k]){seen[k]=1; o+=figLine(X(c),AX-5,X(c),AX+5,{w:2});}
+    /* Giveaway discipline: by default only the starting position is
+       numbered. The old bank copy printed every cumulative position,
+       which printed the displacement itself on four live entries and
+       did the vector addition on two more (fig-honesty-B leaks 10 to
+       13, trivializes 14 and 15). opts.showPositions:true restores
+       every number, for a question that gives the positions;
+       opts.positionLabels is a per-point list in cumulative order
+       (a string, true for the value itself, or null for no label).
+       The ticks stay either way: the line is drawn true, so it can
+       be measured, which is the house convention. */
+    var lab=opts.positionLabels?opts.positionLabels[ci]:(opts.showPositions||ci===0?true:null);
+    if(lab===true)lab=sciGivenText(c);
+    if(lab!=null&&lab!==""&&!labelled[k]){labelled[k]=1; o+=figText(X(c),AX+16,lab,11,false);}});
+  legs.forEach(function(l,i){var y=26+i*34,x1=X(cums[i]),x2=X(cums[i+1]);
+    o+=_sciArrow(x1,y,x2,y,2.4,i%2?FIG_ALT:FIG_ACC);
+    o+=figText((x1+x2)/2,y-13,l.t,11,false);});
+  return figSVG(W,H,o,opts.aria||L9("Number line diagram","Diagramme sur une droite numérique"),{maxW:360});
+}
+function vectorLanesSVG(lanes,o){
+  o=o||{};
+  var mx=1; lanes.forEach(function(l){mx=Math.max(mx,Math.abs(l.v));});
+  var W=340,H=lanes.length*46+10,OX=178;
+  var o="";
+  lanes.forEach(function(l,i){var y=26+i*46,len=104*Math.abs(l.v)/mx,dir=l.east?1:-1;
+    o+=figText(10,y-12,l.t,11,false,"start");
+    o+=figLine(20,y+8,W-20,y+8,{w:1,dash:"",col:"#b9cdc2"});
+    o+=_sciArrow(OX,y+8,OX+dir*len,y+8,2.6,FIG_ACC);});
+  return figSVG(W,H,o,o.aria||L9("Vector diagram","Diagramme de vecteurs"),{maxW:360});
+}
+
+/* freeBodySVG(forces, objLabel, o): a labelled box with force
+   arrows. Each force {dx, dy, len, t, ox, oy, alt} in screen units
+   (dy positive is down, so gravity is dy:1), or {angle} in degrees
+   in math convention instead (0 to the right, 30 is a rope 30
+   degrees above the horizontal), which is the spelling to teach.
+   dx and dy both nonzero draws the true diagonal too. len is the
+   force value: arrow length is 30 plus 52 times the share of the
+   largest force, ordered but not proportional, and the aria says
+   so whenever any force carries a value; omit len for an unvalued
+   diagram, where every arrow runs the same length. oy offsets
+   parallel arrows so two rightward forces do not sit on each other.
+   Traps: the box is a box, no floor, incline or rope; a long label
+   on a horizontal arrow can run past the canvas edge, as it always
+   could, and the live net-force entry does clip "friction" and its
+   push label at the widest deals (stage 3 render; the axis bytes
+   were preserved on instruction, so the cure, a wider canvas or
+   shorter labels, is named in the report rather than slipped in); net force is never drawn or printed, and should stay that
+   way unless the question gives it. */
+function freeBodySVG(forces,objLabel,o){
+  o=o||{};
+  var W=340,H=210,CX=170,CY=102,mx=1,valued=false;
+  forces.forEach(function(f){if(f.len){mx=Math.max(mx,f.len); valued=true;}});
+  var s=figRect(CX-32,CY-21,64,42,{fill:"#ffffff"});
+  if(objLabel)s+=figText(CX,CY,objLabel,11,true);
+  forces.forEach(function(f){var len=f.len?30+52*f.len/mx:56;
+    var dx=f.dx||0,dy=f.dy||0;
+    if(f.angle!=null){var rad=f.angle*Math.PI/180; dx=Math.cos(rad); dy=-Math.sin(rad);}
+    var ux=dx,uy=dy,n=Math.sqrt(ux*ux+uy*uy)||1; ux/=n; uy/=n;
+    var oy=f.oy||0,x1,y1,x2,y2;
+    if(ux!==0&&uy!==0){
+      /* A true diagonal, which the bank copy could not draw: it
+         forced y constant whenever dx was nonzero and x constant
+         whenever dy was, so a rope at 30 degrees came out vertical.
+         The arrow starts where the ray leaves the box and runs the
+         same ordered length the axis arrows run; the label rides
+         beside the middle of the shaft, on the side the force
+         points toward, so a long label stays on the canvas. */
+      var edge=Math.min(32/Math.abs(ux),21/Math.abs(uy));
+      x1=CX+ux*edge+(f.ox||0); y1=CY+uy*edge+oy;
+      x2=x1+ux*len; y2=y1+uy*len;
+      s+=_sciArrow(x1,y1,x2,y2,2.4,f.alt?FIG_ALT:FIG_ACC);
+      var px=-uy,py=ux; if(py*uy<0){px=-px; py=-py;}
+      if(f.t)s+=figText((x1+x2)/2+px*17,(y1+y2)/2+py*17,f.t,11,false,px>0.7?"start":(px<-0.7?"end":"middle"));
+      return;
+    }
+    x1=CX+ux*34; y1=CY+uy*23+oy; x2=CX+ux*(34+len); y2=CY+uy*(23+len)+oy;
+    if(ux!==0){y1=CY+oy;y2=CY+oy;x1=CX+ux*32;}
+    if(uy!==0){x1=CX;x2=CX;}
+    s+=_sciArrow(x1,y1,x2,y2,2.4,f.alt?FIG_ALT:FIG_ACC);
+    s+=figText(x2+ux*8,y2+uy*14+(ux!==0?-10:0),f.t,11,false,ux>0?"start":(ux<0?"end":"middle"));});
+  /* The aria says what the lengths are, when there are lengths:
+     30 plus 52 times the share of the largest force, so ordered,
+     never proportional. A diagram of unvalued forces keeps the
+     plain description, because there is no scale to disclaim. */
+  return figSVG(W,H,s,o.aria||(valued
+    ?L9("Force diagram: arrow lengths are ordered by size, not drawn to scale","Diagramme de forces : les longueurs des flèches suivent l'ordre des grandeurs, sans être à l'échelle")
+    :L9("Force diagram","Diagramme de forces")),{maxW:360});
+}
+
+/* foodChainSVG(orgs, arrows, o) and foodWebSVG(nodes, links, o).
+   The chain is boxes in a row, arrows true for energy arrows
+   between them, false to leave the organisms unconnected (which is
+   how an order question avoids answering itself); it is spaced for
+   four organisms. The web takes nodes [{n, x, y}] on a 640 by 400
+   canvas and links [preyIndex, eaterIndex], arrows toward the
+   eater, a letter badge per node in node order, so reordering nodes
+   silently re-letters the question. There is no layout at all: the
+   caller places every organism, which is the whole difficulty of a
+   food web, and a teacher offer wants ready-made webs to rename
+   more than it wants this signature. The arrowhead marker id is a
+   deterministic hash of the nodes and links (o.id overrides), so
+   two different webs on one page no longer share a defs id and a
+   seeded deal still reproduces byte for byte; two identical webs
+   still share one, harmlessly, because the marker they share is the
+   same marker. Both gained role and aria in stage 3; o.aria is
+   worth passing, since the default names the kind of diagram and
+   not one organism in it. */
+function foodChainSVG(orgs, arrows, o) {
+  var W = 620, H = 92, bw = 128, gap = (W - 4 * bw) / 3;
+  var s = "<svg viewBox=\"0 0 " + W + " " + H + "\" width=\"100%\" style=\"max-width:620px\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"13\" role=\"img\" aria-label=\"" + figEsc((o&&o.aria)||L9("Food chain diagram","Schéma d\'une chaîne alimentaire")) + "\">";
+  orgs.forEach(function (o, i) {
+    var x = i * (bw + gap);
+    s += "<rect x=\"" + x + "\" y=\"26\" width=\"" + bw + "\" height=\"40\" rx=\"6\" fill=\"#eef6ee\" stroke=\"#1a7f4b\"/>";
+    var words = o.split(" "), lines = [], cur = "";
+    words.forEach(function (w) { if ((cur + " " + w).trim().length > 15) { lines.push(cur.trim()); cur = w; } else cur += " " + w; });
+    lines.push(cur.trim());
+    lines.forEach(function (ln, li) {
+      s += "<text x=\"" + (x + bw / 2) + "\" y=\"" + (40 + li * 15) + "\" text-anchor=\"middle\">" + _sciEsc(ln) + "</text>";
+    });
+    if (arrows && i < orgs.length - 1) {
+      var ax = x + bw + 3;
+      s += "<line x1=\"" + ax + "\" y1=\"46\" x2=\"" + (ax + gap - 6) + "\" y2=\"46\" stroke=\"#333\" stroke-width=\"2\"/>";
+      s += "<polygon points=\"" + (ax + gap - 6) + ",46 " + (ax + gap - 14) + ",41 " + (ax + gap - 14) + ",51\" fill=\"#333\"/>";
+    }
+  });
+  s += "</svg>";
+  return s;
+}
+function foodWebSVG(nodes, links, o) {
+  o=o||{};
+  var mid=o.id||("foodweb-"+_sciHash(JSON.stringify([nodes,links])));
+  var W = 640, H = 400;
+  var s = "<svg viewBox=\"0 0 " + W + " " + H + "\" width=\"100%\" style=\"max-width:640px\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\" role=\"img\" aria-label=\"" + figEsc(o.aria||L9("Food web diagram","Schéma d\'un réseau alimentaire")) + "\">";
+  s += "<defs><marker id=\"" + mid + "\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"3\" orient=\"auto\"><polygon points=\"0,0 8,3 0,6\" fill=\"#555\"/></marker></defs>";
+  links.forEach(function (lk) {
+    var a = nodes[lk[0]], b = nodes[lk[1]];
+    var dx = b.x - a.x, dy = b.y - a.y, len = Math.sqrt(dx * dx + dy * dy) || 1;
+    var ux = dx / len, uy = dy / len;
+    s += "<line x1=\"" + (a.x + ux * 34) + "\" y1=\"" + (a.y + uy * 16) + "\" x2=\"" + (b.x - ux * 38) + "\" y2=\"" + (b.y - uy * 18) + "\" stroke=\"#888\" stroke-width=\"1.5\" marker-end=\"url(#" + mid + ")\"/>";
+  });
+  nodes.forEach(function (nd, i) {
+    var label = String.fromCharCode(65 + i);
+    var w = Math.max(64, nd.n.length * 7.4 + 14);
+    s += "<rect x=\"" + (nd.x - w / 2) + "\" y=\"" + (nd.y - 15) + "\" width=\"" + w + "\" height=\"30\" rx=\"7\" fill=\"#fdfdf5\" stroke=\"#7a6a2f\"/>";
+    s += "<text x=\"" + nd.x + "\" y=\"" + (nd.y + 4) + "\" text-anchor=\"middle\">" + _sciEsc(nd.n) + "</text>";
+    s += "<circle cx=\"" + (nd.x - w / 2 + 2) + "\" cy=\"" + (nd.y - 15) + "\" r=\"9\" fill=\"#1a7f4b\"/>";
+    s += "<text x=\"" + (nd.x - w / 2 + 2) + "\" y=\"" + (nd.y - 11) + "\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"11\" font-weight=\"bold\">" + label + "</text>";
+  });
+  s += "</svg>";
+  return s;
+}
+
+/* Circuits. circuitSeriesSVG(V, labels, o): any number of resistors
+   along the top wire, labels complete with their units.
+   circuitParallelSVG(V, r1, r2, o): exactly two branches, and it
+   appends the ohm symbol itself. That disagreement about who writes
+   the unit is the bank's, preserved because the live calls are
+   written to it: series labels are strings, parallel resistances
+   are numbers. circuitComboSVG(V, r1, r2, r3, o) is one resistor in
+   series with a parallel pair, numbers again.
+   circuitJunctionSVG(a, b, c, o) draws two currents in, c out and a
+   "? A out", so the unknown is built into the scene.
+   circuitLoopDropsSVG(emf, v1, v2, o) likewise: two drops given,
+   the third "drop ? V". V null draws the source unlabelled. The
+   parts kit under them is circuitResistorH and circuitResistorV
+   (x, y, len, label) and circuitBatteryV (x, y, V), fragments for a
+   caller drawing its own wires. Traps: resistors and a source only,
+   no ammeter, voltmeter, switch, lamp or cell count, which is
+   exactly what junior science asks for and the gap a real circuit
+   kit still has to fill; three or more series resistors crowd at a
+   fixed 52 unit zigzag; the junction and loop scenes assume the
+   unknown is the one they mark. */
+function circuitResistorH(x,y,len,label){ // horizontal zigzag resistor centred at x,y
+  var s='<polyline points="'+fmt(x-len/2,1)+','+y+' '+fmt(x-len/2+6,1)+','+y+' '+fmt(x-len/2+11,1)+','+(y-8)+' '+fmt(x-len/2+19,1)+','+(y+8)+' '+fmt(x-len/2+27,1)+','+(y-8)+' '+fmt(x-len/2+35,1)+','+(y+8)+' '+fmt(x-len/2+41,1)+','+y+' '+fmt(x+len/2,1)+','+y+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  if(label)s+=figText(x,y-16,label,11,true);
+  return s;
+}
+function circuitResistorV(x,y,len,label){ // vertical zigzag resistor
+  var s='<polyline points="'+x+','+fmt(y-len/2,1)+' '+x+','+fmt(y-len/2+6,1)+' '+(x-8)+','+fmt(y-len/2+11,1)+' '+(x+8)+','+fmt(y-len/2+19,1)+' '+(x-8)+','+fmt(y-len/2+27,1)+' '+(x+8)+','+fmt(y-len/2+35,1)+' '+x+','+fmt(y-len/2+41,1)+' '+x+','+fmt(y+len/2,1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  if(label)s+=figText(x+14,y,label,11,true,"start");
+  return s;
+}
+function circuitBatteryV(x,y,V){ // battery on a vertical wire segment
+  var s=figLine(x,y-26,x,y-4,{col:FIG_INK,w:2})+figLine(x,y+4,x,y+26,{col:FIG_INK,w:2});
+  s+=figLine(x-14,y-4,x+14,y-4,{col:FIG_INK,w:2.6})+figLine(x-6,y+4,x+6,y+4,{col:FIG_INK,w:2.6});
+  s+=figText(x-10,y,(V!==null&&V!=="")?sciValueText(V)+" V":"",11,true,"end");
+  return s;
+}
+function circuitSeriesSVG(V,labels,o){
+  o=o||{};
+  var top=52, bot=152, x0=64, x1=276, s="";
+  s+=figLine(x0,top,x1,top,{col:FIG_INK,w:2})+figLine(x1,top,x1,bot,{col:FIG_INK,w:2})+figLine(x1,bot,x0,bot,{col:FIG_INK,w:2});
+  var n=labels.length;
+  for(var i=0;i<n;i++){var cx=x0+(x1-x0)*(i+0.5)/n; s+=circuitResistorH(cx,top,52,labels[i]);}
+  s+=figLine(x0,bot,x0,top,{col:FIG_INK,w:2});
+  s+=circuitBatteryV(x0,(top+bot)/2,V);
+  return figSVG(340,178,s,o.aria||L9("Circuit diagram: a source in series with the resistors named in the question, values labelled","Schéma de circuit : une source en série avec les résistances nommées dans la question, valeurs indiquées"),{fixed:true});
+}
+function circuitParallelSVG(V,r1,r2,o){
+  o=o||{};
+  var s=figLine(64,48,276,48,{col:FIG_INK,w:2})+figLine(64,156,276,156,{col:FIG_INK,w:2});
+  s+=figLine(64,48,64,156,{col:FIG_INK,w:2})+circuitBatteryV(64,102,V);
+  s+=figLine(150,48,150,156,{col:FIG_INK,w:2})+circuitResistorV(150,102,52,sciValueText(r1)+" \u03A9");
+  s+=figLine(240,48,240,156,{col:FIG_INK,w:2})+circuitResistorV(240,102,52,sciValueText(r2)+" \u03A9");
+  s+=figDot(150,48,3.5)+figDot(240,48,3.5)+figDot(150,156,3.5)+figDot(240,156,3.5);
+  return figSVG(340,180,s,o.aria||L9("Circuit diagram: a source across two parallel branches, with each branch resistance labelled","Schéma de circuit : une source aux bornes de deux branches en parallèle, chaque résistance indiquée"),{fixed:true});
+}
+function circuitComboSVG(V,r1,r2,r3,o){
+  o=o||{};
+  var s=figLine(56,48,286,48,{col:FIG_INK,w:2})+figLine(56,156,286,156,{col:FIG_INK,w:2});
+  s+=figLine(56,48,56,156,{col:FIG_INK,w:2})+circuitBatteryV(56,102,V);
+  s+=circuitResistorH(112,48,52,sciValueText(r1)+" \u03A9");
+  s+=figLine(196,48,196,84,{col:FIG_INK,w:2})+figLine(196,120,196,156,{col:FIG_INK,w:2})+circuitResistorV(196,102,36,sciValueText(r2)+" \u03A9");
+  s+=figLine(262,48,262,84,{col:FIG_INK,w:2})+figLine(262,120,262,156,{col:FIG_INK,w:2})+circuitResistorV(262,102,36,sciValueText(r3)+" \u03A9");
+  s+=figLine(196,48,262,48,{col:FIG_INK,w:2})+figLine(196,156,262,156,{col:FIG_INK,w:2});
+  s+=figLine(286,48,286,156,{col:FIG_INK,w:2});
+  return figSVG(340,180,s,o.aria||L9("Circuit diagram: one resistor in series with a parallel pair, all values labelled as in the question","Schéma de circuit : une résistance en série avec une paire en parallèle, toutes les valeurs comme dans la question"),{fixed:true});
+}
+function circuitJunctionSVG(a,b,c,o){
+  o=o||{};
+  var cx=168, cy=102, s="";
+  s+=figArrow(52,64,cx-14,cy-6,{col:FIG_ACC,w:2.3})+figText(76,48,fmt(a,2)+L9(" A in"," A entrant"),11,true);
+  s+=figArrow(52,142,cx-14,cy+6,{col:FIG_ACC,w:2.3})+figText(76,162,fmt(b,2)+L9(" A in"," A entrant"),11,true);
+  s+=figArrow(cx+14,cy-6,284,64,{col:FIG_ALT,w:2.3})+figText(258,48,fmt(c,2)+L9(" A out"," A sortant"),11,true);
+  s+=figArrow(cx+14,cy+6,284,142,{col:FIG_ALT,w:2.3})+figText(258,162,L9("? A out","? A sortant"),11,true);
+  s+=figDot(cx,cy,6,{fill:FIG_INK})+figText(cx,cy-18,L9("junction","jonction"),10,true);
+  return figSVG(340,180,s,o.aria||L9("Junction diagram: two currents flow in, one known current and one unknown current flow out","Schéma de jonction : deux courants entrent, un courant connu et un courant inconnu sortent"),{fixed:true});
+}
+function circuitLoopDropsSVG(emf,v1,v2,o){
+  o=o||{};
+  var s=figLine(64,52,276,52,{col:FIG_INK,w:2})+figLine(276,52,276,152,{col:FIG_INK,w:2})+figLine(276,152,64,152,{col:FIG_INK,w:2})+figLine(64,152,64,52,{col:FIG_INK,w:2});
+  s+=circuitBatteryV(64,102,emf);
+  s+=circuitResistorH(128,52,52,L9("drop ","chute ")+fmt(v1,2)+" V")+circuitResistorH(216,52,52,L9("drop ","chute ")+fmt(v2,2)+" V");
+  s+=circuitResistorH(170,152,52,L9("drop ? V","chute ? V"));
+  return figSVG(340,178,s,o.aria||L9("Loop diagram: a battery and three resistors in series, with two potential drops given and the third unknown","Schéma de boucle : une pile et trois résistances en série, deux chutes de potentiel données et la troisième inconnue"),{fixed:true});
+}
+
+/* valuesBarSVG(labels, values, yLabel, o): bars scaled to the
+   largest value, the value printed above each bar. No y ticks or
+   gridlines at all, so it supports "read the number printed" and
+   never "read the value off the axis"; o.showValues:false drops the
+   printed values, which leaves comparison by height alone and is
+   the switch a question asking for a value needs. o.frame:false is
+   the Science 9 clone exact (no border, no aria unless o.aria is
+   passed, plainer text); the default is the Science 8 framed chart
+   with its aria, French mirror wording included. Labels are escaped
+   for ampersand and angle bracket in both, which the Science 8 copy
+   did not do and no live label needed. Traps: no negative or grouped
+   bars; long category labels overlap.
+   valuesLineSVG(xs, ys, xLabel, yLabel, o) is the junior line graph
+   the same two banks copied: five rounded y ticks, every x value
+   numbered, points dotted. It keeps its legacy envelope, with no
+   role or aria unless o.aria is passed, so pass one. For new work
+   dataGraphSVG is the better graph; this one is here so the junior
+   banks have one copy instead of three. */
+function valuesBarSVG(labels, values, yLabel, o){
+  o=o||{};
+  var plain=o.frame===false;
+  var max = Math.max.apply(null, values) * 1.15, base = 285, top = 45, plotH = base - top;
+  var s = plain
+    ? '<svg viewBox="0 0 640 340" width="100%"'+(o.aria?' role="img" aria-label="'+figEsc(o.aria)+'"':"")+' style="max-width:640px" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="12">'
+    : '<svg viewBox="0 0 640 340" width="100%" role="img" aria-label="'+figEsc(o.aria||L9("Bar chart","Diagramme à bandes"))+'" style="max-width:640px;background:#fff;border:1px solid #b9c8d4;border-radius:8px">';
+  var aw=plain?"":' stroke-width="1.6"';
+  s += '<line x1="70" y1="'+base+'" x2="610" y2="'+base+'" stroke="#33475b"'+aw+'/><line x1="70" y1="'+top+'" x2="70" y2="'+base+'" stroke="#33475b"'+aw+'/>';
+  s += '<text x="22" y="170"'+(plain?"":' font-size="12" fill="#33475b"')+' text-anchor="middle" transform="rotate(-90 22 170)">'+_sciEsc(yLabel)+'</text>';
+  var bw = Math.min(64, 480 / values.length), gap = 500 / values.length;
+  for (var i = 0; i < values.length; i++){
+    var h = values[i] / max * plotH, x = 95 + i * gap;
+    s += '<rect x="'+x+'" y="'+(base - h)+'" width="'+bw+'" height="'+h+'" fill="#7fb3d5" stroke="#2e6da4"/>';
+    if(o.showValues!==false)s += '<text x="'+(x + bw / 2)+'" y="'+(base - h - 6)+'" text-anchor="middle"'+(plain?"":' font-size="12"')+' font-weight="bold"'+(plain?"":' fill="#1c2b33"')+'>'+values[i]+'</text>';
+    s += '<text x="'+(x + bw / 2)+'" y="'+(base + 20)+'" text-anchor="middle"'+(plain?"":' font-size="12" fill="#33475b"')+'>'+_sciEsc(labels[i])+'</text>';
+  }
+  return s + '</svg>';
+}
+function valuesLineSVG(xs, ys, xLabel, yLabel, o) {
+  var W = 540, H = 280, base = 232, left = 58, right = W - 25, top = 28;
+  var maxX = Math.max.apply(null, xs), maxY = Math.max.apply(null, ys) * 1.15;
+  function X(v) { return left + v / maxX * (right - left); }
+  function Y(v) { return base - v / maxY * (base - top); }
+  var pts = xs.map(function (x, i) { return X(x).toFixed(1) + "," + Y(ys[i]).toFixed(1); });
+  var s = "<svg viewBox=\"0 0 " + W + " " + H + "\" width=\"100%\" style=\"max-width:540px\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\"" + ((o&&o.aria) ? " role=\"img\" aria-label=\"" + figEsc(o.aria) + "\"" : "") + ">";
+  s += "<line x1=\"" + left + "\" y1=\"" + base + "\" x2=\"" + right + "\" y2=\"" + base + "\" stroke=\"#666\"/>";
+  s += "<line x1=\"" + left + "\" y1=\"" + base + "\" x2=\"" + left + "\" y2=\"" + top + "\" stroke=\"#666\"/>";
+  for (var g = 0; g <= 4; g++) {
+    var gv = maxY * g / 4;
+    s += "<line x1=\"" + left + "\" y1=\"" + Y(gv) + "\" x2=\"" + right + "\" y2=\"" + Y(gv) + "\" stroke=\"#e3eaee\"/>";
+    s += "<text x=\"" + (left - 6) + "\" y=\"" + (Y(gv) + 4) + "\" text-anchor=\"end\">" + Math.round(gv) + "</text>";
+  }
+  s += "<polyline fill=\"none\" stroke=\"#1a6f8f\" stroke-width=\"2.5\" points=\"" + pts.join(" ") + "\"/>";
+  xs.forEach(function (x, i) {
+    s += "<circle cx=\"" + X(x) + "\" cy=\"" + Y(ys[i]) + "\" r=\"3.5\" fill=\"#1a6f8f\"/>";
+    s += "<text x=\"" + X(x) + "\" y=\"" + (base + 18) + "\" text-anchor=\"middle\">" + x + "</text>";
+  });
+  s += "<text x=\"" + (W / 2) + "\" y=\"" + (H - 4) + "\" text-anchor=\"middle\">" + _sciEsc(xLabel) + "</text>";
+  s += "<text x=\"15\" y=\"" + (H / 2) + "\" text-anchor=\"middle\" transform=\"rotate(-90 15 " + (H / 2) + ")\">" + _sciEsc(yLabel) + "</text>";
+  s += "</svg>";
+  return s;
+}
+
+/* heatingCurveSVG(melt, boil, tEnd, yMax, o): two plateaus at the
+   given melting and boiling points, dashed guides, a time axis in
+   5 minute steps. o: showPlateauValues, xTitle, yTitle, aria. The
+   only y numbers are the plateau values themselves, so as shipped
+   this is label lookup, not reading a scale, and the live Grade 7
+   entries are written to that; showPlateauValues:false leaves the
+   guides and the shape, for a question that gives the temperatures
+   in words or asks what a plateau means. It does not add a numbered
+   temperature axis, so it cannot by itself make a scale-reading
+   question. Traps: plateau positions are fixed fractions of the
+   time and the curve stops flat at the boiling point, so the gas
+   never warms; the start temperature is melt minus 18 floored at
+   zero, so a substance melting below 18 starts at its melting point
+   and the first rise vanishes. Honest label: a water heating curve
+   with adjustable numbers. */
+function heatingCurveSVG(melt, boil, tEnd, yMax, o) {
+  o=o||{};
+  var W = 460, H = 300, x0 = 62, x1 = 428, y0 = 252, y1 = 34;
+  function X(t) { return (x0 + (x1 - x0) * t / tEnd).toFixed(1); }
+  function Y(v) { return (y0 - (y0 - y1) * v / yMax).toFixed(1); }
+  var start = Math.max(0, melt - 18);
+  var t1 = tEnd * 0.22, t2 = tEnd * 0.46, t3 = tEnd * 0.72;
+  var pts = X(0) + "," + Y(start) + " " + X(t1) + "," + Y(melt) + " " + X(t2) + "," + Y(melt) +
+    " " + X(t3) + "," + Y(boil) + " " + X(tEnd) + "," + Y(boil);
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="460" height="300" role="img" aria-label="'+figEsc(o.aria||L9("Heating curve graph","Graphique d'une courbe de chauffage"))+'" style="max-width:100%;height:auto">';
+  s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"/>';
+  s += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x1 + '" y2="' + y0 + '" stroke="#33424e" stroke-width="1.5"/>';
+  s += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x0 + '" y2="' + y1 + '" stroke="#33424e" stroke-width="1.5"/>';
+  [melt, boil].forEach(function (v) {
+    s += '<line x1="' + x0 + '" y1="' + Y(v) + '" x2="' + x1 + '" y2="' + Y(v) + '" stroke="#c9d4da" stroke-width="1" stroke-dasharray="4 3"/>';
+    if(o.showPlateauValues!==false)s += '<text x="' + (x0 - 8) + '" y="' + (Y(v) + 4) + '" font-size="12" text-anchor="end" fill="#1c2b33">' + v + '</text>';
+  });
+  s += '<text x="' + (x0 - 8) + '" y="' + (y0 + 4) + '" font-size="12" text-anchor="end" fill="#1c2b33">0</text>';
+  for (var tt = 0; tt <= tEnd; tt += 5) {
+    s += '<text x="' + X(tt) + '" y="' + (y0 + 18) + '" font-size="11" text-anchor="middle" fill="#1c2b33">' + tt + '</text>';
+  }
+  s += '<polyline points="' + pts + '" fill="none" stroke="#b3541e" stroke-width="2.5"/>';
+  s += '<text x="' + ((x0 + x1) / 2) + '" y="' + (H - 6) + '" font-size="12" text-anchor="middle" fill="#1c2b33">'+(o.xTitle!=null?o.xTitle:L9("Time (min)","Temps (min)"))+'</text>';
+  s += '<text x="16" y="' + ((y0 + y1) / 2) + '" font-size="12" text-anchor="middle" fill="#1c2b33" transform="rotate(-90 16 ' + ((y0 + y1) / 2) + ')">'+(o.yTitle!=null?o.yTitle:L9("Temperature (°C)","Température (°C)"))+'</text>';
+  s += '</svg>';
+  return s;
+}
+
+/* Labelled scenes, offered as pictures with text slots, not drawing
+   tools.
+   galvanicCellSVG(lLab, lIon, rLab, rIon, saltLab, o): two beakers,
+   electrodes, salt bridge, voltmeter. Geometry and colours fixed,
+   no anode or cathode marking, no electron flow arrow, no voltage
+   reading, and the builder never labels an electrode's role: if a
+   caller wants anode on the left every time, that pattern is the
+   caller's to own. */
+function galvanicCellSVG(lLab,lIon,rLab,rIon,saltLab,o){
+  o=o||{};
+  var W=360,H=254;
+  var out='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+figEsc(o.aria||L9("Galvanic cell diagram","Schéma d'une pile galvanique"))+'">';
+  out+='<rect x="37" y="140" width="116" height="73" fill="#dceef7"/>';
+  out+='<rect x="207" y="140" width="116" height="73" fill="#dceef7"/>';
+  out+='<path d="M128 152 L128 96 L232 96 L232 152" fill="none" stroke="#c98a2d" stroke-width="9" stroke-linecap="round" opacity="0.65"/>';
+  out+='<path d="M35 108 L35 215 L155 215 L155 108" fill="none" stroke="#17352a" stroke-width="2"/>';
+  out+='<path d="M205 108 L205 215 L325 215 L325 108" fill="none" stroke="#17352a" stroke-width="2"/>';
+  out+='<rect x="86" y="52" width="13" height="104" fill="#b9c4cc" stroke="#17352a" stroke-width="1.6"/>';
+  out+='<rect x="261" y="52" width="13" height="104" fill="#b9c4cc" stroke="#17352a" stroke-width="1.6"/>';
+  out+='<path d="M92 52 L92 38 L267 38 L267 52" fill="none" stroke="#17352a" stroke-width="2"/>';
+  out+='<circle cx="180" cy="38" r="13" fill="#ffffff" stroke="#17352a" stroke-width="1.8"/>';
+  out+=figText(180,38,"V",12,true);
+  out+=figText(180,82,saltLab,11.5,true);
+  out+=figText(95,178,lIon,11,false);
+  out+=figText(265,178,rIon,11,false);
+  out+=figText(95,234,lLab,12,true);
+  out+=figText(265,234,rLab,12,true);
+  return out+'</svg>';
+}
+
+/* springSVG(xlabel, flabel, o): wall, coils, mass, a dashed
+   equilibrium line and a stretch bracket. xlabel labels the
+   bracket, flabel the force arrow, or null for no arrow; an unknown
+   is a "?" the caller writes. o.force:"restoring" points the arrow
+   back toward equilibrium, for the spring force; the default points
+   away from the wall, for an applied force, and choosing wrong is
+   the fault stage 3 fixed on two live entries. o.equilibriumLabel
+   and o.aria override. The spring is always stretched by the same
+   drawn amount whatever xlabel says. That is a documented limit,
+   not a falsehood: nothing else in the picture carries a length, so
+   no dealt value contradicts it, and a proportional version would
+   need an unstretched length or an amplitude mark to be proportional
+   to. No vertical spring; the bracket runs from the equilibrium line
+   to the far edge of the mass while the spring attaches at the near
+   edge, so which point of the mass the line refers to is ambiguous. */
+function springSVG(xlabel,flabel,o){
+  o=o||{};
+  var W=340,H=170,s="";
+  s+=figRect(28,44,10,86,{fill:"#dcebe2"})+figLine(20,150,320,150,{w:2.4});
+  var path="M 38 92 ",x=38;
+  for(var i=0;i<7;i++){x+=13;path+="L "+x+" "+(i%2?74:110)+" ";}
+  path+="L 150 92";
+  s+='<path d="'+path+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
+  s+=figRect(150,66,58,52,{fill:"#ffffff"});
+  s+=figLine(122,44,122,132,{w:1.4,dash:true})+figText(122,32,o.equilibriumLabel!=null?o.equilibriumLabel:L9("equilibrium","équilibre"),10,false);
+  s+=figLine(122,140,208,140,{w:1.6})+figLine(122,134,122,146,{w:1.6})+figLine(208,134,208,146,{w:1.6});
+  s+=figText(165,158,xlabel,11,true);
+  if(flabel&&o.force==="restoring"){
+    /* The spring force, toward equilibrium (fig-honesty-A 3.4: the
+       bank copy drew every force arrow rightward, away from the
+       wall, so the two entries asking for the spring force pointed
+       it opposite to their own solutions). The arrow leaves the
+       mass, in the lane above it rather than over the coils, where a
+       first render lost it, and points back toward the equilibrium
+       line. */
+    s+=_sciArrow(204,52,134,52,2.6,FIG_ACC)+figText(192,36,flabel,12,true);
+  }else if(flabel)s+=_sciArrow(208,92,272,92,2.4)+figText(262,74,flabel,12,true,"end");
+  return figSVG(W,H,s,o.aria||L9("Spring diagram","Schéma d'un ressort"),{maxW:360});
+}
+
+/* bohrLevelEnergy(n) is -13.6/n^2 eV at 3 significant figures, the
+   function that used to live in a unit slice the figure helper could
+   not stand alone without. bohrLevelsSVG(nmax, ni, nf, dir, o):
+   hydrogen levels 1 to nmax at true 1/n squared heights, an optional
+   photon arrow for dir "down" or "up" (anything else draws no arrow,
+   silently, as it always did). Level energies are printed by
+   default because the live entries are written to a textbook diagram
+   that carries them; o.showLevelEnergies:false numbers the levels
+   only, for a question that assesses E = -13.6/n^2 itself. The
+   photon energy is never labelled either way. Hydrogen only. True
+   heights have a price, seen in the stage 3 render: at nmax 6 the
+   n = 3 to 6 labels sit on top of each other. The live entries draw
+   it that way and this stage preserved their bytes; a taller canvas
+   is a redraw for Jason to commission, not a silent fix. */
+function bohrLevelEnergy(n){return _sciSfR(-13.6/(n*n),3);}
+function bohrLevelsSVG(nmax,ni,nf,dir,o){
+  o=o||{};
+  var s="", x0=104, x1=238;
+  function yOf(n){return 176-(1-1/(n*n))*128;}
+  for(var n=1;n<=nmax;n++){
+    var y=yOf(n);
+    s+=figLine(x0,y,x1,y,{col:FIG_INK,w:2});
+    s+=figText(x0-8,y,"n = "+n,11,true,"end");
+    if(o.showLevelEnergies!==false)s+=figText(x1+8,y,sciGivenText(bohrLevelEnergy(n))+" eV",11,false,"start");
+  }
+  if(dir==="down"&&ni&&nf)s+=figArrow(258,yOf(ni),258,yOf(nf),{col:FIG_ALT,w:2.4})+figText(272,(yOf(ni)+yOf(nf))/2,"photon",10,false,"start");
+  if(dir==="up"&&ni&&nf)s+=figArrow(258,yOf(ni),258,yOf(nf),{col:FIG_ACC,w:2.4})+figText(272,(yOf(ni)+yOf(nf))/2,"photon",10,false,"start");
+  return figSVG(340,192,s,o.aria||(o.showLevelEnergies===false
+    ?L9("Bohr energy level diagram for hydrogen: levels numbered, energies not labelled, with the drawn transition shown by an arrow","Diagramme des niveaux d'énergie de Bohr pour l'hydrogène : niveaux numérotés, énergies non indiquées, transition montrée par une flèche")
+    :L9("Bohr energy level diagram for hydrogen: level energies from the level formula, with the drawn transition shown by an arrow and the photon energy not labelled","Diagramme des niveaux d'énergie de Bohr pour l'hydrogène : énergies des niveaux selon la formule, transition montrée par une flèche, énergie du photon non indiquée")),{fixed:true});
+}
+/* ============ figscience END ============ */

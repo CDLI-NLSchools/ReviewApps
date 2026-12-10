@@ -45,54 +45,8 @@ function s7TolCurveSVG(sp) {
   return s;
 }
 
-/* F3: food chain boxes. arrows=true draws energy arrows between the
-   boxes; arrows=false leaves the organisms unconnected. */
-function s7ChainSVG(orgs, arrows) {
-  var W = 620, H = 92, bw = 128, gap = (W - 4 * bw) / 3;
-  var s = "<svg viewBox=\"0 0 " + W + " " + H + "\" width=\"100%\" style=\"max-width:620px\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"13\">";
-  orgs.forEach(function (o, i) {
-    var x = i * (bw + gap);
-    s += "<rect x=\"" + x + "\" y=\"26\" width=\"" + bw + "\" height=\"40\" rx=\"6\" fill=\"#eef6ee\" stroke=\"#1a7f4b\"/>";
-    var words = o.split(" "), lines = [], cur = "";
-    words.forEach(function (w) { if ((cur + " " + w).trim().length > 15) { lines.push(cur.trim()); cur = w; } else cur += " " + w; });
-    lines.push(cur.trim());
-    lines.forEach(function (ln, li) {
-      s += "<text x=\"" + (x + bw / 2) + "\" y=\"" + (40 + li * 15) + "\" text-anchor=\"middle\">" + s7Esc(ln) + "</text>";
-    });
-    if (arrows && i < orgs.length - 1) {
-      var ax = x + bw + 3;
-      s += "<line x1=\"" + ax + "\" y1=\"46\" x2=\"" + (ax + gap - 6) + "\" y2=\"46\" stroke=\"#333\" stroke-width=\"2\"/>";
-      s += "<polygon points=\"" + (ax + gap - 6) + ",46 " + (ax + gap - 14) + ",41 " + (ax + gap - 14) + ",51\" fill=\"#333\"/>";
-    }
-  });
-  s += "</svg>";
-  return s;
-}
+/* Stage 3 (Dec 10, 2026): foodChainSVG, foodWebSVG and heatingCurveSVG moved to the shell, snippets/figscience.js.txt. */
 
-/* F4: food web. nodes: [{n, x, y}] on a 640x400 canvas; links:
-   [preyIndex, eaterIndex], arrows point in the direction of energy
-   flow (toward the eater). Each node carries a letter badge. */
-function s7WebSVG(nodes, links) {
-  var W = 640, H = 400;
-  var s = "<svg viewBox=\"0 0 " + W + " " + H + "\" width=\"100%\" style=\"max-width:640px\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\">";
-  s += "<defs><marker id=\"s7ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"3\" orient=\"auto\"><polygon points=\"0,0 8,3 0,6\" fill=\"#555\"/></marker></defs>";
-  links.forEach(function (lk) {
-    var a = nodes[lk[0]], b = nodes[lk[1]];
-    var dx = b.x - a.x, dy = b.y - a.y, len = Math.sqrt(dx * dx + dy * dy) || 1;
-    var ux = dx / len, uy = dy / len;
-    s += "<line x1=\"" + (a.x + ux * 34) + "\" y1=\"" + (a.y + uy * 16) + "\" x2=\"" + (b.x - ux * 38) + "\" y2=\"" + (b.y - uy * 18) + "\" stroke=\"#888\" stroke-width=\"1.5\" marker-end=\"url(#s7ah)\"/>";
-  });
-  nodes.forEach(function (nd, i) {
-    var label = String.fromCharCode(65 + i);
-    var w = Math.max(64, nd.n.length * 7.4 + 14);
-    s += "<rect x=\"" + (nd.x - w / 2) + "\" y=\"" + (nd.y - 15) + "\" width=\"" + w + "\" height=\"30\" rx=\"7\" fill=\"#fdfdf5\" stroke=\"#7a6a2f\"/>";
-    s += "<text x=\"" + nd.x + "\" y=\"" + (nd.y + 4) + "\" text-anchor=\"middle\">" + s7Esc(nd.n) + "</text>";
-    s += "<circle cx=\"" + (nd.x - w / 2 + 2) + "\" cy=\"" + (nd.y - 15) + "\" r=\"9\" fill=\"#1a7f4b\"/>";
-    s += "<text x=\"" + (nd.x - w / 2 + 2) + "\" y=\"" + (nd.y - 11) + "\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"11\" font-weight=\"bold\">" + label + "</text>";
-  });
-  s += "</svg>";
-  return s;
-}
 
 /* F1: pond ecosystem scene (drawn once). Numbered callouts:
    1 sunlight warming the pond surface, 2 rain shower over the pond,
@@ -458,34 +412,6 @@ function s7TimeStripSVG() {
    H3: specific heat bar display, drawn from the item's own values.
    H4: two-line temperature graph for the absorption investigation. */
 
-// H1: temperature-time heating curve. melt and boil are the plateau
-// temperatures; tEnd the final time; yMax the top of the temperature axis.
-function s7HeatingCurveSVG(melt, boil, tEnd, yMax) {
-  var W = 460, H = 300, x0 = 62, x1 = 428, y0 = 252, y1 = 34;
-  function X(t) { return (x0 + (x1 - x0) * t / tEnd).toFixed(1); }
-  function Y(v) { return (y0 - (y0 - y1) * v / yMax).toFixed(1); }
-  var start = Math.max(0, melt - 18);
-  var t1 = tEnd * 0.22, t2 = tEnd * 0.46, t3 = tEnd * 0.72;
-  var pts = X(0) + "," + Y(start) + " " + X(t1) + "," + Y(melt) + " " + X(t2) + "," + Y(melt) +
-    " " + X(t3) + "," + Y(boil) + " " + X(tEnd) + "," + Y(boil);
-  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="460" height="300" role="img" aria-label="Heating curve graph" style="max-width:100%;height:auto">';
-  s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"/>';
-  s += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x1 + '" y2="' + y0 + '" stroke="#33424e" stroke-width="1.5"/>';
-  s += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x0 + '" y2="' + y1 + '" stroke="#33424e" stroke-width="1.5"/>';
-  [melt, boil].forEach(function (v) {
-    s += '<line x1="' + x0 + '" y1="' + Y(v) + '" x2="' + x1 + '" y2="' + Y(v) + '" stroke="#c9d4da" stroke-width="1" stroke-dasharray="4 3"/>';
-    s += '<text x="' + (x0 - 8) + '" y="' + (Y(v) + 4) + '" font-size="12" text-anchor="end" fill="#1c2b33">' + v + '</text>';
-  });
-  s += '<text x="' + (x0 - 8) + '" y="' + (y0 + 4) + '" font-size="12" text-anchor="end" fill="#1c2b33">0</text>';
-  for (var tt = 0; tt <= tEnd; tt += 5) {
-    s += '<text x="' + X(tt) + '" y="' + (y0 + 18) + '" font-size="11" text-anchor="middle" fill="#1c2b33">' + tt + '</text>';
-  }
-  s += '<polyline points="' + pts + '" fill="none" stroke="#b3541e" stroke-width="2.5"/>';
-  s += '<text x="' + ((x0 + x1) / 2) + '" y="' + (H - 6) + '" font-size="12" text-anchor="middle" fill="#1c2b33">Time (min)</text>';
-  s += '<text x="16" y="' + ((y0 + y1) / 2) + '" font-size="12" text-anchor="middle" fill="#1c2b33" transform="rotate(-90 16 ' + ((y0 + y1) / 2) + ')">Temperature (°C)</text>';
-  s += '</svg>';
-  return s;
-}
 
 // H2: the three states at two temperatures. Dots are particle positions;
 // arrow length stands for particle speed. Drawn once as a constant.
@@ -836,7 +762,7 @@ var S7_WEB_MEADOW = {
   ],
   links: [[0, 2], [0, 3], [1, 2], [1, 4], [2, 5], [2, 3], [5, 6], [3, 6], [3, 7], [6, 7]]
 };
-function s7WebQ(web) { return s7WebSVG(web.nodes, web.links); }
+function s7WebQ(web) { return foodWebSVG(web.nodes, web.links); }
 
 /* ---------- SC7.1.1 Biotic and abiotic factors ---------- */
 
@@ -1138,7 +1064,7 @@ E("s7-u1-chain-order", 1, ["SC7.1.5"], 1, "var", varset([
       "Algae -> water flea -> minnow -> heron",
       ["Algae -> minnow -> water flea -> heron", "Heron -> minnow -> water flea -> algae", "Water flea -> algae -> minnow -> heron"],
       "Energy flows from the organism eaten to the eater. Algae (producer) are eaten by water fleas, water fleas by minnows, and minnows by herons, so the chain runs algae, water flea, minnow, heron.", {});
-    q.figure = s7ChainSVG(["Heron", "Minnow", "Algae", "Water flea"], false);
+    q.figure = foodChainSVG(["Heron", "Minnow", "Algae", "Water flea"], false);
     return q;
   },
   function () {
@@ -1146,7 +1072,7 @@ E("s7-u1-chain-order", 1, ["SC7.1.5"], 1, "var", varset([
       "a consumer that is eaten by the heron",
       ["a consumer that eats the heron", "a decomposer that breaks down the algae", "a producer that feeds the water flea"],
       "Arrows point in the direction of energy flow, from the organism eaten to the eater. The arrow runs from the minnow to the heron, so the heron eats the minnow; the minnow is a consumer (it eats the water flea) and is itself prey for the heron.", {});
-    q.figure = s7ChainSVG(["Algae", "Water flea", "Minnow", "Heron"], true);
+    q.figure = foodChainSVG(["Algae", "Water flea", "Minnow", "Heron"], true);
     return q;
   }
 ]), ["Arrows in a food chain point from the food to the feeder: follow the energy.", "Start every chain at the producer and ask, at each step, who eats this?"]);
@@ -3042,7 +2968,7 @@ E("s7-u2-plateau-read", 2, ["SC7.4.4"], 2, "var", varset([
        "Nowhere; the kinetic energy is used up by the changes of state"],
       "Temperature measures average kinetic energy, so kinetic energy rises exactly where the temperature rises: the three sloping sections. Along the flat sections (the plateaus at 0 °C and 100 °C) the temperature, and so the average kinetic energy, holds steady while the added energy breaks attractions between particles instead.",
       {});
-    q.figure = s7HeatingCurveSVG(0, 100, 30, 120);
+    q.figure = heatingCurveSVG(0, 100, 30, 120);
     return q;
   },
   function () {
@@ -3053,7 +2979,7 @@ E("s7-u2-plateau-read", 2, ["SC7.4.4"], 2, "var", varset([
        "The water is cooling down between bursts of heating, then warming up again afterward"],
       "A plateau means energy is being added but the temperature is not rising: the energy is being used to break attractions between particles as the state changes. Melting happens at 0 °C and boiling at 100 °C for water.",
       {});
-    q.figure = s7HeatingCurveSVG(0, 100, 30, 120);
+    q.figure = heatingCurveSVG(0, 100, 30, 120);
     return q;
   }
 ]), ["Find the flat sections first; they are the plateaus.", "Where the line climbs, kinetic energy climbs; where it is flat, the state is changing."]);
@@ -3087,7 +3013,7 @@ E("s7-u2-cr-plateau", 2, ["SC7.4.4"], 2, "var", varset([
       ["melts at 40", "boils at 140", "energy breaks attractions between particles"],
       "<b>Model answer:</b> (a) The first plateau is at 40 °C, so the substance melts at 40 °C; the second plateau is at 140 °C, so it boils at 140 °C. (b) During a change of state, the added energy is used to break the attractions between particles, pulling them out of their solid arrangement (melting) or free of the liquid altogether (boiling). None of the energy goes into speeding the particles up, so their average kinetic energy, and therefore the temperature, stays the same until the change is finished.<br><br><b>Marking points:</b> 1 mark for both plateau temperatures read correctly from the graph (40 °C and 140 °C); 1 mark for energy breaking attractions during a change of state; 1 mark for linking steady temperature to unchanged average kinetic energy.",
       {});
-    q.figure = s7HeatingCurveSVG(40, 140, 30, 160);
+    q.figure = heatingCurveSVG(40, 140, 30, 160);
     return q;
   }
 ]), ["Read the two plateau heights off the temperature axis first.", "Then explain the plateaus: energy breaks attractions, so particle speed and temperature hold steady."]);
@@ -3833,7 +3759,7 @@ E("s7-u2-graph-choice", 2, ["SC7.6.5"], 2, "gen", function () {
      "It melts at " + c.melt + " °C and boils at " + (c.boil + 20) + " °C"],
     "Changes of state happen along the plateaus, where the temperature holds steady. The first plateau sits at " + c.melt + " °C, so that is the melting temperature; the second sits at " + c.boil + " °C, the boiling temperature. Only water melts at 0 °C and boils at 100 °C; every substance has its own pair of values.",
     {});
-  q.figure = s7HeatingCurveSVG(c.melt, c.boil, 30, c.yMax);
+  q.figure = heatingCurveSVG(c.melt, c.boil, 30, c.yMax);
   return q;
 }, ["Find the two flat sections and read their heights off the temperature axis.", "First plateau is melting, second is boiling; only water is 0 and 100."]);
 

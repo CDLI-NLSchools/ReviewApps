@@ -1,7 +1,7 @@
 // CRMARKS: u3-76-cr-family-identify=2
 // Chemistry 2202 Review, Unit 3: Organic Chemistry. Fragment file: E(...) registrations only.
-// Tranche 7 (Nov 2026): condensed structure figures (chemCondensedFigure and
-// chemPairFigure in bank-helpers.js) attach to entries whose stem already
+// Tranche 7 (Nov 2026): condensed structure figures (condensedStructureSVG and
+// condensedPairSVG in bank-helpers.js) attach to entries whose stem already
 // prints the structure. Attach-only; no stem, answer, or solution changes.
 // CRMARKS: u3-73-formula-from-name=2
 // CRMARKS: u3-73-name-hard=2
@@ -96,7 +96,7 @@ E("u3-71-carbon-bonds",3,["7.1"],1,"gen",function(){
   var q=mcq(prompts[ph],"4",ds,
     "Carbon has four electrons in its outer shell. It shares them in four covalent bonds, so each carbon atom forms four bonds in total. A double bond counts as two bonds and a triple bond counts as three.",
     {compound:c[0],form:ph});
-  if(ph===0||ph===2||ph===4){var f=chemCondensedFigure(c[1]); if(f)q.figure=f;}
+  if(ph===0||ph===2||ph===4){var f=condensedStructureSVG(c[1]); if(f)q.figure=f;}
   return q;
 });
 E("u3-71-catenation",3,["7.1"],1,"gen",function(){
@@ -141,7 +141,7 @@ E("u3-71-bond-types",3,["7.1"],2,"gen",function(){
     q=mcq("Which statement about the carbon to carbon bonds in "+it[0]+" ("+it[1]+") is true?",
       correct,ds2,sol,{compound:it[0],form:form});
   }
-  var f=chemCondensedFigure(it[1]); if(f)q.figure=f;
+  var f=condensedStructureSVG(it[1]); if(f)q.figure=f;
   return q;
 });
 E("u3-71-why-many-var",3,["7.1"],2,"var",varset([
@@ -188,7 +188,7 @@ E("u3-72-family-from-structure",3,["7.2"],2,"gen",function(){
   var q=mcq("To which family does the compound "+shown+" belong?",it[2],ds,
     "Classify by the bonding and the functional group present. The structure "+it[1]+" shows the features of the "+it[2]+" family.",
     {compound:it[0],form:form});
-  var f=chemCondensedFigure(it[1]); if(f)q.figure=f;
+  var f=condensedStructureSVG(it[1]); if(f)q.figure=f;
   return q;
 });
 E("u3-72-family-from-name",3,["7.2"],1,"gen",function(){
@@ -241,7 +241,7 @@ E("u3-72-classify-pair",3,["7.2"],2,"gen",function(){
     correct,ds,
     "Classify each compound on its own first. A, "+a[0]+", is a member of the "+a[2]+" family. B, "+b[0]+", is a member of the "+b[2]+" family. Only one option states both correctly.",
     {a:a[0],b:b[0]});
-  var f=chemPairFigure(a[1],b[1]); if(f)q.figure=f;
+  var f=condensedPairSVG(a[1],b[1]); if(f)q.figure=f;
   return q;
 });
 E("u3-72-saturation",3,["7.3"],2,"gen",function(){
@@ -255,7 +255,7 @@ E("u3-72-saturation",3,["7.3"],2,"gen",function(){
   var q=mcq("How is the compound "+shown+" best described?",correct,ds,
     (sat?"Saturated hydrocarbons hold the maximum possible number of hydrogens, with single bonds only (rings included). ":"Unsaturated hydrocarbons contain a double or triple bond, so they hold fewer hydrogens than the saturated compound with the same number of carbons. ")+"The compound shown is "+it[0]+", so it is "+(sat?"saturated.":"unsaturated."),
     {compound:it[0],sat:sat,rep:rep});
-  if(rep===1){var f=chemCondensedFigure(it[1]); if(f)q.figure=f;}
+  if(rep===1){var f=condensedStructureSVG(it[1]); if(f)q.figure=f;}
   return q;
 });
 E("u3-72-formula-family",3,["7.2"],1,"gen",function(){
@@ -301,7 +301,7 @@ E("u3-73-name-alkane",3,["7.3"],2,"gen",function(){
     var q=mcq("What is the IUPAC name of "+it[0]+"?"+ctx,it[1],ds,
       "Find the longest chain first, then number it to give the branches the lowest positions. The structure "+it[0]+" is named "+it[1]+".",
       {mode:mode,compound:it[1]});
-    var f=chemCondensedFigure(it[0]); if(f)q.figure=f;
+    var f=condensedStructureSVG(it[0]); if(f)q.figure=f;
     return q;
   }
   var ds2=shuffle(structs.filter(function(x){return x!==it[0];})).slice(0,3);
@@ -323,7 +323,7 @@ E("u3-73-name-unsaturated",3,["7.3"],2,"gen",function(){
   if(mode===0){
     var ds=shuffle(names.filter(function(x){return x!==it[1];})).slice(0,3);
     var q0=mcq("What is the IUPAC name of "+it[0]+"?",it[1],ds,sol,{mode:mode,compound:it[1]});
-    var f0=chemCondensedFigure(it[0]); if(f0)q0.figure=f0;
+    var f0=condensedStructureSVG(it[0]); if(f0)q0.figure=f0;
     return q0;
   }
   if(mode===1){
@@ -336,7 +336,7 @@ E("u3-73-name-unsaturated",3,["7.3"],2,"gen",function(){
   var cand=[alkaneName,otherBond,branched].filter(function(x){return x!==it[1];});
   var ds3=shuffle(cand.concat(names.filter(function(x){return x!==it[1]&&cand.indexOf(x)<0;}))).slice(0,3);
   var q2=mcq("A compound has the condensed structure "+it[0]+". What is its correct IUPAC name?",it[1],ds3,sol,{mode:mode,compound:it[1]});
-  var f2=chemCondensedFigure(it[0]); if(f2)q2.figure=f2;
+  var f2=condensedStructureSVG(it[0]); if(f2)q2.figure=f2;
   return q2;
 });
 E("u3-73-formula-from-name",3,["7.3"],2,"gen",function(){
@@ -381,7 +381,7 @@ E("u3-73-chain-length",3,["7.3"],2,"gen",function(){
       "Trace the longest unbroken run of carbon atoms through the structure, turning at a branch if that gives a longer run. Branch carbons hanging off the chain do not count. The longest chain has "+it[1]+" carbons.",
       {ask:"parent",struct:it[0]});
   }
-  var f=chemCondensedFigure(it[0]); if(f)q.figure=f;
+  var f=condensedStructureSVG(it[0]); if(f)q.figure=f;
   return q;
 });
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. 7.3 names providing the IUPAC name for aliphatic compounds; longest chain, lowest numbers, branches named in front is the taught naming routine however branched the chain.
@@ -425,7 +425,7 @@ E("u3-73-name-hard",3,["7.3"],2,"gen",function(){
   var q=textq(prompt,answers,
     "Find the longest chain containing any multiple bond. Number it so the multiple bond, then the branches, get the lowest positions. Name the branches with their positions in front of the parent name. The name is "+it.name+".",
     {name:it.name,form:form});
-  var f=chemCondensedFigure(it.struct); if(f)q.figure=f;
+  var f=condensedStructureSVG(it.struct); if(f)q.figure=f;
   return q;
 });
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. Count the carbons from the name, branches included, then apply the family general formula; 7.3 names writing the formula.
@@ -497,7 +497,7 @@ E("u3-74-shared-formula",3,["7.4"],2,"gen",function(){
     var qT=textq(promptT,[t[6]],
       "Count the atoms in any one structure, including branch carbons and the hydrogens on each group. All three give the same count, "+t[7]+". Write the formula without subscripts, for example C5H12.",
       {formula:t[6],triple:true});
-    var fT=chemMultiFigure([t[1],t[3],t[5]],null); if(fT)qT.figure=fT;
+    var fT=condensedMultiSVG([t[1],t[3],t[5]],null); if(fT)qT.figure=fT;
     return qT;
   }
   var it=pick(PAIRS);
@@ -505,7 +505,7 @@ E("u3-74-shared-formula",3,["7.4"],2,"gen",function(){
   var q=textq(prompt,[it[4]],
     "Count the atoms in one structure, including every branch. Both structures contain the same atoms, giving "+it[5]+". Write the formula without subscripts, for example C5H12.",
     {formula:it[4],triple:false});
-  var f=chemMultiFigure([it[1],it[3]],null); if(f)q.figure=f;
+  var f=condensedMultiSVG([it[1],it[3]],null); if(f)q.figure=f;
   return q;
 });
 E("u3-74-evaluate-claim",3,["7.4"],2,"gen",function(){
@@ -559,7 +559,7 @@ E("u3-74-relationship",3,["7.4"],2,"gen",function(){
     "Compare the molecular formulas first, then the structures. For this pair the correct description is: "+S[cat]+".",
     {pair:pair[0],cat:cat,form:form});
   function structOf(s){return s.slice(s.indexOf("(")+1,s.lastIndexOf(")"));}
-  var f=chemPairFigure(structOf(pair[0]),structOf(pair[1])); if(f)q.figure=f;
+  var f=condensedPairSVG(structOf(pair[0]),structOf(pair[1])); if(f)q.figure=f;
   return q;
 });
 
@@ -584,7 +584,7 @@ E("u3-75-name-derivative",3,["7.5"],2,"gen",function(){
   var it=pick(T); var mode=ri(0,3); var ph=pick([""," A sample in the lab is identified from its structure."," The compound is a simple derivative of benzene."]);
   var names=T.map(function(x){return x[0];}); var structs=T.map(function(x){return x[1];}); var forms=T.map(function(x){return x[2];});
   var sol="Simple benzene derivatives are named for the group that replaces a ring hydrogen. "+it[0]+" has the structure "+it[1]+" and formula "+it[2]+".";
-  if(mode===0){var q0=mcq("What is the name of the compound with structure "+it[1]+"?"+ph,it[0],shuffle(names.filter(function(x){return x!==it[0];})).slice(0,3),sol,{mode:mode,compound:it[0]}); var f0=chemCondensedFigure(it[1]); if(f0)q0.figure=f0; return q0;}
+  if(mode===0){var q0=mcq("What is the name of the compound with structure "+it[1]+"?"+ph,it[0],shuffle(names.filter(function(x){return x!==it[0];})).slice(0,3),sol,{mode:mode,compound:it[0]}); var f0=condensedStructureSVG(it[1]); if(f0)q0.figure=f0; return q0;}
   if(mode===1){return mcq("Which structure matches the name "+it[0]+"?"+ph,it[1],shuffle(structs.filter(function(x){return x!==it[1];})).slice(0,3),sol,{mode:mode,compound:it[0]});}
   if(mode===2){return mcq("Which molecular formula matches "+it[0]+"?"+ph,it[2],shuffle(forms.filter(function(x){return x!==it[2];})).slice(0,3),sol,{mode:mode,compound:it[0]});}
   return mcq("A compound has the molecular formula "+it[2]+". Which structure could it have?"+ph,it[1],shuffle(structs.filter(function(x){return x!==it[1];})).slice(0,3),sol,{mode:mode,compound:it[0]});
@@ -601,7 +601,7 @@ E("u3-75-aromatic-formula",3,["7.5"],2,"gen",function(){
   var q=textq(prompt,[it[1]],
     "Start from the benzene ring, C\u2086H\u2086. Each group that replaces a ring hydrogen removes one H and adds its own atoms. Counting all atoms in "+it[0]+" gives "+it[2]+". Write the formula without subscripts, keeping the order C, then H, then other elements, for example C7H8.",
     {name:it[0],form:form});
-  if(it[3]&&form===2){var f=chemCondensedFigure(it[3]); if(f)q.figure=f;}
+  if(it[3]&&form===2){var f=condensedStructureSVG(it[3]); if(f)q.figure=f;}
   return q;
 });
 E("u3-75-aromatic-or-aliphatic",3,["7.5"],2,"gen",function(){
@@ -614,7 +614,7 @@ E("u3-75-aromatic-or-aliphatic",3,["7.5"],2,"gen",function(){
   var q=mcq("How is the compound "+shown+" classified?",correct,ds,
     (arom?"Aromatic compounds contain a benzene ring. ":"Aliphatic compounds are chains or non benzene rings, with no benzene ring present. ")+"The compound shown is "+it[0]+", so it is "+(arom?"aromatic.":"aliphatic."),
     {compound:it[0],arom:arom,rep:rep});
-  if(rep===1){var f=chemCondensedFigure(it[1]); if(f)q.figure=f;}
+  if(rep===1){var f=condensedStructureSVG(it[1]); if(f)q.figure=f;}
   return q;
 });
 // Level 3 audit Nov 29, 2026: Retagged 3 to 1. Every variant is decided by one recalled distinction (a benzene ring makes a compound aromatic) or by one subtraction from the two formulas given in the stem.
@@ -666,7 +666,7 @@ E("u3-76-group-id",3,["7.6"],1,"gen",function(){
   var q=mcq("Which functional group is present in "+shown+"?",correct,ds,
     "Look for the atom pattern that is not part of the hydrocarbon backbone. In "+it[1]+" the functional group is the "+correct+", which makes the compound a member of the "+it[2]+" family.",
     {compound:it[0],form:form});
-  var f=chemCondensedFigure(it[1]); if(f)q.figure=f;
+  var f=condensedStructureSVG(it[1]); if(f)q.figure=f;
   return q;
 });
 // Audit fix Dec 2, 2026 (F-27): amine keys rekeyed from the alkylamine
@@ -680,7 +680,7 @@ E("u3-76-name-derivative",3,["7.6"],2,"gen",function(){
     var q=mcq("What is the name of the compound "+it[1]+"?",it[0],shuffle(names.filter(function(x){return x!==it[0];})).slice(0,3),
       "Name the parent chain, then add the ending for the functional group present. The structure "+it[1]+" is "+it[0]+".",
       {mode:mode,compound:it[0]});
-    var f=chemCondensedFigure(it[1]); if(f)q.figure=f;
+    var f=condensedStructureSVG(it[1]); if(f)q.figure=f;
     return q;
   }
   return mcq("Which condensed structure matches the name "+it[0]+"?",it[1],shuffle(structs.filter(function(x){return x!==it[1];})).slice(0,3),
@@ -703,10 +703,10 @@ E("u3-76-ester-naming",3,["7.6"],2,"gen",function(){
   var allNames=[]; var allStructs=[];
   ACIDS.forEach(function(x){ALKYL.forEach(function(y){allNames.push(y[0]+" "+x[0]); allStructs.push(x[1]+"COO"+y[1]);});});
   var sol="Esters are named in two parts: the alkyl group from the alcohol first, then the acid part ending in oate. "+name+" comes from "+al[2]+" and "+a[2]+", and its structure is "+struct+".";
-  if(mode===0){var q0=mcq("What is the name of the ester "+struct+"?",name,shuffle(allNames.filter(function(x){return x!==name;})).slice(0,3),sol,{mode:mode,ester:name}); var f0=chemCondensedFigure(struct); if(f0)q0.figure=f0; return q0;}
+  if(mode===0){var q0=mcq("What is the name of the ester "+struct+"?",name,shuffle(allNames.filter(function(x){return x!==name;})).slice(0,3),sol,{mode:mode,ester:name}); var f0=condensedStructureSVG(struct); if(f0)q0.figure=f0; return q0;}
   if(mode===1){return mcq("Which structure matches the ester "+name+"?",struct,shuffle(allStructs.filter(function(x){return x!==struct;})).slice(0,3),sol,{mode:mode,ester:name});}
-  if(mode===2){var q2=mcq("The ester "+struct+" ("+name+") was made by esterification. Which alcohol was one of the reactants?",al[2],shuffle(ALKYL.map(function(x){return x[2];}).filter(function(x){return x!==al[2];})).slice(0,3),sol,{mode:mode,ester:name}); var f2=chemCondensedFigure(struct); if(f2)q2.figure=f2; return q2;}
-  var q3=mcq("The ester "+struct+" ("+name+") was made by esterification. Which carboxylic acid was one of the reactants?",a[2],shuffle(ACIDS.map(function(x){return x[2];}).filter(function(x){return x!==a[2];})).slice(0,3),sol,{mode:mode,ester:name}); var f3=chemCondensedFigure(struct); if(f3)q3.figure=f3; return q3;
+  if(mode===2){var q2=mcq("The ester "+struct+" ("+name+") was made by esterification. Which alcohol was one of the reactants?",al[2],shuffle(ALKYL.map(function(x){return x[2];}).filter(function(x){return x!==al[2];})).slice(0,3),sol,{mode:mode,ester:name}); var f2=condensedStructureSVG(struct); if(f2)q2.figure=f2; return q2;}
+  var q3=mcq("The ester "+struct+" ("+name+") was made by esterification. Which carboxylic acid was one of the reactants?",a[2],shuffle(ACIDS.map(function(x){return x[2];}).filter(function(x){return x!==a[2];})).slice(0,3),sol,{mode:mode,ester:name}); var f3=condensedStructureSVG(struct); if(f3)q3.figure=f3; return q3;
 });
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. One taught check decides every deal: what else the carbonyl carbon is bonded to (a hydrogen, a hydroxyl group, an alkoxy group, or two carbons).
 // LEVELBASIS: u3-76-carbonyl-choice=identify the carbonyl family from the carbonyl carbon's other bonds
@@ -738,7 +738,7 @@ E("u3-76-carbonyl-choice",3,["7.6"],2,"gen",function(){
   var q=mcq("A compound has the structure "+shown+". Which statement about it is correct?",correct,ds,
     "All four families contain a C=O group, so the deciding detail is what else the carbonyl carbon is bonded to. In "+it[0]+", "+it[3]+", so the compound is a member of the "+it[2]+" family.",
     {family:it[2],form:form});
-  var f=chemCondensedFigure(it[0]); if(f)q.figure=f;
+  var f=condensedStructureSVG(it[0]); if(f)q.figure=f;
   return q;
 });
 E("u3-76-formula-from-structure",3,["7.6"],2,"gen",function(){
@@ -748,7 +748,7 @@ E("u3-76-formula-from-structure",3,["7.6"],2,"gen",function(){
   var q=textq(pre+"Write the molecular formula of the compound with condensed structure "+shown+".",[it[1]],
     "Expand the condensed structure in your head and count each element, including the atoms inside brackets and the hydrogen on any -OH or -NH\u2082 group. The count gives "+it[2]+". Write the formula without subscripts, in the order C, then H, then other elements.",
     {struct:shown,alt:useAlt});
-  var f=chemCondensedFigure(shown); if(f)q.figure=f;
+  var f=condensedStructureSVG(shown); if(f)q.figure=f;
   return q;
 });
 
@@ -823,7 +823,7 @@ E("u3-77-addition-product",3,["7.7"],2,"gen",function(){
       "In "+c[3]+", the reagent adds across the double bond of "+c[0]+". Following where each added atom goes gives the product "+c[4]+".",
       {alkene:c[0],reaction:c[3],ask:"name"});
   }
-  var f=chemCondensedFigure(c[1]); if(f)q.figure=f;
+  var f=condensedStructureSVG(c[1]); if(f)q.figure=f;
   return q;
 });
 E("u3-77-esterification",3,["7.7"],2,"gen",function(){
@@ -905,7 +905,7 @@ E("u3-77-two-alkenes",3,["7.7"],3,"gen",function(){
   var prompt="Butan-2-ol, "+ALC+", is heated with a concentrated acid catalyst and undergoes an elimination reaction, losing water to form an alkene. A student writes a single equation for the reaction, with "+p.name+" as the only organic product.\n(a) Write the balanced equation for the reaction the student described. (1)\n(b) The student's account is incomplete. Explain why a second alkene also forms, and write the balanced equation for its formation. (3)\nRecord the name of the second alkene in the answer box. Your reasoning is marked from your written work.";
   var sol="Marking points (4): 1 mark for the balanced equation in (a); 1 mark for explaining that the hydrogen can be removed from either neighbouring carbon of carbon 2; 1 mark for naming the second alkene; 1 mark for its balanced equation.\n(a) In this acid elimination (dehydration), the -OH group leaves from carbon 2 and a hydrogen leaves from carbon "+p.from+", forming a double bond and water: "+ALC+" \u2192 "+p.f+" + H\u2082O.\n(b) Carbon 2 has two different neighbouring carbons that carry hydrogens, carbon 1 and carbon 3, and the hydrogen can be removed from either one. Removing it from carbon "+p.from+" gives the "+p.name+" of part (a); removing it from carbon "+p.other.from+" puts the double bond "+(p.other.from===1?"at the end of the chain":"between carbons 2 and 3")+" instead, giving "+p.other.name+": "+ALC+" \u2192 "+p.other.f+" + H\u2082O. Both alkenes are C\u2084H\u2088 isomers of each other, and both equations balance (C\u2084H\u2081\u2080O \u2192 C\u2084H\u2088 + H\u2082O). The second alkene that forms is <b>"+p.other.name+", "+p.other.f+"</b>.";
   var q=textq(prompt,[p.other.name,p.other.fa,p.other.name+", "+p.other.fa],sol,{student:p.name,second:p.other.name});
-  var fig=chemCondensedFigure(ALC); if(fig)q.figure=fig;
+  var fig=condensedStructureSVG(ALC); if(fig)q.figure=fig;
   return q;
 });
 

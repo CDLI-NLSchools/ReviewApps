@@ -39,54 +39,8 @@ function s7TolCurveSVG(sp) {
   return s;
 }
 
-/* F3: food chain boxes. arrows=true draws energy arrows between the
-   boxes; arrows=false leaves the organisms unconnected. */
-function s7ChainSVG(orgs, arrows) {
-  var W = 620, H = 92, bw = 128, gap = (W - 4 * bw) / 3;
-  var s = "<svg viewBox=\"0 0 " + W + " " + H + "\" width=\"100%\" style=\"max-width:620px\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"13\">";
-  orgs.forEach(function (o, i) {
-    var x = i * (bw + gap);
-    s += "<rect x=\"" + x + "\" y=\"26\" width=\"" + bw + "\" height=\"40\" rx=\"6\" fill=\"#eef6ee\" stroke=\"#1a7f4b\"/>";
-    var words = o.split(" "), lines = [], cur = "";
-    words.forEach(function (w) { if ((cur + " " + w).trim().length > 15) { lines.push(cur.trim()); cur = w; } else cur += " " + w; });
-    lines.push(cur.trim());
-    lines.forEach(function (ln, li) {
-      s += "<text x=\"" + (x + bw / 2) + "\" y=\"" + (40 + li * 15) + "\" text-anchor=\"middle\">" + s7Esc(ln) + "</text>";
-    });
-    if (arrows && i < orgs.length - 1) {
-      var ax = x + bw + 3;
-      s += "<line x1=\"" + ax + "\" y1=\"46\" x2=\"" + (ax + gap - 6) + "\" y2=\"46\" stroke=\"#333\" stroke-width=\"2\"/>";
-      s += "<polygon points=\"" + (ax + gap - 6) + ",46 " + (ax + gap - 14) + ",41 " + (ax + gap - 14) + ",51\" fill=\"#333\"/>";
-    }
-  });
-  s += "</svg>";
-  return s;
-}
+/* Stage 3 (Dec 10, 2026): foodChainSVG, foodWebSVG and heatingCurveSVG moved to the shell, snippets/figscience.js.txt. */
 
-/* F4: food web. nodes: [{n, x, y}] on a 640x400 canvas; links:
-   [preyIndex, eaterIndex], arrows point in the direction of energy
-   flow (toward the eater). Each node carries a letter badge. */
-function s7WebSVG(nodes, links) {
-  var W = 640, H = 400;
-  var s = "<svg viewBox=\"0 0 " + W + " " + H + "\" width=\"100%\" style=\"max-width:640px\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\">";
-  s += "<defs><marker id=\"s7ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"3\" orient=\"auto\"><polygon points=\"0,0 8,3 0,6\" fill=\"#555\"/></marker></defs>";
-  links.forEach(function (lk) {
-    var a = nodes[lk[0]], b = nodes[lk[1]];
-    var dx = b.x - a.x, dy = b.y - a.y, len = Math.sqrt(dx * dx + dy * dy) || 1;
-    var ux = dx / len, uy = dy / len;
-    s += "<line x1=\"" + (a.x + ux * 34) + "\" y1=\"" + (a.y + uy * 16) + "\" x2=\"" + (b.x - ux * 38) + "\" y2=\"" + (b.y - uy * 18) + "\" stroke=\"#888\" stroke-width=\"1.5\" marker-end=\"url(#s7ah)\"/>";
-  });
-  nodes.forEach(function (nd, i) {
-    var label = String.fromCharCode(65 + i);
-    var w = Math.max(64, nd.n.length * 7.4 + 14);
-    s += "<rect x=\"" + (nd.x - w / 2) + "\" y=\"" + (nd.y - 15) + "\" width=\"" + w + "\" height=\"30\" rx=\"7\" fill=\"#fdfdf5\" stroke=\"#7a6a2f\"/>";
-    s += "<text x=\"" + nd.x + "\" y=\"" + (nd.y + 4) + "\" text-anchor=\"middle\">" + s7Esc(nd.n) + "</text>";
-    s += "<circle cx=\"" + (nd.x - w / 2 + 2) + "\" cy=\"" + (nd.y - 15) + "\" r=\"9\" fill=\"#1a7f4b\"/>";
-    s += "<text x=\"" + (nd.x - w / 2 + 2) + "\" y=\"" + (nd.y - 11) + "\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"11\" font-weight=\"bold\">" + label + "</text>";
-  });
-  s += "</svg>";
-  return s;
-}
 
 /* F1: pond ecosystem scene (drawn once). Numbered callouts:
    1 sunlight warming the pond surface, 2 rain shower over the pond,
@@ -232,10 +186,11 @@ function s7SuccessionSVG(order) {
   return s;
 }
 
+/* Dark mode fix, Nov 26, 2026 (Report a Problem, Science 7 key figure): the panel paints a light background, so it must also pin a dark text colour; without one the app's dark-mode text colour made the panel unreadable. */
 /* F7: dichotomous key panel (HTML figure). keyLines: array of key
    couplets as text; specimens: array of short descriptions. */
 function s7KeyFigure(keyLines, specimens) {
-  var h = "<div style=\"border:1px solid #999;border-radius:6px;padding:10px 14px;background:#fdfdf5;max-width:620px\">";
+  var h = "<div style=\"border:1px solid #999;border-radius:6px;padding:10px 14px;background:#fdfdf5;max-width:620px;color:#1a1a1a\">";
   h += "<b>Identification key</b><br>" + keyLines.map(s7Esc).join("<br>");
   h += "<br><br><b>Specimens</b><br>" + specimens.map(function (sp, i) { return "<b>" + (i + 1) + ".</b> " + s7Esc(sp); }).join("<br>");
   h += "</div>";
@@ -451,34 +406,6 @@ function s7TimeStripSVG() {
    H3: specific heat bar display, drawn from the item's own values.
    H4: two-line temperature graph for the absorption investigation. */
 
-// H1: temperature-time heating curve. melt and boil are the plateau
-// temperatures; tEnd the final time; yMax the top of the temperature axis.
-function s7HeatingCurveSVG(melt, boil, tEnd, yMax) {
-  var W = 460, H = 300, x0 = 62, x1 = 428, y0 = 252, y1 = 34;
-  function X(t) { return (x0 + (x1 - x0) * t / tEnd).toFixed(1); }
-  function Y(v) { return (y0 - (y0 - y1) * v / yMax).toFixed(1); }
-  var start = Math.max(0, melt - 18);
-  var t1 = tEnd * 0.22, t2 = tEnd * 0.46, t3 = tEnd * 0.72;
-  var pts = X(0) + "," + Y(start) + " " + X(t1) + "," + Y(melt) + " " + X(t2) + "," + Y(melt) +
-    " " + X(t3) + "," + Y(boil) + " " + X(tEnd) + "," + Y(boil);
-  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="460" height="300" role="img" aria-label="Heating curve graph" style="max-width:100%;height:auto">';
-  s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"/>';
-  s += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x1 + '" y2="' + y0 + '" stroke="#33424e" stroke-width="1.5"/>';
-  s += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x0 + '" y2="' + y1 + '" stroke="#33424e" stroke-width="1.5"/>';
-  [melt, boil].forEach(function (v) {
-    s += '<line x1="' + x0 + '" y1="' + Y(v) + '" x2="' + x1 + '" y2="' + Y(v) + '" stroke="#c9d4da" stroke-width="1" stroke-dasharray="4 3"/>';
-    s += '<text x="' + (x0 - 8) + '" y="' + (Y(v) + 4) + '" font-size="12" text-anchor="end" fill="#1c2b33">' + v + '</text>';
-  });
-  s += '<text x="' + (x0 - 8) + '" y="' + (y0 + 4) + '" font-size="12" text-anchor="end" fill="#1c2b33">0</text>';
-  for (var tt = 0; tt <= tEnd; tt += 5) {
-    s += '<text x="' + X(tt) + '" y="' + (y0 + 18) + '" font-size="11" text-anchor="middle" fill="#1c2b33">' + tt + '</text>';
-  }
-  s += '<polyline points="' + pts + '" fill="none" stroke="#b3541e" stroke-width="2.5"/>';
-  s += '<text x="' + ((x0 + x1) / 2) + '" y="' + (H - 6) + '" font-size="12" text-anchor="middle" fill="#1c2b33">Time (min)</text>';
-  s += '<text x="16" y="' + ((y0 + y1) / 2) + '" font-size="12" text-anchor="middle" fill="#1c2b33" transform="rotate(-90 16 ' + ((y0 + y1) / 2) + ')">Temperature (°C)</text>';
-  s += '</svg>';
-  return s;
-}
 
 // H2: the three states at two temperatures. Dots are particle positions;
 // arrow length stands for particle speed. Drawn once as a constant.

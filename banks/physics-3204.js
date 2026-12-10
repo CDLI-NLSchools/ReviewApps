@@ -390,66 +390,7 @@ function p32figLadder(m,ang,L){
 }
 
 // --- Unit 3: circuits ---
-function p32resistorH(x,y,len,label){ // horizontal zigzag resistor centred at x,y
-  var s='<polyline points="'+fmt(x-len/2,1)+','+y+' '+fmt(x-len/2+6,1)+','+y+' '+fmt(x-len/2+11,1)+','+(y-8)+' '+fmt(x-len/2+19,1)+','+(y+8)+' '+fmt(x-len/2+27,1)+','+(y-8)+' '+fmt(x-len/2+35,1)+','+(y+8)+' '+fmt(x-len/2+41,1)+','+y+' '+fmt(x+len/2,1)+','+y+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  if(label)s+=figText(x,y-16,label,11,true);
-  return s;
-}
-function p32resistorV(x,y,len,label){ // vertical zigzag resistor
-  var s='<polyline points="'+x+','+fmt(y-len/2,1)+' '+x+','+fmt(y-len/2+6,1)+' '+(x-8)+','+fmt(y-len/2+11,1)+' '+(x+8)+','+fmt(y-len/2+19,1)+' '+(x-8)+','+fmt(y-len/2+27,1)+' '+(x+8)+','+fmt(y-len/2+35,1)+' '+x+','+fmt(y-len/2+41,1)+' '+x+','+fmt(y+len/2,1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  if(label)s+=figText(x+14,y,label,11,true,"start");
-  return s;
-}
-function p32rawV(V){return (typeof V==="number"&&Math.round(V)===V)?String(V):gF(V);} // stem-exact label: integers print raw, other values at house precision
-function p32batteryV(x,y,V){ // battery on a vertical wire segment
-  var s=figLine(x,y-26,x,y-4,{col:FIG_INK,w:2})+figLine(x,y+4,x,y+26,{col:FIG_INK,w:2});
-  s+=figLine(x-14,y-4,x+14,y-4,{col:FIG_INK,w:2.6})+figLine(x-6,y+4,x+6,y+4,{col:FIG_INK,w:2.6});
-  s+=figText(x-10,y,(V!==null&&V!=="")?p32rawV(V)+" V":"",11,true,"end");
-  return s;
-}
-function p32figCircuitSeries(V,labels){
-  var top=52, bot=152, x0=64, x1=276, s="";
-  s+=figLine(x0,top,x1,top,{col:FIG_INK,w:2})+figLine(x1,top,x1,bot,{col:FIG_INK,w:2})+figLine(x1,bot,x0,bot,{col:FIG_INK,w:2});
-  var n=labels.length;
-  for(var i=0;i<n;i++){var cx=x0+(x1-x0)*(i+0.5)/n; s+=p32resistorH(cx,top,52,labels[i]);}
-  s+=figLine(x0,bot,x0,top,{col:FIG_INK,w:2});
-  s+=p32batteryV(x0,(top+bot)/2,V);
-  return figSVG(340,178,s,"Circuit diagram: a source in series with the resistors named in the question, values labelled",{fixed:true});
-}
-function p32figCircuitParallel(V,r1,r2){
-  var s=figLine(64,48,276,48,{col:FIG_INK,w:2})+figLine(64,156,276,156,{col:FIG_INK,w:2});
-  s+=figLine(64,48,64,156,{col:FIG_INK,w:2})+p32batteryV(64,102,V);
-  s+=figLine(150,48,150,156,{col:FIG_INK,w:2})+p32resistorV(150,102,52,p32rawV(r1)+" \u03A9");
-  s+=figLine(240,48,240,156,{col:FIG_INK,w:2})+p32resistorV(240,102,52,p32rawV(r2)+" \u03A9");
-  s+=figDot(150,48,3.5)+figDot(240,48,3.5)+figDot(150,156,3.5)+figDot(240,156,3.5);
-  return figSVG(340,180,s,"Circuit diagram: a source across two parallel branches, with each branch resistance labelled",{fixed:true});
-}
-function p32figCircuitCombo(V,r1,r2,r3){
-  var s=figLine(56,48,286,48,{col:FIG_INK,w:2})+figLine(56,156,286,156,{col:FIG_INK,w:2});
-  s+=figLine(56,48,56,156,{col:FIG_INK,w:2})+p32batteryV(56,102,V);
-  s+=p32resistorH(112,48,52,p32rawV(r1)+" \u03A9");
-  s+=figLine(196,48,196,84,{col:FIG_INK,w:2})+figLine(196,120,196,156,{col:FIG_INK,w:2})+p32resistorV(196,102,36,p32rawV(r2)+" \u03A9");
-  s+=figLine(262,48,262,84,{col:FIG_INK,w:2})+figLine(262,120,262,156,{col:FIG_INK,w:2})+p32resistorV(262,102,36,p32rawV(r3)+" \u03A9");
-  s+=figLine(196,48,262,48,{col:FIG_INK,w:2})+figLine(196,156,262,156,{col:FIG_INK,w:2});
-  s+=figLine(286,48,286,156,{col:FIG_INK,w:2});
-  return figSVG(340,180,s,"Circuit diagram: one resistor in series with a parallel pair, all values labelled as in the question",{fixed:true});
-}
-function p32figJunction(a,b,c){
-  var cx=168, cy=102, s="";
-  s+=figArrow(52,64,cx-14,cy-6,{col:FIG_ACC,w:2.3})+figText(76,48,fmt(a,2)+" A in",11,true);
-  s+=figArrow(52,142,cx-14,cy+6,{col:FIG_ACC,w:2.3})+figText(76,162,fmt(b,2)+" A in",11,true);
-  s+=figArrow(cx+14,cy-6,284,64,{col:FIG_ALT,w:2.3})+figText(258,48,fmt(c,2)+" A out",11,true);
-  s+=figArrow(cx+14,cy+6,284,142,{col:FIG_ALT,w:2.3})+figText(258,162,"? A out",11,true);
-  s+=figDot(cx,cy,6,{fill:FIG_INK})+figText(cx,cy-18,"junction",10,true);
-  return figSVG(340,180,s,"Junction diagram: two currents flow in, one known current and one unknown current flow out",{fixed:true});
-}
-function p32figLoopDrops(emf,v1,v2){
-  var s=figLine(64,52,276,52,{col:FIG_INK,w:2})+figLine(276,52,276,152,{col:FIG_INK,w:2})+figLine(276,152,64,152,{col:FIG_INK,w:2})+figLine(64,152,64,52,{col:FIG_INK,w:2});
-  s+=p32batteryV(64,102,emf);
-  s+=p32resistorH(128,52,52,"drop "+fmt(v1,2)+" V")+p32resistorH(216,52,52,"drop "+fmt(v2,2)+" V");
-  s+=p32resistorH(170,152,52,"drop ? V");
-  return figSVG(340,178,s,"Loop diagram: a battery and three resistors in series, with two potential drops given and the third unknown",{fixed:true});
-}
+/* Stage 3 (Dec 10, 2026): the circuits and their parts kit, and bohrLevelsSVG moved to the shell, snippets/figscience.js.txt. */
 // --- Unit 3: charges and fields ---
 function p32figPointCharge(Q,r){
   var s=figCircle(140,102,15,{fill:FIG_SHADE,stroke:FIG_INK})+figText(140,102,"+"+gF(Q),11,true);
@@ -650,7 +591,7 @@ function p32figTransformer(Np,Ns,Vp){
   for(var i=0;i<4;i++){var y=66+i*22;s+='<path d="M 70 '+y+' q -18 11 0 22" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';}
   s+=figLine(270,52,270,156,{col:FIG_INK,w:2})+figLine(190,52,270,52,{col:FIG_INK,w:1.4})+figLine(190,156,270,156,{col:FIG_INK,w:1.4});
   for(var j=0;j<4;j++){var y2=66+j*22;s+='<path d="M 270 '+y2+' q 18 11 0 22" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';}
-  s+=figText(66,176,"primary: "+Np+" turns, "+p32rawV(Vp)+" V",11,true);
+  s+=figText(66,176,"primary: "+Np+" turns, "+sciValueText(Vp)+" V",11,true);
   s+=figText(274,176,"secondary: "+Ns+" turns, ? V",11,true);
   s+=figText(170,36,"iron core",10,true);
   return figSVG(340,190,s,"Transformer diagram: primary and secondary coils on a shared iron core, with turns and primary voltage labelled and the secondary voltage unknown",{fixed:true});
@@ -672,20 +613,6 @@ function p32figOrbit(label,centreLabel){
   return figSVG(330,196,s,"Orbit diagram: a satellite or moon in a circular orbit, with the orbit size labelled as in the question",{fixed:true});
 }
 // --- Unit 4: Bohr, Compton, photoelectric ---
-function p32figBohr(nmax,ni,nf,dir){
-  // bohrE is defined in the Unit 4 slice; levels drawn for n = 1..nmax
-  var s="", x0=104, x1=238;
-  function yOf(n){return 176-(1-1/(n*n))*128;}
-  for(var n=1;n<=nmax;n++){
-    var y=yOf(n);
-    s+=figLine(x0,y,x1,y,{col:FIG_INK,w:2});
-    s+=figText(x0-8,y,"n = "+n,11,true,"end");
-    s+=figText(x1+8,y,gF(bohrE(n))+" eV",11,false,"start");
-  }
-  if(dir==="down"&&ni&&nf)s+=figArrow(258,yOf(ni),258,yOf(nf),{col:FIG_ALT,w:2.4})+figText(272,(yOf(ni)+yOf(nf))/2,"photon",10,false,"start");
-  if(dir==="up"&&ni&&nf)s+=figArrow(258,yOf(ni),258,yOf(nf),{col:FIG_ACC,w:2.4})+figText(272,(yOf(ni)+yOf(nf))/2,"photon",10,false,"start");
-  return figSVG(340,192,s,"Bohr energy level diagram for hydrogen: level energies from the level formula, with the drawn transition shown by an arrow and the photon energy not labelled",{fixed:true});
-}
 function p32figCompton(lamLabel,th){
   var ex=158, ey=104, s="";
   s+=figArrow(36,ey,ex-14,ey,{col:FIG_ACC,w:2.6})+figText(88,ey-16,lamLabel,11,true);
@@ -2609,7 +2536,7 @@ E("u3-75-kirchhoff-junction", 3, ["PH12.7.5"], 1, "gen", function(){
   var qq3204 = mcq("At a junction in a circuit, currents of " + fmt(a, 2) + " A and " + fmt(b, 2) + " A flow into the junction. One wire leaving the junction carries " + fmt(c, 2) + " A. What current flows in the only other wire leaving the junction?",
     key, [fmt(a + b, 2) + " A", fmt(Math.abs(a - b), 2) + " A", fmt(c, 2) + " A"],
     "Kirchhoff's junction rule: charge is conserved, so the current entering a junction equals the current leaving it. Total in = " + fmt(a, 2) + " A + " + fmt(b, 2) + " A = " + fmt(a + b, 2) + " A. One leaving wire takes " + fmt(c, 2) + " A, so the other carries " + fmt(a + b, 2) + " A \u2212 " + fmt(c, 2) + " A = " + fmt(d, 2) + " A. The current is " + key + ".",
-    {a: a, b: b, c: c}); qq3204.figure = p32figJunction(a,b,c); return qq3204;
+    {a: a, b: b, c: c}); qq3204.figure = circuitJunctionSVG(a,b,c); return qq3204;
 });
 
 E("u3-75-kirchhoff-loop", 3, ["PH12.7.5"], 2, "gen", function(){
@@ -2629,7 +2556,7 @@ E("u3-75-kirchhoff-loop", 3, ["PH12.7.5"], 2, "gen", function(){
   var qq3204 = mcq("A series loop contains a " + emf + " V battery and three resistors. The potential drops across two of the resistors are " + fmt(v1, 2) + " V and " + fmt(v2, 2) + " V. What is the potential drop across the third resistor?",
     key, [fmt(v1 + v2, 2) + " V", fmt(emf - v1, 2) + " V", fmt(emf, 2) + " V"],
     "Kirchhoff's loop rule: going around a closed loop, the battery's gain equals the sum of the drops. So the three drops add to " + emf + " V. The third drop is " + emf + " V \u2212 " + fmt(v1, 2) + " V \u2212 " + fmt(v2, 2) + " V = " + fmt(v3, 2) + " V. The third drop is " + key + ".",
-    {emf: emf, v1: v1, v2: v2}); qq3204.figure = p32figLoopDrops(emf,v1,v2); return qq3204;
+    {emf: emf, v1: v1, v2: v2}); qq3204.figure = circuitLoopDropsSVG(emf,v1,v2); return qq3204;
 });
 
 E("u3-75-series-resistance", 3, ["PH12.7.5"], 1, "gen", function(){
@@ -2638,7 +2565,7 @@ E("u3-75-series-resistance", 3, ["PH12.7.5"], 1, "gen", function(){
   var qq3204 = numq("Three resistors of " + rs[0] + " \u03A9, " + rs[1] + " \u03A9 and " + rs[2] + " \u03A9 are connected in series. Calculate the equivalent resistance. Give your answer in \u03A9.",
     tot, 0.4,
     "Resistances in series add directly, because the same current must pass through each one in turn: R = " + rs[0] + " \u03A9 + " + rs[1] + " \u03A9 + " + rs[2] + " \u03A9 = " + tot + " \u03A9. The equivalent resistance is " + tot + " \u03A9.",
-    {rs: rs}); qq3204.figure = p32figCircuitSeries(null,[rs[0]+" \u03A9",rs[1]+" \u03A9",rs[2]+" \u03A9"]); return qq3204;
+    {rs: rs}); qq3204.figure = circuitSeriesSVG(null,[rs[0]+" \u03A9",rs[1]+" \u03A9",rs[2]+" \u03A9"]); return qq3204;
 });
 
 E("u3-75-parallel-resistance", 3, ["PH12.7.5"], 2, "gen", function(){
@@ -2649,7 +2576,7 @@ E("u3-75-parallel-resistance", 3, ["PH12.7.5"], 2, "gen", function(){
   var qq3204 = numq("Resistors of " + r1 + " \u03A9 and " + r2 + " \u03A9 are connected in parallel. Calculate the equivalent resistance. Give your answer in \u03A9.",
     ans, Math.max(0.02 * Math.abs(ans), 1e-9),
     "For two resistors in parallel, use the product over the sum: R = (R\u2081 \u00D7 R\u2082)/(R\u2081 + R\u2082) = (" + r1 + " \u03A9 \u00D7 " + r2 + " \u03A9) \u00F7 (" + r1 + " \u03A9 + " + r2 + " \u03A9) = " + (r1 * r2) + " \u00F7 " + (r1 + r2) + " = " + F3(ans) + " \u03A9. The equivalent resistance is smaller than either resistor alone, because the current has two paths. The equivalent resistance is " + F3(ans) + " \u03A9.",
-    {r1: r1, r2: r2}); qq3204.figure = p32figCircuitParallel(null,r1,r2); return qq3204;
+    {r1: r1, r2: r2}); qq3204.figure = circuitParallelSVG(null,r1,r2); return qq3204;
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. Reduce the parallel pair, add the series resistor, then I = V over R: the taught circuit-reduction routine.
@@ -2666,7 +2593,7 @@ E("u3-75-combination-circuit", 3, ["PH12.7.5"], 2, "gen", function(){
   var qq3204 = numq("A " + V + " V battery is connected to a " + r1 + " \u03A9 resistor in series with a parallel pair of " + r2 + " \u03A9 and " + r3 + " \u03A9 resistors. Calculate the total current drawn from the battery. Give your answer in A.",
     ans, Math.max(0.02 * Math.abs(ans), 1e-9),
     "Reduce the circuit step by step. Step 1: the parallel pair: R = (" + r2 + " \u00D7 " + r3 + ") \u00F7 (" + r2 + " + " + r3 + ") = " + iF(Rp) + " \u03A9. Step 2: add the series resistor: R(total) = " + r1 + " \u03A9 + " + iF(Rp) + " \u03A9 = " + iF(Req) + " \u03A9. Step 3: total current I = V/R = " + V + " V \u00F7 " + iF(Req) + " \u03A9 = " + F3(ans) + " A. The total current is " + F3(ans) + " A.",
-    {V: V, r1: r1, r2: r2, r3: r3}); qq3204.figure = p32figCircuitCombo(V,r1,r2,r3); return qq3204;
+    {V: V, r1: r1, r2: r2, r3: r3}); qq3204.figure = circuitComboSVG(V,r1,r2,r3); return qq3204;
 });
 
 E("u3-75-circuit-table", 3, ["PH12.7.5"], 2, "gen", function(){
@@ -2679,7 +2606,7 @@ E("u3-75-circuit-table", 3, ["PH12.7.5"], 2, "gen", function(){
   var qq3204 = numq("A " + V + " V source is connected across a series circuit of a " + r1 + " \u03A9 resistor and a " + r2 + " \u03A9 resistor. For a circuit table of this circuit, calculate the potential difference across the " + r2 + " \u03A9 resistor. Give your answer in V.",
     ans, Math.max(0.02 * Math.abs(ans), 1e-9),
     "In series the current is the same everywhere. Step 1: total resistance R = " + r1 + " \u03A9 + " + r2 + " \u03A9 = " + (r1 + r2) + " \u03A9. Step 2: current I = V/R = " + V + " V \u00F7 " + (r1 + r2) + " \u03A9 = " + iF(I) + " A. Step 3: the drop across the " + r2 + " \u03A9 resistor is V = IR = " + iF(I) + " A \u00D7 " + r2 + " \u03A9 = " + F3(ans) + " V. As a check, the drop across the other resistor makes the total add back to " + V + " V. The potential difference is " + F3(ans) + " V.",
-    {V: V, r1: r1, r2: r2}); qq3204.figure = p32figCircuitSeries(V,[r1+" \u03A9",r2+" \u03A9"]); return qq3204;
+    {V: V, r1: r1, r2: r2}); qq3204.figure = circuitSeriesSVG(V,[r1+" \u03A9",r2+" \u03A9"]); return qq3204;
 });
 
 E("u3-75-parallel-branches", 3, ["PH12.7.5"], 2, "gen", function(){
@@ -2692,7 +2619,7 @@ E("u3-75-parallel-branches", 3, ["PH12.7.5"], 2, "gen", function(){
   var qq3204 = numq("A " + V + " V source is connected across two parallel branches. One branch has a resistance of " + r1 + " \u03A9 and the other a resistance of " + r2 + " \u03A9. Calculate the total current drawn from the source. Give your answer in A.",
     ans, Math.max(0.02 * Math.abs(ans), 1e-9),
     "Each parallel branch has the full source voltage across it. Step 1: current in the " + r1 + " \u03A9 branch: I = V/R = " + V + " V \u00F7 " + r1 + " \u03A9 = " + iF(I1) + " A. Step 2: current in the " + r2 + " \u03A9 branch: I = " + V + " V \u00F7 " + r2 + " \u03A9 = " + iF(I2) + " A. Step 3: by the junction rule the total current is the sum of the branch currents: " + iF(I1) + " A + " + iF(I2) + " A = " + F3(ans) + " A. The total current is " + F3(ans) + " A.",
-    {V: V, r1: r1, r2: r2}); qq3204.figure = p32figCircuitParallel(V,r1,r2); return qq3204;
+    {V: V, r1: r1, r2: r2}); qq3204.figure = circuitParallelSVG(V,r1,r2); return qq3204;
 });
 
 // Dec 2, 2026: preset table widened from 15 to 46 triples (alignment audit fix 9, deal variety).
@@ -3551,9 +3478,9 @@ E("u3-710-lift-motor", 3, ["PH12.7.10"], 2, "gen", function(){
    very large values are described in words; only the final result prints,
    with F3(), in the house 10^n style. Exact counts (shell numbers, shell
    capacities) are exempt from the 3 sf rule. Bohr level energies for
-   hydrogen use E_n = -13.6 eV / n^2, held at 3 sf in bohrE() below so that
+   hydrogen use E_n = -13.6 eV / n^2, held at 3 sf in bohrLevelEnergy() below so that
    every printed line reproduces from printed values. */
-function bohrE(n){return sfR(-13.6/(n*n),3);}
+/* Stage 3 (Dec 10, 2026): the level energy is bohrLevelEnergy, beside the diagram that reads it moved to the shell, snippets/figscience.js.txt. */
 var PH4CTX=["in a hydrogen discharge tube in the school lab","in a low-pressure hydrogen lamp","in the atmosphere of a distant star","in a hydrogen spectrum tube","in hydrogen gas inside a nebula","in a hydrogen-filled display tube","in a university spectroscopy lab","in the outer layers of a hot star"];
 
 /* ---------- PH12.8.1 Quantum energy ---------- */
@@ -3958,27 +3885,27 @@ E("u4-84-debroglie-orbits",4,["PH12.8.4"],2,"var",varset([
 E("u4-85-transition-energy",4,["PH12.8.5"],2,"gen",function(){
   var ni=ri(2,6), nf=ri(1,ni-1);
   var ctx=pick(PH4CTX);
-  var Ei=bohrE(ni), Ef=bohrE(nf);
+  var Ei=bohrLevelEnergy(ni), Ef=bohrLevelEnergy(nf);
   var dE=Ei-Ef;
   var ans=sfR(dE,3);
   var qq3204 = numq("An electron in a hydrogen atom "+ctx+" falls from the n = "+ni+" level to the n = "+nf+" level. Calculate the energy of the photon emitted. Give your answer in electron volts (eV).",
     ans,Math.max(0.02*Math.abs(ans),0.001),
     "The hydrogen level energies are E_n = -13.6 eV / n\u00B2. For n = "+ni+": 13.6 / "+(ni*ni)+" = "+gF(Math.abs(Ei))+", so the level energy is "+gF(Ei)+" eV. For n = "+nf+": 13.6 / "+(nf*nf)+" = "+gF(Math.abs(Ef))+", so the level energy is "+gF(Ef)+" eV. The photon carries away the difference between the two levels: "+gF(Ei)+" - ("+gF(Ef)+") = "+gF(dE)+" eV, which is "+F3(dE)+" eV at three significant figures.",
-    {ni:ni,nf:nf}); qq3204.figure = p32figBohr(6,ni,nf,"down"); return qq3204;
+    {ni:ni,nf:nf}); qq3204.figure = bohrLevelsSVG(6,ni,nf,"down"); return qq3204;
 });
 
 // Correctness fix Nov 29, 2026: the photon energy was differenced as |Ei| - |Ef|, which is negative for every emission deal, so the entry dealt negative wavelengths. The difference is now Ei - Ef.
 E("u4-85-photon-wavelength",4,["PH12.8.5"],2,"gen",function(){
   var ni=ri(2,6), nf=ri(1,ni-1);
   var ctx=pick(PH4CTX);
-  var Ei=bohrE(ni), Ef=bohrE(nf);
+  var Ei=bohrLevelEnergy(ni), Ef=bohrLevelEnergy(nf);
   var dE=Ei-Ef;
   var lam=PHYS_H*PHYS_C/(dE*PHYS_E)/1e-9;
   var ans=sfR(lam,3);
   var qq3204 = numq("An electron in a hydrogen atom "+ctx+" falls from the n = "+ni+" level to the n = "+nf+" level. Calculate the wavelength of the photon emitted. Give your answer in nanometres (nm).",
     ans,Math.max(0.02*Math.abs(ans),0.01),
     "The level energies are E_n = -13.6 eV / n\u00B2, so the n = "+ni+" level is "+gF(Ei)+" eV and the n = "+nf+" level is "+gF(Ef)+" eV. The photon energy is the difference between the two levels, "+gF(Ei)+" - ("+gF(Ef)+") = "+gF(dE)+" eV. Converting that energy to joules and using \u03BB = hc / E gives the wavelength. \u03BB = "+F3(lam)+" nm.",
-    {ni:ni,nf:nf}); qq3204.figure = p32figBohr(6,ni,nf,"down"); return qq3204;
+    {ni:ni,nf:nf}); qq3204.figure = bohrLevelsSVG(6,ni,nf,"down"); return qq3204;
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. Level gaps from E = -13.6 eV over n squared, compared across four transitions; one variant is the recalled Balmer band fact. The taught transition-comparison exercise.
@@ -3988,19 +3915,19 @@ E("u4-85-greatest-transitions",4,["PH12.8.5"],2,"var",varset([
     var qq3204 = mcq("Which of these electron transitions in hydrogen releases the most energy?",
       "n = 5 to n = 1",
       ["n = 6 to n = 5","n = 4 to n = 2","n = 3 to n = 2"],
-      "Energy released is the gap between the levels, using E_n = -13.6 eV / n\u00B2. The gaps are: n = 5 to n = 1, 13.06 eV; n = 4 to n = 2, 2.55 eV; n = 3 to n = 2, 1.89 eV; n = 6 to n = 5, 0.166 eV. Falling all the way to the ground level from n = 5 releases by far the most energy.",{}); qq3204.figure = p32figBohr(6,null,null,null); return qq3204;
+      "Energy released is the gap between the levels, using E_n = -13.6 eV / n\u00B2. The gaps are: n = 5 to n = 1, 13.06 eV; n = 4 to n = 2, 2.55 eV; n = 3 to n = 2, 1.89 eV; n = 6 to n = 5, 0.166 eV. Falling all the way to the ground level from n = 5 releases by far the most energy.",{}); qq3204.figure = bohrLevelsSVG(6,null,null,null); return qq3204;
   },
   function(){
     var qq3204 = mcq("Which of these electron transitions in hydrogen requires the most energy to be absorbed?",
       "n = 1 to n = 4",
       ["n = 1 to n = 2","n = 2 to n = 5","n = 3 to n = 6"],
-      "Energy absorbed is the gap between the levels, using E_n = -13.6 eV / n\u00B2. The gaps are: n = 1 to n = 4, 12.75 eV; n = 1 to n = 2, 10.2 eV; n = 2 to n = 5, 2.86 eV; n = 3 to n = 6, 1.13 eV. Climbing from the ground level to n = 4 is the biggest jump listed.",{}); qq3204.figure = p32figBohr(6,null,null,null); return qq3204;
+      "Energy absorbed is the gap between the levels, using E_n = -13.6 eV / n\u00B2. The gaps are: n = 1 to n = 4, 12.75 eV; n = 1 to n = 2, 10.2 eV; n = 2 to n = 5, 2.86 eV; n = 3 to n = 6, 1.13 eV. Climbing from the ground level to n = 4 is the biggest jump listed.",{}); qq3204.figure = bohrLevelsSVG(6,null,null,null); return qq3204;
   },
   function(){
     var qq3204 = mcq("Which of these electron transitions in hydrogen emits the photon with the longest wavelength?",
       "n = 6 to n = 5",
       ["n = 2 to n = 1","n = 4 to n = 3","n = 5 to n = 4"],
-      "The longest wavelength belongs to the least energetic photon, since \u03BB = hc / E. The gaps are: n = 6 to n = 5, 0.166 eV; n = 5 to n = 4, 0.306 eV; n = 4 to n = 3, 0.661 eV; n = 2 to n = 1, 10.2 eV. Neighbouring high levels are closest together in energy, so n = 6 to n = 5 gives the smallest energy and the longest wavelength.",{}); qq3204.figure = p32figBohr(6,null,null,null); return qq3204;
+      "The longest wavelength belongs to the least energetic photon, since \u03BB = hc / E. The gaps are: n = 6 to n = 5, 0.166 eV; n = 5 to n = 4, 0.306 eV; n = 4 to n = 3, 0.661 eV; n = 2 to n = 1, 10.2 eV. Neighbouring high levels are closest together in energy, so n = 6 to n = 5 gives the smallest energy and the longest wavelength.",{}); qq3204.figure = bohrLevelsSVG(6,null,null,null); return qq3204;
   },
   function(){
     var qq3204 = mcq("An electron in hydrogen falls from n = 5 to n = 2, emitting a photon of about 434 nm. All transitions ending at n = 2 form the Balmer series. This photon is",
@@ -4008,7 +3935,7 @@ E("u4-85-greatest-transitions",4,["PH12.8.5"],2,"var",varset([
       ["In the ultraviolet, since all hydrogen lines are ultraviolet",
        "In the infrared, since n = 2 is a low level",
        "An X-ray, since it comes from an energy level change"],
-      "Falls to n = 2 give the Balmer series, and this one's wavelength, about 434 nm, sits inside the visible band. Falls to n = 1 give ultraviolet Lyman lines and falls to n = 3 give infrared Paschen lines.",{}); qq3204.figure = p32figBohr(6,null,null,null); return qq3204;
+      "Falls to n = 2 give the Balmer series, and this one's wavelength, about 434 nm, sits inside the visible band. Falls to n = 1 give ultraviolet Lyman lines and falls to n = 3 give infrared Paschen lines.",{}); qq3204.figure = bohrLevelsSVG(6,null,null,null); return qq3204;
   }
 ]));
 
@@ -4019,7 +3946,7 @@ E("u4-85-transition-cr",4,["PH12.8.5"],2,"gen",function(){
   var pr=pick([[4,2],[5,2],[6,2],[3,1],[4,1],[5,1],[6,1],[5,3],[6,3]]);
   var ni=pr[0], nf=pr[1];
   var ctx=pick(PH4CTX);
-  var Ei=bohrE(ni), Ef=bohrE(nf);
+  var Ei=bohrLevelEnergy(ni), Ef=bohrLevelEnergy(nf);
   var dE=Ei-Ef;
   var EJ=dE*PHYS_E;
   var lam=PHYS_H*PHYS_C/EJ/1e-9;
@@ -4028,20 +3955,20 @@ E("u4-85-transition-cr",4,["PH12.8.5"],2,"gen",function(){
   var qq3204 = numq("An electron in a hydrogen atom "+ctx+" falls from the n = "+ni+" level to the n = "+nf+" level. Calculate the wavelength of the photon emitted. Give your answer in nanometres (nm).",
     ans,Math.max(0.02*Math.abs(ans),0.01),
     "Step 1: level energies from E_n = -13.6 eV / n\u00B2. For n = "+ni+": 13.6 / "+(ni*ni)+" = "+gF(Math.abs(Ei))+", so E = "+gF(Ei)+" eV. For n = "+nf+": 13.6 / "+(nf*nf)+" = "+gF(Math.abs(Ef))+", so E = "+gF(Ef)+" eV. Step 2: the photon takes the difference between the two levels: "+gF(Ei)+" - ("+gF(Ef)+") = "+gF(dE)+" eV. Step 3: in joules, multiplying by 1.60 \u00D7 10\u207B\u00B9\u2079 J per eV, the photon energy is "+F3(EJ)+" J. Step 4: \u03BB = hc / E then gives the wavelength in metres, converted here to nanometres: \u03BB = "+F3(lam)+" nm. "+region,
-    {ni:ni,nf:nf}); qq3204.figure = p32figBohr(6,ni,nf,"down"); return qq3204;
+    {ni:ni,nf:nf}); qq3204.figure = bohrLevelsSVG(6,ni,nf,"down"); return qq3204;
 });
 
 E("u4-85-absorption-cr",4,["PH12.8.5"],2,"gen",function(){
   var pr=pick([[1,2],[1,3],[1,4],[1,5],[2,3],[2,4],[2,5],[3,4],[3,5],[3,6],[4,5],[4,6]]);
   var ni=pr[0], nf=pr[1];
   var ctx=pick(PH4CTX);
-  var Ei=bohrE(ni), Ef=bohrE(nf);
+  var Ei=bohrLevelEnergy(ni), Ef=bohrLevelEnergy(nf);
   var Eph=Ef-Ei;
   var ans=nf;
   var qq3204 = numq("A hydrogen atom "+ctx+" has an electron in the n = "+ni+" level. It absorbs a photon of energy "+gF(Eph)+" eV. The level energies are: n = 1: -13.6 eV, n = 2: -3.40 eV, n = 3: -1.51 eV, n = 4: -0.850 eV, n = 5: -0.544 eV, n = 6: -0.378 eV. To which level does the electron rise? Give your answer as a whole number.",
     ans,0.4,
     "The electron gains the photon's energy, so its new energy is the starting level energy plus "+gF(Eph)+" eV: "+gF(Ei)+" + "+gF(Eph)+" = "+gF(Ef)+" eV. Comparing with the listed level energies, "+gF(Ef)+" eV is exactly the n = "+nf+" level, so the electron rises to n = "+nf+". A photon works for this jump only if its energy matches the gap exactly.",
-    {ni:ni,nf:nf}); qq3204.figure = p32figBohr(6,null,null,null); return qq3204;
+    {ni:ni,nf:nf}); qq3204.figure = bohrLevelsSVG(6,null,null,null); return qq3204;
 });
 
 /* ---------- PH12.8.6 Quantum model and luminous phenomena ---------- */

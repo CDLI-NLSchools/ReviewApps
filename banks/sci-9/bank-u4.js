@@ -180,30 +180,7 @@ function s9u4NucleusSVG() {
   s += "<g stroke=\"#333\" stroke-width=\"1\"><line x1=\"549\" y1=\"48\" x2=\"520\" y2=\"70\"/><line x1=\"311\" y1=\"150\" x2=\"352\" y2=\"150\"/><line x1=\"131\" y1=\"97\" x2=\"160\" y2=\"110\"/><line x1=\"479\" y1=\"203\" x2=\"450\" y2=\"185\"/></g>";
   return s + "</svg>";
 }
-function s9u4LineSVG(xs, ys, xLabel, yLabel) {
-  var W = 540, H = 280, base = 232, left = 58, right = W - 25, top = 28;
-  var maxX = Math.max.apply(null, xs), maxY = Math.max.apply(null, ys) * 1.15;
-  function X(v) { return left + v / maxX * (right - left); }
-  function Y(v) { return base - v / maxY * (base - top); }
-  var pts = xs.map(function (x, i) { return X(x).toFixed(1) + "," + Y(ys[i]).toFixed(1); });
-  var s = "<svg viewBox=\"0 0 " + W + " " + H + "\" width=\"100%\" style=\"max-width:540px\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\">";
-  s += "<line x1=\"" + left + "\" y1=\"" + base + "\" x2=\"" + right + "\" y2=\"" + base + "\" stroke=\"#666\"/><line x1=\"" + left + "\" y1=\"" + base + "\" x2=\"" + left + "\" y2=\"" + top + "\" stroke=\"#666\"/>";
-  for (var g = 0; g <= 4; g++) { var gv = maxY * g / 4; s += "<line x1=\"" + left + "\" y1=\"" + Y(gv) + "\" x2=\"" + right + "\" y2=\"" + Y(gv) + "\" stroke=\"#e3eaee\"/><text x=\"" + (left - 6) + "\" y=\"" + (Y(gv) + 4) + "\" text-anchor=\"end\">" + Math.round(gv) + "</text>"; }
-  s += "<polyline fill=\"none\" stroke=\"#1a6f8f\" stroke-width=\"2.5\" points=\"" + pts.join(" ") + "\"/>";
-  xs.forEach(function (x, i) { s += "<circle cx=\"" + X(x) + "\" cy=\"" + Y(ys[i]) + "\" r=\"3.5\" fill=\"#1a6f8f\"/><text x=\"" + X(x) + "\" y=\"" + (base + 18) + "\" text-anchor=\"middle\">" + x + "</text>"; });
-  s += "<text x=\"" + (W / 2) + "\" y=\"" + (H - 4) + "\" text-anchor=\"middle\">" + s9u4Esc(xLabel) + "</text>";
-  s += "<text x=\"15\" y=\"" + (H / 2) + "\" text-anchor=\"middle\" transform=\"rotate(-90 15 " + (H / 2) + ")\">" + s9u4Esc(yLabel) + "</text></svg>";
-  return s;
-}
-function s9u4BarSVG(labels, values, yLabel) {
-  var max = Math.max.apply(null, values) * 1.15, base = 285, top = 45, plotH = base - top;
-  var s = "<svg viewBox=\"0 0 640 340\" width=\"100%\" style=\"max-width:640px\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\">";
-  s += "<line x1=\"70\" y1=\"" + base + "\" x2=\"610\" y2=\"" + base + "\" stroke=\"#33475b\"/><line x1=\"70\" y1=\"" + top + "\" x2=\"70\" y2=\"" + base + "\" stroke=\"#33475b\"/>";
-  s += "<text x=\"22\" y=\"170\" text-anchor=\"middle\" transform=\"rotate(-90 22 170)\">" + s9u4Esc(yLabel) + "</text>";
-  var bw = Math.min(64, 480 / values.length), gap = 500 / values.length;
-  for (var i = 0; i < values.length; i++) { var h = values[i] / max * plotH, x = 95 + i * gap; s += "<rect x=\"" + x + "\" y=\"" + (base - h) + "\" width=\"" + bw + "\" height=\"" + h + "\" fill=\"#7fb3d5\" stroke=\"#2e6da4\"/><text x=\"" + (x + bw / 2) + "\" y=\"" + (base - h - 6) + "\" text-anchor=\"middle\" font-weight=\"bold\">" + values[i] + "</text><text x=\"" + (x + bw / 2) + "\" y=\"" + (base + 20) + "\" text-anchor=\"middle\">" + s9u4Esc(labels[i]) + "</text>"; }
-  return s + "</svg>";
-}
+/* Stage 3 (Dec 10, 2026): valuesLineSVG and valuesBarSVG, the clones this slice carried moved to the shell, snippets/figscience.js.txt. */
 function s9u4TableSVG() {
   var s = "<svg viewBox=\"0 0 640 230\" width=\"100%\" style=\"max-width:640px\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"13\">";
   s += "<rect x=\"20\" y=\"20\" width=\"600\" height=\"190\" fill=\"#fff\" stroke=\"#33475b\"/>";
@@ -447,7 +424,7 @@ E("s9-u4-gen-population-graph", 4, ["SC9.12.2"], 2, "gen", function () {
   var q = mcq("The graph shows a theoretical cell population doubling every generation from " + start + " cells. Extrapolating the pattern, what is the predicted population at generation 6?",
     target + "", dis.map(String),
     "The graphed values double each generation, reaching " + ys[4] + " at generation 4. Continuing the pattern gives generation 5 and then generation 6 at " + target + " cells. Predicting beyond the graphed range is extrapolation.", {});
-  q.figure = s9u4LineSVG(xs, ys, "Generation", "Cells");
+  q.figure = valuesLineSVG(xs, ys, "Generation", "Cells");
   return q;
 }, ["Continue the doubling past the graph.", "Beyond the range: extrapolation."]);
 
@@ -462,7 +439,7 @@ E("s9-u4-gen-yeast-graph", 4, ["SC9.12.4"], 2, "gen", function () {
   var q = mcq("The graph shows a yeast population that starts at " + start + " million cells per millilitre and grows by " + rate + " million each hour in a warm, fed culture. What is the population, in millions of cells per millilitre, at hour " + askH + "?",
     atH + "", dis.map(String),
     "Reading the plotted line at hour " + askH + " gives " + atH + " million cells per millilitre. The population rises by " + rate + " million each hour from a start of " + start + " million.", {});
-  q.figure = s9u4LineSVG(xs, ys, "Time (hours)", "Yeast (millions per mL)");
+  q.figure = valuesLineSVG(xs, ys, "Time (hours)", "Yeast (millions per mL)");
   return q;
 }, ["Find the asked hour, then read across and down.", "Read the point, not the trend word."]);
 
@@ -477,7 +454,7 @@ E("s9-u4-gen-conditions-chart", 4, ["SC9.12.7"], 2, "gen", function () {
     "Warm, fed, at " + warm + " million cells per millilitre",
     ["Cold, fed, at " + cold + " million cells per millilitre", "Warm, no food, at " + nofood + " million cells per millilitre", "Cold, no food, at " + coldnofood + " million cells per millilitre"],
     "The tallest bar is the warm, fed condition at " + warm + " million cells per millilitre. Food made the largest difference, and warmth added growth when food was present.", {});
-  q.figure = s9u4BarSVG(labels, values, "Yeast (millions per mL)");
+  q.figure = valuesBarSVG(labels, values, "Yeast (millions per mL)", {frame:false});
   return q;
 }, ["Find the tallest bar.", "Read its value from the top of the bar."]);
 

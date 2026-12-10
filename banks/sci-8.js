@@ -188,31 +188,7 @@ function s8ForceSVG(kind) {
   return s;
 }
 
-/* F3: line graph with caller-supplied data and axis labels. */
-function s8LineGraphSVG(xs, ys, xLabel, yLabel) {
-  var W = 540, H = 280, base = 232, left = 58, right = W - 25, top = 28;
-  var maxX = Math.max.apply(null, xs), maxY = Math.max.apply(null, ys) * 1.15;
-  function X(v) { return left + v / maxX * (right - left); }
-  function Y(v) { return base - v / maxY * (base - top); }
-  var pts = xs.map(function (x, i) { return X(x).toFixed(1) + "," + Y(ys[i]).toFixed(1); });
-  var s = "<svg viewBox=\"0 0 " + W + " " + H + "\" width=\"100%\" style=\"max-width:540px\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\">";
-  s += "<line x1=\"" + left + "\" y1=\"" + base + "\" x2=\"" + right + "\" y2=\"" + base + "\" stroke=\"#666\"/>";
-  s += "<line x1=\"" + left + "\" y1=\"" + base + "\" x2=\"" + left + "\" y2=\"" + top + "\" stroke=\"#666\"/>";
-  for (var g = 0; g <= 4; g++) {
-    var gv = maxY * g / 4;
-    s += "<line x1=\"" + left + "\" y1=\"" + Y(gv) + "\" x2=\"" + right + "\" y2=\"" + Y(gv) + "\" stroke=\"#e3eaee\"/>";
-    s += "<text x=\"" + (left - 6) + "\" y=\"" + (Y(gv) + 4) + "\" text-anchor=\"end\">" + Math.round(gv) + "</text>";
-  }
-  s += "<polyline fill=\"none\" stroke=\"#1a6f8f\" stroke-width=\"2.5\" points=\"" + pts.join(" ") + "\"/>";
-  xs.forEach(function (x, i) {
-    s += "<circle cx=\"" + X(x) + "\" cy=\"" + Y(ys[i]) + "\" r=\"3.5\" fill=\"#1a6f8f\"/>";
-    s += "<text x=\"" + X(x) + "\" y=\"" + (base + 18) + "\" text-anchor=\"middle\">" + x + "</text>";
-  });
-  s += "<text x=\"" + (W / 2) + "\" y=\"" + (H - 4) + "\" text-anchor=\"middle\">" + s8Esc(xLabel) + "</text>";
-  s += "<text x=\"15\" y=\"" + (H / 2) + "\" text-anchor=\"middle\" transform=\"rotate(-90 15 " + (H / 2) + ")\">" + s8Esc(yLabel) + "</text>";
-  s += "</svg>";
-  return s;
-}
+/* Stage 3 (Dec 10, 2026): valuesLineSVG and valuesBarSVG moved to the shell, snippets/figscience.js.txt. */
 
 /* ================= Unit 3 (Optics) figure families =================
    O1: reflection diagram at a given incidence angle (the angle is
@@ -477,22 +453,6 @@ function s8MicroscopeSVG(){
   s += '<circle cx="222" cy="245" r="10" fill="#b0bec5" stroke="#546e7a" stroke-width="2"/>';
   s += '<ellipse cx="290" cy="290" rx="26" ry="9" fill="#ffe082" stroke="#b08900" stroke-width="1.6"/>';
   s += callout(272, 30, 90, 35, "A") + callout(288, 158, 90, 120, "B") + callout(330, 200, 90, 205, "C") + callout(224, 203, 520, 90, "D") + callout(224, 243, 520, 160, "E") + callout(288, 288, 520, 235, "F") + callout(212, 200, 520, 300, "G") + callout(300, 330, 120, 320, "H");
-  return s + '</svg>';
-}
-
-// ---- Cells C3: labelled bar chart (animal heart rates and similar) ----
-function s8BarSVG(labels, values, yLabel){
-  var max = Math.max.apply(null, values) * 1.15, base = 285, top = 45, plotH = base - top;
-  var s = '<svg viewBox="0 0 640 340" width="100%" role="img" aria-label="Bar chart" style="max-width:640px;background:#fff;border:1px solid #b9c8d4;border-radius:8px">';
-  s += '<line x1="70" y1="'+base+'" x2="610" y2="'+base+'" stroke="#33475b" stroke-width="1.6"/><line x1="70" y1="'+top+'" x2="70" y2="'+base+'" stroke="#33475b" stroke-width="1.6"/>';
-  s += '<text x="22" y="170" font-size="12" fill="#33475b" text-anchor="middle" transform="rotate(-90 22 170)">'+yLabel+'</text>';
-  var bw = Math.min(64, 480 / values.length), gap = 500 / values.length;
-  for (var i = 0; i < values.length; i++){
-    var h = values[i] / max * plotH, x = 95 + i * gap;
-    s += '<rect x="'+x+'" y="'+(base - h)+'" width="'+bw+'" height="'+h+'" fill="#7fb3d5" stroke="#2e6da4"/>';
-    s += '<text x="'+(x + bw / 2)+'" y="'+(base - h - 6)+'" text-anchor="middle" font-size="12" font-weight="bold" fill="#1c2b33">'+values[i]+'</text>';
-    s += '<text x="'+(x + bw / 2)+'" y="'+(base + 20)+'" text-anchor="middle" font-size="12" fill="#33475b">'+labels[i]+'</text>';
-  }
   return s + '</svg>';
 }
 
@@ -3069,7 +3029,7 @@ E("s8-u2-pattern", 2, ["SC8.6.6"], 1, "var", varset([
        "The flow time changes, but viscosity stays the same at every temperature"],
       "The line falls steadily: higher temperatures come with shorter flow times. Flow time is the lab's stand-in for viscosity, so the pattern reads: warming the oil lowers its viscosity, the relationship the particle theory predicts.",
       {});
-    q.figure = s8LineGraphSVG([10, 20, 30, 40, 50], [42, 31, 23, 17, 12], "Temperature (degrees C)", "Flow time (s)");
+    q.figure = valuesLineSVG([10, 20, 30, 40, 50], [42, 31, 23, 17, 12], "Temperature (degrees C)", "Flow time (s)");
     return q;
   }
 ]), ["Read the line's direction first, then translate flow time into viscosity.", "Falling time means falling viscosity."]);
@@ -6050,7 +6010,7 @@ E("s8-u4-rates-figure", 4, ["SC8.12.10"], 1, "var", varset([
   function () { var q = mcq("The bar graph shows resting heart rates for five animals. Which animal has the lowest resting heart rate?",
     "Whale", ["Cat", "Dog", "Mouse"],
     "The whale's bar is by far the shortest at 8 beats per minute. The mouse, the smallest animal, has the highest rate at 450.", {});
-    q.figure = s8BarSVG(["Mouse", "Hamster", "Cat", "Dog", "Whale"], [450, 300, 120, 70, 8], "Resting heart rate (beats per minute)"); return q; }
+    q.figure = valuesBarSVG(["Mouse", "Hamster", "Cat", "Dog", "Whale"], [450, 300, 120, 70, 8], "Resting heart rate (beats per minute)"); return q; }
 ]), ["Find the shortest bar.", "Read the value above it."]);
 
 // Level 3 audit Nov 30, 2026: retagged 3 to 1. The plotted points are read and the first one below 90 beats per minute is picked: one read-off from the figure, with no procedure applied. Level 1 boundary.
@@ -6059,7 +6019,7 @@ E("s8-u4-recovery-figure", 4, ["SC8.12.10", "SC8.12.6"], 1, "var", varset([
   function () { var q = mcq("The graph shows a student's heart rate during recovery after intense exercise. Her resting rate is about 72 beats per minute. After how many minutes does her heart rate first fall below 90 beats per minute?",
     "4 minutes", ["2 minutes", "3 minutes", "5 minutes"],
     "Reading the plotted points: 138, 120, 106 and 94 beats per minute at minutes 0 to 3 are all above 90; at minute 4 the rate is 84, the first reading below 90, as it settles back toward the resting rate of about 72.", {});
-    q.figure = s8LineGraphSVG([0, 1, 2, 3, 4, 5], [138, 120, 106, 94, 84, 78], "Minutes since exercise stopped", "Heart rate (beats per minute)"); return q; }
+    q.figure = valuesLineSVG([0, 1, 2, 3, 4, 5], [138, 120, 106, 94, 84, 78], "Minutes since exercise stopped", "Heart rate (beats per minute)"); return q; }
 ]), ["Follow the points minute by minute.", "First point under 90."]);
 
 E("s8-u4-variation-explain", 4, ["SC8.12.11"], 2, "var", varset([
@@ -6076,7 +6036,7 @@ E("s8-u4-animal-pattern", 4, ["SC8.12.11", "SC8.10.6"], 2, "var", varset([
     "Smaller animals have much higher resting heart rates; their bodies must circulate blood and deliver oxygen at a faster rate for their size",
     ["Larger animals have higher resting heart rates than smaller animals do, because their much bigger bodies hold a great deal more blood", "The resting heart rate of an animal is completely unrelated to the size of the animal's body or to the kind of life it lives", "The whale's resting rate is the lowest of the five animals only because the whale lives its whole life in cold ocean water"],
     "Across the data the pattern is consistent: mouse 450, hamster 300, cat 120, dog 70, whale 8 beats per minute. The smaller the animal, the higher its resting heart rate, because its cells' needs must be met by a faster circulation relative to its size.", {});
-    q.figure = s8BarSVG(["Mouse", "Hamster", "Cat", "Dog", "Whale"], [450, 300, 120, 70, 8], "Resting heart rate (beats per minute)"); return q; }
+    q.figure = valuesBarSVG(["Mouse", "Hamster", "Cat", "Dog", "Whale"], [450, 300, 120, 70, 8], "Resting heart rate (beats per minute)"); return q; }
 ]), ["Order the animals by size, then by rate.", "The trend runs opposite to size."]);
 
 E("s8-u4-organize", 4, ["SC8.12.12"], 1, "var", varset([

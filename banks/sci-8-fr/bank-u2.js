@@ -1101,7 +1101,7 @@ E("s8f-u2-pattern", 2, ["SC8.6.6"], 1, "var", varset([
        "Le temps d'écoulement change, mais la viscosité reste la même à chaque température"],
       "La ligne tombe régulièrement : des températures plus élevées viennent avec des temps d'écoulement plus courts. Le temps d'écoulement est le substitut de la viscosité au laboratoire, donc la régularité se lit : réchauffer l'huile abaisse sa viscosité, la relation que la théorie particulaire prédit.",
       {});
-    q.figure = s8fLineGraphSVG([10, 20, 30, 40, 50], [42, 31, 23, 17, 12], "Température (°C)", "Temps d'écoulement (s)");
+    q.figure = valuesLineSVG([10, 20, 30, 40, 50], [42, 31, 23, 17, 12], "Température (°C)", "Temps d'écoulement (s)");
     return q;
   }
 ]), ["Lis d'abord la direction de la ligne, puis traduis le temps d'écoulement en viscosité.", "Un temps qui tombe veut dire une viscosité qui tombe."]);

@@ -915,21 +915,21 @@ E("u3-79-hooke-force",3,["PH11.7.9"],2,"gen",function(){
   var ctx=pick(["A spring with a spring constant of","A bungee cord with a spring constant of","A spring scale spring with a spring constant of"]);
   var q=numq(ctx+" "+gR(k)+" N/m is stretched by "+xcm+" cm. How large is the spring force? Give your answer in N.",F,Math.max(0.02*Math.abs(F),1e-9),
   "Hooke's law needs the stretch in metres: "+xcm+" / 100 = "+iF(x)+" m. Then F = k x gives "+gR(k)+" N/m × "+gF(x)+" m = "+F3(F)+" N. The spring force is "+F3(F)+" N, directed back toward the unstretched position.",{k:k,xcm:xcm});
-    q.figure=p22Spring(gF(xcm)+" cm","force = ?");return q;
+    q.figure=springSVG(gF(xcm)+" cm","force = ?",{force:"restoring"});return q;
 });
 
 E("u3-79-spring-constant",3,["PH11.7.9"],2,"gen",function(){
   var F=sfR(rf(10,90),3),x=sfR(rf(0.10,0.45),3),k=sfR(F/x,3);
   var q=numq("A force of "+gF(F)+" N stretches a spring by "+gF(x)+" m from its unstretched length. What is the spring constant of the spring? Give your answer in N/m.",k,Math.max(0.02*Math.abs(k),1e-9),
   "From Hooke's law, k = F / x. "+gF(F)+" N / "+gF(x)+" m = "+F3(k)+" N/m. The spring constant is "+F3(k)+" N/m.",{F:F,x:x});
-    q.figure=p22Spring(gF(x)+" m",gF(F)+" N");return q;
+    q.figure=springSVG(gF(x)+" m",gF(F)+" N");return q;
 });
 
 E("u3-79-stretch",3,["PH11.7.9"],2,"gen",function(){
   var k=sfR(rf(30,150),3),F=sfR(rf(5,45),3),x=sfR(F/k,3);
   var q=numq("A spring with a spring constant of "+gR(k)+" N/m has a force of "+gF(F)+" N applied to it. How far does it stretch from its unstretched length? Give your answer in m.",x,Math.max(0.02*Math.abs(x),1e-9),
   "From Hooke's law, x = F / k. "+gF(F)+" N / "+gR(k)+" N/m = "+F3(x)+" m. The spring stretches "+F3(x)+" m.",{k:k,F:F});
-    q.figure=p22Spring("stretch = ?",gF(F)+" N");return q;
+    q.figure=springSVG("stretch = ?",gF(F)+" N");return q;
 });
 
 E("u3-79-graph-k",3,["PH11.7.9"],2,"gen",function(){
@@ -939,7 +939,7 @@ E("u3-79-graph-k",3,["PH11.7.9"],2,"gen",function(){
     F3(k)+" N/m",
     [F3(k/2)+" N/m",F3(2*k)+" N/m",F3(1/k)+" N/m"],
     "The spring constant is the slope of a force-stretch graph: the change in force divided by the change in stretch. The force change is "+gF(F2)+" N - "+gF(F1)+" N = "+F3(dF)+" N and the stretch change is "+gF(x2)+" m - "+gF(x1)+" m = "+F3(dx)+" m. Then "+F3(dF)+" N / "+F3(dx)+" m = "+F3(k)+" N/m. The spring constant is "+F3(k)+" N/m.",{k:k,x1:x1,x2:x2});
-    q.figure=p22Plot({series:[{pts:[[x1,F1],[x2,F2]]}],xt:[[x1,gF(x1)],[x2,gF(x2)]],yt:[[F1,gF(F1)],[F2,gF(F2)]],xmax:x2*1.25,ymax:F2*1.25,xl:"stretch (m)",yl:"force (N)",dots:true});return q;
+    q.figure=physicsPlotSVG({series:[{pts:[[x1,F1],[x2,F2]]}],xt:[[x1,gF(x1)],[x2,gF(x2)]],yt:[[F1,gF(F1)],[F2,gF(F2)]],xmax:x2*1.25,ymax:F2*1.25,xl:"stretch (m)",yl:"force (N)",dots:true});return q;
 });
 
 E("u3-79-spring-mcq",3,["PH11.7.9"],2,"gen",function(){
@@ -948,7 +948,7 @@ E("u3-79-spring-mcq",3,["PH11.7.9"],2,"gen",function(){
     F3(F)+" N",
     [F3(k/x)+" N",F3(k+x)+" N",F3(x/k)+" N"],
     "Hooke's law gives the size of the spring force as F = k x. "+gR(k)+" N/m × "+gF(x)+" m = "+F3(F)+" N. The spring force is "+F3(F)+" N.",{k:k,x:x});
-    q.figure=p22Spring(gF(x)+" m","force = ?");return q;
+    q.figure=springSVG(gF(x)+" m","force = ?",{force:"restoring"});return q;
 });
 
 
@@ -973,7 +973,7 @@ E("u3-710-accel-magnitude",3,["PH11.7.10"],2,"gen",function(){
   var km=sfR(k/m,4),a=sfR(km*x,3);
   var q=numq("A mass of "+gF(m)+" kg on a horizontal spring with spring constant "+gF(k)+" N/m is displaced "+gF(x)+" m from equilibrium. Use a = (k/m) x to find the size of its acceleration. Give your answer in m/s^2.",a,Math.max(0.02*Math.abs(a),1e-9),
   "For a horizontal spring the size of the acceleration is a = (k/m) x. First "+gF(k)+" N/m / "+gF(m)+" kg = "+iF(km)+" 1/s^2. Then "+iF(km)+" 1/s^2 × "+gF(x)+" m = "+F3(a)+" m/s^2. The acceleration is "+F3(a)+" m/s^2, directed back toward equilibrium.",{k:k,m:m,x:x});
-    q.figure=p22Spring("displacement "+gF(x)+" m",null);return q;
+    q.figure=springSVG("displacement "+gF(x)+" m",null);return q;
 });
 
 E("u3-710-direction",3,["PH11.7.10"],1,"var",varset([
@@ -1056,7 +1056,7 @@ E("u3-710-accel-judgement",3,["PH11.7.10"],2,"gen",function(){
     F3(a)+" m/s^2 to the left",
     [F3(a)+" m/s^2 to the right",F3(k*x)+" m/s^2 to the left",F3(a/2)+" m/s^2 to the left"],
     "The size of the acceleration is a = (k/m) x. First "+gF(k)+" N/m / "+gF(m)+" kg = "+iF(km)+" 1/s^2. Then "+iF(km)+" 1/s^2 × "+gF(x)+" m = "+F3(a)+" m/s^2. The spring pulls the mass back toward equilibrium, so the acceleration is to the left: "+F3(a)+" m/s^2 to the left.",{k:k,m:m,x:x});
-    q.figure=p22Spring("displacement "+gF(x)+" m",null);return q;
+    q.figure=springSVG("displacement "+gF(x)+" m",null);return q;
 });
 
 
@@ -1124,7 +1124,7 @@ E("u3-711-shm-energy-cr",3,["PH11.7.11"],2,"gen",function(){
   var where=branch==="table"?"on a frictionless table":"on a smooth horizontal track";
   var q=numq("A mass oscillates "+where+" on a horizontal spring with spring constant "+gR(k)+" N/m and amplitude "+gF(A)+" m. What is its kinetic energy when it is "+gF(x)+" m from equilibrium? Give your answer in J.",ke,Math.max(0.02*Math.abs(ke),1e-9),
   "The total energy is set by the amplitude, where all the energy is elastic potential energy. Half the spring constant is 0.500 × "+gR(k)+" N/m = "+iF(halfk)+" N/m. The amplitude squared is "+gF(A)+" m × "+gF(A)+" m = "+iF(A2)+" m^2, so the total energy is "+iF(halfk)+" N/m × "+iF(A2)+" m^2 = "+F3(etot)+" J. At the stated displacement, the displacement squared is "+gF(x)+" m × "+gF(x)+" m = "+iF(x2)+" m^2, so the elastic potential energy is "+iF(halfk)+" N/m × "+iF(x2)+" m^2 = "+F3(es)+" J. The rest is kinetic: "+F3(etot)+" J - "+F3(es)+" J = "+F3(ke)+" J. The kinetic energy is "+F3(ke)+" J.",{k:k,A:A,x:x});
-  q.figure=p22Spring("displacement "+gF(x)+" m",null);return q;
+  q.figure=springSVG("displacement "+gF(x)+" m",null);return q;
 });
 
 E("u3-711-elastic-pe",3,["PH11.7.11"],2,"gen",function(){
@@ -1132,7 +1132,7 @@ E("u3-711-elastic-pe",3,["PH11.7.11"],2,"gen",function(){
   var halfk=sfR(0.5*k,4),x2=sfR(x*x,4),es=sfR(halfk*x2,3);
   var q=numq("A spring with spring constant "+gR(k)+" N/m is stretched by "+gF(x)+" m. What is the elastic potential energy stored in the spring? Give your answer in J.",es,Math.max(0.02*Math.abs(es),1e-9),
   "Elastic potential energy is Es = 1/2 k x^2. Half the spring constant is 0.500 × "+gR(k)+" N/m = "+iF(halfk)+" N/m. The stretch squared is "+gF(x)+" m × "+gF(x)+" m = "+iF(x2)+" m^2. Then "+iF(halfk)+" N/m × "+iF(x2)+" m^2 = "+F3(es)+" J. The elastic potential energy is "+F3(es)+" J.",{k:k,x:x});
-  q.figure=p22Spring(gF(x)+" m",null);return q;
+  q.figure=springSVG(gF(x)+" m",null);return q;
 });
 
 E("u3-711-total-energy",3,["PH11.7.11"],2,"gen",function(){
@@ -1140,7 +1140,7 @@ E("u3-711-total-energy",3,["PH11.7.11"],2,"gen",function(){
   var halfk=sfR(0.5*k,4),A2=sfR(A*A,4),etot=sfR(halfk*A2,3);
   var q=numq("A mass oscillates on a horizontal spring with spring constant "+gR(k)+" N/m and amplitude "+gF(A)+" m. What is the total mechanical energy of the system? Give your answer in J.",etot,Math.max(0.02*Math.abs(etot),1e-9),
   "At the amplitude the mass is momentarily at rest, so all the energy is elastic potential energy and that amount is the total. Half the spring constant is 0.500 × "+gR(k)+" N/m = "+iF(halfk)+" N/m. The amplitude squared is "+gF(A)+" m × "+gF(A)+" m = "+iF(A2)+" m^2. Then "+iF(halfk)+" N/m × "+iF(A2)+" m^2 = "+F3(etot)+" J. The total mechanical energy is "+F3(etot)+" J.",{k:k,A:A});
-  q.figure=p22Spring("amplitude "+gF(A)+" m",null);return q;
+  q.figure=springSVG("amplitude "+gF(A)+" m",null);return q;
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. The same SHM energy account carried one step further, from the kinetic energy to the speed.
@@ -1152,7 +1152,7 @@ E("u3-711-speed-at-x",3,["PH11.7.11"],2,"gen",function(){
   var twoKe=sfR(2*ke,4),v2=sfR(twoKe/m,4),v=sfR(Math.sqrt(v2),3);
   var q=numq("A "+gF(m)+" kg mass oscillates on a horizontal spring with spring constant "+gR(k)+" N/m and amplitude "+gF(A)+" m. What is its speed when it is "+gF(x)+" m from equilibrium? Give your answer in m/s.",v,Math.max(0.02*Math.abs(v),1e-9),
   "Find the kinetic energy at that displacement first. Half the spring constant is 0.500 × "+gR(k)+" N/m = "+iF(halfk)+" N/m. The total energy, from the amplitude, is "+iF(halfk)+" N/m × "+iF(A2)+" m^2 = "+F3(etot)+" J, using the amplitude squared, "+iF(A2)+" m^2. The elastic potential energy at the displacement is "+iF(halfk)+" N/m × "+iF(x2)+" m^2 = "+F3(es)+" J, using the displacement squared, "+iF(x2)+" m^2. The kinetic energy is "+F3(etot)+" J - "+F3(es)+" J = "+F3(ke)+" J. Twice the kinetic energy is 2 × "+F3(ke)+" J = "+iF(twoKe)+" J. Then "+iF(twoKe)+" J / "+gF(m)+" kg = "+iF(v2)+" m^2/s^2. The speed is the square root of "+iF(v2)+" m^2/s^2, which is "+F3(v)+" m/s.",{m:m,k:k,A:A,x:x});
-  q.figure=p22Spring("displacement "+gF(x)+" m",null);return q;
+  q.figure=springSVG("displacement "+gF(x)+" m",null);return q;
 });
 
 // Level 3 audit Nov 29, 2026: Retagged 3 to 2. All of the amplitude energy is kinetic at equilibrium: one half k A squared set equal to one half m v squared.
@@ -1163,7 +1163,7 @@ E("u3-711-speed-equilibrium",3,["PH11.7.11"],2,"gen",function(){
   var twoE=sfR(2*etot,4),v2=sfR(twoE/m,4),v=sfR(Math.sqrt(v2),3);
   var q=numq("A "+gF(m)+" kg mass oscillates on a horizontal spring with spring constant "+gR(k)+" N/m and amplitude "+gF(A)+" m. What is its speed as it passes through equilibrium? Give your answer in m/s.",v,Math.max(0.02*Math.abs(v),1e-9),
   "At equilibrium the elastic potential energy is zero, so all the total energy is kinetic there. Half the spring constant is 0.500 × "+gR(k)+" N/m = "+iF(halfk)+" N/m. The amplitude squared is "+gF(A)+" m × "+gF(A)+" m = "+iF(A2)+" m^2, so the total energy is "+iF(halfk)+" N/m × "+iF(A2)+" m^2 = "+F3(etot)+" J. Twice the total energy is 2 × "+F3(etot)+" J = "+iF(twoE)+" J. Then "+iF(twoE)+" J / "+gF(m)+" kg = "+iF(v2)+" m^2/s^2. The speed is the square root of "+iF(v2)+" m^2/s^2, which is "+F3(v)+" m/s.",{m:m,k:k,A:A});
-  q.figure=p22Spring("amplitude "+gF(A)+" m",null);return q;
+  q.figure=springSVG("amplitude "+gF(A)+" m",null);return q;
 });
 
 

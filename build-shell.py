@@ -7079,6 +7079,16 @@ _figmath = (ROOT / "snippets" / "figmath.js.txt").read_text(encoding="utf-8").rs
 if _figmath.count("figmath BEGIN") != 1 or _figmath.count("figmath END") != 1:
     raise SystemExit("FIGMATH: snippet markers missing or doubled")
 _figkit = _figkit + "\n\n" + _figmath
+# Stage 3 (Dec 10, 2026): the promoted science builders ride in a
+# third sibling, snippets/figscience.js.txt, the same way and in the
+# same synced span (data and physics graphs, condensed and Lewis
+# structures, potential energy, collinear vectors, free body with a
+# true diagonal, food chain and web, circuits, junior bars and line,
+# heating curve, galvanic cell, spring, Bohr levels).
+_figscience = (ROOT / "snippets" / "figscience.js.txt").read_text(encoding="utf-8").rstrip("\n")
+if _figscience.count("figscience BEGIN") != 1 or _figscience.count("figscience END") != 1:
+    raise SystemExit("FIGSCIENCE: snippet markers missing or doubled")
+_figkit = _figkit + "\n\n" + _figscience
 
 # triSVG learns o.rot (stage 2A): the math-2201 bank triRotSVG folded
 # into the shell builder instead of copied beside it. triSVG itself
@@ -7234,7 +7244,9 @@ print(f"wrote {lout} ({len(lh)} chars) local-folder pilot variant")
 _play = ROOT / "play.html"
 _ph = _play.read_text(encoding="utf-8")
 _begin = "/* ============ figkit BEGIN"
-_end = "/* ============ figmath END ============ */"
+_end = "/* ============ figscience END ============ */"
+if _end not in _ph:  # first build after stage 3: the span ends at figmath
+    _end = "/* ============ figmath END ============ */"
 if _end not in _ph:  # first build after stage 2A: only the kit is there
     _end = "/* ============ figkit END ============ */"
 if _begin in _ph:
