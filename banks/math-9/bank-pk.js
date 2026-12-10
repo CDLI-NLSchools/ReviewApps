@@ -284,12 +284,6 @@ function u7bars(labels, vals, base, top) {
 function u7red(n, d) { var g = u7gcd(n, d); return [n / g, d / g]; }
 function u7frac(n, d) { var r = u7red(n, d); return "\\(" + FR(r[0], r[1]) + "\\)"; }
 function u7gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
-function u8T(x, y, str, size, bold, anchor) {
-  return '<text x="' + fmt(x, 1) + '" y="' + fmt(y, 1) + '" font-size="' + (size || 12) + '" fill="' + FIG_INK + '" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="' + (anchor || "middle") + '" dominant-baseline="central"' + (bold ? ' font-weight="bold"' : "") + '>' + str + '</text>';
-}
-function u8Svg(W, H, body, aria) {
-  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + aria + '">' + body + '</svg>';
-}
 function u2Sg(n){ return n<0?"("+n+")":""+n; }
 function u2Distr(ans,cands){
   var seen={},ds=[];
@@ -1441,9 +1435,9 @@ E("u7-pk-tess-transform", 7, ["10.3"], 1, "gen", function () {
   }
   var kind2 = mode === "translation" ? "base" : (mode === "reflection" ? "mirror" : "rot");
   var body = tile(70, 60, "base") + tile(70 + s + gap + 40, 60, kind2);
-  body += u8T(70, 60 - s / 2 - 16, "Tile 1", 12, true) + u8T(70 + s + gap + 40, 60 - s / 2 - 16, "Tile 2", 12, true);
+  body += figText(70,60 - s / 2 - 16,"Tile 1",12,true) + figText(70 + s + gap + 40,60 - s / 2 - 16,"Tile 2",12,true);
   var W = 70 + s + gap + 40 + 60;
-  var fig = u8Svg(W, 120, body, "Two tiles in a tessellation pattern, the second an image of the first");
+  var fig = figSVG(W,120,body,"Two tiles in a tessellation pattern, the second an image of the first",{fixed:true});
   var desc = {
     translation: "Tile 2 is tile 1 slid sideways: same size, same way up, and the dot stays by the same corner.",
     reflection: "Tile 2 is tile 1 flipped over: the dot moves to the matching corner on the other side, like a mirror image.",

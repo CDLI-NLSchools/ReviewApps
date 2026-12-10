@@ -31,12 +31,6 @@
 // Block objects are shown as height maps: a labelled grid where each number
 // tells how many cubes are stacked on that square. Back row is at the top of
 // the grid, front row at the bottom, matching looking down at the object.
-function u8T(x, y, str, size, bold, anchor) {
-  return '<text x="' + fmt(x, 1) + '" y="' + fmt(y, 1) + '" font-size="' + (size || 12) + '" fill="' + FIG_INK + '" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="' + (anchor || "middle") + '" dominant-baseline="central"' + (bold ? ' font-weight="bold"' : "") + '>' + str + '</text>';
-}
-function u8Svg(W, H, body, aria) {
-  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + aria + '">' + body + '</svg>';
-}
 function u8Rect(x, y, w, h, fill) {
   return '<rect x="' + fmt(x, 1) + '" y="' + fmt(y, 1) + '" width="' + fmt(w, 1) + '" height="' + fmt(h, 1) + '" fill="' + (fill || "none") + '" stroke="' + FIG_INK + '" stroke-width="1.6"/>';
 }
@@ -45,13 +39,13 @@ function u8HM(hm, x0, y0, cell) {
   var s = "", r, c;
   for (r = 0; r < hm.length; r++) for (c = 0; c < hm[r].length; c++) {
     s += u8Rect(x0 + c * cell, y0 + r * cell, cell, cell, hm[r][c] > 0 ? FIG_SHADE : "#ffffff");
-    s += u8T(x0 + c * cell + cell / 2, y0 + r * cell + cell / 2 + 1, fmt(hm[r][c]), 13, true);
+    s += figText(x0 + c * cell + cell / 2,y0 + r * cell + cell / 2 + 1,fmt(hm[r][c]),13,true);
   }
   var w = hm[0].length * cell, h = hm.length * cell;
-  s += u8T(x0 + w / 2, y0 - 11, "BACK", 10, true);
-  s += u8T(x0 + w / 2, y0 + h + 12, "FRONT", 10, true);
-  s += u8T(x0 - 13, y0 + h / 2, "L", 10, true);
-  s += u8T(x0 + w + 13, y0 + h / 2, "R", 10, true);
+  s += figText(x0 + w / 2,y0 - 11,"BACK",10,true);
+  s += figText(x0 + w / 2,y0 + h + 12,"FRONT",10,true);
+  s += figText(x0 - 13,y0 + h / 2,"L",10,true);
+  s += figText(x0 + w + 13,y0 + h / 2,"R",10,true);
   return s;
 }
 function u8HMSize(hm, cell) { return [hm[0].length * cell + 30, hm.length * cell + 28]; }
@@ -135,15 +129,15 @@ E("u8-top-view-choice", 8, ["10.15"], 1, "gen", function () {
     if (new Set(keys).size < 4) continue;
     cands = shuffle(cands);
     var gi = cands.findIndex(function (cd) { return cd.good; });
-    var cell = 26, hmW = 3 * cell, body = u8T(160, 14, "Object (numbers = cubes on each square)", 11, true);
+    var cell = 26, hmW = 3 * cell, body = figText(160,14,"Object (numbers = cubes on each square)",11,true);
     body += u8HM(hm, 160 - hmW / 2, 30, cell);
     var cc = 13, pos = [[52, 128], [196, 128], [52, 196], [196, 196]];
     cands.forEach(function (cd, i) {
       var w = cd.g[0].length * cc, h = cd.g.length * cc;
       body += u8Occ(cd.g, pos[i][0], pos[i][1], cc);
-      body += u8T(pos[i][0] + w / 2, pos[i][1] + h + 12, "View " + "ABCD"[i], 11, true);
+      body += figText(pos[i][0] + w / 2,pos[i][1] + h + 12,"View " + "ABCD"[i],11,true);
     });
-    var fig = u8Svg(320, 252, body, "Height map of a block object and four candidate top views labelled A to D");
+    var fig = figSVG(320,252,body,"Height map of a block object and four candidate top views labelled A to D",{fixed:true});
     var opts = cands.map(function (cd, i) {
       return { t: "View " + "ABCD"[i], fb: cd.good ? "Correct. Every filled square matches a square that holds at least one cube, and the back row stays at the back." : cd.why };
     });
@@ -282,14 +276,14 @@ E("u8-front-view-choice", 8, ["10.15"], 1, "gen", function () {
     if (new Set(keys).size < 4) continue;
     cands = shuffle(cands);
     var gi = cands.findIndex(function (cd) { return cd.good; });
-    var cell = 24, body = u8T(160, 14, "Object (numbers = cubes on each square)", 11, true);
+    var cell = 24, body = figText(160,14,"Object (numbers = cubes on each square)",11,true);
     body += u8HM(hm, 160 - 36, 30, cell);
     var cc = 11, pos = [[40, 148], [185, 148], [40, 218], [185, 218]];
     cands.forEach(function (cd, i) {
       body += u8Sil(cd.p, pos[i][0], pos[i][1] + 30, cc);
-      body += u8T(pos[i][0] + 16, pos[i][1] + 44, "View " + "ABCD"[i], 11, true);
+      body += figText(pos[i][0] + 16,pos[i][1] + 44,"View " + "ABCD"[i],11,true);
     });
-    var fig = u8Svg(320, 268, body, "Height map of a block object and four candidate front views labelled A to D");
+    var fig = figSVG(320,268,body,"Height map of a block object and four candidate front views labelled A to D",{fixed:true});
     var opts = cands.map(function (cd, i) {
       return { t: "View " + "ABCD"[i], fb: cd.good ? "Correct. Each column matches the tallest stack in that column of the object, read left to right." : cd.why };
     });
@@ -321,11 +315,11 @@ E("u8-match-object", 8, ["10.9"], 2, "gen", function () {
     var altRow = ti === 0 ? "front row" : "back row";
     var altCol = tj === 0 ? "right end" : "left end";
     var cell = 15;
-    var body = u8T(52, 14, "TOP", 11, true) + u8Occ(occ, 25, 24, cell);
-    body += u8T(160, 14, "FRONT", 11, true) + u8Sil(front, 130, 78, cell);
-    body += u8T(268, 14, "RIGHT SIDE", 11, true) + u8Sil(side, 245, 78, cell);
-    body += u8T(160, 102, "Views of one block object", 11, true);
-    var fig = u8Svg(320, 112, body, "Top, front and right side views of a block object");
+    var body = figText(52,14,"TOP",11,true) + u8Occ(occ, 25, 24, cell);
+    body += figText(160,14,"FRONT",11,true) + u8Sil(front, 130, 78, cell);
+    body += figText(268,14,"RIGHT SIDE",11,true) + u8Sil(side, 245, 78, cell);
+    body += figText(160,102,"Views of one block object",11,true);
+    var fig = figSVG(320,112,body,"Top, front and right side views of a block object",{fixed:true});
     var corrT = "The tallest stack is " + fmt(tv) + " cubes, in the " + rowName + " at the " + colName + ", and the object uses " + fmt(tot) + " cubes in total.";
     var q = mcq("The diagram shows the top, front and right side views of a block object. Which description matches the object the views came from?",
       { t: corrT, fb: "Correct. The tallest column of the front and side views locates the tallest stack, and the views together fix the total." },
@@ -360,9 +354,9 @@ E("u8-rotate-predict", 8, ["10.10"], 2, "gen", function () {
     for (r = 0; r < hm.length; r++) for (c = 0; c < hm[0].length; c++) if (hm[r][c] > tv) { tv = hm[r][c]; ti = r; tj = c; }
     if (hm.flat().filter(function (v) { return v === tv; }).length !== 1) continue;
     var dirWord = turns === 1 ? "90° clockwise" : (turns === 2 ? "180°" : "90° counterclockwise");
-    var cell = 24, body = u8T(160, 14, "Object before the turn (numbers = cubes)", 11, true);
+    var cell = 24, body = figText(160,14,"Object before the turn (numbers = cubes)",11,true);
     body += u8HM(hm, 124, 30, cell);
-    var fig = u8Svg(320, 112, body, "Height map of a block object before a rotation");
+    var fig = figSVG(320,112,body,"Height map of a block object before a rotation",{fixed:true});
     var q = mcq("The diagram shows a block object as a height map. The whole object is turned " + dirWord + " on the table, seen from above. After the turn, what are the column heights of the front view, read left to right? Each height is the tallest stack in that column.",
       { t: u8ProfStr(newFront), fb: "Correct. Turning the plan and then taking the tallest stack in each new column gives these heights." },
       [
@@ -388,9 +382,9 @@ E("u8-rotate-front-num", 8, ["10.16"], 2, "gen", function () {
   var rot = u8RotHM(hm, turns);
   var prof = u8FrontProf(rot), ans = u8SumArr(prof);
   var dirWord = turns === 1 ? "90° clockwise" : (turns === 2 ? "180°" : "90° counterclockwise");
-  var cell = 24, body = u8T(160, 14, "Object before the turn (numbers = cubes)", 11, true);
+  var cell = 24, body = figText(160,14,"Object before the turn (numbers = cubes)",11,true);
   body += u8HM(hm, 124, 30, cell);
-  var fig = u8Svg(320, 112, body, "Height map of a block object before a rotation");
+  var fig = figSVG(320,112,body,"Height map of a block object before a rotation",{fixed:true});
   var chain = prof.map(function (v, i) { return (i === 0 ? "" : " &+ ") + fmt(v); }).join("");
   var q = numq("The diagram shows a block object as a height map: each number tells how many cubes are stacked on that square. The object is turned " + dirWord + " on the table, seen from above, and then the front view is drawn. How many squares show in that front view? Count each visible square in every column.",
     ans, 0,
@@ -414,11 +408,11 @@ E("u8-build-from-views", 8, ["10.17"], 2, "gen", function () {
     var optsT = [u8HMStr(hm), u8HMStr(swapped), u8HMStr(mirrored), u8HMStr(lowered)];
     if (new Set(optsT).size < 4) continue;
     var cell = 15;
-    var body = u8T(52, 14, "TOP", 11, true) + u8Occ(occ, 25, 24, cell);
-    body += u8T(160, 14, "FRONT", 11, true) + u8Sil(front, 130, 78, cell);
-    body += u8T(268, 14, "RIGHT SIDE", 11, true) + u8Sil(side, 245, 78, cell);
-    body += u8T(160, 102, "Build the object that has these views", 11, true);
-    var fig = u8Svg(320, 112, body, "Top, front and right side views of a block object");
+    var body = figText(52,14,"TOP",11,true) + u8Occ(occ, 25, 24, cell);
+    body += figText(160,14,"FRONT",11,true) + u8Sil(front, 130, 78, cell);
+    body += figText(268,14,"RIGHT SIDE",11,true) + u8Sil(side, 245, 78, cell);
+    body += figText(160,102,"Build the object that has these views",11,true);
+    var fig = figSVG(320,112,body,"Top, front and right side views of a block object",{fixed:true});
     var q = mcq("The diagram shows the top, front and right side views of a block object built from cubes. Which height map builds an object with exactly these views? In a height map, each number tells how many cubes are stacked on that square.",
       { t: optsT[0], fb: "Correct. Its top view, front column heights and side column heights all match the diagram." },
       [
@@ -441,9 +435,9 @@ E("u8-build-from-views", 8, ["10.17"], 2, "gen", function () {
 E("u8-cubes-total-num", 8, ["10.17"], 1, "gen", function () {
   var hm = u8RandHM(2, 3, 3, 7, 12);
   var tot = u8Sum(hm);
-  var cell = 26, body = u8T(160, 14, "Build this object (numbers = cubes on each square)", 11, true);
+  var cell = 26, body = figText(160,14,"Build this object (numbers = cubes on each square)",11,true);
   body += u8HM(hm, 121, 30, cell);
-  var fig = u8Svg(320, 112, body, "Height map of a block object to build");
+  var fig = figSVG(320,112,body,"Height map of a block object to build",{fixed:true});
   var flat = hm[0].concat(hm[1]);
   var q = numq("The diagram is the plan for a block object: each number tells how many cubes are stacked on that square. How many cubes are needed to build the object in total?",
     tot, 0,
@@ -457,9 +451,9 @@ E("u8-cubes-total-num", 8, ["10.17"], 1, "gen", function () {
 E("u8-front-squares-num", 8, ["10.9"], 1, "gen", function () {
   var hm = u8RandHM(2, 3, 3, 7, 12);
   var prof = u8FrontProf(hm), ans = u8SumArr(prof), tot = u8Sum(hm);
-  var cell = 26, body = u8T(160, 14, "Object (numbers = cubes on each square)", 11, true);
+  var cell = 26, body = figText(160,14,"Object (numbers = cubes on each square)",11,true);
   body += u8HM(hm, 121, 30, cell);
-  var fig = u8Svg(320, 112, body, "Height map of a block object");
+  var fig = figSVG(320,112,body,"Height map of a block object",{fixed:true});
   var q = numq("The diagram shows a block object as a height map: each number tells how many cubes are stacked on that square. How many squares show in the front view of the object? In the front view, a taller stack hides any shorter stack directly behind it.",
     ans, 0,
     "In each column only the taller stack shows, so the column heights are the larger number in each column: \\[ \\begin{aligned} \\text{front heights} &= " + u8ProfStr(prof) + " \\\\ \\text{squares} &= " + prof.join(" + ") + " \\\\ &= " + fmt(ans) + " \\end{aligned} \\] The object has " + fmt(tot) + " cubes, but the front view shows only <b>" + fmt(ans) + "</b> squares.",
@@ -490,7 +484,7 @@ E("u8-around-point-num", 8, ["10.4"], 1, "gen", function () {
     sol = "The angles around the point must add to 360 degrees: \\[ \\begin{aligned} \\text{left for triangles} &= 360° - " + fmt(pair[4]) + " \\times " + fmt(pair[1]) + "° = " + fmt(360 - covered) + "° \\\\ \\text{triangles} &= " + fmt(360 - covered) + "° \\div 60° \\\\ &= " + fmt(ans) + " \\end{aligned} \\] So <b>" + fmt(ans) + "</b> triangles meet at the point.";
     n = pair[0] === "hexagon" ? 6 : 4;
   }
-  var fig = u8Svg(120, 120, u8RegPoly(60, 60, R, n || 6, rot), "A regular polygon tile");
+  var fig = figSVG(120,120,u8RegPoly(60, 60, R, n || 6, rot),"A regular polygon tile",{fixed:true});
   var q = numq(prompt, ans, 0, sol, { mode: "around-point-" + mode, n: n, k: k || 0 });
   q.figure = fig;
   return q;
@@ -504,7 +498,7 @@ E("u8-irregular-angle-num", 8, ["10.5"], 1, "gen", function () {
     var d = 360 - a - b - c;
     if (d < 40 || d > 160) continue;
     var R = ri(26, 34), rot = ri(0, 40);
-    var fig = u8Svg(120, 120, u8RegPoly(60, 60, R, 4, rot), "An irregular quadrilateral tile");
+    var fig = figSVG(120,120,u8RegPoly(60, 60, R, 4, rot),"An irregular quadrilateral tile",{fixed:true});
     var q = numq("An irregular quadrilateral tile has three interior angles of " + fmt(a) + " degrees, " + fmt(b) + " degrees and " + fmt(c) + " degrees. The interior angles of any quadrilateral add to 360 degrees. What is the fourth interior angle, in degrees?",
       d, 0,
       "Add the three known angles and subtract from 360: \\[ \\begin{aligned} \\text{known} &= " + fmt(a) + "° + " + fmt(b) + "° + " + fmt(c) + "° = " + fmt(a + b + c) + "° \\\\ \\text{fourth angle} &= 360° - " + fmt(a + b + c) + "° \\\\ &= " + fmt(d) + "° \\end{aligned} \\] So the fourth angle is <b>" + fmt(d) + " degrees</b>. Copies of any quadrilateral tessellate, because all four of its angles can meet at a point and add to exactly 360 degrees.",
@@ -514,7 +508,7 @@ E("u8-irregular-angle-num", 8, ["10.5"], 1, "gen", function () {
   }
   var qf = numq("An irregular quadrilateral tile has three interior angles of 80 degrees, 100 degrees and 90 degrees. What is the fourth interior angle, in degrees?",
     90, 0, "The angles add to 360 degrees: \\[ \\begin{aligned} 360° - (80° + 100° + 90°) &= 90° \\end{aligned} \\] So the fourth angle is <b>90 degrees</b>.", { mode: "irregular-quad", a: 80, b: 100, c: 90 });
-  qf.figure = u8Svg(120, 120, u8RegPoly(60, 60, 30, 4, 10), "An irregular quadrilateral tile");
+  qf.figure = figSVG(120,120,u8RegPoly(60, 60, 30, 4, 10),"An irregular quadrilateral tile",{fixed:true});
   return qf;
 }, ["The interior angles of a quadrilateral always add to 360 degrees.", "Add the three given angles first, then subtract from 360."]);
 
@@ -610,9 +604,9 @@ E("u8-tess-transform", 8, ["10.7"], 1, "gen", function () {
   }
   var kind2 = mode === "translation" ? "base" : (mode === "reflection" ? "mirror" : "rot");
   var body = tile(70, 60, "base") + tile(70 + s + gap + 40, 60, kind2);
-  body += u8T(70, 60 - s / 2 - 16, "Tile 1", 12, true) + u8T(70 + s + gap + 40, 60 - s / 2 - 16, "Tile 2", 12, true);
+  body += figText(70,60 - s / 2 - 16,"Tile 1",12,true) + figText(70 + s + gap + 40,60 - s / 2 - 16,"Tile 2",12,true);
   var W = 70 + s + gap + 40 + 60;
-  var fig = u8Svg(W, 120, body, "Two tiles in a tessellation pattern, the second an image of the first");
+  var fig = figSVG(W,120,body,"Two tiles in a tessellation pattern, the second an image of the first",{fixed:true});
   var desc = {
     translation: "Tile 2 is tile 1 slid sideways: same size, same way up, and the dot stays by the same corner.",
     reflection: "Tile 2 is tile 1 flipped over: the dot moves to the matching corner on the other side, like a mirror image.",
@@ -679,8 +673,8 @@ E("u8-combo-transform", 8, ["10.8"], 2, "gen", function () {
   }
   var cx2 = 70 + s + gap + 40;
   var body = tile(70, 66, "base") + tile(cx2, 66 - lift, "flip");
-  body += u8T(70, 66 - s / 2 - 16, "Tile 1", 12, true) + u8T(cx2, 66 - lift - s / 2 - 16, "Tile 2", 12, true);
-  var fig = u8Svg(cx2 + 60, 132, body, "Two tiles in a pattern where the second is flipped and shifted from the first");
+  body += figText(70,66 - s / 2 - 16,"Tile 1",12,true) + figText(cx2,66 - lift - s / 2 - 16,"Tile 2",12,true);
+  var fig = figSVG(cx2 + 60,132,body,"Two tiles in a pattern where the second is flipped and shifted from the first",{fixed:true});
   var q = mcq("The diagram shows two neighbouring tiles in a tessellation. Each tile is a right triangle with a dot near one corner. Tile 2 is flipped over compared with Tile 1, and it also sits higher and further right. Which description best fits the transformation from Tile 1 to Tile 2?",
     { t: "A reflection combined with a translation (a glide reflection).", fb: "Correct. The tile is mirrored and also shifted, so two transformations act together." },
     [
@@ -749,11 +743,11 @@ E("u8-build-max-num", 8, ["10.17"], 3, "gen", function () {
     for (rF = 0; rF < 2; rF++) for (c = 0; c < 3; c++) if (occFB[rF][c]) tot += Math.min(front[c], side[rF]);
     if (tot <= u8Sum(hm)) continue;
     var cell = 15;
-    var body = u8T(52, 14, "TOP", 11, true) + u8Occ(occ, 25, 24, cell);
-    body += u8T(160, 14, "FRONT: " + u8ProfStr(front), 11, true) + u8Sil(front, 130, 78, cell);
-    body += u8T(268, 14, "SIDE: " + u8ProfStr(side), 11, true) + u8Sil(side, 245, 78, cell);
-    body += u8T(160, 104, "Side view columns run front to back", 10, false);
-    var fig = u8Svg(320, 114, body, "Top, front and side views of a block object");
+    var body = figText(52,14,"TOP",11,true) + u8Occ(occ, 25, 24, cell);
+    body += figText(160,14,"FRONT: " + u8ProfStr(front),11,true) + u8Sil(front, 130, 78, cell);
+    body += figText(268,14,"SIDE: " + u8ProfStr(side),11,true) + u8Sil(side, 245, 78, cell);
+    body += figText(160,104,"Side view columns run front to back",10,false);
+    var fig = figSVG(320,114,body,"Top, front and side views of a block object",{fixed:true});
     var q = numq("The diagram shows the top, front and right side views of a block object. The front view column heights are " + u8ProfStr(front) + ", and the side view column heights, read from the front of the object to the back, are " + u8ProfStr(side) + ". What is the greatest possible number of cubes in an object with exactly these views?",
       tot, 0,
       "A stack on a given square can be no taller than its front column height and no taller than its side column height, so its greatest height is the smaller of the two. Adding those greatest heights over every filled square of the top view gives \\[ \\begin{aligned} \\text{greatest total} &= " + fmt(tot) + " \\end{aligned} \\] So the greatest possible number of cubes is <b>" + fmt(tot) + "</b>.",
@@ -787,7 +781,7 @@ E("u8-mixed-point-num", 8, ["10.13"], 2, "gen", function () {
     prompt = "A student creates a tessellation using three shapes at each point: a regular dodecagon (interior angle 150 degrees), a square (interior angle 90 degrees) and one regular hexagon. What is the interior angle, in degrees, that the hexagon must contribute at the point for the three shapes to fill it exactly?";
     sol = "The three angles must add to a full turn: \\[ \\begin{aligned} \\text{hexagon angle} &= 360° - 150° - 90° \\\\ &= 120° \\end{aligned} \\] So the third shape must contribute <b>120 degrees</b>, which is exactly the interior angle of a regular hexagon, so the combination fills the point with no gap.";
   }
-  var fig = u8Svg(120, 120, u8RegPoly(60, 60, R, n, rot), "A regular polygon tile used in the pattern");
+  var fig = figSVG(120,120,u8RegPoly(60, 60, R, n, rot),"A regular polygon tile used in the pattern",{fixed:true});
   var q = numq(prompt, ans, 0, sol, { mode: "mixed-point-" + mode, n: n });
   q.figure = fig;
   return q;

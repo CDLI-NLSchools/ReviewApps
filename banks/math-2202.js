@@ -135,9 +135,6 @@ function u8RotHM(hm, turns) { // turns of 90 degrees clockwise, seen from above 
 }
 
 /* u7Poly from math-9 */
-function u7Poly(pts, fill, dash) {
-  return '<polygon points="' + u7Pts(pts) + '" fill="' + (fill || "none") + '" stroke="' + FIG_INK + '" stroke-width="2"' + (dash ? ' stroke-dasharray="6 4"' : "") + '/>';
-}
 
 /* u3UniqText from math-1202 */
 function u3UniqText(arr){ var s={}, i; for(i=0;i<arr.length;i++){ if(s[arr[i]]) return false; s[arr[i]]=1; } return true; }
@@ -264,7 +261,7 @@ function solBarsFig(rows, aria) {
     out += solT(92 + r.len * sc + 16, y + 8, r.lab, 12, false);
     y += 42;
   });
-  return solSvg(340, Math.max(y + 6, 80), out, aria);
+  return figSVG(340,Math.max(y + 6, 80),out,aria,{fixed:true});
 }
 
 /* u3CylFig from math-1202 */
@@ -388,7 +385,7 @@ function u7FigTri(oL,aL,hL,angL){
   s+='<polygon points="55,50 55,165 245,165" fill="'+FIG_SHADE+'" fill-opacity="0.30" stroke="'+FIG_INK+'" stroke-width="2"/>';
   s+='<path d="M 67 165 L 67 153 L 55 153" fill="none" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
   s+='<path d="M 219 165 A 26 26 0 0 1 228 154" fill="none" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-  s+=u7Txt(24,108,oL,13); s+=u7Txt(150,185,aL,13); s+=u7Txt(163,92,hL,13); s+=u7Txt(200,150,angL,13);
+  s+=figText(24,108,oL,13); s+=figText(150,185,aL,13); s+=figText(163,92,hL,13); s+=figText(200,150,angL,13);
   return s+'</svg>';
 }
 
@@ -404,9 +401,6 @@ function u4Hrs(v){return fmt(v)+" hours";}
 
 /* PK tranche helper transport, round 4 (Nov 15, 2026). */
 /* u8T from math-8 */
-function u8T(x, y, str, size, bold, anchor) {
-  return '<text x="' + fmt(x, 1) + '" y="' + fmt(y, 1) + '" font-size="' + (size || 12) + '" fill="' + FIG_INK + '" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="' + (anchor || "middle") + '" dominant-baseline="central"' + (bold ? ' font-weight="bold"' : "") + '>' + str + '</text>';
-}
 
 /* u2RectFig from math-1202 */
 function u2RectFig(L,Wd){
@@ -476,7 +470,7 @@ function u7FigPair(w1,h1,t1,w2,h2,t2){
   var s='<svg viewBox="0 0 300 180" width="300" height="180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two rectangles diagram">';
   s+='<rect x="30" y="'+fmt(135-h1*u1,1)+'" width="'+fmt(w1*u1,1)+'" height="'+fmt(h1*u1,1)+'" fill="'+FIG_SHADE+'" fill-opacity="0.30" stroke="'+FIG_INK+'" stroke-width="2"/>';
   s+='<rect x="175" y="'+fmt(135-h2*u2,1)+'" width="'+fmt(w2*u2,1)+'" height="'+fmt(h2*u2,1)+'" fill="'+FIG_SHADE+'" fill-opacity="0.30" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  s+=u7Txt(30+w1*u1/2,155,t1,12); s+=u7Txt(175+w2*u2/2,155,t2,12);
+  s+=figText(30+w1*u1/2,155,t1,12); s+=figText(175+w2*u2/2,155,t2,12);
   return s+'</svg>';
 }
 
@@ -487,11 +481,11 @@ function u7FigTriPair(t1,t2){
     var bx=x0, by=172, tx=x0, ty=by-t.o*s, rx=x0+t.a*s;
     var out='<polygon points="'+fmt(tx,1)+','+fmt(ty,1)+' '+fmt(bx,1)+','+by+' '+fmt(rx,1)+','+by+'" fill="'+FIG_SHADE+'" fill-opacity="0.30" stroke="'+FIG_INK+'" stroke-width="2"/>';
     out+='<path d="M '+(bx+13)+' '+by+' L '+(bx+13)+' '+(by-13)+' L '+bx+' '+(by-13)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="1.5"/>';
-    if(t.oL) out+=u7Txt(bx-15,(by+ty)/2,t.oL,12);
-    if(t.aL) out+=u7Txt((bx+rx)/2,by+16,t.aL,12);
-    if(t.hL) out+=u7Txt((tx+rx)/2+17,(ty+by)/2-4,t.hL,12);
-    if(t.angL) out+=u7Txt(rx-24,by-12,t.angL,12);
-    if(t.tL) out+=u7Txt(tx+17,ty+11,t.tL,12);
+    if(t.oL) out+=figText(bx-15,(by+ty)/2,t.oL,12);
+    if(t.aL) out+=figText((bx+rx)/2,by+16,t.aL,12);
+    if(t.hL) out+=figText((tx+rx)/2+17,(ty+by)/2-4,t.hL,12);
+    if(t.angL) out+=figText(rx-24,by-12,t.angL,12);
+    if(t.tL) out+=figText(tx+17,ty+11,t.tL,12);
     return out;
   }
   var s='<svg viewBox="0 0 320 205" width="320" height="205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two right triangles">';
@@ -547,18 +541,17 @@ function u8HM(hm, x0, y0, cell) {
   var s = "", r, c;
   for (r = 0; r < hm.length; r++) for (c = 0; c < hm[r].length; c++) {
     s += u8Rect(x0 + c * cell, y0 + r * cell, cell, cell, hm[r][c] > 0 ? FIG_SHADE : "#ffffff");
-    s += u8T(x0 + c * cell + cell / 2, y0 + r * cell + cell / 2 + 1, fmt(hm[r][c]), 13, true);
+    s += figText(x0 + c * cell + cell / 2,y0 + r * cell + cell / 2 + 1,fmt(hm[r][c]),13,true);
   }
   var w = hm[0].length * cell, h = hm.length * cell;
-  s += u8T(x0 + w / 2, y0 - 11, "BACK", 10, true);
-  s += u8T(x0 + w / 2, y0 + h + 12, "FRONT", 10, true);
-  s += u8T(x0 - 13, y0 + h / 2, "L", 10, true);
-  s += u8T(x0 + w + 13, y0 + h / 2, "R", 10, true);
+  s += figText(x0 + w / 2,y0 - 11,"BACK",10,true);
+  s += figText(x0 + w / 2,y0 + h + 12,"FRONT",10,true);
+  s += figText(x0 - 13,y0 + h / 2,"L",10,true);
+  s += figText(x0 + w + 13,y0 + h / 2,"R",10,true);
   return s;
 }
 
 /* u7Pts from math-9 */
-function u7Pts(pts) { return pts.map(function (p) { return fmt(p[0], 1) + "," + fmt(p[1], 1); }).join(" "); }
 
 /* solT from math-9 */
 function solT(x, y, str, size, bold) {
@@ -569,7 +562,6 @@ function solT(x, y, str, size, bold) {
 function u4pt(cx,cy,r,deg){var t=deg*Math.PI/180;return [cx+r*Math.sin(t), cy-r*Math.cos(t)];}
 
 /* u7Txt from math-1202 */
-function u7Txt(x,y,str,size,anchor){ return '<text x="'+fmt(x,1)+'" y="'+fmt(y,1)+'" font-size="'+(size||13)+'" fill="'+FIG_INK+'" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="'+(anchor||"middle")+'" dominant-baseline="central">'+str+'</text>'; }
 
 /* PK tranche helper transport, final round (Nov 15, 2026). */
 /* u8Rect from math-8 */
@@ -578,29 +570,17 @@ function u8Rect(x, y, w, h, fill) {
 }
 
 /* u7T from math-9 */
-function u7T(x, y, str, size, bold, anchor) {
-  return '<text x="' + fmt(x, 1) + '" y="' + fmt(y, 1) + '" font-size="' + (size || 13) + '" fill="' + FIG_INK + '" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="' + (anchor || "middle") + '" dominant-baseline="central"' + (bold ? ' font-weight="bold"' : "") + '>' + str + '</text>';
-}
 
 /* solSvg from math-9 */
-function solSvg(W, H, body, aria) {
-  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + aria + '">' + body + '</svg>';
-}
 
 /* PK tranche helper transport, final round (Nov 15, 2026). */
 /* u8Svg from math-8 */
-function u8Svg(W, H, body, aria) {
-  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + aria + '">' + body + '</svg>';
-}
 
 /* PK tranche helper transport, final round (Nov 15, 2026). */
 /* u8Key from math-8 */
 function u8Key(a) { return JSON.stringify(a); }
 
 /* u7Svg from math-9 */
-function u7Svg(W, H, body, aria) {
-  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + aria + '">' + body + '</svg>';
-}
 
 /* ----- bank-u1.js ----- */
 // Math 2202 Unit 1 Drawing and Design question bank
@@ -1082,9 +1062,9 @@ E("u1-pk-rotate-predict", 1, ["3.21"], 2, "gen", function () {
     for (r = 0; r < hm.length; r++) for (c = 0; c < hm[0].length; c++) if (hm[r][c] > tv) { tv = hm[r][c]; ti = r; tj = c; }
     if (hm.flat().filter(function (v) { return v === tv; }).length !== 1) continue;
     var dirWord = turns === 1 ? "90° clockwise" : (turns === 2 ? "180°" : "90° counterclockwise");
-    var cell = 24, body = u8T(160, 14, "Object before the turn (numbers = cubes)", 11, true);
+    var cell = 24, body = figText(160,14,"Object before the turn (numbers = cubes)",11,true);
     body += u8HM(hm, 124, 30, cell);
-    var fig = u8Svg(320, 112, body, "Height map of a block object before a rotation");
+    var fig = figSVG(320,112,body,"Height map of a block object before a rotation",{fixed:true});
     var q = mcq("The diagram shows a block object as a height map. The whole object is turned " + dirWord + " on the table, seen from above. After the turn, what are the column heights of the front view, read left to right? Each height is the tallest stack in that column.",
       { t: u8ProfStr(newFront), fb: "Correct. Turning the plan and then taking the tallest stack in each new column gives these heights." },
       [
@@ -1109,9 +1089,9 @@ E("u1-pk-rotated-side-view", 1, ["3.18"], 2, "gen", function(){
   var rot=u8RotHM(hm, turns);
   var prof=u8SideProf(rot), ans=u8SumArr(prof);
   var dirWord=turns===1 ? "90° clockwise" : (turns===2 ? "180°" : "90° counterclockwise");
-  var cell=24, body=u8T(160, 14, "Object before the turn (numbers = cubes)", 11, true);
+  var cell=24, body=figText(160,14,"Object before the turn (numbers = cubes)",11,true);
   body+=u8HM(hm, 124, 30, cell);
-  var fig=u8Svg(320, 112, body, "Height map of a block object before a rotation");
+  var fig=figSVG(320,112,body,"Height map of a block object before a rotation",{fixed:true});
   var q=numq("The diagram shows a block object as a height map: each number tells how many cubes are stacked on that square. The object is turned "+dirWord+" on the table, seen from above, and then the right side view is drawn. How many squares show in that side view?", ans, 0,
     "Turn the map "+dirWord+" first. In the side view, each row of the turned map contributes its tallest stack, giving heights "+u8ProfStr(prof)+": \\[ \\begin{aligned} \\text{squares} &= "+prof.join(" + ")+" \\\\ &= "+fmt(ans)+" \\end{aligned} \\] The answer is <b>"+fmt(ans)+"</b>.",
     {mode:"rotated-side-view", hm:u8Key(hm), turns:turns});
@@ -1125,9 +1105,9 @@ E("u1-pk-rotate-front", 1, ["3.18"], 2, "gen", function () {
   var rot = u8RotHM(hm, turns);
   var prof = u8FrontProf(rot), ans = u8SumArr(prof);
   var dirWord = turns === 1 ? "90° clockwise" : (turns === 2 ? "180°" : "90° counterclockwise");
-  var cell = 24, body = u8T(160, 14, "Object before the turn (numbers = cubes)", 11, true);
+  var cell = 24, body = figText(160,14,"Object before the turn (numbers = cubes)",11,true);
   body += u8HM(hm, 124, 30, cell);
-  var fig = u8Svg(320, 112, body, "Height map of a block object before a rotation");
+  var fig = figSVG(320,112,body,"Height map of a block object before a rotation",{fixed:true});
   var chain = prof.map(function (v, i) { return (i === 0 ? "" : " &+ ") + fmt(v); }).join("");
   var q = numq("The diagram shows a block object as a height map: each number tells how many cubes are stacked on that square. The object is turned " + dirWord + " on the table, seen from above, and then the front view is drawn. How many squares show in that front view? Count each visible square in every column.",
     ans, 0,
@@ -1145,29 +1125,29 @@ E("u1-pk-scale-draw", 1, ["3.18"], 1, "gen", function () {
     var w = ri(3, 9), h = ri(2, 7), askW = Math.random() < 0.5;
     var side = askW ? w : h, ans = Math.round(side * k * 100) / 100;
     var u = Math.min(24, 220 / w, 110 / h), x0 = 60, y0 = 40;
-    var body = u7Poly([[x0, y0], [x0 + w * u, y0], [x0 + w * u, y0 + h * u], [x0, y0 + h * u]], FIG_SHADE);
-    body += u7T(x0 + w * u / 2, y0 - 14, fmt(w) + " cm", 13, false);
-    body += u7T(x0 + w * u + 26, y0 + h * u / 2, fmt(h) + " cm", 13, false);
-    body += u7T(x0 + w * u / 2, y0 + h * u + 20, "Original", 13, true);
+    var body = figPoly([[x0, y0], [x0 + w * u, y0], [x0 + w * u, y0 + h * u], [x0, y0 + h * u]],{fill:FIG_SHADE});
+    body += figText(x0 + w * u / 2,y0 - 14,fmt(w) + " cm",13,false);
+    body += figText(x0 + w * u + 26,y0 + h * u / 2,fmt(h) + " cm",13,false);
+    body += figText(x0 + w * u / 2,y0 + h * u + 20,"Original",13,true);
     var q = numq("The diagram shows a rectangle. It is redrawn as a " + word + " with scale factor " + fmt(k) + ". How long is the side of the image that matches the " + fmt(side) + " cm side, in centimetres?",
       ans, 0.01,
       "Multiply the original side by the scale factor: \\[ \\begin{aligned} \\text{image side} &= " + fmt(side) + " \\times " + fmt(k) + " \\\\ &= " + fmt(ans) + " \\end{aligned} \\] So the matching side of the image is <b>" + fmt(ans) + " cm</b>.",
       { mode: "draw-rect", w: w, h: h, k: k, side: side });
-    q.figure = u7Svg(340, 200, body, "Rectangle with labelled sides");
+    q.figure = figSVG(340,200,body,"Rectangle with labelled sides",{fixed:true});
     return q;
   }
   var a = ri(3, 10), b = ri(3, 10), askA = Math.random() < 0.5;
   var side2 = askA ? a : b, ans2 = Math.round(side2 * k * 100) / 100;
   var u2 = Math.min(24, 220 / a, 120 / b), x1 = 60, y1 = 160;
-  var body2 = u7Poly([[x1, y1], [x1 + a * u2, y1], [x1, y1 - b * u2]], FIG_SHADE);
-  body2 += u7T(x1 + a * u2 / 2, y1 + 18, fmt(a) + " cm", 13, false);
-  body2 += u7T(x1 - 26, y1 - b * u2 / 2, fmt(b) + " cm", 13, false);
-  body2 += u7T(x1 + a * u2 / 2, y1 - b * u2 - 16, "Original", 13, true);
+  var body2 = figPoly([[x1, y1], [x1 + a * u2, y1], [x1, y1 - b * u2]],{fill:FIG_SHADE});
+  body2 += figText(x1 + a * u2 / 2,y1 + 18,fmt(a) + " cm",13,false);
+  body2 += figText(x1 - 26,y1 - b * u2 / 2,fmt(b) + " cm",13,false);
+  body2 += figText(x1 + a * u2 / 2,y1 - b * u2 - 16,"Original",13,true);
   var q2 = numq("The diagram shows a right triangle. It is redrawn as a " + word + " with scale factor " + fmt(k) + ". How long is the side of the image that matches the " + fmt(side2) + " cm side, in centimetres?",
     ans2, 0.01,
     "Multiply the original side by the scale factor: \\[ \\begin{aligned} \\text{image side} &= " + fmt(side2) + " \\times " + fmt(k) + " \\\\ &= " + fmt(ans2) + " \\end{aligned} \\] So the matching side of the image is <b>" + fmt(ans2) + " cm</b>.",
     { mode: "draw-tri", a: a, b: b, k: k, side: side2 });
-  q2.figure = u7Svg(340, 200, body2, "Right triangle with labelled sides");
+  q2.figure = figSVG(340,200,body2,"Right triangle with labelled sides",{fixed:true});
   return q2;
 }, ["The image side is the original side multiplied by the scale factor.", "Find the given side in the diagram, then multiply it by the scale factor."]);
 
@@ -6458,9 +6438,6 @@ var U8R = Math.PI / 180;
 function u8tan(a) { return Math.tan(a * U8R); }
 function u8sin(a) { return Math.sin(a * U8R); }
 function u8cos(a) { return Math.cos(a * U8R); }
-function u8svg(inner, W, H, label) {
-  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + label + '">' + inner + '</svg>';
-}
 function u8ln(x1, y1, x2, y2, dash, w) {
   return '<line x1="' + fmt(x1, 1) + '" y1="' + fmt(y1, 1) + '" x2="' + fmt(x2, 1) + '" y2="' + fmt(y2, 1) + '" stroke="' + FIG_INK + '" stroke-width="' + (w || 2) + '"' + (dash ? ' stroke-dasharray="5 4"' : '') + '/>';
 }
@@ -6485,7 +6462,7 @@ function u8ElevFig(ang, distTxt, hTxt) {
   inner += _txt(E[0] + 34, E[1] - 12, ang + "°", 12, false);
   inner += _txt((E[0] + F[0]) / 2, 198, distTxt, 12, false);
   inner += _txt(F[0] + 16, (F[1] + T[1]) / 2, hTxt, 12, false, "start");
-  return u8svg(inner, 330, 212, "Angle of elevation diagram");
+  return figSVG(330,212,inner,"Angle of elevation diagram",{fixed:true});
 }
 function u8DepressFig(ang, hTxt, dTxt) {
   var vert = 128, run = vert / u8tan(ang);
@@ -6497,7 +6474,7 @@ function u8DepressFig(ang, hTxt, dTxt) {
   inner += _txt(T[0] + 42, T[1] + 13, ang + "°", 12, false);
   inner += _txt(T[0] - 14, (T[1] + W[1]) / 2, hTxt, 12, false, "end");
   inner += _txt((W[0] + B[0]) / 2, W[1] + 16, dTxt, 12, false);
-  return u8svg(inner, 330, 212, "Angle of depression diagram");
+  return figSVG(330,212,inner,"Angle of depression diagram",{fixed:true});
 }
 function u8RTFig(angTxt, abTxt, bcTxt, acTxt) {
   var A = [48, 172], B = [256, 172], C = [256, 52];
@@ -6508,7 +6485,7 @@ function u8RTFig(angTxt, abTxt, bcTxt, acTxt) {
   inner += _txt((A[0] + B[0]) / 2, A[1] + 17, abTxt, 12, false);
   inner += _txt(B[0] + 14, (B[1] + C[1]) / 2, bcTxt, 12, false, "start");
   inner += _txt((A[0] + C[0]) / 2 - 16, (A[1] + C[1]) / 2 - 8, acTxt, 12, false);
-  return u8svg(inner, 330, 205, "Right triangle ABC, right angled at B");
+  return figSVG(330,205,inner,"Right triangle ABC, right angled at B",{fixed:true});
 }
 function u8TwoOppFig(a1, a2, hTxt) {
   var vert = 138, r1 = vert / u8tan(a1), r2 = vert / u8tan(a2), mx = Math.max(r1, r2), sc = 118 / mx;
@@ -6518,7 +6495,7 @@ function u8TwoOppFig(a1, a2, hTxt) {
   inner += _txt(T[0] - 30, T[1] + 14, a1 + "°", 12, false) + _txt(T[0] + 30, T[1] + 14, a2 + "°", 12, false);
   inner += _txt(T[0] - 12, (T[1] + F[1]) / 2, hTxt, 12, false, "end");
   inner += _txt(L[0], L[1] + 16, "point 1", 11.5, false) + _txt(R[0], R[1] + 16, "point 2", 11.5, false);
-  return u8svg(inner, 334, 200, "Two points on opposite sides, seen from the top");
+  return figSVG(334,200,inner,"Two points on opposite sides, seen from the top",{fixed:true});
 }
 function u8TwoSameFig(aNear, aFar, hTxt) {
   var vert = 138, rn = vert / u8tan(aNear), rf = vert / u8tan(aFar), sc = 218 / rf;
@@ -6528,7 +6505,7 @@ function u8TwoSameFig(aNear, aFar, hTxt) {
   inner += _txt(T[0] + 30, T[1] + 24, aNear + "°", 12, false) + _txt(T[0] + 62, T[1] + 10, aFar + "°", 12, false);
   inner += _txt(T[0] - 12, (T[1] + F[1]) / 2, hTxt, 12, false, "end");
   inner += _txt(N[0], N[1] + 16, "near", 11.5, false) + _txt(Fa[0], Fa[1] + 16, "far", 11.5, false);
-  return u8svg(inner, 334, 200, "Two points on the same side, seen from the top");
+  return figSVG(334,200,inner,"Two points on the same side, seen from the top",{fixed:true});
 }
 function u8SplitFig(mode, l1, l2) {
   var inner = "";
@@ -6547,7 +6524,7 @@ function u8SplitFig(mode, l1, l2) {
     inner = '<rect x="52" y="58" width="238" height="118" fill="none" stroke="' + FIG_INK + '" stroke-width="2"/>' + u8ln(52, 176, 290, 58);
     inner += _txt(171, 192, l1, 12, false) + _txt(38, 117, l2, 12, false, "end");
   }
-  return u8svg(inner, 334, 208, "Diagram made of right triangles");
+  return figSVG(334,208,inner,"Diagram made of right triangles",{fixed:true});
 }
 /* Diagram coverage additions (November 2026): helpers for the entries that
    had no figure or only a partial one. Labels come from each draw's own
@@ -6566,7 +6543,7 @@ function u8RTFigV(L, angTxt, abTxt, bcTxt, acTxt) {
   if (abTxt) inner += _txt((A[0] + B[0]) / 2, A[1] + 17, abTxt, 12, false);
   if (bcTxt) inner += _txt(B[0] + 14, (B[1] + C[1]) / 2, bcTxt, 12, false, "start");
   if (acTxt) inner += _txt((A[0] + C[0]) / 2 - 16, (A[1] + C[1]) / 2 - 8, acTxt, 12, false);
-  return u8svg(inner, 330, 205, "Right triangle diagram");
+  return figSVG(330,205,inner,"Right triangle diagram",{fixed:true});
 }
 /* Two sighting points on the same side of a tree: far angle aF, near angle
    aN, the points sTxt apart, tree height hTxt. The geometry is solved from
@@ -6583,7 +6560,7 @@ function u8TwoElevFig(aF, aN, sTxt, hTxt) {
   inner += _txt(N[0] + 30, ground - 12, aN + "°", 12, false);
   inner += _txt((F[0] + N[0]) / 2, ground + 16, sTxt, 12, false);
   inner += _txt(treeX + 13, (ground + T[1]) / 2, hTxt, 12, false, "start");
-  return u8svg(inner, 334, 208, "Two angles of elevation to the top of a tree");
+  return figSVG(334,208,inner,"Two angles of elevation to the top of a tree",{fixed:true});
 }
 /* Two points on opposite sides of a lighthouse, p1 and p2 metres from its
    base. The post sits between the points and the spacing follows p1 and p2. */
@@ -6596,7 +6573,7 @@ function u8OppPointsFig(p1, p2) {
   inner += '<circle cx="' + fmt(x1, 1) + '" cy="' + ground + '" r="3.2" fill="' + FIG_ACC + '"/>';
   inner += _txt((x0 + cx) / 2, ground + 16, p1 + " m", 12, false);
   inner += _txt((cx + x1) / 2, ground + 16, p2 + " m", 12, false);
-  return u8svg(inner, 334, 200, "Two points on opposite sides of a lighthouse");
+  return figSVG(334,200,inner,"Two points on opposite sides of a lighthouse",{fixed:true});
 }
 
 E("u8-elev-or-depress", 8, ["5.1"], 1, "gen", function () {

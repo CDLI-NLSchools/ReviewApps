@@ -66,20 +66,6 @@
 // BIMODAL: u7-plan-dimensions=b
 // BIMODAL: u7-proportional-triangles=b
 // Unit 7: Similarity and Transformations (Math 9, NL). Entries only; helpers prefixed u7.
-function u7T(x, y, str, size, bold, anchor) {
-  return '<text x="' + fmt(x, 1) + '" y="' + fmt(y, 1) + '" font-size="' + (size || 13) + '" fill="' + FIG_INK + '" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="' + (anchor || "middle") + '" dominant-baseline="central"' + (bold ? ' font-weight="bold"' : "") + '>' + str + '</text>'; /* FMT-GEOM */
-}
-function u7Svg(W, H, body, aria) {
-  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + aria + '">' + body + '</svg>';
-}
-function u7Pts(pts) { return pts.map(function (p) { return fmt(p[0], 1) + "," + fmt(p[1], 1); }).join(" "); } /* FMT-GEOM */
-function u7Poly(pts, fill, dash) {
-  return '<polygon points="' + u7Pts(pts) + '" fill="' + (fill || "none") + '" stroke="' + FIG_INK + '" stroke-width="2"' + (dash ? ' stroke-dasharray="6 4"' : "") + '/>';
-}
-function u7Line(p, q, dash, w, col) {
-  return '<line x1="' + fmt(p[0], 1) + '" y1="' + fmt(p[1], 1) + '" x2="' + fmt(q[0], 1) + '" y2="' + fmt(q[1], 1) + '" stroke="' + (col || FIG_INK) + '" stroke-width="' + (w || 2) + '"' + (dash ? ' stroke-dasharray="6 4"' : "") + '/>'; /* FMT-GEOM */
-}
-function u7Dot(p, r) { return '<circle cx="' + fmt(p[0], 1) + '" cy="' + fmt(p[1], 1) + '" r="' + (r || 3) + '" fill="' + FIG_INK + '"/>'; } /* FMT-GEOM */
 function u7Grid(o) {
   var cell = o.cell || 24, W = (o.xMax - o.xMin) * cell + 40, H = (o.yMax - o.yMin) * cell + 40;
   var ox = 20 - o.xMin * cell, oy = 20 + o.yMax * cell;
@@ -87,17 +73,17 @@ function u7Grid(o) {
   var s = "", x, y;
   for (x = o.xMin; x <= o.xMax; x++) s += '<line x1="' + fmt(X(x), 1) + '" y1="' + fmt(Y(o.yMin), 1) + '" x2="' + fmt(X(x), 1) + '" y2="' + fmt(Y(o.yMax), 1) + '" stroke="#d7e0da" stroke-width="1"/>'; /* FMT-GEOM */
   for (y = o.yMin; y <= o.yMax; y++) s += '<line x1="' + fmt(X(o.xMin), 1) + '" y1="' + fmt(Y(y), 1) + '" x2="' + fmt(X(o.xMax), 1) + '" y2="' + fmt(Y(y), 1) + '" stroke="#d7e0da" stroke-width="1"/>'; /* FMT-GEOM */
-  s += u7Line([X(o.xMin), Y(0)], [X(o.xMax), Y(0)], false, 2);
-  s += u7Line([X(0), Y(o.yMin)], [X(0), Y(o.yMax)], false, 2);
-  s += u7T(X(o.xMax) - 6, Y(0) - 11, "x", 13, true) + u7T(X(0) + 11, Y(o.yMax) + 4, "y", 13, true);
-  (o.lines || []).forEach(function (L) { s += u7Line([X(L.a[0]), Y(L.a[1])], [X(L.b[0]), Y(L.b[1])], L.dash, L.w || 2, L.col); });
-  (o.shapes || []).forEach(function (sh) { s += u7Poly(sh.pts.map(function (p) { return [X(p[0]), Y(p[1])]; }), sh.fill, sh.dash); });
+  s += figLine(X(o.xMin),Y(0),X(o.xMax),Y(0),{dash:(false)?"6 4":null,w:2});
+  s += figLine(X(0),Y(o.yMin),X(0),Y(o.yMax),{dash:(false)?"6 4":null,w:2});
+  s += figText(X(o.xMax) - 6,Y(0) - 11,"x",13,true) + figText(X(0) + 11,Y(o.yMax) + 4,"y",13,true);
+  (o.lines || []).forEach(function (L) { s += figLine(X(L.a[0]),Y(L.a[1]),X(L.b[0]),Y(L.b[1]),{dash:(L.dash)?"6 4":null,w:L.w || 2,col:L.col}); });
+  (o.shapes || []).forEach(function (sh) { s += figPoly(sh.pts.map(function (p) { return [X(p[0]), Y(p[1])]; }),{fill:sh.fill,dash:(sh.dash)?"6 4":null}); });
   (o.marks || []).forEach(function (mk) {
-    s += u7Dot([X(mk.p[0]), Y(mk.p[1])], 3.2);
-    if (mk.label) s += u7T(X(mk.p[0]) + (mk.dx || 10), Y(mk.p[1]) + (mk.dy || -10), mk.label, 13, true);
+    s += figDot(X(mk.p[0]),Y(mk.p[1]),3.2);
+    if (mk.label) s += figText(X(mk.p[0]) + (mk.dx || 10),Y(mk.p[1]) + (mk.dy || -10),mk.label,13,true);
   });
-  (o.labels || []).forEach(function (lb) { s += u7T(X(lb.p[0]) + (lb.dx || 0), Y(lb.p[1]) + (lb.dy || 0), lb.str, lb.size || 13, lb.bold); });
-  return u7Svg(W, H, s, o.aria || "Diagramme sur une grille");
+  (o.labels || []).forEach(function (lb) { s += figText(X(lb.p[0]) + (lb.dx || 0),Y(lb.p[1]) + (lb.dy || 0),lb.str,lb.size || 13,lb.bold); });
+  return figSVG(W,H,s,o.aria || "Diagramme sur une grille",{fixed:true});
 }
 function u7TriCoords(sides) {
   var a = sides[0], b = sides[1], c = sides[2];
@@ -117,16 +103,16 @@ function u7TriLabels(P, letters, angs, sides) {
   var G = [(P[0][0] + P[1][0] + P[2][0]) / 3, (P[0][1] + P[1][1] + P[2][1]) / 3], s = "", i;
   for (i = 0; i < 3; i++) {
     var V = P[i], dx = V[0] - G[0], dy = V[1] - G[1], dl = Math.sqrt(dx * dx + dy * dy) || 1;
-    s += u7T(V[0] + dx / dl * 15, V[1] + dy / dl * 15, letters[i], 14, true);
+    s += figText(V[0] + dx / dl * 15,V[1] + dy / dl * 15,letters[i],14,true);
     var bx2 = G[0] - V[0], by2 = G[1] - V[1], bl = Math.sqrt(bx2 * bx2 + by2 * by2) || 1;
-    if (angs) s += u7T(V[0] + bx2 / bl * 21, V[1] + by2 / bl * 21, angs[i] + "°", 12, false);
+    if (angs) s += figText(V[0] + bx2 / bl * 21,V[1] + by2 / bl * 21,angs[i] + "°",12,false);
   }
   if (sides) {
     var seg = [[1, 2], [2, 0], [0, 1]];
     for (i = 0; i < 3; i++) {
       var M = [(P[seg[i][0]][0] + P[seg[i][1]][0]) / 2, (P[seg[i][0]][1] + P[seg[i][1]][1]) / 2];
       var ox2 = M[0] - G[0], oy2 = M[1] - G[1], ol = Math.sqrt(ox2 * ox2 + oy2 * oy2) || 1;
-      s += u7T(M[0] + ox2 / ol * 15, M[1] + oy2 / ol * 15, sides[i], 12, false);
+      s += figText(M[0] + ox2 / ol * 15,M[1] + oy2 / ol * 15,sides[i],12,false);
     }
   }
   return s;
@@ -212,29 +198,29 @@ E("u7-scale-draw-num", 7, ["10.16"], 1, "gen", function () {
     var w = ri(3, 9), h = ri(2, 7), askW = Math.random() < 0.5;
     var side = askW ? w : h, ans = Math.round(side * k * 100) / 100;
     var u = Math.min(24, 220 / w, 110 / h), x0 = 60, y0 = 40;
-    var body = u7Poly([[x0, y0], [x0 + w * u, y0], [x0 + w * u, y0 + h * u], [x0, y0 + h * u]], FIG_SHADE);
-    body += u7T(x0 + w * u / 2, y0 - 14, fmtD(w) + " cm", 13, false);
-    body += u7T(x0 + w * u + 26, y0 + h * u / 2, fmtD(h) + " cm", 13, false);
-    body += u7T(x0 + w * u / 2, y0 + h * u + 20, "Figure d'origine", 13, true);
+    var body = figPoly([[x0, y0], [x0 + w * u, y0], [x0 + w * u, y0 + h * u], [x0, y0 + h * u]],{fill:FIG_SHADE});
+    body += figText(x0 + w * u / 2,y0 - 14,fmtD(w) + " cm",13,false);
+    body += figText(x0 + w * u + 26,y0 + h * u / 2,fmtD(h) + " cm",13,false);
+    body += figText(x0 + w * u / 2,y0 + h * u + 20,"Figure d'origine",13,true);
     var q = numq("Le diagramme montre un rectangle. Il est redessiné sous forme " + word + " avec un facteur d'échelle de " + fmtD(k) + ". Quelle est la longueur, en centimètres, du côté de l'image qui correspond au côté de " + fmtD(side) + " cm ?",
       ans, 0.01,
       "Multiplie le côté d'origine par le facteur d'échelle : \\[ \\begin{aligned} \\text{côté de l'image} &= " + fmtD(side) + " \\times " + fmtD(k) + " \\\\ &= " + fmtD(ans) + " \\end{aligned} \\] Donc le côté correspondant de l'image mesure <b>" + fmtD(ans) + " cm</b>.",
       { mode: "draw-rect", w: w, h: h, k: k, side: side });
-    q.figure = u7Svg(340, 200, body, "Rectangle avec des côtés étiquetés");
+    q.figure = figSVG(340,200,body,"Rectangle avec des côtés étiquetés",{fixed:true});
     return q;
   }
   var a = ri(3, 10), b = ri(3, 10), askA = Math.random() < 0.5;
   var side2 = askA ? a : b, ans2 = Math.round(side2 * k * 100) / 100;
   var u2 = Math.min(24, 220 / a, 120 / b), x1 = 60, y1 = 160;
-  var body2 = u7Poly([[x1, y1], [x1 + a * u2, y1], [x1, y1 - b * u2]], FIG_SHADE);
-  body2 += u7T(x1 + a * u2 / 2, y1 + 18, fmtD(a) + " cm", 13, false);
-  body2 += u7T(x1 - 26, y1 - b * u2 / 2, fmtD(b) + " cm", 13, false);
-  body2 += u7T(x1 + a * u2 / 2, y1 - b * u2 - 16, "Figure d'origine", 13, true);
+  var body2 = figPoly([[x1, y1], [x1 + a * u2, y1], [x1, y1 - b * u2]],{fill:FIG_SHADE});
+  body2 += figText(x1 + a * u2 / 2,y1 + 18,fmtD(a) + " cm",13,false);
+  body2 += figText(x1 - 26,y1 - b * u2 / 2,fmtD(b) + " cm",13,false);
+  body2 += figText(x1 + a * u2 / 2,y1 - b * u2 - 16,"Figure d'origine",13,true);
   var q2 = numq("Le diagramme montre un triangle rectangle. Il est redessiné sous forme " + word + " avec un facteur d'échelle de " + fmtD(k) + ". Quelle est la longueur, en centimètres, du côté de l'image qui correspond au côté de " + fmtD(side2) + " cm ?",
     ans2, 0.01,
     "Multiplie le côté d'origine par le facteur d'échelle : \\[ \\begin{aligned} \\text{côté de l'image} &= " + fmtD(side2) + " \\times " + fmtD(k) + " \\\\ &= " + fmtD(ans2) + " \\end{aligned} \\] Donc le côté correspondant de l'image mesure <b>" + fmtD(ans2) + " cm</b>.",
     { mode: "draw-tri", a: a, b: b, k: k, side: side2 });
-  q2.figure = u7Svg(340, 200, body2, "Triangle rectangle avec des côtés étiquetés");
+  q2.figure = figSVG(340,200,body2,"Triangle rectangle avec des côtés étiquetés",{fixed:true});
   return q2;
 }, ["Le côté de l'image est le côté d'origine multiplié par le facteur d'échelle.", "Trouve le côté donné dans le diagramme, puis multiplie-le par le facteur d'échelle."]);
 
@@ -266,13 +252,13 @@ E("u7-proportional-check", 7, ["10.18"], 2, "gen", function () {
     var iw = Math.round(w * k * 10) / 10, ih = Math.round(h * k * 10) / 10;
     if (!prop) { ih = Math.round((ih + pick([-2, -1, 1, 2])) * 10) / 10; if (ih <= 0) continue; if (Math.abs(ih / h - k) < 0.01) continue; }
     var u = Math.min(14, 115 / Math.max(w, iw), 95 / Math.max(h, ih));
-    var body = u7Poly([[30, 45], [30 + w * u, 45], [30 + w * u, 45 + h * u], [30, 45 + h * u]], FIG_SHADE);
-    body += u7Poly([[195, 45], [195 + iw * u, 45], [195 + iw * u, 45 + ih * u], [195, 45 + ih * u]], "#ffffff");
-    body += u7T(30 + w * u / 2, 31, fmtD(w) + " cm", 12, false) + u7T(30 + w * u / 2, 45 + h * u + 18, "Figure d'origine", 12, true);
-    body += u7T(30 + w * u + 15, 45 + h * u / 2, fmtD(h) + " cm", 12, false);
-    body += u7T(195 + iw * u / 2, 31, fmtD(iw) + " cm", 12, false) + u7T(195 + iw * u / 2, 45 + ih * u + 18, "Deuxième", 12, true);
-    body += u7T(195 + iw * u + 15, 45 + ih * u / 2, fmtD(ih) + " cm", 12, false);
-    var fig = u7Svg(345, 195, body, "Un rectangle d'origine et un deuxième rectangle avec des côtés étiquetés");
+    var body = figPoly([[30, 45], [30 + w * u, 45], [30 + w * u, 45 + h * u], [30, 45 + h * u]],{fill:FIG_SHADE});
+    body += figPoly([[195, 45], [195 + iw * u, 45], [195 + iw * u, 45 + ih * u], [195, 45 + ih * u]],{fill:"#ffffff"});
+    body += figText(30 + w * u / 2,31,fmtD(w) + " cm",12,false) + figText(30 + w * u / 2,45 + h * u + 18,"Figure d'origine",12,true);
+    body += figText(30 + w * u + 15,45 + h * u / 2,fmtD(h) + " cm",12,false);
+    body += figText(195 + iw * u / 2,31,fmtD(iw) + " cm",12,false) + figText(195 + iw * u / 2,45 + ih * u + 18,"Deuxième",12,true);
+    body += figText(195 + iw * u + 15,45 + ih * u / 2,fmtD(ih) + " cm",12,false);
+    var fig = figSVG(345,195,body,"Un rectangle d'origine et un deuxième rectangle avec des côtés étiquetés",{fixed:true});
     var prompt = "Le diagramme montre un rectangle d'origine et un deuxième rectangle. Quel énoncé au sujet du deuxième rectangle est vrai ?";
     var sol, q;
     if (prop) {
@@ -305,7 +291,7 @@ E("u7-proportional-check", 7, ["10.18"], 2, "gen", function () {
       { t: "Il est proportionnel à l'original, avec un facteur d'échelle de 3.", fb: "Vérifie un rapport : 8 divisé par 4 ne donne pas 3." },
       { t: "Il n'est pas proportionnel, car les rapports de côtés ne correspondent pas.", fb: "Les rapports correspondent bien ici." }
     ], "Les deux rapports valent 2, donc le deuxième rectangle est <b>proportionnel à l'original, avec un facteur d'échelle de 2</b>.", { mode: "prop-yes", w: 4, h: 3, k: 2, iw: 8, ih: 6 });
-  qf.figure = u7Svg(345, 195, u7Poly([[30, 45], [86, 45], [86, 87], [30, 87]], FIG_SHADE) + u7Poly([[195, 45], [307, 45], [307, 129], [195, 129]], "#ffffff") + u7T(58, 31, "4 cm", 12, false) + u7T(251, 31, "8 cm", 12, false) + u7T(101, 66, "3 cm", 12, false) + u7T(322, 87, "6 cm", 12, false) + u7T(58, 105, "Figure d'origine", 12, true) + u7T(251, 147, "Deuxième", 12, true), "Un rectangle d'origine et un deuxième rectangle avec des côtés étiquetés");
+  qf.figure = figSVG(345,195,figPoly([[30, 45], [86, 45], [86, 87], [30, 87]],{fill:FIG_SHADE}) + figPoly([[195, 45], [307, 45], [307, 129], [195, 129]],{fill:"#ffffff"}) + figText(58,31,"4 cm",12,false) + figText(251,31,"8 cm",12,false) + figText(101,66,"3 cm",12,false) + figText(322,87,"6 cm",12,false) + figText(58,105,"Figure d'origine",12,true) + figText(251,147,"Deuxième",12,true),"Un rectangle d'origine et un deuxième rectangle avec des côtés étiquetés",{fixed:true});
   return qf;
 }, ["Un diagramme est proportionnel quand chaque côté de l'image, divisé par son côté d'origine correspondant, donne le même rapport.", "Divise la première paire de côtés, puis divise la deuxième paire, et compare les deux rapports."]);
 
@@ -360,10 +346,10 @@ E("u7-similar-verdict", 7, ["10.7"], 1, "gen", function () {
     if (mode === "angles") { angs2 = [angs[0] + 10, angs[1] - 10, angs[2]]; if (angs2[1] < 10) continue; }
     if (mode === "sides") { img2 = [img[0], img[1], Math.round((img[2] + 2) * 10) / 10]; }
     var P1 = u7FitTri(tr, 8, 18, 150, 140), P2 = u7FitTri(img2, 182, 18, 150, 140);
-    var body = u7Poly(P1, FIG_SHADE) + u7Poly(P2, "#ffffff");
+    var body = figPoly(P1,{fill:FIG_SHADE}) + figPoly(P2,{fill:"#ffffff"});
     body += u7TriLabels(P1, ["A", "B", "C"], angs, tr.map(function (s) { return fmtD(s); }));
     body += u7TriLabels(P2, ["D", "E", "F"], angs2, img2.map(function (s) { return fmtD(s); }));
-    var fig = u7Svg(345, 185, body, "Deux triangles avec des étiquettes de côtés et d'angles");
+    var fig = figSVG(345,185,body,"Deux triangles avec des étiquettes de côtés et d'angles",{fixed:true});
     var prompt = "Utilise les étiquettes du diagramme. Lequel des énoncés sur les triangles ABC et DEF est exact ?";
     var simT = "Ils sont semblables, car les angles correspondants sont égaux et les côtés correspondants sont proportionnels.";
     var angT = "Ils ne sont pas semblables, car les angles correspondants ne sont pas tous égaux.";
@@ -450,10 +436,10 @@ E("u7-similar-pair", 7, ["10.7"], 2, "gen", function () {
       figB += solT(16, by + 25, "Paire " + (i + 1), 11, true);
       var P1 = pr.a.length === 3 ? u7FitTri(pr.a, 34, by, 105, 50) : solQuadPts(pr.a, 34, by, 105, 50);
       var P2 = pr.b.length === 3 ? u7FitTri(pr.b, 196, by, 105, 50) : solQuadPts(pr.b, 196, by, 105, 50);
-      if (P1) { figB += u7Poly(P1, FIG_SHADE); figB += pr.a.length === 3 ? solSideLabels(P1, [fmtD(pr.a[2]), fmtD(pr.a[0]), fmtD(pr.a[1])]) : solSideLabels(P1, pr.a.map(function (v) { return fmtD(v); })); }
-      if (P2) { figB += u7Poly(P2, "#ffffff"); figB += pr.b.length === 3 ? solSideLabels(P2, [fmtD(pr.b[2]), fmtD(pr.b[0]), fmtD(pr.b[1])]) : solSideLabels(P2, pr.b.map(function (v) { return fmtD(v); })); }
+      if (P1) { figB += figPoly(P1,{fill:FIG_SHADE}); figB += pr.a.length === 3 ? solSideLabels(P1, [fmtD(pr.a[2]), fmtD(pr.a[0]), fmtD(pr.a[1])]) : solSideLabels(P1, pr.a.map(function (v) { return fmtD(v); })); }
+      if (P2) { figB += figPoly(P2,{fill:"#ffffff"}); figB += pr.b.length === 3 ? solSideLabels(P2, [fmtD(pr.b[2]), fmtD(pr.b[0]), fmtD(pr.b[1])]) : solSideLabels(P2, pr.b.map(function (v) { return fmtD(v); })); }
     });
-    q.figure = u7Svg(345, 195, figB, "Trois paires de polygones avec des étiquettes de côtés");
+    q.figure = figSVG(345,195,figB,"Trois paires de polygones avec des étiquettes de côtés",{fixed:true});
     return q;
   }
   return mcq("Trois paires de polygones sont données par les longueurs de leurs côtés. Une seule paire est semblable. Quelle paire est-ce ?",
@@ -483,12 +469,12 @@ E("u7-draw-similar-num", 7, ["10.14"], 1, "gen", function () {
   var figB2 = "";
   if (isTri) {
     var PT = u7FitTri(sides, 95, 22, 160, 125);
-    figB2 = u7Poly(PT, FIG_SHADE) + solSideLabels(PT, [fmtD(sides[2]) + " cm", fmtD(sides[0]) + " cm", fmtD(sides[1]) + " cm"]);
+    figB2 = figPoly(PT,{fill:FIG_SHADE}) + solSideLabels(PT, [fmtD(sides[2]) + " cm", fmtD(sides[0]) + " cm", fmtD(sides[1]) + " cm"]);
   } else {
     var PQ = solQuadPts(sides, 95, 22, 160, 125);
-    if (PQ) figB2 = u7Poly(PQ, FIG_SHADE) + solSideLabels(PQ, sides.map(function (v) { return fmtD(v) + " cm"; }));
+    if (PQ) figB2 = figPoly(PQ,{fill:FIG_SHADE}) + solSideLabels(PQ, sides.map(function (v) { return fmtD(v) + " cm"; }));
   }
-  if (figB2) q.figure = u7Svg(345, 170, figB2, "Polygone avec des côtés étiquetés");
+  if (figB2) q.figure = figSVG(345,170,figB2,"Polygone avec des côtés étiquetés",{fixed:true});
   return q;
 }, ["Un dessin semblable multiplie chaque côté par le même facteur d'échelle.", "Prends le côté nommé et multiplie-le par le facteur d'échelle."]);
 
@@ -523,7 +509,7 @@ E("u7-similar-context-num", 7, ["10.15"], 2, "gen", function () {
     figB += solPoly([[85, 116], [85 + 120 * part / real, 116], [85 + 120 * part / real, 146], [85, 146]], FIG_SHADE);
     figB += solT(145, 160, fmtD(mod) + " cm", 12, false);
     figB += solT(85 + 60 * part / real, 108, "?", 12, false);
-    q.figure = solSvg(340, 172, figB, "Un abri et son modèle réduit avec la porte ombrée");
+    q.figure = figSVG(340,172,figB,"Un abri et son modèle réduit avec la porte ombrée",{fixed:true});
     return q;
   }
   var hp = pick([1.5, 1.6, 1.8]), mult = pick([2, 3, 4, 5]);
@@ -603,24 +589,24 @@ E("u7-indirect-measure-num", 7, ["10.19"], 2, "gen", function () {
   var sol3 = "Multiplie la distance du diagramme par la longueur réelle que représente chaque centimètre : \\[ \\begin{aligned} \\text{distance réelle} &= " + fmtD(d) + " \\times " + fmtD(per) + " \\\\ &= " + fmtD(ans3) + " \\end{aligned} \\] Donc la distance réelle à travers l'étang est <b>" + fmtD(ans3) + " m</b>.";
   var q = numq(prompt3, ans3, 0.01, sol3, { mode: "pond-scale", d: d, per: per });
     var figB = '<ellipse cx="170" cy="98" rx="118" ry="52" fill="#ffffff" stroke="' + FIG_INK + '" stroke-width="2"/>';
-    figB += solLine([52, 98], [288, 98], true, 1.6);
+    figB += figLine(52,98,288,98,{dash:true,w:1.6});
     figB += solT(170, 72, fmtD(d) + " cm", 12, false);
-    q.figure = solSvg(340, 175, figB, "Schéma d'un étang avec la distance à travers marquée");
+    q.figure = figSVG(340,175,figB,"Schéma d'un étang avec la distance à travers marquée",{fixed:true});
     return q;
 }, ["Établis le rapport correspondant à partir de l'objet que tu peux mesurer, puis applique-le à l'objet que tu ne peux pas mesurer.", "Divise les deux longueurs d'ombre (ou utilise l'échelle du diagramme) pour obtenir d'abord le facteur."]);
 
 // 11. 10.1 L1 gen MC with figure: lines of symmetry of a drawn shape.
 E("u7-lines-symmetry", 7, ["10.1"], 1, "gen", function () {
   function figFor(kind) {
-    if (kind === "rect") { var w = ri(90, 140), h = ri(45, 68); return { n: 2, svg: u7Svg(230, 190, u7Poly([[115 - w / 2, 95 - h / 2], [115 + w / 2, 95 - h / 2], [115 + w / 2, 95 + h / 2], [115 - w / 2, 95 + h / 2]], FIG_SHADE), "Forme : rectangle") }; }
-    if (kind === "iso") { var b = ri(95, 130), ht = ri(70, 105); return { n: 1, svg: u7Svg(230, 190, u7Poly([[115 - b / 2, 155], [115 + b / 2, 155], [115, 155 - ht]], FIG_SHADE), "Forme : triangle isocèle") }; }
-    if (kind === "scal") { var b2 = ri(105, 135), off = ri(12, 30); return { n: 0, svg: u7Svg(230, 190, u7Poly([[115 - b2 / 2, 155], [115 + b2 / 2, 155], [115 - b2 / 2 + off, 50]], FIG_SHADE), "Forme : triangle scalène") }; }
-    if (kind === "kite") { var tw = ri(28, 40), bw = ri(46, 60), th = ri(34, 48), bh = ri(62, 82); return { n: 1, svg: u7Svg(230, 200, u7Poly([[115, 15], [115 + tw, 15 + th], [115, 15 + th + bh], [115 - tw, 15 + th]], FIG_SHADE), "Forme : cerf-volant") }; }
-    if (kind === "arrow") { var t = ri(26, 36); return { n: 1, svg: u7Svg(230, 190, u7Poly([[25, 95 - t / 2], [125, 95 - t / 2], [125, 62], [200, 95], [125, 128], [125, 95 + t / 2], [25, 95 + t / 2]], FIG_SHADE), "Forme : flèche") }; }
-    if (kind === "semi") { var r = ri(55, 80); var d = "M " + fmt(115 - r, 1) + " 125 A " + r + " " + r + " 0 0 1 " + fmt(115 + r, 1) + " 125 Z"; /* FMT-GEOM */ return { n: 1, svg: u7Svg(230, 190, '<path d="' + d + '" fill="' + FIG_SHADE + '" stroke="' + FIG_INK + '" stroke-width="2"/>', "Forme : demi-cercle") }; }
-    if (kind === "tee") { var w3 = ri(112, 140), bh3 = ri(28, 38), sw = ri(34, 44), tot = ri(112, 132); var x0 = 115 - w3 / 2, sx = 115 - sw / 2; return { n: 1, svg: u7Svg(230, 200, u7Poly([[x0, 30], [x0 + w3, 30], [x0 + w3, 30 + bh3], [sx + sw, 30 + bh3], [sx + sw, 30 + tot], [sx, 30 + tot], [sx, 30 + bh3], [x0, 30 + bh3]], FIG_SHADE), "Forme : bloc en forme de lettre T") }; }
+    if (kind === "rect") { var w = ri(90, 140), h = ri(45, 68); return { n: 2, svg: figSVG(230,190,figPoly([[115 - w / 2, 95 - h / 2], [115 + w / 2, 95 - h / 2], [115 + w / 2, 95 + h / 2], [115 - w / 2, 95 + h / 2]],{fill:FIG_SHADE}),"Forme : rectangle",{fixed:true}) }; }
+    if (kind === "iso") { var b = ri(95, 130), ht = ri(70, 105); return { n: 1, svg: figSVG(230,190,figPoly([[115 - b / 2, 155], [115 + b / 2, 155], [115, 155 - ht]],{fill:FIG_SHADE}),"Forme : triangle isocèle",{fixed:true}) }; }
+    if (kind === "scal") { var b2 = ri(105, 135), off = ri(12, 30); return { n: 0, svg: figSVG(230,190,figPoly([[115 - b2 / 2, 155], [115 + b2 / 2, 155], [115 - b2 / 2 + off, 50]],{fill:FIG_SHADE}),"Forme : triangle scalène",{fixed:true}) }; }
+    if (kind === "kite") { var tw = ri(28, 40), bw = ri(46, 60), th = ri(34, 48), bh = ri(62, 82); return { n: 1, svg: figSVG(230,200,figPoly([[115, 15], [115 + tw, 15 + th], [115, 15 + th + bh], [115 - tw, 15 + th]],{fill:FIG_SHADE}),"Forme : cerf-volant",{fixed:true}) }; }
+    if (kind === "arrow") { var t = ri(26, 36); return { n: 1, svg: figSVG(230,190,figPoly([[25, 95 - t / 2], [125, 95 - t / 2], [125, 62], [200, 95], [125, 128], [125, 95 + t / 2], [25, 95 + t / 2]],{fill:FIG_SHADE}),"Forme : flèche",{fixed:true}) }; }
+    if (kind === "semi") { var r = ri(55, 80); var d = "M " + fmt(115 - r, 1) + " 125 A " + r + " " + r + " 0 0 1 " + fmt(115 + r, 1) + " 125 Z"; /* FMT-GEOM */ return { n: 1, svg: figSVG(230,190,'<path d="' + d + '" fill="' + FIG_SHADE + '" stroke="' + FIG_INK + '" stroke-width="2"/>',"Forme : demi-cercle",{fixed:true}) }; }
+    if (kind === "tee") { var w3 = ri(112, 140), bh3 = ri(28, 38), sw = ri(34, 44), tot = ri(112, 132); var x0 = 115 - w3 / 2, sx = 115 - sw / 2; return { n: 1, svg: figSVG(230,200,figPoly([[x0, 30], [x0 + w3, 30], [x0 + w3, 30 + bh3], [sx + sw, 30 + bh3], [sx + sw, 30 + tot], [sx, 30 + tot], [sx, 30 + bh3], [x0, 30 + bh3]],{fill:FIG_SHADE}),"Forme : bloc en forme de lettre T",{fixed:true}) }; }
     var w4 = ri(80, 100), h4 = ri(112, 132), th4 = ri(30, 40), fh = ri(30, 40);
-    return { n: 0, svg: u7Svg(230, 200, u7Poly([[35, 30], [35 + th4, 30], [35 + th4, 30 + h4 - fh], [35 + w4, 30 + h4 - fh], [35 + w4, 30 + h4], [35, 30 + h4]], FIG_SHADE), "Forme : bloc en forme de lettre L") };
+    return { n: 0, svg: figSVG(230,200,figPoly([[35, 30], [35 + th4, 30], [35 + th4, 30 + h4 - fh], [35 + w4, 30 + h4 - fh], [35 + w4, 30 + h4], [35, 30 + h4]],{fill:FIG_SHADE}),"Forme : bloc en forme de lettre L",{fixed:true}) };
   }
   var kind = pick(["rect", "iso", "scal", "kite", "arrow", "semi", "tee", "ell"]);
   var f = figFor(kind), n = f.n;
@@ -727,7 +713,7 @@ E("u7-rotation-symmetry-var", 7, ["10.2"], 1, "var", varset([
       [{ t: "Ordre 4, angle 90°", fb: "Un quart de tour mettrait les grands côtés là où étaient les petits côtés, donc il ne correspond pas." }, { t: "Ordre 2, angle 90°", fb: "L'angle est 360 divisé par l'ordre, et 360 divisé par 2 donne 180, pas 90." }, { t: "Il n'a aucune symétrie de rotation", fb: "Un demi-tour le fait correspondre exactement à lui-même." }],
       "Divise un tour complet par l'ordre : \\[ \\begin{aligned} 360° \\div 2 &= 180° \\end{aligned} \\] Donc le rectangle a <b>un ordre de 2 et un angle de 180°</b>.",
       { mode: "rot-rect" });
-    q.figure = u7Svg(230, 190, u7Poly([[45, 60], [185, 60], [185, 130], [45, 130]], FIG_SHADE), "Rectangle");
+    q.figure = figSVG(230,190,figPoly([[45, 60], [185, 60], [185, 130], [45, 130]],{fill:FIG_SHADE}),"Rectangle",{fixed:true});
     return q;
   },
   function () {
@@ -1168,10 +1154,10 @@ E("u7-classify-lines", 7, ["10.1"], 2, "gen", function () {
     chosen.forEach(function (s, i) {
       var cx = 60 + i * 112, cy = 70, sc = 46;
       var pts = s.pts.map(function (p) { return [cx + p[0] * sc, cy + p[1] * sc]; });
-      body += u7Poly(pts, FIG_SHADE);
-      body += u7T(cx, 138, ["A", "B", "C"][i], 14, true);
+      body += figPoly(pts,{fill:FIG_SHADE});
+      body += figText(cx,138,["A", "B", "C"][i],14,true);
     });
-    var fig = u7Svg(345, 152, body, "Trois motifs étiquetés A, B et C");
+    var fig = figSVG(345,152,body,"Trois motifs étiquetés A, B et C",{fixed:true});
     function stmt(x, y, z) { return "A " + vp(x) + ", B " + vp(y) + ", et C " + vp(z) + "."; }
     var corrT = stmt(counts[0], counts[1], counts[2]);
     var d1 = stmt(counts[1], counts[0], counts[2]);
@@ -1205,10 +1191,10 @@ E("u7-blades-rotation", 7, ["10.2"], 2, "gen", function () {
   for (var i = 0; i < n; i++) {
     var th = i * 2 * Math.PI / n, co = Math.cos(th), si = Math.sin(th);
     var pts = blade.map(function (p) { return [cx + p[0] * co - p[1] * si, cy + p[0] * si + p[1] * co]; });
-    body += u7Poly(pts, FIG_SHADE);
+    body += figPoly(pts,{fill:FIG_SHADE});
   }
   body += '<circle cx="' + cx + '" cy="' + cy + '" r="4" fill="' + FIG_INK + '"/>';
-  var fig = u7Svg(230, 190, body, "Un moulinet avec des pales identiques autour d'un centre");
+  var fig = figSVG(230,190,body,"Un moulinet avec des pales identiques autour d'un centre",{fixed:true});
   var q = mcq("Le diagramme montre un moulinet formé de " + fmtD(n) + " pales identiques disposées également autour de son centre. On tourne le motif autour de son centre. Quels sont son ordre et son angle de symétrie de rotation ? L'ordre est le nombre de fois qu'il correspond à lui-même dans un tour complet, et l'angle est 360 degrés divisé par l'ordre.",
     { t: "Ordre " + fmtD(n) + ", angle " + fmtD(ang) + "°", fb: "Exact. Chaque pale se déplace à la place de la suivante, et 360 divisé par " + fmtD(n) + " donne " + fmtD(ang) + "." },
     [
@@ -1598,10 +1584,10 @@ E("u7-medallion-symmetry", 7, ["10.11"], 2, "gen", function () {
   var ang = 360 / n, dbl = 720 / n;
   var cx = 115, cy = 95, R = 68, pts = [];
   for (var i = 0; i < n; i++) { var a = (-90 + i * 360 / n) * Math.PI / 180; pts.push([cx + R * Math.cos(a), cy + R * Math.sin(a)]); }
-  var body = u7Poly(pts, FIG_SHADE);
+  var body = figPoly(pts,{fill:FIG_SHADE});
   pts.forEach(function (p) { body += '<circle cx="' + (Math.round(p[0] * 10) / 10) + '" cy="' + (Math.round(p[1] * 10) / 10) + '" r="4" fill="' + FIG_INK + '"/>'; });
   body += '<circle cx="' + cx + '" cy="' + cy + '" r="4" fill="' + FIG_INK + '"/>';
-  var fig = u7Svg(230, 190, body, "Un médaillon en polygone régulier avec un point à chaque sommet");
+  var fig = figSVG(230,190,body,"Un médaillon en polygone régulier avec un point à chaque sommet",{fixed:true});
   var corrT = "Il a " + fmtD(n) + " axes de symétrie, et une symétrie de rotation d'ordre " + fmtD(n) + " avec un angle de " + fmtD(ang) + "°.";
   var q = mcq("Un médaillon est basé sur un " + names[n] + " : des sections identiques se rencontrent au centre, avec un point à chaque sommet du " + names[n] + ", comme montré. Quel énoncé décrit correctement la symétrie du motif ?",
     { t: corrT, fb: "Exact. Une forme régulière avec " + fmtD(n) + " sommets a " + fmtD(n) + " axes de pliage et tourne en " + fmtD(n) + " pas égaux." },
@@ -1782,14 +1768,14 @@ E("u7-choose-similar-drawing", 7, ["10.14"], 2, "gen", function () {
     var letters = ["A", "B", "C", "D"];
     function drawTri(sides, x0, y0, w, h) {
       var P = u7FitTri(sides, x0, y0, w, h);
-      return u7Poly(P, "#ffffff") + solSideLabels(P, [sides[2], sides[0], sides[1]], " cm");
+      return figPoly(P,{fill:"#ffffff"}) + solSideLabels(P, [sides[2], sides[0], sides[1]], " cm");
     }
-    var body = drawTri(orig, 97, 12, 150, 74) + u7T(172, 100, "Original", 12, true);
+    var body = drawTri(orig, 97, 12, 150, 74) + figText(172,100,"Original",12,true);
     cands.forEach(function (c, i) {
-      body += u7T(46 + i * 84, 112, letters[i], 13, true);
+      body += figText(46 + i * 84,112,letters[i],13,true);
       body += drawTri(c.sides, 6 + i * 84, 118, 76, 58);
     });
-    var fig = u7Svg(345, 186, body, "Un triangle original et quatre triangles candidats étiquetés de A à D");
+    var fig = figSVG(345,186,body,"Un triangle original et quatre triangles candidats étiquetés de A à D",{fixed:true});
     var corrT = "Le dessin " + letters[goodIdx] + ", avec un facteur d'échelle de " + fmtD(k) + ".";
     var inv = Math.round(100 / k) / 100;
     var otherIdx = [0, 1, 2, 3].filter(function (i) { return i !== goodIdx; });
@@ -1813,12 +1799,12 @@ E("u7-choose-similar-drawing", 7, ["10.14"], 2, "gen", function () {
     [{ t: "Le dessin B, avec un facteur d'échelle de 0,5.", fb: "Le facteur d'échelle est l'image divisée par l'original." }, { t: "Le dessin A, avec un facteur d'échelle de 2.", fb: "Ce dessin a un côté qui brise le rapport." }, { t: "Le dessin C, avec un facteur d'échelle de 2.", fb: "Ce dessin a un côté qui brise le rapport." }],
     "Pour le dessin B, les rapports sont 6 ÷ 3 = 2, 8 ÷ 4 = 2 et 10 ÷ 5 = 2. Le dessin semblable est : <b>Le dessin B, avec un facteur d'échelle de 2.</b>", { mode: "choose-similar", orig: "3,4,5", k: 2, goodLetter: "B", candSides: "6,8,11;6,8,10;6,9,10;7,8,10" });
   qf.figure = (function () {
-    function dt(sides, x0, y0, w, h) { var P = u7FitTri(sides, x0, y0, w, h); return u7Poly(P, "#ffffff") + solSideLabels(P, [sides[2], sides[0], sides[1]], " cm"); }
-    var body = dt([3, 4, 5], 97, 12, 150, 74) + u7T(172, 100, "Original", 12, true);
+    function dt(sides, x0, y0, w, h) { var P = u7FitTri(sides, x0, y0, w, h); return figPoly(P,{fill:"#ffffff"}) + solSideLabels(P, [sides[2], sides[0], sides[1]], " cm"); }
+    var body = dt([3, 4, 5], 97, 12, 150, 74) + figText(172,100,"Original",12,true);
     [[6, 8, 11], [6, 8, 10], [6, 9, 10], [7, 8, 10]].forEach(function (c, i) {
-      body += u7T(46 + i * 84, 112, ["A", "B", "C", "D"][i], 13, true) + dt(c, 6 + i * 84, 118, 76, 58);
+      body += figText(46 + i * 84,112,["A", "B", "C", "D"][i],13,true) + dt(c, 6 + i * 84, 118, 76, 58);
     });
-    return u7Svg(345, 186, body, "Un triangle original et quatre triangles candidats étiquetés de A à D");
+    return figSVG(345,186,body,"Un triangle original et quatre triangles candidats étiquetés de A à D",{fixed:true});
   })();
   return qf;
 }, ["Divise les côtés de chaque dessin par les côtés correspondants de l'original; un dessin semblable donne le même rapport trois fois.", "Le facteur d'échelle est le côté image divisé par le côté original."]);
@@ -1839,11 +1825,11 @@ E("u7-plan-dimensions", 7, ["10.16"], 2, "gen", function () {
   var Ld = Math.round(a / per * 100) / 100, Wd = Math.round(b / per * 100) / 100;
   function stmt(l, w) { return "La longueur réelle est " + fmtD(l) + " m et la largeur réelle est " + fmtD(w) + " m."; }
   var corrT = stmt(L, W);
-  var body = u7Poly([[60, 42], [285, 42], [285, 128], [60, 128]], "#ffffff")
-    + u7T(172, 32, fmtD(a) + " cm", 13, true)
-    + u7T(300, 89, fmtD(b) + " cm", 13, true)
-    + u7T(172, 148, "Diagramme (réduit)", 11, false);
-  var fig = u7Svg(345, 158, body, "Un rectangle sur un diagramme à l'échelle avec sa longueur et sa largeur étiquetées en centimètres");
+  var body = figPoly([[60, 42], [285, 42], [285, 128], [60, 128]],{fill:"#ffffff"})
+    + figText(172,32,fmtD(a) + " cm",13,true)
+    + figText(300,89,fmtD(b) + " cm",13,true)
+    + figText(172,148,"Diagramme (réduit)",11,false);
+  var fig = figSVG(345,158,body,"Un rectangle sur un diagramme à l'échelle avec sa longueur et sa largeur étiquetées en centimètres",{fixed:true});
   var q = mcq("Un diagramme à l'échelle utilise l'échelle 1 cm représente " + fmtD(per) + " m pour un " + ctx.place + ". Sur le diagramme, le rectangle mesure " + fmtD(a) + " cm sur " + fmtD(b) + " cm. Quel énoncé donne les mesures réelles du rectangle ?",
     { t: corrT, fb: "Exact. Chaque centimètre du diagramme vaut " + fmtD(per) + " mètres réels, donc multiplie les deux mesures par " + fmtD(per) + "." },
     [
@@ -1861,7 +1847,7 @@ E("u7-plan-dimensions", 7, ["10.16"], 2, "gen", function () {
 E("u7-proportional-triangles", 7, ["10.18"], 2, "gen", function () {
   function drawTri(sides, x0, y0, w, h) {
     var P = u7FitTri(sides, x0, y0, w, h);
-    return u7Poly(P, "#ffffff") + solSideLabels(P, [sides[2], sides[0], sides[1]], " cm");
+    return figPoly(P,{fill:"#ffffff"}) + solSideLabels(P, [sides[2], sides[0], sides[1]], " cm");
   }
   for (var att = 0; att < 300; att++) {
     var orig = pick([[3, 4, 5], [5, 12, 13], [6, 8, 10], [5, 5, 6], [8, 15, 17]]);
@@ -1880,8 +1866,8 @@ E("u7-proportional-triangles", 7, ["10.18"], 2, "gen", function () {
     var isProp = ratios[0] === ratios[1] && ratios[1] === ratios[2];
     if (isProp !== prop) continue;
     var body = drawTri(orig, 10, 16, 148, 132) + drawTri(img, 186, 16, 148, 132)
-      + u7T(84, 168, "Original", 12, true) + u7T(260, 168, "Deuxième triangle", 12, true);
-    var fig = u7Svg(345, 180, body, "Un triangle original et un deuxième triangle avec leurs longueurs de côtés étiquetées");
+      + figText(84,168,"Original",12,true) + figText(260,168,"Deuxième triangle",12,true);
+    var fig = figSVG(345,180,body,"Un triangle original et un deuxième triangle avec leurs longueurs de côtés étiquetées",{fixed:true});
     var corrT, distr, solBody;
     if (prop) {
       corrT = "Il est proportionnel à l'original, avec un facteur d'échelle de " + fmtD(k) + ".";
@@ -1911,7 +1897,7 @@ E("u7-proportional-triangles", 7, ["10.18"], 2, "gen", function () {
     { t: "Il est proportionnel à l'original, avec un facteur d'échelle de 2.", fb: "Exact." },
     [{ t: "Il est proportionnel à l'original, avec un facteur d'échelle de 0,5.", fb: "C'est le rapport dans l'autre sens." }, { t: "Il est proportionnel à l'original, avec un facteur d'échelle de 3.", fb: "Divise une paire de côtés correspondants." }, { t: "Il n'est pas proportionnel, parce que les rapports des côtés ne correspondent pas.", fb: "Vérifie les trois rapports; ici ils correspondent." }],
     "Les rapports sont 6 ÷ 3 = 2, 8 ÷ 4 = 2 et 10 ÷ 5 = 2. L'énoncé est donc : <b>Il est proportionnel à l'original, avec un facteur d'échelle de 2.</b>", { mode: "prop-tri", orig: "3,4,5", img: "6,8,10", k: 2, ratios: "2,2,2" });
-  qf.figure = u7Svg(345, 180, drawTri([3, 4, 5], 10, 16, 148, 132) + drawTri([6, 8, 10], 186, 16, 148, 132) + u7T(84, 168, "Original", 12, true) + u7T(260, 168, "Deuxième triangle", 12, true), "Un triangle original et un deuxième triangle avec leurs longueurs de côtés étiquetées");
+  qf.figure = figSVG(345,180,drawTri([3, 4, 5], 10, 16, 148, 132) + drawTri([6, 8, 10], 186, 16, 148, 132) + figText(84,168,"Original",12,true) + figText(260,168,"Deuxième triangle",12,true),"Un triangle original et un deuxième triangle avec leurs longueurs de côtés étiquetées",{fixed:true});
   return qf;
 }, ["Divise chaque côté du deuxième triangle par le côté correspondant de l'original; proportionnel veut dire que les trois rapports sont égaux.", "Le facteur d'échelle est le côté image divisé par le côté original, jamais l'inverse."]);
 

@@ -622,10 +622,10 @@ E("sci-u3-scale", 3, ["SC10.8.8"], 2, "gen", function () {
   s += '<line x1="60" y1="190" x2="' + (60 + cmA * 22) + '" y2="190" stroke="' + S6_INK + '" stroke-width="2.5"/>';
   s += '<line x1="' + (60 + cmA * 22) + '" y1="190" x2="' + (60 + cmA * 22) + '" y2="' + (190 - cmB * 22) + '" stroke="' + S6_INK + '" stroke-width="2.5"/>';
   s += '<line x1="60" y1="190" x2="' + (60 + cmA * 22) + '" y2="' + (190 - cmB * 22) + '" stroke="' + S6_ALT + '" stroke-width="2.5" stroke-dasharray="6 4"/>';
-  s += s6txt(60, 206, "start", 11);
-  s += s6txt(60 + cmA * 11, 206, cmA + " cm", 11);
-  s += s6txt(66 + cmA * 22, 195 - cmB * 11, cmB + " cm", 11);
-  s += s6txt(60 + cmA * 11, 178 - cmB * 11, "displacement", 11, false, "middle", S6_ALT);
+  s += figText(60,206,"start",11);
+  s += figText(60 + cmA * 11,206,cmA + " cm",11);
+  s += figText(66 + cmA * 22,195 - cmB * 11,cmB + " cm",11);
+  s += figText(60 + cmA * 11,178 - cmB * 11,"displacement",11,false,"middle",{fill:S6_ALT});
   s += "</svg>";
   var disp = cmC * scaleM, dist = (cmA + cmB) * scaleM;
   var q = mcq("A scale diagram of a walk uses the scale 1 cm represents " + scaleM + " m. The drawn path goes " + cmA + " cm east, then " + cmB + " cm north (dashed line = displacement). The walker's actual displacement is",

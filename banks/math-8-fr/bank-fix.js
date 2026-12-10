@@ -22,17 +22,22 @@
 // CRMARKS: u5-ratio-part-percent-gap=3
 // CRMARKS: u6-decimal-coefficient-gap=2
 // CRMARKS: u6-two-points-evaluate-gap=3
-// CRMARKS: u7-expected-count-gap=2
-// CRMARKS: u7-missing-mean-value-gap=2
-// CRMARKS: u7-mean-difference-gap=3
 // CRMARKS: u7-two-colours-twice-gap=3
-// CRMARKS: u7-survey-scale-gap=3
-// CRMARKS: u7-combined-mean-gap=3
 // CRMARKS: u8-hidden-cubes-gap=2
 // CRMARKS: u8-rotated-side-view-gap=3
 // CRMARKS: u8-tiles-at-point-gap=3
 // CRMARKS: u8-cube-volume-gap=3
 // CRMARKS: u8-changed-side-view-gap=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u1-diagonal-mc-gap=2
+// CRMARKS: u3-chain-mc-gap=2
+// CRMARKS: u5-find-whole-mc-gap=2
+// CRMARKS: u7-two-events-mc-gap=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u1-diagonal-mc-gap=a
+// BIMODAL: u3-chain-mc-gap=a
+// BIMODAL: u5-find-whole-mc-gap=a
+// BIMODAL: u7-two-events-mc-gap=a
 /* Pool-gap fill, November 9, 2026 */
 /* Level 2 entries added to close the unit-test and exam composition gaps
    found by the November 9, 2026 level calibration diagnostic. New entries
@@ -273,7 +278,7 @@ E("u4-open-box-sa-gap", 4, ["9.3", "10.3"], 2, "gen", function(){
   var l=ri(4,14), w=ri(3,11), h=ri(2,9);
   var sa=l*w+2*l*h+2*w*h;
   var q=numq("Une boîte de rangement ouverte sur le dessus a la forme d'un prisme droit à base rectangulaire. Elle mesure "+l+" cm de long, "+w+" cm de large et "+h+" cm de haut, et elle n'a pas de couvercle. Le carton est utilisé pour le fond et les quatre côtés seulement. Combien de centimètres carrés de carton faut-il ?", sa, 0.01,
-    "Un dessus ouvert signifie que la face du dessus est absente, alors compte le fond et les quatre faces de côté : \\[ \\begin{aligned} AT &= lw + 2lh + 2wh \\\\ &= "+(l*w)+" + "+(2*l*h)+" + "+(2*w*h)+" \\\\ &= "+sa+" \\end{aligned} \\] La réponse est <b>"+sa+" cm\\(^{2}\\)</b>.",
+    "Un dessus ouvert signifie que la face du dessus est absente, alors compte le fond et les quatre faces de côté. Le fond mesure "+l+" sur "+w+", d'aire "+(l*w)+" ; le devant et le dos mesurent "+l+" sur "+h+", d'aire "+(l*h)+" chacun ; et les deux côtés mesurent "+w+" sur "+h+", d'aire "+(w*h)+" chacun : \\[ \\begin{aligned} AT &= "+(l*w)+" + 2("+(l*h)+") + 2("+(w*h)+") \\\\ &= "+sa+" \\end{aligned} \\] La réponse est <b>"+sa+" cm\\(^{2}\\)</b>.",
     {mode:"open-box-sa", l:l, w:w, h:h}); q.figure=m8BoxLabSVG(l+" cm",w+" cm",h+" cm",true); return q;
 }, ["Un dessus ouvert change quelles faces existent, alors liste les faces avant de calculer.", "Trouve d'abord l'aire du fond, puis additionne les deux paires de faces de côté."]);
 
@@ -366,42 +371,23 @@ E("u6-two-points-evaluate-gap", 6, ["7.2", "7.3"], 2, "gen", function(){
 }, ["Les deux points cachent le taux de variation, qui doit être retrouvé avant de pouvoir utiliser la relation.", "Trouve d'abord le taux de variation à partir des deux points, puis construis la relation et remplace le nouveau x."]);
 
 /* Unit 7: Data Analysis and Probability */
-E("u7-expected-count-gap", 7, ["12.4", "12.2"], 2, "gen", function(){
-  var S=pick([4,5,8,10,20]), F=ri(1,S-1);
-  var colour=pick(["rouge","bleue","verte","dorée","violette","orange"]);
-  var k=ri(3,12), N=2*S*k, ans=F*k;
-  return numq("Une pièce de monnaie est lancée et une roulette à "+S+" sections égales, dont "+F+" de couleur "+colour+", est tournée en même temps. Cette paire d'actions est répétée "+N+" fois. Combien de fois t'attendrais-tu à obtenir face et la couleur "+colour+" ensemble ?", ans, 0.01,
-    "Le lancer et la roulette sont indépendants, alors multiplie leurs probabilités, puis mets le résultat à l'échelle du nombre de répétitions : \\[ \\begin{aligned} P &= "+FR(1,2)+" \\times "+FR(F,S)+" \\\\ &= "+FR(F,2*S)+" \\\\ \\text{attendu} &= "+FR(F,2*S)+" \\times "+N+" \\\\ &= "+ans+" \\end{aligned} \\] La réponse est <b>"+ans+"</b>.",
-    {mode:"expected-count", S:S, F:F, N:N});
-}, ["Un nombre attendu commence par la probabilité de l'événement combiné.", "Multiplie d'abord les deux probabilités séparées, puis multiplie par le nombre de répétitions."]);
+/* REMOVED Nov 26, 2026 (Jason's ruling on the Math 8 guide audit, findings D2 and D3):
+   u7-survey-scale-gap and u7-expected-count-gap were dropped from this bank.
+   Survey prediction (scaling a sample to a population) has no indicator home
+   in this guide and sat under probability code 12.2, whose own entry
+   (u7-context-for-probability) remains; expected counts belong to the
+   Grade 7 experimental probability work and are covered in the Math 7 bank
+   (u7-expected-count-cr), and code 12.4 keeps its independent-events entries. */
 
-E("u7-missing-mean-value-gap", 7, ["11.1"], 2, "gen", function(){
-  var vals=null, fifth=0, mean=0;
-  for(var att=0; att<400 && !vals; att++){
-    var vs=[ri(4,30), ri(4,30), ri(4,30), ri(4,30)], f=ri(4,30);
-    var tot=vs[0]+vs[1]+vs[2]+vs[3]+f;
-    if(tot%5===0){ vals=vs; fifth=f; mean=tot/5; }
-  }
-  if(!vals){ vals=[12,18,10,20]; fifth=15; mean=15; }
-  var sum4=vals[0]+vals[1]+vals[2]+vals[3];
-  return numq("Un joueur a marqué "+vals[0]+", "+vals[1]+", "+vals[2]+" et "+vals[3]+" points dans les quatre premiers matchs d'un tournoi. La moyenne sur cinq matchs était de "+mean+" points. Combien de points le joueur a-t-il marqués dans le cinquième match ?", fifth, 0.01,
-    "La moyenne fixe d'abord le total des cinq matchs : \\[ \\begin{aligned} \\text{total} &= 5 \\times "+mean+" \\\\ &= "+(5*mean)+" \\end{aligned} \\] Les quatre premiers matchs totalisent "+sum4+" points, donc le cinquième match est \\("+(5*mean)+" - "+sum4+" = "+fifth+"\\). La réponse est <b>"+fifth+"</b>.",
-    {mode:"missing-mean-value", vals:vals.join(","), mean:mean});
-}, ["Une moyenne sur cinq matchs fixe le total des cinq pointages, pas seulement le manquant.", "Multiplie la moyenne par cinq pour obtenir le total, puis soustrais les quatre pointages connus."]);
-
-E("u7-mean-difference-gap", 7, ["11.1"], 2, "gen", function(){
-  var A=null, B=null, meanA=0, meanB=0, ans=0;
-  for(var att=0; att<400 && !A; att++){
-    var as=[ri(5,25), ri(5,25), ri(5,25), ri(5,25), ri(5,25)];
-    var bs=[ri(5,25), ri(5,25), ri(5,25), ri(5,25), ri(5,25)];
-    var sa=as.reduce(function(x,y){return x+y;},0), sb=bs.reduce(function(x,y){return x+y;},0);
-    if(Math.abs(sa-sb)>=5){ A=as; B=bs; meanA=sa/5; meanB=sb/5; ans=Math.round(Math.abs(meanA-meanB)*10)/10; }
-  }
-  if(!A){ A=[10,12,14,16,18]; B=[6,8,10,12,14]; meanA=14; meanB=10; ans=4; }
-  return numq("Deux joueurs notent leurs points dans cinq matchs. Le premier joueur a marqué "+A.join(", ")+". Le deuxième joueur a marqué "+B.join(", ")+". De combien de points les deux moyennes diffèrent-elles ?", ans, 0.01,
-    "Trouve chaque moyenne séparément : \\[ \\begin{aligned} \\text{moyenne du premier} &= "+fmtD(meanA,1)+" \\\\ \\text{moyenne du deuxième} &= "+fmtD(meanB,1)+" \\end{aligned} \\] La différence est \\("+fmtD(Math.max(meanA,meanB),1)+" - "+fmtD(Math.min(meanA,meanB),1)+" = "+fmtD(ans,1)+"\\). La réponse est <b>"+fmtD(ans,1)+"</b>.",
-    {mode:"mean-difference", A:A.join(","), B:B.join(",")});
-}, ["Chaque ensemble de données a sa propre moyenne, et la question compare les deux moyennes.", "Totalise chaque ensemble de cinq pointages et divise par cinq, puis soustrais la plus petite moyenne de la plus grande."]);
+/* REMOVED Nov 26, 2026 (Jason's ruling on the Math 8 guide audit, finding D1):
+   u7-missing-mean-value-gap, u7-mean-difference-gap and u7-combined-mean-gap
+   were dropped from this bank. They assess Math 7 central tendency outcomes
+   (Math 7 indicators 11.6 and 11.9) and sat in Math 8 Unit 7 under graphing
+   code 11.1, which they do not address; the same question types are covered
+   in the Math 7 bank under their own indicators (u7-mean-basic,
+   u7-gap-missing-mean-cr, u7-central-problem-cr). They had carried a pkFlag
+   since Nov 13, 2026 under the note that stood at the end of this file;
+   that note and its flag are removed with them. */
 
 E("u7-two-colours-twice-gap", 7, ["12.4", "12.1"], 2, "gen", function(){
   var a=ri(6,14); if(a===10) a=11;
@@ -413,31 +399,6 @@ E("u7-two-colours-twice-gap", 7, ["12.4", "12.1"], 2, "gen", function(){
     "La même couleur peut arriver de deux façons, et les tirages sont indépendants : \\[ \\begin{aligned} P &= "+FR(a,20)+" \\times "+FR(a,20)+" + "+FR(b,20)+" \\times "+FR(b,20)+" \\\\ &= "+FR(a*a,400)+" + "+FR(b*b,400)+" \\\\ &= "+fmtD(ans)+"\\% \\end{aligned} \\] La réponse est <b>"+fmtD(ans)+" %</b>.",
     {mode:"two-colours-twice", a:a, b:b});
 }, ["La même couleur peut arriver de plus d'une façon, et chaque façon est un produit de deux tirages.", "Trouve la probabilité de la première couleur deux fois et de la deuxième couleur deux fois, puis additionne-les."]);
-
-E("u7-survey-scale-gap", 7, ["12.2"], 2, "gen", function(){
-  var n=pick([20,25,40,50]), s=ri(2,n-2);
-  var mult=ri(6,18), N=n*mult, ans=s*mult;
-  var mode=pick(["viennent à l'école à pied","prennent l'autobus pour l'école","apportent un dîner de la maison"]);
-  var modeVerb=pick(["viennent à l'école à pied","prennent l'autobus pour l'école","apportent un dîner de la maison"]);
-  return numq("Dans un sondage, "+s+" des "+n+" élèves interrogés ont dit qu'ils "+mode+". L'école entière compte "+fmtD(N)+" élèves. D'après le sondage, combien d'élèves de l'école t'attendrais-tu à ce qu'ils "+modeVerb+" ?", ans, 0.01,
-    "Le sondage donne d'abord une proportion : \\("+FR(s,n)+"\\) des élèves. Mets cette proportion à l'échelle de l'école entière : \\[ \\begin{aligned} \\text{attendu} &= "+FR(s,n)+" \\times "+fmtD(N)+" \\\\ &= "+ans+" \\end{aligned} \\] La réponse est <b>"+ans+"</b>.",
-    {mode:"survey-scale", n:n, s:s, N:N});
-}, ["La fraction du sondage décrit l'échantillon, et la question porte sur l'école entière.", "Écris d'abord le résultat du sondage en fraction, puis multiplie-la par la population de l'école."]);
-
-E("u7-combined-mean-gap", 7, ["11.1"], 2, "gen", function(){
-  var n1=0, m1=0, n2=0, m2=0, ans=0, ok=false;
-  for(var att=0; att<400 && !ok; att++){
-    n1=pick([4,5,6]); m1=ri(8,20); n2=pick([4,5,6]); m2=ri(8,20);
-    if(m1===m2) continue;
-    var tot=n1*m1+n2*m2, cnt=n1+n2;
-    if((2*tot)%cnt!==0) continue;
-    ans=tot/cnt; ok=true;
-  }
-  if(!ok){ n1=5; m1=14; n2=5; m2=18; ans=16; }
-  return numq("Le groupe un a "+n1+" élèves avec une note moyenne de "+m1+" à un test. Le groupe deux a "+n2+" élèves avec une note moyenne de "+m2+" au même test. Quelle est la note moyenne des deux groupes combinés ?", ans, 0.01,
-    "Retrouve le total de chaque groupe à partir de sa moyenne avant de combiner : \\[ \\begin{aligned} \\text{total du groupe un} &= "+n1+" \\times "+m1+" = "+(n1*m1)+" \\\\ \\text{total du groupe deux} &= "+n2+" \\times "+m2+" = "+(n2*m2)+" \\\\ \\text{moyenne combinée} &= \\frac{"+(n1*m1+n2*m2)+"}{"+(n1+n2)+"} \\\\ &= "+fmtD(ans)+" \\end{aligned} \\] La réponse est <b>"+fmtD(ans)+"</b>.",
-    {mode:"combined-mean", n1:n1, m1:m1, n2:n2, m2:m2});
-}, ["Une moyenne combinée est un total divisé par un total, pas la moyenne des deux moyennes.", "Multiplie chaque moyenne par la taille de son groupe pour obtenir les totaux, puis additionne les totaux et les tailles."]);
 
 E("u7-two-events-mc-gap", 7, ["12.3", "12.4"], 2, "gen", function(){
   var S1=0, F1=0, S2=0, F2=0, ok=false;
@@ -467,9 +428,9 @@ E("u8-hidden-cubes-gap", 8, ["10.9", "10.17"], 2, "gen", function(){
   var tot=u8Sum(hm);
   var stacks=0; hm.forEach(function(row){ row.forEach(function(v){ if(v>0) stacks++; }); });
   var ans=tot-stacks;
-  var cell=26, body=u8T(160, 14, "Objet (nombres = cubes sur chaque case)", 11, true);
+  var cell=26, body=figText(160,14,"Objet (nombres = cubes sur chaque case)",11,true);
   body+=u8HM(hm, 121, 34, cell);
-  var fig=u8Svg(320, 140, body, "Carte des hauteurs d'un objet en cubes");
+  var fig=figSVG(320,140,body,"Carte des hauteurs d'un objet en cubes",{fixed:true});
   var q=numq("Le diagramme montre un objet en cubes sous forme de carte des hauteurs : chaque nombre indique combien de cubes sont empilés sur cette case. Dans la vue de dessus de l'objet, seul le cube du haut de chaque pile paraît. Combien de cubes ne sont PAS visibles dans la vue de dessus ?", ans, 0,
     "Compte d'abord tous les cubes : les piles totalisent "+fmtD(tot)+" cubes. La vue de dessus montre un cube pour chaque pile qui a au moins un cube, et il y a "+stacks+" telles piles. Donc les cubes cachés sont \\("+fmtD(tot)+" - "+stacks+" = "+ans+"\\). La réponse est <b>"+ans+"</b>.",
     {mode:"hidden-cubes", hm:u8Key(hm)});
@@ -483,9 +444,9 @@ E("u8-rotated-side-view-gap", 8, ["10.10", "10.16"], 2, "gen", function(){
   var rot=u8RotHM(hm, turns);
   var prof=u8SideProf(rot), ans=u8SumArr(prof);
   var dirWord=turns===1 ? "90° dans le sens horaire" : (turns===2 ? "180°" : "90° dans le sens antihoraire");
-  var cell=24, body=u8T(160, 14, "Objet avant le tour (nombres = cubes)", 11, true);
+  var cell=24, body=figText(160,14,"Objet avant le tour (nombres = cubes)",11,true);
   body+=u8HM(hm, 124, 30, cell);
-  var fig=u8Svg(320, 112, body, "Carte des hauteurs d'un objet en cubes avant une rotation");
+  var fig=figSVG(320,112,body,"Carte des hauteurs d'un objet en cubes avant une rotation",{fixed:true});
   var q=numq("Le diagramme montre un objet en cubes sous forme de carte des hauteurs : chaque nombre indique combien de cubes sont empilés sur cette case. L'objet est tourné de "+dirWord+" sur la table, vu de dessus, puis on dessine la vue de côté droit. Combien de cases paraissent dans cette vue de côté ?", ans, 0,
     "Tourne d'abord la carte de "+dirWord+". Dans la vue de côté, chaque rangée de la carte tournée contribue sa pile la plus haute, ce qui donne les hauteurs "+u8ProfStr(prof)+" : \\[ \\begin{aligned} \\text{cases} &= "+prof.join(" + ")+" \\\\ &= "+fmtD(ans)+" \\end{aligned} \\] La réponse est <b>"+fmtD(ans)+"</b>.",
     {mode:"rotated-side-view", hm:u8Key(hm), turns:turns});
@@ -507,9 +468,9 @@ E("u8-tiles-at-point-gap", 8, ["10.4"], 2, "gen", function(){
 E("u8-cube-volume-gap", 8, ["10.17"], 2, "gen", function(){
   var hm=u8RandHM(2, 3, 3, 7, 14);
   var tot=u8Sum(hm), ans=tot*8;
-  var cell=26, body=u8T(160, 14, "Construis cet objet (nombres = cubes sur chaque case)", 11, true);
+  var cell=26, body=figText(160,14,"Construis cet objet (nombres = cubes sur chaque case)",11,true);
   body+=u8HM(hm, 121, 30, cell);
-  var fig=u8Svg(320, 112, body, "Carte des hauteurs d'un objet en cubes à construire");
+  var fig=figSVG(320,112,body,"Carte des hauteurs d'un objet en cubes à construire",{fixed:true});
   var flat=hm[0].concat(hm[1]);
   var q=numq("Le diagramme est le plan d'un objet en cubes : chaque nombre indique combien de cubes sont empilés sur cette case. L'objet est construit avec des cubes de 2 cm de côté. Quel est le volume total de l'objet, en centimètres cubes ?", ans, 0,
     "Additionne la pile sur chaque case pour compter les cubes : \\("+flat.join(" + ")+" = "+tot+" \\) cubes. Chaque cube a un volume de \\(2 \\times 2 \\times 2 = 8\\) cm\\(^{3}\\), donc le volume total est \\("+tot+" \\times 8 = "+ans+"\\). La réponse est <b>"+ans+" cm\\(^{3}\\)</b>.",
@@ -525,9 +486,9 @@ E("u8-changed-side-view-gap", 8, ["10.15", "10.9"], 2, "gen", function(){
   mod[r][c]+=delta;
   var prof=u8SideProf(mod), ans=u8SumArr(prof);
   var rowName=["arrière","du milieu","avant"][r], colName=["de gauche","du milieu","de droite"][c];
-  var cell=26, body=u8T(160, 14, "Objet avant le changement (nombres = cubes)", 11, true);
+  var cell=26, body=figText(160,14,"Objet avant le changement (nombres = cubes)",11,true);
   body+=u8HM(hm, 121, 34, cell);
-  var fig=u8Svg(320, 140, body, "Carte des hauteurs d'un objet en cubes avant un changement");
+  var fig=figSVG(320,140,body,"Carte des hauteurs d'un objet en cubes avant un changement",{fixed:true});
   var q=numq("Le diagramme montre un objet en cubes sous forme de carte des hauteurs : chaque nombre indique combien de cubes sont empilés sur cette case. Ensuite, "+delta+" cube"+(delta===1?" est ajouté":"s sont ajoutés")+" à la pile dans la rangée "+rowName+", colonne "+colName+". Combien de cases paraissent dans la vue de côté droit après l'ajout des cubes ?", ans, 0,
     "Mets d'abord la carte des hauteurs à jour : la pile dans la rangée "+rowName+", colonne "+colName+" passe de "+hm[r][c]+" à "+mod[r][c]+". Dans la vue de côté droit, chaque rangée contribue sa pile la plus haute, ce qui donne les hauteurs "+u8ProfStr(prof)+" : \\[ \\begin{aligned} \\text{cases} &= "+prof.join(" + ")+" \\\\ &= "+fmtD(ans)+" \\end{aligned} \\] La réponse est <b>"+fmtD(ans)+"</b>.",
     {mode:"changed-side-view", hm:u8Key(hm), r:r, c:c, delta:delta});
@@ -535,4 +496,33 @@ E("u8-changed-side-view-gap", 8, ["10.15", "10.9"], 2, "gen", function(){
   return q;
 }, ["Les cubes ajoutés changent une pile avant que la vue de côté soit lue, alors mets d'abord la carte à jour.", "Additionne les nouveaux cubes à la pile nommée, puis prends la pile la plus haute de chaque rangée et additionne-les."]);
 
+/* Prior knowledge flag, November 26, 2026 (Jason's ruling on the Math 8
+   guide audit, finding D4): u8-irregular-angle-num is prior knowledge, not
+   enrichment. The Math 7 guide (MA7.9.13, Focus for Learning) treats "the
+   sum of the angles of any quadrilateral is 360 degrees" as knowledge
+   Grade 7 students build on, so the quadrilateral angle sum this entry
+   rehearses is established Grade 7 knowledge feeding Math 8's tessellation
+   angle work. Its tag stays 10.5, now read as a feeds-into tag under the
+   D5 tightening (the angle sum is the assumed knowledge behind 10.5's
+   "use angle measurements to justify choices" for irregular polygons);
+   as a regular entry it presented that supporting skill as the
+   indicator's own task, which the audit flagged. The flag is set here in
+   bank-fix.js, this bank's last-assembled file (the French bank has no
+   bank-pk.js), mirroring the English bank's flag for the same entry. */
+BANK.forEach(function(e){if(e.id==="u8-irregular-angle-num"){e.pkFlag=true;}});
 
+/* Enrichment flags (November 26, 2026, Jason's rulings on the Math 8 guide
+   audit): the entries named below are kept in the bank as enrichment, the
+   house mechanism from the November 13, 2026 ruling. The flag is a property
+   on the entry, set here in bank-fix.js, this bank's last-assembled file
+   (the French bank has no bank-pk.js), mirroring the English bank's flags
+   in banks/math-8/bank-pk.js so the two banks stay aligned; flagged entries
+   stay out of practice draws and composed papers unless enrichment is
+   deliberately included. B1: u2-square-minus-product-gap (exponent work
+   inside integer order of operations; the guide's MA8.6.27 Focus defers
+   exponents to Grade 9). B2: u6-decimal-coefficient-gap (decimal
+   coefficients; the guide's MA8.8 scope limits equations to integer
+   coefficients). C1: u6-two-points-evaluate-gap (deriving an equation
+   from two points; the guide never teaches it). */
+var ENRICH8FR = ["u2-square-minus-product-gap", "u6-decimal-coefficient-gap", "u6-two-points-evaluate-gap"];
+BANK.forEach(function(e){if(ENRICH8FR.indexOf(e.id)>=0)e.enrich=true;});

@@ -257,9 +257,6 @@ function balDp(keyStr,ds){
 }
 
 /* u7figLine: from math-1201:u7figLine */
-function u7figLine(x1,y1,x2,y2,w,dash){
-  return '<line x1="'+fmt(x1,1)+'" y1="'+fmt(y1,1)+'" x2="'+fmt(x2,1)+'" y2="'+fmt(y2,1)+'" stroke="'+FIG_INK+'" stroke-width="'+(w||2)+'"'+(dash?' stroke-dasharray="5 4"':"")+'/>';
-}
 
 /* u7figAngLab: from math-1201:u7figAngLab */
 function u7figAngLab(E,r,u,hx,str){
@@ -272,9 +269,9 @@ function u7triSceneSVG(o){
   var W=340,H=250,wallH=(o.wallH===undefined||o.wallH===null)?o.vert:o.wallH;
   var T=_fit([[0,0],[o.ground,0],[o.ground,wallH],[o.ground,o.vert]],W,H,44);
   var F=T([0,0]),B=T([o.ground,0]),TP=T([o.ground,o.vert]),WT=T([o.ground,wallH]);
-  var out=u7figLine(F[0]-22,F[1],B[0]+22,B[1],2);
-  out+=u7figLine(B[0],B[1],WT[0],WT[1],2.4,o.dashedVert);
-  out+=u7figLine(F[0],F[1],TP[0],TP[1],2);
+  var out=figLine(F[0]-22,F[1],B[0]+22,B[1],{w:2});
+  out+=figLine(B[0],B[1],WT[0],WT[1],{w:2.4,dash:o.dashedVert});
+  out+=figLine(F[0],F[1],TP[0],TP[1],{w:2});
   if(o.vertLabel)out+=_txt(B[0]-10,(B[1]+WT[1])/2,o.vertLabel,12,false,"end");
   if(o.groundLabel)out+=_txt((F[0]+B[0])/2,F[1]+16,o.groundLabel,12,false);
   if(o.slantLabel){
@@ -287,7 +284,7 @@ function u7triSceneSVG(o){
   }
   if(o.sill){
     var sy=T([o.ground,o.sill.h])[1];
-    out+=u7figLine(B[0]-11,sy,B[0],sy,2);
+    out+=figLine(B[0]-11,sy,B[0],sy,{w:2});
     out+=_txt(B[0]-15,sy,o.sill.label,12,false,"end");
   }
   return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Right triangle scene diagram">'+out+'</svg>';
@@ -297,8 +294,8 @@ function u7triSceneSVG(o){
 function u7rectDiagSVG(w,h){
   var W=320,H=235,T=_fit([[0,0],[w,0],[w,h],[0,h]],W,H,42);
   var P00=T([0,0]),P10=T([w,0]),P11=T([w,h]),P01=T([0,h]);
-  var out=u7figLine(P00[0],P00[1],P10[0],P10[1],2)+u7figLine(P10[0],P10[1],P11[0],P11[1],2)+u7figLine(P11[0],P11[1],P01[0],P01[1],2)+u7figLine(P01[0],P01[1],P00[0],P00[1],2);
-  out+=u7figLine(P00[0],P00[1],P11[0],P11[1],1.8);
+  var out=figLine(P00[0],P00[1],P10[0],P10[1],{w:2})+figLine(P10[0],P10[1],P11[0],P11[1],{w:2})+figLine(P11[0],P11[1],P01[0],P01[1],{w:2})+figLine(P01[0],P01[1],P00[0],P00[1],{w:2});
+  out+=figLine(P00[0],P00[1],P11[0],P11[1],{w:1.8});
   out+=_txt((P00[0]+P10[0])/2,P00[1]+16,w+" m",12,false);
   out+=_txt(P00[0]-11,(P00[1]+P01[1])/2,h+" m",12,false,"end");
   var M=[(P00[0]+P11[0])/2,(P00[1]+P11[1])/2],off=_sideOff(P00,P11,P10,14);
@@ -788,4 +785,55 @@ function n6stageFig(counts, item) {
     cx += w + seg;
   });
   return s + '</svg>';
+}
+
+/* clipCurveSVG (Nov 20, 2026): draw fn clipped to the plot window.
+   The curve stops where it leaves the window, the crossing point
+   interpolated (no clamping shelves along the edges). A clipped end
+   of an unrestricted graph carries a small arrowhead: exits through
+   the window edge, and left/right edge ends whose function is still
+   defined just outside the window. An end where the function is
+   undefined beyond (a domain endpoint) gets no arrowhead. A jump
+   across the whole window within one sample step is treated as an
+   asymptote and left open. */
+function clipCurveSVG(fn,X,Y,x0,x1,y0,y1){
+  var N=240,i,x,y,dx=(x1-x0)/N,segs=[],cur=null,px=0,py=0,ps=-1;
+  function st(v){return (typeof v!=="number"||!isFinite(v))?0:(v>y1?2:(v<y0?3:1));}
+  function cx(xa,ya,xb,yb,bnd){var t=(bnd-ya)/(yb-ya);return [xa+(xb-xa)*t,bnd];}
+  function begin(p,clip){cur={pts:[p],sc:clip,ec:false};}
+  function finish(clip){if(cur){cur.ec=clip;if(cur.pts.length>=2)segs.push(cur);cur=null;}}
+  for(i=0;i<=N;i++){
+    x=x0+dx*i;
+    try{y=fn(x);}catch(e){y=NaN;}
+    var s=st(y);
+    if(s===1){
+      if(ps===1&&cur)cur.pts.push([x,y]);
+      else if(ps===2||ps===3){var c1=cx(px,py,x,y,ps===2?y1:y0);begin(c1,true);cur.pts.push([x,y]);}
+      else begin([x,y],false);
+    }else if(s===2||s===3){
+      if(ps===1&&cur){cur.pts.push(cx(px,py,x,y,s===2?y1:y0));finish(true);}
+      else if((ps===2&&s===3)||(ps===3&&s===2)){
+        if(Math.abs(y-py)<=1.5*(y1-y0))segs.push({pts:[cx(px,py,x,y,ps===2?y1:y0),cx(px,py,x,y,s===2?y1:y0)],sc:true,ec:true});
+      }
+    }else if(ps===1)finish(false);
+    px=x;py=y;ps=s;
+  }
+  if(cur){var cont=false;try{var yv=fn(x1+dx);cont=(typeof yv==="number"&&isFinite(yv));}catch(e){}finish(cont?"edge":false);}
+  if(segs.length&&segs[0].sc===false&&segs[0].pts[0][0]===x0){
+    var cont0=false;try{var yv0=fn(x0-dx);cont0=(typeof yv0==="number"&&isFinite(yv0));}catch(e){}
+    if(cont0)segs[0].sc="edge";
+  }
+  function arrow(p,q){ /* arrowhead at pixel point p, pointing away from pixel point q */
+    var ax=p[0]-q[0],ay=p[1]-q[1],mag=Math.sqrt(ax*ax+ay*ay);if(!mag)return "";
+    var ux=ax/mag,uy=ay/mag,bx=p[0]-ux*8,by=p[1]-uy*8,ox=-uy*3.8,oy=ux*3.8;
+    return '<polygon points="'+fmt(p[0],1)+","+fmt(p[1],1)+" "+fmt(bx+ox,1)+","+fmt(by+oy,1)+" "+fmt(bx-ox,1)+","+fmt(by-oy,1)+'" fill="#0f766e"/>';
+  }
+  var out="",k,seg,pp,pa,pb;
+  for(k=0;k<segs.length;k++){seg=segs[k];
+    pp=seg.pts.map(function(q){return [X(q[0]),Y(q[1])];});
+    out+='<polyline points="'+pp.map(function(q){return fmt(q[0],1)+","+fmt(q[1],1);}).join(" ")+'" fill="none" stroke="#0f766e" stroke-width="2.2"/>';
+    if(seg.ec){pa=pp[pp.length-1];pb=pp[pp.length-2];out+=arrow(pa,pb);}
+    if(seg.sc){pa=pp[0];pb=pp[1];out+=arrow(pa,pb);}
+  }
+  return out;
 }

@@ -477,9 +477,9 @@ E("u1-pk-rotate-predict", 1, ["3.21"], 2, "gen", function () {
     for (r = 0; r < hm.length; r++) for (c = 0; c < hm[0].length; c++) if (hm[r][c] > tv) { tv = hm[r][c]; ti = r; tj = c; }
     if (hm.flat().filter(function (v) { return v === tv; }).length !== 1) continue;
     var dirWord = turns === 1 ? "90° clockwise" : (turns === 2 ? "180°" : "90° counterclockwise");
-    var cell = 24, body = u8T(160, 14, "Object before the turn (numbers = cubes)", 11, true);
+    var cell = 24, body = figText(160,14,"Object before the turn (numbers = cubes)",11,true);
     body += u8HM(hm, 124, 30, cell);
-    var fig = u8Svg(320, 112, body, "Height map of a block object before a rotation");
+    var fig = figSVG(320,112,body,"Height map of a block object before a rotation",{fixed:true});
     var q = mcq("The diagram shows a block object as a height map. The whole object is turned " + dirWord + " on the table, seen from above. After the turn, what are the column heights of the front view, read left to right? Each height is the tallest stack in that column.",
       { t: u8ProfStr(newFront), fb: "Correct. Turning the plan and then taking the tallest stack in each new column gives these heights." },
       [
@@ -504,9 +504,9 @@ E("u1-pk-rotated-side-view", 1, ["3.18"], 2, "gen", function(){
   var rot=u8RotHM(hm, turns);
   var prof=u8SideProf(rot), ans=u8SumArr(prof);
   var dirWord=turns===1 ? "90° clockwise" : (turns===2 ? "180°" : "90° counterclockwise");
-  var cell=24, body=u8T(160, 14, "Object before the turn (numbers = cubes)", 11, true);
+  var cell=24, body=figText(160,14,"Object before the turn (numbers = cubes)",11,true);
   body+=u8HM(hm, 124, 30, cell);
-  var fig=u8Svg(320, 112, body, "Height map of a block object before a rotation");
+  var fig=figSVG(320,112,body,"Height map of a block object before a rotation",{fixed:true});
   var q=numq("The diagram shows a block object as a height map: each number tells how many cubes are stacked on that square. The object is turned "+dirWord+" on the table, seen from above, and then the right side view is drawn. How many squares show in that side view?", ans, 0,
     "Turn the map "+dirWord+" first. In the side view, each row of the turned map contributes its tallest stack, giving heights "+u8ProfStr(prof)+": \\[ \\begin{aligned} \\text{squares} &= "+prof.join(" + ")+" \\\\ &= "+fmt(ans)+" \\end{aligned} \\] The answer is <b>"+fmt(ans)+"</b>.",
     {mode:"rotated-side-view", hm:u8Key(hm), turns:turns});
@@ -520,9 +520,9 @@ E("u1-pk-rotate-front", 1, ["3.18"], 2, "gen", function () {
   var rot = u8RotHM(hm, turns);
   var prof = u8FrontProf(rot), ans = u8SumArr(prof);
   var dirWord = turns === 1 ? "90° clockwise" : (turns === 2 ? "180°" : "90° counterclockwise");
-  var cell = 24, body = u8T(160, 14, "Object before the turn (numbers = cubes)", 11, true);
+  var cell = 24, body = figText(160,14,"Object before the turn (numbers = cubes)",11,true);
   body += u8HM(hm, 124, 30, cell);
-  var fig = u8Svg(320, 112, body, "Height map of a block object before a rotation");
+  var fig = figSVG(320,112,body,"Height map of a block object before a rotation",{fixed:true});
   var chain = prof.map(function (v, i) { return (i === 0 ? "" : " &+ ") + fmt(v); }).join("");
   var q = numq("The diagram shows a block object as a height map: each number tells how many cubes are stacked on that square. The object is turned " + dirWord + " on the table, seen from above, and then the front view is drawn. How many squares show in that front view? Count each visible square in every column.",
     ans, 0,
@@ -540,29 +540,29 @@ E("u1-pk-scale-draw", 1, ["3.18"], 1, "gen", function () {
     var w = ri(3, 9), h = ri(2, 7), askW = Math.random() < 0.5;
     var side = askW ? w : h, ans = Math.round(side * k * 100) / 100;
     var u = Math.min(24, 220 / w, 110 / h), x0 = 60, y0 = 40;
-    var body = u7Poly([[x0, y0], [x0 + w * u, y0], [x0 + w * u, y0 + h * u], [x0, y0 + h * u]], FIG_SHADE);
-    body += u7T(x0 + w * u / 2, y0 - 14, fmt(w) + " cm", 13, false);
-    body += u7T(x0 + w * u + 26, y0 + h * u / 2, fmt(h) + " cm", 13, false);
-    body += u7T(x0 + w * u / 2, y0 + h * u + 20, "Original", 13, true);
+    var body = figPoly([[x0, y0], [x0 + w * u, y0], [x0 + w * u, y0 + h * u], [x0, y0 + h * u]],{fill:FIG_SHADE});
+    body += figText(x0 + w * u / 2,y0 - 14,fmt(w) + " cm",13,false);
+    body += figText(x0 + w * u + 26,y0 + h * u / 2,fmt(h) + " cm",13,false);
+    body += figText(x0 + w * u / 2,y0 + h * u + 20,"Original",13,true);
     var q = numq("The diagram shows a rectangle. It is redrawn as a " + word + " with scale factor " + fmt(k) + ". How long is the side of the image that matches the " + fmt(side) + " cm side, in centimetres?",
       ans, 0.01,
       "Multiply the original side by the scale factor: \\[ \\begin{aligned} \\text{image side} &= " + fmt(side) + " \\times " + fmt(k) + " \\\\ &= " + fmt(ans) + " \\end{aligned} \\] So the matching side of the image is <b>" + fmt(ans) + " cm</b>.",
       { mode: "draw-rect", w: w, h: h, k: k, side: side });
-    q.figure = u7Svg(340, 200, body, "Rectangle with labelled sides");
+    q.figure = figSVG(340,200,body,"Rectangle with labelled sides",{fixed:true});
     return q;
   }
   var a = ri(3, 10), b = ri(3, 10), askA = Math.random() < 0.5;
   var side2 = askA ? a : b, ans2 = Math.round(side2 * k * 100) / 100;
   var u2 = Math.min(24, 220 / a, 120 / b), x1 = 60, y1 = 160;
-  var body2 = u7Poly([[x1, y1], [x1 + a * u2, y1], [x1, y1 - b * u2]], FIG_SHADE);
-  body2 += u7T(x1 + a * u2 / 2, y1 + 18, fmt(a) + " cm", 13, false);
-  body2 += u7T(x1 - 26, y1 - b * u2 / 2, fmt(b) + " cm", 13, false);
-  body2 += u7T(x1 + a * u2 / 2, y1 - b * u2 - 16, "Original", 13, true);
+  var body2 = figPoly([[x1, y1], [x1 + a * u2, y1], [x1, y1 - b * u2]],{fill:FIG_SHADE});
+  body2 += figText(x1 + a * u2 / 2,y1 + 18,fmt(a) + " cm",13,false);
+  body2 += figText(x1 - 26,y1 - b * u2 / 2,fmt(b) + " cm",13,false);
+  body2 += figText(x1 + a * u2 / 2,y1 - b * u2 - 16,"Original",13,true);
   var q2 = numq("The diagram shows a right triangle. It is redrawn as a " + word + " with scale factor " + fmt(k) + ". How long is the side of the image that matches the " + fmt(side2) + " cm side, in centimetres?",
     ans2, 0.01,
     "Multiply the original side by the scale factor: \\[ \\begin{aligned} \\text{image side} &= " + fmt(side2) + " \\times " + fmt(k) + " \\\\ &= " + fmt(ans2) + " \\end{aligned} \\] So the matching side of the image is <b>" + fmt(ans2) + " cm</b>.",
     { mode: "draw-tri", a: a, b: b, k: k, side: side2 });
-  q2.figure = u7Svg(340, 200, body2, "Right triangle with labelled sides");
+  q2.figure = figSVG(340,200,body2,"Right triangle with labelled sides",{fixed:true});
   return q2;
 }, ["The image side is the original side multiplied by the scale factor.", "Find the given side in the diagram, then multiply it by the scale factor."]);
 

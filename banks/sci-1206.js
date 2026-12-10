@@ -67,9 +67,6 @@ function s6numDist(key, cands, suffix) {
 }
 
 var S6_INK = "#17352a", S6_ACC = "#2e7d4f", S6_ALT = "#b3541e", S6_GRID = "#c8d8ce", S6_BLUE = "#2456a6", S6_RED = "#c0392b";
-function s6txt(x, y, s, size, bold, anchor, fill) {
-  return '<text x="' + s6f1(x) + '" y="' + s6f1(y) + '" font-size="' + (size || 12.5) + '" fill="' + (fill || S6_INK) + '" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="' + (anchor || "middle") + '" dominant-baseline="central"' + (bold ? ' font-weight="bold"' : "") + ">" + s + "</text>";
-}
 
 /* Generic line graph: cfg {xMax, yMax, xStep, yStep, xLab, yLab,
    lines: [{pts:[[x,y],...]} or {fn:fn, n:samples}], each with col and
@@ -83,22 +80,22 @@ function s6GraphSVG(cfg) {
   var out = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="430" height="300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Generated graph">';
   for (var gx = 0; gx <= cfg.xMax + 1e-9; gx += cfg.xStep) {
     out += '<line x1="' + s6f1(X(gx)) + '" y1="' + T + '" x2="' + s6f1(X(gx)) + '" y2="' + (T + ih) + '" stroke="' + S6_GRID + '" stroke-width="1"/>';
-    out += s6txt(X(gx), T + ih + 14, String(Math.round(gx * 100) / 100), 11, false);
+    out += figText(X(gx),T + ih + 14,String(Math.round(gx * 100) / 100),11,false);
   }
   for (var gy = 0; gy <= cfg.yMax + 1e-9; gy += cfg.yStep) {
     out += '<line x1="' + L + '" y1="' + s6f1(Y(gy)) + '" x2="' + (L + iw) + '" y2="' + s6f1(Y(gy)) + '" stroke="' + S6_GRID + '" stroke-width="1"/>';
-    out += s6txt(L - 7, Y(gy), String(Math.round(gy * 100) / 100), 11, false, "end");
+    out += figText(L - 7,Y(gy),String(Math.round(gy * 100) / 100),11,false,"end");
   }
   out += '<line x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + (T + ih) + '" stroke="' + S6_INK + '" stroke-width="1.8"/>';
   out += '<line x1="' + L + '" y1="' + (T + ih) + '" x2="' + (L + iw) + '" y2="' + (T + ih) + '" stroke="' + S6_INK + '" stroke-width="1.8"/>';
-  out += s6txt(L + iw / 2, H - 4, cfg.xLab, 12.5, true);
+  out += figText(L + iw / 2,H - 4,cfg.xLab,12.5,true);
   out += '<text x="15" y="' + (T + ih / 2) + '" font-size="12.5" font-weight="bold" fill="' + S6_INK + '" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 15 ' + (T + ih / 2) + ')">' + cfg.yLab + "</text>";
   (cfg.lines || []).forEach(function (ln) {
     var pts = ln.pts;
     if (ln.fn) { pts = []; for (var i = 0; i <= (ln.n || 40); i++) { var x = cfg.xMax * i / (ln.n || 40); pts.push([x, ln.fn(x)]); } }
     var d = pts.map(function (p, i) { return (i ? "L" : "M") + s6f1(X(p[0])) + "," + s6f1(Y(p[1])); }).join(" ");
     out += '<path d="' + d + '" fill="none" stroke="' + (ln.col || S6_ACC) + '" stroke-width="2.4"' + (ln.dash ? ' stroke-dasharray="6 4"' : "") + "/>";
-    if (ln.label) { var lp = ln.labelPt || pts[pts.length - 1]; out += s6txt(X(lp[0]) - 4, Y(lp[1]) - 10, ln.label, 13, true, "end", ln.col || S6_ACC); }
+    if (ln.label) { var lp = ln.labelPt || pts[pts.length - 1]; out += figText(X(lp[0]) - 4,Y(lp[1]) - 10,ln.label,13,true,"end",{fill:ln.col || S6_ACC}); }
   });
   (cfg.dots || []).forEach(function (p) {
     out += '<circle cx="' + s6f1(X(p[0])) + '" cy="' + s6f1(Y(p[1])) + '" r="3.6" fill="' + S6_INK + '"/>';
@@ -139,7 +136,7 @@ function s6WindBeltSVG(mode) {
   out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#f4f8fb" stroke="' + S6_INK + '" stroke-width="1.8"/>';
   [60, 30, 0, -30, -60].forEach(function (lat) {
     out += '<line x1="' + (cx - Math.sqrt(r * r - Math.pow(r * Math.sin(lat * Math.PI / 180), 2))) + '" y1="' + s6f1(latY(lat)) + '" x2="' + (cx + Math.sqrt(r * r - Math.pow(r * Math.sin(lat * Math.PI / 180), 2))) + '" y2="' + s6f1(latY(lat)) + '" stroke="#9db8a8" stroke-width="1.1"' + (lat === 0 ? ' stroke-dasharray="5 3"' : "") + "/>";
-    out += s6txt(cx + r + 16, latY(lat), Math.abs(lat) + "°" + (lat > 0 ? "N" : (lat < 0 ? "S" : "")), 11, false, "start");
+    out += figText(cx + r + 16,latY(lat),Math.abs(lat) + "°" + (lat > 0 ? "N" : (lat < 0 ? "S" : "")),11,false,"start");
   });
   function arrow(x, y, dx, dy, col) {
     var len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len;
@@ -160,12 +157,12 @@ function s6WindBeltSVG(mode) {
     var y = latY(b.mid);
     out += arrow(cx + 18, y, b.dx, b.dy, b.col);
     out += arrow(cx - 62, y, b.dx, b.dy, b.col);
-    if (mode === "zones") out += s6txt(38, y, "ABCDEF"[i], 16, true);
+    if (mode === "zones") out += figText(38,y,"ABCDEF"[i],16,true);
   });
   if (mode === "calm") {
-    out += s6txt(38, latY(0), "X", 16, true);
-    out += s6txt(38, latY(30), "Y", 16, true);
-    out += s6txt(38, latY(-30), "Z", 16, true);
+    out += figText(38,latY(0),"X",16,true);
+    out += figText(38,latY(30),"Y",16,true);
+    out += figText(38,latY(-30),"Z",16,true);
   }
   return out + "</svg>";
 }
@@ -179,13 +176,13 @@ function s6WindBeltSVG(mode) {
 function s6CycleSVG() {
   var out = '<svg viewBox="0 0 470 300" width="470" height="300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Carbon cycle diagram with numbered processes">';
   function box(x, y, w, label) {
-    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="34" rx="7" fill="#eef6f0" stroke="' + S6_INK + '" stroke-width="1.6"/>' + s6txt(x + w / 2, y + 17, label, 12.5, true);
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="34" rx="7" fill="#eef6f0" stroke="' + S6_INK + '" stroke-width="1.6"/>' + figText(x + w / 2,y + 17,label,12.5,true);
   }
   function arr(x1, y1, x2, y2, n, lx, ly) {
     var a = Math.atan2(y2 - y1, x2 - x1), s = "";
     s += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + S6_ACC + '" stroke-width="2.2"/>';
     s += '<polygon points="' + x2 + ',' + y2 + ' ' + (x2 + 10 * Math.cos(a + 2.7)) + ',' + (y2 + 10 * Math.sin(a + 2.7)) + ' ' + (x2 + 10 * Math.cos(a - 2.7)) + ',' + (y2 + 10 * Math.sin(a - 2.7)) + '" fill="' + S6_ACC + '"/>';
-    s += '<circle cx="' + lx + '" cy="' + ly + '" r="10" fill="#fff" stroke="' + S6_INK + '" stroke-width="1.4"/>' + s6txt(lx, ly, String(n), 12, true);
+    s += '<circle cx="' + lx + '" cy="' + ly + '" r="10" fill="#fff" stroke="' + S6_INK + '" stroke-width="1.4"/>' + figText(lx,ly,String(n),12,true);
     return s;
   }
   out += box(165, 12, 140, "Atmosphere (CO2)");
@@ -354,20 +351,20 @@ function s6PathLineSVG(legs) {
   legs.forEach(function (l, i) {
     var y = 30 + i * 34, col = cols[i % 3];
     out += s6Arr(X(pos[i]), y, X(pos[i + 1]), y, col);
-    out += s6txt((X(pos[i]) + X(pos[i + 1])) / 2, y - 12, l.label, 12, true, "middle", col);
+    out += figText((X(pos[i]) + X(pos[i + 1])) / 2,y - 12,l.label,12,true,"middle",{fill:col});
   });
   out += '<line x1="24" y1="' + base + '" x2="336" y2="' + base + '" stroke="' + S6_INK + '" stroke-width="1.6"/>';
   var sx = X(0), fx = X(pos[pos.length - 1]);
   if (Math.abs(fx - sx) < 10) {
     out += '<circle cx="' + s6f1(sx - 3.5) + '" cy="' + base + '" r="4.2" fill="' + S6_INK + '"/>';
     out += '<circle cx="' + s6f1(fx + 3.5) + '" cy="' + base + '" r="4.2" fill="' + S6_ALT + '"/>';
-    out += s6txt(sx - 6, base + 17, "Start", 12, true, "end");
-    out += s6txt(fx + 6, base + 17, "Finish", 12, true, "start");
+    out += figText(sx - 6,base + 17,"Start",12,true,"end");
+    out += figText(fx + 6,base + 17,"Finish",12,true,"start");
   } else {
     out += '<circle cx="' + s6f1(sx) + '" cy="' + base + '" r="4.2" fill="' + S6_INK + '"/>';
     out += '<circle cx="' + s6f1(fx) + '" cy="' + base + '" r="4.2" fill="' + S6_ALT + '"/>';
-    out += s6txt(sx, base + 17, "Start", 12, true);
-    out += s6txt(fx, base + 17, "Finish", 12, true);
+    out += figText(sx,base + 17,"Start",12,true);
+    out += figText(fx,base + 17,"Finish",12,true);
   }
   return out + "</svg>";
 }
@@ -381,12 +378,12 @@ function s6PathPerpSVG(aLen, bLen, aLab, bLab) {
   out += '<line x1="' + sx + '" y1="' + sy + '" x2="' + s6f1(fx) + '" y2="' + s6f1(ty) + '" stroke="' + S6_ALT + '" stroke-width="2" stroke-dasharray="6 4"/>';
   out += s6Arr(sx, sy, sx, ty, S6_INK);
   out += s6Arr(sx, ty, fx, ty, S6_ACC);
-  out += s6txt(sx - 9, (sy + ty) / 2, aLab, 12, true, "end");
-  out += s6txt((sx + fx) / 2, ty - 12, bLab, 12, true, "middle", S6_ACC);
+  out += figText(sx - 9,(sy + ty) / 2,aLab,12,true,"end");
+  out += figText((sx + fx) / 2,ty - 12,bLab,12,true,"middle",{fill:S6_ACC});
   out += '<circle cx="' + sx + '" cy="' + sy + '" r="4.2" fill="' + S6_INK + '"/>';
   out += '<circle cx="' + s6f1(fx) + '" cy="' + s6f1(ty) + '" r="4.2" fill="' + S6_ALT + '"/>';
-  out += s6txt(sx, sy + 17, "Start", 12, true);
-  out += s6txt(fx, ty - 14, "Finish", 12, true);
+  out += figText(sx,sy + 17,"Start",12,true);
+  out += figText(fx,ty - 14,"Finish",12,true);
   return out + "</svg>";
 }
 /* Four small position-time panels in a 2 by 2 grid, lettered A to D.
@@ -405,9 +402,9 @@ function s6StoryPanelsSVG(panels) {
     out += '<line x1="' + ox + '" y1="' + oy + '" x2="' + ox + '" y2="' + (oy + 100) + '" stroke="' + S6_INK + '" stroke-width="1.5"/>';
     var d = p.pts.map(function (pt, j) { return (j ? "L" : "M") + s6f1(X(pt[0])) + "," + s6f1(Y(pt[1])); }).join(" ");
     out += '<path d="' + d + '" fill="none" stroke="' + S6_INK + '" stroke-width="2.4"/>';
-    out += s6txt(ox - 16, oy + 10, "ABCD"[i], 15, true);
+    out += figText(ox - 16,oy + 10,"ABCD"[i],15,true);
   });
-  out += s6txt(184, 292, "time (s)", 12.5, true);
+  out += figText(184,292,"time (s)",12.5,true);
   return out + "</svg>";
 }
 
@@ -2351,7 +2348,6 @@ var S6M_HIGH = {
   ]
 };
 function s6mf1(x){return Math.round(x*10)/10;}
-function s6mtxt(x,y,s,size,bold,anchor,fill){return '<text x="'+s6mf1(x)+'" y="'+s6mf1(y)+'" font-size="'+(size||13)+'" fill="'+(fill||S6M_INK)+'" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="'+(anchor||"middle")+'" dominant-baseline="central"'+(bold?' font-weight="bold"':"")+'>'+s+'</text>';}
 function s6mpcode(p){var t=Math.round(p*10)%1000;return ("00"+t).slice(-3);}
 function s6mpdecode(c){var n=parseInt(c,10);return (n<500?1000+n/10:900+n/10);}
 function s6mcompass(deg){return S6M_COMPASS[Math.round(((deg%360)+360)%360/45)%8];}
@@ -2399,8 +2395,8 @@ function s6misobars(cx,cy,spacing,p0,letter,col){
     out+='<ellipse cx="'+s6mf1(cx)+'" cy="'+s6mf1(cy)+'" rx="'+s6mf1(spacing*k*1.55)+'" ry="'+s6mf1(spacing*k*1.12)+'" fill="none" stroke="'+S6M_ISO+'" stroke-width="1.3"/>';
   }
   out+='<circle cx="'+s6mf1(cx)+'" cy="'+s6mf1(cy)+'" r="3.2" fill="'+col+'"/>';
-  out+=s6mtxt(cx,cy-16,letter,21,true,"middle",col);
-  out+=s6mtxt(cx,cy+30,String(Math.round(p0)),12,false,"middle",col);
+  out+=figText(cx,cy-16,letter,21,true,"middle",{fill:col});
+  out+=figText(cx,cy+30,String(Math.round(p0)),12,false,"middle",{fill:col});
   return out;
 }
 function s6mstationSVG(t){
@@ -2410,10 +2406,10 @@ function s6mstationSVG(t){
   if(d.fill>=4) out+='<circle cx="'+s6mf1(t.x)+'" cy="'+s6mf1(t.y)+'" r="6.2" fill="'+S6M_INK+'"/>';
   else if(d.fill===3) out+='<path d="M'+s6mf1(t.x)+','+s6mf1(t.y-6.2)+' A 6.2 6.2 0 0 1 '+s6mf1(t.x)+','+s6mf1(t.y+6.2)+' Z" fill="'+S6M_INK+'"/>';
   else if(d.fill===1) out+='<path d="M'+s6mf1(t.x)+','+s6mf1(t.y-6.2)+' A 6.2 6.2 0 0 1 '+s6mf1(t.x)+','+s6mf1(t.y+6.2)+' L'+s6mf1(t.x)+','+s6mf1(t.y)+' Z" fill="'+S6M_INK+'" opacity="0.55"/>';
-  out+=s6mtxt(t.x-16, t.y-13, String(d.T), 13, true, "middle");
-  out+=s6mtxt(t.x-16, t.y+15, String(d.Td), 13, false, "middle");
-  out+=s6mtxt(t.x+19, t.y-13, s6mpcode(d.P), 12, false, "middle");
-  out+=s6mtxt(t.x+(t.name==="Deer Lake"?-4:0), t.y+(t.name==="Deer Lake"?-30:29), t.name, t.name.length>14?10:11.5, true, "middle");
+  out+=figText(t.x-16,t.y-13,String(d.T),13,true,"middle");
+  out+=figText(t.x-16,t.y+15,String(d.Td),13,false,"middle");
+  out+=figText(t.x+19,t.y-13,s6mpcode(d.P),12,false,"middle");
+  out+=figText(t.x+(t.name==="Deer Lake"?-4:0),t.y+(t.name==="Deer Lake"?-30:29),t.name,(t.name.length>14?10:11.5)||13,true,"middle");
   return out;
 }
 function s6mfrontPts(cx,cy,dir,len,bend){
@@ -2485,19 +2481,19 @@ function s6mMapSVG(sc, showNames){
   out+='<rect x="1" y="1" width="'+(sc.W-2)+'" height="'+(sc.H-2)+'" fill="#eef4f9" stroke="'+S6M_ISO+'" stroke-width="1.5"/>';
   S6M_PATHS.forEach(function(d){ out+='<path d="'+d+'" fill="'+S6M_LAND+'" stroke="'+S6M_INK+'" stroke-width="1.6"/>'; });
   if(sc.view==="labrador"){
-    out+=s6mtxt(396,169,"LABRADOR SEA",12,false,"middle",S6M_ISO);
-    out+=s6mtxt(446,24,"N",13,true,"middle",S6M_INK);
+    out+=figText(396,169,"LABRADOR SEA",12,false,"middle",{fill:S6M_ISO});
+    out+=figText(446,24,"N",13,true,"middle",{fill:S6M_INK});
     out+='<polygon points="446,32 441,46 451,46" fill="'+S6M_INK+'"/>';
   } else if(sc.view==="island"){
-    out+=s6mtxt(512,459,"ATLANTIC OCEAN",12,false,"middle",S6M_ISO);
-    out+=s6mtxt(118,729,"Gulf of St. Lawrence",10.5,false,"middle",S6M_ISO);
-    out+=s6mtxt(540,334,"N",13,true,"middle",S6M_INK);
+    out+=figText(512,459,"ATLANTIC OCEAN",12,false,"middle",{fill:S6M_ISO});
+    out+=figText(118,729,"Gulf of St. Lawrence",10.5,false,"middle",{fill:S6M_ISO});
+    out+=figText(540,334,"N",13,true,"middle",{fill:S6M_INK});
     out+='<polygon points="540,342 535,356 545,356" fill="'+S6M_INK+'"/>';
   } else {
-    out+=s6mtxt(512,459,"ATLANTIC OCEAN",12,false,"middle",S6M_ISO);
-    out+=s6mtxt(396,169,"LABRADOR SEA",12,false,"middle",S6M_ISO);
-    out+=s6mtxt(118,729,"Gulf of St. Lawrence",10.5,false,"middle",S6M_ISO);
-    out+=s6mtxt(540,24,"N",13,true,"middle",S6M_INK);
+    out+=figText(512,459,"ATLANTIC OCEAN",12,false,"middle",{fill:S6M_ISO});
+    out+=figText(396,169,"LABRADOR SEA",12,false,"middle",{fill:S6M_ISO});
+    out+=figText(118,729,"Gulf of St. Lawrence",10.5,false,"middle",{fill:S6M_ISO});
+    out+=figText(540,24,"N",13,true,"middle",{fill:S6M_INK});
     out+='<polygon points="540,32 535,46 545,46" fill="'+S6M_INK+'"/>';
   }
   if(sc.low){
@@ -3681,14 +3677,14 @@ E("sci-u2-catalyst-curve", 2, ["SC10.8.6"], 2, "gen", function () {
   var s = '<svg viewBox="0 0 ' + w + ' ' + h + '" width="380" role="img" aria-label="Energy diagram with and without catalyst">';
   s += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x1 + '" y2="' + y0 + '" stroke="#888"/>';
   s += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x0 + '" y2="' + y1 + '" stroke="#888"/>';
-  s += s6txt(X(0.99), y0 + 16, "reaction progress", 11, false, "end");
-  s += s6txt(x0 - 6, Y(98), "energy", 11, false, "end");
+  s += figText(X(0.99),y0 + 16,"reaction progress",11,false,"end");
+  s += figText(x0 - 6,Y(98),"energy",11,false,"end");
   s += '<path d="M ' + X(0.02) + ' ' + Y(38) + ' C ' + X(0.25) + ' ' + Y(38) + ', ' + X(0.33) + ' ' + Y(88) + ', ' + X(0.5) + ' ' + Y(90) + ' C ' + X(0.68) + ' ' + Y(92) + ', ' + X(0.75) + ' ' + Y(60) + ', ' + X(0.97) + ' ' + Y(58) + '" fill="none" stroke="' + S6_INK + '" stroke-width="2.4"/>';
   s += '<path d="M ' + X(0.02) + ' ' + Y(38) + ' C ' + X(0.25) + ' ' + Y(38) + ', ' + X(0.35) + ' ' + Y(62) + ', ' + X(0.5) + ' ' + Y(64) + ' C ' + X(0.66) + ' ' + Y(66) + ', ' + X(0.75) + ' ' + Y(60) + ', ' + X(0.97) + ' ' + Y(58) + '" fill="none" stroke="' + S6_ACC + '" stroke-width="2.4" stroke-dasharray="6 4"/>';
-  s += s6txt(X(0.30), Y(95), "without catalyst", 11);
-  s += s6txt(X(0.30), Y(48), "with catalyst (dashed)", 11, false, "middle", S6_ACC);
-  s += s6txt(X(0.06), Y(30), "reactants", 11);
-  s += s6txt(X(0.82), Y(70), "products", 11);
+  s += figText(X(0.30),Y(95),"without catalyst",11);
+  s += figText(X(0.30),Y(48),"with catalyst (dashed)",11,false,"middle",{fill:S6_ACC});
+  s += figText(X(0.06),Y(30),"reactants",11);
+  s += figText(X(0.82),Y(70),"products",11);
   s += "</svg>";
   var mode = s6pick(["barrier", "energy"]);
   var q;
@@ -5065,10 +5061,10 @@ E("sci-u3-scale", 3, ["SC10.8.8"], 2, "gen", function () {
   s += '<line x1="60" y1="190" x2="' + (60 + cmA * 22) + '" y2="190" stroke="' + S6_INK + '" stroke-width="2.5"/>';
   s += '<line x1="' + (60 + cmA * 22) + '" y1="190" x2="' + (60 + cmA * 22) + '" y2="' + (190 - cmB * 22) + '" stroke="' + S6_INK + '" stroke-width="2.5"/>';
   s += '<line x1="60" y1="190" x2="' + (60 + cmA * 22) + '" y2="' + (190 - cmB * 22) + '" stroke="' + S6_ALT + '" stroke-width="2.5" stroke-dasharray="6 4"/>';
-  s += s6txt(60, 206, "start", 11);
-  s += s6txt(60 + cmA * 11, 206, cmA + " cm", 11);
-  s += s6txt(66 + cmA * 22, 195 - cmB * 11, cmB + " cm", 11);
-  s += s6txt(60 + cmA * 11, 178 - cmB * 11, "displacement", 11, false, "middle", S6_ALT);
+  s += figText(60,206,"start",11);
+  s += figText(60 + cmA * 11,206,cmA + " cm",11);
+  s += figText(66 + cmA * 22,195 - cmB * 11,cmB + " cm",11);
+  s += figText(60 + cmA * 11,178 - cmB * 11,"displacement",11,false,"middle",{fill:S6_ALT});
   s += "</svg>";
   var disp = cmC * scaleM, dist = (cmA + cmB) * scaleM;
   var q = mcq("A scale diagram of a walk uses the scale 1 cm represents " + scaleM + " m. The drawn path goes " + cmA + " cm east, then " + cmB + " cm north (dashed line = displacement). The walker's actual displacement is",
@@ -5743,7 +5739,7 @@ E("sci-u4-bioaccum-concepts", 4, ["SC10.10.5"], 2, "var", varset([
 
 function s6WebSVG() {
   function box(x, y, label, fill) {
-    return '<rect x="' + x + '" y="' + y + '" width="98" height="24" rx="5" fill="' + (fill || "#eef4ef") + '" stroke="' + S6_INK + '"/>' + s6txt(x + 49, y + 16, label, 11);
+    return '<rect x="' + x + '" y="' + y + '" width="98" height="24" rx="5" fill="' + (fill || "#eef4ef") + '" stroke="' + S6_INK + '"/>' + figText(x + 49,y + 16,label,11);
   }
   function arrow(x1, y1, x2, y2) {
     return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + S6_ALT + '" stroke-width="2" marker-end="url(#ah)"/>';
@@ -5761,7 +5757,7 @@ function s6WebSVG() {
   s += arrow(79, 210, 79, 166); s += arrow(214, 210, 214, 166); s += arrow(349, 210, 349, 166);
   s += arrow(79, 140, 79, 96); s += arrow(230, 140, 255, 96); s += arrow(349, 140, 362, 96);
   s += arrow(60, 70, 190, 34); s += arrow(190, 140, 120, 96); s += arrow(224, 70, 240, 34);
-  s += s6txt(8, 18, "Arrows point from food to eater", 10, false, "start", "#666");
+  s += figText(8,18,"Arrows point from food to eater",10,false,"start",{fill:"#666"});
   s += "</svg>";
   return s;
 }

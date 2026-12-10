@@ -29,9 +29,6 @@
 function u8P(deg) { var a = deg * Math.PI / 180; return [Math.cos(a), Math.sin(a)]; }
 function u8Rot(p, deg) { var a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return [p[0] * c - p[1] * s, p[0] * s + p[1] * c]; }
 function u8Dir(from, to) { return Math.atan2(to[1] - from[1], to[0] - from[0]) * 180 / Math.PI; }
-function u8Txt(x, y, str, size) {
-  return '<text x="' + fmt(x, 1) + '" y="' + fmt(y, 1) + '" font-size="' + (size || 13) + '" fill="' + FIG_INK + '" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="middle" dominant-baseline="central">' + str + '</text>'; /* FMT-GEOM */
-}
 /* Reusable circle figure. spec.pts maps names to math coords (centre O is [0,0],
    points on the circle have length 1). Options: segs [[a,b],...], tangentAt name
    (line perpendicular to the radius there), tangentSeg {at,to,beyond,back},
@@ -95,7 +92,7 @@ function u8Fig(spec) {
     out += '<path d="M ' + fmt(p1[0], 1) + ' ' + fmt(p1[1], 1) + ' A ' + fmt(r, 1) + ' ' + fmt(r, 1) + ' 0 ' + (d > 180 ? 1 : 0) + ' 0 ' + fmt(p2[0], 1) + ' ' + fmt(p2[1], 1) + '" fill="none" stroke="' + FIG_ACC + '" stroke-width="2"/>'; /* FMT-GEOM */
     if (an.label) {
       var mid = an.a1 + d / 2, lp = [V[0] + an.lr * sc * scrDir(mid)[0], V[1] + an.lr * sc * scrDir(mid)[1]];
-      out += u8Txt(lp[0], lp[1], an.label, 13);
+      out += figText(lp[0],lp[1],an.label,13);
     }
   });
   (spec.sideLabs || []).forEach(function (sl) {
@@ -103,7 +100,7 @@ function u8Fig(spec) {
     var dx = B[0] - A[0], dy = B[1] - A[1], L = Math.sqrt(dx * dx + dy * dy) || 1;
     var nx = -dy / L, ny = dx / L, off = sl.off || 15;
     if (nx * (Mx - Oc[0]) + ny * (My - Oc[1]) < 0) { nx = -nx; ny = -ny; }
-    out += u8Txt(Mx + nx * off, My + ny * off, sl.text, 12);
+    out += figText(Mx + nx * off,My + ny * off,sl.text,12);
   });
   Object.keys(pts).forEach(function (k) {
     var P = S(pts[k]);
@@ -113,7 +110,7 @@ function u8Fig(spec) {
     else if (k === 'O') off = [13, 13];
     else if (k === 'M') { var d = [pts.M[0] - 0, pts.M[1] - 0], dl = Math.sqrt(d[0] * d[0] + d[1] * d[1]) || 1; off = [-d[1] / dl * 15, d[0] / dl * 15]; if (off[0] > 0) { off[0] = -off[0]; off[1] = -off[1]; } }
     else { var q = pts[k], ql = Math.sqrt(q[0] * q[0] + q[1] * q[1]) || 1; off = [q[0] / ql * 16, -q[1] / ql * 16]; }
-    out += u8Txt(P[0] + off[0], P[1] + off[1], k, 13);
+    out += figText(P[0] + off[0],P[1] + off[1],k,13);
   });
   return out + '</svg>';
 }

@@ -61,9 +61,6 @@ function s6numDist(key, cands, suffix) {
 }
 
 var S6_INK = "#17352a", S6_ACC = "#2e7d4f", S6_ALT = "#b3541e", S6_GRID = "#c8d8ce", S6_BLUE = "#2456a6", S6_RED = "#c0392b";
-function s6txt(x, y, s, size, bold, anchor, fill) {
-  return '<text x="' + s6f1(x) + '" y="' + s6f1(y) + '" font-size="' + (size || 12.5) + '" fill="' + (fill || S6_INK) + '" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="' + (anchor || "middle") + '" dominant-baseline="central"' + (bold ? ' font-weight="bold"' : "") + ">" + s + "</text>";
-}
 
 /* Generic line graph: cfg {xMax, yMax, xStep, yStep, xLab, yLab,
    lines: [{pts:[[x,y],...]} or {fn:fn, n:samples}], each with col and
@@ -77,22 +74,22 @@ function s6GraphSVG(cfg) {
   var out = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="430" height="300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Generated graph">';
   for (var gx = 0; gx <= cfg.xMax + 1e-9; gx += cfg.xStep) {
     out += '<line x1="' + s6f1(X(gx)) + '" y1="' + T + '" x2="' + s6f1(X(gx)) + '" y2="' + (T + ih) + '" stroke="' + S6_GRID + '" stroke-width="1"/>';
-    out += s6txt(X(gx), T + ih + 14, String(Math.round(gx * 100) / 100), 11, false);
+    out += figText(X(gx),T + ih + 14,String(Math.round(gx * 100) / 100),11,false);
   }
   for (var gy = 0; gy <= cfg.yMax + 1e-9; gy += cfg.yStep) {
     out += '<line x1="' + L + '" y1="' + s6f1(Y(gy)) + '" x2="' + (L + iw) + '" y2="' + s6f1(Y(gy)) + '" stroke="' + S6_GRID + '" stroke-width="1"/>';
-    out += s6txt(L - 7, Y(gy), String(Math.round(gy * 100) / 100), 11, false, "end");
+    out += figText(L - 7,Y(gy),String(Math.round(gy * 100) / 100),11,false,"end");
   }
   out += '<line x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + (T + ih) + '" stroke="' + S6_INK + '" stroke-width="1.8"/>';
   out += '<line x1="' + L + '" y1="' + (T + ih) + '" x2="' + (L + iw) + '" y2="' + (T + ih) + '" stroke="' + S6_INK + '" stroke-width="1.8"/>';
-  out += s6txt(L + iw / 2, H - 4, cfg.xLab, 12.5, true);
+  out += figText(L + iw / 2,H - 4,cfg.xLab,12.5,true);
   out += '<text x="15" y="' + (T + ih / 2) + '" font-size="12.5" font-weight="bold" fill="' + S6_INK + '" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 15 ' + (T + ih / 2) + ')">' + cfg.yLab + "</text>";
   (cfg.lines || []).forEach(function (ln) {
     var pts = ln.pts;
     if (ln.fn) { pts = []; for (var i = 0; i <= (ln.n || 40); i++) { var x = cfg.xMax * i / (ln.n || 40); pts.push([x, ln.fn(x)]); } }
     var d = pts.map(function (p, i) { return (i ? "L" : "M") + s6f1(X(p[0])) + "," + s6f1(Y(p[1])); }).join(" ");
     out += '<path d="' + d + '" fill="none" stroke="' + (ln.col || S6_ACC) + '" stroke-width="2.4"' + (ln.dash ? ' stroke-dasharray="6 4"' : "") + "/>";
-    if (ln.label) { var lp = ln.labelPt || pts[pts.length - 1]; out += s6txt(X(lp[0]) - 4, Y(lp[1]) - 10, ln.label, 13, true, "end", ln.col || S6_ACC); }
+    if (ln.label) { var lp = ln.labelPt || pts[pts.length - 1]; out += figText(X(lp[0]) - 4,Y(lp[1]) - 10,ln.label,13,true,"end",{fill:ln.col || S6_ACC}); }
   });
   (cfg.dots || []).forEach(function (p) {
     out += '<circle cx="' + s6f1(X(p[0])) + '" cy="' + s6f1(Y(p[1])) + '" r="3.6" fill="' + S6_INK + '"/>';
@@ -133,7 +130,7 @@ function s6WindBeltSVG(mode) {
   out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#f4f8fb" stroke="' + S6_INK + '" stroke-width="1.8"/>';
   [60, 30, 0, -30, -60].forEach(function (lat) {
     out += '<line x1="' + (cx - Math.sqrt(r * r - Math.pow(r * Math.sin(lat * Math.PI / 180), 2))) + '" y1="' + s6f1(latY(lat)) + '" x2="' + (cx + Math.sqrt(r * r - Math.pow(r * Math.sin(lat * Math.PI / 180), 2))) + '" y2="' + s6f1(latY(lat)) + '" stroke="#9db8a8" stroke-width="1.1"' + (lat === 0 ? ' stroke-dasharray="5 3"' : "") + "/>";
-    out += s6txt(cx + r + 16, latY(lat), Math.abs(lat) + "°" + (lat > 0 ? "N" : (lat < 0 ? "S" : "")), 11, false, "start");
+    out += figText(cx + r + 16,latY(lat),Math.abs(lat) + "°" + (lat > 0 ? "N" : (lat < 0 ? "S" : "")),11,false,"start");
   });
   function arrow(x, y, dx, dy, col) {
     var len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len;
@@ -154,12 +151,12 @@ function s6WindBeltSVG(mode) {
     var y = latY(b.mid);
     out += arrow(cx + 18, y, b.dx, b.dy, b.col);
     out += arrow(cx - 62, y, b.dx, b.dy, b.col);
-    if (mode === "zones") out += s6txt(38, y, "ABCDEF"[i], 16, true);
+    if (mode === "zones") out += figText(38,y,"ABCDEF"[i],16,true);
   });
   if (mode === "calm") {
-    out += s6txt(38, latY(0), "X", 16, true);
-    out += s6txt(38, latY(30), "Y", 16, true);
-    out += s6txt(38, latY(-30), "Z", 16, true);
+    out += figText(38,latY(0),"X",16,true);
+    out += figText(38,latY(30),"Y",16,true);
+    out += figText(38,latY(-30),"Z",16,true);
   }
   return out + "</svg>";
 }
@@ -173,13 +170,13 @@ function s6WindBeltSVG(mode) {
 function s6CycleSVG() {
   var out = '<svg viewBox="0 0 470 300" width="470" height="300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Carbon cycle diagram with numbered processes">';
   function box(x, y, w, label) {
-    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="34" rx="7" fill="#eef6f0" stroke="' + S6_INK + '" stroke-width="1.6"/>' + s6txt(x + w / 2, y + 17, label, 12.5, true);
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="34" rx="7" fill="#eef6f0" stroke="' + S6_INK + '" stroke-width="1.6"/>' + figText(x + w / 2,y + 17,label,12.5,true);
   }
   function arr(x1, y1, x2, y2, n, lx, ly) {
     var a = Math.atan2(y2 - y1, x2 - x1), s = "";
     s += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + S6_ACC + '" stroke-width="2.2"/>';
     s += '<polygon points="' + x2 + ',' + y2 + ' ' + (x2 + 10 * Math.cos(a + 2.7)) + ',' + (y2 + 10 * Math.sin(a + 2.7)) + ' ' + (x2 + 10 * Math.cos(a - 2.7)) + ',' + (y2 + 10 * Math.sin(a - 2.7)) + '" fill="' + S6_ACC + '"/>';
-    s += '<circle cx="' + lx + '" cy="' + ly + '" r="10" fill="#fff" stroke="' + S6_INK + '" stroke-width="1.4"/>' + s6txt(lx, ly, String(n), 12, true);
+    s += '<circle cx="' + lx + '" cy="' + ly + '" r="10" fill="#fff" stroke="' + S6_INK + '" stroke-width="1.4"/>' + figText(lx,ly,String(n),12,true);
     return s;
   }
   out += box(165, 12, 140, "Atmosphere (CO2)");
@@ -299,4 +296,108 @@ function s6dis(key, cands, n) {
     if (c !== String(key) && out.indexOf(c) < 0) out.push(c);
   }
   return out;
+}
+
+/* ---------- Tranche 5 (Nov 2026): Unit 3 motion diagrams ----------
+   A dart target for the accuracy and precision entry, arrow path
+   diagrams for the out-and-back trip entries, and a four-panel
+   story-to-graph figure. All drawn from each entry's own values. */
+function s6Arr(x1, y1, x2, y2, col) {
+  var a = Math.atan2(y2 - y1, x2 - x1);
+  return '<line x1="' + s6f1(x1) + '" y1="' + s6f1(y1) + '" x2="' + s6f1(x2) + '" y2="' + s6f1(y2) + '" stroke="' + col + '" stroke-width="2.6"/>' +
+    '<polygon points="' + s6f1(x2) + ',' + s6f1(y2) + ' ' + s6f1(x2 + 11 * Math.cos(a + 2.65)) + ',' + s6f1(y2 + 11 * Math.sin(a + 2.65)) + ' ' + s6f1(x2 + 11 * Math.cos(a - 2.65)) + ',' + s6f1(y2 + 11 * Math.sin(a - 2.65)) + '" fill="' + col + '"/>';
+}
+/* Concentric target with a cluster of hits. cxU and cyU give the
+   cluster centre in ring units from the bullseye (x right, y up);
+   spreadU gives the cluster spread in the same units. The key of the
+   arm that uses this figure is decided by those same parameters:
+   a small spread is precision, a centre far from the bullseye is
+   inaccuracy. */
+function s6TargetSVG(cxU, cyU, spreadU) {
+  var C = 110, RU = 18;
+  var jit = [[-0.30, -0.12], [0.24, 0.28], [-0.06, 0.40], [0.36, -0.24], [-0.42, 0.16], [0.08, -0.36]];
+  var out = '<svg viewBox="0 0 220 220" width="220" height="220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Target with a cluster of dart hits">';
+  [4, 3, 2, 1].forEach(function (k) {
+    out += '<circle cx="' + C + '" cy="' + C + '" r="' + (k * RU) + '" fill="' + (k % 2 ? "#ffffff" : "#eef6f0") + '" stroke="#9db8a8" stroke-width="1.4"/>';
+  });
+  out += '<circle cx="' + C + '" cy="' + C + '" r="3.6" fill="' + S6_INK + '"/>';
+  jit.forEach(function (j) {
+    var hx = C + (cxU + j[0] * spreadU) * RU, hy = C - (cyU + j[1] * spreadU) * RU;
+    out += '<circle cx="' + s6f1(hx) + '" cy="' + s6f1(hy) + '" r="4" fill="' + S6_RED + '" stroke="#ffffff" stroke-width="1.2"/>';
+  });
+  return out + "</svg>";
+}
+/* Out-and-back path along one line. legs: [{len, dir (+1 forward,
+   -1 back), label}]. One row per leg, positions to a common scale,
+   with Start and Finish markers on a shared baseline. */
+function s6PathLineSVG(legs) {
+  var pos = [0];
+  legs.forEach(function (l) { pos.push(pos[pos.length - 1] + l.dir * l.len); });
+  var minP = Math.min.apply(null, pos), maxP = Math.max.apply(null, pos);
+  var base = 36 + legs.length * 34, H = base + 34;
+  function X(p) { return 36 + (p - minP) * 288 / ((maxP - minP) || 1); }
+  var cols = [S6_INK, S6_ACC, S6_ALT];
+  var out = '<svg viewBox="0 0 360 ' + H + '" width="360" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Path diagram of the trip legs">';
+  pos.forEach(function (p, i) {
+    if (i === 0) return;
+    out += '<line x1="' + s6f1(X(p)) + '" y1="' + (30 + (i - 1) * 34) + '" x2="' + s6f1(X(p)) + '" y2="' + base + '" stroke="#9db8a8" stroke-width="1.1" stroke-dasharray="4 3"/>';
+  });
+  legs.forEach(function (l, i) {
+    var y = 30 + i * 34, col = cols[i % 3];
+    out += s6Arr(X(pos[i]), y, X(pos[i + 1]), y, col);
+    out += figText((X(pos[i]) + X(pos[i + 1])) / 2,y - 12,l.label,12,true,"middle",{fill:col});
+  });
+  out += '<line x1="24" y1="' + base + '" x2="336" y2="' + base + '" stroke="' + S6_INK + '" stroke-width="1.6"/>';
+  var sx = X(0), fx = X(pos[pos.length - 1]);
+  if (Math.abs(fx - sx) < 10) {
+    out += '<circle cx="' + s6f1(sx - 3.5) + '" cy="' + base + '" r="4.2" fill="' + S6_INK + '"/>';
+    out += '<circle cx="' + s6f1(fx + 3.5) + '" cy="' + base + '" r="4.2" fill="' + S6_ALT + '"/>';
+    out += figText(sx - 6,base + 17,"Start",12,true,"end");
+    out += figText(fx + 6,base + 17,"Finish",12,true,"start");
+  } else {
+    out += '<circle cx="' + s6f1(sx) + '" cy="' + base + '" r="4.2" fill="' + S6_INK + '"/>';
+    out += '<circle cx="' + s6f1(fx) + '" cy="' + base + '" r="4.2" fill="' + S6_ALT + '"/>';
+    out += figText(sx,base + 17,"Start",12,true);
+    out += figText(fx,base + 17,"Finish",12,true);
+  }
+  return out + "</svg>";
+}
+/* Two perpendicular legs (north then east) with a dashed displacement
+   line from start to finish. The dashed line carries no value: its
+   length is what the question asks for. */
+function s6PathPerpSVG(aLen, bLen, aLab, bLab) {
+  var sx = 66, sy = 168, sc = Math.min(116 / aLen, 210 / bLen);
+  var ty = sy - aLen * sc, fx = sx + bLen * sc;
+  var out = '<svg viewBox="0 0 330 202" width="330" height="202" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Path diagram with two perpendicular legs">';
+  out += '<line x1="' + sx + '" y1="' + sy + '" x2="' + s6f1(fx) + '" y2="' + s6f1(ty) + '" stroke="' + S6_ALT + '" stroke-width="2" stroke-dasharray="6 4"/>';
+  out += s6Arr(sx, sy, sx, ty, S6_INK);
+  out += s6Arr(sx, ty, fx, ty, S6_ACC);
+  out += figText(sx - 9,(sy + ty) / 2,aLab,12,true,"end");
+  out += figText((sx + fx) / 2,ty - 12,bLab,12,true,"middle",{fill:S6_ACC});
+  out += '<circle cx="' + sx + '" cy="' + sy + '" r="4.2" fill="' + S6_INK + '"/>';
+  out += '<circle cx="' + s6f1(fx) + '" cy="' + s6f1(ty) + '" r="4.2" fill="' + S6_ALT + '"/>';
+  out += figText(sx,sy + 17,"Start",12,true);
+  out += figText(fx,ty - 14,"Finish",12,true);
+  return out + "</svg>";
+}
+/* Four small position-time panels in a 2 by 2 grid, lettered A to D.
+   panels: [{pts: [[x, y], ...]}] in data units, x from 0 to 12 and
+   y from 0 to 10. One shared pair of axis labels. */
+function s6StoryPanelsSVG(panels) {
+  var org = [[48, 20], [216, 20], [48, 168], [216, 168]];
+  var out = '<svg viewBox="0 0 368 302" width="368" height="302" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four position-time graphs labelled A to D">';
+  out += '<text x="14" y="144" font-size="12.5" font-weight="bold" fill="' + S6_INK + '" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 14 144)">position (m)</text>';
+  panels.forEach(function (p, i) {
+    var ox = org[i][0], oy = org[i][1];
+    function X(x) { return ox + x * 11; }
+    function Y(y) { return oy + 100 - y * 10; }
+    out += '<rect x="' + ox + '" y="' + oy + '" width="132" height="100" fill="#fbfdfb" stroke="' + S6_GRID + '" stroke-width="1"/>';
+    out += '<line x1="' + ox + '" y1="' + (oy + 100) + '" x2="' + (ox + 132) + '" y2="' + (oy + 100) + '" stroke="' + S6_INK + '" stroke-width="1.5"/>';
+    out += '<line x1="' + ox + '" y1="' + oy + '" x2="' + ox + '" y2="' + (oy + 100) + '" stroke="' + S6_INK + '" stroke-width="1.5"/>';
+    var d = p.pts.map(function (pt, j) { return (j ? "L" : "M") + s6f1(X(pt[0])) + "," + s6f1(Y(pt[1])); }).join(" ");
+    out += '<path d="' + d + '" fill="none" stroke="' + S6_INK + '" stroke-width="2.4"/>';
+    out += figText(ox - 16,oy + 10,"ABCD"[i],15,true);
+  });
+  out += figText(184,292,"time (s)",12.5,true);
+  return out + "</svg>";
 }

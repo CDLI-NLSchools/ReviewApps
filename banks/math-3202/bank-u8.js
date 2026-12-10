@@ -51,9 +51,6 @@
 // BIMODAL: u8-pk-rotate-vertex=a
 /* ===== Unit 8 ===== */
 /* Math 3202 Unit 8: Transformations. Helpers prefixed u8. */
-function u8txt(x,y,str,anchor,size,bold){
-  return '<text x="'+fmt(x,1)+'" y="'+fmt(y,1)+'" font-size="'+(size||13)+'" fill="'+FIG_INK+'" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="'+(anchor||"middle")+'" dominant-baseline="central"'+(bold?' font-weight="bold"':"")+'>'+str+'</text>';
-}
 function u8cp(p){ return "("+fmt(p[0])+", "+fmt(p[1])+")"; }
 function u8T(p,t){
   switch(t.k){
@@ -138,7 +135,7 @@ function u8grid(shapes, r){
   for(var g=-r; g<=r; g++){
     out+='<line x1="'+fmt(X(g),1)+'" y1="'+fmt(Y(-r),1)+'" x2="'+fmt(X(g),1)+'" y2="'+fmt(Y(r),1)+'" stroke="#cfe4d6" stroke-width="1"/>';
     out+='<line x1="'+fmt(X(-r),1)+'" y1="'+fmt(Y(g),1)+'" x2="'+fmt(X(r),1)+'" y2="'+fmt(Y(g),1)+'" stroke="#cfe4d6" stroke-width="1"/>';
-    if(g!==0){ out+=u8txt(X(g), c+11, String(g), "middle", 8); out+=u8txt(c-9, Y(g), String(g), "middle", 8); }
+    if(g!==0){ out+=figText(X(g),c+11,String(g),8,false,"middle"); out+=figText(c-9,Y(g),String(g),8,false,"middle"); }
   }
   out+='<line x1="'+fmt(X(-r),1)+'" y1="'+c+'" x2="'+fmt(X(r),1)+'" y2="'+c+'" stroke="'+FIG_INK+'" stroke-width="1.8"/>';
   out+='<line x1="'+c+'" y1="'+fmt(Y(-r),1)+'" x2="'+c+'" y2="'+fmt(Y(r),1)+'" stroke="'+FIG_INK+'" stroke-width="1.8"/>';
@@ -146,7 +143,7 @@ function u8grid(shapes, r){
     if(sh.pts.length===1){
       var p=sh.pts[0];
       out+='<circle cx="'+fmt(X(p[0]),1)+'" cy="'+fmt(Y(p[1]),1)+'" r="4" fill="'+FIG_ACC+'"/>';
-      if(sh.labs && sh.labs[0]) out+=u8txt(X(p[0])+13, Y(p[1])-11, sh.labs[0], "middle", 13, true);
+      if(sh.labs && sh.labs[0]) out+=figText(X(p[0])+13,Y(p[1])-11,sh.labs[0],13,true,"middle");
       return;
     }
     var P=sh.pts.map(function(p){ return [X(p[0]), Y(p[1])]; });
@@ -156,9 +153,9 @@ function u8grid(shapes, r){
     if(sh.labs){ sh.pts.forEach(function(p, i){
       if(!sh.labs[i]) return;
       var vx=P[i][0]-gx, vy=P[i][1]-gy, vl=Math.hypot(vx,vy)||1;
-      out+=u8txt(P[i][0]+vx/vl*13, P[i][1]+vy/vl*13, sh.labs[i], "middle", 12.5, true);
+      out+=figText(P[i][0]+vx/vl*13,P[i][1]+vy/vl*13,sh.labs[i],12.5,true,"middle");
     }); }
-    if(sh.tag) out+=u8txt(gx, gy, sh.tag, "middle", 14, true);
+    if(sh.tag) out+=figText(gx,gy,sh.tag,14,true,"middle");
   });
   return out+'</svg>';
 }
@@ -189,9 +186,9 @@ function u8oneTri(sides, ox, oy, bw, bh, labs, title){
   for(var i=0;i<3;i++){
     var A1=P[seg[i][0]], A2=P[seg[i][1]], mx=(A1[0]+A2[0])/2, my=(A1[1]+A2[1])/2;
     var dx=mx-G[0], dy=my-G[1], dl=Math.hypot(dx,dy)||1;
-    if(labs[i]) out+=u8txt(mx+dx/dl*15, my+dy/dl*15, labs[i], "middle", 12);
+    if(labs[i]) out+=figText(mx+dx/dl*15,my+dy/dl*15,labs[i],12,false,"middle");
   }
-  if(title) out+=u8txt(ox+bw/2, oy-bh-12, title, "middle", 12, true);
+  if(title) out+=figText(ox+bw/2,oy-bh-12,title,12,true,"middle");
   return out;
 }
 function u8twoTri(sides1, sides2, labs1, labs2){
@@ -262,10 +259,10 @@ E("u8-dilation-scale", 8, ["3.17"], 1, "gen", function(){
     var out='<svg viewBox="0 0 330 195" width="330" height="195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Original and resized photo rectangles">';
     out+='<rect x="'+fmt(x1,1)+'" y="'+fmt(base-h*u,1)+'" width="'+fmt(w*u,1)+'" height="'+fmt(h*u,1)+'" fill="'+FIG_SHADE+'" fill-opacity="0.35" stroke="'+FIG_INK+'" stroke-width="2"/>';
     out+='<rect x="'+fmt(x2,1)+'" y="'+fmt(base-H2*u,1)+'" width="'+fmt(W2*u,1)+'" height="'+fmt(H2*u,1)+'" fill="'+FIG_SHADE+'" fill-opacity="0.35" stroke="'+FIG_INK+'" stroke-width="2"/>';
-    out+=u8txt(x1+w*u/2, base+13, w+" cm", "middle", 12);
-    out+=u8txt(x2+W2*u/2, base+13, fmt(W2)+" cm", "middle", 12);
-    out+=u8txt(x1+w*u/2, base-h*u-11, "Original", "middle", 12, true);
-    out+=u8txt(x2+W2*u/2, base-H2*u-11, "Image", "middle", 12, true);
+    out+=figText(x1+w*u/2,base+13,w+" cm",12,false,"middle");
+    out+=figText(x2+W2*u/2,base+13,fmt(W2)+" cm",12,false,"middle");
+    out+=figText(x1+w*u/2,base-h*u-11,"Original",12,true,"middle");
+    out+=figText(x2+W2*u/2,base-H2*u-11,"Image",12,true,"middle");
     return out+'</svg>';
   })();
   return q;

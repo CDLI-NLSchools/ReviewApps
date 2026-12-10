@@ -22,18 +22,23 @@
 // CRMARKS: u5-ratio-part-percent-gap=3
 // CRMARKS: u6-decimal-coefficient-gap=2
 // CRMARKS: u6-two-points-evaluate-gap=3
-// CRMARKS: u7-expected-count-gap=2
-// CRMARKS: u7-missing-mean-value-gap=2
-// CRMARKS: u7-mean-difference-gap=3
 // CRMARKS: u7-two-colours-twice-gap=3
-// CRMARKS: u7-survey-scale-gap=3
-// CRMARKS: u7-combined-mean-gap=3
 // CRMARKS: u7-critique-the-claim=3
 // CRMARKS: u8-hidden-cubes-gap=2
 // CRMARKS: u8-rotated-side-view-gap=3
 // CRMARKS: u8-tiles-at-point-gap=3
 // CRMARKS: u8-cube-volume-gap=3
 // CRMARKS: u8-changed-side-view-gap=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u1-diagonal-mc-gap=2
+// CRMARKS: u3-chain-mc-gap=2
+// CRMARKS: u5-find-whole-mc-gap=2
+// CRMARKS: u7-two-events-mc-gap=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u1-diagonal-mc-gap=a
+// BIMODAL: u3-chain-mc-gap=a
+// BIMODAL: u5-find-whole-mc-gap=a
+// BIMODAL: u7-two-events-mc-gap=a
 /* Pool-gap fill, November 9, 2026 */
 /* Level 2 entries added to close the unit-test and exam composition gaps
    found by the November 9, 2026 level calibration diagnostic. New entries
@@ -367,43 +372,6 @@ E("u6-two-points-evaluate-gap", 6, ["7.2", "7.3"], 2, "gen", function(){
 }, ["The two points hide the rate of change, which must be recovered before the relation can be used.", "Find the rate of change from the two points first, then build the relation and substitute the new x."]);
 
 /* Unit 7: Data Analysis and Probability */
-E("u7-expected-count-gap", 7, ["12.4", "12.2"], 2, "gen", function(){
-  var S=pick([4,5,8,10,20]), F=ri(1,S-1);
-  var colour=pick(["red","blue","green","gold","purple","orange"]);
-  var k=ri(3,12), N=2*S*k, ans=F*k;
-  return numq("A coin is tossed and a spinner with "+S+" equal sections, "+F+" of them "+colour+", is spun at the same time. This pair of actions is repeated "+N+" times. How many times would you expect heads and "+colour+" to occur together?", ans, 0.01,
-    "The toss and the spin are independent, so multiply their probabilities, then scale by the number of repeats: \\[ \\begin{aligned} P &= "+FR(1,2)+" \\times "+FR(F,S)+" \\\\ &= "+FR(F,2*S)+" \\\\ \\text{expected} &= "+FR(F,2*S)+" \\times "+N+" \\\\ &= "+ans+" \\end{aligned} \\] The answer is <b>"+ans+"</b>.",
-    {mode:"expected-count", S:S, F:F, N:N});
-}, ["An expected count starts from the probability of the combined event.", "Multiply the two separate probabilities first, then multiply by the number of repeats."]);
-
-E("u7-missing-mean-value-gap", 7, ["11.1"], 2, "gen", function(){
-  var vals=null, fifth=0, mean=0;
-  for(var att=0; att<400 && !vals; att++){
-    var vs=[ri(4,30), ri(4,30), ri(4,30), ri(4,30)], f=ri(4,30);
-    var tot=vs[0]+vs[1]+vs[2]+vs[3]+f;
-    if(tot%5===0){ vals=vs; fifth=f; mean=tot/5; }
-  }
-  if(!vals){ vals=[12,18,10,20]; fifth=15; mean=15; }
-  var sum4=vals[0]+vals[1]+vals[2]+vals[3];
-  return numq("A player scored "+vals[0]+", "+vals[1]+", "+vals[2]+" and "+vals[3]+" points in the first four games of a tournament. The mean score over five games was "+mean+" points. How many points did the player score in the fifth game?", fifth, 0.01,
-    "The mean fixes the five-game total first: \\[ \\begin{aligned} \\text{total} &= 5 \\times "+mean+" \\\\ &= "+(5*mean)+" \\end{aligned} \\] The first four games total "+sum4+" points, so the fifth game is \\("+(5*mean)+" - "+sum4+" = "+fifth+"\\). The answer is <b>"+fifth+"</b>.",
-    {mode:"missing-mean-value", vals:vals.join(","), mean:mean});
-}, ["A mean over five games fixes the total of all five scores, not just the missing one.", "Multiply the mean by five to get the total, then subtract the four known scores."]);
-
-E("u7-mean-difference-gap", 7, ["11.1"], 2, "gen", function(){
-  var A=null, B=null, meanA=0, meanB=0, ans=0;
-  for(var att=0; att<400 && !A; att++){
-    var as=[ri(5,25), ri(5,25), ri(5,25), ri(5,25), ri(5,25)];
-    var bs=[ri(5,25), ri(5,25), ri(5,25), ri(5,25), ri(5,25)];
-    var sa=as.reduce(function(x,y){return x+y;},0), sb=bs.reduce(function(x,y){return x+y;},0);
-    if(Math.abs(sa-sb)>=5){ A=as; B=bs; meanA=sa/5; meanB=sb/5; ans=Math.round(Math.abs(meanA-meanB)*10)/10; }
-  }
-  if(!A){ A=[10,12,14,16,18]; B=[6,8,10,12,14]; meanA=14; meanB=10; ans=4; }
-  return numq("Two players record their points in five games. Player One scored "+A.join(", ")+". Player Two scored "+B.join(", ")+". By how many points do the two mean scores differ?", ans, 0.01,
-    "Find each mean separately: \\[ \\begin{aligned} \\text{mean One} &= "+fmt(meanA,1)+" \\\\ \\text{mean Two} &= "+fmt(meanB,1)+" \\end{aligned} \\] The difference is \\("+fmt(Math.max(meanA,meanB),1)+" - "+fmt(Math.min(meanA,meanB),1)+" = "+fmt(ans,1)+"\\). The answer is <b>"+fmt(ans,1)+"</b>.",
-    {mode:"mean-difference", A:A.join(","), B:B.join(",")});
-}, ["Each data set has its own mean, and the question compares the two means.", "Total each set of five scores and divide by five, then subtract the smaller mean from the larger."]);
-
 E("u7-two-colours-twice-gap", 7, ["12.4", "12.1"], 2, "gen", function(){
   var a=ri(6,14); if(a===10) a=11;
   var b=20-a;
@@ -414,30 +382,6 @@ E("u7-two-colours-twice-gap", 7, ["12.4", "12.1"], 2, "gen", function(){
     "Same colour can happen two ways, and the draws are independent: \\[ \\begin{aligned} P &= "+FR(a,20)+" \\times "+FR(a,20)+" + "+FR(b,20)+" \\times "+FR(b,20)+" \\\\ &= "+FR(a*a,400)+" + "+FR(b*b,400)+" \\\\ &= "+fmt(ans)+"\\% \\end{aligned} \\] The answer is <b>"+fmt(ans)+"%</b>.",
     {mode:"two-colours-twice", a:a, b:b});
 }, ["Same colour has more than one way to happen, and each way is a product of two draws.", "Find the probability of the first colour twice and of the second colour twice, then add them."]);
-
-E("u7-survey-scale-gap", 7, ["12.2"], 2, "gen", function(){
-  var n=pick([20,25,40,50]), s=ri(2,n-2);
-  var mult=ri(6,18), N=n*mult, ans=s*mult;
-  var mode=pick(["walk to school","take the bus to school","bring a lunch from home"]);
-  return numq("In a survey, "+s+" of the "+n+" students asked said they "+mode+". The whole school has "+N+" students. Based on the survey, how many students in the school would you expect to "+mode+"?", ans, 0.01,
-    "The survey gives a proportion first: \\("+FR(s,n)+"\\) of students. Scale that proportion to the whole school: \\[ \\begin{aligned} \\text{expected} &= "+FR(s,n)+" \\times "+N+" \\\\ &= "+ans+" \\end{aligned} \\] The answer is <b>"+ans+"</b>.",
-    {mode:"survey-scale", n:n, s:s, N:N});
-}, ["The survey fraction describes the sample, and the question asks about the whole school.", "Write the survey result as a fraction first, then multiply it by the school population."]);
-
-E("u7-combined-mean-gap", 7, ["11.1"], 2, "gen", function(){
-  var n1=0, m1=0, n2=0, m2=0, ans=0, ok=false;
-  for(var att=0; att<400 && !ok; att++){
-    n1=pick([4,5,6]); m1=ri(8,20); n2=pick([4,5,6]); m2=ri(8,20);
-    if(m1===m2) continue;
-    var tot=n1*m1+n2*m2, cnt=n1+n2;
-    if((2*tot)%cnt!==0) continue;
-    ans=tot/cnt; ok=true;
-  }
-  if(!ok){ n1=5; m1=14; n2=5; m2=18; ans=16; }
-  return numq("Group One has "+n1+" students with a mean quiz score of "+m1+". Group Two has "+n2+" students with a mean quiz score of "+m2+". What is the mean quiz score of the two groups combined?", ans, 0.01,
-    "Recover each group total from its mean before combining: \\[ \\begin{aligned} \\text{total One} &= "+n1+" \\times "+m1+" = "+(n1*m1)+" \\\\ \\text{total Two} &= "+n2+" \\times "+m2+" = "+(n2*m2)+" \\\\ \\text{combined mean} &= \\frac{"+(n1*m1+n2*m2)+"}{"+(n1+n2)+"} \\\\ &= "+fmt(ans)+" \\end{aligned} \\] The answer is <b>"+fmt(ans)+"</b>.",
-    {mode:"combined-mean", n1:n1, m1:m1, n2:n2, m2:m2});
-}, ["A combined mean is a total divided by a total, not the average of the two means.", "Multiply each mean by its group size to get the group totals, then add the totals and the group sizes."]);
 
 E("u7-two-events-mc-gap", 7, ["12.3", "12.4"], 2, "gen", function(){
   var S1=0, F1=0, S2=0, F2=0, ok=false;
@@ -496,9 +440,9 @@ E("u8-hidden-cubes-gap", 8, ["10.9", "10.17"], 2, "gen", function(){
   var tot=u8Sum(hm);
   var stacks=0; hm.forEach(function(row){ row.forEach(function(v){ if(v>0) stacks++; }); });
   var ans=tot-stacks;
-  var cell=26, body=u8T(160, 14, "Object (numbers = cubes on each square)", 11, true);
+  var cell=26, body=figText(160,14,"Object (numbers = cubes on each square)",11,true);
   body+=u8HM(hm, 121, 34, cell);
-  var fig=u8Svg(320, 140, body, "Height map of a block object");
+  var fig=figSVG(320,140,body,"Height map of a block object",{fixed:true});
   var q=numq("The diagram shows a block object as a height map: each number tells how many cubes are stacked on that square. In the top view of the object, only the top cube of each stack shows. How many cubes are NOT visible in the top view?", ans, 0,
     "Count all the cubes first: the stacks total "+tot+" cubes. The top view shows one cube for each stack that has at least one cube, and there are "+stacks+" such stacks. So the hidden cubes are \\("+tot+" - "+stacks+" = "+ans+"\\). The answer is <b>"+ans+"</b>.",
     {mode:"hidden-cubes", hm:u8Key(hm)});
@@ -512,9 +456,9 @@ E("u8-rotated-side-view-gap", 8, ["10.10", "10.16"], 2, "gen", function(){
   var rot=u8RotHM(hm, turns);
   var prof=u8SideProf(rot), ans=u8SumArr(prof);
   var dirWord=turns===1 ? "90° clockwise" : (turns===2 ? "180°" : "90° counterclockwise");
-  var cell=24, body=u8T(160, 14, "Object before the turn (numbers = cubes)", 11, true);
+  var cell=24, body=figText(160,14,"Object before the turn (numbers = cubes)",11,true);
   body+=u8HM(hm, 124, 30, cell);
-  var fig=u8Svg(320, 112, body, "Height map of a block object before a rotation");
+  var fig=figSVG(320,112,body,"Height map of a block object before a rotation",{fixed:true});
   var q=numq("The diagram shows a block object as a height map: each number tells how many cubes are stacked on that square. The object is turned "+dirWord+" on the table, seen from above, and then the right side view is drawn. How many squares show in that side view?", ans, 0,
     "Turn the map "+dirWord+" first. In the side view, each row of the turned map contributes its tallest stack, giving heights "+u8ProfStr(prof)+": \\[ \\begin{aligned} \\text{squares} &= "+prof.join(" + ")+" \\\\ &= "+fmt(ans)+" \\end{aligned} \\] The answer is <b>"+fmt(ans)+"</b>.",
     {mode:"rotated-side-view", hm:u8Key(hm), turns:turns});
@@ -536,9 +480,9 @@ E("u8-tiles-at-point-gap", 8, ["10.4"], 2, "gen", function(){
 E("u8-cube-volume-gap", 8, ["10.17"], 2, "gen", function(){
   var hm=u8RandHM(2, 3, 3, 7, 14);
   var tot=u8Sum(hm), ans=tot*8;
-  var cell=26, body=u8T(160, 14, "Build this object (numbers = cubes on each square)", 11, true);
+  var cell=26, body=figText(160,14,"Build this object (numbers = cubes on each square)",11,true);
   body+=u8HM(hm, 121, 30, cell);
-  var fig=u8Svg(320, 112, body, "Height map of a block object to build");
+  var fig=figSVG(320,112,body,"Height map of a block object to build",{fixed:true});
   var flat=hm[0].concat(hm[1]);
   var q=numq("The diagram is the plan for a block object: each number tells how many cubes are stacked on that square. The object is built from cubes with side length 2 cm. What is the total volume of the object, in cubic centimetres?", ans, 0,
     "Add the stack on every square to count the cubes: \\("+flat.join(" + ")+" = "+tot+" \\) cubes. Each cube has volume \\(2 \\times 2 \\times 2 = 8\\) cm\\(^{3}\\), so the total volume is \\("+tot+" \\times 8 = "+ans+"\\). The answer is <b>"+ans+" cm\\(^{3}\\)</b>.",
@@ -554,9 +498,9 @@ E("u8-changed-side-view-gap", 8, ["10.15", "10.9"], 2, "gen", function(){
   mod[r][c]+=delta;
   var prof=u8SideProf(mod), ans=u8SumArr(prof);
   var rowName=["back","middle","front"][r], colName=["left","middle","right"][c];
-  var cell=26, body=u8T(160, 14, "Object before the change (numbers = cubes)", 11, true);
+  var cell=26, body=figText(160,14,"Object before the change (numbers = cubes)",11,true);
   body+=u8HM(hm, 121, 34, cell);
-  var fig=u8Svg(320, 140, body, "Height map of a block object before a change");
+  var fig=figSVG(320,140,body,"Height map of a block object before a change",{fixed:true});
   var q=numq("The diagram shows a block object as a height map: each number tells how many cubes are stacked on that square. Then "+delta+" cube"+(delta===1?" is":"s are")+" added to the stack in the "+rowName+" row, "+colName+" column. How many squares show in the right side view after the cubes are added?", ans, 0,
     "Update the height map first: the stack in the "+rowName+" row, "+colName+" column grows from "+hm[r][c]+" to "+mod[r][c]+". In the right side view, each row contributes its tallest stack, giving heights "+u8ProfStr(prof)+": \\[ \\begin{aligned} \\text{squares} &= "+prof.join(" + ")+" \\\\ &= "+fmt(ans)+" \\end{aligned} \\] The answer is <b>"+fmt(ans)+"</b>.",
     {mode:"changed-side-view", hm:u8Key(hm), r:r, c:c, delta:delta});
@@ -564,15 +508,18 @@ E("u8-changed-side-view-gap", 8, ["10.15", "10.9"], 2, "gen", function(){
   return q;
 }, ["The added cubes change one stack before the side view is read, so update the map first.", "Add the new cubes to the named stack, then take the tallest stack in each row and add them."]);
 
-/* Prior knowledge flags (Nov 13, 2026): the entries named
-   below assess Math 7 outcomes (working with the mean of a data set, Math 7 indicators 11.6 and 11.9), and nothing on this
-   course's indicator list (Jason's assessed-target standard;
-   see the prior knowledge audit and its re-test). The pkFlag
-   property is set here in the bank module the way the enrich
-   flags are set in Math 2201's bank-u7.js; assembly carries
-   it into banks/math-8.js verbatim, and the shell's isPK
-   reads it alongside PK-coded indicators. Flagged entries
-   stay in practice pools by default and leave them only
-   when a teacher turns prior knowledge off in Advanced
-   tools. */
-BANK.forEach(function(e){if(["u7-missing-mean-value-gap","u7-mean-difference-gap","u7-combined-mean-gap"].indexOf(e.id)>=0)e.pkFlag=true;});
+/* REMOVED Nov 26, 2026 (Jason's ruling on the Math 8 guide audit, findings D2 and D3):
+   u7-survey-scale-gap and u7-expected-count-gap were dropped from this bank.
+   Survey prediction (scaling a sample to a population) has no indicator home
+   in this guide and sat under probability code 12.2, whose own entry
+   (u7-context-for-probability) remains; expected counts belong to the
+   Grade 7 experimental probability work and are covered in the Math 7 bank
+   (u7-expected-count-cr), and code 12.4 keeps its independent-events entries. */
+/* REMOVED Nov 26, 2026 (Jason's ruling on the Math 8 guide audit, finding D1):
+   u7-missing-mean-value-gap, u7-mean-difference-gap and u7-combined-mean-gap
+   were dropped from this bank. They assess Math 7 central tendency outcomes
+   (Math 7 indicators 11.6 and 11.9) and sat in Math 8 Unit 7 under graphing
+   code 11.1, which they do not address; the same question types are covered
+   in the Math 7 bank under their own indicators (u7-mean-basic,
+   u7-gap-missing-mean-cr, u7-central-problem-cr). They had carried a pkFlag
+   since Nov 13, 2026 under the note this comment replaces. */

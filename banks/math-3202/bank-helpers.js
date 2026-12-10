@@ -487,11 +487,10 @@ function u7FigPair(w1,h1,t1,w2,h2,t2){
   var s='<svg viewBox="0 0 300 180" width="300" height="180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two rectangles diagram">';
   s+='<rect x="30" y="'+fmt(135-h1*u1,1)+'" width="'+fmt(w1*u1,1)+'" height="'+fmt(h1*u1,1)+'" fill="'+FIG_SHADE+'" fill-opacity="0.30" stroke="'+FIG_INK+'" stroke-width="2"/>';
   s+='<rect x="175" y="'+fmt(135-h2*u2,1)+'" width="'+fmt(w2*u2,1)+'" height="'+fmt(h2*u2,1)+'" fill="'+FIG_SHADE+'" fill-opacity="0.30" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  s+=u7Txt(30+w1*u1/2,155,t1,12); s+=u7Txt(175+w2*u2/2,155,t2,12);
+  s+=figText(30+w1*u1/2,155,t1,12); s+=figText(175+w2*u2/2,155,t2,12);
   return s+'</svg>';
 }
 
-function u7Txt(x,y,str,size,anchor){ return '<text x="'+fmt(x,1)+'" y="'+fmt(y,1)+'" font-size="'+(size||13)+'" fill="'+FIG_INK+'" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="'+(anchor||"middle")+'" dominant-baseline="central">'+str+'</text>'; }
 
 function u7Grid(o) {
   var cell = o.cell || 24, W = (o.xMax - o.xMin) * cell + 40, H = (o.yMax - o.yMin) * cell + 40;
@@ -500,38 +499,24 @@ function u7Grid(o) {
   var s = "", x, y;
   for (x = o.xMin; x <= o.xMax; x++) s += '<line x1="' + fmt(X(x), 1) + '" y1="' + fmt(Y(o.yMin), 1) + '" x2="' + fmt(X(x), 1) + '" y2="' + fmt(Y(o.yMax), 1) + '" stroke="#d7e0da" stroke-width="1"/>';
   for (y = o.yMin; y <= o.yMax; y++) s += '<line x1="' + fmt(X(o.xMin), 1) + '" y1="' + fmt(Y(y), 1) + '" x2="' + fmt(X(o.xMax), 1) + '" y2="' + fmt(Y(y), 1) + '" stroke="#d7e0da" stroke-width="1"/>';
-  s += u7Line([X(o.xMin), Y(0)], [X(o.xMax), Y(0)], false, 2);
-  s += u7Line([X(0), Y(o.yMin)], [X(0), Y(o.yMax)], false, 2);
-  s += u7T(X(o.xMax) - 6, Y(0) - 11, "x", 13, true) + u7T(X(0) + 11, Y(o.yMax) + 4, "y", 13, true);
-  (o.lines || []).forEach(function (L) { s += u7Line([X(L.a[0]), Y(L.a[1])], [X(L.b[0]), Y(L.b[1])], L.dash, L.w || 2, L.col); });
-  (o.shapes || []).forEach(function (sh) { s += u7Poly(sh.pts.map(function (p) { return [X(p[0]), Y(p[1])]; }), sh.fill, sh.dash); });
+  s += figLine(X(o.xMin),Y(0),X(o.xMax),Y(0),{dash:(false)?"6 4":null,w:2});
+  s += figLine(X(0),Y(o.yMin),X(0),Y(o.yMax),{dash:(false)?"6 4":null,w:2});
+  s += figText(X(o.xMax) - 6,Y(0) - 11,"x",13,true) + figText(X(0) + 11,Y(o.yMax) + 4,"y",13,true);
+  (o.lines || []).forEach(function (L) { s += figLine(X(L.a[0]),Y(L.a[1]),X(L.b[0]),Y(L.b[1]),{dash:(L.dash)?"6 4":null,w:L.w || 2,col:L.col}); });
+  (o.shapes || []).forEach(function (sh) { s += figPoly(sh.pts.map(function (p) { return [X(p[0]), Y(p[1])]; }),{fill:sh.fill,dash:(sh.dash)?"6 4":null}); });
   (o.marks || []).forEach(function (mk) {
-    s += u7Dot([X(mk.p[0]), Y(mk.p[1])], 3.2);
-    if (mk.label) s += u7T(X(mk.p[0]) + (mk.dx || 10), Y(mk.p[1]) + (mk.dy || -10), mk.label, 13, true);
+    s += figDot(X(mk.p[0]),Y(mk.p[1]),3.2);
+    if (mk.label) s += figText(X(mk.p[0]) + (mk.dx || 10),Y(mk.p[1]) + (mk.dy || -10),mk.label,13,true);
   });
-  (o.labels || []).forEach(function (lb) { s += u7T(X(lb.p[0]) + (lb.dx || 0), Y(lb.p[1]) + (lb.dy || 0), lb.str, lb.size || 13, lb.bold); });
-  return u7Svg(W, H, s, o.aria || "Diagram on a grid");
+  (o.labels || []).forEach(function (lb) { s += figText(X(lb.p[0]) + (lb.dx || 0),Y(lb.p[1]) + (lb.dy || 0),lb.str,lb.size || 13,lb.bold); });
+  return figSVG(W,H,s,o.aria || "Diagram on a grid",{fixed:true});
 }
 
-function u7Line(p, q, dash, w, col) {
-  return '<line x1="' + fmt(p[0], 1) + '" y1="' + fmt(p[1], 1) + '" x2="' + fmt(q[0], 1) + '" y2="' + fmt(q[1], 1) + '" stroke="' + (col || FIG_INK) + '" stroke-width="' + (w || 2) + '"' + (dash ? ' stroke-dasharray="6 4"' : "") + '/>';
-}
 
-function u7T(x, y, str, size, bold, anchor) {
-  return '<text x="' + fmt(x, 1) + '" y="' + fmt(y, 1) + '" font-size="' + (size || 13) + '" fill="' + FIG_INK + '" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="' + (anchor || "middle") + '" dominant-baseline="central"' + (bold ? ' font-weight="bold"' : "") + '>' + str + '</text>';
-}
 
-function u7Poly(pts, fill, dash) {
-  return '<polygon points="' + u7Pts(pts) + '" fill="' + (fill || "none") + '" stroke="' + FIG_INK + '" stroke-width="2"' + (dash ? ' stroke-dasharray="6 4"' : "") + '/>';
-}
 
-function u7Dot(p, r) { return '<circle cx="' + fmt(p[0], 1) + '" cy="' + fmt(p[1], 1) + '" r="' + (r || 3) + '" fill="' + FIG_INK + '"/>'; }
 
-function u7Svg(W, H, body, aria) {
-  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + aria + '">' + body + '</svg>';
-}
 
-function u7Pts(pts) { return pts.map(function (p) { return fmt(p[0], 1) + "," + fmt(p[1], 1); }).join(" "); }
 
 function u7Coord(p) { return "(" + fmt(p[0]) + ", " + fmt(p[1]) + ")"; }
 
@@ -559,7 +544,7 @@ function u7FigTri(oL,aL,hL,angL){
   s+='<polygon points="55,50 55,165 245,165" fill="'+FIG_SHADE+'" fill-opacity="0.30" stroke="'+FIG_INK+'" stroke-width="2"/>';
   s+='<path d="M 67 165 L 67 153 L 55 153" fill="none" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
   s+='<path d="M 219 165 A 26 26 0 0 1 228 154" fill="none" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-  s+=u7Txt(24,108,oL,13); s+=u7Txt(150,185,aL,13); s+=u7Txt(163,92,hL,13); s+=u7Txt(200,150,angL,13);
+  s+=figText(24,108,oL,13); s+=figText(150,185,aL,13); s+=figText(163,92,hL,13); s+=figText(200,150,angL,13);
   return s+'</svg>';
 }
 

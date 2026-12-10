@@ -7054,6 +7054,26 @@ rep('$("editHint").hidden=true;}\n    else{prev.setAttribute("contenteditable","
 rep('$("editHint").hidden=true;}\n    else{prev.setAttribute("contenteditable","true");prev.classList.add("editing");$("editBtn").textContent=T9("Done editing","Terminer la modification");$("editHint").hidden=false;setHandles(prev);prev.focus();',
     '$("editHint").hidden=true;tEditDoneWarn(prev);}\n    else{prev.setAttribute("contenteditable","true");prev.classList.add("editing");$("editBtn").textContent=T9("Done editing","Terminer la modification");$("editHint").hidden=false;setHandles(prev);tEditSnapshot(prev);prev.focus();', count=1)  # sheet editor
 
+# ---------- figkit: the shell diagram kit (Dec 10, 2026) ----------
+# snippets/figkit.js.txt (figSVG envelope, figEsc, figText and the
+# line/arrow/rect/dot/circle/poly/arc/dimension primitives, plus
+# whatever builders later promotion stages add inside its markers)
+# is injected into the helper block, just before the curriculum map,
+# so index.html and local.html carry it byte for byte and every bank
+# (hosted or local teacher) can call it. The same block is synced
+# into play.html at the end of this build: the player loads bank
+# files against its own copy of the helper block, so a kit that lived
+# only in the shell would break every figure there. The other pages
+# need no copy: host.html deals through index.html in a hidden frame,
+# and game, sort, cycle, custom and studymate load no bank file.
+_figkit = (ROOT / "snippets" / "figkit.js.txt").read_text(encoding="utf-8").rstrip("\n")
+if _figkit.count("figkit BEGIN") != 1 or _figkit.count("figkit END") != 1:
+    raise SystemExit("FIGKIT: snippet markers missing or doubled")
+_map_anchor = "/* ============ curriculum map (from the active course configuration) ============ */"
+if html.count(_map_anchor) != 1:
+    raise SystemExit("FIGKIT: curriculum map anchor not found exactly once in the built shell")
+html = html.replace(_map_anchor, _figkit + "\n\n" + _map_anchor, 1)
+
 # ---------- em dash sweep (Jason's global rule: no em dashes anywhere) ----------
 # The chassis carries six UI strings with a \u2014 escape; convert them in the
 # built shell so the unified app ships clean. Label separators become colons,
@@ -7124,3 +7144,24 @@ lh = lh.replace('<a href="./">&larr; All courses</a>', '<a href="local.html">&la
 lout = ROOT / "local.html"
 lout.write_text(lh, encoding="utf-8")
 print(f"wrote {lout} ({len(lh)} chars) local-folder pilot variant")
+
+# ---------- figkit sync into play.html (Dec 10, 2026) ----------
+# play.html is hand maintained and carries its own copy of the helper
+# block, then loads banks/<course>.js directly. Keep its figkit block
+# identical to the shell's: replace between the markers when they
+# exist, otherwise insert before its curriculum map comment, the same
+# seat the shell uses. Idempotent; nothing else in play.html is touched.
+_play = ROOT / "play.html"
+_ph = _play.read_text(encoding="utf-8")
+_begin = "/* ============ figkit BEGIN"
+_end = "/* ============ figkit END ============ */"
+if _begin in _ph:
+    _i = _ph.index(_begin)
+    _j = _ph.index(_end, _i) + len(_end)
+    _ph = _ph[:_i] + _figkit + _ph[_j:]
+else:
+    if _ph.count(_map_anchor) != 1:
+        raise SystemExit("FIGKIT: curriculum map anchor not found exactly once in play.html")
+    _ph = _ph.replace(_map_anchor, _figkit + "\n\n" + _map_anchor, 1)
+_play.write_text(_ph, encoding="utf-8")
+print(f"synced figkit into {_play} ({len(_figkit)} chars)")

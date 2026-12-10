@@ -103,9 +103,6 @@ function phF(x,dec){return (Math.round(x*Math.pow(10,dec))/Math.pow(10,dec)).toF
    the stem itself gives; the value an entry asks for is never annotated.
    c32catSVG draws the catalyst comparison (solid peak and lowered
    dashed peak sharing the same reactant and product levels). */
-function c32txt(x,y,str,size,bold,anchor,color){
-  return '<text x="'+fmt(x,1)+'" y="'+fmt(y,1)+'" font-size="'+(size||12)+'" fill="'+(color||"#17352a")+'" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="'+(anchor||"middle")+'" dominant-baseline="central"'+(bold?' font-weight="bold"':"")+'>'+str+'</text>';
-}
 function c32peSVG(R,Pk,Pr,o){
   o=o||{};
   var W=340,H=238,yb=192,yt=34;
@@ -115,23 +112,23 @@ function c32peSVG(R,Pk,Pr,o){
   var out='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Potential energy diagram">';
   out+='<line x1="46" y1="20" x2="46" y2="200" stroke="#17352a" stroke-width="1.4"/>';
   out+='<line x1="46" y1="200" x2="318" y2="200" stroke="#17352a" stroke-width="1.4"/>';
-  out+=c32txt(170,12,"Potential energy (kJ)",11.5,false);
-  out+=c32txt(182,220,"Reaction progress",11.5,false);
+  out+=figText(170,12,"Potential energy (kJ)",11.5,false);
+  out+=figText(182,220,"Reaction progress",11.5,false);
   out+='<path d="M66 '+fmt(yR,1)+' L118 '+fmt(yR,1)+' C150 '+fmt(yR,1)+' 164 '+fmt(yK,1)+' 188 '+fmt(yK,1)+' C212 '+fmt(yK,1)+' 226 '+fmt(yP,1)+' 248 '+fmt(yP,1)+' L302 '+fmt(yP,1)+'" fill="none" stroke="#17352a" stroke-width="2.2"/>';
-  if(o.r)out+=c32txt(92,yR-13,o.r,12,true);
-  if(o.k)out+=c32txt(188,yK-13,o.k,11.5,false);
-  if(o.p)out+=c32txt(275,yP-13,o.p,12,true);
+  if(o.r)out+=figText(92,yR-13,o.r,12,true);
+  if(o.k)out+=figText(188,yK-13,o.k,11.5,false);
+  if(o.p)out+=figText(275,yP-13,o.p,12,true);
   if(o.ea){
     out+='<line x1="150" y1="'+fmt(yR,1)+'" x2="150" y2="'+fmt(yK,1)+'" stroke="#b3541e" stroke-width="1.8"/>';
     out+='<path d="M150 '+fmt(yK,1)+' l-4 7 l8 0 Z" fill="#b3541e"/>';
     out+='<path d="M150 '+fmt(yR,1)+' l-4 -7 l8 0 Z" fill="#b3541e"/>';
-    out+=c32txt(158,(yR+yK)/2,o.ea,11,false,"start","#b3541e");
+    out+=figText(158,(yR+yK)/2,o.ea,11,false,"start",{fill:"#b3541e"});
   }
   if(o.dh){
     out+='<line x1="252" y1="'+fmt(yR,1)+'" x2="310" y2="'+fmt(yR,1)+'" stroke="#2e7d4f" stroke-width="1.2" stroke-dasharray="4 3"/>';
     out+='<line x1="306" y1="'+fmt(yR,1)+'" x2="306" y2="'+fmt(yP,1)+'" stroke="#2e7d4f" stroke-width="1.8"/>';
     out+='<path d="M306 '+fmt(yP,1)+' l-4 '+(yP>yR?"-7":"7")+' l8 0 Z" fill="#2e7d4f"/>';
-    out+=c32txt(300,(yR+yP)/2,o.dh,11,false,"end","#2e7d4f");
+    out+=figText(300,(yR+yP)/2,o.dh,11,false,"end",{fill:"#2e7d4f"});
   }
   return out+'</svg>';
 }
@@ -142,14 +139,14 @@ function c32catSVG(peak,drop){
   var out='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Potential energy diagram with and without a catalyst">';
   out+='<line x1="46" y1="20" x2="46" y2="200" stroke="#17352a" stroke-width="1.4"/>';
   out+='<line x1="46" y1="200" x2="318" y2="200" stroke="#17352a" stroke-width="1.4"/>';
-  out+=c32txt(170,12,"Potential energy (kJ)",11.5,false);
-  out+=c32txt(182,220,"Reaction progress",11.5,false);
+  out+=figText(170,12,"Potential energy (kJ)",11.5,false);
+  out+=figText(182,220,"Reaction progress",11.5,false);
   out+='<path d="M66 '+yR+' L118 '+yR+' C150 '+yR+' 164 '+yK+' 188 '+yK+' C212 '+yK+' 226 '+yP+' 248 '+yP+' L302 '+yP+'" fill="none" stroke="#17352a" stroke-width="2.2"/>';
   out+='<path d="M66 '+yR+' L118 '+yR+' C150 '+yR+' 164 '+fmt(yC,1)+' 188 '+fmt(yC,1)+' C212 '+fmt(yC,1)+' 226 '+yP+' 248 '+yP+' L302 '+yP+'" fill="none" stroke="#b3541e" stroke-width="2" stroke-dasharray="6 4"/>';
-  out+=c32txt(92,yR-13,"Reactants",12,true);
-  out+=c32txt(275,yP-13,"Products",12,true);
-  out+=c32txt(188,yK-13,"Peak without catalyst: "+peak+" kJ",11.5,false);
-  out+=c32txt(238,yC-12,"Peak with catalyst: "+cat+" kJ",11.5,false,"middle","#b3541e");
+  out+=figText(92,yR-13,"Reactants",12,true);
+  out+=figText(275,yP-13,"Products",12,true);
+  out+=figText(188,yK-13,"Peak without catalyst: "+peak+" kJ",11.5,false);
+  out+=figText(238,yC-12,"Peak with catalyst: "+cat+" kJ",11.5,false,"middle",{fill:"#b3541e"});
   return out+'</svg>';
 }
 function c32smooth(pts){
@@ -173,13 +170,13 @@ function c32titrSVG(dir,xlab){
   var out='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Titration curve">';
   [0,7,14].forEach(function(ph){
     out+='<line x1="52" y1="'+fmt(Y(ph),1)+'" x2="314" y2="'+fmt(Y(ph),1)+'" stroke="#cfe4d6" stroke-width="1"/>';
-    out+=c32txt(42,Y(ph),String(ph),10.5,false,"end");
+    out+=figText(42,Y(ph),String(ph),10.5,false,"end");
   });
   out+='<line x1="52" y1="24" x2="52" y2="212" stroke="#17352a" stroke-width="1.4"/>';
   out+='<line x1="52" y1="212" x2="314" y2="212" stroke="#17352a" stroke-width="1.4"/>';
   out+='<path d="'+c32smooth(pts)+'" fill="none" stroke="#17352a" stroke-width="2.2"/>';
-  out+=c32txt(30,26,"pH",12,true);
-  out+=c32txt(183,234,xlab,11.5,false);
+  out+=figText(30,26,"pH",12,true);
+  out+=figText(183,234,xlab,11.5,false);
   return out+'</svg>';
 }
 function c32heatSVG(){
@@ -187,8 +184,8 @@ function c32heatSVG(){
   var out='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Heating curve">';
   out+='<line x1="46" y1="20" x2="46" y2="200" stroke="#17352a" stroke-width="1.4"/>';
   out+='<line x1="46" y1="200" x2="318" y2="200" stroke="#17352a" stroke-width="1.4"/>';
-  out+=c32txt(170,12,"Temperature",11.5,false);
-  out+=c32txt(182,220,"Heat added",11.5,false);
+  out+=figText(170,12,"Temperature",11.5,false);
+  out+=figText(182,220,"Heat added",11.5,false);
   out+='<polyline points="58,188 100,152 158,152 208,96 266,96 310,58" fill="none" stroke="#17352a" stroke-width="2.2"/>';
   return out+'</svg>';
 }
@@ -204,12 +201,12 @@ function c32cellSVG(lLab,lIon,rLab,rIon,saltLab){
   out+='<rect x="261" y="52" width="13" height="104" fill="#b9c4cc" stroke="#17352a" stroke-width="1.6"/>';
   out+='<path d="M92 52 L92 38 L267 38 L267 52" fill="none" stroke="#17352a" stroke-width="2"/>';
   out+='<circle cx="180" cy="38" r="13" fill="#ffffff" stroke="#17352a" stroke-width="1.8"/>';
-  out+=c32txt(180,38,"V",12,true);
-  out+=c32txt(180,82,saltLab,11.5,true);
-  out+=c32txt(95,178,lIon,11,false);
-  out+=c32txt(265,178,rIon,11,false);
-  out+=c32txt(95,234,lLab,12,true);
-  out+=c32txt(265,234,rLab,12,true);
+  out+=figText(180,38,"V",12,true);
+  out+=figText(180,82,saltLab,11.5,true);
+  out+=figText(95,178,lIon,11,false);
+  out+=figText(265,178,rIon,11,false);
+  out+=figText(95,234,lLab,12,true);
+  out+=figText(265,234,rLab,12,true);
   return out+'</svg>';
 }
 function c32electroSVG(name){
@@ -224,9 +221,9 @@ function c32electroSVG(name){
   out+='<path d="M188 40 L214 40 L214 58" fill="none" stroke="#17352a" stroke-width="2"/>';
   out+='<line x1="172" y1="25" x2="172" y2="55" stroke="#17352a" stroke-width="3"/>';
   out+='<line x1="188" y1="33" x2="188" y2="47" stroke="#17352a" stroke-width="6"/>';
-  out+=c32txt(170,184,"Molten "+short,12,true);
-  out+=c32txt(124,234,"Electrode",12,true);
-  out+=c32txt(214,234,"Electrode",12,true);
+  out+=figText(170,184,"Molten "+short,12,true);
+  out+=figText(124,234,"Electrode",12,true);
+  out+=figText(214,234,"Electrode",12,true);
   return out+'</svg>';
 }
 
@@ -279,13 +276,13 @@ function c32mbSVG(tLow,tHigh){
   out+='<line x1="'+x0+'" y1="24" x2="'+x0+'" y2="'+yb+'" stroke="#17352a" stroke-width="1.4"/>';
   out+='<line x1="'+x0+'" y1="'+yb+'" x2="'+x1+'" y2="'+yb+'" stroke="#17352a" stroke-width="1.4"/>';
   out+='<line x1="'+fmt(X(Ea),1)+'" y1="34" x2="'+fmt(X(Ea),1)+'" y2="'+yb+'" stroke="#b3541e" stroke-width="1.6" stroke-dasharray="5 4"/>';
-  out+=c32txt(X(Ea)+2,26,"Ea",11.5,true,"start","#b3541e");
+  out+=figText(X(Ea)+2,26,"Ea",11.5,true,"start",{fill:"#b3541e"});
   out+='<polyline class="mb-low" points="'+ptsStr(lo)+'" fill="none" stroke="#17352a" stroke-width="2.2"/>';
   out+='<polyline class="mb-high" points="'+ptsStr(hi)+'" fill="none" stroke="#2e7d4f" stroke-width="2.2"/>';
-  out+=c32txt(pkL[0],pkL[1]-14,tLow+" \u00B0C",11.5,true);
-  out+=c32txt(pkH[0]+16,pkH[1]-14,tHigh+" \u00B0C",11.5,true,"middle","#2e7d4f");
-  out+=c32txt(30,26,"Number of particles",11,true);
-  out+=c32txt(183,234,"Particle energy",11.5,false);
+  out+=figText(pkL[0],pkL[1]-14,tLow+" \u00B0C",11.5,true);
+  out+=figText(pkH[0]+16,pkH[1]-14,tHigh+" \u00B0C",11.5,true,"middle",{fill:"#2e7d4f"});
+  out+=figText(30,26,"Number of particles",11,true);
+  out+=figText(183,234,"Particle energy",11.5,false);
   return out+'</svg>';
 }
 function c32eqConcSVG(){
@@ -299,10 +296,10 @@ function c32eqConcSVG(){
   out+='<line x1="'+x0+'" y1="'+yb+'" x2="'+x1+'" y2="'+yb+'" stroke="#17352a" stroke-width="1.4"/>';
   out+='<polyline class="eq-react" points="'+rPts.join(" ")+'" fill="none" stroke="#17352a" stroke-width="2.2"/>';
   out+='<polyline class="eq-prod" points="'+pPts.join(" ")+'" fill="none" stroke="#2e7d4f" stroke-width="2.2"/>';
-  out+=c32txt(268,164,"Reactants",11.5,true);
-  out+=c32txt(268,100,"Products",11.5,true,"middle","#2e7d4f");
-  out+=c32txt(30,26,"Concentration",11,true);
-  out+=c32txt(183,234,"Time",11.5,false);
+  out+=figText(268,164,"Reactants",11.5,true);
+  out+=figText(268,100,"Products",11.5,true,"middle",{fill:"#2e7d4f"});
+  out+=figText(30,26,"Concentration",11,true);
+  out+=figText(183,234,"Time",11.5,false);
   return out+'</svg>';
 }
 function c32titrCalcSVG(va,ca,cb,vb){
@@ -322,7 +319,7 @@ function c32titrCalcSVG(va,ca,cb,vb){
   var out='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Titration curve computed from the stated volumes and concentrations" data-eq-vb="'+fmt(vb,4)+'" data-vmax="'+vmax+'">';
   [0,7,14].forEach(function(ph){
     out+='<line x1="'+x0+'" y1="'+fmt(Y(ph),1)+'" x2="'+x1+'" y2="'+fmt(Y(ph),1)+'" stroke="#cfe4d6" stroke-width="1"/>';
-    out+=c32txt(42,Y(ph),String(ph),10.5,false,"end");
+    out+=figText(42,Y(ph),String(ph),10.5,false,"end");
   });
   out+='<line x1="'+x0+'" y1="24" x2="'+x0+'" y2="'+yb+'" stroke="#17352a" stroke-width="1.4"/>';
   out+='<line x1="'+x0+'" y1="'+yb+'" x2="'+x1+'" y2="'+yb+'" stroke="#17352a" stroke-width="1.4"/>';
@@ -330,9 +327,9 @@ function c32titrCalcSVG(va,ca,cb,vb){
   out+='<line x1="'+fmt(X(vb),1)+'" y1="'+fmt(Y(7),1)+'" x2="'+fmt(X(vb),1)+'" y2="'+yb+'" stroke="#b3541e" stroke-width="1.2" stroke-dasharray="4 3"/>';
   out+='<circle class="eq-dot" cx="'+fmt(X(vb),1)+'" cy="'+fmt(Y(7),1)+'" r="4.5" fill="#b3541e"/>';
   var anchorEnd=X(vb)>x0+(x1-x0)*0.52;
-  out+=c32txt(anchorEnd?X(vb)-9:X(vb)+9,Y(7)-16,"equivalence point",11,true,anchorEnd?"end":"start","#b3541e");
-  out+=c32txt(30,26,"pH",12,true);
-  out+=c32txt(183,234,"Volume of base added",11.5,false);
+  out+=figText(anchorEnd?X(vb)-9:X(vb)+9,Y(7)-16,"equivalence point",11,true,anchorEnd?"end":"start",{fill:"#b3541e"});
+  out+=figText(30,26,"pH",12,true);
+  out+=figText(183,234,"Volume of base added",11.5,false);
   return out+'</svg>';
 }
 function c32titrDiproticSVG(vb2){
@@ -345,17 +342,17 @@ function c32titrDiproticSVG(vb2){
   var out='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic titration curve for a diprotic acid, with two equivalence points" data-vb2="'+fmt(vb2,4)+'">';
   [0,7,14].forEach(function(ph){
     out+='<line x1="'+x0+'" y1="'+fmt(Y(ph),1)+'" x2="'+x1+'" y2="'+fmt(Y(ph),1)+'" stroke="#cfe4d6" stroke-width="1"/>';
-    out+=c32txt(42,Y(ph),String(ph),10.5,false,"end");
+    out+=figText(42,Y(ph),String(ph),10.5,false,"end");
   });
   out+='<line x1="'+x0+'" y1="24" x2="'+x0+'" y2="'+yb+'" stroke="#17352a" stroke-width="1.4"/>';
   out+='<line x1="'+x0+'" y1="'+yb+'" x2="'+x1+'" y2="'+yb+'" stroke="#17352a" stroke-width="1.4"/>';
   out+='<path d="'+c32smooth(pts)+'" fill="none" stroke="#17352a" stroke-width="2.2"/>';
   out+='<circle class="eq-dot1" cx="'+fmt(X(vb2/2),1)+'" cy="'+fmt(Y(5.6),1)+'" r="4" fill="#b3541e"/>';
   out+='<circle class="eq-dot2" cx="'+fmt(X(vb2),1)+'" cy="'+fmt(Y(9.8),1)+'" r="4.5" fill="#b3541e"/>';
-  out+=c32txt(X(vb2/2)-8,Y(5.6)-14,"first equivalence point",10.5,true,"end","#b3541e");
-  out+=c32txt(X(vb2)+8,Y(9.8)-14,"second equivalence point",10.5,true,"start","#b3541e");
-  out+=c32txt(30,26,"pH",12,true);
-  out+=c32txt(183,234,"Volume of base added",11.5,false);
+  out+=figText(X(vb2/2)-8,Y(5.6)-14,"first equivalence point",10.5,true,"end",{fill:"#b3541e"});
+  out+=figText(X(vb2)+8,Y(9.8)-14,"second equivalence point",10.5,true,"start",{fill:"#b3541e"});
+  out+=figText(30,26,"pH",12,true);
+  out+=figText(183,234,"Volume of base added",11.5,false);
   return out+'</svg>';
 }
 function c32beakerSVG(stripMetal,ionLabel){
@@ -364,9 +361,9 @@ function c32beakerSVG(stripMetal,ionLabel){
   out+='<rect x="72" y="112" width="196" height="91" fill="#dceef7"/>';
   out+='<path d="M70 70 L70 205 L270 205 L270 70" fill="none" stroke="#17352a" stroke-width="2"/>';
   out+='<rect x="152" y="30" width="26" height="122" fill="#b9c4cc" stroke="#17352a" stroke-width="1.6"/>';
-  out+=c32txt(165,18,stripMetal+" strip",12,true);
-  out+=c32txt(170,182,ionLabel+" ions (aq)",11.5,false);
-  out+=c32txt(170,226,"Metal strip in an ion solution",11,false);
+  out+=figText(165,18,stripMetal+" strip",12,true);
+  out+=figText(170,182,ionLabel+" ions (aq)",11.5,false);
+  out+=figText(170,226,"Metal strip in an ion solution",11,false);
   return out+'</svg>';
 }
 function c32plateSVG(lLab,rLab,solLab,lTag,rTag){
@@ -380,12 +377,12 @@ function c32plateSVG(lLab,rLab,solLab,lTag,rTag){
   out+='<path d="M188 40 L214 40 L214 58" fill="none" stroke="#17352a" stroke-width="2"/>';
   out+='<line x1="172" y1="25" x2="172" y2="55" stroke="#17352a" stroke-width="3"/>';
   out+='<line x1="188" y1="33" x2="188" y2="47" stroke="#17352a" stroke-width="6"/>';
-  out+=c32txt(170,12,"DC power supply",11,false);
-  if(lTag)out+=c32txt(104,66,lTag,14,true,"end","#b3541e");
-  if(rTag)out+=c32txt(236,66,rTag,14,true,"start","#b3541e");
-  out+=c32txt(170,184,solLab,11.5,true);
-  out+=c32txt(124,234,lLab,12,true);
-  out+=c32txt(214,234,rLab,12,true);
+  out+=figText(170,12,"DC power supply",11,false);
+  if(lTag)out+=figText(104,66,lTag,14,true,"end",{fill:"#b3541e"});
+  if(rTag)out+=figText(236,66,rTag,14,true,"start",{fill:"#b3541e"});
+  out+=figText(170,184,solLab,11.5,true);
+  out+=figText(124,234,lLab,12,true);
+  out+=figText(214,234,rLab,12,true);
   return out+'</svg>';
 }
 

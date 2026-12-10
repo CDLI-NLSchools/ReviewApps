@@ -49,9 +49,6 @@ var U8R = Math.PI / 180;
 function u8tan(a) { return Math.tan(a * U8R); }
 function u8sin(a) { return Math.sin(a * U8R); }
 function u8cos(a) { return Math.cos(a * U8R); }
-function u8svg(inner, W, H, label) {
-  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + label + '">' + inner + '</svg>';
-}
 function u8ln(x1, y1, x2, y2, dash, w) {
   return '<line x1="' + fmt(x1, 1) + '" y1="' + fmt(y1, 1) + '" x2="' + fmt(x2, 1) + '" y2="' + fmt(y2, 1) + '" stroke="' + FIG_INK + '" stroke-width="' + (w || 2) + '"' + (dash ? ' stroke-dasharray="5 4"' : '') + '/>';
 }
@@ -76,7 +73,7 @@ function u8ElevFig(ang, distTxt, hTxt) {
   inner += _txt(E[0] + 34, E[1] - 12, ang + "°", 12, false);
   inner += _txt((E[0] + F[0]) / 2, 198, distTxt, 12, false);
   inner += _txt(F[0] + 16, (F[1] + T[1]) / 2, hTxt, 12, false, "start");
-  return u8svg(inner, 330, 212, "Angle of elevation diagram");
+  return figSVG(330,212,inner,"Angle of elevation diagram",{fixed:true});
 }
 function u8DepressFig(ang, hTxt, dTxt) {
   var vert = 128, run = vert / u8tan(ang);
@@ -88,7 +85,7 @@ function u8DepressFig(ang, hTxt, dTxt) {
   inner += _txt(T[0] + 42, T[1] + 13, ang + "°", 12, false);
   inner += _txt(T[0] - 14, (T[1] + W[1]) / 2, hTxt, 12, false, "end");
   inner += _txt((W[0] + B[0]) / 2, W[1] + 16, dTxt, 12, false);
-  return u8svg(inner, 330, 212, "Angle of depression diagram");
+  return figSVG(330,212,inner,"Angle of depression diagram",{fixed:true});
 }
 function u8RTFig(angTxt, abTxt, bcTxt, acTxt) {
   var A = [48, 172], B = [256, 172], C = [256, 52];
@@ -99,7 +96,7 @@ function u8RTFig(angTxt, abTxt, bcTxt, acTxt) {
   inner += _txt((A[0] + B[0]) / 2, A[1] + 17, abTxt, 12, false);
   inner += _txt(B[0] + 14, (B[1] + C[1]) / 2, bcTxt, 12, false, "start");
   inner += _txt((A[0] + C[0]) / 2 - 16, (A[1] + C[1]) / 2 - 8, acTxt, 12, false);
-  return u8svg(inner, 330, 205, "Right triangle ABC, right angled at B");
+  return figSVG(330,205,inner,"Right triangle ABC, right angled at B",{fixed:true});
 }
 function u8TwoOppFig(a1, a2, hTxt) {
   var vert = 138, r1 = vert / u8tan(a1), r2 = vert / u8tan(a2), mx = Math.max(r1, r2), sc = 118 / mx;
@@ -109,7 +106,7 @@ function u8TwoOppFig(a1, a2, hTxt) {
   inner += _txt(T[0] - 30, T[1] + 14, a1 + "°", 12, false) + _txt(T[0] + 30, T[1] + 14, a2 + "°", 12, false);
   inner += _txt(T[0] - 12, (T[1] + F[1]) / 2, hTxt, 12, false, "end");
   inner += _txt(L[0], L[1] + 16, "point 1", 11.5, false) + _txt(R[0], R[1] + 16, "point 2", 11.5, false);
-  return u8svg(inner, 334, 200, "Two points on opposite sides, seen from the top");
+  return figSVG(334,200,inner,"Two points on opposite sides, seen from the top",{fixed:true});
 }
 function u8TwoSameFig(aNear, aFar, hTxt) {
   var vert = 138, rn = vert / u8tan(aNear), rf = vert / u8tan(aFar), sc = 218 / rf;
@@ -119,7 +116,7 @@ function u8TwoSameFig(aNear, aFar, hTxt) {
   inner += _txt(T[0] + 30, T[1] + 24, aNear + "°", 12, false) + _txt(T[0] + 62, T[1] + 10, aFar + "°", 12, false);
   inner += _txt(T[0] - 12, (T[1] + F[1]) / 2, hTxt, 12, false, "end");
   inner += _txt(N[0], N[1] + 16, "near", 11.5, false) + _txt(Fa[0], Fa[1] + 16, "far", 11.5, false);
-  return u8svg(inner, 334, 200, "Two points on the same side, seen from the top");
+  return figSVG(334,200,inner,"Two points on the same side, seen from the top",{fixed:true});
 }
 function u8SplitFig(mode, l1, l2) {
   var inner = "";
@@ -138,7 +135,7 @@ function u8SplitFig(mode, l1, l2) {
     inner = '<rect x="52" y="58" width="238" height="118" fill="none" stroke="' + FIG_INK + '" stroke-width="2"/>' + u8ln(52, 176, 290, 58);
     inner += _txt(171, 192, l1, 12, false) + _txt(38, 117, l2, 12, false, "end");
   }
-  return u8svg(inner, 334, 208, "Diagram made of right triangles");
+  return figSVG(334,208,inner,"Diagram made of right triangles",{fixed:true});
 }
 /* Diagram coverage additions (November 2026): helpers for the entries that
    had no figure or only a partial one. Labels come from each draw's own
@@ -157,7 +154,7 @@ function u8RTFigV(L, angTxt, abTxt, bcTxt, acTxt) {
   if (abTxt) inner += _txt((A[0] + B[0]) / 2, A[1] + 17, abTxt, 12, false);
   if (bcTxt) inner += _txt(B[0] + 14, (B[1] + C[1]) / 2, bcTxt, 12, false, "start");
   if (acTxt) inner += _txt((A[0] + C[0]) / 2 - 16, (A[1] + C[1]) / 2 - 8, acTxt, 12, false);
-  return u8svg(inner, 330, 205, "Right triangle diagram");
+  return figSVG(330,205,inner,"Right triangle diagram",{fixed:true});
 }
 /* Two sighting points on the same side of a tree: far angle aF, near angle
    aN, the points sTxt apart, tree height hTxt. The geometry is solved from
@@ -174,7 +171,7 @@ function u8TwoElevFig(aF, aN, sTxt, hTxt) {
   inner += _txt(N[0] + 30, ground - 12, aN + "°", 12, false);
   inner += _txt((F[0] + N[0]) / 2, ground + 16, sTxt, 12, false);
   inner += _txt(treeX + 13, (ground + T[1]) / 2, hTxt, 12, false, "start");
-  return u8svg(inner, 334, 208, "Two angles of elevation to the top of a tree");
+  return figSVG(334,208,inner,"Two angles of elevation to the top of a tree",{fixed:true});
 }
 /* Two points on opposite sides of a lighthouse, p1 and p2 metres from its
    base. The post sits between the points and the spacing follows p1 and p2. */
@@ -187,7 +184,7 @@ function u8OppPointsFig(p1, p2) {
   inner += '<circle cx="' + fmt(x1, 1) + '" cy="' + ground + '" r="3.2" fill="' + FIG_ACC + '"/>';
   inner += _txt((x0 + cx) / 2, ground + 16, p1 + " m", 12, false);
   inner += _txt((cx + x1) / 2, ground + 16, p2 + " m", 12, false);
-  return u8svg(inner, 334, 200, "Two points on opposite sides of a lighthouse");
+  return figSVG(334,200,inner,"Two points on opposite sides of a lighthouse",{fixed:true});
 }
 
 E("u8-elev-or-depress", 8, ["5.1"], 1, "gen", function () {

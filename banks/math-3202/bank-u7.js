@@ -40,9 +40,6 @@
 // BIMODAL: u7-pk-trans-algebra=a
 /* ===== Unit 7 ===== */
 /* Math 3202 Unit 7: Properties of Figures. Helpers prefixed u7. */
-function u7txt(x,y,str,anchor,size,bold){
-  return '<text x="'+fmt(x,1)+'" y="'+fmt(y,1)+'" font-size="'+(size||13)+'" fill="'+FIG_INK+'" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="'+(anchor||"middle")+'" dominant-baseline="central"'+(bold?' font-weight="bold"':"")+'>'+str+'</text>';
-}
 /* Distractor builder for degree or plain numeric answers. cands: [{v, fb}] named errors.
    shufflePick: when true and more than 3 candidates survive, choose 3 at random. */
 function u7mkD(ans, cands, suf, shufflePick){
@@ -94,12 +91,12 @@ function u7polySVG(pts,o){
     out+='<line x1="'+fmt(to[0],1)+'" y1="'+fmt(to[1],1)+'" x2="'+fmt(E[0],1)+'" y2="'+fmt(E[1],1)+'" stroke="'+FIG_INK+'" stroke-width="1.6" stroke-dasharray="5 4"/>';
     var ox=other[0]-to[0], oy=other[1]-to[1], ol=Math.hypot(ox,oy)||1;
     var bx=dir[0]+ox/ol, by=dir[1]+oy/ol, bl=Math.hypot(bx,by)||1;
-    out+=u7txt(to[0]+bx/bl*27, to[1]+by/bl*27, o.extLab||"?", "middle", 12.5);
+    out+=figText(to[0]+bx/bl*27,to[1]+by/bl*27,o.extLab||"?",12.5,false,"middle");
   }
   for(var j=0;j<n;j++){
     var V=P[j], vx=V[0]-G[0], vy=V[1]-G[1], vl=Math.hypot(vx,vy)||1;
-    if(o.L && o.L[j]) out+=u7txt(V[0]+vx/vl*16, V[1]+vy/vl*16, o.L[j], "middle", 14, true);
-    if(o.ang && o.ang[j]) out+=u7txt(V[0]-vx/vl*25, V[1]-vy/vl*25, o.ang[j], "middle", 12.5);
+    if(o.L && o.L[j]) out+=figText(V[0]+vx/vl*16,V[1]+vy/vl*16,o.L[j],14,true,"middle");
+    if(o.ang && o.ang[j]) out+=figText(V[0]-vx/vl*25,V[1]-vy/vl*25,o.ang[j],12.5,false,"middle");
   }
   return out+'</svg>';
 }

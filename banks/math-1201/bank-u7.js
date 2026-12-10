@@ -67,9 +67,6 @@ function u7names(){return pick([["A","B","C"],["D","E","F"],["G","H","J"],["K","
 function u7side(a,b){return a+b;}
 
 /* ============ u7 scene figures: drawn from each question's own values ============ */
-function u7figLine(x1,y1,x2,y2,w,dash){
-  return '<line x1="'+fmt(x1,1)+'" y1="'+fmt(y1,1)+'" x2="'+fmt(x2,1)+'" y2="'+fmt(y2,1)+'" stroke="'+FIG_INK+'" stroke-width="'+(w||2)+'"'+(dash?' stroke-dasharray="5 4"':"")+'/>';
-}
 function u7figArc(E,r,u,hx){
   var sweep=(hx*u[1]>0)?1:0;
   return '<path d="M '+fmt(E[0]+r*hx,1)+' '+fmt(E[1],1)+' A '+r+' '+r+' 0 0 '+sweep+' '+fmt(E[0]+r*u[0],1)+' '+fmt(E[1]+r*u[1],1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
@@ -96,14 +93,14 @@ function u7elevSVG(o){
   if(o.base)pts.push([o.base.x,o.base.h]);
   var T=_fit(pts,W,H,40),out="";
   var G0=T([dMin,0]),G1=T([dMax,0]);
-  out+=u7figLine(G0[0],G0[1],G1[0],G1[1],2);
+  out+=figLine(G0[0],G0[1],G1[0],G1[1],{w:2});
   var OB=T([o.objX,0]),OT=T([o.objX,o.objH]);
-  out+=u7figLine(OB[0],OB[1],OT[0],OT[1],2.4);
+  out+=figLine(OB[0],OB[1],OT[0],OT[1],{w:2.4});
   var side=o.objLabelSide||(o.objX>=mxx?"left":"right");
   if(o.objLabel)out+=_txt(OT[0]+(side==="right"?12:-12),(OT[1]+OB[1])/2,o.objLabel,12.5,false,side==="right"?"start":"end");
   if(o.base){
     var BB=T([o.base.x,0]),BT=T([o.base.x,o.base.h]);
-    out+=u7figLine(BB[0],BB[1],BT[0],BT[1],2.4);
+    out+=figLine(BB[0],BB[1],BT[0],BT[1],{w:2.4});
     if(o.base.label)out+=_txt(BB[0]-10,(BB[1]+BT[1])/2,o.base.label,12,false,"end");
   }
   o.obs.forEach(function(ob){
@@ -111,14 +108,14 @@ function u7elevSVG(o){
     var onBase=o.base&&ob.x===o.base.x;
     if(ob.eye>0&&!onBase){
       var PB=T([ob.x,0]);
-      out+=u7figLine(PB[0],PB[1],Ep[0],Ep[1],1.6);
+      out+=figLine(PB[0],PB[1],Ep[0],Ep[1],{w:1.6});
       if(ob.eyeLabel)out+=_txt(Ep[0]-8,(PB[1]+Ep[1])/2,ob.eyeLabel,11.5,false,"end");
     }
     out+='<circle cx="'+fmt(Ep[0],1)+'" cy="'+fmt(Ep[1],1)+'" r="2.6" fill="'+FIG_INK+'"/>';
-    if(ob.sights&&ob.sights.length)out+=u7figLine(Ep[0],Ep[1],OT[0],Ep[1],1.4,true);
+    if(ob.sights&&ob.sights.length)out+=figLine(Ep[0],Ep[1],OT[0],Ep[1],{w:1.4,dash:true});
     (ob.sights||[]).forEach(function(s){
       var TT=T([o.objX,s.y]);
-      out+=u7figLine(Ep[0],Ep[1],TT[0],TT[1],2);
+      out+=figLine(Ep[0],Ep[1],TT[0],TT[1],{w:2});
       var u=_vnorm(_vsub(TT,Ep));
       out+=u7figArc(Ep,20,u,hx);
       if(s.ang)out+=u7figAngLab(Ep,20,u,hx,s.ang);
@@ -126,7 +123,7 @@ function u7elevSVG(o){
   });
   (o.ground||[]).forEach(function(g){
     var A=T([g.x1,0]),B=T([g.x2,0]);
-    out+=u7figLine(A[0],A[1]-4,A[0],A[1]+4,1.4)+u7figLine(B[0],B[1]-4,B[0],B[1]+4,1.4);
+    out+=figLine(A[0],A[1]-4,A[0],A[1]+4,{w:1.4})+figLine(B[0],B[1]-4,B[0],B[1]+4,{w:1.4});
     if(g.label)out+=_txt((A[0]+B[0])/2,A[1]+16,g.label,12,false);
   });
   return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Elevation diagram">'+out+'</svg>';
@@ -142,9 +139,9 @@ function u7triSceneSVG(o){
   var W=340,H=250,wallH=(o.wallH===undefined||o.wallH===null)?o.vert:o.wallH;
   var T=_fit([[0,0],[o.ground,0],[o.ground,wallH],[o.ground,o.vert]],W,H,44);
   var F=T([0,0]),B=T([o.ground,0]),TP=T([o.ground,o.vert]),WT=T([o.ground,wallH]);
-  var out=u7figLine(F[0]-22,F[1],B[0]+22,B[1],2);
-  out+=u7figLine(B[0],B[1],WT[0],WT[1],2.4,o.dashedVert);
-  out+=u7figLine(F[0],F[1],TP[0],TP[1],2);
+  var out=figLine(F[0]-22,F[1],B[0]+22,B[1],{w:2});
+  out+=figLine(B[0],B[1],WT[0],WT[1],{w:2.4,dash:o.dashedVert});
+  out+=figLine(F[0],F[1],TP[0],TP[1],{w:2});
   if(o.vertLabel)out+=_txt(B[0]-10,(B[1]+WT[1])/2,o.vertLabel,12,false,"end");
   if(o.groundLabel)out+=_txt((F[0]+B[0])/2,F[1]+16,o.groundLabel,12,false);
   if(o.slantLabel){
@@ -157,7 +154,7 @@ function u7triSceneSVG(o){
   }
   if(o.sill){
     var sy=T([o.ground,o.sill.h])[1];
-    out+=u7figLine(B[0]-11,sy,B[0],sy,2);
+    out+=figLine(B[0]-11,sy,B[0],sy,{w:2});
     out+=_txt(B[0]-15,sy,o.sill.label,12,false,"end");
   }
   return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Right triangle scene diagram">'+out+'</svg>';
@@ -167,8 +164,8 @@ function u7triSceneSVG(o){
 function u7rectDiagSVG(w,h){
   var W=320,H=235,T=_fit([[0,0],[w,0],[w,h],[0,h]],W,H,42);
   var P00=T([0,0]),P10=T([w,0]),P11=T([w,h]),P01=T([0,h]);
-  var out=u7figLine(P00[0],P00[1],P10[0],P10[1],2)+u7figLine(P10[0],P10[1],P11[0],P11[1],2)+u7figLine(P11[0],P11[1],P01[0],P01[1],2)+u7figLine(P01[0],P01[1],P00[0],P00[1],2);
-  out+=u7figLine(P00[0],P00[1],P11[0],P11[1],1.8);
+  var out=figLine(P00[0],P00[1],P10[0],P10[1],{w:2})+figLine(P10[0],P10[1],P11[0],P11[1],{w:2})+figLine(P11[0],P11[1],P01[0],P01[1],{w:2})+figLine(P01[0],P01[1],P00[0],P00[1],{w:2});
+  out+=figLine(P00[0],P00[1],P11[0],P11[1],{w:1.8});
   out+=_txt((P00[0]+P10[0])/2,P00[1]+16,w+" m",12,false);
   out+=_txt(P00[0]-11,(P00[1]+P01[1])/2,h+" m",12,false,"end");
   var M=[(P00[0]+P11[0])/2,(P00[1]+P11[1])/2],off=_sideOff(P00,P11,P10,14);
@@ -1001,10 +998,10 @@ E("u7-pk-similar-verdict", 7, ["7.2"], 1, "gen", function () {
     if (mode === "angles") { angs2 = [angs[0] + 10, angs[1] - 10, angs[2]]; if (angs2[1] < 10) continue; }
     if (mode === "sides") { img2 = [img[0], img[1], Math.round((img[2] + 2) * 10) / 10]; }
     var P1 = u7FitTri(tr, 8, 18, 150, 140), P2 = u7FitTri(img2, 182, 18, 150, 140);
-    var body = u7Poly(P1, FIG_SHADE) + u7Poly(P2, "#ffffff");
+    var body = figPoly(P1,{fill:FIG_SHADE}) + figPoly(P2,{fill:"#ffffff"});
     body += u7TriLabels(P1, ["A", "B", "C"], angs, tr.map(function (s) { return fmt(s); }));
     body += u7TriLabels(P2, ["D", "E", "F"], angs2, img2.map(function (s) { return fmt(s); }));
-    var fig = u7Svg(345, 185, body, "Two triangles with side and angle labels");
+    var fig = figSVG(345,185,body,"Two triangles with side and angle labels",{fixed:true});
     var prompt = "Use the labels in the diagram. Which statement about triangles ABC and DEF is correct?";
     var simT = "They are similar, because matching angles are equal and matching sides are in proportion.";
     var angT = "They are not similar, because the matching angles are not all equal.";
@@ -1065,7 +1062,7 @@ E("u7-pk-similar-context", 7, ["7.5"], 2, "gen", function () {
     figB += solPoly([[85, 116], [85 + 120 * part / real, 116], [85 + 120 * part / real, 146], [85, 146]], FIG_SHADE);
     figB += solT(145, 160, fmt(mod) + " cm", 12, false);
     figB += solT(85 + 60 * part / real, 108, "?", 12, false);
-    q.figure = solSvg(340, 172, figB, "A shed and its scale model with the door shaded");
+    q.figure = figSVG(340,172,figB,"A shed and its scale model with the door shaded",{fixed:true});
     return q;
   }
   var hp = pick([1.5, 1.6, 1.8]), mult = pick([2, 3, 4, 5]);
@@ -1097,12 +1094,12 @@ E("u7-pk-draw-similar", 7, ["7.2"], 1, "gen", function () {
   var figB2 = "";
   if (isTri) {
     var PT = u7FitTri(sides, 95, 22, 160, 125);
-    figB2 = u7Poly(PT, FIG_SHADE) + solSideLabels(PT, [fmt(sides[2]) + " cm", fmt(sides[0]) + " cm", fmt(sides[1]) + " cm"]);
+    figB2 = figPoly(PT,{fill:FIG_SHADE}) + solSideLabels(PT, [fmt(sides[2]) + " cm", fmt(sides[0]) + " cm", fmt(sides[1]) + " cm"]);
   } else {
     var PQ = solQuadPts(sides, 95, 22, 160, 125);
-    if (PQ) figB2 = u7Poly(PQ, FIG_SHADE) + solSideLabels(PQ, sides.map(function (v) { return fmt(v) + " cm"; }));
+    if (PQ) figB2 = figPoly(PQ,{fill:FIG_SHADE}) + solSideLabels(PQ, sides.map(function (v) { return fmt(v) + " cm"; }));
   }
-  if (figB2) q.figure = u7Svg(345, 170, figB2, "Polygon with labelled sides");
+  if (figB2) q.figure = figSVG(345,170,figB2,"Polygon with labelled sides",{fixed:true});
   return q;
 }, ["A similar drawing multiplies every side by the same scale factor.", "Take the named side and multiply it by the scale factor."]);
 

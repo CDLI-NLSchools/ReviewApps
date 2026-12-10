@@ -166,9 +166,6 @@ var CHEM_TOKENS=[
 ];
 var CHEM_TOKEN_MAP={};
 CHEM_TOKENS.forEach(function(t){CHEM_TOKEN_MAP[t[0]]=t;});
-function chemFigTxt(x,y,str,size,bold,anchor){
-  return '<text x="'+fmt(x,1)+'" y="'+fmt(y,1)+'" font-size="'+(size||13)+'" fill="#17352a" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="'+(anchor||"middle")+'" dominant-baseline="central"'+(bold?' font-weight="bold"':"")+'>'+str+'</text>';
-}
 function chemParseSeq(str){
   var items=[],bonds=[],queued=[],i=0,pending=1;
   function clone(o){return JSON.parse(JSON.stringify(o));}
@@ -297,7 +294,7 @@ function chemFigParts(src){
       rbody+='<line x1="'+fmt(p1[0],1)+'" y1="'+fmt(p1[1],1)+'" x2="'+fmt(p2[0],1)+'" y2="'+fmt(p2[1],1)+'" stroke="'+INK+'" stroke-width="2"/>';
     }
     for(i2=0;i2<n;i2++){
-      rbody+='<circle cx="'+fmt(pts[i2][0],1)+'" cy="'+fmt(pts[i2][1],1)+'" r="16" fill="#eef6f0" stroke="'+INK+'" stroke-width="1.4"/>'+chemFigTxt(pts[i2][0],pts[i2][1],"CH\u2082",11,true);
+      rbody+='<circle cx="'+fmt(pts[i2][0],1)+'" cy="'+fmt(pts[i2][1],1)+'" r="16" fill="#eef6f0" stroke="'+INK+'" stroke-width="1.4"/>'+figText(pts[i2][0],pts[i2][1],"CH\u2082",11,true);
     }
     return {body:rbody,w:220,h:190,atoms:{C:n,H:2*n}};
   }
@@ -327,7 +324,7 @@ function chemFigParts(src){
   g.nodes.forEach(function(nd){
     var wpx=Math.max(34,nd.label.length*8.2+16);
     body+='<rect x="'+fmt(X(nd)-wpx/2,1)+'" y="'+fmt(Y(nd)-14,1)+'" width="'+fmt(wpx,1)+'" height="28" rx="7" fill="#eef6f0" stroke="'+INK+'" stroke-width="1.4"/>';
-    body+=chemFigTxt(X(nd),Y(nd)+1,nd.label,13,true);
+    body+=figText(X(nd),Y(nd)+1,nd.label,13,true);
   });
   return {body:body,w:W,h:H,atoms:atoms};
 }
@@ -347,7 +344,7 @@ function chemMultiFigure(srcs,labels){
   parts.forEach(function(p2){W=Math.max(W,p2.w); H+=p2.h+(labels?18:6);});
   var body="",y=0;
   parts.forEach(function(p2,idx){
-    if(labels){body+=chemFigTxt(14,y+13,labels[idx],13,true,"start"); y+=18;}
+    if(labels){body+=figText(14,y+13,labels[idx],13,true,"start"); y+=18;}
     body+='<g transform="translate(0,'+y+')">'+p2.body+'</g>';
     y+=p2.h+6;
   });

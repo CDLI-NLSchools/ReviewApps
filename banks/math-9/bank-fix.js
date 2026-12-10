@@ -730,11 +730,11 @@ E("u7-gap-map-time-cr", 7, ["10.19", "10.8"], 2, "gen", function () {
   var prompt = "On a map, 1 cm represents " + R + " km. Two towns are " + d + " cm apart on the map. A bus drives between the towns at " + speed + " km/h. How many hours does the drive take?";
   var sol = "Use the scale to get the real distance first, then divide by the speed: \\[ \\begin{aligned} \\text{real distance} &= " + d + " \\times " + R + " = " + real + "\\text{ km} \\\\ \\text{time} &= " + real + " \\div " + speed + " = " + hours + "\\text{ h} \\end{aligned} \\] The answer is <b>" + hours + "</b>.";
   var q = numq(prompt, hours, 0.01, sol, { mode: "gap-map-time", R: R, real: real, speed: speed });
-  var figB = solLine([60, 105], [280, 105], false, 2);
+  var figB = figLine(60,105,280,105,{dash:false,w:2});
   figB += '<circle cx="60" cy="105" r="4" fill="' + FIG_INK + '"/><circle cx="280" cy="105" r="4" fill="' + FIG_INK + '"/>';
   figB += solT(170, 80, fmt(d) + " cm", 13, false);
   figB += solT(170, 134, "1 cm represents " + fmt(R) + " km", 12, false);
-  q.figure = solSvg(340, 160, figB, "Map distance between two towns");
+  q.figure = figSVG(340,160,figB,"Map distance between two towns",{fixed:true});
   return q;
 }, ["The map measurement must be converted to a real distance before the speed can be used.", "Multiply the map distance by the scale value as the first step."]);
 
@@ -779,7 +779,7 @@ E("u7-gap-perimeter-scale-cr", 7, ["10.17", "10.15"], 2, "gen", function () {
   var q = numq(prompt, ans, 0.01, sol, { mode: "gap-perimeter-scale", k: k, P: P });
   if (a + b > c && a + c > b && b + c > a) {
     var P1 = u7FitTri([a, b, c], 16, 28, 128, 112), P2 = u7FitTri([a * k, b * k, c * k], 192, 28, 128, 112);
-    q.figure = u7Svg(345, 165, u7Poly(P1, FIG_SHADE) + solSideLabels(P1, [fmt(c) + " cm", fmt(a) + " cm", fmt(b) + " cm"]) + u7Poly(P2, "#ffffff") + solSideLabels(P2, ["?", fmt(ai) + " cm", "?"]), "An original triangle and a similar triangle with side labels");
+    q.figure = figSVG(345,165,figPoly(P1,{fill:FIG_SHADE}) + solSideLabels(P1, [fmt(c) + " cm", fmt(a) + " cm", fmt(b) + " cm"]) + figPoly(P2,{fill:"#ffffff"}) + solSideLabels(P2, ["?", fmt(ai) + " cm", "?"]),"An original triangle and a similar triangle with side labels",{fixed:true});
   }
   return q;
 }, ["Perimeters scale by the same factor as the sides, and that factor comes from the one known pair.", "Divide the image side by its matching original side as the first step."]);

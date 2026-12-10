@@ -248,7 +248,7 @@ function u3figArea(a, b, sides) {
   var body = "";
   body += '<rect x="' + x0 + '" y="' + y0 + '" width="' + (x2 - x0) + '" height="' + (y2 - y0) + '" fill="' + FIG_SHADE + '" fill-opacity="0.45" stroke="none"/>';
   body += '<rect x="' + x0 + '" y="' + y0 + '" width="' + (x2 - x0) + '" height="' + (y2 - y0) + '" fill="none" stroke="' + FIG_INK + '" stroke-width="2"/>';
-  body += u1figLine(x1, y0, x1, y2, 1.6) + u1figLine(x0, y1, x2, y1, 1.6);
+  body += figLine(x1,y0,x1,y2,{w:1.6}) + figLine(x0,y1,x2,y1,{w:1.6});
   body += _txt((x0 + x1) / 2, (y0 + y1) / 2 + 5, "x\u00B2", 14, false);
   body += _txt((x1 + x2) / 2, (y0 + y1) / 2 + 5, a + "x", 13, false);
   body += _txt((x0 + x1) / 2, (y1 + y2) / 2 + 5, b + "x", 13, false);
@@ -259,7 +259,7 @@ function u3figArea(a, b, sides) {
     body += _txt(x0 - 10, (y0 + y1) / 2 + 5, "x", 13, false, "end");
     body += _txt(x0 - 10, (y1 + y2) / 2 + 5, String(b), 13, false, "end");
   }
-  return u1figSvg(330, 215, body, "Area model for a product of two binomials");
+  return figSVG(330,215,body,"Area model for a product of two binomials",{fixed:true});
 }
 
 /* ============ 1. monomial times a binomial or trinomial (3.4, L1) ============ */

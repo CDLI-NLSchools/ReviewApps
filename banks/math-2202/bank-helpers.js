@@ -129,9 +129,6 @@ function u8RotHM(hm, turns) { // turns of 90 degrees clockwise, seen from above 
 }
 
 /* u7Poly from math-9 */
-function u7Poly(pts, fill, dash) {
-  return '<polygon points="' + u7Pts(pts) + '" fill="' + (fill || "none") + '" stroke="' + FIG_INK + '" stroke-width="2"' + (dash ? ' stroke-dasharray="6 4"' : "") + '/>';
-}
 
 /* u3UniqText from math-1202 */
 function u3UniqText(arr){ var s={}, i; for(i=0;i<arr.length;i++){ if(s[arr[i]]) return false; s[arr[i]]=1; } return true; }
@@ -258,7 +255,7 @@ function solBarsFig(rows, aria) {
     out += solT(92 + r.len * sc + 16, y + 8, r.lab, 12, false);
     y += 42;
   });
-  return solSvg(340, Math.max(y + 6, 80), out, aria);
+  return figSVG(340,Math.max(y + 6, 80),out,aria,{fixed:true});
 }
 
 /* u3CylFig from math-1202 */
@@ -382,7 +379,7 @@ function u7FigTri(oL,aL,hL,angL){
   s+='<polygon points="55,50 55,165 245,165" fill="'+FIG_SHADE+'" fill-opacity="0.30" stroke="'+FIG_INK+'" stroke-width="2"/>';
   s+='<path d="M 67 165 L 67 153 L 55 153" fill="none" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
   s+='<path d="M 219 165 A 26 26 0 0 1 228 154" fill="none" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
-  s+=u7Txt(24,108,oL,13); s+=u7Txt(150,185,aL,13); s+=u7Txt(163,92,hL,13); s+=u7Txt(200,150,angL,13);
+  s+=figText(24,108,oL,13); s+=figText(150,185,aL,13); s+=figText(163,92,hL,13); s+=figText(200,150,angL,13);
   return s+'</svg>';
 }
 
@@ -398,9 +395,6 @@ function u4Hrs(v){return fmt(v)+" hours";}
 
 /* PK tranche helper transport, round 4 (Nov 15, 2026). */
 /* u8T from math-8 */
-function u8T(x, y, str, size, bold, anchor) {
-  return '<text x="' + fmt(x, 1) + '" y="' + fmt(y, 1) + '" font-size="' + (size || 12) + '" fill="' + FIG_INK + '" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="' + (anchor || "middle") + '" dominant-baseline="central"' + (bold ? ' font-weight="bold"' : "") + '>' + str + '</text>';
-}
 
 /* u2RectFig from math-1202 */
 function u2RectFig(L,Wd){
@@ -470,7 +464,7 @@ function u7FigPair(w1,h1,t1,w2,h2,t2){
   var s='<svg viewBox="0 0 300 180" width="300" height="180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two rectangles diagram">';
   s+='<rect x="30" y="'+fmt(135-h1*u1,1)+'" width="'+fmt(w1*u1,1)+'" height="'+fmt(h1*u1,1)+'" fill="'+FIG_SHADE+'" fill-opacity="0.30" stroke="'+FIG_INK+'" stroke-width="2"/>';
   s+='<rect x="175" y="'+fmt(135-h2*u2,1)+'" width="'+fmt(w2*u2,1)+'" height="'+fmt(h2*u2,1)+'" fill="'+FIG_SHADE+'" fill-opacity="0.30" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  s+=u7Txt(30+w1*u1/2,155,t1,12); s+=u7Txt(175+w2*u2/2,155,t2,12);
+  s+=figText(30+w1*u1/2,155,t1,12); s+=figText(175+w2*u2/2,155,t2,12);
   return s+'</svg>';
 }
 
@@ -481,11 +475,11 @@ function u7FigTriPair(t1,t2){
     var bx=x0, by=172, tx=x0, ty=by-t.o*s, rx=x0+t.a*s;
     var out='<polygon points="'+fmt(tx,1)+','+fmt(ty,1)+' '+fmt(bx,1)+','+by+' '+fmt(rx,1)+','+by+'" fill="'+FIG_SHADE+'" fill-opacity="0.30" stroke="'+FIG_INK+'" stroke-width="2"/>';
     out+='<path d="M '+(bx+13)+' '+by+' L '+(bx+13)+' '+(by-13)+' L '+bx+' '+(by-13)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="1.5"/>';
-    if(t.oL) out+=u7Txt(bx-15,(by+ty)/2,t.oL,12);
-    if(t.aL) out+=u7Txt((bx+rx)/2,by+16,t.aL,12);
-    if(t.hL) out+=u7Txt((tx+rx)/2+17,(ty+by)/2-4,t.hL,12);
-    if(t.angL) out+=u7Txt(rx-24,by-12,t.angL,12);
-    if(t.tL) out+=u7Txt(tx+17,ty+11,t.tL,12);
+    if(t.oL) out+=figText(bx-15,(by+ty)/2,t.oL,12);
+    if(t.aL) out+=figText((bx+rx)/2,by+16,t.aL,12);
+    if(t.hL) out+=figText((tx+rx)/2+17,(ty+by)/2-4,t.hL,12);
+    if(t.angL) out+=figText(rx-24,by-12,t.angL,12);
+    if(t.tL) out+=figText(tx+17,ty+11,t.tL,12);
     return out;
   }
   var s='<svg viewBox="0 0 320 205" width="320" height="205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two right triangles">';
@@ -541,18 +535,17 @@ function u8HM(hm, x0, y0, cell) {
   var s = "", r, c;
   for (r = 0; r < hm.length; r++) for (c = 0; c < hm[r].length; c++) {
     s += u8Rect(x0 + c * cell, y0 + r * cell, cell, cell, hm[r][c] > 0 ? FIG_SHADE : "#ffffff");
-    s += u8T(x0 + c * cell + cell / 2, y0 + r * cell + cell / 2 + 1, fmt(hm[r][c]), 13, true);
+    s += figText(x0 + c * cell + cell / 2,y0 + r * cell + cell / 2 + 1,fmt(hm[r][c]),13,true);
   }
   var w = hm[0].length * cell, h = hm.length * cell;
-  s += u8T(x0 + w / 2, y0 - 11, "BACK", 10, true);
-  s += u8T(x0 + w / 2, y0 + h + 12, "FRONT", 10, true);
-  s += u8T(x0 - 13, y0 + h / 2, "L", 10, true);
-  s += u8T(x0 + w + 13, y0 + h / 2, "R", 10, true);
+  s += figText(x0 + w / 2,y0 - 11,"BACK",10,true);
+  s += figText(x0 + w / 2,y0 + h + 12,"FRONT",10,true);
+  s += figText(x0 - 13,y0 + h / 2,"L",10,true);
+  s += figText(x0 + w + 13,y0 + h / 2,"R",10,true);
   return s;
 }
 
 /* u7Pts from math-9 */
-function u7Pts(pts) { return pts.map(function (p) { return fmt(p[0], 1) + "," + fmt(p[1], 1); }).join(" "); }
 
 /* solT from math-9 */
 function solT(x, y, str, size, bold) {
@@ -563,7 +556,6 @@ function solT(x, y, str, size, bold) {
 function u4pt(cx,cy,r,deg){var t=deg*Math.PI/180;return [cx+r*Math.sin(t), cy-r*Math.cos(t)];}
 
 /* u7Txt from math-1202 */
-function u7Txt(x,y,str,size,anchor){ return '<text x="'+fmt(x,1)+'" y="'+fmt(y,1)+'" font-size="'+(size||13)+'" fill="'+FIG_INK+'" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="'+(anchor||"middle")+'" dominant-baseline="central">'+str+'</text>'; }
 
 /* PK tranche helper transport, final round (Nov 15, 2026). */
 /* u8Rect from math-8 */
@@ -572,26 +564,14 @@ function u8Rect(x, y, w, h, fill) {
 }
 
 /* u7T from math-9 */
-function u7T(x, y, str, size, bold, anchor) {
-  return '<text x="' + fmt(x, 1) + '" y="' + fmt(y, 1) + '" font-size="' + (size || 13) + '" fill="' + FIG_INK + '" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="' + (anchor || "middle") + '" dominant-baseline="central"' + (bold ? ' font-weight="bold"' : "") + '>' + str + '</text>';
-}
 
 /* solSvg from math-9 */
-function solSvg(W, H, body, aria) {
-  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + aria + '">' + body + '</svg>';
-}
 
 /* PK tranche helper transport, final round (Nov 15, 2026). */
 /* u8Svg from math-8 */
-function u8Svg(W, H, body, aria) {
-  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + aria + '">' + body + '</svg>';
-}
 
 /* PK tranche helper transport, final round (Nov 15, 2026). */
 /* u8Key from math-8 */
 function u8Key(a) { return JSON.stringify(a); }
 
 /* u7Svg from math-9 */
-function u7Svg(W, H, body, aria) {
-  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + aria + '">' + body + '</svg>';
-}

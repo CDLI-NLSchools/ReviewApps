@@ -92,7 +92,6 @@ var S6M_HIGH = {
   ]
 };
 function s6mf1(x){return Math.round(x*10)/10;}
-function s6mtxt(x,y,s,size,bold,anchor,fill){return '<text x="'+s6mf1(x)+'" y="'+s6mf1(y)+'" font-size="'+(size||13)+'" fill="'+(fill||S6M_INK)+'" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="'+(anchor||"middle")+'" dominant-baseline="central"'+(bold?' font-weight="bold"':"")+'>'+s+'</text>';}
 function s6mpcode(p){var t=Math.round(p*10)%1000;return ("00"+t).slice(-3);}
 function s6mpdecode(c){var n=parseInt(c,10);return (n<500?1000+n/10:900+n/10);}
 function s6mcompass(deg){return S6M_COMPASS[Math.round(((deg%360)+360)%360/45)%8];}
@@ -140,8 +139,8 @@ function s6misobars(cx,cy,spacing,p0,letter,col){
     out+='<ellipse cx="'+s6mf1(cx)+'" cy="'+s6mf1(cy)+'" rx="'+s6mf1(spacing*k*1.55)+'" ry="'+s6mf1(spacing*k*1.12)+'" fill="none" stroke="'+S6M_ISO+'" stroke-width="1.3"/>';
   }
   out+='<circle cx="'+s6mf1(cx)+'" cy="'+s6mf1(cy)+'" r="3.2" fill="'+col+'"/>';
-  out+=s6mtxt(cx,cy-16,letter,21,true,"middle",col);
-  out+=s6mtxt(cx,cy+30,String(Math.round(p0)),12,false,"middle",col);
+  out+=figText(cx,cy-16,letter,21,true,"middle",{fill:col});
+  out+=figText(cx,cy+30,String(Math.round(p0)),12,false,"middle",{fill:col});
   return out;
 }
 function s6mstationSVG(t){
@@ -151,10 +150,10 @@ function s6mstationSVG(t){
   if(d.fill>=4) out+='<circle cx="'+s6mf1(t.x)+'" cy="'+s6mf1(t.y)+'" r="6.2" fill="'+S6M_INK+'"/>';
   else if(d.fill===3) out+='<path d="M'+s6mf1(t.x)+','+s6mf1(t.y-6.2)+' A 6.2 6.2 0 0 1 '+s6mf1(t.x)+','+s6mf1(t.y+6.2)+' Z" fill="'+S6M_INK+'"/>';
   else if(d.fill===1) out+='<path d="M'+s6mf1(t.x)+','+s6mf1(t.y-6.2)+' A 6.2 6.2 0 0 1 '+s6mf1(t.x)+','+s6mf1(t.y+6.2)+' L'+s6mf1(t.x)+','+s6mf1(t.y)+' Z" fill="'+S6M_INK+'" opacity="0.55"/>';
-  out+=s6mtxt(t.x-16, t.y-13, String(d.T), 13, true, "middle");
-  out+=s6mtxt(t.x-16, t.y+15, String(d.Td), 13, false, "middle");
-  out+=s6mtxt(t.x+19, t.y-13, s6mpcode(d.P), 12, false, "middle");
-  out+=s6mtxt(t.x+(t.name==="Deer Lake"?-4:0), t.y+(t.name==="Deer Lake"?-30:29), t.name, t.name.length>14?10:11.5, true, "middle");
+  out+=figText(t.x-16,t.y-13,String(d.T),13,true,"middle");
+  out+=figText(t.x-16,t.y+15,String(d.Td),13,false,"middle");
+  out+=figText(t.x+19,t.y-13,s6mpcode(d.P),12,false,"middle");
+  out+=figText(t.x+(t.name==="Deer Lake"?-4:0),t.y+(t.name==="Deer Lake"?-30:29),t.name,(t.name.length>14?10:11.5)||13,true,"middle");
   return out;
 }
 function s6mfrontPts(cx,cy,dir,len,bend){
@@ -226,19 +225,19 @@ function s6mMapSVG(sc, showNames){
   out+='<rect x="1" y="1" width="'+(sc.W-2)+'" height="'+(sc.H-2)+'" fill="#eef4f9" stroke="'+S6M_ISO+'" stroke-width="1.5"/>';
   S6M_PATHS.forEach(function(d){ out+='<path d="'+d+'" fill="'+S6M_LAND+'" stroke="'+S6M_INK+'" stroke-width="1.6"/>'; });
   if(sc.view==="labrador"){
-    out+=s6mtxt(396,169,"LABRADOR SEA",12,false,"middle",S6M_ISO);
-    out+=s6mtxt(446,24,"N",13,true,"middle",S6M_INK);
+    out+=figText(396,169,"LABRADOR SEA",12,false,"middle",{fill:S6M_ISO});
+    out+=figText(446,24,"N",13,true,"middle",{fill:S6M_INK});
     out+='<polygon points="446,32 441,46 451,46" fill="'+S6M_INK+'"/>';
   } else if(sc.view==="island"){
-    out+=s6mtxt(512,459,"ATLANTIC OCEAN",12,false,"middle",S6M_ISO);
-    out+=s6mtxt(118,729,"Gulf of St. Lawrence",10.5,false,"middle",S6M_ISO);
-    out+=s6mtxt(540,334,"N",13,true,"middle",S6M_INK);
+    out+=figText(512,459,"ATLANTIC OCEAN",12,false,"middle",{fill:S6M_ISO});
+    out+=figText(118,729,"Gulf of St. Lawrence",10.5,false,"middle",{fill:S6M_ISO});
+    out+=figText(540,334,"N",13,true,"middle",{fill:S6M_INK});
     out+='<polygon points="540,342 535,356 545,356" fill="'+S6M_INK+'"/>';
   } else {
-    out+=s6mtxt(512,459,"ATLANTIC OCEAN",12,false,"middle",S6M_ISO);
-    out+=s6mtxt(396,169,"LABRADOR SEA",12,false,"middle",S6M_ISO);
-    out+=s6mtxt(118,729,"Gulf of St. Lawrence",10.5,false,"middle",S6M_ISO);
-    out+=s6mtxt(540,24,"N",13,true,"middle",S6M_INK);
+    out+=figText(512,459,"ATLANTIC OCEAN",12,false,"middle",{fill:S6M_ISO});
+    out+=figText(396,169,"LABRADOR SEA",12,false,"middle",{fill:S6M_ISO});
+    out+=figText(118,729,"Gulf of St. Lawrence",10.5,false,"middle",{fill:S6M_ISO});
+    out+=figText(540,24,"N",13,true,"middle",{fill:S6M_INK});
     out+='<polygon points="540,32 535,46 545,46" fill="'+S6M_INK+'"/>';
   }
   if(sc.low){

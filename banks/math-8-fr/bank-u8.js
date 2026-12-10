@@ -66,12 +66,6 @@
 // Block objects are shown as height maps: a labelled grid where each number
 // tells how many cubes are stacked on that square. Back row is at the top of
 // the grid, front row at the bottom, matching looking down at the object.
-function u8T(x, y, str, size, bold, anchor) {
-  return '<text x="' + fmt(x, 1) + '" y="' + fmt(y, 1) + '" font-size="' + (size || 12) + '" fill="' + FIG_INK + '" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="' + (anchor || "middle") + '" dominant-baseline="central"' + (bold ? ' font-weight="bold"' : "") + '>' + str + '</text>'; /* FMT-GEOM */
-}
-function u8Svg(W, H, body, aria) {
-  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + aria + '">' + body + '</svg>';
-}
 function u8Rect(x, y, w, h, fill) {
   return '<rect x="' + fmt(x, 1) + '" y="' + fmt(y, 1) + '" width="' + fmt(w, 1) + '" height="' + fmt(h, 1) + '" fill="' + (fill || "none") + '" stroke="' + FIG_INK + '" stroke-width="1.6"/>'; /* FMT-GEOM */
 }
@@ -80,13 +74,13 @@ function u8HM(hm, x0, y0, cell) {
   var s = "", r, c;
   for (r = 0; r < hm.length; r++) for (c = 0; c < hm[r].length; c++) {
     s += u8Rect(x0 + c * cell, y0 + r * cell, cell, cell, hm[r][c] > 0 ? FIG_SHADE : "#ffffff");
-    s += u8T(x0 + c * cell + cell / 2, y0 + r * cell + cell / 2 + 1, fmtD(hm[r][c]), 13, true);
+    s += figText(x0 + c * cell + cell / 2,y0 + r * cell + cell / 2 + 1,fmtD(hm[r][c]),13,true);
   }
   var w = hm[0].length * cell, h = hm.length * cell;
-  s += u8T(x0 + w / 2, y0 - 11, "ARRIÈRE", 10, true);
-  s += u8T(x0 + w / 2, y0 + h + 12, "AVANT", 10, true);
-  s += u8T(x0 - 13, y0 + h / 2, "G", 10, true);
-  s += u8T(x0 + w + 13, y0 + h / 2, "D", 10, true);
+  s += figText(x0 + w / 2,y0 - 11,"ARRIÈRE",10,true);
+  s += figText(x0 + w / 2,y0 + h + 12,"AVANT",10,true);
+  s += figText(x0 - 13,y0 + h / 2,"G",10,true);
+  s += figText(x0 + w + 13,y0 + h / 2,"D",10,true);
   return s;
 }
 function u8HMSize(hm, cell) { return [hm[0].length * cell + 30, hm.length * cell + 28]; }
@@ -170,15 +164,15 @@ E("u8-top-view-choice", 8, ["10.15"], 1, "gen", function () {
     if (new Set(keys).size < 4) continue;
     cands = shuffle(cands);
     var gi = cands.findIndex(function (cd) { return cd.good; });
-    var cell = 26, hmW = 3 * cell, body = u8T(160, 14, "Objet (nombres = cubes sur chaque case)", 11, true);
+    var cell = 26, hmW = 3 * cell, body = figText(160,14,"Objet (nombres = cubes sur chaque case)",11,true);
     body += u8HM(hm, 160 - hmW / 2, 30, cell);
     var cc = 13, pos = [[52, 128], [196, 128], [52, 196], [196, 196]];
     cands.forEach(function (cd, i) {
       var w = cd.g[0].length * cc, h = cd.g.length * cc;
       body += u8Occ(cd.g, pos[i][0], pos[i][1], cc);
-      body += u8T(pos[i][0] + w / 2, pos[i][1] + h + 12, "Vue " + "ABCD"[i], 11, true);
+      body += figText(pos[i][0] + w / 2,pos[i][1] + h + 12,"Vue " + "ABCD"[i],11,true);
     });
-    var fig = u8Svg(320, 252, body, "Carte des hauteurs d'un objet en cubes et quatre vues de dessus candidates étiquetées A à D");
+    var fig = figSVG(320,252,body,"Carte des hauteurs d'un objet en cubes et quatre vues de dessus candidates étiquetées A à D",{fixed:true});
     var opts = cands.map(function (cd, i) {
       return { t: "Vue " + "ABCD"[i], fb: cd.good ? "Exact. Chaque case remplie correspond à une case qui contient au moins un cube, et la rangée arrière reste à l'arrière." : cd.why };
     });
@@ -317,14 +311,14 @@ E("u8-front-view-choice", 8, ["10.15"], 1, "gen", function () {
     if (new Set(keys).size < 4) continue;
     cands = shuffle(cands);
     var gi = cands.findIndex(function (cd) { return cd.good; });
-    var cell = 24, body = u8T(160, 14, "Objet (nombres = cubes sur chaque case)", 11, true);
+    var cell = 24, body = figText(160,14,"Objet (nombres = cubes sur chaque case)",11,true);
     body += u8HM(hm, 160 - 36, 30, cell);
     var cc = 11, pos = [[40, 148], [185, 148], [40, 218], [185, 218]];
     cands.forEach(function (cd, i) {
       body += u8Sil(cd.p, pos[i][0], pos[i][1] + 30, cc);
-      body += u8T(pos[i][0] + 16, pos[i][1] + 44, "Vue " + "ABCD"[i], 11, true);
+      body += figText(pos[i][0] + 16,pos[i][1] + 44,"Vue " + "ABCD"[i],11,true);
     });
-    var fig = u8Svg(320, 268, body, "Carte des hauteurs d'un objet en cubes et quatre vues de face candidates étiquetées A à D");
+    var fig = figSVG(320,268,body,"Carte des hauteurs d'un objet en cubes et quatre vues de face candidates étiquetées A à D",{fixed:true});
     var opts = cands.map(function (cd, i) {
       return { t: "Vue " + "ABCD"[i], fb: cd.good ? "Exact. Chaque colonne correspond à la pile la plus haute de cette colonne de l'objet, lue de gauche à droite." : cd.why };
     });
@@ -356,11 +350,11 @@ E("u8-match-object", 8, ["10.9"], 2, "gen", function () {
     var altRow = ti === 0 ? "rangée avant" : "rangée arrière";
     var altCol = tj === 0 ? "à droite" : "à gauche";
     var cell = 15;
-    var body = u8T(52, 14, "DESSUS", 11, true) + u8Occ(occ, 25, 24, cell);
-    body += u8T(160, 14, "FACE", 11, true) + u8Sil(front, 130, 78, cell);
-    body += u8T(268, 14, "CÔTÉ DROIT", 11, true) + u8Sil(side, 245, 78, cell);
-    body += u8T(160, 102, "Vues d'un objet en cubes", 11, true);
-    var fig = u8Svg(320, 112, body, "Vues de dessus, de face et du côté droit d'un objet en cubes");
+    var body = figText(52,14,"DESSUS",11,true) + u8Occ(occ, 25, 24, cell);
+    body += figText(160,14,"FACE",11,true) + u8Sil(front, 130, 78, cell);
+    body += figText(268,14,"CÔTÉ DROIT",11,true) + u8Sil(side, 245, 78, cell);
+    body += figText(160,102,"Vues d'un objet en cubes",11,true);
+    var fig = figSVG(320,112,body,"Vues de dessus, de face et du côté droit d'un objet en cubes",{fixed:true});
     var corrT = "La pile la plus haute compte " + fmtD(tv) + " cubes, dans la " + rowName + " " + colName + ", et l'objet compte " + fmtD(tot) + " cubes en tout.";
     var q = mcq("Le diagramme montre les vues de dessus, de face et du côté droit d'un objet en cubes. Quelle description correspond à l'objet d'où viennent les vues ?",
       { t: corrT, fb: "Exact. La colonne la plus haute des vues de face et de côté situe la pile la plus haute, et les vues ensemble fixent le total." },
@@ -395,9 +389,9 @@ E("u8-rotate-predict", 8, ["10.10"], 2, "gen", function () {
     for (r = 0; r < hm.length; r++) for (c = 0; c < hm[0].length; c++) if (hm[r][c] > tv) { tv = hm[r][c]; ti = r; tj = c; }
     if (hm.flat().filter(function (v) { return v === tv; }).length !== 1) continue;
     var dirWord = turns === 1 ? "90° dans le sens horaire" : (turns === 2 ? "180°" : "90° dans le sens antihoraire");
-    var cell = 24, body = u8T(160, 14, "Objet avant le tour (nombres = cubes)", 11, true);
+    var cell = 24, body = figText(160,14,"Objet avant le tour (nombres = cubes)",11,true);
     body += u8HM(hm, 124, 30, cell);
-    var fig = u8Svg(320, 112, body, "Carte des hauteurs d'un objet en cubes avant une rotation");
+    var fig = figSVG(320,112,body,"Carte des hauteurs d'un objet en cubes avant une rotation",{fixed:true});
     var q = mcq("Le diagramme montre un objet en cubes sous forme de carte des hauteurs. L'objet entier est tourné de " + dirWord + " sur la table, vu de dessus. Après le tour, quelles sont les hauteurs des colonnes de la vue de face, lues de gauche à droite ? Chaque hauteur est la pile la plus haute de cette colonne.",
       { t: u8ProfStr(newFront), fb: "Exact. En tournant le plan puis en prenant la pile la plus haute de chaque nouvelle colonne, on obtient ces hauteurs." },
       [
@@ -423,9 +417,9 @@ E("u8-rotate-front-num", 8, ["10.16"], 2, "gen", function () {
   var rot = u8RotHM(hm, turns);
   var prof = u8FrontProf(rot), ans = u8SumArr(prof);
   var dirWord = turns === 1 ? "90° dans le sens horaire" : (turns === 2 ? "180°" : "90° dans le sens antihoraire");
-  var cell = 24, body = u8T(160, 14, "Objet avant le tour (nombres = cubes)", 11, true);
+  var cell = 24, body = figText(160,14,"Objet avant le tour (nombres = cubes)",11,true);
   body += u8HM(hm, 124, 30, cell);
-  var fig = u8Svg(320, 112, body, "Carte des hauteurs d'un objet en cubes avant une rotation");
+  var fig = figSVG(320,112,body,"Carte des hauteurs d'un objet en cubes avant une rotation",{fixed:true});
   var chain = prof.map(function (v, i) { return (i === 0 ? "" : " &+ ") + fmtD(v); }).join("");
   var q = numq("Le diagramme montre un objet en cubes sous forme de carte des hauteurs : chaque nombre indique combien de cubes sont empilés sur cette case. L'objet est tourné de " + dirWord + " sur la table, vu de dessus, puis on dessine la vue de face. Combien de cases paraissent dans cette vue de face ? Compte chaque case visible dans chaque colonne.",
     ans, 0,
@@ -449,11 +443,11 @@ E("u8-build-from-views", 8, ["10.17"], 2, "gen", function () {
     var optsT = [u8HMStr(hm), u8HMStr(swapped), u8HMStr(mirrored), u8HMStr(lowered)];
     if (new Set(optsT).size < 4) continue;
     var cell = 15;
-    var body = u8T(52, 14, "DESSUS", 11, true) + u8Occ(occ, 25, 24, cell);
-    body += u8T(160, 14, "FACE", 11, true) + u8Sil(front, 130, 78, cell);
-    body += u8T(268, 14, "CÔTÉ DROIT", 11, true) + u8Sil(side, 245, 78, cell);
-    body += u8T(160, 102, "Construis l'objet qui a ces vues", 11, true);
-    var fig = u8Svg(320, 112, body, "Vues de dessus, de face et du côté droit d'un objet en cubes");
+    var body = figText(52,14,"DESSUS",11,true) + u8Occ(occ, 25, 24, cell);
+    body += figText(160,14,"FACE",11,true) + u8Sil(front, 130, 78, cell);
+    body += figText(268,14,"CÔTÉ DROIT",11,true) + u8Sil(side, 245, 78, cell);
+    body += figText(160,102,"Construis l'objet qui a ces vues",11,true);
+    var fig = figSVG(320,112,body,"Vues de dessus, de face et du côté droit d'un objet en cubes",{fixed:true});
     var q = mcq("Le diagramme montre les vues de dessus, de face et du côté droit d'un objet en cubes. Quelle carte des hauteurs construit un objet qui a exactement ces vues ? Dans une carte des hauteurs, chaque nombre indique combien de cubes sont empilés sur cette case.",
       { t: optsT[0], fb: "Exact. Sa vue de dessus, ses hauteurs de colonnes de face et ses hauteurs de colonnes de côté correspondent toutes au diagramme." },
       [
@@ -476,9 +470,9 @@ E("u8-build-from-views", 8, ["10.17"], 2, "gen", function () {
 E("u8-cubes-total-num", 8, ["10.17"], 1, "gen", function () {
   var hm = u8RandHM(2, 3, 3, 7, 12);
   var tot = u8Sum(hm);
-  var cell = 26, body = u8T(160, 14, "Construis cet objet (nombres = cubes sur chaque case)", 11, true);
+  var cell = 26, body = figText(160,14,"Construis cet objet (nombres = cubes sur chaque case)",11,true);
   body += u8HM(hm, 121, 30, cell);
-  var fig = u8Svg(320, 112, body, "Carte des hauteurs d'un objet en cubes à construire");
+  var fig = figSVG(320,112,body,"Carte des hauteurs d'un objet en cubes à construire",{fixed:true});
   var flat = hm[0].concat(hm[1]);
   var q = numq("Le diagramme est le plan d'un objet en cubes : chaque nombre indique combien de cubes sont empilés sur cette case. Combien de cubes faut-il en tout pour construire l'objet ?",
     tot, 0,
@@ -492,9 +486,9 @@ E("u8-cubes-total-num", 8, ["10.17"], 1, "gen", function () {
 E("u8-front-squares-num", 8, ["10.9"], 1, "gen", function () {
   var hm = u8RandHM(2, 3, 3, 7, 12);
   var prof = u8FrontProf(hm), ans = u8SumArr(prof), tot = u8Sum(hm);
-  var cell = 26, body = u8T(160, 14, "Objet (nombres = cubes sur chaque case)", 11, true);
+  var cell = 26, body = figText(160,14,"Objet (nombres = cubes sur chaque case)",11,true);
   body += u8HM(hm, 121, 30, cell);
-  var fig = u8Svg(320, 112, body, "Carte des hauteurs d'un objet en cubes");
+  var fig = figSVG(320,112,body,"Carte des hauteurs d'un objet en cubes",{fixed:true});
   var q = numq("Le diagramme montre un objet en cubes sous forme de carte des hauteurs : chaque nombre indique combien de cubes sont empilés sur cette case. Combien de cases paraissent dans la vue de face de l'objet ? Dans la vue de face, une pile plus haute cache toute pile plus courte directement derrière elle.",
     ans, 0,
     "Dans chaque colonne, seule la pile la plus haute paraît, donc les hauteurs des colonnes sont le plus grand nombre de chaque colonne : \\[ \\begin{aligned} \\text{hauteurs de face} &= " + u8ProfStr(prof) + " \\\\ \\text{cases} &= " + prof.join(" + ") + " \\\\ &= " + fmtD(ans) + " \\end{aligned} \\] L'objet a " + fmtD(tot) + " cubes, mais la vue de face montre seulement <b>" + fmtD(ans) + "</b> cases.",
@@ -525,7 +519,7 @@ E("u8-around-point-num", 8, ["10.4"], 1, "gen", function () {
     sol = "Les angles autour du point doivent totaliser 360 degrés : \\[ \\begin{aligned} \\text{reste pour les triangles} &= 360° - " + fmtD(pair[4]) + " \\times " + fmtD(pair[1]) + "° = " + fmtD(360 - covered) + "° \\\\ \\text{triangles} &= " + fmtD(360 - covered) + "° \\div 60° \\\\ &= " + fmtD(ans) + " \\end{aligned} \\] Donc <b>" + fmtD(ans) + "</b> triangles se rencontrent au point.";
     n = pair[0] === "hexagone" ? 6 : 4;
   }
-  var fig = u8Svg(120, 120, u8RegPoly(60, 60, R, n || 6, rot), "Une tuile en polygone régulier");
+  var fig = figSVG(120,120,u8RegPoly(60, 60, R, n || 6, rot),"Une tuile en polygone régulier",{fixed:true});
   var q = numq(prompt, ans, 0, sol, { mode: "around-point-" + mode, n: n, k: k || 0 });
   q.figure = fig;
   return q;
@@ -538,7 +532,7 @@ E("u8-irregular-angle-num", 8, ["10.5"], 1, "gen", function () {
     var d = 360 - a - b - c;
     if (d < 40 || d > 160) continue;
     var R = ri(26, 34), rot = ri(0, 40);
-    var fig = u8Svg(120, 120, u8RegPoly(60, 60, R, 4, rot), "Une tuile en quadrilatère irrégulier");
+    var fig = figSVG(120,120,u8RegPoly(60, 60, R, 4, rot),"Une tuile en quadrilatère irrégulier",{fixed:true});
     var q = numq("Une tuile en quadrilatère irrégulier a trois angles intérieurs de " + fmtD(a) + " degrés, " + fmtD(b) + " degrés et " + fmtD(c) + " degrés. Les angles intérieurs de tout quadrilatère totalisent 360 degrés. Quel est le quatrième angle intérieur, en degrés ?",
       d, 0,
       "Additionne les trois angles connus et soustrais de 360 : \\[ \\begin{aligned} \\text{connus} &= " + fmtD(a) + "° + " + fmtD(b) + "° + " + fmtD(c) + "° = " + fmtD(a + b + c) + "° \\\\ \\text{quatrième angle} &= 360° - " + fmtD(a + b + c) + "° \\\\ &= " + fmtD(d) + "° \\end{aligned} \\] Donc le quatrième angle est <b>" + fmtD(d) + " degrés</b>. Des copies de tout quadrilatère forment un dallage, parce que ses quatre angles peuvent se rencontrer en un point et totaliser exactement 360 degrés.",
@@ -548,7 +542,7 @@ E("u8-irregular-angle-num", 8, ["10.5"], 1, "gen", function () {
   }
   var qf = numq("Une tuile en quadrilatère irrégulier a trois angles intérieurs de 80 degrés, 100 degrés et 90 degrés. Quel est le quatrième angle intérieur, en degrés ?",
     90, 0, "Les angles totalisent 360 degrés : \\[ \\begin{aligned} 360° - (80° + 100° + 90°) &= 90° \\end{aligned} \\] Donc le quatrième angle est <b>90 degrés</b>.", { mode: "irregular-quad", a: 80, b: 100, c: 90 });
-  qf.figure = u8Svg(120, 120, u8RegPoly(60, 60, 30, 4, 10), "Une tuile en quadrilatère irrégulier");
+  qf.figure = figSVG(120,120,u8RegPoly(60, 60, 30, 4, 10),"Une tuile en quadrilatère irrégulier",{fixed:true});
   return qf;
 }, ["Les angles intérieurs d'un quadrilatère totalisent toujours 360 degrés.", "Additionne d'abord les trois angles donnés, puis soustrais de 360."]);
 
@@ -644,9 +638,9 @@ E("u8-tess-transform", 8, ["10.7"], 1, "gen", function () {
   }
   var kind2 = mode === "translation" ? "base" : (mode === "reflection" ? "mirror" : "rot");
   var body = tile(70, 60, "base") + tile(70 + s + gap + 40, 60, kind2);
-  body += u8T(70, 60 - s / 2 - 16, "Tuile 1", 12, true) + u8T(70 + s + gap + 40, 60 - s / 2 - 16, "Tuile 2", 12, true);
+  body += figText(70,60 - s / 2 - 16,"Tuile 1",12,true) + figText(70 + s + gap + 40,60 - s / 2 - 16,"Tuile 2",12,true);
   var W = 70 + s + gap + 40 + 60;
-  var fig = u8Svg(W, 120, body, "Deux tuiles dans un motif de dallage, la deuxième une image de la première");
+  var fig = figSVG(W,120,body,"Deux tuiles dans un motif de dallage, la deuxième une image de la première",{fixed:true});
   var desc = {
     translation: "La tuile 2 est la tuile 1 glissée de côté : même taille, même sens, et le point reste près du même coin.",
     reflection: "La tuile 2 est la tuile 1 retournée : le point passe au coin correspondant de l'autre côté, comme une image miroir.",
@@ -713,8 +707,8 @@ E("u8-combo-transform", 8, ["10.8"], 2, "gen", function () {
   }
   var cx2 = 70 + s + gap + 40;
   var body = tile(70, 66, "base") + tile(cx2, 66 - lift, "flip");
-  body += u8T(70, 66 - s / 2 - 16, "Tuile 1", 12, true) + u8T(cx2, 66 - lift - s / 2 - 16, "Tuile 2", 12, true);
-  var fig = u8Svg(cx2 + 60, 132, body, "Deux tuiles dans un motif où la deuxième est retournée et décalée par rapport à la première");
+  body += figText(70,66 - s / 2 - 16,"Tuile 1",12,true) + figText(cx2,66 - lift - s / 2 - 16,"Tuile 2",12,true);
+  var fig = figSVG(cx2 + 60,132,body,"Deux tuiles dans un motif où la deuxième est retournée et décalée par rapport à la première",{fixed:true});
   var q = mcq("Le diagramme montre deux tuiles voisines dans un dallage. Chaque tuile est un triangle rectangle avec un point près d'un coin. La tuile 2 est retournée par rapport à la tuile 1, et elle est aussi plus haut et plus à droite. Quelle description convient le mieux à la transformation de la tuile 1 à la tuile 2 ?",
     { t: "Une réflexion combinée à une translation (une réflexion glissée).", fb: "Exact. La tuile est reflétée et aussi décalée, donc deux transformations agissent ensemble." },
     [
@@ -783,11 +777,11 @@ E("u8-build-max-num", 8, ["10.17"], 3, "gen", function () {
     for (rF = 0; rF < 2; rF++) for (c = 0; c < 3; c++) if (occFB[rF][c]) tot += Math.min(front[c], side[rF]);
     if (tot <= u8Sum(hm)) continue;
     var cell = 15;
-    var body = u8T(52, 14, "DESSUS", 11, true) + u8Occ(occ, 25, 24, cell);
-    body += u8T(160, 14, "FACE : " + u8ProfStr(front), 11, true) + u8Sil(front, 130, 78, cell);
-    body += u8T(268, 14, "CÔTÉ : " + u8ProfStr(side), 11, true) + u8Sil(side, 245, 78, cell);
-    body += u8T(160, 104, "Les colonnes de la vue de côté vont de l'avant à l'arrière", 10, false);
-    var fig = u8Svg(320, 114, body, "Vues de dessus, de face et de côté d'un objet en cubes");
+    var body = figText(52,14,"DESSUS",11,true) + u8Occ(occ, 25, 24, cell);
+    body += figText(160,14,"FACE : " + u8ProfStr(front),11,true) + u8Sil(front, 130, 78, cell);
+    body += figText(268,14,"CÔTÉ : " + u8ProfStr(side),11,true) + u8Sil(side, 245, 78, cell);
+    body += figText(160,104,"Les colonnes de la vue de côté vont de l'avant à l'arrière",10,false);
+    var fig = figSVG(320,114,body,"Vues de dessus, de face et de côté d'un objet en cubes",{fixed:true});
     var q = numq("Le diagramme montre les vues de dessus, de face et du côté droit d'un objet en cubes. Les hauteurs des colonnes de la vue de face sont " + u8ProfStr(front) + ", et les hauteurs des colonnes de la vue de côté, lues de l'avant de l'objet vers l'arrière, sont " + u8ProfStr(side) + ". Quel est le plus grand nombre possible de cubes dans un objet qui a exactement ces vues ?",
       tot, 0,
       "Une pile sur une case donnée ne peut pas dépasser la hauteur de sa colonne de face ni la hauteur de sa colonne de côté, donc sa plus grande hauteur est la plus petite des deux. En additionnant ces plus grandes hauteurs sur chaque case remplie de la vue de dessus, on obtient \\[ \\begin{aligned} \\text{plus grand total} &= " + fmtD(tot) + " \\end{aligned} \\] Donc le plus grand nombre possible de cubes est <b>" + fmtD(tot) + "</b>.",
@@ -821,7 +815,7 @@ E("u8-mixed-point-num", 8, ["10.13"], 2, "gen", function () {
     prompt = "Un élève crée un dallage avec trois formes à chaque point : un dodécagone régulier (angle intérieur 150 degrés), un carré (angle intérieur 90 degrés) et un hexagone régulier. Quel est l'angle intérieur, en degrés, que l'hexagone doit contribuer au point pour que les trois formes le remplissent exactement ?";
     sol = "Les trois angles doivent totaliser un tour complet : \\[ \\begin{aligned} \\text{angle de l'hexagone} &= 360° - 150° - 90° \\\\ &= 120° \\end{aligned} \\] Donc la troisième forme doit contribuer <b>120 degrés</b>, ce qui est exactement l'angle intérieur d'un hexagone régulier, donc la combinaison remplit le point sans espace.";
   }
-  var fig = u8Svg(120, 120, u8RegPoly(60, 60, R, n, rot), "Une tuile en polygone régulier utilisée dans le motif");
+  var fig = figSVG(120,120,u8RegPoly(60, 60, R, n, rot),"Une tuile en polygone régulier utilisée dans le motif",{fixed:true});
   var q = numq(prompt, ans, 0, sol, { mode: "mixed-point-" + mode, n: n });
   q.figure = fig;
   return q;

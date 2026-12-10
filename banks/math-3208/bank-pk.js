@@ -341,7 +341,7 @@ function solRectPair(o) {
   }
   var out = rect(28, 168, o.w1, o.h1, o.wLab1, o.hLab1, o.cap1);
   out += rect(185, 168, o.w2, o.h2, o.wLab2, o.hLab2, o.cap2);
-  return solSvg(340, 205, out, o.aria);
+  return figSVG(340,205,out,o.aria,{fixed:true});
 }
 function solPoly(pts, fill, dash) {
   return '<polygon points="' + solPts(pts) + '" fill="' + (fill || "none") + '" stroke="' + FIG_INK + '" stroke-width="2"' + (dash ? ' stroke-dasharray="5 4"' : "") + '/>';
@@ -349,15 +349,12 @@ function solPoly(pts, fill, dash) {
 function solT(x, y, str, size, bold) {
   return '<text x="' + fmt(x, 1) + '" y="' + fmt(y, 1) + '" font-size="' + (size || 12) + '" fill="' + FIG_INK + '" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="middle" dominant-baseline="central"' + (bold ? ' font-weight="bold"' : "") + '>' + str + '</text>';
 }
-function solSvg(W, H, body, aria) {
-  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + aria + '">' + body + '</svg>';
-}
 function solShadowFig(items, aria) {
   var maxS = 0, maxH = 0, totS = 0;
   items.forEach(function (it) { maxS = Math.max(maxS, it.s); maxH = Math.max(maxH, it.h); totS += it.s; });
   var sc = Math.min(290 / Math.max(totS, 0.01), 118 / Math.max(maxH, 0.01));
   var y0 = 188, x = (340 - totS * sc) / 2, out = "";
-  out += solLine([18, y0], [322, y0], false, 2);
+  out += figLine(18,y0,322,y0,{dash:false,w:2});
   items.forEach(function (it) {
     var w = it.s * sc, hh = it.h * sc;
     out += solPoly([[x, y0], [x + w, y0], [x, y0 - hh]], FIG_SHADE);
@@ -366,12 +363,9 @@ function solShadowFig(items, aria) {
     out += solT(x + w / 2, y0 + 14, it.sLab, 11, false);
     x += w + 8;
   });
-  return solSvg(340, 215, out, aria);
+  return figSVG(340,215,out,aria,{fixed:true});
 }
 function solPts(pts) { return pts.map(function (p) { return fmt(p[0], 1) + "," + fmt(p[1], 1); }).join(" "); }
-function solLine(p, q, dash, w) {
-  return '<line x1="' + fmt(p[0], 1) + '" y1="' + fmt(p[1], 1) + '" x2="' + fmt(q[0], 1) + '" y2="' + fmt(q[1], 1) + '" stroke="' + FIG_INK + '" stroke-width="' + (w || 2) + '"' + (dash ? ' stroke-dasharray="5 4"' : "") + '/>';
-}
 function u4nz(a,b){var v=ri(a,b),g=0;while(v===0&&g<60){v=ri(a,b);g++;}return v===0?2:v;}
 function u4m(a,b,c){return "\\("+u4p(a,b,c)+"\\)";}
 function u4ok(c,ds){var all=[c];for(var i=0;i<ds.length;i++){if(all.indexOf(ds[i].t)>=0)return false;all.push(ds[i].t);}return true;}
@@ -980,7 +974,7 @@ E("u5-pk-similar-context",5,["3.21"], 2, "gen", function () {
     figB += solPoly([[85, 116], [85 + 120 * part / real, 116], [85 + 120 * part / real, 146], [85, 146]], FIG_SHADE);
     figB += solT(145, 160, fmt(mod) + " cm", 12, false);
     figB += solT(85 + 60 * part / real, 108, "?", 12, false);
-    q.figure = solSvg(340, 172, figB, "A shed and its scale model with the door shaded");
+    q.figure = figSVG(340,172,figB,"A shed and its scale model with the door shaded",{fixed:true});
     return q;
   }
   var hp = pick([1.5, 1.6, 1.8]), mult = pick([2, 3, 4, 5]);
@@ -1021,9 +1015,9 @@ E("u5-pk-indirect-measure",5,["3.21"], 2, "gen", function () {
   var sol3 = "Multiply the diagram distance by the real length each centimetre stands for: \\[ \\begin{aligned} \\text{real distance} &= " + fmt(d) + " \\times " + fmt(per) + " \\\\ &= " + fmt(ans3) + " \\end{aligned} \\] So the real distance across the pond is <b>" + fmt(ans3) + " m</b>.";
   var q = numq(prompt3, ans3, 0.01, sol3, { mode: "pond-scale", d: d, per: per });
     var figB = '<ellipse cx="170" cy="98" rx="118" ry="52" fill="#ffffff" stroke="' + FIG_INK + '" stroke-width="2"/>';
-    figB += solLine([52, 98], [288, 98], true, 1.6);
+    figB += figLine(52,98,288,98,{dash:true,w:1.6});
     figB += solT(170, 72, fmt(d) + " cm", 12, false);
-    q.figure = solSvg(340, 175, figB, "Diagram of a pond with the distance across marked");
+    q.figure = figSVG(340,175,figB,"Diagram of a pond with the distance across marked",{fixed:true});
     return q;
 }, ["Set up the matching ratio from the object you can measure, then apply it to the object you cannot.", "Divide the two shadow lengths (or use the diagram scale) to get the factor first."]);
 E("u6-pk-exact-values",6,["1.12"], 2, "gen", function () {

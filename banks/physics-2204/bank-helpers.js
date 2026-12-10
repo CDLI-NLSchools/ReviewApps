@@ -35,14 +35,10 @@ function sfTol(x,sf){if(!isFinite(x)||x===0)return 0;return 0.6*Math.pow(10,Math
 // and no asked value is printed. Helpers carry the p22 prefix.
 var P22_INK="#17352a",P22_ACC="#2e7d4f",P22_ALT="#b3541e",P22_SHADE="#dcebe2";
 function p22n(x){return Math.round(x*10)/10;}
-function p22Txt(x,y,s,size,bold,anchor){return '<text x="'+p22n(x)+'" y="'+p22n(y)+'" font-size="'+(size||12)+'" fill="'+P22_INK+'" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="'+(anchor||"middle")+'" dominant-baseline="central"'+(bold?' font-weight="bold"':"")+'>'+s+'</text>';}
-function p22Line(x1,y1,x2,y2,w,dash,col){return '<line x1="'+p22n(x1)+'" y1="'+p22n(y1)+'" x2="'+p22n(x2)+'" y2="'+p22n(y2)+'" stroke="'+(col||P22_INK)+'" stroke-width="'+(w||2)+'"'+(dash?' stroke-dasharray="5 4"':"")+'/>';}
 function p22Arrow(x1,y1,x2,y2,w,col){var a=Math.atan2(y2-y1,x2-x1),s=8,h="";col=col||P22_INK;
   h+='<line x1="'+p22n(x1)+'" y1="'+p22n(y1)+'" x2="'+p22n(x2)+'" y2="'+p22n(y2)+'" stroke="'+col+'" stroke-width="'+(w||2.2)+'"/>';
   var p1=[x2-s*Math.cos(a-0.42),y2-s*Math.sin(a-0.42)],p2=[x2-s*Math.cos(a+0.42),y2-s*Math.sin(a+0.42)];
   return h+'<polygon points="'+p22n(x2)+','+p22n(y2)+' '+p22n(p1[0])+','+p22n(p1[1])+' '+p22n(p2[0])+','+p22n(p2[1])+'" fill="'+col+'"/>';}
-function p22Svg(w,h,body,label){return '<svg viewBox="0 0 '+w+' '+h+'" width="'+Math.min(w,360)+'" height="'+p22n(Math.min(w,360)*h/w)+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+label+'">'+body+'</svg>';}
-function p22Rect(x,y,w,h,fill){return '<rect x="'+p22n(x)+'" y="'+p22n(y)+'" width="'+p22n(w)+'" height="'+p22n(h)+'" fill="'+(fill||"none")+'" stroke="'+P22_INK+'" stroke-width="2"/>';}
 /* Generic x-y plot. cfg: series [{pts, shade}], xt [[x,label]], yt [[y,label]],
    xmax, ymax, xl, yl, dots, labels [{x,y,t}] */
 function p22Plot(cfg){
@@ -50,11 +46,11 @@ function p22Plot(cfg){
   function X(x){return L+PW*x/cfg.xmax;} function Y(y){return T+PH-PH*y/cfg.ymax;}
   var o="";
   (cfg.xt||[]).forEach(function(tk){o+='<line x1="'+p22n(X(tk[0]))+'" y1="'+p22n(T)+'" x2="'+p22n(X(tk[0]))+'" y2="'+p22n(T+PH)+'" stroke="#b9cdc2" stroke-width="1" stroke-dasharray="3 4"/>';
-    o+=p22Txt(X(tk[0]),T+PH+14,tk[1],11,false);});
+    o+=figText(X(tk[0]),T+PH+14,tk[1],11,false);});
   (cfg.yt||[]).forEach(function(tk){o+='<line x1="'+p22n(L)+'" y1="'+p22n(Y(tk[0]))+'" x2="'+p22n(L+PW)+'" y2="'+p22n(Y(tk[0]))+'" stroke="#b9cdc2" stroke-width="1" stroke-dasharray="3 4"/>';
-    o+=p22Txt(L-6,Y(tk[0]),tk[1],11,false,"end");});
+    o+=figText(L-6,Y(tk[0]),tk[1],11,false,"end");});
   o+=p22Arrow(L,T+PH,L+PW,T+PH,1.8)+p22Arrow(L,T+PH,L,T,1.8);
-  o+=p22Txt(L+PW/2,H-4,cfg.xl||"",12,true)+p22Txt(14,T+PH/2,cfg.yl||"",12,true);
+  o+=figText(L+PW/2,H-4,cfg.xl||"",12,true)+figText(14,T+PH/2,cfg.yl||"",12,true);
   var series=cfg.series||(cfg.pts?[{pts:cfg.pts,shade:cfg.shade}]:[]);
   series.forEach(function(s){
     var path=s.pts.map(function(p,i){return (i?"L":"M")+p22n(X(p[0]))+" "+p22n(Y(p[1]));}).join(" ");
@@ -64,8 +60,8 @@ function p22Plot(cfg){
     if(cfg.dots)s.pts.forEach(function(p){o+='<circle cx="'+p22n(X(p[0]))+'" cy="'+p22n(Y(p[1]))+'" r="3.4" fill="'+P22_INK+'"/>';});
   });
   (cfg.markPts||[]).forEach(function(p){o+='<circle cx="'+p22n(X(p[0]))+'" cy="'+p22n(Y(p[1]))+'" r="3.4" fill="'+P22_INK+'"/>';});
-  (cfg.labels||[]).forEach(function(lb){o+=p22Txt(X(lb.x),Y(lb.y),lb.t,11,false,lb.anchor||"middle");});
-  return p22Svg(W,H,o,"Graph diagram");
+  (cfg.labels||[]).forEach(function(lb){o+=figText(X(lb.x),Y(lb.y),lb.t,11,false,lb.anchor||"middle");});
+  return figSVG(W,H,o,"Graph diagram",{maxW:360});
 }
 /* Signed number line for collinear legs. legs: [{v (signed), t (label)}].
    pos and neg name the two directions (positive direction first). */
@@ -77,16 +73,16 @@ function p22Collinear(legs,pos,neg,start,note){
   var W=340,H=64+legs.length*34+(note?16:0),L=26,R=26,AX=H-30-(note?16:0);
   function X(v){return L+(W-L-R)*(v-lo)/(hi-lo);}
   var o="";
-  if(note)o+=p22Txt(W/2,H-8,note,11,false);
+  if(note)o+=figText(W/2,H-8,note,11,false);
   o+=p22Arrow(L,AX,W-8,AX,1.8);
-  o+=p22Txt(W-10,AX-12,pos,11,true,"end")+p22Txt(10,AX-12,neg,11,true,"start");
+  o+=figText(W-10,AX-12,pos,11,true,"end")+figText(10,AX-12,neg,11,true,"start");
   var seen={};
   cums.forEach(function(c){var k=Math.round(c*1000); if(seen[k])return; seen[k]=1;
-    o+=p22Line(X(c),AX-5,X(c),AX+5,2)+p22Txt(X(c),AX+16,gF(c),11,false);});
+    o+=figLine(X(c),AX-5,X(c),AX+5,{w:2})+figText(X(c),AX+16,gF(c),11,false);});
   legs.forEach(function(l,i){var y=26+i*34,x1=X(cums[i]),x2=X(cums[i+1]);
     o+=p22Arrow(x1,y,x2,y,2.4,i%2?P22_ALT:P22_ACC);
-    o+=p22Txt((x1+x2)/2,y-13,l.t,11,false);});
-  return p22Svg(W,H,o,"Number line diagram");
+    o+=figText((x1+x2)/2,y-13,l.t,11,false);});
+  return figSVG(W,H,o,"Number line diagram",{maxW:360});
 }
 /* Position line with an origin: a start west of the origin and an end east. */
 function p22PosLine(west,east){
@@ -99,161 +95,161 @@ function p22VecLanes(lanes){
   var W=340,H=lanes.length*46+10,OX=178;
   var o="";
   lanes.forEach(function(l,i){var y=26+i*46,len=104*Math.abs(l.v)/mx,dir=l.east?1:-1;
-    o+=p22Txt(10,y-12,l.t,11,false,"start");
-    o+=p22Line(20,y+8,W-20,y+8,1,"",  "#b9cdc2");
+    o+=figText(10,y-12,l.t,11,false,"start");
+    o+=figLine(20,y+8,W-20,y+8,{w:1,dash:"",col:"#b9cdc2"});
     o+=p22Arrow(OX,y+8,OX+dir*len,y+8,2.6,P22_ACC);});
-  return p22Svg(W,H,o,"Vector diagram");
+  return figSVG(W,H,o,"Vector diagram",{maxW:360});
 }
 /* Free body style diagram. forces: [{dx,dy,len,t,oy,alt}] directions in
    screen units; lengths scale to the largest force when values are given. */
 function p22FBD(forces,objLabel){
   var W=340,H=210,CX=170,CY=102,mx=1;
   forces.forEach(function(f){if(f.len)mx=Math.max(mx,f.len);});
-  var o=p22Rect(CX-32,CY-21,64,42,"#ffffff");
-  if(objLabel)o+=p22Txt(CX,CY,objLabel,11,true);
+  var o=figRect(CX-32,CY-21,64,42,{fill:"#ffffff"});
+  if(objLabel)o+=figText(CX,CY,objLabel,11,true);
   forces.forEach(function(f){var len=f.len?30+52*f.len/mx:56;
     var ux=f.dx,uy=f.dy,n=Math.sqrt(ux*ux+uy*uy)||1; ux/=n; uy/=n;
     var oy=f.oy||0,x1=CX+ux*34,y1=CY+uy*23+oy,x2=CX+ux*(34+len),y2=CY+uy*(23+len)+oy;
     if(ux!==0){y1=CY+oy;y2=CY+oy;x1=CX+ux*32;}
     if(uy!==0){x1=CX;x2=CX;}
     o+=p22Arrow(x1,y1,x2,y2,2.4,f.alt?P22_ALT:P22_ACC);
-    o+=p22Txt(x2+ux*8,y2+uy*14+(ux!==0?-10:0),f.t,11,false,ux>0?"start":(ux<0?"end":"middle"));});
-  return p22Svg(W,H,o,"Force diagram");
+    o+=figText(x2+ux*8,y2+uy*14+(ux!==0?-10:0),f.t,11,false,ux>0?"start":(ux<0?"end":"middle"));});
+  return figSVG(W,H,o,"Force diagram",{maxW:360});
 }
 /* Single angled vector with dashed component guides. */
 function p22VecAng(flabel,ang){
   var W=340,H=210,OX=70,OY=168,LEN=190,rad=ang*Math.PI/180;
   var ex=OX+LEN*Math.cos(rad),ey=OY-LEN*Math.sin(rad);
-  var o=p22Line(OX,OY,ex,OY,1.4,true)+p22Line(ex,OY,ex,ey,1.4,true);
-  o+=p22Line(OX,OY,OX+LEN+34,OY,1.4,true);
+  var o=figLine(OX,OY,ex,OY,{w:1.4,dash:true})+figLine(ex,OY,ex,ey,{w:1.4,dash:true});
+  o+=figLine(OX,OY,OX+LEN+34,OY,{w:1.4,dash:true});
   o+=p22Arrow(OX,OY,ex,ey,2.6);
-  o+=p22Txt((OX+ex)/2+16,(OY+ey)/2-10,flabel,12,true);
+  o+=figText((OX+ex)/2+16,(OY+ey)/2-10,flabel,12,true);
   o+='<path d="M '+p22n(OX+44)+' '+p22n(OY)+' A 44 44 0 0 0 '+p22n(OX+44*Math.cos(rad))+' '+p22n(OY-44*Math.sin(rad))+'" fill="none" stroke="'+P22_INK+'" stroke-width="1.6"/>';
-  o+=p22Txt(OX+62,OY-14,ang+"\u00B0",12,false);
-  return p22Svg(W,H,o,"Angled force diagram");
+  o+=figText(OX+62,OY-14,ang+"\u00B0",12,false);
+  return figSVG(W,H,o,"Angled force diagram",{maxW:360});
 }
 /* Two angled pulls, one north of east and one south of east. */
 function p22VecPair(f1,a1,f2,a2){
   var W=340,H=230,OX=60,OY=115,LEN=150;
   var r1=a1*Math.PI/180,r2=a2*Math.PI/180;
   var e1=[OX+LEN*Math.cos(r1),OY-LEN*Math.sin(r1)],e2=[OX+LEN*Math.cos(r2),OY+LEN*Math.sin(r2)];
-  var o=p22Line(OX,OY,OX+LEN+52,OY,1.4,true)+p22Txt(OX+LEN+58,OY,"east",11,true,"start");
+  var o=figLine(OX,OY,OX+LEN+52,OY,{w:1.4,dash:true})+figText(OX+LEN+58,OY,"east",11,true,"start");
   o+=p22Arrow(OX,OY,e1[0],e1[1],2.6)+p22Arrow(OX,OY,e2[0],e2[1],2.6,P22_ALT);
-  o+=p22Txt(e1[0],e1[1]-14,f1+" at "+a1+"\u00B0 north of east",11,false);
-  o+=p22Txt(e2[0],e2[1]+16,f2+" at "+a2+"\u00B0 south of east",11,false);
-  return p22Svg(W,H,o,"Two angled forces diagram");
+  o+=figText(e1[0],e1[1]-14,f1+" at "+a1+"\u00B0 north of east",11,false);
+  o+=figText(e2[0],e2[1]+16,f2+" at "+a2+"\u00B0 south of east",11,false);
+  return figSVG(W,H,o,"Two angled forces diagram",{maxW:360});
 }
 /* Box on a floor with an angled rope pull (mode pull) or an angled push
    (mode push). fricLabel, when given, adds an unvalued friction arrow. */
 function p22AngScene(flabel,ang,mode,fricLabel){
   var W=340,H=205,BX=140,BY=118,BW=74,BH=44,rad=ang*Math.PI/180;
-  var o=p22Line(24,BY+BH,316,BY+BH,2.4);
-  for(var gx=34;gx<316;gx+=18)o+=p22Line(gx,BY+BH,gx-8,BY+BH+8,1);
-  o+=p22Rect(BX,BY,BW,BH,"#ffffff");
+  var o=figLine(24,BY+BH,316,BY+BH,{w:2.4});
+  for(var gx=34;gx<316;gx+=18)o+=figLine(gx,BY+BH,gx-8,BY+BH+8,{w:1});
+  o+=figRect(BX,BY,BW,BH,{fill:"#ffffff"});
   if(mode==="push"){
     var sx=BX-96*Math.cos(rad),sy=BY-96*Math.sin(rad);
     o+=p22Arrow(sx,sy,BX+6,BY+10,2.6);
-    o+=p22Txt(sx-4,sy-14,flabel+" at "+ang+"\u00B0 below horizontal",11,false,"end");
+    o+=figText(sx-4,sy-14,flabel+" at "+ang+"\u00B0 below horizontal",11,false,"end");
   }else{
     var ex=BX+BW+96*Math.cos(rad),ey=BY+6-96*Math.sin(rad);
-    o+=p22Line(BX+BW,BY+10,ex,ey,2)+p22Arrow(BX+BW,BY+10,ex,ey,2.6);
-    o+=p22Txt(ex-6,ey-14,flabel+" at "+ang+"\u00B0",11,false,"end");
+    o+=figLine(BX+BW,BY+10,ex,ey,{w:2})+p22Arrow(BX+BW,BY+10,ex,ey,2.6);
+    o+=figText(ex-6,ey-14,flabel+" at "+ang+"\u00B0",11,false,"end");
   }
-  if(fricLabel)o+=p22Arrow(BX+8,BY+BH-6,BX-52,BY+BH-6,2.2,P22_ALT)+p22Txt(BX-56,BY+BH-18,fricLabel,11,false,"end");
-  return p22Svg(W,H,o,"Angled force scene diagram");
+  if(fricLabel)o+=p22Arrow(BX+8,BY+BH-6,BX-52,BY+BH-6,2.2,P22_ALT)+figText(BX-56,BY+BH-18,fricLabel,11,false,"end");
+  return figSVG(W,H,o,"Angled force scene diagram",{maxW:360});
 }
 /* Simple scenes for the free body diagram choice entry: the setting only,
    with no force arrows, because the force list is what the question asks. */
 function p22Scene(kind){
   var W=340,H=190,o="";
   if(kind==="book"){
-    o+=p22Line(30,140,310,140,2.4)+p22Rect(128,108,84,32,"#ffffff")+p22Txt(170,124,"book",12,true);
+    o+=figLine(30,140,310,140,{w:2.4})+figRect(128,108,84,32,{fill:"#ffffff"})+figText(170,124,"book",12,true);
   }else if(kind==="puck"){
-    o+=p22Line(30,140,310,140,2.4)+'<ellipse cx="170" cy="132" rx="34" ry="10" fill="none" stroke="'+P22_INK+'" stroke-width="2"/>';
-    o+=p22Arrow(120,96,220,96,2.2,P22_ALT)+p22Txt(170,80,"slides east",11,false);
+    o+=figLine(30,140,310,140,{w:2.4})+'<ellipse cx="170" cy="132" rx="34" ry="10" fill="none" stroke="'+P22_INK+'" stroke-width="2"/>';
+    o+=p22Arrow(120,96,220,96,2.2,P22_ALT)+figText(170,80,"slides east",11,false);
   }else if(kind==="crate"){
-    o+=p22Line(30,140,310,140,2.4)+p22Rect(128,100,84,40,"#ffffff")+p22Txt(170,120,"crate",12,true);
-    o+=p22Line(212,112,282,112,2)+p22Txt(268,98,"rope",11,false);
+    o+=figLine(30,140,310,140,{w:2.4})+figRect(128,100,84,40,{fill:"#ffffff"})+figText(170,120,"crate",12,true);
+    o+=figLine(212,112,282,112,{w:2})+figText(268,98,"rope",11,false);
   }else if(kind==="ball"){
     o+='<circle cx="170" cy="70" r="18" fill="none" stroke="'+P22_INK+'" stroke-width="2"/>';
-    o+=p22Line(170,96,170,140,1.6,true)+p22Arrow(170,140,170,158,2,P22_ALT)+p22Txt(196,140,"falling",11,false,"start");
-    o+=p22Line(60,168,280,168,2.4);
+    o+=figLine(170,96,170,140,{w:1.6,dash:true})+p22Arrow(170,140,170,158,2,P22_ALT)+figText(196,140,"falling",11,false,"start");
+    o+=figLine(60,168,280,168,{w:2.4});
   }else if(kind==="bucket"){
-    o+=p22Line(90,26,250,26,2.4)+p22Line(170,26,170,84,2);
-    o+=p22Rect(144,84,52,40,"#ffffff")+p22Txt(170,104,"bucket",11,true);
+    o+=figLine(90,26,250,26,{w:2.4})+figLine(170,26,170,84,{w:2});
+    o+=figRect(144,84,52,40,{fill:"#ffffff"})+figText(170,104,"bucket",11,true);
   }
-  return p22Svg(W,H,o,"Scene diagram");
+  return figSVG(W,H,o,"Scene diagram",{maxW:360});
 }
 function p22Connected(m1,m2,flabel){
-  var W=340,H=170,o=p22Line(20,132,320,132,2.4);
-  o+=p22Rect(52,88,72,44,"#ffffff")+p22Txt(88,110,m1,12,true);
-  o+=p22Line(124,110,168,110,2);
-  o+=p22Rect(168,88,72,44,"#ffffff")+p22Txt(204,110,m2,12,true);
-  o+=p22Arrow(240,110,308,110,2.6)+p22Txt(292,92,flabel,12,true,"end");
-  return p22Svg(W,H,o,"Connected crates diagram");
+  var W=340,H=170,o=figLine(20,132,320,132,{w:2.4});
+  o+=figRect(52,88,72,44,{fill:"#ffffff"})+figText(88,110,m1,12,true);
+  o+=figLine(124,110,168,110,{w:2});
+  o+=figRect(168,88,72,44,{fill:"#ffffff"})+figText(204,110,m2,12,true);
+  o+=p22Arrow(240,110,308,110,2.6)+figText(292,92,flabel,12,true,"end");
+  return figSVG(W,H,o,"Connected crates diagram",{maxW:360});
 }
 function p22Atwood(mh,ml){
   var W=340,H=215,o="";
   o+='<circle cx="170" cy="42" r="17" fill="none" stroke="'+P22_INK+'" stroke-width="2"/>';
-  o+=p22Line(170,25,170,8,2.4)+p22Line(120,8,220,8,2.4);
+  o+=figLine(170,25,170,8,{w:2.4})+figLine(120,8,220,8,{w:2.4});
   o+='<path d="M 153 42 L 153 108 M 187 42 L 187 84" stroke="'+P22_INK+'" stroke-width="2" fill="none"/>';
-  o+=p22Rect(122,108,62,46,"#ffffff")+p22Txt(153,131,mh,12,true);
-  o+=p22Rect(156,84,62,46,"#ffffff");
-  o+=p22Txt(187,107,ml,12,true);
-  o+=p22Txt(88,131,"heavier",11,false)+p22Txt(252,107,"lighter",11,false);
-  return p22Svg(W,H,o,"Atwood machine diagram");
+  o+=figRect(122,108,62,46,{fill:"#ffffff"})+figText(153,131,mh,12,true);
+  o+=figRect(156,84,62,46,{fill:"#ffffff"});
+  o+=figText(187,107,ml,12,true);
+  o+=figText(88,131,"heavier",11,false)+figText(252,107,"lighter",11,false);
+  return figSVG(W,H,o,"Atwood machine diagram",{maxW:360});
 }
 function p22Elevator(mlabel,alabel,up){
   var W=340,H=215,o="";
-  o+=p22Rect(112,18,116,178,"none");
+  o+=figRect(112,18,116,178,{fill:"none"});
   o+='<circle cx="170" cy="86" r="13" fill="none" stroke="'+P22_INK+'" stroke-width="2"/>';
-  o+=p22Line(170,99,170,140,2)+p22Line(170,112,146,126,2)+p22Line(170,112,194,126,2);
-  o+=p22Line(170,140,152,168,2)+p22Line(170,140,188,168,2);
-  o+=p22Rect(140,168,60,10,P22_SHADE)+p22Txt(170,206,mlabel,11,true);
+  o+=figLine(170,99,170,140,{w:2})+figLine(170,112,146,126,{w:2})+figLine(170,112,194,126,{w:2});
+  o+=figLine(170,140,152,168,{w:2})+figLine(170,140,188,168,{w:2});
+  o+=figRect(140,168,60,10,{fill:P22_SHADE})+figText(170,206,mlabel,11,true);
   var ay=up?70:150;
   o+=up?p22Arrow(262,150,262,70,2.6):p22Arrow(262,70,262,150,2.6);
-  o+=p22Txt(262,ay-22,"a = "+alabel,11,true);
-  o+=p22Txt(262,196,"elevator",11,false);
-  return p22Svg(W,H,o,"Elevator diagram");
+  o+=figText(262,ay-22,"a = "+alabel,11,true);
+  o+=figText(262,196,"elevator",11,false);
+  return figSVG(W,H,o,"Elevator diagram",{maxW:360});
 }
 function p22Pendulum(dhlabel,mlabel){
   var W=340,H=215,o="";
-  o+=p22Line(120,18,220,18,2.6);
+  o+=figLine(120,18,220,18,{w:2.6});
   var px=170,py=18,L=118,a=0.72;
   var rx=px+L*Math.sin(a),ry=py+L*Math.cos(a);
-  o+=p22Line(px,py,px,py+L,1.4,true);
+  o+=figLine(px,py,px,py+L,{w:1.4,dash:true});
   o+='<circle cx="'+p22n(px)+'" cy="'+p22n(py+L)+'" r="15" fill="none" stroke="'+P22_INK+'" stroke-width="1.6" stroke-dasharray="4 3"/>';
-  o+=p22Line(px,py,rx,ry,2);
+  o+=figLine(px,py,rx,ry,{w:2});
   o+='<circle cx="'+p22n(rx)+'" cy="'+p22n(ry)+'" r="16" fill="#ffffff" stroke="'+P22_INK+'" stroke-width="2"/>';
-  o+=p22Txt(rx,ry,mlabel,10,true);
-  o+=p22Line(rx,ry,296,ry,1.2,true)+p22Line(px,py+L,296,py+L,1.2,true);
-  o+=p22Arrow(296,ry,296,py+L,1.8)+p22Txt(302,(ry+py+L)/2,dhlabel,11,false,"start");
-  o+=p22Txt(px-8,py+L+22,"lowest position",10,false,"end");
-  return p22Svg(W,H,o,"Pendulum diagram");
+  o+=figText(rx,ry,mlabel,10,true);
+  o+=figLine(rx,ry,296,ry,{w:1.2,dash:true})+figLine(px,py+L,296,py+L,{w:1.2,dash:true});
+  o+=p22Arrow(296,ry,296,py+L,1.8)+figText(302,(ry+py+L)/2,dhlabel,11,false,"start");
+  o+=figText(px-8,py+L+22,"lowest position",10,false,"end");
+  return figSVG(W,H,o,"Pendulum diagram",{maxW:360});
 }
 function p22Incline(hlabel){
   var W=340,H=200,o="";
-  o+=p22Line(50,168,300,168,2.4)+p22Line(50,168,50,52,2)+p22Line(50,52,300,168,2.4);
-  o+=p22Arrow(56,52,56,168,1.8)+p22Txt(38,110,hlabel,12,true,"end");
-  o+=p22Rect(66,30,40,24,"#ffffff")+p22Txt(86,20,"sled",11,false);
-  o+=p22Txt(210,186,"bottom (reference level)",11,false);
-  return p22Svg(W,H,o,"Slope diagram");
+  o+=figLine(50,168,300,168,{w:2.4})+figLine(50,168,50,52,{w:2})+figLine(50,52,300,168,{w:2.4});
+  o+=p22Arrow(56,52,56,168,1.8)+figText(38,110,hlabel,12,true,"end");
+  o+=figRect(66,30,40,24,{fill:"#ffffff"})+figText(86,20,"sled",11,false);
+  o+=figText(210,186,"bottom (reference level)",11,false);
+  return figSVG(W,H,o,"Slope diagram",{maxW:360});
 }
 /* Horizontal spring scene. xlabel labels the stretch or displacement
    bracket, flabel labels the force arrow (or "?" when it is asked). */
 function p22Spring(xlabel,flabel){
   var W=340,H=170,o="";
-  o+=p22Rect(28,44,10,86,P22_SHADE)+p22Line(20,150,320,150,2.4);
+  o+=figRect(28,44,10,86,{fill:P22_SHADE})+figLine(20,150,320,150,{w:2.4});
   var path="M 38 92 ",x=38;
   for(var i=0;i<7;i++){x+=13;path+="L "+x+" "+(i%2?74:110)+" ";}
   path+="L 150 92";
   o+='<path d="'+path+'" fill="none" stroke="'+P22_INK+'" stroke-width="2"/>';
-  o+=p22Rect(150,66,58,52,"#ffffff");
-  o+=p22Line(122,44,122,132,1.4,true)+p22Txt(122,32,"equilibrium",10,false);
-  o+=p22Line(122,140,208,140,1.6)+p22Line(122,134,122,146,1.6)+p22Line(208,134,208,146,1.6);
-  o+=p22Txt(165,158,xlabel,11,true);
-  if(flabel)o+=p22Arrow(208,92,272,92,2.4)+p22Txt(262,74,flabel,12,true,"end");
-  return p22Svg(W,H,o,"Spring diagram");
+  o+=figRect(150,66,58,52,{fill:"#ffffff"});
+  o+=figLine(122,44,122,132,{w:1.4,dash:true})+figText(122,32,"equilibrium",10,false);
+  o+=figLine(122,140,208,140,{w:1.6})+figLine(122,134,122,146,{w:1.6})+figLine(208,134,208,146,{w:1.6});
+  o+=figText(165,158,xlabel,11,true);
+  if(flabel)o+=p22Arrow(208,92,272,92,2.4)+figText(262,74,flabel,12,true,"end");
+  return figSVG(W,H,o,"Spring diagram",{maxW:360});
 }
 /* Transverse wave train. totalCycles cycles are drawn; a bracket spans the
    first bracketCycles cycles (or the whole train when bracketCycles is 0). */
@@ -263,14 +259,14 @@ function p22WaveTrain(totalCycles,bracketCycles,bracketLabel,opts){
   var x0=22,x1=318,y0=92,pts=[];
   for(var i=0;i<=160;i++){var u=i/160,ph=u*totalCycles*2*Math.PI,s=Math.sin(ph);
     pts.push([x0+(x1-x0)*u,y0-(s>=0?amp*s:tamp*s)]);}
-  var o=p22Line(x0,y0,x1,y0,1.2,true);
+  var o=figLine(x0,y0,x1,y0,{w:1.2,dash:true});
   o+='<path d="'+pts.map(function(p,i){return (i?"L":"M")+p22n(p[0])+" "+p22n(p[1]);}).join(" ")+'" fill="none" stroke="'+P22_ACC+'" stroke-width="2.4"/>';
-  if(opts.rest)o+=p22Txt(x1-2,y0+16,"rest position",10,false,"end");
+  if(opts.rest)o+=figText(x1-2,y0+16,"rest position",10,false,"end");
   var bc=bracketCycles||totalCycles;
   if(bracketLabel){var bx1=x0+(x1-x0)*bc/totalCycles,by=30;
-    o+=p22Line(x0,by,x0,by+10,1.6)+p22Line(bx1,by,bx1,by+10,1.6)+p22Line(x0,by+5,bx1,by+5,1.6);
-    o+=p22Txt((x0+bx1)/2,by-8,bracketLabel,12,true);}
-  return p22Svg(W,H,o,"Wave diagram");
+    o+=figLine(x0,by,x0,by+10,{w:1.6})+figLine(bx1,by,bx1,by+10,{w:1.6})+figLine(x0,by+5,bx1,by+5,{w:1.6});
+    o+=figText((x0+bx1)/2,by-8,bracketLabel,12,true);}
+  return figSVG(W,H,o,"Wave diagram",{maxW:360});
 }
 /* Longitudinal wave: vertical coil lines, clustered at compressions. */
 function p22Longit(bracket){
@@ -279,46 +275,46 @@ function p22Longit(bracket){
   centres.forEach(function(c){[-14,-7,0,7,14].forEach(function(d){xs.push(c+d);});});
   [118,218,314].forEach(function(c){xs.push(c);});
   xs.sort(function(a,b){return a-b;});
-  xs.forEach(function(x){o+=p22Line(x,52,x,118,1.8);});
-  o+=p22Txt(70,138,"compression",10,false)+p22Txt(170,138,"compression",10,false);
-  if(bracket){o+=p22Line(70,26,70,36,1.6)+p22Line(170,26,170,36,1.6)+p22Line(70,31,170,31,1.6);
-    o+=p22Txt(120,18,"?",13,true);}
-  return p22Svg(W,H,o,"Longitudinal wave diagram");
+  xs.forEach(function(x){o+=figLine(x,52,x,118,{w:1.8});});
+  o+=figText(70,138,"compression",10,false)+figText(170,138,"compression",10,false);
+  if(bracket){o+=figLine(70,26,70,36,{w:1.6})+figLine(170,26,170,36,{w:1.6})+figLine(70,31,170,31,{w:1.6});
+    o+=figText(120,18,"?",13,true);}
+  return figSVG(W,H,o,"Longitudinal wave diagram",{maxW:360});
 }
 /* Two pulses on a rope moving toward each other. pulses: [{h,t,dir}] with
    h in cm as stated in the stem (sign gives crest or trough). */
 function p22Pulses(pulses){
-  var W=340,H=185,y0=104,o=p22Line(18,y0,322,y0,1.8);
+  var W=340,H=185,y0=104,o=figLine(18,y0,322,y0,{w:1.8});
   var spots=[105,235];
   pulses.forEach(function(p,i){var cx=spots[i],hh=p.h*7;
     o+='<path d="M '+p22n(cx-34)+' '+y0+' L '+p22n(cx)+' '+p22n(y0-hh)+' L '+p22n(cx+34)+' '+y0+'" fill="none" stroke="'+P22_ACC+'" stroke-width="2.4"/>';
     o+=p22Arrow(cx-22*p.dir,y0-52,cx+22*p.dir,y0-52,2,P22_ALT);
-    o+=p22Txt(cx,y0-hh+(p.h>=0?-14:20),p.t,11,false);});
-  return p22Svg(W,H,o,"Pulses on a rope diagram");
+    o+=figText(cx,y0-hh+(p.h>=0?-14:20),p.t,11,false);});
+  return figSVG(W,H,o,"Pulses on a rope diagram",{maxW:360});
 }
 function p22PulseEnd(kind){
-  var W=340,H=185,y0=104,o=p22Line(18,y0,268,y0,1.8);
+  var W=340,H=185,y0=104,o=figLine(18,y0,268,y0,{w:1.8});
   o+='<path d="M 102 '+y0+' L 140 '+p22n(y0-38)+' L 178 '+y0+'" fill="none" stroke="'+P22_ACC+'" stroke-width="2.4"/>';
-  o+=p22Arrow(96,58,150,58,2,P22_ALT)+p22Txt(120,44,"pulse",11,false);
+  o+=p22Arrow(96,58,150,58,2,P22_ALT)+figText(120,44,"pulse",11,false);
   if(kind==="fixed"){
-    o+=p22Rect(268,44,10,120,P22_SHADE)+p22Txt(290,170,"fixed end (wall)",10,false);
+    o+=figRect(268,44,10,120,{fill:P22_SHADE})+figText(290,170,"fixed end (wall)",10,false);
   }else{
-    o+=p22Line(278,36,278,164,2.6)+'<circle cx="268" cy="'+y0+'" r="9" fill="none" stroke="'+P22_INK+'" stroke-width="2"/>';
-    o+=p22Txt(292,170,"free end (ring on a post)",10,false);
+    o+=figLine(278,36,278,164,{w:2.6})+'<circle cx="268" cy="'+y0+'" r="9" fill="none" stroke="'+P22_INK+'" stroke-width="2"/>';
+    o+=figText(292,170,"free end (ring on a post)",10,false);
   }
-  return p22Svg(W,H,o,"Pulse at the end of a rope diagram");
+  return figSVG(W,H,o,"Pulse at the end of a rope diagram",{maxW:360});
 }
 function p22StandString(n,llabel){
   var W=340,H=180,x0=34,x1=306,y0=92,pts=[],env=[];
   for(var i=0;i<=160;i++){var u=i/160;pts.push([x0+(x1-x0)*u,y0-34*Math.sin(u*n*Math.PI)]);
     env.push([x0+(x1-x0)*u,y0+34*Math.sin(u*n*Math.PI)]);}
-  var o=p22Rect(24,58,10,68,P22_SHADE)+p22Rect(306,58,10,68,P22_SHADE);
+  var o=figRect(24,58,10,68,{fill:P22_SHADE})+figRect(306,58,10,68,{fill:P22_SHADE});
   o+='<path d="'+pts.map(function(p,i){return (i?"L":"M")+p22n(p[0])+" "+p22n(p[1]);}).join(" ")+'" fill="none" stroke="'+P22_ACC+'" stroke-width="2.2"/>';
   o+='<path d="'+env.map(function(p,i){return (i?"L":"M")+p22n(p[0])+" "+p22n(p[1]);}).join(" ")+'" fill="none" stroke="'+P22_INK+'" stroke-width="1.2" stroke-dasharray="4 3"/>';
-  o+=p22Line(x0,146,x1,146,1.6)+p22Line(x0,140,x0,152,1.6)+p22Line(x1,140,x1,152,1.6);
-  o+=p22Txt((x0+x1)/2,162,llabel,12,true);
-  o+=p22Txt((x0+x1)/2,26,"harmonic "+n,11,false);
-  return p22Svg(W,H,o,"Standing wave on a string diagram");
+  o+=figLine(x0,146,x1,146,{w:1.6})+figLine(x0,140,x0,152,{w:1.6})+figLine(x1,140,x1,152,{w:1.6});
+  o+=figText((x0+x1)/2,162,llabel,12,true);
+  o+=figText((x0+x1)/2,26,"harmonic "+n,11,false);
+  return figSVG(W,H,o,"Standing wave on a string diagram",{maxW:360});
 }
 /* Air column. kind "open": mode is the resonance number (antinodes at both
    ends). kind "closed": mode is the odd quarter wave count (node at the
@@ -329,56 +325,56 @@ function p22Column(kind,mode,llabel,modelabel){
     var v=kind==="open"?Math.cos(u*mode*Math.PI):Math.sin(u*mode*Math.PI/2);
     pts.push([x0+(x1-x0)*u,y0-26*v]);}
   var o="";
-  if(kind==="closed")o+=p22Rect(x0-10,58,10,60,P22_SHADE);
-  o+=p22Line(x0,58,x1,58,2.2)+p22Line(x0,118,x1,118,2.2);
-  if(kind==="open")o+=p22Line(x1,58,x1,118,1.2,true);
+  if(kind==="closed")o+=figRect(x0-10,58,10,60,{fill:P22_SHADE});
+  o+=figLine(x0,58,x1,58,{w:2.2})+figLine(x0,118,x1,118,{w:2.2});
+  if(kind==="open")o+=figLine(x1,58,x1,118,{w:1.2,dash:true});
   o+='<path d="'+pts.map(function(p,i){return (i?"L":"M")+p22n(p[0])+" "+p22n(p[1]);}).join(" ")+'" fill="none" stroke="'+P22_ACC+'" stroke-width="2.2"/>';
-  o+=p22Line(x0,142,x1,142,1.6)+p22Line(x0,136,x0,148,1.6)+p22Line(x1,136,x1,148,1.6);
-  o+=p22Txt((x0+x1)/2,160,llabel,12,true);
-  o+=p22Txt((x0+x1)/2,32,modelabel,11,false);
-  o+=p22Txt(kind==="closed"?x0-16:x0-30,44,kind==="closed"?"closed":"open",10,false);
-  o+=p22Txt(x1+22,44,"open",10,false);
-  return p22Svg(W,H,o,"Air column diagram");
+  o+=figLine(x0,142,x1,142,{w:1.6})+figLine(x0,136,x0,148,{w:1.6})+figLine(x1,136,x1,148,{w:1.6});
+  o+=figText((x0+x1)/2,160,llabel,12,true);
+  o+=figText((x0+x1)/2,32,modelabel,11,false);
+  o+=figText(kind==="closed"?x0-16:x0-30,44,kind==="closed"?"closed":"open",10,false);
+  o+=figText(x1+22,44,"open",10,false);
+  return figSVG(W,H,o,"Air column diagram",{maxW:360});
 }
 function p22TwoColumns(l1,l2){
   var W=340,H=190,o="";
-  o+=p22Rect(70,58,44,84,"none")+p22Rect(70,58,44,10,P22_SHADE);
-  o+=p22Rect(220,34,44,108,"none")+p22Rect(220,34,44,10,P22_SHADE);
-  o+=p22Txt(92,162,"first resonance",10,false)+p22Txt(92,178,l1,11,true);
-  o+=p22Txt(242,162,"next resonance",10,false)+p22Txt(242,178,l2,11,true);
-  o+=p22Txt(170,20,"closed air column",11,false);
-  return p22Svg(W,H,o,"Resonance column diagram");
+  o+=figRect(70,58,44,84,{fill:"none"})+figRect(70,58,44,10,{fill:P22_SHADE});
+  o+=figRect(220,34,44,108,{fill:"none"})+figRect(220,34,44,10,{fill:P22_SHADE});
+  o+=figText(92,162,"first resonance",10,false)+figText(92,178,l1,11,true);
+  o+=figText(242,162,"next resonance",10,false)+figText(242,178,l2,11,true);
+  o+=figText(170,20,"closed air column",11,false);
+  return figSVG(W,H,o,"Resonance column diagram",{maxW:360});
 }
 /* Double slit schematic (not to scale): slit separation d, screen
    distance L, fringe offset x on the screen for bright fringe m. */
 function p22Slit(dlabel,llabel,xlabel,m){
   var W=340,H=200,o="";
-  o+=p22Arrow(18,100,104,100,2)+p22Txt(56,84,"light",11,false);
-  o+=p22Line(120,34,120,166,3);
+  o+=p22Arrow(18,100,104,100,2)+figText(56,84,"light",11,false);
+  o+=figLine(120,34,120,166,{w:3});
   o+='<rect x="114" y="82" width="12" height="10" fill="#ffffff"/>'+'<rect x="114" y="108" width="12" height="10" fill="#ffffff"/>';
-  o+=p22Line(140,87,140,113,1.4)+p22Arrow(140,87,140,96,1.4)+p22Arrow(140,113,140,104,1.4);
-  o+=p22Txt(160,100,"d = "+dlabel,11,false,"start");
-  o+=p22Line(120,182,300,182,1.6)+p22Line(120,176,120,188,1.6)+p22Line(300,176,300,188,1.6);
-  o+=p22Txt(210,196,"L = "+llabel,11,true);
-  o+=p22Line(300,34,300,166,3);
-  o+=p22Line(120,100,300,100,1.2,true);
+  o+=figLine(140,87,140,113,{w:1.4})+p22Arrow(140,87,140,96,1.4)+p22Arrow(140,113,140,104,1.4);
+  o+=figText(160,100,"d = "+dlabel,11,false,"start");
+  o+=figLine(120,182,300,182,{w:1.6})+figLine(120,176,120,188,{w:1.6})+figLine(300,176,300,188,{w:1.6});
+  o+=figText(210,196,"L = "+llabel,11,true);
+  o+=figLine(300,34,300,166,{w:3});
+  o+=figLine(120,100,300,100,{w:1.2,dash:true});
   o+='<circle cx="300" cy="100" r="3.4" fill="'+P22_INK+'"/>';
-  o+=p22Txt(292,92,"central maximum",10,false,"end");
+  o+=figText(292,92,"central maximum",10,false,"end");
   var fy=100-34;
   o+='<circle cx="300" cy="'+fy+'" r="3.4" fill="'+P22_ALT+'"/>';
-  o+=p22Txt(292,fy-12,"bright fringe "+m,10,false,"end");
-  o+=p22Line(316,100,316,fy,1.6)+p22Txt(322,83,"x = "+xlabel,11,false,"start");
-  o+=p22Txt(210,20,"not to scale",10,false);
-  return p22Svg(W,H,o,"Double slit diagram");
+  o+=figText(292,fy-12,"bright fringe "+m,10,false,"end");
+  o+=figLine(316,100,316,fy,{w:1.6})+figText(322,83,"x = "+xlabel,11,false,"start");
+  o+=figText(210,20,"not to scale",10,false);
+  return figSVG(W,H,o,"Double slit diagram",{maxW:360});
 }
 /* Refraction at a flat boundary. Angles are degrees from the normal.
    The refracted label is supplied by the caller ("?" when it is asked). */
 function p22Refract(med1,med2,th1label,th1,th2label,th2){
   var W=340,H=215,CX=170,CY=104,o="";
-  o+=p22Rect(24,24,292,180,"none");
-  o+=p22Line(24,CY,316,CY,2.4);
-  o+=p22Line(CX,32,CX,196,1.4,true)+p22Txt(CX+8,40,"normal",10,false,"start");
-  o+=p22Txt(36,44,med1,12,true,"start")+p22Txt(36,196-24,med2,12,true,"start");
+  o+=figRect(24,24,292,180,{fill:"none"});
+  o+=figLine(24,CY,316,CY,{w:2.4});
+  o+=figLine(CX,32,CX,196,{w:1.4,dash:true})+figText(CX+8,40,"normal",10,false,"start");
+  o+=figText(36,44,med1,12,true,"start")+figText(36,196-24,med2,12,true,"start");
   var r1=th1*Math.PI/180,L1=86;
   var ix=CX-L1*Math.sin(r1),iy=CY-L1*Math.cos(r1);
   o+=p22Arrow(ix,iy,CX,CY,2.6);
@@ -386,19 +382,19 @@ function p22Refract(med1,med2,th1label,th1,th2label,th2){
      u4-89-snell-angle): the arcs and the labels on the bisectors make it visually
      explicit that both angles are measured from the normal, not from the surface. */
   o+='<path d="M '+p22n(CX)+' '+p22n(CY-34)+' A 34 34 0 0 0 '+p22n(CX-34*Math.sin(r1))+' '+p22n(CY-34*Math.cos(r1))+'" fill="none" stroke="'+P22_INK+'" stroke-width="1.2"/>';
-  o+=p22Txt(CX-52*Math.sin(r1/2),CY-52*Math.cos(r1/2)+4,th1label,12,true,"middle");
+  o+=figText(CX-52*Math.sin(r1/2),CY-52*Math.cos(r1/2)+4,th1label,12,true,"middle");
   var r2=th2*Math.PI/180,L2=80;
   var ex=CX+L2*Math.sin(r2),ey=CY+L2*Math.cos(r2);
   o+=p22Arrow(CX,CY,ex,ey,2.6,P22_ALT);
   o+='<path d="M '+p22n(CX)+' '+p22n(CY+30)+' A 30 30 0 0 0 '+p22n(CX+30*Math.sin(r2))+' '+p22n(CY+30*Math.cos(r2))+'" fill="none" stroke="'+P22_INK+'" stroke-width="1.2"/>';
-  o+=p22Txt(CX+52*Math.sin(r2/2),CY+52*Math.cos(r2/2)+4,th2label,12,true,"middle");
-  return p22Svg(W,H,o,"Refraction diagram");
+  o+=figText(CX+52*Math.sin(r2/2),CY+52*Math.cos(r2/2)+4,th2label,12,true,"middle");
+  return figSVG(W,H,o,"Refraction diagram",{maxW:360});
 }
 /* Motion graph shapes for the bridging description entry. */
 function p22Shape(kind,note){
   var W=340,H=200,L=52,B=158,T=26,R=312;
   var o=p22Arrow(L,B,R,B,1.8)+p22Arrow(L,B,L,T,1.8);
-  o+=p22Txt((L+R)/2,186,"time",11,true)+p22Txt(20,(T+B)/2,"distance",11,true);
+  o+=figText((L+R)/2,186,"time",11,true)+figText(20,(T+B)/2,"distance",11,true);
   var path="";
   if(kind==="line")path="M "+L+" 132 L "+R+" 44";
   else if(kind==="flat")path="M "+L+" 84 L "+R+" 84";
@@ -406,8 +402,8 @@ function p22Shape(kind,note){
   else if(kind==="fall")path="M "+L+" 44 L "+R+" 132";
   else path="M "+L+" 140 C 190 132, 250 104, "+R+" 36";
   o+='<path d="'+path+'" fill="none" stroke="'+P22_ACC+'" stroke-width="2.4"/>';
-  if(note)o+=p22Txt((L+R)/2,20,note,11,false);
-  return p22Svg(W,H,o,"Distance time graph diagram");
+  if(note)o+=figText((L+R)/2,20,note,11,false);
+  return figSVG(W,H,o,"Distance time graph diagram",{maxW:360});
 }
 /* Energy bar chart (Tranche 6, Nov 2026). bars: [{t (category label),
    v (numeric value, sets the height), vl (value label printed above the
@@ -418,16 +414,16 @@ function p22Bars(bars){
   var W=340,H=212,BASE=164,MAXH=112,mx=0;
   bars.forEach(function(b){mx=Math.max(mx,b.v);});
   var cols=[P22_ACC,P22_ALT,"#476b8a"];
-  var o=p22Txt(22,18,"energy (J)",11,true,"start");
+  var o=figText(22,18,"energy (J)",11,true,"start");
   var slot=(W-76)/bars.length,bw=Math.min(88,slot*0.52);
   bars.forEach(function(b,i){
     var cx=48+slot*i+slot/2,bh=MAXH*b.v/mx;
     o+='<rect x="'+p22n(cx-bw/2)+'" y="'+p22n(BASE-bh)+'" width="'+p22n(bw)+'" height="'+p22n(bh)+'" fill="'+cols[i%3]+'" stroke="'+P22_INK+'" stroke-width="1.6"/>';
-    o+=p22Txt(cx,BASE-bh-12,b.vl,12,true);
-    o+=p22Txt(cx,BASE+17,b.t,11,false);
+    o+=figText(cx,BASE-bh-12,b.vl,12,true);
+    o+=figText(cx,BASE+17,b.t,11,false);
   });
-  o+=p22Line(30,BASE,324,BASE,2);
-  return p22Svg(W,H,o,"Energy bar chart: bar heights are proportional to the energy values labelled, which are the values stated in the question");
+  o+=figLine(30,BASE,324,BASE,{w:2});
+  return figSVG(W,H,o,"Energy bar chart: bar heights are proportional to the energy values labelled, which are the values stated in the question",{maxW:360});
 }
 /* Ramp and incline diagram (Tranche 6, Nov 2026). cfg: hLabel (label for
    the full height bracket), h and h2 with h2Label (a second, lower point
@@ -446,26 +442,26 @@ function p22Ramp(cfg){
     Hpx=cfg.h*k; RUN=run*k; toScale=true;
   }
   var Tx=TX,Ty=GY-Hpx,Bx=TX+RUN;
-  var o=p22Line(26,GY,322,GY,2.4);
-  o+=p22Line(Tx,Ty,Tx,GY,1.4,true);
-  o+=p22Line(Tx,Ty,Bx,GY,2.6);
+  var o=figLine(26,GY,322,GY,{w:2.4});
+  o+=figLine(Tx,Ty,Tx,GY,{w:1.4,dash:true});
+  o+=figLine(Tx,Ty,Bx,GY,{w:2.6});
   var fx=Tx+0.10*RUN,fy=Ty+0.10*Hpx;
-  o+=p22Rect(fx-2,fy-17,32,17,"#ffffff");
-  o+=p22Line(46,Ty,46,GY,1.6)+p22Line(41,Ty,51,Ty,1.6)+p22Line(41,GY,51,GY,1.6);
-  o+=p22Txt(40,(Ty+GY)/2,cfg.hLabel,12,true,"end");
+  o+=figRect(fx-2,fy-17,32,17,{fill:"#ffffff"});
+  o+=figLine(46,Ty,46,GY,{w:1.6})+figLine(41,Ty,51,Ty,{w:1.6})+figLine(41,GY,51,GY,{w:1.6});
+  o+=figText(40,(Ty+GY)/2,cfg.hLabel,12,true,"end");
   if(cfg.h2Label&&cfg.h&&cfg.h2){
     var f=(cfg.h-cfg.h2)/cfg.h,Px=Tx+RUN*f,Py=Ty+Hpx*f;
     o+='<circle cx="'+p22n(Px)+'" cy="'+p22n(Py)+'" r="3.4" fill="'+P22_INK+'"/>';
-    o+=p22Line(Px,Py,304,Py,1.2,true);
-    o+=p22Line(304,Py,304,GY,1.6)+p22Line(299,Py,309,Py,1.6)+p22Line(299,GY,309,GY,1.6);
-    o+=p22Txt(Px-8,Py-12,cfg.h2Label,11,true,"end");
+    o+=figLine(Px,Py,304,Py,{w:1.2,dash:true});
+    o+=figLine(304,Py,304,GY,{w:1.6})+figLine(299,Py,309,Py,{w:1.6})+figLine(299,GY,309,GY,{w:1.6});
+    o+=figText(Px-8,Py-12,cfg.h2Label,11,true,"end");
   }
   if(cfg.sLabel){
     var mxp=(Tx+Bx)/2,myp=(Ty+GY)/2,len=Math.sqrt(RUN*RUN+Hpx*Hpx);
-    o+=p22Txt(mxp+Hpx/len*17,myp-RUN/len*17,cfg.sLabel,12,true);
+    o+=figText(mxp+Hpx/len*17,myp-RUN/len*17,cfg.sLabel,12,true);
   }
-  if(cfg.ref)o+=p22Txt(318,190,"bottom (reference level)",10,false,"end");
-  return p22Svg(W,H,o,"Ramp diagram: a block at the top of a slope, with the heights and slope length labelled as in the question"+(toScale?"; the slope is drawn to scale from those values":""));
+  if(cfg.ref)o+=figText(318,190,"bottom (reference level)",10,false,"end");
+  return figSVG(W,H,o,"Ramp diagram: a block at the top of a slope, with the heights and slope length labelled as in the question"+(toScale?"; the slope is drawn to scale from those values":""),{maxW:360});
 }
 /* Half life decay curve through the three points the stem states. */
 function p22Decay(M0,T,unit){

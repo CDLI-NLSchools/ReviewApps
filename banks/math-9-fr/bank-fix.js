@@ -46,6 +46,16 @@
 // CRMARKS: u9-gap-mean-diff-cr=3
 // CRMARKS: u9-gap-sample-scale-cr=3
 // CRMARKS: u9-gap-win-points-cr=3
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// CRMARKS: u2-gap-composite-sa-mc=2
+// CRMARKS: u3-gap-laws-mc=3
+// CRMARKS: u8-gap-two-theorems-mc=2
+// CRMARKS: u9-gap-freq-mean-mc=2
+// Reverse bimodal registration, November 20, 2026 (Bimodal-Classification-SR-Pools-2026-11-20.md).
+// BIMODAL: u2-gap-composite-sa-mc=a
+// BIMODAL: u3-gap-laws-mc=b
+// BIMODAL: u8-gap-two-theorems-mc=a
+// BIMODAL: u9-gap-freq-mean-mc=a
 /* Pool-gap fill, November 9, 2026: new Level 2 entries closing the unit-test
    and exam composition gaps found after the level calibration. CR entries
    always return numq; SR entries always return mcq and stay out of CR_MARKS. */
@@ -160,7 +170,7 @@ E("u2-gap-pyramid-slant-cr", 2, ["9.3"], 2, "gen", function () {
   var prompt = thing === "tente"
     ? "Une tente a la forme d'une pyramide à base carrée. Sa base a un côté de " + base + " cm et sa hauteur verticale est de " + height + " cm. Trouve l'aire de la surface totale de la tente, en centimètres carrés."
     : "Une " + (thing === "pyramide" ? "pyramide à base carrée" : "pyramide à base carrée en forme de monument") + " a une base dont le côté mesure " + base + " cm et une hauteur verticale de " + height + " cm. Trouve l'aire de la surface totale, en centimètres carrés.";
-  var sol = "L'apothème n'est pas donné, alors trouve-le avec le théorème de Pythagore en utilisant la moitié de la base et la hauteur : \\[ \\begin{aligned} \\text{apothème}^{2} &= " + half + "^{2} + " + height + "^{2} = " + (half * half + height * height) + " \\\\ \\text{apothème} &= " + slant + " \\\\ SA &= " + base + "^{2} + 4\\left(" + FR(1, 2) + " \\times " + base + " \\times " + slant + "\\right) = " + (base * base) + " + " + (2 * base * slant) + " = " + sa + " \\end{aligned} \\] La réponse est <b>" + sa + " cm\\(^{2}\\)</b>.";
+  var sol = "L'apothème n'est pas donné, alors trouve-le avec le théorème de Pythagore en utilisant la moitié de la base et la hauteur : \\[ \\begin{aligned} \\text{apothème}^{2} &= " + half + "^{2} + " + height + "^{2} = " + (half * half + height * height) + " \\\\ \\text{apothème} &= " + slant + " \\end{aligned} \\] Construis ensuite la surface à partir de ses faces : la base carrée a une aire de " + (base * base) + ", et chacune des quatre faces triangulaires a une aire de " + (base * slant / 2) + " (la moitié de " + base + " fois " + slant + ") : \\[ \\begin{aligned} SA &= " + (base * base) + " + 4(" + (base * slant / 2) + ") \\\\ &= " + sa + " \\end{aligned} \\] La réponse est <b>" + sa + " cm\\(^{2}\\)</b>.";
   var q = numq(prompt, sa, 0.01, sol, { mode: "gap-pyramid-slant", base: base, height: height, slant: slant });
   q.figure = solPyramid(base, height, fmtD(base) + " cm", fmtD(height) + " cm", "?", "Pyramide à base carrée avec le côté de la base et la hauteur étiquetés et la hauteur oblique inconnue");
   return q;
@@ -171,12 +181,13 @@ E("u2-gap-composite-sa-mc", 2, ["9.2"], 2, "gen", function () {
   var tr = pick([[3, 4, 5], [5, 12, 13], [6, 8, 10], [8, 15, 17]]);
   var a = tr[0], b = tr[1], c = tr[2];
   var L = ri(5, 12), W = ri(4, 9), H = ri(3, 8);
+  if (a > W) W = ri(a, 9);
   var saBox = 2 * (L * W + L * H + W * H);
   var saPrism = a * b + (a + b + c) * L;
   var contact = a * L;
   var tot = saBox + saPrism - 2 * contact;
   var prompt = "Un présentoir est fait d'une boîte et d'un prisme droit à base triangulaire joints ensemble. La boîte mesure " + L + " cm de long, " + W + " cm de large et " + H + " cm de haut. Le prisme mesure " + L + " cm de long, et chaque extrémité triangulaire est un triangle rectangle avec des cathètes de " + a + " cm et " + b + " cm et une hypoténuse de " + c + " cm. Le prisme repose sur la boîte, et les deux solides se touchent sur un rectangle de " + a + " cm sur " + L + " cm. Quelle est l'aire de la surface totale du présentoir, en centimètres carrés ?";
-  var sol = "Trouve d'abord chaque solide séparément, puis soustrais le rectangle de contact deux fois parce qu'il est caché sur les deux solides : \\[ \\begin{aligned} SA &= " + saBox + " + " + saPrism + " - 2(" + contact + ") \\\\ &= " + tot + " \\end{aligned} \\] La réponse est <b>" + tot + " cm\\(^{2}\\)</b>.";
+  var sol = "Trouve chaque solide à partir de ses faces, puis soustrais le rectangle de contact deux fois parce qu'il est caché sur les deux solides. La boîte a des faces d'aires " + (L * W) + ", " + (L * H) + " et " + (W * H) + ", chacune deux fois, ce qui donne " + saBox + ". Le prisme a deux extrémités triangulaires d'aire " + (a * b / 2) + " chacune et trois rectangles d'aires " + (a * L) + ", " + (b * L) + " et " + (c * L) + ", ce qui donne " + saPrism + " : \\[ \\begin{aligned} SA &= " + saBox + " + " + saPrism + " - 2(" + contact + ") \\\\ &= " + tot + " \\end{aligned} \\] La réponse est <b>" + tot + " cm\\(^{2}\\)</b>.";
   var q = mcq(prompt,
     { t: fmtD(tot), fb: "Exact : les deux solides sont comptés, et le rectangle de contact caché est enlevé de chacun des deux." },
     [{ t: fmtD(saBox + saPrism), fb: "Cela additionne les deux solides mais laisse les faces de contact cachées comptées sur les deux solides." },
@@ -264,17 +275,22 @@ E("u3-gap-power-diff-cr", 3, ["3.12", "3.14"], 2, "gen", function () {
 }, ["La puissance d'une puissance doit être simplifiée avant d'évaluer l'une ou l'autre puissance.", "Multiplie les deux exposants de la première puissance comme première étape."]);
 
 // PG. L2, 3.12, SR: multi-law simplification with one-law-at-a-time error distractors.
+// FIX Nov 26, 2026 (Report a Problem, student, Nov 25): the key combined the numerator only and
+// never applied the quotient law, and the denominator duplicated the numerator's second factor,
+// so the keyed answer was wrong on every deal. Denominator now has its own exponents (d1, d2)
+// and the key applies both laws: e1 = m + n - d1, e2 = p + q - d2.
 E("u3-gap-laws-mc", 3, ["3.12"], 2, "gen", function () {
   var m = ri(2, 4), n = ri(1, 3), p = ri(2, 4), q = ri(1, 2);
-  var e1 = m + n, e2 = p + q;
+  var d1 = ri(1, n), d2 = ri(1, q);
+  var e1 = m + n - d1, e2 = p + q - d2;
   function expr(u, v) { return "\\(x^{" + u + "} \\times y^{" + v + "}\\)"; }
-  var prompt = "Simplifie \\(\\frac{(x^{" + m + "} \\times y^{" + p + "})(x^{" + n + "} \\times y^{" + q + "})}{x^{" + n + "} \\times y^{" + q + "}}\\) en appliquant les lois des exposants. Quelle expression est la forme simplifiée ?";
-  var sol = "Applique la loi du produit à chaque base, puis la loi du quotient à chaque base : \\[ \\begin{aligned} x^{" + m + "} \\times x^{" + n + "} \\div x^{" + n + "} &= x^{" + e1 + "} \\\\ y^{" + p + "} \\times y^{" + q + "} \\div y^{" + q + "} &= y^{" + e2 + "} \\end{aligned} \\] La réponse est <b>" + expr(e1, e2) + "</b>.";
+  var prompt = "Simplifie \\(\\frac{(x^{" + m + "} \\times y^{" + p + "})(x^{" + n + "} \\times y^{" + q + "})}{x^{" + d1 + "} \\times y^{" + d2 + "}}\\) en appliquant les lois des exposants. Quelle expression est la forme simplifiée ?";
+  var sol = "Applique la loi du produit à chaque base, puis la loi du quotient à chaque base : \\[ \\begin{aligned} x^{" + m + "} \\times x^{" + n + "} \\div x^{" + d1 + "} &= x^{" + e1 + "} \\\\ y^{" + p + "} \\times y^{" + q + "} \\div y^{" + d2 + "} &= y^{" + e2 + "} \\end{aligned} \\] La réponse est <b>" + expr(e1, e2) + "</b>.";
   return mcq(prompt,
     { t: expr(e1, e2), fb: "Exact : chaque base est combinée avec la loi du produit, puis réduite avec la loi du quotient." },
-    [{ t: expr(e1, p), fb: "Cela garde seulement le premier exposant de y ; les puissances de y doivent aussi être combinées avec la loi du produit avant la division." },
-     { t: expr(m, e2), fb: "Cela garde seulement le premier exposant de x ; les puissances de x doivent aussi être combinées avec la loi du produit avant la division." },
-     { t: expr(m, p), fb: "C'est le premier facteur du numérateur tout seul ; aucune base n'a encore été combinée ni divisée." }],
+    [{ t: expr(m + n, p + q), fb: "Cela combine le numérateur sans jamais diviser ; la loi du quotient doit encore s'appliquer à chaque base." },
+     { t: expr(e1, p + q), fb: "Cela divise les puissances de x mais pas celles de y ; la loi du quotient s'applique à chaque base." },
+     { t: expr(m + n, e2), fb: "Cela divise les puissances de y mais pas celles de x ; la loi du quotient s'applique à chaque base." }],
     sol, { mode: "gap-laws-mc", e1: e1, e2: e2 });
 }, ["Travaille une base à la fois, et chaque base a besoin de la loi du produit et de la loi du quotient.", "Combine les deux puissances de x au numérateur comme première étape."]);
 
@@ -327,9 +343,17 @@ E("u4-gap-sub-eval-neg-cr", 4, ["8.7", "8.11"], 2, "gen", function () {
 
 // PG. L2, 8.5/8.6, CR 3: simplify a polynomial perimeter, then evaluate.
 E("u4-gap-perimeter-eval-cr", 4, ["8.5", "8.6"], 2, "gen", function () {
-  var a1 = u4nz(-4, 4), b1 = ri(-5, 5), a2 = u4nz(-4, 4), b2 = ri(-5, 5), a3 = u4nz(-4, 4), b3 = ri(-5, 5);
+  /* Constraint, November 26, 2026 (Jason's ruling 8 on the Math 9 guide audit):
+     the draw is rejection-sampled until every side length at the given x is
+     positive. Unconstrained, about half the draws dealt a negative or zero
+     side or perimeter (dealt keys of -32, -25, -9, -1 and 0 cm). */
+  var a1, b1, a2, b2, a3, b3, v;
+  for (var att = 0; att < 500; att++) {
+    a1 = u4nz(-4, 4); b1 = ri(-5, 5); a2 = u4nz(-4, 4); b2 = ri(-5, 5); a3 = u4nz(-4, 4); b3 = ri(-5, 5);
+    v = ri(2, 5);
+    if (a1 * v + b1 > 0 && a2 * v + b2 > 0 && a3 * v + b3 > 0) break;
+  }
   var sx = a1 + a2 + a3, sk = b1 + b2 + b3;
-  var v = ri(2, 5);
   var ans = sx * v + sk;
   function side(a, b) { return u4expr([[a, "x"], [b, ""]]); }
   var prompt = "Un triangle a des côtés de longueurs \\((" + side(a1, b1) + ")\\), \\((" + side(a2, b2) + ")\\) et \\((" + side(a3, b3) + ")\\), en centimètres. Trouve le périmètre du triangle, en centimètres, quand \\(x = " + v + "\\).";
@@ -408,14 +432,15 @@ E("u6-gap-slope-table-cr", 6, ["7.4", "7.2"], 2, "gen", function () {
 }, ["La taille du pas se cache dans les différences entre les valeurs voisines de y.", "Soustrais deux valeurs voisines de y pour trouver le pas comme première étape."]);
 
 // PG. L2, 7.7/7.8, CR 2: missing coordinate of a point on the line through two given points.
+/* Solution reworked Nov 26, 2026 (Jason's ruling 3 on the Math 9 guide audit): the guide does not introduce the term "slope" or the slope formula until Grade 10, so the solution now works in the unit's own pattern language (the change in y split evenly across the steps in x). Prompt and key unchanged. */
 E("u6-gap-missing-coord-cr", 6, ["7.7", "7.8"], 2, "gen", function () {
   var m = ri(2, 5), b = ri(1, 12);
   var x1 = ri(0, 3), x2 = x1 + ri(2, 4), x3 = x2 + ri(2, 5);
   var y1 = b + m * x1, y2 = b + m * x2, ans = b + m * x3;
   var prompt = "Les points (" + x1 + ", " + y1 + ") et (" + x2 + ", " + y2 + ") sont sur une droite. Le point (" + x3 + ", y) est aussi sur la même droite. Quelle est la valeur de y ?";
-  var sol = "Trouve d'abord la pente à partir des deux points donnés, puis prolonge la régularité jusqu'au nouveau x : \\[ \\begin{aligned} \\text{pente} &= \\frac{" + y2 + " - " + y1 + "}{" + x2 + " - " + x1 + "} = " + m + " \\\\ y &= " + y2 + " + " + m + "(" + x3 + " - " + x2 + ") = " + ans + " \\end{aligned} \\] La réponse est <b>" + ans + "</b>.";
+  var sol = "Entre les deux points donnés, x augmente de " + (x2 - x1) + " pendant que y augmente de " + (y2 - y1) + ", donc le changement se partage également : chaque pas de 1 en x ajoute " + m + " à y. De x = " + x2 + " à x = " + x3 + ", il y a " + (x3 - x2) + " pas de plus, ce qui ajoute " + m + " \\times " + (x3 - x2) + " = " + (m * (x3 - x2)) + " : \\[ \\begin{aligned} y &= " + y2 + " + " + (m * (x3 - x2)) + " \\\\ &= " + ans + " \\end{aligned} \\] La réponse est <b>" + ans + "</b>.";
   return numq(prompt, ans, 0.01, sol, { mode: "gap-missing-coord", m: m, x3: x3 });
-}, ["Le taux de la droite doit être calculé à partir des deux points complets avant de pouvoir utiliser le point incomplet.", "Divise le changement de y par le changement de x pour les deux points donnés comme première étape."]);
+}, ["Calcule de combien y augmente entre les deux points donnés, et sur combien de pas en x cette augmentation se partage.", "Partage l'augmentation de y également sur les pas en x pour trouver ce que chaque pas ajoute, puis continue pas à pas jusqu'au nouveau x."]);
 
 // PG. L2, 7.2/7.10, CR 3: break-even point of two cost plans (set equal, then solve).
 E("u6-gap-break-even-cr", 6, ["7.2", "7.10"], 2, "gen", function () {
@@ -474,11 +499,11 @@ E("u7-gap-map-time-cr", 7, ["10.19", "10.8"], 2, "gen", function () {
   var prompt = "Sur une carte, 1 cm représente " + R + " km. Deux villes sont à " + d + " cm l'une de l'autre sur la carte. Un autobus roule entre les villes à " + speed + " km/h. Combien d'heures le trajet prend-il ?";
   var sol = "Utilise d'abord l'échelle pour obtenir la distance réelle, puis divise par la vitesse : \\[ \\begin{aligned} \\text{distance réelle} &= " + d + " \\times " + R + " = " + real + "\\text{ km} \\\\ \\text{temps} &= " + real + " \\div " + speed + " = " + fmtD(hours) + "\\text{ h} \\end{aligned} \\] La réponse est <b>" + fmtD(hours) + "</b>.";
   var q = numq(prompt, hours, 0.01, sol, { mode: "gap-map-time", R: R, real: real, speed: speed });
-  var figB = solLine([60, 105], [280, 105], false, 2);
+  var figB = figLine(60,105,280,105,{dash:false,w:2});
   figB += '<circle cx="60" cy="105" r="4" fill="' + FIG_INK + '"/><circle cx="280" cy="105" r="4" fill="' + FIG_INK + '"/>';
   figB += solT(170, 80, fmtD(d) + " cm", 13, false);
   figB += solT(170, 134, "1 cm représente " + fmtD(R) + " km", 12, false);
-  q.figure = solSvg(340, 160, figB, "Distance sur la carte entre deux villes");
+  q.figure = figSVG(340,160,figB,"Distance sur la carte entre deux villes",{fixed:true});
   return q;
 }, ["La mesure sur la carte doit être convertie en distance réelle avant de pouvoir utiliser la vitesse.", "Multiplie la distance sur la carte par la valeur de l'échelle comme première étape."]);
 
@@ -523,7 +548,7 @@ E("u7-gap-perimeter-scale-cr", 7, ["10.17", "10.15"], 2, "gen", function () {
   var q = numq(prompt, ans, 0.01, sol, { mode: "gap-perimeter-scale", k: k, P: P });
   if (a + b > c && a + c > b && b + c > a) {
     var P1 = u7FitTri([a, b, c], 16, 28, 128, 112), P2 = u7FitTri([a * k, b * k, c * k], 192, 28, 128, 112);
-    q.figure = u7Svg(345, 165, u7Poly(P1, FIG_SHADE) + solSideLabels(P1, [fmtD(c) + " cm", fmtD(a) + " cm", fmtD(b) + " cm"]) + u7Poly(P2, "#ffffff") + solSideLabels(P2, ["?", fmtD(ai) + " cm", "?"]), "Un triangle d'origine et un triangle semblable avec des étiquettes de côtés");
+    q.figure = figSVG(345,165,figPoly(P1,{fill:FIG_SHADE}) + solSideLabels(P1, [fmtD(c) + " cm", fmtD(a) + " cm", fmtD(b) + " cm"]) + figPoly(P2,{fill:"#ffffff"}) + solSideLabels(P2, ["?", fmtD(ai) + " cm", "?"]),"Un triangle d'origine et un triangle semblable avec des étiquettes de côtés",{fixed:true});
   }
   return q;
 }, ["Les périmètres changent par le même facteur que les côtés, et ce facteur vient de la seule paire connue.", "Divise le côté de l'image par son côté original correspondant comme première étape."]);
@@ -635,7 +660,7 @@ E("u8-gap-two-theorems-mc", 8, ["9.7"], 2, "gen", function () {
 /* Unit 9: Probability and Statistics */
 
 // PG. L2, 11.9, CR 2: mean from a frequency table (sum of fx, then divide).
-E("u9-gap-freq-mean-cr", 9, ["11.9"], 2, "gen", function () {
+E("u9-gap-freq-mean-cr", 9, [], 2, "gen", function () {
   var f1 = ri(2, 9), f2 = ri(2, 9), f3 = ri(2, 9), f4 = ri(2, 9);
   var S = 1 * f1 + 2 * f2 + 3 * f3 + 4 * f4, N = f1 + f2 + f3 + f4;
   var ans = Math.round(S / N * 100) / 100;
@@ -675,7 +700,7 @@ E("u9-gap-complement-pct-cr", 9, ["12.2"], 2, "gen", function () {
 }, ["Au moins une fois, c'est tout sauf le seul cas où cela n'arrive jamais.", "Trouve la probabilité d'un échec comme première étape."]);
 
 // PG. L2, 11.9, CR 3: difference of the means of two small data sets.
-E("u9-gap-mean-diff-cr", 9, ["11.9"], 2, "gen", function () {
+E("u9-gap-mean-diff-cr", 9, [], 2, "gen", function () {
   function makeSet() {
     var v = [ri(2, 20), ri(2, 20), ri(2, 20), ri(2, 20)];
     return { v: v, s: v[0] + v[1] + v[2] + v[3] };
@@ -716,7 +741,7 @@ E("u9-gap-win-points-cr", 9, ["12.4"], 2, "gen", function () {
 }, ["Les points viennent des victoires, alors le nombre prévu de victoires doit être trouvé avant de totaliser les points.", "Multiplie la probabilité par le nombre de parties comme première étape."]);
 
 // PG. L2, 11.9, SR: frequency-table mean with forgot-to-divide and wrong-divisor distractors.
-E("u9-gap-freq-mean-mc", 9, ["11.9"], 2, "gen", function () {
+E("u9-gap-freq-mean-mc", 9, [], 2, "gen", function () {
   var k = ri(1, 12);
   var v1 = k, v2 = k + 2, v3 = k + 4;
   var f1 = ri(2, 5), f2 = ri(2, 6), f3 = ri(2, 5);
@@ -734,3 +759,45 @@ E("u9-gap-freq-mean-mc", 9, ["11.9"], 2, "gen", function () {
     sol, { mode: "gap-freq-mean-mc", S: S, N: N });
 }, ["La moyenne d'une table de fréquences pondère chaque valeur par le nombre de fois qu'elle se produit, puis divise par le compte total.", "Multiplie chaque nombre d'animaux par son nombre de ménages comme première étape."]);
 
+
+/* Prior knowledge flags (Nov 13, 2026): the entries named
+   below assess Math 7 outcomes (the mean of a data set, Math 7 indicators 11.6 and 11.9); this bank mirrors Math 9, and nothing on this
+   course's indicator list (Jason's assessed-target standard;
+   see the prior knowledge audit and its re-test). The pkFlag
+   property is set here in the bank module the way the enrich
+   flags are set in Math 2201's bank-u7.js; assembly carries
+   it into banks/math-9-fr.js verbatim, and the shell's isPK
+   reads it alongside PK-coded indicators. Flagged entries
+   stay in practice pools by default and leave them only
+   when a teacher turns prior knowledge off in Advanced
+   tools. */
+BANK.forEach(function(e){if(["u9-gap-freq-mean-cr","u9-gap-mean-diff-cr","u9-gap-freq-mean-mc"].indexOf(e.id)>=0)e.pkFlag=true;});
+/* Ruling 2 follow-on (November 26, 2026, Math 9 guide audit): two more entries flagged on
+   the same assessed-target standard. u1-gap-mean-target-cr assesses the mean of a data set
+   (Math 7 indicators 11.6 and 11.9) under a Unit 1 rational operations tag; no Unit 1
+   indicator names the mean, and its Unit 9 siblings above are flagged on this reasoning.
+   u9-gap-complement-pct-cr computes probabilities for independent events (prior learning
+   per the guide's 12.4 Focus) under the 12.2 assumptions tag, whose content it never
+   addresses. Neither duplicates an existing PK entry (checked by dealing both against
+   the PK mean and probability entries), so both are flagged rather than removed. */
+BANK.forEach(function(e){if(["u1-gap-mean-target-cr","u9-gap-complement-pct-cr"].indexOf(e.id)>=0)e.pkFlag=true;});
+
+/* Enrichment flags (November 26, 2026, Jason's rulings on the Math 9 guide
+   audit, ported the same day so the French bank stays aligned with the
+   English): the entries named below are kept in the bank as enrichment, the
+   house mechanism from the November 13, 2026 ruling. The flag is a property
+   on the entry, set here in the bank module the way the enrich flags are set
+   in Math 2201's bank-u7.js; flagged entries stay out of practice draws and
+   composed papers unless enrichment is deliberately included. Ruling 1a:
+   u3-gap-laws-mc and u3-gap-simplify-sub-cr (fully symbolic exponent work;
+   the guide's Unit 3 uses integral bases). Ruling 1c: u3-gap-sci-product-cr
+   (scientific notation products) and u3-gap-solve-exponent-cr (solving for
+   an exponent; the guide's work is forward-only). Ruling 6:
+   u8-gap-cyclic-diag-cr (the cyclic quadrilateral theorem, never stated in
+   the guide) and the reflex family u8-inscribed-reflex,
+   u8-gap-reflex-arc-cr and u8-gap-two-theorems-mc (reflex central angles
+   and inscribed angles on a major arc, past the guide's ordinary cases).
+   The English bank's ninth flag, u6-pk-two-points-evaluate (Ruling 3c), has
+   no French counterpart: this bank carries no such entry. */
+var ENRICH9FR = ["u3-gap-laws-mc", "u3-gap-simplify-sub-cr", "u3-gap-sci-product-cr", "u3-gap-solve-exponent-cr", "u8-gap-cyclic-diag-cr", "u8-inscribed-reflex", "u8-gap-reflex-arc-cr", "u8-gap-two-theorems-mc"];
+BANK.forEach(function(e){if(ENRICH9FR.indexOf(e.id)>=0)e.enrich=true;});

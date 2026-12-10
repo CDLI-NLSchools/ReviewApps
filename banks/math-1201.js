@@ -23,20 +23,14 @@ function FR(n,d){return "\\frac{"+n+"}{"+d+"}";}
    Solids of revolution are drawn as labelled profiles or standard
    outline views; prisms and pyramids use an oblique view so all
    three dimensions can be labelled. Helper prefix: u1fig. */
-function u1figLine(x1,y1,x2,y2,w,dash){
-  return '<line x1="'+fmt(x1,1)+'" y1="'+fmt(y1,1)+'" x2="'+fmt(x2,1)+'" y2="'+fmt(y2,1)+'" stroke="'+FIG_INK+'" stroke-width="'+(w||2)+'"'+(dash?' stroke-dasharray="5 4"':"")+'/>';
-}
-function u1figSvg(W,H,body,label){
-  return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+label+'">'+body+'</svg>';
-}
 /* Rectangle with width and height labels (the garden perimeter). */
 function u1figRect(w,h,wLab,hLab){
   var W=330,H=215,T=_fit([[0,0],[w,0],[w,h],[0,h]],W,H,52);
   var P00=T([0,0]),P10=T([w,0]),P11=T([w,h]),P01=T([0,h]);
-  var out=u1figLine(P00[0],P00[1],P10[0],P10[1],2)+u1figLine(P10[0],P10[1],P11[0],P11[1],2)+u1figLine(P11[0],P11[1],P01[0],P01[1],2)+u1figLine(P01[0],P01[1],P00[0],P00[1],2);
+  var out=figLine(P00[0],P00[1],P10[0],P10[1],{w:2})+figLine(P10[0],P10[1],P11[0],P11[1],{w:2})+figLine(P11[0],P11[1],P01[0],P01[1],{w:2})+figLine(P01[0],P01[1],P00[0],P00[1],{w:2});
   out+=_txt((P00[0]+P10[0])/2,P00[1]+16,wLab,12,false);
   out+=_txt(P00[0]-10,(P00[1]+P01[1])/2,hLab,12,false,"end");
-  return u1figSvg(W,H,out,"Rectangle diagram");
+  return figSVG(W,H,out,"Rectangle diagram",{fixed:true});
 }
 /* Circle measured with a tape wrap: the dashed outer circle is the
    tape, cLab is the circumference reading, and the diameter (kind
@@ -47,13 +41,13 @@ function u1figCirc(cLab,kind){
   out+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
   out+=_txt(cx,cy-R-26,cLab,12.5,false);
   if(kind==="d"){
-    out+=u1figLine(cx-R,cy,cx+R,cy,1.6,true);
+    out+=figLine(cx-R,cy,cx+R,cy,{w:1.6,dash:true});
     out+=_txt(cx,cy-11,"?",13,false);
   }else{
-    out+=u1figLine(cx,cy,cx+R,cy,1.6,true);
+    out+=figLine(cx,cy,cx+R,cy,{w:1.6,dash:true});
     out+=_txt(cx+R/2,cy-11,"?",13,false);
   }
-  return u1figSvg(W,H,out,"Circle with tape measure around it");
+  return figSVG(W,H,out,"Circle with tape measure around it",{fixed:true});
 }
 /* Closed cylinder, drawn to the proportions of r and h. Either
    label may be null; an unknown dimension is passed as "?". */
@@ -62,20 +56,20 @@ function u1figCyl(r,h,rLab,hLab){
   if(!(s>0))s=10;
   var rx=r*s,ry=Math.max(4,rx*0.30),bh=h*s,cx=148,topY=(H-bh)/2,botY=topY+bh,out="";
   out+='<ellipse cx="'+fmt(cx,1)+'" cy="'+fmt(topY,1)+'" rx="'+fmt(rx,1)+'" ry="'+fmt(ry,1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  out+=u1figLine(cx-rx,topY,cx-rx,botY,2)+u1figLine(cx+rx,topY,cx+rx,botY,2);
+  out+=figLine(cx-rx,topY,cx-rx,botY,{w:2})+figLine(cx+rx,topY,cx+rx,botY,{w:2});
   out+='<path d="M '+fmt(cx-rx,1)+' '+fmt(botY,1)+' Q '+fmt(cx,1)+' '+fmt(botY+2*ry,1)+' '+fmt(cx+rx,1)+' '+fmt(botY,1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
   out+='<path d="M '+fmt(cx-rx,1)+' '+fmt(botY,1)+' Q '+fmt(cx,1)+' '+fmt(botY-2*ry,1)+' '+fmt(cx+rx,1)+' '+fmt(botY,1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="1.3" stroke-dasharray="4 3"/>';
   if(rLab){
     var ex=cx+rx*0.707,ey=topY+ry*0.707;
-    out+=u1figLine(cx,topY,ex,ey,1.6);
+    out+=figLine(cx,topY,ex,ey,{w:1.6});
     out+=_txt((cx+ex)/2+7,(topY+ey)/2-9,rLab,12,false);
   }
   if(hLab){
     var dx=cx+rx+15;
-    out+=u1figLine(dx,topY,dx,botY,1.3)+u1figLine(dx-4,topY,dx+4,topY,1.3)+u1figLine(dx-4,botY,dx+4,botY,1.3);
+    out+=figLine(dx,topY,dx,botY,{w:1.3})+figLine(dx-4,topY,dx+4,topY,{w:1.3})+figLine(dx-4,botY,dx+4,botY,{w:1.3});
     out+=_txt(dx+8,(topY+botY)/2,hLab,12,false,"start");
   }
-  return u1figSvg(W,H,out,"Cylinder diagram");
+  return figSVG(W,H,out,"Cylinder diagram",{fixed:true});
 }
 /* Cone, drawn to the proportions of r and its vertical height vh.
    o carries the labels to show: rLab on the base radius, hLab on
@@ -85,21 +79,21 @@ function u1figCone(r,vh,o){
   var W=330,H=215,s=Math.min((W-140)/(2*r),(H-96)/Math.max(vh,0.001));
   if(!(s>0))s=10;
   var rx=r*s,bh=vh*s,cx=148,topY=(H-bh)/2-4,baseY=topY+bh,ry=Math.max(4,rx*0.28),out="";
-  out+=u1figLine(cx,topY,cx-rx,baseY,2)+u1figLine(cx,topY,cx+rx,baseY,2);
+  out+=figLine(cx,topY,cx-rx,baseY,{w:2})+figLine(cx,topY,cx+rx,baseY,{w:2});
   out+='<path d="M '+fmt(cx-rx,1)+' '+fmt(baseY,1)+' Q '+fmt(cx,1)+' '+fmt(baseY+2*ry,1)+' '+fmt(cx+rx,1)+' '+fmt(baseY,1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
   out+='<path d="M '+fmt(cx-rx,1)+' '+fmt(baseY,1)+' Q '+fmt(cx,1)+' '+fmt(baseY-2*ry,1)+' '+fmt(cx+rx,1)+' '+fmt(baseY,1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="1.2" stroke-dasharray="4 3"/>';
   if(o.hLab){
-    out+=u1figLine(cx,topY,cx,baseY,1.4,true);
+    out+=figLine(cx,topY,cx,baseY,{w:1.4,dash:true});
     out+=_txt(cx-8,(topY+baseY)/2,o.hLab,12,false,"end");
   }
   if(o.rLab){
-    out+=u1figLine(cx,baseY,cx+rx,baseY,1.6);
+    out+=figLine(cx,baseY,cx+rx,baseY,{w:1.6});
     out+=_txt(cx+rx/2,baseY+ry+13,o.rLab,12,false);
   }
   if(o.lLab){
     out+=_txt(cx+rx/2+15,(topY+baseY)/2,o.lLab,12,false);
   }
-  return u1figSvg(W,H,out,"Cone diagram");
+  return figSVG(W,H,out,"Cone diagram",{fixed:true});
 }
 /* Rectangular prism in oblique view: front face a by c, depth b.
    Any label may be null; an unknown dimension is passed as "?". */
@@ -111,15 +105,15 @@ function u1figPrism(a,b,c,aLab,bLab,cLab){
   var x0=(W-fw-dx)/2-14,yT=(H-fh-dy)/2,yB=yT+fh,out="";
   var FBL=[x0,yB],FBR=[x0+fw,yB],FTR=[x0+fw,yT],FTL=[x0,yT];
   var BBL=[x0+dx,yB+dy],BBR=[x0+fw+dx,yB+dy],BTR=[x0+fw+dx,yT+dy],BTL=[x0+dx,yT+dy];
-  out+=u1figLine(BTL[0],BTL[1],BTR[0],BTR[1],1.6)+u1figLine(BTR[0],BTR[1],BBR[0],BBR[1],1.6);
-  out+=u1figLine(BBL[0],BBL[1],BBR[0],BBR[1],1.4,true)+u1figLine(BBL[0],BBL[1],BTL[0],BTL[1],1.4,true);
-  out+=u1figLine(FBL[0],FBL[1],FBR[0],FBR[1],2)+u1figLine(FBR[0],FBR[1],FTR[0],FTR[1],2)+u1figLine(FTR[0],FTR[1],FTL[0],FTL[1],2)+u1figLine(FTL[0],FTL[1],FBL[0],FBL[1],2);
-  out+=u1figLine(FBR[0],FBR[1],BBR[0],BBR[1],1.8)+u1figLine(FTR[0],FTR[1],BTR[0],BTR[1],1.8)+u1figLine(FTL[0],FTL[1],BTL[0],BTL[1],1.8);
-  out+=u1figLine(FBL[0],FBL[1],BBL[0],BBL[1],1.4,true);
+  out+=figLine(BTL[0],BTL[1],BTR[0],BTR[1],{w:1.6})+figLine(BTR[0],BTR[1],BBR[0],BBR[1],{w:1.6});
+  out+=figLine(BBL[0],BBL[1],BBR[0],BBR[1],{w:1.4,dash:true})+figLine(BBL[0],BBL[1],BTL[0],BTL[1],{w:1.4,dash:true});
+  out+=figLine(FBL[0],FBL[1],FBR[0],FBR[1],{w:2})+figLine(FBR[0],FBR[1],FTR[0],FTR[1],{w:2})+figLine(FTR[0],FTR[1],FTL[0],FTL[1],{w:2})+figLine(FTL[0],FTL[1],FBL[0],FBL[1],{w:2});
+  out+=figLine(FBR[0],FBR[1],BBR[0],BBR[1],{w:1.8})+figLine(FTR[0],FTR[1],BTR[0],BTR[1],{w:1.8})+figLine(FTL[0],FTL[1],BTL[0],BTL[1],{w:1.8});
+  out+=figLine(FBL[0],FBL[1],BBL[0],BBL[1],{w:1.4,dash:true});
   if(aLab)out+=_txt(x0+fw/2,yB+17,aLab,12,false);
   if(cLab)out+=_txt(x0-9,(yT+yB)/2,cLab,12,false,"end");
   if(bLab)out+=_txt((FBR[0]+BBR[0])/2+5,(FBR[1]+BBR[1])/2+14,bLab,12,false);
-  return u1figSvg(W,H,out,"Rectangular prism diagram");
+  return figSVG(W,H,out,"Rectangular prism diagram",{fixed:true});
 }
 /* Triangular prism: triangular end with base tb and height th,
    extruded by the length L in an oblique view. */
@@ -131,17 +125,17 @@ function u1figTriPrism(tb,th,L,tbLab,thLab,LLab){
   var x0=(W-fw-dx)/2-14,yB=(H-fh-dy)/2+fh,yT=yB-fh,out="";
   var FBL=[x0,yB],FBR=[x0+fw,yB],FA=[x0+fw/2,yT];
   var BBL=[x0+dx,yB+dy],BBR=[x0+fw+dx,yB+dy],BA=[x0+fw/2+dx,yT+dy];
-  out+=u1figLine(BBL[0],BBL[1],BBR[0],BBR[1],1.4,true)+u1figLine(BBR[0],BBR[1],BA[0],BA[1],1.6)+u1figLine(BA[0],BA[1],BBL[0],BBL[1],1.4,true);
-  out+=u1figLine(FBL[0],FBL[1],FBR[0],FBR[1],2)+u1figLine(FBR[0],FBR[1],FA[0],FA[1],2)+u1figLine(FA[0],FA[1],FBL[0],FBL[1],2);
-  out+=u1figLine(FBR[0],FBR[1],BBR[0],BBR[1],1.8)+u1figLine(FA[0],FA[1],BA[0],BA[1],1.8);
-  out+=u1figLine(FBL[0],FBL[1],BBL[0],BBL[1],1.4,true);
+  out+=figLine(BBL[0],BBL[1],BBR[0],BBR[1],{w:1.4,dash:true})+figLine(BBR[0],BBR[1],BA[0],BA[1],{w:1.6})+figLine(BA[0],BA[1],BBL[0],BBL[1],{w:1.4,dash:true});
+  out+=figLine(FBL[0],FBL[1],FBR[0],FBR[1],{w:2})+figLine(FBR[0],FBR[1],FA[0],FA[1],{w:2})+figLine(FA[0],FA[1],FBL[0],FBL[1],{w:2});
+  out+=figLine(FBR[0],FBR[1],BBR[0],BBR[1],{w:1.8})+figLine(FA[0],FA[1],BA[0],BA[1],{w:1.8});
+  out+=figLine(FBL[0],FBL[1],BBL[0],BBL[1],{w:1.4,dash:true});
   if(thLab){
-    out+=u1figLine(FA[0],FA[1],FA[0],yB,1.4,true);
+    out+=figLine(FA[0],FA[1],FA[0],yB,{w:1.4,dash:true});
     out+=_txt(FA[0]-8,(yT+yB)/2,thLab,12,false,"end");
   }
   if(tbLab)out+=_txt(x0+fw/2,yB+17,tbLab,12,false);
   if(LLab)out+=_txt((FBR[0]+BBR[0])/2+5,(FBR[1]+BBR[1])/2+14,LLab,12,false);
-  return u1figSvg(W,H,out,"Triangular prism diagram");
+  return figSVG(W,H,out,"Triangular prism diagram",{fixed:true});
 }
 /* Square pyramid in oblique view: base side bs, vertical height
    vh. o.sLab labels the front base edge; o.hLab labels the dashed
@@ -156,21 +150,21 @@ function u1figPyr(bs,vh,o){
   var totH=hh-dy/2,x0=(W-fw-dx)/2-12,yB=(H+totH)/2,yC=yB+dy/2;
   var FL=[x0,yB],FR=[x0+fw,yB],BR=[x0+fw+dx,yB+dy],BL=[x0+dx,yB+dy];
   var AP=[x0+fw/2+dx/2,yC-hh],out="";
-  out+=u1figLine(BL[0],BL[1],BR[0],BR[1],1.4,true)+u1figLine(FL[0],FL[1],BL[0],BL[1],1.4,true);
-  out+=u1figLine(FL[0],FL[1],FR[0],FR[1],2)+u1figLine(FR[0],FR[1],BR[0],BR[1],1.8);
-  out+=u1figLine(AP[0],AP[1],FL[0],FL[1],2)+u1figLine(AP[0],AP[1],FR[0],FR[1],2)+u1figLine(AP[0],AP[1],BR[0],BR[1],1.8);
-  out+=u1figLine(AP[0],AP[1],BL[0],BL[1],1.4,true);
+  out+=figLine(BL[0],BL[1],BR[0],BR[1],{w:1.4,dash:true})+figLine(FL[0],FL[1],BL[0],BL[1],{w:1.4,dash:true});
+  out+=figLine(FL[0],FL[1],FR[0],FR[1],{w:2})+figLine(FR[0],FR[1],BR[0],BR[1],{w:1.8});
+  out+=figLine(AP[0],AP[1],FL[0],FL[1],{w:2})+figLine(AP[0],AP[1],FR[0],FR[1],{w:2})+figLine(AP[0],AP[1],BR[0],BR[1],{w:1.8});
+  out+=figLine(AP[0],AP[1],BL[0],BL[1],{w:1.4,dash:true});
   if(o.hLab){
-    out+=u1figLine(AP[0],AP[1],AP[0],yC,1.4,true);
+    out+=figLine(AP[0],AP[1],AP[0],yC,{w:1.4,dash:true});
     out+=_txt(AP[0]+9,(AP[1]+yC)/2,o.hLab,12,false,"start");
   }
   if(o.lLab){
     var MF=[x0+fw/2,yB];
-    out+=u1figLine(AP[0],AP[1],MF[0],MF[1],1.4,true);
+    out+=figLine(AP[0],AP[1],MF[0],MF[1],{w:1.4,dash:true});
     out+=_txt((AP[0]+MF[0])/2+14,(AP[1]+MF[1])/2,o.lLab,12,false);
   }
   if(o.sLab)out+=_txt(x0+fw/2,yB+17,o.sLab,12,false);
-  return u1figSvg(W,H,out,"Square pyramid diagram");
+  return figSVG(W,H,out,"Square pyramid diagram",{fixed:true});
 }
 /* Sphere: a diameter line when dLab is given, otherwise a radius
    line when rLab is given. An unknown is passed as "?". */
@@ -178,14 +172,14 @@ function u1figSphere(rLab,dLab){
   var W=330,H=215,cx=165,cy=107,R=76,out="";
   out+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
   if(dLab){
-    out+=u1figLine(cx-R,cy,cx+R,cy,1.6);
+    out+=figLine(cx-R,cy,cx+R,cy,{w:1.6});
     out+=_txt(cx,cy-11,dLab,12,false);
   }else if(rLab){
     var ex=cx+R*0.707,ey=cy-R*0.707;
-    out+=u1figLine(cx,cy,ex,ey,1.6);
+    out+=figLine(cx,cy,ex,ey,{w:1.6});
     out+=_txt((cx+ex)/2+3,(cy+ey)/2-10,rLab,12,false);
   }
-  return u1figSvg(W,H,out,"Sphere diagram");
+  return figSVG(W,H,out,"Sphere diagram",{fixed:true});
 }
 /* Silo profile: cylinder of radius r and height h with a
    hemispherical top of the same radius (volume and painted area
@@ -194,18 +188,18 @@ function u1figSilo(r,h,rLab,hLab){
   var W=330,H=215,s=Math.min((W-130)/(2*r),(H-72)/(h+r));
   if(!(s>0))s=10;
   var rx=r*s,ch=h*s,cx=148,baseY=(H+ch+rx)/2,topY=baseY-ch,out="";
-  out+=u1figLine(cx-rx,baseY,cx-rx,topY,2)+u1figLine(cx+rx,baseY,cx+rx,topY,2)+u1figLine(cx-rx,baseY,cx+rx,baseY,2);
+  out+=figLine(cx-rx,baseY,cx-rx,topY,{w:2})+figLine(cx+rx,baseY,cx+rx,topY,{w:2})+figLine(cx-rx,baseY,cx+rx,baseY,{w:2});
   out+='<path d="M '+fmt(cx-rx,1)+' '+fmt(topY,1)+' A '+fmt(rx,1)+' '+fmt(rx,1)+' 0 0 1 '+fmt(cx+rx,1)+' '+fmt(topY,1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
   if(rLab){
-    out+=u1figLine(cx,topY,cx+rx,topY,1.6);
+    out+=figLine(cx,topY,cx+rx,topY,{w:1.6});
     out+=_txt(cx+rx/2,topY+13,rLab,12,false);
   }
   if(hLab){
     var dx=cx+rx+15;
-    out+=u1figLine(dx,topY,dx,baseY,1.3)+u1figLine(dx-4,topY,dx+4,topY,1.3)+u1figLine(dx-4,baseY,dx+4,baseY,1.3);
+    out+=figLine(dx,topY,dx,baseY,{w:1.3})+figLine(dx-4,topY,dx+4,topY,{w:1.3})+figLine(dx-4,baseY,dx+4,baseY,{w:1.3});
     out+=_txt(dx+8,(topY+baseY)/2,hLab,12,false,"start");
   }
-  return u1figSvg(W,H,out,"Silo diagram: cylinder with hemispherical top");
+  return figSVG(W,H,out,"Silo diagram: cylinder with hemispherical top",{fixed:true});
 }
 /* Treat profile: cone of radius r and height h with a
    hemispherical scoop of the same radius on top. */
@@ -214,17 +208,17 @@ function u1figTreat(r,h,rLab,hLab){
   if(!(s>0))s=10;
   var rx=r*s,ch=h*s,cx=148,jy=(H-ch-rx)/2+rx,apexY=jy+ch,out="";
   out+='<path d="M '+fmt(cx-rx,1)+' '+fmt(jy,1)+' A '+fmt(rx,1)+' '+fmt(rx,1)+' 0 0 1 '+fmt(cx+rx,1)+' '+fmt(jy,1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  out+=u1figLine(cx-rx,jy,cx,apexY,2)+u1figLine(cx+rx,jy,cx,apexY,2);
+  out+=figLine(cx-rx,jy,cx,apexY,{w:2})+figLine(cx+rx,jy,cx,apexY,{w:2});
   if(rLab){
-    out+=u1figLine(cx,jy,cx+rx,jy,1.6);
+    out+=figLine(cx,jy,cx+rx,jy,{w:1.6});
     out+=_txt(cx+rx/2,jy+13,rLab,12,false);
   }
   if(hLab){
     var dx=cx+rx+15;
-    out+=u1figLine(dx,jy,dx,apexY,1.3)+u1figLine(dx-4,jy,dx+4,jy,1.3)+u1figLine(dx-4,apexY,dx+4,apexY,1.3);
+    out+=figLine(dx,jy,dx,apexY,{w:1.3})+figLine(dx-4,jy,dx+4,jy,{w:1.3})+figLine(dx-4,apexY,dx+4,apexY,{w:1.3});
     out+=_txt(dx+8,(jy+apexY)/2,hLab,12,false,"start");
   }
-  return u1figSvg(W,H,out,"Cone with hemispherical scoop diagram");
+  return figSVG(W,H,out,"Cone with hemispherical scoop diagram",{fixed:true});
 }
 /* Tower profile: cylinder of radius r and height h with a cone
    roof of the same radius and slant height l. */
@@ -233,19 +227,19 @@ function u1figTower(r,h,l,rLab,hLab,lLab){
   var W=330,H=215,s=Math.min((W-140)/(2*r),(H-76)/(h+vh));
   if(!(s>0))s=10;
   var rx=r*s,ch=h*s,rh=vh*s,cx=146,baseY=(H+ch+rh)/2,topY=baseY-ch,apexY=topY-rh,out="";
-  out+=u1figLine(cx-rx,baseY,cx-rx,topY,2)+u1figLine(cx+rx,baseY,cx+rx,topY,2)+u1figLine(cx-rx,baseY,cx+rx,baseY,2);
-  out+=u1figLine(cx-rx,topY,cx,apexY,2)+u1figLine(cx,apexY,cx+rx,topY,2);
+  out+=figLine(cx-rx,baseY,cx-rx,topY,{w:2})+figLine(cx+rx,baseY,cx+rx,topY,{w:2})+figLine(cx-rx,baseY,cx+rx,baseY,{w:2});
+  out+=figLine(cx-rx,topY,cx,apexY,{w:2})+figLine(cx,apexY,cx+rx,topY,{w:2});
   if(rLab){
-    out+=u1figLine(cx,topY,cx+rx,topY,1.6);
+    out+=figLine(cx,topY,cx+rx,topY,{w:1.6});
     out+=_txt(cx+rx/2,topY+13,rLab,12,false);
   }
   if(hLab){
     var dx=cx+rx+15;
-    out+=u1figLine(dx,topY,dx,baseY,1.3)+u1figLine(dx-4,topY,dx+4,topY,1.3)+u1figLine(dx-4,baseY,dx+4,baseY,1.3);
+    out+=figLine(dx,topY,dx,baseY,{w:1.3})+figLine(dx-4,topY,dx+4,topY,{w:1.3})+figLine(dx-4,baseY,dx+4,baseY,{w:1.3});
     out+=_txt(dx+8,(topY+baseY)/2,hLab,12,false,"start");
   }
   if(lLab)out+=_txt(cx+rx/2+15,(apexY+topY)/2,lLab,12,false);
-  return u1figSvg(W,H,out,"Cylinder with cone roof diagram");
+  return figSVG(W,H,out,"Cylinder with cone roof diagram",{fixed:true});
 }
 /* Cylindrical block of radius r and height H with a cone hole of
    the same radius and height hc removed: the hole is dashed. */
@@ -254,22 +248,22 @@ function u1figBlock(r,H,hc,rLab,HLab,hcLab){
   if(!(s>0))s=10;
   var rx=r*s,ry=Math.max(4,rx*0.30),bh=H*s,cx=146,topY=(Hh-bh)/2,botY=topY+bh,out="";
   out+='<ellipse cx="'+fmt(cx,1)+'" cy="'+fmt(topY,1)+'" rx="'+fmt(rx,1)+'" ry="'+fmt(ry,1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  out+=u1figLine(cx-rx,topY,cx-rx,botY,2)+u1figLine(cx+rx,topY,cx+rx,botY,2);
+  out+=figLine(cx-rx,topY,cx-rx,botY,{w:2})+figLine(cx+rx,topY,cx+rx,botY,{w:2});
   out+='<path d="M '+fmt(cx-rx,1)+' '+fmt(botY,1)+' Q '+fmt(cx,1)+' '+fmt(botY+2*ry,1)+' '+fmt(cx+rx,1)+' '+fmt(botY,1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
   var ay=topY+hc*s;
-  out+=u1figLine(cx-rx,topY,cx,ay,1.5,true)+u1figLine(cx+rx,topY,cx,ay,1.5,true)+u1figLine(cx,topY,cx,ay,1.3,true);
+  out+=figLine(cx-rx,topY,cx,ay,{w:1.5,dash:true})+figLine(cx+rx,topY,cx,ay,{w:1.5,dash:true})+figLine(cx,topY,cx,ay,{w:1.3,dash:true});
   if(rLab){
     var ex=cx+rx*0.707,ey=topY+ry*0.707;
-    out+=u1figLine(cx,topY,ex,ey,1.6);
+    out+=figLine(cx,topY,ex,ey,{w:1.6});
     out+=_txt((cx+ex)/2+7,(topY+ey)/2-9,rLab,12,false);
   }
   if(hcLab)out+=_txt(cx+8,(topY+ay)/2,hcLab,11.5,false,"start");
   if(HLab){
     var dx=cx+rx+15;
-    out+=u1figLine(dx,topY,dx,botY,1.3)+u1figLine(dx-4,topY,dx+4,topY,1.3)+u1figLine(dx-4,botY,dx+4,botY,1.3);
+    out+=figLine(dx,topY,dx,botY,{w:1.3})+figLine(dx-4,topY,dx+4,topY,{w:1.3})+figLine(dx-4,botY,dx+4,botY,{w:1.3});
     out+=_txt(dx+8,(topY+botY)/2,HLab,12,false,"start");
   }
-  return u1figSvg(W,Hh,out,"Cylinder with a cone hole removed");
+  return figSVG(W,Hh,out,"Cylinder with a cone hole removed",{fixed:true});
 }
 /* House form: rectangular prism (front a, depth b, height hp)
    with a pyramid roof of height hq. o.lLab, when given, labels
@@ -285,26 +279,26 @@ function u1figHouse(a,b,hp,hq,o){
   var FBL=[x0,yB],FBR=[x0+fw,yB],FTR=[x0+fw,yT],FTL=[x0,yT];
   var BBL=[x0+dx,yB+dy],BBR=[x0+fw+dx,yB+dy],BTR=[x0+fw+dx,yT+dy],BTL=[x0+dx,yT+dy];
   var C=[x0+fw/2+dx/2,yT+dy/2],AP=[C[0],C[1]-rh];
-  out+=u1figLine(BTL[0],BTL[1],BTR[0],BTR[1],1.6)+u1figLine(BTR[0],BTR[1],BBR[0],BBR[1],1.6);
-  out+=u1figLine(BBL[0],BBL[1],BBR[0],BBR[1],1.4,true)+u1figLine(BBL[0],BBL[1],BTL[0],BTL[1],1.4,true);
-  out+=u1figLine(FBL[0],FBL[1],FBR[0],FBR[1],2)+u1figLine(FBR[0],FBR[1],FTR[0],FTR[1],2)+u1figLine(FTR[0],FTR[1],FTL[0],FTL[1],2)+u1figLine(FTL[0],FTL[1],FBL[0],FBL[1],2);
-  out+=u1figLine(FBR[0],FBR[1],BBR[0],BBR[1],1.8)+u1figLine(FTR[0],FTR[1],BTR[0],BTR[1],1.8)+u1figLine(FTL[0],FTL[1],BTL[0],BTL[1],1.8);
-  out+=u1figLine(FBL[0],FBL[1],BBL[0],BBL[1],1.4,true);
-  out+=u1figLine(AP[0],AP[1],FTL[0],FTL[1],2)+u1figLine(AP[0],AP[1],FTR[0],FTR[1],2)+u1figLine(AP[0],AP[1],BTR[0],BTR[1],1.8);
-  out+=u1figLine(AP[0],AP[1],BTL[0],BTL[1],1.4,true);
+  out+=figLine(BTL[0],BTL[1],BTR[0],BTR[1],{w:1.6})+figLine(BTR[0],BTR[1],BBR[0],BBR[1],{w:1.6});
+  out+=figLine(BBL[0],BBL[1],BBR[0],BBR[1],{w:1.4,dash:true})+figLine(BBL[0],BBL[1],BTL[0],BTL[1],{w:1.4,dash:true});
+  out+=figLine(FBL[0],FBL[1],FBR[0],FBR[1],{w:2})+figLine(FBR[0],FBR[1],FTR[0],FTR[1],{w:2})+figLine(FTR[0],FTR[1],FTL[0],FTL[1],{w:2})+figLine(FTL[0],FTL[1],FBL[0],FBL[1],{w:2});
+  out+=figLine(FBR[0],FBR[1],BBR[0],BBR[1],{w:1.8})+figLine(FTR[0],FTR[1],BTR[0],BTR[1],{w:1.8})+figLine(FTL[0],FTL[1],BTL[0],BTL[1],{w:1.8});
+  out+=figLine(FBL[0],FBL[1],BBL[0],BBL[1],{w:1.4,dash:true});
+  out+=figLine(AP[0],AP[1],FTL[0],FTL[1],{w:2})+figLine(AP[0],AP[1],FTR[0],FTR[1],{w:2})+figLine(AP[0],AP[1],BTR[0],BTR[1],{w:1.8});
+  out+=figLine(AP[0],AP[1],BTL[0],BTL[1],{w:1.4,dash:true});
   if(o.hqLab){
-    out+=u1figLine(AP[0],AP[1],C[0],C[1],1.4,true);
+    out+=figLine(AP[0],AP[1],C[0],C[1],{w:1.4,dash:true});
     out+=_txt(AP[0]+9,(AP[1]+C[1])/2,o.hqLab,12,false,"start");
   }
   if(o.lLab){
     var MF=[x0+fw/2,yT];
-    out+=u1figLine(AP[0],AP[1],MF[0],MF[1],1.4,true);
+    out+=figLine(AP[0],AP[1],MF[0],MF[1],{w:1.4,dash:true});
     out+=_txt((AP[0]+MF[0])/2+14,(AP[1]+MF[1])/2,o.lLab,12,false);
   }
   if(o.aLab)out+=_txt(x0+fw/2,yB+17,o.aLab,12,false);
   if(o.hpLab)out+=_txt(x0-9,(yT+yB)/2,o.hpLab,12,false,"end");
   if(o.bLab)out+=_txt((FBR[0]+BBR[0])/2+5,(FBR[1]+BBR[1])/2+14,o.bLab,12,false);
-  return u1figSvg(W,H,out,"Prism with pyramid roof diagram");
+  return figSVG(W,H,out,"Prism with pyramid roof diagram",{fixed:true});
 }
 /* Two solids side by side with the same base width and the same
    height, for the one-third volume relation. Types are "cyl",
@@ -316,27 +310,27 @@ function u1figPair(tL,tR,labL,labR){
     if(t==="cyl"){
       var top=base-hgt,ry=10;
       out+='<ellipse cx="'+cx+'" cy="'+top+'" rx="'+hw+'" ry="'+ry+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-      out+=u1figLine(cx-hw,top,cx-hw,base,2)+u1figLine(cx+hw,top,cx+hw,base,2);
+      out+=figLine(cx-hw,top,cx-hw,base,{w:2})+figLine(cx+hw,top,cx+hw,base,{w:2});
       out+='<path d="M '+fmt(cx-hw,1)+' '+base+' Q '+cx+' '+fmt(base+2*ry,1)+' '+fmt(cx+hw,1)+' '+base+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
     }else if(t==="cone"){
       var top2=base-hgt,ry2=9;
-      out+=u1figLine(cx,top2,cx-hw,base,2)+u1figLine(cx,top2,cx+hw,base,2);
+      out+=figLine(cx,top2,cx-hw,base,{w:2})+figLine(cx,top2,cx+hw,base,{w:2});
       out+='<path d="M '+fmt(cx-hw,1)+' '+base+' Q '+cx+' '+fmt(base+2*ry2,1)+' '+fmt(cx+hw,1)+' '+base+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
     }else if(t==="prism"){
       var dx=14,dy=-10,top3=base-hgt,x0=cx-hw+dx/2;
-      out+=u1figLine(x0+dx,top3+dy,x0+w-dx+dx,top3+dy,1.6);
-      out+=u1figLine(x0,top3,x0+w-dx,top3,2)+u1figLine(x0+w-dx,top3,x0+w-dx,base,2)+u1figLine(x0+w-dx,base,x0,base,2)+u1figLine(x0,base,x0,top3,2);
-      out+=u1figLine(x0+w-dx,top3,x0+w-dx+dx,top3+dy,1.8)+u1figLine(x0,top3,x0+dx,top3+dy,1.8);
+      out+=figLine(x0+dx,top3+dy,x0+w-dx+dx,top3+dy,{w:1.6});
+      out+=figLine(x0,top3,x0+w-dx,top3,{w:2})+figLine(x0+w-dx,top3,x0+w-dx,base,{w:2})+figLine(x0+w-dx,base,x0,base,{w:2})+figLine(x0,base,x0,top3,{w:2});
+      out+=figLine(x0+w-dx,top3,x0+w-dx+dx,top3+dy,{w:1.8})+figLine(x0,top3,x0+dx,top3+dy,{w:1.8});
     }else{
       var dx2=14,dy2=-10,yB=base,xL=cx-hw+dx2/2,apx=cx+dx2/2,apy=base-hgt-dy2;
-      out+=u1figLine(xL,yB,xL+w-dx2,yB,2)+u1figLine(xL+w-dx2,yB,xL+w-dx2+dx2,yB+dy2,1.8)+u1figLine(xL,yB,xL+dx2,yB+dy2,1.6);
-      out+=u1figLine(apx,apy,xL,yB,2)+u1figLine(apx,apy,xL+w-dx2,yB,2)+u1figLine(apx,apy,xL+w-dx2+dx2,yB+dy2,1.8);
+      out+=figLine(xL,yB,xL+w-dx2,yB,{w:2})+figLine(xL+w-dx2,yB,xL+w-dx2+dx2,yB+dy2,{w:1.8})+figLine(xL,yB,xL+dx2,yB+dy2,{w:1.6});
+      out+=figLine(apx,apy,xL,yB,{w:2})+figLine(apx,apy,xL+w-dx2,yB,{w:2})+figLine(apx,apy,xL+w-dx2+dx2,yB+dy2,{w:1.8});
     }
     return out;
   }
   var body=shape(tL,28)+shape(tR,182);
   body+=_txt(88,178,labL,12,false)+_txt(242,178,labR,12,false);
-  return u1figSvg(330,200,body,"Two solids with the same base and height");
+  return figSVG(330,200,body,"Two solids with the same base and height",{fixed:true});
 }
 /* Instrument scale: a ruler band from o.min to o.max with major
    ticks labelled and o.minorPer minor ticks per major step, and
@@ -349,13 +343,13 @@ function u1figRuler(o){
   var step=o.major/o.minorPer,N=Math.round((o.max-o.min)/step);
   for(var n=0;n<=N;n++){
     var v=o.min+n*step,maj=(n%o.minorPer===0),x=X(v);
-    out+=u1figLine(x,y0,x,y0+(maj?13:7),maj?1.6:1.1);
+    out+=figLine(x,y0,x,y0+(maj?13:7),{w:maj?1.6:1.1});
     if(maj)out+=_txt(x,y1+14,fmt(v),11,false);
   }
   out+='<rect x="'+fmt(X(o.from),1)+'" y="24" width="'+fmt(X(o.to)-X(o.from),1)+'" height="9" fill="'+FIG_ACC+'"/>';
-  out+=u1figLine(X(o.from),24,X(o.from),y0,1.2,true)+u1figLine(X(o.to),24,X(o.to),y0,1.2,true);
+  out+=figLine(X(o.from),24,X(o.from),y0,{w:1.2,dash:true})+figLine(X(o.to),24,X(o.to),y0,{w:1.2,dash:true});
   out+=_txt(W-pad,13,o.unit,11.5,false,"end");
-  return u1figSvg(W,H,out,"Ruler scale diagram");
+  return figSVG(W,H,out,"Ruler scale diagram",{fixed:true});
 }
 
 /* ---- Prior knowledge tranche helpers (Nov 15, 2026) ----
@@ -520,9 +514,6 @@ function fmtPairDs(keyT, ds) {
   var common = 0; ds.forEach(function (d, i) { if (i !== pairIdx) common = Math.max(common, exactDp(d.v)); });
   return ds.map(function (d, i) { return { t: fmtF(d.v, i === pairIdx ? kd : common), fb: d.fb }; });
 }
-function solLine(p, q, dash, w) {
-  return '<line x1="' + fmt(p[0], 1) + '" y1="' + fmt(p[1], 1) + '" x2="' + fmt(q[0], 1) + '" y2="' + fmt(q[1], 1) + '" stroke="' + FIG_INK + '" stroke-width="' + (w || 2) + '"' + (dash ? ' stroke-dasharray="5 4"' : "") + '/>';
-}
 function solOverlapPlan(bl, bw, p, q, labP, labQ, labBL, labBW, aria) {
   var s = Math.min(225 / Math.max(bl, 0.01), 135 / Math.max(bw, 0.01));
   var W = bl * s, H = bw * s, x0 = (340 - W) / 2 - 8, y0 = (215 - H) / 2;
@@ -532,7 +523,7 @@ function solOverlapPlan(bl, bw, p, q, labP, labQ, labBL, labBW, aria) {
   out += solT(x0 + W + 14, y0 + H / 2, labBW, 12, false);
   out += solT(x0 + p * s / 2, y0 + q * s + 13, labP, 11, false);
   out += solT(x0 + p * s + 13, y0 + q * s / 2, labQ, 11, false);
-  return solSvg(340, 215, out, aria);
+  return figSVG(340,215,out,aria,{fixed:true});
 }
 function solPoly(pts, fill, dash) {
   return '<polygon points="' + solPts(pts) + '" fill="' + (fill || "none") + '" stroke="' + FIG_INK + '" stroke-width="2"' + (dash ? ' stroke-dasharray="5 4"' : "") + '/>';
@@ -571,7 +562,7 @@ function solRectPair(o) {
   }
   var out = rect(28, 168, o.w1, o.h1, o.wLab1, o.hLab1, o.cap1);
   out += rect(185, 168, o.w2, o.h2, o.wLab2, o.hLab2, o.cap2);
-  return solSvg(340, 205, out, o.aria);
+  return figSVG(340,205,out,o.aria,{fixed:true});
 }
 function solRectPrism(l, w, h, labL, labW, labH, aria) {
   var s = Math.min(150 / Math.max(l, 0.01), 105 / Math.max(h, 0.01));
@@ -580,18 +571,18 @@ function solRectPrism(l, w, h, labL, labW, labH, aria) {
   var F = [[x0, y0 - fh], [x0 + fw, y0 - fh], [x0 + fw, y0], [x0, y0]];
   var B = F.map(function (p) { return [p[0] + d, p[1] - d]; });
   var out = solPoly(B, "#ffffff") + solPoly(F, FIG_SHADE);
-  out += solLine(F[0], B[0]) + solLine(F[1], B[1]) + solLine(F[2], B[2]);
+  out += figLine(F[0][0],F[0][1],B[0][0],B[0][1]) + figLine(F[1][0],F[1][1],B[1][0],B[1][1]) + figLine(F[2][0],F[2][1],B[2][0],B[2][1]);
   out += solT(x0 + fw / 2, y0 + 15, labL, 12, false);
   out += solT(x0 - 13, y0 - fh / 2, labH, 12, false);
   out += solT((F[1][0] + B[1][0]) / 2 + 13, (F[1][1] + B[1][1]) / 2 - 4, labW, 12, false);
-  return solSvg(340, 225, out, aria);
+  return figSVG(340,225,out,aria,{fixed:true});
 }
 function solShadowFig(items, aria) {
   var maxS = 0, maxH = 0, totS = 0;
   items.forEach(function (it) { maxS = Math.max(maxS, it.s); maxH = Math.max(maxH, it.h); totS += it.s; });
   var sc = Math.min(290 / Math.max(totS, 0.01), 118 / Math.max(maxH, 0.01));
   var y0 = 188, x = (340 - totS * sc) / 2, out = "";
-  out += solLine([18, y0], [322, y0], false, 2);
+  out += figLine(18,y0,322,y0,{dash:false,w:2});
   items.forEach(function (it) {
     var w = it.s * sc, hh = it.h * sc;
     out += solPoly([[x, y0], [x + w, y0], [x, y0 - hh]], FIG_SHADE);
@@ -600,7 +591,7 @@ function solShadowFig(items, aria) {
     out += solT(x + w / 2, y0 + 14, it.sLab, 11, false);
     x += w + 8;
   });
-  return solSvg(340, 215, out, aria);
+  return figSVG(340,215,out,aria,{fixed:true});
 }
 function solSideLabels(P, labs) {
   var G = [0, 0];
@@ -620,16 +611,13 @@ function solStep(X, W, H1, X2, H2, labX, labW, labH1, labX2, labH2, aria) {
   var P = [[x0, y0], [x0 + fw, y0], [x0 + fw, y0 - fh1], [x0 + sw, y0 - fh1], [x0 + sw, y0 - fh1 - fh2], [x0, y0 - fh1 - fh2]];
   var Q = P.map(function (p) { return [p[0] + d, p[1] - d]; });
   var out = solPoly(Q, "#ffffff") + solPoly(P, FIG_SHADE);
-  out += solLine(P[4], Q[4]) + solLine(P[5], Q[5]) + solLine(P[3], Q[3]) + solLine(P[2], Q[2]) + solLine(P[1], Q[1]);
+  out += figLine(P[4][0],P[4][1],Q[4][0],Q[4][1]) + figLine(P[5][0],P[5][1],Q[5][0],Q[5][1]) + figLine(P[3][0],P[3][1],Q[3][0],Q[3][1]) + figLine(P[2][0],P[2][1],Q[2][0],Q[2][1]) + figLine(P[1][0],P[1][1],Q[1][0],Q[1][1]);
   out += solT(x0 + fw / 2, y0 + 15, labX, 12, false);
   out += solT(x0 + sw / 2, y0 - fh1 - fh2 - 12, labX2, 12, false);
   out += solT(x0 - 13, y0 - fh1 - fh2 / 2, labH2, 12, false);
   out += solT(x0 + fw + 13, y0 - fh1 / 2, labH1, 12, false);
   out += solT((P[4][0] + Q[4][0]) / 2 + 6, (P[4][1] + Q[4][1]) / 2 - 12, labW, 12, false);
-  return solSvg(340, 225, out, aria);
-}
-function solSvg(W, H, body, aria) {
-  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + aria + '">' + body + '</svg>';
+  return figSVG(340,225,out,aria,{fixed:true});
 }
 function solT(x, y, str, size, bold) {
   return '<text x="' + fmt(x, 1) + '" y="' + fmt(y, 1) + '" font-size="' + (size || 12) + '" fill="' + FIG_INK + '" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="middle" dominant-baseline="central"' + (bold ? ' font-weight="bold"' : "") + '>' + str + '</text>';
@@ -760,16 +748,6 @@ function u7FitTri(sides, bx, by, bw, bh) {
   var cx = (Math.max.apply(null, xs) + Math.min.apply(null, xs)) / 2, cy = (Math.max.apply(null, ys) + Math.min.apply(null, ys)) / 2;
   return pts.map(function (p) { return [bx + bw / 2 + (p[0] - cx) * sc, by + bh / 2 - (p[1] - cy) * sc]; });
 }
-function u7Poly(pts, fill, dash) {
-  return '<polygon points="' + u7Pts(pts) + '" fill="' + (fill || "none") + '" stroke="' + FIG_INK + '" stroke-width="2"' + (dash ? ' stroke-dasharray="6 4"' : "") + '/>';
-}
-function u7Pts(pts) { return pts.map(function (p) { return fmt(p[0], 1) + "," + fmt(p[1], 1); }).join(" "); }
-function u7Svg(W, H, body, aria) {
-  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + aria + '">' + body + '</svg>';
-}
-function u7T(x, y, str, size, bold, anchor) {
-  return '<text x="' + fmt(x, 1) + '" y="' + fmt(y, 1) + '" font-size="' + (size || 13) + '" fill="' + FIG_INK + '" stroke="#ffffff" stroke-width="3.5" style="paint-order:stroke" stroke-linejoin="round" text-anchor="' + (anchor || "middle") + '" dominant-baseline="central"' + (bold ? ' font-weight="bold"' : "") + '>' + str + '</text>';
-}
 function u7TriCoords(sides) {
   var a = sides[0], b = sides[1], c = sides[2];
   var cx = (b * b + c * c - a * a) / (2 * c);
@@ -780,16 +758,16 @@ function u7TriLabels(P, letters, angs, sides) {
   var G = [(P[0][0] + P[1][0] + P[2][0]) / 3, (P[0][1] + P[1][1] + P[2][1]) / 3], s = "", i;
   for (i = 0; i < 3; i++) {
     var V = P[i], dx = V[0] - G[0], dy = V[1] - G[1], dl = Math.sqrt(dx * dx + dy * dy) || 1;
-    s += u7T(V[0] + dx / dl * 15, V[1] + dy / dl * 15, letters[i], 14, true);
+    s += figText(V[0] + dx / dl * 15,V[1] + dy / dl * 15,letters[i],14,true);
     var bx2 = G[0] - V[0], by2 = G[1] - V[1], bl = Math.sqrt(bx2 * bx2 + by2 * by2) || 1;
-    if (angs) s += u7T(V[0] + bx2 / bl * 21, V[1] + by2 / bl * 21, angs[i] + "°", 12, false);
+    if (angs) s += figText(V[0] + bx2 / bl * 21,V[1] + by2 / bl * 21,angs[i] + "°",12,false);
   }
   if (sides) {
     var seg = [[1, 2], [2, 0], [0, 1]];
     for (i = 0; i < 3; i++) {
       var M = [(P[seg[i][0]][0] + P[seg[i][1]][0]) / 2, (P[seg[i][0]][1] + P[seg[i][1]][1]) / 2];
       var ox2 = M[0] - G[0], oy2 = M[1] - G[1], ol = Math.sqrt(ox2 * ox2 + oy2 * oy2) || 1;
-      s += u7T(M[0] + ox2 / ol * 15, M[1] + oy2 / ol * 15, sides[i], 12, false);
+      s += figText(M[0] + ox2 / ol * 15,M[1] + oy2 / ol * 15,sides[i],12,false);
     }
   }
   return s;
@@ -807,18 +785,18 @@ function u1figPlanter(edgeLab,radLab,lenLab){
   /* the trough opening: front semicircle, rim band, back semicircle */
   out+='<path d="M 92 108 A 60 60 0 0 1 212 108 L 252 80 A 60 60 0 0 0 132 80 Z" fill="'+FIG_SHADE+'" stroke="none"/>';
   /* cube body: front face, right face, two hidden back edges */
-  out+=u1figLine(92,108,212,108,2)+u1figLine(212,108,212,228,2)+u1figLine(212,228,92,228,2)+u1figLine(92,228,92,108,2);
-  out+=u1figLine(212,108,252,80,2)+u1figLine(252,80,252,200,2)+u1figLine(252,200,212,228,2);
-  out+=u1figLine(132,200,252,200,1.3,true)+u1figLine(132,80,132,200,1.3,true);
+  out+=figLine(92,108,212,108,{w:2})+figLine(212,108,212,228,{w:2})+figLine(212,228,92,228,{w:2})+figLine(92,228,92,108,{w:2});
+  out+=figLine(212,108,252,80,{w:2})+figLine(252,80,252,200,{w:2})+figLine(252,200,212,228,{w:2});
+  out+=figLine(132,200,252,200,{w:1.3,dash:true})+figLine(132,80,132,200,{w:1.3,dash:true});
   /* trough outline: front and back semicircles */
   out+='<path d="M 92 108 A 60 60 0 0 1 212 108" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
   out+='<path d="M 132 80 A 60 60 0 0 1 252 80" fill="none" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
   /* radius: dashed line from the centre of the front diameter to the arc */
-  out+=u1figLine(152,108,152,48,1.3,true);
+  out+=figLine(152,108,152,48,{w:1.3,dash:true});
   out+=_txt(158,84,radLab,12.5,false);
   out+=_txt(262,100,lenLab,12.5,false);
   out+=_txt(84,172,edgeLab,12.5,false,"end");
-  return u1figSvg(W,H,out,"Planter diagram: a cube with a half-cylinder trough on top");
+  return figSVG(W,H,out,"Planter diagram: a cube with a half-cylinder trough on top",{fixed:true});
 }
 
 /* ----- bank-u1.js ----- */
@@ -4456,7 +4434,7 @@ function u3figArea(a, b, sides) {
   var body = "";
   body += '<rect x="' + x0 + '" y="' + y0 + '" width="' + (x2 - x0) + '" height="' + (y2 - y0) + '" fill="' + FIG_SHADE + '" fill-opacity="0.45" stroke="none"/>';
   body += '<rect x="' + x0 + '" y="' + y0 + '" width="' + (x2 - x0) + '" height="' + (y2 - y0) + '" fill="none" stroke="' + FIG_INK + '" stroke-width="2"/>';
-  body += u1figLine(x1, y0, x1, y2, 1.6) + u1figLine(x0, y1, x2, y1, 1.6);
+  body += figLine(x1,y0,x1,y2,{w:1.6}) + figLine(x0,y1,x2,y1,{w:1.6});
   body += _txt((x0 + x1) / 2, (y0 + y1) / 2 + 5, "x\u00B2", 14, false);
   body += _txt((x1 + x2) / 2, (y0 + y1) / 2 + 5, a + "x", 13, false);
   body += _txt((x0 + x1) / 2, (y1 + y2) / 2 + 5, b + "x", 13, false);
@@ -4467,7 +4445,7 @@ function u3figArea(a, b, sides) {
     body += _txt(x0 - 10, (y0 + y1) / 2 + 5, "x", 13, false, "end");
     body += _txt(x0 - 10, (y1 + y2) / 2 + 5, String(b), 13, false, "end");
   }
-  return u1figSvg(330, 215, body, "Area model for a product of two binomials");
+  return figSVG(330,215,body,"Area model for a product of two binomials",{fixed:true});
 }
 
 /* ============ 1. monomial times a binomial or trinomial (3.4, L1) ============ */
@@ -9404,9 +9382,6 @@ function u7names(){return pick([["A","B","C"],["D","E","F"],["G","H","J"],["K","
 function u7side(a,b){return a+b;}
 
 /* ============ u7 scene figures: drawn from each question's own values ============ */
-function u7figLine(x1,y1,x2,y2,w,dash){
-  return '<line x1="'+fmt(x1,1)+'" y1="'+fmt(y1,1)+'" x2="'+fmt(x2,1)+'" y2="'+fmt(y2,1)+'" stroke="'+FIG_INK+'" stroke-width="'+(w||2)+'"'+(dash?' stroke-dasharray="5 4"':"")+'/>';
-}
 function u7figArc(E,r,u,hx){
   var sweep=(hx*u[1]>0)?1:0;
   return '<path d="M '+fmt(E[0]+r*hx,1)+' '+fmt(E[1],1)+' A '+r+' '+r+' 0 0 '+sweep+' '+fmt(E[0]+r*u[0],1)+' '+fmt(E[1]+r*u[1],1)+'" fill="none" stroke="'+FIG_INK+'" stroke-width="1.6"/>';
@@ -9433,14 +9408,14 @@ function u7elevSVG(o){
   if(o.base)pts.push([o.base.x,o.base.h]);
   var T=_fit(pts,W,H,40),out="";
   var G0=T([dMin,0]),G1=T([dMax,0]);
-  out+=u7figLine(G0[0],G0[1],G1[0],G1[1],2);
+  out+=figLine(G0[0],G0[1],G1[0],G1[1],{w:2});
   var OB=T([o.objX,0]),OT=T([o.objX,o.objH]);
-  out+=u7figLine(OB[0],OB[1],OT[0],OT[1],2.4);
+  out+=figLine(OB[0],OB[1],OT[0],OT[1],{w:2.4});
   var side=o.objLabelSide||(o.objX>=mxx?"left":"right");
   if(o.objLabel)out+=_txt(OT[0]+(side==="right"?12:-12),(OT[1]+OB[1])/2,o.objLabel,12.5,false,side==="right"?"start":"end");
   if(o.base){
     var BB=T([o.base.x,0]),BT=T([o.base.x,o.base.h]);
-    out+=u7figLine(BB[0],BB[1],BT[0],BT[1],2.4);
+    out+=figLine(BB[0],BB[1],BT[0],BT[1],{w:2.4});
     if(o.base.label)out+=_txt(BB[0]-10,(BB[1]+BT[1])/2,o.base.label,12,false,"end");
   }
   o.obs.forEach(function(ob){
@@ -9448,14 +9423,14 @@ function u7elevSVG(o){
     var onBase=o.base&&ob.x===o.base.x;
     if(ob.eye>0&&!onBase){
       var PB=T([ob.x,0]);
-      out+=u7figLine(PB[0],PB[1],Ep[0],Ep[1],1.6);
+      out+=figLine(PB[0],PB[1],Ep[0],Ep[1],{w:1.6});
       if(ob.eyeLabel)out+=_txt(Ep[0]-8,(PB[1]+Ep[1])/2,ob.eyeLabel,11.5,false,"end");
     }
     out+='<circle cx="'+fmt(Ep[0],1)+'" cy="'+fmt(Ep[1],1)+'" r="2.6" fill="'+FIG_INK+'"/>';
-    if(ob.sights&&ob.sights.length)out+=u7figLine(Ep[0],Ep[1],OT[0],Ep[1],1.4,true);
+    if(ob.sights&&ob.sights.length)out+=figLine(Ep[0],Ep[1],OT[0],Ep[1],{w:1.4,dash:true});
     (ob.sights||[]).forEach(function(s){
       var TT=T([o.objX,s.y]);
-      out+=u7figLine(Ep[0],Ep[1],TT[0],TT[1],2);
+      out+=figLine(Ep[0],Ep[1],TT[0],TT[1],{w:2});
       var u=_vnorm(_vsub(TT,Ep));
       out+=u7figArc(Ep,20,u,hx);
       if(s.ang)out+=u7figAngLab(Ep,20,u,hx,s.ang);
@@ -9463,7 +9438,7 @@ function u7elevSVG(o){
   });
   (o.ground||[]).forEach(function(g){
     var A=T([g.x1,0]),B=T([g.x2,0]);
-    out+=u7figLine(A[0],A[1]-4,A[0],A[1]+4,1.4)+u7figLine(B[0],B[1]-4,B[0],B[1]+4,1.4);
+    out+=figLine(A[0],A[1]-4,A[0],A[1]+4,{w:1.4})+figLine(B[0],B[1]-4,B[0],B[1]+4,{w:1.4});
     if(g.label)out+=_txt((A[0]+B[0])/2,A[1]+16,g.label,12,false);
   });
   return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Elevation diagram">'+out+'</svg>';
@@ -9479,9 +9454,9 @@ function u7triSceneSVG(o){
   var W=340,H=250,wallH=(o.wallH===undefined||o.wallH===null)?o.vert:o.wallH;
   var T=_fit([[0,0],[o.ground,0],[o.ground,wallH],[o.ground,o.vert]],W,H,44);
   var F=T([0,0]),B=T([o.ground,0]),TP=T([o.ground,o.vert]),WT=T([o.ground,wallH]);
-  var out=u7figLine(F[0]-22,F[1],B[0]+22,B[1],2);
-  out+=u7figLine(B[0],B[1],WT[0],WT[1],2.4,o.dashedVert);
-  out+=u7figLine(F[0],F[1],TP[0],TP[1],2);
+  var out=figLine(F[0]-22,F[1],B[0]+22,B[1],{w:2});
+  out+=figLine(B[0],B[1],WT[0],WT[1],{w:2.4,dash:o.dashedVert});
+  out+=figLine(F[0],F[1],TP[0],TP[1],{w:2});
   if(o.vertLabel)out+=_txt(B[0]-10,(B[1]+WT[1])/2,o.vertLabel,12,false,"end");
   if(o.groundLabel)out+=_txt((F[0]+B[0])/2,F[1]+16,o.groundLabel,12,false);
   if(o.slantLabel){
@@ -9494,7 +9469,7 @@ function u7triSceneSVG(o){
   }
   if(o.sill){
     var sy=T([o.ground,o.sill.h])[1];
-    out+=u7figLine(B[0]-11,sy,B[0],sy,2);
+    out+=figLine(B[0]-11,sy,B[0],sy,{w:2});
     out+=_txt(B[0]-15,sy,o.sill.label,12,false,"end");
   }
   return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Right triangle scene diagram">'+out+'</svg>';
@@ -9504,8 +9479,8 @@ function u7triSceneSVG(o){
 function u7rectDiagSVG(w,h){
   var W=320,H=235,T=_fit([[0,0],[w,0],[w,h],[0,h]],W,H,42);
   var P00=T([0,0]),P10=T([w,0]),P11=T([w,h]),P01=T([0,h]);
-  var out=u7figLine(P00[0],P00[1],P10[0],P10[1],2)+u7figLine(P10[0],P10[1],P11[0],P11[1],2)+u7figLine(P11[0],P11[1],P01[0],P01[1],2)+u7figLine(P01[0],P01[1],P00[0],P00[1],2);
-  out+=u7figLine(P00[0],P00[1],P11[0],P11[1],1.8);
+  var out=figLine(P00[0],P00[1],P10[0],P10[1],{w:2})+figLine(P10[0],P10[1],P11[0],P11[1],{w:2})+figLine(P11[0],P11[1],P01[0],P01[1],{w:2})+figLine(P01[0],P01[1],P00[0],P00[1],{w:2});
+  out+=figLine(P00[0],P00[1],P11[0],P11[1],{w:1.8});
   out+=_txt((P00[0]+P10[0])/2,P00[1]+16,w+" m",12,false);
   out+=_txt(P00[0]-11,(P00[1]+P01[1])/2,h+" m",12,false,"end");
   var M=[(P00[0]+P11[0])/2,(P00[1]+P11[1])/2],off=_sideOff(P00,P11,P10,14);
@@ -10338,10 +10313,10 @@ E("u7-pk-similar-verdict", 7, ["7.2"], 1, "gen", function () {
     if (mode === "angles") { angs2 = [angs[0] + 10, angs[1] - 10, angs[2]]; if (angs2[1] < 10) continue; }
     if (mode === "sides") { img2 = [img[0], img[1], Math.round((img[2] + 2) * 10) / 10]; }
     var P1 = u7FitTri(tr, 8, 18, 150, 140), P2 = u7FitTri(img2, 182, 18, 150, 140);
-    var body = u7Poly(P1, FIG_SHADE) + u7Poly(P2, "#ffffff");
+    var body = figPoly(P1,{fill:FIG_SHADE}) + figPoly(P2,{fill:"#ffffff"});
     body += u7TriLabels(P1, ["A", "B", "C"], angs, tr.map(function (s) { return fmt(s); }));
     body += u7TriLabels(P2, ["D", "E", "F"], angs2, img2.map(function (s) { return fmt(s); }));
-    var fig = u7Svg(345, 185, body, "Two triangles with side and angle labels");
+    var fig = figSVG(345,185,body,"Two triangles with side and angle labels",{fixed:true});
     var prompt = "Use the labels in the diagram. Which statement about triangles ABC and DEF is correct?";
     var simT = "They are similar, because matching angles are equal and matching sides are in proportion.";
     var angT = "They are not similar, because the matching angles are not all equal.";
@@ -10402,7 +10377,7 @@ E("u7-pk-similar-context", 7, ["7.5"], 2, "gen", function () {
     figB += solPoly([[85, 116], [85 + 120 * part / real, 116], [85 + 120 * part / real, 146], [85, 146]], FIG_SHADE);
     figB += solT(145, 160, fmt(mod) + " cm", 12, false);
     figB += solT(85 + 60 * part / real, 108, "?", 12, false);
-    q.figure = solSvg(340, 172, figB, "A shed and its scale model with the door shaded");
+    q.figure = figSVG(340,172,figB,"A shed and its scale model with the door shaded",{fixed:true});
     return q;
   }
   var hp = pick([1.5, 1.6, 1.8]), mult = pick([2, 3, 4, 5]);
@@ -10434,12 +10409,12 @@ E("u7-pk-draw-similar", 7, ["7.2"], 1, "gen", function () {
   var figB2 = "";
   if (isTri) {
     var PT = u7FitTri(sides, 95, 22, 160, 125);
-    figB2 = u7Poly(PT, FIG_SHADE) + solSideLabels(PT, [fmt(sides[2]) + " cm", fmt(sides[0]) + " cm", fmt(sides[1]) + " cm"]);
+    figB2 = figPoly(PT,{fill:FIG_SHADE}) + solSideLabels(PT, [fmt(sides[2]) + " cm", fmt(sides[0]) + " cm", fmt(sides[1]) + " cm"]);
   } else {
     var PQ = solQuadPts(sides, 95, 22, 160, 125);
-    if (PQ) figB2 = u7Poly(PQ, FIG_SHADE) + solSideLabels(PQ, sides.map(function (v) { return fmt(v) + " cm"; }));
+    if (PQ) figB2 = figPoly(PQ,{fill:FIG_SHADE}) + solSideLabels(PQ, sides.map(function (v) { return fmt(v) + " cm"; }));
   }
-  if (figB2) q.figure = u7Svg(345, 170, figB2, "Polygon with labelled sides");
+  if (figB2) q.figure = figSVG(345,170,figB2,"Polygon with labelled sides",{fixed:true});
   return q;
 }, ["A similar drawing multiplies every side by the same scale factor.", "Take the named side and multiply it by the scale factor."]);
 

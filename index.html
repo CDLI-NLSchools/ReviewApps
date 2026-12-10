@@ -3272,6 +3272,154 @@ function normSVG(o){
   return out+'</svg>';
 }
 
+/* ============ figkit BEGIN (snippets/figkit.js.txt) ============
+   The shell diagram kit (Dec 10, 2026, diagram builder promotion
+   stage 1; help-drafts/diagram-builder-inventory.md, B5 and B6).
+   One envelope and one set of drawing primitives for every bank,
+   hosted, local teacher, and the set player: build-shell.py injects
+   this block into the shell helper block (so index.html and
+   local.html carry it byte for byte) and syncs the same block into
+   play.html between these markers. Edit the snippet, never a built
+   copy. Stages 2 and 3 add promoted builders inside these markers
+   (or in sibling snippets injected the same way), so a builder
+   landed once is callable from every page that loads a bank.
+
+   Why not a shared figkit.js script file: local.html runs from a
+   teacher's folder and the bank texts are staged into the page, so
+   an extra relative script is one more file a folder copy can lose;
+   play.html and the hosted shell would each need the tag kept in
+   order before any bank; and a Brightspace export carries figure
+   SVG strings dealt in the page, never the kit itself, so nothing
+   downstream wants the kit as a separate asset. Injected, the kit
+   travels with the helper block every bank already depends on.
+
+   Preservation contract: the seven bank envelopes this replaced
+   (p32svg, p22Svg, u7Svg, u8Svg, u8svg body first, solSvg,
+   u1figSvg) all emitted one tag shape, except p22Svg, which capped
+   the rendered width at 360 and scaled the height. figSVG with
+   {fixed:true} reproduces the common tag byte for byte and
+   {maxW:360} reproduces p22Svg byte for byte, aria escaping aside
+   (figEsc changes bytes only where the description carried an
+   ampersand, angle bracket or double quote, which the old
+   envelopes emitted raw into the attribute). The text and shape
+   primitives likewise emit exactly what the bank helpers they
+   replaced emitted (white halo, fmt(x,1) coordinates, the same
+   attribute order), so retargeting a call site is not a redraw.
+   tests/fig-snapshot.js is the proof tool: seeded deal sweeps,
+   diffed figure by figure.
+
+   Conventions: coordinates print through fmt(v,1); colours default
+   to the house palette (FIG_INK, FIG_ACC, FIG_ALT, FIG_SHADE);
+   o.dash true means "5 4", a string is used as given; text is NOT
+   escaped by figText, because callers legitimately pass entities
+   and tspans, so escape plain words with figEsc first. Nothing
+   here validates geometry: a bad spec draws a bad figure, it does
+   not throw. */
+function figEsc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function figSVG(W,H,body,aria,o){
+  /* The one figure envelope. New figures get responsive sizing by
+     default (intrinsic width and height, max-width 100 percent,
+     height auto, so a figure shrinks to its column and never
+     overflows a phone or a print column) and an escaped aria
+     description. o: {fixed:true} drops the style (the legacy bank
+     tag, byte for byte); {maxW:n} caps the rendered width at n and
+     scales the height to match, no style unless o.responsive;
+     {responsive:true} forces the style on; {cls:"..."} adds a
+     class; {style:"..."} replaces the style text. */
+  o=o||{};
+  var w=W,h=H;
+  if(o.maxW){w=Math.min(W,o.maxW);h=Math.round(w*H/W*10)/10;}
+  var style=o.style!=null?o.style:((o.responsive||(!o.fixed&&!o.maxW))?"max-width:100%;height:auto":"");
+  return '<svg viewBox="0 0 '+W+' '+H+'" width="'+w+'" height="'+h+'"'
+    +(o.cls?' class="'+figEsc(o.cls)+'"':"")
+    +(style?' style="'+style+'"':"")
+    +' xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+figEsc(aria)+'">'+body+'</svg>';
+}
+function figText(x,y,str,size,bold,anchor,o){
+  /* Haloed figure text, centred on (x,y) unless anchor says
+     otherwise. With no o this is _txt byte for byte (size 13,
+     FIG_INK, 3.5 white halo). o: {fill:colour, halo:false} drops
+     the halo, {halo:n} sets its width. str is inserted raw. */
+  o=o||{};
+  var halo=o.halo===false?"":' stroke="#ffffff" stroke-width="'+(o.halo||3.5)+'" style="paint-order:stroke" stroke-linejoin="round"';
+  return '<text x="'+fmt(x,1)+'" y="'+fmt(y,1)+'" font-size="'+(size||13)+'" fill="'+(o.fill||FIG_INK)+'"'+halo+' text-anchor="'+(anchor||"middle")+'" dominant-baseline="central"'+(bold?' font-weight="bold"':"")+'>'+str+'</text>';
+}
+function figDash(d){return d?' stroke-dasharray="'+(d===true?"5 4":d)+'"':"";}
+function figLine(x1,y1,x2,y2,o){
+  /* o: {col, w (stroke width, default 2), dash}. */
+  o=o||{};
+  return '<line x1="'+fmt(x1,1)+'" y1="'+fmt(y1,1)+'" x2="'+fmt(x2,1)+'" y2="'+fmt(y2,1)+'" stroke="'+(o.col||FIG_INK)+'" stroke-width="'+(o.w||2)+'"'+figDash(o.dash)+'/>';
+}
+function figArrow(x1,y1,x2,y2,o){
+  /* A line with a filled head at (x2,y2). The head is at most 10
+     units and at most 35 percent of the shaft, so a short arrow
+     stays an arrow instead of becoming all head (the physics-3204
+     correction). o: {col (default FIG_ACC), w (default 2.4),
+     head (head length cap, default 10)}. */
+  o=o||{};
+  var col=o.col||FIG_ACC, w=o.w||2.4;
+  var dx=x2-x1, dy=y2-y1, L=Math.sqrt(dx*dx+dy*dy)||1, ux=dx/L, uy=dy/L, px=-uy, py=ux, hs=Math.min(o.head||10,L*0.35);
+  var bx=x2-ux*hs, by=y2-uy*hs;
+  return '<line x1="'+fmt(x1,1)+'" y1="'+fmt(y1,1)+'" x2="'+fmt(x2,1)+'" y2="'+fmt(y2,1)+'" stroke="'+col+'" stroke-width="'+w+'"/>'
+    +'<polygon points="'+fmt(x2,1)+','+fmt(y2,1)+' '+fmt(bx+px*hs*0.42,1)+','+fmt(by+py*hs*0.42,1)+' '+fmt(bx-px*hs*0.42,1)+','+fmt(by-py*hs*0.42,1)+'" fill="'+col+'"/>';
+}
+function figRect(x,y,w,h,o){
+  /* o: {fill (default none), stroke (default FIG_INK), sw (stroke
+     width, default 2), dash, rx}. */
+  o=o||{};
+  return '<rect x="'+fmt(x,1)+'" y="'+fmt(y,1)+'" width="'+fmt(w,1)+'" height="'+fmt(h,1)+'"'
+    +(o.rx?' rx="'+o.rx+'"':"")
+    +' fill="'+(o.fill||"none")+'" stroke="'+(o.stroke||FIG_INK)+'" stroke-width="'+(o.sw||2)+'"'+figDash(o.dash)+'/>';
+}
+function figDot(x,y,r,o){
+  /* A filled point, radius 4 unless stated. o: {fill}. */
+  o=o||{};
+  return '<circle cx="'+fmt(x,1)+'" cy="'+fmt(y,1)+'" r="'+(r||4)+'" fill="'+(o.fill||FIG_INK)+'"/>';
+}
+function figCircle(cx,cy,r,o){
+  /* o: {fill (default none), stroke, w (stroke width, default 2), dash}. */
+  o=o||{};
+  return '<circle cx="'+fmt(cx,1)+'" cy="'+fmt(cy,1)+'" r="'+fmt(r,1)+'" fill="'+(o.fill||"none")+'" stroke="'+(o.stroke||FIG_INK)+'" stroke-width="'+(o.w||2)+'"'+figDash(o.dash)+'/>';
+}
+function figPts(pts){return pts.map(function(p){return fmt(p[0],1)+","+fmt(p[1],1);}).join(" ");}
+function figPoly(pts,o){
+  /* A polygon through [x,y] points. o: {fill (default none), col,
+     w (stroke width, default 2), dash}. */
+  o=o||{};
+  return '<polygon points="'+figPts(pts)+'" fill="'+(o.fill||"none")+'" stroke="'+(o.col||FIG_INK)+'" stroke-width="'+(o.w||2)+'"'+figDash(o.dash)+'/>';
+}
+function figArc(cx,cy,r,a1,a2,o){
+  /* An arc from angle a1 to a2, degrees in math convention (0 to
+     the right, positive up, so y is flipped for the page). The
+     large-arc flag follows the sweep from a1 to a2. o: {col,
+     w (default 1.4)}. */
+  o=o||{};
+  var p1=[cx+r*Math.cos(a1*Math.PI/180), cy-r*Math.sin(a1*Math.PI/180)], p2=[cx+r*Math.cos(a2*Math.PI/180), cy-r*Math.sin(a2*Math.PI/180)];
+  var large=((a2-a1+360)%360)>180?1:0;
+  return '<path d="M '+fmt(p1[0],1)+' '+fmt(p1[1],1)+' A '+fmt(r,1)+' '+fmt(r,1)+' 0 '+large+' 0 '+fmt(p2[0],1)+' '+fmt(p2[1],1)+'" fill="none" stroke="'+(o.col||FIG_INK)+'" stroke-width="'+(o.w||1.4)+'"/>';
+}
+function figDimX(x1,x2,y,label,o){
+  /* A horizontal dimension line with end ticks, label centred
+     under it. o: {col, w (default 1.4), tick (half tick, default
+     5), size (label size, default 11), above:true} puts the label
+     over the line instead. */
+  o=o||{};
+  var t=o.tick||5, lo={col:o.col,w:o.w||1.4};
+  var s=figLine(x1,y,x2,y,lo)+figLine(x1,y-t,x1,y+t,lo)+figLine(x2,y-t,x2,y+t,lo);
+  if(label)s+=figText((x1+x2)/2,o.above?y-13:y+13,label,o.size||11,false);
+  return s;
+}
+function figDimY(x,y1,y2,label,o){
+  /* The vertical twin: label to the left, end anchored, unless
+     o.right. Same options as figDimX. */
+  o=o||{};
+  var t=o.tick||5, lo={col:o.col,w:o.w||1.4};
+  var s=figLine(x,y1,x,y2,lo)+figLine(x-t,y1,x+t,y1,lo)+figLine(x-t,y2,x+t,y2,lo);
+  if(label)s+=figText(o.right?x+6:x-6,(y1+y2)/2,label,o.size||11,false,o.right?"start":"end");
+  return s;
+}
+/* ============ figkit END ============ */
+
 /* ============ curriculum map (from the active course configuration) ============ */
 var UNITS=window.__COURSE?window.__COURSE.units:{};
 var INDICATORS=window.__COURSE?window.__COURSE.indicators:{};

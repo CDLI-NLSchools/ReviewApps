@@ -263,9 +263,6 @@ function balDp(keyStr,ds){
 }
 
 /* u7figLine: from math-1201:u7figLine */
-function u7figLine(x1,y1,x2,y2,w,dash){
-  return '<line x1="'+fmt(x1,1)+'" y1="'+fmt(y1,1)+'" x2="'+fmt(x2,1)+'" y2="'+fmt(y2,1)+'" stroke="'+FIG_INK+'" stroke-width="'+(w||2)+'"'+(dash?' stroke-dasharray="5 4"':"")+'/>';
-}
 
 /* u7figAngLab: from math-1201:u7figAngLab */
 function u7figAngLab(E,r,u,hx,str){
@@ -278,9 +275,9 @@ function u7triSceneSVG(o){
   var W=340,H=250,wallH=(o.wallH===undefined||o.wallH===null)?o.vert:o.wallH;
   var T=_fit([[0,0],[o.ground,0],[o.ground,wallH],[o.ground,o.vert]],W,H,44);
   var F=T([0,0]),B=T([o.ground,0]),TP=T([o.ground,o.vert]),WT=T([o.ground,wallH]);
-  var out=u7figLine(F[0]-22,F[1],B[0]+22,B[1],2);
-  out+=u7figLine(B[0],B[1],WT[0],WT[1],2.4,o.dashedVert);
-  out+=u7figLine(F[0],F[1],TP[0],TP[1],2);
+  var out=figLine(F[0]-22,F[1],B[0]+22,B[1],{w:2});
+  out+=figLine(B[0],B[1],WT[0],WT[1],{w:2.4,dash:o.dashedVert});
+  out+=figLine(F[0],F[1],TP[0],TP[1],{w:2});
   if(o.vertLabel)out+=_txt(B[0]-10,(B[1]+WT[1])/2,o.vertLabel,12,false,"end");
   if(o.groundLabel)out+=_txt((F[0]+B[0])/2,F[1]+16,o.groundLabel,12,false);
   if(o.slantLabel){
@@ -293,7 +290,7 @@ function u7triSceneSVG(o){
   }
   if(o.sill){
     var sy=T([o.ground,o.sill.h])[1];
-    out+=u7figLine(B[0]-11,sy,B[0],sy,2);
+    out+=figLine(B[0]-11,sy,B[0],sy,{w:2});
     out+=_txt(B[0]-15,sy,o.sill.label,12,false,"end");
   }
   return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Right triangle scene diagram">'+out+'</svg>';
@@ -303,8 +300,8 @@ function u7triSceneSVG(o){
 function u7rectDiagSVG(w,h){
   var W=320,H=235,T=_fit([[0,0],[w,0],[w,h],[0,h]],W,H,42);
   var P00=T([0,0]),P10=T([w,0]),P11=T([w,h]),P01=T([0,h]);
-  var out=u7figLine(P00[0],P00[1],P10[0],P10[1],2)+u7figLine(P10[0],P10[1],P11[0],P11[1],2)+u7figLine(P11[0],P11[1],P01[0],P01[1],2)+u7figLine(P01[0],P01[1],P00[0],P00[1],2);
-  out+=u7figLine(P00[0],P00[1],P11[0],P11[1],1.8);
+  var out=figLine(P00[0],P00[1],P10[0],P10[1],{w:2})+figLine(P10[0],P10[1],P11[0],P11[1],{w:2})+figLine(P11[0],P11[1],P01[0],P01[1],{w:2})+figLine(P01[0],P01[1],P00[0],P00[1],{w:2});
+  out+=figLine(P00[0],P00[1],P11[0],P11[1],{w:1.8});
   out+=_txt((P00[0]+P10[0])/2,P00[1]+16,w+" m",12,false);
   out+=_txt(P00[0]-11,(P00[1]+P01[1])/2,h+" m",12,false,"end");
   var M=[(P00[0]+P11[0])/2,(P00[1]+P11[1])/2],off=_sideOff(P00,P11,P10,14);
