@@ -72,7 +72,7 @@ function extractFn(src, name) {
   }
   throw new Error("unbalanced " + name);
 }
-for (const n of ["isPK", "poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "bimodalClass", "stripQ", "composeExam", "examLive", "examShortNow"]) eval(extractFn(html, n)); /* isPK extracted since the PK tranche (Nov 16, 2026) set pkPracticeOnly: poolFor now references it */
+for (const n of ["isPK", "poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "bimodalClass", "stripQ", "composeExam", "examLive", "examShortNow", "extraKindOf", "splitSelectedExtras"]) eval(extractFn(html, n)); /* isPK extracted since the PK tranche (Nov 16, 2026) set pkPracticeOnly: poolFor now references it */
 ok(typeof composeExam === "function", "built shell carries composeExam");
 
 /* Pool shapes the config implies. Practice pools carry the PK

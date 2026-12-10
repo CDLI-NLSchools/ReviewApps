@@ -76,7 +76,7 @@ function extractFn(src, name) {
   throw new Error("unbalanced " + name);
 }
 /* December 2, 2026: drawSet ends in the ramp ordering; its helpers join the list. */
-const SHELL_FNS = ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "isPK", "drawSet", "bimodalClass", "stripQ", "composeExam", "spreadOrder", "grainIndexFor", "rampSortItems", "topicGrainList", "topicMapOf", "topicInds"];
+const SHELL_FNS = ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "isPK", "drawSet", "bimodalClass", "stripQ", "composeExam", "spreadOrder", "grainIndexFor", "rampSortItems", "topicGrainList", "topicMapOf", "topicInds", "extraKindOf", "splitSelectedExtras"];
 
 function loadCourse(id) {
   const sb = { console };
@@ -117,7 +117,7 @@ for (const id of COURSE_IDS) {
      enrichment, so the unit-filtered reference set excludes them too.
      No other course carries the flag, so this changes nothing
      elsewhere. */
-  const reference = BANK.filter(e => units.indexOf(e.unit) >= 0 && !e.enrich && !e.cpt);
+  const reference = BANK.filter(e => units.indexOf(e.unit) >= 0 && !e.enrich && !e.cpt && !e.ready); /* readiness fixed-set entries also fenced in poolFor */
   ok(JSON.stringify(defPool.map(e => e.id).sort()) === JSON.stringify(reference.map(e => e.id).sort()),
      id + ": default poolFor pool is the bank's unit-filtered set with flagged entries removed (pool " + defPool.length + ", reference " + reference.length + ")");
   ok(!defPool.some(e => e.enrich), id + ": default pool holds no enrichment entry");
@@ -741,7 +741,7 @@ const ev = (dom, code) => dom.window.eval(code);
     ok(d.querySelector("#enrChk") && !d.querySelector("#enrChk").checked, "visibility: " + cid + " enrichment toggle starts unchecked (default out)");
     ok(!!d.querySelector("#pkInChk"), "visibility: " + cid + " builder renders the prior knowledge switch");
     ok(ev(r.dom, "settings().enr") === false, "link state: " + cid + " defaults read enr off");
-    ok(ev(r.dom, "poolFor(Object.keys(COURSES['" + cid + "'].units).map(Number),[]).length") === ev(r.dom, "BANK.length") - ev(r.dom, "BANK.filter(function(e){return e.enrich;}).length"), "live shell: " + cid + " default pool excludes exactly its enrichment entries");
+    ok(ev(r.dom, "poolFor(Object.keys(COURSES['" + cid + "'].units).map(Number),[]).length") === ev(r.dom, "BANK.length") - ev(r.dom, "BANK.filter(function(e){return e.enrich||e.ready||e.cpt;}).length"), "live shell: " + cid + " default pool excludes exactly its enrichment entries");
     ok(ev(r.dom, "current.every(function(q){return !q._entry.enrich;})"), "live shell: the auto-started " + cid + " default set holds no enrichment question");
     r.dom.window.close();
   }

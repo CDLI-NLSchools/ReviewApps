@@ -10,7 +10,9 @@
    entries in the same file, for 70 flagged of 279), and by Band 3
    Piece 3 (the remaining clusters: 82 authored entries, 13 shared
    copies and 18 in-place support flags in the same file, for 183
-   flagged of 374, with a check pool in every unit), every flagged entry carries pkSrc,
+   flagged of 374, with a check pool in every unit; the bank
+   carries 376 since the November 19, 2026 bimodal build added two
+   assessed entries, the flagged count unchanged at 183), every flagged entry carries pkSrc,
    pkFor and pkGroup metadata and an explicit group label, a pkonly
    draw (PKONLY_DRAW, the flag the shell sets for a ?pkonly=1 set)
    deals only flagged entries, deals min(8, pool) with no repeated
@@ -67,8 +69,9 @@ function makeSandbox(bankFile) {
   }
   vm.runInContext('var BANK=[]; function E(id,unit,indicators,level,kind,gen,hints){var e={id:id,unit:unit,indicators:indicators,level:level,kind:kind,gen:gen}; if(hints){e.hint1=hints[0]||"";e.hint2=hints[1]||"";} BANK.push(e);}', sb);
   vm.runInContext(fs.readFileSync(bankFile, "utf8"), sb);
-  vm.runInContext('var CR_MARKS=window.__BANK_CRMARKS||{}; var _probeCache={};', sb);
-  for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "isPK", "pkGroupOf", "drawSet", "drawSheetSet", "composeExam"])
+  vm.runInContext('var CR_MARKS=window.__BANK_CRMARKS||{}; var _probeCache={}; var _probeSetCache={};', sb);
+  /* Harness repair, December 7, 2026: the extraction list below also takes drawSheetSet3, floorCodesFor, floorListFor, probeTypeSet, rampSortItems, grainIndexFor and spreadOrder from the current shell, and the sandbox defines _probeSetCache; the shell functions the gate exercises now call these, and without them the gate crashed before its first assertion. No assertion was changed by this repair. */
+  for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "isPK", "pkGroupOf", "drawSet", "drawSheetSet", "drawSheetSet3", "floorCodesFor", "floorListFor", "probeTypeSet", "spreadOrder", "grainIndexFor", "rampSortItems", "bimodalClass", "stripQ", "composeExam", "extraKindOf", "splitSelectedExtras"])
     vm.runInContext(extractFn(html, n), sb);
   vm.runInContext('var PKONLY_DRAW=false,PKONLY_GROUPS=null; var __PK=true; function pkIncluded(){return __PK;} function enrichIncluded(){return false;}', sb);
   vm.runInContext('function __reseed(n){var s=n>>>0; Math.random=function(){s|=0;s=(s+0x6D2B79F5)|0;var t=Math.imul(s^(s>>>15),1|s);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};}', sb);
@@ -87,7 +90,9 @@ const POOL_IDS = {
   7: ["u7-pk-average-decimals", "u7-pk-average-money", "u7-pk-average-set", "u7-pk-average-small", "u7-pk-average-whole", "u7-pk-list-count", "u7-pk-list-missing", "u7-pk-list-outfits", "u7-pk-order-below", "u7-pk-order-line", "u7-pk-prob-bag", "u7-pk-prob-die", "u7-pk-prob-percent-bag", "u7-pk-prob-spinner", "u7-pk-prob-words", "u7-pk-tg-bar", "u7-pk-tg-line", "u7-pk-tg-table", "u7-prob-basic"],
   8: ["u8-axes-origin", "u8-pk-angle-benchmark", "u8-pk-angle-classify", "u8-pk-angle-complementary", "u8-pk-angle-supplementary", "u8-pk-axes-name", "u8-pk-axes-on-axis", "u8-pk-axes-origin-point", "u8-pk-fq-coord", "u8-pk-fq-move", "u8-pk-fq-read", "u8-pk-fq-which", "u8-pk-protractor-acute", "u8-pk-protractor-five", "u8-pk-protractor-obtuse", "u8-pk-trans-describe", "u8-pk-trans-identify-flip", "u8-pk-trans-identify-slide", "u8-pk-trans-identify-turn"]
 };
-ok(run("BANK.length") === 374, "bank carries 374 entries (the Piece 1 and 2 state's 279 plus Piece 3's 95 new entries; 183 flagged, 191 assessed), saw " + run("BANK.length"));
+/* Pin update, December 7, 2026: the bank is 396 entries (376 at the November 19, 2026 pin, minus the 10 entries removed under Jason's November 26, 2026 guide-audit rulings, plus the 26 assessed entries of the December 4, 2026 Level 2 depth builds in Units 6, 5, 8 and 4, plus the 4 assessed entries of the December 7, 2026 Unit 3 depth build; 183 flagged, 213 assessed). Values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+/* Pin update, December 8, 2026 (readiness pilot, Math 7 Unit 3): eleven readiness entries (bank-ready.js) take the bank to 407 entries. They are neither flagged nor dealt by the prerequisite check (poolFor excludes them), so the flagged count is unchanged at 183 and the assessed count rises to 224. Values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
+ok(run("BANK.length") === 407, "bank carries 407 entries (376 at the November 19, 2026 pin, minus 10 removed November 26, 2026, plus 26 added December 4, 2026, 4 added December 7, 2026 and the 11 readiness entries of December 8, 2026; 183 flagged, 224 assessed), saw " + run("BANK.length"));
 ok(run("BANK.filter(function(e){return e.pkFlag;}).length") === 183,
    "bank carries 183 flagged entries, saw " + run("BANK.filter(function(e){return e.pkFlag;}).length"));
 ok(run("window.__COURSE.pkPracticeOnly===true"), "math-7 config sets pkPracticeOnly");

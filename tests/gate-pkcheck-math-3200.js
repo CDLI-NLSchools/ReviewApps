@@ -62,8 +62,9 @@ function makeSandbox(bankFile) {
   }
   vm.runInContext('var BANK=[]; function E(id,unit,indicators,level,kind,gen,hints){var e={id:id,unit:unit,indicators:indicators,level:level,kind:kind,gen:gen}; if(hints){e.hint1=hints[0]||"";e.hint2=hints[1]||"";} BANK.push(e);}', sb);
   vm.runInContext(fs.readFileSync(bankFile, "utf8"), sb);
-  vm.runInContext('var CR_MARKS=window.__BANK_CRMARKS||{}; var _probeCache={};', sb);
-  for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "isPK", "pkGroupOf", "drawSet", "drawSheetSet", "bimodalClass", "stripQ", "composeExam"])
+  vm.runInContext('var CR_MARKS=window.__BANK_CRMARKS||{}; var _probeCache={}; var _probeSetCache={};', sb);
+  /* Harness repair, December 7, 2026: the extraction list below also takes drawSheetSet3, floorCodesFor, floorListFor, probeTypeSet, rampSortItems, grainIndexFor and spreadOrder from the current shell, and the sandbox defines _probeSetCache; the shell functions the gate exercises now call these, and without them the gate crashed before its first assertion. No assertion was changed by this repair. */
+  for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "isPK", "pkGroupOf", "drawSet", "drawSheetSet", "drawSheetSet3", "floorCodesFor", "floorListFor", "probeTypeSet", "spreadOrder", "grainIndexFor", "rampSortItems", "bimodalClass", "stripQ", "composeExam", "extraKindOf", "splitSelectedExtras"])
     vm.runInContext(extractFn(html, n), sb);
   vm.runInContext('var PKONLY_DRAW=false,PKONLY_GROUPS=null; var __PK=true; function pkIncluded(){return __PK;} function enrichIncluded(){return false;}', sb);
   vm.runInContext('function __reseed(n){var s=n>>>0; Math.random=function(){s|=0;s=(s+0x6D2B79F5)|0;var t=Math.imul(s^(s>>>15),1|s);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};}', sb);
@@ -128,7 +129,8 @@ for (let u = 1; u <= 9; u++) {
     ok(r.n === Math.min(8, r.pool), "unit " + u + " seed " + seed + ": deals min(8, pool) questions, saw " + r.n);
     ok(new Set(r.ids).size === r.ids.length, "unit " + u + " seed " + seed + ": no entry repeats");
     ok(JSON.stringify([...new Set(r.groups)].sort()) === JSON.stringify(poolGroups(u)), "unit " + u + " seed " + seed + ": every pkGroup is sampled");
-    ok(r.l3 === (u === 3 ? 1 : 0), "unit " + u + " seed " + seed + ": Level 3 discipline holds (a pool's single Level 3 entry is dealt only as filler when its Level 1 and 2 entries cannot fill the check), saw " + r.l3);
+    /* Pin update, December 7, 2026: Unit 3's pkonly pool no longer carries a Level 3 entry (its five entries sit at Levels 1, 2, 1, 2 and 1 after the programme-wide Level 3 downgrade), so the dealt Level 3 count is 0 for every unit. Verified from the assembled bank the same day. */
+    ok(r.l3 === 0, "unit " + u + " seed " + seed + ": Level 3 discipline holds (no pkonly pool carries a Level 3 entry after the Level 3 downgrade programme), saw " + r.l3);
     const dup = new Set(r.canon).size !== r.canon.length;
     ok(r.thin === (dup || r.n < Math.min(8, r.pool)), "unit " + u + " seed " + seed + ": thin reports exactly the genuine duplicate/shortfall state");
   }

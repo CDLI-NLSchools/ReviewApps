@@ -328,7 +328,7 @@ function extractFn(src, name) {
   }
   throw new Error("unbalanced " + name);
 }
-for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "bimodalClass", "stripQ", "composeExam", "testMapList", "testPlanFor", "isPK"]) eval(extractFn(html, n));
+for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "bimodalClass", "stripQ", "composeExam", "testMapList", "testPlanFor", "isPK", "extraKindOf", "splitSelectedExtras"]) eval(extractFn(html, n));
 
 function loadBank(cid) {
   BANK.length = 0;

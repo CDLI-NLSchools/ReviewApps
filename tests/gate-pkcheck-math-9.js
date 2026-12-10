@@ -62,8 +62,9 @@ function makeSandbox(bankFile) {
   }
   vm.runInContext('var BANK=[]; function E(id,unit,indicators,level,kind,gen,hints){var e={id:id,unit:unit,indicators:indicators,level:level,kind:kind,gen:gen}; if(hints){e.hint1=hints[0]||"";e.hint2=hints[1]||"";} BANK.push(e);}', sb);
   vm.runInContext(fs.readFileSync(bankFile, "utf8"), sb);
-  vm.runInContext('var CR_MARKS=window.__BANK_CRMARKS||{}; var _probeCache={};', sb);
-  for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "isPK", "pkGroupOf", "drawSet", "drawSheetSet", "composeExam"])
+  vm.runInContext('var CR_MARKS=window.__BANK_CRMARKS||{}; var _probeCache={}; var _probeSetCache={};', sb);
+  /* Harness repair, December 7, 2026: the extraction list below also takes drawSheetSet3, floorCodesFor, floorListFor, probeTypeSet, rampSortItems, grainIndexFor and spreadOrder from the current shell, and the sandbox defines _probeSetCache; the shell functions the gate exercises now call these, and without them the gate crashed before its first assertion. No assertion was changed by this repair. */
+  for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "isPK", "pkGroupOf", "drawSet", "drawSheetSet", "drawSheetSet3", "floorCodesFor", "floorListFor", "probeTypeSet", "spreadOrder", "grainIndexFor", "rampSortItems", "bimodalClass", "stripQ", "composeExam", "extraKindOf", "splitSelectedExtras"])
     vm.runInContext(extractFn(html, n), sb);
   vm.runInContext('var PKONLY_DRAW=false,PKONLY_GROUPS=null; var __PK=true; function pkIncluded(){return __PK;} function enrichIncluded(){return false;}', sb);
   vm.runInContext('function __reseed(n){var s=n>>>0; Math.random=function(){s|=0;s=(s+0x6D2B79F5)|0;var t=Math.imul(s^(s>>>15),1|s);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};}', sb);
@@ -71,9 +72,18 @@ function makeSandbox(bankFile) {
 }
 const sb = makeSandbox(ROOT + "/banks/math-9.js");
 const run = (code) => vm.runInContext(code, sb);
-const POOLS = { 1: 33, 2: 9, 3: 8, 4: 6, 5: 12, 6: 8, 7: 8, 8: 6, 9: 18 };
+/* Pin update, November 26, 2026 (Math 9 guide audit ruling 2, metadata completed the
+   same day under ruling 5): u1-gap-mean-target-cr and u9-gap-complement-pct-cr were
+   PK-flagged in bank-fix.js, taking the flagged total to 110 (Unit 1 pool 34, Unit 9
+   pool 19); their pkSrc, pkGroup and pkFor metadata is carried in PKT9. */
+/* POOLS amendment, November 26, 2026: Unit 6 moves 8 to 7. Its eighth
+   pkonly entry, u6-pk-two-points-evaluate, was flagged enrichment under
+   Ruling 3 of the Math 9 guide audit the same day, and a pkonly draw with
+   enrichment off (the default) excludes it. No bank content was changed
+   to fit this gate. */
+const POOLS = { 1: 34, 2: 9, 3: 8, 4: 6, 5: 12, 6: 7, 7: 8, 8: 6, 9: 19 };
 const POOL_IDS = {
-  1: ["u1-pk-ooo-evaluate", "u1-pk-identify-operation", "u1-pk-add-context", "u1-pk-add-unlike", "u1-pk-sub-unlike", "u1-pk-multiply-fractions", "u1-pk-divide-fractions", "u1-pk-ooo-fractions", "u1-pk-add-sub-decimals", "u1-pk-mult-decimals", "u1-pk-order-mixed", "u1-pkf-fact-recall", "u1-pkf-fact-division", "u1-pkf-fact-halving", "u1-pkf-order-place", "u1-pkf-order-line", "u1-pkf-order-below", "u1-pkf-mult-model-chips", "u1-pkf-product-sign-apply", "u1-pkf-mult-problem", "u1-pkf-quotient-sign-apply", "u1-pkf-div-2by1", "u1-pkf-ooo-num", "u1-pkf-model-frac-times-whole", "u1-pkf-area-model-product", "u1-pkf-estimate-product-benchmark", "u1-pkf-model-whole-div-frac", "u1-pkf-model-division-bar", "u1-pkf-context-divide-expression", "u1-pkf-div-decimals", "u1-pkf-frontend-sum", "u1-pkf-frontend-prod-quot", "u1-pkf-reasonableness"],
+  1: ["u1-gap-mean-target-cr", "u1-pk-ooo-evaluate", "u1-pk-identify-operation", "u1-pk-add-context", "u1-pk-add-unlike", "u1-pk-sub-unlike", "u1-pk-multiply-fractions", "u1-pk-divide-fractions", "u1-pk-ooo-fractions", "u1-pk-add-sub-decimals", "u1-pk-mult-decimals", "u1-pk-order-mixed", "u1-pkf-fact-recall", "u1-pkf-fact-division", "u1-pkf-fact-halving", "u1-pkf-order-place", "u1-pkf-order-line", "u1-pkf-order-below", "u1-pkf-mult-model-chips", "u1-pkf-product-sign-apply", "u1-pkf-mult-problem", "u1-pkf-quotient-sign-apply", "u1-pkf-div-2by1", "u1-pkf-ooo-num", "u1-pkf-model-frac-times-whole", "u1-pkf-area-model-product", "u1-pkf-estimate-product-benchmark", "u1-pkf-model-whole-div-frac", "u1-pkf-model-division-bar", "u1-pkf-context-divide-expression", "u1-pkf-div-decimals", "u1-pkf-frontend-sum", "u1-pkf-frontend-prod-quot", "u1-pkf-reasonableness"],
   2: ["u2-pk-sqrt-perfect", "u2-pk-square-of-number", "u2-pk-estimate-between", "u2-pk-root-between", "u2-pk-calc-approx", "u2-pk-sa-rect-prism", "u2-pk-sa-tri-prism", "u2-pk-sa-cylinder", "u2-pk-sa-problem"],
   3: ["u3-pk-repeated-product", "u3-pk-repeated-write", "u3-pk-related-division", "u3-pk-doubling-step", "u3-pk-annex-zeros", "u3-pk-product-sign", "u3-pk-quotient-sign", "u3-pk-missing-factor"],
   4: ["u4-pk-identify-parts", "u4-pk-variable-meaning", "u4-pk-expression-or-equation", "u4-pk-solve-one-step", "u4-pk-solve-two-step", "u4-pk-solve-distributive"],
@@ -81,10 +91,10 @@ const POOL_IDS = {
   6: ["u6-pk-pattern-expression", "u6-pk-two-points-evaluate", "u6-pk-table-missing", "u6-pk-missing-pair", "u6-pk-construct-graph", "u6-pk-describe-graph", "u6-pk-solve-div-plus", "u6-pk-solve-context"],
   7: ["u7-pk-two-term-ratio", "u7-pk-ratio-simplest", "u7-pk-ratio-problem", "u7-pk-rate-problem", "u7-pk-translate", "u7-pk-reflect-point", "u7-pk-transform-describe", "u7-pk-tess-transform"],
   8: ["u8-pk-central-angles", "u8-pk-radius-diameter", "u8-pk-pi-ratio", "u8-pk-circumference", "u8-pk-parallel-perp", "u8-pk-angle-chain"],
-  9: ["u9-gap-expected-freq-cr", "u9-gap-freq-mean-cr", "u9-gap-freq-mean-mc", "u9-gap-mean-diff-cr", "u9-gap-win-points-cr", "u9-pk-mean-basic", "u9-pk-median-mode", "u9-pk-two-graphs", "u9-pk-misleading-format", "u9-pk-false-conclusion", "u9-pk-circle-graph", "u9-pk-prob-basic", "u9-pk-two-draws", "u9-pk-product-rule", "u9-pk-exp-vs-theor", "u9-pkf-mean-basic", "u9-pkf-median-mode", "u9-pkf-range-basic"]
+  9: ["u9-gap-complement-pct-cr", "u9-gap-expected-freq-cr", "u9-gap-freq-mean-cr", "u9-gap-freq-mean-mc", "u9-gap-mean-diff-cr", "u9-gap-win-points-cr", "u9-pk-mean-basic", "u9-pk-median-mode", "u9-pk-two-graphs", "u9-pk-misleading-format", "u9-pk-false-conclusion", "u9-pk-circle-graph", "u9-pk-prob-basic", "u9-pk-two-draws", "u9-pk-product-rule", "u9-pk-exp-vs-theor", "u9-pkf-mean-basic", "u9-pkf-median-mode", "u9-pkf-range-basic"]
 };
-ok(run("BANK.filter(function(e){return e.pkFlag;}).length") === 108,
-   "bank carries 108 flagged entries, saw " + run("BANK.filter(function(e){return e.pkFlag;}).length"));
+ok(run("BANK.filter(function(e){return e.pkFlag;}).length") === 110,
+   "bank carries 110 flagged entries, saw " + run("BANK.filter(function(e){return e.pkFlag;}).length"));
 ok(run("window.__COURSE.pkPracticeOnly===true"), "math-9 config sets pkPracticeOnly");
 for (let u = 1; u <= 9; u++) {
   const ids = run("BANK.filter(function(e){return e.unit===" + u + "&&isPK(e);}).map(function(e){return e.id;}).sort()");

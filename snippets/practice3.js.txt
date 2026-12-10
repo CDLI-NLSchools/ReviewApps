@@ -1,0 +1,248 @@
+/* ============ Practice package (Dec 2, 2026, Jason's commission) ============
+   Four changes to the practice and sheet paths only; the test and
+   exam composer, course presets and Rally are untouched.
+   (1) Topic view: for a course whose registry record carries a
+   topicMap (Math 2201 today), the practice picker gains an
+   Indicator view / Topic view toggle. Topic membership is derived
+   from the map at run time (an entry belongs to a topic when one
+   of its indicators is in the topic's list; the map is
+   many-to-many), so no bank entry is retagged. The map's
+   prior-knowledge opener topic carries an empty indicator list:
+   it renders in the picker with its note, disabled, and deals
+   nothing, since no entry can derive membership in it.
+   (2) Three counts: the online and sheet draws split the old
+   fill-in / constructed-response count into numeric and written
+   counts, classified by the dealt question type (q.type "num" or
+   "text"). Mixed entries are pinned to the part they were drawn
+   for with the composer's retry pattern; a question whose type
+   cannot be pinned is dropped from that part and the shortfall
+   is reported, as the papers' short flags report theirs.
+   (3) The practice level mix default is 20/70/10 with loose
+   backfill (the backfill itself lives in drawSet).
+   (4) Ramp ordering: practice and sheet sets present grouped by
+   grain (topics in teaching order in topic view, otherwise units
+   in registry order), levels ascending inside the group, shuffled
+   inside a level band. */
+var _probeSetCache={};
+function probeTypeSet(e){
+  /* The set of question types an entry can deal, probed the way
+     probeType probes a single type and cached per entry. */
+  if(_probeSetCache[e.id])return _probeSetCache[e.id];
+  var set={};
+  for(var i=0;i<6;i++){try{var q=e.gen();if(q&&q.type)set[q.type]=1;}catch(err){}}
+  if(!Object.keys(set).length)set.mc=1;
+  _probeSetCache[e.id]=set;
+  return set;
+}
+function topicMapOf(){var C=window.__COURSE;return (C&&C.topicMap)?C.topicMap:null;}
+function topicGrainList(s){
+  /* The selected topics in teaching order: units in ascending
+     (registry) order, topics in map order within each unit. */
+  var map=topicMapOf();if(!map||!s||!s.topics||!s.topics.length)return [];
+  var units=s.units.slice().sort(function(a,b){return a-b;});
+  var out=[];
+  units.forEach(function(u){
+    (map[u]||[]).forEach(function(t,i){
+      if(s.topics.indexOf(u+":"+i)>=0)out.push({key:u+":"+i,inds:(t.indicators||[]).slice()});
+    });
+  });
+  return out;
+}
+function grainIndexFor(q,s){
+  if(s&&s.view==="topic"){
+    var gl=topicGrainList(s);
+    for(var i=0;i<gl.length;i++){
+      var inds=gl[i].inds;
+      for(var j=0;j<inds.length;j++)if(q._entry.indicators.indexOf(inds[j])>=0)return i;
+    }
+    return 1000+q._entry.unit;
+  }
+  return q._entry.unit;
+}
+function spreadOrder(qs){
+  /* Shuffle, then keep repeats of the same entry from landing
+     side by side (the discipline the old shuffle presentation
+     applied to the whole set, applied here inside one cell). */
+  var rest=shuffle(qs),out=[];
+  while(rest.length){
+    var lastE=out.length?out[out.length-1]._entry.id:null;
+    var rc={};rest.forEach(function(q){rc[q._entry.id]=(rc[q._entry.id]||0)+1;});
+    var ix=-1,best=-1;
+    rest.forEach(function(q,i){if(q._entry.id!==lastE&&rc[q._entry.id]>best){best=rc[q._entry.id];ix=i;}});
+    if(ix<0)ix=0;
+    out.push(rest.splice(ix,1)[0]);
+  }
+  return out;
+}
+function rampSortItems(items,s){
+  var cells={},order=[];
+  items.forEach(function(q){
+    var g=grainIndexFor(q,s),k=g+"|"+q._entry.level;
+    if(!cells[k]){cells[k]={g:g,l:q._entry.level,qs:[]};order.push(cells[k]);}
+    cells[k].qs.push(q);
+  });
+  order.sort(function(a,b){return (a.g-b.g)||(a.l-b.l);});
+  var out=[];
+  order.forEach(function(c){spreadOrder(c.qs).forEach(function(q){out.push(q);});});
+  return out;
+}
+/* Three-part floor coordination, generalizing the two-count
+   pattern: the floor codes are the selected indicators with
+   entries in the union pool; each part is offered the codes no
+   earlier part covered, the codes only it can cover first. */
+function floorListFor(uPool,fCodes,covered,pred,allPreds){
+  var only=[],rest=[];
+  fCodes.forEach(function(c){
+    if(covered[c])return;
+    var inP=false,inOther=false;
+    for(var i=0;i<uPool.length;i++){
+      var e=uPool[i];
+      if(e.indicators.indexOf(c)<0)continue;
+      if(pred(e))inP=true;
+      for(var j=0;j<allPreds.length;j++){if(allPreds[j]!==pred&&allPreds[j](e))inOther=true;}
+      if(inP&&inOther)break;
+    }
+    if(!inP)return;
+    if(inOther)rest.push(c);else only.push(c);
+  });
+  return shuffle(only).concat(shuffle(rest));
+}
+function floorCodesFor(uPool,units,inds){
+  var allow=null;
+  if(!inds||!inds.length){var reg=(typeof window!=="undefined"&&window.__COURSE&&window.__COURSE.unitInd)||null;
+    if(reg){allow={};units.forEach(function(u){(reg[u]||[]).forEach(function(c){allow[c]=1;});});}}
+  var codes=[],seen={};
+  uPool.forEach(function(e){e.indicators.forEach(function(c){if(!seen[c]&&(!allow||allow[c])&&(!inds||!inds.length||inds.indexOf(c)>=0)){seen[c]=1;codes.push(c);}});});
+  return codes;
+}
+function drawOnlineSet3(s,units,inds,cap){
+  var mcPredS=function(e){return probeType(e)==="mc"&&(!bimodalClass(e)||s.bimodal);};
+  var numBaseS=function(e){var ts=probeTypeSet(e);return !!ts.num;};
+  var wrBaseS=function(e){var ts=probeTypeSet(e);return !!ts.text;};
+  var uPoolS=poolFor(units,inds,cap);
+  if(typeof pkIncluded==="function"&&!pkIncluded())uPoolS=uPoolS.filter(function(e){return !(typeof isPK==="function"&&isPK(e));});
+  var fCodesS=floorCodesFor(uPoolS,units,inds);
+  var partsS=[mcPredS,numBaseS,wrBaseS];
+  var coveredS={};
+  function markCov(items){items.forEach(function(q){if(extraKindOf(q._entry))return;q._entry.indicators.forEach(function(c){coveredS[c]=1;});});}
+  var mc=drawSet(units,inds,s.oMc,s.mix,s.order,cap,mcPredS,floorListFor(uPoolS,fCodesS,coveredS,mcPredS,partsS));
+  markCov(mc.items);
+  var usedMc={};mc.items.forEach(function(q){usedMc[q._entry.id]=1;});
+  var num=drawSet(units,inds,s.oNum,s.mix,s.order,cap,function(e){return !usedMc[e.id]&&numBaseS(e);},floorListFor(uPoolS,fCodesS,coveredS,numBaseS,partsS));
+  markCov(num.items);
+  var usedMN={};Object.keys(usedMc).forEach(function(k){usedMN[k]=1;});num.items.forEach(function(q){usedMN[q._entry.id]=1;});
+  var wr=drawSet(units,inds,s.oWr,s.mix,s.order,cap,function(e){return !usedMN[e.id]&&wrBaseS(e);},floorListFor(uPoolS,fCodesS,coveredS,wrBaseS,partsS));
+  function fixMc(q){var tries=0;while(q.type!=="mc"&&tries<40){var nq=q._entry.gen();nq._entry=q._entry;q=nq;tries++;}return q;}
+  function fixPin(q,want){
+    var tries=0;
+    while(q.type!==want&&tries<40){
+      if(q.type==="mc"&&bimodalClass(q._entry)){var sq=stripQ(q);if(sq.type===want)return sq;}
+      var nq=q._entry.gen();nq._entry=q._entry;q=nq;tries++;
+    }
+    if(q.type==="mc"&&bimodalClass(q._entry)){var sq2=stripQ(q);if(sq2.type===want)return sq2;}
+    return q.type===want?q:null;
+  }
+  var mcItems=mc.items.map(fixMc);
+  var numItems=num.items.map(function(q){return fixPin(q,"num");}).filter(function(q){return !!q;});
+  var wrItems=wr.items.map(function(q){return fixPin(q,"text");}).filter(function(q){return !!q;});
+  var items=rampSortItems(mcItems.concat(numItems,wrItems),s);
+  function distinct(list){var seen={};list.forEach(function(q){seen[q._entry.id]=1;});return Object.keys(seen).length;}
+  var mcD=distinct(mcItems),numD=distinct(numItems),wrD=distinct(wrItems);
+  return {items:items,thin:mc.thin||num.thin||wr.thin||items.length<(s.oMc+s.oNum+s.oWr),pool:mc.pool+num.pool+wr.pool,shortMc:mcD<s.oMc,shortNum:numD<s.oNum,shortWr:wrD<s.oWr,mcDistinct:mcD,numDistinct:numD,wrDistinct:wrD};
+}
+function drawSheetSet3(s){
+  var capSh=s.finalCap?"final":s.midCap;
+  var mcPredH=function(e){return probeType(e)==="mc"&&(!bimodalClass(e)||s.bimodal);};
+  var numBaseH=function(e){var ts=probeTypeSet(e);return !!ts.num;};
+  var wrBaseH=function(e){var ts=probeTypeSet(e);return !!ts.text;};
+  var uPoolH=poolFor(s.units,s.inds,capSh);
+  if(typeof pkIncluded==="function"&&!pkIncluded())uPoolH=uPoolH.filter(function(e){return !(typeof isPK==="function"&&isPK(e));});
+  var fCodesH=floorCodesFor(uPoolH,s.units,s.inds);
+  var partsH=[mcPredH,numBaseH,wrBaseH];
+  var coveredH={};
+  function markCovH(items){items.forEach(function(q){if(extraKindOf(q._entry))return;q._entry.indicators.forEach(function(c){coveredH[c]=1;});});}
+  var mc=drawSet(s.units,s.inds,s.mcCount,s.mix,s.order,capSh,mcPredH,floorListFor(uPoolH,fCodesH,coveredH,mcPredH,partsH));
+  markCovH(mc.items);
+  var usedH={};mc.items.forEach(function(q){usedH[q._entry.id]=1;});
+  var num=drawSet(s.units,s.inds,s.ncNum,s.mix,s.order,capSh,function(e){return !usedH[e.id]&&numBaseH(e);},floorListFor(uPoolH,fCodesH,coveredH,numBaseH,partsH));
+  markCovH(num.items);
+  num.items.forEach(function(q){usedH[q._entry.id]=1;});
+  var wr=drawSet(s.units,s.inds,s.ncWr,s.mix,s.order,capSh,function(e){return !usedH[e.id]&&wrBaseH(e);},floorListFor(uPoolH,fCodesH,coveredH,wrBaseH,partsH));
+  function fixMcH(q){
+    var tries=0;
+    while(q.type!=="mc"&&tries<40){var nq=q._entry.gen();nq._entry=q._entry;q=nq;tries++;}
+    return q;
+  }
+  function fixPinH(q,want){
+    var tries=0;
+    while(q.type!==want&&tries<40){
+      if(!s.bimodal&&q.type==="mc"&&bimodalClass(q._entry)){var sq=stripQ(q);if(sq.type===want)return sq;q=sq;}
+      else{var nq=q._entry.gen();nq._entry=q._entry;q=nq;}
+      tries++;
+    }
+    if(!s.bimodal&&q.type==="mc"&&bimodalClass(q._entry)){var sq2=stripQ(q);if(sq2.type===want)return sq2;}
+    return q.type===want?q:null;
+  }
+  var items=mc.items.map(fixMcH)
+    .concat(num.items.map(function(q){return fixPinH(q,"num");}).filter(function(q){return !!q;}))
+    .concat(wr.items.map(function(q){return fixPinH(q,"text");}).filter(function(q){return !!q;}));
+  items=rampSortItems(items,s);
+  return {items:items,thin:mc.thin||num.thin||wr.thin||items.length<(s.mcCount+s.ncNum+s.ncWr),pool:mc.pool+num.pool+wr.pool};
+}
+/* ============ Topic view picker ============ */
+function renderTopicToggle(){
+  var row=$("viewRow");if(!row)return;
+  if(!topicMapOf()){row.hidden=true;if(state.view==="topic")state.view="ind";return;}
+  row.hidden=false;
+  row.innerHTML='<span class="hint" style="margin-right:8px;">'+L9("View:","Affichage :")+'</span>'
+    +'<button type="button" class="'+(state.view==="ind"?"":"alt")+'" id="viewIndBtn">'+L9("Indicator view","Vue par indicateur")+'</button> '
+    +'<button type="button" class="'+(state.view==="topic"?"":"alt")+'" id="viewTopicBtn">'+L9("Topic view","Vue par sujet")+'</button>';
+  $("viewIndBtn").addEventListener("click",function(){setView("ind");});
+  $("viewTopicBtn").addEventListener("click",function(){setView("topic");});
+}
+function applyViewVisibility(){
+  var topic=state.view==="topic"&&!!topicMapOf();
+  var ih=$("indHint"),ib=$("indBox"),th=$("topicHint"),tb=$("topicBox");
+  if(ih)ih.hidden=topic;if(ib)ib.hidden=topic;
+  if(th)th.hidden=!topic;if(tb)tb.hidden=!topic;
+}
+function setView(v){
+  if(!topicMapOf())v="ind";
+  state.view=v;
+  renderTopicToggle();applyViewVisibility();renderTopics();readInds();updatePoolInfo();
+}
+function renderTopics(){
+  var box=$("topicBox");if(!box)return;
+  var hint=$("topicHint");
+  if(hint)hint.textContent=L9("By topic (optional, leave all unchecked to use every topic in the units you picked):","Par sujet (facultatif : laisse tout décoché pour utiliser tous les sujets des unités choisies) :");
+  if(state.view!=="topic"||!topicMapOf())return;
+  var map=topicMapOf();
+  var units=state.units.slice().sort(function(a,b){return a-b;});
+  if(!units.length){box.innerHTML='<span class="hint">'+L9("Pick at least one unit above.","Choisis au moins une unité ci-dessus.")+'</span>';return;}
+  var h="";
+  units.forEach(function(u){
+    (map[u]||[]).forEach(function(t,i){
+      var key=u+":"+i,inds=t.indicators||[];
+      var dis=!inds.length;
+      h+='<label'+(dis?' style="opacity:.65;"':"")+'><input type="checkbox" class="topicChk" value="'+key+'"'+(state.topics.indexOf(key)>=0?" checked":"")+(dis?" disabled":"")+"> <b>"+esc(t.title)+"</b>"+(inds.length?L9(" (indicators: "," (notions : ")+inds.join(", ")+")":(t.note?" "+esc(t.note):""))+"</label>";
+    });
+  });
+  box.innerHTML=h||'<span class="hint">'+L9("No topics are mapped for those units yet.","Aucun sujet n'est encore associé à ces unités.")+'</span>';
+  Array.prototype.forEach.call(box.querySelectorAll(".topicChk"),function(cb){
+    cb.addEventListener("change",function(){state.midCap=false;state.finalCap=false;state.testSel=null;tTestSelSync();tMathTestSync();readTopics();readInds();updatePoolInfo();});
+  });
+}
+function readTopics(){
+  state.topics=Array.prototype.map.call(document.querySelectorAll(".topicChk:checked"),function(cb){return cb.value;});
+}
+function topicInds(){
+  var map=topicMapOf(),out=[];
+  if(!map)return out;
+  var units=state.units.slice().sort(function(a,b){return a-b;});
+  units.forEach(function(u){
+    (map[u]||[]).forEach(function(t,i){
+      if(state.topics.indexOf(u+":"+i)>=0)(t.indicators||[]).forEach(function(c){if(out.indexOf(c)<0)out.push(c);});
+    });
+  });
+  return out;
+}

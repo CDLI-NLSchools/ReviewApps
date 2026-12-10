@@ -215,20 +215,28 @@ function startLocalAssessment(){
   dealOrder.forEach(function(type){
     var eligible=pool.filter(function(e){return !used[e.id]&&tLocalEligible(e,type,choicesOff);});
     var n=Math.min(want[type],eligible.length);
+    /* Jason, Dec 10, 2026: switch-selected prior knowledge gets
+       a share fixed before the course draw (splitSelectedExtras),
+       inside the count asked for but outside the level mix and
+       indicator floors, and it never expands to backfill a thin
+       course pool: the assessment deals short and the note below
+       says so. Enrichment is out of this automatic dealer
+       entirely; a teacher picks it from the bank explicitly. */
+    var _splitX=splitSelectedExtras(eligible,n),extraChosen=_splitX.chosen,nCourse=Math.max(0,n-extraChosen.length);
     /* Preference order for this type: indicator floors first,
        then the level mix, then the rest of the eligible pool as
        stand-ins, so a freeze that cannot deal the type asked
        for costs a stand-in, never a slot the pool could fill. */
-    var shuffled=shuffle(eligible),chosen=[],inChosen={};
+    var shuffled=shuffle(_splitX.course),chosen=[],inChosen={};
     var chosenInds={};
-    var take=function(e){if(e&&!inChosen[e.id]&&chosen.length<n){chosen.push(e);inChosen[e.id]=1;(e.indicators||[]).forEach(function(c){chosenInds[c]=1;});}};
+    var take=function(e){if(e&&!inChosen[e.id]&&chosen.length<nCourse){chosen.push(e);inChosen[e.id]=1;(e.indicators||[]).forEach(function(c){chosenInds[c]=1;});}};
     (s.inds||[]).forEach(function(c){
-      if(covered[c]||chosenInds[c]||chosen.length>=n)return;
+      if(covered[c]||chosenInds[c]||chosen.length>=nCourse)return;
       for(var i=0;i<shuffled.length;i++){
         if(!inChosen[shuffled[i].id]&&(shuffled[i].indicators||[]).indexOf(c)>=0){take(shuffled[i]);break;}
       }
     });
-    var targets=levelTargets(n,s.mix||[20,70,10]);
+    var targets=levelTargets(nCourse,s.mix||[20,70,10]);
     [1,2,3].forEach(function(lv){
       shuffled.forEach(function(e){
         if(e.level!==lv)return;
@@ -237,7 +245,7 @@ function startLocalAssessment(){
       });
     });
     shuffled.forEach(function(e){take(e);});
-    var queue=chosen.concat(shuffled.filter(function(e){return !inChosen[e.id];}));
+    var queue=extraChosen.concat(chosen).concat(shuffled.filter(function(e){return !inChosen[e.id];}));
     var dropped=0;
     for(var qi=0;qi<queue.length&&dealt[type].length<n;qi++){
       var e=queue[qi];
@@ -246,7 +254,7 @@ function startLocalAssessment(){
       try{q=tFreezeSlot(e,type,avoid,salt);}catch(err){q=null;}
       if(!q||q.type!==type||!q._entry||q._entry.id!==e.id){dropped++;continue;}
       used[e.id]=1;
-      (e.indicators||[]).forEach(function(c){covered[c]=1;});
+      if(!extraKindOf(e))(e.indicators||[]).forEach(function(c){covered[c]=1;});
       dealt[type].push(q);
     }
     report[type]={asked:want[type],got:dealt[type].length,pool:eligible.length,dropped:dropped};

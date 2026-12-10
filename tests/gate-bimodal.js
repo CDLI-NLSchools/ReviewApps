@@ -188,7 +188,7 @@ function extractFn(src, name) {
 }
 /* December 2, 2026: drawSet now ends in the ramp ordering, so its
    helpers are extracted too. */
-for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "bimodalClass", "stripQ", "composeExam", "testMapList", "testPlanFor", "isPK", "drawSet", "drawSheetSet", "spreadOrder", "grainIndexFor", "rampSortItems", "topicGrainList", "topicMapOf", "topicInds"]) eval(extractFn(html, n));
+for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "bimodalClass", "stripQ", "composeExam", "testMapList", "testPlanFor", "isPK", "drawSet", "drawSheetSet", "spreadOrder", "grainIndexFor", "rampSortItems", "topicGrainList", "topicMapOf", "topicInds", "extraKindOf", "splitSelectedExtras"]) eval(extractFn(html, n));
 var BANK = [];
 function E(id, unit, indicators, level, kind, gen, hints) { var e = { id, unit, indicators, level, kind, gen }; if (hints) { e.hint1 = hints[0] || ""; e.hint2 = hints[1] || ""; } BANK.push(e); }
 var CR_MARKS = {}, BIMODAL = {};

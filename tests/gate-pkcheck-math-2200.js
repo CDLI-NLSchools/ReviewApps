@@ -47,7 +47,7 @@ vm.runInContext(helperBlock.replace(/"use strict";/g, ""), sb);
 vm.runInContext('var BANK=[]; function E(id,unit,indicators,level,kind,gen,hints){var e={id:id,unit:unit,indicators:indicators,level:level,kind:kind,gen:gen}; if(hints){e.hint1=hints[0]||"";e.hint2=hints[1]||"";} BANK.push(e);}', sb);
 vm.runInContext(fs.readFileSync(ROOT + "/banks/math-2200.js", "utf8"), sb);
 vm.runInContext('var CR_MARKS=window.__BANK_CRMARKS||{}; var _probeCache={};', sb);
-for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "isPK", "pkGroupOf", "drawSet", "drawSheetSet", "composeExam"])
+for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "isPK", "pkGroupOf", "drawSet", "drawSheetSet", "bimodalClass", "stripQ", "composeExam", "extraKindOf", "splitSelectedExtras"])
   vm.runInContext(extractFn(html, n), sb);
 const run = (c) => vm.runInContext(c, sb);
 run('var __PK=true; function pkIncluded(){return __PK;} function enrichIncluded(){return false;}');

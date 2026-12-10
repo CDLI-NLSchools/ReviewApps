@@ -3366,6 +3366,53 @@ function pkIncluded(){
     return !!el.checked;}
   return (typeof hidCtl!=="undefined"&&hidCtl)?!!hidCtl.pkIn:false;
 }
+/* Prior knowledge and enrichment, one rule everywhere (Jason,
+   Dec 10, 2026): "pk should never be forced in just to fill out
+   the requested number of items, anywhere. Leave pk and
+   enrichment in the banks, but they should not be selected by
+   default, and not drawn upon unless selected by the teacher to
+   include." Detection is by registration only (isPK: pkFlag or
+   a PK-coded indicator; e.enrich), never by entry id, so a
+   PK-coded entry without -pk- in its id (Math 2201
+   u3-factor-difference) is still prior knowledge.
+   Automatic exams and test steppers take neither, ever; the
+   teacher picks such a question explicitly from the bank.
+   Where a switch does select them (the builder prior knowledge
+   switch, the enrichment option), splitSelectedExtras fixes
+   their share BEFORE the course draw: each selected kind gets
+   its proportional share of the count asked for (randomized
+   rounding, so the expectation is the pool share and seeded
+   draws stay seeded), inside that count but outside the level
+   mix and the indicator floors, because a prior-knowledge
+   level is provenance, not calibration (Jason, Dec 10, 2026),
+   and enrichment is beyond the named indicators. The share
+   never expands because the course pool is thin: a short pool
+   deals short, or repeats course generators where that surface
+   always did, and says so. The prerequisite check (PKONLY) is
+   the teacher explicitly choosing prior knowledge and stands
+   untouched, Level 3 guard included. A placement-test draw is
+   likewise its own explicit surface. */
+function extraKindOf(e){
+  if(!e)return null;
+  if(typeof isPK==="function"&&isPK(e))return "pk";
+  if(e.enrich)return "enrich";
+  return null;
+}
+function splitSelectedExtras(pool,n){
+  var course=[],cats={pk:[],enrich:[]};
+  (pool||[]).forEach(function(e){var k=extraKindOf(e);if(k)cats[k].push(e);else course.push(e);});
+  if(!pool||!pool.length||n<1||(!cats.pk.length&&!cats.enrich.length)||(typeof cptOnlyActive==="function"&&cptOnlyActive()))
+    return {course:(typeof cptOnlyActive==="function"&&cptOnlyActive())?(pool||[]).slice():course,chosen:[],total:(pool||[]).length};
+  var chosen=[],cap=course.length?Math.max(0,n-1):n;
+  ["pk","enrich"].forEach(function(k){
+    if(!cats[k].length||chosen.length>=cap)return;
+    var raw=n*cats[k].length/pool.length;
+    var slots=Math.floor(raw)+(Math.random()<(raw-Math.floor(raw))?1:0);
+    slots=Math.min(slots,cats[k].length,cap-chosen.length);
+    if(slots>0)chosen=chosen.concat(shuffle(cats[k]).slice(0,slots));
+  });
+  return {course:course,chosen:chosen,total:pool.length};
+}
 function cptOnlyActive(){
   if((typeof hidCtl!=="undefined"&&hidCtl)&&hidCtl.cptOnly)return true;
   var el=null;
@@ -3712,6 +3759,14 @@ function drawSet(units,inds,n,mix,orderMode,cap,pred,floorCodes){
   if(typeof pkIncluded==="function"&&!pkIncluded())pool=pool.filter(function(e){return !(typeof isPK==="function"&&isPK(e));});
   if(typeof cptOnlyActive==="function"&&cptOnlyActive())pool=pool.filter(function(e){return !!e.cpt;});
   if(!pool.length||n<1)return{items:[],short:0,pool:0,thin:false};
+  /* Switch-selected extras out first, share fixed (see
+     splitSelectedExtras): everything below, floors, bands,
+     backfill and reuse, runs on the course pool alone for the
+     remaining count, so prior knowledge and enrichment can
+     neither satisfy a band or floor nor be reached for when a
+     band is thin. */
+  var _splitX=splitSelectedExtras(pool,n),_extraChosen=_splitX.chosen,_poolTotal=_splitX.total,nAsked=n;
+  pool=_splitX.course;n=Math.max(0,n-_extraChosen.length);
   var targets=levelTargets(n,mix);var chosen=[],used={};
   /* At-least-once indicator floor (Ruling 12, November 21, 2026).
      Before the level bands fill the set, one slot is reserved
@@ -3810,6 +3865,7 @@ function drawSet(units,inds,n,mix,orderMode,cap,pred,floorCodes){
     var minUse2=Math.min.apply(null,src.map(function(e){return ec2[e.id]||0;}));
     chosen.push(pick(src.filter(function(e){return (ec2[e.id]||0)===minUse2;})));missing--;short++;
   }
+  chosen=chosen.concat(_extraChosen);
   // generate the questions, with a dedupe guard: a reused entry is redrawn (bounded
   // retries) until its canonical question differs from every question already in the set
   var items=[],seenC={};
@@ -3827,7 +3883,7 @@ function drawSet(units,inds,n,mix,orderMode,cap,pred,floorCodes){
   items=rampSortItems(items,null);
   var dup=false,seen2={};
   items.forEach(function(q){var c=canonQ(q);if(seen2[c])dup=true;seen2[c]=1;});
-  return {items:items,reused:short,pool:pool.length,thin:(dup||items.length<n||short>0)};
+  return {items:items,reused:short,pool:_poolTotal,thin:(dup||items.length<nAsked||short>0)};
 }
 /* ============ UI ============ */
 var $=function(id){return document.getElementById(id);};
@@ -4078,7 +4134,7 @@ var OFI_LEGACY=false;
 var SHEET_LEGACY=false;
 var oTestSel=null;
 function tCtlVal(id,fb){var el=$(id);return el?el.value:fb;}
-function tPkOn(){var el=$("pkChk");return el?!!el.checked:!!hidCtl.pk;}
+function tPkOn(){return false;} /* Retired Dec 10, 2026: the exam PK checkbox never existed, and automatic composition now excludes prior knowledge universally; the builder switch (pkIncluded) and pick from bank are the explicit routes. Kept as a false stub so scope records and old callers stay shaped the same. */
 function tGateStudentUI(){
   var mc=$("mcCountIn"),nc=$("ncCountIn"),l1=$("lv1"),l2=$("lv2"),l3=$("lv3"),pk=$("pkChk"),en=$("enrChk"),pi=$("pkInChk"),bm=$("bmIn"),xm=$("testXMcIn"),xc=$("testXCrIn"),om=$("oMcIn"),of=$("oFiIn"),on=$("oNumIn"),ow=$("oWrIn"),nn=$("ncNumIn"),nw=$("ncWrIn"),ct=$("cptChk");
   if(mc)hidCtl.mc=mc.value;
@@ -4602,7 +4658,7 @@ function tScopePool(){
      choice. Automatic draws and composition stay fenced. */
   PICKER_SCOPE=true;
   var p;
-  if(T.view==="exam"){p=poolFor(T.scope.units,T.scope.inds,T.scope.examCap,function(e){return T.scope.includePK||!isPK(e);});if(T.scope.test){var _tm=testMapList(window.__COURSE,T.scope.test.unit,T.scope.test.test);if(_tm&&_tm.topics)p=p.filter(function(e){return e.indicators.every(function(c){var t=_tm.topics[c];return !t||e.topic===t;});});}}
+  if(T.view==="exam"){p=poolFor(T.scope.units,T.scope.inds,T.scope.examCap);if(T.scope.test){var _tm=testMapList(window.__COURSE,T.scope.test.unit,T.scope.test.test);if(_tm&&_tm.topics)p=p.filter(function(e){return e.indicators.every(function(c){var t=_tm.topics[c];return !t||e.topic===t;});});}}
   else p=poolFor(T.scope.units,T.scope.inds,T.scope.finalCap?"final":T.scope.midCap);
   PICKER_SCOPE=false;
   return p;
@@ -4611,6 +4667,14 @@ function tCrPool(){
   if(window.__LOCAL_COURSE)return tScopePool().filter(function(e){return tLocalNonMcCapable(e);});
   return tScopePool().filter(function(e){return typeof CR_MARKS!=="undefined"&&CR_MARKS[e.id]!==undefined&&CR_MARKS[e.id]>=2&&e.level>=2;});
 }
+/* The picker is deliberate and sees prior knowledge and
+   enrichment, marked; every automatic editor draw (Replace
+   (random), Add question) runs on the course pool alone, so a
+   random replacement can never smuggle either in (Jason,
+   Dec 10, 2026). New numbers and Another version stay on the
+   question already there, whatever it is. */
+function tAutoPool(){if(typeof pkOnlyActive==="function"&&pkOnlyActive())return tScopePool().filter(function(e){return isPK(e);});return tScopePool().filter(function(e){return !extraKindOf(e);});} /* a prerequisite check stays inside prior knowledge when replaced */
+function tCrAutoPool(){return tCrPool().filter(function(e){return !extraKindOf(e);});}
 function tAvoidAll(items){var a={};items.forEach(function(q){if(q)a[canonQ(q)]=1;});return a;}
 function tSwapCands(curE,type,pool){return pool.filter(function(e){return e.id!==curE.id&&tCanMake(e,type);});}
 /* Numbers-only redraw (Jason's ruling, Nov 11, 2026): "New numbers" must
@@ -4783,7 +4847,7 @@ function tOpenPicker(title,pool,onPick,wantType){
       var samp="",sq=null;
       try{for(var k=0;k<40;k++){var cand=e.gen();if(cand&&tTypeOk(cand,wantType)){sq=cand;break;}}}catch(err){}
       if(sq&&sq.prompt){sq._entry=e;samples[e.id]=sq;samp=sq.prompt;}
-      h+='<button type="button" data-tpent="'+e.id+'">Unit '+e.unit+" \u00B7 "+e.indicators.join(", ")+" \u00B7 Level "+e.level+(e.enrich?" \u00B7 Enrichment":"")+(e.cpt?" \u00B7 Placement test":"")+": "+esc(desc)+' <span class="tid">'+e.id+"</span>"+(samp?'<span class="tsamp">Sample: '+samp+"</span>":"")+"</button>";
+      h+='<button type="button" data-tpent="'+e.id+'">Unit '+e.unit+" \u00B7 "+e.indicators.join(", ")+" \u00B7 Level "+e.level+(e.enrich?" \u00B7 Enrichment":"")+((typeof isPK==="function"&&isPK(e))?" \u00B7 "+L9("Prior knowledge","Connaissances préalables"):"")+(e.cpt?" \u00B7 Placement test":"")+": "+esc(desc)+' <span class="tid">'+e.id+"</span>"+(samp?'<span class="tsamp">Sample: '+samp+"</span>":"")+"</button>";
     });
   });
   h+="</div>";
@@ -5702,20 +5766,28 @@ function startLocalAssessment(){
   dealOrder.forEach(function(type){
     var eligible=pool.filter(function(e){return !used[e.id]&&tLocalEligible(e,type,choicesOff);});
     var n=Math.min(want[type],eligible.length);
+    /* Jason, Dec 10, 2026: switch-selected prior knowledge gets
+       a share fixed before the course draw (splitSelectedExtras),
+       inside the count asked for but outside the level mix and
+       indicator floors, and it never expands to backfill a thin
+       course pool: the assessment deals short and the note below
+       says so. Enrichment is out of this automatic dealer
+       entirely; a teacher picks it from the bank explicitly. */
+    var _splitX=splitSelectedExtras(eligible,n),extraChosen=_splitX.chosen,nCourse=Math.max(0,n-extraChosen.length);
     /* Preference order for this type: indicator floors first,
        then the level mix, then the rest of the eligible pool as
        stand-ins, so a freeze that cannot deal the type asked
        for costs a stand-in, never a slot the pool could fill. */
-    var shuffled=shuffle(eligible),chosen=[],inChosen={};
+    var shuffled=shuffle(_splitX.course),chosen=[],inChosen={};
     var chosenInds={};
-    var take=function(e){if(e&&!inChosen[e.id]&&chosen.length<n){chosen.push(e);inChosen[e.id]=1;(e.indicators||[]).forEach(function(c){chosenInds[c]=1;});}};
+    var take=function(e){if(e&&!inChosen[e.id]&&chosen.length<nCourse){chosen.push(e);inChosen[e.id]=1;(e.indicators||[]).forEach(function(c){chosenInds[c]=1;});}};
     (s.inds||[]).forEach(function(c){
-      if(covered[c]||chosenInds[c]||chosen.length>=n)return;
+      if(covered[c]||chosenInds[c]||chosen.length>=nCourse)return;
       for(var i=0;i<shuffled.length;i++){
         if(!inChosen[shuffled[i].id]&&(shuffled[i].indicators||[]).indexOf(c)>=0){take(shuffled[i]);break;}
       }
     });
-    var targets=levelTargets(n,s.mix||[20,70,10]);
+    var targets=levelTargets(nCourse,s.mix||[20,70,10]);
     [1,2,3].forEach(function(lv){
       shuffled.forEach(function(e){
         if(e.level!==lv)return;
@@ -5724,7 +5796,7 @@ function startLocalAssessment(){
       });
     });
     shuffled.forEach(function(e){take(e);});
-    var queue=chosen.concat(shuffled.filter(function(e){return !inChosen[e.id];}));
+    var queue=extraChosen.concat(chosen).concat(shuffled.filter(function(e){return !inChosen[e.id];}));
     var dropped=0;
     for(var qi=0;qi<queue.length&&dealt[type].length<n;qi++){
       var e=queue[qi];
@@ -5733,7 +5805,7 @@ function startLocalAssessment(){
       try{q=tFreezeSlot(e,type,avoid,salt);}catch(err){q=null;}
       if(!q||q.type!==type||!q._entry||q._entry.id!==e.id){dropped++;continue;}
       used[e.id]=1;
-      (e.indicators||[]).forEach(function(c){covered[c]=1;});
+      if(!extraKindOf(e))(e.indicators||[]).forEach(function(c){covered[c]=1;});
       dealt[type].push(q);
     }
     report[type]={asked:want[type],got:dealt[type].length,pool:eligible.length,dropped:dropped};
@@ -6681,7 +6753,7 @@ function tOpOnline(op,i,entryId,pickedQ){
   if(op==="new"){var nq=tNumbersOnly(e,q,q.type,avoid,T.salt);if(!nq){tQStatus(i,"Question "+(i+1)+" can't just change its numbers. Try swap, or pick from the bank.");return;}current[i]=nq;T.edited=true;tAfterOnlineEdit();return;}
   if(op==="ver"){var vq=tAnotherVersion(e,q,q.type,avoid,T.salt);if(!vq){tQStatus(i,"Question "+(i+1)+" has only one version. Try swap, or pick from the bank.");return;}current[i]=vq;T.edited=true;tAfterOnlineEdit();return;}
   if(op==="swap"){
-    var cands=tSwapCands(e,q.type,tScopePool());
+    var cands=tSwapCands(e,q.type,tAutoPool());
     if(!cands.length){tOnlineStatus("No other question of this kind is available in the current scope to swap in.");return;}
     current[i]=tFreezeSlot(pick(cands),q.type,avoid,T.salt);T.edited=true;tAfterOnlineEdit();return;
   }
@@ -6694,7 +6766,7 @@ function tAddOnline(fromBank){
   if(!T||T.view!=="online")return;
   if(fromBank){tOpenPicker("Add a question from the bank",tScopePool(),function(id,q){tAddOnlineEntry(id,q);tReturnToPick(String(current.length-1));});return;}
   tSyncOnline();
-  var pool=tScopePool(),inSet={};
+  var pool=tAutoPool(),inSet={};
   current.forEach(function(q){inSet[q._entry.id]=1;});
   var cands=pool.filter(function(e){return !inSet[e.id];});
   if(!cands.length)cands=pool.slice();
@@ -6712,7 +6784,7 @@ function tAddOnlineEntry(id,pickedQ){
 /* ---- composed practice tests and exams ---- */
 function examLive(ex){
   var sr=ex.srItems.length,cr=0,l3=0;
-  ex.crItems.forEach(function(it){cr+=it.marks;if(it.q._entry.level===3)l3+=it.marks;});
+  ex.crItems.forEach(function(it){cr+=it.marks;if(it.q._entry.level===3&&!extraKindOf(it.q._entry))l3+=it.marks;});
   return {sr:sr,cr:cr,l3:l3,total:sr+cr};
 }
 function examShortNow(ex){var t=examLive(ex);if(ex.single){var ut2=window.__COURSE&&window.__COURSE.unitTest;if(ut2&&(ut2.pairCr||ut2.trioCr||ut2.sextetCr)){var it2=ex.srItems[0]||ex.crItems[0];var ct2=(it2&&ut2.perUnitCr&&ut2.perUnitCr[it2.q._entry.unit])||ut2.cr||7;return (t.sr<(ut2.sr||8)||t.cr<ct2);}return (t.sr<11||t.cr<14);}var u=(typeof examState!=="undefined"&&examState&&examState.s&&examState.s.units)?examState.s.units.slice().sort(function(a,b){return a-b;}).join():"";var ex2=window.__COURSE&&window.__COURSE.exam;var sc2=null;if(ex2){Object.keys(ex2).forEach(function(nm2){var scx=ex2[nm2];if(scx&&scx.units&&scx.units.slice().sort(function(a,b){return a-b;}).join()===u)sc2=scx;});}if(sc2&&typeof sc2.total==="number"&&typeof sc2.srCount==="number"&&typeof sc2.crMarks==="number")return (t.sr<sc2.srCount||t.cr<sc2.crMarks);var fb2=window.__COURSE&&window.__COURSE.exam&&window.__COURSE.exam.fallback;if(fb2&&fb2.total)return (t.sr<(fb2.srCount||30)||t.cr<(typeof fb2.crMarks==="number"?fb2.crMarks:20));return u==="3,4"?(t.sr<11||t.cr<14):(t.sr<30||t.cr<20);}
@@ -6804,7 +6876,7 @@ function tOpExam(section,op,i,entryId,pickedQ){
   if(op==="new"){var nq=tNumbersOnly(it.q._entry,it.q,wantType,avoid,T.salt);if(!nq){renderExam();tQStatus(section+":"+i,"Question "+(section==="sr"?"A":"B")+(i+1)+" can't just change its numbers. Try swap, or pick from the bank.");return;}it.q=nq;T.edited=true;renderExam();return;}
   if(op==="ver"){var vq=tAnotherVersion(it.q._entry,it.q,wantType,avoid,T.salt);if(!vq){renderExam();tQStatus(section+":"+i,"Question "+(section==="sr"?"A":"B")+(i+1)+" has only one version. Try swap, or pick from the bank.");return;}it.q=vq;T.edited=true;renderExam();return;}
   if(op==="swap"){
-    var cands=section==="sr"?tScopePool().filter(function(e){return e.id!==it.q._entry.id&&tCanMake(e,"mc");}):tCrPool().filter(function(e){return e.id!==it.q._entry.id;});
+    var cands=section==="sr"?tAutoPool().filter(function(e){return e.id!==it.q._entry.id&&tCanMake(e,"mc");}):tCrAutoPool().filter(function(e){return e.id!==it.q._entry.id;});
     if(!cands.length){renderExam();var st=$("tExamStatus");if(st)st.textContent="No other question is available in the current scope to swap in.";return;}
     var e2=pick(cands);
     it.q=tFreezeSlot(e2,section==="sr"?"mc":null,avoid,T.salt);if(section==="cr")it.q=tLocalCrSlot(it.q,avoid);
@@ -6824,7 +6896,7 @@ function tAddExam(section,fromBank){
     tOpenPicker(section==="sr"?"Add a selected-response question from the bank":"Add a constructed-response question from the bank",pool,function(id,q){tAddExamEntry(section,id,q);tReturnToPick(section+":"+((section==="sr"?examState.ex.srItems:examState.ex.crItems).length-1));},section==="sr"?"mc":null);
     return;
   }
-  var pool2=section==="sr"?tScopePool().filter(function(e){return tCanMake(e,"mc");}):tCrPool();
+  var pool2=section==="sr"?tAutoPool().filter(function(e){return tCanMake(e,"mc");}):tCrAutoPool();
   var inSet={};tExamAllQ().forEach(function(q){inSet[q._entry.id]=1;});
   var cands=pool2.filter(function(e){return !inSet[e.id];});
   if(!cands.length)cands=pool2.slice();
@@ -6888,7 +6960,7 @@ function tOpSheet(op,i,entryId,pickedQ){
   if(op==="new"){var nq=tNumbersOnly(q._entry,q,q.type,avoid,T.salt);if(!nq){tQStatus(i,"Question "+(i+1)+" can't just change its numbers. Try swap, or pick from the bank.");return;}items[i]=nq;T.edited=true;renderSheet();return;}
   if(op==="ver"){var vq=tAnotherVersion(q._entry,q,q.type,avoid,T.salt);if(!vq){tQStatus(i,"Question "+(i+1)+" has only one version. Try swap, or pick from the bank.");return;}items[i]=vq;T.edited=true;renderSheet();return;}
   if(op==="swap"){
-    var cands=tSwapCands(q._entry,q.type,tScopePool());
+    var cands=tSwapCands(q._entry,q.type,tAutoPool());
     if(!cands.length){tSheetStatus("No other question of this kind is available in the current scope to swap in.");return;}
     items[i]=tFreezeSlot(pick(cands),q.type,avoid,T.salt);T.edited=true;renderSheet();return;
   }
@@ -6904,7 +6976,7 @@ function tAddSheet(fromBank){
   if(!T||T.view!=="sheet"||!sheetState)return;
   var items=sheetState.items;
   var mc=items.length?(items[items.length-1].type==="mc"):true;
-  var pool=tScopePool().filter(function(e){return (probeType(e)==="mc")===mc;});
+  var pool=(fromBank?tScopePool():tAutoPool()).filter(function(e){return (probeType(e)==="mc")===mc;});
   if(fromBank){tOpenPicker("Add a question from the bank",pool,function(id,q){tAddSheetEntry(id,q);tReturnToPick(String(sheetState.items.length-1));},mc?"mc":"nonmc");return;}
   var inSet={};items.forEach(function(q){inSet[q._entry.id]=1;});
   var cands=pool.filter(function(e){return !inSet[e.id];});
@@ -7061,7 +7133,7 @@ function drawOnlineSet3(s,units,inds,cap){
   var fCodesS=floorCodesFor(uPoolS,units,inds);
   var partsS=[mcPredS,numBaseS,wrBaseS];
   var coveredS={};
-  function markCov(items){items.forEach(function(q){q._entry.indicators.forEach(function(c){coveredS[c]=1;});});}
+  function markCov(items){items.forEach(function(q){if(extraKindOf(q._entry))return;q._entry.indicators.forEach(function(c){coveredS[c]=1;});});}
   var mc=drawSet(units,inds,s.oMc,s.mix,s.order,cap,mcPredS,floorListFor(uPoolS,fCodesS,coveredS,mcPredS,partsS));
   markCov(mc.items);
   var usedMc={};mc.items.forEach(function(q){usedMc[q._entry.id]=1;});
@@ -7097,7 +7169,7 @@ function drawSheetSet3(s){
   var fCodesH=floorCodesFor(uPoolH,s.units,s.inds);
   var partsH=[mcPredH,numBaseH,wrBaseH];
   var coveredH={};
-  function markCovH(items){items.forEach(function(q){q._entry.indicators.forEach(function(c){coveredH[c]=1;});});}
+  function markCovH(items){items.forEach(function(q){if(extraKindOf(q._entry))return;q._entry.indicators.forEach(function(c){coveredH[c]=1;});});}
   var mc=drawSet(s.units,s.inds,s.mcCount,s.mix,s.order,capSh,mcPredH,floorListFor(uPoolH,fCodesH,coveredH,mcPredH,partsH));
   markCovH(mc.items);
   var usedH={};mc.items.forEach(function(q){usedH[q._entry.id]=1;});
@@ -7217,7 +7289,7 @@ function drawOnlineSet(s,units,inds,cap){
   var mcFloorS=shuffle(mcOnlyS).concat(shuffle(restS));
   var mc=drawSet(units,inds,s.oMc,s.mix,s.order,cap,mcPredS,mcFloorS);
   var usedMc={};mc.items.forEach(function(q){usedMc[q._entry.id]=1;});
-  var covMcS={};mc.items.forEach(function(q){q._entry.indicators.forEach(function(c){covMcS[c]=1;});});
+  var covMcS={};mc.items.forEach(function(q){if(extraKindOf(q._entry))return;q._entry.indicators.forEach(function(c){covMcS[c]=1;});});
   var fiFloorS=fCodesS.filter(function(c){return !covMcS[c];});
   var fi=drawSet(units,inds,s.oFi,s.mix,s.order,cap,function(e){return !usedMc[e.id]&&fiBaseS(e);},fiFloorS);
   function fixMc(q){var tries=0;while(q.type!=="mc"&&tries<40){var nq=q._entry.gen();nq._entry=q._entry;q=nq;tries++;}return q;}
@@ -7630,7 +7702,7 @@ function drawSheetSet(s){
   });
   var mcFloorH=shuffle(mcOnlyH).concat(shuffle(restH));
   var mc=drawSet(s.units,s.inds,s.mcCount,s.mix,s.order,capSh,mcPredH,mcFloorH);
-  var covMcH={};mc.items.forEach(function(q){q._entry.indicators.forEach(function(c){covMcH[c]=1;});});
+  var covMcH={};mc.items.forEach(function(q){if(extraKindOf(q._entry))return;q._entry.indicators.forEach(function(c){covMcH[c]=1;});});
   var ncFloorH=fCodesH.filter(function(c){return !covMcH[c];});
   var nc=drawSet(s.units,s.inds,s.ncCount,s.mix,s.order,capSh,ncBaseH,ncFloorH);
   /* A few entries generate more than one answer type, and the probe that
@@ -7748,7 +7820,7 @@ function stripQ(q){
   out.selfCheck=true;
   return out;
 }
-function composeExam(units,inds,includePK,plan){
+function composeExam(units,inds,_retiredIncludePK,plan){
   /* Blueprint-driven exam composer for the unified shell. The plan comes
      from the active course configuration:
        - a single unit composes the unit test (config unitTest: SR count
@@ -7948,7 +8020,17 @@ function composeExam(units,inds,includePK,plan){
   if(!single&&C.exam){Object.keys(C.exam).forEach(function(nm){var sc=C.exam[nm];if(sc&&sc.units&&sc.units.slice().sort(function(a,b){return a-b;}).join()===key)scope=sc;});}
   var capX=scopeCap(units);
   var pool=poolFor(units,inds,capX);
-  if(C.pkPracticeOnly&&!includePK)pool=pool.filter(function(e){return !isPK(e);});
+  /* Jason, Dec 10, 2026: prior knowledge is never forced in to
+     fill a requested count, anywhere. Automatic composition
+     therefore excludes PK universally (the per-course
+     pkPracticeOnly fence and the dead includePK switch are
+     retired; the argument above is kept only so callers' plan
+     stays the fourth argument, and is ignored). A teacher who
+     wants a PK question on a paper picks it explicitly from
+     the bank, exactly as with enrichment below. Detection is
+     by registration (isPK: pkFlag or a PK-coded indicator),
+     never by entry id. */
+  pool=pool.filter(function(e){return !isPK(e);});
   pool=pool.filter(function(e){return !e.enrich;});
   pool=pool.filter(function(e){return !e.cpt;});
   pool=pool.filter(function(e){return !e.noCompose;});
@@ -8712,7 +8794,7 @@ function extendTestPaper(ex,s,plan){
   if(xMc<=0&&xCr<=0)return;
   var C=window.__COURSE||{};
   var pool=poolFor(s.units,s.inds,scopeCap(s.units));
-  if(C.pkPracticeOnly&&!tPkOn())pool=pool.filter(function(e){return !isPK(e);});
+  pool=pool.filter(function(e){return !isPK(e);}); /* steppers are automatic: no PK to fill a count (Jason, Dec 10, 2026) */
   pool=pool.filter(function(e){return !e.enrich&&!e.cpt&&!e.noCompose;});
   if(plan&&plan.topics)pool=pool.filter(function(e){return e.indicators.every(function(c){var t=plan.topics[c];return !t||e.topic===t;});});
   var seen={},used={};
@@ -8791,37 +8873,46 @@ function startExam(){
 function specsTableHtml(ex){
   var C=window.__COURSE||{};
   var units=[],byU={};
-  function addU(u){if(!byU[u]){byU[u]=[0,0,0];units.push(u);}}
+  function addU(u){if(!byU[u]){byU[u]=[0,0,0,0,0];units.push(u);}}
   var indsSeen={};
-  ex.srItems.forEach(function(it){var e=it.q._entry;addU(e.unit);byU[e.unit][e.level-1]+=1;(e.indicators||[]).forEach(function(c){indsSeen[c]=1;});});
-  ex.crItems.forEach(function(it){var e=it.q._entry;addU(e.unit);byU[e.unit][e.level-1]+=it.marks;(e.indicators||[]).forEach(function(c){indsSeen[c]=1;});});
+  /* Honest specifications (Jason, Dec 10, 2026): prior knowledge
+     and enrichment a paper carries (picked explicitly, or a
+     legacy paper reopened exactly) sit in their own columns,
+     never inside the level totals, the Level 3 window or the
+     indicators covered. A PK level is provenance, not course
+     calibration. */
+  function addItem(it,marks){var e=it.q._entry;addU(e.unit);var k=extraKindOf(e);
+    if(k==="pk")byU[e.unit][3]+=marks;else if(k==="enrich")byU[e.unit][4]+=marks;
+    else{byU[e.unit][e.level-1]+=marks;(e.indicators||[]).forEach(function(c){indsSeen[c]=1;});}}
+  ex.srItems.forEach(function(it){addItem(it,1);});
+  ex.crItems.forEach(function(it){addItem(it,it.marks);});
   if(!units.length)return "";
   units.sort(function(a,b){return a-b;});
-  var tot=[0,0,0];
-  units.forEach(function(u){for(var i=0;i<3;i++)tot[i]+=byU[u][i];});
-  var grand=tot[0]+tot[1]+tot[2];
+  var tot=[0,0,0,0,0];
+  units.forEach(function(u){for(var i=0;i<5;i++)tot[i]+=byU[u][i];});
+  var grand=tot[0]+tot[1]+tot[2]+tot[3]+tot[4];
   var cs="border:1px solid #bbb;padding:4px 10px;";
   var h='<h2 style="font-size:1.05rem;">'+L9("Table of Specifications","Tableau des spécifications")+'</h2>';
-  h+='<table style="border-collapse:collapse;margin:6px 0;font-size:.9rem;"><thead><tr><th style="'+cs+'">'+L9("Unit","Unité")+'</th><th style="'+cs+'">'+L9("Level 1","Niveau 1")+'</th><th style="'+cs+'">'+L9("Level 2","Niveau 2")+'</th><th style="'+cs+'">'+L9("Level 3","Niveau 3")+'</th><th style="'+cs+'">'+L9("Total","Total")+'</th></tr></thead><tbody>';
+  h+='<table style="border-collapse:collapse;margin:6px 0;font-size:.9rem;"><thead><tr><th style="'+cs+'">'+L9("Unit","Unité")+'</th><th style="'+cs+'">'+L9("Level 1","Niveau 1")+'</th><th style="'+cs+'">'+L9("Level 2","Niveau 2")+'</th><th style="'+cs+'">'+L9("Level 3","Niveau 3")+'</th>'+(tot[3]?'<th style="'+cs+'">'+L9("Prior knowledge","Connaissances préalables")+'</th>':"")+(tot[4]?'<th style="'+cs+'">'+L9("Enrichment","Enrichissement")+'</th>':"")+'<th style="'+cs+'">'+L9("Total","Total")+'</th></tr></thead><tbody>';
   units.forEach(function(u){
     var nm=(typeof UNITS!=="undefined"&&UNITS[u])?(" "+UNITS[u]):"";
-    h+='<tr><td style="'+cs+'">'+L9("Unit ","Unité ")+u+esc(nm)+'</td><td style="'+cs+'">'+byU[u][0]+'</td><td style="'+cs+'">'+byU[u][1]+'</td><td style="'+cs+'">'+byU[u][2]+'</td><td style="'+cs+'">'+(byU[u][0]+byU[u][1]+byU[u][2])+'</td></tr>';
+    h+='<tr><td style="'+cs+'">'+L9("Unit ","Unité ")+u+esc(nm)+'</td><td style="'+cs+'">'+byU[u][0]+'</td><td style="'+cs+'">'+byU[u][1]+'</td><td style="'+cs+'">'+byU[u][2]+'</td>'+(tot[3]?'<td style="'+cs+'">'+byU[u][3]+'</td>':"")+(tot[4]?'<td style="'+cs+'">'+byU[u][4]+'</td>':"")+'<td style="'+cs+'">'+(byU[u][0]+byU[u][1]+byU[u][2]+byU[u][3]+byU[u][4])+'</td></tr>';
   });
-  h+='<tr><td style="'+cs+'"><b>'+L9("Paper total","Total de la copie")+'</b></td><td style="'+cs+'"><b>'+tot[0]+'</b></td><td style="'+cs+'"><b>'+tot[1]+'</b></td><td style="'+cs+'"><b>'+tot[2]+'</b></td><td style="'+cs+'"><b>'+grand+'</b></td></tr>';
+  h+='<tr><td style="'+cs+'"><b>'+L9("Paper total","Total de la copie")+'</b></td><td style="'+cs+'"><b>'+tot[0]+'</b></td><td style="'+cs+'"><b>'+tot[1]+'</b></td><td style="'+cs+'"><b>'+tot[2]+'</b></td>'+(tot[3]?'<td style="'+cs+'"><b>'+tot[3]+'</b></td>':"")+(tot[4]?'<td style="'+cs+'"><b>'+tot[4]+'</b></td>':"")+'<td style="'+cs+'"><b>'+grand+'</b></td></tr>';
   h+='</tbody></table>';
   var tgt=ex.levelsTgt;
   if(tgt){
     h+='<p style="font-size:.85rem;color:#555;">'+L9("Target mix: Level 1 ","Répartition visée : niveau 1 ")+tgt[0]+L9(", Level 2 ",", niveau 2 ")+tgt[1]+L9(", Level 3 ",", niveau 3 ")+tgt[2]+L9(". This paper: Level 1 ",". Cette copie : niveau 1 ")+tot[0]+L9(", Level 2 ",", niveau 2 ")+tot[1]+L9(", Level 3 ",", niveau 3 ")+tot[2]+'.</p>';
   }
   if(ex.crL3Win){
-    var l3cr=0;ex.crItems.forEach(function(it){if(it.q._entry.level===3)l3cr+=it.marks;});
+    var l3cr=0;ex.crItems.forEach(function(it){if(it.q._entry.level===3&&!extraKindOf(it.q._entry))l3cr+=it.marks;});
     h+='<p style="font-size:.85rem;color:#555;">'+L9("Section B Level 3: ","Section B, niveau 3 : ")+l3cr+L9(" marks (window "," points (fenêtre ")+ex.crL3Win[0]+' to '+ex.crL3Win[1]+').</p>';
   }
   var scopeInds={};
   var sUnits=(typeof examState!=="undefined"&&examState&&examState.s&&examState.s.units)?examState.s.units:units;
   var selInds=(typeof examState!=="undefined"&&examState&&examState.s&&examState.s.inds&&examState.s.inds.length)?examState.s.inds:null;
-  if(selInds)selInds.forEach(function(c){scopeInds[c]=1;});
-  else if(C.unitInd)sUnits.forEach(function(u){(C.unitInd[u]||[]).forEach(function(c){scopeInds[c]=1;});});
+  if(selInds)selInds.forEach(function(c){if(String(c).indexOf("PK")!==0)scopeInds[c]=1;});
+  else if(C.unitInd)sUnits.forEach(function(u){(C.unitInd[u]||[]).forEach(function(c){if(String(c).indexOf("PK")!==0)scopeInds[c]=1;});});
   var nScope=Object.keys(scopeInds).length;
   if(nScope){
     var nSeen=0;Object.keys(indsSeen).forEach(function(c){if(scopeInds[c])nSeen++;});

@@ -1014,3 +1014,35 @@ which gain the warning and their French; one CHANGELOG line).
   backup ground in short form); and any label list missing Check
   this bank, the README button, or the Return note, with Reconnect
   now the first door.
+
+## Prior knowledge and enrichment, one rule (Jason, Dec 10, 2026)
+
+"pk should never be forced in just to fill out the requested
+number of items, anywhere. Leave pk and enrichment in the banks,
+but they should not be selected by default, and not drawn upon
+unless selected by the teacher to include." Detection is by
+registration only (isPK: pkFlag or a PK-coded indicator;
+e.enrich), never by id. Automatic composition (composeExam,
+mapped tests, presets, custom, extendTestPaper steppers) excludes
+both universally; pkPracticeOnly keys in courses.js are inert and
+the dead includePK/pkChk switch is retired (tPkOn is a false stub,
+composeExam keeps an ignored argument so plan stays fourth).
+Review Rally automatic rooms exclude enrichment, readiness and
+placement test too, PK only on its default-off toggle. Where a
+switch selects extras (builder PK switch default off, enrichment
+option default off), splitSelectedExtras fixes each kind's
+proportional share before the course draw, inside the count,
+outside level mix and indicator floors, never expanded to
+backfill; local counts do the same for PK, enrichment there is
+picker-only. The picker sees both marked; Replace (random) and
+Add question are course-only; New numbers/Another version stay
+on the current question. Brightspace pools only variant the
+questions already on the paper. PKONLY and readiness stand.
+Token, registry, resume and set-code reopening are unfiltered, so
+legacy papers keep their questions; specifications give PK and
+enrichment their own columns and keep them out of level totals,
+the Level 3 window and indicators covered. play.html's ported
+drawSet was synced. Help drafts align at build time: any draft
+text implying PK can fill counts, local PK defaults, or specs
+without PK columns is stale. Gate:
+tests/check-pk-enrichment-rule.js.

@@ -735,6 +735,53 @@ function pkIncluded(){
   return (typeof hidCtl!=="undefined"&&hidCtl)?!!hidCtl.pkIn:false;
 }
 
+/* Prior knowledge and enrichment, one rule everywhere (Jason,
+   Dec 10, 2026): "pk should never be forced in just to fill out
+   the requested number of items, anywhere. Leave pk and
+   enrichment in the banks, but they should not be selected by
+   default, and not drawn upon unless selected by the teacher to
+   include." Detection is by registration only (isPK: pkFlag or
+   a PK-coded indicator; e.enrich), never by entry id, so a
+   PK-coded entry without -pk- in its id (Math 2201
+   u3-factor-difference) is still prior knowledge.
+   Automatic exams and test steppers take neither, ever; the
+   teacher picks such a question explicitly from the bank.
+   Where a switch does select them (the builder prior knowledge
+   switch, the enrichment option), splitSelectedExtras fixes
+   their share BEFORE the course draw: each selected kind gets
+   its proportional share of the count asked for (randomized
+   rounding, so the expectation is the pool share and seeded
+   draws stay seeded), inside that count but outside the level
+   mix and the indicator floors, because a prior-knowledge
+   level is provenance, not calibration (Jason, Dec 10, 2026),
+   and enrichment is beyond the named indicators. The share
+   never expands because the course pool is thin: a short pool
+   deals short, or repeats course generators where that surface
+   always did, and says so. The prerequisite check (PKONLY) is
+   the teacher explicitly choosing prior knowledge and stands
+   untouched, Level 3 guard included. A placement-test draw is
+   likewise its own explicit surface. */
+function extraKindOf(e){
+  if(!e)return null;
+  if(typeof isPK==="function"&&isPK(e))return "pk";
+  if(e.enrich)return "enrich";
+  return null;
+}
+function splitSelectedExtras(pool,n){
+  var course=[],cats={pk:[],enrich:[]};
+  (pool||[]).forEach(function(e){var k=extraKindOf(e);if(k)cats[k].push(e);else course.push(e);});
+  if(!pool||!pool.length||n<1||(!cats.pk.length&&!cats.enrich.length)||(typeof cptOnlyActive==="function"&&cptOnlyActive()))
+    return {course:(typeof cptOnlyActive==="function"&&cptOnlyActive())?(pool||[]).slice():course,chosen:[],total:(pool||[]).length};
+  var chosen=[],cap=course.length?Math.max(0,n-1):n;
+  ["pk","enrich"].forEach(function(k){
+    if(!cats[k].length||chosen.length>=cap)return;
+    var raw=n*cats[k].length/pool.length;
+    var slots=Math.floor(raw)+(Math.random()<(raw-Math.floor(raw))?1:0);
+    slots=Math.min(slots,cats[k].length,cap-chosen.length);
+    if(slots>0)chosen=chosen.concat(shuffle(cats[k]).slice(0,slots));
+  });
+  return {course:course,chosen:chosen,total:pool.length};
+}
 function cptOnlyActive(){
   if((typeof hidCtl!=="undefined"&&hidCtl)&&hidCtl.cptOnly)return true;
   var el=null;
@@ -900,6 +947,14 @@ function drawSet(units,inds,n,mix,orderMode,cap,pred,floorCodes){
   if(typeof pkIncluded==="function"&&!pkIncluded())pool=pool.filter(function(e){return !(typeof isPK==="function"&&isPK(e));});
   if(typeof cptOnlyActive==="function"&&cptOnlyActive())pool=pool.filter(function(e){return !!e.cpt;});
   if(!pool.length||n<1)return{items:[],short:0,pool:0,thin:false};
+  /* Switch-selected extras out first, share fixed (see
+     splitSelectedExtras): everything below, floors, bands,
+     backfill and reuse, runs on the course pool alone for the
+     remaining count, so prior knowledge and enrichment can
+     neither satisfy a band or floor nor be reached for when a
+     band is thin. */
+  var _splitX=splitSelectedExtras(pool,n),_extraChosen=_splitX.chosen,_poolTotal=_splitX.total,nAsked=n;
+  pool=_splitX.course;n=Math.max(0,n-_extraChosen.length);
   var targets=levelTargets(n,mix);var chosen=[],used={};
   /* At-least-once indicator floor (Ruling 12, November 21, 2026).
      Before the level bands fill the set, one slot is reserved
@@ -998,6 +1053,7 @@ function drawSet(units,inds,n,mix,orderMode,cap,pred,floorCodes){
     var minUse2=Math.min.apply(null,src.map(function(e){return ec2[e.id]||0;}));
     chosen.push(pick(src.filter(function(e){return (ec2[e.id]||0)===minUse2;})));missing--;short++;
   }
+  chosen=chosen.concat(_extraChosen);
   // generate the questions, with a dedupe guard: a reused entry is redrawn (bounded
   // retries) until its canonical question differs from every question already in the set
   var items=[],seenC={};
@@ -1015,7 +1071,7 @@ function drawSet(units,inds,n,mix,orderMode,cap,pred,floorCodes){
   items=rampSortItems(items,null);
   var dup=false,seen2={};
   items.forEach(function(q){var c=canonQ(q);if(seen2[c])dup=true;seen2[c]=1;});
-  return {items:items,reused:short,pool:pool.length,thin:(dup||items.length<n||short>0)};
+  return {items:items,reused:short,pool:_poolTotal,thin:(dup||items.length<nAsked||short>0)};
 }
 
 function probeType(e){if(_probeCache[e.id])return _probeCache[e.id];var t="mc",seen=null;for(var i=0;i<4;i++){try{var q=e.gen();if(q&&q.type){if(q.type==="mc"){seen="mc";break;}seen=seen||q.type;}}catch(err){}}if(seen)t=seen;_probeCache[e.id]=t;return t;}
@@ -1124,7 +1180,7 @@ function drawOnlineSet3(s,units,inds,cap){
   var fCodesS=floorCodesFor(uPoolS,units,inds);
   var partsS=[mcPredS,numBaseS,wrBaseS];
   var coveredS={};
-  function markCov(items){items.forEach(function(q){q._entry.indicators.forEach(function(c){coveredS[c]=1;});});}
+  function markCov(items){items.forEach(function(q){if(extraKindOf(q._entry))return;q._entry.indicators.forEach(function(c){coveredS[c]=1;});});}
   var mc=drawSet(units,inds,s.oMc,s.mix,s.order,cap,mcPredS,floorListFor(uPoolS,fCodesS,coveredS,mcPredS,partsS));
   markCov(mc.items);
   var usedMc={};mc.items.forEach(function(q){usedMc[q._entry.id]=1;});
@@ -1185,7 +1241,7 @@ function drawOnlineSet(s,units,inds,cap){
   var mcFloorS=shuffle(mcOnlyS).concat(shuffle(restS));
   var mc=drawSet(units,inds,s.oMc,s.mix,s.order,cap,mcPredS,mcFloorS);
   var usedMc={};mc.items.forEach(function(q){usedMc[q._entry.id]=1;});
-  var covMcS={};mc.items.forEach(function(q){q._entry.indicators.forEach(function(c){covMcS[c]=1;});});
+  var covMcS={};mc.items.forEach(function(q){if(extraKindOf(q._entry))return;q._entry.indicators.forEach(function(c){covMcS[c]=1;});});
   var fiFloorS=fCodesS.filter(function(c){return !covMcS[c];});
   var fi=drawSet(units,inds,s.oFi,s.mix,s.order,cap,function(e){return !usedMc[e.id]&&fiBaseS(e);},fiFloorS);
   function fixMc(q){var tries=0;while(q.type!=="mc"&&tries<40){var nq=q._entry.gen();nq._entry=q._entry;q=nq;tries++;}return q;}

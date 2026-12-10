@@ -33,6 +33,7 @@ var BANK = [];
 function E(id, unit, indicators, level, kind, gen) { BANK.push({ id, unit, indicators, level, kind, gen }); }
 var CR_MARKS = {};
 var _probeCache = {};
+var _probeSetCache = {};
 var hidCtl = { pkIn: false };
 
 function extractFn(src, name) {
@@ -45,12 +46,17 @@ function extractFn(src, name) {
   }
   throw new Error("unbalanced " + name);
 }
-for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "bimodalClass", "stripQ", "composeExam", "testMapList", "testPlanFor", "isPK", "drawSet", "drawOnlineSet", "drawSheetSet", "pkIncluded", "enrichIncluded"]) eval(extractFn(html, n));
+/* December 2, 2026: drawSet and the practice draws now end in the
+   ramp ordering (rampSortItems, grainIndexFor, spreadOrder, with
+   topicGrainList for the topic grain), so the extraction list
+   carries them too. */
+for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "probeTypeSet", "subsetSumMarks", "bimodalClass", "stripQ", "composeExam", "testMapList", "testPlanFor", "isPK", "drawSet", "drawOnlineSet", "drawSheetSet", "drawOnlineSet3", "drawSheetSet3", "floorListFor", "floorCodesFor", "pkIncluded", "enrichIncluded", "spreadOrder", "grainIndexFor", "rampSortItems", "topicGrainList", "topicMapOf", "topicInds", "extraKindOf", "splitSelectedExtras"]) eval(extractFn(html, n));
 
 function loadBank(cid) {
   window.__COURSE = COURSES[cid];
   BANK.length = 0;
   _probeCache = {};
+  _probeSetCache = {};
   eval(fs.readFileSync(ROOT + "/banks/" + cid + ".js", "utf8"));
   CR_MARKS = window.__BANK_CRMARKS || {};
   return BANK;
@@ -173,14 +179,15 @@ practiceCase("physics-3204", [3], COURSES["physics-3204"].unitInd[3], 20, 40, "p
   ok(pkIncluded() === true, "prior knowledge switch reads on");
   {
     const floored = flooredOf(practicePool([3], sel, scopeCap([3])), sel);
-    ok(floored.includes("PK.2"), "PK on: PK.2 has entries in the pool and is floored");
+    ok(floored.includes("PK.2"), "PK on: PK.2 has entries in the pool (Dec 10, 2026: included PK rides outside the floors, never floored itself)");
+    const courseFloored = floored.filter(c => c.indexOf("PK") !== 0);
     let coveredAll = 0;
     for (let d = 0; d < 40; d++) {
       const res = drawSet([3], sel, 10, C.defaultMix || [20, 60, 20], "rand", scopeCap([3]));
       const cov = coveredBy(res.items);
-      if (floored.every(c => cov.has(c))) coveredAll++;
+      if (courseFloored.every(c => cov.has(c))) coveredAll++;
     }
-    ok(coveredAll === 40, "PK on: every paper covers PK.2 and every floored indicator (" + coveredAll + "/40)");
+    ok(coveredAll === 40, "PK on: every paper covers every course floored indicator, PK outside the floors (" + coveredAll + "/40)");
   }
   setPK(false);
 }
@@ -191,7 +198,10 @@ practiceCase("physics-3204", [3], COURSES["physics-3204"].unitInd[3], 20, 40, "p
   loadBank(cid);
   const sel = C.unitInd[1].slice();
   const floored = flooredOf(practicePool([1], sel, undefined), sel);
-  const s = { oMc: 12, oFi: 8, mix: C.defaultMix || [20, 60, 20], order: "rand", bimodal: true };
+  /* December 2, 2026: this two-count fixture is the legacy shape an
+     old link restores, so it carries oFiLegacy exactly as applyURL
+     sets it, and the case keeps verifying the legacy draw's floor. */
+  const s = { oMc: 12, oFi: 8, oFiLegacy: true, mix: C.defaultMix || [20, 60, 20], order: "rand", bimodal: true };
   let coveredAll = 0, fullCount = 0;
   for (let d = 0; d < 30; d++) {
     const res = drawOnlineSet(s, [1], sel, undefined);
@@ -203,11 +213,30 @@ practiceCase("physics-3204", [3], COURSES["physics-3204"].unitInd[3], 20, 40, "p
   ok(fullCount === 30, "online split chem-2202 U1: both counts stand (" + fullCount + "/30)");
 }
 {
+  /* December 2, 2026: the three-count draw's floor coordination
+     (floorListFor) must hold the same union guarantee. */
+  const cid = "chem-2202", C = COURSES[cid];
+  loadBank(cid);
+  const sel = C.unitInd[1].slice();
+  const floored = flooredOf(practicePool([1], sel, undefined), sel);
+  const s = { oMc: 12, oNum: 5, oWr: 3, oFiLegacy: false, mix: C.defaultMix || [20, 60, 20], order: "rand", bimodal: true };
+  let coveredAll = 0, fullCount = 0;
+  for (let d = 0; d < 30; d++) {
+    const res = drawOnlineSet(s, [1], sel, undefined);
+    const cov = coveredBy(res.items);
+    if (floored.every(c => cov.has(c))) coveredAll++;
+    if (res.items.length === 20) fullCount++;
+  }
+  ok(coveredAll === 30, "online three-count chem-2202 U1: union coverage " + coveredAll + "/30");
+  ok(fullCount === 30, "online three-count chem-2202 U1: all three counts stand (" + fullCount + "/30)");
+}
+{
   const cid = "bio-3201", C = COURSES[cid];
   loadBank(cid);
   const sel = C.unitInd[1].slice(0, 6);
   const floored = flooredOf(practicePool([1], sel, undefined), sel);
-  const s = { units: [1], inds: sel, mcCount: 10, ncCount: 6, mix: C.defaultMix || [20, 60, 20], order: "rand", finalCap: false, midCap: false, bimodal: false };
+  /* December 2, 2026: legacy sheet shape, flagged as applyURL flags it. */
+  const s = { units: [1], inds: sel, mcCount: 10, ncCount: 6, sheetLegacy: true, mix: C.defaultMix || [20, 60, 20], order: "rand", finalCap: false, midCap: false, bimodal: false };
   let coveredAll = 0, fullCount = 0;
   for (let d = 0; d < 30; d++) {
     const res = drawSheetSet(s);
@@ -217,6 +246,24 @@ practiceCase("physics-3204", [3], COURSES["physics-3204"].unitInd[3], 20, 40, "p
   }
   ok(coveredAll === 30, "sheet split bio-3201 U1: union coverage " + coveredAll + "/30");
   ok(fullCount === 30, "sheet split bio-3201 U1: both counts stand (" + fullCount + "/30)");
+}
+{
+  /* December 2, 2026: the three-count sheet draw's floor. Scope is
+     chem-2202 U1, whose numeric and written pools are both deep. */
+  const cid = "chem-2202", C = COURSES[cid];
+  loadBank(cid);
+  const sel = C.unitInd[1].slice();
+  const floored = flooredOf(practicePool([1], sel, undefined), sel);
+  const s = { units: [1], inds: sel, mcCount: 10, ncNum: 4, ncWr: 2, ncCount: 6, sheetLegacy: false, mix: C.defaultMix || [20, 60, 20], order: "rand", finalCap: false, midCap: false, bimodal: true };
+  let coveredAll = 0, fullCount = 0;
+  for (let d = 0; d < 30; d++) {
+    const res = drawSheetSet(s);
+    const cov = coveredBy(res.items);
+    if (floored.every(c => cov.has(c))) coveredAll++;
+    if (res.items.length === 16) fullCount++;
+  }
+  ok(coveredAll === 30, "sheet three-count chem-2202 U1: union coverage " + coveredAll + "/30");
+  ok(fullCount === 30, "sheet three-count chem-2202 U1: all three counts stand (" + fullCount + "/30)");
 }
 
 /* ---------- mapped tests ---------- */

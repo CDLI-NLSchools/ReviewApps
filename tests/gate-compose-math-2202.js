@@ -70,7 +70,7 @@ function extractFn(src, name) {
   }
   throw new Error("unbalanced " + name);
 }
-for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "isPK", "bimodalClass", "stripQ", "composeExam", "examLive", "examShortNow"]) eval(extractFn(html, n));
+for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "isPK", "bimodalClass", "stripQ", "composeExam", "examLive", "examShortNow", "extraKindOf", "splitSelectedExtras"]) eval(extractFn(html, n));
 ok(typeof composeExam === "function", "built shell carries composeExam");
 
 /* Pool shapes the config implies. */

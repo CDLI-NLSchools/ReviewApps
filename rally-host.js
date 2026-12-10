@@ -47,13 +47,21 @@ function loadCourse(courseId) {
 }
 function isPK(e) {
   if (e.pkFlag) return true;
-  return (e.indicators || []).some(function (c) { return /^PK\./.test(c) || c === "PK"; });
+  return (e.indicators || []).some(function (c) { return c.indexOf("PK") === 0; });
 }
 function scopeEntries(units, levels, includePK) {
   return (BANK || []).filter(function (e) {
     if (units && units.indexOf(e.unit) < 0) return false;
-    if (levels && levels.indexOf(e.level) < 0) return false;
+    /* Jason, Dec 10, 2026: prior knowledge and enrichment are
+       never drawn by default or to fill a count. Enrichment,
+       readiness and placement-test entries stay out of automatic
+       Rally rooms entirely (a teacher-built set code still plays
+       exactly as built); prior knowledge enters only on the
+       default-off toggle, and its provenance level does not
+       answer the level filter. */
+    if (e.enrich || e.ready || e.cpt) return false;
     if (!includePK && isPK(e)) return false;
+    if (levels && levels.indexOf(e.level) < 0 && !isPK(e)) return false;
     return true;
   });
 }

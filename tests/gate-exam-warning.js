@@ -84,7 +84,7 @@ function extractFn(src, name) {
   }
   throw new Error("unbalanced " + name);
 }
-const FN_NAMES = ["isPK", "poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "bimodalClass", "stripQ", "composeExam", "examLive", "examShortNow"];
+const FN_NAMES = ["isPK", "poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "bimodalClass", "stripQ", "composeExam", "examLive", "examShortNow", "extraKindOf", "splitSelectedExtras"];
 const fnSrc = FN_NAMES.map(n => extractFn(html, n)).filter(Boolean).join("\n");
 
 function loadCourse(id) {

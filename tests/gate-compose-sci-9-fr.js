@@ -35,7 +35,7 @@ function extractFn(src, name) {
   }
   throw new Error("unbalanced " + name);
 }
-for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "composeExam", "drawSet"]) eval(extractFn(html, n));
+for (const n of ["poolFor", "scopeCap", "levelTargets", "canonQ", "probeType", "subsetSumMarks", "bimodalClass", "stripQ", "composeExam", "drawSet", "isPK", "extraKindOf", "splitSelectedExtras"]) eval(extractFn(html, n));
 
 function runUnit(unit, designCR, designInd) {
   let good = 0, firstBad = null;

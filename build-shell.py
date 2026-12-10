@@ -6719,6 +6719,78 @@ rep('    wordName=single?(window.__COURSE?window.__COURSE.shortName:"Course")+L9
 rep('  wordName=single?(window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Practice Test.docx"," - Test de pratique.docx"):(window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Practice Exam.docx"," - Examen de pratique.docx");',
     '  wordName=window.__LOCAL_COURSE?((window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Assessment.docx"," - Évaluation.docx")):(single?(window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Practice Test.docx"," - Test de pratique.docx"):(window.__COURSE?window.__COURSE.shortName:"Course")+L9(" Practice Exam.docx"," - Examen de pratique.docx"));', count=1)  # local exam Word name on this route too (the set file name usually overwrites it; the fallback should not say practice)
 
+
+# ---------- prior knowledge and enrichment, one rule (Jason, Dec 10, 2026) ----------
+# "pk should never be forced in just to fill out the requested
+# number of items, anywhere. Leave pk and enrichment in the
+# banks, but they should not be selected by default, and not
+# drawn upon unless selected by the teacher to include."
+# composeExam (snippets/composeexam-generic.js.txt) excludes PK
+# universally and enrichment as before, retiring the per-course
+# pkPracticeOnly fence (the courses.js keys are inert now) and
+# the dead includePK switch; extendTestPaper steppers match.
+# drawSet and the local counts dealer give switch-selected
+# extras a share fixed before the course draw
+# (splitSelectedExtras), inside the count, outside the level
+# mix and indicator floors, never expanded to backfill.
+# The picker sees both, marked, because picking is explicit;
+# Replace (random) and Add question run on the course pool
+# alone. Specifications carry PK and enrichment in their own
+# columns. PKONLY, readiness, token/registry/resume reopening
+# are untouched: a set already containing either opens exactly.
+rep('function cptOnlyActive(){',
+    '/* Prior knowledge and enrichment, one rule everywhere (Jason,\n   Dec 10, 2026): "pk should never be forced in just to fill out\n   the requested number of items, anywhere. Leave pk and\n   enrichment in the banks, but they should not be selected by\n   default, and not drawn upon unless selected by the teacher to\n   include." Detection is by registration only (isPK: pkFlag or\n   a PK-coded indicator; e.enrich), never by entry id, so a\n   PK-coded entry without -pk- in its id (Math 2201\n   u3-factor-difference) is still prior knowledge.\n   Automatic exams and test steppers take neither, ever; the\n   teacher picks such a question explicitly from the bank.\n   Where a switch does select them (the builder prior knowledge\n   switch, the enrichment option), splitSelectedExtras fixes\n   their share BEFORE the course draw: each selected kind gets\n   its proportional share of the count asked for (randomized\n   rounding, so the expectation is the pool share and seeded\n   draws stay seeded), inside that count but outside the level\n   mix and the indicator floors, because a prior-knowledge\n   level is provenance, not calibration (Jason, Dec 10, 2026),\n   and enrichment is beyond the named indicators. The share\n   never expands because the course pool is thin: a short pool\n   deals short, or repeats course generators where that surface\n   always did, and says so. The prerequisite check (PKONLY) is\n   the teacher explicitly choosing prior knowledge and stands\n   untouched, Level 3 guard included. A placement-test draw is\n   likewise its own explicit surface. */\nfunction extraKindOf(e){\n  if(!e)return null;\n  if(typeof isPK==="function"&&isPK(e))return "pk";\n  if(e.enrich)return "enrich";\n  return null;\n}\nfunction splitSelectedExtras(pool,n){\n  var course=[],cats={pk:[],enrich:[]};\n  (pool||[]).forEach(function(e){var k=extraKindOf(e);if(k)cats[k].push(e);else course.push(e);});\n  if(!pool||!pool.length||n<1||(!cats.pk.length&&!cats.enrich.length)||(typeof cptOnlyActive==="function"&&cptOnlyActive()))\n    return {course:(typeof cptOnlyActive==="function"&&cptOnlyActive())?(pool||[]).slice():course,chosen:[],total:(pool||[]).length};\n  var chosen=[],cap=course.length?Math.max(0,n-1):n;\n  ["pk","enrich"].forEach(function(k){\n    if(!cats[k].length||chosen.length>=cap)return;\n    var raw=n*cats[k].length/pool.length;\n    var slots=Math.floor(raw)+(Math.random()<(raw-Math.floor(raw))?1:0);\n    slots=Math.min(slots,cats[k].length,cap-chosen.length);\n    if(slots>0)chosen=chosen.concat(shuffle(cats[k]).slice(0,slots));\n  });\n  return {course:course,chosen:chosen,total:pool.length};\n}\nfunction cptOnlyActive(){', count=1)
+rep('  var pool=poolFor(units,inds,cap,pred);\n  if(typeof pkIncluded==="function"&&!pkIncluded())pool=pool.filter(function(e){return !(typeof isPK==="function"&&isPK(e));});\n  if(typeof cptOnlyActive==="function"&&cptOnlyActive())pool=pool.filter(function(e){return !!e.cpt;});\n  if(!pool.length||n<1)return{items:[],short:0,pool:0,thin:false};\n  var targets=levelTargets(n,mix);var chosen=[],used={};',
+    '  var pool=poolFor(units,inds,cap,pred);\n  if(typeof pkIncluded==="function"&&!pkIncluded())pool=pool.filter(function(e){return !(typeof isPK==="function"&&isPK(e));});\n  if(typeof cptOnlyActive==="function"&&cptOnlyActive())pool=pool.filter(function(e){return !!e.cpt;});\n  if(!pool.length||n<1)return{items:[],short:0,pool:0,thin:false};\n  /* Switch-selected extras out first, share fixed (see\n     splitSelectedExtras): everything below, floors, bands,\n     backfill and reuse, runs on the course pool alone for the\n     remaining count, so prior knowledge and enrichment can\n     neither satisfy a band or floor nor be reached for when a\n     band is thin. */\n  var _splitX=splitSelectedExtras(pool,n),_extraChosen=_splitX.chosen,_poolTotal=_splitX.total,nAsked=n;\n  pool=_splitX.course;n=Math.max(0,n-_extraChosen.length);\n  var targets=levelTargets(n,mix);var chosen=[],used={};', count=1)
+rep('  // generate the questions, with a dedupe guard: a reused entry is redrawn (bounded',
+    '  chosen=chosen.concat(_extraChosen);\n  // generate the questions, with a dedupe guard: a reused entry is redrawn (bounded', count=1)
+rep('return {items:items,reused:short,pool:pool.length,thin:(dup||items.length<n||short>0)};',
+    'return {items:items,reused:short,pool:_poolTotal,thin:(dup||items.length<nAsked||short>0)};', count=1)
+rep('var covMcS={};mc.items.forEach(function(q){q._entry.indicators',
+    'var covMcS={};mc.items.forEach(function(q){if(extraKindOf(q._entry))return;q._entry.indicators', count=1)
+rep('var covMcH={};mc.items.forEach(function(q){q._entry.indicators',
+    'var covMcH={};mc.items.forEach(function(q){if(extraKindOf(q._entry))return;q._entry.indicators', count=1)
+rep('function tPkOn(){var el=$("pkChk");return el?!!el.checked:!!hidCtl.pk;}',
+    'function tPkOn(){return false;} /* Retired Dec 10, 2026: the exam PK checkbox never existed, and automatic composition now excludes prior knowledge universally; the builder switch (pkIncluded) and pick from bank are the explicit routes. Kept as a false stub so scope records and old callers stay shaped the same. */', count=1)
+rep('if(T.view==="exam"){p=poolFor(T.scope.units,T.scope.inds,T.scope.examCap,function(e){return T.scope.includePK||!isPK(e);});',
+    'if(T.view==="exam"){p=poolFor(T.scope.units,T.scope.inds,T.scope.examCap);', count=1)
+rep('function tCrPool(){\n  if(window.__LOCAL_COURSE)return tScopePool().filter(function(e){return tLocalNonMcCapable(e);});\n  return tScopePool().filter(function(e){return typeof CR_MARKS!=="undefined"&&CR_MARKS[e.id]!==undefined&&CR_MARKS[e.id]>=2&&e.level>=2;});\n}',
+    'function tCrPool(){\n  if(window.__LOCAL_COURSE)return tScopePool().filter(function(e){return tLocalNonMcCapable(e);});\n  return tScopePool().filter(function(e){return typeof CR_MARKS!=="undefined"&&CR_MARKS[e.id]!==undefined&&CR_MARKS[e.id]>=2&&e.level>=2;});\n}\n/* The picker is deliberate and sees prior knowledge and\n   enrichment, marked; every automatic editor draw (Replace\n   (random), Add question) runs on the course pool alone, so a\n   random replacement can never smuggle either in (Jason,\n   Dec 10, 2026). New numbers and Another version stay on the\n   question already there, whatever it is. */\nfunction tAutoPool(){return tScopePool().filter(function(e){return !extraKindOf(e);});}\nfunction tCrAutoPool(){return tCrPool().filter(function(e){return !extraKindOf(e);});}', count=1)
+rep('var cands=tSwapCands(e,q.type,tScopePool());',
+    'var cands=tSwapCands(e,q.type,tAutoPool());', count=1)
+rep('var pool=tScopePool(),inSet={};',
+    'var pool=tAutoPool(),inSet={};', count=1)
+rep('var cands=section==="sr"?tScopePool().filter(function(e){return e.id!==it.q._entry.id&&tCanMake(e,"mc");}):tCrPool().filter(function(e){return e.id!==it.q._entry.id;});',
+    'var cands=section==="sr"?tAutoPool().filter(function(e){return e.id!==it.q._entry.id&&tCanMake(e,"mc");}):tCrAutoPool().filter(function(e){return e.id!==it.q._entry.id;});', count=1)
+rep('var pool2=section==="sr"?tScopePool().filter(function(e){return tCanMake(e,"mc");}):tCrPool();',
+    'var pool2=section==="sr"?tAutoPool().filter(function(e){return tCanMake(e,"mc");}):tCrAutoPool();', count=1)
+rep('var cands=tSwapCands(q._entry,q.type,tScopePool());',
+    'var cands=tSwapCands(q._entry,q.type,tAutoPool());', count=1)
+rep('  var mc=items.length?(items[items.length-1].type==="mc"):true;\n  var pool=tScopePool().filter(function(e){return (probeType(e)==="mc")===mc;});',
+    '  var mc=items.length?(items[items.length-1].type==="mc"):true;\n  var pool=(fromBank?tScopePool():tAutoPool()).filter(function(e){return (probeType(e)==="mc")===mc;});', count=1)
+rep('+(e.enrich?" \\u00B7 Enrichment":"")+(e.cpt?" \\u00B7 Placement test":"")',
+    '+(e.enrich?" \\u00B7 Enrichment":"")+((typeof isPK==="function"&&isPK(e))?" \\u00B7 "+L9("Prior knowledge","Connaissances préalables"):"")+(e.cpt?" \\u00B7 Placement test":"")', count=1)
+rep('if(C.pkPracticeOnly&&!tPkOn())pool=pool.filter(function(e){return !isPK(e);});',
+    'pool=pool.filter(function(e){return !isPK(e);}); /* steppers are automatic: no PK to fill a count (Jason, Dec 10, 2026) */', count=1)
+rep('  function addU(u){if(!byU[u]){byU[u]=[0,0,0];units.push(u);}}\n  var indsSeen={};\n  ex.srItems.forEach(function(it){var e=it.q._entry;addU(e.unit);byU[e.unit][e.level-1]+=1;(e.indicators||[]).forEach(function(c){indsSeen[c]=1;});});\n  ex.crItems.forEach(function(it){var e=it.q._entry;addU(e.unit);byU[e.unit][e.level-1]+=it.marks;(e.indicators||[]).forEach(function(c){indsSeen[c]=1;});});',
+    '  function addU(u){if(!byU[u]){byU[u]=[0,0,0,0,0];units.push(u);}}\n  var indsSeen={};\n  /* Honest specifications (Jason, Dec 10, 2026): prior knowledge\n     and enrichment a paper carries (picked explicitly, or a\n     legacy paper reopened exactly) sit in their own columns,\n     never inside the level totals, the Level 3 window or the\n     indicators covered. A PK level is provenance, not course\n     calibration. */\n  function addItem(it,marks){var e=it.q._entry;addU(e.unit);var k=extraKindOf(e);\n    if(k==="pk")byU[e.unit][3]+=marks;else if(k==="enrich")byU[e.unit][4]+=marks;\n    else{byU[e.unit][e.level-1]+=marks;(e.indicators||[]).forEach(function(c){indsSeen[c]=1;});}}\n  ex.srItems.forEach(function(it){addItem(it,1);});\n  ex.crItems.forEach(function(it){addItem(it,it.marks);});', count=1)
+rep('  var tot=[0,0,0];\n  units.forEach(function(u){for(var i=0;i<3;i++)tot[i]+=byU[u][i];});\n  var grand=tot[0]+tot[1]+tot[2];',
+    '  var tot=[0,0,0,0,0];\n  units.forEach(function(u){for(var i=0;i<5;i++)tot[i]+=byU[u][i];});\n  var grand=tot[0]+tot[1]+tot[2]+tot[3]+tot[4];', count=1)
+rep('+L9("Level 3","Niveau 3")+\'</th><th style="\'+cs+\'">\'+L9("Total","Total")+\'</th></tr></thead><tbody>\';',
+    '+L9("Level 3","Niveau 3")+\'</th>\'+(tot[3]?\'<th style="\'+cs+\'">\'+L9("Prior knowledge","Connaissances préalables")+\'</th>\':"")+(tot[4]?\'<th style="\'+cs+\'">\'+L9("Enrichment","Enrichissement")+\'</th>\':"")+\'<th style="\'+cs+\'">\'+L9("Total","Total")+\'</th></tr></thead><tbody>\';', count=1)
+rep('+byU[u][2]+\'</td><td style="\'+cs+\'">\'+(byU[u][0]+byU[u][1]+byU[u][2])+\'</td></tr>\';',
+    '+byU[u][2]+\'</td>\'+(tot[3]?\'<td style="\'+cs+\'">\'+byU[u][3]+\'</td>\':"")+(tot[4]?\'<td style="\'+cs+\'">\'+byU[u][4]+\'</td>\':"")+\'<td style="\'+cs+\'">\'+(byU[u][0]+byU[u][1]+byU[u][2]+byU[u][3]+byU[u][4])+\'</td></tr>\';', count=1)
+rep('+tot[2]+\'</b></td><td style="\'+cs+\'"><b>\'+grand+\'</b></td></tr>\';',
+    '+tot[2]+\'</b></td>\'+(tot[3]?\'<td style="\'+cs+\'"><b>\'+tot[3]+\'</b></td>\':"")+(tot[4]?\'<td style="\'+cs+\'"><b>\'+tot[4]+\'</b></td>\':"")+\'<td style="\'+cs+\'"><b>\'+grand+\'</b></td></tr>\';', count=1)
+rep('var l3cr=0;ex.crItems.forEach(function(it){if(it.q._entry.level===3)l3cr+=it.marks;});',
+    'var l3cr=0;ex.crItems.forEach(function(it){if(it.q._entry.level===3&&!extraKindOf(it.q._entry))l3cr+=it.marks;});', count=1)
+rep('function tAutoPool(){return tScopePool().filter(function(e){return !extraKindOf(e);});}',
+    'function tAutoPool(){if(typeof pkOnlyActive==="function"&&pkOnlyActive())return tScopePool().filter(function(e){return isPK(e);});return tScopePool().filter(function(e){return !extraKindOf(e);});} /* a prerequisite check stays inside prior knowledge when replaced */', count=1)
+rep('ex.crItems.forEach(function(it){cr+=it.marks;if(it.q._entry.level===3)l3+=it.marks;});',
+    'ex.crItems.forEach(function(it){cr+=it.marks;if(it.q._entry.level===3&&!extraKindOf(it.q._entry))l3+=it.marks;});', count=1)  # footer Level 3 agrees with specs: course entries only
+rep('  if(selInds)selInds.forEach(function(c){scopeInds[c]=1;});\n  else if(C.unitInd)sUnits.forEach(function(u){(C.unitInd[u]||[]).forEach(function(c){scopeInds[c]=1;});});',
+    '  if(selInds)selInds.forEach(function(c){if(String(c).indexOf("PK")!==0)scopeInds[c]=1;});\n  else if(C.unitInd)sUnits.forEach(function(u){(C.unitInd[u]||[]).forEach(function(c){if(String(c).indexOf("PK")!==0)scopeInds[c]=1;});});', count=1)  # PK-coded codes never in coverage denominator
+
 # ---------- em dash sweep (Jason's global rule: no em dashes anywhere) ----------
 # The chassis carries six UI strings with a \u2014 escape; convert them in the
 # built shell so the unified app ships clean. Label separators become colons,

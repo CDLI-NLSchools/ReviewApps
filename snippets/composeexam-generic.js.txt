@@ -1,4 +1,99 @@
-function composeExam(units,inds,includePK,plan){
+function bimodalClass(e){
+  /* Bimodal registration (Spec-Bimodal-Questions-2026-11-19.md):
+     the bank module's BIMODAL manifest maps an entry id to its
+     checkability class, "a" (online-checkable stripped answers)
+     or "b" (print/self-check). Anything else is not bimodal. */
+  if(!e||!e.id)return null;
+  var B=(typeof BIMODAL!=="undefined"&&BIMODAL)||(typeof window!=="undefined"&&window.__BANK_BIMODAL)||{};
+  var c=B[e.id];
+  return (c==="a"||c==="b")?c:null;
+}
+function stripQ(q){
+  /* The stripped form of a bimodal entry's multiple-choice draw:
+     same stem, figure and worked solution, options removed, the
+     answer carried as the correct option's content. Class (a)
+     deals as a numeric question when the answer parses as a pure
+     number (tolerance 0 for integers, 1 percent otherwise) and
+     otherwise as a short text question checked against accepted
+     forms of the answer; class (b) deals as a text question in
+     the prose self-check flow. Non-multiple-choice questions and
+     questions whose entry is not bimodal pass through unchanged. */
+  function plainT(s){
+    return String(s==null?"":s).replace(/<[^>]*>/g," ").replace(/&nbsp;/g," ").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&amp;/g,"&").replace(/\s+/g," ").trim();
+  }
+  function detexT(s){
+    var t=String(s==null?"":s);
+    t=t.replace(/\\\(|\\\)|\\\[|\\\]/g," ").replace(/\$+/g," ");
+    t=t.replace(/\\sqrt\{((?:[^{}]|\{[^{}]*\})*)\}/g,"sqrt($1)");
+    t=t.replace(/\\d?frac\{((?:[^{}]|\{[^{}]*\})*)\}\{((?:[^{}]|\{[^{}]*\})*)\}/g,"$1/$2");
+    t=t.replace(/\\infty/g,"infinity");
+    t=t.replace(/\\pi/g,"pi").replace(/\\theta/g,"theta").replace(/\\alpha/g,"alpha").replace(/\\beta/g,"beta").replace(/\\gamma/g,"gamma").replace(/\\Delta/g,"Delta").replace(/\\delta/g,"delta");
+    t=t.replace(/\\pm/g,"±").replace(/\\times/g,"×").replace(/\\leq/g,"<=").replace(/\\geq/g,">=").replace(/\\neq/g,"≠");
+    t=t.replace(/\\(?:text|mathrm|mathbf|mathit|operatorname)\{([^{}]*)\}/g,"$1");
+    t=t.replace(/\\%/g,"%").replace(/\\,/g,"");
+    t=t.replace(/\\[a-zA-Z]+/g," ").replace(/[{}]/g," ").replace(/\\/g," ");
+    return plainT(t);
+  }
+  if(!q||q.type!=="mc"||!q._entry)return q;
+  var cls=bimodalClass(q._entry);
+  if(!cls)return q;
+  var rawOpt=String(q.options[q.correct]);
+  var out={};
+  for(var k in q){if(k!=="options"&&k!=="correct"&&k!=="fb")out[k]=q[k];}
+  out.stripped=true;
+  out.answerText=rawOpt;
+  var dt=detexT(rawOpt);
+  if(cls==="a"){
+    var numT=dt.replace(/[$,%°]/g,"").replace(/,/g,"").trim();
+    if(/^[-+]?(\d+\.?\d*|\.\d+)$/.test(numT)){
+      var v=parseFloat(numT);
+      out.type="num";out.answer=v;
+      out.tol=(v===Math.round(v))?0:Math.max(Math.abs(v)*0.01,1e-9);
+      delete out.answers;
+      return out;
+    }
+    var vars={},addV=function(s){s=String(s||"").toLowerCase().replace(/\s+/g," ").trim();if(s)vars[s]=1;};
+    addV(dt);addV(plainT(rawOpt));
+    var xm=dt.match(/^x\s*=\s*(.+)$/);if(xm)addV(xm[1]);
+    Object.keys(vars).slice().forEach(function(s){
+      if(s.indexOf("infinity")>=0)addV(s.replace(/infinity/g,"inf"));
+      addV(s.replace(/±/g,"+/-"));addV(s.replace(/×/g,"x"));addV(s.replace(/≠/g,"!="));addV(s.replace(/\bpi\b/g,"π"));
+    });
+    /* Wording variants, November 24, 2026 (Jason's ruling on the Report a Problem
+       items bio-u1-52-q01 and es-u3-32-q03): the same phrase with or without a
+       leading article, and with the final word's trailing s on or off, is the
+       same answer. Mechanical variants only, like the symbol swaps above. */
+    Object.keys(vars).slice().forEach(function(s){
+      var na=s.replace(/^(a|an|the)\s+/,"");if(na!==s)addV(na);
+      var w=s.split(" "),last=w[w.length-1];
+      if(/^[a-z]{3,}$/.test(last)){
+        if(/s$/.test(last)&&!/ss$/.test(last)){var v1=w.slice();v1[v1.length-1]=last.slice(0,-1);addV(v1.join(" "));}
+        else if(!/s$/.test(last)){var v2=w.slice();v2[v2.length-1]=last+"s";addV(v2.join(" "));}
+      }
+    });
+    /* Count variants, November 24, 2026 (Jason's ruling on Math 2201
+       u3-vertex-intercepts): when the stem asks "how many" and the key is a
+       counting phrase ("Two x-intercepts", "One x-intercept",
+       "No x-intercepts"), the bare count is the same answer in any of its
+       forms: the digit, the number word, and for a zero count also "none".
+       Mechanical variants only, like the passes above; the "of" guard keeps
+       keys like "One of the factors" out. */
+    var cm=dt.toLowerCase().match(/^(no|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d+)\s+(\S+)/);
+    if(cm&&cm[2]!=="of"&&/how many/i.test(q.prompt||"")){
+      var cwords=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"];
+      var cn=cm[1]==="no"?0:(/^\d+$/.test(cm[1])?parseInt(cm[1],10):cwords.indexOf(cm[1]));
+      if(cn>=0){addV(String(cn));if(cn<cwords.length)addV(cwords[cn]);if(cn===0)addV("none");}
+    }
+    out.type="text";out.answers=Object.keys(vars);
+    if(!out.answers.length){out.answers=[dt.toLowerCase()];out.selfCheck=true;}
+    return out;
+  }
+  out.type="text";
+  out.answers=[dt.toLowerCase()];
+  out.selfCheck=true;
+  return out;
+}
+function composeExam(units,inds,_retiredIncludePK,plan){
   /* Blueprint-driven exam composer for the unified shell. The plan comes
      from the active course configuration:
        - a single unit composes the unit test (config unitTest: SR count
@@ -164,6 +259,25 @@ function composeExam(units,inds,includePK,plan){
          same rule within its own draw: its Section A prefers
          undealt entries, and its Section B selection prefers
          entries Section A has not dealt.
+       - Bimodal entries (Nov 19, 2026; Spec-Bimodal-Questions-
+         2026-11-19.md): an entry registered in the bank's
+         BIMODAL manifest generates multiple-choice questions
+         whose choices can be stripped to a genuine constructed
+         response. The global BIMODAL_OFF carries the teacher's
+         dual-form toggle (set by startExam from the set's
+         settings; undefined or false means choices on). Outside
+         test scope: choices on, bimodal entries deal in
+         selected response only and are filtered out of the CR
+         pool; choices off, they deal in constructed response
+         only, stripped by stripQ at the draw. In test scope
+         (a plan is present, or the composition is a single-unit
+         test, whose paper is a unit test under the same rule)
+         the blueprint governs: bimodal
+         entries stay available to the CR pool in stripped form
+         regardless of the toggle, and the disjoint machinery
+         above keeps one entry to one section per paper. The
+         fixed-shape sibling branch always strips a bimodal
+         entry it deals into Section B.
      Constructed response is drawn only from Level 2 and Level 3 entries
      carrying CR_MARKS of 2 or more. Composition retries internally with
      fresh random subsets; when no exact composition is found the best
@@ -171,12 +285,25 @@ function composeExam(units,inds,includePK,plan){
      current apps use. */
   var C=window.__COURSE||{};
   var single=units.length===1;
+  /* Test scope for the bimodal rule: a mapped test (plan) or a
+     single-unit composition, which is a unit test paper. */
+  var testScope=!!plan||single;
   var key=units.slice().sort(function(a,b){return a-b;}).join();
   var scope=null;
   if(!single&&C.exam){Object.keys(C.exam).forEach(function(nm){var sc=C.exam[nm];if(sc&&sc.units&&sc.units.slice().sort(function(a,b){return a-b;}).join()===key)scope=sc;});}
   var capX=scopeCap(units);
   var pool=poolFor(units,inds,capX);
-  if(C.pkPracticeOnly&&!includePK)pool=pool.filter(function(e){return !isPK(e);});
+  /* Jason, Dec 10, 2026: prior knowledge is never forced in to
+     fill a requested count, anywhere. Automatic composition
+     therefore excludes PK universally (the per-course
+     pkPracticeOnly fence and the dead includePK switch are
+     retired; the argument above is kept only so callers' plan
+     stays the fourth argument, and is ignored). A teacher who
+     wants a PK question on a paper picks it explicitly from
+     the bank, exactly as with enrichment below. Detection is
+     by registration (isPK: pkFlag or a PK-coded indicator),
+     never by entry id. */
+  pool=pool.filter(function(e){return !isPK(e);});
   pool=pool.filter(function(e){return !e.enrich;});
   pool=pool.filter(function(e){return !e.noCompose;});
   if(plan&&plan.topics){
@@ -239,13 +366,16 @@ function composeExam(units,inds,includePK,plan){
     for(var iA=0;iA<crPoolA.length;iA++)for(var jA=iA+1;jA<crPoolA.length;jA++){if(crPoolA[iA].marks+crPoolA[jA].marks===targetP)pairsA.push([crPoolA[iA],crPoolA[jA]]);}
     pairsA=shuffle(pairsA);
     var withL3A=pairsA.filter(function(p){return p[0].e.level===3||p[1].e.level===3;});
-    /* Per-entry limit across sections (Nov 19, 2026): a pair
-       whose entries Section A already dealt is taken only when
-       no fresh pair (or no fresh Level 3 pair) exists. */
+    /* Per-entry exclusion across sections (Nov 19, 2026;
+       made hard Nov 20, 2026): the pair may only contain
+       entries Section A has not dealt, with Level 3 pairs
+       preferred inside that disjoint set. When no disjoint
+       pair exists the paper is flagged short below rather
+       than dealing one entry into both sections. */
     var freshPairA=function(p){return !dealtA[p[0].e.id]&&!dealtA[p[1].e.id];};
     var freshL3A=withL3A.filter(freshPairA);
     var freshPairsA=pairsA.filter(freshPairA);
-    chosenA=freshL3A.length?freshL3A[0]:(withL3A.length?withL3A[0]:(freshPairsA.length?freshPairsA[0]:(pairsA.length?pairsA[0]:null)));
+    chosenA=freshL3A.length?freshL3A[0]:(freshPairsA.length?freshPairsA[0]:null);
     } else if(ut.sextetCr){
       /* Math 1202's Section B, from its standalone composer
          (TEST_CR_COUNT 6, TEST_CR_TARGET 15): three 2-mark and
@@ -258,19 +388,19 @@ function composeExam(units,inds,includePK,plan){
       var threesS=crPoolS.filter(function(x){return x.marks===3;});
       crWantA=6;crTargetA=ut.cr;
       if(twosS.length>=3&&threesS.length>=3){
-        var l3SelS=null;
         for(var atS=0;atS<500&&!chosenA;atS++){
           var selS=shuffle(twosS.slice()).slice(0,3).concat(shuffle(threesS.slice()).slice(0,3));
-          if(selS.some(function(x){return x.e.level===3;})){
-            if(!l3SelS)l3SelS=selS;
-            /* Per-entry limit across sections (Nov 19, 2026):
-               prefer a Level 3 sextet whose entries Section A
-               has not dealt; the first Level 3 sextet found is
-               the fallback, exactly as before. */
-            if(selS.every(function(x){return !dealtA[x.e.id];}))chosenA=selS;
-          }
+          /* Per-entry exclusion across sections (Nov 19, 2026;
+             made hard Nov 20, 2026): only a sextet whose entries
+             Section A has not dealt can be chosen, with the
+             Level 3 preference kept inside that disjoint set. */
+          if(selS.some(function(x){return x.e.level===3;})&&selS.every(function(x){return !dealtA[x.e.id];}))chosenA=selS;
         }
-        if(!chosenA)chosenA=l3SelS||shuffle(twosS.slice()).slice(0,3).concat(shuffle(threesS.slice()).slice(0,3));
+        if(!chosenA){
+          var twosFS=twosS.filter(function(x){return !dealtA[x.e.id];});
+          var threesFS=threesS.filter(function(x){return !dealtA[x.e.id];});
+          if(twosFS.length>=3&&threesFS.length>=3)chosenA=shuffle(twosFS.slice()).slice(0,3).concat(shuffle(threesFS.slice()).slice(0,3));
+        }
       }
     } else {
       /* Math 2202's Section B, from its standalone composer
@@ -284,19 +414,19 @@ function composeExam(units,inds,includePK,plan){
       var threesT=crPoolT.filter(function(x){return x.marks===3;});
       crWantA=3;crTargetA=ut.cr;
       if(twosT.length>=1&&threesT.length>=2){
-        var l3SelT=null;
         for(var atT=0;atT<500&&!chosenA;atT++){
           var selT=shuffle(twosT.slice()).slice(0,1).concat(shuffle(threesT.slice()).slice(0,2));
-          if(selT.some(function(x){return x.e.level===3;})){
-            if(!l3SelT)l3SelT=selT;
-            /* Per-entry limit across sections (Nov 19, 2026):
-               prefer a Level 3 trio whose entries Section A
-               has not dealt; the first Level 3 trio found is
-               the fallback, exactly as before. */
-            if(selT.every(function(x){return !dealtA[x.e.id];}))chosenA=selT;
-          }
+          /* Per-entry exclusion across sections (Nov 19, 2026;
+             made hard Nov 20, 2026): only a trio whose entries
+             Section A has not dealt can be chosen, with the
+             Level 3 preference kept inside that disjoint set. */
+          if(selT.some(function(x){return x.e.level===3;})&&selT.every(function(x){return !dealtA[x.e.id];}))chosenA=selT;
         }
-        if(!chosenA)chosenA=l3SelT||shuffle(twosT.slice()).slice(0,1).concat(shuffle(threesT.slice()).slice(0,2));
+        if(!chosenA){
+          var twosFT=twosT.filter(function(x){return !dealtA[x.e.id];});
+          var threesFT=threesT.filter(function(x){return !dealtA[x.e.id];});
+          if(twosFT.length>=1&&threesFT.length>=2)chosenA=shuffle(twosFT.slice()).slice(0,1).concat(shuffle(threesFT.slice()).slice(0,2));
+        }
       }
     }
     var crA=[],crMarksA=0,l3A=0,shortA=missA>0;
@@ -304,14 +434,14 @@ function composeExam(units,inds,includePK,plan){
       var seenCA={};srA.forEach(function(it){seenCA[canonQ(it.q)]=1;});
       chosenA.forEach(function(x){
         var q=null,c=null,tries=0;
-        do{q=genFromA(x.e);c=canonQ(q);tries++;}while(seenCA[c]&&tries<25);
+        do{q=genFromA(x.e);if(bimodalClass(x.e))q=stripQ(q);c=canonQ(q);tries++;}while(seenCA[c]&&tries<25);
         if(seenCA[c]){shortA=true;return;}
         seenCA[c]=1;crA.push({q:q,marks:x.marks});crMarksA+=x.marks;if(x.e.level===3)l3A+=x.marks;
       });
       if(crA.length!==crWantA||((ut.trioCr||ut.sextetCr)&&crMarksA!==crTargetA))shortA=true;
     } else shortA=true;
     crA.sort(function(a,b){return a.q._entry.level-b.q._entry.level;});
-    return {srItems:srA,crItems:crA,srMarks:srA.length,crMarks:crMarksA,l3Marks:l3A,total:srA.length+crMarksA,single:true,short:shortA};
+    return {srItems:srA,crItems:crA,srMarks:srA.length,crMarks:crMarksA,l3Marks:l3A,total:srA.length+crMarksA,single:true,short:shortA,levelsTgt:null,crL3Win:null};
   }
   var parts;
   /* Test scope (owner ruling, Nov 19, 2026): the plan part
@@ -332,7 +462,16 @@ function composeExam(units,inds,includePK,plan){
   function marksKey(items){return items.map(function(x){return x.marks;}).sort(function(a,b){return a-b;}).join("+");}
   function prefKey(pref){return pref.slice().sort(function(a,b){return a-b;}).join("+");}
   function crPoolFor(part){
-    return pool.filter(function(e){return part.units.indexOf(e.unit)>=0&&typeof CR_MARKS!=="undefined"&&CR_MARKS[e.id]!==undefined&&CR_MARKS[e.id]>=2&&e.level>=2;}).map(function(e){return{e:e,marks:CR_MARKS[e.id]};});
+    var base=pool.filter(function(e){return part.units.indexOf(e.unit)>=0&&typeof CR_MARKS!=="undefined"&&CR_MARKS[e.id]!==undefined&&CR_MARKS[e.id]>=2&&e.level>=2;}).map(function(e){return{e:e,marks:CR_MARKS[e.id]};});
+    /* Bimodal pool rule (Nov 19, 2026): outside test scope, with
+       the dual-form answer choices on (the default), bimodal
+       entries are dealt in selected response only and stay out
+       of the constructed-response pool. With the choices off,
+       and in test scope where the blueprint governs regardless
+       of the toggle, they are available here and are dealt in
+       stripped form by drawCR below. */
+    if(!testScope&&!(typeof BIMODAL_OFF!=="undefined"&&BIMODAL_OFF))base=base.filter(function(x){return !bimodalClass(x.e);});
+    return base;
   }
   function crOptions(part){
     var cp=crPoolFor(part);var opts=[];var seenK={};var nulls=0;
@@ -485,6 +624,16 @@ function composeExam(units,inds,includePK,plan){
   }
   function drawAll(combo){
     var seen={},srItems=[],crItems=[],short=false;
+    /* The blueprint Level 3 ceiling for this paper, when the parts
+       carry level totals (November 25, 2026): the selected-response
+       top-up below respects it, so a band shortfall is carried by
+       Level 1 or Level 2 rather than by dealing Level 3 past the
+       blueprint's share. l3Dealt counts the written set's committed
+       Level 3 marks (the chosen options) plus every Level 3 selected
+       response dealt so far. */
+    var scopeL3Tgt=null;
+    if(parts.every(function(p){return !!p.levels;})){scopeL3Tgt=0;parts.forEach(function(p){scopeL3Tgt+=p.levels[2];});}
+    function l3Dealt(){var t=0;srItems.forEach(function(it){if(it.q._entry.level===3)t+=1;});combo.opts.forEach(function(o){o.items.forEach(function(x){if(x.e.level===3)t+=x.marks;});});return t;}
     var indCount={},reservedCR={};
     function indTake(e){var k=indKeyOf(e);if(k)indCount[k]=(indCount[k]||0)+1;}
     function indRoom(part,e){if(!part.indCap)return true;var k=indKeyOf(e);if(!k)return true;return (indCount[k]||0)<part.indCap;}
@@ -496,9 +645,18 @@ function composeExam(units,inds,includePK,plan){
        no less-dealt candidate remains. A claim is released when
        its CR item actually draws (the appearance then sits in
        dealtCount). pickFresh picks among the least-dealt
-       candidates, least tried within the call first. */
+       candidates, least tried within the call first. In test
+       scope the claim is a hard exclusion from the SR draw,
+       not a preference: the bimodal disjoint rule (one entry,
+       one section per paper) is an invariant there, and a
+       single-unit pool can be thin enough that the soft
+       preference alone lets a claimed entry through. */
     var dealtCount={},claimedCR={};
     combo.opts.forEach(function(o){o.items.forEach(function(x){claimedCR[x.e.id]=1;});});
+    /* Bimodal SR rule (Nov 19, 2026): outside test scope, with
+       the dual-form choices off, bimodal entries are dealt in
+       constructed response only and the SR draw skips them. */
+    var bmSRoff=!testScope&&(typeof BIMODAL_OFF!=="undefined"&&!!BIMODAL_OFF);
     function useScore(e){return (dealtCount[e.id]||0)+(claimedCR[e.id]?1:0);}
     function noteDealt(e){if(claimedCR[e.id])delete claimedCR[e.id];dealtCount[e.id]=(dealtCount[e.id]||0)+1;}
     function pickFresh(cands,tried){
@@ -518,7 +676,7 @@ function composeExam(units,inds,includePK,plan){
          only ever binds tighter within an attempt, never looser. */
       if(part.indCap)combo.opts[pi].items.forEach(function(x){reservedCR[x.e.id]=1;indTake(x.e);});
       function takeSR(level,count){
-        var cands=ppool.filter(function(e){return e.level===level&&probeType(e)==="mc";});
+        var cands=ppool.filter(function(e){return e.level===level&&probeType(e)==="mc"&&(!bmSRoff||!bimodalClass(e))&&(!testScope||!claimedCR[e.id]);});
         var tried={},guard=0;
         while(count>0&&guard++<600&&cands.length){
           cands=cands.filter(function(e){return indRoom(part,e);});
@@ -531,22 +689,22 @@ function composeExam(units,inds,includePK,plan){
       }
       var miss=0;for(var L=1;L<=3;L++){miss+=takeSR(L,plan[L-1]);}
       if(miss>0){
-        var allC=ppool.filter(function(e){return probeType(e)==="mc";});var triedT={},guard2=0;
-        while(miss>0&&guard2++<900&&allC.length){allC=allC.filter(function(e){return indRoom(part,e);});if(!allC.length)break;var eB=pickFresh(allC,triedT);triedT[eB.id]=(triedT[eB.id]||0)+1;var qb=genFrom(eB);var cb=canonQ(qb);if(qb.type!=="mc"||seen[cb])continue;seen[cb]=1;srItems.push({q:qb,marks:1});indTake(eB);noteDealt(eB);miss--;}
+        var allC=ppool.filter(function(e){return probeType(e)==="mc"&&(!bmSRoff||!bimodalClass(e))&&(!testScope||!claimedCR[e.id]);});var triedT={},guard2=0;
+        while(miss>0&&guard2++<900&&allC.length){allC=allC.filter(function(e){return indRoom(part,e);});if(!allC.length)break;var pickC=allC;if(scopeL3Tgt!==null&&l3Dealt()>=scopeL3Tgt){var under=allC.filter(function(e){return e.level<3;});if(under.length)pickC=under;}var eB=pickFresh(pickC,triedT);triedT[eB.id]=(triedT[eB.id]||0)+1;var qb=genFrom(eB);var cb=canonQ(qb);if(qb.type!=="mc"||seen[cb])continue;seen[cb]=1;srItems.push({q:qb,marks:1});indTake(eB);noteDealt(eB);miss--;}
       }
       if(miss>0)short=true;
       var cp=crPoolFor(part);
       var partCR=[];
       function drawCR(x){
         var q=null,c=null,tries=0;
-        do{q=genFrom(x.e);c=canonQ(q);tries++;}while(seen[c]&&tries<25);
+        do{q=genFrom(x.e);if(bimodalClass(x.e))q=stripQ(q);c=canonQ(q);tries++;}while(seen[c]&&tries<25);
         if(seen[c]){
           var subs=cp.filter(function(y){return y.e.level===x.e.level&&y.marks===x.marks&&y.e!==x.e&&(!part.indCap||indKeyOf(y.e)===indKeyOf(x.e)||(indCount[indKeyOf(y.e)]||0)<part.indCap);});
           /* Per-entry limit (Nov 19, 2026): substitutes are tried
              least-dealt first, so a collision moves the item to
              an entry the paper has not used yet when it can. */
           subs.sort(function(a,b){return useScore(a.e)-useScore(b.e);});
-          for(var si=0;si<subs.length&&seen[c];si++){var q2=null,c2=null,t2=0;do{q2=genFrom(subs[si].e);c2=canonQ(q2);t2++;}while(seen[c2]&&t2<25);if(!seen[c2]){q=q2;c=c2;
+          for(var si=0;si<subs.length&&seen[c];si++){var q2=null,c2=null,t2=0;do{q2=genFrom(subs[si].e);if(bimodalClass(subs[si].e))q2=stripQ(q2);c2=canonQ(q2);t2++;}while(seen[c2]&&t2<25);if(!seen[c2]){q=q2;c=c2;
             /* A substitute on a different primary indicator takes
                over the reserved item's cap slot: release the
                reservation and count the substitute instead. */
@@ -560,7 +718,7 @@ function composeExam(units,inds,includePK,plan){
       combo.opts[pi].items.forEach(function(x){if(!drawCR(x))bShort=true;});
       if(bShort)short=true;
       var pmarks=partCR.reduce(function(a,it){return a+it.marks;},0);
-      if(partCR.length===0&&cp.length){ // greedy fallback for this part, flagged short
+      if(partCR.length===0&&cp.length&&pmarks<part.cr){ // greedy fallback for this part, flagged short; gated on the part still owing written marks (Nov 20, 2026): a zero written target with a legitimately empty chosen set no longer enters the fallback or takes its flag
         var rest=cp.slice().sort(function(a,b){return b.e.level-a.e.level||Math.random()-0.5;});
         var sm=0;
         for(var gi=0;gi<rest.length;gi++){var gx=rest[gi];if(sm+gx.marks>part.cr)continue;if(!indRoom(part,gx))continue;if(drawCR(gx)){sm+=gx.marks;indTake(partCR[partCR.length-1].q._entry);}}
@@ -581,33 +739,75 @@ function composeExam(units,inds,includePK,plan){
     var crMarks=crItems.reduce(function(a,it){return a+it.marks;},0);
     var l3Marks=crItems.filter(function(it){return it.q._entry.level===3;}).reduce(function(a,it){return a+it.marks;},0);
     var scopedPlan=parts.every(function(p){return !!p.levels;});
-    if(scopedPlan&&combo.scopeDev>0)short=true; // marks filled but the scope level totals are off blueprint: flag it honestly
-    return {srItems:srItems,crItems:crItems,srMarks:srItems.length,crMarks:crMarks,l3Marks:l3Marks,total:srItems.length+crMarks,single:single,short:short,dev:combo.dev,scopeDev:combo.scopeDev||0};
+    /* Level flex (November 25, 2026; Composer-Level-Flex-and-Specs-
+       Table-Spec-2026-11-25.md): scope level totals are ceilings for
+       Level 1 and Level 3, and Level 2 carries any shortfall, so a
+       complete paper whose only deviation is Level 1 or Level 3 under
+       target (Level 2 correspondingly over) is a flexed paper, not a
+       short one. The paper is judged on the levels it actually deals
+       (the Level 3 ceiling below), and every structural short flag
+       above is untouched. The achieved
+       and target level marks are stamped on the result for the table
+       of specifications the paper render appends. */
+    var achLv=[0,0,0];
+    srItems.forEach(function(it){achLv[it.q._entry.level-1]+=1;});
+    crItems.forEach(function(it){achLv[it.q._entry.level-1]+=it.marks;});
+    var tgtLv=null;
+    if(scopedPlan){tgtLv=[0,0,0];parts.forEach(function(p){for(var a5=0;a5<3;a5++)tgtLv[a5]+=p.levels[a5];});}
+    else if(parts.length===1&&parts[0].whole){tgtLv=parts[0].whole.slice();}
+    /* Achieved level drift in either direction is reported, never
+       flagged (refined later on November 25, 2026, after the first
+       flex pass flagged over-delivery and two healthy banks failed
+       their compose gates on ordinary draw drift): same-indicator
+       substitutions in the written draw and the selected-response
+       top-up routinely move a dealt paper a few marks across a
+       level line even when the plan is exact, and the standing
+       contract for that drift is the table of specifications, which
+       prints target against achieved. The Level 3 ceiling operates
+       where it can actually bind: in the plan (planFor scores
+       options and bands against the targets) and in the top-up's
+       preference for under-ceiling levels when a band runs short.
+       A paper is short only when it is structurally short. */
+    var crWin=null;
+    if(parts.length===1&&parts[0].crL3&&parts[0].crL3.length)crWin=[Math.min.apply(null,parts[0].crL3),Math.max.apply(null,parts[0].crL3)];
+    else if(single&&!plan)crWin=[4,6];
+    return {srItems:srItems,crItems:crItems,srMarks:srItems.length,crMarks:crMarks,l3Marks:l3Marks,total:srItems.length+crMarks,single:single,short:short,dev:combo.dev,scopeDev:combo.scopeDev||0,levelsAch:achLv,levelsTgt:tgtLv,crL3Win:crWin};
   }
-  var best=null,bestExact=null;
+  var best=null,bestFlex=null;
   for(var attempt=0;attempt<30;attempt++){
     var combo=chooseCombo();
     if(!combo)break;
     var res=drawAll(combo);
     if(!res.short&&res.total===expectedTotal){
-      /* An exact paper whose Section B Level 3 share misses the
-         course's own preference list (a pooled fallback's crL3) is
-         kept as the fallback, not returned: the standalone pooled
-         composers force one of their listed targets (8, then 9,
-         then 7) whenever the pool can sum to it, so the shell
-         retries for an on-preference paper and settles for the
-         off-preference exact only when none surfaces. Only a
+      /* A complete paper is returned at once only when it is exact
+         (scopeDev 0) and, for a pooled fallback carrying a crL3
+         preference list, its Section B Level 3 share is on the list:
+         the standalone pooled composers force one of their listed
+         targets (8, then 9, then 7) whenever the pool can sum to it,
+         so the shell retries for an on-preference paper and settles
+         for the off-preference one only when none surfaces. Only a
          single pooled part carries crL3, so blueprint scopes and
-         unit tests are untouched. */
-      if(!(parts.length===1&&parts[0].crL3&&parts[0].crL3.indexOf(res.l3Marks)<0))return res;
-      if(!bestExact||res.dev<bestExact.dev)bestExact=res;
+         unit tests are untouched. Under the level flex (November 25,
+         2026) a flexed paper (complete, Level 1 or Level 3 under
+         target, Level 2 carrying the difference) is likewise kept
+         as a candidate rather than returned at once: the remaining
+         attempts still try for an exact paper, and the best
+         candidate wins on the composer's deviation score, which
+         already weighs the scope deviation tenfold. */
+      var crOk=!(parts.length===1&&parts[0].crL3&&parts[0].crL3.indexOf(res.l3Marks)<0);
+      if(crOk&&(res.scopeDev||0)===0)return res;
+      /* Candidates rank on the composer's deviation score alone:
+         it already weighs the scope deviation (tenfold) and the
+         crL3 preference, so an on-preference flexed paper is not
+         demoted below an off-preference exact one. */
+      if(!bestFlex||res.dev<bestFlex.dev)bestFlex=res;
       continue;
     }
     if(!best||res.total>best.total||(res.total===best.total&&res.dev<best.dev))best=res;
   }
-  if(bestExact)return bestExact;
+  if(bestFlex)return bestFlex;
   if(best)return best;
-  return {srItems:[],crItems:[],srMarks:0,crMarks:0,l3Marks:0,total:0,single:single,short:true,dev:0};
+  return {srItems:[],crItems:[],srMarks:0,crMarks:0,l3Marks:0,total:0,single:single,short:true,dev:0,levelsTgt:null,crL3Win:null};
 }
 function testMapList(C,unit,test){
   var tm=(C&&C.testMap)?C.testMap[unit]:null;
@@ -616,33 +816,31 @@ function testMapList(C,unit,test){
   return null;
 }
 function testPlanFor(C,unit,test){
-  /* Scaled composition targets for one mapped test
-     (Spec-Test-Shaped-Practice-2026-11-19.md, Section 3, decision
-     D1): the test's share of its unit's blueprinted indicators
-     scales the unit test's selected-response count and
-     constructed-response marks; the SR target is then held down
-     to what the course's per-indicator cap can deal (indCap
-     times the number of indicators on the test), and the cap is
-     not raised for test scope. A topic-split indicator counts
-     once in the unit's denominator and once on each test that
-     takes a slice of it. Returns null when the course maps no
-     such test. The figures returned here are the test's mapped
-     targets and stand as computed; under the owner's later
-     ruling of November 19, 2026 the cap does not bind inside
-     the composed test paper itself (see the test scope note in
-     composeExam's header): the cap sets this target figure,
-     and nothing more, for test scope. */
+  /* Composition targets for one mapped test, re-baselined
+     November 20, 2026 (Science-Test-Lengthening-Feasibility-
+     2026-11-20.md, Section 7; amends Spec-Test-Shaped-Practice-
+     2026-11-19.md Section 3 decision D1): the mapped tests as
+     first shipped were too short to read as real tests, so the
+     target is now set by the number of blueprinted indicators
+     on the test, not by the test's share of the unit test.
+     SR = min(max(10, 3n), 4n, 18), where n is the number of
+     indicators on the test (a topic-split indicator counts
+     once on each test that takes a slice of it): about three
+     selected-response items per indicator, floored at 10,
+     capped by what four per indicator gives and by 18 overall.
+     CR follows its band schedule: 10 marks when SR is 8 or
+     fewer, 8 marks when SR is 9 to 14, 6 marks when SR is 15
+     or more. A single-indicator test therefore deals to its
+     14-mark ceiling (SR 4, CR 10); the owner's decision of
+     November 20, 2026 leaves those tests at the ceiling, with
+     no folding, merging or whole-unit option. Returns null
+     when the course maps no such test. */
   var e=testMapList(C,unit,test);
   if(!e)return null;
-  var denom={};
-  (C.testMap[unit]||[]).forEach(function(t){t.inds.forEach(function(c){denom[c]=1;});});
-  var nDen=Object.keys(denom).length;
-  if(!nDen)return null;
-  var ut=C.unitTest||{total:25,sr:11,cr:14};
-  var share=e.inds.length/nDen;
-  var sr=Math.round(ut.sr*share);sr=Math.max(5,Math.min(ut.sr,sr));
-  if(typeof ut.indCap==="number")sr=Math.min(sr,ut.indCap*e.inds.length);
-  var cr=Math.round(ut.cr*share);cr=Math.max(3,Math.min(ut.cr,cr));
+  var n=e.inds.length;
+  if(!n)return null;
+  var sr=Math.min(Math.max(10,3*n),4*n,18);
+  var cr=sr<=8?10:(sr>=15?6:8);
   return {sr:sr,cr:cr,topics:e.topics||null};
 }
 function testSelActive(s){
