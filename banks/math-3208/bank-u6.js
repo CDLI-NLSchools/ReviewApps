@@ -627,7 +627,7 @@ E("u6-limit-param",6,["2.20"],2,"gen",function(){
   var mode=ri(0,3), prompt, sol, key, ds, prm={mode:mode};
   function opts(ansV, cands){
     var seen={}, out=[];
-    function push(v, str){ if(Math.abs(v-ansV)<1e-9 || seen[str]) return; seen[str]=1; out.push("\\( "+str+" \\)"); }
+    function push(v, str){ if(Math.abs(v-ansV)<1e-9 || seen[v]) return; seen[v]=1; out.push("\\( "+str+" \\)"); }
     for(var i=0;i<cands.length && out.length<3;i++) push(cands[i][0], cands[i][1]);
     return out;
   }

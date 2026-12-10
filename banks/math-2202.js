@@ -4610,6 +4610,7 @@ E("u5-add-income-total", 5, ["1.1"], 2, "gen", function(){
   var payC=ri(1650,2850)*100;
   var sideC=ri(180,640)*100;
   var tipsC=ri(90,420)*100;
+  while(tipsC===sideC){tipsC=ri(90,420)*100;}
   var totC=payC+sideC+tipsC;
   return mcq(name+" is building a monthly budget and listing all income. The monthly income is: pay from a part time job, "+u5M(payC)+"; pay from weekend shifts at a garden centre, "+u5M(sideC)+"; and tips from the part time job, "+u5M(tipsC)+". What total monthly income should "+name+" record in the budget?",
     {t:u5M(totC), fb:"Yes. Every source of income belongs in the budget, so all three amounts are added."},
@@ -5719,6 +5720,7 @@ function u7ScaleFig(drawnW, drawnH, label){
   s+='</svg>'; return s;
 }
 function u7Frac(n,d){ var g=1; for(var i=2;i<=Math.min(n,d);i++){ if(n%i===0&&d%i===0) g=i; } return (n/g)+"/"+(d/g); }
+function riseRunDs(rise,run){var keyV=rise/run;var cands=[{t:u7Frac(run,rise),v:run/rise,fb:"This swaps rise and run. Slope puts the rise on top."},{t:String(rise+run),v:rise+run,fb:"Adding rise and run does not give slope. Slope is a ratio, rise divided by run."},{t:String(Math.max(1,rise*run)),v:rise*run,fb:"Multiplying rise by run does not give slope. Divide the rise by the run."},{t:String(rise*run+run),v:rise*run+run,fb:"Multiplying rise by run does not give slope. Divide the rise by the run."},{t:u7Frac(run,rise+run),v:run/(rise+run),fb:"This swaps rise and run. Slope puts the rise on top."}];var out=[],seen={};seen[keyV]=1;for(var i=0;i<cands.length&&out.length<3;i++){var c=cands[i];if(seen[c.v])continue;seen[c.v]=1;out.push({t:c.t,fb:c.fb});}return out;}
 
 E("u7-slope-contexts", 7, ["4.1"], 1, "var", varset([
   function(){ return mcq("A wheelchair ramp climbs from the sidewalk to a doorway. Which quantity describes how steep the ramp is?",
@@ -5782,9 +5784,7 @@ E("u7-rise-run-intro", 7, ["4.4"], 1, "gen", function(){
   var obj=pick(["garden ramp","deck step stringer","loading ramp","shed roof edge"]);
   var q=mcq("The diagram shows a "+obj+". What is its slope, written as rise over run?",
     {t:u7Frac(rise,run), fb:"Correct: slope is rise over run, "+rise+" over "+run+", which reduces to "+u7Frac(rise,run)+"."},
-    [{t:u7Frac(run,rise), fb:"This swaps rise and run. Slope puts the rise on top."},
-     {t:String(rise+run), fb:"Adding rise and run does not give slope. Slope is a ratio, rise divided by run."},
-     {t:String(Math.max(1,rise*run)), fb:"Multiplying rise by run does not give slope. Divide the rise by the run."}],
+    riseRunDs(rise,run),
     "Slope is rise over run. \\[ \\begin{aligned} m &= \\frac{\\text{rise}}{\\text{run}} = \\frac{"+rise+"}{"+run+"} \\\\ &= "+u7Frac(rise,run)+" \\end{aligned} \\] The answer is <b>"+u7Frac(rise,run)+"</b>.",
     {rise:rise,run:run});
   q.figure=u7RampFig(rise,run,"Rise and run"); return q;

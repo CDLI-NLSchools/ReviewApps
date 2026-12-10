@@ -460,7 +460,9 @@ E("u5-add-subtract",5,["3.12","3.11"],2,"gen",function(){
     var cands=[(LR===1)?u5frac(numErr,"x"):u5frac(numErr,""+LR+"x"),
       u5frac(a+c,""+(b+d)+"x"),
       u5frac(num,""+(L+b+d)+"x"),
-      (LR===1)?u5frac(numR,"x"):(u5frac(numR,""+(LR+1)+"x"))];
+      (LR===1)?u5frac(numR,"x"):(u5frac(numR,""+(LR+1)+"x")),
+      u5frac(num+1,""+L+"x"),
+      u5frac(num-1,""+L+"x")];
     return mcq("Add or subtract and simplify: \\("+expr+"\\).",
       u5wrap(cor),u5dis(cor,cands,3).map(u5wrap),
       "The denominators are \\("+b+"x\\) and \\("+d+"x\\), so their lowest common denominator is \\("+L+"x\\). Rewrite each fraction with that denominator and combine the numerators: \\[ \\begin{aligned} "+expr+" &= "+u5frac(a*(L/b),""+L+"x")+" "+op+" "+u5frac(c*(L/d),""+L+"x")+" \\\\ &= "+u5frac(num,""+L+"x")+" \\\\ &= "+cor+" \\end{aligned} \\] The sum is <b>\\("+cor+"\\)</b>, for \\(x \\ne 0\\). The numerators are combined only after both fractions share the same denominator.",
@@ -477,7 +479,9 @@ E("u5-add-subtract",5,["3.12","3.11"],2,"gen",function(){
   var cands2=[u5frac(numErr2,u5par(1,-r)+u5par(1,-s)),
     u5frac(numBody,u5lin(2,-(r+s))),
     u5frac(""+(p+q),u5par(1,-r)+u5par(1,-s)),
-    u5frac(numBody,u5par(1,-r))];
+    u5frac(numBody,u5par(1,-r)),
+    u5frac(u5lin(A+1,B),u5par(1,-r)+u5par(1,-s)),
+    u5frac(u5lin(A,B+1),u5par(1,-r)+u5par(1,-s))];
   return mcq("Add or subtract and simplify: \\("+expr2+"\\).",
     u5wrap(cor2),u5dis(cor2,cands2,3).map(u5wrap),
     "The denominators share no factor, so the lowest common denominator is \\("+u5par(1,-r)+u5par(1,-s)+"\\). Give each fraction that denominator, then combine the numerators: \\[ \\begin{aligned} "+expr2+" &= "+u5frac(p+u5par(1,-s),u5par(1,-r)+u5par(1,-s))+" "+op2+" "+u5frac(q+u5par(1,-r),u5par(1,-r)+u5par(1,-s))+" \\\\ &= "+u5frac(numBody,u5par(1,-r)+u5par(1,-s))+" \\end{aligned} \\] The numerator is \\("+numBody+"\\); it shares no factor with the denominator, so nothing cancels. The result is <b>\\("+cor2+"\\)</b>, for \\("+u5npvStr([r,s])+"\\).",
@@ -846,6 +850,8 @@ E("u5-pk-equiv-fractions",5,["3.3"],1,"gen",function(){
   var gcd=function(x,y){while(y){var t=x%y;x=y;y=t;}return x;};
   if(ri(0,1)===0){
     var p=ri(1,9),q=p+ri(1,9),k=ri(2,6);
+    var btry=0;
+    while(btry++<200){var bv=[(p+k)/(q+k),(p*k)/q,p/(q*k)];if(Math.abs(bv[0]-bv[1])>1e-9&&Math.abs(bv[0]-bv[2])>1e-9&&Math.abs(bv[1]-bv[2])>1e-9)break;k=ri(2,6);if(btry%20===0){q=p+ri(1,9);}}
     return mcq("Which fraction is equivalent to "+fr(p,q)+"?",
       fr(p*k,q*k),
       [fr(p+k,q+k),fr(p*k,q),fr(p,q*k)],
@@ -855,6 +861,8 @@ E("u5-pk-equiv-fractions",5,["3.3"],1,"gen",function(){
   var g=pick([2,3,4,5,6]),p2=2,q2=3,tries=0;
   do { p2=ri(2,9); q2=p2+ri(1,8); tries++; } while(gcd(p2,q2)!==1&&tries<60);
   var P=p2*g,Q=q2*g;
+  var rtry=0;
+  while(rtry++<200){var rv=[p2/Q,P/q2,(P-g)/(Q-g)];if(Math.abs(rv[0]-rv[1])>1e-9&&Math.abs(rv[0]-rv[2])>1e-9&&Math.abs(rv[1]-rv[2])>1e-9)break;g=pick([2,3,4,5,6]);P=p2*g;Q=q2*g;}
   return mcq("Write "+fr(P,Q)+" in lowest terms.",
     fr(p2,q2),
     [fr(p2,Q),fr(P,q2),fr(P-g,Q-g)],

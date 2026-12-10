@@ -758,11 +758,11 @@ E("u2-problem",2,["1.4"],2,"gen",function(){
 E("u2-sort-numbers",2,["1.18"],1,"gen",function(){
   function ratItem(){
     var kind=ri(1,5);
-    if(kind===1){var p=ri(1,15),q=pick([2,3,4,5,6,7,8,9]),tg=0;while(u2gcd(p,q)!==1&&tg<60){p=ri(1,15);q=pick([2,3,4,5,6,7,8,9]);tg++;}return {str:"\\("+FR(p,q)+"\\)",rat:true};}
-    if(kind===2){return {str:""+pick([0.5,1.25,2.75,3.4,0.125,5.6,7.05,0.9]),rat:true};}
-    if(kind===3){var r=ri(2,12);return {str:"\\(\\sqrt{"+(r*r)+"}\\)",rat:true};}
-    if(kind===4){return {str:"\\(0.\\overline{"+ri(2,9)+"}\\)",rat:true};}
-    var r5=ri(2,6);return {str:"\\(\\sqrt[3]{"+(r5*r5*r5)+"}\\)",rat:true};
+    if(kind===1){var p=ri(1,15),q=pick([2,3,4,5,6,7,8,9]),tg=0;while(u2gcd(p,q)!==1&&tg<60){p=ri(1,15);q=pick([2,3,4,5,6,7,8,9]);tg++;}return {str:"\\("+FR(p,q)+"\\)",rat:true,val:p/q};}
+    if(kind===2){var dv=pick([0.5,1.25,2.75,3.4,0.125,5.6,7.05,0.9]);return {str:""+dv,rat:true,val:dv};}
+    if(kind===3){var r=ri(2,12);return {str:"\\(\\sqrt{"+(r*r)+"}\\)",rat:true,val:r};}
+    if(kind===4){var rd=ri(2,9);return {str:"\\(0.\\overline{"+rd+"}\\)",rat:true,val:rd/9};}
+    var r5=ri(2,6);return {str:"\\(\\sqrt[3]{"+(r5*r5*r5)+"}\\)",rat:true,val:r5};
   }
   function irrItem(){
     var kind=ri(1,4);
@@ -793,7 +793,7 @@ E("u2-sort-numbers",2,["1.18"],1,"gen",function(){
   }
   var wantIrr=(mode===1);
   var items=[],seen={};
-  function addItem(it){if(!it||seen[it.str])return;seen[it.str]=1;items.push(it);}
+  function addItem(it){if(!it)return;var kk=(it.val!==undefined)?("v"+it.val):("s"+it.str);if(seen[kk])return;seen[kk]=1;items.push(it);}
   if(wantIrr){
     addItem(irrItem());
     var g1=0;while(items.length<4&&g1<300){g1++;addItem(ratItem());}

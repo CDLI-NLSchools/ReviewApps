@@ -651,6 +651,7 @@ E("u5-add-income-total", 5, ["1.1"], 2, "gen", function(){
   var payC=ri(1650,2850)*100;
   var sideC=ri(180,640)*100;
   var tipsC=ri(90,420)*100;
+  while(tipsC===sideC){tipsC=ri(90,420)*100;}
   var totC=payC+sideC+tipsC;
   return mcq(name+" is building a monthly budget and listing all income. The monthly income is: pay from a part time job, "+u5M(payC)+"; pay from weekend shifts at a garden centre, "+u5M(sideC)+"; and tips from the part time job, "+u5M(tipsC)+". What total monthly income should "+name+" record in the budget?",
     {t:u5M(totC), fb:"Yes. Every source of income belongs in the budget, so all three amounts are added."},
