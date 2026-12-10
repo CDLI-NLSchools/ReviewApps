@@ -4004,30 +4004,46 @@ E("u3-factor-trinomial",3,["3.15"],1,"gen",function(){
       "So the factorization is <b>\\("+key+"\\)</b>.",
       {fam:fam});
   }
-  /* difference of squares */
+  /* difference of squares. Fully factored includes the GCF first
+     (Jason, Dec 10, 2026): the two coefficients share g^2 where g is
+     the gcd of the square roots, so the common factor comes out
+     before the difference of squares and both factors in the key are
+     primitive, the same treatment as u3-pk-diff-squares. The reduced
+     factors are linear and nonconstant on every deal, so nothing
+     factors further and no guard is needed. */
   var A=ri(2,9), B=ri(2,9), twoVar=Math.random()<0.5;
-  var stemExpr, key3, cands3;
-  if(twoVar){
-    stemExpr=(A*A)+"x^2 - "+(B*B)+"y^2";
-    key3="("+A+"x - "+B+"y)("+A+"x + "+B+"y)";
-    cands3=[ "("+A+"x - "+B+"y)("+A+"x - "+B+"y)",
-             "("+A+"x + "+B+"y)("+A+"x + "+B+"y)",
-             "("+(A*A)+"x - "+(B*B)+"y)("+(A*A)+"x + "+(B*B)+"y)",
-             "("+A+"x - "+(B*B)+"y)("+A+"x + "+(B*B)+"y)" ];
-  } else {
-    stemExpr=(A*A)+"x^2 - "+(B*B);
-    key3="("+A+"x - "+B+")("+A+"x + "+B+")";
-    cands3=[ "("+A+"x - "+B+")("+A+"x - "+B+")",
-             "("+A+"x + "+B+")("+A+"x + "+B+")",
-             "("+(A*A)+"x - "+(B*B)+")("+(A*A)+"x + "+(B*B)+")",
-             "("+A+"x - "+(B*B)+")("+A+"x + "+(B*B)+")" ];
+  var g=u3Gcd(A,B), d=g*g, A1=A/g, B1=B/g;
+  var stemExpr=(A*A)+"x^2 - "+(B*B)+(twoVar?"y^2":"");
+  var rest=twoVar ? u3Str([[A1*A1,2,0],[-B1*B1,0,2]]) : u3PC([A1*A1,0,-B1*B1],"x");
+  function facD(c,cx,cy,s1,s2){
+    function f(sgn){ return "("+(twoVar ? u3Str([[cx,1,0],[sgn*cy,0,1]]) : u3PC([cx,sgn*cy],"x"))+")"; }
+    return [ (c===1?"":""+c)+f(s1)+f(s2),
+             u3PolySig(function(x,y){ var t=twoVar?y:1; return c*(cx*x+s1*cy*t)*(cx*x+s2*cy*t); }) ];
   }
-  return mcq("Factor: \\("+stemExpr+"\\)",
-    "\\("+key3+"\\)", u3Opts("\\("+key3+"\\)", cands3.map(function(s3){ return "\\("+s3+"\\)"; })),
-    "Each term is a perfect square: \\("+(A*A)+(twoVar?"x^2":"x^2")+" = ("+A+(twoVar?"x":"x")+")^2\\) and \\("+(B*B)+(twoVar?"y^2":"")+" = ("+B+(twoVar?"y":"")+")^2\\). A difference of squares factors as \\(u^2 - v^2 = (u - v)(u + v)\\):"+
+  var key3=facD(d,A1,B1,-1,1)[0];
+  var cands3=[ /* sign slip, both factors subtracted */ facD(d,A1,B1,-1,-1),
+               /* sign slip, both factors added */ facD(d,A1,B1,1,1),
+               /* coefficients not square-rooted */ facD(d,A1*A1,B1*B1,-1,1),
+               /* only part of the GCF factored out */ facD(g,A1,B1,-1,1),
+               /* GCF dropped altogether */ facD(1,A1,B1,-1,1),
+               /* second coefficient not square-rooted */ facD(d,A1,B1*B1,-1,1),
+               /* first coefficient not square-rooted */ facD(d,A1*A1,B1,-1,1),
+               /* coefficients swapped */ facD(d,B1,A1,-1,1),
+               /* leading coefficient dropped */ facD(d,1,B1,-1,1),
+               /* a coefficient off by one */ facD(d,A1+1,B1,-1,1) ];
+  var uT=(A1===1?"x":A1+"x"), vT=twoVar ? (B1===1?"y":B1+"y") : ""+B1;
+  var firstStep3=d>1
+    ? "First factor out the greatest common factor. Both terms are divisible by \\("+d+"\\):"+
+      "\\[ "+stemExpr+" = "+d+"("+rest+") \\]"+
+      "Each term that remains is a perfect square: \\("+rest+" = ("+uT+")^2 - ("+vT+")^2\\). "
+    : "First check for a greatest common factor: the coefficients \\("+(A*A)+"\\) and \\("+(B*B)+"\\) have no common factor other than \\(1\\), so there is nothing to factor out. Each term is a perfect square: \\("+stemExpr+" = ("+uT+")^2 - ("+vT+")^2\\). ";
+  return mcq("Factor fully: \\("+stemExpr+"\\)",
+    "\\("+key3+"\\)",
+    u3OptsV(facD(d,A1,B1,-1,1)[1], cands3).map(function(s3){ return "\\("+s3+"\\)"; }),
+    firstStep3+"A difference of squares factors as \\(u^2 - v^2 = (u - v)(u + v)\\):"+
     "\\[ "+stemExpr+" = "+key3+" \\]"+
-    "So the factorization is <b>\\("+key3+"\\)</b>.",
-    {fam:fam});
+    "So the fully factored form is <b>\\("+key3+"\\)</b>.",
+    {fam:fam, A:A, B:B, d:d, twoVar:twoVar});
 });
 
 /* ---------- 3.15: factor non-monic trinomials (L2; split from u3-factor-trinomial under ruling 8, Nov 13, 2026) ---------- */
