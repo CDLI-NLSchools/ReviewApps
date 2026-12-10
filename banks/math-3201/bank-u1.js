@@ -182,23 +182,38 @@ E("u1-simplify-monomial",1,["3.5"],1,"gen",function(){
       "Divide the coefficients and subtract the exponents: \\(\\frac{"+a+"}{"+b+"} = "+coef+"\\) and \\(x^"+m+" \\div x^"+n+" = x^"+pw+"\\)"+(pw===1?"":"")+". The simplified form is <b>\\("+coef+pws+"\\)</b>. The coefficient must be reduced, and dividing powers subtracts exponents rather than adding them.",
       {a:a,b:b,m:m,n:n});
   }
-  var a2=ri(2,9),b2=ri(-9,9),c2=ri(2,9),g=1,t2=0;
-  while(t2<80){a2=ri(2,9);b2=ri(-9,9);c2=ri(2,9);g=gcd2(gcd2(a2,b2),c2);if(b2!==0&&g>=2)break;t2++;}
+  /* GCF audit, December 10, 2026: g must be the whole numeric greatest
+     common factor of the numerator's terms, not only the part it shares
+     with the denominator (8x^2 + 8x over 6x used to be worked with 2x
+     and keyed with a common factor still inside the numerator), and the
+     solution now takes that greatest common factor, with the x, out
+     front first instead of leaving it inside the brackets. */
+  var a2=ri(2,9),b2=ri(-9,9),c2=ri(2,9),g=1,t2=0,ok2=false;
+  while(t2<400){a2=ri(2,9);b2=ri(-9,9);c2=ri(2,9);g=gcd2(gcd2(a2,b2),c2);if(b2!==0&&g>=2&&gcd2(a2,b2)===g){ok2=true;break;}t2++;}
+  if(!ok2){a2=6;b2=4;c2=4;g=2;}
   var corr=(c2/g===1)?MV(linS(a2/g,b2/g)):MV(FR(linS(a2/g,b2/g),""+(c2/g)));
   return mcq("Simplify: \\("+FR(quadS(a2,b2,0),c2+"x")+"\\)",
     corr,
     [MV(FR(linS(a2,b2),""+c2)),(c2/g===1)?MV(linS(a2/g,b2)):MV(FR(linS(a2/g,b2/g),""+c2)),MV(FR(linS(a2,b2/g),""+(c2/g)))],
-    "Factor the numerator and divide every term by the common factor \\("+g+"x\\), then cancel \\(x\\) and reduce by \\("+g+"\\): \\[ \\begin{aligned} \\frac{"+quadS(a2,b2,0)+"}{"+c2+"x} &= \\frac{x("+linS(a2,b2)+")}{"+c2+"x} \\\\ &= "+corr.slice(2,-2)+" \\end{aligned} \\]",
+    "Factor the greatest common factor \\("+g+"x\\) out of the numerator first, leaving \\("+linS(a2/g,b2/g)+"\\) with no common factor inside it, then cancel \\(x\\) and reduce by \\("+g+"\\): \\[ \\begin{aligned} \\frac{"+quadS(a2,b2,0)+"}{"+c2+"x} &= \\frac{"+g+"x("+linS(a2/g,b2/g)+")}{"+c2+"x} \\\\ &= "+corr.slice(2,-2)+" \\end{aligned} \\]",
     {a:a2,b:b2,c:c2,g:g});
 });
 // LEVELBASIS: u1-simplify-gcf=one cued step
 E("u1-simplify-gcf",1,["3.5"],1,"gen",function(){
   var c=ri(1,4),d=ri(-8,8),k=ri(2,7),t=0;
   while(d===0&&t<40){d=ri(-8,8);t++;}
+  /* GCF audit, December 10, 2026: c and d can share a factor of their
+     own, and the solution used to stop at k out front with that factor
+     still inside the brackets (6x + 12 worked as 3(2x + 4)). The whole
+     greatest common factor of each polynomial now comes out first.
+     Ranges unchanged. */
+  var h=gcd2(c,d),inner=linS(c/h,d/h);
   return numq("Simplify: \\("+FR(linS(k*c,k*d),linS(c,d))+"\\)",
     k,0.001,
-    "Factor the numerator: \\("+linS(k*c,k*d)+" = "+k+"("+linS(c,d)+")\\). The factor \\(("+linS(c,d)+")\\) cancels with the denominator, leaving <b>\\("+k+"\\)</b>.",
-    {c:c,d:d,k:k});
+    "Factor the greatest common factor out of the numerator first: \\("+linS(k*c,k*d)+" = "+(k*h)+"("+inner+")\\), and \\("+inner+"\\) has no common factor left inside it. "+
+    (h>1?"The denominator factors the same way, \\("+linS(c,d)+" = "+h+"("+inner+")\\), so cancelling \\("+h+"("+inner+")\\) leaves <b>\\("+k+"\\)</b>."
+        :"The factor \\(("+inner+")\\) cancels with the denominator, leaving <b>\\("+k+"\\)</b>."),
+    {c:c,d:d,k:k,h:h});
 });
 // LEVELBASIS: u1-simplify-quad=taught procedure, multi-step
 E("u1-simplify-quad",1,["3.5"],2,"gen",function(){
@@ -232,9 +247,15 @@ E("u1-add-diff-den",1,["3.11"],2,"gen",function(){
   var den=linF(p)+linF(q);
   var nA=(op==="+")?a+b:a-b, nB=(op==="+")?(-a*q-b*p):(-a*q+b*p);
   var nA2=(op==="+")?a-b:a+b, nB2=(op==="+")?(-a*q+b*p):(-a*q-b*p);
+  /* GCF audit, December 10, 2026: the wrong-expansion distractor flips
+     the sign of the denominator's middle term, which is no error at all
+     when p + q is 0, so it used to equal the key on those deals (the
+     key over (x - 4)(x + 4) beside the same numerator over x^2 - 16).
+     On those deals the error is the sign of the constant term instead. */
+  var denWrong=(p+q!==0)?quadS(1,p+q,p*q):quadS(1,0,-p*q);
   return mcq("Determine, in simplified form: \\("+FR(""+a,linF(p))+" "+op+" "+FR(""+b,linF(q))+"\\)",
     MV(FR(linS(nA,nB),den)),
-    [MV(FR(""+(op==="+"?a+b:a-b),den)),MV(FR(linS(nA2,nB2),den)),MV(FR(linS(nA,nB),quadS(1,p+q,p*q)))],
+    [MV(FR(""+(op==="+"?a+b:a-b),den)),MV(FR(linS(nA2,nB2),den)),MV(FR(linS(nA,nB),denWrong))],
     "The lowest common denominator is \\("+den+"\\). Rewrite each fraction with that denominator and combine: the numerator is \\("+a+"(x "+(q>0?"- "+q:"+ "+(-q))+") "+op+" "+b+"(x "+(p>0?"- "+p:"+ "+(-p))+") = "+linS(nA,nB)+"\\). The result is <b>\\("+FR(linS(nA,nB),den)+"\\)</b>. Adding the numerators straight across, or using the wrong operation on the second term, gives the distractors.",
     {p:p,q:q,a:a,b:b,op:op});
 });

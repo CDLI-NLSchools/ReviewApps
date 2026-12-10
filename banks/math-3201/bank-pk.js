@@ -394,32 +394,46 @@ E("u1-pk-gcf",1,["3.1"], 2, "gen", function () {
   var gp = ri(0, 2), gn, tries = 0;
   if (gp === 0) gn = ri(2, 7); else gn = pick([1, 2, 3, 4, 5, 6]);
   var A = ri(1, 6), B = u3Nz(-6, 6), C = u3Nz(-6, 6);
-  while (u3GCD3(A, Math.abs(B), Math.abs(C)) !== 1 && tries < 60) { tries++; A = ri(1, 6); B = u3Nz(-6, 6); C = u3Nz(-6, 6); }
+  /* GCF audit, December 10, 2026: the quotient must also have no
+     factorization with integer coefficients (its discriminant is not a
+     perfect square), so the form with the greatest common factor out
+     front is the complete factorization, not a first step toward one. */
+  function quoBad() {
+    if (u3GCD3(A, Math.abs(B), Math.abs(C)) !== 1) return true;
+    var disc = B * B - 4 * A * C, sq = Math.round(Math.sqrt(disc));
+    return disc >= 0 && sq * sq === disc;
+  }
+  while (quoBad() && tries < 400) { tries++; A = ri(1, 6); B = u3Nz(-6, 6); C = u3Nz(-6, 6); }
+  if (quoBad()) { A = 1; B = 1; C = 1; }
   var quo = [A, B, C];
   var polyTerms = [[gn * A, gp + 2, 0], [gn * B, gp + 1, 0], [gn * C, gp, 0]];
   var polyRaw = u3Str(polyTerms);
   var gRaw = u3Str([[gn, gp, 0]]);
   var keyRaw = gRaw + u3Par(quo, "x");
   var cands = [], seen = {};
-  function addCand(s) { if (s !== keyRaw && !seen[s]) { seen[s] = 1; cands.push(u3M(s)); } }
-  /* partial factor: only part of the common factor is removed */
+  function addCand(s, fb) { if (s !== keyRaw && !seen[s]) { seen[s] = 1; cands.push(fb ? { t: u3M(s), fb: fb } : u3M(s)); } }
+  /* Partial factor, a deliberate form trap: it expands to the same
+     polynomial, but only part of the common factor is removed, so the
+     factor out front is not the greatest common factor the stem asks
+     for. The feedback makes that distinction explicit. */
+  var partialFb = "That expands to the same polynomial, but the factor out front is not the greatest common factor: the terms inside the brackets still share a common factor.";
   if (gn > 1) {
     var divs = [];
     for (var d = 1; d < gn; d++) if (gn % d === 0) divs.push(d);
     var dv = pick(divs), sc = gn / dv;
-    addCand(u3Str([[dv, gp, 0]]) + u3Par([A * sc, B * sc, C * sc], "x"));
+    addCand(u3Str([[dv, gp, 0]]) + u3Par([A * sc, B * sc, C * sc], "x"), partialFb);
   } else {
-    addCand(u3Str([[1, gp - 1, 0]]) + "(" + u3Str([[A, 3, 0], [B, 2, 0], [C, 1, 0]]) + ")");
+    addCand(u3Str([[1, gp - 1, 0]]) + "(" + u3Str([[A, 3, 0], [B, 2, 0], [C, 1, 0]]) + ")", partialFb);
   }
   /* quotient slips: one term not divided correctly */
   addCand(gRaw + u3Par([A, B + (B > 0 ? 1 : -1), C], "x"));
   addCand(gRaw + u3Par([A, B, gn * C], "x"));
   addCand(gRaw + u3Par([A, B, -C], "x"));
   addCand(gRaw + u3Par([A + 1, B, C], "x"));
-  var prompt = "Determine the greatest common factor of the terms of \\(" + polyRaw + "\\), and express the polynomial in factored form.";
-  var sol = "Every term contains the factor \\(" + gRaw + "\\). Dividing each term by \\(" + gRaw + "\\) leaves \\(" + u3PC(quo, "x") + "\\), whose terms share no further common factor." +
+  var prompt = "Determine the greatest common factor of the terms of \\(" + polyRaw + "\\), and express the polynomial in factored form with that greatest common factor out front.";
+  var sol = "Every term contains the factor \\(" + gRaw + "\\), and it is the greatest factor they share. Dividing each term by \\(" + gRaw + "\\) leaves \\(" + u3PC(quo, "x") + "\\), whose terms share no further common factor and which has no factorization with integer coefficients." +
     u3Alg([polyRaw + " &= " + keyRaw]) +
-    "In factored form, the polynomial is <b>" + u3M(keyRaw) + "</b>.";
+    "In factored form, with the greatest common factor out front, the polynomial is <b>" + u3M(keyRaw) + "</b>.";
   return mcq(prompt, u3M(keyRaw), shuffle(cands).slice(0, 3), sol,
     { t: "fac", g: gRaw, parts: [quo], v: "x" });
 });
@@ -439,42 +453,66 @@ E("u1-pk-factor-monic",1,["3.1"], 2, "gen", function () {
   return numq(prompt, ans, 0.01, sol, { t: "pair", r: r, s: s, B: B, C: C });
 });
 // LEVELBASIS: u1-pk-diff-squares=one cued step
+/* GCF audit, December 10, 2026: the key used to be the plain difference
+   of squares, which leaves a common factor inside each binomial
+   whenever the two square roots share one (for example, 4x^2 - 16 was
+   keyed (2x + 4)(2x - 4)). The greatest common factor now comes out
+   front first, in the key and in the worked solution, and the
+   binomials that remain are free of common factors. Ranges unchanged;
+   no distractor expands to the dealt polynomial. */
 E("u1-pk-diff-squares",1,["3.1"], 1, "gen", function () {
   var mode = pick(["pure", "pure", "twovar"]);
   if (mode === "twovar") {
     var a = ri(1, 4), b = ri(1, 6);
-    var polyTerms = [[a * a, 2, 0], [-b * b, 0, 2]];
-    var poly = u3Str(polyTerms);
-    var f1 = u3Str([[a, 1, 0], [b, 0, 1]]), f2 = u3Str([[a, 1, 0], [-b, 0, 1]]);
-    var keyRaw = "(" + f1 + ")(" + f2 + ")";
-    var P = [[a, 1, 0], [b, 0, 1]], Q = [[a, 1, 0], [-b, 0, 1]];
+    var dT = u3GCD(a, b), GT = dT * dT, AT = a / dT, BT = b / dT;
+    var gT = GT > 1 ? "" + GT : "";
+    var poly = u3Str([[a * a, 2, 0], [-b * b, 0, 2]]);
+    var quoT = u3Str([[AT * AT, 2, 0], [-BT * BT, 0, 2]]);
+    var f1 = u3Str([[AT, 1, 0], [BT, 0, 1]]), f2 = u3Str([[AT, 1, 0], [-BT, 0, 1]]);
+    var keyRaw = gT + "(" + f1 + ")(" + f2 + ")";
+    var P = [[AT, 1, 0], [BT, 0, 1]], Q = [[AT, 1, 0], [-BT, 0, 1]];
     var cands = [], seen = {};
     function addT(s) { if (s !== keyRaw && !seen[s]) { seen[s] = 1; cands.push(u3M(s)); } }
-    addT("(" + f2 + ")(" + f2 + ")");
-    addT("(" + f1 + ")(" + f1 + ")");
-    addT("(" + u3Str([[a, 1, 0], [b * b, 0, 1]]) + ")(" + u3Str([[a, 1, 0], [-b * b, 0, 1]]) + ")");
-    addT("(" + u3Str([[1, 1, 0], [b, 0, 1]]) + ")(" + u3Str([[1, 1, 0], [-b, 0, 1]]) + ")");
-    addT("(" + u3Str([[a, 1, 0], [b + 1, 0, 1]]) + ")(" + f2 + ")");
-    addT("(" + u3Str([[a + 1, 1, 0], [b, 0, 1]]) + ")(" + u3Str([[a + 1, 1, 0], [-b, 0, 1]]) + ")");
-    var solT = "Each term is a perfect square: \\(" + poly + " = (" + a + "x)^2 - (" + b + "y)^2\\). A difference of squares factors into a sum and a difference of the two square roots. As a trinomial the middle term is \\(0\\): a pair of numbers multiplying to the negative constant term and adding to \\(0\\) must be opposites, which is why the two factors differ only in sign." +
-      u3Alg([poly + " &= " + keyRaw]) +
-      "The factored form is <b>" + u3M(keyRaw) + "</b>.";
-    return mcq("Factor the polynomial \\(" + poly + "\\).",
-      u3M(keyRaw), shuffle(cands).slice(0, 3), solT, { t: "facT", P: P, Q: Q, poly: poly });
+    /* named errors, all with the greatest common factor carried out
+       front unless the error is dropping it: same sign twice, the
+       square used instead of its root, the leading coefficient
+       dropped, a root off by one, the common factor forgotten */
+    addT(gT + "(" + f2 + ")(" + f2 + ")");
+    addT(gT + "(" + f1 + ")(" + f1 + ")");
+    addT(gT + "(" + u3Str([[AT, 1, 0], [BT * BT, 0, 1]]) + ")(" + u3Str([[AT, 1, 0], [-BT * BT, 0, 1]]) + ")");
+    addT(gT + "(" + u3Str([[1, 1, 0], [BT, 0, 1]]) + ")(" + u3Str([[1, 1, 0], [-BT, 0, 1]]) + ")");
+    addT(gT + "(" + u3Str([[AT, 1, 0], [BT + 1, 0, 1]]) + ")(" + f2 + ")");
+    addT(gT + "(" + u3Str([[AT + 1, 1, 0], [BT, 0, 1]]) + ")(" + u3Str([[AT + 1, 1, 0], [-BT, 0, 1]]) + ")");
+    if (GT > 1) addT("(" + f1 + ")(" + f2 + ")");
+    var rootX = AT === 1 ? "x" : AT + "x", rootY = BT === 1 ? "y" : BT + "y";
+    var solT = (GT > 1
+        ? "First factor out the greatest common factor \\(" + GT + "\\): \\(" + poly + " = " + GT + "(" + quoT + ")\\). The polynomial that remains is a difference of squares, "
+        : "The terms have no common factor. The polynomial is a difference of squares, ") +
+      "\\(" + quoT + " = (" + rootX + ")^2 - (" + rootY + ")^2\\), so it factors into a sum and a difference of the two square roots, and neither binomial has a common factor left inside it." +
+      u3Alg(GT > 1 ? [poly + " &= " + GT + "(" + quoT + ")", "&= " + keyRaw] : [poly + " &= " + keyRaw]) +
+      "The fully factored form is <b>" + u3M(keyRaw) + "</b>.";
+    return mcq("Factor the polynomial \\(" + poly + "\\) fully.",
+      u3M(keyRaw), shuffle(cands).slice(0, 3), solT, { t: "facT", g: GT, P: P, Q: Q, poly: poly });
   }
   var v = pick(["x", "y"]);
   var a2 = ri(1, 5), b2 = ri(1, 9);
-  var prod = [a2 * a2, 0, -b2 * b2];
-  var poly2 = u3PC(prod, v);
-  var facs = [[a2, b2], [a2, -b2]];
-  var keyRaw2 = u3FacRaw("", facs, v);
-  var sqTerm = a2 === 1 ? v + "^2" : (a2 * a2) + v + "^2";
-  var sol = "Each term is a perfect square: \\(" + poly2 + " = (" + a2 + v + ")^2 - " + b2 + "^2\\). Written as a trinomial, this is \\(" + sqTerm + " + 0" + v + " - " + (b2 * b2) + "\\), the case where the middle coefficient is \\(0\\). A factor pair of \\(-" + (b2 * b2) + "\\) that adds to \\(0\\) must consist of opposites, \\(" + b2 + "\\) and \\(-" + b2 + "\\), so the factors differ only in sign." +
-    u3Alg([poly2 + " &= " + keyRaw2]) +
-    "The factored form is <b>" + u3M(keyRaw2) + "</b>.";
-  return mcq("Factor the polynomial \\(" + poly2 + "\\).",
-    u3M(keyRaw2), u3FacDistr("", facs, v, prod, 3), sol,
-    { t: "fac", g: "", parts: facs, v: v });
+  var d2 = u3GCD(a2, b2), G2 = d2 * d2, A2 = a2 / d2, B2 = b2 / d2;
+  var gRaw2 = G2 > 1 ? "" + G2 : "";
+  var quo2 = [A2 * A2, 0, -B2 * B2];
+  var poly2 = u3PC([a2 * a2, 0, -b2 * b2], v);
+  var quoStr2 = u3PC(quo2, v);
+  var facs = [[A2, B2], [A2, -B2]];
+  var keyRaw2 = u3FacRaw(gRaw2, facs, v);
+  var rootV = A2 === 1 ? v : A2 + v;
+  var sol = (G2 > 1
+      ? "First factor out the greatest common factor \\(" + G2 + "\\): \\(" + poly2 + " = " + G2 + "(" + quoStr2 + ")\\). The polynomial that remains is a difference of squares, "
+      : "The terms have no common factor. The polynomial is a difference of squares, ") +
+    "\\(" + quoStr2 + " = (" + rootV + ")^2 - " + B2 + "^2\\), so it factors into a sum and a difference of the two square roots, and neither binomial has a common factor left inside it." +
+    u3Alg(G2 > 1 ? [poly2 + " &= " + G2 + "(" + quoStr2 + ")", "&= " + keyRaw2] : [poly2 + " &= " + keyRaw2]) +
+    "The fully factored form is <b>" + u3M(keyRaw2) + "</b>.";
+  return mcq("Factor the polynomial \\(" + poly2 + "\\) fully.",
+    u3M(keyRaw2), u3FacDistr(gRaw2, facs, v, quo2, 3), sol,
+    { t: "fac", g: gRaw2, parts: facs, v: v });
 });
 // LEVELBASIS: u2-pk-domain-range=direct recall
 E("u2-pk-domain-range",2,["3.17"],1,"gen",function(){
