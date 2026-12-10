@@ -1,10 +1,16 @@
 #!/usr/bin/env node
-/* u3-factor-trinomial GCF check (Dec 10, 2026).
+/* u3-factor-trinomial GCF check (Dec 10, 2026), extended the same
+   day for the level split.
    The difference-of-squares family dealt A, B in 2..9 independently and
    keyed (Ax - By)(Ax + By), so 26 of 64 pairs left g^2 inside the
    factors. Jason's ruling: fully factored includes the GCF factored
-   out as the first step. This check drives the actual generator through
-   every parameter combination of both families (queued ri/pick/random),
+   out as the first step. His criterion the same day: factoring a GCF
+   and then a difference of squares moves an item from Level 1 to
+   Level 2, so the GCF-bearing pairs now deal from
+   u3-factor-diff-squares-gcf (Level 2) and u3-factor-trinomial
+   (Level 1) keeps the monic family and the coprime pairs.
+   This check drives the actual generators through
+   every parameter combination of all three spaces (queued ri/pick/random),
    parses the PRINTED stem, options and solution equations with an
    independent recursive-descent evaluator (never the generator's
    formulas), and confirms: the key expands to the stem, the GCF is
@@ -12,7 +18,14 @@
    nonconstant, exactly four options, no distractor algebraically
    equal to the original or another option, the difference-of-squares
    solution opens with the GCF step or check, and every equation
-   displayed in the solution is true. A random deal sweep follows. */
+   displayed in the solution is true. It also pins the split itself:
+   no Level 1 difference of squares carries a coefficient GCF, every
+   Level 2 deal does, the two prompt spaces are disjoint and together
+   are exactly the 128 prompts the family dealt before the split, the
+   monic space is untouched, and the new entry's registration matches
+   the unit's Level 2 factoring entries. A random deal sweep of both
+   entries follows.
+     node tests/check-factor-trinomial-2200.js */
 const fs = require("fs");
 const ROOT = "/home/hatch/workspace/review-app-unified";
 let fails = 0, checks = 0;
@@ -28,7 +41,16 @@ var BANK = [];
 function E(id, unit, indicators, level, kind, gen, hints){ BANK.push({id, unit, indicators, level, kind, gen, hints}); }
 eval(fs.readFileSync(ROOT + "/banks/math-2200.js", "utf8"));
 const entry = BANK.find(e => e.id === "u3-factor-trinomial");
-if (!entry) { console.log("FAIL entry missing"); process.exit(1); }
+const entry2 = BANK.find(e => e.id === "u3-factor-diff-squares-gcf");
+if (!entry || !entry2) { console.log("FAIL entry missing"); process.exit(1); }
+/* registration of the split (December 10, 2026) */
+ok(entry.level === 1 && entry.unit === 3 && entry.indicators.join() === "3.15", "u3-factor-trinomial stays Unit 3, 3.15, Level 1");
+ok(entry2.level === 2 && entry2.unit === 3 && entry2.indicators.join() === "3.15" && !entry2.pkFlag,
+   "u3-factor-diff-squares-gcf is Unit 3, 3.15, Level 2, regular");
+ok((window.__BANK_CRMARKS || {})["u3-factor-diff-squares-gcf"] === 2, "split entry carries 2 CR marks, like its Level 2 factoring siblings");
+ok((window.__BANK_BIMODAL || {})["u3-factor-diff-squares-gcf"] === "b", "split entry is bimodal class b, like its Level 2 factoring siblings");
+ok(/December 10, 2026 criterion/.test((window.__BANK_LEVELBASIS || {})["u3-factor-diff-squares-gcf"] || ""),
+   "split entry LEVELBASIS cites Jason's December 10, 2026 criterion");
 
 /* --- independent evaluator for printed TeX algebra in x, y, u, v --- */
 function evaluate(tex, env){
@@ -146,34 +168,69 @@ pick = function(arr){ if (!pickQ.length) throw new Error("pick queue empty"); co
   if (!arr.includes(v)) throw new Error("queued pick " + v + " not in " + arr); return v; };
 Math.random = function(){ return randQ.length ? randQ.shift() : 0.42; };
 
-let monicDeals = 0, diffDeals = 0, diffGcf = 0;
+let monicDeals = 0, diffDeals = 0, gcfDeals = 0;
+const monicPrompts = new Set(), l1Prompts = new Set(), l2Prompts = new Set();
 for (let r1 = -9; r1 <= 9; r1++) for (let r2 = -9; r2 <= 9; r2++){
   if (r1 === 0 || r2 === 0) continue;
   pickQ = ["monic"]; riQ = [r1, r2]; randQ = [];
-  checkDeal(entry.gen(), "monic r1=" + r1 + " r2=" + r2);
+  const q = entry.gen(); monicPrompts.add(q.prompt);
+  checkDeal(q, "monic r1=" + r1 + " r2=" + r2);
   monicDeals++;
 }
+ok(monicDeals === 324 && monicPrompts.size === 171,
+   "monic space untouched: 324 ordered root pairs, 171 distinct prompts, saw " + monicDeals + "/" + monicPrompts.size);
+/* the pre-split difference-of-squares space, stated from its
+   parameter ranges alone: square roots 2..9, one variable or two */
+const preSplit = new Set();
+for (let A = 2; A <= 9; A++) for (let B = 2; B <= 9; B++) for (const twoVar of [true, false])
+  preSplit.add("Factor fully: \\(" + (A*A) + "x^2 - " + (B*B) + (twoVar ? "y^2" : "") + "\\)");
+ok(preSplit.size === 128, "pre-split space is 128 prompts, saw " + preSplit.size);
 for (let A = 2; A <= 9; A++) for (let B = 2; B <= 9; B++) for (const twoVar of [true, false]){
-  pickQ = ["diffsq"]; riQ = [A, B]; randQ = [twoVar ? 0.25 : 0.75];
-  const q = entry.gen();
-  const label = "diffsq A=" + A + " B=" + B + " twoVar=" + twoVar;
-  checkDeal(q, label);
-  ok(q.prompt.startsWith("Factor fully:"), label + " stem says Factor fully: " + q.prompt);
   const d = gcd(A, B) ** 2;
-  if (d > 1){ diffGcf++;
-    ok(q.solution.startsWith("First factor out the greatest common factor."), label + " solution opens with GCF step");
-  } else {
-    ok(q.solution.startsWith("First check for a greatest common factor:"), label + " solution opens with GCF check");
-  }
-  diffDeals++;
+  const label = (d > 1 ? "L2 gcf" : "L1 diffsq") + " A=" + A + " B=" + B + " twoVar=" + twoVar;
+  let q;
+  if (d > 1){ pickQ = []; riQ = [A, B]; randQ = [twoVar ? 0.25 : 0.75]; q = entry2.gen(); l2Prompts.add(q.prompt); gcfDeals++; }
+  else { pickQ = ["diffsq"]; riQ = [A, B]; randQ = [twoVar ? 0.25 : 0.75]; q = entry.gen(); l1Prompts.add(q.prompt); diffDeals++; }
+  const got = checkDeal(q, label);
+  ok(q.prompt.startsWith("Factor fully:"), label + " stem says Factor fully: " + q.prompt);
+  if (got) ok(coeffGcf(got.stem) === d, label + " printed stem coefficient GCF is " + d + ", saw " + coeffGcf(got.stem));
+  if (d > 1) ok(q.solution.startsWith("First factor out the greatest common factor."), label + " solution opens with GCF step");
+  else ok(q.solution.startsWith("First check for a greatest common factor:"), label + " solution opens with GCF check");
 }
+ok(diffDeals === 76 && gcfDeals === 52, "split sizes 76 coprime / 52 GCF, saw " + diffDeals + "/" + gcfDeals);
+ok(l1Prompts.size === 76 && l2Prompts.size === 52, "distinct prompts 76 / 52, saw " + l1Prompts.size + "/" + l2Prompts.size);
+ok([...l1Prompts].every(p => !l2Prompts.has(p)), "the two halves are disjoint");
+ok([...preSplit].every(p => l1Prompts.has(p) || l2Prompts.has(p)) &&
+   [...l1Prompts, ...l2Prompts].every(p => preSplit.has(p)),
+   "combined space is exactly the pre-split 128 prompts, nothing lost and nothing added");
 ri = realRi; pick = realPick; Math.random = realRandom;
 
-/* --- random sweep through the real ri/pick --- */
-let sweep = 0;
-for (let n = 0; n < 20000; n++){ checkDeal(entry.gen(), "sweep " + n); sweep++; }
+/* --- random sweeps through the real ri/pick --- */
+let sweep = 0, sweepMonic = 0, sweepL1Diff = 0, sweep2 = 0, sweep2TwoVar = 0;
+const seenL1 = new Set(), seenL2 = new Set();
+for (let n = 0; n < 20000; n++){
+  const q = entry.gen(); const got = checkDeal(q, "L1 sweep " + n); sweep++;
+  if (q.prompt.startsWith("Factor fully:")){
+    sweepL1Diff++; seenL1.add(q.prompt);
+    if (got) ok(coeffGcf(got.stem) === 1, "L1 sweep difference of squares carries no GCF: " + q.prompt);
+  } else sweepMonic++;
+}
+for (let n = 0; n < 20000; n++){
+  const q = entry2.gen(); const got = checkDeal(q, "L2 sweep " + n); sweep2++; seenL2.add(q.prompt);
+  if (/y\^2/.test(q.prompt)) sweep2TwoVar++;
+  if (got) ok(coeffGcf(got.stem) > 1, "L2 sweep deal carries a GCF: " + q.prompt);
+  ok(q.solution.startsWith("First factor out the greatest common factor."), "L2 sweep solution opens with the GCF step");
+}
+ok(seenL1.size === 76 && seenL2.size === 52,
+   "sweeps reach every prompt of both halves, saw " + seenL1.size + "/76 and " + seenL2.size + "/52");
+ok(Math.abs(sweepMonic / sweep - 0.5) < 0.03,
+   "Level 1 family coin unchanged, monic share " + (sweepMonic / sweep).toFixed(3));
+ok(Math.abs(sweep2TwoVar / sweep2 - 0.5) < 0.03,
+   "Level 2 two-variable coin half and half, share " + (sweep2TwoVar / sweep2).toFixed(3));
 
-console.log("u3-factor-trinomial: " + monicDeals + " monic + " + diffDeals +
-  " difference-of-squares exhaustive deals (" + diffGcf + " carrying a GCF), " +
-  sweep + " random deals, " + checks + " checks, " + fails + " failures");
+console.log("u3-factor-trinomial + u3-factor-diff-squares-gcf: " + monicDeals + " monic + " + diffDeals +
+  " coprime + " + gcfDeals + " GCF exhaustive deals, " +
+  sweep + " + " + sweep2 + " random deals (monic share " + (sweepMonic / sweep).toFixed(3) +
+  ", Level 2 two-variable share " + (sweep2TwoVar / sweep2).toFixed(3) + "), " +
+  checks + " checks, " + fails + " failures");
 process.exit(fails ? 1 : 0);

@@ -73,7 +73,16 @@ eval(fs.readFileSync(ROOT + "/banks/math-2200.js", "utf8"));
    the CR manifest to 239 keys and 526 marks, denominations 2x144 and
    3x58, and the Unit 2 per-unit total to 39. Values verified from the
    assembled bank the same day. */
-ok(BANK.length === 304, "BANK has 304 entries, saw " + BANK.length);
+/* Pin update, December 10, 2026 (difference-of-squares level split,
+   Jason's criterion that factoring a GCF and then a difference of
+   squares is Level 2 work): u3-factor-diff-squares-gcf (Unit 3, 3.15,
+   Level 2, 2 marks, bimodal class b) split out of u3-factor-trinomial,
+   taking the bank to 305, the CR manifest to 240 keys and 528 marks,
+   denominations 2x145, and the Unit 3 per-unit total to 68. No prior
+   knowledge entry moved: u3-pk-diff-squares is untouched pending
+   Jason's call, so the flagged 75 below stand. Values verified from
+   the assembled bank the same day. */
+ok(BANK.length === 305, "BANK has 305 entries, saw " + BANK.length);
 const cr = window.__BANK_CRMARKS || {};
 const crKeys = Object.keys(cr);
 /* Pin update, November 20, 2026 (reverse bimodal registration, Level 2): census pins updated to the bank after the registration of the 52 strippable entries (29 class a, 23 class b, 115 marks) per Bimodal-Classification-SR-Pools-Math-2026-11-20.md (Mathematics 2200: CR manifest 210 entries); values verified from the assembled bank the same day. No bank content was changed to fit this gate. */
@@ -82,22 +91,22 @@ const crKeys = Object.keys(cr);
    ask what the next step is, unanswerable without the choices); the
    manifest drops to 209 keys and 453 marks. Values verified from the
    assembled bank the same day. */
-ok(crKeys.length === 239, "__BANK_CRMARKS has 239 keys, saw " + crKeys.length);
+ok(crKeys.length === 240, "__BANK_CRMARKS has 240 keys, saw " + crKeys.length);
 const bankIds = new Set(BANK.map(e => e.id));
 ok(crKeys.every(k => bankIds.has(k)), "every CR key is a bank entry id");
 ok(bankIds.size === BANK.length, "entry ids are unique");
 const denom = {};
 let crSum = 0;
 crKeys.forEach(k => { denom[cr[k]] = (denom[cr[k]] || 0) + 1; crSum += cr[k]; });
-ok(JSON.stringify(denom) === JSON.stringify({ 1: 29, 2: 144, 3: 58, 4: 5, 5: 3 }), "CR denominations (the standalone map 1x24, 2x68, 3x31, 4x4, plus the November 19, 2026 pass 5 additions 1x5, 2x21, 3x19, plus the November 19, 2026 bimodal build: nineteen entries out at 2x5, 3x12, 4x2 and five written entries in at 4x2, 5x3, minus the November 25, 2026 removal of u3-derive-formula at 4 marks, plus the December 2, 2026 Route 2 build: four written entries in at 3x2, 4x2, plus the December 3, 2026 Level 2 depth build in Unit 1: fourteen entries in at 2x10, 3x4, plus the December 3, 2026 Level 2 depth build in Unit 2: twelve entries in at 2x9, 3x3), saw " + JSON.stringify(denom));
-ok(crSum === 526, "CR marks sum to 526, saw " + crSum);
+ok(JSON.stringify(denom) === JSON.stringify({ 1: 29, 2: 145, 3: 58, 4: 5, 5: 3 }), "CR denominations (the standalone map 1x24, 2x68, 3x31, 4x4, plus the November 19, 2026 pass 5 additions 1x5, 2x21, 3x19, plus the November 19, 2026 bimodal build: nineteen entries out at 2x5, 3x12, 4x2 and five written entries in at 4x2, 5x3, minus the November 25, 2026 removal of u3-derive-formula at 4 marks, plus the December 2, 2026 Route 2 build: four written entries in at 3x2, 4x2, plus the December 3, 2026 Level 2 depth build in Unit 1: fourteen entries in at 2x10, 3x4, plus the December 3, 2026 Level 2 depth build in Unit 2: twelve entries in at 2x9, 3x3, plus the December 10, 2026 difference-of-squares level split: u3-factor-diff-squares-gcf in at 2 marks), saw " + JSON.stringify(denom));
+ok(crSum === 528, "CR marks sum to 528, saw " + crSum);
 ok(cr["u1-quadrant"] === 1 && cr["u7-tangent-param"] === 4 && cr["u8-inequality-design"] === 3 && cr["u1-terminal-point-cr"] === 3 && cr["u4-rationalize-binomial"] === 3 && cr["u6-wcr-drone-height"] === 5 && cr["u9-wcr-geo-series-views"] === 5,
    "CR spot values match the standalone map (u1-quadrant 1, u7-tangent-param 4, u8-inequality-design 3, u1-terminal-point-cr 3, u4-rationalize-binomial 3), with two bimodal-build written entries (u6-wcr-drone-height 5, u9-wcr-geo-series-views 5) in place of u2-evaluate-claim and u9-derive-formulas, which the build moved out of the manifest");
 
 const census = {}, perUnit = {};
 BANK.forEach(e => { perUnit[e.unit] = (perUnit[e.unit] || 0) + 1; e.indicators.forEach(c => { census[c] = (census[c] || 0) + 1; }); });
-const wantPerUnit = { 1: 48, 2: 39, 3: 67, 4: 25, 5: 27, 6: 26, 7: 22, 8: 22, 9: 28 };
-ok(JSON.stringify(perUnit) === JSON.stringify(wantPerUnit), "per-unit counts match the standalone plus the PK tranche and the November 19, 2026 pass 5 additions, plus the bimodal build additions in Units 6 to 9, plus the December 2, 2026 Route 2 build in Units 1, 3 and 4, plus the December 3, 2026 Level 2 depth build in Unit 1, plus the December 3, 2026 Level 2 depth build in Unit 2 (48/39/67/25/27/26/22/22/28), saw " + JSON.stringify(perUnit));
+const wantPerUnit = { 1: 48, 2: 39, 3: 68, 4: 25, 5: 27, 6: 26, 7: 22, 8: 22, 9: 28 };
+ok(JSON.stringify(perUnit) === JSON.stringify(wantPerUnit), "per-unit counts match the standalone plus the PK tranche and the November 19, 2026 pass 5 additions, plus the bimodal build additions in Units 6 to 9, plus the December 2, 2026 Route 2 build in Units 1, 3 and 4, plus the December 3, 2026 Level 2 depth build in Unit 1, plus the December 3, 2026 Level 2 depth build in Unit 2, plus the December 10, 2026 difference-of-squares level split in Unit 3 (48/39/68/25/27/26/22/22/28), saw " + JSON.stringify(perUnit));
 
 /* The prior knowledge pin (Nov 15, 2026, the PK tranche): the
    flagged set is exactly these 75 entries (the 72 tranche entries

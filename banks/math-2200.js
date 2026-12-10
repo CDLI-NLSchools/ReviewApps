@@ -3737,6 +3737,7 @@ BANK.forEach(function(e){var t=PKT_U2[e.id];if(t){e.pkFlag=true;e.pkSrc=t.src;e.
 // CRMARKS: u3-error-expand=2
 // CRMARKS: u3-factor-common=1
 // CRMARKS: u3-factor-completely=2
+// CRMARKS: u3-factor-diff-squares-gcf=2
 // CRMARKS: u3-factor-func-diff=2
 // CRMARKS: u3-factor-negative=2
 // CRMARKS: u3-factor-pst=2
@@ -3792,6 +3793,7 @@ BANK.forEach(function(e){var t=PKT_U2[e.id];if(t){e.pkFlag=true;e.pkSrc=t.src;e.
 // BIMODAL: u3-factor-pst=b
 // BIMODAL: u3-factor-negative=b
 // BIMODAL: u3-factor-func-diff=b
+// BIMODAL: u3-factor-diff-squares-gcf=b
 // BIMODAL: u3-factor-completely=b
 // BIMODAL: u3-discriminant-range=b
 // BIMODAL: u3-derive-late-steps=b
@@ -3984,26 +3986,17 @@ E("u3-roots-zeros",3,["4.9"],1,"gen",function(){
   return qz;
 });
 
-/* ---------- 3.15: factor trinomials and differences of squares (L1; the non-monic family was split out as u3-factor-trinomial-nonmonic under ruling 8, Nov 13, 2026) ---------- */
-E("u3-factor-trinomial",3,["3.15"],1,"gen",function(){
-  var fam=pick(["monic","diffsq"]);
-  if(fam==="monic"){
-    var r1=ri(-9,9), r2=ri(-9,9), att=0;
-    while(att<200 && (r1===0 || r2===0)){ att++; r1=ri(-9,9); r2=ri(-9,9); }
-    var b=-(r1+r2), c=r1*r2;
-    var key=u3TwoFac(u3FacS(r1), u3FacS(r2));
-    function expM(x,y){ return [1, -(x+y), x*y]; }
-    var candRoots=[[-r1,r2],[r1,-r2],[-r1,-r2],[r1+1,r2-1],[r1-1,r2+1],[r1+2,r2],[r1,r2+2]];
-    var cands=[];
-    candRoots.forEach(function(pr){ var e=expM(pr[0],pr[1]);
-      if(e[1]!==b || e[2]!==c) cands.push(u3TwoFac(u3FacS(pr[0]), u3FacS(pr[1]))); });
-    return mcq("Factor: \\("+u3QuadS(1,b,c)+"\\)",
-      "\\("+key+"\\)", u3Opts("\\("+key+"\\)", cands.map(function(s){ return "\\("+s+"\\)"; })),
-      "Look for two numbers with product \\("+c+"\\) and sum \\("+b+"\\): the numbers are \\("+(-r1)+"\\) and \\("+(-r2)+"\\), since \\(("+(-r1)+") \\times ("+(-r2)+") = "+c+"\\) and \\(("+(-r1)+") + ("+(-r2)+") = "+b+"\\)."+
-      "\\[ "+u3QuadS(1,b,c)+" = "+key+" \\]"+
-      "So the factorization is <b>\\("+key+"\\)</b>.",
-      {fam:fam});
-  }
+/* Shared difference-of-squares question for u3-factor-trinomial
+   (Level 1, coprime square roots only) and
+   u3-factor-diff-squares-gcf (Level 2, a greatest common factor
+   to extract first), split December 10, 2026 under Jason's
+   criterion that factoring a GCF and then a difference of
+   squares is Level 2 work. Given the square roots A and B and
+   the two-variable coin, the question is the one the
+   u3-factor-trinomial difference-of-squares family dealt before
+   the split, word for word, so the two entries together deal
+   exactly its old space and no prompt is reachable from both. */
+function u3DiffSqQ(A,B,twoVar){
   /* difference of squares. Fully factored includes the GCF first
      (Jason, Dec 10, 2026): the two coefficients share g^2 where g is
      the gcd of the square roots, so the common factor comes out
@@ -4011,7 +4004,6 @@ E("u3-factor-trinomial",3,["3.15"],1,"gen",function(){
      primitive, the same treatment as u3-pk-diff-squares. The reduced
      factors are linear and nonconstant on every deal, so nothing
      factors further and no guard is needed. */
-  var A=ri(2,9), B=ri(2,9), twoVar=Math.random()<0.5;
   var g=u3Gcd(A,B), d=g*g, A1=A/g, B1=B/g;
   var stemExpr=(A*A)+"x^2 - "+(B*B)+(twoVar?"y^2":"");
   var rest=twoVar ? u3Str([[A1*A1,2,0],[-B1*B1,0,2]]) : u3PC([A1*A1,0,-B1*B1],"x");
@@ -4043,7 +4035,66 @@ E("u3-factor-trinomial",3,["3.15"],1,"gen",function(){
     firstStep3+"A difference of squares factors as \\(u^2 - v^2 = (u - v)(u + v)\\):"+
     "\\[ "+stemExpr+" = "+key3+" \\]"+
     "So the fully factored form is <b>\\("+key3+"\\)</b>.",
-    {fam:fam, A:A, B:B, d:d, twoVar:twoVar});
+    {fam:"diffsq", A:A, B:B, d:d, twoVar:twoVar});
+}
+
+/* ---------- 3.15: factor trinomials and differences of squares (L1; the non-monic family was split out as u3-factor-trinomial-nonmonic under ruling 8, Nov 13, 2026, and the GCF-bearing differences of squares as u3-factor-diff-squares-gcf, December 10, 2026) ---------- */
+E("u3-factor-trinomial",3,["3.15"],1,"gen",function(){
+  var fam=pick(["monic","diffsq"]);
+  if(fam==="monic"){
+    var r1=ri(-9,9), r2=ri(-9,9), att=0;
+    while(att<200 && (r1===0 || r2===0)){ att++; r1=ri(-9,9); r2=ri(-9,9); }
+    var b=-(r1+r2), c=r1*r2;
+    var key=u3TwoFac(u3FacS(r1), u3FacS(r2));
+    function expM(x,y){ return [1, -(x+y), x*y]; }
+    var candRoots=[[-r1,r2],[r1,-r2],[-r1,-r2],[r1+1,r2-1],[r1-1,r2+1],[r1+2,r2],[r1,r2+2]];
+    var cands=[];
+    candRoots.forEach(function(pr){ var e=expM(pr[0],pr[1]);
+      if(e[1]!==b || e[2]!==c) cands.push(u3TwoFac(u3FacS(pr[0]), u3FacS(pr[1]))); });
+    return mcq("Factor: \\("+u3QuadS(1,b,c)+"\\)",
+      "\\("+key+"\\)", u3Opts("\\("+key+"\\)", cands.map(function(s){ return "\\("+s+"\\)"; })),
+      "Look for two numbers with product \\("+c+"\\) and sum \\("+b+"\\): the numbers are \\("+(-r1)+"\\) and \\("+(-r2)+"\\), since \\(("+(-r1)+") \\times ("+(-r2)+") = "+c+"\\) and \\(("+(-r1)+") + ("+(-r2)+") = "+b+"\\)."+
+      "\\[ "+u3QuadS(1,b,c)+" = "+key+" \\]"+
+      "So the factorization is <b>\\("+key+"\\)</b>.",
+      {fam:fam});
+  }
+  /* Difference of squares, coprime square roots only: a pair
+     whose coefficients share a greatest common factor is dealt
+     by u3-factor-diff-squares-gcf at Level 2 (Jason's criterion,
+     December 10, 2026: factoring a GCF and then a difference of
+     squares moves an item from Level 1 to Level 2). The family
+     coin above is unchanged, so this entry still deals monic
+     trinomials and differences of squares half and half; only
+     the pairs inside the second family are restricted. */
+  var A, B, attD=0;
+  while(attD<300){ attD++; A=ri(2,9); B=ri(2,9); if(u3Gcd(A,B)===1) break; }
+  return u3DiffSqQ(A,B,Math.random()<0.5);
+});
+
+/* ---------- 3.15: factor a difference of squares with a greatest common factor (L2; split from u3-factor-trinomial, December 10, 2026) ---------- */
+/* Jason's criterion, December 10, 2026: factoring a GCF and then
+   a difference of squares moves an item from Level 1 to Level 2,
+   and a fully factored key extracts the GCF first. This entry
+   carries exactly the GCF-bearing half of the old
+   u3-factor-trinomial difference-of-squares space (square roots
+   2 to 9 sharing a common factor, one variable or two on the
+   same coin), through the shared u3DiffSqQ, so the stems,
+   named-error distractors and GCF-first worked solution are the
+   ones that family already dealt. The indicator stays 3.15
+   alone, the guide's a^2x^2 - b^2y^2 form, as the GCF-bearing
+   deals of u3-factor-trinomial-nonmonic stay 3.15 alone; the
+   marks and bimodal class match the other Level 2 factoring
+   entries of the unit (2 marks, class b). No existing Level 2
+   entry could carry the space without changing its construct:
+   u3-factor-completely is 3.14 common-factor work on a monic
+   trinomial, u3-factor-trinomial-nonmonic is the non-monic
+   trinomial, and the 3.17 entries factor function expressions,
+   not the plain form. */
+// LEVELBASIS: u3-factor-diff-squares-gcf=extract the greatest common factor first, then factor the difference of squares (3.15); Level 2 under Jason's December 10, 2026 criterion that a GCF step before a difference of squares moves the item out of Level 1
+E("u3-factor-diff-squares-gcf",3,["3.15"],2,"gen",function(){
+  var A, B, att=0;
+  while(att<300){ att++; A=ri(2,9); B=ri(2,9); if(u3Gcd(A,B)>1) break; }
+  return u3DiffSqQ(A,B,Math.random()<0.5);
 });
 
 /* ---------- 3.15: factor non-monic trinomials (L2; split from u3-factor-trinomial under ruling 8, Nov 13, 2026) ---------- */
@@ -4748,12 +4799,30 @@ E("u3-method-choice",3,["4.13"], 2,"gen",function(){
    where the prior knowledge map names a skill no feeder entry
    assesses. Spec: Math-2200-PK-Tranche-Spec-2026-11-15.md. */
 
-/* u3-pk-gcf: borrowed verbatim from math-1201 entry u3-gcf (math-1201:3.10). */
+/* u3-pk-gcf: borrowed from math-1201 entry u3-gcf (math-1201:3.10); the
+   quotient guarded unfactorable Dec 10, 2026 (below). */
 E("u3-pk-gcf",3,["3.14"], 2, "gen", function () {
   var gp = ri(0, 2), gn, tries = 0;
   if (gp === 0) gn = ri(2, 7); else gn = pick([1, 2, 3, 4, 5, 6]);
   var A = ri(1, 6), B = u3Nz(-6, 6), C = u3Nz(-6, 6);
-  while (u3GCD3(A, Math.abs(B), Math.abs(C)) !== 1 && tries < 60) { tries++; A = ri(1, 6); B = u3Nz(-6, 6); C = u3Nz(-6, 6); }
+  /* The stem asks for the polynomial in factored form, and a factoring
+     stem carries the full-factorization expectation whether or not it
+     says "fully" (Jason, Dec 10, 2026: students are taught to factor
+     fully or they will not receive full marks). What this entry checks
+     is the greatest common factor, so, like u3-factor-common, the
+     quotient is dealt unfactorable rather than the factorization being
+     carried through a trinomial step the entry was never meant to
+     assess. The quotient is always a genuine quadratic, A >= 1 with C
+     nonzero (so x is not a factor of it), and a primitive quadratic
+     factors over the integers exactly when B^2 - 4AC is a perfect
+     square, zero included; those quotients are redrawn. The monomial
+     in front is drawn first and keeps its full range. */
+  function unusable() {
+    var disc = B * B - 4 * A * C, dsq = Math.sqrt(disc);
+    return u3GCD3(A, Math.abs(B), Math.abs(C)) !== 1 ||
+           (disc >= 0 && dsq === Math.floor(dsq));
+  }
+  while (unusable() && tries < 60) { tries++; A = ri(1, 6); B = u3Nz(-6, 6); C = u3Nz(-6, 6); }
   var quo = [A, B, C];
   var polyTerms = [[gn * A, gp + 2, 0], [gn * B, gp + 1, 0], [gn * C, gp, 0]];
   var polyRaw = u3Str(polyTerms);
@@ -4761,7 +4830,12 @@ E("u3-pk-gcf",3,["3.14"], 2, "gen", function () {
   var keyRaw = gRaw + u3Par(quo, "x");
   var cands = [], seen = {};
   function addCand(s) { if (s !== keyRaw && !seen[s]) { seen[s] = 1; cands.push(u3M(s)); } }
-  /* partial factor: only part of the common factor is removed */
+  /* Partial factor: only part of the common factor is removed. This one
+     option is deliberately equal in value to the key, and stays: the stem
+     names the greatest common factor, and the factor in front of this
+     option is not it, so the trap assesses exactly the form the question
+     asks for. Every other candidate differs from the original, and from
+     the others, in value. */
   if (gn > 1) {
     var divs = [];
     for (var d = 1; d < gn; d++) if (gn % d === 0) divs.push(d);
@@ -4776,7 +4850,7 @@ E("u3-pk-gcf",3,["3.14"], 2, "gen", function () {
   addCand(gRaw + u3Par([A, B, -C], "x"));
   addCand(gRaw + u3Par([A + 1, B, C], "x"));
   var prompt = "Determine the greatest common factor of the terms of \\(" + polyRaw + "\\), and express the polynomial in factored form.";
-  var sol = "Every term contains the factor \\(" + gRaw + "\\). Dividing each term by \\(" + gRaw + "\\) leaves \\(" + u3PC(quo, "x") + "\\), whose terms share no further common factor." +
+  var sol = "Every term contains the factor \\(" + gRaw + "\\). Dividing each term by \\(" + gRaw + "\\) leaves \\(" + u3PC(quo, "x") + "\\), whose terms share no further common factor, and no two integers multiply to \\((" + A + ")(" + C + ") = " + (A * C) + "\\) and add to \\(" + B + "\\), so that trinomial does not factor further over the integers." +
     u3Alg([polyRaw + " &= " + keyRaw]) +
     "In factored form, the polynomial is <b>" + u3M(keyRaw) + "</b>.";
   return mcq(prompt, u3M(keyRaw), shuffle(cands).slice(0, 3), sol,
@@ -5113,21 +5187,52 @@ E("u3-factor-completely",3,["3.14"],2,"gen",function(){
 
 /* ---------- 3.14: factor out a negative common factor (L2) ---------- */
 E("u3-factor-negative",3,["3.14"],2,"gen",function(){
-  var d = ri(2,6), p = ri(-9,9), q = 0, att = 0;
-  while(att < 200){ att++; q = ri(-9,9); if(q !== 0) break; }
+  var d = ri(2,6), p = ri(-9,9), qs = [], t;
+  /* "Factor completely" must be true of the key (Dec 10, 2026). This
+     entry assesses 3.14, identifying the common factor, with the
+     negative sign as its demand; factoring the trinomial that remains
+     is 3.15, and u3-factor-completely already carries a common factor
+     through a factorable trinomial. So, like u3-factor-common, the
+     trinomial left in brackets is dealt irreducible over the integers:
+     a monic x^2 + px + q with q nonzero (so x is not a factor either)
+     factors over the integers exactly when p^2 - 4q is a perfect
+     square, and q is drawn from the values for which it is not. Drawing
+     q from the allowed list, rather than redrawing the pair, keeps d
+     and p uniform over their full ranges. The stem's coefficient GCF
+     is exactly d, since the trinomial in brackets is monic, and the
+     negative sign is taken out with it so the brackets lead positive. */
+  for(t = -9; t <= 9; t++){
+    if(t === 0) continue;
+    var disc = p*p - 4*t, dsq = Math.sqrt(disc);
+    if(disc >= 0 && dsq === Math.floor(dsq)) continue;
+    qs.push(t);
+  }
+  var q = pick(qs);
   var Q = u3QuadS(-d, -d*p, -d*q), inside = u3QuadS(1, p, q);
   var key = "-" + d + "(" + inside + ")";
-  var cands = [ d + "(" + inside + ")",
-                "-" + d + "(" + u3QuadS(1, -p, q) + ")",
-                "-" + d + "(" + u3QuadS(1, p, -q) + ")",
-                "-" + d + "(" + u3QuadS(-1, -p, -q) + ")",
-                "-x(" + u3QuadS(d, d*p, d*q) + ")" ];
+  /* Distractors are deduped by exact polynomial value (the three
+     expanded coefficients), not by string: -d times the negated
+     trinomial and d times the trinomial are the same polynomial in
+     different clothes, and the middle-sign slip is the key itself
+     when p = 0. */
+  function candN(c, A, B, C){
+    return [ (c < 0 ? "-" + (-c) : "" + c) + "(" + u3QuadS(A, B, C) + ")",
+             [c*A, c*B, c*C].join(",") ];
+  }
+  var cands = [ /* the negative sign left behind */ candN(d, 1, p, q),
+                /* sign slip dividing the middle term */ candN(-d, 1, -p, q),
+                /* sign slip dividing the constant term */ candN(-d, 1, p, -q),
+                /* common factor written in front, terms not divided */ candN(-d, -d, -d*p, -d*q),
+                /* both signs slipped */ candN(-d, 1, -p, -q),
+                /* constant term not divided */ candN(-d, 1, p, -d*q),
+                /* common factor off by one */ candN(-(d+1), 1, p, q),
+                /* middle coefficient off by one */ candN(-d, 1, p+1, q) ];
   return mcq("Factor completely: \\(" + Q + "\\)",
     "\\(" + key + "\\)",
-    u3Opts("\\(" + key + "\\)", cands.map(function(s){ return "\\(" + s + "\\)"; })),
+    u3OptsV(candN(-d, 1, p, q)[1], cands).map(function(s2){ return "\\(" + s2 + "\\)"; }),
     "The leading coefficient is negative, so factor out \\(-" + d + "\\), the negative common factor. Each term divided by \\(-" + d + "\\) gives:" +
     "\\[ " + Q + " = " + key + " \\]" +
-    "The factor in brackets now has a positive leading coefficient. So the complete factorization is <b>\\(" + key + "\\)</b>.",
+    "The factor in brackets now has a positive leading coefficient, its terms share no common factor, and no two integers multiply to \\(" + q + "\\) and add to \\(" + p + "\\), so it does not factor further over the integers. So the complete factorization is <b>\\(" + key + "\\)</b>.",
     {d:d, p:p, q:q});
 });
 
@@ -5136,33 +5241,66 @@ E("u3-factor-negative",3,["3.14"],2,"gen",function(){
 // LEVELBASIS: u3-factor-two-var=extract the monomial common factor from a two-variable polynomial (3.14)
 E("u3-factor-two-var",3,["3.14"], 2,"gen",function(){
   var n = ri(2,9), gx = ri(0,2), gy = ri(0,2), att = 0, a1, a2, a3;
+  /* "Factor completely" must be true of the key (Dec 10, 2026). The
+     level basis is the monomial common factor extraction, and factoring
+     a two-variable trinomial is 3.15, carried by
+     u3-factor-trinomial-two-var, so, like u3-factor-common, the
+     trinomial left in brackets is dealt irreducible over the integers
+     rather than the factorization being carried through on the deals
+     that happen to allow it. The bracket is homogeneous and primitive,
+     a1x^2 + a2xy + a3y^2 with a1 and a3 nonzero (so neither x nor y is
+     a factor), and such a trinomial is a product of two integer
+     binomials exactly when a1t^2 + a2t + a3 has rational roots, that
+     is, when a2^2 - 4a1a3 is a perfect square, zero included. Those
+     triples are rejected; n, gx and gy are drawn first and stay uniform
+     over their full ranges. The monomial factored out is the whole GCF:
+     the coefficients in brackets share no factor, and the lowest x and
+     y powers in the stem are gx and gy. */
   while(att < 300){ att++;
     a1 = ri(-6,6); a2 = ri(-6,6); a3 = ri(-6,6);
     if(a1 === 0 || a2 === 0 || a3 === 0) continue;
     if(u3Gcd(u3Gcd(a1,a2),a3) !== 1) continue;
+    var disc = a2*a2 - 4*a1*a3, dsq = Math.sqrt(disc);
+    if(disc >= 0 && dsq === Math.floor(dsq)) continue;
     break; }
   var stemT = [[n*a1, gx+2, gy], [n*a2, gx+1, gy+1], [n*a3, gx, gy+2]];
   var stem = u3xMonoPoly(stemT);
-  var gBody = u3xMonoBody(n, gx, gy);
-  var gStr = (gx + gy === 0) ? ""+n : (n === 1 ? "" : ""+n) + (gx>0 ? (gx===1 ? "x" : "x^"+gx) : "") + (gy>0 ? (gy===1 ? "y" : "y^"+gy) : "");
+  function frontS(c){
+    if(c === 1 && gx + gy === 0) return "";
+    return (gx + gy === 0) ? ""+c : (c === 1 ? "" : ""+c) + (gx>0 ? (gx===1 ? "x" : "x^"+gx) : "") + (gy>0 ? (gy===1 ? "y" : "y^"+gy) : "");
+  }
+  var gStr = frontS(n);
   var inside = u3xMonoPoly([[a1,2,0],[a2,1,1],[a3,0,2]]);
   var key = gStr + "(" + inside + ")";
-  var nDiv = [1,2,3].filter(function(v){ return n % v === 0 && v < n; });
-  var partial = nDiv.length ? (n / nDiv[nDiv.length-1]) : n;
-  var partialG = (gx + gy === 0) ? ""+partial : (partial === 1 ? "" : ""+partial) + (gx>0 ? (gx===1 ? "x" : "x^"+gx) : "") + (gy>0 ? (gy===1 ? "y" : "y^"+gy) : "");
-  var scaledIn = u3xMonoPoly([[a1*(n/partial),2,0],[a2*(n/partial),1,1],[a3*(n/partial),0,2]]);
-  var cands = [ partialG + "(" + scaledIn + ")",
-                gStr + "(" + u3xMonoPoly([[a1,2,0],[-a2,1,1],[a3,0,2]]) + ")",
-                gStr + "(" + u3xMonoPoly([[a1,2,0],[a2,1,1],[-a3,0,2]]) + ")",
-                gStr + "(" + u3xMonoPoly([[a1+1,2,0],[a2,1,1],[a3,0,2]]) + ")" ];
+  /* Distractors are deduped by exact polynomial value, not by string.
+     Every candidate carries the same monomial x^gx y^gy in front of a
+     homogeneous quadratic, so its three expanded coefficients are an
+     exact signature. The old partial-common-factor option, part of n in
+     front of the correspondingly scaled bracket, was the key's own
+     polynomial incompletely factored; the option below drops part of
+     the coefficient instead, so no distractor equals the original. */
+  var partial = 1, fi;
+  for(fi = 2; fi < n; fi++){ if(n % fi === 0) partial = fi; }
+  function candN(c, A, B, C){
+    return [ frontS(c) + "(" + u3xMonoPoly([[A,2,0],[B,1,1],[C,0,2]]) + ")",
+             [c*A, c*B, c*C].join(",") ];
+  }
+  var cands = [ /* only part of the coefficient common factor factored out, the rest dropped */ candN(partial, a1, a2, a3),
+                /* sign slip dividing the middle term */ candN(n, a1, -a2, a3),
+                /* sign slip dividing the last term */ candN(n, a1, a2, -a3),
+                /* sign slip dividing the first term */ candN(n, -a1, a2, a3),
+                /* common factor written in front, coefficients not divided */ candN(n, n*a1, n*a2, n*a3),
+                /* middle coefficient not divided */ candN(n, a1, n*a2, a3),
+                /* a coefficient off by one */ candN(n, a1 + (a1 > 0 ? 1 : -1), a2, a3),
+                /* coefficient common factor off by one */ candN(n+1, a1, a2, a3) ];
   return mcq("Factor completely: \\(" + stem + "\\)",
     "\\(" + key + "\\)",
-    u3Opts("\\(" + key + "\\)", cands.map(function(s){ return "\\(" + s + "\\)"; })),
+    u3OptsV(candN(n, a1, a2, a3)[1], cands).map(function(s2){ return "\\(" + s2 + "\\)"; }),
     "Every term is divisible by \\(" + gStr + "\\): the coefficients share the factor \\(" + n + "\\)" +
     (gx + gy > 0 ? ", and every term contains " + (gx>0 ? "\\(" + (gx===1 ? "x" : "x^"+gx) + "\\)" : "") + (gx>0 && gy>0 ? " and " : "") + (gy>0 ? "\\(" + (gy===1 ? "y" : "y^"+gy) + "\\)" : "") : "") +
     ". Dividing each term by \\(" + gStr + "\\) leaves:" +
     "\\[ " + stem + " = " + key + " \\]" +
-    "The remaining terms share no common factor, so the complete factorization is <b>\\(" + key + "\\)</b>.",
+    "The terms in brackets share no common factor, and no two integers multiply to \\((" + a1 + ")(" + a3 + ") = " + (a1*a3) + "\\) and add to \\(" + a2 + "\\), so that trinomial does not factor further over the integers. So the complete factorization is <b>\\(" + key + "\\)</b>.",
     {n:n, gx:gx, gy:gy, a1:a1, a2:a2, a3:a3});
 });
 
@@ -5393,16 +5531,96 @@ E("u3-func-diff-simple",3,["3.17"],1,"gen",function(){
   while(att < 200 && fam === "xx" && p === q){ att++; q = ri(-6,6); }
   var innerX = u3InnerS(1, "x", p), innerY = u3InnerS(1, fam === "xy" ? "y" : "x", q);
   var stemExpr = "(" + innerX + ")^2 - (" + innerY + ")^2";
-  var key = "(" + innerX + " - " + innerY + ")(" + innerX + " + " + innerY + ")";
-  var cands = [ "(" + innerX + " - " + innerY + ")(" + innerX + " - " + innerY + ")",
-                "(" + innerX + " + " + innerY + ")(" + innerX + " + " + innerY + ")",
-                "(" + innerX + " - " + innerY + ")^2 - (" + innerX + " + " + innerY + ")^2" ];
-  return mcq("Factor: \\(" + stemExpr + "\\)",
-    "\\(" + key + "\\)",
-    u3Opts("\\(" + key + "\\)", cands.map(function(s){ return "\\(" + s + "\\)"; })),
-    "The expression is a difference of squares, \\(\\left(" + innerX + "\\right)^2 - \\left(" + innerY + "\\right)^2\\). Using \\(u^2 - v^2 = (u - v)(u + v)\\):" +
-    "\\[ " + stemExpr + " = " + key + " \\]" +
-    "So the factorization is <b>\\(" + key + "\\)</b>.",
+  /* Repaired Dec 10, 2026: the old key concatenated the second inner
+     expression without its parentheses, so the minus sign never reached
+     its constant and the key was wrong whenever q was nonzero. Each
+     inner expression now keeps its own parentheses inside the brackets,
+     as in u3-factor-func-diff. The outer coefficients are both 1, so
+     there is never a GCF to take out first, but the check is still shown
+     (Jason, Dec 10, 2026). Distractors are named error rules deduped by
+     exact polynomial value: every option here is degree 2 or less in
+     each variable, so the u3PolySig grid decides equality exactly. The
+     old wrong-sign form stays on the menu as the deliberate
+     dropped-parentheses distractor, dropped by the value dedupe in the
+     q = 0 deals where it happens to be correct. */
+  var bigX = "(" + innerX + ")", bigY = "(" + innerY + ")";
+  var bracketForm = "(" + bigX + " - " + bigY + ")(" + bigX + " + " + bigY + ")";
+  var opening = "First check for a greatest common factor: the two terms have no common factor other than \\(1\\), so there is nothing to factor out. The expression is a difference of squares, \\(\\left(" + innerX + "\\right)^2 - \\left(" + innerY + "\\right)^2\\). " +
+    "Using \\(u^2 - v^2 = (u - v)(u + v)\\) with \\(u = " + bigX + "\\) and \\(v = " + bigY + "\\), and keeping the parentheses around each inner expression so the minus sign applies to the whole second expression:";
+  if(fam === "xy"){
+    /* Neither bracket can collapse or carry a common factor here:
+       expanded they are x - y + (p - q) and x + y + (p + q). */
+    var key = bracketForm;
+    function cand(s, f){ return [s, u3PolySig(f)]; }
+    var cands = [ /* parentheses dropped around the second inner expression, so its constant never changes sign (the old key) */
+                  cand("(" + innerX + " - " + innerY + ")(" + innerX + " + " + innerY + ")",
+                       function(x, y){ return (x + p - y + q) * (x + p + y + q); }),
+                  /* sign slip, both factors subtracted */
+                  cand("(" + bigX + " - " + bigY + ")(" + bigX + " - " + bigY + ")",
+                       function(x, y){ var t = (x + p) - (y + q); return t * t; }),
+                  /* sign slip, both factors added */
+                  cand("(" + bigX + " + " + bigY + ")(" + bigX + " + " + bigY + ")",
+                       function(x, y){ var t = (x + p) + (y + q); return t * t; }),
+                  /* the formula applied backwards, a difference of the two brackets squared */
+                  cand("(" + bigX + " - " + bigY + ")^2 - (" + bigX + " + " + bigY + ")^2",
+                       function(x, y){ var a = (x + p) - (y + q), b = (x + p) + (y + q); return a * a - b * b; }),
+                  /* the two squares reversed */
+                  cand("(" + bigY + " - " + bigX + ")(" + bigY + " + " + bigX + ")",
+                       function(x, y){ return (y + q) * (y + q) - (x + p) * (x + p); }) ];
+    return mcq("Factor fully: \\(" + stemExpr + "\\)",
+      "\\(" + key + "\\)",
+      u3OptsV(u3PolySig(function(x, y){ return (x + p) * (x + p) - (y + q) * (y + q); }), cands).map(function(s){ return "\\(" + s + "\\)"; }),
+      opening +
+      "\\[ " + stemExpr + " = " + key + " \\]" +
+      "So the fully factored form is <b>\\(" + key + "\\)</b>.",
+      {fam:fam, p:p, q:q});
+  }
+  /* Same variable in both squares: the x terms always cancel in the
+     first bracket, which simplifies to the nonzero constant p - q (the
+     p = q deals, where the whole expression is zero, are guarded out
+     above), and the second bracket simplifies to 2x + p + q, which
+     still carries a common factor of 2 whenever p + q is even. Rather
+     than guard the family away, the brackets are simplified and that
+     factor of 2 brought out, so the key is fully factored and every
+     stem the entry used to deal is still dealt. */
+  var d = p - q, s = p + q;
+  function linS(alpha, beta){ /* alpha*x + beta as a signed front factor times a primitive bracket, or a monomial or constant */
+    if(alpha === 0) return "" + beta;
+    var g = u3Gcd(alpha, beta), c = alpha < 0 ? -g : g, a = alpha / c, b = beta / c;
+    if(b === 0) return c === 1 ? "x" : c === -1 ? "-x" : c + "x";
+    return (c === 1 ? "" : c === -1 ? "-" : "" + c) + "(" + u3InnerS(a, "x", b) + ")";
+  }
+  function linCand(alpha, beta){
+    return [linS(alpha, beta), u3PolySig(function(x){ return alpha * x + beta; })];
+  }
+  var key2 = linS(2 * d, d * s);
+  var sumText = u3InnerS(2, "x", s);
+  var cands2 = [ /* parentheses dropped around the second inner expression, then simplified (the old key) */
+                 linCand(2 * s, s * s),
+                 /* the two squares reversed */
+                 linCand(-2 * d, -d * s),
+                 /* the x terms in the second bracket not doubled */
+                 linCand(d, d * s),
+                 /* the sign of q flipped in the second square */
+                 linCand(2 * s, s * d),
+                 /* q dropped when the second bracket was added up */
+                 linCand(2 * d, d * p),
+                 /* sign slip, both factors added */
+                 ["(" + sumText + ")^2", u3PolySig(function(x){ var t = 2 * x + s; return t * t; })],
+                 /* the second bracket's constant taken as the difference instead of the sum */
+                 linCand(2 * d, d * d) ];
+  var mid = (d < 0 ? "(" + d + ")" : "" + d) + "(" + sumText + ")";
+  return mcq("Factor fully: \\(" + stemExpr + "\\)",
+    "\\(" + key2 + "\\)",
+    u3OptsV(u3PolySig(function(x){ return d * (2 * x + s); }), cands2).map(function(s2){ return "\\(" + s2 + "\\)"; }),
+    opening +
+    "\\[ " + stemExpr + " = " + bracketForm + " \\]" +
+    "The \\(x\\) terms cancel in the first bracket, which simplifies to \\(" + d + "\\), and the second bracket simplifies to \\(" + sumText + "\\). " +
+    (s % 2 === 0
+      ? "That second bracket still has a common factor of \\(2\\), so it comes out as well:"
+      : "The remaining bracket has no common factor:") +
+    "\\[ " + stemExpr + " = " + mid + (mid === key2 ? "" : " = " + key2) + " \\]" +
+    "So the fully factored form is <b>\\(" + key2 + "\\)</b>.",
     {fam:fam, p:p, q:q});
 });
 
@@ -5533,22 +5751,52 @@ E("u3-func-diff-completely",3,["3.17"], 2,"gen",function(){
   function cStr(c){ return c === 1 ? "" : "" + c; }
   if(fam === "const"){
     var s1 = ri(2,4), s2 = ri(2,6);
-    var M1 = s1*s1, B = s2*s2*s2*s2, A = M1*M1;
+    var B = s2*s2*s2*s2, A = s1*s1*s1*s1;
     var stemC = A + "(x^2)^2 - " + B;
-    var stage1C = "(" + M1 + "x^2 - " + (s2*s2) + ")(" + M1 + "x^2 + " + (s2*s2) + ")";
-    var linC2 = "(" + s1 + "x - " + s2 + ")(" + s1 + "x + " + s2 + ")";
-    var keyC = linC2 + "(" + M1 + "x^2 + " + (s2*s2) + ")";
-    var candsC = [ stage1C,
-                   "(" + s1 + "x - " + s2 + ")(" + s1 + "x - " + s2 + ")(" + M1 + "x^2 + " + (s2*s2) + ")",
-                   linC2 + "(" + M1 + "x^2 - " + (s2*s2) + ")",
-                   "(" + M1 + "x^2 - " + (s2*s2) + ")^2" ];
+    /* Fully factored includes the GCF first (Jason, Dec 10, 2026): s1 and
+       s2 are dealt independently, so the coefficients s1^4 and s2^4 share
+       g^4 where g = gcd(s1, s2), and the common factor comes out before
+       either difference of squares: 16(x^2)^2 - 1296 keys as
+       16(x - 3)(x + 3)(x^2 + 9), never (2x - 6)(2x + 6)(4x^2 + 36). The
+       reduced a and b are coprime, so the linear factors and the sum of
+       squares are primitive, and the sum does not factor further. */
+    var gC = u3Gcd(s1, s2), dC = gC*gC*gC*gC, aC = s1/gC, bC = s2/gC;
+    var coefC = dC === 1 ? "" : "" + dC;
+    /* u3PolySig's four x-points settle a polynomial of degree at most 3
+       in x, but these options are quartic in x, so four points cannot
+       prove two of them equal or different. Five distinct points would
+       be enough for degree 4; six are used here. */
+    function sigC(f){ return [-3,-2,0,1,3,4].map(function(x){ return f(x); }).join(","); }
+    function candC(c, p, q, e1, e2, r, w, e3){
+      return [ (c === 1 ? "" : "" + c) + "(" + cStr(p) + "x " + (e1 < 0 ? "- " : "+ ") + q + ")(" + cStr(p) + "x " + (e2 < 0 ? "- " : "+ ") + q + ")(" + cStr(r) + "x^2 " + (e3 < 0 ? "- " : "+ ") + w + ")",
+               sigC(function(x){ return c*(p*x + e1*q)*(p*x + e2*q)*(r*x*x + e3*w); }) ];
+    }
+    var keyPairC = candC(dC, aC, bC, -1, 1, aC*aC, bC*bC, 1), keyC = keyPairC[0];
+    var candsC = [ /* sum of squares read as a difference of squares */ candC(dC, aC, bC, -1, 1, aC*aC, bC*bC, -1),
+                   /* sign slip, both linear factors subtracted */ candC(dC, aC, bC, -1, -1, aC*aC, bC*bC, 1),
+                   /* only part of the GCF factored out */ candC(gC*gC, aC, bC, -1, 1, aC*aC, bC*bC, 1),
+                   /* GCF dropped altogether */ candC(1, aC, bC, -1, 1, aC*aC, bC*bC, 1),
+                   /* sign slip, both linear factors added */ candC(dC, aC, bC, 1, 1, aC*aC, bC*bC, 1),
+                   /* linear coefficients not square-rooted */ candC(dC, aC*aC, bC*bC, -1, 1, aC*aC, bC*bC, 1),
+                   /* sum of squares square-rooted a second time */ candC(dC, aC, bC, -1, 1, aC, bC, 1),
+                   /* coefficients swapped between x and the constant */ candC(dC, bC, aC, -1, 1, bC*bC, aC*aC, 1),
+                   /* constant in the linear factors not square-rooted */ candC(dC, aC, bC*bC, -1, 1, aC*aC, bC*bC, 1) ];
+    var restC = (aC === 1 ? "" : aC*aC*aC*aC) + "(x^2)^2 - " + (bC*bC*bC*bC);
+    var diffC = cStr(aC*aC) + "x^2 - " + (bC*bC), sumC = cStr(aC*aC) + "x^2 + " + (bC*bC);
+    var stage1C = coefC + "(" + diffC + ")(" + sumC + ")";
+    var linC2 = "(" + cStr(aC) + "x - " + bC + ")(" + cStr(aC) + "x + " + bC + ")";
+    var firstStepC = dC > 1
+      ? "First factor out the greatest common factor. Both terms are divisible by \\(" + dC + "\\):" +
+        "\\[ " + stemC + " = " + dC + "\\left(" + restC + "\\right) \\]" +
+        "What remains is a difference of squares with squared parts \\(" + cStr(aC*aC) + "x^2\\) and \\(" + (bC*bC) + "\\):"
+      : "First check for a greatest common factor: the coefficients \\(" + A + "\\) and \\(" + B + "\\) have no common factor other than \\(1\\), so there is nothing to factor out. The expression is a difference of squares with squared parts \\(" + cStr(aC*aC) + "x^2\\) and \\(" + (bC*bC) + "\\):";
     return mcq("Factor completely: \\(" + stemC + "\\)",
       "\\(" + keyC + "\\)",
-      u3Opts("\\(" + keyC + "\\)", candsC.map(function(s){ return "\\(" + s + "\\)"; })),
-      "The expression is a difference of squares with squared parts \\(" + M1 + "x^2\\) and \\(" + (s2*s2) + "\\):" +
+      u3OptsV(keyPairC[1], candsC).map(function(s){ return "\\(" + s + "\\)"; }),
+      firstStepC +
       "\\[ \\begin{aligned} " + stemC + " &= " + stage1C + " \\\\ &= " + keyC + " \\end{aligned} \\]" +
-      "The first factor is itself a difference of squares, \\(" + M1 + "x^2 - " + (s2*s2) + " = (" + s1 + "x - " + s2 + ")(" + s1 + "x + " + s2 + ")\\), while \\(" + M1 + "x^2 + " + (s2*s2) + "\\) is a sum of squares and does not factor further. So the complete factorization is <b>\\(" + keyC + "\\)</b>.",
-      {fam:fam, s1:s1, s2:s2});
+      "The difference factor is itself a difference of squares, \\(" + diffC + " = " + linC2 + "\\), while \\(" + sumC + "\\) is a sum of squares and does not factor further. So the complete factorization is <b>\\(" + keyC + "\\)</b>.",
+      {fam:fam, s1:s1, s2:s2, g:gC});
   }
   var PAIRS = [[1,2],[2,1],[1,3],[3,1],[1,4],[4,1],[1,5],[5,1],[2,3],[3,2],[2,5],[5,2],[3,4],[4,3],[3,5],[5,3],[4,5],[5,4]];
   var pr = pick(PAIRS), u1 = pr[0], u2 = pr[1];
@@ -12050,17 +12298,17 @@ E("u7-context-roots-cr",7,["4.53","4.54"], 2,"gen",function(){
 /* ============ Constructed-response marks (generated) ============ */
 /* Built by assemble-bank.py from the CRMARKS manifests at the top of
    each unit file. Exam Section B draws only from these entries. */
-window.__BANK_CRMARKS={"u1-ambiguous-case":3,"u1-ambiguous-limit":4,"u1-ambiguous-range":3,"u1-axis-ratio-pair":2,"u1-axis-ratios":2,"u1-context-distance":3,"u1-cosine-law":2,"u1-cosine-law-chain":3,"u1-diagram-choice":2,"u1-diagram-derive":2,"u1-exact-values":2,"u1-exact-values-pair":3,"u1-perimeter-asa":3,"u1-pk-label-sides":2,"u1-pk-pythagoras":2,"u1-pk-ratio-def":2,"u1-pk-ratio-similar":2,"u1-point-angle":2,"u1-point-describe":2,"u1-point-distance":2,"u1-point-distance-scale":2,"u1-point-ratios":2,"u1-point-ratios-radical":2,"u1-quadrant":1,"u1-quadrant-coterminal":2,"u1-read-sketch":1,"u1-reference-angle":1,"u1-reference-coterminal":2,"u1-reference-transfer":2,"u1-same-reference":2,"u1-sine-law":2,"u1-sine-law-second":3,"u1-sketch-describe":2,"u1-solve-equation":2,"u1-solve-equation-dec":2,"u1-terminal-point-cr":3,"u2-analyze-problem":3,"u2-complete-square":2,"u2-cts-balance":2,"u2-cts-extremum":2,"u2-cts-reasoning":2,"u2-effect-of-a":2,"u2-effect-point":2,"u2-error-complete-square":3,"u2-error-cts-new":3,"u2-graph-features":2,"u2-graph-range":2,"u2-intercepts-count":2,"u2-intercepts-count-num":2,"u2-model-situation":3,"u2-model-situation-evaluate":3,"u2-pk-binom-expand":3,"u2-pk-dr-linear":2,"u2-pk-graph-data":2,"u2-range-standard":2,"u2-sketch-mirror":2,"u2-translations":1,"u2-translations-reverse":2,"u2-vertex-read":1,"u2-vertex-rule":3,"u2-vertex-rule-a":3,"u2-vertex-standard":2,"u2-vertex-table":2,"u2-write-from-characteristics":3,"u2-write-from-xint":3,"u3-derive-apply":3,"u3-derive-cts-number":1,"u3-derive-first-step":2,"u3-derive-late-steps":3,"u3-discriminant-compute":1,"u3-discriminant-k":3,"u3-discriminant-param":3,"u3-discriminant-range":2,"u3-error-expand":2,"u3-factor-common":1,"u3-factor-completely":2,"u3-factor-func-diff":2,"u3-factor-negative":2,"u3-factor-pst":2,"u3-factor-test":2,"u3-factor-test-evaluate":1,"u3-factor-test-find-k":2,"u3-factor-test-remainder":2,"u3-factor-trinomial":2,"u3-factor-trinomial-nonmonic":2,"u3-factor-trinomial-two-var":2,"u3-factor-two-var":2,"u3-func-diff-completely":3,"u3-func-diff-expand":1,"u3-func-diff-functions":2,"u3-func-diff-quad-inner":2,"u3-func-diff-simple":2,"u3-intercepts-find-a":3,"u3-method-choice":3,"u3-method-verify-check":2,"u3-pk-diff-squares":2,"u3-pk-gcf":2,"u3-pk-graph-form":2,"u3-pk-graph-strategy":2,"u3-pk-monomial-expand":2,"u3-pk-sqrt-eval":2,"u3-problem-designs":4,"u3-problem-model":3,"u3-problem-path":3,"u3-problem-projectile-height":3,"u3-problem-revenue":3,"u3-problem-sum-squares":3,"u3-problem-triangle":3,"u3-roots-from-graph":2,"u3-roots-zeros":1,"u3-solve-formula-radical":2,"u3-solve-fraction-roots":2,"u3-solve-nature-roots":2,"u3-solve-strategies":2,"u3-zeros-count":1,"u4-conjugate-why":3,"u4-convert-numeric":1,"u4-defined-values":2,"u4-extraneous-why":3,"u4-model-radical":3,"u4-order-radicals":2,"u4-pk-laws-integral":3,"u4-pk-laws-rational":3,"u4-pk-radical-entire":2,"u4-pk-radical-mixed":2,"u4-pk-sort-numbers":2,"u4-pk-which-is-solution":2,"u4-rationalize-binomial":3,"u4-rationalize-mono":1,"u4-root-of-square":1,"u4-roots-survive":3,"u4-simplify-ops":2,"u4-solve-radical":2,"u4-var-to-entire":1,"u4-var-to-mixed":2,"u4-verify-roots":2,"u5-add-subtract":2,"u5-complex-fraction":2,"u5-divide":2,"u5-equivalent-form":1,"u5-equivalent-restrictions":2,"u5-error-cancel":2,"u5-lcd":1,"u5-lcd-choose":2,"u5-meeting-problem":3,"u5-multiply":2,"u5-npv-basic":1,"u5-npv-quadratic":2,"u5-pk-equiv-fractions":2,"u5-pk-factor-product":3,"u5-pk-gcf":3,"u5-pk-npv-numerical":2,"u5-simplify-basic":1,"u5-simplify-evaluate":2,"u5-simplify-trinomial":2,"u5-solve-linear":2,"u5-word-problem":3,"u6-abs-context":2,"u6-distance":1,"u6-equation-from-graph":2,"u6-evaluate-abs":1,"u6-graph-features":2,"u6-invariant-points":2,"u6-no-solution":2,"u6-order-abs":1,"u6-original-from-reciprocal":3,"u6-piecewise":2,"u6-pk-fn-notation":2,"u6-pk-graph-data":2,"u6-pk-reciprocal-values":2,"u6-pk-sort-numbers":2,"u6-recip-features":2,"u6-simplify-expr":2,"u6-solve-graphical":2,"u6-solve-linear":2,"u6-solve-quadratic":3,"u6-wcr-abs-error-correction":4,"u6-wcr-drone-height":5,"u7-add-model-tickets":3,"u7-add-solution-count":2,"u7-classify-algebraic":2,"u7-context-area":2,"u7-context-projectile":3,"u7-context-roots-cr":2,"u7-graph-count":1,"u7-graph-solutions":2,"u7-inadmissible-root":3,"u7-intersection-meaning":1,"u7-model-two-numbers":3,"u7-pk-intersection":2,"u7-pk-relate":2,"u7-pk-strategy":2,"u7-pk-verify":2,"u7-solve-linquad":2,"u7-solve-quadquad":2,"u7-tangent-param":4,"u8-add-boundary-shading":3,"u8-both-hold":3,"u8-graph-linear-desc":3,"u8-inequality-design":3,"u8-model-context":3,"u8-numberline-quad":2,"u8-numberline-read":1,"u8-pk-context-graph":2,"u8-pk-graph-to-ineq":2,"u8-pk-solve-ineq-pos-div":2,"u8-pk-solve-ineq-two-step":2,"u8-point-test":2,"u8-quad-graph-id":2,"u8-quad-solve-inside":2,"u8-quad-solve-special":3,"u8-scenario-solve":2,"u8-sign-analysis-cr":2,"u8-solve-linear-basic":1,"u8-solve-linear-flip":2,"u8-wcr-ticket-fundraiser":5,"u9-add-bounce-total":3,"u9-arith-diff":1,"u9-arith-find-missing":2,"u9-arith-general-term":2,"u9-arith-graph-link":2,"u9-arith-nth-count":2,"u9-arith-series-context":2,"u9-arith-sum-formula":2,"u9-converge-check":2,"u9-crossover":3,"u9-evaluate-offers":3,"u9-geo-find-index":2,"u9-geo-nth-term":2,"u9-geo-ratio":1,"u9-geo-sum-finite":2,"u9-infinite-sum":2,"u9-pk-context-equation":2,"u9-pk-fn-notation":2,"u9-pk-laws-integral":3,"u9-pk-pattern-figure":2,"u9-pk-table-equation":2,"u9-wcr-geo-series-views":5,"u9-wcr-geo-two-terms":4};
+window.__BANK_CRMARKS={"u1-ambiguous-case":3,"u1-ambiguous-limit":4,"u1-ambiguous-range":3,"u1-axis-ratio-pair":2,"u1-axis-ratios":2,"u1-context-distance":3,"u1-cosine-law":2,"u1-cosine-law-chain":3,"u1-diagram-choice":2,"u1-diagram-derive":2,"u1-exact-values":2,"u1-exact-values-pair":3,"u1-perimeter-asa":3,"u1-pk-label-sides":2,"u1-pk-pythagoras":2,"u1-pk-ratio-def":2,"u1-pk-ratio-similar":2,"u1-point-angle":2,"u1-point-describe":2,"u1-point-distance":2,"u1-point-distance-scale":2,"u1-point-ratios":2,"u1-point-ratios-radical":2,"u1-quadrant":1,"u1-quadrant-coterminal":2,"u1-read-sketch":1,"u1-reference-angle":1,"u1-reference-coterminal":2,"u1-reference-transfer":2,"u1-same-reference":2,"u1-sine-law":2,"u1-sine-law-second":3,"u1-sketch-describe":2,"u1-solve-equation":2,"u1-solve-equation-dec":2,"u1-terminal-point-cr":3,"u2-analyze-problem":3,"u2-complete-square":2,"u2-cts-balance":2,"u2-cts-extremum":2,"u2-cts-reasoning":2,"u2-effect-of-a":2,"u2-effect-point":2,"u2-error-complete-square":3,"u2-error-cts-new":3,"u2-graph-features":2,"u2-graph-range":2,"u2-intercepts-count":2,"u2-intercepts-count-num":2,"u2-model-situation":3,"u2-model-situation-evaluate":3,"u2-pk-binom-expand":3,"u2-pk-dr-linear":2,"u2-pk-graph-data":2,"u2-range-standard":2,"u2-sketch-mirror":2,"u2-translations":1,"u2-translations-reverse":2,"u2-vertex-read":1,"u2-vertex-rule":3,"u2-vertex-rule-a":3,"u2-vertex-standard":2,"u2-vertex-table":2,"u2-write-from-characteristics":3,"u2-write-from-xint":3,"u3-derive-apply":3,"u3-derive-cts-number":1,"u3-derive-first-step":2,"u3-derive-late-steps":3,"u3-discriminant-compute":1,"u3-discriminant-k":3,"u3-discriminant-param":3,"u3-discriminant-range":2,"u3-error-expand":2,"u3-factor-common":1,"u3-factor-completely":2,"u3-factor-diff-squares-gcf":2,"u3-factor-func-diff":2,"u3-factor-negative":2,"u3-factor-pst":2,"u3-factor-test":2,"u3-factor-test-evaluate":1,"u3-factor-test-find-k":2,"u3-factor-test-remainder":2,"u3-factor-trinomial":2,"u3-factor-trinomial-nonmonic":2,"u3-factor-trinomial-two-var":2,"u3-factor-two-var":2,"u3-func-diff-completely":3,"u3-func-diff-expand":1,"u3-func-diff-functions":2,"u3-func-diff-quad-inner":2,"u3-func-diff-simple":2,"u3-intercepts-find-a":3,"u3-method-choice":3,"u3-method-verify-check":2,"u3-pk-diff-squares":2,"u3-pk-gcf":2,"u3-pk-graph-form":2,"u3-pk-graph-strategy":2,"u3-pk-monomial-expand":2,"u3-pk-sqrt-eval":2,"u3-problem-designs":4,"u3-problem-model":3,"u3-problem-path":3,"u3-problem-projectile-height":3,"u3-problem-revenue":3,"u3-problem-sum-squares":3,"u3-problem-triangle":3,"u3-roots-from-graph":2,"u3-roots-zeros":1,"u3-solve-formula-radical":2,"u3-solve-fraction-roots":2,"u3-solve-nature-roots":2,"u3-solve-strategies":2,"u3-zeros-count":1,"u4-conjugate-why":3,"u4-convert-numeric":1,"u4-defined-values":2,"u4-extraneous-why":3,"u4-model-radical":3,"u4-order-radicals":2,"u4-pk-laws-integral":3,"u4-pk-laws-rational":3,"u4-pk-radical-entire":2,"u4-pk-radical-mixed":2,"u4-pk-sort-numbers":2,"u4-pk-which-is-solution":2,"u4-rationalize-binomial":3,"u4-rationalize-mono":1,"u4-root-of-square":1,"u4-roots-survive":3,"u4-simplify-ops":2,"u4-solve-radical":2,"u4-var-to-entire":1,"u4-var-to-mixed":2,"u4-verify-roots":2,"u5-add-subtract":2,"u5-complex-fraction":2,"u5-divide":2,"u5-equivalent-form":1,"u5-equivalent-restrictions":2,"u5-error-cancel":2,"u5-lcd":1,"u5-lcd-choose":2,"u5-meeting-problem":3,"u5-multiply":2,"u5-npv-basic":1,"u5-npv-quadratic":2,"u5-pk-equiv-fractions":2,"u5-pk-factor-product":3,"u5-pk-gcf":3,"u5-pk-npv-numerical":2,"u5-simplify-basic":1,"u5-simplify-evaluate":2,"u5-simplify-trinomial":2,"u5-solve-linear":2,"u5-word-problem":3,"u6-abs-context":2,"u6-distance":1,"u6-equation-from-graph":2,"u6-evaluate-abs":1,"u6-graph-features":2,"u6-invariant-points":2,"u6-no-solution":2,"u6-order-abs":1,"u6-original-from-reciprocal":3,"u6-piecewise":2,"u6-pk-fn-notation":2,"u6-pk-graph-data":2,"u6-pk-reciprocal-values":2,"u6-pk-sort-numbers":2,"u6-recip-features":2,"u6-simplify-expr":2,"u6-solve-graphical":2,"u6-solve-linear":2,"u6-solve-quadratic":3,"u6-wcr-abs-error-correction":4,"u6-wcr-drone-height":5,"u7-add-model-tickets":3,"u7-add-solution-count":2,"u7-classify-algebraic":2,"u7-context-area":2,"u7-context-projectile":3,"u7-context-roots-cr":2,"u7-graph-count":1,"u7-graph-solutions":2,"u7-inadmissible-root":3,"u7-intersection-meaning":1,"u7-model-two-numbers":3,"u7-pk-intersection":2,"u7-pk-relate":2,"u7-pk-strategy":2,"u7-pk-verify":2,"u7-solve-linquad":2,"u7-solve-quadquad":2,"u7-tangent-param":4,"u8-add-boundary-shading":3,"u8-both-hold":3,"u8-graph-linear-desc":3,"u8-inequality-design":3,"u8-model-context":3,"u8-numberline-quad":2,"u8-numberline-read":1,"u8-pk-context-graph":2,"u8-pk-graph-to-ineq":2,"u8-pk-solve-ineq-pos-div":2,"u8-pk-solve-ineq-two-step":2,"u8-point-test":2,"u8-quad-graph-id":2,"u8-quad-solve-inside":2,"u8-quad-solve-special":3,"u8-scenario-solve":2,"u8-sign-analysis-cr":2,"u8-solve-linear-basic":1,"u8-solve-linear-flip":2,"u8-wcr-ticket-fundraiser":5,"u9-add-bounce-total":3,"u9-arith-diff":1,"u9-arith-find-missing":2,"u9-arith-general-term":2,"u9-arith-graph-link":2,"u9-arith-nth-count":2,"u9-arith-series-context":2,"u9-arith-sum-formula":2,"u9-converge-check":2,"u9-crossover":3,"u9-evaluate-offers":3,"u9-geo-find-index":2,"u9-geo-nth-term":2,"u9-geo-ratio":1,"u9-geo-sum-finite":2,"u9-infinite-sum":2,"u9-pk-context-equation":2,"u9-pk-fn-notation":2,"u9-pk-laws-integral":3,"u9-pk-pattern-figure":2,"u9-pk-table-equation":2,"u9-wcr-geo-series-views":5,"u9-wcr-geo-two-terms":4};
 /* ============ Bimodal entries (generated) ============ */
 /* Built by assemble-bank.py from the BIMODAL manifests in the unit
    files (Spec-Bimodal-Questions-2026-11-19.md): entries whose
    multiple-choice questions may be stripped to constructed
    response, class a (online-checkable) or b (print/self-check). */
-window.__BANK_BIMODAL={"u1-ambiguous-case":"a","u1-axis-ratio-pair":"a","u1-diagram-choice":"a","u1-diagram-derive":"a","u1-exact-values":"a","u1-exact-values-pair":"b","u1-pk-label-sides":"a","u1-pk-pythagoras":"a","u1-pk-ratio-def":"a","u1-pk-ratio-similar":"b","u1-point-describe":"a","u1-point-ratios":"a","u1-point-ratios-radical":"a","u1-quadrant-coterminal":"a","u1-sketch-describe":"a","u1-solve-equation":"a","u1-solve-equation-dec":"a","u2-complete-square":"b","u2-effect-of-a":"b","u2-error-complete-square":"b","u2-error-cts-new":"b","u2-graph-features":"b","u2-graph-range":"a","u2-model-situation":"b","u2-pk-binom-expand":"b","u2-pk-dr-linear":"a","u2-pk-graph-data":"a","u2-range-standard":"a","u2-translations-reverse":"b","u2-vertex-rule":"a","u2-vertex-rule-a":"a","u2-vertex-standard":"a","u2-vertex-table":"a","u2-write-from-characteristics":"b","u2-write-from-xint":"b","u3-derive-apply":"b","u3-derive-late-steps":"b","u3-discriminant-range":"b","u3-factor-completely":"b","u3-factor-func-diff":"b","u3-factor-negative":"b","u3-factor-pst":"b","u3-factor-trinomial-nonmonic":"b","u3-factor-trinomial-two-var":"b","u3-factor-two-var":"b","u3-func-diff-completely":"b","u3-func-diff-functions":"b","u3-func-diff-quad-inner":"b","u3-method-choice":"b","u3-pk-diff-squares":"b","u3-pk-gcf":"a","u3-pk-graph-form":"a","u3-pk-graph-strategy":"b","u3-pk-monomial-expand":"b","u3-pk-sqrt-eval":"a","u3-roots-from-graph":"a","u3-solve-formula-radical":"b","u3-solve-fraction-roots":"a","u3-solve-nature-roots":"a","u3-solve-strategies":"b","u4-conjugate-why":"b","u4-extraneous-why":"b","u4-order-radicals":"a","u4-pk-laws-integral":"b","u4-pk-laws-rational":"b","u4-pk-radical-entire":"a","u4-pk-radical-mixed":"a","u4-pk-sort-numbers":"a","u4-pk-which-is-solution":"a","u4-rationalize-binomial":"b","u4-simplify-ops":"b","u4-var-to-mixed":"b","u5-add-subtract":"b","u5-divide":"b","u5-equivalent-restrictions":"b","u5-error-cancel":"b","u5-multiply":"b","u5-npv-quadratic":"a","u5-pk-equiv-fractions":"a","u5-pk-factor-product":"b","u5-pk-gcf":"b","u5-pk-npv-numerical":"a","u5-simplify-trinomial":"b","u6-equation-from-graph":"b","u6-graph-features":"b","u6-invariant-points":"a","u6-no-solution":"a","u6-original-from-reciprocal":"b","u6-piecewise":"b","u6-pk-fn-notation":"b","u6-pk-graph-data":"a","u6-pk-reciprocal-values":"a","u6-pk-sort-numbers":"a","u6-recip-features":"b","u6-solve-linear":"a","u6-solve-quadratic":"a","u7-add-model-tickets":"b","u7-add-solution-count":"a","u7-classify-algebraic":"a","u7-context-area":"b","u7-context-projectile":"a","u7-inadmissible-root":"b","u7-model-two-numbers":"a","u7-pk-intersection":"b","u7-pk-relate":"b","u7-pk-strategy":"b","u7-pk-verify":"b","u7-solve-linquad":"a","u7-solve-quadquad":"a","u7-tangent-param":"a","u8-add-boundary-shading":"b","u8-both-hold":"a","u8-graph-linear-desc":"b","u8-numberline-quad":"b","u8-pk-context-graph":"a","u8-pk-graph-to-ineq":"a","u8-pk-solve-ineq-pos-div":"a","u8-pk-solve-ineq-two-step":"a","u8-point-test":"a","u8-quad-solve-inside":"a","u8-solve-linear-flip":"a","u9-add-bounce-total":"a","u9-arith-general-term":"b","u9-arith-graph-link":"b","u9-converge-check":"a","u9-infinite-sum":"a","u9-pk-context-equation":"a","u9-pk-fn-notation":"b","u9-pk-laws-integral":"b","u9-pk-pattern-figure":"a","u9-pk-table-equation":"a"};
+window.__BANK_BIMODAL={"u1-ambiguous-case":"a","u1-axis-ratio-pair":"a","u1-diagram-choice":"a","u1-diagram-derive":"a","u1-exact-values":"a","u1-exact-values-pair":"b","u1-pk-label-sides":"a","u1-pk-pythagoras":"a","u1-pk-ratio-def":"a","u1-pk-ratio-similar":"b","u1-point-describe":"a","u1-point-ratios":"a","u1-point-ratios-radical":"a","u1-quadrant-coterminal":"a","u1-sketch-describe":"a","u1-solve-equation":"a","u1-solve-equation-dec":"a","u2-complete-square":"b","u2-effect-of-a":"b","u2-error-complete-square":"b","u2-error-cts-new":"b","u2-graph-features":"b","u2-graph-range":"a","u2-model-situation":"b","u2-pk-binom-expand":"b","u2-pk-dr-linear":"a","u2-pk-graph-data":"a","u2-range-standard":"a","u2-translations-reverse":"b","u2-vertex-rule":"a","u2-vertex-rule-a":"a","u2-vertex-standard":"a","u2-vertex-table":"a","u2-write-from-characteristics":"b","u2-write-from-xint":"b","u3-derive-apply":"b","u3-derive-late-steps":"b","u3-discriminant-range":"b","u3-factor-completely":"b","u3-factor-diff-squares-gcf":"b","u3-factor-func-diff":"b","u3-factor-negative":"b","u3-factor-pst":"b","u3-factor-trinomial-nonmonic":"b","u3-factor-trinomial-two-var":"b","u3-factor-two-var":"b","u3-func-diff-completely":"b","u3-func-diff-functions":"b","u3-func-diff-quad-inner":"b","u3-method-choice":"b","u3-pk-diff-squares":"b","u3-pk-gcf":"a","u3-pk-graph-form":"a","u3-pk-graph-strategy":"b","u3-pk-monomial-expand":"b","u3-pk-sqrt-eval":"a","u3-roots-from-graph":"a","u3-solve-formula-radical":"b","u3-solve-fraction-roots":"a","u3-solve-nature-roots":"a","u3-solve-strategies":"b","u4-conjugate-why":"b","u4-extraneous-why":"b","u4-order-radicals":"a","u4-pk-laws-integral":"b","u4-pk-laws-rational":"b","u4-pk-radical-entire":"a","u4-pk-radical-mixed":"a","u4-pk-sort-numbers":"a","u4-pk-which-is-solution":"a","u4-rationalize-binomial":"b","u4-simplify-ops":"b","u4-var-to-mixed":"b","u5-add-subtract":"b","u5-divide":"b","u5-equivalent-restrictions":"b","u5-error-cancel":"b","u5-multiply":"b","u5-npv-quadratic":"a","u5-pk-equiv-fractions":"a","u5-pk-factor-product":"b","u5-pk-gcf":"b","u5-pk-npv-numerical":"a","u5-simplify-trinomial":"b","u6-equation-from-graph":"b","u6-graph-features":"b","u6-invariant-points":"a","u6-no-solution":"a","u6-original-from-reciprocal":"b","u6-piecewise":"b","u6-pk-fn-notation":"b","u6-pk-graph-data":"a","u6-pk-reciprocal-values":"a","u6-pk-sort-numbers":"a","u6-recip-features":"b","u6-solve-linear":"a","u6-solve-quadratic":"a","u7-add-model-tickets":"b","u7-add-solution-count":"a","u7-classify-algebraic":"a","u7-context-area":"b","u7-context-projectile":"a","u7-inadmissible-root":"b","u7-model-two-numbers":"a","u7-pk-intersection":"b","u7-pk-relate":"b","u7-pk-strategy":"b","u7-pk-verify":"b","u7-solve-linquad":"a","u7-solve-quadquad":"a","u7-tangent-param":"a","u8-add-boundary-shading":"b","u8-both-hold":"a","u8-graph-linear-desc":"b","u8-numberline-quad":"b","u8-pk-context-graph":"a","u8-pk-graph-to-ineq":"a","u8-pk-solve-ineq-pos-div":"a","u8-pk-solve-ineq-two-step":"a","u8-point-test":"a","u8-quad-solve-inside":"a","u8-solve-linear-flip":"a","u9-add-bounce-total":"a","u9-arith-general-term":"b","u9-arith-graph-link":"b","u9-converge-check":"a","u9-infinite-sum":"a","u9-pk-context-equation":"a","u9-pk-fn-notation":"b","u9-pk-laws-integral":"b","u9-pk-pattern-figure":"a","u9-pk-table-equation":"a"};
 /* ============ Level basis labels (generated) ============ */
 /* Built by assemble-bank.py from the LEVELBASIS comments at each
    audited entry (November 25, 2026): the criterion that decided
    the entry's level under the adopted criteria card, shown in
    teacher mode beside the level on the question card. Entries
    no audit has covered have no label. */
-window.__BANK_LEVELBASIS={"u1-ambiguous-case":"the taught height comparison: b sin A against a and b","u1-ambiguous-limit":"the taught table says two triangles exist but does not decide between them; the deciding step is testing each completed sine-law solution against the limit stated in the situation","u1-ambiguous-range":"the taught height comparison: b sin A against a and b, asked in the inverse (range) form in writing","u1-axis-ratio-pair":"taught procedure, multi-step: both axis ratio values from the point's coordinates","u1-cosine-law-chain":"taught procedure, multi-step: cosine law for a side, then the rearranged cosine law for an angle","u1-diagram-derive":"taught procedure, multi-step: derive the interior angle from its supplement, then place each label","u1-exact-values-pair":"taught procedure, multi-step: exact values at two angles, then combining them","u1-law-proof-steps":"explain the steps of the given proof of the sine or cosine law (7.3)","u1-law-proof-steps-2":"steps and facts of the taught derivations of the sine law and cosine law","u1-pattern-compare":"patterns in the values of the ratios under a half turn, a supplement and a reflection","u1-perimeter-asa":"taught procedure, multi-step: angle sum, then two sine law applications, then the perimeter","u1-point-describe":"taught procedure, multi-step: distance from the origin, then the reference angle from the point","u1-point-distance-scale":"taught procedure, multi-step: Pythagorean theorem in grid units, then the scale conversion","u1-point-ratios-radical":"taught procedure, multi-step: distance from the origin, the ratio, then rationalizing the denominator","u1-quadrant-coterminal":"taught procedure, multi-step: coterminal reduction, then the quadrant range","u1-reference-coterminal":"taught procedure, multi-step: coterminal reduction, then the reference angle formula","u1-reference-transfer":"taught procedure, multi-step: reference angle of the given angle, then construction in the target quadrant by reflection","u1-reflection-points":"one recalled fact per deal: the quadrant sign pattern for the same reference angle","u1-sign-tan":"taught procedure, multi-step: coordinate signs, then the signs of cosine and tangent","u1-sine-law-second":"taught procedure, multi-step: sine law, then rejection of the supplement by the angle sum","u1-sketch-describe":"taught procedure, multi-step: coterminal reduction, then quadrant and reference angle","u1-solve-equation-dec":"taught procedure, multi-step: reference angle from the inverse ratio, then the quadrant pair (decimal form, tangent included)","u2-cts-balance":"taught procedure, multi-step: the amount added inside the brackets is scaled by the factored-out coefficient","u2-cts-extremum":"taught procedure, multi-step: complete the square, then read the extreme value from the vertex form","u2-effect-point":"taught procedure, multi-step: track a point through the vertical stretch by a","u2-error-complete-square":"complete the square to vertex form; the error framing does not have to be identified","u2-error-cts-new":"complete the square to vertex form; the error framing does not have to be identified","u2-evaluate-claim":"compute the vertex of a revenue quadratic and compare it with the claim","u2-graph-range":"taught procedure, multi-step: vertex read from the graph, opening direction, then the range","u2-intercepts-count-num":"taught procedure, multi-step: vertex and opening direction from a and q, then the crossing count","u2-not-quadratic":"expand each candidate and check for an x^2 term with a nonzero coefficient","u2-range-standard":"taught procedure, multi-step: vertex from the axis of symmetry and substitution, opening direction, then the range","u2-sketch-mirror":"taught procedure, multi-step: axis of symmetry from standard form, then the mirror point at the same distance","u2-translations-reverse":"taught procedure, multi-step: reverse the shift description into the signs of p and q","u2-verify-evaluate":"evaluate both forms at one value of x and compare","u2-vertex-rule":"read the vertex from vertex form; the rule is stated by the stem's examples and applied once","u2-vertex-rule-a":"generalize the vertex rule from examples with a not equal to 1, then apply it","u2-vertex-table":"taught procedure, multi-step: symmetry of the table values, then the unpaired value at the vertex","u2-write-from-xint":"taught procedure, multi-step: substitute the intercept point into vertex form and solve for a","u3-derive-discriminant-origin":"recall the scope and conditions of the quadratic formula's derivation (4.11)","u3-derive-formula":"the steps and reasons of the taught derivation of the quadratic formula (4.11)","u3-error-cts-nonmonic":"audit three lines of nonmonic completing the square against its standard error menu","u3-error-graph-read":"one taught graph distinction per variant (intercepts, vertex, zeros as values)","u3-factor-pst":"recognize and factor a perfect square trinomial (3.15)","u3-factor-test-explain":"apply the factor and remainder theorems to a claimed factor (3.16)","u3-factor-two-var":"extract the monomial common factor from a two-variable polynomial (3.14)","u3-func-diff-completely":"factor a^2(f(x))^2 - b^2(g(y))^2 completely: difference of squares twice, with the GCF (3.17)","u3-intercepts-find-a":"substitute a known point into the given factored form and solve for a","u3-method-choice":"select the method 4.13 names, by the equation's form","u3-method-flawed-why":"assess a method claim against the one taught criterion it turns on (4.13)","u3-problem-designs":"setting up and solving the quadratic is taught; the untaught step is adjudicating both designs against the wall length the situation allows, including the verdict that none can be built","u3-problem-path":"assemble the path-area model (outer dimensions minus the garden) and solve; the canonical template","u3-problem-sum-squares":"model two numbers differing by d with a sum of squares; reject the negative root","u3-solve-fraction-roots":"solve a nonmonic quadratic by factoring (4.10)","u3-verify-methods":"recognize the correct statement of the verification doctrine (4.13)","u4-conjugate-why":"the difference-of-squares relationship behind rationalizing with the conjugate (1.15)","u4-extraneous-why":"the standard extraneous-root explanation, checked against the specific candidate","u4-model-radical":"substitute into the given radical model and evaluate, or solve it for the other variable","u4-roots-survive":"solving a given radical equation is taught; determining the parameter values for which both candidate roots survive is a family analysis over the two boundary conditions","u5-error-cancel":"simplify by the factors-not-terms check; the error does not have to be identified","u5-meeting-problem":"the combined-speed meeting and separation template","u5-pk-multistep-rational":"prior knowledge: multi-step addition and subtraction of rationals and decimals in context","u5-solve-first-error":"audit four lines of a rational-equation solution in order for the first error","u5-word-problem":"model with a rational equation from the standard templates (cost-share, work rate, reciprocal)","u6-error-analysis":"name the standard absolute-value caution a summarized solution violates","u6-no-solution":"one recalled fact: an absolute value is never negative","u6-original-from-reciprocal":"assemble f from the reciprocal graph: asymptotes give the zeros, a marked point gives the coefficient","u7-context-roots-cr":"solve the context quadratic and apply the standard closing interpretation of the roots","u7-inadmissible-root":"solve the context system and reject the root that is negative on its face","u8-both-hold":"solve two quadratic inequalities by sign analysis and intersect the intervals","u8-error-analysis":"name the standard caution a one-line inequality solution violates","u8-inequality-design":"solve the projectile-above-a-height problem: inequality, boundary roots, span","u8-sign-analysis-cr":"sign analysis of a quadratic inequality, then count the integers in the interval (4.24)","u9-add-bounce-total":"total distance of a bouncing ball: two infinite geometric series, the first drop counted once","u9-crossover":"first strict crossing of two arithmetic sequences, with the boundary month checked","u9-derive-formulas":"the taught derivation steps, and the sum of two arithmetic general terms","u9-evaluate-offers":"apply the arithmetic series sum to two offers and subtract"};
+window.__BANK_LEVELBASIS={"u1-ambiguous-case":"the taught height comparison: b sin A against a and b","u1-ambiguous-limit":"the taught table says two triangles exist but does not decide between them; the deciding step is testing each completed sine-law solution against the limit stated in the situation","u1-ambiguous-range":"the taught height comparison: b sin A against a and b, asked in the inverse (range) form in writing","u1-axis-ratio-pair":"taught procedure, multi-step: both axis ratio values from the point's coordinates","u1-cosine-law-chain":"taught procedure, multi-step: cosine law for a side, then the rearranged cosine law for an angle","u1-diagram-derive":"taught procedure, multi-step: derive the interior angle from its supplement, then place each label","u1-exact-values-pair":"taught procedure, multi-step: exact values at two angles, then combining them","u1-law-proof-steps":"explain the steps of the given proof of the sine or cosine law (7.3)","u1-law-proof-steps-2":"steps and facts of the taught derivations of the sine law and cosine law","u1-pattern-compare":"patterns in the values of the ratios under a half turn, a supplement and a reflection","u1-perimeter-asa":"taught procedure, multi-step: angle sum, then two sine law applications, then the perimeter","u1-point-describe":"taught procedure, multi-step: distance from the origin, then the reference angle from the point","u1-point-distance-scale":"taught procedure, multi-step: Pythagorean theorem in grid units, then the scale conversion","u1-point-ratios-radical":"taught procedure, multi-step: distance from the origin, the ratio, then rationalizing the denominator","u1-quadrant-coterminal":"taught procedure, multi-step: coterminal reduction, then the quadrant range","u1-reference-coterminal":"taught procedure, multi-step: coterminal reduction, then the reference angle formula","u1-reference-transfer":"taught procedure, multi-step: reference angle of the given angle, then construction in the target quadrant by reflection","u1-reflection-points":"one recalled fact per deal: the quadrant sign pattern for the same reference angle","u1-sign-tan":"taught procedure, multi-step: coordinate signs, then the signs of cosine and tangent","u1-sine-law-second":"taught procedure, multi-step: sine law, then rejection of the supplement by the angle sum","u1-sketch-describe":"taught procedure, multi-step: coterminal reduction, then quadrant and reference angle","u1-solve-equation-dec":"taught procedure, multi-step: reference angle from the inverse ratio, then the quadrant pair (decimal form, tangent included)","u2-cts-balance":"taught procedure, multi-step: the amount added inside the brackets is scaled by the factored-out coefficient","u2-cts-extremum":"taught procedure, multi-step: complete the square, then read the extreme value from the vertex form","u2-effect-point":"taught procedure, multi-step: track a point through the vertical stretch by a","u2-error-complete-square":"complete the square to vertex form; the error framing does not have to be identified","u2-error-cts-new":"complete the square to vertex form; the error framing does not have to be identified","u2-evaluate-claim":"compute the vertex of a revenue quadratic and compare it with the claim","u2-graph-range":"taught procedure, multi-step: vertex read from the graph, opening direction, then the range","u2-intercepts-count-num":"taught procedure, multi-step: vertex and opening direction from a and q, then the crossing count","u2-not-quadratic":"expand each candidate and check for an x^2 term with a nonzero coefficient","u2-range-standard":"taught procedure, multi-step: vertex from the axis of symmetry and substitution, opening direction, then the range","u2-sketch-mirror":"taught procedure, multi-step: axis of symmetry from standard form, then the mirror point at the same distance","u2-translations-reverse":"taught procedure, multi-step: reverse the shift description into the signs of p and q","u2-verify-evaluate":"evaluate both forms at one value of x and compare","u2-vertex-rule":"read the vertex from vertex form; the rule is stated by the stem's examples and applied once","u2-vertex-rule-a":"generalize the vertex rule from examples with a not equal to 1, then apply it","u2-vertex-table":"taught procedure, multi-step: symmetry of the table values, then the unpaired value at the vertex","u2-write-from-xint":"taught procedure, multi-step: substitute the intercept point into vertex form and solve for a","u3-derive-discriminant-origin":"recall the scope and conditions of the quadratic formula's derivation (4.11)","u3-derive-formula":"the steps and reasons of the taught derivation of the quadratic formula (4.11)","u3-error-cts-nonmonic":"audit three lines of nonmonic completing the square against its standard error menu","u3-error-graph-read":"one taught graph distinction per variant (intercepts, vertex, zeros as values)","u3-factor-diff-squares-gcf":"extract the greatest common factor first, then factor the difference of squares (3.15); Level 2 under Jason's December 10, 2026 criterion that a GCF step before a difference of squares moves the item out of Level 1","u3-factor-pst":"recognize and factor a perfect square trinomial (3.15)","u3-factor-test-explain":"apply the factor and remainder theorems to a claimed factor (3.16)","u3-factor-two-var":"extract the monomial common factor from a two-variable polynomial (3.14)","u3-func-diff-completely":"factor a^2(f(x))^2 - b^2(g(y))^2 completely: difference of squares twice, with the GCF (3.17)","u3-intercepts-find-a":"substitute a known point into the given factored form and solve for a","u3-method-choice":"select the method 4.13 names, by the equation's form","u3-method-flawed-why":"assess a method claim against the one taught criterion it turns on (4.13)","u3-problem-designs":"setting up and solving the quadratic is taught; the untaught step is adjudicating both designs against the wall length the situation allows, including the verdict that none can be built","u3-problem-path":"assemble the path-area model (outer dimensions minus the garden) and solve; the canonical template","u3-problem-sum-squares":"model two numbers differing by d with a sum of squares; reject the negative root","u3-solve-fraction-roots":"solve a nonmonic quadratic by factoring (4.10)","u3-verify-methods":"recognize the correct statement of the verification doctrine (4.13)","u4-conjugate-why":"the difference-of-squares relationship behind rationalizing with the conjugate (1.15)","u4-extraneous-why":"the standard extraneous-root explanation, checked against the specific candidate","u4-model-radical":"substitute into the given radical model and evaluate, or solve it for the other variable","u4-roots-survive":"solving a given radical equation is taught; determining the parameter values for which both candidate roots survive is a family analysis over the two boundary conditions","u5-error-cancel":"simplify by the factors-not-terms check; the error does not have to be identified","u5-meeting-problem":"the combined-speed meeting and separation template","u5-pk-multistep-rational":"prior knowledge: multi-step addition and subtraction of rationals and decimals in context","u5-solve-first-error":"audit four lines of a rational-equation solution in order for the first error","u5-word-problem":"model with a rational equation from the standard templates (cost-share, work rate, reciprocal)","u6-error-analysis":"name the standard absolute-value caution a summarized solution violates","u6-no-solution":"one recalled fact: an absolute value is never negative","u6-original-from-reciprocal":"assemble f from the reciprocal graph: asymptotes give the zeros, a marked point gives the coefficient","u7-context-roots-cr":"solve the context quadratic and apply the standard closing interpretation of the roots","u7-inadmissible-root":"solve the context system and reject the root that is negative on its face","u8-both-hold":"solve two quadratic inequalities by sign analysis and intersect the intervals","u8-error-analysis":"name the standard caution a one-line inequality solution violates","u8-inequality-design":"solve the projectile-above-a-height problem: inequality, boundary roots, span","u8-sign-analysis-cr":"sign analysis of a quadratic inequality, then count the integers in the interval (4.24)","u9-add-bounce-total":"total distance of a bouncing ball: two infinite geometric series, the first drop counted once","u9-crossover":"first strict crossing of two arithmetic sequences, with the boundary month checked","u9-derive-formulas":"the taught derivation steps, and the sum of two arithmetic general terms","u9-evaluate-offers":"apply the arithmetic series sum to two offers and subtract"};
