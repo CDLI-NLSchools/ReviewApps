@@ -543,7 +543,7 @@ E("u3-gcf", 3, ["3.10"], 2, "gen", function () {
   addCand(gRaw + u3Par([A, B, -C], "x"));
   addCand(gRaw + u3Par([A + 1, B, C], "x"));
   var prompt = "Determine the greatest common factor of the terms of \\(" + polyRaw + "\\), and express the polynomial in factored form.";
-  var sol = "Every term contains the factor \\(" + gRaw + "\\). Dividing each term by \\(" + gRaw + "\\) leaves \\(" + u3PC(quo, "x") + "\\), whose terms share no further common factor." +
+  var sol = "First remove the greatest common factor, \\(" + gRaw + "\\). Dividing each term by \\(" + gRaw + "\\) leaves \\(" + u3PC(quo, "x") + "\\), whose terms share no further common factor and which does not factor further over the integers, so this is the completely factored form." +
     u3Alg([polyRaw + " &= " + keyRaw]) +
     "In factored form, the polynomial is <b>" + u3M(keyRaw) + "</b>.";
   return mcq(prompt, u3M(keyRaw), shuffle(cands).slice(0, 3), sol,
@@ -554,13 +554,18 @@ E("u3-gcf", 3, ["3.10"], 2, "gen", function () {
 E("u3-factor-monic", 3, ["3.12"], 2, "gen", function () {
   var v = pick(["x", "y"]);
   var r = u3Nz(-9, 9), s = u3Nz(-9, 9), guard = 0;
-  while (r === s && guard < 40) { guard++; s = u3Nz(-9, 9); }
+  /* r + s must also be nonzero (Dec 10, 2026, bare-stem retest):
+     opposite constants dealt a difference of squares, for example
+     x^2 - 25, under a stem that calls the polynomial a trinomial.
+     Those 9 opposite pairs per variable belong to the 3.14
+     entries; every constant from -9 to 9 still occurs here. */
+  while ((r === s || r + s === 0) && guard < 400) { guard++; s = u3Nz(-9, 9); }
   var B = r + s, C = r * s;
   var poly = u3PC([1, B, C], v);
   var facs = [[1, Math.min(r, s)], [1, Math.max(r, s)]];
   var ans = Math.max(r, s);
   var prompt = "When the trinomial \\(" + poly + "\\) is factored as a product of two binomials, the two constant terms are two numbers. What is the larger of those two numbers?";
-  var sol = "Find two numbers that multiply to \\(" + C + "\\) and add to \\(" + B + "\\): the numbers are \\(" + Math.min(r, s) + "\\) and \\(" + Math.max(r, s) + "\\)." +
+  var sol = "The terms have no common factor. Find two numbers that multiply to \\(" + C + "\\) and add to \\(" + B + "\\): the numbers are \\(" + Math.min(r, s) + "\\) and \\(" + Math.max(r, s) + "\\)." +
     u3Alg([poly + " &= " + u3FacRaw("", facs, v)]) +
     "The larger of the two constant terms is <b>" + ans + "</b>.";
   return numq(prompt, ans, 0.01, sol, { t: "pair", r: r, s: s, B: B, C: C });
@@ -580,7 +585,7 @@ E("u3-factor-hard", 3, ["3.12"], 2, "gen", function () {
   var keyRaw = u3FacRaw("", facs, "x");
   var poly = u3PC(prod, "x");
   var prompt = "Factor the trinomial \\(" + poly + "\\) completely.";
-  var sol = "Look for two binomials \\((px + q)(rx + s)\\) with \\(pr = " + prod[0] + "\\), \\(qs = " + prod[2] + "\\) and cross sum \\(ps + qr = " + prod[1] + "\\). The pair that works is shown, and multiplying it back out returns the trinomial." +
+  var sol = "The terms have no common factor. Look for two binomials \\((px + q)(rx + s)\\) with \\(pr = " + prod[0] + "\\), \\(qs = " + prod[2] + "\\) and cross sum \\(ps + qr = " + prod[1] + "\\). The pair that works is shown, and multiplying it back out returns the trinomial." +
     u3Alg([poly + " &= " + keyRaw,
            keyRaw + " &= " + u3StrSeq(u3Mul(u3TermsOf(facs[0], "x"), u3TermsOf(facs[1], "x"))),
            "&= " + poly]) +
@@ -599,7 +604,7 @@ E("u3-factor-product", 3, ["3.9", "3.11"], 2, "gen", function () {
     var facs = [[a, b], [1, c]];
     var keyRaw = u3FacRaw("", facs, "x");
     var poly = u3PC(prod, "x");
-    var sol = "Find the two binomials whose product gives the polynomial, then verify by multiplying the factors back out." +
+    var sol = "The terms have no common factor. Find the two binomials whose product gives the polynomial, then verify by multiplying the factors back out." +
       u3Alg([poly + " &= " + keyRaw,
              keyRaw + " &= " + u3StrSeq(u3Mul(u3TermsOf(facs[0], "x"), u3TermsOf(facs[1], "x"))),
              "&= " + poly]) +
@@ -626,7 +631,7 @@ E("u3-factor-product", 3, ["3.9", "3.11"], 2, "gen", function () {
   addC(gRaw + u3Par([A, B, -C], "x"));
   addC(u3Str([[gn, gp + 1, 0]]) + u3Par(quo, "x"));
   addC(gRaw + u3Par([A + 1, B, C], "x"));
-  var sol2 = "The terms share the factor \\(" + gRaw + "\\). Removing it leaves \\(" + u3PC(quo, "x") + "\\). Verify by multiplying the factors back out." +
+  var sol2 = "First remove the greatest common factor, \\(" + gRaw + "\\). Removing it leaves \\(" + u3PC(quo, "x") + "\\), whose terms share no further common factor and which does not factor further over the integers, so this is the completely factored form. Verify by multiplying the factors back out." +
     u3Alg([keyRaw2 + " &= " + u3StrSeq(prodTerms), "&= " + polyRaw]) +
     "As a product of its factors, the polynomial is <b>" + u3M(keyRaw2) + "</b>.";
   return mcq("Express the polynomial \\(" + polyRaw + "\\) as a product of its factors.",
@@ -720,8 +725,8 @@ function u3DiffSquaresQ(mode, a0, b0, v) {
     var ax = u3Str([[a, 1, 0]]), by = u3Str([[b, 0, 1]]);
     var solT = (g > 1
       ? "First remove the greatest common factor, \\(" + g + "\\). Inside the brackets, each term is a perfect square: \\(" + quo + " = (" + ax + ")^2 - (" + by + ")^2\\). "
-      : "Each term is a perfect square: \\(" + poly + " = (" + ax + ")^2 - (" + by + ")^2\\). ") +
-      "A difference of squares factors into a sum and a difference of the two square roots. As a trinomial the middle term is \\(0\\): a pair of numbers multiplying to the negative constant term and adding to \\(0\\) must be opposites, which is why the two factors differ only in sign." +
+      : "The terms have no common factor. Each term is a perfect square: \\(" + poly + " = (" + ax + ")^2 - (" + by + ")^2\\). ") +
+      "A difference of squares factors into a sum and a difference of the two square roots. Written with a middle term, that middle term is \\(0\\), so the cross terms must cancel, which is why the two factors differ only in sign." +
       u3Alg(g > 1 ? [poly + " &= " + g + "(" + quo + ")", "&= " + keyRaw] : [poly + " &= " + keyRaw]) +
       "Factored completely, the polynomial is <b>" + u3M(keyRaw) + "</b>.";
     return mcq("Factor the polynomial \\(" + poly + "\\) completely.",
@@ -738,7 +743,7 @@ function u3DiffSquaresQ(mode, a0, b0, v) {
   var av = a1 === 1 ? v : a1 + v;
   var sol = (g2 > 1
     ? "First remove the greatest common factor, \\(" + g2 + "\\). Inside the brackets, each term is a perfect square: \\(" + quo2 + " = (" + av + ")^2 - " + b1 + "^2\\). "
-    : "Each term is a perfect square: \\(" + poly2 + " = (" + av + ")^2 - " + b1 + "^2\\). ") +
+    : "The terms have no common factor. Each term is a perfect square: \\(" + poly2 + " = (" + av + ")^2 - " + b1 + "^2\\). ") +
     "Written as a trinomial, " + (g2 > 1 ? "what remains" : "this") + " is \\(" + sqTerm + " + 0" + v + " - " + (b1 * b1) + "\\), the case where the middle coefficient is \\(0\\). A factor pair of \\(-" + (b1 * b1) + "\\) that adds to \\(0\\) must consist of opposites, \\(" + b1 + "\\) and \\(-" + b1 + "\\), so the factors differ only in sign." +
     u3Alg(g2 > 1 ? [poly2 + " &= " + g2 + "(" + quo2 + ")", "&= " + keyRaw2] : [poly2 + " &= " + keyRaw2]) +
     "Factored completely, the polynomial is <b>" + u3M(keyRaw2) + "</b>.";
@@ -784,7 +789,7 @@ E("u3-perfect-square", 3, ["3.12"], 1, "gen", function () {
   var poly = u3PC(coeffs, v);
   var facRaw = u3Par([a, s * b], v) + "^2";
   var prompt = "The trinomial \\(" + poly + "\\) is a perfect-square trinomial. It factors as the square of a binomial, \\((p" + v + " + k)^2\\), for some numbers \\(p\\) and \\(k\\). What is the value of \\(k\\)?";
-  var sol = "The first term is \\((" + a + v + ")^2\\), so \\(p = " + a + "\\). The last term is \\(" + b + "^2\\), and the middle term checks: \\(2 \\times " + a + " \\times " + b + " = " + (2 * a * b) + "\\), with the sign of the middle term giving the sign of \\(k\\)." +
+  var sol = "The terms have no common factor. The first term is \\((" + a + v + ")^2\\), so \\(p = " + a + "\\). The last term is \\(" + b + "^2\\), and the middle term checks: \\(2 \\times " + a + " \\times " + b + " = " + (2 * a * b) + "\\), with the sign of the middle term giving the sign of \\(k\\)." +
     u3Alg([poly + " &= " + facRaw]) +
     "The value of \\(k\\) is <b>" + (s * b) + "</b>.";
   return numq(prompt, s * b, 0.01, sol, { t: "pst", a: a, b: b, s: s });
@@ -901,7 +906,7 @@ E("u3-factor-error", 3, ["3.13"], 2, "var", varset([
     return mcq("A student factors \\(x^2 + 7x + 12\\) as shown. The work contains one error. \\[ x^2 + 7x + 12 = (x + 6)(x + 2) \\] What is the correct factorization?",
       key,
       ["\\((x + 6)(x + 2)\\)", "\\((x + 1)(x + 12)\\)", "\\((x + 2)(x + 5)\\)"],
-      "The error: \\(6\\) and \\(2\\) multiply to \\(12\\) but add to \\(8\\), not \\(7\\). The pair that multiplies to \\(12\\) and adds to \\(7\\) is \\(3\\) and \\(4\\)." +
+      "The terms have no common factor. The error: \\(6\\) and \\(2\\) multiply to \\(12\\) but add to \\(8\\), not \\(7\\). The pair that multiplies to \\(12\\) and adds to \\(7\\) is \\(3\\) and \\(4\\)." +
       u3Alg(["x^2 + 7x + 12 &= (x + 3)(x + 4)"]) +
       "The correct factorization is <b>" + key + "</b>.",
       { t: "fac", g: "", parts: [[1, 3], [1, 4]], v: "x" });
@@ -911,7 +916,7 @@ E("u3-factor-error", 3, ["3.13"], 2, "var", varset([
     return mcq("A student factors \\(x^2 - 5x + 6\\) as shown. The work contains one error. \\[ x^2 - 5x + 6 = (x - 1)(x - 6) \\] What is the correct factorization?",
       key,
       ["\\((x - 1)(x - 6)\\)", "\\((x + 2)(x + 3)\\)", "\\((x - 1)(x - 5)\\)"],
-      "The error: \\(-1\\) and \\(-6\\) multiply to \\(6\\) but add to \\(-7\\), not \\(-5\\). The pair that multiplies to \\(6\\) and adds to \\(-5\\) is \\(-2\\) and \\(-3\\)." +
+      "The terms have no common factor. The error: \\(-1\\) and \\(-6\\) multiply to \\(6\\) but add to \\(-7\\), not \\(-5\\). The pair that multiplies to \\(6\\) and adds to \\(-5\\) is \\(-2\\) and \\(-3\\)." +
       u3Alg(["x^2 - 5x + 6 &= (x - 2)(x - 3)"]) +
       "The correct factorization is <b>" + key + "</b>.",
       { t: "fac", g: "", parts: [[1, -2], [1, -3]], v: "x" });
@@ -921,7 +926,7 @@ E("u3-factor-error", 3, ["3.13"], 2, "var", varset([
     return mcq("A student factors \\(2x^2 + 7x + 3\\) as shown. The work contains one error. \\[ 2x^2 + 7x + 3 = (2x + 3)(x + 1) \\] What is the correct factorization?",
       key,
       ["\\((2x + 3)(x + 1)\\)", "\\((2x + 3)(x + 3)\\)", "\\((2x + 1)(x + 1)\\)"],
-      "The error: the student's factors expand to \\(2x^2 + 5x + 3\\); the cross sum is \\(2 \\times 1 + 3 \\times 1 = 5\\), not \\(7\\). Swapping the constants gives a cross sum of \\(2 \\times 3 + 1 \\times 1 = 7\\)." +
+      "The terms have no common factor. The error: the student's factors expand to \\(2x^2 + 5x + 3\\); the cross sum is \\(2 \\times 1 + 3 \\times 1 = 5\\), not \\(7\\). Swapping the constants gives a cross sum of \\(2 \\times 3 + 1 \\times 1 = 7\\)." +
       u3Alg(["2x^2 + 7x + 3 &= (2x + 1)(x + 3)"]) +
       "The correct factorization is <b>" + key + "</b>.",
       { t: "fac", g: "", parts: [[2, 1], [1, 3]], v: "x" });
@@ -931,7 +936,7 @@ E("u3-factor-error", 3, ["3.13"], 2, "var", varset([
     return mcq("A student factors \\(x^2 - 16\\) as shown. The work contains one error. \\[ x^2 - 16 = (x - 4)(x - 4) \\] What is the correct factorization?",
       key,
       ["\\((x - 4)(x - 4)\\)", "\\((x + 4)(x + 4)\\)", "\\((x - 2)(x - 8)\\)"],
-      "The error: \\((x - 4)(x - 4)\\) expands to \\(x^2 - 8x + 16\\), which has an \\(x\\) term. A difference of squares needs one factor with \\(+4\\) and one with \\(-4\\), so the \\(x\\) terms cancel." +
+      "The terms have no common factor. The error: \\((x - 4)(x - 4)\\) expands to \\(x^2 - 8x + 16\\), which has an \\(x\\) term. A difference of squares needs one factor with \\(+4\\) and one with \\(-4\\), so the \\(x\\) terms cancel." +
       u3Alg(["x^2 - 16 &= (x + 4)(x - 4)"]) +
       "The correct factorization is <b>" + key + "</b>.",
       { t: "fac", g: "", parts: [[1, 4], [1, -4]], v: "x" });
@@ -946,7 +951,7 @@ E("u3-factor-error", 3, ["3.13"], 2, "var", varset([
          is the slip of dividing the second term by the full common
          factor but taking only x out front. */
       ["\\(4x(x + 8)\\)", "\\(x(4x + 2)\\)", "\\(2x(2x + 8)\\)"],
-      "The error: the second term inside the brackets was not divided by the common factor; \\(8x \\div 4x = 2\\), not \\(8\\)." +
+      "First remove the greatest common factor, \\(4x\\). The error: the second term inside the brackets was not divided by the common factor; \\(8x \\div 4x = 2\\), not \\(8\\)." +
       u3Alg(["4x^2 + 8x &= 4x(x + 2)"]) +
       "The correct factorization is <b>" + key + "</b>.",
       { t: "fac", g: "4x", parts: [[1, 2]], v: "x" });
@@ -1534,7 +1539,7 @@ E("u3-diff-squares-gcf", 3, ["3.14"], 2, "gen", function () {
     if (s !== u3M(keyRaw) && !seenD[s] && distr.length < 3) { seenD[s] = 1; distr.push(s); }
   });
   var prompt = "Factor the polynomial \\(" + poly + "\\) completely.";
-  var sol = "The two terms share a common factor of \\(" + g + "\\). Taking it out leaves a difference of squares." +
+  var sol = "First remove the greatest common factor, \\(" + g + "\\). Taking it out leaves a difference of squares." +
     u3Alg([poly + " &= " + g + "(" + v + "^2 - " + (a * a) + ")", "&= " + keyRaw]) +
     "Inside the brackets, the trinomial \\(" + v + "^2 + 0" + v + " - " + (a * a) + "\\) has middle coefficient \\(0\\): a pair of numbers multiplying to \\(-" + (a * a) + "\\) and adding to \\(0\\) must be opposites, \\(" + a + "\\) and \\(-" + a + "\\), which is why a difference of squares is the \\(b = 0\\) case of trinomial factoring. The factored form is <b>" + u3M(keyRaw) + "</b>.";
   return mcq(prompt, u3M(keyRaw), distr, sol, { t: "facg", g: g, a: a, v: v });
