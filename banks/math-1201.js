@@ -4408,11 +4408,26 @@ function u3FacDistr(gRaw, facs, v, targetCoeffs, count) {
     cands.push(sw);
   }
   shuffle(cands).forEach(function (nf) {
-    if (u3SameArr(u3FacExpand(nf), targetCoeffs)) return;
+    var exp = u3FacExpand(nf);
+    if (u3SameArr(exp, targetCoeffs)) return;
     var s = u3FacRaw(gRaw, nf, v);
-    if (s !== key && !seen[s]) { seen[s] = 1; out.push(u3M(s)); }
+    /* Dedupe by expanded value as well as by text (Dec 10, 2026):
+       two differently written perturbations can expand to the same
+       polynomial, which would put two equal options on the page. */
+    var vk = exp.join(",");
+    if (s !== key && !seen[s] && !seen[vk]) { seen[s] = 1; seen[vk] = 1; out.push(u3M(s)); }
   });
   return out.slice(0, count);
+}
+/* True when the quadratic A v^2 + B v + C factors over the integers
+   (its discriminant is a perfect square). Used to keep a quotient
+   left after a common factor from factoring further, so the keyed
+   form is the completely factored form (Dec 10, 2026). */
+function u3QuadFactorable(A, B, C) {
+  var d = B * B - 4 * A * C;
+  if (d < 0) return false;
+  var r = Math.round(Math.sqrt(d));
+  return r * r === d;
 }
 function u3Nz(a, b) { var n = 0; while (n === 0) n = ri(a, b); return n; }
 /* Factor pairs [p, q] with p <= q and p * q = m, in increasing p. */
@@ -4709,7 +4724,11 @@ E("u3-gcf", 3, ["3.10"], 2, "gen", function () {
   var gp = ri(0, 2), gn, tries = 0;
   if (gp === 0) gn = ri(2, 7); else gn = pick([1, 2, 3, 4, 5, 6]);
   var A = ri(1, 6), B = u3Nz(-6, 6), C = u3Nz(-6, 6);
-  while (u3GCD3(A, Math.abs(B), Math.abs(C)) !== 1 && tries < 60) { tries++; A = ri(1, 6); B = u3Nz(-6, 6); C = u3Nz(-6, 6); }
+  /* The quotient must also not factor further (Dec 10, 2026): with
+     a factorable quotient, a student who factors completely, for
+     example 6(2x - 3)(x - 1) for 12x^2 - 30x + 18, found no matching
+     option, and the key was not the completely factored form. */
+  while ((u3GCD3(A, Math.abs(B), Math.abs(C)) !== 1 || u3QuadFactorable(A, B, C)) && tries < 400) { tries++; A = ri(1, 6); B = u3Nz(-6, 6); C = u3Nz(-6, 6); }
   var quo = [A, B, C];
   var polyTerms = [[gn * A, gp + 2, 0], [gn * B, gp + 1, 0], [gn * C, gp, 0]];
   var polyRaw = u3Str(polyTerms);
@@ -4799,7 +4818,10 @@ E("u3-factor-product", 3, ["3.9", "3.11"], 2, "gen", function () {
   }
   var gn = ri(2, 5), gp = ri(1, 2);
   var A = ri(1, 3), B = u3Nz(-5, 5), C = u3Nz(-6, 6), t2 = 0;
-  while (u3GCD3(A, Math.abs(B), Math.abs(C)) !== 1 && t2 < 60) { t2++; A = ri(1, 3); B = u3Nz(-5, 5); C = u3Nz(-6, 6); }
+  /* As in u3-gcf (Dec 10, 2026): the quotient must not factor
+     further, so the monomial times quotient key is the completely
+     factored form. */
+  while ((u3GCD3(A, Math.abs(B), Math.abs(C)) !== 1 || u3QuadFactorable(A, B, C)) && t2 < 400) { t2++; A = ri(1, 3); B = u3Nz(-5, 5); C = u3Nz(-6, 6); }
   var quo = [A, B, C];
   var polyTerms = [[gn * A, gp + 2, 0], [gn * B, gp + 1, 0], [gn * C, gp, 0]];
   var polyRaw = u3Str(polyTerms);
@@ -4875,47 +4897,75 @@ E("u3-factor-gcf-first", 3, ["3.9", "3.10"], 2, "gen", function () {
 
 /* ============ 14. difference of squares (3.14, L2) ============ */
 E("u3-diff-squares", 3, ["3.14"], 1, "gen", function () {
+  /* GCF first (Dec 10, 2026, Jason's ruling): when gcd(a, b) > 1 the
+     old key left that factor inside both binomials, for example
+     (4y + 2)(4y - 2) for 16y^2 - 4 instead of 4(2y + 1)(2y - 1). The
+     greatest common factor, gcd(a, b)^2, now comes out front first,
+     in the key and in the worked solution, and the binomials are
+     reduced. Parameter ranges are unchanged. */
   var mode = pick(["pure", "pure", "twovar"]);
   if (mode === "twovar") {
-    var a = ri(1, 4), b = ri(1, 6);
-    var polyTerms = [[a * a, 2, 0], [-b * b, 0, 2]];
-    var poly = u3Str(polyTerms);
+    var a0 = ri(1, 4), b0 = ri(1, 6);
+    var poly = u3Str([[a0 * a0, 2, 0], [-b0 * b0, 0, 2]]);
+    var d = u3GCD(a0, b0), g = d * d, a = a0 / d, b = b0 / d;
+    var gRaw = g > 1 ? String(g) : "";
+    var quo = u3Str([[a * a, 2, 0], [-b * b, 0, 2]]);
     var f1 = u3Str([[a, 1, 0], [b, 0, 1]]), f2 = u3Str([[a, 1, 0], [-b, 0, 1]]);
-    var keyRaw = "(" + f1 + ")(" + f2 + ")";
+    var keyRaw = gRaw + "(" + f1 + ")(" + f2 + ")";
     var P = [[a, 1, 0], [b, 0, 1]], Q = [[a, 1, 0], [-b, 0, 1]];
     var cands = [], seen = {};
-    function addT(s) { if (s !== keyRaw && !seen[s]) { seen[s] = 1; cands.push(u3M(s)); } }
+    function addT(s) { s = gRaw + s; if (s !== keyRaw && !seen[s]) { seen[s] = 1; cands.push(u3M(s)); } }
     addT("(" + f2 + ")(" + f2 + ")");
     addT("(" + f1 + ")(" + f1 + ")");
     addT("(" + u3Str([[a, 1, 0], [b * b, 0, 1]]) + ")(" + u3Str([[a, 1, 0], [-b * b, 0, 1]]) + ")");
     addT("(" + u3Str([[1, 1, 0], [b, 0, 1]]) + ")(" + u3Str([[1, 1, 0], [-b, 0, 1]]) + ")");
     addT("(" + u3Str([[a, 1, 0], [b + 1, 0, 1]]) + ")(" + f2 + ")");
     addT("(" + u3Str([[a + 1, 1, 0], [b, 0, 1]]) + ")(" + u3Str([[a + 1, 1, 0], [-b, 0, 1]]) + ")");
-    var solT = "Each term is a perfect square: \\(" + poly + " = (" + a + "x)^2 - (" + b + "y)^2\\). A difference of squares factors into a sum and a difference of the two square roots. As a trinomial the middle term is \\(0\\): a pair of numbers multiplying to the negative constant term and adding to \\(0\\) must be opposites, which is why the two factors differ only in sign." +
-      u3Alg([poly + " &= " + keyRaw]) +
-      "The factored form is <b>" + u3M(keyRaw) + "</b>.";
-    return mcq("Factor the polynomial \\(" + poly + "\\).",
-      u3M(keyRaw), shuffle(cands).slice(0, 3), solT, { t: "facT", P: P, Q: Q, poly: poly });
+    var ax = u3Str([[a, 1, 0]]), by = u3Str([[b, 0, 1]]);
+    var solT = (g > 1
+      ? "First remove the greatest common factor, \\(" + g + "\\). Inside the brackets, each term is a perfect square: \\(" + quo + " = (" + ax + ")^2 - (" + by + ")^2\\). "
+      : "Each term is a perfect square: \\(" + poly + " = (" + ax + ")^2 - (" + by + ")^2\\). ") +
+      "A difference of squares factors into a sum and a difference of the two square roots. As a trinomial the middle term is \\(0\\): a pair of numbers multiplying to the negative constant term and adding to \\(0\\) must be opposites, which is why the two factors differ only in sign." +
+      u3Alg(g > 1 ? [poly + " &= " + g + "(" + quo + ")", "&= " + keyRaw] : [poly + " &= " + keyRaw]) +
+      "Factored completely, the polynomial is <b>" + u3M(keyRaw) + "</b>.";
+    return mcq("Factor the polynomial \\(" + poly + "\\) completely.",
+      u3M(keyRaw), shuffle(cands).slice(0, 3), solT, { t: "facT", g: g, P: P, Q: Q, poly: poly });
   }
   var v = pick(["x", "y"]);
   var a2 = ri(1, 5), b2 = ri(1, 9);
-  var prod = [a2 * a2, 0, -b2 * b2];
-  var poly2 = u3PC(prod, v);
-  var facs = [[a2, b2], [a2, -b2]];
-  var keyRaw2 = u3FacRaw("", facs, v);
-  var sqTerm = a2 === 1 ? v + "^2" : (a2 * a2) + v + "^2";
-  var sol = "Each term is a perfect square: \\(" + poly2 + " = (" + a2 + v + ")^2 - " + b2 + "^2\\). Written as a trinomial, this is \\(" + sqTerm + " + 0" + v + " - " + (b2 * b2) + "\\), the case where the middle coefficient is \\(0\\). A factor pair of \\(-" + (b2 * b2) + "\\) that adds to \\(0\\) must consist of opposites, \\(" + b2 + "\\) and \\(-" + b2 + "\\), so the factors differ only in sign." +
-    u3Alg([poly2 + " &= " + keyRaw2]) +
-    "The factored form is <b>" + u3M(keyRaw2) + "</b>.";
-  return mcq("Factor the polynomial \\(" + poly2 + "\\).",
-    u3M(keyRaw2), u3FacDistr("", facs, v, prod, 3), sol,
-    { t: "fac", g: "", parts: facs, v: v });
+  var poly2 = u3PC([a2 * a2, 0, -b2 * b2], v);
+  var d2 = u3GCD(a2, b2), g2 = d2 * d2, a1 = a2 / d2, b1 = b2 / d2;
+  var gRaw2 = g2 > 1 ? String(g2) : "";
+  var quoCoeffs = [a1 * a1, 0, -b1 * b1];
+  var quo2 = u3PC(quoCoeffs, v);
+  var facs = [[a1, b1], [a1, -b1]];
+  var keyRaw2 = gRaw2 + u3FacRaw("", facs, v);
+  var sqTerm = a1 === 1 ? v + "^2" : (a1 * a1) + v + "^2";
+  var av = a1 === 1 ? v : a1 + v;
+  var sol = (g2 > 1
+    ? "First remove the greatest common factor, \\(" + g2 + "\\). Inside the brackets, each term is a perfect square: \\(" + quo2 + " = (" + av + ")^2 - " + b1 + "^2\\). "
+    : "Each term is a perfect square: \\(" + poly2 + " = (" + av + ")^2 - " + b1 + "^2\\). ") +
+    "Written as a trinomial, " + (g2 > 1 ? "what remains" : "this") + " is \\(" + sqTerm + " + 0" + v + " - " + (b1 * b1) + "\\), the case where the middle coefficient is \\(0\\). A factor pair of \\(-" + (b1 * b1) + "\\) that adds to \\(0\\) must consist of opposites, \\(" + b1 + "\\) and \\(-" + b1 + "\\), so the factors differ only in sign." +
+    u3Alg(g2 > 1 ? [poly2 + " &= " + g2 + "(" + quo2 + ")", "&= " + keyRaw2] : [poly2 + " &= " + keyRaw2]) +
+    "Factored completely, the polynomial is <b>" + u3M(keyRaw2) + "</b>.";
+  return mcq("Factor the polynomial \\(" + poly2 + "\\) completely.",
+    u3M(keyRaw2), u3FacDistr(gRaw2, facs, v, quoCoeffs, 3), sol,
+    { t: "fac", g: gRaw2, parts: facs, v: v });
 });
 
 /* ============ 15. perfect-square trinomial, find k (3.12, L2, num) ============ */
 E("u3-perfect-square", 3, ["3.12"], 1, "gen", function () {
   var v = pick(["x", "y"]);
-  var a = ri(1, 6), b = ri(1, 10), s = pick([1, -1]);
+  /* a and b must be coprime (Dec 10, 2026, Jason's ruling): with a
+     common factor the trinomial has a greatest common factor, for
+     example 16y^2 - 32y + 16 = 16(y - 1)^2, and the form the stem
+     states, (py + k)^2 with no factor out front, keyed the
+     under-factored (4y - 4)^2. Restricting to coprime pairs keeps
+     the stated form the completely factored form and leaves what
+     the entry assesses unchanged; every a in 1 to 6 and every b in
+     1 to 10 still occurs. */
+  var a = ri(1, 6), b = ri(1, 10), s = pick([1, -1]), pstTries = 0;
+  while (u3GCD(a, b) !== 1 && pstTries < 400) { pstTries++; a = ri(1, 6); b = ri(1, 10); }
   var coeffs = [a * a, 2 * a * b * s, b * b];
   var poly = u3PC(coeffs, v);
   var facRaw = u3Par([a, s * b], v) + "^2";
@@ -5076,7 +5126,12 @@ E("u3-factor-error", 3, ["3.13"], 2, "var", varset([
     var key = "\\(4x(x + 2)\\)";
     return mcq("A student factors \\(4x^2 + 8x\\) as shown. The work contains one error. \\[ 4x^2 + 8x = 4x(x + 8) \\] What is the correct factorization?",
       key,
-      ["\\(4x(x + 8)\\)", "\\(4(x^2 + 8x)\\)", "\\(2x(2x + 8)\\)"],
+      /* Dec 10, 2026: the old middle distractor, 4(x^2 + 8x),
+         expanded to 4x^2 + 32x, the same value as the student's
+         4x(x + 8), so two options were equal in value. x(4x + 2)
+         is the slip of dividing the second term by the full common
+         factor but taking only x out front. */
+      ["\\(4x(x + 8)\\)", "\\(x(4x + 2)\\)", "\\(2x(2x + 8)\\)"],
       "The error: the second term inside the brackets was not divided by the common factor; \\(8x \\div 4x = 2\\), not \\(8\\)." +
       u3Alg(["4x^2 + 8x &= 4x(x + 2)"]) +
       "The correct factorization is <b>" + key + "</b>.",
