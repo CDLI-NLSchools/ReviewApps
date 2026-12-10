@@ -328,6 +328,21 @@ function venn3(aO,bO,cO,ab,ac,bc,abc,none,lA,lB,lC){
 // BIMODAL: u1-npv-product=a
 // BIMODAL: u1-sub-cancel=b
 /* ================= Unit 1: Rational Expressions and Equations ================= */
+/* GCF retest, December 10, 2026 (Jason's rulings the same day): a
+   simplified final answer does not leave an extractable common factor
+   inside an expanded numerator. u1FacLin writes a linear numerator
+   with its (signed) greatest common factor out front, so the bracket
+   that remains has coprime coefficients and a positive leading term;
+   a monomial or a coprime binomial is already in final form and is
+   returned unchanged. The same writing is used for the linear
+   numerators of the distractors, so the key is never cued by being
+   the only option in factored dress. */
+function u1FacLin(A,B){
+  var g=gcd2(A,B);
+  if(B===0||A===0||g<=1)return linS(A,B);
+  var gs=(A<0)?-g:g;
+  return gs+"("+linS(A/gs,B/gs)+")";
+}
 /* --- non-permissible values and equivalence (3.1, 3.2, 3.3, 3.4, 3.6, 3.7) --- */
 // LEVELBASIS: u1-npv-linear=one cued step
 E("u1-npv-linear",1,["3.2"],1,"gen",function(){
@@ -522,20 +537,45 @@ E("u1-add-diff-den",1,["3.11"],2,"gen",function(){
      key over (x - 4)(x + 4) beside the same numerator over x^2 - 16).
      On those deals the error is the sign of the constant term instead. */
   var denWrong=(p+q!==0)?quadS(1,p+q,p*q):quadS(1,0,-p*q);
+  /* GCF retest, December 10, 2026: the combined numerator often carries
+     a common factor of its own (6 over (x - 4) plus 4 over (x + 8)
+     combines to 10x + 32), and a simplified form does not leave that
+     factor inside the expanded numerator. It now comes out front in
+     the key, in the linear-numerator distractors and in the worked
+     solution. Nothing cancels with the denominator on any deal: the
+     numerator is worth a(p - q) at x = p and plus or minus b(q - p) at
+     x = q, and p and q are different and nonzero. Ranges unchanged. */
+  var numF=u1FacLin(nA,nB),gN=gcd2(nA,nB);
+  var gcfNote=(nB!==0&&gN>1)
+    ? " The terms of the numerator share the common factor "+gN+", so it comes out front: \\("+linS(nA,nB)+" = "+numF+"\\), and the bracket that remains has no common factor left inside it."
+    : (nB===0
+      ? " The numerator is a single term, so there is no common factor to take out of it."
+      : " The terms of the numerator have no common factor.");
   return mcq("Determine, in simplified form: \\("+FR(""+a,linF(p))+" "+op+" "+FR(""+b,linF(q))+"\\)",
-    MV(FR(linS(nA,nB),den)),
-    [MV(FR(""+(op==="+"?a+b:a-b),den)),MV(FR(linS(nA2,nB2),den)),MV(FR(linS(nA,nB),denWrong))],
-    "The lowest common denominator is \\("+den+"\\). Rewrite each fraction with that denominator and combine: the numerator is \\("+a+"(x "+(q>0?"- "+q:"+ "+(-q))+") "+op+" "+b+"(x "+(p>0?"- "+p:"+ "+(-p))+") = "+linS(nA,nB)+"\\). The result is <b>\\("+FR(linS(nA,nB),den)+"\\)</b>. Adding the numerators straight across, or using the wrong operation on the second term, gives the distractors.",
+    MV(FR(numF,den)),
+    [MV(FR(""+(op==="+"?a+b:a-b),den)),MV(FR(u1FacLin(nA2,nB2),den)),MV(FR(numF,denWrong))],
+    "The lowest common denominator is \\("+den+"\\). Rewrite each fraction with that denominator and combine: the numerator is \\("+a+"(x "+(q>0?"- "+q:"+ "+(-q))+") "+op+" "+b+"(x "+(p>0?"- "+p:"+ "+(-p))+") = "+linS(nA,nB)+"\\)."+gcfNote+" No factor of the numerator cancels with \\("+linF(p)+"\\) or \\("+linF(q)+"\\), so the result is <b>\\("+FR(numF,den)+"\\)</b>. Adding the numerators straight across, or using the wrong operation on the second term, gives the distractors.",
     {p:p,q:q,a:a,b:b,op:op});
 });
 // LEVELBASIS: u1-sub-monomial-den=taught procedure, multi-step
 E("u1-sub-monomial-den",1,["3.11"],2,"gen",function(){
   var a=ri(2,7),b=ri(2,9),op=pick(["+","-"]);
   var nb=(op==="-")?-b:b, straight=(op==="-")?(a-b):(a+b);
+  /* GCF retest, December 10, 2026: a and b often share a common factor
+     (6 over x plus 9 over x^2 combines to 6x + 9 over x^2), and a
+     simplified form does not leave that factor inside the expanded
+     numerator. It now comes out front in the key, in the
+     linear-numerator distractors and in the worked solution. The
+     constant term is never zero, so x is not a factor of the numerator
+     and nothing cancels with x^2. Ranges unchanged. */
+  var numF=u1FacLin(a,nb),gN=gcd2(a,b);
+  var gcfNote=(gN>1)
+    ? " The terms of the numerator share the common factor "+gN+", so it comes out front: \\("+linS(a,nb)+" = "+numF+"\\), and the bracket that remains has no common factor left inside it."
+    : " The terms of the numerator have no common factor.";
   return mcq("Determine, in simplified form: \\("+FR(""+a,"x")+" "+op+" "+FR(""+b,"x^2")+"\\)",
-    MV(FR(linS(a,nb),"x^2")),
-    [MV(FR(""+straight,"x^2")),MV(FR(linS(a,-nb),"x^2")),MV(FR(linS(a,nb),"x"))],
-    "The lowest common denominator is \\(x^2\\), so the first fraction becomes \\(\\frac{"+a+"x}{x^2}\\). Combining gives \\(\\frac{"+linS(a,nb)+"}{x^2}\\). The result is <b>\\("+FR(linS(a,nb),"x^2")+"\\)</b>. The denominators cannot be treated as equal, and the denominator of the answer is \\(x^2\\), not \\(x\\).",
+    MV(FR(numF,"x^2")),
+    [MV(FR(""+straight,"x^2")),MV(FR(u1FacLin(a,-nb),"x^2")),MV(FR(numF,"x"))],
+    "The lowest common denominator is \\(x^2\\), so the first fraction becomes \\(\\frac{"+a+"x}{x^2}\\). Combining gives \\(\\frac{"+linS(a,nb)+"}{x^2}\\)."+gcfNote+" The constant term keeps \\(x\\) from being a factor of the numerator, so nothing cancels, and the result is <b>\\("+FR(numF,"x^2")+"\\)</b>. The denominators cannot be treated as equal, and the denominator of the answer is \\(x^2\\), not \\(x\\).",
     {a:a,b:b,op:op});
 });
 // LEVELBASIS: u1-lcd=one cued step
