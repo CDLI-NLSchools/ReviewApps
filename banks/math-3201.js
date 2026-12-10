@@ -545,9 +545,9 @@ E("u1-add-diff-den",1,["3.11"],2,"gen",function(){
      solution. Nothing cancels with the denominator on any deal: the
      numerator is worth a(p - q) at x = p and plus or minus b(q - p) at
      x = q, and p and q are different and nonzero. Ranges unchanged. */
-  var numF=u1FacLin(nA,nB),gN=gcd2(nA,nB);
+  var numF=u1FacLin(nA,nB),gN=gcd2(nA,nB),gS=(nA<0)?-gN:gN;
   var gcfNote=(nB!==0&&gN>1)
-    ? " The terms of the numerator share the common factor "+gN+", so it comes out front: \\("+linS(nA,nB)+" = "+numF+"\\), and the bracket that remains has no common factor left inside it."
+    ? " The terms of the numerator have greatest common factor "+gN+", so \\("+gS+"\\) comes out front"+(gS<0?" (the negative sign goes with it, leaving the bracket with a positive first term)":"")+": \\("+linS(nA,nB)+" = "+numF+"\\), and the bracket that remains has no common factor left inside it."
     : (nB===0
       ? " The numerator is a single term, so there is no common factor to take out of it."
       : " The terms of the numerator have no common factor.");
