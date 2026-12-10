@@ -106,34 +106,6 @@ function u1EndClause(deg,a){
   if(deg%2===1) return a>0?"the left end falls and the right end rises":"the left end rises and the right end falls";
   return a>0?"both ends rise":"both ends fall";
 }
-function u1Plot(fn,x0,x1,o){ /* axes-and-curve SVG, y-range fitted from samples and capped */
-  /* y-fit (Nov 21, 2026): fit over the central 60 percent of the window and
-     always include the marked points, with a generous cap, so a continuous
-     curve's interior extrema are never clipped into a false break by the
-     steep tails at the window edges (a cubic dipping to -124 between its
-     roots was cut at the old -90 cap and drew as two separate branches). */
-  o=o||{}; var W=440,H=250,pad=26,i,x,y,mn=1e18,mx=-1e18;
-  var fx0=x0+(x1-x0)*0.2, fx1=x1-(x1-x0)*0.2;
-  for(i=0;i<=200;i++){ x=fx0+(fx1-fx0)*i/200; y=fn(x); if(isFinite(y)){ if(y<mn)mn=y; if(y>mx)mx=y; } }
-  (o.points||[]).forEach(function(p){ if(p[1]<mn)mn=p[1]; if(p[1]>mx)mx=p[1]; });
-  var y1=(o.y1!==undefined)?o.y1:Math.min(400,Math.max(12,Math.ceil(mx*1.2)));
-  var y0=(o.y0!==undefined)?o.y0:Math.max(-400,Math.min(-12,Math.floor(mn*1.2)));
-  var X=function(v){ return pad+(v-x0)/(x1-x0)*(W-2*pad); };
-  var Y=function(v){ return H-pad-(v-y0)/(y1-y0)*(H-2*pad); };
-  var out='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:440px;background:#fff;border:1px solid #d8d2c4;border-radius:6px" xmlns="http://www.w3.org/2000/svg">';
-  var gy=(y1-y0>90)?20:((y1-y0>45)?10:((y1-y0>22)?5:2)), gx, gyv;
-  for(gx=Math.ceil(x0);gx<=x1;gx+=1){ out+='<line x1="'+fmt(X(gx),1)+'" y1="'+pad+'" x2="'+fmt(X(gx),1)+'" y2="'+(H-pad)+'" stroke="#eae5d6" stroke-width="1"/>';
-    out+='<text x="'+fmt(X(gx),1)+'" y="'+(H-6)+'" font-size="9" fill="#5a5344" text-anchor="middle">'+gx+'</text>'; }
-  for(gyv=Math.ceil(y0/gy)*gy;gyv<=y1;gyv+=gy){ out+='<line x1="'+pad+'" y1="'+fmt(Y(gyv),1)+'" x2="'+(W-pad)+'" y2="'+fmt(Y(gyv),1)+'" stroke="#eae5d6" stroke-width="1"/>';
-    if(gyv!==0) out+='<text x="'+(pad-4)+'" y="'+fmt(Y(gyv)+3,1)+'" font-size="9" fill="#5a5344" text-anchor="end">'+gyv+'</text>'; }
-  if(y0<0&&y1>0) out+='<line x1="'+pad+'" y1="'+fmt(Y(0),1)+'" x2="'+(W-pad)+'" y2="'+fmt(Y(0),1)+'" stroke="#17352a" stroke-width="1.3"/>';
-  if(x0<0&&x1>0) out+='<line x1="'+fmt(X(0),1)+'" y1="'+pad+'" x2="'+fmt(X(0),1)+'" y2="'+(H-pad)+'" stroke="#17352a" stroke-width="1.3"/>';
-  out+='<text x="'+(W-pad-2)+'" y="'+fmt(Y(0)-6,1)+'" font-size="12" fill="#17352a" text-anchor="end">x</text>';
-  out+='<text x="'+fmt(X(0)+6,1)+'" y="'+(pad-8)+'" font-size="12" fill="#17352a">y</text>';
-  out+=clipCurveSVG(fn,X,Y,x0,x1,y0,y1);
-  (o.points||[]).forEach(function(p){ out+='<circle cx="'+fmt(X(p[0]),1)+'" cy="'+fmt(Y(p[1]),1)+'" r="3.6" fill="#b3541e"/>'; });
-  return out+'</svg>';
-}
 
 /* ---------- 3.2: quotient by synthetic division (L1) ---------- */
 function balDp(keyStr,ds){
@@ -476,7 +448,7 @@ E("u1-multiplicity-graph",1,["3.10"],1,"gen",function(){
     correct, dis,
     "The factor \\("+u1FacS(rd)+"\\) appears with multiplicity 2 (an even multiplicity), so at \\(x = "+rd+"\\) the graph touches the x-axis and turns around. The factor \\("+u1FacS(rs)+"\\) has multiplicity 1 (odd), so at \\(x = "+rs+"\\) the graph crosses the x-axis. At \\(x = "+t+"\\) the graph "+(targetRd?"touches the axis and turns around.":"crosses the axis."),
     {rd:rd, rs:rs, t:t});
-  q.figure=u1Plot(fn, x0, x1, {points:[[rd,0],[rs,0]]});
+  q.figure=functionPlotSVG(fn, x0, x1, undefined, undefined, {yFit:"central", gx:1, labelX:true, labelY:true, points:[[rd,0],[rs,0]]});
   return q;
 });
 
@@ -498,7 +470,7 @@ E("u1-sketch-features",1,["3.11"],2,"gen",function(){
     [feat(roots, -y0, clause), feat(roots, y0, wclause), feat(flipped, y0, clause)],
     "Reading the graph: it crosses the x-axis at "+roots.join(", ")+", so those are the x-intercepts. It crosses the y-axis at \\("+y0+"\\) (the value of the function at \\(x = 0\\)). For the end behaviour, look at the ends of the graph itself: "+clause+".",
     {roots:roots, y0:y0});
-  q.figure=u1Plot(fn, roots[0]-3, roots[2]+3, {points:[[0,y0]]});
+  q.figure=functionPlotSVG(fn, roots[0]-3, roots[2]+3, undefined, undefined, {yFit:"central", gx:1, labelX:true, labelY:true, points:[[0,y0]]});
   return q;
 });
 
@@ -596,7 +568,7 @@ E("u1-equation-from-graph",1,["3.13"],2,"gen",function(){
     "\\[ \\begin{aligned} "+y0+" &= a("+roots.map(function(r){ return -r; }).join(")(")+") \\\\ &= "+((-roots[0])*(-roots[1])*(-roots[2]))+"a \\\\ a &= "+a+" \\end{aligned} \\]"+
     "So the equation is \\(f(x) = "+key+"\\).",
     {roots:roots, a:a, y0:y0});
-  q.figure=u1Plot(fn, roots[0]-3, roots[2]+3, {points:[[0,y0],[roots[0],0],[roots[1],0],[roots[2],0]]});
+  q.figure=functionPlotSVG(fn, roots[0]-3, roots[2]+3, undefined, undefined, {yFit:"central", gx:1, labelX:true, labelY:true, points:[[0,y0],[roots[0],0],[roots[1],0],[roots[2],0]]});
   return q;
 });
 
@@ -788,7 +760,7 @@ E("u1-graph-roles",1,["3.7"],2,"gen",function(){
     [stmt(-y0, signWord), stmt(y0, wsign), stmt(roots[2], signWord)],
     "The constant term of the equation is the value of the function at \\(x = 0\\), which is where the graph crosses the y-axis. The marked point shows the graph crossing there at \\((0, "+y0+")\\), so the constant term is \\("+y0+"\\). The leading coefficient is read from the end behaviour of the graph: "+u1EndClause(3,a)+", and for a cubic that happens exactly when the leading coefficient is "+signWord+". So the correct statement is: <b>"+key+"</b>",
     {roots:roots, a:a, y0:y0});
-  q.figure=u1Plot(fn, roots[0]-3, roots[2]+3, {points:[[0,y0],[roots[0],0],[roots[1],0],[roots[2],0]]});
+  q.figure=functionPlotSVG(fn, roots[0]-3, roots[2]+3, undefined, undefined, {yFit:"central", gx:1, labelX:true, labelY:true, points:[[0,y0],[roots[0],0],[roots[1],0],[roots[2],0]]});
   return q;
 });
 
@@ -878,6 +850,6 @@ E("u1-equation-quartic-graph",1,["3.13"],2,"gen",function(){
     "\\[ \\begin{aligned} "+y0+" &= a("+(-rd)+")^2("+(-rs)+")("+(-rt)+") \\\\ &= "+(rd*rd*(-rs)*(-rt))+"a \\\\ a &= "+a+" \\end{aligned} \\]"+
     "So the equation is <b>"+key+"</b>.",
     {rd:rd, rs:rs, rt:rt, a:a, y0:y0});
-  q.figure=u1Plot(fn, lo-3, hi+3, {points:[[0,y0],[rd,0],[rs,0],[rt,0]]});
+  q.figure=functionPlotSVG(fn, lo-3, hi+3, undefined, undefined, {yFit:"central", gx:1, labelX:true, labelY:true, points:[[0,y0],[rd,0],[rs,0],[rt,0]]});
   return q;
 });

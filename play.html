@@ -380,25 +380,7 @@ function triSVG(a,b,c,o){
 }
 function angSides(A,B,C){return [20*Math.sin(A*Math.PI/180),20*Math.sin(B*Math.PI/180),20*Math.sin(C*Math.PI/180)];}
 function triAngSVG(A,B,C,o){var s=angSides(A,B,C);return triSVG(s[0],s[1],s[2],o);}
-function twoTriSVG(AB,BC,angB,AC,CD,AD,angDAC,angD){
-  var A=[0,0],C=[AC,0];
-  var Bx=(AB*AB-BC*BC+AC*AC)/(2*AC),By=Math.sqrt(Math.max(AB*AB-Bx*Bx,0.0001)),B=[Bx,By];
-  var Dx=(AD*AD-CD*CD+AC*AC)/(2*AC),Dy=-Math.sqrt(Math.max(AD*AD-Dx*Dx,0.0001)),D=[Dx,Dy];
-  var W=340,H=230,T=_fit([A,B,C,D],W,H,44);
-  var PA=T(A),PB=T(B),PC=T(C),PD=T(D),pts=[PA,PB,PC,PD];
-  var out='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two triangles sharing a diagonal">';
-  out+='<polygon class="tri" points="'+[PA,PB,PC].map(function(p){return fmt(p[0],1)+","+fmt(p[1],1);}).join(" ")+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  out+='<polygon class="tri2" points="'+[PA,PC,PD].map(function(p){return fmt(p[0],1)+","+fmt(p[1],1);}).join(" ")+'" fill="none" stroke="'+FIG_INK+'" stroke-width="2"/>';
-  function mid(p,q){return [(p[0]+q[0])/2,(p[1]+q[1])/2];}
-  var G1=[(PA[0]+PB[0]+PC[0])/3,(PA[1]+PB[1]+PC[1])/3],G2=[(PA[0]+PC[0]+PD[0])/3,(PA[1]+PC[1]+PD[1])/3];
-  function slab(p,q,ref,str){var M=mid(p,q),off=_sideOff(p,q,ref,15);return _txt(M[0]+off[0],M[1]+off[1],str,12,false);}
-  out+=slab(PA,PB,G1,AB+" m")+slab(PB,PC,G1,BC+" m")+slab(PC,PD,G2,"?");
-  out+=_txt(PB[0],PB[1]+18,angB+"°",12,false);
-  out+=_txt(PA[0]+20,PA[1]+16,angDAC+"°",12,false);
-  out+=_txt(PD[0],PD[1]-14,angD+"°",12,false);
-  out+=_txt(PA[0]-13,PA[1]+4,"A",14,true)+_txt(PB[0],PB[1]-16,"B",14,true)+_txt(PC[0]+13,PC[1]+4,"C",14,true)+_txt(PD[0],PD[1]+16,"D",14,true);
-  return out+'</svg>';
-}
+/* twoTriSVG: chassis body removed in stage 2B; the wrapper on chainedTrianglesSVG is in figmath below. See build-shell.py. */
 function transversalSVG(givenPos,givenText,askPos,askText){
   var W=330,H=215,T=[118,64],B=[212,150];
   var dir=_vnorm(_vsub(B,T)); /* the transversal truly passes through both intersections */
@@ -658,7 +640,7 @@ function figDimY(x,y1,y2,label,o){
    counterclockwise in math coordinates. Shell triSVG reads o.rot
    through this (the old bank triRotSVG, folded in; o.ext keeps
    working after rotation because the exterior extension is drawn
-   from the fitted points). chainTriSVG in math-2201 also calls it. */
+   from the fitted points). chainedTrianglesSVG below also calls it. */
 function _rotPts(pts, rotDeg) {
   var G = [0, 0];
   pts.forEach(function (p) { G[0] += p[0]; G[1] += p[1]; });
@@ -1634,6 +1616,335 @@ function treeSVG(stages,o){
   }
   layout(-1,[]);
   return out+body+'</svg>';
+}
+
+
+/* ---- function plots and chained triangles, stage 2B (Dec 10, 2026) ----
+   One function plotter out of the three the banks carried (inventory
+   section 3): the fnPlotSVG frame (fitted y window, custom tick
+   strings, asymptotes, extra curves, point labels, axis labels placed
+   sensibly when zero is out of view) with clipCurveSVG as the curve
+   drawer, and math-3200 fnPathD's domain-edge bisection folded into
+   that drawer. fnPathD had two bodies under one name, the bisecting
+   math-3200 one and a short one in math-3201 and math-3208, so the
+   same call drew a different domain edge by course; the bisecting
+   behaviour is the correct one and is now the only one. Retired in
+   this stage: fnPlotSVG (3 copies), plotSVG, fnPathD (3), the bank
+   clipCurveSVG copies (3), math-3200's u1Plot (its y fitting is
+   o.yFit:"central" below; the math-7/8 points u1Plot is a different
+   function and is untouched), u5Plot and u7plot. Left bank-defined
+   on purpose: math-2200 u2Plot (a capped full-window fit for two
+   parabola entries, now drawing through the shell clipCurveSVG),
+   math-2200 u7Plot (two fitted curves; it CLAMPS y into the window,
+   so a steep tail draws a shelf along the edge, flagged in
+   fig-promotion-stage2b.md and not a model to copy), and
+   math-3200 fnPanelsSVG (side by side panels, now also drawing
+   through the shell clipCurveSVG). */
+
+/* clipCurveSVG(fn, X, Y, x0, x1, y0, y1, o): draw fn clipped to a
+   plot window, X and Y the caller's data-to-pixel maps. The curve
+   stops where it leaves the window, the crossing point interpolated
+   (no clamping shelves along the edges), and nothing is ever drawn
+   across an asymptote or a discontinuity: a jump over three quarters
+   of the y span in one sample step breaks the curve, and a jump from
+   above the window to below it within one step is left open unless
+   it is small enough to be a steep continuous crossing.
+   Arrowheads: an end clipped by the window, or an end at the left or
+   right edge whose function is still defined just outside, carries a
+   small arrowhead, because the graph continues. A domain endpoint
+   gets none, because it does not. o.arrows:false suppresses them all
+   (a graph the question bounds on purpose).
+   Domain edges are exact (math-3200 fnPathD, Nov 21, 2026): where a
+   run of samples meets an undefined sample, the abscissa where the
+   function stops being defined is located by bisection and that
+   point is drawn, so sqrt(x^2 - 49) ends at (plus/minus 7, 0), not at
+   the nearest sample. One case neither parent handled: the domain
+   edge itself is outside the y window (a logarithm whose first
+   defined sample is already in view used to start floating in mid
+   air). The crossing of the window edge is then located by bisection
+   between the domain edge and the sample, and that end is clipped,
+   arrowhead and all, because the curve really does continue out of
+   the window there.
+   o: color (default the teal the bank copies hard coded, so a bank
+   plotter still calling this directly keeps its colour;
+   functionPlotSVG passes its own), width (2.2), N sample steps
+   (240), arrows. Traps: sampling is sampling, so a feature narrower
+   than one step can be missed or bridged, and the arrowhead test at
+   a side edge looks one step outside, so a domain that ends inside
+   that step still gets an arrowhead. A single isolated in-window
+   sample draws nothing. */
+function clipCurveSVG(fn,X,Y,x0,x1,y0,y1,o){
+  o=o||{};
+  var N=o.N||240,col=o.color||"#0f766e",i,x,y,dx=(x1-x0)/N,segs=[],cur=null,px=0,py=0,ps=-1;
+  function val(v){try{var r=fn(v);}catch(e){return NaN;}return (typeof r==="number"&&isFinite(r))?r:NaN;}
+  var eps=1e-9*Math.max(1,Math.abs(y1-y0)); /* 3 tan x cos x at pi/2 is 3.0000000000000004: a peak on the window edge, not an exit with two arrowheads */
+  function st(v){return !isFinite(v)?0:(v>y1+eps?2:(v<y0-eps?3:1));}
+  function cx(xa,ya,xb,yb,bnd){var t=(bnd-ya)/(yb-ya);return [xa+(xb-xa)*t,bnd];}
+  function begin(p,clip){cur={pts:[p],sc:clip,ec:false};}
+  function finish(clip){if(cur){cur.ec=clip;if(cur.pts.length>=2)segs.push(cur);cur=null;}}
+  function boundary(ua,da){ /* ua: fn undefined there; da: fn defined
+     there. Bisect to the defined abscissa nearest the boundary. */
+    var lo=ua,hi=da,mid,k;
+    for(k=0;k<60;k++){mid=(lo+hi)/2;if(isFinite(val(mid)))hi=mid;else lo=mid;}
+    return [hi,val(hi)];
+  }
+  function edgeCross(outP,inP){ /* outP defined but outside the y
+     window, inP inside it, one sample step apart at most: bisect to
+     where the curve crosses the window edge it is outside of. */
+    var bnd=(outP[1]<y0)?y0:y1,lo=outP[0],hi=inP[0],mid,my,k;
+    for(k=0;k<60;k++){mid=(lo+hi)/2;my=val(mid);
+      if(!isFinite(my)||(bnd===y0?my<y0:my>y1))lo=mid;else hi=mid;}
+    return [hi,bnd];
+  }
+  for(i=0;i<=N;i++){
+    x=x0+dx*i;y=val(x);
+    var s=st(y);if(s===1)y=Math.min(y1,Math.max(y0,y));
+    if(s===1){
+      if(ps===1&&cur&&Math.abs(y-py)<=0.75*(y1-y0))cur.pts.push([x,y]);
+      else if(ps===1&&cur){finish(false);begin([x,y],false);} /* finite jump: a discontinuity, no arrowheads */
+      else if(ps===2||ps===3){begin(cx(px,py,x,y,ps===2?y1:y0),true);cur.pts.push([x,y]);}
+      else if(ps===0){
+        var bs=boundary(px,x);
+        if(bs[1]>=y0&&bs[1]<=y1){
+          if(Math.abs(y-bs[1])<=0.75*(y1-y0)&&Math.abs(bs[0]-x)>1e-12){begin(bs,false);cur.pts.push([x,y]);}
+          else begin([x,y],false);
+        }else if(isFinite(bs[1])){begin(edgeCross(bs,[x,y]),true);if(Math.abs(cur.pts[0][0]-x)>1e-12)cur.pts.push([x,y]);}
+        else begin([x,y],false);
+      }
+      else begin([x,y],false);
+    }else if(s===2||s===3){
+      if(ps===1&&cur){cur.pts.push(cx(px,py,x,y,s===2?y1:y0));finish(true);}
+      else if((ps===2&&s===3)||(ps===3&&s===2)){
+        if(Math.abs(y-py)<=1.5*(y1-y0))segs.push({pts:[cx(px,py,x,y,ps===2?y1:y0),cx(px,py,x,y,s===2?y1:y0)],sc:true,ec:true});
+      }
+    }else if(ps===1&&cur){
+      var be=boundary(x,px);
+      if(be[1]>=y0&&be[1]<=y1){
+        if(Math.abs(be[1]-py)<=0.75*(y1-y0)&&Math.abs(be[0]-px)>1e-12)cur.pts.push(be);
+        finish(false);
+      }else if(isFinite(be[1])){var ec2=edgeCross(be,[px,py]);if(Math.abs(ec2[0]-px)>1e-12)cur.pts.push(ec2);finish(true);}
+      else finish(false);
+    }
+    px=x;py=y;ps=s;
+  }
+  if(cur)finish(isFinite(val(x1+dx))?"edge":false);
+  if(segs.length&&segs[0].sc===false&&segs[0].pts[0][0]===x0&&isFinite(val(x0-dx)))segs[0].sc="edge";
+  function arrow(p,q){ /* arrowhead at pixel point p, pointing away from pixel point q */
+    var ax=p[0]-q[0],ay=p[1]-q[1],mag=Math.sqrt(ax*ax+ay*ay);if(!mag)return "";
+    var ux=ax/mag,uy=ay/mag,bx=p[0]-ux*8,by=p[1]-uy*8,ox=-uy*3.8,oy=ux*3.8;
+    return '<polygon points="'+fmt(p[0],1)+","+fmt(p[1],1)+" "+fmt(bx+ox,1)+","+fmt(by+oy,1)+" "+fmt(bx-ox,1)+","+fmt(by-oy,1)+'" fill="'+col+'"/>';
+  }
+  var out="",k,seg,pp;
+  for(k=0;k<segs.length;k++){seg=segs[k];
+    pp=seg.pts.map(function(q){return [X(q[0]),Y(q[1])];});
+    out+='<polyline points="'+pp.map(function(q){return fmt(q[0],1)+","+fmt(q[1],1);}).join(" ")+'" fill="none" stroke="'+col+'" stroke-width="'+(o.width||2.2)+'"/>';
+    if(o.arrows!==false){
+      /* direction from the nearest point that is not the end itself:
+         a clip can land exactly on a sample (y = x^2 leaving a
+         window whose top is 9 at x = 3), and the duplicated point
+         used to lose the arrowhead entirely */
+      var j;
+      if(seg.ec){j=pp.length-2;while(j>0&&pp[j][0]===pp[pp.length-1][0]&&pp[j][1]===pp[pp.length-1][1])j--;out+=arrow(pp[pp.length-1],pp[j]);}
+      if(seg.sc){j=1;while(j<pp.length-1&&pp[j][0]===pp[0][0]&&pp[j][1]===pp[0][1])j++;out+=arrow(pp[0],pp[j]);}
+    }
+  }
+  return out;
+}
+
+/* functionPlotSVG(fn, x0, x1, y0, y1, o): any function of x over a
+   stated window, gridlines, axes, asymptotes, extra curves and
+   points, drawn through clipCurveSVG, so arrowheads, exact clipping
+   and exact domain endpoints come with it. fn may be null, which is
+   how scatter only figures are made.
+   y0 and y1 may be undefined, and then the window is fitted.
+   Default fit: 400 samples over the whole window plus o.asymY, 15
+   percent padding, rounded to halves. State y0 and y1 for rational
+   and log work, because a vertical asymptote in the window makes
+   that fit enormous. o.yFit:"central" is math-3200 u1Plot's fit for
+   polynomials with steep tails: the central 60 percent of the window
+   only, the marked points always included, at least 12 each way,
+   capped at 400, and a y grid step chosen from the span when o.gy is
+   not stated, so interior extrema are never clipped into a false
+   break by the tails. o.y0 and o.y1 override either fit.
+   o read: gx, gy grid steps, labelX, labelY, labelEvery (counts
+   gridlines from the left edge, not from zero, so labelled ticks can
+   skip zero), xLabels and yLabels [[value,string]] for tick strings
+   such as pi multiples, xLab and yLab axis names ("x" and "y"; an
+   empty string draws none), asymX, asymY, showAsymptoteEquations,
+   color, N, arrows, nocurve, extraFns [{fn,color,width,arrows}],
+   points [[x,y]], pointLabels [string], clipPoints, aria.
+   Giveaway: asymX and asymY draw the dashed line and NOTHING else by
+   default. The bank builders printed "x = 4" beside it, which
+   answered asymptote, domain and range questions outright
+   (fig-honesty-B leaks 1 to 4); showAsymptoteEquations:true is the
+   explicit opt-in for a question where the equation is given data,
+   and it prints every asymptote present. Tick numbers print only
+   when labelX or labelY asks, and a numbered grid under an
+   equation-given curve can still be read off, which is the author's
+   call to make on purpose. Points are unlabelled unless labelled,
+   and are not clipped unless clipPoints:true, so a point outside
+   the window lands outside the frame, exactly as the bank builders
+   drew it. The default aria names the kind of figure and no values. */
+function functionPlotSVG(fn,x0,x1,y0,y1,o){
+  o=o||{};
+  var i,x,y;
+  if(o.y0!==undefined&&y0===undefined)y0=o.y0;
+  if(o.y1!==undefined&&y1===undefined)y1=o.y1;
+  if((y0===undefined||y1===undefined)&&o.yFit==="central"){
+    var mn=1e18,mx=-1e18,fx0=x0+(x1-x0)*0.2,fx1=x1-(x1-x0)*0.2;
+    for(i=0;i<=200;i++){x=fx0+(fx1-fx0)*i/200;
+      try{y=fn(x);}catch(e){y=NaN;}
+      if(isFinite(y)){if(y<mn)mn=y;if(y>mx)mx=y;}}
+    (o.points||[]).forEach(function(p){if(p[1]<mn)mn=p[1];if(p[1]>mx)mx=p[1];});
+    if(y1===undefined)y1=Math.min(400,Math.max(12,Math.ceil(mx*1.2)));
+    if(y0===undefined)y0=Math.max(-400,Math.min(-12,Math.floor(mn*1.2)));
+  }
+  if(y0===undefined||y1===undefined){
+    var lo=Infinity,hi=-Infinity;
+    for(i=0;i<=400;i++){
+      x=x0+(x1-x0)*i/400;
+      try{y=fn(x);}catch(e){y=NaN;}
+      if(typeof y==="number"&&isFinite(y)){if(y<lo)lo=y;if(y>hi)hi=y;}
+    }
+    if(!isFinite(lo)){lo=-1;hi=1;}
+    if(o.asymY!==undefined){lo=Math.min(lo,o.asymY);hi=Math.max(hi,o.asymY);}
+    var padY=(hi-lo)*0.15+0.5;
+    if(y0===undefined)y0=Math.floor((lo-padY)*2)/2;
+    if(y1===undefined)y1=Math.ceil((hi+padY)*2)/2;
+    if(y1-y0<1)y1=y0+1;
+  }
+  var W=440,H=250,padL=30,padR=12,padT=10,padB=24;
+  var X=function(x){return padL+(x-x0)/(x1-x0)*(W-padL-padR);};
+  var Y=function(y){return H-padB-(y-y0)/(y1-y0)*(H-padT-padB);};
+  var aria=o.aria||(fn?L9("Graph of a function","Graphique d'une fonction")
+                      :L9("Graph with plotted points","Graphique avec des points"));
+  var out='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:440px;background:#fff;border:1px solid #d8d2c4;border-radius:6px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+figEsc(aria)+'">';
+  function labFmt(v,labels){
+    if(labels){for(var j=0;j<labels.length;j++){if(Math.abs(labels[j][0]-v)<1e-6)return labels[j][1];}}
+    return fmt(v);
+  }
+  var gx=o.gx||1,gy=o.gy||(o.yFit==="central"?((y1-y0>90)?20:((y1-y0>45)?10:((y1-y0>22)?5:2))):1),g,idx;
+  if((x1-x0)/gx<=220){
+    idx=0;
+    for(g=Math.ceil(x0/gx)*gx;g<=x1+1e-9;g+=gx,idx++){
+      out+='<line x1="'+fmt(X(g),1)+'" y1="'+padT+'" x2="'+fmt(X(g),1)+'" y2="'+(H-padB)+'" stroke="#eae5d6" stroke-width="1"/>';
+      if(o.labelX&&(!o.labelEvery||idx%o.labelEvery===0))
+        out+='<text x="'+fmt(X(g),1)+'" y="'+(H-6)+'" font-size="9" fill="#5a5344" text-anchor="middle">'+labFmt(g,o.xLabels)+'</text>';
+    }
+  }
+  if((y1-y0)/gy<=220){
+    for(g=Math.ceil(y0/gy)*gy;g<=y1+1e-9;g+=gy){
+      out+='<line x1="'+padL+'" y1="'+fmt(Y(g),1)+'" x2="'+(W-padR)+'" y2="'+fmt(Y(g),1)+'" stroke="#eae5d6" stroke-width="1"/>';
+      if(o.labelY&&!(g===0&&o.labelX))
+        out+='<text x="'+(padL-4)+'" y="'+fmt(Y(g)+3,1)+'" font-size="9" fill="#5a5344" text-anchor="end">'+labFmt(g,o.yLabels)+'</text>';
+    }
+  }
+  if(y0<0&&y1>0)out+='<line x1="'+padL+'" y1="'+fmt(Y(0),1)+'" x2="'+(W-padR)+'" y2="'+fmt(Y(0),1)+'" stroke="'+FIG_INK+'" stroke-width="1.3"/>';
+  if(x0<0&&x1>0)out+='<line x1="'+fmt(X(0),1)+'" y1="'+padT+'" x2="'+fmt(X(0),1)+'" y2="'+(H-padB)+'" stroke="'+FIG_INK+'" stroke-width="1.3"/>';
+  var xLab=(o.xLab===undefined)?"x":o.xLab,yLab=(o.yLab===undefined)?"y":o.yLab;
+  var xLabY=(y0<0&&y1>0)?Y(0):(H-padB);
+  if(xLab)out+='<text x="'+(W-padR-2)+'" y="'+fmt(xLabY-6,1)+'" font-size="12" fill="'+FIG_INK+'" text-anchor="end">'+xLab+'</text>';
+  var yLabX=(x0<0&&x1>0)?X(0):padL;
+  if(yLab)out+='<text x="'+fmt(yLabX+6,1)+'" y="'+(padT+10)+'" font-size="12" fill="'+FIG_INK+'">'+yLab+'</text>';
+  if(o.asymY!==undefined&&o.asymY>y0&&o.asymY<y1){
+    out+='<line x1="'+padL+'" y1="'+fmt(Y(o.asymY),1)+'" x2="'+(W-padR)+'" y2="'+fmt(Y(o.asymY),1)+'" stroke="'+FIG_ALT+'" stroke-width="1.4" stroke-dasharray="6 4"/>';
+    if(o.showAsymptoteEquations)out+='<text x="'+(W-padR-4)+'" y="'+fmt(Y(o.asymY)-5,1)+'" font-size="10" fill="'+FIG_ALT+'" text-anchor="end">y = '+fmt(o.asymY)+'</text>';
+  }
+  if(o.asymX!==undefined&&o.asymX>=x0&&o.asymX<=x1){
+    out+='<line x1="'+fmt(X(o.asymX),1)+'" y1="'+padT+'" x2="'+fmt(X(o.asymX),1)+'" y2="'+(H-padB)+'" stroke="'+FIG_ALT+'" stroke-width="1.4" stroke-dasharray="6 4"/>';
+    if(o.showAsymptoteEquations)out+='<text x="'+fmt(X(o.asymX)+5,1)+'" y="'+(padT+24)+'" font-size="10" fill="'+FIG_ALT+'">x = '+fmt(o.asymX)+'</text>';
+  }
+  if(fn&&!o.nocurve)out+=clipCurveSVG(fn,X,Y,x0,x1,y0,y1,{color:o.color||FIG_ACC,N:o.N,arrows:o.arrows});
+  (o.extraFns||[]).forEach(function(ef){
+    out+=clipCurveSVG(ef.fn,X,Y,x0,x1,y0,y1,{color:ef.color||FIG_ALT,width:ef.width||2,N:o.N,
+      arrows:(ef.arrows===undefined?o.arrows:ef.arrows)});
+  });
+  (o.points||[]).forEach(function(p,i){
+    if(o.clipPoints&&(p[0]<x0||p[0]>x1||p[1]<y0||p[1]>y1))return;
+    out+='<circle cx="'+fmt(X(p[0]),1)+'" cy="'+fmt(Y(p[1]),1)+'" r="3.6" fill="'+FIG_ALT+'"/>';
+    if(o.pointLabels&&o.pointLabels[i])out+='<text x="'+fmt(X(p[0])+7,1)+'" y="'+fmt(Y(p[1])-7,1)+'" font-size="10" fill="'+FIG_INK+'">'+o.pointLabels[i]+'</text>';
+  });
+  return out+'</svg>';
+}
+
+/* chainedTrianglesSVG(AB, BC, angB, AC, CD, AD, angDAC, angD, o):
+   two triangles ABC and ACD sharing the diagonal AC, B above it and
+   D below, true shape from the five side lengths (B and D are placed
+   from the sides, so the diagonal really is common), optionally
+   rotated by o.rot degrees. The math-2201 chainTriSVG, promoted,
+   with the shell twoTriSVG kept below as a wrapper carrying its old
+   labelling.
+   Giveaway, and the reason for the new slots: the bank builder always
+   printed angles B, DAC and D, so callers computed a derived angle
+   only to satisfy it and the figure then bypassed the assessed step
+   (fig-honesty-B: six entries, one of them printing the angle that
+   resolved an ambiguous case the stem was assessing). Every angle
+   slot is now null-able: a number prints with a degree sign, a string
+   prints as given ("?" works), null or undefined prints nothing.
+   angB, angDAC and angD are positional; o.angBAC, o.angBCA and
+   o.angACD cover the other three corners, BAC being the one the old
+   builder could not label at all. Geometry and labels are separate:
+   pass the true sides always, and label only what the stem gives.
+   o: rot, unit (default "m"; "" for bare numbers), hideSides
+   ["AB","BC","CD","AD"], sideLabels {AB,BC,CD,AD,AC} (a string
+   replaces the number and unit, null hides the side; AC is
+   unlabelled unless named here or by the legacy o.sideAC), L vertex
+   letters, aria.
+   Traps: the angles are text only, geometry comes from the sides, so
+   an inconsistent angle is drawn wrong without complaint, and sides
+   that cannot form a triangle are clamped into a flat one rather
+   than refused. Angle labels sit 26 units along the bisector, so
+   two labelled angles at A can crowd each other when both are small.
+   A true shape can be measured: that is the house convention, and
+   the catalogue should say so. */
+function chainedTrianglesSVG(AB, BC, angB, AC, CD, AD, angDAC, angD, o) {
+  o = o || {}; var hide = o.hideSides || [], SL = o.sideLabels || {};
+  var unit = (o.unit === undefined) ? "m" : o.unit, L = o.L || ["A", "B", "C", "D"];
+  var A = [0, 0], C = [AC, 0];
+  var Bx = (AB * AB - BC * BC + AC * AC) / (2 * AC), By = Math.sqrt(Math.max(AB * AB - Bx * Bx, 0.0001)), B = [Bx, By];
+  var Dx = (AD * AD - CD * CD + AC * AC) / (2 * AC), Dy = -Math.sqrt(Math.max(AD * AD - Dx * Dx, 0.0001)), D = [Dx, Dy];
+  var rp = _rotPts([A, B, C, D], o.rot || 0);
+  var W = 340, H = 230, T = _fit(rp, W, H, 44);
+  var PA = T(rp[0]), PB = T(rp[1]), PC = T(rp[2]), PD = T(rp[3]);
+  var G = [(PA[0] + PB[0] + PC[0] + PD[0]) / 4, (PA[1] + PB[1] + PC[1] + PD[1]) / 4];
+  var G1 = [(PA[0] + PB[0] + PC[0]) / 3, (PA[1] + PB[1] + PC[1]) / 3], G2 = [(PA[0] + PC[0] + PD[0]) / 3, (PA[1] + PC[1] + PD[1]) / 3];
+  var out = '<polygon class="tri" points="' + [PA, PB, PC].map(function (p) { return fmt(p[0], 1) + "," + fmt(p[1], 1); }).join(" ") + '" fill="none" stroke="' + FIG_INK + '" stroke-width="2"/>';
+  out += '<polygon class="tri2" points="' + [PA, PC, PD].map(function (p) { return fmt(p[0], 1) + "," + fmt(p[1], 1); }).join(" ") + '" fill="none" stroke="' + FIG_INK + '" stroke-width="2"/>';
+  function vlab(P, str) { var d = _vnorm(_vsub(P, G)); return _txt(P[0] + d[0] * 16, P[1] + d[1] * 16, str, 14, true); }
+  function alab(V, P1, P2, str) { var b = _vnorm([_vnorm(_vsub(P1, V))[0] + _vnorm(_vsub(P2, V))[0], _vnorm(_vsub(P1, V))[1] + _vnorm(_vsub(P2, V))[1]]); return _txt(V[0] + b[0] * 26, V[1] + b[1] * 26, str, 12, false); }
+  function slab(P1, P2, ref, str) { var M = [(P1[0] + P2[0]) / 2, (P1[1] + P2[1]) / 2], off = _sideOff(P1, P2, ref, 15); return _txt(M[0] + off[0], M[1] + off[1], str, 12, false); }
+  function side(key, P1, P2, ref, v) {
+    if (key in SL) { if (SL[key] === null || SL[key] === undefined) return ""; return slab(P1, P2, ref, SL[key]); }
+    if (hide.indexOf(key) >= 0 || v === undefined) return "";
+    return slab(P1, P2, ref, v + (unit ? " " + unit : ""));
+  }
+  function ang(V, P1, P2, v) {
+    if (v === null || v === undefined) return "";
+    return alab(V, P1, P2, (typeof v === "number") ? v + "°" : v);
+  }
+  out += side("AB", PA, PB, G1, AB) + side("BC", PB, PC, G1, BC)
+       + side("CD", PC, PD, G2, CD) + side("AD", PA, PD, G2, AD);
+  out += ("AC" in SL) ? side("AC", PA, PC, PB, undefined)
+                      : (o.sideAC ? slab(PA, PC, PB, o.sideAC) : "");
+  out += ang(PB, PA, PC, angB) + ang(PA, PD, PC, angDAC) + ang(PD, PA, PC, angD)
+       + ang(PA, PB, PC, o.angBAC) + ang(PC, PB, PA, o.angBCA) + ang(PC, PA, PD, o.angACD);
+  out += vlab(PA, L[0]) + vlab(PB, L[1]) + vlab(PC, L[2]) + vlab(PD, L[3]);
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + figEsc(o.aria || L9("Two triangles sharing a diagonal", "Deux triangles qui partagent une diagonale")) + '">' + out + '</svg>';
+}
+/* twoTriSVG(AB, BC, angB, AC, CD, AD, angDAC, angD, o): the shell
+   builder's old labelling as a wrapper on chainedTrianglesSVG, AB and
+   BC numbered, CD a question mark, AD and the diagonal unlabelled.
+   The chassis body is removed by build-shell.py; label positions are
+   now the centroid and bisector ones rather than fixed offsets, which
+   is the only appearance change on its four entries, and the angle
+   slots are null-able, which is what the regatta entry needed. New
+   code should call chainedTrianglesSVG and say what it labels. */
+function twoTriSVG(AB, BC, angB, AC, CD, AD, angDAC, angD, o) {
+  o = o || {};
+  var w = {}, k; for (k in o) w[k] = o[k];
+  if (!w.hideSides) w.hideSides = ["AD"];
+  if (!w.sideLabels) w.sideLabels = {CD: "?"};
+  return chainedTrianglesSVG(AB, BC, angB, AC, CD, AD, angDAC, angD, w);
 }
 
 /* ============ figmath END ============ */

@@ -72,18 +72,18 @@ E("u2-turning-points-graph",2,["3.17"],1,"gen",function(){
   if(kind==="quad"){var s=pick([1,-1]),h=ri(-2,2),k=ri(-3,3);fn=function(x){return s*(x-h)*(x-h)+k;};tp=1;
     var q=mcq("The graph of \\(f(x) = "+quadS(s,-2*s*h,s*h*h+k)+"\\) is shown. How many <b>turning points</b> does the graph have?","1",["0","2","3"],
       "The graph is a parabola with a single vertex, so it changes direction exactly once: <b>1 turning point</b>.",{kind:kind});
-    q.figure=plotSVG(fn,-6,6,-8,12);return q;}
+    q.figure=functionPlotSVG(fn,-6,6,-8,12);return q;}
   if(kind==="cubic2"){var s2=pick([1,-1]),u=pick([1,1.5]),k2=ri(-3,3);fn=function(x){return s2*(x*x*x-3*u*u*x)+k2;};tp=2;
     var cc=-3*u*u*s2;
     var eq2=(s2<0?"-":"")+"x^3 "+(cc>=0?"+ ":"- ")+fmt(Math.abs(cc))+"x "+(k2>=0?"+ ":"- ")+Math.abs(k2);
     var q2=mcq("The graph of \\(f(x) = "+eq2+"\\) is shown. How many <b>turning points</b> does the graph have?","2",["0","1","3"],
       "The cubic rises (or falls), flattens into a local maximum, turns again at a local minimum, then continues: it changes direction twice, so there are <b>2 turning points</b>.",{kind:kind});
-    q2.figure=plotSVG(fn,-4.5,4.5,-20,20);return q2;}
+    q2.figure=functionPlotSVG(fn,-4.5,4.5,-20,20);return q2;}
   var s3=pick([1,-1]),k3=ri(-4,4);fn=function(x){return s3*(x*x*x+x)+k3;};
   var eq3=(s3<0?"-":"")+"x^3 "+(s3>0?"+ ":"- ")+"x "+(k3>=0?"+ ":"- ")+Math.abs(k3);
   var q3=mcq("The graph of \\(f(x) = "+eq3+"\\) is shown. How many <b>turning points</b> does the graph have?","0",["1","2","3"],
     "This cubic keeps moving in the same direction the whole way across; it may flatten briefly but never changes direction, so there are <b>0 turning points</b>.",{kind:kind});
-  q3.figure=plotSVG(fn,-3.5,3.5,-22,22);return q3;
+  q3.figure=functionPlotSVG(fn,-3.5,3.5,-22,22);return q3;
 });
 // LEVELBASIS: u2-end-behaviour=one cued step
 E("u2-end-behaviour",2,["3.18"],1,"gen",function(){
@@ -148,7 +148,7 @@ E("u2-match-equation-graph",2,["3.19"],2,"gen",function(){
     {r1:r1,r2:r2,r3:r3,a:a});
   var ys=[];for(var gx=-5.5;gx<=5.5;gx+=0.25)ys.push(fn(gx));
   var mx=Math.max.apply(null,ys.map(Math.abs));mx=Math.min(Math.max(mx,10),80);
-  q.figure=plotSVG(fn,-5.5,5.5,-mx,mx);
+  q.figure=functionPlotSVG(fn,-5.5,5.5,-mx,mx);
   return q;
 });
 // LEVELBASIS: u2-match-by-characteristics=taught procedure, multi-step
@@ -180,7 +180,7 @@ E("u2-scatter-type",2,["3.20"],2,"gen",function(){
     ["Linear","Quadratic","Cubic"].filter(function(v){return v!==(type==="linear"?"Linear":(type==="quadratic"?"Quadratic":"Cubic"));}).concat(["Constant"]),
     (type==="linear"?"The points follow a steady upward trend with roughly equal steps, the signature of a linear fit.":(type==="quadratic"?"The points fall and then rise in a single smooth U-turn (a parabola shape), the signature of a quadratic fit.":"The points sweep from low to high with an S-shaped flattening in the middle, the signature of a cubic fit."))+" The best fit is <b>"+(type==="linear"?"linear":(type==="quadratic"?"quadratic":"cubic"))+"</b>.",
     {type:type});
-  q.figure=plotSVG(null,Math.min.apply(null,xs)-1,Math.max.apply(null,xs)+1,y0,y1,{nocurve:true,points:pts});
+  q.figure=functionPlotSVG(null,Math.min.apply(null,xs)-1,Math.max.apply(null,xs)+1,y0,y1,{nocurve:true,points:pts});
   return q;
 });
 // LEVELBASIS: u2-graph-characteristics=direct recall
@@ -194,7 +194,7 @@ E("u2-graph-characteristics",2,["3.17"],1,"gen",function(){
       "\\(\\{y \\mid "+corr+", \\ y \\in \\mathbb{R}\\}\\)",
       ["\\(\\{y \\mid y \\ge "+(-k)+", \\ y \\in \\mathbb{R}\\}\\)","\\(\\{y \\mid "+(s>0?("y \\le "+k):("y \\ge "+k))+", \\ y \\in \\mathbb{R}\\}\\)","\\(\\{y \\mid y \\in \\mathbb{R}\\}\\)"],
       "The vertex of the parabola is at \\(y = "+k+"\\) and the graph "+(s>0?"opens upward, so every value from "+k+" upward occurs":"opens downward, so every value from "+k+" downward occurs")+". The range is <b>\\(\\{y \\mid "+corr+"\\}\\)</b>.",{feat:feat,k:k});
-    q.figure=plotSVG(fn,-6,6,-10,14);return q;
+    q.figure=functionPlotSVG(fn,-6,6,-10,14);return q;
   }
   if(feat==="xint"){
     var r1=ri(-4,4),r2=ri(-4,4),t=0;
@@ -204,7 +204,7 @@ E("u2-graph-characteristics",2,["3.17"],1,"gen",function(){
     var q2=mcq("How many <b>x-intercepts</b> does the graphed polynomial function have?",
       ""+distinct,["0","1","2","3"].filter(function(v){return v!==""+distinct;}),
       "Count where the curve crosses the x-axis: it crosses at "+distinct+" distinct point"+(distinct===1?"":"s")+", so there are <b>"+distinct+" x-intercepts</b>.",{feat:feat,distinct:distinct});
-    q2.figure=plotSVG(fn2,-6,6,-30,30);return q2;
+    q2.figure=functionPlotSVG(fn2,-6,6,-30,30);return q2;
   }
   var k3=pick([-6,-3,2,4,6]),a3=pick([1,-1]),h3=ri(-2,1),Y3,vals3,g3=0;
   do{k3=pick([-6,-3,2,4,6]);a3=pick([1,-1]);h3=ri(-2,1);Y3=a3*h3*h3+k3;vals3=[Y3,k3,-Y3,a3*(h3+1)*(h3+1)+k3];g3++;}
@@ -213,7 +213,7 @@ E("u2-graph-characteristics",2,["3.17"],1,"gen",function(){
   var q3=mcq("What is the <b>y-intercept</b> of the graphed polynomial function?",
     ""+Y3,[""+k3,""+(-Y3),""+(a3*(h3+1)*(h3+1)+k3)],
     "The y-intercept is where the curve crosses the y-axis, at \\(x = 0\\). Reading the graph there gives <b>"+Y3+"</b>. (The vertex value "+k3+" is the distractor: it is read at the turning point, not at the y-axis.)",{feat:feat});
-  q3.figure=plotSVG(fn3,-6,6,-10,14);return q3;
+  q3.figure=functionPlotSVG(fn3,-6,6,-10,14);return q3;
 });
 // Level audit Nov 25, 2026: retagged 1 to 2. The matching list bundles four characteristics (degree, leading coefficient sign, turning points, y-intercept); coordinating several graph readings to discriminate the options is Webb DOK 2, not a single read.
 // LEVELBASIS: u2-sketch-match=taught procedure, multi-step
@@ -229,7 +229,7 @@ E("u2-sketch-match",2,["3.17"],2,"gen",function(){
      "Degree 2, "+lc+" leading coefficient, 1 turning point, y-intercept "+fmt(Y),
      "Degree 3, "+lc+" leading coefficient, 0 turning points, y-intercept "+fmt(-Y)],
     "The graph has the S-shape and two direction changes of a cubic, its ends run "+(s>0?"from Quadrant III to Quadrant I (positive leading coefficient)":"from Quadrant II to Quadrant IV (negative leading coefficient)")+", and it crosses the y-axis at "+fmt(Y)+". The matching list is: <b>"+corr+"</b>.",{s:s,k:k,h:h});
-  q.figure=plotSVG(fn,-4.5,4.5,-20,20);return q;
+  q.figure=functionPlotSVG(fn,-4.5,4.5,-20,20);return q;
 });
 // LEVELBASIS: u2-interpret-model=taught procedure, multi-step
 E("u2-interpret-model",2,["3.21"],2,"var",varset([

@@ -1031,34 +1031,4 @@ function splitTriSVG(a, b, c, t, o) {
   if (o.sideAD) out += slab(PA, PD, PB, o.sideAD);
   return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Triangle with a line from a vertex to the opposite side">' + out + '</svg>';
 }
-/* chainTriSVG(AB, BC, angB, AC, CD, AD, angDAC, angD, o): the
-   twoTriSVG geometry (triangles ABC and ACD sharing the diagonal AC,
-   B above AC, D below) rotated by o.rot degrees. o.sideAC labels the
-   shared diagonal; o.hideSides lists side keys ("AB","BC","CD","AD")
-   to leave unlabelled. */
-function chainTriSVG(AB, BC, angB, AC, CD, AD, angDAC, angD, o) {
-  o = o || {}; var hide = o.hideSides || [];
-  var A = [0, 0], C = [AC, 0];
-  var Bx = (AB * AB - BC * BC + AC * AC) / (2 * AC), By = Math.sqrt(Math.max(AB * AB - Bx * Bx, 0.0001)), B = [Bx, By];
-  var Dx = (AD * AD - CD * CD + AC * AC) / (2 * AC), Dy = -Math.sqrt(Math.max(AD * AD - Dx * Dx, 0.0001)), D = [Dx, Dy];
-  var rp = _rotPts([A, B, C, D], o.rot || 0);
-  var W = 340, H = 230, T = _fit(rp, W, H, 44);
-  var PA = T(rp[0]), PB = T(rp[1]), PC = T(rp[2]), PD = T(rp[3]);
-  var G = [(PA[0] + PB[0] + PC[0] + PD[0]) / 4, (PA[1] + PB[1] + PC[1] + PD[1]) / 4];
-  var G1 = [(PA[0] + PB[0] + PC[0]) / 3, (PA[1] + PB[1] + PC[1]) / 3], G2 = [(PA[0] + PC[0] + PD[0]) / 3, (PA[1] + PC[1] + PD[1]) / 3];
-  var out = '<polygon class="tri" points="' + [PA, PB, PC].map(function (p) { return fmt(p[0], 1) + "," + fmt(p[1], 1); }).join(" ") + '" fill="none" stroke="' + FIG_INK + '" stroke-width="2"/>';
-  out += '<polygon class="tri2" points="' + [PA, PC, PD].map(function (p) { return fmt(p[0], 1) + "," + fmt(p[1], 1); }).join(" ") + '" fill="none" stroke="' + FIG_INK + '" stroke-width="2"/>';
-  function vlab(P, str) { var d = _vnorm(_vsub(P, G)); return _txt(P[0] + d[0] * 16, P[1] + d[1] * 16, str, 14, true); }
-  function alab(V, P1, P2, str) { var b = _vnorm([_vnorm(_vsub(P1, V))[0] + _vnorm(_vsub(P2, V))[0], _vnorm(_vsub(P1, V))[1] + _vnorm(_vsub(P2, V))[1]]); return _txt(V[0] + b[0] * 26, V[1] + b[1] * 26, str, 12, false); }
-  function slab(P1, P2, ref, str) { var M = [(P1[0] + P2[0]) / 2, (P1[1] + P2[1]) / 2], off = _sideOff(P1, P2, ref, 15); return _txt(M[0] + off[0], M[1] + off[1], str, 12, false); }
-  if (hide.indexOf("AB") < 0) out += slab(PA, PB, G1, AB + " m");
-  if (hide.indexOf("BC") < 0) out += slab(PB, PC, G1, BC + " m");
-  if (hide.indexOf("CD") < 0) out += slab(PC, PD, G2, CD + " m");
-  if (hide.indexOf("AD") < 0) out += slab(PA, PD, G2, AD + " m");
-  if (o.sideAC) out += slab(PA, PC, PB, o.sideAC);
-  out += alab(PB, PA, PC, angB + "°");
-  out += alab(PA, PD, PC, angDAC + "°");
-  out += alab(PD, PA, PC, angD + "°");
-  out += vlab(PA, "A") + vlab(PB, "B") + vlab(PC, "C") + vlab(PD, "D");
-  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two triangles sharing a diagonal">' + out + '</svg>';
-}
+/* chainTriSVG was promoted into the shell in stage 2B as chainedTrianglesSVG, snippets/figmath.js.txt; splitTriSVG above stays bank-defined. */

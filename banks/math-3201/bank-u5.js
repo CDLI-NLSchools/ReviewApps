@@ -352,7 +352,7 @@ E("u5-interpret-graph",5,["4.4"],1,"gen",function(){
   var fn=function(x){return Math.log(x)/Math.log(b)+k;};
   var feats=["valueAt","factor","domain"];if(k>=-1&&k<=1)feats.push("xint");
   var feat=pick(feats),q;
-  var fig=function(pts){return plotSVG(fn,0.02,bg.x1,-4,6,{gx:bg.gx,gy:1,labelX:true,labelY:true,points:pts||[]});};
+  var fig=function(pts){return functionPlotSVG(fn,0.02,bg.x1,-4,6,{gx:bg.gx,gy:1,labelX:true,labelY:true,points:pts||[]});};
   if(feat==="valueAt"){
     var m=pick(b===10?[1,2]:[1,2,3]),xv=Math.pow(b,m),yv=m+k;
     q=mcq("A quantity \\(y\\) is modelled against an input \\(x\\) by the logarithmic function graphed below, with a point marked on the curve. What is the value of \\(y\\) when \\(x = "+xv+"\\)?",
@@ -582,7 +582,7 @@ E("u5-match-graph",5,["4.11"],2,"gen",function(){
       [MV("y = "+expBase+"^x"+sh(k)),MV("y = "+lgS(B.rec,"x")+sh(k)),MV("y = "+lgS(B.d,"x")+sh(k+1))],
       "The curve is "+(b>1?"increasing":"decreasing")+", has a vertical asymptote at \\(x = 0\\), and passes through \\((1, "+k+")\\): that fixes a logarithm with base \\("+B.d+"\\) and a vertical shift of \\("+k+"\\), namely \\("+corr+"\\). The exponential option has a horizontal asymptote instead, the reciprocal-base option runs the opposite way, and the last option shifts the graph one unit too far.",
       {form:form,b:B.d,k:k});
-    q.figure=plotSVG(fn,0.02,b===10?60:12,-5,5,{gx:b===10?10:(b===3||b===1/3?3:2),gy:1,labelX:true,labelY:true});
+    q.figure=functionPlotSVG(fn,0.02,b===10?60:12,-5,5,{gx:b===10?10:(b===3||b===1/3?3:2),gy:1,labelX:true,labelY:true});
     return q;
   }
   var h=pick([-2,-1,1,2]),argS=linS(1,-h);
@@ -593,7 +593,7 @@ E("u5-match-graph",5,["4.11"],2,"gen",function(){
     [MV("y = "+lgS(B.d,"x")),MV("y = "+lgS(B.rec,"\\left("+argS+"\\right)")),MV("y = "+lgS(B.d,"\\left("+linS(1,-(h+1))+"\\right)"))],
     "The curve is "+(b>1?"increasing":"decreasing")+" with its vertical asymptote at \\(x = "+h+"\\), and it passes through \\(("+(h+1)+", 0)\\): the argument must be \\("+argS+"\\) with base \\("+B.d+"\\), namely \\("+corr2+"\\). The unshifted option puts the asymptote at 0, the reciprocal-base option runs the opposite way, and the last option shifts one unit too far.",
     {form:form,b:B.d,h:h});
-  q2.figure=plotSVG(fn2,h+0.02,(b===10?60:12)+Math.max(h,0),-5,5,{gx:b===10?10:(b===3||b===1/3?3:2),gy:1,labelX:true,labelY:true});
+  q2.figure=functionPlotSVG(fn2,h+0.02,(b===10?60:12)+Math.max(h,0),-5,5,{gx:b===10?10:(b===3||b===1/3?3:2),gy:1,labelX:true,labelY:true});
   return q2;
 });
 // LEVELBASIS: u5-graph-char=direct recall
@@ -603,7 +603,7 @@ E("u5-graph-char",5,["4.14"],1,"gen",function(){
     var h=pick([-3,-2,-1,1,2,3]);
     var fn=function(x){return Math.log(x-h)/Math.log(b);};
     var feat=pick(["asymp","domain","xint"]);
-    var figA=plotSVG(fn,h+0.02,h+(b===2?10:12),-4,4,{gx:b===2?2:3,gy:1,labelX:true,labelY:true});
+    var figA=functionPlotSVG(fn,h+0.02,h+(b===2?10:12),-4,4,{gx:b===2?2:3,gy:1,labelX:true,labelY:true});
     if(feat==="asymp"){
       q=mcq("The graph shows a logarithmic function. What is the equation of its <b>vertical asymptote</b>?",
         MV("x = "+h),[MV("x = "+(-h)),MV("y = "+h),MV("x = "+(h+1))],
@@ -626,7 +626,7 @@ E("u5-graph-char",5,["4.14"],1,"gen",function(){
   var k=pick([-2,-1,1,2]);
   var fn2=function(x){return Math.log(x)/Math.log(b)+k;};
   var feat2=pick(["xint","valueAt","range"]);
-  var figB=plotSVG(fn2,0.02,b===2?12:15,-4,4,{gx:b===2?2:3,gy:1,labelX:true,labelY:true});
+  var figB=functionPlotSVG(fn2,0.02,b===2?12:15,-4,4,{gx:b===2?2:3,gy:1,labelX:true,labelY:true});
   if(feat2==="xint"){
     var corr=pvStr(b,-k);
     q=mcq("The graph shows a logarithmic function. What is its <b>x-intercept</b>?",
@@ -797,7 +797,7 @@ E("u5-data-fit-best",5,["4.2"],2,"gen",function(){
     [MV("y = "+d+" + "+c+lt),MV("y = "+c+" + "+d+"\\log_{"+other+"} x"),MV("y = "+c+" + "+(d+1)+lt)],
     "Compare each candidate with the data, as a regression check does. At \\(x = 1\\) the logarithm is 0, so each model gives its constant term: the data start at \\("+fmt(ys[0],1)+"\\), which matches the constant \\("+c+"\\), not \\("+d+"\\) (the swapped option). Each time \\(x\\) is multiplied by \\("+B+"\\), the data rise by about \\("+d+"\\) (they climb from \\("+fmt(ys[0],1)+"\\) to \\("+fmt(ys[imax],1)+"\\) over \\("+imax+"\\) multiplications), so the coefficient of the logarithm is \\("+d+"\\) on base \\("+B+"\\): at \\(x = "+xs[imax]+"\\), the model \\("+corr+"\\) gives \\("+c+" + "+d+" \\times "+imax+" = "+(c+d*imax)+"\\), which "+fitNote+", while the base \\("+other+"\\) and coefficient \\("+(d+1)+"\\) options drift far from the later measurements. The best model is <b>\\("+corr+"\\)</b>.",
     {mode:mode,c:c,d:d});
-  q.figure=plotSVG(null,0,mode==="two"?34:1050,0,Math.ceil(c+d*imax+2),{gx:mode==="two"?4:100,gy:2,labelX:true,labelY:true,points:xs.map(function(x,i){return [x,ys[i]];})});
+  q.figure=functionPlotSVG(null,0,mode==="two"?34:1050,0,Math.ceil(c+d*imax+2),{gx:mode==="two"?4:100,gy:2,labelX:true,labelY:true,points:xs.map(function(x,i){return [x,ys[i]];})});
   return q;
 });
 /* --- reading a change off a graphed model (4.4) --- */
@@ -810,7 +810,7 @@ E("u5-interpret-change",5,["4.4"],2,"gen",function(){
     {q1:"The graph models the height, in centimetres, of a tomato plant \\(t\\) weeks after it is planted.",yv:"height",u:"centimetres",inp:"weeks"}
   ];
   var cx=pick(CTX),feat=pick(["increase","increase","timeTo"]);
-  var fig=function(pts){return plotSVG(fn,0.02,Math.pow(b,4)+6,-4,7,{gx:b===2?2:3,gy:1,labelX:true,labelY:true,points:pts});};
+  var fig=function(pts){return functionPlotSVG(fn,0.02,Math.pow(b,4)+6,-4,7,{gx:b===2?2:3,gy:1,labelX:true,labelY:true,points:pts});};
   if(feat==="increase"){
     var m1=pick([1,2]),m2=m1+pick([2,3]);if(m2>4)m2=4;
     var x1=Math.pow(b,m1),x2=Math.pow(b,m2),y1=m1+k,y2=m2+k;
@@ -899,7 +899,7 @@ E("u5-graph-char-pair",5,["4.14"],2,"gen",function(){
     [stmt(-h,xiKey),stmt(h,xiWrong),stmt(h,""+(h+1))],
     "The curve climbs without bound as \\(x\\) approaches \\("+h+"\\) from the right and does not exist to the left, so its vertical asymptote is \\(x = "+h+"\\) and its domain is \\(x > "+h+"\\). Reading the shift off the graph, the function is \\(y = "+eqS+"\\): it crosses \\(y = "+k+"\\) at \\(x = "+(h+1)+"\\), where the logarithm is 0. For the x-intercept, set \\(y = 0\\): the logarithm must equal \\("+(0-k)+"\\), so \\("+linS(1,-h)+" = "+b+"^{"+(0-k)+"} = "+termS+"\\) and \\(x = "+xiKey+"\\). The statement is <b>"+stmt(h,xiKey)+"</b>.",
     {b:b,h:h,k:k});
-  q.figure=plotSVG(fn,h+0.02,h+(b===2?12:15),-4,5,{gx:1,gy:1,labelX:true,labelY:true});
+  q.figure=functionPlotSVG(fn,h+0.02,h+(b===2?12:15),-4,5,{gx:1,gy:1,labelX:true,labelY:true});
   return q;
 });
 /* --- a pair of characteristics from an equation (4.15) --- */

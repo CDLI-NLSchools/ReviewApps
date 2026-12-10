@@ -536,8 +536,8 @@ E("u6-graphical-validity", 6, ["7.40"], 1, "gen", function () {
       : "An identity needs agreement at every permissible value. Agreement at isolated points (or nowhere) makes the relation an equation at best. The conclusion is: <b>" + key + "</b>.",
     { cat: T.cat, rel: rel, rad: rad });
   var pr=u6PairFns(T.rel, T.coef?Number(rel.charAt(0)):1);
-  if(rad){ q.figure=fnPlotSVG(function(x){return pr[0](x);},0,2*Math.PI,-3,3,{gx:Math.PI/2,gy:1,labelX:true,labelY:true,xLabels:[[0,"0"],[Math.PI/2,"\u03c0/2"],[Math.PI,"\u03c0"],[3*Math.PI/2,"3\u03c0/2"],[2*Math.PI,"2\u03c0"]],extraFns:[{fn:function(x){return pr[1](x);}}]}); }
-  else { q.figure=fnPlotSVG(function(x){return pr[0](x*Math.PI/180);},0,360,-3,3,{gx:90,gy:1,labelX:true,labelY:true,extraFns:[{fn:function(x){return pr[1](x*Math.PI/180);}}]}); }
+  if(rad){ q.figure=functionPlotSVG(function(x){return pr[0](x);},0,2*Math.PI,-3,3,{gx:Math.PI/2,gy:1,labelX:true,labelY:true,xLabels:[[0,"0"],[Math.PI/2,"\u03c0/2"],[Math.PI,"\u03c0"],[3*Math.PI/2,"3\u03c0/2"],[2*Math.PI,"2\u03c0"]],extraFns:[{fn:function(x){return pr[1](x);}}]}); }
+  else { q.figure=functionPlotSVG(function(x){return pr[0](x*Math.PI/180);},0,360,-3,3,{gx:90,gy:1,labelX:true,labelY:true,extraFns:[{fn:function(x){return pr[1](x*Math.PI/180);}}]}); }
   return q;
 });
 

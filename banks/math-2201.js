@@ -1037,37 +1037,7 @@ function splitTriSVG(a, b, c, t, o) {
   if (o.sideAD) out += slab(PA, PD, PB, o.sideAD);
   return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Triangle with a line from a vertex to the opposite side">' + out + '</svg>';
 }
-/* chainTriSVG(AB, BC, angB, AC, CD, AD, angDAC, angD, o): the
-   twoTriSVG geometry (triangles ABC and ACD sharing the diagonal AC,
-   B above AC, D below) rotated by o.rot degrees. o.sideAC labels the
-   shared diagonal; o.hideSides lists side keys ("AB","BC","CD","AD")
-   to leave unlabelled. */
-function chainTriSVG(AB, BC, angB, AC, CD, AD, angDAC, angD, o) {
-  o = o || {}; var hide = o.hideSides || [];
-  var A = [0, 0], C = [AC, 0];
-  var Bx = (AB * AB - BC * BC + AC * AC) / (2 * AC), By = Math.sqrt(Math.max(AB * AB - Bx * Bx, 0.0001)), B = [Bx, By];
-  var Dx = (AD * AD - CD * CD + AC * AC) / (2 * AC), Dy = -Math.sqrt(Math.max(AD * AD - Dx * Dx, 0.0001)), D = [Dx, Dy];
-  var rp = _rotPts([A, B, C, D], o.rot || 0);
-  var W = 340, H = 230, T = _fit(rp, W, H, 44);
-  var PA = T(rp[0]), PB = T(rp[1]), PC = T(rp[2]), PD = T(rp[3]);
-  var G = [(PA[0] + PB[0] + PC[0] + PD[0]) / 4, (PA[1] + PB[1] + PC[1] + PD[1]) / 4];
-  var G1 = [(PA[0] + PB[0] + PC[0]) / 3, (PA[1] + PB[1] + PC[1]) / 3], G2 = [(PA[0] + PC[0] + PD[0]) / 3, (PA[1] + PC[1] + PD[1]) / 3];
-  var out = '<polygon class="tri" points="' + [PA, PB, PC].map(function (p) { return fmt(p[0], 1) + "," + fmt(p[1], 1); }).join(" ") + '" fill="none" stroke="' + FIG_INK + '" stroke-width="2"/>';
-  out += '<polygon class="tri2" points="' + [PA, PC, PD].map(function (p) { return fmt(p[0], 1) + "," + fmt(p[1], 1); }).join(" ") + '" fill="none" stroke="' + FIG_INK + '" stroke-width="2"/>';
-  function vlab(P, str) { var d = _vnorm(_vsub(P, G)); return _txt(P[0] + d[0] * 16, P[1] + d[1] * 16, str, 14, true); }
-  function alab(V, P1, P2, str) { var b = _vnorm([_vnorm(_vsub(P1, V))[0] + _vnorm(_vsub(P2, V))[0], _vnorm(_vsub(P1, V))[1] + _vnorm(_vsub(P2, V))[1]]); return _txt(V[0] + b[0] * 26, V[1] + b[1] * 26, str, 12, false); }
-  function slab(P1, P2, ref, str) { var M = [(P1[0] + P2[0]) / 2, (P1[1] + P2[1]) / 2], off = _sideOff(P1, P2, ref, 15); return _txt(M[0] + off[0], M[1] + off[1], str, 12, false); }
-  if (hide.indexOf("AB") < 0) out += slab(PA, PB, G1, AB + " m");
-  if (hide.indexOf("BC") < 0) out += slab(PB, PC, G1, BC + " m");
-  if (hide.indexOf("CD") < 0) out += slab(PC, PD, G2, CD + " m");
-  if (hide.indexOf("AD") < 0) out += slab(PA, PD, G2, AD + " m");
-  if (o.sideAC) out += slab(PA, PC, PB, o.sideAC);
-  out += alab(PB, PA, PC, angB + "°");
-  out += alab(PA, PD, PC, angDAC + "°");
-  out += alab(PD, PA, PC, angD + "°");
-  out += vlab(PA, "A") + vlab(PB, "B") + vlab(PC, "C") + vlab(PD, "D");
-  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two triangles sharing a diagonal">' + out + '</svg>';
-}
+/* chainTriSVG was promoted into the shell in stage 2B as chainedTrianglesSVG, snippets/figmath.js.txt; splitTriSVG above stays bank-defined. */
 
 /* ----- bank-u5.js ----- */
 // Math 2201 Unit 5: Statistical Reasoning question bank
@@ -3823,7 +3793,7 @@ E("u1-pipeline-angle",1,["7.2"],2,"gen",function(){
     Math.round(d*10)/10,0.06,
     "A straight alignment would make an angle of \\(180^\\circ\\) at the joint, and the pipe turns \\("+turn+"^\\circ\\) away from it, so the interior angle of the triangle at the joint is \\(180^\\circ - "+turn+"^\\circ = "+interior+"^\\circ\\). The cosine law then gives \\(d^2 = "+p+"^2 + "+q2+"^2 - 2("+p+")("+q2+")\\cos "+interior+"^\\circ \\approx "+fmt(d*d,1)+"\\), so \\(d \\approx \\)<b>\\("+fmt(d,1)+"\\text{ m}\\)</b>.",
     {p:p,q:q2,turn:turn,interior:interior,rot:rot});
-  q.figure=triSVG(q2,d,p,{L:["A","B","C"],ang:[null,interior+"°",null],side:[q2+" m","?",p+" m"],rot:rot});
+  q.figure=triSVG(q2,d,p,{L:["A","B","C"],ang:[null,null,null],side:[q2+" m","?",p+" m"],rot:rot}); /* the interior angle is the assessed insight: unlabelled (fig-honesty-B) */
   return q;
 });
 E("u1-gate-diagonal",1,["7.2"],2,"gen",function(){
@@ -4190,7 +4160,7 @@ E("u1-kite-frame-chain",1,["7.3"],1,"gen",function(){
     Math.round(CD*10)/10,0.06,
     "First find the shared side, the spine \\(AC\\), in \\(\\triangle ABC\\): the third angle is \\(180^\\circ - "+angA+"^\\circ - "+angB+"^\\circ = "+angC+"^\\circ\\), and the sine law gives \\(\\frac{AC}{\\sin "+angB+"^\\circ} = \\frac{"+AB+"}{\\sin "+angC+"^\\circ}\\), so \\(AC \\approx "+fmt(AC,2)+"\\text{ m}\\). Then work in \\(\\triangle ACD\\), where the spine and \\(AD\\) meet at \\(\\angle DAC\\): the cosine law gives \\(CD^2 = "+fmt(AC,2)+"^2 + "+AD+"^2 - 2("+fmt(AC,2)+")("+AD+")\\cos "+angDAC+"^\\circ\\), so \\(CD \\approx \\)<b>\\("+fmt(CD,1)+"\\text{ m}\\)</b>.",
     {AB:AB,angA:angA,angB:angB,AC:AC,AD:AD,angDAC:angDAC});
-  q.figure=chainTriSVG(AB,BC,angB,AC,CD,AD,angDAC,Math.round(angD),{rot:0,hideSides:["BC","CD"],sideAC:"spine"});
+  q.figure=chainedTrianglesSVG(AB,BC,angB,AC,CD,AD,angDAC,null,{rot:0,hideSides:["BC","CD"],sideAC:"spine"}) /* D is derived, not given: unlabelled (fig-honesty-B) */;
   return q;
 });
 E("u1-double-plot",1,["7.3"],1,"gen",function(){
@@ -4233,7 +4203,7 @@ E("u1-river-chain",1,["7.3"],2,"gen",function(){
     Math.round(CD*10)/10,0.06,
     "First find the shared side \\(AC\\) in \\(\\triangle ABC\\): the third angle is \\(180^\\circ - "+angA+"^\\circ - "+angB+"^\\circ = "+angC+"^\\circ\\), and the sine law gives \\(\\frac{AC}{\\sin "+angB+"^\\circ} = \\frac{"+AB+"}{\\sin "+angC+"^\\circ}\\), so \\(AC \\approx "+fmt(AC,2)+"\\text{ m}\\). Then work in \\(\\triangle ACD\\): the sine law with the shared side gives \\(\\frac{CD}{\\sin "+angDAC+"^\\circ} = \\frac{"+fmt(AC,2)+"}{\\sin "+angD+"^\\circ}\\), so \\(CD \\approx \\)<b>\\("+fmt(CD,1)+"\\text{ m}\\)</b>.",
     {AB:AB,angA:angA,angB:angB,AC:AC,angDAC:angDAC,angD:angD,rot:rot});
-  q.figure=chainTriSVG(AB,BC,angB,AC,CD,AD,angDAC,angD,{rot:rot,hideSides:["BC","CD","AD"]});
+  q.figure=chainedTrianglesSVG(AB,BC,angB,AC,CD,AD,angDAC,angD,{rot:rot,hideSides:["BC","CD","AD"]});
   return q;
 });
 E("u1-headland-boats",1,["7.3"],2,"gen",function(){
@@ -4254,7 +4224,7 @@ E("u1-headland-boats",1,["7.3"],2,"gen",function(){
     Math.round(CD*10)/10,0.06,
     "First find the shared side \\(AC\\), the distance from the marker to the first boat, in \\(\\triangle ABC\\) with the cosine law: \\(AC^2 = "+AB+"^2 + "+BC+"^2 - 2("+AB+")("+BC+")\\cos "+angB+"^\\circ\\), so \\(AC \\approx "+fmt(AC,2)+"\\text{ m}\\). Then work in \\(\\triangle ACD\\): the sine law gives \\(\\frac{CD}{\\sin "+angDAC+"^\\circ} = \\frac{"+fmt(AC,2)+"}{\\sin "+angD+"^\\circ}\\), so the distance between the boats is \\(CD \\approx \\)<b>\\("+fmt(CD,1)+"\\text{ m}\\)</b>.",
     {AB:AB,BC:BC,angB:angB,AC:AC,angDAC:angDAC,angD:angD,rot:rot});
-  q.figure=chainTriSVG(AB,BC,angB,AC,CD,AD,angDAC,angD,{rot:rot,hideSides:["CD","AD"]});
+  q.figure=chainedTrianglesSVG(AB,BC,angB,AC,CD,AD,angDAC,angD,{rot:rot,hideSides:["CD","AD"]});
   return q;
 });
 E("u1-bisector-post",1,["7.3"],2,"gen",function(){
@@ -4312,7 +4282,7 @@ E("u1-island-route",1,["7.3"],2,"gen",function(){
     Math.round(CD*10)/10,0.06,
     "First find the shared side \\(AC\\), the harbour-to-first-island distance, in \\(\\triangle ABC\\): the third angle is \\(180^\\circ - "+angA+"^\\circ - "+angB+"^\\circ = "+angC+"^\\circ\\), and the sine law gives \\(\\frac{AC}{\\sin "+angB+"^\\circ} = \\frac{"+AB+"}{\\sin "+angC+"^\\circ}\\), so \\(AC \\approx "+fmt(AC,2)+"\\text{ m}\\). Then work in \\(\\triangle ACD\\), where \\(AC\\) and \\(AD\\) meet at \\(\\angle DAC\\): the cosine law gives \\(CD^2 = "+fmt(AC,2)+"^2 + "+AD+"^2 - 2("+fmt(AC,2)+")("+AD+")\\cos "+angDAC+"^\\circ\\), so \\(CD \\approx \\)<b>\\("+fmt(CD,1)+"\\text{ m}\\)</b>.",
     {AB:AB,angA:angA,angB:angB,AC:AC,AD:AD,angDAC:angDAC,rot:rot});
-  q.figure=chainTriSVG(AB,BC,angB,AC,CD,AD,angDAC,Math.round(angD),{rot:rot,hideSides:["BC","CD"]});
+  q.figure=chainedTrianglesSVG(AB,BC,angB,AC,CD,AD,angDAC,null,{rot:rot,hideSides:["BC","CD"]}) /* derived D unlabelled (fig-honesty-B) */;
   return q;
 });
 E("u1-drone-split",1,["7.3"],2,"gen",function(){
@@ -4359,7 +4329,7 @@ E("u1-farm-lanes",1,["7.3"],2,"gen",function(){
     [fmt(AC,1)+" m",fmt(dSine,1)+" m",fmt(dPair,1)+" m"],
     "First find the shared side \\(AC\\) in \\(\\triangle ABC\\): the third angle is \\(180^\\circ - "+angA+"^\\circ - "+angB+"^\\circ = "+angC+"^\\circ\\), and the sine law gives \\(\\frac{AC}{\\sin "+angB+"^\\circ} = \\frac{"+AB+"}{\\sin "+angC+"^\\circ}\\), so \\(AC \\approx "+fmt(AC,2)+"\\text{ m}\\). Then work in \\(\\triangle ACD\\): \\(AC\\) and \\(AD\\) are two sides with the included angle \\(\\angle DAC\\) between them, so this is a cosine-law stage, not a sine-law one: \\(CD^2 = "+fmt(AC,2)+"^2 + "+AD+"^2 - 2("+fmt(AC,2)+")("+AD+")\\cos "+angDAC+"^\\circ\\), giving \\(CD \\approx \\)<b>\\("+fmt(CD,1)+"\\text{ m}\\)</b>.",
     {AB:AB,angA:angA,angB:angB,AC:AC,AD:AD,angDAC:angDAC});
-  q.figure=chainTriSVG(AB,BC,angB,AC,CD,AD,angDAC,Math.round(angD),{rot:0,hideSides:["BC","CD"]});
+  q.figure=chainedTrianglesSVG(AB,BC,angB,AC,CD,AD,angDAC,null,{rot:0,hideSides:["BC","CD"]}) /* derived D unlabelled */;
   return q;
 });
 E("u1-race-course",1,["7.3"],2,"gen",function(){
@@ -4380,7 +4350,7 @@ E("u1-race-course",1,["7.3"],2,"gen",function(){
     Math.round(total*10)/10,0.06,
     "First find the shared side \\(AC\\), the buoy-to-buoy leg, in \\(\\triangle ABC\\): the third angle is \\(180^\\circ - "+angA+"^\\circ - "+angB+"^\\circ = "+angC+"^\\circ\\), and the sine law gives \\(\\frac{AC}{\\sin "+angB+"^\\circ} = \\frac{"+AB+"}{\\sin "+angC+"^\\circ}\\), so \\(AC \\approx "+fmt(AC,2)+"\\text{ m}\\). Then work in \\(\\triangle ACD\\): the sine law gives \\(\\frac{CD}{\\sin "+angDAC+"^\\circ} = \\frac{"+fmt(AC,2)+"}{\\sin "+angD+"^\\circ}\\), so \\(CD \\approx "+fmt(CD,2)+"\\text{ m}\\). The total of the two legs is \\("+fmt(AC,2)+" + "+fmt(CD,2)+" \\approx \\)<b>\\("+fmt(total,1)+"\\text{ m}\\)</b>.",
     {AB:AB,angA:angA,angB:angB,AC:AC,angDAC:angDAC,angD:angD,rot:rot});
-  q.figure=chainTriSVG(AB,BC,angB,AC,CD,AD,angDAC,angD,{rot:rot,hideSides:["BC","CD","AD"]});
+  q.figure=chainedTrianglesSVG(AB,BC,angB,AC,CD,AD,angDAC,angD,{rot:rot,hideSides:["BC","CD","AD"]});
   return q;
 });
 // Level 3 audit Nov 29, 2026: retagged 3 to 2. Mixed: the target angle must be split into parts found in separate triangles, but every step after the split is a taught law application.
@@ -4403,7 +4373,7 @@ E("u1-survey-network",1,["7.3"],2,"gen",function(){
     Math.round(BAD),0.51,
     "First find the shared side \\(AC\\) in \\(\\triangle ABC\\) with the cosine law: \\(AC^2 = "+AB+"^2 + "+BC+"^2 - 2("+AB+")("+BC+")\\cos "+angB+"^\\circ\\), so \\(AC \\approx "+fmt(AC,2)+"\\text{ m}\\). The part of the angle above the diagonal comes from the same triangle: \\(\\cos BAC = \\frac{"+AB+"^2 + "+fmt(AC,2)+"^2 - "+BC+"^2}{2("+AB+")("+fmt(AC,2)+")}\\), so \\(\\angle BAC \\approx "+fmt(BAC,1)+"^\\circ\\). Then work in \\(\\triangle ACD\\), which is SSS once \\(AC\\) is known: \\(\\cos CAD = \\frac{"+fmt(AC,2)+"^2 + "+AD+"^2 - "+CD+"^2}{2("+fmt(AC,2)+")("+AD+")}\\), so \\(\\angle CAD \\approx "+fmt(CAD,1)+"^\\circ\\). The full angle is the sum of the two parts: \\("+fmt(BAC,1)+"^\\circ + "+fmt(CAD,1)+"^\\circ \\approx \\)<b>\\("+Math.round(BAD)+"^\\circ\\)</b>.",
     {AB:AB,BC:BC,angB:angB,AC:AC,CD:CD,AD:AD,rot:rot});
-  q.figure=chainTriSVG(AB,BC,angB,AC,CD,AD,Math.round(CAD),Math.round(angD),{rot:rot});
+  q.figure=chainedTrianglesSVG(AB,BC,angB,AC,CD,AD,null,null,{rot:rot}) /* CAD is half the asked angle and D is derived: both unlabelled (fig-honesty-B) */;
   return q;
 });
 // Level 3 audit Nov 29, 2026: retagged 3 to 2. The taught two-stage height template: sine law for the distance, then the tangent ratio.
@@ -4449,7 +4419,7 @@ E("u1-regatta-chain",1,["7.3"],2,"gen",function(){
     Math.round(CD*10)/10,0.06,
     "First find the shared side \\(AC\\) in \\(\\triangle ABC\\). This is the ambiguous case: \\(\\sin C = \\frac{"+AB+" \\times \\sin "+angA+"^\\circ}{"+BC+"} \\approx "+fmt(sinC,4)+"\\), giving \\(\\angle C \\approx "+fmt(C1,1)+"^\\circ\\) or \\("+fmt(C2,1)+"^\\circ\\). The two matching lengths are \\(AC \\approx "+fmt(AC1,2)+"\\text{ m}\\) and \\(AC \\approx "+fmt(AC2,2)+"\\text{ m}\\). The prompt states the second marker lies beyond the first, so take the longer shared side, \\(AC \\approx "+fmt(AC1,2)+"\\text{ m}\\). Then work in \\(\\triangle ACD\\) with the cosine law: \\(CD^2 = "+fmt(AC1,2)+"^2 + "+AD+"^2 - 2("+fmt(AC1,2)+")("+AD+")\\cos "+angDAC+"^\\circ\\), so \\(CD \\approx \\)<b>\\("+fmt(CD,1)+"\\text{ m}\\)</b>.",
     {angA:angA,AB:AB,BC:BC,AC1:AC1,AC2:AC2,AD:AD,angDAC:angDAC});
-  q.figure=twoTriSVG(AB,BC,Math.round(B1),AC1,CD,AD,angDAC,Math.round(angD));
+  q.figure=twoTriSVG(AB,BC,null,AC1,CD,AD,angDAC,null) /* B would resolve the ambiguous case the stem assesses, and D is derived: both unlabelled (fig-honesty-B) */;
   return q;
 });
 // Level 3 audit Nov 29, 2026: retagged 3 to 2. The two-triangles chain with a perimeter total at the end.
@@ -4471,7 +4441,7 @@ E("u1-quad-perimeter",1,["7.3"],2,"gen",function(){
     Math.round(per*10)/10,0.06,
     "First find the shared side \\(AC\\) in \\(\\triangle ABC\\) with the cosine law: \\(AC^2 = "+AB+"^2 + "+BC+"^2 - 2("+AB+")("+BC+")\\cos "+angB+"^\\circ\\), so \\(AC \\approx "+fmt(AC,2)+"\\text{ m}\\). Then work in \\(\\triangle ACD\\): its third angle is \\(180^\\circ - "+angDAC+"^\\circ - "+angD+"^\\circ = "+angACD+"^\\circ\\), and the sine law gives both outer sides, \\(CD = "+fmt(AC,2)+" \\times \\frac{\\sin "+angDAC+"^\\circ}{\\sin "+angD+"^\\circ} \\approx "+fmt(CD,2)+"\\text{ m}\\) and \\(AD = "+fmt(AC,2)+" \\times \\frac{\\sin "+angACD+"^\\circ}{\\sin "+angD+"^\\circ} \\approx "+fmt(AD,2)+"\\text{ m}\\). The diagonal is inside the plot and is not part of the perimeter, so the perimeter is \\("+AB+" + "+BC+" + "+fmt(CD,2)+" + "+fmt(AD,2)+" \\approx \\)<b>\\("+fmt(per,1)+"\\text{ m}\\)</b>.",
     {AB:AB,BC:BC,angB:angB,AC:AC,angDAC:angDAC,angD:angD,rot:rot});
-  q.figure=chainTriSVG(AB,BC,angB,AC,CD,AD,angDAC,angD,{rot:rot,hideSides:["CD","AD"]});
+  q.figure=chainedTrianglesSVG(AB,BC,angB,AC,CD,AD,angDAC,angD,{rot:rot,hideSides:["CD","AD"]});
   return q;
 });
 // Level 3 audit Nov 29, 2026: retagged 3 to 2. Cosine law, sine law, then the straight-line supplement; a fixed chain once the diagram is read.
@@ -4522,7 +4492,7 @@ E("u1-harbour-chain",1,["7.3"],2,"gen",function(){
     [fmt(AC,1)+" m",fmt(dSine,1)+" m",fmt(dSwap,1)+" m"],
     "First find the shared side \\(AC\\) in \\(\\triangle ABC\\): the third angle is \\(180^\\circ - "+angA+"^\\circ - "+angB+"^\\circ = "+angC+"^\\circ\\), and the sine law gives \\(\\frac{AC}{\\sin "+angB+"^\\circ} = \\frac{"+AB+"}{\\sin "+angC+"^\\circ}\\), so \\(AC \\approx "+fmt(AC,2)+"\\text{ m}\\). Then work in \\(\\triangle ACD\\): the shared side and \\(AD\\) meet at the included angle \\(\\angle DAC\\), so the cosine law applies: \\(CD^2 = "+fmt(AC,2)+"^2 + "+AD+"^2 - 2("+fmt(AC,2)+")("+AD+")\\cos "+angDAC+"^\\circ\\), giving \\(CD \\approx \\)<b>\\("+fmt(CD,1)+"\\text{ m}\\)</b>. The shared side alone is only the first stage, and a sine-law pairing in the second triangle pairs a side with an angle that is not opposite it.",
     {AB:AB,angA:angA,angB:angB,AC:AC,AD:AD,angDAC:angDAC,rot:rot});
-  q.figure=chainTriSVG(AB,BC,angB,AC,CD,AD,angDAC,Math.round(angD),{rot:rot,hideSides:["BC","CD"]});
+  q.figure=chainedTrianglesSVG(AB,BC,angB,AC,CD,AD,angDAC,null,{rot:rot,hideSides:["BC","CD"]}) /* derived D unlabelled (fig-honesty-B) */;
   return q;
 });
 
@@ -11844,7 +11814,7 @@ E("u1-sine-two-step",1,["7.2"],2,"gen",function(){
     fmt(c,1),0.06,
     "First the third angle: \\(\\angle C = 180^\\circ - "+A+"^\\circ - "+B+"^\\circ = "+C+"^\\circ\\). Then the sine law: \\(\\frac{c}{\\sin "+C+"^\\circ} = \\frac{"+a+"}{\\sin "+A+"^\\circ}\\), so \\(c = "+a+" \\times \\frac{\\sin "+C+"^\\circ}{\\sin "+A+"^\\circ} = \\)<b>\\("+fmt(c,1)+"\\text{ cm}\\)</b>.",
     {A:A,B:B,C:C,a:a});
-  q.figure=triAngSVG(A,B,C,{ang:[A+"\u00B0",B+"\u00B0",C+"\u00B0"],side:[a+" cm",null,"?"]});
+  q.figure=triAngSVG(A,B,C,{ang:[A+"\u00B0",B+"\u00B0",null],side:[a+" cm",null,"?"]}); /* the third angle is step one: unlabelled (fig-honesty-B) */
   return q;
 });
 E("u1-cosine-context",1,["7.2"],1,"gen",function(){
@@ -13326,7 +13296,7 @@ E("u1-median-length",1,["7.3"],2,"gen",function(){
     fmt(m,1),0.06,
     "First find the opposite side with the cosine law: \\(a^2 = "+p+"^2 + "+q+"^2 - 2 \\times "+p+" \\times "+q+" \\times \\cos "+A+"^\\circ = "+fmt(a2,1)+"\\), so \\(a \\approx "+fmt(a,1)+"\\text{ m}\\). Then the median to that side (Apollonius's rule, from applying the cosine law in the two half-triangles) is \\(m = \\frac{1}{2}\\sqrt{"+p+"^2 + "+q+"^2 + 2 \\times "+p+" \\times "+q+" \\times \\cos "+A+"^\\circ} = \\frac{1}{2}\\sqrt{"+fmt(p*p+q*q+2*p*q*Math.cos(rd(A)),1)+"} \\approx \\)<b>\\("+fmt(m,1)+"\\text{ m}\\)</b>.",
     {p:p,q:q,A:A,m:m});
-  qq.figure=triSVG(a,q,p,{L:["A","B","C"],ang:[A+"°",null,null],side:[fmt(a,1)+" m",q+" m",p+" m"]});
+  qq.figure=triSVG(a,q,p,{L:["A","B","C"],ang:[A+"°",null,null],side:[null,q+" m",p+" m"]}); /* the opposite side is step one: unlabelled (fig-honesty-B) */
   return qq;
 });
 

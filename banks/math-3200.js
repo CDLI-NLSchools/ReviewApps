@@ -8,186 +8,16 @@
 // Tranche 4). The unit files keep their unit-prefixed local helpers;
 // these builders are shared across units.
 /* ================= Tranche 4 graphics builders =================
-   fnPlotSVG: an honest general function plotter. It samples the given
-   function and draws only where the value is finite and inside the
-   window: nothing is clamped, so logarithmic and radical curves stop
-   at their domain edges, and asymptotes break the path instead of
-   drawing a false line across. fnPanelsSVG draws two such panels side
+   The function plotter that lived here (fnPlotSVG, fnPathD and the
+   bank clipCurveSVG) was promoted into the shell in stage 2B as
+   functionPlotSVG and clipCurveSVG, snippets/figmath.js.txt.
+   fnPanelsSVG stays: it draws two such panels side
    by side for transformation comparisons. treeSVG draws a branching
    tree diagram with stage titles and edge labels; a stage's options
    may be a fixed list or a function of the path taken so far (for
    arrangements without repetition). treeSVG returns null when the
    tree has more leaves than o.maxLeaves (default 120), so callers can
    leave oversized draws unfigured. */
-/* clipCurveSVG (Nov 20, 2026): draw fn clipped to the plot window.
-   The curve stops where it leaves the window, the crossing point
-   interpolated (no clamping shelves along the edges). A clipped end
-   of an unrestricted graph carries a small arrowhead: exits through
-   the window edge, and left/right edge ends whose function is still
-   defined just outside the window. An end where the function is
-   undefined beyond (a domain endpoint) gets no arrowhead. A jump
-   across the whole window within one sample step is treated as an
-   asymptote and left open. */
-function clipCurveSVG(fn,X,Y,x0,x1,y0,y1){
-  var N=240,i,x,y,dx=(x1-x0)/N,segs=[],cur=null,px=0,py=0,ps=-1;
-  function st(v){return (typeof v!=="number"||!isFinite(v))?0:(v>y1?2:(v<y0?3:1));}
-  function cx(xa,ya,xb,yb,bnd){var t=(bnd-ya)/(yb-ya);return [xa+(xb-xa)*t,bnd];}
-  function begin(p,clip){cur={pts:[p],sc:clip,ec:false};}
-  function finish(clip){if(cur){cur.ec=clip;if(cur.pts.length>=2)segs.push(cur);cur=null;}}
-  for(i=0;i<=N;i++){
-    x=x0+dx*i;
-    try{y=fn(x);}catch(e){y=NaN;}
-    var s=st(y);
-    if(s===1){
-      if(ps===1&&cur)cur.pts.push([x,y]);
-      else if(ps===2||ps===3){var c1=cx(px,py,x,y,ps===2?y1:y0);begin(c1,true);cur.pts.push([x,y]);}
-      else begin([x,y],false);
-    }else if(s===2||s===3){
-      if(ps===1&&cur){cur.pts.push(cx(px,py,x,y,s===2?y1:y0));finish(true);}
-      else if((ps===2&&s===3)||(ps===3&&s===2)){
-        if(Math.abs(y-py)<=1.5*(y1-y0))segs.push({pts:[cx(px,py,x,y,ps===2?y1:y0),cx(px,py,x,y,s===2?y1:y0)],sc:true,ec:true});
-      }
-    }else if(ps===1)finish(false);
-    px=x;py=y;ps=s;
-  }
-  if(cur){var cont=false;try{var yv=fn(x1+dx);cont=(typeof yv==="number"&&isFinite(yv));}catch(e){}finish(cont?"edge":false);}
-  if(segs.length&&segs[0].sc===false&&segs[0].pts[0][0]===x0){
-    var cont0=false;try{var yv0=fn(x0-dx);cont0=(typeof yv0==="number"&&isFinite(yv0));}catch(e){}
-    if(cont0)segs[0].sc="edge";
-  }
-  function arrow(p,q){ /* arrowhead at pixel point p, pointing away from pixel point q */
-    var ax=p[0]-q[0],ay=p[1]-q[1],mag=Math.sqrt(ax*ax+ay*ay);if(!mag)return "";
-    var ux=ax/mag,uy=ay/mag,bx=p[0]-ux*8,by=p[1]-uy*8,ox=-uy*3.8,oy=ux*3.8;
-    return '<polygon points="'+fmt(p[0],1)+","+fmt(p[1],1)+" "+fmt(bx+ox,1)+","+fmt(by+oy,1)+" "+fmt(bx-ox,1)+","+fmt(by-oy,1)+'" fill="#0f766e"/>';
-  }
-  var out="",k,seg,pp,pa,pb;
-  for(k=0;k<segs.length;k++){seg=segs[k];
-    pp=seg.pts.map(function(q){return [X(q[0]),Y(q[1])];});
-    out+='<polyline points="'+pp.map(function(q){return fmt(q[0],1)+","+fmt(q[1],1);}).join(" ")+'" fill="none" stroke="#0f766e" stroke-width="2.2"/>';
-    if(seg.ec){pa=pp[pp.length-1];pb=pp[pp.length-2];out+=arrow(pa,pb);}
-    if(seg.sc){pa=pp[0];pb=pp[1];out+=arrow(pa,pb);}
-  }
-  return out;
-}
-/* fnPathD (domain endpoints, Nov 21, 2026): a run of samples that
-   ends or begins at an undefined sample ends or begins at a domain
-   boundary, and the path now reaches the boundary point itself:
-   the abscissa where the function stops being defined is located
-   by bisection between the last defined and first undefined
-   sample, and that point is appended or prepended when it lies in
-   the window and continues the run (the standing jump guard).
-   Before, a radical curve stopped at the nearest defined sample
-   (the sqrt(x^2-49) branches ended near (plus/minus 7.02, 0.53)
-   instead of (plus/minus 7, 0)). Window exits are unchanged, a
-   fully defined function produces the same path as before, and
-   the large-jump break still fires on finite jumps, so no path
-   is ever connected across an asymptote or a discontinuity. */
-function fnPathD(fn,X,Y,x0,x1,y0,y1,N){
-  N=N||240;var d="",pen=false,py=0,i,x,y;
-  var px=0,pUndef=false;
-  function boundary(ua,da){ /* ua: fn undefined there; da: fn
-     defined there. Bisect to the defined abscissa nearest the
-     boundary and return it with its value. */
-    var lo=ua,hi=da,mid,my,k;
-    for(k=0;k<60;k++){mid=(lo+hi)/2;try{my=fn(mid);}catch(e){my=NaN;}
-      if(typeof my==="number"&&isFinite(my))hi=mid;else lo=mid;}
-    try{my=fn(hi);}catch(e){my=NaN;}
-    return [hi,my];
-  }
-  for(i=0;i<=N;i++){
-    x=x0+(x1-x0)*i/N;
-    try{y=fn(x);}catch(e){y=NaN;}
-    if(typeof y!=="number"||!isFinite(y)){
-      if(pen){
-        var be=boundary(x,px);
-        if(be[1]>=y0&&be[1]<=y1&&Math.abs(be[1]-py)<=0.75*(y1-y0))d+="L "+fmt(X(be[0]),1)+" "+fmt(Y(be[1]),1)+" ";
-      }
-      pen=false;px=x;pUndef=true;continue;
-    }
-    if(y<y0||y>y1){pen=false;px=x;pUndef=false;continue;}
-    if(pen&&Math.abs(y-py)>0.75*(y1-y0)){pen=false;}
-    if(!pen&&pUndef&&i>0){
-      var bs=boundary(px,x);
-      if(bs[1]>=y0&&bs[1]<=y1&&Math.abs(y-bs[1])<=0.75*(y1-y0)){
-        d+="M "+fmt(X(bs[0]),1)+" "+fmt(Y(bs[1]),1)+" ";
-        d+="L "+fmt(X(x),1)+" "+fmt(Y(y),1)+" ";
-        pen=true;py=y;px=x;pUndef=false;continue;
-      }
-    }
-    d+=(pen?"L ":"M ")+fmt(X(x),1)+" "+fmt(Y(y),1)+" ";
-    pen=true;py=y;px=x;pUndef=false;
-  }
-  return d;
-}
-function fnPlotSVG(fn,x0,x1,y0,y1,o){
-  o=o||{};
-  var i,x,y;
-  if(y0===undefined||y1===undefined){
-    var lo=Infinity,hi=-Infinity;
-    for(i=0;i<=400;i++){
-      x=x0+(x1-x0)*i/400;
-      try{y=fn(x);}catch(e){y=NaN;}
-      if(typeof y==="number"&&isFinite(y)){if(y<lo)lo=y;if(y>hi)hi=y;}
-    }
-    if(!isFinite(lo)){lo=-1;hi=1;}
-    if(o.asymY!==undefined){lo=Math.min(lo,o.asymY);hi=Math.max(hi,o.asymY);}
-    var padY=(hi-lo)*0.15+0.5;
-    if(y0===undefined)y0=Math.floor((lo-padY)*2)/2;
-    if(y1===undefined)y1=Math.ceil((hi+padY)*2)/2;
-    if(y1-y0<1)y1=y0+1;
-  }
-  var W=440,H=250,padL=30,padR=12,padT=10,padB=24;
-  var X=function(x){return padL+(x-x0)/(x1-x0)*(W-padL-padR);};
-  var Y=function(y){return H-padB-(y-y0)/(y1-y0)*(H-padT-padB);};
-  var out='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:440px;background:#fff;border:1px solid #d8d2c4;border-radius:6px" xmlns="http://www.w3.org/2000/svg">';
-  function labFmt(v,labels){
-    if(labels){for(var j=0;j<labels.length;j++){if(Math.abs(labels[j][0]-v)<1e-6)return labels[j][1];}}
-    return fmt(v);
-  }
-  var gx=o.gx||1,gy=o.gy||1,g,idx;
-  if((x1-x0)/gx<=220){
-    idx=0;
-    for(g=Math.ceil(x0/gx)*gx;g<=x1+1e-9;g+=gx,idx++){
-      out+='<line x1="'+fmt(X(g),1)+'" y1="'+padT+'" x2="'+fmt(X(g),1)+'" y2="'+(H-padB)+'" stroke="#eae5d6" stroke-width="1"/>';
-      if(o.labelX&&(!o.labelEvery||idx%o.labelEvery===0))
-        out+='<text x="'+fmt(X(g),1)+'" y="'+(H-6)+'" font-size="9" fill="#5a5344" text-anchor="middle">'+labFmt(g,o.xLabels)+'</text>';
-    }
-  }
-  if((y1-y0)/gy<=220){
-    for(g=Math.ceil(y0/gy)*gy;g<=y1+1e-9;g+=gy){
-      out+='<line x1="'+padL+'" y1="'+fmt(Y(g),1)+'" x2="'+(W-padR)+'" y2="'+fmt(Y(g),1)+'" stroke="#eae5d6" stroke-width="1"/>';
-      if(o.labelY&&!(g===0&&o.labelX))
-        out+='<text x="'+(padL-4)+'" y="'+fmt(Y(g)+3,1)+'" font-size="9" fill="#5a5344" text-anchor="end">'+labFmt(g,o.yLabels)+'</text>';
-    }
-  }
-  if(y0<0&&y1>0)out+='<line x1="'+padL+'" y1="'+fmt(Y(0),1)+'" x2="'+(W-padR)+'" y2="'+fmt(Y(0),1)+'" stroke="'+FIG_INK+'" stroke-width="1.3"/>';
-  if(x0<0&&x1>0)out+='<line x1="'+fmt(X(0),1)+'" y1="'+padT+'" x2="'+fmt(X(0),1)+'" y2="'+(H-padB)+'" stroke="'+FIG_INK+'" stroke-width="1.3"/>';
-  var xLabY=(y0<0&&y1>0)?Y(0):(H-padB);
-  out+='<text x="'+(W-padR-2)+'" y="'+fmt(xLabY-6,1)+'" font-size="12" fill="'+FIG_INK+'" text-anchor="end">x</text>';
-  var yLabX=(x0<0&&x1>0)?X(0):padL;
-  out+='<text x="'+fmt(yLabX+6,1)+'" y="'+(padT+10)+'" font-size="12" fill="'+FIG_INK+'">y</text>';
-  if(o.asymY!==undefined&&o.asymY>y0&&o.asymY<y1){
-    out+='<line x1="'+padL+'" y1="'+fmt(Y(o.asymY),1)+'" x2="'+(W-padR)+'" y2="'+fmt(Y(o.asymY),1)+'" stroke="'+FIG_ALT+'" stroke-width="1.4" stroke-dasharray="6 4"/>';
-    out+='<text x="'+(W-padR-4)+'" y="'+fmt(Y(o.asymY)-5,1)+'" font-size="10" fill="'+FIG_ALT+'" text-anchor="end">y = '+fmt(o.asymY)+'</text>';
-  }
-  if(o.asymX!==undefined&&o.asymX>=x0&&o.asymX<=x1){
-    out+='<line x1="'+fmt(X(o.asymX),1)+'" y1="'+padT+'" x2="'+fmt(X(o.asymX),1)+'" y2="'+(H-padB)+'" stroke="'+FIG_ALT+'" stroke-width="1.4" stroke-dasharray="6 4"/>';
-    out+='<text x="'+fmt(X(o.asymX)+5,1)+'" y="'+(padT+24)+'" font-size="10" fill="'+FIG_ALT+'">x = '+fmt(o.asymX)+'</text>';
-  }
-  if(fn){
-    var d=fnPathD(fn,X,Y,x0,x1,y0,y1,o.N);
-    if(d)out+='<path d="'+d+'" fill="none" stroke="'+(o.color||FIG_ACC)+'" stroke-width="2.2"/>';
-  }
-  (o.extraFns||[]).forEach(function(ef){
-    var dd=fnPathD(ef.fn,X,Y,x0,x1,y0,y1,o.N);
-    if(dd)out+='<path d="'+dd+'" fill="none" stroke="'+(ef.color||FIG_ALT)+'" stroke-width="2"/>';
-  });
-  (o.points||[]).forEach(function(p,i){
-    out+='<circle cx="'+fmt(X(p[0]),1)+'" cy="'+fmt(Y(p[1]),1)+'" r="3.6" fill="'+FIG_ALT+'"/>';
-    if(o.pointLabels&&o.pointLabels[i])out+='<text x="'+fmt(X(p[0])+7,1)+'" y="'+fmt(Y(p[1])-7,1)+'" font-size="10" fill="'+FIG_INK+'">'+o.pointLabels[i]+'</text>';
-  });
-  return out+'</svg>';
-}
 function fnPanelsSVG(panels,o){
   o=o||{};
   var W=440,H=250,gap=12,np=panels.length;
@@ -211,7 +41,7 @@ function fnPanelsSVG(panels,o){
     if(x0<0&&x1>0)out+='<line x1="'+fmt(X(0),1)+'" y1="'+padT+'" x2="'+fmt(X(0),1)+'" y2="'+(H-padB)+'" stroke="'+FIG_INK+'" stroke-width="1.2"/>';
     if(pn.asymY!==undefined&&pn.asymY>y0&&pn.asymY<y1)
       out+='<line x1="'+fmt(ox+padL,1)+'" y1="'+fmt(Y(pn.asymY),1)+'" x2="'+fmt(ox+pw-padR,1)+'" y2="'+fmt(Y(pn.asymY),1)+'" stroke="'+FIG_ALT+'" stroke-width="1.3" stroke-dasharray="5 4"/>';
-    if(pn.fn){var d=fnPathD(pn.fn,X,Y,x0,x1,y0,y1,200);if(d)out+='<path d="'+d+'" fill="none" stroke="'+(pn.color||FIG_ACC)+'" stroke-width="2.2"/>';}
+    if(pn.fn)out+=clipCurveSVG(pn.fn,X,Y,x0,x1,y0,y1,{color:pn.color||FIG_ACC,N:200}); /* shell drawer, stage 2B: panels gain arrowheads and exact domain edges with every other plot */
     (pn.points||[]).forEach(function(p){out+='<circle cx="'+fmt(X(p[0]),1)+'" cy="'+fmt(Y(p[1]),1)+'" r="3.2" fill="'+FIG_ALT+'"/>';});
   });
   return out+'</svg>';
@@ -325,34 +155,6 @@ function u1DivResultS(q,R,a){ /* quotient-plus-remainder form as a string */
 function u1EndClause(deg,a){
   if(deg%2===1) return a>0?"the left end falls and the right end rises":"the left end rises and the right end falls";
   return a>0?"both ends rise":"both ends fall";
-}
-function u1Plot(fn,x0,x1,o){ /* axes-and-curve SVG, y-range fitted from samples and capped */
-  /* y-fit (Nov 21, 2026): fit over the central 60 percent of the window and
-     always include the marked points, with a generous cap, so a continuous
-     curve's interior extrema are never clipped into a false break by the
-     steep tails at the window edges (a cubic dipping to -124 between its
-     roots was cut at the old -90 cap and drew as two separate branches). */
-  o=o||{}; var W=440,H=250,pad=26,i,x,y,mn=1e18,mx=-1e18;
-  var fx0=x0+(x1-x0)*0.2, fx1=x1-(x1-x0)*0.2;
-  for(i=0;i<=200;i++){ x=fx0+(fx1-fx0)*i/200; y=fn(x); if(isFinite(y)){ if(y<mn)mn=y; if(y>mx)mx=y; } }
-  (o.points||[]).forEach(function(p){ if(p[1]<mn)mn=p[1]; if(p[1]>mx)mx=p[1]; });
-  var y1=(o.y1!==undefined)?o.y1:Math.min(400,Math.max(12,Math.ceil(mx*1.2)));
-  var y0=(o.y0!==undefined)?o.y0:Math.max(-400,Math.min(-12,Math.floor(mn*1.2)));
-  var X=function(v){ return pad+(v-x0)/(x1-x0)*(W-2*pad); };
-  var Y=function(v){ return H-pad-(v-y0)/(y1-y0)*(H-2*pad); };
-  var out='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:440px;background:#fff;border:1px solid #d8d2c4;border-radius:6px" xmlns="http://www.w3.org/2000/svg">';
-  var gy=(y1-y0>90)?20:((y1-y0>45)?10:((y1-y0>22)?5:2)), gx, gyv;
-  for(gx=Math.ceil(x0);gx<=x1;gx+=1){ out+='<line x1="'+fmt(X(gx),1)+'" y1="'+pad+'" x2="'+fmt(X(gx),1)+'" y2="'+(H-pad)+'" stroke="#eae5d6" stroke-width="1"/>';
-    out+='<text x="'+fmt(X(gx),1)+'" y="'+(H-6)+'" font-size="9" fill="#5a5344" text-anchor="middle">'+gx+'</text>'; }
-  for(gyv=Math.ceil(y0/gy)*gy;gyv<=y1;gyv+=gy){ out+='<line x1="'+pad+'" y1="'+fmt(Y(gyv),1)+'" x2="'+(W-pad)+'" y2="'+fmt(Y(gyv),1)+'" stroke="#eae5d6" stroke-width="1"/>';
-    if(gyv!==0) out+='<text x="'+(pad-4)+'" y="'+fmt(Y(gyv)+3,1)+'" font-size="9" fill="#5a5344" text-anchor="end">'+gyv+'</text>'; }
-  if(y0<0&&y1>0) out+='<line x1="'+pad+'" y1="'+fmt(Y(0),1)+'" x2="'+(W-pad)+'" y2="'+fmt(Y(0),1)+'" stroke="#17352a" stroke-width="1.3"/>';
-  if(x0<0&&x1>0) out+='<line x1="'+fmt(X(0),1)+'" y1="'+pad+'" x2="'+fmt(X(0),1)+'" y2="'+(H-pad)+'" stroke="#17352a" stroke-width="1.3"/>';
-  out+='<text x="'+(W-pad-2)+'" y="'+fmt(Y(0)-6,1)+'" font-size="12" fill="#17352a" text-anchor="end">x</text>';
-  out+='<text x="'+fmt(X(0)+6,1)+'" y="'+(pad-8)+'" font-size="12" fill="#17352a">y</text>';
-  out+=clipCurveSVG(fn,X,Y,x0,x1,y0,y1);
-  (o.points||[]).forEach(function(p){ out+='<circle cx="'+fmt(X(p[0]),1)+'" cy="'+fmt(Y(p[1]),1)+'" r="3.6" fill="#b3541e"/>'; });
-  return out+'</svg>';
 }
 
 /* ---------- 3.2: quotient by synthetic division (L1) ---------- */
@@ -696,7 +498,7 @@ E("u1-multiplicity-graph",1,["3.10"],1,"gen",function(){
     correct, dis,
     "The factor \\("+u1FacS(rd)+"\\) appears with multiplicity 2 (an even multiplicity), so at \\(x = "+rd+"\\) the graph touches the x-axis and turns around. The factor \\("+u1FacS(rs)+"\\) has multiplicity 1 (odd), so at \\(x = "+rs+"\\) the graph crosses the x-axis. At \\(x = "+t+"\\) the graph "+(targetRd?"touches the axis and turns around.":"crosses the axis."),
     {rd:rd, rs:rs, t:t});
-  q.figure=u1Plot(fn, x0, x1, {points:[[rd,0],[rs,0]]});
+  q.figure=functionPlotSVG(fn, x0, x1, undefined, undefined, {yFit:"central", gx:1, labelX:true, labelY:true, points:[[rd,0],[rs,0]]});
   return q;
 });
 
@@ -718,7 +520,7 @@ E("u1-sketch-features",1,["3.11"],2,"gen",function(){
     [feat(roots, -y0, clause), feat(roots, y0, wclause), feat(flipped, y0, clause)],
     "Reading the graph: it crosses the x-axis at "+roots.join(", ")+", so those are the x-intercepts. It crosses the y-axis at \\("+y0+"\\) (the value of the function at \\(x = 0\\)). For the end behaviour, look at the ends of the graph itself: "+clause+".",
     {roots:roots, y0:y0});
-  q.figure=u1Plot(fn, roots[0]-3, roots[2]+3, {points:[[0,y0]]});
+  q.figure=functionPlotSVG(fn, roots[0]-3, roots[2]+3, undefined, undefined, {yFit:"central", gx:1, labelX:true, labelY:true, points:[[0,y0]]});
   return q;
 });
 
@@ -816,7 +618,7 @@ E("u1-equation-from-graph",1,["3.13"],2,"gen",function(){
     "\\[ \\begin{aligned} "+y0+" &= a("+roots.map(function(r){ return -r; }).join(")(")+") \\\\ &= "+((-roots[0])*(-roots[1])*(-roots[2]))+"a \\\\ a &= "+a+" \\end{aligned} \\]"+
     "So the equation is \\(f(x) = "+key+"\\).",
     {roots:roots, a:a, y0:y0});
-  q.figure=u1Plot(fn, roots[0]-3, roots[2]+3, {points:[[0,y0],[roots[0],0],[roots[1],0],[roots[2],0]]});
+  q.figure=functionPlotSVG(fn, roots[0]-3, roots[2]+3, undefined, undefined, {yFit:"central", gx:1, labelX:true, labelY:true, points:[[0,y0],[roots[0],0],[roots[1],0],[roots[2],0]]});
   return q;
 });
 
@@ -1008,7 +810,7 @@ E("u1-graph-roles",1,["3.7"],2,"gen",function(){
     [stmt(-y0, signWord), stmt(y0, wsign), stmt(roots[2], signWord)],
     "The constant term of the equation is the value of the function at \\(x = 0\\), which is where the graph crosses the y-axis. The marked point shows the graph crossing there at \\((0, "+y0+")\\), so the constant term is \\("+y0+"\\). The leading coefficient is read from the end behaviour of the graph: "+u1EndClause(3,a)+", and for a cubic that happens exactly when the leading coefficient is "+signWord+". So the correct statement is: <b>"+key+"</b>",
     {roots:roots, a:a, y0:y0});
-  q.figure=u1Plot(fn, roots[0]-3, roots[2]+3, {points:[[0,y0],[roots[0],0],[roots[1],0],[roots[2],0]]});
+  q.figure=functionPlotSVG(fn, roots[0]-3, roots[2]+3, undefined, undefined, {yFit:"central", gx:1, labelX:true, labelY:true, points:[[0,y0],[roots[0],0],[roots[1],0],[roots[2],0]]});
   return q;
 });
 
@@ -1098,7 +900,7 @@ E("u1-equation-quartic-graph",1,["3.13"],2,"gen",function(){
     "\\[ \\begin{aligned} "+y0+" &= a("+(-rd)+")^2("+(-rs)+")("+(-rt)+") \\\\ &= "+(rd*rd*(-rs)*(-rt))+"a \\\\ a &= "+a+" \\end{aligned} \\]"+
     "So the equation is <b>"+key+"</b>.",
     {rd:rd, rs:rs, rt:rt, a:a, y0:y0});
-  q.figure=u1Plot(fn, lo-3, hi+3, {points:[[0,y0],[rd,0],[rs,0],[rt,0]]});
+  q.figure=functionPlotSVG(fn, lo-3, hi+3, undefined, undefined, {yFit:"central", gx:1, labelX:true, labelY:true, points:[[0,y0],[rd,0],[rs,0],[rt,0]]});
   return q;
 });
 
@@ -1225,11 +1027,11 @@ function u2baseFn(base){ /* the base function itself, as a JS function */
 }
 function u2baseFig(base){ /* a graph of the untransformed base function (Tranche 4) */
   var fn=u2baseFn(base);
-  if(base==="sq")return fnPlotSVG(fn,-4,4,-2,17,{gx:1,gy:2,labelX:true,labelY:true});
-  if(base==="cu")return fnPlotSVG(fn,-3,3,-27,27,{gx:1,gy:9,labelX:true,labelY:true});
-  if(base==="abs")return fnPlotSVG(fn,-5,5,-1,6,{gx:1,gy:1,labelX:true,labelY:true});
-  if(base==="sqrt")return fnPlotSVG(fn,-1,9,-1,4,{gx:1,gy:1,labelX:true,labelY:true});
-  return fnPlotSVG(fn,-5,5,-5,5,{gx:1,gy:1,labelX:true,labelY:true,asymX:0});
+  if(base==="sq")return functionPlotSVG(fn,-4,4,-2,17,{gx:1,gy:2,labelX:true,labelY:true});
+  if(base==="cu")return functionPlotSVG(fn,-3,3,-27,27,{gx:1,gy:9,labelX:true,labelY:true});
+  if(base==="abs")return functionPlotSVG(fn,-5,5,-1,6,{gx:1,gy:1,labelX:true,labelY:true});
+  if(base==="sqrt")return functionPlotSVG(fn,-1,9,-1,4,{gx:1,gy:1,labelX:true,labelY:true});
+  return functionPlotSVG(fn,-5,5,-5,5,{gx:1,gy:1,labelX:true,labelY:true,asymX:0,showAsymptoteEquations:true}); /* the parent graph is given data here; the question asks the translated equation */
 }
 function u2autoWin(fns,x0,x1){ /* a y-window covering every finite value of the given functions on [x0, x1], with a readable grid step */
   var lo=Infinity,hi=-Infinity,i,x,y,j;
@@ -1246,7 +1048,7 @@ function u2origFig(base,c){ /* a graph of the original function y = base(x) + c 
   var fn=function(x){return bf(x)+c;};
   var xr=(base==="sq")?[-4,4]:(base==="cu")?[-3,3]:(base==="abs")?[-6,6]:[-1,16];
   var wv=u2autoWin([fn],xr[0],xr[1]);
-  return fnPlotSVG(fn,xr[0],xr[1],wv[0],wv[1],{gx:1,gy:wv[2],labelX:true,labelY:true});
+  return functionPlotSVG(fn,xr[0],xr[1],wv[0],wv[1],{gx:1,gy:wv[2],labelX:true,labelY:true});
 }
 function u2coefBase(n,d,base){ /* coefficient n/d times a base function, as a string */
   var b=u2baseDisplay(base);
@@ -1377,22 +1179,22 @@ E("u2-inv-restrict",2,["4.8","4.1"],2,"var",varset([
     "\\(x \\geq 3\\)",
     ["\\(x \\geq 2\\)","\\(x \\leq 4\\)","No restriction is needed"],
     "The graph of \\(f\\) is a parabola with vertex \\((3, 2)\\). It fails the horizontal line test because points on the left and right of \\(x = 3\\) share the same \\(y\\)-value. Restricting the domain to one side of the vertex, such as \\(x \\geq 3\\), makes \\(f\\) one-to-one, so its inverse is a function. The restrictions \\(x \\geq 2\\) and \\(x \\leq 4\\) both keep points from both sides of the vertex, so they do not work.",
-    {v:1});q.figure=fnPlotSVG(function(x){return (x-3)*(x-3)+2;},-1,7,undefined,undefined,{gx:1,gy:2,labelX:true,labelY:true,points:[[3,2]]});return q;},
+    {v:1});q.figure=functionPlotSVG(function(x){return (x-3)*(x-3)+2;},-1,7,undefined,undefined,{gx:1,gy:2,labelX:true,labelY:true,points:[[3,2]]});return q;},
   function(){var q=mcq("The function \\(f(x) = x^2 - 4x + 1\\) has an inverse that is not a function. Which restriction on the domain of \\(f\\) makes its inverse a function?",
     "\\(x \\leq 2\\)",
     ["\\(x \\geq -3\\)","\\(x \\leq 3\\)","No restriction is needed"],
     "Complete the square to locate the vertex: \\[ \\begin{aligned} f(x) &= x^2 - 4x + 1 \\\\ &= (x - 2)^2 - 3 \\end{aligned} \\] The vertex is \\((2, -3)\\), so \\(f\\) is one-to-one on either side of \\(x = 2\\). Restricting the domain to \\(x \\leq 2\\) keeps only the left branch, and the inverse is then a function. The value \\(-3\\) is the minimum value of \\(f\\), not the \\(x\\)-coordinate of the vertex.",
-    {v:2});q.figure=fnPlotSVG(function(x){return x*x-4*x+1;},-2,6,undefined,undefined,{gx:1,gy:2,labelX:true,labelY:true,points:[[2,-3]]});return q;},
+    {v:2});q.figure=functionPlotSVG(function(x){return x*x-4*x+1;},-2,6,undefined,undefined,{gx:1,gy:2,labelX:true,labelY:true,points:[[2,-3]]});return q;},
   function(){var q=mcq("The function \\(f(x) = |x + 1| - 4\\) has an inverse that is not a function. Which restriction on the domain of \\(f\\) makes its inverse a function?",
     "\\(x \\geq -1\\)",
     ["\\(x \\geq -4\\)","\\(x \\leq 0\\)","No restriction is needed"],
     "The graph of \\(f\\) is a V with its vertex at \\((-1, -4)\\). Inputs on opposite sides of \\(x = -1\\) can give the same output, so the inverse is not a function. Keeping only one side of the V, such as \\(x \\geq -1\\), makes \\(f\\) one-to-one. The restrictions \\(x \\geq -4\\) and \\(x \\leq 0\\) both include inputs from both sides of the vertex.",
-    {v:3});q.figure=fnPlotSVG(function(x){return Math.abs(x+1)-4;},-7,5,undefined,undefined,{gx:1,gy:1,labelX:true,labelY:true,points:[[-1,-4]]});return q;},
+    {v:3});q.figure=functionPlotSVG(function(x){return Math.abs(x+1)-4;},-7,5,undefined,undefined,{gx:1,gy:1,labelX:true,labelY:true,points:[[-1,-4]]});return q;},
   function(){var q=mcq("The function \\(f(x) = (x + 2)^2 - 5\\) has an inverse that is not a function. Which restriction on the domain of \\(f\\) makes its inverse a function?",
     "\\(x \\leq -2\\)",
     ["\\(x \\geq -5\\)","\\(x \\leq -1\\)","No restriction is needed"],
     "The graph of \\(f\\) is a parabola with vertex \\((-2, -5)\\). On the domain \\(x \\leq -2\\) the function decreases steadily, so it is one-to-one and its inverse is a function. The restrictions \\(x \\geq -5\\) and \\(x \\leq -1\\) both keep inputs from both sides of the vertex, and \\(-5\\) is the minimum value of \\(f\\), not the vertex \\(x\\)-coordinate.",
-    {v:4});q.figure=fnPlotSVG(function(x){return (x+2)*(x+2)-5;},-7,3,undefined,undefined,{gx:1,gy:2,labelX:true,labelY:true,points:[[-2,-5]]});return q;}
+    {v:4});q.figure=functionPlotSVG(function(x){return (x+2)*(x+2)-5;},-7,3,undefined,undefined,{gx:1,gy:2,labelX:true,labelY:true,points:[[-2,-5]]});return q;}
 ]));
 
 /* ---------- translations: 4.13 to 4.17 ---------- */
@@ -1670,7 +1472,7 @@ E("u2-refl-point",2,["4.40","4.45"],1,"gen",function(){
     correct,dis,
     "Use the coordinate rule: "+rule+". Applying it to \\("+u2pt(x,y)+"\\) gives "+correct+" .",
     {x:x,y:y,axis:axis});
-  q.figure=fnPlotSVG(null,-10,10,-10,10,{gx:2,gy:2,labelX:true,labelY:true,points:[[x,y]]});
+  q.figure=functionPlotSVG(null,-10,10,-10,10,{gx:2,gy:2,labelX:true,labelY:true,points:[[x,y]]});
   return q;
 });
 // LEVELBASIS: u2-refl-equation=one cued step
@@ -1711,7 +1513,7 @@ E("u2-refl-equation",2,["4.41","4.42","4.43","4.44"],1,"gen",function(){
     {t:t,axis:axis});
   var txr=(t===1)?[-3,3]:(t===2)?[-6,6]:[h-7,h+7];
   var tw=u2autoWin([fn],txr[0],txr[1]);
-  q.figure=fnPlotSVG(fn,txr[0],txr[1],tw[0],tw[1],{gx:1,gy:tw[2],labelX:true,labelY:true});
+  q.figure=functionPlotSVG(fn,txr[0],txr[1],tw[0],tw[1],{gx:1,gy:tw[2],labelX:true,labelY:true});
   return q;
 });
 // LEVEL AUDIT 2026-11-30: retagged 3 to 2 (as delivered the variants recognize or apply in one step the reflection generalization that 4.47 names; no variant clears a boundary test). See Level-3-Review-Math-3200-2026-11-30.md.
@@ -1779,7 +1581,7 @@ E("u2-reflection-equation-cr",2,["4.43","4.44"],2,"var",varset([
       {a:a,b:b,c:c,axis:"y"});
     var fn=function(x){return a*x*x+b*x+c;};
     var wv=u2autoWin([fn],-6,6);
-    q.figure=fnPlotSVG(fn,-6,6,wv[0],wv[1],{gx:1,gy:wv[2],labelX:true,labelY:true});
+    q.figure=functionPlotSVG(fn,-6,6,wv[0],wv[1],{gx:1,gy:wv[2],labelX:true,labelY:true});
     return q;
   },
   function(){
@@ -1793,7 +1595,7 @@ E("u2-reflection-equation-cr",2,["4.43","4.44"],2,"var",varset([
       {a:a,b:b,c:c,axis:"x"});
     var fn=function(x){return a*x*x+b*x+c;};
     var wv=u2autoWin([fn],-6,6);
-    q.figure=fnPlotSVG(fn,-6,6,wv[0],wv[1],{gx:1,gy:wv[2],labelX:true,labelY:true});
+    q.figure=functionPlotSVG(fn,-6,6,wv[0],wv[1],{gx:1,gy:wv[2],labelX:true,labelY:true});
     return q;
   }
 ]));
@@ -1820,7 +1622,7 @@ E("u2-inv-line",2,["4.3"],2,"gen",function(){
     opts[0],[opts[1],opts[2],opts[3]],
     "The line \\(y = x\\) is the mirror line between a relation and its inverse: reflecting a point in the line \\(y = x\\) swaps its coordinates. Here "+pts.map(function(p){return "\\("+u2pt(p[0],p[1])+"\\) maps to \\("+u2pt(p[1],p[0])+"\\)";}).join(", ")+". So the inverse relation contains the points <b>"+opts[0]+"</b>.",
     {pts:pts});
-  q.figure=fnPlotSVG(null,-7,7,-7,7,{gx:1,gy:1,labelX:true,labelY:true,extraFns:[{fn:function(x){return x;},color:FIG_ALT}],points:pts});
+  q.figure=functionPlotSVG(null,-7,7,-7,7,{gx:1,gy:1,labelX:true,labelY:true,extraFns:[{fn:function(x){return x;},color:FIG_ALT}],points:pts});
   return q;
 });
 // LEVELBASIS: u2-inv-verify=taught procedure, multi-step
@@ -1871,7 +1673,7 @@ E("u2-inv-quad",2,["4.5"],2,"gen",function(){
     correct,dis,
     "Swap \\(x\\) and \\(y\\), then solve for \\(y\\): \\[ \\begin{aligned} x &= ("+u2xarg(h).replace("x","y")+")^2"+u2pm0(k)+" \\\\ x"+u2pm0(-k)+" &= ("+u2xarg(h).replace("x","y")+")^2 \\\\ \\pm\\sqrt{x"+u2pm0(-k)+"} &= "+u2xarg(h).replace("x","y")+" \\\\ y &= "+h+" \\pm "+rad+" \\end{aligned} \\] Both signs are needed: \\(f\\) is not one-to-one, so its inverse is a relation, not a function. The equation of the inverse relation is <b>"+correct+"</b>.",
     {h:h,k:k});
-  q.figure=fnPlotSVG(function(x){return (x-h)*(x-h)+k;},h-4,h+4,undefined,undefined,{gx:1,gy:2,labelX:true,labelY:true,points:[[h,k]]});
+  q.figure=functionPlotSVG(function(x){return (x-h)*(x-h)+k;},h-4,h+4,undefined,undefined,{gx:1,gy:2,labelX:true,labelY:true,points:[[h,k]]});
   return q;
 });
 // LEVELBASIS: u2-inv-domran-steps=taught procedure, multi-step
@@ -1913,7 +1715,7 @@ E("u2-inv-restrict-gen",2,["4.8"],2,"gen",function(){
     "The graph of \\(f\\) has its vertex at \\(("+h+", "+k+")\\). It fails the horizontal line test because points on the left and right of \\(x = "+h+"\\) share the same \\(y\\)-value. Restricting the domain to one side of the vertex, such as <b>"+correct+"</b>, makes \\(f\\) one-to-one, so its inverse is a function. The restriction \\(x \\geq "+k+"\\) is built from the minimum value "+k+", not the vertex \\(x\\)-coordinate, and it keeps points from both sides of the vertex.",
     {shape:shape===0?"quad":"abs",h:h,k:k,side:side});
   var wv=u2autoWin([fn],h-5,h+5);
-  q.figure=fnPlotSVG(fn,h-5,h+5,wv[0],wv[1],{gx:1,gy:wv[2],labelX:true,labelY:true,points:[[h,k]]});
+  q.figure=functionPlotSVG(fn,h-5,h+5,wv[0],wv[1],{gx:1,gy:wv[2],labelX:true,labelY:true,points:[[h,k]]});
   return q;
 });
 // LEVELBASIS: u2-trans-rule=taught procedure, multi-step
@@ -1977,7 +1779,7 @@ E("u2-trans-sketch-point",2,["4.15","4.16"],2,"gen",function(){
     "Point \\(A\\) is \\("+u2pt(vx,vy)+"\\) on the diagram. For the combined form \\(y - k = f(x - h)\\), every point \\((x, y)\\) maps to \\((x + h, y + k)\\): the \\(h\\) inside the function shifts each point horizontally by \\(h\\), and the \\(k\\) outside shifts it vertically by \\(k\\). Applying the mapping to \\(A\\) gives <b>"+correct+"</b>.",
     {shape:shape===0?"sq":"abs",vx:vx,vy:vy,h:h,k:k});
   var wv=u2autoWin([fn],vx-4,vx+4);
-  q.figure=fnPlotSVG(fn,vx-4,vx+4,wv[0],wv[1],{gx:1,gy:wv[2],labelX:true,labelY:true,points:[[vx,vy]],pointLabels:["A"]});
+  q.figure=functionPlotSVG(fn,vx-4,vx+4,wv[0],wv[1],{gx:1,gy:wv[2],labelX:true,labelY:true,points:[[vx,vy]],pointLabels:["A"]});
   return q;
 });
 // LEVELBASIS: u2-stretch-rule=taught procedure, multi-step
@@ -2050,7 +1852,7 @@ E("u2-stretch-find-ab",2,["4.20"],2,"gen",function(){
     "Under \\(y = a f(bx)\\), the \\(y\\)-coordinate of each point is multiplied by \\(a\\) and the \\(x\\)-coordinate is divided by \\(b\\). From the \\(y\\)-coordinates, \\(a \\times "+y0+" = "+y1+"\\), so \\(a = "+y1+" \\div "+y0+" = "+fracS(A[0],A[1])+"\\). From the \\(x\\)-coordinates, \\("+x0+" \\div b = "+x1+"\\), so \\(b = "+x0+" \\div "+x1+" = "+fracS(B[0],B[1])+"\\). The values are <b>"+correct+"</b>.",
     {A:A,B:B,x0:x0,y0:y0,x1:x1,y1:y1});
   var lo=Math.min(x0,x1,0)-2,hi=Math.max(x0,x1,0)+2,loy=Math.min(y0,y1,0)-2,hiy=Math.max(y0,y1,0)+2;
-  q.figure=fnPlotSVG(null,lo,hi,loy,hiy,{gx:2,gy:2,labelX:true,labelY:true,points:[[x0,y0],[x1,y1]],pointLabels:["P","P'"]});
+  q.figure=functionPlotSVG(null,lo,hi,loy,hiy,{gx:2,gy:2,labelX:true,labelY:true,points:[[x0,y0],[x1,y1]],pointLabels:["P","P'"]});
   return q;
 });
 // LEVELBASIS: u2-stretch-graph-eq=taught procedure, multi-step
@@ -2068,7 +1870,7 @@ E("u2-stretch-graph-eq",2,["4.22"],2,"gen",function(){
       correct,dis,
       "A vertical stretch of \\(y = x^2\\) has the form \\(g(x) = a x^2\\). Substitute the marked point \\((2, "+M+")\\) into the form: \\("+M+" = a(2)^2 = "+(4)+"a\\), so \\(a = "+M+" \\div 4 = "+a+"\\). The equation is <b>"+correct+"</b>. The value "+M+" itself is the point's \\(y\\)-coordinate, not the stretch factor.",
       {shape:"v",a:a});
-    qv.figure=fnPlotSVG(function(x){return a*x*x;},-3,3,undefined,undefined,{gx:1,gy:2,labelX:true,labelY:true,points:[[2,M]]});
+    qv.figure=functionPlotSVG(function(x){return a*x*x;},-3,3,undefined,undefined,{gx:1,gy:2,labelX:true,labelY:true,points:[[2,M]]});
     return qv;
   }
   var s=pick([2,3]);
@@ -2083,7 +1885,7 @@ E("u2-stretch-graph-eq",2,["4.22"],2,"gen",function(){
     correct2,dis2,
     "A horizontal stretch of \\(y = \\sqrt{x}\\) by a factor of \\(s\\) has the form \\(g(x) = \\sqrt{\\frac{x}{s}}\\). Substitute the marked point \\(("+P+", 2)\\) into the form: \\(2 = \\sqrt{\\frac{"+P+"}{s}}\\), so \\(4 = \\frac{"+P+"}{s}\\) and \\(s = "+P+" \\div 4 = "+s+"\\). The equation is <b>"+correct2+"</b>.",
     {shape:"h",s:s});
-  qh.figure=fnPlotSVG(function(x){return Math.sqrt(x/s);},0,P+4,undefined,undefined,{gx:2,gy:1,labelX:true,labelY:true,points:[[P,2]]});
+  qh.figure=functionPlotSVG(function(x){return Math.sqrt(x/s);},0,P+4,undefined,undefined,{gx:2,gy:1,labelX:true,labelY:true,points:[[P,2]]});
   return qh;
 });
 // LEVELBASIS: u2-refl-coord-rule=taught procedure, multi-step
@@ -2126,7 +1928,7 @@ E("u2-refl-graph-points",2,["4.41","4.42"],2,"gen",function(){
     "A reflection in the "+axisName+" sends each point "+(axis==="x"?"\\((x, y)\\) to \\((x, -y)\\)":"\\((x, y)\\) to \\((-x, y)\\)")+", which is the rule behind the equation of the image, "+(axis==="x"?"\\(y = -f(x)\\)":"\\(y = f(-x)\\)")+". Applying the rule to the marked points "+pts.map(function(p){return "\\("+u2pt(p[0],p[1])+"\\)";}).join(", ")+" gives the image points <b>"+opts[0]+"</b>.",
     {axis:axis,pts:pts});
   var wv=u2autoWin([fn],vx-4,vx+4);
-  q.figure=fnPlotSVG(fn,vx-4,vx+4,wv[0],wv[1],{gx:1,gy:wv[2],labelX:true,labelY:true,points:pts});
+  q.figure=functionPlotSVG(fn,vx-4,vx+4,wv[0],wv[1],{gx:1,gy:wv[2],labelX:true,labelY:true,points:pts});
   return q;
 });
 // LEVELBASIS: u2-refl-yx-coord=taught procedure, multi-step
@@ -2143,7 +1945,7 @@ E("u2-refl-yx-coord",2,["4.45"],2,"gen",function(){
     correct,dis,
     "Compare the two points in the diagram: \\(P"+u2pt(x,y)+"\\) maps to \\(P'"+u2pt(y,x)+"\\). Neither coordinate simply changes sign; the two coordinates trade places. The same trade happens for every point, so the reflection in the line \\(y = x\\) is described by the mapping <b>"+correct+"</b>.",
     {x:x,y:y});
-  q.figure=fnPlotSVG(null,-7,7,-7,7,{gx:1,gy:1,labelX:true,labelY:true,extraFns:[{fn:function(t){return t;},color:FIG_ALT}],points:[[x,y],[y,x]]});
+  q.figure=functionPlotSVG(null,-7,7,-7,7,{gx:1,gy:1,labelX:true,labelY:true,extraFns:[{fn:function(t){return t;},color:FIG_ALT}],points:[[x,y],[y,x]]});
   return q;
 });
 // LEVELBASIS: u2-refl-yx-graph=taught procedure, multi-step
@@ -2164,7 +1966,7 @@ E("u2-refl-yx-graph",2,["4.46","4.47"],2,"gen",function(){
     opts[0],[opts[1],opts[2],opts[3]],
     "Reflecting in the line \\(y = x\\) swaps the coordinates of every point: \\((x, y)\\) maps to \\((y, x)\\). Applying the rule to the marked points "+pts.map(function(p){return "\\("+u2pt(p[0],p[1])+"\\)";}).join(", ")+" gives the image points <b>"+opts[0]+"</b>, and the image graph is the reflection of the graph of \\(f\\) in the line \\(y = x\\).",
     {m:combo[0],b0:combo[1],pts:pts});
-  q.figure=fnPlotSVG(fn,-7,7,-7,7,{gx:1,gy:1,labelX:true,labelY:true,extraFns:[{fn:function(t){return t;},color:FIG_SHADE}],points:pts});
+  q.figure=functionPlotSVG(fn,-7,7,-7,7,{gx:1,gy:1,labelX:true,labelY:true,extraFns:[{fn:function(t){return t;},color:FIG_SHADE}],points:pts});
   return q;
 });
 
@@ -2217,7 +2019,7 @@ function u3figT(a,b,h,k){ /* graph of y = a sqrt(b(x - h)) + k with its starting
   var fn=function(x){return a*Math.sqrt(b*(x-h))+k;};
   var x1=h+14/b, yEnd=a*Math.sqrt(14)+k;
   var y0=Math.floor(Math.min(0,k,yEnd)-1.5), y1=Math.ceil(Math.max(0,k,yEnd)+1.5);
-  return fnPlotSVG(fn,h-1,x1,y0,y1,{gx:1,gy:(y1-y0>12?2:1),labelX:true,labelY:true,points:[[h,k]]});
+  return functionPlotSVG(fn,h-1,x1,y0,y1,{gx:1,gy:(y1-y0>12?2:1),labelX:true,labelY:true,points:[[h,k]]});
 }
 function u3figCompare(r,h,n,lo,hi){ /* the parabola f and g = sqrt(f) side by side (Tranche 4) */
   var f=function(x){return (x-h)*(x-h)-n;};
@@ -2381,7 +2183,7 @@ E("u3-intercept-solution",3,["4.25"],2,"gen",function(){
     "At an x-intercept, \\(y = 0\\), so the intercept is the value of \\(x\\) that makes \\("+rad+" - "+b+" = 0\\): \\[ \\begin{aligned} "+rad+" &= "+b+" \\\\ "+u3inside(inn)+" &= "+(b*b)+" \\\\ x &= "+sol+" \\end{aligned} \\] The solution is <b>\\(x = "+sol+"\\)</b>. In general, the roots of a radical equation are exactly the x-intercepts of the corresponding radical function.",
     {a:a,b:b,form:form});
   var fn=function(x){return Math.sqrt(x+inn)-b;};
-  q.figure=fnPlotSVG(fn,-inn-1,sol+6,-(b+2),Math.ceil(Math.sqrt(b*b+6)-b)+1,{gx:1,gy:1,labelX:true,labelY:true,points:[[sol,0]]});
+  q.figure=functionPlotSVG(fn,-inn-1,sol+6,-(b+2),Math.ceil(Math.sqrt(b*b+6)-b)+1,{gx:1,gy:1,labelX:true,labelY:true,points:[[sol,0]]});
   return q;
 });
 
@@ -2439,7 +2241,7 @@ E("u3-intercept-statement",3,["4.25"],1,"gen",function(){
     "At an x-intercept, the y-value is \\(0\\): \\[ \\begin{aligned} 0 &= "+rad+" - "+b+" \\\\ "+rad+" &= "+b+" \\end{aligned} \\] So the intercept \\(x = "+tv+"\\) is a root of the equation \\("+rad+" = "+b+"\\). This is the general relationship: the roots of a radical equation are the x-intercepts of the corresponding radical function.",
     {a:a,b:b,form:form});
   var fn2=function(x){return Math.sqrt(x+inn)-b;};
-  q.figure=fnPlotSVG(fn2,-inn-1,tv+6,-(b+2),Math.ceil(Math.sqrt(b*b+6)-b)+1,{gx:1,gy:1,labelX:true,labelY:true,points:[[tv,0]]});
+  q.figure=functionPlotSVG(fn2,-inn-1,tv+6,-(b+2),Math.ceil(Math.sqrt(b*b+6)-b)+1,{gx:1,gy:1,labelX:true,labelY:true,points:[[tv,0]]});
   return q;
 });
 
@@ -2460,7 +2262,7 @@ E("u3-domain-from-quadratic-cr",3,["4.9"],2,"gen",function(){
     {p:p,q:q});
   var fn3=function(x){return (x-p)*(x-q);};
   var vy=fn3((p+q)/2), fy=Math.max(fn3(p-2),fn3(q+2));
-  qq.figure=fnPlotSVG(fn3,p-2,q+2,Math.floor(vy)-2,Math.ceil(fy)+2,{gx:1,gy:(fy-vy>24?2:1),labelX:true,labelY:true,points:[[p,0],[q,0]]});
+  qq.figure=functionPlotSVG(fn3,p-2,q+2,Math.floor(vy)-2,Math.ceil(fy)+2,{gx:1,gy:(fy-vy>24?2:1),labelX:true,labelY:true,points:[[p,0],[q,0]]});
   return qq;
 });
 // LEVEL AUDIT 2026-11-30: re-judged as delivered; holds at Level 3 (path test: the domain endpoints must be recognized as the zeros of f and f rebuilt before any evaluation; 4.12 names sketching and explaining strategies, not this construction). See Level-3-Review-Math-3200-2026-11-30.md.
@@ -4032,26 +3834,6 @@ function u5Fn(a,trig,b,h,k){
   return function(x){var ang=b*(x-h)*Math.PI/180;
     return a*(trig==="sin"?Math.sin(ang):(trig==="cos"?Math.cos(ang):Math.tan(ang)))+k;};
 }
-function u5Plot(fn,x0,x1,y0,y1,o){
-  o=o||{};var W=440,H=250,pad=26;
-  var X=function(x){return pad+(x-x0)/(x1-x0)*(W-2*pad);};
-  var Y=function(y){return H-pad-(y-y0)/(y1-y0)*(H-2*pad);};
-  var out='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:440px;background:#fff;border:1px solid #d8d2c4;border-radius:6px" xmlns="http://www.w3.org/2000/svg">';
-  var gsx=o.gx||1,gsy=o.gy||1,gx,gy;
-  for(gx=Math.ceil(x0/gsx)*gsx;gx<=x1;gx+=gsx){out+='<line x1="'+fmt(X(gx),1)+'" y1="'+pad+'" x2="'+fmt(X(gx),1)+'" y2="'+(H-pad)+'" stroke="#eae5d6" stroke-width="1"/>';
-    if(o.labelX)out+='<text x="'+fmt(X(gx),1)+'" y="'+(H-6)+'" font-size="9" fill="#5a5344" text-anchor="middle">'+fmt(gx)+'</text>';}
-  for(gy=Math.ceil(y0/gsy)*gsy;gy<=y1;gy+=gsy){out+='<line x1="'+pad+'" y1="'+fmt(Y(gy),1)+'" x2="'+(W-pad)+'" y2="'+fmt(Y(gy),1)+'" stroke="#eae5d6" stroke-width="1"/>';
-    if(o.labelY&&gy!==0)out+='<text x="'+(pad-4)+'" y="'+fmt(Y(gy)+3,1)+'" font-size="9" fill="#5a5344" text-anchor="end">'+fmt(gy)+'</text>';}
-  if(y0<0&&y1>0)out+='<line x1="'+pad+'" y1="'+fmt(Y(0),1)+'" x2="'+(W-pad)+'" y2="'+fmt(Y(0),1)+'" stroke="#17352a" stroke-width="1.3"/>';
-  if(x0<0&&x1>0)out+='<line x1="'+fmt(X(0),1)+'" y1="'+pad+'" x2="'+fmt(X(0),1)+'" y2="'+(H-pad)+'" stroke="#17352a" stroke-width="1.3"/>';
-  out+='<text x="'+(W-pad-2)+'" y="'+fmt(Y(0)-6,1)+'" font-size="12" fill="#17352a" text-anchor="end">'+(o.xLab||"x")+'</text>';
-  out+='<text x="'+fmt(X(0)+6,1)+'" y="'+(pad-8)+'" font-size="12" fill="#17352a">'+(o.yLab||"y")+'</text>';
-  if(fn){
-    out+=clipCurveSVG(fn,X,Y,x0,x1,y0,y1);
-  }
-  (o.points||[]).forEach(function(p){out+='<circle cx="'+fmt(X(p[0]),1)+'" cy="'+fmt(Y(p[1]),1)+'" r="3.6" fill="#b3541e"/>';});
-  return out+'</svg>';
-}
 function u5Dis3(correct,pool){
   var seen={},out=[];seen[String(correct)]=1;
   for(var i=0;i<pool.length&&out.length<3;i++){var v=String(pool[i]);
@@ -4076,13 +3858,13 @@ E("u5-base-graph",5,["7.20","7.21"],1,"var",varset([
     var q=mcq("What is the <b>period</b> of the function shown?",
       "360°",["180°","720°","90°"],
       "One complete cycle of the sine wave spans from \\(0^\\circ\\) to \\(360^\\circ\\) before the pattern repeats, so the period is <b>360°</b>.",{});
-    q.figure=u5Plot(u5Fn(1,"sin",1,0,0),0,720,-1.6,1.6,{gx:90,gy:1,labelX:true,labelY:true});
+    q.figure=functionPlotSVG(u5Fn(1,"sin",1,0,0),0,720,-1.6,1.6,{gx:90,gy:1,labelX:true,labelY:true});
     return q;},
   function(){
     var q=mcq("What is the <b>amplitude</b> of the function shown?",
       "1",["0","2","360"],
       "The cosine graph peaks at \\(y = 1\\) and bottoms out at \\(y = -1\\), oscillating about the midline \\(y = 0\\). The amplitude is the distance from the midline to a peak, which is <b>1</b>.",{});
-    q.figure=u5Plot(u5Fn(1,"cos",1,0,0),0,720,-1.6,1.6,{gx:90,gy:1,labelX:true,labelY:true});
+    q.figure=functionPlotSVG(u5Fn(1,"cos",1,0,0),0,720,-1.6,1.6,{gx:90,gy:1,labelX:true,labelY:true});
     return q;},
   function(){
     var q=mcq("What is the <b>range</b> of the function shown?",
@@ -4091,19 +3873,19 @@ E("u5-base-graph",5,["7.20","7.21"],1,"var",varset([
        "\\(\\{y \\mid -1 \\le y \\le 0, \\ y \\in \\mathbb{R}\\}\\)",
        "\\(\\{y \\mid y \\ge -1, \\ y \\in \\mathbb{R}\\}\\)"],
       "The sine graph reaches a lowest value of \\(y = -1\\) and a highest value of \\(y = 1\\), and takes every value in between. The range is <b>\\(-1 \\le y \\le 1\\)</b>.",{});
-    q.figure=u5Plot(u5Fn(1,"sin",1,0,0),0,720,-1.6,1.6,{gx:90,gy:1,labelX:true,labelY:true});
+    q.figure=functionPlotSVG(u5Fn(1,"sin",1,0,0),0,720,-1.6,1.6,{gx:90,gy:1,labelX:true,labelY:true});
     return q;},
   function(){
     var q=mcq("How many <b>zeros</b> does the function shown have on \\(0^\\circ \\le x < 720^\\circ\\)?",
       "4",["2","3","6"],
       "The cosine graph crosses the x-axis at \\(x = 90^\\circ, 270^\\circ, 450^\\circ\\) and \\(630^\\circ\\), which is <b>4</b> zeros on the interval.",{});
-    q.figure=u5Plot(u5Fn(1,"cos",1,0,0),0,720,-1.6,1.6,{gx:90,gy:1,labelX:true,labelY:true});
+    q.figure=functionPlotSVG(u5Fn(1,"cos",1,0,0),0,720,-1.6,1.6,{gx:90,gy:1,labelX:true,labelY:true});
     return q;},
   function(){
     var q=mcq("At which value of \\(x\\) in \\([0^\\circ, 360^\\circ)\\) does the function shown first reach its <b>minimum</b> value?",
       "180°",["90°","270°","360°"],
       "The cosine graph starts at its maximum when \\(x = 0^\\circ\\) and falls to its minimum halfway through the cycle, at \\(x = 180^\\circ\\).",{});
-    q.figure=u5Plot(u5Fn(1,"cos",1,0,0),0,720,-1.6,1.6,{gx:90,gy:1,labelX:true,labelY:true});
+    q.figure=functionPlotSVG(u5Fn(1,"cos",1,0,0),0,720,-1.6,1.6,{gx:90,gy:1,labelX:true,labelY:true});
     return q;}
 ]));
 // LEVELBASIS: u5-amplitude-a=direct recall
@@ -4220,7 +4002,7 @@ E("u5-characteristics",5,["7.27"],1,"gen",function(){
     sol=(h===0?"The argument is \\(" + "\\" + trig + " " + (b===1?"":b) + "x\\) with nothing subtracted from \\(x\\), so there is <b>no horizontal shift</b>.":"The shift is read from \\((x - ("+h+"^\\circ))\\): the graph is shifted <b>"+Math.abs(h)+"° to the "+(h>0?"right":"left")+"</b> from the base graph.");
   }
   var q=mcq(prompt,corr,dis,sol,{trig:trig,a:a,b:b,h:h,k:k,ask:ask});
-  q.figure=u5Plot(fn,0,540,Math.min(k-a-1,-2),Math.max(k+a+1,2),{gx:90,gy:1,labelX:true,labelY:true});
+  q.figure=functionPlotSVG(fn,0,540,Math.min(k-a-1,-2),Math.max(k+a+1,2),{gx:90,gy:1,labelX:true,labelY:true});
   return q;
 });
 // LEVELBASIS: u5-eq-from-graph=taught procedure, multi-step
@@ -4237,7 +4019,7 @@ E("u5-eq-from-graph",5,["7.28"],2,"gen",function(){
     corr,dis,
     "The graph oscillates between \\(y = "+(k+a)+"\\) and \\(y = "+(k-a)+"\\), so the midline is \\(y = "+k+"\\) and the amplitude is "+a+". It completes a cycle every "+(360/b)+"°, so \\(b = "+b+"\\), and its shape at \\(x = 0\\) is the "+(trig==="sin"?"sine":"cosine")+" shape. The function is <b>"+corr+"</b>.",
     {trig:trig,a:a,b:b,k:k});
-  q.figure=u5Plot(u5Fn(a,trig,b,0,k),0,720,Math.min(k-a-1,-2),Math.max(k+a+1,2),{gx:90,gy:1,labelX:true,labelY:true});
+  q.figure=functionPlotSVG(u5Fn(a,trig,b,0,k),0,720,Math.min(k-a-1,-2),Math.max(k+a+1,2),{gx:90,gy:1,labelX:true,labelY:true});
   return q;
 });
 // LEVELBASIS: u5-key-points=one cued step
@@ -4577,7 +4359,7 @@ E("u5-graph-problem",5,["7.29"],2,"gen",function(){
     else if(form===-1)fn=function(x){return D-A*Math.cos(b*x*Math.PI/180);};
     else fn=function(x){return D+A*Math.sin(b*x*Math.PI/180);};
   }
-  var fig=u5Plot(fn,0,24,0,D+A+2,{gx:2,gy:1,labelX:true,labelY:true,xLab:xLab,yLab:""});
+  var fig=functionPlotSVG(fn,0,24,0,D+A+2,{gx:2,gy:1,labelX:true,labelY:true,xLab:xLab,yLab:""});
   var stem="The graph shows the "+thing+" over 24 "+(scen==="wheel"?"minutes":"hours")+". ";
   var q;
   if(ask==="aboveMid"){
@@ -4610,14 +4392,14 @@ E("u5-tan-graph",5,["7.32"],1,"var",varset([
       "\\(y = \\tan x\\)",
       ["\\(y = \\sin x\\)","\\(y = \\cos x\\)","\\(y = -\\tan x\\)"],
       "The graph has vertical asymptotes and climbs steeply through the origin, repeating every \\(180^\\circ\\): that is the tangent graph, not a wave trapped between -1 and 1. The branches rise left to right, so the sign is positive. The function is <b>\\(y = \\tan x\\)</b>.",{});
-    q.figure=u5Plot(u5Fn(1,"tan",1,0,0),-360,360,-4,4,{gx:90,gy:1,labelX:true,labelY:true});
+    q.figure=functionPlotSVG(u5Fn(1,"tan",1,0,0),-360,360,-4,4,{gx:90,gy:1,labelX:true,labelY:true});
     return q;},
   function(){
     var q=mcq("Which function is shown in the graph?",
       "\\(y = -\\tan x\\)",
       ["\\(y = \\tan x\\)","\\(y = \\sin x\\)","\\(y = \\cos x\\)"],
       "The graph has the tangent shape (vertical asymptotes, period \\(180^\\circ\\)), but each branch <b>falls</b> left to right, passing downward through the origin. That reflection in the x-axis gives <b>\\(y = -\\tan x\\)</b>.",{});
-    q.figure=u5Plot(u5Fn(-1,"tan",1,0,0),-360,360,-4,4,{gx:90,gy:1,labelX:true,labelY:true});
+    q.figure=functionPlotSVG(u5Fn(-1,"tan",1,0,0),-360,360,-4,4,{gx:90,gy:1,labelX:true,labelY:true});
     return q;},
   function(){
     return mcq("Which statement about the graph of \\(y = \\tan x\\) is <b>true</b>?",
@@ -4630,7 +4412,7 @@ E("u5-tan-graph",5,["7.32"],1,"var",varset([
     var q=mcq("The graph of \\(y = \\tan x\\) is shown. How many <b>vertical asymptotes</b> appear on the interval shown?",
       "3",["2","4","5"],
       "On \\([0^\\circ, 540^\\circ)\\) the tangent graph breaks at \\(x = 90^\\circ, 270^\\circ\\) and \\(450^\\circ\\), where the function is undefined. That is <b>3</b> vertical asymptotes.",{});
-    q.figure=u5Plot(u5Fn(1,"tan",1,0,0),0,540,-4,4,{gx:90,gy:1,labelX:true,labelY:true});
+    q.figure=functionPlotSVG(u5Fn(1,"tan",1,0,0),0,540,-4,4,{gx:90,gy:1,labelX:true,labelY:true});
     return q;}
 ]));
 
@@ -5460,8 +5242,8 @@ E("u6-graphical-validity", 6, ["7.40"], 1, "gen", function () {
       : "An identity needs agreement at every permissible value. Agreement at isolated points (or nowhere) makes the relation an equation at best. The conclusion is: <b>" + key + "</b>.",
     { cat: T.cat, rel: rel, rad: rad });
   var pr=u6PairFns(T.rel, T.coef?Number(rel.charAt(0)):1);
-  if(rad){ q.figure=fnPlotSVG(function(x){return pr[0](x);},0,2*Math.PI,-3,3,{gx:Math.PI/2,gy:1,labelX:true,labelY:true,xLabels:[[0,"0"],[Math.PI/2,"\u03c0/2"],[Math.PI,"\u03c0"],[3*Math.PI/2,"3\u03c0/2"],[2*Math.PI,"2\u03c0"]],extraFns:[{fn:function(x){return pr[1](x);}}]}); }
-  else { q.figure=fnPlotSVG(function(x){return pr[0](x*Math.PI/180);},0,360,-3,3,{gx:90,gy:1,labelX:true,labelY:true,extraFns:[{fn:function(x){return pr[1](x*Math.PI/180);}}]}); }
+  if(rad){ q.figure=functionPlotSVG(function(x){return pr[0](x);},0,2*Math.PI,-3,3,{gx:Math.PI/2,gy:1,labelX:true,labelY:true,xLabels:[[0,"0"],[Math.PI/2,"\u03c0/2"],[Math.PI,"\u03c0"],[3*Math.PI/2,"3\u03c0/2"],[2*Math.PI,"2\u03c0"]],extraFns:[{fn:function(x){return pr[1](x);}}]}); }
+  else { q.figure=functionPlotSVG(function(x){return pr[0](x*Math.PI/180);},0,360,-3,3,{gx:90,gy:1,labelX:true,labelY:true,extraFns:[{fn:function(x){return pr[1](x*Math.PI/180);}}]}); }
   return q;
 });
 
@@ -6613,29 +6395,6 @@ function u7ratOpts(p,q,candPairs){ /* distractor builder for a rational correct 
   if(!d){var r=u7red(p,q),fb=[[r[0]+r[1],r[1]],[r[0]-r[1],r[1]],[r[0]+2*r[1],r[1]],[r[0]-2*r[1],r[1]],[-r[0],r[1]],[r[0]+3*r[1],r[1]]];
     d=u7pick3(corr,fb.map(function(pr){return u7rat(pr[0],pr[1]);}));}
   return d.map(function(s){return "\\("+s+"\\)";});}
-function u7plot(fn,x0,x1,y0,y1,o){
-  o=o||{};var W=440,H=250,pad=26;
-  var X=function(x){return pad+(x-x0)/(x1-x0)*(W-2*pad);};
-  var Y=function(y){return H-pad-(y-y0)/(y1-y0)*(H-2*pad);};
-  var out='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:440px;background:#fff;border:1px solid #d8d2c4;border-radius:6px" xmlns="http://www.w3.org/2000/svg">';
-  var gsx=o.gx||1,gsy=o.gy||1,gx,gy;
-  for(gx=Math.ceil(x0/gsx)*gsx;gx<=x1;gx+=gsx){out+='<line x1="'+fmt(X(gx),1)+'" y1="'+pad+'" x2="'+fmt(X(gx),1)+'" y2="'+(H-pad)+'" stroke="#eae5d6" stroke-width="1"/>';
-    if(o.labelX)out+='<text x="'+fmt(X(gx),1)+'" y="'+(H-6)+'" font-size="9" fill="#5a5344" text-anchor="middle">'+fmt(gx)+'</text>';}
-  for(gy=Math.ceil(y0/gsy)*gsy;gy<=y1;gy+=gsy){out+='<line x1="'+pad+'" y1="'+fmt(Y(gy),1)+'" x2="'+(W-pad)+'" y2="'+fmt(Y(gy),1)+'" stroke="#eae5d6" stroke-width="1"/>';
-    if(o.labelY&&gy!==0)out+='<text x="'+(pad-4)+'" y="'+fmt(Y(gy)+3,1)+'" font-size="9" fill="#5a5344" text-anchor="end">'+fmt(gy)+'</text>';}
-  if(y0<0&&y1>0)out+='<line x1="'+pad+'" y1="'+fmt(Y(0),1)+'" x2="'+(W-pad)+'" y2="'+fmt(Y(0),1)+'" stroke="#17352a" stroke-width="1.3"/>';
-  if(x0<0&&x1>0)out+='<line x1="'+fmt(X(0),1)+'" y1="'+pad+'" x2="'+fmt(X(0),1)+'" y2="'+(H-pad)+'" stroke="#17352a" stroke-width="1.3"/>';
-  out+='<text x="'+(W-pad-2)+'" y="'+fmt(Y(0)-6,1)+'" font-size="12" fill="#17352a" text-anchor="end">x</text>';
-  out+='<text x="'+fmt(X(0)+6,1)+'" y="'+(pad-8)+'" font-size="12" fill="#17352a">y</text>';
-  if(o.asymY!==undefined&&o.asymY>y0&&o.asymY<y1){
-    out+='<line x1="'+pad+'" y1="'+fmt(Y(o.asymY),1)+'" x2="'+(W-pad)+'" y2="'+fmt(Y(o.asymY),1)+'" stroke="#b3541e" stroke-width="1.4" stroke-dasharray="6 4"/>';
-    out+='<text x="'+(W-pad-4)+'" y="'+fmt(Y(o.asymY)-5,1)+'" font-size="10" fill="#b3541e" text-anchor="end">y = '+fmt(o.asymY)+'</text>';}
-  if(fn){
-    out+=clipCurveSVG(fn,X,Y,x0,x1,y0,y1);
-  }
-  (o.points||[]).forEach(function(p){out+='<circle cx="'+fmt(X(p[0]),1)+'" cy="'+fmt(Y(p[1]),1)+'" r="3.6" fill="#b3541e"/>';});
-  return out+'</svg>';
-}
 function u7expStr(a,base,exp,k){ /* content of y = a * base^{exp} + k, no delimiters */
   var s=(a===1?"":(a===-1?"-":""+a))+u7baseStr(base)+"^{"+exp+"}";
   if(k>0)s+=" + "+k;else if(k<0)s+=" - "+Math.abs(k);
@@ -7010,7 +6769,7 @@ E("u7-sketch-key-points",7,["4.35"],1,"gen",function(){
   var span=Math.min(3,Math.max(1.5,Math.log(28/a)/Math.log(Math.max(cv,1/cv))));
   var fn=function(x){return a*Math.pow(cv,x);};
   var y1=Math.ceil(Math.max(fn(-span),fn(span)))+1;
-  var fig=u7plot(fn,-span,span,-2,y1,{gx:1,gy:5,labelX:true,labelY:true,points:[[0,a],[1,a*cv]]});
+  var fig=functionPlotSVG(fn,-span,span,-2,y1,{gx:1,gy:5,labelX:true,labelY:true,points:[[0,a],[1,a*cv]]});
   var eqStr="\\(y = "+(a===1?"":a)+" "+u7baseStr(c)+"^{x}\\)";
   var ask=pick(["yint","pt1","ptm1","asym"]);
   var q;
@@ -7089,7 +6848,7 @@ E("u7-transformed-graph",7,["4.36"],1,"gen",function(){
   }
   var span=Math.min(4,Math.max(1.5,Math.log(30/Math.abs(a))/Math.log(Math.max(cv,1/cv))));
   var ylo=k-6,yhi=k+Math.max(8,Math.ceil(Math.max(fn(-span),fn(span)))-k+2);
-  var fig=u7plot(fn,-span,span,ylo,yhi,{gx:1,gy:2,labelX:true,asymY:k,points:[[0,a+k]]});
+  var fig=functionPlotSVG(fn,-span,span,ylo,yhi,{gx:1,gy:2,labelX:true,asymY:k,points:[[0,a+k]]});
   if(ask==="asym"){
     var q1=mcq("The graph of "+eq+" is shown. What is the <b>horizontal asymptote</b> of the graph?",
       "\\(y = "+k+"\\)",["\\(y = "+(-k)+"\\)","\\(y = 0\\)","\\(x = "+k+"\\)"],
@@ -7120,7 +6879,7 @@ E("u7-characteristics",7,["4.48"],1,"gen",function(){
       corr,dis,
       "The base \\("+u7rat(c[0],c[1])+"\\) is "+(cv>1?"greater than \\(1\\), so the values grow as \\(x\\) increases: the graph is "+dir+".":"less than \\(1\\), so the values shrink as \\(x\\) increases: the graph is "+dir+".")+" At \\(x = 0\\) the value is \\("+a+" \\times 1 = "+a+"\\), so the y-intercept is \\("+a+"\\). The true statement is: <b>"+corr+"</b>",{ask:ask});
     var spT=Math.min(3,Math.max(1.5,Math.log(28/a)/Math.log(Math.max(cv,1/cv))));
-    q.figure=fnPlotSVG(function(x){return a*Math.pow(cv,x);},-spT,spT,undefined,undefined,{gx:1,gy:5,labelX:true,labelY:true,points:[[0,a]]});
+    q.figure=functionPlotSVG(function(x){return a*Math.pow(cv,x);},-spT,spT,undefined,undefined,{gx:1,gy:5,labelX:true,labelY:true,points:[[0,a]]});
     return q;
   }
   if(ask==="asym"){
@@ -7134,7 +6893,7 @@ E("u7-characteristics",7,["4.48"],1,"gen",function(){
     var q=mcq("Which statement best describes the <b>horizontal asymptote</b> of the graph of "+eq2+"?",
       corr2,dis2,
       "The power in "+eq2+" is always positive and can become as small as we like, so the function values approach \\("+k2+"\\) (the asymptote \\("+asy+"\\)) without ever equalling it. That is the significance of the asymptote: it is a boundary the graph approaches but never reaches, and the value \\("+k2+"\\) is excluded from the range.",{ask:ask,k:k2});
-    q.figure=fnPlotSVG(function(x){return Math.pow(c2[0]/c2[1],x)+k2;},-3,3,undefined,undefined,{gx:1,gy:1,labelX:true,labelY:true,asymY:k2});
+    q.figure=functionPlotSVG(function(x){return Math.pow(c2[0]/c2[1],x)+k2;},-3,3,undefined,undefined,{gx:1,gy:1,labelX:true,labelY:true,asymY:k2});
     return q;
   }
   if(ask==="xint"){
@@ -7154,7 +6913,7 @@ E("u7-characteristics",7,["4.48"],1,"gen",function(){
     var q=mcq("Which statement about the <b>x-intercept</b> of the graph of "+eq3+" is correct?",
       corr3,dis3,
       "The range of "+eq3+" is \\(\\{y \\mid y > "+k3+"\\}\\) because the power is positive and the graph is shifted by \\("+k3+"\\) . "+(has?"Since \\(0\\) is greater than \\("+k3+"\\), the value \\(0\\) is in the range, so the graph crosses the x-axis: it has an x-intercept. The point \\((0, "+(1+k3)+")\\) is the y-intercept, not the x-intercept.":"Since every value stays above \\("+k3+" > 0\\), the graph never reaches \\(y = 0\\), so there is no x-intercept.")+" The correct statement is: <b>"+corr3+"</b>",{ask:ask,k:k3});
-    q.figure=fnPlotSVG(function(x){return Math.pow(c3[0]/c3[1],x)+k3;},-3,3,undefined,undefined,{gx:1,gy:1,labelX:true,labelY:true});
+    q.figure=functionPlotSVG(function(x){return Math.pow(c3[0]/c3[1],x)+k3;},-3,3,undefined,undefined,{gx:1,gy:1,labelX:true,labelY:true});
     return q;
   }
   var a4=pick([1,2,3]),k4=pick([-4,-3,-2,-1,1,2,3,4]),c4=pick([[2,1],[3,1],[1,2]]);
@@ -7164,14 +6923,14 @@ E("u7-characteristics",7,["4.48"],1,"gen",function(){
       "\\(\\mathbb{R}\\)",
       ["\\(\\{x \\mid x > 0\\}\\)","\\(\\{x \\mid x \\ge 0\\}\\)","\\(\\{x \\mid x \\ne 0\\}\\)"],
       "The exponent \\(x\\) can be any real number: the power is defined for positive, negative and zero inputs alike, and the shifts do not restrict the inputs. The domain is <b>all real numbers</b>.",{ask:ask});
-    q.figure=fnPlotSVG(function(x){return a4*Math.pow(c4[0]/c4[1],x)+k4;},-3,3,undefined,undefined,{gx:1,gy:1,labelX:true,labelY:true,asymY:k4});
+    q.figure=functionPlotSVG(function(x){return a4*Math.pow(c4[0]/c4[1],x)+k4;},-3,3,undefined,undefined,{gx:1,gy:1,labelX:true,labelY:true,asymY:k4,showAsymptoteEquations:true}); /* domain ask: the equation is given data; the range ask below omits it */
     return q;
   }
   var q=mcq("What is the <b>range</b> of the function \\(y = "+u7expStr(a4,c4,"x",k4)+"\\)?",
     "\\(\\{y \\mid y > "+k4+"\\}\\)",
     ["\\(\\{y \\mid y \\ge "+k4+"\\}\\)","\\(\\{y \\mid y > 0\\}\\)","the set of all real numbers"],
     "The power is always positive, and multiplying by \\("+a4+"\\) keeps it positive, so the function values are all greater than the shift \\("+k4+"\\) and can approach it as closely as we like without reaching it. The range is <b>\\(\\{y \\mid y > "+k4+"\\}\\)</b>.",{ask:ask,k:k4});
-    q.figure=fnPlotSVG(function(x){return a4*Math.pow(c4[0]/c4[1],x)+k4;},-3,3,undefined,undefined,{gx:1,gy:1,labelX:true,labelY:true,asymY:k4});
+    q.figure=functionPlotSVG(function(x){return a4*Math.pow(c4[0]/c4[1],x)+k4;},-3,3,undefined,undefined,{gx:1,gy:1,labelX:true,labelY:true,asymY:k4});
     return q;
 });
 
@@ -7277,7 +7036,7 @@ E("u7-graph-point-value-cr",7,["4.35"],2,"gen",function(){
   var cStr=u7rat(bp[0],bp[1]);
   var span=Math.max(2.5,t+0.6);
   var y1=Math.ceil(Math.max(V,Math.pow(cv,span))*1.2)+1;
-  var fig=u7plot(function(x){return Math.pow(cv,x);},-2.5,span,-2,y1,{gx:1,gy:(y1>60?25:5),labelX:true,labelY:true,points:[[t,V]]});
+  var fig=functionPlotSVG(function(x){return Math.pow(cv,x);},-2.5,span,-2,y1,{gx:1,gy:(y1>60?25:5),labelX:true,labelY:true,points:[[t,V]]});
   var q=numq("The graph of \\(y = c^{x}\\) is shown, and it passes through the marked point \\("+t+", "+vStr+"\\). Determine the value of the function when \\(x = "+s+"\\).",
     ans,Math.max(0.01,Math.abs(ans)*0.002),
     "The marked point lies on the graph, so \\("+vStr+" = c^{"+t+"}\\), and taking the "+(t===2?"square":"cube")+" root gives \\(c = "+cStr+"\\). Then at \\(x = "+s+"\\): \\[ y = \\left("+cStr+"\\right)^{"+s+"} = "+ansStr+(Number.isInteger(ans)?"":" \\approx "+fmt(ans,4))+" \\] The value of the function is <b>\\("+ansStr+"\\)</b>.",
@@ -7373,16 +7132,16 @@ function u8tuples(){
   });
   return out;
 }
-function u8logFig(bv){ /* graph of y = log base bv of x, landmarks (1, 0) and (bv, 1) marked (Tranche 4) */
+function u8logFig(bv,showEq){ /* graph of y = log base bv of x, landmarks (1, 0) and (bv, 1) marked (Tranche 4). showEq prints the asymptote equation; callers pass it only where the question does not ask the asymptote or the domain (fig-honesty-B) */
   var x1=Math.max(Math.pow(bv,2),Math.pow(bv,-2))+1;
   var gx=x1>60?10:x1>20?5:x1>8?2:1;
-  return fnPlotSVG(function(x){return Math.log(x)/Math.log(bv);},0,x1,-2.4,2.4,{gx:gx,gy:1,labelX:true,labelY:true,asymX:0,points:[[1,0],[bv,1]]});
+  return functionPlotSVG(function(x){return Math.log(x)/Math.log(bv);},0,x1,-2.4,2.4,{gx:gx,gy:1,labelX:true,labelY:true,asymX:0,showAsymptoteEquations:!!showEq,points:[[1,0],[bv,1]]});
 }
-function u8tlogFig(b,a,h,k){ /* graph of y = a log_b(x - h) + k with its asymptote and the point at x = h + b marked (Tranche 4) */
+function u8tlogFig(b,a,h,k,showEq){ /* graph of y = a log_b(x - h) + k with its asymptote and the point at x = h + b marked (Tranche 4). showEq as in u8logFig: never on an asymptote or domain ask */
   var fn=function(x){return a*Math.log(x-h)/Math.log(b)+k;};
   var y0=Math.floor(Math.min(-2*a+k,2*a+k)-1), y1=Math.ceil(Math.max(-2*a+k,2*a+k)+1);
   var gx=(b===10)?10:(b===5)?5:1;
-  return fnPlotSVG(fn,h,h+b*b,y0,y1,{gx:gx,gy:1,labelX:true,labelY:true,asymX:h,points:[[h+b,a+k]]});
+  return functionPlotSVG(fn,h,h+b*b,y0,y1,{gx:gx,gy:1,labelX:true,labelY:true,asymX:h,showAsymptoteEquations:!!showEq,points:[[h+b,a+k]]});
 }
 function u8invSVG(c){
   var ox = 70, oy = 135, u = 20, tmax = c === 2 ? 2.3 : 1.6;
@@ -7471,27 +7230,27 @@ E("u8-sketch-log",8,["4.38"],1,"gen",function(){
   var ask = pick(["xint","asym","valc","val1","domain","range","dir"]);
   if (ask === "xint"){ q=mcq("What is the \\(x\\)-intercept of the graph of \\(" + fn + "\\)?",
     "\\(1\\)", ["\\(0\\)", "\\(" + cs + "\\)", "\\(-1\\)"],
-    "The graph crosses the \\(x\\)-axis where \\(" + u8L(cs, "x") + " = 0\\). Since \\(" + cs + "^0 = 1\\), this happens at \\(x = 1\\).", {ask:ask, c:cs});q.figure=u8logFig(C.v);return q; }
+    "The graph crosses the \\(x\\)-axis where \\(" + u8L(cs, "x") + " = 0\\). Since \\(" + cs + "^0 = 1\\), this happens at \\(x = 1\\).", {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "asym"){ q=mcq("What is the vertical asymptote of the graph of \\(" + fn + "\\)?",
     "\\(x = 0\\)", ["\\(y = 0\\)", "\\(x = 1\\)", "\\(x = " + cs + "\\)"],
-    "The argument \\(x\\) must stay positive, and as \\(x\\) approaches \\(0\\) the values drop without bound, so the graph approaches the line \\(x = 0\\) but never touches it.", {ask:ask, c:cs});q.figure=u8logFig(C.v);return q; }
+    "The argument \\(x\\) must stay positive, and as \\(x\\) approaches \\(0\\) the values drop without bound, so the graph approaches the line \\(x = 0\\) but never touches it.", {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "valc"){ q=mcq("What is the value of \\(" + fn + "\\) at \\(x = " + cs + "\\)?",
     "\\(1\\)", ["\\(0\\)", "\\(" + cs + "\\)", "\\(-1\\)"],
-    "A logarithm gives the exponent on its base: \\(" + u8L(cs, cs) + " = 1\\) because \\(" + cs + "^1 = " + cs + "\\).", {ask:ask, c:cs});q.figure=u8logFig(C.v);return q; }
+    "A logarithm gives the exponent on its base: \\(" + u8L(cs, cs) + " = 1\\) because \\(" + cs + "^1 = " + cs + "\\).", {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "val1"){ q=mcq("What is the value of \\(" + fn + "\\) at \\(x = 1\\)?",
     "\\(0\\)", ["\\(1\\)", "\\(" + cs + "\\)", "undefined"],
-    "Since \\(" + cs + "^0 = 1\\), the exponent is \\(0\\): \\(" + u8L(cs, "1") + " = 0\\).", {ask:ask, c:cs});q.figure=u8logFig(C.v);return q; }
+    "Since \\(" + cs + "^0 = 1\\), the exponent is \\(0\\): \\(" + u8L(cs, "1") + " = 0\\).", {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "domain"){ q=mcq("What is the domain of \\(" + fn + "\\)?",
     "\\(x > 0\\)", ["\\(x \\ge 0\\)", "\\(x < 0\\)", "all real numbers"],
-    "A logarithm is defined only for positive arguments, so \\(x > 0\\).", {ask:ask, c:cs});q.figure=u8logFig(C.v);return q; }
+    "A logarithm is defined only for positive arguments, so \\(x > 0\\).", {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "range"){ q=mcq("What is the range of \\(" + fn + "\\)?",
     "all real numbers", ["\\(y > 0\\)", "\\(y \\ge 0\\)", "\\(y < 0\\)"],
-    "As \\(x\\) grows, the logarithm grows without bound, and as \\(x\\) approaches \\(0\\) it falls without bound, so every real value occurs.", {ask:ask, c:cs});q.figure=u8logFig(C.v);return q; }
+    "As \\(x\\) grows, the logarithm grows without bound, and as \\(x\\) approaches \\(0\\) it falls without bound, so every real value occurs.", {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
   var inc = C.v > 1;
   var q=mcq("As \\(x\\) increases, the values of \\(" + fn + "\\)",
     inc ? "increase" : "decrease",
     [inc ? "decrease" : "increase", "stay the same", "increase, then decrease"],
-    (inc ? "The base \\(" + cs + "\\) is greater than \\(1\\), so larger inputs need larger exponents: the graph rises." : "The base \\(" + cs + "\\) is between \\(0\\) and \\(1\\), so larger inputs need smaller exponents: the graph falls."), {ask:ask, c:cs});q.figure=u8logFig(C.v);return q;
+    (inc ? "The base \\(" + cs + "\\) is greater than \\(1\\), so larger inputs need larger exponents: the graph rises." : "The base \\(" + cs + "\\) is between \\(0\\) and \\(1\\), so larger inputs need smaller exponents: the graph falls."), {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q;
 });
 
 // LEVELBASIS: u8-estimate-approx=one cued step
@@ -7740,28 +7499,28 @@ E("u8-transformed-log",8,["4.39","4.49"],2,"gen",function(){
     var ans = h + Math.pow(b, j);
     var q=numq("What is the \\(x\\)-intercept of the graph of \\(" + fn2 + "\\)?", ans, 0.01,
       "Set \\(y = 0\\): \\[ \\begin{aligned} " + (a === -1 ? "-" : "" + a) + u8L(b, argS) + u8sgn(kk2) + " &= 0 \\\\ " + u8L(b, argS) + " &= " + j + " \\\\ " + argS + " &= " + b + "^{" + j + "} = " + fmt(Math.pow(b, j), 3) + " \\\\ x &= " + fmt(ans, 3) + " \\end{aligned} \\] The intercept is \\(x = " + fmt(ans, 3) + "\\).",
-      {ask:ask, b:b});q.figure=u8tlogFig(b,a,h,kk2);return q;
+      {ask:ask, b:b});q.figure=u8tlogFig(b,a,h,kk2, ask!=="asym" && ask!=="domain");return q;
   }
   if (ask === "asym"){ q=mcq("What is the vertical asymptote of the graph of \\(" + fn + "\\)?",
     "\\(x = " + h + "\\)",
     ["\\(x = " + (-h) + "\\)", "\\(x = " + k + "\\)", "\\(y = " + k + "\\)"],
     "The logarithm is defined only when its argument is positive: \\(" + argS + " > 0\\), so \\(x > " + h + "\\). The graph approaches the line \\(x = " + h + "\\) without ever touching it.",
-    {ask:ask, b:b, h:h});q.figure=u8tlogFig(b,a,h,k);return q; }
+    {ask:ask, b:b, h:h});q.figure=u8tlogFig(b,a,h,k, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "domain"){ q=mcq("What is the domain of \\(" + fn + "\\)?",
     "\\(x > " + h + "\\)",
     ["\\(x < " + h + "\\)", "\\(x > " + k + "\\)", "all real numbers"],
     "The argument of the logarithm must be positive: \\(" + argS + " > 0\\) gives \\(x > " + h + "\\).",
-    {ask:ask, b:b, h:h});q.figure=u8tlogFig(b,a,h,k);return q; }
+    {ask:ask, b:b, h:h});q.figure=u8tlogFig(b,a,h,k, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "range"){ q=mcq("What is the range of \\(" + fn + "\\)?",
     "all real numbers",
     ["\\(y > " + k + "\\)", "\\(y < " + k + "\\)", "positive real numbers only"],
     "As \\(" + argS + "\\) approaches \\(0\\), the logarithm falls without bound, and as \\(" + argS + "\\) grows, it rises without bound. The vertical shift and stretch do not bound the values, so every real number occurs.",
-    {ask:ask, b:b});q.figure=u8tlogFig(b,a,h,k);return q; }
+    {ask:ask, b:b});q.figure=u8tlogFig(b,a,h,k, ask!=="asym" && ask!=="domain");return q; }
   var q=mcq("The graph of \\(" + fn + "\\) is",
     a > 0 ? "increasing" : "decreasing",
     [a > 0 ? "decreasing" : "increasing", "constant", "first increasing, then decreasing"],
     (a > 0 ? "The coefficient \\(" + a + "\\) is positive and the base \\(" + b + "\\) is greater than \\(1\\), so larger inputs give larger values." : "The coefficient \\(" + a + "\\) is negative, so the base graph is reflected: larger inputs give smaller values."),
-    {ask:ask, b:b});q.figure=u8tlogFig(b,a,h,k);return q;
+    {ask:ask, b:b});q.figure=u8tlogFig(b,a,h,k, ask!=="asym" && ask!=="domain");return q;
 });
 
 // LEVELBASIS: u8-transformed-log-features=direct recall
@@ -7790,28 +7549,28 @@ E("u8-transformed-log-features",8,["4.39","4.49"],1,"gen",function(){
     var ans = h + Math.pow(b, j);
     var q=numq("What is the \\(x\\)-intercept of the graph of \\(" + fn2 + "\\)?", ans, 0.01,
       "Set \\(y = 0\\): \\[ \\begin{aligned} " + (a === -1 ? "-" : "" + a) + u8L(b, argS) + u8sgn(kk2) + " &= 0 \\\\ " + u8L(b, argS) + " &= " + j + " \\\\ " + argS + " &= " + b + "^{" + j + "} = " + fmt(Math.pow(b, j), 3) + " \\\\ x &= " + fmt(ans, 3) + " \\end{aligned} \\] The intercept is \\(x = " + fmt(ans, 3) + "\\).",
-      {ask:ask, b:b});q.figure=u8tlogFig(b,a,h,kk2);return q;
+      {ask:ask, b:b});q.figure=u8tlogFig(b,a,h,kk2, ask!=="asym" && ask!=="domain");return q;
   }
   if (ask === "asym"){ q=mcq("What is the vertical asymptote of the graph of \\(" + fn + "\\)?",
     "\\(x = " + h + "\\)",
     ["\\(x = " + (-h) + "\\)", "\\(x = " + k + "\\)", "\\(y = " + k + "\\)"],
     "The logarithm is defined only when its argument is positive: \\(" + argS + " > 0\\), so \\(x > " + h + "\\). The graph approaches the line \\(x = " + h + "\\) without ever touching it.",
-    {ask:ask, b:b, h:h});q.figure=u8tlogFig(b,a,h,k);return q; }
+    {ask:ask, b:b, h:h});q.figure=u8tlogFig(b,a,h,k, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "domain"){ q=mcq("What is the domain of \\(" + fn + "\\)?",
     "\\(x > " + h + "\\)",
     ["\\(x < " + h + "\\)", "\\(x > " + k + "\\)", "all real numbers"],
     "The argument of the logarithm must be positive: \\(" + argS + " > 0\\) gives \\(x > " + h + "\\).",
-    {ask:ask, b:b, h:h});q.figure=u8tlogFig(b,a,h,k);return q; }
+    {ask:ask, b:b, h:h});q.figure=u8tlogFig(b,a,h,k, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "range"){ q=mcq("What is the range of \\(" + fn + "\\)?",
     "all real numbers",
     ["\\(y > " + k + "\\)", "\\(y < " + k + "\\)", "positive real numbers only"],
     "As \\(" + argS + "\\) approaches \\(0\\), the logarithm falls without bound, and as \\(" + argS + "\\) grows, it rises without bound. The vertical shift and stretch do not bound the values, so every real number occurs.",
-    {ask:ask, b:b});q.figure=u8tlogFig(b,a,h,k);return q; }
+    {ask:ask, b:b});q.figure=u8tlogFig(b,a,h,k, ask!=="asym" && ask!=="domain");return q; }
   var q=mcq("The graph of \\(" + fn + "\\) is",
     a > 0 ? "increasing" : "decreasing",
     [a > 0 ? "decreasing" : "increasing", "constant", "first increasing, then decreasing"],
     (a > 0 ? "The coefficient \\(" + a + "\\) is positive and the base \\(" + b + "\\) is greater than \\(1\\), so larger inputs give larger values." : "The coefficient \\(" + a + "\\) is negative, so the base graph is reflected: larger inputs give smaller values."),
-    {ask:ask, b:b});q.figure=u8tlogFig(b,a,h,k);return q;
+    {ask:ask, b:b});q.figure=u8tlogFig(b,a,h,k, ask!=="asym" && ask!=="domain");return q;
 });
 
 // LEVELBASIS: u8-model-log=taught procedure, multi-step

@@ -46,7 +46,7 @@ function u3figT(a,b,h,k){ /* graph of y = a sqrt(b(x - h)) + k with its starting
   var fn=function(x){return a*Math.sqrt(b*(x-h))+k;};
   var x1=h+14/b, yEnd=a*Math.sqrt(14)+k;
   var y0=Math.floor(Math.min(0,k,yEnd)-1.5), y1=Math.ceil(Math.max(0,k,yEnd)+1.5);
-  return fnPlotSVG(fn,h-1,x1,y0,y1,{gx:1,gy:(y1-y0>12?2:1),labelX:true,labelY:true,points:[[h,k]]});
+  return functionPlotSVG(fn,h-1,x1,y0,y1,{gx:1,gy:(y1-y0>12?2:1),labelX:true,labelY:true,points:[[h,k]]});
 }
 function u3figCompare(r,h,n,lo,hi){ /* the parabola f and g = sqrt(f) side by side (Tranche 4) */
   var f=function(x){return (x-h)*(x-h)-n;};
@@ -210,7 +210,7 @@ E("u3-intercept-solution",3,["4.25"],2,"gen",function(){
     "At an x-intercept, \\(y = 0\\), so the intercept is the value of \\(x\\) that makes \\("+rad+" - "+b+" = 0\\): \\[ \\begin{aligned} "+rad+" &= "+b+" \\\\ "+u3inside(inn)+" &= "+(b*b)+" \\\\ x &= "+sol+" \\end{aligned} \\] The solution is <b>\\(x = "+sol+"\\)</b>. In general, the roots of a radical equation are exactly the x-intercepts of the corresponding radical function.",
     {a:a,b:b,form:form});
   var fn=function(x){return Math.sqrt(x+inn)-b;};
-  q.figure=fnPlotSVG(fn,-inn-1,sol+6,-(b+2),Math.ceil(Math.sqrt(b*b+6)-b)+1,{gx:1,gy:1,labelX:true,labelY:true,points:[[sol,0]]});
+  q.figure=functionPlotSVG(fn,-inn-1,sol+6,-(b+2),Math.ceil(Math.sqrt(b*b+6)-b)+1,{gx:1,gy:1,labelX:true,labelY:true,points:[[sol,0]]});
   return q;
 });
 
@@ -268,7 +268,7 @@ E("u3-intercept-statement",3,["4.25"],1,"gen",function(){
     "At an x-intercept, the y-value is \\(0\\): \\[ \\begin{aligned} 0 &= "+rad+" - "+b+" \\\\ "+rad+" &= "+b+" \\end{aligned} \\] So the intercept \\(x = "+tv+"\\) is a root of the equation \\("+rad+" = "+b+"\\). This is the general relationship: the roots of a radical equation are the x-intercepts of the corresponding radical function.",
     {a:a,b:b,form:form});
   var fn2=function(x){return Math.sqrt(x+inn)-b;};
-  q.figure=fnPlotSVG(fn2,-inn-1,tv+6,-(b+2),Math.ceil(Math.sqrt(b*b+6)-b)+1,{gx:1,gy:1,labelX:true,labelY:true,points:[[tv,0]]});
+  q.figure=functionPlotSVG(fn2,-inn-1,tv+6,-(b+2),Math.ceil(Math.sqrt(b*b+6)-b)+1,{gx:1,gy:1,labelX:true,labelY:true,points:[[tv,0]]});
   return q;
 });
 
@@ -289,7 +289,7 @@ E("u3-domain-from-quadratic-cr",3,["4.9"],2,"gen",function(){
     {p:p,q:q});
   var fn3=function(x){return (x-p)*(x-q);};
   var vy=fn3((p+q)/2), fy=Math.max(fn3(p-2),fn3(q+2));
-  qq.figure=fnPlotSVG(fn3,p-2,q+2,Math.floor(vy)-2,Math.ceil(fy)+2,{gx:1,gy:(fy-vy>24?2:1),labelX:true,labelY:true,points:[[p,0],[q,0]]});
+  qq.figure=functionPlotSVG(fn3,p-2,q+2,Math.floor(vy)-2,Math.ceil(fy)+2,{gx:1,gy:(fy-vy>24?2:1),labelX:true,labelY:true,points:[[p,0],[q,0]]});
   return qq;
 });
 // LEVEL AUDIT 2026-11-30: re-judged as delivered; holds at Level 3 (path test: the domain endpoints must be recognized as the zeros of f and f rebuilt before any evaluation; 4.12 names sketching and explaining strategies, not this construction). See Level-3-Review-Math-3200-2026-11-30.md.

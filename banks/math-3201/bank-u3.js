@@ -105,7 +105,7 @@ E("u3-graph-amplitude",3,["7.2"],1,"gen",function(){
     corr,[""+(a+d),""+d,""+(2*a)],
     "The graph peaks at \\(y = "+(a+d)+"\\) and bottoms out at \\(y = "+(d-a)+"\\), so the midline is \\(y = "+d+"\\). The amplitude is the distance from the midline to a peak: \\("+ (a+d) +" - "+d+" = "+a+"\\). It is not the maximum value "+(a+d)+", which is the trap here.",
     {a:a,d:d,trig:trig});
-  q.figure=plotSVG(fn,0,720,-(a+Math.abs(d)+2),a+Math.abs(d)+2,{gx:90,gy:1,labelX:true,labelY:true});
+  q.figure=functionPlotSVG(fn,0,720,-(a+Math.abs(d)+2),a+Math.abs(d)+2,{gx:90,gy:1,labelX:true,labelY:true});
   return q;
 });
 // LEVELBASIS: u3-graph-period-midline=direct recall
@@ -120,14 +120,14 @@ E("u3-graph-period-midline",3,["7.2"],1,"gen",function(){
       ""+per,pd,
       "One complete cycle of the graph spans "+per+"° before the pattern repeats (measure peak to peak or start to start of a cycle). The period is <b>"+per+"°</b>. The coefficient \\(b = "+b+"\\) is not itself the period; the period is \\(\\frac{360^\\circ}{b}\\).",
       {feat:feat,b:b});
-    q.figure=plotSVG(fn,0,720,-(a+Math.abs(d)+2),a+Math.abs(d)+2,{gx:90,gy:1,labelX:true,labelY:true});
+    q.figure=functionPlotSVG(fn,0,720,-(a+Math.abs(d)+2),a+Math.abs(d)+2,{gx:90,gy:1,labelX:true,labelY:true});
     return q;
   }
   var q2=mcq("What is the <b>equation of the midline</b> (sinusoidal axis) of the function shown?",
     "y = "+d,["y = "+a,"y = "+(d+a),"y = "+(-d===0?1:-d)],
     "The graph oscillates evenly between \\(y = "+(d+a)+"\\) and \\(y = "+(d-a)+"\\); the midline sits halfway between them: \\(\\frac{"+(d+a)+" + ("+(d-a)+")}{2} = "+d+"\\). The midline is <b>\\(y = "+d+"\\)</b>.",
     {feat:feat,d:d});
-  q2.figure=plotSVG(fn,0,720,-(a+Math.abs(d)+2),a+Math.abs(d)+2,{gx:90,gy:1,labelX:true,labelY:true});
+  q2.figure=functionPlotSVG(fn,0,720,-(a+Math.abs(d)+2),a+Math.abs(d)+2,{gx:90,gy:1,labelX:true,labelY:true});
   return q2;
 });
 // LEVELBASIS: u3-graph-range=direct recall
@@ -142,7 +142,7 @@ E("u3-graph-range",3,["7.2"],1,"gen",function(){
      "\\(\\{y \\mid y \\le "+hi+", \\ y \\in \\mathbb{R}\\}\\)"],
     "The lowest point of the graph is \\(y = "+lo+"\\) and the highest is \\(y = "+hi+"\\), and the smooth wave takes every value in between. The range is <b>"+corr+"</b>. Forgetting the vertical shift gives the \\([-"+a+", "+a+"]\\) distractor.",
     {a:a,d:d});
-  q.figure=plotSVG(fn,0,720,lo-2,hi+2,{gx:90,gy:1,labelX:true,labelY:true});
+  q.figure=functionPlotSVG(fn,0,720,lo-2,hi+2,{gx:90,gy:1,labelX:true,labelY:true});
   return q;
 });
 // LEVELBASIS: u3-periodic-or-sinusoidal=recognition test
@@ -160,7 +160,7 @@ E("u3-periodic-or-sinusoidal",3,["7.3"],1,"gen",function(){
      fam==="parabola"?"The graph never repeats a cycle; it is a single U-shape, so it is not periodic (and therefore not sinusoidal either).":
      "The pattern does repeat, so the function is periodic, but the cycles are "+(fam==="triangle"?"straight-line zigzags":"flat steps")+", not the smooth wave shape of a sine or cosine curve. Every sinusoidal function is periodic, but not every periodic function is sinusoidal.")+" The answer is: <b>"+corr.toLowerCase()+"</b>.",
     {fam:fam});
-  q.figure=plotSVG(fn,0,x1,-3,4,{gx:1,gy:1});
+  q.figure=functionPlotSVG(fn,0,x1,-3,4,{gx:1,gy:1});
   return q;
 });
 // LEVELBASIS: u3-ferris-interpret=direct recall
@@ -169,19 +169,19 @@ E("u3-ferris-interpret",3,["7.3"],1,"var",varset([
     var q=mcq("The graph shows the height of a rider on a Ferris wheel at a St. John's fair, in metres, over time in minutes. Riders board at the lowest point of the ride. What is the <b>boarding height</b>?",
       "2 m",["9 m","16 m","7 m"],
       "Boarding happens at the lowest point of the graph. The curve bottoms out at 2 m (it peaks at 16 m, and the midline y = 9 m is the axle height). The boarding height is <b>2 m</b>.",{});
-    q.figure=plotSVG(fn,0,24,0,18,{gx:2,gy:2,labelX:true,labelY:true});return q;},
+    q.figure=functionPlotSVG(fn,0,24,0,18,{gx:2,gy:2,labelX:true,labelY:true});return q;},
   function(){var fn=function(t){return 11-9*Math.cos(22.5*t*Math.PI/180);};
     var q=mcq("The graph shows a rider's height on a Ferris wheel over one full rotation. The period of the graph is 16 minutes. What does the <b>period</b> represent in this situation?",
       "The time the wheel takes to complete one full rotation",
       ["The time it takes to first reach the very top of the wheel","The height of the centre (axle) of the wheel above the ground","The diameter of the wheel, measured from side to side"],
       "The period is the length of one complete cycle of the repeating pattern. Here one cycle is one full trip around the wheel, so the period is the time for one complete rotation, 16 minutes.",{});
-    q.figure=plotSVG(fn,0,16,0,22,{gx:2,gy:2,labelX:true,labelY:true});return q;},
+    q.figure=functionPlotSVG(fn,0,16,0,22,{gx:2,gy:2,labelX:true,labelY:true});return q;},
   function(){var fn=function(t){return 10-8*Math.cos(36*t*Math.PI/180);};
     var q=mcq("The graph shows a rider's height on a Ferris wheel, in metres, over time. The midline of the graph is \\(y = 10\\). What does the <b>midline</b> represent in this situation?",
       "The height of the wheel's centre (axle) above the ground",
       ["The greatest height a rider reaches at the top of the wheel","The diameter of the wheel, measured from side to side","The height above the ground where riders board the wheel"],
       "The height oscillates evenly between 2 m and 18 m around the midline y = 10. Halfway between the top and bottom of the ride is the centre of the wheel, so the midline gives the axle height, 10 m.",{});
-    q.figure=plotSVG(fn,0,10,0,20,{gx:1,gy:2,labelX:true,labelY:true});return q;}
+    q.figure=functionPlotSVG(fn,0,10,0,20,{gx:1,gy:2,labelX:true,labelY:true});return q;}
 ]));
 // LEVELBASIS: u3-eq-amplitude-period=direct recall
 E("u3-eq-amplitude-period",3,["7.4"],1,"gen",function(){
@@ -261,7 +261,7 @@ E("u3-eq-phase-shift",3,["7.4"],1,"var",varset([
       "In the form \\(y = a \\"+trig+" b(x - c) + d\\), the value inside the brackets with \\(x\\) gives the horizontal shift: here \\(c = "+c+"\\), so the graph moves "+(c>0?"right by "+c+"°":"left by "+(-c)+"°")+". The trap is reading the sign backwards: \\((x - "+Math.abs(c)+"^\\circ)\\) shifts right, not left.",
       {c:c});
     var x0=(c<0?-180:0);
-    q.figure=fnPlotSVG(sinFn(a,trig,b,c,d),x0,x0+720,d-a-1,d+a+1,{gx:15,gy:1,labelX:true,labelY:true,labelEvery:6,points:[[c,trig==="sin"?d:a+d]]});
+    q.figure=functionPlotSVG(sinFn(a,trig,b,c,d),x0,x0+720,d-a-1,d+a+1,{gx:15,gy:1,labelX:true,labelY:true,labelEvery:6,points:[[c,trig==="sin"?d:a+d]]});
     return q;
   }
 ]));
@@ -275,7 +275,7 @@ E("u3-match-eq-graph",3,["7.5"],2,"gen",function(){
     ["\\("+sinS(a,alt,b,0,d)+"\\)","\\("+sinS(a,trig,2*b,0,d)+"\\)","\\("+sinS(a,trig,b,0,-d)+"\\)"],
     "Read the graph: the maximum is "+(a+d)+" and the minimum is "+(d-a)+", giving amplitude "+a+" and midline \\(y = "+d+"\\). A full cycle takes "+(360/b)+"°, so \\(b = "+b+"\\). The curve "+(trig==="sin"?"starts on the midline and rises, the sine pattern":"starts at its maximum, the cosine pattern")+", which pins down the correct equation.",
     {a:a,b:b,d:d,trig:trig});
-  q.figure=plotSVG(fn,0,720,-(a+Math.abs(d)+2),a+Math.abs(d)+2,{gx:90,gy:1,labelX:true,labelY:true});
+  q.figure=functionPlotSVG(fn,0,720,-(a+Math.abs(d)+2),a+Math.abs(d)+2,{gx:90,gy:1,labelX:true,labelY:true});
   return q;
 });
 // LEVELBASIS: u3-build-equation=taught procedure, multi-step
@@ -299,7 +299,7 @@ E("u3-graph-full-equation",3,["7.2","7.5"],2,"gen",function(){
     ["\\("+sinS(a,"sin",1,-c,d)+"\\)","\\("+sinS(a,"cos",1,c,d)+"\\)","\\("+sinS(a,"sin",1,c,-d)+"\\)"],
     "Extract all four values from the graph: the maximum "+(a+d)+" and minimum "+(d-a)+" give amplitude "+a+" and midline \\(y = "+d+"\\); one cycle spans 360°, so \\(b = 1\\); and the rising midline crossing is shifted "+c+"° right of the origin, so the phase shift is \\(c = "+c+"^\\circ\\) in a sine model, so the equation is \\("+sinS(a,"sin",1,c,d)+"\\).",
     {a:a,c:c,d:d});
-  q.figure=plotSVG(fn,0,720,-(a+Math.abs(d)+2),a+Math.abs(d)+2,{gx:30,gy:1,labelX:true,labelY:true,labelEvery:3});
+  q.figure=functionPlotSVG(fn,0,720,-(a+Math.abs(d)+2),a+Math.abs(d)+2,{gx:30,gy:1,labelX:true,labelY:true,labelEvery:3});
   return q;
 });
 // LEVELBASIS: u3-data-fit-params=direct recall
@@ -308,7 +308,7 @@ E("u3-data-fit-params",3,["7.6"],1,"gen",function(){
   while(d===a||2*a===d)d=pick([2,3,4,5,6,8,10]);
   var xs=[0,3,6,9,12],ys=[d,d+a,d,d-a,d];
   var tbl=tblHTML(xs,ys.map(function(v){return fmt(v);}),"Time (h)","Height (m)");
-  var fig=fnPlotSVG(null,-1,13,Math.floor(d-a)-1,Math.ceil(d+a)+1,{gx:3,gy:1,labelX:true,labelY:true,points:xs.map(function(x,ix){return [x,ys[ix]];})});
+  var fig=functionPlotSVG(null,-1,13,Math.floor(d-a)-1,Math.ceil(d+a)+1,{gx:3,gy:1,labelX:true,labelY:true,points:xs.map(function(x,ix){return [x,ys[ix]];})});
   if(feat==="amplitude"){
     var q=mcq("Heights of a tide in Petty Harbour are recorded every 3 hours. "+tbl+" Which value, in metres, is the <b>amplitude</b> of a sinusoidal model of this data?",
       fmt(a),[fmt(d),fmt(d+a),fmt(2*a)],
@@ -328,7 +328,7 @@ E("u3-data-equation",3,["7.6"],2,"gen",function(){
   var ys=(fam==="sin")?[d,d+a,d,d-a,d]:[d+a,d,d-a,d,d+a];
   var alt=(fam==="sin")?"cos":"sin";
   var tbl=tblHTML(xs,ys,"Time (h)","Depth (m)");
-  var fig=fnPlotSVG(null,-1,per+1,d-a-1,d+a+1,{gx:per/4,gy:1,labelX:true,labelY:true,points:xs.map(function(x,ix){return [x,ys[ix]];})});
+  var fig=functionPlotSVG(null,-1,per+1,d-a-1,d+a+1,{gx:per/4,gy:1,labelX:true,labelY:true,points:xs.map(function(x,ix){return [x,ys[ix]];})});
   function eqFor(aa,tr,bb,dd){return sinS(aa,tr,bb,0,dd).replace("y =","D(t) =").replace("(x","(t");}
   var q=mcq("The depth of water at a wharf is recorded over one full tidal cycle. "+tbl+" Which equation, with \\(t\\) in hours, models the depth?",
     "\\("+eqFor(a,fam,b,d)+"\\)",

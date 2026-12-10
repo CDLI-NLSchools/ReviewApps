@@ -30,7 +30,8 @@ const NAMES = ["parabolaSVG","parabolaVertexSVG","circleSVG","rightTriangleScene
   "squarePyramidSVG","coneSVG","rectangularPrismSVG","triangularPrismSVG","sphereSVG",
   "numberLineSVG","categoryLineSVG","barChartSVG","chartFrame","chartX","chartY",
   "chartNiceMax","pieChartSVG","dotPlotSVG","venn2SVG","protractorSVG","polygonSVG",
-  "triPts","regPts","balanceSVG","treeSVG","_rotPts","_parNum"];
+  "triPts","regPts","balanceSVG","treeSVG","_rotPts","_parNum",
+  "clipCurveSVG","functionPlotSVG","chainedTrianglesSVG","twoTriSVG"]; /* stage 2B, tested in check-fig-leaks.js */
 const pages = {};
 for (const f of ["index.html", "local.html", "play.html"]) {
   pages[f] = ctxFor(f);

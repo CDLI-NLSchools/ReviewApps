@@ -618,7 +618,7 @@ E("u1-ladder-context", 1, ["9.12"], 1, "gen", function(){
     var q=numq("Une échelle de "+lad+" m de long est appuyée contre un mur "+place+". Son pied est à "+foot+" m du mur, et le mur rencontre le sol à angle droit. À quelle hauteur sur le mur l'échelle arrive-t-elle, en mètres ?", height, 0.01,
       "L'échelle est l'hypoténuse : \\[ \\begin{aligned} h^{2} &= "+lad+"^{2} - "+foot+"^{2} \\\\ &= "+(lad*lad)+" - "+(foot*foot)+" \\\\ &= "+(height*height)+" \\\\ h &= "+height+" \\end{aligned} \\] L'échelle arrive à <b>"+height+" m</b> sur le mur.",
       {mode:"reach", foot:foot, height:height, lad:lad});
-    q.figure=triSVG(lad,height,foot,{L:["A","B","C"],side:[lad+" m",height+" m",foot+" m"]});
+    q.figure=triSVG(lad,height,foot,{L:["A","B","C"],side:[lad+" m","?",foot+" m"]});
     return q;
   }
   if(mode==="foot"){

@@ -60,16 +60,16 @@ function u8tuples(){
   });
   return out;
 }
-function u8logFig(bv){ /* graph of y = log base bv of x, landmarks (1, 0) and (bv, 1) marked (Tranche 4) */
+function u8logFig(bv,showEq){ /* graph of y = log base bv of x, landmarks (1, 0) and (bv, 1) marked (Tranche 4). showEq prints the asymptote equation; callers pass it only where the question does not ask the asymptote or the domain (fig-honesty-B) */
   var x1=Math.max(Math.pow(bv,2),Math.pow(bv,-2))+1;
   var gx=x1>60?10:x1>20?5:x1>8?2:1;
-  return fnPlotSVG(function(x){return Math.log(x)/Math.log(bv);},0,x1,-2.4,2.4,{gx:gx,gy:1,labelX:true,labelY:true,asymX:0,points:[[1,0],[bv,1]]});
+  return functionPlotSVG(function(x){return Math.log(x)/Math.log(bv);},0,x1,-2.4,2.4,{gx:gx,gy:1,labelX:true,labelY:true,asymX:0,showAsymptoteEquations:!!showEq,points:[[1,0],[bv,1]]});
 }
-function u8tlogFig(b,a,h,k){ /* graph of y = a log_b(x - h) + k with its asymptote and the point at x = h + b marked (Tranche 4) */
+function u8tlogFig(b,a,h,k,showEq){ /* graph of y = a log_b(x - h) + k with its asymptote and the point at x = h + b marked (Tranche 4). showEq as in u8logFig: never on an asymptote or domain ask */
   var fn=function(x){return a*Math.log(x-h)/Math.log(b)+k;};
   var y0=Math.floor(Math.min(-2*a+k,2*a+k)-1), y1=Math.ceil(Math.max(-2*a+k,2*a+k)+1);
   var gx=(b===10)?10:(b===5)?5:1;
-  return fnPlotSVG(fn,h,h+b*b,y0,y1,{gx:gx,gy:1,labelX:true,labelY:true,asymX:h,points:[[h+b,a+k]]});
+  return functionPlotSVG(fn,h,h+b*b,y0,y1,{gx:gx,gy:1,labelX:true,labelY:true,asymX:h,showAsymptoteEquations:!!showEq,points:[[h+b,a+k]]});
 }
 function u8invSVG(c){
   var ox = 70, oy = 135, u = 20, tmax = c === 2 ? 2.3 : 1.6;
@@ -158,27 +158,27 @@ E("u8-sketch-log",8,["4.38"],1,"gen",function(){
   var ask = pick(["xint","asym","valc","val1","domain","range","dir"]);
   if (ask === "xint"){ q=mcq("What is the \\(x\\)-intercept of the graph of \\(" + fn + "\\)?",
     "\\(1\\)", ["\\(0\\)", "\\(" + cs + "\\)", "\\(-1\\)"],
-    "The graph crosses the \\(x\\)-axis where \\(" + u8L(cs, "x") + " = 0\\). Since \\(" + cs + "^0 = 1\\), this happens at \\(x = 1\\).", {ask:ask, c:cs});q.figure=u8logFig(C.v);return q; }
+    "The graph crosses the \\(x\\)-axis where \\(" + u8L(cs, "x") + " = 0\\). Since \\(" + cs + "^0 = 1\\), this happens at \\(x = 1\\).", {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "asym"){ q=mcq("What is the vertical asymptote of the graph of \\(" + fn + "\\)?",
     "\\(x = 0\\)", ["\\(y = 0\\)", "\\(x = 1\\)", "\\(x = " + cs + "\\)"],
-    "The argument \\(x\\) must stay positive, and as \\(x\\) approaches \\(0\\) the values drop without bound, so the graph approaches the line \\(x = 0\\) but never touches it.", {ask:ask, c:cs});q.figure=u8logFig(C.v);return q; }
+    "The argument \\(x\\) must stay positive, and as \\(x\\) approaches \\(0\\) the values drop without bound, so the graph approaches the line \\(x = 0\\) but never touches it.", {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "valc"){ q=mcq("What is the value of \\(" + fn + "\\) at \\(x = " + cs + "\\)?",
     "\\(1\\)", ["\\(0\\)", "\\(" + cs + "\\)", "\\(-1\\)"],
-    "A logarithm gives the exponent on its base: \\(" + u8L(cs, cs) + " = 1\\) because \\(" + cs + "^1 = " + cs + "\\).", {ask:ask, c:cs});q.figure=u8logFig(C.v);return q; }
+    "A logarithm gives the exponent on its base: \\(" + u8L(cs, cs) + " = 1\\) because \\(" + cs + "^1 = " + cs + "\\).", {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "val1"){ q=mcq("What is the value of \\(" + fn + "\\) at \\(x = 1\\)?",
     "\\(0\\)", ["\\(1\\)", "\\(" + cs + "\\)", "undefined"],
-    "Since \\(" + cs + "^0 = 1\\), the exponent is \\(0\\): \\(" + u8L(cs, "1") + " = 0\\).", {ask:ask, c:cs});q.figure=u8logFig(C.v);return q; }
+    "Since \\(" + cs + "^0 = 1\\), the exponent is \\(0\\): \\(" + u8L(cs, "1") + " = 0\\).", {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "domain"){ q=mcq("What is the domain of \\(" + fn + "\\)?",
     "\\(x > 0\\)", ["\\(x \\ge 0\\)", "\\(x < 0\\)", "all real numbers"],
-    "A logarithm is defined only for positive arguments, so \\(x > 0\\).", {ask:ask, c:cs});q.figure=u8logFig(C.v);return q; }
+    "A logarithm is defined only for positive arguments, so \\(x > 0\\).", {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "range"){ q=mcq("What is the range of \\(" + fn + "\\)?",
     "all real numbers", ["\\(y > 0\\)", "\\(y \\ge 0\\)", "\\(y < 0\\)"],
-    "As \\(x\\) grows, the logarithm grows without bound, and as \\(x\\) approaches \\(0\\) it falls without bound, so every real value occurs.", {ask:ask, c:cs});q.figure=u8logFig(C.v);return q; }
+    "As \\(x\\) grows, the logarithm grows without bound, and as \\(x\\) approaches \\(0\\) it falls without bound, so every real value occurs.", {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
   var inc = C.v > 1;
   var q=mcq("As \\(x\\) increases, the values of \\(" + fn + "\\)",
     inc ? "increase" : "decrease",
     [inc ? "decrease" : "increase", "stay the same", "increase, then decrease"],
-    (inc ? "The base \\(" + cs + "\\) is greater than \\(1\\), so larger inputs need larger exponents: the graph rises." : "The base \\(" + cs + "\\) is between \\(0\\) and \\(1\\), so larger inputs need smaller exponents: the graph falls."), {ask:ask, c:cs});q.figure=u8logFig(C.v);return q;
+    (inc ? "The base \\(" + cs + "\\) is greater than \\(1\\), so larger inputs need larger exponents: the graph rises." : "The base \\(" + cs + "\\) is between \\(0\\) and \\(1\\), so larger inputs need smaller exponents: the graph falls."), {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q;
 });
 
 // LEVELBASIS: u8-estimate-approx=one cued step
@@ -427,28 +427,28 @@ E("u8-transformed-log",8,["4.39","4.49"],2,"gen",function(){
     var ans = h + Math.pow(b, j);
     var q=numq("What is the \\(x\\)-intercept of the graph of \\(" + fn2 + "\\)?", ans, 0.01,
       "Set \\(y = 0\\): \\[ \\begin{aligned} " + (a === -1 ? "-" : "" + a) + u8L(b, argS) + u8sgn(kk2) + " &= 0 \\\\ " + u8L(b, argS) + " &= " + j + " \\\\ " + argS + " &= " + b + "^{" + j + "} = " + fmt(Math.pow(b, j), 3) + " \\\\ x &= " + fmt(ans, 3) + " \\end{aligned} \\] The intercept is \\(x = " + fmt(ans, 3) + "\\).",
-      {ask:ask, b:b});q.figure=u8tlogFig(b,a,h,kk2);return q;
+      {ask:ask, b:b});q.figure=u8tlogFig(b,a,h,kk2, ask!=="asym" && ask!=="domain");return q;
   }
   if (ask === "asym"){ q=mcq("What is the vertical asymptote of the graph of \\(" + fn + "\\)?",
     "\\(x = " + h + "\\)",
     ["\\(x = " + (-h) + "\\)", "\\(x = " + k + "\\)", "\\(y = " + k + "\\)"],
     "The logarithm is defined only when its argument is positive: \\(" + argS + " > 0\\), so \\(x > " + h + "\\). The graph approaches the line \\(x = " + h + "\\) without ever touching it.",
-    {ask:ask, b:b, h:h});q.figure=u8tlogFig(b,a,h,k);return q; }
+    {ask:ask, b:b, h:h});q.figure=u8tlogFig(b,a,h,k, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "domain"){ q=mcq("What is the domain of \\(" + fn + "\\)?",
     "\\(x > " + h + "\\)",
     ["\\(x < " + h + "\\)", "\\(x > " + k + "\\)", "all real numbers"],
     "The argument of the logarithm must be positive: \\(" + argS + " > 0\\) gives \\(x > " + h + "\\).",
-    {ask:ask, b:b, h:h});q.figure=u8tlogFig(b,a,h,k);return q; }
+    {ask:ask, b:b, h:h});q.figure=u8tlogFig(b,a,h,k, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "range"){ q=mcq("What is the range of \\(" + fn + "\\)?",
     "all real numbers",
     ["\\(y > " + k + "\\)", "\\(y < " + k + "\\)", "positive real numbers only"],
     "As \\(" + argS + "\\) approaches \\(0\\), the logarithm falls without bound, and as \\(" + argS + "\\) grows, it rises without bound. The vertical shift and stretch do not bound the values, so every real number occurs.",
-    {ask:ask, b:b});q.figure=u8tlogFig(b,a,h,k);return q; }
+    {ask:ask, b:b});q.figure=u8tlogFig(b,a,h,k, ask!=="asym" && ask!=="domain");return q; }
   var q=mcq("The graph of \\(" + fn + "\\) is",
     a > 0 ? "increasing" : "decreasing",
     [a > 0 ? "decreasing" : "increasing", "constant", "first increasing, then decreasing"],
     (a > 0 ? "The coefficient \\(" + a + "\\) is positive and the base \\(" + b + "\\) is greater than \\(1\\), so larger inputs give larger values." : "The coefficient \\(" + a + "\\) is negative, so the base graph is reflected: larger inputs give smaller values."),
-    {ask:ask, b:b});q.figure=u8tlogFig(b,a,h,k);return q;
+    {ask:ask, b:b});q.figure=u8tlogFig(b,a,h,k, ask!=="asym" && ask!=="domain");return q;
 });
 
 // LEVELBASIS: u8-transformed-log-features=direct recall
@@ -477,28 +477,28 @@ E("u8-transformed-log-features",8,["4.39","4.49"],1,"gen",function(){
     var ans = h + Math.pow(b, j);
     var q=numq("What is the \\(x\\)-intercept of the graph of \\(" + fn2 + "\\)?", ans, 0.01,
       "Set \\(y = 0\\): \\[ \\begin{aligned} " + (a === -1 ? "-" : "" + a) + u8L(b, argS) + u8sgn(kk2) + " &= 0 \\\\ " + u8L(b, argS) + " &= " + j + " \\\\ " + argS + " &= " + b + "^{" + j + "} = " + fmt(Math.pow(b, j), 3) + " \\\\ x &= " + fmt(ans, 3) + " \\end{aligned} \\] The intercept is \\(x = " + fmt(ans, 3) + "\\).",
-      {ask:ask, b:b});q.figure=u8tlogFig(b,a,h,kk2);return q;
+      {ask:ask, b:b});q.figure=u8tlogFig(b,a,h,kk2, ask!=="asym" && ask!=="domain");return q;
   }
   if (ask === "asym"){ q=mcq("What is the vertical asymptote of the graph of \\(" + fn + "\\)?",
     "\\(x = " + h + "\\)",
     ["\\(x = " + (-h) + "\\)", "\\(x = " + k + "\\)", "\\(y = " + k + "\\)"],
     "The logarithm is defined only when its argument is positive: \\(" + argS + " > 0\\), so \\(x > " + h + "\\). The graph approaches the line \\(x = " + h + "\\) without ever touching it.",
-    {ask:ask, b:b, h:h});q.figure=u8tlogFig(b,a,h,k);return q; }
+    {ask:ask, b:b, h:h});q.figure=u8tlogFig(b,a,h,k, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "domain"){ q=mcq("What is the domain of \\(" + fn + "\\)?",
     "\\(x > " + h + "\\)",
     ["\\(x < " + h + "\\)", "\\(x > " + k + "\\)", "all real numbers"],
     "The argument of the logarithm must be positive: \\(" + argS + " > 0\\) gives \\(x > " + h + "\\).",
-    {ask:ask, b:b, h:h});q.figure=u8tlogFig(b,a,h,k);return q; }
+    {ask:ask, b:b, h:h});q.figure=u8tlogFig(b,a,h,k, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "range"){ q=mcq("What is the range of \\(" + fn + "\\)?",
     "all real numbers",
     ["\\(y > " + k + "\\)", "\\(y < " + k + "\\)", "positive real numbers only"],
     "As \\(" + argS + "\\) approaches \\(0\\), the logarithm falls without bound, and as \\(" + argS + "\\) grows, it rises without bound. The vertical shift and stretch do not bound the values, so every real number occurs.",
-    {ask:ask, b:b});q.figure=u8tlogFig(b,a,h,k);return q; }
+    {ask:ask, b:b});q.figure=u8tlogFig(b,a,h,k, ask!=="asym" && ask!=="domain");return q; }
   var q=mcq("The graph of \\(" + fn + "\\) is",
     a > 0 ? "increasing" : "decreasing",
     [a > 0 ? "decreasing" : "increasing", "constant", "first increasing, then decreasing"],
     (a > 0 ? "The coefficient \\(" + a + "\\) is positive and the base \\(" + b + "\\) is greater than \\(1\\), so larger inputs give larger values." : "The coefficient \\(" + a + "\\) is negative, so the base graph is reflected: larger inputs give smaller values."),
-    {ask:ask, b:b});q.figure=u8tlogFig(b,a,h,k);return q;
+    {ask:ask, b:b});q.figure=u8tlogFig(b,a,h,k, ask!=="asym" && ask!=="domain");return q;
 });
 
 // LEVELBASIS: u8-model-log=taught procedure, multi-step

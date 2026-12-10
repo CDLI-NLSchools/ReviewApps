@@ -7567,100 +7567,19 @@ E("u7-pk-evaluate-exp",7,["3.41"],1,"gen",function(){
    so they are stocked as ordinary prior knowledge (pkFlag, not
    bridge). Only the id, the unit and the host indicator tag differ
    from the feeder entries. The feeder helpers the generators call
-   (u8L, u8pow, u8frac, u8logFig, u8invSVG, and the shared plotter
-   fnPathD and fnPlotSVG from the Mathematics 3200 helper file) are
-   ported verbatim below; none of those names exists in this bank.
+   (u8L, u8pow, u8frac, u8logFig and u8invSVG) are ported verbatim
+   below; the shared plotter they called is the shell
+   functionPlotSVG since stage 2B.
    No CRMARKS lines are carried over. The settlement and the
    candidate verdicts are recorded in the addendum to the tranche
    spec. */
 function u8L(b, arg){ return "\\log_{" + b + "} " + arg; }
 function u8pow(b, e){ return (b < 0 ? "(" + b + ")" : "" + b) + "^{" + e + "}"; }
 function u8frac(n, d){ return "\\frac{" + n + "}{" + d + "}"; }
-function fnPathD(fn,X,Y,x0,x1,y0,y1,N){
-  N=N||240;var d="",pen=false,py=0,i,x,y;
-  for(i=0;i<=N;i++){
-    x=x0+(x1-x0)*i/N;
-    try{y=fn(x);}catch(e){y=NaN;}
-    if(typeof y!=="number"||!isFinite(y)||y<y0||y>y1){pen=false;continue;}
-    if(pen&&Math.abs(y-py)>0.75*(y1-y0)){pen=false;}
-    d+=(pen?"L ":"M ")+fmt(X(x),1)+" "+fmt(Y(y),1)+" ";
-    pen=true;py=y;
-  }
-  return d;
-}
-function fnPlotSVG(fn,x0,x1,y0,y1,o){
-  o=o||{};
-  var i,x,y;
-  if(y0===undefined||y1===undefined){
-    var lo=Infinity,hi=-Infinity;
-    for(i=0;i<=400;i++){
-      x=x0+(x1-x0)*i/400;
-      try{y=fn(x);}catch(e){y=NaN;}
-      if(typeof y==="number"&&isFinite(y)){if(y<lo)lo=y;if(y>hi)hi=y;}
-    }
-    if(!isFinite(lo)){lo=-1;hi=1;}
-    if(o.asymY!==undefined){lo=Math.min(lo,o.asymY);hi=Math.max(hi,o.asymY);}
-    var padY=(hi-lo)*0.15+0.5;
-    if(y0===undefined)y0=Math.floor((lo-padY)*2)/2;
-    if(y1===undefined)y1=Math.ceil((hi+padY)*2)/2;
-    if(y1-y0<1)y1=y0+1;
-  }
-  var W=440,H=250,padL=30,padR=12,padT=10,padB=24;
-  var X=function(x){return padL+(x-x0)/(x1-x0)*(W-padL-padR);};
-  var Y=function(y){return H-padB-(y-y0)/(y1-y0)*(H-padT-padB);};
-  var out='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:440px;background:#fff;border:1px solid #d8d2c4;border-radius:6px" xmlns="http://www.w3.org/2000/svg">';
-  function labFmt(v,labels){
-    if(labels){for(var j=0;j<labels.length;j++){if(Math.abs(labels[j][0]-v)<1e-6)return labels[j][1];}}
-    return fmt(v);
-  }
-  var gx=o.gx||1,gy=o.gy||1,g,idx;
-  if((x1-x0)/gx<=220){
-    idx=0;
-    for(g=Math.ceil(x0/gx)*gx;g<=x1+1e-9;g+=gx,idx++){
-      out+='<line x1="'+fmt(X(g),1)+'" y1="'+padT+'" x2="'+fmt(X(g),1)+'" y2="'+(H-padB)+'" stroke="#eae5d6" stroke-width="1"/>';
-      if(o.labelX&&(!o.labelEvery||idx%o.labelEvery===0))
-        out+='<text x="'+fmt(X(g),1)+'" y="'+(H-6)+'" font-size="9" fill="#5a5344" text-anchor="middle">'+labFmt(g,o.xLabels)+'</text>';
-    }
-  }
-  if((y1-y0)/gy<=220){
-    for(g=Math.ceil(y0/gy)*gy;g<=y1+1e-9;g+=gy){
-      out+='<line x1="'+padL+'" y1="'+fmt(Y(g),1)+'" x2="'+(W-padR)+'" y2="'+fmt(Y(g),1)+'" stroke="#eae5d6" stroke-width="1"/>';
-      if(o.labelY&&!(g===0&&o.labelX))
-        out+='<text x="'+(padL-4)+'" y="'+fmt(Y(g)+3,1)+'" font-size="9" fill="#5a5344" text-anchor="end">'+labFmt(g,o.yLabels)+'</text>';
-    }
-  }
-  if(y0<0&&y1>0)out+='<line x1="'+padL+'" y1="'+fmt(Y(0),1)+'" x2="'+(W-padR)+'" y2="'+fmt(Y(0),1)+'" stroke="'+FIG_INK+'" stroke-width="1.3"/>';
-  if(x0<0&&x1>0)out+='<line x1="'+fmt(X(0),1)+'" y1="'+padT+'" x2="'+fmt(X(0),1)+'" y2="'+(H-padB)+'" stroke="'+FIG_INK+'" stroke-width="1.3"/>';
-  var xLabY=(y0<0&&y1>0)?Y(0):(H-padB);
-  out+='<text x="'+(W-padR-2)+'" y="'+fmt(xLabY-6,1)+'" font-size="12" fill="'+FIG_INK+'" text-anchor="end">x</text>';
-  var yLabX=(x0<0&&x1>0)?X(0):padL;
-  out+='<text x="'+fmt(yLabX+6,1)+'" y="'+(padT+10)+'" font-size="12" fill="'+FIG_INK+'">y</text>';
-  if(o.asymY!==undefined&&o.asymY>y0&&o.asymY<y1){
-    out+='<line x1="'+padL+'" y1="'+fmt(Y(o.asymY),1)+'" x2="'+(W-padR)+'" y2="'+fmt(Y(o.asymY),1)+'" stroke="'+FIG_ALT+'" stroke-width="1.4" stroke-dasharray="6 4"/>';
-    out+='<text x="'+(W-padR-4)+'" y="'+fmt(Y(o.asymY)-5,1)+'" font-size="10" fill="'+FIG_ALT+'" text-anchor="end">y = '+fmt(o.asymY)+'</text>';
-  }
-  if(o.asymX!==undefined&&o.asymX>=x0&&o.asymX<=x1){
-    out+='<line x1="'+fmt(X(o.asymX),1)+'" y1="'+padT+'" x2="'+fmt(X(o.asymX),1)+'" y2="'+(H-padB)+'" stroke="'+FIG_ALT+'" stroke-width="1.4" stroke-dasharray="6 4"/>';
-    out+='<text x="'+fmt(X(o.asymX)+5,1)+'" y="'+(padT+24)+'" font-size="10" fill="'+FIG_ALT+'">x = '+fmt(o.asymX)+'</text>';
-  }
-  if(fn){
-    var d=fnPathD(fn,X,Y,x0,x1,y0,y1,o.N);
-    if(d)out+='<path d="'+d+'" fill="none" stroke="'+(o.color||FIG_ACC)+'" stroke-width="2.2"/>';
-  }
-  (o.extraFns||[]).forEach(function(ef){
-    var dd=fnPathD(ef.fn,X,Y,x0,x1,y0,y1,o.N);
-    if(dd)out+='<path d="'+dd+'" fill="none" stroke="'+(ef.color||FIG_ALT)+'" stroke-width="2"/>';
-  });
-  (o.points||[]).forEach(function(p,i){
-    out+='<circle cx="'+fmt(X(p[0]),1)+'" cy="'+fmt(Y(p[1]),1)+'" r="3.6" fill="'+FIG_ALT+'"/>';
-    if(o.pointLabels&&o.pointLabels[i])out+='<text x="'+fmt(X(p[0])+7,1)+'" y="'+fmt(Y(p[1])-7,1)+'" font-size="10" fill="'+FIG_INK+'">'+o.pointLabels[i]+'</text>';
-  });
-  return out+'</svg>';
-}
-function u8logFig(bv){ /* graph of y = log base bv of x, landmarks (1, 0) and (bv, 1) marked (Tranche 4) */
+function u8logFig(bv,showEq){ /* graph of y = log base bv of x, landmarks (1, 0) and (bv, 1) marked (Tranche 4). showEq prints the asymptote equation; callers pass it only where the question does not ask the asymptote or the domain (fig-honesty-B) */
   var x1=Math.max(Math.pow(bv,2),Math.pow(bv,-2))+1;
   var gx=x1>60?10:x1>20?5:x1>8?2:1;
-  return fnPlotSVG(function(x){return Math.log(x)/Math.log(bv);},0,x1,-2.4,2.4,{gx:gx,gy:1,labelX:true,labelY:true,asymX:0,points:[[1,0],[bv,1]]});
+  return functionPlotSVG(function(x){return Math.log(x)/Math.log(bv);},0,x1,-2.4,2.4,{gx:gx,gy:1,labelX:true,labelY:true,asymX:0,showAsymptoteEquations:!!showEq,points:[[1,0],[bv,1]]});
 }
 function u8invSVG(c){
   var ox = 70, oy = 135, u = 20, tmax = c === 2 ? 2.3 : 1.6;
@@ -7743,27 +7662,27 @@ E("u7-pk-sketch-log",7,["3.41"],1,"gen",function(){
   var ask = pick(["xint","asym","valc","val1","domain","range","dir"]);
   if (ask === "xint"){ q=mcq("What is the \\(x\\)-intercept of the graph of \\(" + fn + "\\)?",
     "\\(1\\)", ["\\(0\\)", "\\(" + cs + "\\)", "\\(-1\\)"],
-    "The graph crosses the \\(x\\)-axis where \\(" + u8L(cs, "x") + " = 0\\). Since \\(" + cs + "^0 = 1\\), this happens at \\(x = 1\\).", {ask:ask, c:cs});q.figure=u8logFig(C.v);return q; }
+    "The graph crosses the \\(x\\)-axis where \\(" + u8L(cs, "x") + " = 0\\). Since \\(" + cs + "^0 = 1\\), this happens at \\(x = 1\\).", {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "asym"){ q=mcq("What is the vertical asymptote of the graph of \\(" + fn + "\\)?",
     "\\(x = 0\\)", ["\\(y = 0\\)", "\\(x = 1\\)", "\\(x = " + cs + "\\)"],
-    "The argument \\(x\\) must stay positive, and as \\(x\\) approaches \\(0\\) the values drop without bound, so the graph approaches the line \\(x = 0\\) but never touches it.", {ask:ask, c:cs});q.figure=u8logFig(C.v);return q; }
+    "The argument \\(x\\) must stay positive, and as \\(x\\) approaches \\(0\\) the values drop without bound, so the graph approaches the line \\(x = 0\\) but never touches it.", {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "valc"){ q=mcq("What is the value of \\(" + fn + "\\) at \\(x = " + cs + "\\)?",
     "\\(1\\)", ["\\(0\\)", "\\(" + cs + "\\)", "\\(-1\\)"],
-    "A logarithm gives the exponent on its base: \\(" + u8L(cs, cs) + " = 1\\) because \\(" + cs + "^1 = " + cs + "\\).", {ask:ask, c:cs});q.figure=u8logFig(C.v);return q; }
+    "A logarithm gives the exponent on its base: \\(" + u8L(cs, cs) + " = 1\\) because \\(" + cs + "^1 = " + cs + "\\).", {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "val1"){ q=mcq("What is the value of \\(" + fn + "\\) at \\(x = 1\\)?",
     "\\(0\\)", ["\\(1\\)", "\\(" + cs + "\\)", "undefined"],
-    "Since \\(" + cs + "^0 = 1\\), the exponent is \\(0\\): \\(" + u8L(cs, "1") + " = 0\\).", {ask:ask, c:cs});q.figure=u8logFig(C.v);return q; }
+    "Since \\(" + cs + "^0 = 1\\), the exponent is \\(0\\): \\(" + u8L(cs, "1") + " = 0\\).", {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "domain"){ q=mcq("What is the domain of \\(" + fn + "\\)?",
     "\\(x > 0\\)", ["\\(x \\ge 0\\)", "\\(x < 0\\)", "all real numbers"],
-    "A logarithm is defined only for positive arguments, so \\(x > 0\\).", {ask:ask, c:cs});q.figure=u8logFig(C.v);return q; }
+    "A logarithm is defined only for positive arguments, so \\(x > 0\\).", {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
   if (ask === "range"){ q=mcq("What is the range of \\(" + fn + "\\)?",
     "all real numbers", ["\\(y > 0\\)", "\\(y \\ge 0\\)", "\\(y < 0\\)"],
-    "As \\(x\\) grows, the logarithm grows without bound, and as \\(x\\) approaches \\(0\\) it falls without bound, so every real value occurs.", {ask:ask, c:cs});q.figure=u8logFig(C.v);return q; }
+    "As \\(x\\) grows, the logarithm grows without bound, and as \\(x\\) approaches \\(0\\) it falls without bound, so every real value occurs.", {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q; }
   var inc = C.v > 1;
   var q=mcq("As \\(x\\) increases, the values of \\(" + fn + "\\)",
     inc ? "increase" : "decrease",
     [inc ? "decrease" : "increase", "stay the same", "increase, then decrease"],
-    (inc ? "The base \\(" + cs + "\\) is greater than \\(1\\), so larger inputs need larger exponents: the graph rises." : "The base \\(" + cs + "\\) is between \\(0\\) and \\(1\\), so larger inputs need smaller exponents: the graph falls."), {ask:ask, c:cs});q.figure=u8logFig(C.v);return q;
+    (inc ? "The base \\(" + cs + "\\) is greater than \\(1\\), so larger inputs need larger exponents: the graph rises." : "The base \\(" + cs + "\\) is between \\(0\\) and \\(1\\), so larger inputs need smaller exponents: the graph falls."), {ask:ask, c:cs});q.figure=u8logFig(C.v, ask!=="asym" && ask!=="domain");return q;
 });
 E("u7-pk-laws-equivalent",7,["3.41"],2,"gen",function(){
   var b = pick([2,3,5,10]);

@@ -814,7 +814,7 @@ E("u2-sketch-mirror",2,["4.32"],2,"gen",function(){
     "\\[ x = \\frac{-b}{2a} = \\frac{"+(-b)+"}{"+(2*a)+"} = "+p+" \\]"+
     "Points on a parabola with the same y-coordinate sit the same distance from the axis of symmetry, on opposite sides. The given point is "+d+" unit"+(d>1?"s":"")+" from the axis, so the other point with y-coordinate "+y1+" is "+d+" unit"+(d>1?"s":"")+" on the other side, at \\(x = "+x2+"\\). The x-coordinate is <b>"+x2+"</b>.",
     {a:a, p:p, x1:x1, x2:x2});
-  qn.figure=parabolaSVG(a,b,c,{labels:"values",marks:[{x:x1,y:y1},{x:x2,y:y1}]});
+  qn.figure=parabolaSVG(a,b,c,{labels:"values",marks:[{x:x1,y:y1}]}); /* given point only; the asked mirror point was dotted too (fig-honesty-B) */
   return qn;
 });
 

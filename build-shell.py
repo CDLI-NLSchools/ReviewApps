@@ -19,6 +19,7 @@ courses.js or the chassis source:
 """
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -7100,6 +7101,28 @@ def _patch_tri_rot(text, where):
         raise SystemExit(f"FIGMATH: triSVG layout line not found exactly once in {where}")
     return text.replace(_TRI_OLD, _TRI_NEW, 1)
 html = _patch_tri_rot(html, "the built shell")
+
+# twoTriSVG becomes a wrapper (stage 2B): the math-2201 chain builder
+# is promoted into figmath as chainedTrianglesSVG, with null-able
+# angle slots, and twoTriSVG lives there as its old labelling. The
+# chassis body has to go or two function declarations would compete
+# in one script block and the winner would be an accident of order.
+# Anchored on the signature and the transversalSVG that follows it in
+# both the chassis and play.html's helper copy (their bodies differ
+# only in the aria language); loud if neither the body nor the
+# removal note is found exactly once.
+_TWOTRI_NOTE = "/* twoTriSVG: chassis body removed in stage 2B; the wrapper on chainedTrianglesSVG is in figmath below. See build-shell.py. */\n"
+_TWOTRI_RE = re.compile(
+    r"function twoTriSVG\(AB,BC,angB,AC,CD,AD,angDAC,angD\)\{.*?\n\}\n"
+    r"(?=function transversalSVG\()", re.S)
+def _drop_two_tri(text, where):
+    if text.count(_TWOTRI_NOTE) == 1 and not _TWOTRI_RE.search(text):
+        return text
+    hits = _TWOTRI_RE.findall(text)
+    if len(hits) != 1:
+        raise SystemExit(f"FIGMATH: chassis twoTriSVG body not found exactly once in {where} ({len(hits)})")
+    return _TWOTRI_RE.sub(lambda m: _TWOTRI_NOTE, text, count=1)
+html = _drop_two_tri(html, "the built shell")
 _map_anchor = "/* ============ curriculum map (from the active course configuration) ============ */"
 if html.count(_map_anchor) != 1:
     raise SystemExit("FIGKIT: curriculum map anchor not found exactly once in the built shell")
@@ -7197,5 +7220,6 @@ else:
         raise SystemExit("FIGKIT: curriculum map anchor not found exactly once in play.html")
     _ph = _ph.replace(_map_anchor, _figkit + "\n\n" + _map_anchor, 1)
 _ph = _patch_tri_rot(_ph, "play.html")
+_ph = _drop_two_tri(_ph, "play.html")
 _play.write_text(_ph, encoding="utf-8")
 print(f"synced figkit into {_play} ({len(_figkit)} chars)")

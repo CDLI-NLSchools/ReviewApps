@@ -18,166 +18,13 @@ function FR(n,d){return "\\frac{"+n+"}{"+d+"}";}
 function MV(s){return "\\("+s+"\\)";}
 
 /* ================= graph helpers for Units 2 to 4 ================= */
-function plotSVG(fn,x0,x1,y0,y1,o){
-  o=o||{};var W=440,H=250,pad=26;
-  var X=function(x){return pad+(x-x0)/(x1-x0)*(W-2*pad);};
-  var Y=function(y){return H-pad-(y-y0)/(y1-y0)*(H-2*pad);};
-  var out='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:440px;background:#fff;border:1px solid #d8d2c4;border-radius:6px" xmlns="http://www.w3.org/2000/svg">';
-  var gsx=o.gx||1,gsy=o.gy||1,gx,gy,xidx=0;
-  for(gx=Math.ceil(x0/gsx)*gsx;gx<=x1;gx+=gsx,xidx++){out+='<line x1="'+fmt(X(gx),1)+'" y1="'+pad+'" x2="'+fmt(X(gx),1)+'" y2="'+(H-pad)+'" stroke="#eae5d6" stroke-width="1"/>';
-    if(o.labelX&&(!o.labelEvery||xidx%o.labelEvery===0))out+='<text x="'+fmt(X(gx),1)+'" y="'+(H-6)+'" font-size="9" fill="#5a5344" text-anchor="middle">'+fmt(gx)+'</text>';}
-  for(gy=Math.ceil(y0/gsy)*gsy;gy<=y1;gy+=gsy){out+='<line x1="'+pad+'" y1="'+fmt(Y(gy),1)+'" x2="'+(W-pad)+'" y2="'+fmt(Y(gy),1)+'" stroke="#eae5d6" stroke-width="1"/>';
-    if(o.labelY&&gy!==0)out+='<text x="'+(pad-4)+'" y="'+fmt(Y(gy)+3,1)+'" font-size="9" fill="#5a5344" text-anchor="end">'+fmt(gy)+'</text>';}
-  if(y0<0&&y1>0)out+='<line x1="'+pad+'" y1="'+fmt(Y(0),1)+'" x2="'+(W-pad)+'" y2="'+fmt(Y(0),1)+'" stroke="#17352a" stroke-width="1.3"/>';
-  if(x0<0&&x1>0)out+='<line x1="'+fmt(X(0),1)+'" y1="'+pad+'" x2="'+fmt(X(0),1)+'" y2="'+(H-pad)+'" stroke="#17352a" stroke-width="1.3"/>';
-  out+='<text x="'+(W-pad-2)+'" y="'+fmt(Y(0)-6,1)+'" font-size="12" fill="#17352a" text-anchor="end">x</text>';
-  out+='<text x="'+fmt(X(0)+6,1)+'" y="'+(pad-8)+'" font-size="12" fill="#17352a">y</text>';
-  if(!o.nocurve&&fn){
-    out+=clipCurveSVG(fn,X,Y,x0,x1,y0,y1);
-  }
-  (o.points||[]).forEach(function(p){out+='<circle cx="'+fmt(X(p[0]),1)+'" cy="'+fmt(Y(p[1]),1)+'" r="3.6" fill="#b3541e"/>';});
-  return out+'</svg>';
-}
-/* clipCurveSVG (Nov 20, 2026): draw fn clipped to the plot window.
-   The curve stops where it leaves the window, the crossing point
-   interpolated (no clamping shelves along the edges). A clipped end
-   of an unrestricted graph carries a small arrowhead: exits through
-   the window edge, and left/right edge ends whose function is still
-   defined just outside the window. An end where the function is
-   undefined beyond (a domain endpoint) gets no arrowhead. A jump
-   across the whole window within one sample step is treated as an
-   asymptote and left open. */
-function clipCurveSVG(fn,X,Y,x0,x1,y0,y1){
-  var N=240,i,x,y,dx=(x1-x0)/N,segs=[],cur=null,px=0,py=0,ps=-1;
-  function st(v){return (typeof v!=="number"||!isFinite(v))?0:(v>y1?2:(v<y0?3:1));}
-  function cx(xa,ya,xb,yb,bnd){var t=(bnd-ya)/(yb-ya);return [xa+(xb-xa)*t,bnd];}
-  function begin(p,clip){cur={pts:[p],sc:clip,ec:false};}
-  function finish(clip){if(cur){cur.ec=clip;if(cur.pts.length>=2)segs.push(cur);cur=null;}}
-  for(i=0;i<=N;i++){
-    x=x0+dx*i;
-    try{y=fn(x);}catch(e){y=NaN;}
-    var s=st(y);
-    if(s===1){
-      if(ps===1&&cur)cur.pts.push([x,y]);
-      else if(ps===2||ps===3){var c1=cx(px,py,x,y,ps===2?y1:y0);begin(c1,true);cur.pts.push([x,y]);}
-      else begin([x,y],false);
-    }else if(s===2||s===3){
-      if(ps===1&&cur){cur.pts.push(cx(px,py,x,y,s===2?y1:y0));finish(true);}
-      else if((ps===2&&s===3)||(ps===3&&s===2)){
-        if(Math.abs(y-py)<=1.5*(y1-y0))segs.push({pts:[cx(px,py,x,y,ps===2?y1:y0),cx(px,py,x,y,s===2?y1:y0)],sc:true,ec:true});
-      }
-    }else if(ps===1)finish(false);
-    px=x;py=y;ps=s;
-  }
-  if(cur){var cont=false;try{var yv=fn(x1+dx);cont=(typeof yv==="number"&&isFinite(yv));}catch(e){}finish(cont?"edge":false);}
-  if(segs.length&&segs[0].sc===false&&segs[0].pts[0][0]===x0){
-    var cont0=false;try{var yv0=fn(x0-dx);cont0=(typeof yv0==="number"&&isFinite(yv0));}catch(e){}
-    if(cont0)segs[0].sc="edge";
-  }
-  function arrow(p,q){ /* arrowhead at pixel point p, pointing away from pixel point q */
-    var ax=p[0]-q[0],ay=p[1]-q[1],mag=Math.sqrt(ax*ax+ay*ay);if(!mag)return "";
-    var ux=ax/mag,uy=ay/mag,bx=p[0]-ux*8,by=p[1]-uy*8,ox=-uy*3.8,oy=ux*3.8;
-    return '<polygon points="'+fmt(p[0],1)+","+fmt(p[1],1)+" "+fmt(bx+ox,1)+","+fmt(by+oy,1)+" "+fmt(bx-ox,1)+","+fmt(by-oy,1)+'" fill="#0f766e"/>';
-  }
-  var out="",k,seg,pp,pa,pb;
-  for(k=0;k<segs.length;k++){seg=segs[k];
-    pp=seg.pts.map(function(q){return [X(q[0]),Y(q[1])];});
-    out+='<polyline points="'+pp.map(function(q){return fmt(q[0],1)+","+fmt(q[1],1);}).join(" ")+'" fill="none" stroke="#0f766e" stroke-width="2.2"/>';
-    if(seg.ec){pa=pp[pp.length-1];pb=pp[pp.length-2];out+=arrow(pa,pb);}
-    if(seg.sc){pa=pp[0];pb=pp[1];out+=arrow(pa,pb);}
-  }
-  return out;
-}
+/* The function plotters that lived here were promoted into the shell in stage 2B as functionPlotSVG and clipCurveSVG, snippets/figmath.js.txt. */
 function tblHTML(xs,ys,xh,yh){
   var s='<table><tr><th>'+xh+'</th>';xs.forEach(function(x){s+='<td>'+x+'</td>';});
   s+='</tr><tr><th>'+yh+'</th>';ys.forEach(function(y){s+='<td>'+(y===null?'?':y)+'</td>';});
   return s+'</tr></table>';
 }
 
-/* ================= Graphics pass tranche 4 builders (ported from the Math 3200 helpers) ================= */
-// fnPathD: sample fn on [x0,x1]; skip non-finite values and break the path
-// on jumps (asymptotes) instead of drawing false lines. No clamping.
-function fnPathD(fn,X,Y,x0,x1,y0,y1,N){
-  N=N||240;var d="",pen=false,py=0,i,x,y;
-  for(i=0;i<=N;i++){
-    x=x0+(x1-x0)*i/N;
-    try{y=fn(x);}catch(e){y=NaN;}
-    if(typeof y!=="number"||!isFinite(y)||y<y0||y>y1){pen=false;continue;}
-    if(pen&&Math.abs(y-py)>0.75*(y1-y0)){pen=false;}
-    d+=(pen?"L ":"M ")+fmt(X(x),1)+" "+fmt(Y(y),1)+" ";
-    pen=true;py=y;
-  }
-  return d;
-}
-function fnPlotSVG(fn,x0,x1,y0,y1,o){
-  o=o||{};
-  var i,x,y;
-  if(y0===undefined||y1===undefined){
-    var lo=Infinity,hi=-Infinity;
-    for(i=0;i<=400;i++){
-      x=x0+(x1-x0)*i/400;
-      try{y=fn(x);}catch(e){y=NaN;}
-      if(typeof y==="number"&&isFinite(y)){if(y<lo)lo=y;if(y>hi)hi=y;}
-    }
-    if(!isFinite(lo)){lo=-1;hi=1;}
-    if(o.asymY!==undefined){lo=Math.min(lo,o.asymY);hi=Math.max(hi,o.asymY);}
-    var padY=(hi-lo)*0.15+0.5;
-    if(y0===undefined)y0=Math.floor((lo-padY)*2)/2;
-    if(y1===undefined)y1=Math.ceil((hi+padY)*2)/2;
-    if(y1-y0<1)y1=y0+1;
-  }
-  var W=440,H=250,padL=30,padR=12,padT=10,padB=24;
-  var X=function(x){return padL+(x-x0)/(x1-x0)*(W-padL-padR);};
-  var Y=function(y){return H-padB-(y-y0)/(y1-y0)*(H-padT-padB);};
-  var out='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:440px;background:#fff;border:1px solid #d8d2c4;border-radius:6px" xmlns="http://www.w3.org/2000/svg">';
-  function labFmt(v,labels){
-    if(labels){for(var j=0;j<labels.length;j++){if(Math.abs(labels[j][0]-v)<1e-6)return labels[j][1];}}
-    return fmt(v);
-  }
-  var gx=o.gx||1,gy=o.gy||1,g,idx;
-  if((x1-x0)/gx<=220){
-    idx=0;
-    for(g=Math.ceil(x0/gx)*gx;g<=x1+1e-9;g+=gx,idx++){
-      out+='<line x1="'+fmt(X(g),1)+'" y1="'+padT+'" x2="'+fmt(X(g),1)+'" y2="'+(H-padB)+'" stroke="#eae5d6" stroke-width="1"/>';
-      if(o.labelX&&(!o.labelEvery||idx%o.labelEvery===0))
-        out+='<text x="'+fmt(X(g),1)+'" y="'+(H-6)+'" font-size="9" fill="#5a5344" text-anchor="middle">'+labFmt(g,o.xLabels)+'</text>';
-    }
-  }
-  if((y1-y0)/gy<=220){
-    for(g=Math.ceil(y0/gy)*gy;g<=y1+1e-9;g+=gy){
-      out+='<line x1="'+padL+'" y1="'+fmt(Y(g),1)+'" x2="'+(W-padR)+'" y2="'+fmt(Y(g),1)+'" stroke="#eae5d6" stroke-width="1"/>';
-      if(o.labelY&&!(g===0&&o.labelX))
-        out+='<text x="'+(padL-4)+'" y="'+fmt(Y(g)+3,1)+'" font-size="9" fill="#5a5344" text-anchor="end">'+labFmt(g,o.yLabels)+'</text>';
-    }
-  }
-  if(y0<0&&y1>0)out+='<line x1="'+padL+'" y1="'+fmt(Y(0),1)+'" x2="'+(W-padR)+'" y2="'+fmt(Y(0),1)+'" stroke="'+FIG_INK+'" stroke-width="1.3"/>';
-  if(x0<0&&x1>0)out+='<line x1="'+fmt(X(0),1)+'" y1="'+padT+'" x2="'+fmt(X(0),1)+'" y2="'+(H-padB)+'" stroke="'+FIG_INK+'" stroke-width="1.3"/>';
-  var xLabY=(y0<0&&y1>0)?Y(0):(H-padB);
-  out+='<text x="'+(W-padR-2)+'" y="'+fmt(xLabY-6,1)+'" font-size="12" fill="'+FIG_INK+'" text-anchor="end">x</text>';
-  var yLabX=(x0<0&&x1>0)?X(0):padL;
-  out+='<text x="'+fmt(yLabX+6,1)+'" y="'+(padT+10)+'" font-size="12" fill="'+FIG_INK+'">y</text>';
-  if(o.asymY!==undefined&&o.asymY>y0&&o.asymY<y1){
-    out+='<line x1="'+padL+'" y1="'+fmt(Y(o.asymY),1)+'" x2="'+(W-padR)+'" y2="'+fmt(Y(o.asymY),1)+'" stroke="'+FIG_ALT+'" stroke-width="1.4" stroke-dasharray="6 4"/>';
-    out+='<text x="'+(W-padR-4)+'" y="'+fmt(Y(o.asymY)-5,1)+'" font-size="10" fill="'+FIG_ALT+'" text-anchor="end">y = '+fmt(o.asymY)+'</text>';
-  }
-  if(o.asymX!==undefined&&o.asymX>=x0&&o.asymX<=x1){
-    out+='<line x1="'+fmt(X(o.asymX),1)+'" y1="'+padT+'" x2="'+fmt(X(o.asymX),1)+'" y2="'+(H-padB)+'" stroke="'+FIG_ALT+'" stroke-width="1.4" stroke-dasharray="6 4"/>';
-    out+='<text x="'+fmt(X(o.asymX)+5,1)+'" y="'+(padT+24)+'" font-size="10" fill="'+FIG_ALT+'">x = '+fmt(o.asymX)+'</text>';
-  }
-  if(fn){
-    var d=fnPathD(fn,X,Y,x0,x1,y0,y1,o.N);
-    if(d)out+='<path d="'+d+'" fill="none" stroke="'+(o.color||FIG_ACC)+'" stroke-width="2.2"/>';
-  }
-  (o.extraFns||[]).forEach(function(ef){
-    var dd=fnPathD(ef.fn,X,Y,x0,x1,y0,y1,o.N);
-    if(dd)out+='<path d="'+dd+'" fill="none" stroke="'+(ef.color||FIG_ALT)+'" stroke-width="2"/>';
-  });
-  (o.points||[]).forEach(function(p,i){
-    out+='<circle cx="'+fmt(X(p[0]),1)+'" cy="'+fmt(Y(p[1]),1)+'" r="3.6" fill="'+FIG_ALT+'"/>';
-    if(o.pointLabels&&o.pointLabels[i])out+='<text x="'+fmt(X(p[0])+7,1)+'" y="'+fmt(Y(p[1])-7,1)+'" font-size="10" fill="'+FIG_INK+'">'+o.pointLabels[i]+'</text>';
-  });
-  return out+'</svg>';
-}
 
 /* ================= Venn builders, moved from bank-u7.js (Graphics pass tranche 4) ================= */
 function venn3(aO,bO,cO,ab,ac,bc,abc,none,lA,lB,lC){
@@ -1015,18 +862,18 @@ E("u2-turning-points-graph",2,["3.17"],1,"gen",function(){
   if(kind==="quad"){var s=pick([1,-1]),h=ri(-2,2),k=ri(-3,3);fn=function(x){return s*(x-h)*(x-h)+k;};tp=1;
     var q=mcq("The graph of \\(f(x) = "+quadS(s,-2*s*h,s*h*h+k)+"\\) is shown. How many <b>turning points</b> does the graph have?","1",["0","2","3"],
       "The graph is a parabola with a single vertex, so it changes direction exactly once: <b>1 turning point</b>.",{kind:kind});
-    q.figure=plotSVG(fn,-6,6,-8,12);return q;}
+    q.figure=functionPlotSVG(fn,-6,6,-8,12);return q;}
   if(kind==="cubic2"){var s2=pick([1,-1]),u=pick([1,1.5]),k2=ri(-3,3);fn=function(x){return s2*(x*x*x-3*u*u*x)+k2;};tp=2;
     var cc=-3*u*u*s2;
     var eq2=(s2<0?"-":"")+"x^3 "+(cc>=0?"+ ":"- ")+fmt(Math.abs(cc))+"x "+(k2>=0?"+ ":"- ")+Math.abs(k2);
     var q2=mcq("The graph of \\(f(x) = "+eq2+"\\) is shown. How many <b>turning points</b> does the graph have?","2",["0","1","3"],
       "The cubic rises (or falls), flattens into a local maximum, turns again at a local minimum, then continues: it changes direction twice, so there are <b>2 turning points</b>.",{kind:kind});
-    q2.figure=plotSVG(fn,-4.5,4.5,-20,20);return q2;}
+    q2.figure=functionPlotSVG(fn,-4.5,4.5,-20,20);return q2;}
   var s3=pick([1,-1]),k3=ri(-4,4);fn=function(x){return s3*(x*x*x+x)+k3;};
   var eq3=(s3<0?"-":"")+"x^3 "+(s3>0?"+ ":"- ")+"x "+(k3>=0?"+ ":"- ")+Math.abs(k3);
   var q3=mcq("The graph of \\(f(x) = "+eq3+"\\) is shown. How many <b>turning points</b> does the graph have?","0",["1","2","3"],
     "This cubic keeps moving in the same direction the whole way across; it may flatten briefly but never changes direction, so there are <b>0 turning points</b>.",{kind:kind});
-  q3.figure=plotSVG(fn,-3.5,3.5,-22,22);return q3;
+  q3.figure=functionPlotSVG(fn,-3.5,3.5,-22,22);return q3;
 });
 // LEVELBASIS: u2-end-behaviour=one cued step
 E("u2-end-behaviour",2,["3.18"],1,"gen",function(){
@@ -1091,7 +938,7 @@ E("u2-match-equation-graph",2,["3.19"],2,"gen",function(){
     {r1:r1,r2:r2,r3:r3,a:a});
   var ys=[];for(var gx=-5.5;gx<=5.5;gx+=0.25)ys.push(fn(gx));
   var mx=Math.max.apply(null,ys.map(Math.abs));mx=Math.min(Math.max(mx,10),80);
-  q.figure=plotSVG(fn,-5.5,5.5,-mx,mx);
+  q.figure=functionPlotSVG(fn,-5.5,5.5,-mx,mx);
   return q;
 });
 // LEVELBASIS: u2-match-by-characteristics=taught procedure, multi-step
@@ -1123,7 +970,7 @@ E("u2-scatter-type",2,["3.20"],2,"gen",function(){
     ["Linear","Quadratic","Cubic"].filter(function(v){return v!==(type==="linear"?"Linear":(type==="quadratic"?"Quadratic":"Cubic"));}).concat(["Constant"]),
     (type==="linear"?"The points follow a steady upward trend with roughly equal steps, the signature of a linear fit.":(type==="quadratic"?"The points fall and then rise in a single smooth U-turn (a parabola shape), the signature of a quadratic fit.":"The points sweep from low to high with an S-shaped flattening in the middle, the signature of a cubic fit."))+" The best fit is <b>"+(type==="linear"?"linear":(type==="quadratic"?"quadratic":"cubic"))+"</b>.",
     {type:type});
-  q.figure=plotSVG(null,Math.min.apply(null,xs)-1,Math.max.apply(null,xs)+1,y0,y1,{nocurve:true,points:pts});
+  q.figure=functionPlotSVG(null,Math.min.apply(null,xs)-1,Math.max.apply(null,xs)+1,y0,y1,{nocurve:true,points:pts});
   return q;
 });
 // LEVELBASIS: u2-graph-characteristics=direct recall
@@ -1137,7 +984,7 @@ E("u2-graph-characteristics",2,["3.17"],1,"gen",function(){
       "\\(\\{y \\mid "+corr+", \\ y \\in \\mathbb{R}\\}\\)",
       ["\\(\\{y \\mid y \\ge "+(-k)+", \\ y \\in \\mathbb{R}\\}\\)","\\(\\{y \\mid "+(s>0?("y \\le "+k):("y \\ge "+k))+", \\ y \\in \\mathbb{R}\\}\\)","\\(\\{y \\mid y \\in \\mathbb{R}\\}\\)"],
       "The vertex of the parabola is at \\(y = "+k+"\\) and the graph "+(s>0?"opens upward, so every value from "+k+" upward occurs":"opens downward, so every value from "+k+" downward occurs")+". The range is <b>\\(\\{y \\mid "+corr+"\\}\\)</b>.",{feat:feat,k:k});
-    q.figure=plotSVG(fn,-6,6,-10,14);return q;
+    q.figure=functionPlotSVG(fn,-6,6,-10,14);return q;
   }
   if(feat==="xint"){
     var r1=ri(-4,4),r2=ri(-4,4),t=0;
@@ -1147,7 +994,7 @@ E("u2-graph-characteristics",2,["3.17"],1,"gen",function(){
     var q2=mcq("How many <b>x-intercepts</b> does the graphed polynomial function have?",
       ""+distinct,["0","1","2","3"].filter(function(v){return v!==""+distinct;}),
       "Count where the curve crosses the x-axis: it crosses at "+distinct+" distinct point"+(distinct===1?"":"s")+", so there are <b>"+distinct+" x-intercepts</b>.",{feat:feat,distinct:distinct});
-    q2.figure=plotSVG(fn2,-6,6,-30,30);return q2;
+    q2.figure=functionPlotSVG(fn2,-6,6,-30,30);return q2;
   }
   var k3=pick([-6,-3,2,4,6]),a3=pick([1,-1]),h3=ri(-2,1),Y3,vals3,g3=0;
   do{k3=pick([-6,-3,2,4,6]);a3=pick([1,-1]);h3=ri(-2,1);Y3=a3*h3*h3+k3;vals3=[Y3,k3,-Y3,a3*(h3+1)*(h3+1)+k3];g3++;}
@@ -1156,7 +1003,7 @@ E("u2-graph-characteristics",2,["3.17"],1,"gen",function(){
   var q3=mcq("What is the <b>y-intercept</b> of the graphed polynomial function?",
     ""+Y3,[""+k3,""+(-Y3),""+(a3*(h3+1)*(h3+1)+k3)],
     "The y-intercept is where the curve crosses the y-axis, at \\(x = 0\\). Reading the graph there gives <b>"+Y3+"</b>. (The vertex value "+k3+" is the distractor: it is read at the turning point, not at the y-axis.)",{feat:feat});
-  q3.figure=plotSVG(fn3,-6,6,-10,14);return q3;
+  q3.figure=functionPlotSVG(fn3,-6,6,-10,14);return q3;
 });
 // Level audit Nov 25, 2026: retagged 1 to 2. The matching list bundles four characteristics (degree, leading coefficient sign, turning points, y-intercept); coordinating several graph readings to discriminate the options is Webb DOK 2, not a single read.
 // LEVELBASIS: u2-sketch-match=taught procedure, multi-step
@@ -1172,7 +1019,7 @@ E("u2-sketch-match",2,["3.17"],2,"gen",function(){
      "Degree 2, "+lc+" leading coefficient, 1 turning point, y-intercept "+fmt(Y),
      "Degree 3, "+lc+" leading coefficient, 0 turning points, y-intercept "+fmt(-Y)],
     "The graph has the S-shape and two direction changes of a cubic, its ends run "+(s>0?"from Quadrant III to Quadrant I (positive leading coefficient)":"from Quadrant II to Quadrant IV (negative leading coefficient)")+", and it crosses the y-axis at "+fmt(Y)+". The matching list is: <b>"+corr+"</b>.",{s:s,k:k,h:h});
-  q.figure=plotSVG(fn,-4.5,4.5,-20,20);return q;
+  q.figure=functionPlotSVG(fn,-4.5,4.5,-20,20);return q;
 });
 // LEVELBASIS: u2-interpret-model=taught procedure, multi-step
 E("u2-interpret-model",2,["3.21"],2,"var",varset([
@@ -1419,7 +1266,7 @@ E("u3-graph-amplitude",3,["7.2"],1,"gen",function(){
     corr,[""+(a+d),""+d,""+(2*a)],
     "The graph peaks at \\(y = "+(a+d)+"\\) and bottoms out at \\(y = "+(d-a)+"\\), so the midline is \\(y = "+d+"\\). The amplitude is the distance from the midline to a peak: \\("+ (a+d) +" - "+d+" = "+a+"\\). It is not the maximum value "+(a+d)+", which is the trap here.",
     {a:a,d:d,trig:trig});
-  q.figure=plotSVG(fn,0,720,-(a+Math.abs(d)+2),a+Math.abs(d)+2,{gx:90,gy:1,labelX:true,labelY:true});
+  q.figure=functionPlotSVG(fn,0,720,-(a+Math.abs(d)+2),a+Math.abs(d)+2,{gx:90,gy:1,labelX:true,labelY:true});
   return q;
 });
 // LEVELBASIS: u3-graph-period-midline=direct recall
@@ -1434,14 +1281,14 @@ E("u3-graph-period-midline",3,["7.2"],1,"gen",function(){
       ""+per,pd,
       "One complete cycle of the graph spans "+per+"° before the pattern repeats (measure peak to peak or start to start of a cycle). The period is <b>"+per+"°</b>. The coefficient \\(b = "+b+"\\) is not itself the period; the period is \\(\\frac{360^\\circ}{b}\\).",
       {feat:feat,b:b});
-    q.figure=plotSVG(fn,0,720,-(a+Math.abs(d)+2),a+Math.abs(d)+2,{gx:90,gy:1,labelX:true,labelY:true});
+    q.figure=functionPlotSVG(fn,0,720,-(a+Math.abs(d)+2),a+Math.abs(d)+2,{gx:90,gy:1,labelX:true,labelY:true});
     return q;
   }
   var q2=mcq("What is the <b>equation of the midline</b> (sinusoidal axis) of the function shown?",
     "y = "+d,["y = "+a,"y = "+(d+a),"y = "+(-d===0?1:-d)],
     "The graph oscillates evenly between \\(y = "+(d+a)+"\\) and \\(y = "+(d-a)+"\\); the midline sits halfway between them: \\(\\frac{"+(d+a)+" + ("+(d-a)+")}{2} = "+d+"\\). The midline is <b>\\(y = "+d+"\\)</b>.",
     {feat:feat,d:d});
-  q2.figure=plotSVG(fn,0,720,-(a+Math.abs(d)+2),a+Math.abs(d)+2,{gx:90,gy:1,labelX:true,labelY:true});
+  q2.figure=functionPlotSVG(fn,0,720,-(a+Math.abs(d)+2),a+Math.abs(d)+2,{gx:90,gy:1,labelX:true,labelY:true});
   return q2;
 });
 // LEVELBASIS: u3-graph-range=direct recall
@@ -1456,7 +1303,7 @@ E("u3-graph-range",3,["7.2"],1,"gen",function(){
      "\\(\\{y \\mid y \\le "+hi+", \\ y \\in \\mathbb{R}\\}\\)"],
     "The lowest point of the graph is \\(y = "+lo+"\\) and the highest is \\(y = "+hi+"\\), and the smooth wave takes every value in between. The range is <b>"+corr+"</b>. Forgetting the vertical shift gives the \\([-"+a+", "+a+"]\\) distractor.",
     {a:a,d:d});
-  q.figure=plotSVG(fn,0,720,lo-2,hi+2,{gx:90,gy:1,labelX:true,labelY:true});
+  q.figure=functionPlotSVG(fn,0,720,lo-2,hi+2,{gx:90,gy:1,labelX:true,labelY:true});
   return q;
 });
 // LEVELBASIS: u3-periodic-or-sinusoidal=recognition test
@@ -1474,7 +1321,7 @@ E("u3-periodic-or-sinusoidal",3,["7.3"],1,"gen",function(){
      fam==="parabola"?"The graph never repeats a cycle; it is a single U-shape, so it is not periodic (and therefore not sinusoidal either).":
      "The pattern does repeat, so the function is periodic, but the cycles are "+(fam==="triangle"?"straight-line zigzags":"flat steps")+", not the smooth wave shape of a sine or cosine curve. Every sinusoidal function is periodic, but not every periodic function is sinusoidal.")+" The answer is: <b>"+corr.toLowerCase()+"</b>.",
     {fam:fam});
-  q.figure=plotSVG(fn,0,x1,-3,4,{gx:1,gy:1});
+  q.figure=functionPlotSVG(fn,0,x1,-3,4,{gx:1,gy:1});
   return q;
 });
 // LEVELBASIS: u3-ferris-interpret=direct recall
@@ -1483,19 +1330,19 @@ E("u3-ferris-interpret",3,["7.3"],1,"var",varset([
     var q=mcq("The graph shows the height of a rider on a Ferris wheel at a St. John's fair, in metres, over time in minutes. Riders board at the lowest point of the ride. What is the <b>boarding height</b>?",
       "2 m",["9 m","16 m","7 m"],
       "Boarding happens at the lowest point of the graph. The curve bottoms out at 2 m (it peaks at 16 m, and the midline y = 9 m is the axle height). The boarding height is <b>2 m</b>.",{});
-    q.figure=plotSVG(fn,0,24,0,18,{gx:2,gy:2,labelX:true,labelY:true});return q;},
+    q.figure=functionPlotSVG(fn,0,24,0,18,{gx:2,gy:2,labelX:true,labelY:true});return q;},
   function(){var fn=function(t){return 11-9*Math.cos(22.5*t*Math.PI/180);};
     var q=mcq("The graph shows a rider's height on a Ferris wheel over one full rotation. The period of the graph is 16 minutes. What does the <b>period</b> represent in this situation?",
       "The time the wheel takes to complete one full rotation",
       ["The time it takes to first reach the very top of the wheel","The height of the centre (axle) of the wheel above the ground","The diameter of the wheel, measured from side to side"],
       "The period is the length of one complete cycle of the repeating pattern. Here one cycle is one full trip around the wheel, so the period is the time for one complete rotation, 16 minutes.",{});
-    q.figure=plotSVG(fn,0,16,0,22,{gx:2,gy:2,labelX:true,labelY:true});return q;},
+    q.figure=functionPlotSVG(fn,0,16,0,22,{gx:2,gy:2,labelX:true,labelY:true});return q;},
   function(){var fn=function(t){return 10-8*Math.cos(36*t*Math.PI/180);};
     var q=mcq("The graph shows a rider's height on a Ferris wheel, in metres, over time. The midline of the graph is \\(y = 10\\). What does the <b>midline</b> represent in this situation?",
       "The height of the wheel's centre (axle) above the ground",
       ["The greatest height a rider reaches at the top of the wheel","The diameter of the wheel, measured from side to side","The height above the ground where riders board the wheel"],
       "The height oscillates evenly between 2 m and 18 m around the midline y = 10. Halfway between the top and bottom of the ride is the centre of the wheel, so the midline gives the axle height, 10 m.",{});
-    q.figure=plotSVG(fn,0,10,0,20,{gx:1,gy:2,labelX:true,labelY:true});return q;}
+    q.figure=functionPlotSVG(fn,0,10,0,20,{gx:1,gy:2,labelX:true,labelY:true});return q;}
 ]));
 // LEVELBASIS: u3-eq-amplitude-period=direct recall
 E("u3-eq-amplitude-period",3,["7.4"],1,"gen",function(){
@@ -1575,7 +1422,7 @@ E("u3-eq-phase-shift",3,["7.4"],1,"var",varset([
       "In the form \\(y = a \\"+trig+" b(x - c) + d\\), the value inside the brackets with \\(x\\) gives the horizontal shift: here \\(c = "+c+"\\), so the graph moves "+(c>0?"right by "+c+"°":"left by "+(-c)+"°")+". The trap is reading the sign backwards: \\((x - "+Math.abs(c)+"^\\circ)\\) shifts right, not left.",
       {c:c});
     var x0=(c<0?-180:0);
-    q.figure=fnPlotSVG(sinFn(a,trig,b,c,d),x0,x0+720,d-a-1,d+a+1,{gx:15,gy:1,labelX:true,labelY:true,labelEvery:6,points:[[c,trig==="sin"?d:a+d]]});
+    q.figure=functionPlotSVG(sinFn(a,trig,b,c,d),x0,x0+720,d-a-1,d+a+1,{gx:15,gy:1,labelX:true,labelY:true,labelEvery:6,points:[[c,trig==="sin"?d:a+d]]});
     return q;
   }
 ]));
@@ -1589,7 +1436,7 @@ E("u3-match-eq-graph",3,["7.5"],2,"gen",function(){
     ["\\("+sinS(a,alt,b,0,d)+"\\)","\\("+sinS(a,trig,2*b,0,d)+"\\)","\\("+sinS(a,trig,b,0,-d)+"\\)"],
     "Read the graph: the maximum is "+(a+d)+" and the minimum is "+(d-a)+", giving amplitude "+a+" and midline \\(y = "+d+"\\). A full cycle takes "+(360/b)+"°, so \\(b = "+b+"\\). The curve "+(trig==="sin"?"starts on the midline and rises, the sine pattern":"starts at its maximum, the cosine pattern")+", which pins down the correct equation.",
     {a:a,b:b,d:d,trig:trig});
-  q.figure=plotSVG(fn,0,720,-(a+Math.abs(d)+2),a+Math.abs(d)+2,{gx:90,gy:1,labelX:true,labelY:true});
+  q.figure=functionPlotSVG(fn,0,720,-(a+Math.abs(d)+2),a+Math.abs(d)+2,{gx:90,gy:1,labelX:true,labelY:true});
   return q;
 });
 // LEVELBASIS: u3-build-equation=taught procedure, multi-step
@@ -1613,7 +1460,7 @@ E("u3-graph-full-equation",3,["7.2","7.5"],2,"gen",function(){
     ["\\("+sinS(a,"sin",1,-c,d)+"\\)","\\("+sinS(a,"cos",1,c,d)+"\\)","\\("+sinS(a,"sin",1,c,-d)+"\\)"],
     "Extract all four values from the graph: the maximum "+(a+d)+" and minimum "+(d-a)+" give amplitude "+a+" and midline \\(y = "+d+"\\); one cycle spans 360°, so \\(b = 1\\); and the rising midline crossing is shifted "+c+"° right of the origin, so the phase shift is \\(c = "+c+"^\\circ\\) in a sine model, so the equation is \\("+sinS(a,"sin",1,c,d)+"\\).",
     {a:a,c:c,d:d});
-  q.figure=plotSVG(fn,0,720,-(a+Math.abs(d)+2),a+Math.abs(d)+2,{gx:30,gy:1,labelX:true,labelY:true,labelEvery:3});
+  q.figure=functionPlotSVG(fn,0,720,-(a+Math.abs(d)+2),a+Math.abs(d)+2,{gx:30,gy:1,labelX:true,labelY:true,labelEvery:3});
   return q;
 });
 // LEVELBASIS: u3-data-fit-params=direct recall
@@ -1622,7 +1469,7 @@ E("u3-data-fit-params",3,["7.6"],1,"gen",function(){
   while(d===a||2*a===d)d=pick([2,3,4,5,6,8,10]);
   var xs=[0,3,6,9,12],ys=[d,d+a,d,d-a,d];
   var tbl=tblHTML(xs,ys.map(function(v){return fmt(v);}),"Time (h)","Height (m)");
-  var fig=fnPlotSVG(null,-1,13,Math.floor(d-a)-1,Math.ceil(d+a)+1,{gx:3,gy:1,labelX:true,labelY:true,points:xs.map(function(x,ix){return [x,ys[ix]];})});
+  var fig=functionPlotSVG(null,-1,13,Math.floor(d-a)-1,Math.ceil(d+a)+1,{gx:3,gy:1,labelX:true,labelY:true,points:xs.map(function(x,ix){return [x,ys[ix]];})});
   if(feat==="amplitude"){
     var q=mcq("Heights of a tide in Petty Harbour are recorded every 3 hours. "+tbl+" Which value, in metres, is the <b>amplitude</b> of a sinusoidal model of this data?",
       fmt(a),[fmt(d),fmt(d+a),fmt(2*a)],
@@ -1642,7 +1489,7 @@ E("u3-data-equation",3,["7.6"],2,"gen",function(){
   var ys=(fam==="sin")?[d,d+a,d,d-a,d]:[d+a,d,d-a,d,d+a];
   var alt=(fam==="sin")?"cos":"sin";
   var tbl=tblHTML(xs,ys,"Time (h)","Depth (m)");
-  var fig=fnPlotSVG(null,-1,per+1,d-a-1,d+a+1,{gx:per/4,gy:1,labelX:true,labelY:true,points:xs.map(function(x,ix){return [x,ys[ix]];})});
+  var fig=functionPlotSVG(null,-1,per+1,d-a-1,d+a+1,{gx:per/4,gy:1,labelX:true,labelY:true,points:xs.map(function(x,ix){return [x,ys[ix]];})});
   function eqFor(aa,tr,bb,dd){return sinS(aa,tr,bb,0,dd).replace("y =","D(t) =").replace("(x","(t");}
   var q=mcq("The depth of water at a wharf is recorded over one full tidal cycle. "+tbl+" Which equation, with \\(t\\) in hours, models the depth?",
     "\\("+eqFor(a,fam,b,d)+"\\)",
@@ -1884,7 +1731,7 @@ E("u4-graph-characteristics",4,["4.12"],1,"gen",function(){
       ["\\(\\{y \\mid y > "+A+", \\ y \\in \\mathbb{R}\\}\\)","\\(\\{y \\mid y \\ge 0, \\ y \\in \\mathbb{R}\\}\\)","\\(\\{y \\mid y \\in \\mathbb{R}\\}\\)"],
       "The curve stays above the x-axis and approaches it without ever touching: there are no zero or negative outputs, but every positive value occurs. The range is <b>\\(\\{y \\mid y > 0\\}\\)</b>. Note the curve passes through \\((0, "+A+")\\) but "+A+" is the y-intercept, not a boundary of the range.",
       {feat:feat,A:A,bp:bp});
-    q.figure=plotSVG(fn,win.x0,win.x1,win.y0,win.y1,{gx:1,gy:5,labelX:true});return q;
+    q.figure=functionPlotSVG(fn,win.x0,win.x1,win.y0,win.y1,{gx:1,gy:5,labelX:true});return q;
   }
   if(feat==="yint"){
     var ny=normOpts(""+A,yintDistrs());
@@ -1892,7 +1739,7 @@ E("u4-graph-characteristics",4,["4.12"],1,"gen",function(){
       ny[0],ny[1],
       "The y-intercept is where the curve crosses the y-axis, at \\(x = 0\\). Reading the graph there gives <b>"+A+"</b>.",
       {feat:feat,A:A,bp:bp});
-    q2.figure=plotSVG(fn,win.x0,win.x1,win.y0,win.y1,{gx:1,gy:5,labelX:true});return q2;
+    q2.figure=functionPlotSVG(fn,win.x0,win.x1,win.y0,win.y1,{gx:1,gy:5,labelX:true});return q2;
   }
   var growth=bv>1;
   var q3=mcq("Which statement describes the graphed exponential function?",
@@ -1902,7 +1749,7 @@ E("u4-graph-characteristics",4,["4.12"],1,"gen",function(){
      "Its range includes negative values"],
     "Reading left to right, the curve "+(growth?"climbs steadily, so the function is increasing":"falls steadily toward the x-axis, so the function is decreasing")+". An exponential of the form \\(y = a(b)^x\\) with \\(a > 0\\) never crosses the x-axis and never takes negative values, which rules out the other two statements.",
     {feat:feat,A:A,bp:bp});
-  q3.figure=plotSVG(fn,win.x0,win.x1,win.y0,win.y1,{gx:1,gy:5,labelX:true});return q3;
+  q3.figure=functionPlotSVG(fn,win.x0,win.x1,win.y0,win.y1,{gx:1,gy:5,labelX:true});return q3;
 });
 // LEVELBASIS: u4-eq-characteristics=direct recall
 E("u4-eq-characteristics",4,["4.13"],1,"gen",function(){
@@ -1957,7 +1804,7 @@ E("u4-match-graph",4,["4.11"],2,"gen",function(){
     ["\\(y = "+expS(A,recip[0],recip[1])+"\\)","\\(y = "+expS(A2,bp[0],bp[1])+"\\)","\\(y = "+expS(A2,recip[0],recip[1])+"\\)"],
     "Read two things off the graph: it crosses the y-axis at "+A+", so \\(a = "+A+"\\); and it is "+(bv>1?"increasing":"decreasing")+", so the base is "+(bv>1?"greater than 1":"between 0 and 1")+". Checking the value at \\(x = 1\\) (\\(y = "+fmt(A*bv)+"\\) on the graph) pins the base at \\("+fmt(bv)+"\\). Only the correct option matches the intercept, the direction, and the steepness.",
     {A:A,bp:bp});
-  q.figure=plotSVG(fn,-3,3.5,-4,Math.max(20,A*Math.pow(bv,2.5)+6),{gx:1,gy:5,labelX:true});
+  q.figure=functionPlotSVG(fn,-3,3.5,-4,Math.max(20,A*Math.pow(bv,2.5)+6),{gx:1,gy:5,labelX:true});
   return q;
 });
 // LEVELBASIS: u4-match-by-description=taught procedure, multi-step
@@ -2021,19 +1868,19 @@ E("u4-interpret-graph-model",4,["4.3"],2,"var",varset([
       "The initial population: 150 bacteria at time 0",
       ["The population of the sample after 150 hours","The time the bacteria take to double in size","The maximum population that the sample can hold"],
       "The crossing point is at t = 0, the start of the experiment, and its value is 150. In a model P(t) = a(b)^t, that starting value is a, the initial population.",{});
-    q.figure=plotSVG(fn,0,8,0,1300,{gx:1,gy:200,labelX:true,labelY:true});return q;},
+    q.figure=functionPlotSVG(fn,0,8,0,1300,{gx:1,gy:200,labelX:true,labelY:true});return q;},
   function(){var fn=function(t){return 18000*Math.pow(0.5,t/6);};
     var q=mcq("The graph models the value of a side-by-side ATV bought in Labrador, in dollars, over time in years. Which statement is correct?",
       "The value halves every 6 years, dropping toward $0 without ever reaching it",
       ["The value drops by $3000 every year, falling by the same amount year after year","The value reaches $0 after 36 years, dropping until nothing is left at all","The value halves every year, dropping by half with each year that passes"],
       "The curve falls by a constant ratio, not a constant amount: it passes $9000 at 6 years and $4500 at 12 years, halving every 6 years. Like all decay of the form a(b)^t with 0 < b < 1, it approaches $0 but mathematically never arrives.",{});
-    q.figure=plotSVG(fn,0,24,0,19000,{gx:2,gy:3000,labelX:true,labelY:true});return q;},
+    q.figure=functionPlotSVG(fn,0,24,0,19000,{gx:2,gy:3000,labelX:true,labelY:true});return q;},
   function(){var fn=function(t){return 60*Math.pow(3,t/4);};
     var q=mcq("The graph models the number of people who have heard a rumour in a school, over time in days. After how many days have 540 people heard the rumour?",
       "8 days",
       ["4 days","6 days","12 days"],
       "Read across from 540 on the vertical axis to the curve and down: the graph passes through (4, 180) and (8, 540), since the count triples every 4 days (60, 180, 540). It takes 8 days.",{});
-    q.figure=plotSVG(fn,0,10,0,2000,{gx:1,gy:250,labelX:true,labelY:true});return q;}
+    q.figure=functionPlotSVG(fn,0,10,0,2000,{gx:1,gy:250,labelX:true,labelY:true});return q;}
 ]));
 // LEVELBASIS: u4-solve-common-base=one cued step
 E("u4-solve-common-base",4,["4.7"],1,"gen",function(){
@@ -2647,7 +2494,7 @@ E("u5-interpret-graph",5,["4.4"],1,"gen",function(){
   var fn=function(x){return Math.log(x)/Math.log(b)+k;};
   var feats=["valueAt","factor","domain"];if(k>=-1&&k<=1)feats.push("xint");
   var feat=pick(feats),q;
-  var fig=function(pts){return plotSVG(fn,0.02,bg.x1,-4,6,{gx:bg.gx,gy:1,labelX:true,labelY:true,points:pts||[]});};
+  var fig=function(pts){return functionPlotSVG(fn,0.02,bg.x1,-4,6,{gx:bg.gx,gy:1,labelX:true,labelY:true,points:pts||[]});};
   if(feat==="valueAt"){
     var m=pick(b===10?[1,2]:[1,2,3]),xv=Math.pow(b,m),yv=m+k;
     q=mcq("A quantity \\(y\\) is modelled against an input \\(x\\) by the logarithmic function graphed below, with a point marked on the curve. What is the value of \\(y\\) when \\(x = "+xv+"\\)?",
@@ -2877,7 +2724,7 @@ E("u5-match-graph",5,["4.11"],2,"gen",function(){
       [MV("y = "+expBase+"^x"+sh(k)),MV("y = "+lgS(B.rec,"x")+sh(k)),MV("y = "+lgS(B.d,"x")+sh(k+1))],
       "The curve is "+(b>1?"increasing":"decreasing")+", has a vertical asymptote at \\(x = 0\\), and passes through \\((1, "+k+")\\): that fixes a logarithm with base \\("+B.d+"\\) and a vertical shift of \\("+k+"\\), namely \\("+corr+"\\). The exponential option has a horizontal asymptote instead, the reciprocal-base option runs the opposite way, and the last option shifts the graph one unit too far.",
       {form:form,b:B.d,k:k});
-    q.figure=plotSVG(fn,0.02,b===10?60:12,-5,5,{gx:b===10?10:(b===3||b===1/3?3:2),gy:1,labelX:true,labelY:true});
+    q.figure=functionPlotSVG(fn,0.02,b===10?60:12,-5,5,{gx:b===10?10:(b===3||b===1/3?3:2),gy:1,labelX:true,labelY:true});
     return q;
   }
   var h=pick([-2,-1,1,2]),argS=linS(1,-h);
@@ -2888,7 +2735,7 @@ E("u5-match-graph",5,["4.11"],2,"gen",function(){
     [MV("y = "+lgS(B.d,"x")),MV("y = "+lgS(B.rec,"\\left("+argS+"\\right)")),MV("y = "+lgS(B.d,"\\left("+linS(1,-(h+1))+"\\right)"))],
     "The curve is "+(b>1?"increasing":"decreasing")+" with its vertical asymptote at \\(x = "+h+"\\), and it passes through \\(("+(h+1)+", 0)\\): the argument must be \\("+argS+"\\) with base \\("+B.d+"\\), namely \\("+corr2+"\\). The unshifted option puts the asymptote at 0, the reciprocal-base option runs the opposite way, and the last option shifts one unit too far.",
     {form:form,b:B.d,h:h});
-  q2.figure=plotSVG(fn2,h+0.02,(b===10?60:12)+Math.max(h,0),-5,5,{gx:b===10?10:(b===3||b===1/3?3:2),gy:1,labelX:true,labelY:true});
+  q2.figure=functionPlotSVG(fn2,h+0.02,(b===10?60:12)+Math.max(h,0),-5,5,{gx:b===10?10:(b===3||b===1/3?3:2),gy:1,labelX:true,labelY:true});
   return q2;
 });
 // LEVELBASIS: u5-graph-char=direct recall
@@ -2898,7 +2745,7 @@ E("u5-graph-char",5,["4.14"],1,"gen",function(){
     var h=pick([-3,-2,-1,1,2,3]);
     var fn=function(x){return Math.log(x-h)/Math.log(b);};
     var feat=pick(["asymp","domain","xint"]);
-    var figA=plotSVG(fn,h+0.02,h+(b===2?10:12),-4,4,{gx:b===2?2:3,gy:1,labelX:true,labelY:true});
+    var figA=functionPlotSVG(fn,h+0.02,h+(b===2?10:12),-4,4,{gx:b===2?2:3,gy:1,labelX:true,labelY:true});
     if(feat==="asymp"){
       q=mcq("The graph shows a logarithmic function. What is the equation of its <b>vertical asymptote</b>?",
         MV("x = "+h),[MV("x = "+(-h)),MV("y = "+h),MV("x = "+(h+1))],
@@ -2921,7 +2768,7 @@ E("u5-graph-char",5,["4.14"],1,"gen",function(){
   var k=pick([-2,-1,1,2]);
   var fn2=function(x){return Math.log(x)/Math.log(b)+k;};
   var feat2=pick(["xint","valueAt","range"]);
-  var figB=plotSVG(fn2,0.02,b===2?12:15,-4,4,{gx:b===2?2:3,gy:1,labelX:true,labelY:true});
+  var figB=functionPlotSVG(fn2,0.02,b===2?12:15,-4,4,{gx:b===2?2:3,gy:1,labelX:true,labelY:true});
   if(feat2==="xint"){
     var corr=pvStr(b,-k);
     q=mcq("The graph shows a logarithmic function. What is its <b>x-intercept</b>?",
@@ -3092,7 +2939,7 @@ E("u5-data-fit-best",5,["4.2"],2,"gen",function(){
     [MV("y = "+d+" + "+c+lt),MV("y = "+c+" + "+d+"\\log_{"+other+"} x"),MV("y = "+c+" + "+(d+1)+lt)],
     "Compare each candidate with the data, as a regression check does. At \\(x = 1\\) the logarithm is 0, so each model gives its constant term: the data start at \\("+fmt(ys[0],1)+"\\), which matches the constant \\("+c+"\\), not \\("+d+"\\) (the swapped option). Each time \\(x\\) is multiplied by \\("+B+"\\), the data rise by about \\("+d+"\\) (they climb from \\("+fmt(ys[0],1)+"\\) to \\("+fmt(ys[imax],1)+"\\) over \\("+imax+"\\) multiplications), so the coefficient of the logarithm is \\("+d+"\\) on base \\("+B+"\\): at \\(x = "+xs[imax]+"\\), the model \\("+corr+"\\) gives \\("+c+" + "+d+" \\times "+imax+" = "+(c+d*imax)+"\\), which "+fitNote+", while the base \\("+other+"\\) and coefficient \\("+(d+1)+"\\) options drift far from the later measurements. The best model is <b>\\("+corr+"\\)</b>.",
     {mode:mode,c:c,d:d});
-  q.figure=plotSVG(null,0,mode==="two"?34:1050,0,Math.ceil(c+d*imax+2),{gx:mode==="two"?4:100,gy:2,labelX:true,labelY:true,points:xs.map(function(x,i){return [x,ys[i]];})});
+  q.figure=functionPlotSVG(null,0,mode==="two"?34:1050,0,Math.ceil(c+d*imax+2),{gx:mode==="two"?4:100,gy:2,labelX:true,labelY:true,points:xs.map(function(x,i){return [x,ys[i]];})});
   return q;
 });
 /* --- reading a change off a graphed model (4.4) --- */
@@ -3105,7 +2952,7 @@ E("u5-interpret-change",5,["4.4"],2,"gen",function(){
     {q1:"The graph models the height, in centimetres, of a tomato plant \\(t\\) weeks after it is planted.",yv:"height",u:"centimetres",inp:"weeks"}
   ];
   var cx=pick(CTX),feat=pick(["increase","increase","timeTo"]);
-  var fig=function(pts){return plotSVG(fn,0.02,Math.pow(b,4)+6,-4,7,{gx:b===2?2:3,gy:1,labelX:true,labelY:true,points:pts});};
+  var fig=function(pts){return functionPlotSVG(fn,0.02,Math.pow(b,4)+6,-4,7,{gx:b===2?2:3,gy:1,labelX:true,labelY:true,points:pts});};
   if(feat==="increase"){
     var m1=pick([1,2]),m2=m1+pick([2,3]);if(m2>4)m2=4;
     var x1=Math.pow(b,m1),x2=Math.pow(b,m2),y1=m1+k,y2=m2+k;
@@ -3194,7 +3041,7 @@ E("u5-graph-char-pair",5,["4.14"],2,"gen",function(){
     [stmt(-h,xiKey),stmt(h,xiWrong),stmt(h,""+(h+1))],
     "The curve climbs without bound as \\(x\\) approaches \\("+h+"\\) from the right and does not exist to the left, so its vertical asymptote is \\(x = "+h+"\\) and its domain is \\(x > "+h+"\\). Reading the shift off the graph, the function is \\(y = "+eqS+"\\): it crosses \\(y = "+k+"\\) at \\(x = "+(h+1)+"\\), where the logarithm is 0. For the x-intercept, set \\(y = 0\\): the logarithm must equal \\("+(0-k)+"\\), so \\("+linS(1,-h)+" = "+b+"^{"+(0-k)+"} = "+termS+"\\) and \\(x = "+xiKey+"\\). The statement is <b>"+stmt(h,xiKey)+"</b>.",
     {b:b,h:h,k:k});
-  q.figure=plotSVG(fn,h+0.02,h+(b===2?12:15),-4,5,{gx:1,gy:1,labelX:true,labelY:true});
+  q.figure=functionPlotSVG(fn,h+0.02,h+(b===2?12:15),-4,5,{gx:1,gy:1,labelX:true,labelY:true});
   return q;
 });
 /* --- a pair of characteristics from an equation (4.15) --- */

@@ -120,11 +120,11 @@ function u2baseFn(base){ /* the base function itself, as a JS function */
 }
 function u2baseFig(base){ /* a graph of the untransformed base function (Tranche 4) */
   var fn=u2baseFn(base);
-  if(base==="sq")return fnPlotSVG(fn,-4,4,-2,17,{gx:1,gy:2,labelX:true,labelY:true});
-  if(base==="cu")return fnPlotSVG(fn,-3,3,-27,27,{gx:1,gy:9,labelX:true,labelY:true});
-  if(base==="abs")return fnPlotSVG(fn,-5,5,-1,6,{gx:1,gy:1,labelX:true,labelY:true});
-  if(base==="sqrt")return fnPlotSVG(fn,-1,9,-1,4,{gx:1,gy:1,labelX:true,labelY:true});
-  return fnPlotSVG(fn,-5,5,-5,5,{gx:1,gy:1,labelX:true,labelY:true,asymX:0});
+  if(base==="sq")return functionPlotSVG(fn,-4,4,-2,17,{gx:1,gy:2,labelX:true,labelY:true});
+  if(base==="cu")return functionPlotSVG(fn,-3,3,-27,27,{gx:1,gy:9,labelX:true,labelY:true});
+  if(base==="abs")return functionPlotSVG(fn,-5,5,-1,6,{gx:1,gy:1,labelX:true,labelY:true});
+  if(base==="sqrt")return functionPlotSVG(fn,-1,9,-1,4,{gx:1,gy:1,labelX:true,labelY:true});
+  return functionPlotSVG(fn,-5,5,-5,5,{gx:1,gy:1,labelX:true,labelY:true,asymX:0,showAsymptoteEquations:true}); /* the parent graph is given data here; the question asks the translated equation */
 }
 function u2autoWin(fns,x0,x1){ /* a y-window covering every finite value of the given functions on [x0, x1], with a readable grid step */
   var lo=Infinity,hi=-Infinity,i,x,y,j;
@@ -141,7 +141,7 @@ function u2origFig(base,c){ /* a graph of the original function y = base(x) + c 
   var fn=function(x){return bf(x)+c;};
   var xr=(base==="sq")?[-4,4]:(base==="cu")?[-3,3]:(base==="abs")?[-6,6]:[-1,16];
   var wv=u2autoWin([fn],xr[0],xr[1]);
-  return fnPlotSVG(fn,xr[0],xr[1],wv[0],wv[1],{gx:1,gy:wv[2],labelX:true,labelY:true});
+  return functionPlotSVG(fn,xr[0],xr[1],wv[0],wv[1],{gx:1,gy:wv[2],labelX:true,labelY:true});
 }
 function u2coefBase(n,d,base){ /* coefficient n/d times a base function, as a string */
   var b=u2baseDisplay(base);
@@ -272,22 +272,22 @@ E("u2-inv-restrict",2,["4.8","4.1"],2,"var",varset([
     "\\(x \\geq 3\\)",
     ["\\(x \\geq 2\\)","\\(x \\leq 4\\)","No restriction is needed"],
     "The graph of \\(f\\) is a parabola with vertex \\((3, 2)\\). It fails the horizontal line test because points on the left and right of \\(x = 3\\) share the same \\(y\\)-value. Restricting the domain to one side of the vertex, such as \\(x \\geq 3\\), makes \\(f\\) one-to-one, so its inverse is a function. The restrictions \\(x \\geq 2\\) and \\(x \\leq 4\\) both keep points from both sides of the vertex, so they do not work.",
-    {v:1});q.figure=fnPlotSVG(function(x){return (x-3)*(x-3)+2;},-1,7,undefined,undefined,{gx:1,gy:2,labelX:true,labelY:true,points:[[3,2]]});return q;},
+    {v:1});q.figure=functionPlotSVG(function(x){return (x-3)*(x-3)+2;},-1,7,undefined,undefined,{gx:1,gy:2,labelX:true,labelY:true,points:[[3,2]]});return q;},
   function(){var q=mcq("The function \\(f(x) = x^2 - 4x + 1\\) has an inverse that is not a function. Which restriction on the domain of \\(f\\) makes its inverse a function?",
     "\\(x \\leq 2\\)",
     ["\\(x \\geq -3\\)","\\(x \\leq 3\\)","No restriction is needed"],
     "Complete the square to locate the vertex: \\[ \\begin{aligned} f(x) &= x^2 - 4x + 1 \\\\ &= (x - 2)^2 - 3 \\end{aligned} \\] The vertex is \\((2, -3)\\), so \\(f\\) is one-to-one on either side of \\(x = 2\\). Restricting the domain to \\(x \\leq 2\\) keeps only the left branch, and the inverse is then a function. The value \\(-3\\) is the minimum value of \\(f\\), not the \\(x\\)-coordinate of the vertex.",
-    {v:2});q.figure=fnPlotSVG(function(x){return x*x-4*x+1;},-2,6,undefined,undefined,{gx:1,gy:2,labelX:true,labelY:true,points:[[2,-3]]});return q;},
+    {v:2});q.figure=functionPlotSVG(function(x){return x*x-4*x+1;},-2,6,undefined,undefined,{gx:1,gy:2,labelX:true,labelY:true,points:[[2,-3]]});return q;},
   function(){var q=mcq("The function \\(f(x) = |x + 1| - 4\\) has an inverse that is not a function. Which restriction on the domain of \\(f\\) makes its inverse a function?",
     "\\(x \\geq -1\\)",
     ["\\(x \\geq -4\\)","\\(x \\leq 0\\)","No restriction is needed"],
     "The graph of \\(f\\) is a V with its vertex at \\((-1, -4)\\). Inputs on opposite sides of \\(x = -1\\) can give the same output, so the inverse is not a function. Keeping only one side of the V, such as \\(x \\geq -1\\), makes \\(f\\) one-to-one. The restrictions \\(x \\geq -4\\) and \\(x \\leq 0\\) both include inputs from both sides of the vertex.",
-    {v:3});q.figure=fnPlotSVG(function(x){return Math.abs(x+1)-4;},-7,5,undefined,undefined,{gx:1,gy:1,labelX:true,labelY:true,points:[[-1,-4]]});return q;},
+    {v:3});q.figure=functionPlotSVG(function(x){return Math.abs(x+1)-4;},-7,5,undefined,undefined,{gx:1,gy:1,labelX:true,labelY:true,points:[[-1,-4]]});return q;},
   function(){var q=mcq("The function \\(f(x) = (x + 2)^2 - 5\\) has an inverse that is not a function. Which restriction on the domain of \\(f\\) makes its inverse a function?",
     "\\(x \\leq -2\\)",
     ["\\(x \\geq -5\\)","\\(x \\leq -1\\)","No restriction is needed"],
     "The graph of \\(f\\) is a parabola with vertex \\((-2, -5)\\). On the domain \\(x \\leq -2\\) the function decreases steadily, so it is one-to-one and its inverse is a function. The restrictions \\(x \\geq -5\\) and \\(x \\leq -1\\) both keep inputs from both sides of the vertex, and \\(-5\\) is the minimum value of \\(f\\), not the vertex \\(x\\)-coordinate.",
-    {v:4});q.figure=fnPlotSVG(function(x){return (x+2)*(x+2)-5;},-7,3,undefined,undefined,{gx:1,gy:2,labelX:true,labelY:true,points:[[-2,-5]]});return q;}
+    {v:4});q.figure=functionPlotSVG(function(x){return (x+2)*(x+2)-5;},-7,3,undefined,undefined,{gx:1,gy:2,labelX:true,labelY:true,points:[[-2,-5]]});return q;}
 ]));
 
 /* ---------- translations: 4.13 to 4.17 ---------- */
@@ -565,7 +565,7 @@ E("u2-refl-point",2,["4.40","4.45"],1,"gen",function(){
     correct,dis,
     "Use the coordinate rule: "+rule+". Applying it to \\("+u2pt(x,y)+"\\) gives "+correct+" .",
     {x:x,y:y,axis:axis});
-  q.figure=fnPlotSVG(null,-10,10,-10,10,{gx:2,gy:2,labelX:true,labelY:true,points:[[x,y]]});
+  q.figure=functionPlotSVG(null,-10,10,-10,10,{gx:2,gy:2,labelX:true,labelY:true,points:[[x,y]]});
   return q;
 });
 // LEVELBASIS: u2-refl-equation=one cued step
@@ -606,7 +606,7 @@ E("u2-refl-equation",2,["4.41","4.42","4.43","4.44"],1,"gen",function(){
     {t:t,axis:axis});
   var txr=(t===1)?[-3,3]:(t===2)?[-6,6]:[h-7,h+7];
   var tw=u2autoWin([fn],txr[0],txr[1]);
-  q.figure=fnPlotSVG(fn,txr[0],txr[1],tw[0],tw[1],{gx:1,gy:tw[2],labelX:true,labelY:true});
+  q.figure=functionPlotSVG(fn,txr[0],txr[1],tw[0],tw[1],{gx:1,gy:tw[2],labelX:true,labelY:true});
   return q;
 });
 // LEVEL AUDIT 2026-11-30: retagged 3 to 2 (as delivered the variants recognize or apply in one step the reflection generalization that 4.47 names; no variant clears a boundary test). See Level-3-Review-Math-3200-2026-11-30.md.
@@ -674,7 +674,7 @@ E("u2-reflection-equation-cr",2,["4.43","4.44"],2,"var",varset([
       {a:a,b:b,c:c,axis:"y"});
     var fn=function(x){return a*x*x+b*x+c;};
     var wv=u2autoWin([fn],-6,6);
-    q.figure=fnPlotSVG(fn,-6,6,wv[0],wv[1],{gx:1,gy:wv[2],labelX:true,labelY:true});
+    q.figure=functionPlotSVG(fn,-6,6,wv[0],wv[1],{gx:1,gy:wv[2],labelX:true,labelY:true});
     return q;
   },
   function(){
@@ -688,7 +688,7 @@ E("u2-reflection-equation-cr",2,["4.43","4.44"],2,"var",varset([
       {a:a,b:b,c:c,axis:"x"});
     var fn=function(x){return a*x*x+b*x+c;};
     var wv=u2autoWin([fn],-6,6);
-    q.figure=fnPlotSVG(fn,-6,6,wv[0],wv[1],{gx:1,gy:wv[2],labelX:true,labelY:true});
+    q.figure=functionPlotSVG(fn,-6,6,wv[0],wv[1],{gx:1,gy:wv[2],labelX:true,labelY:true});
     return q;
   }
 ]));
@@ -715,7 +715,7 @@ E("u2-inv-line",2,["4.3"],2,"gen",function(){
     opts[0],[opts[1],opts[2],opts[3]],
     "The line \\(y = x\\) is the mirror line between a relation and its inverse: reflecting a point in the line \\(y = x\\) swaps its coordinates. Here "+pts.map(function(p){return "\\("+u2pt(p[0],p[1])+"\\) maps to \\("+u2pt(p[1],p[0])+"\\)";}).join(", ")+". So the inverse relation contains the points <b>"+opts[0]+"</b>.",
     {pts:pts});
-  q.figure=fnPlotSVG(null,-7,7,-7,7,{gx:1,gy:1,labelX:true,labelY:true,extraFns:[{fn:function(x){return x;},color:FIG_ALT}],points:pts});
+  q.figure=functionPlotSVG(null,-7,7,-7,7,{gx:1,gy:1,labelX:true,labelY:true,extraFns:[{fn:function(x){return x;},color:FIG_ALT}],points:pts});
   return q;
 });
 // LEVELBASIS: u2-inv-verify=taught procedure, multi-step
@@ -766,7 +766,7 @@ E("u2-inv-quad",2,["4.5"],2,"gen",function(){
     correct,dis,
     "Swap \\(x\\) and \\(y\\), then solve for \\(y\\): \\[ \\begin{aligned} x &= ("+u2xarg(h).replace("x","y")+")^2"+u2pm0(k)+" \\\\ x"+u2pm0(-k)+" &= ("+u2xarg(h).replace("x","y")+")^2 \\\\ \\pm\\sqrt{x"+u2pm0(-k)+"} &= "+u2xarg(h).replace("x","y")+" \\\\ y &= "+h+" \\pm "+rad+" \\end{aligned} \\] Both signs are needed: \\(f\\) is not one-to-one, so its inverse is a relation, not a function. The equation of the inverse relation is <b>"+correct+"</b>.",
     {h:h,k:k});
-  q.figure=fnPlotSVG(function(x){return (x-h)*(x-h)+k;},h-4,h+4,undefined,undefined,{gx:1,gy:2,labelX:true,labelY:true,points:[[h,k]]});
+  q.figure=functionPlotSVG(function(x){return (x-h)*(x-h)+k;},h-4,h+4,undefined,undefined,{gx:1,gy:2,labelX:true,labelY:true,points:[[h,k]]});
   return q;
 });
 // LEVELBASIS: u2-inv-domran-steps=taught procedure, multi-step
@@ -808,7 +808,7 @@ E("u2-inv-restrict-gen",2,["4.8"],2,"gen",function(){
     "The graph of \\(f\\) has its vertex at \\(("+h+", "+k+")\\). It fails the horizontal line test because points on the left and right of \\(x = "+h+"\\) share the same \\(y\\)-value. Restricting the domain to one side of the vertex, such as <b>"+correct+"</b>, makes \\(f\\) one-to-one, so its inverse is a function. The restriction \\(x \\geq "+k+"\\) is built from the minimum value "+k+", not the vertex \\(x\\)-coordinate, and it keeps points from both sides of the vertex.",
     {shape:shape===0?"quad":"abs",h:h,k:k,side:side});
   var wv=u2autoWin([fn],h-5,h+5);
-  q.figure=fnPlotSVG(fn,h-5,h+5,wv[0],wv[1],{gx:1,gy:wv[2],labelX:true,labelY:true,points:[[h,k]]});
+  q.figure=functionPlotSVG(fn,h-5,h+5,wv[0],wv[1],{gx:1,gy:wv[2],labelX:true,labelY:true,points:[[h,k]]});
   return q;
 });
 // LEVELBASIS: u2-trans-rule=taught procedure, multi-step
@@ -872,7 +872,7 @@ E("u2-trans-sketch-point",2,["4.15","4.16"],2,"gen",function(){
     "Point \\(A\\) is \\("+u2pt(vx,vy)+"\\) on the diagram. For the combined form \\(y - k = f(x - h)\\), every point \\((x, y)\\) maps to \\((x + h, y + k)\\): the \\(h\\) inside the function shifts each point horizontally by \\(h\\), and the \\(k\\) outside shifts it vertically by \\(k\\). Applying the mapping to \\(A\\) gives <b>"+correct+"</b>.",
     {shape:shape===0?"sq":"abs",vx:vx,vy:vy,h:h,k:k});
   var wv=u2autoWin([fn],vx-4,vx+4);
-  q.figure=fnPlotSVG(fn,vx-4,vx+4,wv[0],wv[1],{gx:1,gy:wv[2],labelX:true,labelY:true,points:[[vx,vy]],pointLabels:["A"]});
+  q.figure=functionPlotSVG(fn,vx-4,vx+4,wv[0],wv[1],{gx:1,gy:wv[2],labelX:true,labelY:true,points:[[vx,vy]],pointLabels:["A"]});
   return q;
 });
 // LEVELBASIS: u2-stretch-rule=taught procedure, multi-step
@@ -945,7 +945,7 @@ E("u2-stretch-find-ab",2,["4.20"],2,"gen",function(){
     "Under \\(y = a f(bx)\\), the \\(y\\)-coordinate of each point is multiplied by \\(a\\) and the \\(x\\)-coordinate is divided by \\(b\\). From the \\(y\\)-coordinates, \\(a \\times "+y0+" = "+y1+"\\), so \\(a = "+y1+" \\div "+y0+" = "+fracS(A[0],A[1])+"\\). From the \\(x\\)-coordinates, \\("+x0+" \\div b = "+x1+"\\), so \\(b = "+x0+" \\div "+x1+" = "+fracS(B[0],B[1])+"\\). The values are <b>"+correct+"</b>.",
     {A:A,B:B,x0:x0,y0:y0,x1:x1,y1:y1});
   var lo=Math.min(x0,x1,0)-2,hi=Math.max(x0,x1,0)+2,loy=Math.min(y0,y1,0)-2,hiy=Math.max(y0,y1,0)+2;
-  q.figure=fnPlotSVG(null,lo,hi,loy,hiy,{gx:2,gy:2,labelX:true,labelY:true,points:[[x0,y0],[x1,y1]],pointLabels:["P","P'"]});
+  q.figure=functionPlotSVG(null,lo,hi,loy,hiy,{gx:2,gy:2,labelX:true,labelY:true,points:[[x0,y0],[x1,y1]],pointLabels:["P","P'"]});
   return q;
 });
 // LEVELBASIS: u2-stretch-graph-eq=taught procedure, multi-step
@@ -963,7 +963,7 @@ E("u2-stretch-graph-eq",2,["4.22"],2,"gen",function(){
       correct,dis,
       "A vertical stretch of \\(y = x^2\\) has the form \\(g(x) = a x^2\\). Substitute the marked point \\((2, "+M+")\\) into the form: \\("+M+" = a(2)^2 = "+(4)+"a\\), so \\(a = "+M+" \\div 4 = "+a+"\\). The equation is <b>"+correct+"</b>. The value "+M+" itself is the point's \\(y\\)-coordinate, not the stretch factor.",
       {shape:"v",a:a});
-    qv.figure=fnPlotSVG(function(x){return a*x*x;},-3,3,undefined,undefined,{gx:1,gy:2,labelX:true,labelY:true,points:[[2,M]]});
+    qv.figure=functionPlotSVG(function(x){return a*x*x;},-3,3,undefined,undefined,{gx:1,gy:2,labelX:true,labelY:true,points:[[2,M]]});
     return qv;
   }
   var s=pick([2,3]);
@@ -978,7 +978,7 @@ E("u2-stretch-graph-eq",2,["4.22"],2,"gen",function(){
     correct2,dis2,
     "A horizontal stretch of \\(y = \\sqrt{x}\\) by a factor of \\(s\\) has the form \\(g(x) = \\sqrt{\\frac{x}{s}}\\). Substitute the marked point \\(("+P+", 2)\\) into the form: \\(2 = \\sqrt{\\frac{"+P+"}{s}}\\), so \\(4 = \\frac{"+P+"}{s}\\) and \\(s = "+P+" \\div 4 = "+s+"\\). The equation is <b>"+correct2+"</b>.",
     {shape:"h",s:s});
-  qh.figure=fnPlotSVG(function(x){return Math.sqrt(x/s);},0,P+4,undefined,undefined,{gx:2,gy:1,labelX:true,labelY:true,points:[[P,2]]});
+  qh.figure=functionPlotSVG(function(x){return Math.sqrt(x/s);},0,P+4,undefined,undefined,{gx:2,gy:1,labelX:true,labelY:true,points:[[P,2]]});
   return qh;
 });
 // LEVELBASIS: u2-refl-coord-rule=taught procedure, multi-step
@@ -1021,7 +1021,7 @@ E("u2-refl-graph-points",2,["4.41","4.42"],2,"gen",function(){
     "A reflection in the "+axisName+" sends each point "+(axis==="x"?"\\((x, y)\\) to \\((x, -y)\\)":"\\((x, y)\\) to \\((-x, y)\\)")+", which is the rule behind the equation of the image, "+(axis==="x"?"\\(y = -f(x)\\)":"\\(y = f(-x)\\)")+". Applying the rule to the marked points "+pts.map(function(p){return "\\("+u2pt(p[0],p[1])+"\\)";}).join(", ")+" gives the image points <b>"+opts[0]+"</b>.",
     {axis:axis,pts:pts});
   var wv=u2autoWin([fn],vx-4,vx+4);
-  q.figure=fnPlotSVG(fn,vx-4,vx+4,wv[0],wv[1],{gx:1,gy:wv[2],labelX:true,labelY:true,points:pts});
+  q.figure=functionPlotSVG(fn,vx-4,vx+4,wv[0],wv[1],{gx:1,gy:wv[2],labelX:true,labelY:true,points:pts});
   return q;
 });
 // LEVELBASIS: u2-refl-yx-coord=taught procedure, multi-step
@@ -1038,7 +1038,7 @@ E("u2-refl-yx-coord",2,["4.45"],2,"gen",function(){
     correct,dis,
     "Compare the two points in the diagram: \\(P"+u2pt(x,y)+"\\) maps to \\(P'"+u2pt(y,x)+"\\). Neither coordinate simply changes sign; the two coordinates trade places. The same trade happens for every point, so the reflection in the line \\(y = x\\) is described by the mapping <b>"+correct+"</b>.",
     {x:x,y:y});
-  q.figure=fnPlotSVG(null,-7,7,-7,7,{gx:1,gy:1,labelX:true,labelY:true,extraFns:[{fn:function(t){return t;},color:FIG_ALT}],points:[[x,y],[y,x]]});
+  q.figure=functionPlotSVG(null,-7,7,-7,7,{gx:1,gy:1,labelX:true,labelY:true,extraFns:[{fn:function(t){return t;},color:FIG_ALT}],points:[[x,y],[y,x]]});
   return q;
 });
 // LEVELBASIS: u2-refl-yx-graph=taught procedure, multi-step
@@ -1059,6 +1059,6 @@ E("u2-refl-yx-graph",2,["4.46","4.47"],2,"gen",function(){
     opts[0],[opts[1],opts[2],opts[3]],
     "Reflecting in the line \\(y = x\\) swaps the coordinates of every point: \\((x, y)\\) maps to \\((y, x)\\). Applying the rule to the marked points "+pts.map(function(p){return "\\("+u2pt(p[0],p[1])+"\\)";}).join(", ")+" gives the image points <b>"+opts[0]+"</b>, and the image graph is the reflection of the graph of \\(f\\) in the line \\(y = x\\).",
     {m:combo[0],b0:combo[1],pts:pts});
-  q.figure=fnPlotSVG(fn,-7,7,-7,7,{gx:1,gy:1,labelX:true,labelY:true,extraFns:[{fn:function(t){return t;},color:FIG_SHADE}],points:pts});
+  q.figure=functionPlotSVG(fn,-7,7,-7,7,{gx:1,gy:1,labelX:true,labelY:true,extraFns:[{fn:function(t){return t;},color:FIG_SHADE}],points:pts});
   return q;
 });

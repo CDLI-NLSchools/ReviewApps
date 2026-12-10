@@ -240,7 +240,7 @@ E("u1-sine-two-step",1,["7.2"],2,"gen",function(){
     fmt(c,1),0.06,
     "First the third angle: \\(\\angle C = 180^\\circ - "+A+"^\\circ - "+B+"^\\circ = "+C+"^\\circ\\). Then the sine law: \\(\\frac{c}{\\sin "+C+"^\\circ} = \\frac{"+a+"}{\\sin "+A+"^\\circ}\\), so \\(c = "+a+" \\times \\frac{\\sin "+C+"^\\circ}{\\sin "+A+"^\\circ} = \\)<b>\\("+fmt(c,1)+"\\text{ cm}\\)</b>.",
     {A:A,B:B,C:C,a:a});
-  q.figure=triAngSVG(A,B,C,{ang:[A+"\u00B0",B+"\u00B0",C+"\u00B0"],side:[a+" cm",null,"?"]});
+  q.figure=triAngSVG(A,B,C,{ang:[A+"\u00B0",B+"\u00B0",null],side:[a+" cm",null,"?"]}); /* the third angle is step one: unlabelled (fig-honesty-B) */
   return q;
 });
 E("u1-cosine-context",1,["7.2"],1,"gen",function(){
@@ -1722,7 +1722,7 @@ E("u1-median-length",1,["7.3"],2,"gen",function(){
     fmt(m,1),0.06,
     "First find the opposite side with the cosine law: \\(a^2 = "+p+"^2 + "+q+"^2 - 2 \\times "+p+" \\times "+q+" \\times \\cos "+A+"^\\circ = "+fmt(a2,1)+"\\), so \\(a \\approx "+fmt(a,1)+"\\text{ m}\\). Then the median to that side (Apollonius's rule, from applying the cosine law in the two half-triangles) is \\(m = \\frac{1}{2}\\sqrt{"+p+"^2 + "+q+"^2 + 2 \\times "+p+" \\times "+q+" \\times \\cos "+A+"^\\circ} = \\frac{1}{2}\\sqrt{"+fmt(p*p+q*q+2*p*q*Math.cos(rd(A)),1)+"} \\approx \\)<b>\\("+fmt(m,1)+"\\text{ m}\\)</b>.",
     {p:p,q:q,A:A,m:m});
-  qq.figure=triSVG(a,q,p,{L:["A","B","C"],ang:[A+"°",null,null],side:[fmt(a,1)+" m",q+" m",p+" m"]});
+  qq.figure=triSVG(a,q,p,{L:["A","B","C"],ang:[A+"°",null,null],side:[null,q+" m",p+" m"]}); /* the opposite side is step one: unlabelled (fig-honesty-B) */
   return qq;
 });
 

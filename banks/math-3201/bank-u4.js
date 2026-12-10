@@ -123,7 +123,7 @@ E("u4-graph-characteristics",4,["4.12"],1,"gen",function(){
       ["\\(\\{y \\mid y > "+A+", \\ y \\in \\mathbb{R}\\}\\)","\\(\\{y \\mid y \\ge 0, \\ y \\in \\mathbb{R}\\}\\)","\\(\\{y \\mid y \\in \\mathbb{R}\\}\\)"],
       "The curve stays above the x-axis and approaches it without ever touching: there are no zero or negative outputs, but every positive value occurs. The range is <b>\\(\\{y \\mid y > 0\\}\\)</b>. Note the curve passes through \\((0, "+A+")\\) but "+A+" is the y-intercept, not a boundary of the range.",
       {feat:feat,A:A,bp:bp});
-    q.figure=plotSVG(fn,win.x0,win.x1,win.y0,win.y1,{gx:1,gy:5,labelX:true});return q;
+    q.figure=functionPlotSVG(fn,win.x0,win.x1,win.y0,win.y1,{gx:1,gy:5,labelX:true});return q;
   }
   if(feat==="yint"){
     var ny=normOpts(""+A,yintDistrs());
@@ -131,7 +131,7 @@ E("u4-graph-characteristics",4,["4.12"],1,"gen",function(){
       ny[0],ny[1],
       "The y-intercept is where the curve crosses the y-axis, at \\(x = 0\\). Reading the graph there gives <b>"+A+"</b>.",
       {feat:feat,A:A,bp:bp});
-    q2.figure=plotSVG(fn,win.x0,win.x1,win.y0,win.y1,{gx:1,gy:5,labelX:true});return q2;
+    q2.figure=functionPlotSVG(fn,win.x0,win.x1,win.y0,win.y1,{gx:1,gy:5,labelX:true});return q2;
   }
   var growth=bv>1;
   var q3=mcq("Which statement describes the graphed exponential function?",
@@ -141,7 +141,7 @@ E("u4-graph-characteristics",4,["4.12"],1,"gen",function(){
      "Its range includes negative values"],
     "Reading left to right, the curve "+(growth?"climbs steadily, so the function is increasing":"falls steadily toward the x-axis, so the function is decreasing")+". An exponential of the form \\(y = a(b)^x\\) with \\(a > 0\\) never crosses the x-axis and never takes negative values, which rules out the other two statements.",
     {feat:feat,A:A,bp:bp});
-  q3.figure=plotSVG(fn,win.x0,win.x1,win.y0,win.y1,{gx:1,gy:5,labelX:true});return q3;
+  q3.figure=functionPlotSVG(fn,win.x0,win.x1,win.y0,win.y1,{gx:1,gy:5,labelX:true});return q3;
 });
 // LEVELBASIS: u4-eq-characteristics=direct recall
 E("u4-eq-characteristics",4,["4.13"],1,"gen",function(){
@@ -196,7 +196,7 @@ E("u4-match-graph",4,["4.11"],2,"gen",function(){
     ["\\(y = "+expS(A,recip[0],recip[1])+"\\)","\\(y = "+expS(A2,bp[0],bp[1])+"\\)","\\(y = "+expS(A2,recip[0],recip[1])+"\\)"],
     "Read two things off the graph: it crosses the y-axis at "+A+", so \\(a = "+A+"\\); and it is "+(bv>1?"increasing":"decreasing")+", so the base is "+(bv>1?"greater than 1":"between 0 and 1")+". Checking the value at \\(x = 1\\) (\\(y = "+fmt(A*bv)+"\\) on the graph) pins the base at \\("+fmt(bv)+"\\). Only the correct option matches the intercept, the direction, and the steepness.",
     {A:A,bp:bp});
-  q.figure=plotSVG(fn,-3,3.5,-4,Math.max(20,A*Math.pow(bv,2.5)+6),{gx:1,gy:5,labelX:true});
+  q.figure=functionPlotSVG(fn,-3,3.5,-4,Math.max(20,A*Math.pow(bv,2.5)+6),{gx:1,gy:5,labelX:true});
   return q;
 });
 // LEVELBASIS: u4-match-by-description=taught procedure, multi-step
@@ -260,19 +260,19 @@ E("u4-interpret-graph-model",4,["4.3"],2,"var",varset([
       "The initial population: 150 bacteria at time 0",
       ["The population of the sample after 150 hours","The time the bacteria take to double in size","The maximum population that the sample can hold"],
       "The crossing point is at t = 0, the start of the experiment, and its value is 150. In a model P(t) = a(b)^t, that starting value is a, the initial population.",{});
-    q.figure=plotSVG(fn,0,8,0,1300,{gx:1,gy:200,labelX:true,labelY:true});return q;},
+    q.figure=functionPlotSVG(fn,0,8,0,1300,{gx:1,gy:200,labelX:true,labelY:true});return q;},
   function(){var fn=function(t){return 18000*Math.pow(0.5,t/6);};
     var q=mcq("The graph models the value of a side-by-side ATV bought in Labrador, in dollars, over time in years. Which statement is correct?",
       "The value halves every 6 years, dropping toward $0 without ever reaching it",
       ["The value drops by $3000 every year, falling by the same amount year after year","The value reaches $0 after 36 years, dropping until nothing is left at all","The value halves every year, dropping by half with each year that passes"],
       "The curve falls by a constant ratio, not a constant amount: it passes $9000 at 6 years and $4500 at 12 years, halving every 6 years. Like all decay of the form a(b)^t with 0 < b < 1, it approaches $0 but mathematically never arrives.",{});
-    q.figure=plotSVG(fn,0,24,0,19000,{gx:2,gy:3000,labelX:true,labelY:true});return q;},
+    q.figure=functionPlotSVG(fn,0,24,0,19000,{gx:2,gy:3000,labelX:true,labelY:true});return q;},
   function(){var fn=function(t){return 60*Math.pow(3,t/4);};
     var q=mcq("The graph models the number of people who have heard a rumour in a school, over time in days. After how many days have 540 people heard the rumour?",
       "8 days",
       ["4 days","6 days","12 days"],
       "Read across from 540 on the vertical axis to the curve and down: the graph passes through (4, 180) and (8, 540), since the count triples every 4 days (60, 180, 540). It takes 8 days.",{});
-    q.figure=plotSVG(fn,0,10,0,2000,{gx:1,gy:250,labelX:true,labelY:true});return q;}
+    q.figure=functionPlotSVG(fn,0,10,0,2000,{gx:1,gy:250,labelX:true,labelY:true});return q;}
 ]));
 // LEVELBASIS: u4-solve-common-base=one cued step
 E("u4-solve-common-base",4,["4.7"],1,"gen",function(){

@@ -684,56 +684,7 @@ function n6stageFig(counts, item) {
   return s + '</svg>';
 }
 
-/* clipCurveSVG (Nov 20, 2026): draw fn clipped to the plot window.
-   The curve stops where it leaves the window, the crossing point
-   interpolated (no clamping shelves along the edges). A clipped end
-   of an unrestricted graph carries a small arrowhead: exits through
-   the window edge, and left/right edge ends whose function is still
-   defined just outside the window. An end where the function is
-   undefined beyond (a domain endpoint) gets no arrowhead. A jump
-   across the whole window within one sample step is treated as an
-   asymptote and left open. */
-function clipCurveSVG(fn,X,Y,x0,x1,y0,y1){
-  var N=240,i,x,y,dx=(x1-x0)/N,segs=[],cur=null,px=0,py=0,ps=-1;
-  function st(v){return (typeof v!=="number"||!isFinite(v))?0:(v>y1?2:(v<y0?3:1));}
-  function cx(xa,ya,xb,yb,bnd){var t=(bnd-ya)/(yb-ya);return [xa+(xb-xa)*t,bnd];}
-  function begin(p,clip){cur={pts:[p],sc:clip,ec:false};}
-  function finish(clip){if(cur){cur.ec=clip;if(cur.pts.length>=2)segs.push(cur);cur=null;}}
-  for(i=0;i<=N;i++){
-    x=x0+dx*i;
-    try{y=fn(x);}catch(e){y=NaN;}
-    var s=st(y);
-    if(s===1){
-      if(ps===1&&cur)cur.pts.push([x,y]);
-      else if(ps===2||ps===3){var c1=cx(px,py,x,y,ps===2?y1:y0);begin(c1,true);cur.pts.push([x,y]);}
-      else begin([x,y],false);
-    }else if(s===2||s===3){
-      if(ps===1&&cur){cur.pts.push(cx(px,py,x,y,s===2?y1:y0));finish(true);}
-      else if((ps===2&&s===3)||(ps===3&&s===2)){
-        if(Math.abs(y-py)<=1.5*(y1-y0))segs.push({pts:[cx(px,py,x,y,ps===2?y1:y0),cx(px,py,x,y,s===2?y1:y0)],sc:true,ec:true});
-      }
-    }else if(ps===1)finish(false);
-    px=x;py=y;ps=s;
-  }
-  if(cur){var cont=false;try{var yv=fn(x1+dx);cont=(typeof yv==="number"&&isFinite(yv));}catch(e){}finish(cont?"edge":false);}
-  if(segs.length&&segs[0].sc===false&&segs[0].pts[0][0]===x0){
-    var cont0=false;try{var yv0=fn(x0-dx);cont0=(typeof yv0==="number"&&isFinite(yv0));}catch(e){}
-    if(cont0)segs[0].sc="edge";
-  }
-  function arrow(p,q){ /* arrowhead at pixel point p, pointing away from pixel point q */
-    var ax=p[0]-q[0],ay=p[1]-q[1],mag=Math.sqrt(ax*ax+ay*ay);if(!mag)return "";
-    var ux=ax/mag,uy=ay/mag,bx=p[0]-ux*8,by=p[1]-uy*8,ox=-uy*3.8,oy=ux*3.8;
-    return '<polygon points="'+fmt(p[0],1)+","+fmt(p[1],1)+" "+fmt(bx+ox,1)+","+fmt(by+oy,1)+" "+fmt(bx-ox,1)+","+fmt(by-oy,1)+'" fill="#0f766e"/>';
-  }
-  var out="",k,seg,pp,pa,pb;
-  for(k=0;k<segs.length;k++){seg=segs[k];
-    pp=seg.pts.map(function(q){return [X(q[0]),Y(q[1])];});
-    out+='<polyline points="'+pp.map(function(q){return fmt(q[0],1)+","+fmt(q[1],1);}).join(" ")+'" fill="none" stroke="#0f766e" stroke-width="2.2"/>';
-    if(seg.ec){pa=pp[pp.length-1];pb=pp[pp.length-2];out+=arrow(pa,pb);}
-    if(seg.sc){pa=pp[0];pb=pp[1];out+=arrow(pa,pb);}
-  }
-  return out;
-}
+/* The function plotters that lived here were promoted into the shell in stage 2B as functionPlotSVG and clipCurveSVG, snippets/figmath.js.txt. */
 
 /* ----- bank-u1.js ----- */
 // Math 2200 Unit 1 Trigonometry question bank
@@ -3225,7 +3176,7 @@ E("u2-sketch-mirror",2,["4.32"],2,"gen",function(){
     "\\[ x = \\frac{-b}{2a} = \\frac{"+(-b)+"}{"+(2*a)+"} = "+p+" \\]"+
     "Points on a parabola with the same y-coordinate sit the same distance from the axis of symmetry, on opposite sides. The given point is "+d+" unit"+(d>1?"s":"")+" from the axis, so the other point with y-coordinate "+y1+" is "+d+" unit"+(d>1?"s":"")+" on the other side, at \\(x = "+x2+"\\). The x-coordinate is <b>"+x2+"</b>.",
     {a:a, p:p, x1:x1, x2:x2});
-  qn.figure=parabolaSVG(a,b,c,{labels:"values",marks:[{x:x1,y:y1},{x:x2,y:y1}]});
+  qn.figure=parabolaSVG(a,b,c,{labels:"values",marks:[{x:x1,y:y1}]}); /* given point only; the asked mirror point was dotted too (fig-honesty-B) */
   return qn;
 });
 
