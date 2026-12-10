@@ -962,9 +962,24 @@ E("u1-zeros-to-function",1,["3.5"],2,"gen",function(){
   var neg=roots.map(function(r){ return -r; });
   var flipIdx=roots.findIndex(function(r){ return roots.indexOf(-r)<0; });
   var flipped=roots.slice(); flipped[flipIdx]=-flipped[flipIdx];
+  /* Dec 10, 2026 (factoring retest): when two of the zeros are
+     opposites, flipping every sign and flipping the one unpaired
+     zero give the same function written in a different factor
+     order, so about a third of deals carried two identical
+     distractors. The named errors (every sign flipped, the leading
+     coefficient dropped, one sign flipped, the leading coefficient
+     given the wrong sign, one zero off by one) are now deduped by
+     exact value, the leading coefficient together with the sorted
+     zeros, never by the printed string. Ranges and key unchanged. */
+  var offByOne=roots.slice(); offByOne[flipIdx]+=1;
+  var specs=[[a,neg],[1,roots],[a,flipped],[-a,roots],[a,offByOne],[1,neg]];
+  function valKey(lead,rs){ return lead+"|"+rs.slice().sort(function(x,y){ return x-y; }).join(","); }
+  var dis=[], seenV={}; seenV[valKey(a,roots)]=1;
+  specs.forEach(function(sp){ var v=valKey(sp[0],sp[1]);
+    if(!seenV[v] && dis.length<3){ seenV[v]=1; dis.push(form(sp[0],sp[1])); } });
   return mcq("A polynomial function has zeros "+roots.join(", ")+" and leading coefficient "+a+". Which function is it?",
     key,
-    [form(a, neg), form(1, roots), form(a, flipped)],
+    dis,
     "A zero \\(r\\) of a polynomial function corresponds to a linear factor \\((x - r)\\): the factor takes the value zero exactly where the function does. So the zeros "+roots.join(", ")+" give the factors "+roots.map(function(r){ return u1FacS(r); }).join(", ")+", and the leading coefficient \\("+a+"\\) multiplies the whole product. So the function is <b>"+key+"</b>.",
     {roots:roots, a:a});
 });
@@ -9572,7 +9587,32 @@ function u3PowDist(a, correctExp, pairs) {
 }
 // LEVELBASIS: u1-pk-factor-common=one cued step
 E("u1-pk-factor-common",1,["3.1"],1,"gen",function(){
-  var att=0, d, k, A2, A1, A0, inside, origP;
+  /* Retested Dec 10, 2026 under the bare-"Factor:" ruling (a bare
+     factor stem carries the full-factorization expectation; a
+     greatest-common-factor check must leave a remainder that is
+     unfactorable by construction). The guards already did that work
+     and the ranges are unchanged: the remaining coefficients are
+     coprime, its constant term is nonzero (so no factor of x is
+     left), and a quadratic remainder is dealt only when its
+     discriminant is not a perfect square, so it cannot split into
+     binomials with rational coefficients. Two things changed.
+     (1) The attempt loop now falls back to a fixed valid deal
+     instead of being able to fall through with the last rejected
+     parameters. (2) The distractors no longer include incomplete
+     factorizations of the given polynomial (the numeric factor
+     taken out alone, or the power of x taken out alone): those
+     expand to exactly the given polynomial, so the item carried
+     an equal-value option on every deal, and two of them whenever
+     the middle coefficient was zero. The distractors are now
+     named errors (the power of x taken out once too often or once
+     too few with the bracket left as it stands, the bracket not
+     divided by the numeric factor, a sign flipped inside the
+     bracket, the numeric factor off by one, the constant term
+     dropped), each filtered so its exact expansion differs from
+     the given polynomial and from every other option. The solution
+     also says why the remainder does not factor further, since
+     having no common factor alone does not settle that. */
+  var att=0, d, k, A2, A1, A0, inside, origP, okDeal=false;
   while(att<300){
     att++;
     d=ri(2,9); k=ri(1,2);
@@ -9581,34 +9621,54 @@ E("u1-pk-factor-common",1,["3.1"],1,"gen",function(){
     var nz=(A2!==0?1:0)+(A1!==0?1:0)+1;
     if(nz<2) continue;
     if(u3Gcd(u3Gcd(A2,A1),A0)!==1) continue;
-    if(A2!==0){ var disc=A1*A1-4*A2*A0, dsq=Math.sqrt(disc); if(disc>=0&&dsq===Math.floor(dsq)) continue; }
+    if(A2!==0){ var disc0=A1*A1-4*A2*A0, dsq=Math.sqrt(disc0); if(disc0>=0&&dsq===Math.floor(dsq)) continue; }
+    okDeal=true;
     break;
   }
+  if(!okDeal){ d=3; k=1; A2=2; A1=5; A0=-4; }
   inside={0:A0,1:A1,2:A2};
   origP={}; Object.keys(inside).forEach(function(p){ origP[Number(p)+k]=d*inside[p]; });
   function polyPS(P){ var ps=Object.keys(P).map(Number).sort(function(x,y){return y-x;});
-    var cf=ps.map(function(p){ return P[p]; });
     /* rebuild with explicit degree so zero gaps are kept */
     var top=ps[0], arr=[], i;
     for(i=top;i>=0;i--) arr.push(P[i]||0);
     return u3PolyS(arr);
   }
-  var gcfS=d+"x"+(k>1?"^"+k:"");
+  function monoS(c,pw){ return c+(pw>0?"x"+(pw>1?"^"+pw:""):""); }
+  var gcfS=monoS(d,k);
   var insideS=polyPS(inside);
   var key=gcfS+"("+insideS+")";
-  var shifted={}; Object.keys(inside).forEach(function(p){ shifted[Number(p)+k]=inside[p]; });
-  var scaled={}; Object.keys(inside).forEach(function(p){ scaled[p]=d*inside[p]; });
-  var midFlip={0:A0,1:-A1,2:A2}, constFlip={0:-A0,1:A1,2:A2}, noConst={1:A1,2:A2};
-  var cands=[ d+"("+polyPS(shifted)+")",
-              gcfS+"("+polyPS(midFlip)+")",
-              gcfS+"("+polyPS(constFlip)+")",
-              "x^"+k+"("+polyPS(scaled)+")".replace("x^1","x"),
-              (d+1)+"x"+(k>1?"^"+k:"")+"("+insideS+")" ];
-  if(A1===0) cands.splice(1,1);
+  var scaled={0:d*A0,1:d*A1,2:d*A2};
+  var specs=[ [d,k+1,inside],
+              [d,k,scaled],
+              [d,k,{0:-A0,1:A1,2:A2}],
+              [d,k,{0:A0,1:-A1,2:A2}],
+              [d,k-1,inside],
+              [d+1,k,inside],
+              [d,k,{0:0,1:A1,2:A2}],
+              [d,k,{0:A0+(A0>0?1:-1),1:A1,2:A2}] ];
+  function expKey(c,pw,P){ var out=[], i;
+    for(i=0;i<=6;i++) out.push(i>=pw?c*(P[i-pw]||0):0);
+    return out.join(",");
+  }
+  var cands=[], seenE={}; seenE[expKey(d,k,inside)]=1;
+  specs.forEach(function(sp){
+    if(sp[2][0]===0 && sp[2][1]===0 && sp[2][2]===0) return;
+    var e=expKey(sp[0],sp[1],sp[2]);
+    if(!seenE[e]){ seenE[e]=1; cands.push(monoS(sp[0],sp[1])+"("+polyPS(sp[2])+")"); }
+  });
+  var restTxt;
+  if(A2===0){
+    restTxt="the remaining factor \\("+insideS+"\\) is linear, with no factor common to its terms, so nothing further can be taken out:";
+  } else {
+    var disc=A1*A1-4*A2*A0;
+    restTxt="the remaining factor \\("+insideS+"\\) has no factor common to all of its terms and does not split into two binomials: its discriminant is \\("+disc+"\\), "+
+      (disc<0?"which is negative, so it has no real roots:":"which is not a perfect square, so its roots are not rational:");
+  }
   return mcq("Factor completely: \\("+polyPS(origP)+"\\)",
     "\\("+key+"\\)",
     u3Opts("\\("+key+"\\)", cands.map(function(s){ return "\\("+s+"\\)"; })),
-    "Every term of \\("+polyPS(origP)+"\\) is divisible by \\("+gcfS+"\\), and the remaining factor \\("+insideS+"\\) has no factor common to all of its terms:"+
+    "Factor out the greatest common factor first. Every term of \\("+polyPS(origP)+"\\) is divisible by \\("+gcfS+"\\), and "+restTxt+
     "\\[ "+polyPS(origP)+" = "+key+" \\]"+
     "So the complete factorization is <b>\\("+key+"\\)</b>.",
     {d:d, k:k});

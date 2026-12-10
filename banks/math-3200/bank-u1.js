@@ -692,9 +692,24 @@ E("u1-zeros-to-function",1,["3.5"],2,"gen",function(){
   var neg=roots.map(function(r){ return -r; });
   var flipIdx=roots.findIndex(function(r){ return roots.indexOf(-r)<0; });
   var flipped=roots.slice(); flipped[flipIdx]=-flipped[flipIdx];
+  /* Dec 10, 2026 (factoring retest): when two of the zeros are
+     opposites, flipping every sign and flipping the one unpaired
+     zero give the same function written in a different factor
+     order, so about a third of deals carried two identical
+     distractors. The named errors (every sign flipped, the leading
+     coefficient dropped, one sign flipped, the leading coefficient
+     given the wrong sign, one zero off by one) are now deduped by
+     exact value, the leading coefficient together with the sorted
+     zeros, never by the printed string. Ranges and key unchanged. */
+  var offByOne=roots.slice(); offByOne[flipIdx]+=1;
+  var specs=[[a,neg],[1,roots],[a,flipped],[-a,roots],[a,offByOne],[1,neg]];
+  function valKey(lead,rs){ return lead+"|"+rs.slice().sort(function(x,y){ return x-y; }).join(","); }
+  var dis=[], seenV={}; seenV[valKey(a,roots)]=1;
+  specs.forEach(function(sp){ var v=valKey(sp[0],sp[1]);
+    if(!seenV[v] && dis.length<3){ seenV[v]=1; dis.push(form(sp[0],sp[1])); } });
   return mcq("A polynomial function has zeros "+roots.join(", ")+" and leading coefficient "+a+". Which function is it?",
     key,
-    [form(a, neg), form(1, roots), form(a, flipped)],
+    dis,
     "A zero \\(r\\) of a polynomial function corresponds to a linear factor \\((x - r)\\): the factor takes the value zero exactly where the function does. So the zeros "+roots.join(", ")+" give the factors "+roots.map(function(r){ return u1FacS(r); }).join(", ")+", and the leading coefficient \\("+a+"\\) multiplies the whole product. So the function is <b>"+key+"</b>.",
     {roots:roots, a:a});
 });
