@@ -322,7 +322,7 @@ E("sci-u4-bioaccum-concepts", 4, ["SC10.10.5"], 2, "var", varset([
 
 function s6WebSVG() {
   function box(x, y, label, fill) {
-    return '<rect x="' + x + '" y="' + y + '" width="98" height="24" rx="5" fill="' + (fill || "#eef4ef") + '" stroke="' + S6_INK + '"/>' + s6txt(x + 49, y + 16, label, 11);
+    return '<rect x="' + x + '" y="' + y + '" width="98" height="24" rx="5" fill="' + (fill || "#eef4ef") + '" stroke="' + S6_INK + '"/>' + figText(x + 49,y + 16,label,11);
   }
   function arrow(x1, y1, x2, y2) {
     return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + S6_ALT + '" stroke-width="2" marker-end="url(#ah)"/>';
@@ -340,7 +340,7 @@ function s6WebSVG() {
   s += arrow(79, 210, 79, 166); s += arrow(214, 210, 214, 166); s += arrow(349, 210, 349, 166);
   s += arrow(79, 140, 79, 96); s += arrow(230, 140, 255, 96); s += arrow(349, 140, 362, 96);
   s += arrow(60, 70, 190, 34); s += arrow(190, 140, 120, 96); s += arrow(224, 70, 240, 34);
-  s += s6txt(8, 18, "Arrows point from food to eater", 10, false, "start", "#666");
+  s += figText(8,18,"Arrows point from food to eater",10,false,"start",{fill:"#666"});
   s += "</svg>";
   return s;
 }
